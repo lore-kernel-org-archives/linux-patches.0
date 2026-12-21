@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874595;
-	b=1YihLz2HoykNSN1G+BcuM/ZF8Ks2FjfvL83BxQveUMewElYzxLSe80HkU5ZEUGmprVfz
-	 ijPJY2OOlAQL+QtH8AYRYa3CvbdCjvFALnvyEPINGkxUfBbS262rungNij2Jiq8RNDd+8
-	 +5HBpe6O7Dzh7ZTmcFxoCTOhs5LObPVuA6wHJe/DoN83+BDkS+7AVCOiPmrgnEC2vaWvZ
-	 Jl3cy275i5f14UUdyI9+jL4awJa+sc7kU55D8XEDs4tnS5BByf5THcBfm8QsUz5xjJxxo
-	 NSE0sX+y9AA0gCxvxFCsMpIomEOzbyJuc07UEkECWxS6qSZgBz3IjiVivNbPgwiXyBQ==
+	t=1797874597;
+	b=Ou06Xyp9/G40CTBXiFlOWjL2gBnrswNd+mMW4d7lFYKcslSpNqfcv4UqjTWcy8DV3eIb
+	 q9q0yMG091g1p3nrsIXrSpfeedWbHdsik54FxGpjipk4qLT+beL9ElcqtqjHiUTbPSAX3
+	 qqCB7LfegtzzjYzjHon6T/FJWUZbGSXUo2sA2DeNl2i1WAedFCQbRmJCx5siM92vOhjQG
+	 Fw66TH54eNBt1JUKsscolK65bsGsd4eT1vKJKCnveGaLGuSdoISx+Vs/0d2q4iYvSWIKg
+	 ASmquKdXQInH0n+rMnlUVnHCDqg5nxDM80SHNlJuRSzwrYihlyTSmIakvWYfY2fYtVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874595;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874597;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ulBjJCFALRxQNbZNFoZUVJXzsMSZhwfn0ewp3sem8pk=;
-	b=3jeW1JIvdUkiFnwlTu4EKj4UfWXEWPhvUZ/q9gG9bUbHB4tG06lacUVr/osDJiaO53PV
-	 wk3IE7B8PIokH8Ms29GjbRyP/3y0A7QAYRdySQ0uC688V+xFuI9UUBaTQuNCA62exN8IH
-	 9tU9nnYsSBYiT4BCp6lBLhB2gCftK38ZDoDBHqJPBiPYiBCuPPOHfh8H4/lEJ8PgiSuLT
-	 YsMKoi0CtT2Lx7W5ag2GCwEItbDwapDK1DEGC5ZWrR/CEodIWAm9KuD3wAVoAeW80QMMm
-	 cWF/4dlUwoXJz/oWXJFNUj5NSX82x8FDTWSCNs4lM9JJ3OBzuTo8O3fDxZFmGFkmeug==
+	bh=M8hLArK/RE8UTO4fUgjeshHKz165hY9vXw0gqCtszlw=;
+	b=f2k9sWh75RBZJuGvMCeE5zY91RyLPJsigz4ebXUrBjSZEJNYJV0oaSxEcg0Brw/lHHDv
+	 Tv2HKB7rPrkGY4TT6N9HdPCaLchYwe69Qfc/OmD1/+Lsvw0IgYKH6zxYuTP2yFNAe+lwj
+	 ij9u+SJIlELzTwX5RFOzYpxY0gTCy92r9krDKhx7lLX0j1SgGKINv0ZoS+4GfZSWL4cHz
+	 bYNhY5oKa6XJfC3pR1bsy+CWZReMnwmRLYP8sM0s7bjeLzukgRztkGbws2Mux9WzSR7au
+	 C8psepnN9sXs7Q54Ok+T6KxsiLamv5XLfPaS5OG41E9YSUZ3aaMEVrrp3nQW7O+8OKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ea/9vXKi";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WBhn1wfC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5DC46080635;
-	Mon, 21 Dec 2026 17:36:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B696760AFAFF;
+	Mon, 21 Dec 2026 17:36:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ea/9vXKi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1B561F000D9;
-	Mon, 21 Dec 2026 17:36:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WBhn1wfC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81CF41F000E8;
+	Mon, 21 Dec 2026 17:36:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874595;
-	bh=ulBjJCFALRxQNbZNFoZUVJXzsMSZhwfn0ewp3sem8pk=;
+	s=k20260515; t=1797874597;
+	bh=M8hLArK/RE8UTO4fUgjeshHKz165hY9vXw0gqCtszlw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ea/9vXKi7q5sgDgGXlSva3jR9/YLRJnJuvdOi49c88zbbuW90Gyg8r62ifL4bkV9U
-	 4EFFs4aMyOYCjz2mIdz0gwGjPg9yw6EEckM9vQ6yKma4xOS9uJe9BIfuVvHS2s5fdr
-	 rjllVKFW7rRCcZAm3kzT+Xj2rDaj6h0cDO4qUL6Yc2ro1IsU5X1IHxKYMWhDY1icmn
-	 NAsy0WhgEhaWjAU6RSA78vx79RhCoeIKgd8Pmo2OH1zlewU6gV+CcQhCWfjHf/8nvw
-	 jbM1YBhZd0gY2QB5yC19eT6XLpPqEt5JcHKt9udHGAirNsrnTVzqMiyd3cnvf8fgLF
-	 0s8zmvV078gcQ==
+	b=WBhn1wfCnqFlzklhBewK/c3Y88ea3/40iyEP3reWxIz4gJlvj8xLF8X3Uz9yqWxf6
+	 GjYlboE17o4Pnd5s96RtlP4SEtwZJAExKnQfdREG44BDK9GIoZ+BL4JL/+7FtgYc3w
+	 yUDQGoKfT6HeHyFNQSC8KybyIlmP2k8ZcZ8MlBqXIPgYOyxqF+NC3Ts5CyZOjtPsdY
+	 MACHuNUlGHwM4U6DssJx9UA5XURbQtcFYi5S1Oukn+1xhHaEBnYRLk8kzQK6mGh3ch
+	 vtSWBJ790/r93rBiqRupIBuk419FPGPGizjtBdQFmAHMWqNdAHaz/fBsFmnGjkQy6I
+	 IXc/aMQVKTt0A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Tianyi Chen <hi@tychen.cc>,
-	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+Cc: Henry Barreto <me@henrybarreto.dev>,
+	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-mm@kvack.org,
+	richard@nod.at,
+	johannes@sipsolutions.net,
+	linux-um@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] memblock tests: use physical addresses for region removal
-Date: Mon, 21 Dec 2026 12:01:10 -0500
-Message-ID: <20261221171316.1184659-755-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] um: vector: avoid NULL queue dereference in legacy RX mode
+Date: Mon, 21 Dec 2026 12:01:11 -0500
+Message-ID: <20261221171316.1184659-756-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,388 +72,350 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Tianyi Chen <hi@tychen.cc>
+From: Henry Barreto <me@henrybarreto.dev>
 
-[ Upstream commit 9357596afac61154e7f54048c0add9f1293b9eba ]
+[ Upstream commit 0630560dd79f1a37158f9cd5bc70607044b8438a ]
 
-With BUILD=32, phys_addr_t remains 64-bit while pointers are 32-bit.
-Casting the address near PHYS_ADDR_MAX to void * truncates it before
-memblock_free() converts it back with __pa(). The reserved region is
-therefore left unchanged and memblock_free_near_max_check() fails.
+Bringing a UML vector netdev up can panic in vector_net_open() with a
+fault in _raw_spin_lock().
 
-Use memblock_phys_free() for all synthetic physical ranges in the basic
-API tests. This also removes the integer-to-pointer cast warnings from
-the other removal checks. Retain the checks that freeing past
-PHYS_ADDR_MAX clips the removed region.
+vector_net_open() calls vector_reset_stats(), which takes the RX and TX
+queue locks. However, queue allocation depends on runtime transport
+options. With tap transport, vector RX/TX queues are not created and the
+legacy header buffers are used instead. Taking a queue lock then
+dereferences a NULL queue pointer.
 
-Assisted-by: LLM
-Signed-off-by: Tianyi Chen <hi@tychen.cc>
-Link: https://patch.msgid.link/20260923023126.1910311-2-hi@tychen.cc
-Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Take the queue locks in vector_reset_stats() only when the corresponding
+queue exists. Also move the RX queue lock in vector_poll() into the
+VECTOR_RX path, so legacy RX does not touch rx_queue.
+
+Signed-off-by: Henry Barreto <me@henrybarreto.dev>
+Acked-By: Anton Ivanov <anton.ivanov@cambridgegreys.com>
+Link: https://patch.msgid.link/20260527213524.45903-1-contato@henrybarreto.dev
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport commit `9357596afac6` to the checked-out v7.3.6 tree.** I
-reproduced the failure with `BUILD=32`. The original simulator aborted
-in `memblock_free_near_max_check()` at the region-size assertion. With
-this commit alone, the boundary check passed and the runner completed
-all 181 checks. The patch applies cleanly and changes only test code.
+**Backport `0630560dd79f` to the checked-out Linux v7.3.6 tree
+(`1a0388846138`).** Its UML vector driver can panic during ordinary
+interface bring-up because it takes a lock through a queue pointer that
+the selected transport deliberately leaves NULL. The patch applies
+without edits, preserves locking for allocated queues, and passed 24
+focused test cases. [Local queue allocation and interface bring-
+up](/home/sasha/linux-cve/arch/um/drivers/vector_kern.c:1217)
 
-### Phase 1. Commit message
+### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `memblock tests`, action `use`. The patch
-passes synthetic physical addresses directly to the physical-address
-removal API. |
-| 1.2 Tags | `Assisted-by: LLM` · `Signed-off-by: Tianyi Chen
-<hi@tychen.cc>` · `Link:
-https://patch.msgid.link/20260923023126.1910311-2-hi@tychen.cc` ·
-`Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>`. These are
-all the committed trailers. The posted patch also identified the
-introducing commit in a `Fixes:` trailer. [Original submission](https://
-patch.msgid.link/20260923023126.1910311-2-hi@tychen.cc) |
-| 1.3 Body | With `BUILD=32`, the simulator has 32-bit pointers and
-64-bit `phys_addr_t`. Casting the start of a range near `PHYS_ADDR_MAX`
-to `void *` loses its upper bits. The free then misses the reservation,
-leaving 2 MiB where the test expects 1 MiB. The message specifies the
-build configuration and gives no affected release. |
-| 1.4 Hidden fix | The neutral subject understates a reproducible
-assertion failure. The other seven call-site changes also remove
-compiler warnings. |
+- **1.1 Record:** Subsystem `um: vector`. Action `avoid`. The stated
+  intent is to prevent a NULL queue dereference when UML uses legacy
+  receive.
+- **1.2 Record:** The commit has four trailers, in order: `Signed-off-
+  by: Henry Barreto <me@henrybarreto.dev>`, `Acked-By: Anton Ivanov
+  <anton.ivanov@cambridgegreys.com>`, `Link: https://patch.msgid.link/20
+  260527213524.45903-1-contato@henrybarreto.dev`, and `Signed-off-by:
+  Johannes Berg <johannes.berg@intel.com>`. The original email also had
+  a `Fixes:` trailer naming `612a8c8e0b43`. The committed message has no
+  `Reported-by:` or `Tested-by:` trailer. [Original
+  submission](https://lists.openwall.net/linux-kernel/2026/05/27/2105)
+- **1.3 Record:** The author reports a panic in `_raw_spin_lock()`
+  during `vector_net_open()`. TAP uses legacy buffers, but stats reset
+  assumes both queue objects exist. Polling makes the same assumption
+  about RX. The message names the faulting function and gives no full
+  trace or affected release. [Original
+  submission](https://lists.openwall.net/linux-kernel/2026/05/27/2105)
+- **1.4 Record:** This is an explicit crash fix. Both the message and
+  the changed expressions identify the invalid access.
 
-### Phase 2. Diff analysis
+### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `tools/testing/memblock/tests/basic_api.c`,
-with 10 insertions and 10 deletions. Eight test calls change. The
-remaining two edits rename the near-maximum test and update its caller.
-|
-| 2.2 Before and after | Each `memblock_free_*_check()` for `simple`,
-`absent`, `overlap_top`, `overlap_bottom`, `within`, `only_region`,
-`near_max`, and `overlap_two` passed its physical base through `void *`.
-Each now passes the same base and size to `memblock_phys_free()`. The
-`near_max` function becomes `memblock_phys_free_near_max_check()`, and
-`memblock_free_checks()` calls the new name. Every reservation and
-assertion is preserved. |
-| 2.3 Mechanism | This is address-width truncation in the test. The
-pointer wrapper uses `__pa(ptr)`, which the simulator defines as a cast
-to `unsigned long`. It cannot recover the discarded bits. Passing
-`phys_addr_t` directly lets `memblock_cap_size()` clip the request at
-`PHYS_ADDR_MAX` and remove the upper 1 MiB of the reservation. [Test
-case](/home/sasha/linux-
-cve/tools/testing/memblock/tests/basic_api.c:2006) · [Pointer
-conversion](/home/sasha/linux-cve/tools/include/linux/mm.h:19) · [Size
-clipping](/home/sasha/linux-cve/mm/memblock.c:190) |
-| 2.4 Quality | The replacement matches the type of the test input and
-preserves the boundary assertions. Regression risk is low. One coverage
-trade-off is that these eight checks now exercise the physical API
-directly and bypass the pointer wrapper. |
+- **2.1 Record:** One file, `arch/um/drivers/vector_kern.c`, with 18
+  insertions and 8 deletions across two existing functions.
+- **2.2 Record:** In `vector_reset_stats()`, the first diff hunk guards
+  RX lock/unlock and TX lock acquisition. The second guards TX unlock.
+  All counter resets still execute. The third hunk moves the RX lock
+  pair inside the vector branch of `vector_poll()`, leaving legacy RX
+  free to run without a queue. [Stats reset](/home/sasha/linux-
+  cve/arch/um/drivers/vector_kern.c:106) · [Poll](/home/sasha/linux-
+  cve/arch/um/drivers/vector_kern.c:1160)
+- **2.3 Record:** The bug is a NULL-pointer dereference on a normal
+  path. Queue absence is intentional for some transports. Neither
+  allocation failure nor a timing race is required.
+- **2.4 Record:** The guards are independent, which matters for hybrid
+  transport: it can have an RX queue and no TX queue. Vector RX still
+  holds the same lock across `vector_mmsg_rx()`. The patch adds no lock
+  ordering or public interface. [Transport selection](/home/sasha/linux-
+  cve/arch/um/drivers/vector_kern.c:207)
 
-### Phase 3. Git history
+### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `dd45dc071101` introduced the first five casts in v5.18.
-`21a233f68afe` introduced the other three, including the failing
-boundary check, in v6.1. Both commits are ancestors of local `HEAD`. |
-| 3.2 Introducing commit | The committed message has no `Fixes:`
-trailer. The mailed patch names `21a233f68afe`. Its diff confirms it
-added the near-maximum reservation, the pointer cast, and the size
-assertion together. |
-| 3.3 File history | Later changes added tests and changed empty-region
-accounting. The local file still matches the candidate’s parent byte for
-byte. This was patch 1 of 4. |
-| 3.4 Author | Tianyi Chen also authored the related dummy-memory
-conversion fix and low-address allocation tests in upstream history. The
-local `MAINTAINERS` entry names Mike Rapoport as memblock maintainer.
-[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:17030) |
-| 3.5 Prerequisites | `memblock_phys_free(phys_addr_t, phys_addr_t)`
-exists in this checkout. The standalone build and run confirmed that
-none of the three sibling patches is required for this fix. [Local
-declaration](/home/sasha/linux-cve/include/linux/memblock.h:131) |
+- **3.1 Record:** Line blame and the introducing diff identify
+  `612a8c8e0b43` (`um: vector: Replace locks guarding queue depth with
+  atomics`) as the source of all three unconditional lock acquisitions.
+  It is an ancestor of HEAD and v6.12-rc1, and absent from v6.11. The
+  regression first shipped in v6.12.
+- **3.2 Record:** The original email’s `Fixes:` target agrees with
+  blame. That commit reused queue head locks for statistics and put the
+  RX lock around both receive modes. The optional queue allocations
+  predate it.
+- **3.3 Record:** Local file history includes `671cd5eed9db3` for NAPI
+  budget accounting and `af421e9aed392` for a use-after-free inside
+  vector receive. Both leave the legacy-mode lock accesses in place.
+- **3.4 Record:** The path-limited author search found this candidate as
+  Henry Barreto’s sole `arch/um` match through the candidate commit. The
+  local `MAINTAINERS` entry lists Ivanov and Berg as UML maintainers.
+  [UML maintainers](/home/sasha/linux-cve/MAINTAINERS:28498)
+- **3.5 Record:** No prerequisite was identified. The functions, option
+  bits, queue members, and locks used by the patch all exist locally.
+  The submission was a standalone patch.
 
-### Phase 4. Mailing-list evidence
+### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched v2 by patch ID. The
-linked v1 changed only the boundary check. Rapoport asked about Clang
-without NUMA and requested cleanup of the GCC 32-bit warnings. Tianyi
-confirmed the Clang result and expanded v2 to all eight synthetic
-ranges. Rapoport acknowledged applying v2 to his upstream tree. The
-retrieved discussion contains no NAK or stable nomination. [v1 review](h
-ttps://lore.kernel.org/r/179007180279.508753.4595268983388589280.b4-
-review@b4) · [v2
-thread](https://lore.kernel.org/r/20260923023126.1910311-1-hi@tychen.cc)
-|
-| 4.2 Review participants | `b4 dig -w` identified Tianyi Chen, Mike
-Rapoport, `linux-mm@kvack.org`, and `linux-kernel@vger.kernel.org`.
-Rapoport participated directly in review. |
-| 4.3 Bug report and testing | The author described the failure in the
-submission. The v2 cover letter reports GCC 13.3 and Clang 18.1 testing
-with ASan, UBSan, and `-Werror` across seven configurations. Those
-results cover the **whole series**. The local results below isolate this
-commit. An independent reporter count is unverified. [Author’s test resu
-lts](https://lore.kernel.org/r/20260923023126.1910311-1-hi@tychen.cc) |
-| 4.4 Series | Patches 2–4 address sign extension in dummy-memory
-registration, conversion in `virt_to_phys()`, and a GCC warning about
-`end_rgn`. They address distinct issues. [Series cover
-letter](https://lore.kernel.org/r/20260923023126.1910311-1-hi@tychen.cc)
-|
-| 4.5 Stable discussion | I found no stable-specific discussion in the
-retrieved messages. Direct stable-archive queries returned errors, so a
-separate stable discussion remains unverified and carries no weight in
-the verdict. |
+- **4.1 Record:** `b4 dig` matched the exact patch ID and found one
+  revision, v1, posted May 27, 2026. Berg questioned whether TAP was
+  still used. Ivanov confirmed the regression, explained that disabling
+  vector I/O also reaches the code, and acked the fix. The seven-message
+  thread contained no NAK or reviewer request for stable. [Original
+  thread](https://lore.kernel.org/linux-
+  um/20260527213524.45903-1-contato@henrybarreto.dev/T/)
+- **4.2 Record:** `b4 dig -w` listed UML maintainers Richard Weinberger,
+  Anton Ivanov, and Johannes Berg, plus Tiwei Bie, `linux-um`, and
+  `linux-kernel`. Ivanov’s acknowledgement is recorded in the commit.
+  [Submission recipients](https://lists.openwall.net/linux-
+  kernel/2026/05/27/2105)
+- **4.3 Record:** In April, Michael Bommarito independently reported TAP
+  panics on UML with SMP or lock debugging and a successful boot with
+  his broader fix. That corroborates the failure. His boot test covered
+  a different patch. The number of affected installations is unknown.
+  [Independent report and test](https://www.mail-archive.com/linux-
+  um%40lists.infradead.org/msg08782.html)
+- **4.4 Record:** The April proposal also changed two ethtool callbacks.
+  Berg asked about statistics consistency and allocation failures in
+  that discussion. Those additional changes are outside this candidate
+  and are unnecessary for its open and poll fixes. [April
+  review](https://lore.kernel.org/linux-
+  um/2fd57f98e3149ba56c83994a9181e92a0104cfe3.camel@sipsolutions.net/)
+- **4.5 Record:** The April proposal explicitly copied stable. I
+  verified its three-message thread. The exact-subject stable-archive
+  query for the May candidate returned a server error, so separate
+  stable discussion of this exact patch remains unverified. [April
+  stable thread](https://lore.kernel.org/stable/20260410203028.3717914-
+  1-michael.bommarito@gmail.com/T/)
 
-### Phase 5. Code semantics
+### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The eight leaf checks and `memblock_free_checks()` are
-the nine functions modified. |
-| 5.2 Callers | Each leaf has one caller, `memblock_free_checks()`. The
-runner reaches it through `main()` → `memblock_basic_checks()` →
-`memblock_free_checks()`. [Runner](/home/sasha/linux-
-cve/tools/testing/memblock/main.c:9) · [Dispatch](/home/sasha/linux-
-cve/tools/testing/memblock/tests/basic_api.c:2105) |
-| 5.3 Callees | The tests reset the region tables, reserve synthetic
-ranges, free a range, and check the resulting entries. The relevant
-allocator path is `memblock_phys_free()` → `memblock_remove_range()` →
-`memblock_isolate_range()` → `memblock_cap_size()`. [Physical free
-implementation](/home/sasha/linux-cve/mm/memblock.c:988) |
-| 5.4 Reachability | Running the userspace simulator executes the
-boundary check during its normal basic API tests. The failure aborts
-that process before it can finish subsequent tests. |
-| 5.5 Similar patterns | The sibling `memblock_remove_*` tests already
-pass physical bases directly, including their own near-maximum test. The
-eight changed calls account for every `memblock_free((void *)...)` in
-`basic_api.c`. [Sibling boundary check](/home/sasha/linux-
-cve/tools/testing/memblock/tests/basic_api.c:1602) |
+- **5.1 Record:** The modified functions are `vector_reset_stats()` and
+  `vector_poll()`.
+- **5.2 Record:** `vector_net_open()` is the sole direct caller of stats
+  reset. It also registers `vector_poll()` as the NAPI callback. Open
+  schedules an initial poll, and the driver's RX interrupt handler also
+  schedules NAPI. [Open and registration](/home/sasha/linux-
+  cve/arch/um/drivers/vector_kern.c:1246) · [RX
+  interrupt](/home/sasha/linux-cve/arch/um/drivers/vector_kern.c:1076)
+- **5.3 Record:** Stats reset takes the locks and writes counters. Poll
+  conditionally calls `vector_send()`, selects `vector_mmsg_rx()` or
+  `vector_legacy_rx()`, then accounts for work. Legacy RX uses
+  `uml_vector_recvmsg()` and its header buffer. [Legacy
+  RX](/home/sasha/linux-cve/arch/um/drivers/vector_kern.c:827)
+- **5.4 Record:** An administrative interface-up request reaches
+  `__dev_open()`, the driver’s `ndo_open`, and stats reset. The driver
+  then schedules NAPI itself, so the poll fix matters even before a
+  subsequent receive interrupt. [Network core](/home/sasha/linux-
+  cve/net/core/dev.c:9892) · [Driver open](/home/sasha/linux-
+  cve/arch/um/drivers/vector_kern.c:1290)
+- **5.5 Record:** Two sibling callbacks still assume queues exist.
+  `vector_get_ringparam()` reads queue depths, and
+  `vector_get_ethtool_stats()` takes both locks. These are separate
+  remaining defects. [Ring parameters](/home/sasha/linux-
+  cve/arch/um/drivers/vector_kern.c:1420) · [Ethtool
+  statistics](/home/sasha/linux-cve/arch/um/drivers/vector_kern.c:1460)
 
-### Phase 6. Local applicability
+### Phase 6 — Checked-out tree
 
-| Step | Record: |
-|---|---|
-| 6.1 Affected checkout | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The Makefile enables 64-bit physical addresses and adds
-`-m32` for `BUILD=32`. The defective call is present at line 2029.
-[Build flags](/home/sasha/linux-cve/tools/testing/memblock/Makefile:5) ·
-[Defective call](/home/sasha/linux-
-cve/tools/testing/memblock/tests/basic_api.c:2029) |
-| 6.2 Backport difficulty | Clean application. The local and upstream-
-parent file blobs are both `01e836fba4888`, and `git apply --check`
-succeeded. No adjustment is required. |
-| 6.3 Equivalent fix | The local code still performs the cast, and the
-unmodified v7.3.6 executable reproduced the exact assertion failure. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, consistent with
+  the Makefile. The unconditional accesses are present at local lines
+  114, 126, and 1169. [Stats locks](/home/sasha/linux-
+  cve/arch/um/drivers/vector_kern.c:114) · [Poll
+  lock](/home/sasha/linux-cve/arch/um/drivers/vector_kern.c:1169)
+- **6.2 Record:** `git apply --check --verbose` passed. The poll hunk
+  had a two-line offset. Comparing the candidate’s parent with HEAD
+  showed differences only in queue destruction and MAC-address setup. No
+  backport adjustment is needed.
+- **6.3 Record:** Local history and direct inspection found no
+  equivalent fix. The earlier legacy-RX error-handling change
+  `d47761db97d35` deals with a closed connection.
 
-### Phase 7. Subsystem context
+### Phase 7 — Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL for runtime impact.** The changed file
-belongs to the userspace test suite for the core early-boot allocator.
-The patch changes no production allocator code. [Simulator
-documentation](/home/sasha/linux-cve/tools/testing/memblock/README:7) |
-| 7.2 Activity | The last 20 local commits touching the simulator
-include build maintenance, new checks, and `9588076ae43d`, a fix for
-stale NUMA reservation tests. The affected casts survived those changes.
-|
+- **7.1 Record:** **PERIPHERAL** in scope. This is the User-Mode Linux
+  vector network driver, built under `CONFIG_UML_NET_VECTOR`.
+  [Kconfig](/home/sasha/linux-cve/arch/um/drivers/Kconfig:127)
+- **7.2 Record:** UML is actively maintained. Its local 20-commit
+  history includes scheduler-yield, host compatibility, and networking
+  fixes. The vector driver has also received NAPI and receive-buffer
+  fixes.
 
-### Phase 8. Impact and risk
+### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Developers and CI jobs running the memblock simulator
-with 32-bit pointers and 64-bit physical addresses. |
-| 8.2 Trigger | An ordinary, unprivileged run of the `BUILD=32`
-executable reaches the failing check. It requires no special hardware,
-memory pressure, or timing window. |
-| 8.3 Severity | **MEDIUM for validation.** The original runner exited
-134 on `rgn->size == total_size`. With only the patch applied, check 37
-passed. The patched 32-bit and native runners each passed all 181 checks
-with both `-v` and `-m -v`. |
-| 8.4 Risk and benefit | The benefit is restoring a complete run in a
-supported test configuration and removing eight misleading cast
-warnings. The change has low regression risk because it preserves the
-test inputs and expected results and uses an existing API. |
+- **8.1 Record:** Affected users run UML guests with this driver and a
+  transport configuration that omits a queue. TAP omits both. Default
+  hybrid omits TX. Disabling vector I/O also reaches legacy handling.
+  [Option decoding](/home/sasha/linux-
+  cve/arch/um/drivers/vector_kern.c:220)
+- **8.2 Record:** The bad access is on routine bring-up once transport
+  setup succeeds. An administrative link-state change requires
+  `CAP_NET_ADMIN` in the relevant namespace. No unprivileged trigger for
+  the reported bring-up panic was established. [Rtnetlink permission
+  check](/home/sasha/linux-cve/net/core/rtnetlink.c:7068)
+- **8.3 Record:** **CRITICAL for the affected guest.** The reported
+  outcome is a UML kernel panic during network setup. The April report
+  independently documents the panic under multiple locking
+  configurations. [Bug report](https://www.mail-archive.com/linux-
+  um%40lists.infradead.org/msg08782.html)
+- **8.4 Record:** **High benefit for affected guests, low regression
+  risk.** The patch removes the invalid accesses while preserving queue-
+  backed RX locking. All 24 focused cases passed across four RX/TX queue
+  combinations. The tests used mocked locks, receive/send operations,
+  and NAPI. A full UML boot with this exact backport remains unverified.
 
-### Phase 9. Stable decision
+### Phase 9 — Stable decision
 
-**9.1 Record:** The exact failure reproduces locally, the patch alone
-corrects it, all assertions remain intact, and the diff applies cleanly.
-The limiting factors are the test-only impact and reduced direct
-coverage of the pointer wrapper. Separate stable-list discussion and the
-number of affected users remain unverified.
+- **9.1 Record:** The local defect, independent panic report, maintainer
+  acknowledgement, clean application, and focused test support
+  backporting. The limits are the driver-specific population, the two
+  outstanding ethtool paths, and the absence of a verified guest boot
+  with this exact patch.
+- **9.2 Record:** The six requested checks are assessed against the
+  [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7).
 
-**9.2 Record:** Applying the requested criteria and the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:10):
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Guards match queue allocation.
+  All 24 focused cases passed. |
+  | Real user-visible bug | PASS | Independently reported failure during
+  interface bring-up. |
+  | Important issue | PASS | UML guest kernel panic. |
+  | Small and contained | PASS | One driver file, two functions, +18/−8.
+  |
+  | No new feature or API | PASS | Changes only the conditions for
+  taking existing locks. |
+  | Applies to this tree | PASS | Exact upstream diff passed `git apply
+  --check`. |
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Preserves the physical address
-width. Verified by before-and-after execution. |
-| Fixes a real bug affecting users | PASS | The supported 32-bit
-simulator aborts on unmodified v7.3.6. |
-| Important issue | PASS | The false failure prevents the remainder of
-the validation suite from running. Its severity is confined to testing.
-|
-| Small and contained | PASS | One test file, +10/−10, 94 diff lines
-including headers and normal context. |
-| No new feature or API | PASS | Uses the existing
-`memblock_phys_free()` interface. |
-| Applies to this tree | PASS | Identical preimage, clean apply check,
-successful standalone build and execution. |
-
-**9.3 Record:** The compiler-warning aspect fits the build-fix
-exception. The reproduced assertion failure gives a separate reason to
-backport.
-
-**9.4 Record:** Include the commit in v7.3.6 on its own technical merit.
-It restores the boundary test and lets the rest of the suite run,
-without requiring the rest of the upstream series.
+- **9.3 Record:** No exception is needed. This qualifies as a crash fix.
+- **9.4 Record:** The candidate fixes two reachable panic sites in
+  v7.3.6 and can be backported unchanged.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Read the commit object from `origin/master` and compared its
-subject, body, author, and trailers with the supplied message and the
-mailed patch. |
-| 2 | Compared the preimage and postimage blobs, inspected every changed
-line, and counted the diff. Confirmed eight API substitutions, a private
-function rename, and its caller update. |
-| 3 | Blamed all ten changed lines, inspected `21a233f68afe`, checked
-ancestry against release tags and `HEAD`, and read path-limited file and
-author histories. These establish the introduction releases, surviving
-calls, and related work. |
-| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`, then fetched v1 with
-`b4 mbox -c`. Read both cover letters, the reviewer exchange, the four
-patch descriptions, and the maintainer reply. Direct web and stable-
-scoped archive requests failed. The broader archive search returned the
-relevant LKML threads. |
-| 5 | Traced definitions and callers with source searches. Read the
-simulator types, `__pa()`, assertion macro, test dispatch, allocator
-clipping logic, and sibling removal checks. |
-| 6 | Checked `git describe HEAD`, Makefile version and compiler flags,
-file-blob identity, path-limited history, and `git apply --check`. All
-applicability checks succeeded. |
-| 7 | Read `MAINTAINERS`, the simulator README, and the last 20 local
-commits touching `tools/testing/memblock/`. |
-| 8 | Built isolated local copies with GCC 16.2 and the default
-ASan/UBSan flags. Initial builds encountered missing development files,
-resolved by extracting dependencies into the temporary workspace.
-Confirmed both `BUILD=32` binaries were i386 ELF executables. The
-baseline aborted at line 2032. The patched build removed all eight
-`basic_api.c` cast warnings and passed both runs, as did the patched
-native build. |
-| 9 | Checked the local stable rules and upstream ancestry. Removed the
-temporary review files and verified the reviewed checkout paths were
-clean. |
+| 1 | Checked repository root, HEAD, `git describe`, and Makefile. Read
+the upstream commit and compared its trailers with the original email.
+The project had no memory index. Initial sandbox reads failed because
+`/tmp` had exhausted its inodes. Retried successfully with approved
+commands. |
+| 2 | Compared the before/after blobs and commit diff. Confirmed the
+counts, three hunks, counter assignments, and lock placement. |
+| 3 | Used line-limited blame, `git show`, release-tag ancestry checks,
+and path-limited file, author, and subject history. Verified the
+introducing commit, first release, local ancestry, and unrelated
+intervening fixes. |
+| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Read the seven-
+message May thread and retrieved the three-message April thread with `b4
+mbox`. Direct Lore fetches failed. Archive mirrors corroborated the
+reports. The initialized b4 stable-list search found the April thread
+and returned an error for the May query. |
+| 5 | Traced callers and callbacks with `git grep`, `rg`, and source
+inspection. Checked transport flags, queue allocation, legacy receive,
+NAPI registration and scheduling, and both ethtool callbacks. |
+| 6 | Compared the worktree driver blob with HEAD and the candidate
+parent with HEAD. Checked ancestry, ran the clean-application check, and
+verified the tracked driver was unmodified after testing. |
+| 7 | Read `MAINTAINERS`, Kconfig, the driver Makefile, the UML
+networking guide, and the path-limited UML history. |
+| 8 | Traced the interface-up permission check. Applied the exact diff
+to a temporary copy of the HEAD driver and compiled the two changed
+functions with UBSan. After redirecting temporary files away from the
+full `/tmp`, all 24 cases passed assertions for stats reset, lock
+balance, dispatch, and poll accounting. |
+| 9 | Checked the local stable rules against the verified scope,
+severity, test results, and applicability. Full-guest testing of this
+exact backport and deployment prevalence remain unverified. |
 
 **YES**
 
- tools/testing/memblock/tests/basic_api.c | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ arch/um/drivers/vector_kern.c | 26 ++++++++++++++++++--------
+ 1 file changed, 18 insertions(+), 8 deletions(-)
 
-diff --git a/tools/testing/memblock/tests/basic_api.c b/tools/testing/memblock/tests/basic_api.c
-index 01e836fba4888..47bcdcc115a50 100644
---- a/tools/testing/memblock/tests/basic_api.c
-+++ b/tools/testing/memblock/tests/basic_api.c
-@@ -1730,7 +1730,7 @@ static int memblock_free_simple_check(void)
- 	reset_memblock_regions();
- 	memblock_reserve(r1.base, r1.size);
- 	memblock_reserve(r2.base, r2.size);
--	memblock_free((void *)r1.base, r1.size);
-+	memblock_phys_free(r1.base, r1.size);
+diff --git a/arch/um/drivers/vector_kern.c b/arch/um/drivers/vector_kern.c
+index 8a70b3a625537..c36858dac417a 100644
+--- a/arch/um/drivers/vector_kern.c
++++ b/arch/um/drivers/vector_kern.c
+@@ -111,19 +111,26 @@ static void vector_reset_stats(struct vector_private *vp)
+ 	 * in vector_poll.
+ 	 */
  
- 	ASSERT_EQ(rgn->base, r2.base);
- 	ASSERT_EQ(rgn->size, r2.size);
-@@ -1778,7 +1778,7 @@ static int memblock_free_absent_check(void)
+-	spin_lock(&vp->rx_queue->head_lock);
++	if (vp->rx_queue)
++		spin_lock(&vp->rx_queue->head_lock);
++
+ 	vp->estats.rx_queue_max = 0;
+ 	vp->estats.rx_queue_running_average = 0;
+ 	vp->estats.rx_encaps_errors = 0;
+ 	vp->estats.sg_ok = 0;
+ 	vp->estats.sg_linearized = 0;
+-	spin_unlock(&vp->rx_queue->head_lock);
++
++	if (vp->rx_queue)
++		spin_unlock(&vp->rx_queue->head_lock);
++
  
- 	reset_memblock_regions();
- 	memblock_reserve(r1.base, r1.size);
--	memblock_free((void *)r2.base, r2.size);
-+	memblock_phys_free(r2.base, r2.size);
+ 	/* TX stats are modified with TX head_lock held
+ 	 * in vector_send.
+ 	 */
  
- 	ASSERT_EQ(rgn->base, r1.base);
- 	ASSERT_EQ(rgn->size, r1.size);
-@@ -1832,7 +1832,7 @@ static int memblock_free_overlap_top_check(void)
+-	spin_lock(&vp->tx_queue->head_lock);
++	if (vp->tx_queue)
++		spin_lock(&vp->tx_queue->head_lock);
++
+ 	vp->estats.tx_timeout_count = 0;
+ 	vp->estats.tx_restart_queue = 0;
+ 	vp->estats.tx_kicks = 0;
+@@ -131,7 +138,10 @@ static void vector_reset_stats(struct vector_private *vp)
+ 	vp->estats.tx_flow_control_xoff = 0;
+ 	vp->estats.tx_queue_max = 0;
+ 	vp->estats.tx_queue_running_average = 0;
+-	spin_unlock(&vp->tx_queue->head_lock);
++
++	if (vp->tx_queue)
++		spin_unlock(&vp->tx_queue->head_lock);
++
+ }
  
- 	reset_memblock_regions();
- 	memblock_reserve(r1.base, r1.size);
--	memblock_free((void *)r2.base, r2.size);
-+	memblock_phys_free(r2.base, r2.size);
+ static int get_mtu(struct arglist *def)
+@@ -1166,15 +1176,15 @@ static int vector_poll(struct napi_struct *napi, int budget)
  
- 	ASSERT_EQ(rgn->base, r2.base + r2.size);
- 	ASSERT_EQ(rgn->size, total_size);
-@@ -1881,7 +1881,7 @@ static int memblock_free_overlap_bottom_check(void)
+ 	if ((vp->options & VECTOR_TX) != 0)
+ 		tx_enqueued = (vector_send(vp->tx_queue) > 0);
+-	spin_lock(&vp->rx_queue->head_lock);
+-	if ((vp->options & VECTOR_RX) > 0)
++	if ((vp->options & VECTOR_RX) > 0) {
++		spin_lock(&vp->rx_queue->head_lock);
+ 		err = vector_mmsg_rx(vp, budget);
+-	else {
++		spin_unlock(&vp->rx_queue->head_lock);
++	} else {
+ 		err = vector_legacy_rx(vp);
+ 		if (err > 0)
+ 			err = 1;
+ 	}
+-	spin_unlock(&vp->rx_queue->head_lock);
+ 	if (err > 0)
+ 		work_done += err;
  
- 	reset_memblock_regions();
- 	memblock_reserve(r1.base, r1.size);
--	memblock_free((void *)r2.base, r2.size);
-+	memblock_phys_free(r2.base, r2.size);
- 
- 	ASSERT_EQ(rgn->base, r1.base);
- 	ASSERT_EQ(rgn->size, total_size);
-@@ -1938,7 +1938,7 @@ static int memblock_free_within_check(void)
- 
- 	reset_memblock_regions();
- 	memblock_reserve(r1.base, r1.size);
--	memblock_free((void *)r2.base, r2.size);
-+	memblock_phys_free(r2.base, r2.size);
- 
- 	ASSERT_EQ(rgn1->base, r1.base);
- 	ASSERT_EQ(rgn1->size, r1_size);
-@@ -1976,7 +1976,7 @@ static int memblock_free_only_region_check(void)
- 
- 	reset_memblock_regions();
- 	memblock_reserve(r1.base, r1.size);
--	memblock_free((void *)r1.base, r1.size);
-+	memblock_phys_free(r1.base, r1.size);
- 
- 	ASSERT_EQ(rgn->base, 0);
- 	ASSERT_EQ(rgn->size, 0);
-@@ -2003,7 +2003,7 @@ static int memblock_free_only_region_check(void)
-  * Expect the total size of reserved memory to be updated and the counter to
-  * not be updated.
-  */
--static int memblock_free_near_max_check(void)
-+static int memblock_phys_free_near_max_check(void)
- {
- 	struct memblock_region *rgn;
- 	phys_addr_t total_size;
-@@ -2026,7 +2026,7 @@ static int memblock_free_near_max_check(void)
- 
- 	reset_memblock_regions();
- 	memblock_reserve(r1.base, r1.size);
--	memblock_free((void *)r2.base, r2.size);
-+	memblock_phys_free(r2.base, r2.size);
- 
- 	ASSERT_EQ(rgn->base, r1.base);
- 	ASSERT_EQ(rgn->size, total_size);
-@@ -2086,7 +2086,7 @@ static int memblock_free_overlap_two_check(void)
- 	reset_memblock_regions();
- 	memblock_reserve(r1.base, r1.size);
- 	memblock_reserve(r2.base, r2.size);
--	memblock_free((void *)r3.base, r3.size);
-+	memblock_phys_free(r3.base, r3.size);
- 
- 	ASSERT_EQ(rgn1->base, r1.base);
- 	ASSERT_EQ(rgn1->size, new_r1_size);
-@@ -2114,7 +2114,7 @@ static int memblock_free_checks(void)
- 	memblock_free_overlap_bottom_check();
- 	memblock_free_within_check();
- 	memblock_free_only_region_check();
--	memblock_free_near_max_check();
-+	memblock_phys_free_near_max_check();
- 	memblock_free_overlap_two_check();
- 
- 	prefix_pop();
 -- 
 2.53.0
 
