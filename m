@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869438;
-	b=RApeC034j1Nrnlq14hi5QJsrAAtRJLWybUiO7eutWuIQF6DciDcxVq/DV2mFUM+BxZ2E
-	 13KIzBjIxUrGdJGsaBIUaWgnsJkijjv6ugm7brPKZAqnE8RLyIHOKVeldKFX6ZSZ1kJEK
-	 1C7z28cGiFNKcAPjOl7seYm7kQKTUK8XJqMs0vmcIun9oPLuraXq0PaIa05xfWZPtRlIY
-	 bTHVeK4cYkdu7zLHzfENT1Y20hmQeLLUEqZ1A83TLmBOGyA1IIkz9CsKJcXP5oLGkZ12t
-	 HLWD6iTog32gC56CFV4BtQoFq6s4KrDn9M36VZ/cvnMQwZAiLoCsO8v2q1gp3lmyb6Q==
+	t=1797869440;
+	b=QvSRr/ONQN3cAdPgkPiLdabDYvnw9VUMIJIrs0KLlz54+8JdDIw9wnpoVQEtL/cCQUA+
+	 NOII9jLvKfmdKmSjCVszSYfLTH5k/QJJ+pZWotVbPBTQyvmawnqxDr3NO9mGlrVK8oVJE
+	 vobwz1ognLVHpBTBdMLJXQ1UjEqA6ssiSfE9RrEuYvFfutjw+P54B/c4QTKPbAVDO4w3q
+	 QeroZagAsiuS1eHV/p614s6Jj1qJnZRjZbjZv4WIvHBiJwrLxkr+s7SnD93gON1wZE/oU
+	 E6jSnt0sgBmhAkbAHtQXn/nfl6leaKH3s1bucJKcMVeD9tJ/tZ0FTd9zI8Z351IRo/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869438;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869440;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=iUaDX6XFUAInaJikoa+/TqsX/jtq8U4YD1wIk2SRCXA=;
-	b=el1cQLFTZ2hNj5YFcu/HPNTFQd91ngooYzwNClrI0ciy0Rs5BE33qXquTbOrHsvjnVoB
-	 sHpebBilsZ4PnzePxm9dPRTkAR+5uSPQfAjY96ixFqKqtec5plPja5u2WHjjT81lMGVWD
-	 oXeyhQiitDMR/FTX46lmfS2ihesV8pvbgUfRhLUdQvrgCJrEO14pBt9ifFVv6ZKvNVGX0
-	 3escuoiW9qus1hBa1b60f5nneJq0I7qA4KynvKLZlYyk3OOHeaNEGGzMx8T1JFk9tNduf
-	 FdqSural0x8qqlPiAD6ENi/z7DIdjtrPBBBIumsRmMIC+IdkVEKcEp8UgTJ+cZFmrTA==
+	bh=eGnCA5E/glhOoCBfJZXaxcookVHgZPmth1MLhVxzB0E=;
+	b=EtBPyRGcnLJj9M9tk2qTX9jjYN/1oMDLNGjgERyrOQJvoHNGXFbsVALUzxgCiQBqnoKc
+	 d35L5UYIjZQwvZJb1DahauEojhxMry7GK2aDvBdaJphuM09QFA/72DmSluD5/HuCiB3sf
+	 ekUoawpDn1dgXy6LmLZ4h/h/TGkcS/KC2ROfZlWfKs5oqYwGZsSLDbp9PF1+UqQ+7n2No
+	 6At3MnX3Z1IMisdwOZAilKRwssx0RQGdACDWMAXHSz48YESKVqJz5ilFhIsdCLhABMsl3
+	 2/xT6xPaDZKysKfDRMwcMoj/OdYZu+oHnLU+q/hHgc80uUhvTdPcUF7wRUEgvCF03Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="dFISg/aR";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nPXR3yZr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E466606A333;
-	Mon, 21 Dec 2026 16:10:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E4F0606A33E;
+	Mon, 21 Dec 2026 16:10:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dFISg/aR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C3F51F000D9;
-	Mon, 21 Dec 2026 16:10:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nPXR3yZr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E32901F000E4;
+	Mon, 21 Dec 2026 16:10:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869437;
-	bh=iUaDX6XFUAInaJikoa+/TqsX/jtq8U4YD1wIk2SRCXA=;
+	s=korg; t=1797869440;
+	bh=eGnCA5E/glhOoCBfJZXaxcookVHgZPmth1MLhVxzB0E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dFISg/aReslf/xS7DV/z368UJCYkC9fb/fhhbxbpMmSQSPukMjyVTlt7+PRXVnYU1
-	 AgT+NoxEogmnRXCVkQdJ4jlg9fyEPSr/qz6RYhdL9DdyviJAf0yNpNdcgqskkVnG0w
-	 9ySzuO5yWfnb85TjWEymGthknyIht1Wj8zw7sUrc=
+	b=nPXR3yZrrXlSwNRp9/J0QflclY6q/gaZAddHp7stmKoO5GGNxm30Oigs4r7lrPCXm
+	 sKe8NLuXmSDxf6Pr6lIS76SFx8hbkJcVEZfxaZNTZth9mrUB1Of/khw9pZj4hsoNwn
+	 IFbpyTwyPnFuMhMXWN3yKaFlbV+zSSqG7qsdE5aY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Syh-Xiong <1850029304@qq.com>,
+	Ayush Kumar <ayushkumar2.0ds@gmail.com>,
 	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 6.18 037/336] hwmon: (adt7462) Handle TOCTOU in fan_show()
-Date: Mon, 21 Dec 2026 16:49:38 +0100
-Message-ID: <20261221155104.185441028@linuxfoundation.org>
+Subject: [PATCH 6.18 038/336] hwmon: (lm93) fix out-of-bounds read of lm93_interval_map
+Date: Mon, 21 Dec 2026 16:49:39 +0100
+Message-ID: <20261221155104.210817156@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -67,81 +67,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Syh-Xiong <1850029304@qq.com>
+From: Ayush Kumar <ayushkumar2.0ds@gmail.com>
 
-commit 4e0acf8baf5f42b29bdbe4ef6fbc95b3a8cdb7fc upstream.
+commit 06a514a3a8002195be545e99c5b9e9208a955e3e upstream.
 
-fan_show() checks data->fan[attr->index] with FAN_DATA_VALID() and then
-reads it again in FAN_PERIOD_TO_RPM(). Since adt7462_update_device()
-releases data->lock before returning, a concurrent refresh can change
-the value in between. If it becomes 0 after the check, the division in
-FAN_PERIOD_TO_RPM() causes a divide error.
+LM93_INTERVAL_FROM_REG() indexes lm93_interval_map[], which has 10
+entries, with a 4-bit field of the PROCHOT interval register. A value
+of 10 to 15 reads past the table, and prochot1_interval and
+prochot2_interval report whatever follows it in kernel memory:
 
-Copying the value into a plain local variable is not sufficient: the
-compiler may still reload data->fan[attr->index], and the unsynchronized
-accesses to data->fan[] and data->fan_enabled remain KCSAN data races.
+  UBSAN: array-index-out-of-bounds in drivers/hwmon/lm93.c:706:26
+  index 11 is out of range for type 'int [10]'
 
-Use READ_ONCE() in fan_show() to take a single snapshot of
-data->fan[attr->index] and use that snapshot for both validation and
-conversion. Mark the corresponding updates to data->fan[] and
-data->fan_enabled in adt7462_update_device() with WRITE_ONCE(), and use
-READ_ONCE() in fan_enabled() to match the readers. This prevents the
-compiler from reloading or tearing the shared values and addresses the
-data races.
+With the register at 0xfb the two files read 1685091679 and 7105653.
 
-Fixes: c0b4e3ab0c76 ("adt7462: new hwmon driver")
+Report the longest interval for the values the table does not cover.
+
+Found by running the driver against random register contents with
+UBSAN enabled, and checked with the register set to 0xfb: 37200 for
+both, and no UBSAN report.
+
+Tested on Linux 6.8 with a simulated chip only, not on hardware.
+
+The patch was written with the help of an AI coding assistant (Claude),
+which also found the bug with a test harness that runs the driver's
+own source against simulated chips.
+
+Fixes: e46957edfb85 ("hwmon: Add LM93 support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Syh-Xiong <1850029304@qq.com>
-Link: https://patch.msgid.link/tencent_A3757CA1B21FE693C44DA1C45FAE727CC805@qq.com
-[groeck: Alignment fix]
+Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
+Link: https://patch.msgid.link/20261211202757.72180-1-ayushkumar2.0ds@gmail.com
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/adt7462.c |   14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ drivers/hwmon/lm93.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/drivers/hwmon/adt7462.c
-+++ b/drivers/hwmon/adt7462.c
-@@ -695,11 +695,9 @@ static struct adt7462_data *adt7462_upda
- 	}
+--- a/drivers/hwmon/lm93.c
++++ b/drivers/hwmon/lm93.c
+@@ -703,7 +703,8 @@ static int lm93_interval_map[10] = {
  
- 	for (i = 0; i < ADT7462_FAN_COUNT; i++)
--		data->fan[i] = adt7462_read_word_data(client,
--						ADT7462_REG_FAN(i));
-+		WRITE_ONCE(data->fan[i], adt7462_read_word_data(client, ADT7462_REG_FAN(i)));
- 
--	data->fan_enabled = i2c_smbus_read_byte_data(client,
--					ADT7462_REG_FAN_ENABLE);
-+	WRITE_ONCE(data->fan_enabled, i2c_smbus_read_byte_data(client, ADT7462_REG_FAN_ENABLE));
- 
- 	for (i = 0; i < ADT7462_PWM_COUNT; i++)
- 		data->pwm[i] = i2c_smbus_read_byte_data(client,
-@@ -989,7 +987,7 @@ static ssize_t alarm_show(struct device
- 
- static int fan_enabled(struct adt7462_data *data, int fan)
+ static int LM93_INTERVAL_FROM_REG(u8 reg)
  {
--	return data->fan_enabled & (1 << fan);
-+	return READ_ONCE(data->fan_enabled) & (1 << fan);
+-	return lm93_interval_map[reg & 0x0f];
++	return lm93_interval_map[min_t(u8, reg & 0x0f,
++				       ARRAY_SIZE(lm93_interval_map) - 1)];
  }
  
- static ssize_t fan_min_show(struct device *dev,
-@@ -1041,13 +1039,15 @@ static ssize_t fan_show(struct device *d
- {
- 	struct sensor_device_attribute *attr = to_sensor_dev_attr(devattr);
- 	struct adt7462_data *data = adt7462_update_device(dev);
-+	u16 fan;
- 
-+	fan = READ_ONCE(data->fan[attr->index]);
- 	if (!fan_enabled(data, attr->index) ||
--	    !FAN_DATA_VALID(data->fan[attr->index]))
-+	    !FAN_DATA_VALID(fan))
- 		return sprintf(buf, "0\n");
- 
- 	return sprintf(buf, "%d\n",
--		       FAN_PERIOD_TO_RPM(data->fan[attr->index]));
-+		       FAN_PERIOD_TO_RPM(fan));
- }
- 
- static ssize_t force_pwm_max_show(struct device *dev,
+ /* round up to nearest match */
 
 
