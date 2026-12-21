@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874086;
-	b=E9o9pTCasn5V4aTVEe5JsrwKWbvmcmi+qM6R88UukDtVmh9aiZOsIBkcVripLoLJnMJj
-	 oMrKQTYNKj/7O/NuV/I7vS4BT+r5Aov1E3ZzwYk2EUfF4JP5Qm5xS5PR/IayFH1zq4nqy
-	 grvI5FWw27iG0j5WjDm9wXBK7Le9XC0absAx7tdt0cl3gagC4zd2/KoEjztf3kbzy/3YS
-	 FGp2p7l+nGK6MMYzqaPMPsCk76xCNm6OP2DiQXVApeLMgG7ByQX8J8G2vOwGccJM9d+s2
-	 ZnRP0dj54VFiwLhlOXefh3l3mi2NLZ4hKMFU22NXXT+uzOwdMh7XG69OdiL/EAfLmPw==
+	t=1797874087;
+	b=o+cj6FPXyOMtYLVxjQ/pE1vKwF/y2X0gCC33Mvw2kqkhqT1USn0g7PN3Y1sj3O65wOgR
+	 l4669g5fLzwP6pQWJ+EWpnf6CCOMiraqA7zBM3h6GLtTe9zm79oipPEGYIF2TLyxH0k+k
+	 5ZdBW8zrrL+gvBRC4XAXruJo5twm8BjEXXVh4GTR9X4eqE1JIUAsy7iXreP1RZjGof1bn
+	 W2ZWlctiOSnOCcSWEGaeMc5wNBt56ErdkxKhQpI9dCvSywoIWfmf1goLKmYF4WVUAb1L1
+	 lbLPl2rOAgV1Ggv/wNIc3g0vkgZDZAFmOGj/0RT7PxelbpXh4lQjJqxgS9uE5QdnAtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874086;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874087;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=gGw+5AzvVXv9UeMmsg12HtQCxM0i9nHo1sB8AaPrQp4=;
-	b=sWh8FBLhDewJFR3vOi0a4zDwKZ5AnG5uRqUe4UORVt0ZAZiQnb3r0L5/rKKZUmBZ7JEy
-	 TR6TBqvlMrstu9psEtGrTNWd+UID9fxAo8g6iA4ob44yNh1WfTb5QgaDgzxGi5ry65/rE
-	 GI3uyAgv75T5mkUDIobCYPVuGg5iEeLvuhfJCvG4tsua0ABoRhQqryTe+p8EkPv+Wypbm
-	 OUMNc5s2IUIsNOcjJ/7v4JGK258d5/UcKCB4g6jMe3v/YgmrSWkyiG9FIs+kLsyl8Nqwf
-	 Mikw0MQqDooKo2lfsMt6evhIg5isJt2VnOVp1VB3VUAGowT1oyWHBGAZ+wEu1x4500Q==
+	bh=cbywxld6l7pWwvZuyqPhvdRUl+x7XoJVLxOJX44c6r4=;
+	b=VXsb/PPfniKGZbgU/QrYNhG66ugk9F1t8nkmo0Vga1VINcEFH6rq5T2w58LKAJi/Ghsp
+	 jbSz2ke858kqXH5u2Nq6LkQQg1EdjI+GyNZvKi6+hmcxU5s7pBPkqXf/i4DOTpptDwNPG
+	 OxUhf3NkbMYq3pszk8bpBuQc3DhaOdK/RLwXERXnEnZDdktE/utiuPugxh7Q2YVMYAhZR
+	 Ku4rr3A8BZFxhsjCw40KdsdkyEGPDWcWh7n98EMVt9URNzSw12ZJRXhhXt5ixv6pBtdE+
+	 6F8b1V5VP7EqYQt5n/wQCmvKkChUvD4JNvXH2zwt8qu8KiCEkTrdPeA9OFDvV0OiQZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SluTPHQo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BZYmbC1h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9D0660E0E59;
-	Mon, 21 Dec 2026 17:28:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE6C46091243;
+	Mon, 21 Dec 2026 17:28:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SluTPHQo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 225221F000DD;
-	Mon, 21 Dec 2026 17:28:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BZYmbC1h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83D991F000D9;
+	Mon, 21 Dec 2026 17:28:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874086;
-	bh=gGw+5AzvVXv9UeMmsg12HtQCxM0i9nHo1sB8AaPrQp4=;
+	s=k20260515; t=1797874087;
+	bh=cbywxld6l7pWwvZuyqPhvdRUl+x7XoJVLxOJX44c6r4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SluTPHQoNdU7EQ6D1kTQBHS3l0LNYYMdJNqm6zLFlDNV0mNjubNc2OyubZsmG0o70
-	 V7WBjSvtCQirszqUTfSti0VMiHcsO2OkkgzEZmmAiGgYIU8F5Toku6gQnc5+Tfmu7T
-	 kysHOXjIHpxD7gf/qvzCGzCQ46tA+qTATv3kyxGv81w7N4wbv+usHnVRnXOCD7a1lx
-	 8CAgrKkrqKsWDCRYaFiWdm8jYG/hesp7CVXUXhcHH4vDonOtYIGNAmh0yEP6qxiVZC
-	 yKRc5YEle/x3GFVRzDv3fGhCbs/IGVmeDVN3eHVIBHmJHg6MnlSRL3IHCJ26VQsd5y
-	 4Mpqz5Tk4FVfQ==
+	b=BZYmbC1hwhLfuIFpurTflAniau4UwUzfOk2DNgIwfltEhd5Fj8XWEw57QlTi0bM2t
+	 wNRQaqvQ7t8zNaAsYonfFUm64X11QHZEgryNbFNNLfRhXoC/i+/KMJjaCFwlH1fTF8
+	 HQAP9PkbgbFXAlBTyGJT/FG21UWIURDtNUWV6vEzcGMuYrVk8tthM6OIRK+GRjN9km
+	 CLcmS2yshoa+clxbOiUEfF9cXUiZh3YFR9hWEQ19BFe8+YCuwcMdBgxe68054XSctQ
+	 naaSjwVXGJcXg/ulEahkXtsSsmiK7ndEgCW/AITbWVWKcmITStDQD+RCGZ1lXzDl3U
+	 tXNQaMvh1ctuw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mika Westerberg <mika.westerberg@linux.intel.com>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	andreas.noever@gmail.com,
-	michael.jamet@intel.com,
-	YehezkelShB@gmail.com,
-	linux-usb@vger.kernel.org,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] thunderbolt: Do not WARN about already disabled interrupt on polled rings
-Date: Mon, 21 Dec 2026 11:56:27 -0500
-Message-ID: <20261221171316.1184659-472-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: codecs: max98090: Move mclk acquisition to the i2c probe
+Date: Mon, 21 Dec 2026 11:56:28 -0500
+Message-ID: <20261221171316.1184659-473-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,353 +72,324 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit ea958a19076769ed2bc82efccc0168819e437d57 ]
+[ Upstream commit bf4379a7195ea1133cb0672b94878c65419aa5b9 ]
 
-With ->start_poll it is possible that the ring is actually already
-disabled before tb_ring_stop() is called. This is expected behaviour so
-there is no point warning about that.
+component->dev is the underlying i2c device whose devres is only
+released on physical device removal, not on ASoC card unbind. Getting
+the codec clock with devm_clk_get(component->dev, ...) in the component
+probe therefore leaks a clk reference on every card bind/unbind cycle.
 
-Assisted-by: LLM
-Signed-off-by: Mika Westerberg <mika.westerberg@linux.intel.com>
+Move the devm_clk_get() to max98090_i2c_probe() so the clk reference is
+tied to the physical device lifetime.
+
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Link: https://patch.msgid.link/20260923061305.4041197-14-chancel.liu@oss.nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `ea958a190767` to the checked-out v7.3.6 tree.** Its
-Thunderbolt networking driver already uses a polled RX ring. During
-normal teardown, that ring can still be running with its interrupt
-legitimately masked. The current code issues a false `dev_WARN()` in
-that state. The patch applies cleanly and suppresses exactly that
-warning. This matters particularly on systems configured with
-`panic_on_warn=1`, where the warning can turn a network-interface
-shutdown into a kernel panic. [Local interrupt
-handler](/home/sasha/linux-cve/drivers/thunderbolt/nhi.c:404) · [Local
-teardown path](/home/sasha/linux-cve/drivers/net/thunderbolt/main.c:996)
-· [Kernel warning policy](/home/sasha/linux-cve/Documentation/admin-
-guide/sysctl/kernel.rst:893)
+**Backport `bf4379a7195e` to the checked-out Linux v7.3.6 tree
+(`1a0388846138`).** Each successful card rebind acquires another `mclk`
+handle while the previous handle remains attached to the I²C device.
+Moving the lookup to I²C probe gives the codec one handle for the
+lifetime of that driver binding. The patch applies cleanly, the patched
+driver compiles, and a mocked callback test verified one lookup across
+four card bind/unbind cycles. Physical MAX98090 operation remains
+untested.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `thunderbolt`. Action “Do not WARN.” The
-  stated intent is to suppress the already-disabled interrupt warning
-  when stopping a polled ring.
-- **1.2 Record:** The complete trailer list is `Assisted-by: LLM` and
-  `Signed-off-by: Mika Westerberg <mika.westerberg@linux.intel.com>`.
-  The commit carries no other trailers.
-- **1.3 Record:** The author explains that `start_poll` can leave the
-  interrupt disabled before `tb_ring_stop()` runs. The symptom
-  identified in the message is the warning. The message gives no
-  affected version, crash trace, reproducer, or independent test result.
-  [Original submission and thread](https://lore-
-  kernel.gnuweeb.org/linux-
-  usb/20260903123455.2048076-1-mika.westerberg@linux.intel.com/T/)
-- **1.4 Record:** This is an explicit diagnostic correctness fix. The
-  distinction is between the **ring running** and its **interrupt being
-  enabled**. The former can hold while polling has cleared the latter.
-  [Polling path](/home/sasha/linux-cve/drivers/thunderbolt/nhi.c:404) ·
-  [Ring stop](/home/sasha/linux-cve/drivers/thunderbolt/nhi.c:769)
+- **1.1 Record:** Subsystem `ASoC: codecs: max98090`. Action `Move`. The
+  stated intent is to acquire the master clock during I²C probe.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Chancel Liu
+  <chancel.liu@nxp.com>`, `Link: https://patch.msgid.link/20260923061305
+  .4041197-14-chancel.liu@oss.nxp.com`, and `Signed-off-by: Mark Brown
+  <broonie@kernel.org>`. There are no reporter, tester, reviewer,
+  acknowledgment, `Fixes`, or stable trailers.
+- **1.3 Record:** The author describes a clock reference accumulating
+  each time the card binds while the codec stays bound to I²C. The
+  message gives the trigger and ownership error. It reports no crash,
+  audio failure, or affected version.
+- **1.4 Record:** The subject sounds like code movement, but the body
+  identifies a concrete resource leak. Moving the call changes how often
+  it allocates a clock handle. [Original submission](https://patch.msgid
+  .link/20260923061305.4041197-14-chancel.liu@oss.nxp.com)
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file, `drivers/thunderbolt/nhi.c`, with 13
-  insertions and 4 deletions. The single hunk changes
-  `ring_interrupt_active()`.
-- **2.2 Record:** Previously, `new == old` always warned. The hunk adds
-  the guard `active || !ring->start_poll`. An already-enabled interrupt
-  still warns on enable. An already-disabled interrupt still warns on
-  disable for a ring without a polling callback. A disable on an
-  already-masked callback-polled ring is the sole case whose warning
-  changes.
-- **2.3 Record:** The bug is an incorrect state check on the normal stop
-  path. The interrupt handler deliberately clears the same enable bit
-  that stop later reads. Applying the disable mask again therefore
-  produces `new == old`. [Mask operation](/home/sasha/linux-
-  cve/drivers/thunderbolt/nhi.c:388) · [Register
-  comparison](/home/sasha/linux-cve/drivers/thunderbolt/nhi.c:132)
-- **2.4 Record:** The change is narrow and the predicate is correct for
-  the documented polling contract. The residual diagnostic risk is that
-  an interrupt disabled for some *other* reason on a callback-polled
-  ring also becomes quiet at stop. The separate warning for stopping an
-  already-stopped ring still fires. [RX allocation
-  contract](/home/sasha/linux-cve/drivers/thunderbolt/nhi.c:636) ·
-  [Double-stop check](/home/sasha/linux-
-  cve/drivers/thunderbolt/nhi.c:775)
+- **2.1 Record:** One file, `sound/soc/codecs/max98090.c`, with five
+  lines added and five removed. The two hunks modify `max98090_probe()`
+  and `max98090_i2c_probe()`.
+- **2.2 Record:** The first hunk removes the lookup and deferred-probe
+  check from component initialization. The second inserts them after
+  successful regmap setup and before IRQ request and component
+  registration. `-EPROBE_DEFER` now defers the I²C probe. Other clock
+  lookup errors still allow initialization to proceed.
+- **2.3 Record:** This fixes a resource-lifetime mismatch. A successful
+  `devm_clk_get()` adds a managed release record to the I²C device. Card
+  teardown calls `max98090_remove()`, which cancels work and clears the
+  component pointer. The I²C device retains the clock release record,
+  and the next card bind allocates another. [Codec remove
+  callback](/home/sasha/linux-cve/sound/soc/codecs/max98090.c:2527) ·
+  [Managed clock acquisition and release](/home/sasha/linux-
+  cve/drivers/clk/clk-devres.c:12)
+- **2.4 Record:** The move is surgical. The lookup uses the same device
+  and clock name, and both clock consumers already guard error pointers.
+  One timing difference matters for risk assessment: after a non-
+  deferred lookup error, subsequent card binds reuse that result until
+  the I²C driver is reprobed. [Bias handling](/home/sasha/linux-
+  cve/sound/soc/codecs/max98090.c:1769) · [Clock-rate
+  handling](/home/sasha/linux-cve/sound/soc/codecs/max98090.c:2030)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame traces the equality check to `16603153666d`,
-  first released in v3.17. `4ffe722eefcb` introduced callback polling.
-  Its original handler mistakenly unmasked the interrupt, and
-  `74657181e7c4` corrected that operation to mask it. Both polling
-  commits first appeared in the v4.15 release, which also had the
-  networking RX callback and teardown path. This dates the relevant
-  interaction to v4.15. All three commits are ancestors of local `HEAD`.
-- **3.2 Record:** The candidate has no `Fixes:` target. Inspecting the
-  historical masking correction directly established when the expected
-  already-disabled state became possible.
-- **3.3 Record:** Recent local NHI history includes `f5cb175ed728`,
-  which made interrupts optional, and `96ff396e6e0e`, which changed ring
-  lock classes. Neither corrects this warning. Upstream submitted the
-  candidate as patch 1 of 4. [Series thread](https://lore-
-  kernel.gnuweeb.org/linux-
-  usb/20260903123455.2048076-1-mika.westerberg@linux.intel.com/T/)
-- **3.4 Record:** Mika Westerberg is a listed maintainer of both the
-  Thunderbolt and Thunderbolt networking drivers. He authored the
-  polling implementation, its masking correction, and the recent
-  optional-interrupt change. [MAINTAINERS](/home/sasha/linux-
-  cve/MAINTAINERS:27224)
-- **3.5 Record:** The patch references no prerequisite commit. The
-  polling callback, interrupt mask helper, and stop path all exist
-  locally. The later series patches are unnecessary for this fix.
+- **3.1 Record:** `b10ab7b838bd` introduced the managed clock lookup in
+  codec probe, first released in **v3.16**. Blame attributes the present
+  `component->dev` spelling to `4c66b9d165e0`, the codec-to-component
+  conversion. The original driver also registered the codec with
+  `&i2c->dev`.
+- **3.2 Record:** The candidate has no `Fixes:` target. A path-limited
+  history search independently identified `b10ab7b838bd`, and an
+  ancestry check confirmed it is in local `HEAD`.
+- **3.3 Record:** Local commit `a792ce0fad61` added the `IS_ERR()` guard
+  at the same lookup. It left acquisition in component probe. The
+  candidate carries that guard forward. An upstream DAI-format change
+  accounts for the line offsets between the candidate and this checkout.
+- **3.4 Record:** Chancel Liu is a recurring ASoC contributor. Local
+  author history includes `4c51a83a4fe8` on MCLK management and
+  `d091132889c1` on clock behavior after resume. Mark Brown, the second
+  signatory, is a listed ASoC maintainer.
+  [Maintainers](/home/sasha/linux-cve/MAINTAINERS:25662)
+- **3.5 Record:** The fix is standalone. Both callbacks, the private
+  `mclk` field, and the guarded lookup exist locally. The other codec
+  patches in the series supply no code this change uses.
 
 ### Phase 4 — Mailing lists
 
-- **4.1 Record:** `b4 dig` returned archive errors for the normal,
-  revision, and recipient lookups. I recovered the September 3
-  submission through `lei` and the public archive mirror. Its Git patch
-  ID exactly matches the commit. I found one posted revision, no direct
-  replies to patch 1, and a September 10 series reply from Westerberg
-  confirming upstream application. The thread contains no NAK, request
-  for changes, or stable nomination. [Archived discussion](https://lore-
-  kernel.gnuweeb.org/linux-
-  usb/20260903123455.2048076-1-mika.westerberg@linux.intel.com/T/)
-- **4.2 Record:** The patch went to `linux-usb`, with Yehezkel Bernat,
-  Lukas Wunner, Andreas Noever, and Mika Westerberg copied. Bernat and
-  Noever are listed Thunderbolt maintainers. The thread records no
-  independent review or test endorsement for patch 1. [Mail
-  headers](https://lore-kernel.gnuweeb.org/linux-
-  usb/20260903123455.2048076-1-mika.westerberg@linux.intel.com/T/) ·
-  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:27224)
-- **4.3 Record:** There is no linked bug report. A separate report about
-  an already-disabled interrupt describes an AMD host-interface
-  **reset**. It does not establish an occurrence of this polling case. I
-  could not verify a field incident or affected-user count for the
-  candidate. [Reset-related report](https://lists.openwall.net/linux-
-  kernel/2026/09/02/1474)
-- **4.4 Record:** Patches 2–4 clean up register indexing, introduce a
-  shadow interrupt mask, and enable RX callback polling in USB4STREAM.
-  The cover letter identifies Thunderbolt networking as an existing
-  consumer. Local source confirms that distinction. [Cover
-  letter](https://lore-kernel.gnuweeb.org/linux-
-  usb/20260903123455.2048076-1-mika.westerberg@linux.intel.com/T/) ·
-  [Local networking RX allocation](/home/sasha/linux-
-  cve/drivers/net/thunderbolt/main.c:975) · [Local USB4STREAM RX
-  allocation](/home/sasha/linux-cve/drivers/thunderbolt/stream.c:604)
-- **4.5 Record:** The stable-archive subject search for `thunderbolt`,
-  `polled`, and `rings` returned zero matches. I found no stable-
-  specific nomination or objection. Discussions under unrelated subjects
-  remain unverified.
+- **4.1 Record:** `b4 dig` matched the patch by patch ID. It found v1 on
+  September 21 and v2 on September 23, 2026. The MAX98090 diffs are
+  identical. The subject gained the `codecs:` prefix after series
+  review. The retrieved threads contain no MAX98090-specific objection,
+  NAK, or stable nomination. [v1
+  submission](https://lists.openwall.net/linux-kernel/2026/09/21/1294) ·
+  [v2 submission](https://patch.msgid.link/20260923061305.4041197-14-
+  chancel.liu@oss.nxp.com)
+- **4.2 Record:** The v2 recipients included both ASoC maintainers, Mark
+  Brown and Liam Girdwood, as well as `linux-sound` and `linux-kernel`.
+  Brown acknowledged applying the series upstream. No individual
+  `Reviewed-by` for MAX98090 was found. [Maintainer
+  reply](https://lore.kernel.org/linux-
+  sound/179016644123.322763.10859857651424691180.b4-ty@b4/)
+- **4.3 Record:** The commit link leads to the patch submission. The
+  author explicitly says the individual codecs were assessed by source
+  inspection and that the underlying lifetime pattern was observed on
+  WM8962 hardware. The archive supplies neither a MAX98090 hardware
+  report nor an affected-user count. [Series cover
+  letter](https://lists.openwall.net/linux-kernel/2026/09/23/611)
+- **4.4 Record:** This is patch 13 of 21. Adjacent patches make
+  analogous clock moves in RT5682S and MAX98095, each in its own driver.
+  The MAX98090 patch applies independently. [Series
+  contents](https://lists.openwall.net/linux-kernel/2026/09/23/611)
+- **4.5 Record:** The stable archive mirror returned no exact subject or
+  SHA match. A broader search returned one unrelated release diff. I
+  found no stable-specific technical objection or nomination in those
+  results. [Stable archive search](https://lore-
+  kernel.gnuweeb.org/stable/?q=max98090+mclk+acquisition)
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** The sole modified function is
-  `ring_interrupt_active()`. No function is added.
-- **5.2 Record:** It has two direct callers. `tb_ring_start()` passes
-  `true` and `tb_ring_stop()` passes `false`. Both hold the NHI and ring
-  locks and skip the helper for `RING_FLAG_NO_INTERRUPT`.
-  [Start](/home/sasha/linux-cve/drivers/thunderbolt/nhi.c:659) ·
-  [Stop](/home/sasha/linux-cve/drivers/thunderbolt/nhi.c:769)
-- **5.3 Record:** The helper obtains the bit from
-  `ring_interrupt_index()`, reads the register with `ioread32()`, checks
-  the warning condition, then uses `iowrite32()` to enable or
-  `nhi_mask_interrupt()` to disable. The patch changes only the decision
-  to call `dev_WARN()`. [Helper implementation](/home/sasha/linux-
-  cve/drivers/thunderbolt/nhi.c:77)
-- **5.4 Record:** Both the MSI-X handler and the MSI work path reach
-  `__ring_interrupt()`. For networking RX, it masks the interrupt before
-  `tbnet_start_poll()` schedules NAPI. `tbnet_poll()` can return on
-  budget exhaustion before reaching `tb_ring_poll_complete()`, which
-  unmasks the interrupt. On interface shutdown, `tbnet_stop()` disables
-  NAPI and calls `tbnet_tear_down()`, which stops the connected RX ring.
-  That establishes a local path to the warning without assuming
-  concurrent unsynchronized register writes. [IRQ
-  path](/home/sasha/linux-cve/drivers/thunderbolt/nhi.c:452) · [MSI
-  work](/home/sasha/linux-cve/drivers/thunderbolt/nhi.c:938) · [NAPI
-  completion](/home/sasha/linux-cve/drivers/net/thunderbolt/main.c:919)
-  · [Connected teardown](/home/sasha/linux-
-  cve/drivers/net/thunderbolt/main.c:378)
-- **5.5 Record:** The local control, DMA-test, and USB4STREAM RX
-  allocations pass a null polling callback. TX allocation also supplies
-  a null callback. Their duplicate-disable diagnostics are preserved.
-  [Control](/home/sasha/linux-cve/drivers/thunderbolt/ctl.c:677) · [DMA
-  test](/home/sasha/linux-cve/drivers/thunderbolt/dma_test.c:176) ·
-  [USB4STREAM](/home/sasha/linux-cve/drivers/thunderbolt/stream.c:604) ·
-  [TX](/home/sasha/linux-cve/drivers/thunderbolt/nhi.c:620)
+- **5.1 Record:** The modified functions are the codec component probe
+  `max98090_probe()` and the I²C driver probe `max98090_i2c_probe()`.
+  Both are registered callbacks. [Component callback](/home/sasha/linux-
+  cve/sound/soc/codecs/max98090.c:2553) · [I²C
+  callback](/home/sasha/linux-cve/sound/soc/codecs/max98090.c:2714)
+- **5.2 Record:** Card bind reaches the codec through
+  `snd_soc_bind_card()` → `soc_probe_link_components()` →
+  `soc_probe_component()` → `snd_soc_component_probe()` →
+  `max98090_probe()`. Separately, `i2c_device_probe()` invokes the I²C
+  driver's `.probe`. [Card bind](/home/sasha/linux-cve/sound/soc/soc-
+  core.c:2063) · [Component dispatch](/home/sasha/linux-
+  cve/sound/soc/soc-component.c:328) · [I²C dispatch](/home/sasha/linux-
+  cve/drivers/i2c/i2c-core-base.c:593)
+- **5.3 Record:** Component registration passes `&i2c->dev` through to
+  `snd_soc_component_alloc()`, which assigns it to `component->dev`.
+  With the common clock framework, successful lookup allocates a
+  consumer and takes a clock-core reference. The managed release
+  callback calls `clk_put()`. The I²C core releases the device’s
+  resource group on probe failure or driver removal. [Device
+  assignment](/home/sasha/linux-cve/sound/soc/soc-component.c:32) ·
+  [Clock consumer allocation](/home/sasha/linux-
+  cve/drivers/clk/clk.c:4261) · [I²C resource group](/home/sasha/linux-
+  cve/drivers/i2c/i2c-core-base.c:582)
+- **5.4 Record:** Rockchip Veyron provides a concrete path. Its device
+  tree connects the sound card to a MAX98090 with a named `mclk`, and
+  its machine driver registers the card against the platform device.
+  Unbinding that driver tears down the card while the separate I²C codec
+  can stay bound. The standard driver bind/unbind attributes are owner-
+  writable, mode `0200`. [Board wiring](/home/sasha/linux-
+  cve/arch/arm/boot/dts/rockchip/rk3288-veyron-analog-audio.dtsi:10) ·
+  [Card registration](/home/sasha/linux-
+  cve/sound/soc/rockchip/rockchip_max98090.c:435) · [Sysfs
+  permissions](/home/sasha/linux-cve/drivers/base/bus.c:235)
+- **5.5 Record:** Local MAX98095 has the same component-probe lookup
+  pattern. Local MAX98088 provides an example of acquiring `mclk` from
+  I²C probe. [MAX98095](/home/sasha/linux-
+  cve/sound/soc/codecs/max98095.c:1994) · [MAX98088](/home/sasha/linux-
+  cve/sound/soc/codecs/max98088.c:1744)
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to this checkout
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, commit
-  `1a0388846138`. The checked-out source contains both the unconditional
-  warning and the deliberate polling mask. [Warning](/home/sasha/linux-
-  cve/drivers/thunderbolt/nhi.c:142) · [Polling mask](/home/sasha/linux-
-  cve/drivers/thunderbolt/nhi.c:409)
-- **6.2 Record:** `git apply --check --index --verbose` accepted the
-  upstream patch with a one-line offset. No edit was required. The
-  patched local `nhi.c` also compiled to an x86-64 kernel object in a
-  temporary build.
-- **6.3 Record:** Local history contains `9f9666e65359`, which corrected
-  Intel hardware masking after an **already-enabled** warning. The local
-  source still contains the unconditional **already-disabled** check
-  addressed here. No equivalent local fix was found.
+- **6.1 Record:** `git describe HEAD` reports `v7.3.6`, and the Makefile
+  confirms `7.3.6`. The old lookup is present at line 2426. [Local
+  lookup](/home/sasha/linux-cve/sound/soc/codecs/max98090.c:2426)
+- **6.2 Record:** `git apply --check --verbose` passed against both the
+  working tree and index. Each hunk applied with a 25-line offset. The
+  unchanged upstream patch also applied to an isolated source copy and
+  compiled with `CONFIG_SND_SOC_MAX98090=y` and `CONFIG_COMMON_CLK=y`.
+- **6.3 Record:** The local guard fix is present, and the component
+  probe still reacquires the clock. File history and source inspection
+  found no equivalent lifetime fix.
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL.** This affects the USB4/Thunderbolt
-  native host interface. The verified local consumer is networking over
-  a Thunderbolt or USB4 cable. [Driver Kconfig](/home/sasha/linux-
-  cve/drivers/thunderbolt/Kconfig:2) · [Networking
-  Kconfig](/home/sasha/linux-cve/drivers/net/thunderbolt/Kconfig:2)
-- **7.2 Record:** The subsystem is active. The latest 20 local subsystem
-  history entries include ring locking, USB4STREAM, XDomain, tunnel
-  teardown, and device-specific changes. The warning and polling
-  behavior themselves predate this recent activity.
+- **7.1 Record:** **PERIPHERAL** in impact scope. This is a hardware-
+  specific ALSA SoC codec driver. Its I²C table covers MAX98090 and
+  MAX98091. [Device IDs](/home/sasha/linux-
+  cve/sound/soc/codecs/max98090.c:2576)
+- **7.2 Record:** The codec subsystem is active. The latest 20 local
+  `sound/soc/codecs/` commits include clock, runtime-PM, and GPIO fixes.
+  The history of this lookup nevertheless traces back to 2014.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The verified affected population is users of connected
-  Thunderbolt networking with `CONFIG_USB4_NET`, which depends on `USB4`
-  and `INET`. The `.config` in this workspace disables USB4. The
-  backport decision concerns the configurations supported by the
-  checked-out source. [Networking Kconfig](/home/sasha/linux-
-  cve/drivers/net/thunderbolt/Kconfig:2)
-- **8.2 Record:** The trigger is stopping a running callback-polled RX
-  ring while its interrupt bit is clear. This depends on ordering and is
-  not inevitable on every shutdown. Administrative interface-down is a
-  verified userspace entry point and requires `CAP_NET_ADMIN` through
-  rtnetlink. Trigger frequency and an unprivileged trigger are
-  unverified. [Link permission check](/home/sasha/linux-
-  cve/net/core/rtnetlink.c:7068) · [Network device stop
-  callback](/home/sasha/linux-cve/drivers/net/thunderbolt/main.c:1288)
-- **8.3 Record:** **MEDIUM** under default warning policy: a false
-  kernel warning and backtrace. **CRITICAL** when `panic_on_warn=1`:
-  `dev_WARN()` expands to `WARN(1, ...)`, and the warning handler calls
-  `panic()` under that policy. This is a verified conditional
-  consequence. No field panic was verified. [Warning
-  macro](/home/sasha/linux-cve/include/linux/dev_printk.h:271) · [Panic
-  check](/home/sasha/linux-cve/kernel/panic.c:528)
-- **8.4 Record:** Benefit is meaningful for affected networking users
-  and high on panic-on-warning systems. Regression risk is very low. The
-  change narrows one diagnostic, and the tests below verified the same
-  register operation in every case.
+- **8.1 Record:** Affected systems use this driver and successfully
+  obtain a codec `mclk`. Veyron is a verified in-tree example. A failed
+  lookup frees its temporary managed record. [Clock error
+  path](/home/sasha/linux-cve/drivers/clk/clk-devres.c:50)
+- **8.2 Record:** Accumulation requires repeated component probes during
+  one I²C binding. Ordinary PCM playback does not invoke the
+  acquisition. An administrator can reach the path through machine-
+  driver rebinding. Field frequency and an unprivileged trigger are
+  unverified.
+- **8.3 Record:** **MEDIUM severity.** Each extra successful bind
+  retains a clock consumer, a core reference, and a managed allocation
+  until I²C teardown. Growth follows the number of rebinds. The
+  available evidence establishes resource consumption without
+  establishing a panic, hang, or audio outage.
+- **8.4 Record:** **Moderate benefit, low regression risk.** The change
+  eliminates repeatable resource growth on affected hardware. The main
+  behavior change is earlier clock lookup. The mocked test exercised
+  success, an absent clock, and deferred probe. Physical clock-provider
+  timing remains unverified.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-- **9.1 Record:** In favor are a reachable local false warning, a
-  conditional panic, an exact upstream patch match, a clean apply, and
-  successful build and predicate tests. The counterweights are the
-  limited hardware population and reduced diagnostic coverage if a
-  polled ring’s interrupt was cleared for some unrelated reason.
-  Hardware reproduction, field frequency, and independent runtime
-  testing remain unverified.
-- **9.2 Record:** The six requested criteria assess as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:6)
+- **9.1 Record:** Evidence for backporting includes the verified
+  ownership mismatch, a concrete board configuration, clean application,
+  a successful build, and callback testing. The case against is limited
+  to the narrower rebind trigger, the change in lookup timing, and the
+  lack of MAX98090 hardware testing. Field incidence remains unknown.
+- **9.2 Record:** Applying the local [stable kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:7) gives the following results.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The polling contract explains
-the state. The patched object compiled, and all eight warning-state
-combinations passed a focused test. |
-| Fixes a real user-visible bug | PASS | Connected network teardown
-reaches the erroneous warning check. |
-| Important issue | PASS | A normal teardown can issue a kernel
-backtrace and can panic a system configured to panic on warnings. |
-| Small and contained | PASS | One hunk, one function, 13 additions and
-4 deletions. |
-| No new feature or API | PASS | Only the warning predicate changes. |
-| Applies to this tree | PASS | The upstream diff applied to v7.3.6
-without edits. |
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Device ownership and release
+  paths verified. Patched object compiled and mocked callbacks passed.
+  Hardware testing remains open. |
+  | Fixes a real bug | PASS | Each extra successful component probe adds
+  a clock handle that survives card unbind. |
+  | Important issue | PASS | Repeatable kernel resource leak on a
+  supported device lifecycle, assessed as medium severity. |
+  | Small and contained | PASS | Five additions and five removals in one
+  driver. |
+  | No new feature or API | PASS | Relocates an existing lookup and its
+  existing error check. |
+  | Applies to the local tree | PASS | Both hunks applied unchanged and
+  the resulting local driver compiled. |
 
 - **9.3 Record:** No exception category is needed. This qualifies as a
-  diagnostic correctness fix with a concrete runtime consequence.
-- **9.4 Record:** Backport this commit on its own to the checked-out
-  tree. The other three patches in the USB4STREAM series are
-  unnecessary.
+  resource-leak fix.
+- **9.4 Record:** Backport the upstream patch unchanged to the local
+  tree.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | A path-limited subject search located
-`ea958a19076769ed2bc82efccc0168819e437d57` on `origin/master`. `git
-show` verified the author, message, two trailers, and diff against the
-supplied candidate. |
-| 2 | Compared the supplied preimage and postimage blobs, examined the
-hunk and local register operations, and ran `git diff --check`. The
-count was `+13/−4`, with one warning guard and no whitespace errors. |
-| 3 | Used line-limited blame, `git show`, path-limited file and author
-history, `MAINTAINERS`, and `git merge-base --is-ancestor`. Release-
-boundary checks distinguished the original v3.17 warning from the v4.15
-polling interaction. The v4.15 networking source independently confirmed
-a callback-polled RX consumer. |
-| 4 | `b4 dig -c`, `-a`, and `-w` returned server errors. Direct archive
-access also failed, and an initial `lei` search timed out. A narrower
-`lei` query and the mirrored six-message thread recovered the
-submission, recipients, series, and maintainer reply. `git patch-id
---stable` returned `e596e0a50cb31fabea46fda23ddf3898cae460e8` for both
-the email and commit. The stable-only subject search returned zero
-matches. [Series archive](https://lore-kernel.gnuweeb.org/linux-
-usb/20260903123455.2048076-1-mika.westerberg@linux.intel.com/T/) |
-| 5 | Semcode was unavailable. `git grep`, `rg`, and source reads traced
-both direct helper callers, both interrupt dispatch paths, all
-identified RX allocation sites, NAPI completion, and connected teardown.
+| 1 | Checked repository root, `git describe HEAD`, Makefile version,
+and commit identity. Matched the supplied message and trailers to
+upstream `bf4379a7195e`. The matching project directory had no memory
+index to consult. |
+| 2 | Read `git show --numstat --patch`, both probe bodies, component
+removal, and every local use of `max98090->mclk`. Confirmed the two
+hunks and the guarded clock consumers. |
+| 3 | Ran bounded blame, file-scoped history and pickaxe searches,
+author history, `git show`, and ancestry checks. Verified the
+introducing commit, first release, component conversion, and local guard
+fix. |
+| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Some individual lore fetches
+returned HTTP 503 and direct web or search requests were blocked.
+Retrieved and read both thread mboxes, confirmed identical patch diffs
+and checked recipients and replies. Recovered the earlier WM8962 report
+and stable-list searches through an archive mirror. |
+| 5 | Semcode was unavailable. Traced callback registration, dispatch,
+card teardown, clock allocation, I²C resource release, board wiring, and
+sysfs permissions directly in source. Compared sibling codec lookups. |
+| 6 | Checked local ancestry, recent file history, and differences from
+the upstream parent. Tested patch application to the working tree and
+index without modifying either. Built the patched x86-64 driver object
+in isolation and verified that it references the real `devm_clk_get`
+symbol. |
+| 7 | Checked `MAINTAINERS`, Kconfig, I²C IDs, and the latest 20 local
+codec-subsystem commits. |
+| 8 | Ran the patched probe and remove callback bodies with mocked
+hardware and kernel services. Four component probe/remove cycles made
+one lookup with a valid clock and one lookup with `-ENOENT`. Injecting
+`-EPROBE_DEFER` stopped I²C probe before IRQ or component registration.
 |
-| 6 | `git describe`, the Makefile, and the generated release string
-identified v7.3.6. Checked the indexed file against `HEAD`, dry-ran the
-patch, and applied it to a temporary copy. Kbuild produced `nhi.o` with
-USB4 enabled for that isolated module compilation. The repository’s
-`nhi.c` remained clean. |
-| 7 | Read both Kconfigs, the driver Makefiles, the maintainer entries,
-and 20 path-limited subsystem history entries to verify scope,
-configuration, and activity. |
-| 8 | Read the network-core interface-down path, rtnetlink capability
-check, `dev_WARN` definition, warning handler, and `panic_on_warn`
-documentation. These establish administrative reachability and the
-conditional panic consequence. |
-| 9 | Compiled and ran the original and patched register-update blocks
-with mocked MMIO and warning counters. After correcting an unused-
-parameter warning in the test harness, each version passed all eight
-combinations of initial bit, requested state, and polling callback.
-Assertions checked warning counts, write-versus-mask selection, and
-resulting register bits. This was a logic test and object build;
-hardware execution remains unverified. |
+| 9 | Checked the local stable rules and upstream ancestry.
+**Unverified:** physical MAX98090 bind/unbind behavior after the fix,
+field incidence, and any unprivileged trigger. |
 
 **YES**
 
- drivers/thunderbolt/nhi.c | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ sound/soc/codecs/max98090.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/thunderbolt/nhi.c b/drivers/thunderbolt/nhi.c
-index be18f7b6595a6..b0c78fd4bb086 100644
---- a/drivers/thunderbolt/nhi.c
-+++ b/drivers/thunderbolt/nhi.c
-@@ -139,10 +139,19 @@ static void ring_interrupt_active(struct tb_ring *ring, bool active)
- 		"%s interrupt at register %#x bit %d (%#x -> %#x)\n",
- 		active ? "enabling" : "disabling", reg, interrupt_bit, old, new);
+diff --git a/sound/soc/codecs/max98090.c b/sound/soc/codecs/max98090.c
+index 696ea68e38f80..d365a08c8bd29 100644
+--- a/sound/soc/codecs/max98090.c
++++ b/sound/soc/codecs/max98090.c
+@@ -2425,11 +2425,6 @@ static int max98090_probe(struct snd_soc_component *component)
  
--	if (new == old)
--		dev_WARN(ring->nhi->dev, "interrupt for %s %d is already %s\n",
--			 RING_TYPE(ring), ring->hop,
--			 str_enabled_disabled(active));
-+	if (new == old) {
-+		/*
-+		 * Rings that are polled mask the interrupt using while
-+		 * the completions are being advanced (see
-+		 * __ring_interrupt()) so for those it can already be
-+		 * disabled by the time the ring is stopped.
-+		 */
-+		if (active || !ring->start_poll)
-+			dev_WARN(ring->nhi->dev,
-+				 "interrupt for %s %d is already %s\n",
-+				 RING_TYPE(ring), ring->hop,
-+				 str_enabled_disabled(active));
-+	}
+ 	dev_dbg(component->dev, "max98090_probe\n");
  
- 	if (active)
- 		iowrite32(new, ring->nhi->iobase + reg);
+-	max98090->mclk = devm_clk_get(component->dev, "mclk");
+-	if (IS_ERR(max98090->mclk))
+-		if (PTR_ERR(max98090->mclk) == -EPROBE_DEFER)
+-			return -EPROBE_DEFER;
+-
+ 	max98090->component = component;
+ 
+ 	/* Reset the codec, the DSP core, and disable all interrupts */
+@@ -2610,6 +2605,11 @@ static int max98090_i2c_probe(struct i2c_client *i2c)
+ 		goto err_enable;
+ 	}
+ 
++	max98090->mclk = devm_clk_get(&i2c->dev, "mclk");
++	if (IS_ERR(max98090->mclk))
++		if (PTR_ERR(max98090->mclk) == -EPROBE_DEFER)
++			return -EPROBE_DEFER;
++
+ 	ret = devm_request_threaded_irq(&i2c->dev, i2c->irq, NULL,
+ 		max98090_interrupt, IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
+ 		"max98090_interrupt", max98090);
 -- 
 2.53.0
 
