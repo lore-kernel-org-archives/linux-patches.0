@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870202;
-	b=egldZGdwmQNqsL5LKAq7edZdko/R6yESLvzp2hy3XDpreWJ3HK1dZjGAwn/fO6ZQNFyv
-	 FtqXGNTu4RaqZj2BgHKAX9g2jE+d9YupLP0XrdKr90Enw9Z5W3qHluZHeAY+x8XQWhOCi
-	 hA/5qU5dqkf6tQd8dTfoYC7AjuBPCR4uyU/gJxrlsHdU5Jz1SRg3w99QVJJgzBSUW6emG
-	 bjvQqyYj37wsiBkHbRcmXOnK9bwjVPZTeZZXi1iyBn7I7n8R9T3GJOaZGJY0Pgin3+QXe
-	 y7kJIeq9ce3C251hUaPQGVKStjw+BR9LmgYWRiJPzqtTRgWxXGu4Al7mMZkf455eHLQ==
+	t=1797870205;
+	b=jAtHWCY/sTNsput4Ymn3yRMGfHhcD0JG/aXt4AZhSLFwMTlkdX8mmsbmLdy1yveg0cAT
+	 RthxGRbgHg7TJP3Dy5lMtCGNTWuMV8x9cR3JrTytsmPHjt/SmAF4L4IxUYJ9ydGrGrOOf
+	 MBkaWx7pCz1fbgjhGAhJ1rHXVb0MnPFcKsGGK8KMIiSHIHrxXXwpAZ7oXjs7PXxxn3oAH
+	 DJt8tpCWnOIWTnmRu0Cm71h7BC2bBIaXXSCBJpnpNdDaTpbKR8BCKkfIctop1DxDcB7Y2
+	 IKWsqf+k8IUZ/Spkv/mfrKKwnWbzBgkPDETyzCzDZhcU82e3Hn97Gdm5HjFuON7euDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870202;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870205;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZvJinINOjt5EjtUoggtLZAOPUhTQYtcK+bLN43CD1gs=;
-	b=nc9qCxyvfrWRI85PyldHjw+xX1UNVHwMjwqoItEvW85Ua++BPOa+X0mxqG+/+cnfh8sl
-	 ipw/2VLY2MD2N7h5DYzuqphf1+mwiqcXWv38WVsi3488v3teKD+s+G8orE5GBHuwM7nXZ
-	 RNdAf4g3WNuReHuZ3z1USEtd4AuZhii1rx4bzhwujySKTbzWlogoIBa27FsmOahjB9hrl
-	 Y1mchxalCyw4SD9tOVw7GxU/RsHITZlNg0ECil4f8J4yuoX2Se9XOCEwpsCa4x1FGBCft
-	 8pWzei/dTWE6EbYfqkPdw6d0Gb/6yqriaoWtyVnxNg9PcImcCFLWhDw0ByEHqvqsFNw==
+	bh=wySkSOKPNeAjciPpRqZrV5gWOBwikJryyVIb2HDvtKI=;
+	b=hwHoVDtJNmWtg0qxcFjt2X4gSLtQ8HR31F9rYfb73Jc1mmsVMnvcqIwrVOudNiaJWjcy
+	 VXEXkuYjgeUmv0G2QRyVSZtbk4ximKR3PDJ1zP8T4rG3T+GqH1hx5D5W2EaON3yaBay4n
+	 mpmskXXf7Evh5KJxtJG9XQenvIctLWpN/JogJi6CYC9Q/D3+JkRmWi5odUuB+i0UE5OC8
+	 mJNFkXP+jbzE+A1bKOtV31byzNsxmNKbWzHr3H4PfNecEgogfsbcQxxa4DW0fmGFWAI/X
+	 hhbf7HL7MJGtXx9MlgXZFdcG1jhH9OqhmhHpuyhCJ+I3aB1lIM128Iz0bL8wfd6Rl4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AVAes3RW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lEqAiYWs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFD2B606A31A;
-	Mon, 21 Dec 2026 16:23:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45285606A31A;
+	Mon, 21 Dec 2026 16:23:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AVAes3RW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C8011F000D9;
-	Mon, 21 Dec 2026 16:23:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lEqAiYWs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6A011F000D9;
+	Mon, 21 Dec 2026 16:23:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870202;
-	bh=ZvJinINOjt5EjtUoggtLZAOPUhTQYtcK+bLN43CD1gs=;
+	s=korg; t=1797870205;
+	bh=wySkSOKPNeAjciPpRqZrV5gWOBwikJryyVIb2HDvtKI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AVAes3RWvU615f2LEpppRksRp9+Zv7Fn/jgcJ5rQdp1EaSza9A/w7SXPRZMtJWYBy
-	 htEGhaSPEw/af7DKD13xH0/gz4rN2I3W5aYGQb5Z+tR3pEzNIPxWDRmatSYuACJ+uN
-	 rUwRmayIRnnaag6vcev9QHePMP/rjn3CzjOvythk=
+	b=lEqAiYWs6kfNFKmKb359neU1AlbyfynC9dF9py3UoggBP24RrAMeZbmhx5gzzPDET
+	 HYlmvX0a3oW8Tso6KOtY6nMlU4/T3bWQ8pAkEUkuJ/qBj7kBG82vr8mhT+2komUs/W
+	 DFLCvpY9jpaBODVeuPFo96ViGlXbqCfiTT1xBra0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Asad Kamal <asad.kamal@amd.com>,
-	Lijo Lazar <lijo.lazar@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 325/336] drm/amd/pm: fix hwmon power1_input above 2147 W
-Date: Mon, 21 Dec 2026 16:54:26 +0100
-Message-ID: <20261221155110.945807112@linuxfoundation.org>
+	Nicolas Schier <n.schier@fritz.com>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Nathan Chancellor <nathan@kernel.org>
+Subject: [PATCH 6.18 326/336] kbuild: Move clangs -Wunsequenced-volatile to W=2
+Date: Mon, 21 Dec 2026 16:54:27 +0100
+Message-ID: <20261221155110.969796890@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -69,92 +68,74 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Asad Kamal <asad.kamal@amd.com>
+From: Nathan Chancellor <nathan@kernel.org>
 
-[ Upstream commit 8960ebedbee908a08dc1bf4484447423bc96e745 ]
+commit 78630b946bdd7b6ff208d49aaab4aa1a5294620c upstream.
 
-hwmon power1_input and power1_average return microwatts through an int,
-so values above 2147.48 W look like errors. Return the status separately
-and pass the value back through a u32.
+Clang recently added -Wunsequenced-volatile [1][2], a sub-warning of
+-Wunsequenced, to warn when accessing a volatile object multiple times
+unsequenced, which is undefined behavior per C11 5.1.2.3.p2 and 6.5.p2.
 
-Fixes: a5600853167a ("drm/amd/pm: fix error flow in sensor fetching")
-Signed-off-by: Asad Kamal <asad.kamal@amd.com>
-Reviewed-by: Lijo Lazar <lijo.lazar@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 29d00aa47c46771fdbc2f4b970ea3eda830ef625)
+The side effects in an initializer list are indeterminately sequenced
+relative to each other (C11 6.7.9p23), not unsequenced, resulting in a
+bogus warning in kernel/sched/topology.c.
+
+  In file included from kernel/sched/build_utility.c:86:
+  kernel/sched/topology.c:2008:29: error: unsequenced accesses to volatile qualified 'jiffies' [-Werror,-Wunsequenced-volatile]
+   1998 |                 .last_balance           = jiffies,
+        |                                           ~~~~~~~
+   1999 |                 .balance_interval       = sd_weight,
+   2000 |
+   2001 |                 /* 50% success rate */
+   2002 |                 .newidle_call           = 512,
+   2003 |                 .newidle_success        = 256,
+   2004 |                 .newidle_ratio          = 512,
+   2005 |                 .newidle_stamp          = now,
+   2006 |
+   2007 |                 .max_newidle_lb_cost    = 0,
+   2008 |                 .last_decay_max_lb_cost = jiffies,
+        |                                           ^
+
+There is a proposed fix on the LLVM side [3] but there is no guarantee
+it is accepted or applied in a timely manner. This warning appears in
+every clang build because build_utility.c always includes topology.c and
+is built unconditionally, breaking the build with CONFIG_WERROR=y / W=e
+(such as with x86_64_defconfig).
+
+Most of the other instances of -Wunsequenced-volatile found in tree
+involve jiffies, which is marked volatile merely to avoid coalescing
+loads, not because it has other side effects. Those instances were
+generally in old code, so while they may be pointing out undefined
+behavior on paper, they do not appear to be problems in practice.
+
+Move -Wunsequenced-volatile to W=2. While it does not happen all that
+often, many developers and maintainers uses W=1, so they'd continue to
+see this bogus warning. If this warning is fixed not to warn like above,
+this could be re-enabled to see how frequently these warnings happen in
+new development.
+
 Cc: stable@vger.kernel.org
-[ sashal: Retained power_2_mwatt() to convert sensor readings that aren't already in milliwatts. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
+Link: https://github.com/llvm/llvm-project/commit/46512279b688d3db7fbda7e97420b9a398d1333 [2]
+Link: https://github.com/llvm/llvm-project/pull/248346 [3]
+Reviewed-by: Nicolas Schier <n.schier@fritz.com>
+Acked-by: Nick Desaulniers <ndesaulniers@google.com>
+Link: https://patch.msgid.link/20261217-kbuild-unsequenced-volatile-v1-1-996659b09cf7@kernel.org
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/pm/amdgpu_pm.c |   31 +++++++++++++++++++------------
- 1 file changed, 19 insertions(+), 12 deletions(-)
+ scripts/Makefile.extrawarn |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/gpu/drm/amd/pm/amdgpu_pm.c
-+++ b/drivers/gpu/drm/amd/pm/amdgpu_pm.c
-@@ -3259,44 +3259,51 @@ static ssize_t amdgpu_hwmon_show_vddnb_l
- }
+--- a/scripts/Makefile.extrawarn
++++ b/scripts/Makefile.extrawarn
+@@ -177,6 +177,7 @@ KBUILD_CFLAGS += -Wno-shift-negative-val
  
- static int amdgpu_hwmon_get_power(struct device *dev,
--				  enum amd_pp_sensors sensor)
-+				  enum amd_pp_sensors sensor, u32 *val)
- {
- 	struct amdgpu_device *adev = dev_get_drvdata(dev);
- 	u32 query = 0;
- 	int r;
+ ifdef CONFIG_CC_IS_CLANG
+ KBUILD_CFLAGS += -Wno-enum-enum-conversion
++KBUILD_CFLAGS += $(call cc-option,-Wno-unsequenced-volatile)
+ endif
  
-+	if (!val)
-+		return -EINVAL;
-+
- 	r = amdgpu_pm_get_sensor_generic(adev, sensor, (void *)&query);
- 	if (r)
- 		return r;
- 
- 	/* convert to microwatts */
--	return power_2_mwatt(query) * 1000;
-+	*val = power_2_mwatt(query) * 1000;
-+
-+	return 0;
- }
- 
- static ssize_t amdgpu_hwmon_show_power_avg(struct device *dev,
- 					   struct device_attribute *attr,
- 					   char *buf)
- {
--	ssize_t val;
-+	u32 val;
-+	int r;
- 
--	val = amdgpu_hwmon_get_power(dev, AMDGPU_PP_SENSOR_GPU_AVG_POWER);
--	if (val < 0)
--		return val;
-+	r = amdgpu_hwmon_get_power(dev, AMDGPU_PP_SENSOR_GPU_AVG_POWER, &val);
-+	if (r)
-+		return r;
- 
--	return sysfs_emit(buf, "%zd\n", val);
-+	return sysfs_emit(buf, "%u\n", val);
- }
- 
- static ssize_t amdgpu_hwmon_show_power_input(struct device *dev,
- 					     struct device_attribute *attr,
- 					     char *buf)
- {
--	ssize_t val;
-+	u32 val;
-+	int r;
- 
--	val = amdgpu_hwmon_get_power(dev, AMDGPU_PP_SENSOR_GPU_INPUT_POWER);
--	if (val < 0)
--		return val;
-+	r = amdgpu_hwmon_get_power(dev, AMDGPU_PP_SENSOR_GPU_INPUT_POWER, &val);
-+	if (r)
-+		return r;
- 
--	return sysfs_emit(buf, "%zd\n", val);
-+	return sysfs_emit(buf, "%u\n", val);
- }
- 
- static ssize_t amdgpu_hwmon_show_power_cap_generic(struct device *dev,
+ ifdef CONFIG_CC_IS_GCC
 
 
