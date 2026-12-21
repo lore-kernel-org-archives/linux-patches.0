@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868826;
-	b=TBL7i/lDfIHZdF7wVO2KbXcxss12C0Z2yJ7LCWuqAVy2/hBENumYTddaiBj5SsbblPPW
-	 WzofJ0/ecElZFFlsJsT+I2RrSAzJP/viQmRCQfZ2grq/4GZ9cn0fqrmxcJmOusaAaEUoL
-	 x4YTGWaodvocULOfCJJbn9N0D3oBNADI4Sk01k5OubElt7rmW0v/1297tp8QpCYL2+5n9
-	 zTEwpXnediPlfjMjbOeRz/aL/41RihXZ3Z+vvZG36sGeF8DqyUktUnCW/t5+7BzlT6Ztl
-	 8JjYdBXF1O1Vcbr8X/4Qb8km5QiJI2DIuk75+Se6PB7ZbVnWBzCDbDxQbwmASxEhn8Q==
+	t=1797868829;
+	b=TioOfsYHaEz9Gf/KWTiZRcq1zUAGEuprUj3hUyFEABCBdq7rCP5ofxAvlGUuv4fJHkN/
+	 KJ3XPGoHoXrg0KP2lD/pD4+ACE3NbvGZpavqbJXDuqpw/Vow26yX66KVneLe7kkwnqB1v
+	 xds7ZZXynGNHUCIRiA7ibEhtsKp6rL6GQBfTEv9NjVPLG6jWVef8GUZEYvH3+sW4QVvhz
+	 GOu8g2M2Pcb25vgrFnPASQOlqn0UUUCbjnIqocElbZhWR+UztplDosSfRRXo2s29jZgG/
+	 Tb8UyyMY3xL3UtsWukeP0R/FQmtA2woVbtrG61gxGc1eMk4Yzzi7SBX9v93OE4gmdhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868826;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868829;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hM4ACUHSnjXTa4kMKQ5kaLZ/LCbZqfPmCPMJvdOPJdg=;
-	b=AEe8bKq/JSQXScyg9KUTF9PZkuY+GR+dEnfWK/V5k82n30fXwf632jms0H9VXf+/MJj8
-	 uuv28V3zDNJjZRM0EJEXAYkBiWojNIk9JUi4Ek2lL+JxXE/cwXElqxK9/POjDsiVEZB1B
-	 KJtFhdOeP/thD1f/XF9R0IV/bZIxyGe+dJXP9/ibS0szQdJGDuQxauZbx34909QWjuYSH
-	 /b98HuB2ugOlnKVSxE1USx61mSWb4/3w25bMDif5izsgJopyB7k+01mMNcbT5wiG/hMyk
-	 beHa50b8CjQbpBhX5CpcpM9W1TqbUWWbpLyHocGfgGL+aeWGr1oWA+6cW8e9/Pj5TWA==
+	bh=FeSTpYNzrzZf+Yw1ccZ9WKrZGqSQw/OIgwKuCiefszI=;
+	b=AcnIgMtOVBZZ4n/YxgA3dW48bMXxsGCgE74Lg/PFvGo45ucVviNf4Fq4Y6Mr4p97o9Nl
+	 XyaZtk/hsew4o2YOTUGjOQYgefYkYkGlSyxCizEN5a4OX8VoVYWXJZFy2nj/BG8/vngmV
+	 zkuv4Oc0u9tW8Wza0CJ6T/dnJHvJSaxNpqpbk0q6vgQnZZHvOWKMTXyEKVdGSRsM0wdoE
+	 /zaVyS8QrR0lvBMbUPyUH1T1BlM+XEsE4g8FUrjG2n6x5r66AqTjTM7JA4RZIgLvL55AT
+	 iP289OyPilSo8nktvw1lYQ8vMZo1p84dLkT+VKIJ/7DRpQ9EG63fqAuIIJuGgkkdjvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VHif9gW4;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oWSniV9L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8440C606A33E;
-	Mon, 21 Dec 2026 16:00:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0096B606A31A;
+	Mon, 21 Dec 2026 16:00:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VHif9gW4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E81361F000DA;
-	Mon, 21 Dec 2026 16:00:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oWSniV9L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 637E31F000DD;
+	Mon, 21 Dec 2026 16:00:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868826;
-	bh=hM4ACUHSnjXTa4kMKQ5kaLZ/LCbZqfPmCPMJvdOPJdg=;
+	s=korg; t=1797868828;
+	bh=FeSTpYNzrzZf+Yw1ccZ9WKrZGqSQw/OIgwKuCiefszI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VHif9gW4abmUFzCR7ytpGp1Z4mLXUous5GJJq90jdBFHUeIOs14VKIuRxFZTM0c7B
-	 69UDBnPabpqvlh0GCaHl911vHOwQqRwXn2Fujv/RDqeMlITPunc1f8Gk8ElbHqjNq3
-	 3AbI4uhC2Ed/lP6zUFMAo/6rQ//fPiJ7x/a8dUL0=
+	b=oWSniV9LTjct2uuOnjCj5u4HBKMQF1WEu7nNa4XrgLx97eF5Gc9d101POZTutSzYy
+	 ZuhjiRcnWq5Wk76Z2dZfG6P6FqRNuhUeStTuem3wY++fcw257e5GWOF2HqGtPLmaq8
+	 UURpbgnJj2B7jWt18Vz3xtC8YHQn3Vr8Y9nFwqrM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Rosen Penev <rosenp@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 7.3 125/359] watchdog: booke_wdt: do not reset 4xx boards when stopping the watchdog
-Date: Mon, 21 Dec 2026 16:50:25 +0100
-Message-ID: <20261221155108.978498877@linuxfoundation.org>
+	Francesco Dolcini <francesco.dolcini@toradex.com>,
+	Vitor Soares <vitor.soares@toradex.com>,
+	Peng Fan <peng.fan@nxp.com>,
+	Advait Dhamorikar <advaitd@mechasystems.com>,
+	Ulf Hansson <ulfh@kernel.org>
+Subject: [PATCH 7.3 152/359] pmdomain: imx8mp-blk-ctrl: fix suspend/resume order
+Date: Mon, 21 Dec 2026 16:50:52 +0100
+Message-ID: <20261221155109.606877758@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -67,97 +70,120 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Vitor Soares <vitor.soares@toradex.com>
 
-commit 53a5a34b159f77423d78f33249d77e9ce733c80c upstream.
+commit f7185c1b07dc2441d2d8a659f224e27edca04d0d upstream.
 
-TCR[WRC] cannot be cleared once it is set, so booke_wdt_stop() "disables"
-the watchdog by setting its period to 0. On e500 that selects the most
-significant time base bit, which practically never toggles. On 4xx, WP 0
-is the shortest period, 2^21 time base clocks, 2.6 ms on an 800 MHz
-APM82181. Stopping the watchdog therefore resets the board right away.
+As in imx8m-blk-ctrl, the GPC domains behind the HSIO and HDMI blk-ctrl
+are driven through the virtual devices from
+dev_pm_domain_attach_by_name(), which have no parent and no device link
+to the blk-ctrl or its consumers, so nothing orders them in dpm_list.
 
-On a Meraki MX60 (APM82181), a magic close from userspace
+On Verdin iMX8MP, with the phy-fsl-imx8m-pcie module loaded after the
+HSIO blk-ctrl has probed, the virtual devices are suspended before the
+PCIe PHY, and the CPU hangs in genpd_suspend_noirq() of
+32f00000.pcie-phy with the HSIO bus domain already off. The system
+never completes suspend to mem.
 
-  ubus call system watchdog '{"magicclose": true, "stop": true}'
+Add a stateless device link from the blk-ctrl to each virtual device,
+bus domain included, so they are suspended after and resumed before the
+blk-ctrl and its consumers.
 
-resets the board at once, and TSR[WRS] reports a chip reset forced by the
-watchdog after the reboot.
-
-The driver builds for e500 and 44x/47x only (BOOKE_WDT depends on
-BOOKE || 4xx, that is PPC_E500 || 44x), and already uses CONFIG_PPC_E500
-to choose the TCR[WP] layout. Whether the watchdog can be stopped is a
-property of that layout: only e500 has a period that practically never
-expires. Say so in a WDT_CAN_STOP definition next to the layout.
-
-When the watchdog cannot be stopped, leave it running and set
-WDOG_HW_RUNNING, so the watchdog core keeps pinging it. Ping it before
-that, as the core's first ping comes half a heartbeat after the stop,
-however long ago the last ping was.
-
-Fixes: fbdd7144cead ("powerpc/watchdog: Allow the Book-E driver to be compiled as a module")
+Fixes: 556f5cf9568a ("soc: imx: add i.MX8MP HSIO blk-ctrl")
 Cc: stable@vger.kernel.org
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Link: https://patch.msgid.link/20261212233710.415874-2-rosenp@gmail.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Co-developed-by: Francesco Dolcini <francesco.dolcini@toradex.com>
+Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
+Signed-off-by: Vitor Soares <vitor.soares@toradex.com>
+Reviewed-by: Peng Fan <peng.fan@nxp.com>
+Tested-by: Advait Dhamorikar <advaitd@mechasystems.com>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/watchdog/booke_wdt.c |   25 +++++++++++++++++++++++--
- 1 file changed, 23 insertions(+), 2 deletions(-)
+ drivers/pmdomain/imx/imx8mp-blk-ctrl.c |   29 +++++++++++++++++++++++++++--
+ 1 file changed, 27 insertions(+), 2 deletions(-)
 
---- a/drivers/watchdog/booke_wdt.c
-+++ b/drivers/watchdog/booke_wdt.c
-@@ -27,12 +27,21 @@
-  */
+--- a/drivers/pmdomain/imx/imx8mp-blk-ctrl.c
++++ b/drivers/pmdomain/imx/imx8mp-blk-ctrl.c
+@@ -659,6 +659,17 @@ static int imx8mp_blk_ctrl_probe(struct
+ 		return dev_err_probe(dev, PTR_ERR(bc->bus_power_dev),
+ 				     "failed to attach bus power domain\n");
  
- 
-+/*
-+ * The driver builds for e500 and for 44x/47x only. TCR[WRC] cannot be
-+ * cleared once it is set, so the watchdog can only be stopped by setting a
-+ * period that practically never expires. e500 has one: period 0 selects the
-+ * most significant time base bit. On 44x/47x period 0 is the shortest
-+ * period, 2^21 time base clocks, and the longest is 2^33.
-+ */
- #ifdef	CONFIG_PPC_E500
- #define WDTP(x)		((((x)&0x3)<<30)|(((x)&0x3c)<<15))
- #define WDTP_MASK	(WDTP(0x3f))
-+#define WDT_CAN_STOP	true
- #else
- #define WDTP(x)		(TCR_WP(x))
- #define WDTP_MASK	(TCR_WP_MASK)
-+#define WDT_CAN_STOP	false
- #endif
- 
- static bool booke_wdt_enabled;
-@@ -153,8 +162,8 @@ static void __booke_wdt_enable(void *dat
-  *
-  * This function is called on each CPU.  It disables the watchdog on that CPU.
-  *
-- * TCR[WRC] cannot be changed once it has been set to non-zero, but we can
-- * effectively disable the watchdog by setting its period to the maximum value.
-+ * Only used when WDT_CAN_STOP: setting period 0 effectively disables the
-+ * watchdog, as TCR[WRC] cannot be cleared.
-  */
- static void __booke_wdt_disable(void *data)
- {
-@@ -179,6 +188,18 @@ static int booke_wdt_start(struct watchd
- 
- static int booke_wdt_stop(struct watchdog_device *wdog)
- {
 +	/*
-+	 * Without a period that practically never expires, the disable
-+	 * sequence would reset the board: keep the watchdog running and let
-+	 * the watchdog core ping it. Ping it now, as the core's first ping
-+	 * only comes half a heartbeat later.
++	 * Make the genpd virtual devices suppliers of the blk-ctrl so that
++	 * they are suspended after and resumed before the blk-ctrl and all
++	 * its consumers.
 +	 */
-+	if (!WDT_CAN_STOP) {
-+		booke_wdt_ping(wdog);
-+		set_bit(WDOG_HW_RUNNING, &wdog->status);
-+		return 0;
++	if (!device_link_add(dev, bc->bus_power_dev, DL_FLAG_STATELESS)) {
++		ret = dev_err_probe(dev, -EINVAL, "failed to link to bus\n");
++		dev_pm_domain_detach(bc->bus_power_dev, true);
++		return ret;
 +	}
 +
- 	on_each_cpu(__booke_wdt_disable, NULL, 0);
- 	pr_debug("watchdog disabled\n");
+ 	bc->power_off = bc_data->power_off;
+ 	bc->power_on = bc_data->power_on;
  
+@@ -718,6 +729,15 @@ static int imx8mp_blk_ctrl_probe(struct
+ 			goto cleanup_pds;
+ 		}
+ 
++		if (!device_link_add(dev, domain->power_dev, DL_FLAG_STATELESS)) {
++			ret = -EINVAL;
++			dev_err_probe(dev, ret, "failed to link to %s\n",
++				      data->gpc_name);
++			dev_pm_genpd_remove_notifier(domain->power_dev);
++			dev_pm_domain_detach(domain->power_dev, true);
++			goto cleanup_pds;
++		}
++
+ 		domain->genpd.name = data->name;
+ 		domain->genpd.power_on = imx8mp_blk_ctrl_power_on;
+ 		domain->genpd.power_off = imx8mp_blk_ctrl_power_off;
+@@ -728,6 +748,7 @@ static int imx8mp_blk_ctrl_probe(struct
+ 		ret = pm_genpd_init(&domain->genpd, NULL, true);
+ 		if (ret) {
+ 			dev_err_probe(dev, ret, "failed to init power domain\n");
++			device_link_remove(dev, domain->power_dev);
+ 			dev_pm_genpd_remove_notifier(domain->power_dev);
+ 			dev_pm_domain_detach(domain->power_dev, true);
+ 			goto cleanup_pds;
+@@ -777,10 +798,12 @@ cleanup_provider:
+ cleanup_pds:
+ 	for (i--; i >= 0; i--) {
+ 		pm_genpd_remove(&bc->domains[i].genpd);
++		device_link_remove(dev, bc->domains[i].power_dev);
+ 		dev_pm_genpd_remove_notifier(bc->domains[i].power_dev);
+ 		dev_pm_domain_detach(bc->domains[i].power_dev, true);
+ 	}
+ 
++	device_link_remove(dev, bc->bus_power_dev);
+ 	dev_pm_domain_detach(bc->bus_power_dev, true);
+ 
+ 	return ret;
+@@ -797,12 +820,14 @@ static void imx8mp_blk_ctrl_remove(struc
+ 		struct imx8mp_blk_ctrl_domain *domain = &bc->domains[i];
+ 
+ 		pm_genpd_remove(&domain->genpd);
++		device_link_remove(&pdev->dev, domain->power_dev);
+ 		dev_pm_genpd_remove_notifier(domain->power_dev);
+ 		dev_pm_domain_detach(domain->power_dev, true);
+ 	}
+ 
+ 	dev_pm_genpd_remove_notifier(bc->bus_power_dev);
+ 
++	device_link_remove(&pdev->dev, bc->bus_power_dev);
+ 	dev_pm_domain_detach(bc->bus_power_dev, true);
+ }
+ 
+@@ -817,8 +842,8 @@ static int imx8mp_blk_ctrl_suspend(struc
+ 	 * can power down our domains and more importantly power them up again
+ 	 * after resume, without tripping over our usage of runtime PM to
+ 	 * control the upstream GPC domains. Things happen in the right order
+-	 * in the system suspend/resume paths due to the device parent/child
+-	 * hierarchy.
++	 * in the system suspend/resume paths due to the device links to the
++	 * genpd virtual devices added in probe.
+ 	 */
+ 	ret = pm_runtime_get_sync(bc->bus_power_dev);
+ 	if (ret < 0) {
 
 
