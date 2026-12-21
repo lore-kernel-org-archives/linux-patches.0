@@ -1,57 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874958;
-	b=c9zju4rGjpIscY6OqMRhnCbldACAPzdxFDGLYcSJ3M3xcMC+cDSeqX07wEAQQGac/O5d
-	 PAbOshBG+HzF/1ZBkqvzTYO9BKEdVDVONRwWPVxVcIITg2gXZsaBSD+KhaAWgPdwg1Gjh
-	 RhgZCkZCAgRI7C3kbxPUiZJ3SjLrjuFNmaMca8Q8wwnfPmkjFBqz1EDbIepOuXUQTJozr
-	 SafxZ5IDkZiy502HKhrUEMMxvFkvpfXqWTqhsdyrJ4tnmnkeHAdfD/ulpRjiBECPRbNap
-	 xnPx46wTIK4i77SVwwfBhIyybM+NveSZR/s6NCisnL8REPRYBgoqG4SzrooWF1MmDYw==
+	t=1797874960;
+	b=N9GrtXFuirqyxCmwhCOlAeHpMV9Rel2GE+4/t15vDSgh20TXOLtYzUINMyQX3+BW2U1e
+	 NmYg1lsi2I40VISgq+YvXqW+qMe8mGwmYEEQ3TlZnYlQPW/4TERB7gwVqipqP/oJRKjRo
+	 +XlKx5fPWZXrQhd+lO4E/9BiGmp7WVRgbjXej/rYgvxh66fEpe6qcMKOPg61yo8ZF2h62
+	 KOIS9nhAzozl3ZkzMYdC6/qpjafEqcGCmXcSD0HEGFxEHuwp7m/S390/6+j7tyW/cRjpv
+	 9M8MDkLlet7BB18U7j6eZneqe/Fi8p3WNTwAMG+IDaxiEhHQNsyh/nRoE1SFSHbtIjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874958;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874960;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=wFoQfSTGwNmDIueX36ItvZhCz06PzThYlprkmqP3Yws=;
-	b=GGWGyZO4Q+3fb+XiiiPEwMZwCkFOTW/9WxCEtQrM+RMoPPGAq3/8q/lx8GvZr71h/rrz
-	 /k/deNvulOvSju2j2Ut9ugt9ZOGOj3sOjh4rSLCnHVQZaaXEwjWyugzcuroaO8VPyK9cL
-	 0tlDcSXeg+Ty7eCSbjCjcbLzuS4/jmDRrfQdInanW0Di5zclaBWr6OpPl0xvUzVG5YPnq
-	 kDWtZrtsXCXSI+EzKFkyvQk9f4KR/5RksVBUzIUrrsd1KsvC7Vp91sC9ThEF/dgnhW1Ay
-	 QyLp1n3S2gTjpkwZC69fagxNDEoI5yWJuU6d1XBnaY1zP0POpr/EIafPV/HBER5SSuQ==
+	bh=U4py85O3oFIFDV6gIlokst4cT9pDgFNzLSYhwLovwSA=;
+	b=VTLzjlbbVlPYt6lb25kur0ebQojNBwoKMSBtHHtYRbZ85xXm2pgA+c0mr6NJwM6GsCD6
+	 vHf16pAZeBHnsXMnWvJ17uRd8b9HwwROAHDghI37r7aVbU2kFd9yHVmo/ijsb7PVj2sMw
+	 wt5znFx/ADiFWdNZkCKkvdw/hU3gNpfZOLtdhFxjhBG+3D9MVJQGjg/5R/BjRbcnL2npN
+	 EpZd2b1myNil3rTepr/ubkScRxRp7BPgQ8LlXkynYthy3AFwDS4FpsdGUcVngnSYqR7Of
+	 X5MIXkULeVpvh6ZQ1JUXgZPbrx2nmLosqW96w++UDC8pvejD/jCWP+NnvFPaZH/loEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h7mr4q4E;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kI3wVE11;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66A9260730DB;
-	Mon, 21 Dec 2026 17:42:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B856560C4A45;
+	Mon, 21 Dec 2026 17:42:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h7mr4q4E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58E121F000DD;
-	Mon, 21 Dec 2026 17:42:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kI3wVE11
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED82C1F000D9;
+	Mon, 21 Dec 2026 17:42:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874958;
-	bh=wFoQfSTGwNmDIueX36ItvZhCz06PzThYlprkmqP3Yws=;
+	s=k20260515; t=1797874960;
+	bh=U4py85O3oFIFDV6gIlokst4cT9pDgFNzLSYhwLovwSA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=h7mr4q4E7GJNuWvPoVqBtMGeuOypg/1ZGt/OhPZBHk76KCShp1c9RRD3oGnXqVLvX
-	 zBRiROo2RM0438snO+oUSUH0xyoo8AE7yVb8cvO3i+Fnut8YL4AQ6eqXr1uQuprAYa
-	 GIU+9Z8kpRcawR+obU3mCaG7s3KBoV3XUwHL3Y+PPbffuLvrcJBVFHZIMs4K10lLB5
-	 0KbqDld08rUwQigM5tH2do4DZPlciw96rky0LDgLblCcxJeVYE4VimZjZ9avp7yZrf
-	 1RxHV/KhhDCJTV56VDBBQkRFohgpzvEvNID84eXwm552inrgIhnJog9L0g2yfgQEtr
-	 7ewasZ3qn0YdA==
+	b=kI3wVE11VLttH34Md5EoMGFnPlEpHybCT46DBI3v0x2mIKDLLD+mnnFgUPp/ZBdhU
+	 kd/uIGiGaE3cXgXstP9G+gQHPoY43lpPT+LeF79Oboj8jcIn8M2Hv2OozFkKBbABjf
+	 KcsxXf17YmN2MeC3d7cKofrAnLFgx1qd4MqB5hL7OKzQSi/a4D9lx5lMOpH+mk8ybm
+	 yLYX5CrUVM4023dRQjKmaqmz1EkeYxsBhKPculQrxr5tj+fe9IsgbCRJOkYM5KDzhs
+	 ius7jhVyfah3idfBTm/GDNWsCMtLy//yvAiK3v1LIHDeYQFQvnomvTIaKEiLVbBb/P
+	 G9IRccaehPyrw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Kate Hsuan <hpa@redhat.com>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
+Cc: Eduard Zateev <hackerowskiy@gmail.com>,
+	syzbot+d0a52209bddfa0948065@syzkaller.appspotmail.com,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	mchehab@kernel.org,
-	linux-media@vger.kernel.org,
+	johannes@sipsolutions.net,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] media: i2c: imx471: Set max analog gain to 960
-Date: Mon, 21 Dec 2026 12:04:35 -0500
-Message-ID: <20261221171316.1184659-960-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] wifi: cfg80211: validate WEXT station BSSID
+Date: Mon, 21 Dec 2026 12:04:36 -0500
+Message-ID: <20261221171316.1184659-961-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,323 +76,320 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Kate Hsuan <hpa@redhat.com>
+From: Eduard Zateev <hackerowskiy@gmail.com>
 
-[ Upstream commit 3942272da7f6896a76ba071d5b7d490067b53c06 ]
+[ Upstream commit 2531f6539d2f844f24fdfad6eea1361af68b3359 ]
 
-The maximum analog gain was previously restricted to resolve image
-flickering and overexposure issues. With recent developments in
-libcamera, this limit can now be restored to its original value of
-960 to ensure image brightness is properly evaluated and adjusted.
+WEXT IBSS and managed mode store the BSSID in the same
+wdev->wext.bssid buffer. cfg80211_ibss_wext_siwap() keeps a pointer to
+that buffer in wext.ibss.bssid. After changing to station mode,
+cfg80211_mgd_wext_siwap() accepts a multicast AP address and copies it
+to the buffer. Switching back to IBSS then follows that pointer and
+uses the multicast address as a fixed BSSID.
 
-Link: https://raw.githubusercontent.com/intel/ipu6-drivers/refs/heads/master/drivers/media/i2c/imx471.c
-Signed-off-by: Kate Hsuan <hpa@redhat.com>
-Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
+mac80211 can create a beacon with that address, but cfg80211_get_bss()
+rejects it, causing WARN_ON(!bss) in cfg80211_ibss_joined() after the
+join has been reported.
+
+Reject invalid station BSSIDs before copying them. A mac80211_hwsim WEXT
+ioctl test reproduces the reported BSSID and warning; the original
+syzbot report has no reproducer.
+
+Reported-by: syzbot+d0a52209bddfa0948065@syzkaller.appspotmail.com
+Link: https://syzkaller.appspot.com/bug?extid=d0a52209bddfa0948065
+Signed-off-by: Eduard Zateev <hackerowskiy@gmail.com>
+Link: https://patch.msgid.link/20261007142855.1472524-1-hackerowskiy@gmail.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `3942272da7f6` to the checked-out **Linux
-7.3.6** tree. It still caps the Sony IMX471 at about **4.57× analog
-gain**. A ThinkPad user tested the exact one-line change to **16×** and
-reported that it corrected dim camera output. The main risk is
-compatibility with older camera software that previously overexposed the
-image at high gain. The upstream commit merges cleanly into this
-checkout. [Hardware
-report](https://bugzilla.redhat.com/show_bug.cgi?id=2502786#c8) ·
-[Maintainer’s
-account](https://bugzilla.redhat.com/show_bug.cgi?id=2502786#c9)
+**Backport `2531f6539d2f` to the checked-out v7.3.6 tree.** The local
+code accepts an invalid station BSSID into storage shared with ad-hoc
+mode. mac80211 can then mark an ad-hoc network joined and turn carrier
+on, while cfg80211 warns and drops the join notification. The three-line
+guard prevents the invalid write, preserves automatic address selection,
+and applies cleanly. [Station setter](/home/sasha/linux-
+cve/net/wireless/wext-sme.c:228) · [mac80211 join](/home/sasha/linux-
+cve/net/mac80211/ibss.c:365) · [cfg80211 warning](/home/sasha/linux-
+cve/net/wireless/ibss.c:70)
 
-### Phase 1 · Commit message
+### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `media: i2c: imx471`, verb **Set**. Restore the sensor’s
-maximum analog gain code to 960. |
-| 1.2 Tags | `Link:` [Intel’s IMX471 driver](https://raw.githubuserconte
-nt.com/intel/ipu6-drivers/refs/heads/master/drivers/media/i2c/imx471.c).
-`Signed-off-by:` Kate Hsuan `<hpa@redhat.com>` and Sakari Ailus
-`<sakari.ailus@linux.intel.com>`. These are the complete trailers. |
-| 1.3 Body | The author says the 800 limit addressed flicker and
-overexposure, and that libcamera improvements allow 960 to be restored
-for correct brightness adjustment. The message names no kernel version,
-libcamera version, or specific userspace commit. [Original
-submission](https://lists.openwall.net/linux-kernel/2026/09/02/555) |
-| 1.4 Hidden fix | The neutral subject understates a functional fix. A
-user observed insufficient brightness with the lower cap and tested the
-correction on hardware. [Before-and-after
-report](https://bugzilla.redhat.com/show_bug.cgi?id=2502786#c8) |
+- **1.1 Record:** The subsystem is `wifi: cfg80211`. The action is
+  “validate.” The patch checks a fixed BSSID supplied through the WEXT
+  station interface.
+- **1.2 Record:** The complete recorded trailers are below. The commit
+  has one reporter and no `Fixes`, `Tested-by`, `Reviewed-by`, `Acked-
+  by`, or stable `Cc` trailer.
 
-### Phase 2 · Diff
+  | Trailer | Value |
+  |---|---|
+  | `Reported-by` |
+  `syzbot+d0a52209bddfa0948065@syzkaller.appspotmail.com` |
+  | `Link` | [syzbot
+  report](https://syzkaller.appspot.com/bug?extid=d0a52209bddfa0948065)
+  |
+  | `Signed-off-by` | `Eduard Zateev <hackerowskiy@gmail.com>` |
+  | `Link` | [Original patch submission](https://patch.msgid.link/202610
+  07142855.1472524-1-hackerowskiy@gmail.com) |
+  | `Signed-off-by` | `Johannes Berg <johannes.berg@intel.com>` |
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/media/i2c/imx471.c`, one insertion
-and one deletion. The single hunk changes a macro. It edits no function
-body. |
-| 2.2 Before and after | `imx471_init_controls()` advertises a maximum
-of 800 before the change and 960 afterward. Minimum 0, step 1, and
-default 0 are identical. Raising the ceiling does not program maximum
-gain at startup. [Control registration](/home/sasha/linux-
-cve/drivers/media/i2c/imx471.c:722) |
-| 2.3 Mechanism | The V4L2 integer control limits the value delivered to
-`imx471_set_ctrl()`. That callback writes the value directly to sensor
-register `0x0204`. The lower ceiling therefore makes codes 801–960
-unavailable through the control. [V4L2 range
-handling](/home/sasha/linux-cve/drivers/media/v4l2-core/v4l2-ctrls-
-core.c:478) · [Sensor write](/home/sasha/linux-
-cve/drivers/media/i2c/imx471.c:327) |
-| 2.4 Quality | The edit targets the limit responsible for the observed
-symptom. Intel’s driver specifies 960, and a hardware tester
-independently changed the same line. The regression concern is how
-existing auto-exposure software uses the wider range. [Intel driver](htt
-ps://raw.githubusercontent.com/intel/ipu6-
-drivers/refs/heads/master/drivers/media/i2c/imx471.c) · [Tested
-change](https://github.com/BenBJD/imx471-dkms/pull/14) |
+- **1.3 Record:** The author identifies a shared buffer as the root
+  cause. The station setter can overwrite an address previously
+  validated by the IBSS setter. The body reports a `mac80211_hwsim` test
+  that reproduced the BSSID and warning. It names no affected release.
+  [Author’s submission](https://lists.openwall.net/linux-
+  kernel/2026/10/07/1264)
+- **1.4 Record:** This is an explicit correctness fix. The message
+  identifies both the invalid state and the resulting `WARN_ON(!bss)`.
 
-### Phase 3 · Git history
+### Phase 2 — Diff analysis
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Both local `HEAD` and the candidate’s parent attribute the
-800 definition to `be1589e567ae`, which introduced the driver. Ancestry
-checks place its first mainline release in v7.3. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer to follow. I
-inspected the introduction identified by blame. The driver entered
-mainline with 800. Its v4 submission explicitly records lowering the
-limit to mitigate flicker. [Original driver cover
-letter](https://lore.kernel.org/linux-
-media/20260609124926.1038981-1-hpa@redhat.com/) |
-| 3.3 File history | Local history contains two subsequent fixes.
-`b272a1780e85` corrected error handling for exposure and vertical
-blanking. `3df0e313f8c6` corrected the width of the **digital** gain
-enable register. Neither corrects the analog limit. |
-| 3.4 Author | Kate Hsuan introduced the driver, authored the digital-
-gain fix, and is its listed maintainer. Sakari Ailus, the second
-signatory, maintains V4L2 camera sensor drivers. [IMX471
-maintainership](/home/sasha/linux-cve/MAINTAINERS:25568) · [V4L2 sensor
-maintainership](/home/sasha/linux-cve/MAINTAINERS:28599) |
-| 3.5 Dependencies | No additional kernel commit is required. The
-candidate only changes an existing constant and merges into the local
-driver. Userspace compatibility is a separate consideration assessed
-below. |
+- **2.1 Record:** One file, `net/wireless/wext-sme.c`, one function,
+  `cfg80211_mgd_wext_siwap()`, and one hunk. The diff adds three lines,
+  including a blank line, and removes zero.
+- **2.2 Record:** Before the patch, a non-broadcast multicast address
+  could pass the automatic-mode check, reach disconnect handling, and be
+  copied. The new guard returns `-EINVAL` before those side effects.
+  All-zero and broadcast requests have already become `NULL` at that
+  point. Valid unicast addresses continue through the existing path.
+  [Setter](/home/sasha/linux-cve/net/wireless/wext-sme.c:244) · [Address
+  predicate](/home/sasha/linux-cve/include/linux/etherdevice.h:233)
+- **2.3 Record:** The bug is missing input validation on one writer of
+  shared state. `wext.ibss.bssid` can still point to `wext.bssid` when
+  the station setter changes its contents. [IBSS
+  assignment](/home/sasha/linux-cve/net/wireless/ibss.c:469) · [Shared
+  storage](/home/sasha/linux-cve/include/net/cfg80211.h:7296)
+- **2.4 Record:** Regression risk is low. The guard uses the same
+  predicate, sentinel handling, and error code as the existing IBSS
+  setter. An isolated test of the patched station setter passed all
+  1,536 address and connection-state combinations. [Existing IBSS
+  guard](/home/sasha/linux-cve/net/wireless/ibss.c:446)
 
-### Phase 4 · Mailing lists and hardware evidence
+### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission | `b4 dig` matched the exact patch ID. It found one
-revision, v1, posted September 2, 2026. The retrieved thread contained
-only the submission, with no reviewer objections, requested changes, or
-stable nomination. [Patch thread](https://lore.kernel.org/linux-
-media/20260902070653.29186-1-hpa@redhat.com/) |
-| 4.2 Recipients | Mauro Carvalho Chehab, Hans de Goede, and Sakari
-Ailus were addressed. `linux-media` and `linux-kernel` were copied.
-Sakari signed the committed patch. There is no independent `Reviewed-
-by:` or `Tested-by:` trailer on this commit. [Submission
-headers](https://lists.openwall.net/linux-kernel/2026/09/02/555) |
-| 4.3 Bug report | One reporter on a ThinkPad X9 15p explicitly tested
-both caps. They reported dim output with libcamera at 800 and corrected
-brightness at 960. Some low-light green tint persisted with icamera.
-Kate separately reported that an earlier setup produced a white image at
-gain 960 and maximum exposure 1280. [Reporter’s
-comparison](https://bugzilla.redhat.com/show_bug.cgi?id=2502786#c8) ·
-[Kate’s
-observations](https://bugzilla.redhat.com/show_bug.cgi?id=2502786#c9) |
-| 4.4 Related work | This was a standalone kernel patch. Libcamera’s
-IMX471 helper implements `1024 / (1024 − code)`, measured on hardware
-through code 800. That gives 4.57× at 800 and 16× at 960. The separate
-hardware report supplies the evidence for improved brightness at 960.
-[Libcamera helper and measurements](https://github.com/libcamera-
-org/libcamera/commit/e64b507de18774352cbe0bdfd51b637b00a56873) |
-| 4.5 Stable discussion | The stable archive mirror returned no match
-for `imx471 "analog gain"`. A broader search found discussion of other
-IMX471 changes. I found no stable-specific technical objection or
-endorsement for this change. [Stable archive search](https://lore-
-kernel.gnuweeb.org/stable/?q=imx471+%22analog+gain%22) |
+- **3.1 Record:** Blame attributes the unchecked station write to
+  `f21293549f60` (“cfg80211: managed mode wext compatibility”). The
+  earlier `cbe8fa9c5e88` established the IBSS pointer to the shared
+  buffer. Ancestry checks place the station write’s first mainline
+  release at v2.6.32 and confirm it is in local `HEAD`. That dates the
+  write. The current warning location comes from the later
+  `708f9d43d6a2`.
+- **3.2 Record:** There is no `Fixes` trailer to follow. Inspection of
+  `f21293549f60` independently confirmed that it added both sentinel
+  handling and the unchecked copy.
+- **3.3 Record:** Local file history includes `a2f5286ca4f3`, which
+  validates information elements in another WEXT setter, and
+  `f42d22d3f796`, which changes locking syntax. The candidate changes
+  neither mechanism. The matching submission is a standalone patch.
+- **3.4 Record:** The path-limited author search found this candidate as
+  Eduard Zateev’s only `net/wireless` result through the upstream
+  commit, and found none in local `HEAD`. `MAINTAINERS` lists Johannes
+  Berg, the committer and second signatory, as cfg80211 maintainer.
+  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:112)
+- **3.5 Record:** No prerequisite was identified. The local file already
+  includes the Ethernet helper header, uses the required data
+  structures, and is byte-identical to the candidate’s parent version.
 
-### Phase 5 · Code semantics and reachability
+### Phase 4 — Mailing list and bug report
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | No function is modified. `imx471_init_controls()`
-consumes the constant, and `imx471_set_ctrl()` programs the selected
-gain. |
-| 5.2 Callers | The I²C driver invokes `imx471_probe()`, which calls
-`imx471_init_controls()`. V4L2 invokes `imx471_set_ctrl()` through
-`.s_ctrl`. Stream startup also applies the configured controls.
-[Probe](/home/sasha/linux-cve/drivers/media/i2c/imx471.c:860) ·
-[Callback](/home/sasha/linux-cve/drivers/media/i2c/imx471.c:366) ·
-[Stream startup](/home/sasha/linux-cve/drivers/media/i2c/imx471.c:601) |
-| 5.3 Callees | `v4l2_ctrl_new_std()` registers the range. The callback
-checks `pm_runtime_get_if_in_use()` before calling `cci_write()` with
-`ctrl->val` and the 16-bit analog gain register. [Driver
-callback](/home/sasha/linux-cve/drivers/media/i2c/imx471.c:300) |
-| 5.4 Reachability | A camera process with device-node access can query
-the maximum and set gain through ordinary V4L2 subdevice ioctls.
-`VIDIOC_S_CTRL` reaches V4L2 validation, then the driver’s `.s_ctrl`
-operation. The control path has no capability check of its own.
-[Subdevice ioctls](/home/sasha/linux-
-cve/drivers/media/v4l2-core/v4l2-subdev.c:677) · [Control
-dispatch](/home/sasha/linux-cve/drivers/media/v4l2-core/v4l2-ctrls-
-core.c:2711) |
-| 5.5 Similar patterns | Sibling drivers also supply sensor-specific
-limits to this control. IMX319 uses 960 and IMX258 uses 480. The
-evidence for choosing 960 here comes from the IMX471 vendor driver and
-hardware test. [IMX319](/home/sasha/linux-
-cve/drivers/media/i2c/imx319.c:51) · [IMX258](/home/sasha/linux-
-cve/drivers/media/i2c/imx258.c:48) |
+- **4.1 Record:** `b4 dig` matched the submission by patch ID. `b4 dig
+  -a` found one revision, v1, dated October 7, 2026. The archived thread
+  contained only the submission, with no reviewer objection, revision
+  request, or stable nomination. [Patch thread](https://lore.kernel.org/
+  all/20261007142855.1472524-1-hackerowskiy@gmail.com/)
+- **4.2 Record:** `b4 dig -w` confirmed Johannes Berg, linux-wireless,
+  linux-kernel, the author, and syzbot were included. Berg signed and
+  committed the patch. The record establishes maintainer involvement
+  without a separate review or test attestation.
+- **4.3 Record:** Syzbot recorded one occurrence on commit
+  `7b12c538697f`. The trace shows IBSS creation with a multicast BSSID
+  followed by the warning at `net/wireless/ibss.c:72`. The original
+  report explicitly says it had no reproducer. The author separately
+  reports reproducing the symptom with hwsim. The number of affected
+  production users is unknown. [Syzbot report and
+  trace](https://syzkaller.appspot.com/bug?extid=d0a52209bddfa0948065) ·
+  [Author’s test account](https://lists.openwall.net/linux-
+  kernel/2026/10/07/1264)
+- **4.4 Record:** The revision lookup and author/subject archive search
+  found one unnumbered patch. Neither the posting nor the diff
+  identifies a companion patch.
+- **4.5 Record:** Stable-list searches by subject, syzbot ID, and
+  warning title found no specific discussion. A broader search returned
+  12 release announcements or replies without a match for the candidate
+  subject, reporter ID, or station setter. No stable-specific objection
+  or nomination was found in those results.
 
-### Phase 6 · Local applicability
+### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 6.1 Local code | `HEAD` is exactly `v7.3.6`, commit `1a0388846138`.
-Line 44 still defines `IMX471_ANA_GAIN_MAX` as 800. [Local
-definition](/home/sasha/linux-cve/drivers/media/i2c/imx471.c:44) |
-| 6.2 Backport difficulty | The upstream commit’s normal three-line-
-context diff passes `git apply --check`. The supplied 20-line-context
-rendering fails because it includes the independently corrected digital-
-gain register width. I verified a three-way merge against `HEAD`
-produces **only** the intended 800-to-960 change and preserves that
-local correction. |
-| 6.3 Equivalent fix | The local file history, definition, and control-
-registration path confirm that no equivalent fix has raised the
-effective analog gain ceiling. |
+- **5.1 Record:** `cfg80211_mgd_wext_siwap()` is the sole modified
+  function.
+- **5.2 Record:** Its direct caller is the station branch of
+  `cfg80211_wext_siwap()`, registered for `SIOCSIWAP`. It runs in the
+  userspace ioctl path under RTNL and the wiphy lock.
+  [Dispatch](/home/sasha/linux-cve/net/wireless/wext-core.c:999) ·
+  [Caller](/home/sasha/linux-cve/net/wireless/wext-compat.c:1360)
+- **5.3 Record:** The setter checks the address, can call
+  `cfg80211_disconnect()`, updates the cached BSSID, and calls
+  `cfg80211_mgd_wext_connect()`. The added return precedes all three
+  side effects. [Setter body](/home/sasha/linux-cve/net/wireless/wext-
+  sme.c:248)
+- **5.4 Record:** The mode-change path preserves the separate WEXT BSSID
+  storage. WEXT IBSS join passes its saved parameters to the driver.
+  mac80211 uses the fixed address, builds its beacon, marks the
+  interface joined, and calls `cfg80211_ibss_joined()`. The BSS lookup
+  skips entries with an invalid address. The resulting early return
+  precedes allocation and queuing of `EVENT_IBSS_JOINED`, which explains
+  the lost notification. [Mode change](/home/sasha/linux-
+  cve/net/wireless/util.c:1275) · [IBSS join
+  parameters](/home/sasha/linux-cve/net/wireless/ibss.c:283) · [Lookup
+  filter](/home/sasha/linux-cve/net/wireless/scan.c:1667) · [Event
+  handling](/home/sasha/linux-cve/net/wireless/ibss.c:70)
+- **5.5 Record:** Both the sibling WEXT IBSS setter and the nl80211 IBSS
+  join path validate fixed BSSIDs with `is_valid_ether_addr()`. They
+  provide local precedent for the station check.
+  [WEXT](/home/sasha/linux-cve/net/wireless/ibss.c:450) ·
+  [nl80211](/home/sasha/linux-cve/net/wireless/nl80211.c:13594)
 
-### Phase 7 · Subsystem
+### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** under the requested classification.
-The change affects the Sony IMX471 media I²C sensor driver, built with
-`CONFIG_VIDEO_IMX471`. [Kconfig](/home/sasha/linux-
-cve/drivers/media/i2c/Kconfig:292) |
-| 7.2 Activity | The latest 20 local `drivers/media/i2c` history entries
-include ongoing sensor fixes. The IMX471 file itself has three local
-commits, its introduction and the two corrections identified in Phase 3.
-|
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138`. The Makefile confirms 7.3.6. The unchecked station
+  write, shared IBSS pointer, lookup filter, and warning are all
+  present.
+- **6.2 Record:** The target file and upstream parent both have blob ID
+  `b5914f3658db46c9f96875ed798e281a7b74f043`. `git apply --check
+  --verbose` succeeded against the checkout. No backport adjustment is
+  needed.
+- **6.3 Record:** `74f8274103b7` added the sibling IBSS setter’s guard.
+  `708f9d43d6a2` moved the BSS lookup and warning into the join-
+  reporting function. Both are local ancestors, and inspection confirms
+  the station setter still permits the invalid write.
 
-### Phase 8 · Impact and risk
+### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users capturing images through this sensor driver.
-The direct brightness comparison came from a ThinkPad X9 15p with an
-IMX471. [Hardware
-report](https://bugzilla.redhat.com/show_bug.cgi?id=2502786#c8) |
-| 8.2 Trigger | During capture, the scene requires more analog gain than
-code 800 permits. Ordinary camera use reached this condition in the
-report. It is independent of timing or a race. Frequency across
-installations is unknown. |
-| 8.3 Severity | **MEDIUM.** The verified failure is visibly
-underexposed camera output under ordinary lighting conditions reported
-by the tester. That materially impairs the camera’s function. [Observed
-symptom](https://bugzilla.redhat.com/show_bug.cgi?id=2502786#c8) |
-| 8.4 Trade-off | The benefit is substantial for affected users. Kernel
-integration risk is low. The meaningful compatibility risk is earlier
-auto-exposure software selecting excessive gain. The direct brightness
-comparison, vendor limit, and retention of the existing default favor
-backporting. [Hardware
-comparison](https://github.com/BenBJD/imx471-dkms/pull/14) · [Earlier
-overexposure](https://bugzilla.redhat.com/show_bug.cgi?id=2502786#c9) |
+- **7.1 Record:** **IMPORTANT**, with config-specific exposure. This is
+  cfg80211’s compatibility interface for Wireless Extensions.
+  `CONFIG_CFG80211_WEXT` controls compilation of `wext-sme.o`.
+  [Kconfig](/home/sasha/linux-cve/net/wireless/Kconfig:187) ·
+  [Makefile](/home/sasha/linux-cve/net/wireless/Makefile:14)
+- **7.2 Record:** The last 20 local `net/wireless` commits show active
+  maintenance, including BSS ownership and input-validation fixes. File
+  history and blame establish that this particular station write is
+  longstanding.
 
-### Phase 9 · Stable criteria and decision
+### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** a local, reachable limit causes a reported
-hardware problem, the exact edit was tested, Intel uses 960, and the
-change merges cleanly. **Against:** 800 was a deliberate workaround, and
-the maintainer observed overexposure on an earlier setup.
-**Unresolved:** the minimum compatible libcamera version, behavior
-across all older camera stacks, and the number of affected
-installations. I did not run a local camera test. |
-| 9.2 Stable rules | The six criteria are assessed below against the
-[local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:7). |
-| 9.3 Exception | Hardware-specific functional correction to an existing
-driver. The demonstrated brightness defect supplies the normal real-bug
-justification without relying on an automatic exception. |
-| 9.4 Decision | Backport the upstream commit to this checkout. The
-exact change has demonstrated user benefit, and the merge preserves the
-local digital-gain fix. |
+- **8.1 Record:** The affected population is users of cfg80211 WEXT on
+  interfaces supporting station and ad-hoc operation. The WEXT
+  dispatcher also excludes wiphys advertising MLO support. [Handler
+  selection](/home/sasha/linux-cve/net/wireless/wext-core.c:696)
+- **8.2 Record:** The failure requires an invalid fixed address and
+  reuse of cached state across modes. The WEXT set operation requires
+  `CAP_NET_ADMIN` in the initial user namespace. The evidence
+  establishes privileged local reachability. Field frequency is unknown.
+  [Permission check](/home/sasha/linux-cve/net/wireless/wext-core.c:988)
+  · [Capability implementation](/home/sasha/linux-
+  cve/kernel/capability.c:413)
+- **8.3 Record:** **MEDIUM.** The observed failure is a kernel warning.
+  The verified functional consequence is that cfg80211 drops join
+  completion after mac80211 has marked the interface joined. The report
+  establishes neither memory corruption nor a system-wide hang.
+- **8.4 Record:** **Moderate benefit, low risk.** The patch fixes a
+  demonstrable failure in a limited path. Its only new rejection is a
+  non-broadcast multicast address supplied as a fixed station BSSID. It
+  also rejects that input before disturbing an existing connection.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Vendor value agrees, and a
-hardware user tested the identical one-line change. |
-| Fixes a real user bug | PASS | The user compared brightness with both
-gain ceilings. |
-| Important issue | PASS | Medium-severity impairment of the camera’s
-primary function in reported lighting conditions. |
-| Small and contained | PASS | One macro in one driver, `+1/−1`. |
-| No new feature or API | PASS | Corrects the advertised range of an
-existing V4L2 control. |
-| Applies to this tree | PASS | Normal-context patch check and three-way
-merge both succeeded. |
+### Phase 9 — Stable decision
+
+- **9.1 Record:** The case for backporting rests on the observed
+  warning, lost join event, matching validation in sibling code, passing
+  setter tests, and exact local source match. The limiting factors are
+  the privileged legacy interface and unknown field incidence. A full
+  patched-kernel hwsim run and independent end-to-end test attestation
+  remain unverified.
+- **9.2 Record:** Assessment against the [local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:9):
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Existing IBSS validation
+  matches. The isolated patched setter passed all 1,536 cases. |
+  | Fixes a real bug | PASS | Syzbot captured the warning and the author
+  reproduced the symptom. |
+  | Important issue | PASS | The warning accompanies a lost join event
+  and inconsistent join state. |
+  | Small and contained | PASS | Three added lines in one function. |
+  | No new feature or API | PASS | The existing setter returns its
+  existing invalid-input error for an invalid fixed address. |
+  | Applies to this tree | PASS | Identical parent blob and successful
+  `git apply --check`. |
+
+- **9.3 Record:** No exception category is needed. This qualifies as an
+  ordinary bug fix.
+- **9.4 Record:** The verified functional benefit and low regression
+  risk support taking the patch unchanged on v7.3.6.
 
 ### Verification
 
-- **Phase 1.** Located the exact subject in path-limited `origin/master`
-  history. `git show` verified the author, commit body, trailers, and
-  upstream SHA. The retrieved submission corroborated the stated intent.
-- **Phase 2.** `git show --numstat`, the single diff hunk, and searches
-  for the macro and gain register verified the scope, default, control
-  range, and register write.
-- **Phase 3.** `git blame` on `HEAD` and the candidate’s parent
-  identified `be1589e567ae`. `git merge-base --is-ancestor` placed it in
-  `HEAD` and v7.3-rc1, after v7.2. Path-limited file, author, and
-  subject histories, individual commit bodies, and `MAINTAINERS`
-  verified the related fixes and maintainership.
-- **Phase 4.** `b4 dig -c`, `-a`, `-w`, and `-m` verified the patch-ID
-  match, single revision, recipients, and one-message thread. Direct
-  lore web access was blocked. The saved thread, mailing-list copy, and
-  archive mirror supplied the records. The vendor source, Bugzilla
-  comments 8–9, downstream PR diff, and libcamera helper verified the
-  hardware limit, test results, historical concern, and gain
-  calculation. The stable mirror’s HTML query supplied the search result
-  after its exact-subject feed failed.
-- **Phase 5.** Semcode was unavailable. Source searches and function
-  reads traced probe, registration, query, integer validation, control
-  dispatch, runtime power handling, stream startup, and the sensor
-  write. The sibling-driver definitions verified the comparison.
-- **Phase 6.** `git describe --exact-match HEAD`, the Makefile, the
-  local macro, file history, and the diff from the candidate’s parent
-  verified the target and its sole contextual difference. Both patch-
-  context checks completed. A temporary three-way file merge verified
-  the result byte-for-byte against local `HEAD` with only `800` replaced
-  by `960`.
-- **Phase 7.** The local Kconfig, driver Makefile, and last 20 path-
-  limited media I²C commits verified the configuration scope and
-  subsystem activity.
-- **Phase 8.** The hardware report, maintainer’s reply, and traced
-  device-node control path support the population, trigger, severity,
-  and compatibility assessment. A minimum safe userspace version and
-  deployment-wide incidence remain **unverified**.
-- **Phase 9.** Compared those findings with the checkout’s stable-kernel
-  rules. The testing evidence is the published hardware comparison. No
-  local build or hardware run was performed.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject in path-limited upstream history. `git
+show` confirmed the author, committer, body, and all five trailers. |
+| 2 | `git show --numstat`, the unified diff, and `git show --check`
+confirmed the single three-line hunk. Read the Ethernet predicate and
+sibling setter. Compiled the patched setter with the checkout’s address
+helpers and stubbed connection calls. All 1,536 combinations passed
+checks of return value, buffer contents, pointer state, and connection-
+call counts. |
+| 3 | Ran line-limited blame on both writers, inspected the originating
+and related commits, checked release and `HEAD` ancestry, and searched
+path-limited file, function, and author history. Checked the author and
+committer against `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Read the patch and reporter
+threads from lore’s compressed mailboxes and checked the syzbot
+dashboard. Direct lore HTML requests returned HTTP 403, so I used the
+mailbox and public-inbox search interfaces for the thread and stable-
+list checks. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
+inspection to trace ioctl dispatch, mode cleanup, both BSSID writers,
+the driver join, lookup, and event delivery. Compared the sibling WEXT
+and nl80211 guards. |
+| 6 | Checked the tag, Makefile, `HEAD`, worktree file, blob IDs,
+ancestry, related-fix history, and patch applicability. The initial
+sandbox launcher failed because `/tmp` had exhausted its inodes. The
+checkout checks completed on retry. |
+| 7 | Read the cfg80211 maintainer entry, Kconfig, object selection, and
+last 20 subsystem commits. |
+| 8 | Checked WEXT device eligibility, set-command permissions, the
+namespace used by `capable()`, and the order of driver state changes and
+cfg80211 event queuing against the reported stack. |
+| 9 | Read the local stable rules and checked each criterion against the
+preceding evidence. Full-system post-fix testing and production
+incidence remain unverified. |
 
 **YES**
 
- drivers/media/i2c/imx471.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/wireless/wext-sme.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/media/i2c/imx471.c b/drivers/media/i2c/imx471.c
-index b442b083286d5..180a2449851f9 100644
---- a/drivers/media/i2c/imx471.c
-+++ b/drivers/media/i2c/imx471.c
-@@ -41,7 +41,7 @@
- /* Analog gain control */
- #define IMX471_REG_ANALOG_GAIN			CCI_REG16(0x0204)
- #define IMX471_ANA_GAIN_MIN			0
--#define IMX471_ANA_GAIN_MAX			800
-+#define IMX471_ANA_GAIN_MAX			960
- #define IMX471_ANA_GAIN_STEP			1
- #define IMX471_ANA_GAIN_DEFAULT			0
+diff --git a/net/wireless/wext-sme.c b/net/wireless/wext-sme.c
+index b5914f3658db4..3db73a0765c9b 100644
+--- a/net/wireless/wext-sme.c
++++ b/net/wireless/wext-sme.c
+@@ -245,6 +245,9 @@ int cfg80211_mgd_wext_siwap(struct net_device *dev,
+ 	if (is_zero_ether_addr(bssid) || is_broadcast_ether_addr(bssid))
+ 		bssid = NULL;
  
++	if (bssid && !is_valid_ether_addr(bssid))
++		return -EINVAL;
++
+ 	if (wdev->conn) {
+ 		/* both automatic */
+ 		if (!bssid && !wdev->wext.connect.bssid)
 -- 
 2.53.0
 
