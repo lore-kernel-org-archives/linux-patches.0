@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869156;
-	b=BWoMx9tJcawp5DugE48WFxlLvCrpeXYPeHD+PDyUUFbfJn5JFWq544Ps29T+Pj1MtG6E
-	 F/FS7OtG8Rb6abD8aEpykLUv2YnuuncHiFnizM82b+f/xmiTzYfCyZ2pTVpUyJkoO9Ojc
-	 06Wnxoo7R8oXNEPbExiXmVAbbgaOjUmOrx+FsTY4o4IwetIN0aDGQZqbw2XSniBIhnils
-	 bSmnOPULCss/MN+eRH1+vzUtfJ+xqFhbZbutarfORWGO9P+JbSVZDTmyIBMmRRewmuoDa
-	 9lNOmootkx6E9rIStYGfLK7phyKoGVDNHQzU/Pev8nVbHaZm4+w47EBS397bwOezDVQ==
+	t=1797869159;
+	b=pcsHTmaBgpZVZOYgIB2rvCClimRr/4+obiNfKjxO4kaQQqr74vkaU6AZVOHot5mEe73q
+	 Vqt1xkK3Lzvp2oMEsPSd92y0vPh6y30MVYkvkYMEHq6yJutmcEMqSLI7r5I92NZqt+A6R
+	 EXnlVSMflLADF+UCsVcE4oV+IzLEUG1Mv+UwcQb1Gvg7H/d2zmcDgR6moPpBJkjeEZDxU
+	 3RWjmOQ/5DA2XlccHvijBxsu2nWbwEQhUI9ccumkiXeX92Ltg3nDJAfHIgtrkt6VbqoXx
+	 r2SaMEhCHVzzdQALTO8FFZZNJ5LKlKdN8yQydMOZgCFlGSuk6AP5/u4uJ0lPuv6V2aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869156;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869159;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=DmKLvi3iraE54hgHjrmjgNv+BPFv2krM45GAcRWun9k=;
-	b=3JoVp2ty4un4ivIaJ9PI6jFn53tkpVBLx+CgvF1rZrUewTMfMEWs63aXcsHcnfXyIqez
-	 zS6xSHG/qkzFZjed8lzvbb3iKgOmB79DVwG2ZvoIjmLYaZcSPk93o5WRBiprTDDF9LYkf
-	 Cj66ZNjlnarb4JJ0l7OLme1AjvIWOTAyAN9sqbXBxT3WiI49TrU8IKPOxjBLRDoyiFZUE
-	 lfvw81JgmsSyCWZ5W6+FI0noUeq91hA08aobuVHZg8eRUG3STCWjLIhB97SP+8+m1k0fo
-	 3AOKkdrELj4XW4OOSYkZnslsonDaD2PESq9Dmt8p2EwdrESPpebi0CwplIzvAQz737A==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=nhnOIkn2puIv3WFoE1GxUixH8on0Oul4xMetO3wGqSs=;
+	b=hwigbj8KBRNEKqnpUxqC0aLxCp4akuSbzfY5xaBWoQJi+btK9VzYKAdrDvPZbCjIg/hG
+	 A6uRZbKePvg9KN+rusgvCVMTAdgzVKUk4vlWz/a/huXAu/cINcdgCj26JLaD14i+yuatl
+	 ZMUMOlCf5szdpndVaLSuefHw/8xtbboFtKJ08FE5SZ6fb4BjtfIx3g2NMSvb7SVdHsngW
+	 Q7Ka1TnvJOKU8rJE6e13eMyRhvXjm8MN3llIWVB1uJjfR94HhYzZvS6DmcYEeQSoGkSRZ
+	 ZG/Owt+4YinzOQBv6q/qgg0aX2uLyQ7Cs4afQpflrcrNyFOIiluQCjDo2Efg/LyWDkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L5kPaXdq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s6ZMEUCE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F878606A33D;
-	Mon, 21 Dec 2026 16:05:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA161606A31A;
+	Mon, 21 Dec 2026 16:05:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L5kPaXdq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E91771F000E4;
-	Mon, 21 Dec 2026 16:05:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s6ZMEUCE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E2021F000D9;
+	Mon, 21 Dec 2026 16:05:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869156;
-	bh=DmKLvi3iraE54hgHjrmjgNv+BPFv2krM45GAcRWun9k=;
+	s=korg; t=1797869158;
+	bh=nhnOIkn2puIv3WFoE1GxUixH8on0Oul4xMetO3wGqSs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=L5kPaXdq8FtcvDktr9l8VljcGhrRZH5969KxgFFouOhXBF3stParFdl/0aadXRIRG
-	 HUqLnFIir1kefWF7MzGf0MlehfuGRhSmmzPJ2ZdtzF3KZ2dNzWzDEDfRzsrfA7v3lo
-	 eZ91dniR4SWnw/8Ige0O72gM56uREGlntzhD+BFY=
+	b=s6ZMEUCE14+EoVhojEPHtNRoUInk0s9MsKBkyVJlChLa2WMpEuCZGR/QsYITKp01A
+	 9WOSo3+wmxcEhyuC84keEvvcXVb70AiHL+xf4fiO8xb9amkYzFXCxS8Gfma5/iiKlE
+	 b+4mk9etjePVY6UcD2Ce6y+pXRIlGqQg/oTPfK9g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexander Lobakin <aleksander.lobakin@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Jason Xing <kerneljasonxing@gmail.com>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Magnus Karlsson <magnus.karlsson@intel.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Pablo Mazzini <pmazzini@gmail.com>,
+	Alastair DSilva <alastair@d-silva.org>,
+	Andre Przywara <andre.przywara@arm.com>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 285/359] intel: Copy the exact length of XSk packets to skbs
-Date: Mon, 21 Dec 2026 16:53:05 +0100
-Message-ID: <20261221155112.668009444@linuxfoundation.org>
+Subject: [PATCH 7.3 268/359] arm64: dts: allwinner: a523: drop the PA GPIO interrupt
+Date: Mon, 21 Dec 2026 16:52:48 +0100
+Message-ID: <20261221155112.273806575@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -66,114 +65,44 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Björn Töpel <bjorn@kernel.org>
+From: Pablo Mazzini <pmazzini@gmail.com>
 
-[ Upstream commit 8bf94d7d39792299d68fe6ef82ccb005202fbea8 ]
+[ Upstream commit 05145f5fac8fabe80e20ce7e4163f0ba71a0d18d ]
 
-i40e, igb, igc and ixgbe copy an XSk zero-copy packet that the XDP
-program passes into a new skb, and round the length of the copy up to
-a multiple of 8 bytes. The copy then reads up to 7 bytes past the end
-of the data. When the data ends at the end of the last chunk of the
-UMEM, the read hits the guard page after the UMEM mapping and faults.
+The binding now lists one interrupt per implemented IRQ bank, and the
+A523 has no PA IRQ bank. Drop its interrupt.
 
-On i40e the device can already fill a single-buffer chunk to its end.
-
-Copy the exact length.
-
-Found by an AI code review agent in review of this series. Reproduced
-on igb in QEMU. An AF_XDP socket in zero copy with 4K chunks, a UMEM
-headroom of 2816 bytes and only the last chunk of the UMEM in the FILL
-ring gets a 1024 byte frame that ends at the end of the chunk. An XDP
-program that adds 4 bytes of metadata and passes the packet then
-gives, with KASAN:
-
-  BUG: KASAN: vmalloc-out-of-bounds in igb_clean_rx_irq_zc+0x704/0x13e8
-  Read of size 1032 at addr ffff800083488bfc by task ksoftirqd/3/37
-
-With this patch the same test passes.
-
-Fixes: 6dba29537c0f ("i40e: respect metadata on XSK Rx to skb")
-Fixes: f322a620be69 ("ixgbe: respect metadata on XSK Rx to skb")
-Fixes: f9e61d365baf ("igc: don't reserve excessive XDP_PACKET_HEADROOM on XSK Rx to skb")
-Fixes: 2c6196013f84 ("igb: Add AF_XDP zero-copy Rx support")
-Acked-by: Alexander Lobakin <aleksander.lobakin@intel.com>
-Reviewed-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Reviewed-by: Jason Xing <kerneljasonxing@gmail.com>
-Signed-off-by: Björn Töpel <bjorn@kernel.org>
-Link: https://patch.msgid.link/20261210075229.2611142-4-bjorn@kernel.org
-Acked-by: Magnus Karlsson <magnus.karlsson@intel.com>
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: 6b81aa0c8a4f ("arm64: dts: allwinner: a523: Add missing GPIO interrupt")
+Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
+Reviewed-by: Alastair D'Silva <alastair@d-silva.org>
+Reviewed-by: Andre Przywara <andre.przywara@arm.com>
+Acked-by: Chen-Yu Tsai <wens@kernel.org>
+Signed-off-by: Linus Walleij <linusw@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/intel/i40e/i40e_xsk.c   | 3 +--
- drivers/net/ethernet/intel/igb/igb_xsk.c     | 3 +--
- drivers/net/ethernet/intel/igc/igc_main.c    | 3 +--
- drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c | 3 +--
- 4 files changed, 4 insertions(+), 8 deletions(-)
+ arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/i40e/i40e_xsk.c b/drivers/net/ethernet/intel/i40e/i40e_xsk.c
-index e48fee2a4229e..659b65f59dbef 100644
---- a/drivers/net/ethernet/intel/i40e/i40e_xsk.c
-+++ b/drivers/net/ethernet/intel/i40e/i40e_xsk.c
-@@ -306,8 +306,7 @@ static struct sk_buff *i40e_construct_skb_zc(struct i40e_ring *rx_ring,
- 	if (unlikely(!skb))
- 		goto out;
- 
--	memcpy(__skb_put(skb, totalsize), xdp->data_meta,
--	       ALIGN(totalsize, sizeof(long)));
-+	memcpy(__skb_put(skb, totalsize), xdp->data_meta, totalsize);
- 
- 	if (metasize) {
- 		skb_metadata_set(skb, metasize);
-diff --git a/drivers/net/ethernet/intel/igb/igb_xsk.c b/drivers/net/ethernet/intel/igb/igb_xsk.c
-index ce4a7b58cad2f..aa00c36fe63f6 100644
---- a/drivers/net/ethernet/intel/igb/igb_xsk.c
-+++ b/drivers/net/ethernet/intel/igb/igb_xsk.c
-@@ -280,8 +280,7 @@ static struct sk_buff *igb_construct_skb_zc(struct igb_ring *rx_ring,
- 	if (timestamp)
- 		skb_hwtstamps(skb)->hwtstamp = timestamp;
- 
--	memcpy(__skb_put(skb, totalsize), xdp->data_meta,
--	       ALIGN(totalsize, sizeof(long)));
-+	memcpy(__skb_put(skb, totalsize), xdp->data_meta, totalsize);
- 
- 	if (metasize) {
- 		skb_metadata_set(skb, metasize);
-diff --git a/drivers/net/ethernet/intel/igc/igc_main.c b/drivers/net/ethernet/intel/igc/igc_main.c
-index 1fb5f3cbe93c5..a3b153bbb081c 100644
---- a/drivers/net/ethernet/intel/igc/igc_main.c
-+++ b/drivers/net/ethernet/intel/igc/igc_main.c
-@@ -2749,8 +2749,7 @@ static struct sk_buff *igc_construct_skb_zc(struct igc_ring *ring,
- 	if (unlikely(!skb))
- 		return NULL;
- 
--	memcpy(__skb_put(skb, totalsize), xdp->data_meta,
--	       ALIGN(totalsize, sizeof(long)));
-+	memcpy(__skb_put(skb, totalsize), xdp->data_meta, totalsize);
- 
- 	if (metasize) {
- 		skb_metadata_set(skb, metasize);
-diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c b/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c
-index 89f96c463f022..0d56466956c1f 100644
---- a/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c
-+++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c
-@@ -224,8 +224,7 @@ static struct sk_buff *ixgbe_construct_skb_zc(struct ixgbe_ring *rx_ring,
- 	if (unlikely(!skb))
- 		return NULL;
- 
--	memcpy(__skb_put(skb, totalsize), xdp->data_meta,
--	       ALIGN(totalsize, sizeof(long)));
-+	memcpy(__skb_put(skb, totalsize), xdp->data_meta, totalsize);
- 
- 	if (metasize) {
- 		skb_metadata_set(skb, metasize);
+diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
+index 85ef492ffeae7..fc4d714a96eaa 100644
+--- a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
++++ b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
+@@ -129,8 +129,7 @@ gpu: gpu@1800000 {
+ 		pio: pinctrl@2000000 {
+ 			compatible = "allwinner,sun55i-a523-pinctrl";
+ 			reg = <0x2000000 0x800>;
+-			interrupts = <GIC_SPI 67 IRQ_TYPE_LEVEL_HIGH>,
+-				     <GIC_SPI 69 IRQ_TYPE_LEVEL_HIGH>,
++			interrupts = <GIC_SPI 69 IRQ_TYPE_LEVEL_HIGH>,
+ 				     <GIC_SPI 71 IRQ_TYPE_LEVEL_HIGH>,
+ 				     <GIC_SPI 73 IRQ_TYPE_LEVEL_HIGH>,
+ 				     <GIC_SPI 75 IRQ_TYPE_LEVEL_HIGH>,
 -- 
 2.53.0
 
