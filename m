@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874605;
-	b=zwIqGtWxP5eTEsH2sITXThcuc35Uui0ZLU2G3VZe/pqTRx6RsgOx/kxNlEc/iYWxXYjo
-	 tfus+8AqU7+air3tfb3jALPomHxRwRkOuNoN1IRghYuVlv9XDg5aPdAXe4i4yjt4yn5/U
-	 PZkMCzWgPD9JK1RaxaAJnrT3cfzI+8fgec4cgaM0O/p47WuwIOB7R+W4U6WrC9a3gQJ/j
-	 vuSeCoi+3PxXz5WVO8i8uusuZJl+haZaVjw9ZNEUsEOVvUHITinS26Nf5Oq3BEa3BxZCm
-	 TuAmh1fY5M5MzxThsV31TfiQCuMgMF8WomyUoTJM1PMw9fvCzXgXiGaN+fRYR+X4SdQ==
+	t=1797874607;
+	b=32DWIJJ5jjoA9f65f82aqQp3MTSeJKij/8ypt9WO6JNo2eaIUxFjwLF7pcFMFOVW5iwj
+	 oKK7eZAFB4fycjvMhtdhVwIug2xR+md0OFakUZKXVIo4+eqvsxkNVOGZ4SHZMi3O4jl8a
+	 /rK7Ixk6bUXWfenVPDDzccTFpbF1o5IqHMlveHAmquhSW/TJgv7cXYbkLIy1uuo/XLSN6
+	 k+9FZN6aZfbYDugNBeMtFLRqsrJKdefHOsTWpIdRYd86FYr821C8dwPNPwOXCRjrQ88dQ
+	 tq7YW4bRrj7C0XWe3L1zMGXCOGeup48VZGhTn0NgveXsWAAMOb4Y+Qsk7XXvjbqpO8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874605;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874607;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=5rwhKCqQxyc3Wpg88orSH3DvQPhZ0NuKds5XSJCn85Q=;
-	b=0UeDmq4hr82h5J+SkH+d4oS06Zu7Hl4Cb5Aho4Y90chiQQZyRkCwvjYxr/M0ATJce2Bf
-	 cxjJkWR46nF/ECTdqh+I9TawsEVFwwJol1qgc/dSvB4NT/znfzs5DEWK5qdt5+rvMnm6d
-	 fibrLMvgbtkrM5Yq/24PEXhEIpmxGkie5Q0deyRImiEI5XTe0GjXyLF3lNJiYSIgIximg
-	 Dsa9ihV1z7Hc1CPaaqTyk5l27eNz5jx8ag8yIO2sP0A3ZDEJSiwaKOUBVIlUNCq3HjM2t
-	 YC3DsOTbPDjy1DYYBcLgRzF3n0ALssKXtx4m2/phZTrRCFG4fqiJOheZjTzUcEjnnlQ==
+	bh=pXUYxe8WNeOSRVFYhQjHHWNoTP8J6hi5f4AOqrXSF6g=;
+	b=D3z0lS9GmOBUaG6UXrIcJhJh/3KfNu+6mdFUAlsNwL1qG7Tvdj0KDgdNnn2C4f+2HAsC
+	 h8y/tG+fkOSIFQqvMZxPznAmAJ05/ZDfKAKkxG1RarAi86phM3p6NLnak0ZGx8EEb90EK
+	 KH2Y9ynlcZN/FYeWOIUqnIUmy79oSSNeGOWZ2ZDCX306r1UXCnI8ZVxmZEzYNo1rE0KN5
+	 Mf3bMIJ2nvy6Fa/uVcJoNEgI7RGrFdrwBDM5NtFPQmB+5hBPnXRFwxDPlwqFmjiEgkr6r
+	 FPNB0lzxzk+9pYXanDDvkK1vgp5o3spTFy1rSfPUxQ5eHvAXRRB0KNCqebmVnG1/AAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=egOmfWuc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WwCAADNC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6F526130BA9;
-	Mon, 21 Dec 2026 17:36:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64A7F6130BB6;
+	Mon, 21 Dec 2026 17:36:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=egOmfWuc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8034B1F000DA;
-	Mon, 21 Dec 2026 17:36:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WwCAADNC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ACEC1F000D9;
+	Mon, 21 Dec 2026 17:36:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874605;
-	bh=5rwhKCqQxyc3Wpg88orSH3DvQPhZ0NuKds5XSJCn85Q=;
+	s=k20260515; t=1797874607;
+	bh=pXUYxe8WNeOSRVFYhQjHHWNoTP8J6hi5f4AOqrXSF6g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=egOmfWuc27qFfPauYLuMq05rCKfgETKwAIlveesLSclalIhgr6eoUnOSfjXNEy9bB
-	 lybxsQUPaqiuyW1ND5bi3BMAOCyRuhK6TxtVAsnA5xZ2yjA0/r9Gh+k8SGkZMvzSSa
-	 P0jypHFGVFo3Vx8VHP7QwTuM6+FtJCN4/zWWHb1S2A0jj+n3BesgQW77nzYgb9iFgL
-	 SseNzTMwiRj9gkj7ibCVefjlUE5A/TQ8ReVnmhtYcupF1p6SSLOhhDnso0f1btAQjf
-	 7vu0Q7aM8g8bUlqQjhPUCsCysYZiFZxz0OzSzMisUzguTjVhXE+TMcs6XZB3FVaBId
-	 lfO3IWQOqsN6Q==
+	b=WwCAADNC0tW0/Dh89aykrekFIegBZTTxnVmiaQ1Y5s7K+oFWDYSgWOcTzetAc87XO
+	 UME66P9xKpTdVTZihEH4dqu281JgGgBdxLHm0UVVLeJjGNeQAUykNXLz2RWksVR1S5
+	 cVH89aZzB8lT64kFZL+dIrbxL9fdArFwyVnXe13llROZzaYbgwLazYQdtlk+cY2LcQ
+	 jjzpjOSGef1yGcEY+gc0zitr6BfFR6QqaX+bG9mP70WN9Ik9G3jec+r6RvsllJ1Q7I
+	 KrVCtVPCsa+eIPBW5dwUfSx14vLJlGG8NBwX6G+i1OUtbtveLRck1r/W39NNU8Xl4j
+	 oowM+QQWAzu7w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Itay Shem-tov <itayst@gmail.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	rafael@kernel.org,
-	linux-acpi@vger.kernel.org,
+	robh+dt@kernel.org,
+	krzysztof.kozlowski+dt@linaro.org,
+	mpe@ellerman.id.au,
+	devicetree@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ACPI: SBS: report relative state of charge as CAPACITY
-Date: Mon, 21 Dec 2026 12:01:15 -0500
-Message-ID: <20261221171316.1184659-760-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] powerpc/dts: mpc5121: Move GPIO controller properties to SoC dtsi
+Date: Mon, 21 Dec 2026 12:01:16 -0500
+Message-ID: <20261221171316.1184659-761-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,328 +73,324 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Itay Shem-tov <itayst@gmail.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 
-[ Upstream commit 7c0940e431c33ca13e9fde57ea0ad56da6529c56 ]
+[ Upstream commit dcc3091bde54bbf870b56edb3c91a420c1bcdb29 ]
 
-acpi_sbs reads SBS command 0x0e (AbsoluteStateOfCharge) into
-battery->state_of_charge, which is exported unmodified as
-POWER_SUPPLY_PROP_CAPACITY.
+Define gpio@1100 with label gpio_pic as a GPIO controller and
+interrupt controller directly in mpc5121.dtsi so all MPC5121 boards
+inherit the correct controller capabilities.
 
-Per the Smart Battery Data Specification 1.1, 0x0e is expressed as a
-percentage of DesignCapacity and is explicitly permitted to exceed 100%.
-Documentation/ABI/testing/sysfs-class-power specifies the capacity
-attribute as "Valid values: 0 - 100 (percent)", so any pack whose
-FullChargeCapacity exceeds its DesignCapacity - the normal state of a
-new or recently replaced battery - makes the driver report out of range.
+Remove the redundant local controller property declaration block from
+ac14xx.dts.
 
-The correct source is 0x0d (RelativeStateOfCharge), a percentage of
-FullChargeCapacity, which the specification bounds to 0..100.
-
-This is the same defect that was fixed in the i2c SBS driver by commit
-b1f092f6480e ("sbs-battery.c: Capacity attr = remaining relative
-capacity"), whose reasoning applies verbatim here; drivers/acpi/sbs.c was
-not updated at the time. drivers/power/supply/sbs-battery.c has used 0x0d
-since, so the two SBS drivers currently disagree about what CAPACITY
-means.
-
-Observed on a MacBookPro11,1 with an SMP/bq20z451 pack
-(FullChargeCapacity 6775 mAh, DesignCapacity 6400 mAh). Both registers
-read back-to-back from the pack at a full charge:
-
-  0x0d RelativeStateOfCharge = 100 %
-  0x0e AbsoluteStateOfCharge = 106 %
-
-/sys/class/power_supply/BAT0/capacity reported 106 while upower, which
-computes charge_now/charge_full itself rather than trusting the driver,
-reported 100.
-
-battery->state_of_charge has no other consumer, so no other property
-changes behaviour.
-
-Signed-off-by: Itay Shem-tov <itayst@gmail.com>
-Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
-Link: https://patch.msgid.link/20260903104244.25556-1-itayst@gmail.com
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Assisted-by: Antigravity:gemini-3.5-flash
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
+Link: https://patch.msgid.link/20260719-ads7846-pdm360ng-v2-1-1198bd108502@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `7c0940e431c3` to the checked-out **Linux v7.3.6** tree. Its
-ACPI Smart Battery driver can report a fully charged battery at
-**106%**, outside the documented sysfs range. The patch changes one
-register selector. It applies cleanly, the patched driver object builds,
-and a test using the reported register values changed the driver’s
-`CAPACITY` result from 106 to 100.
+I recommend backporting `dcc3091bde54` to the checked-out **Linux
+v7.3.6** tree. Two board DTBs, MPC5121ADS and PDM360NG, omit `#gpio-
+cells`, which their existing GPIO binding requires. A test consumer
+referencing the controller by its existing node path failed the
+compiler’s GPIO check before the patch and passed afterward. AC14xx, the
+board that already supplied the properties, produced a byte-identical
+DTB. This qualifies as a device-tree correction for existing hardware.
+The touchscreen conversion has a separate purpose and is unnecessary for
+this backport.
+
+## Phase 1 — Commit message
+
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `powerpc/dts`, MPC5121. The action is **Move**. The
+intent is to describe the GPIO and interrupt provider once in the shared
+SoC include. |
+| 1.2 Tags | `Assisted-by: Antigravity:gemini-3.5-flash` · `Signed-off-
+by: Dmitry Torokhov <dmitry.torokhov@gmail.com>` · `Signed-off-by:
+Madhavan Srinivasan <maddy@linux.ibm.com>` · `Link:` [original submissio
+n](https://patch.msgid.link/20260719-ads7846-pdm360ng-v2-1-
+1198bd108502@gmail.com). There are no other trailers. |
+| 1.3 Body | The author identifies a board-local declaration of SoC-wide
+capabilities. The message gives no affected version, field report,
+crash, or reproduction procedure. |
+| 1.4 Hidden fix | The word “Move” understates the effect. AC14xx
+already has the complete declaration. The other two boards inherit an
+incomplete node, including the omission of a mandatory property. |
+
+## Phase 2 — Diff
+
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `ac14xx.dts` **+0/−13**. `mpc5121.dtsi` **+5/−1**.
+Total **+5/−14** across two device-tree files. No functions change. |
+| 2.2 Hunks | The AC14xx hunk removes its local `gpio_pic` declaration
+and explanatory comment. The SoC hunk gives the existing `gpio@1100`
+node that label, adds `gpio-controller` and `interrupt-controller`, and
+sets both cell counts to two. The register range and incoming interrupt
+remain identical. |
+| 2.3 Mechanism | DT GPIO lookup needs the provider’s `#gpio-cells` to
+parse a consumer reference. The binding explicitly requires that
+property and specifies a value of two. The IRQ driver also uses a two-
+cell translator. [Local binding](/home/sasha/linux-
+cve/Documentation/devicetree/bindings/gpio/fsl,qoriq-gpio.yaml:68) |
+| 2.4 Quality | The change is confined to one hardware node. The
+compiled AC14xx blob was identical, and decompilation of the other two
+blobs showed exactly the four intended property additions. This
+establishes low regression risk for the shipped descriptions. |
+
+## Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 Blame | The incomplete MPC5121ADS node traces to `4df64c3e58d2` in
+v2.6.27. `81c6fdb65300` moved it into the shared include in v3.9.
+`fdeaf0e20e9f` added the complete AC14xx declaration in v3.10. |
+| 3.2 Fixes target | No `Fixes:` trailer to follow. Blame, parent-file
+inspection, and release ancestry independently establish the history. |
+| 3.3 Related changes | `73e31235ca78` switched PDM360NG to the shared
+include. The latest local change touching the candidate files,
+`0070b2cbfe73`, renamed a watchdog node. The related upstream
+touchscreen conversion is `4e3187c83022`. |
+| 3.4 Author | `MAINTAINERS` lists Dmitry Torokhov as input maintainer
+and Madhavan Srinivasan as PowerPC maintainer. The path-limited author
+history also shows Torokhov’s earlier PowerPC GPIO conversion
+`1892e87a3e91`. |
+| 3.5 Dependencies | Patch 1 applies independently. Patch 2 uses the
+shared label to describe the touchscreen. Patch 3 removes the legacy
+board setup. Neither later patch is a prerequisite for correcting the
+provider. |
+
+## Phase 4 — Mailing lists
+
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the patch ID to v2 1/3
+and found v1 and v2. V2 changed touchscreen polarity and clarified early
+initialization in patch 2. A v1 automated reviewer raised a **pre-
+existing** concern about the touchscreen and GPIO driver claiming IPIC
+IRQ 78. Patch 1 leaves that routing intact. No NAK or stable nomination
+appeared in the retrieved threads. [V2 cover letter](https://lore.kernel
+.org/all/20260719-ads7846-pdm360ng-v2-0-1198bd108502@gmail.com/) · [V1 r
+eview](https://lore.kernel.org/all/20260719053420.59D041F000E9@smtp.kern
+el.org/) |
+| 4.2 Recipients | `b4 dig -w` listed DT recipients Rob Herring,
+Krzysztof Kozlowski, and Conor Dooley, alongside Madhavan Srinivasan,
+Michael Ellerman, Nicholas Piggin, Christophe Leroy, and the DT,
+PowerPC, and kernel lists. Madhavan signed the commit. There is no
+individual `Reviewed-by:` trailer. |
+| 4.3 Bug report | The `Link:` points to the patch submission. The
+retrieved discussions contain no hardware failure report for this
+omission. The author explicitly said the series had not been tried on
+real hardware. |
+| 4.4 Series | The author’s stated goal was to retire legacy ADS7846
+platform data. An earlier discussion confirms that motivation. The
+binding error on two existing DTBs is independently verifiable. [2024
+discussion](https://lore.kernel.org/all/ZoNHLjmSvCN12vU5@google.com/) |
+| 4.5 Stable history | Searches of the stable archive by subject and by
+`mpc5121` plus `gpio_pic` returned no matches. A control query found the
+local release announcement. |
+
+## Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 Modified functions | None. The affected object is
+`/soc@80000000/gpio@1100`. |
+| 5.2 Callers and consumers | Exactly three board sources include
+`mpc5121.dtsi`. AC14xx already references `gpio_pic` for consumers
+including SD card detect, write protect, and GPIO interrupts. The other
+two compiled trees contain no phandle to this provider. |
+| 5.3 Callees | `mpc8xxx_probe()` registers the GPIO chip, obtains the
+parent IRQ, and creates an IRQ domain using `irq_domain_xlate_twocell`.
+OF GPIO lookup calls `of_parse_phandle_with_args_map()` with `"gpio"`,
+which constructs and reads `#gpio-cells`. [GPIO
+driver](/home/sasha/linux-cve/drivers/gpio/gpio-mpc8xxx.c:324) · [OF
+lookup](/home/sasha/linux-cve/drivers/of/base.c:1553) |
+| 5.4 Reachability | On local PDM360NG, board initialization maps the
+GPIO registers and installs a pen-down callback through the SPI
+notifier. The touchscreen node inherits IPIC and specifies IRQ 78. The
+driver uses the callback when present. This candidate does not repair or
+reroute that touchscreen IRQ. [Board setup](/home/sasha/linux-
+cve/arch/powerpc/platforms/512x/pdm360ng.c:51) · [Touchscreen
+node](/home/sasha/linux-cve/arch/powerpc/boot/dts/pdm360ng.dts:177) |
+| 5.5 Similar patterns | AC14xx provides a local example of these exact
+four properties. The Freescale binding also contains a GPIO/interrupt
+provider example with both cell counts set to two. |
+
+## Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` and the Makefile identify
+**v7.3.6**, HEAD `1a0388846138`. The incomplete shared declaration is
+present at [mpc5121.dtsi:149](/home/sasha/linux-
+cve/arch/powerpc/boot/dts/mpc5121.dtsi:149). |
+| 6.2 Backport difficulty | `git apply --check --verbose` succeeded on
+both files. Both match the candidate’s parent revision. No adjustments
+are needed. |
+| 6.3 Equivalent fix | Local history and the compiled DTBs confirm the
+omission persists on MPC5121ADS and PDM360NG. AC14xx already has the
+board-specific equivalent. |
+
+## Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **Peripheral, platform-specific.** The patch affects
+PowerPC MPC5121 board descriptions. It changes no GPIO, IRQ, or input
+driver code. |
+| 7.2 Activity | The broader PowerPC DTS directory has recent platform-
+build and schema-related changes. The affected node itself still carries
+the declaration blamed to the 2013 shared-include commit. |
+
+## Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | MPC5121ADS and PDM360NG gain the corrected provider
+description. AC14xx retains its existing compiled description. |
+| 8.2 Trigger | A DT consumer references this node as a GPIO provider.
+Using the **same absolute node path** on both sides of the test isolated
+the missing cell count from the new source label. The compiler rejected
+the reference before the patch and accepted it afterward. No
+unprivileged runtime trigger was established. |
+| 8.3 Severity | **Low for the shipped board configurations.** Two
+descriptions violate the binding, and a consumer reference fails strict
+GPIO validation. No shipped consumer outage, crash, or data loss was
+verified. |
+| 8.4 Trade-off | The benefit is a valid, usable provider declaration on
+two boards. Risk is low given the clean application, identical AC14xx
+output, and tightly bounded changes in the other DTBs. |
+
+## Phase 9 — Synthesis
+
+**9.1 Record:** The strongest evidence for backporting is the
+reproducible binding failure on two existing board descriptions and its
+correction by this patch alone. The evidence against urgency is the
+absence of a verified field failure and the original series’ cleanup
+purpose. Hardware behavior and the number of deployed users affected
+remain unverified.
+
+**9.2 Record:**
+
+| Stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** for the DT correction. All six
+before/after builds succeeded, and the binding and consumer checks
+confirmed the intended effect. |
+| Fixes a real bug affecting users | **PASS** for board-DT authors and
+integrators. A reference to the existing provider encounters a
+reproducible missing-property error. |
+| Important runtime failure | **FAIL**. No serious runtime failure
+attributable to this omission was established. |
+| Small and contained | **PASS**. Two DTS files, +5/−14. |
+| No new feature or API | **PASS**. The patch describes existing
+hardware using its existing binding. |
+| Applies to this checkout | **PASS**. Clean application and successful
+builds. |
+
+**9.3 Record:** The existing-hardware DT exception applies. The binding
+violation is present in this checkout and can be corrected independently
+of the touchscreen conversion.
+
+**9.4 Record:** Backport `dcc3091bde54` on its own to v7.3.6.
 
 ## Verification
 
-### Phase 1 — Commit message
-
-- **1.1 Record:** `git describe HEAD` and the top-level Makefile
-  identify v7.3.6, at `1a0388846138`. A file-scoped subject search
-  located upstream commit `7c0940e431c3`. Its subsystem is `ACPI: SBS`,
-  its verb is *report*, and its intent is to expose relative state of
-  charge through `CAPACITY`.
-- **1.2 Record:** `git show` returned the following complete trailer
-  set. The commit has no `Fixes`, `Reported-by`, `Tested-by`, `Acked-
-  by`, or stable `Cc` trailer.
-
-  ```text
-  Signed-off-by: Itay Shem-tov <itayst@gmail.com>
-  Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
-  Link: https://patch.msgid.link/20260903104244.25556-1-itayst@gmail.com
-  Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-  ```
-
-- **1.3 Record:** The author measured an SMP/bq20z451 pack in a
-  MacBookPro11,1 at full charge. Its learned full capacity was 6775 mAh
-  and its design capacity was 6400 mAh. Register `0x0e` returned 106,
-  register `0x0d` returned 100, sysfs displayed 106, and UPower
-  displayed 100. The submission gives no kernel version for that
-  machine. [Original hardware report](https://lists.openwall.net/linux-
-  kernel/2026/09/03/1310)
-- **1.4 Record:** The subject understates a functional fix. The local
-  ABI specifies a range of 0–100%. The reported value violates that
-  contract, and the local driver directly exports the field that holds
-  it. [Sysfs ABI](/home/sasha/linux-cve/Documentation/ABI/testing/sysfs-
-  class-power:263) · [Property getter](/home/sasha/linux-
-  cve/drivers/acpi/sbs.c:209)
-
-### Phase 2 — Diff and mechanism
-
-- **2.1 Record:** `git show --numstat` and the full diff show one file,
-  `drivers/acpi/sbs.c`, with one insertion and one deletion. The sole
-  hunk changes a static `state_readers[]` initializer. No function body
-  changes.
-- **2.2 Record:** On a normal battery-state refresh,
-  `acpi_battery_get_state()` reads the selected command into
-  `battery->state_of_charge`. The hunk changes `0x0e` to `0x0d` while
-  retaining the SMBus word-read operation and destination offset.
-  [Reader table](/home/sasha/linux-cve/drivers/acpi/sbs.c:315) ·
-  [Refresh loop](/home/sasha/linux-cve/drivers/acpi/sbs.c:354)
-- **2.3 Record:** This is a wrong-register bug. SBS 1.1 defines `0x0e`
-  relative to **design capacity**, so it may exceed 100%. It defines
-  `0x0d` relative to **full-charge capacity**, with a range of 0–100%.
-  That distinction also matters for an aged pack whose full-charge
-  capacity has fallen below design capacity. [Smart Battery Data
-  Specification 1.1, §§5.1.14–5.1.15](https://sbs-
-  forum.org/specs/sbdat110.pdf)
-- **2.4 Record:** The patch corrects the denominator at the source.
-  Inspection found one consumer of `state_of_charge`, the `CAPACITY`
-  getter. Charge, energy, and battery status use separate fields. The
-  transaction count, caching, locking, and error paths are identical
-  across the diff. I assess regression risk as very low. [Property
-  implementations](/home/sasha/linux-cve/drivers/acpi/sbs.c:157)
-
-### Phase 3 — Git history and prerequisites
-
-- **3.1 Record:** Targeted `git blame` and `git show` identified two
-  distinct origins. `db1c291af7ad` introduced the `0x0e` table entry.
-  `94f6c0860139` then exposed that field as sysfs `CAPACITY`, creating
-  the user-visible bug. Ancestry checks placed both commits after
-  v2.6.23, in v2.6.24-rc1 and v2.6.24, and in local `HEAD`. The first
-  affected final release was **v2.6.24**.
-- **3.2 Record:** There is no `Fixes` target. I checked the commit cited
-  in the body, `b1f092f6480e`. Its diff made the same `0x0e` → `0x0d`
-  correction in the I²C SBS driver in 2012. `git merge-base --is-
-  ancestor` confirmed it is in local `HEAD`. It establishes precedent
-  and supplies no code dependency. [Local I²C
-  mapping](/home/sasha/linux-cve/drivers/power/supply/sbs-battery.c:115)
-- **3.3 Record:** The last 20 local commits touching `sbs.c` include a
-  platform-driver conversion, a battery-presence fix, and a probe
-  allocation-failure fix. Comparing the candidate’s parent with local
-  `HEAD` showed only the allocation-failure change in this file, in
-  `acpi_sbs_probe()`.
-- **3.4 Record:** Author-filtered ACPI history found this submission at
-  the candidate revision and no earlier ACPI commit by Itay Shem-tov in
-  the searched history. `MAINTAINERS` identifies Rafael J. Wysocki as
-  ACPI maintainer and Sebastian Reichel as power-supply maintainer. The
-  former signed off and the latter reviewed. [ACPI
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:278) · [Power-supply
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:21775)
-- **3.5 Record:** File-scoped history searches for the reader, field,
-  and relative-charge change, followed by inspection of the hunk, found
-  no prerequisite. The local tree already provides every type, table
-  entry, and read operation the patch uses.
-
-### Phase 4 — Mailing lists and external evidence
-
-- **4.1 Record:** `b4 dig -c 7c0940e431c3` recovered the submission by
-  author and subject after its patch-ID query returned a server error.
-  `-a` found one revision, v1, dated September 3, 2026. I compared the
-  posted and committed hunks. Their patch IDs matched after restoring
-  whitespace on a blank context line in the archived mail. [Original sub
-  mission](https://patch.msgid.link/20260903104244.25556-1-
-  itayst@gmail.com)
-- **4.2 Record:** `b4 dig -w` identified Wysocki, Len Brown, Reichel,
-  and the `linux-acpi`, `linux-pm`, and `linux-kernel` lists among the
-  recipients. The thread saved by `b4 dig -m` contained the submission
-  and Reichel’s reply. He confirmed the I²C driver uses the same mapping
-  and supplied `Reviewed-by`. The thread contained no objection,
-  requested revision, or stable nomination. [Review
-  reply](https://lore.kernel.org/linux-acpi/apxVEvGoao0iVGlh@venus/)
-- **4.3 Record:** The linked submission is the first-hand bug report. A
-  lore search for the pack and register found that submission and its
-  review reply. I verified one reported machine. The broader affected
-  population is unquantified. [Hardware
-  measurements](https://lists.openwall.net/linux-kernel/2026/09/03/1310)
-- **4.4 Record:** The revision listing, author-and-subject archive
-  search, and recovered `[PATCH]` email agree that this was a standalone
-  patch. No companion or later revision turned up.
-- **4.5 Record:** Direct web access to lore failed, but targeted archive
-  queries succeeded with `curl`. The stable archive returned no results
-  for the exact subject or for the pack paired with
-  `AbsoluteStateOfCharge`. I found no stable-specific request or
-  objection in those searches.
-
-### Phase 5 — Code semantics and reachability
-
-- **5.1 Record:** Semcode was unavailable. `git grep` and hunk
-  inspection identified `state_readers[]` as the changed object,
-  `acpi_battery_get_state()` as its reader, and
-  `acpi_sbs_battery_get_property()` as the exporter.
-- **5.2 Record:** The refresh function has two direct callers in this
-  driver, the property getter and `acpi_battery_read()`. The latter runs
-  during battery addition and from the SBS callback for managed
-  batteries. Probe, deferred SMBus notification, and resume paths were
-  verified at their call sites. [Driver call sites](/home/sasha/linux-
-  cve/drivers/acpi/sbs.c:515) · [Deferred
-  notification](/home/sasha/linux-cve/drivers/acpi/sbshc.c:228)
-- **5.3 Record:** On a cache miss, the refresh loop calls
-  `acpi_smbus_read()` with the battery address, table command, and field
-  offset. The host-controller function passes that command to
-  `acpi_smbus_transaction()`. The getter returns `state_of_charge`
-  directly. [SMBus read](/home/sasha/linux-cve/drivers/acpi/sbshc.c:161)
-- **5.4 Record:** An ordinary `capacity` read reaches
-  `power_supply_show_property()`, `power_supply_format_property()`, the
-  power-supply core getter, and the registered SBS getter. The formatter
-  emits the integer without clamping it. The attribute has read
-  permission for all users. [Sysfs formatter](/home/sasha/linux-
-  cve/drivers/power/supply/power_supply_sysfs.c:356) ·
-  [Permissions](/home/sasha/linux-
-  cve/drivers/power/supply/power_supply_sysfs.c:464) · [Core
-  dispatch](/home/sasha/linux-
-  cve/drivers/power/supply/power_supply_core.c:1392)
-- **5.5 Record:** The sibling I²C driver maps
-  `POWER_SUPPLY_PROP_CAPACITY` to `0x0d` with bounds 0–100. Both the
-  charge-mode and energy-mode property lists in the ACPI driver
-  advertise `CAPACITY` and share the affected getter. [I²C
-  driver](/home/sasha/linux-cve/drivers/power/supply/sbs-battery.c:115)
-  · [ACPI property lists](/home/sasha/linux-cve/drivers/acpi/sbs.c:245)
-
-### Phase 6 — Local applicability and testing
-
-- **6.1 Record:** Inspection of v7.3.6 `HEAD` and the working file
-  confirmed `0x0e` at line 321 and the direct export at line 210. The
-  working file matched `HEAD`. [Local register
-  selector](/home/sasha/linux-cve/drivers/acpi/sbs.c:321)
-- **6.2 Record:** `git apply --check --verbose` passed against the
-  checkout. I applied the exact diff to a temporary copy and built the
-  patched `sbs.o` with Kbuild against this checkout. The build succeeded
-  without adjusting the patch. The workspace `.config` disables
-  `CONFIG_ACPI_SBS`, so I explicitly built the object. I did not boot a
-  patched kernel or test a physical pack.
-- **6.3 Record:** File history and the live mapping show no equivalent
-  ACPI correction. I also compiled the original and patched reader
-  table, refresh function, and property getter into a test with mocked
-  SMBus reads. All four cases passed their expected results.
-
-  | Register values, relative / absolute | Original `CAPACITY` | Patched
-  `CAPACITY` |
-  |---|---:|---:|
-  | 100 / 106, author’s measured pair | 106 | 100 |
-  | 100 / 80, synthetic full aged pack | 80 | 100 |
-  | 50 / 40, synthetic partial charge | 40 | 50 |
-  | 0 / 0, synthetic empty pack | 0 | 0 |
-
-### Phase 7 — Subsystem context
-
-- **7.1 Record:** I classify ACPI SBS as **PERIPHERAL** in reach.
-  `CONFIG_ACPI_SBS` depends on `X86 && ACPI_EC`, selects `POWER_SUPPLY`,
-  and builds `sbs` and `sbshc`. The driver matches ACPI ID `ACPI0002`.
-  [Kconfig](/home/sasha/linux-cve/drivers/acpi/Kconfig:445) · [Device
-  match](/home/sasha/linux-cve/drivers/acpi/sbs.c:47)
-- **7.2 Record:** `git log -20 -- drivers/acpi` showed recent fixes
-  across ACPI. The file-specific log also showed active maintenance,
-  while blame traced this particular register and export to 2007.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The affected population is systems using the ACPI SBS
-  driver with a present smart battery. The report establishes one
-  affected laptop. The local I²C SBS driver already uses the relative
-  register.
-- **8.2 Record:** An unprivileged read of the standard attribute
-  suffices to observe the bug. It is visible whenever the pack returns
-  different percentages for the two commands. The hardware report
-  demonstrates that condition at full charge, and the call trace shows
-  no timing race is required. Field prevalence is unverified.
-- **8.3 Record:** **MEDIUM severity** for user-visible correctness. The
-  verified failure is an incorrect battery gauge that can exceed the ABI
-  maximum. The evidence establishes neither system failure nor data
-  loss. [ABI range](/home/sasha/linux-
-  cve/Documentation/ABI/testing/sysfs-class-power:271) · [Observed
-  symptom](https://lists.openwall.net/linux-kernel/2026/09/03/1310)
-- **8.4 Record:** The benefit is concrete for affected users, and the
-  regression risk is very low. The patch selects a specified word
-  command already used by the sibling driver, preserves the existing
-  read path, and passed the local build and mocked getter test.
-
-### Phase 9 — Stable decision
-
-- **9.1 Record:** Evidence for backporting includes a measured ABI
-  violation, the specification’s explicit register definitions,
-  maintainer review, an established sibling-driver precedent, a clean
-  apply, and local verification of the resulting value. The limiting
-  factors are the driver-specific reach and moderate severity. Physical
-  post-patch testing and the number of affected systems remain
-  unverified.
-- **9.2 Record:** I applied the six requested criteria against the
-  checked-out stable rules, which include real user-visible bugs. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:9)
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Specification, measured
-  register pair, mocked getter test, successful object build |
-  | Fixes a real user bug | PASS | Author observed 106% in sysfs on a
-  fully charged pack |
-  | Important enough for stable | PASS | An ordinary read can violate an
-  explicit userspace ABI bound |
-  | Small and contained | PASS | One register selector in one driver,
-  +1/−1 |
-  | No new feature or API | PASS | Corrects the value of the existing
-  `capacity` attribute |
-  | Applies to this tree | PASS | Exact diff passed `git apply --check`
-  and compiled |
-
-- **9.3 Record:** No exception category is needed. This is a driver
-  correctness fix.
-- **9.4 Record:** The verified user impact outweighs the risk of
-  changing one register selector. The patch can be taken as written for
-  v7.3.6.
+- **Phase 1.** Located the exact subject in path-limited upstream
+  history. `git show --format=fuller` verified the author, committer,
+  body, and complete trailers.
+- **Phase 2.** `git show --numstat --patch` verified both hunks and
+  counts. Compared them with the local Freescale binding and IRQ
+  translator.
+- **Phase 3.** Ran line-limited blame on both files and on the
+  predecessor board file. Checked release boundaries with `git merge-
+  base --is-ancestor`. Inspected path-limited file and author histories,
+  `MAINTAINERS`, and the companion commits.
+- **Phase 4.** Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes. Read
+  both revision threads and the 2024 exchange. Direct web access failed,
+  including HTTP 403 responses. The b4/liblore backend retrieved the
+  discussions and ran the stable-list searches. The wider bug search
+  yielded no verified field report.
+- **Phase 5.** Semcode was unavailable. Source searches and function-
+  body inspection traced all three includes, AC14xx consumers, PDM360NG
+  initialization and SPI notification, ADS7846 callback selection, GPIO
+  registration, OF phandle parsing, and IRQ translation.
+- **Phase 6.** Verified HEAD and Makefile version, compared both input
+  files to the candidate parent, and ran `git apply --check`. Compiled
+  all three boards before and after with the in-tree `dtc`. Compared
+  binary blobs, sorted decompilations, and warnings. No new compiler
+  warnings appeared. The full `/tmp` inode table initially prevented
+  sandbox setup and temporary patch creation. The builds completed using
+  workspace scratch space, and the tracked sources remained unchanged.
+- **Phase 7.** Inspected the last 20 path-limited PowerPC DTS commits
+  and the board-specific file history.
+- **Phase 8.** Checked the binding’s required fields and cell widths on
+  all six compiled trees. Only unpatched MPC5121ADS and PDM360NG failed,
+  both on `#gpio-cells`. Compiled the same test consumer with
+  `-Egpios_property` before and after. Exit status changed from 2 to 0.
+  This was a targeted binding test; full `dtbs_check` and physical-board
+  operation remain unverified.
+- **Phase 9.** Compared those results with the checkout’s [stable kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:9) and the requested existing-hardware DT exception. The
+  decision relies on the verified provider defect.
 
 **YES**
 
- drivers/acpi/sbs.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/powerpc/boot/dts/ac14xx.dts   | 13 -------------
+ arch/powerpc/boot/dts/mpc5121.dtsi |  6 +++++-
+ 2 files changed, 5 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/acpi/sbs.c b/drivers/acpi/sbs.c
-index 4b84b3cd11e38..f10bbf13c242f 100644
---- a/drivers/acpi/sbs.c
-+++ b/drivers/acpi/sbs.c
-@@ -318,7 +318,7 @@ static struct acpi_battery_reader state_readers[] = {
- 	{0x0a, SMBUS_READ_WORD, offsetof(struct acpi_battery, rate_now)},
- 	{0x0b, SMBUS_READ_WORD, offsetof(struct acpi_battery, rate_avg)},
- 	{0x0f, SMBUS_READ_WORD, offsetof(struct acpi_battery, capacity_now)},
--	{0x0e, SMBUS_READ_WORD, offsetof(struct acpi_battery, state_of_charge)},
-+	{0x0d, SMBUS_READ_WORD, offsetof(struct acpi_battery, state_of_charge)},
- 	{0x16, SMBUS_READ_WORD, offsetof(struct acpi_battery, state)},
- };
+diff --git a/arch/powerpc/boot/dts/ac14xx.dts b/arch/powerpc/boot/dts/ac14xx.dts
+index 5d8877e1f4ad9..05fcf08df1ca6 100644
+--- a/arch/powerpc/boot/dts/ac14xx.dts
++++ b/arch/powerpc/boot/dts/ac14xx.dts
+@@ -148,19 +148,6 @@ clock@f00 {
+ 			compatible = "fsl,mpc5121rev2-clock", "fsl,mpc5121-clock";
+ 		};
  
+-		/*
+-		 * GPIO PIC:
+-		 * interrupts cell = <pin nr, sense>
+-		 * sense == 8: Level, low assertion
+-		 * sense == 2: Edge, high-to-low change
+-		 */
+-		gpio_pic: gpio@1100 {
+-			gpio-controller;
+-			#gpio-cells = <2>;
+-			interrupt-controller;
+-			#interrupt-cells = <2>;
+-		};
+-
+ 		sdhc@1500 {
+ 			cd-gpios = <&gpio_pic 23 0>;	/* card detect */
+ 			wp-gpios = <&gpio_pic 24 0>;	/* write protect */
+diff --git a/arch/powerpc/boot/dts/mpc5121.dtsi b/arch/powerpc/boot/dts/mpc5121.dtsi
+index a278fb7b9e711..9c5dacb94b924 100644
+--- a/arch/powerpc/boot/dts/mpc5121.dtsi
++++ b/arch/powerpc/boot/dts/mpc5121.dtsi
+@@ -146,10 +146,14 @@ pmc@1000 {
+ 			interrupts = <83 0x8>;
+ 		};
+ 
+-		gpio@1100 {
++		gpio_pic: gpio@1100 {
+ 			compatible = "fsl,mpc5121-gpio";
+ 			reg = <0x1100 0x100>;
+ 			interrupts = <78 0x8>;
++			gpio-controller;
++			#gpio-cells = <2>;
++			interrupt-controller;
++			#interrupt-cells = <2>;
+ 		};
+ 
+ 		can@1300 {
 -- 
 2.53.0
 
