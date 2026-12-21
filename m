@@ -1,58 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874965;
-	b=bLZsYzskWS4nMjGermfkjHvK45uBFrZWfjUeBngZncUKqq0RtB+GBD82ZPyG3ivVMET3
-	 0rfTAQfqVy+KexpP6rRA4ANhZal8PscBfm73eSogMMYz4pi5GbVY6fzsD33+vN3uxC2nG
-	 nOk+fjhx6kqkk7xvNRjHe35mNi+52YL1JmT/Y53rOPpvEGbI2Wi2U6BexssNdxIs+SO1g
-	 TMeWFrH/Tn6MMKtLoDy5F9mcrG7xZFcvtZIVL2Do88q63q+nsoheLAvF1HbkDOcPNPIbf
-	 VCqUwBngL083kAQrz0uS6huuQA7mmJjdzjaoiS+5mN8nepqSjMZhHcJxfQyZzDm1GHw==
+	t=1797874967;
+	b=4P8LiFS6hExgF5YYcu7hd5sAe+ORIupGZI/ALH/jE/zriPVlBAd+tkF8argLrSTi0c13
+	 3JHCANJJ4I15qGa/1VOYi6AaZcG9OKWx3XvGy0uwaubmQ2cDR1/ZPk0CGmDM/URsmuKeK
+	 nX25juJVfJu+Rgsm9jw0GVckkquarXD8HkcSyjgCRmh86pfphASEH2MKfGzNWKtIusdEj
+	 nII1bAk+j92yr0PYhUC3W4+ytCFxsMdW8+ZjMCgSxiF6iJ2PW95W6EQVDTAYHQ1e/CVZ0
+	 noAjKRs8oK/K5bUeVOfjPRptLeZZzG2spVGrNdTth/u7wKYB8KCOs8Az8tjBD/e445g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874965;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874967;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=1ER2divek8n83e6H+RHq+MuWdgh2KDo8RXmZ6p7iuVI=;
-	b=tHBaQYcuavLLLtv8Ddc5MQWOUR2LSK2WPiz0+9fkqo4FaWr9tZTilMlPr2y77qYJOSAc
-	 PwYy1IyuOFsOkzFQdEEA9sMSrPSGpNAYylsL7Q1YAsDJxK5ZREVCS2glVSuwlTzP5PwJj
-	 l2vsx6C1ktOBupHTbCDyQJbR3eO7YxkwkOgYJOzOYQJCQcCj4pLQsajVhxiuJsOYr1HCE
-	 uIf80uzX14WeIVsmsERP9bRFv9yq4/iSff3Gf9rghQMfenVAC5iehGugvRKoX/RkNN3Hp
-	 aIUT2yIcAVoGSKBeNeJMBufELVH/yDGsu4eliKmrVxINSui8MC2F+G8fXFLjG6CCSQQ==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=3VOYU0E9TBhJOjU3kx0I0I3m+ACDrY8i+2lQkBQKbck=;
+	b=m+roIinf1ZKg5r5Kbhm651AJlpKQsne7AXvb55P8VckPjtXfG8WEQwnuQyiZKCXxpj5B
+	 5DiZFc6bimwij3aydCue/9DcsSQlOvQ1LLmTNcl61jTFj5Mw8YoUg4hu18uXwLFJNGWBo
+	 DS556DGZ+TpKgX/2m2zh/Kplj2vriuaBhilnalGN8sIPH3Z/uHOxq4LK57zsll/l8fsfH
+	 UUv79qPMNfdHMMV6DVrz97JAQqCQj3YBzheZARgaCrXCufbIStbO5MgSkqXbFawyZ/81F
+	 6HUNNNPfR6RMB+RHAshO9QF4QO9XOFpU2gC5CqX6yyXN72l2rkzHfu7uwLDh2L0cC/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsI4F6kZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8QSuxCk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80268616910A;
-	Mon, 21 Dec 2026 17:42:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 655576169127;
+	Mon, 21 Dec 2026 17:42:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsI4F6kZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65BDA1F000DD;
-	Mon, 21 Dec 2026 17:42:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8QSuxCk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6E151F000E7;
+	Mon, 21 Dec 2026 17:42:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874965;
-	bh=1ER2divek8n83e6H+RHq+MuWdgh2KDo8RXmZ6p7iuVI=;
+	s=k20260515; t=1797874967;
+	bh=3VOYU0E9TBhJOjU3kx0I0I3m+ACDrY8i+2lQkBQKbck=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hsI4F6kZmeqJi392RmNWPfF90ah7+0Pr3PzfDLWzDKUoZa9WG+dBBDoujIB5hyEfj
-	 mTwXv3wEbzeco0nzB0CBLxl0sIVdw9/DIzWSoYFYkfWmfV9DYOX+ympr25IJj3YncK
-	 X5pMsVlAC77aehRBUPJYRrJz/jVjWle7uPV5jhvJp72SZS4D4c1Fa0fdMLDErwvbx6
-	 4hXzPcBiYdWrybO2y1uAu15t9HBefFpyxThUXhuvY0LRo1AUYrxrPOSYnHHVC8N72t
-	 q1BZUAkK5skDbipYOZ6Er1Ix2CRROeQZAVuYLguOvjFbFdu2UB5ACYd77TKMJoaCDs
-	 jfWy0l5N+MmWg==
+	b=g8QSuxCk5waQYIGaSe9mlBIegrsZYzsRprrkB8fQYf0GkwQRdKK+/U5CvtI6lBPyV
+	 31OQP05BPhiOOqC0ssdVnZMEPlArxLrD5RHB4KSD4H6+MR3lcdfk3bN4xDj8JciJip
+	 V0XJ1YHM8bhoAhbbDecKoUAPpH8ZQhuUN1hnuJJ7UyaePr3sroNou+irlM2eYchdOa
+	 2jJ0uq79grSYTEidNMZUWUXSQrZBJnZlKGl3Yj+K1SapCt4Qhj2DTkqLFLjBAVG0OX
+	 Awfb4oXhSod5VGOXBVd8F4aY5kv0s9ZFMjk/xClgCdsy+UNcyrgjKDVUN9iI1o7SOt
+	 HoWhTc/z40iyQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Benjamin Marzinski <bmarzins@redhat.com>,
-	Mikulas Patocka <mpatocka@redhat.com>,
+Cc: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	agk@redhat.com,
-	snitzer@kernel.org,
-	dm-devel@redhat.com,
+	gregory.greenman@intel.com,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] dm-mpath: check values in hst_status while holding spinlock
-Date: Mon, 21 Dec 2026 12:04:39 -0500
-Message-ID: <20261221171316.1184659-964-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: iwlwifi: fw: reject empty UEFI DSM query bitmap
+Date: Mon, 21 Dec 2026 12:04:40 -0500
+Message-ID: <20261221171316.1184659-965-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,308 +73,249 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Benjamin Marzinski <bmarzins@redhat.com>
+From: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
 
-[ Upstream commit 17383c7b81b9fa0736bae1db21fed200eff3c6e3 ]
+[ Upstream commit 567d62c9eadb5e4d1a46e02819a807564d9cda11 ]
 
-To keep the values of pi->historical_service_time,
-pi->outstanding, and pi->stale_after consistent, get them while
-holding a spin_lock in hst_status(), like all other accesses do.
+Some platforms expose a UEFI DSM table with the expected revision
+but with an empty QUERY bitmap, which means no DSM function is
+advertised as valid.
 
-Signed-off-by: Benjamin Marzinski <bmarzins@redhat.com>
-Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
+Signed-off-by: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
+Link: https://patch.msgid.link/20260922144819.fe9c61c887e1.I735e6a67f7fb4903ddeca84f0a2ca5cd062ba1df@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `17383c7b81b9` to the checked-out **v7.3.6** tree. An
-administrator querying a busy multipath device can receive a service-
-time estimate, outstanding I/O count, and staleness deadline from
-different moments. The fix takes the same per-path lock that protects
-the writers. I verified that a three-way merge brings across exactly
-three lines and that the resulting selector compiles. Neither earlier
-patch in the series is required.
+# wifi: iwlwifi: fw: reject empty UEFI DSM query bitmap: backport to the
+local 7.3.y tree
 
-### Phase 1 — Commit message
+**Verdict: YES for this tree (v7.3.6).** The patch fixes a regression
+from v7.0, applies cleanly here, and is 6 lines.
 
-- **1.1 Record:** The subsystem is `dm-mpath` and the verb is “check.”
-  The stated intent is to read three related path statistics while
-  holding their spinlock.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Benjamin
-  Marzinski <bmarzins@redhat.com>` and `Signed-off-by: Mikulas Patocka
-  <mpatocka@redhat.com>`. There are no other trailers.
-- **1.3 Record:** The author identifies inconsistent status values and
-  attributes them to an unlocked read. The message gives no affected
-  version, user report, reproducer, sanitizer finding, or crash trace.
-- **1.4 Record:** The cover letter calls the series minor cleanups. This
-  patch fixes a data race: I/O completion updates all three fields
-  inside one critical section, while the existing status reader can
-  observe that update partway through. [Original
-  submission](https://lore.kernel.org/dm-
-  devel/20261008202809.1976567-4-bmarzins@redhat.com/) · [Local
-  completion handler](/home/sasha/linux-cve/drivers/md/dm-ps-historical-
-  service-time.c:492)
+The bug: when a laptop's UEFI DSM table has the right revision but an
+empty QUERY bitmap, the driver never reads the ACPI DSM values. On those
+machines the BIOS settings for 6 GHz, 11be, UNII-4 and similar
+regulatory options are silently dropped. Kernels up to v6.19 handled
+this case correctly.
 
-### Phase 2 — Diff
+## Phase 1: Commit message
 
-- **2.1 Record:** One file, `drivers/md/dm-ps-historical-service-
-  time.c`, gains three lines and loses none. Both hunks are in
-  `hst_status()`.
-- **2.2 Record:** The first hunk declares `unsigned long flags`. The
-  second wraps the existing per-path `STATUSTYPE_INFO` formatting call
-  in `spin_lock_irqsave()` and `spin_unlock_irqrestore()`. The format
-  string and field order stay identical.
-- **2.3 Record:** `hst_start_io()` increments `outstanding` under
-  `pi->lock`. `hst_end_io()` holds that lock while decrementing
-  `outstanding`, updating `historical_service_time`, and deriving
-  `stale_after` from the new estimate. Acquiring `pi->lock` makes the
-  three values a coherent snapshot for that path. [Status
-  reader](/home/sasha/linux-cve/drivers/md/dm-ps-historical-service-
-  time.c:237) · [I/O writers](/home/sasha/linux-cve/drivers/md/dm-ps-
-  historical-service-time.c:461)
-- **2.4 Record:** `multipath_status()` already holds `m->lock` with IRQs
-  disabled. The new inner lock saves and restores that state. Its body
-  performs bounded integer formatting into a kernel buffer. I found no
-  reverse acquisition of `m->lock` under `pi->lock` in the inspected
-  paths. The regression risk is brief contention with I/O accounting on
-  the queried path. [Outer lock](/home/sasha/linux-cve/drivers/md/dm-
-  mpath.c:1802) · [Formatting macro](/home/sasha/linux-
-  cve/include/linux/device-mapper.h:673)
+- **Step 1.1, subject.** Record: subsystem `wifi: iwlwifi: fw:`, verb
+  "reject". It stops the driver from accepting an invalid (empty) UEFI
+  DSM table.
+- **Step 1.2, tags.** Record: author is Pagadala Yesu Anjaneyulu
+  (Intel), committed by Miri Korenblit (iwlwifi maintainer). There is
+  one Link: (patch.msgid). There are no Fixes:, Reported-by:, Tested-
+  by:, Reviewed-by: or Cc: stable tags.
+- **Step 1.3, body.** Record: "Some platforms expose a UEFI DSM table
+  with the expected revision but with an empty QUERY bitmap". So real
+  platforms ship this table. The message does not spell out the
+  consequence; Phase 2 does.
+- **Step 1.4, hidden fix?** Record: yes. The function already carries a
+  comment saying an invalid UEFI table must fall back to ACPI. This
+  patch makes the "empty bitmap" case count as invalid so that fallback
+  happens.
 
-### Phase 3 — Git history
+## Phase 2: Diff analysis
 
-- **3.1 Record:** `git blame` attributes the unlocked reads to
-  `2613eab11996`, which introduced the Historical Service Time selector.
-  Ancestry checks place it in v5.8-rc1 and v5.8, outside v5.7, and in
-  the local `HEAD`.
-- **3.2 Record:** There is no `Fixes:` trailer to follow. Inspection of
-  the blamed introduction independently confirmed that the original
-  status reader lacked the lock.
-- **3.3 Record:** Upstream, `fe9d8c26ab25` simplified weight setup and
-  `eba776a4d9e4` changed repeat-count handling immediately before this
-  fix. The second commit changed an adjacent line in the table-status
-  branch, which explains the patch-context mismatch.
-- **3.4 Record:** Both Marzinski and Patocka are listed device-mapper
-  maintainers. The file-limited author history confirms Marzinski wrote
-  the other two patches and has contributed other DM locking fixes.
-  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:7506)
-- **3.5 Record:** The fix has no functional prerequisite. The local tree
-  already has `pi->lock`, its initialization, and both protected
-  writers. Applying the locking change alone preserved the local repeat-
-  count behavior.
+- **Step 2.1, inventory.** Record: one file, `fw/uefi.c`, +6/-0, all
+  inside `iwl_uefi_load_dsm_values()`. It is a single-file surgical
+  change.
+- **Step 2.2, flow.**
+  - Before: with revision OK and QUERY == 0, the function sets
+    `dsm_source = UEFI` and `dsm_funcs_valid = BIT(DSM_FUNC_QUERY)`,
+    skips every function and returns 0.
+  - After: it returns -EINVAL before touching any `fwrt` state.
+- **Step 2.3, mechanism.** Record: logic/correctness bug in the cache
+  that ACPI and UEFI share.
+  - `GET_BIOS_TABLE()` (`fw/regulatory.c:12`) tries UEFI first and falls
+    back to `iwl_acpi_get_dsm()` when UEFI returns an error.
+  - With the bug, UEFI returns -EINVAL for every func except QUERY. The
+    ACPI fallback then sees `dsm_funcs_valid != 0`, treats the cache as
+    already loaded, never calls `iwl_acpi_load_dsm_values()`, and
+    returns -ENODATA.
+  - Result: every OEM DSM setting from ACPI is lost.
+- **Step 2.4, quality.** Record: obviously correct. The check sits
+  before any state is written, so `dsm_funcs_valid` stays 0 and the ACPI
+  load runs. The ACPI path then sets `BIT(QUERY)` itself
+  (`fw/acpi.c:241`), so the cache settles after one fallback. Regression
+  risk is minimal and limited to machines with an empty UEFI bitmap.
 
-### Phase 4 — Mailing list
+## Phase 3: Git history
 
-- **4.1 Record:** `b4 dig` matched the submission by patch ID. It was
-  v1, patch 3/3, posted October 8, 2026. The only reply in the recovered
-  thread was Patocka accepting all three patches. It contained no
-  objection, revision request, test result, or stable nomination.
-  [Series thread](https://lore.kernel.org/dm-
-  devel/20261008202809.1976567-1-bmarzins@redhat.com/T/) · [Maintainer
-  reply](https://lore.kernel.org/dm-
-  devel/9ade9725-7a00-3702-6e3e-4afebef9f836@redhat.com/)
-- **4.2 Record:** `b4 dig -w` identified Marzinski, Patocka, Mike
-  Snitzer, Alasdair Kergon, and `dm-devel@lists.linux.dev`. Patocka’s
-  reply establishes his acceptance. The recipient list alone establishes
-  no individual review by the others.
-- **4.3 Record:** Neither the commit nor the recovered thread links a
-  bug report. The number of affected users is unverified.
-- **4.4 Record:** The cover letter and both sibling patches confirm that
-  weight calculation and table repeat-count reporting are separate
-  changes. Neither supplies synchronization used by patch 3.
-- **4.5 Record:** The stable archive mirror returned no matches for the
-  subject phrase or for the combination of `historical_service_time` and
-  `stale_after`. I found no stable-specific nomination or objection in
-  those searches.
+- **Step 3.1, blame.** Record: the function body comes from
+  `4172db83b0af6` ("wifi: iwlwifi: uefi: cache the DSM functions"),
+  which is in v7.0 and not in v6.19. The original UEFI DSM read is
+  `fc7214c3c9861` (v6.9).
+- **Step 3.2, no Fixes: tag.** Record: I traced the cause myself.
+  - `af60fe4b1236d` (acpi: cache the DSM functions, v7.0) and
+    `4172db83b0af6` (v7.0) merged the ACPI and UEFI caches into one
+    `dsm_funcs_valid` field.
+  - In v6.19, `iwl_uefi_get_dsm()` returned -EINVAL per function when
+    the bit was missing, and ACPI used its own `acpi_dsm_funcs_valid`.
+    So the fallback worked.
+  - This is a v7.0 regression, and both v7.0 commits are in this tree.
+- **Step 3.3, file history.** Record: no follow-up upstream references
+  `567d62c9eadb5`. Later `uefi.c` changes in mainline (GLUI, WRSS/EWSS,
+  TLV hardening) are unrelated. The patch is standalone; it was 13/15 in
+  an iwlwifi-next batch of independent patches.
+- **Step 3.4, author.** Record: regular Intel iwlwifi contributor; the
+  patch went in through the maintainer, Miri Korenblit.
+- **Step 3.5, dependencies.** Record: none. It only uses
+  `data->functions[DSM_FUNC_QUERY]`, `IWL_DEBUG_RADIO` and the existing
+  `out:` label.
 
-### Phase 5 — Code semantics
+## Phase 4: Mailing list
 
-- **5.1 Record:** `hst_status()` is the sole modified function. It is
-  registered as `hst_ps.status`. [Callback
-  registration](/home/sasha/linux-cve/drivers/md/dm-ps-historical-
-  service-time.c:523)
-- **5.2 Record:** `multipath_status()` calls the selector for the
-  priority group and for each path. The changed branch runs for a non-
-  null path in INFO mode. The competing writers run through both
-  request-based and bio-based multipath mapping and completion.
-  Successful completion can reach the writer without acquiring the
-  status reader’s `m->lock`. [Per-path status call](/home/sasha/linux-
-  cve/drivers/md/dm-mpath.c:1884) · [Request and bio
-  completion](/home/sasha/linux-cve/drivers/md/dm-mpath.c:1646)
-- **5.3 Record:** Inside the new critical section, `DMEMIT` calls
-  `scnprintf()` if buffer space remains. The status ioctl copies the
-  result to userspace later. [Formatting](/home/sasha/linux-
-  cve/include/linux/device-mapper.h:673) · [Userspace
-  copy](/home/sasha/linux-cve/drivers/md/dm-ioctl.c:2233)
-- **5.4 Record:** `DM_TABLE_STATUS` reaches `table_status()` →
-  `retrieve_status()` → `multipath_status()` → `hst_status()`.
-  `DM_DEV_WAIT` can also return target status after an event. The
-  control ioctl requires `CAP_SYS_ADMIN`. [Status
-  dispatch](/home/sasha/linux-cve/drivers/md/dm-ioctl.c:1392) ·
-  [Capability check](/home/sasha/linux-cve/drivers/md/dm-ioctl.c:2179)
-- **5.5 Record:** The closest comparison is in the same driver.
-  `hst_fill_compare()` already takes `pi->lock` to read these exact
-  three fields for path selection. The sibling queue-length and service-
-  time selectors use atomic reads for their live counters. [HST
-  comparison reader](/home/sasha/linux-cve/drivers/md/dm-ps-historical-
-  service-time.c:345)
+- **Step 4.1.** Record: `b4 dig` found `[PATCH iwlwifi-next 13/15]` from
+  2026-09-22. There was one revision (v1). The saved thread is the cover
+  letter plus 15 patches, with no replies, NAKs or stable discussion.
+- **Step 4.2.** Record: sent and committed by the iwlwifi maintainer.
+- **Step 4.3.** Record: no bug report is linked. The commit message says
+  real platforms have this table layout.
+- **Step 4.4.** Record: the series is a batch of independent patches;
+  nothing else from it is needed.
+- **Step 4.5.** Record: a lore search for the subject only found the
+  "Networking for 7.4" pull request. There is no stable-list discussion.
 
-### Phase 6 — Local applicability
+## Phase 5: Code semantics
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The unlocked status read is present at lines 252–253.
-  The local build configuration disables `CONFIG_DM_MULTIPATH`, so the
-  defect applies to kernels built from this tree with the HST selector
-  enabled. [Local read](/home/sasha/linux-cve/drivers/md/dm-ps-
-  historical-service-time.c:252) · [HST
-  configuration](/home/sasha/linux-cve/drivers/md/Kconfig:496)
-- **6.2 Record:** Default `git apply --check` rejected the second hunk
-  because the local table branch emits `"0 "` where the upstream context
-  prints `pi->repeat_count`. A two-line-context diff passed. A three-way
-  file merge independently produced exactly the intended three
-  additions, and the merged x86-64 selector object compiled against this
-  checkout.
-- **6.3 Record:** The direct source inspection and file-limited history
-  found no equivalent local fix. The status read still lacks the
-  writers’ lock.
+- **Step 5.1.** Record: `iwl_uefi_load_dsm_values()` is the only
+  function changed. Its only caller is `iwl_uefi_get_dsm()`, which
+  `iwl_bios_get_dsm()` reaches through `GET_BIOS_TABLE`.
+- **Step 5.2, callers of `iwl_bios_get_dsm()`.** Record:
+  - `mld/regulatory.c` (LARI config): DISABLE_SRD, 11AX, UNII4,
+    ACTIVATE_CHANNEL, ENABLE_6E, FORCE_DISABLE_CHANNELS, EDT, 11BE,
+    11BN, UNII_9, REGULATORY_CONFIG, QUERY.
+  - `mvm/fw.c`: the same set plus INDONESIA_5G2.
+  - `fw/regulatory.c:424`: RFI config.
+  - mvm and mld debugfs.
+- **Step 5.4, reachability.** Record: runs at every firmware load or
+  interface bring-up, but only when `uefi_tables_lock_status >
+  UEFI_WIFI_GUID_UNLOCKED` and the UEFI DSM variable has the empty-
+  bitmap layout.
+- **Step 5.5.** Record: the ACPI path already handles an empty QUERY by
+  marking the cache valid after its own load. This patch gives UEFI the
+  matching "invalid, so fall back" semantics.
 
-### Phase 7 — Subsystem
+## Phase 6: Local tree
 
-- **7.1 Record:** **IMPORTANT.** This is device-mapper multipath,
-  specifically the optional Historical Service Time path selector. The
-  affected interface reports block-path statistics.
-  [Kconfig](/home/sasha/linux-cve/drivers/md/Kconfig:496)
-- **7.2 Record:** The local DM history includes recent locking, crash,
-  and I/O fixes. The HST file’s most recent local changes were
-  allocation conversions. Blame shows the affected read dates to the
-  selector’s introduction.
+- **Step 6.1.** Record: `git describe` gives v7.3.6. The buggy code is
+  present, and `iwl_uefi_load_dsm_values()` is byte-identical to the
+  upstream parent of `567d62c9eadb5`.
+- **Step 6.2.** Record: `git apply --check` of the upstream patch passes
+  cleanly.
+- **Step 6.3.** Record: no other fix for this is in the tree.
 
-### Phase 8 — Impact and risk
+## Phase 7: Subsystem
 
-- **8.1 Record:** The affected population is administrators and
-  monitoring software reading status for a multipath device configured
-  with `historical-service-time`.
-- **8.2 Record:** A status query must overlap I/O accounting on the same
-  path. This is reachable during normal operation with active I/O. The
-  query requires `CAP_SYS_ADMIN`. No field evidence establishes how
-  often an inconsistent result is observed.
-- **8.3 Record:** **MEDIUM for status correctness.** A query can combine
-  a new outstanding count with an older service-time estimate or
-  deadline. The fields are also `u64`, for which the kernel documents a
-  tearing hazard on 32-bit architectures. I did not observe a torn read.
-  The demonstrated consequence is inaccurate telemetry. Path selection
-  already uses its own locked snapshot. [Field
-  declarations](/home/sasha/linux-cve/drivers/md/dm-ps-historical-
-  service-time.c:54) · [Kernel note on tearing](/home/sasha/linux-
-  cve/include/linux/u64_stats_sync.h:6)
-- **8.4 Record:** **Modest benefit, low regression risk.** The patch
-  fixes the existing status interface during ordinary I/O. Its cost is
-  holding one existing per-path lock while formatting three numbers
-  during a query. That trade-off favors backporting.
+- **Step 7.1.** Record: iwlwifi, an important driver used on most Intel
+  laptops.
+- **Step 7.2.** Record: very active; 13 `uefi.c` commits since v7.0.
 
-### Phase 9 — Synthesis
+## Phase 8: Impact and risk
 
-- **9.1 Record:** The evidence for inclusion is the verified
-  reader/writer race, the userspace-visible result, and a three-line fix
-  that merges and compiles independently. The limiting factors are
-  diagnostic-only impact and the extra lock hold during formatting.
-  Production incidence, live-kernel stress behavior, and contention cost
-  remain unmeasured.
-- **9.2 Record:**
+- **Step 8.1, who.** Record: Intel Wi-Fi laptops with a locked UEFI WiFi
+  GUID whose firmware exposes the empty-bitmap DSM table.
+- **Step 8.2, trigger.** Record: deterministic on those platforms at
+  every firmware init. It is not user-triggered.
+- **Step 8.3, severity.** Record: MEDIUM to HIGH functional regression,
+  not a crash. The DSM values the OEM set in ACPI are ignored, so the
+  firmware gets an empty LARI config. That can disable 6 GHz, 11be,
+  UNII-4 or SRD settings the BIOS enables for those platforms.
+- **Step 8.4, risk/benefit.** Record: 6 lines, an early return before
+  any state change. The fixed behavior matches v6.19 and earlier, and
+  matches the design comment. Benefit is moderate, risk very low, so the
+  ratio is favourable.
 
-  | Stable criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Matches the writers’ locking.
-  The object compiled, and a focused callback test passed with
-  instrumented locking. |
-  | Fixes a real user-visible bug | PASS | The status ioctl exposes
-  three values that can be sampled across one completion update. |
-  | Fixes an important issue | PASS | The existing interface can give a
-  misleading account of an active storage path. Severity is limited to
-  reporting correctness. |
-  | Small and contained | PASS | Three additions in one function. |
-  | No new feature or API | PASS | The existing status fields, order,
-  and format are preserved. |
-  | Applies to this checkout | PASS | Verified three-way merge and
-  object build. The default textual diff has one context mismatch. |
+## Phase 9: Synthesis
 
-- **9.3 Record:** No exception category applies. The ordinary bug-fix
-  criterion covers the change. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7)
-- **9.4 Record:** Backport the locking commit on its own to v7.3.6.
+**For backporting:**
+- Fixes a regression introduced in v7.0 that is present in this tree.
+- Real platforms are affected, per the commit message.
+- Tiny, obviously correct, standalone, applies cleanly.
+- Merged by the maintainer.
+- Restores the pre-7.0 ACPI fallback.
 
-### Verification
+**Against:**
+- No crash.
+- No user bug report is linked.
+- The commit message does not state the user-visible symptom.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Identified the checkout using `git describe HEAD`, `git rev-parse
-HEAD`, and the Makefile. Located the candidate with a file-limited
-upstream search after local `master` returned no match. `git show`
-verified the message and trailers. Initial sandbox starts failed because
-`/tmp` had exhausted its inodes. The checkout checks succeeded on retry.
-|
-| 2 | Compared the candidate blobs and inspected the commit diff,
-`DMEMIT`, numeric `scnprintf()` path, and lock scopes. Confirmed three
-additions and one affected status branch. |
-| 3 | Ran line-limited blame, inspected the introducing commit and both
-series predecessors, checked release and `HEAD` ancestry, searched file
-and author histories, and consulted `MAINTAINERS`. |
-| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m` and read all five
-recovered messages. Direct lore web fetches failed. The archive mirror
-independently found the dm-devel submission and returned no stable
-matches for the two searches. |
-| 5 | Semcode was unavailable. `git grep`, `rg`, and direct source reads
-verified callback registration, ioctl dispatch and privilege, both I/O
-modes, formatter behavior, and sibling selectors. |
-| 6 | Ran default and reduced-context apply checks, merged the three
-file versions in a temporary directory, compared the result with `HEAD`,
-and built the merged selector object with Kbuild. The tracked file
-remained untouched. |
-| 7 | Checked HST’s Kconfig and Makefile entries, the local `.config`,
-and the 20 most recent path-limited DM changes. |
-| 8 | Ran the merged `hst_status()` in a userspace harness with an
-instrumented mutex standing in for the spinlock. A reader overlapping a
-held writer lock returned the complete updated tuple. Bounded INFO
-output, TABLE, IMA, no-path output, and lock-state restoration checks
-passed. Live kernel, lockdep, and 32-bit runtime behavior remain
-unverified. |
-| 9 | Checked the six requested criteria against the local stable rules
-and the evidence above. The decision relies on the verified status race
-and tested backport, without assuming a crash, data loss, or security
-impact. |
+**Stable rules checklist:**
+1. Obviously correct: PASS.
+2. Real bug: PASS (the ACPI fallback is blocked).
+3. Important: PASS, borderline (a functional regression in
+   regulatory/band enablement).
+4. Small: PASS (+6 lines).
+5. No new features: PASS.
+6. Applies to this tree: PASS (clean).
+
+**Exception category:** close to a platform-firmware quirk workaround.
+
+## Verification
+
+- [Phase 1] Read the commit message (`git show 567d62c9eadb5` in
+  ~/linux, which is in origin/master at v7.4-rc5): only SoB and Link
+  tags.
+- [Phase 2] Read `fw/uefi.c` and `fw/acpi.c` in this tree. Confirmed
+  `GET_BIOS_TABLE` falls back to ACPI on error, `iwl_acpi_get_dsm()`
+  skips loading when `dsm_funcs_valid != 0`, and the UEFI path sets
+  `BIT(QUERY)` even when the bitmap is empty.
+- [Phase 3] `git blame` shows the body comes from `4172db83b0af6`, which
+  is in v7.0 and not in v6.19. `af60fe4b1236d` (v7.0) is also in this
+  tree.
+- [Phase 3] `git show v6.19:.../uefi.c` and `acpi.c`: confirmed the old
+  UEFI code returned -EINVAL per function and ACPI used a separate
+  `acpi_dsm_funcs_valid`, so the fallback worked before 7.0.
+- [Phase 3] `git show 4172db83b0af6 -- runtime.h`: the shared
+  `dsm_funcs_valid` now covers EFI too.
+- [Phase 3] No upstream commit references `567d62c9eadb5`.
+- [Phase 4] `b4 dig -c 567d62c9eadb5 -a`: v1 only, 13/15 of the iwlwifi-
+  next 2026-09-22 batch. The thread mbox has 16 messages (cover plus 15
+  patches) and no replies.
+- [Phase 4] `lei q` subject search: the only real hit is the "Networking
+  for 7.4" pull request. Three stable release mails also matched the
+  query, but grepping them shows they do not mention this commit.
+- [Phase 5] `grep iwl_bios_get_dsm(`: callers in mvm/fw.c,
+  mld/regulatory.c, fw/regulatory.c and debugfs.
+- [Phase 6] `git describe HEAD` gives v7.3.6. The function matches
+  upstream's pre-image exactly, and `git apply --check` passed.
+- [Phase 6] With CONFIG_ACPI=n, the `iwl_acpi_get_dsm` stub returns
+  -ENOENT, so the UEFI table is re-read on each call. That is harmless
+  and the same as pre-7.0 behavior.
+- UNVERIFIED: which platforms ship this layout, and exactly which
+  features users lose (depends on each platform's ACPI DSM contents).
+  That the loss reaches users is an inference from the code path; no bug
+  report confirms it.
 
 **YES**
 
- drivers/md/dm-ps-historical-service-time.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/net/wireless/intel/iwlwifi/fw/uefi.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/md/dm-ps-historical-service-time.c b/drivers/md/dm-ps-historical-service-time.c
-index c4755112287a7..8dc832cef8da9 100644
---- a/drivers/md/dm-ps-historical-service-time.c
-+++ b/drivers/md/dm-ps-historical-service-time.c
-@@ -239,6 +239,7 @@ static int hst_status(struct path_selector *ps, struct dm_path *path,
- {
- 	unsigned int sz = 0;
- 	struct path_info *pi;
-+	unsigned long flags;
+diff --git a/drivers/net/wireless/intel/iwlwifi/fw/uefi.c b/drivers/net/wireless/intel/iwlwifi/fw/uefi.c
+index bf6a31e6f1499..7c290b526383d 100644
+--- a/drivers/net/wireless/intel/iwlwifi/fw/uefi.c
++++ b/drivers/net/wireless/intel/iwlwifi/fw/uefi.c
+@@ -915,6 +915,12 @@ static int iwl_uefi_load_dsm_values(struct iwl_fw_runtime *fwrt)
+ 				data->revision);
+ 		goto out;
+ 	}
++	if (!data->functions[DSM_FUNC_QUERY]) {
++		IWL_DEBUG_RADIO(fwrt,
++				"UEFI DSM query bitmap is empty, revision:%d\n",
++				data->revision);
++		goto out;
++	}
+ 	fwrt->dsm_revision = data->revision;
+ 	fwrt->dsm_source = BIOS_SOURCE_UEFI;
  
- 	if (!path) {
- 		struct selector *s = ps->context;
-@@ -249,8 +250,10 @@ static int hst_status(struct path_selector *ps, struct dm_path *path,
- 
- 		switch (type) {
- 		case STATUSTYPE_INFO:
-+			spin_lock_irqsave(&pi->lock, flags);
- 			DMEMIT("%llu %llu %llu ", pi->historical_service_time,
- 			       pi->outstanding, pi->stale_after);
-+			spin_unlock_irqrestore(&pi->lock, flags);
- 			break;
- 		case STATUSTYPE_TABLE:
- 			DMEMIT("0 ");
 -- 
 2.53.0
 
