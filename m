@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869516;
-	b=AbAdINd/dTWpS7cYhrd+s6OajE4aoO0Hh90M4ZHALe5LxAeDmUaAdyF8ISTlbWrz/VuA
-	 ZmrMqbO+oxAj6VS3LxL0OKnOZ393KRSyhb8Kz0kUF8QY19fWnnHRNepSM7L36GmMHsrlU
-	 Bbkeq673msxe4AXXnzrQod6Wx+e0q/R1PSten8e2VIRyFsibWC5IBqaQJAJ69Pf3jG8p6
-	 +VeIqz+gQaFppcQ0NFtFuzIJegtxAbI6M+lDd6t69orUk8dgjBry02lyC8lLIu/laI7C1
-	 X58qBgD1xoZu77ESfgbIwF3GEHa7jJZo45OgMQI07wiyHf/CapVFTGRd+YoCcn22JHg==
+	t=1797869518;
+	b=ATR3jI/bglQKHHvTLPYiJ2mXxrl0ECi3zz97PUDQYIwSu7Fmo7/A4eyagSB4huzRwWbv
+	 O2GHC1D1BsN75f2aYhFMeuae4P+7XFJzSQuKtbTPVtRXJnZwuhks3u5K1b6UreWDXOWi9
+	 xZAickTpp7wupLET015ZcfARTVrIGU0Ib9IuXdUkX7oYH+De/8FulLTXFY//DxiDWGl/Z
+	 uN4SsjW2crw2A0PNOUPMGiY/NVvSJdrS5bXFbwJ3ibI7xVGK24y4U5deXI55eqYYtCw0x
+	 PqWPzMtKo2RIYrA4pJxT7WJEgPciF77enfSGwqxZcub3XknAGo5saAPKsDkXrC62AgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869516;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869518;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=zqkoT+z1JKIF7o/KH1FcccizRuACB95e+qxM4H08m94=;
-	b=PKYnAcdBAlDQLe5xsv1SbGXo9p/hmlu22eljhXsGQDMQrQk1r718SHH77O3d3oA9hVA1
-	 RjadR8WCCQQ1Xc9kpnzHsYaagZpq0tcNZ5Fd2bu9SyU13xU20cirAilctv3OlMpSg2diW
-	 Hbowh50slQaew6xf0Z85HothuZ2vJGMZ5lf93W5p7b/PpCM3+wqu177Yz6HxqvRsx38/T
-	 hBCkEfW1jwW1Y5oLgsQlEW4q4V7Yber5yWV+oLcLP6t8JUaWV+jKFxNAjj8DQiNjwqJJs
-	 oio4TwV46Ap5nmkAdAtXcZlzTb3RIwh7bb+vXc4UtMLwMmwlvkl6NEARq8bfUBMWdNw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=SF5dPjf88idcUW3Trcmg16r1xP+htNhf4e8vVF8wJ/w=;
+	b=RBf3JbBL/tc4tWax8VZ8J5JKELQ3B394FQSmN+peFLJTe9dpCcKm2EWZs4XCmdUfY5FF
+	 ZO8FzW+hkyVG7tsD9QPkGGabLch/ktiQDG6Q4ioTXGoH5w/o+GihQOFVH3dbu5M6rvovC
+	 Lc70To3086boJTKCYNx9jYr+866doM5/xnH1+zGTzA2f8KSFB+IybucJUZRBXu3or+2/v
+	 SCPDeHU/PMC7+nqIrDAP95FJKuqHI7h5ll7UpB8I5BwLo9LHo5/CbJwDTHFVlUXUSekUv
+	 ijF880phGKjNdZKJAuvycOL2EryxEe3sDF2QimbS0wxEFNob3vr3NCf9ijoF/P42ecA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="H+GCz3z/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="xP9rQEZ/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA63C606A334;
-	Mon, 21 Dec 2026 16:11:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76262606A339;
+	Mon, 21 Dec 2026 16:11:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H+GCz3z/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5674A1F000D9;
-	Mon, 21 Dec 2026 16:11:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xP9rQEZ/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D67441F000D9;
+	Mon, 21 Dec 2026 16:11:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869515;
-	bh=zqkoT+z1JKIF7o/KH1FcccizRuACB95e+qxM4H08m94=;
+	s=korg; t=1797869518;
+	bh=SF5dPjf88idcUW3Trcmg16r1xP+htNhf4e8vVF8wJ/w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=H+GCz3z/049dcYivw4gQ/PeYrkavd7Pq4xE3UQXmqnKTYH6IsVTvi3bTQcjPVJ0yN
-	 8u3JCdAxcqEh85RWwpPwuFvqOegCHPwJvn+m5eiTBJ9Ok7CoS5frGdUi8WHyk1qOvy
-	 i7VCTKnWgKb2y45iGQqNbx4NOTbgr8k+678ewIuc=
+	b=xP9rQEZ/eOHRds9m0gGytVeRVAvRxBpOiOPWOM+To2fYwG/7JKkkh4Gk6e6xMEB+e
+	 5OrbzAFLCV4hCk8DbeRKFm+DkfdR/+lW2vZAIdUj7VJjh1PvEQRjBBNfx0Qb7gxN/I
+	 tjdcQI51nLWiLEwSCB8+6XNz4er1DKkkA5zGq0AY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tristan Madani <tristan@talencesecurity.com>,
-	=?UTF-8?q?Jan=20H=C3=B6ppner?= <hoeppner@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>
-Subject: [PATCH 6.18 066/336] s390/tape: Cancel delayed work on device removal
-Date: Mon, 21 Dec 2026 16:50:07 +0100
-Message-ID: <20261221155104.861187106@linuxfoundation.org>
+	Linus Walleij <linusw@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: [PATCH 6.18 031/336] gpio: mpsse: Allocate DMA-safe buffer in mpsse_write()
+Date: Mon, 21 Dec 2026 16:49:32 +0100
+Message-ID: <20261221155104.044772159@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -62,51 +62,70 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Tristan Madani <tristan@talencesecurity.com>
+From: Lee Jones <lee@kernel.org>
 
-commit ba86e97e95bef022fc3a63a1abfed6c4d7599dac upstream.
+commit 5d46fbd62334e90251ba94cde5c0032f06f6750c upstream.
 
-tape_generic_remove() drops the device reference without cancelling
-the pending delayed work tape_dnr. If tape_delayed_next_request() is
-still scheduled or running when the struct is freed on the final
-reference drop, the work function dereferences freed memory.
+gpio_mpsse_set_bank() and gpio_mpsse_get_bank() pass stack-allocated
+buffers to mpsse_write(), which hands them directly to usb_bulk_msg().
+Performing USB DMA from the kernel stack triggers warnings and transfer
+failures under CONFIG_VMAP_STACK.
 
-The cancel cannot go in tape_put_device() because that function is
-called from atomic context (under get_ccwdev_lock with interrupts
-disabled) and from within the work function itself, both of which
-would deadlock or sleep in atomic context with cancel_delayed_work_sync().
+Duplicate the caller buffer with kmemdup() in mpsse_write() so
+usb_bulk_msg() always receives a DMA-safe heap buffer.
 
-Add cancel_delayed_work_sync() in tape_generic_remove() after
-dev_set_drvdata() clears the device pointer and before dropping the
-final reference. At this point the spinlock is not held and the device
-is no longer reachable for new operations.
-
-Fixes: 4111796d89b8c ("[PATCH] s390: channel tape fixes")
+Fixes: c46a74ff05c0 ("gpio: add support for FTDI's MPSSE as GPIO")
+Closes: https://sashiko.dev/#/bug/linux-0aa65a1f-4c07-4943-92c9-c25c317b1625
 Cc: stable@vger.kernel.org
-Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
-Reviewed-by: Jan Höppner <hoeppner@linux.ibm.com>
-Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Signed-off-by: Lee Jones <lee@kernel.org>
+Link: https://patch.msgid.link/20261213164134.3360665-9-lee@kernel.org
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/s390/char/tape_core.c |    1 +
- 1 file changed, 1 insertion(+)
+ drivers/gpio/gpio-mpsse.c |   12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
---- a/drivers/s390/char/tape_core.c
-+++ b/drivers/s390/char/tape_core.c
-@@ -664,6 +664,7 @@ tape_generic_remove(struct ccw_device *c
- 	if (device) {
- 		sysfs_remove_group(&cdev->dev.kobj, &tape_attr_group);
- 		dev_set_drvdata(&cdev->dev, NULL);
-+		cancel_delayed_work_sync(&device->tape_dnr);
- 		tape_put_device(device);
- 	}
+--- a/drivers/gpio/gpio-mpsse.c
++++ b/drivers/gpio/gpio-mpsse.c
+@@ -11,6 +11,7 @@
+ #include <linux/gpio/driver.h>
+ #include <linux/mutex.h>
+ #include <linux/rcupdate.h>
++#include <linux/slab.h>
+ #include <linux/spinlock.h>
+ #include <linux/usb.h>
+ 
+@@ -124,18 +125,19 @@ static int mpsse_bulk_xfer(struct usb_in
+ static int mpsse_write(struct usb_interface *intf,
+ 		       u8 *buf, size_t len)
+ {
+-	int ret;
++	u8 *tx_buf __free(kfree) = kmemdup(buf, len, GFP_KERNEL);
+ 	struct bulk_desc desc;
+ 
++	if (!tx_buf)
++		return -ENOMEM;
++
+ 	desc.len_actual = 0;
+ 	desc.tx = true;
+-	desc.data = buf;
++	desc.data = tx_buf;
+ 	desc.len = len;
+ 	desc.timeout = MPSSE_WRITE_TIMEOUT;
+ 
+-	ret = mpsse_bulk_xfer(intf, &desc);
+-
+-	return ret;
++	return mpsse_bulk_xfer(intf, &desc);
  }
+ 
+ static int mpsse_read(struct usb_interface *intf, u8 *buf, size_t len)
 
 
