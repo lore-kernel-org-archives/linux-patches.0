@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874636;
-	b=rRs5wr6f9BF5d9XinLwDv+6OOPmhju9Duwg2HvyU0oaZONwmWibzSk/683d/Y6CiWxu5
-	 cZKF7HdWe8itWyh+EcNmzWIF/j5Stx7yDQXfkLVpgxVyO4GkKejeYWprSFJYxSv4vYgO5
-	 mET8KBodKUUuHpmQ03zHD/ay33kGLRGlvXa4q32nnaw+dizEN+BfVXpMJhMxaRz96PquA
-	 CPe/dYdSP+dLAwcDlDe8LmZ7GG/JskcYNm7rF45h4OtRggrEotj26BLNbJLyX5reQrAjv
-	 PBn780i/4sChG+kh87C8b0UarWYMUKSuyG4bYRfOT/U0rydIH/wHZvCpBHFAChct50A==
+	t=1797874638;
+	b=F7UnzaCIi7ZcJWyJ2ldnoWUZcZT7xlMTG9s9XGhi1VWA/mxGgAvx/9PPhoUGE0FI7Ih0
+	 exGzlTSl8KG6RlmhG+wnyJHBqJGnghPaSwjr/p2JcvIzAhpjhc48AqrMCnR6/zYPZ2f5M
+	 zTzBeeWa3xB2TOf1+C0xTOiWiy6LXrFdA/u5I737decxVhukzADLxEORE44zALTDc1UJI
+	 0vmZTB1pGe0uy+5wXdvu8Yh+QzDNIOnHd+Xj0ZY+DvdlKo7798y37ME4AHOFYjvrT7sLU
+	 bq6ItKBdlMPqAh+gIaIIC2FF4AhgAhqWuqZ9/i3VsGmHVBtK7Rl6qUmCr9+Le/kfBeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874636;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874638;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ek7AlKpUroxzfsYdSx6ep4h7yAB+DebYjYU7lGn9mHo=;
-	b=vU0N3pQMiBsu/Pm0uUtKzxIiOLN5/ZP+/y/Q2Hlluf4exu5Qzx9dd8PVShwnhaJoAsl6
-	 Pvrp0Kq1iAOMdLytETPon4WdEjgzpaz8OZS+/11KgYoHTG/s23G81DjYQu0NNHx5UZcVr
-	 go0FhOAX9KbzF8DVNOM9zLZv8SnBDIDrp7OdaiGS42JKkc9UP1MRbLmA/n/TFY/LAlj54
-	 urzEEHu+hMpVvhZJW5y8G657FJnTiG1r6s1gNMbYrnZNB0SxuzIkOCCphHqUPR5K7cpqD
-	 eJHR4hTrOJYHqKaZ8XS5XngrTYQA59oDtvFDZ4sdw9TBATIjYnsgfhz55JrfoApmxaw==
+	bh=l1CeVdCmT1eRNH+ZMKaJKViS25/yv3PZXWAGtaAmZBY=;
+	b=uasNVo6s6YeXN5yOSyD6KPbczWqXV0wZyn6xZGV9nMHRJYxNhD4M6WA/b9JS57AhcmcL
+	 S26jNldULnmvqkd81Lqg2ZRfrS9OIVRVrthl86qwSFYqdNnc3k8+rZ+xC42ZJQZ8Z5Hgl
+	 VxvUfnWvzPdHF29wArgTi0hbtnLpHZwVXD0xamLrfpsV9Sc0qnF0CXP5L0dZdiQNNBMqq
+	 xax9Mh2XmLEP65E7pmzm4vP1LUCA5phrJEB1L6+ef/+AR4paoYgH96x/652gMER1gj+4Y
+	 f8Er/9wXTlruKAqFQKdfeZtkKYQg69ks7L3N+sjgaoUE/4V0tQOQDUwP9WR/zbBMOPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AB5TeVpp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VSiTbq12;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D31F060B13B7;
-	Mon, 21 Dec 2026 17:37:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 353C96135D11;
+	Mon, 21 Dec 2026 17:37:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AB5TeVpp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 937FD1F000D9;
-	Mon, 21 Dec 2026 17:37:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VSiTbq12
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 325051F00AE9;
+	Mon, 21 Dec 2026 17:37:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874636;
-	bh=ek7AlKpUroxzfsYdSx6ep4h7yAB+DebYjYU7lGn9mHo=;
+	s=k20260515; t=1797874638;
+	bh=l1CeVdCmT1eRNH+ZMKaJKViS25/yv3PZXWAGtaAmZBY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AB5TeVppmeDOVf3VsAzJnnMUzYtVs0P6XF9Q6q618Xia7QaC+oHWJ3bMR0O33tyNi
-	 gje+4yOG6C9E6HEkUhfsN+kScFMePhJN3k9w0TU6NwML8UynAQFwDiKImOZFh3BGva
-	 hkxcWqASXnJpnb0mnX+nZsTWjUqRVx5I8VYvvyZbbznZOv7xkV4qU7JeMj52Eukf3w
-	 +gM5lx5jO8eVLO4KSpSZEm55cD4w2DwkFu3ycXDxnEqd8zkVjM2UOaTnP6fY/rCj0y
-	 4jBrWt7jRDbzMyvUUWTJPuFBzYv+PE6ISIV7zeM0CVCx/9pnc53B6CrkKRE1UrSTiZ
-	 eubNls3sJcmaA==
+	b=VSiTbq12CGcogZorMhPlvM3KILgt8YiOs1iBrdjfg/WV0LP5+m3P8tzU1aZ09nHxc
+	 v7KCsiWI76qFcZ5ORnPlzG1XsBb2wLWIAHismB61vornqnEkg3iJUw0KPFpFp5BRCl
+	 462dvypnC1hqcWDoCHbb98LxmUD2pFVJH3uk7ZbIsXmOL1XX6nSXYDn2CdCXjvPIrR
+	 a3icxESerEEwD0TUCza+7p+fyMwR8WGXpDv1ZWcBM+DmGg3BJGDkw7koMr9wUD54Ee
+	 lYRRJYAy2KwLN+Mczt2Ez/IDxSSIdKolR0WeXpoIzyWQNVOWdkpqlg9q99h04+8/Cz
+	 IzNWf7RUzkKqg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Farhad Alemi <farhad.alemi@berkeley.edu>,
-	David Sterba <dsterba@suse.com>,
+Cc: Yuho Choi <oss.patchbox@gmail.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-fsdevel@vger.kernel.org,
+	jasowang@redhat.com,
+	virtualization@lists.linux-foundation.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] affs: split hash-lock subclass and reject self-referencing dir entry
-Date: Mon, 21 Dec 2026 12:01:32 -0500
-Message-ID: <20261221171316.1184659-777-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] vdpa/mlx5: Don't free QP buffers if destroying the QP fails
+Date: Mon, 21 Dec 2026 12:01:33 -0500
+Message-ID: <20261221171316.1184659-778-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,390 +70,348 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Farhad Alemi <farhad.alemi@berkeley.edu>
+From: Yuho Choi <oss.patchbox@gmail.com>
 
-[ Upstream commit 194164a843397a4584c5fa682f9f3e5b2740132c ]
+[ Upstream commit c099643a5d7cf83927b95333fa591fa96232e504 ]
 
-affs_remove_header() acquires i_hash_lock on the parent directory at the
-top of the function and again on the child inode inside the ST_USERDIR
-arm, both via affs_lock_dir() which uses SINGLE_DEPTH_NESTING. Lockdep
-sees two acquisitions of the same lock class in the same task at the
-same subclass and warns:
+qp_destroy() frees the RQ buffer and doorbell record of a driver-owned
+QP even when DESTROY_QP fails. The QP then still exists in firmware and
+can read WQEs and the doorbell record from freed memory.
 
-  WARNING: possible recursive locking detected
-  syz.2.17/3573 is trying to acquire lock:
-  ffff888123db0778 (&ei->i_ext_lock/1){+.+.}-{4:4}, at: affs_lock_dir
+Return without freeing them in that case, as cq_destroy() does, and
+include the QP type and the error in the warning.
 
-affs_remove_header+0x72f fs/affs/amigaffs.c:296
-  but task is already holding lock:
-  ffff888123db0100 (&ei->i_ext_lock/1){+.+.}-{4:4}, at: affs_lock_dir
-
-affs_remove_header+0x261 fs/affs/amigaffs.c:289
-  Call Trace:
-   affs_lock_dir fs/affs/affs.h:311 [inline]
-   affs_remove_header+0x72f/0x1ab0 fs/affs/amigaffs.c:296
-   vfs_rmdir+0x20b/0x6a0 fs/namei.c:4446
-   do_rmdir+0x2ed/0x3c0 fs/namei.c:4524
-   __x64_sys_unlinkat+0xf4/0x140 fs/namei.c:4692
-
-With panic_on_warn this terminates the kernel. The two lock instances in
-the report are distinct inodes (db0778 vs db0100), so what lockdep is
-reporting is two acquisitions of the same lock class at the same
-subclass -- a missing subclass distinction in the annotation. Trigger
-requires the ability to mount a crafted image (CAP_SYS_ADMIN or
-equivalent) and is reproduced by rmdir() of a subdirectory under a
-crafted AFFS image.
-
-The same locking pattern is also vulnerable to a strict self-deadlock
-on a crafted image whose on-disk hash table contains an entry with i_ino
-equal to its containing directory's own block number: affs_iget() would
-return the same in-memory inode for both d_inode(dentry) and
-d_inode(dentry->d_parent), and the two affs_lock_dir() calls would take
-the same mutex twice. No lockdep distinction would prevent this since
-the same lock instance is acquired twice.
-
-Address both by:
-
-  1. Adding affs_lock_subdir() that uses SINGLE_DEPTH_NESTING + 1, so
-     lockdep can prove the nested parent->child acquisition is safe.
-
-  2. Rejecting the case where the parsed child inode coincides with the
-     parent before taking the second lock, returning -EIO under the
-     existing done_unlock path so all previously-acquired locks are
-     released cleanly.
-
-Reported-by: Farhad Alemi <farhad.alemi@berkeley.edu>
-Closes: https://lore.kernel.org/lkml/CA+0ovCiA7huMwMxvWgC8km2P+gJwd-jax+ACo=EbGrJ6FVp55A@mail.gmail.com/
-Signed-off-by: Farhad Alemi <farhad.alemi@berkeley.edu>
-Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Message-ID: <20261102204734.443140-2-oss.patchbox@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `194164a843397` to the checked-out **Linux v7.3.6** tree.
-Ordinary AFFS directory removal can produce a false recursive-locking
-report that **disables further lockdep checking system-wide**. The patch
-corrects the annotation at the affected call site, applies without
-adjustment, and passed focused build and behavior checks. The reported
-panic and proposed self-deadlock are unnecessary to justify the
-backport. [AFFS removal path](/home/sasha/linux-
-cve/fs/affs/amigaffs.c:288) · [Lockdep reporting
-path](/home/sasha/linux-cve/kernel/locking/lockdep.c:3054)
+The 7.3.6 tree still frees a driver-owned mlx5 vDPA queue-pair's buffers
+when `DESTROY_QP` fails, so firmware can DMA into freed memory. The
+mainline fix is small, matches `cq_destroy()`, and applies to this tree.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** `affs` is the subsystem. The verbs are “split” and
-  “reject.” The patch distinguishes parent and child hash-lock
-  acquisitions and rejects an identical parent and child inode before
-  the second acquisition.
-- **1.2 Record:** The complete trailers are `Reported-by: Farhad Alemi
-  <farhad.alemi@berkeley.edu>`, `Closes:` pointing to the linked report,
-  `Signed-off-by: Farhad Alemi <farhad.alemi@berkeley.edu>`, and
-  `Signed-off-by: David Sterba <dsterba@suse.com>`. Alemi is both
-  reporter and author. There are no `Fixes`, `Tested-by`, `Reviewed-by`,
-  `Acked-by`, `Link`, or stable `Cc` trailers. [Closes
-  report](https://lore.kernel.org/lkml/CA+0ovCiA7huMwMxvWgC8km2P+gJwd-
-  jax+ACo=EbGrJ6FVp55A@mail.gmail.com/)
-- **1.3 Record:** The trace shows two **different** mutex addresses
-  labeled `i_ext_lock/1` during directory removal. The author attributes
-  the warning to both acquisitions using the same subclass and
-  separately proposes a same-inode deadlock. The commit gives no
-  affected release range. The original report identifies `6.17.8-dirty`
-  as the observed kernel and explicitly says the same-inode case was not
-  separately reproduced. [Original bug
-  report](https://lists.openwall.net/linux-kernel/2026/05/26/1989)
-- **1.4 Record:** This is an explicit bug fix. Its important consequence
-  is easy to miss from the subject alone. Once lockdep prints this
-  diagnostic, it turns off lock debugging, so subsequent acquisitions
-  lose coverage. [Lockdep report](/home/sasha/linux-
-  cve/kernel/locking/lockdep.c:3054) · [Global debug
-  switch](/home/sasha/linux-cve/lib/debug_locks.c:39)
+**Step 1.1**
+Record: [vdpa/mlx5] [Don't free] Stop freeing QP buffers when destroying
+the QP fails.
 
-### Phase 2 — Diff
+**Step 1.2**
+Record: Tags present on the submitted patch: `Signed-off-by: Yuho Choi`,
+`Signed-off-by: Michael S. Tsirkin`, `Message-ID:
+<20261102204734.443140-2-oss.patchbox@gmail.com>`. No `Fixes:`,
+`Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`, `Link:`, or
+`Cc: stable` on the committed text. v1 had `Fixes: 1a86b377aa21` and
+`Cc: stable@vger.kernel.org`; the mlx5 vDPA maintainer asked for those
+tags to be removed. The author stated the issue came from static
+analysis and was not reproduced on hardware.
 
-- **2.1 Record:** `fs/affs/affs.h` adds 5 lines for
-  `affs_lock_subdir()`. `fs/affs/amigaffs.c` adds 5 and removes 1 in
-  `affs_remove_header()`. Total **+10/−1**, confined to AFFS.
-- **2.2 Record:** The header hunk adds a helper that takes the existing
-  hash mutex with subclass 2. The removal hunk uses it only for a
-  distinct `ST_USERDIR` child, with the parent already held at subclass
-  1. An identical inode takes the existing `done_unlock` path with
-  `-EIO` before the child lock or hash removal. That path releases the
-  parent hash lock, the inode link lock, and the buffer reference.
-  [Original function and cleanup](/home/sasha/linux-
-  cve/fs/affs/amigaffs.c:267) · [Submitted
-  patch](https://lkml.iu.edu/hypermail/linux/kernel/2605.3/04180.html)
-- **2.3 Record:** The verified bug is a lockdep annotation error.
-  `i_hash_lock` aliases `i_ext_lock`, which explains the name in the
-  trace. AFFS initializes that mutex at one common site for its inodes.
-  Taking two instances at subclass 1 therefore looks recursive to
-  lockdep. The equality check separately prevents an actual second
-  acquisition if the function receives the same inode twice. [Lock
-  alias](/home/sasha/linux-cve/fs/affs/affs.h:45) · [Mutex
-  initialization](/home/sasha/linux-cve/fs/affs/super.c:124)
-- **2.4 Record:** Regression risk is low. The distinct-inode path keeps
-  the same mutex, acquisition order, emptiness check, and unlock.
-  Without lock allocation debugging, `mutex_lock_nested()` maps to
-  `mutex_lock()`. The only new error return is confined to the
-  identical-inode case. [Mutex definitions](/home/sasha/linux-
-  cve/include/linux/mutex.h:183)
+**Step 1.3**
+Record: `qp_destroy()` frees the receive-queue buffer and doorbell even
+when `DESTROY_QP` fails. Firmware still owns that QP and can read work-
+queue entries and the doorbell from freed memory. The fix returns
+without freeing, as `cq_destroy()` already does, and logs the QP type
+and errno. v1 adds that this runs from `teardown_vq()` even after
+`destroy_virtqueue()` fails, and that an internal-error device is
+unaffected because mlx5 reports `DESTROY_QP` success in that state.
 
-### Phase 3 — Git history
+**Step 1.4**
+Record: Not a hidden bug fix. The subject and body describe a use-after-
+free by the device.
 
-- **3.1 Record:** Blame traces both acquisition sites to
-  `1da177e4c3f41`, the initial Linux 2.6.12-rc2 Git import. Their
-  earlier origin is unknown. `6060c07d476e` converted the semaphores to
-  mutexes and introduced `SINGLE_DEPTH_NESTING` here. Ancestry checks
-  place that annotation in the v5.5 merge window and in local `HEAD`.
-- **3.2 Record:** There is no `Fixes` target. Inspection of the blame-
-  identified conversion independently established the origin of the
-  annotation.
-- **3.3 Record:** The recent two-file history includes metadata-buffer
-  changes and VFS operation-signature changes. The candidate parent and
-  local `HEAD` have byte-identical versions of both affected files. No
-  intervening change needs to be carried over.
-- **3.4 Record:** Alemi also authored `168eb0ff8d8de`, which handles
-  hash-insertion failure in `fs/affs/inode.c`. That is a separate
-  change. The listed AFFS maintainer is David Sterba, who signed off
-  this patch. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:699)
-- **3.5 Record:** The patch references no prerequisite commit. The mutex
-  API, subclass constant, cleanup label, and buffer release already
-  exist locally. The other Alemi commit is outside local `HEAD`, and the
-  candidate applies and builds independently.
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list evidence
+**Step 2.1**
+Record: `drivers/vdpa/mlx5/net/mlx5_vnet.c`, +8/−2. Function modified:
+`qp_destroy()`. Single-file surgical change.
 
-- **4.1 Record:** `b4 dig` matched the submission by author and subject
-  after the patch-ID lookup returned a server error. `b4 dig -a` found
-  one v1 dated May 26, 2026. Comparison with the archived diff showed
-  the same logic, with the submitted mutex call wrapped over two lines.
-  The retrieved thread contained the report and patch. It contained no
-  reviewer objection, change request, or stable nomination. [Patch submi
-  ssion](https://lkml.iu.edu/hypermail/linux/kernel/2605.3/04180.html)
-- **4.2 Record:** `b4 dig -w` listed Alemi, Sterba, Christian Brauner,
-  Jan Kara, `linux-fsdevel`, and `linux-kernel`. Sterba’s sign-off is
-  recorded in the commit. Recipient status alone establishes no further
-  review.
-- **4.3 Record:** One named reporter described a syzkaller finding on
-  x86-64 QEMU. The attached console report confirms the warning,
-  distinct mutexes, and removal call chain. It ends after the stack
-  trace without a panic record. The reporter’s claim about
-  `panic_on_warn` is therefore unconfirmed for this checkout.
-  [Reporter’s account](https://lists.openwall.net/linux-
-  kernel/2026/05/26/1989)
-- **4.4 Record:** The submission was a standalone `[PATCH]`. Sterba
-  later grouped it with two other AFFS fixes and characterized the group
-  as low priority with limited expected real-world impact. That
-  assessment weighs against urgency. Neither neighboring fix is a
-  technical prerequisite. [Maintainer’s pull
-  request](https://lists.openwall.net/linux-kernel/2026/10/15/2590)
-- **4.5 Record:** Direct stable-list searches returned HTTP 403,
-  including on retry. An indexed search surfaced no stable-specific
-  technical discussion. The available evidence cannot establish whether
-  a separate nomination or objection exists.
+**Step 2.2**
+Record: Before, a failed `mlx5_cmd_exec_in(..., destroy_qp, ...)` only
+printed a warning, then driver-owned QPs (`!vqp->fw`) still called
+`mlx5_db_free()` and `rq_buf_free()`. After, failure logs `"destroy %s
+qp 0x%x failed: %d"` and returns. The success path is unchanged.
+Firmware QPs never freed those buffers; only the warning text changes
+for them.
 
-### Phase 5 — Code semantics
+**Step 2.3**
+Record: Memory safety. A failed destroy leaves the QP alive in firmware,
+so freeing its DMA buffer and doorbell is a device use-after-free. The
+failure path now leaks those two allocations instead, which is the same
+tradeoff `cq_destroy()` has used since the driver was added.
 
-- **5.1 Record:** The changed functions are `affs_remove_header()` and
-  the new inline `affs_lock_subdir()`.
-- **5.2 Record:** `affs_rmdir()`, `affs_unlink()`, and overwrite
-  handling in `affs_rename()` call `affs_remove_header()`. Only its
-  `ST_USERDIR` arm calls the new helper. These are filesystem operations
-  in task context. [Unlink](/home/sasha/linux-cve/fs/affs/namei.c:236) ·
-  [Directory removal](/home/sasha/linux-cve/fs/affs/namei.c:307) ·
-  [Rename overwrite](/home/sasha/linux-cve/fs/affs/namei.c:421)
-- **5.3 Record:** The removal function reads the entry header, locks the
-  inode link mutex and parent hash mutex, and calls `affs_empty_dir()`
-  under the child hash mutex. `affs_empty_dir()` reads the directory
-  block and returns `-ENOTEMPTY` for a populated hash table. Hash
-  removal follows a successful check. [Emptiness
-  check](/home/sasha/linux-cve/fs/affs/amigaffs.c:234)
-- **5.4 Record:** Both `rmdir()` and `unlinkat(..., AT_REMOVEDIR)` reach
-  `filename_rmdir()`, `vfs_rmdir()`, the AFFS `.rmdir` operation, and
-  `affs_remove_header()`. AFFS itself creates ordinary subdirectories as
-  `ST_USERDIR`, so the annotation defect requires no malformed metadata.
-  For the separate self-reference claim, `affs_lookup()` passes the
-  inode to `d_splice_alias()`, whose ancestor check returns `-ELOOP` for
-  the described parent alias. I could not establish a userspace path
-  that delivers that alias to the new guard. [VFS
-  removal](/home/sasha/linux-cve/fs/namei.c:5493) · [AFFS directory
-  creation](/home/sasha/linux-cve/fs/affs/namei.c:296) · [AFFS
-  lookup](/home/sasha/linux-cve/fs/affs/namei.c:226) · [VFS loop
-  check](/home/sasha/linux-cve/fs/dcache.c:3271)
-- **5.5 Record:** I checked the other AFFS directory-lock sites. Rename
-  and exchange release one directory hash lock before acquiring the
-  next. I found no sibling parent–child acquisition requiring the new
-  helper. [Rename locking](/home/sasha/linux-cve/fs/affs/namei.c:430)
+**Step 2.4**
+Record: Obviously correct and minimal. No new API, lock, or success-path
+change. Regression risk is a bounded leak only when destroy fails. A
+successful destroy still frees the buffers.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-- **6.1 Record:** `git describe HEAD` reports **v7.3.6**, at
-  `1a0388846138`. The affected acquisitions are at lines 289 and 296,
-  both using the subclass-1 helper. [Local removal
-  code](/home/sasha/linux-cve/fs/affs/amigaffs.c:289) · [Local
-  helper](/home/sasha/linux-cve/fs/affs/affs.h:304)
-- **6.2 Record:** `git apply --check --index` passed. Applying the patch
-  to an isolated copy of the local files produced both candidate blobs
-  byte for byte. **Clean application, no adjustments.**
-- **6.3 Record:** Path-limited history and direct source inspection
-  found no equivalent annotation or same-inode guard in the checkout.
-  The VFS alias check addresses lookup loops and leaves the distinct-
-  inode lockdep warning exposed.
+**Step 3.1**
+Record: The free-on-failure sequence comes from `1a86b377aa21`
+("vdpa/mlx5: Add VDPA driver for supported mlx5 devices", 2020-08-05).
+`cq_destroy()`'s early return on destroy failure is from that same
+commit.
 
-### Phase 7 — Subsystem context
+**Step 3.2**
+Record: The committed message has no `Fixes:` tag. v1 named
+`1a86b377aa21`, which is in this tree. No intermediate change to this
+`qp_destroy()` failure path shows up between that commit and v7.3.6.
 
-- **7.1 Record:** **IMPORTANT within AFFS.** The operation is ordinary
-  directory removal for users of the Amiga Fast File System. Exposure is
-  specific to that filesystem. AFFS is optional and depends on block-
-  device support. [AFFS configuration](/home/sasha/linux-
-  cve/fs/affs/Kconfig:2)
-- **7.2 Record:** The maintainer entry says “Odd Fixes.” The last 20
-  local AFFS history entries show ongoing maintenance, including block
-  validation, readdir bounds checking, and VFS updates. Blame
-  independently establishes the age of this locking code. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:699)
+**Step 3.3**
+Record: Standalone patch. `b4` lists it as v1 then v2 of one patch, not
+patch 2 of a series. Nearby mainline commits (`acbf36deb53d`,
+`a26b96820b36`) do not change `qp_destroy()` and are not required for
+this hunk. `git diff v7.3.6 <fix>^ -- drivers/vdpa/mlx5/net/mlx5_vnet.c`
+does not touch `qp_destroy()`.
 
-### Phase 8 — Impact and risk
+**Step 3.4**
+Record: Yuho Choi has no other commits on `drivers/vdpa/mlx5/` in this
+history. Michael Tsirkin (vhost/virtio maintainer) committed it
+upstream. Dragos Tatulea maintains `MELLANOX MLX5 VDPA DRIVER` and
+reviewed v1.
 
-- **8.1 Record:** The direct diagnostic affects systems using AFFS with
-  lock proving enabled. Once emitted, its effect on lock debugging
-  extends beyond AFFS. The checkout’s existing `.config` disables AFFS
-  and lock proving. I enabled both in an isolated build to verify the
-  affected configuration.
-- **8.2 Record:** On a writable AFFS mount, an ordinary permitted
-  subdirectory removal can reach the nested locks. No timing race is
-  required. Mounting AFFS requires `CAP_SYS_ADMIN` in the initial user
-  namespace. A user who already has the necessary directory permissions
-  can reach removal on an existing mount. [Mount capability
-  check](/home/sasha/linux-cve/fs/super.c:771) · [AFFS mount
-  flags](/home/sasha/linux-cve/fs/affs/super.c:649) · [Deletion
-  permissions](/home/sasha/linux-cve/fs/namei.c:3684)
-- **8.3 Record:** **MEDIUM verified severity.** The false report
-  disables further lockdep checking. This report path uses `pr_warn()`
-  and `dump_stack()`. The local `panic_on_warn` check is in the kernel
-  warning-handler path, and the attached trace shows no panic. A system
-  crash and a userspace-reachable same-inode deadlock remain unverified.
-  [Lockdep diagnostic](/home/sasha/linux-
-  cve/kernel/locking/lockdep.c:3054) · [Warning
-  handler](/home/sasha/linux-cve/kernel/panic.c:1082)
-- **8.4 Record:** **Moderate benefit, low risk.** The fix preserves
-  system-wide diagnostic coverage on affected systems. Its narrow scope,
-  exact preimage match, and successful checks favor backporting even
-  with limited AFFS exposure.
+**Step 3.5**
+Record: No prerequisite. It uses `mlx5_cmd_exec_in()`, `vqp->fw`,
+`mlx5_db_free()`, `rq_buf_free()`, and `mlx5_vdpa_warn()`, all already
+present. It can be applied alone.
 
-### Phase 9 — Decision
+## Phase 4: Mailing list
 
-- **9.1 Record:** Evidence for backporting includes the recorded
-  warning, reachable local path, loss of lockdep coverage, maintainer
-  sign-off, exact application, and successful tests. Factors limiting
-  urgency are the optional filesystem and configuration, the
-  maintainer’s priority assessment, and the lack of a demonstrated crash
-  or reachable self-deadlock. A full patched-kernel boot test and
-  exhaustive stable-list history remain unverified.
-- **9.2 Record:** The six requested criteria are assessed below against
-  the local stable rules. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7)
+**Step 4.1**
+Record: v1
+https://patch.msgid.link/20260926215632.1343807-1-oss.patchbox@gmail.com
+(2026-09-26). RESEND discussion reviewed by Dragos Tatulea on
+2026-10-16: "Nothing against the change. But it does not deserve a fixes
+tag," plus a request to shorten the message and print QP type and the
+error. v2
+https://patch.msgid.link/20261102204734.443140-2-oss.patchbox@gmail.com
+(2026-11-02) is what was merged. No NAK. Author: compile-tested with
+`W=1`, not reproduced on hardware, found by static analysis.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Two build configurations and
-four isolated behavior checks passed. The debug object passes subclasses
-1 and 2 at the intended sites. |
-| Fixes a real bug affecting users | PASS | The console trace records
-the false recursive-lock report during directory removal. |
-| Important issue | PASS | The false report turns off system-wide lock
-debugging. |
-| Small and contained | PASS | +10/−1 across two AFFS files and one
-changed acquisition site. |
-| No new feature or public API | PASS | One private inline helper and
-one error branch. |
-| Applies to this tree | PASS | Exact source preimages and successful
-indexed apply check. |
+**Step 4.2**
+Record: Recipients were Dragos Tatulea, Michael Tsirkin, Jason Wang,
+Eugenio Pérez, Xuan Zhuo, `virtualization@lists.linux.dev`, and `linux-
+kernel@vger.kernel.org`. The subsystem maintainer reviewed it.
 
-- **9.3 Record:** No exception category applies. This qualifies as a
-  correctness fix.
-- **9.4 Record:** The verified loss of lockdep coverage and low
-  regression risk justify backporting to v7.3.6.
+**Step 4.3**
+Record: No syzbot, bugzilla, or user report. The author said it was not
+reproduced on hardware.
 
-### Verification
+**Step 4.4**
+Record: Not a multi-patch series. v2 is the applied revision.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the supplied subject to upstream `194164a843397`. Read the
-commit and parsed its four trailers with `git interpret-trailers`. |
-| 2 | Checked both blob diffs, `--numstat`, `--check`, mutex
-definitions, lock initialization, and cleanup labels. Confirmed the line
-counts, subclass values, and balanced error path. |
-| 3 | Ran line-limited blame, inspected the initial import and mutex
-conversion, checked ancestry against v5.4, v5.5-rc1, v5.5, and `HEAD`,
-and searched file and author history by path. Confirmed the historical
-boundary and standalone applicability. |
-| 4 | Ran `b4 dig -c`, `-a`, and `-w`. The `-m` lookup failed with an
-archive error. Direct thread-mbox downloads succeeded. Compared the
-posted and committed hunks, inspected the console attachment, read the
-maintainer’s pull request, and checked indexed results after direct
-stable-list searches were denied. |
-| 5 | Semcode was unavailable. Used `git grep` and source reads to trace
-all AFFS callers, relevant callees, VFS operations, alias handling, and
-neighboring lock sites. |
-| 6 | Checked the release tag, Makefile, commit ancestry, both preimage
-blobs, file history, and indexed application. Compared the isolated
-patched files with the candidate and verified the checkout’s AFFS files
-remained clean. |
-| 7 | Read `MAINTAINERS`, AFFS Kconfig, and the latest 20 path-limited
-subsystem history entries. |
-| 8 | Inspected mount capabilities, deletion permissions, lockdep
-shutdown, and panic handling. Built the patched AFFS object with lock
-debugging off and the AFFS directory with `CONFIG_PROVE_LOCKING=y`.
-Disassembly confirmed the equality branch precedes the subclass-2
-acquisition. |
-| 9 | Ran the actual patched removal and locking functions in an
-isolated harness with mocked mutex and block-I/O operations. Empty-
-directory success, nonempty-directory rejection, identical-inode `-EIO`,
-and regular-file removal all passed, including lock balance, buffer
-references, and metadata-mutation checks. These were function-level
-tests. No patched kernel was booted. |
+**Step 4.5**
+Record: The RESEND was sent to `stable@vger.kernel.org`. Dragos objected
+to the `Fixes:` tag, and the author dropped both `Fixes:` and `Cc:
+stable` in v2. No later stable-list rejection was found. Upstream
+`c099643a5d7c` is in v7.4 and is not an ancestor of v7.3.6 through
+v7.3.10.
+
+## Phase 5: Call chain
+
+**Step 5.1**
+Record: Only `qp_destroy()` is modified.
+
+**Step 5.2**
+Record: Callers in this tree are `setup_vq()` (error path, lines 1553
+and 1555) and `teardown_vq()` (lines 1738–1739). `setup_virtqueues()`
+calls `teardown_vq()` while unwinding. `teardown_virtqueues()` calls
+`teardown_vq()` and is used from `teardown_vq_resources()` on device
+setup failure and virtio status changes (`mlx5_vdpa_set_status()`).
+
+**Step 5.3**
+Record: `qp_destroy()` calls `mlx5_cmd_exec_in()` for `DESTROY_QP`, then
+`mlx5_db_free()` and `rq_buf_free()` → `mlx5_frag_buf_free()`. Those
+buffers are the DMA receive queue and doorbell allocated in
+`qp_create()` / `rq_buf_alloc()`.
+
+**Step 5.4**
+Record: Reachable from vDPA device setup, teardown, and guest driver-
+status changes on `CONFIG`-built `mlx5_vdpa`. `teardown_vq()` always
+continues into `qp_destroy()` after `destroy_virtqueue()`; a failed
+virtqueue destroy only warns and returns. Not a per-packet path.
+Privileged vDPA management (host orchestration), not an unprivileged
+syscall.
+
+**Step 5.5**
+Record: `cq_destroy()` already returns before `cq_frag_buf_free()` /
+`mlx5_db_free()` when `mlx5_core_destroy_cq()` fails. No other
+`qp_destroy()` copy exists in this driver.
+
+Internal-error behavior, checked in this tree: `mlx5_cmd_exec()` →
+`mlx5_cmd_check()` turns `-ENXIO` into `mlx5_internal_err_ret_value()`,
+and `MLX5_CMD_OP_DESTROY_QP` returns success there. PCI-down / internal-
+error teardown still frees the buffers. The new early return runs only
+for a real command failure while the command interface is up.
+
+## Phase 6: This tree
+
+**Step 6.1**
+Record: `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`. Makefile is
+`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`. At tag `v7.3.6`,
+`qp_destroy()` is the buggy version: warn, then free. The bug dates from
+2020 and is in this release. Upstream `c099643a5d7c` (committed
+2026-11-19, contained in `v7.4-rc6` and `v7.4`) is not an ancestor of
+`v7.3.6` or `v7.3.10`.
+
+**Step 6.2**
+Record: Clean apply. The v7.3.6 function matches the patch context,
+including `vqp->fw` and the same free calls.
+
+**Step 6.3**
+Record: No other fix for this failure path is in v7.3.6. `git log
+--grep` was not used tree-wide. History of this file between v7.3.6 and
+the fix does not change `qp_destroy()`.
+
+## Phase 7: Subsystem
+
+**Step 7.1**
+Record: mlx5 vDPA net driver (`drivers/vdpa/mlx5/`). Important for hosts
+using ConnectX vDPA, not core kernel code.
+
+**Step 7.2**
+Record: Active. Several mlx5 vDPA fixes landed between v7.3.6 and v7.4,
+including this one. The buggy function itself had been stable since
+2020.
+
+## Phase 8: Impact and risk
+
+**Step 8.1**
+Record: Driver-specific. Users of the mlx5 vDPA net driver.
+
+**Step 8.2**
+Record: Trigger is `DESTROY_QP` failing while the device is still
+accepting commands (firmware error, QP still referenced after a failed
+virtqueue destroy, bad QP state). Normal teardown and internal-error
+teardown do not take this path. Not shown to be hit in the field. Not an
+unprivileged userspace trigger.
+
+**Step 8.3**
+Record: If it triggers, the device can read freed RQ and doorbell
+memory. That is memory corruption / device use-after-free. Severity
+HIGH. The replacement behavior is a leak of those two allocations for
+the lifetime of the leaked firmware QP.
+
+**Step 8.4**
+Record: Benefit is high when the error happens (stops DMA into freed
+memory) and low in frequency. Risk is very low: about ten lines, success
+path unchanged, same pattern as `cq_destroy()`.
+
+## Phase 9: Synthesis
+
+**Step 9.1**
+For: deterministic device use-after-free; same pattern already used for
+CQs; tiny and obviously correct; bug present in this 7.3.6 tree since
+the driver was introduced; merged by the vhost maintainer; subsystem
+maintainer said "Nothing against the change"; applies cleanly; internal-
+error path still frees.
+
+Against: static analysis only, never reproduced on hardware, no user
+reports; maintainer said it does not deserve a `Fixes:` tag; error path
+only; deliberate leak on failure.
+
+Unresolved: the exact firmware syndrome when a virtqueue still
+references the QP was not checked against the PRM. The code order in
+`teardown_vq()` and the command return path were checked.
+
+**Step 9.2**
+1. Obviously correct and tested? PASS for correctness by inspection and
+   maintainer acceptance. Runtime testing was not reported; compile-
+   tested only.
+2. Fixes a real bug that affects users? PASS. The failure path frees
+   memory firmware still owns. It is not known to have been hit in
+   production.
+3. Important? PASS. Device use-after-free / memory corruption, severity
+   HIGH, on an error path.
+4. Small and contained? PASS. One function, +8/−2.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS. v7.3.6 has the pre-fix code verbatim.
+
+**Step 9.3**
+Record: No device-ID, quirk, devicetree, build, or documentation
+exception. It is a straight bug fix.
+
+**Step 9.4**
+This should be backported to this 7.3.6 tree. A failed `DESTROY_QP`
+leaves the queue pair alive; freeing its DMA buffer is wrong, and
+`cq_destroy()` already refuses to do that. The success path and the
+internal-error path (where mlx5 pretends destroy succeeded) stay as they
+are. The leak is only on the failure path the patch is fixing.
+
+Verification:
+- [Phase 1] Parsed the committed message: Yuho Choi and Michael Tsirkin
+  sign-offs, Message-ID `20261102204734.443140-2`. No `Fixes:` or `Cc:
+  stable` on the merged text.
+- [Phase 1] v2 changelog and maintainer mail: Dragos asked to drop
+  `Fixes:`/`Cc: stable`, shorten the message, and print QP type plus
+  errno. Author: static analysis, not reproduced on hardware.
+- [Phase 2] Diff is `qp_destroy()` only: save `mlx5_cmd_exec_in()`'s
+  errno, return before `mlx5_db_free()` / `rq_buf_free()` on failure.
+- [Phase 3] `git blame` on the current function: free calls from
+  `1a86b377aa21` (2020-08-05); `cq_destroy()` early return from the same
+  commit.
+- [Phase 3] `git show v7.3.6:drivers/vdpa/mlx5/net/mlx5_vnet.c`: pre-fix
+  `qp_destroy()` matches the patch context.
+- [Phase 3] `git diff v7.3.6 c099643a5d7c^ --
+  drivers/vdpa/mlx5/net/mlx5_vnet.c` does not change `qp_destroy()`.
+  `a26b96820b36` does not touch it.
+- [Phase 4] `b4 dig -c c099643a5d7c`: v1 `20260926215632.1343807-1`, v2
+  `20261102204734.443140-2`. `b4 dig -w`: Dragos Tatulea, Michael
+  Tsirkin, Jason Wang, Eugenio Pérez, virtualization list.
+- [Phase 4] Dragos review (2026-10-16): "Nothing against the change. But
+  it does not deserve a fixes tag."
+- [Phase 5] Callers: `setup_vq()` error labels and `teardown_vq()`;
+  `teardown_vq()` calls `qp_destroy()` even when `destroy_virtqueue()`
+  failed.
+- [Phase 5] `mlx5_internal_err_ret_value()` returns `MLX5_CMD_STAT_OK`
+  for `MLX5_CMD_OP_DESTROY_QP`, and `mlx5_cmd_check()` returns 0 on
+  `-ENXIO` in that case.
+- [Phase 6] `make kernelversion` / Makefile: 7.3.6. `git describe HEAD`:
+  `v7.3.6-9106-gd1461b6bd0c5b`. `git merge-base --is-ancestor
+  c099643a5d7c v7.3.6` and the same for v7.3.7–v7.3.10: not present.
+  `git name-rev`: `v7.4-rc6~46^2~14`; ancestor of `v7.4`.
+- [Phase 7] MAINTAINERS: `MELLANOX MLX5 VDPA DRIVER`, Dragos Tatulea;
+  vhost maintainer Michael Tsirkin.
+- [Phase 8] Failure mode: firmware DMA into freed RQ/doorbell memory if
+  `DESTROY_QP` fails while the command channel is up. Severity HIGH. No
+  in-field repro found.
+- UNVERIFIED: exact firmware syndrome when a virtqueue object still
+  references the QP. Not required for the verdict; any non-success
+  `DESTROY_QP` leaves the success-path free incorrect.
 
 **YES**
 
- fs/affs/affs.h     | 5 +++++
- fs/affs/amigaffs.c | 6 +++++-
- 2 files changed, 10 insertions(+), 1 deletion(-)
+ drivers/vdpa/mlx5/net/mlx5_vnet.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/fs/affs/affs.h b/fs/affs/affs.h
-index d1c506c1f3105..952c5b2059b14 100644
---- a/fs/affs/affs.h
-+++ b/fs/affs/affs.h
-@@ -306,6 +306,11 @@ affs_lock_dir(struct inode *inode)
- 	mutex_lock_nested(&AFFS_I(inode)->i_hash_lock, SINGLE_DEPTH_NESTING);
- }
- static inline void
-+affs_lock_subdir(struct inode *inode)
-+{
-+	mutex_lock_nested(&AFFS_I(inode)->i_hash_lock, SINGLE_DEPTH_NESTING + 1);
-+}
-+static inline void
- affs_unlock_dir(struct inode *inode)
+diff --git a/drivers/vdpa/mlx5/net/mlx5_vnet.c b/drivers/vdpa/mlx5/net/mlx5_vnet.c
+index 0fcb18b5f30ac..6830a80e85430 100644
+--- a/drivers/vdpa/mlx5/net/mlx5_vnet.c
++++ b/drivers/vdpa/mlx5/net/mlx5_vnet.c
+@@ -479,12 +479,18 @@ static int qp_create(struct mlx5_vdpa_net *ndev, struct mlx5_vdpa_virtqueue *mvq
+ static void qp_destroy(struct mlx5_vdpa_net *ndev, struct mlx5_vdpa_qp *vqp)
  {
- 	mutex_unlock(&AFFS_I(inode)->i_hash_lock);
-diff --git a/fs/affs/amigaffs.c b/fs/affs/amigaffs.c
-index 6cc0fc9a4cbf9..affa20d2b73d0 100644
---- a/fs/affs/amigaffs.c
-+++ b/fs/affs/amigaffs.c
-@@ -293,7 +293,11 @@ affs_remove_header(struct dentry *dentry)
- 		 * i_hash_lock of the inode must only be
- 		 * taken after some checks
- 		 */
--		affs_lock_dir(inode);
-+		if (inode == dir) {
-+			retval = -EIO;
-+			goto done_unlock;
-+		}
-+		affs_lock_subdir(inode);
- 		retval = affs_empty_dir(inode);
- 		affs_unlock_dir(inode);
- 		if (retval)
+ 	u32 in[MLX5_ST_SZ_DW(destroy_qp_in)] = {};
++	int err;
+ 
+ 	MLX5_SET(destroy_qp_in, in, opcode, MLX5_CMD_OP_DESTROY_QP);
+ 	MLX5_SET(destroy_qp_in, in, qpn, vqp->mqp.qpn);
+ 	MLX5_SET(destroy_qp_in, in, uid, ndev->mvdev.res.uid);
+-	if (mlx5_cmd_exec_in(ndev->mvdev.mdev, destroy_qp, in))
+-		mlx5_vdpa_warn(&ndev->mvdev, "destroy qp 0x%x\n", vqp->mqp.qpn);
++	err = mlx5_cmd_exec_in(ndev->mvdev.mdev, destroy_qp, in);
++	if (err) {
++		/* The QP still owns its buffers */
++		mlx5_vdpa_warn(&ndev->mvdev, "destroy %s qp 0x%x failed: %d\n",
++			       vqp->fw ? "fw" : "sw", vqp->mqp.qpn, err);
++		return;
++	}
+ 	if (!vqp->fw) {
+ 		mlx5_db_free(ndev->mvdev.mdev, &vqp->db);
+ 		rq_buf_free(ndev, vqp);
 -- 
 2.53.0
 
