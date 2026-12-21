@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869387;
-	b=hHCWgNdbmcUOmUaFIDgvOOrmPYnRXWNAijeyTS+B9LHszKTzINkkZJjEEOtGBrK/nzW3
-	 1SKXD+rR7kWEddOX3nMNcV3CDDQssfBeDlOrgirSkDDT3nlkyO4czruicwhrA6JVkQ4Be
-	 aZKB0TloxGaoTXu03lsgmGD+3CH9wb1E3Dt68NHpHSNFffXvTCYkX/xImZ+VdLqANyPTY
-	 ApcxOPXmz/mm0ovQZY+BRf6BfvgYvPq+q2u4lmFjd7k7f3HDQC7274f3DXcv7sdzLhqxR
-	 o4eBHPLfLEPhmHNvjmvuVJL480IrGT/JThuS7ddLLMF0L25Rzo9z/j282y/mBMu6imQ==
+	t=1797869390;
+	b=sMdwDhaFHdIcAjaNlLQwr98GCIT8NksoK8ei0mBq7s7630qv4zyL3XTcCcwS1er1NVV6
+	 yKk/HelAX3Sb0JlVlI6HVkadIy32Vv/LJQm+O7AbXQ7iOlywx94e1tUa3lBXVY7yP/OOD
+	 SkupDJYEHDsypHSvMwWjEALT8p+LRJ6sEJHr9tVy1jobj+FhCWpB5skY/Vrxrh/XJbgBT
+	 nADCOSEW4KLpO72EQxyy279sctjf4S/4zGNwjTFef76rvZBLnCkQH+jDo+tRG398UMRUC
+	 +NLI3eS/i+q9IbLKcTNvJ6XlRTmTAYfIKZuWZSSb9vad7j0SJAkfpcuF5g2yZOP5AYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869387;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869390;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VCsdQeuECZNpOYn/N5VkLf/AGQ/XtqEPOCKLuN8DIno=;
-	b=1ZJhg0Y5v2WEnypD6HGpbPFLxrkLaPLB9lTcoAzMNj+2g+h7edgU6qVKvWLs/jzB8jEv
-	 KZ7kKtmB/HkdbDf0c0Q7r+5//tJK58TC7rfSiv3wB8JjaYmWhv8Uw1L3gzsamryvXcVsU
-	 FIzAa5rvsc5lSsKsD6E2hoZ2uGw+WLgN7s3JZpSgULeSlBNdhTpgTh+ageLHX9TwLoOJh
-	 dCAH4BP/Ot/oJoVX5qhMc8iEt6tOK5WIzEo7x3MLNiZBLT97voOj1hNSuKorUv6T3fqYv
-	 VNeSyd5sap/kNE485UdZpVWRfezqTUKOxigs7vIE7POQPHs2ODdv7+vzIL4tsNtphAA==
+	bh=pAstMwa5aIlPaQTBjxWH0nDOeH7BERpYEFaHlnrUtO4=;
+	b=AWRGFzdKIhQikXTq1EQMjtjxVhGl6KV+FdL79vmZfA56OOtrhJFS9b1bk3yJEapuh5Pt
+	 KvcBX2Z7nZJNton42G9xh7DbiJI699aO2fDPSqWqL1x0orLxG5J0Px0b6ViTNV+P3mF+O
+	 mEMWDh/EOZuMgGiOykDtO+mLu7bGy8yJq8YTFG4mSKXXR+nND6UDvPQPxNHy9pY5+29im
+	 5MXWJViBc2OMu1plIypMNPXk4iwztFQhJbKp3K4cu7eD4447oXJ4CFItt+wrs15Js+bkK
+	 QRsdrpXlMU0XuUMYsR4ZTqsV2MThGT2Pg6xcI8gGANk6k2ZRMwPveAL+f4CoKF8p3LA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cVsckGYm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YdYIn8EK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD14F606A31A;
-	Mon, 21 Dec 2026 16:09:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D999606A333;
+	Mon, 21 Dec 2026 16:09:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cVsckGYm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B6161F000D9;
-	Mon, 21 Dec 2026 16:09:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YdYIn8EK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FDCB1F000D9;
+	Mon, 21 Dec 2026 16:09:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869387;
-	bh=VCsdQeuECZNpOYn/N5VkLf/AGQ/XtqEPOCKLuN8DIno=;
+	s=korg; t=1797869390;
+	bh=pAstMwa5aIlPaQTBjxWH0nDOeH7BERpYEFaHlnrUtO4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cVsckGYmp3Wuc28OaTeVUcm3Hvn2dcGAZqntPA4Fi+x4Y0jA/MiRTHEeWgslF7cin
-	 faZGjHxNWzjTgAaYWU6V0poGKKhGMuOVNxnjpcoO0+NLfgPbuRobhK3XHZCwCSOzbE
-	 2GgJfdMNgXVNwoIbwFpe8CPi0OekdxtTWcR+KkZ0=
+	b=YdYIn8EKn1H+oNAOeaL2OCEC6Onwrg+5mb4r7uUk5wCseaeSHsYLTqzx6Kjpce1rP
+	 48vZ31SnyXuS9J/waDM8KEPV3+so4j48heHpkcl4lJ6ZYKGINnEt5NPvouaNY88AYW
+	 7gXmpWONh7EJNmsHgUSYM+eR4xTLW92OP8fjgRhE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kameron Carr <kameroncarr@linux.microsoft.com>,
-	Jiale Yao <yaojiale02@163.com>,
-	Michael Kelley <mhklinux@outlook.com>,
-	Hamza Mahfooz <hamza@kernel.org>
-Subject: [PATCH 6.18 017/336] Drivers: hv: vmbus: prevent duplicate dynamic IDs
-Date: Mon, 21 Dec 2026 16:49:18 +0100
-Message-ID: <20261221155103.719459432@linuxfoundation.org>
+	Asher Kariv <askariv@microsoft.com>,
+	Mukesh R <mrathor@linux.microsoft.com>,
+	Hamza Mahfooz <hamza@kernel.org>,
+	Wei Liu <wei.liu@kernel.org>
+Subject: [PATCH 6.18 018/336] PCI: hv: Hardwire PCI_INTERRUPT_LINE and PCI_INTERRUPT_PIN to 0
+Date: Mon, 21 Dec 2026 16:49:19 +0100
+Message-ID: <20261221155103.742976671@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -69,71 +69,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiale Yao <yaojiale02@163.com>
+From: Hamza Mahfooz <hamza@kernel.org>
 
-commit 25a219e06073b9effb46d15f8efd52d37843ac25 upstream.
+commit 93a045ac0282ae8ad66f6d8c17858cc489bea762 upstream.
 
-new_id_store() checks for an existing dynamic ID before calling
-vmbus_add_dynid(), but the check and insertion use separate critical
-sections. Two concurrent writers can therefore both observe that a GUID is
-absent and add duplicate entries. Removing the GUID once then leaves the
-duplicate active.
+Hyper-V Discrete Device Assignment (DDA) does not support legacy (INTx)
+interrupts.
 
-Move the duplicate check into vmbus_add_dynid() so it is performed under
-the same lock as the list insertion.
+The current code recognizes PCI_INTERRUPT_LINE and PCI_INTERRUPT_PIN
+reads and forces a zero value, but only for 8 bit reads. If a 16 or 32
+bit read overlaps these fields, they may be returned as a non-zero
+value. Fix this by recognizing such overlap, and forcing the
+PCI_INTERRUPT_LINE and PCI_INTERRUPT_PIN bytes to zero while retaining
+the adjacent bytes returned by the host/HW.
 
-Fixes: fc76936d3ea5 ("vmbus: add support for dynamic device id's")
 Cc: stable@vger.kernel.org
-Tested-by: Kameron Carr <kameroncarr@linux.microsoft.com>
-Reviewed-by: Kameron Carr <kameroncarr@linux.microsoft.com>
-Signed-off-by: Jiale Yao <yaojiale02@163.com>
-Reviewed-by: Michael Kelley <mhklinux@outlook.com>
+Fixes: 4daace0d8ce8 ("PCI: hv: Add paravirtual PCI front-end for Microsoft Hyper-V VMs")
+Co-developed-by: Asher Kariv <askariv@microsoft.com>
+Signed-off-by: Asher Kariv <askariv@microsoft.com>
+Signed-off-by: Mukesh R <mrathor@linux.microsoft.com>
 Signed-off-by: Hamza Mahfooz <hamza@kernel.org>
+Signed-off-by: Wei Liu <wei.liu@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hv/vmbus_drv.c |   18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ drivers/pci/controller/pci-hyperv.c |   11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
---- a/drivers/hv/vmbus_drv.c
-+++ b/drivers/hv/vmbus_drv.c
-@@ -741,7 +741,7 @@ static const struct hv_vmbus_device_id *
-  */
- static int vmbus_add_dynid(struct hv_driver *drv, guid_t *guid)
- {
--	struct vmbus_dynid *dynid;
-+	struct vmbus_dynid *dynid, *existing;
- 
- 	dynid = kzalloc(sizeof(*dynid), GFP_KERNEL);
- 	if (!dynid)
-@@ -749,9 +749,16 @@ static int vmbus_add_dynid(struct hv_dri
- 
- 	dynid->id.guid = *guid;
- 
--	spin_lock(&drv->dynids.lock);
--	list_add_tail(&dynid->node, &drv->dynids.list);
--	spin_unlock(&drv->dynids.lock);
-+	scoped_guard(spinlock, &drv->dynids.lock) {
-+		list_for_each_entry(existing, &drv->dynids.list, node) {
-+			if (guid_equal(&existing->id.guid, guid)) {
-+				kfree(dynid);
-+				return -EEXIST;
-+			}
-+		}
+--- a/drivers/pci/controller/pci-hyperv.c
++++ b/drivers/pci/controller/pci-hyperv.c
+@@ -1198,8 +1198,7 @@ static void _hv_pcifront_read_config(str
+ 		   PCI_CAPABILITY_LIST) {
+ 		/* ROM BARs are unimplemented */
+ 		*val = 0;
+-	} else if ((where >= PCI_INTERRUPT_LINE && where + size <= PCI_INTERRUPT_PIN) ||
+-		   (where >= PCI_INTERRUPT_PIN && where + size <= PCI_MIN_GNT)) {
++	} else if (where >= PCI_INTERRUPT_LINE && where + size <= PCI_MIN_GNT) {
+ 		/*
+ 		 * Interrupt Line and Interrupt PIN are hard-wired to zero
+ 		 * because this front-end only supports message-signaled
+@@ -1241,6 +1240,14 @@ static void _hv_pcifront_read_config(str
+ 			mb();
+ 		}
+ 		spin_unlock_irqrestore(&hbus->config_lock, flags);
 +
-+		list_add_tail(&dynid->node, &drv->dynids.list);
-+	}
- 
- 	return driver_attach(&drv->driver);
- }
-@@ -784,9 +791,6 @@ static ssize_t new_id_store(struct devic
- 	if (retval)
- 		return retval;
- 
--	if (hv_vmbus_dynid_match(drv, &guid))
--		return -EEXIST;
--
- 	retval = vmbus_add_dynid(drv, &guid);
- 	if (retval)
- 		return retval;
++		/*
++		 * Make sure PCI_INTERRUPT_LINE and PCI_INTERRUPT_PIN are
++		 * hard-wired to 0, since they may be included in a 32 bit
++		 * read, which is skipped by the above emulation.
++		 */
++		if (where == PCI_INTERRUPT_LINE)
++			*val &= ~0xffff;
+ 	} else {
+ 		dev_err(dev, "Attempt to read beyond a function's config space.\n");
+ 	}
 
 
