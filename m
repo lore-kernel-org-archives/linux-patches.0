@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868829;
-	b=TioOfsYHaEz9Gf/KWTiZRcq1zUAGEuprUj3hUyFEABCBdq7rCP5ofxAvlGUuv4fJHkN/
-	 KJ3XPGoHoXrg0KP2lD/pD4+ACE3NbvGZpavqbJXDuqpw/Vow26yX66KVneLe7kkwnqB1v
-	 xds7ZZXynGNHUCIRiA7ibEhtsKp6rL6GQBfTEv9NjVPLG6jWVef8GUZEYvH3+sW4QVvhz
-	 GOu8g2M2Pcb25vgrFnPASQOlqn0UUUCbjnIqocElbZhWR+UztplDosSfRRXo2s29jZgG/
-	 Tb8UyyMY3xL3UtsWukeP0R/FQmtA2woVbtrG61gxGc1eMk4Yzzi7SBX9v93OE4gmdhA==
+	t=1797868831;
+	b=msnmu1WVk3FEy9LRFK40zDInYKDgQgRLeylcxkiKWEpyyGJ318EK6stRLTq2IgxnsK2i
+	 1JvQBpdAdphGz+V1zNLwloFzcXZfTiaT2T1hFhZX7yaNMvCVel0WrL24gcx0PDM7ez1ai
+	 lQPFFg633Bd07bs3PYy2Ffk1vStaq5ZUp5KgWmNvPACJvrg+s/jMKb4l4alJHrBJE8lp2
+	 eGus9CMaCRbzJo6J7zelrjI3Zao7jf01l7xMZouoh0Id/EUQGihlNctJHjhPlSrZRylQs
+	 SJw/RGsN4UO1KfQxyvuH7FPPRYIRCex3Aq0Z8XgnJDHC3NESwmqTvGxxSF6DCRDTLIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868829;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868831;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=FeSTpYNzrzZf+Yw1ccZ9WKrZGqSQw/OIgwKuCiefszI=;
-	b=AcnIgMtOVBZZ4n/YxgA3dW48bMXxsGCgE74Lg/PFvGo45ucVviNf4Fq4Y6Mr4p97o9Nl
-	 XyaZtk/hsew4o2YOTUGjOQYgefYkYkGlSyxCizEN5a4OX8VoVYWXJZFy2nj/BG8/vngmV
-	 zkuv4Oc0u9tW8Wza0CJ6T/dnJHvJSaxNpqpbk0q6vgQnZZHvOWKMTXyEKVdGSRsM0wdoE
-	 /zaVyS8QrR0lvBMbUPyUH1T1BlM+XEsE4g8FUrjG2n6x5r66AqTjTM7JA4RZIgLvL55AT
-	 iP289OyPilSo8nktvw1lYQ8vMZo1p84dLkT+VKIJ/7DRpQ9EG63fqAuIIJuGgkkdjvA==
+	bh=x1LXKxGy95rOMpvmbzsYFLppbINpd+8fvLzUINFVmKk=;
+	b=t79/5pofKi+2titrJXPvIVM/1qAzI7qC4H2KAvyc98t8LYMv54lFEtTh7xbDRh4JfZzN
+	 FFwrpZhqMGFzEq12czdckYV8G0KihySAER94Fk159+FG/Crm2FUOI1vybFUgwAFpEFd94
+	 hmU0W6Hbp+k1k5Et84p5orusDdvvAXZ4EiXBSziWxFrGDsG44cRp5AWhy/NW+MmQyjfWy
+	 aT3/rmSWrSQr4WEjfqeYU3X5c1ITQBV1Zf8lRS6jAUNDTXDv7C2OTTiyVlpl43lijqZJT
+	 Ey2lQGPeSx6NGmJj9qguufiNSSrGZctBHomJ5FTAQVniCOS8nwTkPeSfNILueEo6K2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oWSniV9L;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iI5LCfKc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0096B606A31A;
-	Mon, 21 Dec 2026 16:00:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 715F0606A333;
+	Mon, 21 Dec 2026 16:00:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oWSniV9L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 637E31F000DD;
-	Mon, 21 Dec 2026 16:00:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iI5LCfKc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4EA01F000DB;
+	Mon, 21 Dec 2026 16:00:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868828;
-	bh=FeSTpYNzrzZf+Yw1ccZ9WKrZGqSQw/OIgwKuCiefszI=;
+	s=korg; t=1797868831;
+	bh=x1LXKxGy95rOMpvmbzsYFLppbINpd+8fvLzUINFVmKk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oWSniV9LTjct2uuOnjCj5u4HBKMQF1WEu7nNa4XrgLx97eF5Gc9d101POZTutSzYy
-	 ZuhjiRcnWq5Wk76Z2dZfG6P6FqRNuhUeStTuem3wY++fcw257e5GWOF2HqGtPLmaq8
-	 UURpbgnJj2B7jWt18Vz3xtC8YHQn3Vr8Y9nFwqrM=
+	b=iI5LCfKciTTc1BKID3Ms3AW3q6pkK8cfpbIdfB6sXz8fIKAM2JvddVxHO/Wla3Cdh
+	 QeAVIDYLPwt3xBbXlyNTxUVDvKZASb07T8CmgYwPs/Oy0pkUvHQtHgpXqeepfp3APv
+	 V+JBsp2YpmDjL9BtZcE+gSU+77dRHeIn+6GzLqqM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Francesco Dolcini <francesco.dolcini@toradex.com>,
-	Vitor Soares <vitor.soares@toradex.com>,
-	Peng Fan <peng.fan@nxp.com>,
-	Advait Dhamorikar <advaitd@mechasystems.com>,
-	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 7.3 152/359] pmdomain: imx8mp-blk-ctrl: fix suspend/resume order
-Date: Mon, 21 Dec 2026 16:50:52 +0100
-Message-ID: <20261221155109.606877758@linuxfoundation.org>
+	Haoyu Sun <shyliuli@aosc.io>,
+	Huacai Chen <chenhuacai@loongson.cn>
+Subject: [PATCH 7.3 153/359] LoongArch: Avoid livelock when saving sctx_info in signal frame
+Date: Mon, 21 Dec 2026 16:50:53 +0100
+Message-ID: <20261221155109.630573635@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -70,120 +67,145 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Vitor Soares <vitor.soares@toradex.com>
+From: Haoyu Sun <shyliuli@aosc.io>
 
-commit f7185c1b07dc2441d2d8a659f224e27edca04d0d upstream.
+commit 9c21493c183c3a7c948024ef34e64e29a2257157 upstream.
 
-As in imx8m-blk-ctrl, the GPC domains behind the HSIO and HDMI blk-ctrl
-are driven through the virtual devices from
-dev_pm_domain_attach_by_name(), which have no parent and no device link
-to the blk-ctrl or its consumers, so nothing orders them in dpm_list.
+In a LoongArch signal frame, each optional extended context (FPU, LSX,
+LASX, and LBT) is laid out with a 16-byte sctx_info header immediately
+preceding the context body:
 
-On Verdin iMX8MP, with the phy-fsl-imx8m-pcie module loaded after the
-HSIO blk-ctrl has probed, the virtual devices are suspended before the
-PCIe PHY, and the CPU hangs in genpd_suspend_noirq() of
-32f00000.pcie-phy with the HSIO bus domain already off. The system
-never completes suspend to mem.
+ struct extended_context {
+   struct sctx_info info;
+   struct {fpu,lsx,lasx,lbt}_context ctx;
+ }
 
-Add a stateless device link from the blk-ctrl to each virtual device,
-bus domain included, so they are suspended after and resumed before the
-blk-ctrl and its consumers.
+Currently, protected_save_{fpu,lsx,lasx,lbt}_context() write info->magic
+and info->size inside the while (1) retry loop, after unlocking FPU/LBT
+ownership. When a page boundary falls between info and ctx, with info
+on an unwritable page and ctx on a writable page, saving ctx succeeds,
+__put_user() to info->magic fails with -EFAULT, and then the retry path
+only probes ctx on the writable page. That probe succeeds and resets err
+to 0, causing an infinite livelock in kernel mode.
 
-Fixes: 556f5cf9568a ("soc: imx: add i.MX8MP HSIO blk-ctrl")
+While one could also touch info in the retry path, the retry loop only
+exists because saving the hardware context runs inside lock_{fpu,lbt}
+_owner() with page faults disabled, so resolvable page faults such as
+COW cannot be handled inline. Writing sctx_info, however, runs with page
+faults enabled: all resolvable page faults are handled transparently by
+do_page_fault(), so an -EFAULT here is already unrecoverable and should
+never be retried. Move the __put_user() calls for info->magic and info->
+size before the while (1) loop and return immediately on error.
+
+Found with a signal frame page-boundary scanner while investigating
+related LBT signal frame fault-handling issues:
+
+https://lore.kernel.org/loongarch/20261129122728.48472-1-shyliuli@aosc.io/
+
 Cc: stable@vger.kernel.org
-Co-developed-by: Francesco Dolcini <francesco.dolcini@toradex.com>
-Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
-Signed-off-by: Vitor Soares <vitor.soares@toradex.com>
-Reviewed-by: Peng Fan <peng.fan@nxp.com>
-Tested-by: Advait Dhamorikar <advaitd@mechasystems.com>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
+Fixes: b74baf4ad05b ("LoongArch: Add signal handling support")
+Fixes: 616500232e63 ("LoongArch: Add vector extensions support")
+Fixes: bd3c5798484a ("LoongArch: Add Loongson Binary Translation (LBT) extension support")
+Signed-off-by: Haoyu Sun <shyliuli@aosc.io>
+Signed-off-by: Huacai Chen <chenhuacai@loongson.cn>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/pmdomain/imx/imx8mp-blk-ctrl.c |   29 +++++++++++++++++++++++++++--
- 1 file changed, 27 insertions(+), 2 deletions(-)
+ arch/loongarch/kernel/signal.c |   36 ++++++++++++++++++++----------------
+ 1 file changed, 20 insertions(+), 16 deletions(-)
 
---- a/drivers/pmdomain/imx/imx8mp-blk-ctrl.c
-+++ b/drivers/pmdomain/imx/imx8mp-blk-ctrl.c
-@@ -659,6 +659,17 @@ static int imx8mp_blk_ctrl_probe(struct
- 		return dev_err_probe(dev, PTR_ERR(bc->bus_power_dev),
- 				     "failed to attach bus power domain\n");
+--- a/arch/loongarch/kernel/signal.c
++++ b/arch/loongarch/kernel/signal.c
+@@ -373,6 +373,11 @@ static int protected_save_fpu_context(st
+ 	uint64_t __user *fcc	= &fpu_ctx->fcc;
+ 	uint32_t __user *fcsr	= &fpu_ctx->fcsr;
  
-+	/*
-+	 * Make the genpd virtual devices suppliers of the blk-ctrl so that
-+	 * they are suspended after and resumed before the blk-ctrl and all
-+	 * its consumers.
-+	 */
-+	if (!device_link_add(dev, bc->bus_power_dev, DL_FLAG_STATELESS)) {
-+		ret = dev_err_probe(dev, -EINVAL, "failed to link to bus\n");
-+		dev_pm_domain_detach(bc->bus_power_dev, true);
-+		return ret;
-+	}
++	err |= __put_user(FPU_CTX_MAGIC, &info->magic);
++	err |= __put_user(extctx->fpu.size, &info->size);
++	if (err)
++		return err;
 +
- 	bc->power_off = bc_data->power_off;
- 	bc->power_on = bc_data->power_on;
+ 	while (1) {
+ 		lock_fpu_owner();
+ 		if (is_fpu_owner())
+@@ -380,10 +385,6 @@ static int protected_save_fpu_context(st
+ 		else
+ 			err = copy_fpu_to_sigcontext(fpu_ctx);
+ 		unlock_fpu_owner();
+-
+-		err |= __put_user(FPU_CTX_MAGIC, &info->magic);
+-		err |= __put_user(extctx->fpu.size, &info->size);
+-
+ 		if (likely(!err))
+ 			break;
+ 		/* Touch the FPU context and try again */
+@@ -442,6 +443,11 @@ static int protected_save_lsx_context(st
+ 	uint64_t __user *fcc	= &lsx_ctx->fcc;
+ 	uint32_t __user *fcsr	= &lsx_ctx->fcsr;
  
-@@ -718,6 +729,15 @@ static int imx8mp_blk_ctrl_probe(struct
- 			goto cleanup_pds;
++	err |= __put_user(LSX_CTX_MAGIC, &info->magic);
++	err |= __put_user(extctx->lsx.size, &info->size);
++	if (err)
++		return err;
++
+ 	while (1) {
+ 		lock_fpu_owner();
+ 		if (is_lsx_enabled())
+@@ -452,10 +458,6 @@ static int protected_save_lsx_context(st
+ 			err = copy_lsx_to_sigcontext(lsx_ctx);
  		}
+ 		unlock_fpu_owner();
+-
+-		err |= __put_user(LSX_CTX_MAGIC, &info->magic);
+-		err |= __put_user(extctx->lsx.size, &info->size);
+-
+ 		if (likely(!err))
+ 			break;
+ 		/* Touch the LSX context and try again */
+@@ -518,6 +520,11 @@ static int protected_save_lasx_context(s
+ 	uint64_t __user *fcc	= &lasx_ctx->fcc;
+ 	uint32_t __user *fcsr	= &lasx_ctx->fcsr;
  
-+		if (!device_link_add(dev, domain->power_dev, DL_FLAG_STATELESS)) {
-+			ret = -EINVAL;
-+			dev_err_probe(dev, ret, "failed to link to %s\n",
-+				      data->gpc_name);
-+			dev_pm_genpd_remove_notifier(domain->power_dev);
-+			dev_pm_domain_detach(domain->power_dev, true);
-+			goto cleanup_pds;
-+		}
++	err |= __put_user(LASX_CTX_MAGIC, &info->magic);
++	err |= __put_user(extctx->lasx.size, &info->size);
++	if (err)
++		return err;
 +
- 		domain->genpd.name = data->name;
- 		domain->genpd.power_on = imx8mp_blk_ctrl_power_on;
- 		domain->genpd.power_off = imx8mp_blk_ctrl_power_off;
-@@ -728,6 +748,7 @@ static int imx8mp_blk_ctrl_probe(struct
- 		ret = pm_genpd_init(&domain->genpd, NULL, true);
- 		if (ret) {
- 			dev_err_probe(dev, ret, "failed to init power domain\n");
-+			device_link_remove(dev, domain->power_dev);
- 			dev_pm_genpd_remove_notifier(domain->power_dev);
- 			dev_pm_domain_detach(domain->power_dev, true);
- 			goto cleanup_pds;
-@@ -777,10 +798,12 @@ cleanup_provider:
- cleanup_pds:
- 	for (i--; i >= 0; i--) {
- 		pm_genpd_remove(&bc->domains[i].genpd);
-+		device_link_remove(dev, bc->domains[i].power_dev);
- 		dev_pm_genpd_remove_notifier(bc->domains[i].power_dev);
- 		dev_pm_domain_detach(bc->domains[i].power_dev, true);
- 	}
+ 	while (1) {
+ 		lock_fpu_owner();
+ 		if (is_lasx_enabled())
+@@ -530,10 +537,6 @@ static int protected_save_lasx_context(s
+ 			err = copy_lasx_to_sigcontext(lasx_ctx);
+ 		}
+ 		unlock_fpu_owner();
+-
+-		err |= __put_user(LASX_CTX_MAGIC, &info->magic);
+-		err |= __put_user(extctx->lasx.size, &info->size);
+-
+ 		if (likely(!err))
+ 			break;
+ 		/* Touch the LASX context and try again */
+@@ -599,6 +602,11 @@ static int protected_save_lbt_context(st
+ 	uint64_t __user *regs	= (uint64_t *)&lbt_ctx->regs;
+ 	uint32_t __user *eflags	= (uint32_t *)&lbt_ctx->eflags;
  
-+	device_link_remove(dev, bc->bus_power_dev);
- 	dev_pm_domain_detach(bc->bus_power_dev, true);
- 
- 	return ret;
-@@ -797,12 +820,14 @@ static void imx8mp_blk_ctrl_remove(struc
- 		struct imx8mp_blk_ctrl_domain *domain = &bc->domains[i];
- 
- 		pm_genpd_remove(&domain->genpd);
-+		device_link_remove(&pdev->dev, domain->power_dev);
- 		dev_pm_genpd_remove_notifier(domain->power_dev);
- 		dev_pm_domain_detach(domain->power_dev, true);
- 	}
- 
- 	dev_pm_genpd_remove_notifier(bc->bus_power_dev);
- 
-+	device_link_remove(&pdev->dev, bc->bus_power_dev);
- 	dev_pm_domain_detach(bc->bus_power_dev, true);
- }
- 
-@@ -817,8 +842,8 @@ static int imx8mp_blk_ctrl_suspend(struc
- 	 * can power down our domains and more importantly power them up again
- 	 * after resume, without tripping over our usage of runtime PM to
- 	 * control the upstream GPC domains. Things happen in the right order
--	 * in the system suspend/resume paths due to the device parent/child
--	 * hierarchy.
-+	 * in the system suspend/resume paths due to the device links to the
-+	 * genpd virtual devices added in probe.
- 	 */
- 	ret = pm_runtime_get_sync(bc->bus_power_dev);
- 	if (ret < 0) {
++	err |= __put_user(LBT_CTX_MAGIC, &info->magic);
++	err |= __put_user(extctx->lbt.size, &info->size);
++	if (err)
++		return err;
++
+ 	while (1) {
+ 		lock_lbt_owner();
+ 		if (is_lbt_owner())
+@@ -610,10 +618,6 @@ static int protected_save_lbt_context(st
+ 		else
+ 			err |= copy_ftop_to_sigcontext(lbt_ctx);
+ 		unlock_lbt_owner();
+-
+-		err |= __put_user(LBT_CTX_MAGIC, &info->magic);
+-		err |= __put_user(extctx->lbt.size, &info->size);
+-
+ 		if (likely(!err))
+ 			break;
+ 		/* Touch the LBT context and try again */
 
 
