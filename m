@@ -1,62 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875117;
-	b=EKnZV3zq89nsWQL7S5RvQoHIw2eQPqqiCohTMYtMRVCM7Z65VK1Z2erB9axB1J2ENirt
-	 xE2iFbAmGklOyVepMmnUrfwP5vtOTwBpqLz7fSFxh0KdMw5OqWW7EAwrMjKa1W6M8Me7p
-	 Vo2F1zPf7taGsP/ynOLlgwy+c/y6XVLOJfn8NBQ7m5ROVqd5AFJ6LzSHlJA4BW3tHAdKF
-	 WHuT6zr5iDZxFIoJzF2qobDhBrH9gowgn0hJ5HzxWyRvNBIZ6Joi8X/n321fOnrJ48pGL
-	 YVkxfP4KLixRzf5N8KZk9Oe5XAAYZ82gXeSEL473CwTbcurh+FKS35nVOWtqjwJ76RQ==
+	t=1797875119;
+	b=KyDHt14OIQcZz/XCTrL9VrPjtjz+pjSxuIxNgilEb55xN4T/YyfPfzs236qSHpw6AGpg
+	 lYsM1B6CVA7dcQWXWoiRpF+AL+r8vs0EJjX4WDlN3r8FGrKaqtTiXK5u3UGjt3xk+cm4k
+	 YM58t6H8ZlTuNquxOy1fAj21eprqCLegeXLI1qFpGuUztjmHkt+DG10/CT2He0qyC9oXD
+	 j3eSJJZ2nffAOfxHBjgH/lCVdpPCFoOBAwKJSeBdYweshpzC1L/Xs377J/SgXTE+asc1O
+	 Crb1h4QwbvT9CxykLk36cHVb3VrMtJ4PP6smX5onSpMp8Eu+bmEoIv2bf2577fTtaRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875117;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875119;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=lTWp/J8KwLH0o5zY0M06pVVFvfVdcQSFeEHBqBosjLk=;
-	b=DN+G3crJ5Rd4qzdtvKhXR19tpmv40mhndY3o4m2ZDXhQQt+owrxDnG1MV2iI6BOyv7Tg
-	 znkdDgK9Hk70MMqwPMz+zX5y3L91IYTv4JWNzS3ZsAkfLng7Nozm6qddheU9o/HgbAAiZ
-	 hhw7SEzxvOZWrnsLr4jCo6Ooxj/fx53Ciq5ZM5+UGboqpcQ3Lu360EOjKBjc1yKq8g4K2
-	 6cAixzyodEqenjeozWyKFF+KlyZ2HOkuNs67bx64/yr+Af/8iURjVu32v/UHP0Wi42Tdu
-	 NSwISnqJZ1UIxt+ZL3XAEIgrj5NP9xPxY8I1vAsx3TnbxepJ5otP60bxKXDQgE06gzA==
+	bh=0m75UVi2ZFZBcLJiVw4Cv7e583j+D8nNe9gpgm2n4YE=;
+	b=Nx90ylOvVL9je2Lh3S3y6W8BnxVOjsQU38wfPcFzuCXVvco0Nkt/as8ND++igawbsuT/
+	 FmaicKZT3cNNzlyHmgDFyL83h1V8CZr6i5r1M1reyHZL9P9H5ipWq0jPh9d9XrYj3otYu
+	 6WgOIc9UP8jD+gNCnoYcwZ8QOqEwCEBbaD89K3ovtEuUF6zBnfga9fnnpdWRksWoHW6V4
+	 YgCQrStY/9vN88WeEBEXzTKoGRjyvhGrzVahvWArA8dY31mgPnhhsD6ESU8mz8jMbCsu1
+	 PFXblBlY8S+iN+8osWPKiMOhWoWw1u6UqZwCYNwuoSz4EPKgNHNbNsOyWXvB4vU2izw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ba4jUwP1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g2G676cA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BACF660894D0;
-	Mon, 21 Dec 2026 17:45:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 746D760CCABC;
+	Mon, 21 Dec 2026 17:45:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ba4jUwP1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 526721F000DB;
-	Mon, 21 Dec 2026 17:45:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g2G676cA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FEC91F000DE;
+	Mon, 21 Dec 2026 17:45:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875117;
-	bh=lTWp/J8KwLH0o5zY0M06pVVFvfVdcQSFeEHBqBosjLk=;
+	s=k20260515; t=1797875119;
+	bh=0m75UVi2ZFZBcLJiVw4Cv7e583j+D8nNe9gpgm2n4YE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ba4jUwP1HFy81z4WDJayfP6txWLwx/Bmfv7i9he5mKHyOIfUj3RG4YQ1VXPdGO5Vu
-	 eZxN0l9/DEUufaLZdLKHeK7E0T9xLJLPwGUfTIaVzPZcMHT5tGwguBoLmGeoksShp7
-	 rCfYyQoFkwS+5gFRpDJRAeTWM6gRrtECTEXfVs47qmB7FzC2FvDWrOU9yCWd328g52
-	 3bZ0TmKi3zIysR0CpcClAHV9G2PNIRBr4e5/CIYxUYPzb6cf/kJTBhfsshwZbMoBL/
-	 awmrkk0H0oGUNxvUmXUyz76XR8TM+4YZS+/elkJuk71ScR2sP2Qe633hwDtd0My1eU
-	 TLBBU9mqCFnqg==
+	b=g2G676cA87z45l9Y8YJVzf4HJbApwUxj3ourFHi323d/opOY08lv5YqtQzgy7c5mo
+	 NWR2YxcQKVvHHiRpik0E9v0FYLHPOthe8vzpUsiWBrbNgluEwMlOwg785nPr7mqtwI
+	 /gr54AcvuooTJbzYs9mZ6WeUZepQ2rQ6i0OvUKUgPjfUsWE33aqG+wXh3v3htjKxyU
+	 eOATyeHIfFnLS+Nhu6OL2yQUxWxqZvTBPAfOngbbgejb7ukmlGaGYtG7dFoS8RiUHm
+	 MMtn1VrROk4GTQDe2mFVEOrXhX5MRlcYKNwzkcfNlNruxSAMb/bP0F8KCBRF7dy7Ft
+	 1ySebZRawU9VQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Lin Cao <lincao12@amd.com>,
-	Frank Min <Frank.Min@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Boris Burkov <boris@bur.io>,
+	Qu Wenruo <wqu@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	clm@fb.com,
+	josef@toxicpanda.com,
+	linux-btrfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] drm/amdgpu: skip vpe dpm enable if dpm_enabled flag is false
-Date: Mon, 21 Dec 2026 12:06:06 -0500
-Message-ID: <20261221171316.1184659-1051-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] btrfs: keep unused block groups queued when a pass fails
+Date: Mon, 21 Dec 2026 12:06:07 -0500
+Message-ID: <20261221171316.1184659-1052-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,209 +72,285 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Lin Cao <lincao12@amd.com>
+From: Boris Burkov <boris@bur.io>
 
-[ Upstream commit c80aa8172d942fb1e2b4d72b54c6e3d3e32f6bc4 ]
+[ Upstream commit 3bb5ed05c1ead17a12456d77591c773e1032c16a ]
 
-amdgpu_dpm_enable_vpe() should be skipped if dpm_enabled is false
+Once any block_group sets ret!=0 in the main loop of
+btrfs_delete_unused_bgs(), the check
+  if (ret || btrfs_mixed_space_info(space_info)) {
+          btrfs_put_block_group(block_group);
+          continue;
+  }
+skips the rest of the unused bgs while unlinking them from
+fs_info->unused_bgs. There is no "level triggered" re-queueing of empty
+block groups onto fs_info->unused_bgs so it is possible to leak quite a
+bit of space this way and unless we happen to get a balance or
+re-use/re-empty one of these bgs, they are leaked for good, which can
+lead to a spurious enospc later.
 
-Signed-off-by: Lin Cao <lincao12@amd.com>
-Reviewed-by: Frank Min <Frank.Min@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+While I have observed such leaked blocked groups that are empty but not
+on the unused_bgs list on production systems, I have not observed that
+it is definitely due to this issue. I also reproduced this behavior by
+injecting an ENOSPC error from btrfs_start_trans_remove_block_group
+which can also fail with ENOMEM, so this feels like a legitimate
+injection point.
+
+To fix it, instead of checking ret in the loop, just break out of the
+loop when ret != 0. Also, link the bg to the retry list at the
+individual failure sites so that the failing bg is not leaked.
+
+Assisted-by: LLM (reproducer/error injection)
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Boris Burkov <boris@bur.io>
+Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Analysis: c80aa8172d942 "drm/amdgpu: skip vpe dpm enable if
-dpm_enabled flag is false" for the local tree (v7.3.6)**
+I recommend backporting this commit (mainline 3bb5ed05c1ead, merged for
+v7.4-rc1) to the checked-out tree, v7.3.6.
 
 ## Phase 1: Commit message forensics
-- **1.1** Record: subsystem `drm/amdgpu` (VPE IP block). Verb "skip".
-  The intent is to stop calling `amdgpu_dpm_enable_vpe()` when
-  `adev->pm.dpm_enabled` is false.
-- **1.2** Record: tags are Signed-off-by Lin Cao (AMD), Reviewed-by
-  Frank Min (AMD) and Signed-off-by Alex Deucher (the amdgpu
-  maintainer). There is no Reported-by, Tested-by, Link, Fixes or Cc:
-  stable.
-- **1.3** Record: the body is one sentence and names no symptom. The
-  symptom is visible in the code (Phase 2): the SMU entry point issues a
-  `dev_WARN` and returns `-EOPNOTSUPP` when DPM is off.
-- **1.4** Record: this is a hidden fix. The old code already detected
-  `!dpm_enabled` and logged "Without PM, cannot support powergating",
-  but then called into the SMU anyway. The patch adds the missing early
-  return.
+- **1.1** Subsystem is `btrfs` (block-group). The verb is "keep …
+  queued". The claim: unused block groups should not drop off the
+  deletion queue when one pass fails.
+- **1.2** Tags:
+  - Reviewed-by: Qu Wenruo (btrfs reviewer).
+  - Signed-off-by: Boris Burkov (author) and David Sterba (btrfs
+    maintainer).
+  - Assisted-by: LLM, used only for the reproducer and error injection.
+  - No Fixes:, Reported-by:, Link: or Cc: stable.
+- **1.3** The bug: once `ret != 0` inside `btrfs_delete_unused_bgs()`,
+  every later block group is taken off `fs_info->unused_bgs` by
+  `list_del_init()`, its reference is dropped, and it is skipped.
+  Nothing puts an empty block group back on the list, so that space
+  stays lost until remount or until the group is used and emptied again.
+  The result can be a spurious ENOSPC.
+  - The author has seen empty block groups that are not on the list on
+    production machines, but has not proven this mechanism caused them.
+  - The author reproduced the leak by injecting ENOSPC into
+    `btrfs_start_trans_remove_block_group()`.
+- **1.4** This is not hidden. It is a stated fix for a resource (disk
+  space) leak.
 
 ## Phase 2: Diff analysis
-- **2.1** Record: one file, `amdgpu_vpe.c`, +3/−1, all in
-  `vpe_set_powergating_state()`. It is a single-function surgical fix.
-- **2.2** Record:
-  - Before: when `!dpm_enabled`, it logged a `dev_err` and fell through
-    to `amdgpu_dpm_enable_vpe()`.
-  - After: it logs the `dev_err` and returns 0.
-  - Only the DPM-off path changes.
-- **2.3** Record: logic fix (missing early return). The broken path in
-  this tree is `amdgpu_dpm_enable_vpe()` →
-  `amdgpu_dpm_set_powergating_by_smu()` → `smu_dpm_set_power_gate()`
-  (amdgpu_smu.c:400). When `!smu->pm_enabled || !adev->pm.dpm_enabled`,
-  that function fires `dev_WARN("SMU uninitialized but power %s
-  requested...")` and returns `-EOPNOTSUPP`. The caller then logs "DPM
-  %s vpe failed". Because `ret != 0`, `pm.pwr_state` is never updated.
-  As a result the "already in target state" short-circuit never fires,
-  and every call produces a new WARN.
-- **2.4** Record: the fix is obviously correct. When DPM is off the SMU
-  call fails anyway, so skipping it changes no hardware state. One side
-  effect: on GATE, `vpe->context_started = false` is no longer set when
-  DPM is off. That flag only drives the context-indicator write in
-  `vpe_ring_begin_use()`, which exists so the VPE firmware can request
-  DPM levels from PMFW (the comment above `amdgpu_vpe_configure_dpm`).
-  Without DPM that write has no purpose. Regression risk is very low.
+- **2.1** One file, `fs/btrfs/block-group.c`, +6/−1, one function
+  (`btrfs_delete_unused_bgs`). A surgical change.
+- **2.2** Hunk by hunk:
+  - (a) The check `if (ret || mixed)` becomes `if (mixed)`, so an error
+    no longer silently drains the rest of the list.
+  - (b) When `inc_block_group_ro()` fails, the group is linked to
+    `retry_list`. Before, it was simply dropped.
+  - (c) When `btrfs_start_trans_remove_block_group()` fails, the group
+    is linked to `retry_list`.
+  - (d) When `clean_pinned_extents()` fails, the group is linked to
+    `retry_list`.
+  - (e) At `next:`, after the lock is retaken, `if (ret) break;`. The
+    groups not yet processed stay on `unused_bgs`, and `retry_list` is
+    spliced back as before.
+- **2.3** Category: resource leak. Error handling consumed list entries
+  without requeueing them.
+- **2.4** The fix quality is good:
+  - `btrfs_link_bg_list()` already exists in this tree (`fs/btrfs/block-
+    group.c:1564`). It checks `list_empty` under `unused_bgs_lock` and
+    takes a reference only when it links the group, so it is safe
+    against concurrent `btrfs_mark_bg_unused()`.
+  - The `break` happens with `unused_bgs_lock` held, which is the state
+    the post-loop `list_splice_tail()` and unlock expect.
+  - Requeued groups cannot cause a busy loop. `cleaner_kthread()` only
+    loops again based on `btrfs_clean_one_deleted_snapshot()`, not on
+    `unused_bgs` being non-empty.
+  - Groups left on `unused_bgs` are freed at unmount by the drain loop
+    in `btrfs_free_block_groups()` (around line 4724).
 
 ## Phase 3: Git history
-- **3.1** Record: blame shows the unguarded block came from
-  5f82a0c90ccaf0 "drm/amdgpu/vpe: enable vpe dpm" (v6.8 cycle). The
-  signature was later touched by 80d80511241cd3. The `dev_WARN` in the
-  SMU came from 85c1b9bd13b0b2 (v5.17 cycle). Both are present here.
-- **3.2** Record: there is no Fixes: tag. The effective origin is
-  5f82a0c90ccaf0, which is in this tree.
-- **3.3** Record: there are no later commits touching amdgpu_vpe.c after
-  c80aa8172d942 on master. Nothing in v7.3..HEAD touches the file, so
-  the fix is standalone.
-- **3.4** Record: the author's other commits are mostly SR-IOV fixes
-  (for example "fix ring timeout issue in gfx10 sr-iov environment" and
-  "fix failure mapping legacy queue when FLR"). That suggests an SR-IOV
-  trigger, but this is unverified. The patch was merged by Alex Deucher.
-- **3.5** Record: there are no dependencies. Only existing fields are
-  used.
+- **3.1** Blame: the `ret ||` check comes from e3e0520b32bc3d (2019,
+  code moved from extent-tree.c), so the bug is long-standing. The
+  EAGAIN `retry_list` precedent is 62be7afcc13b27 (2025).
+- **3.2** No Fixes: tag. The faulty logic predates this tree.
+- **3.3** File history up to the commit shows no prerequisite. It is a
+  single standalone patch (b4 finds only v1, not part of a series).
+  After it, mainline has 94973b2c09147 ("fix block group ref leak when
+  scrub races…"). That touches the same function but is independent: it
+  neither fixes nor depends on this commit.
+- **3.4** The author is a regular btrfs contributor at Meta. The patch
+  was merged by maintainer David Sterba.
+- **3.5** No dependencies. `git apply --check` on v7.3.6 succeeds, with
+  all 5 hunks at a 2-line offset.
 
 ## Phase 4: Mailing list
-- **4.1–4.5** Record: `b4 dig -c` and `-a` both failed with "Server
-  returned an error". `lei q` against lore returned unrelated results,
-  so lore search is not working right now. Review discussion, revisions
-  and any stable nomination are **UNVERIFIED**. Upstream, the commit
-  entered the tree via next-20261006.
+- **4.1** b4 dig finds a single v1, https://patch.msgid.link/455009bf67d
+  45ccb8df8c2a0aec270a16db80510.1789597031.git.boris@bur.io.
+  - Qu asked which error path sets `ret`. His own analysis: the
+    `inc_block_group_ro` path resets it, the zone path does not apply to
+    Meta, `btrfs_remove_chunk` aborts the transaction anyway, so the
+    likely source is `btrfs_start_trans_remove_block_group()` returning
+    ENOSPC, which "especially" happens right after marking a group read-
+    only.
+  - Boris agreed it is likely ENOSPC or ENOMEM from that call.
+  - Qu said "the handling looks correct" and gave Reviewed-by. There was
+    no NAK and no stable discussion.
+- **4.2** Sent to linux-btrfs and kernel-team@fb.com, and reviewed by Qu
+  Wenruo.
+- **4.3** No external bug report. The production observation is
+  described in the thread.
+- **4.4** Standalone single patch.
+- **4.5** The lei searches of lore returned no results, so stable-list
+  history is unverified.
 
-## Phase 5: Code semantics
-- **5.1** Record: the only function modified is
-  `vpe_set_powergating_state()`.
-- **5.2** Record: it is reached via
-  `amdgpu_device_ip_set_powergating_state(…VPE…)` from:
-  - `vpe_hw_init` (boot and resume, UNGATE)
-  - `vpe_hw_fini` (GATE)
-  - `vpe_idle_work_handler` (GATE)
-  - `vpe_ring_begin_use` (UNGATE on each new context, so on VPE job
-    submission from userspace)
-  - `vpe_ring_reset` (GATE and UNGATE)
-- **5.3** Record: the callee is `amdgpu_dpm_enable_vpe()` → SMU path, as
-  described in 2.3.
-- **5.4** Record: `dpm_enabled` stays false when:
-  - `amdgpu.dpm=0`: `smu->pm_enabled = !!amdgpu_dpm`, and `smu_hw_init`
-    returns before setting `dpm_enabled = true`.
-  - SR-IOV multi-VF mode: `smu_hw_init` returns early.
-  - SR-IOV FLR: `amdgpu_dpm_set_mp1_state` clears `dpm_enabled`.
-  - SMU setup failure.
-
-  In those cases a WARN fires at boot (hw_init) and again on every VPE
-job submission after idle.
-- **5.5** Record: sibling VCN code already uses this guard, for example
-  vcn_v2_0.c:1014 `if (adev->pm.dpm_enabled)
-  amdgpu_dpm_enable_vcn(...)`. Within this file,
-  `amdgpu_vpe_configure_dpm` and `vpe_get_dpm_level` are already
-  guarded. The fix makes VPE consistent with them.
+## Phase 5: Semantic analysis
+- **5.1** Modified function: `btrfs_delete_unused_bgs()`.
+- **5.2** It is called from `cleaner_kthread()` (`disk-io.c:1520`),
+  which runs on every btrfs filesystem, and also from line 2133 in
+  block-group.c.
+- **5.3** Callees involved: `inc_block_group_ro`, `btrfs_zone_finish`,
+  `btrfs_start_trans_remove_block_group`, `clean_pinned_extents`,
+  `btrfs_remove_chunk`.
+- **5.4** The trigger is reached through ordinary filesystem activity:
+  deleting data empties block groups, which are queued
+  (`btrfs_mark_bg_unused`) and handled by the cleaner. Under space
+  pressure, the reservation in `btrfs_start_trans_remove_block_group`
+  can fail with ENOSPC.
+- **5.5** Groups only return to `unused_bgs` when mounting (line 2605,
+  `used == 0`), when their usage drops to zero again (line 3973), or
+  through scrub, discard or relocation. A dropped group that is fully
+  empty therefore stays leaked.
 
 ## Phase 6: Local tree
-- **6.1** Record: the tree is v7.3.6. The buggy code is present at
-  amdgpu_vpe.c:691-710.
-- **6.2** Record: `git apply --check` succeeds; the hunk applies at an
-  offset of −5 lines with no conflicts.
-- **6.3** Record: there is no other fix for this in the tree.
+- **6.1** The tree is v7.3.6, and the buggy code is present exactly as
+  in the diff context. The commit is not in this tree (`merge-base --is-
+  ancestor` says NOT_IN_TREE).
+- **6.2** Clean apply (offset 2).
+- **6.3** No related fix is present. Since v7.3, block-group.c has only
+  b70c83b83cb65, which is unrelated.
 
 ## Phase 7: Subsystem
-- **7.1** Record: amdgpu VPE, the video processing engine on recent AMD
-  APUs and dGPUs. Criticality is IMPORTANT/driver-specific.
-- **7.2** Record: the file is actively developed (new VPE IP versions,
-  ring reset support).
+- **7.1** btrfs, an important filesystem with many users.
+- **7.2** The subsystem is very active, but this bug is old.
 
 ## Phase 8: Impact and risk
-- **8.1** Record: affects users of AMD hardware with VPE running with
-  DPM off: `amdgpu.dpm=0`, SR-IOV VFs, or SMU init or FLR failure paths.
-- **8.2** Record: in those configurations the trigger is deterministic.
-  It fires on boot and resume, and a local user submitting VPE work can
-  trigger it again.
-- **8.3** Record: repeated `dev_WARN` splats with stack traces, a
-  TAINT_WARN taint, error log spam, and a panic on `panic_on_warn`
-  systems. Severity is MEDIUM, or HIGH for `panic_on_warn` deployments.
-- **8.4** Record: the benefit is moderate and the risk is very low (3
-  lines, only the DPM-off path, the skipped call failed anyway). The
-  ratio favours backporting.
+- **8.1** Affects all btrfs users.
+- **8.2** Triggered by an ENOSPC or ENOMEM from the transaction start in
+  a deletion pass. This is most likely on a nearly full filesystem,
+  which is exactly when losing empty block groups hurts most. An
+  unprivileged user can bring it about indirectly by filling the
+  filesystem.
+- **8.3** The failure mode is persistent loss of allocatable space and
+  spurious ENOSPC until remount, with no crash. Severity is MEDIUM-HIGH
+  for a filesystem.
+- **8.4** Benefit is medium. Risk is very low: 6 lines using an existing
+  helper, with no locking changes. The worst new behaviour is retrying a
+  group that failed `inc_block_group_ro` (ENOSPC, or ETXTBSY for an
+  active swapfile) on later cleaner passes, which costs little.
 
 ## Phase 9: Synthesis
 - **For:**
-  - It removes a real, reachable WARN storm.
-  - It is trivially correct and matches the existing VCN pattern.
-  - It was reviewed by AMD and merged by the maintainer.
-  - It applies cleanly and has no dependencies.
-  - The buggy code has been here since v6.8.
-- **Against:** the trigger needs a non-default or virtualised
-  configuration, and the commit message is terse.
-- **Unresolved:** the mailing-list discussion and the exact trigger the
-  author hit.
+  - A real, long-standing leak, reproduced by error injection, that can
+    cause spurious ENOSPC.
+  - Production evidence of the symptom.
+  - Tiny and obviously correct; reviewed by Qu and merged by Sterba.
+  - Applies cleanly here.
+- **Against:**
+  - The production cause is not definitively attributed.
+  - No crash or corruption.
 - **Stable rules:**
-  1. Obviously correct: PASS.
-  2. Real bug: PASS (WARN plus failed SMU call on every powergate).
-  3. Important: PASS, marginally (WARN/panic_on_warn).
-  4. Small: PASS (+3/−1).
-  5. No new features: PASS.
-  6. Applies to this tree: PASS.
-- **Exception category:** none.
+  1. Correct and reviewed: PASS.
+  2. Real bug: PASS.
+  3. Important (space leak / ENOSPC on a filesystem): PASS, moderate.
+  4. Small (+6/−1): PASS.
+  5. No new feature or API: PASS.
+  6. Applies to this tree: PASS (clean).
+- **Exception category:** none applies.
 
-The fix is a 3-line guard that stops `dev_WARN` splats from the SMU
-every time VPE is power-gated or ungated while DPM is disabled. It is
-obviously correct, carries almost no risk, and applies cleanly to 7.3.y.
-
-## Verification
-- [Phase 1] Parsed tags: Reviewed-by Frank Min, maintainer SoB Alex
-  Deucher; no Reported-by, Link or Fixes.
-- [Phase 2] Diff: early return added in `vpe_set_powergating_state()`;
-  confirmed the SMU `dev_WARN` + `-EOPNOTSUPP` at amdgpu_smu.c:400-404
-  and the `pwr_state` not being updated on error at amdgpu_dpm.c:115.
-- [Phase 3] git blame: block from 5f82a0c90ccaf0 (amd-drm-next-6.8);
-  `dev_WARN` from 85c1b9bd13b0b2 (5.17 cycle); both in tree.
-- [Phase 3] `git log` after c80aa8172d942 on amdgpu_vpe.c: no follow-
-  ups; v7.3..HEAD: no changes.
-- [Phase 4] b4 dig (-c, -a) and lei: lore server errors or irrelevant
-  results. UNVERIFIED.
-- [Phase 5] grep: five call sites of VPE powergating confirmed (hw_init,
-  hw_fini, idle work, begin_use, ring_reset); confirmed `dpm_enabled`
-  stays false with `amdgpu.dpm=0` (smu_hw_init) and on SR-IOV FLR
-  (amdgpu_dpm.c:185).
-- [Phase 5] VCN sibling guard confirmed at vcn_v2_0.c:1014.
-- [Phase 6] `git describe`: v7.3.6; `git apply --check` succeeded at
-  offset −5.
-- UNVERIFIED: which configuration the author actually hit (the SR-IOV
-  guess is based on the author's commit history).
+**Verification**
+- [Phase 1] Read the full upstream message with `git show
+  3bb5ed05c1ead`. Tags: Reviewed-by Qu Wenruo, SoBs from Burkov and
+  Sterba, no Fixes:/Reported-by:.
+- [Phase 2] Read `btrfs_delete_unused_bgs()` in v7.3.6. Confirmed `if
+  (ret || btrfs_mixed_space_info())` drops groups after `list_del_init`.
+- [Phase 2] Read `btrfs_link_bg_list()` (line 1564). It checks
+  `list_empty` and takes a reference under `unused_bgs_lock`.
+- [Phase 2] `cleaner_kthread()`: `again` comes only from
+  `btrfs_clean_one_deleted_snapshot`, so requeued groups cannot cause a
+  busy loop.
+- [Phase 2] Found the `unused_bgs` drain loop in
+  `btrfs_free_block_groups()` around line 4724, so groups left queued
+  are released at unmount.
+- [Phase 3] git blame: the `ret ||` line is from e3e0520b32bc3d (2019);
+  the EAGAIN `retry_list` is from 62be7afcc13b27.
+- [Phase 3] `git describe --contains`: the commit is in the v7.4-rc1
+  merge window.
+- [Phase 3] Checked mainline after the commit. 94973b2c09147 is an
+  independent fix in the same function, not a follow-up to this one. No
+  commit references 3bb5ed05c1ea.
+- [Phase 4] `b4 dig -a`: v1 only. Saved and read the thread mbox; Qu's
+  analysis and Reviewed-by are there, with no NAK.
+- [Phase 5] grep: re-queue sites are mount (line 2605), usage reaching
+  zero (line 3973), scrub, discard and relocation.
+- [Phase 5] `inc_block_group_ro` returns −ENOSPC or −ETXTBSY.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check`
+  succeeds with all 5 hunks at offset 2. The commit is not an ancestor
+  of HEAD.
+- UNVERIFIED: the lore/stable search via lei returned nothing, so I
+  could not check whether stable has discussed this patch.
+- UNVERIFIED: I did not compile it. The change only adds calls to a
+  static helper already used in the same function.
+- UNVERIFIED: that this mechanism caused the production leak; the author
+  says so himself.
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/amdgpu_vpe.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ fs/btrfs/block-group.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vpe.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vpe.c
-index 2b45010b7ebed..6eccae9271eb2 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vpe.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vpe.c
-@@ -694,8 +694,10 @@ static int vpe_set_powergating_state(struct amdgpu_ip_block *ip_block,
- 	struct amdgpu_device *adev = ip_block->adev;
- 	struct amdgpu_vpe *vpe = &adev->vpe;
+diff --git a/fs/btrfs/block-group.c b/fs/btrfs/block-group.c
+index 483a309255758..38c69754c1d5a 100644
+--- a/fs/btrfs/block-group.c
++++ b/fs/btrfs/block-group.c
+@@ -1614,7 +1614,7 @@ void btrfs_delete_unused_bgs(struct btrfs_fs_info *fs_info)
  
--	if (!adev->pm.dpm_enabled)
-+	if (!adev->pm.dpm_enabled) {
- 		dev_err(adev->dev, "Without PM, cannot support powergating\n");
-+		return 0;
-+	}
+ 		space_info = block_group->space_info;
  
- 	dev_dbg(adev->dev, "%s: %s!\n", __func__, (state == AMD_PG_STATE_GATE) ? "GATE":"UNGATE");
+-		if (ret || btrfs_mixed_space_info(space_info)) {
++		if (btrfs_mixed_space_info(space_info)) {
+ 			btrfs_put_block_group(block_group);
+ 			continue;
+ 		}
+@@ -1729,6 +1729,7 @@ void btrfs_delete_unused_bgs(struct btrfs_fs_info *fs_info)
+ 		ret = inc_block_group_ro(block_group, false);
+ 		up_write(&space_info->groups_sem);
+ 		if (ret < 0) {
++			btrfs_link_bg_list(block_group, &retry_list);
+ 			ret = 0;
+ 			goto next;
+ 		}
+@@ -1751,6 +1752,7 @@ void btrfs_delete_unused_bgs(struct btrfs_fs_info *fs_info)
+ 						     block_group->start);
+ 		if (IS_ERR(trans)) {
+ 			btrfs_dec_block_group_ro(block_group);
++			btrfs_link_bg_list(block_group, &retry_list);
+ 			ret = PTR_ERR(trans);
+ 			goto next;
+ 		}
+@@ -1761,6 +1763,7 @@ void btrfs_delete_unused_bgs(struct btrfs_fs_info *fs_info)
+ 		 */
+ 		if (!clean_pinned_extents(trans, block_group)) {
+ 			btrfs_dec_block_group_ro(block_group);
++			btrfs_link_bg_list(block_group, &retry_list);
+ 			goto end_trans;
+ 		}
  
+@@ -1847,6 +1850,8 @@ void btrfs_delete_unused_bgs(struct btrfs_fs_info *fs_info)
+ next:
+ 		btrfs_put_block_group(block_group);
+ 		spin_lock(&fs_info->unused_bgs_lock);
++		if (ret)
++			break;
+ 	}
+ 	list_splice_tail(&retry_list, &fs_info->unused_bgs);
+ 	spin_unlock(&fs_info->unused_bgs_lock);
 -- 
 2.53.0
 
