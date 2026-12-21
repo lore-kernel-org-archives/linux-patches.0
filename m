@@ -1,60 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874438;
-	b=BYne8WbgG62omfsjv8Cmviy0MqRLfIw9YhICbrRypecaJhyBpnh/TAu3zXX8ky5+KLzU
-	 U6JfDgmhApZ6BkUEu+fY9rbtRAG2bSe4/jQxLA7fcBGxHjU0erjqrTGmBdcPUQnXiszbe
-	 wq73PMX+M32DjjnxQHdk5XwF9d29r9OFiI4tjNWghcFh6Zf2XASlKaZ/DwaXVGIfvoDBf
-	 eARS0XXnrkbtraPjFkpEwPpOBWXOk4/DpDncf+9MMFKoqDI7N6nHFMWCvvb9Pw67ZGWG3
-	 mPO6WrbJ7lXucV5E873quR8NUP7DJUcnnHkE78/OMdL6lIqEMs7nbWlXDnsQiSRr5/g==
+	t=1797874439;
+	b=OmDbCLAjai/HwSdESZ24xtm9/RqCjeoAfAvubfRdXwwKDsdjvlTv1y3sGBuq/7JGiXhk
+	 WntorHqwIpUDp1mkPfeKZSzKDuciCgumWHM7ei3iHELLvLHekPYVm6Fr/iSG5/RFsaDR/
+	 WZ1dX15C0hpeJzK7svNDYkJZZ9rZPhpkBVN2ltZHFgg/i+lyMmqRHC6bDIfR3/u6/nWgD
+	 arUmkWENrewgRmUXUW47py2pD7gqZAAAecZv9dtQwtZ93AhhBdSDtA4X9CNoDS/FqSVko
+	 9tsP/CWeuJwUVkt+LBS9dDDd0xKWHKBSsrexEcbi2IvJ+YkDisQ+XRRFj2t303EwW7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874438;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874439;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ylq+92Blkc+pyPVlfJL/FMchqEqgRRz/1gmaZtRhi/0=;
-	b=yZ7XOjowXKJXmPyJgpOj7TcWwAFjAd6j31/VybuLo5X9PYifDOD+P/JR4WOlt8dTT2pf
-	 sxlpH9py5c1JU/ojxhp7a6kdwE4HKP9CNkA9XcCkuN+BDlFdz88xmF9yaCo5w7k2+XrK1
-	 tDk/s7wLBr1gyiCRSdA//QjxWEsu4kxnctKj3J0b7YGB6IYxsmCyh+6jzSRZYjVysSNG0
-	 T/AavjLBtXoG2UsLCPjufNMomZmbN84v33eZAhGqpysvMMNC5Dlif1klJ5ZZ4RC2L8lo0
-	 8aB0ZDsAjWaM/Zu0cKzg5YC2QmzOW2sI4BlHvxwPG3+LvVr6AbC9FjRdNzNWFruA4yQ==
+	bh=bt6rI+4hQJiKkMee/YTSadsHp0Bqxf9FHw+eHrlvovA=;
+	b=1BSJjxG/GLqzwH4eMRXyxJbbvobRKp+cNsKRUwlEJWS+bTnSp41ce/vAzYU64Bk44PgB
+	 sr18XWNTdhwDHZIuHkkNsMmWBEk6r1m5vWnwoHavtD+kJkyMJq42MYv/kI06OyQBc1bva
+	 MdnvMmmx+l4hPJHi69qN/9pFTLG8crpJIDVcmK2ZC8FW7Ab63dxNpcfu+P9D+TgbXO24p
+	 +mR9UcHY90QFYJjsg0E3qBMG+5Fvzw/MFAHRlD6Mk1zg9FgNE1kpLivbCe/UoEKlyiqAB
+	 E8t2X0mx+IBPZ70UnaMIvunpxmZdmeVXAm1Y5xD4hwLmfr/BIiaYjGxcrQiYFWMf2lA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ajf2YWlO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aZYJkrTO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7893160A6F57;
-	Mon, 21 Dec 2026 17:33:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE03C61168BB;
+	Mon, 21 Dec 2026 17:33:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ajf2YWlO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 238F71F000DC;
-	Mon, 21 Dec 2026 17:33:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aZYJkrTO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE8C01F000DC;
+	Mon, 21 Dec 2026 17:33:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874438;
-	bh=ylq+92Blkc+pyPVlfJL/FMchqEqgRRz/1gmaZtRhi/0=;
+	s=k20260515; t=1797874439;
+	bh=bt6rI+4hQJiKkMee/YTSadsHp0Bqxf9FHw+eHrlvovA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ajf2YWlOiyye9F2vLNAvZbx3KWUhlu6kKrTvQEkNRp5D4LErpEVQL7gIJO+e/UTit
-	 hkMsDF/30lukRYsC2yLVLmHAiCipqt7jZjXVB6X9Kpz/gz8Q5nyFpa5knz5702SLYS
-	 KE0jGdkhnbnWtO1wsa2y04AmSNYrKPkaWhkcyR+BAOl/H7BA/AOzLPy6W+BDgZWQbi
-	 KZhAA58WfxNRz4dhX9wTxSYREIgZuFT32W0L+oeDU1HHTmpjzoNviFTxri6HFuOmu5
-	 RLzhO8/nKA1wRXhuhv24psRrjIHry8bOOtk1GQOTPdkf5+gFqs//KNwJQkrJqgB8Gg
-	 6JneLwiX71ZJQ==
+	b=aZYJkrTOw3Z5wT5zzXtSOmknG37TPXgCHiObbHL/+EmvZ27UUdR8LhhqkCzlrBp8/
+	 odtw8SR6seotcjwrrXbtq1oI9uaiMFdiJ8pRUwTSc3VYd+tPQZB5gJciXfbaK58oo7
+	 MmLXyzJunlJNARpUiH57TBmXOoQI2i2UXdML7bKFtSXKaSGfIHekvjY07eW8o9dB45
+	 e92s9vLuZNI78vf7f/qbrVH7gb7dyCq3T61ebgqcbDMQFIavn6p7rXKkCdGSX7z8h9
+	 q57Zk5zm+f68CVxADl8eRLkFXRVYtUNO1bl08Gtx/5yK3XxkmJlYmcWOHITtxuAj0N
+	 zGOVEYgsJf6mA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+Cc: Charles Keepax <ckeepax@opensource.cirrus.com>,
+	Lee Jones <lee@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	rostedt@goodmis.org,
-	corbet@lwn.net,
-	naveen.n.rao@linux.ibm.com,
-	anil.s.keshavamurthy@intel.com,
-	davem@davemloft.net,
-	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] docs: trace: Warn against using printk() in probe handlers
-Date: Mon, 21 Dec 2026 11:59:37 -0500
-Message-ID: <20261221171316.1184659-662-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] mfd: cs42l43: Add support for new cs42l44 variant
+Date: Mon, 21 Dec 2026 11:59:38 -0500
+Message-ID: <20261221171316.1184659-663-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,357 +68,371 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+From: Charles Keepax <ckeepax@opensource.cirrus.com>
 
-[ Upstream commit 76a224e04a723af1e2afc185fa0a4b82101f62dd ]
+[ Upstream commit fdb122928afb50039af49ede49d213a01271f069 ]
 
-Probe handlers (kprobes, kretprobes, and fprobes) execute in atomic or
-non-preemptible contexts. Because handlers do not run in NMI context
-(especially when jump-optimized or ftrace-based), calling printk()
-directly can attempt to synchronously acquire console driver locks or
-scheduler locks (via console_unlock()), risking a deadlock if the probed
-or interrupted context already holds those locks.
+The cs42l44 is a cost optimised variant of cs42l43b. Add basic support
+for this new device.
 
-Document this restriction in both kprobes.rst and fprobe.rst, and
-recommend using trace_printk() instead to safely log messages to the
-ftrace buffer.
-
-Link: https://lore.kernel.org/all/179360348516.115681.16358304979974648339.stgit@devnote2/
-
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Charles Keepax <ckeepax@opensource.cirrus.com>
+Link: https://patch.msgid.link/20260901151417.2546618-1-ckeepax@opensource.cirrus.com
+Signed-off-by: Lee Jones <lee@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `76a224e04a72` to the checked-out **v7.3.6** tree. Its kprobes
-guide uses `printk()` inside a handler as an example, and its fprobe
-guide omits the logging hazard. On this tree, a handler can
-synchronously enter a legacy console driver and attempt to reacquire a
-lock already held by the interrupted code. The patch gives probe authors
-a debugging alternative, applies exactly, and changes only
-documentation. [Local kprobes guide](/home/sasha/linux-
-cve/Documentation/trace/kprobes.rst:565) · [Local console flushing
-code](/home/sasha/linux-cve/kernel/printk/printk.c:2463) · [Printk
-maintainer’s confirmation](https://lore.kernel.org/all/871p9251ve.fsf@jo
-gness.linutronix.de/)
+**Backport `fdb122928afb5` to the checked-out v7.3.6 tree.** This tree
+already documents `cirrus,cs42l44` and implements the CS42L43B driver
+path that the chip uses. Two checks prevent the CS42L44 from using it.
+The bus tables lack its IDs, and the boot worker rejects its hardware ID
+before registering the codec. The patch addresses both, applies cleanly,
+and compiled for both transports. All 25 ID-validation tests passed.
+Physical-device operation remains unverified.
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `docs: trace`. Verb `Warn`. The stated intent
-is to warn against console logging from probe handlers. |
-| 1.2 Tags | `Signed-off-by: Masami Hiramatsu (Google)
-<mhiramat@kernel.org>` and one `Link:` to the [original submission](http
-s://lore.kernel.org/all/179360348516.115681.16358304979974648339.stgit@d
-evnote2/). There are no other trailers, including `Fixes`, `Reported-
-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc`. |
-| 1.3 Body | The author describes a possible deadlock on console-driver
-or scheduler locks when a handler calls `printk()`. The proposed remedy
-is to use `trace_printk()` for debugging output. The message names no
-affected release and provides no crash trace or reproducer. |
-| 1.4 Hidden fix | The safety correction is explicit. The old kprobes
-example illustrates nested-probe suppression but omits the independent
-danger of re-entering console or scheduler locking. |
+- **1.1 Record:** Subsystem `mfd: cs42l43`, action `Add`. The stated
+  intent is basic support for the CS42L44 variant.
+- **1.2 Record:** The three trailers are `Signed-off-by: Charles Keepax
+  <ckeepax@opensource.cirrus.com>`, `Link:` to the submission below, and
+  `Signed-off-by: Lee Jones <lee@kernel.org>`. There are no `Fixes`,
+  `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or stable Cc
+  trailers. [Original submission](https://patch.msgid.link/2026090115141
+  7.2546618-1-ckeepax@opensource.cirrus.com)
+- **1.3 Record:** The author describes CS42L44 as a cost-optimised
+  CS42L43B. The message gives no failure report, trace, reproducer, or
+  affected kernel version. The initialization failure is established by
+  the local code.
+- **1.4 Record:** This is explicit hardware enablement. Its stable
+  justification is the device-ID exception.
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `Documentation/trace/fprobe.rst` gains 5 lines.
-`Documentation/trace/kprobes.rst` gains 9 and loses 2. Total **+14/−2**,
-three hunks, zero functions modified. |
-| 2.2 Hunk behavior | The fprobe hunk adds entry/exit callback logging
-guidance. The first kprobes hunk changes the nested-probe example from
-`printk()` to `trace_printk()`. The second adds the deadlock warning and
-points readers to the trace buffer. |
-| 2.3 Mechanism | The documentation addresses lock re-entry. Disabling
-preemption does not by itself defer legacy console output. An eligible
-`printk()` call can therefore reach a driver lock or a scheduler wakeup
-while the handler runs. [Flush selection](/home/sasha/linux-
-cve/kernel/printk/internal.h:195) · [Deferral
-conditions](/home/sasha/linux-cve/kernel/printk/printk_safe.c:59) |
-| 2.4 Quality | The debugging recommendation matches the local tracing
-guide. One qualification matters when reading the new paragraph: x86
-kernel-mode INT3 handling enters NMI context, which defers legacy
-printing. The warning is warranted because optimized and ftrace-based
-probes can run outside that protection. [x86 INT3
-entry](/home/sasha/linux-cve/arch/x86/kernel/traps.c:1028) · [Tracing
-guide](/home/sasha/linux-cve/Documentation/trace/debugging.rst:24) |
+- **2.1 Record:** Four files change, **16 insertions and 6 deletions**.
+  `drivers/mfd/cs42l43-i2c.c` adds two lines,
+  `drivers/mfd/cs42l43-sdw.c` adds one, `drivers/mfd/cs42l43.c` changes
+  +12/−6, and `include/linux/mfd/cs42l43-regs.h` adds one.
+  `cs42l43_boot_work()` is the only function body modified.
+- **2.2 Record:** The two I²C hunks add OF compatible `cirrus,cs42l44`
+  and ACPI ID `CSC4244`. The SoundWire hunk adds manufacturer/part
+  `01fa:4244`. Each supplies `CS42L43B_DEVID_VAL` as driver data. The
+  header defines the distinct silicon ID `0x00042A44`. The boot-worker
+  hunks introduce `valid_id` and check the silicon ID against its
+  expected driver variant.
+- **2.3 Record:** Both changes are necessary. The new bus entries let
+  enumeration select the driver. The worker then accepts CS42L44 silicon
+  with B-variant data. Adding the entries alone would still reach
+  `Unrecognised devid` and exit before `devm_mfd_add_devices()`. [Local
+  boot worker](/home/sasha/linux-cve/drivers/mfd/cs42l43.c:958)
+- **2.4 Record:** Every recognized switch arm assigns `valid_id`, and
+  the default exits before it is read. The original CS42L43 and CS42L43B
+  acceptance and rejection cases are preserved. The change is confined
+  to identification during initialization.
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `d27a4dddd96f4` introduced the kprobes `printk()` example
-in v2.6.13. The fprobe guide first appeared in v5.18 with
-`aba09b44a985f`, and `54b6b4a3d499b` supplied the adjacent callback
-wording in v6.14. These dates establish the history of the guidance. The
-first release capable of the underlying deadlock was not established. |
-| 3.2 Fixes target | No `Fixes:` trailer is present, so there is no
-nominated introducing commit to follow. |
-| 3.3 Related changes | Local file history includes a callback-
-documentation update, link repairs, and spelling fixes. Upstream, the
-candidate follows `07038c33e791e` and `df87101f81608`, which change the
-kprobe and fprobe samples respectively. |
-| 3.4 Author | `MAINTAINERS` lists Masami Hiramatsu for both KPROBES and
-TRACING. His local subsystem history includes `e0a6249190402`, which
-changes fprobe callback context handling. [KPROBES
-maintainers](/home/sasha/linux-cve/MAINTAINERS:14598) · [TRACING
-maintainers](/home/sasha/linux-cve/MAINTAINERS:27738) |
-| 3.5 Dependencies | The two sample patches touch sample code and
-Kconfig. Neither supplies an API, behavior, or documentation preimage
-required by this warning. The candidate applies independently. |
+- **3.1 Record:** Blame traces the original ID switch to
+  `ace6d14481386`, the core driver introduced in v6.6. `a6fe20d67dc7d`
+  added B-variant match data and the exact-equality check in v7.1. The
+  latter is an ancestor of local `HEAD`. These are the origins of the
+  relevant code; the candidate addresses a subsequently introduced chip.
+- **3.2 Record:** There is no `Fixes:` target to follow. I inspected the
+  B-support commit directly to establish the prerequisite.
+- **3.3 Record:** Local history includes SoundWire table formatting
+  (`a3027963217c5`), regmap defaults ordering (`9d0e4b1ae5b04`), and a
+  change to cancel boot work during removal (`f0f44dd03f6e5`). The
+  removal change shifts bus-table line numbers. The candidate applies
+  across it.
+- **3.4 Record:** Charles Keepax authored the original core driver and
+  multiple local fixes, including the regmap-ordering and removal
+  changes. `MAINTAINERS` lists Lee Jones for MFD and David Rhodes and
+  Richard Fitzgerald for Cirrus audio codecs. [Cirrus
+  entry](/home/sasha/linux-cve/MAINTAINERS:6245) · [MFD
+  entry](/home/sasha/linux-cve/MAINTAINERS:18658)
+- **3.5 Record:** The functional prerequisite is the existing B-variant
+  implementation. Both its MFD support (`a6fe20d67dc7d`) and ASoC
+  support (`0a208adefecb2`) are present. No prerequisite backport is
+  needed.
 
-### Phase 4 — Mailing list and bug report
+### Phase 4 — Mailing-list investigation
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched patch **3/3** by patch ID
-and identified v1. Steven Rostedt questioned whether the hazard still
-existed. John Ogness confirmed it for registered legacy consoles. Petr
-Mladek questioned a blanket recommendation but explicitly declined to
-block the series. Rostedt explained the ring buffer’s recursion
-protection. No formal NAK or stable nomination appeared in the retrieved
-series thread. [Ogness](https://lore.kernel.org/all/871p9251ve.fsf@jogne
-ss.linutronix.de/) ·
-[Mladek](https://lore.kernel.org/all/aunBcxXXNhXDd-U5@pathway.suse.cz/)
-· [Rostedt](https://lore.kernel.org/all/20261103090901.0b5957e9@gandalf.
-local.home/) |
-| 4.2 Recipients | `b4 dig -w` listed Steven Rostedt, Jonathan Corbet,
-Naveen N Rao, David S. Miller, Mathieu Desnoyers, Shuah Khan, Randy
-Dunlap, Tiezhu Yang, and the kernel, tracing, and documentation lists,
-alongside the author. The commit carries no formal reviewer trailer. |
-| 4.3 Bug report | The cover letter cites Tiezhu Yang’s 2023 report of
-an x86 hang involving the kprobe sample. Hiramatsu distinguished the
-earlier mechanism from the legacy-console hazard. The report establishes
-a historical hang. It does not establish an incident count or reproduce
-this specific lock path on v7.3.6. [Original report](https://lore.kernel
-.org/all/d179086d-78d8-d0e3-e113-9072cffa55f4@loongson.cn/) · [Series
-cover letter](https://lore.kernel.org/all/179360345418.115681.1934557874
-80210412.stgit@devnote2/) |
-| 4.4 Series | Patches 1/3 and 2/3 change executable samples to follow
-the guidance. Patch 3/3 independently corrects the guides that authors
-of other handlers read. [Series cover letter](https://lore.kernel.org/al
-l/179360345418.115681.193455787480210412.stgit@devnote2/) |
-| 4.5 Stable discussion | No candidate-specific stable request or
-objection was verified. Separate stable-archive searches returned no
-usable result, and direct archive access returned HTTP 403. The older
-report discusses stable handling of a different issue. |
+- **4.1 Record:** `b4 dig` matched v2 by exact patch ID. It found a July
+  8 v1 and a September 1 v2. Lee Jones questioned the grouped cases and
+  initialization of `valid_id`. Keepax explained that both labels share
+  one assignment and the default exits. Jones also requested a rebase.
+  V2 removed the dependency on Uwe Kleine-König’s device-table series,
+  and Jones accepted it upstream. No later revision, outstanding
+  objection, or reviewer stable nomination appeared in the retrieved
+  threads. [V1 discussion](https://lore.kernel.org/all/20260708140039.19
+  93489-4-ckeepax@opensource.cirrus.com/) · [V2 discussion](https://lore
+  .kernel.org/all/20260901151417.2546618-1-
+  ckeepax@opensource.cirrus.com/)
+- **4.2 Record:** `b4 dig -w` identified Keepax, Jones, `linux-sound`,
+  the Cirrus patches list, `mfd`, and `linux-kernel`. Jones participated
+  directly. The v2 thread also contains an automated review and no
+  hardware test report.
+- **4.3 Record:** The commit link leads to the patch submission. The
+  threads and CS42L44 subject search yielded no separate user failure
+  report or affected-user count.
+- **4.4 Record:** V1 comprised a DT binding, SoundWire formatting, and
+  the MFD change. The first two are already in this checkout as
+  `d4c669890ed08` and `a3027963217c5`. V2 was submitted as one patch.
+  [V1 cover letter](https://lore.kernel.org/all/20260708140039.1993489-
+  1-ckeepax@opensource.cirrus.com/)
+- **4.5 Record:** The stable-list search returned eight messages about
+  the separate Intel SoundWire wake-capable-list change. None supplied a
+  nomination, objection, or technical reason to withhold this MFD
+  change.
 
 ### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions changed | None. I traced the runtime functions
-supporting the documentation claim. |
-| 5.2 Callers | On x86, `kprobe_ftrace_handler()` dispatches registered
-pre/post callbacks, and `optimized_callback()` dispatches under disabled
-preemption. The kretprobe return path calls `rp->handler()`. Fprobe
-dispatches entry callbacks through `__fprobe_handler()` and exit
-callbacks through `fprobe_return()`. [Kprobe
-dispatch](/home/sasha/linux-cve/arch/x86/kernel/kprobes/ftrace.c:17) ·
-[Optimized dispatch](/home/sasha/linux-
-cve/arch/x86/kernel/kprobes/opt.c:173) · [Kretprobe
-return](/home/sasha/linux-cve/kernel/kprobes.c:2231) · [Fprobe
-dispatch](/home/sasha/linux-cve/kernel/trace/fprobe.c:236) |
-| 5.3 Callees | `pr_info()` reaches `printk()`. In the direct legacy
-path, `vprintk_emit()` can call `console_unlock()`, which can flush
-through `con->write()`. The local LPUART console writer takes its port
-lock. Releasing the console semaphore can also wake a waiter and enter
-scheduler locking. The recommended tracing path reserves and commits a
-ring-buffer record. [Console write](/home/sasha/linux-
-cve/kernel/printk/printk.c:3183) · [LPUART locking](/home/sasha/linux-
-cve/drivers/tty/serial/fsl_lpuart.c:2506) · [Semaphore
-wakeup](/home/sasha/linux-cve/kernel/locking/semaphore.c:239) · [Trace
-record commit](/home/sasha/linux-cve/kernel/trace/trace_printk.c:643) |
-| 5.4 Reachability | The sample modules register handlers for
-`kernel_clone()` by default. Ordinary process creation can invoke a
-handler once installed. Loading a sample module requires
-`CAP_SYS_MODULE`. This establishes callback reachability independently
-of whether a particular invocation encounters a conflicting lock.
-[Sample registration](/home/sasha/linux-
-cve/samples/kprobes/kprobe_example.c:108) · [Fork
-path](/home/sasha/linux-cve/kernel/fork.c:2852) · [Module permission
-check](/home/sasha/linux-cve/kernel/module/main.c:3223) |
-| 5.5 Similar patterns | The local kprobe pre/post handlers, kretprobe
-return handler, and fprobe sample all contain `pr_info()` calls. The
-fprobe sample defaults to that logging path. [Kprobe
-sample](/home/sasha/linux-cve/samples/kprobes/kprobe_example.c:28) ·
-[Kretprobe sample](/home/sasha/linux-
-cve/samples/kprobes/kretprobe_example.c:57) · [Fprobe
-sample](/home/sasha/linux-cve/samples/fprobe/fprobe_example.c:38) |
+- **5.1 Record:** `cs42l43_boot_work()` contains the changed executable
+  code. The transport changes are declarations in three device tables.
+- **5.2 Record:** I²C dispatches to `cs42l43_i2c_probe()`, which takes
+  variant data from the firmware match. SoundWire dispatches to
+  `cs42l43_sdw_probe()`, which takes `id->driver_data`. Both call
+  `cs42l43_dev_probe()`, which initializes the worker and queues it on
+  `system_long_wq`. [I²C probe](/home/sasha/linux-
+  cve/drivers/mfd/cs42l43-i2c.c:37) · [SoundWire
+  probe](/home/sasha/linux-cve/drivers/mfd/cs42l43-sdw.c:162) · [Work
+  submission](/home/sasha/linux-cve/drivers/mfd/cs42l43.c:1176)
+- **5.3 Record:** The worker waits for attachment and reads
+  `CS42L43_DEVID`. After validation, it reads revision information,
+  updates the MCU, applies the register patch, configures IRQs, and
+  registers the pinctrl, SPI, and codec children. The ID error exits
+  before those registrations. [Child definitions](/home/sasha/linux-
+  cve/drivers/mfd/cs42l43.c:537) · [Registration](/home/sasha/linux-
+  cve/drivers/mfd/cs42l43.c:1019)
+- **5.4 Record:** The verified path is hardware enumeration → bus probe
+  → common probe → queued boot work. It runs during device
+  initialization. I found no direct unprivileged syscall trigger in this
+  chain.
+- **5.5 Record:** The core already uses `variant_id` for register access
+  and MCU boot-register selection, and the codec component probe selects
+  B-specific behavior. Passing the B variant through the match tables
+  preserves those choices for CS42L44. [Register
+  selection](/home/sasha/linux-cve/drivers/mfd/cs42l43.c:409) · [MCU
+  selection](/home/sasha/linux-cve/drivers/mfd/cs42l43.c:787) · [Codec
+  probe](/home/sasha/linux-cve/sound/soc/codecs/cs42l43.c:2592)
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Tree and defect | `git describe HEAD` returned `v7.3.6`, and the
-Makefile confirms `7.3.6`. HEAD is `1a0388846138`. Both guides contain
-the pre-patch text, and the direct legacy-console path exists. [Local
-version](/home/sasha/linux-cve/Makefile:2) |
-| 6.2 Backport difficulty | **Clean apply.** Both local documentation
-blobs are byte-identical to the candidate’s parent blobs. `git apply
---check --verbose` accepted both files without adjustment. |
-| 6.3 Equivalent fix | Inspection of the guides and their path-limited
-history found no equivalent handler warning. The local tracing debugging
-guide already describes the trace-buffer alternative. |
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138e`. Its DT binding lists `cirrus,cs42l44`. Its MFD bus
+  tables omit the new identifiers, and the boot worker recognizes only
+  CS42L43 and CS42L43B. [Local binding](/home/sasha/linux-
+  cve/Documentation/devicetree/bindings/sound/cirrus,cs42l43.yaml:26)
+- **6.2 Record:** `git apply --verbose --check` succeeded for all four
+  files. The I²C and SoundWire table hunks landed with seven-line
+  offsets. No edits were required. An isolated patched build compiled
+  the core, I²C, and SoundWire objects with both OF and ACPI enabled.
+- **6.3 Record:** The existing binding and Intel wake-list entry
+  describe the chip to other parts of the tree. Neither supplies the
+  missing MFD bus matches or changes the boot worker. I found no
+  equivalent local fix. [Intel wake list](/home/sasha/linux-
+  cve/drivers/soundwire/intel_auxdevice.c:53)
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT** for users of kernel probes and
-tracing. The exposure depends on installed instrumentation and console
-configuration. |
-| 7.2 Activity | The last 20 local `kernel/trace` changes include fprobe
-dispatch, function-graph data, and ring-buffer fixes. The old kprobes
-example survived that development. |
+- **7.1 Record:** **PERIPHERAL** for this change. It affects the Cirrus
+  CS42L43-family MFD driver and its transports. Generic MFD, I²C, and
+  SoundWire core code is untouched.
+- **7.2 Record:** The local MFD history is active. Its 20 most recent
+  entries include November fixes for IRQ handling, teardown, and this
+  driver’s removal path. File history and the clean application check
+  establish compatibility despite that activity.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Authors and operators of kprobe, kretprobe, or fprobe
-instrumentation. A system running an affected handler can hang. |
-| 8.2 Trigger | A handler logs through `printk()` or a `pr_*()` wrapper
-while direct legacy printing is eligible and a required lock is already
-held. An unprivileged process can hit an installed probe through
-ordinary activity. An unprivileged path to install these sample
-handlers, or a trigger frequency, was not established. |
-| 8.3 Severity | **CRITICAL if triggered** because lock re-entry can
-deadlock the kernel. The code and printk maintainer confirm the
-mechanism. No v7.3.6 runtime reproduction was verified. |
-| 8.4 Trade-off | **High benefit for affected probe authors, very low
-backport risk.** The warning helps authors avoid a serious failure in
-new or maintained handlers. Existing compiled handlers receive no
-runtime repair from these two RST edits. |
+- **8.1 Record:** Affected users have CS42L44 hardware and an enabled
+  `CONFIG_MFD_CS42L43_I2C` or `CONFIG_MFD_CS42L43_SDW` transport.
+  [Driver Kconfig](/home/sasha/linux-cve/drivers/mfd/Kconfig:302)
+- **8.2 Record:** The condition is deterministic at identification. A
+  device advertising only the new ID has no native match. If
+  initialization reaches the old worker with CS42L44 silicon, the worker
+  rejects it. No timing window is involved.
+- **8.3 Record:** **HIGH functional impact on the affected device.** The
+  missing identification prevents the driver from registering the codec.
+  The evidence establishes loss of device functionality; it establishes
+  no panic, corruption, or security failure.
+- **8.4 Record:** **High benefit for affected hardware, low regression
+  risk.** A compiled test of the patched validation block exercised 25
+  hardware-ID/variant combinations. Exactly three passed as intended:
+  CS42L43/CS42L43, CS42L43B/CS42L43B, and CS42L44/CS42L43B. The
+  remaining uncertainty is end-to-end operation on physical silicon.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-**9.1 Record:** Evidence for backporting includes the local unsafe
-example, a verified synchronous console path, confirmation from printk
-review, exact preimage matches, and successful documentation builds. The
-limitations are the conditional exposure, the overly broad NMI wording,
-and the continued use of `pr_info()` by local samples. Incident
-frequency, independent runtime testing on v7.3.6, and exhaustive stable-
-list history remain unverified.
+- **9.1 Record:** Evidence for backporting includes the documented
+  compatible, missing driver matches, existing B-variant support,
+  upstream review, clean application, successful object builds, and
+  passing ID tests. The limiting evidence is the lack of a physical-
+  device test or user report. The patch makes no claim to resolve a
+  system-wide stability failure.
+- **9.2 Record:** The six requested criteria are assessed below. The
+  local stable rules expressly permit adding a device ID as an
+  independent qualification. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
-**9.2 Record:**
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | All three affected objects
+compiled. All 25 ID cases passed. Hardware operation remains unverified.
+|
+| Real user-facing problem | PASS | The tree documents a compatible for
+which its driver cannot complete identification. |
+| Crash, security, corruption, or deadlock | FAIL | The demonstrated
+failure is loss of codec availability. |
+| Small and contained | PASS | Four files, +16/−6, one function body; 87
+lines in the ordinary Git diff including context and headers. |
+| No new feature or API beyond device identification | PASS | Reuses the
+B-variant implementation and adds no userspace interface. |
+| Applies to this tree | PASS | Clean application and successful
+targeted build on v7.3.6. |
 
-| Stable criterion | Result |
-|---|---|
-| 1. Obviously correct and tested | **PASS** for the documentation
-correction. The recommendation was checked against callback and console
-code. Both patched guides passed a focused, warnings-as-errors Sphinx
-build and rendered the new warning. |
-| 2. Fixes a real user problem | **PASS**. It corrects guidance about a
-logging pattern present in the local samples. |
-| 3. Important issue | **PASS**. The documented failure mode is a kernel
-deadlock. |
-| 4. Small and contained | **PASS**. Two documentation files, +14/−2. |
-| 5. No new features or APIs | **PASS**. All three hunks change prose. |
-| 6. Applies to this tree | **PASS**. Exact preimages and a successful
-dry run. |
-
-**9.3 Record:** Documentation correction with a concrete safety benefit.
-It meets the requested documentation exception and the local stable rule
-requiring user benefit. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9)
-
-**9.4 Record:** The warning is independently useful on v7.3.6 and can be
-taken as written.
+- **9.3 Record:** **Device ID addition to an existing driver.**
+  Extending the silicon-ID check is necessary for the new bus IDs to
+  work.
+- **9.4 Record:** Backport the candidate as written to this checkout.
 
 ### Verification
 
-- **Phase 1.** Located the subject with a path-limited `git log` on
-  `origin/master`, verified its ancestry there, and read the full commit
-  message and trailers with `git show`.
-- **Phase 2.** Inspected all three hunks and the `--numstat` output.
-  Built the two baseline guides and the two candidate guides as isolated
-  Sphinx HTML builds with `-W`. Both builds exited successfully. HTML
-  inspection found the warning in each patched guide.
-- **Phase 3.** Ran line-limited blame on both guides, checked the
-  introducing documentation commits against adjacent release tags with
-  `git merge-base --is-ancestor`, and inspected path-limited file and
-  author histories, `MAINTAINERS`, and the sibling commit diffs.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the recovered
-  11-message series thread and retrieved the older report with `lei`.
-  Some `b4` lookups returned HTTP 503, and direct web fetches failed.
-  Only v1 was found. A stable search timed out and follow-up searches
-  yielded no usable match, so the absence of other revisions or stable
-  discussion is unverified.
-- **Phase 5.** Semcode was unavailable. Source searches and function-
-  body inspection covered probe dispatch, ftrace recursion guards, x86
-  INT3 entry, printk flush selection, the console writer, semaphore and
-  scheduler wakeups, trace-buffer commits, sample registration, and
-  module permissions.
-- **Phase 6.** Checked `git describe HEAD`, Makefile version fields,
-  both `git ls-tree` preimages, local file history, and `git apply
-  --check --verbose`. The checkout’s documentation files were
-  unmodified.
-- **Phase 7.** Read the KPROBES and TRACING maintainer entries and the
-  last 20 path-limited tracing changes.
-- **Phase 8.** Checked probe Kconfig entries, sample defaults,
-  `kernel_clone()` callers, and the legacy-console deferral conditions.
-  Severity is based on the verified locking path and maintainer review.
-  Frequency and a local runtime incident are unverified.
-- **Phase 9.** Compared the diff, applicability check, build results,
-  and locking evidence with the checked-out
-  `Documentation/process/stable-kernel-rules.rst`.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked repository root, `HEAD`, `git describe`, and Makefile
+version fields. Located the candidate by a path-limited subject search
+on `origin/master` and read its full commit message. The matching
+project-memory directory had no `memory/` index. |
+| 2 | Read `git show --numstat -p`, the changed-file inventory, and the
+parent’s full worker. Confirmed all six diff hunks, the line counts, and
+the position of child registration after validation. |
+| 3 | Ran line-limited blame on all four files, inspected prerequisite
+commits, checked release ancestry with `git merge-base --is-ancestor`,
+and searched path-limited file, function, and author history. Read both
+applicable `MAINTAINERS` entries. |
+| 4 | Ran `b4 dig -c` with the revision, recipient, and mailbox options.
+Read the v1 and v2 mailboxes and searched the public archives. Direct
+web access and Atom requests failed, but the public-inbox mailbox
+endpoint succeeded. A compound failure-report query also failed. The
+broader subject search succeeded, so the absence of a user report is
+limited to the material examined. |
+| 5 | Semcode was unavailable. `git grep`, `rg`, and direct reads
+verified bus dispatch, probe registration, work submission, error exits,
+child registration, and downstream variant use. A sibling-driver path
+lookup missed a file; the corresponding WM8994 code was found in
+`wm8994-core.c`. |
+| 6 | Checked the four target files against `HEAD`, ran the patch
+application check, inspected local binding and wake-list history, and
+compiled all three patched objects. The initial sandbox and scratch
+attempt hit an exhausted `/tmp` inode pool. Workspace scratch and an
+isolated configuration with ASoC enabled allowed the checks to complete.
+The four target files still matched `HEAD` afterward. |
+| 7 | Read the subsystem and driver history, Kconfig entries, and
+maintainer records to establish the scope and recent activity. |
+| 8 | Compiled and ran the extracted patched ID check against the three
+silicon IDs and two unknown values in both input positions. All 25
+results matched expectations. Physical-device boot, audio operation, and
+affected-user count are **unverified**. |
+| 9 | Compared the upstream diff, local applicability, test results, and
+device-ID exception against the checked-out stable rules. |
 
 **YES**
 
- Documentation/trace/fprobe.rst  |  5 +++++
- Documentation/trace/kprobes.rst | 11 +++++++++--
- 2 files changed, 14 insertions(+), 2 deletions(-)
+ drivers/mfd/cs42l43-i2c.c        |  2 ++
+ drivers/mfd/cs42l43-sdw.c        |  1 +
+ drivers/mfd/cs42l43.c            | 18 ++++++++++++------
+ include/linux/mfd/cs42l43-regs.h |  1 +
+ 4 files changed, 16 insertions(+), 6 deletions(-)
 
-diff --git a/Documentation/trace/fprobe.rst b/Documentation/trace/fprobe.rst
-index 46dd46a97c1f9..72e0fd9e18089 100644
---- a/Documentation/trace/fprobe.rst
-+++ b/Documentation/trace/fprobe.rst
-@@ -101,6 +101,11 @@ handler.
- If the entry callback function returns !0, the corresponding exit callback
- will be cancelled.
+diff --git a/drivers/mfd/cs42l43-i2c.c b/drivers/mfd/cs42l43-i2c.c
+index 36c5b03bae693..2f1862199618d 100644
+--- a/drivers/mfd/cs42l43-i2c.c
++++ b/drivers/mfd/cs42l43-i2c.c
+@@ -65,6 +65,7 @@ static void cs42l43_i2c_remove(struct i2c_client *i2c)
+ static const struct of_device_id cs42l43_of_match[] = {
+ 	{ .compatible = "cirrus,cs42l43", .data = (void *)CS42L43_DEVID_VAL },
+ 	{ .compatible = "cirrus,cs42l43b", .data = (void *)CS42L43B_DEVID_VAL },
++	{ .compatible = "cirrus,cs42l44", .data = (void *)CS42L43B_DEVID_VAL },
+ 	{}
+ };
+ MODULE_DEVICE_TABLE(of, cs42l43_of_match);
+@@ -74,6 +75,7 @@ MODULE_DEVICE_TABLE(of, cs42l43_of_match);
+ static const struct acpi_device_id cs42l43_acpi_match[] = {
+ 	{ "CSC4243", CS42L43_DEVID_VAL },
+ 	{ "CSC2A3B", CS42L43B_DEVID_VAL },
++	{ "CSC4244", CS42L43B_DEVID_VAL },
+ 	{}
+ };
+ MODULE_DEVICE_TABLE(acpi, cs42l43_acpi_match);
+diff --git a/drivers/mfd/cs42l43-sdw.c b/drivers/mfd/cs42l43-sdw.c
+index afed34d23af80..22e4c1fe92984 100644
+--- a/drivers/mfd/cs42l43-sdw.c
++++ b/drivers/mfd/cs42l43-sdw.c
+@@ -190,6 +190,7 @@ static void cs42l43_sdw_remove(struct sdw_slave *sdw)
+ static const struct sdw_device_id cs42l43_sdw_id[] = {
+ 	SDW_SLAVE_ENTRY(0x01FA, 0x4243, (void *)CS42L43_DEVID_VAL),
+ 	SDW_SLAVE_ENTRY(0x01FA, 0x2A3B, (void *)CS42L43B_DEVID_VAL),
++	SDW_SLAVE_ENTRY(0x01FA, 0x4244, (void *)CS42L43B_DEVID_VAL),
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(sdw, cs42l43_sdw_id);
+diff --git a/drivers/mfd/cs42l43.c b/drivers/mfd/cs42l43.c
+index 3d26c33fee1d3..a83b62064dae6 100644
+--- a/drivers/mfd/cs42l43.c
++++ b/drivers/mfd/cs42l43.c
+@@ -959,6 +959,7 @@ static void cs42l43_boot_work(struct work_struct *work)
+ {
+ 	struct cs42l43 *cs42l43 = container_of(work, struct cs42l43, boot_work);
+ 	unsigned int devid, revid, otp;
++	bool valid_id;
+ 	int ret;
  
-+Since the callbacks run with preemption disabled under ftrace recursion
-+protection, calling printk() or pr_*() from these callbacks is not safe
-+and can cause deadlocks on console driver or scheduler locks. Use
-+trace_printk() instead to log debugging output.
+ 	ret = cs42l43_wait_for_attach(cs42l43);
+@@ -973,19 +974,24 @@ static void cs42l43_boot_work(struct work_struct *work)
+ 
+ 	switch (devid) {
+ 	case CS42L43_DEVID_VAL:
++		valid_id = (cs42l43->variant_id == CS42L43_DEVID_VAL);
++		break;
+ 	case CS42L43B_DEVID_VAL:
+-		if (devid != cs42l43->variant_id) {
+-			dev_err(cs42l43->dev,
+-				"Device ID (0x%06x) does not match variant ID (0x%06lx)\n",
+-				devid, cs42l43->variant_id);
+-			goto err;
+-		}
++	case CS42L44_DEVID_VAL:
++		valid_id = (cs42l43->variant_id == CS42L43B_DEVID_VAL);
+ 		break;
+ 	default:
+ 		dev_err(cs42l43->dev, "Unrecognised devid: 0x%06x\n", devid);
+ 		goto err;
+ 	}
+ 
++	if (!valid_id) {
++		dev_err(cs42l43->dev,
++			"Device ID (0x%06x) does not match variant ID (0x%06lx)\n",
++			devid, cs42l43->variant_id);
++		goto err;
++	}
 +
- @fp
-         This is the address of `fprobe` data structure related to this handler.
-         You can embed the `fprobe` to your data structure and get it by
-diff --git a/Documentation/trace/kprobes.rst b/Documentation/trace/kprobes.rst
-index 0b19d82d7d4cb..91b76ed435b15 100644
---- a/Documentation/trace/kprobes.rst
-+++ b/Documentation/trace/kprobes.rst
-@@ -563,8 +563,8 @@ course, has no way to distinguish the deliberately injected faults
- from the accidental ones.  Don't drink and probe.
+ 	ret = regmap_read(cs42l43->regmap, CS42L43_REVID, &revid);
+ 	if (ret) {
+ 		dev_err(cs42l43->dev, "Failed to read rev: %d\n", ret);
+diff --git a/include/linux/mfd/cs42l43-regs.h b/include/linux/mfd/cs42l43-regs.h
+index 68831f113589d..4c00ceae8b461 100644
+--- a/include/linux/mfd/cs42l43-regs.h
++++ b/include/linux/mfd/cs42l43-regs.h
+@@ -1183,6 +1183,7 @@
  
- Kprobes makes no attempt to prevent probe handlers from stepping on
--each other -- e.g., probing printk() and then calling printk() from a
--probe handler.  If a probe handler hits a probe, that second probe's
-+each other -- e.g., probing trace_printk() and then calling trace_printk()
-+from a probe handler.  If a probe handler hits a probe, that second probe's
- handlers won't be run in that instance, and the kprobe.nmissed member
- of the second probe will be incremented.
+ /* CS42L43B VARIANT REGISTERS */
+ #define CS42L43B_DEVID_VAL					0x0042A43B
++#define CS42L44_DEVID_VAL					0x00042A44
  
-@@ -579,6 +579,13 @@ which depends on the architecture and optimization state.  (e.g.,
- kretprobe handlers and optimized kprobe handlers run without interrupt
- disabled on x86/x86-64).  In any case, your handler should not yield
- the CPU (e.g., by attempting to acquire a semaphore, or waiting I/O).
-+Furthermore, probe handlers should avoid calling printk() or pr_*().
-+Because probe handlers execute in atomic/non-preemptible contexts without
-+being in NMI context (especially when jump-optimized or ftrace-based),
-+calling printk() may attempt to synchronously acquire console driver locks
-+or scheduler locks via console_unlock(), risking a deadlock if the probed
-+or interrupted context already holds those locks. Use trace_printk()
-+instead to safely output messages to the trace buffer.
- 
- Since a return probe is implemented by replacing the return
- address with the trampoline's address, stack backtraces and calls
+ #define CS42L43B_DECIM_VOL_CTRL_CH1_CH2				0x00008280
+ #define CS42L43B_DECIM_VOL_CTRL_CH3_CH4				0x00008284
 -- 
 2.53.0
 
