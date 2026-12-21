@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869094;
-	b=NazxIHDZrWrzOZ4gVwSbfIK+p5FR/qGD7U/mjLyfx0MIX4ABOs3K96rzlrtyqmhR8zUa
-	 E4XcS3qVcsmwb8fGJlRl2H5lZc81+o5b+45ScWkDqzQwPy/odWwI6BmMuZudx7nEaQvGw
-	 l7nD6rGCyim7zrkPWCkFnj1YRevEGMQETBm7kj7ON6ZvTFx8kbIWcKVG8pWX/FWp9dgTZ
-	 LH1PCaOWxrjyvmNGUfIr9Yb2Wqsc/bSuEZ3jKoFjvXV7uTpI6n4LxgH3z94iYGUf6svvw
-	 +fqYlAkDzM0oOdkKffiKrkGsn5e0hDd4RF6Mrsdc56LaXWMtCJLXPJGVx4qsnarVXSA==
+	t=1797869096;
+	b=4PWrZUIoUKq4wna691ejec11G5rXvrDfKSzpDVS2S5kN/PAZyhnPwg0u6zEoVDQMIWAp
+	 uQ35bxvy6Q2WZKowMX8Eos3akkrWSw7yJYAuzeQ5/LEDd0WjCrY2iu4DmjHxauLYgnB7+
+	 dO/WVGe4zgnQuMPBOVxVUgFtLR8bT1CH2aoqBLG5bR4RqYOwJoquo11KBM8eKXs2xHB7g
+	 D6equwktwUKnAPKgdAoM/40VoXToyNcH6b7J7AtTLA4KpTEI7yuO5BVn3lYVfKRM73v1k
+	 PUzhnexVL0lgYcqEWlxezOrKbX5Y879hUNJdFd6jA+XUu6ApOGSZHLNdltZNbebUDLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869094;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869096;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gkbXnV6TZXVo0kgGbUQTXpLoQJGnAlZXX7cKaxWKz2I=;
-	b=FiJ7T6U5roGVaLLpN8/B5YjX13sKq3th8ovSGwX4JxKJxq3ad2deC1rQEu1T6nyh0fH2
-	 vO18NR0OmkSoup5t/zBua3YzMNtZh+0FSPFfNj/vPti2fC6hm3QIfUd41g3UfQIwEjY3m
-	 QE2/AbioY5fSSP6cSEPoTmqplN+AoI2ktmjp5yFO958uz5BLbcJRXY3dPcmv6Dp/CFeU5
-	 EPVjTx6CPCzQLc5uB3QoK/Wzk2xmHZPHJEAjFuR9dYG0FP+CrN/qMTdSgzlpbcDEwMT+h
-	 6iAQB+GwsV1LVkzc7N8/VVItAGPHw/3xvgzOYr+h3CvGZhoe7rXiE839Lt3ceFUyVSQ==
+	bh=8+ON1Rg8UWx5VF7NoytkCs3Mk42T/Ck9L+aaKOh7K+M=;
+	b=mfbuLq0jEv9hhafDlSLqyxfnATrLmeGeF1w0r5Rwsar/1wGPjL1SGdIKJQtiUvC436q9
+	 uoeKX4pW79uxGlBCb9rk5U4m0NmhKZkkwhTNlCZic0M01wCQOqCzIuWa17oVJdV2fdbft
+	 pFx2awtVhTrAxmKdNzUHJSrb4e3maPPG/0NNTEKfixmBzvE+B1Zoxlv8Ymx9v6H4yx0Ji
+	 1RaEwux1zPwFxUUcAx/BhhkUuXP7wOj7usr7S6Fn45U1YufieRERyt4wJBwEpO3bOsdsF
+	 jdq6EIRM271RtS76RpJP0z+X3GsYXy5xGieYdqXpnaBwdreUTMYhE10Ykec9xvQZWIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="bH1SbJ/T";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=td9QyE23;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C5C4606A333;
-	Mon, 21 Dec 2026 16:04:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C47FD606A336;
+	Mon, 21 Dec 2026 16:04:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bH1SbJ/T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76E8F1F000D9;
-	Mon, 21 Dec 2026 16:04:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=td9QyE23
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF8731F000D9;
+	Mon, 21 Dec 2026 16:04:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869093;
-	bh=gkbXnV6TZXVo0kgGbUQTXpLoQJGnAlZXX7cKaxWKz2I=;
+	s=korg; t=1797869096;
+	bh=8+ON1Rg8UWx5VF7NoytkCs3Mk42T/Ck9L+aaKOh7K+M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bH1SbJ/T7baCWqm/X6X+WPnTnYzFWtxBq5WFSwHv18i3/UJZCuQZUHDUp7I4/l6ak
-	 5tTaM9cB0xq3cGhnYWZvmOIHpNIqRm3yGRff8Iqze7G4072lFIAvcvOa58tSfuFZp6
-	 IlpEhKgw5JBd+RIVQOgSZ3iz7P0oh9hBILpjt+iw=
+	b=td9QyE23iIiCSBqaIGE/cQ+cXcb5NkHGFv7Xr/B3TaRCtFrR4gT9BXOq98Hc0tccf
+	 Qk+p+dIYnR7JTGKTyMBMEXMAoO0UXfsF5yfxUx58oi1YnNVbG3Ew48JqpJjuDelK+z
+	 zxLJekB861B0gk6GIyK+TaVFehAK9Jnq7599nE/k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mark Brown <broonie@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Marc Zyngier <maz@kernel.org>
-Subject: [PATCH 7.3 222/359] KVM: arm64: Handle trapped reads of SCTLR2_EL2
-Date: Mon, 21 Dec 2026 16:52:02 +0100
-Message-ID: <20261221155111.218189995@linuxfoundation.org>
+	Ayush Yaduvanshi <ayush37735@gmail.com>,
+	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 258/359] idpf: fix kernel-doc parameter descriptions
+Date: Mon, 21 Dec 2026 16:52:38 +0100
+Message-ID: <20261221155112.044319769@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,46 +69,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mark Brown <broonie@kernel.org>
+From: Ayush Yaduvanshi <ayush37735@gmail.com>
 
-commit bafb0d70cc7982aff58fb78c08a5c69bf767c812 upstream.
+[ Upstream commit 014d795c73837ea2339a4ea8e8f82c6e959b845d ]
 
-A read of SCTLR2_EL2 from virtual EL2 can trap to the hypervisor for
-local emulation.  The descriptor for it uses access_vm_reg(), which
-is intended to handle writes trapped by HCR_EL2.TVM and calls BUG_ON()
-for a read.
+Remove stale @vport parameter descriptions from
 
-Use access_rw() for SCTLR2_EL2, as is done for SCTLR_EL2, which provides
-a straightforward read path.  For the write path this drops the use of
-kvm_toggle_cache() which checks if cache flushes or disabling of
-HCR_EL2.TVM are required.  The cache state is not managed in SCTLR2_EL2
-so a write to it cannot trigger a flush.  If the caches were already on
-we would delay disabling HCR_EL2.TVM.  Since SCTLR2_EL2 should only be
-present on systems with FEAT_S2FWB this should not occur, but in any
-case it would be a performance rather than correctness issue.
+idpf_rx_desc_rel_all() and idpf_vport_queue_grp_rel_all().
 
-Fixes: 81fbef164766 ("KVM: arm64: Wire up SCTLR2_ELx sysreg descriptors")
-Signed-off-by: Mark Brown <broonie@kernel.org>
-Cc: stable@vger.kernel.org
-Tested-by: Fuad Tabba <fuad.tabba@linux.dev>
-Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
-Link: https://patch.msgid.link/20261128-kvm-arm64-sctlr2-read-v1-1-a72a88a86215@kernel.org
-Signed-off-by: Marc Zyngier <maz@kernel.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Ayush Yaduvanshi <ayush37735@gmail.com>
+Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Link: https://patch.msgid.link/20260925000244.72480-1-ayush37735@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Stable-dep-of: a190340ae1fb ("idpf: fix use-after-free in the PTP auxiliary worker")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/arm64/kvm/sys_regs.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/ethernet/intel/idpf/idpf_txrx.c | 2 --
+ 1 file changed, 2 deletions(-)
 
---- a/arch/arm64/kvm/sys_regs.c
-+++ b/arch/arm64/kvm/sys_regs.c
-@@ -3834,7 +3834,7 @@ static const struct sys_reg_desc sys_reg
- 	EL2_REG_VNCR(VMPIDR_EL2, reset_unknown, 0),
- 	EL2_REG(SCTLR_EL2, access_rw, reset_val, SCTLR_EL2_RES1),
- 	EL2_REG(ACTLR_EL2, access_rw, reset_val, 0),
--	EL2_REG_FILTERED(SCTLR2_EL2, access_vm_reg, reset_val, 0,
-+	EL2_REG_FILTERED(SCTLR2_EL2, access_rw, reset_val, 0,
- 			 sctlr2_el2_visibility),
- 	EL2_REG_VNCR(HCR_EL2, reset_hcr, 0),
- 	EL2_REG(MDCR_EL2, access_mdcr, reset_mdcr, 0),
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_txrx.c b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
+index af3213eae393e..e1dfbb3c94d16 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_txrx.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
+@@ -487,7 +487,6 @@ static void idpf_rx_desc_rel_bufq(struct idpf_buf_queue *bufq,
+ 
+ /**
+  * idpf_rx_desc_rel_all - Free Rx Resources for All Queues
+- * @vport: virtual port structure
+  * @rsrc: pointer to queue and vector resources
+  *
+  * Free all rx queues resources
+@@ -1394,7 +1393,6 @@ static void idpf_rxq_group_rel(struct idpf_q_vec_rsrc *rsrc)
+ 
+ /**
+  * idpf_vport_queue_grp_rel_all - Release all queue groups
+- * @vport: vport to release queue groups for
+  * @rsrc: pointer to queue and vector resources
+  */
+ static void idpf_vport_queue_grp_rel_all(struct idpf_q_vec_rsrc *rsrc)
+-- 
+2.53.0
+
 
 
