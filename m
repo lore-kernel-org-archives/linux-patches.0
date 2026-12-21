@@ -1,62 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873662;
-	b=AYtOWHmwY6q1E0MKI3dRhnbvzLGoamRw7XIPBbd9jrEPXrkcT54Y06sDODh6sraL3Gdz
-	 VshSb8Twi6PtWhagon/EXxTi4pQrL/ErTetSn9SSrlYnl3aKzPwxOx+oJ5KmCpYTGVzdy
-	 6tth9F30PJg4FnHk/DoCFCG9gsX3m8m957tvKCF5gW0USYipGjnwPiL9yxvTlbVw4EXSN
-	 gsMczKJPgaOH47LNhsHsRexiDbexFLK4oZyI9EUjuCvD0IPBPzJkdR/VXzh90aXxkrb/T
-	 SIQmJOQRQVGM5da+ixnHwpcbwa2c/cse8kwbhD4M4gmefPlJqJaP+FWn4sIZb3WYqgQ==
+	t=1797873664;
+	b=KhFORALJkQepyPeJnLXFUjY8BQBTVT665gCQfqQuojb6kPa15Y7nsPaPxAVtnyL5gtOt
+	 F3JHfIQ9gACIdfwqX+ZXQSQOej4X9FDE9lJtOXK2cWKBG5TF941KSmEWARY8CjOk5eMuT
+	 /QJAosxyVXkuo7YaA16FDBzvzh5w8xz3kzuT2U0PJDFmpTDhQJ0du3EDBct2ykjwU0mND
+	 xAtFvk0wV3o/O3uPJ6xdNo1RielH9yRVrDsbON5ClLRqgBCtqrQ8iWlMarM0aUS6O4ZjN
+	 q9fEuc2ebM+GAJY8xXG3pOOe7WlLXNqXJleIpKcz4zzHyuxkbYIN0pciIaaH09JEGiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873662;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873664;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=lC0RClzqwlscD7FpqdquHMoPlQLhIS7Uyqz1bhWz5x8=;
-	b=JL31j+w78Hz+U4t1h7ZwlTnG/bxUAlf1ywtcutDV/XgkDN0HKITLcp6CKmhse1ZKsp8D
-	 ZZvUyoU3rrsQwurezyFcmQpRoa0pqAQ9SWxBs3x8uSV2Ds7PfjskzwWsiDMbVaM+L1p4t
-	 YMymBLE60ysB6ovaJWkrrpsZI1HeVRQ1aHQtdN/DaIS0W+uZoywL1ihDbx8YoHGs/wySh
-	 Gw+nIqxftrk9Z3kkgxBw3rZ8tk6hRNGVsMWjQXY7F56O+AlFd9z28RTBb6W0HFnJ7ttPy
-	 74qqdexbgIglKR6TNWwMcrOZGFew5NsZ/A0kDhCom0mjexle3HPb11dc2qOBJM3OEYA==
+	bh=JMOjcso0c4Mssaq6mF6ciJ8sn6SlsQOlmPxNMzauEow=;
+	b=BvejRncF2cummtp7bBRHnOqBJCMp7+Xh0KKbQ0l7u03JkBqb4UxlPHgXHgT2zA7bGWVT
+	 rH17fSvFW/6Rw8wDa86JGRK1+5oivMrKeY39Ac/XH0hRR5JGDwzdsBcw7PkiB1KeeUiQh
+	 RHrRKg59Y00ykG/AyULCeYZTwaMbwzH91fCIy2+lHOqHxfcm08ymk4nYILcgHxrpLoup7
+	 rA7m0DI7kqfSdAZ9yRtRzl6npThNrG5rOi81oiQYwTviuX748A9DTVErmmwawY5eBbj3m
+	 BuMMs1vBNKjqOUfKEj2JAc2GGVvGvTY6M3JRkHIFj6xCo+kvccZiqX96vkfHV0wLo5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FDoEC5Y9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NP/np9oj";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CCA8607C892;
-	Mon, 21 Dec 2026 17:21:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EEAA60A032F;
+	Mon, 21 Dec 2026 17:21:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FDoEC5Y9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 918D91F000E8;
-	Mon, 21 Dec 2026 17:21:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NP/np9oj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A2C11F000D9;
+	Mon, 21 Dec 2026 17:21:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873661;
-	bh=lC0RClzqwlscD7FpqdquHMoPlQLhIS7Uyqz1bhWz5x8=;
+	s=k20260515; t=1797873664;
+	bh=JMOjcso0c4Mssaq6mF6ciJ8sn6SlsQOlmPxNMzauEow=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FDoEC5Y9OPjVk9wtIF2YpsEYsm2raJ/tqPJ9J+w9t1vuGmOtvaR/PeiuLIJKKiH30
-	 gibxpPZfVJy0iH1RLdCXXGbBTot2DTOgkyJH7fyBoN421NvWAyXJislGcSyGc0a+oO
-	 I7rwE3vo1p2xEnP6A/L51bOle4BAwa4chaxb05VqviJBelELPQXloD6YwYX2sc1Ad6
-	 fxY+ajc5iDKPf9qQPYp09OBxIzPNOPWhdJoTEC6Ek0eezCraO8+4SI6BPhEMWb19hi
-	 4Xiz7QGEW3132ptx4vjkQKfH/RxWYxKRj9hE/P+NMHEViygh3AHZz7AJqEX41vAXMI
-	 lo0ZPgvL/GUCA==
+	b=NP/np9ojWLKR29+BqQ84mhaDxXf5XP1SZgyRt+xeOSLuQMi+0rs2C2sIptw1BBan7
+	 Kg9aiWWZMTAYq2x6sBmTodTKO1m7mAFjIdlSuxgPVu6TPTsbuoGG8eKxLuZvo5cqIh
+	 p501cdY9/zk72jovxC72RGKqwcCMNc8bdgqe0XWTli46kb3M1NSBgVMimcuMn3OHTR
+	 1S1MoX4RwCT/cdHOsIARpq61B7fqtyM6hbVlaOhdbZPjDtvH3+lMHEYMNrtRRZMvC1
+	 h77owjL2k8BPiYx3b+r6bLJCl8KRjz+3/cGtNxIQl+z6PZyq660Zy6RrQsQohI0CWP
+	 M6sUU0guHp0fQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jan Hoffmann <jan@3e8.eu>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Austin Zheng <Austin.Zheng@amd.com>,
+	Dillon Varone <dillon.varone@amd.com>,
+	Ray Wu <ray.wu@amd.com>,
+	Dan Wheeler <daniel.wheeler@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	linux@armlinux.org.uk,
-	hkallweit1@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
+	harry.wentland@amd.com,
+	sunpeng.li@amd.com,
+	Rodrigo.Siqueira@amd.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] net: sfp: add quirk for XikeStor SKT-2.5G-100M
-Date: Mon, 21 Dec 2026 11:52:48 -0500
-Message-ID: <20261221171316.1184659-253-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Set DISPCLK per surface in DML
+Date: Mon, 21 Dec 2026 11:52:49 -0500
+Message-ID: <20261221171316.1184659-254-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,366 +80,297 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jan Hoffmann <jan@3e8.eu>
+From: Austin Zheng <Austin.Zheng@amd.com>
 
-[ Upstream commit a9e94a7faa5691ca4fc48e27eebb5d42fde00e2a ]
+[ Upstream commit cc1c906e862ce9a2f8ede537493858f8640c25e8 ]
 
-This 2.5G copper SFP module contains a RTL8221B-VB-CG PHY which can be
-accessed using Rollball protocol.
+[Why & How]
+Always set DISPCLK per surface.
 
-Add a SFP quirk to enable Rollball protocol. It includes a small delay
-to avoid unnecessary attempts at reading PHY registers before the
-module is ready.
-
-Note: The RTL8221B PHY in this module becomes stuck in a broken state
-after attempting to read some registers on MMD 30 while it has already
-established a link (this is a general issue with this PHY which happens
-when it is configured for rate adaptation mode). This includes the
-registers 2/3/8 which are read by "get_phy_c45_ids" during PHY probing.
-However, the PHY takes about 4 seconds to establish a link after reset,
-so in practice any host that supports TX_DISABLE should be unaffected,
-as that puts the PHY into reset.
-
-Signed-off-by: Jan Hoffmann <jan@3e8.eu>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Link: https://patch.msgid.link/20260920192632.72729-2-jan@3e8.eu
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Reviewed-by: Dillon Varone <dillon.varone@amd.com>
+Signed-off-by: Austin Zheng <Austin.Zheng@amd.com>
+Signed-off-by: Ray Wu <ray.wu@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `a9e94a7faa56` to the checked-out **Linux v7.3.6** tree
-(`1a0388846138`). The tree already supports both the RollBall transport
-and the RTL8221B-VB-CG PHY. What it lacks is the EEPROM match that
-connects them for this particular module. The patch applies cleanly, the
-patched SFP object compiles, and a focused test verified the match and
-both timing settings.
+**Backport `cc1c906e862ce` to the checked-out Linux v7.3.6 tree.** When
+output data merger (ODM) validation rejects a display configuration, the
+local code replaces the surface’s calculated display clock with zero.
+DCN6 continues calculating timing before it acts on the rejection. In a
+single-plane configuration without writeback, that zero reaches a
+floating-point division **before** the prefetch code checks for zero.
+The patch preserves the calculated clock and the independent rejection
+flag. [Clock assignment](/home/sasha/linux-cve/drivers/gpu/drm/amd/displ
+ay/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_display_pipe.c:651
+) · [Clock aggregation](/home/sasha/linux-cve/drivers/gpu/drm/amd/displa
+y/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_mode_support.c:1124
+) · [Timing arithmetic](/home/sasha/linux-cve/drivers/gpu/drm/amd/displa
+y/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_dchub.c:2658)
 
-The main limitation is hardware-specific. On a host that can reset the
-module through `TX_DISABLE`, the one-second initial wait leaves time to
-probe before the author’s observed link-up time of about four seconds.
-If the PHY already has link when probed, it can still enter a state that
-requires a hardware reset. [Author’s hardware observations](https://lore
-.kernel.org/netdev/64e712bb-4c2a-4738-9f99-7c8496e2d4d9@3e8.eu/)
+### Phase 1 — Commit message
 
-### Phase 1 — Commit message forensics
+- **1.1 Record:** Subsystem `drm/amd/display`. Action `Set`. The stated
+  intent is to return the required DISPCLK for every surface.
+- **1.2 Record:** `Reviewed-by: Dillon Varone <dillon.varone@amd.com>`,
+  `Signed-off-by: Austin Zheng <Austin.Zheng@amd.com>`, `Signed-off-by:
+  Ray Wu <ray.wu@amd.com>`, `Tested-by: Dan Wheeler
+  <daniel.wheeler@amd.com>`, `Signed-off-by: Alex Deucher
+  <alexander.deucher@amd.com>`. These are all five trailers.
+- **1.3 Record:** The body says only “Always set DISPCLK per surface.”
+  It identifies no symptom, reproducer, affected version, or root cause.
+- **1.4 Record:** This is a correctness fix. Its significance comes from
+  the caller continuing to use the numeric output after validation
+  fails.
 
-- **1.1 Record:** The subsystem is `net: sfp`, the action is `add`, and
-  the intent is to select the correct PHY access protocol and startup
-  delay for the XikeStor SKT-2.5G-100M.
-- **1.2 Record:** The complete trailers, in order, are `Signed-off-by:
-  Jan Hoffmann <jan@3e8.eu>`, `Reviewed-by: Andrew Lunn
-  <andrew@lunn.ch>`, `Link:
-  https://patch.msgid.link/20260920192632.72729-2-jan@3e8.eu`, and
-  `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. There are no
-  `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or `Cc` trailers.
-  [Original submission](https://patch.msgid.link/20260920192632.72729-2-
-  jan@3e8.eu)
-- **1.3 Record:** The author identifies two hardware behaviors. The
-  module takes time to respond to RollBall commands, and its rate-
-  adapting PHY can get stuck if Clause 45 discovery reads certain MMD 30
-  registers after link-up. The message names no affected kernel release
-  and reports no kernel crash. [Original
-  submission](https://lists.openwall.net/netdev/2026/09/20/260)
-- **1.4 Record:** This is an explicit hardware workaround. Its practical
-  benefit is PHY discovery and management on the named module. The
-  evidence establishes that benefit without assuming that all packet
-  forwarding failed before the patch.
+### Phase 2 — Diff
 
-### Phase 2 — Diff analysis
-
-- **2.1 Record:** Only `drivers/net/phy/sfp.c` changes, with 15
-  insertions and zero deletions. One hunk adds
-  `sfp_fixup_xikestor_2_5g()`. The other adds one entry to
-  `sfp_quirks[]`. No existing function body changes.
-- **2.2 Record:** Before the patch, the XikeStor identifier matches no
-  quirk. Generic EEPROM decoding can select ordinary Clause 45, Marvell
-  Clause 22, or no MDIO transport. After the patch, the matching module
-  selects `MDIO_I2C_ROLLBALL`, waits 1,000 ms after TX enable before the
-  first probe opportunity, and uses a 1,000 ms retry interval on
-  `-ENODEV`. Both generic timing defaults are 50 ms. [Protocol
-  selection](/home/sasha/linux-cve/drivers/net/phy/sfp.c:2661) · [Probe
-  timing](/home/sasha/linux-cve/drivers/net/phy/sfp.c:2894)
-- **2.3 Record:** The bug category is hardware interoperability. The
-  generic path cannot select the module’s RollBall transport. The new
-  callback sets the transport and timing on the existing per-socket
-  `struct sfp`. [RollBall helper](/home/sasha/linux-
-  cve/drivers/net/phy/sfp.c:412)
-- **2.4 Record:** The vendor and part must both match after EEPROM
-  padding is trimmed. The callback adds no allocation, locking, or
-  direct register access. The material risk is confined to the matching
-  hardware, where enabling PHY discovery can expose the documented post-
-  link PHY fault. [Quirk matcher](/home/sasha/linux-
-  cve/drivers/net/phy/sfp.c:642) · [Hardware discussion](https://lore.ke
-  rnel.org/netdev/64e712bb-4c2a-4738-9f99-7c8496e2d4d9@3e8.eu/)
+- **2.1 Record:** One file, `dml2_core_dcn5_calcs_display_pipe.c`, one
+  function, `dcn5_calculate_odm_mode()`, one insertion and one deletion.
+- **2.2 Record:** The sole hunk replaces `success ? DISPCLKRequired : 0`
+  with `DISPCLKRequired`. Successful candidates already received that
+  value. Failed candidates now receive it alongside a false support
+  flag.
+- **2.3 Record:** The bug is a logic error in an output parameter.
+  `dcn5_calculate_odm_constraints()` assigns a clock for every switch
+  branch, including the default. `dcn5_validate_odm_mode()`
+  independently checks clock, pipe, timing, compression, and mode
+  constraints. A failed check does not invalidate the calculated
+  requirement. [Constraint calculation and
+  validation](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_
+  0/dml21/src/dml2_core/dml2_core_dcn5_calcs_display_pipe.c:449)
+- **2.4 Record:** Regression risk is low. The change introduces no new
+  computation, alters no validation predicate, and preserves the chosen
+  ODM mode and pipe count. The isolated test below verified those
+  outputs for both acceptance and rejection.
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the generic protocol choice to
-  `e85b1347ace6`, present by v6.1-rc1. The configurable RollBall retry
-  interval (`2f3ce7a56c6e`) and per-module initial wait (`e9301af385e7`)
-  were present by v6.8-rc1. These dates establish the machinery’s
-  provenance. A first affected release for this particular product could
-  not be established.
-- **3.2 Record:** No `Fixes` target exists to follow. The evidence
-  identifies a missing product entry, with no identified commit that
-  removed working XikeStor support.
-- **3.3 Record:** Local history includes the HORACO RollBall quirk
-  (`1bb028baab54`) and the revert of an early bridge probe
-  (`b521003c27eb`). The revert documents genuine RollBall modules
-  failing discovery when probed too early. The XikeStor change fits the
-  existing per-module timing mechanism and stands alone.
-- **3.4 Record:** Hoffmann previously contributed the ZOERAX SFP quirk
-  (`911e2c050963`) and a Realtek 2.5G PHY in-band capability fix
-  (`8744b63e8a9a`). `MAINTAINERS` identifies Russell King as SFP
-  maintainer and reviewer Andrew Lunn as an Ethernet PHY Library
-  maintainer. [SFP maintainership](/home/sasha/linux-
-  cve/MAINTAINERS:24913) · [PHY maintainership](/home/sasha/linux-
-  cve/MAINTAINERS:9760)
-- **3.5 Record:** Every required code element exists locally, including
-  the RollBall helper, timing fields, exact-match macro, MDIO-over-I²C
-  implementation, and Realtek Clause 45 PHY match. No prerequisite
-  cherry-pick was identified. [MDIO transport](/home/sasha/linux-
-  cve/drivers/net/mdio/mdio-i2c.c:487) · [Realtek PHY
-  match](/home/sasha/linux-
-  cve/drivers/net/phy/realtek/realtek_main.c:2825)
+- **3.1 Record:** Blame attributes the conditional assignment to
+  `7f7d7ea1fa515`, “drm/amd/display: Add new sources for DCN6.” That
+  commit added the file and first appeared in the v7.3 development
+  cycle.
+- **3.2 Record:** There is no `Fixes:` trailer to follow. An ancestry
+  check independently confirmed that the introducing commit is in local
+  `HEAD`.
+- **3.3 Record:** The introducing commit is the only commit in the local
+  history of the changed file. The upstream file history through the
+  candidate contains the introduction and this one-line change.
+- **3.4 Record:** Austin Zheng is a listed AMD Display Core DML
+  maintainer. His local display history includes `2c5f15ee2c760`, “Fix
+  number of opp,” and `db2373ad05d41`, “Fix presentation of Z8
+  efficiency.” [DML maintainers](/home/sasha/linux-cve/MAINTAINERS:1121)
+- **3.5 Record:** No prerequisite was identified. The complete local
+  file is byte-identical to the candidate’s parent, and the patch refers
+  only to existing variables.
 
-### Phase 4 — Mailing-list investigation
+### Phase 4 — Mailing list
 
-- **4.1 Record:** `b4 dig` matched the submission by patch ID. It found
-  one revision, v1, and a six-message thread. Lunn gave `Reviewed-by`
-  and asked whether the broader fault could be fixed in the PHY driver.
-  Hoffmann explained that the problematic access occurs during
-  identification, before driver attachment. The thread contains no NAK,
-  replacement revision, or stable nomination. [Review](https://lore.kern
-  el.org/netdev/b4a42595-295e-456b-82a0-91076f72407d@lunn.ch/) ·
-  [Author’s reply](https://lore.kernel.org/netdev/64e712bb-4c2a-4738-
-  9f99-7c8496e2d4d9@3e8.eu/)
-- **4.2 Record:** `b4 dig -w` confirmed that King, Lunn, Heiner
-  Kallweit, David S. Miller, Eric Dumazet, Jakub Kicinski, Paolo Abeni,
-  `netdev`, and `linux-kernel` were included. Lunn supplied the review.
-  [Submission headers](https://lists.openwall.net/netdev/2026/09/20/260)
-- **4.3 Record:** The commit link leads to the submission. The author’s
-  follow-up supplies firsthand hardware evidence: affected reads
-  returned `0xdead`, and hardware reset was needed for recovery. The
-  thread establishes one experimenter. An independent tester and the
-  number of affected installations remain unverified. [Hardware
-  report](https://lists.openwall.net/linux-kernel/2026/09/22/2886)
-- **4.4 Record:** This was a single-patch submission. The discussion
-  references a separate OpenWrt workaround that changes generic PHY
-  identification. The XikeStor callback has no dependency on that
-  change. [OpenWrt change](https://github.com/openwrt/openwrt/commit/88d
-  cd8c303b688b344c8f22c24df6a49f6b6b707)
-- **4.5 Record:** I found no stable-specific discussion through searches
-  for the part number or the RTL8221B/MMD 30 issue. The stable archive
-  returned HTTP 404 for those queries and returned two messages for a
-  known v7.3.6 control query. This establishes a search result, not an
-  exhaustive absence of discussion.
+- **4.1 Record:** The archived submission is `[PATCH 29/40]`, posted
+  September 2, 2026. Its patch ID matches the commit. The amd-gfx exact-
+  subject search returned one posting. The 42-message thread contains no
+  direct reply or objection to patch 29 and no request to revise it.
+  [Original posting](https://lore.kernel.org/amd-
+  gfx/20260902050411.3473916-30-ray.wu@amd.com/)
+- **4.2 Record:** Ray Wu sent it to `amd-gfx`, copying display
+  maintainers Harry Wentland and Leo Li, author Austin Zheng, reviewer
+  Dillon Varone, and tester Dan Wheeler, among others. Wheeler reported
+  series testing on four systems, two APUs and two discrete GPUs. His
+  report does not identify a test of this specific rejection path.
+  [Series test report](https://mail-archive.com/amd-
+  gfx@lists.freedesktop.org/msg151054.html)
+- **4.3 Record:** The commit has no `Reported-by:` or bug-report link.
+  The submission and thread yielded no incident report or affected-user
+  count.
+- **4.4 Record:** This was part of AMD’s 40-patch display series. The
+  posted diff and local applicability check establish that this change
+  can stand alone. [Series cover letter](https://mail-archive.com/amd-
+  gfx@lists.freedesktop.org/msg150486.html)
+- **4.5 Record:** Stable-archive searches for the subject and for the
+  helper/output names returned no matches. I found no stable-specific
+  rationale or objection.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-- **5.1 Record:** `sfp_fixup_xikestor_2_5g()` is the sole new function.
-  Its only reference in the patched driver is the XikeStor table entry.
-- **5.2 Record:** `sfp_sm_module()` calls `sfp_sm_mod_probe()` on the
-  module-probe timeout. That function looks up the EEPROM identifiers
-  and invokes `quirk->fixup(sfp)` under `st_mutex`. This is module
-  initialization in timed work. [Module probe](/home/sasha/linux-
-  cve/drivers/net/phy/sfp.c:2773) · [Callback
-  dispatch](/home/sasha/linux-cve/drivers/net/phy/sfp.c:2686)
-- **5.3 Record:** The callback calls `sfp_fixup_rollball()` and
-  `msecs_to_jiffies()`. Later, `sfp_sm_probe_for_phy()` uses logical PHY
-  address 17 and Clause 45 for RollBall. `get_phy_device()` invokes
-  `get_phy_c45_ids()` before `sfp_sm_probe_phy()` registers and attaches
-  the PHY. Local code confirms that vendor-MMD discovery can read
-  register 8 and then ID registers 2 and 3. [SFP
-  probe](/home/sasha/linux-cve/drivers/net/phy/sfp.c:2105) · [Clause 45
-  discovery](/home/sasha/linux-cve/drivers/net/phy/phy_device.c:955)
-- **5.4 Record:** A module present at socket probe or detected by the
-  threaded IRQ or poller enters the insertion state machine. With the
-  network device up, TX enable and the timer lead to PHY discovery. One
-  verified administrative path is `mvneta_open()` → `mvneta_start_dev()`
-  → `phylink_start()` → `sfp_upstream_start()` → `sfp_start()`.
-  [Insertion detection](/home/sasha/linux-
-  cve/drivers/net/phy/sfp.c:3186) · [Interface open](/home/sasha/linux-
-  cve/drivers/net/ethernet/marvell/mvneta.c:4584) · [Socket
-  start](/home/sasha/linux-cve/drivers/net/phy/sfp-bus.c:541)
-- **5.5 Record:** Turris modules use the existing RollBall helper. FS
-  modules use a four-second initial wait. The XikeStor-specific one-
-  second setting accounts for the author’s observation that this PHY can
-  already have link at around four seconds. [Sibling
-  quirks](/home/sasha/linux-cve/drivers/net/phy/sfp.c:540) · [Author’s
-  timing observations](https://lore.kernel.org/netdev/64e712bb-4c2a-
-  4738-9f99-7c8496e2d4d9@3e8.eu/)
+- **5.1 Record:** `dcn5_calculate_odm_mode()` is the only modified
+  function.
+- **5.2 Record:** There are three direct calls.
+  `dcn5_ms_calculate_odm_mode_per_plane()` calls it twice to evaluate
+  cases with and without display stream compression.
+  `dcn6_ms_calculate_odm_mode()` calls it once per plane and records ODM
+  failure separately. [DCN5 calls](/home/sasha/linux-cve/drivers/gpu/drm
+  /amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_funcs_mode_s
+  upport.c:649) · [DCN6 call](/home/sasha/linux-cve/drivers/gpu/drm/amd/
+  display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_mode_suppor
+  t.c:872)
+- **5.3 Record:** The helper computes clocks for the candidate combine
+  ratios, selects the ODM mode, calculates its constraints, and
+  validates it. Downstream, DCN6 takes the maximum of writeback and per-
+  surface requirements. A zero aggregate survives clock adjustment.
+  Prefetch then calls the timing helper, which evaluates `3 / Dispclk`
+  and passes the result into timing arithmetic that includes conversion
+  to an integer. The explicit zero-clock check occurs later. [Clock
+  adjustment](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_
+  0/dml21/src/dml2_cga/dml2_cga_dcn6.c:58) · [Timing
+  call](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/dml2
+  1/src/dml2_core/dml2_core_dcn5_calcs_dchub.c:2764) · [Later zero
+  check](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/dml
+  21/src/dml2_core/dml2_core_dcn5_calcs_dchub.c:2845)
+- **5.4 Record:** The verified userspace entry is DRM atomic
+  modesetting. AMD’s atomic check calls `dc_validate_global_state()`.
+  DCN6’s bandwidth callback enters DML2.1, whose DCN6 validator runs ODM
+  calculation and prefetch before the final ODM support check. The
+  atomic ioctl requires DRM master access. [Atomic
+  check](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:6548) · [DCN6
+  callback](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/resourc
+  e/dcn60/dcn60_resource.c:1920) · [ODM rejection](/home/sasha/linux-cve
+  /drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_d
+  cn6_funcs_mode_support.c:3334) · [Ioctl
+  permissions](/home/sasha/linux-cve/drivers/gpu/drm/drm_ioctl.c:714)
+- **5.5 Record:** The separate DCN4 implementation also conditionally
+  returns zero. This patch does not modify it. The recommendation rests
+  on the traced DCN6 path. [DCN4 assignment](/home/sasha/linux-cve/drive
+  rs/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_ca
+  lcs.c:4268)
 
-### Phase 6 — Local-tree applicability
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, consistent with
-  the Makefile. Both the `HEAD` and working-copy versions of `sfp.c`
-  have blob ID `2ec91466acdf3a4dc7caaaf580377668fda68893`, exactly the
-  candidate’s parent blob. The target tree therefore has the precise
-  pre-fix behavior.
-- **6.2 Record:** `git apply --check --verbose` passed without
-  adjustments. The patched `sfp.o` compiled against the checkout’s
-  prepared v7.3.6 x86-64 headers with SFP-related build defines enabled.
-  `nm` confirmed the new callback in the object.
-- **6.3 Record:** The local table, scoped history searches, and a
-  baseline lookup test found no equivalent XikeStor fix. The existing
-  RTL8221B-VB-CG PHY driver supports the chip once discovered. Transport
-  selection happens earlier. [Local quirk table](/home/sasha/linux-
-  cve/drivers/net/phy/sfp.c:635) · [Realtek driver](/home/sasha/linux-
-  cve/drivers/net/phy/realtek/realtek_main.c:3265)
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, commit
+  `1a0388846138e`. The Makefile confirms `7.3.6`. The conditional
+  assignment is present at line 651.
+- **6.2 Record:** Both worktree and index `git apply --check` passed. No
+  adjustment is needed.
+- **6.3 Record:** The local helper still returns zero on rejection, and
+  its DCN6 consumer still reaches the timing calculation. File history
+  and direct inspection found no equivalent fix.
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **IMPORTANT**, with hardware-specific reach. The code
-  belongs to networking’s SFP socket and Ethernet PHY support.
-- **7.2 Record:** The last 20 local `drivers/net/phy` commits show
-  active maintenance across PHY drivers, phylink, and SFP. The `sfp.c`
-  history includes device quirks, timing changes, and resource fixes.
+- **7.1 Record:** **IMPORTANT, hardware-specific.** This is AMD display
+  mode validation. The local hardware mapping selects the affected DCN6
+  implementation for `DCN_VERSION_6_0`. [Project
+  mapping](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/d
+  ml21/dml21_translation_helper.c:45)
+- **7.2 Record:** The wider subsystem is active. The latest 20 local AMD
+  display commits include clock, writeback, and timing fixes. The
+  changed helper file itself has had no local edits since introduction.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Affected users have the matching copper SFP, kernel
-  SFP cage support, and a host I²C adapter capable of RollBall
-  transfers. The local MDIO implementation requires full I²C
-  functionality for this protocol. [SFP
-  configuration](/home/sasha/linux-cve/drivers/net/phy/Kconfig:73) ·
-  [Adapter capability check](/home/sasha/linux-
-  cve/drivers/net/mdio/mdio-i2c.c:445)
-- **8.2 Record:** The missing transport selection matters during
-  ordinary initialization of that module. The separate PHY fault is
-  timing-dependent and requires the relevant link and PHY mode.
-  Administrative interface-up is reachable through rtnetlink with
-  `CAP_NET_ADMIN`. No unprivileged software-only trigger was verified.
-  [Rtnetlink permission check](/home/sasha/linux-
-  cve/net/core/rtnetlink.c:7068) · [PHY conditions](https://lore.kernel.
-  org/netdev/64e712bb-4c2a-4738-9f99-7c8496e2d4d9@3e8.eu/)
-- **8.3 Record:** **MEDIUM** for loss of PHY discovery and management on
-  the affected module. A post-link probe can have a more serious device-
-  local consequence requiring hardware reset. A kernel crash, data
-  corruption, security impact, or universal loss of connectivity was not
-  established.
-- **8.4 Record:** **High benefit for this module, low overall regression
-  risk.** The exact match confines the protocol and timing changes. The
-  principal residual risk is on a matching host that cannot reset the
-  PHY through `TX_DISABLE`, or where discovery otherwise occurs after
-  link-up. The one-second wait gives the normal reset path time to
-  probe. It provides no hard deadline.
+- **8.1 Record:** The verified population is AMD DCN6.0 display users
+  with the floating-point Display Core code enabled. DCN6.0 enables DML2
+  and DML2.1 in its driver defaults. [Build
+  configuration](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/Makefile:27) · [DCN6
+  defaults](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/resourc
+  e/dcn60/dcn60_resource.c:649)
+- **8.2 Record:** ODM validation must fail for a plane. The zero-divisor
+  case additionally requires that no other plane or writeback supply a
+  positive clock. A single-plane candidate without writeback satisfies
+  that second condition. Field frequency is unknown.
+- **8.3 Record:** **MEDIUM on verified evidence.** The old code supplies
+  a zero divisor to display timing arithmetic and can subsequently flag
+  a prefetch failure for the already-rejected candidate. A kernel crash,
+  blank screen, or security impact was not established. [Prefetch result
+  handling](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/
+  dml21/src/dml2_core/dml2_core_dcn6_funcs_mode_support.c:2846)
+- **8.4 Record:** **Moderate benefit, low risk.** The fix removes a
+  concrete arithmetic error from modeset validation. The independent ODM
+  failure flag continues to disqualify an unsupported candidate.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-- **9.1 Record:** Evidence for backporting includes the verified missing
-  transport selection, the author’s hardware observations, PHY
-  maintainer review, exact device match, identical source preimage,
-  successful object build, and passing lookup and timing tests. The
-  concern is the documented post-link PHY fault. Runtime behavior on
-  this checkout with physical XikeStor hardware, especially without
-  `TX_DISABLE`, and the size of the affected population remain
-  unverified.
-- **9.2 Record:** The six requested stable criteria are assessed below.
-  The checked-out rules explicitly include hardware quirks. [Local
-  stable-kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8)
+- **9.1 Record:** Evidence for backporting includes the reachable
+  arithmetic error, a one-line correction, a clean apply, independent
+  review, and testing. The limiting evidence is that the candidate is
+  already unsupported when the value changes and no hardware incident
+  was reported. The downstream calculation still executes, which makes
+  the correction worthwhile.
+- **9.2 Record:** The six requested criteria are assessed below. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:8)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Reviewed implementation,
-author’s hardware observations, local object build, and focused
-behavioral test. Local testing covered software behavior only. |
-| Fixes a real user-affecting bug | PASS | The baseline lookup misses
-the module, and none of the generic branches selects its RollBall
-transport. |
-| Important issue | PASS | Device-specific loss of PHY management
-qualifies under the hardware-quirk rule. |
-| Small and contained | PASS | One file, 15 added lines, 33 diff lines
-including standard context and headers. |
-| No new feature or API | PASS | Reuses an existing transport, PHY
-driver, timer fields, and quirk interface. |
-| Applies to the local tree | PASS | Identical preimage, clean
-application check, successful object compilation. |
+| Obviously correct and tested | PASS | Clock assigned on every branch.
+Isolated before/after test and upstream series testing. |
+| Fixes a real bug affecting users | PASS | The modesetting validation
+path can consume a fabricated zero clock. |
+| Important enough for stable | PASS | Prevents division by zero and
+invalid timing arithmetic during validation. |
+| Small and contained | PASS | One assignment in one function. |
+| No new feature or API | PASS | Existing output parameter and support
+flag retain their roles. |
+| Applies to this tree | PASS | Exact parent blob and successful dry
+runs. |
 
-- **9.3 Record:** The applicable exception is a vendor- and model-
-  specific hardware workaround in an existing driver.
-- **9.4 Record:** The verified management benefit and exact scope
-  justify the backport to v7.3.6. The broader PHY identification issue
-  remains relevant to hosts that cannot establish the expected reset
-  timing.
+- **9.3 Record:** No exception category applies. This qualifies as an
+  ordinary correctness fix.
+- **9.4 Record:** The verified arithmetic error and low regression risk
+  justify backporting to v7.3.6.
 
 ### Verification
 
-- **Phase 1:** Located the original commit by a path-limited subject
-  search on local `origin/master` and read its complete message. The
-  older local `master` search had no match. Confirmed mainline ancestry
-  with `git merge-base --is-ancestor`.
-- **Phase 2:** Checked `git show --numstat`, both diff hunks, context-
-  inclusive size, and `git show --check`. Read the defaults, helpers,
-  matcher, and timer consumers in the checkout.
-- **Phase 3:** Ran line-limited `git blame`, release-tag ancestry
-  checks, path-limited file and author histories, and helper-name
-  searches. Read the related bridge-probe revert, earlier device quirks,
-  and `MAINTAINERS`.
-- **Phase 4:** Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes and
-  read all six messages. Checked the linked OpenWrt change, list-scoped
-  searches, and the positive control. Direct lore web and Atom requests
-  failed to retrieve the pages. The b4 mailbox and public list mirrors
-  supplied the original discussion.
-- **Phase 5:** Semcode was unavailable. Traced callers and callees in
-  the SFP driver, sfp-bus, phylink, mvneta, MDIO-over-I²C, and PHY core.
-  Checked the register numbers against the local UAPI headers.
-- **Phase 6:** Verified the tag, Makefile version, source blobs, clean
-  application, and prepared-header release. Compiled a temporary patched
-  object and inspected its symbols. A host-side test exercised the
-  actual baseline and patched tables, matcher, and relevant callbacks,
-  with hardware I/O absent and timer conversion stubbed. It passed for
-  space- and NUL-padded IDs, wrong vendor, shorter and longer part
-  numbers, the existing Turris entry, and both XikeStor timing values.
-  The checkout’s `sfp.c` remained unchanged.
-- **Phases 7–9:** Checked the latest 20 subsystem commits, Kconfig
-  dependencies, adapter capability checks, interface-up permissions,
-  hardware evidence, and local stable rules. Initial sandbox launches
-  failed because `/tmp` had exhausted its inodes. The repository checks
-  were rerun successfully. No physical-module test or independent end-
-  to-end result was verified.
+| Phase | Actions and results |
+|---|---|
+| 1 | Matched the subject and supplied patch to `cc1c906e862ce`. `git
+show --format=fuller` confirmed the body, author, committer, and five
+trailers. |
+| 2 | `git show --stat --patch` confirmed the single hunk. Read the
+constraint switch, validation returns, and all four output assignments.
+|
+| 3 | Line-limited blame, file-scoped history, author history,
+`MAINTAINERS`, and ancestry checks established the introduction and
+maintainer role. The introducing commit is in v7.3-rc1 and local `HEAD`,
+and predates neither the file nor the v7.3 development cycle. |
+| 4 | `b4 dig` and its separate `-a` and `-w` searches returned archive
+server errors. Direct Lore access also failed. Recovered the raw posting
+and 42-message thread from a public-inbox mirror. The posted and
+committed diffs have identical patch ID
+`dbd8d517cbd4c0d875a729f059f38dcf31aba2c1`. Checked recipients, replies,
+series testing, revisions, and the stable archive. |
+| 5 | No semcode tool was available. Source searches and function reads
+traced all three calls, DCN6 dispatch, aggregation, zero-preserving
+adjustment, prefetch timing, integer conversion, and final rejection.
+Checked DCN4 separately. |
+| 6 | `git describe`, Makefile inspection, blob comparison, scoped
+history, and dry runs verified v7.3.6 and clean applicability. The local
+preimage is `83098c1fa50b7`. |
+| 7 | Read hardware mapping, build configuration, DCN6 defaults, and the
+latest 20 commits under `drivers/gpu/drm/amd/display`. |
+| 8 | Compiled the extracted ODM helper and its calculation dependencies
+before and after the change. A supported 148.5 MHz case returned 148.5
+MHz in both builds. A rejected case returned 0 MHz before and 148.5 MHz
+after. Both builds agreed on support status, ODM mode, and pipe count.
+The first harness compile omitted the math header’s `isNaN` macro.
+Including the source definition resolved it, and both tests passed. |
+| 9 | Compared the findings with the checked-out stable rules.
+**Unverified:** hardware failure symptoms, field frequency, and whether
+upstream hardware testing exercised this exact branch. The local test
+covered the helper, not a full kernel build or hardware modeset. |
 
 **YES**
 
- drivers/net/phy/sfp.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ .../dml21/src/dml2_core/dml2_core_dcn5_calcs_display_pipe.c     | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/phy/sfp.c b/drivers/net/phy/sfp.c
-index 2ec91466acdf3..6bbb02117217a 100644
---- a/drivers/net/phy/sfp.c
-+++ b/drivers/net/phy/sfp.c
-@@ -432,6 +432,19 @@ static void sfp_fixup_rollball_wait4s(struct sfp *sfp)
- 	sfp->module_t_wait = msecs_to_jiffies(4000);
- }
- 
-+static void sfp_fixup_xikestor_2_5g(struct sfp *sfp)
-+{
-+	sfp_fixup_rollball(sfp);
-+
-+	/* This module does not immediately respond to Rollball commands. Add
-+	 * a small delay to avoid unnecessary PHY access attempts. Note that
-+	 * the delay should not be too long, as the RTL8221B-VB-CG PHY inside
-+	 * breaks when reading some registers from MMD 30 if it has already
-+	 * established a link (which takes about 4 seconds after reset).
-+	 */
-+	sfp->module_t_wait = msecs_to_jiffies(1000);
-+}
-+
- static void sfp_fixup_fs_10gt(struct sfp *sfp)
- {
- 	sfp_fixup_10gbaset_30m(sfp);
-@@ -636,6 +649,8 @@ static const struct sfp_quirk sfp_quirks[] = {
- 	SFP_QUIRK_F("Turris", "RTSFP-10", sfp_fixup_rollball),
- 	SFP_QUIRK_F("Turris", "RTSFP-10G", sfp_fixup_rollball),
- 
-+	SFP_QUIRK_F("XikeStor", "SKT-2.5G-100M", sfp_fixup_xikestor_2_5g),
-+
- 	SFP_QUIRK_S("ZOERAX", "SFP-2.5G-T", sfp_quirk_oem_2_5g),
- };
- 
+diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_display_pipe.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_display_pipe.c
+index 83098c1fa50b7..d5ceb5d803f35 100644
+--- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_display_pipe.c
++++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_display_pipe.c
+@@ -648,7 +648,7 @@ void dcn5_calculate_odm_mode(
+ 	*ODMMode = DecidedODMMode;
+ 	*TotalAvailablePipesSupport = success;
+ 	*NumberOfDPP = NumberOfDPPRequired;
+-	*RequiredDISPCLKPerSurface = success ? DISPCLKRequired : 0;
++	*RequiredDISPCLKPerSurface = DISPCLKRequired;
+ #ifdef __DML_VBA_DEBUG__
+ 	DML_LOG_VERBOSE("DML::%s: ODMMode = %d\n", __func__, *ODMMode);
+ 	DML_LOG_VERBOSE("DML::%s: NumberOfDPP = %d\n", __func__, *NumberOfDPP);
 -- 
 2.53.0
 
