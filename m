@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873208;
-	b=XQYXs2CcSBb4c/xt6AmkU1TQCvTq9XWhE64Uuqh64ogTg8mpNrFbQbLuZew9FOImcWPj
-	 JCt9L0zEf17bWviJem2AJUEyHicUFOBZpVpMmTZIz7UJIwFELhDEf3rYDuLgXSjSstHcM
-	 CttTa7zDiZQ+w3RXHYJzFMkoaXFL2xPb3onXPULPHtP0fpJnO0c0DTs1FbQspC3mrvxAF
-	 Uy70yCnij4mbKFSnohh333tyqEQibsDwpSVmHYnpPIl/i5CVKCnsUUQz3iChq6SZZC5m8
-	 +nPUZ+p4pkxD+WT+tvZ1C8d8Qq41A/2Llyz6hqm53RNC1Atq4q8r9kWEV3DNJmjdfZw==
+	t=1797873210;
+	b=gZeGKgcMbUR/yf5Nx3KWte5cSPOHdwfOC1TAWlJm95L9eXus0/kzg5sTEnXaWw4m/j3O
+	 plQ/3i3U6JeqLVcAk0xd+nFGmlJ8zztiDMIDUPSf4/zV7GAfccTR7ZPgM7YShHF1gW/Na
+	 n4869VDPsk/KrVhDiTYVwLUeWE7DDbIrenE/6LL13F6p99nfHaLozrKl3k/Af1SceIdsH
+	 Iqf6rpMA+qfBYKQJR7uVniKLAokwfEGe9vyT1cMhK4p//ms0j942X+rD2/pZWHhp2IPpi
+	 SWod4BJ//pMAT93b9u9ykfXkqhQgOaEJhgTXHgHpoglGnnPgf2i4/z77edcrM+64QwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873208;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873210;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=l2EjdCwvFJf01vkEdP0nO+s5CoYHNyad60sxNioPW64=;
-	b=2BYpVuTZKmKUX1d8xm6OUcgOwQt9TUGWNc+L0487xEFV1mxMMioL5wGZvtg953bvx6Qe
-	 0j1DtQXZXoFRAsTxfUcXKvQTqz7iUmHn3ohM15bc8eU8N50uuXDYD0bvrwo9D/IA1AE1g
-	 +Hl8epA6W6Ghme1gw07UwvVbWMhx03UUNTbOe1ooyABPHIblrOTq+HIJxDT0gsvaD87Yz
-	 T0mM3p5rN2bbgLU75nhvk70Y0L0gBkejdkANG1rtQgeooM1ykAIVQN9zedRN5+iklVKB7
-	 1jD45Z2ImKwXYnOazh0DkWarFzPLxuVoFAOqBCx+VeV5FH6NPhrmv9/7k0OFwwfthYg==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=ebOQuegyEGegWtf55n8UgDVLNogYp1m95O8BLSK9Q50=;
+	b=WGGauVU2Yl6a1kMD27Qjj/52l9st+tY15l1njxF6Hf46WYRJS2KOYNcVMDLFxJtCNZpe
+	 zO/qDfL9mp6ZezomS5oy24ADXC5/Q3I3Cr15Hj6EIsFMP/yzx/6ziLd652O2njDsCkjDb
+	 LuyTqNABMGrdrTLxBgn0H+CuYKUY1QuTY/d3iJNImMfnFs6ksFPD5Wc88wIo0pfJOXD4h
+	 QhvsYaZ3/lQoanv8qZy5Vkj79fogL3AUnAYYRtpI0CJDAX5drImQRfOHwIhI05jfUoVzR
+	 wOcaAabEHzm2qfuGhhTqWk5voD0g3YaRZAykn3a+eDgs2YqnWXW0XUOACxpbnwbdOoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XgZ9Sg9Z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cPUU4yuD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5C0A606A69F;
-	Mon, 21 Dec 2026 17:13:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28E1F606A6B5;
+	Mon, 21 Dec 2026 17:13:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XgZ9Sg9Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABFA91F008B3;
-	Mon, 21 Dec 2026 17:13:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cPUU4yuD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F34A11F000DA;
+	Mon, 21 Dec 2026 17:13:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873208;
-	bh=l2EjdCwvFJf01vkEdP0nO+s5CoYHNyad60sxNioPW64=;
+	s=k20260515; t=1797873210;
+	bh=ebOQuegyEGegWtf55n8UgDVLNogYp1m95O8BLSK9Q50=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XgZ9Sg9ZJupKBbqdeiYogV65BlrU2NzUP47r900L7AIi32kla666w076q/TSWAiIE
-	 3kO9/Ty/WIn/9PvyY/NEbjHhnFAjDbeg/epG8+RY+oy733ZCUBJazm1+LzzxV5mEsx
-	 EeBX6RuxXPWwq7U7X4Dyoj+XaK+lfvRRhLVwIgA2oi6pjO82mDWISNzgVWaiKbN45O
-	 IsE8CAYc23QspI+6se2nDN8Il3tKROW+g0UgFwxuH/oFOSn39CCdto5/sW7rEHLnEm
-	 6TYtlUabPy89/HxVtZaerFHFZFWGSIEXk7zRCVQgZZyvW+tBVET6Q/33xKV0UdPeiM
-	 /iGfP9ajrYCcQ==
+	b=cPUU4yuDVjuByUdliE9gVDn5aCtjEQlj1wRNZ5f4yA49lwYFqXsnCimyxmovF211q
+	 DO5Qht/8HlAlqPNLoelgwWLvTqEX4w8nODFC1p7qfDN3rUTRy9XgrkPEp3CbtDGUpa
+	 lVSdAcZLVlqWFwLbaYo3KC4ZF8MVvKZnh0xAxaaYgMyKQNU2TFqYo2fx+LIrXhFtox
+	 IBZR8x+Pm8i0NefycIIZPFfs32bLemn6JTCJahXnDQ1DuAeE48oCykjKMUah7Y+TXn
+	 xD+uE9rsPQGefffp+uE+hiKnztAnE0tQEPKG8X9/wkkBfDzb9ZxeJsVix6RPvUiJgM
+	 sFgv4QBpQRwQw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jozef Wludzik <jozef.wludzik@intel.com>,
-	Dawid Osuchowski <dawid.osuchowski@linux.intel.com>,
-	Karol Wachowski <karol.wachowski@linux.intel.com>,
+Cc: Matt Atwood <matthew.s.atwood@intel.com>,
+	Violet Monti <violet.monti@intel.com>,
+	Rodrigo Vivi <rodrigo.vivi@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] accel/ivpu: Synchronize context abort work with device reset
-Date: Mon, 21 Dec 2026 11:48:42 -0500
-Message-ID: <20261221171316.1184659-7-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] drm/xe/ptl: Add a new PTL PCI ID
+Date: Mon, 21 Dec 2026 11:48:43 -0500
+Message-ID: <20261221171316.1184659-8-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,307 +69,181 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jozef Wludzik <jozef.wludzik@intel.com>
+From: Matt Atwood <matthew.s.atwood@intel.com>
 
-[ Upstream commit 2c6be28cee1624b622d5dbd02f85c80bc7b8dbc5 ]
+[ Upstream commit aee2d33da882d2349ae1d69e4f81f0f341e2ded7 ]
 
-Acquire pm->reset_lock in ivpu_context_abort_work_fn() to prevent it
-from running concurrently with a device reset. If the lock cannot be
-acquired immediately, skip the abort work to avoid racing with reset.
-The device power management is disabled during reset.
+A new PCI ID for PTL.
 
-Signed-off-by: Jozef Wludzik <jozef.wludzik@intel.com>
-Reviewed-by: Dawid Osuchowski <dawid.osuchowski@linux.intel.com>
-Signed-off-by: Karol Wachowski <karol.wachowski@linux.intel.com>
-Link: https://patch.msgid.link/20260914083006.892645-1-karol.wachowski@linux.intel.com
+Bspec: 72574
+
+Signed-off-by: Matt Atwood <matthew.s.atwood@intel.com>
+Signed-off-by: Violet Monti <violet.monti@intel.com>
+Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Link: https://patch.msgid.link/20260922165607.129560-2-violet.monti@intel.com
+Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `2c6be28cee16` to the checked-out v7.3.6 tree.** Its context-
-abort worker can run while device reset holds `reset_lock` for writing
-and has disabled runtime PM. The patch makes the worker return
-immediately in that case. That matters because reset itself waits for
-this worker and takes responsibility for aborting outstanding jobs. The
-patch applies without edits, the changed object compiles, and seven
-mocked control-flow tests passed. [Abort worker](/home/sasha/linux-
-cve/drivers/accel/ivpu/ivpu_job.c:1210) · [Reset
-path](/home/sasha/linux-cve/drivers/accel/ivpu/ivpu_pm.c:126) · [Work
-flush](/home/sasha/linux-cve/drivers/accel/ivpu/ivpu_drv.c:514)
+This should go into 7.3.y. It adds one device ID, 0xB0A1, to a Panther
+Lake (PTL) driver that is already fully supported in this tree. Without
+it, machines with that GPU variant have no xe graphics and no i915
+display on 7.3.y.
+
+## Phase 1: Commit message
+- **1.1** Subsystem `drm/xe/ptl`. Verb "Add". Claimed intent: add one
+  new PTL PCI ID.
+- **1.2** Tags:
+  - SoB: Matt Atwood, Violet Monti, Rodrigo Vivi.
+  - Reviewed-by: Rodrigo Vivi, who is the xe maintainer who merged it.
+  - Link:
+    patch.msgid.link/20260922165607.129560-2-violet.monti@intel.com
+  - Bspec: 72574
+  - There are no Reported-by, Fixes, or Cc: stable tags, and none were
+    expected.
+- **1.3** The body says only "A new PCI ID for PTL". Without the ID, a
+  PTL part with device 0xB0A1 does not bind to the driver.
+- **1.4** This is not a hidden bug fix. It falls under the device-ID
+  exception.
+
+## Phase 2: Diff
+- **2.1** One file, `include/drm/intel/pciids.h`, +1/-0, inside the
+  `INTEL_PTL_IDS()` macro.
+- **2.2** Before the patch, 0xB0A1 is in no ID table. After it, the
+  macro expands 0xB0A1 into every table that uses `INTEL_PTL_IDS`:
+  - `xe_pci.c:533` (`ptl_desc`)
+  - `intel_display_device.c:1514` (i915/xe display, `ptl_desc`)
+  - `vfio/pci/xe/main.c:580`
+- **2.3** Category: hardware enablement (h), a device ID addition.
+- **2.4** The change is obviously correct and minimal. It can only
+  change behaviour on a system that has a 0x8086:0xB0A1 device.
+
+## Phase 3: Git history
+- **3.1** Blame shows the PTL list came from 7e6c0cb33f7c2a (2024-10),
+  16016ade13f691 (2025-01) and 32620e176443bf (2025-09, the WCL split).
+  The list matches upstream exactly.
+- **3.2** There is no Fixes: tag, so there was nothing to follow.
+- **3.3** The patch is standalone and not part of a series. b4 shows
+  only one posting, Matt's v1 from 2026-09-18. Violet resent the same
+  patch on 2026-09-22 to re-run CI.
+- **3.4** Matt Atwood is a regular xe/PTL contributor and wrote the
+  earlier PTL ID table update, 16016ade13f69.
+- **3.5** There are no prerequisites. `ptl_desc` and all three tables
+  that use the macro already exist in this tree.
+
+## Phase 4: Mailing list
+- **4.1** `b4 dig -a` found a single revision. The applied version
+  (msgid ...-2-violet.monti) has the same diff as Matt's 2026-09-18
+  posting.
+  - Rodrigo first objected to the resend, not to the content. He then
+    gave his Reviewed-by and pushed it.
+  - He later fixed the authorship back to Matt and force-pushed.
+  - Nobody raised a technical concern, and there was no NAK.
+- **4.2** Rodrigo Vivi (xe maintainer) reviewed and merged it.
+- **4.3** There is no bug report. This is hardware enablement.
+- **4.4** The patch is standalone.
+- **4.5** The thread has no stable discussion.
+- CI notes: the "CI.FULL failure" on the resend was unrelated to the ID.
+  Violet said the earlier KUnit failure was also unrelated.
+
+## Phase 5: Code semantics
+- **5.1** No functions change, only a macro list.
+- **5.2** The macro is used by the xe PCI driver probe table, the
+  display device-ID table and the xe-vfio-pci table.
+- **5.3/5.4** It is reached through PCI enumeration (`xe_pci_probe`) on
+  a system that has the device.
+- **5.5** Other single-ID additions in this header follow the same
+  pattern, for example ccfb15b8158c1 "drm/xe/bmg: Add one additional PCI
+  ID".
+
+## Phase 6: The local tree
+- **6.1** The tree is v7.3.6.
+  - `ptl_desc` is at `drivers/gpu/drm/xe/xe_pci.c:439`. It has no
+    `.require_force_probe`, so PTL is officially supported here and
+    needs no `force_probe`.
+  - 0xB0A1 appears nowhere in the tree.
+- **6.2** `git apply --check` of aee2d33da882d against this tree applies
+  cleanly. The context lines are identical.
+- **6.3** No equivalent change is already present.
+
+## Phase 7: Subsystem
+- **7.1** DRM xe/i915 Intel GPU driver. Criticality is IMPORTANT: PTL is
+  a current mainstream laptop platform.
+- **7.2** The subsystem is very active, and the PTL ID table has changed
+  several times.
+
+## Phase 8: Impact and risk
+- **8.1** Only systems with the 0xB0A1 PTL variant are affected.
+- **8.2** The effect shows at every boot on that hardware.
+- **8.3** Without the ID, xe does not bind, so there is no GPU
+  acceleration or display through xe. Severity is MEDIUM-HIGH: the
+  hardware is unusable.
+- **8.4** Benefit is high for owners of that hardware. Risk is close to
+  zero: one line in a match table for an already-supported platform.
+
+## Phase 9: Synthesis
+- **For:**
+  - It is a pure device-ID addition to a driver and platform that are
+    already supported, not under `force_probe`.
+  - The maintainer reviewed it.
+  - It applies cleanly here.
+  - It is one line.
+- **Against:** none found.
+- **Stable rules:**
+
+| Rule | Result |
+|---|---|
+| 1. Obviously correct | PASS |
+| 2. Real user impact (hardware enablement) | PASS |
+| 3. Important (device-ID exception) | PASS |
+| 4. Small: 1 line | PASS |
+| 5. No new feature or API | PASS |
+| 6. Applies to this tree | PASS |
+
+- **Exception category:** device ID added to an existing driver.
 
 ## Verification
-
-### Phase 1 — Commit message
-
-| Step | Record |
-|---|---|
-| 1.1 | Record: `git show` confirmed subsystem `accel/ivpu`, verb
-**Synchronize**, and intent to serialize context-abort work with device
-reset. |
-| 1.2 | Record: The complete trailers are `Signed-off-by: Jozef Wludzik
-<jozef.wludzik@intel.com>`, `Reviewed-by: Dawid Osuchowski
-<dawid.osuchowski@linux.intel.com>`, `Signed-off-by: Karol Wachowski
-<karol.wachowski@linux.intel.com>`, and `Link:` to the [original submiss
-ion](https://patch.msgid.link/20260914083006.892645-1-
-karol.wachowski@linux.intel.com). |
-| 1.3 | Record: The body identifies concurrent abort work and reset,
-explains that reset disables PM, and specifies skipping work on lock
-contention. It gives no affected version, crash trace, test result, or
-user report. [Upstream commit](https://cgit.freedesktop.org/drm-
-tip/commit/?id=2c6be28cee1624b622d5dbd02f85c80bc7b8dbc5) |
-| 1.4 | Record: This is an explicit synchronization fix. The locally
-verifiable symptom is `drm_WARN_ON` followed by early return when the PM
-get fails. [Worker entry](/home/sasha/linux-
-cve/drivers/accel/ivpu/ivpu_job.c:1218) |
-
-### Phase 2 — Diff and correctness
-
-| Step | Record |
-|---|---|
-| 2.1 | Record: `git show --numstat` found six insertions and one
-deletion in `drivers/accel/ivpu/ivpu_job.c`, all in
-`ivpu_context_abort_work_fn()`. |
-| 2.2 | Record: At entry, the worker previously went straight to
-`pm_runtime_get_if_active()`. It now tries the read lock first and
-returns on contention. At exit, a failed PM get goes directly to
-`up_read()`. Every path after a successful get performs the PM put
-before unlocking. [Upstream diff](https://cgit.freedesktop.org/drm-
-tip/commit/?id=2c6be28cee1624b622d5dbd02f85c80bc7b8dbc5) |
-| 2.3 | Record: This is a recovery-path race. The PM helper returns
-`-EINVAL` when runtime PM is disabled. A worker that obtained its PM
-reference earlier could also continue firmware or MMU operations as
-reset entered its write-side section. [PM
-implementation](/home/sasha/linux-cve/drivers/base/power/runtime.c:1232)
-· [Worker operations](/home/sasha/linux-
-cve/drivers/accel/ivpu/ivpu_job.c:1221) |
-| 2.4 | Record: The trylock is important. Reset can hold the write lock
-while calling `flush_work(&vdev->context_abort_work)`. A blocking reader
-there would make reset and the worker wait for each other. The patch
-also has a precise limit. Reset disables PM **before** taking the write
-lock and enables PM **after** releasing it. A PM warning remains
-possible in those intervals. [Reset ordering](/home/sasha/linux-
-cve/drivers/accel/ivpu/ivpu_pm.c:126) · [Flush site](/home/sasha/linux-
-cve/drivers/accel/ivpu/ivpu_drv.c:520) |
-
-### Phase 3 — Git history
-
-| Step | Record |
-|---|---|
-| 3.1 | Record: Targeted `git blame`, `git show`, and `git merge-base
---is-ancestor` traced the separate abort work to `5bbccadaf33e` and its
-PM warning to `7806bad76ac3`. Both first appeared in the v6.15 mainline
-release and are ancestors of local `HEAD`. Reset-side PM disabling came
-from `41a2d8286c90`, present by v6.14. |
-| 3.2 | Record: There is no `Fixes:` trailer to follow. The history
-above establishes the origins of the relevant code independently. |
-| 3.3 | Record: The path-limited 20-commit logs include `9f6c63285737`,
-which balanced PM puts on engine errors, and `72b782097e53`, which
-separated timeout tracking. Local source inspection confirmed that the
-worker still enters without the reset lock. |
-| 3.4 | Record: The path-limited author search found this candidate as
-Jozef Wludzik’s only matching IVPU commit through the candidate revision
-and none through local `HEAD`. Local `MAINTAINERS` lists Karol Wachowski
-and Andrzej Kacprowski for IVPU. Karol signed off the commit.
-[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:8003) |
-| 3.5 | Record: Path-limited history searches, symbol checks, and
-comparison with the upstream parent found no missing prerequisite. The
-entire local worker and both reset begin/complete helpers match their
-upstream-parent counterparts byte for byte. |
-
-### Phase 4 — Mailing-list evidence
-
-| Step | Record |
-|---|---|
-| 4.1 | Record: Direct Lore retrieval failed with HTTP 503 in `b4`.
-Retrying against the Lore mirror succeeded by exact patch ID. `b4 dig
--a` found one revision, v1. The thread contains the submission, Dawid’s
-review, and Karol’s reply. Neither reply raised an objection or
-nominated it for stable. [Original mail](https://lore-
-kernel.gnuweeb.org/dri-
-devel/20260914083006.892645-1-karol.wachowski@linux.intel.com/raw) ·
-[Review](https://lore-kernel.gnuweeb.org/dri-
-devel/c90719c7-ce9f-42f5-a182-82e00eaaeb31@linux.intel.com/raw) ·
-[Maintainer reply](https://lore-kernel.gnuweeb.org/dri-
-devel/ce048cc5-010b-4483-8b90-d1cf8e220875@linux.intel.com/raw) |
-| 4.2 | Record: `b4 dig -w` and the raw headers confirmed that Karol
-sent the patch to `dri-devel`, copying co-maintainer Andrzej Kacprowski,
-reviewer Dawid Osuchowski, author Jozef Wludzik, Oded Gabbay, Jeff Hugo,
-and Lizhi Hou. |
-| 4.3 | Record: The `Link:` leads to the patch. A separate archive
-search for the worker and PM helper found patch traffic. An independent
-bug report, affected-user count, and hardware test remain unverified. |
-| 4.4 | Record: The submission was a standalone `[PATCH]`. The
-author/date archive search showed the nearby timeout and file-close
-changes as separate submissions. |
-| 4.5 | Record: The stable archive returned no exact-subject match.
-Broader searches found the earlier runtime-suspend fix and an unrelated
-release-diff match. I found no stable-specific technical objection or
-nomination for this candidate. [Stable archive search](https://lore-kern
-el.gnuweeb.org/stable/?q=s%3A%22Synchronize+context+abort+work+with+devi
-ce+reset%22) |
-
-### Phase 5 — Call paths
-
-| Step | Record |
-|---|---|
-| 5.1 | Record: Both diff hunks modify `ivpu_context_abort_work_fn()`. |
-| 5.2 | Record: Semcode was unavailable. `git grep` found the
-`INIT_WORK` registration and three queueing sites: the MMU event IRQ
-handler, firmware job-error handling, and the hardware-scheduling
-timeout worker. The callback itself runs as workqueue work.
-[Registration](/home/sasha/linux-cve/drivers/accel/ivpu/ivpu_drv.c:610)
-· [MMU event](/home/sasha/linux-cve/drivers/accel/ivpu/ivpu_mmu.c:947) ·
-[Job error](/home/sasha/linux-cve/drivers/accel/ivpu/ivpu_job.c:597) ·
-[Timeout](/home/sasha/linux-cve/drivers/accel/ivpu/ivpu_pm.c:225) |
-| 5.3 | Record: The worker aborts faulty contexts and discards MMU
-events. Under hardware scheduling it also requests an engine reset and
-resume, then signals and destroys affected jobs. Full device reset
-independently walks all submitted jobs and signals their fences. [Abort
-worker](/home/sasha/linux-cve/drivers/accel/ivpu/ivpu_job.c:1210) ·
-[Fence signaling and reset cleanup](/home/sasha/linux-
-cve/drivers/accel/ivpu/ivpu_job.c:635) |
-| 5.4 | Record: Both submission ioctls reach `ivpu_submit()` and
-`ivpu_job_submit()`, which starts timeout detection. Separately, driver
-recovery work and PCI reset callbacks enter the write-side reset path.
-This establishes reachability during user workloads. An unprivileged
-user’s ability to force the overlap was not verified. [Submit
-ioctls](/home/sasha/linux-cve/drivers/accel/ivpu/ivpu_drv.c:392) · [Job
-timeout setup](/home/sasha/linux-cve/drivers/accel/ivpu/ivpu_job.c:786)
-· [PCI reset callbacks](/home/sasha/linux-
-cve/drivers/accel/ivpu/ivpu_pm.c:378) |
-| 5.5 | Record: Searching IVPU’s other `reset_lock` users found that job
-submission already takes the read side and device reset takes the write
-side. The patch extends that existing locking scheme to abort work.
-[Submission lock](/home/sasha/linux-
-cve/drivers/accel/ivpu/ivpu_job.c:943) |
-
-### Phase 6 — Local applicability
-
-| Step | Record |
-|---|---|
-| 6.1 | Record: `git describe HEAD` returned `v7.3.6` at `1a0388846138`.
-The Makefile independently reports 7.3.6. The unguarded PM check is
-present at local line 1218. [Makefile](/home/sasha/linux-cve/Makefile:2)
-· [Affected line](/home/sasha/linux-
-cve/drivers/accel/ivpu/ivpu_job.c:1218) |
-| 6.2 | Record: `git apply --check --verbose` accepted both hunks with
-an offset of 86 lines and no edits. I applied the patch to a temporary
-copy of the local driver and compiled `ivpu_job.o` against this
-checkout’s prepared x86-64 build tree. The tracked checkout remained
-clean. |
-| 6.3 | Record: The local file history, targeted subject searches, and
-direct source comparison found the earlier PM-reference protection. It
-leaves device reset unsynchronized with the abort worker. |
-
-### Phase 7 — Subsystem
-
-| Step | Record |
-|---|---|
-| 7.1 | Record: **PERIPHERAL, platform-specific.**
-`CONFIG_DRM_ACCEL_IVPU` selects the Intel NPU driver on supported x86-64
-PCI systems. The checkout’s current build configuration has
-`CONFIG_DRM_ACCEL` disabled. The verdict concerns users who enable this
-driver in the v7.3.6 source tree. [Driver Kconfig](/home/sasha/linux-
-cve/drivers/accel/ivpu/Kconfig:3) |
-| 7.2 | Record: The last 20 path-limited IVPU commits show active
-maintenance, including firmware validation, IRQ handling, and timeout
-fixes. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record |
-|---|---|
-| 8.1 | Record: The affected population is users of supported Intel NPUs
-running IVPU. |
-| 8.2 | Record: The trigger requires pending or running abort work to
-overlap device recovery or PCI reset. The driver’s separate queueing and
-reset paths establish that overlap is possible. Its field frequency is
-unverified. |
-| 8.3 | Record: **MEDIUM** for the verified failure mode. A worker
-entering during the write-locked reset can hit the PM warning and
-abandon its abort attempt. A worker already past the PM get can still be
-processing the engine when reset starts. The evidence establishes
-neither a system crash nor data loss. |
-| 8.4 | Record: **Moderate benefit, low regression risk.** Reset already
-aborts outstanding jobs, so skipping per-context work while reset owns
-the lock is justified. If the worker gets the lock first, reset waits
-for it, potentially including a firmware IPC wait. That cost is confined
-to overlapping recovery paths. [Reset cleanup](/home/sasha/linux-
-cve/drivers/accel/ivpu/ivpu_pm.c:135) · [IPC wait](/home/sasha/linux-
-cve/drivers/accel/ivpu/ivpu_ipc.c:252) |
-
-### Phase 9 — Stable decision
-
-**9.1 Record:** The local race, independent review, identical affected
-code, clean application, and balanced exits favor backporting. The
-limits are the PM transition windows outside the write lock and the
-absence of on-device runtime validation. Neither undermines the
-exclusion the patch provides while reset holds the lock.
-
-**9.2 Record:** I checked the six requested criteria against the local
-stable rules. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:10)
-
-| Criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS.** The changed object compiled.
-Seven tests of the actual patched worker with mocked kernel operations
-passed: writer contention, disabled PM, inactive device, engine-reset
-failure, software scheduling, engine-resume failure, and hardware-
-scheduling success. These checked lock and PM-reference balance. No
-hardware reset test was performed. |
-| Real bug affecting users | **PASS.** An actual device-recovery path
-can run the old worker into its PM warning. |
-| Important issue | **PASS.** The change corrects conflicting fault-
-recovery operations and a reachable kernel warning. Verified severity is
-medium. |
-| Small and contained | **PASS.** Six insertions and one deletion in one
-function. |
-| No new features or APIs | **PASS.** The patch reuses the driver’s
-existing reset semaphore. |
-| Applies to the local tree | **PASS.** Both hunks apply directly and
-the patched object builds. |
-
-**9.3 Record:** No exception category is needed. This qualifies as a
-driver synchronization fix.
-
-**9.4 Record:** The verified benefit during device recovery outweighs
-the limited locking risk for v7.3.6.
+- [Phase 1] Read the tags in upstream commit aee2d33da882d (in
+  origin/master and linux-next): Reviewed-by and SoB from Rodrigo Vivi,
+  Link to the violet.monti msgid, no Reported-by.
+- [Phase 2] The diff is +1 line in `INTEL_PTL_IDS`. `grep INTEL_PTL_IDS`
+  found 3 users: xe_pci.c:533, intel_display_device.c:1514,
+  vfio/pci/xe/main.c:580.
+- [Phase 3] `git blame` on lines 880-883 shows the PTL list from
+  7e6c0cb33f7c2a, 16016ade13f691 and 32620e176443bf. `git describe
+  --contains` gives drm-next-2026-10-21.
+- [Phase 4] `b4 dig -a`: one revision, v1 from 2026-09-18. I fetched the
+  thread with lei (9 messages) and read every human reply: Rodrigo's
+  Reviewed-by, his push, and the authorship correction. There was no NAK
+  and no stable discussion.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `ptl_desc` has no
+  `require_force_probe`. `grep 0xB0A1` finds nothing in include/,
+  drivers/gpu or drivers/vfio. `git apply --check` succeeds.
+- UNVERIFIED: which SKU 0xB0A1 is and how many shipping systems use it.
+  Bspec 72574 is Intel-internal. This does not change the decision,
+  because device-ID additions qualify under the exception regardless.
 
 **YES**
 
- drivers/accel/ivpu/ivpu_job.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ include/drm/intel/pciids.h | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/accel/ivpu/ivpu_job.c b/drivers/accel/ivpu/ivpu_job.c
-index 4689b8ab519d7..eb488e0cc4b8f 100644
---- a/drivers/accel/ivpu/ivpu_job.c
-+++ b/drivers/accel/ivpu/ivpu_job.c
-@@ -1215,9 +1215,12 @@ void ivpu_context_abort_work_fn(struct work_struct *work)
- 	unsigned long ctx_id;
- 	unsigned long id;
+diff --git a/include/drm/intel/pciids.h b/include/drm/intel/pciids.h
+index dff389b56eb3b..32c88a690ad82 100644
+--- a/include/drm/intel/pciids.h
++++ b/include/drm/intel/pciids.h
+@@ -880,6 +880,7 @@
+ 	MACRO__(0xB08F, ## __VA_ARGS__), \
+ 	MACRO__(0xB090, ## __VA_ARGS__), \
+ 	MACRO__(0xB0A0, ## __VA_ARGS__), \
++	MACRO__(0xB0A1, ## __VA_ARGS__), \
+ 	MACRO__(0xB0B0, ## __VA_ARGS__)
  
--	if (drm_WARN_ON(&vdev->drm, pm_runtime_get_if_active(vdev->drm.dev) <= 0))
-+	if (!down_read_trylock(&vdev->pm->reset_lock))
- 		return;
- 
-+	if (drm_WARN_ON(&vdev->drm, pm_runtime_get_if_active(vdev->drm.dev) <= 0))
-+		goto unlock;
-+
- 	if (vdev->fw->sched_mode == VPU_SCHEDULING_MODE_HW)
- 		if (reset_engine_and_mark_faulty_contexts(vdev))
- 			goto runtime_put;
-@@ -1258,4 +1261,6 @@ void ivpu_context_abort_work_fn(struct work_struct *work)
- 
- runtime_put:
- 	pm_runtime_put_autosuspend(vdev->drm.dev);
-+unlock:
-+	up_read(&vdev->pm->reset_lock);
- }
+ /* WCL */
 -- 
 2.53.0
 
