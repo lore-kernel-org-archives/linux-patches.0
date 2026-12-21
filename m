@@ -1,63 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875332;
-	b=Q/wMc5ONaOTzqkapZaCB+i7/HTIhNj0AjfGUX0Nfwaaom631wqkwdrD8lfE6mcNWh42d
-	 mvBNEFdO4RykVENS101XFdWKwAztffoWNkAYoPmaf8zJzMc2djTdC06rPa3GJrM516EHP
-	 Fup6fgZnXdMzVANJJ1h3P7byTmIvJEPJ6O3+jLkT6hQRNTaXCyQFDsPFSveHii/1hEmXj
-	 QG7s/L7+6642jHYn5teyEqCVo4chD96mSnc5HPL7lXvvKiY5a3+ckZk4Baaf+PWGgccPQ
-	 X8uSzSxSwcemfGk8yWsPOuiRYWw5AcIEejQSR6EJeN9eBLt8izIlmsI2CVzA+os5gkA==
+	t=1797875333;
+	b=Ks3ly49lNPGE2f1l1MIYBKLSXjU0/X9TFYbq4y4gXhfhl4ZvhUtRivptn6+qBPBsmFFo
+	 kTiaq88mgV6dXq/TyUHpMjh3Igks6v/wrkh4aZDYotjDDmI46VJB9JrQBeriF8fseDk/1
+	 sBEompFlOWNInsOkkcjhPP9hla5LXmdW5JdbJdlnttePYgHlmqDml5tZOCReEf0k5bVEg
+	 5mTZyccvqAofhClcE6WQ5q8CaLYuaTmHxy3wEkNh+jRlRPglPHP2iyNYRdGqRxBGguayB
+	 9lYexEC3OT0QKDaK3ALzigkvDrF5gki3vcJ3uuyux3NHmAt285vTmtpPe6bsN9zpHpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875332;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875333;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=dVZSFI+wrOlDEEZTIU1EZZZgrwREN+GyOm46/5zWQTw=;
-	b=JJBLjBISXzL534R/TRvs/eZFdlo6f3ExYMtBucR9KDRk/rEgj92i7vnoaYK1KfF75CS2
-	 aQvAJPEMcYB+gEYAWzUbVWUzyvTxVTJYCJL6BE1JcWQ5cZQymnUu01gdpofcv/tEY0PML
-	 rsFXli/HGAkirpgTubKYsU8RUeRfNpZdshBXBqhqtrHsvYCszcTMHOdu8divp1Td+HqoK
-	 DOpiUeZAn0uhf4Uwx7c7bP8ljFYeQYO5+wJ/YPCZdywZK8yedR0dJ7/JsRSKBmNr+cM5n
-	 M1ig8ZRvGy9agBrnAGHDZFlETUo3CPZw9EDjHsT6cKXgo9Sfkx+/+qDSUvXIAe0+Blg==
+	bh=rNpoGXrlVtRwDQv67NY6lQGWdtzs86Mh55NLu/F1zQ8=;
+	b=bQUICSoXFYUxKm6C/zyT8Dojx/0vioioNCT9zfdwS9u1faWucKO4fIV083b+dHGl4ESX
+	 X5oDGIvrBkXOLgtecugr2GNZ7L+z9Erf5wlnyuBJoBsXj4S3tykG4UxnmOSJCAiZjWYyb
+	 WFsqOrRj7veVdywKSNJ1PpmiPt9r00Hi8snlPpg7M417RNFXcMBzgi6CKIRSD4kPfDbpX
+	 dvIuXQcf0T/ZLXcL3XmiRu6Zh331tTs7gmv9SBkiEGaxN0YdxXE8QMF+6M8SzHAD6wqLL
+	 IDa2e8cOddYJIA68TmjU7mgkCxzWbGE+LeazfY5soRz8HI/5TsRw09vTyufUq5ePZIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dU7IOX26;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZTV2joI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 677126074FA3;
-	Mon, 21 Dec 2026 17:48:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2D2E606BA63;
+	Mon, 21 Dec 2026 17:48:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dU7IOX26
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F4091F000DB;
-	Mon, 21 Dec 2026 17:48:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZTV2joI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B8DD1F000D9;
+	Mon, 21 Dec 2026 17:48:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875331;
-	bh=dVZSFI+wrOlDEEZTIU1EZZZgrwREN+GyOm46/5zWQTw=;
+	s=k20260515; t=1797875333;
+	bh=rNpoGXrlVtRwDQv67NY6lQGWdtzs86Mh55NLu/F1zQ8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dU7IOX26FIZtzq9eYckBmr3Q0B16e+KnTvluKN9wAkxiJnOYLSRRQMafnFEC7f8vp
-	 ZZs+lDqUmDEtaXKAUJgzQ93D9CpGn2t23DdmKGLhSn34INnQXQgEhh2tuptDCYu1Ny
-	 +x5TTRinfxkRIFH/vhLMHlMMFguvkCoYT4AiErzDhm23T55l0R8A9xBfNnON5icMFv
-	 4Yj/vAKiXJfClMcgPFSIvli7BTHdBXzqfyTnDn6wYYthITLLQV9aECmBzaxI/DK0vn
-	 4vpaM3ZWECGCyLto3an+mAA8lxkFgsKeMqRz/h/tY6eccDpWQ3PLi4pNXBN2wAJlMA
-	 sYObyzpNQUiGQ==
+	b=KZTV2joIeesIE12f4QR55CnYRs/4kQq09IG92WZHb/l3d/Cu5+VFJv0lAKjUgdZx7
+	 ohcgiaJ+WhdM0DQTRkLqoBs1vjes6urAbeFRzwxLXDMecZZaAsOja7rX+q01tuUHuD
+	 BUS/i6WFPVYrM6VQg55s/dqnMQwu0t3/dlCYe0LxdnfisDhSpzCOBaoNOiB1ByPFjN
+	 cmFSuXkAyWCTrrE5Z7b0OmdzroMjoB2uizaOPcPZGSwmmk/dzpF/pzUZyjDDaaKgoD
+	 pMA3tlzMTBVWSWKQwr4kMOLEtGs0wUhi1fGY/CWp5bU6d+5UhptQC3XnSrD6WvoIqa
+	 0kNFnREaTEeYw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sagi Maimon <maimon.sagi@gmail.com>,
-	Daniel Machon <daniel.machon@microchip.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Ching-Te Ku <ku920601@realtek.com>,
+	Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>,
-	radhey.shyam.pandey@xilinx.com,
+	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
+	kuba@kernel.org,
 	pabeni@redhat.com,
-	michal.simek@xilinx.com,
+	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] net: axienet: do not report TX completions as NAPI work
-Date: Mon, 21 Dec 2026 12:07:56 -0500
-Message-ID: <20261221171316.1184659-1161-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: coex: use the right switch-type enum on RTL8922D
+Date: Mon, 21 Dec 2026 12:07:57 -0500
+Message-ID: <20261221171316.1184659-1162-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,373 +75,309 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Sagi Maimon <maimon.sagi@gmail.com>
+From: Ching-Te Ku <ku920601@realtek.com>
 
-[ Upstream commit f9d58127380a5370b207279a215ff1d8ce37a018 ]
+[ Upstream commit 236478d51ffceba4ad0f580fc97ffc3308cbe02d ]
 
-axienet_tx_poll() reclaims every completed TX descriptor in one pass:
-it passes lp->tx_bd_num to axienet_free_tx_chain() as the descriptor
-limit, and @budget is only used as the napi_consume_skb() bulk-free
-hint.  It then returns the number of packets reclaimed, which is bounded
-by the ring size rather than by the budget, so the poll can report more
-work than it was given.  This was seen after TX completion interrupts
-had not been taken for a while and a full ring was reclaimed at once:
+Two unrelated enumerations describe a BT antenna switch type. The one
+the RTL8922D antenna configuration uses numbers the absent switch as
+zero and the internal switch as one, while the older one numbers the
+internal switch as zero. The shared 2-antenna case picked the internal
+value from the older enumeration, so it stored zero and claimed no
+switch at all.
 
-  eth0: NAPI poll function axienet_tx_poll+0x0/0x180 [xilinx_emac]
-        returned 96, exceeding its budget of 64.
+A BT whose switch type says there is no switch is treated as not sharing
+an antenna with the WL RF-path that the other RF-path shares with it,
+which drops the cross-talk entry for that path. Store the value from the
+enumeration this field is read with. The 1-antenna and 3-antenna cases
+in the same function already do.
 
-netpoll is affected as well.  poll_one_napi() polls with a budget of 0
-to reclaim the TX path only, and warns once if any work is reported.
-
-TX completions are not budgeted work: Documentation/networking/napi.rst
-lets a poll process any number of them.  Do as bcmgenet does since
-commit a58cdf56b6eb ("net: bcmgenet: complete Tx NAPI after one reclaim
-pass"): reclaim the ring, complete NAPI with no work done, re-enable the
-TX completion interrupt and return 0.  Re-enabling the interrupt raises
-it straight away if more completions are already pending, so none is
-left behind.  This also drops the extra poll that used to follow a full
-budget's worth of completions, which only found an empty ring.
-
-netpoll polls with a budget of 0 and must not complete NAPI, so skip
-the completion then; napi_complete_done() refuses it in that case
-anyway.
-
-Signed-off-by: Sagi Maimon <maimon.sagi@gmail.com>
-Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
-Link: https://patch.msgid.link/20261004065930.1004953-1-maimon.sagi@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Ching-Te Ku <ku920601@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/20261004034520.33695-13-pkshih@realtek.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `f9d58127380a` to the checked-out Linux v7.3.6 tree.** Its
-AXI Ethernet driver can reclaim 96 transmitted packets and report all 96
-against a NAPI budget of 64. A user observed that exact error on
-hardware. The same callback can also trigger netpoll’s warning by
-reporting positive work against a zero budget. The patch applies
-cleanly, preserves TX packet and byte accounting, and corrects both
-return paths. The final revision was build-tested and passed isolated
-control-flow tests here. Hardware validation of that revision remains
-open.
+**Backport `236478d51ffce` to the checked-out v7.3.6 tree.** On shared
+two-antenna RTL8922D hardware, this tree tells firmware that BT0 has no
+antenna switch. I verified that the one-line fix changes exactly one
+byte, from `0` to `1`, in both firmware initialization formats used by
+this driver. The host-side cross-talk calculation cited in the commit is
+absent from v7.3.6. The incorrect firmware command is an independent,
+reproducible reason to take the fix.
 
-### Phase 1 — Commit message
+## Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `net: axienet`. Action `do not report`. The
-change stops the TX-only callback from charging reclaimed packets
-against the NAPI work budget. |
-| 1.2 Tags | The committed message contains `Signed-off-by: Sagi Maimon
-<maimon.sagi@gmail.com>`, `Reviewed-by: Daniel Machon
-<daniel.machon@microchip.com>`, the submission `Link`, and `Signed-off-
-by: Jakub Kicinski <kuba@kernel.org>`. It has no `Fixes`, `Reported-by`,
-`Tested-by`, `Acked-by`, or stable `Cc` trailer. The mailed v5
-separately identifies the introducing commit. [Original submission](http
-s://patch.msgid.link/20261004065930.1004953-1-maimon.sagi@gmail.com) |
-| 1.3 Body | The author reports 96 completions against a budget of 64
-after TX interrupts went unserviced for a while. The reclaim limit is
-the ring size, while the callback returns the number of completed
-packets. The body also identifies the zero-budget netpoll warning and
-cites the bcmgenet precedent. It specifies no affected release. |
-| 1.4 Hidden fix | This is an explicit correctness fix. The networking
-core checks the returned value and uses it in scheduling decisions. |
+| 1.1 Subject | `wifi: rtw89: coex`. The action is “use the right
+switch-type enum” for RTL8922D. |
+| 1.2 Tags | `Signed-off-by: Ching-Te Ku <ku920601@realtek.com>`;
+`Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>`; `Link:
+https://patch.msgid.link/20261004034520.33695-13-pkshih@realtek.com`.
+These are all the trailers. |
+| 1.3 Body | The author describes two enums that give “internal switch”
+different values. The claimed consequence is a missing cross-talk entry
+for the other Wi-Fi RF path. The message gives no affected kernel
+version, field report, crash trace, or measured radio symptom. |
+| 1.4 Hidden fix | This is a correctness fix. The replacement changes
+the numeric value stored and transmitted by the driver. |
 
-### Phase 2 — Diff
+## Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
 | 2.1 Inventory | One file,
-`drivers/net/ethernet/xilinx/xilinx_axienet_main.c`, with 9 insertions
-and 4 deletions. Only `axienet_tx_poll()` and its kernel-doc change.
-[Local callback](</home/sasha/linux-
-cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:1035>) |
-| 2.2 Hunk behavior | The first hunk corrects the budget and return
-documentation. The second changes the completion condition from `packets
-< budget` to a nonzero budget and passes zero work to
-`napi_complete_done()`. A successful completion rearms TX interrupts
-through the existing locked register write. The third hunk returns zero
-on every path. |
-| 2.3 Mechanism | This is a work-accounting bug. The helper walks
-completed descriptors up to `lp->tx_bd_num`, stopping at the first
-incomplete descriptor. It counts completed SKBs and passes `budget` to
-`napi_consume_skb()`. The resulting packet count is valid for queue and
-interface statistics. Returning it as NAPI work is what causes the
-error. [Reclaim loop](</home/sasha/linux-
-cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:832>) |
-| 2.4 Quality | The fix is surgical. Descriptor reclamation, queue
-wakeup, statistics, and locking retain their existing behavior. The
-material timing change is that a large reclaim can rearm interrupts on
-the first pass. AMD documents latched, write-one-to-clear interrupt
-status and the corresponding enable and coalescing conditions, which
-supports the driver’s rearm logic. [AMD AXI DMA status
-register](https://docs.amd.com/r/en-US/pg021_axi_dma/MM2S_DMASR-
-MM2S-DMA-Status-Register-Offset-04h) |
+`drivers/net/wireless/realtek/rtw89/rtw8922d.c`, one function,
+`rtw8922d_btc_set_rfe()`, one insertion and one deletion. |
+| 2.2 Before and after | In the shared arm of `case 2`/`default`,
+`bt0_sw_type` changes from `BTC_SWITCH_INTERNAL` (`0`) to
+`BTC_SWITCH_V1_INTERNAL` (`1`). The neighboring assignment still marks
+Wi-Fi S1 as sharing with BT0. This is normal initialization. |
+| 2.3 Mechanism | `bt0_sw_type` is a `u8`. The legacy enum gives
+internal the value `0`. The enum used for this topology gives `0` to no
+switch and `1` to internal. The original value therefore contradicts the
+sharing information in the same configuration. |
+| 2.4 Quality | The replacement agrees with the shared one- and three-
+antenna branches. It changes no control flow, locking, structure layout,
+or API. The `default` label also reaches the changed assignment when
+sharing is set. |
 
-### Phase 3 — Git history
+Sources: [local assignment](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:3258), [enum
+definitions](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.h:146), [field
+definition](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/core.h:2485).
+
+## Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | `9e2bc267e780` introduced TX NAPI in v5.19. At that point
-the helper was limited to `budget`. `5a6caa2cfabb` changed the limit to
-the ring size and counted actual packets, creating the over-budget
-return. It first appears in mainline v6.12. Both commits are ancestors
-of local `HEAD`. |
-| 3.2 Introducing commit | The committed candidate has no `Fixes`
-trailer to follow. Mailed v5 names `5a6caa2cfabb` (“net: xilinx:
-axienet: Fix packet counting”). Its diff independently confirms the
-change that introduced this defect. Subsequent BQL and teardown fixes
-leave the poll return intact. |
-| 3.3 File history | Recent local changes include `d1978d03e8678` for
-multi-descriptor BQL accounting and `c0266be66c208` for outstanding TX
-buffers at teardown. Neither corrects the NAPI return. The candidate is
-a standalone patch. |
-| 3.4 Author | Sagi Maimon also authored the local AXI Ethernet TX and
-RX teardown fixes `c0266be66c208` and `ea3570709ff0f`. The driver
-maintainer listed in this checkout is Radhey Shyam Pandey.
-[MAINTAINERS](</home/sasha/linux-cve/MAINTAINERS:29879>) |
-| 3.5 Prerequisites | The cited bcmgenet commit `a58cdf56b6eb`
-demonstrates the same completion pattern in another driver. AXI Ethernet
-uses no symbol or code from it. All interfaces required by the candidate
-exist locally. |
+| 3.1 Blame and origin | Blame identifies `49989a3fef378`, which renamed
+the destination from `module` to `md` and preserved the value. The
+earlier `f59f0767348ac` introduced both the shared-two-antenna
+assignment and the new enum. It first appeared in the v7.3 development
+cycle and is an ancestor of this checkout. |
+| 3.2 `Fixes` target | The commit has no `Fixes` trailer. The
+introducing change was identified from the diffs. |
+| 3.3 Related history | `6f24d22a31af9` corrected the one- and three-
+antenna BT0 assignments and the internal BT1 assignment. Its diff leaves
+the shared-two-antenna BT0 assignment at zero. |
+| 3.4 Author | The path-limited author history shows repeated rtw89
+coexistence work by Ching-Te Ku, including the original antenna setup.
+`MAINTAINERS` lists the second signer, Ping-Ke Shih, as the rtw89
+maintainer. |
+| 3.5 Dependencies | Series commit `235a6ff568c36` introduced
+`_update_sdm_map()`, the host-side consumer behind the cross-talk
+explanation. That commit is absent here. The enum, assignment, and
+firmware consumers needed for the one-byte correction are all present. |
 
-### Phase 4 — Mailing-list investigation
+## Phase 4 — Mailing list
 
 | Step | Record: |
 |---|---|
-| 4.1 Discussion and revisions | `b4 dig` matched v5 by patch ID. Its
-revision search listed v5, and the links in that submission led to all
-four earlier threads. V1 limited reclaim, v2 restored zero-budget
-reclaim, v3 corrected the zero-budget return, and v4 capped the return
-while draining the ring. Paolo Abeni supported full reclaim. Jakub
-Kicinski then requested completing with zero work, which v5 implements.
-I found no later revision or outstanding objection in the retrieved
-threads. [V3 discussion](https://lore.kernel.org/netdev/a3275288-1eae-
-463e-ba9f-dbb2d715d1b4@redhat.com/) · [Jakub’s v4 review](https://lore.k
-ernel.org/netdev/20261001183814.4e9e88e6@kernel.org/) |
-| 4.2 Review | Original recipients included the driver maintainer,
-networking maintainers, Robert Hancock, Sean Anderson, `netdev`, `linux-
-arm-kernel`, and LKML. Daniel Machon reviewed v5. Suraj Gupta’s review
-applied to v4 and was dropped when the implementation changed. [V5 revie
-w](https://lore.kernel.org/netdev/20261007190120.ne5xjp5rhvsbezjv@DEN-
-DL-M70577/) |
-| 4.3 Report and testing | The author identified the ADVA TimeCard X2
-with built-in AXI DMA as the device that produced the 96/64 error.
-Earlier code passed traffic on hardware, but that test did not exercise
-the over-budget or netpoll cases. The author explicitly confirmed v5 was
-build-tested only. One hardware report was identifiable. [Author’s
-testing clarification](https://lore.kernel.org/netdev/CAMuE1bFcB73iDAogQ
-QKrSmj9vUvfcV9x-HahvQDXiMxq_d_4rw@mail.gmail.com/) |
-| 4.4 Series | V1–v5 are revisions of one patch. No companion patch is
-required. |
-| 4.5 Stable discussion | Searches by subject, warning text, and stable-
-list recipient found no separate nomination, objection, or reason to
-withhold the change. Direct archive pages were inaccessible through the
-web fetcher. The review evidence above comes from the retrieved mailing-
-list messages. |
+| 4.1 Submission and review | `b4 dig` matched the patch by patch ID as
+**12/15**. `b4 dig -a` returned v1. The retrieved thread includes the
+maintainer’s reply accepting the series into `rtw-next`. I found no
+patch-specific objection, test report, or stable nomination in that
+thread. |
+| 4.2 Recipients | `b4 dig -w` identified Ping-Ke Shih, `linux-
+wireless@vger.kernel.org`, and Ching-Te Ku. The maintainer sent the
+series. There is no separate `Reviewed-by` trailer. |
+| 4.3 Bug report | The commit link leads to the patch submission. The
+archive search found the series and its reply. I found no independent
+hardware report or affected-user count. |
+| 4.4 Series | Patch 5 adds the cross-talk calculation. Patch 12 fixes
+the switch encoding. The local firmware command test exercised patch 12
+on its own. |
+| 4.5 Stable discussion | I found no stable-specific discussion. The
+direct archive returned HTTP 403 and the two stable-list-filtered
+searches returned HTTP 404. A definitive archive-wide negative remains
+unverified. |
 
-### Phase 5 — Code semantics
+Sources: [original patch](https://patch.msgid.link/20261004034520.33695-
+13-pkshih@realtek.com), [series cover
+letter](https://lore.kernel.org/linux-
+wireless/20261004034520.33695-1-pkshih@realtek.com/), [cross-talk patch]
+(https://patch.msgid.link/20261004034520.33695-6-pkshih@realtek.com).
+
+## Phase 5 — Code semantics and reachability
 
 | Step | Record: |
 |---|---|
-| 5.1 Function | `axienet_tx_poll()` is the sole modified function. |
-| 5.2 Callers | Probe registers it as `napi_tx` on the direct AXI DMA
-path. The TX IRQ handler masks completion interrupts and schedules this
-NAPI instance. The normal NAPI core invokes its poll callback, and
-netpoll can invoke it separately with zero budget. The DMAengine
-transmit path uses `axienet_dma_tx_cb()`. [IRQ
-handler](</home/sasha/linux-
-cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:1397>) · [NAPI
-registration](</home/sasha/linux-
-cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3077>) |
-| 5.3 Callees | `axienet_free_tx_chain()` unmaps completed descriptors
-and consumes SKBs. `netdev_completed_queue()` and the TX statistics
-receive the actual packet and byte counts. `napi_complete_done()`
-controls permission to rearm interrupts. Under netpoll, the core sets
-`NAPI_STATE_NPSVC`, which makes completion refuse ownership release. The
-explicit budget guard also follows the documented zero-budget rule.
-[NAPI completion](</home/sasha/linux-cve/net/core/dev.c:6896>) · [NAPI
-contract](</home/sasha/linux-cve/Documentation/networking/napi.rst:67>)
+| 5.1 Function | `rtw8922d_btc_set_rfe()` is the only modified function.
 |
-| 5.4 Reachability | Ordinary socket traffic routed through this
-interface reaches the driver’s transmit operation. DMA completion
-schedules TX NAPI. Separately, `netpoll_poll_dev()` → `poll_napi()` →
-`poll_one_napi()` invokes the callback with zero and executes
-`WARN_ONCE` on any positive return. [Driver
-transmit](</home/sasha/linux-
-cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:1098>) ·
-[Netpoll](</home/sasha/linux-cve/net/core/netpoll.c:136>) |
-| 5.5 Similar code | The sibling `axienet_rx_poll()` bounds its receive
-loop by `budget` and legitimately reports received packets. The separate
-bcmgenet TX fix uses the candidate’s zero-work completion pattern. [AXI
-Ethernet RX poll](</home/sasha/linux-
-cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:1268>) |
+| 5.2 Caller | RTL8922D registers it as `.btc_set_rfe`. The local call
+site is `rtw89_btc_ntfy_init()`, which invokes the chip operation after
+checking Wi-Fi initialization status. |
+| 5.3 Callees and data flow | The function reads the eFuse antenna
+configuration, sets BT0’s position and switch type, and populates the
+sharing map. `_set_init_info()` then copies `btc->mdinfo` into the
+initialization command state. The v10 and v11 encoders each copy
+`bt0_sw_type` directly into the outgoing command. |
+| 5.4 Reachability | The mac80211 `.start` callback calls
+`rtw89_core_start()`, which calls `rtw89_btc_ntfy_init()`. Leaving
+inactive power save can also call `rtw89_core_start()`. Ordinary device
+startup reaches the assignment on matching hardware. |
+| 5.5 Similar patterns | Shared one- and three-antenna RTL8922D
+configurations and shared RTL8922A configurations use
+`BTC_SWITCH_V1_INTERNAL`. I also checked the two legacy-enum comparisons
+in `_get_reg_status()`. Its local callers request other status
+selectors. |
 
-### Phase 6 — Applicability to this checkout
+Sources: [mac80211 start](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/mac80211.c:57), [coexistence
+initialization](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:8761), [module-state
+copy](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:8713), [v10
+encoder](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/fw.c:5976), [v11
+encoder](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/fw.c:6048).
 
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The local callback passes the ring size to reclaim,
-completes only when `packets < budget`, and returns `packets`. The
-defect is present. |
-| 6.2 Application | `git apply --check --verbose` accepted all three
-hunks with a 49-line offset. No edits were needed. I also applied the
-patch to a temporary copy of the tracked driver and compiled the changed
-object. |
-| 6.3 Equivalent fix | The local source and path-limited history confirm
-that no equivalent fix supersedes the candidate. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** by affected population. The change is
-confined to one hardware driver’s direct-DMA TX path. |
-| 7.2 Activity | The last 20 commits under
-`drivers/net/ethernet/xilinx/` show active maintenance, including
-descriptor accounting, DMA shutdown, and buffer release. The incorrect
-return survives those changes. |
-
-### Phase 8 — Impact and risk
+## Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Systems using `CONFIG_XILINX_AXI_EMAC` with direct
-AXI DMA are affected. The zero-budget warning additionally requires
-netpoll to service that interface. |
-| 8.2 Trigger | The local default ring has 128 descriptors and the
-registered NAPI weight is 64. More than 64 completed packets can
-therefore produce the reported error. Exactly 64 can request an
-unnecessary repoll. Under netpoll, a single reclaimed packet suffices
-for the warning. Unprivileged traffic can exercise the normal transmit
-path. The frequency of the required completion backlog is unmeasured. |
-| 8.3 Severity | **MEDIUM.** The normal path emits a one-time error,
-deducts the inflated count from the shared softirq budget, and
-ordinarily repolls after a full-budget return. Netpoll has a separate
-`WARN_ONCE`. The hardware report establishes the accounting failure. It
-records no crash, hang, or data loss. [Core poll
-check](</home/sasha/linux-cve/net/core/dev.c:7857>) · [Softirq budget
-deduction](</home/sasha/linux-cve/net/core/dev.c:8091>) |
-| 8.4 Trade-off | **Moderate benefit, low regression risk.** The patch
-corrects a field-observed failure and the netpoll warning with two
-executable-line replacements. The remaining uncertainty is interrupt
-timing on hardware with the final revision. |
+| 6.1 Tree and bug | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138e`. The Makefile independently reports `7.3.6`. The
+checked-out source matches `HEAD` and contains the incorrect assignment
+at line 3261. |
+| 6.2 Application | `git apply --check --verbose` succeeded with a
+47-line offset. The exact patch applied to a temporary copy and the
+patched `rtw8922d.o` compiled. No backport adjustment was needed. |
+| 6.3 Other fixes | The sibling correction `6f24d22a31af9` is present.
+The local source and before-patch test both confirm that the two-antenna
+case still emits zero. |
 
-### Phase 9 — Synthesis
+## Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 9.1 Evidence | **For backporting:** field report, both core checks
-present locally, verified introducing commit, maintainer guidance,
-independent review, clean application, object compilation, and passing
-control-flow tests. **Against:** limited hardware population and no
-final-revision board test. **Unresolved:** field frequency and on-device
-interrupt timing after rearm. |
-| 9.2 Stable rules | **1. PASS** — the NAPI contract, code inspection,
-build, and isolated tests support correctness. **2. PASS** — a user
-observed the precise error. **3. PASS** — incorrect shared-budget
-accounting and a reachable kernel warning are meaningful stability
-issues of medium severity. **4. PASS** — one function, +9/−4 including
-comments. **5. PASS** — no feature or API addition. **6. PASS** — the
-exact patch applies and the changed object compiles against v7.3.6.
-[Local stable rules](</home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:6>) |
-| 9.3 Exceptions | None needed. This qualifies as a driver correctness
-fix. |
-| 9.4 Decision | The observed failure, local applicability, and narrow
-change justify the backport despite the hardware-testing gap. |
+| 7.1 Criticality | **IMPORTANT, driver-specific.** This is Wi-
+Fi/Bluetooth coexistence on Realtek RTL8922D. The checkout has PCI
+device bindings and a `CONFIG_RTW89_8922DE` option for 8922DE/8922DE-VS
+adapters. |
+| 7.2 Activity | The last 20 rtw89 commits in this checkout include
+coexistence, PCI, USB, and firmware fixes. The last change to the
+affected source file was the sibling antenna correction. |
 
-### Verification
+## Phase 8 — Impact and risk
 
-- **Phase 1.** Checked the repository root, `git describe HEAD`, `HEAD`
-  SHA, and Makefile version. Located the candidate by path-limited
-  subject search and read its full Git message. The matching project
-  directory had no memory index.
-- **Phase 2.** Compared `git show --numstat`, normal-context and zero-
-  context diffs, and the before/after callback. Confirmed the single
-  file, +9/−4 count, and two executable replacements.
-- **Phase 3.** Blamed the poll and reclaim functions, read both
-  introducing diffs, checked release boundaries and local ancestry with
-  `git merge-base --is-ancestor`, and inspected path-limited file,
-  author, and related-fix history. Read the bcmgenet diff and local
-  maintainer entries.
-- **Phase 4.** Ran `b4 dig -c`, then `-a`, `-w`, and `-m` separately
-  after the installed version rejected combined modes. Read the five
-  revision threads and searched the archive for the warning and stable
-  discussion. Direct web requests failed, including HTTP 403 responses.
-  The b4 archive search retrieved the review threads and returned no
-  stable-list matches.
-- **Phase 5.** Used source searches and function bodies because semcode
-  was unavailable. Traced socket transmit, IRQ scheduling, ordinary and
-  threaded NAPI dispatch, netpoll dispatch, SKB consumption, queue
-  accounting, and interrupt rearm. Compared the RX and DMAengine paths.
-- **Phase 6.** Ran the clean-apply check, applied the exact diff to a
-  temporary copy, and compiled `xilinx_axienet_main.o`. The first x86
-  build optimized away the callback. Rebuilding with static functions
-  retained and checking with `nm` verified that the object included both
-  `axienet_tx_poll` and `axienet_free_tx_chain`. The tracked driver
-  stayed unchanged.
-- **Phase 7.** Checked the driver Kconfig, Makefile, `MAINTAINERS`, and
-  the last 20 path-limited subsystem commits.
-- **Phase 8.** Verified the default ring size, NAPI weight, core error
-  and repoll branches, shared-budget deduction, netpoll warning, and DMA
-  interrupt register semantics. An isolated C harness ran the actual
-  reclaim and poll function bodies with mocked kernel and hardware
-  operations. All **28 cases per version** matched their expected
-  behavior across budgets 0 and 64, seven completion counts including 64
-  and 96, and both completion-permission outcomes. The patched callback
-  returned zero throughout, retained packet and byte accounting, and
-  rearmed only when permitted.
-- **Phase 9.** Compared the findings with the checkout’s stable rules.
-  **Unverified:** runtime behavior of v5 on an AXI Ethernet board,
-  including physical interrupt reassertion, and the frequency of the
-  failure in deployed systems.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of the supported RTL8922D driver with a shared
+BT0 switch on the two-antenna topology are affected. |
+| 8.2 Trigger | Successful coexistence initialization reads the antenna
+count and sharing flag from eFuse. On matching input, the wrong value is
+deterministic. No timing window is involved. A direct unprivileged
+trigger was not established. |
+| 8.3 Failure and severity | **MEDIUM.** Both supported command formats
+describe a physically shared BT0 switch as absent. I verified the
+malformed payload. Packet loss, throughput degradation, and firmware
+radio behavior on this kernel remain unmeasured. |
+| 8.4 Trade-off | **Moderate benefit, very low regression risk.** Both
+command formats gained exactly the intended byte change. Dedicated two-
+antenna payloads were byte-identical before and after. All 32 tested
+combinations of antenna-count encoding, sharing flag, and command format
+matched expectations. |
+
+## Phase 9 — Synthesis
+
+**9.1 Record:** The case for backporting is the reproducible firmware
+configuration error, the existing sibling fixes, the clean application,
+and the passing byte-level tests. The limitations are the missing host-
+side cross-talk consumer and the absence of a physical adapter test or
+measured radio symptom. The firmware payload correction stands on its
+own.
+
+**9.2 Record:** Applying the stable criteria to this checkout gives the
+following results. [Local stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9).
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Enum definitions, sibling
+branches, successful compilation, and before/after payload tests agree.
+|
+| Fixes a real bug | PASS | Both local firmware encoders transmit `0`
+for hardware described as internally switched. |
+| Important issue | PASS | Incorrect antenna topology reaches firmware
+during normal initialization of a supported adapter. Severity is
+moderate. |
+| Small and contained | PASS | One assignment in one driver function. |
+| No new feature or API | PASS | Uses an existing enum value in an
+existing command field. |
+| Applies to this tree | PASS | Upstream diff applies without edits and
+the patched object builds. |
+
+**9.3 Record:** This is an ordinary hardware-configuration bug fix. It
+requires no device-ID, quirk, build, or documentation exception.
+
+**9.4 Record:** The firmware command is sufficient technical grounds to
+backport this commit independently to v7.3.6.
+
+## Verification
+
+- **Phase 1.** Read the upstream commit with `git show` and compared its
+  author, subject, body, full trailers, and link with the supplied
+  candidate.
+- **Phase 2.** Compared the supplied before/after blob IDs, inspected
+  the one-line diff and its statistics, and read the local enums, field
+  type, and complete antenna-count switch.
+- **Phase 3.** Located the commit by blob identity in path-limited
+  upstream history after the local subject searches returned no match.
+  Ran line-limited blame, inspected the introducing and sibling diffs,
+  checked release and `HEAD` ancestry, and read the file history, author
+  history, and `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the saved
+  cover letter, 15 patches, and maintainer reply. Some archive requests
+  returned 503, but the matched thread was recovered. Direct web fetches
+  and stable-list queries had the limitations recorded in 4.5.
+- **Phase 5.** Used `git grep`, `rg`, and source inspection to trace the
+  PCI binding, mac80211 start, power-save restart, chip callback, eFuse
+  read, state copy, version dispatch, and both command encoders.
+  Compared the upstream cross-talk condition with local code and checked
+  the callers of the legacy comparisons.
+- **Phase 6.** Checked `HEAD`, the Makefile, generated release string,
+  target-file status, and path-limited history. Ran the clean-
+  application check and built the patched translation unit with Kbuild
+  in a temporary directory. The checkout source still matches `HEAD`.
+- **Phase 7.** Read Kconfig, Makefile, PCI IDs, maintainer entry, and
+  the last 20 subsystem commits.
+- **Phase 8.** Ran the actual antenna-setup function before and after
+  the patch, first on the ten defined antenna-count/sharing
+  combinations. Then exercised both actual firmware payload encoders
+  with mocked transport across all 32 encoded combinations and compared
+  the full payloads. An initial harness-only macro redefinition was
+  corrected before the passing run. None of the driver's three PCI IDs
+  was present on the host, so hardware behavior remains unverified.
+- **Phase 9.** Checked the local stable rules against the verified
+  firmware defect, patch scope, application result, test coverage, and
+  hardware-test limitation.
 
 **YES**
 
- drivers/net/ethernet/xilinx/xilinx_axienet_main.c | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ drivers/net/wireless/realtek/rtw89/rtw8922d.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-index 612d34350f442..0d290fcbe0f43 100644
---- a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-+++ b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-@@ -1035,9 +1035,9 @@ axienet_start_xmit_dmaengine(struct sk_buff *skb, struct net_device *ndev)
-  * axienet_tx_poll - Invoked once a transmit is completed by the
-  * Axi DMA Tx channel.
-  * @napi:	Pointer to NAPI structure.
-- * @budget:	Max number of TX packets to process.
-+ * @budget:	NAPI budget, or 0 when polled by netpoll.
-  *
-- * Return: Number of TX packets processed.
-+ * Return: Always 0.  TX completions are not counted against the budget.
-  *
-  * This function is invoked from the NAPI processing to notify the completion
-  * of transmit operation. It clears fields in the corresponding Tx BDs and
-@@ -1069,7 +1069,12 @@ static int axienet_tx_poll(struct napi_struct *napi, int budget)
- 			netif_wake_queue(ndev);
- 	}
- 
--	if (packets < budget && napi_complete_done(napi, packets)) {
-+	/* The whole ring was reclaimed above, so there is nothing left to
-+	 * poll for: complete with no work done, as TX completions do not
-+	 * count against the budget.  netpoll polls with a budget of 0 and
-+	 * must not complete NAPI.
-+	 */
-+	if (budget && napi_complete_done(napi, 0)) {
- 		/* Re-enable TX completion interrupts. This should
- 		 * cause an immediate interrupt if any TX packets are
- 		 * already pending.
-@@ -1078,7 +1083,7 @@ static int axienet_tx_poll(struct napi_struct *napi, int budget)
- 		axienet_dma_out32(lp, XAXIDMA_TX_CR_OFFSET, lp->tx_dma_cr);
- 		spin_unlock_irq(&lp->tx_cr_lock);
- 	}
--	return packets;
-+	return 0;
- }
- 
- /**
+diff --git a/drivers/net/wireless/realtek/rtw89/rtw8922d.c b/drivers/net/wireless/realtek/rtw89/rtw8922d.c
+index 8fbea0d2ceb6a..bf481f1d81ef7 100644
+--- a/drivers/net/wireless/realtek/rtw89/rtw8922d.c
++++ b/drivers/net/wireless/realtek/rtw89/rtw8922d.c
+@@ -3319,7 +3319,7 @@ static void rtw8922d_btc_set_rfe(struct rtw89_dev *rtwdev)
+ 		if (is_bt_share) { /* WL-S0 + (WL-S1 & BT0-S1) */
+ 			md->ant.type = BTC_ANT_SHARED;
+ 			md->bt0_pos = BTC_BT_BTG;
+-			md->bt0_sw_type = BTC_SWITCH_INTERNAL;
++			md->bt0_sw_type = BTC_SWITCH_V1_INTERNAL;
+ 			dm->ant_xmap[BTC_RF_S1][BTC_BT_1ST] = 1;
+ 		} else { /* WL-S0 + BT0-S1 */
+ 			md->ant.type = BTC_ANT_DEDICATED;
 -- 
 2.53.0
 
