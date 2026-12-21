@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874433;
-	b=216fd0RZC3KUHnmiQdQArAUl+H9PiYnNROnBBDLNUVp30I7NFLNMUMsMxUSi93lSBLrr
-	 4tud1cj9hXSCPFIBrhvFty/Uuk+uYUhl1mmyxE1X4ZqhF4g6zk5jCdXIUfJrKGyB1atft
-	 JH47zf8cXgqaoMkJnfbjrCwionwhS6HlYhUzf2Jqc8/eNdwM2UI+qcoQJ15pqX7ovAdNR
-	 o3eS6gGyzUUrrdKqipv0XmELLcf6r7sBTvkD1uLWmuEa9LJ8zMAOhCNStp5tDbth8BPEj
-	 dOoWzZ9ot4R1fNmafWUxYN7P8JplYQRvkKhOPHpvtIwRkpK3gX1G1kvP1ru8chxe4KA==
+	t=1797874435;
+	b=T5qToiDShOifmShbxhOt66eUUY0pnDzfOHKKUSQQ4qtS1OFZpt5O4stynZ7AEWg1W5SB
+	 bqCiSr/P4Y+ufFn9m4+pF/XZ1rth981dngOmnRwzASIHCqg41fD2wkZkQjAw6/nC0ic92
+	 DjgegRFpBJh2jbb012qvwdYdFtOL97PdjxDeW9yedli9AfZ6rXIEOjanrjMXfWB6rrIcX
+	 RT9PRSsmH76NysMrdzcqZxg5JsSN13pe2EJAl/bsWI/9gEYELH+IXU5uWZ8r+cHH5kSmv
+	 4e/I8lm0zdn3bV5V3iIIVzcPq5f+/wnwkf83sKiINVV9Q3cAx1ovNP/nRQSUlfiNizw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874433;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874435;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=kk5j8Wp6S4lw2EA+iywxMr5HnjfUgCfgHSMazLcTGtw=;
-	b=VNfHwt9fbi8+KcFBbZi7PdI1PjEvChWdH9xzVSy4l5qXmdNRR0PHIPw5VcaAS7ozTx3j
-	 Hjb/F9IFblRezoHY4NtXAgG5MBGLxQOhGR7Jj3178YiDZsz1i0KjsqdjAdVBlxMad/DRl
-	 tzJ6FBzFsOpb00riblpa/yQSf/csDu1Kwa33H5MNoT30HjLl/MNvGTpfJuCabG3Dvusqt
-	 WlOhur9b1km8CxD8CmBnX2qIM5Bh/xyDy19AwIN1H672jGVWOpewUP030iE9UOBpMJGqG
-	 0Av6iCgjWw9tOFQKP44Yu38d2Of6dOZwMdccuNgKzbog1AjirfDRXg6BGxUlnLimfAQ==
+	bh=XJZtzJc3t9E4nf3opBGBSvxrcvFc6JMZQZxBk0xRHZU=;
+	b=tVNG2VYxl6s2Frq2Y1vNdCqVlZ1doe67VV1J7fPvzx/dsNJrD3a+tdpw18IEIDfRsugh
+	 eOTIYs2kWvEghkmUEJVD2vfRJpfEEgGTt46tIDRM0xCu7hX+X9h95wSEpZBFHunhdFlBP
+	 WNOfPUhtwFF7hLPixMa1xxxmSC8X/NwuOwaCdL4BYDIiJlobx7cf/3/qX2ZE6QOVCvUry
+	 Y6wKA/w5whAYfLN3pqdCfXKPcrSlxvpdP+TtqsmG1BB7YvtYDeknxrlxVxkxqCDn5lOug
+	 M0OgGz9lX55sqOTIq6/x5a8ADMzEnkL2MjVc19pLZKtHVQlskleeRZatT+ELM3UuQjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C2U91C70;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hdYxCcEn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC2E760A6F52;
-	Mon, 21 Dec 2026 17:33:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DD4C606EB11;
+	Mon, 21 Dec 2026 17:33:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C2U91C70
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D68D1F000DD;
-	Mon, 21 Dec 2026 17:33:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hdYxCcEn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CC8B1F000DC;
+	Mon, 21 Dec 2026 17:33:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874433;
-	bh=kk5j8Wp6S4lw2EA+iywxMr5HnjfUgCfgHSMazLcTGtw=;
+	s=k20260515; t=1797874435;
+	bh=XJZtzJc3t9E4nf3opBGBSvxrcvFc6JMZQZxBk0xRHZU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=C2U91C70HMElLaWmnWJEL94f2T/kDKpmMf+gDlhxVf7QwWagZlhNaBBpf7ppBgVGr
-	 k+PHpwZZLb+vvwdx5D8zuecn4JLpAucP0fN0kO4mpUi5mURY4f59MXKOGeqd8wGUEO
-	 62I2MD2vUq7DzhB0xEKmJIAhJa1JDA9UL0Zw41GMBrsNun9sQmh/UhmYlSS/yeywr7
-	 w5NgmkgzJPPqZ0XwicsYkBG8tu3CDLBqWzJ4SJTTp58UZlbcIHDmhjiYGoDjNy5MKb
-	 vYefb0AKdJ+HUMVuMf2pnyQIRF89dgXaPT802HwIKBpQdjy5RBQVGlCJAGqcgZts+u
-	 Qgl51IiuTpjlA==
+	b=hdYxCcEnSAEiG1dpB6ZUrCFY4G5NAbM4MO50TyiaVckmT0zWiatwyjqFyXbsgHlZP
+	 1Eh5pP2TPtK2oyVsZElBruuYalSW8sDgA4z0PbUttXA2b3Pk3+q2nOuVSITfJhhVVS
+	 +Vn3EuOWdLRB9r4ukS12wgRPh1RPh3L/ROOTZwRzHiYTPPsh4MfPe/ak/ctmcqPD2u
+	 5ZnceqhdO/8tyNjaceBP/rf7e5+2GXPqQqiK8XyQG3i5IrbAgafQhw/RzJOyPBZJgp
+	 frShatokLf5ervtUSwQXfyf7Vh7WjwBbzKbZomEJvZA1p9bcav9+ElkxBQlz7fa4aN
+	 /fUNnhUePrkPw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Devarjya Purkayastha <unseentactician27062006@gmail.com>,
-	Indrath <indrathftw@gmail.com>,
-	Jason Gerecke <jason.gerecke@wacom.com>,
-	Jiri Kosina <jkosina@suse.com>,
+Cc: Stian Halseth <stian@itx.no>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	ping.cheng@wacom.com,
-	jikos@kernel.org,
-	benjamin.tissoires@redhat.com,
-	linux-input@vger.kernel.org,
+	viro@zeniv.linux.org.uk,
+	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] HID: wacom: Prevent NULL dereference in wireless work
-Date: Mon, 21 Dec 2026 11:59:34 -0500
-Message-ID: <20261221171316.1184659-659-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] fs: fix llseek() result for files with unsigned offsets
+Date: Mon, 21 Dec 2026 11:59:35 -0500
+Message-ID: <20261221171316.1184659-660-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,312 +70,297 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Devarjya Purkayastha <unseentactician27062006@gmail.com>
+From: Stian Halseth <stian@itx.no>
 
-[ Upstream commit 7220fddb3fc17cef19351cc9d12b6c9bc37a3b50 ]
+[ Upstream commit 829f27a9805bd28028dc73df836e966629700adc ]
 
-wacom_wireless_work() assumes that the active USB configuration has
-three interfaces and unconditionally accesses interface[1] and
-interface[2].
+sys_llseek() treats a negative result from vfs_llseek() as an error and
+returns it truncated to int instead of storing it in *result.  For a
+file with FOP_UNSIGNED_OFFSET a valid offset can have the top bit set,
+so the seek succeeds but userspace gets a bogus return value and an
+untouched result buffer.  ksys_lseek() has no such check and returns
+the offset as is.
 
-A malformed configuration with fewer interfaces can therefore cause a
-NULL pointer dereference in the wireless workqueue. Return early unless
-the configuration has at least three interfaces.
+Store the offset when the file has unsigned offsets too, still treating
+a value in the errno range as an error so a real failure from
+->llseek() is reported.
 
-Reported-by: Indrath <indrathftw@gmail.com>
-Signed-off-by: Devarjya Purkayastha <unseentactician27062006@gmail.com>
-Reviewed-by: Jason Gerecke <jason.gerecke@wacom.com>
-Signed-off-by: Jiri Kosina <jkosina@suse.com>
+On sparc64, where userspace is mapped above 2^63 and glibc's lseek()
+uses _llseek, this makes lseek() on /proc/PID/mem return the offset it
+seeked to instead of its low 32 bits.
+
+Signed-off-by: Stian Halseth <stian@itx.no>
+Link: https://patch.msgid.link/20260917151614.376867-2-stian@itx.no
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `7220fddb3fc1` to the checked-out Linux v7.3.6 tree.** A
-reporter observed a kernel oops in `wacom_wireless_work()` with a one-
-interface receiver. The local worker makes the same unchecked accesses.
-The patch applies cleanly, and its one-line guard returns before either
-access. The patched driver object built successfully, and an isolated
-test of the guard passed all 257 cases. [Original bug report](https://lo
-re.kernel.org/r/CAGFfo9K1+WJjuKsSgx+ezLnzcZ+gPFXDBQmZ8W6dDC-oHbd-
-iA@mail.gmail.com) · [Local worker](/home/sasha/linux-
-cve/drivers/hid/wacom_sys.c:2605)
+# 829f27a9805bd "fs: fix llseek() result for files with unsigned
+offsets": backport review for v7.3.6
 
-### Phase 1 — Commit message
+The tree checked out here is **v7.3.6** (Makefile 7.3.6). Upstream this
+is commit 829f27a9805bd, which went into v7.4-rc1
+(`v7.4-rc1~26^2~40^2~1`).
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `HID: wacom`. Action `Prevent`. The stated
-intent is to prevent a NULL dereference in the wireless worker. |
-| 1.2 Tags | `Reported-by: Indrath <indrathftw@gmail.com>` · `Signed-
-off-by: Devarjya Purkayastha <unseentactician27062006@gmail.com>` ·
-`Reviewed-by: Jason Gerecke <jason.gerecke@wacom.com>` · `Signed-off-by:
-Jiri Kosina <jkosina@suse.com>`. These are the four trailers. |
-| 1.3 Body | The author describes a receiver configuration with fewer
-than three interfaces. The worker assumes stylus and touch siblings
-exist and dereferences their slots. The message gives no affected
-version or crash trace. The separate reporter email supplies the trace.
-|
-| 1.4 Hidden fix | The subject and body explicitly identify the fault,
-its cause, and the intended early return. |
+## Phase 1: Commit message
 
-### Phase 2 — Diff and correctness
+**1.1 Subject.** The subsystem is `fs:` (the VFS syscall layer). The
+verb is "fix". The commit claims to make `_llseek()` give the right
+result for files whose offsets are unsigned.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/hid/wacom_sys.c`, one hunk,
-`+1/−1`, entirely inside `wacom_wireless_work()`. |
-| 2.2 Execution flow | After `wacom_destroy_battery()`, the old guard
-returned only for a NULL `usbdev`. The new guard also returns when
-`usbdev->config->desc.bNumInterfaces < 3`. A count of three still
-reaches normal receiver handling. |
-| 2.3 Mechanism | This is a NULL interface-pointer dereference. USB core
-stores the parsed interface count and populates that many entries. Slots
-1 and 2 are within a fixed-size array, but an unpopulated slot contains
-NULL. `usb_get_intfdata()` accesses the supplied interface’s device.
-[USB configuration parser](/home/sasha/linux-
-cve/drivers/usb/core/config.c:794) · [Interface
-accessor](/home/sasha/linux-cve/include/linux/usb.h:279) |
-| 2.4 Fix quality | Three is the minimum count for slot 2. The check
-reads the count from the same configuration the worker indexes. One
-qualification matters: `usbdev->config` points to the first
-configuration, while `usbdev->actconfig` identifies the active one. A
-sufficient count also does not establish that a sibling is bound. Those
-limitations already exist in the worker. [USB field
-definitions](/home/sasha/linux-cve/include/linux/usb.h:599) · [Wacom
-maintainer review](https://lore.kernel.org/r/CANRwn3SF3Ywm_eLvH0H2J7960C
-e0fngh0ToBJPiRnGjk_9ravw@mail.gmail.com) |
+**1.2 Tags.**
+- Signed-off-by: Stian Halseth (the author).
+- Link: patch.msgid.link/20260917151614.376867-2-stian@itx.no.
+- Signed-off-by: Christian Brauner, the VFS maintainer.
+- There is no Reported-by, Tested-by, Reviewed-by, Fixes: or Cc: stable
+  tag. The missing Fixes: and Cc: stable tags are expected for a commit
+  in this review.
 
-### Phase 3 — Git history
+**1.3 Body.**
+- `sys_llseek()` treats any negative `vfs_llseek()` result as an error.
+  It returns `(int)offset` and never writes `*result`.
+- For a file with FOP_UNSIGNED_OFFSET, a valid offset can have the top
+  bit set. The seek then succeeds, but userspace gets a bogus return
+  value and an untouched result buffer.
+- The user-visible symptom is on sparc64. User memory there is mapped
+  above 2^63, and glibc's `lseek()` is built on `_llseek`. As a result,
+  `lseek()` on `/proc/PID/mem` returns only the low 32 bits of the
+  offset.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and origin | Blame attributes the two lookups to
-`a2f091af75c6`, which moved the function in 2016. Following the accesses
-through the old input-driver path found their introduction in
-`16bf288c4be6`, *Input: wacom - create inputs when wireless connect*.
-Ancestry places it in v3.4, outside v3.3, and in the local `HEAD`. |
-| 3.2 Fixes target | The candidate has no `Fixes:` trailer. The
-introducing commit was identified independently from the source history.
-|
-| 3.3 Related changes | `471d17148c8b` moved the driver to HID.
-`720ac467204a` later added the existing NULL-`usbdev` guard for non-USB
-devices. Recent local changes include shared-sibling lifecycle work in
-`f1fb9f9087c7`. The local worker still contains both unchecked lookups.
-|
-| 3.4 Author | The scoped `origin/master` HID author search from January
-2025 found only this commit by Devarjya Purkayastha. The listed Wacom
-maintainer who reviewed it is Jason Gerecke.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:11665) |
-| 3.5 Prerequisites | No prerequisite was identified. Every expression
-used by the patch exists locally, and the local file is byte-identical
-to the candidate’s parent file. |
+**1.4 Hidden fix?** No. This is an explicit fix for a wrong return value
+from a syscall.
 
-### Phase 4 — Mailing lists and bug report
+## Phase 2: Diff
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the exact patch ID and
-found one revision, v1. Sashiko flagged active-configuration and
-sibling-binding concerns. Gerecke acknowledged that addressing them
-would require wider changes and gave `Reviewed-by`. Kosina acknowledged
-application upstream. The four-message thread contains no NAK or stable
-nomination. [Submission and thread](https://lore.kernel.org/r/2026103017
-3108.45408-1-unseentactician27062006@gmail.com) · [Automated
-review](https://lore.kernel.org/r/sashiko-outbox-191355@kernel.org) |
-| 4.2 Recipients | `b4 dig -w` listed Wacom maintainers Ping Cheng and
-Jason Gerecke, HID maintainers Jiri Kosina and Benjamin Tissoires,
-`linux-input`, `linux-kernel`, the author, and the reporter. Gerecke
-supplied the substantive maintainer review. [Review](https://lore.kernel
-.org/r/CANRwn3SF3Ywm_eLvH0H2J7960Ce0fngh0ToBJPiRnGjk_9ravw@mail.gmail.co
-m) |
-| 4.3 Bug report | On October 19, Indrath reported independently
-reproducing a kernel NULL-pointer oops on a Debian kernel. The trace
-names `wacom_wireless_work` as both the workqueue function and the fault
-location. One reporter was verified. Gerecke requested logs privately. A
-patched-device test result was not present in the public exchanges
-found. [Bug report](https://lore.kernel.org/r/CAGFfo9K1+WJjuKsSgx+ezLnzc
-Z+gPFXDBQmZ8W6dDC-oHbd-iA@mail.gmail.com) · [Maintainer
-response](https://lore.kernel.org/r/CANRwn3Q8XOPThFUfQb4CPUf20o3ehnDN--
-76i9K1ZHSs-W+tMw@mail.gmail.com) |
-| 4.4 Series | The submission was a standalone patch. The revision
-search and author/subject archive search found no companion patch or
-newer revision. |
-| 4.5 Stable discussion | Stable-list searches for the patch subject,
-the original report subject, and the worker with the report terms
-returned no matches. |
+**2.1 Size.** One line changes in `fs/read_write.c`, inside
+`SYSCALL_DEFINE5(llseek)`. It is a single-file, surgical change.
 
-### Phase 5 — Code semantics and reachability
+**2.2 Behaviour.**
+- **Before:** the result was copied out only when `offset >= 0`.
+- **After:** it is also copied out when the file has unsigned offsets
+  and `offset < -MAX_ERRNO`.
+- Values in [-4095, -1] are still returned as errors. Behaviour for
+  files without FOP_UNSIGNED_OFFSET does not change.
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `wacom_wireless_work()` is the sole modified
-function. |
-| 5.2 Callers | `wacom_probe()` registers the callback with `INIT_WORK`.
-`wacom_wireless_irq()` requests that work on a receiver connection-state
-change, and `wacom_schedule_work()` queues it. Execution occurs in
-workqueue context. [Probe](/home/sasha/linux-
-cve/drivers/hid/wacom_sys.c:2966) · [Queue helper](/home/sasha/linux-
-cve/drivers/hid/wacom.h:185) |
-| 5.3 Callees | The worker destroys the monitor battery, obtains each
-sibling’s HID and Wacom driver data, and releases sibling resources. On
-a recognized connection it can stop and re-register the appropriate HID
-devices. The guard precedes the first sibling lookup.
-[Worker](/home/sasha/linux-cve/drivers/hid/wacom_sys.c:2620) |
-| 5.4 Reachability | USB HID report completion reaches HID core, then
-`wacom_raw_event()`, `wacom_wac_irq()`, the wireless handler, and the
-scheduled worker. This establishes device-input reachability. An
-ordinary unprivileged userspace trigger was not verified. [USB HID
-completion](/home/sasha/linux-cve/drivers/hid/usbhid/hid-core.c:274) ·
-[Wacom raw event](/home/sasha/linux-cve/drivers/hid/wacom_sys.c:170) ·
-[Wireless handler](/home/sasha/linux-cve/drivers/hid/wacom_wac.c:3390) |
-| 5.5 Similar patterns | A search of the local Wacom sources found these
-two accesses as the only fixed `usbdev->config->interface[...]` lookups.
-A single guard covers both. |
+**2.3 Bug class.** A logic error. The syscall return path ignores the
+FOP_UNSIGNED_OFFSET contract that `vfs_setpos_cookie()`,
+`default_llseek()` and `rw_verify_area()` in this tree already honour
+(`fs/read_write.c:60`, `:376`).
 
-### Phase 6 — Local applicability
+**2.4 Quality.** The fix is obviously correct.
+- A real `->llseek()` error is always in [-MAX_ERRNO, -1], so error
+  reporting is preserved.
+- The only behaviour that changes is the case that used to return
+  garbage: either a truncated int, or 0 with `*result` never written.
+- Regression risk is essentially nil.
 
-| Step | Record: |
-|---|---|
-| 6.1 Tree and bug | `git describe --exact-match HEAD` returned
-`v7.3.6`, at `1a0388846138`. The local source contains the old guard at
-line 2622 and the lookups at lines 2626 and 2632. [Local
-source](/home/sasha/linux-cve/drivers/hid/wacom_sys.c:2622) |
-| 6.2 Backport difficulty | Clean apply. The local and upstream-parent
-blobs both start `628372ab818a2`. `git apply --check --index --verbose`
-succeeded without adjustment. |
-| 6.3 Equivalent fix | The local worker still proceeds from the USB-
-device check directly to the sibling lookups. Inspection of the
-scheduling path and path-limited history found no equivalent interface-
-count check. |
+## Phase 3: Git history
 
-### Phase 7 — Subsystem context
+**3.1 Blame.** The `if (offset >= 0)` check dates from the initial git
+import (`^1da177e4c3f41`, 2005). Unsigned-offset files arrived with
+4a3956c790290 ("vfs: introduce FMODE_UNSIGNED_OFFSET…", v2.6.37-rc1).
+The bug has therefore existed since v2.6.37 and is present in this tree.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL.** The affected path belongs to the
-Wacom HID receiver driver. Exposure is hardware- and configuration-
-specific. [Driver configuration](/home/sasha/linux-
-cve/drivers/hid/Kconfig:1362) |
-| 7.2 Activity | The latest 20 local HID commits include Wacom, Magic
-Mouse, Logitech, and other driver fixes. The Wacom file history also
-shows recent maintenance. The specific interface-count assumption dates
-to 2012. |
+**3.2 Fixes: tag.** There is none to follow. The functional origin is
+4a3956c790290, which is in this tree.
 
-### Phase 8 — Impact and risk
+**3.3 File history.** The commit is patch 1/2 of a series. Patch 2/2 is
+697f252a941cf ("fs: allow positional I/O on files with unsigned
+offsets") and touches different functions. Patch 1 stands alone. The
+later upstream changes 7a5783cfac71b and 1284ecd57375f are unrelated
+`default_llseek()` changes, and nothing upstream fixes this commit.
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected population | Kernels built with `CONFIG_HID_WACOM` and
-its `USB_HID` dependency can run the affected receiver path. The
-workspace’s current `.config` disables Wacom. The verdict concerns the
-source tree, including builds that enable the driver. |
-| 8.2 Trigger | A receiver state change queues the worker with fewer
-than three interfaces in the configuration it indexes. The reporter
-observed the one-interface case. The failure requires no timing race.
-Field frequency and unprivileged reachability are unverified. |
-| 8.3 Severity | **CRITICAL on trigger** under the requested oops
-criterion. The documented outcome is a kernel NULL-pointer oops in the
-worker. A system-wide panic or data loss was not established.
-[Reporter’s trace](https://lore.kernel.org/r/CAGFfo9K1+WJjuKsSgx+ezLnzcZ
-+gPFXDBQmZ8W6dDC-oHbd-iA@mail.gmail.com) |
-| 8.4 Trade-off | **High benefit for affected systems, very low
-incremental risk.** The early return prevents the documented fault.
-Every count of three or greater takes the existing branch, and the patch
-introduces no locking, allocation, or lifetime changes. |
+**3.4 Author.** An outside contributor who found the bug while fixing
+pldd(1) on sparc64. The patch was applied by the VFS maintainer.
 
-### Phase 9 — Stable rules and synthesis
+**3.5 Dependencies.** `unsigned_offsets()` (`fs/read_write.c:39`) and
+`MAX_ERRNO` both exist in this tree. There are no prerequisites.
 
-**9.1 Record:** The reproduced oops, matching local code, exact source
-preimage, maintainer review, clean application, successful object build,
-and guard tests support backporting. The principal limitation is
-coverage of configurations with enough declared interfaces but unusable
-sibling pointers. The public record and local checks leave end-to-end
-testing of the patched receiver unverified.
+## Phase 4: Mailing list
 
-**9.2 Record:** Applied the requested criteria against the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:10).
+**4.1 Thread.** `b4 dig` matched v1 [PATCH 1/2], and it is the only
+revision.
+- The cover letter says the series was tested on an UltraSPARC T4:
+  `lseek()` and `pread()` on `/proc/PID/mem` above 2^63 returned the
+  correct offset and data, and the error cases on regular files and
+  pipes behaved as before.
+- A later ping says the series had run for a month as the production
+  kernel on a T4-1 (7.2.y) and a T7-1 (7.3-rc5).
+- Florian Weimer (glibc) asked whether the top 4095 offsets are
+  ambiguous with error codes. The author explained that this window
+  stays unchanged and is unreachable in practice. There was no NAK.
+- Brauner applied the series to **vfs.fixes**, the fixes branch rather
+  than the feature branch.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | The threshold covers the
-highest accessed slot. The patched object built, and an isolated test of
-the exact guard passed for a NULL device and all 256 possible interface
-counts. |
-| Fixes a real user bug | **PASS** | Independent reporter supplied a
-workqueue oops trace. |
-| Important issue | **PASS** | Prevents the reported kernel oops on the
-affected path. |
-| Small and contained | **PASS** | One conditional changed in one driver
-function, `+1/−1`. |
-| No new feature or API | **PASS** | Extends an existing early return. |
-| Applies to this tree | **PASS** | Exact parent-blob match and
-successful index-aware application check. |
+**4.2 Recipients.** The patch went to linux-fsdevel and sparclinux, and
+the VFS maintainer applied it.
 
-**9.3 Record:** No exception category is needed. The patch qualifies as
-a driver crash fix.
+**4.3 Bug report.** The cover letter refers to glibc BZ 34641 and gdb PR
+30525. I could not fetch the gdb PR because of bot protection.
 
-**9.4 Record:** The remaining sibling-validation concerns do not
-diminish the demonstrated benefit for the reported short configuration.
-The candidate is suitable as written for v7.3.6.
+**4.4 Series.** Patch 2/2 changes the pread64/pwrite64/preadv/pwritev
+wrappers. It is independent of this patch and is not needed for this fix
+to work.
 
-### Verification
+**4.5 Stable list.** A lore search turned up no stable-list discussion.
 
-- **Phase 1.** Checked the Makefile, exact release tag, and `HEAD`. A
-  path-limited subject search followed by `git show` verified the non-
-  merge commit, author, body, and four trailers.
-- **Phase 2.** `git show --numstat --patch` verified the single hunk and
-  `+1/−1`. Read the complete worker, USB configuration parser and setup
-  loop, `usb_host_config`, `usb_get_intfdata()`, and `dev_get_drvdata()`
-  to verify pointer validity and count semantics.
-- **Phase 3.** Ran line-limited blame, path-limited `git log -S`, file
-  and author histories, and `git show` on the origin, move, and guard
-  commits. `git merge-base --is-ancestor` verified the origin against
-  v3.3, v3.4, and local `HEAD`. Checked maintainer roles in
-  `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read the
-  four-message patch thread. Direct web and archive GET requests failed.
-  Lore’s mbox search returned the original report and maintainer reply,
-  confirmed the patch-thread results, and returned no matches for the
-  stable-list queries.
-- **Phase 5.** Semcode was unavailable. Used targeted `git grep`, `rg`,
-  and source reads to verify the HID callback, both wireless scheduling
-  sites, worker registration, callees, and fixed-index accesses.
-- **Phase 6.** Compared local and candidate-parent Git blobs, checked
-  the file against `HEAD`, ran `git apply --check --index --verbose` and
-  `git diff --check`, and searched path-limited history for an
-  equivalent fix. Both patch checks passed.
-- **Phase 7.** Read HID/Wacom `Kconfig`, Makefile, `MAINTAINERS`, and
-  the latest 20 local HID and Wacom-file history entries.
-- **Phase 8.** Compared the source path with the reporter’s trace. Built
-  the patched `wacom.o` in a temporary directory against the local
-  kernel build headers. The isolated control-flow test preserved the
-  battery-cleanup call and verified early return or continuation in all
-  257 cases.
-- **Phase 9.** Checked the six criteria against the local rules and the
-  evidence above. **Unverified:** end-to-end operation on a patched
-  receiver, incident prevalence, and ordinary unprivileged reachability.
-  None is assumed in the verdict.
+## Phase 5: Code semantics
+
+**5.1 Function.** Only `sys_llseek` (`_llseek`) changes.
+
+**5.2 Callers.** It is reached directly from syscalls:
+- 32-bit userspace, including compat on 64-bit kernels.
+- Native sparc64 (syscall 236) and ppc64 (syscall 140), where glibc uses
+  `_llseek` for `lseek`.
+
+**5.3 Callees.** `vfs_llseek()` → `->llseek()`.
+- `mem_lseek()` (`fs/proc/base.c:949`) sets `f_pos` to any value and
+  returns it.
+- `memory_lseek()` (`drivers/char/mem.c:577`) does the same but rejects
+  values in the errno range.
+
+Both return negative values on success for top-bit offsets, which is
+exactly the case the old check misread.
+
+**5.4 Reachability.** Unprivileged users can reach it. For example, gdb
+or pldd seeking in `/proc/PID/mem` on sparc64 hits it whenever the
+target address has the top bit set.
+
+**5.5 Similar patterns.** `ksys_lseek()` already returns the offset
+unchanged, so after this fix `_llseek` behaves the same way.
+
+## Phase 6: This tree
+
+**6.1** The buggy code is present, matching upstream exactly
+(`fs/read_write.c:443-447`).
+
+**6.2** `git apply --check` of the upstream patch succeeds: it applies
+cleanly.
+
+**6.3** No other fix for this bug is in this tree.
+
+## Phase 7: Subsystem
+
+The change is in the core VFS syscall path, but it only has an effect
+for FOP_UNSIGNED_OFFSET files: `/proc/PID/mem`, `/dev/mem`, sparc ADI,
+and the DRM/accel device files. The code is mature, and the bug has
+existed since 2010.
+
+## Phase 8: Impact and risk
+
+**8.1 Who is affected.** In practice, users on sparc64 (debuggers, pldd
+and other tools reading `/proc/PID/mem`). 32-bit or compat programs
+seeking to top-bit offsets in these files are affected in principle as
+well.
+
+**8.2 Trigger.** Any `_llseek` to an offset ≥ 2^63 on such a file. On
+sparc64 this is the normal case for memory mapped above the VA hole.
+
+**8.3 Severity.** LOW to MEDIUM.
+- The syscall returns the wrong value and leaves the result buffer
+  unwritten. A program that checks `lseek() == addr` fails.
+- If the low 32 bits happen to fall in the errno range, the seek is
+  reported as an error.
+- There is no crash or memory corruption.
+
+**8.4 Risk versus benefit.** The benefit is a real, user-visible syscall
+fix that was tested on hardware. The risk is very low: one line, and
+only the previously broken case changes. The ratio is favourable.
+
+## Phase 9: Synthesis
+
+**For backporting:**
+- A real bug that has been in the tree since v2.6.37.
+- The fix is one line, obviously correct and tested on real SPARC
+  hardware.
+- It went upstream through the VFS fixes branch.
+- No dependencies, and it applies cleanly here.
+- Files without FOP_UNSIGNED_OFFSET are unaffected.
+
+**Against backporting:**
+- The practical impact is mostly on sparc64, which is a niche platform.
+- The failure is a wrong return value, not a crash or corruption.
+- Nobody nominated it for stable.
+
+**Unresolved:** I could not see what the gdb PR 30525 workaround does.
+
+**Stable rules checklist:**
+1. Obviously correct and tested: PASS (tested on a T4 and a T7, ran in
+   production).
+2. Fixes a real bug: PASS (`lseek` on `/proc/PID/mem` returns a
+   truncated value).
+3. Important issue: borderline PASS. It is functional breakage of a
+   syscall for debuggers on sparc64, not a crash.
+4. Small and contained: PASS (one line).
+5. No new features or APIs: PASS. It makes `_llseek` agree with `lseek`
+   and the existing FOP_UNSIGNED_OFFSET contract.
+6. Applies to this tree: PASS (clean).
+
+**Exception category:** none applies.
+
+**Decision.** The fix is a minimal, essentially risk-free correction to
+a syscall that returns wrong results for a documented class of files. It
+is tested on the affected hardware and applies cleanly to 7.3.y. The
+severity is modest, but the risk is close to zero, so including it is
+reasonable.
+
+## Verification
+- [Phase 1] Read the upstream commit 829f27a9805bd: the tags are author
+  SoB, Link and Brauner SoB only. `git describe --contains` gives
+  v7.4-rc1~26^2~40^2~1.
+- [Phase 2] Read the diff: one condition changes in
+  `SYSCALL_DEFINE5(llseek)`.
+- [Phase 2] Checked `MAX_ERRNO` = 4095 in `include/linux/err.h`.
+- [Phase 3] `git blame` on lines 443-447: the check comes from
+  `^1da177e4c3f41` (2005).
+- [Phase 3] Read 4a3956c790290: it introduced unsigned offsets in
+  v2.6.37-rc1.
+- [Phase 3] Read 697f252a941cf (patch 2/2): it touches other functions,
+  so this patch is standalone.
+- [Phase 3] Searched origin/master for commits referencing 829f27a9805b
+  or 34e5caa86b12: none.
+- [Phase 3] Read 7a5783cfac71b and 1284ecd57375f: both are unrelated
+  `default_llseek()` changes.
+- [Phase 4] Ran `b4 dig -a`: v1 is the only revision.
+- [Phase 4] Read the thread mbox:
+  - The cover letter gives the T4 test results.
+  - Florian Weimer's question was answered, and there was no NAK.
+  - The ping mentions production use on a T4-1 and a T7-1.
+  - Brauner applied the series to vfs.fixes.
+- [Phase 4] lei search on lore: only the patch postings; no stable
+  discussion.
+- [Phase 5] syscall.tbl: sparc 236 and powerpc 140 map `_llseek` to
+  `sys_llseek`. Read `mem_lseek` (`fs/proc/base.c:949`) and
+  `memory_lseek` (`drivers/char/mem.c:577`).
+- [Phase 5] `git grep FOP_UNSIGNED_OFFSET`: used by `/proc/PID/mem`,
+  `/dev/mem`, adi and DRM/accel.
+- [Phase 6] `git describe HEAD` gives v7.3.6.
+- [Phase 6] The code in `fs/read_write.c` matches the pre-image, and
+  `git apply --check` succeeds.
+- [Phase 6] `unsigned_offsets()` is present at `fs/read_write.c:39`.
+- UNVERIFIED: the content of gdb PR 30525 (sourceware bot wall) and how
+  many sparc64 users hit this in practice.
 
 **YES**
 
- drivers/hid/wacom_sys.c | 2 +-
+ fs/read_write.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/hid/wacom_sys.c b/drivers/hid/wacom_sys.c
-index 628372ab818a2..dcf2811a5c483 100644
---- a/drivers/hid/wacom_sys.c
-+++ b/drivers/hid/wacom_sys.c
-@@ -2619,7 +2619,7 @@ static void wacom_wireless_work(struct work_struct *work)
+diff --git a/fs/read_write.c b/fs/read_write.c
+index de8b8fafd61a5..ce33c59aed0f6 100644
+--- a/fs/read_write.c
++++ b/fs/read_write.c
+@@ -443,7 +443,7 @@ SYSCALL_DEFINE5(llseek, unsigned int, fd, unsigned long, offset_high,
+ 			whence);
  
- 	wacom_destroy_battery(wacom);
- 
--	if (!usbdev)
-+	if (!usbdev || usbdev->config->desc.bNumInterfaces < 3)
- 		return;
- 
- 	/* Stylus interface */
+ 	retval = (int)offset;
+-	if (offset >= 0) {
++	if (offset >= 0 || (unsigned_offsets(fd_file(f)) && offset < -MAX_ERRNO)) {
+ 		retval = -EFAULT;
+ 		if (!copy_to_user(result, &offset, sizeof(offset)))
+ 			retval = 0;
 -- 
 2.53.0
 
