@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873691;
-	b=4jxXeiad1Od6MGYKbqmDImRF3CiYZmp4Q35zi2lJnu4l3/jN5cGi3VFvFQ3rAy1wUcVb
-	 Xsolqrn8L7+Q0ackp1+Dequ6lE6smbHZNFWlIdtP44z8agh36erHSJsInHKY74CW2uLw7
-	 G885unOugoFbhgM5WAUbVTj7vSVkL+p2qjua1qf1fD01uKQhyC7rWDR3mdWDJfY/KlGoY
-	 FRrlK88HtEz5BEtcjHuTgiSm2zKD1Ki67cdjtAYP2WsZty2bHElYbIJLlQbrtld73nldC
-	 Eu5TJdARJrKZUfNsI2Mq0bqtFER/0tZVY3SpgNbGiDVK1gIno9n5yhNgtzsBv7pfprA==
+	t=1797873693;
+	b=aV09X69yRm7CBEYsBDVTYsEf4BSo0ixNAiJ0bNfMOYeoboVIx1N5TrFOgC9xIP65jzJg
+	 tz7wIMI/45I1DVY37yNQHd5s20pbQ04nQpsRLDmoEV1lnqxYYm2wzwrJXK1GDnc2EUxYf
+	 WHyAp6KgAS/Zkl1RqLoSU52Bd1FI4TTDcUYqyzyIXdVAs5MrUp+QKAkfxS9bgf7/ZNfiP
+	 OGW8pUpqxUQhf3rzPBYtMkiaauzLO49yizv6JN1C51SYoGww27nRrOCFi1jOIKW/V19wv
+	 EUhuZay52WEcWoxh0ATrVGFvFj3fyP/RugUh/CtiMdI32VsPDV5Y3OjwvJiQsOPFp6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873691;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873693;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=9sQtibMdwExujLl0Ni5VzcHfo9pgFU5a58snpng12G8=;
-	b=e1wzIPFVYtl1Di9KINtux3dEy6RHZzD+cV9A0q7vZrEjI2v00Ss28F32ZNpzEwYnv1fx
-	 vq9NpBdG/9ME5Fckel48LtsgMjCkWHHrHhnCCoFJHDrs7LKepfgq+o+mMlI3/1r34RcMn
-	 BGo6RdWx7NdXU/4oPJyAtbSG5FJlOUnvLqnUeV6NMhuu+Hwq6UuAqC/RrSF6xqZade0Wt
-	 NjeJ0ZzwZEATuSoYg2YtJLno6c7DNaJMwWrzJ/3qBQW+EFVGY7HCpC8LgVQlIbSuLy3ka
-	 oeIQVRCvIFN54lAYIi/ToNQXWkUQw+WUkbYRRqC4rdDv70rJLl0NoNnb8zYeK3ei44Q==
+	bh=yoSCAm28ipYN9p1YMis0TqQoR6RD+Y0eAJaEI7FjsqY=;
+	b=zdB24LGF8qO8Ph7Ub4uHCsoWEzivoeYG0KvXW+vtnv03m/9rfLr+xoYA8oeC/xtCptdP
+	 syB+MV3+FupDEodeW6YFiHFwdO+iMwnD2ZfTjopQm6mNydwDSGE34f0nKNDWycgv/midY
+	 czymeLbLag7kXd2JxL2cZTFC5EUY263RaW6VTswRCh7ZyZoWxpKo1OOZlnqgUcxq3QS/L
+	 sSTbqKm0i56KATD+uStFG1WGXzhvMwcwrYFxgs1zFFH72+QWJGe6RnHmTxvbZarHfRt1n
+	 S5LgM+BXn9PGe+Uos0gj4uwyURX9QA51HFEhntKSwKVAK+/vIObOjAgYbKuVEcIhViA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BhmE1VDJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZX9UPSM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8C25606EB2E;
-	Mon, 21 Dec 2026 17:21:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 915CF60A6F6A;
+	Mon, 21 Dec 2026 17:21:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BhmE1VDJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E1B21F000DA;
-	Mon, 21 Dec 2026 17:21:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZX9UPSM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24B701F008B4;
+	Mon, 21 Dec 2026 17:21:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873691;
-	bh=9sQtibMdwExujLl0Ni5VzcHfo9pgFU5a58snpng12G8=;
+	s=k20260515; t=1797873693;
+	bh=yoSCAm28ipYN9p1YMis0TqQoR6RD+Y0eAJaEI7FjsqY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BhmE1VDJ45FV5fRxKZY0mXjsn/Nh6hkHwuiwdxkg51epyHU5Mc8VhUU/et55wVWY8
-	 HvtlWKzZkcbJMVBXPQrZG6ESSmLOUv+1diCfeaJJzXd2ve6W5EcWP5VVCOSRedPyl8
-	 jnTbAw10bPbbqn4TPpmSz1XEmjQsvGxmTRbckSQT1IBu4dlatreRf3Md/N3/3+30n6
-	 aR1rnHaqTCNSKYRIomH899+tHLSTpGQcvL0k/k+W7n5aPa7Exwh+Gxj6tk7SsKDQtE
-	 XkuFmN+WmNwBFgXqnLfJeRqA0dwtHOmpbGKFtt/5ZbQ6GZbrSW94bYU8B0ZMNGC3r5
-	 5SH2Vtzm3Z3DA==
+	b=hZX9UPSMnBN/ucpaVyJBDoNzPYrqdWGGQ0Xua3WdFMBUg7G/2uo8Ml925fWIQUh+N
+	 jIZ4CeFE7GdaeSRKRQNu4MLYr7g1O47ocbhYXQvn5FU1tQ6FD3jFSoTHpKXZxQqF/3
+	 zzkPGJ27ocH4uI/tzrt7SY02wQjkky1REJWUBRUTml1WgmqNX9s7LlJCz17sVbyTEI
+	 9HOxVoZhTzJoT2+A/9lvPnhvYpWkGH4SCEQXpzC8Q4KhPPHFqZajL93ROfLdn2aBKo
+	 /Gt5JghRwE9MaTLJV0jhQjbs7Nhxsh79aE6Ua0ZD6Sbeak5KQH70tSzc0KLr2q5PoJ
+	 7/f6L/SVkVprw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Luis Vieira <luisflavieira@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Mykyta Yatsenko <yatsenko@meta.com>,
+Cc: Stanley Jhu <stanleyjhu@google.com>,
+	Xilin Wu <sophon@radxa.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	bpf@vger.kernel.org,
+	jejb@linux.ibm.com,
+	martin.petersen@oracle.com,
+	linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] libbpf: Fix program log buffer size validation
-Date: Mon, 21 Dec 2026 11:53:03 -0500
-Message-ID: <20261221171316.1184659-268-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] scsi: ufs: core: Fast-abort unsupported Query IDNs
+Date: Mon, 21 Dec 2026 11:53:04 -0500
+Message-ID: <20261221171316.1184659-269-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,322 +72,472 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Luis Vieira <luisflavieira@gmail.com>
+From: Stanley Jhu <stanleyjhu@google.com>
 
-[ Upstream commit 8cca9a6bb68181bf50f3a9b4c54c06cd695be4dc ]
+[ Upstream commit d1fa5cea5dcd72a9ec21b835c572a28c0c3f4fbf ]
 
-bpf_program__set_log_buf() checks the existing prog->log_size instead
-of the incoming log_size argument when enforcing the UINT_MAX limit.
-As a result, an oversized value can be accepted.
+JEDEC JESD220F specifies that devices not supporting an optional Query IDN
+return QUERY_RESULT_INVALID_IDN (0xFD) in the Query Response UPIU.
 
-The setter also accepts a non-NULL log_buf with a zero log_size, while
-bpf_prog_load() rejects mismatched log buffer and size values.
+ufshcd_dev_cmd_completion() maps all non-zero Query responses to -EINVAL
+and logs dev_err(). A device declining an optional IDN is spec-compliant,
+so this reports an error that did not occur and leaves the retry loops
+resending a request the device will never accept.
 
-Validate the log buffer and size pair consistently with bpf_prog_load(),
-and check the supplied log_size against UINT_MAX.
+Decode 0xFD as -EOPNOTSUPP, terminate the query retry loops on it, and drop
+the dev_err() in the query wrappers and descriptor readers for that
+case. Other errors are logged and retried as before.
 
-Signed-off-by: Luis Vieira <luisflavieira@gmail.com>
-Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
-Acked-by: Mykyta Yatsenko <yatsenko@meta.com>
-Link: https://lore.kernel.org/bpf/20260915-libbpf-log-buf-fix-v2-1-2feca3fa4842@gmail.com
+The suppressed dev_err() calls carried the opcode and IDN; log them with
+dev_dbg() where the response is decoded.
+
+Signed-off-by: Stanley Jhu <stanleyjhu@google.com>
+Tested-by: Xilin Wu <sophon@radxa.com>
+Link: https://patch.msgid.link/20260911024319.1346706-2-stanleyjhu@google.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `8cca9a6bb681` to the checked-out Linux v7.3.6 tree.** I
-reproduced a failure that persists beyond the caller’s original mistake.
-On the unpatched 64-bit library, `bpf_program__set_log_buf()` accepted
-`UINT_MAX + 1`, stored it, and then rejected both a valid replacement
-buffer and a request to clear the buffer. With the patch, the setter
-rejected the oversized request, preserved the previous configuration,
-and accepted both subsequent calls.
+**Backport `d1fa5cea5dcd` to the checked-out `v7.3.6` tree.** This
+kernel treats a device’s definitive “unsupported Query IDN” response as
+`-EINVAL`. For flag and ordinary attribute requests, that can turn one
+rejection into three identical commands and repeated error logs. The
+patch fixes that behavior independently, applies cleanly, and compiled
+against this tree.
 
-### Phase 1 · Commit message
+The hardware report establishes a narrower benefit for timestamps. On
+the reported Kioxia device, this patch removes two of the three error
+messages. The timestamp caller still logs once and tries again on a
+later resume. Companion commit `00eec343c730` addresses that remaining
+behavior. [Hardware report](https://lists.openwall.net/linux-
+kernel/2026/09/10/207) · [Series cover
+letter](https://lkml.iu.edu/hypermail/linux/kernel/2609.1/09327.html)
 
-| Step | Record: |
+### Phase 1 — Commit message
+
+- **1.1 Record:** Subsystem `scsi: ufs: core`. Action `Fast-abort`. Stop
+  retrying a Query once the UFS device says it does not support the
+  identifier.
+- **1.2 Record:** The four trailers are `Signed-off-by: Stanley Jhu
+  <stanleyjhu@google.com>`, `Tested-by: Xilin Wu <sophon@radxa.com>`,
+  the `Link:` to the original submission, and `Signed-off-by: Martin K.
+  Petersen (Oracle) <mkp@kernel.org>`. There are no `Fixes:`, `Reported-
+  by:`, `Reviewed-by:`, `Acked-by:`, or stable `Cc:` trailers. [Original
+  submission](https://patch.msgid.link/20260911024319.1346706-2-
+  stanleyjhu@google.com)
+- **1.3 Record:** The author identifies `0xFD` as the JESD220F response
+  for an unsupported optional IDN. The host loses that distinction, logs
+  an error, and can retry a request that the device has definitively
+  declined. The message names no affected kernel release and reports no
+  crash. The local UFS header independently identifies `0xFD` as
+  `QUERY_RESULT_INVALID_IDN`. [Local response
+  definitions](/home/sasha/linux-cve/include/ufs/ufs.h:534)
+- **1.4 Record:** This is an explicit protocol-handling fix. Its
+  functional effect is visible in the number of commands sent as well as
+  in the logs.
+
+### Phase 2 — Diff analysis
+
+- **2.1 Record:** One file, `drivers/ufs/core/ufshcd.c`, with 23
+  insertions and six deletions across ten functions. All ten hunks
+  concern the same Query result. [Submitted
+  diff](https://lkml.iu.edu/2609.1/09328.html)
+- **2.2 Record:** The before-and-after behavior of each hunk is below.
+  Function names use their common `ufshcd_` prefix except where shown.
+
+| Function | Behavior on an unsupported IDN |
 |---|---|
-| 1.1 Subject | Subsystem `libbpf`. Action `Fix`. The stated intent is
-to validate the buffer and size supplied to the per-program verifier-log
-setter. |
-| 1.2 Tags | `Signed-off-by: Luis Vieira <luisflavieira@gmail.com>`;
-`Signed-off-by: Andrii Nakryiko <andrii@kernel.org>`; `Acked-by: Mykyta
-Yatsenko <yatsenko@meta.com>`; `Link:` to the [v2
-submission](https://lore.kernel.org/bpf/20260915-libbpf-log-buf-
-fix-v2-1-2feca3fa4842@gmail.com/). The committed message has no `Fixes`,
-`Reported-by`, `Tested-by`, `Reviewed-by`, or stable `Cc` trailer. |
-| 1.3 Body | The author identifies two incorrect successes. The setter
-checks the *stored* size against `UINT_MAX`, and its pointer check
-accepts a non-NULL buffer with zero size. The lower-level loader rejects
-that second combination. The message gives no affected version, crash
-trace, or field report. |
-| 1.4 Hidden fix | The subject explicitly identifies a bug. The
-additional consequence established locally is that storing an oversized
-value prevents subsequent valid setter calls on the same program. |
+| `dev_cmd_completion` | Changes `-EINVAL` plus `dev_err()` to
+`-EOPNOTSUPP` plus `dev_dbg()` with the request opcode and IDN. |
+| `query_flag_retry` | Returns after the first rejection. Previously it
+exhausted three attempts and logged a final failure. |
+| `query_flag` | Takes the existing unlock path before logging or
+writing the output flag. |
+| `query_attr` | Takes the existing unlock path before logging or
+writing the output value. |
+| `query_attr_retry` | Returns after the first rejection, avoiding two
+further commands and the final error log. |
+| `query_attr_qword` | Skips its error log and returns through the
+existing unlock path. This helper already issues one command per call. |
+| `__ufshcd_query_descriptor` | Skips its error log and reaches the
+cleanup that clears the descriptor pointer and unlocks. |
+| `query_descriptor_retry` | Adds `-EOPNOTSUPP` to its stop conditions.
+The old `-EINVAL` mapping already stopped this loop on `0xFD`, so
+descriptor requests still take one attempt. |
+| `read_desc_param` | Skips its error log and reaches the existing
+temporary-buffer cleanup. |
+| `read_string_desc` | Skips its error log while preserving the negative
+return, null output pointer, and buffer cleanup. |
 
-### Phase 2 · Diff
+- **2.3 Record:** The bug is loss of a protocol distinction. The retry
+  policy needs to distinguish a permanent device rejection from a
+  failure worth retrying. The success path still copies the Query
+  response, and other nonzero Query response bytes retain their existing
+  decoding. [Local decoder](/home/sasha/linux-
+  cve/drivers/ufs/core/ufshcd.c:3282)
+- **2.4 Record:** The fix is narrow and preserves resource cleanup. The
+  main compatibility consideration is the more specific errno. For
+  example, `device_lvl_exception_id_show()` passes the errno to
+  userspace. Also, if a device rejects a unit-descriptor query with
+  `0xFD`, `ufshcd_lu_init()` will take its existing queue-depth-one
+  fallback. That consequence follows from the code. The hardware report
+  concerns timestamps. [Sysfs caller](/home/sasha/linux-
+  cve/drivers/ufs/core/ufs-sysfs.c:590) · [Queue-depth
+  fallback](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:5525)
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `tools/lib/bpf/libbpf.c`, with two
-insertions and two deletions in one hunk. The only modified function is
-`bpf_program__set_log_buf()`. |
-| 2.2 Before and after | The first condition used to reject only NULL
-with nonzero size. It now rejects either pointer/size mismatch. The
-second condition used to validate `prog->log_size`. It now validates the
-incoming `log_size` before assigning either field. |
-| 2.3 Mechanism | This is an input-validation and state-management bug.
-Once the old setter stores an oversized value, the stale-value check
-rejects every later otherwise-valid update. The new check prevents that
-state from being created. |
-| 2.4 Quality and risk | Both edits are confined to pre-load argument
-validation. The loaded-object guard and successful assignment path are
-intact. The observable compatibility change is earlier `-EINVAL` for
-invalid inputs, including a non-NULL zero-sized buffer that could
-previously go unused if loading succeeded without logging. [Local
-setter](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:9979) · [Log
-selection and retry](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:8071)
-|
+### Phase 3 — Git history
 
-### Phase 3 · Git history
+- **3.1 Record:** Blame identifies `1a78a56ea652` as the change that
+  assigned `-EINVAL` and logged every nonzero Query response. It first
+  appears in `v6.14-rc2` and is an ancestor of this checkout. The flag
+  and attribute retry policies are older, dating to `dc3c8d3a7d45` and
+  `5e86ae441c73` in 2016. The descriptor early exit on `-EINVAL` dates
+  to `a70e91b8bbaa`.
+- **3.2 Record:** There is no `Fixes:` target. I inspected the blame-
+  identified commit instead. It corrected an earlier path that could
+  return success for a nonzero Query response. The candidate preserves
+  that correction and gives `0xFD` a specific failure result.
+- **3.3 Record:** Recent local UFS core history includes clock-scaling,
+  command-completion, and auto-hibernation fixes. The relevant series
+  relationship is explicit: this candidate is patch 1/2, followed by
+  `00eec343c730`, which consumes `-EOPNOTSUPP` in the timestamp caller.
+  [Series cover
+  letter](https://lkml.iu.edu/hypermail/linux/kernel/2609.1/09327.html)
+- **3.4 Record:** Stanley Jhu is a recurring UFS contributor. Local
+  author history includes device-command abort and completion fixes such
+  as `53d975c6dc84` and `d57db743a4a5`. `MAINTAINERS` lists Martin K.
+  Petersen as a SCSI maintainer and Alim Akhtar, Avri Altman, and Bart
+  Van Assche as UFS reviewers. [SCSI entry](/home/sasha/linux-
+  cve/MAINTAINERS:24586) · [UFS entry](/home/sasha/linux-
+  cve/MAINTAINERS:28065)
+- **3.5 Record:** No missing prerequisite surfaced. The local tree
+  supplies the response constant, request fields, qword helper, and
+  cleanup paths. The dependency points from the timestamp companion to
+  this candidate. The candidate applies and builds independently.
 
-| Step | Record: |
-|---|---|
-| 3.1 Origin | Blame attributes both faulty predicates to
-`b3ce90795035`, *libbpf: Add per-program log buffer setter and getter*.
-Its diff introduces both lines. Ancestry checks place it after v5.16 and
-in v5.17-rc1, and confirm it is an ancestor of this checkout. |
-| 3.2 `Fixes` target | The committed patch has no target to follow. The
-original v1 submission named `b3ce90795035`, independently corroborating
-blame. |
-| 3.3 Nearby changes | `e8af068239ca` changed error reporting through
-`libbpf_err()`. `9a9e347835d0` changed the object-state guard. Both
-predicates survived those edits. Recent local commit `ad60225d9958`
-concerns log-level propagation for light skeleton loaders. |
-| 3.4 Author | Luis Vieira also authored nearby libbpf fixes for ELF
-symbol-table entry size and cleanup on invalid CO-RE relocation offsets.
-The local `MAINTAINERS` file lists Andrii Nakryiko, the committer and
-original setter author, as a libbpf maintainer. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:5019) |
-| 3.5 Dependencies | The patch uses existing parameters, constants, and
-error handling. It is a standalone submission. Applying it to a copy of
-the checkout and building the library required no prerequisite change. |
+### Phase 4 — Mailing lists and hardware evidence
 
-### Phase 4 · Mailing-list review
+- **4.1 Record:** `b4 dig` matched the submission by patch ID. `b4 dig
+  -a` found v1, dated September 11, 2026. The six-message submission
+  thread includes the hardware-test follow-up and Petersen’s acceptance.
+  It contains no NAK or explicit stable nomination. A separate reply
+  mentions a possible v2, but the revision search found no later
+  submission. [Original patch](https://patch.msgid.link/20260911024319.1
+  346706-2-stanleyjhu@google.com) · [Maintainer
+  reply](https://lkml.iu.edu/2610.0/09672.html)
+- **4.2 Record:** `b4 dig -w` lists Petersen, James Bottomley, Akhtar,
+  Altman, Van Assche, `linux-scsi`, and `linux-kernel` among the
+  recipients. The testing credit belongs to Wu. The recipient list alone
+  does not establish individual review endorsements.
+- **4.3 Record:** Wu reported three error messages during initialization
+  and runtime resume on a Kioxia `THGJFJT2T85BAT0A`, firmware `0002`. Wu
+  confirmed that the **two-patch series**, tested without the model
+  quirk, made the error disappear. This establishes one identifiable
+  hardware report. The author also reported an arm64 compile test of the
+  series. [Device and firmware report](https://lists.openwall.net/linux-
+  kernel/2026/09/10/207) · [Hardware-test
+  reply](https://lists.openwall.net/linux-kernel/2026/09/15/2193) ·
+  [Compile-test
+  report](https://lkml.iu.edu/hypermail/linux/kernel/2609.1/09327.html)
+- **4.4 Record:** Patch 2 records whether timestamps are supported and
+  stops future writes after the first rejection. Patch 1 alone fixes
+  shared response decoding, flag and attribute retries, and lower-level
+  logging. [Series description](https://lkml.iu.edu/hypermail/linux/kern
+  el/2609.1/09327.html)
+- **4.5 Record:** Jhu explicitly raised a per-model quirk as an
+  alternative for stable in the hardware-report thread. I found no
+  maintainer objection to the generic fix and no explicit request for
+  this candidate in the retrieved discussion. Stable-archive searches
+  returned no match for the subjects or device model. [Stable-specific
+  discussion](https://lists.openwall.net/linux-kernel/2026/09/17/1277)
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the commit by patch
-ID. V1 was posted September 14, 2026. Mykyta Yatsenko agreed with the
-size correction, suggested checking both pointer/size mismatches,
-questioned the need for a dedicated unit test, and suggested targeting
-`bpf-next`. V2 on September 15 incorporated that feedback and received
-his ack. It was the latest revision found. Neither retrieved thread
-contains a human NAK or explicit stable nomination. [V1 review](https://
-lore.kernel.org/bpf/05221557-59b5-4d93-ac55-d9e372d0862b@gmail.com/) ·
-[V2 thread](https://lore.kernel.org/bpf/20260915-libbpf-log-buf-
-fix-v2-1-2feca3fa4842@gmail.com/) |
-| 4.2 Review coverage | The recipients included both listed libbpf
-maintainers, Andrii Nakryiko and Eduard Zingerman, listed reviewer Ihor
-Solodrai, and the BPF and Linux kernel mailing lists. Mykyta supplied
-the explicit ack. [V2 acknowledgement](https://lore.kernel.org/bpf/f0508
-8d8-749f-450b-96d6-a1df93edc02d@gmail.com/) |
-| 4.3 Bug report and testing | The commit link leads to the patch. The
-two threads contain seven messages in total. I found no separate user
-report or affected-user count. V1 proposed an oversized-input selftest,
-which v2 removed during review. The linked CI job was an automated code
-review that raised a `Fixes`-tag question. Runtime evidence for this
-assessment comes from the local tests below. [V1
-submission](https://lore.kernel.org/bpf/20260914-libbpf-log-buf-
-fix-v1-1-f592caffcc71@gmail.com/) · [CI job](https://github.com/kernel-
-patches/bpf/actions/runs/35007077686) |
-| 4.4 Series | V1 and v2 are revisions of one patch. Neither submission
-identifies a companion patch required for the fix. |
-| 4.5 Stable discussion | I found no stable-specific discussion. The
-stable archive returned HTTP 404 for the targeted searches, while a
-control search found the v7.3.6 release thread. An archive-wide absence
-is unverified and has no bearing on the verdict. |
+### Phase 5 — Code semantics and reachability
 
-### Phase 5 · Code semantics and reachability
+- **5.1 Record:** The ten modified functions are listed in Phase 2. No
+  function is added. Semcode was unavailable, so I used `git grep -p`,
+  the diff, and direct source inspection.
+- **5.2 Record:** The decoder is called by `ufshcd_exec_dev_cmd()` and
+  the advanced RPMB handler. The changed branch handles Query responses.
+  Flag helpers serve device initialization, background operations,
+  WriteBooster, and sysfs. Ordinary attribute helpers serve clock
+  configuration, exception handling, WriteBooster, sysfs, hwmon, and TX
+  equalization. Qword callers include timestamp setup, TX equalization,
+  and sysfs. The descriptor retry wrapper calls
+  `__ufshcd_query_descriptor()` and is used by descriptor and sysfs
+  string readers. `ufshcd_read_desc_param()` serves unit, device,
+  geometry, power, string, and sysfs reads. `ufshcd_read_string_desc()`
+  serves device identification and sysfs. [Core management
+  path](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:3383) · [Sysfs
+  queries](/home/sasha/linux-cve/drivers/ufs/core/ufs-sysfs.c:1486)
+- **5.3 Record:** The single-query helpers call `ufshcd_exec_dev_cmd()`,
+  which issues the command, decodes its completion, and releases the
+  management command. Query construction copies the outgoing opcode and
+  IDN into the fields used by the new debug message. The wrappers retain
+  their unlock and free paths. [Request construction](/home/sasha/linux-
+  cve/drivers/ufs/core/ufshcd.c:2862) · [Command
+  execution](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:3383)
+- **5.4 Record:** The reported path is `ufshcd_post_device_init()` or
+  `__ufshcd_wl_resume()` → `ufshcd_set_timestamp_attr()` →
+  `ufshcd_query_attr_qword()` → `ufshcd_exec_dev_cmd()` →
+  `ufshcd_dev_cmd_completion()`. Userspace can also reach Query handling
+  through readable sysfs attributes. [Initialization](/home/sasha/linux-
+  cve/drivers/ufs/core/ufshcd.c:9436) · [Resume](/home/sasha/linux-
+  cve/drivers/ufs/core/ufshcd.c:10570) · [Sysfs qword
+  read](/home/sasha/linux-cve/drivers/ufs/core/ufs-sysfs.c:590)
+- **5.5 Record:** Nearby code already uses `-EOPNOTSUPP` when a logical
+  unit has no unit descriptor. The descriptor retry loop also already
+  distinguishes terminal errors. Both patterns support the candidate’s
+  interpretation. [Unit descriptor helper](/home/sasha/linux-
+  cve/drivers/ufs/core/ufshcd.c:3996) · [Descriptor retry
+  loop](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:3782)
 
-| Step | Record: |
-|---|---|
-| 5.1 Function | `bpf_program__set_log_buf()` is the sole modified
-function. Its declaration is public and its symbol is exported by
-libbpf. [Declaration](/home/sasha/linux-cve/tools/lib/bpf/libbpf.h:1021)
-· [Symbol map](/home/sasha/linux-cve/tools/lib/bpf/libbpf.map:321) |
-| 5.2 Callers | A tree-wide exact-symbol search found 12 direct calls
-across seven BPF selftest files, covering log buffers, log fixups,
-tracing failures, function replacement, struct-ops, and the shared test
-loader. These are userspace callers configuring programs before load.
-[Log-buffer selftest](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/prog_tests/log_buf.c:64) · [Shared test
-loader](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/test_loader.c:755) |
-| 5.3 Callees | The setter’s only callee is `libbpf_err()`, which sets
-`errno` for a negative return. Success stores the pointer and size. The
-setter allocates no memory, takes no lock, and issues no syscall. [Error
-helper](/home/sasha/linux-cve/tools/lib/bpf/libbpf_internal.h:603) |
-| 5.4 Load path | `bpf_object__load()` reaches `bpf_object_load()` →
-`bpf_object__load_progs()` → `bpf_object_load_prog()` →
-`bpf_prog_load()`. The program’s custom buffer is selected when logging
-is active, including a retry after an initial load failure. Its `size_t`
-length is assigned to a `__u32` load option. The lower-level loader
-rejects non-NULL/zero before its program-load syscall. I also verified
-that rejection by calling it directly. [Buffer selection and
-conversion](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:8078) · [Option
-type](/home/sasha/linux-cve/tools/lib/bpf/bpf.h:119) · [Loader
-check](/home/sasha/linux-cve/tools/lib/bpf/bpf.c:355) |
-| 5.5 Similar checks | `bpf_prog_load()` already uses the proposed
-symmetric pointer/size check. Object-open and BTF-load code check the
-incoming length against `UINT_MAX`. The per-program setter was the only
-matching check against a stored `->log_size` in `tools/lib/bpf`.
-[Object-open check](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:8528) ·
-[BTF-load check](/home/sasha/linux-cve/tools/lib/bpf/bpf.c:1338) |
+### Phase 6 — Applicability to the local tree
 
-### Phase 6 · Applicability to this checkout
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The Makefile agrees. The generic `-EINVAL` decoder and
+  three-attempt retry limit are both present. [Kernel
+  version](/home/sasha/linux-cve/Makefile:2) · [Retry
+  limit](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:62) ·
+  [Decoder](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:3282)
+- **6.2 Record:** `git apply --check --verbose` accepted all ten hunks,
+  each with a 24-line offset. I applied the exact patch to a temporary
+  copy of the local source and successfully built
+  `drivers/ufs/core/ufshcd.o` for x86-64 with `CONFIG_SCSI_UFSHCD=y`. No
+  backport edits were needed.
+- **6.3 Record:** The local quirk table suppresses timestamp writes for
+  two other Kioxia models. It contains neither Wu’s reported model nor a
+  generic response-code fix. The current timestamp caller still logs
+  every nonzero result. [Quirk table](/home/sasha/linux-
+  cve/drivers/ufs/core/ufshcd.c:318) · [Timestamp
+  caller](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:9263)
 
-| Step | Record: |
-|---|---|
-| 6.1 Local code | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138e`. The Makefile agrees. Both original checks are present
-in the local setter. [Version](/home/sasha/linux-cve/Makefile:2) ·
-[Faulty predicates](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:9981) |
-| 6.2 Backport difficulty | `git apply --check --verbose` succeeded with
-a 12-line offset. The unmodified upstream diff also applied to a
-temporary source copy, which built successfully. No adjustment was
-necessary. |
-| 6.3 Equivalent fix | The path-limited history search found no
-equivalent setter fix. Direct inspection and the unpatched runtime test
-confirm that both defects are still present. |
+### Phase 7 — Subsystem context
 
-### Phase 7 · Subsystem
+- **7.1 Record:** **IMPORTANT.** This is shared UFS host-controller code
+  under SCSI. Its scope is systems using UFS storage with
+  `CONFIG_SCSI_UFSHCD` enabled. [UFS Kconfig](/home/sasha/linux-
+  cve/drivers/ufs/Kconfig:6)
+- **7.2 Record:** The subsystem is active. The latest 20 local UFS core
+  commits include November changes to auto-hibernation, abort handling,
+  command completion, and clock scaling. Blame establishes the age of
+  this particular bug independently of that activity.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT**, scoped to the userspace libbpf
-library shipped with the kernel source. The changed code configures per-
-program verifier logging. |
-| 7.2 Activity | The latest 20 local `tools/lib/bpf` history entries
-include November fixes to loader logging, struct-ops validation, BTF
-bounds checking, and program cloning. Blame establishes that the faulty
-predicates predate this recent activity. |
+### Phase 8 — Impact and risk
 
-### Phase 8 · Impact and risk
+- **8.1 Record:** Affected users have UFS hardware that returns `0xFD`
+  for a requested IDN. The verified field example is the Kioxia model
+  above. The fix also covers flag and ordinary attribute requests
+  through the same decoder. [Hardware
+  report](https://lists.openwall.net/linux-kernel/2026/09/10/207)
+- **8.2 Record:** The reported trigger is device initialization or a
+  runtime resume that restores the device to active power mode. It
+  requires no race. An unprivileged reader can also initiate relevant
+  queries through mode-`0444` sysfs attributes when exposed. The device
+  determines the response. [Resume condition](/home/sasha/linux-
+  cve/drivers/ufs/core/ufshcd.c:10565) · [Sysfs
+  attribute](/home/sasha/linux-cve/drivers/ufs/core/ufs-sysfs.c:657) ·
+  [Attribute permissions](/home/sasha/linux-
+  cve/include/linux/device.h:201)
+- **8.3 Record:** **MEDIUM** for recurring false storage errors and
+  unnecessary device commands. The timestamp helper returns `void`, and
+  its caller continues after a rejected write. The report establishes
+  misleading diagnostics during normal operation. It supplies no
+  evidence of failed resume, lost I/O, corruption, or a security impact.
+  [Timestamp implementation](/home/sasha/linux-
+  cve/drivers/ufs/core/ufshcd.c:9263) · [Reported
+  symptoms](https://lists.openwall.net/linux-kernel/2026/09/10/207)
+- **8.4 Record:** **Moderate benefit, low regression risk.** A flag or
+  ordinary attribute rejection saves two commands per retry-wrapper
+  invocation. The reported timestamp case loses two lower-level error
+  messages immediately. The identifiable risks are the observable errno
+  change, the unit-descriptor fallback, and reduced error-level
+  visibility for any `0xFD` response. The opcode and IDN remain
+  available through `dev_dbg()`.
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Applications using this tree’s libbpf to
-configure a per-program verifier-log buffer. The oversized-input case
-requires `size_t` to represent values above `UINT_MAX`. The non-
-NULL/zero case has no such width requirement. |
-| 8.2 Trigger | A single invalid setter call is sufficient. I reproduced
-the setter behavior under UID 1000 on an opened BPF object, without
-loading a program. No timing condition is involved. Field frequency is
-unknown. |
-| 8.3 Severity | **MEDIUM functional impact.** The old setter reports
-success, stores an unusable configuration, and in the oversized case
-prevents even a valid replacement or clear on that program. A non-
-NULL/zero pair can instead surface as a later load-time `-EINVAL` when
-logging is used. No kernel crash, corruption, or security impact was
-established. |
-| 8.4 Trade-off | **Modest, demonstrated benefit and very low backport
-risk.** The patch makes failures actionable at the API call that
-supplied the invalid arguments and preserves the preceding usable state.
-Valid configurations and the inclusive `UINT_MAX` setter boundary passed
-the before-and-after tests. |
+### Phase 9 — Stable decision
 
-### Phase 9 · Synthesis
+- **9.1 Record:** Evidence for backporting includes a field report, a
+  hardware-tested series, a permanent protocol rejection that the local
+  kernel retries, a clean apply, and a successful local object build.
+  The limitations are the remaining timestamp-caller message, the errno
+  change visible to some callers, and the absence of a standalone
+  hardware run or measured latency improvement.
+- **9.2 Record:** The six requested stable criteria evaluate as follows.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:6)
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence balance | **For:** reproducible false success and
-persistent configuration failure, a longstanding defect in this
-checkout, reviewer acknowledgement, successful build, and clean
-application. **Against:** the caller must supply invalid arguments, and
-applications can observe an earlier error. **Unresolved:** production
-incidence, separate stable-list discussion, and end-to-end effects in
-deployed applications. |
-| 9.2 Stable rules | **1 PASS** — both predicate changes are directly
-verifiable and the local API tests passed. **2 PASS** — an ordinary
-userspace caller can observe the wrong return and stored state. **3
-PASS** — the persistent rejection of valid corrections and potential
-loss of verifier diagnostics give this a concrete, moderate user impact
-under the local rules. **4 PASS** — one function, +2/−2. **5 PASS** —
-the existing API and ABI are preserved. **6 PASS** — the patch applied
-and built against v7.3.6. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:10) |
-| 9.3 Exceptions | None applies. The technical basis is a user-visible
-correctness fix. |
-| 9.4 Decision | The demonstrated failure of subsequent valid calls is
-sufficient to justify this two-condition backport to v7.3.6. |
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Explicit device result,
+preserved cleanup, successful local build, and hardware testing of the
+series. |
+| Fixes a real user bug | PASS | Wu documented the device, firmware,
+trigger, and three diagnostics. |
+| Important enough for stable | PASS | A compliant storage device
+produces recurring errors during normal operation, and the shared retry
+policy can reissue definitively rejected commands. |
+| Small and contained | PASS | One driver file, 23 insertions and six
+deletions, all handling the same response. |
+| No new feature or API | PASS | Existing requests and interfaces are
+used throughout. Some callers observe a more specific errno. |
+| Applies to this tree | PASS | All ten hunks apply directly and the
+patched object builds. |
+
+- **9.3 Record:** This qualifies as a hardware interoperability bug fix
+  under the ordinary stable rules. It adds no model quirk, device ID, DT
+  entry, build fix, or documentation exception.
+- **9.4 Record:** The candidate has standalone value on `v7.3.6`. The
+  companion is needed for suppressing subsequent timestamp writes, while
+  the shared decoder and retry fixes are worth taking on their own.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Identified the repository root, detached HEAD, release tag, and
-Makefile version. The matching project directory had no `memory/` index.
-A date- and path-limited subject search located the upstream commit on
-`origin/master`. `git show` confirmed its message, author, committer,
-and trailers. |
-| 2 | Inspected the original diff, `--numstat`, local setter body, and
-loader checks. Confirmed one hunk, +2/−2, and validation before
-assignment. `git diff --check` passed. |
-| 3 | Ran line-limited blame, inspected `b3ce90795035`, and checked
-ancestry against v5.16, v5.17-rc1, and HEAD. Inspected the two
-intervening error/state changes, recent file history, author-filtered
-libbpf history, function-name history, and `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes separately
-after the combined invocation reported mutually exclusive options.
-Retrieved v1 with `b4 mbox` and read both threads. Direct web fetches
-failed, but `b4` recovered the original mail. The archive search found
-the same seven messages. The dedicated stable queries returned 404 and
-the control query succeeded. Checked the linked CI job’s type and
-result. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source
-inspection to identify direct callers, follow the load chain, inspect
-the exported API and integer types, and compare sibling checks. A direct
-call to the local `bpf_prog_load()` with non-NULL/zero returned
-`-EINVAL` with `errno == EINVAL`. |
-| 6 | Dry-ran the upstream diff, applied it to a temporary copy, and
-built both local static libraries. The initial make invocation needed a
-trailing slash on `OUTPUT`; both corrected builds completed. Final
-status showed no changes under the library or selftest paths. |
-| 7 | Inspected the latest 20 path-limited subsystem history entries and
-the local libbpf maintainership entry. |
-| 8 | Linked the same public-API harness against each library. Checked
-return code, error `errno`, stored pointer, and stored size for clear,
-ordinary valid input, each pointer/size mismatch, `UINT_MAX`, `UINT_MAX
-+ 1`, valid replacement, and subsequent clear. All eight observed
-outcomes per build matched the analysis. The test exercised the setter
-on a real opened object. Full kernel loading and 32-bit runtime behavior
-were not tested. |
-| 9 | Read the checked-out stable rules and compared them with the
-scope, applicability, review, and functional results. The verdict relies
-on the reproduced userspace failure. |
+| 1 | Located the commit with a path-limited subject search and read its
+complete message, four trailers, and local `0xFD` definition. |
+| 2 | Used `git show --numstat`, inspected all ten hunks and their
+cleanup labels, and ran `git diff --check`. Confirmed `+23/−6` with no
+whitespace errors. |
+| 3 | Ran line-limited `git blame`, inspected the originating diff and
+companion commit, and checked ancestry against `HEAD` and release tags.
+Path-limited file and author histories established the retry origins and
+contributor context. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the six-message
+submission and four-message hardware thread. Direct Lore web requests
+failed, so I cross-checked the mailboxes against public archive copies.
+Stable-specific mailbox queries returned no matches. |
+| 5 | Traced callers with `git grep -p` and read request construction,
+completion, wrapper cleanup, sysfs, initialization, and resume paths.
+Checked the existing `-EOPNOTSUPP` consumer in logical-unit
+initialization. |
+| 6 | Checked `git describe HEAD`, Makefile version, quirk entries,
+local file history, and exact patch application. Built the patched
+object in `/tmp` and verified it was an x86-64 relocatable object. The
+reviewed source file still matches `HEAD`. |
+| 7 | Checked UFS Kconfig, Kbuild, `MAINTAINERS`, and the latest 20
+local UFS core commits. |
+| 8 | Cross-checked the three reported timestamp messages against their
+call sites. Counted flag and attribute attempts from the loop bound.
+Checked the timestamp return type, resume condition, sysfs errno
+propagation, and read permissions. |
+| 9 | Read the local stable rules and assessed the candidate
+independently of its companion. **Unverified:** standalone hardware
+behavior on this checkout, prevalence beyond the reported device, and
+elapsed-time savings. The full JEDEC text was unavailable for
+independent inspection. Its interpretation is attributed to the patch
+author and corroborated by the kernel constant and device report. |
 
 **YES**
 
- tools/lib/bpf/libbpf.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/ufs/core/ufshcd.c | 29 +++++++++++++++++++++++------
+ 1 file changed, 23 insertions(+), 6 deletions(-)
 
-diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
-index db9f790333cc7..06a7b948c8953 100644
---- a/tools/lib/bpf/libbpf.c
-+++ b/tools/lib/bpf/libbpf.c
-@@ -9976,9 +9976,9 @@ const char *bpf_program__log_buf(const struct bpf_program *prog, size_t *log_siz
+diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
+index 2c1a14e25099a..07e4adc497ce7 100644
+--- a/drivers/ufs/core/ufshcd.c
++++ b/drivers/ufs/core/ufshcd.c
+@@ -3286,6 +3286,11 @@ ufshcd_dev_cmd_completion(struct ufs_hba *hba, struct ufshcd_lrb *lrbp)
  
- int bpf_program__set_log_buf(struct bpf_program *prog, char *log_buf, size_t log_size)
- {
--	if (log_size && !log_buf)
-+	if (!!log_buf != !!log_size)
- 		return libbpf_err(-EINVAL);
--	if (prog->log_size > UINT_MAX)
-+	if (log_size > UINT_MAX)
- 		return libbpf_err(-EINVAL);
- 	if (prog->obj->state >= OBJ_LOADED)
- 		return libbpf_err(-EBUSY);
+ 		if (response == 0) {
+ 			err = ufshcd_copy_query_response(hba, lrbp);
++		} else if (response == QUERY_RESULT_INVALID_IDN) {
++			err = -EOPNOTSUPP;
++			dev_dbg(hba->dev, "%s: unsupported opcode 0x%x idn 0x%x\n",
++				__func__, lrbp->ucd_req_ptr->qr.opcode,
++				lrbp->ucd_req_ptr->qr.idn);
+ 		} else {
+ 			err = -EINVAL;
+ 			dev_err(hba->dev, "%s: unexpected response in Query RSP: %x\n",
+@@ -3448,6 +3453,8 @@ static int ufshcd_query_flag_retry(struct ufs_hba *hba,
+ 
+ 	for (retries = 0; retries < QUERY_REQ_RETRIES; retries++) {
+ 		ret = ufshcd_query_flag(hba, opcode, idn, index, flag_res);
++		if (ret == -EOPNOTSUPP)
++			return ret;
+ 		if (ret)
+ 			dev_dbg(hba->dev,
+ 				"%s: failed with error %d, retries %d\n",
+@@ -3514,7 +3521,8 @@ int ufshcd_query_flag(struct ufs_hba *hba, enum query_opcode opcode,
+ 	}
+ 
+ 	err = ufshcd_exec_dev_cmd(hba, DEV_CMD_TYPE_QUERY, timeout);
+-
++	if (err == -EOPNOTSUPP)
++		goto out_unlock;
+ 	if (err) {
+ 		dev_err(hba->dev,
+ 			"%s: Sending flag query for idn %d failed, err = %d\n",
+@@ -3579,7 +3587,8 @@ int ufshcd_query_attr(struct ufs_hba *hba, enum query_opcode opcode,
+ 	}
+ 
+ 	err = ufshcd_exec_dev_cmd(hba, DEV_CMD_TYPE_QUERY, dev_cmd_timeout);
+-
++	if (err == -EOPNOTSUPP)
++		goto out_unlock;
+ 	if (err) {
+ 		dev_err(hba->dev, "%s: opcode 0x%.2x for idn %d failed, index %d, err = %d\n",
+ 				__func__, opcode, idn, index, err);
+@@ -3617,6 +3626,8 @@ int ufshcd_query_attr_retry(struct ufs_hba *hba,
+ 	for (retries = QUERY_REQ_RETRIES; retries > 0; retries--) {
+ 		ret = ufshcd_query_attr(hba, opcode, idn, index,
+ 						selector, attr_val);
++		if (ret == -EOPNOTSUPP)
++			return ret;
+ 		if (ret)
+ 			dev_dbg(hba->dev, "%s: failed with error %d, retries %d\n",
+ 				__func__, ret, retries);
+@@ -3678,6 +3689,8 @@ int ufshcd_query_attr_qword(struct ufs_hba *hba, enum query_opcode opcode,
+ 	}
+ 
+ 	err = ufshcd_exec_dev_cmd(hba, DEV_CMD_TYPE_QUERY, dev_cmd_timeout);
++	if (err == -EOPNOTSUPP)
++		goto out_unlock;
+ 	if (err) {
+ 		dev_err(hba->dev, "%s: opcode 0x%.2x for idn %d failed, index %d, selector %d, err = %d\n",
+ 			__func__, opcode, idn, index, sel, err);
+@@ -3741,7 +3754,8 @@ static int __ufshcd_query_descriptor(struct ufs_hba *hba,
+ 	}
+ 
+ 	err = ufshcd_exec_dev_cmd(hba, DEV_CMD_TYPE_QUERY, dev_cmd_timeout);
+-
++	if (err == -EOPNOTSUPP)
++		goto out_unlock;
+ 	if (err) {
+ 		dev_err(hba->dev, "%s: opcode 0x%.2x for idn %d failed, index %d, err = %d\n",
+ 				__func__, opcode, idn, index, err);
+@@ -3784,7 +3798,7 @@ int ufshcd_query_descriptor_retry(struct ufs_hba *hba,
+ 	for (retries = QUERY_REQ_RETRIES; retries > 0; retries--) {
+ 		err = __ufshcd_query_descriptor(hba, opcode, idn, index,
+ 						selector, desc_buf, buf_len);
+-		if (!err || err == -EINVAL)
++		if (!err || err == -EINVAL || err == -EOPNOTSUPP)
+ 			break;
+ 	}
+ 
+@@ -3833,6 +3847,8 @@ int ufshcd_read_desc_param(struct ufs_hba *hba,
+ 	ret = ufshcd_query_descriptor_retry(hba, UPIU_QUERY_OPCODE_READ_DESC,
+ 					    desc_id, desc_index, 0,
+ 					    desc_buf, &buff_len);
++	if (ret == -EOPNOTSUPP)
++		goto out;
+ 	if (ret) {
+ 		dev_err(hba->dev, "%s: Failed reading descriptor. desc_id %d, desc_index %d, param_offset %d, ret %d\n",
+ 			__func__, desc_id, desc_index, param_offset, ret);
+@@ -3919,8 +3935,9 @@ int ufshcd_read_string_desc(struct ufs_hba *hba, u8 desc_index, u8 **buf, enum u
+ 	ret = ufshcd_read_desc_param(hba, QUERY_DESC_IDN_STRING, desc_index, 0,
+ 				     (u8 *)uc_str, QUERY_DESC_MAX_SIZE);
+ 	if (ret < 0) {
+-		dev_err(hba->dev, "Reading String Desc failed after %d retries. err = %d\n",
+-			QUERY_REQ_RETRIES, ret);
++		if (ret != -EOPNOTSUPP)
++			dev_err(hba->dev, "Reading String Desc failed after %d retries. err = %d\n",
++				QUERY_REQ_RETRIES, ret);
+ 		str = NULL;
+ 		goto out;
+ 	}
 -- 
 2.53.0
 
