@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868749;
-	b=zepyZNImDvnWRiH+u9DWLWV1OKfpwxLt5ljJrgOfEJhlmQoFzBbQQ5NXXnN6UXQ4Id4B
-	 hY3nYfZuTZ1HxSSlNmCcrBsnkykEFbxi35VdWnTfOQ1uFV7kZ4O+BZ+LTWwq3r/ez5BoL
-	 K3gKG5Sh4lBdK3CYVJrEhJMz8RWbw2PhS0bnr7kF0neBghGsojIp0v0keguhoAHo18WRl
-	 XY5aRihQfs7+3osjoxv2c3Rh/tgwBJkqbyD0vCyIX/ENV2hQegxyy+CoXo4zGMN14Rm0q
-	 uftjVfFUFLMe45yVttEBa3gWcU6cz4nhP2j8j66qGuxZX8zL4eg+hjrCo/GQ6yU67/w==
+	t=1797868751;
+	b=IsqrNKBdyhy1UpUm5GDyuLrvkbHZySeZfXzS3tLgUdJvuLIHlCH+J7gFbxsvZatOId+I
+	 FdQwTVhnT2m7lIeANhW8yjMf90hFjXVYzOl5KWXtOJ63aTp48H38/Seu5PI4ibbYJDOy6
+	 OfMYknCVW6XptihFFKp5gThHZOCgNrhn/mcnEgR5Kl3SFT+foIb972/lttFcFk/tHNSI1
+	 55fr43bjid4TdWDEW5lY8rokKRbjURujb29hbFku+mIHlm0RD7tKEK8UriityXvcKecYx
+	 AOnA6P1w88ySdpAoO542/+TN6quY/EuKXHUUf6mNhMNURDRVVSU4aP2mHP9pJG9OIQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868749;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868751;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fWDt5vibOVhOdd+Qvv2MlIk+t4fE3d8bv4gu5oc46XM=;
-	b=kPoK/QyKKA2zFKghI7N0+Y1KmW+b/jodS7DivnNXlT+lI2Jg+2LyY+SKn6bJ3I5AWGyq
-	 wmoPcG3X4swwMfIDA+gxr5IBCMnlggM5le5OgiTNeTls72NqRqrSM5GmStHfDfFAYsH7w
-	 B+R+bzVt2usYyAeu+UfBugHfvfezYduWG4mK0YC8l/Q9fmifh1gQGHapezBWYDglfrCtP
-	 vANy1Za9/y36GBgwMuvRbb8qvHS1AxLVPE/ZaXWg5dXtH72HWv4DfbblcMXhxyjxpLzom
-	 TJqrgAIqOQMe7IfQmJAA9JEDkvd/iGBNCh6H3pKPoeR3kSgIS2IvacvBN/rnUKkAcfQ==
+	bh=wU9Eb7NOyaKTSoIUVZ/0D3OYu66FXUdIfdRmCDYJT/4=;
+	b=PqKN8bqKyHFbd2Nzkh6qIPjiJs8moBqUY5JgCi3EhftAjbCirjQxzKZ9/QUyfKYyIeSS
+	 f36cFqlTkszSG4bI5A/paRfhqVFE/i9CaRZ8+eNrePf44Y0SUrl98NCKgcvkoOHsMZQS1
+	 mTKVWaGbQJec1mCQqirEJUlbCCOhhVdEsgRLqhWRC4KhlvI63fmZoI3JO0uMpGY8F5N5S
+	 Lz3bQpWLLCTn+HwUzMePIMzS7wQcrUZcSL3ahbwM21musKaZmO5Nyi2AnCqs+MBh5kQT1
+	 crTKyOkiw53Ez8KgJ4Mba/cRGY0PYNyRXOulRYbXkJXXHYTMzks9qLTBmMP4P4WZOKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aTS2s7YQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mSQovSRk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03774606A31A;
-	Mon, 21 Dec 2026 15:59:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73900606A31A;
+	Mon, 21 Dec 2026 15:59:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aTS2s7YQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65CD71F000D9;
-	Mon, 21 Dec 2026 15:59:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mSQovSRk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D771F1F000D9;
+	Mon, 21 Dec 2026 15:59:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868748;
-	bh=fWDt5vibOVhOdd+Qvv2MlIk+t4fE3d8bv4gu5oc46XM=;
+	s=korg; t=1797868751;
+	bh=wU9Eb7NOyaKTSoIUVZ/0D3OYu66FXUdIfdRmCDYJT/4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aTS2s7YQZq1M/PiE4+p7Vc6Dz+yIU81EZDbdYA98wb8e7VVTbwmYad4nkmuFybJZR
-	 gPTrL3uneJAT5ApIgqrAyK9dqGFDcs4sMeN59bes8YTgLWNUkK0hDXDiQ/w7T+LAUX
-	 vlkZiV9hQ4Pubtwc7aMDXycQy+FcVg3OybX/fOCE=
+	b=mSQovSRk0F0hIWdPWRS1uAnxGYs90NKIKQNSOcNcju6C6th/ZCXhm1mylBB6zODy7
+	 YHTpuQ47Rrkk9YwesPg6CckwA7q+dXGApyoohn78KZXYe0H2SHUpHvOKYV4Ivz57Eg
+	 KcLqtEN9mMglAQev5YTLFH3QkEyCU1Mtz5ZnPrNQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Sanman Pradhan <psanman@juniper.net>,
 	Andi Shyti <andi.shyti@kernel.org>
-Subject: [PATCH 7.3 119/359] i2c: muxes: pca954x: fix cleanup ordering in pca954x_cleanup()
-Date: Mon, 21 Dec 2026 16:50:19 +0100
-Message-ID: <20261221155108.834143055@linuxfoundation.org>
+Subject: [PATCH 7.3 120/359] i2c: muxes: pca954x: free parent IRQ before dismantling IRQ domain
+Date: Mon, 21 Dec 2026 16:50:20 +0100
+Message-ID: <20261221155108.858018772@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -69,50 +69,69 @@ Content-Transfer-Encoding: 8bit
 
 From: Sanman Pradhan <psanman@juniper.net>
 
-commit 95b79af127deacc0ab70a0993375bdce71e030fd upstream.
+commit d4f750317ec2bee784c3ee64f598883b737ba622 upstream.
 
-pca954x_cleanup() disabled the regulator supply before removing the
-child mux adapters via i2c_mux_del_adapters().  Removing a child adapter
-runs the teardown of the devices behind that channel, and such teardown
-may issue I2C transfers through the mux.  For example, the lm75 driver
-registers a devm action that restores the chip's original configuration
-with regmap_write() on removal.  Those transfers require the mux to
-still be powered.
+When the chip has an interrupt, the parent IRQ threaded handler reads the
+mux status register and dispatches nested child IRQs via
+handle_nested_irq(irq_find_mapping(data->irq, ...)).  The parent IRQ is
+requested with devm_request_threaded_irq(), so without an explicit free
+it is only released after pca954x_remove() returns, i.e. after the IRQ
+domain has already been removed in pca954x_cleanup().  A parent interrupt
+arriving in that window would look up a mapping in a domain that no
+longer exists.
 
-Remove the child adapters first, then tear down the IRQ domain, and
-disable the regulator supply last so the device stays powered while its
-children are removed.
+Track whether the parent IRQ was requested and free it in
+pca954x_cleanup() before the IRQ domain is torn down.  The parent IRQ is
+requested with IRQF_SHARED, so free it only after the child adapters have
+been removed: this lets the child drivers quiesce their own interrupt
+sources first and avoids leaving the shared line asserted with no handler
+while children still exist.  This keeps the ordering as: remove child
+adapters, free the parent IRQ, dispose the child mappings and remove the
+domain, then disable the regulator.
 
-Fixes: 6c30ac917a46 ("i2c: muxes: pca954x: Add regulator support")
+The flag also keeps the probe error-unwind path correct, since
+pca954x_cleanup() is reused there and the parent IRQ may not have been
+requested yet.
+
+Fixes: f2114795f721 ("i2c: mux: pca954x: Add interrupt controller support")
 Signed-off-by: Sanman Pradhan <psanman@juniper.net>
-Cc: <stable@vger.kernel.org> # v6.6+
+Cc: <stable@vger.kernel.org> # v4.11+
 Signed-off-by: Andi Shyti <andi.shyti@kernel.org>
-Link: https://patch.msgid.link/20260903234410.1896930-2-sanman.pradhan@hpe.com
+Link: https://patch.msgid.link/20260903234410.1896930-3-sanman.pradhan@hpe.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/i2c/muxes/i2c-mux-pca954x.c |    5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/i2c/muxes/i2c-mux-pca954x.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
 --- a/drivers/i2c/muxes/i2c-mux-pca954x.c
 +++ b/drivers/i2c/muxes/i2c-mux-pca954x.c
-@@ -466,7 +466,7 @@ static void pca954x_cleanup(struct i2c_m
- 	struct pca954x *data = i2c_mux_priv(muxc);
- 	int c, irq;
+@@ -116,6 +116,7 @@ struct pca954x {
+ 	struct irq_domain *irq;
+ 	unsigned int irq_mask;
+ 	raw_spinlock_t lock;
++	bool irq_requested;
+ 	struct regulator *supply;
  
--	regulator_disable(data->supply);
-+	i2c_mux_del_adapters(muxc);
+ 	struct gpio_desc *reset_gpio;
+@@ -468,6 +469,11 @@ static void pca954x_cleanup(struct i2c_m
  
+ 	i2c_mux_del_adapters(muxc);
+ 
++	if (data->irq_requested) {
++		devm_free_irq(&data->client->dev, data->client->irq, data);
++		data->irq_requested = false;
++	}
++
  	if (data->irq) {
  		for (c = 0; c < data->chip->nchans; c++) {
-@@ -475,7 +475,8 @@ static void pca954x_cleanup(struct i2c_m
- 		}
- 		irq_domain_remove(data->irq);
+ 			irq = irq_find_mapping(data->irq, c);
+@@ -656,6 +662,7 @@ static int pca954x_probe(struct i2c_clie
+ 						"pca954x", data);
+ 		if (ret)
+ 			goto fail_cleanup;
++		data->irq_requested = true;
  	}
--	i2c_mux_del_adapters(muxc);
-+
-+	regulator_disable(data->supply);
- }
  
- static int pca954x_init(struct i2c_client *client, struct pca954x *data)
+ 	/*
 
 
