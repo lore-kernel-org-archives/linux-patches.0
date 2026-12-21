@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873214;
-	b=1MOHYUfg4FzNzl+dzjQbVIXduRmAUZu9KaqTFQyydwDo4yvldBY4R1mDMaUox3AAhl1Z
-	 mpcmr5fiRZ48qiQ0CbushhE1OgAERFngRaMsvPQG4SJ5tmbKcMNG+buYI2smerH6UmZYJ
-	 E6nFqiCbNjZnaydu390JsSZgrYpkE5T/ODHBbm+VmC3CMBo+ypJ+zRfYAlDf5wjrYcSOI
-	 eMsu3yFst2Ls5Af8qzXyTqhG+5NIN44N9YpRC4CY+/rg7klCVF4IWgvtYAp38jGl3flVb
-	 F8cIcJJffUYhYMrMX4Neoibz8HOU67ndD2OXm24Zgrk30mwaF75o7+6ctMsXDj9JVkw==
+	t=1797873216;
+	b=hlXUzkafBPa2O430mt2wZiATafdGIeLPQT0vhDNbmXGNBMTZDbIDMQG8yEHUIjt6RYM5
+	 dT2kkA6BzZ/+/UqGt8lEkk2NnDO/wnI7GJ3XYBykUlQj439q6qB9hM18rMHLq/5A7Bie+
+	 qS0HFwJfrz18N4SUONuKa3Vic3cd4asNy8+FeawEIu0jW9fQF8aMBkIQ2stUtTPLh73/A
+	 i3XdcuGe9TwzSjkFptCBnkgedCJC2mSy1cH4UnITd2gxMt68i0vv2D1PQ5g5lI8eAHYhO
+	 G5IYZHOea+WOHioMMBiJi1oeJhE+Vrf0XJ9r/pLHeq66ivH1sNh3iMBDOPfHLi8trwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873214;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873216;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=h4t1o+uLDGlCl5WMIxzT59SpuhuQgznOMckFmXXTf0A=;
-	b=FINks9w9EWqPMGxnbjzZ+M8KrDmOF9+kymr07TOvKjsBOZvUoUymVifofbvpy3Nq5QQI
-	 NwIVuRWAl625E9xtlSUZibkfEufivJx9BSTtqE3jWG+EEm9pmpZhPK+388wW9aYTXG3pH
-	 HDMb2VLmaTULzOO6Dg89VZw98FVPiZ7+jb308f5FcwNzh8PAg28tUbfcK9vGsV50N4+Ym
-	 RPfalIG/fm29lMl83W5fmO5PM/MTT5/LT6PxZ+tqdKDcr1WHjsP6RQ/LoI8ZtGOs5nqcG
-	 FcJMZ1n/E3MA8qqx08QVNpt6L3sf9Yvge46iOxhlqlCNMRK21FedOwREQPpY1pJ7ABw==
+	bh=m2OSuf62u9ixEaTPAB2Ik0Kx/tZvj/ESPGelWR69UjY=;
+	b=1tYh3IGEXD+FbfMpdUXgNsMhldYduux25HMMpFLyDabmxhIh8HfdmNT7dXfIKQSpSXKk
+	 nQaI2EFp5Rht6b9fIjvOWvrHAbuImnJh2zpUAvMtk6p5MTYDT9wbQyV3py5tXJ3aRIXpM
+	 WIl2Rbvy+XjJQ0shvqmJxseEOuEe2SjZw2GbCOg2dirdKjoXg/iL6orqHD1cBwB8HkJX9
+	 yJT973qJ2vR9Jnb811By0w5lDtB5Xx4twr74ajicQBseO078dbmUptDuGEtPXCer7jVvO
+	 2VWh8k5VMrOPOCUtfKWznVvnT1wMBl+HQQ8GwmmPbukBtEspU+W5qXzfrR/REDVPjiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGURx4Mf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oaWA5IvX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83686606A689;
-	Mon, 21 Dec 2026 17:13:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 339EB606A685;
+	Mon, 21 Dec 2026 17:13:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGURx4Mf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 566B21F000DA;
-	Mon, 21 Dec 2026 17:13:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oaWA5IvX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C41D1F000DD;
+	Mon, 21 Dec 2026 17:13:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873214;
-	bh=h4t1o+uLDGlCl5WMIxzT59SpuhuQgznOMckFmXXTf0A=;
+	s=k20260515; t=1797873216;
+	bh=m2OSuf62u9ixEaTPAB2Ik0Kx/tZvj/ESPGelWR69UjY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cGURx4MfbLXLR59y3ZF/f/QIz8bsTuMv7crH5RBMvrL8Dp4EkRqCLRryhmPrCGtkw
-	 v11XWhnbEi0X2xVGy5qsOLBWihGs/ymUEFQT1l5vWXlYxsznxtspiRAHv8z0smHNdl
-	 GsdSJDdnW2vLtFxu7sZchP0aqbZRxqavq2xYOLnsha652rm5W3n3232vf4v0dO95pr
-	 yrz4Fgm/Og5l18EdEklOmzXs5eKbx/daJePXiT3PiGp0JdBjfnefIco0RA1E2YvXoA
-	 97Z2Avq7zZ2UPueKmmIosFggKMV7QugkJvmpPR6KCKO6dRaS3lc9FZdV5Ns6vvEA19
-	 FB6pbiECt49vA==
+	b=oaWA5IvXjuVCxbuRTOQGUkTHA4PGzTLEt9TppSjaeNQWC4cmlhbEPhZnYrG22791W
+	 EQlN3EiIsMufaSqbcHoTT3W+phmGYYSrIfcJgV8rJ83MpdaTu1TAo7PE9LipjuZHbP
+	 R2KGimXXYHsKLSdHA5F2zWWdgTjF9VFFgh1ftYkOMnnOwYrwWVATDqR5jyix1CDuk4
+	 JC7F0WDlTgup2uJvHjf2xy8gA2ILmOMYYPjV4E+80Z21iYRrV8oefsEi8CbIsqTzpa
+	 /dicl+hDFMiwXCcj1XP/o0ahNqYNiIF/1cGgOQqB3lFg+wp0ExP2jwBb3kQ6Y8Evc5
+	 zA+9YvGTeOZOQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Yilin Chen <1479826151@qq.com>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
+Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
 	Sasha Levin <sashal@kernel.org>,
-	ojeda@kernel.org,
-	alex.gaynor@gmail.com,
-	wedsonaf@gmail.com,
-	rust-for-linux@vger.kernel.org,
+	a.zummo@towertech.it,
+	linux-rtc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] rust: configfs: fix release safety documentation
-Date: Mon, 21 Dec 2026 11:48:46 -0500
-Message-ID: <20261221171316.1184659-11-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] rtc: pcf85063: use devm_of_clk_add_hw_provider() for clkout
+Date: Mon, 21 Dec 2026 11:48:47 -0500
+Message-ID: <20261221171316.1184659-12-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,292 +70,359 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Yilin Chen <1479826151@qq.com>
+From: Alexander Sverdlin <alexander.sverdlin@siemens.com>
 
-[ Upstream commit 17ca0bc06bb246d9488556f3f16ad6f37a4fc5ad ]
+[ Upstream commit a451b6bb922ede877b141beb09c3d2eb3cc9edfe ]
 
-ItemOperationsVTable<Group<Data>, Data>::release() receives a pointer
-to a config_item, not a config_group.
+pcf85063_clkout_register_clk() registered the OF clock provider with the
+deprecated of_clk_add_provider() and never removed it, so the provider
+kept pointing at freed data after unbind, leading to a use-after-free the
+next time the device-tree clock was resolved.
 
-The old Safety docs described the pointer as a config_group embedded in
-Group<Parent>. Update them to state that the pointer must be the cg_item
-field of a config_group embedded in a valid Group<Data>.
+Switch to devm_clk_hw_register() and devm_of_clk_add_hw_provider(): both
+the clock and its OF provider are managed resources now, and the provider
+is torn down before the clock on unbind.
 
-Assisted-by: Codex:GPT-5
-Signed-off-by: Yilin Chen <1479826151@qq.com>
-Link: https://msgid.link/tencent_9FAFC60382D724C608F0F6BFABFC63BB6707@qq.com
-Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+Register the clock on the parent i2c device instead of the rtc device.
+devm_of_clk_add_hw_provider() must use the parent, which owns the
+of_node, and the clkout_hw it points at lives in the driver data
+allocated on the parent. Tying both to the parent releases them together
+on unbind, before the driver data is freed, and keeps their teardown
+ordering guaranteed by a single devres list. Registering the clock on the
+rtc device instead could defer its unregistration past unbind (e.g. while
+a /dev/rtcN fd is open), after clkout_hw has already been freed.
+
+Signed-off-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+Link: https://patch.msgid.link/20260828164445.3907839-2-alexander.sverdlin@siemens.com
+Signed-off-by: Alexandre Belloni <alexandre.belloni@bootlin.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `17ca0bc06bb24` to the checked-out **Linux
-v7.3.6** tree. Its safety documentation gives the wrong pointer type and
-names `Group<Parent>` in a callback parameterized by `Data`. The
-correction matches both the C caller and the Rust implementation. The
-upstream commit applies cleanly, and I verified that it changes only the
-two documentation lines. [Local callback](/home/sasha/linux-
-cve/rust/kernel/configfs.rs:469)
+**Backport `a451b6bb922ed` to the checked-out v7.3.6 tree.** After the
+PCF85063 driver unbinds, its device-tree clock provider can remain
+registered with a pointer to a freed `struct clk`. The patch removes the
+provider before unregistering the clock and freeing its backing storage.
+It applies cleanly, the affected driver code compiles, and the fix
+stands on its own as patch 1 of 4. [Local driver](/home/sasha/linux-
+cve/drivers/rtc/rtc-pcf85063.c:498) · [Upstream patch](https://patch.msg
+id.link/20260828164445.3907839-2-alexander.sverdlin@siemens.com)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `rust: configfs`. Action `fix`. The subject
-  identifies the release callback’s safety documentation as the target.
-- **1.2 Record:** The four trailers are `Assisted-by: Codex:GPT-5`,
-  `Signed-off-by: Yilin Chen <1479826151@qq.com>`, `Link: https://msgid.
-  link/tencent_9FAFC60382D724C608F0F6BFABFC63BB6707@qq.com`, and
-  `Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>`. There are
-  no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
-  stable `Cc` trailers. [Original submission](https://msgid.link/tencent
-  _9FAFC60382D724C608F0F6BFABFC63BB6707@qq.com)
-- **1.3 Record:** The author identifies two errors in the precondition.
-  The argument points to the `cg_item` field of a C `config_group`, and
-  that group belongs to a Rust `Group<Data>`. The message gives no
-  affected version, crash, reproducer, or runtime symptom.
-- **1.4 Record:** This is an explicit documentation fix. The diff
-  contains no hidden change to pointer arithmetic, ownership, or
-  teardown.
+- **1.1 Record:** Subsystem `rtc: pcf85063`. Action verb `use`. The
+  subject describes switching CLKOUT to managed OF clock-provider
+  registration.
+- **1.2 Record:** The complete trailers, in order, are `Signed-off-by:
+  Alexander Sverdlin <alexander.sverdlin@siemens.com>`, `Link: https://p
+  atch.msgid.link/20260828164445.3907839-2-
+  alexander.sverdlin@siemens.com`, and `Signed-off-by: Alexandre Belloni
+  <alexandre.belloni@bootlin.com>`. There are no `Fixes`, `Reported-by`,
+  `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailers.
+- **1.3 Record:** The author describes an OF provider surviving driver
+  unbind and a later clock lookup using freed data. The message also
+  describes a possible lifetime mismatch between the RTC child and its
+  parent-owned `clkout_hw`. It gives no affected version, crash trace,
+  or runtime test result. The open-file example has a local-tree
+  qualification in Phase 5.
+- **1.4 Record:** The API-conversion subject understates the change. The
+  body explicitly identifies a use-after-free, and the diff adds the
+  missing provider teardown. [Original
+  submission](https://lkml.iu.edu/2608.3/10332.html)
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file, `rust/kernel/configfs.rs`, one hunk, two
-  lines added and two removed. The only affected declaration is
-  `ItemOperationsVTable<Group<Data>, Data>::release()`.
-- **2.2 Record:** Before, the comment required a pointer to a
-  `config_group` embedded in `Group<Parent>`. After, it requires a
-  pointer to that C group’s `cg_item` field inside a valid
-  `Group<Data>`. The callback body is identical.
-- **2.3 Record:** The defect is an incorrect unsafe-callback contract. C
-  declares `release(struct config_item *)`, and `struct config_group`
-  declares `cg_item` as a `struct config_item`. Rust recovers the C
-  group through `cg_item`, then recovers `Group<Data>` through its
-  embedded group. The new wording describes both operations. [C group
-  layout](/home/sasha/linux-cve/include/linux/configfs.h:77) · [C
-  callback type](/home/sasha/linux-cve/include/linux/configfs.h:213) ·
-  [Rust projections](/home/sasha/linux-cve/rust/kernel/configfs.rs:474)
-- **2.4 Record:** The change is surgical and verifiable from both sides
-  of the interface. Applying it to a copy of the target file preserved
-  every non-rustdoc line. The extracted safety section also rendered
-  correctly with `rustdoc`.
+- **2.1 Record:** One file, `drivers/rtc/rtc-pcf85063.c`, with **10
+  additions and 9 deletions**. Only `pcf85063_clkout_register_clk()`
+  changes.
+- **2.2 Record:** Hunk 1 takes the parent device once and changes the
+  helper’s return type to `int`. Hunk 2 returns `0` after dropping the
+  fixed-clock child reference, preserving that bypass. Hunk 3 registers
+  `clkout_hw` on the parent, stops if registration fails, then adds the
+  managed provider on the same parent. The sole caller continues to
+  ignore the helper’s result, so an optional CLKOUT failure still allows
+  RTC probe to proceed. [Probe call site](/home/sasha/linux-
+  cve/drivers/rtc/rtc-pcf85063.c:622)
+- **2.3 Record:** The bug is an object-lifetime error. The old provider
+  stores the clock pointer without taking ownership of it. Clock
+  unregistration frees that pointer, while the provider entry and its OF
+  node reference survive. The fix puts the provider, hardware clock, and
+  containing allocation on one device’s reverse-order cleanup list.
+  [Provider registration](/home/sasha/linux-cve/drivers/clk/clk.c:5105)
+  · [Clock unregistration](/home/sasha/linux-cve/drivers/clk/clk.c:4659)
+  · [Devres release order](/home/sasha/linux-
+  cve/drivers/base/devres.c:540)
+- **2.4 Record:** The fix is small and preserves the clock operations,
+  rates, name override, and fixed-clock bypass. One compatibility detail
+  merits attention. If the RTC node lacks `#clock-cells`, the managed
+  helper can select its parent’s OF node when that node has `#clock-
+  cells`. None of 29 sampled in-tree board DTs had that property on the
+  RTC’s direct DT parent. [Provider-node selection](/home/sasha/linux-
+  cve/drivers/clk/clk.c:5194)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame on both local `HEAD` and the candidate’s parent
-  attributes the erroneous lines to `446cafc295bfc`, Andreas Hindborg’s
-  original Rust configfs implementation. Ancestry checks place its first
-  mainline release in v6.16. It is an ancestor of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` trailer to follow. I inspected the
-  introducing commit identified by blame instead.
-- **3.3 Record:** Local file history includes `b91e8d8c2ed97`, which
-  corrected subsystem callback data offsets, and `30b2dd20a4d89`, which
-  added thread-safety bounds. Both address separate implementation
-  issues. The upstream merge `6c1fa55e287a6` likewise distinguishes the
-  safety-comment correction from the two functional fixes.
-- **3.4 Record:** Yilin Chen is a contributor to this code. The path-
-  limited author history includes the configfs thread-safety fix and
-  safety-documentation corrections for Rust miscdevice and DRM.
-  `MAINTAINERS` lists Andreas Hindborg as the Rust configfs maintainer.
-  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:6609)
-- **3.5 Record:** The candidate introduces no symbol or type dependency.
-  The required callback, field, Rust container, and raw `Arc` conversion
-  all exist in this checkout. The clean application test confirms it
-  stands alone.
+- **3.1 Record:** Blame and release-tag ancestry separate two dates.
+  `8c229ab6048b7` introduced CLKOUT registration with the unmanaged
+  provider in **v5.7**. `03531606ef4cd` switched registration from the
+  RTC child’s normally null OF node to the bus device’s node in
+  **v5.13**, enabling the stale-provider lookup on the node used today.
+  Both commits are ancestors of local `HEAD`.
+- **3.2 Record:** There is no `Fixes` trailer to follow. I inspected
+  both originating diffs identified by blame.
+- **3.3 Record:** Intervening changes added the fixed-clock bypass
+  (`4c8a7b80d5f3c`), converted rate determination (`ad853657d7913`), and
+  initialized `clk_init_data` (`5ef3d51a3aaae`). The local driver still
+  has the original teardown defect.
+- **3.4 Record:** Alexander Sverdlin authored this four-patch RTC
+  series. Alexandre Belloni is the listed RTC maintainer and committed
+  the patch. The later patches address alarm interrupt handling, alarm-
+  flag preservation, and 1 Hz update interrupts. [RTC maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:22957)
+- **3.5 Record:** All three required interfaces exist locally:
+  `devm_clk_hw_register()`, `devm_of_clk_add_hw_provider()`, and
+  `of_clk_hw_simple_get()`. Patch 1 uses none of the changes in patches
+  2–4. [Clock provider interfaces](/home/sasha/linux-
+  cve/include/linux/clk-provider.h:1709)
 
 ### Phase 4 — Mailing list
 
-- **4.1 Record:** `b4 dig` matched the commit to v2 by patch ID. It
-  found v1 on July 7, 2026, and v2 on July 8. Hindborg proposed the
-  exact field-and-container wording during v1 review. Chen adopted it in
-  v2. The six archived messages contain no NAK, outstanding technical
-  objection, or stable nomination. [Maintainer’s
-  review](https://lore.kernel.org/all/87se5ugeuq.fsf@t14s.mail-host-
-  address-is-not-set/) · [v2 thread](https://lore.kernel.org/all/tencent
-  _9FAFC60382D724C608F0F6BFABFC63BB6707@qq.com/T/)
-- **4.2 Record:** `b4 dig -w` listed Yilin Chen, Andreas Hindborg, Breno
-  Leitao, Miguel Ojeda, `rust-for-linux`, and `linux-kernel`. Hindborg
-  provided the substantive review. The recipient list alone establishes
-  no review by the other recipients.
-- **4.3 Record:** The commit’s link leads to the patch submission. The
-  thread documents the contract mismatch. It contains no separate bug
-  report, sanitizer finding, or affected-user count.
-- **4.4 Record:** Both revisions were single-patch submissions. The
-  maintainer’s upstream acknowledgment identifies v2 as `[1/1]` and
-  names `17ca0bc06bb24`. [Upstream acknowledgment](https://lore.kernel.o
-  rg/all/179067728847.2045768.15220224494391872700.b4-ty@b4/)
-- **4.5 Record:** Stable-archive searches for the subject and commit ID
-  found no candidate-specific discussion. A broader search returned
-  release messages without an exact candidate match. This search result
-  carries no weight in the verdict.
+- **4.1 Record:** `b4 dig` identified **v3 1/4**, and a subsequent
+  lookup matched its patch ID. The broader update-interrupt work had v1
+  and v2 submissions. V3 split out the lifetime fix. Sashiko’s reply to
+  patch 1 reported no issues, and Belloni’s reply identifies the exact
+  upstream commit. I found no objection, newer revision of patch 1, or
+  stable nomination in the retrieved thread. [V1](https://lkml.rescloud.
+  iu.edu/hypermail/linux/kernel/2608.0/13415.html) ·
+  [V2](https://lists.openwall.net/linux-kernel/2026/08/20/895) · [V3
+  cover letter](https://lists.openwall.net/linux-kernel/2026/08/28/1627)
+  · [Maintainer reply](https://lists.openwall.net/linux-
+  kernel/2026/10/29/1156)
+- **4.2 Record:** `b4 dig -w` listed Alexander Sverdlin, `linux-rtc`,
+  Alexandre Belloni, and `linux-kernel`. Belloni’s sign-off establishes
+  maintainer handling. The patch carries no independent testing or
+  formal human review trailer.
+- **4.3 Record:** The cover letter credits Sashiko with finding the pre-
+  existing bug during review. The earlier discussion specifically
+  identifies the missing provider removal. I found no field crash,
+  sanitizer report, or affected-user count. [Original review
+  discussion](https://lore-kernel.gnuweeb.org/linux-
+  rtc/202608260642.ydlr9qYE-lkp%40intel.com/T/)
+- **4.4 Record:** The cover letter distinguishes this pre-existing use-
+  after-free from the alarm fixes and new interrupt feature. Only the
+  first patch is needed for this backport. [Series
+  description](https://lists.openwall.net/linux-kernel/2026/08/28/1627)
+- **4.5 Record:** Indexed searches found no separate stable-specific
+  rationale or objection. Direct stable-archive queries returned HTTP
+  403, including on retry, so the stable-list history is **unverified**.
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** `release()` is the sole function whose documentation
-  changes. No function is added or modified.
-- **5.2 Record:** The Rust group item-operations table installs
-  `Some(Self::release)`. The direct C caller is `config_item_cleanup()`,
-  which passes `item` to `ct_item_ops->release(item)`. The Rust
-  subsystem-root table has `release: None`. [Rust
-  vtables](/home/sasha/linux-cve/rust/kernel/configfs.rs:489) · [C
-  dispatch](/home/sasha/linux-cve/fs/configfs/item.c:117)
-- **5.3 Record:** `release()` uses `container_of!` on `cg_item`, calls
-  `Group::<Data>::container_of`, rebuilds the owning reference with
-  `Arc::from_raw`, and drops it. The corresponding `make_group()` path
-  calls `into_raw()` before returning the embedded C group.
-  [Creation](/home/sasha/linux-cve/rust/kernel/configfs.rs:385) ·
-  [Release](/home/sasha/linux-cve/rust/kernel/configfs.rs:474)
-- **5.4 Record:** A permitted userspace `rmdir()` can reach
-  `configfs_rmdir()`. Teardown puts the item reference. On the final
-  put, `config_item_release()` calls `config_item_cleanup()`, which
-  dispatches to the Rust callback. This establishes reachability of the
-  callback. The documentation error itself has no runtime trigger.
-  [Directory teardown](/home/sasha/linux-cve/fs/configfs/dir.c:1576) ·
-  [Final reference handling](/home/sasha/linux-
-  cve/fs/configfs/item.c:135)
-- **5.5 Record:** The neighboring `drop_item()` documents its child
-  argument as an item within a C group within `Group<Child>` and
-  performs the same two projections. Its `Group<Parent>` wording
-  concerns a separate argument that actually has type `config_group *`.
-  [Sibling callback](/home/sasha/linux-cve/rust/kernel/configfs.rs:401)
+- **5.1 Record:** `pcf85063_clkout_register_clk()` is the only modified
+  function.
+- **5.2 Record:** Its sole caller is `pcf85063_probe()` under
+  `CONFIG_COMMON_CLK`. Both `pcf85063_i2c_probe()` and the RV8063 SPI
+  probe call that common function with their bus device. The parent
+  ownership chosen by the patch therefore fits both transports. [I²C
+  call site](/home/sasha/linux-cve/drivers/rtc/rtc-pcf85063.c:702) ·
+  [SPI call site](/home/sasha/linux-cve/drivers/rtc/rtc-pcf85063.c:772)
+- **5.3 Record:** The parent owns the `devm_kzalloc()` allocation
+  containing `clkout_hw`. The managed provider’s release callback calls
+  `of_clk_del_provider()`, which removes the entry and drops its node
+  reference. The subsequently released clock resource calls
+  `clk_hw_unregister()`. Both operations run while the containing
+  allocation is valid. [Driver allocation](/home/sasha/linux-
+  cve/drivers/rtc/rtc-pcf85063.c:552) · [Managed
+  clock](/home/sasha/linux-cve/drivers/clk/clk.c:4778) · [Provider
+  release](/home/sasha/linux-cve/drivers/clk/clk.c:5183)
+- **5.4 Record:** A device-tree consumer’s `clk_get()` reaches
+  `of_clk_get_hw()`. In the old provider path, `of_clk_src_simple_get()`
+  returns the saved pointer and `__clk_get_hw()` reads `clk->core->hw`.
+  That establishes the stale access after clock teardown. On this
+  checkout, normal RTC removal also calls `cdev_device_del()`, and
+  `device_del()` releases the child’s devres even if an open descriptor
+  retains a reference. **The use-after-free requires no open RTC
+  descriptor.** [Consumer lookup](/home/sasha/linux-
+  cve/drivers/clk/clkdev.c:100) · [Legacy provider
+  lookup](/home/sasha/linux-cve/drivers/clk/clk.c:5349) · [RTC
+  removal](/home/sasha/linux-cve/drivers/rtc/class.c:339) · [Device
+  deletion](/home/sasha/linux-cve/drivers/base/core.c:3982)
+- **5.5 Record:** The local MAX31335 RTC driver uses the same managed
+  clock-then-provider sequence. The local AC100 history also includes
+  `fcf0b58e976e8`, a fix for a clock provider outliving its backing
+  storage in a different RTC driver. [MAX31335
+  registration](/home/sasha/linux-cve/drivers/rtc/rtc-max31335.c:655)
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe --exact-match HEAD` returned `v7.3.6`,
-  at `1a0388846138e`. The Makefile agrees. The incorrect contract is
-  present at lines 469–470 of the target file. [Target
-  source](/home/sasha/linux-cve/rust/kernel/configfs.rs:469)
-- **6.2 Record:** The standard upstream diff passed `git apply --check`,
-  with a 29-line offset. The longer hunk pasted in the request failed
-  because its context includes lines changed by the local thread-safety
-  fix. Using the upstream commit’s standard diff requires no manual
-  adjustment.
-- **6.3 Record:** The two related functional fixes are in the checkout.
-  Inspection of `HEAD` confirms that neither corrected these
-  documentation lines.
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
+  `1a0388846138`. The old child-owned clock and unmanaged provider are
+  present at lines 527–530. [Local registration](/home/sasha/linux-
+  cve/drivers/rtc/rtc-pcf85063.c:527)
+- **6.2 Record:** The complete local driver blob matches the candidate’s
+  parent blob, `8cb9ffc73f6d9`. `git apply --check --index` succeeded.
+  No adjustment is needed.
+- **6.3 Record:** The path-limited history and current source show no
+  equivalent provider cleanup. The nearby CLKOUT fixes concern rate
+  handling and output control.
 
 ### Phase 7 — Subsystem
 
-- **7.1 Record:** **IMPORTANT**, with a narrow affected audience. The
-  file implements Rust bindings for configfs. The contract applies to
-  release of Rust-backed groups. [Rust configfs maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:6609)
-- **7.2 Record:** The subsystem is active. The last 20 path-limited
-  commits include changes to C directory handling and Rust callback
-  correctness. Blame shows that the reviewed wording predates those
-  changes.
+- **7.1 Record:** **PERIPHERAL** — a device-specific RTC driver exposing
+  a clock through the common clock framework.
+- **7.2 Record:** The last 20 commits under `drivers/rtc/` include fixes
+  for power-off handling, alarms, locking, and clock-resource lifetime.
+  The subsystem is active, and the affected registration code has
+  persisted across releases.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The direct beneficiaries are developers auditing or
-  maintaining Rust configfs groups on this stable tree. The Rust module
-  is gated on `CONFIG_CONFIGFS_FS`, and the in-tree Rust configfs sample
-  provides a concrete group implementation. [Module
-  gate](/home/sasha/linux-cve/rust/kernel/lib.rs:58) · [Sample
-  group](/home/sasha/linux-cve/samples/rust/rust_configfs.rs:73)
-- **8.2 Record:** A developer encounters the error when reading the
-  unsafe precondition. Ordinary group teardown can invoke the callback
-  subject to filesystem permissions. Neither privileged nor unprivileged
-  execution can trigger a failure attributable to these comment lines.
-- **8.3 Record:** **LOW runtime severity.** The verified consequence is
-  misleading guidance about which object the callback may recover. No
-  crash, corruption, leak, or security impact was established.
-- **8.4 Record:** The benefit is modest and concrete: a reviewer can
-  check both unsafe pointer conversions against the stated precondition.
-  Runtime regression risk is negligible because every executable line is
-  preserved.
+- **8.1 Record:** Exposure is hardware- and configuration-specific. It
+  requires this driver, common-clock support, and successful OF provider
+  registration. The fixed-clock child path skips registration. The
+  checkout’s current `.config` disables the driver, OF, and common
+  clocks, but v7.3.6 supports affected configurations. [Driver
+  Kconfig](/home/sasha/linux-cve/drivers/rtc/Kconfig:1017) · [Fixed-
+  clock bypass](/home/sasha/linux-cve/drivers/rtc/rtc-pcf85063.c:505)
+- **8.2 Record:** Unbind leaves the stale entry. A later lookup for that
+  provider reaches the freed clock. Without a later lookup, the provider
+  entry and its node reference still leak. The standard manual unbind
+  attribute is owner-write-only. Trigger frequency and an independent
+  unprivileged route are unverified. [Unbind
+  attribute](/home/sasha/linux-cve/drivers/base/bus.c:251)
+- **8.3 Record:** **HIGH** — verified kernel use-after-free by source
+  inspection. A runtime crash or privilege escalation was not
+  demonstrated.
+- **8.4 Record:** **High benefit for affected configurations, low
+  backport risk.** The change removes a dangling kernel pointer with a
+  single-function fix. Residual uncertainty concerns hardware testing
+  and downstream DT layouts that could exercise the parent-node
+  fallback.
 
 ### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting is the demonstrably incorrect
-  local contract, maintainer-reviewed replacement wording, standalone
-  scope, and clean application. The limiting factor is the narrow
-  developer audience and absence of a runtime repair. Downstream
-  incidents and independent runtime testing remain unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows.
+- **9.1 Record:** The decisive evidence is the surviving provider, the
+  verified lookup of its freed clock, and the cleanly applicable
+  ownership fix. The limitations are narrow hardware exposure,
+  incomplete stable-archive visibility, and the absence of an on-device
+  teardown test.
+- **9.2 Record:** The six requested stable criteria evaluate as follows.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
   | Criterion | Result | Evidence |
   |---|---|---|
-  | Obviously correct and tested | PASS | Checked both C types and Rust
-  projections, applied the patch to a target-file copy, and tested
-  rendering of the corrected section. |
-  | Fixes a real bug affecting users | PASS | Developers reading the
-  local unsafe contract are given the wrong argument and enclosing type.
-  |
-  | Fixes an important runtime issue | FAIL | Documentation severity is
-  low. No runtime failure was established. |
-  | Small and contained | PASS | One file, one hunk, two documentation
-  lines replaced. |
-  | No new feature or API | PASS | All non-rustdoc lines compare
-  identical. |
-  | Applies to this tree | PASS | The standard upstream patch applies
-  directly to v7.3.6. |
+  | Obviously correct and tested | PASS | Reverse release order verified
+  in source. The patched driver object compiled, and five focused tests
+  of the patched helper passed with mocked registration calls. |
+  | Fixes a real bug | PASS | A registered provider retains a clock
+  pointer after `clk_unregister()` frees it. |
+  | Important issue | PASS | A subsequent lookup can read freed kernel
+  memory. |
+  | Small and contained | PASS | One helper, one file, +10/−9. |
+  | No new feature or API | PASS | Uses existing internal clock
+  interfaces and preserves the optional CLKOUT probe behavior. |
+  | Applies to this tree | PASS | Identical preimage and successful
+  indexed apply check. |
 
-- **9.3 Record:** The **documentation-fix exception** in the requested
-  rubric applies. The checkout’s stable rules exclude trivial edits
-  without user benefit. Correctly identifying the object required by an
-  unsafe callback gives this change a specific technical benefit. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:15)
-- **9.4 Record:** The correction merits inclusion in v7.3.6 on that
-  documentation benefit and its verified applicability.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  memory-safety fix.
+- **9.4 Record:** Recommend taking `a451b6bb922ed` alone for this
+  checkout.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Verified the repository root, `HEAD`, tag, and Makefile version. A
-path-limited exact-subject search located the upstream non-merge commit.
-Its body and trailers matched the submission supplied here. |
-| 2 | `git show`, `git diff-tree --numstat`, and inspection of the
-parent and result confirmed the single `+2/−2` rustdoc hunk. `git show
---check` and `checkpatch.pl` passed. |
-| 3 | Blamed the lines at `HEAD` and the upstream parent, inspected
-`446cafc295bfc`, and tested ancestry against v6.15, v6.16-rc1, v6.16,
-and `HEAD`. Checked file history, author history, related commit
-messages, function-name searches, the upstream merge, and `MAINTAINERS`.
-|
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Direct web
-fetches failed. `b4` and `lei` retrieved the six archived messages,
-including the review and acknowledgment. Separate author, subject, and
-stable-archive searches produced the results recorded above. |
-| 5 | Semcode was unavailable. Used `git grep` and direct source
-inspection to trace item-type construction, the C callback, Rust
-projections, `Arc` ownership, VFS removal, final-reference dispatch, and
-sibling callbacks. |
-| 6 | Compared the working file to `HEAD`, inspected the exact target
-lines, checked candidate ancestry, and searched the target file’s
-history. Tested both standard and expanded diff context. Applied the
-standard diff to an isolated copy and asserted that all non-rustdoc
-lines remained identical. |
-| 7 | Read the configfs maintainer entries and the last 20 commits
-scoped to configfs and its Rust bindings. |
-| 8 | Checked the configuration gate, sample, VFS permission checks, and
-group teardown. The impact assessment is limited to the documented
-mismatch. |
-| 9 | Read the checkout’s stable rules and rendered the extracted,
-patched safety section with `rustdoc`. The output contained `cg_item`
-and `Group<Data>`. No full kernel build or runtime test was performed. |
+| 1 | Located the upstream commit with a file-limited subject search.
+`git show` verified the author, committer, message, and complete
+trailers. |
+| 2 | Inspected the three diff hunks, `--numstat`, helper, and caller.
+`git diff --check` and `checkpatch.pl` reported no issues. |
+| 3 | Ran line-range blame, inspected both originating commits, and
+checked ancestry against `HEAD` and the release boundaries. File-limited
+and author-limited logs verified the intervening changes and series
+order. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the 11-message thread
+and checked earlier submissions, the original report, and Belloni’s
+reply. Some lore requests returned 503 or 403. The retrieved thread
+verified patch review, while separate stable-list discussion remains
+unverified. |
+| 5 | With no semcode tool available, used `git grep` and direct source
+reads across RTC, CCF, devres, device core, and character-device code.
+Verified both bus callers, the legacy lookup, release order, RTC child
+deletion, and sibling-driver precedent. |
+| 6 | Matched `git describe HEAD`, the Makefile version, and the driver
+blob. Checked recent file history and ran `git apply --check --index`
+successfully. The driver worktree was left unchanged. |
+| 7 | Read `MAINTAINERS`, driver Kconfig and Makefile entries, and the
+last 20 path-limited RTC commits. |
+| 8 | Checked the binding, config guards, unbind permissions, and
+provider-node selection. Compiled 29 sample board DTs covering the 29
+RTC-compatible source declarations found. None of those RTC nodes or
+their direct DT parents declared `#clock-cells`. Downstream DTs and
+deployment frequency remain unverified. |
+| 9 | Built the patched object against local v7.3.6 headers with the
+clock, OF, and bus paths enabled for the compile. `nm` confirmed
+references to the managed helpers. Five host-side tests covered
+registration ownership and order, name override, clock failure, provider
+failure, and the fixed-child bypass. These tests used mocks. Hardware
+teardown was not exercised. |
 
 **YES**
 
- rust/kernel/configfs.rs | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/rtc/rtc-pcf85063.c | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-diff --git a/rust/kernel/configfs.rs b/rust/kernel/configfs.rs
-index ff53b3fb31c2d..0f506d3a3cf54 100644
---- a/rust/kernel/configfs.rs
-+++ b/rust/kernel/configfs.rs
-@@ -466,8 +466,8 @@ where
+diff --git a/drivers/rtc/rtc-pcf85063.c b/drivers/rtc/rtc-pcf85063.c
+index 8cb9ffc73f6d9..ac9ab1c376c0b 100644
+--- a/drivers/rtc/rtc-pcf85063.c
++++ b/drivers/rtc/rtc-pcf85063.c
+@@ -495,12 +495,13 @@ static const struct clk_ops pcf85063_clkout_ops = {
+ 	.set_rate = pcf85063_clkout_set_rate,
+ };
+ 
+-static struct clk *pcf85063_clkout_register_clk(struct pcf85063 *pcf85063)
++static int pcf85063_clkout_register_clk(struct pcf85063 *pcf85063)
  {
-     /// # Safety
-     ///
--    /// `this` must be a pointer to a `bindings::config_group` embedded in a
--    /// `Group<Parent>`.
-+    /// `this` must be a pointer to the `cg_item` field of a `bindings::config_group` embedded in a
-+    /// valid `Group<Data>`.
-     ///
-     /// This function will destroy the pointee of `this`. The pointee of `this`
-     /// must not be accessed after the function returns.
+-	struct clk *clk;
++	struct device *dev = pcf85063->rtc->dev.parent;
+ 	struct clk_init_data init = {};
+-	struct device_node *node = pcf85063->rtc->dev.parent->of_node;
++	struct device_node *node = dev->of_node;
+ 	struct device_node *fixed_clock;
++	int ret;
+ 
+ 	fixed_clock = of_get_child_by_name(node, "clock");
+ 	if (fixed_clock) {
+@@ -510,7 +511,7 @@ static struct clk *pcf85063_clkout_register_clk(struct pcf85063 *pcf85063)
+ 		 * registered automatically when being referenced.
+ 		 */
+ 		of_node_put(fixed_clock);
+-		return NULL;
++		return 0;
+ 	}
+ 
+ 	init.name = "pcf85063-clkout";
+@@ -524,12 +525,12 @@ static struct clk *pcf85063_clkout_register_clk(struct pcf85063 *pcf85063)
+ 	of_property_read_string(node, "clock-output-names", &init.name);
+ 
+ 	/* register the clock */
+-	clk = devm_clk_register(&pcf85063->rtc->dev, &pcf85063->clkout_hw);
+-
+-	if (!IS_ERR(clk))
+-		of_clk_add_provider(node, of_clk_src_simple_get, clk);
++	ret = devm_clk_hw_register(dev, &pcf85063->clkout_hw);
++	if (ret)
++		return ret;
+ 
+-	return clk;
++	return devm_of_clk_add_hw_provider(dev, of_clk_hw_simple_get,
++					   &pcf85063->clkout_hw);
+ }
+ #endif
+ 
 -- 
 2.53.0
 
