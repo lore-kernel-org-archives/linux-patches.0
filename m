@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869892;
-	b=pEPNmu4u4CqDJz/ktO0ujKnirJgrtclkfTozDcN41frgggVfps9aD/61BviMknEgqZf4
-	 j2fKr68whDp9TwUsu77cdqLwxyTZUzCducCKh87PcwhZ5+x9QRJwmvAR2DUa+JAIyIT6f
-	 TXSUlOsG2M4xDgdYRDTm/o9pWagCBartN2Y6xpBZOEBykHZqY5+0g3SBzDTcOIQYAhvPr
-	 hwE6iuDjpPluaT0rFmgyE4+S2AFVxNKyCEBHC0GQYPoy92BusDfC2er9xYHh0ZxfroZu0
-	 idx6YGzAKDS3khtHG0dHk7OL/73U0bjhYg//rmh+IBcSbc2B0Tv8qa0rLMrikUI6TIw==
+	t=1797869894;
+	b=eIw7MWIcWNfsQ/uQoZDMQNyAxqZcJEAaq58fXfe1+y5vpk99DRVrm+G+XMSMVRAR5htY
+	 l8nrrrQE64kaNH+ov8pTbk+Q0bmle/C51c2Tj/P/Cfm6SIAN4NSSh/n3KHlYzmzIdwC6h
+	 vBFsj1O82RVXwv+LbvyHPp6vtgu9FKlKwHcDEONYM/7idkAYa/6tuHOoRT6xyOeFF+Hiv
+	 3wGg/dt5iI/BlWBfAgVuzRzQHXOsr8GPiLQrkIBViWvQ4QCFigsfO7ZzirDUzDC7GFMFH
+	 0z9VUexgu/tfAla9LxotVZNS+EpYa7in680npPeiqRjJUUS/G9n8VjF1mWZdOWgijmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869892;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869894;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cuP0r4E7O22hW6hwhAnfWh3FPlHBVH48m6rXq9zy3eE=;
-	b=tuT/zviZNn1pJ1aYQwt9bvRG4WX54U92MRL87fAvzME6SiwR9Ph3NOO3ioLgkICiH37o
-	 wNaoGc8V67cfi55h+s4nPYnqPvih8G6tqeiIlEH83HgiU6ji8VZR8POu29FaIKmrIAql1
-	 SkFdV0qzjkKJFewcTmTYR+ehDQyOFPWLPYwdVHNp9FYjpJhOBI+PsMfdTDbTKC789r1Jb
-	 u8WO4V0lmN4BkE5IklsoD5lNsua4nMJcprFaX0TFw6YmX+fut9g88TQk4FQsConELy/mb
-	 DBJi/48+5AGM1jbeLj39ZgypYSIE8oev/mUhYbpTc6uwC7gDZIDBQifMEDgozCM5+Fg==
+	bh=wIxaR/6LmoWMKnrDBPUuHBD1s0jmDdoNYu2aSzV3kO0=;
+	b=RAK9uzlRUXls2srUN95wqCnK+eOiHNta6QyvGD1lNXD7/3x09Q3ys0hCX0mCitto9kj2
+	 tfpVUsdO+9r2YL7hnZCy++bv98eqNFS6Hz82hLUiAw8baoY4F0wlXk2cgM2CBLVIz9Ix9
+	 IhAVz6eit2E2N8ydmjatv+WNvD5qdspAqx2QPdotlPeO4hy6/1gsjk9KGVymjMQ/OHozs
+	 CrZuZ/BIwARIQZ3hyEDMqvWHrf3zuliPbg9EhSVqkIKAwuJoZM3iH1N3+pzTICWduVUwY
+	 gNDi1oRBCvLh0cybbVNQQHCpe4AJgnyNB6REj/asvGSIsjcjYBz4YeMYw5zct/SUpBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FL07tSqC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dDGl+H6B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EC11606A31A;
-	Mon, 21 Dec 2026 16:18:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1BDC606A31A;
+	Mon, 21 Dec 2026 16:18:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FL07tSqC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B11C21F000D9;
-	Mon, 21 Dec 2026 16:18:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dDGl+H6B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D24F1F000D9;
+	Mon, 21 Dec 2026 16:18:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869892;
-	bh=cuP0r4E7O22hW6hwhAnfWh3FPlHBVH48m6rXq9zy3eE=;
+	s=korg; t=1797869894;
+	bh=wIxaR/6LmoWMKnrDBPUuHBD1s0jmDdoNYu2aSzV3kO0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FL07tSqC5Xb1yILpS5F4b4nq/z6Ni9Qz9dL/Nw1yQFFDjrqK0WhAsQlCSweJT7tZ7
-	 colBcf0F3gZ1VX4sCaSdkAbyrqHV1f553Rj34rDFA5e50QYLdvgT9AzhFzDIRqtFkF
-	 JAPrAcKuJeYNSk1HdPWaXbKQmci2WtLBE0lT/jGM=
+	b=dDGl+H6BuqQzgFdnrQ6NVlx7l7epcc9OTOrd27+tfgTONmT+qGxAEtp5qcNfOus24
+	 3I9cnh1PzPDlTja2plqByPQAkliwOq/AeKtSOoZZH/Vo8/fP2faVy6i6ION5Gq/2QD
+	 7W7exhAwvKApttfHNTFTyCOqNFRGVMGFXVUpvh+o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jiale Yao <yaojiale02@163.com>,
+	Avi Weiss <thnkslprpt@gmail.com>,
 	Inki Dae <inki.dae@samsung.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 216/336] drm/exynos: fimd: handle runtime resume failure for DP clock
-Date: Mon, 21 Dec 2026 16:52:37 +0100
-Message-ID: <20261221155108.397073192@linuxfoundation.org>
+Subject: [PATCH 6.18 217/336] drm/exynos: hdmi: free EDID on connector update failure
+Date: Mon, 21 Dec 2026 16:52:38 +0100
+Message-ID: <20261221155108.418999784@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -68,50 +68,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiale Yao <yaojiale02@163.com>
+From: Avi Weiss <thnkslprpt@gmail.com>
 
-[ Upstream commit d98911757cba1977e0ac435ad5eeb4e0f6961708 ]
+[ Upstream commit 0b887e0fb612359240b8eaa39691543934c7bb73 ]
 
-fimd_dp_clock_enable() ignores runtime resume failures and still writes
-the DP clock register and updates dp_clk_enabled. This can access an
-unavailable device, record a state that was not applied to hardware,
-and later drop a runtime PM reference that was never acquired.
+If drm_edid_connector_update() fails, hdmi_get_modes() returns
+without freeing the EDID allocated by drm_edid_read_ddc(). It's
+an unlikely error path but nevertheless possible and should be
+cleaned up fully.
 
-Return without changing the clock state when runtime resume fails.
+Free the EDID before returning, while keeping the existing return
+value of 0.
 
-Fixes: 5d91394f2361 ("drm/exynos: fimd: Guard display clock control with runtime PM calls")
-Signed-off-by: Jiale Yao <yaojiale02@163.com>
+Fixes: f6e4f57fd90dc ("drm/exynos: hdmi: convert to struct drm_edid")
+Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
 Signed-off-by: Inki Dae <inki.dae@samsung.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/exynos/exynos_drm_fimd.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/exynos/exynos_hdmi.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/exynos/exynos_drm_fimd.c b/drivers/gpu/drm/exynos/exynos_drm_fimd.c
-index ba3ff13d7d02a..2ec3a40612d20 100644
---- a/drivers/gpu/drm/exynos/exynos_drm_fimd.c
-+++ b/drivers/gpu/drm/exynos/exynos_drm_fimd.c
-@@ -1048,12 +1048,18 @@ static void fimd_dp_clock_enable(struct exynos_drm_clk *clk, bool enable)
- 	struct fimd_context *ctx = container_of(clk, struct fimd_context,
- 						dp_clk);
- 	u32 val = enable ? DP_MIE_CLK_DP_ENABLE : DP_MIE_CLK_DISABLE;
-+	int ret;
+diff --git a/drivers/gpu/drm/exynos/exynos_hdmi.c b/drivers/gpu/drm/exynos/exynos_hdmi.c
+index 01813e11e6c6c..6b7980d505382 100644
+--- a/drivers/gpu/drm/exynos/exynos_hdmi.c
++++ b/drivers/gpu/drm/exynos/exynos_hdmi.c
+@@ -893,8 +893,10 @@ static int hdmi_get_modes(struct drm_connector *connector)
+ 	drm_edid = drm_edid_read_ddc(connector, hdata->ddc_adpt);
  
- 	if (enable == ctx->dp_clk_enabled)
- 		return;
- 
--	if (enable)
--		pm_runtime_resume_and_get(ctx->dev);
-+	if (enable) {
-+		ret = pm_runtime_resume_and_get(ctx->dev);
-+		if (ret < 0) {
-+			dev_warn(ctx->dev, "failed to enable FIMD device: %d\n", ret);
-+			return;
-+		}
+ 	ret = drm_edid_connector_update(connector, drm_edid);
+-	if (ret)
++	if (ret) {
++		drm_edid_free(drm_edid);
+ 		return 0;
 +	}
  
- 	ctx->dp_clk_enabled = enable;
- 	writel(val, ctx->regs + DP_MIE_CLKCON);
+ 	cec_notifier_set_phys_addr(hdata->notifier, info->source_physical_address);
+ 
 -- 
 2.53.0
 
