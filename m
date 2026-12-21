@@ -1,63 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874831;
-	b=2yoDQ40Ka3ZQZDPuhkPhta6zhORpJ/5enehvgUVFR6JTI1zRWJdhgB+jOrwYsLAYuWi7
-	 J49OCO9Tk+pZ5cp421JT9Y72Xy9tnCvCgt1aMqk2eNll0lX3Kc6hDxmXQi41EOOrzQUwo
-	 ksIUrcGLLuoogtc0YSLUQw5aF7R4UMbXZykcNdI8APoQFe6Kqdz6biG8A9tHyZtxXDePd
-	 uRn7W/woWzGVIGJ+szmVeTao2YR1KvK5QQd1NhgnZBzZUo0UYwu2FvEUOZ/CaTEBb2gxo
-	 yNQUnHoEgQf+cARUsG15zqA6PutHHgqeDAXABXwS9/6jz8OHMffCLQC2McwJUbfHVjw==
+	t=1797874832;
+	b=3PxILEpMTc/XENh0YJETlp+3tCBL32xYD3AshlgeB1SoI/cOgLou0TDoNqR3Fo5fivCZ
+	 eVWcU/HaWD+KHNOnas6dj6zkY29FwebXXa8NdfG3ue5/4DHWB4aUXe3KWsOr/95pLfHFX
+	 SjTG5JFLz7r6pfANgSv5zyzP1zipUf+nj2skjj2Q056Ky08TuujM3ZlYbJzVD8GbmljTv
+	 HXuKm7Z850xrw2k0bYoj9aUSrTjTzD8OObJntOFoHwnUXIHxJBlfQlL8/GqBt1DiKZnt2
+	 92sM2pJFMhiUdWR9Xf5dGA6APtPrJXnbaICM4BPAvrWlVahKgfsPx40+WM3gnVbQjQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874831;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874832;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=1obtnU8ussIOfFTzPmsa7nX++AJXjofBKIkDBpoMsD0=;
-	b=t8l9uQnIm5IAvxkemO1Zy/SiL3dolIXJ1QGQOKKnoNGqePCHjTHBbGJbMNWrNf9FnSgF
-	 eSYCOSbgfv4RSBAkosImfiMyUFpxvCXArmLRzxS2RPhqILHxIAUWL/+CIQtZZ8kIErVG9
-	 ZCtANucM29WTlv6Qc/3K/7o5KJtcevfJCdw0GTyiJyMIJ9mdsMBSvQEMTMc9t/nTVbzIw
-	 rVV76+bTGFDlb0azaRM98A3Kj3qvdyeh52ZyDY+vUHGz3yyISLq72nYtUhL8xtD2u34tr
-	 ZKi5NpHE4WyJWybBEOrLBJq8qoVaPdkEj9w3b8nmTlqwBalntq7L9mFyWzMvPsWDOyA==
+	bh=Ep5+R8DS/Rqt+KNgtAfoARM2YNcBEt6iCtGAu5sdPNU=;
+	b=2vpoT9jVBPFoY0VC2EJKGiDirOxJ1OoNKBO8M08hfz9nEcNA1ixpnZ6G8oiAO/JspTaI
+	 jURZIaG4YUmg7kQQXzLA578vHBfASr1rYw/qRRMtyQFNTHCEcMXdLfZWrMALHaJQfNjLt
+	 xdXPQ8ddPpdx5taM+Bzs41ze2Td1IiLl/UJWYLIVm0X/1DVyRhtRdDCyFvTXNxipSMZhL
+	 1RNS55JEgL0eMJzHWITETofhO+1hbkrnBUPRx+Y5D6Fhr8oHAZGLR63MK8yCU+eSlnhKl
+	 EhFaUEq/LF/HNln4uLeF6h9bbUKR7iK5dFHKKHkLc1Rp/GZFOyx3q6kj1aK+rBwzE8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aRpxRqc+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fFkOfUjM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18A0960726CD;
-	Mon, 21 Dec 2026 17:40:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C178060BD4C4;
+	Mon, 21 Dec 2026 17:40:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aRpxRqc+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 888631F000DA;
-	Mon, 21 Dec 2026 17:40:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fFkOfUjM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A92D1F000DB;
+	Mon, 21 Dec 2026 17:40:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874831;
-	bh=1obtnU8ussIOfFTzPmsa7nX++AJXjofBKIkDBpoMsD0=;
+	s=k20260515; t=1797874832;
+	bh=Ep5+R8DS/Rqt+KNgtAfoARM2YNcBEt6iCtGAu5sdPNU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aRpxRqc+gpUs0F1mZPrxJYw7ZsmtQeXSS960YNAkrNL88MHL1uTSrrKt77cFNu5hc
-	 1/sYiiVasMdbPFR+1apvUqGd5Y+rkgnbyPTTCFKCI1iDthA7bW420Ug40Ir4M5EFvF
-	 W5hoG8boEHRARwBsTDwVvSm8/qGK7rXmtEt67u8hi9lZINaDauPxgHl0IV8QrPyc5F
-	 0SX9XEI3KDXn34xqkR7uPqEY1goIkux32Y8cIKgBDr5yIK70z2z6XuXkfdZ90hDqDL
-	 1CHhctPjYGUOpCRLjqyjTVbTi6GyLPX2Oac/RiZac7NAayW9xakTMLIJdv4L5Nma2z
-	 4n+huYbRXPfZw==
+	b=fFkOfUjMvihZRb/TAEprBwbYuPvHYhMC4IUGjIIPtWukZd4Cem2mxmr6/D8A7445s
+	 pgYkOqxXzMB36dlGOxMpq8Do+rqoDt1qJqnt5jv3sMv/X1eqBu4hw0gQ2hkrbYKHlK
+	 iBKS1q388Y7tY0sxvwjpt5n2LWFb0SVWAygnqqVgDvlH771NEjyN9/G8FkJbRyGfBp
+	 wiMAiGGO450PaK9YeHjMfaSEx0v8BZYKw1lDS1VK6+v/K2fjkzVb7AREUGSbqs9peN
+	 c6O/ji4R7DXooLivO2u1jPKu9xQui9PNABLFzdd5fOf9sMKO9RF1YgvS7iR78a8BB9
+	 ht9DUr9jO6nxw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
+Cc: Randy Dunlap <rdunlap@infradead.org>,
+	Michal Simek <michal.simek@amd.com>,
+	Jonathan Corbet <corbet@lwn.net>,
 	Sasha Levin <sashal@kernel.org>,
-	kadlec@netfilter.org,
-	fw@strlen.de,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org,
-	netdev@vger.kernel.org,
+	michal.simek@xilinx.com,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] netfilter: conncount: use GFP_KERNEL_ACCOUNT
-Date: Mon, 21 Dec 2026 12:03:20 -0500
-Message-ID: <20261221171316.1184659-885-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] docs: ABI: TMR manager: use literal blocks for console I/O
+Date: Mon, 21 Dec 2026 12:03:21 -0500
+Message-ID: <20261221171316.1184659-886-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,304 +71,291 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Pablo Neira Ayuso <pablo@netfilter.org>
+From: Randy Dunlap <rdunlap@infradead.org>
 
-[ Upstream commit 0e28586ee444ae85513c09a7a211483c540df9f5 ]
+[ Upstream commit cfb2e42aed6e71fcf05bb42e6d2639f4d8dac909 ]
 
-GFP_KERNEL_ACCOUNT is preferred these days for memcg, replace
-GFP_KERNEL by GFP_KERNEL_ACCOUNT.
+Use literal blocks so that the console commands and their output
+are not joined together on one line.
 
-Allocate the internal nf_conncount datastructure via
-GFP_KERNEL_ACCOUNT.
-
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+Reviewed-by: Michal Simek <michal.simek@amd.com>
+Signed-off-by: Jonathan Corbet <corbet@lwn.net>
+Message-ID: <20260921044912.97843-1-rdunlap@infradead.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `0e28586ee444` to the checked-out v7.3.6 tree.** Each xtables
-`connlimit` match allocates a private connection-counting table that
-lives until the match is destroyed. Open vSwitch also allocates one
-during network-namespace setup. On this tree, those allocations omit the
-memory-cgroup charge. In the x86-64 configuration I built, each request
-was **4,184 bytes**. The patch applies cleanly, and the only change in
-the compiled initializer is the accounting flag. [Allocation
-site](/home/sasha/linux-cve/net/netfilter/nf_conncount.c:695) · [Kernel
-allocation guidance](/home/sasha/linux-cve/Documentation/core-
-api/memory-allocation.rst:53)
+For the checked-out **Linux v7.3.6** tree, this qualifies for the
+documentation-fix exception. I reproduced the defect in the generated
+ABI guide. It displays `cat …/errcnt 1` on one line, which makes the
+returned count look like a second argument to `cat`. With the patch, `1`
+appears on its own output line. The patch applies cleanly and changes
+one documentation file.
 
-## Phase 1 — Commit message
+### Phase 1 — Commit message
 
-- **1.1 Record:** The subsystem is `netfilter: conncount`. The action is
-  “use `GFP_KERNEL_ACCOUNT`” for the internal conncount allocation.
-- **1.2 Record:** The sole trailer is `Signed-off-by: Pablo Neira Ayuso
-  <pablo@netfilter.org>`. The commit identifies no reporter, tester,
-  independent reviewer, `Fixes:` target, link, or stable nomination.
-- **1.3 Record:** The author describes the allocation flag and gives
-  memcg accounting as the reason. The message supplies no incident,
-  crash, reproducer, or affected version. [Posted
-  patch](https://lists.openwall.net/netdev/2026/09/11/149)
-- **1.4 Record:** The understated wording covers a correctness fix. The
-  local allocator defaults to `GFP_KERNEL`, while the kernel’s
-  allocation guide calls for charging untrusted userspace-triggered
-  allocations. The xtables caller makes the omission concrete. [Default
-  allocation flag](/home/sasha/linux-cve/include/linux/gfp.h:18) ·
-  [xtables caller](/home/sasha/linux-
-  cve/net/netfilter/xt_connlimit.c:98)
-
-## Phase 2 — Diff
-
-- **2.1 Record:** One file, `net/netfilter/nf_conncount.c`, one
-  insertion and one deletion. The single hunk modifies
-  `nf_conncount_init()`.
-- **2.2 Record:** After validating the key length, the initializer
-  previously called `kvzalloc_obj(*data)`. It now passes
-  `GFP_KERNEL_ACCOUNT`. Allocation failure still returns
-  `ERR_PTR(-ENOMEM)`. Successful allocation proceeds to the same root
-  and work-item initialization. [Initializer](/home/sasha/linux-
-  cve/net/netfilter/nf_conncount.c:685)
-- **2.3 Record:** The defect is missing kernel-memory accounting.
-  `GFP_KERNEL_ACCOUNT` adds `__GFP_ACCOUNT` to `GFP_KERNEL`, charging
-  the allocation to the active cgroup context when accounting is
-  enabled. `kvzalloc` supplies zeroing in both cases. [GFP
-  definition](/home/sasha/linux-cve/include/linux/gfp_types.h:372) ·
-  [Zeroing allocation](/home/sasha/linux-cve/include/linux/slab.h:1359)
-- **2.4 Record:** The change is surgical. Its behavioral consequence is
-  that a cgroup’s memory limit can now affect this setup allocation.
-  Both direct callers handle allocation failure. The compiled
-  initializer has identical control flow before and after the patch.
-  [xtables error handling](/home/sasha/linux-
-  cve/net/netfilter/xt_connlimit.c:98) · [Open vSwitch error
-  handling](/home/sasha/linux-cve/net/openvswitch/conntrack.c:1621)
-
-## Phase 3 — Git history
-
-- **3.1 Record:** Blame attributes the current `kvzalloc_obj` line to
-  `eae341ecfc24`, first present in v7.2-rc1. The accounting omission is
-  older. `625c556118f3` introduced the shared backend with
-  `kmalloc(sizeof(*data), GFP_KERNEL)` in the v4.16 cycle. Its diff also
-  shows that the predecessor in `xt_connlimit` used `GFP_KERNEL`. Both
-  commits are ancestors of local `HEAD`.
-- **3.2 Record:** There is no `Fixes:` target. I verified the backend’s
-  origin from blame, the introducing diff, and release ancestry.
-- **3.3 Record:** Recent file history includes per-instance locks,
-  sequence counters, garbage collection, and tuple-comparison fixes. The
-  candidate belongs to a wider accounting series. Its one hunk applies
-  independently.
-- **3.4 Record:** Pablo Neira Ayuso is a listed Netfilter maintainer.
-  His adjacent commits changed allocation flags in x_tables, nfnetlink,
-  nf_tables, synproxy, sysctl, and NAT. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:18837) · [Series cover
-  letter](https://lists.openwall.net/netdev/2026/09/11/154)
-- **3.5 Record:** No prerequisite is missing. The local tree has the
-  allocation helper, its explicit-flags form, and the flag itself. The
-  isolated build used this patch alone.
-
-## Phase 4 — Mailing lists
-
-- **4.1 Record:** `b4 dig` matched the patch by patch ID. The recovered
-  submissions were v1 **10/10** on August 21, v2 **7/8** on September 3,
-  and v3 **7/8** on September 7. All three contain the same conncount
-  change. The September 11 net-next posting also matches. I found no
-  conncount-specific objection, requested change, or independent test in
-  the recovered messages. [Original v3
-  submission](https://lore.kernel.org/netfilter-
-  devel/20260907185552.1422008-7-pablo@netfilter.org/) · [Net-next
-  posting](https://lists.openwall.net/netdev/2026/09/11/149)
-- **4.2 Record:** `b4 dig -w` identified Pablo and `netfilter-
-  devel@vger.kernel.org`. The net-next posting also copied `netdev` and
-  Netfilter maintainer Florian Westphal. The recipient lists establish
-  who received it. I found no independent review endorsement. [Posting
-  headers](https://lists.openwall.net/netdev/2026/09/11/149)
-- **4.3 Record:** There is no linked bug or reporter to follow. I could
-  not verify a production incident or a count of affected users.
-- **4.4 Record:** The cover letter describes a group of Netfilter memcg-
-  accounting changes. The other patches edit separate allocation sites.
-  [Cover letter](https://lists.openwall.net/netdev/2026/09/11/154)
-- **4.5 Record:** I could not verify a stable-specific nomination or
-  objection. The direct stable archive search returned HTTP 403, the
-  alternate b4 query returned 404, and the indexed search produced no
-  relevant stable discussion.
-
-## Phase 5 — Code semantics
-
-- **5.1 Record:** `nf_conncount_init()` is the only modified function.
-- **5.2 Record:** A tree-wide C call-site search found two direct
-  callers. `connlimit_mt_check()` allocates state per xtables match.
-  `ovs_ct_limit_init()` allocates state per network namespace when Open
-  vSwitch conntrack and conncount support are active.
-  [xtables](/home/sasha/linux-cve/net/netfilter/xt_connlimit.c:78) ·
-  [Open vSwitch](/home/sasha/linux-cve/net/openvswitch/conntrack.c:1600)
-- **5.3 Record:** The initializer allocates the object, initializes 256
-  roots, obtains a hash seed, and initializes GC work.
-  `nf_conncount_destroy()` disables the work, destroys the trees, and
-  calls `kvfree(data)`. The omitted charge therefore lasts for the
-  object’s lifetime. [Object layout](/home/sasha/linux-
-  cve/net/netfilter/nf_conncount.c:35) ·
-  [Destruction](/home/sasha/linux-cve/net/netfilter/nf_conncount.c:736)
-- **5.4 Record:** IPv4 and IPv6 table replacement validate each match
-  through `xt_check_match()`, which invokes its `checkentry` callback.
-  The Open vSwitch per-net callback calls `ovs_ct_init()`, then
-  `ovs_ct_limit_init()`. Both are setup paths. Packet processing uses
-  the previously allocated state. [xtables dispatch](/home/sasha/linux-
-  cve/net/netfilter/x_tables.c:563) · [Open vSwitch per-net
-  setup](/home/sasha/linux-cve/net/openvswitch/datapath.c:2711)
-- **5.5 Record:** The enclosing xtables table allocation already uses
-  `GFP_KERNEL_ACCOUNT`. Native nftables connlimit also charges its
-  separately allocated list during initialization. The candidate covers
-  the shared backend object only. Packet-path tuple and tree-node
-  allocations are separate sites. [xtables table](/home/sasha/linux-
-  cve/net/netfilter/x_tables.c:1278) · [Native nftables
-  list](/home/sasha/linux-cve/net/netfilter/nft_connlimit.c:74) ·
-  [Packet-path allocations](/home/sasha/linux-
-  cve/net/netfilter/nf_conncount.c:465)
-
-## Phase 6 — Local applicability
-
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The uncharged allocation is present at line 695.
-  [Local source](/home/sasha/linux-cve/net/netfilter/nf_conncount.c:695)
-- **6.2 Record:** The working file, `HEAD` blob, and candidate parent
-  blob all matched `4292c3d9addde`. `git apply --check --index` passed.
-  Applying the candidate in an isolated copy produced the expected
-  `eca7a8d330ce6` blob. No adjustment is required.
-- **6.3 Record:** I found no equivalent local fix. The file-history
-  search’s “accounting” hit, `35d8deb80c30`, concerns counting network
-  connections. The allocation itself still uses the default flags.
-
-## Phase 7 — Subsystem
-
-- **7.1 Record:** **IMPORTANT.** This is Netfilter connection-counting
-  infrastructure shared with Open vSwitch. The affected population is
-  limited to configurations and operations that instantiate this object.
-  [Netfilter build selection](/home/sasha/linux-
-  cve/net/netfilter/Makefile:81) · [Open vSwitch configuration
-  guard](/home/sasha/linux-cve/net/openvswitch/conntrack.c:2045)
-- **7.2 Record:** The local 20-commit Netfilter history shows active
-  maintenance across conntrack, flowtables, nftables, and IPVS. The
-  file-specific history independently establishes that this allocation
-  policy predates the recent work.
-
-## Phase 8 — Impact and risk
-
-- **8.1 Record:** The users who benefit are those relying on kernel-
-  memory accounting for cgroups whose tasks configure xtables connlimit
-  matches or initialize the affected Open vSwitch namespace state.
-- **8.2 Record:** The charge is omitted on each qualifying
-  initialization, without a race or traffic prerequisite. Legacy rule
-  configuration requires `CAP_NET_ADMIN` in the relevant user namespace.
-  Network-namespace creation has its own namespace-relative capability
-  check. A host-unprivileged process can consequently reach the relevant
-  setup where namespace policy grants those capabilities. Deployment
-  frequency is unverified. [IPv4 capability check](/home/sasha/linux-
-  cve/net/ipv4/netfilter/ip_tables.c:1618) · [IPv6 capability
-  check](/home/sasha/linux-cve/net/ipv6/netfilter/ip6_tables.c:1632) ·
-  [Namespace capability check](/home/sasha/linux-
-  cve/kernel/nsproxy.c:221)
-- **8.3 Record:** **MEDIUM.** The verified failure is under-accounting
-  of resident kernel memory against the active cgroup’s budget. The
-  x86-64 build requested 4,184 bytes per object, so the omission grows
-  with the number of live objects. I found no evidence of a crash, host
-  OOM, or data corruption attributable to this site. [Memory-controller
-  limit semantics](/home/sasha/linux-cve/Documentation/admin-
-  guide/cgroup-v2.rst:1403)
-- **8.4 Record:** **Moderate benefit, low regression risk.** The patch
-  restores enforcement for a repeatable allocation with a lifetime
-  controlled by configuration. The main compatibility consequence is
-  that setup under a tight memory limit can encounter allocation
-  failure. Both callers already propagate the error and unwind their
-  preceding setup.
-
-## Phase 9 — Stable decision
-
-- **9.1 Record:** The case for backporting rests on a verified
-  accounting omission, two reachable callers, existing error handling,
-  an exact source match, and a successful build. The limiting evidence
-  is the absence of a verified field incident or live memcg test. The
-  resource-accounting defect is directly visible in the code and
-  compiled allocator arguments.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:10)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Both versions compiled.
-Disassembly and compile-time assertions verified the exact allocator
-flag change. Testing was at object-code level. |
-| Fixes a real user-affecting bug | PASS | A persistent allocation made
-on behalf of a cgroup omits its charge. |
-| Important issue | PASS | The omission weakens enforcement of a
-configured memory limit and accumulates across live instances. |
-| Small and contained | PASS | One allocation argument in one function.
-|
-| No new feature or API | PASS | Uses existing allocator and memcg
-behavior. |
-| Applies to this tree | PASS | Exact preimage, successful apply check,
-and successful patched-object build. |
-
-- **9.3 Record:** No exception category applies. This qualifies as a
-  resource-accounting correction.
-- **9.4 Record:** Backport the individual commit to v7.3.6. Its benefit
-  is independent of the other Netfilter accounting patches.
-
-## Verification
-
-| Phase | Actions and results |
+| Step | Record: |
 |---|---|
-| 1 | Matched the subject with a path-limited Git search. `git show -s
---format=fuller` verified the author, body, and sole trailer. |
-| 2 | Compared the supplied blobs and checked `git show --numstat`. Read
-the local initializer, `default_gfp`, `kvzalloc_obj`, `kvzalloc`, and
-`GFP_KERNEL_ACCOUNT`. Together they establish the one-line scope,
-retained zeroing, and added charge. |
-| 3 | Ran line-limited blame, inspected both historical diffs, and
-checked ancestry against `HEAD` and release boundaries. Path-limited
-file, function, and author histories established the related changes.
-`MAINTAINERS` confirmed the author’s role. |
-| 4 | Ran `b4 dig` by hash and with `-a`, `-w`, and `-m`. The initial
-lookup encountered HTTP 503. The retry recovered a patch-ID match.
-Compared the three archived hunks, v3 mailbox, net-next posting, and
-cover letter. The direct stable-list check remained inconclusive. |
-| 5 | Semcode was unavailable. Used `git grep` and source inspection for
-both callers, callback registration, permission checks, allocation and
-destruction, sibling allocations, and the separate packet path. |
-| 6 | Checked `git describe`, `HEAD`, Makefile version, working-file
-hash, both commit blobs, the index-aware apply check, and local file
-history. All source-applicability checks passed. |
-| 7 | Checked Kconfig, Makefile selections, Open vSwitch guards, and the
-20 most recent path-limited Netfilter commits. |
-| 8 | Read the slab and page charging paths and cgroup documentation.
-Built baseline and patched `nf_conncount.o` in an isolated x86-64 copy
-with `CONFIG_MEMCG=y` and `CONFIG_NETFILTER_CONNCOUNT=y`. Initial
-partial-checkout builds lacked build-support headers. After restoring
-them, both builds passed. `objdump` showed a 4,184-byte request and a
-single changed immediate, `0xdc0` to `0x400dc0`. Compile-time assertions
-verified that the difference is exactly `__GFP_ACCOUNT`. |
-| 9 | Compared the findings with the checked-out stable rules. Live
-memcg behavior, deployment frequency, a production incident, and a
-stable-list endorsement remain unverified. None is assumed in the
-decision. |
+| 1.1 Subject | `docs: ABI: TMR manager` is the subsystem prefix. The
+action is “use literal blocks” to preserve console input and output. The
+upstream commit is `cfb2e42aed6e`. |
+| 1.2 Tags | `Signed-off-by: Randy Dunlap <rdunlap@infradead.org>` ·
+`Reviewed-by: Michal Simek <michal.simek@amd.com>` · `Signed-off-by:
+Jonathan Corbet <corbet@lwn.net>` · `Message-ID:
+<20260921044912.97843-1-rdunlap@infradead.org>`. These are all the
+trailers. |
+| 1.3 Body | The author identifies the visible symptom directly.
+Ordinary paragraph rendering joins the console command and its output.
+The message gives no affected version, crash report, or runtime symptom.
+|
+| 1.4 Hidden fix | The documentation defect is explicit. The diff
+contains no driver change. |
+
+### Phase 2 — Diff analysis
+
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, [sysfs-driver-xilinx-tmr-
+manager](/home/sasha/linux-cve/Documentation/ABI/testing/sysfs-driver-
+xilinx-tmr-manager), with 8 insertions and 6 deletions in one hunk. No
+functions changed. |
+| 2.2 Before and after | For `errcnt`, the patch puts the `cat` command
+and its sample output in a literal block. For `dis_block_break`, it puts
+the `echo` command in its own block and corrects a comma splice in the
+preceding sentence. |
+| 2.3 Mechanism | Both examples used `Example:` followed immediately by
+text at the same indentation. `Example::`, a blank line, and additional
+indentation cause the renderer to preserve the console layout. |
+| 2.4 Quality | A targeted before-and-after HTML build passed with
+warnings treated as errors. The resulting page preserves both examples
+as intended. The diff changes neither command text nor sysfs
+implementation. |
+
+### Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 Blame | All 16 original lines trace to `f5ec7f54fdba7`, “drivers:
+misc: Add Support for TMR Manager.” Ancestry checks place its first
+mainline release in v6.3 and confirm it is an ancestor of this checkout.
+|
+| 3.2 Fixes target | No `Fixes:` trailer. Blame independently identified
+the originating commit. |
+| 3.3 File history | The local file history contains only the
+introducing commit. Its upstream history through the candidate contains
+the introduction and this correction. |
+| 3.4 Author | `MAINTAINERS` lists Randy Dunlap as a documentation
+reviewer. His nearby ABI commits include equivalent literal-block
+corrections for PCI (`c6a6c48034b99`) and IFS (`d03ceacf648c1`). |
+| 3.5 Prerequisites | The patch references no prerequisite, changes no
+function, and uses markup already present in local ABI documentation. It
+applies standalone. |
+
+### Phase 4 — Mailing list
+
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` recovered the submission by
+author and subject after its patch-ID lookup returned a server error.
+The Message-ID matches the commit. `b4 dig -a` found one revision, v1.
+The three-message thread contains Simek’s review and Corbet’s
+acceptance, with no objection, change request, or stable nomination.
+[Original submission](https://lore.kernel.org/all/20260921044912.97843-
+1-rdunlap@infradead.org/) |
+| 4.2 Recipients and review | Original recipients included TMR Manager
+maintainer Appana Durga Kedareswara rao, MicroBlaze maintainer Michal
+Simek, documentation maintainer Jonathan Corbet, Shuah Khan, Greg Kroah-
+Hartman, and the kernel, ARM, and documentation lists. Simek supplied
+the review. [Review reply](https://lore.kernel.org/all/cf2ecbdb-0816-
+441b-bccd-152ffe800aee@amd.com/) |
+| 4.3 Bug report | The commit has no `Reported-by:` or `Link:` trailer.
+The thread documents the author’s observation. An affected-reader count
+is unverified. |
+| 4.4 Series | The submission was a standalone `[PATCH]`. The mailing-
+list search found separate PCI and IFS submissions for similar markup.
+Neither is needed here. |
+| 4.5 Stable discussion | Targeted stable-list searches found no
+relevant discussion, nomination, or objection. This search result
+carries no weight in the verdict. |
+
+### Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 Functions | No function was added or modified. The two documented
+attributes are `errcnt` and `dis_block_break`. |
+| 5.2 Callers | A runtime caller analysis is inapplicable. The consumer
+of the changed text is the `kernel-abi` directive in the [ABI testing
+guide](/home/sasha/linux-cve/Documentation/admin-guide/abi-
+testing.rst:21). |
+| 5.3 Callees | The directive uses `AbiParser` and passes its generated
+reStructuredText to Sphinx for parsing. In the driver, `errcnt_show()`
+emits a newline-terminated count, and `dis_block_break_store()` handles
+the write-only attribute. [Renderer](/home/sasha/linux-
+cve/Documentation/sphinx/kernel_abi.py) · [Driver](/home/sasha/linux-
+cve/drivers/misc/xilinx_tmr_manager.c:83) |
+| 5.4 Reachability | Building and viewing the ABI guide exercises the
+defect. The targeted build reproduced it without TMR hardware, device
+access, or elevated privileges. |
+| 5.5 Similar pattern | The local `/sys/dev` ABI entry already uses
+`Example::` and indentation to distinguish a `readlink` command from its
+output. [Sibling example](/home/sasha/linux-
+cve/Documentation/ABI/testing/sysfs-dev:12) |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Defect present | `git describe HEAD` returned `v7.3.6`, confirmed
+by the Makefile. Both original examples are present at lines 6–8 and
+15–16. [Local ABI entry](/home/sasha/linux-
+cve/Documentation/ABI/testing/sysfs-driver-xilinx-tmr-manager:6) |
+| 6.2 Backport difficulty | The working file, `HEAD` blob, and upstream
+parent blob all match `57b9b68a73ee9`. `git apply --check --verbose`
+passed without adjustment. |
+| 6.3 Equivalent fix | File history and a path-limited subject search
+found no intervening correction. Rendering the local file confirmed that
+the defect persists. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Scope | **PERIPHERAL.** This is the ABI reference for the
+MicroBlaze TMR Manager. Its driver uses `CONFIG_TMR_MANAGER`, which
+depends on `MICROBLAZE && MB_MANAGER`. Reading the documentation has no
+such dependency. [Kconfig](/home/sasha/linux-
+cve/drivers/misc/Kconfig:478) |
+| 7.2 Activity | The local `Documentation/ABI/testing` history shows
+ongoing maintenance, including corrections to the MP2629 and TrackPoint
+ABI descriptions. The specific TMR document has had no local edit since
+introduction. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Affected population | Readers consulting the rendered TMR Manager
+ABI examples, particularly the fault-count read example. |
+| 8.2 Trigger | Ordinary rendering of the existing page consistently
+folds the output into the command paragraph. There is no timing or
+privilege condition. |
+| 8.3 Severity | **LOW.** The displayed command is ambiguous. The
+observed failure is confined to documentation. |
+| 8.4 Trade-off | The benefit is modest and verified. The regression
+risk is very low because the change is confined to two examples and
+punctuation, applies against an identical source file, and passes the
+targeted render test. |
+
+### Phase 9 — Synthesis
+
+**9.1 Record:** The evidence for backporting is the reproduced
+ambiguity, verified corrected output, clean applicability, and
+independent review. The case against is limited impact and low severity.
+The number of affected readers is unknown and is not needed to establish
+the defect.
+
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Both targeted Sphinx builds
+passed. Inspection of the rendered pages confirmed the intended change.
+|
+| Fixes a real issue affecting users | PASS | The local guide displays
+the returned count as apparent command input. |
+| Fixes an important crash, security, corruption, or comparable issue |
+FAIL | The verified impact is low-severity documentation ambiguity. |
+| Small and contained | PASS | One documentation file, 8 insertions and
+6 deletions. |
+| No new feature or API | PASS | The two documented attributes and their
+implementations are unaffected. |
+| Applies to this tree | PASS | Identical preimage and successful `git
+apply --check`. |
+
+**9.3 Record:** The requested documentation-fix exception applies. The
+local stable rules exclude trivial edits *without user benefit*.
+Separating a command from its returned value supplies a concrete reader
+benefit. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15)
+
+**9.4 Record:** Backport `cfb2e42aed6e` to the checked-out v7.3.6 tree
+as written.
+
+### Verification
+
+- **Phase 1.** Located the candidate with a file-limited subject search
+  and read the full Git commit message. Its subject, body, four
+  trailers, author, and committer match the supplied candidate.
+- **Phase 2.** `git show --numstat --patch` established the file count,
+  line count, and exact edits. `git diff --check` passed.
+- **Phase 3.** Ran line-limited blame, inspected the introducing commit,
+  and checked ancestry against `HEAD` and release tags. It is absent
+  from v6.2 and present in v6.3-rc1 and v6.3. File-limited local and
+  upstream logs, author-limited ABI logs, and `MAINTAINERS` established
+  the document history, related work, and contributor roles.
+- **Phase 4.** Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m` and read all
+  three messages in the downloaded thread. Direct web access failed, but
+  the mbox verified the submission, recipients, review, and maintainer
+  reply. Unsaved `lei` queries found the related standalone submissions
+  and no relevant stable-list discussion. [Maintainer
+  reply](https://lore.kernel.org/all/87y0co2f53.fsf@trenco.lwn.net/)
+- **Phase 5.** Semcode was unavailable. Inspected the driver attribute
+  handlers, guide directive, Sphinx extension, ABI parser, and sibling
+  `sysfs-dev` example directly. A broader Kconfig search resolved the
+  symbol as `TMR_MANAGER`.
+- **Phase 6.** Checked the checkout root, `git describe HEAD`, Makefile
+  version, file contents, blob identities, path-limited history, and
+  working-file diff. The forward application check passed.
+- **Phase 7.** Read the MicroBlaze, TMR Manager, and documentation
+  `MAINTAINERS` entries, driver Kconfig and Makefile, and the latest 20
+  local ABI-testing history entries.
+- **Phase 8.** Built the local and patched entries in isolation with
+  Sphinx 9.2.0, the checkout’s `kernel-abi` extension, and warnings
+  treated as errors. Inspected the HTML and rendered both pages with
+  Lynx. Before the patch, Lynx displayed `…/errcnt 1` on one line.
+  Afterward, it displayed the command and `1` on separate lines and the
+  `echo` command separately from its prose.
+- **Phase 9.** Compared the verified scope, rendering result, and
+  applicability with the local stable rules and the requested
+  documentation exception. The test covered the affected ABI pages. A
+  full documentation-tree build and an affected-reader count remain
+  unverified.
 
 **YES**
 
- net/netfilter/nf_conncount.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../ABI/testing/sysfs-driver-xilinx-tmr-manager    | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/net/netfilter/nf_conncount.c b/net/netfilter/nf_conncount.c
-index 4292c3d9addde..eca7a8d330ce6 100644
---- a/net/netfilter/nf_conncount.c
-+++ b/net/netfilter/nf_conncount.c
-@@ -692,7 +692,7 @@ struct nf_conncount_data *nf_conncount_init(struct net *net, unsigned int keylen
- 	    keylen == 0)
- 		return ERR_PTR(-EINVAL);
+diff --git a/Documentation/ABI/testing/sysfs-driver-xilinx-tmr-manager b/Documentation/ABI/testing/sysfs-driver-xilinx-tmr-manager
+index 57b9b68a73ee9..8d07c982d125f 100644
+--- a/Documentation/ABI/testing/sysfs-driver-xilinx-tmr-manager
++++ b/Documentation/ABI/testing/sysfs-driver-xilinx-tmr-manager
+@@ -3,14 +3,16 @@ Date:          Nov 2022
+ Contact:       appana.durga.kedareswara.rao@amd.com
+ Description:   This control file provides the fault detection count.
+                This file cannot be written.
+-               Example:
+-               # cat /sys/devices/platform/amba_pl/44a10000.tmr_manager/errcnt
+-               1
++               Example::
++
++                 # cat /sys/devices/platform/amba_pl/44a10000.tmr_manager/errcnt
++                 1
  
--	data = kvzalloc_obj(*data);
-+	data = kvzalloc_obj(*data, GFP_KERNEL_ACCOUNT);
- 	if (!data)
- 		return ERR_PTR(-ENOMEM);
- 
+ What:          /sys/devices/platform/amba_pl/<dev>/dis_block_break
+ Date:          Nov 2022
+ Contact:       appana.durga.kedareswara.rao@amd.com
+-Description:   Write any value to it, This control file enables the break signal.
++Description:   Write any value to it. This control file enables the break signal.
+                This file is write only.
+-               Example:
+-               # echo <any value> > /sys/devices/platform/amba_pl/44a10000.tmr_manager/dis_block_break
++               Example::
++
++                 # echo <any value> > /sys/devices/platform/amba_pl/44a10000.tmr_manager/dis_block_break
 -- 
 2.53.0
 
