@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873431;
-	b=ldBphsG/XN/Vdosys04s9JCMhHf2aplhlsdvMSpnQNJ//DKDjIkvD0HrcmWTgKjTtFqC
-	 LLPG+buAwq6+f3VeOg7vpqFbsQlhX37mOaRV2WhWh89pRUKvcK8xWZhVVEdJKLq+XkyWg
-	 hGvX6dLe3O0pWs7V9ODiIsjiQN5k1dwQS8H5t3iQAVc/HRgowTd9f4IP9seFJGMkGLMZ4
-	 FdT0+2MCG3vYFk5iQ0LIhiiHaOszczziSSfrFhg3eKvNLAtMdCfTadcOHBB6OZ9IQeUGp
-	 qU/wLtTPxP5EeB5z6PAf6TlvJA/sEQFa738RPI+EtRcO2ngURI4pqNt7KkyhWo1XdwQ==
+	t=1797873433;
+	b=uZPsn+9eSeouteinTa6IovGebgB14iu4W7mchiIRR4t1fvXKd/R9d9LGRG24qt3M4N+C
+	 f865MV2DumDfkkdHTH+vBjiwifWEHOCYVFHXYrWwZ01cDUdxA6p0WfZnTqeaj0gA36ERV
+	 xadZDjbqdo/n7DW3dkYzcFYrCQFr2kGf4Uq2SsyoTKIUmMs8EdI/VfENgg20lo+FD5np+
+	 ltkLw+2TvxYEv7rAtd5DCTe5b9YV9bNcyqnHHKL4ixhrKBv/ZeT794wqPHAQqIsAWsW63
+	 trk5ntoJPnqPSip6Cre6YNjUdo3Rr/LnzlGaunhW0q+3wW/Z91DnRCY0L9DllGdKovg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873431;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873433;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=KeoOs5EDg1MvzAUNfJiXp3MNJIwIgj441ShPoMpgEjs=;
-	b=iKDjjYVuytjbIqZ+QGymkJaKZVDTwPKcSfe1DQPx20MyqfTfqSduyXRq2zzvoP8ImH/k
-	 fFyZObO3rYrjxh/PolD7r63Y9uk1MuEl8B5TKSk4okX7GZSW/yqQlIw5NPdjniky1RIb8
-	 dWEWtf5D5CHv6dUG7MSHEXnuRXwg5Ih6n7m7JYIVmQYx61q7j5Rz+zKNdo/T/ey6hvGL+
-	 s0E3MBCKJnKzK1bmb1LOlOs6MXIAGdPz1wJHOegAQUjTKlZjptaKUe+3JAAAY1pI7YP9V
-	 u6Rlo3Nn/6ZMkv14dVpLhUPC5QeRo89gbWo7+iPj+MIpsaEP/NfCr8xLw10lz4Ud3fA==
+	bh=+m7hmJ/OytuL+38nKiXbkEF1ozJCWrqiQeERUttu+2o=;
+	b=ROHpT5YQOw0FonLd8nRDrTaI5fBw+Uxpfie5xmX7/nhUqIMObo+bda3A0S6hnGmDGacM
+	 ey3+9v0kBcl1rIiblfp9f7I5uNBWsGpH96xutnwtTOsf3RgFCgHek/ZJPYl9Oxn+dz+Ng
+	 7Z9qA1RNJjYx+i1bT3ivv7AIM4r8H3N5CH8oNvKYcVC7kGJiPb+um16rY8MA6WaF5UHfN
+	 LbubzBrl0KxCh49zMbl0lJUtoLEmt0tkPzXI+VnlAvsAHZH0KVtxHpEj1V5sq2RgZ/XHr
+	 DTmO9Un4F/ZVtrEPxRiyGuAs/uYekcg0nsMdYD0SWrO+tnhm4JbINGEqMM9xlwD8H3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fgQZzvLA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OJt3Kwfd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15462606F3AB;
-	Mon, 21 Dec 2026 17:17:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22512607EB0B;
+	Mon, 21 Dec 2026 17:17:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fgQZzvLA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 002531F000DD;
-	Mon, 21 Dec 2026 17:17:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OJt3Kwfd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 013971F000DE;
+	Mon, 21 Dec 2026 17:17:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873430;
-	bh=KeoOs5EDg1MvzAUNfJiXp3MNJIwIgj441ShPoMpgEjs=;
+	s=k20260515; t=1797873433;
+	bh=+m7hmJ/OytuL+38nKiXbkEF1ozJCWrqiQeERUttu+2o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fgQZzvLAYQESAJZ3Ws5/OK2WEGPV0E8YHCfFWXv6LU4eOCO1//qqP1PWCks+cSanj
-	 1o8nQUdNvfpIjPj97N4zW1657YxUZOM07zW4WhI+w4LzfjQj0echdPKJouox++zEfG
-	 XOIU2z6stI+k+t5rbEj+Za4fMfZF5KO4SCr6vtQ0jGTOKS1PdxlCM6gV+FB4n8EYo5
-	 ahOd3EuluVbeKs1akcsQqQ/1P38QRLLVUTwESO+bPo0TeFx+psKsqDh/tbsJvJyJM4
-	 4i33xV2BoRrMpV/6WUW8z6A/6Al1R82mZWBdw8haoKDX7fbRr/h7sFTLe2Al6HTY0d
-	 XYZOQCW3DPyBw==
+	b=OJt3KwfduoG0QzsOzlbmatxPgLyN0KLEgoAUXFFuYbHAVeXBQ/N8ZTYvdWVo0mw4L
+	 qZ+bhkdxSt2vnTAbClIXfpnmwJNs/nOctvFkxUM6Ldd3ZxgKmXD37z3sjiMTyPz6sN
+	 KbQ7jYJQOB3yQ7xDxvX7aC3k6cZ5v/egS7voKeWuW/MQ9fyu6BlAZ4I8VFsVA5kEPp
+	 AqL5709Bvcd0ADyIgsXS3zVz/YGA7EtVFcgb45GiTnvYtsugMPyugXBQGiikztMF6D
+	 5aHYhiZgMbvnzvDzGkWig0MxW2oB3sv7hBjCFyGy+r/7+eetu5z/LZI0Apy6GKZC2B
+	 EZ+JlNO9scMWQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sean Young <sean@mess.org>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
+Cc: Niklas Neronin <niklas.neronin@linux.intel.com>,
+	Mathias Nyman <mathias.nyman@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	mchehab@kernel.org,
-	linux-media@vger.kernel.org,
+	mathias.nyman@intel.com,
+	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] media: rc: Validate carrier range in LIRC_SET_REC_CARRIER ioctl
-Date: Mon, 21 Dec 2026 11:50:39 -0500
-Message-ID: <20261221171316.1184659-124-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] usb: xhci: fix 'num_active_eps' accounting on allocation failure
+Date: Mon, 21 Dec 2026 11:50:40 -0500
+Message-ID: <20261221171316.1184659-125-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,338 +71,356 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Sean Young <sean@mess.org>
+From: Niklas Neronin <niklas.neronin@linux.intel.com>
 
-[ Upstream commit e252955466d7605921c7c99f97e5b4d234938a11 ]
+[ Upstream commit 3149e8b3237f58d4dd440fc64c45c93404c4b064 ]
 
-Ensure that the low value of the carrier range is smaller than the
-high value. This fixes an underflow in ite_set_rx_carrier_range().
+For controllers affected by XHCI_EP_LIMIT_QUIRK, endpoint resources for
+the default control endpoint are accounted before the virtual device is
+allocated.
 
-Signed-off-by: Sean Young <sean@mess.org>
-Acked-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+If xhci_alloc_virt_device() fails, the slot is disabled and cleanup is
+handled through the Disable Slot completion path. However, because no
+virtual device is installed in 'xhci->devs', the endpoint accounting
+is never released and 'num_active_eps' remains incremented.
+
+As a result, each allocation failure leaks one endpoint from the
+driver's accounting.
+
+Fix this by undoing the endpoint reservation when virtual device
+allocation fails.
+
+Signed-off-by: Niklas Neronin <niklas.neronin@linux.intel.com>
+Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
+Link: https://patch.msgid.link/20261105175106.241182-6-mathias.nyman@linux.intel.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `e252955466d7` to the checked-out v7.3.6 tree.** Its LIRC
-ioctl accepts a reversed receive-carrier range, and the ITE driver
-returns success after using that range in an unsigned subtraction. The
-patch rejects the request before it changes receiver state. Both hunks
-apply cleanly, both patched files compile, and focused tests passed. The
-verified impact is incorrect receiver configuration. [Local ioctl
-handler](/home/sasha/linux-cve/drivers/media/rc/lirc_dev.c:490) · [ITE
-calculation](/home/sasha/linux-cve/drivers/media/rc/ite-cir.c:197)
+I recommend backporting `3149e8b3237f` to the checked-out **v7.3.6**
+tree. A failed virtual-device allocation leaves one endpoint charged
+against the controller’s limit of 64. That can make the driver reject a
+later USB device even when hardware capacity is available. The five-line
+fix applies cleanly, the patched driver object builds, and all 260
+isolated accounting checks passed. [Reservation and failure
+path](/home/sasha/linux-cve/drivers/usb/host/xhci.c:4204) · [Controller
+limit](/home/sasha/linux-cve/drivers/usb/host/xhci-pci.c:351)
 
-### Phase 1 — Commit message
+## Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `media: rc`. Action verb `Validate`. The
-  patch checks the ordering of the receive-carrier bounds in
-  `LIRC_SET_REC_CARRIER`.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Sean Young
-  <sean@mess.org>` and `Acked-by: Hans Verkuil
-  <hverkuil+cisco@kernel.org>`. The commit carries no `Fixes`,
-  `Reported-by`, `Tested-by`, `Reviewed-by`, `Link`, or stable `Cc`
-  trailer.
-- **1.3 Record:** The author identifies an underflow on the
-  `ite_set_rx_carrier_range()` path. The subtraction itself is in its
-  callee, `ite_set_carrier_params()`. The message gives no affected
-  version, crash trace, or field report. Its wording says the low value
-  must be smaller, but the actual patch allows equal bounds.
-- **1.4 Record:** This is an explicit arithmetic correctness fix. The
-  loopback hunk also changes one observable case involving an unset
-  lower bound. [Submitted
-  patch]​(https://lkml.iu.edu/hypermail/linux/kernel/2609.1/18243.html)
-
-### Phase 2 — Diff analysis
-
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 2.1 | **Record:** `drivers/media/rc/lirc_dev.c` adds two lines in
-`lirc_ioctl()`. `drivers/media/rc/rc-loopback.c` removes five in
-`loop_set_rx_carrier_range()`. Two hunks, both within RC. |
-| 2.2 | **Record:** The ioctl previously forwarded any positive upper
-bound to the callback. It now returns `-EINVAL` when the saved lower
-bound exceeds it. Loopback previously rejected both reversed ranges and
-a zero minimum. With the patch, the core rejects reversed ranges, while
-loopback accepts an unset minimum and stores zero. |
-| 2.3 | **Record:** The ITE callback stores both bounds and calls
-`ite_set_carrier_params()`. In receive mode with a nonzero lower bound,
-that helper computes `high_freq - low_freq` using unsigned operands.
-Reversed bounds wrap before the allowance is calculated and clamped. The
-driver then passes that allowance to its hardware programming callback
-and returns success. |
-| 2.4 | **Record:** The ordering check is correctly placed before the
-driver call. Equal positive bounds still work. An omitted lower bound
-still reaches ITE’s explicit zero-minimum branch, which disables
-demodulation. The loopback zero-minimum change is the concrete
-compatibility consideration. |
+| 1.1 Subject | Subsystem `usb: xhci`. Action `fix`. The stated intent
+is to balance `num_active_eps` when virtual-device allocation fails. |
+| 1.2 Tags | `Signed-off-by: Niklas Neronin
+<niklas.neronin@linux.intel.com>` · `Signed-off-by: Mathias Nyman
+<mathias.nyman@linux.intel.com>` · `Link:` to the November 5 submission
+· `Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>`.
+These are all four trailers. [Linked submission](https://patch.msgid.lin
+k/20261105175106.241182-6-mathias.nyman@linux.intel.com) |
+| 1.3 Body | The driver reserves the default control endpoint, EP0,
+before allocating its virtual device. If allocation fails, there is no
+new virtual device for Disable Slot completion to use when releasing
+that reservation. The message identifies one leaked accounting unit per
+failure. It gives no version, crash trace, or field report. |
+| 1.4 Hidden fix | The subject and body explicitly describe a resource-
+accounting bug. The consequence for users is that the incorrect count
+feeds a real admission check. |
 
-The relevant local implementations are the [LIRC range
-cases](/home/sasha/linux-cve/drivers/media/rc/lirc_dev.c:490), [loopback
-setter and filter](/home/sasha/linux-cve/drivers/media/rc/rc-
-loopback.c:73), [ITE setter](/home/sasha/linux-cve/drivers/media/rc/ite-
-cir.c:285), and [ITE register writer](/home/sasha/linux-
-cve/drivers/media/rc/ite-cir.c:517).
+## Phase 2 — Diff
 
-### Phase 3 — Git history
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One hunk, one function, one file.
+`drivers/usb/host/xhci.c` gains five lines and loses zero, all in
+`xhci_alloc_dev()`. |
+| 2.2 Before and after | On `xhci_alloc_virt_device()` failure, the old
+code warns and jumps to `disable_slot`. The patch first subtracts one
+under `xhci->lock` when `XHCI_EP_LIMIT_QUIRK` is set, then takes that
+same exit. |
+| 2.3 Mechanism | `xhci_reserve_host_control_ep_resources()` increments
+by exactly one on success. A rejected reservation jumps directly to
+`disable_slot` and bypasses the new decrement. A successful device
+allocation retains its charge. [Reservation and
+branches](/home/sasha/linux-cve/drivers/usb/host/xhci.c:4263) |
+| 2.4 Quality | The guard, amount and lock match the reservation. The
+allocator publishes `xhci->devs[slot_id]` only after its allocations
+succeed. For an empty slot, Disable Slot completion returns before
+releasing endpoints, so it cannot release this reservation a second
+time. Regression risk is low. [Allocator](/home/sasha/linux-
+cve/drivers/usb/host/xhci-mem.c:969) · [Completion
+handler](/home/sasha/linux-cve/drivers/usb/host/xhci-ring.c:1607) |
 
-- **3.1 Record:** Blame traces the ITE subtraction to `620a32bba4a2`,
-  the original driver, first released in v2.6.39. That release’s LIRC
-  handler already forwarded the bounds without comparing them. In v4.16,
-  `42e0442f8a23` moved the handler and `4957133fe32f` reworked its
-  locking. The loopback rejection traces to `801c73c04ad5`, first
-  released in v2.6.38.
-- **3.2 Record:** There is no `Fixes` target to follow. Inspection of
-  the original driver, historical ioctl, and release ancestry
-  independently establishes when the faulty path existed.
-- **3.3 Record:** Recent local changes to the touched files include
-  `b0ce89f6f6ed` for a LIRC-disabled build failure and `dccc0c3ddf8f`
-  for unregister synchronization. Neither supplies a carrier-order
-  check. The candidate was submitted in a series, but its two hunks
-  stand alone.
-- **3.4 Record:** Sean Young is the listed RC-CORE / LIRC maintainer.
-  His local subsystem history includes a related input-validation fix,
-  `926abc5ff330`, for the `ir_toy` transmit carrier. Hans Verkuil is
-  listed as a media subsystem maintainer. [RC
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:22836) · [Media
-  maintainer roles](/home/sasha/linux-cve/Documentation/driver-
-  api/media/maintainer-entry-profile.rst:384)
-- **3.5 Record:** The candidate uses an existing per-open field,
-  callback, and error code. Comparison with its upstream parent found
-  differences in LIRC unregister and ITE probe, outside the changed
-  path. Applying and compiling the candidate alone confirmed that it
-  needs no companion patch here.
+## Phase 3 — Git history
 
-### Phase 4 — Mailing-list research
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Sarah Sharp’s `2cf95c18d506`, *Intel xhci: Limit number of
+active endpoints to 64*, introduced both the reservation and the failure
+jump in 2011. Its first mainline release was v3.0. It is an ancestor of
+local `HEAD`. |
+| 3.2 Introducing commit | The candidate has no `Fixes:` trailer.
+Inspection of `2cf95c18d506` independently confirms the origin. Anfernee
+Cao’s separate submission identified the same commit. [Independent submi
+ssion](https://lore.kernel.org/stable/20261017111114.1135-1-
+anferneemelokc5@gmail.com/) |
+| 3.3 Related changes | Two nearby upstream changes matter.
+`2f2fe3201029` corrects the slot ID passed on allocation failure.
+`d1ec1859f3b8` clears stale accounting after hibernation. Neither
+supplies the per-allocation rollback. |
+| 3.4 Author | Local history shows Niklas Neronin is a regular xHCI
+contributor, including changes to device-context allocation and endpoint
+structures. The local maintainers file names Mathias Nyman for xHCI and
+Greg Kroah-Hartman for USB. Both signed the candidate. [xHCI
+maintainers](/home/sasha/linux-cve/MAINTAINERS:28480) · [USB
+maintainers](/home/sasha/linux-cve/MAINTAINERS:28390) |
+| 3.5 Prerequisites | The accounting fix stands alone. In v7.3.6, the
+error label still passes `udev->slot_id`, which is assigned only after
+successful allocation. The candidate returns this invocation’s EP0
+charge **before** reaching that label. The sibling fix independently
+corrects which hardware slot is disabled. [Local error
+label](/home/sasha/linux-cve/drivers/usb/host/xhci.c:4302) · [Slot-ID
+patch](https://lore.kernel.org/linux-
+usb/20261105175106.241182-3-mathias.nyman@linux.intel.com/) |
 
-- **4.1 Record:** `b4 dig`, `-a`, and `-w` returned archive errors. The
-  archive mirror yielded three submissions of this patch, v3 17/17, v4
-  17/19, and v5 18/20. All three have the same Git patch ID as the
-  commit. The v5 patch had zero direct replies. On September 22, Hans
-  Verkuil explicitly acknowledged the series. [v3
-  submission](https://lists.openwall.net/linux-kernel/2026/09/04/1685) ·
-  [v4 submission](https://lkml.iu.edu/hypermail/linux/kernel/2609.1/0174
-  4.html) · [v5 submission](https://lkml.iu.edu/hypermail/linux/kernel/2
-  609.1/18243.html) · [Hans’s acknowledgement](https://lore-
-  kernel.gnuweeb.org/linux-
-  media/1885a637-54c9-4478-8ff1-6d01caaf603a@kernel.org/)
-- **4.2 Record:** The v5 message was addressed to `linux-media`, Sean
-  Young, and Mauro Carvalho Chehab, with Rik van Riel and `linux-kernel`
-  copied. The headers establish receipt, and Hans’s separate reply
-  establishes his acknowledgement. [Original v5 message](https://lore-
-  kernel.gnuweeb.org/linux-media/fbda0dc5a43e7430bdf5e7c1ce8648902876f97
-  6.1789460680.git.sean@mess.org/)
-- **4.3 Record:** There was no linked bug report. Searching the media
-  archive for the underflow and the ITE callback returned the three
-  patch revisions. No independent incident, affected-user count, or
-  hardware test was verified.
-- **4.4 Record:** The cover letter says patches 7–17 were new in v3,
-  which accounts for this patch first appearing as 17/17. It became
-  18/20 in v5 with the same diff. The other patches covered locking,
-  teardown, and separate driver fixes. [Series discussion](https://lore-
-  kernel.gnuweeb.org/linux-media/cover.1789460680.git.sean@mess.org/T/)
-- **4.5 Record:** The stable archive mirror returned no subject match.
-  Searching for the ITE callback returned older, unrelated timeout
-  discussions. I found no patch-specific stable nomination, objection,
-  or reason to exclude it in the records examined.
+## Phase 4 — Mailing-list evidence
 
-### Phase 5 — Code semantics and reachability
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig` found the October 6 original,
+November 2 v2, and November 5 maintainer submission. All three produce
+the same patch ID. Michal Pecio initially questioned the leak, then
+confirmed it was reproducible. He suggested allocating the virtual
+device first and identified the separate slot-ID bug. Neronin discussed
+deferring the change, then resubmitted the five-line fix with a clearer
+explanation. The November 5 submission was the latest matching version
+found. [Pecio’s follow-up](https://lore.kernel.org/linux-
+usb/20261006230207.0faaac31.michal.pecio@gmail.com/) · [Author’s
+reply](https://lore.kernel.org/linux-usb/36ec399c-46ad-46db-
+aeaa-c12354261dc1@linux.intel.com/) ·
+[v2](https://lore.kernel.org/linux-
+usb/20261102134228.584032-3-niklas.neronin@linux.intel.com/) |
+| 4.2 Recipients and review | `b4 dig -w` identified Nyman, Kroah-
+Hartman, Neronin and `linux-usb`. The final thread contains an automated
+Sashiko review reporting no issues. The commit carries no formal
+`Reviewed-by:` or `Tested-by:`. [Final
+thread](https://lore.kernel.org/linux-
+usb/20261105175106.241182-6-mathias.nyman@linux.intel.com/) |
+| 4.3 Bug report | Pecio’s confirmation is independent evidence that the
+bug is reproducible. Cao also independently described the leak and the
+resulting enumeration failure. Neither discussion establishes field
+frequency or an affected-user count. [Reproduction
+confirmation](https://lore.kernel.org/linux-
+usb/20261006230207.0faaac31.michal.pecio@gmail.com/) · [Independent anal
+ysis](https://lore.kernel.org/stable/20261017111114.1135-1-
+anferneemelokc5@gmail.com/) |
+| 4.4 Series | The candidate was patch 5/5 in Nyman’s final series.
+Patch 2/5 corrects the slot ID. The other patches address port-state
+flags, PCI ownership and hibernation accounting. The local source and
+standalone apply check establish that none is required for this counter
+change. [Series cover](https://lore.kernel.org/linux-
+usb/20261105175106.241182-1-mathias.nyman@linux.intel.com/) |
+| 4.5 Stable discussion | Cao explicitly copied `stable@vger.kernel.org`
+on his equivalent proposal. He withdrew it after learning that Neronin
+had submitted the same fix. The discussion identifies duplication as the
+reason for withdrawal. [Stable-list proposal](https://lore.kernel.org/st
+able/20261017111114.1135-1-anferneemelokc5@gmail.com/) ·
+[Withdrawal](https://lore.kernel.org/linux-
+usb/179251153301.11928.2472677014573396901@gmail.com/) |
 
-- **5.1 Record:** The only modified functions are `lirc_ioctl()` and
-  `loop_set_rx_carrier_range()`.
-- **5.2 Record:** LIRC registers `lirc_ioctl()` as `.unlocked_ioctl`,
-  and its compat handler forwards to the same operation. The only
-  invocation of `s_rx_carrier_range` found in the local tree is in this
-  ioctl. ITE installs its implementation during probe, and loopback
-  installs its implementation during initialization. [LIRC file
-  operations](/home/sasha/linux-cve/drivers/media/rc/lirc_dev.c:700) ·
-  [ITE registration](/home/sasha/linux-cve/drivers/media/rc/ite-
-  cir.c:1383) · [Loopback registration](/home/sasha/linux-
-  cve/drivers/media/rc/rc-loopback.c:236)
-- **5.3 Record:** `lirc_ioctl()` reads a `u32` from userspace, takes the
-  device mutex, checks registration, and dispatches. The ITE callback
-  takes its existing spinlock and calls the carrier-programming helper.
-  The loopback callback logs and stores the bounds used by
-  `loop_tx_ir()` to filter carriers. [Ioctl entry](/home/sasha/linux-
-  cve/drivers/media/rc/lirc_dev.c:362) · [Loopback
-  filter](/home/sasha/linux-cve/drivers/media/rc/rc-loopback.c:95)
-- **5.4 Record:** A process with access to the registered `/dev/lircN`
-  node can reach this path through `ioctl()` in process context. The
-  handle starts zero-initialized. The documented range operation saves
-  the lower bound on that handle and uses the carrier ioctl for the
-  upper bound. These cases contain no capability check. [VFS
-  dispatch](/home/sasha/linux-cve/fs/ioctl.c:583) · [LIRC
-  open](/home/sasha/linux-cve/drivers/media/rc/lirc_dev.c:127) · [Range
-  API](/home/sasha/linux-cve/Documentation/userspace-api/media/rc/lirc-
-  set-rec-carrier-range.rst:40)
-- **5.5 Record:** ITE and loopback are the two local implementations of
-  the receive-range callback. Loopback already detected reversed bounds.
-  A nearby precedent for checking a hardware parameter in the core is
-  the send-duty-cycle ioctl. [Duty-cycle validation](/home/sasha/linux-
-  cve/drivers/media/rc/lirc_dev.c:480)
+## Phase 5 — Code semantics
 
-### Phase 6 — Applicability to this checkout
+| Step | Record: |
+|---|---|
+| 5.1 Function | `xhci_alloc_dev()` is the sole modified function. |
+| 5.2 Callers | It implements the xHCI `.alloc_dev` callback used by
+`usb_alloc_dev()` for non-root devices. Direct callers are
+`xhci_discover_or_reset_device()` during reallocation and
+`xhci_setup_device()` during transaction-error recovery. The ordinary
+enumeration path runs in hub workqueue context. [USB core
+callback](/home/sasha/linux-cve/drivers/usb/core/usb.c:659) · [Reset
+path](/home/sasha/linux-cve/drivers/usb/host/xhci.c:3944) · [Setup
+recovery](/home/sasha/linux-cve/drivers/usb/host/xhci.c:4440) |
+| 5.3 Callees | `xhci_alloc_dev()` enables a slot, reserves EP0, then
+calls `xhci_alloc_virt_device()`. Allocation of the virtual device, its
+contexts, or its EP0 ring can fail before publication. Normal endpoint
+release counts rings belonging to an installed virtual device.
+[Allocation sequence](/home/sasha/linux-cve/drivers/usb/host/xhci-
+mem.c:979) · [Release helper](/home/sasha/linux-
+cve/drivers/usb/host/xhci.c:3881) |
+| 5.4 Reachability | A port connection goes through `hub_port_connect()`
+→ `usb_alloc_dev()` → the xHCI callback. If the callback rejects the
+device, USB core returns `NULL` and the hub reports `couldn't allocate
+usb_device`. A permitted userspace USB reset can also enter reset
+handling. An unprivileged user’s ability to force the allocation failure
+is unverified. [Hub failure path](/home/sasha/linux-
+cve/drivers/usb/core/hub.c:5488) · [USB reset access
+checks](/home/sasha/linux-cve/drivers/usb/core/devio.c:1502) |
+| 5.5 Sibling pattern | The Configure Endpoint path already returns
+reserved endpoints under the same lock when bandwidth reservation,
+command queuing, or command completion fails. That provides a local
+precedent for the proposed rollback. [Configure Endpoint
+rollback](/home/sasha/linux-cve/drivers/usb/host/xhci.c:2997) |
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The Makefile independently reports 7.3.6. Both the
-  unchecked dispatch and the original ITE subtraction are present.
-  [Kernel version](/home/sasha/linux-cve/Makefile:2)
-- **6.2 Record:** `git apply --check --verbose` accepted both hunks. I
-  then applied the exact diff to temporary copies of the files from
-  `HEAD` and compiled both patched translation units against the
-  checkout. No adjustment was needed.
-- **6.3 Record:** Local path-limited history and direct source
-  inspection found no equivalent common check. Loopback’s existing
-  driver-specific rejection leaves ITE exposed to the arithmetic error.
+## Phase 6 — Local applicability
 
-### Phase 7 — Subsystem context
+| Step | Record: |
+|---|---|
+| 6.1 Target and defect | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. The Makefile independently reports 7.3.6. The
+allocation-failure branch goes directly from the warning to `goto
+disable_slot`. [Local branch](/home/sasha/linux-
+cve/drivers/usb/host/xhci.c:4279) |
+| 6.2 Backport difficulty | `git apply --check --verbose` succeeded with
+a two-line offset. The unchanged upstream diff also applied to a
+temporary copy of the local source, and Kbuild compiled the resulting
+`xhci.o`. No edit to the backport was needed. |
+| 6.3 Equivalent fixes | Local history and inspection of the counter’s
+writes found no equivalent per-failure rollback. `xhci_mem_cleanup()`
+resets the counter during controller teardown, which does not restore
+capacity while that controller continues serving devices. [Controller
+cleanup](/home/sasha/linux-cve/drivers/usb/host/xhci-mem.c:1995) |
 
-- **7.1 Record:** **PERIPHERAL** for the verified hardware impact. The
-  shared code is the media remote-control subsystem’s LIRC interface.
-  ITE consumer infrared receivers are the affected hardware, and `rc-
-  loopback` is the software implementation affected by the second hunk.
-  [RC configuration](/home/sasha/linux-cve/drivers/media/rc/Kconfig:252)
-- **7.2 Record:** RC is active in this checkout. The latest 20 path-
-  limited commits include November fixes for carrier validation,
-  locking, teardown, and error handling. Blame nevertheless dates this
-  particular subtraction to the original ITE driver.
+## Phase 7 — Subsystem
 
-### Phase 8 — Impact and risk
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** — the USB xHCI host-controller driver
+controls device enumeration. The affected accounting branch is hardware-
+specific. |
+| 7.2 Activity | The latest 20 local USB host commits include November
+fixes for xHCI registration, sideband cleanup and bounce buffers. The
+driver is actively maintained. Blame separately establishes the age of
+this particular defect. |
 
-- **8.1 Record:** The hardware impact concerns kernels built with RC
-  core, LIRC, and `CONFIG_IR_ITE_CIR`, on a system with the
-  corresponding receiver. `CONFIG_RC_LOOPBACK` exposes the software-
-  driver behavior. The checkout’s existing `.config` disables RC core,
-  so I enabled the relevant definitions for the isolated object builds.
-  [RC build wiring](/home/sasha/linux-cve/drivers/media/rc/Makefile:6)
-- **8.2 Record:** The trigger is a reversed range on the same open
-  handle. It is deterministic and requires device access. An
-  unprivileged process can reach the handler if local permissions allow
-  that access. Deployment permissions and trigger frequency are
-  unverified.
-- **8.3 Record:** **MEDIUM severity.** The ioctl reports success for an
-  impossible interval, and the ITE receive path calculates a hardware
-  tolerance from a wrapped difference. The subsequent clamp limits the
-  programmed allowance. I found no evidence establishing a panic, memory
-  corruption, or privilege escalation.
-- **8.4 Record:** **Moderate benefit, low risk.** The guard prevents
-  incorrect receiver programming before any state change. The main
-  compatibility cost is specific and tested: setting only an upper bound
-  on a fresh loopback handle now succeeds and stores a zero minimum,
-  where it previously returned `-EINVAL`.
+## Phase 8 — Impact and risk
 
-### Phase 9 — Stable decision
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Users of controllers with `XHCI_EP_LIMIT_QUIRK`.
+The local PCI driver explicitly sets it for Intel Panther Point
+`8086:1e31`, with a 64-endpoint limit. The local configuration enables
+both xHCI and its PCI driver. [Quirk assignment](/home/sasha/linux-
+cve/drivers/usb/host/xhci-pci.c:351) · [Device ID](/home/sasha/linux-
+cve/include/linux/pci_ids.h:2784) |
+| 8.2 Trigger | Slot enable and EP0 reservation must succeed, then
+virtual-device allocation must fail. Each such failure costs one unit of
+usable capacity. Timing between concurrent operations is unnecessary for
+the imbalance. Its frequency in production is unknown. |
+| 8.3 Severity | **MEDIUM** — a functional loss on the affected
+controller. Once the inflated count reaches the cap, a later device can
+fail enumeration. Endpoint configuration checks the same counter and can
+also reject otherwise valid requests. [EP0 admission
+check](/home/sasha/linux-cve/drivers/usb/host/xhci.c:4206) · [Endpoint
+configuration check](/home/sasha/linux-cve/drivers/usb/host/xhci.c:2271)
+|
+| 8.4 Risk versus benefit | The benefit is concrete for affected users
+because a transient allocation failure can impair later devices.
+Regression risk is low because the patch reverses exactly one successful
+charge, under its existing lock, on one failure branch. |
 
-- **9.1 Record:** The evidence for backporting is the verified ioctl-to-
-  hardware path, the age of the bug, clean applicability, successful
-  compilation and boundary tests, and the maintainer acknowledgement.
-  The counterweights are the limited hardware population and the change
-  to loopback’s fresh-handle behavior. Physical receiver behavior and
-  field incidence remain unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:8)
+## Phase 9 — Synthesis
+
+**9.1 Record:** The evidence for backporting is the independently
+confirmed defect, the verified enumeration impact, the longstanding
+local code, the clean application, and the build and accounting-test
+results. The limiting factors are the hardware-specific trigger, unknown
+field incidence, and lack of a physical-controller test of the patched
+kernel. The separate slot-ID bug does not prevent this rollback from
+working.
+
+**9.2 Record:** Applying the requested criteria to the local tree gives
+the following results. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Both patched objects compiled.
-Tests of the extracted patched branches and loopback setter passed,
-including rejection without changing stored bounds. |
-| Fixes a real user-facing bug | PASS | The local ioctl accepts reversed
-bounds and the ITE callback returns success after consuming them. |
-| Important issue | PASS | Silently programming receiver tolerance from
-wrapped arithmetic is a concrete device malfunction of moderate
-severity. |
-| Small and contained | PASS | Two inserted lines and five deleted lines
-across two RC files. |
-| No new feature or API | PASS | The patch validates existing ioctls and
-uses their existing error convention. |
-| Applies to the local tree | PASS | Both hunks applied verbatim to
-v7.3.6. |
+| Obviously correct and tested | **PASS** | Exact inverse of the
+reservation. The patched object built and an isolated test of the actual
+patched accounting code passed all 260 cases. |
+| Fixes a real user-affecting bug | **PASS** | Independent reproduction
+confirmation and a verified path from a false limit check to failed
+enumeration. |
+| Important issue | **PASS** | Loss of usable controller capacity can
+prevent later devices from functioning. |
+| Small and contained | **PASS** | Five added lines in one existing
+error branch. |
+| No new feature or API | **PASS** | Only an internal counter update
+under the existing controller lock. |
+| Applies to the local tree | **PASS** | Clean application and
+successful compilation against v7.3.6. |
 
-- **9.3 Record:** No exception category is needed. This is a direct
-  correctness fix.
-- **9.4 Record:** Take the upstream patch as written for this checkout.
-  The verified receiver-programming error justifies the small, tested
-  change.
+**9.3 Record:** No exception is needed. This fixes accounting in an
+existing hardware-quirk path.
 
-### Verification
+**9.4 Record:** Backport the five-line change to v7.3.6 as supplied.
+
+## Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Checked the repository root, `HEAD`, Makefile, and exact-subject
-path-limited history. Located `e252955466d7` on `origin/master` and read
-its full message and trailers. The project-specific memory directory had
-no memory index. |
-| 2 | Compared the supplied blob IDs, `git show --stat --patch`, and
-both local functions. Read the signedness, subtraction, clamp, hardware
-register write, loopback filter, and zero-minimum ITE branch. |
-| 3 | Ran line-limited blame on all three relevant files, inspected the
-introducing commits and historical sources, and checked adjacent release
-tags with `git merge-base --is-ancestor`. Examined recent file history,
-author history, function-name history, maintainer entries, and the diff
-against the upstream parent. |
-| 4 | Ran `b4 dig -c`, retried the lookup, and ran `-a` and `-w`. Direct
-lore access returned archive errors, including HTTP 403. Retrieved the
-original mail from a mirror, read the v5 thread and acknowledgement, and
-computed patch ID `182de87de6f90df1948d3f6a9abf7a66e59caa09` for each of
-v3, v4, and v5. Searched the media and stable archives by subject and
-callback. |
-| 5 | Semcode was unavailable. Used source searches to trace native and
-compat dispatch, file-handle initialization, device registration, both
-callback assignments, callback invocation, and the two consumers.
-Checked the UAPI documentation and nearby validation. |
-| 6 | Confirmed the relevant working files matched `HEAD`, ran the
-clean-apply check, and applied the patch to temporary copies. Built
-`lirc_dev.o` and `rc-loopback.o` and verified that the objects contain
-the affected function symbols. |
-| 7 | Read RC Kconfig, Makefile, maintainer records, and the 20 most
-recent local RC commits to establish scope and activity. |
-| 8 | Compiled and ran isolated assertions against the patched ioctl
-cases and actual loopback setter. Ordered, equal, reversed, unset-
-minimum, zero-bound, and missing-callback cases all passed. Checked
-stored state after rejection. No live ITE receiver or end-to-end
-hardware test was verified. |
-| 9 | Checked mainline ancestry, the local stable rules, diff size, API
-scope, build results, and behavioral results against all six criteria.
-The decision relies on the verified configuration error and fix. |
+| 1 | Located the exact subject in path-limited upstream history. `git
+show` and trailer extraction verified the author, message, link and
+three sign-offs. |
+| 2 | Compared the supplied blob IDs and inspected the upstream hunk and
+`--numstat`. Confirmed `+5/−0`, the quirk guard, lock pair, decrement
+and placement before the error jump. |
+| 3 | Blamed the reservation, increment and failure jump in `HEAD` and
+the candidate parent. Inspected `2cf95c18d506` and checked ancestry
+against the release boundary and `HEAD`. Read the latest 20 file
+commits, the author’s subsystem history, `MAINTAINERS`, and the slot-ID
+and hibernation commits. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w` and `-m`. Matched the three mailed
+diffs with `git patch-id --stable`. Direct web opens failed, and some
+auxiliary `b4` lookups returned HTTP 503. The saved final thread,
+downloaded original and v2 mailboxes, and `lei` searches provided the
+cited messages. A stable-list body search found Cao’s differently titled
+proposal. |
+| 5 | Traced callers using `git grep` and direct source reads across USB
+core, xHCI allocation, slot completion and resource release. Checked the
+virtual-device publication point, the empty-slot return, USB reset
+access checks and sibling rollback paths. |
+| 6 | Verified the tag, commit and Makefile version. Compared the local
+file with the candidate parent, searched local related-fix history,
+checked ancestry, and ran the clean-apply check. Compiled a patched
+temporary copy and confirmed the resulting object contains
+`xhci_alloc_dev`. The tracked checkout remained clean. |
+| 7 | Read the USB and xHCI maintainer entries, driver Kconfig and the
+latest 20 path-limited USB host commits. |
+| 8 | Checked the PCI quirk, numeric ID, local configuration, both
+admission checks, hub failure handling and teardown reset. These
+establish the hardware scope and user-visible consequence. |
+| 9 | Read the local stable rules. Ran the extracted patched reservation
+helper and allocation branch over initial counts 0–64, with the quirk on
+and off and allocation set to succeed or fail. All 260 cases passed
+checks on the final count, allocation attempt, return value and balanced
+mock lock. **Unverified:** patched-kernel behavior on physical Panther
+Point hardware, field incidence, and deliberate triggering by an
+unprivileged process. |
 
 **YES**
 
- drivers/media/rc/lirc_dev.c    | 2 ++
- drivers/media/rc/rc-loopback.c | 5 -----
- 2 files changed, 2 insertions(+), 5 deletions(-)
+ drivers/usb/host/xhci.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/media/rc/lirc_dev.c b/drivers/media/rc/lirc_dev.c
-index 9a97383dd9b57..f7b8f1f66d9bc 100644
---- a/drivers/media/rc/lirc_dev.c
-+++ b/drivers/media/rc/lirc_dev.c
-@@ -492,6 +492,8 @@ static long lirc_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
- 			ret = -ENOTTY;
- 		else if (val <= 0)
- 			ret = -EINVAL;
-+		else if (fh->carrier_low && fh->carrier_low > val)
-+			ret = -EINVAL;
- 		else
- 			ret = dev->s_rx_carrier_range(dev, fh->carrier_low,
- 						      val);
-diff --git a/drivers/media/rc/rc-loopback.c b/drivers/media/rc/rc-loopback.c
-index 53d0540717b36..9d56e77c9351f 100644
---- a/drivers/media/rc/rc-loopback.c
-+++ b/drivers/media/rc/rc-loopback.c
-@@ -74,11 +74,6 @@ static int loop_set_rx_carrier_range(struct rc_dev *dev, u32 min, u32 max)
- {
- 	struct loopback_dev *lodev = dev->priv;
- 
--	if (min < 1 || min > max) {
--		dev_dbg(&dev->dev, "invalid rx carrier range %u to %u\n", min, max);
--		return -EINVAL;
--	}
--
- 	dev_dbg(&dev->dev, "setting rx carrier range %u to %u\n", min, max);
- 	lodev->rxcarriermin = min;
- 	lodev->rxcarriermax = max;
+diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
+index e1d13f800c3c0..e2d173eba5e4b 100644
+--- a/drivers/usb/host/xhci.c
++++ b/drivers/usb/host/xhci.c
+@@ -4245,6 +4245,11 @@ int xhci_alloc_dev(struct usb_hcd *hcd, struct usb_device *udev)
+ 	 */
+ 	if (!xhci_alloc_virt_device(xhci, slot_id, udev, GFP_NOIO)) {
+ 		xhci_warn(xhci, "Could not allocate xHCI USB device data structures\n");
++		if (xhci->quirks & XHCI_EP_LIMIT_QUIRK) {
++			spin_lock_irqsave(&xhci->lock, flags);
++			xhci->num_active_eps -= 1;
++			spin_unlock_irqrestore(&xhci->lock, flags);
++		}
+ 		goto disable_slot;
+ 	}
+ 	vdev = xhci->devs[slot_id];
 -- 
 2.53.0
 
