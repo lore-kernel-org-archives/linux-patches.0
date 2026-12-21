@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875400;
-	b=kSHThkQQJVgomHmOI7cT93NaCOk3raG+NaUhfL7G8D5OxVVPXG5vcBX2cONVQzojg7UJ
-	 gYSa/Ip09TOcZscTRQ6nau4Osmg1+BhGoVHbbfKUwXZX2NRgJc8Nx5uySFUtBjzRuStDZ
-	 mv4oJHRgOLpXs6BYlORmi0A3lpv8wLY/aQsUghRu1N1X5gwGOVbdewI9vZ1wGQKFMUpub
-	 PDlM/Y2kw8nVHnCyXTOgGVcYTUX7qRYMhz3VQRtX7fI6ld31Xw0chHsN+O8DMUXhcywsa
-	 1hDj6Y390jhx0dNfHSucK07uMhU/RNiskZ8r3BMt71qmUiZy1BCLoCHKjCM46lEKR0g==
+	t=1797875434;
+	b=OT8gV4n34LHfZ5Jt5hrRlCsLEGIoWW9BCoJdt1acxrGR+jpv3DvMI7IhFBETTO1++20N
+	 d1XOJ+UBzAiQpjRqv9pi+ZsOBFN4rkfrGISBISF/dITSNVg8UZAOkiAxBDqN817XMTEOx
+	 WZdALStxmL6d3/Vk3M3tHbba7AE3vUMJkb7HbmvhNkGg5304oItTvwA/Oct8xw5ghVwhB
+	 R7581/5hLBM+gHfK83OV3FZAiVpy+ZR4KhBR1hnYkWMuQqzSE+yw1BAcyybONKOVdU668
+	 qDw92qeb/h1Ov5jpfrUncEfVZI3/fr0f8wqZeyQtYOfhfI67mAEjhmQYfF/xug5lB4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875400;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875434;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=NnrMLB75lLFC7Cd1bk1Km29zWLiOFnThq4XddchK85I=;
-	b=vaRdsyoWV2nBXzcALFLpTwfU7lUHCHzN90riRTWuKqhLHCw6QiRKGnaqC7JZaw5rSDvt
-	 DKciOsAnKWFGLNppZpsUS8rVn42XsuM8h3IeRqB/xcoGu4HFJXzDiSj6ydst3tGVP/Vdz
-	 a5f7D3ypiXdkSi7OOi6lON7zHgx+N/hhmBEd67JZTAA4I4VqItE2U9638rfEKk0XXZrbT
-	 m7REEfxbKb0rOA4v5Ua7xhPtzZ1aBH+FnPsqW+tbKeqg/MJ6fqHSQt9bV+5WL31P4splW
-	 LsX9VIEdQqtMyXEIH+6NZzPG/t3+r6ZiYR3yCAu5onjUBq3hGqMr6xLHrJkKAu6eF/Q==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=UKP/gJMPYfh3bhgh1faFq822lH+sdZaKjoLgAyE6Lf0=;
+	b=UxybUDE1VstbbSFM7b/DOgsvykrgHXUjMuNuSlLjHdstcNhIfynJhjOVu2M3YtiKaHw5
+	 lPLxI1dHELeFgpzu2n/h1deFyGzOiOj/nFksW/bIjmfnC6Pph7EMtmCf9Q13cpEOtYR+J
+	 CTCXlDcR2o12uolVFLM7vydO/60ogwsoMKzwZkACecQxnm8lR1OnnOULtXb0eg+KPggzb
+	 aps8VcybglKoGx3P+ruHGHYjava75keBeTL0QqiNbfoyp3qlqJRt+DMbIRDnNjVXxAiQj
+	 2OMc5Nb+7ki2EZkKpPgLSOTPUdJL57vjm5g3QiS//dte2oxqLI59CWn743NkDAtQdTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MABSemXl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RjuV8MmM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A529606BA70;
-	Mon, 21 Dec 2026 17:50:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CC4161AC6AC;
+	Mon, 21 Dec 2026 17:50:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MABSemXl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AAA01F000D9;
-	Mon, 21 Dec 2026 17:49:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RjuV8MmM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FE601F000E4;
+	Mon, 21 Dec 2026 17:50:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875400;
-	bh=NnrMLB75lLFC7Cd1bk1Km29zWLiOFnThq4XddchK85I=;
+	s=k20260515; t=1797875433;
+	bh=UKP/gJMPYfh3bhgh1faFq822lH+sdZaKjoLgAyE6Lf0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MABSemXl5f0HWK6RxwXMV8gt62R6XsXTtmODxfUwe6sfozQ+OUJv/EFwaV0a8oqaI
-	 29UmD+cMvNTtKRkQkPwX2u64RNMB/yYLgFx3zy2Gxybt53V3dEIrYzNyS7Oe8/LcN4
-	 QK0irn1LgoV7Aq4gs2bs5yq1Jcyww++vz9BhBc8l+IXinv2jH67dckVlejIktjMNWf
-	 P+98PZuxaAf60/JLfSPQQPUmMYC0lPtpbtjB/sI3NSnhXldzfYyKl/h+hCsoHR+lIm
-	 0IipJkJLq8LWnwv6tvX+DX+jW9QNrVZJkJ7jPOJc6nQ8dT6wyYAI2qEr8OMeI6e6Ct
-	 h/B4nQjwm8gpg==
+	b=RjuV8MmM1d1jkGoaxtYGBGGO+lT2ROtTPFwUJrpQBfF9AJnKdXx2nV7A3n6sAgk9d
+	 0Ts1iqXxR/EM/ExtdiisLUEeApQhNI0K/B9kqm6udNe3VhshE8fCdNkl75pmIblNTk
+	 N4oagtFR5tJFTMaBN4ithmgSLPzTw5bdDPxxDP5LhJhvcrlEmwgMsQib3Kn6+kI2En
+	 Uto0o2k8hGzltCE5MMtPvKaciF3+ocr3VJAiHPY5GOOMzWx3HV41n7gPRnrg6k0t0P
+	 99wcyz8OLAz/0by70jdWCLny1ScjSlqMVHdwG4cUuOExRVlX85kADZI6yyGrH+Qqm6
+	 AJYPOp3XP9LBA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zhang Heng <zhangheng@kylinos.cn>,
+Cc: Alireza Feyzabadi Farahani <arfa79lg@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
 	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
 	perex@perex.cz,
 	tiwai@suse.com,
+	shuah@kernel.org,
 	alsa-devel@alsa-project.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Fix mute LEDs on HP 255 G10 Notebook PC
-Date: Mon, 21 Dec 2026 12:08:34 -0500
-Message-ID: <20261221171316.1184659-1199-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] selftests: ALSA: Skip timer tests when device is unavailable
+Date: Mon, 21 Dec 2026 12:08:53 -0500
+Message-ID: <20261221171316.1184659-1218-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,307 +71,227 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Zhang Heng <zhangheng@kylinos.cn>
+From: Alireza Feyzabadi Farahani <arfa79lg@gmail.com>
 
-[ Upstream commit 6d26ab8551001ce0e6b9f8e916c4847226e76234 ]
+[ Upstream commit 3e9c6464dadd52334abc22bc089cc5307d46314a ]
 
-The HP 255 15.6 G10 (ALC236, subsystem 103c:8b2f) needs the
-ALC236_FIXUP_HP_MUTE_LED_MICMUTE_GPIO quirk for its mute LEDs, like
-the 15-fc0xxx (8dc9).
+When CONFIG_SND is disabled, opening /dev/snd/timer fails and the
+userspace timer tests report failures even though the test environment
+does not support ALSA timers.
 
-Link: https://bugzilla.kernel.org/show_bug.cgi?id=222044
-Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
-Link: https://patch.msgid.link/20261207073444.127420-1-zhangheng@kylinos.cn
+Skip the affected tests when opening the timer device fails because the
+device is unavailable. Continue to report unexpected open failures as
+test failures.
+
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=218479
+Signed-off-by: Alireza Feyzabadi Farahani <arfa79lg@gmail.com>
+Reviewed-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20260927064430.2112688-1-arfa79lg@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The HP 255 15.6 G10 (PCI subsystem `103c:8b2f`) already has a Realtek
-ALC236 quirk in this 7.3.6 tree, but it only drives the speaker mute
-LED. The mic-mute LED stays dark. This commit points that one ID at an
-existing quirk that keeps the speaker-mute coefficient behavior and also
-programs the GPIO mic-mute LED. The reporter tested that exact change on
-this board.
+# Should "selftests: ALSA: Skip timer tests when device is unavailable"
+go to 7.3.y?
 
-## Phase 1: Commit message forensics
+This tree is v7.3.6. The candidate is upstream commit 3e9c6464dadd5,
+which is in mainline v7.4-rc4. I recommend YES: it only touches a test
+program, applies cleanly here, and stops a false test failure on stable
+kernels built without ALSA.
 
-**Step 1.1.** Record: [ALSA: hda/realtek] [Fix] [mute LEDs on the HP 255
-G10 by switching SSID `103c:8b2f` to
-`ALC236_FIXUP_HP_MUTE_LED_MICMUTE_GPIO`].
+## Phase 1: Commit message
+- **1.1 Subject:** `selftests: ALSA:`, verb "Skip". It stops the
+  userspace timer test from reporting failure when `/dev/snd/timer` is
+  missing.
+- **1.2 Tags:** `Closes:` bugzilla 218479; `Reviewed-by: Mark Brown`;
+  SoB from the author (Alireza Feyzabadi Farahani) and from Takashi
+  Iwai, the ALSA maintainer; `Link:` to the v2 posting. There is no
+  Fixes:, Reported-by:, Tested-by: or Cc: stable.
+- **1.3 Body:** With `CONFIG_SND=n`, opening `/dev/snd/timer` fails, and
+  `timer_f.utimer` and `wrong_timers_test` report FAIL. After the fix, a
+  "device unavailable" errno means SKIP; any other open error still
+  fails.
+- **1.4 Hidden fix:** No. The fix is stated openly, and it is a fix to
+  the test, not to the kernel.
 
-**Step 1.2.** Tags on the upstream commit
-`6d26ab8551001ce0e6b9f8e916c4847226e76234`:
-
-- Link: https://bugzilla.kernel.org/show_bug.cgi?id=222044
-- Signed-off-by: Zhang Heng \<zhangheng@kylinos.cn\>
-- Link:
-  https://patch.msgid.link/20261207073444.127420-1-zhangheng@kylinos.cn
-- Signed-off-by: Takashi Iwai \<tiwai@suse.de\> (sound maintainer; he
-  applied it)
-
-No `Fixes:`, no `Reported-by:`, no `Cc: stable`, no `Tested-by` in the
-commit text. The bugzilla thread is the report and the test record.
-Absence of a stable tag is expected for this review.
-
-**Step 1.3.** Record: The HP 255 15.6 G10 (ALC236, `103c:8b2f`) needs
-the same mute-LED quirk as the HP 15-fc0xxx (`103c:8dc9`). Symptom is
-mute LEDs that do not follow mute state. The author treats the root
-cause as the wrong existing quirk, not a new fixup. No kernel version
-range is stated in the message.
-
-**Step 1.4.** Record: This is a direct bug fix, not a hidden one. The
-subject says "Fix", and the body names the wrong quirk and the
-replacement.
-
-## Phase 2: Diff analysis
-
-**Step 2.1.** Record: `sound/hda/codecs/realtek/alc269.c`, 1 insertion,
-1 deletion. One entry in `alc269_fixup_tbl[]`. Single-file, surgical
-quirk-table change.
-
-**Step 2.2.** Record: Before, SSID `103c:8b2f` selects
-`ALC236_FIXUP_HP_MUTE_LED_COEFBIT2`, which only programs coefficient
-index `0x07` bit 0 as the speaker mute LED. After, it selects
-`ALC236_FIXUP_HP_MUTE_LED_MICMUTE_GPIO`. That function still calls
-`alc236_fixup_hp_mute_led_coefbit2()`, then sets `micmute_led_polarity =
-1` and calls `alc_fixup_hp_gpio_led(codec, action, 0x00, 0x01)`.
-Affected path is codec probe fixup selection for this one PCI ID. The
-neighboring HP 250 G10 entry (`103c:8b34`) is left on `COEFBIT2`.
-
-**Step 2.3.** Record: [Hardware quirk] The speaker mute LED was already
-wired through the coefficient bit. The mic-mute LED is GPIO 0, active-
-low, and was never configured, so `/sys/class/leds/` had `hda::mute` and
-no `hda::micmute`.
-
-**Step 2.4.** Record: Obviously correct and minimal. It reuses a fixup
-that is already used for `103c:8dc9` and several other HP ALC236 boards.
-Speaker-mute behavior is preserved because the new fixup calls the old
-one. Regression risk is limited to this SSID. A wrong GPIO could disturb
-another pin on this board; the reporter checked polarity on the hardware
-and it was not inverted.
+## Phase 2: Diff
+- **2.1 Scope:** One file, `tools/testing/selftests/alsa/utimer-test.c`,
+  +6/−0. It touches `FIXTURE_SETUP(timer_f)` and
+  `TEST(wrong_timers_test)`.
+- **2.2 Before and after:** Before, `open()` fails and `ASSERT_GE(fd,
+  0)` makes the test FAIL. After, if errno is ENOENT, ENODEV or ENXIO
+  the test SKIPs; any other errno still hits the same assertion and
+  fails.
+- **2.3 Category:** Logic fix in the test (wrong result reported). The
+  errno set matches the kernel:
+  - ENOENT when there is no `/dev/snd` node (`CONFIG_SND=n`).
+  - ENODEV from `snd_open()` in `sound/core/sound.c` when the minor is
+    not registered.
+  - ENXIO when a char major has no driver.
+- **2.4 Quality:** Obviously correct and minimal. It follows the
+  existing SKIP pattern from 4b097a7b25a01 a few lines below. No kernel
+  code changes, so there is no runtime regression risk.
 
 ## Phase 3: Git history
+- **3.1 Blame:** Both `open()`/`ASSERT_GE` pairs come from
+  1026392d10af7, "Cover userspace-driven timers with test". That commit
+  is in the v6.12 merge window (hid-for-linus-2024092601), so it is in
+  this tree.
+- **3.2 Fixes: tag:** None to follow. The behaviour dates back to
+  1026392d10af7.
+- **3.3 File history here:** 1026392d10af7, then 6260da046819b (leak
+  fix), e6fbd1759c9ec, 1deecf7805f16, and 4b097a7b25a01 (skip when
+  `CONFIG_SND_UTIMER` is off). 4b097a7b25a01 is in v7.3 and is the
+  context this patch sits on. The patch is standalone and not part of a
+  series.
+- **3.4 Author:** An occasional contributor. It went through the ALSA
+  maintainer's tree and was reviewed by Mark Brown, who is active in
+  ALSA kselftests.
+- **3.5 Dependencies:** None beyond 4b097a7b25a01, which is already
+  present. `git apply --check` of the upstream patch on v7.3.6 succeeds.
 
-**Step 3.1.** Record: The `103c:8b2f` / `COEFBIT2` line was added by
-`b944aa9d86d5f` ("ALSA: hda/realtek: Enable Mute LED on HP 255 G10",
-Matus Malych, 2023-11-14) in `sound/pci/hda/patch_realtek.c`, with `Cc:
-stable`. It is an ancestor of `v7.3.6` and of HEAD. Blame on the pre-fix
-line attributes the current file location to the Realtek codec split
-`aeeb85f26c3bb` (2025-07-11), also an ancestor of `v7.3.6`. The wrong-
-quirk behavior has been in this series since the 2023 enablement.
+## Phase 4: Mailing list
+- **4.1 Thread:** `b4 dig` matched v2, msgid
+  `20260927064430.2112688-1-arfa79lg@gmail.com`.
+  - Mark Brown gave Reviewed-by. Takashi replied "Applied to for-next
+    branch."
+  - v1 (`20260926095756.2051290-1-arfa79lg@gmail.com`) also changed the
+    mixer and PCM tests. Mark replied: "The timer tests are clearly a
+    good fix here", but asked that mixer/PCM be left alone. v2 is the
+    narrowed version that was applied.
+- **4.2 Recipients:** Jaroslav Kysela, Takashi Iwai, Shuah Khan, linux-
+  sound, linux-kselftest and LKML were on Cc, so the right maintainers
+  saw it.
+- **4.3 Bug report:** bugzilla 218479 returned HTTP 403, so I could not
+  read it. The v1 text says the trigger is a kernel built without
+  `CONFIG_SND`.
+- **4.4 Related patches:** Only the dropped v1 mixer/PCM part. Nothing
+  else is needed.
+- **4.5 Stable discussion:** A lore search of the stable list found
+  nothing.
 
-**Step 3.2.** Record: No `Fixes:` tag. The 2023 commit is the entry this
-patch corrects. It enabled the speaker mute LED only. It did not claim
-to cover the mic-mute LED.
-
-**Step 3.3.** Record: Recent history of `alc269.c` is other per-model
-quirks. `git log -S '0x8b2f'` between `v7.3.6` and HEAD shows no other
-change to this ID. The parent of the fix still has
-`ALC236_FIXUP_HP_MUTE_LED_COEFBIT2`. Standalone, not part of a numbered
-series.
-
-**Step 3.4.** Record: Zhang Heng has a run of ALSA Realtek quirk fixes
-in this file (HP, Lenovo, ASUS). Takashi Iwai applied this one. The
-original 2023 quirk author, Matus Malych, was on the patch's recipient
-list.
-
-**Step 3.5.** Record: No prerequisite commit.
-`ALC236_FIXUP_HP_MUTE_LED_MICMUTE_GPIO` already exists at `v7.3.6` and
-calls `alc236_fixup_hp_mute_led_coefbit2()` plus
-`alc_fixup_hp_gpio_led()`. The patch can apply by itself.
-
-## Phase 4: Mailing list and bug report
-
-**Step 4.1.** Record: `b4 dig` matched a single v1,
-https://patch.msgid.link/20261207073444.127420-1-zhangheng@kylinos.cn
-(2026-12-07). Takashi Iwai replied the same day: "Applied now. Thanks."
-No NAK, no requested changes, no stable nomination in the thread.
-WebFetch of lore.kernel.org returned HTTP 403; the thread was read from
-the `b4` mbox instead.
-
-**Step 4.2.** Record: Recipients were Zhang Heng, `tiwai@suse.com`,
-`matus@malych.org`, `sboglione@gmail.com`, and `linux-
-sound@vger.kernel.org`. The subsystem maintainer applied it.
-
-**Step 4.3.** Record: Bug 222044 started as an HP 15-fc0xxx
-(`103c:8dc9`) mute/mic-mute LED report. Comment 19 (2026-12-01) is a
-second machine, board 8B2F / `103c:8b2f`: `hda::mute` exists,
-`hda::micmute` does not, GPIO is unconfigured, and driving GPIO 0 low
-lights the mic LED. Comment 21 (2026-12-07) tests attachment
-`222044-8b2f.patch` on kernel 7.3.8 with only `alc269` rebuilt: after
-the patch, `hda::micmute` exists, unmuted is brightness 0 / LED off,
-muted is brightness 1 / LED on, and reboot preserves that state.
-Importance P3. One confirmed machine, with a before/after test.
-
-**Step 4.4.** Record: Not a multi-patch series. The earlier `8dc9`
-change is already in this tree; this commit only retargets `8b2f`.
-
-**Step 4.5.** Record: lore.kernel.org stable search could not be fetched
-(HTTP 403). Nothing in the saved thread says the patch was rejected for
-stable.
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1.** Record: The only modified symbol is the
-`alc269_fixup_tbl[]` entry. The behavior change is inside the already-
-present `alc236_fixup_hp_mute_led_micmute_gpio()`.
-
-**Step 5.2.** Record: `alc269_probe()` calls `snd_hda_pick_fixup()` with
-`alc269_fixup_tbl`. That runs when the Realtek HDA codec driver probes
-the device, which is every boot on this laptop. Not a general syscall
-path.
-
-**Step 5.3.** Record: The selected fixup calls
-`alc236_fixup_hp_mute_led_coefbit2()` (coefficient mute LED, index
-`0x07`, mask 1) and `alc_fixup_hp_gpio_led()` (GPIO mask `0x00`,
-direction/data bit `0x01`), and sets `micmute_led_polarity = 1`.
-
-**Step 5.4.** Record: Reachable on machines whose HDA codec probe
-matches PCI subsystem `103c:8b2f`. A user of that laptop hits it at
-boot. Other machines do not match this table slot.
-
-**Step 5.5.** Record: The same GPIO fixup is already bound to
-`103c:8dc9` (15-fc0xxx) and other HP ALC236 IDs in this file.
-`103c:8b34` (HP 250 G10) stays on `COEFBIT2`; this patch does not
-generalize to it.
+## Phase 5: Code reach
+- **5.1–5.3:** Only `FIXTURE_SETUP(timer_f)` and `wrong_timers_test`
+  change. They run from `TEST_HARNESS_MAIN` in the `utimer-test` binary,
+  which is in `TEST_GEN_PROGS` of the ALSA kselftest Makefile.
+- **5.4 Who hits it:** Anyone running the ALSA kselftests on a kernel
+  without sound, such as CI on VMs or servers. No kernel path is
+  involved.
+- **5.5 Similar code:** These two calls are the only `/dev/snd` opens in
+  the ALSA selftests.
 
 ## Phase 6: This tree
-
-**Step 6.1.** Record: `git describe HEAD` is
-`v7.3.6-9106-gd1461b6bd0c5b`. Makefile is `VERSION = 7`, `PATCHLEVEL =
-3`, `SUBLEVEL = 6`. At tag `v7.3.6`, `sound/hda/codecs/realtek/alc269.c`
-line 7729 is:
-
-`SND_PCI_QUIRK(0x103c, 0x8b2f, "HP 255 15.6 inch G10 Notebook PC",
-ALC236_FIXUP_HP_MUTE_LED_COEFBIT2)`
-
-The bug is in this tree. The 2023 commit that introduced it is an
-ancestor of `v7.3.6`.
-
-**Step 6.2.** Record: Clean apply. The `v7.3.6` neighbors are the same
-lines the patch uses as context (`0x8b0f` above, `0x8b34` below). The
-GPIO fixup function body at `v7.3.6` matches current HEAD.
-
-**Step 6.3.** Record: No other fix for `103c:8b2f` is in this tree. The
-pre-change line is still `COEFBIT2`.
+- **6.1** The buggy code is present in v7.3.6, unchanged since v6.12.
+- **6.2** The patch applies cleanly.
+- **6.3** No equivalent fix is already here. 4b097a7b25a01 only covers
+  the ioctl failure, not the `open()` failure.
 
 ## Phase 7: Subsystem
-
-**Step 7.1.** Record: [sound / HD-audio Realtek codec] [PERIPHERAL]. One
-laptop model. The driver itself is widely used; the change is not.
-
-**Step 7.2.** Record: `alc269.c` is actively receiving quirk fixes. The
-table and the GPIO fixup are long-standing, not new infrastructure.
+- **7.1** kselftests for ALSA. This is test code, so it affects people
+  who test kernels, not people who run them.
+- **7.2** 7.3.y already takes selftest fixes regularly: 86 selftest
+  commits since v7.3, including several ALSA ones (c8c199e1b1b3b,
+  c338e77291d6b, 317f2ddb6662f, c9b0768669976).
 
 ## Phase 8: Impact and risk
-
-**Step 8.1.** Record: Driver-specific and model-specific. Users of the
-HP 255 15.6 G10 with subsystem `103c:8b2f`.
-
-**Step 8.2.** Record: Every boot of that laptop. Mute and mic-mute keys
-work; the mic-mute LED does not. Not a privilege or security boundary.
-
-**Step 8.3.** Record: Mic-mute LED never lights and no `hda::micmute`
-LED class device is registered. Speaker mute LED already works. Severity
-is a real hardware defect on that model, not a crash, hang, or data
-corruption. Stable rules list a hardware quirk as a bug that bothers
-users.
-
-**Step 8.4.** Record: Benefit is high for owners of this laptop (LED
-works, verified on hardware) and zero for everyone else. Risk is very
-low: one table line, existing function, speaker-mute path kept,
-maintainer applied it, reporter confirmed polarity.
+- **8.1 Affected:** People running kselftests on stable kernels without
+  ALSA, which is typical for CI farms validating stable releases.
+- **8.2 Trigger:** Deterministic. It happens on every run with
+  `CONFIG_SND=n` or no timer device.
+- **8.3 Severity:** LOW–MEDIUM. A false FAIL marks the whole ALSA suite
+  failed and hides real results, but there is no kernel bug.
+- **8.4 Benefit vs risk:** Moderate benefit for stable validation, and
+  essentially zero risk: a 6-line userspace test change that only turns
+  a known non-bug into a SKIP.
 
 ## Phase 9: Synthesis
+**For backporting:**
+- It fixes a real, deterministic false failure in a test that exists in
+  this tree.
+- It is tiny, applies cleanly, was reviewed by Mark Brown and applied by
+  the subsystem maintainer.
+- It matches the earlier skip fix (4b097a7b25a01).
+- This tree routinely takes selftest fixes.
 
-**Step 9.1.** For: real user report; tested before and after on
-`103c:8b2f`; one-line switch to an existing quirk; speaker-mute behavior
-retained; maintainer applied it; buggy entry and replacement fixup are
-both in this 7.3.6 tree; context matches, so it applies cleanly.
+**Against:** It does not fix a kernel crash, corruption or security
+issue; the benefit is to testers only.
 
-Against: not a crash or security bug; only one confirmed model; the
-bugzilla title is about a different board (`8dc9`), and the `8b2f`
-evidence is later comments in that bug. That does not weaken the
-hardware test in comments 19 and 21.
+**Unresolved:** I could not read the bugzilla contents.
 
-Unresolved: stable-list search page was not readable (lore returned
-403). `b4` did retrieve the linux-sound thread.
+**Stable rules checklist:**
+1. Obviously correct and tested: PASS. Simple errno check, reviewed, in
+   v7.4-rc4.
+2. Fixes a real bug: PASS. The test wrongly reports FAIL.
+3. Important issue: FAIL in the strict sense. There is no crash,
+   corruption or security issue; it falls under the test-fix category
+   that stable accepts.
+4. Small and contained: PASS. +6 lines in one file.
+5. No new features or APIs: PASS.
+6. Applies to this tree: PASS. Clean apply.
 
-**Step 9.2.** Stable-rules checklist:
+**Exception category:** This is a test-only fix with zero runtime risk,
+the same kind of selftest fix this tree has already taken many of. It
+keeps CI results on 7.3.y accurate.
 
-1. Obviously correct and tested? PASS. One existing quirk swapped for
-   another; reporter verified LED polarity; maintainer applied it.
-2. Fixes a real bug that affects users? PASS. Mic-mute LED dead on the
-   HP 255 G10.
-3. Important issue? PASS as a hardware quirk (stable rules explicitly
-   include hardware quirks). Not a crash or corruption.
-4. Small and contained? PASS. One line, one SSID.
-5. No new features or APIs? PASS. No new fixup, ID, or userspace API.
-6. Can apply to this tree? PASS. The `COEFBIT2` entry and
-   `ALC236_FIXUP_HP_MUTE_LED_MICMUTE_GPIO` are both in `v7.3.6`, with
-   matching context.
-
-**Step 9.3.** Record: Audio codec quirk for an existing driver and an
-existing fixup. This is the hardware-quirk exception.
-
-**Step 9.4.** Backport it to this tree. The wrong quirk has been here
-since 2023, the replacement is already implemented and used by the
-sibling HP model, and the change does not alter any other machine.
-
-Verification:
-
-- [Phase 1] Upstream commit `6d26ab8551001` message matches the subject,
-  bugzilla link, and Takashi Iwai sign-off. No `Fixes:` or `Cc: stable`
-  tag.
-- [Phase 2] Diff is one line in `alc269_fixup_tbl[]`:
-  `ALC236_FIXUP_HP_MUTE_LED_COEFBIT2` to
-  `ALC236_FIXUP_HP_MUTE_LED_MICMUTE_GPIO` for `103c:8b2f`.
-- [Phase 2] `alc236_fixup_hp_mute_led_micmute_gpio()` sets
-  `micmute_led_polarity = 1`, calls
-  `alc236_fixup_hp_mute_led_coefbit2()`, then
-  `alc_fixup_hp_gpio_led(..., 0x00, 0x01)`.
-- [Phase 3] `b944aa9d86d5f` added the `COEFBIT2` entry in 2023; `git
-  merge-base --is-ancestor` shows it is in `v7.3.6` and HEAD. Split
-  commit `aeeb85f26c3bb` is also in `v7.3.6`.
-- [Phase 3] `git log -S '0x8b2f'` from `v7.3.6` to HEAD shows no other
-  edit of this ID. Parent of the fix still has `COEFBIT2`.
-- [Phase 4] `b4 dig -c 6d26ab8551001`: single v1, applied by Takashi
-  Iwai. `b4 dig -w`: maintainer and linux-sound were recipients. `b4 dig
-  -a`: no v2.
-- [Phase 4] Bugzilla 222044 comment 19 describes `103c:8b2f` with no
-  mic-mute LED; comment 21 confirms the patch fixes it and polarity is
-  not inverted.
-- [Phase 4] UNVERIFIED: lore.kernel.org stable search (WebFetch HTTP
-  403). Thread content came from the `b4` mbox, not from the web page.
-- [Phase 5] `snd_hda_pick_fixup(..., alc269_fixup_tbl, ...)` is called
-  from `alc269_probe()`.
-- [Phase 6] `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`.
-  Makefile is 7.3.6. At `v7.3.6` the `8b2f` line is `COEFBIT2`, and the
-  GPIO fixup function is identical to HEAD. Surrounding quirks `8b0f`
-  and `8b34` match the patch context.
+## Verification
+- [Phase 1] Read the candidate in linux-next/master as 3e9c6464dadd5;
+  the tags match the given message. It is an ancestor of v7.4-rc4.
+- [Phase 2] Read the diff: +3 lines at each of two `open()` sites.
+  Confirmed `snd_open()` returns `-ENODEV` (sound/core/sound.c around
+  lines 151–162).
+- [Phase 3] `git describe HEAD` gives v7.3.6.
+- [Phase 3] `git blame`: the `open`/`ASSERT_GE` lines come from
+  1026392d10af7, which `git describe --contains` places in hid-for-
+  linus-2024092601 (the v6.12 merge window).
+- [Phase 3] 4b097a7b25a01 is an ancestor of v7.3.
+- [Phase 3] `git format-patch | git apply --check` on HEAD: clean.
+- [Phase 4] `b4 dig -a`: only v2 matched by patch-id.
+- [Phase 4] Read the thread mbox: Mark Brown gave Reviewed-by, Takashi
+  wrote "Applied to for-next branch."
+- [Phase 4] lei found v1 and Mark's review of it: timer part "clearly a
+  good fix", mixer/PCM parts disputed and dropped in v2.
+- [Phase 4] lei search of the stable list for the subject: no results.
+- [Phase 5] Read the Makefile: `utimer-test` is in `TEST_GEN_PROGS`.
+  grep shows the only `/dev/snd` opens in the ALSA selftests are the two
+  being patched.
+- [Phase 7] `git log v7.3..HEAD -- tools/testing/selftests/`: 86
+  commits, including the four ALSA selftest backports listed above.
+- UNVERIFIED: bugzilla 218479 contents (HTTP 403).
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ tools/testing/selftests/alsa/utimer-test.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index c2c4e3bfb1412..5cce6302cafe9 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -7938,7 +7938,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x103c, 0x8ad2, "HP EliteBook 860 16 inch G9 Notebook PC", ALC245_FIXUP_CS35L41_SPI_2_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8ad8, "HP 800 G9", ALC245_FIXUP_CS35L41_SPI_2_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8b0f, "HP Elite mt645 G7 Mobile Thin Client U81", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF),
--	SND_PCI_QUIRK(0x103c, 0x8b2f, "HP 255 15.6 inch G10 Notebook PC", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
-+	SND_PCI_QUIRK(0x103c, 0x8b2f, "HP 255 15.6 inch G10 Notebook PC", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_GPIO),
- 	SND_PCI_QUIRK(0x103c, 0x8b34, "HP 250 15.6 inch G10 Notebook PC", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
- 	SND_PCI_QUIRK(0x103c, 0x8b3a, "HP Envy 15", ALC287_FIXUP_CS35L41_I2C_2),
- 	SND_PCI_QUIRK(0x103c, 0x8b3f, "HP mt440 Mobile Thin Client U91", ALC236_FIXUP_HP_GPIO_LED),
+diff --git a/tools/testing/selftests/alsa/utimer-test.c b/tools/testing/selftests/alsa/utimer-test.c
+index 1a9ff010cb11f..07aeaa777649a 100644
+--- a/tools/testing/selftests/alsa/utimer-test.c
++++ b/tools/testing/selftests/alsa/utimer-test.c
+@@ -51,6 +51,9 @@ FIXTURE_SETUP(timer_f) {
+ 	self->utimer_info->resolution = (NANO / FRAME_RATE * PERIOD_SIZE);
+ 
+ 	timer_dev_fd = open("/dev/snd/timer", O_RDONLY);
++	if (timer_dev_fd < 0 &&
++	    (errno == ENOENT || errno == ENODEV || errno == ENXIO))
++		SKIP(return, "ALSA timer device unavailable");
+ 	ASSERT_GE(timer_dev_fd, 0);
+ 
+ 	if (ioctl(timer_dev_fd, SNDRV_TIMER_IOCTL_CREATE, self->utimer_info) < 0) {
+@@ -156,6 +159,9 @@ TEST(wrong_timers_test) {
+ 	};
+ 
+ 	timer_dev_fd = open("/dev/snd/timer", O_RDONLY);
++	if (timer_dev_fd < 0 &&
++	    (errno == ENOENT || errno == ENODEV || errno == ENXIO))
++		SKIP(return, "ALSA timer device unavailable");
+ 	ASSERT_GE(timer_dev_fd, 0);
+ 
+ 	utimer_fd = ioctl(timer_dev_fd, SNDRV_TIMER_IOCTL_CREATE, &wrong_timer);
 -- 
 2.53.0
 
