@@ -1,59 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873620;
-	b=INzXI7rK9stG1vnz5WN5+HxXQJv/juUJ2lHotRrD/jpzRv5AMvUPLY7Fv6qHkP9zoz5b
-	 PxWkIPLdAkADJX4GigCA2D8kQxflnUIW9LPbQvE8K5oUjLQUH1sHv8aEgDSEtMjuBmHT4
-	 tkwItPJd65aPCBb/PoHm22vux2PklPIy7hyzUJMgWfpJWZwiGaGaARkkD2YFUaZ1CCGq1
-	 5oPAcIkDKjiPpHBuyzLBlVq3LV83TSMzV8Ty9tue/oYEaKDSbMbV0jWIg5LrVMmt+SDAH
-	 9MV6/bDqWsBJUzX3JZrbxLTJVJkQ+mC8eS74T07MN6V2yvlCRkydcK3iY/pUyzqqskQ==
+	t=1797873622;
+	b=tMLiq3qzEyNpJY2mCk4BKUZCGEuCZo6LbzznIX7FJNGGbSGgOvwnnomJsOnBsWr6RTi4
+	 qrO2h8L54o2Gpj3AvX02vc7pvbXP5v4+NXT1xHndaWIoQVAs/qrMPy5Yfz+w6jXFNAkCV
+	 zEfXp+8nYQNiIocIycvgjt9E3cl05SD4pPvCp96AKRdDBpbmnG5fW30kM5n2bnaxTc4m8
+	 XuwU1P7gi5oIGTG3DuRCePiKHTCzlxGzkgmZVMd/wVAqo4jUlCsvvm0P5Z8ZBQXv7yeKZ
+	 h2JHjHL7/z2ITVL9f6o8TEbq3t5sMtU4JbL2VUs+S9DOm56PvCUJLtkdq/d35C9tT9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873620;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873622;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=wy3Pr9jUTSCv/XLCZQDBxncIFRBjHvlwepnr8RGJnm8=;
-	b=Qb9CFbZy6/nVvvnb5O9WAMtnkFuWS92hzwk7803RFu+GB6yEoqq7SMe+YWvd1hEODOpZ
-	 zZjSLgI1/wFcwXALlVEk6aj0GDiU00EtbHqCKjHuFya0lgjyC1SffkPiBTuEkKSNi3Hme
-	 q4HGYGlRSHw2Kd/RricBvUEkxjjLYp2NnEx2CSJ29QCOekCbS1WYbNtN+Jkxi50Fdm0Fl
-	 8O6FWYN/kMgIJLp0GYVta+noZMPPdggrM0qCCnTS0ivRJBO2qkttNWDP4gCXVtmQx5OL/
-	 v9YO8sRHyNbwCAfzU70RTfkSz/TfImrqi4LeY+U+HtOBZ9fHXPK5yvt7v4GXgsL8s2w==
+	bh=op50b/LgJvDDBNaA3hSR80as8mgpUwk7O9bfFD02fUc=;
+	b=OprhNz66DRYV9BZqex9G1Ba90P9qKphBOO8IXbkURvfC56HjSQZwbrsEHhsjylfmFcEj
+	 bKV7aJ7UJ0MQkYml8+OVYxn5DCuNKJKEi/HdfRToO16EBkxEM4RwjweSprF4L+3fFqIna
+	 tkOQRgfMgjTaJ/628HeQCyxo3QuK6i6nEQrRgaRKuIFOiwE9z89NcxiIMrH9tvzH9jsAG
+	 cjDge09eypHaFrbow3+xkEh57FoBNKPH1Cujcb4qxdubDfb/g5SZc7vtEAToQmUUb1yjz
+	 CGl/+WxgyxmH78y/GMhggOXOWIm5U2ez5zPZcSMj5z55esLGvAgLdGNQnX1td36hjUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1pw8Kib;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YcIYzJj8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4683F6099C1D;
-	Mon, 21 Dec 2026 17:20:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13EDA606A64A;
+	Mon, 21 Dec 2026 17:20:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1pw8Kib
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C91E81F000DA;
-	Mon, 21 Dec 2026 17:20:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YcIYzJj8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BB201F000DA;
+	Mon, 21 Dec 2026 17:20:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873619;
-	bh=wy3Pr9jUTSCv/XLCZQDBxncIFRBjHvlwepnr8RGJnm8=;
+	s=k20260515; t=1797873621;
+	bh=op50b/LgJvDDBNaA3hSR80as8mgpUwk7O9bfFD02fUc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=L1pw8Kib6Ww/MF5nFNLeQbkztbVmfPoelme2RPiIoY76Hzz7xgXSdc5RYsJjtoY5b
-	 3x3Hu9B/5ht3gy7mULsKoYN51jXN9ytIatN6dDlF0QQxqZnxAT4rtUmV0m7gHIwj2H
-	 3UDCZl6WyXjtEWaOuT3zIZv3jD1uJVqiSLqavZysl+Ew0VYw3NrLKqSm1P5Jil/YTv
-	 2f8YLI6EwFAj7mrMh7EwMZ4oHXzSKUYfOPm99XjBkCytZdLdaOMdHFRJx2cgZDkpCn
-	 Af6je0D5FfDB1/Oaq/imHLhM8XKDhzTxidlbqjPHNQX944fWCeXE2IENwvL96XNBIY
-	 xy0QT4gF190Uw==
+	b=YcIYzJj87Av0uV2rBfms8gRhACMxieXRi7hljRjaQEVVt5oPVlAZYbQiTi5jiI5dt
+	 gRDoCWx0zy0FSnfrVU+RPMjV4vHC0taOJU8GciRXM9wi6dpYd6w32NfvDoFc7N3n9B
+	 POAPByZLhZbp67+lwSuox3AuUaVvktrapoy9xlickrdgnudg16DCpEdp21L8qY9xdv
+	 uPpNUPecIDV/ivqaTW77jIVasNaNj+wr/E6yi6PJgM5TuYijYypaImWeKJqPncZrhV
+	 k8uPM0I5R6fWgR0tIvQwUlUvDwsqm479sn6d0KeLXlytzbMiQZlJI84ngOd2cy1G4n
+	 u7wXniIrJXg3Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Moritz Hiller <m.hiller@pc-heini.de>,
-	Christoph Hellwig <hch@lst.de>,
-	Keith Busch <kbusch@kernel.org>,
+Cc: Mukul Joshi <mukul.joshi@amd.com>,
+	Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>,
+	Joseph Greathouse <joseph.greathouse@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	axboe@fb.com,
-	sagi@grimberg.me,
-	linux-nvme@lists.infradead.org,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	Felix.Kuehling@amd.com,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] nvme-pci: wait for MMIO to come back after resume from suspend
-Date: Mon, 21 Dec 2026 11:52:24 -0500
-Message-ID: <20261221171316.1184659-229-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amdkfd: set CP_HQD_PQ_CONTROL.SCOPE to SYSTEM for GFX 12.1
+Date: Mon, 21 Dec 2026 11:52:25 -0500
+Message-ID: <20261221171316.1184659-230-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,403 +77,331 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Moritz Hiller <m.hiller@pc-heini.de>
+From: Mukul Joshi <mukul.joshi@amd.com>
 
-[ Upstream commit b2e0423d643818158371825a998401cfd257c74d ]
+[ Upstream commit b2adbdf861e35a8e774f98b3c46dfa9e8dff9196 ]
 
-On an ASUS ROG STRIX X570-F GAMING (BIOS 5044) with a Samsung 9100 PRO
-attached directly to a CPU root port, the root NVMe drive sporadically
-does not come back after resume from S3 (roughly 5-10% of resumes):
+On GFX 12.1, ring buffers may be mapped with a non-coherently
+cached memory type. In that case the queue fetch can observe stale
+packets, since the packet producers (CPU or other GPUs) do not keep the
+device-side cache coherent.
 
-  nvme nvme0: Disabling device after reset failure: -19
+Set CP_HQD_PQ_CONTROL.SCOPE=3 (SYSTEM) so the queue fetches use
+system scope and pick up the latest packets. Apply this to compute queue
+MQDs and to MES-managed queues.
 
-The single readl() of CSTS in nvme_pci_enable() returns all-ones about
-200 ms after resume. At that point config space answers, the link is
-up, the device is in D0 and there are no AER errors. The controller is
-not dead, it just needs a few hundred milliseconds longer before its
-MMIO space responds.
+Without this, the queue can consume stale packets for long periods,
+causing severe slowdowns and, in the worst case, application hangs.
 
-The platform apparently removes power from the device during S3 while
-the PCI core still treats it as D3hot. pci_power_up() finds PMCSR
-already in D0 and does not wait, and pci_bridge_wait_for_secondary_bus()
-only runs after D3cold and only checks config space, so nothing waits
-for MMIO to come back.
-
-Move the CSTS check into a helper. If CSTS reads all-ones and the
-controller was shut down for suspend (NVME_CC_SHN_NORMAL still set in
-ctrl_config, the same test nvme_reset_work() uses), poll CSTS every
-100 ms for up to 10 s while the device is still present. Controllers
-that answer on the first read, probe and other resets are not affected.
-
-Without the patch, 4 of 39 automated S3 cycles on the machine above
-failed. With it, none of 45 failed (30 on a v7.3.4 based kernel, 15 on
-v7.4-rc2), and whenever the wait triggered the controller answered
-after 200-400 ms. This version has been running on the same machine
-for several days of normal use: 9 resumes from S3, none failed, and
-the wait triggered 4 times (200-400 ms).
-
-The failure analysis, the code reading and this patch were done with
-the help of an LLM assistant (Claude). I reviewed the change and ran
-all tests on my hardware.
-
-Link: https://lore.kernel.org/r/598ee2b4-32aa-4ad3-99c7-db7f9a7e7736@pc-heini.de
-Signed-off-by: Moritz Hiller <m.hiller@pc-heini.de>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+Reviewed-by: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>
+Signed-off-by: Joseph Greathouse <joseph.greathouse@amd.com>
+Signed-off-by: Mukul Joshi <mukul.joshi@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The 7.3 tree still fails a root NVMe on S3 resume when MMIO lags config
-space. This wait belongs in that tree: it is the mainline fix, it is
-small, and controllers that answer on the first CSTS read are unchanged.
+Backport `b2adbdf861e3` to the checked-out **v7.3.6** tree. This tree
+can map GFX 12.1 queue rings as noncoherent, yet its KFD AQL and MES
+ring descriptors leave the queue-fetch scope at zero. The two-line fix
+sets system scope on both paths. AMD reports that stale packet fetches
+can severely slow or hang an application. Both patched objects built,
+and a register-value test verified the intended change. [Original
+patch](https://lore.kernel.org/amd-
+gfx/20260915150013.336222-1-mukul.joshi@amd.com/)
 
-This checkout is the 7.3 series (`git describe HEAD` is
-`v7.3.6-9106-gd1461b6bd0c5b`, Makefile `7.3.6`). Upstream
-`b2e0423d643818` is in v7.4 and is not in v7.3.10. v7.3.6 and v7.3.10
-still give up on the first all-ones CSTS read in `nvme_pci_enable()`.
+For complete queue coverage, also take upstream follow-up
+**`977b7437170e`** after this commit. It extends the fix to KFD PM4
+queues and kernel compute queues. I verified that it applies cleanly on
+top of the candidate in a private copy of v7.3.6. [Follow-up and
+rationale](https://lore.kernel.org/amd-
+gfx/20260915214929.461862-1-mukul.joshi@amd.com/)
 
-## Phase 1: Commit message forensics
+### Phase 1 · Commit message
 
-**Step 1.1:** Record: [nvme-pci] [wait] After S3, poll CSTS until MMIO
-answers instead of disabling the controller on the first all-ones read.
+| Step | Record: |
+|---|---|
+| 1.1 | Subsystem `drm/amdkfd`. Action `set`. The stated intent is to
+make GFX 12.1 queue fetches use system scope. |
+| 1.2 | `Reviewed-by: Harish Kasiviswanathan
+<Harish.Kasiviswanathan@amd.com>`. `Signed-off-by:` Joseph Greathouse
+`<joseph.greathouse@amd.com>`, Mukul Joshi `<mukul.joshi@amd.com>`, and
+Alex Deucher `<alexander.deucher@amd.com>`. These are all the trailers.
+Git identifies Joshi as author and Deucher as committer. |
+| 1.3 | The author explains that a CPU or peer GPU can write new packets
+while the consuming GPU retains stale cached contents. He reports
+prolonged slowdowns and possible application hangs. The message
+identifies GFX 12.1 and gives no kernel release, reproducer, trace, or
+timing measurement. |
+| 1.4 | This is an explicit correctness fix. The observable failure is
+that a queue can keep consuming stale packets after its producer has
+written new ones. |
 
-**Step 1.2:** Record: No Fixes: tag (expected). No Reported-by tag; the
-author is the reporter. Reviewed-by: Christoph Hellwig. Signed-off-by:
-Moritz Hiller, Keith Busch. Link:
-https://lore.kernel.org/r/598ee2b4-32aa-4ad3-99c7-db7f9a7e7736@pc-
-heini.de. No Cc: stable (expected). No Tested-by tag; the body describes
-the author’s own S3 runs.
+### Phase 2 · Diff
 
-**Step 1.3:** Record: On an ASUS ROG STRIX X570-F GAMING (BIOS 5044)
-with a Samsung 9100 PRO on a CPU root port, the root NVMe is lost on
-about 5–10% of S3 resumes. Symptom is `nvme nvme0: Disabling device
-after reset failure: -19` (`-ENODEV`). About 200 ms after resume,
-`readl(CSTS)` is all-ones while config space answers, the link is up,
-the device is in D0, and there are no AER errors. `pci_power_up()` sees
-PMCSR already in D0 and does not wait;
-`pci_bridge_wait_for_secondary_bus()` runs only after D3cold and only
-checks config space. Reproduced on a v7.3.4 kernel: 4 of 39 cycles
-failed unpatched; 0 of 45 failed with the patch (200–400 ms when the
-wait ran).
+| Step | Record: |
+|---|---|
+| 2.1 | `mes_v12_1.c` gains one line in `mes_v12_1_mqd_init()`.
+`kfd_mqd_manager_v12_1.c` gains one line in `update_mqd()`. Total
+**+2/−0**, confined to AMD queue descriptor programming. |
+| 2.2 | **MES:** the initializer starts from `0x00308509`, whose scope
+bits are zero. The new `REG_SET_FIELD()` sets them to `3` before the
+descriptor is stored. **KFD:** `update_mqd()` rebuilds the control word.
+The new OR sets scope to `3` inside the `KFD_QUEUE_FORMAT_AQL` branch.
+Both edits affect normal queue setup. |
+| 2.3 | Hardware cache-coherency programming. The GFX 12.1 header
+defines the shift as `0x10` and the mask as `0x00030000`, so the two
+expressions encode the same value in bits 17–16. |
+| 2.4 | The fix is surgical. A before-and-after test of the register
+expressions found exactly those two bits changed for MES and KFD AQL
+across nine ring sizes. KFD PM4 produced its original value for every
+size. |
 
-**Step 1.4:** Record: This is an explicit bug fix, not a cleanup. The
-“wait” verb matches a missing timeout on resume.
+### Phase 3 · Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 | Blame traces the MES block to `e220edf2d6fd` and the KFD AQL
+block to `01bbc4a4b947`, the respective initial GFX 12.1
+implementations. Both are ancestors of local `HEAD` and first appeared
+in the v7.0 release cycle. GFX 12.1 noncoherent mapping support was also
+present by v7.0-rc1 in `c93f9b7db8b4`. |
+| 3.2 | The candidate has no `Fixes:` trailer. The provenance above
+comes from line blame, commit inspection, and release ancestry. |
+| 3.3 | Recent local changes cover queue restore, EOP ring sizing, and
+MES setup. The candidate was a standalone submission. The later PM4/KCQ
+commit extends its coverage. |
+| 3.4 | Joshi wrote the original GFX 12.1 KFD MQD manager. His local
+subsystem history also includes GFX 12.1 queue placement and CU masking.
+`MAINTAINERS` lists Felix Kuehling for KFD and Deucher for AMDGPU. |
+| 3.5 | No prerequisite backport was identified. I checked the related
+upstream `570e038ce2bf`, which programs the separate
+`coherent_aql_mtype` descriptor word. The candidate uses neither that
+word nor its helper. The local mapping policy already permits
+`MTYPE_NC`, and the candidate builds against the local headers. |
 
-**Step 2.1:** Record: `drivers/nvme/host/pci.c`, +37/−1. Adds
-`<linux/delay.h>`, `nvme_pci_csts_readable()`, and replaces the one-shot
-CSTS check in `nvme_pci_enable()`. Single-file, surgical.
+### Phase 4 · Mailing lists
 
-**Step 2.2:** Record:
-- Before: one `readl(CSTS) == -1` returns `-ENODEV` and the reset path
-  disables the controller.
-- After: that read lives in `nvme_pci_csts_readable()`. A non-all-ones
-  read returns immediately. All-ones with `NVME_CC_SHN_NORMAL` clear
-  (probe and ordinary resets) still fails immediately. All-ones with
-  `NVME_CC_SHN_NORMAL` set polls every 100 ms for up to 10 s while
-  `pci_device_is_present()` is true. The resume path is the one that
-  changes; the fast path is the same read.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the original submission by patch ID. `-a` found
+one revision, v1, dated September 15, 2026. The retrieved thread
+contained the submission with Harish’s review trailer. It contained no
+objection, change request, or stable nomination. [Original
+thread](https://lore.kernel.org/amd-
+gfx/20260915150013.336222-1-mukul.joshi@amd.com/) |
+| 4.2 | `b4 dig -w` identified Joshi, `amd-gfx@lists.freedesktop.org`,
+Harish Kasiviswanathan, and Joseph Greathouse. The recipient list
+establishes distribution. The review trailer identifies the reviewer. |
+| 4.3 | There is no `Reported-by:` or bug-report `Link:`. An AMD-list
+search for the stale-packet symptom returned the original patch. The
+author’s account establishes the reported impact. The number of affected
+users is unknown. |
+| 4.4 | A broader author-and-subject search found a separate PM4 follow-
+up. Its v2 added kernel compute queues. The archived v2 patch ID matches
+upstream `977b7437170e`. Its KFD hunk moves the candidate’s scope
+setting into the common path, confirming the order of the two changes.
+[Follow-up v1](https://lore.kernel.org/amd-
+gfx/20260915184800.395995-1-mukul.joshi@amd.com/) · [Follow-up
+v2](https://lore.kernel.org/amd-
+gfx/20260915214929.461862-1-mukul.joshi@amd.com/) |
+| 4.5 | Stable-list subject and symptom searches surfaced no relevant
+nomination, objection, or reason to exclude the fix. One archive query
+returned HTTP 503, so this finding is limited to the successful
+searches. |
 
-**Step 2.3:** Record: Hardware resume timing. After a suspend shutdown,
-MMIO can lag config space. `NVME_CC_SHN_NORMAL` is the same bit
-`nvme_reset_work()` already uses as `was_suspend`. It is set by
-`nvme_disable_ctrl(..., shutdown=true)` and cleared only later when
-`nvme_enable_ctrl()` rewrites `ctrl_config`. If CSTS is `0xffffffff`,
-`nvme_pci_ctrl_is_dead()` treats CFS as set, so the resume reset skips
-`nvme_disable_ctrl(false)` and leaves `NVME_CC_SHN_NORMAL` set for the
-new helper. `-19` is `ENODEV` (`include/uapi/asm-generic/errno-base.h`).
+### Phase 5 · Code semantics
 
-**Step 2.4:** Record: The fix is obvious and minimal. Unaffected
-controllers take the same first-read success path. A controller that
-stays all-ones after a real shutdown now waits up to 10 s under
-`shutdown_lock` before the existing failure path. `msleep` runs from
-`nvme_probe` (process context, and the shutdown bit is clear so it does
-not sleep) or `nvme_reset_work` (workqueue). `nvme_wait_ready()` already
-sleeps in `nvme_dev_disable()` while that mutex is held. No API or
-structure change. Regression risk is a longer failed resume, bounded at
-10 s, and only when the device is still present and was shut down for
-suspend.
+| Step | Record: |
+|---|---|
+| 5.1 | The candidate modifies two existing functions,
+`mes_v12_1_mqd_init()` and KFD `update_mqd()`. |
+| 5.2 | `mes_v12_1_queue_init()` calls the MES initializer for scheduler
+and KIQ ring setup. KFD `init_mqd()` and the per-XCC
+`update_mqd_v12_1()` call `update_mqd()`. The HIQ and DIQ managers also
+register it as a callback. The AQL format check determines whether the
+new KFD line executes. |
+| 5.3 | MES constructs the control word with `REG_SET_FIELD()` and
+stores it in `mqd->cp_hqd_pq_control`. The KIQ register-init path writes
+that word to `regCP_HQD_PQ_CONTROL`. KFD obtains the typed descriptor
+with `get_mqd()`, writes the control word, then calls `set_priority()`,
+which writes a separate field. |
+| 5.4 | An application with KFD device access reaches the AQL path
+through `AMDKFD_IOC_CREATE_QUEUE` → `kfd_ioctl_create_queue()` →
+`pqm_create_queue()` → device queue creation → `init_mqd_v12_1()` →
+`init_mqd()` → `update_mqd()`. The handler maps the user’s compute-AQL
+type to `KFD_QUEUE_FORMAT_AQL`. MES also reaches its initializer during
+hardware initialization and resume. [KFD ioctl](‌/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c:381) · [MES queue
+setup](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c:1459) |
+| 5.5 | The local `gfx_v12_1_compute_mqd_init()` independently
+constructs a kernel compute queue control word with scope zero. That is
+the sibling path addressed by `977b7437170e`. [Kernel compute queue
+initialization](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c:2508) |
 
-## Phase 3: Git history
+### Phase 6 · Local applicability
 
-**Step 3.1:** Record: On v7.3.10, `if (readl(dev->bar + NVME_REG_CSTS)
-== -1)` is from `7a67cbea653e44` (Christoph Hellwig, 2015-11-20).
-`was_suspend` is from `a98e58e54fbd0c` (Scott Bauer, 2017-02-03). Both
-are in this tree. The debug string was added later by `78723fe309f189`
-and is also present.
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. Both
+zero-scope paths exist. The local GFX 12.1 memory controller selects
+`MTYPE_NC` for applicable mappings, and KFD accepts the application’s
+mapped buffer as its queue ring. [Memory-type
+selection](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c:591) · [Ring buffer
+lookup](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdkfd/kfd_queue.c:279) |
+| 6.2 | `git apply --check --verbose` passed for the original upstream
+diff. MES applied at a +20-line offset and KFD at −26. No edit was
+needed. Both patched objects compiled with `CONFIG_DRM_AMDGPU=y` and
+`CONFIG_HSA_AMD=y`. |
+| 6.3 | Path-limited history searches and direct inspection found no
+equivalent scope setting in either target block. The recent EOP and
+restore fixes address different descriptor fields or operations. |
 
-**Step 3.2:** Record: No Fixes: tag. The failing check has been in
-`nvme_pci_enable()` since 2015, so there is no newer introducing commit
-to require.
+### Phase 7 · Subsystem
 
-**Step 3.3:** Record: Upstream follow-ups through v7.4 only add
-unrelated quirks (`13af0fe8022a9`, `ddd6548154167`). Nothing else
-touches `nvme_pci_csts_readable()`. Standalone, not a series.
+| Step | Record: |
+|---|---|
+| 7.1 | **IMPORTANT** for users of the affected AMD GPU hardware. The
+changed code governs compute queue and scheduler operation in
+AMDGPU/KFD. |
+| 7.2 | The last 20 AMD DRM commits in this checkout include GFX 12.1
+initialization, power-management, and queue fixes. The subsystem is
+active. The line-level history still traces these particular control
+blocks to initial support. |
 
-**Step 3.4:** Record: Moritz Hiller has this one NVMe commit. Christoph
-Hellwig reviewed it. Keith Busch applied it to `nvme-7.4` as
-`b2e0423d643818` (committer date 2026-11-30). It is in v7.4
-(`v7.4-rc1-118`).
+### Phase 8 · Impact and risk
 
-**Step 3.5:** Record: No prerequisite commit. `pci_device_is_present()`,
-`NVME_CC_SHN_NORMAL`, `ctrl_config`, and the CSTS read all exist on
-v7.3.6. The parent of the change in this checkout still has the one-shot
-`readl(...) == -1` check and the `was_suspend` test. Patch-id of
-upstream and of this tree’s copy match
-(`93626acfb313e0a304f52385f689cce58600226d`).
+| Step | Record: |
+|---|---|
+| 8.1 | The affected population is hardware- and configuration-specific.
+The MES path requires AMDGPU on GFX 12.1. The user AQL path also
+requires KFD support through `CONFIG_HSA_AMD`. |
+| 8.2 | The reported trigger is a noncoherently cached ring whose
+packets are updated by the CPU or another GPU. Ordinary processes with
+the requisite device access can create AQL queues. The create ioctl has
+no administrative capability flag. Trigger frequency is unmeasured. |
+| 8.3 | **HIGH** for an affected workload. The author reports severe
+slowdown and possible loss of application progress. The evidence
+establishes an application-level failure mode. A system-wide hang, data
+loss, or security impact was not demonstrated. |
+| 8.4 | **High benefit for affected workloads, low backport risk.** Two
+existing register fields are programmed during descriptor setup, the
+patch applies cleanly, and the bit-level result was tested. The
+remaining uncertainty is runtime behavior and performance on GFX 12.1
+hardware. |
 
-## Phase 4: Mailing list
+### Phase 9 · Synthesis
 
-**Step 4.1:** Record: `b4 dig -c b2e0423d643818` found the bug report
-and the patch. Bug report (2026-11-15):
-https://patch.msgid.link/598ee2b4-32aa-4ad3-99c7-db7f9a7e7736@pc-
-heini.de. Patch (2026-11-27):
-https://patch.msgid.link/20261127104637.219891-1-m.hiller@pc-heini.de.
-Hellwig asked that the first CSTS read move into the helper; the
-submitted patch does that. Hellwig: “Looks good,” Reviewed-by. Keith:
-“Thanks, applied to nvme-7.4.” Bjorn Helgaas replied after it was
-merged: the behavior resembles `pci_suspend_retains_context()`, the PCIe
-spec does not require extra MMIO delay after
-`pci_bridge_wait_for_secondary_bus()`, and `PCI_POSSIBLE_ERROR()` would
-be clearer than `!= -1`. That is a style note on top of the existing `==
--1` pattern. No NAK. No newer unapplied revision. No Cc: stable in the
-thread.
+| Step | Record: |
+|---|---|
+| 9.1 | **For inclusion:** the local tree has the affected mapping
+policy, zero-scope descriptors, and a reachable AQL path. The author
+documents a hang mechanism. The change has subsystem review, builds, and
+passes the register test. **Limits:** PM4 and kernel compute queues need
+the follow-up. Hardware reproduction, incident count, and measured
+performance impact remain unverified. |
+| 9.2 | The six requested criteria are assessed below. |
+| 9.3 | This is a hardware-specific queue-programming correction. The
+documented application hang qualifies it under the ordinary stable bug-
+fix rule. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:10) |
+| 9.4 | Include the candidate for its standalone AQL and MES benefit.
+The verified follow-up extends that benefit to the other affected queue
+types. |
 
-**Step 4.2:** Record: Recipients included Keith Busch, Jens Axboe,
-Christoph Hellwig, Sagi Grimberg, Bjorn Helgaas, Rafael J. Wysocki,
-linux-nvme, linux-pci, and linux-pm.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | The field mask and encoding
+agree. Both objects built. Before-and-after testing verified the
+descriptor change. Hardware validation remains unverified. |
+| Fixes a real user-facing bug | **PASS** | AMD documents stale packet
+consumption. The local tree implements the stated memory type and queue
+path. |
+| Important issue | **PASS** | An affected compute application can hang.
+|
+| Small and contained | **PASS** | Two insertions in two GFX 12.1
+functions. |
+| No new features or APIs | **PASS** | The diff only sets an existing
+descriptor field. |
+| Applies to the local tree | **PASS** | Both upstream hunks applied
+without modification and compiled. |
 
-**Step 4.3:** Record: One reporter, same machine, root NVMe gone on
-resume, captured via netconsole because the root filesystem disappears.
-Automated runs: 4/39 failed unpatched, 0/45 with the patch. The author
-says the same slot misbehaved for about a year, possibly with the
-previous SSD. Severity from the reporter: the machine loses its root
-disk.
+### Verification
 
-**Step 4.4:** Record: One patch, not a multi-patch series. The proof-of-
-concept in the bug report was rewritten into the committed helper.
-
-**Step 4.5:** Record: lore.kernel.org returned 403 to both WebFetch and
-curl, so a stable-list search could not be read. The retrieved thread
-has no stable nomination and no reason to keep it out.
-
-## Phase 5: Code paths
-
-**Step 5.1:** Record: `nvme_pci_csts_readable()` added;
-`nvme_pci_enable()` modified. No semcode tools in this session; callers
-come from git grep.
-
-**Step 5.2:** Record: `nvme_pci_enable()` has two callers, both in
-`drivers/nvme/host/pci.c`: `nvme_reset_work()` (resume, hibernate
-thaw/restore, and other resets) and `nvme_probe()`. Resume reaches it
-from `nvme_resume()` / `nvme_simple_resume()` via
-`nvme_try_sched_reset()`.
-
-**Step 5.3:** Record: The helper uses `readl`, `pci_device_is_present`,
-`msleep`, and `dev_warn`. `nvme_suspend()` calls
-`nvme_disable_prepare_reset(ndev, true)` when the platform does not
-retain context, which sets `NVME_CC_SHN_NORMAL`.
-
-**Step 5.4:** Record: A user-triggered S3 suspend of an NVMe system disk
-reaches this path. Probe does not sleep: `ctrl_config` does not have
-`NVME_CC_SHN_NORMAL` yet, so an all-ones read still returns false
-immediately.
-
-**Step 5.5:** Record: The driver already treats CSTS `== -1` as “device
-not there” in `nvme_pci_enable()`. No sibling copy of this resume wait
-was added elsewhere through v7.4.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: The buggy one-shot check is in v7.3.6
-(`drivers/nvme/host/pci.c` around line 3220) and in v7.3.10 (line 3224),
-with the same `was_suspend` test. Upstream `b2e0423d643818` is not an
-ancestor of v7.3.10. The all-ones failure path dates from 2015, well
-before 7.3.
-
-**Step 6.2:** Record: Clean apply. The change is the same 37-line diff
-as mainline, and every symbol it uses is already in v7.3.6, including
-`pci_suspend_retains_context()` on the suspend path that forces a full
-shutdown.
-
-**Step 6.3:** Record: No other fix for this CSTS resume failure is in
-v7.3.10 or in this checkout’s pre-change code.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** Record: NVMe PCI driver (`drivers/nvme/host/pci.c`).
-Important: it is the driver for the system disk on a large share of
-machines. Criticality: IMPORTANT.
-
-**Step 7.2:** Record: The file is actively maintained (quirks and
-suspend fixes through 7.3 and 7.4). The failing check itself is old.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: Driver-specific and platform-specific. Any NVMe
-that was shut down for suspend and whose MMIO returns all-ones while
-config space is already live. Reported on one X570 board and a Samsung
-9100 PRO; the author suspects the slot, not only that SSD. Everyone else
-takes the original single read.
-
-**Step 8.2:** Record: S3 resume, and the same shutdown bit on hibernate
-thaw/restore. About 5–10% of resumes on the reported machine. Not a
-privilege boundary; it is ordinary system suspend. When it hits the root
-disk, userspace is gone.
-
-**Step 8.3:** Record: Controller disabled, namespaces marked dead, root
-filesystem lost. Failure mode is loss of the system disk after resume.
-Severity: HIGH.
-
-**Step 8.4:** Record: Benefit is high for affected machines (resume
-works instead of dropping the root NVMe) and zero on the common path.
-Risk is low: one file, under 100 lines, maintainer-reviewed, hardware-
-tested, and the only new delay is on the path that already failed the
-device.
-
-## Phase 9: Synthesis
-
-**Step 9.1:** Record:
-- For: Real, repeated loss of the root NVMe after S3; reproduced on
-  v7.3.4; fix tested across 45 cycles plus normal use; reviewed by
-  Hellwig and applied by Busch; in mainline v7.4; fast path unchanged;
-  code and the shutdown-bit test are in this 7.3 tree; patch matches
-  upstream and applies as-is.
-- Against: One public reporter; a dead controller after shutdown now
-  takes up to 10 s to fail; the wait holds `shutdown_lock`; Bjorn would
-  prefer `PCI_POSSIBLE_ERROR()` and wondered whether PCI core should
-  wait instead. No PCI-core replacement exists. The 10 s bound only runs
-  when the alternative is disabling the device.
-- Unresolved: The stable mailing list could not be fetched (lore 403).
-  Nothing in the nvme/pci/pm thread argues against backporting.
-
-**Step 9.2:** Stable rules in this tree:
-1. Obviously correct and tested? PASS. Maintainer review, and the
-   author’s before/after S3 counts.
-2. Fixes a real bug that affects users? PASS. Root NVMe disabled after
-   resume (`-ENODEV`).
-3. Important (hardware quirk / device lost)? PASS. Severity HIGH. The
-   local rules list a hardware quirk as stable material.
-4. Small and contained? PASS. 37 lines, one file, under the 100-line
-   rule.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS. Same CSTS check and `NVME_CC_SHN_NORMAL`
-   test as v7.3.6 and v7.3.10; identical patch-id to mainline.
-
-**Step 9.3:** Record: This is a hardware resume workaround in an
-existing driver. It is not a new device ID, a new driver, or a userspace
-API.
-
-**Step 9.4:** The 7.3 driver declares a live controller dead when MMIO
-is merely late after S3. The mainline fix waits only in that shutdown
-case, leaves every other enable path alone, and is already proven on a
-v7.3.4 kernel. It should be backported here.
-
-Verification:
-- [Phase 1] Parsed the message: ASUS X570-F + Samsung 9100 PRO,
-  `Disabling device after reset failure: -19`, 4/39 vs 0/45, Reviewed-by
-  Hellwig, Link to the bug report.
-- [Phase 2] Diff is `drivers/nvme/host/pci.c` +37/−1: helper polls CSTS
-  only when `NVME_CC_SHN_NORMAL` is set.
-- [Phase 2] `ENODEV` is 19 in `include/uapi/asm-generic/errno-base.h`.
-  `nvme_disable_ctrl()` sets `NVME_CC_SHN_NORMAL` only for shutdown.
-  `nvme_reset_work()` reads that bit before `nvme_pci_enable()`.
-- [Phase 3] `git blame` on v7.3.10: CSTS `== -1` from `7a67cbea653e44`
-  (2015); `was_suspend` from `a98e58e54fbd0c` (2017).
-- [Phase 3] `git merge-base --is-ancestor b2e0423d643818 v7.4`
-  succeeded; the same check against `v7.3.10` and `v7.4-rc2` did not.
-  `git describe` of that commit is `v7.4-rc1-118-gb2e0423d64381`.
-- [Phase 3] `git log -S nvme_pci_csts_readable b2e0423d643818..v7.4` is
-  empty. Patch-ids of upstream and the local copy match.
-- [Phase 4] `b4 dig -c b2e0423d643818` saved the thread to `/tmp/nvme-
-  mmio.mbox`. Hellwig requested the helper shape, then sent Reviewed-by.
-  Keith applied `b2e0423d643818`. Bjorn’s post-merge note suggests
-  `PCI_POSSIBLE_ERROR()` (`include/linux/pci.h`).
-- [Phase 4] WebFetch and curl to lore.kernel.org returned 403. Stable-
-  list discussion was not readable.
-- [Phase 5] `nvme_pci_enable()` callers are `nvme_reset_work()` and
-  `nvme_probe()` only. Suspend uses `nvme_disable_prepare_reset(ndev,
-  true)` when context is not retained.
-- [Phase 6] `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`.
-  Makefile is 7.3.6. v7.3.6 line 3220 and v7.3.10 line 3224 are the one-
-  shot CSTS failure. The pre-change file in this checkout has that same
-  check.
-- [Phase 8] Reset failure warns `Disabling device after reset failure`
-  and moves the controller to `NVME_CTRL_DEAD`.
-- UNVERIFIED: Whether anyone discussed this on the stable list (lore
-  returned 403). That gap does not change the code or the test results.
+- **Phase 1** — Read the full Git commit object and trailers. The
+  subject search on local `master` had no match. The path-limited search
+  on `origin/master` located `b2adbdf861e35a8e774f98b3c46dfa9e8dff9196`.
+  An ancestry check confirmed it is in upstream history.
+- **Phase 2** — Checked the diffstat, both hunks, register default,
+  mask, shift, and `REG_SET_FIELD()` definition. `git show --check`
+  passed. Compiled and ran before-and-after register expressions
+  extracted from the sources for nine power-of-two ring sizes from 4 KiB
+  through 1 MiB.
+- **Phase 3** — Blamed both target blocks and the memory-type selection.
+  Checked the introducing commits against local `HEAD` and release tags.
+  Read path-limited file, function, and author histories, the related
+  memory-type patch, and the maintainer entries.
+- **Phase 4** — Ran `b4 dig` in match, revision, recipient, and mbox
+  modes. Read the original mail and searched the AMD and stable archives
+  with `lei`. Direct web retrieval failed. A follow-up `b4` request
+  returned HTTP 503, but `lei` retrieved both follow-up revisions and
+  the review reply. A corrected mail parser read the multipart reply,
+  and `git patch-id --stable` independently matched v2 to
+  `977b7437170e`.
+- **Phase 5** — Semcode was unavailable. Source searches and function-
+  body inspection verified the ioctl dispatch, queue-format conversion,
+  MQD callback registration, per-XCC calls, MES initialization, register
+  write, and sibling kernel compute path.
+- **Phase 6** — Checked the release tag, Makefile version, exact `HEAD`,
+  working files, relevant history, and patch application. Built both
+  objects from patched v7.3.6 sources in a private directory. Verified
+  the resulting ELF objects and their recorded compiler input paths. The
+  follow-up passed a separate apply check on top.
+- **Phase 7** — Read the AMDGPU and KFD Kconfig entries, hardware IP
+  selection, and the last 20 path-limited AMD DRM commits.
+- **Phase 8** — Cross-checked the author’s failure description against
+  the local memory mapping, queue buffer lookup, and ioctl permissions.
+  The local GPU reports **GFX 11.5.0**, so there was no GFX 12.1 runtime
+  reproduction or benchmark.
+- **Phase 9** — Compared the verified scope, user impact, tests, and
+  applicability with the checked-out stable rules. The recommendation
+  rests on the local code and the documented failure mechanism.
 
 **YES**
 
- drivers/nvme/host/pci.c | 38 +++++++++++++++++++++++++++++++++++++-
- 1 file changed, 37 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/amd/amdgpu/mes_v12_1.c             | 1 +
+ drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
-index d09d1380cefcb..422fa787decc3 100644
---- a/drivers/nvme/host/pci.c
-+++ b/drivers/nvme/host/pci.c
-@@ -9,6 +9,7 @@
- #include <linux/blkdev.h>
- #include <linux/blk-mq-dma.h>
- #include <linux/blk-integrity.h>
-+#include <linux/delay.h>
- #include <linux/dmi.h>
- #include <linux/init.h>
- #include <linux/interrupt.h>
-@@ -3210,6 +3211,41 @@ static bool nvme_pci_update_nr_queues(struct nvme_dev *dev)
- 	return true;
- }
- 
-+/*
-+ * A controller that was shut down for suspend may have lost power while the
-+ * PCI core still treats it as D3hot, so nothing waited for it to come back.
-+ * Config space can already answer while MMIO still reads all-ones. Give such
-+ * a controller some time instead of declaring it dead on the first read.
-+ */
-+#define NVME_RESUME_MMIO_TIMEOUT_MS	10000
-+#define NVME_RESUME_MMIO_POLL_MS	100
-+
-+static bool nvme_pci_csts_readable(struct nvme_dev *dev)
-+{
-+	struct pci_dev *pdev = to_pci_dev(dev->dev);
-+	unsigned int waited = 0;
-+
-+	if (readl(dev->bar + NVME_REG_CSTS) != -1)
-+		return true;
-+
-+	/* Same test nvme_reset_work() uses to detect a resume. */
-+	if (!(dev->ctrl.ctrl_config & NVME_CC_SHN_NORMAL))
-+		return false;
-+
-+	while (waited < NVME_RESUME_MMIO_TIMEOUT_MS &&
-+	       pci_device_is_present(pdev)) {
-+		msleep(NVME_RESUME_MMIO_POLL_MS);
-+		waited += NVME_RESUME_MMIO_POLL_MS;
-+		if (readl(dev->bar + NVME_REG_CSTS) != -1) {
-+			dev_warn(dev->ctrl.device,
-+				 "CSTS read all-ones after resume, controller ready after %u ms\n",
-+				 waited);
-+			return true;
-+		}
-+	}
-+	return false;
-+}
-+
- static int nvme_pci_enable(struct nvme_dev *dev)
- {
- 	int result = -ENOMEM;
-@@ -3221,7 +3257,7 @@ static int nvme_pci_enable(struct nvme_dev *dev)
- 
- 	pci_set_master(pdev);
- 
--	if (readl(dev->bar + NVME_REG_CSTS) == -1) {
-+	if (!nvme_pci_csts_readable(dev)) {
- 		dev_dbg(dev->ctrl.device, "reading CSTS register failed\n");
- 		result = -ENODEV;
- 		goto disable;
+diff --git a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c b/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
+index fc1ca084e4f93..595e79358e45e 100644
+--- a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
++++ b/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
+@@ -1317,6 +1317,7 @@ static int mes_v12_1_mqd_init(struct amdgpu_ring *ring)
+ 	tmp = REG_SET_FIELD(tmp, CP_HQD_PQ_CONTROL, RPTR_BLOCK_SIZE,
+ 			    ((order_base_2(AMDGPU_GPU_PAGE_SIZE / 4) - 1) << 8));
+ 	tmp = REG_SET_FIELD(tmp, CP_HQD_PQ_CONTROL, UNORD_DISPATCH, 1);
++	tmp = REG_SET_FIELD(tmp, CP_HQD_PQ_CONTROL, SCOPE, 3);
+ 	tmp = REG_SET_FIELD(tmp, CP_HQD_PQ_CONTROL, TUNNEL_DISPATCH, 0);
+ 	tmp = REG_SET_FIELD(tmp, CP_HQD_PQ_CONTROL, PRIV_STATE, 1);
+ 	tmp = REG_SET_FIELD(tmp, CP_HQD_PQ_CONTROL, KMD_QUEUE, 1);
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c
+index b1fd988cbcfc9..8526e813f3e52 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c
+@@ -329,6 +329,7 @@ static void update_mqd(struct mqd_manager *mm, void *mqd,
+ 		/* GC 10 removed WPP_CLAMP from PQ Control */
+ 		m->cp_hqd_pq_control |= CP_HQD_PQ_CONTROL__NO_UPDATE_RPTR_MASK |
+ 				2 << CP_HQD_PQ_CONTROL__SLOT_BASED_WPTR__SHIFT |
++				3 << CP_HQD_PQ_CONTROL__SCOPE__SHIFT |
+ 				1 << CP_HQD_PQ_CONTROL__QUEUE_FULL_EN__SHIFT;
+ 		m->cp_hqd_pq_doorbell_control |=
+ 			1 << CP_HQD_PQ_DOORBELL_CONTROL__DOORBELL_BIF_DROP__SHIFT;
 -- 
 2.53.0
 
