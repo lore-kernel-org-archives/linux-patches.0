@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873803;
-	b=HLGKMZYFzwZ1Je3APbGTFq/jtqYC/RSvI66DiQ5hsEMp14qZs1xfly44wHinCQ4Bil2k
-	 zpMLQuYLfctsdPKmTeY9vuV6DQUD45QO6llnD9KF+YCZbaWmGu9sAzoEWgiphDM2I2JXK
-	 uPnNc3+z7VFmhwIaC4sqPAzZ3Ges27gtrrWML81hXcgFeHRnh/ayAyQZju0cpt4TryAZW
-	 CtPwG3RKo3qZTKtroJ97EPUbyZm4rOxJMNoYBDYblaQRqRvq/iMg7jsbk4tz6tYbTrhnj
-	 Z2hJ8er8junmla6h1rEq0W8Du/ApTA4b25guyZ0K8PMYyTrpjwoM58ZfDwjAKprIF0g==
+	t=1797873806;
+	b=m6Xk9oDMybJUq+CFITYoSJRyS5ITZ09DHTuKoI82/d+JdQoZ24/CYk0YLGc8LwdHNh0s
+	 pHmpi86K5qq582PFK8DuMX1GW3PDP7wBz3OKVi+9jtE+hLd+OqKOCGpLnkuBScbB/REk4
+	 cHMwOgmuV5k/LsYy950jhZRXrnwGv8jDNN66YGHGv7d2JzYz+b0lhadnYULMAw6wvU6p9
+	 cJLByfRIUjAdTScXHb4FYn0sYk6m9vxf9Ji3zpyvvscwFGo3Siw2QlTtCZJTk6sd3wnTl
+	 PE/pJWdSjWQapH7AcUQpR4DkpKo+TTiB5W2JM5d4n/beElQBFXTy0GdMoRUhjmEI9sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873803;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873806;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=8RN+5sNvV01PxD4ksr2t/yfY3YzrZxOeQqdNPTCE0Tc=;
-	b=N59WeMO+NradwwIjw+p7e2znhbZKaPAJgqiqEIhCGdA6guQtNosr54c1pNrtUOgnVad0
-	 +JiViFf85uEpDldb9LkGfgG/A23CRSFtTg7s+UqosMAwjkFHpqTyZhqNeEM0RAOzgRt5y
-	 gD3nFtHkiR/taYe+rC7zcrLF67659dinpLRoLibGaHkhkDmQ0yItWIvIc33LsmHaoSz5p
-	 brawJJcBzNOHJ0RJD8f8MI9+h2YqjhZ31jRHnLkhWt22ESBha2LweUI3XOQ+ksRqipVeX
-	 +mZV4vbKiM3c90Zt95g/Z2TSI/S8ql0fdNLeKYj/rXkTe/QFTuAxy55sViBYr6dyOFw==
+	bh=tshCVNU0LotWqCIHvNG21kfY2XIwd/UWOaIbeR04gW0=;
+	b=wrthWLL1scPB1A/7AdwWYLgsbT5KvhInQDSF2UQEOGkHw/4D88kJYGHrig/uUOgMYTLN
+	 WV2Vq+maO0WldddqQD7XezOC5wH4bLRwaktULZ+VXqREG47hll/qhHwmdBFc7c9hIKSwg
+	 bf/wnpIkAqjzSyGZpQvulwq8gqVKH9Ksqh5lLiRPj7WpQmmp0Gh2WislutQq51RO7RRBF
+	 st8lk3lWPCqgh0DaBoUhylGGpgSdd8illiMrg/Km42qU5xGTybDT7me3Frs0C83/ydBjo
+	 hPI4wtm8a+65kvve7fnWSLQVkCKNnAtKi4vLk61tNTj49okSOBi08ZdlcREpa5csYLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j9JadpkM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BPD7UnVq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 950586072067;
-	Mon, 21 Dec 2026 17:23:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4271606CB69;
+	Mon, 21 Dec 2026 17:23:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j9JadpkM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A5B51F000DC;
-	Mon, 21 Dec 2026 17:23:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BPD7UnVq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC58D1F000DD;
+	Mon, 21 Dec 2026 17:23:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873803;
-	bh=8RN+5sNvV01PxD4ksr2t/yfY3YzrZxOeQqdNPTCE0Tc=;
+	s=k20260515; t=1797873805;
+	bh=tshCVNU0LotWqCIHvNG21kfY2XIwd/UWOaIbeR04gW0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j9JadpkMIvYgKAseqoojQC3rD7qLcnPgJ5BFR3mrfdDFpROZRWBBab4Tn5jslt5f4
-	 +ege+qRqL+E0R+G59O0uM+r3S+54dt18lZuG00+BmPrWCHAH8q4ki/9kLTHqwAZAk1
-	 iwWZiO+ViAEgGF1OKNi9C/E4EKR1XlOMcysYul+POVFuEUs8Z8FLZCtGbxVzf3me3G
-	 CZv6pDmnBEONHVbKPDGTazsCYyMXALF+VP8CJ1Y5aEGCmxt5CsAhJNuYxCl/N0hi1P
-	 4ORAGyiGUkajBtpi3EIzvWa8GKeSkt/8zd3TKNkdWpPWD3QSg89Nmohqsio9vkNtR2
-	 ioH0x8qfq0IwA==
+	b=BPD7UnVqfVSlCG9iP2PE5THXz5qX0LBzgXJ+l2S8tzhh3mtSGFyK60UCf0idr6Jsq
+	 D8EwuNOHbnV+AIGzR5vaWir3tjZb0PmWlhpCjFNSvZOTMVkDGtScxtwy+d4lf8SgOl
+	 qWtJnFbmJEzkCxjcm3nyJtaWW9N4f5ec5qgcHSsuomkcMqlpBt6iW0x6M+XncK4A1t
+	 RtaSSNw0yDCKi4c0SfaaEJm2tyA5qLbI274v3lBqi2fd6Vj5vfLZ/DgDAh/h1VzACR
+	 ilUTWBZAekOBZZrqdEv86n4SFG4hAhXQo/SMWKulwpHU/vxsXa7RMWe1V7RADeEzQw
+	 kXhz5M+n+tWZw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Karl Mehltretter <kmehltretter@gmail.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
+Cc: Mario Limonciello <mario.limonciello@amd.com>,
+	Mark Pearson <mpearson-lenovo@squebb.ca>,
+	Nikodem Sanecki <nikodemsanecki@gmail.com>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	andersson@kernel.org,
-	mathieu.poirier@linaro.org,
-	linux-remoteproc@vger.kernel.org,
+	linus.walleij@linaro.org,
+	brgl@bgdev.pl,
+	linux-gpio@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] remoteproc: implement synchronize_cbs() for virtio devices
-Date: Mon, 21 Dec 2026 11:54:05 -0500
-Message-ID: <20261221171316.1184659-330-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] gpiolib: acpi: Ignore GPIO 11 interrupt on ThinkPad L13 Gen 2a
+Date: Mon, 21 Dec 2026 11:54:06 -0500
+Message-ID: <20261221171316.1184659-331-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,485 +74,273 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Karl Mehltretter <kmehltretter@gmail.com>
+From: Mario Limonciello <mario.limonciello@amd.com>
 
-[ Upstream commit ffe14d610cb0169f607e95f994c49d089c507952 ]
+[ Upstream commit ac46dac1613a7c971e28e16d3a7a6ad4b1ae6c5a ]
 
-Platform drivers invoke rproc_vq_interrupt() from hard-IRQ handlers,
-threaded handlers, and work items. Because rpmsg callbacks may sleep,
-the virtio core's synchronize_rcu() fallback does not synchronize with
-callbacks across all these contexts. A device reset can therefore
-complete while a callback is still running.
+The ThinkPad L13 Gen 2a firmware declares GPIO 11 as an edge-triggered
+interrupt in _AEI, but the EC uses the same GPIO as an output to drive the
+Caps Lock LED.
 
-Add an SRCU domain per rproc. Protect both the queue lookup and
-vring_interrupt() with it, and synchronize the domain in the new hook.
+When gpiolib registers the ACPI event, the pin is configured as an input and
+firmware writes can no longer control the LED.
 
-__rproc_virtio_del_vqs() can race with rproc_vq_interrupt() too. Clear
-all queue pointers and synchronize the SRCU domain before freeing the
-queues, so callers that already found a queue can finish using it.
-Read rvring->vq once to avoid a second load after deletion starts.
+Add a DMI quirk to ignore the erroneous interrupt declaration automatically.
 
-The SRCU domain has the same lifetime as struct rproc. Its cleanup can
-sleep, so document that rproc_free() and rproc_put() must not drop the
-last reference from atomic context.
-
-Assisted-by: LLM
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20260908053817.26065-4-kmehltretter@gmail.com>
+Cc: Mark Pearson <mpearson-lenovo@squebb.ca>
+Reported-by: Nikodem Sanecki <nikodemsanecki@gmail.com>
+Closes: https://lore.kernel.org/linux-gpio/CAAUQFRPW-rbcZV-=qV1NMjF_358sdJTiGvQuRxRqAsehY+J9Qg@mail.gmail.com/
+Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Link: https://patch.msgid.link/20261015193924.4081906-1-mario.limonciello@amd.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The checked-out tree is v7.3.6. This commit fixes a real virtqueue use-
-after-free on remoteproc stop and recovery, and it applies cleanly here.
+# Should "gpiolib: acpi: Ignore GPIO 11 interrupt on ThinkPad L13 Gen
+2a" go to 7.3.y?
 
-## Phase 1: Commit message forensics
+**Tree:** v7.3.6 (`git describe HEAD` = `v7.3.6`; Makefile 7.3.6).
+**Upstream commit:** ac46dac1613a7, first in v7.4-rc1
+(`v7.4-rc1~97^2~12`).
 
-**Record:** [remoteproc] [implement] synchronize_cbs() for virtio
-devices so a reset cannot finish while a virtqueue callback is still
-running.
+## Phase 1: commit message
 
-**1.2 Tags.** No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Acked-
-by:, Cc: stable, or Link:. Present: Assisted-by: LLM; Signed-off-by:
-Karl Mehltretter; Signed-off-by: Michael S. Tsirkin; Message-ID:
-`<20260908053817.26065-4-kmehltretter@gmail.com>`. That id is patch 3/6
-of a series (cover letter is -1). Sasha Levin’s trailer is absent. No
-syzbot report.
+- **1.1 Subject.** Record: [gpiolib: acpi] [Ignore] [DMI quirk so
+  gpiolib skips GPIO 11 in `_AEI` on the ThinkPad L13 Gen 2a]
+- **1.2 Tags.** Record:
+  - Reported-by: Nikodem Sanecki (one real user)
+  - Closes: a linux-gpio lore report
+  - Cc: Mark Pearson (Lenovo)
+  - Reviewed-by: Andy Shevchenko (gpiolib-acpi reviewer)
+  - Signed-off-by: Mario Limonciello (AMD) and Bartosz Golaszewski (GPIO
+    maintainer)
+  - Link:
+    patch.msgid.link/20261015193924.4081906-1-mario.limonciello@amd.com
+  - No Fixes:, no Cc: stable, no syzbot.
+- **1.3 Body.** Record: The firmware lists GPIO 11 as an edge-triggered
+  `_AEI` interrupt, but the EC drives that pin as an output for the Caps
+  Lock LED. When gpiolib registers the ACPI event, it requests the pin
+  as an input. After that the firmware can no longer drive the LED. The
+  in-code comment names BIOS R1QET54W (1.40).
+- **1.4 Hidden fix?** Record: This is an open hardware-quirk fix, not a
+  hidden one. It belongs to the "QUIRKS and WORKAROUNDS" exception.
 
-**1.3 Body.** Platform drivers call `rproc_vq_interrupt()` from hard
-IRQ, threaded IRQ, and work items. rpmsg callbacks may sleep, so
-virtio’s `synchronize_rcu()` fallback does not wait for them. Reset can
-return, and queue teardown can free the virtqueue, while
-`vring_interrupt()` is still using it. The fix adds a per-`rproc` SRCU
-domain, holds it across the queue lookup and `vring_interrupt()`, and
-waits on it from the new `synchronize_cbs` hook and from
-`__rproc_virtio_del_vqs()` before `vring_del_virtqueue()`.
-`cleanup_srcu_struct()` can sleep, so the last `rproc_free()` /
-`rproc_put()` must not run in atomic context. No stack trace and no
-version range in the message.
+## Phase 2: diff
 
-**1.4 Hidden fix?** No. The subject is an implementation, but the body
-describes a concrete lifetime race, not a feature.
+- **2.1 Inventory.** Record: one file, `drivers/gpio/gpiolib-acpi-
+  quirks.c`, +17/-0. It adds one entry to the `__initconst` table
+  `gpiolib_acpi_quirks[]`. No functions change. It is a single-file,
+  data-only change.
+- **2.2 Flow.** Record:
+  - Before: on a LENOVO system with "21AB" in the product name,
+    `acpi_gpiochip_alloc_event()` requests pin 11 of AMDI0030:00 as an
+    ACPI event input.
+  - After: `acpi_gpio_setup_params()` matches the entry and sets
+    `ignore_interrupt = "AMDI0030:00@11"`. `acpi_gpiochip_alloc_event()`
+    (core.c:399) then logs "Ignoring interrupt on pin 11" and skips the
+    request.
+- **2.3 Category.** Record: (h) hardware workaround, a DMI quirk-table
+  entry.
+- **2.4 Quality.** Record: The entry has exactly the shape of the
+  existing Acer Nitro V 14/15 entries next to it, which also use
+  `AMDI0030:00@11` and `@8`.
+  - If the command-line `gpiolib_acpi.ignore_interrupt=` is set, it
+    still takes precedence, because the quirk only applies when that is
+    NULL.
+  - Regression risk is limited to machines matching LENOVO plus "21AB".
+    Such a machine loses only an event that the firmware wrongly
+    declares on an output pin.
 
-## Phase 2: Diff analysis
+## Phase 3: git history
 
-**Record:** `remoteproc_core.c` (+12), `remoteproc_virtio.c` (+37/−7),
-`include/linux/remoteproc.h` (+3). Functions: `rproc_type_release`,
-`rproc_alloc`, `rproc_free`, `rproc_put`, `rproc_vq_interrupt`,
-`rp_find_vq`, `__rproc_virtio_del_vqs`, new
-`rproc_virtio_synchronize_cbs`, and `rproc_virtio_config_ops`. Single-
-subsystem, about 45 lines. Not a refactor.
+- **3.1 Blame.** Record: The quirk infrastructure is present. It came
+  via 92dc572852ddc ("Move quirks to a separate file"), and
+  `ignore_interrupt` handling exists at quirks.c:30 and :136. The table
+  neighbours (Acer Nitro V 14/15, ASUS ProArt PX13) are all in this
+  tree. The underlying behaviour (requesting `_AEI` pins as inputs) is
+  long-standing.
+- **3.2 Fixes: target.** Record: none; not applicable to a quirk
+  addition.
+- **3.3 File history.** Record: In v7.3..origin/master, the other
+  changes to these files are:
+  - 6da1f3437435c (Acer Nitro V 16S AI)
+  - 5a088d1b72662 (Acer Nitro 16S AI)
+  - 8d37f20173a27 (IdeaPad Slim 3 15ABR8)
+  - 1900b5a41493e (ZenBook UX425UA)
+  - 3fd4bf93d586c (relative-path lookup fix)
 
-**Before → after**
+  All are independent. None is a prerequisite.
+- **3.4 Author.** Record: Mario Limonciello (AMD) wrote most of the AMD-
+  platform `gpiolib_acpi` quirks in this file.
+- **3.5 Dependencies.** Record: none. `git apply --check` of the
+  upstream diff on v7.3.6 succeeds cleanly.
 
-- `rproc_vq_interrupt()` looked up `rvring->vq` and called
-  `vring_interrupt()` with no wait point. It now takes `srcu_read_lock`,
-  loads the pointer once with `READ_ONCE`, runs the callback, then
-  unlocks.
-- `__rproc_virtio_del_vqs()` cleared `rvring->vq` and freed the queue in
-  the same loop. It now publishes NULL with `WRITE_ONCE` for every
-  queue, `synchronize_srcu()`, then frees.
-- `rp_find_vq()` publishes the new queue with `WRITE_ONCE`.
-- `virtio_config_ops.synchronize_cbs` was NULL, so
-  `virtio_synchronize_cbs()` used `synchronize_rcu()`. It now waits on
-  the same SRCU domain.
-- `rproc_alloc()` / `rproc_type_release()` init and clean up that
-  domain. `init_srcu_struct()` failure frees the allocation before
-  `device_initialize()`.
+## Phase 4: mailing list
 
-**Bug class:** use-after-free / missing callback synchronization.
-`rpmsg_recv_done()` takes `vrp->endpoints_lock` and `ept->cb_lock` and
-allocates with `GFP_KERNEL`, so the callback sleeps.
-`virtio_synchronize_cbs()` documents the RCU fallback as only covering
-interrupt, preemption-disabled, and softirq regions. A work item or
-threaded handler is not one of those.
+- **4.1 Submission.** Record: `b4 dig` found v1 only, which is the
+  version applied. Andy Shevchenko replied with Reviewed-by and asked
+  Bartosz to "add this to your fixes branch". Bartosz said he had
+  already sent his final fixes PR and would queue it with upcoming
+  fixes. Both maintainers treated it as a fix. There were no NAKs or
+  concerns.
+- **4.2 Recipients.** Record: Mika Westerberg, Andy Shevchenko, Linus
+  Walleij, Bartosz Golaszewski, linux-gpio, linux-acpi, plus Mark
+  Pearson (Lenovo) and the reporter.
+- **4.3 Bug report.** Record: UNVERIFIED. The Closes: thread returned
+  404 from lore through both curl and lei. Its details rest on the
+  commit text and the in-code comment.
+- **4.4 Series.** Record: standalone single patch.
+- **4.5 Stable discussion.** Record: none found. Nobody nominated it for
+  stable in the thread.
 
-**Quality.** The publish/wait pattern is the usual one: NULL the
-pointer, wait until readers that already loaded it have finished, then
-free. `srcu_read_lock()` and `srcu_read_unlock()` are paired in the same
-function, and SRCU readers may sleep. `synchronize_srcu()` runs from
-reset and `del_vqs`, which are process context (`rpmsg_remove()` →
-`virtio_reset_device()`).
+## Phase 5: code semantics
 
-Two limits, both visible in the patch and the cover letter: remoteproc
-reset only stores status 0, so a new notification can still arrive after
-`synchronize_cbs()` returns; and `cleanup_srcu_struct()` sleeps
-(`flush_work` / `timer_delete_sync` in `kernel/rcu/srcutree.c`), which
-is a new constraint on the last `put_device()`. `idr_find()`’s header
-says the caller should hold `rcu_read_lock()`; this patch does not add
-that. The existing call site has never held it either, and
-`idr_remove()` happens later in `rproc_virtio_remove()`, not in
-`del_vqs`.
+- **5.1 Functions.** Record: no function is modified. The new table
+  entry is consumed by `acpi_gpio_setup_params()` (postcore_initcall).
+- **5.2 Callers.** Record: the result is used through
+  `acpi_gpio_in_ignore_list(ACPI_GPIO_IGNORE_INTERRUPT, …)` in
+  `acpi_gpiochip_alloc_event()`. That runs once at GPIO chip
+  registration and boot.
+- **5.3 Callees.** Record: `dmi_first_match()`, which is substring
+  matching via `DMI_MATCH`.
+- **5.4 Reachability.** Record: every boot on the affected laptop. A
+  user cannot trigger it; it is boot-time hardware behaviour.
+- **5.5 Similar patterns.** Record: same pin, same controller and same
+  failure class as the Acer Nitro entries already in this file.
 
-## Phase 3: Git history
+## Phase 6: this tree
 
-**Record:** The racy body of `rproc_vq_interrupt()` and
-`__rproc_virtio_del_vqs()` comes from Ohad Ben-Cohen, 2011–2012
-(`7a186941626d19`, `ac8954a413930d`). The hook it fills in has been in
-this tree since `48b69959a8559` (“virtio: introduce config op to
-synchronize vring callbacks”, 2022-05-31), which is an ancestor of HEAD.
-There is no Fixes: tag. Recent history of these files is unrelated
-(trace-buffer naming, shutdown-vs-crash races, async attach). This
-commit is not part of a remoteproc prerequisite series; the other five
-patches are other virtio transports.
+- **6.1 Bug present?** Record: Yes. v7.3.6 has the `_AEI` request path
+  and no entry for 21AB, so the Caps Lock LED is broken on this machine
+  with this kernel.
+- **6.2 Backport difficulty.** Record: applies cleanly.
+- **6.3 Related fixes?** Record: none already here. The sibling quirks
+  from v7.4-rc1 are also absent, but they are independent candidates.
 
-`git log --oneline --author='Karl Mehltretter' -- drivers/remoteproc`
-was not needed beyond the one commit: the author is not the subsystem
-maintainer. Michael S. Tsirkin applied it.
+## Phase 7: subsystem
 
-The object `ffe14d610cb0` exists in the database and is not an ancestor
-of HEAD. `git merge-base --is-ancestor` exits 1. `vq_srcu` is absent
-from the tree.
+- **7.1** Record: gpiolib ACPI quirks, PERIPHERAL (one laptop model).
+- **7.2** Record: the quirk table is active and gets steady device
+  additions.
 
-## Phase 4: Mailing list
+## Phase 8: impact
 
-lore.kernel.org returned an Anubis challenge, so `b4 dig` could not
-match a hash that is not on HEAD. The thread is on openwall and in the
-git object.
+- **8.1 Who is affected.** Record: ThinkPad L13 Gen 2a (machine type
+  21AB) owners only.
+- **8.2 Trigger.** Record: every boot on that hardware. No user action
+  is needed.
+- **8.3 Severity.** Record: the Caps Lock LED does not work, a
+  functional hardware defect. Severity LOW to MEDIUM, with no crash or
+  corruption.
+- **8.4 Risk/benefit.** Record: small but real benefit for owners of the
+  machine. Near-zero risk: data-only and confined by DMI. The worst case
+  is that some other LENOVO product whose name contains "21AB" loses one
+  GPIO 11 `_AEI` event. That is unlikely given Lenovo's machine-type
+  naming, and the 82XM entry uses the same pattern.
 
-**Record:** [PATCH v3 0/6] and [PATCH v3 3/6], Message-ID
-`20260908053817.26065-4-kmehltretter@gmail.com`. v1 was 2026-08-18, v2
-2026-09-05, v3 2026-09-08. v3 split transports into separate patches
-and, after review, added the single `READ_ONCE` of the queue pointer and
-the `synchronize_srcu()` inside `__rproc_virtio_del_vqs()`.
+## Phase 9: synthesis
 
-Recipients included Michael Tsirkin, Jason Wang, Bjorn Andersson, and
-Mathieu Poirier, plus `linux-remoteproc` and `virtualization`. Tsirkin
-replied on 2026-09-08: “Thanks I applied since this looks like a net
-improvement,” and asked the author to keep working on remaining
-reset/shutdown issues. No NAK on this patch.
+- **For:**
+  - It is a hardware quirk for a real user-reported defect on shipping
+    hardware.
+  - It is a 17-line data entry identical in shape to its neighbours.
+  - It was reviewed by Andy Shevchenko and routed toward the GPIO fixes
+    branch.
+  - It applies cleanly and needs nothing else.
+- **Against:** the impact is cosmetic-ish (an LED) and limited to one
+  model.
+- **Unresolved:** I could not read the original report thread (lore
+  404). I did not compile it; it is a pure table entry using existing
+  struct fields.
 
-The cover letter says this hook was only build-tested (`W=1`, clang and
-gcc); no remoteproc hardware was available. It also says remoteproc
-reset does not stop the remote side, so a callback can still start after
-reset returns. That limitation is real and is not fixed here. The
-`del_vqs` wait still covers the free of the queue.
+**Stable rules checklist:**
+1. Obviously correct: PASS
+2. Fixes a real bug: PASS (reported by a user)
+3. Important issue: FAIL on strict severity, but quirks are an explicit
+   exception
+4. Small and contained: PASS (+17 lines, one table)
+5. No new features or APIs: PASS
+6. Applies to this tree: PASS (clean)
 
-A later patch for the same race was dropped because Mathieu Poirier’s
-tree already had `ffe14d610cb0` in v7.4-rc1 (Yuho Choi, 2026-11-02,
-linux-remoteproc). No stable-list discussion found; lore stable search
-was blocked.
+**Exception category:** hardware quirk/workaround (DMI quirk table).
 
-## Phase 5: Call paths
-
-**Record:** Modified functions are `rproc_vq_interrupt`,
-`__rproc_virtio_del_vqs`, `rp_find_vq`, `rproc_virtio_synchronize_cbs`,
-`rproc_alloc`, `rproc_type_release`.
-
-`rproc_vq_interrupt()` is exported and called from platform drivers,
-including:
-
-- work items: stm32 (`stm32_rproc_mb_vq_work`), i.MX
-  (`imx_rproc_vq_work`), i.MX DSP (`imx_dsp_rproc_vq_work`), Keystone
-  (`handle_event`), Xilinx R5 (`handle_event_notified`)
-- threaded IRQ: DA8xx `handle_event`
-- hard IRQ: Ingenic `vpu_interrupt`
-- mailbox RX: ST, TI K3, OMAP
-
-`vring_interrupt()` calls `vq->callback` directly. For virtio rpmsg that
-is `rpmsg_recv_done()`, which sleeps. `virtio_reset_device()` in
-`drivers/virtio/virtio.c` calls `virtio_synchronize_cbs()` and then the
-driver calls `del_vqs()`. `rpmsg_remove()` does exactly that: reset,
-drop child devices, `del_vqs()`.
-
-`rproc_stop()` runs `rproc_stop_subdevices()` (which unregisters the
-virtio device and frees the queues) before `rproc->ops->stop()`.
-Keystone’s `flush_work()` is inside `keystone_rproc_stop()`, so it runs
-after the queue has already been freed. The race is reachable on a
-normal stop or crash recovery, not only on an error path.
-
-`__rproc_shutdown()` and `rproc_trigger_recovery()` hold `rproc->lock`
-across that stop. stm32 and i.MX DSP take that mutex before calling
-`rproc_vq_interrupt()`, so they enter SRCU while already holding the
-same lock the synchronizer takes first. That order does not deadlock
-with `synchronize_srcu()`. rpmsg itself does not take `rproc->lock`.
-`rproc_report_crash()` is explicitly atomic-safe and only queues work
-under `crash_handler_lock`.
-
-## Phase 6: This tree
-
-**Record:** `git describe HEAD` is `v7.3.6` (`VERSION=7`,
-`PATCHLEVEL=3`, `SUBLEVEL=6`). The buggy code is present:
-`rproc_vq_interrupt()` still returns `vring_interrupt(0, rvring->vq)`
-with no SRCU, and `__rproc_virtio_del_vqs()` still nulls and frees in
-one loop. `virtio_config_ops.synchronize_cbs` exists and the remoteproc
-ops table leaves it NULL. `git apply --check` of `ffe14d610cb0`
-succeeds; the core hunks land at a 3-line offset, and the virtio and
-header hunks match. Blob `drivers/remoteproc/remoteproc_virtio.c` is
-`d5e9ff045a28`, the same preimage as the patch. No earlier fix for this
-race is in the file history.
-
-## Phase 7: Subsystem
-
-**Record:** `drivers/remoteproc/` plus virtio rpmsg. Criticality is
-IMPORTANT: coprocessors, DSPs, and MCUs on SoCs, not every desktop, but
-a normal path on those systems. The subsystem is active (shutdown,
-crash, and attach fixes are recent) and this particular race has been in
-the virtio callback path since 2012, and has been wrong relative to
-`synchronize_cbs` since 2022.
-
-## Phase 8: Impact and risk
-
-**Record:** Users of remoteproc virtio/rpmsg. Trigger is stop, unbind,
-shutdown, or crash recovery while a threaded or workqueue callback is
-inside `vring_interrupt()`. That is a normal operation, not a crafted
-race. Unprivileged users can reach it where remoteproc sysfs or the
-character device is exposed (`rproc_cdev_write` / sysfs call
-`rproc_shutdown()`); otherwise it is a privileged or driver-unbind path.
-Failure mode is a use-after-free of the virtqueue and anything the
-callback still touches. Severity is HIGH.
-
-Benefit is high for those platforms. Risk is low: about 45 lines, no
-userspace API, no signature change, SRCU read-side on the interrupt path
-and a grace period only on reset/teardown. Residual risk is the one the
-author stated: a callback that starts after `synchronize_cbs()` returns
-can still race with rpmsg child removal until `del_vqs()` waits. That
-window is pre-existing. The new sleep-in-release rule is documented; in-
-tree `rproc_free()` / `rproc_put()` callers are probe, remove, and devm
-paths.
-
-## Phase 9: Synthesis
-
-For: virtqueue UAF on stop/recovery; `synchronize_rcu()` cannot wait for
-a sleeping rpmsg callback; work is flushed only after the queue is
-freed; fix matches the virtio hook contract; small; applies to v7.3.6;
-virtio maintainer applied it; remoteproc maintainer treated
-`ffe14d610cb0` as the fix for this race.
-
-Against: build-tested only; author states that reset still does not stop
-new callbacks; `idr_find()` is still not under `rcu_read_lock()`; last
-reference must not be dropped in atomic context.
-
-Unresolved: no hardware run was reported upstream. No in-tree callback
-was found that takes `rproc->lock` inside the SRCU section.
-
-Stable checklist:
-
-1. Obviously correct and tested: PASS for the queue-free race (standard
-   SRCU publish/wait). Runtime testing upstream was build-only.
-2. Real user bug: PASS.
-3. Important: PASS (use-after-free, crash).
-4. Small and contained: PASS (3 files, +45/−7).
-5. No new feature or API: PASS. It fills an existing optional
-   `virtio_config_ops` hook.
-6. Applies here: PASS (`git apply --check`).
-
-Not a device-id, quirk, DT, build, or documentation exception. It is a
-straight bugfix.
+The commit makes the Caps Lock LED work on ThinkPad L13 Gen 2a machines
+under 7.3.6. The firmware wrongly lists the LED's output pin as an
+interrupt, and gpiolib grabs it as an input. The fix is the same kind of
+DMI quirk entry this table already carries for Acer machines with the
+same AMD GPIO 11 problem. It is data-only, confined to matching
+hardware, reviewed, and applies cleanly to this tree. That puts it
+squarely in the hardware-quirk exception.
 
 ## Verification
 
-- [Phase 1] Subject, body, and tags taken from the given message and
-  confirmed with `git show -s ffe14d610cb0`. No Fixes/Reported-by/Cc:
-  stable.
-- [Phase 2] Diff is +45/−7 across three remoteproc files.
-  `rpmsg_recv_done()` takes mutexes and uses `GFP_KERNEL`
-  (`drivers/rpmsg/virtio_rpmsg_bus.c`). `virtio_synchronize_cbs()` falls
-  back to `synchronize_rcu()` (`include/linux/virtio_config.h`).
-  `cleanup_srcu_struct()` flushes work (`kernel/rcu/srcutree.c`).
-- [Phase 3] `git blame` on `rproc_vq_interrupt` and
-  `__rproc_virtio_del_vqs`: introduced 2011–2012. `48b69959a8559` is an
-  ancestor. `ffe14d610cb0` is a commit object and is not an ancestor of
+- [Phase 1] Read the full upstream commit message (`git show
+  ac46dac1613a7`). Tags are as listed above, with no syzbot, Fixes: or
+  stable tag.
+- [Phase 2] Diff: +17/-0 in `gpiolib-acpi-quirks.c`, one `dmi_system_id`
+  entry with `.ignore_interrupt = "AMDI0030:00@11"`.
+- [Phase 2] Read `acpi_gpio_setup_params()` (quirks.c:400-421) and
+  `acpi_gpio_in_ignore_list()`. The quirk applies only when the module
+  parameter is unset.
+- [Phase 2] Read `acpi_gpiochip_alloc_event()`. The ignore check at
+  core.c:399 skips `acpi_request_own_gpiod()` for the pin.
+- [Phase 3] `git log` on the quirk file: infrastructure from
+  92dc572852ddc and neighbouring quirks are present in v7.3.6.
+- [Phase 3] `git log v7.3..origin/master` on gpiolib-acpi files: the
+  sibling quirks are all absent locally and none is a prerequisite.
+- [Phase 3] `git describe --contains ac46dac1613a7` gives
+  v7.4-rc1~97^2~12. `git merge-base --is-ancestor` shows it is not in
   HEAD.
-- [Phase 4] Openwall thread for `20260908053817.26065-4` and Tsirkin’s
-  “net improvement” reply. Cover letter: v1→v3, build-tested only, reset
-  does not stop new callbacks. Yuho Choi: same race already fixed by
-  `ffe14d610cb0` in v7.4-rc1. lore.kernel.org fetch blocked by Anubis.
-  `b4 dig` had no commit on HEAD to match.
-- [Phase 5] Callers from `git grep rproc_vq_interrupt`. Stop order from
-  `rproc_stop()`: subdevice stop (virtio unregister) then `ops->stop()`.
-  Keystone `flush_work()` is in `ops->stop`. `rpmsg_remove()` calls
-  `virtio_reset_device()` then `del_vqs()`.
-- [Phase 6] `git describe HEAD` → `v7.3.6`. Buggy functions present.
-  `git apply --check` of `ffe14d610cb0` succeeded.
-- [Phase 7] Files are `drivers/remoteproc/` and
-  `include/linux/remoteproc.h`. `CONFIG_REMOTEPROC` selects `VIRTIO`.
-  SRCU is `default y` (`TINY_SRCU` or `TREE_SRCU`).
-- [Phase 8] Failure mode is virtqueue use-after-free during
-  stop/recovery. No in-tree `rproc->lock` acquisition inside the rpmsg
-  callback. `rproc_report_crash()` does not take `rproc->lock`.
-- UNVERIFIED: no upstream hardware reproduction. Whether an out-of-tree
-  rpmsg callback takes `rproc->lock` was not exhaustively proven.
-
-This should be backported to v7.3.6. It closes a virtqueue use-after-
-free on a path those systems already exercise, and the patch applies as-
-is.
+- [Phase 4] `b4 dig -a`: v1 only. In the saved thread, Andy gave
+  Reviewed-by and asked for the fixes branch, and Bartosz said he would
+  queue it with upcoming fixes.
+- [Phase 4] UNVERIFIED: the Closes: report thread returned 404 from lore
+  through curl and lei.
+- [Phase 5] `git grep` for "21AB" and "L13 Gen 2" in drivers/ and sound/
+  found no other quirk referencing this machine.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` of the
+  upstream diff gives APPLY-OK.
+- UNVERIFIED: I did not compile it. It is a table entry using existing
+  fields of `struct acpi_gpiolib_dmi_quirk` (quirks.c:133-137).
+- UNVERIFIED: that "21AB" maps only to the L13 Gen 2a. This relies on
+  the commit and on Lenovo being Cc'd.
 
 **YES**
 
- drivers/remoteproc/remoteproc_core.c   | 12 +++++++++
- drivers/remoteproc/remoteproc_virtio.c | 37 +++++++++++++++++++++-----
- include/linux/remoteproc.h             |  3 +++
- 3 files changed, 45 insertions(+), 7 deletions(-)
+ drivers/gpio/gpiolib-acpi-quirks.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/drivers/remoteproc/remoteproc_core.c b/drivers/remoteproc/remoteproc_core.c
-index 263e12f022ea8..4bf69003b7da2 100644
---- a/drivers/remoteproc/remoteproc_core.c
-+++ b/drivers/remoteproc/remoteproc_core.c
-@@ -2413,6 +2413,7 @@ static void rproc_type_release(struct device *dev)
- 
- 	dev_info(&rproc->dev, "releasing %s\n", rproc->name);
- 
-+	cleanup_srcu_struct(&rproc->vq_srcu);
- 	idr_destroy(&rproc->notifyids);
- 
- 	if (rproc->index >= 0)
-@@ -2510,6 +2511,11 @@ struct rproc *rproc_alloc(struct device *dev, const char *name,
- 	if (!rproc)
- 		return NULL;
- 
-+	if (init_srcu_struct(&rproc->vq_srcu)) {
-+		kfree(rproc);
-+		return NULL;
-+	}
-+
- 	rproc->priv = &rproc[1];
- 	rproc->auto_boot = true;
- 	rproc->elf_class = ELFCLASSNONE;
-@@ -2574,6 +2580,9 @@ EXPORT_SYMBOL(rproc_alloc);
-  *
-  * If no one holds any reference to rproc anymore, then its refcount would
-  * now drop to zero, and it would be freed.
-+ *
-+ * Context: Any context, but the last reference must not be dropped from
-+ * atomic context.
-  */
- void rproc_free(struct rproc *rproc)
- {
-@@ -2589,6 +2598,9 @@ EXPORT_SYMBOL(rproc_free);
-  *
-  * If no one holds any reference to rproc anymore, then its refcount would
-  * now drop to zero, and it would be freed.
-+ *
-+ * Context: Any context, but the last reference must not be dropped from
-+ * atomic context.
-  */
- void rproc_put(struct rproc *rproc)
- {
-diff --git a/drivers/remoteproc/remoteproc_virtio.c b/drivers/remoteproc/remoteproc_virtio.c
-index d5e9ff045a28a..7fefb4bd7adcb 100644
---- a/drivers/remoteproc/remoteproc_virtio.c
-+++ b/drivers/remoteproc/remoteproc_virtio.c
-@@ -23,6 +23,7 @@
- #include <linux/err.h>
- #include <linux/kref.h>
- #include <linux/slab.h>
-+#include <linux/srcu.h>
- 
- #include "remoteproc_internal.h"
- 
-@@ -88,15 +89,23 @@ static bool rproc_virtio_notify(struct virtqueue *vq)
-  */
- irqreturn_t rproc_vq_interrupt(struct rproc *rproc, int notifyid)
- {
-+	irqreturn_t ret = IRQ_NONE;
- 	struct rproc_vring *rvring;
-+	struct virtqueue *vq;
-+	int idx;
- 
- 	dev_dbg(&rproc->dev, "vq index %d is interrupted\n", notifyid);
- 
-+	idx = srcu_read_lock(&rproc->vq_srcu);
-+
- 	rvring = idr_find(&rproc->notifyids, notifyid);
--	if (!rvring || !rvring->vq)
--		return IRQ_NONE;
-+	vq = rvring ? READ_ONCE(rvring->vq) : NULL;
-+	if (vq)
-+		ret = vring_interrupt(0, vq);
- 
--	return vring_interrupt(0, rvring->vq);
-+	srcu_read_unlock(&rproc->vq_srcu, idx);
-+
-+	return ret;
- }
- EXPORT_SYMBOL(rproc_vq_interrupt);
- 
-@@ -153,7 +162,7 @@ static struct virtqueue *rp_find_vq(struct virtio_device *vdev,
- 
- 	vq->num_max = num;
- 
--	rvring->vq = vq;
-+	WRITE_ONCE(rvring->vq, vq);
- 	vq->priv = rvring;
- 
- 	/* Update vring in resource table */
-@@ -165,14 +174,20 @@ static struct virtqueue *rp_find_vq(struct virtio_device *vdev,
- 
- static void __rproc_virtio_del_vqs(struct virtio_device *vdev)
- {
-+	struct rproc *rproc = vdev_to_rproc(vdev);
- 	struct virtqueue *vq, *n;
- 	struct rproc_vring *rvring;
- 
--	list_for_each_entry_safe(vq, n, &vdev->vqs, list) {
-+	list_for_each_entry(vq, &vdev->vqs, list) {
- 		rvring = vq->priv;
--		rvring->vq = NULL;
--		vring_del_virtqueue(vq);
-+		WRITE_ONCE(rvring->vq, NULL);
- 	}
-+
-+	/* Synchronize with rproc_vq_interrupt() callers that found a queue. */
-+	synchronize_srcu(&rproc->vq_srcu);
-+
-+	list_for_each_entry_safe(vq, n, &vdev->vqs, list)
-+		vring_del_virtqueue(vq);
- }
- 
- static void rproc_virtio_del_vqs(struct virtio_device *vdev)
-@@ -242,6 +257,13 @@ static void rproc_virtio_reset(struct virtio_device *vdev)
- 	dev_dbg(&vdev->dev, "reset !\n");
- }
- 
-+static void rproc_virtio_synchronize_cbs(struct virtio_device *vdev)
-+{
-+	struct rproc *rproc = vdev_to_rproc(vdev);
-+
-+	synchronize_srcu(&rproc->vq_srcu);
-+}
-+
- /* provide the vdev features as retrieved from the firmware */
- static u64 rproc_virtio_get_features(struct virtio_device *vdev)
- {
-@@ -330,6 +352,7 @@ static const struct virtio_config_ops rproc_virtio_config_ops = {
- 	.find_vqs	= rproc_virtio_find_vqs,
- 	.del_vqs	= rproc_virtio_del_vqs,
- 	.reset		= rproc_virtio_reset,
-+	.synchronize_cbs = rproc_virtio_synchronize_cbs,
- 	.set_status	= rproc_virtio_set_status,
- 	.get_status	= rproc_virtio_get_status,
- 	.get		= rproc_virtio_get,
-diff --git a/include/linux/remoteproc.h b/include/linux/remoteproc.h
-index a44368737b39a..ff0ad1e12c015 100644
---- a/include/linux/remoteproc.h
-+++ b/include/linux/remoteproc.h
-@@ -15,6 +15,7 @@
- #include <linux/cdev.h>
- #include <linux/completion.h>
- #include <linux/idr.h>
-+#include <linux/srcu.h>
- #include <linux/of.h>
- #include <linux/rsc_table.h>
- 
-@@ -228,6 +229,7 @@ enum rproc_features {
-  * @mappings: list of iommu mappings we initiated, needed on shutdown
-  * @bootaddr: address of first instruction to boot rproc with (optional)
-  * @rvdevs: list of remote virtio devices
-+ * @vq_srcu: SRCU domain for the virtqueue callbacks of @rvdevs
-  * @subdevs: list of subdevices, to following the running state
-  * @notifyids: idr for dynamically assigning rproc-wide unique notify ids
-  * @index: index of this rproc device
-@@ -274,6 +276,7 @@ struct rproc {
- 	struct list_head mappings;
- 	u64 bootaddr;
- 	struct list_head rvdevs;
-+	struct srcu_struct vq_srcu;
- 	struct list_head subdevs;
- 	struct idr notifyids;
- 	int index;
+diff --git a/drivers/gpio/gpiolib-acpi-quirks.c b/drivers/gpio/gpiolib-acpi-quirks.c
+index 3fe05221ba53c..c91d7a07e3977 100644
+--- a/drivers/gpio/gpiolib-acpi-quirks.c
++++ b/drivers/gpio/gpiolib-acpi-quirks.c
+@@ -372,6 +372,23 @@ static const struct dmi_system_id gpiolib_acpi_quirks[] __initconst = {
+ 			.ignore_interrupt = "AMDI0030:00@8",
+ 		},
+ 	},
++	{
++		/*
++		 * ACPI incorrectly declares GPIO 11 as an interrupt in _AEI,
++		 * although the EC uses the pin to control the Caps Lock LED.
++		 * Requesting the interrupt configures the pin as an input and
++		 * prevents the LED from working.
++		 * Found in BIOS R1QET54W (1.40).
++		 * https://lore.kernel.org/linux-gpio/CAAUQFRPW-rbcZV-=qV1NMjF_358sdJTiGvQuRxRqAsehY+J9Qg@mail.gmail.com/
++		 */
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "21AB"),
++		},
++		.driver_data = &(struct acpi_gpiolib_dmi_quirk) {
++			.ignore_interrupt = "AMDI0030:00@11",
++		},
++	},
+ 	{
+ 		/*
+ 		 * Spurious wakeups from TP_ATTN# pin
 -- 
 2.53.0
 
