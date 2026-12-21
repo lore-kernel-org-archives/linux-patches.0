@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869990;
-	b=SoOGDO3o4Sv7vD3P2/m/vzTvaSIL4nKq32mBaAHUgT31i+wX3GZTQWC/yYyQNW01IwGB
-	 FJT/+4TMxYEaMWIIKKaEgGdvMTDcuVuwtbzetXEHaNB2r7pA+SJwD9BrGV+6zbH3iyonL
-	 q/HU34fijuzBfme4T2j3mBFDKGeFDR6EsVklIk0KkeIXnM+fVmEy7kjIAR2GfGh1SuMGZ
-	 fby/0k7ls/tIpoXbjVWXo/rKMG9fHkJti8bMZly9aqPRosOZrQqPiZ35oQBf/anNMh/tk
-	 n11YLmkL1SKBx8XncSjwS1p1XIpc9znkxBjhykWByyzR6p0BSNLx9jYABVo4ROSSb1w==
+	t=1797869992;
+	b=TvrAIWxi+pkYazAaSX4+R58BK+AX9b9Kx3IdCgHkkCie4sAuA4uoxZu7cNeB0Pd+c+7m
+	 q4ScNI+a0qIbo6B5mvEede/52OK8Fx5dvJdN66+v6LlTkXYCTxgSwTgQH4EKvP/sqZtDN
+	 uOSdrGZkI9GwA9FGNgvONqjwxKeP7dOLLC2G9VOl215JWynqqZIVE5Xa0lXrOuILbOKpF
+	 nSGOt7BsK7RhVzRIoxE5FdLgym1G+oSm4aQUeDldboZ04Awt9b+NtW+4grTCamMugJMXK
+	 2ULJjOOjJ5obRQ22KrWOAa+cXUcfkAJFUcXMk6/OpG7ZI0tidhwcEpmm8TL9mNX167w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869990;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869992;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rO140tg/jCyCM2inJa8/zG9HSHJlNNNWIonuE8XN1iM=;
-	b=BW5DVXU0piXGxvl0okY2JYLisf3KB2fM5YO7GKu5jl5cMs2KLKkxwKE8+I/k+6whKXMo
-	 FZy9rGTlyoGfMioDE2bnXYhGNCc0jS8ru6MwOKQrw21uP/suG+WkJUu4s3jOgeCdpiWaE
-	 6pUc6DR+OA2KBjibn4xeZF4qZYmIxgWb1raEaaWOULBU+xiGRgECzlCW9QZBv860T6+tV
-	 u6Dh8gmxkGWG+dBcI3xvDHstu5ngIJIrN3FyigP57ixOM593dP1iRPAuJ90/La+GIkvox
-	 6vT1hl10kDZ6/Pup/dflbE+DzlJNZOyi3J/tEvrZSRc4W42ezEzD6YDgDuaTijLr1yg==
+	bh=LzkV4VnP2godCs8D4HdIiahJXGEhObu6j7HCx2rqHMk=;
+	b=23YQr9Mu7JExXukJ8CWrZSXi819v1kEh8Vu/Q+zY9Ikf/MG92+L1XPxiUJVPOV0IAMv+
+	 PCKPngS8ZvkQ9nVvDtBnMB8VIxMgmSvv9H+MttlfHsawpV3ie5T49HRwGZwjn+9It+zA0
+	 NZlY5RNmtUk2F8Os6T5pjXeFLme3m5z8+41iz4MPD4wAr9CxqXGi8Ru0iiiwKcWfQMk1U
+	 FZzh/F1P1l0pljXxt6Q1r73jI3a+lh2PvA96SZPjriNCP8txCGxyvjaTSwYZsOUpeldGA
+	 1uRm1Fs9k+CkjoMLFTG79aw2OYAKjurirn2FzUNJSrVbJn9t1PI9hn//1J3I8DSkLYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iscJu1hK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="hFFf/I7O";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33F3E606A31A;
-	Mon, 21 Dec 2026 16:19:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9EA0606A31A;
+	Mon, 21 Dec 2026 16:19:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iscJu1hK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 965031F000D9;
-	Mon, 21 Dec 2026 16:19:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hFFf/I7O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 178591F000D9;
+	Mon, 21 Dec 2026 16:19:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869990;
-	bh=rO140tg/jCyCM2inJa8/zG9HSHJlNNNWIonuE8XN1iM=;
+	s=korg; t=1797869992;
+	bh=LzkV4VnP2godCs8D4HdIiahJXGEhObu6j7HCx2rqHMk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iscJu1hKuUehjFS6/xA7zQAKPVDH246etjkI824Cd0waLSU86/gApMzyeoMCC7EE0
-	 Goe2OzjicFy+NRp+XSTD5hhY1CLRM+tPOiKxXf8jdmuty0p9VbVUHJXfvUjhPxZ4On
-	 ovGlnqHHfesGagJJ5qI75+YuyPXGi0p2SL3Onxm8=
+	b=hFFf/I7OmNB1iP6mX2gZVu9hghrkWm6aJdXE7Gdqwjk9tmTDffBQCilp9GNO0FZLA
+	 QJzxXqx5/JYuey0MVrOjzb42omZGluTLCkbo6Rfl8Ox1MCTY9hjaRt8fC5XRzOMyMi
+	 NC7/xauTvl0rzyrAXY97H7u+OhhF2SSaxjPxEQlo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	William Breathitt Gray <wbg@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Josef Bacik <josef@bacik.io>,
+	Tejun Heo <tj@kernel.org>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 256/336] gpio: pcie-idio-24: mark FET outputs and isolated inputs as fixed-direction
-Date: Mon, 21 Dec 2026 16:53:17 +0100
-Message-ID: <20261221155109.322514118@linuxfoundation.org>
+Subject: [PATCH 6.18 257/336] kernfs: deactivate a new node before publishing its id
+Date: Mon, 21 Dec 2026 16:53:18 +0100
+Message-ID: <20261221155109.345336484@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -68,62 +69,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+From: Josef Bacik <josef@bacik.io>
 
-[ Upstream commit aee7ddf6f8e25e94717d50afbfaa8bc19d8f854e ]
+[ Upstream commit 868e8aec9a0658d8f0e466a81bddfdc5ea4aafa0 ]
 
-Since the conversion to gpio-regmap, getting or setting the direction of
-any of the FET output or isolated input lines (0-47) goes through the
-control register translation which only supports the TTL/CMOS lines and
-returns -ENOTSUPP for all others. This breaks requesting these lines with
-an explicit direction.
+kernfs_find_and_get_node_by_id() can return a node that is still being
+initialized, although it must fail for one that was never activated.
 
-Declare these lines as having a fixed direction.
+Commit c25491747b21 ("kernfs: Add KERNFS_REMOVING flags") made it test
+kn->active instead of KERNFS_ACTIVATED. The flag is clear in a zeroed
+node, but an active count of zero reads as active, and
+__kernfs_new_node() only sets KN_DEACTIVATED_BIAS after the node is in
+the idr and has its reference count.
 
-Fixes: 1a200a396617 ("gpio: pcie-idio-24: Migrate to the regmap API")
-Acked-by: William Breathitt Gray <wbg@kernel.org>
-Link: https://patch.msgid.link/20261211-gpio-pcie-idio-24-fet-outputs-v1-1-c40a31513644@oss.qualcomm.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Fix by setting kn->active before the node is added to the idr.
+
+Fixes: c25491747b21 ("kernfs: Add KERNFS_REMOVING flags")
+Signed-off-by: Josef Bacik <josef@bacik.io>
+Link: https://patch.msgid.link/20261202-b4-kernfs-new-node-v1-1-25b4eb0468a2@bacik.io
+Acked-by: Tejun Heo <tj@kernel.org>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-pcie-idio-24.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ fs/kernfs/dir.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpio/gpio-pcie-idio-24.c b/drivers/gpio/gpio-pcie-idio-24.c
-index 5de2fa7e040db..4411a34e40a10 100644
---- a/drivers/gpio/gpio-pcie-idio-24.c
-+++ b/drivers/gpio/gpio-pcie-idio-24.c
-@@ -6,6 +6,8 @@
-  * This driver supports the following ACCES devices: PCIe-IDIO-24,
-  * PCIe-IDI-24, PCIe-IDO-24, and PCIe-IDIO-12.
-  */
-+
-+#include <linux/bitmap.h>
- #include <linux/bits.h>
- #include <linux/device.h>
- #include <linux/err.h>
-@@ -298,6 +300,8 @@ static int idio_24_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 	const size_t pci_bar_index = 2;
- 	const char *const name = pci_name(pdev);
- 	struct gpio_regmap_config gpio_config = {};
-+	DECLARE_BITMAP(fixed_direction_output, IDIO_24_NGPIO);
-+	DECLARE_BITMAP(fixed_direction_mask, IDIO_24_NGPIO);
- 	void __iomem *pex8311_regs;
- 	void __iomem *idio_24_regs;
- 	struct regmap *intcsr_map;
-@@ -378,6 +382,12 @@ static int idio_24_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 	gpio_config.reg_mask_xlate = idio_24_reg_mask_xlate;
- 	gpio_config.drvdata = idio24gpio->map;
+diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
+index 374eaa95ec3a7..7ec2822f31f88 100644
+--- a/fs/kernfs/dir.c
++++ b/fs/kernfs/dir.c
+@@ -642,6 +642,9 @@ static struct kernfs_node *__kernfs_new_node(struct kernfs_root *root,
+ 	if (!kn)
+ 		goto err_out1;
  
-+	/* FET Outputs and Isolated Inputs have a fixed direction */
-+	bitmap_from_u64(fixed_direction_mask, GENMASK_U64(47, 0));
-+	bitmap_from_u64(fixed_direction_output, GENMASK_U64(23, 0));
-+	gpio_config.fixed_direction_mask = fixed_direction_mask;
-+	gpio_config.fixed_direction_output = fixed_direction_output;
++	/* must be set before the idr publishes @kn to lookups by id */
++	atomic_set(&kn->active, KN_DEACTIVATED_BIAS);
 +
- 	return PTR_ERR_OR_ZERO(devm_gpio_regmap_register(dev, &gpio_config));
- }
+ 	idr_preload(GFP_KERNEL);
+ 	spin_lock(&root->kernfs_idr_lock);
+ 	ret = idr_alloc_cyclic(&root->ino_idr, kn, 1, 0, GFP_ATOMIC);
+@@ -657,7 +660,6 @@ static struct kernfs_node *__kernfs_new_node(struct kernfs_root *root,
+ 	kn->id = (u64)id_highbits << 32 | ret;
  
+ 	atomic_set(&kn->count, 1);
+-	atomic_set(&kn->active, KN_DEACTIVATED_BIAS);
+ 	RB_CLEAR_NODE(&kn->rb);
+ 
+ 	rcu_assign_pointer(kn->name, name);
 -- 
 2.53.0
 
