@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873727;
-	b=QCz0x6li001+5TxBzXd4yxYHwTUryqsuGtDsaShJDqPEenX3+VmTzSlNWwH3qYDsPqmR
-	 Jp+YdOnVRh6wDF+x8vOzcSuXA6yeQlyq5qmp7GoxCoHYz3yo/6wOc5iIX6h6t7hQkbOZE
-	 HbNmjCPBFb5q6brgStWoEdbXMy9S8yVF6PwkYn9hOC86xdt0nvYyYLhZI+7M13Uq6i3LC
-	 /hB5VtV9nquG+VrAgyb9JX3rNTvU6qE/LsyuiVjxdBvGGb1+cpPlf/fqWrbHwaFIXd+aK
-	 OYsY+cjnsW2cbux2dHrx/loM+LIgWONcdQYKCZvAwxuxKAlTIvabEzLbIHvBfAvw6OA==
+	t=1797873729;
+	b=VZRvH2vul1A0cQvX7i0jiuG3PlspqS3wfQtwQtjOuQtu/CIrw4ecWavBYY9fWrz/Z7YA
+	 TIfm9ZtPFjclWaWiEPXdGQiw+rZtmPKAYEvLcQNmA+FOoS+bKBMQckmeHWWrrTa+Wlng5
+	 +/TBI22zRGrnXGGXW2/L6h6bxkrbBthA9bvG2HirYwxuaUJeyeNbntN5/MUTXhi7dZqmK
+	 1V4naTIp9t5oljSHzfGitI95K6neHsf62TEJf+4nJ6y5uwO+R/9ubxU0Y/DQxvE8Irsck
+	 fOuAfN1jNA2VdIaSjbH/6pJnjl+ybVe3vNL2sJkHb7AlWtkitvyYW4GsMSdy8nZQ96Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873727;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873729;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=VSuw+Gsgs8EzVzRm7Sb44C0TlALQ25B4Xz/ss08+Sjs=;
-	b=mtlLeMUJozDDRe4Ft/12aUMdV9duxOE/khSDt5CGGn7lvM/Rix4K+dYSKq7zqahwRi0/
-	 7HGhEQHivXwglAyy28ZLhb5ijPr55SH493XqV/pmGnc73NM7eKGqHBmNIdDQveIJgQZvP
-	 5GoouE0Ll6ZWcEvjX+0EeIF/wu1STbayjJVexbDAxOeUGnTS5krphq/ikxDmkMnAAXQbG
-	 Urm8XmZC1pkqaUrRoaILBPjRV2bI2S0zQd7kIARTKffz4sRcA8H92+PkzrdWoRrbwTtdc
-	 FJFpF1GePRk5Kx/MH9LMvgkw0UseXcz9KV4rQU2W521NKbyot2vNUfcXqN7417JFuFg==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=cEoc2KrpOwpoN8BpBqXwxU1neNy0p0n0U03+w0rWDz8=;
+	b=kzl2MgBQNchCtFpkDd1UXW4WzUU5sOvgimNcjOIZM6D8oGwVtZTrq1Xs9J4LWxFOMQmq
+	 fDudiEo21KSll7G5xhkZeTKqK53mdE5m6dU6qyFujSMTmeMK7DE2YoO/5ZusuFSwKhLk/
+	 PLGCYmlFMa58h3axJEtV9P5lYz219L97UHfZufAyKNCdnAkqQwR/96DbOXWxbFWX3cFu9
+	 6KHpowAUXWaUb6+9FaarV+vpjNltun05odKhxJWulesY7qrKnkR0gJcAGu4w+wRW+6cff
+	 wX80XjlSOuXcLLUN/srn58MQUsc3UfG0C2x/tpvo8tgNMTtQrhqWsF3SNSscoK1Vnng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AMNO4rjJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mA1ZTQBY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72C41607FD43;
-	Mon, 21 Dec 2026 17:22:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6D8760AE6C2;
+	Mon, 21 Dec 2026 17:22:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AMNO4rjJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DB0F1F000DC;
-	Mon, 21 Dec 2026 17:22:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mA1ZTQBY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D911D1F00AC4;
+	Mon, 21 Dec 2026 17:22:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873727;
-	bh=VSuw+Gsgs8EzVzRm7Sb44C0TlALQ25B4Xz/ss08+Sjs=;
+	s=k20260515; t=1797873728;
+	bh=cEoc2KrpOwpoN8BpBqXwxU1neNy0p0n0U03+w0rWDz8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AMNO4rjJ1uxfqAmugmqQfNo46ZfwJrEmcJuTcaBCAocWM7qYAZDbOt28iSpBRU28e
-	 Swy7GTcnhADERrwGdlZohURbym+/00qptIn1QeoU7pR9Wp3163liC+z2/rj+aWtVZw
-	 JqbHzRVNra6cf4LAv8MddGMPRvMbZPE5djGnOXtm6Ykx6KAydYUZprDiQTdu+YXdOF
-	 qPxCGADTnlwRy7slNeaKKPTt60+UBkdY2A0JJLbtrU27eqx3K11xl9TmyjWaRo6nOU
-	 lR6qX7nEjKKzK53JWhkmwDAmcrkJWYC1mMrXtIxtKnpia8x4uh9YFxEjR8rlgaCEmZ
-	 htwP66nuJp3nw==
+	b=mA1ZTQBYa8L5z2jcESCJb9XX8uS2sP1AjMDP2f72g6NEpk78/PEZLLtCXjhTms24u
+	 gFYJQY8Zx8Ejp6rGChbu8eU979GmK0D84At+IietvlXvA0Lf++UOuxcR18o2cmGFog
+	 T1IhwuX1x9GINXghfIQoDZEMlodMuFtfSnYJhn6m7EFdkxnaZmA0P0UCjqEyaCsovs
+	 dmK8D6Y0gN+/QYq9vmydEohFpJoICJOrRU+XyHuVGAx1OeEpkFvkt3ouXOrK4v6Uwp
+	 CnmCYXs5UvSnjuvI7BRlChOI+RedMu0Rc+fuqrmXpcC7QJ66NvQ5ERiDZB4ts76BEn
+	 3U8l+WkrseYTA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Miquel Raynal <miquel.raynal@bootlin.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: =?UTF-8?q?Iv=C3=A1n=20Ezequiel=20Rodriguez?= <ivanrwcm25@gmail.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-spi@vger.kernel.org,
+	sre@kernel.org,
+	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] spi: cadence-qspi: Prevent SPI NAND continuous reads
-Date: Mon, 21 Dec 2026 11:53:24 -0500
-Message-ID: <20261221171316.1184659-289-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] power: supply: restore hwmon if extension update fails
+Date: Mon, 21 Dec 2026 11:53:25 -0500
+Message-ID: <20261221171316.1184659-290-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -63,278 +64,332 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Miquel Raynal <miquel.raynal@bootlin.com>
+From: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
 
-[ Upstream commit 3716c71d1c7783c6d731092403eb9f44c2a3a995 ]
+[ Upstream commit c996fa11ce8616aa3e8f5ebc34aa31a73dafac60 ]
 
-TI AM62Ax errata i2351, entitled "OSPI: Direct Access Controller (DAC)
-does not support Continuous Read mode with NAND Flash", explains that
-the CS can be deasserted almost at any time during a transfer (basically
-there is an interconnect arbitration every 1023 byte). This is an
-expected internal behaviour of the controller, but this leads to
-spurious CS deasserts. These are totally forbidden during SPI NAND
-continuous read transfers, because they indicate an end of transfer and
-the continuous read is then stopped on the flash side.
+power_supply_update_sysfs_and_hwmon() removes the existing hwmon group
+before recreating it. If recreation fails, register_extension() rolled
+back the extension but left hwmon absent.
 
-I initially tried to query the flash type and geometry to decide whether
-to apply a spi message size limit (there is a spi helper for that) but
-we cannot reliably get up to the MTD structure to discriminate if it is
-a NOR or a NAND we are playing with (it is not relevant to limit SPI NOR
-transfers, they are not affected). If we actually take this path, what
-limitation shall we enforce? The errata mentions 1023B, this is super
-low, less than a typical page size (about 2k or 4k, for most of them),
-so this is not usable. On my side, I only observed this problem on a
-2-page read in octal DTR mode with more than 12 dummy cycles. The
-writesize summed with the oobsize could be a relevant boundary, but it
-is still quite arbitrary. Hence, I opted for implementing a controller
-capability flag, which then is used to decide whether the SPI NAND
-continuous read feature can be enabled.
+After tearing down the failed extension, best-effort recreate hwmon so
+the supply keeps its previous monitoring attributes when possible.
 
-Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
-Link: https://patch.msgid.link/20261001-winbond-v7-0-rc1-cadence-cont-read-v2-1-703e040b2d07@bootlin.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
+Link: https://patch.msgid.link/20260831155339.181487-3-ivanrwcm25@gmail.com
+Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Backport analysis: spi: cadence-qspi: Prevent SPI NAND continuous
-reads (upstream 3716c71d1c778, merged for v7.4)
+Backport `c996fa11ce861` to the checked-out **Linux v7.3.6** tree
+(`1a0388846138`). A failed extension registration can remove a working
+battery’s entire hwmon interface, including voltage readings the battery
+provided before the extension was attempted. The patch restores those
+readings when a retry succeeds and preserves the original registration
+error. It applies cleanly, and the patched code compiled against this
+checkout. [Registration and rollback](/home/sasha/linux-
+cve/drivers/power/supply/power_supply_core.c:1556) · [ACPI battery
+voltage property](/home/sasha/linux-cve/drivers/acpi/battery.c:350) ·
+[hwmon voltage mapping](/home/sasha/linux-
+cve/drivers/power/supply/power_supply_hwmon.c:31)
 
-**Local tree:** v7.3.6 (`git describe HEAD`, Makefile 7/3/6)
+### Phase 1 — Commit message
 
-### Phase 1: Commit message forensics
-- **1.1** Subsystem `spi: cadence-qspi`. Verb "Prevent". It works around
-  a hardware erratum: SPI NAND continuous reads must not run on TI AM6x
-  OSPI.
-  Record: [spi/cadence-qspi] [prevent] [disable SPI NAND continuous read
-  on TI am654-ospi because of erratum i2351]
-- **1.2 Tags:**
-  - Signed-off-by Miquel Raynal (the MTD/NAND maintainer; he applies to
-    nand/next and created the `mtd/spi-mem-cont-read-for-7.2` tag).
-  - Signed-off-by Mark Brown (SPI maintainer).
-  - Link to the v2 posting.
-  - No Fixes:, Reported-by:, Tested-by: or Cc: stable.
-- **1.3 Bug:**
-  - TI erratum i2351 says the OSPI DAC "does not support Continuous Read
-    mode with NAND Flash".
-  - The controller can drop CS during interconnect arbitration, roughly
-    every 1023 bytes.
-  - A CS deassert ends a SPI NAND continuous read, so the host then
-    reads garbage.
-  - The author reproduced it with a W35N chip on this controller in
-    8D-8D-8D mode with extended dummy cycles: the first 6144 of 8192
-    bytes were correct and the rest read as 0xFF.
-  - Failure mode: silently wrong read data.
-- **1.4** This is not a hidden fix. It is an explicit hardware-erratum
-  workaround.
+| Step | Record: |
+|---|---|
+| 1.1 | Subsystem `power: supply:`. Action `restore`. The intent is to
+recover the supply’s previous hwmon attributes after extension
+registration fails. |
+| 1.2 | The complete trailer list is `Signed-off-by: Iván Ezequiel
+Rodriguez <ivanrwcm25@gmail.com>`, the `Link:` below, and `Signed-off-
+by: Sebastian Reichel <sebastian.reichel@collabora.com>`. There are no
+reporter, tester, reviewer, acknowledgement, `Fixes:`, or stable
+trailers. [Patch submission](https://patch.msgid.link/20260831155339.181
+487-3-ivanrwcm25@gmail.com) |
+| 1.3 | The author identifies a specific failure sequence. The update
+removes hwmon, recreation fails, and registration rolls back only the
+extension. The commit supplies no crash trace, affected-version range,
+or field reproducer. |
+| 1.4 | This is an explicit error-recovery fix. The user-visible symptom
+is the disappearance of monitoring attributes that worked before the
+failed operation. |
 
-### Phase 2: Diff analysis
-- **2.1** One file, `drivers/spi/spi-cadence-quadspi.c`, +8/-0.
-  - Adds a new const `cqspi_am654_mem_caps`.
-  - Adds a compatible check in `cqspi_probe()`.
-  - Scope: single-file, surgical.
-- **2.2** Before: every Cadence instance got `{dtr, per_op_freq}`.
-  After: `ti,am654-ospi` instances get the same two plus
-  `no_cs_assertion = true`. Probe path only.
-- **2.3** Category (h), a hardware workaround or quirk.
-  - The flag has exactly one consumer in this tree:
-    `spinand_cont_read_init()` at `drivers/mtd/nand/spi/core.c:998`.
-  - With the flag set, that function no longer sets
-    `cont_read_possible`.
-  - SPI NAND then falls back to ordinary page-by-page reads.
-- **2.4** The fix is obviously correct: `dtr` and `per_op_freq` are
-  copied unchanged, so only the new flag differs. Regression risk is
-  very low.
-  - SPI NOR is unaffected because only the spinand core reads the flag.
-  - The only cost is losing the continuous-read speed-up on TI SoCs.
+### Phase 2 — Diff and correctness
 
-### Phase 3: Git history
-- **3.1** What exposes the bug is the continuous-read support, not the
-  line being changed:
-  - Core continuous read: 631cfdd0520d1, nand/for-6.12.
-  - Macronix: 11813857864f4, 6.12.
-  - Winbond W35NxxJW: 5e85bff62bccf, 7.2.
-  - Winbond W25NxxJW: e1ff8802ac57a, 7.2.
-  - The capability itself is 38fbe4b3f66e5 (`mtd/spi-mem-cont-read-
-    for-7.2`) and its spinand consumer is 9e3997d3ab661 (nand/for-7.2).
-    Both are in this tree.
-- **3.2** No Fixes: tag. Functionally, this completes 38fbe4b3f66e5 and
-  9e3997d3ab661, which are present here.
-- **3.3** This was v1 patch 4/4 of the March 2026 series. Patches 1–3
-  landed in 7.2. Patch 4 fell through the cracks:
-  - Mark said "they don't apply to even v7.3-rc1".
-  - It was resent as v2 on 2026-10-01 and applied for v7.4.
-  - Without it, 7.2 and 7.3 ship the flag with no controller setting it
-    (`grep` finds no setter in `drivers/spi`).
-- **3.4** The author is the NAND maintainer and wrote the whole series.
-- **3.5** All prerequisites (struct field,
-  `spi_mem_controller_is_capable()` check in spinand) are present. `git
-  apply --check` succeeds cleanly on v7.3.6.
+| Step | Record: |
+|---|---|
+| 2.1 | One file, `drivers/power/supply/power_supply_core.c`,
+**+10/−0**. One hunk changes `power_supply_register_extension()`. |
+| 2.2 | Previously, `sysfs_hwmon_failed` removed the extension link and
+fell through to unlink, free, and return. The new branch removes the
+link, unlinks and frees the registration, calls
+`power_supply_add_hwmon_sysfs()` once, warns if that fails, and returns
+the original `ret`. An earlier failure to create the extension link
+still takes the original cleanup path. |
+| 2.3 | The bug is incomplete rollback. The update helper removes hwmon
+before its only error-returning operation, the rebuild. The deferred
+power-supply sysfs update does not recreate the separate hwmon device.
+[Update helper](/home/sasha/linux-
+cve/drivers/power/supply/power_supply_core.c:1556) · [Deferred
+work](/home/sasha/linux-cve/drivers/power/supply/power_supply_core.c:78)
+|
+| 2.4 | The ordering is correct. Registration holds `extensions_sem` for
+writing. After unlinking the attempted extension, the rebuild discovers
+properties from the base supply, battery info, and remaining extensions.
+The hwmon helper releases partial allocations on error. The added work
+is bounded to one retry on this failure path. [Property
+lookup](/home/sasha/linux-
+cve/drivers/power/supply/power_supply_core.c:1373) · [hwmon rebuild and
+cleanup](/home/sasha/linux-
+cve/drivers/power/supply/power_supply_hwmon.c:372) |
 
-### Phase 4: Mailing list
-- **4.1**
-  - `b4 dig -a` found v1 (2026-03-26, 4-patch series) and v2
-    (2026-10-01, this patch alone).
-  - The code in v1 4/4 matches v2.
-  - Mark Brown applied v2 on 2026-10-13. No NAKs.
-  - On 2026-09-28 Miquel warned: "Without these, people using this
-    controller with continuous read capable devices may observe spurious
-    issues hard to debug".
-- **4.2** Santhosh Kumar K of TI pinged on 2026-06-10 asking why it had
-  not been picked up, so the SoC vendor wants it. Michael Walle reviewed
-  patch 1 of v1.
-- **4.3** The bug comes from the TI erratum (sprz544c) plus the author's
-  own reproduction. There is no external user report.
-- **4.4** Patches 1–3 are already in this tree. This is the last piece.
-- **4.5** A lei search found no stable-list discussion of this patch.
+### Phase 3 — Git history
 
-### Phase 5: Semantic analysis
-- **5.1** Touches `cqspi_probe()` and a new const struct.
-- **5.2** Effect path: `cqspi_probe` → `host->mem_caps` → spinand probe
-  → `spinand_cont_read_init()` → `spinand_use_cont_read()` on every
-  multi-page MTD read (UBI/UBIFS, `mtd_read`).
-- **5.3** No new callees beyond `of_device_is_compatible()`, which the
-  same function already uses for jh7110 and rzn1.
-- **5.4** Ordinary filesystem or MTD reads of more than one page trigger
-  it on affected boards. No special privilege is needed beyond normal
-  file access.
-- **5.5** The `ti,am654-ospi` compatible appears in AM62, AM62A,
-  AM62P/J722S, AM64, AM65, J7200, J721E, J721S2 and J784S4 DTSI files.
-  - `k3-am62a7-sk.dts` puts a `spi-nand` octal flash on OSPI.
-  - The 7.3 W35N01JW entry has `cont_read_cache_octal_variants` starting
-    with the 8D-8D-8D/24-dummy variant, which is the configuration the
-    author saw corrupt.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame and the introducing diff identify `6037802bbae8` (`power:
+supply: core: implement extension API`). It introduced both remove-
+before-rebuild and the incomplete rollback. Ancestry checks place its
+first mainline release in v6.14 and confirm it is an ancestor of this
+checkout. |
+| 3.2 | There is no `Fixes:` target. I inspected the blame-identified
+commit directly. Later commits `288a2cabcf6b` and `21096800c5ac` added
+extension discovery and adjusted sysfs handling. The local rollback
+still lacks the hwmon retry. |
+| 3.3 | Recent changes to this file include callback lifetime protection
+(`5b4bd13e0552`) and supply discovery (`8d9c49185c1f`). The preceding
+series patch, `2648e3d4ca08`, changes an OCV-table allocation error in
+another function. |
+| 3.4 | The author search found this patch and the OCV fix in the
+upstream candidate’s history. `MAINTAINERS` identifies signer Sebastian
+Reichel as the power-supply maintainer. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:21775) |
+| 3.5 | All required helpers, labels, and locking exist in v7.3.6. The
+candidate applied and compiled independently of the other series
+patches. |
 
-### Phase 6: Local tree
-- **6.1** The buggy combination exists here: Winbond continuous read
-  (7.2), the capability (7.2) and the TI DTs. Macronix exposure exists
-  since 6.12.
-- **6.2** Applies cleanly (`git apply --check` passed). No conflicting
-  churn.
-- **6.3** No other fix for this is present. No driver sets
-  `no_cs_assertion` in v7.3.6.
+### Phase 4 — Mailing-list evidence
 
-### Phase 7: Subsystem
-- **7.1** SPI controller and SPI NAND storage. Peripheral to important:
-  it affects TI K3 embedded platforms, which are widely used in
-  industrial products.
-- **7.2** The driver is actively maintained. It received many fixes in
-  7.2 and 7.3.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the exact patch ID to **v1, patch 2/5**. Its
+revision search found only v1. Reichel’s reply confirms upstream
+acceptance. The retrieved thread contains no objection or stable
+nomination for patch 2. [Original patch](https://patch.msgid.link/202608
+31155339.181487-3-ivanrwcm25@gmail.com) · [Maintainer reply](https://pat
+ch.msgid.link/179113599816.190565.6789295553108719903.b4-ty@b4) |
+| 4.2 | `b4 dig -w` identified Reichel, Rafael J. Wysocki, `linux-pm`,
+`linux-kernel`, and the author as recipients. Reichel’s maintainer
+action is documented. The thread supplies no separate `Reviewed-by:`
+endorsement. |
+| 4.3 | The commit link leads to the patch submission. The bug-text
+search found the series thread. I could not verify an independent
+incident report or an affected-user count. |
+| 4.4 | The cover letter reports a successful `power_supply_core.o`
+build with `CONFIG_POWER_SUPPLY=y` and a clean checkpatch run. The
+companion patches concern the OCV errno, documentation, and whitespace.
+The review comment on patch 4 concerns its ABI documentation. [Series
+cover letter](https://patch.msgid.link/20260831155339.181487-1-
+ivanrwcm25@gmail.com) |
+| 4.5 | Stable-archive searches by subject and helper name produced no
+matching discussion through the lore client. Direct web access to the
+archive failed. An exhaustive stable-discussion history is unverified. |
 
-### Phase 8: Impact and risk
-- **8.1** Affected: TI K3 SoC users (`ti,am654-ospi`) with a continuous-
-  read-capable SPI NAND (Winbond W35N/W25N, Macronix, GigaDevice).
-- **8.2** Trigger: multi-page reads, a normal operation. It is timing-
-  and arbitration-dependent, and was reproduced reliably in octal DTR
-  with extended dummy cycles.
-- **8.3** Failure: reads return 0xFF instead of the stored data. That is
-  data corruption on read, which can break UBI/UBIFS and boot or rootfs
-  on NAND. Severity HIGH.
-- **8.4** Benefit is high for affected users. Risk is very low: an
-  8-line probe-time flag that falls back to the pre-7.2 read path.
+### Phase 5 — Call paths and reachability
 
-### Phase 9: Synthesis
-**For backporting:**
-- It is the missing final patch of a 7.2 series whose infrastructure is
-  already in 7.3.6 but has no effect without it.
-- Continuous reads on TI OSPI were newly exposed for Winbond in 7.2.
-- It works around a documented vendor erratum, and the SoC vendor asked
-  for it.
-- It is tiny, applies cleanly, and the fallback is the conservative read
-  path.
+| Step | Record: |
+|---|---|
+| 5.1 | The only modified function is
+`power_supply_register_extension()`. |
+| 5.2 | Direct callers are the battery-add callbacks in ChromeOS charge
+control, AYANEO EC, Dell WMI DDV, Lenovo IdeaPad, Lenovo WMI Other, OXP
+EC, Samsung Galaxy Book, Samsung Laptop, and Uniwill ACPI, plus
+`test_power_configure_battery_extension()`. Uniwill has two registration
+call sites. |
+| 5.3 | Registration validates properties, allocates and links the
+extension, adds its sysfs link, then updates hwmon. The rebuild
+allocates managed resources, gathers supported properties, and calls
+`devm_hwmon_device_register_with_info()`. Releasing the old group
+unregisters the old hwmon device. [Registration](/home/sasha/linux-
+cve/drivers/power/supply/power_supply_core.c:1570) · [Managed hwmon
+release](/home/sasha/linux-cve/drivers/hwmon/hwmon.c:1149) |
+| 5.4 | A concrete hardware path is ACPI battery registration →
+`battery_hook_add_battery()` → `ideapad_battery_add()` → extension
+registration. ACPI battery descriptors advertise `VOLTAGE_NOW`, which
+hwmon exposes as a voltage input. The test driver also reaches
+registration at initialization and through its owner-writable `0644`
+module parameter. I found no direct unprivileged registration trigger.
+[ACPI registration](/home/sasha/linux-cve/drivers/acpi/battery.c:949) ·
+[IdeaPad callback](/home/sasha/linux-
+cve/drivers/platform/x86/lenovo/ideapad-laptop.c:2152) · [Test
+parameter](/home/sasha/linux-cve/drivers/power/supply/test_power.c:755)
+|
+| 5.5 | The sibling unregister path also refreshes hwmon and ignores its
+return value. This patch addresses failed **registration**, where the
+previous extension set can be reconstructed exactly. [Unregister
+path](/home/sasha/linux-
+cve/drivers/power/supply/power_supply_core.c:1618) |
 
-**Against:** no external user bug report, and the trigger is
-configuration-dependent. It also gives up a performance feature on TI
-SoCs, but that only reverts to the behaviour that applied before
-continuous-read support for these chips.
+### Phase 6 — Local applicability
 
-**Unresolved:**
-- I did not confirm which NAND part ships on AM62A7-SK.
-- I did not reproduce the failure myself.
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned `v7.3.6`, consistent with the
+Makefile. The checkout contains both the destructive refresh and the
+rollback that returns with hwmon absent. [Local failure
+path](/home/sasha/linux-
+cve/drivers/power/supply/power_supply_core.c:1603) |
+| 6.2 | `git apply --check --verbose` succeeded at a 13-line offset. The
+original hunk also applied to a temporary copy with zero fuzz. Kbuild
+compiled the patched core and hwmon objects against this checkout with
+`CONFIG_POWER_SUPPLY_HWMON=y`. |
+| 6.3 | Path-limited history and direct source inspection found no
+equivalent restoration. The local deferred worker updates the power-
+supply device’s attribute groups, so it does not repair the missing
+hwmon child. |
 
-**Stable rules:**
-1. Obviously correct and tested: PASS (the author tested on a W35N with
-   this controller).
-2. Fixes a real bug: PASS (erratum plus reproduction).
-3. Important issue: PASS (silent read corruption).
-4. Small and contained: PASS (+8 lines).
-5. No new features or APIs: PASS (sets an existing capability).
-6. Applies to the local tree: PASS (clean).
+### Phase 7 — Subsystem context
 
-**Exception category:** hardware quirk or erratum workaround.
+| Step | Record: |
+|---|---|
+| 7.1 | **IMPORTANT** — the change is in the shared power-supply class
+used by multiple hardware drivers. Exposure requires extension
+registration and enabled power-supply hwmon support.
+[Kconfig](/home/sasha/linux-cve/drivers/power/supply/Kconfig:18) |
+| 7.2 | The subsystem is actively maintained. Its latest 20 non-merge
+commits in this checkout include charger error handling, battery
+reporting, and power-supply driver fixes. The specific rollback predates
+that recent activity, as established by blame. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | Affected users are those monitoring an existing hwmon-capable
+supply whose extension registration reaches the rebuild. With power-
+supply hwmon disabled, the add helper is a success stub. [Configuration
+stubs](/home/sasha/linux-cve/drivers/power/supply/power_supply.h:80) |
+| 8.2 | The trigger is a rebuild error after removal of the old device.
+A failed allocation is a verified example. The code establishes
+reachability without a timing race. Field frequency is unknown. |
+| 8.3 | **MEDIUM severity.** Monitoring software can lose the entire
+hwmon interface for that supply after a single transient failure. The
+ACPI voltage input is a concrete example. The evidence establishes loss
+of monitoring, with no demonstrated crash, corruption, or security
+impact. [hwmon userspace interface](/home/sasha/linux-
+cve/Documentation/hwmon/sysfs-interface.rst:33) |
+| 8.4 | **Moderate benefit, low regression risk.** One retry can restore
+all previously exposed readings. A persistent error can still leave
+hwmon absent, but the caller receives its original error and the kernel
+warns about the failed restoration. |
+
+### Phase 9 — Synthesis and stable rules
+
+**9.1 Record:** The case for inclusion is the verified loss of an
+existing userspace interface, real hardware callers, a ten-line fix,
+clean applicability, and successful build and control-flow checks. The
+limits are the conditional trigger and best-effort recovery. Field
+incidence and an on-hardware failure-path test remain unverified.
+
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | Correct rollback order,
+author-reported build, local Kbuild, and the focused before/after test
+below. |
+| Fixes a real user-visible bug | **PASS** | A failed extension can
+remove readings supplied by the original battery. |
+| Important issue | **PASS** | Loss of an existing monitoring interface
+is a functional regression of medium severity under the local stable
+rules. [Stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15) |
+| Small and contained | **PASS** | Ten added lines in one registration
+error path. |
+| No new feature or API | **PASS** | The change restores existing
+attributes using an existing internal helper. |
+| Applies to this tree | **PASS** | Zero-fuzz application and successful
+object builds against v7.3.6. |
+
+**9.3 Record:** No exception category is needed. This qualifies as an
+ordinary functional bug fix.
+
+**9.4 Record:** The loss of pre-existing monitoring after a recoverable
+registration failure warrants the bounded retry in this tree.
 
 ### Verification
-- [Phase 1] Read the full commit message of 3716c71d1c778. Tags: two
-  SoBs and a Link only.
-- [Phase 2] Diff: +8 lines, one new const caps struct and a compatible
-  check. `dtr`/`per_op_freq` unchanged.
-- [Phase 3] `git describe --contains`:
-  - 38fbe4b3f66e5 → `mtd/spi-mem-cont-read-for-7.2`.
-  - 9e3997d3ab661 → nand/for-7.2.
-  - 5e85bff62bccf and e1ff8802ac57a → nand/for-7.2.
-  - 631cfdd0520d1 and 11813857864f4 → nand/for-6.12.
-- [Phase 3] `grep no_cs_assertion`: defined at `include/linux/spi/spi-
-  mem.h:402`, consumed only at `drivers/mtd/nand/spi/core.c:998`. No
-  setter in `drivers/spi` in v7.3.6.
-- [Phase 3] Checked upstream (origin/master, v7.4-rc5): no later commit
-  references 3716c71d1c778 as fixed.
-- [Phase 4] `b4 dig -a` found v1 4/4 (2026-03-26) and v2 (2026-10-01).
-  Read both threads: Mark's "don't apply to v7.3-rc1", Miquel's warning
-  about hard-to-debug issues, TI's ping, Mark's apply notice. No
-  objections.
-- [Phase 4] lei search turned up no stable-list discussion.
-- [Phase 5] `git grep ti,am654-ospi`: nine K3 DTSI files.
-  `k3-am62a7-sk.dts` has an octal `spi-nand` on OSPI.
-- [Phase 5] `winbond.c`: W35N01JW has `cont_read_cache_octal_variants`
-  with 8D-8D-8D/24 dummy first.
-- [Phase 6] `git apply --check` of the upstream patch on v7.3.6: clean.
-- UNVERIFIED: the exact NAND part on AM62A7-SK; whether other Cadence
-  integrations (non-TI) are affected (the patch deliberately limits the
-  flag to TI).
 
-The patch is a small, low-risk erratum workaround. It completes a fix
-series already in this tree, and it prevents silent read corruption on
-TI K3 boards with continuous-read-capable SPI NAND, a combination this
-tree already enables.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked repository root, HEAD, release description, and Makefile.
+Matched the supplied subject and blob IDs to `c996fa11ce861`. Read the
+full commit and trailers. |
+| 2 | Inspected the parent source, candidate diff, `--numstat`, local
+rollback, hwmon allocation and release paths, and property lookup. `git
+diff --check` passed. Checkpatch reported zero errors and warnings. |
+| 3 | Ran line-limited blame, inspected the introducing diff, and used
+`merge-base --is-ancestor` against release tags and HEAD. Searched path-
+limited file, function, series, and author history. Confirmed the
+introducing commit and the independent OCV change. |
+| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes and read the
+eight archived messages. Direct web and Atom lookups failed. The b4
+archive client recovered the original thread and bug-text results.
+Stable-scoped queries returned the client’s no-match response. |
+| 5 | Semcode was unavailable. `git grep`, `rg`, and source inspection
+identified the callers, ACPI dispatch, test-driver parameter
+permissions, hwmon property mapping, and sibling unregister behavior. |
+| 6 | Verified the local file was unmodified, searched its history for
+alternative fixes, checked patch application, applied the hunk to a
+temporary copy, and compiled both objects. The reviewed source file
+remained unmodified. |
+| 7 | Read the power-supply `MAINTAINERS` and Kconfig entries and the
+latest 20 path-limited non-merge subsystem commits. |
+| 8 | Ran the original and patched registration and update functions in
+a userspace harness with stubbed kernel services. Both passed the
+success and early sysfs-link-error cases. On a one-shot `-ENOMEM`, the
+original lost the modeled base and prior-extension readings, while the
+patched version restored both and returned `-ENOMEM`. When the retry
+also failed with `-EIO`, the patched version warned once and still
+returned the original `-ENOMEM`. This tested control flow; live kernel
+and hardware behavior were not exercised. |
+| 9 | Compared the verified user impact, test scope, patch size,
+dependencies, and application result with the checked-out stable rules.
+The decision does not rely on field frequency or a stable nomination. |
 
 **YES**
 
- drivers/spi/spi-cadence-quadspi.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/power/supply/power_supply_core.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/drivers/spi/spi-cadence-quadspi.c b/drivers/spi/spi-cadence-quadspi.c
-index c31e225f240a8..d272b43d298f6 100644
---- a/drivers/spi/spi-cadence-quadspi.c
-+++ b/drivers/spi/spi-cadence-quadspi.c
-@@ -1741,6 +1741,12 @@ static const struct spi_controller_mem_caps cqspi_mem_caps = {
- 	.per_op_freq = true,
- };
+diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/power_supply_core.c
+index c8e17e1d9a154..a0a3d878bf743 100644
+--- a/drivers/power/supply/power_supply_core.c
++++ b/drivers/power/supply/power_supply_core.c
+@@ -1614,6 +1614,16 @@ int power_supply_register_extension(struct power_supply *psy, const struct power
  
-+static const struct spi_controller_mem_caps cqspi_am654_mem_caps = {
-+	.dtr = true,
-+	.per_op_freq = true,
-+	.no_cs_assertion = true,
-+};
+ sysfs_hwmon_failed:
+ 	power_supply_sysfs_remove_extension(psy, ext);
++	list_del(&reg->list_head);
++	kfree(reg);
++	/*
++	 * update_sysfs_and_hwmon() may have already torn down hwmon before
++	 * failing to recreate it. Recreate without the failed extension.
++	 */
++	if (power_supply_add_hwmon_sysfs(psy))
++		dev_warn(&psy->dev, "failed to restore hwmon after extension error\n");
++	return ret;
 +
- static int cqspi_setup_flash(struct cqspi_st *cqspi)
- {
- 	struct platform_device *pdev = cqspi->pdev;
-@@ -1798,6 +1804,8 @@ static int cqspi_probe(struct platform_device *pdev)
- 	host->mode_bits = SPI_RX_QUAD | SPI_RX_DUAL;
- 	host->mem_ops = &cqspi_mem_ops;
- 	host->mem_caps = &cqspi_mem_caps;
-+	if (of_device_is_compatible(pdev->dev.of_node, "ti,am654-ospi"))
-+		host->mem_caps = &cqspi_am654_mem_caps;
- 
- 	cqspi = spi_controller_get_devdata(host);
- 	if (of_device_is_compatible(pdev->dev.of_node, "starfive,jh7110-qspi"))
+ sysfs_add_failed:
+ 	list_del(&reg->list_head);
+ 	kfree(reg);
 -- 
 2.53.0
 
