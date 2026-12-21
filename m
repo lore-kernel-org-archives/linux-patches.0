@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875258;
-	b=T4pzx6CsMUEXTedyI8sOU3PBB4CwBR/49D79DZt+pwNscNyM4taSxW0b0LDMgJYnhso7
-	 fykqpDH3Sv+GcrSU5bAzoDuEfMXKFgBCkR4XfQ1r+YgtbbBqWkrxQHxc0+BKT9SxjCvH7
-	 BogdI7+zzKER+7cWcwQn9+66zzLyc09sMcItQo+DmnvIkBhpCmWNfAnfCjTfgembI0SfO
-	 BmkoafPPDPlzllm0BRap8pBYKDCaJJoXax7iOP7QLb8xqW7B5/TW72yrU0itwGvfTcoFG
-	 L5T3LTeK2DqtqRDffMrTFh6prNU+zGgDD2GwNC9rpbWeK6gPZrj02emfzDMcHzVUsYw==
+	t=1797875260;
+	b=mFGqyWuatFrKpKowei0ExLW/EvoIyYsjNzoDIjmRHVne/p2MtAwjtLYQPah1rBFYSAWk
+	 qgR9k3i+KFMr9ddZULaJcZ0j1jnvvUSs/vGqCkAHZitWEXqx6/xI+1z4Slw4cXZEqF/+7
+	 kt0chltXkKN+5U1tE4mU1hPqeTElhCrvw1VVcDyipuy0gZvFi3Xs85GWgIz2NEV//ClsY
+	 bhoPyy7hLTw72sxGNVMb1mS9Vc8RjZhta3FvJsIya+WcJ3yfhC35P9ddxdMTqXpue86KC
+	 GKZjIRRDBHjn/n4p7+xJ3jd+2wQLwlTxsu5acmjChcfuYLOlsqGKUj0f4c2aKN6Ir1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875258;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875260;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=k8PrhsTkNAGBELILHFbMrSjRu49g+VTPRnqs8W3oV/k=;
-	b=xgG/9MUQPmNbqcIdwyAfj2zz/w0Bp4a1Lsp8i+KcZkh6Bsn+nFJCYuofVEoWHa7sXYPs
-	 oufxAbXsWtBifWUkqwxUcxo2E/kzJVabkf2fep5Fc5D/ZMFp8JYSI9IIBCaeblSS9Luig
-	 QgLoGysWnP5+ZH5YG2Bq2ialbaCaBWqVJOpUulko9Gs21bCP/UEkjmg74HJRHqryo3lKs
-	 SBbvRGX5rlCdVlyA/dNNbThVkacN6FuMsL3XPujlPZE8dm4CyVEDKQ/Xn/0NTvslta4ug
-	 64JnsGP2RJoyNVlYa21U8wWQuLXJF09RCKgN2RAoQlHG+1a9vX6aercBS4WbGTwezYg==
+	bh=uYLMBpiNiF3yDZuNxJYdqB9c8NngZpzjl8Na6/5YidU=;
+	b=Cddv9i4KV080ph0pM3KKtDd++v9Y7ABzk9o/hiSHMUYiyqO2IgVqlR13qmYxyno90RsI
+	 fEfXySFQjcE6FkMwQ2npKfWniM04f1VW5el1/uDADQt4YIuzu4HTCalyzUtL5Nx7awH+p
+	 VpmLcfh81pL6AiwbXAESquZCrIJDz+uEwbXCg9MijT3xUTLddBPzoRCgI1OaKUQwKnB6R
+	 PNj6GmoC4te3FivmWxOnRjpdfJnYy0hBH1zw/d5+yXm9VerNGd6jZMxkzLDFAuXrJuyBw
+	 0yvMfd+Q12eHAdy4l0QhAst/ZEBIigGWJq5FQR/gxNxeG+VSSeZP8wLbypLbGzpUaLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lov5LYVX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iE+HVm07;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 718E6606BA4E;
-	Mon, 21 Dec 2026 17:47:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4146F6195CC9;
+	Mon, 21 Dec 2026 17:47:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lov5LYVX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4871E1F000DB;
-	Mon, 21 Dec 2026 17:47:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iE+HVm07
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 036791F000E4;
+	Mon, 21 Dec 2026 17:47:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875258;
-	bh=k8PrhsTkNAGBELILHFbMrSjRu49g+VTPRnqs8W3oV/k=;
+	s=k20260515; t=1797875260;
+	bh=uYLMBpiNiF3yDZuNxJYdqB9c8NngZpzjl8Na6/5YidU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Lov5LYVXhVI1ZIt2JgoxTyBUAw/klmgPO1X/r38NIlKkXffqdF5iJdkpLnA8tR3Gz
-	 sMDYodvJfpYtrp3F+Ib07a/huPlemHkvnvWmLrGuuhRVwvsRI2mGJHiNYV9wRJuFfw
-	 ZVUWbhFB+P9pqcXSb82aizwaCeVBG0DssE2ARHLkKWQZoPkIqjAUtF4aj/5FKJ29zi
-	 B9Fds6sjKxNG3v+9pCttiER7zE8ruX+V9BYvswLTzQhn21Jt2XPi/Rz50DnsSxn3/Y
-	 rrPnYQ+4YSGSyG17TvnabAkt13njt6z8geTVwGf/n4+/nBKQ8wsZoqKCnnR963w9RR
-	 kjFdcASRS2RXA==
+	b=iE+HVm07fOeRXF3KcWtVxnbH+QgOtHtpG+6syX819nIfJ4oQbO7UoHmM/XUmPvf+O
+	 Ao0o5WmBx+KLVmZJzeYkA0jqYPZVLPX3qWS5e/6xY2v4GoWCbLkSTQHrTgaxHqy0J9
+	 3lmo9JFYw+EoTeb97Dy31Iqvgm1ANwAHoCjfWvNCfN/N1Oqf1s5IYRQb2WKnscu//i
+	 NuXteB+sHE7pPROfCpPM6Re+5wFo4Q00Vr9AypeI0IjU4Wcs9c3Wx1Frd18PZEj1k5
+	 5ZTahq5Vo2vdC5YCvzYhsQ5AWc+SBvoh/kVSQ2Op7ctQW2Iq9VRC87Aid5H6q2AdIH
+	 V83j6x7G3q4wA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Yichong Chen <chenyichong@uniontech.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	djakov@kernel.org,
-	linux-pm@vger.kernel.org,
+	andrii@kernel.org,
+	daniel@iogearbox.net,
+	shuah@kernel.org,
+	bpf@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] interconnect: debugfs: replace writable string helper
-Date: Mon, 21 Dec 2026 12:07:18 -0500
-Message-ID: <20261221171316.1184659-1123-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] selftests/bpf: Test stack arguments across may_goto
+Date: Mon, 21 Dec 2026 12:07:19 -0500
+Message-ID: <20261221171316.1184659-1124-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,361 +72,317 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Yichong Chen <chenyichong@uniontech.com>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 493daf5bf2b9e931c93ef9223c840b0a6bb35474 ]
+[ Upstream commit b433cdb1cc4f599d840ab33d97f8498625bef629 ]
 
-debugfs_create_str() is being made read-only because its generic write
-path is hard to make safe without adding more locking to the helper.
+Each test passes arguments 6-8 on the stack. Thus it uses all the registers
+in which the JITs of x86-64, arm64 and riscv64 pass stack arguments.
 
-Convert the interconnect debugfs client src_node and dst_node entries to
-local file operations before removing writable string support from
-debugfs_create_str().  Protect the string replacement and path lookup with
-the existing debugfs_lock.
+  may_goto                                     then
+  -------------------------------------------  ---------------------------
+  70000 iterations in the callee               the callee reads the args
+  the time is up in the callee                 the callee reads the args
+  70000 iterations in the caller, after the    the caller calls the callee
+  writes of the args
 
-The old code duplicated the strings under rcu_read_lock(), so it had to use
-GFP_ATOMIC.  The local file operations protect src_node and dst_node with
-debugfs_lock instead, so the allocation can use GFP_KERNEL.
+70000 iterations have one look at the clock. Without the fix on x86-64 the
+second test fails, and the first test fails with the hpet clocksource. The
+third test passes there. The result depends on the registers that the C
+code uses.
 
-Signed-off-by: Yichong Chen <chenyichong@uniontech.com>
-Link: https://patch.msgid.link/20260807100053.1089834-2-chenyichong@uniontech.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261027190314.1440199-20-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Investigation done. Here is the analysis.
+I recommend YES for 7.3.6. The commit is only a selftest, but the bug it
+checks is real and its fix is already in this tree, and the test applies
+cleanly.
 
 ## Phase 1: Commit message
 
-- **1.1 Subject:** `interconnect: debugfs:`, verb "replace". It converts
-  the test-client `src_node`/`dst_node` entries away from writable
-  `debugfs_create_str()`.
-- **1.2 Tags:** Author SoB from Yichong Chen, `Link:` to
-  patch.msgid.link/20260807100053.1089834-2, Greg KH SoB. There are no
-  Reported-by, Tested-by, Reviewed-by, Fixes or Cc: stable tags.
-- **1.3 Body:** This is patch 1 of a 3-patch series. Patch 3 makes
-  `debugfs_create_str()` read-only, because concurrent writers on its
-  generic write path could free the same old string twice. This patch
-  moves interconnect to local fops guarded by `debugfs_lock`, so the
-  allocation can be GFP_KERNEL instead of GFP_ATOMIC under RCU.
-- **1.4 Hidden fix?** It is a prerequisite and conversion patch. On its
-  own it removes this file's use of the racy generic string writer.
+- **1.1 Subject.** Subsystem `selftests/bpf`, verb "Test". It adds
+  regression tests for passing stack arguments across `may_goto`.
+- **1.2 Tags.** Signed-off-by Alexei Starovoitov (BPF maintainer) and a
+  Link to patch 19/19 of "[PATCH v2 bpf 00/19]". It has no Fixes:,
+  Reported-by: or Cc: stable tags.
+- **1.3 Body.** Three tests pass arguments 6–8 on the stack, which
+  covers every register the x86-64, arm64 and riscv64 JITs use for stack
+  arguments.
+  - Without the fix on x86-64, test 2 fails, and test 1 fails when the
+    clocksource is hpet. Test 3 passes either way.
+  - The fix it checks is patch 18/19, 4d0f560f4926 ("bpf: Keep stack
+    arguments in arch_bpf_timed_may_goto()").
+  - That fix's message describes a program that writes through a kernel
+    address taken from a corrupted stack argument and crashes the
+    kernel. Reaching it needs hand-written asm and CAP_BPF.
+- **1.4 Hidden fix?** No. This changes only test code, no kernel code.
 
 ## Phase 2: Diff
 
-- **2.1** One file, `drivers/interconnect/debugfs-client.c`, 81 lines
-  changed. It adds `icc_node_read()`, `icc_node_write()` and
-  `icc_node_fops`, and modifies `icc_get_set()`, `icc_commit_set()` and
-  `icc_debugfs_client_init()`.
-- **2.2**
-  - Read side: it copies the string under the mutex and returns it with
-    a trailing newline.
-  - Write side: it uses `memdup_user_nul` and `strim`, swaps the pointer
-    under the mutex, then frees the old string.
-  - `icc_get_set()` drops RCU in favour of `guard(mutex)`. GFP_ATOMIC
-    becomes GFP_KERNEL.
-  - `icc_commit_set()` converts to `guard(mutex)` with no behaviour
-    change.
-  - Init uses `debugfs_create_file(..., &icc_node_fops)` instead of
-    `debugfs_create_str(..., 0600, ...)`.
-- **2.3** Category: API migration plus synchronization. Writes and
-  lookups on `src_node`/`dst_node` are now serialized by the existing
-  `debugfs_lock`.
-- **2.4** The change is straightforward. The `goto out` paths are fine
-  with `guard()` because nothing after `out:` needs the unlock any more.
-  The regression risk is effectively nil, because the whole block sits
-  under `#undef INTERCONNECT_ALLOW_WRITE_DEBUGFS`.
+- **2.1 Scope.** One file,
+  `tools/testing/selftests/bpf/progs/verifier_stack_arg.c`, with 119
+  lines added and none removed. It adds three naked 8-argument subprogs
+  and three `SEC("tc")` tests, each expecting `__retval(876)`.
+- **2.2 Flow.** These are new tests placed inside the existing `#if
+  x86||arm64 && __BPF_FEATURE_STACK_ARGUMENT` block. The `#else` dummy
+  test is unchanged.
+- **2.3 Category.** Test coverage for a register-clobber bug: the stack-
+  argument registers r9 / x5–x7 / a5–a7 were overwritten when
+  `arch_bpf_timed_may_goto()` called into C code.
+- **2.4 Quality.** The tests are self-contained and touch nothing at
+  runtime, so kernel risk is zero.
 
 ## Phase 3: Git history
 
-- **3.1 Blame:** The `debugfs_create_str("src_node", 0600, ...)` calls
-  and the `#undef` gate come from 770c69f037c18 ("interconnect: Add
-  debugfs test client"), merged for v6.7 per `git describe --contains`.
-  The code is present in this tree.
-- **3.2 Fixes:** There is no Fixes: tag. The series' patch 3
-  (5ec78be95520) carries `Fixes: 86b5488121db`.
-- **3.3 Series status in this tree:**
-  - Patch 3, the debugfs read-only change, is **already in v7.3.6** as
-    ff52a51ea732c.
-  - Patch 2, soundwire, is **already in v7.3.6** as 11a90a27a13ff.
-  - Patch 1, this commit (mainline 493daf5bf2b9e), is **missing**.
-- **3.4 Author:** Yichong Chen also wrote the two siblings above. Not
-  the subsystem maintainer.
-- **3.5 Dependencies:** None missing. `git apply --check` of
-  493daf5bf2b9e on v7.3.6 succeeds. `kzalloc_obj` is already in the
-  context lines, and `guard`, `scoped_guard` and `memdup_user_nul` exist
-  in this tree.
+- **3.1 Origin of the tested code.** The test file comes from
+  00c3ac4292a6b and is in this tree. The x86 and arm64 stack-argument
+  JITs (324c3ca6eed6, 235b2fe772f5) are in HEAD. The riscv JIT
+  (ba754185f902) is not, and this tree's test gate is x86/arm64 only.
+- **3.2 The fix being tested.** Upstream 4d0f560f4926 is already in
+  7.3.y as 009c5c6acd08f (v7.3.6~148). I checked that x86 saves and
+  restores r9 and arm64 saves and restores x5–x7 in this tree.
+- **3.3 Related changes.** Patch 19/19 of a bpf.git fixes series; its
+  only real dependency is 18/19, which is present. Two upstream commits
+  are missing here, 8928f5ffdb65f (`__skip` placeholder) and
+  8342d47ad791d, but they only shift context.
+- **3.4 Author.** The BPF maintainer.
+- **3.5 Dependencies.**
+  - Stack arguments 6–8 are within this tree's limit:
+    `MAX_BPF_FUNC_ARGS` is 12 and up to 7 stack arguments are allowed.
+  - The verifier here does not reject `may_goto` in subprogs that take
+    stack arguments.
+  - 90aedf8854c05 is absent, but the tests write every argument before
+    the call, so they don't need it.
 
 ## Phase 4: Mailing list
 
-- **4.1** `b4 dig -a` shows v2 (2026-08-06) and v3 (2026-08-07). The
-  applied version is v3 1/3, the latest.
-- **4.2** The interconnect maintainer (djakov) and the original author
-  of this code (quic_mdtipton) were on Cc.
-- **4.3** Greg replied "now applied" on 2026-10-01. Danilo Krummrich
-  said he had reported the same issue and agreed that read-only is the
-  best fix for now; he wants a shared helper later.
-- **4.4** Applying patch 3 is only safe once all writable users are
-  converted, which is what patches 1 and 2 do.
-- **4.5** There were no NAKs and no stable discussion in the thread.
+- **4.1 Thread.** `b4 dig` found [PATCH v2 bpf 19/19] at https://patch.m
+  sgid.link/20261027190314.1440199-20-alexei.starovoitov@gmail.com.
+  Patchwork-bot says the series was applied to bpf/bpf.git.
+- **4.2 Review.** The 25-message thread has no NAKs on 19/19.
+- **4.3 Bug report.** None. The author found it himself.
+- **4.4 Discussion on the fix.** A bpf-ci bot reply to 18/19 raised a
+  similar LD_ABS issue. Alexei called that a separate, low-priority bug,
+  so it doesn't affect this test.
+- **4.5 Stable discussion.** None found.
 
 ## Phase 5: Code semantics
 
-- **5.1–5.3** `icc_debugfs_client_init()` is called from interconnect
-  core debugfs setup. The new fops are reached only through debugfs
-  files.
-- **5.4** The whole block is compiled only if someone edits the source
-  to define `INTERCONNECT_ALLOW_WRITE_DEBUGFS`. No Kconfig enables it.
-  When it is enabled, the files are root-only (0600).
-- **5.5** The other `debugfs_create_str` users I grepped (arm_scmi, opp,
-  sof, plus an i915 generic wrapper) pass read-only modes in the visible
-  calls. I did not check the i915 parameter table modes. Interconnect is
-  the remaining 0600 caller.
+- **5.1 / 5.2 / 5.3 / 5.4** Only the test_loader runs these programs.
+  The kernel path they exercise is the JIT's timed `may_goto` →
+  `arch_bpf_timed_may_goto()` → `bpf_check_timed_may_goto()`.
+- **5.5** No similar tests exist; nothing else in this file uses 8
+  arguments or `may_goto`.
 
 ## Phase 6: This tree (v7.3.6)
 
-- **6.1** The code exists here. The important point is that
-  ff52a51ea732c in this tree now does `WARN(mode & 0222, ...)` and
-  returns without creating the file. With the source gate enabled, the
-  interconnect test client therefore:
-  - fires two WARNs at init;
-  - has no `src_node`/`dst_node` files;
-  - can never get a path, so it is unusable.
-
-  This regression was introduced in this stable series by taking patch 3
-without patch 1. The ff52a51ea732c commit message's claim that "All
-writable in-tree users have been converted" is false in v7.3.6.
-- **6.2** It applies cleanly.
-- **6.3** No equivalent fix is present.
+- **6.1** The file, both JITs and the fix are all present.
+- **6.2** `git apply --check` succeeds with an offset of -1 line.
+- **6.3** No equivalent test exists yet.
 
 ## Phase 7: Subsystem
 
-Interconnect debugfs test client: peripheral, developer-only (mainly
-Qualcomm interconnect bring-up), and low churn.
+- **7.1** BPF selftests, part of the kernel's own test coverage. They
+  matter to anyone running kselftests on stable.
+- **7.2** The area is very active upstream.
 
 ## Phase 8: Impact and risk
 
-- **8.1** Only developers who enable the test client by editing the
-  source are affected.
-- **8.2** In such a build the trigger is deterministic at boot.
-- **8.3** The failure is two WARN splats and a test client that does not
-  work. Severity is low-medium, but it is a regression this tree already
-  ships.
-- **8.4** Benefit is small but concrete: it completes a partially
-  backported series and removes a stable-introduced WARN and breakage.
-  Risk is about zero, since default builds do not compile the code at
-  all.
+- **8.1** Only selftest users are affected.
+- **8.2** Not applicable.
+- **8.3** The test guards against a kernel crash or arbitrary write
+  (CAP_BPF, hand-written asm), whose fix is already shipped in 7.3.6.
+- **8.4** Benefit: a regression test for a fix in this tree on x86 and
+  arm64. Risk: none to the kernel; at worst a test failure if this
+  tree's verifier rejects something, which I couldn't run to confirm.
 
 ## Phase 9: Synthesis
 
 **For:**
-- It is the prerequisite (1/3) of a series whose 2/3 and 3/3 are already
-  in v7.3.6.
-- Without it, the read-only change breaks this file and WARNs when the
-  client is enabled.
-- It applies cleanly, it is self-contained, the maintainer applied the
-  series, and there were no objections.
-- Default builds carry no risk.
+- The fix it validates is already in 7.3.6.
+- It applies cleanly and only adds tests.
+- It comes from a bpf (fixes) series and covers a memory-safety bug.
 
 **Against:**
-- The code is compiled out by default, so few users are affected.
-- It is described as an API conversion rather than a fix.
+- It is not a kernel fix in itself, so it doesn't meet stable rule 2 on
+  its own terms.
 
 **Stable rules:**
-1. Obviously correct: PASS.
-2. Real bug in this tree: PASS (regression from the partial backport of
-   ff52a51ea732c).
-3. Important issue: FAIL on raw severity alone (developer-only), but it
-   is mitigated by being a stable-introduced regression.
-4. Small: PASS (81 lines, one file).
-5. No new features or APIs: PASS (file-local fops only).
-6. Applies: PASS (clean apply verified).
 
-**Exception category:** none. This is a series-completion and regression
-fix for an already-backported commit.
+| Rule | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct | PASS | Simple asm tests |
+| 2. Fixes a real bug | FAIL | Test only; it covers a real bug whose fix
+is present |
+| 3. Important issue | Not applicable | — |
+| 4. Small and contained | PASS | 119 lines, one file |
+| 5. No new features or APIs | PASS | — |
+| 6. Applies to this tree | PASS | Offset -1 |
+
+Selftests that come with an already-backported fix are routinely taken
+into stable.
 
 ## Verification
 
-- [Phase 1] Read the commit message (mainline 493daf5bf2b9e): only
-  author/Greg SoBs and `Link:`.
-- [Phase 2] Read the diff: one file, new local fops, `guard(mutex)`
-  conversion, GFP_ATOMIC to GFP_KERNEL.
-- [Phase 3] `git describe HEAD` = v7.3.6.
-- [Phase 3] `git blame`: the 0600 `debugfs_create_str` calls and
-  `#undef` gate come from 770c69f037c18, in v6.7 per `git describe
-  --contains`.
-- [Phase 3] `git merge-base --is-ancestor ff52a51ea732c HEAD`: in tree.
-  `git show` confirms the WARN on write bits and the early return.
-- [Phase 3] `git log v7.3..HEAD`: soundwire sibling 11a90a27a13ff is in
-  tree. The interconnect patch is absent; the file is unchanged here.
-- [Phase 3] `git format-patch -1 493daf5bf2b9e | git apply --check`:
-  clean, rc=0.
-- [Phase 4] `b4 dig -a`: v2 then v3; the applied version is v3 1/3.
-- [Phase 4] Thread mbox: Greg "now applied"; Danilo agrees read-only is
-  the right fix; djakov and quic_mdtipton on Cc; no NAKs.
-- [Phase 5] `grep debugfs_create_str`: interconnect is the remaining
-  0600 caller in the calls checked; the i915 parameter table modes were
-  not checked.
-- [Phase 6] Confirmed `src_node`/`dst_node` still use
-  `debugfs_create_str(..., 0600, ...)` at lines 165-166 of the local
-  file.
-- UNVERIFIED: Whether anyone has hit the WARN in v7.3.6. No report was
-  found, and the code is source-gated.
-
-This patch is the missing first part of a series whose other two patches
-are already in v7.3.6. Without it, the read-only change already in this
-tree breaks the interconnect test client and makes it WARN. The patch
-applies cleanly and cannot affect default builds.
+- [Phase 1] Read the upstream commit b433cdb1cc4f5 and its companion fix
+  4d0f560f4926 on linus-next.
+- [Phase 3] `merge-base --is-ancestor`: 324c3ca6eed6 and 235b2fe772f5
+  are in HEAD; ba754185f902, 7687f1cbbaf8f and 90aedf8854c05 are absent.
+  The fix is in as 009c5c6acd08f (`[ Upstream commit 4d0f560f4926… ]`,
+  v7.3.6~148).
+- [Phase 3] Confirmed `pushq/popq %r9` in
+  arch/x86/net/bpf_timed_may_goto.S and the x5–x7 save/restore in the
+  arm64 .S file.
+- [Phase 4] `b4 dig` and `lei q --threads` fetched 25 messages,
+  including the patchwork-bot "applied to bpf/bpf.git" notice and the
+  bot+bpf-ci exchange about LD_ABS.
+- [Phase 5] Checked the verifier: `MAX_BPF_FUNC_ARGS` is 12 with 5
+  register arguments, and the only x86 stack-argument restriction is
+  turning off the private stack.
+- [Phase 6] `git describe` gives v7.3.6, and `git apply --check`
+  succeeds (hunk at 432, offset -1).
+- UNVERIFIED: I did not run the tests on 7.3.6. That needs a clang with
+  `__BPF_FEATURE_STACK_ARGUMENT`.
 
 **YES**
 
- drivers/interconnect/debugfs-client.c | 81 +++++++++++++++++++++------
- 1 file changed, 64 insertions(+), 17 deletions(-)
+ .../selftests/bpf/progs/verifier_stack_arg.c  | 119 ++++++++++++++++++
+ 1 file changed, 119 insertions(+)
 
-diff --git a/drivers/interconnect/debugfs-client.c b/drivers/interconnect/debugfs-client.c
-index 91f86d9237a68..238d282303ffa 100644
---- a/drivers/interconnect/debugfs-client.c
-+++ b/drivers/interconnect/debugfs-client.c
-@@ -5,6 +5,7 @@
- #include <linux/debugfs.h>
- #include <linux/interconnect.h>
- #include <linux/platform_device.h>
-+#include <linux/slab.h>
- 
- #include "internal.h"
- 
-@@ -36,6 +37,59 @@ struct debugfs_path {
- 	struct list_head list;
- };
- 
-+static ssize_t icc_node_read(struct file *file, char __user *user_buf,
-+			     size_t count, loff_t *ppos)
-+{
-+	char **node = file->private_data;
-+	char *copy;
-+	size_t len;
-+	ssize_t ret;
-+
-+	scoped_guard(mutex, &debugfs_lock) {
-+		copy = kstrdup(*node ?: "", GFP_KERNEL);
-+	}
-+	if (!copy)
-+		return -ENOMEM;
-+
-+	len = strlen(copy);
-+	copy[len++] = '\n';
-+	ret = simple_read_from_buffer(user_buf, count, ppos, copy, len);
-+	kfree(copy);
-+	return ret;
-+}
-+
-+static ssize_t icc_node_write(struct file *file, const char __user *user_buf,
-+			      size_t count, loff_t *ppos)
-+{
-+	char **node = file->private_data;
-+	char *old, *new;
-+
-+	if (*ppos)
-+		return -EINVAL;
-+	if (count + 1 > PAGE_SIZE)
-+		return -E2BIG;
-+
-+	new = memdup_user_nul(user_buf, count);
-+	if (IS_ERR(new))
-+		return PTR_ERR(new);
-+	strim(new);
-+
-+	scoped_guard(mutex, &debugfs_lock) {
-+		old = *node;
-+		*node = new;
-+	}
-+
-+	kfree(old);
-+	return count;
-+}
-+
-+static const struct file_operations icc_node_fops = {
-+	.open = simple_open,
-+	.read = icc_node_read,
-+	.write = icc_node_write,
-+	.llseek = default_llseek,
-+};
-+
- static struct icc_path *get_path(const char *src, const char *dst)
- {
- 	struct debugfs_path *path;
-@@ -54,26 +108,19 @@ static int icc_get_set(void *data, u64 val)
- 	char *src, *dst;
- 	int ret = 0;
- 
--	mutex_lock(&debugfs_lock);
--
--	rcu_read_lock();
--	src = rcu_dereference(src_node);
--	dst = rcu_dereference(dst_node);
-+	guard(mutex)(&debugfs_lock);
- 
- 	/*
- 	 * If we've already looked up a path, then use the existing one instead
- 	 * of calling icc_get() again. This allows for updating previous BW
- 	 * votes when "get" is written to multiple times for multiple paths.
- 	 */
--	cur_path = get_path(src, dst);
--	if (cur_path) {
--		rcu_read_unlock();
-+	cur_path = get_path(src_node, dst_node);
-+	if (cur_path)
- 		goto out;
--	}
- 
--	src = kstrdup(src, GFP_ATOMIC);
--	dst = kstrdup(dst, GFP_ATOMIC);
--	rcu_read_unlock();
-+	src = kstrdup(src_node, GFP_KERNEL);
-+	dst = kstrdup(dst_node, GFP_KERNEL);
- 
- 	if (!src || !dst) {
- 		ret = -ENOMEM;
-@@ -105,7 +152,6 @@ static int icc_get_set(void *data, u64 val)
- 	kfree(src);
- 	kfree(dst);
- out:
--	mutex_unlock(&debugfs_lock);
- 	return ret;
+diff --git a/tools/testing/selftests/bpf/progs/verifier_stack_arg.c b/tools/testing/selftests/bpf/progs/verifier_stack_arg.c
+index 14152dae2a8f0..b89eb1de93c91 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_stack_arg.c
++++ b/tools/testing/selftests/bpf/progs/verifier_stack_arg.c
+@@ -432,6 +432,125 @@ __naked void stack_arg_sequential_calls(void)
+ 	);
  }
  
-@@ -115,7 +161,7 @@ static int icc_commit_set(void *data, u64 val)
- {
- 	int ret;
++/*
++ * A JIT passes the first stack arguments in registers. may_goto is not a call: they must be
++ * the same after it, also when it looks at the clock. That is once in 65535 iterations.
++ */
++__naked __noinline __used
++static long loops_then_reads_8args(long a, long b, long c, long d, long e, long f, long g, long h)
++{
++	asm volatile (
++		"r1 = 0;"
++	"1:"
++		"may_goto 2f;"
++		"r1 += 1;"
++		"if r1 < 70000 goto 1b;"
++	"2:"
++		"r0 = *(u64 *)(r11 + 8);"
++		"r1 = *(u64 *)(r11 + 16);"
++		"r0 += r1;"
++		"r1 = *(u64 *)(r11 + 24);"
++		"r0 += r1;"
++		"exit;"
++	);
++}
++
++SEC("tc")
++__description("stack_arg: may_goto looks at the clock, then the callee reads its args")
++__success __retval(876)
++__naked void stack_arg_may_goto_in_callee(void)
++{
++	asm volatile (
++		"r1 = 1;"
++		"r2 = 2;"
++		"r3 = 3;"
++		"r4 = 4;"
++		"r5 = 5;"
++		"*(u64 *)(r11 - 24) = 800;"
++		"*(u64 *)(r11 - 16) = 70;"
++		"*(u64 *)(r11 - 8) = 6;"
++		"call loops_then_reads_8args;"
++		"exit;"
++		::: __clobber_all
++	);
++}
++
++__naked __noinline __used
++static long spins_then_reads_8args(long a, long b, long c, long d, long e, long f, long g, long h)
++{
++	asm volatile (
++	"1:"
++		"may_goto 2f;"
++		"goto 1b;"
++	"2:"
++		"r0 = *(u64 *)(r11 + 8);"
++		"r1 = *(u64 *)(r11 + 16);"
++		"r0 += r1;"
++		"r1 = *(u64 *)(r11 + 24);"
++		"r0 += r1;"
++		"exit;"
++	);
++}
++
++SEC("tc")
++__description("stack_arg: the time of may_goto is up, then the callee reads its args")
++__success __retval(876)
++__naked void stack_arg_may_goto_timeout_in_callee(void)
++{
++	asm volatile (
++		"r1 = 1;"
++		"r2 = 2;"
++		"r3 = 3;"
++		"r4 = 4;"
++		"r5 = 5;"
++		"*(u64 *)(r11 - 24) = 800;"
++		"*(u64 *)(r11 - 16) = 70;"
++		"*(u64 *)(r11 - 8) = 6;"
++		"call spins_then_reads_8args;"
++		"exit;"
++		::: __clobber_all
++	);
++}
++
++__naked __noinline __used
++static long reads_8args(long a, long b, long c, long d, long e, long f, long g, long h)
++{
++	asm volatile (
++		"r0 = *(u64 *)(r11 + 8);"
++		"r1 = *(u64 *)(r11 + 16);"
++		"r0 += r1;"
++		"r1 = *(u64 *)(r11 + 24);"
++		"r0 += r1;"
++		"exit;"
++	);
++}
++
++SEC("tc")
++__description("stack_arg: may_goto looks at the clock between the stores of the args and the call")
++__success __retval(876)
++__naked void stack_arg_may_goto_in_caller(void)
++{
++	asm volatile (
++		"*(u64 *)(r11 - 24) = 800;"
++		"*(u64 *)(r11 - 16) = 70;"
++		"*(u64 *)(r11 - 8) = 6;"
++		"r6 = 0;"
++	"1:"
++		"may_goto 2f;"
++		"r6 += 1;"
++		"if r6 < 70000 goto 1b;"
++	"2:"
++		"r1 = 1;"
++		"r2 = 2;"
++		"r3 = 3;"
++		"r4 = 4;"
++		"r5 = 5;"
++		"call reads_8args;"
++		"exit;"
++		::: __clobber_all
++	);
++}
++
+ #else
  
--	mutex_lock(&debugfs_lock);
-+	guard(mutex)(&debugfs_lock);
- 
- 	if (!cur_path) {
- 		ret = -EINVAL;
-@@ -130,7 +176,6 @@ static int icc_commit_set(void *data, u64 val)
- 	icc_set_tag(cur_path, tag);
- 	ret = icc_set_bw(cur_path, avg_bw, peak_bw);
- out:
--	mutex_unlock(&debugfs_lock);
- 	return ret;
- }
- 
-@@ -162,8 +207,10 @@ int icc_debugfs_client_init(struct dentry *icc_dir)
- 
- 	client_dir = debugfs_create_dir("test_client", icc_dir);
- 
--	debugfs_create_str("src_node", 0600, client_dir, &src_node);
--	debugfs_create_str("dst_node", 0600, client_dir, &dst_node);
-+	debugfs_create_file("src_node", 0600, client_dir, &src_node,
-+			    &icc_node_fops);
-+	debugfs_create_file("dst_node", 0600, client_dir, &dst_node,
-+			    &icc_node_fops);
- 	debugfs_create_file("get", 0200, client_dir, NULL, &icc_get_fops);
- 	debugfs_create_u32("avg_bw", 0600, client_dir, &avg_bw);
- 	debugfs_create_u32("peak_bw", 0600, client_dir, &peak_bw);
+ SEC("socket")
 -- 
 2.53.0
 
