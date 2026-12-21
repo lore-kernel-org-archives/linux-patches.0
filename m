@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869693;
-	b=aQiCMlG9LdTd0HOktfEQ6OQqR3Kv/n2JBrGCK7wLhyJXmnZCL2mkI1ihMNmJA/mTkdV7
-	 Ps5SQJG+FHM/pJIvj7ZeSiA5fqFxZXBIPVo78TNzAaoEkH+sYHHkEcrc5zK4Cc8R7fFvP
-	 fThCSz8dJyI+J8MdbHyvx/Oij4JuDdiyM2+Yqp3Da4OK62DB9Eebto9sumrYbKYR+2+JE
-	 jNhip6MXVyiKOdK9Rdsp3qehAEwcrRuQpvtu0J9/sH2AwNGDn2NloceyhpxjU5yC/4lKG
-	 l0WBnpCBryjSpzUAubsIHnfpoB+/G4Q/tjSk0ySIoMX+OYumkblDTseiBcazzxKjodA==
+	t=1797869695;
+	b=k4vsFKs5wNoT2DvVbSHhpBdKqj8XVosXw4YR9Z9nbiilcpMB6/1tyvnJCA5ljZeoVis7
+	 KtbylZ3a0fF7cnDpuOmPZiWjphQbSVPRXB9U1JgC28pULXX1BxmxeZlRe/IZb3jS4OXOo
+	 DcA6sxuNf+NISCxiPl6jm9ezIfkk9EIg37qp7c4yShyTz+YiEOpIqOyZA7RAUshpH6zlN
+	 l3LFV6/kaFdB5/L2MCbDlaZuUzYE5b35XmEwpP9JS6SwDACqe7ttQendinGgxdB6yfRHJ
+	 zMqDdLyIA66oSLvXL92qw1TsddCc9Oy67judUP2bf1YcUhYJKtLZ0Tp4Ws20/k1e/xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869693;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869695;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=awRNRv+inikZAzexsYVyOg/Z3f1tESEUttYJzxVYYJQ=;
-	b=D2TYZh16IPUE8L39V9p+yG+96e0HZUh3R6GRA8NidqL7ndjZNZOdFUIX6B8bN43CjIrO
-	 NEWQEbVMeZlQeuclGa84c6wxvmggABX/4NmN8R6WMp3hZpVzJ0YKi26lr0sLcB6D2PF9c
-	 5PNB5Pul3QjtsBm1EQkMkrKwnXT9cNoWvENY6vtwbla8JUOV6SzukMkEDzE7MrsCd9iAD
-	 9Qu+GjQZOGGyaNxg4xxDJjbzF89FZFFpXedZ2tUDaUWTs4DlAHgUigI9QmA399M2e/RWN
-	 iVteBZwLTYq84fzyD2n5p362lGmqpcod1aftYA7aGtRGyBMJb4cR9B1IKrE+0Um/mvQ==
+	bh=0L6WEXVjpK1+0eo1xtvqrRrMrSrxKcf1HgPerwZKO/o=;
+	b=AYLKWIZ4bYlrSxgXmYh/u+/UODltsMtpaYDE1ZFiwLpKgeDWo2jn77MxpkxGUDoivKxJ
+	 oZ14QAHj8XNYP3D5gzUUS9XwBpgqMBrhZpDxogQT61yLtiAkrz4O2kF4veNUDUIzFmasO
+	 aPV9X480o8auiEl5wlN7jgXR/RsHWYnZ+/llKUXSH3ieFPzWkkP4crV+gzfkYqp9BkhYF
+	 xsFVjVJvu2iOQ9REpl0duZocWqoY3tdaThIfJW7+cME/PPmW9Wt+dkBbtL9QhG/GTlSfB
+	 GirRfl1g412Oi+z8ey2x+0dRtqjKT/BV/9add55gIDVY2SvvHue2yLUG0hGSG9qGwNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="qi/sRyyB";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eQEs41CM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2D66606A31A;
-	Mon, 21 Dec 2026 16:14:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68C13606A31A;
+	Mon, 21 Dec 2026 16:14:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qi/sRyyB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DE5A1F000D9;
-	Mon, 21 Dec 2026 16:14:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eQEs41CM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA4AB1F000D9;
+	Mon, 21 Dec 2026 16:14:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869692;
-	bh=awRNRv+inikZAzexsYVyOg/Z3f1tESEUttYJzxVYYJQ=;
+	s=korg; t=1797869695;
+	bh=0L6WEXVjpK1+0eo1xtvqrRrMrSrxKcf1HgPerwZKO/o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qi/sRyyB+ihwZjcrkbq+MjIxEa/JEJnp7IYSk+g5D5NcuQZcfCp7pSKfY59paDxgt
-	 /5fBZDPI98fjMHHZNbDLeGUjDAH9ic/X7cg6YQ0ffA+b/TGjoQEVmfGVDpimKSpelt
-	 RH4x0Nas+ATjMOlyiHoliGD0PJRetWW2PiM5D00I=
+	b=eQEs41CMNSYNjs13pdAVxbqk9CC5seP40eY4gimjmS/xy/kNKgWD0tpsBuHZpviQn
+	 c/CBnhEVapMOK8RGJPG3OLId7cYnc01YYLU3iRgQNdZ9Od1wlsySVikY3zjyGz+a8I
+	 J7HX8QEDYnaMZxEFiAsxH0KQMLCCVJ/D3Qdp9feQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alice Guo <alice.guo@nxp.com>,
-	Stefan Ghetu <stefan.ghetu@nxp.com>,
-	Frank Li <Frank.Li@nxp.com>,
+	Anup Vishwakarma <anup.vishwakarma@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
 	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 6.18 139/336] watchdog: imx2_wdt: Allow deferred probe
-Date: Mon, 21 Dec 2026 16:51:20 +0100
-Message-ID: <20261221155106.567576390@linuxfoundation.org>
+Subject: [PATCH 6.18 140/336] watchdog: qcom: do not modify the platform resource in probe
+Date: Mon, 21 Dec 2026 16:51:21 +0100
+Message-ID: <20261221155106.592534060@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -69,69 +68,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alice Guo <alice.guo@nxp.com>
+From: Anup Vishwakarma <anup.vishwakarma@oss.qualcomm.com>
 
-commit 7707bec0811b883e0147b2aba628c69b492e3a59 upstream.
+commit 8976478585cf71feae01b8986385ea4b8fc12466 upstream.
 
-The driver is registered with module_platform_driver_probe(), which
-tries to probe the device only once at registration time and discards
-the probe function afterwards. If a resource such as the watchdog
-clock is not yet available, devm_clk_get() returns -EPROBE_DEFER and
-the device is never probed again.
+qcom_wdt_probe() adds the "cpu-offset" property to the start and end of
+the platform device's memory resource in place. That resource belongs to
+the platform device and outlives any one probe call, so a second probe
+starts from the already shifted range and adds the offset again: the nth
+probe maps the registers at base + n * cpu-offset, and the driver then
+accesses the wrong address.
 
-This is seen on i.MX8MQ when the CCM clock driver is probed after the
-watchdog driver, leaving the system without a watchdog.
+A device is probed again after an unbind and rebind through sysfs, after
+the module is unloaded and loaded again, or if probe fails after the
+resource was changed and the device is bound again. The driver is
+tristate and does not suppress bind attributes. The SoCs whose device
+tree sets cpu-offset and provides the clock the driver needs are
+apq8064, ipq8064 and msm8960.
 
-Switch to module_platform_driver() and drop the __init annotation from
-the probe function so that deferred probing works.
+Map a local copy of the resource instead, and leave the platform
+resource unchanged. The first probe maps the same range as before.
 
-module_platform_driver_probe() also set suppress_bind_attrs, which
-prevented unbinding the device through sysfs. The hardware watchdog
-cannot be stopped once started, and unbinding it while running would
-leave it unserviced and leak the watchdog core references. Keep
-suppress_bind_attrs set to preserve the current behaviour.
-
-Fixes: bb2fd8a844d3 ("watchdog: Driver for the watchdog timer on Freescale IMX2 (and later) processors.")
+Fixes: 0dfd582e026a ("watchdog: qcom: use timer devicetree binding")
 Cc: stable@vger.kernel.org
-Signed-off-by: Alice Guo <alice.guo@nxp.com>
-Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20261215125024.2253228-4-stefan.ghetu@nxp.com
+Signed-off-by: Anup Vishwakarma <anup.vishwakarma@oss.qualcomm.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261215-b4-wdt_cpu_offset-v1-1-8708f71dad29@oss.qualcomm.com
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/watchdog/imx2_wdt.c |    6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/watchdog/qcom-wdt.c |    9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
---- a/drivers/watchdog/imx2_wdt.c
-+++ b/drivers/watchdog/imx2_wdt.c
-@@ -264,7 +264,7 @@ static void imx2_wdt_action(void *data)
- 	clk_disable_unprepare(data);
- }
- 
--static int __init imx2_wdt_probe(struct platform_device *pdev)
-+static int imx2_wdt_probe(struct platform_device *pdev)
- {
+--- a/drivers/watchdog/qcom-wdt.c
++++ b/drivers/watchdog/qcom-wdt.c
+@@ -198,6 +198,7 @@ static int qcom_wdt_probe(struct platfor
  	struct device *dev = &pdev->dev;
- 	struct imx2_wdt_device *wdev;
-@@ -476,15 +476,17 @@ static const struct of_device_id imx2_wd
- MODULE_DEVICE_TABLE(of, imx2_wdt_dt_ids);
+ 	struct qcom_wdt *wdt;
+ 	struct resource *res;
++	struct resource cpu_res;
+ 	struct device_node *np = dev->of_node;
+ 	const struct qcom_wdt_match_data *data;
+ 	u32 percpu_offset;
+@@ -222,10 +223,12 @@ static int qcom_wdt_probe(struct platfor
+ 	if (of_property_read_u32(np, "cpu-offset", &percpu_offset))
+ 		percpu_offset = 0;
  
- static struct platform_driver imx2_wdt_driver = {
-+	.probe		= imx2_wdt_probe,
- 	.shutdown	= imx2_wdt_shutdown,
- 	.driver		= {
- 		.name	= DRIVER_NAME,
- 		.pm     = pm_sleep_ptr(&imx2_wdt_pm_ops),
- 		.of_match_table = imx2_wdt_dt_ids,
-+		.suppress_bind_attrs = true,
- 	},
- };
+-	res->start += percpu_offset;
+-	res->end += percpu_offset;
++	/* Do not modify the platform resource: probe can run again */
++	cpu_res = *res;
++	cpu_res.start += percpu_offset;
++	cpu_res.end += percpu_offset;
  
--module_platform_driver_probe(imx2_wdt_driver, imx2_wdt_probe);
-+module_platform_driver(imx2_wdt_driver);
+-	wdt->base = devm_ioremap_resource(dev, res);
++	wdt->base = devm_ioremap_resource(dev, &cpu_res);
+ 	if (IS_ERR(wdt->base))
+ 		return PTR_ERR(wdt->base);
  
- MODULE_AUTHOR("Wolfram Sang");
- MODULE_DESCRIPTION("Watchdog driver for IMX2 and later");
 
 
