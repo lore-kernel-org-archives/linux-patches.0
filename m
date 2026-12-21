@@ -1,60 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873290;
-	b=aqpMOrDJeqK3SvBVAq255fAvzX/4W0g+M4bk8g8VrvxXp8xIroi4iGBS6yrDAWLxq7iL
-	 xebgbzveCCuV5JZZwTR9vGg3ZZFl9bcdm9dmkd9UaQjLrB1RcRLMr7CV8ejzZXfVEs5tb
-	 PWTX2Z8UrtxLHaJzi7e+ONn5WOtqHNaJWB7Pjy5hv10TeHBjN65zdiWCZuV6gaaajWt9m
-	 yzIotErh614vTVMy6uZvDKy2cRwRZSI3ZTtbmJRaTKe2qq3jBKiSP+dr7jU8CtE92Bs5e
-	 xfhLyPZ2JOAI9/vOCRqL45DrlBYJ71uKEKsQtZeZYFsMKOwcN9SiuStCC9gxxkIkH0g==
+	t=1797873292;
+	b=LyJbpcEUiP/3nYGc/9m/a/DV7I0eWhc2B9pUZKdEgDV4BarrX+l3i1MsPtfJbqqFWATA
+	 LR0cGghQXIYBVGD53ceYON/F9KR49DCO3FQcs6EXPZqQl0GuLKq4/r6zIQOZzfJQw2ea9
+	 /SopPfo4+IQ/N0Ex/2+hO5sPp8N/++dxNkY7tx84CIvI63pTA9g3Hcx/uMlgKyWkSFSnP
+	 1h9Fy+8vACnon7TNU1A1zdbSAs4j2j38wKZVHUI1kTURl1onKIDf5xqWU3cL4iEzoQ1Zu
+	 XHOnLEbO8P+hxoxiGeJiT7BRRq+eUQ6Y6nEy5vBzyjPOwhJ3GAHvKcXq7o+2Sy9oWvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873290;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873292;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=qP15DTsqZDWdh7ciMjXuWoD7eSfZSejT9Tu4IuEMBWQ=;
-	b=d9ZHobSPBaLcSSgWxyVeRZ8vMbLfBSb4OOnSWZ9jxNmFAR2VSP237Og6BdKhk62gUt3m
-	 j1k/LIcpppIMzAqt/wu1pmxaiEKQxT2AZJYxbxsm3RXMTqWYd13wu9T/c6SgC4ztBi3H4
-	 PmE978Ge/pS0w5qt2iVKCh/GkKRz1BTO89s5WIHq2BNzIOMpi/LgRztSsfDZ0G0ZHK+eq
-	 JMnAfPDEBuEfqAmSaT08bR7quoiN+kgAsurORo7BGQisJCDNBxFAg32t7xJ1tRbtrKIvW
-	 kDIB0UHg9wYWdpp8/afd/xG5FKyc4t3aLgrGRzAhAvNm+KL5LchrTSSThorEo4DMtQw==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=OGGzlsWwIEF6f7SQ21Dp4G94uHymFTbUyF+y9ngWSbM=;
+	b=bzfLL3cJkgeLSE06ERrbxQxT7VQ356RXmoeSOUWTy0hEpa+bsAsjiqQwMKYGhC7WLvoY
+	 l7r0SqKqfD7kVPjlC59xfhDc87fnRbYN8NoRz2ltLJ7cYkg2g9BuTUon8Wc2J5aXEQ4jA
+	 uI2nKVWr5JujARD/A34vlp5mk8FK92Xtgx1IQh4nvd6gXwYRdKBDeGg9KzoEYViTG0jQw
+	 8rsIFH2shZFtqZFWGI77v0glTESdoTxkqh4pA6iqbRNlx/ZFMgujbVkSzUUDRCpyIEdL0
+	 KnID0cmYHO5PuKKXDS3FHwBykzmo9MxCa/S91lQ3OZX18Njo9s/WpS05VaxFxm04S3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WKmnu0Gf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CuuT6i9o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7660460A2628;
-	Mon, 21 Dec 2026 17:14:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EEC060A2635;
+	Mon, 21 Dec 2026 17:14:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WKmnu0Gf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34BFD1F000DA;
-	Mon, 21 Dec 2026 17:14:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CuuT6i9o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD1E11F000E7;
+	Mon, 21 Dec 2026 17:14:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873290;
-	bh=qP15DTsqZDWdh7ciMjXuWoD7eSfZSejT9Tu4IuEMBWQ=;
+	s=k20260515; t=1797873292;
+	bh=OGGzlsWwIEF6f7SQ21Dp4G94uHymFTbUyF+y9ngWSbM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WKmnu0GfnokHsQmKoYQsNIM84PfBdd9kKZFpPAw8jbdH+0ouFYMMjDB6BibnIBQJa
-	 2QL/hgpAd8DDyQQhgD9VktN62zFYbsMeDY4Dmhd/Hw+MFZUGIY8gNuXsSbPw1w59PW
-	 SvETSl2k/VVHac1uxPeNe5m6XmG9ZaoOrsKxyk79Q/ZSA1kIV8KYJIIqviPJd0/n92
-	 O3PhrzzadzYRMIUqGq4JcBsDnGYBsMFiNn6GBiEf3yO2DDxUToBOsyVINcX0JYp6mL
-	 JcG/Ud/3VapXtJ65neMWQDIZIXICQiHioSJNDtIGAN5nL+DQkVmF8jo9oBnpAkpzqe
-	 V4SWnr/YPj0XQ==
+	b=CuuT6i9o2njfW8/egGOPbD0muC4yMTxpD4dDA3OGwPeA1PJ5yXhPxENmC7Uf3rB8F
+	 0uu/o1zSadMll3fA9UYk5/Q1V5Fx743ppwjZdXhViqfD/z83k8OhOLllf0hGTnWETJ
+	 4q4JixLt3oETecQ9A5x9IdWnQcsPssi25Fp8kSCiAsF7xI3Hco+psnHLRdyQm8PTlK
+	 OKpbEdDX2S0a7YqifTbJXtxlQsT89+O1HOjdP50sQo+TtUZLxtasLbyjs170eFmU59
+	 diHJ809cYcmQfYaNt7C1hPYdlE6OU0J1Qd41Z6b7+K38UDbcN11hGFCMIElaWqDgGi
+	 pgcazcU9wnA3Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Thierry Reding <treding@nvidia.com>,
+Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	Xi Pardee <xi.pardee@linux.intel.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	robh+dt@kernel.org,
-	krzysztof.kozlowski+dt@linaro.org,
-	thierry.reding@gmail.com,
-	jonathanh@nvidia.com,
-	devicetree@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
+	irenic.rajneesh@gmail.com,
+	david.e.box@intel.com,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] arm64: tegra: Fix up cooling map names on Tegra186
-Date: Mon, 21 Dec 2026 11:49:25 -0500
-Message-ID: <20261221171316.1184659-50-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] platform/x86/intel/pmc: Add rugged Panther Lake support to intel_pmc_core
+Date: Mon, 21 Dec 2026 11:49:26 -0500
+Message-ID: <20261221171316.1184659-51-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,320 +68,299 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Thierry Reding <treding@nvidia.com>
+From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
 
-[ Upstream commit f8f8ded3b8dc1328c41cca139fe8d0ddf965178d ]
+[ Upstream commit 62df6f88a76727af69f5f9b4543539b1854fdb7d ]
 
-Cooling map nodes should be prefixed with map-, so make the necessary
-adjustments on Tegra186.
+Add rugged Panther Lake support to intel_pmc_core driver.
 
-Signed-off-by: Thierry Reding <treding@nvidia.com>
+Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Reviewed-by: Xi Pardee <xi.pardee@linux.intel.com>
+Link: https://patch.msgid.link/20260819173804.1184250-1-sathyanarayanan.kuppuswamy@linux.intel.com
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `f8f8ded3b8dc` to the checked-out **v7.3.6**
-tree. I compiled the Jetson TX2 NX board DTB before and after the
-change. The local thermal schema reported all four original cooling-map
-names in one diagnostic. The patched DTB passed the same check.
-Comparing the decompiled DTBs showed exactly four node renames, with
-identical trip phandles and fan states. The stable benefit is a
-verifiable device-tree correction. I found no evidence of a fan-control
-failure.
+**Backport `62df6f88a767` to the checked-out v7.3.6 tree.** On rugged
+Panther Lake, the current PMC probe returns `-ENODEV` at the CPU-model
+check. The patch adds the one missing ID and selects the Panther Lake
+implementation already in this tree. It applies cleanly. I built the
+driver object before and after the change and verified that the compiled
+table gained exactly the intended entry. The local stable rules
+explicitly accept device-ID additions. [Probe code](/home/sasha/linux-
+cve/drivers/platform/x86/intel/pmc/core.c:1946) · [Stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:15)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `arm64: tegra:` · “Fix up” · Correct the names of
-Tegra186 cooling-map nodes. |
-| 1.2 Tags | The sole trailer is `Signed-off-by: Thierry Reding
-<treding@nvidia.com>`. There are no reporter, tester, reviewer,
-acknowledgment, `Fixes`, `Link`, or stable trailers. |
-| 1.3 Body | The author says cooling-map nodes should use the `map-`
-prefix. The message gives no kernel version, runtime symptom, error log,
-or user report. |
-| 1.4 Hidden fix | The message understates one concrete effect. The
-local binding rejects the old names, and the validator reproduces the
-problem on the compiled board DTB. |
+- **1.1 Record:** Subsystem `platform/x86/intel/pmc`. Action `Add`. The
+  stated intent is to support rugged Panther Lake in `intel_pmc_core`.
+- **1.2 Record:** The five trailers, in order, are `Signed-off-by:
+  Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>`, `Reviewed-
+  by: Xi Pardee <xi.pardee@linux.intel.com>`, the `Link` to the original
+  submission, `Reviewed-by: Ilpo Järvinen
+  <ilpo.jarvinen@linux.intel.com>`, and `Signed-off-by: Ilpo Järvinen
+  <ilpo.jarvinen@linux.intel.com>`. There is no `Fixes`, `Reported-by`,
+  `Tested-by`, `Acked-by`, or stable `Cc` trailer. [Original submission]
+  (https://patch.msgid.link/20260819173804.1184250-1-
+  sathyanarayanan.kuppuswamy@linux.intel.com)
+- **1.3 Record:** The body states the hardware-enablement intent. It
+  gives no affected version, failure report, trace, or root-cause
+  explanation. The probe failure is independently verifiable in the
+  local source.
+- **1.4 Record:** This is an explicit hardware-ID addition. The diff
+  contains no hidden cleanup or secondary fix.
 
 ### Phase 2 — Diff analysis
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `tegra186-p3509-0000+p3636-0001.dts`, with 4
-additions and 4 deletions in one hunk. No function changes. |
-| 2.2 Before and after | Under `cpu-thermal/cooling-maps`, `cpu-
-critical` becomes `map-critical` with fan state `3..3`, `cpu-hot`
-becomes `map-hot` with `2..2`, `cpu-active` becomes `map-active` with
-`1..1`, and `cpu-passive` becomes `map-passive` with `0..0`. Each
-retains its original trip reference. |
-| 2.3 Mechanism | DT binding violation. The `cooling-maps` schema
-defines the child-name pattern `^map[-a-zA-Z0-9]*$` and sets
-`additionalProperties: false`. All four replacements match. |
-| 2.4 Quality and risk | The compiled comparison confirms that the edit
-is confined to those four names. An external overlay using an old
-absolute node path would need the new path. I found no such reference in
-the searched kernel sources and did not verify downstream overlays. |
-
-[Board cooling maps](/home/sasha/linux-
-cve/arch/arm64/boot/dts/nvidia/tegra186-p3509-0000+p3636-0001.dts:1178)
-· [Thermal binding](/home/sasha/linux-
-cve/Documentation/devicetree/bindings/thermal/thermal-zones.yaml:187) ·
-[Overlay path lookup](/home/sasha/linux-
-cve/Documentation/devicetree/overlay-notes.rst:87)
+- **2.1 Record:** One file, `drivers/platform/x86/intel/pmc/core.c`,
+  **+1/−0**. The sole hunk changes the static `intel_pmc_core_ids[]`
+  table. It modifies no function.
+- **2.2 Record:** Before the change, Intel family 6 model `0xCC` selects
+  `ptl_pmc_dev`, while model `0xE5` misses the table. The added row
+  makes `0xE5` select the same descriptor during probe. [CPU
+  definitions](/home/sasha/linux-cve/arch/x86/include/asm/intel-
+  family.h:154) · [Match table](/home/sasha/linux-
+  cve/drivers/platform/x86/intel/pmc/core.c:1851)
+- **2.3 Record:** The mechanism is a missing hardware match.
+  `x86_match_cpu()` checks vendor, family and model. On a miss,
+  `pmc_core_probe()` returns `-ENODEV` before Panther Lake
+  initialization and registration of PMC diagnostics. [CPU
+  matcher](/home/sasha/linux-cve/arch/x86/kernel/cpu/match.c:36) ·
+  [Probe](/home/sasha/linux-
+  cve/drivers/platform/x86/intel/pmc/core.c:1946)
+- **2.4 Record:** The exact-model match limits regression exposure. The
+  meaningful hardware risk is that the existing register map and D3
+  power-state handling now run on the rugged variant. I verified the
+  descriptor and callbacks in source. Runtime behavior on that hardware
+  remains unverified. [Panther Lake implementation](/home/sasha/linux-
+  cve/drivers/platform/x86/intel/pmc/ptl.c:548)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and origin | Blame points to `79ed18d9ece47`, which sorted
-the file in 2022. Reading the original board-support commit,
-`8a9dee7e7beb5`, shows all four `cpu-*` names already present. Ancestry
-checks place their first released appearance in **v5.15**. The binding
-already had the `^map` pattern then. `e62fc1821363` subsequently added
-the explicit rejection of unmatched properties. |
-| 3.2 `Fixes` target | No `Fixes` trailer to follow. The board
-introduction and binding history independently establish the origin.
-Both commits are ancestors of local `HEAD`. |
-| 3.3 Related history | `fe57ff5365c9a` renamed the enclosing thermal
-zones. `79ed18d9ece47` moved the declarations. Neither corrected the map
-names. The neighboring upstream commit `7a58d9c9d7c15` changes separate
-Tegra194 files. |
-| 3.4 Author | The local `MAINTAINERS` file lists Thierry Reding and
-Jonathan Hunter for Tegra architecture support. The author-filtered
-history also shows Reding contributing NVIDIA board DTS changes,
-including the companion Tegra194 rename. |
-| 3.5 Prerequisites | None identified. The local board file is byte-for-
-byte identical to the candidate’s parent blob, `d9aafe0531121`, and `git
-apply --check` succeeds. |
-
-[Tegra maintainers](/home/sasha/linux-cve/MAINTAINERS:26866)
+- **3.1 Record:** Blame traces the Panther Lake-L PMC entry and
+  descriptor to `d31feed799c1a`, first present in v6.15-rc1. Commit
+  `dedcf8e104414` introduced the rugged CPU model definition, first
+  present in v7.2-rc1. Both are ancestors of local `HEAD`. This
+  establishes when the two prerequisites became available.
+- **3.2 Record:** There is no `Fixes` target to follow. The two
+  prerequisite commits were checked directly.
+- **3.3 Record:** The local file history includes Nova Lake support
+  (`41354f4c8a791`) and a PMT read-result fix (`408b87a481e3a`). The
+  local `core.c` is byte-for-byte identical to the candidate’s parent,
+  so neither change creates a backport conflict.
+- **3.4 Record:** Srinivas Pandruvada has multiple commits in the Intel
+  x86 platform subsystem, including ISST fixes. The PMC-specific author
+  search found no earlier commit by him under that path in `HEAD`.
+  Reviewer Xi Pardee is a listed PMC maintainer and authored the
+  existing Panther Lake table entry. Ilpo Järvinen is a listed x86
+  platform maintainer. [PMC maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:13382) · [x86 platform maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:29629)
+- **3.5 Record:** The added row needs `X86_MATCH_VFM`,
+  `INTEL_PANTHERLAKE_R`, and `ptl_pmc_dev`. All three resolve locally.
+  The candidate stands alone.
 
 ### Phase 4 — Mailing-list investigation
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the patch by patch ID.
-It was submitted on September 2, 2026 as patch 2/3. The revision search
-found v1 only. The four-message thread contains the three submissions
-and Reding’s acknowledgment that he applied the series. It contains no
-objection, requested change, or stable nomination. |
-| 4.2 Recipients and review | The original recipients were Thierry
-Reding, Jon Hunter, and `linux-tegra@vger.kernel.org`. Both listed
-maintainers were included. The thread records no independent review or
-test from Hunter. |
-| 4.3 Bug report | There is no linked bug report or reporter trailer.
-The retrieved thread gives no affected-user count or hardware failure
-report. |
-| 4.4 Series context | Patch 1 changes Tegra194, patch 2 this Tegra186
-board, and patch 3 Tegra210. Their file sets are separate. Patch 2
-passed the local application and validation checks on its own. |
-| 4.5 Stable discussion | Exact-subject searches of the stable archive
-found no match. A broader search by board and node name recovered the
-earlier node-sorting patch. I found no stable-specific objection or
-nomination concerning these four renames. |
-
-[Original submission and thread](https://lore.kernel.org/linux-
-tegra/20260902144240.766879-2-thierry.reding@kernel.org/) · [Maintainer
-reply](https://lore.kernel.org/linux-
-tegra/178904710146.3571688.13279984161484177172.b4-ty@b4/)
+- **4.1 Record:** `b4 dig` matched the committed diff by patch ID. It
+  found one revision, v1, posted August 19, 2026. Xi Pardee supplied a
+  review on August 24. Ilpo Järvinen acknowledged taking the patch on
+  September 17. The three-message thread contains no objection,
+  requested revision, hardware-test result, or stable nomination.
+  [Mailing-list thread](https://lore.kernel.org/platform-driver-
+  x86/20260819173804.1184250-1-
+  sathyanarayanan.kuppuswamy@linux.intel.com/T/)
+- **4.2 Record:** `b4 dig -w` identified submitter Kuppuswamy
+  Sathyanarayanan, author Srinivas Pandruvada, Rajneesh Bhardwaj, David
+  E Box, Hans de Goede, Ilpo Järvinen, and the `platform-driver-x86` and
+  `linux-kernel` lists. Xi Pardee’s review is independently visible in
+  the reply. [Review
+  reply](https://lore.kernel.org/r/459275dc-64ab-4bf8-b6ef-
+  acf2d33d760d@linux.intel.com)
+- **4.3 Record:** The commit link leads to the patch submission. The
+  thread and targeted archive search yielded no separate bug report. The
+  number of affected users is unknown.
+- **4.4 Record:** The maintainer reply identifies the patch as `1/1`.
+  The revision and submitter searches found no companion patch for this
+  PMC change.
+- **4.5 Record:** Stable-list searches by subject terms and by CPU-
+  ID/driver name returned no matches. I found no stable-specific
+  technical objection or nomination in those searches.
 
 ### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The diff changes DT data only. The relevant runtime
-consumers are `thermal_of_should_bind()`, `thermal_of_cm_lookup()`, and
-`thermal_of_get_cooling_spec()`. |
-| 5.2 Callers | Thermal-zone registration installs
-`thermal_of_should_bind` as the `should_bind` callback. The core calls
-it from `__thermal_zone_cdev_bind()` when matching a zone and cooling
-device during registration. |
-| 5.3 Callees | `thermal_of_should_bind()` looks up the parent named
-`cooling-maps`. `thermal_of_cm_lookup()` iterates its children and
-matches the `trip` phandle. `thermal_of_get_cooling_spec()` reads the
-`cooling-device` phandle and state cells. None of those decisions
-examines the child node’s name. |
-| 5.4 Reachability | The board’s CPU zone references the BPMP thermal
-sensor. `tegra_bpmp_thermal_probe()` registers the zone, and the PWM fan
-driver registers the cooling device. This traces the runtime consumer to
-device registration. The reproduced naming diagnostic is triggered by
-running DT validation from userspace. |
-| 5.5 Similar patterns | Source searches found the same old names in
-Tegra194 and Tegra210 board descriptions, consistent with the other two
-series patches. |
-
-[OF map lookup](/home/sasha/linux-cve/drivers/thermal/thermal_of.c:295)
-· [Thermal core callback](/home/sasha/linux-
-cve/drivers/thermal/thermal_core.c:906) · [BPMP zone
-registration](/home/sasha/linux-cve/drivers/thermal/tegra/tegra-bpmp-
-thermal.c:274) · [Fan registration](/home/sasha/linux-
-cve/drivers/hwmon/pwm-fan.c:693)
+- **5.1 Record:** The only changed object is `intel_pmc_core_ids[]`.
+- **5.2 Record:** `pmc_core_probe()` is its runtime consumer.
+  `MODULE_DEVICE_TABLE(x86cpu, intel_pmc_core_ids)` also exposes the
+  table for module matching. [Table declaration and
+  export](/home/sasha/linux-
+  cve/drivers/platform/x86/intel/pmc/core.c:1824)
+- **5.3 Record:** After a successful match, probe reads
+  `cpu_id->driver_data` and calls the descriptor’s initializer. For
+  `ptl_pmc_dev`, `ptl_core_init()` runs `ptl_d3_fixup()` and then
+  `generic_core_init()`. Successful probe reaches
+  `pmc_core_dbgfs_register()`, which creates `slp_s0_residency_usec`.
+  [Initializer](/home/sasha/linux-
+  cve/drivers/platform/x86/intel/pmc/ptl.c:567) · [Diagnostic
+  registration](/home/sasha/linux-
+  cve/drivers/platform/x86/intel/pmc/core.c:1446)
+- **5.4 Record:** For a firmware-enumerated `INT33A1` device, the
+  platform bus invokes `pmc_core_probe()`, which checks the boot CPU.
+  The missing match is encountered during device binding, before
+  userspace can read the driver’s residency diagnostic. No userspace
+  action is required to encounter it. [Driver
+  registration](/home/sasha/linux-
+  cve/drivers/platform/x86/intel/pmc/core.c:2140) · [Platform probe
+  dispatch](/home/sasha/linux-cve/drivers/base/platform.c:1506)
+- **5.5 Record:** Arrow Lake-H and Arrow Lake-U also share one
+  descriptor in this table. The separate legacy platform-device table
+  explicitly reserves itself for older systems that may lack ACPI
+  enumeration. It needs no rugged Panther Lake entry. [Sibling
+  entries](/home/sasha/linux-
+  cve/drivers/platform/x86/intel/pmc/core.c:1848) · [Legacy enumeration
+  rationale](/home/sasha/linux-
+  cve/drivers/platform/x86/intel/pmc/pltdrv.c:8)
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Affected checkout | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138e`. The local board file contains all four original names,
-and its compiled DTB produces the diagnostic. |
-| 6.2 Backport difficulty | Clean application. The preimage matches
-exactly, and the patched board compiled against this checkout’s
-includes. No adaptation is needed. |
-| 6.3 Equivalent fix | The current source, path-limited history, and
-before-patch validation agree that the naming defect remains in this
-tree. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138e`. This checkout defines rugged model `0xE5` and builds
+  `ptl.o` into the PMC driver, but its match table omits `0xE5`. [CPU
+  ID](/home/sasha/linux-cve/arch/x86/include/asm/intel-family.h:155) ·
+  [Driver Makefile](/home/sasha/linux-
+  cve/drivers/platform/x86/intel/pmc/Makefile:6)
+- **6.2 Record:** The original diff passed `git apply --check`. I
+  applied it to a temporary copy of the local sources and built
+  `intel_pmc_core.o`. No adjustment was required.
+- **6.3 Record:** The full local table and its compiled entries contain
+  no equivalent match. A path-limited history search also found no
+  alternate rugged-PMC fix.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Subsystem | ARM64 NVIDIA Tegra board device trees. **PERIPHERAL**
-scope for this change: one Jetson TX2 NX Developer Kit DTB. |
-| 7.2 Activity | The latest 20 local NVIDIA DTS history entries include
-board additions, interrupt corrections, and controller changes. The
-affected board file’s history separately traces these four names back to
-its introduction. |
+- **7.1 Record:** **PERIPHERAL**, under the requested classification.
+  This is an Intel x86 platform power-management driver, with the change
+  scoped to one CPU model.
+- **7.2 Record:** The subsystem is active. Its 20 most recent local
+  changes include telemetry discovery work and a November 23 Nova Lake
+  S0ix telemetry correction, `082745c54e43b`.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected population | Developers and integrators validating the
-Jetson TX2 NX Developer Kit DTB. The board build entry is selected by
-`CONFIG_ARCH_TEGRA_186_SOC`. |
-| 8.2 Trigger | Checking that DTB against the local thermal-zone schema
-reproduces the diagnostic without hardware or elevated privileges.
-Ordinary DT compilation succeeded for both versions. |
-| 8.3 Severity | **LOW.** One reproducible schema diagnostic identifies
-four invalid names. The runtime lookup uses the preserved phandles and
-state cells. No crash, loss of cooling, or other runtime failure was
-established. |
-| 8.4 Risk and benefit | The benefit is narrow and directly tested.
-Regression risk is low. The concrete compatibility consideration is an
-external consumer that identifies a renamed node by its full path. |
+- **8.1 Record:** The affected population is rugged Panther Lake systems
+  with `CONFIG_INTEL_PMC_CORE` enabled and a PMC platform device
+  available to probe. [Driver configuration](/home/sasha/linux-
+  cve/drivers/platform/x86/intel/pmc/Kconfig:6)
+- **8.2 Record:** Every probe that reaches the CPU lookup on Intel
+  family 6 model `0xE5` encounters the omission. The model comparison is
+  deterministic. It requires neither a race nor an unprivileged trigger.
+- **8.3 Record:** **MEDIUM** functional severity. The driver cannot bind
+  and provide its PMC diagnostics on this model. The evidence
+  establishes that failure. It does not establish a crash, data loss, or
+  failure to enter low-power states.
+- **8.4 Record:** Benefit is high for the affected hardware. Regression
+  risk is low: the compiled-table comparison preserved all 30 original
+  entries in order and found one additional entry pointing to
+  `ptl_pmc_dev`. Physical-hardware validation is the remaining
+  uncertainty.
 
-[Board build selection](/home/sasha/linux-
-cve/arch/arm64/boot/dts/nvidia/Makefile:28)
+### Phase 9 — Synthesis
 
-### Phase 9 — Synthesis and stable rules
+- **9.1 Record:** Evidence for backporting includes the deterministic
+  probe failure, both prerequisites in `HEAD`, two maintainer reviews,
+  clean application, and successful object and table checks. The
+  evidence limits are the absence of a rugged-hardware runtime result
+  and an affected-user count.
+- **9.2 Record:**
 
-**9.1 Record:** The case for backporting is the reproduced defect in
-this checkout, the clean validation result after the edit, and the exact
-preimage match. The limiting factors are low severity and the change to
-four DT paths. Hardware operation and downstream overlay use were
-unverified and did not drive the decision.
+  | Stable criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Built before and after.
+  Verified the exact model, flags, and descriptor in the compiled table.
+  Hardware operation remains unverified. |
+  | Real user impact or device ID | PASS | The missing ID prevents the
+  PMC driver from binding on this model. |
+  | Serious crash, security, corruption, or deadlock | FAIL | The
+  verified impact is loss of driver functionality. The device-ID rule
+  independently qualifies the change. |
+  | Small and contained | PASS | One insertion in one existing table. |
+  | No new feature implementation or API | PASS | The row reuses the
+  existing Panther Lake implementation and interfaces. |
+  | Applies to the local tree | PASS | The original diff applies cleanly
+  and the patched driver object builds. |
 
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Both DTBs compiled. Targeted
-validation reported the original names and produced no diagnostic after
-the rename. |
-| Fixes a real bug affecting users | PASS | Integrators checking this
-board encounter a reproducible violation of the tree’s own binding. |
-| Important runtime issue | FAIL | Severity is low. The evidence
-establishes a validation defect. |
-| Small and contained | PASS | Four substitutions in one board file. |
-| No new feature or API | PASS | The compiled DTB comparison showed only
-the four node-name changes. |
-| Applies to the local tree | PASS | Identical preimage and successful
-`git apply --check`. |
-
-**9.3 Record:** The applicable exception is a **device-tree correction
-for existing hardware**. Ordinary DT compilation already succeeds, so a
-compilation failure is not part of the justification. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8)
-
-**9.4 Record:** The existing-hardware DT exception supports taking this
-independently applicable and directly tested correction in v7.3.6.
+- **9.3 Record:** The applicable exception is **a new hardware ID in an
+  existing driver**. The local rules explicitly allow this. [Stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:15)
+- **9.4 Record:** Include the original one-line change in v7.3.6. It
+  resolves the model-specific probe rejection without a prerequisite
+  backport.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Matched the supplied subject and diff to `f8f8ded3b8dc` in path-
-limited upstream history. `git show -s --format=fuller` verified the
-author, body, and sole trailer. |
-| 2 | Inspected the full hunk, `--numstat`, and the local schema.
-Preprocessed both board sources against local includes and compiled them
-with the tree’s `dtc` and the board’s `-@` flag. Both compiled without
-diagnostics. Decompiled both DTBs and diffed them. Only the four node
-names differed. |
-| 3 | Ran line-limited blame, inspected the introductory, sorting, zone-
-renaming, and schema commits, checked release ancestry, and searched
-board- and author-scoped history. Compared the candidate-parent and
-local board blob IDs. |
-| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes and
-read all four messages. Direct web access to lore failed, with HTTP 403
-from `curl`. The `b4` and `liblore` archive queries recovered the thread
-and allowed the stable-list searches. |
-| 5 | Semcode was unavailable. Used source searches and function bodies
-to trace BPMP and fan registration through the thermal core to phandle
-matching. Searched NVIDIA DTS files and thermal code for sibling names,
-and `arch`, `drivers`, and `Documentation` for old literal map paths. |
-| 6 | Verified the tag, Makefile version, `HEAD`, board contents, clean
-patch application, and path-limited history. Ran `dt-validate` against
-the checkout’s `thermal-zones.yaml` on each compiled DTB. The original
-produced one diagnostic naming all four children. The patched DTB
-produced none. |
-| 7 | Read the board model, its Makefile entry, the Tegra maintainer
-entry, and the most recent 20 commits under
-`arch/arm64/boot/dts/nvidia`. |
-| 8 | Compared validator output, ordinary compiler output, decompiled
-properties, and the runtime consumer. Checked the overlay documentation
-for explicit target-path support. No hardware test or downstream overlay
-audit was performed. |
-| 9 | Compared the observed results with the checked-out stable rules
-and the requested existing-hardware DT exception. Validation was scoped
-to the thermal-zone binding. |
+| 1 | Located the exact subject on `origin/master` and read `git show
+--format=fuller`. The author, body, and five trailers match the supplied
+candidate. |
+| 2 | Inspected the patch and `--numstat`, both CPU definitions, the
+complete match table, and `x86_match_cpu()`. Confirmed one added row and
+the unmatched-model return path. |
+| 3 | Used line-limited `git blame` on `core.c`, `ptl.c`, and `intel-
+family.h`. Read both prerequisite commits and checked ancestry against
+`HEAD` and adjacent release tags. Reviewed file, author, and subject
+histories with path limits. Checked reviewer roles in `MAINTAINERS`. |
+| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`, then read all three
+messages. Direct web fetches failed. Targeted `lei` queries recovered
+the thread from lore and returned no stable-list match. |
+| 5 | Used `git grep` and source inspection for table consumers,
+platform probe dispatch, ACPI IDs, descriptor callbacks, debugfs
+registration, and sibling entries. Semcode was unavailable. |
+| 6 | Checked `git describe HEAD`, the Makefile version, ancestry,
+recent file history, and blob identity. Local `core.c` and the upstream
+parent both resolve to `9f77c0716e598`. The clean-apply check and
+temporary-source build passed. |
+| 7 | Read the PMC Kconfig, Makefile, maintainer records, and 20 most
+recent commits under the PMC directory. |
+| 8 | Built the unpatched and patched `intel_pmc_core.o` with the driver
+selected for the object build. Used `objdump`, `objcopy`, and `nm` to
+verify the table grew from 30 to 31 entries, only `06:E5` was added, and
+it resolves to the same descriptor as `06:CC`. No rugged-hardware probe
+or suspend/resume test was performed. |
+| 9 | Checked the six criteria against the local stable rules and
+confirmed the candidate is in mainline history. The decision rests on
+the verified device-ID addition and its applicability to this checkout.
+|
 
 **YES**
 
- .../boot/dts/nvidia/tegra186-p3509-0000+p3636-0001.dts    | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/platform/x86/intel/pmc/core.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/arm64/boot/dts/nvidia/tegra186-p3509-0000+p3636-0001.dts b/arch/arm64/boot/dts/nvidia/tegra186-p3509-0000+p3636-0001.dts
-index d9aafe0531121..4b2fa1a49f051 100644
---- a/arch/arm64/boot/dts/nvidia/tegra186-p3509-0000+p3636-0001.dts
-+++ b/arch/arm64/boot/dts/nvidia/tegra186-p3509-0000+p3636-0001.dts
-@@ -1176,22 +1176,22 @@ cpu_trip_passive: passive {
- 			};
- 
- 			cooling-maps {
--				cpu-critical {
-+				map-critical {
- 					cooling-device = <&fan 3 3>;
- 					trip = <&cpu_trip_critical>;
- 				};
- 
--				cpu-hot {
-+				map-hot {
- 					cooling-device = <&fan 2 2>;
- 					trip = <&cpu_trip_hot>;
- 				};
- 
--				cpu-active {
-+				map-active {
- 					cooling-device = <&fan 1 1>;
- 					trip = <&cpu_trip_active>;
- 				};
- 
--				cpu-passive {
-+				map-passive {
- 					cooling-device = <&fan 0 0>;
- 					trip = <&cpu_trip_passive>;
- 				};
+diff --git a/drivers/platform/x86/intel/pmc/core.c b/drivers/platform/x86/intel/pmc/core.c
+index 9f77c0716e598..71be313bdf0e1 100644
+--- a/drivers/platform/x86/intel/pmc/core.c
++++ b/drivers/platform/x86/intel/pmc/core.c
+@@ -1849,6 +1849,7 @@ static const struct x86_cpu_id intel_pmc_core_ids[] = {
+ 	X86_MATCH_VFM(INTEL_ARROWLAKE_U,	&arl_h_pmc_dev),
+ 	X86_MATCH_VFM(INTEL_LUNARLAKE_M,	&lnl_pmc_dev),
+ 	X86_MATCH_VFM(INTEL_PANTHERLAKE_L,	&ptl_pmc_dev),
++	X86_MATCH_VFM(INTEL_PANTHERLAKE_R,	&ptl_pmc_dev),
+ 	X86_MATCH_VFM(INTEL_WILDCATLAKE_L,	&wcl_pmc_dev),
+ 	X86_MATCH_VFM(INTEL_NOVALAKE,		&nvl_s_pmc_dev),
+ 	X86_MATCH_VFM(INTEL_NOVALAKE_L,		&nvl_h_pmc_dev),
 -- 
 2.53.0
 
