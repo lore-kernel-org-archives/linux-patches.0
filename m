@@ -1,59 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874304;
-	b=wfid/w45IDNV7ZR1DecuPyvxk1PMjaSWGH5LSwbvceGYDBE1/eA1v917EOjWZ0G6CDjV
-	 R9pQ+vjEmBCI/totne7bFVLk+0PceI+Yr6M3kFEWF0KAsyEV5oxw6IaIM5T8EiE2UPlDn
-	 rG2BiEvoRpwR90J8GRS8xBPqb3eG9nRhvRS5DeQiLdnrTvMzBSordYtPMH8pNztzRy7hJ
-	 xPHvWDq4K0FiW/pMDKoT+RXzYwmP7IQY0No6t39+dwdUD7WQHi0vk5dLAc/1kQkkl5PF+
-	 ZJKJtnYztV+VemFEpmJhHe5wCsutm4P3YxWOY2xEFa4Z+KeitMVyDcBk0OQlsZWcRvg==
+	t=1797874306;
+	b=fULRLbcYXx4MzycxlbtyXfPvQzUqrBogd2tNpzVDtsUnGHV8eDLzigqNi125Kj/g4Ce/
+	 cEYyuUbIoh743ZArzM8Ad96DzOHBAP9w1Zu/94iIq6gJVJlfVKvjp7DZ1raXvzolh4uOG
+	 nns6/Ghb5WDXy5Lpb/diHlh8Fp8/j6jOctSAaeALroWEeuRtaCHgGn0QW/ML3pWy4qDTP
+	 9pUGZxeUmnhI46E/CtRJuYmp91a2X/BCv3pcm7Nbd6tkY/AQm8DmYM4tUiw4vPRrl+lTW
+	 70uEWSBSac/63jYNRrAXOQQBb5vK9t2iBo4TuKhw9NLt6Y3/aU9eAGc5X9uNvKwi8YQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874304;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874306;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=SYqxNcjmOJh10MAoGuXbXJd73d033yufV0vGR/vcjuE=;
-	b=oVSI4d4/hPxMYjlQWphyTilpfj+mzi6aJqhojNuppwlIKCS57knFvzXVFzAbXJqYEQUH
-	 IvZHwyG3klX0scofouHD7VUHBUqnuAcz3+RkIUoRaVg+zKmLnClAcVzZywPiBoDO7nwzr
-	 u3Q3P8d1jjF/wRg95vSmSKIppBPi70veIfj/0wLDxQyfvvoT6kZf7WY6zOV10VzkTKMpf
-	 NXW2ISMpo44+Nx/66GLIMGJAPinfZI2baIFQf5nTx098Uv9h9rLw4ToReTTdFQlH1SXgO
-	 w9lUMD6sO+qCFPCVOahpDu0b38vOYgX3DuNEGnO22yPNjlftYWTl0Uf3LltjVFKGAsg==
+	bh=4/mBFMwwFJNqwraUZFiH0AcD/9U1pE5y7xlSTKsAzQE=;
+	b=OW5AfAYM6UaVm1dayXIbvfKwfVlLW4lQMFZh7v7xuqz9jvFjI4kvBqzwjR7lgyY6K9xr
+	 9cL0HSlPAvEmUvQoxuhTvXB06VWpAvb4W2X4hJjPWy/OQwqrWj6TJcl0IvB93I+sjl1cr
+	 DxBjjhuXKAwNoDd17qeYE1JAclgK/iSgbCztN0UBi+VzQBk4Ltxb1UpO8jilofHwpOTtF
+	 pcnNTBfADNhOYH3nHr4MkOeBrOT1cyeRUy0FBs67aJi+xxYBn2elSRPIohsE1SJEEqSHS
+	 +f13IUxNix8cQKs/Xg0bs1mXh0WcDIRka8AxdNr8lcx2sDJmJ97bPu0/6Ma34LrKwZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UfIxcfv4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnlqQywr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5DF261051F4;
-	Mon, 21 Dec 2026 17:31:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21A25609B08D;
+	Mon, 21 Dec 2026 17:31:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UfIxcfv4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BF331F000DA;
-	Mon, 21 Dec 2026 17:31:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnlqQywr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABB901F00AEB;
+	Mon, 21 Dec 2026 17:31:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874303;
-	bh=SYqxNcjmOJh10MAoGuXbXJd73d033yufV0vGR/vcjuE=;
+	s=k20260515; t=1797874306;
+	bh=4/mBFMwwFJNqwraUZFiH0AcD/9U1pE5y7xlSTKsAzQE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UfIxcfv4ZFG5WrQDL0FOKZlu86BDIec2WHY2zNOxQdak46KMotFhW/dxlUgqyrS0+
-	 nEXqppSSOS9a757+gmlefh+rLsSpeaayNwAG+a1aseGL337JzFani4g/LGOFpi5sR3
-	 ogXtLSgh/fxBSCwKoOyPkXEOkrK5Dft7tAlARrPek27tD3eM7iBeSJLKC9mLJQL4sk
-	 PYkTa/OXqAFUsHILIkpwyaJx64qlgHI0Hp+Hxh10W9JgCrxqLurpWd9Ol8G1MdYqcT
-	 +tsjfUWcMgBBEL3DEN85U8C/hUrTVKeW5WraKKEKa9K2YW4u+FliuMPb1274quhuF0
-	 3n7qdkj6f02uw==
+	b=MnlqQywrq8nMFiQNzZNudo5o72wTXg6BEZ44OK0pKjtTQ/JRd9E1Q/cltBTMcauTX
+	 BtBny7edi9aZEqiqX+W6Io8f4tPJsHeBwbYMY7d9qpuX3uopFZ2ECgzBHrTG7xnKte
+	 chNStBFYWwMtrURmze+dbWOwZk4geBYutQ33bOwJBU9Bh3xGEysA7sywyUCjr3DXdI
+	 F9hY5STaIXnTDhbpxuxNIUhgT7aTS4GDlZ/FUL/itLQRwFar5FjxSfLns5UROBS4oz
+	 Knfs1ewOZhVCEqSvkJ1QRYrJdmHdX91ag1GbAT9QhU1vZsExRpGnNXDJD98XXBioP6
+	 JE+LTbeDyfMSw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+Cc: Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	a.zummo@towertech.it,
-	shuah@kernel.org,
-	linux-rtc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftest: rtc: rtctest: make missing UIEs really skip
-Date: Mon, 21 Dec 2026 11:58:25 -0500
-Message-ID: <20261221171316.1184659-590-sashal@kernel.org>
+	corbet@lwn.net,
+	jiri@nvidia.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] netlink: specs: devlink: complete the port function nest
+Date: Mon, 21 Dec 2026 11:58:26 -0500
+Message-ID: <20261221171316.1184659-591-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,291 +74,396 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit 7980352c78f5aac7160941569826a260c6232589 ]
+[ Upstream commit 4ced66fc97bf7f979f76256ee04a180f65261b7e ]
 
-Use the proper framework call to mark a test as skipped. Currently, the
-test is considered good, only the printout mentions the skip.
+dl-port-function stops at caps, but the nest also carries
+DEVLINK_PORT_FN_ATTR_DEVLINK (5) and DEVLINK_PORT_FN_ATTR_MAX_IO_EQS (6)
+both put by devlink_nl_port_function_attrs_put() on every port-get
+do and dump. YNL raises
 
-Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
-Link: https://patch.msgid.link/20260916213108.9234-7-wsa+renesas@sang-engineering.com
-Signed-off-by: Alexandre Belloni <alexandre.belloni@bootlin.com>
+  Space 'dl-port-function' has no attribute with value '6'
+
+for any port reporting max_io_eqs or a nested devlink handle,
+i.e. for mlx5 SFs and VFs.
+
+Commit 5af3e3876d56 ("devlink: Support setting max_io_eqs") added the
+uAPI value and the hand written policy but never touched the spec.
+
+Add the missing attributes, subsequent commit reworks the code
+to use the YNL-generated policy.
+
+Link: https://patch.msgid.link/20260915161341.1053476-5-kuba@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-My recommendation is YES for v7.3.6. This is a selftest-only fix: when
-the RTC has no update interrupts, `uie_read` and `uie_select` now report
-SKIP instead of a false PASS. It applies cleanly to this tree on its
-own, and nothing in it runs in the kernel.
+**Backport `4ced66fc97bf` to the checked-out Linux v7.3.6 tree.** I
+reproduced both decoding failures with this checkout’s Python YNL
+decoder. Before the patch, a port reply containing attribute 5 or 6
+raised an exception. After applying the candidate to a temporary copy,
+the same replies decoded as a peer devlink handle and `max-io-eqs: 32`.
+All three files applied cleanly, both generated files matched the local
+generator’s output byte for byte, and the generated C object compiled.
 
-## Phase 1: Commit message
+### Phase 1 — Commit message forensics
 
-**Step 1.1 (subject)**
-Record: [selftest: rtc: rtctest] [make … really skip, i.e. correct wrong
-behaviour] [tests that never run are counted as passed; they should be
-counted as skipped]
+| Step | Record: |
+|---|---|
+| 1.1 | **Subsystem** `netlink: specs: devlink:`. **Verb** `complete`.
+The stated intent is to describe two existing attributes missing from
+the port-function nest. |
+| 1.2 | The complete trailers are `Link:
+https://patch.msgid.link/20260915161341.1053476-5-kuba@kernel.org` and
+`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. There are no
+reporter, tester, reviewer, acknowledgement, `Fixes:`, or stable Cc
+trailers. |
+| 1.3 | The author reports that YNL fails to decode port-get replies
+carrying a peer handle or maximum I/O event-queue count. The body
+identifies `5af3e3876d56` as the origin of the queue-count omission and
+gives the exception for attribute 6. It names mlx5 subfunctions and
+virtual functions, gives no affected release number, and describes the
+policy rewrite as subsequent work. |
+| 1.4 | This is a functional fix under a descriptive subject. An unknown
+attribute aborts strict YNL decoding of the reply. I reproduced that
+behavior separately for each attribute. |
 
-**Step 1.2 (tags)**
-Record:
-- Signed-off-by: Wolfram Sang (author) and Alexandre Belloni (RTC
-  maintainer, who applied it).
-- Link: patch.msgid.link/20260916213108.9234-7.
-- No Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc: stable tags
-  (no stable tag is expected for a candidate).
+### Phase 2 — Diff analysis
 
-**Step 1.3 (body)**
-Record: when the `RTC_UIE_ON` ioctl fails with EINVAL, the test prints
-"skip" and returns, so kselftest records a PASS. The fix calls the
-harness `SKIP()` macro so the result is reported as a skip. No crash, no
-version information. The author's cover letter says patches 1 and 2
-"have been tested on HW".
+| Step | Record: |
+|---|---|
+| 2.1 | `Documentation/netlink/specs/devlink.yaml` **+8/−0**,
+`net/devlink/netlink_gen.c` **+10/−1**, `net/devlink/netlink_gen.h`
+**+2/−1**. Total **+20/−2**. One spec and its two generated artifacts
+change. No function body changes. |
+| 2.2 | **YAML:** the list ending at `caps` gains `devlink` as a `dl-
+nested-devlink` nest and `max-io-eqs` as `u32`. **C:** a peer-handle
+policy is generated and the port-function policy gains entries for IDs 5
+and 6. **Header:** the new policy is declared and the port-function
+array bound grows to `DEVLINK_PORT_FN_ATTR_MAX_IO_EQS + 1`. |
+| 2.3 | **Protocol-description mismatch.** The kernel’s UAPI and reply
+formatter already support both fields. The old spec gives YNL no mapping
+for either ID. The new entries supply the existing wire types at the
+correct positions. |
+| 2.4 | The fix is narrow and its correctness is directly testable. The
+generated policy also participates in `port-set` request validation, so
+there is a kernel-side effect. The local setter still performs its own
+strict nested parse, omits the output-only peer field from its input
+policy, and checks support before setting the queue count. Regression
+risk is low. |
 
-**Step 1.4 (hidden fix?)**
-Record: not hidden. This is an open fix for wrong test-result reporting:
-a false PASS.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 | Blame identifies `0b7a2721e36c` as introducing the peer-handle
+UAPI and `f2f9dd164db0` as introducing the spec and generated policy
+ending at `caps`. Both first appeared in v6.7, so the peer handle was
+missing from the spec at its introduction. `5af3e3876d56` added the
+queue-count field in v6.10. All three commits are ancestors of this
+checkout. |
+| 3.2 | There is no formal `Fixes:` trailer. I followed the body
+reference anyway. `5af3e3876d56` added the UAPI enum entry, reply
+emission, handwritten input policy, and setter support. Its diff did not
+update `devlink.yaml`. The current local spec confirms the omission
+persisted. |
+| 3.3 | This was patch 4 in a series. The relevant preceding change
+defined `dl-nested-devlink`, which is present locally through
+`d9a8d1dc40a6`. The following change, `3ec610a6bb12`, converts the
+setter to generated policy. The decoder test passed without that
+conversion. |
+| 3.4 | `MAINTAINERS` lists Jakub Kicinski as a general networking
+maintainer and Jiri Pirko as the devlink maintainer. Path-limited author
+history shows Kicinski also authored the initial partial devlink spec,
+`74bf6477c18b`, and related spec corrections. |
+| 3.5 | The reusable nested-handle type, both UAPI constants, and the
+generated index-range validator exist in v7.3.6. Applying, regenerating,
+and compiling the candidate independently confirmed that no additional
+patch is needed here. |
 
-**Step 2.1 (inventory)**
-Record: one file, `tools/testing/selftests/rtc/rtctest.c`, +2/−4 lines.
-It changes the `uie_read` and `uie_select` test bodies. Single-file
-surgical change in test code only.
+### Phase 4 — Mailing-list investigation
 
-**Step 2.2 (before → after)**
-Record: in both hunks, before the change the code ran `TH_LOG("skip …");
-return;`. The harness `exit_code` stays at PASS, so the test is reported
-as `ok`. After the change it runs `SKIP(return, "update IRQs are not
-supported.")`. That sets `_metadata->exit_code = KSFT_SKIP`
-(`kselftest_harness.h:140`) and returns, so the test is reported as `ok
-… # SKIP`.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the patch ID. It found v1 **4/8** on September
+10 and v2 **4/9** on September 15, 2026. The v2 submission records no
+change to this patch. The automated review suggested origin tags for
+stable tracking, a description for `max-io-eqs`, and noted the inherited
+`netns-id` signedness issue. I found no NAK in either retrieved patch
+discussion. [v1 submission](https://lore.kernel.org/netdev/2026091020031
+2.2665792-5-kuba@kernel.org/) · [v2 submission](https://lore.kernel.org/
+netdev/20260915161341.1053476-5-kuba@kernel.org/) · [v2 review](https://
+lore.kernel.org/netdev/178958612108.22033.8567015919160539222@kernel.org
+/) |
+| 4.2 | `b4 dig -w` confirmed that netdev, Jiri Pirko, the networking
+maintainers, Donald Hunter, and NVIDIA recipients were included. The
+retrieved patch replies were automated. I found no independent human
+review or test endorsement for this patch. |
+| 4.3 | The commit link leads to the submission. An archive search for
+the decoder error returned the patch discussions. I found no separate
+user report or affected-user count. Local decoder testing independently
+confirmed the symptom. |
+| 4.4 | The cover letter and patches 3–5 establish the dependency
+direction. Patch 3 supplies the nested-handle description. Patch 4 fixes
+decoding. Patch 5 separates writable attributes and replaces the
+handwritten setter policy. [Series cover letter](https://lore.kernel.org
+/netdev/20260915161341.1053476-1-kuba@kernel.org/) · [Setter conversion]
+(https://lore.kernel.org/netdev/20260915161341.1053476-6-
+kuba@kernel.org/) |
+| 4.5 | The v1 automated reviewer explicitly suggested tags so affected
+stable trees would pick up the fix. Searches of the stable archive by
+subject and by attribute names returned no matches. I found no separate
+maintainer nomination or objection there. [v1 review](https://lore.kerne
+l.org/netdev/178915747642.219967.2565421837062696358@kernel.org/) |
 
-**Step 2.3 (mechanism)**
-Record: logic/correctness fix, category (g). The test framework reports
-the wrong result.
+### Phase 5 — Code semantics and reachability
 
-**Step 2.4 (quality)**
-Record: obviously correct, and it is the same `SKIP()` pattern this file
-already uses for missing devices and alarms. The only behaviour change
-is PASS→SKIP on RTCs without update interrupts. There is no kernel
-runtime risk.
+| Step | Record: |
+|---|---|
+| 5.1 | The changed C objects are `devlink_dl_port_function_nl_policy`
+and the new `devlink_dl_nested_devlink_nl_policy`. The validation
+function visible in the diff context is untouched. |
+| 5.2 | On input, `devlink_port_set_nl_policy` references the generated
+port-function policy. On output, both `devlink_nl_port_get_doit()` and
+the dump callback `devlink_nl_port_get_dump_one()` use
+`devlink_nl_port_fill()`. The notification and port-creation reply paths
+also reuse that formatter. |
+| 5.3 | `devlink_nl_port_function_attrs_put()` calls
+`devlink_port_fn_max_io_eqs_fill()`, which writes a `u32` when the
+driver getter succeeds. It also calls
+`devlink_rel_devlink_handle_put()`, which emits a nested handle when the
+peer relation resolves. The formatter checks both on each fill. Their
+presence in the reply is conditional. |
+| 5.4 | A userspace `DEVLINK_CMD_PORT_GET` request reaches the single-
+port or dump handler, then the common formatter. Neither GET operation
+has an admin-permission flag. YNL decodes the returned attributes using
+the operation’s attribute set and recursively enters `dl-port-function`.
+An unprivileged reader with visibility of an affected port can encounter
+the error. |
+| 5.5 | The local spec already uses `dl-nested-devlink` for device-level
+`nested-devlink` and for `parent-dev` replies. The candidate reuses that
+representation. Its inherited `netns-id` is `u32`, while the kernel
+emits it with `nla_put_s32()`. The author addressed the negative-
+sentinel display issue separately in the series discussion. [Author’s re
+sponse](https://lore.kernel.org/netdev/20260917182146.228f838f@kernel.or
+g/) |
 
-## Phase 3: Git history
+### Phase 6 — Applicability to the local tree
 
-**Step 3.1 (blame)**
-Record: the `TH_LOG`+`return` lines came from d8da8665e8e34 ("selftests:
-rtc: rework rtctest", 2018, v4.18). They have been present for years and
-exist in this tree.
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138`.
+The local UAPI defines IDs 5 and 6, the formatter emits them, and the
+local spec stops at ID 4. [UAPI enum](/home/sasha/linux-
+cve/include/uapi/linux/devlink.h:738) · [Port-function
+spec](/home/sasha/linux-
+cve/Documentation/netlink/specs/devlink.yaml:960) · [Reply
+formatter](/home/sasha/linux-cve/net/devlink/port.c:453) |
+| 6.2 | `git apply --check --verbose` passed for all three files. Only
+the YAML hunk moved, by 13 lines. I applied the exact diff to a
+temporary copy, regenerated the C and header with this checkout’s
+generator, compared both byte for byte, and compiled `netlink_gen.o`. No
+backport adjustments were necessary. |
+| 6.3 | Related local fixes describe other nests. None adds either field
+to `dl-port-function`. The unmodified local decoder raised the expected
+exceptions for both IDs, ruling out an equivalent fix for this path. |
 
-**Step 3.2 (Fixes: tag)**
-Record: there is no Fixes: tag. Following blame instead, the cause is
-d8da8665e8e34, which is in this tree.
+### Phase 7 — Subsystem context
 
-**Step 3.3 (file history)**
-Record: this is patch 2/3 of the series "improve handling of skipped
-tests":
-- 1/3 ec55c6e9c5cfb reworded the SKIP messages. It is cosmetic and
-  **not** in this tree.
-- 3/3 bd55831c0bfc0 applies the same fix to the alarm tests. It was an
-  RFC and is independent of this patch.
-- 82e7babfb39fc, a separate flaky-test fix, is also upstream.
+| Step | Record: |
+|---|---|
+| 7.1 | **IMPORTANT** — devlink is a networking device-management
+interface. The affected operation reads port information. The failure
+affects clients decoding that information. |
+| 7.2 | The last 20 path-limited `net/devlink/` commits include active
+work on port attributes, resource reporting, rate management, and
+reference leaks. Blame and the release ancestry checks establish the age
+of this particular mismatch. |
 
-**Step 3.4 (author)**
-Record: Wolfram Sang is an established kernel maintainer (I2C, Renesas).
-He found these problems while checking RTC drivers. The RTC maintainer
-applied the series.
+### Phase 8 — Impact and risk
 
-**Step 3.5 (dependencies)**
-Record: none. The diff context includes 1/3's message text, but those
-lines are outside git's 3-line context window. `git apply --check`
-succeeds on v7.3.6 without 1/3 (offset −7 lines).
+| Step | Record: |
+|---|---|
+| 8.1 | Affected users run spec-driven YNL against devlink ports
+exposing one of these fields. The mlx5 PF/VF and SF operation tables
+both register the queue-count getter, and the mlx5 SF code establishes
+peer devlink relations. The devlink subsystem is gated by
+`CONFIG_NET_DEVLINK`. [mlx5 port operations](/home/sasha/linux-
+cve/drivers/net/ethernet/mellanox/mlx5/core/esw/devlink_port.c:132) ·
+[SF peer registration](/home/sasha/linux-
+cve/drivers/net/ethernet/mellanox/mlx5/core/sf/devlink.c:474) |
+| 8.2 | The trigger is an ordinary GET or dump containing either field,
+decoded with unknown attributes treated as errors. It is deterministic
+for that payload. Device capabilities and peer registration determine
+which fields appear. YNL’s permissive mode can instead return an
+`UnknownAttr` entry. [YNL decoder](/home/sasha/linux-
+cve/tools/net/ynl/pyynl/lib/ynl.py:1045) |
+| 8.3 | **MEDIUM** — one valid field can abort the port query or dump in
+userspace. The observed failure was a decoder exception. The
+investigation found no kernel crash, corruption, or security impact. |
+| 8.4 | **Benefit is high for affected tooling; regression risk is
+low.** The change restores a routine management operation, matches the
+existing wire format, and passes focused before-and-after tests. The
+principal risk is the enlarged request-validation policy. The
+handwritten setter continues to enforce the writable subset. [Generated
+request policy](/home/sasha/linux-cve/net/devlink/netlink_gen.c:93) ·
+[Setter validation](/home/sasha/linux-cve/net/devlink/port.c:781) |
 
-## Phase 4: Mailing list
+### Phase 9 — Stable decision
 
-**Step 4.1 (thread)**
-Record: `b4 dig` found the series at 20260916213108.9234-*. It is v1
-only, with no later revisions. Sashiko AI review of 2/3: "found no
-issues". On 2026-10-08 the author asked whether 1 and 2 were ready to
-go. Alexandre Belloni said he would take them (discussed at LPC) and
-applied all three on 2026-10-19. There were no NAKs and no objections to
-2/3. Only patch 3/3 was marked RFC as possibly needing discussion.
+**9.1 Record:** The evidence for backporting is the reproduced user-
+visible failure, matching on-wire types, available prerequisite, clean
+application, exact regeneration, and successful object build. The
+limiting factors are the hardware-dependent reach, the change to
+generated input validation, and the inherited namespace-ID signedness
+issue. I tested representative encoded replies offline. Live mlx5
+behavior and the number of affected installations remain unverified.
 
-**Step 4.2 (reviewers)**
-Record: the RTC maintainer handled and applied the series. There are no
-human Reviewed-by tags.
+**9.2 Record:**
 
-**Step 4.3 (bug report)**
-Record: there is no external report. The author found it himself on real
-hardware.
-
-**Step 4.4 (series)**
-Record: the three patches are independent. 2/3 stands alone.
-
-**Step 4.5 (stable discussion)**
-Record: none found in the thread.
-
-## Phase 5: Code semantics
-
-**Step 5.1 (functions)**
-Record: the test functions `uie_read` and `uie_select` in rtctest.
-
-**Step 5.2 (callers)**
-Record: the kselftest harness calls them (`TEST_GEN_PROGS = rtctest`).
-CI systems run them through `make kselftest`.
-
-**Step 5.3 (callees)**
-Record: the `RTC_UIE_ON` ioctl. In this tree, `rtc_update_irq_enable()`
-returns −EINVAL when the RTC lacks `RTC_FEATURE_UPDATE_INTERRUPT` or
-`RTC_FEATURE_ALARM` (`drivers/rtc/interface.c:638-644`). That is exactly
-the path the test treats as "unsupported".
-
-**Step 5.4 (reachability)**
-Record: the bad result appears on any system whose RTC lacks update or
-alarm interrupts. This is a common hardware setup.
-
-**Step 5.5 (similar patterns)**
-Record: the alarm tests had the same false-PASS pattern. Patch 3/3 fixed
-it separately.
-
-## Phase 6: This tree
-
-**Step 6.1 (code present?)**
-Record: the tree is v7.3.6. The exact `TH_LOG("skip update IRQs not
-supported."); return;` code is at lines 163–168 and 192–197.
-
-**Step 6.2 (backport difficulty)**
-Record: clean apply, verified with `git apply --check`.
-
-**Step 6.3 (already fixed?)**
-Record: no. The file's history here has no equivalent change.
-
-## Phase 7: Subsystem
-
-**Step 7.1**
-Record: RTC kselftests. PERIPHERAL. This is test infrastructure, not
-kernel code.
-
-**Step 7.2**
-Record: low activity. A handful of rtctest commits per year.
-
-## Phase 8: Impact and risk
-
-**Step 8.1 (who is affected)**
-Record: anyone running kselftests (LKFT, KernelCI, distribution QA) on
-stable kernels with an RTC that has no UIE support.
-
-**Step 8.2 (trigger)**
-Record: every run of rtctest on such hardware. Deterministic.
-
-**Step 8.3 (severity)**
-Record: tests that did no work are reported as passing, which hides
-missing coverage from stable CI. LOW–MEDIUM. No runtime kernel impact.
-
-**Step 8.4 (risk vs benefit)**
-Record: benefit low but real: correct test results on stable kernels.
-Risk essentially zero: 2 lines in userspace test code, using a pattern
-already in the same file. Favourable ratio.
-
-## Phase 9: Synthesis
-
-**Step 9.1 (evidence)**
-- For: real misreporting bug, 2018-era code present here, tested on
-  hardware by the author, applied by the maintainer, trivially correct,
-  applies cleanly, no kernel risk. Selftest fixes that correct pass/skip
-  results are regularly taken into stable so that stable CI results are
-  accurate.
-- Against: no crash, corruption or security impact. It only affects
-  test-result accuracy.
-- Unresolved: none that change the verdict.
-
-**Step 9.2 (stable rules)**
-
-| # | Criterion | Result |
+| Stable criterion | Result | Evidence |
 |---|---|---|
-| 1 | Obviously correct and tested | PASS (hardware-tested per the cover
-letter; trivial) |
-| 2 | Fixes a real bug | PASS (false PASS on hardware without UIE) |
-| 3 | Important issue | FAIL in the strict sense (test-reporting only),
-within the usual selftest-fix allowance |
-| 4 | Small and contained | PASS (+2/−4, one file) |
-| 5 | No new features or APIs | PASS |
-| 6 | Applies to this tree | PASS (verified) |
+| Obviously correct and tested | PASS | The local decoder failed before
+and returned the expected values after. Generated artifacts matched and
+the C object compiled. |
+| Fixes a real user-visible bug | PASS | A valid peer handle or queue
+count independently caused a strict YNL read to fail. |
+| Important issue | PASS | Loss of a normal port-management query or
+dump qualifies as a functional failure under the local stable rules.
+Severity is medium. |
+| Small and contained | PASS | 20 additions and 2 deletions across one
+spec and its generated C and header. |
+| No new feature or API | PASS | Both UAPI values, their wire types, and
+the kernel emitters predate the candidate. |
+| Applies to this tree | PASS | Exact patch applied to v7.3.6 with a
+YAML line offset only. |
 
-**Step 9.3 (exception category)**
-Record: none formally. It is closest to the low-risk test/build-
-correctness fixes that stable accepts.
+**9.3 Record:** The documentation/specification correction category
+applies. The machine-readable spec also drives executable decoding and
+kernel policy generation, so the functional tests matter.
 
-**Step 9.4 (decision)**
-Record: zero regression risk and a real correctness fix to the tree's
-own selftest results. Backport.
+**9.4 Record:** The candidate fixes the demonstrated failure on this
+checkout as a standalone backport.
 
-## Summary
-- **What it fixes:** on RTCs without update-interrupt support,
-  `uie_read` and `uie_select` printed "skip" but were recorded as PASS.
-  Stable CI users therefore saw coverage that never ran.
-- **Stable rules:** obviously correct, small, no new feature, applies
-  cleanly. Severity is low, but the risk is nil because only selftest
-  userspace code changes.
-- **Dependencies:** none. The cosmetic 1/3 is not needed. 3/3 is an
-  independent sibling covering the alarm tests and is worth considering
-  on its own.
+### Verification
 
-## Verification
-- [Phase 1] Read the commit message: only SoB and Link tags. The cover
-  letter says patch 2 was tested on hardware.
-- [Phase 2] Diff: two hunks replace `TH_LOG`+`return` with `SKIP(return,
-  …)`. Confirmed in `kselftest_harness.h:133-143` that `SKIP` sets
-  `exit_code = KSFT_SKIP`.
-- [Phase 3] `git blame`: lines 163–168 come from d8da8665e8e34 (2018).
-- [Phase 3] `git log` upstream: series is ec55c6e9c5cfb (1/3),
-  7980352c78f5a (2/3), bd55831c0bfc0 (3/3). `git merge-base --is-
-  ancestor ec55c6e9c5cfb HEAD` returned 1, so 1/3 is absent from this
-  tree.
-- [Phase 4] `b4 dig -a`: v1 only. Saved the thread with `b4 dig -m` and
-  read it:
-  - Sashiko found no issues.
-  - Belloni said "I'll take the patches", then "Applied, thanks!" on
-    2026-10-19.
-  - No NAKs.
-- [Phase 5] `drivers/rtc/interface.c:638-644`: `rtc_update_irq_enable`
-  returns −EINVAL without the UIE or ALARM feature, so the skip path is
-  real.
-- [Phase 6] `git describe HEAD` = v7.3.6. The local file has the unfixed
-  code. `git apply --check` succeeds (offset −7).
-- UNVERIFIED: how many stable CI labs currently run rtctest on RTCs
-  without UIE. This doesn't drive the verdict.
+| Phase | Actions and results |
+|---|---|
+| 1 | Identified HEAD with `git describe`, `git rev-parse`, and the
+Makefile version fields. Located the candidate by path-limited subject
+search and read its complete commit object and trailers. The matching
+project directory had no memory index. |
+| 2 | Read the full candidate diff and `--numstat`, then checked each
+schema field, array bound, and policy entry against the local UAPI and
+handwritten setter. |
+| 3 | Ran line-limited blame on the YAML, generated C/header, and UAPI
+enum. Inspected `0b7a2721e36c`, `f2f9dd164db0`, `5af3e3876d56`, the
+local nested-handle prerequisite, and the subsequent setter conversion.
+Used `merge-base --is-ancestor` for release boundaries and local
+presence. Checked file and author history and `MAINTAINERS`. |
+| 4 | The initial `b4` lookup received HTTP 503; the retry matched the
+patch ID. Ran `b4 dig -a`, `-w`, and `-m` separately after the tool
+rejected combining them. Read both revisions’ replies and the v2 series
+mailbox. Direct web requests failed, including HTTP 403 on the stable
+archive. Public-inbox mailbox searches retrieved the netdev discussions
+and returned no matches for the two stable queries. |
+| 5 | Semcode was unavailable. Used symbol searches and direct source
+reads to trace GET, dump, notifications, port creation, setters, mlx5
+callbacks, peer-handle encoding, Generic Netlink permissions, and YNL
+reply decoding. Checked sibling nests and the signed namespace-ID
+emitter. |
+| 6 | Checked relevant tracked files against HEAD. Ran a dry
+application, applied the candidate under `/tmp`, validated the spec,
+regenerated and compared both generated artifacts, and built the patched
+x86-64 object. The reviewed checkout files remained clean. |
+| 7 | Checked subsystem ownership, Kbuild gating, and the 20 most recent
+devlink commits. |
+| 8 | Fed the local decoder two encoded port-function replies
+independently. Before the patch, IDs 5 and 6 each raised the unknown-
+attribute exception. Afterward, ID 5 yielded the expected bus/device
+handle and ID 6 yielded `32`. Checked strict and permissive handling in
+source. No live hardware or full-kernel runtime test was performed. |
+| 9 | Checked the findings against the checkout’s stable rules and
+confirmed upstream ancestry. The decision rests on the local failure,
+fix, and applicability tests. [Stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8) |
 
 **YES**
 
- tools/testing/selftests/rtc/rtctest.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ Documentation/netlink/specs/devlink.yaml |  8 ++++++++
+ net/devlink/netlink_gen.c                | 11 ++++++++++-
+ net/devlink/netlink_gen.h                |  3 ++-
+ 3 files changed, 20 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/rtc/rtctest.c b/tools/testing/selftests/rtc/rtctest.c
-index 8047d9879039c..edc97bbd6a1a7 100644
---- a/tools/testing/selftests/rtc/rtctest.c
-+++ b/tools/testing/selftests/rtc/rtctest.c
-@@ -163,8 +163,7 @@ TEST_F_TIMEOUT(rtc, uie_read, NUM_UIE + 2) {
- 	rc = ioctl(self->fd, RTC_UIE_ON, 0);
- 	if (rc == -1) {
- 		ASSERT_EQ(EINVAL, errno);
--		TH_LOG("skip update IRQs not supported.");
--		return;
-+		SKIP(return, "update IRQs are not supported.");
- 	}
+diff --git a/Documentation/netlink/specs/devlink.yaml b/Documentation/netlink/specs/devlink.yaml
+index 5a01304ef9715..7a7b6208c78ff 100644
+--- a/Documentation/netlink/specs/devlink.yaml
++++ b/Documentation/netlink/specs/devlink.yaml
+@@ -992,6 +992,14 @@ attribute-sets:
+         type: bitfield32
+         enum: port-fn-attr-cap
+         enum-as-flags: true
++      -
++        name: devlink
++        type: nest
++        nested-attributes: dl-nested-devlink
++        doc: Handle of the peer devlink instance instantiated for this function.
++      -
++        name: max-io-eqs
++        type: u32
  
- 	for (i = 0; i < NUM_UIE; i++) {
-@@ -192,8 +191,7 @@ TEST_F(rtc, uie_select) {
- 	rc = ioctl(self->fd, RTC_UIE_ON, 0);
- 	if (rc == -1) {
- 		ASSERT_EQ(EINVAL, errno);
--		TH_LOG("skip update IRQs not supported.");
--		return;
-+		SKIP(return, "update IRQs are not supported.");
- 	}
+   -
+     name: dl-dpipe-tables
+diff --git a/net/devlink/netlink_gen.c b/net/devlink/netlink_gen.c
+index 30f01901b5877..17d1edcdb935e 100644
+--- a/net/devlink/netlink_gen.c
++++ b/net/devlink/netlink_gen.c
+@@ -46,17 +46,26 @@ devlink_attr_param_type_validate(const struct nlattr *attr,
+ }
  
- 	for (i = 0; i < NUM_UIE; i++) {
+ /* Common nested types */
++const struct nla_policy devlink_dl_nested_devlink_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
++	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
++	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
++	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
++	[DEVLINK_ATTR_NETNS_ID] = { .type = NLA_U32, },
++};
++
+ const struct nla_policy devlink_dl_parent_dev_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
+ 	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
+ 	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
+ 	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
+ };
+ 
+-const struct nla_policy devlink_dl_port_function_nl_policy[DEVLINK_PORT_FN_ATTR_CAPS + 1] = {
++const struct nla_policy devlink_dl_port_function_nl_policy[DEVLINK_PORT_FN_ATTR_MAX_IO_EQS + 1] = {
+ 	[DEVLINK_PORT_FUNCTION_ATTR_HW_ADDR] = { .type = NLA_BINARY, },
+ 	[DEVLINK_PORT_FN_ATTR_STATE] = NLA_POLICY_MAX(NLA_U8, 1),
+ 	[DEVLINK_PORT_FN_ATTR_OPSTATE] = NLA_POLICY_MAX(NLA_U8, 1),
+ 	[DEVLINK_PORT_FN_ATTR_CAPS] = NLA_POLICY_BITFIELD32(15),
++	[DEVLINK_PORT_FN_ATTR_DEVLINK] = NLA_POLICY_NESTED(devlink_dl_nested_devlink_nl_policy),
++	[DEVLINK_PORT_FN_ATTR_MAX_IO_EQS] = { .type = NLA_U32, },
+ };
+ 
+ const struct nla_policy devlink_dl_rate_tc_bws_nl_policy[DEVLINK_RATE_TC_ATTR_BW + 1] = {
+diff --git a/net/devlink/netlink_gen.h b/net/devlink/netlink_gen.h
+index a70e0e4769aa5..75572a9a23f6f 100644
+--- a/net/devlink/netlink_gen.h
++++ b/net/devlink/netlink_gen.h
+@@ -13,8 +13,9 @@
+ #include <uapi/linux/devlink.h>
+ 
+ /* Common nested types */
++extern const struct nla_policy devlink_dl_nested_devlink_nl_policy[DEVLINK_ATTR_INDEX + 1];
+ extern const struct nla_policy devlink_dl_parent_dev_nl_policy[DEVLINK_ATTR_INDEX + 1];
+-extern const struct nla_policy devlink_dl_port_function_nl_policy[DEVLINK_PORT_FN_ATTR_CAPS + 1];
++extern const struct nla_policy devlink_dl_port_function_nl_policy[DEVLINK_PORT_FN_ATTR_MAX_IO_EQS + 1];
+ extern const struct nla_policy devlink_dl_rate_tc_bws_nl_policy[DEVLINK_RATE_TC_ATTR_BW + 1];
+ extern const struct nla_policy devlink_dl_selftest_id_nl_policy[DEVLINK_ATTR_SELFTEST_ID_FLASH + 1];
+ 
 -- 
 2.53.0
 
