@@ -1,60 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873397;
-	b=RCVsytHrySbNQht+O/GFqPQASD46Wc5hJi6o7rcBxLV2GNCojdMcjDbzkb+JxuKuDMIN
-	 PHbEaP7DSi+v+klNdt38H9BUj2AJ9+mA4LsY54NpveHABTAxTeG5XAILreuOFDOijJx3u
-	 gasn9V2KWO2ddbQqQ02B2CFga2IvRNlzW/whZ0W9hhiMCpjdMLXW/HNVn3dD/op2sO64S
-	 0oM6SZ2uso24YfV7KHKxY2e7o/nj3T17n34Y0iN87VrwN6cbY2/qOrgva+/WAWnqJfj4+
-	 jkeBvrtjBRNqsFbElvgyqrkntfSO+YtozMLVte1hFxz35AYTo1l4VcuKfQ3hiaqMEVg==
+	t=1797873399;
+	b=YvDs/CYz9sh4t1PYMTFL/15pAwaxqJokkHfXb9Y3y3VuPicynzFKFtjGEDdXqb0A7nIv
+	 uam7wP7RjtPS+fwrHM9fA4rCitzF81/IoFLXywIaOjVYk7isFkvf4v0nIvKQOpxMZyBw8
+	 ju8pLPIDG/wssHFM1GDNnRAOmUBjL3jlKx0CAsv9kj9xaEAKWe0n6Ji87vcccX56z3/Ct
+	 XueDty8n2lXc4RtQvlaem47A/yrCYU6SfD4+72VQ/Yecx5JzbXPYLZlaz2pby+z7ABHuQ
+	 JcFqrEg/hrnBBPmlWoBwX7VpV+Tf7q2sxesSFvQQrc9vpCRWsV04TwRjV5iltKUDceQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873397;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873399;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=X31cmGInE6NE1+cncavSvAMviYN9wiezp4M8PRH8O2U=;
-	b=LodkxQOpAI1wCVlh/cRB1OwJgNQTzObrGryxgvbxNOZQrlw49P9ZYgFYG/qNkdeB24EV
-	 VaZVBYl2P03kanvpRYWk32yioruV+iSuwN/dvRG+ig10JLF0G27T70GNRWHU2SFQfBL34
-	 jOwp1Wez3qm2dlzxPpOn2SBCli0BgHHZGTL4JFFSBGEOkRDpFpn/9rc2hh1kWStjkWbkd
-	 OeyZQxXbhtSXMbZxqiWrwRMErypXtBO5ysxMdftoElJhQy3soo1rQa5K8fTqZ+crGjynw
-	 yyLHpyhQeVjB+9HOEEYDiMel+U7UsPzG99oeF51xR79X9DrfSE94hXItvUor4A6rWrw==
+	bh=a5H6D56KG8YabjFqGVEkW5PfgT+5IZrt7WkSJPzuziU=;
+	b=WzXx+zOEEB6Syk+hYOVLct/dOFAYW2BTvHNgueFIrviMQo4MwdAWQHFn4/g3SLpWRmkS
+	 9L/iHbjTsx054Cq4QWMXpsn7GBurahqJlvfjfWtVc81GiNqSFk4phXVVq81LzMnjLWjNW
+	 Aok17aixSOhlgQwQYuJROKCXy2CDjNocUXeRRLvSknbvVGzs9Eqgxzxg7v0NJFQ03QDWM
+	 UbfEmdfd/9L3eBoNLqsUOxi6/Fk5kWSziyIvnxgu16bTgqf5WI00FRvjFRIVZlZIB9p8j
+	 E31lhnuHayiDe0/efYtM3PVazDcxHQ9J00GdRFHIySZdaXmGwQ2ZUp3QORJBRwQ6hBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fib2mRPh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=baTCAthy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D1DC606A653;
-	Mon, 21 Dec 2026 17:16:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7147B606A66B;
+	Mon, 21 Dec 2026 17:16:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fib2mRPh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3F1C1F000D9;
-	Mon, 21 Dec 2026 17:16:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=baTCAthy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAEF71F000DB;
+	Mon, 21 Dec 2026 17:16:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873397;
-	bh=X31cmGInE6NE1+cncavSvAMviYN9wiezp4M8PRH8O2U=;
+	s=k20260515; t=1797873399;
+	bh=a5H6D56KG8YabjFqGVEkW5PfgT+5IZrt7WkSJPzuziU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Fib2mRPhiK2OoT4lyxwpslqbnshEBRSPZ1C7Nc8oBV5HkL8Ty/ynJ0R9/kAcPP8RZ
-	 jDW5RN+cRXVKz05glJD/q/5Fl+nM+bOzxeO6sIwMY4RmE8E6PhCJ465enNzV144x33
-	 ANcK0y7saymN9LgxKIjmE+MQiFv+cMn0nWf1tfmR9IgqbDPVf1muTA5MdbFBEJDLNd
-	 IMkucqfQDpyO8heljjldy61z9BEEPImc/nFoJ9z/GDCsZd0SKnL746nITublnyRXOy
-	 tvyXOmVuRy4WJ0310v8xyaYPE4h83iLmOIWx19zhDyYKaTI9y1x0NB14ILvvEvmLT1
-	 nV8MHrx9xOybA==
+	b=baTCAthyeNJMB8m07Pq6186E9QfyYdvo/a2RV2dD3pH0XRMWUmJq228mNWyN2yGi7
+	 WinLOCNn7xOS0woaCWxIgNJAQsPgBvhuYkK1LqLLxR1cNwSHwUQz33e9DQhxH13u+Y
+	 5SEbjLcZcJSH2GrzrxBXXpP2klHx7/kFO5oKqMGS3BeMDgYU9ETCYJ8HkipAZAInzA
+	 lkrOwBbCJKDiao7BQlaw4EC5tez6J3RXyy5K4MX58FYHXCiUdnrLV1RknxzdnfDNze
+	 MfDSI6vOiSIvd2OcQRZ6vC5/Nnqwk1uThcmPLqHO6keGp2Ir6iCdnOqJuR/KLBbSSH
+	 dBPivFT9oYobA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jiale Yao <yaojiale02@163.com>,
-	Linus Walleij <linusw@kernel.org>,
+Cc: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	linus.walleij@linaro.org,
-	thierry.reding@gmail.com,
-	jonathanh@nvidia.com,
-	linux-gpio@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
+	catalin.marinas@arm.com,
+	will@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] pinctrl: tegra: xusb: free maps on DT map failure
-Date: Mon, 21 Dec 2026 11:50:23 -0500
-Message-ID: <20261221171316.1184659-108-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] arm64: defconfig: Enable PMIC5 Gen3 ADC thermal monitor
+Date: Mon, 21 Dec 2026 11:50:24 -0500
+Message-ID: <20261221171316.1184659-109-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,305 +74,311 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jiale Yao <yaojiale02@163.com>
+From: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
 
-[ Upstream commit efd9330bb69732868a0ecc83df0a00553096bc8f ]
+[ Upstream commit 897cf6d54f366885e190e75b3a221e7b3ae35065 ]
 
-tegra_xusb_padctl_parse_subnode() can append mappings before a later
-child or configuration operation fails.  The top-level callback currently
-returns the error while retaining all mappings allocated for earlier
-children.
+All Qualcomm Hamoa-based devices uses PMIC5 Gen3 ADC connected to
+thermistors for measuring temperature across the system.
 
-Free the accumulated map on failure.  The caller ignores the output
-parameters when the mapping callback returns an error, so they do not need
-to be reset after freeing the map.
+Enable the Qualcomm PMIC Gen3 ADC, and it's associated ADC_TM auxiliary,
+drivers to enable these use cases.
 
-Signed-off-by: Jiale Yao <yaojiale02@163.com>
-Signed-off-by: Linus Walleij <linusw@kernel.org>
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Tested-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Signed-off-by: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
+Link: https://lore.kernel.org/r/20260905-hamoa-sys-therm-v2-3-1cb8c958c981@oss.qualcomm.com
+Signed-off-by: Bjorn Andersson <andersson@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `efd9330bb6973` to the checked-out Linux v7.3.6 tree.** The
-legacy Tegra XUSB driver loses the map array and any configuration
-arrays it owns when device-tree parsing fails partway through. The
-pinctrl core returns before recording that map, so its later cleanup
-cannot recover it. The patch applies cleanly, preserves the original
-error, and passed an ARM driver build and six focused ownership tests.
+**Backport `897cf6d54f36` to the checked-out v7.3.6 tree.** Its arm64
+defconfig builds the Qualcomm PMIC temperature-alarm driver but omits
+the Gen3 ADC that eight Hamoa alarm nodes now reference. When that
+provider is missing, the alarm probe returns `-EPROBE_DEFER` before
+registering its thermal zone or requesting its alarm interrupt. Enabling
+the ADC as a module corrects that regression. The companion thermal-
+monitor module also has consumers in this tree. [Hamoa alarm
+node](/home/sasha/linux-cve/arch/arm64/boot/dts/qcom/hamoa-
+pmics.dtsi:419) · [IIO provider lookup](/home/sasha/linux-
+cve/drivers/iio/inkern.c:158) · [Alarm probe](/home/sasha/linux-
+cve/drivers/thermal/qcom/qcom-spmi-temp-alarm.c:788)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `pinctrl: tegra: xusb`. Action `free`. The stated
-intent is to release mappings accumulated before a DT parsing error. |
-| 1.2 | The complete trailer list is `Signed-off-by: Jiale Yao
-<yaojiale02@163.com>` and `Signed-off-by: Linus Walleij
-<linusw@kernel.org>`. |
-| 1.3 | The author describes a child or configuration operation failing
-after earlier entries have been appended. The callback returns the error
-and loses the allocations. The message gives no affected version, crash
-trace, field report, or test result. |
-| 1.4 | This is an explicit memory-leak fix. The commit identifies both
-the lost allocation and the caller behavior that makes cleanup the
-driver's responsibility. |
+- **1.1 Record:** `arm64: defconfig` · `Enable` · Build the Qualcomm
+  PMIC5 Gen3 ADC and its auxiliary thermal monitor as modules.
+- **1.2 Record:** `Reviewed-by` Abel Vesa
+  `<abel.vesa@oss.qualcomm.com>`, `Acked-by` Krzysztof Kozlowski
+  `<krzysztof.kozlowski@oss.qualcomm.com>`, `Tested-by` Shawn Guo
+  `<shengchao.guo@oss.qualcomm.com>`, and two `Signed-off-by` entries
+  from Bjorn Andersson, `<bjorn.andersson@oss.qualcomm.com>` and
+  `<andersson@kernel.org>`. The `Link` identifies the v2 submission.
+  There are no `Fixes`, `Reported-by`, or stable `Cc` trailers.
+  [Original patch](https://lore.kernel.org/r/20260905-hamoa-sys-
+  therm-v2-3-1cb8c958c981@oss.qualcomm.com)
+- **1.3 Record:** The author describes system thermistors wired to the
+  ADC on Hamoa devices. The message gives no affected release, crash
+  trace, or report of overheating.
+- **1.4 Record:** There is a fix behind the enablement wording. Local
+  commit `f969097d49663` added named ADC references to *existing* PMIC
+  alarms. Before that change the alarm driver could proceed without an
+  ADC. With a named but unregistered provider, it must defer.
 
-### Phase 2 — Diff and ownership
+### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `drivers/pinctrl/tegra/pinctrl-tegra-xusb.c`, with **5
-insertions and 1 deletion**. Only `tegra_xusb_padctl_dt_node_to_map()`
-changes. |
-| 2.2 | The single hunk redirects the negative parser return to a
-cleanup label. That label calls `pinctrl_utils_free_map(pinctrl, *maps,
-*num_maps)` and returns the original `err`. Successful parsing still
-returns zero and hands the map to the caller. |
-| 2.3 | `pinctrl_utils_reserve_map()` allocates the outer array.
-`pinctrl_utils_add_map_configs()` duplicates each configuration array
-and increments `num_maps` only after storing a complete entry. The child
-parser frees its temporary `configs` buffer. The outer array and its
-completed entries belong to the callback until it succeeds. |
-| 2.4 | The driver already uses this destructor as `.dt_free_map`. It
-frees configuration arrays in completed entries, then frees the outer
-allocation, including when capacity was reserved but the entry count is
-zero. An initial `NULL` map with count zero is also safe. The scoped
-child iterator releases its node reference on the jump. |
+- **2.1 Record:** One file, `arch/arm64/configs/defconfig`, two
+  additions, zero removals. No function changes.
+- **2.2 Record:** The first hunk selects
+  `CONFIG_QCOM_SPMI_ADC_TM5_GEN3=m`. The second selects its provider,
+  `CONFIG_QCOM_SPMI_ADC5_GEN3=m`. Generating the defconfig before and
+  after the patch confirmed both modules become enabled.
+- **2.3 Record:** The defect is a configuration mismatch between a
+  device-tree consumer and its provider. The older `QCOM_SPMI_ADC5`
+  driver already selected by defconfig has a different OF match table
+  and cannot bind `qcom,spmi-adc5-gen3`. [Older
+  driver](/home/sasha/linux-cve/drivers/iio/adc/qcom-spmi-adc5.c:805) ·
+  [Gen3 driver](/home/sasha/linux-cve/drivers/iio/adc/qcom-spmi-
+  adc5-gen3.c:542)
+- **2.4 Record:** Both additions select existing drivers. The change
+  introduces no interface or thermal thresholds. Its runtime risk comes
+  from activating those drivers on matching hardware. One known multi-
+  instance limitation is recorded in Phase 8.
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame and the original source trace the leaking return to
-`dc0a393866870`, which introduced the driver. Ancestry checks place it
-after v3.16 and in v3.17-rc1, v3.17, and local `HEAD`. The first
-released kernel containing it was v3.17. |
-| 3.2 | The candidate has no `Fixes:` trailer to follow. Inspection of
-`dc0a393866870` independently confirmed that the original implementation
-reserved maps and returned directly on a later error. |
-| 3.3 | `11eefc0ac884b` changed child-node reference cleanup.
-`160d686fbf8f9` simplified locking elsewhere in the driver. The map
-ownership error survived both. The candidate was submitted in a four-
-driver series. |
-| 3.4 | Jiale Yao also authored the analogous Spreadtrum fix,
-`e873c665e503e`. `MAINTAINERS` identifies Linus Walleij, the candidate's
-committer and second signatory, as the pinctrl maintainer. |
-| 3.5 | The existing helper, its signature, the map count, and the
-callback registration are all present locally. The Tegra patch has no
-prerequisite from the series. |
+- **3.1 Record:** Blame attributes the adjacent older-generation
+  defconfig entries to `57d6ca98ba38` and `2dcb404529f4`. The relevant
+  regression dates to `f969097d49663`, which added `io-channels` to
+  alarm nodes that already existed. Ancestry places it in v7.3 starting
+  with v7.3-rc1.
+- **3.2 Record:** There is no `Fixes` target to follow. Comparing
+  `f969097d49663` with its parent independently identified the change in
+  probe behavior.
+- **3.3 Record:** The ADC implementation (`baff45179e902`), shared-
+  interrupt support (`b39f9b4b21df8`), thermal-monitor support
+  (`948ee3a74f356`), and its missing-source-file correction
+  (`cebe359188013`) are all ancestors of local `HEAD`.
+- **3.4 Record:** `MAINTAINERS` lists Bjorn Andersson as an ARM/Qualcomm
+  maintainer. His path-limited history includes other Qualcomm defconfig
+  work, including `3871b51a6842`, and both Hamoa device-tree companions
+  in this series. [Maintainer entry](/home/sasha/linux-
+  cve/MAINTAINERS:3432)
+- **3.5 Record:** The two config selections stand alone for the existing
+  PMIC alarms. The series’ Hamoa CRD board-level throttling policy
+  separately needs `aac6b2ca472ee` and `4d80ac275534f`. Neither is in
+  this checkout, so that policy earns no credit in this verdict.
 
-### Phase 4 — Mailing-list review
+### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the committed patch by patch ID to **v2, patch
-3/4**. It found v1 on September 24 and v2 on October 3. Geert
-Uytterhoeven questioned the output resets on the Renesas sibling.
-Thierry Reding explained that the same reasoning applied across the
-series. V2 dropped the resets. Linus described the first series as
-nonurgent and later confirmed applying the v2 Tegra patch upstream. No
-objection to the v2 Tegra cleanup or stable nomination appeared in the
-retrieved threads. [V1 discussion](https://lore.kernel.org/all/202609241
-11856.622898-1-yaojiale02@163.com/) · [Tegra v2 discussion](https://lore
-.kernel.org/all/20261003083200.459705-4-yaojiale02@163.com/) |
-| 4.2 | `b4 dig -w` listed Jiale Yao, Linus Walleij, Tegra maintainers
-Thierry Reding and Jonathan Hunter, Krzysztof Kozlowski, and the `linux-
-gpio`, `linux-tegra`, and `linux-kernel` lists. The Tegra commit carries
-no formal `Reviewed-by` or `Tested-by` trailer. |
-| 4.3 | The commit contains no `Link:` or `Reported-by:` trailer.
-Neither revision's thread supplied a field incident, sanitizer report,
-or affected-user count. |
-| 4.4 | The other patches address Spreadtrum, Renesas RZ/N1, and Samsung
-callbacks in separate files. The cover letter identifies the generic
-mapping fix `17007cd70060` as precedent. [V2 cover letter](https://lore.
-kernel.org/all/20261003083200.459705-1-yaojiale02@163.com/) |
-| 4.5 | Stable archive searches by patch subject and parser name both
-returned “No results found.” No stable-specific nomination or objection
-was verified. |
+- **4.1 Record:** `b4 dig` matched patch 3/3 by patch ID. It found v1 on
+  August 30 and v2 on September 5. Both contained the same two config
+  additions. Krzysztof suggested wording changes and acknowledged the
+  patch. Review concerns about fan behavior and trip points concerned
+  the companion device-tree policy, which changed in v2. I found no
+  objection to the config selections in either retrieved thread. [v1 rev
+  iew](https://lore.kernel.org/r/06e15a0c-d87c-4e0d-8f04-
+  9e25dfc5021a@kernel.org) · [v2 thread](https://lore-
+  kernel.gnuweeb.org/all/20260905-hamoa-sys-
+  therm-v2-0-1cb8c958c981@oss.qualcomm.com/T/)
+- **4.2 Record:** `b4 dig -w` identified Qualcomm maintainers Bjorn
+  Andersson and Konrad Dybcio, DT maintainers Rob Herring, Krzysztof
+  Kozlowski and Conor Dooley, and the `linux-arm-msm`, `devicetree`, and
+  `linux-kernel` lists. Abel Vesa reviewed the config patch. Shawn Guo
+  explicitly reported testing it on **Nord**. [Tester’s
+  reply](https://lore.kernel.org/r/apjg5Ta-PatEeqC3@QCOM-aGQu4IUr3Y)
+- **4.3 Record:** The commit links to the submission. The retrieved
+  discussion supplies a platform test, but no incident report or
+  affected-user count for the Hamoa probe regression.
+- **4.4 Record:** Patch 1 declares the Hamoa ADC a thermal-sensor
+  provider. Patch 2 supplies seven CRD thermistor zones and board
+  cooling policy. Patch 3 selects the drivers. The first two patches are
+  unnecessary for the existing alarms’ IIO channel lookup. [Series and
+  diffs](https://lore-kernel.gnuweeb.org/all/20260905-hamoa-sys-
+  therm-v2-0-1cb8c958c981@oss.qualcomm.com/T/)
+- **4.5 Record:** Neither retrieved thread contained a stable nomination
+  or objection. Direct stable-archive queries returned errors, and an
+  indexed search yielded no stable-specific discussion. The wider
+  stable-list history remains **unverified**.
 
-### Phase 5 — Call paths
+### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 | The sole modified function is
-`tegra_xusb_padctl_dt_node_to_map()`. |
-| 5.2 | The legacy probe installs it in `tegra_xusb_padctl_pinctrl_ops`.
-The core dispatches to it from `dt_to_map_one_config()`. On a negative
-return, the core immediately propagates the error. Only a successful
-nonempty map reaches `dt_remember_or_free_map()`. |
-| 5.3 | The callback calls `tegra_xusb_padctl_parse_subnode()` for each
-child. Relevant callees reserve the map, append mux entries, and
-duplicate configuration entries. The new error branch calls the existing
-destructor. |
-| 5.4 | A consumer probe reaches the callback through
-`pinctrl_bind_pins()` → `devm_pinctrl_get()` → `pinctrl_get()` →
-`create_pinctrl()` → `pinctrl_dt_to_map()` → `dt_to_map_one_config()`.
-Controller registration can also reach it through `pinctrl_claim_hogs()`
-for the controller's own DT state. An owner-writable driver bind
-interface can initiate probing. Unprivileged triggerability is
-unverified. |
-| 5.5 | The sibling Tegra pinctrl driver already frees accumulated maps
-when a child fails, as does `pinconf_generic_dt_node_to_map()`. The
-generic fix does not cover this driver's private callback. |
+- **5.1 Record:** The diff changes no functions. The relevant existing
+  entry points are `adc5_gen3_probe()`, `qpnp_tm_probe()`, and
+  `adc_tm5_probe()`.
+- **5.2 Record:** The SPMI PMIC driver populates its DT children as
+  platform devices. The ADC and PMIC alarm bind through platform-driver
+  match tables. The Gen3 thermal monitor binds through the auxiliary
+  bus. [PMIC child enumeration](/home/sasha/linux-cve/drivers/mfd/qcom-
+  spmi-pmic.c:284)
+- **5.3 Record:** `adc5_gen3_probe()` registers the IIO provider. It
+  creates the auxiliary device when it finds channels marked `qcom,adc-
+  tm`. `adc_tm5_probe()` registers the corresponding thermal zones and
+  requests interrupts. [ADC probe](/home/sasha/linux-
+  cve/drivers/iio/adc/qcom-spmi-adc5-gen3.c:801) · [Thermal monitor
+  probe](/home/sasha/linux-cve/drivers/thermal/qcom/qcom-spmi-adc-
+  tm5-gen3.c:342)
+- **5.4 Record:** The decisive path is `qpnp_tm_probe()` →
+  `devm_iio_channel_get("thermal")` → firmware-node lookup →
+  `-EPROBE_DEFER` when the IIO provider is absent. The probe returns
+  before zone registration and IRQ setup. Device probing triggers the
+  failure. Userspace observes the missing temperature zone. [Probe
+  return](/home/sasha/linux-cve/drivers/thermal/qcom/qcom-spmi-temp-
+  alarm.c:793) · [Zone and IRQ registration](/home/sasha/linux-
+  cve/drivers/thermal/qcom/qcom-spmi-temp-alarm.c:867)
+- **5.5 Record:** The compiled local SM8650 QRD device tree contains one
+  Gen3 ADC and seven `qcom,adc-tm` channels. Its skin, camera-flash, and
+  other thermal zones give the auxiliary module a concrete use
+  independent of the missing Hamoa CRD policy. [SM8650 QRD
+  zones](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/qcom/sm8650-qrd.dts:162)
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to the checkout
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138e`. The
-unchecked cleanup obligation is visible at the direct error return in
-the [local callback](/home/sasha/linux-
-cve/drivers/pinctrl/tegra/pinctrl-tegra-xusb.c:246). |
-| 6.2 | The local file's blob is `c6a51bb212152`, exactly the
-candidate's preimage. `git apply --check` succeeded. Applying the diff
-in a temporary source tree produced the expected `fb70f8aee56ba` blob.
-No backport adjustment is needed. |
-| 6.3 | File history, the local callback, and the core dispatch confirm
-that no equivalent XUSB cleanup is present. The core's general error
-cleanup walks previously recorded maps and cannot reach this unrecorded
-allocation. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138e`. Its generated arm64 defconfig has
+  `QCOM_SPMI_TEMP_ALARM=m` and the Gen3 ADC disabled. The compiled
+  X1E80100 CRD device tree contains eight references to that ADC and
+  zero `qcom,adc-tm` flags. The provider alone resolves the missing
+  dependency for those alarms.
+- **6.2 Record:** `git apply --check --verbose` accepted both hunks. The
+  second applied with a three-line offset. With the exact patch applied
+  to an isolated copy, both driver objects cross-compiled for AArch64.
+- **6.3 Record:** The generated baseline configuration, current match
+  tables, and path-limited defconfig history show no equivalent local
+  fix. The later `e5f18210c8e8c` corrects temperature-map indexing in
+  the alarm driver and leaves the missing provider untouched.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL** by exposure. The changed code is the legacy Tegra
-XUSB pinctrl implementation. The PHY probe selects it for the old DT
-layout without a `pads` child. |
-| 7.2 | Tegra pinctrl is actively maintained. Its local directory
-history includes 2026 pin-assignment, register-bank, and Kconfig
-changes. The latest local change to this particular file was the January
-2026 locking cleanup. |
+- **7.1 Record:** **IMPORTANT, platform-specific.** The affected
+  functions are Qualcomm PMIC temperature measurement and Linux thermal-
+  alarm handling. The changed file is the arm64 default build
+  configuration.
+- **7.2 Record:** The local history shows active development in both the
+  defconfig and Qualcomm thermal drivers, including the Gen3
+  implementation, shared-IRQ support, and subsequent alarm-driver fixes.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 | Affected systems use `CONFIG_PINCTRL_TEGRA_XUSB` and the legacy
-Tegra124-compatible pad-controller binding. The binding documents a
-default state with multiple child configurations. |
-| 8.2 | The trigger is DT mapping failure after map storage has been
-allocated. Examples verified in code are a later child with an invalid
-lane list or a configuration-copy allocation failure. A new failed
-parsing attempt can lose another allocation. Field frequency is unknown.
-|
-| 8.3 | **MEDIUM severity.** The demonstrated consequence is unreclaimed
-kernel memory per affected mapping attempt. Parsing already returns an
-error. A crash, system-wide exhaustion, or security impact was not
-demonstrated. |
-| 8.4 | **Narrow, concrete benefit and very low regression risk.** The
-patch releases driver-owned memory on one error branch. The first-child,
-partially populated, and successful ownership cases all passed focused
-tests. |
+- **8.1 Record:** The affected population is arm64 defconfig users
+  booting a DT with these Qualcomm devices. A kernel configuration that
+  already builds the provider avoids this omission.
+- **8.2 Record:** Normal device enumeration is sufficient. A declared
+  ADC channel and an absent provider produce the deferral without a
+  race, an unprivileged action, or a thermal trip.
+- **8.3 Record:** **High functional impact on affected hardware.** Linux
+  loses monitoring and alarm IRQ handling for the affected PMIC zones.
+  For example, `pm8550-thermal` already declares a 95°C passive trip and
+  a 115°C hot trip. Actual overheating, a shutdown failure, or a crash
+  was not verified. [Local trip definitions](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/qcom/hamoa-pmics.dtsi:15)
+- **8.4 Record:** **High benefit on affected boards, low backport
+  risk.** One limitation is real: the local driver gives auxiliary
+  devices the same instance ID. Later commit `25d15b4192b9a` fixes a
+  collision when two ADC instances both have monitored channels. Each of
+  the two compiled board DTs examined here has only one Gen3 ADC. That
+  later fix is independent of restoring the Hamoa alarm provider. [Local
+  auxiliary-device creation](/home/sasha/linux-cve/drivers/iio/adc/qcom-
+  spmi-adc5-gen3.c:613)
 
 ### Phase 9 — Stable decision
 
-| Step | Record: |
-|---|---|
-| 9.1 | **For:** a longstanding, demonstrable leak, exact preimage
-match, existing destructor, reviewed ownership semantics, successful ARM
-compilation, and passing focused tests. **Against:** exposure is
-confined to a deprecated binding and a failed setup operation.
-**Unverified:** field incidence, unprivileged triggerability, and
-behavior on physical Tegra hardware. |
-| 9.2 | The six requested stable checks are recorded below. |
-| 9.3 | No exception category is needed. This is an ordinary resource-
-leak fix. |
-| 9.4 | Take the upstream change as written for the checked-out tree. |
+- **9.1 Record:** The evidence for backporting is the existing alarm
+  regression, an independent in-tree consumer of the auxiliary module, a
+  clean apply, successful object builds, and a reported platform test.
+  The limits are the absent CRD board policy and the multi-instance
+  issue. Runtime behavior on local v7.3.6 hardware and the number of
+  affected users remain unverified.
+- **9.2 Record:**
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | **PASS** | Ownership traced through
-caller and destructor. Patched ARM objects built. Six isolated
-functional cases passed. |
-| 2. Fixes a real bug | **PASS** | The core discards the failed
-callback's outputs before map registration. |
-| 3. Important issue | **PASS** | A failed setup permanently loses
-kernel allocations. The consequence is concrete even though exposure is
-limited. |
-| 4. Small and contained | **PASS** | One function, one error branch,
-+5/−1 lines. |
-| 5. No new feature or API | **PASS** | The patch calls the driver's
-existing map destructor. |
-| 6. Applies to this tree | **PASS** | Exact preimage, clean
-application, expected postimage, successful build. |
+  | Stable criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Kconfig resolves both symbols,
+  both objects compile, and Shawn Guo tested the change on Nord. |
+  | Fixes a real user-visible bug | PASS | A missing named provider
+  prevents registration of existing PMIC thermal zones. |
+  | Important issue | PASS | The affected alarm drivers cannot provide
+  temperature monitoring or handle their IRQs. |
+  | Small and contained | PASS | Two additions in one defconfig. |
+  | No new feature or API implementation | PASS | Both drivers and their
+  interfaces exist in v7.3.6. |
+  | Applies to this tree | PASS | Both hunks apply without modification.
+  |
+
+- **9.3 Record:** No special exception is needed. This qualifies under
+  the ordinary real-bug criterion. [Local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:8)
+- **9.4 Record:** The existing Hamoa alarm dependency justifies taking
+  the candidate on its own. The SM8650 QRD device tree provides a
+  separate reason to retain the second module selection.
 
 ### Verification
 
-- **Phase 1.** Located the exact subject in path-limited mainline
-  history, read the full commit and trailers with `git show`, and
-  verified mainline ancestry.
-- **Phase 2.** Checked the hunk and `--numstat`. Read the parser, the
-  reserve/append/free implementations, the scoped iterator definition,
-  and `kfree()`'s null handling. [Map helpers](/home/sasha/linux-
-  cve/drivers/pinctrl/pinctrl-utils.c:20) · [Scoped
-  iterator](/home/sasha/linux-cve/include/linux/of.h:1556)
-- **Phase 3.** Ran line-range blame, inspected the introducing commit
-  and iterator conversion, checked release ancestry with `merge-base
-  --is-ancestor`, and searched file, function-name, and author history
-  with path limits.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`; read both revision
-  mailboxes and searched by author and subject. Direct web opens and
-  initial archive GET searches failed. The thread mailboxes and archive
-  POST searches succeeded and supplied the reported results.
-- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
-  direct source reads to trace registration, both probe paths, core
-  error handling, and sibling destructors. [Core callback
-  dispatch](/home/sasha/linux-cve/drivers/pinctrl/devicetree.c:172) ·
-  [Recorded-map cleanup](/home/sasha/linux-
-  cve/drivers/pinctrl/devicetree.c:50) · [Sibling Tegra
-  cleanup](/home/sasha/linux-cve/drivers/pinctrl/tegra/pinctrl-
-  tegra.c:200)
-- **Phase 6.** Checked the release tag and Makefile, compared preimage
-  and postimage hashes, ran `git apply --check`, and searched local
-  history for an equivalent fix. The checkout's driver file remained
-  unchanged.
-- **Phase 7.** Checked `MAINTAINERS`, the latest 20 Tegra pinctrl
-  directory commits, the driver's match table, and the PHY probe's
-  legacy selection. [Legacy selection](/home/sasha/linux-
-  cve/drivers/phy/tegra/xusb.c:1183)
-- **Phase 8.** Checked Kconfig, the legacy DT example, and the driver-
-  bind path and permissions. Built the patched driver and pinctrl
-  utility objects using ARM `tegra_defconfig`. Ran the actual patched
-  callback, parser, and map helpers in a host harness with DT and
-  allocation stubs under AddressSanitizer and
-  UndefinedBehaviorSanitizer. All six cases passed with balanced
-  allocations: empty success, populated success, failure before
-  allocation, failure with reserved storage and zero entries, failure
-  after a mux entry, and failure after a completed child. This was an
-  isolated test, with no physical-board run. [Test harness](/tmp/tegra-
-  map-review.r6OiKnZ7/check.c)
-- **Phase 9.** Compared the verified scope, resource ownership, test
-  coverage, and local applicability against the [checked-out stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:11).
+| Phase | Actions and results |
+|---|---|
+| 1 | Matched the exact non-merge subject on `origin/master`. `git show`
+verified commit `897cf6d54f36`, its body, author, and trailers. |
+| 2 | Inspected `git show --numstat`, both diff hunks, both Kconfig
+definitions, the Kbuild object mappings, and the legacy and Gen3 OF
+match tables. |
+| 3 | Blamed both defconfig insertion points and the Hamoa alarm
+properties. Compared `f969097d49663` with its parent. Used path-limited
+file and author histories, release-tag ancestry, and `git merge-base
+--is-ancestor` for the driver and DT commits. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, retrieved the v1 mailbox,
+and read both revisions and replies. A thread mirror confirmed v2.
+Direct lore requests and stable searches returned access or server
+errors. |
+| 5 | Semcode was unavailable. Traced the PMIC enumeration, IIO lookup,
+probe returns, thermal registration, IRQ requests, and sysfs temperature
+read in local source. Compiled and decompiled both board DTs to check
+their resolved references. |
+| 6 | Verified the tag and Makefile version, checked patch application,
+generated baseline and patched arm64 defconfigs, and compared them with
+`scripts/diffconfig`. The initial out-of-tree build encountered existing
+generated files in the checkout. An isolated source export, completed
+with the required build inputs, produced both AArch64 driver objects.
+The tracked checkout remained clean. |
+| 7 | Checked `MAINTAINERS` and recent path-limited histories for arm64
+defconfig and Qualcomm thermal drivers. |
+| 8 | Checked the eight Hamoa ADC references, the PM8550 trip
+definitions, and the seven SM8650 QRD monitor flags. Compared local
+auxiliary-ID handling with `25d15b4192b9a`. No local hardware boot or
+thermal test was performed. |
+| 9 | Compared the verified failure, scope, test evidence, and
+applicability with this checkout’s `Documentation/process/stable-kernel-
+rules.rst`. |
 
 **YES**
 
- drivers/pinctrl/tegra/pinctrl-tegra-xusb.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ arch/arm64/configs/defconfig | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/pinctrl/tegra/pinctrl-tegra-xusb.c b/drivers/pinctrl/tegra/pinctrl-tegra-xusb.c
-index c6a51bb212152..fb70f8aee56ba 100644
---- a/drivers/pinctrl/tegra/pinctrl-tegra-xusb.c
-+++ b/drivers/pinctrl/tegra/pinctrl-tegra-xusb.c
-@@ -248,10 +248,14 @@ static int tegra_xusb_padctl_dt_node_to_map(struct pinctrl_dev *pinctrl,
- 						      &reserved_maps,
- 						      num_maps);
- 		if (err < 0)
--			return err;
-+			goto err_free_map;
- 	}
- 
- 	return 0;
-+
-+err_free_map:
-+	pinctrl_utils_free_map(pinctrl, *maps, *num_maps);
-+	return err;
- }
- 
- static const struct pinctrl_ops tegra_xusb_padctl_pinctrl_ops = {
+diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
+index 6ec8d3a69c98e..08ff68643e216 100644
+--- a/arch/arm64/configs/defconfig
++++ b/arch/arm64/configs/defconfig
+@@ -800,6 +800,7 @@ CONFIG_TEGRA_BPMP_THERMAL=m
+ CONFIG_GENERIC_ADC_THERMAL=m
+ CONFIG_QCOM_TSENS=y
+ CONFIG_QCOM_SPMI_ADC_TM5=m
++CONFIG_QCOM_SPMI_ADC_TM5_GEN3=m
+ CONFIG_QCOM_SPMI_TEMP_ALARM=m
+ CONFIG_QCOM_LMH=m
+ CONFIG_UNIPHIER_THERMAL=y
+@@ -1699,6 +1700,7 @@ CONFIG_MEDIATEK_MT6359_AUXADC=m
+ CONFIG_MEDIATEK_MT6577_AUXADC=m
+ CONFIG_QCOM_SPMI_VADC=m
+ CONFIG_QCOM_SPMI_ADC5=m
++CONFIG_QCOM_SPMI_ADC5_GEN3=m
+ CONFIG_ROCKCHIP_SARADC=m
+ CONFIG_RZG2L_ADC=m
+ CONFIG_RZT2H_ADC=m
 -- 
 2.53.0
 
