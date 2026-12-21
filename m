@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869815;
-	b=l50xiiD9Ev4ljTaEJkN2fEF6TcTMWXtwjqGZQvRERb/2ZwQKZtIT70htD0pXt/1fDz+L
-	 sn2Et6BiC0mvPSTMB39cxxBlhS6tSMtK1sIlLlqp7Ey1rqZofOa1SbGB4orWtk0QXaeV3
-	 cE/aEqzCQeDnSQCTlpdIwBx5L/Ajh95QU9Or4ediBlvCfMbRcpbnNV9uVnDKHz+giVXmV
-	 HySoDkGv1Z5ljlBs7Vimb9zodYq1b2CpIc0XnS5gLO8M3gLlDWY/rftuGxf8AxemIUYxX
-	 jn4Szf8e6dil4zRXe/UihtjOB27zxg0bUvLkCHPOEM9k3jan3ThfoO8GCr15cxWobyg==
+	t=1797869817;
+	b=xotl3RSHBrTvGT+e1MFfs9OGjWdUiZrxcSiQio2p0UkAH3qYWB11FpehbOxRANDJkyfZ
+	 OqCnpTpSDSesPK+5CJcH2Hh9ApEJqGb1EBMghkGPVbkZ2DRbI7PDHmZtVZROBEpHtqIv+
+	 XpiuO5tDtELA5cwfWN5/yEn3UdybOlKIVptb0LxLrwty7en0udZ0b+SrV7UiqLZ8QV2qW
+	 Myg71Dr4eitNaPPMqtsrHLikjXs/SKTbFmYl+dJcQqt9yfLAoSfv+z3Hc9T9T4qdJk6vY
+	 XZhRaJs6mZMYtLvG0r314GPeq6t1SzYcP85iOJ1KvRv686Cdfnf97PE1Pz4MItzX17Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869815;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869817;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Ds+YoAIzYRPAwyhoHBYx+VBUgThOXLJ4gXWvJpJlwMg=;
-	b=UNMNbEpa2bQ5CaSv2/EhNzJpdVxZQdixwGru0uxOP5fC+yw5kSWP+4DPQx1sCdlIho2a
-	 vfIRvhdDzMM64ykbhs2/M8bDnPPROEQkNU/CWpDseOHRQOo7CnIUcOZeNm32xINSuRt+c
-	 ZNVSWRi0UgOvc6+JjXxtKukteXLCzCxEGyY5klXk7ugNoBvKeoVaGHrZSVIY0CKE82kxP
-	 BXtlkwj6bzqVl56d1PIKuSPazpJi+TYsSeUeH2JPNUVWHbZiwkQfExSTuTEqyeinBUNIy
-	 WQNutaUJ9mgX4MIptZdvKrtdcLRIjRjqEelO1qF/KTRYXWsL86yLx2HP89/BuBGFqQg==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=vNBxAH7fyRAkM/mbIn8hfkL/vPRFHRsg0yfJ10tEGd4=;
+	b=VY12tsvpwOovfku1ig+SsEesiOYK+Mxu17HN0igW2JdKgyDDW5slLB0/1PtAcauI2AOF
+	 FFQGv1gqYY1tmkit4iD6YHeh23VxcLTjtG71bMjo0YzVxxHwb3aSar1e9PJkG3arhLxeg
+	 dxJlG8DpZxQN9stZZHwEGoCdoYM6xT1EU93DuQEe/c8efmtNgJAcwcNbJrlZZJ5ECyCge
+	 sfaGlkb61lQo1Klq+D/nUAHoUoMUYXFquhib6gBCFBwU/TRbxnF6b8En580aWQE7dWWJw
+	 Sv4ld8rnpKJAczaaU+sWRg4siEXm8FaC9OfCk5/plHdWl6oGtwBQeeu5Jp50tGkniAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jkAWvnxZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b6B1JMEa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A2CF606A31A;
-	Mon, 21 Dec 2026 16:16:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAB25606A333;
+	Mon, 21 Dec 2026 16:16:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jkAWvnxZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C7391F000D9;
-	Mon, 21 Dec 2026 16:16:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b6B1JMEa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A6C71F000D9;
+	Mon, 21 Dec 2026 16:16:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869815;
-	bh=Ds+YoAIzYRPAwyhoHBYx+VBUgThOXLJ4gXWvJpJlwMg=;
+	s=korg; t=1797869817;
+	bh=vNBxAH7fyRAkM/mbIn8hfkL/vPRFHRsg0yfJ10tEGd4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jkAWvnxZb5kZbb9yLiFZ2jmz3ejZU4+G0A/cex2z59S85ams1mtRfIxbGJdCnLDSX
-	 vI55uuEVm7GpsPsbp/1Kxz1eV4Tdf6wJmRWx2A22vg5appP4ckunDd5uZ+gmjsTYAL
-	 CRd3ny5ceFk0D1JPaW5ZMTyoxTko0yTqjJW1gdnw=
+	b=b6B1JMEa78dLa3qAopdDJjltFzXD8g4rBCkUkBIq4tfExxAggiZw0m7RqMkCONdpr
+	 v4OzazD7I2exlI/xjPgaXd4le8KaESAWWhb0wmKYGXZGJVpnFj25XCn+4ox3PFkxwn
+	 UPSrFGuz+bidDgu+GU8SxWAuHX6h03CF15uGtJe8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Yinjie Yao <yinjie.yao@amd.com>,
+	Ruijing Dong <ruijing.dong@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 6.18 188/336] drm/amdgpu: Check correct field in amdgpu_ttm_tt_is_userptr()
-Date: Mon, 21 Dec 2026 16:52:09 +0100
-Message-ID: <20261221155107.705185634@linuxfoundation.org>
+Subject: [PATCH 6.18 189/336] drm/amdgpu: clear ring backup pointer on init failure
+Date: Mon, 21 Dec 2026 16:52:10 +0100
+Message-ID: <20261221155107.727487398@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -62,41 +62,40 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+From: Yinjie Yao <yinjie.yao@amd.com>
 
-commit e46a0316bf401cc4258aa989876cbfc4df9d1e0d upstream.
+commit ae2f68e630bd66053222e7b3400ceed79586b381 upstream.
 
-Presence of a task is a better indicator whether something is a userptr
-than the address of an userspace VMA.
+amdgpu_ring_init() frees ring->ring_backup on error but leaves
+the pointer set. Clear it so a subsequent amdgpu_ring_fini()
+call during error cleanup cannot free the same allocation again.
 
-Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Suggested-by: Christian König <christian.koenig@amd.com>
-Reviewed-by: Christian König <christian.koenig@amd.com>
+Fixes: 77cc0da39c7c ("drm/amdgpu: track ring state associated with a fence")
+Signed-off-by: Yinjie Yao <yinjie.yao@amd.com>
+Reviewed-by: Ruijing Dong <ruijing.dong@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 1bcf9a681dc19bc41eab4cb36aa23fb802ac10f1)
+(cherry picked from commit 1fe77ae4352dad3841cca7eba06b14d7e08d4147)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-@@ -1361,7 +1361,7 @@ bool amdgpu_ttm_tt_is_userptr(struct ttm
- {
- 	struct amdgpu_ttm_tt *gtt = ttm_to_amdgpu_ttm_tt(ttm);
- 
--	if (gtt == NULL || !gtt->userptr)
-+	if (gtt == NULL || !gtt->usertask)
- 		return false;
- 
- 	return true;
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
+@@ -372,6 +372,7 @@ int amdgpu_ring_init(struct amdgpu_devic
+ 		if (r) {
+ 			dev_err(adev->dev, "(%d) ring create failed\n", r);
+ 			kvfree(ring->ring_backup);
++			ring->ring_backup = NULL;
+ 			return r;
+ 		}
+ 		amdgpu_ring_clear_ring(ring);
 
 
