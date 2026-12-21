@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869290;
-	b=Gd+td6og6iw34xV8Qo1//FBRj4V5ZsEp0Bmmvm5hkbTKyoXBWiI4kPoK7HukWGhTv6+8
-	 15L+rnoCQn8j46mIqwjkaEv6E0w1uMk3xvymVuggbXaVhSLSCHq2WY/0jwTihE/9VZv8H
-	 Ko948ynAh2Tg4Jrak21j3ta7EDHpCV8DNIXPrMUnXOJxtBCOGu8lYCl9QU8e+G5He9dXP
-	 b3Y5b3UZKSKd34cnm2z7StbVDAc2CEG6BTitHeXImIQBN0MxZ2txq2MbW3hiBWRNvTbm8
-	 7ImH9T0kPjjzWBKOydNb6/NQ+DeQj90rO7jtcVFkc9HTrCTXkYhryprnSr2ij0qCBsw==
+	t=1797869292;
+	b=l+GH5ElJcNfMWrHkbBJi2x8k6bfwdFCFMWBMgUcFkeTfVhJNMphOeXlatIg+Y47PNQ3H
+	 i8uH2Q7XPbsNJtbTVtCmXqxLJYNH7bpOtryFtiWS+zwMHa52KN278AFXSDQVtu1hujqEq
+	 9D82e9vhfw8SVdKpGqyjv1JiQlRFvklZddPZVIrDzCBgHRXB03cQEMe11vgu0QqX29Yw5
+	 GnUAKTkFwRHIk97Ww1mLBWROvCIACBP8c0fr8LA6M6HXV+acJ2FP2dFt1wdgGUnTSIX5J
+	 SeDexRkt6xaYLkrhAnPp/XuNIplP2N4J3ASOy/CQCI8f3zy+2SF1Q3KdlleuPG6bM6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869290;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869292;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=mQhRnb8rA6un/KfceeVOE5xvbSi1JwUleJjujK8xbAU=;
-	b=GBTchSbWBnjnEdUu3EvxBn96JKvtaI+miOsSdgnoougQw+vwiAYnkR3KZywlu1kH6DyQ
-	 em42ZHGZYcQMpQLCDfGkmsQleGOuqBWZUKsoDfl4dQYzfm1xR3FpDu5NpUwuUf1y+fJip
-	 qxb+sgCCmc7NIwMBya34qVD4qNb2eJP1KwATy9PdV82qO29zR3dws2cGK/rQZ1JW/5Dde
-	 QdkzZ3AZOneJYjNtHPuW0bv62UQgJNyqYLHp6MXPzSyvQ8GfEVfTwllZ3LlCfjezjec0t
-	 KlOMwn2TFo9c9QhqZiaJBO5YZj/5nRfPeX/eNtO7iwgjF2ZW8bBvNSjzZwEj4gjPatg==
+	bh=rvV0TTapk9Jz+rSkNbIQa5CdKee2aTqOkUwxGKgHPaA=;
+	b=h0r3yhgvXDhX4lF4CCT6WQxcYwYGPbZAQRRpKwiwNVoE6n8vbT54Vu4ivEHt9gQEjszL
+	 e7U7zIj0TGXRV+35fUK/ZlH+SKpSGkaPOpXEioGC5VNyTk9LqFTO+guWeeRigGQEpDwOQ
+	 qV6E+CK8FvfCs3M1vnU0ByjjWvi9ttzE0vjBRKMZfpFpkQQ3q8Z82TLI7tDLfqZb6bGHQ
+	 xnCOdVmB6LpZ8LgNvz90TH4VO0Kp0deGlULM9ZgmgcGStSnU7zm7abylD6H3+keS6WQ1p
+	 HMxcyuT1hjZFf1z16xd07UdNyekePYQ5F0Cs6yAkrza+xfBgFRCJM6f8kLuIoOkTufA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xt9ssoAt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gkXO0MZM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E63C2606A682;
-	Mon, 21 Dec 2026 16:08:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72B0C606A31A;
+	Mon, 21 Dec 2026 16:08:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xt9ssoAt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51E761F000DA;
-	Mon, 21 Dec 2026 16:08:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gkXO0MZM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D36BC1F000DA;
+	Mon, 21 Dec 2026 16:08:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869289;
-	bh=mQhRnb8rA6un/KfceeVOE5xvbSi1JwUleJjujK8xbAU=;
+	s=korg; t=1797869292;
+	bh=rvV0TTapk9Jz+rSkNbIQa5CdKee2aTqOkUwxGKgHPaA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xt9ssoAtwllzF3sRVPZnsYgRCDbIRPVNi8VqBh1BtuA2ewaDQVZuEo/9BDHKdfJKX
-	 IdLlOggkt3aif/iBxzQXxavaOBPdgd+hlrakj7gbcUyaY9ANb2hdid5GRdGG8ULt8q
-	 kp0pvzzzenMFveoVM1oQmh07xfIMR500RfkTOUJg=
+	b=gkXO0MZMAgjlVQP0O4kw5X+0317LHxHSeVm4V4S1onTKEvuQLruUJHGzlNmxHnRM6
+	 fGZH09+4bMGnJZewIdpDWh0lhF4WSSers8QA5F4lbRO1ozRBlWTe7sXtDxiTciXMnB
+	 GpiqwKYa+P0HuCoJ2L+p88A/PW71a9T+M4Q7fRPQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tung Nguyen <tung.quang.nguyen@est.tech>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Karthik Poosa <karthik.poosa@intel.com>,
+	Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	Matthew Brost <matthew.brost@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 337/359] tipc: fix memory leak in tipc_node_xmit()
-Date: Mon, 21 Dec 2026 16:53:57 +0100
-Message-ID: <20261221155113.850798422@linuxfoundation.org>
+Subject: [PATCH 7.3 338/359] drm/xe/xe_late_bind_fw: Correct fan count parsing
+Date: Mon, 21 Dec 2026 16:53:58 +0100
+Message-ID: <20261221155113.873475029@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,57 +69,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tung Nguyen <tung.quang.nguyen@est.tech>
+From: Karthik Poosa <karthik.poosa@intel.com>
 
-[ Upstream commit f1dc90163e7e78033f1b37a8a331f4c98a42c829 ]
+[ Upstream commit d55db23d4785f36cbc339e6c48c2c14ceada4688 ]
 
-The following memory leak can occur, as identified during code inspection:
+FSC_READ_NUM_FANS returns a bitmask of enabled fans rather than the fan
+count. Count the set bits in the mask to determine the number of fans.
 
-tipc_node_xmit()
- tipc_link_xmit(le->link, list, &xmitq)
-  ...
-  _skb = skb_clone(skb, GFP_ATOMIC);
-  if (!_skb) {
-   ...
-   __skb_queue_purge(list);
-   return -ENOBUFS;
-  }
-
-tipc_link_xmit() purges list but does not purge xmitq. tipc_node_xmit() does not
-purge xmitq either, resulting in a memory leak.
-
-Fix this issue by purging xmitq in tipc_node_xmit() when tipc_link_xmit()
-returns -ENOBUFS.
-
-Fixes: af9b028e270f ("tipc: make media xmit call outside node spinlock context")
-Signed-off-by: Tung Nguyen <tung.quang.nguyen@est.tech>
-Link: https://patch.msgid.link/20261215072335.137323-1-tung.quang.nguyen@est.tech
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Fixes: 45832bf9c10f ("drm/xe/xe_late_bind_fw: Initialize late binding firmware")
+Signed-off-by: Karthik Poosa <karthik.poosa@intel.com>
+Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Link: https://patch.msgid.link/20261203163646.2672136-1-karthik.poosa@intel.com
+Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+(cherry picked from commit ce99cb112eb6ce9d723a41b6af51c5098f4f399c)
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/tipc/node.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/xe/xe_late_bind_fw.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/net/tipc/node.c b/net/tipc/node.c
-index 53b0993c2c233..d84b0274fefc4 100644
---- a/net/tipc/node.c
-+++ b/net/tipc/node.c
-@@ -1747,10 +1747,13 @@ int tipc_node_xmit(struct net *net, struct sk_buff_head *list,
- 	spin_unlock_bh(&le->lock);
- 	tipc_node_read_unlock(n);
+diff --git a/drivers/gpu/drm/xe/xe_late_bind_fw.c b/drivers/gpu/drm/xe/xe_late_bind_fw.c
+index 1bddfaf0fb9f0..53e0713fca5a7 100644
+--- a/drivers/gpu/drm/xe/xe_late_bind_fw.c
++++ b/drivers/gpu/drm/xe/xe_late_bind_fw.c
+@@ -188,9 +188,17 @@ static int xe_late_bind_fw_num_fans(struct xe_late_bind *late_bind, u32 *num_fan
+ {
+ 	struct xe_device *xe = late_bind_to_xe(late_bind);
+ 	struct xe_tile *root_tile = xe_device_get_root_tile(xe);
++	int ret = 0;
  
--	if (unlikely(rc == -ENOBUFS))
-+	if (unlikely(rc == -ENOBUFS)) {
-+		if (!skb_queue_empty(&xmitq))
-+			__skb_queue_purge(&xmitq);
- 		tipc_node_link_down(n, bearer_id, false);
--	else
-+	} else {
- 		tipc_bearer_xmit(net, bearer_id, &xmitq, &le->maddr, n);
+-	return xe_pcode_read(root_tile,
+-			     PCODE_MBOX(FAN_SPEED_CONTROL, FSC_READ_NUM_FANS, 0), num_fans, NULL);
++	ret = xe_pcode_read(root_tile,
++			    PCODE_MBOX(FAN_SPEED_CONTROL, FSC_READ_NUM_FANS, 0), num_fans, NULL);
++	if (ret) {
++		*num_fans = 0;
++		return ret;
 +	}
++	*num_fans = hweight32(*num_fans);
++
++	return 0;
+ }
  
- 	tipc_node_put(n);
- 
+ void xe_late_bind_wait_for_worker_completion(struct xe_late_bind *late_bind)
 -- 
 2.53.0
 
