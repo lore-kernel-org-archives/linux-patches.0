@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874453;
-	b=Vm1y6f4OMQYAc5eJDC0yDIm/C95Iq7hkaG0Y9HZLWmG0lGjQSn5VaDIM1nJntJSOq0+1
-	 1hj0zWZXs6wvM1krY5UHcy8rRB6cmqyrIUEMMWtQbeSZRW9WVSVvxNoVrLftZRUp/bslF
-	 fgKJiZYkdY3dA9aQLKWLcb0f3jToS/HKxrCHm6dc+y2KYT2vc7tFauiOASS8RA4Cez68M
-	 LSytHhe13VnYUmmRSTNdZL7lE6s6aoNbDCZrykhOOEY8/24962bRpC735hfXQ0bgW5BEk
-	 UT2tUCkH8PrSofQL3Sfhf/4lP1XopbmI9ROp0jUO07IcrHF/G5bQPAAUp1V7A5njCNA==
+	t=1797874454;
+	b=QsmxAa5HKIqeGHmSBbPXiaYOxUBKLTeqE6yc4VoYhOtyyohnDE+t35DWi2KxeHmBiAR9
+	 SIqCm5OZEsFCi1GNwW3uzKGrgnj5rN8uIJLAtj2xEeeTJOdilTxaYNoXJOXOGl3PZkYM3
+	 cjFM1Sb80Wf8VUsTG3AD3PRd0jjG7ReqYWwwQxo8/VVp5uIrUY2ekHIE3sMGCkd7/X0H7
+	 XqAJ02g/AwSfg6CqqkJQNYx1kGWyQQprgsmj5pSnrq8Sn1aWvgB6xTXNLWEdHmIIcug8J
+	 n51PMp/njiTy5K34WZmhBgr1AyoNWdkpGE0wy62NZvrq4Yf//x0X4Q6vXafBieSyrdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874453;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874454;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=3T2GT+RLTzTnZjhPXm2fSIseaQwcar8VkeF0xTex5c0=;
-	b=5CyvmZIeS/WZCtZney+0FYtoeSaES4CP132ow2IpNkBACAx92IK0clr6tB7lNok0gQXo
-	 nRXs2aB7Z4kkhfj1Dx9TipIMm68h44LotCrMBT1vqLsj362OJoYmP6xmO3QJgYe4+6rqF
-	 AuRCu6VdkQItdvTTkhIFLeulCU/cJEwryv0ly4Tpw73qKMsyYOpxJtj5BGk13h2EIf+8N
-	 ZIHpB3pJtrcAADHwZ7k0dW5Fv2tioATdbxzlm9h5BrPXcvLxCrhp6Z7U1MAFOsH0Gzr1c
-	 jVG+ssd8HzgtmF1cQ+EfBBtJV4EHDSSAL7PAYVBd6gk2FnhrTo6iWp7++pl/dguXrdQ==
+	bh=2FS+4OQw0nXvgN1wbVgrbvNI+mHY5Wd9Z9WG/HIgr8E=;
+	b=HFh7t9UAx11UD3Ux2ejIbDL0RF+Nq4VrkAlTXiNYDjkjcMF1OFETCl59d3Euf4cLY7Xz
+	 AXlnvVdR9iyd5WrLgfKICXLWMs0NAV5i7e/vj1MziTQ83ubZe6GFctMazVT0V0OSyBcVb
+	 JpZ/t89aW0uLPX+7Kx6wOzU475QDrFcm6ShiCsiVVqqzfGb4o9XWYiPhc6+JTS9Byn9YG
+	 BQY0k6nWQIAQjXHd5RzolBY/4hvi9DQT4yZXco/UTVj0ottAZxzQG3ylBIxFyTRqlCmlj
+	 TAv5vnm0BcMeHeF5Jj+2/JsbmrUPQEf37Vd9eQ3f/tFpVGwwS+6qhhEcJFQy5R2Ny+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkDehAnK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aCMJktob;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34AD96119399;
-	Mon, 21 Dec 2026 17:34:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FD5161193AB;
+	Mon, 21 Dec 2026 17:34:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkDehAnK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48C8C1F000DE;
-	Mon, 21 Dec 2026 17:34:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aCMJktob
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 747C11F008B5;
+	Mon, 21 Dec 2026 17:34:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874453;
-	bh=3T2GT+RLTzTnZjhPXm2fSIseaQwcar8VkeF0xTex5c0=;
+	s=k20260515; t=1797874454;
+	bh=2FS+4OQw0nXvgN1wbVgrbvNI+mHY5Wd9Z9WG/HIgr8E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fkDehAnK10gwfFXtJ2aI3utlZR0spCJCuoNxjcGCqUHvpFPlVfT55eyk/Q5gpf5Az
-	 wgR7wKme3OWglw2b6AIYEwWJBOrDH52nfUQsMQSXEg7XcS0RcSfCa11/ZYpiKgOpDi
-	 QGAfNWO1EVhW+eiOuLX8DGcvniS3g3PkZibQLnhc88oTvKTaQwOQC+Bjn29BKJw+HT
-	 azx1qIOzL1Iz5wSIayki9L01KkuIiyxNX1+r0jtj01nmi4uEQycl67brc0U8Fyml0s
-	 Q6SNJfkWEWt5upNcEk/nkVZonIlFtzLKPoCOK49k5u7D9HyzVRpnMCRo4hGY1VUimM
-	 2VE1K4Gy5p8hw==
+	b=aCMJktoba9730UDGUVWAaWVgSihPixFtYDQLcqqSEBR0FhcwqJ0nJ3F3NsrWeqb09
+	 VeEXncpHpp+YyOh1IcT5BSR3oY1IUpESpeCZ3D/eKD/YxNuPx5buSJTU2LtiKZqjdf
+	 GVznBIaaFuUXwye5S7f7h5f5VcufbTPYypHr+IOaCIKvmZPSCDcnIHUG+Vq+7VLqpj
+	 xneLy4SlbVvOiFofANJdxvZ3+jX06nzlKtcVYUlel2SBL8eItJMcyIGHBbFQ5C2ayF
+	 8faKrn1qevKMYDMuWpAazTPzSLnr9JSAspSQzZdrCp32KFkuKgrHcJjOTcU4XfXqi9
+	 YSV7WjBQ5M+rw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Randy Dunlap <rdunlap@infradead.org>,
-	Jonathan Corbet <corbet@lwn.net>,
+Cc: Karl Mehltretter <kmehltretter@gmail.com>,
+	Georgi Djakov <djakov@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-doc@vger.kernel.org,
+	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] docs: kernel-doc: include "define" as an identifier type
-Date: Mon, 21 Dec 2026 11:59:47 -0500
-Message-ID: <20261221171316.1184659-672-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] interconnect: Add kernel-doc for devm_of_icc_get(), icc_enable() and icc_disable()
+Date: Mon, 21 Dec 2026 11:59:48 -0500
+Message-ID: <20261221171316.1184659-673-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,251 +69,334 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Randy Dunlap <rdunlap@infradead.org>
+From: Karl Mehltretter <kmehltretter@gmail.com>
 
-[ Upstream commit 213a1765719d462808cdf923f14f4982a1c68975 ]
+[ Upstream commit 77cac270e34c5f013074ff5a03dea39209df6737 ]
 
-Update the list of identifier types to include "define", which was
-added in 2014 in commit
-cbb4d3e6510b ("scripts/kernel-doc: handle object-like macros")
+Documentation/driver-api/interconnect.rst lists devm_of_icc_get(),
+icc_enable() and icc_disable() in its kernel-doc directive for
+drivers/interconnect/core.c, but none of the three functions has a
+kernel-doc comment. The directive silently produces nothing for them, so
+the consumer API section of the rendered documentation never shows
+them.
 
-Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
-Signed-off-by: Jonathan Corbet <corbet@lwn.net>
-Message-ID: <20260912055202.103573-1-rdunlap@infradead.org>
+Add kernel-doc comments in the style of the neighbouring functions.
+
+Assisted-by: LLM
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+Link: https://patch.msgid.link/20260912115456.89169-1-kmehltretter@gmail.com
+Signed-off-by: Georgi Djakov <djakov@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The checkout is **Linux v7.3.6** at `1a0388846138`. Its `:identifiers:`
-documentation omits `define`, even though the local tool accepts an
-object-like macro by name. I verified this by building a Sphinx page
-that selected `DRM_GEM_VRAM_DRIVER` from an in-tree header. The proposed
-two-line correction applies unchanged and qualifies under the
-documentation-fix exception.
+**Backport `77cac270e34c` to the checked-out Linux v7.3.6 tree.** I
+built the interconnect manual page before and after applying the patch
+to a temporary copy. Before the patch, only **7 of the 10** requested
+core API entries appeared. Afterward, **all 10** appeared. Both builds
+completed without warnings. The patch applies cleanly and adds only the
+three missing kernel-doc comments. [Local consumer API
+directive](/home/sasha/linux-cve/Documentation/driver-
+api/interconnect.rst:100)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `docs: kernel-doc`. Action `include`. Commit
-  `213a1765719d` adds `define` to the list of identifier types.
-- **1.2 Record:** The committed trailers are `Signed-off-by: Randy
-  Dunlap <rdunlap@infradead.org>`, `Signed-off-by: Jonathan Corbet
-  <corbet@lwn.net>`, and `Message-ID:
-  <20260912055202.103573-1-rdunlap@infradead.org>`. The posted version
-  also carried a `Fixes:` trailer, examined below.
-- **1.3 Record:** The author describes an omission in the guide and
-  cites `cbb4d3e6510b`, which added object-like macro handling in 2014.
-  The message reports no crash, build failure, or affected release.
-- **1.4 Record:** The correction is explicit. A reader consulting the
-  list cannot tell that it includes object-like macros.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `interconnect`. Action `Add`. The stated
+intent is to document three existing consumer functions. |
+| 1.2 Tags | `Assisted-by: LLM` · `Signed-off-by: Karl Mehltretter
+<kmehltretter@gmail.com>` · `Link:
+https://patch.msgid.link/20260912115456.89169-1-kmehltretter@gmail.com`
+· `Signed-off-by: Georgi Djakov <djakov@kernel.org>`. These are the
+complete commit trailers. A separate review endorsement is recorded in
+Phase 4. |
+| 1.3 Body | The consumer manual explicitly requests three functions
+whose definitions lack kernel-doc comments. The author reports that the
+generator silently omits their entries. The message identifies no
+affected release, crash, or build failure. The local HTML test
+reproduced the stated symptom. |
+| 1.4 Hidden fix | This is an explicit documentation fix. Every added
+line belongs to one of the three comment blocks. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff and correctness
 
-- **2.1 Record:** One hunk in `Documentation/doc-guide/kernel-doc.rst`,
-  with two lines added and two removed. No function changes. [Local
-  guide](/home/sasha/linux-cve/Documentation/doc-guide/kernel-
-  doc.rst:562)
-- **2.2 Record:** The enumeration previously ended with `var`. The
-  replacement adds `define` and adjusts the punctuation and line break.
-- **2.3 Record:** The defect is an incomplete list of supported
-  identifier types. The directive already accepts the macro’s name.
-- **2.4 Record:** The hunk is confined to prose. A focused Sphinx build
-  rendered both the corrected paragraph and a selected macro
-  successfully with warnings treated as errors.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/interconnect/core.c`, **+32/−0**,
+in two hunks. The comments precede `devm_of_icc_get()`, `icc_enable()`,
+and `icc_disable()`. |
+| 2.2 Before and after | Hunk 1 supplies the getter’s ownership,
+cleanup, and return contract. Hunk 2 documents both bandwidth helpers,
+including what happens to a disabled request and what each function
+returns for a NULL path. These additions give Sphinx three function
+entries. |
+| 2.3 Mechanism | The getter registers successful paths with devres,
+whose release callback calls `icc_put()`. The enable and disable
+wrappers change each request’s `enabled` flag and reapply its stored
+average and peak bandwidth. Aggregation uses zero bandwidth for disabled
+requests. `__icc_enable(NULL, …)` returns zero before touching any
+request. [Managed getter](/home/sasha/linux-
+cve/drivers/interconnect/core.c:421) · [Enable and disable
+implementation](/home/sasha/linux-cve/drivers/interconnect/core.c:768) ·
+[Aggregation](/home/sasha/linux-cve/drivers/interconnect/core.c:271) |
+| 2.4 Quality | The wording matches the implementation, including the
+getter’s NULL result for a missing `interconnects` property and the
+disabled-configuration stub. The patch changes no executable statements,
+declarations, or exports. [Named lookup](/home/sasha/linux-
+cve/drivers/interconnect/core.c:577) · [Consumer API and
+stubs](/home/sasha/linux-cve/include/linux/interconnect.h) |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the current two lines to
-  `b580fa304c85`, which added `var`. The omission dates to
-  `9e6c5870bb44`, which introduced the enumeration in the v6.13
-  development cycle. Both commits are ancestors of local `HEAD`.
-- **3.2 Record:** The committed message has no `Fixes:` trailer. The
-  original submission named `91a3d6be99e6`, which is in this tree and
-  added a guide section showing `define object_name`. The identifier
-  enumeration came later. The separate 2014 commit cited in the body
-  changed the parser. [Original
-  submission](https://lore.kernel.org/linux-
-  doc/20260912055202.103573-1-rdunlap@infradead.org/)
-- **3.3 Record:** Path-limited history shows the macro examples, the
-  initial enumeration, and the later addition of `var`. None completed
-  the list. The candidate is a standalone patch.
-- **3.4 Record:** `MAINTAINERS` lists Dunlap as a documentation reviewer
-  and Corbet as maintainer. Dunlap also authored the original
-  enumeration and the object-like macro documentation. [Documentation
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:7793)
-- **3.5 Record:** Macro parsing and ReST macro output are both present
-  locally. The wording needs no prerequisite backport.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | `e145d9a184f2` introduced the managed
+getter and `7d374b209083` introduced enable and disable. Both first
+appeared in v5.8. The specific manual defect dates to **v7.1**, when
+`97b5266dac80` added the directive that requests all three entries. All
+three introducing commits are ancestors of local `HEAD`. |
+| 3.2 Fixes tag | The commit has no `Fixes:` trailer. Blame and the diff
+of `97b5266dac80` independently identify when the manual began
+requesting the missing entries. |
+| 3.3 Related history | Recent changes include `7562778563ad` in
+managed-resource handling and `771ed1b12942` adding the by-index getter.
+Neither supplies these comments. The candidate is a standalone patch. |
+| 3.4 Author | The path-limited author history through the candidate
+returned this patch alone for Karl Mehltretter under
+`drivers/interconnect/`. The local `MAINTAINERS` entry lists final
+signatory Georgi Djakov as interconnect maintainer. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:13616) |
+| 3.5 Prerequisites | The local `core.c` and the candidate’s parent have
+the **same Git blob**, `4aa991a541018`. The directive and all three APIs
+exist locally. No prerequisite or adaptation is needed. |
 
 ### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` found one revision, v1. Corbet replied
-  “Applied, thanks.” The retrieved thread contained no objection, change
-  request, or stable nomination. [Maintainer
-  reply](https://lore.kernel.org/linux-
-  doc/87eceu9w5b.fsf@trenco.lwn.net/)
-- **4.2 Record:** The submission went to `linux-kernel`, with `linux-
-  doc`, Corbet, Shuah Khan, Mauro Carvalho Chehab, and Dunlap copied.
-  Corbet’s reply confirms maintainer involvement. [Submission
-  headers](https://lore.kernel.org/linux-
-  doc/20260912055202.103573-1-rdunlap@infradead.org/)
-- **4.3 Record:** The submission and reply contain no separate bug
-  report, test report, or affected-user count.
-- **4.4 Record:** `b4 dig -a` identified a single-patch submission. The
-  author’s nearby patch about `@` field notation was a separate posting.
-- **4.5 Record:** Stable-list searches by subject and Message-ID
-  returned no matches. A broader search found discussion of the earlier
-  ReST macro-rendering change, a separate implementation fix. [Earlier
-  rendering patch](https://lore.kernel.org/stable/20241203144748.7739193
-  90@linuxfoundation.org/)
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched v2 by patch ID. It
+found v1 on September 7 and v2 on September 12, 2026. On v1, Kuan-Wei
+Chiu requested a description of `path` that covered its different
+acquisition methods and an explicit zero return for NULL. V2
+incorporated both points. Chiu then supplied `Reviewed-by: Kuan-Wei Chiu
+<visitorckw@gmail.com>`. Neither retrieved thread contained a NAK or
+stable nomination. [V1
+review](https://lore.kernel.org/all/ap54tQSLFZs4N_KU@google.com/) · [V2
+review](https://lore.kernel.org/all/arFmABi5mn12bF4S@google.com/) |
+| 4.2 Recipients | `b4 dig -w` identified Karl Mehltretter, Georgi
+Djakov, Kuan-Wei Chiu, `linux-pm@vger.kernel.org`, and `linux-
+kernel@vger.kernel.org`. Both the listed maintainer and subsystem list
+were included. [Original submission](https://patch.msgid.link/2026091211
+5456.89169-1-kmehltretter@gmail.com) |
+| 4.3 Bug report | The `Link:` points to the patch submission. The
+retrieved threads document the omission but give no separate incident
+report or affected-user count. |
+| 4.4 Series | Each revision contained one patch. V2 was the latest
+revision found and matched the commit. |
+| 4.5 Stable discussion | The stable-archive subject search returned “No
+results found.” A broader search surfaced an unrelated release thread. I
+found no stable-specific rationale in either direction. |
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** The diff modifies no functions. The relevant
-  implementation is the Sphinx `KernelDocDirective` and the kernel-doc
-  parser.
-- **5.2 Record:** Sphinx registers `KernelDocDirective` for `kernel-doc`
-  blocks. Its `run()` method calls `handle_args()`, which puts each name
-  supplied to `:identifiers:` into the symbol filter. [Directive
-  implementation](/home/sasha/linux-
-  cve/Documentation/sphinx/kerneldoc.py:154)
-- **5.3 Record:** `run_kdoc()` calls `KernelFiles.parse()` and
-  `KernelFiles.msg()`. The parser accepts the optional `define` prefix
-  in a documentation comment. [Sphinx call path](/home/sasha/linux-
-  cve/Documentation/sphinx/kerneldoc.py:223) ·
-  [Parser](/home/sasha/linux-
-  cve/tools/lib/python/kdoc/kdoc_parser.py:65)
-- **5.4 Record:** I exercised the documentation-build path with
-  `:identifiers: DRM_GEM_VRAM_DRIVER`. The resulting HTML contained the
-  macro’s C-domain anchor and description. The option takes the macro
-  name itself.
-- **5.5 Record:** The local guide already illustrates `define
-  object_name`, and the tested DRM header uses that spelling in a real
-  comment. [Guide example](/home/sasha/linux-cve/Documentation/doc-
-  guide/kernel-doc.rst:381) · [Tested header](/home/sasha/linux-
-  cve/include/drm/drm_gem_vram_helper.h:138)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The three named functions gain documentation. No
+function body changes. |
+| 5.2 Callers | The managed getter has direct callers in driver probe
+and initialization paths, including Qualcomm QSPI, PCIe, UFS, and Tegra
+display. Direct enable and disable callers include the interconnect bulk
+wrappers, KUnit, Qualcomm GENI, PCIe and QSPI, and both Qualcomm DWC3
+implementations. QSPI alone provides a concrete use of all three APIs.
+[QSPI probe](/home/sasha/linux-cve/drivers/spi/spi-qcom-qspi.c:701) ·
+[QSPI runtime PM](/home/sasha/linux-cve/drivers/spi/spi-qcom-qspi.c:832)
+|
+| 5.3 Callees | `devm_of_icc_get()` calls `devres_alloc()` and
+`of_icc_get()`, then registers or frees the devres record. Both
+bandwidth wrappers call `__icc_enable()`, which calls `icc_set_bw()` for
+a valid path. |
+| 5.4 Reachability | The affected path is the documentation build.
+Sphinx reads the `:functions:` list, extracts comments from `core.c`,
+and emits the function entries. Building the page reproduced the defect
+without invoking a driver or syscall. [Sphinx directive
+implementation](/home/sasha/linux-
+cve/Documentation/sphinx/kerneldoc.py:138) |
+| 5.5 Analogues | Neighboring `of_icc_get()` and `of_icc_get_by_index()`
+already document their return conventions. The bulk enable and disable
+helpers also have kernel-doc. The separate `devm_of_icc_get_by_index()`
+lacks a comment but is outside this directive’s requested list. |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`. The incomplete
-  list is present at [lines 566–567](/home/sasha/linux-
-  cve/Documentation/doc-guide/kernel-doc.rst:566).
-- **6.2 Record:** The local guide and the candidate’s parent have the
-  identical Git blob `1c148fe8e1f9c`. `git apply --check --verbose`
-  succeeded. No adjustment is needed.
-- **6.3 Record:** Inspection of the current paragraph and its file
-  history found no equivalent correction. The existing macro examples
-  explain the syntax elsewhere in the guide.
+| Step | Record: |
+|---|---|
+| 6.1 Local defect | `git describe --exact-match HEAD` returned `v7.3.6`
+at `1a0388846138`. Its directive names all three functions, and its
+unpatched HTML omits exactly those three. |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check
+--verbose` succeeded against the checkout. Applying the patch to a
+scratch copy produced a `core.c` byte-identical to the candidate’s
+postimage. |
+| 6.3 Equivalent fixes | The local file history and baseline HTML
+confirm that the three requested entries still need this fix. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** Documentation tooling and its author guide. Runtime
-  criticality is **PERIPHERAL** because the patch changes only the
-  guide.
-- **7.2 Record:** The last 20 commits under `Documentation/doc-guide`
-  show ongoing maintenance, including parser guidance, examples, and the
-  kernel-doc tool relocation.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** subsystem. The interconnect framework
+exposes bandwidth requests to consumer drivers. This defect affects the
+driver API reference. [Interconnect manual](/home/sasha/linux-
+cve/Documentation/driver-api/interconnect.rst:93) |
+| 7.2 Activity | The latest 20 local interconnect history entries
+include core fixes, provider changes, and hardware-specific work. The
+exact `core.c` preimage match resolves the applicability question
+despite that activity. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is documentation authors and
-  readers using `:identifiers:` to select material from source files.
-- **8.2 Record:** The omission is visible whenever someone consults this
-  list. Reading it requires no kernel privilege or special
-  configuration. The frequency of actual confusion is unverified.
-- **8.3 Record:** Severity is **LOW**. The guide understates a working
-  capability. The local rendering test succeeded.
-- **8.4 Record:** The benefit is modest and concrete: readers can
-  discover macro selection at the point where the option is documented.
-  Regression risk is very low given the prose-only diff, clean
-  application, and successful rendering test.
+| Step | Record: |
+|---|---|
+| 8.1 Affected population | Readers of the v7.3.6 interconnect consumer
+reference, particularly driver authors looking up path ownership, NULL
+handling, or bandwidth restoration. |
+| 8.2 Trigger | Rendering the consumer page from this checkout
+reproduces the omission. It requires no particular hardware, kernel
+configuration, timing, or runtime trigger. |
+| 8.3 Severity | **LOW.** Three requested reference entries disappear
+silently. The unpatched page build exits successfully. |
+| 8.4 Risk and benefit | The benefit is modest and measured: the page
+gains exactly the three entries it requests. Regression risk is very low
+because the patch adds only comments, their contents match the
+implementation, and the patched page renders successfully. |
 
-### Phase 9 — Decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting includes the demonstrably
-  incomplete local reference, working macro selection, maintainer
-  acceptance, and exact patch applicability. The limiting factor is low
-  severity. Actual reader impact is unquantified, and the decision does
-  not depend on an assumed user count.
-- **9.2 Record:** The six requested criteria are assessed below. The
-  local rules exclude trivial changes *without user benefit*; this edit
-  supplies missing technical information. [Local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:9)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The local parser and focused
-Sphinx build confirm the documented behavior. |
-| Fixes a real user-facing bug | PASS | The local option reference omits
-a supported identifier type. |
-| Fixes an important operational issue | FAIL | Low-severity
-documentation defect. |
-| Small and contained | PASS | One prose hunk, +2/−2. |
-| Introduces no feature or API | PASS | The existing directive already
-selects the macro. |
-| Applies to this checkout | PASS | Identical parent blob and successful
-dry run. |
-
-- **9.3 Record:** The applicable exception is **correction of inaccurate
-  documentation**.
-- **9.4 Record:** Backport the wording change to this checkout. It makes
-  the v7.3.6 guide accurately describe behavior verified in v7.3.6.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** reproducible omission, verified correction,
+accurate API descriptions, independent review, identical preimage, clean
+application. **Against:** low severity and a benefit confined to
+documentation readers. **Unverified:** the number of affected readers
+and whether anyone encountered this outside the retrieved threads.
+Neither is needed to establish the defect. |
+| 9.2 Stable criteria | **1. PASS** — checked against code and tested in
+rendered HTML. **2. PASS** — readers lose three explicitly requested
+entries. **3. FAIL** — low-severity documentation issue. **4. PASS** —
+32 added lines in one file. **5. PASS** — existing APIs only. **6.
+PASS** — exact patch applies locally. |
+| 9.3 Exception | The requested **documentation-fix exception** applies.
+This restores missing API contracts and provides a concrete reader
+benefit under the local stable rules. [Stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:6) |
+| 9.4 Decision | Include the patch in this tree. The successful before-
+and-after test establishes the benefit, and the backport requires no
+code adjustment. |
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Confirmed the repository root, `HEAD`, Makefile version, and tag.
-Located the exact subject with path-limited Git history and read the
-full commit message. Initial sandbox startup failed because `/tmp` had
-exhausted its inodes. The retried checks succeeded. The matching project
-directory had no memory index. |
-| 2 | Inspected `git show`, `--numstat`, and the local paragraph.
-Confirmed one prose hunk, +2/−2. The patch whitespace check passed. |
-| 3 | Used bounded blame, path-limited file and author history,
-historical diffs, release-tag ancestry checks, and `MAINTAINERS`. These
-distinguished parser support, the macro examples, the first incomplete
-list, and the later `var` wording. |
-| 4 | Ran `b4 dig` with the default lookup, `-a`, `-w`, and `-m`. Its
-patch-ID endpoint errored, but author-and-subject matching recovered the
-two-message thread and exact Message-ID. Direct web opens failed. The
-mailbox, raw reply, and lore search results supplied the discussion
-evidence. A simpler stable search returned HTTP 403, while the subject
-and Message-ID queries explicitly returned “No results found.” |
-| 5 | Semcode was unavailable. Inspected the directive, parser, output
-filter, and DRM header directly. The local CLI emitted `.. c:macro::
-DRM_GEM_VRAM_DRIVER`. A temporary `sphinx-build -W` build exited 0 and
-produced the new literal, macro anchor, and description. |
-| 6 | Compared Git blob IDs, checked the guide for local edits, reviewed
-path-limited history, and ran `git apply --check`. The guide matched the
-candidate’s parent and the dry run succeeded. |
-| 7 | Checked the documentation ownership entry and the last 20 guide
-commits for subsystem scope and activity. |
-| 8–9 | Compared the observed impact and tested diff with the local
-stable rules and the requested documentation exception. **Unverified:**
-the number of affected readers. Testing covered the changed paragraph
-and a working directive in a focused build. |
+| 1 | Identified the worktree, release tag, Makefile version, and
+`HEAD`. Located the candidate with a path-limited subject search and
+read its full message and trailers. Initial sandbox startup failed
+because `/tmp` had exhausted its inodes. The checkout checks succeeded
+on retry. The worktree-specific memory directory was absent, and the
+shared project indexes yielded no candidate-specific match. |
+| 2 | Read `git show --numstat --patch`, both changed regions, getter
+and bandwidth implementations, aggregation logic, disabled-config stubs,
+and driver-core unbind cleanup. Confirmed +32/−0 and the documented
+behavior. |
+| 3 | Ran line-limited blame on the functions and directive, inspected
+the introducing commits, and checked ancestry against release tags and
+`HEAD`. Reviewed path-limited recent, author, and subject history,
+`MAINTAINERS`, and the preimage blob IDs. |
+| 4 | Ran `b4 dig -c` with the default lookup, `-a`, `-w`, and `-m`.
+Direct browser archive requests failed, but direct archive downloads and
+b4 returned both revision threads. Read the review replies and checked
+the stable archive’s search responses. |
+| 5 | Semcode was unavailable. Used `git grep` with enclosing function
+context, then read the QSPI call paths, bulk APIs, neighboring comments,
+and Sphinx directive implementation. |
+| 6 | Ran the clean-apply check and two focused Sphinx HTML builds using
+the local page and kernel-doc extension. Initial scratch patch attempts
+failed to produce a verified postimage and were discarded. The
+successful run verified the postimage byte for byte and counted the HTML
+function anchors: **7/10 before, 10/10 after**, zero diagnostics in both
+builds. The checked source and manual files remained clean. |
+| 7 | Read the subsystem’s maintainer entry and its 20 most recent path-
+limited history entries. |
+| 8 | Assessed impact from the observed HTML omission and risk from the
+complete comment-only diff. Testing covered the affected manual page. No
+runtime test was needed for the documentation verdict. |
+| 9 | Compared the verified results with the checkout’s stable rules and
+the requested documentation exception. Confirmed upstream ancestry and
+completion of the verification commands. |
 
 **YES**
 
- Documentation/doc-guide/kernel-doc.rst | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/interconnect/core.c | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
-diff --git a/Documentation/doc-guide/kernel-doc.rst b/Documentation/doc-guide/kernel-doc.rst
-index 1c148fe8e1f9c..8f4042be23104 100644
---- a/Documentation/doc-guide/kernel-doc.rst
-+++ b/Documentation/doc-guide/kernel-doc.rst
-@@ -563,8 +563,8 @@ identifiers: *[ function/type ...]*
-   Include documentation for each *function* and *type* in *source*.
-   If no *function* is specified, the documentation for all functions
-   and types in the *source* will be included.
--  *type* can be a ``struct``, ``union``, ``enum``, ``typedef`` or ``var``
--  identifier.
-+  *type* can be a ``struct``, ``union``, ``enum``, ``typedef``, ``var``,
-+  or ``define`` identifier.
+diff --git a/drivers/interconnect/core.c b/drivers/interconnect/core.c
+index 4aa991a541018..802f07e806d5a 100644
+--- a/drivers/interconnect/core.c
++++ b/drivers/interconnect/core.c
+@@ -423,6 +423,17 @@ static void devm_icc_release(struct device *dev, void *res)
+ 	icc_put(*(struct icc_path **)res);
+ }
  
-   Examples::
++/**
++ * devm_of_icc_get() - get a path handle from a DT node based on name
++ * @dev: device pointer for the consumer device
++ * @name: interconnect path name
++ *
++ * This function is the resource managed version of of_icc_get(). The path
++ * is released with icc_put() automatically when @dev is unbound.
++ *
++ * Return: icc_path pointer on success or ERR_PTR() on error. NULL is returned
++ * when the API is disabled or the "interconnects" DT property is missing.
++ */
+ struct icc_path *devm_of_icc_get(struct device *dev, const char *name)
+ {
+ 	struct icc_path **ptr, *path;
+@@ -786,12 +797,33 @@ static int __icc_enable(struct icc_path *path, bool enable)
+ 			  path->reqs[0].peak_bw);
+ }
  
++/**
++ * icc_enable() - enable a path
++ * @path: interconnect path
++ *
++ * Mark all requests on the path as enabled and reapply the bandwidth that
++ * was last set with icc_set_bw().
++ * Passing a NULL @path is a no-op and returns 0.
++ *
++ * Return: 0 on success, or an appropriate error code otherwise.
++ */
+ int icc_enable(struct icc_path *path)
+ {
+ 	return __icc_enable(path, true);
+ }
+ EXPORT_SYMBOL_GPL(icc_enable);
+ 
++/**
++ * icc_disable() - disable a path
++ * @path: interconnect path
++ *
++ * Mark all requests on the path as disabled, so that they no longer count
++ * towards the aggregated bandwidth, and reapply the constraints. The
++ * requested bandwidth is kept and restored by icc_enable().
++ * Passing a NULL @path is a no-op and returns 0.
++ *
++ * Return: 0 on success, or an appropriate error code otherwise.
++ */
+ int icc_disable(struct icc_path *path)
+ {
+ 	return __icc_enable(path, false);
 -- 
 2.53.0
 
