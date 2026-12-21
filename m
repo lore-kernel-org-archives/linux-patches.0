@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873242;
-	b=HnEJ9nKvIbi91dP43YnIHvaUHcryZnGsf6+6tMnH9FTddpUj0ImrJA67qk1eeH3Wsvcq
-	 wh50NVNwQb9hvzeq8mTiELqg1WhJatTHx7sznJh4npQNqLspzQSzvAksjsu/Wr8GiZJ62
-	 KVsaCh3s0GBwyr/PyHI2HIrOepk97E4vBwJqOtK3OW4a87ejhnQKjOYw5y87YVH7rydqD
-	 egDw3xpKDyNjhPGyTKzkWZqxvnWbl4yANPyO8Xv+Ai9jAs8SpLV7b2uBZNCjyr6rEUO/W
-	 j8wsnKnYFwlmPg1t+0i+lyYkXEslugHzX1gtVYdiReq+f67xVgl/+OtoNw+6p0P4GxA==
+	t=1797873244;
+	b=4odIpGev0BN+9YWyDiTb1KGSkObr6676Vn1q66b8eUeJmGUNBiYNZ+h+5iGXbTYftTXw
+	 1fSMMeOOWTK0vEaOd7X4tWb2IgQQHbMJPcQqwoNLrQ9Zvk5TDNfGIoO+HEfydR1h3bDac
+	 /x2oG4F68pMd+6YD8f8n6f032frTL7CZZ4u3ItYEAKTOietwFuoN2ucd5ACqVV1CsowQP
+	 drfZhaH5QyHdnR1NzG7uM7PiaTwQu9HxWVzyBmr3ngER7sQkI5GoEXCPjFnSqRWgevqSn
+	 0Pgfgjuv8qu4CFFh0dnHSo2obxzUuEi49iAZrw59Pu1CVKESuct11uomoBcGOYWyVmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873242;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873244;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=em/s7n8YPOScsH/Cj5vRuo/h1xQ5Qxtt4sYrvyzLmdQ=;
-	b=2lq/HQNAZAu0fy0XUdexrl48eI0+ljiZmw2n4FtTMEgaM7UgGeV8EQr2AipdG8qqkOTg
-	 gTJ5YnBeBgvuPy+bWiKI2/rFo0tiTA7w2DE95q3ZhQ4/xepFL2mOMJi4jYbvw5QNxcttx
-	 MG2u8Z7lg6ytzYGnXGinMmE27f2APybr0w1iW+WnX0UsreLFOl+yy+uuKBhzkogxQFmOq
-	 IFnZbezVeRoDESx2h/k0G5iWk6LeWDO/mKejcyB1Ti87/uiiCTcAFQwjE9FtJqc+tz6P3
-	 icPtLqtvpWA1mYG6iKWbi4mnpZUqAJaF/51nLqs1ZGPcJAqE/3CPOAeRx+BHmS2SzAw==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=MM7HLfpsBnUxeSz2hdkfAPkJaKEWqLRWc38CfG/SeDs=;
+	b=Bl1uyTTiyz4GcezDDFFGTyqkgKT8gwR1wymSPOIPZ0Y2ZuGCdfrScSXjkMhRXVLyXeab
+	 TueYN2AcUmeewg7ZE5SVKfxrzrT/aqctZQMHbtSeZhWAng6KCI0DIZSWK2lsWiC1/Wee1
+	 oEByvgqDd73Ikex41L3YCLR9+NZf4/ZCSB+4Ou0SW5/GQaJL04NScm4jCLhfXaACwPXtn
+	 WcBFxQngdh2KPoiMcS9B7HoWdG+eLKCuNe8kMVg+zv8qwylIaY+u9qnyg3hHJ6dPz22jY
+	 T/FUxqYkeRZO4zJUSuQdh+SSUmo/HzCTmaAzw3FfcNEMgXWOpEObp0xFmaoWXY6Zl+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I59Qccco;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WGFNcjK2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41439606A680;
-	Mon, 21 Dec 2026 17:14:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0519606A33E;
+	Mon, 21 Dec 2026 17:14:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I59Qccco
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B06D91F000D9;
-	Mon, 21 Dec 2026 17:14:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WGFNcjK2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82A791F000D9;
+	Mon, 21 Dec 2026 17:14:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873242;
-	bh=em/s7n8YPOScsH/Cj5vRuo/h1xQ5Qxtt4sYrvyzLmdQ=;
+	s=k20260515; t=1797873243;
+	bh=MM7HLfpsBnUxeSz2hdkfAPkJaKEWqLRWc38CfG/SeDs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=I59Qccco23T5jlqgpUxIHSWnQFGA9SoOMAB9IlBQIeyI4GtXlAesbJftZOntFfBK/
-	 pXOAHwNa6xcBqXnkD85Go6VTUdT0pquImxoraF6zBt3vSUgsPpNyLcC7C2wqcCoZPt
-	 OEIBGVK6pVY4GFIMB9ZlWsffmzoieMCfaEIzgEYZ3wVZrjd6KjN6FaR0MTZA4ghW3i
-	 H2xxSczFAhS6hVxxBXo+BZU8f5hNarJvBHqdPFNDPtnFvOo4ZcZHLGR5b3IZrJOenv
-	 NIzI0zDdSXm0TL0Nqt5+RLpPKe5wQX02u8qN8W360L2IysTsgaoFqYyamSBF65JSrZ
-	 Lmu0LIG9iINew==
+	b=WGFNcjK23oUM2iBEFATP5RFnW6XdF1fvpRNt+gvSBEBmzUE3UcM4A0YUojOayRR69
+	 U50gsXE61gFmiPB8ooi81A3Hqvz+rtQ071dN5haxuIMoe5dJJTj02OTgpAichpUUi+
+	 AFhMcsNHrqn9HvF28mZgauB1vLSvNx23Pqja4YFfmp2+B+R5wkwRIe35FlOiBSUYxR
+	 Eqkeks62rVSWKpiFd3H46/Nb6G8gxwz4Me+8Le4nWP+DRP4AuMlO3C4HHGFLcJ9kty
+	 U6mn0yU/IJeE5OUi2j/mP+pKXiigLo91zJyTKqbrYKEgYykv/+7htar3AaJuZttQJW
+	 Ln4ZLMjabB+rw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Charles Keepax <ckeepax@opensource.cirrus.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	patches@opensource.cirrus.com,
-	alsa-devel@alsa-project.org,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: codecs: wm8955: Move regulator acquisition to the i2c probe
-Date: Mon, 21 Dec 2026 11:49:00 -0500
-Message-ID: <20261221171316.1184659-25-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] platform/x86: intel-uncore-freq: Add support for rugged Panther Lake
+Date: Mon, 21 Dec 2026 11:49:01 -0500
+Message-ID: <20261221171316.1184659-26-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,359 +65,301 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
 
-[ Upstream commit 07bcfafa4719046cca821917aa01e74ed7afef4b ]
+[ Upstream commit aa36a3f35df8475c8e3a3a104a789cfdbc9cad71 ]
 
-component->dev is the underlying i2c device whose devres is only
-released on physical device removal, not on ASoC card unbind.  Getting
-the regulator supplies with devm_regulator_bulk_get(component->dev, ...)
-in the component probe therefore leaks the regulator references on every
-card bind/unbind cycle.
+Add uncore frequency support for rugged Panther Lake.
 
-Move the devm_regulator_bulk_get() to the i2c probe so the supplies are
-tied to the physical device lifetime.
-
-Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Link: https://patch.msgid.link/20260923061305.4041197-17-chancel.liu@oss.nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Link: https://patch.msgid.link/20260819173933.1184291-1-sathyanarayanan.kuppuswamy@linux.intel.com
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `07bcfafa4719` to the checked-out v7.3.6 tree.** Each
-successful WM8955 card rebind overwrites four regulator consumer handles
-while the I²C driver still owns their cleanup records. The old handles
-can no longer be released through those records. Acquiring the supplies
-once in I²C probe fixes that mismatch. The patch applies cleanly,
-compiles against this checkout, and passed a mocked probe test. WM8955
-hardware testing remains unverified.
+Backport `aa36a3f35df8` to **v7.3.6** (`1a0388846138`). This tree
+defines rugged Panther Lake as Intel family 6, model `0xe5`, but its
+uncore frequency driver omits that model and returns `-ENODEV`. The
+patch applies cleanly. I compiled the driver before and after the change
+and verified that the new CPU ID is the only difference in the compiled
+match table. This qualifies under the stable rule for adding a device ID
+to an existing driver. [CPU model definitions](/home/sasha/linux-
+cve/arch/x86/include/asm/intel-family.h:154) · [Driver match and
+initialization](/home/sasha/linux-cve/drivers/platform/x86/intel/uncore-
+frequency/uncore-frequency.c:259) · [Stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:15)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `ASoC: codecs: wm8955`. Action `Move`. The
-  stated intent is to acquire regulators once per I²C driver bind.
-- **1.2 Record:** The complete trailers are `Reviewed-by: Charles Keepax
-  <ckeepax@opensource.cirrus.com>`, `Signed-off-by: Chancel Liu
-  <chancel.liu@nxp.com>`, the submission `Link`, and `Signed-off-by:
-  Mark Brown <broonie@kernel.org>`. There is no `Fixes`, `Reported-by`,
-  `Tested-by`, `Acked-by`, or stable `Cc` trailer. [Submission](https://
-  patch.msgid.link/20260923061305.4041197-17-chancel.liu@oss.nxp.com)
-- **1.3 Record:** The author describes regulator references accumulating
-  when the card unbinds and rebinds while its I²C codec stays bound. The
-  message identifies the lifetime mismatch and gives no affected
-  version, crash trace, or count of affected users.
-- **1.4 Record:** The subject describes code movement. The body
-  explicitly identifies a resource leak, and the local regulator
-  implementation confirms it.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `platform/x86: intel-uncore-freq`. Action
+`Add`. The stated intent is to support uncore frequency control on
+rugged Panther Lake. |
+| 1.2 Tags | `Signed-off-by: Srinivas Pandruvada
+<srinivas.pandruvada@linux.intel.com>` · `Link:` to the original
+submission · `Reviewed-by: Ilpo Järvinen
+<ilpo.jarvinen@linux.intel.com>` · `Signed-off-by: Ilpo Järvinen
+<ilpo.jarvinen@linux.intel.com>`. These are all four trailers. [Original
+submission](https://patch.msgid.link/20260819173933.1184291-1-
+sathyanarayanan.kuppuswamy@linux.intel.com) |
+| 1.3 Body | The author describes hardware enablement. The message gives
+no affected version, error trace, reproducer, or test result. The
+`-ENODEV` consequence is established by the local code. |
+| 1.4 Hidden fix | The subject is literal. The entire change adds the
+missing model to the driver’s supported-CPU table. |
 
-### Phase 2 — Diff and fix quality
+### Phase 2 — Diff
 
-- **2.1 Record:** One file, `sound/soc/codecs/wm8955.c`, with 12
-  insertions and 12 deletions. Two existing functions change. [WM8955
-  driver](/home/sasha/linux-cve/sound/soc/codecs/wm8955.c:868)
-- **2.2 Record:** The first upstream hunk removes supply-name
-  initialization, bulk acquisition, and acquisition-error handling from
-  `wm8955_probe()`. The second adds the loop variable to
-  `wm8955_i2c_probe()`. The third initializes and acquires the supplies
-  before component registration and propagates any acquisition error.
-  The component probe still enables the supplies before resetting the
-  codec.
-- **2.3 Record:** The managed bulk-get records a pointer to
-  `wm8955->supplies`. On the next get, `_regulator_bulk_get()` clears
-  and repopulates the same array. Old and new cleanup records therefore
-  point at the same four slots. At I²C detach, `regulator_bulk_free()`
-  puts the current handles and clears the slots. Subsequent cleanup
-  records cannot recover earlier handles. [Managed regulator
-  acquisition](/home/sasha/linux-cve/drivers/regulator/devres.c:241) ·
-  [Bulk get](/home/sasha/linux-cve/drivers/regulator/core.c:5330) ·
-  [Bulk free](/home/sasha/linux-cve/drivers/regulator/core.c:5530)
-- **2.4 Record:** The ordering is sound in both directions. The supplies
-  exist before ASoC can probe the component. On I²C detach, reverse
-  devres order unregisters the component before releasing the supplies.
-  The material behavior change is that a supplier error, including probe
-  deferral, now surfaces at I²C probe. [Component
-  registration](/home/sasha/linux-cve/sound/soc/soc-devres.c:29) ·
-  [Devres release order](/home/sasha/linux-
-  cve/drivers/base/devres.c:540)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/platform/x86/intel/uncore-
+frequency/uncore-frequency.c`, **+1/−0**. One hunk changes the
+`intel_uncore_cpu_ids[]` initializer. No function body changes. |
+| 2.2 Before and after | Before the patch, model `0xe5` has no matching
+entry and `intel_uncore_init()` exits before registering the frequency
+controls. Afterward, it passes the CPU-model check and proceeds through
+the existing initialization path. |
+| 2.3 Mechanism | The adjacent `INTEL_PANTHERLAKE_L` entry matches model
+`0xcc`. `x86_match_cpu()` compares the model number, so that entry
+cannot match `0xe5`. The new entry supplies the distinct model with the
+same match options and `NULL` driver data. [CPU
+matcher](/home/sasha/linux-cve/arch/x86/kernel/cpu/match.c:36) |
+| 2.4 Quality and risk | The compiled table grew from 32 to 33 valid
+entries. Removing the new entry from the comparison produced a byte-for-
+byte match with the original table, including its terminator. The
+remaining uncertainty is how the existing register accesses behave on
+physical rugged Panther Lake hardware. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the current call spelling to
-  `69b626e68207c`, the 2018 codec-to-component conversion. The lifetime
-  bug originated in `e90c7b456b58a`, which adopted managed acquisition
-  and removed explicit bulk frees from error and removal paths. The
-  first mainline release containing that change was v3.16.
-- **3.2 Record:** There is no `Fixes` trailer to follow. Inspection of
-  `e90c7b456b58a` and its ancestry independently establishes that the
-  introducing change is in local `HEAD`.
-- **3.3 Record:** Recent local file history includes the Treble Cutoff
-  control fix, I²C ID initializer changes, and DAPM changes. None
-  supplies a prerequisite for this move.
-- **3.4 Record:** Chancel Liu is a recurring ASoC contributor. Local
-  history includes `de27e0cadcce0`, which moved FSL card setup to
-  `late_probe`, and `d091132889c13`, a resume fix. `MAINTAINERS` lists
-  Mark Brown and Liam Girdwood for ASoC. [ASoC
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:25662)
-- **3.5 Record:** The candidate introduces no helper, field, or external
-  symbol. Its neighboring series commits change WM8985 and ES8389
-  independently. The WM8955 patch builds on its own.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and provenance | `a229809c18926` added the adjacent Panther
+Lake-L entry, first present in v6.18. `dedcf8e104414` defined rugged
+Panther Lake’s `0xe5` ID, first present in v7.2. Both are ancestors of
+this checkout. There is no removal or regression to attribute to the
+earlier Panther Lake-L addition. |
+| 3.2 Introducing commit | No `Fixes:` trailer. The relevant
+prerequisite is the rugged model definition, verified directly in the
+header and its introducing commit. |
+| 3.3 File history | The local file’s most recent change,
+`27171859d5c57`, changes how `uncore_pm_notify()` continues restoring
+limits on resume. Its hunk is separate from the match table. Earlier
+commits also added client processors through this table. |
+| 3.4 Author | `MAINTAINERS` lists Srinivas Pandruvada as the Intel
+Uncore Frequency Control maintainer. His path-limited history includes
+frequency-status handling and domain reporting. Ilpo Järvinen is a
+listed x86 platform-driver maintainer. [Uncore
+maintainership](/home/sasha/linux-cve/MAINTAINERS:13523) · [Platform
+maintainership](/home/sasha/linux-cve/MAINTAINERS:29629) |
+| 3.5 Prerequisites | `INTEL_PANTHERLAKE_R`, `X86_MATCH_VFM`, the table,
+and its consumer are all present locally. The candidate builds
+standalone against this checkout. |
 
-### Phase 4 — Mailing-list investigation
+### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` matched patch 16/21 by patch ID. It found v1
-  on September 21 and v2 on September 23, 2026. Both WM8955 diffs have
-  patch ID `d7e2522eb5bdcf4178ef7a2ce244bb8ebfb58692`. Charles Keepax
-  reviewed v1 and v2 carries his review. I found no WM8955 objection,
-  later revision, or reviewer request for stable in the retrieved
-  discussion. [Keepax review](https://lore.kernel.org/linux-
-  sound/arEN3gmxqxc3G0oA@opensource.cirrus.com/) · [v2
-  submission](https://lore.kernel.org/linux-
-  sound/20260923061305.4041197-17-chancel.liu@oss.nxp.com/)
-- **4.2 Record:** `b4 dig -w` identified Mark Brown, Liam Girdwood,
-  Charles Keepax, Jaroslav Kysela, Takashi Iwai, the Linux sound list,
-  and the Cirrus patches list among the recipients. Keepax provided the
-  explicit review. Brown signed the commit.
-- **4.3 Record:** The author says the WM8955 finding came from code
-  inspection and that these individual fixes lacked hardware testing.
-  The earlier WM8962 hardware exercise demonstrated the broader card-
-  rebind lifetime problem with different resources. No WM8955 field
-  report or affected-user count was found. [Series cover
-  letter](https://lore.kernel.org/linux-
-  sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) · [Earlier
-  hardware report](https://lore.kernel.org/linux-
-  sound/20260913101531.2787654-1-chancel.liu@oss.nxp.com/)
-- **4.4 Record:** The 21-patch series fixes resource lifetimes in
-  individual codecs. The v2 cover letter attributes the common subject-
-  prefix change to review. The identical WM8955 patch IDs and standalone
-  build confirm that the other patches are unnecessary here.
-- **4.5 Record:** A stable-list search for `s:wm8955 AND regulator`
-  returned no matches. A broader search found release and review
-  traffic. I found no separate stable-specific technical objection or
-  nomination for this change.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the exact patch ID. It
+found one revision, v1, submitted August 19, 2026. The retrieved thread
+contains the patch and Ilpo Järvinen’s September 17 acknowledgment.
+Neither message raises a technical objection, requests a revision, or
+nominates the patch for stable. [Original
+thread](https://lore.kernel.org/platform-driver-
+x86/20260819173933.1184291-1-
+sathyanarayanan.kuppuswamy@linux.intel.com/) · [Maintainer
+reply](https://lists.openwall.net/linux-kernel/2026/09/17/1946) |
+| 4.2 Recipients | `b4 dig -w` identified submitter Kuppuswamy
+Sathyanarayanan, Hans de Goede, Ilpo Järvinen, Srinivas Pandruvada,
+`platform-driver-x86`, and `linux-kernel`. Ilpo supplied the recorded
+review. |
+| 4.3 Bug report | The `Link:` identifies the patch submission. The
+thread and targeted archive search yielded no separate user report,
+affected-user count, crash, or hardware test result. |
+| 4.4 Series | The maintainer identified it as patch 1/1. A
+contemporaneous rugged Panther Lake PMC patch modifies a different
+driver. The uncore change compiles independently of it. |
+| 4.5 Stable discussion | I found no stable-specific discussion in the
+accessible results. Direct stable-archive searches returned HTTP 403 or
+404, so the broader stable-list history is **unverified**. It carries no
+weight in the verdict. |
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-- **5.1 Record:** The modified functions are `wm8955_probe()` and
-  `wm8955_i2c_probe()`.
-- **5.2 Record:** Each has one callback registration in this driver.
-  ASoC invokes `wm8955_probe()` through
-  `soc_component_dev_wm8955.probe`. The I²C core invokes
-  `wm8955_i2c_probe()` through `wm8955_i2c_driver.probe`. These are card
-  and device initialization paths. [Callback
-  registrations](/home/sasha/linux-cve/sound/soc/codecs/wm8955.c:944) ·
-  [I²C dispatch](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:593)
-- **5.3 Record:** I²C probe allocates driver state, sets up regmap, and
-  registers the component. The patch places bulk-get immediately before
-  registration. Component probe enables supplies, resets and configures
-  the codec, sets standby bias, and disables the extra enable. Its
-  reset-error path also disables the supplies. [Component
-  probe](/home/sasha/linux-cve/sound/soc/codecs/wm8955.c:868)
-- **5.4 Record:** `snd_soc_bind_card()` → `soc_probe_link_components()`
-  → `soc_probe_component()` → `snd_soc_component_probe()` →
-  `wm8955_probe()`. Card cleanup removes the component from the card and
-  clears `component->card`, allowing the next bind to probe it again.
-  The I²C device remains the devres owner throughout. [Card
-  bind](/home/sasha/linux-cve/sound/soc/soc-core.c:2006) · [Component
-  removal](/home/sasha/linux-cve/sound/soc/soc-core.c:1425) · [Component
-  device assignment](/home/sasha/linux-cve/sound/soc/soc-component.c:32)
-- **5.5 Record:** Local WM8904, WM8962, and WM8993 drivers already
-  acquire supplies in I²C probe. Local WM8985 has the analogous
-  component-probe pattern and received its own series patch.
-  [WM8904](/home/sasha/linux-cve/sound/soc/codecs/wm8904.c:2510) ·
-  [WM8985](/home/sasha/linux-cve/sound/soc/codecs/wm8985.c:1038)
+| Step | Record: |
+|---|---|
+| 5.1 Changed symbols | Only `intel_uncore_cpu_ids[]` changes. |
+| 5.2 Consumers | `intel_uncore_init()` passes the table to
+`x86_match_cpu()`. `MODULE_DEVICE_TABLE(x86cpu, ...)` also exposes it
+for module alias generation. The runtime lookup occurs during driver
+initialization. |
+| 5.3 Callees | After a successful match, initialization allocates per-
+die state, calls `uncore_freq_common_init()`, installs CPU-hotplug
+callbacks, and registers a power-management notifier. The existing read
+and write callbacks access the uncore frequency registers. |
+| 5.4 Reachability | Built-in initialization or module load reaches the
+CPU check. On success, the CPU-online callback calls
+`uncore_freq_add_entry()`, which creates the per-die sysfs group. Users
+can then read the frequency limits, and authorized writers can set them.
+[CPU-online callback](/home/sasha/linux-
+cve/drivers/platform/x86/intel/uncore-frequency/uncore-frequency.c:149)
+· [Sysfs entry creation](/home/sasha/linux-
+cve/drivers/platform/x86/intel/uncore-frequency/uncore-frequency-
+common.c:265) |
+| 5.5 Similar patterns | Panther Lake-L, Wildcat Lake, and Nova Lake
+already use `X86_MATCH_VFM(..., NULL)` in the same table. The compiled
+rugged entry matches the Panther Lake-L entry in every field except
+model. |
 
-### Phase 6 — Applicability to this checkout
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The affected managed get is present in the component
-  probe at line 878. [Local acquisition](/home/sasha/linux-
-  cve/sound/soc/codecs/wm8955.c:878)
-- **6.2 Record:** `git apply --check --index --verbose` accepted all
-  three upstream hunks at an offset of −18 lines. No edits or
-  prerequisite cherry-picks were needed. The differences from the
-  upstream parent concern DAI formats and the Treble Cutoff control,
-  outside the changed probes.
-- **6.3 Record:** The local component still reacquires the supplies, its
-  driver has no component removal callback to free them, and the card
-  core does not release the I²C device’s devres on card unbind. The
-  local code and path-limited history establish that no equivalent fix
-  covers this case.
+| Step | Record: |
+|---|---|
+| 6.1 Local code | `git describe HEAD` returned `v7.3.6`, consistent
+with the Makefile. The header defines `INTEL_PANTHERLAKE_R`; the
+unpatched driver’s compiled table has no entry for it. |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check
+--verbose` accepted the upstream diff against the checkout. Temporary
+builds of the original and patched driver and common code both succeeded
+with `CONFIG_INTEL_UNCORE_FREQ_CONTROL=m`. No source adjustment was
+needed. |
+| 6.3 Equivalent fix | The local table, its compiled contents, and a
+path-limited history search show no equivalent rugged entry. The local
+resume fix addresses a different path. |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL**, an individual Wolfson ASoC codec
-  driver. The patch changes one driver and leaves the shared ASoC and
-  regulator implementations untouched.
-- **7.2 Record:** The last 20 local codec commits show active
-  maintenance, including power-down, runtime-PM, clocking, and control
-  fixes. The WM8955 acquisition lifetime itself dates to 2014.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL.** This is the Intel x86 platform
+driver for uncore frequency limits. The added match concerns one CPU
+model. |
+| 7.2 Activity | The last 20 commits under `uncore-frequency/` include
+CPU-hotplug fixes, resume handling, sysfs changes, and CPU ID additions.
+The directory has active maintenance. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Exposure is limited to systems using this I²C codec
-  with `CONFIG_SND_SOC_WM8955` and regulator support. When
-  `CONFIG_REGULATOR` is disabled, the bulk-get stub returns success
-  without allocating consumer handles. [Codec
-  configuration](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:2667) ·
-  [Regulator stub](/home/sasha/linux-
-  cve/include/linux/regulator/consumer.h:446)
-- **8.2 Record:** The trigger is a card rebind while the codec’s I²C
-  driver stays bound. Each successful reacquisition replaces the
-  previous handles. The administrative driver bind/unbind attributes
-  have mode `0200`. No direct unprivileged playback trigger was
-  verified, and real-world rebind frequency is unknown. [Driver
-  attributes](/home/sasha/linux-cve/drivers/base/bus.c:235)
-- **8.3 Record:** **MEDIUM severity.** Each successful rebind strands
-  four consumer objects and their provider references. This is a
-  cumulative resource leak on a device-lifecycle path. A WM8955 crash,
-  system hang, or security impact was not established. [Consumer
-  allocation](/home/sasha/linux-cve/drivers/regulator/core.c:2024) ·
-  [Provider reference accounting](/home/sasha/linux-
-  cve/drivers/regulator/core.c:2509)
-- **8.4 Record:** **Moderate benefit, low regression risk.** Affected
-  systems avoid a deterministic leak. The principal trade-off is earlier
-  supply lookup, which can defer I²C registration even before a card
-  requests the codec. The patched probe returned the supplier error
-  before registration in the mocked test.
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Users of rugged Panther Lake with the x86-64
+uncore frequency driver built in or enabled as a module. The checkout’s
+current `.config` disables the driver, so I enabled it explicitly for
+the isolated build. |
+| 8.2 Trigger | The omission takes effect every time the driver
+initializes on this model and reaches the CPU check. Timing and user
+input play no role. Direct module loading requires `CAP_SYS_MODULE`. The
+driver also returns early when it detects a hypervisor. |
+| 8.3 Severity | **MEDIUM for affected users.** The driver cannot
+provide its existing `min_freq_khz` and `max_freq_khz` controls on this
+model. The investigated evidence establishes loss of that interface,
+with no reported crash, corruption, or security impact. [Documented
+controls](/home/sasha/linux-cve/Documentation/admin-
+guide/pm/intel_uncore_frequency_scaling.rst:32) |
+| 8.4 Trade-off | **High benefit on the target hardware, low regression
+risk.** One exact model match enables the existing driver path. The
+binary comparison verifies preservation of every older match. Runtime
+operation on the target silicon remains unverified. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Stable-rule decision
 
-- **9.1 Record:** Evidence for backporting includes the demonstrated
-  local ownership bug, cumulative loss of four handles per successful
-  rebind, independent review, clean application, successful object
-  build, and passing callback tests. The limits are narrow hardware
-  exposure, earlier supplier lookup, and the absence of WM8955 hardware
-  validation or field-frequency data.
-- **9.2 Record:** The six requested criteria are assessed against the
-  local stable rules. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7)
+| Step | Record: |
+|---|---|
+| 9.1 Evidence balance | In favor are the demonstrable model mismatch,
+the existing driver and prerequisite, maintainer review, clean
+application, successful builds, and isolated binary change. The limits
+are the narrow hardware population and lack of an on-silicon test. |
+| 9.2 Rules | The six criteria are recorded below. |
+| 9.3 Exception | **Device ID addition to an existing driver.** The
+local stable rules expressly accept an ID-only change. [Applicable
+rule](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:15) |
+| 9.4 Decision | Backport the one-line upstream change to this checkout.
+No prerequisite backport or adaptation is needed. |
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Ownership and teardown order
-  verified in source. Patched object compiled, and mocked success and
-  error paths passed. |
-  | Fixes a real user-affecting bug | PASS | Card rebind overwrites live
-  regulator handles on affected configurations. |
-  | Important issue | PASS | Repeated, permanent consumer-reference
-  loss, assessed as medium severity. |
-  | Small and contained | PASS | One driver, two probes, 12 lines added
-  and 12 removed. |
-  | No new feature or API | PASS | Reuses the existing regulator call,
-  supply names, and private array. |
-  | Applies to this tree | PASS | Exact upstream diff applies and the
-  patched local source compiles. |
-
-- **9.3 Record:** No exception category is needed. This qualifies as an
-  ordinary resource-leak fix.
-- **9.4 Record:** The demonstrated leak and low-risk correction justify
-  backporting to v7.3.6.
+| Criterion | Assessment |
+|---|---|
+| 1. Obviously correct and tested | **PASS** for the ID change. The
+target objects compiled and the compiled-table comparison verified the
+intended match. Physical frequency reads and writes were not tested. |
+| 2. Real user issue or device ID | **PASS** under the explicit device-
+ID clause. The missing match also explains the unavailable driver
+interface. |
+| 3. Serious crash, security, or integrity issue | **FAIL** as a
+serious-bug claim. The device-ID exception independently qualifies the
+patch. |
+| 4. Small and contained | **PASS** — one initializer added in one
+driver file. |
+| 5. No new feature implementation or API | **PASS** — the model uses
+the driver’s existing operations and sysfs attributes. |
+| 6. Applies to the local tree | **PASS** — clean applicability check
+and successful targeted builds. |
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject in path-limited upstream history. `git
-show --format=fuller` confirmed the commit identity, author, committer,
-message, trailers, and blob IDs. |
-| 2 | Compared the supplied blobs and inspected the complete upstream
-patch, both local probes, regulator get/free, component registration,
-and reverse devres teardown. Confirmed the line counts, shared-array
-overwrite, and cleanup ordering. |
-| 3 | Ran bounded `git blame`, file-limited `git log -S`, subject
-searches, recent file history, and author history. Inspected
-`e90c7b456b58a` and `69b626e68207c`. Ancestry checks and tagged source
-confirmed explicit frees in v3.15, managed acquisition in v3.16, and the
-introducing commit in local `HEAD`. |
-| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes.
-Direct web fetches failed, and `b4 -m` encountered HTTP 503. Recovered
-the 61-message archive discussion with `lei`, read the cover letters and
-Keepax reply, and calculated identical patch IDs from both submissions.
-Searched the stable archive separately. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
-to trace both callback registrations, card bind/unbind, I²C dispatch,
-and sibling drivers. |
-| 6 | Checked the HEAD tag, Makefile version, ancestry, file history,
-and upstream-parent diff. Checked the patch against the local index and
-applied it only to a temporary source copy. The tracked checkout
-remained clean. |
-| 7 | Read `MAINTAINERS`, codec Kconfig and Makefile entries, and the
-last 20 path-limited codec commits. |
-| 8 | Checked regulator stubs, consumer allocation, provider reference
-accounting, and sysfs permissions. Built the patched `wm8955.o` against
-this checkout with regulator support enabled for the compile. `nm`
-confirmed references to the real regulator APIs. A host harness using
-both patched probe bodies and mocked kernel calls passed supplier
-deferral, registration ordering, three component probes sharing one
-acquisition, enable failure, and reset-error unwind. |
-| 9 | Compared the results with the checked-out stable rules.
-**Unverified:** physical WM8955 operation after the change, deployment
-frequency of card rebinds, and affected-user count. The decision rests
-on the verified local leak. |
+- **Phase 1.** Located the exact subject on `origin/master`. `git show`
+  verified the SHA, author, body, and four trailers.
+- **Phase 2.** `git show --numstat --patch` verified the single
+  insertion. Read the match macro, both model constants, the matcher,
+  and the initialization return path.
+- **Phase 3.** Ran line-limited `git blame`, path-limited file and
+  author histories, and `git show` on the model-definition and
+  neighboring-ID commits. `git merge-base --is-ancestor` established
+  their presence in `HEAD` and bounded their first releases. Checked
+  both maintainership entries.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants.
+  Read both messages from the saved mbox and checked archive searches
+  for reports, related patches, and stable discussion. The mbox supplied
+  the original thread when direct web retrieval failed.
+- **Phase 5.** Semcode was unavailable. `git grep` and direct source
+  inspection traced the table through module initialization, CPU
+  matching, hotplug setup, per-die registration, sysfs creation, and
+  register access.
+- **Phase 6.** Checked `HEAD`, the Makefile, `.config`, the local table,
+  and related file history. Ran `git apply --check`, then built original
+  and patched objects from temporary copies of `HEAD`. Used `objdump`
+  and `objcopy` to compare the table records. The checkout’s driver
+  files remained clean.
+- **Phase 7.** Read `MAINTAINERS`, driver Kconfig, and the last 20 path-
+  limited subsystem commits to verify scope and activity.
+- **Phase 8.** Checked the hypervisor guard, module-loading capability
+  check, sysfs attribute modes, and frequency-control documentation.
+  `/proc/cpuinfo` identified the test host as AMD. **Unverified:**
+  runtime behavior on rugged Panther Lake and the number of affected
+  installations.
+- **Phase 9.** Checked the six criteria against the local stable rules
+  and the preceding evidence. The deciding facts are the exact missing
+  CPU ID, successful local application and build, and the device-ID
+  exception.
 
 **YES**
 
- sound/soc/codecs/wm8955.c | 24 ++++++++++++------------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ drivers/platform/x86/intel/uncore-frequency/uncore-frequency.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/sound/soc/codecs/wm8955.c b/sound/soc/codecs/wm8955.c
-index d872d4e00529e..e973c79ae1475 100644
---- a/sound/soc/codecs/wm8955.c
-+++ b/sound/soc/codecs/wm8955.c
-@@ -870,17 +870,7 @@ static int wm8955_probe(struct snd_soc_component *component)
- 	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(component);
- 	struct wm8955_priv *wm8955 = snd_soc_component_get_drvdata(component);
- 	struct wm8955_pdata *pdata = dev_get_platdata(component->dev);
--	int ret, i;
--
--	for (i = 0; i < ARRAY_SIZE(wm8955->supplies); i++)
--		wm8955->supplies[i].supply = wm8955_supply_names[i];
--
--	ret = devm_regulator_bulk_get(component->dev, ARRAY_SIZE(wm8955->supplies),
--				 wm8955->supplies);
--	if (ret != 0) {
--		dev_err(component->dev, "Failed to request supplies: %d\n", ret);
--		return ret;
--	}
-+	int ret;
- 
- 	ret = regulator_bulk_enable(ARRAY_SIZE(wm8955->supplies),
- 				    wm8955->supplies);
-@@ -972,7 +962,7 @@ static const struct regmap_config wm8955_regmap = {
- static int wm8955_i2c_probe(struct i2c_client *i2c)
- {
- 	struct wm8955_priv *wm8955;
--	int ret;
-+	int i, ret;
- 
- 	wm8955 = devm_kzalloc(&i2c->dev, sizeof(struct wm8955_priv),
- 			      GFP_KERNEL);
-@@ -989,6 +979,16 @@ static int wm8955_i2c_probe(struct i2c_client *i2c)
- 
- 	i2c_set_clientdata(i2c, wm8955);
- 
-+	for (i = 0; i < ARRAY_SIZE(wm8955->supplies); i++)
-+		wm8955->supplies[i].supply = wm8955_supply_names[i];
-+
-+	ret = devm_regulator_bulk_get(&i2c->dev, ARRAY_SIZE(wm8955->supplies),
-+				      wm8955->supplies);
-+	if (ret != 0) {
-+		dev_err(&i2c->dev, "Failed to request supplies: %d\n", ret);
-+		return ret;
-+	}
-+
- 	ret = devm_snd_soc_register_component(&i2c->dev,
- 			&soc_component_dev_wm8955, &wm8955_dai, 1);
- 
+diff --git a/drivers/platform/x86/intel/uncore-frequency/uncore-frequency.c b/drivers/platform/x86/intel/uncore-frequency/uncore-frequency.c
+index c44e7e38cae25..3602b370177ed 100644
+--- a/drivers/platform/x86/intel/uncore-frequency/uncore-frequency.c
++++ b/drivers/platform/x86/intel/uncore-frequency/uncore-frequency.c
+@@ -257,6 +257,7 @@ static const struct x86_cpu_id intel_uncore_cpu_ids[] = {
+ 	X86_MATCH_VFM(INTEL_ARROWLAKE_H, NULL),
+ 	X86_MATCH_VFM(INTEL_LUNARLAKE_M, NULL),
+ 	X86_MATCH_VFM(INTEL_PANTHERLAKE_L, NULL),
++	X86_MATCH_VFM(INTEL_PANTHERLAKE_R, NULL),
+ 	X86_MATCH_VFM(INTEL_WILDCATLAKE_L, NULL),
+ 	X86_MATCH_VFM(INTEL_NOVALAKE, NULL),
+ 	X86_MATCH_VFM(INTEL_NOVALAKE_L, NULL),
 -- 
 2.53.0
 
