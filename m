@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874502;
-	b=HhIqg6fjsUmowwU0B/BZ65ScypxwtIZTcKyarDa4Byb3VYfcvZ22hAEfS8y0GycByKZy
-	 W/97yIXMCJsBMqNFpM1yJQvuFzd5uxyuo1C7cJOEc9kfj2Kb/YT9WAQ5AUaMJKrJ0/2Mb
-	 Pym9TIYYxRqEc3YTvKF5VvVAq4xqPVPpBkRnEx/sVEj8Ql/Cc/tDlHHVr7sh3qi+6LLeA
-	 0NhsjMKnzg77cvYhBCtewNCg+yPMugjNtggRARyti8ved/A6htT4/pMpfcPSzqdj1r9Na
-	 V4iexYZGDYv2jhwW07t/BUuUAsCnMUEBjRZbvKr3XnHoK6DhRaEDaNL2HTcHmDJp60g==
+	t=1797874504;
+	b=VzhDVqS7uxozgOpzmezDZdBaETYOjIEoQx9fp5L/3dH/IV+q66sTO8V7UFxynWHNz8Yg
+	 ULEKZqC2xwAplNSXnonwZz86M/RSnSYFCm4dNRaxs2wwA14H2wFjmiEB92MBYfrHf6Aw2
+	 YA/3T1cc0YB5QYzsqIiEaBw56b5EmIgIMmL7do4mUfZeY/OvlFgDnfDH69ZfAd6HMlth5
+	 UHGyXBS+YMLmdy+5BQV601vfUQeaQaVehVEiG8rTiPkyhWs9sH58DKF6oI4DdFNgcl9On
+	 Ihnsu8eeWv0HLddJAOf7L18CaBNRepbfznzKSg1J80pA2ncqj6kft100jUCA01X93Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874502;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874504;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=7mf6zMStvySXPxR7uO1zBMLhYcLmr4feyr3+IIEFNLY=;
-	b=EvMp1ntCwUFQ5P7hcSmycUrGR5dwyu2obfnNcpWq47fpVoiuXFnhC9Rjzqddd7NpUgRe
-	 lDKZX46bL2a/boOF78cjCnzYvx1E+loI8uFspJRpZkPRWrULeMcNQ5pI9u57Yb19BX2qc
-	 +ehrhfMIJDscSCe5aYdiNQ6X6f5lqTaymP3YSUIxmokUyDVTyOY8JZ9oTOZSUX9ROT+49
-	 SmQo4VNbj0SijtIAnD46fljO8+GN4/nNscQFxlICY4tDlAbH3SAIOQrM4lRbBuwSU9OXS
-	 T+aG/l6eECE4lxOtyHcXUgkWMrsSmjhn01Sq9akcWtGRSVs+XoXtg+MB+00ZIPYil/A==
+	bh=s8Vad6u+0NEbD1FayfT9nOvwvdh/2Ld6i141VtHKvbo=;
+	b=CNa7hcG4q8LsgfFWB1nUBz3PcmSXQ4ZWz6xsVGNFV8CRpwch+bB9WtuB15zM8TaPW8zU
+	 2OJpejCiwSfo/RBeBP0DUpVRtL1JUki1Qli5N8FVHKXvtJHq3KlRpX0INTV8mQczvwBpx
+	 i2LKkWS/dnrDy4NvS+PYOszYh5uAksgeajoyzUowcWcmLJLtMKwgoPAZD1WQB5isL+pPJ
+	 OXZYpC8+n3xtIT9qXSc2EQGFTalgF9bwBCLSb+YA7Ba8IKkXrZsqMt2pEvaDEaTYPjlV1
+	 TonBhOWQeF+FCyOcGwrp6vyRoP5T/NyyUdvhSLrk4gsCt1aJ0Ff4H1vawSGVG4zFnUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rby4LkdC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hxxJQ8qn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4F1A60AA82A;
-	Mon, 21 Dec 2026 17:35:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BC1060A92F7;
+	Mon, 21 Dec 2026 17:35:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rby4LkdC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9856D1F000D9;
-	Mon, 21 Dec 2026 17:35:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hxxJQ8qn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22DDF1F000E8;
+	Mon, 21 Dec 2026 17:35:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874502;
-	bh=7mf6zMStvySXPxR7uO1zBMLhYcLmr4feyr3+IIEFNLY=;
+	s=k20260515; t=1797874504;
+	bh=s8Vad6u+0NEbD1FayfT9nOvwvdh/2Ld6i141VtHKvbo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Rby4LkdCFX8woYaunnCwl3akyAKfsVWCmj7pK1+fvV5mr0Mds6xEnjtR2TIbKyz9a
-	 KbjKdFbjloaiiNbH2RGcbyr/ABWAQVi8CfRsT4r+PhSsP9s08hfOV2f9B107HxVwyb
-	 qLnLJV05TzFqejXYNO8CW8QYQ8W7DY1i2LROoLqHV/KZJv2U++S7F9tfTG00F+RQpV
-	 uttPvchxG87D4W8r1HfDnladYiTKPZO12B+oroj/8mB6TZ/Jv5C598lFaqc9hdz2YS
-	 6Qt1e/V+Z4CVse3oGtY/1Rf0kLARIKKO83CzkAggeVM9dnVsjVdr1lgyXGaRHZxd3w
-	 KLFn8OiQ3roXA==
+	b=hxxJQ8qnXPP5wTjQZ8izXJoD0w3Uz3s2K2N2SMaO59TxVwV4oqDRVDu9EefZb5NK+
+	 rMpkz2fGk+tfWLTAXDyRgz0Y8p/nREn30aJrXhasJhbOehLhphXJMZrcN0rBuauvmB
+	 UcZT66FvlhK8sAM6IkyNGFEYg6d5iJIxl44yFW9fuY+b4gdcJYA6tsxS9t72ffSKcT
+	 2w/qAc+l1krkXKb0F/tufNvxCgLKFOeLDl0K42OKELkUVM0Mrv+ss6WLogqt0ym8hh
+	 H+M6rdmpxWLBkPuIulwKW1eahf/8xKkMtTSiSeczrow/SxiCv2ViFZAhK9VXt7VldY
+	 /SMx2J3O1rzig==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alexander Selishchev <alexanderselishchev@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Disha Goel <disgoel@linux.ibm.com>,
+	Yeswanth Krishna <yeswanth@linux.ibm.com>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: hda/realtek: Add mute LED quirk for HP Pavilion 14-dv0xxx
-Date: Mon, 21 Dec 2026 12:00:19 -0500
-Message-ID: <20261221171316.1184659-704-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] selftests/filesystems: skip listxattr kernfs test if xattrs are present
+Date: Mon, 21 Dec 2026 12:00:20 -0500
+Message-ID: <20261221171316.1184659-705-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,316 +71,338 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Alexander Selishchev <alexanderselishchev@gmail.com>
+From: Disha Goel <disgoel@linux.ibm.com>
 
-[ Upstream commit 8e7597b1fdca4ebb8cd95d840b83070c6b65f4d0 ]
+[ Upstream commit f8f42dbbb9c6056a8ce50942ceb242c46cf91815 ]
 
-Add a SND_PCI_QUIRK entry for HP Pavilion 14-dv0xxx (PCI SSID
-103c:87c9) with ALC287_FIXUP_HP_GPIO_LED to enable the mute LED.
+kernfs_test assumes that flistxattr() on /sys/kernel/warn_count always
+returns an empty list. However, systems with SELinux enabled may expose
+security.selinux xattr via listxattr() during policy load, which makes
+the test fail even though kernfs is behaving correctly.
 
-Signed-off-by: Alexander Selishchev <alexanderselishchev@gmail.com>
-Link: https://patch.msgid.link/20261128215544.7127-1-alexanderselishchev@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Skip the xattr content check if any xattrs are present, while still
+verifying that flistxattr() succeeds (returns >= 0) on a kernfs file.
+The existing user.foo getxattr check remains unchanged.
+
+This avoids false failures on SELinux-enabled systems while preserving
+the original purpose of the test.
+
+Tested-by: Yeswanth Krishna <yeswanth@linux.ibm.com>
+Signed-off-by: Disha Goel <disgoel@linux.ibm.com>
+Link: https://patch.msgid.link/20260803150837.91604-1-disgoel@linux.ibm.com
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The mute LED on the HP Pavilion 14-dv0xxx stays off because PCI
-subsystem ID `103c:87c9` is missing from the Realtek quirk table. This
-tree is Linux 7.3.6, and that table, the `ALC287_FIXUP_HP_GPIO_LED`
-fixup, and the neighboring HP entries are already present. One new table
-line is enough.
+The `kernfs_listxattr` selftest in this tree treats any `listxattr()`
+result on `/sys/kernel/warn_count` as a failure. On a system with
+SELinux loaded, that call correctly returns `security.selinux`, so the
+test fails even though kernfs is behaving as designed. The change only
+adjusts the test.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1:** Record: [ALSA: hda/realtek] [Add] [mute LED quirk for HP
-Pavilion 14-dv0xxx, PCI SSID `103c:87c9`, fixup
-`ALC287_FIXUP_HP_GPIO_LED`].
+**Step 1.1:** Record: [selftests/filesystems] [skip] [do not require an
+empty `listxattr()` result on a kernfs file when any xattr is present].
 
-**Step 1.2:** Record:
-- No `Fixes:` tag (expected for this review).
-- No `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`, or `Cc:
-  stable`.
-- `Link: https://patch.msgid.link/20261128215544.7127-1-
-  alexanderselishchev@gmail.com`
-- `Signed-off-by: Alexander Selishchev <alexanderselishchev@gmail.com>`
-- `Signed-off-by: Takashi Iwai <tiwai@suse.de>` (ALSA maintainer,
-  applied the patch)
+**Step 1.2:** Record: Tested-by: Yeswanth Krishna
+<yeswanth@linux.ibm.com>. Signed-off-by: Disha Goel
+<disgoel@linux.ibm.com>. Link:
+https://patch.msgid.link/20260803150837.91604-1-disgoel@linux.ibm.com.
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>. No
+Fixes:, Reported-by:, Cc: stable, or Reviewed-by in the committed text.
+The original submission subject was `[PATCH v3 2/2]`.
 
-**Step 1.3:** Record: The Pavilion 14-dv0xxx mute LED is not wired up.
-The failure is a dark mute LED, not a crash. The root cause is a missing
-quirk entry. No kernel version is named in the message. The author
-explains the fix (bind that SSID to the existing GPIO LED fixup). The
-on-hardware test note is in the mailing-list copy, below the `---` line,
-so it is not in the committed message.
+**Step 1.3:** Record: `kernfs_test` assumes
+`flistxattr("/sys/kernel/warn_count")` is always 0. With SELinux loaded,
+`security.selinux` shows up in `listxattr()` and the assertion fails
+while kernfs is correct. Symptom is a false kselftest failure, not a
+kernel oops or data error. The fix still requires `flistxattr()` to
+return `>= 0`, skips the empty-list check when the length is positive,
+and leaves the `user.foo` / `ENODATA` getxattr test alone.
 
-**Step 1.4:** Record: This is a hardware quirk, not a disguised cleanup.
-The subject matches the diff.
+**Step 1.4:** Record: This is a real test bug, not a disguised kernel
+fix. The kernel path is behaving as written.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1:** Record: `sound/hda/codecs/realtek/alc269.c`, +1 line,
-inside `alc269_fixup_tbl[]`. Single-file, one-line quirk addition.
+**Step 2.1:** Record: One file,
+`tools/testing/selftests/filesystems/kernfs_test.c`, about +14/−2 in
+`TEST(kernfs_listxattr)`. `TEST(kernfs_getxattr)` is untouched. Single-
+file test change.
 
-**Step 2.2:** Record: Before, `103c:87c8` is followed directly by
-`103c:87cb` / `103c:87cc`, all three using `ALC287_FIXUP_HP_GPIO_LED`.
-After, `103c:87c9` ("HP Pavilion 14-dv0xxx") is inserted with that same
-fixup. This runs at codec probe when the PCI subsystem ID matches. Other
-IDs are unchanged.
+**Step 2.2:** Record: Before, `ASSERT_EQ(flistxattr(fd, NULL, 0), 0)`
+fails whenever the size query is non-zero. After, a negative return
+still fails, a zero return still means “no names,” and a positive return
+closes the fd and `SKIP()`s. The empty-list check remains for the no-
+xattr case.
 
-**Step 2.3:** Record: Hardware quirk. `SND_PCI_QUIRK` matches vendor and
-device with `subdevice_mask` `0xffff` (`include/sound/core.h`).
-`alc269_probe()` calls `snd_hda_pick_fixup()` on `alc269_fixup_tbl`
-first. `snd_hda_pick_fixup()` returns immediately once `codec->fixup_id`
-is set, so this exact SSID wins over the later vendor-wide HP entry
-`ALC269_FIXUP_HP_MUTE_LED`. That vendor fallback only programs a VREF
-mute LED when a DMI string `HP_Mute_LED_%d_%x` names a pin in
-`0x0a`–`0x0f`. This model uses GPIO bit `0x10`:
-`alc287_fixup_hp_gpio_led()` calls `alc_fixup_hp_gpio_led(codec, action,
-0x10, 0)`. There is no `SND_PCI_QUIRK_MASK(0x103c, ...)` in this file,
-so no earlier mask swallows `0x87c9`. The same GPIO fixup is already
-used for the adjacent Pavilion IDs and for `103c:8987` ("HP Pavilion
-14-dv1001TU").
+**Step 2.3:** Record: [test logic] The size query is wrong for LSM-
+synthesized names. `kernfs_iop_listxattr()` calls `simple_xattr_list()`,
+which calls `security_inode_listsecurity()`.
+`selinux_inode_listsecurity()` adds `XATTR_NAME_SELINUX` once
+`selinux_initialized()` is true. With a NULL buffer, `xattr_list_one()`
+does not return `-ERANGE`; it subtracts `strlen("security.selinux")+1`
+from the remaining size, and `simple_xattr_list()` returns that positive
+length (17). The old assertion then fails. Smack’s
+`smack_inode_listsecurity()` lists `XATTR_NAME_SMACK` the same way.
 
-**Step 2.4:** Record: Obviously correct and minimal. It does not add a
-fixup function, pin table, or API. The only machines affected are those
-with PCI SSID `103c:87c9`. The fixup is not chained and does not
-retarget pins, so playback paths stay on the generic parser. Regression
-risk is limited to that one SSID, and the submitter tested mute-LED
-toggling on that hardware.
+**Step 2.4:** Record: The change is obvious and limited to the test. On
+the skip path the fd is closed before `SKIP()`. Non-LSM hosts still
+require a zero-length list. The skip is broader than “only
+`security.selinux`”: any positive length skips the name check, so an
+unexpected kernfs xattr would also be skipped. That is the v3 behavior
+Ojaswin Mujoo asked for, replacing a v2 allowlist. No kernel API or
+locking change, so no runtime regression.
 
 ## Phase 3: Git history
 
-**Step 3.1:** Record: At tag `v7.3.6`, `0x87c8` is at line 7608 and
-`0x87cb` at line 7609; `0x87c9` is absent. `ALC287_FIXUP_HP_GPIO_LED` is
-present (enum, fixup entry, and `alc287_fixup_hp_gpio_led()`). Those
-lines were brought into this file by `aeeb85f26c3bb` ("ALSA: hda: Split
-Realtek HD-audio codec driver", Takashi Iwai, 2025-07-09). The missing
-SSID is the bug, and it is still missing on the 7.3.6 base.
+**Step 3.1:** Record: `git blame` shows the assertion comes from
+`70619d40e8307` (“selftests/kernfs: test xattr retrieval”, Christian
+Brauner, 2025-07-02). `git merge-base --is-ancestor 70619d40e8307 HEAD`
+is true. It is in v7.3 (2026-10-18) and still present at v7.3.6. A later
+commit, `e6fbd1759c9ec`, only centralized kselftest includes and did not
+change this assertion.
 
-**Step 3.2:** Record: No `Fixes:` tag. Not applicable. The behavior
-being corrected is the lack of an entry, not a single bad commit.
+**Step 3.2:** Record: No Fixes: tag. The introducing commit is
+`70619d40e8307`, and it is in this tree. No later commit in this tree
+changes the assertion.
 
-**Step 3.3:** Record: Recent history of `alc269.c` is a long series of
-one-line HP/ASUS/Lenovo mute-LED quirks using existing fixups. This
-change is standalone. No prerequisite patch is named, and none is
-required: the fixup and the insertion point already exist at `v7.3.6`.
+**Step 3.3:** Record: Recent `tools/testing/selftests/filesystems/`
+history is unrelated mount and idmap tests. The lore series is two
+patches. Patch 1/2 only moves `file_stressor` into its own directory.
+This tree has no `filesystems/file_stressor/` directory, and this diff
+does not need that move.
 
-**Step 3.4:** Record: Alexander Selishchev has this one commit under
-`sound/hda/codecs/realtek/alc269.c`. Takashi Iwai, the subsystem
-maintainer, applied it.
+**Step 3.4:** Record: Author is Disha Goel (IBM), not the VFS
+maintainer. Christian Brauner wrote the original test and applied this
+fix. Ojaswin Mujoo reviewed v3.
 
-**Step 3.5:** Record: No dependency on a new helper. `ALC287` is already
-a bound codec ID (`HDA_CODEC_ID(0x10ec0287, "ALC287")`). The patch can
-apply on its own.
+**Step 3.5:** Record: No kernel prerequisite. `SKIP()` already exists in
+`tools/testing/selftests/kselftest_harness.h`. `/sys/kernel/warn_count`
+is the read-only `warn_count` attribute in `kernel/panic.c`. The patch
+context matches the current file.
 
 ## Phase 4: Mailing list
 
-**Step 4.1:** Record: `b4 dig` matched upstream
-`8e7597b1fdca4ebb8cd95d840b83070c6b65f4d0` to patch-id
-`441bed9b55892c9e00bdbefff0447c22bf99b0e5`.
-- v2: https://patch.msgid.link/20261128215544.7127-1-
-  alexanderselishchev@gmail.com (2026-11-29)
-- v1 is cited from v2: https://lore.kernel.org/all/20261128211455.6085-
-  1-alexanderselishchev@gmail.com
-- v2 changelog: only adds the missing `Signed-off-by` requested in
-  review. The diff is unchanged (same patch-id).
-- Below the cut: "Tested on HP Pavilion Laptop 14-dv0087ur: mute LED
-  toggles correctly with the F5/mute key."
-- Takashi Iwai replied on 2026-12-01: "Applied now. Thanks." No NAKs or
-  code changes requested.
+**Step 4.1:** Record: The commit is not in this checkout, so `b4 dig -c
+<sha>` cannot be aimed at it. The Link message-id is https://lore.kernel
+.org/all/20260803150837.91604-1-disgoel@linux.ibm.com/ (v3, 2026-08-03).
+v2 (2026-05-21, `20260521101758.14639-2-disgoel@linux.ibm.com`)
+allowlisted `security.selinux`. v3 skips whenever any xattr is present,
+as Ojaswin requested. On 2026-09-20 Ojaswin replied “looks good now” and
+offered Reviewed-by. No NAK. No Cc: stable in the thread. On 2026-08-31
+Brauner had applied the v2 series to `vfs-7.4.misc` (`cc87d0a97bc0`);
+Disha pointed out that v3 had superseded patch 2/2. The commit under
+review is the v3 diff plus Brauner’s sign-off. The mainline SHA is not
+in this tree.
 
-**Step 4.2:** Record: Recipients were Takashi Iwai (`tiwai@suse.de`),
-`alsa-devel@alsa-project.org`, and `linux-sound@vger.kernel.org`. The
-maintainer applied the patch.
+**Step 4.2:** Record: To: shuah@kernel.org. Cc: brauner, cyphar,
+amir73il, jack, ojaswin, yeswanth, linux-kselftest, linux-kernel.
+Kselftest maintainer and the VFS maintainer were on the mail. The
+explicit review reply is from Ojaswin Mujoo.
 
-**Step 4.3:** Record: No separate bugzilla or syzbot report. The report
-is the patch itself, from the owner of a 14-dv0087ur, with a positive
-on-device test.
+**Step 4.3:** Record: No bugzilla or syzbot report. The failure is
+described by the author and confirmed by Tested-by on an IBM system. The
+mechanism matches `selinux_inode_listsecurity()` in this tree.
 
-**Step 4.4:** Record: Single patch, not a series. v1 and v2 are the same
-one-line change.
+**Step 4.4:** Record: Patch 1/2 is an unrelated timeout/layout change
+for `file_stressor`. This patch stands alone.
 
-**Step 4.5:** Record: A lore stable search was not readable (HTTP 403).
-No stable nomination or rejection was found in the linux-sound thread.
-UNVERIFIED whether the stable list discussed it.
+**Step 4.5:** Record: No stable-list thread for this subject (lore
+stable search returned nothing useful). Absence of a stable nomination
+is expected for this review.
 
 ## Phase 5: Code semantic analysis
 
-**Step 5.1:** Record: No function body changes. Data added to
-`alc269_fixup_tbl`. The runtime path is `alc269_probe()` →
-`snd_hda_pick_fixup()` → `alc287_fixup_hp_gpio_led()` →
-`alc_fixup_hp_gpio_led()`.
+**Step 5.1:** Record: Only userspace `TEST(kernfs_listxattr)` in
+`kernfs_test.c`. No kernel function is modified.
 
-**Step 5.2:** Record: `alc269_fixup_tbl` is used only from
-`alc269_probe()` (`alc269.c:9733`). `alc269_probe` is `.probe` of
-`alc269_codec_ops` for the ALC215–ALC287 family, including ALC287. That
-probe runs when the HDA codec driver binds. After probe, mute toggles
-call `gpio_mute_led_set` through the LED class device registered by
-`alc_fixup_hp_gpio_led()`.
+**Step 5.2:** Record: The test is run by the kselftest harness
+(`TEST_HARNESS_MAIN`), not by a syscall or interrupt path. It opens
+`/sys/kernel/warn_count` and calls `flistxattr()`.
 
-**Step 5.3:** Record: `alc_fixup_hp_gpio_led()`
-(`sound/hda/codecs/realtek/realtek.c`) calls `alc_fixup_gpio()` and, on
-`HDA_FIXUP_ACT_PRE_PROBE`, `snd_hda_gen_add_mute_led_cdev()` when the
-mute mask is non-zero. The mic-mute mask passed here is 0, so no mic-
-mute LED is registered.
+**Step 5.3:** Record: Kernel side, unchanged: `vfs_listxattr()` →
+`kernfs_iop_listxattr()` → `simple_xattr_list()` →
+`security_inode_listsecurity()` → `selinux_inode_listsecurity()` /
+`smack_inode_listsecurity()`.
 
-**Step 5.4:** Record: Reachable on machines whose HDA codec is driven by
-this driver and whose PCI subsystem ID is `103c:87c9`. That is the
-Pavilion 14-dv0xxx. It is not a general syscall path. The user-visible
-effect is the mute key and the mute control updating the LED.
+**Step 5.4:** Record: A user hits this only by running `kernfs_test`. It
+is not reachable from normal workloads. The false failure happens on
+ordinary SELinux policy load, which is the common enterprise
+configuration, and also under Smack.
 
-**Step 5.5:** Record: The same `ALC287_FIXUP_HP_GPIO_LED` entry is
-already used for many HP Pavilion SSIDs in this file, including `87c8`,
-`87cb`, `87cc`, and `8987` (14-dv1001TU). `0x87c9` appears only in the
-new line.
+**Step 5.5:** Record: `kernfs_getxattr` still expects `fgetxattr(...,
+"user.foo")` to return `ENODATA`. That check is still valid, because the
+LSM name is not `user.foo`. No sibling test in this file has the same
+empty-list assumption.
 
 ## Phase 6: This tree
 
-**Step 6.1:** Record: `git describe HEAD` is
-`v7.3.6-9106-gd1461b6bd0c5b`. Makefile is `VERSION=7`, `PATCHLEVEL=3`,
-`SUBLEVEL=6`. `sound/hda/codecs/realtek/alc269.c` exists at `v7.3.6`.
-`git grep 0x87c9 v7.3.6 -- sound/hda/codecs/realtek/alc269.c` finds
-nothing. The fixup and the `87c8`/`87cb` neighbors are in that tag. This
-tree has the bug.
+**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (VERSION 7,
+PATCHLEVEL 3, SUBLEVEL 6). The buggy assertion is at
+`tools/testing/selftests/filesystems/kernfs_test.c:20`. The bug has been
+in the tree since the test was added in July 2025.
 
-**Step 6.2:** Record: Clean apply. The insertion context (`87c8`
-immediately followed by `87cb`) is the same at `v7.3.6`. No rework.
+**Step 6.2:** Record: Clean apply. The pre-image matches this file,
+including the harness and `wrappers.h` includes. `SKIP()` is already
+defined.
 
-**Step 6.3:** Record: No other entry for `103c:87c9` in `sound/hda`.
-Upstream `8e7597b1fdca4ebb8cd95d840b83070c6b65f4d0` is not an ancestor
-of HEAD (`git merge-base --is-ancestor` exit 1). The 7.3.6 base does not
-already contain this fix.
+**Step 6.3:** Record: `git log --oneline --
+tools/testing/selftests/filesystems/kernfs_test.c` shows only the
+original test and the include centralization. Nothing in this tree
+already skips or allowlists the LSM xattr.
 
 ## Phase 7: Subsystem
 
-**Step 7.1:** Record: ALSA HDA Realtek codec driver
-(`sound/hda/codecs/realtek/`). Criticality: IMPORTANT for users of that
-laptop, peripheral for everyone else. Audio still plays; the indicator
-does not.
+**Step 7.1:** Record: [kselftest / VFS test] [PERIPHERAL]. It does not
+run in the kernel. It matters to anyone using kselftests to validate
+this tree, including SELinux distro CI.
 
-**Step 7.2:** Record: The file is actively receiving one-line quirk
-additions. The quirk mechanism itself is long-standing (GPIO LED helpers
-predate the 2025 file split).
+**Step 7.2:** Record: `tools/testing/selftests/filesystems/` is active.
+This 7.3.y series already carries selftest expectation fixes (for
+example `b808e1141a5b2`, a false failure in an overlay selftest, also
+reported by Disha Goel).
 
 ## Phase 8: Impact and risk
 
-**Step 8.1:** Record: Driver-specific and machine-specific. Only HP
-Pavilion 14-dv0xxx with PCI SSID `103c:87c9`, confirmed on the
-14-dv0087ur.
+**Step 8.1:** Record: Test-suite only. Production kernels do not execute
+this file. Affected users are people and CI jobs that run `kernfs_test`
+with an LSM that lists a security xattr. SELinux after policy load is
+the reported case.
 
-**Step 8.2:** Record: Every boot of that laptop probes the codec and
-misses the GPIO LED setup. Mute-key and mixer mute then leave the LED
-unchanged. Not an unprivileged security trigger.
+**Step 8.2:** Record: Trigger is deterministic, not a race: run the test
+on a host where `selinux_initialized()` is true. Unprivileged users
+cannot crash the kernel through this. They can only see a failed
+selftest.
 
-**Step 8.3:** Record: Mute LED does not track mute state. Severity for
-stable is the hardware-quirk class in `Documentation/process/stable-
-kernel-rules.rst` (a real bug that bothers people; hardware quirks are
-explicitly accepted). It is not a panic, leak, or data corruption.
+**Step 8.3:** Record: Failure mode is a false kselftest failure.
+Severity for a running system is LOW. Severity for validating this
+stable tree on SELinux is real: the test cannot pass on the
+configuration enterprise kernels actually use.
 
-**Step 8.4:** Record: Benefit is high for owners of this laptop and
-matches a pattern already shipped for the surrounding HP SSIDs. Risk is
-very low: one line, existing fixup, exact SSID match, maintainer-
-applied, tested on the hardware. Benefit outweighs risk.
+**Step 8.4:** Record: Benefit is confined to kselftest results; it
+removes a false failure and keeps the success and `user.foo` checks.
+Risk is very low: one test function, no kernel code, and the no-xattr
+path is unchanged. Benefit outweighs risk for a tree that already ships
+this test.
 
 ## Phase 9: Synthesis
 
-**Step 9.1:** Record:
-- For: real user-visible hardware bug; existing fixup; one line; tested
-  on a 14-dv0087ur; applied by the ALSA maintainer; stable rules list
-  hardware quirks; the 7.3.6 tree has the table and the fixup and lacks
-  this SSID; context applies cleanly.
-- Against: no crash, corruption, or security impact; effect is limited
-  to one laptop family. That is the normal scope of an HDA quirk, not a
-  reason to exclude it.
-- Unresolved: stable-list search returned HTTP 403, so a prior stable
-  discussion could not be checked. Nothing in the linux-sound thread
-  argues against backporting.
+**Step 9.1:** For: the false failure is explained by code in this tree;
+the test and the bug are present in v7.3.6; the fix is small, tested,
+and reviewed; it applies cleanly; patch 1/2 is not required; runtime
+risk is none. Against: it does not fix a crash, leak, corruption, or
+security bug in the kernel, and on LSM systems it no longer checks the
+xattr names, only that `listxattr()` succeeds. Unresolved: the mainline
+commit SHA is not in this checkout. The v3 diff and Brauner sign-off
+were verified against lore and the provided commit text.
 
-**Step 9.2:** Stable rules checklist:
-1. Obviously correct and tested? PASS. One existing-fixup entry;
-   submitter tested mute-LED toggle; maintainer applied it.
-2. Fixes a real bug that affects users? PASS. Mute LED stays off on this
-   Pavilion.
-3. Important issue? PASS. Hardware quirk, named in `stable-kernel-
-   rules.rst`.
-4. Small and contained? PASS. +1 line in one table.
-5. No new features or APIs? PASS. No new fixup, sysfs, or module
-   parameter.
-6. Can apply to this tree? PASS. `v7.3.6` has the file, the fixup, and
-   the adjacent entries, and does not have `0x87c9`.
+**Step 9.2:**
+1. Obviously correct and tested? PASS. Tested-by plus a positive review;
+   the size-query path was checked against `simple_xattr_list()` and
+   `xattr_list_one()`.
+2. Fixes a real bug that affects users? PASS for kselftest users on
+   SELinux/Smack. The kernel behavior is not the bug.
+3. Important issue? PASS as a false failure of a test this tree ships.
+   It is not a crash, deadlock, or corruption bug.
+4. Small and contained? PASS. One function, well under 100 lines.
+5. No new features or APIs? PASS.
+6. Can apply to this tree? PASS. The pre-image matches v7.3.6.
 
-**Step 9.3:** Record: Hardware quirk for an existing driver. This is an
-accepted stable exception.
+**Step 9.3:** Record: Not a device ID, quirk, DT update, build fix, or
+documentation fix. It is a selftest false-failure fix for code that
+already exists here.
 
-**Step 9.4:** The 7.3.6 tree should get this commit. It turns on the
-mute LED for one known laptop by reusing a fixup that adjacent HP
-Pavilion IDs already use.
+**Step 9.4:** Backport it. v7.3.6 contains the test that fails on a
+normal SELinux boot, the cause is the LSM `listsecurity` hook, and the
+repair does not touch the kernel. Leaving the assertion in place makes
+`kernfs_listxattr` fail on the systems most likely to run this stable
+tree’s selftests.
 
 Verification:
-- [Phase 1] Parsed subject and tags from the commit message: Link to
-  msgid `20261128215544.7127-1-alexanderselishchev@gmail.com`; SOBs from
-  Selishchev and Takashi Iwai; no Fixes, Reported-by, or Cc: stable.
-- [Phase 2] Diff is one added `SND_PCI_QUIRK(0x103c, 0x87c9, "HP
-  Pavilion 14-dv0xxx", ALC287_FIXUP_HP_GPIO_LED)` in `alc269_fixup_tbl`.
-- [Phase 2] `include/sound/core.h`: `SND_PCI_QUIRK` uses
-  `subdevice_mask` `0xffff`.
-- [Phase 2] `snd_hda_pick_fixup()` returns if `fixup_id` is already set;
-  the SSID table is consulted before `alc269_fixup_vendor_tbl`.
-- [Phase 2] Vendor fallback is `SND_PCI_QUIRK_VENDOR(0x103c, "HP",
-  ALC269_FIXUP_HP_MUTE_LED)`, which only handles a DMI
-  `HP_Mute_LED_%d_%x` VREF pin.
-- [Phase 2] `alc287_fixup_hp_gpio_led()` calls
-  `alc_fixup_hp_gpio_led(codec, action, 0x10, 0)`.
-- [Phase 2] No `SND_PCI_QUIRK_MASK(0x103c` in `alc269.c`. `0x87c9`
-  appears only on the new line.
-- [Phase 3] `v7.3.6` grep: fixup present at lines 4326 and 6440;
-  `87c8`/`87cb`/`87cc` present; `0x87c9` absent.
-- [Phase 3] `git blame` on the current file attributes the GPIO helper
-  block to `aeeb85f26c3bb` (2025-07-09 file split). No `Fixes:` tag to
-  follow.
-- [Phase 3] `git log --oneline -30 -- sound/hda/codecs/realtek/alc269.c`
-  shows sibling one-line LED quirks. Author log under that path shows
-  only this commit.
-- [Phase 5] `alc269_fixup_tbl` referenced only from `alc269_probe()`;
-  ops `.probe = alc269_probe`; `HDA_CODEC_ID(0x10ec0287, "ALC287")`
-  present.
-- [Phase 6] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`; Makefile
-  `7.3.6`. `git merge-base --is-ancestor
-  8e7597b1fdca4ebb8cd95d840b83070c6b65f4d0 HEAD` exit 1. Adjacent lines
-  at `v7.3.6` match the hunk context.
-- [Phase 4] `b4 dig -c 8e7597b1fdca` found v2 and saved the thread. v2
-  states the 14-dv0087ur test. Takashi Iwai: "Applied now."
-- [Phase 4] `b4 dig -a` shows v2 (2026-11-29); v2 changelog says v1 only
-  lacked `Signed-off-by`. `b4 dig -w` lists tiwai, alsa-devel, linux-
-  sound.
-- [Phase 4] WebFetch of lore returned 403; curl of the stable search
-  also returned 403. Stable-list discussion UNVERIFIED.
-- [Phase 7–8] Failure mode confirmed from the fixup code and the
-  submitter's test note: mute LED does not toggle until this SSID is
-  bound to the GPIO fixup.
-- [Phase 9] `Documentation/process/stable-kernel-rules.rst` lines 15–20:
-  real bugs that bother people, including a hardware quirk, and patches
-  must be obviously correct, tested, and not bigger than 100 lines.
+- [Phase 1] Parsed the provided tags: Tested-by Yeswanth Krishna, SOB
+  Disha Goel, Link message-id
+  `20260803150837.91604-1-disgoel@linux.ibm.com`, SOB Christian Brauner.
+  No Fixes:, Reported-by:, or Cc: stable.
+- [Phase 2] Diff is only `TEST(kernfs_listxattr)` in `kernfs_test.c`:
+  `ASSERT_EQ(..., 0)` becomes `ASSERT_GE(len, 0)` plus `SKIP()` when
+  `len > 0`.
+- [Phase 2] `fs/kernfs/inode.c` `kernfs_iop_listxattr()` calls
+  `simple_xattr_list()`. `fs/xattr.c` `simple_xattr_list()` calls
+  `security_inode_listsecurity()`. `security/selinux/hooks.c`
+  `selinux_inode_listsecurity()` lists `XATTR_NAME_SELINUX` when
+  `selinux_initialized()` is true. `xattr_list_one()` with a NULL buffer
+  subtracts the name length and returns 0, so the size query becomes
+  positive. `smack_inode_listsecurity()` lists `XATTR_NAME_SMACK`
+  unconditionally.
+- [Phase 3] `git blame` and `git show 70619d40e8307`: assertion added
+  2025-07-02. `git merge-base --is-ancestor 70619d40e8307 HEAD`
+  succeeded. `git describe --contains` names `vfs-6.17-rc1.bpf^0`. No
+  Fixes: target to show.
+- [Phase 3] `git log --oneline -20 --
+  tools/testing/selftests/filesystems/kernfs_test.c`: only
+  `e6fbd1759c9ec` and `70619d40e8307`. `file_stressor/` is absent.
+- [Phase 4] Fetched lore raw for
+  `20260803150837.91604-1-disgoel@linux.ibm.com` (v3 skip) and the v2
+  allowlist `20260521101758.14639-2-disgoel@linux.ibm.com`. Ojaswin’s
+  2026-09-20 reply offers Reviewed-by. Brauner’s 2026-08-31 mail applied
+  v2 to `vfs-7.4.misc`; Disha noted v3 should replace it. No stable
+  nomination and no NAK.
+- [Phase 4] `b4 dig` was run on `70619d40e8307` only; it did not match
+  that parent commit. The candidate itself is not in this git tree, so
+  it was traced by message-id.
+- [Phase 5] Callers are the kselftest harness only.
+  `/sys/kernel/warn_count` is `__ATTR_RO(warn_count)` in
+  `kernel/panic.c`.
+- [Phase 6] `git describe HEAD` is `v7.3.6`. Current `kernfs_test.c`
+  still has `ASSERT_EQ(flistxattr(fd, NULL, 0), 0)`. `SKIP()` is defined
+  in `kselftest_harness.h` and sets `KSFT_SKIP`.
+- [Phase 7] `git log v7.3..HEAD` includes selftest fixes such as
+  `b808e1141a5b2` (false overlay mountinfo expectations).
+- [Phase 8] Failure mode verified as a wrong test assertion, not a
+  kernel fault.
+- UNVERIFIED: the final mainline SHA. This checkout stops at v7.3.6 and
+  does not contain the applied v3 commit.
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 1 +
- 1 file changed, 1 insertion(+)
+ .../testing/selftests/filesystems/kernfs_test.c  | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 883a1afb7863f..c2c4e3bfb1412 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -7810,6 +7810,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x103c, 0x87b2, "HP Pavilion Gaming Laptop 15-ec1xxx", ALC285_FIXUP_HP_MUTE_LED),
- 	SND_PCI_QUIRK(0x103c, 0x87b7, "HP Laptop 14-fq0xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
- 	SND_PCI_QUIRK(0x103c, 0x87c8, "HP", ALC287_FIXUP_HP_GPIO_LED),
-+	SND_PCI_QUIRK(0x103c, 0x87c9, "HP Pavilion 14-dv0xxx", ALC287_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x87cb, "HP Pavilion 15-eg0xxx", ALC287_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x87cc, "HP Pavilion 15-eg0xxx", ALC287_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x87d3, "HP Laptop 15-gw0xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
+diff --git a/tools/testing/selftests/filesystems/kernfs_test.c b/tools/testing/selftests/filesystems/kernfs_test.c
+index 84c2b910a60db..ca13646c93281 100644
+--- a/tools/testing/selftests/filesystems/kernfs_test.c
++++ b/tools/testing/selftests/filesystems/kernfs_test.c
+@@ -12,12 +12,24 @@
+ 
+ TEST(kernfs_listxattr)
+ {
++	ssize_t len;
+ 	int fd;
+ 
+-	/* Read-only file that can never have any extended attributes set. */
++	/* Read-only file that can never have any extended attributes set.
++	 * However, on systems with SELinux enabled, security.selinux xattr
++	 * may be present. Skip the content check if any xattrs are found.
++	 */
+ 	fd = open("/sys/kernel/warn_count", O_RDONLY | O_CLOEXEC);
+ 	ASSERT_GE(fd, 0);
+-	ASSERT_EQ(flistxattr(fd, NULL, 0), 0);
++
++	len = flistxattr(fd, NULL, 0);
++	ASSERT_GE(len, 0);
++
++	if (len > 0) {
++		close(fd);
++		SKIP(return, "xattrs present on /sys/kernel/warn_count, skipping xattr content check");
++	}
++
+ 	EXPECT_EQ(close(fd), 0);
+ }
+ 
 -- 
 2.53.0
 
