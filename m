@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870017;
-	b=T91uqB+iRcKKCtWgx87u8Cf1/QMDifwwZPzYc39wxnw6pN2K7zHI3sEg9KKlgnz4yT5+
-	 7N8/Tg0rF5vyYvKuoSqYCYof154vdjqUTajR3RqF4czMTdWLLC2OpcLVhBzEkPuidl9wg
-	 HflMgGEQsfEIeutveDlr1dlF20C4YYMvBh5DaJqXIT6wHwUAv4iHgCx8aTCsQNrunwkh3
-	 EFpSus3fuENoZzGDYPDHgqfWlWTwlxmFVEFmcoiqueKEf1NI5Qg+4IFbuGKRX7YID6iub
-	 XFsM7RNCUDhGbSwXrg3nuFzDTAxJUQBihc1K7sASFKWBwVwOQwqbOku50lep+FvH8Yg==
+	t=1797870020;
+	b=kRCn9O3XWLkYQH4lW+dx+s4sEGAtgUxYYz6q2hG73+f3jNUpmjjKrSw8zrTe+1YIF7qr
+	 JUbnG/xd3BPiBrlGBeVQSxCo7oq68oTL9L35B3R9QHJdOzN4UKrBYz0WhGmL2M7Gkxs3Z
+	 e3DAlHM7Twh++NrNPrS9upe8PjKHHoJbgBhjUADvy79APNZBiBO6bP4SozpX06H5vJeQm
+	 QB3B6+HCJVLrpCt40pp7TFeWvP8enFV7qsbRqijWUeQ/K/Ji0n/zo3AuAmQsLc1tsuUni
+	 aPOhguTpThejv0DSnE260tJCXLLisI5isHcJUcxFMTmkQts8U3B+0w+CZJny79zeT0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870017;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870020;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fa6ZVZPkVJLRu5rhixfpAY0M9utN4eGUhW0SwQwy3B0=;
-	b=3zixkOPCBRyr8iNmK+T4u1dcllCoJFvC1RP6zjvDqAUuxCiPZsAptt+LO6EaNKzl/OLU
-	 p+GcSno7ZI2tQgkqjBgVAwHLgE2Ah9ZswfmcLt0ZfEs4gSZxP9bd1uT1+ndoNvKtiF6iY
-	 VLnQjexhagMQpSoePhf1HKD3RmCWtkW/gf+wDz/+SOrYhGo7LGuU7CMJcUpqs7l+prG0a
-	 XZwlTGQr1BdE8OdVFDIEu270uJJo0knVfWS5w1i2/VvsnUVYbr8E97FSp8JqxZCqC0/Nu
-	 AXJqJyFyWE4pub4+2TCZNxF8BVjstugn46HoNVeGx3Z36ubu2x9AtTNjTmEMjctmzlg==
+	bh=oPb+9+07Ic442IUhHt7Qx9QsOWGI8ZhOAVGnh5fV7uI=;
+	b=D5xFEObOSfqJHSV1xumlSC5wg8oIfwTuRjM5sjxZoE3rHgZG9bF4MtZp8D2PB50HK0el
+	 LkcZmk1+pQxtbCGC0GP4wV1QIOPbn9cy36W1Dp0Uq/sr19MVwhcti7T0/bFxlMrWB2PIx
+	 5f3guPoAPEpxXYM6XaxR+YFGmRJ6gkYJ96xiFVyUAjf6OunFw8yw6bfqdfvsFAtgNrMW8
+	 0KBZLeAQFt4i/AiXohYTz36rOsdxOC/+X33SHqfA2wZStN2SIri3MR8iVZYEMfylAIlZF
+	 JoRPGmErWjjiZVJqN8ye4APEyu0mSjUfzv67zzPnaa1vXW1SqIlLXB2Sdszzjb+P+uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R5CmrQ+s;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A4knaDa6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F32B606A31A;
-	Mon, 21 Dec 2026 16:20:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F001F606A31A;
+	Mon, 21 Dec 2026 16:20:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R5CmrQ+s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D30011F000D9;
-	Mon, 21 Dec 2026 16:20:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A4knaDa6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A9AF1F000D9;
+	Mon, 21 Dec 2026 16:20:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870017;
-	bh=fa6ZVZPkVJLRu5rhixfpAY0M9utN4eGUhW0SwQwy3B0=;
+	s=korg; t=1797870019;
+	bh=oPb+9+07Ic442IUhHt7Qx9QsOWGI8ZhOAVGnh5fV7uI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=R5CmrQ+sGo4SI89uZ7fnKGvo0GWwMbqDLmHW189AU0in01EfMO/nsGMNhfOs7zMrn
-	 msAjDuR5JBRWRiIsWUrLLba/9JdNihWsz7EyH0O84AMSzmew1XTM/9HQJSkWBo8F3Y
-	 Qw/iI43C6VBt76Y8Fw3Hwmfnz7Kudmh4npRX/XRE=
+	b=A4knaDa6ZuglLFcCQfU7F5Now9nevS/Q4bgb2a+WhoTrdWn7w23NR7v6j+yK5WCN9
+	 puN2OFEtkVbhwZ8fsMhPUFdO49vNB+dAfz1BfVcPyzw+6RrgmSI1+illDVcIjgNjMO
+	 zR9aTWBFkxDDWAO15eeV34nmCD1MexiAYMt5heQs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
-	Sang-Heon Jeon <ekffu200098@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 266/336] bootconfig: Reject unexpected data after null character
-Date: Mon, 21 Dec 2026 16:53:27 +0100
-Message-ID: <20261221155109.560197272@linuxfoundation.org>
+Subject: [PATCH 6.18 267/336] tools/bootconfig: Add tests for unclosed brace position and mixed-kv limits
+Date: Mon, 21 Dec 2026 16:53:28 +0100
+Message-ID: <20261221155109.583243103@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -70,91 +69,63 @@ Content-Transfer-Encoding: 8bit
 
 From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-[ Upstream commit fac634087ad85d2c6845cf3ead4fbf520274ca49 ]
+[ Upstream commit ce26f15d878137e30c1dfc7c4fce9aac88a08c5c ]
 
-If a bootconfig buffer contains an intermediate null character in the
-middle of the configuration, xbc_parse_tree() stops at the null character
-because string delimiter searches (e.g. strpbrk()) stop at '\0', and
-cleanly breaks out of the loop without error. As a result, any
-configuration data following the intermediate null character is silently
-ignored, allowing unparsed or potentially malicious data to be hidden
-after an early termination.
+Add regression test cases to test-bootconfig.sh for:
+1. Unclosed brace error position reporting in xbc_verify_tree()
+   (verifying both samples/bad-tree.bconf and a multi-block config).
+2. XBC_DEPTH_MAX (16) and XBC_KEYLEN_MAX (256) enforcement on subkeys
+   under a key node that also has a value (mixed value+subkey).
 
-Fix this in xbc_parse_tree() by checking that no non-null data remains
-between the parser termination point and the end of the input buffer.
-Trailing null characters (such as alignment padding in initrd) continue
-to be accepted as valid.
+Link: https://lore.kernel.org/all/179530931973.109991.15787416583892751589.stgit@devnote2/
 
-Also update apply_xbc() in tools/bootconfig/main.c to calculate the
-buffer size based on the loaded file size rather than strlen(), so that
-files with intermediate null characters are not truncated before
-validation.
-
-Link: https://lore.kernel.org/all/178913598628.248794.1048773774471250986.stgit@devnote2/
-
-Assisted-by: LLM
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Reviewed-by: Sang-Heon Jeon <ekffu200098@gmail.com>
 Stable-dep-of: 002a3dcb5ed4 ("tools/bootconfig: Return parse errors for standalone configs")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- lib/bootconfig.c                    |  7 +++++++
- tools/bootconfig/main.c             |  4 +++-
- tools/bootconfig/test-bootconfig.sh | 12 ++++++++++++
- 3 files changed, 22 insertions(+), 1 deletion(-)
+ tools/bootconfig/test-bootconfig.sh | 33 +++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
 
-diff --git a/lib/bootconfig.c b/lib/bootconfig.c
-index e38818dcdc862..bf4fa71d1e880 100644
---- a/lib/bootconfig.c
-+++ b/lib/bootconfig.c
-@@ -963,6 +963,13 @@ static int __init xbc_parse_tree(void)
- 		}
- 	} while (!ret);
- 
-+	if (!ret) {
-+		while (p < xbc_data + xbc_data_size - 1 && *p == '\0')
-+			p++;
-+		if (p < xbc_data + xbc_data_size - 1)
-+			ret = xbc_parse_error("Unexpected data after null character", p);
-+	}
-+
- 	return ret;
- }
- 
-diff --git a/tools/bootconfig/main.c b/tools/bootconfig/main.c
-index e0ae33cf29f44..7e01591f5b757 100644
---- a/tools/bootconfig/main.c
-+++ b/tools/bootconfig/main.c
-@@ -409,7 +409,9 @@ static int apply_xbc(const char *path, const char *xbc_path)
- 		pr_err("Failed to load %s : %d\n", xbc_path, ret);
- 		return ret;
- 	}
--	size = strlen(buf) + 1;
-+	size = ret;
-+	if (size == 0 || buf[size - 1] != '\0')
-+		size++;
- 	csum = xbc_calc_checksum(buf, size);
- 
- 	/* Verify the data format */
 diff --git a/tools/bootconfig/test-bootconfig.sh b/tools/bootconfig/test-bootconfig.sh
-index f92a73593b691..af6199d84f7c0 100755
+index af6199d84f7c0..a005a69fe0e6c 100755
 --- a/tools/bootconfig/test-bootconfig.sh
 +++ b/tools/bootconfig/test-bootconfig.sh
-@@ -232,6 +232,18 @@ $BOOTCONF -l $TEMPCONF > $OUTFILE
- printf 'foo = "val "\n' > $TEMPCONF
- xpass cmp $TEMPCONF $OUTFILE
+@@ -244,6 +244,39 @@ xpass $BOOTCONF -a $TEMPCONF $INITRD
+ $BOOTCONF $INITRD > $OUTFILE
+ xpass grep -q "value" $OUTFILE
  
-+echo "Intermediate null character test"
-+printf "key = value\n\0extra = data\n" > $TEMPCONF
-+xfail $BOOTCONF -a $TEMPCONF $INITRD
-+$BOOTCONF -a $TEMPCONF $INITRD 2> $OUTFILE
-+xpass grep -q "Unexpected" $OUTFILE
++echo "Unclosed brace error position"
++cat > $TEMPCONF << EOF
++a {
++  b = 1
++}
++c {
++  d = 2
++EOF
++echo > $INITRD
 +
-+echo "Trailing null character test"
-+printf "key = value\n\0" > $TEMPCONF
-+xpass $BOOTCONF -a $TEMPCONF $INITRD
-+$BOOTCONF $INITRD > $OUTFILE
-+xpass grep -q "value" $OUTFILE
++xfail $BOOTCONF -a $TEMPCONF $INITRD
++$BOOTCONF -a $TEMPCONF $INITRD > $OUTFILE 2>&1
++xpass grep -q "Brace.is.not.closed.at.4:1" $OUTFILE
++$BOOTCONF -a samples/bad-tree.bconf $INITRD > $OUTFILE 2>&1
++xpass grep -q "Brace.is.not.closed.at.2:1" $OUTFILE
++
++echo "Mixed value and subkey depth/length limits"
++cat > $TEMPCONF << EOF
++k1 = v1
++k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13.k14.k15.k16.k17 = v2
++EOF
++xfail $BOOTCONF -a $TEMPCONF $INITRD
++
++awk '
++BEGIN {
++  printf("root = v\nroot.")
++  for (i = 0; i < 255; i += 1)
++      printf("a")
++  printf(" = v2\n")
++}
++' > $TEMPCONF
++xfail $BOOTCONF -a $TEMPCONF $INITRD
 +
  echo "=== expected failure cases ==="
  for i in samples/bad-* ; do
