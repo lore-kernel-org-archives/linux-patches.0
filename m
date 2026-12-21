@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873888;
-	b=X5n4bLSoZLwiQXe6FHYcKm3X6q9wXOfYMqkBM9JjARP5bpHF85gWSbFHXGPonpbiCz+2
-	 1uzSIX1/7gRE8a/Gi9CqBNyZp5hn5FkjnFzHSEHNMnjzmK3txfu0t4UTI2RLfJ6WLrHSl
-	 GDoFKdvBNPUT5CpByrbOhr1l44leCAxLmeiOTkaFpj8vorgv8hjJK0UZel6NQbWgsH6dZ
-	 lEcNBIC0N+ELAb5w6tta+jcbyMyO1xeS/cIuglUEvRV8cfuio3h3UEKinFprU1GmDYken
-	 eg/dSO4FsXGK8ixEEnGhuPM0aM6zXwlHy56S1pjLaJ6a6bGB51PkpYs8N9Pj7PR2BpQ==
+	t=1797873890;
+	b=SCHk/8E7fRK5J5cs8MhXBaqs/G40wZuf4Vk1Cr22+J1F3rGg6mR3Ys7a7sUfJZDoYCRK
+	 b2uH0ixCeAB4Te+NzmH0iQlMxk+wcYP9R9co/bLEULLWqO9b+NGBSBHPfJ26oRLrxzhGV
+	 5UMpLhuG0fKdqhgE6UDOIj1gnMtFDCRnqYugyzBO0CwhSn4Nbem7OdoDRZiO7OOoBA+eg
+	 XDVVVBbH5PkozftR1UmZGB/lR9yD4wOSo1yVJZzRtK6eZMUaA8/+Z0bi8pJZf0plQsO8q
+	 iLW9M5vPneaax8w7hCMZqwq/8z9tjVbvEo07zD8Q0AEPLfsV2wV42+lmrhvg5YTgL/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873888;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873890;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=MizLeqPOX4MZCFU4q6Am1LssbYlq/k3rp4bEphF4fLM=;
-	b=BgFMAxbA0vL2M1tvk3RePLHZ3tK1+gqy9reVZ2BwivDKS36IGi00cjMAZyQeuBOj5sY9
-	 X15cysc1b4byxXhr5AZhzXzpjRDfCWfkRxkw9ct1ii7HtFxztQMNCU07TfHk//7hgpkLY
-	 oxfPjrqUjp5rVAk1+2S1B3IQuQoHvJpf1h81ELclajsMnIj5LiQJZeEWYGzS7AvC+uCU5
-	 fDCjFOWVLcriFrnbu8K9TtItJQilBPucbITg7qQHXwYbzQm2xmTR8lOLSQRLr9v3QZpiO
-	 POKjZlWYhj15n+YcRS/s217fPSUgm04ButXmET9IT2veTPKUMLgE9iPKZSJKxN0/8YQ==
+	bh=vLKFCfVFEzPRuQoQ80zmqgk/NqCb2gqsuERXLeXQU8k=;
+	b=IrW0M6GhYaxSMmIkYY37tpIg+0uLQV1nw70NI8zBqGkBInWyh0O7oLIf1vik2zQv/70i
+	 ECtVcYEu7yM7ZYupot9okiXvDldogxn1uI1VzFvHMIR0FBgoczDGoctUaElnhs11KV+1L
+	 GEGH9y7rK/5XwJvU3Gs2+VWRHvO+xcWm2mn1k1xX+OW4BBLsFG1tkNHMEJpBuDLKSst3f
+	 Mheh8BDoyuJefQcNxyRyCLVaMHk2CHXobZKvya2vxKf0ZMzhtPTM2+a6YXOIyC3ElM967
+	 3oJAAXOevQ94jfV1Rmm5nF2m3y1apcCeumtbhupBjFZrHwwxdepc1gWxe/t0aOOvjvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahIcMCtv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PiEwEd/H";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70524608793C;
-	Mon, 21 Dec 2026 17:24:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87D54606A683;
+	Mon, 21 Dec 2026 17:24:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahIcMCtv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B55C1F00AE7;
-	Mon, 21 Dec 2026 17:24:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PiEwEd/H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45AE51F000DB;
+	Mon, 21 Dec 2026 17:24:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873888;
-	bh=MizLeqPOX4MZCFU4q6Am1LssbYlq/k3rp4bEphF4fLM=;
+	s=k20260515; t=1797873890;
+	bh=vLKFCfVFEzPRuQoQ80zmqgk/NqCb2gqsuERXLeXQU8k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ahIcMCtvmOX6nia7g+/i/otLa/hKXRz7fZyt2P8iDoS+KlsI28zgQe6irRukcw8NQ
-	 qh5M95oNgKS13KU3GbKnVRKGiMFDOROsMU+Nv+MJit4sr4umhqEpHx2/4hMdyqVSG+
-	 0skhHIGu2h2y38unGBiq/6XY4DB6SWwtn7fWVDYNa2iXysRbvfT1HVjfw06pGCGtG0
-	 DSzs9rJaIOsNLZtO2pNM70O40f4QN32GvAXPqfWux0zp13w+TaapemYxtHuZYMnhyV
-	 VL0VWqU3FhvfPSMMWYwv69bHXhTXt5bayGQ0/bMgz568G17JTPZ8uUQZkpC8IxX71W
-	 N39IsiWzB9iLw==
+	b=PiEwEd/HHshmelI7cCJUP8NuFO+4j5WG5SaFm7mn1FM9z9ZWsAGJRv7qC575ufXr4
+	 Fs+JJ0aUF5TbjMf++RHWhzLST69uTzXZo+jdP+wA0UnjDHflEahJKyw26gauhP43X7
+	 JHoAJRdxFdj9ZXr6svXK6NzIgmIsBsf4YBRQ5rSQw2BRhSjDIRCrQpm4JutjnSxrK6
+	 jLnru26EbuhoDMrlAicWlhqhAry4eaCYKfMIbCUo8zSCVJ7gLzKtbQ1rXdMU1SPsk2
+	 V57hfqvr7/raWgZ0OXNB31PqsaL+Iy/eM5ixHK4pH6GB112u6+AOL3pO3qbqEgcpY4
+	 bMovOwhU2IsUg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johannes Berg <johannes.berg@intel.com>,
+Cc: Hans de Goede <johannes.goede@oss.qualcomm.com>,
+	Mark Pearson <mpearson-lenovo@squebb.ca>,
+	Jiri Kosina <jkosina@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	jikos@kernel.org,
+	benjamin.tissoires@redhat.com,
+	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: mac80211: tests: fix stack variable bug
-Date: Mon, 21 Dec 2026 11:54:49 -0500
-Message-ID: <20261221171316.1184659-374-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] HID: lenovo: suppress spurious F23 key events on ThinkPad T14s gen6/7 snapdragon
+Date: Mon, 21 Dec 2026 11:54:50 -0500
+Message-ID: <20261221171316.1184659-375-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,245 +72,356 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Hans de Goede <johannes.goede@oss.qualcomm.com>
 
-[ Upstream commit a919316bbb700d44baf9cdbf78666bce24261bc8 ]
+[ Upstream commit 896143ce9368435c185e7d5a4f42380aeab01778 ]
 
-The code in mac80211 assumes that BSS entries are
-allocated together with the struct ieee80211_bss
-internal data, but the test didn't do that, which
-with clang 23 resulted in a KASAN splat here. Fix
-the code to properly have both structs.
+The Lenovo ThinkPad T14s gen6/7 snapdragon version I2C-HID keyboard sends
+spurirous F23 key-events when the Fn key is pressed/released. Leading to
+e.g. garbage ESC-sequences in the terminal when doing FN key combos.
 
-Fix the allocation while at it, should be the ies
-struct size, not the cbss.
+A hwdb entry was added to map these to KEY_UNKNOWN [1], but this also maps
+the F23 part of the left-meta + left-shift + F23 combo send by the co-pilot
+key to KEY_UNKNOWN making that key unusable.
 
-Link: https://patch.msgid.link/20261013151329.b8135eb40430.I97a6cb689fbc19903c78e2f6dfe37bdc2117b605@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Add a raw_event filter which removes any 0x72 codes from the 6 scancodes
+reported in the standard HID keyboard boot protocol report, but only when
+the report's modifier byte is not 0x0a to preserve the F23 press event
+when the co-pilot key is pressed.
+
+Link: https://github.com/systemd/systemd/pull/44733 [1]
+Signed-off-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
+Signed-off-by: Jiri Kosina <jkosina@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# wifi: mac80211: tests: fix stack variable bug — backport review for
-v7.3.6
+**Backport `896143ce9368435c` to the checked-out v7.3.6 tree.** The tree
+supports the affected ThinkPad keyboard and passes its unwanted Fn-
+generated F23 input through to userspace. The patch applies cleanly, the
+patched driver compiles, and the report filter passed local tests. One
+limitation matters for distributions: an installed hwdb rule that still
+maps F23 to `KEY_UNKNOWN` will continue to mask the Copilot key even
+after the kernel fix. [Upstream commit](https://git.kernel.org/linus/896
+143ce9368435c185e7d5a4f42380aeab01778) · [systemd hwdb
+change](https://github.com/systemd/systemd/pull/44733/files)
 
-**Verdict: YES.** This fixes a stack out-of-bounds read in a mac80211
-KUnit test. With clang 23 and KASAN, the read produces a KASAN report,
-and that fails the test. The fix only touches test code, applies cleanly
-to this tree, and cannot change the behaviour of a running kernel. It
-does nothing for production wifi users. Its value is that the stable
-tree's own test suite passes again.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
-- **1.1 Record:** subsystem `wifi: mac80211: tests:`; verb "fix"; the
-  intent is to fix a stack-variable misuse in the `determine_chan_mode`
-  KUnit test.
-- **1.2 Record:** the only tags are `Link:
-  https://patch.msgid.link/20261013151329...@changeid` and `Signed-off-
-  by: Johannes Berg` (the mac80211 maintainer). There is no Reported-by,
-  Tested-by, Reviewed-by, Fixes: or Cc: stable.
-- **1.3 Record:** mac80211 assumes a `cfg80211_bss` is allocated
-  together with its private `struct ieee80211_bss` (`cbss->priv`). The
-  test put a bare `cfg80211_bss` on the stack. Built with clang 23,
-  KASAN reports the resulting read. A second, harmless issue: the IEs
-  buffer was sized with `sizeof(cbss)` where `sizeof(*cbss.ies)` was
-  meant.
-- **1.4 Record:** the commit says openly that it is a fix, and it fixes
-  a real out-of-bounds read. It is not a hidden fix.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `HID: lenovo:` is the subsystem prefix. The action is
+**suppress**. The stated intent is to discard unwanted F23 events on
+Snapdragon ThinkPad T14s Gen 6 and Gen 7 keyboards. |
+| 1.2 Tags | `Link: https://github.com/systemd/systemd/pull/44733 [1]` ·
+`Signed-off-by: Hans de Goede <johannes.goede@oss.qualcomm.com>` ·
+`Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>` · `Signed-off-
+by: Jiri Kosina <jkosina@suse.com>`. These are all the trailers. |
+| 1.3 Body | The author reports that pressing or releasing Fn generates
+F23, producing stray escape sequences during terminal use. The Copilot
+key uses Left Meta + Left Shift + F23, so globally remapping F23 also
+disables that chord. The message identifies the hardware generations and
+gives no affected kernel release. |
+| 1.4 Hidden fix | The user-visible bug is explicit. The less obvious
+part is the probe change, which preserves the generic driver's existing
+keyboard and TrackPoint input-device grouping when `hid-lenovo` takes
+over. [Author’s review explanation](https://lore.kernel.org/linux-
+input/032eb56b-89b8-4b5e-b291-4d4955e87009@oss.qualcomm.com/) |
 
-## Phase 2: Diff analysis
-- **2.1 Record:** one file, `net/mac80211/tests/chan-mode.c`, +11/-8,
-  all inside `test_determine_chan_mode()`. It is a single-function test
-  fix.
-- **2.2 Record:**
-  - **Hunk 1:** the stack `struct cfg80211_bss cbss` becomes an
-    anonymous struct `{ cbss; internal; }`, so the memory at
-    `cbss->priv` is now real storage.
-  - **Hunk 2:** the IEs allocation is sized as `sizeof(*bss.cbss.ies)`,
-    and every reference is renamed to `bss.cbss`.
-- **2.3 Record:** this is a stack out-of-bounds read.
-  `ieee80211_determine_chan_mode()` (`net/mac80211/mlme.c:1183`) does
-  `bss = (void *)cbss->priv` and reads `bss->vht_cap_info`
-  (`mlme.c:1210`). `priv[]` is a flexible array at the end of
-  `cfg80211_bss` (`include/net/cfg80211.h:3284`), so the test read stack
-  memory past the variable. Without KASAN, `vht_cap_info` takes garbage
-  from the stack.
-- **2.4 Record:** the fix is obviously correct. It is the same layout
-  cfg80211 uses for real allocations. Regression risk is nil, because
-  the code is only built with `CONFIG_MAC80211_KUNIT_TEST`.
+### Phase 2 — Diff
 
-## Phase 3: Git history
-- **3.1 Record:** the test was added by b46524b57afdd ("wifi: mac80211:
-  tests: add tests for ieee80211_determine_chan_mode", Feb 2025, v6.15
-  cycle). It is present in this tree, and the bug has been there since
-  then.
-- **3.2 Record:** there is no Fixes: tag. The logical culprit is
-  b46524b57afdd, which is in this tree.
-- **3.3 Record:** local history of the file is b46524b57afdd,
-  75575e2d252af, 0cfff13c94cb5 and d3ea22270d7c0. Mainline also has
-  8a673c89441d7 ("use assign_bit() where applicable"), which this tree
-  lacks. It only changes the far-away strict-bit lines, and the fix does
-  not need it.
-- **3.4 Record:** the author is Johannes Berg, the mac80211 maintainer.
-- **3.5 Record:** there are no dependencies, and the patch is
-  standalone.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `drivers/hid/hid-ids.h` gains one line.
+`drivers/hid/hid-lenovo.c` gains 21. There are four hunks, 22 insertions
+and zero deletions. Two functions change, `lenovo_raw_event()` and
+`lenovo_probe()`, along with the device table and one ID definition. |
+| 2.2 Hunk behavior | **ID definition:** adds ELAN product `0x000d`.
+**Raw event:** for that product, on nine-byte report ID 8 with modifier
+byte other than `0x0a`, scans slots 3–8, removes the first `0x72`,
+shifts later keys left and zeroes the last slot. **Probe:** enables
+`HID_QUIRK_INPUT_PER_APP` before `hid_parse()`. **Device table:** binds
+the existing Lenovo driver to I²C `04f3:000d`. |
+| 2.3 Mechanism | This is a hardware input-report quirk. The filter runs
+before HID translates usages into key events, where the report still
+contains the modifier byte that distinguishes the ordinary Copilot
+chord. |
+| 2.4 Quality and risk | The length check and loop bounds cover all six
+slots, including F23 in the final slot. Other keys retain their order.
+The modifier comparison is exact: `0x0a` passes F23, while `0x0b`
+suppresses it. The `break` removes one occurrence. Both boundaries were
+verified in the compiled callback. |
 
-## Phase 4: Mailing list
-- **4.1 Record:** `b4 dig` found a single v1 posting, "[PATCH wireless-
-  next] wifi: mac80211: tests: fix stack variable bug", on 2026-10-13.
-  The thread has no replies and no NAKs. It was routed to wireless-next,
-  not wireless.
-- **4.2 Record:** the maintainer posted it and applied it himself.
-- **4.3 Record:** there is no external bug report. The KASAN splat is
-  described only in the commit message.
-- **4.4 Record:** it is not part of a series.
-- **4.5 Record:** no stable discussion was searched for separately. The
-  thread has no stable nomination.
+### Phase 3 — Git history
 
-## Phase 5: Code semantics
-- **5.1 Record:** the only modified function is
-  `test_determine_chan_mode()`.
-- **5.2 Record:** it is called only by the KUnit framework, via
-  `KUNIT_CASE_PARAM`.
-- **5.3 Record:** it calls `ieee80211_determine_chan_mode()`, which is
-  exported under `EXPORT_SYMBOL_IF_MAC80211_KUNIT` (`mlme.c:1451`).
-- **5.4 Record:** userspace cannot reach this code. It runs only when
-  the mac80211 KUnit suite runs. `MAC80211_KUNIT_TEST` defaults to
-  `KUNIT_ALL_TESTS`, so kunit CI configurations build it.
-- **5.5 Record:** the production callers pass real BSS entries allocated
-  by cfg80211 with `priv` storage, so the bug exists only in the test.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `f3d4ff0e04cc` introduced the existing Lenovo raw-event
+callback in 2014. The relevant hardware history begins with
+`7d1cbe2f4985`, which added the Gen 6 `keyboard@3a` HID-over-I²C node.
+Ancestry places that board support first in v6.12 and confirms it is in
+this checkout. The first firmware revision that emitted F23 is
+unverified. |
+| 3.2 Fixes target | No `Fixes:` trailer is present. The evidence
+attributes the unwanted report to the keyboard. Blame establishes when
+Linux supported the device, without attributing the firmware behavior to
+a kernel commit. |
+| 3.3 Related changes | Local Lenovo history includes `c7ee0b73c8c4`, an
+X12 raw-report fix, and `df72cacda33f`, X13 Folio support. The upstream
+file also contains `79aff9af185a`, a Yoga Slim 7x quirk absent locally.
+The T14s patch applies and compiles without it. |
+| 3.4 Author | Hans de Goede is a recurring contributor to this driver.
+His history includes ThinkPad X1 keyboard support and the earlier
+Ultrabook F23 workaround. Local `MAINTAINERS` lists reviewer Mark
+Pearson as a Lenovo HID maintainer and committer Jiri Kosina as a HID
+core maintainer. |
+| 3.5 Dependencies | The local tree supplies `HID_I2C_DEVICE`,
+`HID_QUIRK_INPUT_PER_APP`, and both driver callbacks. The change is
+standalone. |
 
-## Phase 6: Local tree
-- **6.1 Record:** the tree is v7.3.6. The test file and the buggy stack
-  `cbss` are present (`chan-mode.c:156`).
-- **6.2 Record:** `git apply --check` of the upstream commit
-  (a919316bbb700) passes cleanly.
-- **6.3 Record:** no equivalent fix is present.
+### Phase 4 — Mailing lists and bug reports
 
-## Phase 7: Subsystem
-- **7.1 Record:** the file is mac80211's KUnit tests. Criticality is
-  PERIPHERAL, since this is test code.
-- **7.2 Record:** mac80211 is actively developed.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` identified one standalone v1,
+dated November 9, 2026. Pearson asked whether the TrackPoint change
+belonged in a separate commit. De Goede explained that `hid-generic`
+already sets the flag. Pearson accepted the explanation and gave his
+review. Kosina subsequently confirmed application upstream. The five-
+message thread contains no NAK or stable nomination. [Submission and
+discussion](https://lore.kernel.org/linux-
+input/20261109214349.391853-1-johannes.goede@oss.qualcomm.com/) |
+| 4.2 Recipients | `b4 dig -w` identified Derek J. Clark and Mark
+Pearson, Lenovo HID maintainers, Jiri Kosina and Benjamin Tissoires, HID
+core maintainers, author Hans de Goede, and `linux-
+input@vger.kernel.org`. Pearson supplied the recorded `Reviewed-by`. |
+| 4.3 Bug reports | The original systemd report documents Fn emitting
+F23 on Gen 6. De Goede’s later report documents the same behavior on Gen
+7. Both identify the keyboard through the hwdb match for `04F3:000D`.
+The reports establish two affected generations. The number of affected
+users is unknown. [Gen 6
+report](https://github.com/systemd/systemd/pull/41442) · [Gen 7
+report](https://github.com/systemd/systemd/pull/44733) |
+| 4.4 Series | `b4 dig -a` found one patch and one revision. The thread
+contains no companion kernel patch or requested code revision. |
+| 4.5 Stable discussion | Scoped `lei` searches of the stable archive
+for the subject and for T14s with F23 or Fn returned no matching
+messages. |
 
-## Phase 8: Impact and risk
-- **8.1 Record:** only people who run the mac80211 KUnit tests are
-  affected, mostly CI and distribution test pipelines.
-- **8.2 Record:** the trigger is running the suite on a KASAN build
-  compiled with clang 23, which has been released. Without KASAN, the
-  test still reads uninitialized stack memory.
-- **8.3 Record:** the KASAN report fails the running KUnit test
-  (`fail_non_kasan_kunit_test()`, `mm/kasan/report.c:186`), giving a
-  false test failure on stable. Severity is LOW to MEDIUM, and test-
-  only.
-- **8.4 Record:** the benefit is a stable tree whose KUnit suite passes
-  and has no undefined behaviour in its tests. Risk is essentially zero.
-  The ratio is favourable.
+### Phase 5 — Code semantics
 
-## Phase 9: Synthesis
-- **For:**
-  - It fixes a real out-of-bounds read.
-  - A KASAN report with a released compiler fails a test that ships in
-    7.3.y.
-  - The maintainer wrote it.
-  - It is small, applies cleanly, and has no runtime risk.
-- **Against:**
-  - Production kernels are unaffected.
-  - The maintainer sent it to wireless-next without a stable tag.
-- **Unresolved:** I couldn't check whether non-clang-23 builds hit the
-  same splat.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `lenovo_probe()` and `lenovo_raw_event()` are the only
+modified functions. |
+| 5.2 Callers | The Lenovo `hid_driver` registers both callbacks. HID
+core calls `.probe` from `__hid_device_probe()` during binding and
+`.raw_event` from `__hid_input_report()` during report processing. |
+| 5.3 Callees | Probe uses `hid_parse()` and `hid_hw_start()`. The new
+raw-event branch uses only a bounded `memmove()` and a zero store. It
+returns to normal HID processing without allocating, locking, or
+dropping the whole report. |
+| 5.4 Reachability | An ordinary keypress reaches the threaded I²C IRQ
+handler, `i2c_hid_get_input()`, `hid_safe_input_report()`, then
+`__hid_input_report()`. HID core runs the raw callback before
+`hid_report_raw_event()` decodes the report and HID input emits key
+events. No privilege is needed to trigger the physical keyboard
+behavior. |
+| 5.5 Similar patterns | The same callback already corrects a different
+Lenovo keyboard’s Fn report in place. Commit `49429428381b` suppresses
+F23 unconditionally for a different Ultrabook keyboard on resume. Its
+product-specific mapping leaves the T14s issue unresolved. |
 
-**Stable rules (9.2):**
+### Phase 6 — Local applicability
 
-| # | Criterion | Result | Evidence |
-|---|-----------|--------|----------|
-| 1 | Obviously correct | PASS | Same layout cfg80211 uses for real BSS
-entries |
-| 2 | Fixes a real bug | PASS | Stack out-of-bounds read; KASAN reports
-it and the KUnit test fails |
-| 3 | Important issue | PASS (low bar) | Test correctness only, no
-runtime crash |
-| 4 | Small and contained | PASS | +11/-8 lines, one test file |
-| 5 | No new features | PASS | None added |
-| 6 | Applies to this tree | PASS | `git apply --check` is clean |
+| Step | Record: |
+|---|---|
+| 6.1 Affected tree | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. The Gen 6 keyboard node exists, the local HID keyboard
+map translates `0x72` to `KEY_F23`, and the local Lenovo table lacks the
+T14s match. Gen 6 alone establishes applicability to this tree. [Local
+keyboard node](/home/sasha/linux-
+cve/arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtsi:855) |
+| 6.2 Backport difficulty | `git apply --check --index --verbose` passed
+all four hunks with line offsets only. The unchanged upstream diff also
+applied to temporary copies of the two `HEAD` files. Kbuild compiled the
+resulting `hid-lenovo.o` against the checkout’s x86-64 build
+configuration. |
+| 6.3 Equivalent fixes | Searches of local HID code and path-limited
+history found no equivalent T14s filter. The existing Ultrabook F23
+suppression has a different device match. |
 
-**Exception category (9.3):** this is close to a build/test fix for a
-newer compiler.
+### Phase 7 — Subsystem context
 
-## Verification
-- [Phase 1] Read the commit message of a919316bbb700: only Link: and SoB
-  tags.
-- [Phase 2] `mlme.c:1183` and `mlme.c:1210`: confirmed the `cbss->priv`
-  cast and the `bss->vht_cap_info` read. `cfg80211.h:3284`: confirmed
-  `priv[]` is a flexible array, so the stack variable has no storage
-  behind it.
-- [Phase 3] `git log -- chan-mode.c`: the test came from b46524b57afdd
-  (Feb 2025) and is in this tree. 8a673c89441d7 (`assign_bit`) is not in
-  this tree (`merge-base --is-ancestor` returned 1), and the fix does
-  not need it.
-- [Phase 4] `b4 dig -c`, `-a` and `-m`: one v1 posting to wireless-next,
-  a one-message thread, no replies, no stable nomination.
-- [Phase 5] Kconfig: `MAC80211_KUNIT_TEST` defaults to
-  `KUNIT_ALL_TESTS`. `mm/kasan/report.c:186`: a KASAN report fails the
-  current KUnit test.
-- [Phase 6] `git describe` reports v7.3.6. `git apply --check` (default
-  and `-C1`) is clean.
-- UNVERIFIED: whether the splat also shows up with gcc or older clang
-  (the commit names clang 23 only).
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL.** The patch changes the Lenovo HID
+driver and its device-ID header. The report correction applies to one
+I²C vendor/product match. |
+| 7.2 Activity | The latest 20 local HID changes include device quirks,
+transport fixes and driver changes. The Lenovo driver’s own history
+shows active maintenance of keyboard mappings and raw-report handling. |
 
-This is a zero-risk fix confined to test code, for a real stack out-of-
-bounds read in a test that ships in this tree. It applies cleanly and
-keeps the mac80211 KUnit suite passing on KASAN builds with current
-compilers.
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of the matching ELAN keyboard on the reported
+Snapdragon T14s systems. The fix operates when `CONFIG_HID_LENOVO` is
+built in or its module is loaded. |
+| 8.2 Trigger | Ordinary Fn press/release and Fn combinations during
+interactive use. The reports describe normal keyboard use, with no
+timing race or exceptional system state required. |
+| 8.3 Severity | **MEDIUM.** Stray terminal input is a real functional
+defect, and the unconditional userspace workaround sacrifices a usable
+key chord. The reports describe input malfunction without a crash or
+data-loss claim. |
+| 8.4 Risk and benefit | **High benefit on affected machines, low
+regression risk.** The filter has narrow report guards and preserves
+other simultaneous keys. Two limits are concrete: an extra modifier
+changes the Copilot report’s treatment, and distributions that retain
+the matching hwdb override still remap the surviving F23. [systemd
+mapping](https://github.com/systemd/systemd/pull/44733/files) |
+
+### Phase 9 — Synthesis
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** hardware reports for both generations, an
+affected local device path, maintainer review, a clean apply, a
+successful object build, and passing report tests. **Limitations:**
+exact modifier matching and downstream keymap overrides. **Unverified:**
+end-to-end operation on physical T14s hardware, Gen 7 enumeration on
+this checkout, and the number of affected users. |
+| 9.2 Stable criteria | **1. Correct and tested — PASS.** Bounds and
+report transformations were checked in the compiled callback. **2. Real
+bug — PASS.** The two hardware reports document it. **3. Important issue
+— PASS.** It disrupts ordinary keyboard use and qualifies under the
+documented hardware-quirk rule. **4. Small and contained — PASS.** Two
+files, 22 additions. **5. No new feature or API — PASS.** It corrects
+input through the existing driver. **6. Applies locally — PASS.** All
+hunks applied and the patched object compiled. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:7) |
+| 9.3 Exception | Hardware workaround with a device-ID addition to an
+existing driver. |
+| 9.4 Decision | Backport the upstream patch unchanged to this checkout.
+The kernel can suppress the unwanted Fn usage while preserving the
+documented Copilot report for userspace. |
+
+### Verification
+
+- **Phase 1.** Checked the Makefile, `git describe HEAD`, commit
+  identity, full message and trailers with `git show`. Matched the
+  supplied subject and diff to `896143ce9368`.
+- **Phase 2.** Inspected all four hunks and `--numstat`. Compiled the
+  actual patched raw callback in a userspace harness with
+  AddressSanitizer and UndefinedBehaviorSanitizer. All **118,272**
+  combinations passed across modifier values, F23 positions or absence,
+  report IDs, lengths and product matches. Six additional explicit
+  reports passed, including Fn alone, release, a simultaneous key, the
+  Copilot chord, an extra modifier and duplicate F23.
+- **Phase 3.** Blamed both driver insertion sites and the ID header.
+  Followed the Gen 6 keyboard node across the DTS-to-DTSI move. Used
+  `git merge-base --is-ancestor` to verify its original board commit
+  against release tags and `HEAD`. Inspected file, author and function
+  history with path-limited queries and checked the maintainer entries.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w` and `-m` and read the five-
+  message mbox. Initial lore requests returned HTTP 503, and direct
+  browser/archive fetches failed. `b4` recovered the thread, and `lei`
+  independently returned its five messages. Stable-list searches
+  returned zero matches. Both systemd PRs and their actual hwdb diffs
+  were verified through GitHub, using its API where the page fetch
+  failed.
+- **Phase 5.** Semcode was unavailable. Traced callback registration,
+  I²C IRQ delivery, HID report dispatch, key translation and input
+  emission directly in the checkout. Compared the generic probe flag and
+  the older Lenovo F23 mapping. [I²C input path](/home/sasha/linux-
+  cve/drivers/hid/i2c-hid/i2c-hid-core.c:530) · [HID callback
+  dispatch](/home/sasha/linux-cve/drivers/hid/hid-core.c:2174) ·
+  [Generic probe](/home/sasha/linux-cve/drivers/hid/hid-generic.c:59)
+- **Phase 6.** Checked candidate ancestry and searched local source and
+  history for an equivalent fix. Ran the index-aware dry run, applied
+  the diff to temporary copies, built the patched object and verified
+  its ELF architecture. The two checkout source files remained clean.
+- **Phase 7.** Checked local `MAINTAINERS`, HID Kconfig, the driver
+  Makefile and the latest 20 path-limited HID commits.
+- **Phase 8.** Cross-checked the trigger and impact against both
+  hardware reports. Checked the live systemd hwdb rule, its keycode-
+  setting ioctl, and the kernel setter that updates the usage mapping.
+  The test host has no HID device matching `04f3:000d`, so the build and
+  callback tests establish software behavior only. [HID keycode
+  setter](/home/sasha/linux-cve/drivers/hid/hid-input.c:198)
+- **Phase 9.** Checked the six requested criteria against the local
+  stable rules. The decision rests on demonstrated Gen 6 applicability,
+  the hardware reports and the verified patch behavior.
 
 **YES**
 
- net/mac80211/tests/chan-mode.c | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+ drivers/hid/hid-ids.h    |  1 +
+ drivers/hid/hid-lenovo.c | 21 +++++++++++++++++++++
+ 2 files changed, 22 insertions(+)
 
-diff --git a/net/mac80211/tests/chan-mode.c b/net/mac80211/tests/chan-mode.c
-index ab7d38ef6a3a1..55bf4b528b639 100644
---- a/net/mac80211/tests/chan-mode.c
-+++ b/net/mac80211/tests/chan-mode.c
-@@ -153,8 +153,11 @@ static void test_determine_chan_mode(struct kunit *test)
- 		.mode = params->conn_mode,
- 		.bw_limit = params->conn_bw_limit,
- 	};
--	struct cfg80211_bss cbss = {
--		.channel = &t_sdata->band_5ghz.channels[0],
-+	struct {
-+		struct cfg80211_bss cbss;
-+		struct ieee80211_bss internal;
-+	} bss = {
-+		.cbss.channel = &t_sdata->band_5ghz.channels[0],
- 	};
- 	unsigned long userspace_selectors[BITS_TO_LONGS(128)] = {};
- 	u8 bss_ies[] = {
-@@ -231,18 +234,18 @@ static void test_determine_chan_mode(struct kunit *test)
- 	if (params->userspace_selector)
- 		set_bit(params->userspace_selector, userspace_selectors);
+diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
+index eaef8322c4635..988a0e8e5dcad 100644
+--- a/drivers/hid/hid-ids.h
++++ b/drivers/hid/hid-ids.h
+@@ -464,6 +464,7 @@
+ #define USB_DEVICE_ID_EDIFIER_QR30	0xa101	/* EDIFIER Hal0 2.0 SE */
  
--	rcu_assign_pointer(cbss.ies,
-+	rcu_assign_pointer(bss.cbss.ies,
- 			   kunit_kzalloc(test,
--					 sizeof(cbss) + sizeof(bss_ies),
-+					 sizeof(*bss.cbss.ies) + sizeof(bss_ies),
- 					 GFP_KERNEL));
--	KUNIT_ASSERT_NOT_NULL(test, rcu_access_pointer(cbss.ies));
--	((struct cfg80211_bss_ies *)rcu_access_pointer(cbss.ies))->len = sizeof(bss_ies);
-+	KUNIT_ASSERT_NOT_NULL(test, rcu_access_pointer(bss.cbss.ies));
-+	((struct cfg80211_bss_ies *)rcu_access_pointer(bss.cbss.ies))->len = sizeof(bss_ies);
+ #define USB_VENDOR_ID_ELAN		0x04f3
++#define I2C_DEVICE_ID_ELAN_LENOVO_T14S_KEYBOARD	0x000d
+ #define USB_DEVICE_ID_SB974D            0x0400
+ #define USB_DEVICE_ID_TOSHIBA_CLICK_L9W	0x0401
+ #define USB_DEVICE_ID_HP_X2		0x074d
+diff --git a/drivers/hid/hid-lenovo.c b/drivers/hid/hid-lenovo.c
+index 617bba6626592..26422a9d1cfa6 100644
+--- a/drivers/hid/hid-lenovo.c
++++ b/drivers/hid/hid-lenovo.c
+@@ -812,6 +812,22 @@ static int lenovo_raw_event(struct hid_device *hdev,
+ 		      size >= 4 && report->id == 0x03))
+ 		return lenovo_raw_event_TP_X12_tab(hdev, get_unaligned_le32(data));
  
--	memcpy((void *)rcu_access_pointer(cbss.ies)->data, bss_ies,
-+	memcpy((void *)rcu_access_pointer(bss.cbss.ies)->data, bss_ies,
- 	       sizeof(bss_ies));
++	/*
++	 * Lenovo ThinkPad T14s gen6/7 snapdragon version filter out spurious
++	 * F23 events when Fn key is pressed. F23 cannot be unmapped because of
++	 * the copilot key sending left-meta + left-shift + F23. Filter report 8
++	 * (keyboard) scancode 0x72 (F23) when the modifier byte is not 0x0a.
++	 */
++	if (unlikely(hdev->product == I2C_DEVICE_ID_ELAN_LENOVO_T14S_KEYBOARD &&
++		     size == 9 && data[0] == 8 && data[1] != 0x0a)) {
++		for (int i = 3; i < 9; i++)
++			if (data[i] == 0x72) {
++				memmove(&data[i], &data[i + 1], 8 - i);
++				data[8] = 0;
++				break;
++			}
++	}
++
+ 	return 0;
+ }
  
- 	rcu_read_lock();
--	elems = ieee80211_determine_chan_mode(t_sdata->sdata, &conn, &cbss,
-+	elems = ieee80211_determine_chan_mode(t_sdata->sdata, &conn, &bss.cbss,
- 					      NULL, 0, &chanreq, &ap_chandef,
- 					      userspace_selectors);
- 	rcu_read_unlock();
+@@ -1397,6 +1413,10 @@ static int lenovo_probe(struct hid_device *hdev,
+ {
+ 	int ret;
+ 
++	/* Make the T14s  keyboard trackpoint a separate input-device */
++	if (hdev->product == I2C_DEVICE_ID_ELAN_LENOVO_T14S_KEYBOARD)
++		hdev->quirks |= HID_QUIRK_INPUT_PER_APP;
++
+ 	ret = hid_parse(hdev);
+ 	if (ret) {
+ 		hid_err(hdev, "hid_parse failed\n");
+@@ -1562,6 +1582,7 @@ static const struct hid_device_id lenovo_devices[] = {
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_IBM, USB_DEVICE_ID_IBM_SCROLLPOINT_800DPI_OPTICAL_PRO) },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_LENOVO, USB_DEVICE_ID_LENOVO_SCROLLPOINT_OPTICAL) },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_LENOVO, USB_DEVICE_ID_LENOVO_TP10UBKBD) },
++	{ HID_I2C_DEVICE(USB_VENDOR_ID_ELAN, I2C_DEVICE_ID_ELAN_LENOVO_T14S_KEYBOARD) },
+ 	/*
+ 	 * Note bind to the HID_GROUP_GENERIC group, so that we only bind to the keyboard
+ 	 * part, while letting hid-multitouch.c handle the touchpad and trackpoint.
 -- 
 2.53.0
 
