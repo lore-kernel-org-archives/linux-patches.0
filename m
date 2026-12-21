@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874344;
-	b=Zzhz5XYwkmL0yXV62aOYdco6vTlN/sq89mG/DbpjLjYjQ5+TXkcmbjSCz5z8AGjZFKeO
-	 xvu1pgOhDMC2gM2BdSWwf2kqrrIs7IEhrlngO+V/tg3Yld9qDa+/MzCtObXEGwmgqXMPd
-	 nHKrd0UZOsV7psL6wKdAJ1KfLd0fN4S97S/UjUfArdhYDA4aLbCuJCKEiYph6D4VdYDAf
-	 iQfnZNOAFq6UMt0UNx4l5osbJuako/1m4muT36/cKB2RkeewsNm/IaTn7D0CP/Xvfd7iq
-	 Qlcf3y9cWXMFm5wg5oDOHhsoTT1evFIQCwyIlzrAHI436RhBQZKW0nl/3B09rWAXBDg==
+	t=1797874346;
+	b=t5K5weRMooRjaOB5+SQVRckdd6SmFqWxWnsr5oRpc0qpv2/ODQIJXv5N+yU1UC6twmzJ
+	 cQdximg061O6IAyrTgOojXR1fKyyfZIaoqpx5DODh6IcvedmTS1rjovGt9E7JzuinuR2x
+	 rKnvdrO2uCkR0bntqZcuAnTkFZ2mDnzyv7Ej/7tWfN7dBwDWmoAiGm84jv13u0MMi+wXU
+	 eptrJFr6SV2AWzWS3X9ZjosOWETGeYEybQOzrI0mjD3P8qdRLNf7n8+K/fuCj7FWEur1L
+	 yyye+LNyfqpoUHEK4B5FFw64ohAuilepGpYtklOkPGB7fypKvm9SXME6GDz5pIClAOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874344;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874346;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ddSq+Km3oSe5aNUrAaIkwlbj1wsLWzNIfgKR2OO2fs8=;
-	b=xamK88/tHhAa/wr9IgLjwFg6mESxkVPMXCbQislgmczMSN8VrypkK8ENoOlB8O0Fvwkb
-	 3VFJMkH8FRUBrUmjcfIWmc96X6KQQxAC2Ku96uMm8e6X3wL+aPt2W1l7OIwDp4UfgpjoJ
-	 jSigfrkMwPIIV+ZWSymQXVYUfe/kQ2YIQBLkPs1HuN7bc4qDFu3P9XlKYueEbuW5EDo5B
-	 fkaIX88GCIFPAA1uu3mkNcfmYgjSY5MA7rMG9Euoe0u6jLuxVcchAzw/K5asB0zeuxgdl
-	 AtDjpmBXTC0wNzZl7XRt4Pp+jZXt1xwldCIfG/5dduypLQ7p+caYB8BwWvTWU2LLCfQ==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=AewazyoUjsGXi6JJ8e02f5Ob0fy8YxQtm6SJnsz+VDs=;
+	b=GBDfFR3U/BTcjrr8Qpahe/v0Ce1xVpNh9Fl6a120anRSrKK5PN6eU0F6ksTm0DKAtkPs
+	 6uAGq3QsedjAbSry8jJK0MpiCJfCmEjtaXF9EHcoBOZS8v03Ideeu0In9+Ekf3UzMNIkZ
+	 gqHYDUD+OYJZ/OeHhsHSeAfRszKFk9oVwAl+n/HNhEiEKi5oNeTkySOmXfhl/Ngng8Dbb
+	 9kBqQwi0DEC7qa13F8XsICOX1E2vbOQUyul7YIyaD8j1tAcQ0Sjxx6IcVZqBFiGgswwTk
+	 Dnwgkjb4tn+MeaIuOqqc3vpdXzjZ9+ibhuyRsrhKjomQfsDTWAefe2Gh69Slj9FhU2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EzEMeaVg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYfCycVc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC8E3609CB1E;
-	Mon, 21 Dec 2026 17:32:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8790E609BFDD;
+	Mon, 21 Dec 2026 17:32:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EzEMeaVg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A5AF1F000DD;
-	Mon, 21 Dec 2026 17:32:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYfCycVc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 698B41F000DE;
+	Mon, 21 Dec 2026 17:32:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874344;
-	bh=ddSq+Km3oSe5aNUrAaIkwlbj1wsLWzNIfgKR2OO2fs8=;
+	s=k20260515; t=1797874346;
+	bh=AewazyoUjsGXi6JJ8e02f5Ob0fy8YxQtm6SJnsz+VDs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EzEMeaVg+/pY8zQ/lFDoysUv59qI/JBUfAE3pvzxjg1MKRjy4uxwgqQ8+HOASIMlD
-	 aApDU/6FJxIqpBo2L2aVM3E+8acBQahTNFZv92eNDbr2sKTQ4rsldOcX39JKY4q8yH
-	 F1Vdrc1KeG82HRDxs42M4xUhLvUZcrW4r+6eIOxoJNb04EsnznoZDrZaQFP6ve3m9Y
-	 v4e5+XM7XgEPNTQn7NKz+9p4P8P1qtOIDLj0R2BHHsujiTiB6wsMs9mET4J1p5LhBn
-	 Lt8Li9gA3TQsyHXL96sHmb7/b5md6me/ROcznoHOm2GvH99J+W889xduW5qgYwz/IG
-	 omvsJe0WHdPBw==
+	b=oYfCycVcPgtzJWZCBAuDn4h38II3pRl4BRopJw2mLrWXdanoQRwa9oNkW5leYyjPa
+	 DLFSDDrMMclUUrnJdwrIkIDPQPG00gNoF4KGECk7sZh8sUxT79tZXoq+XHC+Asd2gy
+	 0Z07NuRnsYmWBL7SdLc6EzNuQni/zz2QGRHJL/yF63swcK2qyxJ/CJHUP+2QKwv8Qs
+	 M4wZAczupZfc1gMcNfkLQRsmTWDJ/CBry9QFHCUEESIbDArCJLh1vvqzt1fhHTa6ih
+	 A8eV9sJE61qfesxmqEfoBT8Z7Xesl/rW5onvxffqATeFRPKubI6wkTy+XK6hxqua9A
+	 Ja+SA5ZtSr9EQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Aaron Kling <webgeek1234@gmail.com>,
-	Thierry Reding <treding@nvidia.com>,
+Cc: Abdurrahman Hussain <abdurrahman@nexthop.ai>,
+	"Rob Herring (Arm)" <robh@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	robh+dt@kernel.org,
-	krzysztof.kozlowski+dt@linaro.org,
-	thierry.reding@gmail.com,
-	jonathanh@nvidia.com,
+	frowand.list@gmail.com,
 	devicetree@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] arm64: tegra: Enable DMA Support on Tegra194 QSPI
-Date: Mon, 21 Dec 2026 11:58:45 -0500
-Message-ID: <20261221171316.1184659-610-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] of: property: add i2c-parent to fw_devlink supplier bindings
+Date: Mon, 21 Dec 2026 11:58:46 -0500
+Message-ID: <20261221171316.1184659-611-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,409 +65,355 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Aaron Kling <webgeek1234@gmail.com>
+From: Abdurrahman Hussain <abdurrahman@nexthop.ai>
 
-[ Upstream commit 9263ab9369b26dd8b8f210e114084640bf9bf5b1 ]
+[ Upstream commit 218ffd1a2cf31cfee63861f80ced0f2a534efe90 ]
 
-Without dma enabled pio mode is used and flash storage such as the one
-on the p3668 module times out and cannot complete any transfers. In some
-cases, these timeouts cause hangs and cbb faults.
+Platform-device i2c muxes (i2c-mux-reg, i2c-mux-gpio, ...) reference
+the bus they multiplex with an i2c-parent phandle and hold a reference
+on that adapter from probe until remove. Unlike muxes that are clients
+on the parent bus, they live outside the adapter's device hierarchy,
+so nothing orders their teardown against it: if the adapter's device
+is unbound first — e.g. while reverting a device-tree overlay whose
+changeset attached the mux nodes before the controller nodes —
+i2c_del_adapter() blocks forever in
+wait_for_completion(&adap->dev_released), waiting for a reference that
+is only dropped later in the same teardown sequence.
 
-Signed-off-by: Aaron Kling <webgeek1234@gmail.com>
-Signed-off-by: Thierry Reding <treding@nvidia.com>
+Teach fw_devlink about i2c-parent so the core creates the
+corresponding device links: consumers are unbound before the parent
+adapter's device, and probe ordering no longer needs -EPROBE_DEFER.
+
+A plain DEFINE_SIMPLE_PROP() cannot be used because the property has
+two incompatible layouts: the i2c mux bindings hold a list of bare
+phandles (i2c-demux-pinctrl takes several), while toshiba,tc9563 holds
+a single phandle followed by an i2c slave-address cell. The two forms
+are indistinguishable in the flattened tree, and a 0-cell parse of the
+tc9563 form would read the slave address as a phandle, linking the
+consumer to whatever node happens to carry that phandle value. Use a
+custom parser that only takes entry 0 for toshiba,tc9563 nodes.
+
+Signed-off-by: Abdurrahman Hussain <abdurrahman@nexthop.ai>
+Link: https://patch.msgid.link/20260815-b4-of-property-add-i2c-parent-v3-1-c22588b6482a@nexthop.ai
+Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The Tegra194 QSPI nodes in this 7.3.6 tree still have no DMA channels,
-so the SPI NOR on the Jetson Xavier NX board stays in PIO and times out.
-The driver change this device-tree update depends on is already present,
-and the four-line addition matches the hardware description that landed
-upstream.
+**Backport `218ffd1a2cf3` to the checked-out Linux v7.3.6 tree.** A
+bound platform I²C mux holds its parent adapter alive. If overlay
+removal reaches the controller first, the controller waits for a
+reference that the mux would release later in the same teardown. The
+patch gives the driver core the missing dependency so it can unbind the
+mux first. It applies cleanly. I compiled the patched file and tested
+the parser, but did not run an end-to-end overlay removal.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1**
-Record: [arm64: tegra / device tree] [Enable] [DMA on both Tegra194 QSPI
-controllers]. The verb is “enable,” but the body describes a hardware
-failure, not a new feature.
+- **1.1 Record:** Subsystem `of: property`. Action `add`. The commit
+  makes `fw_devlink` recognize `i2c-parent` as a supplier reference.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Abdurrahman
+  Hussain <abdurrahman@nexthop.ai>`, the `Link:` to v3, and `Signed-off-
+  by: Rob Herring (Arm) <robh@kernel.org>`. There are no reporter,
+  tester, reviewer, acknowledgement, `Fixes:`, or stable trailers.
+  [Linked submission](https://patch.msgid.link/20260815-b4-of-property-
+  add-i2c-parent-v3-1-c22588b6482a@nexthop.ai)
+- **1.3 Record:** The author identifies the blocked operation, the exact
+  wait in `i2c_del_adapter()`, and the teardown order that prevents
+  completion. The body gives no affected version, stack trace, or test
+  result. It also explains the two encodings of `i2c-parent`.
+- **1.4 Record:** This is an explicit hang fix under an additive
+  subject. Probe ordering is a secondary benefit. Teardown ordering is
+  the reason to backport it.
 
-**Step 1.2**
-Tags present:
-- `Signed-off-by: Aaron Kling <webgeek1234@gmail.com>` (author)
-- `Signed-off-by: Thierry Reding <treding@nvidia.com>` (Tegra
-  maintainer, applied the patch)
+### Phase 2 — Diff
 
-No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`,
-`Link:`, or `Cc: stable`. Absence of `Fixes:` and `Cc: stable` is
-expected for this review. No syzbot report.
+- **2.1 Record:** One file, `drivers/of/property.c`, **+17/−0** in two
+  hunks. The patch adds one static function, `parse_i2c_parent()`, and
+  one entry in `of_supplier_bindings[]`.
+- **2.2 Record:** The first hunk resolves each bare phandle by index.
+  For `pci1179,0623`, it resolves only index zero, because the next cell
+  is an I²C address. The second hunk registers the parser for normal
+  firmware dependency discovery. Previously the table had no parser for
+  this property.
+- **2.3 Record:** The bug is a device-lifetime ordering error. The mux
+  correctly takes and releases its reference. The missing dependency
+  lets the controller enter removal before the mux releases it. The
+  patch uses existing device-link machinery to order those two
+  operations. [Mux reference and release](/home/sasha/linux-
+  cve/drivers/i2c/muxes/i2c-mux-reg.c:182) · [Adapter release
+  wait](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:1845)
+- **2.4 Record:** The parser matches the local bindings and follows the
+  existing reference convention. `of_link_property()` drops each
+  returned node reference after attempting the link. The main regression
+  risk is changed probe or power-management ordering for devices
+  declaring `i2c-parent`. The compatible check addresses the concrete
+  false-link risk identified in review. [OF link
+  loop](/home/sasha/linux-cve/drivers/of/property.c:1603) · [TC9563
+  binding](/home/sasha/linux-
+  cve/Documentation/devicetree/bindings/pci/toshiba,tc9563.yaml:46)
 
-**Step 1.3**
-Record: Without `dmas` / `dma-names`, the controller stays in PIO. SPI
-NOR on the p3668 module (Jetson Xavier NX) cannot finish transfers: they
-time out, and some timeouts hang the machine with CBB (control-backbone)
-faults. Root cause given by the author: PIO is used because DMA was
-never described in the SoC dtsi. No kernel version range is stated in
-the message.
+### Phase 3 — Git history
 
-The v2 cover letter (25 May 2026) adds that this is specifically the SPI
-NOR on Xavier NX, that reads and writes work once DMA is enabled, and
-that the companion driver change is required because enabling DMA
-against the SPI device’s address space produces MMU faults.
+- **3.1 Record:** There is no single line to blame for an omitted
+  binding. The GPIO mux’s DT parent lookup and probe-to-remove reference
+  lifetime were present in `9b7a0c40de6c5`, first released in v3.8.
+  Overlay support arrived in `7518b5890d8ac`, first released in v3.19.
+  The register mux had the same lifetime in its initial commit
+  `b3fdd32799d83`, first released in v4.3. The adapter completion wait
+  traces to the initial Git import. These are component histories. The
+  first release on which someone observed the hang is unverified.
+- **3.2 Record:** No `Fixes:` target to follow. I verified the relevant
+  historical commits are ancestors of this checkout.
+- **3.3 Record:** The local file history includes an analogous supplier
+  addition for `mmc-pwrseq` (`04657c4060ef4`) and an unrelated
+  reference-parser fix (`f36cb64bd39de`). The candidate is a standalone
+  patch.
+- **3.4 Record:** Hussain has prior changes to the register mux
+  (`3279986bfeb8b`) and several OF overlay fixes in this tree.
+  `MAINTAINERS` lists Rob Herring and Saravana Kannan for `drivers/of/`.
+  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:20455)
+- **3.5 Record:** The parser helpers, indexed callback, supplier table,
+  and overlay `fw_devlink` refresh all exist locally. The candidate’s
+  parent differs from the local `property.c` at only three unrelated
+  boolean returns. No prerequisite backport was identified.
 
-**Step 1.4**
-Record: This is a device-tree bug fix written as “enable.” The DMA
-engine and the `rx`/`tx` names already exist in the driver and in the
-binding. The patch only fills in the missing hardware description.
+### Phase 4 — Mailing-list investigation
 
-## Phase 2: Diff analysis
+- **4.1 Record:** `b4 dig` matched the exact patch ID. It found v1, v2
+  and v3. In v1 review, Rob Herring requested custom parsing for the
+  trailing address and accepted the author’s rationale for a compatible-
+  specific check. Review of v2 caught the incorrect compatible string.
+  V3 uses the binding’s actual `pci1179,0623` value. I found no
+  outstanding technical objection or stable nomination in those threads.
+  [Rob’s v1 review](https://lore.kernel.org/all/20260814181510.GH1981719
+  -robh@kernel.org/) · [V2 review](https://lore.kernel.org/all/202608152
+  34819.BA8731F000E9@smtp.kernel.org/) · [V3
+  thread](https://lore.kernel.org/all/20260815-b4-of-property-
+  add-i2c-parent-v3-1-c22588b6482a@nexthop.ai/)
+- **4.2 Record:** `b4 dig -w` confirmed both OF maintainers were
+  addressed, with `devicetree` and `linux-kernel` copied. Herring gave
+  technical feedback and applied v3 upstream. Kannan’s retrieved reply
+  concerned review-email recipients. [Maintainer reply](https://lore.ker
+  nel.org/all/178967195044.3153967.12195554835318788893.robh@kernel.org/
+  )
+- **4.3 Record:** The commit link leads to the submission. An archive
+  search for `i2c-parent` and `dev_released` returned the patch
+  revisions and replies. I found no independent incident report,
+  affected-user count, or hardware test result.
+- **4.4 Record:** Each revision was a single patch. V3 was the latest
+  revision found and matched the committed diff.
+- **4.5 Record:** Stable-list searches by subject and by failure
+  mechanism returned no messages. The decision rests on the local code
+  and the demonstrated parser behavior.
 
-**Step 2.1**
-Record: One file, `arch/arm64/boot/dts/nvidia/tegra194.dtsi`, +4/−0. Two
-hunks, both in `spi@3270000` (QSPI0) and `spi@3300000` (QSPI1). Scope:
-single-file device-tree property addition.
+### Phase 5 — Code semantics
 
-**Step 2.2**
-Before: each QSPI node has clocks, resets, and `status = "disabled"`,
-and no DMA. After: both nodes also have
+- **5.1 Record:** `parse_i2c_parent()` is the only new function. The
+  other change is its callback-table entry.
+- **5.2 Record:** `device_add()` invokes `fw_devlink_link_device()` for
+  a newly associated firmware node. Firmware-tree parsing invokes the OF
+  `add_links` operation, and `of_fwnode_add_links()` passes each
+  property to `of_link_property()`. That loop is the parser’s caller.
+  This occurs during device discovery. [Driver-core
+  entry](/home/sasha/linux-cve/drivers/base/core.c:3758) · [OF
+  callback](/home/sasha/linux-cve/drivers/of/property.c:1670)
+- **5.3 Record:** The parser calls `strcmp()`,
+  `of_device_is_compatible()`, and `of_parse_phandle()`. The surrounding
+  code creates firmware links, which the driver core can convert into
+  managed device links. On supplier unbind, the core detaches active
+  consumers before invoking the supplier’s remove callback. [Link
+  conversion](/home/sasha/linux-cve/drivers/base/core.c:2176) ·
+  [Consumer-first unbind](/home/sasha/linux-cve/drivers/base/dd.c:1334)
+- **5.4 Record:** `of_overlay_remove()` emits changeset removal
+  notifications in reverse order. The OF platform notifier unregisters
+  the corresponding platform device. A concrete controller, `i2c-gpio`,
+  calls `i2c_del_adapter()` from remove. Both the register and GPIO mux
+  drivers hold an adapter reference until their own remove callbacks.
+  Administrative driver unbind also reaches this path. [Reverse
+  notification loop](/home/sasha/linux-cve/drivers/of/dynamic.c:840) ·
+  [Platform removal](/home/sasha/linux-cve/drivers/of/platform.c:761) ·
+  [Controller removal](/home/sasha/linux-
+  cve/drivers/i2c/busses/i2c-gpio.c:646)
+- **5.5 Record:** The pinctrl and general-purpose mux drivers also
+  consume `i2c-parent` and release a parent adapter on removal. The
+  pinctrl **demux** explicitly iterates multiple parents.
+  Unconditionally stopping after the first cell would lose legitimate
+  dependencies. [Demux iteration](/home/sasha/linux-
+  cve/drivers/i2c/muxes/i2c-demux-pinctrl.c:215)
 
-- QSPI0: `dmas = <&gpcdma 5>, <&gpcdma 5>;` `dma-names = "rx", "tx";`
-- QSPI1: `dmas = <&gpcdma 6>, <&gpcdma 6>;` `dma-names = "rx", "tx";`
+### Phase 6 — Local applicability
 
-Same channel for rx and tx, which is the pattern already used by the I2C
-and UART nodes in this file. Nodes stay disabled until a board enables
-them.
+- **6.1 Record:** `git describe --exact-match HEAD` returned **v7.3.6**,
+  at `1a0388846138`. The source contains the affected drivers, adapter
+  wait, and overlay notification path. The checked-out `.config`
+  disables OF, so that particular build does not exercise the bug. The
+  tree supports affected OF configurations.
+- **6.2 Record:** `git apply --check --verbose` succeeded against the
+  checkout. I also applied the exact diff to a temporary copy of the
+  v7.3.6 file and compiled it against the local kernel headers with OF
+  enabled. No adjustment was needed.
+- **6.3 Record:** The local supplier table has no `i2c-parent` entry.
+  Neither example mux driver creates an equivalent device link itself.
+  The existing overlay refresh rechecks dependencies but cannot infer a
+  property the parser does not recognize. [Local supplier
+  table](/home/sasha/linux-cve/drivers/of/property.c:1541) · [Overlay
+  refresh](/home/sasha/linux-cve/drivers/of/overlay.c:976)
 
-**Step 2.3**
-Record: [Device-tree hardware description fix] [missing DMA request
-lines force PIO]. Category (h): hardware description, not a lock,
-refcount, or memory-safety change in C.
+### Phase 7 — Subsystem context
 
-**Step 2.4**
-The change is four lines and matches
-`Documentation/devicetree/bindings/spi/nvidia,tegra210-quad.yaml`:
-`dmas` is optional, `dma-names` must be `"rx", "tx"`, and `iommus` is
-forbidden on `nvidia,tegra194-qspi`. v1 had also added `iommus` and
-`dma-coherent` on the QSPI nodes; v2 dropped those, which is what the
-binding requires. Channels 5 and 6 are not used by any other `gpcdma`
-client in this dtsi, and `dma-channel-mask = <0xfffffffe>` on `gpcdma`
-only excludes channel 0. Regression risk is limited to Tegra194 boards
-that enable QSPI and then issue transfers larger than the 64-word FIFO;
-those transfers move from PIO to GPCDMA. The in-tree board that enables
-QSPI is the one the patch fixes.
+- **7.1 Record:** **IMPORTANT.** The change is in shared OF dependency
+  discovery. Its behavioral scope is DT devices declaring this property.
+  A local hardware example is the i.MX8QXP MEK, whose GPIO mux names a
+  separate I²C controller as its parent. This establishes use of the
+  topology, not an incident on that board. [Board
+  description](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/freescale/imx8qxp-mek.dts:67)
+- **7.2 Record:** The latest 20 local `drivers/of/` commits include
+  overlay, IRQ, and reference-lifetime fixes. The subsystem is active,
+  while the affected mux lifetime predates those changes.
 
-## Phase 3: Git history
+### Phase 8 — Impact and risk
 
-**Step 3.1**
-Record: QSPI0 was added without DMA by `96ded827a2e8da` (“arm64: tegra:
-Add QSPI nodes on Tegra194”, 27 Jan 2021) and is an ancestor of HEAD.
-QSPI1’s current node text is from the 2022 sort commit `79ed18d9ece474`.
-The missing properties have been absent since the nodes were introduced.
+- **8.1 Record:** The affected population is DT systems with a bound mux
+  outside its supplier’s device hierarchy. The overlay scenario
+  additionally requires overlay support. The fix provides teardown
+  ordering where `fw_devlink` enforces managed dependencies. `off` and
+  `permissive` do not provide that guarantee. [Device-link
+  modes](/home/sasha/linux-cve/drivers/base/core.c:1719)
+- **8.2 Record:** Controller-first teardown while the mux still holds
+  the adapter is sufficient. A narrow race window is unnecessary. Manual
+  sysfs unbind is owner-write-only (`0200`). I verified no unprivileged
+  trigger or field frequency. [Unbind attribute](/home/sasha/linux-
+  cve/drivers/base/bus.c:235)
+- **8.3 Record:** **CRITICAL for the affected teardown operation.** The
+  adapter waits without a timeout, and the same removal sequence cannot
+  advance to the mux callback that would satisfy the wait. The evidence
+  establishes a hung operation. It does not establish a machine-wide
+  freeze, corruption, or privilege escalation.
+- **8.4 Record:** **High benefit on affected systems, low regression
+  risk.** The dependency reflects a reference the drivers already hold.
+  The change is confined to one property, but it does alter ordering for
+  its users. The exact parser passed ten checks, including a three-
+  parent list and a TC9563 address deliberately equal to another node’s
+  valid phandle.
 
-**Step 3.2**
-No `Fixes:` tag. Not applicable. The omission dates to the node addition
-above, not to a later regression.
+### Phase 9 — Stable rules and decision
 
-**Step 3.3**
-Recent `tegra194.dtsi` history is unrelated (SMMU, PCIe ASPM, UART DMA,
-GIC cells). `git log --grep='Tegra194 QSPI' --` those paths is empty:
-this fix is not already in the tree. It is patch 2/2 of “Enable DMA
-Support on Tegra194 QSPI.” Patch 1/2 is already here (next step).
+- **9.1 Record:** Evidence for backporting is the locally verified wait
+  and reference lifetime, reverse teardown order, existing driver-core
+  remedy, reviewed binding distinction, clean application, successful
+  compilation, and parser tests. The main counterweight is the wider
+  ordering effect on `i2c-parent` consumers. End-to-end hardware
+  behavior and incident frequency remain unverified.
+- **9.2 Record:** The requested criteria, checked against the [local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:12), are below.
 
-**Step 3.4**
-Aaron Kling is a recurring Tegra device-tree contributor in this tree
-(display SMMU, Tegra210 OPP/NVDEC, Jetson Nano), not the subsystem
-maintainer. Thierry Reding is the binding maintainer and applied this
-patch on 18 Aug 2026 (“Applied now, thanks”).
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The ordering follows the
+reference lifetime. The patched file compiled and all ten focused parser
+checks passed. Hardware teardown was not tested. |
+| Fixes a real user-affecting bug | PASS | Controller removal can wait
+for a reference held by a mux scheduled for later removal. |
+| Important issue | PASS | An administrative unbind or overlay teardown
+can hang indefinitely. |
+| Small and contained | PASS | One file, 17 additions, two hunks. |
+| No new feature or API | PASS | Uses an existing DT property and
+existing internal device-link APIs. |
+| Applies to this tree | PASS | Exact diff applies to v7.3.6 and the
+patched translation unit compiles. |
 
-**Step 3.5**
-Dependency: `f469138a77ac5` (“spi: tegra210-quad: Allocate DMA memory
-for DMA engine”, author date 25 May 2026, committed 1 Jun 2026) is an
-ancestor of HEAD. It is the same series’ patch 1/2 (`Suggested-by:
-Thierry Reding`). It points `dma_alloc_coherent()` / map / unmap at
-`dmaengine_get_dma_device()` so mappings use the GPCDMA device, which
-already has `iommus = <&smmu TEGRA194_SID_GPCDMA_0>` and `dma-coherent`.
-The cover letter states that enabling DMA without that change causes MMU
-faults. That prerequisite is already in this tree, so the device-tree
-patch stands alone here.
+- **9.3 Record:** No exception is needed. This qualifies under the
+  ordinary stable rule for a hang.
+- **9.4 Record:** The benefit of correcting a verified teardown
+  dependency outweighs the limited ordering risk on this checkout.
 
-`nvidia,tegra194-qspi` uses `tegra186_qspi_soc_data`, where `has_ext_dma
-= true`. `tegra_qspi_init_dma()` calls `dma_request_chan(dev, "rx")` and
-`"tx"`. With no `dmas` property that returns an error other than
-`-EPROBE_DEFER`, the driver logs “falling back to PIO” and leaves
-`use_dma` false. Transfers then take
-`tegra_qspi_start_cpu_based_transfer()`. Timeouts hit
-`wait_for_completion_timeout()`, `WARN_ON_ONCE`, “transfer timeout”, a
-PIO stop, and `tegra_qspi_reset()`.
+### Verification
 
-## Phase 4: Mailing list
-
-`b4 dig` was not run: this commit is not in the local history and the
-review packet did not include a SHA. Lore returned HTTP 403. The thread
-was read from the openwall archive.
-
-**Step 4.1**
-Record: v2 cover https://lists.openwall.net/linux-kernel/2026/05/25/310,
-patch 2/2 at `.../309`, message id `20260525-tegra194-qspi-
-iommu-v2-2-a11c53f804b2@gmail.com`. v1 (15 May 2026) was a 3-patch
-series that also added `iommus` and `dma-coherent` on the QSPI nodes. v2
-dropped the binding patches and those properties and added the driver
-change. Thierry applied v2 unchanged on 18 Aug 2026. No NAK on v2. The
-applied text matches v2 and current mainline `tegra194.dtsi` (QSPI0 has
-`dmas = <&gpcdma 5>, <&gpcdma 5>`). No reviewer `Cc: stable` was found
-in the messages that were retrieved.
-
-**Step 4.2**
-To/Cc included Thierry Reding, Jonathan Hunter (Tegra maintainers), the
-original QSPI driver author Sowjanya Komatineni, Mark Brown (SPI), and
-the devicetree, linux-tegra, and linux-spi lists.
-
-**Step 4.3**
-No separate bugzilla or syzbot report. The cover letter is the bug
-report: every SPI NOR transfer on Xavier NX times out, and some CBB
-faults lock the unit. The author says the same series was tested on
-Tegra194 (cover letter says p3518; the patch text says p3668) and on
-Tegra210 / p3450. p3518 is not a board file in this tree. The in-tree
-Xavier NX devkit is `tegra194-p3509-0000+p3668-0000.dts`, which includes
-`tegra194-p3509-0000.dtsi` and sets `spi@3270000` okay with a
-`jedec,spi-nor` flash at 102 MHz, quad width.
-
-**Step 4.4**
-The series is two patches. Patch 1 is already in 7.3.6. Patch 2 is the
-change under review. v1’s extra IOMMU properties were intentionally not
-part of what was applied.
-
-**Step 4.5**
-No stable-list discussion was retrieved (lore 403). Nothing in the
-thread says the patch was rejected for stable.
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1**
-No C function is modified. The properties are consumed by
-`tegra_qspi_init_dma()` and, once `use_dma` is set, by
-`tegra_qspi_start_transfer_one()` (`use_dma && total_fifo_words >
-QSPI_FIFO_DEPTH`, FIFO depth 64).
-
-**Step 5.2**
-`tegra_qspi_init_dma()` is called only from probe. QSPI0 is enabled by
-the p3509 carrier dtsi, which the Xavier NX developer-kit dts includes.
-QSPI1 is not enabled by any Tegra194 board dts in this tree. Both
-controllers are `status = "disabled"` in the SoC dtsi, so other Tegra194
-boards are unaffected until they enable the node.
-
-**Step 5.3**
-Probe requests the `"rx"` and `"tx"` channels from `&gpcdma`. The GPCDMA
-node is `dma-coherent` and sits on `TEGRA194_SID_GPCDMA_0`. After the
-driver fix already in this tree, coherent allocations and maps use that
-DMA engine device.
-
-**Step 5.4**
-Reachable whenever the QSPI driver probes and a SPI NOR (or other
-client) transfers. On the Xavier NX devkit that is normal boot and any
-flash access, not a debug-only path. An unprivileged user who can read
-that MTD/block device can exercise it; the failure also happens during
-normal system use of the module flash.
-
-**Step 5.5**
-Other Tegra194 peripherals in the same dtsi already use `dmas = <&gpcdma
-N>, <&gpcdma N>` with `dma-names = "rx", "tx"`. Tegra234 QSPI is a
-different design (`has_ext_dma = false`, internal DMA, `iommus` on the
-controller) and is out of scope. No second Tegra194 QSPI node was left
-without the same properties; both controllers are updated.
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6` (`VERSION = 7`, `PATCHLEVEL =
-3`, `SUBLEVEL = 6`). Both QSPI nodes exist and still have no `dmas` /
-`dma-names` (QSPI0 at lines 916–927, QSPI1 at 1006–1017). The bug is
-present. The nodes have been in the tree since the 5.12 era.
-
-**Step 6.2**
-The surrounding properties (`resets = <&bpmp TEGRA194_RESET_QSPI0/1>;`
-then `status = "disabled";`) match the patch context. Expected to apply
-cleanly with a line-number offset. `gpcdma` exists with `#dma-cells =
-<1>`.
-
-**Step 6.3**
-No earlier “Enable DMA Support on Tegra194 QSPI” commit on these files.
-The driver half, `f469138a77ac5`, is already an ancestor. Upstream
-master already contains these four lines; 7.3.6 does not.
-
-## Phase 7: Subsystem
-
-**Step 7.1**
-Record: [arm64 Tegra device tree / SPI] [platform-specific, but the
-affected board’s on-module flash does not work]. Not core mm/vfs, and
-not a staging driver.
-
-**Step 7.2**
-`tegra194.dtsi` is still actively updated in this tree (SMMU, PCIe, UART
-DMA, GIC). The QSPI description itself has been stable and incomplete
-since 2021.
-
-## Phase 8: Impact and risk
-
-**Step 8.1**
-Record: [platform-specific] Tegra194 boards that enable QSPI. In this
-tree that is the Jetson Xavier NX developer kit (p3668 module + p3509
-carrier) SPI NOR on QSPI0.
-
-**Step 8.2**
-Trigger: any transfer while the driver is stuck in PIO because channel
-request failed. The author reports every flash transfer times out, not
-only a rare race. Not a privilege boundary; it breaks the storage device
-and can lock the machine.
-
-**Step 8.3**
-Record: [SPI transfer timeouts, controller reset, and CBB faults that
-lock the unit] [CRITICAL for that board: storage unusable and occasional
-full-system hang]. Severity is not a universal kernel oops, but it is a
-real hang and a dead storage device on a supported devkit.
-
-**Step 8.4**
-Benefit: restores the on-module flash and removes the hang on a
-supported board, using DMA the driver has implemented for years. Risk:
-four device-tree lines, channels free, binding-legal, and the MMU fix
-they depend on is already in 7.3.6. Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**For backporting**
-- Real failure: flash timeouts, hangs, and CBB faults on Xavier NX.
-- Device-tree correction for hardware the driver already supports.
-  Stable rules allow this class of DT fix.
-- Four lines, no new API, no new driver, nodes remain disabled by
-  default.
-- Maintainer applied it; v2 addressed the v1 IOMMU mistake; mainline has
-  the same change.
-- The companion driver patch that prevents MMU faults is already in this
-  tree.
-- Channel IDs do not collide, and the GPCDMA mask allows them.
-
-**Against**
-- Only Tegra194 QSPI users are affected, and only one in-tree board
-  enables the controller.
-- No `Fixes:` or stable tag, and no independent syzbot report. Those are
-  not reasons to reject.
-- Cover-letter test board name p3518 does not exist in this tree; the
-  patch text and the in-tree dts both point at p3668, which is the board
-  that enables this flash.
-
-**Unresolved**
-- Could not read lore directly (HTTP 403), so review comments beyond the
-  v2 changelog, the applied reply, and v1’s diff were not read in full.
-- DMA request IDs 5 and 6 were not checked against a Tegra194 TRM. They
-  are the IDs the maintainer applied and that mainline carries, and they
-  are free in this dtsi.
-
-**Stable rules**
-1. Obviously correct and tested? **PASS** — matches the binding and
-   existing GPCDMA clients; author tested Tegra194 flash; maintainer
-   applied it.
-2. Fixes a real bug that affects users? **PASS** — Xavier NX SPI NOR
-   timeouts in this tree’s p3509 dtsi.
-3. Important? **PASS** — storage does not work; some failures lock the
-   machine (CBB).
-4. Small and contained? **PASS** — +4 lines, one file.
-5. No new features or APIs? **PASS** — describes DMA the driver already
-   requests.
-6. Applies to this tree? **PASS** — nodes and context match;
-   prerequisite `f469138a77ac5` is already present. Backporting the DT
-   change onto a tree that lacks that driver commit would fault; that is
-   not this tree.
-
-**Exception category:** device-tree fix for existing hardware.
-
-This should be backported to 7.3.6. It makes the QSPI flash on the
-Jetson Xavier NX usable and removes the PIO timeouts and CBB hangs, and
-the driver change required for those DMA mappings is already in this
-tree.
-
-Verification:
-- [Phase 1] Parsed subject and body; tags are only the author and
-  Thierry Reding sign-offs. No Fixes, Cc stable, or Reported-by.
-- [Phase 1] Cover letter at https://lists.openwall.net/linux-
-  kernel/2026/05/25/310: Xavier NX SPI NOR times out and can CBB-fault;
-  v2 dropped IOMMU properties and added the driver patch because DMA
-  without it causes MMU faults.
-- [Phase 2] Diff is +4 lines in `tegra194.dtsi`: QSPI0 GPCDMA 5, QSPI1
-  GPCDMA 6, names `rx`/`tx`.
-- [Phase 2] Binding `nvidia,tegra210-quad.yaml` allows those
-  `dmas`/`dma-names` and sets `iommus: false` for non-Tegra234
-  compatibles, including `nvidia,tegra194-qspi`.
-- [Phase 2] Grep of `tegra194.dtsi`: channels 5 and 6 are unused;
-  `gpcdma` `dma-channel-mask = <0xfffffffe>` excludes only channel 0;
-  the node has `iommus = <&smmu TEGRA194_SID_GPCDMA_0>` and `dma-
-  coherent`.
-- [Phase 3] `git blame`: QSPI0 added by `96ded827a2e8da` (2021-01-27)
-  without DMA; ancestor of HEAD.
-- [Phase 3] `git merge-base --is-ancestor f469138a77ac5 HEAD` succeeded.
-  That commit switches DMA allocations to `dmaengine_get_dma_device()`
-  and links to the v2 patch 1/2 message id.
-- [Phase 3] `tegra194-qspi` uses `tegra186_qspi_soc_data.has_ext_dma =
-  true`. `tegra_qspi_init_dma()` falls back to PIO when
-  `dma_request_chan()` fails. `tegra_qspi_start_transfer_one()` uses DMA
-  only when `use_dma` is set and the transfer exceeds `QSPI_FIFO_DEPTH`
-  (64). Timeout path logs “transfer timeout”, warns, stops PIO/DMA, and
-  resets the controller.
-- [Phase 4] v2 patch 2/2 text matches the commit under review. Thierry’s
-  18 Aug 2026 reply: “Applied now, thanks.” v1 patch 3/3 had extra
-  `iommus` and `dma-coherent` that v2 removed.
-- [Phase 4] Mainline `tegra194.dtsi` (fetched from torvalds/linux
-  master) contains `dmas = <&gpcdma 5>, <&gpcdma 5>` on `spi@3270000`.
-  This tree does not.
-- [Phase 5] `spi@3270000` is enabled with `jedec,spi-nor` in
-  `tegra194-p3509-0000.dtsi`, included by
-  `tegra194-p3509-0000+p3668-0000.dts` (Jetson Xavier NX Developer Kit).
-  No other Tegra194 board dts enables these nodes.
-- [Phase 6] `git describe HEAD` is `v7.3.6`. Local QSPI nodes at the
-  cited lines have no DMA properties. `git log --grep='Tegra194 QSPI'`
-  on the touched paths is empty.
-- [Phase 6] p3518 does not appear under `arch/arm64/boot/dts/nvidia`.
-- [Phase 8] Failure mode is from the commit message and cover letter
-  (timeouts, hangs, CBB lockups), consistent with the PIO fallback and
-  timeout handler in `spi-tegra210-quad.c`.
-- UNVERIFIED: full lore thread (HTTP 403) and a TRM citation for GPCDMA
-  request IDs 5 and 6. Neither changes the result: the applied v2 text,
-  the binding, the free channels, and the in-tree prerequisite were
-  checked directly.
+- **Phase 1:** Matched the subject in path-limited Git history and read
+  the full commit body and trailers with `git show`.
+- **Phase 2:** Checked the two hunks and `--numstat`. Compared the
+  parser with the local single-phandle, multi-parent, and TC9563 schemas
+  and the OF node-reference contract.
+- **Phase 3:** Ran line-limited blame on the table, mux release paths,
+  and adapter wait. Read the historical changes and checked release
+  boundaries with `git merge-base --is-ancestor`. Examined file, author,
+  and prerequisite history using path-limited queries.
+- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Direct web
+  retrieval failed, and a direct archive request returned HTTP 403. `b4`
+  and `lei` successfully retrieved the original correspondence. I read
+  all three revision threads and checked the separate bug and stable-
+  list search results.
+- **Phase 5:** Semcode was unavailable. Used source searches and
+  function-body inspection to trace parser dispatch, link creation,
+  probe gating, consumer unbind, overlay reversal, controller removal,
+  and mux reference release.
+- **Phase 6:** Checked the exact Git tag, Makefile version, `.config`,
+  local table, and candidate-parent diff. Ran the patch applicability
+  and whitespace checks, applied it to a temporary source copy, compiled
+  `property.o`, and confirmed the object contains `parse_i2c_parent` and
+  `of_supplier_bindings`.
+- **Phase 7:** Checked `MAINTAINERS`, the latest 20 path-limited
+  subsystem commits, and an in-tree board description using the relevant
+  topology.
+- **Phase 8:** Read the device-link mode flags, unbind permissions,
+  adapter release callback, and completion wait. Ran the candidate
+  parser in a host-side harness using compiled DT data and libfdt-backed
+  helper adapters. All ten checks passed. This tested parser decisions,
+  not kernel teardown.
+- **Phase 9:** Compared those results with the local stable rules.
+  Independent hardware testing, field incidence, and unprivileged
+  reachability were not established or used to justify the verdict.
 
 **YES**
 
- arch/arm64/boot/dts/nvidia/tegra194.dtsi | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/of/property.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/nvidia/tegra194.dtsi b/arch/arm64/boot/dts/nvidia/tegra194.dtsi
-index c8d754e60729b..d713d67f2611e 100644
---- a/arch/arm64/boot/dts/nvidia/tegra194.dtsi
-+++ b/arch/arm64/boot/dts/nvidia/tegra194.dtsi
-@@ -926,6 +926,8 @@ spi@3270000 {
- 				 <&bpmp TEGRA194_CLK_QSPI0_PM>;
- 			clock-names = "qspi", "qspi_out";
- 			resets = <&bpmp TEGRA194_RESET_QSPI0>;
-+			dmas = <&gpcdma 5>, <&gpcdma 5>;
-+			dma-names = "rx", "tx";
- 			status = "disabled";
- 		};
+diff --git a/drivers/of/property.c b/drivers/of/property.c
+index 72cf12907de03..9bf3bc0a5f38a 100644
+--- a/drivers/of/property.c
++++ b/drivers/of/property.c
+@@ -1471,6 +1471,22 @@ static struct device_node *parse_gpio_compat(struct device_node *np,
+ 	return sup_args.np;
+ }
  
-@@ -1016,6 +1018,8 @@ spi@3300000 {
- 				 <&bpmp TEGRA194_CLK_QSPI1_PM>;
- 			clock-names = "qspi", "qspi_out";
- 			resets = <&bpmp TEGRA194_RESET_QSPI1>;
-+			dmas = <&gpcdma 6>, <&gpcdma 6>;
-+			dma-names = "rx", "tx";
- 			status = "disabled";
- 		};
- 
++static struct device_node *parse_i2c_parent(struct device_node *np,
++					    const char *prop_name, int index)
++{
++	if (strcmp(prop_name, "i2c-parent"))
++		return NULL;
++
++	/* tc9563 (pci1179,0623) is <phandle addr>; every other user is bare phandles */
++	if (of_device_is_compatible(np, "pci1179,0623")) {
++		if (index)
++			return NULL;
++		return of_parse_phandle(np, prop_name, 0);
++	}
++
++	return of_parse_phandle(np, prop_name, index);
++}
++
+ static struct device_node *parse_interrupts(struct device_node *np,
+ 					    const char *prop_name, int index)
+ {
+@@ -1562,6 +1578,7 @@ static const struct supplier_bindings of_supplier_bindings[] = {
+ 	{ .parse_prop = parse_resets, },
+ 	{ .parse_prop = parse_leds, },
+ 	{ .parse_prop = parse_backlight, },
++	{ .parse_prop = parse_i2c_parent, },
+ 	{ .parse_prop = parse_panel, },
+ 	{ .parse_prop = parse_msi_parent, },
+ 	{ .parse_prop = parse_pses, },
 -- 
 2.53.0
 
