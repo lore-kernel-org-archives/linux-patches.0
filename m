@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797887755;
-	b=kqtYhTFpIWTSk7tAjpsW5gCSbFz8Zvn4RA4CFWOjIAfs7c+6QSOrnxOFDvAURwimVNVL
-	 T0yGu0ifIoyrnOl1Gxh6Di0lA4vMiiLFd53Mmg5uP6rBttdMM9b7Ainkx9Qw/eKH7fSI+
-	 Fp3Q2IYYDDDDj5DxVygi1huwCQcHYgGFUEgzdFNLHcu9XPq9ccZNOItpOudmyBVqEanQ3
-	 X7P1nSSA0R3G5djjUktMMm7m5w4KVHmnYEaSlHnumeHJYOflcmr0j5WZg+5VGL9ymNVvP
-	 BhJbHFiHP6nb4zs+2zDgFoE7xJTVRyzq6OCZ5GvSgtH25CZf9NrZ/it8UHqTwo9S8mQ==
+	t=1797887816;
+	b=xiAif5ec89P9112NbQV/jCqnYr+S+OAFAeOAlSogwskwKtBdR7T56I/n5jhhKSW0+6Vo
+	 a+/4P4H9zG04YOfQ4KiJdbIBjp4o3q+IPRcaFKN3/21o6cYk4ipjriWZn3EXcjbcWsgrB
+	 BvB+DB8zO/x+i+qkNqJvmYti/p85tz8Ya0Wwc4B7nFJ3X4pGOpTIdgR2yYknN8ruOUmrx
+	 R/HP8cRfh9IITecpBvD6JxZr0ChMwxJtALbJYbHTBcqPGTpcfnRSMayJnZ00s5NxCqEPU
+	 mFBn0ECYxe5nZr4dqNlJYmXn6qbekdM59KtqDtdRUMsxrrRoVzamEjjS8EMCvT4TyIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797887755;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797887816;
 	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To:X-Last-TLS-Session-Version;
-	bh=NU0hTO9AZV/DKng8NRDkJfagu6nE0mIQoh1YJQvXvlE=;
-	b=mLdSgO3CcOpTSWiN7UV3lTZcAhbQLvVNZScGCBGkgJprlhD/nB+zFJBwZQodZHCeVzWY
-	 Wwo3bE2a0U/UfX6IQsGIMv7+3526pz9sBq52GeuHwXEBqx0GRNTj2mi6/MPIqghbwazn4
-	 iiUoKpJtdBJOhz94WzTwBoWNzxekZJ/i/gbORWsgfd0Dxwo8UvEDzv1kLuPKaSlQL+v1k
-	 UJxj/+p3M42lcuq/hcMTsx3cFZ65oR8p6jgkXVh5QQE+pwbMb+WEdTr0hxV6d2hPtIAHH
-	 Ui3bLzbEpWpIs0ih5AT1UNFWr0jPHG192Yty5A0HQpaNW8K7HW2i4x5irNWnjgt4cmA==
+	bh=lHhhzfLsQ2BNelVD5n0lZ9HaAszWE2ppZ1T3iDVms3w=;
+	b=zbdmnGoBYIqvx927eBgs7PVBNxzCAznojfjk+GJS9OqZmV0sznTS3bDxKLDO+SAs6zmm
+	 GuKzygR5zdPBir2uqirdEUKtypFYrr0fhEHmgi7fllZr+iAPFnIxdB93VcA9siHiSyMLs
+	 sv9MRRQKqggNnjgYXD5xP8khXlCr8klahGNcfOlZqpNx5bIU/Y9oXUl75HF8EjV3eCTk6
+	 TIva/+AK/XoCa1vNbart39Q9XjembeJe+Fmo3gmboiE2ztshPJCTIwdVYIcWyVN5QqYz9
+	 45XHQJ79Dv90Qj9HQQv5t472Q2q7wLiU66jtlrhUUlGRD/fuptHOiOVrppqohxzWRWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nabladev.com;
 	spf=pass smtp.mailfrom=nabladev.com;
-	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=SboAwfQO;
+	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=aXF3mHw1;
 	arc=none smtp.remote-ip=178.251.229.89
 Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6C14606A330
-	for <patches@lists.linux.dev>; Mon, 21 Dec 2026 21:15:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6C14606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA228606A31A
+	for <patches@lists.linux.dev>; Mon, 21 Dec 2026 21:16:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA228606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=SboAwfQO
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3B887111C75;
-	Mon, 21 Dec 2026 22:15:44 +0100 (CET)
+	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=aXF3mHw1
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id F177F111A11;
+	Mon, 21 Dec 2026 22:16:48 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1797887748;
+	s=dkim; t=1797887810;
 	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=NU0hTO9AZV/DKng8NRDkJfagu6nE0mIQoh1YJQvXvlE=;
-	b=SboAwfQOAfMP2Uci8mF1MZaE3CHstqtl5LeJ00SHCxgbjoxiCH9rV+apJ2VWWz9IQVfxUs
-	8eQLGpNveh3pMDbBw4nglfXCEWyLUSnBiTqQa13l8VWzDPik9GzsJWLA68cRSyZuoyuTZj
-	J/8hpjJ+LnbiPET6Sey1VLABnCZ7IePePveYC4vGOHlA3F5PlfPebCe4MiywbzyR3LwwJ4
-	lDKr6ytudy/b5pF+Tp3jA1ZDI7TmXmnwnkRZ5gyZDWe2Tq6GHFH8F4vtGnSI+XzSxiPTFP
-	AtunhgD9FKiipZ1HAsSDqblcZmmDZx9QfP7QhQBvQ0A39KBUSnRYI2EAz32LDA==
-Date: Mon, 21 Dec 2026 22:15:42 +0100
+	 in-reply-to:references; bh=lHhhzfLsQ2BNelVD5n0lZ9HaAszWE2ppZ1T3iDVms3w=;
+	b=aXF3mHw1KPuJVDQvxRfcb0g9H6+p/E5158qkzNKULz6aT8riZpN/Lr550cSbqitUAenDLD
+	eK+j2tehQiQIYmQy8bSldTe3k+pISRqGbKnWs8lSW7nJczijWch+mg9OM9LeLgVlYbVMd4
+	HbtrP5Or6rpaD9VZkkjwdciAlZ5q/g+j7EjInodeBJC+/x503B4xs8T0RMixtHUC2KpX52
+	mfVfvEqUbUm1hPCypb/9Fs4emedY9SaqO2z49wfQF+GVKylIUp6xIRJIq9kCUfUTgL0GUH
+	kKUU1g+y/YDcW/rQoC6zZ5X5qeIhZ5D64uGGIyvIQyTDdMaxRM9lPvvWU6oKMg==
+Date: Mon, 21 Dec 2026 22:16:47 +0100
 From: Pavel Machek <pavel@nabladev.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: stable@vger.kernel.org, patches@lists.linux.dev,
@@ -55,9 +55,9 @@ Cc: stable@vger.kernel.org, patches@lists.linux.dev,
 	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
 	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
 	sr@sladewatkins.com
-Subject: Re: [PATCH 7.3 000/359] 7.3.11-rc1 review
-Message-ID: <aymW_nD-Z2DOjgTT@duo.ucw.cz>
-References: <20261221155105.993400613@linuxfoundation.org>
+Subject: Re: [PATCH 6.18 000/336] 6.18.71-rc1 review
+Message-ID: <aymXP3HhmMNOyIXU@duo.ucw.cz>
+References: <20261221155103.306125005@linuxfoundation.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -68,40 +68,40 @@ List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="hVtk7Ix5qbk8zATc"
+	protocol="application/pgp-signature"; boundary="17i9CGZVRu68nr95"
 Content-Disposition: inline
-In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
+In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 X-Last-TLS-Session-Version: TLSv1.3
 
 
---hVtk7Ix5qbk8zATc
+--17i9CGZVRu68nr95
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
 Hi!
 
-> This is the start of the stable review cycle for the 7.3.11 release.
-> There are 359 patches in this series, all will be posted as a response
+> This is the start of the stable review cycle for the 6.18.71 release.
+> There are 336 patches in this series, all will be posted as a response
 > to this one.  If anyone has any issues with these being applied, please
 > let me know.
 
 CIP testing did not find any problems here:
 
-https://gitlab.com/cip-project/cip-testing/linux-stable-rc-ci/-/tree/linux-7.3.y
+https://gitlab.com/cip-project/cip-testing/linux-stable-rc-ci/-/tree/linux-6.18.y
 
 Tested-by: Pavel Machek (CIP) <pavel@nabladev.com>
 
 Best regards,
                                                                 Pavel
 
---hVtk7Ix5qbk8zATc
+--17i9CGZVRu68nr95
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCaymW/gAKCRAw5/Bqldv6
-8re1AKCwrvQSxYd+E5p+YRk39Q7tXvmwkwCdF2SVY6Xdl/xGeRw/UT5U4s0ecYA=
-=h6iQ
+iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCaymXPwAKCRAw5/Bqldv6
+8rB0AKCe+slMjI8Tl188tn1tasz41PgBxgCcCh+sj89BUu/+1Vn6Q/fNgVz5UNA=
+=L+Lh
 -----END PGP SIGNATURE-----
 
---hVtk7Ix5qbk8zATc--
+--17i9CGZVRu68nr95--
