@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868814;
-	b=bCR+nGEcYbKCARqWejb3UzIicZ2sBC5akIUg6aDOOWAR4waNJVNJjYVpR7WGM1VjCl7b
-	 AovKZoKJ3RUA8mnUbFBMkYnVUzzxWrgndOFqc6P6Y3V2F90oc4MJ20pTE8QsX1ThC1evi
-	 wLIHNZiKIslg792E/neuru+CbUE5POQr3JpGoXrhytsHh6BtDm/mITLb9n/47EuNt78eW
-	 lGl+Ah5N4BMCsiY7qcPvYIYwq8ROBo8ut5/whvnLKVSkb0CbORAgRX/nQ71eIiVdSXfdz
-	 vkf6QcFYvEmu/HFUa4Bu/ha+/zcfxt/cGTMzpvtdrNrQcCZIs2tFIaz9SVhUK//THvA==
+	t=1797868816;
+	b=wXDLyqG2LT55PVqG0s3k2ssvqoxYyoUu5XInJUx5tXJmgoNEtwPd/PgiuxsB6jsE9l9V
+	 y4fSq75niPtysSEF04wyCBFJOw2xurXpSyejPCvgVs2SJXcrcL92uQv8M9sEexthiE1hA
+	 VU1Cj9lVe0S53DeEmnYJFDJ9f+a1jI118U+1K7VllINAdVGTK4m5eAhRnR+HuYdf7kPQR
+	 73Se37PXL7+DCUdt0JdLgC+KoWk03k2Sk8pjxarndETeB2yaKIMihg2r0DrS8ZrmOVAvk
+	 Ws2dlxb0uzrgyg2A0hXn9UFzUgnOI9r7zCz6/YQ8QohZEapHsmoKHhhhUg2ayTacUag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868814;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868816;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cNO7ea1H8dCC1cxN0ZC0GIbw93ddkysZI6iufP/N9Zk=;
-	b=mFYaVHBcb5xFB+UYVdkvLFn6qfBM0mTXpg1W81FpQho8WnDDM8qDlTBZthVaZg7HHV0L
-	 ASTLfCrOe7ueRz7SkGkmTtZmhmf/VurcN9536nVFs4JdO+gsJGZAHIz5vfV3F6jLmX7DT
-	 WmWuMRoOJH3jJ2Fxnxz0azv5Ow04HcramTWmr2Rc13RaavStwQCcm0K91j5tDnSMQisgj
-	 TEdHNB07bYCB/WsDmcpPUOaSDqXZDi55+9kienqN5Z/7ITk+9f9rvjdm9V+eVWxzFD3D2
-	 I/iTChojH4mHeWPD9uNLTiI9AZHie/Qe09vVjAztafZFFUTk4f/CdaOwRxmmRQqeoaA==
+	bh=thHLj/9+/ipjF+4Nkvn7QLnrzBtjSGmECdlz76z1dRo=;
+	b=3IJKBRlZ38DX7rwb5g5AD8OCzjHuXhv5RjG4+kd3zzs1BLQiN4Hjvz8Dt65AE2QVSPyq
+	 8uT20EcpIabDwzFvOXdABl6GIv+Pz/ufrAey/H+TDkr9F503KXKhuH7+FgCcx9q/ldcLu
+	 R5fYNYrhw34+dvTQmuGrQl4wG0aVTLbYS+kdo3Z1J5iXGyJPYZwuUBoSJe2xVSFjG8dus
+	 sqyqjLNIdj3i+LerCz154jfK7WSXOVPUTrgwqTiZvXxr+dXLsLoXeq0AVaFxWgN5OQTpy
+	 PhjH6R8ewRXQfZmqIOBwL0Vta+aLvIbjYKKgixOV7Usu+bL067IcWjCQS8bMYsDPlEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lvp26BkW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yH1N2S3R;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 211BC606A33A;
-	Mon, 21 Dec 2026 16:00:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D21D606A33A;
+	Mon, 21 Dec 2026 16:00:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lvp26BkW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 838BF1F000D9;
-	Mon, 21 Dec 2026 16:00:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yH1N2S3R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 097001F000D9;
+	Mon, 21 Dec 2026 16:00:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868814;
-	bh=cNO7ea1H8dCC1cxN0ZC0GIbw93ddkysZI6iufP/N9Zk=;
+	s=korg; t=1797868816;
+	bh=thHLj/9+/ipjF+4Nkvn7QLnrzBtjSGmECdlz76z1dRo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Lvp26BkWKodeFEhRr8FEdT/h4cGlEgW1fXIH9hQ4A/tE+5ZHG9XgotbWXDgDn0dTg
-	 GhuBiF8oYJzioyW/TiKt6fLh5wBec/SAfq88Y8fgNRggUYUhAAFnFH7fuOeeSY4REZ
-	 RY8s4NdlUgqcgTKfAJrxGrd+W8lqTmpivP1KTrF0=
+	b=yH1N2S3RTjuO4+xB9F87mFt8A1QPW30pwsejSw8c9T3huawpqtszv4+2kx+pB5eM3
+	 jc9Rze01mjbK1yy2Av48+mPaWXbq9luA/0zOgOW+EM0x04zpx7x/iduec6hIPhDg/6
+	 T+hyFAdn1g0BVBfk4tifUxGR/xFMQ9umrmF5VyNI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Tian Xuechen <202300460064@mail.sdu.edu.cn>,
-	Changhuang Liang <changhuang.liang@starfivetech.com>,
 	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 7.3 147/359] pmdomain: starfive: Fix potential stale domains on probe failure
-Date: Mon, 21 Dec 2026 16:50:47 +0100
-Message-ID: <20261221155109.491566408@linuxfoundation.org>
+Subject: [PATCH 7.3 148/359] pmdomain: sunxi: Unregister D1 PPU domains on driver removal
+Date: Mon, 21 Dec 2026 16:50:48 +0100
+Message-ID: <20261221155109.514842245@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -70,64 +69,67 @@ Content-Transfer-Encoding: 8bit
 
 From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 
-commit 2af50f4fd55aeba8ae12239ae905a403521ebc2f upstream.
+commit 9b3137eb3d70b01eb1d8c75d26515232620d12dc upstream.
 
-If initializing a later domain or registering the provider fails, probe
-cleanup frees domains already linked into the generic power-domain list.
-A later domain-list traversal can then access freed memory.
+The D1 PPU driver leaves its provider and power domains registered on
+module unload. Delete the provider and remove each domain that was
+initialized. Also unwind these domains if provider registration fails.
 
-Check domain initialization errors and remove successfully initialized
-domains before returning a probe error.
+This issue was found by our static analysis tool under development.
 
-Fixes: 08b9a94e8654 ("soc: starfive: Add StarFive JH71XX pmu driver")
+Fixes: 0e30ca5ab0a8 ("soc: sunxi: Add Allwinner D1 PPU driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-Reviewed-by: Changhuang Liang <changhuang.liang@starfivetech.com>
 Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/pmdomain/starfive/jh71xx-pmu.c |   13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ drivers/pmdomain/sunxi/sun20i-ppu.c |   20 ++++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
 
---- a/drivers/pmdomain/starfive/jh71xx-pmu.c
-+++ b/drivers/pmdomain/starfive/jh71xx-pmu.c
-@@ -309,7 +309,9 @@ static int jh71xx_pmu_init_domain(struct
+--- a/drivers/pmdomain/sunxi/sun20i-ppu.c
++++ b/drivers/pmdomain/sunxi/sun20i-ppu.c
+@@ -99,6 +99,19 @@ static int sun20i_ppu_pd_power_off(struc
+ 	return sun20i_ppu_pd_set_power(pd, false);
+ }
  
- 	pmd->genpd.power_on = jh71xx_pmu_on;
- 	pmd->genpd.power_off = jh71xx_pmu_off;
--	pm_genpd_init(&pmd->genpd, NULL, !is_on);
-+	ret = pm_genpd_init(&pmd->genpd, NULL, !is_on);
-+	if (ret)
-+		return ret;
- 
- 	pmu->genpd_data.domains[index] = &pmd->genpd;
- 
-@@ -362,19 +364,24 @@ static int jh71xx_pmu_probe(struct platf
- 		ret = jh71xx_pmu_init_domain(pmu, i);
- 		if (ret) {
- 			dev_err(dev, "failed to initialize power domain\n");
--			return ret;
-+			goto remove_domains;
- 		}
- 	}
- 
- 	ret = of_genpd_add_provider_onecell(np, &pmu->genpd_data);
- 	if (ret) {
- 		dev_err(dev, "failed to register genpd driver: %d\n", ret);
--		return ret;
-+		goto remove_domains;
- 	}
- 
- 	dev_dbg(dev, "registered %u power domains\n", i);
- 
- 	return 0;
++static void sun20i_ppu_remove_domains(struct genpd_onecell_data *ppu)
++{
++	for (unsigned int i = 0; i < ppu->num_domains; i++)
++		if (ppu->domains[i])
++			pm_genpd_remove(ppu->domains[i]);
++}
 +
-+remove_domains:
-+	while (i--)
-+		pm_genpd_remove(pmu->genpd_data.domains[i]);
++static void sun20i_ppu_remove(struct platform_device *pdev)
++{
++	of_genpd_del_provider(pdev->dev.of_node);
++	sun20i_ppu_remove_domains(platform_get_drvdata(pdev));
++}
++
+ static int sun20i_ppu_probe(struct platform_device *pdev)
+ {
+ 	const struct sun20i_ppu_desc *desc;
+@@ -165,10 +178,12 @@ static int sun20i_ppu_probe(struct platf
+ 	}
+ 
+ 	ret = of_genpd_add_provider_onecell(dev->of_node, ppu);
+-	if (ret)
++	if (ret) {
+ 		dev_warn(dev, "Failed to add provider: %d\n", ret);
++		sun20i_ppu_remove_domains(ppu);
++	}
+ 
+-	return 0;
 +	return ret;
  }
  
- static const struct jh71xx_domain_info jh7110_power_domains[] = {
+ static const char *const sun20i_d1_ppu_pd_names[] = {
+@@ -225,6 +240,7 @@ MODULE_DEVICE_TABLE(of, sun20i_ppu_of_ma
+ 
+ static struct platform_driver sun20i_ppu_driver = {
+ 	.probe	= sun20i_ppu_probe,
++	.remove	= sun20i_ppu_remove,
+ 	.driver	= {
+ 		.name			= "sun20i-ppu",
+ 		.of_match_table		= sun20i_ppu_of_match,
 
 
