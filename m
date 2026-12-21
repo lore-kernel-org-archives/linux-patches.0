@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869473;
-	b=LkuJxQTcytmpYLWeQ02RlK/3YhumuKicD6LSrjQoseCs6i91BuBu1hxht99AbY7nJBf6
-	 BUauBHPr9cXc8Ca7jzlA4uN1tUmdzRi3XRO6OwrJEdPqRrkbzQg9PNBYsd0/JlDnDw0eI
-	 7GTcfDaC209rWstUNuSO3fs2QLBkjXgnW6LLWavxJNLxjvxwSsqHyqGo725UltqaBtl9n
-	 SaD8LQbX5kRJNnSZr2qGXBb/yC19WybqeIWawy7X9aVFQmIY0aUmduaO5xWQWsPTKj6Wf
-	 mUY/9ntJMaVIHiOMv/cbETVnMRCdNxTPWJuxSbeaXW7oHuKyPwhE0ib0Xx3ENA4eTYw==
+	t=1797869476;
+	b=UF5RPuLj6CjWlBL6F4ndJL0AT/e+EF49WDyxTgdn7Yu+n8EucRKCVUhj+K7dsXXV7H0k
+	 6KuoDgbhZCNqifihbPO15d9cH/OV8dEZFpQyFO7eukHJSVoQJXQTrZKevQ+1YWCKFCq2Z
+	 3irCLmXGpk99geoTuuq+9nh2D6soqG8M/7554xKzLMrGoQ3wV3Vpg3Ju3AZtiqLaSDUlD
+	 jZ/8a8ovkR84rfv/Cd24+GNK3zO0cBY0WnDyjXowTUKIw51Oduw5iFDgCcCk1BKrHNZXr
+	 ApegyrOFofvk1iaeddsaadxAjJveWCgOpHtI0aFfFPC3gaTrB8n6l10rOmRM5u1kAQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869473;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869476;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4mbswj1dkEJoFL7b0ebTiPto0EXTCcvGmFKG+1f+d8s=;
-	b=4DD2LCp0SqcR3bkTRPe+ebjHDQEJ5vuBKDbbaCZlyLHCssejjQ6lQn7/MtGSiBm69BSa
-	 FjEiiGc27dWMfZgWQBk/114mTOkl82Lhwx6kcgL/GFjfu8HYfvEj4KiSN7isw0jAMHdWq
-	 r0BWmD6IzUcFM3hCdEp1AbjCm/KxsHAuRpDJRj0POB6XoWTy3vP3XEWuRKApRha77mSOl
-	 6rkWpvfwQG7GxNOr03V+1vljA9KVUUE0dFK/vfQYJqFFK0ATor4WUvhBi50EQiVV9A3DJ
-	 17Hc+u0Owy49Q8zsQVu37NUcYkDjAiFgTQfhmfiNvF80NRR3kKDNfYCAss+RdGYuiZg==
+	bh=yiDobKfeCn7Z9siPNPWupeu4v0v0UfG4pqOTgy6YA28=;
+	b=vM1ExhGzeQFa+YOL1H1UhhwTN/tKDLIjT3cak5kTQ/LBZXJz7dYL5MZwNPm1mB2v+lEw
+	 IzDzgcA/zCQ2Qlnsj3rhyDiBMJL7KtyFduPelyBZisy3lN84elfLArVOAF4f2HDYMyMrz
+	 SoGwritfWFfYqOiklNg/NRFoajgJiLVA2cAWqXxVsngQZfuSyoAbecN7tBC7bCM+3Keyq
+	 1PKt7snGnc/F2kHfVuOCE3C9rMdm2JCN7DcZMYSmAc2vvnV8jcvjl1icx3995TiR0wZBV
+	 G3/UMHx0lw6NrvdfF2FF4Gnppm8Urw6JD/yieFJyaDY/Mzy9hZPS5Sf1imUU66xuTQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k5HPXJoW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wP6I4or3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44E4C606A31A;
-	Mon, 21 Dec 2026 16:11:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEE99606A31A;
+	Mon, 21 Dec 2026 16:11:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k5HPXJoW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6DBE1F000D9;
-	Mon, 21 Dec 2026 16:11:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wP6I4or3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BBF81F000D9;
+	Mon, 21 Dec 2026 16:11:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869473;
-	bh=4mbswj1dkEJoFL7b0ebTiPto0EXTCcvGmFKG+1f+d8s=;
+	s=korg; t=1797869475;
+	bh=yiDobKfeCn7Z9siPNPWupeu4v0v0UfG4pqOTgy6YA28=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k5HPXJoWgMGSgxEu5exb3VagDZXj5zUBOkRI6pCjPbEN74bzzY07uOoGfCANjM8wt
-	 gGLGpSYpDY4yiXiK3nL5qoSYseM/M0h+ib338/65b9ENfhi5RBqP1ZkXDTjcJXjgvV
-	 PNwi/13I8AdVlTElMFSSLBcl9sJjH5PgV0cf680g=
+	b=wP6I4or3TmjrzldHoSb+3JOdql+GHHP57W8OYoqvUirH74SMyn0nRI9X42K76lQOs
+	 hcDiHbJkBhMKh0/oMRvGM4t6Y0KuILfol1V3bUUjWeJ6nB4YTtMaYwIbNGbEdRi0Pl
+	 WKe16uqpjuBY7/3cgUvcKoz9howlB3wBuSBXm9E0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Michael Greenberg <michael@greenberg.science>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>
-Subject: [PATCH 6.18 050/336] namei: dont count symlinks twice when a lookup restarts
-Date: Mon, 21 Dec 2026 16:49:51 +0100
-Message-ID: <20261221155104.490023658@linuxfoundation.org>
+	"Cen Zhang (Microsoft)" <cenzhang@linux.microsoft.com>,
+	Weiming Shi <bestswngs@gmail.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 6.18 051/336] net/sched: fix rate estimator use-after-free when clearing NOLOCK
+Date: Mon, 21 Dec 2026 16:49:52 +0100
+Message-ID: <20261221155104.512862089@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -67,80 +68,102 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Michael Greenberg <michael@greenberg.science>
+From: Weiming Shi <bestswngs@gmail.com>
 
-commit 3b70f8e60547eda8f6198f10525964834d4e0481 upstream.
+commit 870e839194aea76533bed416cefc83355aaa0d39 upstream.
 
-Since commit 2788cc47f459 ("Don't reset ->total_link_count on nested
-calls of vfs_path_lookup()"), only set_nameidata() sets
-->total_link_count, once per lookup. When a walk in RCU mode fails
-with -ECHILD, filename_lookup(), __filename_parentat(), do_file_open()
-and do_file_open_root() retry it in ref-walk mode with the same
-nameidata, and the retry re-counts every link the abandoned walk had
-already followed. The LOOKUP_REVAL retry after -ESTALE does the same.
+qdisc_create() sets up the TCA_RATE estimator before qdisc_graft() runs.
+When a lockless qdisc with per-CPU stats (such as pfifo_fast) is
+attached under a locked classful parent, gen_new_estimator() saves
+sch->cpu_bstats in est->cpu_bstats and arms est->timer, after which
+qdisc_graft() calls qdisc_clear_nolock() and frees sch->cpu_bstats.
 
-So a path that crosses n symlinks fails with -ELOOP if the RCU walk
-got through more than MAXSYMLINKS - n of them before giving up, which
-is possible for any n > MAXSYMLINKS / 2. A mount or umount anywhere
-on the system can make an RCU walk give up, since it changes
-mount_lock's sequence count, so whether such a lookup fails depends on
-unrelated activity. Opening the first link of a chain for 3 s, in a
-4-CPU KVM guest, while another process mounted and unmounted a tmpfs
-in its own mount namespace:
+Creating the dangling estimator needs CAP_NET_ADMIN in a user/network
+namespace:
 
-         v7.4-rc4               with this patch
-  links  opens      -ELOOP      opens      -ELOOP
-  20     1,350,902  0           1,109,467  0
-  21     1,352,363  259,737     1,036,744  0
-  40       947,012  449,441       571,202  0
-  41       973,308  973,308       852,776  852,776
+  tc qdisc add dev lo root handle 1: prio
+  tc qdisc add dev lo parent 1:1 estimator 250msec 500msec pfifo_fast
 
-Without the mount loop, a 40-link chain never failed: 0 of 1.1 million
-openat2() calls on a v7.3 host. The reproducer is below.
+est_timer() then reads the freed per-CPU stats on every tick. Because
+per-CPU memory is not KASAN-instrumented, those reads stay silent until
+a freed dynamic per-CPU chunk is reclaimed and unmapped, at which point
+est_timer() faults in softirq context:
 
-The fix is simple: restart the count in path_init(), which begins
-every attempt, at the value set_nameidata() saved, if such a value
-exists. This avoids the DoS risk 2788cc47f459 fixed while fixing the
-incorrect -ELOOP returns.
+  BUG: unable to handle page fault for address: ffffe8ffffa5dbc0
+  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+  RIP: 0010:gnet_stats_add_basic (net/core/gen_stats.c:139 net/core/gen_stats.c:160)
+  Call Trace:
+   <IRQ>
+   est_fetch_counters (net/core/gen_estimator.c:69)
+   est_timer (net/core/gen_estimator.c:83)
+   call_timer_fn (kernel/time/timer.c:1749)
+   __run_timers (kernel/time/timer.c:1800 kernel/time/timer.c:2375)
+   run_timer_softirq (kernel/time/timer.c:2387)
+   handle_softirqs (kernel/softirq.c:669)
+   __irq_exit_rcu (kernel/softirq.c:786)
+   sysvec_apic_timer_interrupt (arch/x86/kernel/apic/apic.c:1062)
+   </IRQ>
+  Kernel panic - not syncing: Fatal exception in interrupt
 
-Fixes: 2788cc47f459 ("Don't reset ->total_link_count on nested calls of vfs_path_lookup()")
+Pass the parent qdisc to qdisc_create() and clear NOLOCK right after
+qdisc_alloc(), so gen_new_estimator() sees sch->cpu_bstats as NULL and
+falls back to &sch->bstats. Keep the check in qdisc_graft() for stable
+trees predating commit bc50835e83f6 ("net: sched: Disallow replacing of
+child qdisc from one parent to another").
+
+Found with an LLM-assisted code review (also reported earlier by Cen
+Zhang) and reproduced in QEMU on an unmodified kernel. Tested with the
+reproducer in QEMU; tdc selftests were not run.
+
+Fixes: 8a53e616de29 ("net: sched: when clearing NOLOCK, clear TCQ_F_CPUSTATS, too")
+Reported-by: Cen Zhang (Microsoft) <cenzhang@linux.microsoft.com>
+Link: https://lore.kernel.org/netdev/20261030030453.31928-1-cenzhang@linux.microsoft.com/
 Cc: stable@vger.kernel.org
-Link: https://github.com/rrnewton/hermit/issues/5045
-Signed-off-by: Michael Greenberg <michael@greenberg.science>
-Link: https://patch.msgid.link/87zeuz5o4j.fsf@hippogriff
-[brauner: add comments to __set_nameidata() and path_init()]
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+Link: https://patch.msgid.link/20261208171230.2285426-2-bestswngs@gmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/namei.c |   11 +++++++++++
- 1 file changed, 11 insertions(+)
+ net/sched/sch_api.c |    8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
---- a/fs/namei.c
-+++ b/fs/namei.c
-@@ -668,6 +668,11 @@ static void __set_nameidata(struct namei
- 	p->pathname = likely(name) ? name->name : "";
- 	p->path.mnt = NULL;
- 	p->path.dentry = NULL;
-+	/*
-+	 * path_init() resets this for every attempt but restore_nameidata()
-+	 * copies it back to the outer lookup even if path_init() never ran,
-+	 * e.g., when alloc_empty_file() fails in do_file_open().
-+	 */
- 	p->total_link_count = old ? old->total_link_count : 0;
- 	p->saved = old;
- 	current->nameidata = p;
-@@ -2556,6 +2561,12 @@ static const char *path_init(struct name
- 	nd->flags = flags;
- 	nd->state |= ND_JUMPED;
+--- a/net/sched/sch_api.c
++++ b/net/sched/sch_api.c
+@@ -1269,7 +1269,7 @@ static int qdisc_block_indexes_set(struc
  
-+	/*
-+	 * Restart the count for every attempt so that a retry after -ECHILD
-+	 * or -ESTALE doesn't count the same links twice.
-+	 */
-+	nd->total_link_count = nd->saved ? nd->saved->total_link_count : 0;
-+
- 	nd->m_seq = __read_seqcount_begin(&mount_lock.seqcount);
- 	nd->r_seq = __read_seqcount_begin(&rename_lock.seqcount);
- 	smp_rmb();
+ static struct Qdisc *qdisc_create(struct net_device *dev,
+ 				  struct netdev_queue *dev_queue,
+-				  u32 parent, u32 handle,
++				  struct Qdisc *p, u32 parent, u32 handle,
+ 				  struct nlattr **tca, int *errp,
+ 				  struct netlink_ext_ack *extack)
+ {
+@@ -1293,6 +1293,8 @@ static struct Qdisc *qdisc_create(struct
+ 	}
+ 
+ 	sch->parent = parent;
++	if (p && (sch->flags & TCQ_F_NOLOCK) && !(p->flags & TCQ_F_NOLOCK))
++		qdisc_clear_nolock(sch);
+ 
+ 	if (handle == TC_H_INGRESS) {
+ 		if (!(sch->flags & TCQ_F_INGRESS)) {
+@@ -1759,7 +1761,7 @@ create_n_graft:
+ create_n_graft2:
+ 	if (clid == TC_H_INGRESS) {
+ 		if (dev_ingress_queue(dev)) {
+-			q = qdisc_create(dev, dev_ingress_queue(dev),
++			q = qdisc_create(dev, dev_ingress_queue(dev), NULL,
+ 					 tcm->tcm_parent, tcm->tcm_parent,
+ 					 tca, &err, extack);
+ 		} else {
+@@ -1776,7 +1778,7 @@ create_n_graft2:
+ 		else
+ 			dev_queue = netdev_get_tx_queue(dev, 0);
+ 
+-		q = qdisc_create(dev, dev_queue,
++		q = qdisc_create(dev, dev_queue, p,
+ 				 tcm->tcm_parent, tcm->tcm_handle,
+ 				 tca, &err, extack);
+ 	}
 
 
