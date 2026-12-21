@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873982;
-	b=qHLqV4uTVaQCvMzoi0iECfH9sxohOBkUxW9xovN5wPejaCHxXEkztnBtXUTU9IutY2Wn
-	 wazlsQpTun7kzE7yYJqSgnu1H+zI7+1mTUGfV+wL90wGQ7uxU6MtJRpZHl1BFRyC+Jp65
-	 8v5vXu+9wRCCXxSKxO4vyTKTH2OXh7H1a3vjp8ROBIWbWKuDyAa0iWDoPqMFMXOltGOE5
-	 JfJT5j2aXoMYF2icjkwJPSwG68Ci952/o3TExhA7QL4lc+5PVa6j0jxSM+iEqVlnlQaNr
-	 ZBrPoI+rEitYj6pEzTZZNpE9az+FXzrYFLOKIiVo6w2nFNVj3of7BDgnaxKV0qWKMoA==
+	t=1797873984;
+	b=nZZmOIC5gZ11XgQ79zmj3LqVSIMaQ49ZMdyxfM4qP/p4+Jwb1qEQay1rHdMO6Gjak98/
+	 oHXBQxykHlCVHqv1sXcT+1sEMXMEQ6rZ09MR3SXcUdgOkn74Pv7Y/tzrOb+de67AhaC6C
+	 Rb7iduo7BJa9rZzklBEZ/q+5NY8Avem5OZeRFksrTM9lxJonr9bp4cXFQQepIvVXNIW7W
+	 rqVzqCZVv7CbKiFfhYYXEV4JQXPLneYXTWuYWCby5xF/Edq4z/yKyjfwiZXrpAkyxTfRh
+	 E56GoLec5uGp7wt+5FqqwythwRZY3x1aHjNnn6KTbGfb/J6vJs5AXOd5l93x33dKIiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873982;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873984;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=uj0GA4gPJAokV8hbLFAY86Dbn8d/q2Fac4BO6FKZHoI=;
-	b=tfpvAzoiEGqh/quZDM+m5xdAwE+efm869eOIPZQ6jHVBdgBRbUh7YUSkiMNW5m64B3nF
-	 I2mwmx3qVOZSphmk715vvIbnXdVrffbamZVo+Ahf3mVcxJgt4TuZEfaT020dbZBz5Flcp
-	 StnvQOcr7DdT416THoI68PY+WTVk0xG813bQH0xyBcK/PrUWeykCmzaqkm+Ma4VqFICG+
-	 UXGAu9VtsGCqgP3ZRqdLO/cYGTWIGAQRM7x5xTMAzWaB2nNfkdVGLoOjYlaZn99aJ5NXV
-	 dT2eOX0UdqSH7HD+MFiG+O8HVq6lZ4QSLs3uOHJOkxqoQ8z7rkritT9tlwox95T08qw==
+	bh=EYlwnotWesQytmZXJrezT+DGrSSFxkajRRnnWG8P/Nk=;
+	b=gLnQsjmArJUQseIopBL3fKGh8esoeTi63V9PdosuumJfBFPzrpT5ddYgR3bQTy/bFaUy
+	 QLpBHI0M9bS/V07v6kOjvB9LFSGXI36+rMkJ6Fjw0xZ0J96rNJoEfX3lLsK6kWEoxKvEL
+	 QsvqZfPbe4EHG6mF5jbJXO2g02/TyBBqlrBmujCKwsJMbDWv5cylWb40xZmsVldABsc6j
+	 CaHJS4MmK01Fx0jrK0Bk1+XicC80D007Dld4JIJ9My2FF3KK5OrLTNozK1z5DX2yW5jqN
+	 3ES6oX+h47eUnxuQS+0e0W2RdPajXBdoSKO7RjkQItv236pc/JAlWkZOxnXs9N8PSGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RLHuVidC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ggASq9xE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B470C606A336;
-	Mon, 21 Dec 2026 17:26:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D168A606AF0C;
+	Mon, 21 Dec 2026 17:26:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RLHuVidC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C85E11F000D9;
-	Mon, 21 Dec 2026 17:26:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ggASq9xE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDEC11F000D9;
+	Mon, 21 Dec 2026 17:26:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873982;
-	bh=uj0GA4gPJAokV8hbLFAY86Dbn8d/q2Fac4BO6FKZHoI=;
+	s=k20260515; t=1797873984;
+	bh=EYlwnotWesQytmZXJrezT+DGrSSFxkajRRnnWG8P/Nk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RLHuVidC5R12jOTAbZpYT50G3L/9hTd5bnV1hYrNBtqhKNWil/GeZ0ERjj94GFPlN
-	 /9HmuTaR2hQjBo5c3Ml1AbNPhsnz6hZULa/tVOrycCYDa7IrjtLxJmfwRr0liOr6Gs
-	 npEUuV/wZtj4KQws1nbhoH3wwJ81l0+dL/s24o+hvtrv2QQL/CYJ/eY+h4nI+Q29rr
-	 unjeUi7EDhDiJI4ExybjJyYfSFw/kofNEfTGxlkhcLoSMIdTl1qcpLsiVWaj93ujpf
-	 cHRZfjTIpHLTPcqfHLNUhJgx5d2iY4U77xqWAYm/uTcJ9cPm8X/ZmZXsPWDV4SSxia
-	 M9KA3H/ICte2g==
+	b=ggASq9xEw6lrrrRTG6azi7YK1B08bhO879b+jN7M3l+4Ab0A1NQvT2Zfop08+LxE9
+	 FGxSidqHFb1VbKjFTEBGUUK3Ba8/s3PxHtFTWgfpNTRDR3wH30A10iHt5zH+x2LLkx
+	 31Y9QvD4xHvxpeQP2i6T74B2VgS5KGlPPjOkldSVntjOy0I9xDlc8KfidpJxlXZZZA
+	 SU61Xr37grw6Ttp7M9OB9RQymBwZv9qoj+CQDEE3WWZBRApHwQ798aFFI2UWxHNEMz
+	 aTsQ38UhluR/qUhgDv4vLe3TH9DxEGQuhAttDmjBn6wBnhU/9s1u2ikEvuyd7auQSg
+	 waRvhP9URK+9A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Xuewen Wang <wangxuewen@kylinos.cn>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
 	Sasha Levin <sashal@kernel.org>,
-	haver@linux.ibm.com,
+	sre@kernel.org,
+	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] misc: genwqe: free DDCB wait queues
-Date: Mon, 21 Dec 2026 11:55:33 -0500
-Message-ID: <20261221171316.1184659-418-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] power: supply: Fix power limit documentation
+Date: Mon, 21 Dec 2026 11:55:34 -0500
+Message-ID: <20261221171316.1184659-419-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,215 +70,298 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Xuewen Wang <wangxuewen@kylinos.cn>
+From: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
 
-[ Upstream commit 01c2f21ae42938f3b06e2e8f19e613b55eaf5c27 ]
+[ Upstream commit 23a00d8fb0452a4b182f4fea01e244f47758f4ee ]
 
-free_ddcb_queue() does not release the per-DDCB wait queues,
-which leaks memory whenever the service layer is released.
+The documentation for the input current and voltage limits recommends
+using those properties for problems that can be solved using a power
+limit. This contradicts the recommendation to prefer input_power_limit
+for such cases.
 
-Signed-off-by: Xuewen Wang <wangxuewen@kylinos.cn>
-Link: https://patch.msgid.link/20260902075405.944687-1-wangxuewen@kylinos.cn
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Similarly, the input_power_limit documentation recommends using the
+current or voltage limits for problems that can be solved with a power
+limit, which conveys the opposite of the intended meaning.
+
+Fix the wording to clarify that input_power_limit should be preferred
+whenever a power limit can address the problem, while current or
+voltage limits should be used when it cannot.
+
+Signed-off-by: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260821153949.2914201-1-daniel.lezcano@oss.qualcomm.com
+Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Analysis: should "misc: genwqe: free DDCB wait queues" (upstream
-01c2f21ae429) go to the v7.3.6 tree?**
+**Backport `23a00d8fb045` to the checked-out v7.3.6 tree.** Its ABI
+documentation tells readers to prefer `input_power_limit`, then directs
+them to current or voltage limits in the very cases where a power limit
+works. The patch corrects all three descriptions. It applies cleanly,
+and I verified that the resulting entries match upstream byte for byte.
+[Local ABI documentation](/home/sasha/linux-
+cve/Documentation/ABI/testing/sysfs-class-power:595)
 
-## Phase 1: Commit message
-- **1.1** Subsystem `misc: genwqe`. Verb "free", meaning it adds a
-  missing release. The stated intent is to free the per-DDCB wait-queue
-  array in `free_ddcb_queue()`.
-- **1.2** Tags: the author's SoB (Xuewen Wang, kylinos), Greg KH's SoB,
-  and a Link: to the patch.msgid. It has no Reported-by, Tested-by,
-  Reviewed-by, Fixes: or Cc: stable.
-- **1.3** The message says `free_ddcb_queue()` never frees
-  `ddcb_waitqs`, so memory leaks every time the service layer is
-  released. It includes no stack trace and no version information.
-- **1.4** Not hidden. This is an open memory-leak fix.
+### Phase 1 — Commit message
 
-## Phase 2: Diff
-- **2.1** One file, `drivers/misc/genwqe/card_ddcb.c`, with 3 lines
-  added and none removed. The only function touched is
-  `free_ddcb_queue()`. It is a surgical fix.
-- **2.2** Before the change, `free_ddcb_queue()` freed `ddcb_req` and
-  the coherent DDCB ring but not `ddcb_waitqs`. `setup_ddcb_queue()`
-  allocates that array with `kzalloc_objs(wait_queue_head_t, ddcb_max)`.
-  After the change, `kfree(queue->ddcb_waitqs); queue->ddcb_waitqs =
-  NULL;` runs, mirroring the existing `ddcb_req` handling.
-- **2.3** The bug is a memory leak (category a). The allocation is
-  `GENWQE_DDCB_MAX` (32) × `sizeof(wait_queue_head_t)`, roughly 768
-  bytes without lockdep and more with it.
-- **2.4** The fix is obviously correct. I checked for a new use-after-
-  free and found none:
-  - `genwqe_stop()` runs `genwqe_finish_queue()`, which wakes and drains
-    in-flight DDCBs. It then runs `genwqe_device_remove()`, which kills
-    the processes holding the device open. Only then does it run
-    `genwqe_release_service_layer()`.
-  - `genwqe_release_service_layer()` does `free_irq()` and
-    `kthread_stop(card_thread)` before calling `free_ddcb_queue()`. So
-    no ISR, card thread or user waiter can touch `ddcb_waitqs` after it
-    is freed.
-  - When `genwqe_stop()` runs a second time, the
-    `ddcb_queue_initialized()` checks (`ddcb_vaddr != NULL`) return
-    early. `queue_wake_up_all()` therefore never sees the NULL array,
-    and the double `kfree(NULL)` is harmless.
-  - The regression risk is very low.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `power: supply`. Action `Fix`. The stated
+intent is to correct the guidance for choosing an input limit. |
+| 1.2 Tags | `Signed-off-by: Daniel Lezcano
+<daniel.lezcano@oss.qualcomm.com>`, `Link:` to the original submission,
+and `Signed-off-by: Sebastian Reichel
+<sebastian.reichel@collabora.com>`. These are the complete commit
+trailers. [Original submission](https://patch.msgid.link/20260821153949.
+2914201-1-daniel.lezcano@oss.qualcomm.com) |
+| 1.3 Body | The author identifies a missing negation in all three
+descriptions. The symptom is contradictory advice to readers. The
+message identifies neither an affected release nor a runtime incident. |
+| 1.4 Hidden fix | The subject describes the fix directly. The missing
+word reverses the criterion for choosing a control. |
 
-## Phase 3: Git history
-- **3.1** `git blame`: the unfreed allocation came in with
-  eaf4722d4645c6 (Frank Haverkamp, 2013, "kvm-3.14-2~36^2~30", so v3.14
-  era). The free function is unchanged since that commit. The 7.3 tree
-  has had the leak since the driver was added.
-- **3.2** There is no Fixes: tag. Effectively it fixes the original
-  driver commit eaf4722d4645c6, which is in this tree.
-- **3.3** Recent file history in this tree is the kmalloc_obj
-  conversions (69050f8d6d075, bf4afc53b77ae, 32a92f8c89326), all
-  present. Upstream neighbours are d401772a9e18e (an unrelated SGL fix
-  in `card_utils.c`, already AUTOSEL'd) and a017697fe2af5 (comment
-  typos). The patch is standalone, not part of a series.
-- **3.4** The author is not the maintainer. Their other commits are in
-  unrelated areas (ntfs, damon).
-- **3.5** There are no dependencies. `git apply --check` of 01c2f21ae429
-  against v7.3.6 applies cleanly.
+### Phase 2 — Diff analysis
 
-## Phase 4: Mailing list
-- **4.1** `b4 dig -a` finds one revision only: [PATCH v1], 2026-09-02, h
-  ttps://patch.msgid.link/20260902075405.944687-1-wangxuewen@kylinos.cn.
-  The saved thread contains only the patch, with no replies, no NAKs and
-  no stable nomination.
-- **4.2** `b4 dig -w` shows it was sent to haver@linux.ibm.com (the
-  genwqe maintainer), Arnd, Greg and LKML. Greg applied it to char-misc.
-- **4.3** There is no bug report. The leak was found by code inspection.
-- **4.4** It is not part of a series.
-- **4.5** A lore search of the stable list since 2026-09 finds only
-  d401772a9e18e for genwqe. There is nothing for this commit and no
-  record of it being rejected.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `Documentation/ABI/testing/sysfs-class-
+power`, with 5 lines added and 5 removed across three hunks. The word
+diff consists of three insertions of `not`. |
+| 2.2 Before and after | **Current:** the fallback changes from problems
+a power limit *can* solve to those it *cannot* solve. **Voltage:** the
+same correction applies to the voltage fallback. **Power:** its own
+entry now reserves current or voltage limits for problems a power limit
+cannot solve. |
+| 2.3 Mechanism | This is a logic error in user-facing prose. The old
+condition contradicts the preference stated in the same entries. |
+| 2.4 Quality | Each hunk corrects one occurrence of the same error. The
+patch touches only description text, so its scope and regression risk
+are both small. |
 
-## Phase 5: Code semantics
-- **5.1** The modified function is `free_ddcb_queue()`.
-- **5.2** Its callers are `genwqe_release_service_layer()` and the error
-  path of `genwqe_setup_service_layer()`.
-  `genwqe_release_service_layer()` is called from `genwqe_stop()` and
-  from the error path of `genwqe_start()`.
-- **5.3** `genwqe_stop()` is called from:
-  - `genwqe_remove()` (unbind or hot-unplug)
-  - `genwqe_recover_card()`, via the health thread
-  - `genwqe_platform_recovery()`
-  - `genwqe_reload_bistream()`
-  - `genwqe_err_error_detected()` (AER)
-  - the error path of `genwqe_probe()`
+### Phase 3 — Git history
 
-  The recovery paths restart the card with `genwqe_start()`, which
-allocates the array again.
-- **5.4** The leak recurs on every bind/unbind, every error recovery or
-  bitstream reload, and every AER event. Triggering it takes root (sysfs
-  unbind) or a hardware error. Unprivileged users cannot trigger it.
-- **5.5** The analogous `ddcb_req` array was always freed in the same
-  function. Only `ddcb_waitqs` was missed.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | All five affected local lines trace to `a4496d52b343`,
+*power: supply: add input power and voltage limit properties*. It first
+appeared in the v5.3 release cycle and is an ancestor of local `HEAD`. |
+| 3.2 Origin | The candidate has no `Fixes:` trailer. Blame identified
+the introducing commit independently. Its message explains the
+distinction: power is the usual thermal-management constraint, while
+voltage itself matters on some regulators. Its diff introduced all three
+contradictory passages. |
+| 3.3 File history | Nearby upstream edits documented `load_switch` and
+revised the `Long Life` description. Local history includes changes to
+battery chemistry and USB types. These edits concern other entries. |
+| 3.4 Author | The path-limited author history shows an earlier driver
+change by Daniel Lezcano, `3d4e1bad7804b`, involving thermal-zone
+access. The listed power-supply maintainer is Sebastian Reichel, who
+reviewed this correction. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:21775) |
+| 3.5 Prerequisites | The patch needs only the three existing
+descriptions. The local applicability test confirmed it stands alone. |
 
-## Phase 6: Local tree
-- **6.1** The tree is v7.3.6. The allocation is at
-  `drivers/misc/genwqe/card_ddcb.c:1055` and `free_ddcb_queue()` is at
-  `card_ddcb.c:1100`. The bug is present.
-- **6.2** The patch applies cleanly.
-- **6.3** `git merge-base --is-ancestor` confirms 01c2f21ae429 is not in
-  this tree, and no alternative fix is present.
+### Phase 4 — Mailing-list evidence
 
-## Phase 7: Subsystem
-- **7.1** `drivers/misc/genwqe` is the IBM GenWQE PCIe accelerator
-  driver. It is PERIPHERAL.
-- **7.2** The driver gets little activity, mostly treewide changes and
-  small fixes.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion | `b4 dig` matched the submission by exact patch ID and
+found one revision, v1. Reichel wrote “Patch LGTM.” His only question
+concerned Lezcano signing twice with different addresses. Lezcano
+confirmed the duplicate was accidental. The thread contained no
+technical objection or stable nomination. [Maintainer
+review](https://lore.kernel.org/all/aqHQPhfxUkJlQJmv@venus/) · [Author’s
+reply](https://lore.kernel.org/all/b84c1dac-3774-4d17-a1cd-
+90323c7faced@oss.qualcomm.com/) |
+| 4.2 Recipients | `b4 dig -w` identified Reichel, Lezcano at both
+addresses, `linux-pm`, and `linux-kernel`. Reichel’s reply verifies that
+the maintainer reviewed the wording. |
+| 4.3 Bug report | The commit link leads to the submission. The four-
+message thread documents the contradiction and gives no field incident
+or affected-user count. [Original thread](https://lore.kernel.org/all/20
+260821153949.2914201-1-daniel.lezcano@oss.qualcomm.com/) |
+| 4.4 Series | The maintainer’s closing message identifies the patch as
+`1/1` and gives the exact candidate SHA. [Maintainer follow-up](https://
+lore.kernel.org/all/179113599813.190565.1879048790781384569.b4-ty@b4/) |
+| 4.5 Stable discussion | Searches of the stable archive by subject and
+by the distinctive erroneous wording both returned “No results found.” |
 
-## Phase 8: Impact and risk
-- **8.1** Only users with GenWQE hardware are affected.
-- **8.2** It triggers on each teardown cycle: driver unbind/rebind, PCI
-  error recovery, health-thread recovery, or bitstream reload. There is
-  no unprivileged trigger.
-- **8.3** The failure is a small leak (under 1 KB) per cycle, which
-  grows with repeated recovery or rebind. Severity is LOW-MEDIUM.
-- **8.4** The benefit is modest but real. The risk is minimal: 3 lines
-  that mirror the adjacent `ddcb_req` free, and I verified there is no
-  UAF exposure. The ratio favours backporting.
+### Phase 5 — Code semantics
 
-## Phase 9: Synthesis
-- **For:** it is a real, long-standing leak (present since v3.14) on
-  remove and recovery paths, not a one-time init leak. The fix is
-  trivially correct, applies cleanly, has no dependencies, and was sent
-  to the maintainer and applied by Greg.
-- **Against:** the driver is peripheral, the leak is small per
-  occurrence, nobody reported it, and the patch has no review tags.
-- **Unresolved:** none that affects the decision.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The diff modifies three ABI descriptions and zero
+functions. |
+| 5.2 Callers | Inapplicable to description text. |
+| 5.3 Callees | Inapplicable for the same reason. |
+| 5.4 Reachability | A reader encounters the defect when consulting the
+ABI. All three named properties exist in the local power-supply sysfs
+attribute table. [Attribute definitions](/home/sasha/linux-
+cve/drivers/power/supply/power_supply_sysfs.c:197) |
+| 5.5 Similar patterns | A search of the ABI file and
+`Documentation/power` found the reversed recommendation in precisely the
+three entries covered by the patch. |
 
-Stable rules checklist:
-1. Obviously correct: PASS. It mirrors the existing `ddcb_req` free, and
-   the teardown order rules out a UAF.
-2. Fixes a real bug: PASS. The leak is confirmed in this tree's code.
-3. Important issue: PASS, but marginal. It is a recurring leak on
-   teardown and recovery paths, low severity.
-4. Small and contained: PASS. 3 lines, one function.
-5. No new features or APIs: PASS.
-6. Applies to the local tree: PASS. `git apply --check` succeeds.
+### Phase 6 — Local applicability
 
-No exception category applies. The decision is YES: a zero-risk,
-obviously correct leak fix in a teardown path that repeats on recovery
-and rebind cycles.
+| Step | Record: |
+|---|---|
+| 6.1 Presence | Local `HEAD` is `1a0388846138`, tagged `v7.3.6`. The
+incorrect advice is present at lines 603–604, 621–622, and 636.
+[Current](/home/sasha/linux-cve/Documentation/ABI/testing/sysfs-class-
+power:603) · [Voltage](/home/sasha/linux-
+cve/Documentation/ABI/testing/sysfs-class-power:621) ·
+[Power](/home/sasha/linux-cve/Documentation/ABI/testing/sysfs-class-
+power:636) |
+| 6.2 Application | `git apply --check --verbose` accepted all three
+hunks at a 29-line offset. I also applied the patch to a temporary copy
+of the local file and compared each complete corrected entry with
+upstream. All three matched exactly. |
+| 6.3 Equivalent fix | The local entries still contain the original
+error. The path-limited history search found the introducing commit and
+no equivalent correction. |
 
-## Verification
-- [Phase 1] Parsed the tags: author SoB, Greg SoB and Link: only. No
-  Reported-by, Tested-by, Reviewed-by or Fixes:.
-- [Phase 2] Read `setup_ddcb_queue()` and `free_ddcb_queue()` in the
-  tree (`card_ddcb.c:1021-1114`). Confirmed `ddcb_waitqs` is allocated
-  at line 1055 and never freed.
-- [Phase 2] Read `genwqe_finish_queue()`,
-  `genwqe_release_service_layer()` and `queue_wake_up_all()`
-  (`card_ddcb.c:1305-1410`), and `genwqe_stop()` (`card_base.c:562`).
-  Confirmed `free_irq`, `kthread_stop` and the device removal all happen
-  before the free, and that the `ddcb_queue_initialized()` guards
-  protect a second call.
-- [Phase 3] `git blame`: the allocation and free logic come from
-  eaf4722d4645c6 (2013), and `git describe --contains` places it in
-  v3.14-era history.
-- [Phase 3] `git log origin/master -- drivers/misc/genwqe/`: upstream
-  commit is 01c2f21ae42938f3b06e2e8f19e613b55eaf5c27, first in
-  next-20261002. It is standalone.
-- [Phase 3] `git apply --check` of the upstream patch on v7.3.6
-  succeeds.
-- [Phase 4] `b4 dig -a`: single v1. `b4 dig -w`: the maintainer
-  haver@linux.ibm.com, Arnd and Greg were on Cc. `b4 dig -m`: the thread
-  has only the patch, no replies.
-- [Phase 4] A lei search of card_ddcb.c patches since 2026-08 shows only
-  this patch and comment-typo patches. A search of the stable list finds
-  no genwqe item other than d401772a9e18e.
-- [Phase 5] grep found the `free_ddcb_queue()` callers and the six
-  `genwqe_stop()` callers in `card_base.c`.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git merge-base --is-
-  ancestor 01c2f21ae429 HEAD` confirms it is not in the tree.
-- [Phase 8] `GENWQE_DDCB_MAX` is 32 (`card_base.h:42`), so the leak is
-  32 wait-queue heads per teardown.
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** — the file documents the power-supply
+class ABI. This particular defect affects guidance for three charging
+controls. |
+| 7.2 Activity | The last 20 local commits under `drivers/power/supply/`
+include recent charger, battery-reporting, and error-handling fixes.
+Blame establishes that the wording itself dates to 2019. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Readers choosing among input power, current, and
+voltage limits for a power supply. |
+| 8.2 Trigger | Consulting the affected descriptions exposes the
+contradiction. Reading it requires no privileged operation or particular
+timing. How often anyone acted on the advice is unverified. |
+| 8.3 Severity | **LOW.** The demonstrated failure is incorrect
+configuration guidance. The submission and discussion document no crash,
+corruption, or hardware failure attributable to it. |
+| 8.4 Trade-off | **Modest benefit, negligible regression risk.** Stable
+users gain a consistent rule for choosing an existing control. The
+entire semantic change is three words in the ABI reference. |
+
+### Phase 9 — Synthesis
+
+**9.1 Record:** The local defect, the original design rationale,
+maintainer review, and clean application favor backporting. The limiting
+factor is severity. Downstream misconfiguration and its frequency are
+unverified and carry no weight in the verdict.
+
+**9.2 Record:** The six requested criteria evaluate as follows. The
+local stable rules distinguish changes with concrete user benefit from
+trivial edits. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The new condition matches the
+introducing commit’s rationale. All three corrected local entries passed
+comparison with upstream. |
+| Fixes a real user-facing bug | PASS | The published instructions give
+conflicting directions for the same choice. |
+| Fixes a serious runtime issue | FAIL | The verified impact is low-
+severity documentation error. |
+| Small and contained | PASS | One documentation file, `+5/−5`, three
+inserted words. |
+| Introduces no feature or API | PASS | Only the descriptions of
+existing properties change. |
+| Applies to this tree | PASS | All three hunks applied without
+adjustment. |
+
+**9.3 Record:** The requested documentation-fix exception applies.
+Correcting the condition changes which control the reference advises
+readers to use.
+
+**9.4 Record:** Backport the standalone correction to v7.3.6. Its user
+benefit is directly visible in this checkout, and the verified patch
+requires no adaptation.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, `git describe HEAD`, `HEAD` SHA, and
+Makefile version. The matching project had no memory index. A path-
+limited search on local `master` returned no match. The same search on
+`v7.4-rc1` located the candidate. `git show` and trailer parsing
+verified the subject, body, authorship, and all three trailers. |
+| 2 | Inspected the parent and resulting ABI entries, three-hunk diff,
+`--numstat`, and word diff. `git show --check` passed. |
+| 3 | Blamed all five local lines and read the introducing commit and
+diff. Ancestry checks placed it outside v5.2 and in v5.3-rc1, v5.3, and
+local `HEAD`. Reviewed path-limited file, author, and property history
+and checked `MAINTAINERS`. |
+| 4 | Ran `b4 dig` in match, revision, recipient, and mbox modes and
+read all four messages. The web reader failed to open lore directly.
+Direct HTTP retrieval succeeded, including the linked submission and the
+archive searches. Both stable searches explicitly reported zero matches.
+A control search verified the archive was responding. |
+| 5 | Semcode was unavailable. Used the diff and `git grep` to check
+modified functions, property enums, sysfs attributes, and occurrences of
+the erroneous wording. |
+| 6 | Inspected numbered local entries, file history, differences from
+the upstream parent, and candidate ancestry. Ran the clean-apply check
+and isolated application. An initial word-comparison script mishandled
+punctuation. A corrected token diff verified exactly three insertions of
+`not`, and all three byte comparisons passed. The checkout file has no
+diff from `HEAD`. |
+| 7 | Checked the maintainer entry and the latest 20 local power-supply
+driver commits to establish ownership and activity. |
+| 8 | Assessed audience, trigger, severity, and risk against the local
+descriptions, full patch, and retrieved discussion. **Unverified:**
+downstream incidents and affected-user count. |
+| 9 | Read the checkout’s stable rules, verified candidate ancestry in
+`origin/master`, and applied the requested documentation exception to
+the verified local change. |
 
 **YES**
 
- drivers/misc/genwqe/card_ddcb.c | 3 +++
- 1 file changed, 3 insertions(+)
+ Documentation/ABI/testing/sysfs-class-power | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/misc/genwqe/card_ddcb.c b/drivers/misc/genwqe/card_ddcb.c
-index 969178573940f..c7261b5883c55 100644
---- a/drivers/misc/genwqe/card_ddcb.c
-+++ b/drivers/misc/genwqe/card_ddcb.c
-@@ -1103,6 +1103,9 @@ static void free_ddcb_queue(struct genwqe_dev *cd, struct ddcb_queue *queue)
+diff --git a/Documentation/ABI/testing/sysfs-class-power b/Documentation/ABI/testing/sysfs-class-power
+index 5641f1fd5fd6f..f73c50a019318 100644
+--- a/Documentation/ABI/testing/sysfs-class-power
++++ b/Documentation/ABI/testing/sysfs-class-power
+@@ -600,8 +600,8 @@ Description:
+ 		supply. Normally this is configured based on the type of
+ 		connection made (e.g. A configured SDP should output a maximum
+ 		of 500mA so the input current limit is set to the same value).
+-		Use preferably input_power_limit, and for problems that can be
+-		solved using power limit use input_current_limit.
++		Use preferably input_power_limit, and for problems that can not
++		be solved using power limit use input_current_limit.
  
- 	queue_size = roundup(queue->ddcb_max * sizeof(struct ddcb), PAGE_SIZE);
+ 		Access: Read, Write
  
-+	kfree(queue->ddcb_waitqs);
-+	queue->ddcb_waitqs = NULL;
-+
- 	kfree(queue->ddcb_req);
- 	queue->ddcb_req = NULL;
+@@ -618,8 +618,8 @@ Description:
+ 		input power to 5V when the screen is on to meet Google's skin
+ 		temperature targets). Note that this feature should not be
+ 		used for safety critical things.
+-		Use preferably input_power_limit, and for problems that can be
+-		solved using power limit use input_voltage_limit.
++		Use preferably input_power_limit, and for problems that can not
++		be solved using power limit use input_voltage_limit.
+ 
+ 		Access: Read, Write
+ 
+@@ -633,7 +633,7 @@ Description:
+ 		in the supply. Normally this is configured based on
+ 		system-level knowledge or user input. Use preferably this
+ 		feature to limit the incoming power and use current/voltage
+-		limit only for problems that can be solved using power limit.
++		limit only for problems that can not be solved using power limit.
+ 
+ 		Access: Read, Write
  
 -- 
 2.53.0
