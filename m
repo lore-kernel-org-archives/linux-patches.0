@@ -1,58 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873872;
-	b=CmNa3x8spcRvQB9qMdzGBeHWP17ibzuN1vECPTh9UJo+QqsPMs+ipKReUhs9o77JopGV
-	 sHDXdhJ5nLW1kSGTOSrZkZ7O5IfrKEpvwy6OxTjhxeimQ8C8ZO19FZcNCfUBBtycs1MVO
-	 57QB8nmk6a/rw9YBhOS/5SASOjrRNpX51pT9MGg560XVDYsKkBZ32Az6evHxZXofAFS4C
-	 484FRqHqmnJvTlV/Mlw7tKcGMPiLUaLMRErwYxetSbs6KRMLQNtIHqA3gY5H+zBChDgx1
-	 sAYVNrIKnQkBg/jx8YwwGDP52CaxfFIYR2XVx0OmJTcCI5kv3CMWWbCWBUzIFFcdhmg==
+	t=1797873874;
+	b=QMhdM6r0XNpXxel4qKKRi/E280O8Jo5J7alUkTnt1R5xR1qS6sm0mLtJDXN4o6UMl8jO
+	 4aZR+RCIzRzoibDL5zqDA2XiXOB8t3MdWimYXIGzByPPTMlg3y+R+YSMwIfpsEvAqvxZ3
+	 j57RhqJJB1kZZQDR3Khclz30Hx4db++iIiInyt9AvuLowGqGML5PjGXmxrj4cqglPBMwy
+	 oOfE1nj4pdVVLwK97QrvvElCzzW9c9XCwJQcAxKzhXRppEZVNNe/NxZ2xmVEAa1cuJnO1
+	 TYgegnJ8rsZUYlwPuVzfOE4MNpxf/MDYaZLer91bbORZKa88p6xmGZVpbFH2qURhDBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873872;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873874;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=dxeO8cq9yXscVWK0X2l+xnYCyEr6LOk757t8q/2fxck=;
-	b=ak32ew0t0HL54eHcIlqhtK2o6q8U5NJBH7//J5I/TsNUjhgT7qghnKO9k5ejzX/ZLDEk
-	 S2Ob/ytMG2Z603MJYLthCYKIp9Sip7ss1puFoTiHWCczZcTPNSaPgi39GXHxYnbY3Q/q4
-	 AyvCX/VsHc9/B/gWB04QIlLBmRO3t0684GevO/7++V2VCXOkOL1ub8bDFJ0u65kj0RO8d
-	 czKve0gtVgAKDZFfjXPNptSWjYWCjN4xE9y9SCktoVqbgFUsz0J8Bct57jdhg71Z+EYMx
-	 aLRN1FuoKVM988QSIEz5ShnhBa1RUADkFrc8TsjbsgB9gBm4Dr5vk9JzeZ4hFQV6REA==
+	bh=DhtkWRZndlrLfisFaSCVaaXXcnlSTDyb1d/pq/ieaAQ=;
+	b=coOZ0WRhHk4hL/YCl1rEIKLrHGz5OtKEDxHBBMczVfB1M7kEVqnXiysfctL6NhkGKLXh
+	 DANnvGdBxwm4/6g/WpXsXy5k0eZ9aGZrZSRhcoUDAwp15/XPhpO48I5z8fm34Rzppbign
+	 iLAd6CNBOcopN90gRUEufVQicNHLaeGebQV++R3Igi6PSJ1pGDHPG5b1qnRw6s45Fu8Jk
+	 SQiK6CNE0u3LUqvi9uc2YZVArnIdyyzfGltIGT5CcsBMx/vfQE15bxIsQzJggzw5ue6D4
+	 B5IfBr0Y4qb8HRIJlJgNnvLGhNVRN/RSS4YVc8+1SGcGkSIt/0UuBy0dvW8pS1gHrHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FYJy/Q0b";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g3ccjCou;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 468E660C6553;
-	Mon, 21 Dec 2026 17:24:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BD5F6086CC4;
+	Mon, 21 Dec 2026 17:24:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FYJy/Q0b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F0E91F00AEB;
-	Mon, 21 Dec 2026 17:24:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g3ccjCou
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5CFD1F000E8;
+	Mon, 21 Dec 2026 17:24:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873872;
-	bh=dxeO8cq9yXscVWK0X2l+xnYCyEr6LOk757t8q/2fxck=;
+	s=k20260515; t=1797873874;
+	bh=DhtkWRZndlrLfisFaSCVaaXXcnlSTDyb1d/pq/ieaAQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FYJy/Q0bOCx9l0J/0xgnHZxpIVs86ViN/ljK4yxGIUo4eBloDY1sOh8Lq8UCYXQT7
-	 7DvzJSA5t37t3MpbgcBd/jEFn1GLoCxmCQ59Ug5VsQjcyzU0ZdH60XPCNkUpTpnTjr
-	 Gge2Wk383R0UAb4f+YjG9FMoW25E+k2SldlzYfo22kmesuTm0CcdSLh2YKCqeUYnxA
-	 iG3QppyC5JvwZBej3KYzzhW9btZkow4pMpUdq6cvmzVvPIJhTW4ubpUFKJTusG7XEh
-	 HOCK2yRpp1GnAzay5qy8SaRgWaEsls7NN0tgdJ3vZXiA6zG43n9zZ/z+Oe0+gPJN+Y
-	 olR2B7T+ihIhQ==
+	b=g3ccjCou6m/kGwJ16m4pgW1nQMxmQeZDTYKe/W1+AKQihY2Uv+ErsMITHqwHG7muL
+	 XDRvvFJPOcd8uXCePuRSzJxM6A+cR/vP1Dnsnl+iACSu8MTQvIA2MMPxdyz/1fhaOU
+	 tpj2W0X87ZjXYfWzR7ZIgLK9gVnls8td6dKg37hJr0PucgpqPlJ65vqcQMJjLe1/1C
+	 p6Fbk665lPwtx1EVBY1nn+f/Pn+4ZAKBDASalmuCHaxr5EhauR9sTq3wzgzexsm+2B
+	 vNo3bi+418PIYSj74kOFy/E6h378O/S3Tf6FGbajdo6gaxL2SiJQhNSDxXMdDfg9Fg
+	 XnNTgBAOb6z1g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mathias Nyman <mathias.nyman@linux.intel.com>,
-	Anton Bulakh <him@necauq.ua>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: Edoardo Canepa <edoardo.canepa@canonical.com>,
+	Po-Hsu Lin <po-hsu.lin@canonical.com>,
+	Simon Horman <horms@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	mathias.nyman@intel.com,
-	linux-usb@vger.kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	shuah@kernel.org,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] xhci: Fix reporting incorrect supported speeds in roothub BOS descriptor
-Date: Mon, 21 Dec 2026 11:54:42 -0500
-Message-ID: <20261221171316.1184659-367-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] selftests/net: run tun tests in a dedicated network namespace
+Date: Mon, 21 Dec 2026 11:54:43 -0500
+Message-ID: <20261221171316.1184659-368-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,422 +76,435 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Mathias Nyman <mathias.nyman@linux.intel.com>
+From: Edoardo Canepa <edoardo.canepa@canonical.com>
 
-[ Upstream commit 1894b7bc3024accc95adc83cd07df576ddecd391 ]
+[ Upstream commit fcc1a92b7a901473ce052d34c2d1d33da15739e4 ]
 
-xhci driver can show incorrect supported speeds for roothub ports if the
-xHC controller lists several port protocol capabilities with the same
-revision but with different supported speeds.
+The tun_vnet_udptnl fixture creates a fresh tap device, assigns it a
+fixed MAC address and installs the outer neighbor entry as
+NUD_PERMANENT.  On systems where systemd-udevd is running and a systemd
+.link file sets
 
-AMD xHCI 1022:149c lists several port protocol capabilities with the
-same USB 3.1 revision. Some of these capabilities report that a set of
-ports only support 5Gbps, while other capabilities report their ports
-support both 5Gbps and 10Gbps.
+    MACAddressPolicy=persistent
 
-xhci_create_usb3x_bos_desc() builds the root hub SSP capability from one
-port capability only: the first one with the highest revision, ending up
-with a roothub BOS SSP capability descriptor claiming that roothub only
-supports 5Gbps speeds.
+(the default shipped by systemd in 99-default.link, so this is what
+most systemd-based hosts inherit), systemd-udevd's net_setup_link
+builtin asynchronously sends an RTM_SETLINK to reassign the freshly
+created tap device's MAC to a machine-persistent value.  When that
+lands after the fixture has configured the device, both directions
+break:
 
-Fix this by picking the port protocol capability with highest revision
-and largest unique protocol speed ID count. Prefer a capability with a
-protocol speed ID count of 0, as that means its ports support all
-default speeds of that USB revision.
+- recv_gso_packet transmits through the tap, and the address change
+  flushes the neighbor entry the fixture installed:
 
-This won't guarantee that the supported speeds of all protocol
-capabilities are listed in the BOS descriptor, but it's an improvement
-over the current situation.
+    do_setlink
+    -> netif_set_mac_address
+       -> call_netdevice_notifiers(NETDEV_CHANGEADDR)
+          -> ndisc_netdev_event (arp_netdev_event for an IPv4 outer)
+             -> neigh_changeaddr
+                -> neigh_flush_dev(tbl, dev, /* skip_perm = */ false)
 
-Reported-by: Anton Bulakh <him@necauq.ua>
-Closes: https://lore.kernel.org/linux-usb/8a954797-4eb4-44db-b53f-6e83f4b7b03a@necauq.ua/
-Tested-by: Anton Bulakh <him@necauq.ua>
-Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
-Link: https://patch.msgid.link/20261127121755.281420-5-mathias.nyman@linux.intel.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+  so the packet hits __neigh_create() and waits on neighbor resolution
+  that never completes.
+
+- send_gso_packet writes frames addressed to the MAC the fixture
+  assigned.  Once the tap has a different address, eth_type_trans()
+  marks them PACKET_OTHERHOST and the IP receive path drops them.
+
+Either way nothing arrives before the receive timeout, and the test
+fails with, for example:
+
+  tun.c:947:send_gso_packet:Expected ret (0) == variant->data_size (1)
+  tun.c:948:send_gso_packet:Expected r_num_mss (0) == variant->r_num_mss (1)
+  tun.c:962:recv_gso_packet:Expected ret (0) == variant->data_size (1)
+
+The failure is non-deterministic and reproduces on a plain
+systemd-based VM with no containers.
+
+Fix by calling unshare(CLONE_NEWNET) from both fixture setups.  The
+harness runs each test in its own forked process, so every test gets a
+private network namespace that is torn down with it, and all tap and
+geneve devices are created in a namespace that systemd-udevd (running
+in the init netns) does not watch, so its RTM_SETLINK never fires
+against them.
+
+Creating a network namespace needs CAP_SYS_ADMIN in the current user
+namespace and CONFIG_NET_NS=y, neither of which the tests required
+before.  Where they are unavailable the unshare() is reported with
+SKIP() rather than aborting, so the binary still emits a full TAP
+stream and a runner can tell "network namespaces unavailable" apart
+from a real tun/tap regression.
+
+Verified on a plain systemd-based VM running the affected kernel.
+Without the fix, 1000 sequential invocations of
+
+  tun -r tun_vnet_udptnl.4in6_nogsosz_1byte.recv_gso_packet
+
+fail 10 times, and 2 out of 20 full runs of the test binary fail.  With
+the fix there are no failures in either case.
+
+Reported-by: Po-Hsu Lin <po-hsu.lin@canonical.com>
+Closes: https://bugs.launchpad.net/bugs/2158217
+Signed-off-by: Edoardo Canepa <edoardo.canepa@canonical.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Link: https://patch.msgid.link/20260917111520.2614448-1-edoardo.canepa@canonical.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The xHCI root-hub BOS builder in this 7.3.6 tree picks one protocol
-capability and can advertise only 5 Gbps on controllers that also have
-10 Gbps ports. That misclassification is what this commit corrects, and
-the change belongs in this tree.
+**Backport `fcc1a92b7a90` to the checked-out Linux v7.3.6 tree.** This
+tree contains the TAP fixture that intermittently reports a networking
+regression when host `systemd-udevd` changes the test device’s MAC
+address. The nine-line patch applies cleanly and builds. The author
+measured 10 failures in 1,000 targeted runs and 2 failures in 20 full
+runs before the fix, with zero failures in both sets afterward. [Patch
+and measurements](https://lore.kernel.org/netdev/20260917111520.2614448-
+1-edoardo.canepa@canonical.com/)
 
-## Phase 1: Commit message forensics
+There is one local reporting caveat. I ran the patched binary with
+namespace creation denied. All 96 tunnel cases stopped before device
+setup and printed the reason. The harness marked 84 `SKIP` and 12
+`XPASS` because it reclassifies skipped cases registered as expected
+failures. This limits diagnostic accuracy on restricted runners. It does
+not affect the isolation fix on runners that can create a namespace.
+[Local harness](/home/sasha/linux-
+cve/tools/testing/selftests/kselftest_harness.h:1247)
 
-**Step 1.1**
-Record: [xhci] [Fix] [roothub BOS descriptor reports the wrong supported
-USB speeds when several port-protocol capabilities share a revision]
+### Phase 1 — Commit message
 
-**Step 1.2**
-Record: Tags present:
-- Reported-by: Anton Bulakh <him@necauq.ua>
-- Closes: https://lore.kernel.org/linux-
-  usb/8a954797-4eb4-44db-b53f-6e83f4b7b03a@necauq.ua/
-- Tested-by: Anton Bulakh <him@necauq.ua>
-- Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com> (USB xHCI
-  maintainer, `MAINTAINERS` "USB XHCI DRIVER")
-- Link: https://patch.msgid.link/20261127121755.281420-5-
-  mathias.nyman@linux.intel.com (this is `[PATCH 04/10]` of the series)
-- Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-- No Fixes: tag and no Cc: stable (expected for this review)
-- Notable: one real-user report plus Tested-by from that same reporter
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `selftests/net`, verb `run`. The intent is to
+give each affected TUN selftest its own network namespace. |
+| 1.2 Tags | `Reported-by: Po-Hsu Lin <po-hsu.lin@canonical.com>` ·
+`Closes: https://bugs.launchpad.net/bugs/2158217` · `Signed-off-by:
+Edoardo Canepa <edoardo.canepa@canonical.com>` · `Reviewed-by: Simon
+Horman <horms@kernel.org>` · `Link: https://patch.msgid.link/20260917111
+520.2614448-1-edoardo.canepa@canonical.com` · `Signed-off-by: Jakub
+Kicinski <kuba@kernel.org>`. The commit has no `Fixes`, `Tested-by`,
+`Acked-by`, or stable `Cc` trailer. |
+| 1.3 Body | The fixture assigns a TAP MAC and installs a permanent
+neighbor. A later MAC change by host udev invalidates the neighbor in
+one traffic direction and leaves test frames addressed to the old MAC in
+the other. The observable symptom is a receive timeout followed by a
+zero-byte assertion failure. The author reproduced it on a plain systemd
+VM and gave before-and-after counts without naming the VM’s exact kernel
+release. |
+| 1.4 Hidden fix | The subject describes test setup. The body documents
+a real, measured false failure in both packet directions. |
 
-**Step 1.3**
-Record: On AMD xHCI `1022:149c`, several USB 3.1 port-protocol
-capabilities share a revision. Some ports list only 5 Gbps; others list
-5 Gbps and 10 Gbps. `xhci_create_usb3x_bos_desc()` keeps the first
-capability with the highest revision, so the root-hub SSP capability
-describes only 5 Gbps. The user-visible result is a Gen2 link reported
-as SuperSpeed. The author states the new selection is an improvement and
-still does not merge every capability's speeds into one descriptor. No
-kernel-version range is given in the message.
+### Phase 2 — Diff
 
-**Step 1.4**
-Record: This is an explicit bug fix, not a cleanup disguised as one. The
-subject and body both describe incorrect speed reporting and name the
-selection rule that causes it.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `tools/testing/selftests/net/tun.c`,
+**+9/−0**. Three hunks cover an include and two fixture setup functions.
+|
+| 2.2 Hunk behavior | The first hunk adds `<sched.h>`.
+`FIXTURE_SETUP(tun)` now calls `unshare(CLONE_NEWNET)` before its first
+`tun_alloc()`. `FIXTURE_SETUP(tun_vnet_udptnl)` does the same before
+`tun_open()` or any link, neighbor, route, or socket setup. Each failure
+branch records `strerror(errno)` and returns through `SKIP()`. |
+| 2.3 Mechanism | This fixes a race between test setup and host link
+configuration. The test creates its devices in the child’s new network
+namespace, which also determines where their device events are
+delivered. |
+| 2.4 Quality | Isolation occurs before the first device is created. The
+patch changes no driver, packet-processing code, or ABI. The cost is a
+new execution prerequisite for both fixtures, including the five basic
+lifecycle tests. |
 
-## Phase 2: Diff analysis
+### Phase 3 — Git history
 
-**Step 2.1**
-Record: `drivers/usb/host/xhci-hub.c` only. The submitted diff is +11/−4
-inside `xhci_create_usb3x_bos_desc()`. Single-function, single-file
-change.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `24e59f26eef2c` introduced the UDP-tunnel setup, including
+the fixed MAC and neighbor configuration. It first appeared in the v7.0
+development cycle and is an ancestor of this checkout. `839b92fede7ba`
+introduced the older basic fixture in v5.19. The reported packet
+failures concern the UDP-tunnel fixture. |
+| 3.2 Introducing commit | The commit under review has no `Fixes`
+trailer. The mailed v3 identifies `24e59f26eef2c`, independently
+confirmed by blame and `git show`. Its intervening file history includes
+the send and receive tests and a separate IPv6 addressing fix. |
+| 3.3 File history | `400e658aa096c` added the send test,
+`6bdd7ae6059ec` added the receive test, and `87db2fdef5a7c` added
+variants. More recently, `ee2d4c2d7cc18` added a third fixture,
+`tun_vnet_gso`, which tests VLAN-tagged GSO writes. |
+| 3.4 Author | The path-limited author search found this patch upstream
+and no earlier net-selftest commit by Edoardo Canepa in local `HEAD`.
+`MAINTAINERS` lists Simon Horman as networking reviewer and Jakub
+Kicinski as networking maintainer. [Maintainer
+entries](/home/sasha/linux-cve/MAINTAINERS:19014) |
+| 3.5 Prerequisites | Both target fixtures, the harness `SKIP()` macro,
+and the original send and receive tests exist locally. No companion
+commit or source adaptation is needed. |
 
-**Step 2.2**
-Record: Before, the loop kept the first `xhci_port_cap` with the highest
-`maj_rev:min_rev`. After, a tie at that revision keeps a capability with
-`psi_count == 0` (all default speeds of that revision) or, otherwise,
-the capability with the larger `psi_uid_count`. The rest of the function
-is unchanged: `ssac`/`ssic` and the SSP sublink attributes are still
-built from that one chosen `port_cap`. This runs when the USB core reads
-the USB 3 root-hub BOS descriptor (`Get Descriptor` in
-`xhci_hub_control()`).
+### Phase 4 — Mailing lists and bug report
 
-**Step 2.3**
-Record: Logic/correctness fix. The bug is selecting a narrow PSI table
-when another capability at the same revision lists more unique protocol
-speed IDs. On the reported controller the 5 Gbps-only table is first, so
-speed ID 5 (10 Gbps) never appears in the BOS. `get_port_ssp_rate()` in
-`drivers/usb/core/hub.c` then fails to match that ID, returns
-`USB_SSP_GEN_UNKNOWN`, and `hub_port_finish_reset()` stores
-`USB_SPEED_SUPER`. Downstream, `xhci_setup_addressable_virt_dev()`
-programs the slot as `SLOT_SPEED_SS` rather than `SLOT_SPEED_SSP`, and
-`usb_submit_urb()` skips the SuperSpeedPlus isochronous
-`dwBytesPerInterval` limit.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion | `b4 dig` matched v3 by patch ID. Its revision listing
+showed v1 and v3. The v3 changelog linked v2, which I retrieved
+separately. Jakub requested moving `unshare()` from a custom `main()`
+into the fixture setups. Review also identified the need to report
+unavailable namespaces. V3 corrected the send-path explanation, withdrew
+an incorrect device-leak claim, and repeated the measurements on a
+freshly booted host. Simon reviewed v3. I found no later revision or
+outstanding objection in the retrieved threads. [V3 and revision history
+](https://lore.kernel.org/netdev/20260917111520.2614448-1-
+edoardo.canepa@canonical.com/) |
+| 4.2 Review audience | `b4 dig -w` confirmed the recipients included
+the networking maintainers, Simon Horman, kselftest maintainer Shuah
+Khan, original fixture author Xu Du, and the `netdev`, `linux-
+kselftest`, and `linux-kernel` lists. Simon supplied the formal review.
+[Review reply](https://lore.kernel.org/netdev/20260921130901.GP13925@hor
+ms.kernel.org/) |
+| 4.3 Bug report | Ian Whitfield filed the Launchpad report. Retrying
+changed which cases failed, and unexpected `not ok` results failed the
+whole `net:tun` test. The report includes zero-byte results where 1,423
+or 65,423 bytes were expected. Launchpad recorded one affected user and
+zero duplicates. The commit credits Po-Hsu Lin as reporter. [Launchpad
+bug 2158217](https://bugs.launchpad.net/bugs/2158217) |
+| 4.4 Series | The upstream submission is one patch. An earlier Ubuntu
+two-patch submission paired namespace isolation with the IPv6 address
+correction. That correction is present locally as `ef01724fa235a` and
+addresses a distinct routing problem. [Ubuntu
+submission](https://lists.ubuntu.com/archives/kernel-
+team/2026-August/171308.html) |
+| 4.5 Stable discussion | The retrieved upstream threads contain no
+explicit reviewer stable nomination or objection. Direct stable-archive
+queries returned an access or server error. A broader subject search
+recovered the upstream threads. Separate stable-list discussion remains
+unverified. |
 
-**Step 2.4**
-Record: The change is small and matches the existing meaning of
-`psi_count == 0` already used later in the same function. `port_caps` is
-allocated with `kcalloc_node()`, so `psi_uid_count` starts at 0 and is
-filled in `xhci-mem.c` before this loop runs. Once a `psi_count == 0`
-capability is chosen, a later narrower table at the same revision is
-left alone. Equal `psi_uid_count` keeps the earlier capability.
-Regression risk is low: a 5 Gbps device whose speed ID is absent from
-the richer table still falls through to `USB_SPEED_SUPER`. The author is
-explicit that speeds from every capability are not unioned, so a
-controller whose 10 Gbps ID lives only in a smaller table can remain
-wrong.
+### Phase 5 — Code semantics
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The modified functions are the setups for `tun` and
+`tun_vnet_udptnl`. Semcode was unavailable, so I traced the local source
+and harness macros. |
+| 5.2 Callers | The `TEST_F` wrapper forks and calls setup in the child
+before the test body. Five detach/delete/close cases use `tun`. Two
+packet tests across 48 variants use `tun_vnet_udptnl`. [Harness
+wrapper](/home/sasha/linux-
+cve/tools/testing/selftests/kselftest_harness.h:435) |
+| 5.3 Callees | Basic setup calls `tun_alloc()` twice. Tunnel setup
+calls `tun_open()` to create and address the TAP, installs addresses and
+`NUD_PERMANENT` neighbors, creates the Geneve interface, checks routes,
+and opens a UDP socket. All occur after the new namespace check. [Tunnel
+setup](/home/sasha/linux-cve/tools/testing/selftests/net/tun.c:864) ·
+[Neighbor helper](/home/sasha/linux-
+cve/tools/testing/selftests/net/tuntap_helpers.h:85) |
+| 5.4 Reachability | `recv_gso_packet` sends UDP through Geneve and
+reads the TAP. A MAC change sends `NETDEV_CHANGEADDR` to ARP or IPv6
+neighbor discovery. Both call `neigh_changeaddr()`, which flushes even
+permanent entries, leaving the test waiting for delivery.
+`send_gso_packet` writes an Ethernet frame to the TAP and receives on
+UDP. A unicast frame for the old MAC becomes `PACKET_OTHERHOST` and is
+dropped by IPv4 or IPv6 input. Both paths are exercised directly by the
+selftest. [Packet tests](/home/sasha/linux-
+cve/tools/testing/selftests/net/tun.c:1071) · [Neighbor
+flush](/home/sasha/linux-cve/net/core/neighbour.c:454) · [MAC
+classification](/home/sasha/linux-cve/include/linux/etherdevice.h:651) |
+| 5.5 Similar code | Other net selftests, including `icmp_rfc4884.c`,
+already create private network namespaces. The third local TUN fixture
+passes `NULL` for the MAC, installs no neighbor, and checks TAP write
+results. It has no dependency on delivery to the fixed MAC involved in
+this report. [VLAN fixture](/home/sasha/linux-
+cve/tools/testing/selftests/net/tun.c:552) |
 
-**Step 3.1**
-Record: At `v7.3.6`, `git blame` attributes the selection loop (the pre-
-fix form) to `eb02aaf21f29e` ("usb: xhci: Rewrite
-xhci_create_usb3_bos_desc()", Thinh Nguyen, committed 2021-03-23). That
-commit is an ancestor of `v7.3.6`. `psi_uid_count` was introduced with
-that rewrite (`git log -S psi_uid_count` on the xHCI files) and is
-already consumed for `ssic`.
+### Phase 6 — Local applicability
 
-**Step 3.2**
-Record: No Fixes: tag. The introducing commit is `eb02aaf21f29e`, and it
-is in this tree. Its message says the hub driver matches extended port
-status to SSP sublink speed attributes and that the USB stack depends on
-that match to detect SuperSpeed Plus.
+| Step | Record: |
+|---|---|
+| 6.1 Tree and affected code | `git describe HEAD` returned **v7.3.6**,
+commit `1a0388846138e`. The local Makefile agrees. The UDP-tunnel setup
+creates the TAP with `param_hwaddr_outer_src` and installs the outer
+neighbor in the inherited namespace. [Local source](/home/sasha/linux-
+cve/tools/testing/selftests/net/tun.c:875) |
+| 6.2 Backport difficulty | `git apply --check --verbose` accepted all
+three hunks. The two fixture hunks moved by 1 and 136 lines. The exact
+patch then applied and the `tun` binary built in a temporary copy of the
+local source. |
+| 6.3 Equivalent fixes | File history and source inspection found no
+local namespace isolation for these fixtures. `ef01724fa235a` changes
+IPv6 test addresses, and `c952291593e54` changes assertions for expected
+failures. Neither prevents the MAC change. |
 
-**Step 3.3**
-Record: Recent history of `xhci-hub.c` on this tree is comment and macro
-cleanup. No earlier commit changes this tie-break. `git log --grep` for
-BOS / supported-speed fixes on `v7.3.6` does not show another fix for
-this selection. The patch is item 04/10 in "xhci fixes for usb-linus";
-the cover letter lists unrelated fixes (UAF, locking, a missing
-semicolon, a warning demotion). This hunk does not depend on the others.
+### Phase 7 — Subsystem context
 
-**Step 3.4**
-Record: Mathias Nyman is the xHCI maintainer and the author. Nearby
-commits from him are other xHCI fixes. This one stands alone in `xhci-
-hub.c`.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** for networking validation. The change
+is confined to the userspace TUN/TAP selftest. Its direct users are
+kernel testers and CI operators. |
+| 7.2 Activity | The last 20 local changes under
+`tools/testing/selftests/net` include new coverage and fixes to existing
+tests. The narrower `tun.c` history identifies the fixture and packet
+tests precisely enough to establish applicability. |
 
-**Step 3.5**
-Record: The patch uses `maj_rev`, `min_rev`, `psi_count`, and
-`psi_uid_count`, all present in `v7.3.6` `xhci.h` and filled in `xhci-
-mem.c`. The pre-fix loop in `v7.3.6` matches the patch context line for
-line. It applies on its own.
+### Phase 8 — Impact and risk
 
-## Phase 4: Mailing list and reports
+| Step | Record: |
+|---|---|
+| 8.1 Affected population | Runners executing the TUN selftests in a
+namespace where host udev manages newly created devices. The local
+networking selftest configuration already requests `CONFIG_NET_NS=y`,
+TUN, and Geneve. [Selftest configuration](/home/sasha/linux-
+cve/tools/testing/selftests/net/config:98) |
+| 8.2 Trigger | Host udev must apply its persistent-MAC policy after the
+fixture has configured the TAP. The ordering is intermittent. Fresh TAP
+creation already requires `CAP_NET_ADMIN` in the relevant namespace. The
+patch additionally requires `CAP_SYS_ADMIN` in the current user
+namespace and kernel network-namespace support to execute the test
+bodies. [Namespace permission check](/home/sasha/linux-
+cve/kernel/nsproxy.c:221) · [systemd default link policy](https://github
+.com/systemd/systemd/blob/v259/network/99-default.link) |
+| 8.3 Severity | **MEDIUM** for validation. A working kernel can fail
+the entire TUN test run, as the distribution report documents. The
+demonstrated failure is a test timeout and false regression report. [Bug
+report](https://bugs.launchpad.net/bugs/2158217) |
+| 8.4 Trade-off | **High benefit for affected runners, low overall
+regression risk.** The measured false failures disappear on the author’s
+VM. Restricted runners lose coverage for both fixtures, and the local
+harness mislabels 12 skipped tunnel cases as `XPASS`. Every such result
+retains the namespace-error diagnostic. |
 
-**Step 4.1**
-Record: `b4 dig -c 47607dc354c76` found `[PATCH 04/10]` at https://patch
-.msgid.link/20261127121755.281420-5-mathias.nyman@linux.intel.com. `b4
-dig -a` shows a single v1 of the 10-patch usb-linus series (2026-11-27).
-The saved mbox has no reply on patch 04. Replies in the thread are on
-patches 02 and 09 (Michal Pecio, Alan Stern) and a series-level review
-note. No NAK and no request to change this patch. No reviewer added Cc:
-stable.
+### Phase 9 — Synthesis
 
-**Step 4.2**
-Record: Original recipients from `b4 dig -w`: Mathias Nyman, Greg Kroah-
-Hartman, linux-usb, Anton Bulakh. Greg's Signed-off-by is on the merged
-commit.
+**9.1 Record:** The evidence for backporting is the distribution failure
+report, repeat-run measurements, verified local packet paths, maintainer
+review, clean application, and successful build. The evidence against is
+reduced coverage on restricted runners and the verified `XPASS`
+reporting issue. I could verify the denied-namespace path locally. This
+environment lacked `/dev/net/tun` and effective capabilities, so
+privileged packet delivery on a running v7.3.6 kernel remains
+independently unverified.
 
-**Step 4.3**
-Record: The report (fetched) is from Anton Bulakh, 2026-10-30, on a
-Gigabyte X570 board, xHCI `1022:149c`, seen on 6.18.55. Four USB 3.1
-protocol capabilities: ports 7–8 have PSI ID 4 (5 Gbps) only; ports 9–10
-have ID 4 and ID 5 (10 Gbps). `PORTSC` on the Gen2 ports is
-`PortSpeed:5`, and a SATA SSD plus a flash drive on port 10 measured 849
-MB/s (above 5 Gbps). The kernel still logged "new SuperSpeed USB device"
-at speed 5000. Devices behind a VL822 hub were reported as Gen 2x1
-because that hub has its own BOS. The reporter also points at bugzilla
-218943 as a possible duplicate; that bug was not fetched.
+**9.2 Record:** I applied the six criteria to the checked-out tree. Its
+stable rules explicitly allow a real, user-reported problem with
+practical consequences. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
 
-**Step 4.4**
-Record: Cover letter subject is "[PATCH 00/10] xhci fixes for usb-
-linus". Mathias describes this item as "reporting current USB3 supported
-speeds correctly on a set of xHCI hosts." The other nine patches touch
-different bugs and files. This patch's diff stat in the series is only
-`xhci-hub.c`.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Isolation precedes device
+creation. The author tested both traffic directions through full runs.
+The local build and restricted-runner checks succeeded, with the
+reporting caveat above. |
+| Fixes a real user-affecting bug | PASS | The distribution report
+records unexpected failures of the complete test. |
+| Important issue | PASS | Repeated false regression reports compromise
+stable-kernel validation. Severity is medium. |
+| Small and contained | PASS | Nine additions in one selftest source
+file. |
+| No new feature or API | PASS | Uses existing namespace and harness
+interfaces. |
+| Applies to this tree | PASS | Clean application and successful
+compilation against v7.3.6 headers. |
 
-**Step 4.5**
-Record: No stable-list discussion was retrieved. WebFetch returned 403
-for lore.kernel.org thread pages after the bug-report page had already
-been read. The mbox from `b4` has no stable nomination.
+**9.3 Record:** No device-ID, quirk, DT, build, or documentation
+exception is needed. This qualifies as a selftest correctness fix.
 
-## Phase 5: Code paths
+**9.4 Record:** The measured validation benefit and absence of
+production-code changes outweigh the restricted-runner coverage and
+labeling costs on v7.3.6.
 
-**Step 5.1**
-Record: Modified function: `xhci_create_usb3x_bos_desc()`.
+### Verification
 
-**Step 5.2**
-Record: The function is static. The only caller is `xhci_hub_control()`
-for `USB_REQ_GET_DESCRIPTOR` of `USB_DT_BOS` when `hcd->speed >=
-HCD_USB3`. That is the root-hub descriptor read during USB 3 hub setup,
-so it runs for every USB 3 xHCI host.
-
-**Step 5.3**
-Record: The changed loop only reads `xhci->port_caps[]`. Later in the
-same function the chosen cap supplies PSI entries for
-`ssp_cap->bmSublinkSpeedAttr[]`. No new locks, allocations, or calls.
-
-**Step 5.4**
-Record: USB core stores the BOS as `hdev->bos->ssp_cap`
-(`drivers/usb/core/config.c`). `hub_is_superspeedplus()` is true when
-that SSP capability exists (it still does here, because the highest
-revision is still 3.1). `get_port_ssp_rate()` matches the port's Rx
-speed ID to those sublink attributes. A miss yields
-`USB_SSP_GEN_UNKNOWN`, then `udev->speed = USB_SPEED_SUPER`. That speed
-is what userspace reads from sysfs (`speed_show()` prints "5000" versus
-"10000") and what xHCI writes into the slot context. Reachable from
-ordinary device plug-in on the affected ports. Unprivileged users can
-observe it; triggering it needs those ports and a Gen2 device, not a
-special capability.
-
-**Step 5.5**
-Record: The same "first highest revision wins" choice is only in this
-function. No sibling copy of the bug showed up in the xHCI hub code.
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: `Makefile` is `VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`.
-`git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`.
-`v7.3.6:drivers/usb/host/xhci-hub.c` contains the pre-fix loop.
-`eb02aaf21f29e` is an ancestor of `v7.3.6`. Upstream `1894b7bc3024` is
-not an ancestor of `HEAD`. The bug has been in this tree's xHCI code
-since the 2021 rewrite.
-
-**Step 6.2**
-Record: `git diff v7.3.6 <parent of the xhci-hub change> --
-drivers/usb/host/xhci-hub.c` is empty. The only `xhci.h` delta in that
-range is unrelated device-notification macros. The patch context is
-present at `v7.3.6`. Expected backport: clean apply.
-
-**Step 6.3**
-Record: No other commit on `v7.3.6` changes this selection. No
-equivalent fix is already in the release.
-
-## Phase 7: Subsystem
-
-**Step 7.1**
-Record: USB host controller driver (`drivers/usb/host/xhci-hub.c`).
-Criticality: IMPORTANT. xHCI is the usual USB 3 host controller on PCs,
-including AMD X570 (`1022:149c`).
-
-**Step 7.2**
-Record: `xhci-hub.c` has ongoing maintainer fixes (descriptor handling,
-port-status helpers, comment cleanups). The buggy loop itself has stayed
-in the 2021 form through 7.3.6.
-
-## Phase 8: Impact and risk
-
-**Step 8.1**
-Record: Driver-specific and hardware-specific. Hosts whose highest-
-revision protocol capabilities disagree about PSI tables. Confirmed
-case: AMD `1022:149c` (X570). Other ports and external hubs that publish
-their own BOS are unaffected.
-
-**Step 8.2**
-Record: Trigger is plug-in or reset of a Gen2 device on a root port
-whose speed ID is missing from the capability the driver happened to
-pick. On the reported board that is every device on the two 10 Gbps root
-ports. Not a timing race. Any user with that hardware hits it; no
-elevated privilege is required to observe the wrong speed.
-
-**Step 8.3**
-Record: Failure mode is wrong device speed, not a panic. The link still
-trains at 10 Gbps (reporter measured 849 MB/s; `PORTSC` speed ID 5),
-while the kernel records `USB_SPEED_SUPER`, programs `SLOT_SPEED_SS`,
-and skips SSP isochronous sizing in `usb_submit_urb()`. Severity: HIGH
-for correct enumeration metadata and slot programming on that hardware;
-the machine stays up and bulk throughput still works.
-
-**Step 8.4**
-Record: Benefit is high for users of this common chipset: Gen2 devices
-are classified and programmed as SuperSpeed Plus, which is what
-`get_port_ssp_rate()` exists to do. Risk is low: one function, about 15
-lines, no API or structure change, tested on the reported hardware by
-the reporter and written by the maintainer. The heuristic can still miss
-a 10 Gbps ID that lives only in a smaller table; it does not make the
-AMD tables worse, because the 5+10 Gbps capability has the larger
-`psi_uid_count` and still contains the Gen1 ID 4.
-
-## Phase 9: Synthesis
-
-**Step 9.1**
-For: real report on shipping AMD X570 hardware; mechanism confirmed in
-this tree (`get_port_ssp_rate()` → `USB_SPEED_SUPER` → `SLOT_SPEED_SS`);
-bug present since 2021; fix is tiny, uses fields this tree already
-maintains, applies cleanly, and was tested by the reporter and merged by
-the USB maintainer. The 10-patch series mates are separate fixes.
-
-Against: not a crash, leak, or data corruption; the wire rate was
-already 10 Gbps for bulk; the author describes the selection as
-incomplete rather than a full merge of every PSI table. That residual
-gap is the same class of miss the old code had, limited to controllers
-where the richer table is not a superset.
-
-Unresolved: bugzilla 218943 was not opened, so it is not evidence. No
-stable-list thread was retrieved after lore returned 403.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. The tie-break matches the
-   reported PSI tables (uid count 1 vs 2), keeps `psi_count == 0` as
-   "all default speeds", and carries Tested-by from the reporter.
-2. Fixes a real bug that affects users? PASS. Gen2 root-port devices on
-   `1022:149c` are reported and slotted as 5 Gbps.
-3. Important issue? PASS as an "oh, that's not good" functional bug:
-   wrong speed in the USB core and the xHCI slot context on a widely
-   shipped host. It is not an oops or corruption.
-4. Small and contained? PASS. One function, +11/−4.
-5. No new features or APIs? PASS. Selection among existing capabilities
-   only.
-6. Can apply to the local tree? PASS. Pre-fix function at `v7.3.6`
-   matches the patch, and `psi_uid_count` already exists.
-
-**Step 9.3**
-Record: Not a device-ID, quirk-table, devicetree, build, or
-documentation exception. It qualifies as a normal bug fix.
-
-**Step 9.4**
-The wrong BOS capability makes this tree treat 10 Gbps devices on
-affected xHCI root ports as SuperSpeed and program the slot that way.
-The repair is local, already tested, and the code it edits is in 7.3.6.
-It should be backported here.
-
-Verification:
-- [Phase 1] Parsed the message: Reported-by and Tested-by Anton Bulakh,
-  Closes lore report, SOB Mathias Nyman and Greg Kroah-Hartman, Link to
-  patch 04/10. No Fixes: tag.
-- [Phase 2] Diff is the `xhci_create_usb3x_bos_desc()` loop in
-  `drivers/usb/host/xhci-hub.c` only (+11/−4): same-revision tie prefers
-  `psi_count == 0` or a larger `psi_uid_count`.
-- [Phase 2] `xhci-mem.c` fills `psi_count` / `psi_uid_count`;
-  `port_caps` comes from `kcalloc_node()` at line 2265.
-- [Phase 3] `git blame -L 60,80 v7.3.6 -- drivers/usb/host/xhci-hub.c` →
-  `eb02aaf21f29e` (2021-03-23). `git merge-base --is-ancestor
-  eb02aaf21f29e v7.3.6` succeeded.
-- [Phase 3] `git log -S psi_uid_count` on the xHCI files shows
-  `eb02aaf21f29e` and the earlier PSI parser. No Fixes: tag to follow.
-- [Phase 3] `git log --oneline --grep` for BOS and "supported speed" on
-  `v7.3.6` found no earlier fix for this selection.
-- [Phase 4] `b4 dig -c 47607dc354c76` → https://patch.msgid.link/2026112
-  7121755.281420-5-mathias.nyman@linux.intel.com, `[PATCH 04/10]`.
-- [Phase 4] `b4 dig -a`: one series revision, v1 dated 2026-11-27. `b4
-  dig -w`: Greg, linux-usb, and the reporter were on the patch.
-- [Phase 4] `b4 dig -m /tmp/xhci-bos.mbox`: cover letter calls this a
-  speed-reporting fix among otherwise unrelated xHCI fixes. No reply and
-  no NAK on patch 04.
-- [Phase 4] WebFetch of the Closes URL: X570 / `1022:149c`, speed 5000
-  vs a 10 Gbps link, 849 MB/s measurement, PSI tables for caps 01–04.
-- [Phase 4] WebFetch of the lore thread URLs returned 403. Thread
-  content used here is from the b4 mbox and the earlier successful bug-
-  report fetch.
-- [Phase 5] Caller is `xhci_hub_control()` line 1241, BOS Get Descriptor
-  for USB 3 root hubs. `get_port_ssp_rate()` (`hub.c` 2832) and the
-  speed assignment at `hub.c` 3044–3057 implement the misclassification.
-  `xhci_setup_addressable_virt_dev()` writes `SLOT_SPEED_SS` vs
-  `SLOT_SPEED_SSP`. `urb.c` 463 applies SSP isoc sizing only for
-  `USB_SPEED_SUPER_PLUS`.
-- [Phase 6] `Makefile` is 7.3.6. `git describe HEAD` is
-  `v7.3.6-9106-gd1461b6bd0c5b`. Pre-fix loop is in
-  `v7.3.6:drivers/usb/host/xhci-hub.c`. `git diff v7.3.6` against the
-  parent of this change does not touch `xhci-hub.c`. Upstream
-  `1894b7bc3024` is not in `HEAD`.
-- [Phase 7] `MAINTAINERS` lists Mathias Nyman for USB XHCI DRIVER.
-- [Phase 8] Failure confirmed as wrong `udev->speed` / slot speed, with
-  the link still at Gen2 per the reporter's PORTSC and throughput
-  numbers. Not a crash.
-- UNVERIFIED: bugzilla.kernel.org bug 218943 was not fetched; it is not
-  used as evidence. Stable-list discussion was not retrieved after lore
-  403.
+- **Phase 1.** Read the upstream Git object and compared its subject,
+  full message, trailers, failure counts, and diagnostics with the
+  supplied candidate. The mailed v3 separately identifies the
+  introducing commit.
+- **Phase 2.** Inspected `git show --numstat --patch` and the complete
+  local fixture bodies. Confirmed one file, nine added lines, and
+  namespace creation before either fixture acquires resources.
+- **Phase 3.** Ran line-range blame, inspected the introducing commit,
+  checked the named commits with `git merge-base --is-ancestor`, and
+  queried file, function-name, and author history with path limits.
+  Release ancestry placed the tunnel setup after v6.19 and in v7.0-rc1.
+  An exploratory `v6.20` tag lookup was unavailable and was unnecessary
+  to that determination.
+- **Phase 4.** Ran `b4 dig`, `-a`, `-w`, and `-m`, then retrieved the v1
+  and v2 mailboxes. Read the reviewer replies, v3 changelog, and Ubuntu
+  submission. Direct browser opens failed for several archive URLs. `b4`
+  recovered the upstream messages, and the Launchpad API returned the
+  report, affected-user count, duplicates, and discussion. Stable-
+  specific archive access remained unsuccessful.
+- **Phase 5.** Traced harness setup, skip, and teardown handling, the
+  TUN open/write paths, Ethernet header construction, Geneve
+  transmission, IPv4/IPv6 neighbor handling, and other-host drops.
+  Checked namespace-tagged device event delivery and systemd’s link-
+  policy implementation. [Kernel event delivery](/home/sasha/linux-
+  cve/lib/kobject_uevent.c:382) · [systemd link configuration](https://g
+  ithub.com/systemd/systemd/blob/v259/src/udev/net/link-config.c#L688) ·
+  [systemd `RTM_SETLINK` construction](https://github.com/systemd/system
+  d/blob/v259/src/libsystemd/sd-netlink/netlink-util.c#L286)
+- **Phase 6.** Cross-checked the tag, HEAD, and Makefile. Ran the apply
+  check, applied the exact patch in a temporary source copy, generated
+  local UAPI headers, and built `tun`. Compared the result with the
+  checkout and confirmed the nine-line difference. The checkout’s
+  `tun.c` remained unchanged.
+- **Phase 7.** Read the networking entries in `MAINTAINERS`, the
+  selftest Makefile, and the 20 most recent path-limited networking-
+  selftest commits.
+- **Phase 8.** Checked the selftest configuration, kernel capability
+  checks, local device availability, and process capabilities. Ran both
+  patched fixture groups. The basic fixture emitted five skips. The
+  tunnel fixture emitted 84 skips and 12 unexpected passes, all with
+  `Operation not permitted`. Both commands completed with status zero.
+  [Basic fixture results](/tmp/tun-review.Y5h2VoUG/ns-denied-tun.tap) ·
+  [Tunnel fixture results](/tmp/tun-review.Y5h2VoUG/ns-denied-
+  tunnel.tap)
+- **Phase 9.** Compared the verified scope, impact, tests, and
+  limitations with the local stable rules. The successful privileged
+  before-and-after runs are the author’s measurements. Separate upstream
+  stable-list discussion and a local privileged packet run remain
+  unverified.
 
 **YES**
 
- drivers/usb/host/xhci-hub.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ tools/testing/selftests/net/tun.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/drivers/usb/host/xhci-hub.c b/drivers/usb/host/xhci-hub.c
-index 55430b673f1e9..d47d1e736a378 100644
---- a/drivers/usb/host/xhci-hub.c
-+++ b/drivers/usb/host/xhci-hub.c
-@@ -59,13 +59,20 @@ static int xhci_create_usb3x_bos_desc(struct xhci_hcd *xhci, char *buf,
+diff --git a/tools/testing/selftests/net/tun.c b/tools/testing/selftests/net/tun.c
+index afaa81c9bac53..34de2580e32ec 100644
+--- a/tools/testing/selftests/net/tun.c
++++ b/tools/testing/selftests/net/tun.c
+@@ -4,6 +4,7 @@
  
- 	/* Create the descriptor for port with the highest revision */
- 	for (i = 0; i < xhci->num_port_caps; i++) {
--		u8 major = xhci->port_caps[i].maj_rev;
--		u8 minor = xhci->port_caps[i].min_rev;
--		u16 rev = (major << 8) | minor;
-+		struct xhci_port_cap *cap = &xhci->port_caps[i];
-+		u16 rev = (cap->maj_rev << 8) | cap->min_rev;
+ #include <errno.h>
+ #include <fcntl.h>
++#include <sched.h>
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+@@ -489,6 +490,10 @@ FIXTURE(tun)
  
- 		if (i == 0 || bcdUSB < rev) {
- 			bcdUSB = rev;
--			port_cap = &xhci->port_caps[i];
-+			port_cap = cap;
-+		} else if (bcdUSB == rev && port_cap->psi_count != 0) {
-+			/*
-+			 * Same revision: prefer psi_count 0 (all default speeds),
-+			 * otherwise the highest psi_uid_count.
-+			 */
-+			if (cap->psi_count == 0 ||
-+			    cap->psi_uid_count > port_cap->psi_uid_count)
-+				port_cap = cap;
- 		}
- 	}
+ FIXTURE_SETUP(tun)
+ {
++	if (unshare(CLONE_NEWNET))
++		SKIP(return, "Cannot create network namespace: %s",
++		     strerror(errno));
++
+ 	memset(self->ifname, 0, sizeof(self->ifname));
  
+ 	self->fd = tun_alloc(self->ifname);
+@@ -868,6 +873,10 @@ FIXTURE_SETUP(tun_vnet_udptnl)
+ 	struct sockaddr_storage ssa, dsa;
+ 	void *sip, *dip, *smac, *dmac;
+ 
++	if (unshare(CLONE_NEWNET))
++		SKIP(return, "Cannot create network namespace: %s",
++		     strerror(errno));
++
+ 	flags = (variant->is_tap ? IFF_TAP : IFF_TUN) | IFF_VNET_HDR |
+ 		IFF_MULTI_QUEUE | IFF_NO_PI;
+ 	features = TUN_F_CSUM | TUN_F_UDP_TUNNEL_GSO |
 -- 
 2.53.0
 
