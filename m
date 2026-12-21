@@ -1,55 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870123;
-	b=O/AYcY1YS2BeJSgleFxuISX+OQVeYNWJhhcQ8w+z1M+hqdiG/J2JANtcjJmdMo5e4eEv
-	 bEVpuYYJv952lTpEAGF8yw3WMdoFyBu6cr8bEKLYsaY4J6zEMXrNdUqmvom0iCCEyK3cY
-	 T2CXjW4Ne68ASWyRXgH6FwAvrcipZfzgjpT6gJzod+bPQQO5Vx017zgKQiLpE/8OCtwIH
-	 CxgQTZcTX//tlLCLI3MvSON7/Zlk1/6vdLJQSqHUxbTSP1gtgYUP6dt8ZCv2vk5AadMLz
-	 lVU5HSvzPDV6YebNKGgYAZ1E1j25R80pfJYJqebPHDx3z3AV0YDVhQ9qjXa+HaMxgjQ==
+	t=1797870125;
+	b=U97xUSSxwmwQA/+KirE7wHfJvQqzdVq+D5NcD8WYlBpBYwo+PeFYmQF2nYhJT1TvWjol
+	 hphzxAwyaoPQBhii6u6LaT1fFBEZhFSP4XiCXE0zFtPhnRKXXJb/MxeExbBOifJ7qqbLr
+	 Qzx6mSF0F4VORSJmKyy/cbwcrV3cJo9mclRzO414ksG07BJlNWOjObx4IRuujIXqacqDM
+	 OdMLJYwb6hbtpJZsajC0Libu+5CSbtg1L94AVKN3spOdBtIUHvMW1GTlaCc7CILha02ly
+	 cyLWXRc2iwo5a31KaQa1eANRshJaW4q2cTr9xFs1MeqDX2fo9ZJsnq0Jvn7EhIo0C8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870123;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870125;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LkW/IoOXt0ZuflS/GrW9jTbbScSU+C3FTnZILIUqOTY=;
-	b=dFe5A5Jf2uqStM439k4QhUMvSLNkcXC8TrqllrOXlWAfzaAQoYDM/EehcN8WY0eglHow
-	 7+O1mMNSkIUH2ksTlCoA1KbfwoddL8a3srCaCdVlgeQOnIy2ecxWBLRWm1FnFjfEgeWiI
-	 2J8gdMamE6vjKzCIbFgwOa9XkCijqqyQBZS9BcWFrBrmSzNSX707mRE3jlwJolAI1vnUp
-	 7ZR6EkPxnJmJQiARCPGVLu/4lKfO4JYW8C78FDF3Io5gDb/wOzqNX2zc0mk0k0gosjzzy
-	 rHGaNhCv3IlJGF0VokzmywJk06j/h4MFWjaH6DB2NIkOok0s3coUD7wamV71WCtlhaA==
+	bh=HPY6bF2JryU1an+/L9z9Mruaivx3VgnSjI9nQAFG+hk=;
+	b=Ih1s33VdWJxCpupGJguXO2uzthInW2ruB9pJH4kUnH4TFjOkiHK5UoKA1kQ80E7ycQ5R
+	 XaumuGbbPJshpPk/VDfH7dxo4ow+evTEnbyYGYRbYuI1W7YH5ggKEAjj0XBrNVh6oy0uG
+	 7ZVlpPqVbwFL54vIrKDv3H5NUdWXvlQU/aSvD61A27TEVoJeKDvgChnCJjQe4MPbA0byj
+	 aBXwDGWxTjnK/eD1XxuWhgjfuhUlOfMdT/vJek+BjXAkdINGpjyXM2RwVsmj5AKIOPxKR
+	 8sJmevC0ybdrjotP12NpWM7hyvVNrbBTeeYgRm3/enrKuZS0djJkJIGKWYtvUT+OHhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tMOawL6g;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YyZl2yaQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3AE6606A31A;
-	Mon, 21 Dec 2026 16:22:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FD3D606A31A;
+	Mon, 21 Dec 2026 16:22:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tMOawL6g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06CC61F000D9;
-	Mon, 21 Dec 2026 16:22:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YyZl2yaQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 828F11F000D9;
+	Mon, 21 Dec 2026 16:22:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870122;
-	bh=LkW/IoOXt0ZuflS/GrW9jTbbScSU+C3FTnZILIUqOTY=;
+	s=korg; t=1797870125;
+	bh=HPY6bF2JryU1an+/L9z9Mruaivx3VgnSjI9nQAFG+hk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tMOawL6g2fTXt2GlHeKMu1U9lhCRP+JJ1BeuiU+GBCeAX2M2vdFW0tN6M79VgWV/+
-	 b7Ftwl5P5roeziQb19wsDZobAagtRRZYkEKRpgpgrp5UV1VrnZeo1Osr50ZOZwuSAW
-	 5XhMDxEeIqm+VVpV32LmunbhFDOUJPf8f6+3LAVM=
+	b=YyZl2yaQnfojU8Iwv0aZFNO3BSq9kfMKNNqcZ/tWkGKEP3plDlojGLad+OtOzbEMR
+	 LToOfuc8ryKi9WU3jGuKrs9Ue8YY2UtzP9At2PGQ/tUI/pbeLNkN+mYQ1Gbv0yvuFI
+	 iklCWJvUIR+R+JhMMYyxefXUP1nliHzOGExjXJcI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Matt Fleming <matt@readmodwrite.com>,
-	Marek Kroemeke <mkroemeke@cloudflare.com>,
-	Simon Schippers <simon.schippers@tu-dortmund.de>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
+	Guenter Roeck <linux@roeck-us.net>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 273/336] veth: order rx_notify_masked store before __napi_schedule()
-Date: Mon, 21 Dec 2026 16:53:34 +0100
-Message-ID: <20261221155109.725592154@linuxfoundation.org>
+Subject: [PATCH 6.18 309/336] hwmon: (corsair-psu) Rely on subsystem locking
+Date: Mon, 21 Dec 2026 16:54:10 +0100
+Message-ID: <20261221155110.563198060@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -71,101 +67,83 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Marek Kroemeke <mkroemeke@cloudflare.com>
+From: Guenter Roeck <linux@roeck-us.net>
 
-[ Upstream commit 3eebbf8fa9964c7d1c197d62f6610ed6309dcbbe ]
+[ Upstream commit abfb05085177df84125cd93f357e48376a4a68e6 ]
 
-__veth_xdp_flush() stores rx_notify_masked = true and then calls
-__napi_schedule(). With threaded NAPI, ____napi_schedule() sets
-NAPI_STATE_SCHED_THREADED with a relaxed set_bit() before
-wake_up_process(). An awake NAPI kthread in napi_thread_wait() sees the
-bit with test_bit(), without the barriers in wake_up_process().
+Attribute access is now serialized in the hardware monitoring core,
+so locking in the driver code is no longer necessary. Drop it.
 
-On weakly ordered CPUs such as ARM64, the rx_notify_masked store can
-become visible after the set_bit(). The kthread can then complete a
-full poll in between (masked is rq->rx_notify_masked):
-
-  producer CPU                    NAPI kthread
-  ------------                    ------------
-  WRITE_ONCE(masked, true)
-  set_bit(SCHED_THREADED)
-                                  test_bit(SCHED_THREADED)
-                                  veth_poll()
-                                    napi_complete_done()
-                                    smp_store_mb(masked, false)
-  store masked = true lands, overwrites false
-
-  any producer CPU, later
-  __veth_xdp_flush()
-    masked is true: skip NAPI
-
-Now rx_notify_masked is true while NAPI is idle. __veth_xdp_flush()
-never schedules NAPI again, and the ring stays full. We saw this on
-ARM64 (Ampere Altra Max) with threaded NAPI and a qdisc on the veth:
-the TXQ stayed stopped for good. veth has no ndo_tx_timeout, so
-nothing recovers it.
-
-Without a qdisc, veth_xmit() drops the packet instead of stopping the
-TXQ. The stuck queue then silently drops all its packets, until the
-receiving veth goes down or the last of XDP and GRO is turned off on
-it. Kernels before commit dc82a33297fc ("veth: apply qdisc backpressure
-on full ptr_ring to reduce TX drops") drop in the same way, with or
-without a qdisc.
-
-Commit 68468d8c4cd4 ("veth: fix races around rq->rx_notify_masked")
-opened this window in v5.17, when it moved napi_schedule_prep(), a
-fully ordered atomic, before the store.
-
-Add smp_wmb() between the store and __napi_schedule(). It pairs with
-the kthread side: the test_bit() control dependency in
-napi_thread_wait() and the fully ordered try_cmpxchg() in
-napi_complete_done() order the later smp_store_mb() in veth_poll(). On
-x86_64 smp_wmb() is only a compiler barrier.
-
-The ordering gap is in the threaded NAPI handoff: ____napi_schedule()
-sets NAPI_STATE_SCHED_THREADED with a relaxed set_bit(). A barrier there
-would also cover other drivers with the same pattern. This patch fixes
-veth only, to keep the stable backport small. A core change can follow
-separately.
-
-Verified with herd7 7.58, with the LKMM of v6.18.65 and with herd7's
-arm64 model. Without smp_wmb(), every test reaches the bad state:
-rx_notify_masked is true while NAPI is idle. With smp_wmb() in
-__veth_xdp_flush(), the producer handoff tests report Never, also with
-two producers, with two polls by the kthread, and for arm64 with
-dmb ishst. The tests and results are here:
-
-  https://github.com/netoptimizer/veth-backpressure-performance-testing/tree/main/memory-model
-
-Fixes: 68468d8c4cd4 ("veth: fix races around rq->rx_notify_masked")
-Suggested-by: Matt Fleming <matt@readmodwrite.com>
-Signed-off-by: Marek Kroemeke <mkroemeke@cloudflare.com>
-Reviewed-by: Simon Schippers <simon.schippers@tu-dortmund.de>
-Signed-off-by: Jesper Dangaard Brouer <hawk@kernel.org>
-Link: https://patch.msgid.link/20261209135831.191149-2-hawk@kernel.org
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Stable-dep-of: d6353831588b ("hwmon: (npcm750-pwm-fan) Allocate persistent IRQ names")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/veth.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/hwmon/npcm750-pwm-fan.c |   11 +----------
+ 1 file changed, 1 insertion(+), 10 deletions(-)
 
-diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-index 8929deb9d2edf..e79f87d58f1d0 100644
---- a/drivers/net/veth.c
-+++ b/drivers/net/veth.c
-@@ -305,6 +305,10 @@ static void __veth_xdp_flush(struct veth_rq *rq)
- 	if (!READ_ONCE(rq->rx_notify_masked) &&
- 	    napi_schedule_prep(&rq->xdp_napi)) {
- 		WRITE_ONCE(rq->rx_notify_masked, true);
-+		/* Order rx_notify_masked before NAPI_STATE_SCHED_THREADED.
-+		 * Pairs with try_cmpxchg() in napi_complete_done().
-+		 */
-+		smp_wmb();
- 		__napi_schedule(&rq->xdp_napi);
+--- a/drivers/hwmon/npcm750-pwm-fan.c
++++ b/drivers/hwmon/npcm750-pwm-fan.c
+@@ -4,7 +4,6 @@
+ #include <linux/clk.h>
+ #include <linux/device.h>
+ #include <linux/hwmon.h>
+-#include <linux/hwmon-sysfs.h>
+ #include <linux/interrupt.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
+@@ -198,7 +197,6 @@ struct npcm7xx_pwm_fan_data {
+ 	int pwm_modules;
+ 	struct clk *pwm_clk;
+ 	struct clk *fan_clk;
+-	struct mutex pwm_lock[NPCM7XX_PWM_MAX_MODULES];
+ 	spinlock_t fan_lock[NPCM7XX_FAN_MAX_MODULE];
+ 	int fan_irq[NPCM7XX_FAN_MAX_MODULE];
+ 	bool pwm_present[NPCM7XX_PWM_MAX_CHN_NUM];
+@@ -221,7 +219,6 @@ static int npcm7xx_pwm_config_set(struct
+ 	/*
+ 	 * Config PWM Comparator register for setting duty cycle
+ 	 */
+-	mutex_lock(&data->pwm_lock[module]);
+ 
+ 	/* write new CMR value  */
+ 	iowrite32(val, NPCM7XX_PWM_REG_CMRx(data->pwm_base, module, pwm_ch));
+@@ -245,7 +242,6 @@ static int npcm7xx_pwm_config_set(struct
+ 		env_bit = NPCM7XX_PWM_CTRL_CH3_INV_BIT;
+ 		break;
+ 	default:
+-		mutex_unlock(&data->pwm_lock[module]);
+ 		return -ENODEV;
  	}
+ 
+@@ -260,8 +256,6 @@ static int npcm7xx_pwm_config_set(struct
+ 	}
+ 
+ 	iowrite32(tmp_buf, NPCM7XX_PWM_REG_CR(data->pwm_base, module));
+-	mutex_unlock(&data->pwm_lock[module]);
+-
+ 	return 0;
  }
--- 
-2.53.0
-
+ 
+@@ -937,8 +931,8 @@ static int npcm7xx_pwm_fan_probe(struct
+ 	struct resource *res;
+ 	struct device *hwmon;
+ 	char name[20];
+-	int ret, cnt;
+ 	u32 output_freq;
++	int ret;
+ 	u32 i;
+ 
+ 	np = dev->of_node;
+@@ -990,9 +984,6 @@ static int npcm7xx_pwm_fan_probe(struct
+ 	output_freq = npcm7xx_pwm_init(data);
+ 	npcm7xx_fan_init(data);
+ 
+-	for (cnt = 0; cnt < data->pwm_modules; cnt++)
+-		mutex_init(&data->pwm_lock[cnt]);
+-
+ 	for (i = 0; i < NPCM7XX_FAN_MAX_MODULE; i++) {
+ 		spin_lock_init(&data->fan_lock[i]);
+ 
 
 
