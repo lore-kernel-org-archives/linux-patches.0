@@ -1,59 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873971;
-	b=qC85rmaYFcd+UJG0dEVE/84xOlH+VsbpJUN05lwDcDcifZtZnYlF0tsCK3JLyvcfteVu
-	 GOqv1h8c6YT0s5lrGaa4xMu7z25fl/V8OpcB4mQnluRZQqXhOYeFsrVkCGPdVMY4PTnkm
-	 D8HtUBxuEgUsKdEbpP1qQgLQY/4aM0E44dUjEehBPqf/Rkj4Xu/EBN8hkUw0nouHJFaTO
-	 vZLnWs3YVn4ylrqPs7UrmRzdht3xGbqZq30F/nPLP1uoeAk+hthEzwlqe8SDQ2CHnCJ47
-	 D5LAi5jXgdmY5cvh1+je9siZJbwBc9zABiXyF2EjVMEf6BCNDuy/4cT4gmBbfCjmOJw==
+	t=1797873973;
+	b=Nlalki1HbGCTLEzzlC6v127DXcXX5QiwTUuaoPCmIrAeS4Imn2Ggh9ink2bHiQxroN2c
+	 Myro6iVQ83J4Hb58jZUgu4gr4PFLCKunzah+Ga9jkkNmfo9FELw5ZCuX0XJPzOTiJkQFa
+	 MqeWL1zhq3eOzCGnpkq4wGO8Wx7v2Ffsqk9VXK/Ul2m8Q1r7TYO0dmOsA0yQxByT+iE59
+	 sEVOMx/fAzqNZN99q4FCi3EvVLRrzz9hdpB5IgWDbg773AdP/GxWnacRS9GgvFB0Jar58
+	 5zn/2WzVSEx7W0eDD/J2pCQLeMHjIKZS8UMpHi8paouJG9Hnkj47/y7lt6U8777g13w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873971;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873973;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=LuPnOyoWpluL3JAj8r5HQn1OYGKMm+CwXIj/CJJV3mY=;
-	b=swRCqgv2/+ae2mZOIpZIjsD6csvRbLc2qsfvb9x1j2LEUEykrh+2LZ8LEvKp7B2PhFJT
-	 5b0D1+ETbis33Wjt7ERJ8I1Gyc9OFCZTQ0Sh/LxQeZNcyfEqvyU12uSKeTIl4/8FbhNLg
-	 myC+OmpyT0VwBo+PcIIHVkrGTw36j4BixYdFDJ1g4Ddh6PTyLbf0+nGbAH/sMLMpRGTvr
-	 hADscsEgI1DHiZKkvBzN0oX95pLRuDAtc/36xYWG5JJGf6MRu2IMquMi+XKPMsyYT+nGN
-	 om84H1rwMV36EU6XIoZvidxeXfU4to0HitXZnKIgv30RasuY+5pK5LV3aJpS2Ww8GNg==
+	bh=uhNtiuD/SFGeZcr6Mhln1msISzbBMZBpdiCyKClNrP8=;
+	b=npdEiBx+TTKWJdCgDVK/hqW4eCYs+I48dkN7RuGqM4ny5VJjBerGtWrhPMilTBsxmzmk
+	 v1HJaaCbvtGzTyBPngaalksfLNqgQsaWo6wMWYr++6ujzDWqi0UXZA2wjGnOz9T8qVr2u
+	 dbZkdtH4kkwd4fYDUzXEnjxC2Cfw2i17xurrFKBQycs2cpIus/ft8gfxLvSMo/QK2jIFA
+	 iBd7m40mxpMHyPs1UzM3gfAYc8h/p0Z5kq9HdQ7scLXvH+bZPbT0Dod7xnYrqwCzrG2HR
+	 HaTZbTNP8fD4kDJicBJZUlWqLnXPGlMRqiclz4NTcwdjXEcvFS0Zqkucnn47m/Npreg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bwHOuJaF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGnSB3Kp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 672996074D9D;
-	Mon, 21 Dec 2026 17:26:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB7D06074DB2;
+	Mon, 21 Dec 2026 17:26:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bwHOuJaF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CBEC1F000DA;
-	Mon, 21 Dec 2026 17:26:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGnSB3Kp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6502C1F000DC;
+	Mon, 21 Dec 2026 17:26:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873971;
-	bh=LuPnOyoWpluL3JAj8r5HQn1OYGKMm+CwXIj/CJJV3mY=;
+	s=k20260515; t=1797873973;
+	bh=uhNtiuD/SFGeZcr6Mhln1msISzbBMZBpdiCyKClNrP8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bwHOuJaFOn2R/hEPL0acOD7JgeZ7LcvTX/+bPou9mZD3Ui6Z0Lf1NBSHvIdmQfdZO
-	 d0pnCrodR97nO9hmfJgCr+PGVHNcUTQhby7dx6DO/LAgqCQkpjKPwL/Hxg4GukPdsc
-	 1s1EIoZHfxsOGTUTJUHX0WZ/VDq4I339vcVLo6MTA0YyBK1bv9w9RMKMjAw9ntoNqB
-	 YoWtkv4zfVgzbR4dtTtyFlVVarx/ehj7Y1lm+5chuIicDrW320joqHi0sBKRAdY3I2
-	 ZYc9+rsZYCgN12jNWnSYP0SFAmx+r/qLglU+IeG2zRkwF1cpin4K8ei5DS/twUvmt9
-	 HsUjI9EcFIVcw==
+	b=FGnSB3KpCtMiBSev8/Ihxqk5IS+UV9CRJ5NWoeNYQ2dBe0wnKDWlPeaz4XfCM6JtA
+	 nVdiwxoSJnkb74+qie6xNOHItGdDFF0ElC9QsbiXb/UZxOWNjFaSP6I9LNUfFopxmS
+	 pGFVhFV+tOxwu9dnUnHWe1o1AyR2B91EYmO3J30z6I7uBCRDA8TNOlKOoYvPlFqsHR
+	 QETUVANA3H1SYhmtpub+e6/oe8ABfPKzRw8G3AEBM0KrznlH1y/oT8OgpJGWou4kCB
+	 ovgclj9s1C5uVOgHD98n9bL16PQj+cl7MPRaPusayQXUEtCE13kGHoqz7sr4Lvukyl
+	 9CxH4UjjVgp6g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Takashi Iwai <tiwai@suse.de>,
+Cc: Nigel Kirkland <nkirkland2304@gmail.com>,
+	"Ewan D. Milne" <emilne@redhat.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
-	broonie@kernel.org,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	james.smart@broadcom.com,
+	dick.kennedy@broadcom.com,
+	jejb@linux.ibm.com,
+	martin.petersen@oracle.com,
+	linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ASoC: codecs: hda: Stop unsol events and jack polling before codec removal
-Date: Mon, 21 Dec 2026 11:55:28 -0500
-Message-ID: <20261221171316.1184659-413-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] scsi: lpfc: Fix kernel oops when unmapping SCSI DMA buffers for an aborted cmd
+Date: Mon, 21 Dec 2026 11:55:29 -0500
+Message-ID: <20261221171316.1184659-414-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,344 +74,219 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Takashi Iwai <tiwai@suse.de>
+From: Nigel Kirkland <nkirkland2304@gmail.com>
 
-[ Upstream commit f2c6e4f4575ff5318865c77da0153eb64809e8b8 ]
+[ Upstream commit e7e065ec672af054c50eb270b5a6b178fd46b291 ]
 
-The ASoC HD-audio codec driver has the same race as the legacy HDA
-codec driver unbind: hda_codec_remove() calls the codec's remove
-callback that releases the driver resources, followed by
-snd_hda_codec_cleanup_for_unbind(), while the unsolicited event work
-and the jack polling work may still run concurrently and access the
-released resources, leading to a UAF.
+A kernel oops at dma_unmap_sg_attrs() may occur due to a race between an
+aborted SCSI I/O completion and a SCSI error handler issued TUR using
+the same repurposed scsi_cmnd structure.
 
-Apply the same fix as done for the legacy driver: call
-snd_hdac_device_disable_unsol() and cancel jackpoll_work at the
-beginning of hda_codec_remove(), and clear the unsol_disabled flag
-again at hda_codec_probe() so that the events get delivered after the
-codec is re-registered.
+The LPFC_DRIVER_ABORTED cmd_flag is set when inflight I/Os are aborted
+via lpfc_sli_abort_taskmgmt(), and this flag is not cleared until after
+scsi_done() is called.  The inflight I/O test is changed to check SCSI
+I/O for either LFPC_IO_ON_TXCMPLQ or LPFC_DRIVER_ABORTED.  If either
+cmd_flag is set, then the I/O should still be counted.
 
-Assisted-by: LLM
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261007215650.159871-3-tiwai@suse.de
+Signed-off-by: Nigel Kirkland <nkirkland2304@gmail.com>
+Tested-by: Ewan D. Milne <emilne@redhat.com>
+Link: https://patch.msgid.link/20261013001648.62289-4-nkirkland2304@gmail.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `f2c6e4f4575f` to the checked-out **v7.3.6** tree. ASoC can
-remove a sound card while its HDA codec device remains bound. That path
-bypasses the tree’s existing device-detach protection and can free codec
-state while a jack callback is still using it. The seven-line patch
-closes that gap, applies exactly, and compiled with the affected driver
-enabled. Hardware runtime validation remains unverified.
+The fix should go to 7.3.6. It's a small, one-function change that
+applies cleanly and closes a race that causes a kernel oops during SCSI
+error recovery on Emulex lpfc Fibre Channel adapters.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
+- **1.1** Subsystem `scsi: lpfc`; the verb is "Fix"; the stated intent
+  is to prevent an oops in `dma_unmap_sg_attrs()` when an aborted
+  command completes while the error handler is reusing its `scsi_cmnd`.
+- **1.2 Tags:**
+  - Signed-off-by: Nigel Kirkland (Broadcom lpfc team).
+  - Tested-by: Ewan D. Milne (Red Hat).
+  - Link: patch.msgid.link/20261013001648.62289-4-…
+  - Signed-off-by: Martin K. Petersen (SCSI maintainer).
+  - There is no Fixes:, Reported-by: or Cc: stable.
+- **1.3** The bug is a race between an aborted I/O's completion and the
+  error handler's TUR, which reuses the same `scsi_cmnd`.
+  - The I/O flush check only counted I/Os that still had
+    `LPFC_IO_ON_TXCMPLQ` set.
+  - That flag is cleared before the completion handler unmaps DMA and
+    calls `scsi_done()`.
+  - The fix also counts I/Os that have `LPFC_DRIVER_ABORTED` set, a flag
+    that stays set until after `scsi_done()`.
+  - The symptom is a kernel oops.
+- **1.4** This is an explicit bug fix, not a hidden one.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `ASoC: codecs: hda`. Action **Stop**. The
-stated intent is to stop unsolicited events and jack polling before
-codec removal. |
-| 1.2 Tags | The complete commit trailers are `Assisted-by: LLM`,
-`Signed-off-by: Takashi Iwai <tiwai@suse.de>`, and `Link:
-https://patch.msgid.link/20261007215650.159871-3-tiwai@suse.de`. There
-are no reporter, tester, reviewer, acknowledgement, `Fixes`, or stable
-trailers in the commit. A review was posted separately. |
-| 1.3 Body | The author identifies a possible use-after-free. The codec
-driver releases resources before common cleanup, while two asynchronous
-workers can still access them. The message gives no affected version,
-crash trace, or observed user symptom. |
-| 1.4 Hidden fix | This is an explicit lifetime fix. The probe change
-also restores event delivery when a removed component is registered
-again. |
+## Phase 2: Diff analysis
+- **2.1** One file, `drivers/scsi/lpfc/lpfc_sli.c`, +6/-2 lines, in a
+  single function, `lpfc_sli_sum_iocb()`. It's a surgical change.
+- **2.2** Before, an iocb was skipped unless it had both `LPFC_IO_FCP`
+  and `LPFC_IO_ON_TXCMPLQ`. After, it still needs `LPFC_IO_FCP` and must
+  have either `LPFC_IO_ON_TXCMPLQ` or `LPFC_DRIVER_ABORTED`.
+- **2.3** This is a race / use-after-repurpose fix. Here is the window
+  in the 7.3.6 code:
+  - `lpfc_sli_iocbq_lookup_by_tag()` (lpfc_sli.c:3652) clears
+    `ON_TXCMPLQ`.
+  - Then `lpfc_fcp_io_cmd_wqe_cmpl()` calls `lpfc_scsi_unprep_dma_buf()`
+    (lpfc_scsi.c:4290).
+  - Next it sets `pCmd = NULL` and calls `scsi_done()`.
+  - Only after that does it clear `LPFC_DRIVER_ABORTED`
+    (lpfc_scsi.c:4324). The SLI3 path at lines 4570-4592 has the same
+    order.
 
-### Phase 2 — Diff
+  Meanwhile `lpfc_reset_flush_io_context()` polls `lpfc_sli_sum_iocb()`,
+sees 0 and returns SUCCESS. The SCSI error handler then reuses the
+`scsi_cmnd` for the TUR while the unmap is still running against it.
+- **2.4** The fix is obviously correct.
+  - `lpfc_sli_validate_fcp_iocb()` already skips buffers where `pCmd ==
+    NULL`, so idle or released buffers are not counted.
+  - `cmd_flag` is reset to `LPFC_IO_FCP` when a buffer is allocated
+    (lpfc_scsi.c:635/723), so a stale flag can't carry over to a reused
+    buffer.
+  - The only new waiting happens in the `wait_xb_clr` path, where the
+    driver really does still hold the command.
+  - The fix takes no new locks.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `sound/soc/codecs/hda.c`, **+7/−0**. Two
-existing functions change, with three executable statements in total. |
-| 2.2 Before and after | **Probe:** immediately before the codec
-driver’s probe callback, clear `unsol_disabled`. The event worker still
-requires `registered`. **Remove:** after `pm_runtime_forbid()` and
-before DAI teardown or the codec driver’s remove callback, disable and
-drain unsolicited events, then synchronously cancel `jackpoll_work`. |
-| 2.3 Mechanism | The bus worker releases `reg_lock` before invoking the
-event callback. The helper sets the per-codec flag under that lock,
-drops the lock, then flushes the bus work. This covers a callback that
-already passed the flag check. Jack polling uses a separate delayed work
-item and needs its own synchronous cancellation. [HDA bus worker and
-helper](/home/sasha/linux-cve/sound/hda/core/bus.c:166) |
-| 2.4 Quality and risk | The ordering addresses both workers before the
-first resource teardown. Reprobe restores delivery through the existing
-registration check. The principal cost is that removal can wait for bus
-work already in progress. The patch adds no interface and changes no PCM
-operation. |
+## Phase 3: Git history
+- **3.1** `git blame`: the TXCMPLQ-only test came from cd8a36a90babf
+  ("Fix FCP I/O flush functionality for TMF routines", v5.16). The flag
+  was later renamed by a680a9298e7b4 (2022). The bug has been in this
+  tree since v5.16.
+- **3.2** There is no Fixes: tag. The logical origin is cd8a36a90babf,
+  which is in this tree.
+- **3.3** Upstream this is e7e065ec672af, patch 3/8 of "Update lpfc to
+  revision 15.0.0.1". The other patches touch different code (ELS,
+  FDISC, unload ordering, RSCN). This one is self-contained and has no
+  prerequisite.
+- **3.4** The author is on the lpfc team and wrote the whole series.
+- **3.5** It needs no dependencies; `git apply --check` succeeds on
+  v7.3.6.
 
-### Phase 3 — Git history
+## Phase 4: Mailing list
+- **4.1** `b4 dig -a`: the series went through six revisions (v1 2026-06
+  to v6 2026-10-12), and the applied version is v6.
+  - In the v6 thread, sashiko-bot raised two issues: a remaining window
+    when a completion arrives before `lpfc_abort_handler()` runs, and a
+    possible non-atomic `cmd_flag` race.
+  - The author replied that both are pre-existing flaws to be fixed in a
+    later series. They said the series "address[es] real world crashes…
+    window is significantly narrowed" and has had "many months of
+    extensive testing".
+  - Nobody objected or NAKed. Martin K. Petersen applied it to 7.4/scsi-
+    queue.
+- **4.2** The SCSI maintainer applied it, and Red Hat (Ewan Milne)
+  tested it.
+- **4.3** There is no public bug report. The author describes the
+  crashes as real-world.
+- **4.4** The other patches in the series are independent of this one.
+- **4.5** I found no discussion on the stable list.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and introduction | `b5df2a7dca1c` introduced this ASoC
-driver with `patch_ops.free()` before
-`snd_hda_codec_cleanup_for_unbind()`. Ancestry places it after v5.19 and
-in v6.0-rc1, making **v6.0** the first final release with this ordering.
-`6bf917e9aacc` and `691351de3168` account for the current remove-
-callback spelling and guard. |
-| 3.2 Fixes target | No `Fixes:` trailer to follow. The introducing
-commit was identified from blame, its original diff, and release
-ancestry. |
-| 3.3 Related changes | `e7255c00b10e` added the unregistered-codec
-event check. Local `e651c7dea72b` supplied the unsolicited-event helper.
-Local `4709c30bf793` moved the protection ahead of extended-bus device
-detach. The ASoC component remove callback still has its original
-ordering. |
-| 3.4 Author | `MAINTAINERS` lists Takashi Iwai as a SOUND maintainer.
-His path-limited history includes the companion HDA unbind, shutdown,
-and extended-bus detach fixes. |
-| 3.5 Prerequisites | Upstream patch 1, `f3607b6952ca`, introduced the
-helper and flag. Their implementation is present locally through
-`e651c7dea72b`. The candidate can be applied alone to this checkout. |
+## Phase 5: Semantic analysis
+- `lpfc_sli_sum_iocb()` has one caller, `lpfc_reset_flush_io_context()`.
+  That is called three times (lpfc_scsi.c:6033/6092/6161), from the
+  `eh_device_reset_handler` and `eh_target_reset_handler` paths.
+- The path is reached through SCSI error handling after command
+  timeouts: abort, then LUN or target reset, then the TUR.
+- Sibling filter: `lpfc_sli_abort_taskmgmt()` already treats an iocb
+  with `DRIVER_ABORTED` set as "being aborted" (lpfc_sli.c:12932), so
+  the new counting matches it.
 
-### Phase 4 — Mailing list
+## Phase 6: Local tree
+- **6.1** The tree is v7.3.6, and the code is identical to what the
+  patch expects.
+- **6.2** The patch applies cleanly.
+- **6.3** No related fix is already in the tree. `origin/master` and
+  `linux-next` have no follow-up that references e7e065ec672a.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the patch ID to **v1,
-patch 2/3**, posted October 7, 2026. The revision lookup found only v1.
-Cezary Rojewski suggested consolidating synchronization in common
-cleanup and accepted fixing the ordering first. The retrieved thread
-contains no NAK or stable nomination. [Original submission](https://lore
-.kernel.org/r/20261007215650.159871-3-tiwai@suse.de) · [Review discussio
-n](https://lore.kernel.org/r/8a57e670-2b8f-480f-b313-
-850561bc9090@intel.com) |
-| 4.2 Reviewers | The original message went to `linux-sound`, with
-`linux-kernel` copied. Rojewski, the original driver author and a listed
-Intel ASoC maintainer, explicitly said he reviewed the first two patches
-and supplied `Reviewed-by: Cezary Rojewski <cezary.rojewski@intel.com>`.
-[Reviewer’s reply](https://lore.kernel.org/r/eba0472e-5bf0-471d-beb2-
-bcc0bdc13a7d@intel.com) |
-| 4.3 Bug report | The cover letter attributes the original legacy-
-driver finding to Sashiko and says the ASoC case was identified while
-developing that fix. When asked about reproduction, Iwai described the
-issue as hypothetical. I found no independent ASoC crash report,
-sanitizer trace, or affected-user count. [Cover
-letter](https://lore.kernel.org/r/20261007215650.159871-1-tiwai@suse.de)
-· [Author’s reply](https://lore.kernel.org/r/87bj945rkv.wl-
-tiwai@suse.de) |
-| 4.4 Series | Patch 1 supplies the required HDA support. Patch 3,
-`af027278d8d9`, separately converts `registered` from a bitfield to a
-plain `bool`. The candidate precedes patch 3 and builds with the local
-bitfield. [Series cover
-letter](https://lore.kernel.org/r/20261007215650.159871-1-tiwai@suse.de)
-|
-| 4.5 Stable discussion | Targeted stable-archive searches found the
-related extended-device-detach patch. I found no candidate-specific
-nomination or objection. [Related stable discussion](https://lore.kernel
-.org/r/20261118150345.115291142@linuxfoundation.org) |
+## Phase 7: Subsystem
+- lpfc is a widely deployed enterprise FC HBA driver (IMPORTANT tier)
+  and is actively maintained.
 
-### Phase 5 — Code semantics
+## Phase 8: Impact and risk
+- **8.1** It affects lpfc users, mainly enterprise SAN deployments.
+- **8.2** It triggers when I/O times out and error handling escalates to
+  a LUN or target reset, for example on a flaky fabric or a stuck
+  target. That happens in real production setups.
+- **8.3** When it triggers, the kernel oopses in `dma_unmap_sg_attrs()`.
+  Severity is CRITICAL.
+- **8.4** Benefit is high and risk is very low (8 lines, filter logic
+  only). The worst plausible side effect is that the error handler waits
+  longer for a command the driver genuinely still holds.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | `hda_codec_probe()` and `hda_codec_remove()`. |
-| 5.2 Callers | `hda_hdev_attach()` installs both as ASoC component
-callbacks. The ASoC core invokes them through
-`snd_soc_component_probe()` and `snd_soc_component_remove()` during card
-or component lifecycle operations. [Callback
-registration](/home/sasha/linux-cve/sound/soc/codecs/hda.c:344) · [ASoC
-dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:328) |
-| 5.3 Callees and shared state | A concrete example is the ALC262
-driver. Its event handler dispatches jack callbacks, including generic
-headphone auto-mute on applicable pins. Auto-mute reads `codec->spec`,
-and the driver’s remove callback frees that same allocation. Polling can
-dispatch the same jack callbacks. [ALC262 operations](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc262.c:182) · [Auto-mute
-callback](/home/sasha/linux-cve/sound/hda/codecs/generic.c:4564) ·
-[Resource release](/home/sasha/linux-
-cve/sound/hda/codecs/generic.c:6047) · [Jack polling](/home/sasha/linux-
-cve/sound/hda/common/jack.c:768) |
-| 5.4 Reachability | `snd_soc_unregister_card()` →
-`snd_soc_unbind_card()` → `soc_cleanup_card_resources()` →
-`soc_remove_link_components()` → component removal →
-`hda_codec_remove()`. This path does not pass through
-`hda_codec_driver_remove()`. Card disconnection sets `card->shutdown`,
-which an incoming event handler checks, but it does not wait for a
-callback already past that check. The ASoC delayed-work flush covers PCM
-runtime work; it does not drain either HDA worker. [Card
-teardown](/home/sasha/linux-cve/sound/soc/soc-core.c:1944) · [ASoC work
-flush](/home/sasha/linux-cve/sound/soc/soc-core.c:612) · [HDA shutdown
-check](/home/sasha/linux-cve/sound/hda/common/bind.c:42) |
-| 5.5 Similar patterns | The local HDA device remove and probe-error
-paths already use the same disable-and-cancel pair. Common codec cleanup
-clears `registered` and cancels polling, but ASoC reaches it **after**
-the driver has released its resources. [HDA device
-removal](/home/sasha/linux-cve/sound/hda/common/bind.c:159) · [Common
-cleanup](/home/sasha/linux-cve/sound/hda/common/codec.c:758) |
+## Phase 9: Synthesis
+- **9.1**
+  - **For:** it fixes a real crash; it's tested by Red Hat and applied
+    by the maintainer; the bug has existed since v5.16; it's tiny and
+    applies cleanly.
+  - **Against:** it narrows the race rather than closing every window
+    (per the sashiko review). The remaining windows are pre-existing,
+    not new regressions.
+  - **Unresolved:** I couldn't check the production crash reports
+    independently.
+- **9.2** Stable rules:
+  - 1 Obviously correct and tested: PASS (Tested-by: Ewan Milne).
+  - 2 Real bug: PASS.
+  - 3 Important (kernel oops): PASS.
+  - 4 Small (8 lines): PASS.
+  - 5 No new features: PASS.
+  - 6 Applies to this tree: PASS.
+- **9.3** It isn't in an exception category, and doesn't need one.
+- **9.4** Backport it.
 
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Affected tree | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. Its component removal calls `driver->ops->remove(codec)`
-before common cleanup, with neither worker drained at that boundary.
-[Local removal sequence](/home/sasha/linux-
-cve/sound/soc/codecs/hda.c:267) |
-| 6.2 Backport difficulty | **Clean apply.** The local file and the
-upstream patch’s input have the identical Git blob `237b0b060457`. `git
-apply --check` passed. Applying the patch in an isolated checkout
-produced the exact upstream result, `5188c9d74c8b`. |
-| 6.3 Existing coverage | Local `4709c30bf793` protects physical codec-
-driver detach, `f0c4e3f2a25b` covers HDA error and shutdown paths, and
-`a74e097b78b8` checks for a missing driver pointer. None drains
-callbacks at independent ASoC card removal. |
-
-### Phase 7 — Subsystem
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT**, driver- and configuration-specific.
-`CONFIG_SND_SOC_HDA` enables this driver. The Intel AVS HDA machine
-driver selects it and registers an ASoC card using it. [Codec
-Kconfig](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:1367) · [AVS
-machine Kconfig](/home/sasha/linux-
-cve/sound/soc/intel/avs/boards/Kconfig:43) |
-| 7.2 Activity | The last 20 local `sound/soc/codecs` commits include
-runtime-PM, teardown, and driver fixes. The target file’s own history
-retains the remove-before-cleanup ordering from its introduction. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users running the ASoC HDA codec driver on matching
-hardware, including Intel AVS HDA configurations. |
-| 8.2 Trigger | Component teardown must overlap an active unsolicited-
-event callback or jack polling. Polling requires a nonzero
-`jackpoll_interval`. Administrative driver unbind is a userspace entry
-point. An unprivileged trigger and the frequency of the overlap are
-unverified. |
-| 8.3 Severity | **HIGH.** The code permits a kernel use-after-free
-involving codec-private state. No observed crash or privilege escalation
-was established. |
-| 8.4 Trade-off | **High benefit for affected systems, low backport
-risk.** The fix protects a demonstrated resource lifetime boundary, uses
-synchronization already present in this tree, and restores events on
-reprobe. The remaining uncertainty is hardware behavior and teardown
-latency under load. |
-
-### Phase 9 — Synthesis
-
-**9.1 Record:** The strongest evidence for backporting is the
-independent card-removal path, the verified shared allocation, the
-satisfied prerequisite, the driver author’s review, and the successful
-build. The evidence limiting confidence is the timing-dependent trigger
-and lack of a hardware runtime test. Incidence and observed user impact
-remain unquantified.
-
-**9.2 Record:** Applying the requested checklist and the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8):
-
-| Criterion | Result |
-|---|---|
-| 1. Obviously correct and tested | **FAIL** on demonstrated runtime
-testing. The synchronization order was verified and the affected objects
-compiled. Neither the thread nor this review establishes a hardware
-unbind/rebind test. |
-| 2. Fixes a real bug affecting users | **PASS.** The enabled driver has
-a reachable teardown path that can free state still accessible to a
-worker. |
-| 3. Important issue | **PASS.** Kernel memory safety, with a possible
-use-after-free. |
-| 4. Small and contained | **PASS.** Seven additions in two callbacks in
-one file. |
-| 5. No new feature or API | **PASS.** The patch uses existing fields,
-work items, and interfaces. |
-| 6. Applies to this tree | **PASS.** Exact input and output blobs,
-successful apply check, and successful targeted compilation. |
-
-**9.3 Record:** No exception category applies. This is an ordinary
-memory-safety fix.
-
-**9.4 Record:** The verified callback lifetime and the narrow, build-
-checked change support backporting to v7.3.6 despite the outstanding
-runtime validation.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the commit in `origin/master` with a file-limited subject
-search. Read its full message and trailers with `git show` and compared
-them with the supplied text. |
-| 2 | Inspected the upstream diff, stat, both local callback bodies, the
-bus helper and worker, and the workqueue cancellation implementation.
-Confirmed both hunks and the synchronization order. |
-| 3 | Used bounded `git blame`, the original driver diff, path-limited
-file and author histories, `MAINTAINERS`, and `git merge-base --is-
-ancestor`. Verified introduction, release boundary, author role,
-mainline ancestry, and local prerequisite. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read all nine messages in
-the matched thread. Direct web access failed and some `b4` lookups
-returned HTTP 503. The saved thread contained the submission and quoted
-review exchanges. Read-only `lei` searches checked the sound and stable
-archives for revisions, reports, and related discussion. |
-| 5 | Semantic MCP tools were unavailable. Source searches traced
-component registration and dispatch, AVS card release, both HDA workers,
-the shutdown guard, jack callbacks, and codec resource release. Searches
-using obsolete source paths were repeated against the paths in this
-checkout. |
-| 6 | Verified `HEAD` and the Makefile version, compared Git blobs, ran
-`git apply --check`, and applied the candidate in an isolated checkout.
-The first temporary checkout exhausted `/tmp` inodes, and the initial
-sparse build omitted a host-tool header. Retrying on disk with that
-header present succeeded. With `CONFIG_SND_SOC_HDA=y`, `hda.o`, `bus.o`,
-`codec.o`, and `bind.o` compiled. `nm` confirmed the helper reference
-and definition. |
-| 7 | Checked codec and AVS Kconfig entries, the machine driver,
-maintainer entries, and the last 20 local subsystem commits. |
-| 8 | Checked card shutdown and disconnect semantics, the polling
-interval condition, driver-unbind permissions, and the worker’s access
-to released state. Trigger frequency, unprivileged reachability,
-hardware runtime behavior, and an observed crash remain **unverified**.
-|
-| 9 | Checked the six criteria against the local rules, removed the
-temporary build and mail directories, and verified the reviewed files
-still match local `HEAD`. |
+## Verification
+- [Phase 1] Read the commit e7e065ec672af with `git show`: tags as
+  listed above.
+- [Phase 2] Read `lpfc_sli_sum_iocb`, `lpfc_sli_validate_fcp_iocb`,
+  `lpfc_fcp_io_cmd_wqe_cmpl` and `lpfc_scsi_cmd_iocb_cmpl` in 7.3.6. The
+  flag ordering in the completion handlers is as described above.
+- [Phase 2] Buffer reuse resets `cmd_flag` (lpfc_scsi.c:635/723); `pCmd
+  == NULL` filtering is in `lpfc_sli_validate_fcp_iocb`.
+- [Phase 3] `git blame`: the TXCMPLQ test comes from cd8a36a90babf
+  (v5.16 cycle).
+- [Phase 3] The series range 9621cbd332862^..^2 is 8 commits, and this
+  patch is independent of the others.
+- [Phase 4] `b4 dig -a`: six revisions, v6 applied. `b4 mbox`: read the
+  sashiko review, the author's reply and Martin Petersen's "Applied"
+  mail.
+- [Phase 5] Callers checked with grep: only
+  `lpfc_reset_flush_io_context`, used by the device and target reset
+  handlers.
+- [Phase 6] `git describe`: v7.3.6. `git apply --check`: APPLIES.
+- [Phase 6] `git log --grep` on `origin/master` and `linux-next/master`:
+  no follow-up fix. `git merge-base --is-ancestor`: the commit is in
+  mainline.
+- UNVERIFIED: how often the crash occurs in the field (the author says
+  real-world crashes; there's no public report).
 
 **YES**
 
- sound/soc/codecs/hda.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/scsi/lpfc/lpfc_sli.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/sound/soc/codecs/hda.c b/sound/soc/codecs/hda.c
-index 237b0b060457e..5188c9d74c8be 100644
---- a/sound/soc/codecs/hda.c
-+++ b/sound/soc/codecs/hda.c
-@@ -218,6 +218,9 @@ static int hda_codec_probe(struct snd_soc_component *component)
- 		goto err;
- 	}
+diff --git a/drivers/scsi/lpfc/lpfc_sli.c b/drivers/scsi/lpfc/lpfc_sli.c
+index cfa4371169f13..27836a8dc279a 100644
+--- a/drivers/scsi/lpfc/lpfc_sli.c
++++ b/drivers/scsi/lpfc/lpfc_sli.c
+@@ -12730,8 +12730,12 @@ lpfc_sli_sum_iocb(struct lpfc_vport *vport, uint16_t tgt_id, uint64_t lun_id,
  
-+	/* unsol events are still blocked until registered */
-+	codec->core.unsol_disabled = false;
-+
- 	ret = driver->ops->probe(codec, codec->preset);
- 	if (ret < 0) {
- 		dev_err(&hdev->dev, "codec init failed: %d\n", ret);
-@@ -276,6 +279,10 @@ static void hda_codec_remove(struct snd_soc_component *component)
- 	/* Don't allow any more runtime suspends */
- 	pm_runtime_forbid(&hdev->dev);
+ 		if (!iocbq || iocbq->vport != vport)
+ 			continue;
+-		if (!(iocbq->cmd_flag & LPFC_IO_FCP) ||
+-		    !(iocbq->cmd_flag & LPFC_IO_ON_TXCMPLQ))
++		/* Only count FCP i/o */
++		if (!(iocbq->cmd_flag & LPFC_IO_FCP))
++			continue;
++		/* Count i/o whilst LLDD retains an interest in the scsi_cmnd */
++		if (!(iocbq->cmd_flag &
++				(LPFC_IO_ON_TXCMPLQ | LPFC_DRIVER_ABORTED)))
+ 			continue;
  
-+	/* stop asynchronous jack handling before freeing driver resources */
-+	snd_hdac_device_disable_unsol(hdev);
-+	cancel_delayed_work_sync(&codec->jackpoll_work);
-+
- 	hda_codec_unregister_dais(codec, component);
- 
- 	if (driver->ops->remove)
+ 		/* Include counting outstanding aborts */
 -- 
 2.53.0
 
