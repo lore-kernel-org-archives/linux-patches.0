@@ -1,58 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874497;
-	b=TI4jOR1+aZdmBVrBxIR7vt8ZJWEyYr9cPMmeYnHkpOC2WglQIKcsxPoCPrKixfzQh/st
-	 bYy+AnyIK9vHCkt8APM/wMQ9dx5YAxrrMkxbAE2vhgb/QIXN/A+zJBrFm+/+pamxASUMy
-	 dX1dC8CB56QNnpHc1YraddVqeXdlnYBDbxiVn70t/sd2+aEOUCxustJWOOxvQHUkCcQkT
-	 QvAUhMPUf1COkEPNBEv4NUH9C27d8uSlNIDQ5u9AcKJSAvdhe/unfkM2zgmD7BX0jrTd7
-	 fD5io86tmFAfh0jEg1SHinI9wF1CDKw2dfYA63ViqFI94Onh53B7XaYaaYQyihjEqVA==
+	t=1797874499;
+	b=niE+wxvVqbp97aHK3aapn5CR8lLttsffmVHgGB6WgIDDmF2qGCVINHEHxsC92ukDeiaa
+	 r/XpVJ56Hil+hp/fp7TzqmTIux40y86B759hZOR3/5EH8K/chmWkNqsWa57KUtpztulXQ
+	 p84IVRmARRPYjNzJWOTOFyY9BCoUug+bEAJxu8PqPPibs/innFPM/kegGZQsD/neaa80+
+	 pFAYf1m0Levj0/BwQKEV4o0CmzjBmdEs0qO9WjHSB3C/W62TLEHxZYrJlLUzosgIVt40f
+	 yibNMjKnvsilnXX8yHQRFSQ1zMhLefjpPpK5AgnTZl8107eQcCgZhswq9cY7IDcPMPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874497;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874499;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=rfK3kyihjFnTNY890MImydN9ZqON9bzSGyV1Vzu40Os=;
-	b=BMC7PpkP1xXYAtPkjbsQWMDzo4nEKvgwQrya8k+9Uwfxt3ZMy5ofi5DIBd6i23/DSUOX
-	 SIp+qpCeobdFPH2BQFfIE18Z8Q+pGYE3qGoaSevMrycywW07NNJDRur1Vbf86rePtmMJ7
-	 ahACsza+9u1PKg+eKusN16TaUGLkWqCAzOQuf2CKb88RwV3R6bUYROy3NxgdhaoDxtPvI
-	 bixfpqqqtJrnv+hkLrRR/Bq4o3t1iEoUXrauTkEM90fnbG7OK8WmNOXVWVCgWnM4IamBx
-	 VE6TDVfNmbS1pJAXA3KNP+02SJrcxtOGHTbNa20gbxpf1DI4/sXN55K+9dm0bV4ZRRA==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=hNw/lpGX82ZZBESwbXJkTSPR7rDxli56QwAe0ypjNLs=;
+	b=q44db9SIV1Wrg1+aLUdB45s8qOm4wx8mO85ZNORpmUKn9ETjrEARCLIaSVu7brLgshQy
+	 K/aiiBiQiuQbaJFVcn9dBJKAe3NO+2Op5UgLE3/vu1Oble+f3/sHIsXmuMCmXplJwWqaB
+	 +iPTKZKYCL47Wzj1zWim+sRniwMOQfaC7wDbSICKrEbPKk8imGJFvO7TLs2nRjgWfY03g
+	 T6ubPnnTavcuP6P3DQYayMZRcRlm+McvgQlf/mV1Pg+weI9L6CCpO/PNj4j1gZl1/VbbC
+	 gwtePdJFnQY5YByADjMH7LHDStJMiPNRKvvH+CddgTivY2v6eCogG+PSfluN9KalycQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="U6WZkR/w";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+clIbFs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B3D1607EA85;
-	Mon, 21 Dec 2026 17:34:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8435D60AA817;
+	Mon, 21 Dec 2026 17:34:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U6WZkR/w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4A211F000DD;
-	Mon, 21 Dec 2026 17:34:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+clIbFs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C2521F000DA;
+	Mon, 21 Dec 2026 17:34:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874496;
-	bh=rfK3kyihjFnTNY890MImydN9ZqON9bzSGyV1Vzu40Os=;
+	s=k20260515; t=1797874499;
+	bh=hNw/lpGX82ZZBESwbXJkTSPR7rDxli56QwAe0ypjNLs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=U6WZkR/w5/XIJ7HZzQQx8OBQx4HH/tk1TUd91Z21uCn1kgacQeUHGsdSpAHRUjeDq
-	 0gCqO1G1/FgbEkaGppUycC1hCPBitm4mifCazf8QB8Y2n3xnmdh4VGIGd+HXF1aWu+
-	 mpAB5zK3ZtAHzkuwP9YKDDpNmpmYEOaDO2Gi5PjHCw19q0zrI54nBiLaQCmjaf1iVH
-	 sAuVNUDrdj1D9Xin4FWExwfZqXunO5v3rSkO18uotQ98GDBb5TnGSlnXiODuT4YAMH
-	 DQM3QPETG05BwB1BdAkpIHJea03lPqvXhLFmnUth1+lxZLqDlYjYCgDO5degH7u0C1
-	 yM2X8kwH6UI1w==
+	b=P+clIbFszKzy8vF8TJ9KRhwj18cvEbDUFKcTQ9RhwAJh//DZFXKoUmslsfRUOXTb8
+	 FhQiR542FU3vR3tmICxyRDRgN8QsBEVHpmFQAsqNfj6X3lz79aWrs5MXYMx/5Z6sX4
+	 27P7ZXNz+csuHRfyZaV726RPOQnUye1BPMiM9/CbPo6jUil3Gwm8VUmpijEhfh+7Cx
+	 KOhvb2m2i8UD+n1mlCKhvmAQlmwLEh5+1etCq4JhMyD3yuobxL5R4ARJDz81olwOiM
+	 lHa3MT3ZWcDLIW3FLUcBsg68C3jpI+0BXhU4ttBI88CtQggGCKHc42RVqv095w1oDX
+	 cfneEYwaTEDJQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Denis Yakovlev <mfthesun@vivaldi.net>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: =?UTF-8?q?Vin=C3=ADcius=20Ramon=20Fontanela?= <vfontanela@gmail.com>,
+	Arend van Spriel <arend.vanspriel@broadcom.com>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	aspriel@gmail.com,
+	franky.lin@broadcom.com,
+	hante.meuleman@broadcom.com,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	brcm80211-dev-list.pdl@broadcom.com,
+	SHA-cyfmac-dev-list@infineon.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Enable bass speakers on HONOR MagicBook Pro 16 2024
-Date: Mon, 21 Dec 2026 12:00:16 -0500
-Message-ID: <20261221171316.1184659-701-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] wifi: brcmfmac: allow ISO3166 fallback for BCM4350
+Date: Mon, 21 Dec 2026 12:00:17 -0500
+Message-ID: <20261221171316.1184659-702-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,295 +75,305 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Denis Yakovlev <mfthesun@vivaldi.net>
+From: Vinícius Ramon Fontanela <vfontanela@gmail.com>
 
-[ Upstream commit 1e3e378d63be4e5887f5753c00562dcbcebf00aa ]
+[ Upstream commit c56821fb3eeec2a8fbf30086b85fdb836cf4e781 ]
 
-The HONOR MagicBook Pro 16 2024 (DRA-XX, board M1020, ALC256, SSID
-1ee7:204e) has two tweeters and four woofers. The BIOS only configures
-the tweeter pin 0x1b; the woofer pin 0x14 is left at 0x411111f0, so the
-woofers stay silent.
+BCM4350 devices using brcmfmac on x86/PCIe may have no platform-provided
+country code map. In that case brcmf_translate_country_code() falls back to
+ISO3166 codes only for chips accepted by
+brmcf_use_iso3166_ccode_fallback().
 
-Pin 0x14 can only be connected to DAC 0x02, while the parser puts the
-tweeters on DAC 0x03, which turns the second speaker pair into channels
-3/4 that a stereo stream never reaches (and SOF on Meteor Lake only
-exposes a 2-channel HDA analog PCM). Configure 0x14 as an internal
-speaker and restrict 0x1b to DAC 0x02, so both speaker pairs play the
-stereo stream with a shared volume control, as on Windows.
+BCM4350 is currently missing from that list, despite the adjacent BCM4345
+and BCM4356 being present. Add BCM4350 so these devices can use the ISO3166
+country code with revision 0.
 
-Tested on DRA-XX with SOF (sof-hda-generic-2ch.tplg): woofers and
-tweeters play together, headphone auto-mute and the DMICs keep
-working.
-
-Assisted-by: LLM
-Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
-Link: https://patch.msgid.link/20260927210455.13938-1-mfthesun@vivaldi.net
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Vinícius Ramon Fontanela <vfontanela@gmail.com>
+Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
+Link: https://patch.msgid.link/20260915174300.28363-1-vfontanela@gmail.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should "ALSA: hda/realtek: Enable bass speakers on HONOR MagicBook Pro
-16 2024" go to 7.3.y?
+**Backport `c56821fb3eee` to the checked-out v7.3.6 tree
+(`1a0388846138`).** Its brcmfmac driver drops a country update on a
+BCM4350 with no platform map or fallback override. The author tested the
+one-line fix on a MacBookPro14,1: a channel-116 access point missing
+from scans became visible, and NetworkManager connected. The patch
+applies cleanly to this checkout. [Hardware test and review
+thread](https://lore-kernel.gnuweeb.org/linux-wireless/CAKuTqBQoU9sSN7Az
+OQ5kBbBjt0CD%3DN0KBK8GwocBn1dOEVdVNA%40mail.gmail.com/T/)
 
-**Recommendation: YES for this tree (v7.3.6), taken together with its
-upstream follow-up 5cc1749b5f154.** This is a hardware quirk: a new SSID
-entry for one laptop (1ee7:204e) that makes its second speaker pair
-work. Only that machine is affected, the commit was tested on real
-hardware, and all four hunks apply here with minor enum-context fuzz.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
-- **1.1 Subject.** `ALSA: hda/realtek:`, verb "Enable". It turns on the
-  second speaker pair on the HONOR DRA-XX (ALC256), which the BIOS
-  leaves unconfigured.
-  Record: [ALSA hda/realtek] [Enable] [quirk that turns on the silent
-  woofer/tweeter pair]
-- **1.2 Tags.**
-  - Assisted-by: LLM
-  - SoB by the author (Denis Yakovlev) and the maintainer (Takashi Iwai)
-  - Link: to patch.msgid
-  - No Fixes:, Reported-by:, Tested-by: or Cc: stable.
-  Record: author plus maintainer SoB only; no tags of note.
-- **1.3 Body.** The BIOS leaves pin 0x14 at 0x411111f0 (unconnected), so
-  one speaker pair is silent. The commit sets 0x14 to an internal
-  speaker and restricts 0x1b to DAC 0x02. It was tested on DRA-XX with
-  SOF.
-  Record: [silent speaker pair on a specific laptop] [symptom: missing
-  audio from 2 of 6 speakers] [no version info] [BIOS pin
-  misconfiguration]
-- **1.4 Hidden fix?** Not hidden. It is a plain hardware quirk.
-  Record: hardware-quirk category.
+- **1.1 Record:** Subsystem `wifi: brcmfmac`. The verb is *allow*. The
+  stated intent is to let BCM4350 use the existing ISO 3166 country-code
+  fallback.
+- **1.2 Record:** The four trailers, in order, are `Signed-off-by:
+  Vinícius Ramon Fontanela <vfontanela@gmail.com>`, `Acked-by: Arend van
+  Spriel <arend.vanspriel@broadcom.com>`, `Link:
+  https://patch.msgid.link/20260915174300.28363-1-vfontanela@gmail.com`,
+  and `Signed-off-by: Johannes Berg <johannes.berg@intel.com>`. There
+  are no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, or stable
+  `Cc` trailers.
+- **1.3 Record:** The body identifies the missing BCM4350 switch case
+  and the x86/PCIe configuration in which a platform map may be absent.
+  It specifies revision 0 for the fallback. The body gives no kernel
+  version, scan symptom, or test result. Those details come from v1.
+- **1.4 Record:** *Allow* describes a hardware fix. The original
+  submission documents loss of connectivity to an existing network and a
+  successful before-and-after test. [Original submission](https://lore.k
+  ernel.org/r/CAKuTqBQoU9sSN7AzOQ5kBbBjt0CD=N0KBK8GwocBn1dOEVdVNA@mail.g
+  mail.com)
 
-## Phase 2: Diff
-- **2.1 Inventory.** One file, +27 lines:
-  - a new `alc256_fixup_honor_dra_xx_share_dac()`
-  - two enum entries
-  - two fixup table entries
-  - one `SND_PCI_QUIRK` line
+### Phase 2 — Diff
 
-  Record: single-file, surgical, data-only plus a 5-line fixup function.
-- **2.2 Code flow.** Before, SSID 1ee7:204e matched no quirk and the
-  BIOS pin config was used as-is. After, pin 0x14 becomes 0x90170111
-  and, at PRE_PROBE, the connection list of 0x1b is overridden to DAC
-  0x02.
-- **2.3 Category.** (h) hardware workaround: a pin-config table entry
-  plus an SSID quirk entry.
-- **2.4 Quality.**
-  - The same pattern exists right next to it
-    (`alc285_fixup_speaker2_to_dac1`, `alc294_fixup_bass_speaker_15`).
-  - Regression risk is limited to this one SSID.
-  - The later upstream follow-up 5cc1749b5f154 found the 0x1b DAC
-    override unnecessary ("the override changes nothing", routing
-    identical). It also says the speaker roles in the comment were
-    swapped. So part of this commit is superfluous, but the follow-up
-    does not describe it as harmful.
+- **2.1 Record:** One file, one hunk, **+1/−0**. The sole edit adds
+  `case BRCM_CC_4350_CHIP_ID:` to `brmcf_use_iso3166_ccode_fallback()`.
+  [Local switch](</home/sasha/linux-
+  cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c:7973>)
+- **2.2 Record:** For a changed country on an affected device, the
+  current helper returns false, translation returns `-EINVAL`, and the
+  notifier exits before writing to firmware. With the new case,
+  translation zeroes the request, copies the two country letters into
+  `country_abbrev` and `ccode`, and succeeds. Zeroing sets `rev` to 0.
+  [Translation](</home/sasha/linux-
+  cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c:8003>)
+  · [Notifier](</home/sasha/linux-
+  cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c:8293>)
+- **2.3 Record:** The defect is chip-specific regulatory configuration.
+  An explicit country table takes precedence. A device with
+  `trivial_ccode_map` already takes the fallback.
+- **2.4 Record:** The line selects an existing, tested translation path.
+  The material risk is firmware variation: the switch matches the
+  BCM4350 chip ID across revisions, while the published hardware test
+  covers one machine. The notifier checks the firmware write result
+  before refreshing the bands.
 
-## Phase 3: Git history
-- **3.1 Blame.** The neighbouring sibling quirk for HONOR MRB-XXX M1020
-  (d9448dca42354) has been in the tree since v7.1-rc1. The code this
-  commit hooks into already exists here.
-- **3.2 Fixes: tag.** None to follow. Two later upstream commits carry
-  `Fixes: 1e3e378d63be`, both in v7.4-rc1:
-  - af53cdc10cdea "Enable headset mic on HONOR MagicBook Pro 16 2024"
-  - 5cc1749b5f154 "Drop unneeded DAC override for HONOR MagicBook Pro 16
-    2024"
-- **3.3 File history.** 7.3.y is actively taking comparable realtek
-  quirks, for example 33aae36d6e6f6 "Enable bass speakers on Alienware
-  m17 R3" and 99ccb7bc18e87 "Fix speakers on ASUS ExpertBook PM3606CHA".
-  This commit is standalone.
-- **3.4 Author.** An end user and the hardware owner, who also wrote
-  both follow-ups. The patch was applied by the subsystem maintainer.
-- **3.5 Dependencies.** None. `snd_hda_override_conn_list()` exists in
-  `include/sound/hda_codec.h:372`.
+### Phase 3 — Git history
 
-## Phase 4: Mailing list
-- **4.1** `b4 dig -a` found a single revision (v1) at
-  https://patch.msgid.link/20260927210455.13938-1-mfthesun@vivaldi.net.
-  Takashi replied "Applied to for-next branch now." There was no other
-  review, no objections and no stable nomination.
-  - The note below the cut says it was tested on the DRA-XX "applied to
-    the Ubuntu 7.0.0-34 kernel sources". That is an older base than 7.3,
-    so it is good evidence it works on older code.
-- **4.2 Reviewers.** Only Takashi, the maintainer, who applied it.
-- **4.3 Bug report.** There is no separate report; the author is the
-  affected user.
-- **4.4 Related patches.** The two follow-ups were each applied by
-  Takashi with no further discussion. Under the follow-up's cut: "Not
-  tested with the legacy HDA driver."
-- **4.5 Stable list.** A lei search found no HONOR or DRA_XX specific
-  threads on stable@.
+- **3.1 Record:** `73345fd21298` introduced the missing-map `-EINVAL`
+  path in v4.6. `a21bf90e927f` introduced the current per-chip fallback
+  in v5.18, initially for BCM4345. Blame attributes the switch and its
+  default rejection to that commit. These dates establish the code
+  history. The BCM4350 hardware report establishes the symptom.
+- **3.2 Record:** There is no `Fixes` target to follow. The relevant
+  earlier revert, `151a7c12c4fc`, records that a blanket fallback broke
+  access-point mode on BCM4359/9. That history explains why the
+  candidate names one chip.
+- **3.3 Record:** Local file history shows the same mechanism extended
+  individually to BCM43602 (`21947f3a74d6`), BCM43430 (`d173d0207bda`),
+  and BCM4356 (`659fda7f35f0`). The last 20 file changes reveal no
+  prerequisite for the proposed case.
+- **3.4 Record:** Author-filtered brcmfmac history found only this patch
+  through the candidate and no prior match at local `HEAD`. The listed
+  Broadcom driver maintainer is Arend van Spriel, who acknowledged it.
+  Johannes Berg is listed for wireless networking drivers. [Broadcom
+  maintainership](</home/sasha/linux-cve/MAINTAINERS:5369>) · [Wireless
+  maintainership](</home/sasha/linux-cve/MAINTAINERS:18935>)
+- **3.5 Record:** The helper, chip constant, PCIe device match, and
+  firmware entries all exist locally. The patch requires no companion
+  commit. [Chip ID](</home/sasha/linux-
+  cve/drivers/net/wireless/broadcom/brcm80211/include/brcm_hw_ids.h:37>)
+  · [PCIe firmware entries](</home/sasha/linux-
+  cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:88>)
 
-## Phase 5: Semantics
-- **5.1** New function `alc256_fixup_honor_dra_xx_share_dac()`.
-- **5.2** Called only through the fixup chain at codec probe, and only
-  when the PCI SSID is 1ee7:204e.
-- **5.3** It calls only `snd_hda_override_conn_list()`.
-- **5.4** Reached at driver probe on that one laptop model. It is not
-  reachable on any other hardware.
-- **5.5** The same DAC-override pattern is used in sibling fixups in
-  this file.
+### Phase 4 — Mailing list and hardware report
 
-## Phase 6: This tree
-- **6.1** The tree is v7.3.6. `alc269.c` has the HONOR MRB quirk and the
-  ALC256 infrastructure, and no existing entry for 0x204e.
-- **6.2** A plain `git apply --check` fails on the enum hunk. The 7.3
-  tree has an extra entry `ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED`
-  next to the context line. With `-C1` all four hunks apply at the right
-  spots. This is trivial context fuzz.
-- **6.3** No related fix is present. 5cc1749b5f154 and af53cdc10cdea are
-  absent here; both depend on this commit and both carry a Fixes: tag
-  pointing at it.
+- **4.1 Record:** `b4 dig` matched v2 by patch ID. It found v1 on
+  September 1 and v2 on September 15, 2026. Arend said the change looked
+  good and requested a resend because line wrapping prevented `git am`
+  from applying v1. He acknowledged v2 on October 4. The four-message
+  thread contains no technical objection or stable nomination.
+  [Submission and replies](https://lore-kernel.gnuweeb.org/linux-wireles
+  s/CAKuTqBQoU9sSN7AzOQ5kBbBjt0CD%3DN0KBK8GwocBn1dOEVdVNA%40mail.gmail.c
+  om/T/)
+- **4.2 Record:** `b4 dig -w` identified the author, Arend, `linux-
+  wireless@vger.kernel.org`, `brcm80211@lists.linux.dev`, and
+  `brcm80211-dev-list.pdl@broadcom.com`. Arend replied personally.
+  [Maintainer acknowledgment](https://lore.kernel.org/r/20261004094519.1
+  323940-1-arend.vanspriel@broadcom.com)
+- **4.3 Record:** One reporter tested a 2017 13-inch MacBook Pro, PCI ID
+  `14e4:43a3`, running Fedora 44 with kernel 7.1.12. The concrete test
+  used an access point on channel 116 at 5580 MHz. The author observed
+  it missing before the patch and connected afterward. [Author’s test re
+  port](https://lore.kernel.org/r/CAKuTqBQoU9sSN7AzOQ5kBbBjt0CD=N0KBK8Gw
+  ocBn1dOEVdVNA@mail.gmail.com)
+- **4.4 Record:** Both submissions contain the same single case
+  addition. The archive search by author and chip returned those two
+  revisions. There is no companion patch in the thread.
+- **4.5 Record:** Searches for `BCM4350 ISO3166` in the stable archive
+  and with a stable-list filter found no matching discussion. This
+  search result carries no weight in the technical verdict.
 
-## Phase 7: Subsystem
-Sound / HDA realtek. The subsystem is IMPORTANT, but this change is
-device-specific. The file is very active, with steady quirk additions in
-7.3.y.
+### Phase 5 — Code semantics and reachability
 
-## Phase 8: Impact and risk
-- **8.1 Who is affected:** owners of the HONOR MagicBook Pro 16 2024
-  only.
-- **8.2 Trigger:** every boot on that laptop.
-- **8.3 Severity:** MEDIUM. Two of the six speakers are silent. Nothing
-  crashes, but this is the kind of hardware enablement quirks exist for.
-- **8.4 Benefit vs risk:** moderate benefit, near-zero risk (SSID-gated,
-  data-only).
+- **5.1 Record:** `brmcf_use_iso3166_ccode_fallback()` is the only
+  modified function.
+- **5.2 Record:** Its sole caller is `brcmf_translate_country_code()`,
+  whose sole caller is `brcmf_cfg80211_reg_notifier()`. The driver
+  registers that function as `wiphy->reg_notifier`. [Callback
+  registration](</home/sasha/linux-
+  cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c:8403>)
+- **5.3 Record:** The helper calls no functions. The notifier reads the
+  firmware `country` value, translates the requested country, writes
+  `country` on success, then calls `brcmf_setup_wiphybands()` if
+  firmware accepts the write. [Notifier
+  implementation](</home/sasha/linux-
+  cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c:8268>)
+- **5.4 Record:** A userspace `NL80211_CMD_REQ_SET_REG` request can
+  queue a regulatory hint. When cfg80211 establishes the new domain, it
+  updates registered radios and invokes their notifier. The explicit
+  request requires `CAP_NET_ADMIN`. The user-visible consequence is a
+  missing network during ordinary Wi-Fi use. [Netlink
+  operation](</home/sasha/linux-cve/net/wireless/nl80211.c:20002>) ·
+  [Capability check](</home/sasha/linux-
+  cve/net/netlink/genetlink.c:1182>) · [Regulatory
+  dispatch](</home/sasha/linux-cve/net/wireless/reg.c:2531>)
+- **5.5 Record:** The four existing chip cases share the same fallback.
+  The nearby code also supports a platform opt-in through `brcm,ccode-
+  map-trivial`. [Platform handling](</home/sasha/linux-
+  cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/of.c:25>)
 
-## Phase 9: Synthesis
-**For backporting:**
-- It is a hardware quirk, a category stable routinely takes.
-- It is SSID-gated, with zero effect on other machines.
-- It was tested on real hardware with a 7.0-based kernel.
-- It was applied by the maintainer, and similar quirks are in 7.3.y
-  already.
+### Phase 6 — Local applicability
 
-**Against:**
-- The DAC-override half was later declared unneeded upstream
-  (5cc1749b5f154).
-- Takashi applied it via for-next rather than for-linus.
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**. The local
+  switch omits BCM4350, and the no-map path returns `-EINVAL`. An
+  isolated test of the local translation functions reproduced that
+  return value.
+- **6.2 Record:** `git apply --check --verbose` succeeded at local line
+  7978. The 101-line offset required no edit to the patch.
+- **6.3 Record:** The local code and path-limited history showed no
+  equivalent BCM4350 fix. Applying the candidate to a temporary copy
+  changed the observed translation result from `-EINVAL` to the
+  requested two-letter code with revision 0.
 
-**Unresolved:** whether the override affects suspend/resume. The follow-
-up only says that "without it they also keep working after
-suspend/resume".
+### Phase 7 — Subsystem context
 
-**Stable rules checklist:**
-1. Obviously correct and tested: PASS (hardware test, standard pattern).
-2. Real bug: PASS (silent speakers).
-3. Important issue: PASS for the quirk exception (hardware enablement),
-   not a crash.
-4. Small and contained: PASS (+27 lines, one file).
-5. No new features or APIs: PASS (quirk table entry).
-6. Applies to this tree: PASS with trivial context fuzz.
+- **7.1 Record:** **PERIPHERAL**, by affected population. The change is
+  in Broadcom’s FullMAC Wi-Fi driver. The reported PCIe configuration
+  uses `CONFIG_BRCMFMAC` and `CONFIG_BRCMFMAC_PCIE`. [Driver
+  Kconfig](</home/sasha/linux-
+  cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/Kconfig:40>)
+- **7.2 Record:** The driver is active. Its last 20 local commits
+  include fixes for receive DMA handling, P2P removal, and transmit
+  completion. Blame shows that the specific fallback mechanism predates
+  this recent work.
 
-**Exception category:** hardware quirk / workaround.
+### Phase 8 — Impact and risk
 
-**Decision:** YES. It should travel with 5cc1749b5f154, which removes
-the needless override and corrects the pin comment. af53cdc10cdea
-(headset mic) is an optional extra. Both carry Fixes: tags pointing at
-this commit and both sit in the same v7.4-rc1 window.
+- **8.1 Record:** The affected population is BCM4350 users whose
+  platform supplies neither an explicit country table nor the trivial-
+  map override. The switch itself has no x86 or Mac model restriction.
+- **8.2 Record:** The affected path runs when the driver receives a
+  valid, different country and successfully reads the current firmware
+  setting. It skips the boot default `00` and short-circuits an already-
+  set country. The failure is deterministic under those conditions. Its
+  population-wide frequency is unverified.
+- **8.3 Record:** **MEDIUM severity.** The demonstrated failure prevents
+  discovery of and connection to an affected access point. One machine
+  and one channel have a documented before-and-after result. [Hardware r
+  eport](https://lore.kernel.org/r/CAKuTqBQoU9sSN7AzOQ5kBbBjt0CD=N0KBK8G
+  wocBn1dOEVdVNA@mail.gmail.com)
+- **8.4 Record:** **High benefit for affected users, low regression
+  risk.** The fix restores connectivity with one chip case. The
+  historical BCM4359/9 regression makes firmware compatibility a real
+  consideration. The candidate keeps that chip outside the fallback, and
+  the BCM4350 reporter tested the behavior being enabled.
 
-## Verification
-- [Phase 1] Read the full upstream commit 1e3e378d63be: no Fixes:,
-  Reported-by: or Tested-by: tags; Assisted-by: LLM.
-- [Phase 2] Diff: +27 lines in `sound/hda/codecs/realtek/alc269.c`; one
-  fixup func, two enums, two fixup entries, one SSID line.
-- [Phase 3] `git describe` and Makefile: the local tree is v7.3.6.
-- [Phase 3] `git merge-base --is-ancestor`: 1e3e378d63be, af53cdc10cdea
-  and 5cc1749b5f154 are all in v7.4-rc1 and none is in this tree.
-- [Phase 3] `git show 5cc1749b5f154`: it drops the DAC override as a no-
-  op and fixes the comment, with `Fixes: 1e3e378d63be`.
-- [Phase 3] `git show af53cdc10cdea`: it adds headset mic pin 0x19 and
-  headset mode, with `Fixes: 1e3e378d63be`.
-- [Phase 3] d9448dca42354 (sibling HONOR MRB quirk) dates from v7.1-rc1
-  and is present here.
-- [Phase 3] `git log -- alc269.c`: comparable quirks (33aae36d6e6f6,
-  99ccb7bc18e87) are in this tree.
-- [Phase 4] `b4 dig -a`: single v1 revision.
-- [Phase 4] lei fetch of all three threads: the only replies are
-  Takashi's "Applied to for-next".
-- [Phase 4] Below-the-cut note: tested on Ubuntu 7.0.0-34 sources on
-  DRA-XX hardware.
-- [Phase 4] lei search of stable@: no HONOR or DRA_XX threads.
-- [Phase 5] `snd_hda_override_conn_list` declared at
-  `include/sound/hda_codec.h:372`.
-- [Phase 6] `grep 0x204e`: no existing quirk in this tree.
-- [Phase 6] `git apply --check`: the enum hunk fails at default context;
-  with `-C1` all four hunks apply.
-- UNVERIFIED: whether the 0x1b DAC override causes any suspend/resume
-  difference. The follow-up's wording is ambiguous, which is one more
-  reason to ship 5cc1749b5f154 alongside it.
-- UNVERIFIED: behaviour with the legacy HDA driver as opposed to SOF;
-  neither patch was tested that way.
+### Phase 9 — Stable-rule assessment
+
+- **9.1 Record:** The evidence for backporting is the hardware result,
+  maintainer acknowledgment, locally reproduced translation failure, and
+  clean application. The limitation is test coverage across BCM4350
+  firmware revisions and operating modes. I did not run a full kernel
+  build or an on-device v7.3.6 test.
+- **9.2 Record:** The six requested criteria are assessed against the
+  [local stable-kernel rules](</home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:10>).
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The author tested the one-line
+change on hardware. Local before-and-after translation checks passed. |
+| Real user-affecting bug | PASS | The reporter could see and join the
+channel-116 network after applying the fix. |
+| Important issue | PASS | Loss of connectivity to an affected network
+is a functional hardware failure. The local rules explicitly include
+hardware quirks. |
+| Small and contained | PASS | One added line in one driver function. |
+| No new feature or API | PASS | The patch selects an existing firmware
+country-code format for an already-supported chip. |
+| Applies to the local tree | PASS | The exact candidate diff passed
+`git apply --check`. |
+
+- **9.3 Record:** The applicable exception is a **hardware-specific
+  workaround**. The PCI device ID and driver support already exist.
+- **9.4 Record:** The demonstrated connectivity benefit and narrow scope
+  justify backporting the candidate unchanged to v7.3.6.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, Makefile, exact tag, and `HEAD`.
+Located the candidate by a file-scoped subject search and read its full
+Git message and trailers. The matching project directory had no memory
+index. |
+| 2 | Read `git show --numstat --patch`, the candidate’s parent switch,
+and the local helper, translator, and notifier. Confirmed one insertion
+and the error path before the firmware write. |
+| 3 | Ran range-limited `git blame`, inspected the historical patches
+and revert, and checked introduction-release boundaries with `git merge-
+base --is-ancestor`. Searched file history, author history, related
+function names, local chip definitions, and `MAINTAINERS`. |
+| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes. Read
+the four-message thread. Direct web access to lore search pages failed,
+but the mbox and archive mirror supplied the discussion. Public-inbox
+searches recovered both author submissions and returned no stable-list
+match. |
+| 5 | Semcode was unavailable. Scoped `git grep` and source reads
+verified direct callers, firmware operations, notifier registration,
+regulatory dispatch, netlink permissions, and sibling cases. |
+| 6 | Confirmed inspected files matched `HEAD`. Dry-ran the exact patch
+and applied it to a temporary source copy. Compiled the local helper and
+translator before and after with a standalone harness. All seven cases
+passed in both versions: BCM4350 without a map, already-set country,
+explicit map hit and miss, excluded BCM4359, included BCM4356, and the
+trivial-map override. |
+| 7 | Read driver Kconfig and the last 20 brcmfmac commits to check
+configuration scope and subsystem activity. |
+| 8 | Cross-checked trigger conditions against local source and the
+reported symptom against v1. Broader firmware coverage and prevalence
+remain unverified. |
+| 9 | Checked each criterion against the checkout’s stable rules, exact
+diff, applicability result, and available test evidence. |
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
+ drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index e3e6f1ec3cd15..a0e0405d713d3 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -2771,6 +2771,17 @@ static void alc294_fixup_bass_speaker_15(struct hda_codec *codec,
- 	}
- }
- 
-+/* route Speaker (0x1b) to DAC 0x02, the only DAC reachable from Bass Speaker (0x14) */
-+static void alc256_fixup_honor_dra_xx_share_dac(struct hda_codec *codec,
-+						const struct hda_fixup *fix, int action)
-+{
-+	if (action == HDA_FIXUP_ACT_PRE_PROBE) {
-+		static const hda_nid_t conn[] = { 0x02 };
-+
-+		snd_hda_override_conn_list(codec, 0x1b, ARRAY_SIZE(conn), conn);
-+	}
-+}
-+
- /* Hook to update amp GPIO4 for automute */
- static void alc280_hp_gpio4_automute_hook(struct hda_codec *codec,
- 					  struct hda_jack_callback *jack)
-@@ -4482,6 +4493,8 @@ enum {
- 	ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED,
- 	ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED,
- 	ALC256_FIXUP_HONOR_MRB_XXX_M1020_AUDIO,
-+	ALC256_FIXUP_HONOR_DRA_XX_SPEAKERS,
-+	ALC256_FIXUP_HONOR_DRA_XX_SHARE_DAC,
- 	ALC245_FIXUP_HP_ENVY_X360_15_FH0XXX,
- 	ALC287_FIXUP_ACER_MICMUTE_LED,
- 	ALC274_FIXUP_HP_89E9_GPIO,
-@@ -7266,6 +7279,19 @@ static const struct hda_fixup alc269_fixups[] = {
- 			{ }
- 		}
- 	},
-+	[ALC256_FIXUP_HONOR_DRA_XX_SPEAKERS] = {
-+		.type = HDA_FIXUP_PINS,
-+		.v.pins = (const struct hda_pintbl[]) {
-+			{ 0x14, 0x90170111 }, /* bass speakers */
-+			{ }
-+		},
-+		.chained = true,
-+		.chain_id = ALC256_FIXUP_HONOR_DRA_XX_SHARE_DAC
-+	},
-+	[ALC256_FIXUP_HONOR_DRA_XX_SHARE_DAC] = {
-+		.type = HDA_FIXUP_FUNC,
-+		.v.func = alc256_fixup_honor_dra_xx_share_dac,
-+	},
- 	[ALC245_FIXUP_HP_ENVY_X360_15_FH0XXX] = {
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = cs35l41_fixup_i2c_two,
-@@ -8596,6 +8622,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x1e50, 0x7007, "Positivo DN50E", ALC269_FIXUP_LIMIT_INT_MIC_BOOST),
- 	SND_PCI_QUIRK(0x1e50, 0x7036, "Acer Gadget E10 ETBook", ALC233_FIXUP_WUJIE_SPEAKERS),
- 	SND_PCI_QUIRK(0x1e50, 0x7038, "Positivo DN140", ALC269_FIXUP_LIMIT_INT_MIC_BOOST),
-+	SND_PCI_QUIRK(0x1ee7, 0x204e, "HONOR DRA-XX M1020", ALC256_FIXUP_HONOR_DRA_XX_SPEAKERS),
- 	SND_PCI_QUIRK(0x1ee7, 0x2078, "HONOR BRB-X M1010", ALC2XX_FIXUP_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1ee7, 0x2081, "HONOR MRB-XXX M1020", ALC256_FIXUP_HONOR_MRB_XXX_M1020_AUDIO),
- 	SND_PCI_QUIRK(0x1f4c, 0xb020, "Minisforum AI X1 Pro",
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
+index 62d072b6369ef..24f8c78e2671f 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
+@@ -7978,6 +7978,7 @@ static bool brmcf_use_iso3166_ccode_fallback(struct brcmf_pub *drvr)
+ 	switch (drvr->bus_if->chip) {
+ 	case BRCM_CC_43430_CHIP_ID:
+ 	case BRCM_CC_4345_CHIP_ID:
++	case BRCM_CC_4350_CHIP_ID:
+ 	case BRCM_CC_4356_CHIP_ID:
+ 	case BRCM_CC_43602_CHIP_ID:
+ 		return true;
 -- 
 2.53.0
 
