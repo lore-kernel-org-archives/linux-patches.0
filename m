@@ -1,59 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874945;
-	b=Z4/ZI3IsqPiUUCWP24bbMjrmUJcelNrk9KfoKv+RnhMRibryhtveWVkwfDFaDkrbY/9T
-	 e5tniF/xHvd2btBcL1LEkhlk4GjjJEzdpnofhoZPzG0aVwEbn/mbwPdaFZV0hFNFU6lNW
-	 zdWOov4Kjg2jYxQtpiyh8bwUXVxJiiAb7Gk65fvg0fpbrQTHmvx5xFNgOpO/jmLDT8G3b
-	 TW+05KmNS2A2uE4ngNUJtIvyNUFAOIDZn+TTggSawlKxVws0fJty0qfq7SD2eQ7SiDGFd
-	 xmKA/8uLE9shnHqLK66trfAN2fbXgeCkBYInvSsHHTfMo7ewnqW6Mu8cLDXpzty2/jg==
+	t=1797874946;
+	b=qpbKnwQ78tdWx1MvhcXY6PbC8cP2aD2u7KWj/DmAtptc8H6IVPYMZQ567qb2gGQicMlO
+	 8qSJsuzPwPR2B1m4Ts7tyx3jyFavPHHYpr9EFO0qzErCjrDwF/7GYjmN8DgD2Sv6wM/qF
+	 bSCPoz4Ql9se5tVWICkSnSNosqg0zLU2ooNahvgDXnfPJqh/qYqQqZG449o5NvUJiKEyZ
+	 c6Q76H76zV54d1O8eFzQviPX8Ow1ECwCGvygrGoxTqJM94qKOT6c0O2832rX0uH/NGLDG
+	 e4EpmjU50A2YFsNtXmVlLCbzZq6N6hj8LvIsJvJdsFTYgc2MLfzYgZWDEo0odFSIHnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874945;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874946;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=C9dzy3r9N6h0kn6SGf8hwY5kwnjk0G4pBDTTRMl+EI4=;
-	b=VFh5iu/KouseDG7Cq0AUZxdV3XC7cPiNmwHOu6n9FU4CYNHLTUvfH09ewHGhJ/iKOemx
-	 kSOXDSLW4I/E6HPQSWwE1D2bfIedAKravQht5T0w1dWR9voHObcYGJ+VJfjpKKNMGjLVK
-	 1oPVGGVLZft9aMKJ9woGarnY8YFtRz4JVeP4xZU8HB9Q8GiwPiNu/xDG22HnxUS+M9tWL
-	 BbQYJ6T1JHqPKSDPkDGrl1/GMTXYnog3ZNcFikA89VU+vPdRmRy/kjSUv2fX6+ERP+qB6
-	 VjSsnCBrSo9NPP9z78Z82K4pCHaV6XosprZQpWL3uCdtehpAs1R1ZJyK3E7rfIZBs6Q==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=IBZM46xwM4AJLmJKfywOB9lY3cV8vDlcDSA1o1/fm1g=;
+	b=mG9fUBg8c6vw6KPwvO6znWIa0ptD9i0t8KG+lpOIJWHzKBzbRZcXXHGRL3Csx6xM6XYU
+	 +L9AUtMQVC9HI7rvo/tDHp8yCs4fhUEt7Lth94vxViD0h3eSh0+Wr09SuAt5OK4KyBwy2
+	 mrDfEL4BFVIgdMdU0m+on4GfjIDp3fVm0riYfNPE9WB5f/AOVR/0I7pc+LhC+915ys7QY
+	 /E643tuv6/1VVn+Rcj7+iQSGD0kyESO50XInPSRFhiEnMsf/J4WwqfznhbOt5BVLryd2r
+	 91tzcnh580eb/GXeBqdHZHxqTTVjmiVmip0Pc4R2+ic2n0ygXz9x9ylaMAG8qu+eQfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OY1IOavQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K7PIvg1N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 052ED60C3717;
-	Mon, 21 Dec 2026 17:42:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D863F6085E15;
+	Mon, 21 Dec 2026 17:42:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OY1IOavQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF8301F000D9;
-	Mon, 21 Dec 2026 17:42:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K7PIvg1N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D4E91F000D9;
+	Mon, 21 Dec 2026 17:42:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874944;
-	bh=C9dzy3r9N6h0kn6SGf8hwY5kwnjk0G4pBDTTRMl+EI4=;
+	s=k20260515; t=1797874946;
+	bh=IBZM46xwM4AJLmJKfywOB9lY3cV8vDlcDSA1o1/fm1g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OY1IOavQ7paMcLMJI/+J7lQStiq9Hx29RnnnVUWX9BWOtnxQZ1ZEmT886sd39vFTH
-	 0NLSIdlMmGYfFrOaKzW3Ujv3SDlT8DT41y/qpIE08ABFFYtGBanwWo0OGs1c0Olw9T
-	 GZVDvLodrK7s7zRwHgGLo/93Sp1dOugdUO68cz9aBzPXmIUgQNrAlZHNEK3XZBdzjn
-	 vj0fNBV8f16yQUfqRVh575Hvu1+1toXkbmylCRnTlNPQM/mCmZTzajz8ClHZSRo1iE
-	 x3BVrPXE9f9TUzCWcwwi1Lev9Oo75BATFRbPTWIOiTYRIZKO8OawJkzs5xu28spRmg
-	 uJwBykJQVkm5w==
+	b=K7PIvg1NSwP0jQd6sjBxe2Dy5pKEHKFZEjOa/VySw+BEHmr6QbLnN23BqdJe1Ldor
+	 ZXsrvLAd/wMhOHIVatLN3bTHbzeh9m9AKpv1lwBxfjPtWTzMqVhsWL6o7SfX5GIGn3
+	 +Q16zw+Z5uOWlrPJSJMCZPiOFMvn45R5+igHoWP/rnBY338u53skOi49CtX5vW4Epa
+	 /C12GOnRtGA8L43X74yS4d4cMfpbhnvR4Ptd/Qymjt/kF1M13V6W6N15BGe9rzamNG
+	 fMAAcvaEnvebgVyzkT00DOd3p3KO6GapvAMMrXVDe7iUheMSNckp/QxnoKa6timP6T
+	 oJgVGsMrDMznQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Konstantin Nazarov <qwertyuiopyyy@gmail.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+Cc: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>,
+	=?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Yishai Hadas <yishaih@nvidia.com>,
+	Shameer Kolothum <skolothumtho@nvidia.com>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Alex Williamson <alex@shazbot.org>,
+	kvm@vger.kernel.org,
+	intel-xe@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
 	Sasha Levin <sashal@kernel.org>,
-	marcel@holtmann.org,
-	johan.hedberg@gmail.com,
-	luiz.dentz@gmail.com,
-	linux-bluetooth@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] Bluetooth: btusb: add ASUS 0b05:1825 to QCA Rome quirks
-Date: Mon, 21 Dec 2026 12:04:27 -0500
-Message-ID: <20261221171316.1184659-952-sashal@kernel.org>
+	alex.williamson@redhat.com
+Subject: [PATCH AUTOSEL 7.3] vfio/xe: Add CRI and NVL device IDs
+Date: Mon, 21 Dec 2026 12:04:28 -0500
+Message-ID: <20261221171316.1184659-953-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,247 +70,210 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Konstantin Nazarov <qwertyuiopyyy@gmail.com>
+From: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
 
-[ Upstream commit cfa67a1dbfd9425044f6eef037a114b2d108f436 ]
+[ Upstream commit 60519dd563d91369bfae59f37895459a542eff66 ]
 
-The Bluetooth controller with USB ID 0b05:1825 found on ASUS
-systems uses a Qualcomm QCA Rome chipset, but is currently matched
-only by the generic Bluetooth USB entry.
+Crescent Island (CRI), Nova Lake-S (NVL-S) and Nova Lake-P (NVL-P)
+support SR-IOV in the Xe driver. Add their PCI IDs to the xe-vfio-pci
+device table, so that the generated vfio_pci module aliases allow
+userspace to select this variant driver for their VFs.
 
-Without BTUSB_QCA_ROME, the driver does not load the QCA rampatch and
-NVM firmware. BLE scanning also repeatedly reports:
+Also reordered the table entries.
 
-    Bluetooth: hci0: unexpected event for opcode 0x2005
-
-Mark the device as BTUSB_QCA_ROME with wideband speech support, in
-line with the other QCA Rome USB IDs.
-
-Similar issue but with different device id. After patching bluetooth is
-working fine, no unexpected events in log.
-
-Link: https://lore.kernel.org/linux-bluetooth/20260928143655.22223-1-qstrydom0@gmail.com
-
-Tested-on: Qualcomm Atheros QCA6174 SoC integrated in motherboard
-ASUS Z170I PRO GAMING, USB device id: 0b05:1825
-
-Signed-off-by: Konstantin Nazarov <qwertyuiopyyy@gmail.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Signed-off-by: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
+Cc: Michał Winiarski <michal.winiarski@intel.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Yishai Hadas <yishaih@nvidia.com>
+Cc: Shameer Kolothum <skolothumtho@nvidia.com>
+Cc: Kevin Tian <kevin.tian@intel.com>
+Cc: Alex Williamson <alex@shazbot.org>
+Cc: kvm@vger.kernel.org
+Cc: intel-xe@lists.freedesktop.org
+Cc: linux-kernel@vger.kernel.org
+Reviewed-by: Michał Winiarski <michal.winiarski@intel.com>
+Link: https://lore.kernel.org/r/20261014131849.157593-2-satyanarayana.k.v.p@intel.com
+Signed-off-by: Alex Williamson <alex@shazbot.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I've finished checking, and the scratch files are cleaned up. Here is
-the analysis.
+**Recommendation: YES for 7.3.6.** This is a device-ID-only patch to a
+driver that already exists here, and the xe PF driver in this tree
+already marks all three platforms SR-IOV capable. Nothing else is needed
+for it to apply and build.
 
-# Backport analysis: `Bluetooth: btusb: add ASUS 0b05:1825 to QCA Rome
-quirks` (upstream cfa67a1dbfd94) for 7.3.6
+## Phase 1: Commit message
+- **1.1** Record: [vfio/xe] [add] adds the Crescent Island (CRI), Nova
+  Lake-S (NVL-S) and Nova Lake-P (NVL-P) PCI IDs to the xe-vfio-pci
+  variant driver table.
+- **1.2** Record: tags are SoB from Satyanarayana K V P (Intel) and from
+  Alex Williamson, the VFIO maintainer. Reviewed-by is Michał Winiarski,
+  who wrote xe-vfio-pci. The Link: points at the lore submission. There
+  are Cc's to the NVIDIA and Intel VFIO people, kvm and intel-xe. No
+  Reported-by, Tested-by, Fixes or stable tag.
+- **1.3** Record: these platforms already support SR-IOV in xe, but
+  their VFs don't get the vfio_pci aliases. So userspace that picks a
+  variant driver by modalias (libvirt managed hostdev, for example)
+  can't select xe-vfio-pci for them. The fallback is plain vfio-pci,
+  which has no VF live migration and no PF notification on VF reset. The
+  table was also reordered.
+- **1.4** Record: not a hidden bug fix. It is the standard "new device
+  IDs for an existing driver" case.
 
-## Phase 1: Commit message forensics
-- **1.1 Subject.** `Bluetooth: btusb:`, verb "add". It adds a USB ID to
-  the QCA Rome quirk table. Record: this is a device ID / quirk
-  addition.
-- **1.2 Tags.**
-  - Link: the 0b05:1868 sibling patch on lore.
-  - "Tested-on: QCA6174 on ASUS Z170I PRO GAMING, 0b05:1825". This is
-    the author's own hardware test.
-  - SoB from the author and from Luiz Augusto von Dentz, the Bluetooth
-    maintainer.
-  - No Reported-by, Fixes:, Cc: stable or Reviewed-by.
-
-  Record: maintainer-applied, tested on real hardware by the submitter.
-- **1.3 Body.** The QCA6174 (Rome) controller at 0b05:1825 binds only
-  through the generic `USB_DEVICE_INFO(0xe0, 0x01, 0x01)` entry. Without
-  the quirk, btusb never loads the rampatch or NVM firmware, and BLE
-  scanning keeps logging `unexpected event for opcode 0x2005`. With the
-  patch applied, the author says Bluetooth works. Record: the user-
-  visible symptom is a controller running without its firmware, with
-  broken BLE scanning.
-- **1.4 Hidden fix?** It is not hidden. This is an ordinary device ID
-  quirk that makes existing hardware work.
-
-## Phase 2: Diff analysis
-- **2.1 Scope.** One file, +2 lines. The only change is one new entry in
-  the `quirks_table[]` array.
-- **2.2 Effect.** `USB_DEVICE(0x0b05, 0x1825)` is added with
-  `BTUSB_QCA_ROME | BTUSB_WIDEBAND_SPEECH`, the same flags as every
-  other entry in that block.
-- **2.3 Category.** (h) Hardware workaround / device ID. At
-  `btusb_main.c:4417`, `BTUSB_QCA_ROME` sets:
-  - `setup_on_usb = btusb_setup_qca`
-  - `shutdown = btusb_shutdown_qca`
-  - `set_bdaddr`
-  - `reset = btusb_qca_reset`
-  - `HCI_QUIRK_SIMULTANEOUS_DISCOVERY`
-  - `btusb_check_needs_reset_resume()`
-- **2.4 Quality.** The fix is obviously correct, because it is identical
-  in form to the neighbouring entries. The only risk is to the device
-  with this exact VID:PID.
+## Phase 2: Diff
+- **2.1** Record: one file, `drivers/vfio/pci/xe/main.c`, +4/-1. Only
+  the `xe_vfio_pci_table[]` initializer changes. Surgical.
+- **2.2** Record: before, the table held PTL, WCL and BMG. After, it
+  holds BMG, CRI, NVLS, NVLP, PTL and WCL. BMG only moved. The only
+  effect is new module aliases and new driver_override matches.
+- **2.3** Record: category (h), hardware enablement through a device ID
+  table.
+- **2.4** Record: obviously correct, since all it does is expand macros
+  that already exist. The new IDs can't affect any other device, so
+  regression risk is close to zero.
 
 ## Phase 3: Git history
-- **3.1 Blame.** QCA Rome support dates from 3267c884cefa8 (2015, "Add
-  support for QCA ROME chipset family"), so the infrastructure has been
-  in place for a long time. The local tree has the btusb split
-  (backported as 10ed5a995f9f8), so `btusb_main.c` exists here.
-- **3.2 Fixes: tag.** There is none to follow.
-- **3.3 Related commits.** Upstream, d54601f21faf1 "add ASUS 0b05:1868
-  to QCA Rome quirks" (2026-09-28) comes immediately before this commit
-  in the same table block. That sibling is **not** in 7.3.6, and it is
-  not in queue-7.3 or staging-7.3.
-- **3.4 Author.** Konstantin Nazarov; this is their only upstream
-  commit. Luiz von Dentz (maintainer) applied it.
-- **3.5 Dependencies.** There is no functional dependency. The
-  dependency is textual: this patch's trailing context is the 0b05:1868
-  entry.
+- **3.1** Record: the table came from 1f5556ec8b9ef ("vfio/xe: Add
+  device specific vfio_pci driver variant…", merged through drm-
+  next-2025-12-05). Its pre-image (PTL/WCL/BMG) is byte-identical in
+  this tree. `has_sriov` was enabled for CRI in 5e0de2dfbc1bd (drm-
+  next-2025-12-03) and for NVL-S/NVL-P in 86ebfbf1fb152 ("drm/xe/sriov:
+  Mark NVL as SR-IOV capable", next-20260519). Both are present in
+  7.3.6.
+- **3.2** Record: no Fixes: tag. Not applicable.
+- **3.3** Record: standalone, single patch (`[PATCH]`, not part of a
+  series). The only post-v7.3 change in this tree under
+  `drivers/vfio/pci/xe/` is 210156f67547a, which is unrelated.
+- **3.4** Record: the author is an Intel xe SR-IOV contributor. The
+  reviewer is the driver's author, and the maintainer applied it.
+- **3.5** Record: there are no dependencies. `INTEL_CRI_IDS`,
+  `INTEL_NVLS_IDS` and `INTEL_NVLP_IDS` exist in
+  `include/drm/intel/pciids.h:891-918`. `git apply --check` succeeds
+  with offset -1.
 
 ## Phase 4: Mailing list
-- **4.1** `b4 dig -a` shows three revisions:
-  - v1 (2026-09-30): the author withdrew it as "based on the wrong
-    tree".
-  - v2: the same change, on the right tree.
-  - v3 (2026-10-01): style fixes only.
+- **4.1** Record: `b4 dig` by subject found no local commit, because the
+  patch isn't in local master. I fetched the thread by message-id with
+  `lei`. Alex replied "LGTM. Michał?", then Michał gave his Reviewed-by,
+  then Alex wrote "Applied to vfio next branch for v7.4." There was one
+  revision and no objections.
+- **4.2** Record: the VFIO maintainer and the xe-vfio-pci author both
+  reviewed it. kvm and intel-xe were Cc'd. Intel CI (BAT, FULL, KUnit)
+  reported success.
+- **4.3** Record: no bug report. This is enablement.
+- **4.4** Record: standalone patch.
+- **4.5** Record: there was no stable discussion in the thread.
 
-  The committed version is v3, the latest. There were no NAKs and no
-review objections.
-- **4.2** It went to Marcel Holtmann and Luiz von Dentz plus linux-
-  bluetooth, and Luiz applied it. The BlueZ CI on v3 passed every check,
-  including CheckPatch, BuildKernel, BuildKernel32, CheckSparse,
-  CheckKernelLLVM and IncrementalBuild.
-- **4.3** There is no separate bug report; the author is the user who
-  hit the problem. The linked 0b05:1868 thread describes the same
-  symptom on another ASUS ID, and Luiz applied that one the same day.
-- **4.4** This is a standalone patch, not part of a series. The 1868
-  patch is an independent sibling.
-- **4.5** `lei` found nothing about 0b05:1825 on the stable list.
+## Phase 5: Code semantics
+- **5.1** Record: no functions change. Only data changes.
+- **5.2–5.4** Record: the table only matters to PCI matching and
+  modalias generation. The VF probe path is `xe_vfio_pci_init_dev()` →
+  `xe_vfio_pci_vf_init()`, which needs `xe_sriov_vfio_get_pf()`. VFs can
+  only exist when the PF is bound to xe, so this can't put a device into
+  a broken state. Migration is offered only when
+  `xe_sriov_pf_migration_supported()` says so, and that check is generic
+  (memirq), not tied to a platform list.
+- **5.5** Record: in this tree the xe PF table (`xe_pci.c:532-537`)
+  already lists all six platform families. This patch brings the vfio
+  table in line with it.
 
-## Phase 5: Semantic analysis
-- **5.1** No functions are modified; only table data changes.
-- **5.2–5.4** `quirks_table` is matched in `btusb_probe()` on USB
-  enumeration. That path runs whenever the device is present: at every
-  boot and on every hotplug.
-- **5.5** The same pattern appears for 0b05:1868 and for the other
-  `0cf3:*`/`0489:*` Rome IDs. A grep confirms nothing in
-  `drivers/bluetooth/` matches 0x1825 yet.
-
-## Phase 6: Local tree (v7.3.6)
-- **6.1** The QCA Rome quirk path and the table exist here, and the
-  0x1825 entry is missing, so the bug exists in this tree.
-- **6.2 Applying the patch.**
-  - `git apply --check` and `patch --dry-run` (fuzz 2) both **fail** on
-    7.3.6, because the trailing context line `{ USB_DEVICE(0x0b05,
-    0x1868), ...` is not present here.
-  - On a scratch copy of the 7.3.6 file, applying d54601f21faf1 first
-    and then this patch: both apply cleanly in sequence.
-
-  Record: take d54601f21faf1 as a prerequisite (itself a 2-line device
-ID addition with the same symptom), or adjust context.
-- **6.3** No other fix for this ID is present.
+## Phase 6: This tree
+- **6.1** Record: the tree is v7.3.6. The variant driver, the ID macros
+  and SR-IOV support for all three platforms are all present.
+- **6.2** Record: the patch applies cleanly (offset -1).
+- **6.3** Record: no earlier version of this change is present.
 
 ## Phase 7: Subsystem
-- **7.1** Bluetooth USB driver. Its importance is in hardware support:
-  QCA6174 is a common combo chip on desktop boards.
-- **7.2** btusb is actively developed, with ID and quirk additions
-  arriving routinely.
+- **7.1** Record: VFIO PCI variant driver for Intel GPUs. Peripheral: it
+  only matters for Intel GPU SR-IOV virtualization.
+- **7.2** Record: active driver, with several fixes since it was added.
 
 ## Phase 8: Impact and risk
-- **8.1** Affected users: owners of ASUS boards with a 0b05:1825
-  QCA6174.
-- **8.2** The problem triggers at every boot on that hardware.
-- **8.3** Failure mode: no firmware is loaded and BLE scanning is
-  broken, with repeated error messages. Severity is MEDIUM to HIGH for
-  those users, since Bluetooth does not work properly.
-- **8.4** Benefit is high for affected users. Risk is minimal: 2 lines
-  of table data that only affect this VID:PID.
+- **8.1** Record: affects users of CRI, NVL-S or NVL-P who assign SR-IOV
+  VFs to VMs.
+- **8.2** Record: without the patch, these VFs fall back to generic
+  vfio-pci and lose migration support. CRI and NVL-P still need
+  `force_probe` for the PF in this tree, so in practice the main
+  beneficiary is NVL-S.
+- **8.3** Record: missing functionality, not a crash. Severity is
+  moderate for the affected users.
+- **8.4** Record: benefit is hardware enablement. Risk is very low (4
+  table lines, no logic change).
 
 ## Phase 9: Synthesis
-**For:**
-- Classic device ID / quirk addition to an existing driver.
-- Real-hardware test by the submitter.
-- Applied by the maintainer; CI clean.
-- Same pattern as the sibling ID.
-- Practically zero regression risk.
-
-**Against:**
-- It does not apply cleanly to 7.3.6 without the 0b05:1868 sibling
-  d54601f21faf1, which is a trivial context dependency.
-
-**Unresolved:** none that affect the decision.
-
-**Stable rules:**
-1. Obviously correct and tested: PASS (Tested-on real hardware, CI
-   PASS).
-2. Fixes a real bug: PASS (the controller is unusable without firmware).
-3. Important: PASS under the device-ID/quirk exception.
-4. Small: PASS (+2 lines).
-5. No new features or APIs: PASS (only a new ID for an existing driver
-   path).
-6. Applies to the local tree: PASS with prerequisite d54601f21faf1. It
-   FAILS standalone.
-
-**Exception category:** device ID addition / hardware quirk.
-
-**Decision:** YES. Backport d54601f21faf1 along with it (before it) so
-the patch applies without hand edits. The 1868 patch is itself a valid
-backport candidate for the same reason.
+- **9.1** Evidence for: a pure device-ID addition to an existing driver.
+  The PF side already supports these platforms here, the patch applies
+  cleanly, and it was reviewed by the maintainer and the driver author.
+  Evidence against: it is not a bug fix, the platforms are new, and two
+  of them are still force-probe only. Unresolved: whether real users on
+  7.3.y will run these platforms under VFIO.
+- **9.2** Stable rules:
+  1. Obviously correct and tested: PASS (trivial, Intel CI green).
+  2. Fixes a real issue: PASS under the device-ID exception.
+  3. Important issue: FAIL as a bug, but the exception covers it.
+  4. Small: PASS (+4/-1).
+  5. No new features or APIs: PASS (new IDs only).
+  6. Applies to this tree: PASS.
+- **9.3** Record: exception category is "new device IDs for an existing
+  driver".
+- **9.4** Decision: YES.
 
 ## Verification
-- [Phase 1] `git show cfa67a1dbfd94`: confirmed the message, tags and
-  2-line diffstat. Upstream is in next-20261015 and origin/master.
-- [Phase 2] Diff: one `quirks_table[]` entry with `BTUSB_QCA_ROME |
-  BTUSB_WIDEBAND_SPEECH`. Read `btusb_main.c:4417-4424` in 7.3.6 to
-  confirm what that flag enables.
-- [Phase 3] `git log -S BTUSB_QCA_ROME v7.3 --
-  drivers/bluetooth/btusb.c`: earliest hit is 3267c884cefa8 (2015).
-- [Phase 3] `git log origin/master -- drivers/bluetooth/btusb_main.c`:
-  d54601f21faf1 (0b05:1868) comes just before cfa67a1dbfd94.
-- [Phase 3] `merge-base --is-ancestor`: neither d54601f21faf1 nor
-  cfa67a1dbfd94 is in HEAD. The split is present locally as
-  10ed5a995f9f8.
-- [Phase 3] Author query: this is Konstantin Nazarov's only upstream
-  commit.
-- [Phase 4] `b4 dig -a`: v1/v2/v3 found, v3 applied. The v1 withdrawal
-  was "wrong tree". v3 changelog: "Fixed code styling issues".
-- [Phase 4] `lei` on the v3 thread: BlueZ CI all PASS, no reviewer
-  objections.
-- [Phase 4] 1868 thread: patchwork-bot shows Luiz applied it to
-  bluetooth-next.
-- [Phase 4] `lei` search of the stable list for "0b05:1825": no hits.
-- [Phase 5] grep: no existing 0x1825 entry in `drivers/bluetooth/`. The
-  generic `USB_DEVICE_INFO(0xe0,0x01,0x01)` is at line 83.
-- [Phase 6] `git describe`: v7.3.6.
-- [Phase 6] `git apply --check` and `patch --dry-run` on 7.3.6: hunk
-  FAILED. Applying d54601f21faf1 and then this patch on a scratch copy
-  of the 7.3.6 file: both clean.
-- [Phase 6] grep of `~/stable-queue` queue-7.3/staging-7.3/releases:
-  neither sibling is queued or released.
-- UNVERIFIED: the runtime behaviour on the 0b05:1825 hardware. I relied
-  on the author's Tested-on statement.
+- [Phase 1] Parsed the tags: Reviewed-by from Michał Winiarski, SoB from
+  Alex Williamson, Link: to lore. No Fixes, Reported-by or stable tag.
+- [Phase 2] Diff touches only `xe_vfio_pci_table[]` (+4/-1).
+- [Phase 3] `git describe HEAD` gives v7.3.6. `git blame` on `xe_pci.c`
+  puts SR-IOV for CRI at 5e0de2dfbc1bd and for NVL at 86ebfbf1fb152,
+  both in this tree. The variant driver is 1f5556ec8b9ef, with the same
+  PTL/WCL/BMG table.
+- [Phase 3] `grep pciids.h`: all three new ID macros exist (lines 891,
+  901, 909).
+- [Phase 4] Read the thread via `lei q
+  m:20261014131849.157593-2-satyanarayana.k.v.p@intel.com`: Alex LGTM,
+  Michał R-b, "Applied to vfio next branch for v7.4", no objections, CI
+  success.
+- [Phase 4] `b4 dig -c <subject>` failed because the commit isn't in
+  local master. I used the lei lookup above instead.
+- [Phase 5] Read `xe_vfio_pci_vf_init()` and
+  `xe_sriov_pf_migration_supported()`: the probe needs an xe-bound PF,
+  and migration support has no platform list.
+- [Phase 6] `git apply --check` on the hunk: applies with offset -1.
+- [Phase 8] `nvlp_desc` and `cri_desc` have `require_force_probe = true`
+  in this tree. `nvls_desc` has no such line.
+- UNVERIFIED: how many 7.3.y users actually deploy these platforms with
+  VF passthrough.
 
 **YES**
 
- drivers/bluetooth/btusb_main.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/vfio/pci/xe/main.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
-index 7c0362246c46d..67c0c4a971ff7 100644
---- a/drivers/bluetooth/btusb_main.c
-+++ b/drivers/bluetooth/btusb_main.c
-@@ -269,6 +269,8 @@ static const struct usb_device_id quirks_table[] = {
- 	{ USB_DEVICE(0x0489, 0xe03c), .driver_info = BTUSB_ATH3012 },
+diff --git a/drivers/vfio/pci/xe/main.c b/drivers/vfio/pci/xe/main.c
+index fa6a29d8dfd2c..7dab3e024aa8a 100644
+--- a/drivers/vfio/pci/xe/main.c
++++ b/drivers/vfio/pci/xe/main.c
+@@ -577,9 +577,12 @@ static void xe_vfio_pci_remove(struct pci_dev *pdev)
+ }
  
- 	/* QCA ROME chipset */
-+	{ USB_DEVICE(0x0b05, 0x1825), .driver_info = BTUSB_QCA_ROME |
-+						     BTUSB_WIDEBAND_SPEECH },
- 	{ USB_DEVICE(0x0b05, 0x1868), .driver_info = BTUSB_QCA_ROME |
- 						     BTUSB_WIDEBAND_SPEECH },
- 	{ USB_DEVICE(0x0cf3, 0x535b), .driver_info = BTUSB_QCA_ROME |
+ static const struct pci_device_id xe_vfio_pci_table[] = {
++	INTEL_BMG_IDS(INTEL_PCI_VFIO_DEVICE),
++	INTEL_CRI_IDS(INTEL_PCI_VFIO_DEVICE),
++	INTEL_NVLS_IDS(INTEL_PCI_VFIO_DEVICE),
++	INTEL_NVLP_IDS(INTEL_PCI_VFIO_DEVICE),
+ 	INTEL_PTL_IDS(INTEL_PCI_VFIO_DEVICE),
+ 	INTEL_WCL_IDS(INTEL_PCI_VFIO_DEVICE),
+-	INTEL_BMG_IDS(INTEL_PCI_VFIO_DEVICE),
+ 	{}
+ };
+ MODULE_DEVICE_TABLE(pci, xe_vfio_pci_table);
 -- 
 2.53.0
 
