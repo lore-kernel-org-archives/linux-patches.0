@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874257;
-	b=KcnU/vtkIL/1ofh8Yx12H8I80URsGa81zbw89MxeUfMnAKMbBgNG3cX2CG1QvtvJk2GE
-	 qponMM8Kc0NnoGJt8opJNTKJhqZwUKPF2onoqiwFT4DKKPxOg+aBxH4aCl59zIbJyxYTa
-	 uLx5dFiPWFmyyvAFSNhWBf1HH5EWIZqzoEKUE7k5N4Na/Sk2TDUzup7+UGgcuegtkNJpO
-	 r25qccqYR7aVGnTyyCv6CDw9wwQHeUI+LZllCJj6iZ9IeTkKr/2tQlIomxFYB3cMCjSkp
-	 M9windUuVv+sgvHgI0dpjBxBJv9UX/VuV+p9ak6tTLgpVFPft14R36XbZDDWB2sNniQ==
+	t=1797874259;
+	b=CAo4x4jnW+dkxVFKj3Mel404C7vIYHNVAmRf0Pi5KDCTEdNMQ2kjLjVzpls0fkv55SBB
+	 JHrRSHPfqdinlYHP0htdJ5wQQ8qUut/tT6Z1LOmUwnp7x2fqvYwRWBufKLo4iLaJDTEGG
+	 Snlhra7QvA2ugxhVZ8yeC9/leIN91qFeW+MZQgQyBQgWz0RRewSYLDeu7I1JdY5etvhka
+	 LCW+nOIyWcV5XwItBTJfYbwHJORe8QJxZe2okS9GLlWLAH3JXyYzrYcCjkszkJWuq8wtv
+	 mkc/Oe2OFbEkwjC8XnTz4oS9SWxqBfQE49/PAWOsdQP8/ekfo08XdIo9lGEvfIYty2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874257;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874259;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=NjgN76RULmCED9Wh13Ecd70f2vIZtt3zI9yd16607HY=;
-	b=Tm1y51nOktQ4sIGLiBtY4cDQ0Va+vGbOj25W+Y4H8aHJu8GQDOCGJQECuPqv9Wpcy0yY
-	 +cZX51svSndxaKf+tGvcVCKAvLiXTIODdlRlWZl2eOgz52edvYeurQtA/0GU3osutXImc
-	 6jjeWT/RwzP57VtV49/lgREiw7dcDU74HW6muN5OP1Ebab4t9XDVtyapgm04kRuAfjHCJ
-	 Mc2eDZsUJf6mdgwv/LWYH42urAf25zPCVl64IuusaR0BEJ/eBQ5uq0LHwB0SeZxaBxgQX
-	 52YtnTR0MFZGPCpOVYAJHhMSOZyhiYzz6Kk3U8SpRrlzlkMxj0KRD+LLnUA1OmnWcOA==
+	bh=Y2oVxeKr6ENzW9d1tgF4V0GVBL68CMRibH4bnkNH0XY=;
+	b=JxRAqmuRBYj/OBs0cLCUP5A6pV1u3JWDao1upcSHwbYEcsgQBVO1JGiMNM+y7GEKCk6j
+	 wzO7nOih/+DELPSvzDkgVvp6LQFsz4PHzkqCeNMOkXz9jq4IJfrnHaaFrWaBqAuSdvPtP
+	 kdKa/BQWAlCVrPbIF2c6w8LhKY0rfBrZRJbvtkPwQvjTKAWNO2Pi3laCSbwlgOMJkmX7+
+	 sAaNGVQ9z/RqhMUYc36Hl5HTkXPdWopUn8UfbHT/ZmGUt5EL2HbfNRqXO09laJV0VoHey
+	 STm2YJu6/BaRJuWXlcZz4iZ83qc0KT/gRf9E+1p2ENB4vKHP3GgZEQAR+q9/VPpHDSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="m849p/Kf";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJpoQWmt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 485756098AED;
-	Mon, 21 Dec 2026 17:30:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 620396098AFE;
+	Mon, 21 Dec 2026 17:30:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m849p/Kf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E02091F000E7;
-	Mon, 21 Dec 2026 17:30:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJpoQWmt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D1121F000DD;
+	Mon, 21 Dec 2026 17:30:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874256;
-	bh=NjgN76RULmCED9Wh13Ecd70f2vIZtt3zI9yd16607HY=;
+	s=k20260515; t=1797874258;
+	bh=Y2oVxeKr6ENzW9d1tgF4V0GVBL68CMRibH4bnkNH0XY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m849p/Kf/9SdK65/W6qnGzADxy4Nj8vtKFdf66d3B5ZccGcm9tmYgh50+mJeSe+3J
-	 G+1gq0gAwvGIZDQkOXL3W00mrsRP0BzbtBrU+lwwiOcpXyN9IL/+1XDNfaYOjjJdjF
-	 WazIjEghwYkygOUe5UziDKLnd2+b5PTYOa9Y02SMH2jvtZXX7Cvrff5eFS9mAkcqWp
-	 e+jgl/mEU84Lowy1v4i5f9+FWgNu8YQ7e3ihNP88rpOjzfDAr2mbO/cfy5HOzvypn6
-	 SZp6YoJvc5zT3n5U+mCTKM/JiR/0jjT4oNhoSCGcbp3dfe4GMTeJUppFYAJb4tE1fM
-	 Eagw2zcsRBojA==
+	b=ZJpoQWmt7K+DEL1aQ2G3JnCVKRS7zmqYefSFFwkBO1q1OmC6XUWeJ+6SddJcjxw78
+	 48YCqVarRZt2/nGUbNJ4w8NMdK+206tnpmrIw9EYKdZ3DIyWRljkoqDxO+IA18CuzT
+	 UZEWgTHqbARJcpMrSlS3BLNzW4/MA4oPsOnuCJdxzglk4Pw8qM+rmiJBeSSc423dYy
+	 cr4YHCDh7uY+VC3XpJTqJK7TH3D2EQERWl1uTEuIoDjdlXgB7EHuv3kT4ftWWSs6y/
+	 +1zaaX6VRu+Tw9diQ4ifp9/Qu9DFw6O483JgdP5nTB6SryS5AnHr9tHEYDWGRNlXzt
+	 kYJwZrhZV34lA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Cen Zhang <zzzccc427@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Mukul Joshi <mukul.joshi@amd.com>,
+	Michael Chen <michael.chen@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: mixer: oss: Serialize initial slot construction
-Date: Mon, 21 Dec 2026 11:58:01 -0500
-Message-ID: <20261221171316.1184659-566-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: Unmap KIQ during driver unload on GFX 12.1
+Date: Mon, 21 Dec 2026 11:58:02 -0500
+Message-ID: <20261221171316.1184659-567-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,312 +75,397 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Cen Zhang <zzzccc427@gmail.com>
+From: Mukul Joshi <mukul.joshi@amd.com>
 
-[ Upstream commit 7f21312381fee99f58b383fa07374da3c614aec4 ]
+[ Upstream commit 61c1787f2291666c1addc4e3991e25d29699eaea ]
 
-OSS mixer slot callbacks require an initialized private_data payload.
-However, snd_mixer_oss_notify_handler() publishes card->mixer_oss before
-snd_mixer_oss_build() constructs the default bindings, and
-snd_mixer_oss_build_input() stores get_volume before private_data.
+Unmap the KIQ pipe during driver unload so stale pointers do
+not carry over to the next driver load.
 
-With OSS mixer emulation enabled and a native control matching a default
-mapping, a volume read can arrive during initial binding construction.
-For example, the dummy card provides the Master Volume control before
-registration. The following ordering lets the read use the callback
-before its payload is attached:
-
-    Card registration                    OSS volume read
-    -----------------                    ---------------
-    register the OSS mixer device
-    publish card->mixer_oss
-    store slot->get_volume
-                                         open the mixer device
-                                         lock reg_mutex
-                                         invoke slot->get_volume
-                                         load NULL private_data
-                                         read slot->present
-    store slot->private_data
-
-The read holds reg_mutex, but the initial builder does not acquire it.
-The controls_rwsem read lock protects native controls and does not
-serialize the builder with another reader. As a result,
-snd_mixer_oss_get_volume1() can dereference a NULL payload and Oops.
-
-Hold the existing reg_mutex throughout snd_mixer_oss_build(), as proc
-remapping already does for snd_mixer_oss_build_input(). A request can no
-longer invoke a callback between its installation and the payload store.
-This keeps the existing reg_mutex-before-controls_rwsem lock order.
-
-KASAN report as below:
-
-    Oops: general protection fault, probably for non-canonical address 0xdffffc0000000000: 0000 [#1] SMP KASAN NOPTI
-    KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
-    CPU: 1 UID: 0 PID: 431 Comm: alsa-oss-trigge Tainted: G           O        7.2.0-rc6-pmb-bt-functional-v1+ #1 PREEMPT(lazy)
-    Tainted: [O]=OOT_MODULE
-    Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-    RIP: 0010:snd_mixer_oss_get_volume1+0xd1/0x610 [snd_mixer_oss]
-    Code: 00 c7 03 64 00 00 00 e9 b8 01 00 00 e8 e8 82 44 c1 49 8d 75 04 48 b8 00 00 00 00 00 fc ff df 48 89 f2 48 89 34 24 48 c1 ea 03 <0f> b6 14 02 48 89 f0 83 e0 07 83 c0 03 38 d0 7c 08 84 d2 0f 85 3f
-    RSP: 0018:ffff888104c67cc8 EFLAGS: 00010257
-    RAX: dffffc0000000000 RBX: ffff888104c67d80 RCX: ffffffffc0406cb8
-    RDX: 0000000000000000 RSI: 0000000000000004 RDI: ffffffff862d93a4
-    RBP: ffff888104c67d90 R08: 0000000000000001 R09: 0000000000000001
-    R10: ffffffff89406e57 R11: ffff888104c9d700 R12: ffff888113c48038
-    R13: 0000000000000000 R14: ffff888113c48000 R15: ffff888104646820
-    FS:  00007f7904d29780(0000) GS:ffff8881fd81d000(0000) knlGS:0000000000000000
-    CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-    CR2: 00007f7904e388e0 CR3: 000000010662c002 CR4: 0000000000770ef0
-    PKRU: 55555554
-    Call Trace:
-     <TASK>
-     snd_mixer_oss_ioctl1+0x25d/0x16f0 [snd_mixer_oss]
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __pfx_snd_mixer_oss_get_volume1+0x10/0x10 [snd_mixer_oss]
-     ? __pfx_snd_mixer_oss_ioctl1+0x10/0x10 [snd_mixer_oss]
-     ? lock_release+0xc8/0x280
-     ? pmbd_site_is_armed+0xa1/0xd0
-     ? lockdep_hardirqs_on_prepare+0xea/0x1a0
-     ? trace_hardirqs_on+0x18/0x160
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? _raw_spin_unlock_irqrestore+0x44/0x60
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? pmbd_gate_site_armed+0x31/0x1c0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? pmbd_probe_hit_cookie+0xee/0x1c0
-     ? __pfx_pmbd_probe_hit_cookie+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? selinux_file_ioctl+0xaa/0x280
-     snd_mixer_oss_ioctl+0x4a/0x80 [snd_mixer_oss]
-     ? __pfx_snd_mixer_oss_ioctl+0x10/0x10 [snd_mixer_oss]
-     __x64_sys_ioctl+0x163/0x1d0
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-    RIP: 0033:0x7f7904e3891b
-    Code: 00 48 89 44 24 18 31 c0 48 8d 44 24 60 c7 04 24 10 00 00 00 48 89 44 24 08 48 8d 44 24 20 48 89 44 24 10 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1c 48 8b 44 24 18 64 48 2b 04 25 28 00 00
-    RSP: 002b:00007ffc72071e20 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
-    RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 00007f7904e3891b
-    RDX: 00007ffc72071e84 RSI: 0000000080044d00 RDI: 0000000000000003
-    RBP: 0000000000000003 R08: 0000000000000000 R09: 0000000000000000
-    R10: 0000000000000000 R11: 0000000000000246 R12: 00007ffc72072e12
-    R13: 00007ffc72072060 R14: 00007f7904f67000 R15: 000055cd1e601d50
-     </TASK>
-    Modules linked in: snd_dummy(O) snd_mixer_oss(O)
-    ---[ end trace 0000000000000000 ]---
-    RIP: 0010:snd_mixer_oss_get_volume1+0xd1/0x610 [snd_mixer_oss]
-    Code: 00 c7 03 64 00 00 00 e9 b8 01 00 00 e8 e8 82 44 c1 49 8d 75 04 48 b8 00 00 00 00 00 fc ff df 48 89 f2 48 89 34 24 48 c1 ea 03 <0f> b6 14 02 48 89 f0 83 e0 07 83 c0 03 38 d0 7c 08 84 d2 0f 85 3f
-    RSP: 0018:ffff888104c67cc8 EFLAGS: 00010257
-    RAX: dffffc0000000000 RBX: ffff888104c67d80 RCX: ffffffffc0406cb8
-    RDX: 0000000000000000 RSI: 0000000000000004 RDI: ffffffff862d93a4
-    RBP: ffff888104c67d90 R08: 0000000000000001 R09: 0000000000000001
-    R10: ffffffff89406e57 R11: ffff888104c9d700 R12: ffff888113c48038
-    R13: 0000000000000000 R14: ffff888113c48000 R15: ffff888104646820
-    FS:  00007f7904d29780(0000) GS:ffff8881fd81d000(0000) knlGS:0000000000000000
-    CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-    CR2: 00007f7904e388e0 CR3: 000000010662c002 CR4: 0000000000770ef0
-    PKRU: 55555554
-    Kernel panic - not syncing: Fatal exception
-    Kernel Offset: disabled
-    Rebooting in 1 seconds..
-
-Assisted-by: LLM
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
-Link: https://patch.msgid.link/pm-pmb-99c1214968ae9fa4d744-v2-df0befb9a699eb50dcec@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Mukul Joshi <mukul.joshi@amd.com>
+Reviewed-by: Michael Chen <michael.chen@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend YES for v7.3.6. The commit is a one-line lock addition that
-closes a NULL-pointer oops reachable from `/dev/mixer` while a card is
-being registered.
+The GFX 12.1 MES teardown in this 7.3.6 tree leaves the KIQ hardware
+queue mapped across unbind. The patch dequeues that queue on a real
+unload so the next bind does not inherit stale ring pointers. It is a
+small, self-contained fix and should be backported here.
 
-## Phase 1: Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Subject:** `ALSA: mixer: oss:`, verb "Serialize". It describes a
-  race fix, though the subject never says "fix".
-- **1.2 Tags:**
-  - Author's SoB: Cen Zhang.
-  - Maintainer's SoB: Takashi Iwai.
-  - `Link:` to the patch.msgid.link URL.
-  - `Assisted-by: LLM`.
-  - No Reported-by, Tested-by, Fixes or Cc: stable.
-  - A KASAN null-ptr-deref oops trace is included.
-- **1.3 Body:**
-  - `snd_mixer_oss_notify_handler()` registers the OSS mixer device and
-    publishes `card->mixer_oss` before `snd_mixer_oss_build()` fills the
-    slots.
-  - `snd_mixer_oss_build_input()` stores `rslot->get_volume` before
-    `rslot->private_data`.
-  - A concurrent `SOUND_MIXER_READ_*` ioctl takes `reg_mutex`, but the
-    builder does not. So `snd_mixer_oss_get_volume1()` can dereference a
-    NULL `private_data`, which gives a GPF/Oops and, in the posted
-    trace, a panic.
-- **1.4 Hidden fix?** No. This is an explicit race fix with a crash
-  trace.
+**Step 1.1.** Subject is `drm/amdgpu:` / action "Unmap" / one-line
+intent: unmap the KIQ pipe on GFX 12.1 driver unload.
+Record: [drm/amdgpu] [Unmap] [clear the GFX 12.1 KIQ hardware queue
+during unload so the next load does not see stale pointers]
 
-## Phase 2: Diff
+**Step 1.2.** Tags present:
+- Signed-off-by: Mukul Joshi <mukul.joshi@amd.com> (author)
+- Reviewed-by: Michael Chen <michael.chen@amd.com>
+- Signed-off-by: Alex Deucher <alexander.deucher@amd.com> (amdgpu
+  maintainer)
+- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. That
+  absence is expected for this review and is not a negative signal. No
+  Sasha Levin sign-off on the patch itself.
+Record: Author plus AMD reviewer plus maintainer sign-off. No syzbot, no
+user bug report, no stable tag.
 
-- **2.1 Scope:** one file, +1 line: `guard(mutex)(&mixer->reg_mutex);`
-  in `snd_mixer_oss_build()`.
-- **2.2 Before/after:**
-  - Before: the slot table is built with no `reg_mutex`.
-  - After: the whole initial build runs under `reg_mutex`. Every reader
-    that calls the slot callbacks already takes that mutex: get/set
-    volume, devmask, stereodevs, recmask, get/set recsrc, and proc read.
-- **2.3 Category:** race leading to a NULL dereference. `get_volume1`
-  reads `slot->present` from `pslot->private_data` (mixer_oss.c:588-591)
-  without a NULL check.
-- **2.4 Quality:** obviously correct and minimal.
-  - Lock order stays `reg_mutex` → `controls_rwsem`. Both
-    `snd_mixer_oss_proc_write()` (mixer_oss.c:1177) and the ioctl volume
-    paths already use that order.
-  - The new outer edge is `mixer_oss_notify_mutex` → `reg_mutex`.
-    `reg_mutex` is never held where `mixer_oss_notify_mutex` is taken:
-    that mutex is only taken in sound/core/init.c at register,
-    disconnect, free and set_notify.
-  - Deadlock risk is negligible.
+**Step 1.3.** Body: on unload the KIQ pipe stays mapped, so its ring
+read/write pointers survive into the next driver load.
+Record: [KIQ HQD left live across unbind] [next load inherits stale
+rptr/wptr] [no version range named] [root cause is missing KIQ dequeue
+in `mes_v12_1_kiq_hw_fini`]
+
+**Step 1.4.** This is an explicit bug fix, not a disguised cleanup. The
+new comment says "dequeue KIQ HQD on unbind to clear stale rptr/wptr on
+rebind".
+Record: Not a hidden fix. The bug and the path are stated directly.
+
+## Phase 2: Diff analysis
+
+**Step 2.1.** One file, `drivers/gpu/drm/amd/amdgpu/mes_v12_1.c`. About
++32 lines. New static helper `mes_v12_1_kiq_dequeue()`, called from
+`mes_v12_1_kiq_hw_fini()`. Single-file surgical change.
+Record: [mes_v12_1.c, ~+32/−0] [`mes_v12_1_kiq_dequeue` added,
+`mes_v12_1_kiq_hw_fini` modified] [single-file surgical fix]
+
+**Step 2.2.** Before, `mes_v12_1_kiq_hw_fini()` dequeues only the
+scheduler pipe (`AMDGPU_MES_SCHED_PIPE`, pipe 0) when that ring is
+ready, then disables MES. The KIQ pipe (pipe 1) is never touched. After,
+on a path that is neither GPU reset nor suspend, the fini function
+selects the KIQ pipe through GRBM, requests dequeue if `CP_HQD_ACTIVE`
+is set, waits up to `adev->usec_timeout`, then zeroes doorbell, wptr,
+and rptr and restores GRBM. Suspend and reset skip that step. The
+scheduler-pipe teardown above it is unchanged.
+Record: [fini cleared only the scheduler HQD → fini also clears the KIQ
+HQD on unbind]
+
+**Step 2.3.** Hardware-queue teardown bug. `mes_v12_1_queue_init()` maps
+the KIQ by `mes_v12_1_queue_init_register()`, which programs the packet-
+queue base and then sets `CP_HQD_ACTIVE`. That register writer does not
+write `CP_HQD_PQ_RPTR`, `CP_HQD_PQ_WPTR_LO`, or `CP_HQD_PQ_WPTR_HI`.
+`mes_v12_1_mqd_init()` stores zeroes in the MQD struct, but those fields
+are not copied into the live HQD registers. Without a dequeue, the queue
+can stay active and the live pointers stay at the old ring. `sw_fini`
+later frees that ring.
+Record: [missing teardown / stale hardware pointers] [KIQ HQD stays
+active with old rptr/wptr across unbind; next bind reprograms the base
+and sets ACTIVE without clearing those pointers]
+
+**Step 2.4.** The helper is the same sequence already used by
+`mes_v12_1_kiq_dequeue_sched()` in this file, aimed at
+`AMDGPU_MES_KIQ_PIPE` instead of the scheduler pipe. It takes
+`adev->srbm_mutex`, which that function already uses. It does not run
+when `amdgpu_in_reset()` or `adev->in_suspend` is set, so suspend and
+reset keep today's behavior. If dequeue does not finish, the wait is
+bounded by `AMDGPU_MAX_USEC_TIMEOUT` (100 ms, or 1 s in SR-IOV) and the
+function still clears the pointers. No new API, no change to the normal
+submit path.
+Record: [obvious and contained] [regression risk is low: extra MMIO on
+unbind only, same lock and timeout as the existing scheduler dequeue]
 
 ## Phase 3: Git history
 
-- **3.1 Blame:** the publish-then-build ordering (mixer_oss.c:1353-1354)
-  and the build loop date to `1da177e4c3f41` (2.6.12). The `reg_mutex`
-  reader locking came from 411cef6adfb38 ("Fix racy access to slots",
-  v5.16 cycle), which left the initial build unlocked.
-- **3.2 Fixes: target:** none. The race is effectively present since
-  411cef6adfb38 and the original code. Both are in this tree.
-- **3.3 Upstream history:** origin/master has `7f21312381fee` (this
-  commit), directly followed by `f0780cfa6acf7` ("Keep emulation modules
-  loaded until object teardown", same author). That sibling is already
-  in 7.3.6 as `5980084343643`.
-- **3.4 Author:** Cen Zhang has several recent ALSA OSS race fixes.
-  Takashi Iwai, the subsystem maintainer, applied it.
-- **3.5 Dependencies:** none. `guard()` is already used throughout this
-  file (2dc49651fca1e).
+**Step 3.1.** `git blame` on `mes_v12_1_kiq_hw_fini()` is entirely
+`e220edf2d6fd6d` ("drm/amdgpu/mes_v12_1: initial support for mes_v12_1",
+Jack Xiao, committed 2025-12-08). `git merge-base --is-ancestor
+e220edf2d6fd6d HEAD` succeeds, so that introduction is in this tree. The
+KIQ-fini gap has been there since GFX 12.1 MES support landed.
+Record: [buggy fini introduced by e220edf2d6fd6d, Dec 2025] [present in
+this tree from the first mes_v12_1 support]
+
+**Step 3.2.** No Fixes: tag. Not applicable. The introducing commit is
+the initial driver, not a later regression.
+
+**Step 3.3.** Recent history of `mes_v12_1.c` is other GFX 12.1 MES work
+(self-test removal, doorbell offset, legacy-queue pipe selection). None
+of it adds a KIQ dequeue. `git log --grep='stale rptr' --
+drivers/gpu/drm/amd/amdgpu/mes_v12_1.c` is empty. An older tree commit,
+`9eb28ac1a25a2` ("drm/amdgpu: Add MES KIQ dequeue in MES hw fini",
+2023), did the same class of fix for MES 11 under SR-IOV. The "14/15"
+numbering on the mailing list is a batch of unrelated GFX 12.1 patches
+(hub cleanup, firmware, clockgating, harvest), not a dependent series.
+Record: [standalone] [no prerequisite in this file] [same idea already
+used for MES 11]
+
+**Step 3.4.** Mukul Joshi already has GFX 12.1 MES commits in this tree
+(`aa0f09f93dfb3`, `3235a5b72317b`) and Reviewed-by on the original
+mes_v12_1 import. Alex Deucher is the maintainer who sent the patch.
+Record: [AMD MES/KFD developer, maintainer-submitted] [related GFX 12.1
+work already in tree; this fix is not]
+
+**Step 3.5.** The new function uses only symbols that already exist
+here: `soc_v1_0_grbm_select`, `RREG32_SOC15`/`WREG32_SOC15`,
+`regCP_HQD_ACTIVE`, `regCP_HQD_DEQUEUE_REQUEST`,
+`regCP_HQD_PQ_DOORBELL_CONTROL`, `regCP_HQD_PQ_WPTR_LO`/`HI`,
+`regCP_HQD_PQ_RPTR` (`gc_12_1_0_offset.h`), `AMDGPU_MES_KIQ_PIPE`,
+`amdgpu_in_reset()`, `adev->in_suspend`, `adev->usec_timeout`,
+`adev->srbm_mutex`. A later mainline patch ("retire the legacy MES
+design for GFX 12.1", Sept 2026) keeps `mes_v12_1_kiq_dequeue` and is
+not in this tree. This fix does not need it.
+Record: [no dependencies] [applies on top of the code in this checkout]
 
 ## Phase 4: Mailing list
 
-- **4.1** `b4 dig -a` found a single revision, v1 on 2026-10-16. Takashi
-  replied "Applied to for-next branch now. Thanks." There were no
-  objections and no NAK.
-- **4.2** The patch was sent to linux-sound with 11 recipients,
-  maintainer included.
-- **4.3** No external bug report. The reproducer is the author's own,
-  run on a kernel tainted with out-of-tree instrumentation modules (the
-  `pmbd_*` frames in the trace).
-- **4.4** Standalone patch.
-- **4.5** A direct lore web search returned 403. I relied on b4 dig's
-  mbox instead.
+**Step 4.1.** The commit is not in this checkout, so `b4 dig -c <sha>`
+cannot be run, and the upstream SHA was not retrieved (GitLab API
+returned 401). The original posting is on amd-gfx, 21 Aug 2026, as
+`[PATCH 14/15]`, sent by Alex Deucher from Mukul Joshi:
+https://www.mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg149461.html. The diff matches the
+candidate. It was included in the amd-drm-next-7.4-2026-09-10 pull. No
+replies, no NAK, no v2 of this patch. Sibling subjects in the 15-patch
+batch do not touch this function.
+Record: [amd-gfx msg149461, 2026-08-21] [single revision, part of an
+unrelated batch] [no review discussion beyond the pre-applied Reviewed-
+by] [no stable nomination] [no NAKs]
 
-## Phase 5: Code semantics
+**Step 4.2.** Recipients were the amd-gfx list via Alex Deucher's
+submission. Reviewed-by is Michael Chen; maintainer Signed-off-by is
+Alex Deucher. `b4 dig -w` was not run because there is no local SHA.
+Record: [maintainer sent it; AMD reviewer already on the patch]
 
-- **5.1** Modified function: `snd_mixer_oss_build()`.
-- **5.2** Caller: only `snd_mixer_oss_notify_handler(REGISTER)`. That is
-  reached from `snd_card_register()` (init.c:951) and from
-  `alsa_mixer_oss_init()` iterating existing cards.
-- **5.3** Callees: `snd_mixer_oss_build_input()` →
-  `snd_mixer_oss_build_test_all()`/`_test()`, both of which take
-  `controls_rwsem` read. That is the same chain proc_write already runs
-  under `reg_mutex`.
-- **5.4 Reachability:** `open("/dev/mixerN")` succeeds once
-  `card->mixer_oss` is set, then `ioctl(SOUND_MIXER_READ_VOLUME)` →
-  `snd_mixer_oss_get_volume()` → `pslot->get_volume()`. Any user with
-  access to the mixer device node can trigger it during card
-  registration, for example on USB audio hotplug or snd-mixer-oss module
-  load.
-- **5.5** Other paths that mutate slots (proc_write) already hold
-  `reg_mutex`. This was the last unlocked writer.
+**Step 4.3.** No Reported-by and no bug-tracker link. Severity comes
+from the code and the author's description, not from a public report.
+Record: [no external bug report] [impact is driver unload/rebind on GFX
+12.1]
+
+**Step 4.4.** The 14/15 index is a batch, not a functional series. A
+later refactor assumes `mes_v12_1_kiq_dequeue` already exists and is not
+required to apply this patch.
+Record: [standalone relative to the other 14 patches]
+
+**Step 4.5.** `https://lore.kernel.org/stable/?q=mes_v12_1_kiq_dequeue`
+returned HTTP 404. No stable-list discussion was found.
+Record: [no stable-list thread retrieved]
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1.** Functions: new `mes_v12_1_kiq_dequeue()`, modified
+`mes_v12_1_kiq_hw_fini()`.
+Record: [those two]
+
+**Step 5.2.** `adev->mes.kiq_hw_fini` is set to `mes_v12_1_kiq_hw_fini`
+during MES init. The only caller of the function pointer for this
+hardware is `gfx_v12_1_xcc_fini()` via `amdgpu_mes_kiq_hw_fini()`, and
+only when `!adev->no_hw_access`. That runs from `gfx_v12_1_hw_fini()`.
+Unload reaches it through `amdgpu_device_ip_fini_early()` →
+`amdgpu_ip_block_hw_fini()`. Suspend reaches it through
+`amdgpu_device_suspend()` → `amdgpu_device_ip_suspend_phase2()` →
+`gfx_v12_1_suspend()` → `gfx_v12_1_hw_fini()`, but `adev->in_suspend` is
+set first, so the new call is skipped. Reset reaches suspend only after
+`amdgpu_device_lock_reset_domain()` sets `in_gpu_reset`, so
+`amdgpu_in_reset()` is true and the new call is skipped.
+Record: [unload runs the new dequeue; suspend and reset do not]
+
+**Step 5.3.** Callees are GRBM select, HQD register read/write,
+`udelay`, and `srbm_mutex`. No allocation, no userspace ABI.
+Record: [MMIO teardown under the existing SRBM lock]
+
+**Step 5.4.** Reachable from module remove, PCI unbind, and the driver
+fini path. Not from a normal ioctl or a page fault. An unprivileged user
+cannot trigger it unless they can unbind the device.
+Record: [driver-unbind path, not a syscall hot path]
+
+**Step 5.5.** `mes_v11_0_kiq_hw_fini()` already dequeues the KIQ on SR-
+IOV unload. `mes_v12_0_kiq_hw_fini()` still does not. This patch only
+covers GFX 12.1. The same omission remains on GFX 12.0 and is out of
+scope for this commit.
+Record: [established MES 11 pattern; GFX 12.0 still lacks it; not part
+of this patch]
 
 ## Phase 6: This tree
 
-- **6.1** The tree is v7.3.6. The buggy code is present unchanged:
-  mixer_oss.c:1231-1282 and 1353-1354.
-- **6.2** `git apply --check` succeeds with a −2 line offset only.
-- **6.3** No equivalent fix is present. The sibling f0780cfa6acf7 is
-  already applied and does not cover this race.
+**Step 6.1.** `git describe HEAD` is `v7.3.6`. Makefile is `VERSION =
+7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. `mes_v12_1.c` is present.
+`mes_v12_1_kiq_hw_fini()` matches the pre-patch body exactly: scheduler
+dequeue, then `mes_v12_1_enable(adev, false, xcc_id)`, with no KIQ
+dequeue. `IP_VERSION(12, 1, 0)` selects `mes_v12_1_ip_block` and sets
+`enable_mes_kiq`. The bug is in this tree. The fix is not
+(`mes_v12_1_kiq_dequeue` does not exist).
+Record: [bug present in v7.3.6 since mes_v12_1 was added] [fix absent]
+
+**Step 6.2.** The hunk context (`mes_v12_1_kiq_dequeue_sched` ending,
+`mes_v12_1_kiq_setting` following, and the fini body) matches this file.
+No conflicting local edit.
+Record: [expected to apply cleanly]
+
+**Step 6.3.** No other commit in this file clears KIQ rptr/wptr on fini.
+Record: [no existing fix for this bug]
 
 ## Phase 7: Subsystem
 
-- **7.1** ALSA core OSS emulation. This is PERIPHERAL to IMPORTANT:
-  Debian builds it (`CONFIG_SND_MIXER_OSS=m` on this host), and legacy
-  apps and the module alias load it.
-- **7.2** The file is mature but has had active race hardening lately.
+**Step 7.1.** DRM amdgpu, GFX 12.1 MES. Important for users of that GPU,
+peripheral relative to the whole kernel.
+Record: [amdgpu driver] [IMPORTANT for GFX 12.1 systems, not core
+kernel]
+
+**Step 7.2.** `mes_v12_1.c` is actively changing in this tree (many
+commits after the initial import). The missing dequeue is original code,
+not a brand-new regression from last week.
+Record: [active driver, bug present since the IP block was added]
 
 ## Phase 8: Impact and risk
 
-- **8.1 Who is affected:** systems with `CONFIG_SND_MIXER_OSS` that have
-  any card with a default-mapped control such as "Master" or "PCM",
-  which is nearly all of them.
-- **8.2 Trigger:** a narrow window during card registration. The
-  reproducer needed instrumentation to widen it. A local user with mixer
-  device access can attempt it, for example by racing a USB audio
-  hotplug.
-- **8.3 Severity:** NULL-dereference Oops, panic with panic_on_oops.
-  HIGH.
-- **8.4 Risk/benefit:** very low risk (one line, existing lock, existing
-  lock order) against a kernel crash prevented.
+**Step 8.1.** Only GPUs whose GC IP is 12.1.0. Other AMD GPUs use
+`mes_v11_0` or `mes_v12_0` and are unchanged.
+Record: [driver-specific, GFX 12.1 only]
+
+**Step 8.2.** Trigger is driver unload or PCI unbind while not in
+suspend and not in GPU reset: `rmmod`, rebind, driver reload. Ordinary
+drawing, suspend, and reset do not take the new path. Not triggerable by
+an unprivileged process that cannot unbind the device.
+Record: [unbind/reload] [uncommon compared with normal use, but a real
+operational path] [not an unprivileged syscall trigger]
+
+**Step 8.3.** The KIQ stays `CP_HQD_ACTIVE` with pointers into a ring
+that `sw_fini` then frees. The next load programs a new queue base and
+sets ACTIVE again without writing rptr/wptr. That is a GPU-side stale
+pointer across rebind: failed reload, GPU hang, or the command processor
+touching freed ring memory. Not a host oops on the steady-state desktop
+path.
+Record: [stale GPU queue / possible hang or bad DMA on reload] [HIGH for
+the reload path, none for steady state]
+
+**Step 8.4.** Benefit is real for anyone who reloads amdgpu on GFX 12.1,
+which 7.3.y already supports. Risk is a bounded MMIO sequence copied
+from the function next to it, skipped for suspend and reset. Benefit
+outweighs risk.
+Record: [benefit: high on the broken path, none otherwise] [risk: low]
+[favorable]
 
 ## Phase 9: Synthesis
 
-- **For:** a real NULL-dereference Oops with a KASAN trace; a one-line
-  fix using an existing lock and existing lock order; maintainer-
-  applied; applies cleanly; the companion fix is already in this tree.
-- **Against:** the race window is narrow and was hit only with
-  instrumentation. No field report.
-- **Stable rules:**
-  1. Obviously correct: PASS.
-  2. Real bug: PASS (reproduced oops).
-  3. Important: PASS (kernel crash).
-  4. Small: PASS (+1 line).
-  5. No new features: PASS.
-  6. Applies to the local tree: PASS.
-- **Exception category:** none needed.
+**Step 9.1.** For: the bug is visible in this tree; init never clears
+the live KIQ pointers; fini never deactivates that queue; the ring is
+freed afterward; the fix matches existing MES dequeue code; maintainer
+submitted it; it applies as-is; suspend and reset are explicitly
+excluded. Against: no public reproducer or Tested-by; only one GPU
+generation; only the unbind path; GFX 12.0 has the same hole and this
+patch does not fix it. Unresolved: upstream SHA not retrieved; no
+stable-list thread; no independent test report.
 
-## Verification
+**Step 9.2.** Stable-rules checklist:
+1. Obviously correct and tested? PASS. Same register sequence as the in-
+   file scheduler dequeue, maintainer sign-off. No separate Tested-by.
+2. Fixes a real bug that affects users? PASS. Reload on GFX 12.1 leaves
+   the KIQ mapped. That hardware is supported in 7.3.6.
+3. Important issue? PASS. Stale active queue and ring pointers across
+   unbind, with the ring freed afterward. Hang or bad GPU DMA on reload,
+   not a cosmetic warning.
+4. Small and contained? PASS. One function, one call site, one file.
+5. No new features or APIs? PASS.
+6. Can apply to this tree? PASS. Context matches; required symbols
+   exist.
 
-- [Phase 1] Read the full message and tags. No Fixes or Reported-by.
-  KASAN trace present. Maintainer SoB from Takashi Iwai.
-- [Phase 2] Read `snd_mixer_oss_get_volume1()` (mixer_oss.c:584-608): it
-  dereferences `private_data` with no NULL check. Read
-  `snd_mixer_oss_build_input()`: `get_volume` is assigned before
-  `private_data`.
-- [Phase 2] Confirmed every slot reader takes `reg_mutex`
-  (mixer_oss.c:131-286). Confirmed proc_write calls `build_input` under
-  `reg_mutex` (mixer_oss.c:1177).
-- [Phase 3] `git blame`: the build ordering is from 1da177e4c3f41.
-  411cef6adfb38 added reader locking in the v5.16 cycle.
-- [Phase 3] `git log origin/master`: upstream commit is 7f21312381fee.
-  Its sibling f0780cfa6acf7 is in 7.3.6 as 5980084343643.
-- [Phase 4] `b4 dig -a`: single v1. Thread mbox shows Takashi "Applied
-  to for-next", with no objections.
-- [Phase 5] `grep` in init.c: `mixer_oss_notify_mutex` is only taken in
-  notify and set_notify. `snd_card_register()` calls notify without
-  holding `controls_rwsem` or any `reg_mutex`.
-- [Phase 6] `git describe`: v7.3.6. `git apply --check`: clean, offset
-  −2.
-- [Phase 8] `/boot/config`: `CONFIG_SND_MIXER_OSS=m` on this Debian
-  host.
-- UNVERIFIED: whether the race can be hit on real hardware without
-  instrumentation. The lore web search returned 403, so I could not look
-  for other reports or stable discussion.
+**Step 9.3.** Not a device-ID, quirk, DT, build, or documentation
+exception. It qualifies as a normal bug fix.
+
+**Step 9.4.** Backport it to this tree. The 7.3.6 MES 12.1 fini path
+never unmaps the KIQ, and this patch adds only that missing teardown.
+
+Verification:
+- [Phase 1] Parsed subject and body. Tags are Mukul Joshi SOB, Michael
+  Chen Reviewed-by, Alex Deucher SOB. No Fixes, Reported-by, Tested-by,
+  Link, or Cc: stable.
+- [Phase 2] Read `mes_v12_1_kiq_hw_fini()` at lines 1825–1843 and
+  `mes_v12_1_kiq_dequeue_sched()` at 1702–1738. Confirmed no KIQ
+  dequeue. Read `mes_v12_1_queue_init_register()` at 1371–1431: writes
+  PQ base and `CP_HQD_ACTIVE`, does not write `CP_HQD_PQ_RPTR` or WPTR.
+  MQD zeroes those fields at lines 1289–1291 but they are not programmed
+  into the live registers.
+- [Phase 3] `git blame -L 1825,1843` is `e220edf2d6fd6d`. `git merge-
+  base --is-ancestor` of that commit against HEAD succeeded. `git show
+  -s e220edf2d6fd6d` is the initial mes_v12_1 import (2025-12-08). `git
+  log --grep='stale rptr' -- mes_v12_1.c` empty. `9eb28ac1a25a2` is the
+  MES 11 SR-IOV KIQ dequeue precedent and is in this tree.
+- [Phase 3] Registers `regCP_HQD_DEQUEUE_REQUEST` and friends exist in
+  `gc_12_1_0_offset.h`. `AMDGPU_MES_KIQ_PIPE` is pipe 1 in
+  `amdgpu_mes.h`. `amdgpu_in_reset()` and `adev->in_suspend` exist.
+  `soc_v1_0_grbm_select()` exists.
+- [Phase 4] Commit is not in this tree, so `b4 dig` was not run.
+  Upstream SHA not retrieved (GitLab search returned 401). Original
+  email fetched from mail-archive msg149461 (2026-08-21); diff matches
+  the candidate. Listed in the drm-next-7.4 pull of 2026-09-10.
+  lore.kernel.org/stable query returned 404.
+- [Phase 5] Call chain: `gfx_v12_1_xcc_fini()` line 3170 calls
+  `amdgpu_mes_kiq_hw_fini` only if `!adev->no_hw_access`.
+  `amdgpu_device_suspend()` sets `in_suspend` at line 4547 before
+  `ip_suspend_phase2`. `amdgpu_device_lock_reset_domain()` sets
+  `in_gpu_reset` before `amdgpu_device_pre_asic_reset()` calls
+  `amdgpu_device_ip_suspend()`. Unload calls `amdgpu_ip_block_hw_fini()`
+  from `amdgpu_device_ip_fini_early()` with neither flag set.
+- [Phase 6] `git describe HEAD` is `v7.3.6`. Makefile
+  VERSION/PATCHLEVEL/SUBLEVEL are 7/3/6. Grep shows
+  `mes_v12_1_kiq_dequeue` does not exist; only
+  `mes_v12_1_kiq_dequeue_sched`. Discovery selects this IP block for
+  `IP_VERSION(12, 1, 0)`.
+- [Phase 8] `AMDGPU_MAX_USEC_TIMEOUT` is 100 ms (`amdgpu.h`). Failure
+  mode is stale active KIQ across unbind, inferred from the fini/init
+  code and the commit text. No public crash report was found.
+- UNVERIFIED: exact upstream commit SHA; whether anyone on the stable
+  list discussed it; a named product string for GC 12.1.0; an
+  independent runtime test of the patch. None of those change the code-
+  level conclusion.
 
 **YES**
 
- sound/core/oss/mixer_oss.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/gpu/drm/amd/amdgpu/mes_v12_1.c | 32 ++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
-diff --git a/sound/core/oss/mixer_oss.c b/sound/core/oss/mixer_oss.c
-index c3f53eb64f92d..a51bc68473e63 100644
---- a/sound/core/oss/mixer_oss.c
-+++ b/sound/core/oss/mixer_oss.c
-@@ -1272,6 +1272,7 @@ static void snd_mixer_oss_build(struct snd_mixer_oss *mixer)
- 	};
- 	unsigned int idx;
- 	
-+	guard(mutex)(&mixer->reg_mutex);
- 	for (idx = 0; idx < ARRAY_SIZE(table); idx++)
- 		snd_mixer_oss_build_input(mixer, &table[idx], 0, 0);
- 	if (mixer->mask_recsrc) {
+diff --git a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c b/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
+index 86faa64a7c6a1..fc1ca084e4f93 100644
+--- a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
++++ b/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
+@@ -1732,6 +1732,34 @@ static void mes_v12_1_kiq_dequeue_sched(struct amdgpu_device *adev,
+ 	adev->mes.ring[MES_PIPE_INST(xcc_id, 0)].sched.ready = false;
+ }
+ 
++static void mes_v12_1_kiq_dequeue(struct amdgpu_device *adev, int xcc_id)
++{
++	int i;
++
++	mutex_lock(&adev->srbm_mutex);
++	soc_v1_0_grbm_select(adev, 3, AMDGPU_MES_KIQ_PIPE, 0, 0,
++			     GET_INST(GC, xcc_id));
++
++	/* disable the queue if it's active */
++	if (RREG32_SOC15(GC, GET_INST(GC, xcc_id), regCP_HQD_ACTIVE) & 1) {
++		WREG32_SOC15(GC, GET_INST(GC, xcc_id), regCP_HQD_DEQUEUE_REQUEST, 1);
++		for (i = 0; i < adev->usec_timeout; i++) {
++			if (!(RREG32_SOC15(GC, GET_INST(GC, xcc_id), regCP_HQD_ACTIVE) & 1))
++				break;
++			udelay(1);
++		}
++		WREG32_SOC15(GC, GET_INST(GC, xcc_id), regCP_HQD_DEQUEUE_REQUEST, 0);
++	}
++
++	WREG32_SOC15(GC, GET_INST(GC, xcc_id), regCP_HQD_PQ_DOORBELL_CONTROL, 0);
++	WREG32_SOC15(GC, GET_INST(GC, xcc_id), regCP_HQD_PQ_WPTR_LO, 0);
++	WREG32_SOC15(GC, GET_INST(GC, xcc_id), regCP_HQD_PQ_WPTR_HI, 0);
++	WREG32_SOC15(GC, GET_INST(GC, xcc_id), regCP_HQD_PQ_RPTR, 0);
++
++	soc_v1_0_grbm_select(adev, 0, 0, 0, 0, GET_INST(GC, xcc_id));
++	mutex_unlock(&adev->srbm_mutex);
++}
++
+ static void mes_v12_1_kiq_setting(struct amdgpu_ring *ring, int xcc_id)
+ {
+ 	uint32_t tmp;
+@@ -1832,6 +1860,10 @@ static int mes_v12_1_kiq_hw_fini(struct amdgpu_device *adev, uint32_t xcc_id)
+ 		adev->mes.ring[inst].sched.ready = false;
+ 	}
+ 
++	/* dequeue KIQ HQD on unbind to clear stale rptr/wptr on rebind */
++	if (!amdgpu_in_reset(adev) && !adev->in_suspend)
++		mes_v12_1_kiq_dequeue(adev, xcc_id);
++
+ 	mes_v12_1_enable(adev, false, xcc_id);
+ 
+ 	return 0;
 -- 
 2.53.0
 
