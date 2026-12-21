@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874851;
-	b=1++zoa6Hcv7FbxMIe/ITqBNQ1VBUI05F+24BDGlilR/rUocm5/q6Tpw2iG0MRp30Xmd8
-	 ryyrgSZ/QrS/+AmjirUjoL+Y98H54qjgHlH1iYEWZVFZY96xav+EiKUlvJxoF0G8p8G/5
-	 /pTbqZZb+vJ00K2n8HKdkSFnlcVLB0SXb8t53N7xWCPPk5WHe2ZtUMYbh4UjoQPKk6nbM
-	 x5/8fBe/tm3QHxidGSMFYZex3tc3LtuqZ44U126CT/am0Yjs48ttF9nGaqpQZnd8ESxgD
-	 dawFBMQSe66N5sBISQtY45yB6HF0bpQzTL7vcmy9LW5v5tj3aDMERdwolrX3g26RmSQ==
+	t=1797874853;
+	b=bb4BkPNxYf4ktZaRTfnFxvetynSIlOxDqhs4K0LipRoe95QfpmtiutoS+o3y5uiFDGK4
+	 jx0+EBiUhi4/wDLUaiaDr0KA0ix/vq6CFaHbF9uprIBhm+gCGEDj/jKsb4YE9Ev4lcxVR
+	 JgOjiesu2qn0A7fBqxIidP7vyciiaCADJouu5C7umo1e4mpsXny0M7O000iRI29BUegbv
+	 iDuTdnVUlqUAND4GqmWNP8TEUbeMbdoL0ib3iGKtviSAH2wdjgnCkVzo4QGsjPTU+Qv7T
+	 U7HPVQEhlcvoagaoTFKWcslCZIHa2tgZUncAMjHoG6iNTAEWPiG0OIi1VqyQ+RYgxHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874851;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874853;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=mUueYD/bnjKvy5+z71PQOmcLQHJjGM8KBmSuKq0w3cI=;
-	b=KTr6epGEnM1MEEqvpmuVSbHizyoA9zPRCs6fpyQoQlPSdydaxqAJ4yt29Ja9aietVt/h
-	 /bDAf7w70l/G2q7jByBAxqY7NbAfD/4LptDdFue/nn5qNDXJaRYT5+iKF92uAcG962FU2
-	 UMrh8TWsZJD/QVkd8hMKNbjkZaQKGQ2IRf8sWM8WOfGoUk77cXuDJox9Mf4yhWYaAu9dV
-	 YvCIvkJXitCKBQXpBUGlRpz+eI0E4KCTHijRAkMGls/th6kp6jg3DBAENQ/Z5yqNOH5bS
-	 znUDOx/q20DY0FNu7xvojEG5L7XTpH3hnnsaECdyOwFPZ0RyzksdnIhIetQwLhF/08g==
+	bh=mW9D6v7TiEsTEP0/e0/dAZn6PqRSPBNGqu5VksAWnpE=;
+	b=KhDiV1Rqrq+lrXudsBFXLjA+KXgWi6BRyxdhvy3O05xRoXfeQ/WtuHFKuKSNmQ3wSPvE
+	 4imqAJVVcc0zez45t8v68wniczgE7m0rJKlMRGqKvFneT4ysJYokmOPB/xJc+91ecNwhD
+	 DKNLXk2nB0566cRRRMgMEtEAVASgARbUpjp/yIQq+s/qyR/HbZ9rMbnffCWgPX8jKN8co
+	 pD5W8mMszb2G7SPkHSt+LTdOlZ/On9Vc5Bj86qLNSwhR9LwHtPXL32rcG5VwRHr9aHe2W
+	 2Qlb9NJJy5NQSS4sC+WEFY+gLxHR15GaTXvFguKW9GLGf8W3rKSuzHJ0NWStSxBAEQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H9ovc64k;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B9oQZhic;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9F5F60BE728;
-	Mon, 21 Dec 2026 17:40:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5718A60BE4D1;
+	Mon, 21 Dec 2026 17:40:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H9ovc64k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88CE41F000DB;
-	Mon, 21 Dec 2026 17:40:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B9oQZhic
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 291281F008B4;
+	Mon, 21 Dec 2026 17:40:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874851;
-	bh=mUueYD/bnjKvy5+z71PQOmcLQHJjGM8KBmSuKq0w3cI=;
+	s=k20260515; t=1797874853;
+	bh=mW9D6v7TiEsTEP0/e0/dAZn6PqRSPBNGqu5VksAWnpE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=H9ovc64kvun9CvKz74GkcuRzQDrMpQSdZtIKQF1chSmZbz0/z6cB4+gIkn5SQzk8d
-	 mU6sq5O9IGUnazmZ1ou+3S9qvMu5yh456QdYouviMcE5fnXNbPJzNwo4VgL63VEtrl
-	 T6Yc/iaeyW9yXQQ9PRaUTMZrJBqs5/3s5uD+gqKj47BfbfDIrMt1m04yS0ECt+kaXe
-	 UGfz57mUe0ex4iyeS8eCoEt3fKNUj5PG3nkcHyxSY8oXtJpp8u9TWY2yY2Q/2mMMkA
-	 UE+9CFo9Or1L8GprRMxl9OC3KQazDJu0bbPW1doMDj22pvQfjXTlFP2faiyYJfAc/z
-	 9s61iZ+vPEZ8g==
+	b=B9oQZhicKbN4C3BkgkSTPw2N6ZGOYSOT73EsXmeEPaGjNsLwp3aTtZVjlPYvmFA/m
+	 jq01Ov3vn/8SvIo2WscQoSm6PA6+9gHtaviEWgP+qMZjBLDTLsdWMM36Hq52pr8wso
+	 /DewRzSuCvTh2aT+VHvdVWNAO3NjZNckEisfxn+2r765lmA0qJ5GWkYc0jGus0pFBq
+	 Bnc0kogYCqdN6KcJ3WuCgaIkzXhbCvUmHtCFpxBFIf20ZRb96yvlzP+fCtOTI/HHmo
+	 hL3nWff+UQvoooAdbF8lv5A9tALLhR8l+Mmy9fko15FaTTU9aYKWLTk0TznymZcgpA
+	 uKu3D201dfwKg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Christian Brauner <brauner@kernel.org>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Oleg Nesterov <oleg@redhat.com>,
+Cc: Haikun Zhou <zhouhaikun5@huaqin.corp-partner.google.com>,
+	Douglas Anderson <dianders@chromium.org>,
 	Sasha Levin <sashal@kernel.org>,
-	sfrench@samba.org,
-	linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org,
+	thierry.reding@gmail.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] smb: prevent TIF_NOTIFY_SIGNAL from interrupting
-Date: Mon, 21 Dec 2026 12:03:33 -0500
-Message-ID: <20261221171316.1184659-898-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] drm/panel-edp: Support NV140WU2-M70 edp panel
+Date: Mon, 21 Dec 2026 12:03:34 -0500
+Message-ID: <20261221171316.1184659-899-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,388 +72,224 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Christian Brauner <brauner@kernel.org>
+From: Haikun Zhou <zhouhaikun5@huaqin.corp-partner.google.com>
 
-[ Upstream commit d0ae35565f5d588b5912e0a5355ada4ca72d2c02 ]
+[ Upstream commit 37b346eab23aead52d17a8fa687056bfc651a416 ]
 
-smb blocks every signal during some sends:
+NV140WU2-M70 raw edid:
+00 ff ff ff ff ff ff 00 09 e5 ae 38 00 00 00 00
+14 24 01 04 a5 1e 13 78 07 7a 95 97 5d 59 95 29
+20 50 54 00 00 00 01 01 01 01 01 01 01 01 01 01
+01 01 01 01 01 01 24 31 80 a0 70 b0 3c 40 30 20
+36 00 2d bc 10 00 00 1a 00 00 00 fd 00 28 3c 4c
+4c 10 01 0a 20 20 20 20 20 20 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc
+00 4e 56 31 34 30 57 55 32 2d 4d 37 30 0a 01 35
 
-	sigfillset(&mask);
-	sigprocmask(SIG_BLOCK, &mask, &oldmask);
+70 20 79 02 00 20 00 0c 9a 0e 00 ae 38 00 00 00
+00 14 1a 00 21 01 1d c8 0b 5d 07 80 07 b0 04 88
+74 b9 5d 99 85 95 97 42 20 02 35 54 b0 5c b0 5c
+66 32 12 78 22 00 14 3f 66 02 85 7f 07 9f 00 2f
+00 1f 00 af 04 3b 00 02 00 05 00 81 00 15 74 1a
+00 00 03 01 28 3c 00 00 53 42 53 42 3c 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 8d 90
 
-An incomplete or partial send would cause the connection to become out
-of sync. That in turn would cause the session to be torn down and
-reconnected.
-
-In commit 00be6f26a2a7 ("smb: client: transport: avoid reconnects
-triggered by pending task work") smb hand-rolled its own solution. Have
-it use the new no_notify_signal_save() critical section instead.
-
-This stops io_uring from cancelling a send in flight but that's just
-like it is today and it is bounded by sk_sndtimeo at around 15s.
-
-Link: https://patch.msgid.link/20260824-work-tif_notify_signal-v2-4-6609e42b3157@kernel.org
-Acked-by: Paulo Alcantara <pc@manguebit.org>
-Reviewed-by: Oleg Nesterov <oleg@redhat.com>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Signed-off-by: Haikun Zhou <zhouhaikun5@huaqin.corp-partner.google.com>
+Reviewed-by: Douglas Anderson <dianders@chromium.org>
+Signed-off-by: Douglas Anderson <dianders@chromium.org>
+Link: https://patch.msgid.link/20260930063856.183763-1-zhouhaikun5@huaqin.corp-partner.google.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The SMB send path in this 7.3.6 tree still aborts a blocking send when
-`TIF_NOTIFY_SIGNAL` is set. The new critical section stops that abort,
-and the helper it needs is already present.
+This is a one-line panel ID addition. It should go into this tree
+(v7.3.6), but it needs `45c7da8b15f67` ("drm/panel-edp: Add BOE
+NV140FHM-T0A") applied first. Without that commit the patch does not
+apply. With it, both apply at fuzz 0.
 
-## Phase 1: Commit message forensics
+## Phase 1: Commit message
 
-**Step 1.1**
-Record: [smb] [prevent] `TIF_NOTIFY_SIGNAL` from interrupting an SMB
-send that has already blocked every real signal.
+- **1.1 Subject:** Record: [drm/panel-edp] [Support] adds a table entry
+  so the BOE NV140WU2-M70 eDP panel is recognised.
+- **1.2 Tags:** Record:
+  - Signed-off-by Haikun Zhou (Huaqin, a Google corp-partner ODM, so
+    most likely a Chromebook).
+  - Reviewed-by and Signed-off-by Douglas Anderson (panel-edp
+    maintainer, who applied it to drm-misc-next).
+  - Link to the patch.msgid.link thread.
+  - No Fixes:, Reported-by, Tested-by or Cc: stable.
+- **1.3 Body:** Record: only the panel's raw EDID. Vendor bytes `09 e5`
+  decode to "BOE", product `ae 38` is 0x38ae, and the name descriptor
+  reads "NV140WU2-M70". No symptom is described.
+- **1.4 Hidden fix:** Record: this is a hardware-enablement table entry,
+  the panel-edp equivalent of a device ID. What happens without it is
+  covered in Phase 2.
 
-**Step 1.2**
-Record: Link `https://patch.msgid.link/20260824-work-
-tif_notify_signal-v2-4-6609e42b3157@kernel.org` (series v2, patch 4/5).
-Acked-by Paulo Alcantara. Reviewed-by Oleg Nesterov. Signed-off-by
-Christian Brauner. No Fixes:, no Reported-by, no Tested-by, no Cc:
-stable on this patch. Sibling patches 1, 2, and 5 in the same series do
-carry Cc: stable. Absence of that tag is not treated as a reason to
-reject.
+## Phase 2: Diff
 
-**Step 1.3**
-Record: SMB fills the signal mask around `smb_send_kvec()` because a
-partial send desynchronizes the framing and the client tears the session
-down and reconnects. Commit `00be6f26a2a7` papered over
-`TIF_NOTIFY_SIGNAL` by retrying `-EINTR` when task work was pending.
-This patch replaces that with `no_notify_signal_save()`. The author says
-io_uring still cannot cancel the in-flight send, and the wait stays
-bounded by the socket send timeout (the in-tree comment says about 15s;
-this tree sets `sk_sndtimeo` to `5 * HZ`, and a blocking send retries 3
-times).
-
-**Step 1.4**
-Record: Yes, this is a real fix written as a conversion. The hand-rolled
-retry does not stop `signal_pending()` inside the TCP wait, so the send
-still fails and the session is still dropped.
-
-## Phase 2: Diff analysis
-
-**Step 2.1**
-Record: One file, `fs/smb/client/transport.c`, +4/−9. Function modified:
-`smb_send_kvec()`. Drops `#include <linux/task_work.h>`. Single-file
-surgical change. `git apply --check` of upstream `d0ae35565f5d` succeeds
-(hunk offset −1).
-
-**Step 2.2**
-Record: Before, `sock_sendmsg()` runs with only
-`sigprocmask(SIG_BLOCK)`, and `-EINTR` is retried only when
-`task_work_pending(current)` is true, at most 3 times on a blocking
-socket with `msleep(2)` then `msleep(4)`. After,
-`scoped_guard(no_notify_signal)` wraps `sock_sendmsg()`, and only
-`-EAGAIN` is retried. Real `-EINTR` returns immediately.
-
-**Step 2.3**
-Record: Logic / signal-correctness fix. `signal_pending()` in this tree
-already ignores `TIF_NOTIFY_SIGNAL` while `PF_NO_NOTIFY_SIGNAL` is set.
-`sk_stream_wait_memory()` returns `-EINTR` immediately when
-`signal_pending()` is true, before it sleeps. `sock_intr_errno()`
-returns `-EINTR` because the CIFS send timeout is `5 * HZ`, not
-`MAX_SCHEDULE_TIMEOUT`. The old check therefore sees that `-EINTR`, but:
-
-- `klp_send_signals()` calls `set_notify_signal()` without queueing task
-  work, so `task_work_pending()` is false and the retry does not run.
-- When task work is pending, each retry still returns at once because
-  the flag stays set. The 5-second wait never happens.
-- `__smb_send_rqst()` then does `if (signal_pending(current) &&
-  total_len != send_length) rc = -ERESTARTSYS`. `-ERESTARTSYS` is −512,
-  which is neither `-EINTR` nor `-EAGAIN`, so the function logs `Error
-  -512` and calls `cifs_signal_cifsd_for_reconnect()`. That is the
-  failure `00be6f26a2a7` described.
-
-The guard makes the wait actually sleep until buffer space appears or
-`sk_sndtimeo` expires. A completed send leaves `total_len ==
-send_length`, so that reconnect check does not fire. `TIF_SIGPENDING` is
-unchanged, so a real signal still interrupts.
-
-**Step 2.4**
-Record: Obviously correct, same pattern as the coredump and pid-
-namespace guards already in this tree. No new lock. The flag is restored
-by the guard destructor. Worst case, io_uring task work on this task
-waits out the existing send timeout instead of killing the SMB session.
-Low regression risk.
+- **2.1 Inventory:** Record: `drivers/gpu/drm/panel/panel-edp.c`, +1/-0,
+  one entry in the `edp_panels[]` table. Single-line, surgical.
+- **2.2 Before/after:** Record:
+  - **Before:** `generic_edp_panel_probe()` finds no table match for
+    this panel. It fires `WARN_ON(!panel->detected_panel)` and prints
+    "Unknown panel BOE 0x38ae, using conservative timings".
+    `panel_edp_set_conservative_timings()` then sets unprepare to 2000
+    ms and enable to 200 ms.
+  - **After:** the panel is detected and uses `delay_200_500_e50`
+    (hpd_absent 200, unprepare 500, enable 50).
+- **2.3 Category:** Record: hardware ID / quirk table entry. Without it,
+  every boot on this panel produces a WARN splat (which also becomes a
+  panic if `panic_on_warn` is set). Panel power sequencing also runs
+  with the unoptimised conservative delays.
+- **2.4 Quality:** Record: obviously correct. It is a static table entry
+  keyed on a unique panel ID, it reuses an existing delay struct, and it
+  cannot affect any other panel. Regression risk is close to zero.
 
 ## Phase 3: Git history
 
-**Step 3.1**
-Record: The retry was added by `00be6f26a2a7` (Fiona Ebner, 2025-09-15,
-committed in this tree 2025-10-01). `signal_pending()` has treated
-`TIF_NOTIFY_SIGNAL` as a pending signal since `12db8b690010` (2020).
-`sk_sndtimeo = 5 * HZ` is set in `fs/smb/client/connect.c`.
-
-**Step 3.2**
-Record: No Fixes: tag. The commit it names, `00be6f26a2a7`, is an
-ancestor of HEAD. Its message reports QEMU on CIFS with io_uring: `CIFS:
-VFS: ... Error -512 sending data on socket to server`, because
-`sk_stream_wait_memory()` returns `-EINTR` while signals are masked.
-
-**Step 3.3**
-Record: Recent `transport.c` history is unrelated SMB client fixes. No
-later local fix replaces this one. Upstream order on top of 7.3-rc1 is
-signal helper `22b7f491be8f`, coredump `a58d647acfdc`, selftest
-`7ac8d57a436c`, this patch `d0ae35565f5d`, pid namespace `5c0985dd3c32`.
-`d0ae35565f5d` is not an ancestor of HEAD.
-
-**Step 3.4**
-Record: Christian Brauner wrote the series. Paulo Alcantara acked the
-SMB patch. Steve French was on the original recipients. Oleg Nesterov
-reviewed it. Not part of a multi-patch SMB bug series; the only
-prerequisite is the signal helper.
-
-**Step 3.5**
-Record: Depends on `no_notify_signal_save()` /
-`scoped_guard(no_notify_signal)` / `PF_NO_NOTIFY_SIGNAL`. Those landed
-here as `f750c60b24ee` (upstream `22b7f491be8f`, 2026-10-30). The
-selftest patch is not required. Applies on its own.
+- **3.1 Blame:** Record: the WARN_ON fallback comes from
+  `6ed19359d6bd62` (Douglas Anderson, 2022). The table and the generic
+  probe have been in the tree since about v5.18.
+- **3.2 Fixes: tag:** Record: none; not applicable to a table entry.
+- **3.3 File history:** Record: upstream (origin/master), the previous
+  panel-edp commit before this one is `8a43738e56d9e`, and before that
+  `45c7da8b15f67`, which adds the BOE 0x38ea entry right after the line
+  this patch's hunk inserts at. `45c7da8b15f67` (next-20260911) is not
+  in this tree, so the patch's context does not match here.
+- **3.4 Author:** Record: an ODM contributor; the committer is the
+  subsystem maintainer.
+- **3.5 Dependencies:** Record: there is no functional dependency.
+  `EDP_PANEL_ENTRY` and `delay_200_500_e50` both exist in v7.3.6. The
+  only dependency is on context: `45c7da8b15f67`, which is itself a one-
+  line panel ID addition.
 
 ## Phase 4: Mailing list
 
-**Step 4.1**
-Record: `b4 dig` matched `[PATCH v2 4/5]` at
-`https://patch.msgid.link/20260824-work-
-tif_notify_signal-v2-4-6609e42b3157@kernel.org`. v1 (2026-08-18) was the
-signal helper only; v2 (2026-08-24) added this SMB patch and is what was
-committed. Oleg’s only remark was an offtopic note that `sigprocmask()`
-in `__smb_send_rqst()` does not clear `TIF_SIGPENDING`. No NAK. No
-reviewer added Cc: stable on this patch. Cover letter subject: stop
-`TIF_NOTIFY_SIGNAL` from interrupting work that cannot be restarted. It
-names io_uring, livepatch, bpf task work, and landlock as sources of the
-bit.
+- **4.1 Thread:** Record: `b4 dig` found a single v1 at https://patch.ms
+  gid.link/20260930063856.183763-1-zhouhaikun5@huaqin.corp-
+  partner.google.com. Doug Anderson replied "Pushed to drm-misc-next"
+  with this commit. There were no objections and no NAKs.
+- **4.2 Reviewers:** Record: dri-devel, Neil Armstrong, Sam Ravnborg,
+  Daniel Vetter and Dave Airlie were on Cc. The maintainer reviewed it.
+- **4.3 Bug report:** Record: none; this is a new-hardware enablement
+  entry.
+- **4.4 Series:** Record: standalone single patch.
+- **4.5 Stable discussion:** Record: none found. Neither this commit nor
+  `45c7da8b15f67` is in `~/stable-queue/queue-7.3` or the 7.3.*
+  releases.
 
-**Step 4.2**
-Record: Recipients included Oleg Nesterov, Jens Axboe, Steve French,
-Paulo Alcantara, linux-cifs, linux-fsdevel. Signal and SMB maintainers
-were on the thread. Oleg reviewed; Paulo acked.
+## Phase 5: Code semantics
 
-**Step 4.3**
-Record: No new bug tracker link. The user-visible failure is the one in
-`00be6f26a2a7`: CIFS `Error -512` and a reconnect when the same task
-uses io_uring. Proxmox/QEMU was the reported case.
+- **5.1 Functions:** Record: none modified; only the `edp_panels[]` data
+  table changes.
+- **5.2–5.4 Callers and reachability:** Record: `find_edp_panel()` is
+  called from `generic_edp_panel_probe()`, which runs at probe for every
+  `edp-panel` compatible device. The path runs on every boot of any
+  machine that has this panel.
+- **5.5 Similar patterns:** Record: there are dozens of identical
+  entries. Panel-edp ID additions are routinely taken into stable.
 
-**Step 4.4**
-Record: Patches 1, 2, and 5 are already backported here (`f750c60b24ee`,
-`2f22342b9f4c`, `f46cd8241d9b`). Patch 3 is a selftest and is not
-needed. This patch is the missing functional piece for SMB.
+## Phase 6: This tree (v7.3.6)
 
-**Step 4.5**
-Record: The patch itself was not sent to stable. Lore stable search from
-this environment returned HTTP 403, so a separate stable-list thread was
-not read. Nothing in the v2 thread says to keep it out of stable.
-
-## Phase 5: Code paths
-
-**Step 5.1**
-Record: `smb_send_kvec()` only.
-
-**Step 5.2**
-Record: Callers are `__smb_send_rqst()` (three sites: RFC1002 marker,
-SMB iov, and the extra iterator) and the RFC1002 session setup in
-`fs/smb/client/connect.c`. `__smb_send_rqst()` is reached from
-`smb_send_rqst()` for ordinary and encrypted compounds, and from SMB1
-via `smb1ops.c`. Those are normal CIFS write/request paths, not init-
-only code.
-
-**Step 5.3**
-Record: `sock_sendmsg()` → TCP `sk_stream_wait_memory()` →
-`signal_pending()`. The guard only sets and restores
-`PF_NO_NOTIFY_SIGNAL`.
-
-**Step 5.4**
-Record: Reachable from any task issuing SMB I/O. The reported trigger is
-that same task also having `TIF_NOTIFY_SIGNAL` raised (io_uring
-completions, or livepatch’s fake signal). Unprivileged users who can do
-both can hit it. Not a privilege boundary bug.
-
-**Step 5.5**
-Record: The same guard is already used in `fs/coredump.c` and
-`kernel/pid_namespace.c` in this tree. No other SMB send loop still has
-the `task_work_pending()` special case; `transport.c` is the only hit.
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: HEAD is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`,
-2026-11-23). The buggy `smb_send_kvec()` loop and the
-`__smb_send_rqst()` `signal_pending()` check are both present. The
-helper they need is present. The bug predates this branch.
-
-**Step 6.2**
-Record: Clean apply. `git apply --check` succeeded with a one-line
-context offset. `scoped_guard(no_notify_signal)` is supported by
-`DEFINE_LOCK_GUARD_0(no_notify_signal)` already in
-`include/linux/sched/signal.h`.
-
-**Step 6.3**
-Record: `00be6f26a2a7` is the earlier, incomplete workaround and is
-already in this tree. No commit here switches SMB to `no_notify_signal`.
+- **6.1 Code present:** Record: the table, `delay_200_500_e50` (line
+  1787) and the BOE section (ending at 0x388c, line 2085) all exist.
+  0x38ae is absent.
+- **6.2 Apply:** Record:
+  - `git apply --check` fails on its own, and so does `patch` at the
+    default fuzz, because the 0x38ea line is missing.
+  - Applying `45c7da8b15f67` and then this commit to a copy of the file
+    both succeed at `--fuzz=0`, with entries in the correct sorted
+    order.
+  - Without the prerequisite, a trivial context adjustment would also
+    work.
+- **6.3 Related fixes:** Record: none; v7.3..HEAD has no panel-edp
+  commits.
 
 ## Phase 7: Subsystem
 
-**Step 7.1**
-Record: `fs/smb/client`, CIFS/SMB filesystem client. Important for
-anyone mounting SMB, not core VM/scheduler code.
-
-**Step 7.2**
-Record: Actively fixed (several client transport fixes on top of the
-2025 workaround). The signal behavior itself is long-standing.
+- **7.1 Subsystem:** Record: DRM panel driver, PERIPHERAL, affecting
+  machines with this specific panel (likely Chromebooks).
+- **7.2 Activity:** Record: very active, with frequent ID additions
+  upstream.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1**
-Record: Users of the in-tree CIFS client whose I/O task also gets
-`TIF_NOTIFY_SIGNAL`. Demonstrated with QEMU plus io_uring. Also
-livepatch’s `set_notify_signal()` with no task work queued, which the
-current `task_work_pending()` check never matches.
-
-**Step 8.2**
-Record: Trigger is a blocking SMB send that has to wait for socket
-memory while the bit is set. io_uring completions raise it from
-interrupt context and it stays set until the task returns toward
-userspace, so the wait loop sees it on every attempt. Common for that
-workload, not a boot-time path.
-
-**Step 8.3**
-Record: Failure is not an oops. It is a failed send, `Error -512`, and
-an SMB session reconnect (lost in-flight RPC, extra latency, extra load
-on the server). Severity HIGH.
-
-**Step 8.4**
-Record: Benefit is high for that workload: the send can finish instead
-of resetting the session. Risk is low: four lines, no API change, no new
-lock, timeout unchanged. io_uring task work on that task can be delayed
-for the existing send timeout; that is the behavior the signal mask was
-already trying to get.
+- **8.1 Who is affected:** Record: driver- and hardware-specific; only
+  systems with the BOE NV140WU2-M70.
+- **8.2 Trigger:** Record: every boot on that hardware. No user action
+  is needed.
+- **8.3 Severity:** Record: MEDIUM. There is a WARN backtrace on every
+  boot (a crash with `panic_on_warn`) and the panel runs with non-
+  optimal power-sequencing delays.
+- **8.4 Risk vs benefit:** Record: benefit is moderate for owners of the
+  hardware. Risk is essentially zero, since a unique ID key cannot match
+  any other panel. The ratio is clearly favourable.
 
 ## Phase 9: Synthesis
 
-**Step 9.1**
-For: user-visible session teardown that the 2025 workaround does not
-stop; the wait returns immediately; the caller still turns a leftover
-`TIF_NOTIFY_SIGNAL` into `-ERESTARTSYS` and reconnects; livepatch’s
-signal has no task work so the workaround ignores it; fix is tiny;
-helper and reviewers are already in place; patch applies.
-Against: author did not Cc stable and described the io_uring policy as
-unchanged; no new SMB selftest; a task can sit in the send for the
-existing timeout while notify-signal work is deferred.
-Unresolved: a direct stable-list archive search was blocked (HTTP 403).
+- **9.1 Evidence:**
+  - **For:** this is the device-ID/quirk exception category, a one-line
+    table entry, maintainer-reviewed. It removes a boot-time WARN and
+    the conservative timings.
+  - **Against:** it needs the one-line context prerequisite
+    `45c7da8b15f67`. The benefit is limited to one panel model.
+  - **Unresolved:** which shipping devices use this panel.
+- **9.2 Stable rules:**
+  1. Obviously correct and tested: PASS (maintainer-reviewed, trivial
+     data).
+  2. Fixes a real issue: PASS (WARN on every boot and unoptimised
+     timings on real hardware).
+  3. Important: PASS under the device-ID exception.
+  4. Small and contained: PASS (+1 line).
+  5. No new features or APIs: PASS (an ID entry for an existing driver).
+  6. Applies to this tree: PASS, with `45c7da8b15f67` first (verified at
+     fuzz 0).
+- **9.3 Exception category:** Record: yes, a hardware ID / quirk table
+  addition to an existing driver.
+- **9.4 Decision:** backport, together with `45c7da8b15f67`.
 
-**Step 9.2**
-1. Obviously correct and tested? PASS. Same helper as the two backports
-   already in 7.3.6, reviewed by Oleg and acked by Paulo. No dedicated
-   SMB test.
-2. Fixes a real bug that affects users? PASS. `Error -512` and
-   reconnect, still reachable with the in-tree workaround.
-3. Important? PASS. Session teardown and failed SMB I/O, not a cosmetic
-   errno.
-4. Small and contained? PASS. One function, net −5 lines.
-5. No new features or APIs? PASS. Uses an existing flag.
-6. Applies to this tree? PASS. Prerequisite `f750c60b24ee` is present;
-   `git apply --check` succeeded.
-
-**Step 9.3**
-Record: Not a device-id, quirk, DT, build, or documentation exception.
-It qualifies as a normal bug fix.
-
-**Step 9.4**
-Backport it to this 7.3.6 tree. The session is still torn down today
-when a blocking SMB send meets `TIF_NOTIFY_SIGNAL`. This makes
-`signal_pending()` ignore that bit for the duration of `sock_sendmsg()`,
-which is what lets the send finish.
-
-Verification:
-- [Phase 1] Parsed subject and tags from upstream `d0ae35565f5d`: Acked-
-  by Paulo Alcantara, Reviewed-by Oleg Nesterov, Link to v2 patch 4/5;
-  no Fixes, Reported-by, Tested-by, or Cc: stable.
-- [Phase 1] Body describes partial-send reconnect and replacement of
-  `00be6f26a2a7`.
-- [Phase 2] Diff is `fs/smb/client/transport.c` only, `smb_send_kvec()`,
-  +4/−9; drops `linux/task_work.h`.
-- [Phase 2] `git apply --check` of `d0ae35565f5d` succeeded, hunk at
-  line 170, offset −1.
-- [Phase 2] Read `signal_pending()` (`include/linux/sched/signal.h`):
-  `TIF_NOTIFY_SIGNAL` is ignored when `PF_NO_NOTIFY_SIGNAL` is set;
-  `TIF_SIGPENDING` is not.
-- [Phase 2] Read `sk_stream_wait_memory()`: `signal_pending()` returns
-  `-EINTR` via `sock_intr_errno()` before sleeping. `sock_intr_errno()`
-  yields `-EINTR` unless the timeout is `MAX_SCHEDULE_TIMEOUT`.
-- [Phase 2] Read `__smb_send_rqst()`: incomplete send plus
-  `signal_pending()` forces `-ERESTARTSYS`, then `rc < 0 && rc != -EINTR
-  && rc != -EAGAIN` logs and calls `cifs_signal_cifsd_for_reconnect()`.
-- [Phase 3] `git merge-base --is-ancestor 00be6f26a2a7 HEAD` is true.
-  Blame of the retry lines is that commit. Its message quotes `Error
-  -512` with QEMU/io_uring.
-- [Phase 3] `git merge-base --is-ancestor d0ae35565f5d HEAD` is false.
-  Upstream parents: `22b7f491be8f` → `a58d647acfdc` → `7ac8d57a436c` →
-  `d0ae35565f5d` → `5c0985dd3c32`, on top of 7.3-rc1.
-- [Phase 3] Helper in this tree is `f750c60b24ee`
-  (`PF_NO_NOTIFY_SIGNAL`, `no_notify_signal_save()`,
-  `DEFINE_LOCK_GUARD_0(no_notify_signal)`). `git describe HEAD` is
-  `v7.3.6`.
-- [Phase 4] `b4 dig -c d0ae35565f5d` found the v2 thread. `b4 dig -a`:
-  v1 was the helper only; v2 is the committed series. `b4 dig -w`: Oleg,
-  Jens Axboe, Steve French, Paulo, linux-cifs. Mbox: Oleg Reviewed-by
-  for patches 1–2 and 4–5, no NAK. Patches 1, 2, and 5 have Cc: stable;
-  patch 4 does not.
-- [Phase 4] UNVERIFIED: lore stable archive fetch returned HTTP 403, so
-  no separate stable-list discussion was read.
-- [Phase 5] Callers of `smb_send_kvec()`: three in `__smb_send_rqst()`,
-  one in `connect.c`. `task_work.h` is used only for the check this
-  patch removes.
-- [Phase 5] `klp_send_signals()` calls `set_notify_signal()` without
-  `task_work_add()`. `kthread_stop()` sets `TIF_NOTIFY_SIGNAL` directly.
-  `task_work_add(TWA_SIGNAL)` both queues work and sets the bit.
-- [Phase 6] `connect.c` sets `sk_sndtimeo = 5 * HZ`. Coredump and pid-
-  namespace already use `guard(no_notify_signal)`.
-- [Phase 8] Failure mode verified in code as `-ERESTARTSYS` (−512) plus
-  `cifs_signal_cifsd_for_reconnect()`, matching the 2025 report. Not an
-  oops.
+## Verification
+- [Phase 1] Decoded the EDID header: vendor BOE, product 0x38ae, name
+  descriptor "NV140WU2-M70".
+- [Phase 2] Read `generic_edp_panel_probe()` (lines 818–840): an unknown
+  panel triggers `WARN_ON` plus `panel_edp_set_conservative_timings()`
+  (unprepare 2000 ms, enable 200 ms).
+- [Phase 3] `git blame`: the WARN_ON path comes from `6ed19359d6bd62`
+  (2022).
+- [Phase 3] `git show 45c7da8b15f67`: BOE 0x38ea entry from
+  next-20260911; `git merge-base --is-ancestor` says it is not in this
+  tree.
+- [Phase 3] Upstream commit is `37b346eab23ae`, in next-20261001.
+- [Phase 4] `b4 dig -a`: only v1 exists. Saved the thread: maintainer
+  said "Pushed to drm-misc-next", no objections.
+- [Phase 6] `git describe HEAD`: v7.3.6.
+- [Phase 6] `git apply --check` and `patch --dry-run` fail standalone;
+  applying `45c7da8b15f67` then `37b346eab23ae` at `--fuzz=0` to a copy
+  of the file succeeds.
+- [Phase 6] `grep` of `~/stable-queue` (queue-7.3 and the 7.3.*
+  releases): neither commit is queued or released.
+- UNVERIFIED: which specific shipping products use this panel, and
+  whether any user has reported the WARN.
 
 **YES**
 
- fs/smb/client/transport.c | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+ drivers/gpu/drm/panel/panel-edp.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/fs/smb/client/transport.c b/fs/smb/client/transport.c
-index a94b672a7a91d..91e960ef057a2 100644
---- a/fs/smb/client/transport.c
-+++ b/fs/smb/client/transport.c
-@@ -22,7 +22,6 @@
- #include <linux/mempool.h>
- #include <linux/sched/signal.h>
- #include <linux/task_io_accounting_ops.h>
--#include <linux/task_work.h>
- #include "cifsglob.h"
- #include "cifsproto.h"
- #include "cifs_debug.h"
-@@ -171,15 +170,11 @@ smb_send_kvec(struct TCP_Server_Info *server, struct msghdr *smb_msg,
- 		 * after the retries we will kill the socket and
- 		 * reconnect which may clear the network problem.
- 		 *
--		 * Even if regular signals are masked, EINTR might be
--		 * propagated from sk_stream_wait_memory() to here when
--		 * TIF_NOTIFY_SIGNAL is used for task work. For example,
--		 * certain io_uring completions will use that. Treat
--		 * having EINTR with pending task work the same as EAGAIN
--		 * to avoid unnecessary reconnects.
-+		 * Task work must not abort the send, see signal_pending().
- 		 */
--		rc = sock_sendmsg(ssocket, smb_msg);
--		if (rc == -EAGAIN || unlikely(rc == -EINTR && task_work_pending(current))) {
-+		scoped_guard(no_notify_signal)
-+			rc = sock_sendmsg(ssocket, smb_msg);
-+		if (rc == -EAGAIN) {
- 			retries++;
- 			if (retries >= 14 ||
- 			    (!server->noblocksnd && (retries > 2))) {
+diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/panel-edp.c
+index 29f250e6e64dc..5d7d696b7725b 100644
+--- a/drivers/gpu/drm/panel/panel-edp.c
++++ b/drivers/gpu/drm/panel/panel-edp.c
+@@ -2084,6 +2084,7 @@ static const struct edp_panel_entry edp_panels[] = {
+ 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x3879, &delay_200_500_e80, "NT116WHM-N21"),
+ 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x388b, &delay_200_500_e80, "NV116FH1-M31"),
+ 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x388c, &delay_200_500_e80, "NV116FH1-M30"),
++	EDP_PANEL_ENTRY('B', 'O', 'E', 0x38ae, &delay_200_500_e50, "NV140WU2-M70"),
+ 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x38ea, &delay_200_500_e50, "NV140FHM-T0A"),
+ 
+ 	EDP_PANEL_ENTRY('C', 'M', 'N', 0x1130, &delay_200_500_e50, "N116BGE-EB2"),
 -- 
 2.53.0
 
