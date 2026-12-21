@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873268;
-	b=hBmOQ1bXxFGx4loTzN0fgzgBXcynIqItSMROVdpKuhndwGf2XkXRIUPWRydIsZi4we4h
-	 soeMmppeKBImJRF1dG2cRNGopdxTVvB+3QBN03ME7qYPPd2qgR2kLbdPFEZJ1/l74YMOP
-	 qFoIkPi1NYbQBMgRDcbnuumlGO+HkeemEJ5HARgCiLTbGsJSs/Vt3PMSZDNKuWfSGcQq7
-	 QWi7mwwrG8YwvXGEHhrUVRTHEkNIhFp3wArLbL2w6Pw4Tmwg8nPLsG7h01ctmV/3pqceD
-	 4afYMe4qn6foo8tLGSnm5TMZpfO0uEC81RR4OBFqzXdVYr6emiZW2SE/KauWst79olA==
+	t=1797873270;
+	b=2pekz2DKIPod7Xleh7sLKLDC3QJY2YiPGU2fmx2SZZpYUL7aZnlyZ9BwMU29ivCJMFbz
+	 nSL7ME/V+sqtMWUVuS9wviynOSE1fxOBJZyRxQRvPSI/a8EVxl8WrYAaCLY9j1OmIM/tN
+	 x8k9JTTV0XOVen3jLKyAJtqqXtha2cW7TOSAAyF0d0Zu2wGEpJeV7ctUTOuHHTk+V0WBq
+	 idxTxfiIVV+hZ23CmUzdZVhcwG28QD3DcF5Rlv05cM44Zin33mxFvkwk5v+Rj/3eFPd6C
+	 87m8tXf/bb1YNbViENbiGwKxNSl/cyaWBJ662M3MUuhYK7MUKmSyYydVWa5HfSj1IuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873268;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873270;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Zcd8R4gjGO5yZ67NQqS6nv2l246GnZjWMHaotPHb7mE=;
-	b=GU+9orK4ViweqhrMB/Rk9cu/U4VmUJOaXWAoy4CRdnIlaRO0EOmohxKvCLSIzrV6ojRn
-	 2pDNc5D6EUBtpBqrathYOS4Vj1mA9Jh6JbVtKV/8icLmyGMGXOw85nL0O4qorTfEPoVki
-	 d6PL5xvZT5jjHRBxyyvstyUl0Z6hFziWuRZlGXOvFgrvHHTSh79QgobBdobaady5g+zvS
-	 4HZsroSxZNpjaLqrwgXKt0XbtjB/vhqQYDlYOM6W03JR+8S8IWN05yAfNkVyqiWzLN0vs
-	 bBsiLxmzyyY8e2jRZu2cmWtTJR9VmQMUYw2fPaSu9MN7/8V2biJh4P6O7730uaBF4IA==
+	bh=1NGbqRUGPLs13YmozzQggZOwV+Ucj1kbYBdYD4Ubk7E=;
+	b=bddPhP1E38Q4Ko6nm5mNleQDwU1bHduXECJOO7SBu7usUYE3e4cQtBSDGoPvs+8eJric
+	 Ecft0lGjoZiGpw9BJ8onvpXuCWWsgk2drrlX4n/Iy6vJVFPXDdkn7GPgqVKyBv6SeiZBJ
+	 ZtoRrtKEg/+7zcCoD0avzAzTISAYHMDh9FXTBpNsdZeg9ViglfApWEcOGI5vu3fKU20Cn
+	 HUahb194uOieIZslOKokpnA/XeQJwHleJ94NLxlfaeIofvdRxaRUzvlYUHe4s9Dyfw8OT
+	 J2IJMnp9gt3BB9ANUFCDLuc4lTW1ZyVdEIWzjYjz6t52B3EabZWn2bS3sGi6o2XXhnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UrgOckTm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fM6jv1h2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFE06606A31A;
-	Mon, 21 Dec 2026 17:14:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DFEA60A3803;
+	Mon, 21 Dec 2026 17:14:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UrgOckTm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52FF41F000E8;
-	Mon, 21 Dec 2026 17:14:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fM6jv1h2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 308DD1F00AC4;
+	Mon, 21 Dec 2026 17:14:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873268;
-	bh=Zcd8R4gjGO5yZ67NQqS6nv2l246GnZjWMHaotPHb7mE=;
+	s=k20260515; t=1797873270;
+	bh=1NGbqRUGPLs13YmozzQggZOwV+Ucj1kbYBdYD4Ubk7E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UrgOckTmusHQtNyIpaDB7rCQNxTCKaeBoBjg32XMa09b8KMdkon0GizBVCoM0nI92
-	 k4imeF92+LFiEQ/0udhXG/ltLe3W4Ic+8odBBltLbvr7PCwcJ+z/MyFAbIPWbRWwpj
-	 ezWDkraclBn5/lJMCY8u1HsubVbimCbbpnoGL2QvLNIZsvayYXOCwVjXEGCKIiTXHY
-	 VSo8vqry9kRROyeIVJWBmWCTo2ilH6aJyMdITh8ft2Mws4QlhlCB6wJYpGLDckFk+8
-	 WL0y3TJTSOj6//KpN493EovYbBsYEITTcSYBLcXaeCjpCiHQdBzv7wp+wleSTRPdHm
-	 ZC6aUAc68Sl6A==
+	b=fM6jv1h2204qmZ9vyDZ8Jd4JsedDr/V1aQsBWkHp38dJM5zla+x2zVU7qw0eBghVJ
+	 2M+/NzcuJFs9DC4PZeEN7y5Rs52h7+l/B+Q+5Ui0KUaFF/K95+EyiksXwC//NgL4Ck
+	 QGG+f3VktNLDrV5WZEzypdKhoFhUXcb7t10hig/5TVWDXiq7pCX6X/G2CJOD5w3dsF
+	 DQC5ZV3Meu+yUrhTBZLNPnylhLZoSkm0Z+mchTsikBV3UINIg6UBWoLdfDHb15JvU1
+	 iUo8EyJhrSDtJ1SzuiyBHikVE5oip8YrwfMN5bjqetgC4cueKk09JGTrW22hdd3SGS
+	 x6/slXZRQtmEQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jameson Thies <jthies@google.com>,
-	Benson Leung <bleung@chromium.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Marco Crivellari <marco.crivellari@suse.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: Michael Bommarito <michael.bommarito@gmail.com>,
+	Richard Weinberger <richard@nod.at>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-usb@vger.kernel.org,
+	anton.ivanov@cambridgegreys.com,
+	johannes@sipsolutions.net,
+	linux-um@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] usb: typec: ucsi: allow retries of ucsi_resume_work
-Date: Mon, 21 Dec 2026 11:49:13 -0500
-Message-ID: <20261221171316.1184659-38-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] um: virtio_uml: fix heap overflow in vhost_user_get_config()
+Date: Mon, 21 Dec 2026 11:49:14 -0500
+Message-ID: <20261221171316.1184659-39-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,431 +72,288 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jameson Thies <jthies@google.com>
+From: Michael Bommarito <michael.bommarito@gmail.com>
 
-[ Upstream commit a2463e239443d7a132624700153f0cb1fab13b2c ]
+[ Upstream commit e6d11b42861a469a66b1576f7dade053343cfd03 ]
 
-On resume, the UCSI driver will re-enable notifications by sending
-SET_NOTIFICATION_ENABLE. The LPM/PPM may be busy during system
-resume causing SET_NOTIFICATION_ENABLE to fail and preventing the UCSI
-driver from receiving connection status changes.
+vhost_user_get_config() sizes its reply buffer from header + payload:
 
-Change resume work to a delayed workqueue to allow retries on failed
-SET_NOTIFICATION_ENABLED commands. Additionally, cancel resume work
-on suspend to prevent pending resume commands from impacting suspend.
+	size_t payload_size = sizeof(msg->payload.config) + cfg_size;
+	size_t msg_size = sizeof(msg->header) + payload_size;
+	...
+	msg = kzalloc(msg_size, GFP_KERNEL);
 
-Signed-off-by: Jameson Thies <jthies@google.com>
-Reviewed-by: Benson Leung <bleung@chromium.org>
-Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Acked-by: Marco Crivellari <marco.crivellari@suse.com>
-Link: https://patch.msgid.link/20260904234124.2336922-1-jthies@google.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+but then receives the response with msg_size as the payload cap:
+
+	rc = vhost_user_recv_resp(vu_dev, msg, msg_size);
+
+vhost_user_recv() reads the header, then full_read()s header.size bytes
+into &msg->payload after checking only "size > max_payload_size". The
+payload area is msg_size - sizeof(msg->header) == payload_size bytes, so
+passing msg_size as the cap lets a peer set header.size up to msg_size
+and write sizeof(struct vhost_user_msg_header) (12) bytes past the end
+of the kzalloc(msg_size) buffer -- a slab out-of-bounds write of
+peer-controlled content.
+
+Pass payload_size, which is the size the payload area was allocated for.
+
+A malicious or compromised vhost-user backend triggers this during
+device probe (vu_get -> vhost_user_get_config) with no guest action,
+which matters in the confidential-computing model where the guest does
+not trust the device backend.
+
+Assisted-by: Claude:claude-opus-4-8
+Signed-off-by: Michael Bommarito <michael.bommarito@gmail.com>
+Reviewed-by: Richard Weinberger <richard@nod.at>
+Link: https://patch.msgid.link/20260622124750.1694957-1-michael.bommarito@gmail.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `a2463e239443` to the checked-out v7.3.6 tree.** A single
-failed firmware command currently ends UCSI resume processing. Linux can
-then miss USB-C attach and detach notifications and expose stale partner
-state to userspace. The patch applies cleanly, preserves the immediate
-first attempt, and gives a temporarily busy controller four more chances
-to recover. The patched driver object built, and focused tests passed.
-Physical suspend/resume testing remains unverified.
-
-## Phase 1 — Commit message
-
-- **1.1 Record:** Subsystem `usb: typec: ucsi`. Action verb `allow`. The
-  stated intent is to retry notification setup when firmware is busy
-  during resume.
-- **1.2 Record:** The commit contains the following trailers, in order.
-  There is no `Fixes:`, `Reported-by:`, `Tested-by:`, or stable `Cc:`
-  trailer. [Upstream commit](https://git.kernel.org/linus/a2463e239443d7
-  a132624700153f0cb1fab13b2c)
-
-  | Trailer | Value |
-  |---|---|
-  | `Signed-off-by` | Jameson Thies `<jthies@google.com>` |
-  | `Reviewed-by` | Benson Leung `<bleung@chromium.org>` |
-  | `Reviewed-by` | Heikki Krogerus `<heikki.krogerus@linux.intel.com>`
-  |
-  | `Acked-by` | Marco Crivellari `<marco.crivellari@suse.com>` |
-  | `Link` | [Original v2 submission](https://patch.msgid.link/202609042
-  34124.2336922-1-jthies@google.com) |
-  | `Signed-off-by` | Greg Kroah-Hartman `<gregkh@linuxfoundation.org>`
-  |
-
-- **1.3 Record:** The author describes a timing failure. The platform or
-  local policy manager can still be busy when Linux sends
-  `SET_NOTIFICATION_ENABLE`. If the command fails, the driver can stop
-  receiving connection changes. The message gives no affected kernel
-  version, hardware model, crash trace, or reproduction procedure.
-  [Original submission](https://lkml.iu.edu/2609.0/12051.html)
-- **1.4 Record:** The subject sounds like an enhancement, but the body
-  identifies a lost driver function. The local error branch confirms
-  that one negative return ends the worker before it requests any
-  connection checks. [Local resume worker](/home/sasha/linux-
-  cve/drivers/usb/typec/ucsi/ucsi.c:2171)
-
-## Phase 2 — Diff analysis
-
-- **2.1 Record:** `drivers/usb/typec/ucsi/ucsi.c` changes by **+13/−5**
-  and `ucsi.h` by **+2/−1**. The patch changes five existing functions
-  and the private `struct ucsi`. Total scope is **15 insertions and 6
-  deletions** within one driver.
-- **2.2 Record:** Each change has a specific role. [Upstream diff](https
-  ://git.kernel.org/linus/a2463e239443d7a132624700153f0cb1fab13b2c)
-
-  | Location | Change in behavior |
-  |---|---|
-  | `struct ucsi` | Stores delayed resume work and a per-instance retry
-  counter. |
-  | `ucsi_create()` | Initializes the resume item with
-  `INIT_DELAYED_WORK()`. |
-  | `ucsi_resume()` | With connectors present, resets the counter and
-  queues the first attempt with zero delay. |
-  | `ucsi_resume_work()` | Recovers the enclosing object through
-  `to_delayed_work()`. After failures one through four it requeues for
-  500 ms later. The fifth consecutive failure logs the error. Success
-  proceeds directly to the existing partner-check loop. |
-  | `ucsi_suspend()` | Synchronously cancels pending or running resume
-  work before returning through the core suspend path. |
-  | `ucsi_unregister()` | Uses the delayed-work cancellation API before
-  disabling notifications and tearing down connectors. |
-
-- **2.3 Record:** This is a firmware-readiness and error-recovery bug.
-  The local command layer can return `-EBUSY` after cancelling a busy
-  command. The old worker abandons restoration on that result. Resending
-  the saved mask lets recovery succeed once firmware accepts commands.
-  [Command handling](/home/sasha/linux-
-  cve/drivers/usb/typec/ucsi/ucsi.c:129)
-- **2.4 Record:** The change is contained. It introduces no lock, public
-  interface, or synchronous wait between attempts. It does retry
-  **every** negative command result, so a permanent failure can incur
-  four extra commands and a later final error message. The four 500 ms
-  delays exclude command execution time. Suspend coverage also depends
-  on the transport, as detailed below. [Workqueue cancellation
-  semantics](/home/sasha/linux-cve/kernel/workqueue.c:4586)
-
-## Phase 3 — Git history
-
-- **3.1 Record:** Blame and the original diffs trace the one-shot
-  notification restore to `a94ecde41f7e`, first present in mainline
-  v5.3. `99f6d4361113` added connection checks after successful
-  restoration. `e0dced9c7d47`, first present in mainline v6.2, moved
-  resume into the worker and introduced its current log-and-return
-  branch. The latter preserved the older one-shot behavior. [Original
-  restore](https://git.kernel.org/linus/a94ecde41f7e) · [Worker
-  conversion](https://git.kernel.org/linus/e0dced9c7d47)
-- **3.2 Record:** There is no `Fixes:` target to follow. The
-  introduction and release boundaries above were established from diffs,
-  blame, and tag ancestry.
-- **3.3 Record:** Relevant local history includes `7c4a234bd31a`, which
-  added core suspend cancellation for initialization and connector work,
-  and `90cd20729640`, which moved existing UCSI delayed work to
-  `system_dfl_long_wq`. Both are ancestors of local `HEAD`. Neither adds
-  resume retries. [Suspend
-  helper](https://git.kernel.org/linus/7c4a234bd31a) · [UCSI workqueue
-  change](https://git.kernel.org/linus/90cd20729640)
-- **3.4 Record:** Jameson Thies is listed as a ChromeOS UCSI maintainer
-  and has prior changes in this code, including `7f7283183c62`, which
-  invokes UCSI resume after EC reinitialization. Heikki Krogerus, a
-  reviewer, is the listed USB Type-C class maintainer. [ChromeOS
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:6228) · [Type-C
-  maintainer](/home/sasha/linux-cve/MAINTAINERS:28414)
-- **3.5 Record:** All required workqueue and suspend APIs exist locally.
-  The nearby upstream change `254261381538` modifies **initialization**
-  retries. It is absent from local ancestry, but the candidate applies
-  and builds without it. The resume fix stands alone.
-
-## Phase 4 — Mailing lists and reports
-
-- **4.1 Record:** `b4 dig` matched the committed patch ID to v2. It
-  found v1 on August 18 and v2 on September 4, 2026. Marco Crivellari
-  requested the unbound long-running workqueue in v1. Jameson made that
-  change, and Marco acknowledged v2. Both retrieved threads contain
-  review endorsements and no NAK or reviewer request for stable. [v1 rev
-  iew](https://lore.kernel.org/all/20260828100120.139648-1-
-  marco.crivellari@suse.com/) · [v2 thread](https://lore.kernel.org/all/
-  20260904234124.2336922-1-jthies@google.com/)
-- **4.2 Record:** `b4 dig -w` confirmed the original recipients included
-  Heikki Krogerus, Greg Kroah-Hartman, Benson Leung, Marco Crivellari,
-  Dmitry Baryshkov, Andrei Kuchynski, Abhishek Pandit-Subedi, `linux-
-  usb`, and `linux-kernel`. Benson and Heikki each explicitly reviewed
-  v2. [v2 submission and replies](https://lore.kernel.org/all/2026090423
-  4124.2336922-1-jthies@google.com/)
-- **4.3 Record:** The commit links to the submission. A separate Acer
-  report contains the same driver diagnostic, `failed to re-enable
-  notifications (-22)`, during a hotplug investigation. That report does
-  not establish a busy-on-resume cause or recovery with this patch. The
-  affected-user count and hardware recovery rate remain unknown. [Acer
-  report and maintainer reply](https://lore.kernel.org/all/at8Pmr1Chs4yk
-  8Z7@black.igk.intel.com/)
-- **4.4 Record:** Both submissions are single patches. `b4` found no
-  later revision or companion patch required for v2.
-- **4.5 Record:** The stable-list function-name search returned related
-  suspend and worker history. The exact-subject search returned no
-  match. I found no stable-specific technical objection or nomination
-  for this fix in the retrieved material.
-
-## Phase 5 — Code semantics and reachability
-
-- **5.1 Record:** The modified functions are `ucsi_resume_work()`,
-  `ucsi_resume()`, `ucsi_suspend()`, `ucsi_create()`, and
-  `ucsi_unregister()`. No function is added.
-- **5.2 Record:** ACPI and Cypress CCG call `ucsi_resume()` from system-
-  resume callbacks. ChromeOS calls it from PM completion, late PD
-  initialization, and write-timeout recovery. The workqueue invokes
-  `ucsi_resume_work()`. **Only ACPI calls the core `ucsi_suspend()` in
-  this checkout.** The create and unregister changes also cover
-  lifecycle paths in the ACPI, CCG, ChromeOS EC, GLINK, STM32G0, Yoga
-  C630, and Huawei Gaokun transports. [ACPI PM hooks](/home/sasha/linux-
-  cve/drivers/usb/typec/ucsi/ucsi_acpi.c:300) · [CCG PM
-  hooks](/home/sasha/linux-cve/drivers/usb/typec/ucsi/ucsi_ccg.c:1605) ·
-  [ChromeOS callbacks](/home/sasha/linux-
-  cve/drivers/usb/typec/ucsi/cros_ec_ucsi.c:225)
-- **5.3 Record:** The worker sends the saved mask through
-  `ucsi_send_command()`, which serializes firmware communication with
-  `ppm_lock`. On success it calls `ucsi_partner_task()` under each
-  connector’s lock. That helper schedules the check only for connectors
-  with an existing partner. Unregistration cancels the work before
-  freeing connector storage. [Command path](/home/sasha/linux-
-  cve/drivers/usb/typec/ucsi/ucsi.c:227) · [Partner-task
-  guard](/home/sasha/linux-cve/drivers/usb/typec/ucsi/ucsi.c:327) ·
-  [Teardown](/home/sasha/linux-cve/drivers/usb/typec/ucsi/ucsi.c:2373)
-- **5.4 Record:** Ordinary system resume reaches the worker through the
-  transport PM callbacks. Incoming connector notifications normally
-  schedule a status read and can cause Type-C partner registration or
-  removal. Userspace sees those partners under `/sys/class/typec/`. A
-  missed notification can therefore leave a visible partner missing or
-  stale. [Connector-change handler](/home/sasha/linux-
-  cve/drivers/usb/typec/ucsi/ucsi.c:1445) · [Type-C userspace
-  interface](/home/sasha/linux-cve/Documentation/driver-
-  api/usb/typec.rst:28)
-- **5.5 Record:** The local initialization worker already uses bounded
-  delayed retries for `-EPROBE_DEFER`. Partner polling retries `-EBUSY`
-  and `-ETIMEDOUT`. Neither path retries the failed resume notification
-  command. [Initialization retry](/home/sasha/linux-
-  cve/drivers/usb/typec/ucsi/ucsi.c:2221) · [Partner
-  polling](/home/sasha/linux-cve/drivers/usb/typec/ucsi/ucsi.c:302)
-
-## Phase 6 — Local applicability
-
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
-  `1a0388846138`. The Makefile independently reports `7.3.6`. The
-  checked-out worker sends once and returns on error, and the header
-  still declares ordinary `work_struct` resume work. [Local
-  worker](/home/sasha/linux-cve/drivers/usb/typec/ucsi/ucsi.c:2171) ·
-  [Local declaration](/home/sasha/linux-
-  cve/drivers/usb/typec/ucsi/ucsi.h:487)
-- **6.2 Record:** **Clean apply.** `git apply --check --verbose`
-  accepted both files with line offsets only. Applying the same diff to
-  a temporary copy of local `HEAD` succeeded, and the patched
-  `typec_ucsi.o` compiled for x86-64. No backport edits were needed.
-- **6.3 Record:** Local source and path-limited history show earlier
-  protections for initialization, missing connectors, and suspend. None
-  repeats `SET_NOTIFICATION_ENABLE` after this worker receives an error.
-
-## Phase 7 — Subsystem context
-
-- **7.1 Record:** **IMPORTANT**, shared USB Type-C UCSI driver code. The
-  affected feature is connector-state reporting on systems using UCSI.
-  [UCSI Kconfig](/home/sasha/linux-cve/drivers/usb/typec/ucsi/Kconfig:3)
-- **7.2 Record:** The last 20 local UCSI commits show active maintenance
-  across the core and transports, including command timeouts, teardown
-  ordering, and alternate-mode handling. Blame establishes that this
-  particular failure path predates that recent activity.
-
-## Phase 8 — Impact and risk
-
-- **8.1 Record:** The affected population is systems using
-  `CONFIG_TYPEC_UCSI` and a transport that calls core resume. The
-  ChromeOS driver explicitly documents that sending the command before
-  EC communication is ready can leave it without UCSI notifications.
-  [ChromeOS PM explanation](/home/sasha/linux-
-  cve/drivers/usb/typec/ucsi/cros_ec_ucsi.c:338)
-- **8.2 Record:** The trigger requires initialized connectors and a
-  failed notification-enable command during resume or an equivalent
-  recovery callback. It depends on firmware readiness. The caller trace
-  establishes reachability through normal PM activity. Frequency and a
-  direct unprivileged trigger were not established.
-- **8.3 Record:** **MEDIUM severity, user-visible loss of device
-  functionality.** Linux can miss subsequent attach or detach changes,
-  and the failed worker also skips its immediate partner checks. The
-  evidence supports incorrect Type-C state reporting. There is no
-  evidence here of data loss, a kernel crash, or a security impact.
-- **8.4 Record:** **High benefit on affected systems, low-to-moderate
-  regression risk.** A transient failure can recover asynchronously
-  without delaying the first attempt. Permanent errors consume
-  additional firmware transactions. The new suspend cancellation covers
-  ACPI. ChromeOS and CCG do not call that helper, and ChromeOS recovery
-  events can start a fresh retry budget. Five attempts is the bound for
-  one uninterrupted resume sequence. [ChromeOS suspend and
-  completion](/home/sasha/linux-
-  cve/drivers/usb/typec/ucsi/cros_ec_ucsi.c:321) · [CCG PM
-  operations](/home/sasha/linux-
-  cve/drivers/usb/typec/ucsi/ucsi_ccg.c:1605)
-
-## Phase 9 — Stable criteria and decision
-
-- **9.1 Record:** Evidence for inclusion is the verified local error
-  path, the user-visible state it maintains, a bounded fix, subsystem
-  review, clean application, and successful focused tests. The
-  counterweights are extra transactions on persistent errors and
-  incomplete suspend-cancellation coverage across transports. Physical
-  recovery, failure frequency, and behavior under overlapping ChromeOS
-  callbacks remain unverified.
-- **9.2 Record:** Evaluated against the requested criteria and the
-  checked-out stable rules. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:6)
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Reviewed code, successful
-  object build, and tests of the actual resume functions with mocked
-  firmware and workqueue operations. Hardware timing remains unverified.
-  |
-  | Fixes a real user-visible bug | PASS | One command error abandons
-  notification restoration and skips partner checks. |
-  | Important issue | PASS | Missing attach and detach reporting is a
-  functional loss on the affected port. |
-  | Small and contained | PASS | +15/−6 in two files in one driver. |
-  | No new feature or API | PASS | Retries an existing command using
-  private driver state. |
-  | Applies to this tree | PASS | Unmodified upstream diff applied and
-  compiled against v7.3.6. |
-
-- **9.3 Record:** No exception is needed. This qualifies as a driver
-  correctness fix.
-- **9.4 Record:** The local driver can abandon a necessary resume
-  operation after a transient failure. Restoring that operation
-  outweighs the bounded extra firmware traffic.
+**Backport `e6d11b42861a` to the checked-out Linux v7.3.6 tree.** Its
+UML virtio driver allows a backend reply to write up to 12 bytes past
+the requested heap allocation. The patch corrects one receive limit,
+applies cleanly, and preserves valid configuration reads. I tested the
+fixed functions with mocked transport I/O. [Local receive
+check](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:156) ·
+[Affected call](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:571)
 
 ## Verification
 
-| Phase | Actions and results |
+### Phase 1 — Commit message
+
+| Step | Record: |
 |---|---|
-| 1 | Located the exact subject on `origin/master` with a path-limited
-search. `git show` verified the SHA, body, and complete trailer list. |
-| 2 | Inspected the full diff, `--numstat`, and each changed function.
-Checked zero-delay queueing and synchronous cancellation against the
-local workqueue implementation. |
-| 3 | Blamed the worker and header, then followed the pre-worker
-implementation. `git show` and `git merge-base --is-ancestor` verified
-the introduction, release boundaries, and local prerequisites. File
-history, author history, and `MAINTAINERS` verified the related changes
-and maintainer roles. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Some archive endpoints
-returned HTTP 403/503, but direct compressed lore archives yielded both
-full review threads. Public-inbox searches returned related stable
-history and the separate Acer diagnostic. The exact stable-subject query
-returned no match. |
-| 5 | No semcode tool was available. Source searches across the checkout
-identified the direct callers. Read the transport callbacks, command and
-event handlers, partner polling, teardown, and Type-C sysfs
-documentation to verify reachability and impact. |
-| 6 | Verified the tag, Makefile version, local source, and clean
-application. The first object-build attempt used the checkout’s Type-C-
-disabled configuration and failed on hidden Power Delivery declarations.
-With Type-C enabled for the isolated compile, Kbuild produced
-`typec_ucsi.o`. The tracked UCSI sources match `HEAD`. |
-| 7 | Read UCSI Kconfig, Kbuild, and the last 20 path-limited subsystem
-commits to verify scope and activity. |
-| 8 | Compiled and ran a harness using the patched `ucsi_resume()`,
-`ucsi_resume_work()`, and `ucsi_suspend()` bodies. It passed the no-
-connector case, immediate success, success after one through four
-failures, exhaustion on the fifth failure, cancellation of a pending
-retry, and counter reset on the next resume. Firmware responses and
-workqueue dispatch were mocked. |
-| 9 | Compared those results with the local stable rules.
-**Unverified:** physical suspend/resume recovery, affected-user count,
-failure frequency, and concurrent ChromeOS recovery behavior. No
-hardware-specific outcome or security claim was used to decide. |
+| 1.1 Subject | `git log` on the named upstream ref identified
+`e6d11b42861a`. Subsystem `um: virtio_uml`, verb `fix`, intent to
+correct a heap overflow in `vhost_user_get_config()`. |
+| 1.2 Tags | The Git message contains `Assisted-by: Claude:claude-
+opus-4-8`, `Signed-off-by: Michael Bommarito
+<michael.bommarito@gmail.com>`, `Reviewed-by: Richard Weinberger
+<richard@nod.at>`, the `Link` below, and `Signed-off-by: Johannes Berg
+<johannes.berg@intel.com>`. It contains no `Fixes`, `Reported-by`,
+`Tested-by`, `Acked-by`, or stable `Cc` trailer. [Submission linked by
+the commit](https://patch.msgid.link/20260622124750.1694957-1-
+michael.bommarito@gmail.com) |
+| 1.3 Body | The author describes a backend-controlled out-of-bounds
+write during a configuration read and identifies device probe as a
+reachable path. The body gives the size arithmetic. It names no affected
+release and includes no crash trace or observed deployment incident. |
+| 1.4 Hidden fix | The subject explicitly identifies the bug. The
+implementation confirms a memory-safety correction. |
+
+### Phase 2 — Diff and correctness
+
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `git show --numstat` and the full diff show one file,
+`arch/um/drivers/virtio_uml.c`, one function, one hunk, **+1/−1**. |
+| 2.2 Before and after | On the normal `GET_CONFIG` reply path, the
+caller changes the receive cap from `msg_size` to `payload_size`. The
+allocation includes the header and payload. The receiver consumes the
+header separately, checks the advertised length, then reads into
+`&msg->payload`. [Allocation and call](/home/sasha/linux-
+cve/arch/um/drivers/virtio_uml.c:548) · [Receiver](/home/sasha/linux-
+cve/arch/um/drivers/virtio_uml.c:151) |
+| 2.3 Mechanism | The packed header has three `u32` fields and occupies
+12 bytes. The old limit therefore exceeds the destination capacity by 12
+bytes. The caller’s subsequent exact-size check runs **after** the
+payload read, too late to protect the allocation. [Wire
+layout](/home/sasha/linux-cve/arch/um/drivers/vhost_user.h:71) · [Post-
+read check](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:579) |
+| 2.4 Fix quality | The new cap equals the allocated space starting at
+the payload. I compiled the candidate’s getter and receive functions
+against the local wire header with mock I/O. Across three offsets and
+four widths, all **12 exact-size replies** returned the expected data.
+All **12 oversized header-only cases** took the `-EPROTO` path before a
+body read and left the caller’s output untouched. |
+
+### Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | `git blame` attributes the current call
+spelling to `2cd097ba8c05`, which introduced the response wrapper.
+Reading that diff and its predecessor shows that **`5d38f324993f`
+introduced the bug** with the original driver: it passed `msg_size` to
+the earlier receiver, which also read into the payload. Ancestry checks
+place the introduction after v5.3 and in v5.4-rc1 and v5.4. Both commits
+are ancestors of local `HEAD`. |
+| 3.2 `Fixes` target | There is no `Fixes` trailer to follow. The
+original driver diff independently establishes the introduction. |
+| 3.3 File history | The latest 20 local file commits include mconsole
+device addition, probe lifetime handling, locking changes, and a
+`SET_MEM_TABLE` send-size fix. Inspection of the current getter confirms
+the incorrect receive cap survived them. |
+| 3.4 Author | The path-limited author log shows other UML contributions
+by Michael Bommarito, including `af421e9aed392` and `91e901c65b4da`. The
+local UML maintainer entry lists Richard Weinberger, Anton Ivanov, and
+Johannes Berg. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:28498) |
+| 3.5 Prerequisites | The patch references no prerequisite commit. The
+local function already computes `payload_size` and the receiver already
+accepts a payload cap. The candidate is an ancestor of the named
+mainline ref `origin/master`. |
+
+### Phase 4 — Mailing-list evidence
+
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig -c e6d11b42861a` matched the
+submission by patch ID. `-a` found one revision, v1, dated June 22,
+2026. The `-m` thread contained the submission and Weinberger’s July 22
+`Reviewed-by` reply. That reply raised no objection, requested no
+change, and made no stable nomination. [Review thread](https://lore.kern
+el.org/all/20260622124750.1694957-1-michael.bommarito@gmail.com/T/) |
+| 4.2 Recipients | `b4 dig -w` listed all three UML maintainers, Kees
+Cook, Tiwei Bie, Michael Bommarito, `linux-um`, and `linux-kernel`.
+Weinberger is the reviewer evidenced by the thread. |
+| 4.3 Bug report | The commit link resolves through `b4` to the patch
+submission. The retrieved thread contains no separate user report,
+sanitizer result, or affected-user count. |
+| 4.4 Series | `b4 -a` and the author/subject archive searches found a
+standalone `[PATCH]` and its review. No companion patch or later
+revision surfaced. |
+| 4.5 Stable discussion | **Unverified beyond the original thread.**
+Direct lore requests returned HTTP 403, the web search returned no
+result, and the stable-list-specific `b4` query returned a server error
+after retrying with the client initialized. The broader subject query
+returned the submission and review. The verdict does not rely on stable-
+list history. |
+
+### Phase 5 — Code semantics and reachability
+
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | The diff changes only
+`vhost_user_get_config()`. Semcode was unavailable, so I traced
+references with `git grep`, `rg`, and direct source inspection. |
+| 5.2 Caller | `vu_get()` is the sole direct caller. It is registered as
+the UML transport’s `virtio_config_ops.get` callback.
+[Caller](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:835) ·
+[Callback table](/home/sasha/linux-
+cve/arch/um/drivers/virtio_uml.c:1116) |
+| 5.3 Callees | The getter allocates with `kzalloc()`, sends the
+request, receives through `vhost_user_recv_resp()` and
+`vhost_user_recv()`, then validates and copies the configuration.
+Receive errors go to `kfree(msg)`. [Getter](/home/sasha/linux-
+cve/arch/um/drivers/virtio_uml.c:543) |
+| 5.4 Probe path | `virtio_uml_probe()` connects the backend socket and
+registers the virtio device. One concrete consumer is virtio-blk:
+`virtio_dev_probe()` dispatches to `virtblk_probe()`, which calls
+`virtblk_update_capacity()`. Its `virtio_cread()` reaches the
+transport’s `.get`. This configuration read can therefore occur during
+probe without a guest application issuing I/O. [UML
+registration](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:1227) ·
+[Virtio probe dispatch](/home/sasha/linux-
+cve/drivers/virtio/virtio.c:349) · [Block probe](/home/sasha/linux-
+cve/drivers/block/virtio_blk.c:1530) · [Capacity
+read](/home/sasha/linux-cve/drivers/block/virtio_blk.c:925) ·
+[Accessor](/home/sasha/linux-cve/include/linux/virtio_config.h:574) |
+| 5.5 Sibling paths | The other direct response-helper caller,
+`vhost_user_recv_u64()`, already passes the integer payload size. The
+separate request receiver counts its payload storage plus its explicit
+extension. Both corroborate the helper’s payload-only contract. [Integer
+reply](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:199) ·
+[Request buffer](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:386)
+|
+
+### Phase 6 — Applicability to this checkout
+
+| Step | Record: |
+|---|---|
+| 6.1 Local tree | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. The Makefile reports `7.3.6`. The incorrect argument is
+present at line 571. Initial sandbox startup failed because `/tmp` had
+exhausted its inodes. The read-only checkout checks succeeded on retry.
+The matching project directory had no `memory` subdirectory. [Local
+call](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:571) |
+| 6.2 Clean application | `git apply --check --verbose` succeeded. Local
+`HEAD`, the working file, and the candidate’s parent all have the same
+driver blob, `7425a8548141a`. **No adjustment is needed.** |
+| 6.3 Equivalent fix | The candidate is outside local `HEAD`’s ancestry.
+A file-scoped history search found no matching corrective change. More
+decisively, the local source still performs the payload read with the
+excessive cap. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL by reach**: this is the architecture-
+specific User-Mode Linux virtio transport. Its Kconfig entry identifies
+it as the driver for virtio devices over vhost-user sockets.
+[Kconfig](/home/sasha/linux-cve/arch/um/drivers/Kconfig:142) |
+| 7.2 Activity | The 20-entry `arch/um` history shows active
+maintenance, including time-travel scheduling and host compatibility
+fixes. Driver-specific blame dates this particular defect to the
+original implementation. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Affected population | UML instances using `CONFIG_VIRTIO_UML`, a
+configured vhost-user backend, and negotiated
+`VHOST_USER_PROTOCOL_F_CONFIG`. The getter returns early when that
+protocol feature is absent. [Feature negotiation](/home/sasha/linux-
+cve/arch/um/drivers/virtio_uml.c:510) · [Getter
+guard](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:552) |
+| 8.2 Trigger | A configuration read must receive a malformed backend
+reply. Probe supplies an ordinary opportunity for the read. The failure
+depends on reply length and requires no timing race. A standalone
+trigger by an unprivileged guest process and real-world occurrence rates
+are unverified. |
+| 8.3 Severity | **HIGH** for the affected instance: backend-controlled
+data can be written beyond a kernel heap allocation. The code
+establishes the overwrite. A resulting panic, privilege escalation, or
+deployment incident was not demonstrated. |
+| 8.4 Risk–benefit | **High benefit for affected users, low regression
+risk.** The one-argument change rejects oversized replies before
+copying. Valid replies retain their expected size and passed the focused
+test. Live UML/backend integration remains untested here. |
+
+### Phase 9 — Stable decision
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence balance | In favor: a demonstrable heap bound violation,
+a verified probe caller, maintainer review, focused test coverage, and
+an exact local preimage. The exposure is limited to the configured UML
+transport. Remaining uncertainties are live integration, observed
+incidents, and wider stable-list discussion. |
+| 9.2 Stable rules | **1. Correct and tested — PASS**, from the size
+invariant and 24 mock-I/O cases. **2. Real bug — PASS**, the local
+receiver accepts more bytes than its destination holds. **3. Important —
+PASS**, kernel heap overwrite. **4. Contained — PASS**, one argument in
+one function. **5. No new feature or API — PASS**, the existing helper
+receives its intended bound. **6. Applies locally — PASS**, verified by
+blob identity and dry-run. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8) |
+| 9.3 Exception | None needed. The patch qualifies directly as a memory-
+safety fix. |
+| 9.4 Decision | Backport the upstream hunk unchanged to this checkout.
+|
 
 **YES**
 
- drivers/usb/typec/ucsi/ucsi.c | 18 +++++++++++++-----
- drivers/usb/typec/ucsi/ucsi.h |  3 ++-
- 2 files changed, 15 insertions(+), 6 deletions(-)
+ arch/um/drivers/virtio_uml.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-index 787a431281bf2..0b2ee6e516ffb 100644
---- a/drivers/usb/typec/ucsi/ucsi.c
-+++ b/drivers/usb/typec/ucsi/ucsi.c
-@@ -2179,7 +2179,7 @@ static int ucsi_init(struct ucsi *ucsi)
- 
- static void ucsi_resume_work(struct work_struct *work)
- {
--	struct ucsi *ucsi = container_of(work, struct ucsi, resume_work);
-+	struct ucsi *ucsi = container_of(to_delayed_work(work), struct ucsi, resume_work);
- 	struct ucsi_connector *con;
- 	u64 command;
- 	int ret;
-@@ -2188,6 +2188,11 @@ static void ucsi_resume_work(struct work_struct *work)
- 	command = UCSI_SET_NOTIFICATION_ENABLE | ucsi->ntfy;
- 	ret = ucsi_send_command(ucsi, command, NULL, 0);
- 	if (ret < 0) {
-+		if (++ucsi->resume_retries < 5) {
-+			queue_delayed_work(system_dfl_long_wq, &ucsi->resume_work,
-+					   msecs_to_jiffies(500));
-+			return;
-+		}
- 		dev_err(ucsi->dev, "failed to re-enable notifications (%d)\n", ret);
- 		return;
+diff --git a/arch/um/drivers/virtio_uml.c b/arch/um/drivers/virtio_uml.c
+index 7425a8548141a..38e960bec9e65 100644
+--- a/arch/um/drivers/virtio_uml.c
++++ b/arch/um/drivers/virtio_uml.c
+@@ -568,7 +568,7 @@ static void vhost_user_get_config(struct virtio_uml_device *vu_dev,
+ 		goto free;
  	}
-@@ -2208,6 +2213,7 @@ int ucsi_suspend(struct ucsi *ucsi)
- 	 * EC is stopped for suspend; state is re-read on resume.
- 	 */
- 	cancel_delayed_work_sync(&ucsi->work);
-+	cancel_delayed_work_sync(&ucsi->resume_work);
  
- 	if (!ucsi->connector)
- 		return 0;
-@@ -2221,8 +2227,10 @@ EXPORT_SYMBOL_GPL(ucsi_suspend);
- 
- int ucsi_resume(struct ucsi *ucsi)
- {
--	if (ucsi->connector)
--		queue_work(system_long_wq, &ucsi->resume_work);
-+	if (ucsi->connector) {
-+		ucsi->resume_retries = 0;
-+		queue_delayed_work(system_dfl_long_wq, &ucsi->resume_work, 0);
-+	}
- 	return 0;
- }
- EXPORT_SYMBOL_GPL(ucsi_resume);
-@@ -2320,7 +2328,7 @@ struct ucsi *ucsi_create(struct device *dev, const struct ucsi_operations *ops)
- 	if (!ucsi)
- 		return ERR_PTR(-ENOMEM);
- 
--	INIT_WORK(&ucsi->resume_work, ucsi_resume_work);
-+	INIT_DELAYED_WORK(&ucsi->resume_work, ucsi_resume_work);
- 	INIT_DELAYED_WORK(&ucsi->work, ucsi_init_work);
- 	mutex_init(&ucsi->ppm_lock);
- 	init_completion(&ucsi->complete);
-@@ -2386,7 +2394,7 @@ void ucsi_unregister(struct ucsi *ucsi)
- 
- 	/* Make sure that we are not in the middle of driver initialization */
- 	cancel_delayed_work_sync(&ucsi->work);
--	cancel_work_sync(&ucsi->resume_work);
-+	cancel_delayed_work_sync(&ucsi->resume_work);
- 
- 	ucsi_debugfs_unregister(ucsi);
- 
-diff --git a/drivers/usb/typec/ucsi/ucsi.h b/drivers/usb/typec/ucsi/ucsi.h
-index dc594388dcd08..1996f04ed5e68 100644
---- a/drivers/usb/typec/ucsi/ucsi.h
-+++ b/drivers/usb/typec/ucsi/ucsi.h
-@@ -484,7 +484,8 @@ struct ucsi {
- 	struct ucsi_connector *connector;
- 	struct ucsi_debugfs_entry *debugfs;
- 
--	struct work_struct resume_work;
-+	struct delayed_work resume_work;
-+	int resume_retries;
- 	struct delayed_work work;
- 	int work_count;
- #define UCSI_ROLE_SWITCH_RETRY_PER_HZ	10
+-	rc = vhost_user_recv_resp(vu_dev, msg, msg_size);
++	rc = vhost_user_recv_resp(vu_dev, msg, payload_size);
+ 	if (rc) {
+ 		vu_err(vu_dev,
+ 		       "receiving VHOST_USER_GET_CONFIG response failed: %d\n",
 -- 
 2.53.0
 
