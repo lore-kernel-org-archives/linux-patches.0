@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874662;
-	b=jnlQ7I3vuMgfYSsKTuePDz9c4rYKzR0c+rNkb8s1EuZObjO3tbOq2t70w426joE8y9uY
-	 0qtncJBECbTmDyMW1sI5UQc8ctNuaA7YIMLqhEaq0FLK1xSkqU8XgrQCaG6kgdXjhfBRj
-	 0RuSUUQ8zEBg5YczuSgRARElKJmKlngc9LjkcCqbp3ffaK1wvC+1yUxfuOhX911P9yHnU
-	 DWNvHDkgnJ0C+cFVXHVCMQ80ia6BsyLVGt2AXSG6mB78tXqhnZi7M8LffNyEhEzO/RICR
-	 LVTDg2KYmJHet08pflALrrRa8JWlKwk/7EC2myh0BZcMc8NjL24ZJXhe3yfy/weaaSA==
+	t=1797874664;
+	b=QcXzZJBpP3qxMYaDD6IovUSPIxgQ9URvszJB7YIxcGnqsiRPYc1oLovftomEwL7GiXjv
+	 ubsJz0OcXiqRvBSR3hnZRs2a536ia+fky2/HB+EKGfK0VkfFLMJ+g9Y3mhgqC2xOhhe3t
+	 K7YOOeec3kCc/cc92gsvtey8YsDrXAFIbdjpbK+GiuTljzUGrLhf7vhUKcMmC8T5swNa8
+	 T7D1dKnlcwlJ/q1WzBwQ6eT06dnXV8i6T3sEJhiX82bAmLo+I6yb7Fm3vMoZ+pkb9OEH2
+	 wNY/AQd1wIjc7T8inTIXUb7zap7UMiv8u1m9PEoEyO3wK8p+pj3kS8CS2O0wDFGTCew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874662;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874664;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Qf4JO5ss8SV4MtTwsfeYO1Wc0592NoVXONR+kLsTcps=;
-	b=oYTSshBBR6UuKILVm21u1rnGgvfIXsAveID1AvACTtIbUnz3gFjCXSY0+H/Nf/2BsYQb
-	 orJPDiNbeSh3Dt41OL70Vcw64i8y8bNWg+MZtQQxITQzkzOcX8ELiOZaE7lWjYDKqtIdQ
-	 SoSDRILxy5Fo09X5YH3+0dPhN1otLgJURDixbshGtQkCan684atnPytQJMrtYzNZp3usn
-	 D7ytNobN8hawM1W1GsW7NbLEYMh2jrjoUJizJ/BEEjwG2ghYcjjZHXcirSbGtdUWiBy8r
-	 0k+Wy3POL50j7yyC6LHxUMRR35GDBqt6h5uW9o/UifN8mhEYG3IGzL1Vk5JvGuwSMXw==
+	bh=f0eJxAZmdKvAF/oglinS5e7xpj08D2ff/VVrm66K0ds=;
+	b=n0e9+o08k+8+Wb4Cm6SXo9bc0ecIJqFXePnjw997hErquT8Ji3yeMDrV2fL7+O8taGCa
+	 dkiTt7RmsEeFeLp9LbEQUdml3FdP7OFCShnd/k4dp/8ozjov95bQSgc06mtO/nDHK5IyR
+	 WCW530FAT83Xzq+IfONISls6ycvCLNLzP5WTxP+TVFhuNaJ7pXEVDZCJdBFZ3Ho6cbbkY
+	 PtV6Ut76/DZjImxiv+OYVrx5DSK6dlQ0d/ZCtpLupDBrAebSa2drYqXNMRYXmrTgB85EZ
+	 4mMd8WXH0BKyFCbRLW7uM4XZpTRJQwgw7UlJW+nR/g6+y+zCAHrMNeffZPRrIeTuAVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ld1uTt1b;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I8cLg/Mz";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D3BC6081453;
-	Mon, 21 Dec 2026 17:37:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1CE661395E1;
+	Mon, 21 Dec 2026 17:37:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ld1uTt1b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2A231F008B3;
-	Mon, 21 Dec 2026 17:37:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I8cLg/Mz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F8041F000D9;
+	Mon, 21 Dec 2026 17:37:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874662;
-	bh=Qf4JO5ss8SV4MtTwsfeYO1Wc0592NoVXONR+kLsTcps=;
+	s=k20260515; t=1797874663;
+	bh=f0eJxAZmdKvAF/oglinS5e7xpj08D2ff/VVrm66K0ds=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ld1uTt1btu2CxxNt2SAwEKLx1WukQrk6Z5MSZp9DMiBgXQPzPrWTKPe8wyRysI3j9
-	 TN2ajPFo/X8pytpeVR2IJqaeQfVfFoUXCkgwq04KJVzbYw0aiadLBLvtH0SSLXRDOT
-	 9CAkflRt7UdIa+iLv7f+ikCQqxy3golRKS7M9VL9mByrz2pb9k0y2j6qvNJOq1MGuE
-	 IC8Oj9Exhzo2fviKkQafgfQs3G9sTdmLZIb5CEdmxgqBCcWV0gSbRmDTXDo8DGvMGd
-	 faRvIrKSqZ3iSPBa4AVfvtDzHcAr1i80an4R5qRQiDM0EMiHmOZEaXnAKe2s+/LfZA
-	 7YhzbCpFOapAQ==
+	b=I8cLg/MzwDxwvxOd5YaRoBqXoY8s87ufSLyDdMAQa8R1qtWdxHiZ84vlx8M83rEFw
+	 2R9BmzgOiTo9wdYkKKpAqiitfmyn6XLJkyZRhwvK/+ERPCXZWLKrLrmLSpNxlU2jLX
+	 kQAKGcE+RozffMVuEAQcyvNc8E2Xv6qoHVU/BNDeYKWUEB1YdyrTG+UE7ygOfVVT8x
+	 1c3RoAURxt8fT8tjBR/r0h4pekfel74j52UXmbto7fsbVtVktOZThYdQNK159eXn/4
+	 8qwKPNp6xpeFgFVKbmhDiavhSqrcV/EmK1yqjYGKaLDWMCv5alMZc2M/0mrgrf2F2E
+	 tGeZ72TzBLrTw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Michael Bommarito <michael.bommarito@gmail.com>,
-	Richard Weinberger <richard@nod.at>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Jakub Kicinski <kuba@kernel.org>,
+	Hangbin Liu <liuhangbin@kylinos.cn>,
 	Sasha Levin <sashal@kernel.org>,
-	anton.ivanov@cambridgegreys.com,
-	johannes@sipsolutions.net,
-	linux-um@lists.infradead.org,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] um: ubd: validate COW header fields before use
-Date: Mon, 21 Dec 2026 12:01:47 -0500
-Message-ID: <20261221171316.1184659-792-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] netlink: specs: conntrack: fix SCTP conntrack state names
+Date: Mon, 21 Dec 2026 12:01:48 -0500
+Message-ID: <20261221171316.1184659-793-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,394 +70,295 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Michael Bommarito <michael.bommarito@gmail.com>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit 3d1b041d41ebbd7a1e93ec7c2966c1499554c0c5 ]
+[ Upstream commit 924c8a610d3acb186248dd7256e8787cf6a0e422 ]
 
-read_cow_header() copies the backing-file path and computes geometry
-from header fields without validating them, and the historical
-"XXX Need to sanity-check the values read from the header" comment was
-never addressed. Three image-controlled fields are unsafe:
+Correct the names of constants:
 
-  - backing_file[]: not guaranteed NUL-terminated. cow_strdup() and the
-    later strlen()/printf() walk off the end of the header buffer when a
-    crafted image leaves the array unterminated (heap over-read).
+Value 1 is SCTP_CONNTRACK_CLOSED, not "cloned".
+Value 6 is SCTP_CONNTRACK_SHUTDOWN_RECD, not "shutdown-received".
+Value 8 is SCTP_CONNTRACK_HEARTBEAT_SENT, there is no "shutdown-heartbeat"
+state.
 
-  - sectorsize: used as a divisor in cow_sizes()
-    (bitmap_len = (size + sectorsize - 1) / (8 * sectorsize)); a zero or
-    negative sectorsize causes a divide-by-zero / bogus geometry.
+Note that there's also a value of 9 (HEARTBEAT_ACKED) but sctp_nla_policy
+caps the attribute at HEARTBEAT_SENT and HEARTBEAT_ACKED is marked no
+longer used in the header.
 
-  - For the V3/V3_b layouts the existing "align == 0" check printed a
-    warning but fell through and then computed
-    ROUND_UP(sizeof(header), 0), another divide-by-zero.
-
-Reject an unterminated backing_file for each header version, turn the
-align == 0 warnings into hard errors (goto out), and reject a
-non-positive sectorsize before the geometry math runs.
-
-A COW image is parsed from a file the guest opens (ubdN=cow,backing on
-the command line, or a cow file an unprivileged user can point ubd at),
-so a crafted header is attacker-reachable.
-
-Assisted-by: Claude:claude-opus-4-8
-Signed-off-by: Michael Bommarito <michael.bommarito@gmail.com>
-Reviewed-by: Richard Weinberger <richard@nod.at>
-Link: https://patch.msgid.link/20260622124823.1695944-1-michael.bommarito@gmail.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Link: https://patch.msgid.link/20260910003852.2184031-4-kuba@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `3d1b041d41eb` to the checked-out **Linux v7.3.6** tree
-(`1a0388846138`). Its UBD parser matches the candidate’s preimage byte
-for byte. The original submission reports a KASAN heap over-read and two
-divide errors on UML, successful rejection of the same images after the
-fix, and successful opening of a valid image before and after. `git
-apply --check` passes without adjustment. [Original submission and test
-report](https://lore.kernel.org/linux-
-um/20260622124823.1695944-1-michael.bommarito@gmail.com/)
+Backport `924c8a610d3a` to the checked-out **v7.3.6** tree. Its YNL
+decoder displays a closed SCTP connection as `cloned` and a heartbeat as
+`shutdown-heartbeat-sent`. I tested identical Netlink attributes against
+the original and patched specifications. The patch corrected exactly
+three labels, preserved all nine supported numeric values, and applied
+cleanly on its own.
+
+## Verification
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `um: ubd:` is the subsystem prefix. The verb is
-`validate`. The patch checks copy-on-write (COW) image fields before
-using them as a string or in disk geometry calculations. |
-| 1.2 Tags | `Assisted-by: Claude:claude-opus-4-8` · `Signed-off-by:
-Michael Bommarito <michael.bommarito@gmail.com>` · `Reviewed-by: Richard
-Weinberger <richard@nod.at>` · `Link: https://patch.msgid.link/202606221
-24823.1695944-1-michael.bommarito@gmail.com` · `Signed-off-by: Johannes
-Berg <johannes.berg@intel.com>`. The commit has no `Fixes`, `Reported-
-by`, `Tested-by`, `Acked-by`, or stable `Cc` trailer. The original
-submission contains additional provenance and test evidence, recorded
-below. |
-| 1.3 Failure described | The parser trusts a fixed-width pathname to
-contain a NUL, accepts a non-positive sector size, and continues after
-warning about zero V3 alignment. The described consequences are an out-
-of-bounds read, division by zero, and invalid geometry. The commit body
-gives no affected kernel release or stack trace. |
-| 1.4 Hidden fix | This is an explicit correctness fix. The longstanding
-sanity-check comment identifies the omission, and the new checks prevent
-concrete failures. |
+- **1.1 Record:** `git show -s` identified the subsystem as `netlink:
+  specs: conntrack` and the action as `fix`. The stated intent is to
+  correct SCTP conntrack state names.
+- **1.2 Record:** The complete trailers are `Reviewed-by: Hangbin Liu
+  <liuhangbin@kylinos.cn>`, `Signed-off-by: Jakub Kicinski
+  <kuba@kernel.org>`, and the `Link:` to the [original submission](https
+  ://patch.msgid.link/20260910003852.2184031-4-kuba@kernel.org). There
+  is no `Fixes:`, `Reported-by:`, `Tested-by:`, `Acked-by:`, or `Cc:`
+  trailer.
+- **1.3 Record:** The author identifies incorrect names at values 1, 6,
+  and 8. The explanation for excluding value 9 matches the checkout. The
+  UAPI marks `HEARTBEAT_ACKED` as no longer used, and `sctp_nla_policy`
+  caps the attribute at `HEARTBEAT_SENT`, value 8. The message gives no
+  affected version, crash trace, or field report. [SCTP UAPI
+  enum](/home/sasha/linux-
+  cve/include/uapi/linux/netfilter/nf_conntrack_sctp.h:8) · [Netlink
+  policy](/home/sasha/linux-
+  cve/net/netfilter/nf_conntrack_proto_sctp.c:592)
+- **1.4 Record:** This is an explicit correctness fix. Its less obvious
+  effect is on software that reads the specification. The wrong names
+  appear in decoded replies as well as generated documentation, both
+  verified below.
 
 ### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `arch/um/drivers/cow_user.c`, **+33/−1**.
-Only `read_cow_header()` changes behavior. The other edit replaces its
-preceding comment. |
-| 2.2 Before and after | **V1 and V2:** each formerly accepted its path
-unconditionally. Each now searches its own array for a NUL. **V3 and
-legacy V3:** each now exits on zero alignment before `ROUND_UP()` and
-checks its own path array. **Common tail:** a non-positive decoded
-sector size now exits before pathname duplication or successful return
-to the geometry caller. |
-| 2.3 Mechanism | `cow_strdup()` reaches `kstrdup()`, which calls
-`strlen()` without a field bound. `ROUND_UP()` divides by alignment, and
-`cow_sizes()` divides using sector size. The patch bounds each pathname
-scan with `sizeof` of the selected field and returns `-EINVAL` for the
-invalid values it detects. |
-| 2.4 Quality and risk | Each new rejection uses the existing exit that
-frees the header. Valid inputs retain their original path through the
-parser. The diff changes no format, API, locking, or I/O path. One
-caller behavior matters operationally: automatic detection may still
-open a rejected image as a raw disk. |
+- **2.1 Record:** `git show --numstat` and the full diff show one file,
+  one hunk, three additions, and three deletions. The hunk changes `nf-
+  ct-sctp-state` in `Documentation/netlink/specs/conntrack.yaml`. It
+  modifies no function. [Local enum](/home/sasha/linux-
+  cve/Documentation/netlink/specs/conntrack.yaml:71)
+- **2.2 Record:** The single hunk makes these substitutions on the
+  normal state-decoding path.
+
+  | Value | v7.3.6 label | Patched label | Local UAPI constant |
+  |---:|---|---|---|
+  | 1 | `cloned` | `closed` | `SCTP_CONNTRACK_CLOSED` |
+  | 6 | `shutdown-received` | `shutdown-recd` |
+  `SCTP_CONNTRACK_SHUTDOWN_RECD` |
+  | 8 | `shutdown-heartbeat-sent` | `heartbeat-sent` |
+  `SCTP_CONNTRACK_HEARTBEAT_SENT` |
+
+- **2.3 Record:** The bug is a value-to-name mapping error. YNL assigns
+  these enum values by position and looks up each received value by
+  number. The patch changes the names at the existing positions. [Enum
+  construction](/home/sasha/linux-
+  cve/tools/net/ynl/pyynl/lib/nlspec.py:109) ·
+  [Decoder](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:918)
+- **2.4 Record:** All three replacements match the local UAPI and the
+  kernel’s own state-name table. The compatibility risk is confined to
+  symbolic consumers. I verified that YNL’s symbolic lookup rejects all
+  three old spellings with the patched spec. A script matching one of
+  those output strings would need adjustment. [Kernel state
+  names](/home/sasha/linux-
+  cve/net/netfilter/nf_conntrack_proto_sctp.c:30)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | The unchecked V1–V3 paths, sector-size arithmetic, and V3
-alignment calculation are visible in the initial Git import,
-`1da177e4c3f4` (`v2.6.12-rc2`). That establishes a lower bound on their
-age. `f2ea394082c5` added legacy V3 recovery and the warning-only
-alignment checks. It first appears between `v2.6.17-rc1` and
-`v2.6.17-rc2` and is an ancestor of this checkout. |
-| 3.2 Originating change | The original email names `1da177e4c3f4` in a
-`Fixes:` trailer. Inspection confirms the original unsafe operations,
-and ancestry confirms the import is in `HEAD`. The later legacy-layout
-change accounts for the fourth parser branch. |
-| 3.3 File history | Intervening edits include byte-order conversion
-(`d824d0632890`), time handling (`853bc0ab341b`), and the
-`kernel_strrchr()` build fix (`91e901c65b4d`). The current file still
-contains the unchecked operations. |
-| 3.4 Author | Michael Bommarito has prior UML contributions, including
-`91e901c65b4d` in this file and `af421e9aed39` in the vector driver.
-`MAINTAINERS` lists reviewer Richard Weinberger and final signatory
-Johannes Berg as UML maintainers. |
-| 3.5 Prerequisites | No prerequisite surfaced in the scoped history or
-diff. The parser already includes `<string.h>`, and its existing error
-path and callers support the change. The exact preimage match and clean
-applicability check confirm it stands alone here. |
+- **3.1 Record:** `git blame -L 70,83` attributes all three names to
+  Florian Westphal’s `23fc9311a526`, which added the conntrack dump and
+  stats specification. `git merge-base --is-ancestor` found it absent
+  from `v6.14` and present in `v6.15-rc1`, `v6.15`, and local `HEAD`.
+  Its first mainline release was v6.15.
+- **3.2 Record:** There is no `Fixes:` target. I inspected the
+  introducing commit identified by blame and verified its ancestry
+  directly.
+- **3.3 Record:** Path-limited history showed later local corrections to
+  conntrack filter types and dump masks. The upstream candidate follows
+  `68fd293d99e4` and `19be13c9c1e9`, which change timestamp attributes
+  and GET reply lists, respectively. Their diffs touch separate
+  sections.
+- **3.4 Record:** The author-filtered Netlink history shows Jakub
+  Kicinski authored both neighboring corrections. The local
+  `MAINTAINERS` file lists him as a maintainer of YAML Netlink and
+  general networking. [YNL maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:30079)
+- **3.5 Record:** Neither preceding series commit is an ancestor of
+  `HEAD`. The candidate applied and passed the decoder test without
+  either one. No prerequisite backport is needed.
 
-### Phase 4 — Mailing list and external evidence
+### Phase 4 — Submission and review
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion | `b4 dig` matched the patch by patch ID. Its revision
-search found one standalone v1, dated June 22, 2026. The matched thread
-contains the submission and Weinberger’s July 22 review. His reply
-supplies `Reviewed-by`; it raises no objection or revision request.
-[Review reply](https://lore.kernel.org/linux-
-um/CAFLxGvz+e5cq6n0_juZWyU4iUpWqMkh1Dk9cu_0eSxAfRneEvw@mail.gmail.com/)
-|
-| 4.2 Recipients | `b4 dig -w` lists Michael Bommarito, UML maintainers
-Richard Weinberger, Anton Ivanov, and Johannes Berg, and the `linux-um`
-and `linux-kernel` lists. |
-| 4.3 Bug and testing | The author reports a KASAN slab out-of-bounds
-read in the V2 pathname-copy path and divide errors in both geometry
-cases. The patched parser rejected all three test images, UML continued,
-and a valid control image opened on both builds. The email offers logs
-on request. I did not inspect those logs or independently run UML. The
-thread establishes one author’s test report; the number of affected
-deployments is unknown. [Test report below the sign-
-off](https://lore.kernel.org/linux-
-um/20260622124823.1695944-1-michael.bommarito@gmail.com/) |
-| 4.4 Series | Both `b4` and the UML archive search identify a single
-patch. No companion patch was found. |
-| 4.5 Stable discussion | The original email carries an author-supplied
-`Cc: stable@vger.kernel.org`. The reviewer supplied no separate stable
-nomination. Targeted stable-archive searches found no separate
-discussion of this validation fix. A broader query found an older UBD
-disk-size fix, `8535639810e5`, which obtains the size from the backing
-file and leaves header validation unresolved. |
+- **4.1 Record:** `b4 dig -c 924c8a610d3a` matched patch 3/7 by exact
+  patch ID. `b4 dig -a` found one revision, v1. Direct web access
+  failed, and the first `b4` lookup encountered transient HTTP 503
+  responses. A subsequent `b4 dig -m` retrieved the 11-message thread.
+  Hangbin Liu reviewed the series against the conntrack code. The
+  retrieved discussion contained no objection or stable nomination. [Sub
+  mission](https://patch.msgid.link/20260910003852.2184031-4-
+  kuba@kernel.org) ·
+  [Review](https://lore.kernel.org/netdev/aqJQ2rz2HDF5FTM3@fedora/)
+- **4.2 Record:** `b4 dig -w` confirmed that the recipients included
+  `netdev`, `netfilter-devel`, YNL maintainer Donald Hunter, and
+  Netfilter maintainers Florian Westphal and Pablo Neira Ayuso. Hangbin
+  Liu supplied the recorded review.
+- **4.3 Record:** The commit’s link leads to the patch submission. The
+  cover letter describes issues found during review. I found no separate
+  user report establishing an incident or affected-user count. [Series
+  cover letter](https://lore.kernel.org/netdev/20260910003852.2184031-1-
+  kuba@kernel.org/)
+- **4.4 Record:** The other six patches cover timestamps, GET reply
+  lists, NAT attribute IDs, helper information, per-CPU stats, and
+  obsolete attributes. The series listing and standalone application
+  test establish that the SCTP correction can be taken independently.
+- **4.5 Record:** Direct stable-archive web access returned HTTP 403.
+  Archive queries through `liblore` found the netdev thread and returned
+  no matches for the stable-list subject and old-label searches. I found
+  no stable-specific rationale in either direction.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `read_cow_header()` is the sole modified
-function. [Parser](</home/sasha/linux-
-cve/arch/um/drivers/cow_user.c:284>) |
-| 5.2 Callers | `ubd_file_size()` calls it during automatic size
-detection. `open_ubd_file()` calls it when opening a possible COW image.
-These paths run during device setup. [Size
-detection](</home/sasha/linux-cve/arch/um/drivers/ubd_kern.c:487>) ·
-[Image open](</home/sasha/linux-cve/arch/um/drivers/ubd_kern.c:636>) |
-| 5.3 Callees | `file_reader()` uses `pread()`. The pathname copy goes
-through `cow_strdup()` → `uml_strdup()` → `kstrdup()` → `strlen()`. A
-successful COW open proceeds to `cow_sizes()`. The new errors exit
-before those unsafe uses. [String duplication](</home/sasha/linux-
-cve/mm/util.c:82>) · [Geometry](</home/sasha/linux-
-cve/arch/um/drivers/cow_user.c:128>) |
-| 5.4 Call chain | Boot configuration reaches `ubd_init()` →
-`ubd_add()`. Runtime management reaches `ubd_config()` → `ubd_add()` in
-process context. `ubd_add()` calls `ubd_file_size()` and
-`ubd_open_dev()`; the latter calls `open_ubd_file()`. An unprivileged
-**host** user can launch a UML instance. I did not establish that an
-arbitrary unprivileged **guest** process can select a new host image.
-[Device setup](</home/sasha/linux-cve/arch/um/drivers/ubd_kern.c:829>) ·
-[UML execution model](</home/sasha/linux-
-cve/Documentation/virt/uml/user_mode_linux_howto_v2.rst:35>) |
-| 5.5 Similar code | All four read layouts share the same eventual
-pathname copy and receive a field-specific bound. On the creation side,
-the existing V3 writer checks path length and `ubd_open_dev()` supplies
-`SECTOR_SIZE` and `PAGE_SIZE`. [Writer](</home/sasha/linux-
-cve/arch/um/drivers/cow_user.c:203>) · [Creation
-caller](</home/sasha/linux-cve/arch/um/drivers/ubd_kern.c:734>) |
+- **5.1 Record:** No function is added or modified. Semcode was
+  unavailable, so I traced the enum reference and its consumers using
+  local source searches.
+- **5.2 Record:** The `sctp-state` attribute references `nf-ct-sctp-
+  state` and has type `u8`. The Python YNL CLI passes dump replies
+  through `YnlFamily`, whose `_decode()` follows the nested attributes
+  and calls `_decode_enum()`. [Attribute definition](/home/sasha/linux-
+  cve/Documentation/netlink/specs/conntrack.yaml:255) · [CLI dump
+  path](/home/sasha/linux-cve/tools/net/ynl/pyynl/cli.py:313)
+- **5.3 Record:** `_decode_enum()` obtains the label through
+  `entries_by_val[raw].name`. On the kernel side, `sctp_to_nlattr()`
+  writes `ct->proto.sctp.state` with `nla_put_u8()`. This explains how
+  the kernel can emit the correct byte while the tool displays the wrong
+  state. [YNL lookup](/home/sasha/linux-
+  cve/tools/net/ynl/pyynl/lib/ynl.py:918) · [Kernel
+  serialization](/home/sasha/linux-
+  cve/net/netfilter/nf_conntrack_proto_sctp.c:559)
+- **5.4 Record:** I traced a userspace GET dump through
+  `ctnetlink_get_conntrack()`, `ctnetlink_dump_table()`,
+  `ctnetlink_fill_info()`, and `ctnetlink_dump_info()` to
+  `ctnetlink_dump_protoinfo()` and the SCTP serializer. The CLI prints
+  the decoded reply. [GET handler](/home/sasha/linux-
+  cve/net/netfilter/nf_conntrack_netlink.c:3773) · [Protocol
+  dispatch](/home/sasha/linux-
+  cve/net/netfilter/nf_conntrack_netlink.c:197)
+- **5.5 Record:** A scoped `git grep` over Netlink documentation, YNL,
+  Netfilter, and its UAPI headers found the three old enum entries only
+  in `conntrack.yaml`. The sibling TCP state attribute uses the same
+  enum-reference mechanism.
 
-### Phase 6 — Local-tree applicability
+### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` and the top-level Makefile
-identify **v7.3.6**. Direct inspection confirms the unchecked pathname
-copies, non-positive sector-size acceptance, and both warning-only
-alignment branches. |
-| 6.2 Backport difficulty | **Clean apply.**
-`HEAD:arch/um/drivers/cow_user.c` and the candidate parent’s file are
-the same blob, `dc1d1bcd85ec2`. `git apply --check --verbose` exited 0.
-|
-| 6.3 Equivalent fix | Scoped history and current caller inspection
-found no equivalent guard. With an explicit backing file, a parser error
-fails the COW open. With automatic detection, `-EINVAL` can lead to raw-
-image handling. Both paths avoid using the rejected fields as COW
-metadata. [Caller error handling](</home/sasha/linux-
-cve/arch/um/drivers/ubd_kern.c:640>) |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`. The Makefile
+  independently reported `7.3.6`. The checked-out specification matches
+  `HEAD` and contains all three incorrect entries at lines 75, 80, and
+  82. [Local specification](/home/sasha/linux-
+  cve/Documentation/netlink/specs/conntrack.yaml:75)
+- **6.2 Record:** `git apply --check --verbose` accepted the upstream
+  diff. I separately applied it with zero fuzz to a temporary copy of
+  the `HEAD` file. Both original and patched specifications passed
+  validation against the checkout’s `netlink-raw.yaml` schema.
+- **6.3 Record:** Path-limited history searches for the SCTP names found
+  the original definition and no intervening correction. Decoding with
+  the unmodified local file independently confirmed that the defect is
+  still present.
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** by population. UBD is specific to
-User-Mode Linux, but it handles block-device setup for those instances.
-`CONFIG_BLK_DEV_UBD` depends on UML, and `BLK_DEV_COW_COMMON` defaults
-to that driver setting. [Kconfig](</home/sasha/linux-
-cve/drivers/block/Kconfig:111>) |
-| 7.2 Activity | The latest 20 changes under `arch/um/drivers` include
-recent UBD and vector-driver work. The COW parser itself changes
-infrequently; its file history shows the 2026 build fix preceded by 2019
-edits. |
+- **7.1 Record:** **IMPORTANT**, scoped to the Netfilter conntrack
+  Netlink specification and its consumers. The affected file falls under
+  the local YNL maintainers. Live SCTP conntrack reporting uses the
+  objects selected by `CONFIG_NF_CT_PROTO_SCTP` and
+  `CONFIG_NF_CT_NETLINK`. [Netfilter build rules](/home/sasha/linux-
+  cve/net/netfilter/Makefile:16)
+- **7.2 Record:** The latest 20 non-merge commits under
+  `Documentation/netlink/specs` show active maintenance, including
+  conntrack filter and mask fixes. Blame shows that the three SCTP
+  labels survived those edits.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | UML users who attach host files through UBD and enter
-the COW parser. |
-| 8.2 Trigger | Parsing an affected image during boot-time or
-management-console device setup. The failure depends on image contents.
-The submission documents reproduction; deployment frequency is unknown.
-|
-| 8.3 Severity | **HIGH** for the affected UML instance. The author
-observed a heap over-read and divide errors during disk setup. Host-
-kernel compromise, privilege escalation, and disclosure to another user
-are unverified and do not factor into the verdict. |
-| 8.4 Trade-off | High benefit for affected instances and low regression
-risk. The guards prevent observed failures, the author’s valid-image
-control passed, and the patch applies exactly. Raw fallback is the main
-operational qualification when interpreting “rejected.” |
+- **8.1 Record:** The affected population is readers of the conntrack
+  specification and users of tools that consume it. Running the
+  checkout’s RST generator before and after produced exactly the three
+  documented label changes.
+- **8.2 Record:** The display error occurs every time a spec-based
+  decoder encounters 1, 6, or 8 in an SCTP state attribute. A live
+  conntrack dump requires `CAP_NET_ADMIN` in the relevant network
+  namespace. Reading the documentation or decoding saved attributes
+  needs no live dump. Field frequency is unverified. [Netfilter
+  permission check](/home/sasha/linux-cve/net/netfilter/nfnetlink.c:650)
+- **8.3 Record:** **LOW severity.** I compiled the enum and attribute
+  constants from local UAPI headers, constructed nested Netlink
+  attributes, and ran the checkout’s YNL decoder against identical bytes
+  before and after the patch. All nine supported values round-tripped
+  under both specifications. Only 1, 6, and 8 changed their displayed
+  names, and all nine patched names matched the UAPI. This was an
+  offline decoder test.
+- **8.4 Record:** **Modest benefit, low risk, favorable trade-off.** The
+  fix removes a demonstrably misleading diagnostic, particularly the
+  implication that a heartbeat signifies shutdown. The wire values and
+  kernel state machine are unaffected. Dependence on old output strings
+  is the specific compatibility concern. No deployed dependency on them
+  was verified.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** the vulnerable code is present, the original
-submission documents before/after tests and a valid control, a UML
-maintainer reviewed it, and the patch applies cleanly. **Against or
-limiting:** the affected population is narrow, and the existing raw
-fallback qualifies the effect of a parse error. **Unresolved:** raw test
-logs, deployment incidence, and arbitrary guest-user reachability. |
-| 9.2 Stable rules | **1. Correct and tested — PASS**, from control-flow
-inspection and the author’s UML tests. **2. Real user-facing bug —
-PASS**, reproduced during UBD setup. **3. Important issue — PASS**, heap
-over-read and divide errors. **4. Small and contained — PASS**, one
-function, +33/−1, 83 diff lines with standard context. **5. No new
-feature or API — PASS**, existing parser and error contract. **6.
-Applies locally — PASS**, identical preimage and successful dry run.
-[Local stable rules](</home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8>) |
-| 9.3 Exceptions | None needed. This qualifies as a tested memory-safety
-and correctness fix. |
-| 9.4 Decision | The verified failures and the clean, contained fix
-justify backporting this commit to v7.3.6. |
+- **9.1 Record:** In favor are the reproduced decoder error, incorrect
+  generated documentation, independent review, three-line scope, and
+  clean standalone application. Against are the low severity and the
+  change to three observable strings. The number of affected deployments
+  and any scripts relying on the old labels remain unverified.
+- **9.2 Record:** I checked the requested criteria against the patch,
+  the local tests, and the [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8).
 
-### Verification
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | All nine patched labels
+  matched the compiled UAPI constants in the decoder test. |
+  | Fixes a real user-visible bug | PASS | The local decoder and
+  generated documentation both produced the incorrect names. |
+  | Serious failure such as crash, corruption, or deadlock | FAIL | The
+  verified consequence is incorrect state reporting, rated LOW. |
+  | Small and contained | PASS | One YAML hunk, three lines replaced. |
+  | No new feature or API | PASS | The existing attribute, numeric
+  values, and supported state set are preserved. |
+  | Applies to this tree | PASS | Clean apply to v7.3.6 without
+  prerequisites or adjustments. |
 
-- **Phase 1.** Read the supplied message and the local upstream commit
-  object. Compared their subject, body, author, trailers, and message
-  ID.
-- **Phase 2.** Compared the old and new blobs, inspected every changed
-  branch, and checked the diff statistics and whitespace. Confirmed
-  +33/−1 in one file and the shared `-EINVAL` cleanup.
-- **Phase 3.** Ran line-limited blame, inspected the initial import and
-  legacy-layout commit, checked ancestry against named releases and
-  `HEAD`, and reviewed path-limited file, function, and author history.
-  Cross-checked reviewer roles against `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both
-  messages in the matched thread. The web viewer could not open lore
-  directly. Direct archive queries recovered the UML and stable search
-  results; retrying the broader stable query returned seven older
-  results. The author’s runtime results are verified as reported,
-  without an independent replay.
-- **Phase 5.** Semcode was unavailable. Source searches and direct reads
-  identified the two callers, the boot and management-console paths,
-  `pread()`, the duplication chain, geometry helpers, and the writer’s
-  conventions.
-- **Phase 6.** Checked `HEAD`, `git describe`, Makefile version fields,
-  parser blob IDs, caller error handling, scoped history, and `git apply
-  --check`. The initial sandbox launch failed because `/tmp` had
-  exhausted its inodes. The read-only checks succeeded on retry. The
-  reviewed source files were unchanged.
-- **Phases 7–8.** Read the UBD Kconfig, Makefile, UML documentation, and
-  recent driver history. Assessed severity using the local call paths
-  and the author’s reported KASAN and arithmetic failures.
-- **Phase 9.** Read the local stable rules, verified upstream ancestry,
-  counted the standard-context diff, and checked the six criteria
-  against the preceding evidence. No local UML boot or runtime test was
-  performed.
+- **9.3 Record:** The requested exception is a **documentation
+  correction**. The local stable rules exclude trivial spelling changes
+  *without user benefit*. The before-and-after decoder test establishes
+  that benefit here.
+- **9.4 Record:** Backport the candidate independently to v7.3.6. It
+  corrects what users see for existing kernel states with a tested,
+  narrowly scoped change.
 
 **YES**
 
- arch/um/drivers/cow_user.c | 34 +++++++++++++++++++++++++++++++++-
- 1 file changed, 33 insertions(+), 1 deletion(-)
+ Documentation/netlink/specs/conntrack.yaml | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/arch/um/drivers/cow_user.c b/arch/um/drivers/cow_user.c
-index dc1d1bcd85ec2..bb9f05ac70cf4 100644
---- a/arch/um/drivers/cow_user.c
-+++ b/arch/um/drivers/cow_user.c
-@@ -279,7 +279,7 @@ int file_reader(__u64 offset, char *buf, int len, void *arg)
- 	return pread(fd, buf, len, offset);
- }
- 
--/* XXX Need to sanity-check the values read from the header */
-+/* Sanity checks are performed after reading each header version below. */
- 
- int read_cow_header(int (*reader)(__u64, char *, int, void *), void *arg,
- 		    __u32 *version_out, char **backing_file_out,
-@@ -325,6 +325,12 @@ int read_cow_header(int (*reader)(__u64, char *, int, void *), void *arg,
- 		*sectorsize_out = header->v1.sectorsize;
- 		*bitmap_offset_out = sizeof(header->v1);
- 		*align_out = *sectorsize_out;
-+		if (!memchr(header->v1.backing_file, '\0',
-+			    sizeof(header->v1.backing_file))) {
-+			cow_printf("%s - V1 backing_file not terminated\n",
-+				   __func__);
-+			goto out;
-+		}
- 		file = header->v1.backing_file;
- 	}
- 	else if (version == 2) {
-@@ -338,6 +344,12 @@ int read_cow_header(int (*reader)(__u64, char *, int, void *), void *arg,
- 		*sectorsize_out = be32toh(header->v2.sectorsize);
- 		*bitmap_offset_out = sizeof(header->v2);
- 		*align_out = *sectorsize_out;
-+		if (!memchr(header->v2.backing_file, '\0',
-+			    sizeof(header->v2.backing_file))) {
-+			cow_printf("%s - V2 backing_file not terminated\n",
-+				   __func__);
-+			goto out;
-+		}
- 		file = header->v2.backing_file;
- 	}
- 	/* This is very subtle - see above at union cow_header definition */
-@@ -354,8 +366,15 @@ int read_cow_header(int (*reader)(__u64, char *, int, void *), void *arg,
- 		if (*align_out == 0) {
- 			cow_printf("read_cow_header - invalid COW header, "
- 				   "align == 0\n");
-+			goto out;
- 		}
- 		*bitmap_offset_out = ROUND_UP(sizeof(header->v3), *align_out);
-+		if (!memchr(header->v3.backing_file, '\0',
-+			    sizeof(header->v3.backing_file))) {
-+			cow_printf("%s - V3 backing_file not terminated\n",
-+				   __func__);
-+			goto out;
-+		}
- 		file = header->v3.backing_file;
- 	}
- 	else if (version == 3) {
-@@ -385,14 +404,27 @@ int read_cow_header(int (*reader)(__u64, char *, int, void *), void *arg,
- 		if (*align_out == 0) {
- 			cow_printf("read_cow_header - invalid COW header, "
- 				   "align == 0\n");
-+			goto out;
- 		}
- 		*bitmap_offset_out = ROUND_UP(sizeof(header->v3_b), *align_out);
-+		if (!memchr(header->v3_b.backing_file, '\0',
-+			    sizeof(header->v3_b.backing_file))) {
-+			cow_printf("%s - V3 backing_file not terminated\n",
-+				   __func__);
-+			goto out;
-+		}
- 		file = header->v3_b.backing_file;
- 	}
- 	else {
- 		cow_printf("read_cow_header - invalid COW version\n");
- 		goto out;
- 	}
-+
-+	if (*sectorsize_out <= 0) {
-+		cow_printf("%s - invalid sectorsize %d\n", __func__,
-+			   *sectorsize_out);
-+		goto out;
-+	}
- 	err = -ENOMEM;
- 	*backing_file_out = cow_strdup(file);
- 	if (*backing_file_out == NULL) {
+diff --git a/Documentation/netlink/specs/conntrack.yaml b/Documentation/netlink/specs/conntrack.yaml
+index 1357a34b88831..81da2c02a43fb 100644
+--- a/Documentation/netlink/specs/conntrack.yaml
++++ b/Documentation/netlink/specs/conntrack.yaml
+@@ -72,14 +72,14 @@ definitions:
+     type: enum
+     entries:
+       - none
+-      - cloned
++      - closed
+       - cookie-wait
+       - cookie-echoed
+       - established
+       - shutdown-sent
+-      - shutdown-received
++      - shutdown-recd
+       - shutdown-ack-sent
+-      - shutdown-heartbeat-sent
++      - heartbeat-sent
+   -
+     name: nf-ct-status
+     type: flags
 -- 
 2.53.0
 
