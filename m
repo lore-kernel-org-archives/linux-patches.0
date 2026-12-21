@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869498;
-	b=b8lR7IeBqy2qznAl7DqmhIa8KpmHUC/wasiuvNJ4+ppNcJT9uPcLZPVsBW7qMMAFS//K
-	 gC7Vv9RE7sD2G+nXVZGRfqPawMPOFjpM6XBbBBzbMMNHxoQmxjVwIwamykBX5yi5OVsNf
-	 wIn9qF05j/v5pyYtKKwDoi/IuJhBMzfxS9mwOnXtraqDnqPjuTqkp8Ok7arf+2btb2sE1
-	 eyr36/mZFTYKRsAw9U4HOEsDOnF+0/7Zd3OgWkkD7w602gasBb56gjW9AurBmmQPVitX1
-	 O1nKqn6V6j4aBHElUvx5gWpj0MgfruqchR9thO7H2VseYS1GgNUTB99fnmQuFpBSHcA==
+	t=1797869500;
+	b=sDBKBQhg4dDuyw8h4xKr46XY8aAJrcMZ4Z+kjKVeE7awxwqsH2NvUi+Uchzt3U1iEOTW
+	 PtKeHFbqZmulrrblCfL2lkdaeiOj3iyKocbBe6IhdPdDlvGaCM27P6ouG3kGqfOC0HO6k
+	 ZurriEb1KsgiSYdqpkZ3QDWg9EWmIiztoatMukfK60mHdG3aPxDVjMU+NHwvNW1X7axH8
+	 vh1jWLuH+6CO7zmfy03QGxHViG2Y/sV3cS3NnNpo+H/hwkXOAe0TJ2qRmb6ZDfFrSlpOA
+	 ejOcsLIqXvBcMwH/b78d8osqUJAy1Yy9OCeFS4xNzmQ2kiGFd+R1r5BC/LotmHBhtqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869498;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869500;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cvaCcalYdPpBYmqbfTIU9GYOFCZZ5YF8g6ufLxyKEt0=;
-	b=1fmWf+VgD/S1NfeMPy8uX20pDFh5JipgDOstXEneSUT3mCJyi1xYUyHL8ceL/S3xYLqD
-	 Kn1UAfmW8p3QURSq4w8AP36Yw/e57uZOOmU14rpA2D4+Y0Vz7hI4WCKxsDpnV/n3VMCt1
-	 KO3qrKAtH6nw5uwbQze3OBbjxfjIfEZTcwjC2FTS7KoGlTA4dRWHjL5Sg5qrzF5OeUQFl
-	 0X+eO9wsBXUrbF5GShF0XMt+//Ow2zocoZcTZ6XzGKsndvd8979Fy546jenuznNi8j6Zi
-	 3KQg9Gh9TmBo6uJAWc8GDAhrOBLYYzHu0MFRroHKu2wup8dCZlHsL+QkVj/VYOzz2DA==
+	bh=rT4hlqXL4atd1BjFOfSApJGX0vDf8qMykrvgyhxk5sE=;
+	b=lytZI/o+bCQCq9jE67vSmjeHreVzjwz25emyN5QwdqHmE7wuzo7lcKbN/bOxNDlWsq3O
+	 G2GmV6QiydS03H3DFskoTYKDBpWPOjI1hyAa3Lql9uW0YCnakkHCAbQ9VO5h9Qj5GWNsw
+	 V3LOG7Q2PHqwrIkfxuxNbf8V7yFXAIBpYRwGMzy1kM6FlCezYIZmRcweDiuM4KPfy9bze
+	 D7Arw9Pe6QC4N5TwZAXqzM6qn4d8+en3sneEe3PYN9f5JGff7ShOQsvhxW/FX7agisRnQ
+	 jO0F+NS9F/B5fS4fWVjxMlIs0i0KeW2HKCi2JOXf/zOueL6hNgSxC/6Zj32gIv5CIsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xMiGYeiC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RblVr1vK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54E23606A31A;
-	Mon, 21 Dec 2026 16:11:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D711C606A682;
+	Mon, 21 Dec 2026 16:11:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xMiGYeiC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5BB41F000D9;
-	Mon, 21 Dec 2026 16:11:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RblVr1vK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 438331F000D9;
+	Mon, 21 Dec 2026 16:11:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869498;
-	bh=cvaCcalYdPpBYmqbfTIU9GYOFCZZ5YF8g6ufLxyKEt0=;
+	s=korg; t=1797869500;
+	bh=rT4hlqXL4atd1BjFOfSApJGX0vDf8qMykrvgyhxk5sE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xMiGYeiCjmQWk8EmbP3vjj9I0NuCuYdc2y+kIH/yy2R2+HUwvaRQ54sryk3JYRkxc
-	 puCvFEZc2S5wHARnGk7U0GCcrMkEUWYjPHlZEQslL3AXSTg43FHYHGYyzZ1e5OhLo0
-	 zQ5l9Q2euBpN2YFgFUOqU9BT8JwkScBxLPusLKnM=
+	b=RblVr1vKaZYVedHWBnBpEHTjZruXc7U41sbkHPmp9NybA6/BvA93fDtfzj1xJj8nB
+	 FfwJsIOoF044dP0hG/dlYr+h4wl8h7O3ZgbICGpZbT65iybWD8rSdtyrqkL2ot3Y2S
+	 p/0aVwj81umyeEWy0xKlc6cDaGVqyRSuTDCJMTeM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexei Starovoitov <ast@kernel.org>,
-	Paul Moses <p@1g4.org>,
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	Janis Edvarts Lacis <janislacis06@gmail.com>,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 6.18 059/336] tcp: reset congestion-control state when the route selects a new CA
-Date: Mon, 21 Dec 2026 16:50:00 +0100
-Message-ID: <20261221155104.696824442@linuxfoundation.org>
+Subject: [PATCH 6.18 060/336] tun: reject iterators that are not user backed in NAPI frags mode
+Date: Mon, 21 Dec 2026 16:50:01 +0100
+Message-ID: <20261221155104.720689893@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -68,51 +68,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Paul Moses <p@1g4.org>
+From: Janis Edvarts Lacis <janislacis06@gmail.com>
 
-commit 3935b9d12fdc64bc09b683e6fc8a81f8f3efe717 upstream.
+commit 892a4baa8285125e7463f40e462979e17063cdcc upstream.
 
-tcp_ca_dst_init() drops the reference to the old CA and installs the
-route's CA without calling the old release callback or clearing
-icsk_ca_priv. If icsk_ca_initialized is set, tcp_init_transfer()
-skips initialization of the new CA. When the route selects CDG,
-tcp_cdg_release() can then free a pointer CDG never allocated.
+The fragment allocation loop in tun_napi_alloc_frags() assumes that
+the underlying iterator is of type ITER_IOVEC. However, an io_uring
+fixed-buffer write to /dev/net/tun uses an ITER_BVEC iterator, causing
+the loop to interpret bio_vec entries as iovec entries.
 
-Run tcp_cleanup_congestion_control() and clear icsk_ca_priv before
-installing different ops. If the route selects the current ops, drop
-only the extra reference and keep the socket's state.
+This can result in an SKB where the sum of the fragment sizes does
+not match skb->data_len. Consumers relying on skb_frag_size() may
+access uninitialized fragment data, potentially leading to kernel
+memory disclosure. The length mismatch was reproduced using an io_uring
+fixed-buffer write to a TAP device, see the reproducer code below.
 
-Fixes: 81164413ad09 ("net: tcp: add per route congestion control")
-Reported-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://lore.kernel.org/netdev/DNASOXUN4KAE.1IJL3LGF4E1DO@gmail.com/
+Reject non-user-backed iterators in tun_napi_alloc_frags() with
+-EINVAL. Route both early rejection paths through the existing free
+label to release any skb cached in napi->skb.
+
+The bug was discovered by looking through patchwork and seeing Willem's
+response to Sashiko's review. Tested on an x86-64 QEMU guest with 4 KiB
+pages.
+
+Fixes: 90e33d459407 ("tun: enable napi_gro_frags() for TUN/TAP driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Paul Moses <p@1g4.org>
-Link: https://patch.msgid.link/c583fcda07822f6e409c30747cda78289ac48ea0.1796812457.git.p@1g4.org
+Suggested-by: Willem de Bruijn <willemdebruijn.kernel@gmail.com>
+Link: https://lore.kernel.org/netdev/willemdebruijn.kernel.3587ccd7685e2@gmail.com/
+Signed-off-by: Janis Edvarts Lacis <janislacis06@gmail.com>
+Link: https://patch.msgid.link/20261209164314.12382-1-janislacis06@gmail.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv4/tcp_output.c |   10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ drivers/net/tun.c |   11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
---- a/net/ipv4/tcp_output.c
-+++ b/net/ipv4/tcp_output.c
-@@ -4033,9 +4033,15 @@ static void tcp_ca_dst_init(struct sock
- 	rcu_read_lock();
- 	ca = tcp_ca_find_key(ca_key);
- 	if (likely(ca && bpf_try_module_get(ca, ca->owner))) {
--		bpf_module_put(icsk->icsk_ca_ops, icsk->icsk_ca_ops->owner);
-+		if (ca == icsk->icsk_ca_ops) {
-+			bpf_module_put(ca, ca->owner);
-+		} else {
-+			tcp_cleanup_congestion_control(sk);
-+			memset(icsk->icsk_ca_priv, 0,
-+			       sizeof(icsk->icsk_ca_priv));
-+			WRITE_ONCE(icsk->icsk_ca_ops, ca);
-+		}
- 		icsk->icsk_ca_dst_locked = tcp_ca_dst_locked(dst);
--		WRITE_ONCE(icsk->icsk_ca_ops, ca);
- 	}
- 	rcu_read_unlock();
- }
+--- a/drivers/net/tun.c
++++ b/drivers/net/tun.c
+@@ -1421,9 +1421,16 @@ static struct sk_buff *tun_napi_alloc_fr
+ 	int err;
+ 	int i;
+ 
++	if (unlikely(!user_backed_iter(it))) {
++		err = -EINVAL;
++		goto free;
++	}
++
+ 	if (it->nr_segs > MAX_SKB_FRAGS + 1 ||
+-	    len > (ETH_MAX_MTU - NET_SKB_PAD - NET_IP_ALIGN))
+-		return ERR_PTR(-EMSGSIZE);
++	    len > (ETH_MAX_MTU - NET_SKB_PAD - NET_IP_ALIGN)) {
++		err = -EMSGSIZE;
++		goto free;
++	}
+ 
+ 	local_bh_disable();
+ 	skb = napi_get_frags(&tfile->napi);
 
 
