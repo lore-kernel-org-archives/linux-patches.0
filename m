@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875101;
-	b=Hb/+3ZCKYI1fEhlEiU3IkvKAN+6yi+9zaMHqiPF4AILbggiV7IFjZfVGYI9aKR/AjLQ1
-	 ne0/5hERb5fBrDnoRC8sEAL+JJugVY5p07nEAxcN5jk8xRVe/Grsfe5zAl3peRKQ6BIXL
-	 Ol7DEznXyaE8PE/6Tr9kod80Z6e60GCIOEFTszK99ZpvGkGp0ziYqJ00yRSiH/yT0Ulk/
-	 JsDu+eLBXT8bwpGA45vZRsgNBggUEtAJgFuCWxmxRgguij2ZPRvVq8J3gQ8aJQhE6k8yk
-	 QB4rTXQEKmQkG6RR1L5fdXm9O0p6m+PNhfWLzC7pjJiDzsBPKOJv9w4rmSLo9I2/BPw==
+	t=1797875103;
+	b=TxcUgHe7MnTZVDNJDfS52U4gKDP2eG7wX0i+ZWr9HCsrYTuEe6l2BOUfue1VHbsnEuOw
+	 x3O6dlD4W/tGTG7CEC2BuwOtykVDWbs2ZZ00zx2YZ8f5U1WyAke7v8yWsRUQt8i7G40Bi
+	 8EUoasKxZrghTSC8vKTSloV8C0/hTSY/kJ669PBq++KeXVwzU2072DQ+DTEzJfyQLABzL
+	 Bq5jsa/O1wl6kXG8LeDBwLtAQL82Tqg7f94MinVe64K6Ohk8wP1rtt3nKSspnRstES/8I
+	 QMYalsSnZCUw//VenXeGKyUONVcGc4VJ+XNnF1xP3UjKKR7S/0xkxnG/wgHLAMVKfSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875101;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875103;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=S+wgS5SS0xukD/OBcya4SBfUUhSMP9XTPOCe+xyo3NA=;
-	b=UUEBuqrKO/ROBHWdP1/1CwssmJauulQNzY0bY8MirbLNZmKlyleFL/EznNLzzpLXZfjf
-	 Vvr2sWl2JCSzksqD44Nn6Bov1tLCfh3XEOwVwXOFGlH+5p+PuGjKebRgki4aI9Smy8fbz
-	 X1h3Q/m7ParKzRwxVFATp1/MVEuO6/trTZoBL5vZoPDjxItynzsOqZ2CX8d+ONZuNUbpt
-	 f6DTtkrVgAe9BoahQmDofUR1qKMcZEzAZCuDMShKfcPP6e4bL32jPTV5XK+rLDHUhPPQ8
-	 wy00RNU6OoD2DDvOjj6JSK3AphqZLifrxV35WEQvdDyRbye/yK27TP+a8dt7DBOLPbg==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=J9949DdeBX/cbvoREFY6ejzmpLHNdbFNknxylpeST8Y=;
+	b=iRgPuY6v0PXazdPZeqq4bjg6aPM05z/QDO7rPIlLQbNP6g3yOREFFrbOJDH10+f7TWL4
+	 V4AQD+5mj72vfPCp0QXJfEFZmWCL2lsVH9rAX/9/VPRJonA3aJC5Qd93KTqs9gOUltQzm
+	 p3Bu5NJQIrvfAbb3KUI4FwmJhA46Jmgq86nB6F0bZAbgtxevVzPhzIwIbGJye9M8S//6+
+	 clvyo0v1linwh1wn76/o9tNejVQmZPaimoiy9xSckN96Tg8qb1RtrrfxqlBc7AShoHMlI
+	 AiLnxZ6P+vQ5N1T1JOqYEKRfot0wVPjHyZGzB153M2zls/eiGm+h6vFHGF4pQuqVVnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FrkURquG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lKcdp1Rg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4862360CC089;
-	Mon, 21 Dec 2026 17:45:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 274026089038;
+	Mon, 21 Dec 2026 17:45:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FrkURquG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B520E1F000D9;
-	Mon, 21 Dec 2026 17:44:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lKcdp1Rg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C11C11F000DE;
+	Mon, 21 Dec 2026 17:45:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875101;
-	bh=S+wgS5SS0xukD/OBcya4SBfUUhSMP9XTPOCe+xyo3NA=;
+	s=k20260515; t=1797875102;
+	bh=J9949DdeBX/cbvoREFY6ejzmpLHNdbFNknxylpeST8Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FrkURquGHi9eti5nNY7wJcT5MMJZuatIk8yBv2NuxCMwe0qTNWsuXOyISXjGeNU8c
-	 zKbcKnCFxFgI5+QMfKsLQWgzXUTq787biZe+tu0UPfXxSLaqk4c76qKV/fH3Iq3XGj
-	 d3YM8qh1NTgVbx9WEJ7r1RQRqw6tC3QJmjLyhMAAyLoGmJ4CAIRK8WM4UTfiMEpHkz
-	 fkTNaaOIyMYBH+pV6OOjD/czHyxaF9Sg9eQo7jh9m4RyKAcA7GhVDgBHIIEATVdVKR
-	 TX5B4DVeCHq/dMJUMtsNDDyeWeKRIpudb8qEWqx0wQTSvd4wBU5MdXnMZt2EiidT/N
-	 tFBjnfW54xDhA==
+	b=lKcdp1RgP6AnaSiNoDgueAJlfdYjGCcguyPV8UXAIM1v4uqPUve+NDfwLb5mL4LEH
+	 vDHYNAxxfPoxwC+YXl6bnRI4tCywQ74Ue+jgWwlRlrfzVvcgvdsP0CLvE9ZDCHIuAE
+	 oYSQrBuwviB2dTGRRdpDv/B1v7bRI4G2mZ1FGFYNaC/miVmRJSHGkPHN2IQ29zGNgN
+	 BzN5cSYkTMCIsWoTqYQERIpkc/x5lyM50JfzYSX1NTUQvQmhst6bEthIWnDZdDHUAE
+	 x2Twj/8Md0jL2xyeFqNgpQ0JVX+ARMFKE+k3lDNA9HQiIWWdJrwD06ImfRshg9P3X2
+	 69P0LzjqeOwTQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Laurence Oberman <loberman@redhat.com>,
-	=?UTF-8?q?Kai=20M=C3=A4kisara?= <Kai.Makisara@kolumbus.fi>,
-	=?UTF-8?q?Kai=20M=C3=A4kisara?= <kai.makisara@kolumbus.fi>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+Cc: Alexey Charkov <alchark@flipper.net>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
 	Sasha Levin <sashal@kernel.org>,
-	jejb@linux.ibm.com,
-	martin.petersen@oracle.com,
-	linux-scsi@vger.kernel.org,
+	sre@kernel.org,
+	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] scsi: st: Restore the drive buffering mode after reset
-Date: Mon, 21 Dec 2026 12:05:56 -0500
-Message-ID: <20261221171316.1184659-1041-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] power: supply: bq27xxx: add support for BQ28Z620
+Date: Mon, 21 Dec 2026 12:05:57 -0500
+Message-ID: <20261221171316.1184659-1042-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,461 +64,395 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Laurence Oberman <loberman@redhat.com>
+From: Alexey Charkov <alchark@flipper.net>
 
-[ Upstream commit 614f374472127b8e279fc14bb6c45a23319f6b96 ]
+[ Upstream commit 5d32ee3bff8bc943095d04e801e1b45f1c695753 ]
 
-A device reset also returns the drive's buffered mode to its default.
-check_tape() reads the buffered mode with MODE SENSE on every open, so st
-follows the drive and a mode set by the user with MTSETDRVBUFFER is lost
-without any indication.  The value is also written back by every later MODE
-SELECT, including the one that restores a changed block size.
+Match the BQ28Z620 under its own chip ID so that code touching its
+relocated data flash can tell it apart from the BQ28Z610. Reuse the
+BQ28Z610 register map and properties, as the standard commands the
+driver reads are unchanged.
 
-Unlike density and block size, the buffered mode has no "changed" state
-that could be used to restore it.  Record the value set with MTSETDRVBUFFER
-and restore it after a reset together with density and block size: when
-MTREW, MTSEEK or MTEOM clear the reset condition, and after MTLOAD and
-MTRETEN.  It is restored first, so that the MODE SELECTs for density and
-block size carry the right value.
+Keep the 10 mW scaling of AveragePower() even though the BQ28Z620 TRM
+lists it in mW: readings on hardware match V * I only in 10 mW units.
 
-The buffered mode is a drive setting, not a property of the medium, so it
-is not cleared when a new session starts.
-
-Suggested-by: Kai Mäkisara <Kai.Makisara@kolumbus.fi>
-Assisted-by: Claude sashiko
-Signed-off-by: Laurence Oberman <loberman@redhat.com>
-Reviewed-by: Kai Mäkisara <kai.makisara@kolumbus.fi>
-Link: https://patch.msgid.link/20260929192821.997675-4-loberman@redhat.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Signed-off-by: Alexey Charkov <alchark@flipper.net>
+Link: https://patch.msgid.link/20261002-bq28z620-v1-2-bdcc10d42519@flipper.net
+Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `614f37447212` to the checked-out Linux v7.3.6 tree.** On an
-IBM LTO-5 drive, the author measured an explicit request for unbuffered
-mode being silently lost after reset. That changes when the drive may
-report a write as successful. The required recovery code exists in this
-checkout, the patch applies cleanly, and I compiled the patched driver
-object. [Hardware test and review thread](https://kernelthread.org/t/202
-60929192821.997675-1-loberman@redhat.com) · [Drive write-completion
-semantics](https://man7.org/linux/man-pages/man4/st.4.html)
+**Backport `5d32ee3bff8bc` to the checked-out v7.3.6 tree.** A gauge
+identified as `bq28z620` currently has no matching driver entry. The
+candidate supplies that entry and reuses the BQ28Z610 implementation
+already in this tree. A three-way application succeeded across all three
+files, and both affected driver objects compiled with Device Tree
+support enabled. [Verified v7.3.6
+patch](/tmp/bq28z620-review.kCpsu8Y9/bq28z620-v7.3.6.patch)
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `scsi: st`, verb **Restore**. Preserve the
-drive buffering mode selected before a device reset. |
-| 1.2 Tags | `Suggested-by: Kai Mäkisara <Kai.Makisara@kolumbus.fi>` ·
-`Assisted-by: Claude sashiko` · `Signed-off-by: Laurence Oberman
-<loberman@redhat.com>` · `Reviewed-by: Kai Mäkisara
-<kai.makisara@kolumbus.fi>` · `Link:
-https://patch.msgid.link/20260929192821.997675-4-loberman@redhat.com` ·
-`Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>`. No
-`Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc` trailer.
+| 1.1 Subject | `power: supply: bq27xxx` · **add** · recognize the TI
+BQ28Z620 under its own chip ID. |
+| 1.2 Tags | `Signed-off-by: Alexey Charkov <alchark@flipper.net>` ·
+`Link: https://patch.msgid.link/20261002-bq28z620-v1-2-
+bdcc10d42519@flipper.net` · `Signed-off-by: Sebastian Reichel
+<sebastian.reichel@collabora.com>`. These are the complete trailers. |
+| 1.3 Body | The author reports that the standard commands used by the
+driver match the BQ28Z610, while the data-flash layout differs. On
+hardware, average power agreed with voltage × current at 10 mW per
+count. TI’s manual specifies mW for that command. The message gives no
+affected kernel version, crash trace, or report of damaged hardware.
+[Driver submission](https://lore.kernel.org/linux-
+pm/20261002-bq28z620-v1-2-bdcc10d42519@flipper.net/) · [TI manual,
+§14.1.18](https://www.ti.com/lit/pdf/SLUUCO9) |
+| 1.4 Hidden fix | This is explicit device enablement. The concrete
+symptom is missing battery telemetry when the gauge is described by its
+own ID. The flash-layout difference explains why a distinct ID matters.
 |
-| 1.3 Body | A reset can return the drive to its default. On open,
-`check_tape()` reads the current mode with MODE SENSE. The driver has no
-separate record of the requested buffering mode, and subsequent density
-or block-size MODE SELECT commands carry the value read from the drive.
-The message identifies silent configuration loss and gives no affected-
-version range or crash trace. |
-| 1.4 Hidden fix | This is an explicit recovery fix. The existing ioctl
-succeeds before reset, but its setting can disappear during recovery. |
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | `drivers/scsi/st.c` adds 28 lines and removes 15.
-`drivers/scsi/st.h` adds two. The changes affect `st_int_ioctl()`,
-`st_restore_changed_settings()`, `st_ioctl()`, `st_probe()`, and private
-`struct scsi_tape`. |
-| 2.2 Hunk behavior | **Set mode:** `st_int_ioctl()` now records the low
-three bits of the request and marks them valid. **Restore helper:** it
-attempts buffering first, retries once on failure, then proceeds with
-density and block size. **Ioctl entry:** a `-1` sentinel distinguishes
-an absent request from valid mode 0. **Rewind, seek and end-of-media:**
-the reset branch attempts buffering before the other settings. **Load
-and retension:** the branch snapshots the request before the operation.
-A successful, ready load passes it to the helper. Successful non-
-immediate retension also runs the readiness check when buffering is the
-only saved setting. **Probe and header:** two per-drive fields hold the
-flag and value, and probe initializes the flag to zero. |
-| 2.3 Mechanism | This fixes lost configuration state. A successful
-buffering MODE SELECT updates `STp->drv_buffer`. Restoring it first
-makes subsequent density and block-size commands carry the intended
-bits. The saved request survives the new-session flag clearing. |
-| 2.4 Quality and risk | The ordering, mode-zero handling, and readiness
-gates are correct for the reported case. One limitation is that the
-patch remembers an *attempted* setting before the drive acknowledges it.
-A rejected request can therefore be retried at a later reset. Internal
-applications of a configured drive default also pass through the same
-setter. Recovery remains best-effort. |
+| 2.1 Inventory | `drivers/power/supply/bq27xxx_battery.c` +6/−0,
+`drivers/power/supply/bq27xxx_battery_i2c.c` +2/−0,
+`include/linux/power/bq27xxx_battery.h` +1/−0. Nine additions in one
+driver family. No function body changes. |
+| 2.2 Hunk behavior | The five core-driver hunks add the TI product
+reference, alias the register map, alias the property list, set the
+data-memory table to `NULL`, and add the chip descriptor with the
+BQ28Z610 options. The two bus-driver hunks add the I²C ID and OF
+compatible. The header hunk adds the enum value used by both tables. The
+affected execution path is normal matching and probe. |
+| 2.3 Mechanism | Local I²C matching compares the client name with table
+entries. The new `bq28z620` entry supplies `BQ28Z620` to probe, and
+setup uses that value to select the descriptor. The `NULL` data-memory
+table makes `bq27xxx_battery_settings()` return before configuration
+writes. [I²C match](/home/sasha/linux-cve/drivers/i2c/i2c-core-
+base.c:104) · [Probe](/home/sasha/linux-
+cve/drivers/power/supply/bq27xxx_battery_i2c.c:155) · [Data-memory
+guard](/home/sasha/linux-
+cve/drivers/power/supply/bq27xxx_battery.c:1525) |
+| 2.4 Quality | The existing signed power conversion and property
+callbacks serve the new ID directly. Inserting the enum member shifts
+`BQ34Z100` and `BQ78Z100`, but their local descriptors and match entries
+use symbolic constants. The only `checkpatch` finding was spacing before
+a comma in the new descriptor, consistent with the adjacent row. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | The MODE SENSE assignment, MODE SELECT buffering bits, and
-current-mode field trace to `1da177e4c3f41`, the v2.6.12-rc2 Git import.
-That is the earliest verified presence. `7081dc75df79` later added
-recovery of density and block size and is present by v6.15-rc1. |
-| 3.2 `Fixes` target | No target is named. I inspected `7081dc75df79` as
-the origin of the adjacent recovery logic. Its omission of buffering is
-visible in the local code. |
-| 3.3 File history | Local commit `0bb62dc4316d` introduced the
-load/retension restore helper. `0663d3ff1848` corrected tape position
-after load. Both are ancestors of this checkout. Upstream history
-identifies the candidate as the third patch of the series. |
-| 3.4 Author | Laurence Oberman also authored the local load-recovery,
-load-position, and partition fixes. Local `MAINTAINERS` marks the tape
-driver **Orphan**. Kai Mäkisara is credited in the driver and authored
-the earlier recovery logic. Martin K. Petersen is a listed SCSI
-maintainer. |
-| 3.5 Dependencies | The candidate requires the restore helper and its
-call sites, all present here. The position patch changes
-`do_load_unload()` bookkeeping. The later door-lock patch changes reset
-detection. Neither supplies a missing buffering dependency. |
+| 3.1 Blame | Dan Murphy’s `707d678a5c7c` introduced the BQ28Z610 map,
+descriptor, OF match, and enum. It first appeared in v5.9 and is an
+ancestor of local `HEAD`. This dates the implementation being reused.
+There is no identified bug-introducing commit for the missing newer ID.
+|
+| 3.2 Fixes target | No `Fixes:` trailer was present, so there was no
+tagged target to trace. |
+| 3.3 File history | The local history includes `e9387e9ab512`, which
+corrected the BQ28Z610 AverageEnergy register, and later polling fixes.
+Upstream `abe09806ef8b7` added a neighboring BQ27Z746 entry that is
+absent locally. It accounts for the patch-context mismatch. |
+| 3.4 Author | Alexey Charkov has prior power-supply contributions,
+including BQ25792 support and a BQ257xx voltage-clamping fix.
+`MAINTAINERS` lists Sebastian Reichel, the committer and second
+signatory, as power-supply maintainer. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:21775) |
+| 3.5 Prerequisites | The local tree contains both BQ28Z610 support and
+`c4d57c22ac65`, which implemented signed average-power scaling. The
+companion commit `5526d100dd478` updates the DT schema. Neither that
+schema change nor BQ27Z746 support is required to compile or execute the
+driver change. |
 
-### Phase 4 — Mailing list and hardware evidence
+### Phase 4 — Mailing list and external evidence
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the patch ID to **v4
-3/4**. The series went through v1–v4. Mäkisara suggested the buffering
-fix, it entered in v3, and the v4 cover letter records it as unchanged.
-Mäkisara reviewed the whole v4 series. The retrieved thread contains no
-NAK or stable nomination. [Original patch](https://patch.msgid.link/2026
-0929192821.997675-4-loberman@redhat.com) · [Revision history and replies
-](https://kernelthread.org/t/20260929192821.997675-1-
-loberman@redhat.com) |
-| 4.2 Recipients | `b4 dig -w` identified linux-scsi, SCSI maintainers
-Petersen and James Bottomley, Mäkisara, John Meneghini, Laurence
-Oberman, `emilne@redhat.com`, and `bgurney@redhat.com`. Mäkisara
-supplied the review. |
-| 4.3 Bug evidence | In test **R15**, Oberman set mode 0 and read the
-actual drive setting through the SCSI generic device. With patches 1–2,
-the IBM ULTRIUM-TD5 returned to mode 1 after reset and recovery. With
-patch 3, mode 0 was restored for `MTREW`, `MTLOAD`, and `MTRETEN`. The
-report identifies one tested drive model for this issue. `scsi_debug`
-does not implement this mode. [R15 results](https://kernelthread.org/t/2
-0260929192821.997675-1-loberman@redhat.com) |
-| 4.4 Series context | Patch 1 supplied the helper this candidate
-extends. Patch 2 corrected position and partition state. Patch 4
-addressed door locking. R15 compared against patches 1–2 already
-applied, isolating the buffering change. |
-| 4.5 Stable discussion | Searches of the stable archive mirror by exact
-subject and by `MTSETDRVBUFFER` plus `reset` returned no results. Direct
-lore access failed. I found no stable-specific objection or nomination
-and used neither as decision evidence. |
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID.
+Its revision search found v1, patch 2/2, dated October 2, 2026. The
+retrieved five-message thread contains the cover letter, two patches, a
+binding acknowledgment, and Reichel’s confirmation that he applied the
+series upstream. It contains no objection or stable nomination. [Series
+thread](https://lore.kernel.org/linux-
+pm/20261002-bq28z620-v1-0-bdcc10d42519@flipper.net/) |
+| 4.2 Review | Original recipients included Sebastian Reichel, Rob
+Herring, Krzysztof Kozlowski, Conor Dooley, Pali Rohár, Andrew F. Davis,
+and the `linux-pm`, `devicetree`, and `linux-kernel` lists. Kozlowski
+acknowledged **patch 1/2**, the binding. The driver patch carries no
+formal review or independent test trailer. [Binding
+acknowledgment](https://lore.kernel.org/linux-pm/20261003-adventurous-
+attractive-bird-fea9ef@quoll/) |
+| 4.3 Bug report | The commit link leads to the patch submission. The
+hardware measurement comes from the author. The thread identifies no
+separate incident, affected-user count, or observed flash corruption. |
+| 4.4 Series | Patch 1 adds the standalone `ti,bq28z620` compatible to
+the schema and explains why firmware should identify the part precisely.
+Patch 2 supplies runtime matching. The local schema lacks the
+compatible, so the companion matters for DT validation. [Binding
+submission](https://lore.kernel.org/linux-
+pm/20261002-bq28z620-v1-1-bdcc10d42519@flipper.net/) |
+| 4.5 Stable discussion | Stable-list subject and full-text searches for
+`bq28z620` returned no matches. No stable-specific request or technical
+objection surfaced in those searches. |
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | `st_int_ioctl()`, `st_restore_changed_settings()`,
-`st_ioctl()`, and `st_probe()`. The hunk following `st_common_ioctl()`
-changes the restore helper. |
-| 5.2 Callers | `st_ioctl()` is the tape character device’s
-`unlocked_ioctl` and is reached by the compat handler. It is the sole
-caller of the restore helper. `st_int_ioctl()` is called by
-`st_ioctl()`, the helper, `check_tape()`, `st_set_options()`,
-`set_mode_densblk()`, `flush_buffer()`, `st_flush()`, `read_tape()`, and
-itself. `st_probe()` is the SCSI driver’s probe callback. |
-| 5.3 Callees | `st_int_ioctl()` constructs MODE SELECT, calls
-`st_do_scsi()`, checks the result, and updates the current mode on
-success. The helper calls `st_int_ioctl()`. The relevant `st_ioctl()`
-paths call `reset_state()`, `do_load_unload()`, `check_tape()`, and the
-restore operations under the tape mutex. Probe allocates and initializes
-the per-drive state. |
-| 5.4 Reachability | A process with tape-device access reaches
-`st_ioctl()` through `MTIOCTOP`. Setting `MTSETDRVBUFFER` requires
-`CAP_SYS_ADMIN`. After reset detection marks the position unknown, a
-permitted recovery ioctl reaches the affected branch. Opening the tape
-reaches `check_tape()` through `st_open()`. [Ioctl entry and permission
-check](/home/sasha/linux-cve/drivers/scsi/st.c:3685) |
-| 5.5 Similar patterns | Density and block size already have separate
-requested values and changed flags. Their setters also record an attempt
-before command completion. The local buffering setter only retains the
-current mode. [Mode-setting code](/home/sasha/linux-
-cve/drivers/scsi/st.c:2946) |
+| 5.1 Changed functions | None. The executable behavior follows from the
+new entries in existing tables. |
+| 5.2 Callers | The I²C core calls `bq27xxx_battery_i2c_probe()` after
+matching. Probe obtains the I²C ID, copies `id->driver_data` into
+`di->chip`, and calls `bq27xxx_battery_setup()`. The separate HDQ probe
+explicitly selects `BQ27000`. [I²C probe](/home/sasha/linux-
+cve/drivers/power/supply/bq27xxx_battery_i2c.c:155) · [HDQ
+probe](/home/sasha/linux-
+cve/drivers/power/supply/bq27xxx_battery_hdq.c:86) |
+| 5.3 Callees | Setup selects the map and properties by chip ID and
+calls `devm_power_supply_register()`. For `POWER_SUPPLY_PROP_POWER_AVG`,
+the property callback calls `bq27xxx_battery_pwr_avg()`, which reads
+register `0x22` through the bus callback. The selected options take the
+signed 16-bit conversion of **10,000 µW per count**.
+[Setup](/home/sasha/linux-
+cve/drivers/power/supply/bq27xxx_battery.c:2228) · [Power
+conversion](/home/sasha/linux-
+cve/drivers/power/supply/bq27xxx_battery.c:1973) |
+| 5.4 Reachability | For a DT-described gauge, the I²C core derives
+`bq28z620` from `ti,bq28z620`. With both match entries present,
+successful probe registers a battery whose properties userspace can read
+through power-supply sysfs. This is an enumeration and property-read
+path. [OF name extraction](/home/sasha/linux-cve/drivers/of/base.c:1254)
+· [Sysfs read](/home/sasha/linux-
+cve/drivers/power/supply/power_supply_sysfs.c:419) |
+| 5.5 Similar patterns | The local BQ27531 already aliases both the
+BQ27530 register map and property list. The candidate follows that
+existing driver convention. [Register alias](/home/sasha/linux-
+cve/drivers/power/supply/bq27xxx_battery.c:392) · [Property
+alias](/home/sasha/linux-cve/drivers/power/supply/bq27xxx_battery.c:745)
+|
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Bug present | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138`. The checkout reads the drive’s current buffering mode
-and restores only density and block size in the affected branches. [MODE
-SENSE](/home/sasha/linux-cve/drivers/scsi/st.c:1190) · [Reset
-recovery](/home/sasha/linux-cve/drivers/scsi/st.c:3775) |
-| 6.2 Application | `git apply --check --verbose` accepted every hunk.
-Several `st.c` hunks moved by six lines. I applied the patch to
-temporary copies of the local sources and compiled `st.o` against the
-checkout’s x86-64 build headers. No backport edits were necessary. |
-| 6.3 Equivalent fix | Source inspection and path-limited history found
-the related density, block-size, and position fixes. The two buffering
-fields and buffering restore calls are absent at `HEAD`. |
+| 6.1 Target and gap | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138`. The implementation needed to drive the gauge exists. The
+BQ28Z620 ID, OF compatible, and descriptor are missing. |
+| 6.2 Application and build | Default `git apply --check` failed on
+surrounding BQ27Z746 context. Three-way application in an isolated index
+merged all three files cleanly. The resulting source contained exactly
+the nine upstream additions. A context-adjusted patch then passed
+ordinary `git apply --check` against the checkout. Both driver objects
+compiled for x86-64 with I²C, OF, and the driver's NVM-update option
+enabled. [Verified
+patch](/tmp/bq28z620-review.kCpsu8Y9/bq28z620-v7.3.6.patch) |
+| 6.3 Equivalent fix | Searches of local driver code, binding, and
+affected-file history found no equivalent BQ28Z620 match. The existing
+AverageEnergy and average-power fixes address register handling only. |
 
 ### Phase 7 — Subsystem
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL**, specific to SCSI tape drives handled
-by `st`. The changed setting controls write completion on that hardware.
-|
-| 7.2 Activity | The latest 20 local SCSI commits include active tape
-recovery work. The tape-file history also contains partition, ioctl, and
-device-lifetime fixes. The buffering behavior itself predates those
-changes. |
+| 7.1 Criticality | **PERIPHERAL**, the TI BQ27xxx battery fuel-gauge
+driver under `drivers/power/supply`. The change is specific to hardware
+identified as a BQ28Z620. |
+| 7.2 Activity | The twenty most recent local power-supply commits
+include reporting and recovery fixes across several drivers. The BQ27xxx
+file history also shows recent polling and register-map maintenance. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Systems using `CONFIG_CHR_DEV_ST` and a tape drive
-whose reset default differs from the requested mode. The local `.config`
-disables the driver, so I built the object explicitly. The checked-out
-source supports it as a module or built-in. |
-| 8.2 Trigger | A privileged caller selects a mode, the drive resets,
-and tape recovery follows. A process with device access can encounter
-the changed behavior after an administrator configured the drive. Field
-frequency is unknown. |
-| 8.3 Severity | **HIGH for affected workloads.** In mode 0, the drive
-acknowledges a SCSI WRITE after recording the data on the medium. In
-mode 1, it may acknowledge once the data reaches its internal buffer.
-R15 established the silent mode change. It did not report data loss from
-this bug. [Drive buffering modes](https://man7.org/linux/man-
-pages/man4/st.4.html) |
-| 8.4 Trade-off | **High benefit for affected users, low regression
-risk.** The patch restores an explicitly selected write-completion
-policy through existing commands. Residual risks are replay of a
-rejected request and ignored restore errors. Immediate retension and a
-load that returns before the drive is ready remain outside the restore
-path. |
+| 8.1 Population | Systems with a BQ28Z620 enumerated over I²C and
+`CONFIG_BATTERY_BQ27XXX_I2C` enabled. OF matching additionally requires
+`CONFIG_OF`. [Driver Kconfig](/home/sasha/linux-
+cve/drivers/power/supply/Kconfig:314) |
+| 8.2 Trigger | Normal enumeration under the chip’s own name encounters
+the missing match every time. Timing and memory pressure play no part.
+Unprivileged users can observe the missing telemetry and, after
+successful binding, read the standard properties. |
+| 8.3 Severity | **MEDIUM** for affected hardware. Capacity, voltage,
+current, and other gauge readings are unavailable through this driver
+under the correct identity. There is no verified crash, security
+failure, or flash-corruption incident. |
+| 8.4 Trade-off | **High benefit for affected systems, low regression
+risk.** Nine declarative additions enable an existing implementation.
+The local build exercised both match tables, and the `NULL` data-memory
+descriptor keeps this chip out of the configuration-write path. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-**9.1 Record:** Evidence for backporting includes direct hardware
-readback, a documented change in write-completion semantics, driver-
-expert review, prerequisites present in v7.3.6, clean application, and a
-successful object build. Evidence against is limited to best-effort
-error handling, remembering attempted values, and the ordinary diff’s
-context-inclusive length. I did not independently run the hardware test.
-R15 does not independently establish buffering restoration for `MTSEEK`
-or `MTEOM`, although both use the inspected rewind branch.
+**9.1 Record:** The case for backporting is the missing native match,
+the existing compatible implementation, the author’s hardware
+measurement, and the successful local application and build. The
+limitations are the raw-diff context mismatch, the separate DT schema
+update, and the lack of an independent hardware run. The context
+mismatch was resolved without changing any upstream addition.
 
 **9.2 Record:**
 
-| Stable criterion | Result | Evidence |
+| Requested criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Buffering is restored before the
-commands that reuse it. R15 confirmed the drive’s resulting mode. |
-| Fixes a real user-visible bug | PASS | The drive silently switched
-from selected mode 0 to mode 1. |
-| Important issue | PASS | The change affects when the drive may
-acknowledge a write. |
-| Small and contained | PASS | 30 insertions and 15 deletions in one
-driver. The standard three-line-context diff is 112 lines, above the
-documented 100-line limit. I verified that a 92-line, two-line-context
-diff applies cleanly and produces byte-identical patched sources. |
-| No new feature or API | PASS | The ioctl, its arguments, and the SCSI
-commands already exist. Both new fields are driver-private. |
-| Applies to this checkout | PASS | Clean application and successful
-compilation of the patched `st.o`. |
+| Obviously correct and tested | PASS | Both match paths and descriptor
+selection were traced. Both objects compiled. The author reports a
+hardware check of the disputed units. |
+| Fixes a real bug affecting users | FAIL as an ordinary bug fix | The
+demonstrated gap is support for a device ID. No defect in previously
+supported hardware was identified. |
+| Fixes a serious crash, security issue, corruption, or deadlock | FAIL
+| The demonstrated consequence is missing telemetry. |
+| Small and contained | PASS | +9/−0, three files in one driver family,
+zero changed functions. |
+| No new feature or API beyond device identification | PASS | The chip
+uses existing commands, properties, and callbacks. |
+| Can apply to the local tree | PASS | Clean three-way application,
+ordinary apply check of the adjusted patch, and successful targeted
+build. |
 
-**9.3 Record:** Ordinary driver correctness fix. No device-ID, quirk,
-device-tree, build, or documentation exception is needed.
+**9.3 Record:** The local stable rules expressly allow adding a device
+ID as an alternative to fixing an ordinary bug. The new enum value,
+descriptor, and two match entries do exactly what this driver needs to
+recognize the part. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:16)
 
-**9.4 Record:** Backport the candidate to v7.3.6. The demonstrated loss
-of the selected write-completion policy outweighs the limited recovery-
-path risks.
+**9.4 Record:** Backport the driver commit to v7.3.6 under the device-ID
+exception.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Checked `git describe HEAD`, the Makefile version, and `git show`
-for the exact subject, body, author, and trailers. Matched the supplied
-before/after blob IDs for both files. |
-| 2 | Read every candidate hunk and the surrounding setter, success
-path, default-setting paths, and restore branches. `git show --numstat`
-reported `+28/−15` and `+2/−0`. |
-| 3 | Ran line-limited `git blame` on both files, inspected the
-historical commits, and checked ancestry with `git merge-base --is-
-ancestor`. Examined path-limited file, author, and function histories
-and the local maintainer entries. These identify the original code
-boundary, local prerequisites, and series relationships. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read the eight-message
-mbox. An initial revision lookup returned HTTP 503 and succeeded on
-retry. Direct lore and MARC web requests failed. The mbox, archived
-thread, and upstream merge message `bdb20c40e22f` supplied the revision
-notes, recipients, review, and R15 results. The stable mirror returned
-explicit empty search results. |
-| 5 | No semcode tool was available. Used `git grep` and source reads to
-trace file operations, probe registration, ioctl dispatch, capability
-checks, mode commands, and every restore-helper call. |
-| 6 | Compared candidate-parent blobs with `HEAD`, checked recent file
-history, ran `git apply --check`, and built the patched object from
-temporary sources. `file` and `nm` confirmed an x86-64 object containing
-all four affected functions. The tracked driver files remained
-unchanged. |
-| 7 | Read SCSI and tape entries in `MAINTAINERS`, the driver’s Kconfig
-and Makefile entries, and the latest 20 local SCSI commits. |
-| 8 | Cross-checked R15 against the driver documentation, the `st(4)`
-buffering-mode definitions, and the actual reset, readiness, privilege,
-and error branches. Production incidence, actual data loss, and hardware
-coverage beyond the reported R15 cases remain unverified. |
-| 9 | Compared the patch against the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8). `checkpatch.pl` reported zero errors and warnings over 112
-lines. Independently applied the 92-line rendering and compared both
-resulting source files byte for byte. |
+| 1 | Located `5d32ee3bff8bc` by path-limited subject search. Read the
+full commit message, authorship, and all three trailers. |
+| 2 | Read all eight diff hunks and `git show --numstat`. Confirmed
++6/+2/+1 and no deletions. `checkpatch.pl` reported one comma-spacing
+issue. |
+| 3 | Blamed the relevant lines in all three files. Inspected
+`707d678a5c7c`, `c4d57c22ac65`, and `5526d100dd478`. Ancestry checks
+placed BQ28Z610 support between v5.8 and v5.9-rc1 and confirmed it in
+`HEAD`. Path-limited file, author, and subject logs identified the
+nearby changes and contributors. |
+| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Read all five
+archived messages. Direct web access to lore failed, but `b4` retrieved
+the thread and `lei` completed the archive searches. Checked the
+register address and documented unit in TI’s manual. |
+| 5 | Semcode was unavailable. Traced OF naming, I²C matching and probe,
+chip-table setup, sysfs permissions and reads, signed power conversion,
+and the data-memory guard in local source. Checked sibling aliases and
+symbolic uses of the shifted enum members. |
+| 6 | Verified the tag, Makefile version, and clean target files.
+Compared default, reduced-context, and three-way application. Compared
+the resulting blobs with the build sources. Compiled both objects and
+confirmed both `bq28z620` and `ti,bq28z620` in the I²C object. |
+| 7 | Read the applicable `MAINTAINERS` entries and the last twenty
+local subsystem commits. |
+| 8 | Checked Kconfig dependencies, the exposed property list, probe-
+time registration, and the NVM early return. These establish scope and
+functional impact. |
+| 9 | Checked the six requested criteria against the local stable rules,
+including the explicit device-ID exception. |
+| Unverified | Independent runtime testing on a physical BQ28Z620 and
+the number of deployed systems affected. The power measurement is
+attributed to the submitting author. |
 
 **YES**
 
- drivers/scsi/st.c | 43 ++++++++++++++++++++++++++++---------------
- drivers/scsi/st.h |  2 ++
- 2 files changed, 30 insertions(+), 15 deletions(-)
+ drivers/power/supply/bq27xxx_battery.c     | 6 ++++++
+ drivers/power/supply/bq27xxx_battery_i2c.c | 2 ++
+ include/linux/power/bq27xxx_battery.h      | 1 +
+ 3 files changed, 9 insertions(+)
 
-diff --git a/drivers/scsi/st.c b/drivers/scsi/st.c
-index f7d9c67aaf87a..6868abf99edd1 100644
---- a/drivers/scsi/st.c
-+++ b/drivers/scsi/st.c
-@@ -2963,9 +2963,11 @@ static int st_int_ioctl(struct scsi_tape *STp, unsigned int cmd_in, unsigned lon
- 		direction = DMA_TO_DEVICE;
- 
- 		memset((STp->buffer)->b_data, 0, 12);
--		if (cmd_in == MTSETDRVBUFFER)
-+		if (cmd_in == MTSETDRVBUFFER) {
- 			(STp->buffer)->b_data[2] = (arg & 7) << 4;
--		else
-+			STp->drv_buffer_changed = 1;	/* At least we tried ;-) */
-+			STp->changed_drv_buffer = arg & 7;
-+		} else
- 			(STp->buffer)->b_data[2] =
- 			    STp->drv_buffer << 4;
- 		(STp->buffer)->b_data[3] = 8;	/* block descriptor length */
-@@ -3617,16 +3619,19 @@ static long st_common_ioctl(struct scsi_tape *STp, struct st_modedef *STm,
- }
- 
- /*
-- * Re-apply a density and block size that were changed by the user before a
-- * device reset (a negative value means "not changed").  A unit attention
-- * still pending after the operation (e.g. new medium after a load) fails the
-- * first MODE SELECT, so retry each once.  As in the other post-reset restore
-- * path, errors are ignored and one setting failing does not prevent
-- * restoring the other.
-+ * Re-apply a drive buffering mode, density and block size that were changed
-+ * by the user before a device reset (a negative value means "not changed").
-+ * The buffering mode goes first: the other MODE SELECTs send the current
-+ * STp->drv_buffer.  A unit attention still pending after the operation
-+ * (e.g. new medium after a load) fails the first MODE SELECT, so retry each
-+ * once.  As in the other post-reset restore path, errors are ignored and one
-+ * setting failing does not prevent restoring the others.
+diff --git a/drivers/power/supply/bq27xxx_battery.c b/drivers/power/supply/bq27xxx_battery.c
+index 17f5b58609beb..09272249b4f77 100644
+--- a/drivers/power/supply/bq27xxx_battery.c
++++ b/drivers/power/supply/bq27xxx_battery.c
+@@ -39,6 +39,7 @@
+  * https://www.ti.com/product/bq27z561
+  * https://www.ti.com/product/bq27z746
+  * https://www.ti.com/product/bq28z610
++ * https://www.ti.com/product/bq28z620
+  * https://www.ti.com/product/bq34z100-g1
+  * https://www.ti.com/product/bq78z100
   */
--static void st_restore_changed_settings(struct scsi_tape *STp, int density,
--					int blksize)
-+static void st_restore_changed_settings(struct scsi_tape *STp, int drv_buffer,
-+					int density, int blksize)
- {
-+	if (drv_buffer >= 0 && st_int_ioctl(STp, MTSETDRVBUFFER, drv_buffer))
-+		st_int_ioctl(STp, MTSETDRVBUFFER, drv_buffer);
- 	if (density >= 0 && st_int_ioctl(STp, MTSETDENSITY, density))
- 		st_int_ioctl(STp, MTSETDENSITY, density);
- 	if (blksize >= 0 && st_int_ioctl(STp, MTSETBLK, blksize))
-@@ -3641,7 +3646,7 @@ static long st_ioctl(struct file *file, unsigned int cmd_in, unsigned long arg)
- 	int retval = 0;
- 	unsigned int blk;
- 	bool cmd_mtiocget;
--	int restore_density = -1, restore_blksize = -1;
-+	int restore_drv_buffer = -1, restore_density = -1, restore_blksize = -1;
- 	struct scsi_tape *STp = file->private_data;
- 	struct st_modedef *STm;
- 	struct st_partstat *STps;
-@@ -3784,6 +3789,9 @@ static long st_ioctl(struct file *file, unsigned int cmd_in, unsigned long arg)
- 					STp->partition = 0;
- 					switch_partition(STp);
- 				}
-+				if (STp->drv_buffer_changed)
-+					st_int_ioctl(STp, MTSETDRVBUFFER,
-+						     STp->changed_drv_buffer);
- 				if (STp->density_changed)
- 					st_int_ioctl(STp, MTSETDENSITY, STp->changed_density);
- 				if (STp->blksize_changed)
-@@ -3795,6 +3803,8 @@ static long st_ioctl(struct file *file, unsigned int cmd_in, unsigned long arg)
- 				 * new session, which clears the "changed" flags:
- 				 * save the values and restore them afterwards.
- 				 */
-+				if (STp->drv_buffer_changed)
-+					restore_drv_buffer = STp->changed_drv_buffer;
- 				if (STp->density_changed)
- 					restore_density = STp->changed_density;
- 				if (STp->blksize_changed)
-@@ -3884,7 +3894,8 @@ static long st_ioctl(struct file *file, unsigned int cmd_in, unsigned long arg)
- 			 * does not wait and the drive may still be loading.
- 			 */
- 			if (!retval && STp->ready == ST_READY)
--				st_restore_changed_settings(STp, restore_density,
-+				st_restore_changed_settings(STp, restore_drv_buffer,
-+							    restore_density,
- 							    restore_blksize);
- 			goto out;
- 		}
-@@ -3905,7 +3916,8 @@ static long st_ioctl(struct file *file, unsigned int cmd_in, unsigned long arg)
- 		else
- 			retval = st_int_ioctl(STp, mtc.mt_op, mtc.mt_count);
- 		if (!retval && mtc.mt_op == MTRETEN && !STp->immediate &&
--		    (restore_density >= 0 || restore_blksize >= 0)) {
-+		    (restore_drv_buffer >= 0 || restore_density >= 0 ||
-+		     restore_blksize >= 0)) {
- 			/*
- 			 * Retension reloads the medium and the drive may
- 			 * report a new medium.  Let check_tape() start the new
-@@ -3915,7 +3927,8 @@ static long st_ioctl(struct file *file, unsigned int cmd_in, unsigned long arg)
- 			 */
- 			if (check_tape(STp, file) >= 0 &&
- 			    STp->ready == ST_READY)
--				st_restore_changed_settings(STp, restore_density,
-+				st_restore_changed_settings(STp, restore_drv_buffer,
-+							    restore_density,
- 							    restore_blksize);
- 		}
- 		goto out;
-@@ -4523,7 +4536,7 @@ static int st_probe(struct scsi_device *SDp)
- 	tpnt->modes[0].defined = 1;
+@@ -525,6 +526,7 @@ static u8
+ 		[BQ27XXX_REG_AP] = 0x22,
+ 		BQ27XXX_DM_REG_ROWS,
+ 	},
++#define bq28z620_regs bq28z610_regs
+ 	bq34z100_regs[BQ27XXX_REG_MAX] = {
+ 		[BQ27XXX_REG_CTRL] = 0x00,
+ 		[BQ27XXX_REG_TEMP] = 0x0c,
+@@ -861,6 +863,8 @@ static enum power_supply_property bq28z610_props[] = {
+ 	POWER_SUPPLY_PROP_MANUFACTURER,
+ };
  
- 	tpnt->density_changed = tpnt->compression_changed =
--	    tpnt->blksize_changed = 0;
-+	    tpnt->blksize_changed = tpnt->drv_buffer_changed = 0;
- 	mutex_init(&tpnt->lock);
++#define bq28z620_props bq28z610_props
++
+ static enum power_supply_property bq34z100_props[] = {
+ 	POWER_SUPPLY_PROP_STATUS,
+ 	POWER_SUPPLY_PROP_PRESENT,
+@@ -1001,6 +1005,7 @@ static struct bq27xxx_dm_reg bq27621_dm_regs[] = {
+ #define bq27z561_dm_regs NULL
+ #define bq27z746_dm_regs NULL
+ #define bq28z610_dm_regs NULL
++#define bq28z620_dm_regs NULL
+ #define bq34z100_dm_regs NULL
+ #define bq78z100_dm_regs NULL
  
- 	idr_preload(GFP_KERNEL);
-diff --git a/drivers/scsi/st.h b/drivers/scsi/st.h
-index 0d7c4b8c2c8a8..c580024880c31 100644
---- a/drivers/scsi/st.h
-+++ b/drivers/scsi/st.h
-@@ -162,10 +162,12 @@ struct scsi_tape {
- 	unsigned char in_use;
- 	unsigned char blksize_changed;
- 	unsigned char density_changed;
-+	unsigned char drv_buffer_changed;
- 	unsigned char compression_changed;
- 	unsigned char drv_buffer;
- 	unsigned char density;
- 	unsigned char changed_density;
-+	unsigned char changed_drv_buffer;
- 	unsigned char door_locked;
- 	unsigned char autorew_dev;   /* auto-rewind device */
- 	unsigned char rew_at_close;  /* rewind necessary at close */
+@@ -1060,6 +1065,7 @@ static struct {
+ 	[BQ27Z561]  = BQ27XXX_DATA(bq27z561,  0         , BQ27Z561_O_BITS),
+ 	[BQ27Z746]  = BQ27XXX_DATA(bq27z746,  0         , BQ27Z561_O_BITS),
+ 	[BQ28Z610]  = BQ27XXX_DATA(bq28z610,  0         , BQ27Z561_O_BITS),
++	[BQ28Z620]  = BQ27XXX_DATA(bq28z620,  0         , BQ27Z561_O_BITS),
+ 	[BQ34Z100]  = BQ27XXX_DATA(bq34z100,  0         , BQ27XXX_O_OTDC | BQ27XXX_O_SOC_SI | \
+ 							  BQ27XXX_O_HAS_CI | BQ27XXX_O_MUL_CHEM),
+ 	[BQ78Z100]  = BQ27XXX_DATA(bq78z100,  0         , BQ27Z561_O_BITS),
+diff --git a/drivers/power/supply/bq27xxx_battery_i2c.c b/drivers/power/supply/bq27xxx_battery_i2c.c
+index 2a6b4534cb28a..715ce8b6e4016 100644
+--- a/drivers/power/supply/bq27xxx_battery_i2c.c
++++ b/drivers/power/supply/bq27xxx_battery_i2c.c
+@@ -255,6 +255,7 @@ static const struct i2c_device_id bq27xxx_i2c_id_table[] = {
+ 	{ .name = "bq27z561", .driver_data = BQ27Z561 },
+ 	{ .name = "bq27z746", .driver_data = BQ27Z746 },
+ 	{ .name = "bq28z610", .driver_data = BQ28Z610 },
++	{ .name = "bq28z620", .driver_data = BQ28Z620 },
+ 	{ .name = "bq34z100", .driver_data = BQ34Z100 },
+ 	{ .name = "bq78z100", .driver_data = BQ78Z100 },
+ 	{ }
+@@ -293,6 +294,7 @@ static const struct of_device_id bq27xxx_battery_i2c_of_match_table[] = {
+ 	{ .compatible = "ti,bq27z561" },
+ 	{ .compatible = "ti,bq27z746" },
+ 	{ .compatible = "ti,bq28z610" },
++	{ .compatible = "ti,bq28z620" },
+ 	{ .compatible = "ti,bq34z100" },
+ 	{ .compatible = "ti,bq78z100" },
+ 	{},
+diff --git a/include/linux/power/bq27xxx_battery.h b/include/linux/power/bq27xxx_battery.h
+index 0b833c4bb5839..731ea837aac36 100644
+--- a/include/linux/power/bq27xxx_battery.h
++++ b/include/linux/power/bq27xxx_battery.h
+@@ -35,6 +35,7 @@ enum bq27xxx_chip {
+ 	BQ27Z561,
+ 	BQ27Z746,
+ 	BQ28Z610,
++	BQ28Z620,
+ 	BQ34Z100,
+ 	BQ78Z100,
+ };
 -- 
 2.53.0
 
