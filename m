@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874726;
-	b=pcjNfxMtXroNPpfYfdmSmD1ljJ84PcaCU3PHxWRAzyjivd8pDQV37EHJwgbr3tBFye6b
-	 /R7Iu6+2yZBGlcfqZbeTp/QUxWYhiHWvVKYpm7sbhV+3/ZRGapILDEPNT1jnMTUkjyylE
-	 +JuDX6nMzoj4hqiL5p7fsOE85+YRpH5+J5/u7oQHvMlccHntcTqhoUQEqKmlV2C2xfTBd
-	 yzIxT6FMcgJHstlY4sOBfEjx1ATAxLTtKSgYrTaZE5YHqtef/NyYBNjz3gpYB9lBt+q3e
-	 gS4QGymYOHDnuLABWRyp4rNgteUz3G6sreBb4SAxI0IyPnFk2yHjfMfS0MVs1TyUyiw==
+	t=1797874728;
+	b=Pbw7BCjN+lk2HjCc6gJm04XkcH44eQI9VdhQ7NIc/ibuHpDzazJKRRIBBzqE++A+h+EY
+	 IZlbHK+kCxZmqGKbZNj9ZFUJK4MQztppMUVlDpxuwNU2fGv0C4akStoH8NkOj1rZvwHLL
+	 0CZ5j866sIKavn/B/pIxUkwlMAjc17/GcFrElbeYXABz1HSxk9Z3mFje5UqwFuVWQQ/Kn
+	 ttOD/xe/Gv8PgZKccAbhhNVPjooG2UzUBQE6fXZh4P4tYiK/wwtbhZ26ioshYsXFPs3rz
+	 LleCjlC7VS+2LMw4+45lyEevHsRnWgwmENwgzkKaOvQjYD0ZRxB2T4VFfqXUFwfUSrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874726;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874728;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Wn6ecE0Vjl4Dd7obXHG+3HDQzbbKxzmrK9SK1LqU6l4=;
-	b=FGXlgXnQly+PO4ToOxCxciiRz16CHJhxwxRnG0+dNmOwwWk/Y19Z39b2edZ65fgw2wDt
-	 5EeGEPpJQ5K/KTDfxAa6rRsmbbsuFk+IpOeaKWCx/AJ3ZiXtZcGGDewLfIubp9o9CKjv3
-	 Q0MSaPOvdwf6hoIENcIb0nzgoFfMVHOn2pfhyh87TUTF/nLbzNNQQzfwDwG3yKQKC3DaN
-	 zDtboZ/+6nElyXJ/C8VRfv/0HF1QH/BlR55DwFPtFufNvQi0bS3UPAY5msc8YWxRmk3ds
-	 ZD2vzE0kodB5V+9hsmvBrMUpWQX1wAngNCIxIItUMaUYHlQk+PNM6nQNWxkQuNK6yLw==
+	bh=1nH9Gp2f7uXTd0PVV+umx4ua8+TBpdbMLl1tPplBhgo=;
+	b=rZR0/vVxgEmO1vbkwlgNgsFYNfaKVhXt3gesY2XRPCowEi8ACPy+1DxrJtKckjEXYR3A
+	 Z7beV/+cTa0+fcWwsOBwoI5bqnYffmgYSLpt/SZIlS+23MiYTIRButjRWlJUl46l8Gz8w
+	 eijFuofES+98eWZYYBh5yhm85lpHPSx/10tJx9gGOVZx5Ccty9UkaXHLz4sewuUdVUl4q
+	 2tjZxcLHOIUehF9fdrnXisfCngC8CWWuztA6jaz7oPvSRz7QTUxZxhDSQu7vxX/GIXehn
+	 isFq38HHAVQeL5tlUe5sZuOZxKtbV0lLjMiyyDofDJ35VXv4Gq+ecQoWq0YDGsn6LJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TP1f9yFI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+L7KNXC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35E336081BA1;
-	Mon, 21 Dec 2026 17:38:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E63361416E4;
+	Mon, 21 Dec 2026 17:38:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TP1f9yFI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C16591F000DB;
-	Mon, 21 Dec 2026 17:38:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+L7KNXC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02EBB1F000E4;
+	Mon, 21 Dec 2026 17:38:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874726;
-	bh=Wn6ecE0Vjl4Dd7obXHG+3HDQzbbKxzmrK9SK1LqU6l4=;
+	s=k20260515; t=1797874728;
+	bh=1nH9Gp2f7uXTd0PVV+umx4ua8+TBpdbMLl1tPplBhgo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TP1f9yFIVScO7K881kTcJW9LFIK8wJqurejvQdyGKzAQ7rzR9JDDgddGy+IrgoSgu
-	 Yy6t6sEXWYGu0a51orbglf7x0it665XODMemmCtk50jjewY0hULh0fQ8nsKw+HuMj6
-	 2LcqejxUpVP7w5PkfVnu6iMGa83tiTuOH4FrZOMUYtFvGu1ZgY94jGXxeHVuCoZq+A
-	 73eAeYqQB1Jw1HGXbOIiOK9j9yq01d5jGY54bnUVS0omie4IoyarGsUDd4F5+S6CwA
-	 lOvIl/EAAfFyE3kZQAQTtgiO3YwVtcBWXi32C3gdBW0jqNiEJkMtcuI71pRfCU/l3x
-	 fGcIWKLcugG3g==
+	b=f+L7KNXCZed538cnUc8NKrwGVCGd0qLKDGXF46ztcokuGFYt56UuLHMJb7PuuPvJb
+	 ydcqHRxS33qqUh8Sgb4YYO4xoi9vmS5GSpZANpi2xF4xOWRlgj4VKRvvwEkUl8EcL0
+	 1ONjjB86zGT06qB/D/fpk/0fieID3SA/7OHvjDoPURVZ4dk7E5reMhdXPrczmc+2Ua
+	 dSZcLX8/FI0WbCw7tXOPxrlULxTzlnF6beigTUp9eXriZKLXzREB+RGFYKhYtfe6a2
+	 CnLSAamRvpuZctYI7PMQ7QKm+WQLR4DLn6ZEnksZzTNJsglIAl1Xkh3L6PHr5fJzoS
+	 Agm5ika1FRu8w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Randy Dunlap <rdunlap@infradead.org>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
 	Sasha Levin <sashal@kernel.org>,
-	hkallweit1@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] net: phy: call driver remove when core initialization fails
-Date: Mon, 21 Dec 2026 12:02:21 -0500
-Message-ID: <20261221171316.1184659-826-sashal@kernel.org>
+	brijesh.singh@amd.com,
+	linux-kernel@vger.kernel.org,
+	linux-crypto@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] crypto: ccp - Clean up kernel-doc warnings in psp-sev.h
+Date: Mon, 21 Dec 2026 12:02:22 -0500
+Message-ID: <20261221171316.1184659-827-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,380 +71,749 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+From: Randy Dunlap <rdunlap@infradead.org>
 
-[ Upstream commit afd5aecd3c0721a04609992a37904b925e2097f6 ]
+[ Upstream commit 360094ceb2357ed65a9ed7868397ce490fc93ddd ]
 
-phy_probe() may fail while querying features or completing other core
-initialization after the PHY driver probe callback has succeeded. The
-driver core does not run the remove path after a probe error, so
-resources that the PHY driver releases in its remove callback are
-leaked.
+Clean up kernel-doc comments to prevent warnings in both
+<linux/psp-sev.h> and <uapi/linux/psp-sev.h>.
 
-Call the PHY driver remove callback on these failures.
+include/linux/psp-sev.h: (62 lines; edited for brevity)
+Warning: include/linux/psp-sev.h:52 This comment starts with '/**', but isn't a kernel-doc comment.
+ * SEV platform state
+Warning: include/linux/psp-sev.h:63 This comment starts with '/**', but isn't a kernel-doc comment.
+ * SEV platform and guest management commands
+Warning: include/linux/psp-sev.h:167 struct member 'reserved' not described in 'sev_data_init'
+Warning: include/linux/psp-sev.h:187 struct member 'reserved' not described in 'sev_data_init_ex'
+Warning: include/linux/psp-sev.h:216 expecting prototype for struct sev_data_cert_import. Prototype was for struct sev_data_pek_cert_import instead
+Warning: include/linux/psp-sev.h:253 struct member 'pdh_cert_address' not described in 'sev_data_pdh_cert_export'
+Warning: include/linux/psp-sev.h:253 struct member 'pdh_cert_len' not described in 'sev_data_pdh_cert_export'
+Warning: include/linux/psp-sev.h:253 struct member 'reserved' not described in 'sev_data_pdh_cert_export'
+Warning: include/linux/psp-sev.h:253 Excess struct member 'pdh_address' description in 'sev_data_pdh_cert_export' (did you mean one of: 'pdh_cert_address', 'cert_chain_address')
+Warning: include/linux/psp-sev.h:253 Excess struct member 'pdh_len' description in 'sev_data_pdh_cert_export' (did you mean one of: 'pdh_cert_len')
+Warning: include/linux/psp-sev.h:446 expecting prototype for struct sev_data_send_update. Prototype was for struct sev_data_send_update_data instead
+Warning: include/linux/psp-sev.h:469 expecting prototype for struct sev_data_send_update. Prototype was for struct sev_data_send_update_vmsa instead
+Warning: include/linux/psp-sev.h:506 struct member 'policy' not described in 'sev_data_receive_start'
+Warning: include/linux/psp-sev.h:799 struct member 'rapl_dis' not described in 'sev_data_snp_init_ex'
+Warning: include/linux/psp-sev.h:799 struct member 'ciphertext_hiding_en' not described in 'sev_data_snp_init_ex'
+Warning: include/linux/psp-sev.h:799 struct member 'tio_en' not described in 'sev_data_snp_init_ex'
+Warning: include/linux/psp-sev.h:799 struct member 'max_snp_asid' not described in 'sev_data_snp_init_ex'
+Warning: include/linux/psp-sev.h:843 missing initial short description on line:
+ * struct sev_platform_init_args
+Warning: include/linux/psp-sev.h:893 expecting prototype for struct feature_info. Prototype was for struct snp_feature_info instead
+Warning: include/linux/psp-sev.h:956 missing initial short description on line:
+ * struct sev_snp_tcb_version_genoa_milan
+Warning: include/linux/psp-sev.h:973 missing initial short description on line:
+ * struct sev_snp_tcb_version_turin
+Warning: include/linux/psp-sev.h:1053 function parameter 'filep' not described in 'sev_issue_cmd_external_user'
+Warning: include/linux/psp-sev.h:1053 function parameter 'id' not described in 'sev_issue_cmd_external_user'
+Warning: include/linux/psp-sev.h:1112 function parameter 'data' not described in 'sev_guest_decommission'
+Warning: include/linux/psp-sev.h:1112 function parameter 'error' not described in 'sev_guest_decommission'
+Warning: include/linux/psp-sev.h:1112 Excess function parameter 'decommission' description in 'sev_guest_decommission'
+Warning: include/linux/psp-sev.h:1112 Excess function parameter 'sev_ret' description in 'sev_guest_decommission'
 
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-Link: https://patch.msgid.link/20260823035600.188864-5-xuanqiang.luo@linux.dev
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+include/uapi/linux/psp-sev.h:
+Warning: include/uapi/linux/psp-sev.h:18 This comment starts with '/**', but isn't a kernel-doc comment.
+ * SEV platform commands
+Warning: include/uapi/linux/psp-sev.h:39 This comment starts with '/**', but isn't a kernel-doc comment.
+ * SEV Firmware status code
+Warning: include/uapi/linux/psp-sev.h:125 struct member 'api_major' not described in 'sev_user_data_status'
+Warning: include/uapi/linux/psp-sev.h:125 struct member 'api_minor' not described in 'sev_user_data_status'
+Warning: include/uapi/linux/psp-sev.h:125 Excess struct member 'major' description in 'sev_user_data_status' (did you mean one of: 'api_major')
+Warning: include/uapi/linux/psp-sev.h:125 Excess struct member 'minor' description in 'sev_user_data_status' (did you mean one of: 'api_minor')
+Warning: include/uapi/linux/psp-sev.h:153 expecting prototype for struct sev_user_data_cert_import. Prototype was for struct sev_user_data_pek_cert_import instead
+Warning: include/uapi/linux/psp-sev.h:168 struct member 'pdh_cert_address' not described in 'sev_user_data_pdh_cert_export'
+Warning: include/uapi/linux/psp-sev.h:168 struct member 'pdh_cert_len' not described in 'sev_user_data_pdh_cert_export'
+Warning: include/uapi/linux/psp-sev.h:168 Excess struct member 'pdh_address' description in 'sev_user_data_pdh_cert_export' (did you mean one of: 'pdh_cert_address', 'cert_chain_address')
+Warning: include/uapi/linux/psp-sev.h:168 Excess struct member 'pdh_len' description in 'sev_user_data_pdh_cert_export' (did you mean one of: 'pdh_cert_len')
+Warning: include/uapi/linux/psp-sev.h:263 expecting prototype for struct sev_data_snp_vlek_load. Prototype was for struct sev_user_data_snp_vlek_load instead
+Warning: include/uapi/linux/psp-sev.h:273 expecting prototype for struct sev_user_data_snp_vlek_wrapped_vlek_hashstick. Prototype was for struct sev_user_data_snp_wrapped_vlek_hashstick instead
+
+Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+Acked-by: Tom Lendacky <thomas.lendacky@amd.com>
+Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The local tree is Linux 7.3.6. This commit fixes a real phylib probe
-leak that is present here. The upstream diff does not apply as written
-and has to be retargeted onto the single `out:` path, but that retarget
-is small and does not depend on new helpers.
+I recommend backporting `360094ceb235` to the checked-out **Linux
+v7.3.6** tree. Both headers match the upstream patch’s starting files
+byte for byte. On this checkout, the patch takes strict kernel-doc
+validation from **108 warning emissions to zero** for the internal
+header and **21 to zero** for the UAPI header. Both checks change from
+exit status 3 to 0. The generated documentation also gains descriptions
+that readers were missing.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Record: [net: phy] [call] driver `remove` when core
-initialization fails after the PHY driver's probe callback has already
-succeeded.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `crypto: ccp`. Action “Clean up.” The stated
+intent is to eliminate kernel-doc warnings in the two AMD SEV headers. |
+| 1.2 Tags | `Signed-off-by: Randy Dunlap <rdunlap@infradead.org>` ·
+`Acked-by: Tom Lendacky <thomas.lendacky@amd.com>` · `Signed-off-by:
+Herbert Xu <herbert@gondor.apana.org.au>`. These are the complete
+upstream trailers. |
+| 1.3 Body | The author provides parser diagnostics for malformed
+comment openings, incorrect structure and member names, missing
+descriptions, and parameter annotations that disagree with declarations.
+The message identifies neither an affected release nor a kernel
+compilation or runtime failure. |
+| 1.4 Hidden fix | There is a concrete documentation defect behind
+“clean up.” For example, the local parser renders `filep`, `id`, and
+`data` as *undescribed* for `sev_issue_cmd_external_user()`. The patch
+restores all three descriptions. |
 
-**Step 1.2.** Record: Reviewed-by: Andrew Lunn <andrew@lunn.ch>. Signed-
-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>. Link: https://patch.msg
-id.link/20260823035600.188864-5-xuanqiang.luo@linux.dev. Signed-off-by:
-Jakub Kicinski <kuba@kernel.org>. No Reported-by, Tested-by, Acked-by,
-or Cc: stable in the committed message. The mailing-list copy of this
-patch carried `Fixes: efbdfdc29bdd ("net: phy: Add support for asking
-the PHY its abilities")`. That tag is absent from the committed message;
-its absence is not treated as a reason to reject.
+### Phase 2 — Diff
 
-**Step 1.3.** Record: `phy_probe()` can fail while reading abilities or
-finishing later core setup after `phydev->drv->probe()` returned 0. The
-driver core does not run `->remove` after a probe error, so whatever the
-PHY driver frees only in its remove callback is leaked. Symptom is a
-resource leak on probe failure, not a crash in the commit text itself.
-No version range is stated. Root cause is the split between the PHY
-driver probe callback and the rest of `phy_probe()`.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `include/linux/psp-sev.h` changes by +60/−26 and
+`include/uapi/linux/psp-sev.h` by +13/−13. All 73 additions and 39
+deletions are comment lines. Five function documentation blocks change.
+|
+| 2.2 Before and after | In the internal header, two enum introductions
+become ordinary comments. The init, certificate, launch, migration,
+debug, and attestation blocks gain missing field descriptions or
+corrected names. The SNP blocks document initialization controls, fix
+the feature-info type and `edx` markup, and add short structure
+descriptions. Five function blocks acquire parameter names and syntax
+matching their prototypes. In the UAPI header, two enum introductions
+become ordinary comments, status and certificate fields gain their
+declared names, and two VLEK structure headings are corrected. |
+| 2.3 Mechanism | Kernel-doc associates descriptions with declarations
+by name and markup. For example, the UAPI comment used `@major` and
+`@minor` for fields declared as `api_major` and `api_minor`. The
+generated member list omitted both before the patch and included both
+afterward. |
+| 2.4 Quality and risk | The preprocessed declarations and directives
+compare identically in both headers. One wording issue remains worth
+noting. The new `tio_en` description uses past tense, although the
+driver sets that field before issuing `SNP_INIT_EX`. This limits the
+precision of that description. [Driver assignment](/home/sasha/linux-
+cve/drivers/crypto/ccp/sev-dev.c:1587) |
 
-**Step 1.4.** Record: This is an explicit bug fix, not a hidden one. The
-msgid `188864-5` is patch 4 of the v5 series "net: phy: fix cleanup
-after probe failure".
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Many internal-header mismatches trace to `592d5e74ddb2`,
+the original UAPI mismatches to `1d57b17c60ff`, and the function
+annotations to `200664d5237f`. All three first appeared in v4.16 and are
+ancestors of this checkout. Later additions accumulated further
+omissions, including the SNP fields from `c9760b0fca6b` and
+`4be423572da1`. |
+| 3.2 `Fixes:` target | The commit has no `Fixes:` trailer. Blame
+identifies multiple origins. |
+| 3.3 Related history | `3ac949881396` previously corrected `@opaque` to
+`@data` in the UAPI `sev_issue_cmd` comment. That is a different
+annotation. `4b28f0846ef6` introduced the two TCB structures whose
+summaries this candidate supplies. |
+| 3.4 Author | `MAINTAINERS` lists Randy Dunlap as a documentation
+reviewer and Tom Lendacky as an AMD CCP SEV maintainer. The local author
+search found earlier Dunlap fixes in other crypto drivers and no earlier
+commit by him on the searched CCP driver and header paths.
+[Documentation maintainers](/home/sasha/linux-cve/MAINTAINERS:7793) ·
+[CCP SEV maintainers](/home/sasha/linux-cve/MAINTAINERS:1086) |
+| 3.5 Dependencies | The candidate names no prerequisite. The checkout
+contains every declaration it documents, and the patch applied and
+passed the targeted tests on its own. |
 
-**Step 2.1.** Record: One file, `drivers/net/phy/phy_device.c`, +6/−2.
-Function modified: `phy_probe()`. Scope: single-function error-path
-change.
+### Phase 4 — Mailing-list research
 
-**Step 2.2.** Record: On the tree the patch was written against,
-ability-read failure and `phy_setup_ports()` failure jumped to
-`out_reset`, which only reasserted reset. After the change they jump to
-a new `out_remove` label that calls `phydev->drv->remove()` when that
-callback exists, then falls through to `out_reset`. Later failures
-(`out_sfp_release`, LED unwind) fall through into the same label. The
-driver's own probe failure still goes to `out_reset` and does not call
-remove.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | The archive contains v1 and v2. On v1,
+Lendacky suggested documenting reserved fields directly instead of
+surrounding them with `private` and `public` markers. Dunlap made that
+change in v2. All 112 added and removed lines in v2 match the commit in
+order. The located replies contain no NAK or stable nomination. [v1 revi
+ew](https://lore.kernel.org/all/108bb0a4-d6a0-4a6a-8fae-
+33d3d9484b57@amd.com/) · [v2 submission](https://lore.kernel.org/all/202
+60918232736.3095763-1-rdunlap@infradead.org/) |
+| 4.2 Recipients and review | The submission went to `linux-kernel` and
+copied `linux-crypto`, Ashish Kalra, Tom Lendacky, Herbert Xu, and David
+S. Miller. Lendacky explicitly acknowledged v2, and Xu confirmed
+upstream application.
+[Acknowledgment](https://lore.kernel.org/all/f7c1c234-bdc3-4db4-8bde-
+dc823d18b6e6@amd.com/) · [Maintainer reply](https://lore.kernel.org/all/
+arOTX7cLai_Y_MUl@gondor.apana.org.au/) |
+| 4.3 Bug report | The original submission supplies the author’s warning
+output. There is no linked separate bug report or verified count of
+affected users. [Original submission](https://lore.kernel.org/all/202609
+01001438.3917854-1-rdunlap@infradead.org/) |
+| 4.4 Series | Both postings are single patches. The archive search
+found v2 as the latest revision. |
+| 4.5 Stable discussion | Targeted stable-list searches returned no
+matching discussion. That result does not establish whether anyone
+discussed the change elsewhere. |
 
-**Step 2.3.** Record: Resource-leak fix on the probe error path.
-Mechanism: phylib had already run the driver `probe` callback, then
-failed in core init, and never invoked the matching `remove` callback.
-The driver core will not do it either.
+### Phase 5 — Code semantics
 
-**Step 2.4.** Record: The change is obviously correct on the tree it was
-written for. It does not call remove if the driver probe callback itself
-failed. Regression risk is calling `remove` on a device whose phylib-
-side init is only partial. That matches normal unbind order for the
-late-failure path (SFP and ports released, then driver remove, then
-reset). Direct application here is unsafe without retargeting, because
-this file has no `out_reset` / `phy_sfp_release` and `phy_setup_ports()`
-does not release an SFP upstream on its own error path.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The five documented declarations are
+`sev_issue_cmd_external_user()`, `sev_guest_deactivate()`,
+`sev_guest_activate()`, `sev_guest_df_flush()`, and
+`sev_guest_decommission()`. No function body changes. |
+| 5.2 Callers | The corresponding x86 KVM callers are
+`__sev_issue_cmd()`, `sev_unbind_asid()`, `sev_bind_asid()`,
+`sev_flush_asids()`, and `sev_decommission()`, respectively. [KVM SEV
+implementation](/home/sasha/linux-cve/arch/x86/kvm/svm/sev.c:649) |
+| 5.3 Callees | The four guest helpers forward their respective commands
+to `sev_do_cmd()`. The external-user helper checks the file and then
+calls `sev_do_cmd()`. The corrected `@id` matches its header prototype.
+[Guest helpers](/home/sasha/linux-cve/drivers/crypto/ccp/sev-dev.c:2773)
+· [External-user helper](/home/sasha/linux-cve/drivers/crypto/ccp/sev-
+dev.c:3046) |
+| 5.4 Reachability | The affected path is directly reachable by running
+`scripts/kernel-doc` on the headers. I reproduced it as an unprivileged
+user, without a guest, firmware command, or SEV device operation. |
+| 5.5 Similar patterns | The nearby `sev_do_cmd()` comment already uses
+recognized `@name:` annotations. The earlier `3ac949881396` correction
+independently illustrates the same member-name issue. [Adjacent
+declaration](/home/sasha/linux-cve/include/linux/psp-sev.h:1116) |
 
-## Phase 3: Git history
+### Phase 6 — Local applicability
 
-**Step 3.1.** Record: In this tree, `phy_probe()` still uses one `out:`
-label. The ability-read `goto out` is from `a1deab17b2e9` (Heiner
-Kallweit, 2019-04-03). The driver probe callback and its failure `goto
-out` are from `92ed2eb7f4b7` (Andrew Lunn, 2019-02-09).
-`phy_setup_ports()` failure was added by `589e934d2735` (2026-01-08) and
-also goes to `out:`. `drv->remove` is called only from `phy_remove()`
-(line 3848).
+| Step | Record: |
+|---|---|
+| 6.1 Local defect | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. Both working headers equal `HEAD` and match the
+candidate’s parent blobs, `03a79786df1d7` and `52dae70b058b6`. The
+warnings reproduce on those files. |
+| 6.2 Backport difficulty | Clean apply. `git apply --check` succeeded
+against the checkout. Applying the diff to temporary copies produced
+both upstream result blobs exactly. |
+| 6.3 Equivalent fix | The earlier `sev_issue_cmd` comment correction is
+present. The exact preimage match and reproduced warnings establish that
+this tree still needs the candidate’s corrections. |
 
-**Step 3.2.** Record: `efbdfdc29bdd` ("net: phy: Add support for asking
-the PHY its abilities", 2019-02-09) is an ancestor of HEAD. It is the
-point at which core init after a successful driver probe can fail. No
-later commit in this file closes the missing remove call.
+### Phase 7 — Subsystem context
 
-**Step 3.3.** Record: Recent local history of this file stops at
-`aa63217916e1` (2026-07-21). The applied upstream series, which is in
-the object store but not in HEAD, is:
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. It affects
+documentation of the AMD Secure Processor’s SEV interface, including its
+userspace header. |
+| 7.2 Activity | The latest 20 CCP driver commits in the checkout
+include SEV initialization fixes, new firmware command support, and
+teardown fixes. The two headers have no intervening change between v7.3
+and this checkout. |
 
-- `b6d201d97145` split `phy_probe()` error paths
-- `f558204abcb9` unregister SFP upstream before port cleanup
-- `52dd7eb1a33e` set `PHY_READY` after LED setup
-- `afd5aecd3c07` this commit
+### Phase 8 — Impact and risk
 
-`git merge-base --is-ancestor afd5aecd3c07 HEAD` is false. Their merge-
-base with HEAD is `1b78070aaef6` (Merge tag `net-7.3-rc1`), which is an
-ancestor. So the series was based on this tree and then not merged into
-7.3.y.
+| Step | Record: |
+|---|---|
+| 8.1 Population | The demonstrated beneficiaries are developers
+validating these headers and readers of the generated SEV interface
+documentation. |
+| 8.2 Trigger | Parsing either header reproduces the warnings. With
+`-Wall -Werror`, each invocation fails before the patch and succeeds
+afterward. |
+| 8.3 Severity | **LOW.** There is a reproducible documentation-check
+failure and missing generated content. A normal kernel build failure or
+runtime fault was not demonstrated. |
+| 8.4 Trade-off | The benefit is specific and measured. Runtime
+regression risk is negligible given the comment-only diff and identical
+preprocessed headers. The main drawback is the patch’s size under the
+checkout’s written stable rules. |
 
-**Step 3.4.** Record: Xuanqiang Luo already has phylib fixes in this
-tree (`dp83640` clock lifetime and PTP registration failure, package
-locking helpers, August 2026). Andrew Lunn reviewed this patch. Jakub
-Kicinski committed it on 2026-08-30.
+### Phase 9 — Stable decision
 
-**Step 3.5.** Record: A literal apply needs `b6d201d97145` and
-`f558204abcb9`. After those, `phy_setup_ports()` unwinds its own SFP bus
-and ports, so jumping to `out_remove` and skipping `phy_sfp_release()`
-is correct. In this tree `phy_setup_ports()` only calls
-`phy_cleanup_ports()` on error, and `phy_probe()`'s `out:` label is what
-drops the SFP upstream. Copying the upstream gotos without that unwind
-would leak the SFP bus. The remove call itself uses only
-`phydev->drv->remove`, which already exists. A retarget that keeps
-today's cleanup and calls remove only after the driver probe callback
-succeeded does not need those commits.
+**9.1 Record:** The case for backporting rests on the failed strict
+check, missing rendered descriptions, exact local applicability, and
+subsystem maintainer acknowledgment. The factors against are low
+operational severity, one imprecise field description, and the formal
+size limit. The number of downstream users affected and the effect on a
+full documentation build remain unverified.
 
-## Phase 4: Mailing list
+**9.2 Record:**
 
-**Step 4.1.** Record: `b4 dig -c afd5aecd3c07` matched the series.
-Revisions: v2 (2026-08-13), v3 (2026-08-19), v5 (2026-08-23, the applied
-text). Cover letter: https://patch.msgid.link/20260823035600.188864-1-
-xuanqiang.luo@linux.dev. Patch: https://patch.msgid.link/20260823035600.
-188864-5-xuanqiang.luo@linux.dev. Andrew Lunn replied with Reviewed-by
-and no objection. v5 changelog records review requests on other patches
-in the series (label names, do not clear `phydev->drv` during probe
-failure, LED-trigger ordering). No NAK of this patch.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Before-and-after parser and
+rendering tests verify the intended corrections. |
+| Fixes a real user-facing defect | PASS | Generated output omitted UAPI
+field descriptions and marked three function parameters *undescribed*. |
+| Fixes an important operational issue | FAIL | The demonstrated
+severity is low and confined to documentation. |
+| Small and contained | FAIL on size | Scope is confined to two headers,
+but +73/−39 exceeds the checkout’s 100-line limit even before context.
+[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:10) |
+| Introduces no feature or API | PASS | Preprocessed declarations and
+directives are identical. |
+| Applies to this tree | PASS | Clean application produced the exact
+upstream postimages and cleared the warnings. |
 
-**Step 4.2.** Record: Recipients included Andrew Lunn, Heiner Kallweit,
-Russell King, Maxime Chevallier, and the netdev maintainers. Maxime
-Chevallier reviewed the error-path split (patch 1 of the same series).
+**9.3 Record:** This qualifies for the documentation-fix exception
+specified in the request. It repairs generated reference material as
+well as diagnostics.
 
-**Step 4.3.** Record: No separate bugzilla or syzbot report. The bug is
-from code inspection. The `Fixes:` target is in this tree.
+**9.4 Record:** For v7.3.6, the verified documentation benefit and
+clean, comment-only application justify backporting under that
+exception.
 
-**Step 4.4.** Record: v5 is six patches. Jakub applied the first four
-only. Patches 5 and 6 are not parents of `afd5aecd3c07`. This commit
-does not depend on them. It was stacked on the label split and the SFP
-unwind.
+### Verification
 
-**Step 4.5.** Record: No stable-list discussion or explicit rejection
-turned up. The patch was submitted as `[PATCH net]`.
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1.** Record: `phy_probe()` is modified. `phy_remove()` is
-unchanged and already calls `phydev->drv->remove()`.
-
-**Step 5.2.** Record: `phy_driver_register()` sets `mdiodrv.driver.probe
-= phy_probe`. The driver core calls it when a PHY is bound. That is
-every PHY enumeration, including boot and rebind.
-
-**Step 5.3.** Record: After a successful driver probe callback, failure
-points in this tree are `get_features` / `genphy_read_abilities` /
-`genphy_c45_pma_read_abilities` (MDIO errors), `phy_setup_ports()` (OF
-parse, SFP bus lookup, allocation), `genphy_c45_read_eee_adv()` (MMD
-read), and `of_phy_leds()`. The shared `out:` path drops the SFP
-upstream, destroys ports, unregisters LED triggers, and reasserts reset.
-It does not call the driver remove callback.
-
-**Step 5.4.** Record: Reachable from device probe, which is a normal
-boot path. The failing branch is an error path, not the success path. It
-is reachable whenever a later step fails after the driver probe callback
-returned 0. Unprivileged users do not generally bind PHY drivers; the
-trigger is hardware, DT, or MDIO failure during enumeration.
-
-**Step 5.5.** Record: Several in-tree drivers allocate in `probe` and
-free only in `remove`. Verified examples: `dp83640_remove()` unregisters
-a PTP clock, frees `priv`, and calls `phy_package_leave()`;
-`an8811hb_remove()` unregisters an extra MDIO device; `nxp_c45_remove()`
-unregisters a PTP clock and tears down MACsec; `tja1102_p0_remove()` is
-`cancel_work_sync()` of the port-1 registration work that
-`tja1102_p0_probe()` schedules; `vsc85xx_remove()` calls
-`vsc8584_ptp_deinit()`. `devm_*` resources are released by the driver
-core on probe failure, but these are not devm-managed. Missing
-`phy_package_leave()` also leaves `bus->shared[]` refcounted.
-
-## Phase 6: Local tree
-
-**Step 6.1.** Record: `git describe HEAD` is `v7.3.6` (VERSION 7,
-PATCHLEVEL 3, SUBLEVEL 6, tagged 2026-11-23; v7.3 itself is 2026-10-18).
-`phy_probe()` and the post-probe failure path exist. The bug is in this
-tree. The introducing behavior dates from 2019 and is still present.
-Latest commit to this file in HEAD is 2026-07-21, before the August
-series.
-
-**Step 6.2.** Record: Clean apply fails. The patch context is blob
-`891df46d0597f`, which has `out_reset`, `out_sfp_release`, and
-`phy_sfp_release`. HEAD's blob is `94b2e85e00a37`, which is the parent
-of the series' first commit and uses a single `out:` label. Backport
-difficulty: needs a small retarget, not a new subsystem. The retarget
-must keep today's SFP and port cleanup, and must not call remove when
-`phydev->drv->probe()` itself returned an error, because that path
-shares `out:` today.
-
-**Step 6.3.** Record: `git log --grep` for the subject on this file is
-empty. No other fix calls `drv->remove` from `phy_probe()`.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: `drivers/net/phy/` phylib. Criticality: IMPORTANT.
-It sits on the probe path of every attached Ethernet PHY.
-
-**Step 7.2.** Record: The file is actively maintained (port, SFP, and
-EEE changes through mid-2026) and the buggy control flow is old.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: Driver-specific, but the hole is in phylib, so
-every PHY driver with a `remove` callback is affected. That includes
-common hardware (Marvell 10G, Microsemi VSC85xx, NXP TJA11xx / TJA1120,
-DP83640, Airoha AN8811HB).
-
-**Step 8.2.** Record: Trigger is probe failure after the driver probe
-callback succeeded: MDIO or MMD read failure, port or SFP setup failure,
-or a bad LED node. Not the steady-state data path. Not an unprivileged
-syscall trigger. It runs on every failed enumeration of those devices.
-For `tja1102`, the missed `cancel_work_sync()` leaves a scheduled work
-item running after phylib has reasserted reset.
-
-**Step 8.3.** Record: Failure mode is a resource leak of non-devm
-objects: PTP clocks, an extra registered MDIO device, PHY-package shared
-state and its refcount, and an uncancelled work item. Severity: HIGH for
-those drivers. It is not a universal oops. devm allocations are already
-freed by the driver core and are not the bug.
-
-**Step 8.4.** Record: Benefit is high for every system whose PHY driver
-has a real remove callback and whose probe can fail after that callback.
-Risk of the upstream 6-line change, once retargeted so remove runs only
-after a successful driver probe and only after the existing SFP, port,
-and LED-trigger cleanup, is low. Calling remove and then letting devres
-run is the same order as a normal unbind. A mistaken backport that also
-calls remove when the driver probe callback failed would NULL-deref
-drivers such as `dp83640_remove()`.
-
-## Phase 9: Synthesis
-
-**Step 9.1.** For: the leak is real and still in 7.3.6; it drops PTP
-clocks, MDIO devices, package references, and a scheduled work item; the
-fix is a handful of lines; Andrew Lunn reviewed it; Jakub Kicinski
-applied it; the driver probe callback and `->remove` have existed here
-since 2019. Against: the patch does not apply cleanly; the two gotos
-assume `phy_setup_ports()` already unwound the SFP upstream, which only
-becomes true after `f558204abcb9`, and that commit is not in this tree.
-Unresolved: no user or syzbot report was found; how often ability reads
-fail in the field was not measured.
-
-**Step 9.2.** Stable rules:
-
-1. Obviously correct and tested? PASS on the upstream control flow,
-   which Andrew Lunn reviewed. The local retarget is the same idea and
-   is checkable by reading `phy_probe()`.
-2. Fixes a real bug that affects users? PASS. Non-devm resources taken
-   in PHY `probe` are not released if later core init fails.
-3. Important? PASS. Leaked PTP clocks, a registered MDIO device, package
-   refcounts, and an uncancelled work item are more than a one-time
-   `kzalloc` leak. Severity HIGH, not a universal panic.
-4. Small and contained? PASS. Upstream is +6/−2 in one function. The
-   local equivalent is the same size.
-5. No new features or APIs? PASS.
-6. Can apply to the local tree? FAIL as a clean apply. A backport
-   applies: keep the existing `out:` cleanup, and call
-   `phydev->drv->remove()` only on the paths taken after `drv->probe()`
-   returned 0, before reset is reasserted. Do not import the upstream
-   "skip SFP release" gotos without `f558204abcb9`.
-
-**Step 9.3.** Record: Not a device ID, quirk, DT update, build fix, or
-documentation fix.
-
-**Step 9.4.** The bug is in this tree and the repair belongs in 7.3.y.
-Bring the remove call across. Do not apply the upstream diff blindly.
-
-## Verification
-
-- [Phase 1] Commit message tags recorded from the supplied message.
-  Mailing-list copy of the same patch-id includes `Fixes: efbdfdc29bdd`;
-  the committed message does not.
-- [Phase 2] Upstream diff is +6/−2 in `phy_probe()`: two `goto
-  out_reset` become `goto out_remove`, plus a label that calls
-  `phydev->drv->remove()`. Confirmed against `git show afd5aecd3c07`.
-- [Phase 2] Final `phy_probe()` at `afd5aecd3c07` sends driver-probe
-  failure to `out_reset` and ability / `phy_setup_ports()` failure to
-  `out_remove`. `phy_setup_ports()` at that commit releases the SFP bus
-  on `err_sfp` before `phy_cleanup_ports()`.
-- [Phase 3] `git blame` on the local error path: driver probe `goto out`
-  from `92ed2eb7f4b7` (2019), ability failure from `a1deab17b2e9`
-  (2019), `phy_setup_ports()` failure from `589e934d2735` (2026-01-08).
-- [Phase 3] `git merge-base --is-ancestor efbdfdc29bdd HEAD` succeeded.
-  `git merge-base --is-ancestor afd5aecd3c07 HEAD` failed. Merge-base of
-  that commit and HEAD is `1b78070aaef6`.
-- [Phase 3] `git log --grep='call driver remove when core initialization
-  fails' -- drivers/net/phy/phy_device.c` on HEAD returned nothing. `git
-  log -S out_reset -- drivers/net/phy/phy_device.c` returned nothing.
-- [Phase 3] Local `phy_probe()` `out:` does `sfp_bus_del_upstream`,
-  `phy_cleanup_ports`, `phy_led_triggers_unregister`,
-  `phy_device_reset`. `drv->remove` appears only in `phy_remove()`.
-- [Phase 4] `b4 dig -c afd5aecd3c07` found the series. `b4 dig -a` lists
-  v2, v3, and v5. `b4 dig -w` shows Andrew Lunn, Heiner Kallweit,
-  Russell King, Maxime Chevallier, and netdev maintainers. Andrew Lunn's
-  Reviewed-by is on the openwall copy of v3/v5.
-- [Phase 5] `dp83640_probe` / `dp83640_remove`, `an8811hb_probe` /
-  `an8811hb_remove`, `nxp_c45_remove`, `tja1102_p0_probe` /
-  `tja1102_p0_remove`, and `vsc85xx_remove` read in this tree.
-  `phy_package_join` / `phy_package_leave` read in `phy_package.c`.
-- [Phase 5] `genphy_read_abilities()` returns the negative `phy_read()`
-  result. `genphy_c45_read_eee_adv()` returns a negative MMD read.
-  `phy_sfp_probe()` returns `PTR_ERR` from `sfp_bus_find_fwnode()`.
-- [Phase 6] `git describe HEAD` is `v7.3.6`. Makefile is VERSION 7,
-  PATCHLEVEL 3, SUBLEVEL 6. HEAD blob of `phy_device.c` is
-  `94b2e85e00a37`, which is the index line of series patch 1. Patch base
-  blob `891df46d0597f` exists as an object and is not in HEAD history.
-- [Phase 8] `phy_led_triggers_unregister()` frees `phy_led_triggers` and
-  does not clear `phy_num_led_triggers`. That NULL-deref on a later
-  failed probe is the separate bug fixed by `b6d201d97145`, which is
-  also not in this tree. It is not introduced by calling driver remove.
-- UNVERIFIED: No field report or syzbot reproduction was found, so how
-  often the error path hits in production was not measured. No stable-
-  list thread was found.
-
-This should be backported to 7.3.6 as a retargeted `phy_probe()` error-
-path change: after the PHY driver probe callback has succeeded, run the
-existing SFP, port, and LED-trigger cleanup, call
-`phydev->drv->remove()` if it is set, then reassert reset. Leave the
-driver-probe failure path alone so remove is not called on a callback
-that already failed.
+- **Phase 1.** Matched the subject in path-limited upstream history
+  after the local `master` search returned no match. Read the full
+  upstream message and extracted its trailers.
+- **Phase 2.** Inspected the zero-context diff and `--numstat`, counted
+  the changed lines, and compared GCC-preprocessed headers. Checked the
+  new `tio_en` wording against the driver’s assignment and firmware
+  submission.
+- **Phase 3.** Blamed both headers, examined the originating and related
+  commits, tested ancestry against v4.15, v4.16, and `HEAD`, and
+  searched path-limited file, function, and author histories. Checked
+  maintainer roles against the local `MAINTAINERS`.
+- **Phase 4.** `b4 dig -c`, `-a`, and `-w` failed with archive server
+  errors, including a retry of the basic lookup. Direct web opens also
+  failed. Archive searches and `lei` recovered both submissions and all
+  four replies. I checked recipients, review text, the v2 diff, and the
+  stable-list search results.
+- **Phase 5.** Semcode was unavailable. Source searches and function-
+  body inspection identified the KVM callers, CCP callees, neighboring
+  annotations, and kernel-doc parsing path. Inspected the generated
+  reStructuredText before and after.
+- **Phase 6.** Verified the release from Git and the Makefile, compared
+  both local files with `HEAD` and the candidate parent, ran `git apply
+  --check`, and compared the patched temporary files with the candidate
+  result. Both working headers remained byte-identical to `HEAD`.
+- **Phase 7.** Inspected the latest 20 path-limited CCP commits and the
+  v7.3-to-`HEAD` header history. Two auxiliary Makefile search paths did
+  not exist. The relevant Kbuild rule was located in
+  [scripts/Makefile.build](/home/sasha/linux-
+  cve/scripts/Makefile.build:170).
+- **Phase 8.** Ran kernel-doc on each header with default warnings,
+  `-Werror`, `-Wshort-desc -Werror`, and `-Wall -Werror`. The strict
+  counts of 108 and 21 include repeated diagnostics, representing 57 and
+  13 distinct warning lines respectively. Every tested mode produced
+  zero warnings after application.
+- **Phase 9.** Compared the measured scope and impact against the
+  checked-out stable rules and the requested documentation exception.
+  Full kernel and Sphinx builds were not run. The verdict relies on the
+  targeted checks.
 
 **YES**
 
- drivers/net/phy/phy_device.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ include/linux/psp-sev.h      | 86 +++++++++++++++++++++++++-----------
+ include/uapi/linux/psp-sev.h | 26 +++++------
+ 2 files changed, 73 insertions(+), 39 deletions(-)
 
-diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
-index 720d13162f433..fd746f5a2fa9d 100644
---- a/drivers/net/phy/phy_device.c
-+++ b/drivers/net/phy/phy_device.c
-@@ -3777,7 +3777,7 @@ static int phy_probe(struct device *dev)
- 		err = genphy_read_abilities(phydev);
+diff --git a/include/linux/psp-sev.h b/include/linux/psp-sev.h
+index 03a79786df1d7..fab62228f9817 100644
+--- a/include/linux/psp-sev.h
++++ b/include/linux/psp-sev.h
+@@ -49,7 +49,7 @@
  
- 	if (err)
--		goto out_reset;
-+		goto out_remove;
+ #define SEV_FW_BLOB_MAX_SIZE	0x4000	/* 16KB */
  
- 	if (!linkmode_test_bit(ETHTOOL_LINK_MODE_Autoneg_BIT,
- 			       phydev->supported))
-@@ -3794,7 +3794,7 @@ static int phy_probe(struct device *dev)
+-/**
++/*
+  * SEV platform state
+  */
+ enum sev_state {
+@@ -60,7 +60,7 @@ enum sev_state {
+ 	SEV_STATE_MAX
+ };
  
- 	err = phy_setup_ports(phydev);
- 	if (err)
--		goto out_reset;
-+		goto out_remove;
+-/**
++/*
+  * SEV platform and guest management commands
+  */
+ enum sev_cmd {
+@@ -157,6 +157,7 @@ enum sev_cmd {
+  * struct sev_data_init - INIT command parameters
+  *
+  * @flags: processing flags
++ * @reserved: reserved
+  * @tmr_address: system physical address used for SEV-ES
+  * @tmr_len: len of tmr_address
+  */
+@@ -174,6 +175,7 @@ struct sev_data_init {
+  * @flags: processing flags
+  * @tmr_address: system physical address used for SEV-ES
+  * @tmr_len: len of tmr_address
++ * @reserved: reserved
+  * @nv_address: system physical address used for PSP NV storage
+  * @nv_len: len of nv_address
+  */
+@@ -201,12 +203,13 @@ struct sev_data_pek_csr {
+ } __packed;
  
- 	phy_advertise_supported(phydev);
+ /**
+- * struct sev_data_cert_import - PEK_CERT_IMPORT command parameters
++ * struct sev_data_pek_cert_import - PEK_CERT_IMPORT command parameters
+  *
+- * @pek_address: PEK certificate chain
+- * @pek_len: len of PEK certificate
+- * @oca_address: OCA certificate chain
+- * @oca_len: len of OCA certificate
++ * @pek_cert_address: PEK certificate chain
++ * @pek_cert_len: len of PEK certificate
++ * @reserved: reserved
++ * @oca_cert_address: OCA certificate chain
++ * @oca_cert_len: len of OCA certificate
+  */
+ struct sev_data_pek_cert_import {
+ 	u64 pek_cert_address;			/* In */
+@@ -240,8 +243,9 @@ struct sev_data_get_id {
+ /**
+  * struct sev_data_pdh_cert_export - PDH_CERT_EXPORT command parameters
+  *
+- * @pdh_address: PDH certificate address
+- * @pdh_len: len of PDH certificate
++ * @pdh_cert_address: PDH certificate address
++ * @pdh_cert_len: len of PDH certificate
++ * @reserved: reserved
+  * @cert_chain_address: PDH certificate chain
+  * @cert_chain_len: len of PDH certificate chain
+  */
+@@ -304,6 +308,7 @@ struct sev_data_guest_status {
+  * @policy: guest launch policy
+  * @dh_cert_address: physical address of DH certificate blob
+  * @dh_cert_len: len of DH certificate blob
++ * @reserved: reserved
+  * @session_address: physical address of session parameters
+  * @session_len: len of session parameters
+  */
+@@ -321,6 +326,7 @@ struct sev_data_launch_start {
+  * struct sev_data_launch_update_data - LAUNCH_UPDATE_DATA command parameter
+  *
+  * @handle: handle of the VM to update
++ * @reserved: reserved
+  * @len: len of memory to be encrypted
+  * @address: physical address of memory region to encrypt
+  */
+@@ -335,6 +341,7 @@ struct sev_data_launch_update_data {
+  * struct sev_data_launch_update_vmsa - LAUNCH_UPDATE_VMSA command
+  *
+  * @handle: handle of the VM
++ * @reserved: reserved
+  * @address: physical address of memory region to encrypt
+  * @len: len of memory region to encrypt
+  */
+@@ -349,6 +356,7 @@ struct sev_data_launch_update_vmsa {
+  * struct sev_data_launch_measure - LAUNCH_MEASURE command parameters
+  *
+  * @handle: handle of the VM to process
++ * @reserved: reserved
+  * @address: physical address containing the measurement blob
+  * @len: len of measurement blob
+  */
+@@ -363,10 +371,13 @@ struct sev_data_launch_measure {
+  * struct sev_data_launch_secret - LAUNCH_SECRET command parameters
+  *
+  * @handle: handle of the VM to process
++ * @reserved1: reserved
+  * @hdr_address: physical address containing the packet header
+  * @hdr_len: len of packet header
++ * @reserved2: reserved
+  * @guest_address: system physical address of guest memory region
+  * @guest_len: len of guest_paddr
++ * @reserved3: reserved
+  * @trans_address: physical address of transport memory buffer
+  * @trans_len: len of transport memory buffer
+  */
+@@ -399,10 +410,13 @@ struct sev_data_launch_finish {
+  * @policy: policy information for the VM
+  * @pdh_cert_address: physical address containing PDH certificate
+  * @pdh_cert_len: len of PDH certificate
++ * @reserved1: reserved
+  * @plat_certs_address: physical address containing platform certificate
+  * @plat_certs_len: len of platform certificate
++ * @reserved2: reserved
+  * @amd_certs_address: physical address containing AMD certificate
+  * @amd_certs_len: len of AMD certificate
++ * @reserved3: reserved
+  * @session_address: physical address containing Session data
+  * @session_len: len of session data
+  */
+@@ -423,13 +437,16 @@ struct sev_data_send_start {
+ } __packed;
  
-@@ -3869,6 +3869,10 @@ static int phy_probe(struct device *dev)
- 	phy_sfp_release(phydev);
- 	phy_cleanup_ports(phydev);
+ /**
+- * struct sev_data_send_update - SEND_UPDATE_DATA command
++ * struct sev_data_send_update_data - SEND_UPDATE_DATA command
+  *
+  * @handle: handle of the VM to process
++ * @reserved1: reserved
+  * @hdr_address: physical address containing packet header
+  * @hdr_len: len of packet header
++ * @reserved2: reserved
+  * @guest_address: physical address of guest memory region to send
+  * @guest_len: len of guest memory region to send
++ * @reserved3: reserved
+  * @trans_address: physical address of host memory region
+  * @trans_len: len of host memory region
+  */
+@@ -447,13 +464,15 @@ struct sev_data_send_update_data {
+ } __packed;
  
-+out_remove:
-+	if (phydev->drv->remove)
-+		phydev->drv->remove(phydev);
-+
- out_reset:
- 	/* Re-assert the reset signal on error */
- 	phy_device_reset(phydev, 1);
+ /**
+- * struct sev_data_send_update - SEND_UPDATE_VMSA command
++ * struct sev_data_send_update_vmsa - SEND_UPDATE_VMSA command
+  *
+  * @handle: handle of the VM to process
+  * @hdr_address: physical address containing packet header
+  * @hdr_len: len of packet header
++ * @reserved2: reserved
+  * @guest_address: physical address of guest memory region to send
+  * @guest_len: len of guest memory region to send
++ * @reserved3: reserved
+  * @trans_address: physical address of host memory region
+  * @trans_len: len of host memory region
+  */
+@@ -491,8 +510,10 @@ struct sev_data_send_cancel {
+  * struct sev_data_receive_start - RECEIVE_START command parameters
+  *
+  * @handle: handle of the VM to perform receive operation
++ * @policy: policy information for the VM
+  * @pdh_cert_address: system physical address containing PDH certificate blob
+  * @pdh_cert_len: len of PDH certificate blob
++ * @reserved1: reserved
+  * @session_address: system physical address containing session blob
+  * @session_len: len of session blob
+  */
+@@ -510,10 +531,13 @@ struct sev_data_receive_start {
+  * struct sev_data_receive_update_data - RECEIVE_UPDATE_DATA command parameters
+  *
+  * @handle: handle of the VM to update
++ * @reserved1: reserved
+  * @hdr_address: physical address containing packet header blob
+  * @hdr_len: len of packet header
++ * @reserved2: reserved
+  * @guest_address: system physical address of guest memory region
+  * @guest_len: len of guest memory region
++ * @reserved3: reserved
+  * @trans_address: system physical address of transport buffer
+  * @trans_len: len of transport buffer
+  */
+@@ -534,10 +558,13 @@ struct sev_data_receive_update_data {
+  * struct sev_data_receive_update_vmsa - RECEIVE_UPDATE_VMSA command parameters
+  *
+  * @handle: handle of the VM to update
++ * @reserved1: reserved
+  * @hdr_address: physical address containing packet header blob
+  * @hdr_len: len of packet header
++ * @reserved2: reserved
+  * @guest_address: system physical address of guest memory region
+  * @guest_len: len of guest memory region
++ * @reserved3: reserved
+  * @trans_address: system physical address of transport buffer
+  * @trans_len: len of transport buffer
+  */
+@@ -567,6 +594,7 @@ struct sev_data_receive_finish {
+  * struct sev_data_dbg - DBG_ENCRYPT/DBG_DECRYPT command parameters
+  *
+  * @handle: handle of the VM to perform debug operation
++ * @reserved: reserved
+  * @src_addr: source address of data to operate on
+  * @dst_addr: destination address of data to operate on
+  * @len: len of data to operate on
+@@ -583,6 +611,7 @@ struct sev_data_dbg {
+  * struct sev_data_attestation_report - SEV_ATTESTATION_REPORT command parameters
+  *
+  * @handle: handle of the VM
++ * @reserved: reserved
+  * @mnonce: a random nonce that will be included in the report.
+  * @address: physical address where the report will be copied.
+  * @len: length of the physical buffer.
+@@ -781,9 +810,14 @@ struct sev_data_snp_guest_request {
+  *
+  * @init_rmp: indicate that the RMP should be initialized.
+  * @list_paddr_en: indicate that list_paddr is valid
++ * @rapl_dis: whether RAPL is disabled
++ * @ciphertext_hiding_en: whether ciphertext hiding is enabled
++ * @tio_en: Indicates that SNP_INIT_EX initialized the RMP for SEV-TIO
+  * @rsvd: reserved
+  * @rsvd1: reserved
+  * @list_paddr: system physical address of range list
++ * @max_snp_asid: When non-zero, enable ciphertext hiding and specify the
++ *  maximum ASID that can be used for an SEV-SNP guest.
+  * @rsvd2: reserved
+  */
+ struct sev_data_snp_init_ex {
+@@ -841,7 +875,7 @@ struct sev_data_snp_shutdown_ex {
+ } __packed;
+ 
+ /**
+- * struct sev_platform_init_args
++ * struct sev_platform_init_args - parameters for sev_platform_init()
+  *
+  * @error: SEV firmware error code
+  * @probe: True if this is being called as part of CCP module probe, which
+@@ -879,12 +913,12 @@ struct sev_data_snp_feature_info {
+ } __packed;
+ 
+ /**
+- * struct feature_info - FEATURE_INFO structure
++ * struct snp_feature_info - FEATURE_INFO structure
+  *
+  * @eax: output of SNP_FEATURE_INFO command
+  * @ebx: output of SNP_FEATURE_INFO command
+  * @ecx: output of SNP_FEATURE_INFO command
+- * #edx: output of SNP_FEATURE_INFO command
++ * @edx: output of SNP_FEATURE_INFO command
+  */
+ struct snp_feature_info {
+ 	u32 eax;
+@@ -954,7 +988,7 @@ struct sev_data_snp_verify_mitigation_dst {
+ } __packed;
+ 
+ /**
+- * struct sev_snp_tcb_version_genoa_milan
++ * struct sev_snp_tcb_version_genoa_milan - v1 SVN payload
+  *
+  * @boot_loader: SVN of PSP bootloader
+  * @tee: SVN of PSP operating system
+@@ -971,7 +1005,7 @@ struct sev_snp_tcb_version_genoa_milan {
+ };
+ 
+ /**
+- * struct sev_snp_tcb_version_turin
++ * struct sev_snp_tcb_version_turin - v2 SVN payload
+  *
+  * @fmc: SVN of FMC firmware
+  * @boot_loader: SVN of PSP bootloader
+@@ -1037,9 +1071,9 @@ int sev_platform_status(struct sev_user_data_status *status, int *error);
+  * behalf of userspace. The caller must pass a valid SEV file descriptor
+  * so that we know that it has access to SEV device.
+  *
+- * @filep - SEV device file pointer
+- * @cmd - command to issue
+- * @data - command buffer
++ * @filep: SEV device file pointer
++ * @id: command to issue
++ * @data: command buffer
+  * @error: SEV command return code
+  *
+  * Returns:
+@@ -1056,8 +1090,8 @@ int sev_issue_cmd_external_user(struct file *filep, unsigned int id,
+ /**
+  * sev_guest_deactivate - perform SEV DEACTIVATE command
+  *
+- * @deactivate: sev_data_deactivate structure to be processed
+- * @sev_ret: sev command return code
++ * @data: sev_data_deactivate structure to be processed
++ * @error: sev command return code
+  *
+  * Returns:
+  * 0 if the sev successfully processed the command
+@@ -1071,8 +1105,8 @@ int sev_guest_deactivate(struct sev_data_deactivate *data, int *error);
+ /**
+  * sev_guest_activate - perform SEV ACTIVATE command
+  *
+- * @activate: sev_data_activate structure to be processed
+- * @sev_ret: sev command return code
++ * @data: sev_data_activate structure to be processed
++ * @error: sev command return code
+  *
+  * Returns:
+  * 0 if the sev successfully processed the command
+@@ -1086,7 +1120,7 @@ int sev_guest_activate(struct sev_data_activate *data, int *error);
+ /**
+  * sev_guest_df_flush - perform SEV DF_FLUSH command
+  *
+- * @sev_ret: sev command return code
++ * @error: sev command return code
+  *
+  * Returns:
+  * 0 if the sev successfully processed the command
+@@ -1100,8 +1134,8 @@ int sev_guest_df_flush(int *error);
+ /**
+  * sev_guest_decommission - perform SEV DECOMMISSION command
+  *
+- * @decommission: sev_data_decommission structure to be processed
+- * @sev_ret: sev command return code
++ * @data: sev_data_decommission structure to be processed
++ * @error: sev command return code
+  *
+  * Returns:
+  * 0 if the sev successfully processed the command
+diff --git a/include/uapi/linux/psp-sev.h b/include/uapi/linux/psp-sev.h
+index 52dae70b058b6..536626abe6db1 100644
+--- a/include/uapi/linux/psp-sev.h
++++ b/include/uapi/linux/psp-sev.h
+@@ -15,7 +15,7 @@
+ 
+ #include <linux/types.h>
+ 
+-/**
++/*
+  * SEV platform commands
+  */
+ enum {
+@@ -36,7 +36,7 @@ enum {
+ 	SEV_MAX,
+ };
+ 
+-/**
++/*
+  * SEV Firmware status code
+  */
+ typedef enum {
+@@ -109,8 +109,8 @@ typedef enum {
+ /**
+  * struct sev_user_data_status - PLATFORM_STATUS command parameters
+  *
+- * @major: major API version
+- * @minor: minor API version
++ * @api_major: major API version
++ * @api_minor: minor API version
+  * @state: platform state
+  * @flags: platform config flags
+  * @build: firmware build id for API version
+@@ -139,12 +139,12 @@ struct sev_user_data_pek_csr {
+ } __packed;
+ 
+ /**
+- * struct sev_user_data_cert_import - PEK_CERT_IMPORT command parameters
++ * struct sev_user_data_pek_cert_import - PEK_CERT_IMPORT command parameters
+  *
+- * @pek_address: PEK certificate chain
+- * @pek_len: length of PEK certificate
+- * @oca_address: OCA certificate chain
+- * @oca_len: length of OCA certificate
++ * @pek_cert_address: PEK certificate chain
++ * @pek_cert_len: length of PEK certificate
++ * @oca_cert_address: OCA certificate chain
++ * @oca_cert_len: length of OCA certificate
+  */
+ struct sev_user_data_pek_cert_import {
+ 	__u64 pek_cert_address;			/* In */
+@@ -156,8 +156,8 @@ struct sev_user_data_pek_cert_import {
+ /**
+  * struct sev_user_data_pdh_cert_export - PDH_CERT_EXPORT command parameters
+  *
+- * @pdh_address: PDH certificate address
+- * @pdh_len: length of PDH certificate
++ * @pdh_cert_address: PDH certificate address
++ * @pdh_cert_len: length of PDH certificate
+  * @cert_chain_address: PDH certificate chain
+  * @cert_chain_len: length of PDH certificate chain
+  */
+@@ -248,7 +248,7 @@ struct sev_user_data_snp_config {
+ } __packed;
+ 
+ /**
+- * struct sev_data_snp_vlek_load - SNP_VLEK_LOAD structure
++ * struct sev_user_data_snp_vlek_load - SNP_VLEK_LOAD structure
+  *
+  * @len: length of the command buffer read by the PSP
+  * @vlek_wrapped_version: version of wrapped VLEK hashstick (Must be 0h)
+@@ -264,7 +264,7 @@ struct sev_user_data_snp_vlek_load {
+ } __packed;
+ 
+ /**
+- * struct sev_user_data_snp_vlek_wrapped_vlek_hashstick - Wrapped VLEK data
++ * struct sev_user_data_snp_wrapped_vlek_hashstick - Wrapped VLEK data
+  *
+  * @data: Opaque data provided by AMD KDS (as described in SEV-SNP Firmware ABI
+  *        1.54, SNP_VLEK_LOAD)
 -- 
 2.53.0
 
