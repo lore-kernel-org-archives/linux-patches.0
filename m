@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874658;
-	b=q5+S1+bZOUQL9h91PKuaiYUAY7PmWyup06VR+yboJpXs4gO4I/6i2SeDwcCp8Gaq6s85
-	 BGse33JxwKFAQF66cEICyRxhtKlEZmC1CJnpguZRSur0D/e7mUeqK0mBHIsw3EmbqC9Oo
-	 h7UT5JbxiihZ4bpDAkADXweWCPuFAc374Q+RG7wpaWwzW4k0b/V/rKMXKCGkgGxC60N1W
-	 S2P92s3jtqR3Kq4aVnnys68iBpXwIrKfHdZWWTkc8Qomq6toZpSdWKAGRsRoNSdiRMKyU
-	 xLBD2Ac0zPhxWK2qYnk9xA0VbBe7bTswCmzLtZGxgNUx9UQRo+eVEnT6cNVYh2m4/Fw==
+	t=1797874660;
+	b=mK7Z1i5Umcl2qWUvEL8xJdWNM4d/7hYM3+KKpBbDg8dFJUI01JxR6WXKCoyBSGaSmLxa
+	 K4+nhWsZn/IgXQxvwuQ0Atc6bXNkJVB/RXmdAEfuiRLtDH3TzL99cMCYbHTXG0muR3yRP
+	 4x+xe713vipgsc2Dzm41SKhA9j11IBXNEgho2yjRb+wc0Oai4GE/GRAPInoNCesQ+IfVT
+	 NE0dGcvL9RYvQgOqwbdHrSsDF0GTyenGZ1o60TveHq7gg5LqnLh0a33VEvtFJVUxcoLEb
+	 YxkZNP35Z2EXFQSHrJUDniA43H1zsgjxuuz6g0c/QwrzOrZEPK1dwJwcHwkRCBjo5sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874658;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874660;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=IgD3hWHqnW4lWo9G7+smsJr0xr5SyPDtXpPMaCPbWWY=;
-	b=aDijW/VzTHVcZn8aiQrZEDb2vRFgzN5lcPJPym7gnQudVMufTkxaDOXgM/slMRHTB4K7
-	 foP4ZCSbWZIgya83jykl62EPFr8VkFo6lwUcsc8C7oNg2xfrJA3p9noUBZcnn/v58kj0q
-	 nDpWakKhexi+UpXoH4j1tBGSFgKe16rGIt6CU1ZZ5lF9ueVDxH2zlLNbRVcEEH231FmPK
-	 iCBnARb1XufAohkN9r70o6c1zoDz49o9yx2fkY6baVbne8dSKZM2HM4m4x2y2ed0Xuy6z
-	 /sSvlx85hJiWi6zsgJxpVUs6XWwtMVp8Egoc5M7Da6/KR5hfqc1aIrIuJzfa9la765g==
+	bh=1gSm8Yt8wwPfFjqOWVl4Pe0IDRtMacJ8CQb9asuRltY=;
+	b=rvMTj6bdtBKMQKps1PGFA0VT8n73vC+NB8qjB6M8YjJmhcKOP+l7ZVEm70Q1fDs5L6Y5
+	 5VjJeIvJABe5YTWp4PiBrlgdmqzOCHnupJtVBr3tw94XaVlWWv6l/cRMq7KrJj2OxyaKh
+	 DIZiibk9jNRcYVZ1L3p0lY6Q9kF5RFPpPmysNWQU6/FEIP4axxPI1D3AnlMxu9VXQcRLk
+	 ad8P4KNIh2quM+K6R8jfHx+TTfCiT292WoiKbwCDCGNFzToBGQG95ueTKeNXB3p10Q1J3
+	 bBJujYppkMQKWgw6IszcazMUgK8/C2p/1HFFDyIFzNDzjxhzpoYRcJD4u+GcjuLqQbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1kXKc7L;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fGUUF8Em;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A09A761395CD;
-	Mon, 21 Dec 2026 17:37:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6533C6081449;
+	Mon, 21 Dec 2026 17:37:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1kXKc7L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 395A71F000DB;
-	Mon, 21 Dec 2026 17:37:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fGUUF8Em
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 186901F00AC4;
+	Mon, 21 Dec 2026 17:37:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874658;
-	bh=IgD3hWHqnW4lWo9G7+smsJr0xr5SyPDtXpPMaCPbWWY=;
+	s=k20260515; t=1797874660;
+	bh=1gSm8Yt8wwPfFjqOWVl4Pe0IDRtMacJ8CQb9asuRltY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=L1kXKc7L5yJL4HowaYlXA1N+z8PWemjgw2V1xoYH5+YIQE9x5wZmj4jAxOs7B5Gf2
-	 hqKLUv392uLykJ5gn0Clx9cEqPmMPXt6GIqVpNRh//to6wQ4tzd09oOIptMhYo2z44
-	 59Y5+lHlrDcu8KduHbeICFP3hdSkssGvoPc5p4G9ZFj/tDbXIGbwW5lMMrORhevXrF
-	 iccCzCwO7isQwgi9FPJljcTwWetoSZDfTFSbN4mrlYXyNCEyPdgDY5lImCLT7W7SFl
-	 ry1Y5wLX5QxYPFUqP2SPEtj/mIsTut7u9h/4LGtYA1yXkl7mBH9MZgd03dqwoKDx+p
-	 0IvDp6nYrUrfg==
+	b=fGUUF8EmTxvcOtI9ac34hbzpZLRZBDyjy4UAtyxruFPcDKTfiRNpi+DQwq0VXqSQK
+	 5Rfk9D+GE7HHZqJRJirAfGFnW7Ydj4A3PcFTX8cFL5MVYwbMByHcAZXnPq/Qn5mHTk
+	 fNJ2uHkbiJJxY2udUnGCMT+t+X+NwVULdOmWtHdgjhxyYhF8Ki+oenKaLHi5JStgjR
+	 c0X8Nj6WktKgyJKfuxstd5KOLX2KrUwhOp1e17u5dYDmmPNocOaoy+3hpPhr4ff0hZ
+	 KMtVCHVkAHi96RMH3oZbr2XTu8hv3HfZxI8YTtpTveLfShZqJH8rpEvRtvV7XjpFOz
+	 OmIR8kIVrXenQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Rodnei Cilto <rcilto1@lenovo.com>,
-	Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Adi Nata <adinata.softwareengineer@gmail.com>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	lorenzo@kernel.org,
+	jic23@kernel.org,
+	linux-iio@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: amd: yc: Add DMI quirk for Lenovo V15 AMN G6
-Date: Mon, 21 Dec 2026 12:01:45 -0500
-Message-ID: <20261221171316.1184659-790-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] iio: humidity: hts221: fix division by zero in calibration parsing
+Date: Mon, 21 Dec 2026 12:01:46 -0500
+Message-ID: <20261221171316.1184659-791-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,300 +72,366 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Rodnei Cilto <rcilto1@lenovo.com>
+From: Adi Nata <adinata.softwareengineer@gmail.com>
 
-[ Upstream commit ac0113d24575f56678c1d39891fadba3002ddbdb ]
+[ Upstream commit 9c5b93e663ad3dfdd3ae9335c49f4871339eb2f5 ]
 
-The Lenovo V15 AMN G6 (product name 83VD and 84CS) uses the ACP6x PDM
-interface for its internal digital microphone array.
+hts221_parse_rh_caldata() and hts221_parse_temp_caldata() divide by
+(cal_x1 - cal_x0) without checking that the two calibration points
+differ can cause division by zero.
 
-Its firmware exposes neither the AcpDmicConnected _DSD property
-nor the _WOV method, causing acp6x_probe() to fall through to
-the DMI check and return -ENODEV. As a result, acp_yc_mach.0
-is not bound and no capture device is registered.
+Reject zero divisor with -EINVAL, logging the offending calibration
+values. A device with such calibration data cannot produce meaningful
+scale or offset values anyway.
 
-Add a DMI quirk entry for this model. With it, the machine
-driver binds correctly and the DMIC capture device becomes
-available.
-
-Capture was verified working with arecord and PipeWire.
-
-Signed-off-by: Rodnei Cilto <rcilto1@lenovo.com>
-Reviewed-by: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
-Link: https://patch.msgid.link/20261030-ideapad-mic-support-v1-1-7677371af384@lenovo.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Adi Nata <adinata.softwareengineer@gmail.com>
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `ac0113d24575` to the checked-out **Linux
-v7.3.6** tree (`1a0388846138`). On the reported Lenovo firmware, the
-local driver returns `-ENODEV` before registering the internal
-microphone. The patch adds the two missing DMI matches, applies cleanly,
-and uses the capture card already present in this tree. The author
-verified recording with `arecord` and PipeWire. [Original submission and
-review](https://lore.kernel.org/linux-sound/20261030-ideapad-mic-
-support-v1-1-7677371af384@lenovo.com/T/)
+The division-by-zero bug is present in this 7.3.6 tree and the fix is a
+small, self-contained probe-time oops fix that applies cleanly.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** Subsystem `ASoC: amd: yc`. Action `Add`. The stated
-  intent is to enable the existing ACP6x microphone driver on two Lenovo
-  V15 AMN G6 machine types.
-- **1.2 Record:** The complete trailers, in order, are `Signed-off-by:
-  Rodnei Cilto <rcilto1@lenovo.com>`, `Reviewed-by: Vijendar Mukunda
-  <Vijendar.Mukunda@amd.com>`, `Link:
-  https://patch.msgid.link/20261030-ideapad-mic-
-  support-v1-1-7677371af384@lenovo.com`, and `Signed-off-by: Mark Brown
-  <broonie@kernel.org>`. There is no separate reporter or tester
-  trailer. The author records the capture test in the body.
-- **1.3 Record:** The author reports that firmware supplies neither the
-  `AcpDmicConnected` property nor the `_WOV` method. Without a DMI
-  match, `acp_yc_mach.0` fails to bind, leaving applications without the
-  internal microphone capture device. The report names both product IDs
-  and gives no affected kernel version. [Patch
-  submission](https://patch.msgid.link/20261030-ideapad-mic-
-  support-v1-1-7677371af384@lenovo.com)
-- **1.4 Record:** This is a functional fix under an “Add” subject. The
-  symptom is observable before the change, and the author reports
-  successful recording afterward.
+**Step 1.1.** Record: [iio: humidity: hts221] [fix] [reject calibration
+data that would divide by zero while computing temperature and humidity
+scale].
 
-### Phase 2 — Diff
+**Step 1.2.** Tags on mainline commit `9c5b93e663ad3`:
+- Signed-off-by: Adi Nata `<adinata.softwareengineer@gmail.com>`
+  (author)
+- Reviewed-by: Andy Shevchenko `<andriy.shevchenko@intel.com>`
+- Signed-off-by: Jonathan Cameron `<jonathan.cameron@oss.qualcomm.com>`
+  (IIO maintainer, committer)
+- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. That
+  absence is expected for this review and is not a reason to reject the
+  patch.
 
-- **2.1 Record:** One file, one hunk, **14 additions and zero
-  deletions**. The only modified object is `yc_acp_quirk_table[]` in
-  `sound/soc/amd/yc/acp6x-mach.c`. No function changes.
-- **2.2 Record:** Before the patch, neither `84CS` nor `83VD` has a
-  matching entry. Afterward, each has a row pairing its product name
-  with board vendor `LENOVO` and selecting `&acp6x_card`. The affected
-  path is machine-driver initialization.
-- **2.3 Record:** This is a hardware-detection quirk. When `_WOV`
-  evaluation fails, the local probe jumps directly to `check_dmi_entry`.
-  Without a selected card, it returns `-ENODEV`. A matching row supplies
-  the card and lets the probe reach `devm_snd_soc_register_card()`. An
-  explicit firmware `_WOV` value of zero still exits before DMI lookup.
-  [Local probe](/home/sasha/linux-cve/sound/soc/amd/yc/acp6x-mach.c:964)
-- **2.4 Record:** Regression risk is low. Both DMI fields must match.
-  The qualification is that `DMI_MATCH` uses substring matching, so a
-  longer Lenovo product string containing either ID can also match. The
-  adjacent Lenovo entries use the same convention. [DMI
-  implementation](/home/sasha/linux-cve/drivers/firmware/dmi_scan.c:847)
+**Step 1.3.** Record: Both `hts221_parse_temp_caldata()` and
+`hts221_parse_rh_caldata()` divide by `(cal_x1 - cal_x0)` with no check
+that the points differ. Symptom is a division by zero. The patch returns
+`-EINVAL` and logs the values. The author states that identical points
+cannot produce a meaningful scale or offset. No affected version range
+is given. Root cause is missing validation of factory calibration
+registers before the division.
 
-### Phase 3 — Git history
+**Step 1.4.** Record: This is an explicit bug fix, not a disguised
+cleanup. It was submitted as patch 5/5 of a series whose cover letter
+also contains style and logging changes; those other patches are
+separate commits.
 
-- **3.1 Record:** Blame and release ancestry trace the DMI gate and
-  `-ENODEV` return to `fa991481b8b22`, the original YC machine driver,
-  first released in v5.16. The current missing-`_WOV` fallback comes
-  from `984795e76def5`, first released in v6.13. These dates establish
-  the driver history. The first kernel used on the affected laptop is
-  unverified.
-- **3.2 Record:** The commit has no `Fixes:` target to investigate.
-  Blame identifies the origin of the detection mechanism; the evidence
-  identifies a missing model entry rather than a particular regression
-  that removed support.
-- **3.3 Record:** The closest local precedent is `d395e1b62d969`, which
-  added `83UU` for the V15 G6 **ARP**. That entry does not cover either
-  **AMN** ID. Recent file history also includes separate Acer, HP, and
-  ThinkPad quirks.
-- **3.4 Record:** The path-limited author search found Rodnei Cilto’s
-  candidate in its upstream history and no earlier commit by him under
-  `sound/soc/amd/` in the checked-out history. The local `MAINTAINERS`
-  file identifies reviewer Vijendar Mukunda as the AMD ASoC maintainer.
-  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:1047)
-- **3.5 Record:** No prerequisite patch is needed. The table, card,
-  matching macros, probe fallback, and neighboring entry all exist
-  locally. The upstream submission is a single patch.
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing list and hardware evidence
+**Step 2.1.** Record: One file, `drivers/iio/humidity/hts221_core.c`,
++22/−0. Functions modified: `hts221_parse_temp_caldata()`,
+`hts221_parse_rh_caldata()`. Single-file surgical fix.
 
-- **4.1 Record:** `b4 dig` matched the submission by patch ID. Its
-  revision search found v1 only. The three-message thread contains the
-  submission, Mukunda’s review, and Brown’s upstream application notice.
-  Neither reply requests changes, raises an objection, or nominates it
-  for stable. [Review thread](https://lore.kernel.org/linux-
-  sound/20261030-ideapad-mic-support-v1-1-7677371af384@lenovo.com/T/)
-- **4.2 Record:** Original recipients included Mukunda, Venkata Prasad
-  Potturu, Liam Girdwood, Mark Brown, Jaroslav Kysela, Takashi Iwai,
-  `linux-sound`, and `linux-kernel`. Mukunda supplied the explicit
-  review.
-- **4.3 Record:** The submission is the firsthand failure and test
-  report. Lenovo’s product catalog independently lists both `83VD` and
-  `84CS` under the V15 G6 AMN. The thread gives neither a user count nor
-  separate test results for each machine type. [Lenovo model
-  catalog](https://psref.lenovo.com/Product/Lenovo_V15_G6_AMN?tab=model)
-- **4.4 Record:** Brown’s reply identifies the submission as `[1/1]`.
-  The revision and author searches found no companion patch required for
-  the fix.
-- **4.5 Record:** Stable-archive searches for the exact model subject
-  and for both IDs with `DMIC` or `acp6x` returned no matches. A control
-  search for the local release returned stable-list messages. No stable-
-  specific endorsement or objection was found in those searches.
+**Step 2.2.** Record:
+- After both calibration X values are read, `cal_x1 == cal_x0` returns
+  `-EINVAL` via `dev_err_probe()` instead of dividing.
+- After `*slope = ((cal_y1 - cal_y0) * 8000) / (cal_x1 - cal_x0)`, a
+  zero slope also returns `-EINVAL`.
+- Both functions run from probe, before the IIO device is registered.
 
-### Phase 5 — Code semantics and reachability
+**Step 2.3.** Record: [logic / arithmetic safety] Equal X calibration
+points make the existing `/ (cal_x1 - cal_x0)` a divisor of zero (lines
+285 and 324 in this tree). A zero slope is then used as the divisor in
+`hts221_get_sensor_offset()` (`div_s64(..., slope)` at line 381).
+`div_s64()` is implemented as a plain signed `/`
+(`include/linux/math64.h`). On x86, a kernel-mode divide error reaches
+`die()` (`arch/x86/kernel/traps.c` `do_trap_no_signal()`).
 
-- **5.1 Record:** The diff changes only `yc_acp_quirk_table[]`. Its sole
-  direct consumer in this driver is `acp6x_probe()`.
-- **5.2 Record:** `acp6x_probe()` is the `.probe` callback of
-  `acp6x_mach_driver`. The platform bus invokes it when binding
-  `acp_yc_mach`. [Driver registration](/home/sasha/linux-
-  cve/sound/soc/amd/yc/acp6x-mach.c:998)
-- **5.3 Record:** The relevant calls are `acpi_dev_get_property()`,
-  `acpi_evaluate_integer()`, `dmi_first_match()`, the platform driver-
-  data accessors, and `devm_snd_soc_register_card()`. The selected card
-  has one capture-only link, `acp6x-dmic-capture`. [Card
-  definition](/home/sasha/linux-cve/sound/soc/amd/yc/acp6x-mach.c:31)
-- **5.4 Record:** In PDM mode, `snd_acp6x_probe()` registers the PDM
-  DMA, DMIC codec, and `acp_yc_mach.0` platform devices. Machine-driver
-  binding then reaches the DMI lookup. The failure occurs during device
-  discovery, before an application can open this capture device. [PCI
-  parent probe](/home/sasha/linux-cve/sound/soc/amd/yc/pci-acp6x.c:238)
-- **5.5 Record:** Nearby Lenovo entries for `83Q2`, `83Q3`, and `83UU`
-  pair the same vendor field with a product code and select the same
-  card. [Existing Lenovo entries](/home/sasha/linux-
-  cve/sound/soc/amd/yc/acp6x-mach.c:378)
+**Step 2.4.** Record: Obviously correct and minimal. Valid distinct
+points with a non-zero slope behave as before. `hw->dev` is assigned in
+`hts221_probe()` before either parser runs, and `dev_err_probe()` is
+already used in this file. Regression risk is low: only degenerate
+calibration fails probe instead of oopsing. Probe still logs its own
+"failed to get … calibration data" message, so the new `dev_err_probe()`
+line adds a second log; that is noisy, not a behavior bug. No API or
+structure changes.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, consistent with
-  the Makefile. The checkout contains the failing fallback, and a search
-  of `HEAD` found neither product ID in `sound/soc/amd/`.
-- **6.2 Record:** `git apply --check --whitespace=error` passed for the
-  upstream diff. I also applied it to a temporary copy of the file from
-  `HEAD`. All 127 original table rows retained their order. A static
-  matching check changed both target IDs from unmatched to matched, kept
-  `LENOVO`/`83UU` matched, and kept a different vendor paired with
-  `84CS` unmatched. No backport adjustment is needed.
-- **6.3 Record:** Path-limited history and source inspection found no
-  equivalent local fix. The nearby `83UU` quirk covers a different
-  machine type.
+**Step 3.1.** Record: The divisions come from `e4a70e3e7d846a` ("iio:
+humidity: add support to hts221 rh/temp combo device", 2016-10-23). `git
+blame` attributes the divisor lines to that commit. It is an ancestor of
+HEAD. The 2018 commit `bf388e3a9429b` only fixed sparse endian warnings
+in these functions; it did not add a zero check.
 
-### Phase 7 — Subsystem context
+**Step 3.2.** Record: No Fixes: tag. The introducing commit is the
+driver addition above, and it is in this tree.
 
-- **7.1 Record:** **PERIPHERAL** in the requested classification. This
-  is the AMD Yellow Carp ASoC machine driver.
-  `CONFIG_SND_SOC_AMD_YC_MACH` depends on `SND_SOC_AMD_ACP6x` and ACPI.
-  [Local Kconfig](/home/sasha/linux-cve/sound/soc/amd/Kconfig:105)
-- **7.2 Record:** The local YC history shows active maintenance,
-  including laptop DMI additions, a PCI resume fix, and a PDM DMA
-  rollback fix. The candidate touches only the machine table.
+**Step 3.3.** Record: On mainline the fix is `9c5b93e663ad3`, the last
+commit touching this file. It sits after three other Adi Nata commits
+(`read_avail`, unknown-whoami fallback, `dev_err_probe()` conversion).
+`git describe` places it at `v7.3-rc1-16-g9c5b93e663ad3`, and it is not
+an ancestor of v7.3 or of this 7.3.6 checkout. No later follow-up
+touches the file. The fix is standalone: `git apply --check` of
+`9c5b93e663ad3` against this tree succeeds even though the whoami and
+`dev_err_probe()` commits are absent. `read_avail` is already here as
+`64bc7075c11e0`.
 
-### Phase 8 — Impact and risk
+**Step 3.4.** Record: Adi Nata’s only hts221 commits are that four-patch
+set. Review and commit came from Andy Shevchenko and Jonathan Cameron,
+not from a one-off unreviewed change.
 
-- **8.1 Record:** The affected population is users of the two Lenovo
-  machine types with the reported firmware and the YC driver enabled.
-- **8.2 Record:** The trigger is ordinary driver binding on that
-  hardware. Given the reported missing firmware indicators, the local
-  failure follows deterministically. An unprivileged recording
-  application encounters the missing device without needing to trigger a
-  race or an error-recovery path.
-- **8.3 Record:** **MEDIUM severity, complete loss of one hardware
-  function.** The internal digital microphone is unavailable for
-  recording. The evidence establishes that functional loss; it contains
-  no crash or data-corruption report.
-- **8.4 Record:** **High benefit for affected owners, low backport
-  risk.** Two narrowly qualified entries restore access to the built-in
-  microphone through an existing, author-tested capture path. The
-  residual risk is the substring matching described in step 2.4.
+**Step 3.5.** Record: The diff uses `hw->dev` and `dev_err_probe()`,
+both already present. It does not require the other series commits. It
+can be applied alone.
 
-### Phase 9 — Stable criteria and synthesis
+## Phase 4: Mailing list
 
-- **9.1 Record:** Evidence for backporting includes a verified failure
-  path in this tree, vendor-reported recording success, subsystem-
-  maintainer review, existing driver support, and a clean apply. The
-  limitations are substring matching and the absence of separate
-  hardware test results for each ID. I did not build or boot the patched
-  kernel or independently repeat capture on hardware.
-- **9.2 Record:** The six requested criteria are assessed below. The
-  local stable rules explicitly include hardware quirks. [Stable kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:9)
+**Step 4.1.** Record: `b4 dig -c 9c5b93e663ad3` found [PATCH v2 5/5] at
+`https://patch.msgid.link/20260813153129.12423-6-
+adinata.softwareengineer@gmail.com`. Series revisions: v1 (2026-08-08)
+and v2 (2026-08-13). The applied patch matches v2. Cover letter: "No
+HTS221 hardware was available." Build of the three modules plus i2c-stub
+with registers preloaded via `i2cset` exercised the calibration error
+path. Jonathan Cameron applied the series to iio.git testing
+(2026-08-17); Andy Shevchenko sent Reviewed-by for the series. No NAK.
+No reviewer asked for Cc: stable. The cover letter groups this fix with
+style and logging work; only this commit is the divisor check.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Both entries select the existing
-capture card. The author verified `arecord` and PipeWire capture. |
-| Fixes a real user-visible bug | PASS | The local probe exits before
-registering the internal microphone on the reported firmware. |
-| Fixes an important issue | PASS | A built-in hardware function is
-wholly unavailable on the affected machines. |
-| Small and contained | PASS | One constant table, one hunk, 14 added
-lines. |
-| No new feature or API | PASS | Existing card, codec, DMA path, and
-registration interface. |
-| Applies to this tree | PASS | Strict dry-run and application to a
-temporary copy of the `HEAD` file both succeeded. |
+**Step 4.2.** Record: Recipients included Lorenzo Bianconi (original
+driver author), Jonathan Cameron, David Lechner, Nuno Sá, Andy
+Shevchenko, linux-iio, and linux-kernel-mentees. Andy reviewed; Jonathan
+applied.
 
-- **9.3 Record:** The applicable exception is a model-specific hardware
-  quirk in an existing driver.
-- **9.4 Record:** The technical evidence supports taking the upstream
-  change as written for the checked-out v7.3.6 tree.
+**Step 4.3.** Record: No Reported-by and no bugzilla or syzbot link. The
+defect was found by inspection and checked with i2c-stub, not from a
+field oops report.
 
-### Verification
+**Step 4.4.** Record: Series mates are read_avail (already in this
+tree), a blank-line style patch, an unknown-whoami behavior change, and
+a `dev_err_probe()` conversion. Those last two are not in 7.3.6 and are
+not needed for this fix.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject in path-limited upstream history. `git
-show --format=fuller` verified the commit identity, author, committer,
-body, and four trailers. |
-| 2 | `git show --numstat --patch` verified the single `+14/−0` hunk.
-Read the local table, probe, DMI macros, and `dmi_matches()` to verify
-selection and substring semantics. |
-| 3 | Ran line-limited blame, inspected the originating driver and
-neighboring Lenovo commit, and used release ancestry checks for the
-historical dates. File-, function-, and author-scoped history verified
-the precedents and contributor findings. |
-| 4 | Ran `b4 dig -c ac0113d24575` and its `-a`, `-w`, and `-m` forms.
-Read all three messages from the saved thread. Direct archive GETs
-failed, including an HTTP 403 on retry; an alternate mirror also failed.
-Lore’s mailbox search succeeded and verified the subject, author,
-hardware-ID, and stable-list search results. Checked Lenovo’s catalog
-for both model prefixes. |
-| 5 | Semcode was unavailable. `git grep` and direct source reads traced
-the PCI parent, platform-bus callback, DMI lookup, card registration,
-and capture-only link. |
-| 6 | Checked the release, Makefile, target-file status, IDs, ancestry,
-and file differences against the candidate’s parent. Ran the clean-apply
-check and isolated before/after table checks described above. |
-| 7 | Read `MAINTAINERS`, Kconfig, and the YC Makefile. Inspected the
-latest 20 path-limited history entries for YC and AMD ASoC. |
-| 8 | Compared the reported recording failure with the local return path
-and the published post-fix test. Physical testing on each machine type
-and the total number of affected users remain unverified. |
-| 9 | Read the checkout’s stable rules and verified the candidate is an
-ancestor of the local `origin/master` ref for Torvalds’ tree. Assessed
-the six criteria against the local code, patch, and test report. |
+**Step 4.5.** Record: The matched thread never mentions stable. A
+separate stable-list search could not be completed (lore returned an
+Anubis challenge). UNVERIFIED whether anyone later nominated it on
+stable@.
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1.** Record: `hts221_parse_temp_caldata`,
+`hts221_parse_rh_caldata`. The slope result is consumed by
+`hts221_get_sensor_scale` and `hts221_get_sensor_offset`.
+
+**Step 5.2.** Record: Both parsers are called only from `hts221_probe()`
+(lines 584 and 598). Probe is called from `hts221_i2c_probe()` and
+`hts221_spi_probe()`, which are the I2C and SPI driver `.probe` hooks.
+Offset is reached from `hts221_read_raw()` → `__hts221_read_raw()` →
+`hts221_get_sensor_offset()` on `IIO_CHAN_INFO_OFFSET`.
+
+**Step 5.3.** Record: Parsers use `regmap_read` / `regmap_bulk_read`,
+then integer division into `slope` and `b_gen`. Offset uses
+`div_s64(b_gen * 1000000000LL, slope)`.
+
+**Step 5.4.** Record: Equal X values oops in probe when the driver binds
+(boot or module load) if calibration registers match, including both
+zero. A non-zero X delta with a truncated-to-zero slope probes
+successfully and oopses later when userspace reads the channel offset. A
+normal factory-calibrated part never hits either path. Binding the
+driver is not a typical unprivileged syscall; the offset read is a
+normal sysfs read only after a degenerate device has probed.
+
+**Step 5.5.** Record: The same unchecked pattern is duplicated for
+temperature and humidity, and this commit fixes both. No other copy in
+this driver.
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: This checkout is v7.3.6 (`Makefile`
+VERSION/PATCHLEVEL/SUBLEVEL, `git describe HEAD`), detached at
+`stable/linux-7.3.y`. The unguarded divisions are at `hts221_core.c:285`
+and `:324`. The bug has been in-tree since the 2016 driver addition.
+`9c5b93e663ad3` is not an ancestor of HEAD.
+
+**Step 6.2.** Record: Clean apply. `git apply --check` of the mainline
+patch against this tree succeeded. The file differs from the patch
+parent only in whoami handling and probe `dev_err` vs `dev_err_probe`
+logging, outside the hunks.
+
+**Step 6.3.** Record: No other commit on this file mentions division by
+zero. The check is not already present.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: [IIO humidity, `CONFIG_HTS221` in
+`drivers/iio/humidity/Kconfig`, not staging] [PERIPHERAL]. Users are
+boards with an ST HTS221 on I2C or SPI.
+
+**Step 7.2.** Record: The driver is mature (added 2016). Recent history
+is small: read_avail, direct-mode helpers, devm regulator. Not a fast-
+moving subsystem.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: Driver-specific and config-specific
+(`CONFIG_HTS221` plus an I2C or SPI device).
+
+**Step 8.2.** Record: Trigger is calibration registers with `x1 == x0`,
+or a slope that divides to zero. Normal parts ship with two distinct
+factory points, so this is uncommon. It is realistic for blank, corrupt,
+or stuck-at calibration data and for a device that returns identical
+register values. Not a general unprivileged syscall bug.
+
+**Step 8.3.** Record: [kernel oops via divide error during probe, or on
+a later offset read] [CRITICAL when it happens]. A sensor on the board
+can take down boot or module load instead of failing probe.
+
+**Step 8.4.** Record: Benefit is high for affected boards (crash becomes
+a logged `-EINVAL` and probe failure) and zero for healthy devices. Risk
+is very low: 22 added lines, no lock, no API, no change for valid
+calibration. Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1.** For: real divide-by-zero, kernel `die()` on x86, bug
+present since 2016 and still in 7.3.6, 22-line fix, applies cleanly,
+reviewed by Andy Shevchenko, applied by the IIO maintainer, error path
+exercised with i2c-stub, no follow-up fix.
+
+Against: no field report or syzbot; only bad calibration data triggers
+it; peripheral driver; not tested on physical HTS221 hardware; series
+neighbors include non-fixes that must not be pulled in with it.
+
+Unresolved: whether stable@ was discussed outside the iio thread.
+
+**Step 9.2.**
+1. Obviously correct and tested? PASS. The checks match the two
+   divisors; i2c-stub covered the error path; maintainer applied it.
+2. Fixes a real bug that affects users? PASS. Identical or degenerate
+   calibration oopses the kernel on driver bind or offset read.
+3. Important issue? PASS. Kernel oops, severity critical when triggered.
+   Trigger is uncommon.
+4. Small and contained? PASS. +22 in one file, two functions.
+5. No new features or APIs? PASS. Failed probe with `-EINVAL` only.
+6. Can apply to this tree? PASS. `git apply --check` succeeded.
+   `dev_err_probe` and `hw->dev` already exist.
+
+**Step 9.3.** Record: Not a device-ID, quirk, DT, build, or
+documentation exception. It qualifies as a normal bug fix.
+
+**Step 9.4.** Backport this commit alone to 7.3.y. Do not take the
+whoami fallback or the probe-logging conversion with it; they are
+separate behavior and cleanup changes, and this patch does not need
+them.
+
+## Verification
+
+- [Phase 1] Parsed `9c5b93e663ad3` message: fix subject, SOB Adi Nata,
+  Reviewed-by Andy Shevchenko, SOB Jonathan Cameron; no Fixes/Reported-
+  by/Cc stable
+- [Phase 2] Diff is +22/−0 in `hts221_core.c`; adds `cal_x1 == cal_x0`
+  and `!*slope` returns of `-EINVAL` in both parsers
+- [Phase 2] Current tree lines 285 and 324 divide by `(cal_x1 - cal_x0)`
+  with no check; line 381 `div_s64(..., slope)`
+- [Phase 2] `div_s64()` in `include/linux/math64.h` uses `/`; x86
+  `do_trap_no_signal()` calls `die()` for kernel-mode traps
+- [Phase 2] `hw->dev` set at `hts221_probe()` line 553, before the
+  parsers; `dev_err_probe` already used at line 530
+- [Phase 3] `git blame`: divisor lines from `e4a70e3e7d846a`
+  (2016-10-23); ancestor of HEAD
+- [Phase 3] `bf388e3a9429b` only removed sparse `__le16` warnings
+- [Phase 3] `git merge-base --is-ancestor 9c5b93e663ad3 HEAD` is false;
+  same for `ceeae1f9fc296` and `e873c4919eceb`
+- [Phase 3] `git apply --check` of `9c5b93e663ad3` against this tree:
+  APPLY_OK
+- [Phase 3] No commits on this file after `9c5b93e663ad3` on
+  `origin/master`
+- [Phase 4] `b4 dig -c 9c5b93e663ad3`: v2 5/5, lore
+  `20260813153129.12423-6-adinata.softwareengineer@gmail.com`; v1 and v2
+  only
+- [Phase 4] `b4 dig -w`: IIO maintainers and linux-iio were addressed
+- [Phase 4] Thread: Jonathan applied the series; Andy Reviewed-by;
+  i2c-stub test stated; no stable nomination and no NAK in the saved
+  mbox
+- [Phase 5] Callers: parsers only from `hts221_probe`; probe from
+  `hts221_i2c_probe` and `hts221_spi_probe`; offset from
+  `hts221_read_raw`
+- [Phase 6] `git describe HEAD` = v7.3.6; Makefile 7.3.6; buggy code
+  present; fix absent
+- [Phase 6] `git describe 9c5b93e663ad3` = `v7.3-rc1-16-g9c5b93e663ad3`;
+  commit is in `v7.3..origin/master` for this file
+- [Phase 7] `CONFIG_HTS221` in `drivers/iio/humidity/Kconfig`, not
+  staging
+- [Phase 8] Failure mode: kernel divide-error oops on probe or offset
+  read
+- UNVERIFIED: stable@ archive search (lore Anubis challenge). Not used
+  as a reason to accept or reject
 
 **YES**
 
- sound/soc/amd/yc/acp6x-mach.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ drivers/iio/humidity/hts221_core.c | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
-index 4a5a05877ce67..baaf9d0a46a97 100644
---- a/sound/soc/amd/yc/acp6x-mach.c
-+++ b/sound/soc/amd/yc/acp6x-mach.c
-@@ -395,6 +395,20 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
- 			DMI_MATCH(DMI_PRODUCT_NAME, "83UU"),
- 		}
- 	},
-+	{
-+		.driver_data = &acp6x_card,
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "LENOVO"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "84CS"),
-+		}
-+	},
-+	{
-+		.driver_data = &acp6x_card,
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "LENOVO"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "83VD"),
-+		}
-+	},
- 	{
- 		.driver_data = &acp6x_card,
- 		.matches = {
+diff --git a/drivers/iio/humidity/hts221_core.c b/drivers/iio/humidity/hts221_core.c
+index 76a391f421f5e..e1096e259227d 100644
+--- a/drivers/iio/humidity/hts221_core.c
++++ b/drivers/iio/humidity/hts221_core.c
+@@ -249,6 +249,7 @@ int hts221_set_enable(struct hts221_hw *hw, bool enable)
+ 
+ static int hts221_parse_temp_caldata(struct hts221_hw *hw)
+ {
++	struct device *dev = hw->dev;
+ 	int err, *slope, *b_gen, cal0, cal1;
+ 	s16 cal_x0, cal_x1, cal_y0, cal_y1;
+ 	__le16 val;
+@@ -279,10 +280,20 @@ static int hts221_parse_temp_caldata(struct hts221_hw *hw)
+ 		return err;
+ 	cal_x1 = le16_to_cpu(val);
+ 
++	if (cal_x1 == cal_x0)
++		return dev_err_probe(dev, -EINVAL,
++				     "invalid temperature calibration points (x0 %d, x1 %d)\n",
++				     cal_x0, cal_x1);
++
+ 	slope = &hw->sensors[HTS221_SENSOR_T].slope;
+ 	b_gen = &hw->sensors[HTS221_SENSOR_T].b_gen;
+ 
+ 	*slope = ((cal_y1 - cal_y0) * 8000) / (cal_x1 - cal_x0);
++	if (!*slope)
++		return dev_err_probe(dev, -EINVAL,
++				     "invalid temperature calibration slope (y0 %d, y1 %d)\n",
++				     cal_y0, cal_y1);
++
+ 	*b_gen = (((s32)cal_x1 * cal_y0 - (s32)cal_x0 * cal_y1) * 1000) /
+ 		 (cal_x1 - cal_x0);
+ 	*b_gen *= 8;
+@@ -292,6 +303,7 @@ static int hts221_parse_temp_caldata(struct hts221_hw *hw)
+ 
+ static int hts221_parse_rh_caldata(struct hts221_hw *hw)
+ {
++	struct device *dev = hw->dev;
+ 	int err, *slope, *b_gen, data;
+ 	s16 cal_x0, cal_x1, cal_y0, cal_y1;
+ 	__le16 val;
+@@ -318,10 +330,20 @@ static int hts221_parse_rh_caldata(struct hts221_hw *hw)
+ 		return err;
+ 	cal_x1 = le16_to_cpu(val);
+ 
++	if (cal_x1 == cal_x0)
++		return dev_err_probe(dev, -EINVAL,
++				     "invalid rh calibration points (x0 %d, x1 %d)\n",
++				     cal_x0, cal_x1);
++
+ 	slope = &hw->sensors[HTS221_SENSOR_H].slope;
+ 	b_gen = &hw->sensors[HTS221_SENSOR_H].b_gen;
+ 
+ 	*slope = ((cal_y1 - cal_y0) * 8000) / (cal_x1 - cal_x0);
++	if (!*slope)
++		return dev_err_probe(dev, -EINVAL,
++				     "invalid rh calibration slope (y0 %d, y1 %d)\n",
++				     cal_y0, cal_y1);
++
+ 	*b_gen = (((s32)cal_x1 * cal_y0 - (s32)cal_x0 * cal_y1) * 1000) /
+ 		 (cal_x1 - cal_x0);
+ 	*b_gen *= 8;
 -- 
 2.53.0
 
