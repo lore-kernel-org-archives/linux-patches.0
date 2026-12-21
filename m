@@ -1,63 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874626;
-	b=nuQGaZaszUTh96qWciEs1PBaQhgIzSPHjuoYUqo2S/POlhK8CZiNvmBTg/aDfK7UlPxc
-	 Yfil9XfLqQgPrdNpVUk1qkhatVB24Y4KpLvYRzGXetEBAh55LzSVqblzjVAckPfcCHhtK
-	 MAdMEfitETSbDLAwaqclFTymnE9VKCy4g2bXxhgAVnxRZ6mrfULJKNgJyq4Om6aDbeYyq
-	 3XtIuGDmF297thoOn+pauosAVNG8t+axhGnC2i0FTlclwCp8d4c3FhvkTxcUcFJSeNzC/
-	 1XznCXgHYZ6LLMLqRlnkFPfVxYFX+uAQrKjmrYQ3lX7TV/+aDZq3uJKVH1MUny28PSA==
+	t=1797874628;
+	b=eG6l/FUjdOC7WuDN+tyq4RAeQFblIm1YjfgvlDDhbaV8KIKKOby5Ar9pESL8l/cz0U0k
+	 RhlG4KVNZCqyea7GueJXa8nh/n1PBKyZEMowe5hXeyinD5ylxJ4CCaPK6tNpkmquvf3yc
+	 4rfzfSg6m5L68/FI5iPE6HufWL5Oq2cKukNZgc3JF75ZYaFQ15RQQppnOm0GaxY9pRMbf
+	 gzG775oAcAEl9WGWm/rCyRooVugIsBlUTYCu4wojiSFH3nLBPZra3+GhII87Fa3pxtAQG
+	 D7E0/Xdh48fpjFXlOXcaO110KULVhTf4lqFBBVALoFXGcM4Jbdy8h0gc3lWPUNBhhHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874626;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874628;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=9dZ9q1vfOxCcFYBX14un/+FcMVTjxzw5EbXTXIRqKFo=;
-	b=ZqHVsw78Y8JCeVZcClUHd30V47EyMQdnPyt8qFOWplRMvwWBVCekAyanNDPkCjFVkQg5
-	 KOZ26AinvK5PpfCqugaO+F2+wrrnlABxuVts8GY6WcqVEET2y+N4vRQXRkcvHo+FDjTuU
-	 e0WR6I7K155GX8zHhF7R77N4ZCqiDVQHY9BvWGt2U9vmomdySzyIFLIMas06Pl8nqOIEu
-	 l7rYnLD9SV5SiPqdmXIvoxJbzuWrpa8kRk4FhaXV9eYqr8M2c/POi30E2+ChD0oYrpW0G
-	 YvrjOuQbeAYEkWvNVqi3xMrEYg/rfAaTLNno3KjXzQ/bcxjA1JQg1xzzHoYjlQ8ZRlA==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=nesh64qXmek9udXh6tuwLltSO+fSmNGCfxQHG0Ivgcw=;
+	b=p+JteivZy5lsMh5aD+tu+QTyIcx43XFLfkZzSporhV8hXUM7/0mnx/qu5A2XCT+Z0WnW
+	 RlBC5wnOOpW+onTpyCZtNjA4/hEn8ipBap/oo5PjO7bevAHOMggSs+F6TG9b51jNaRP5U
+	 RzAP1ZNK4tAjgZZPKycs9xyMqLKNMbB7UYGRA77ge/AQ/fgrIAa5+Fe0l8fgVYHF/8jHz
+	 6UZNOZk2QsC0aVlQZJ76vB4kk5jFApIAPEHDey/BpOEm9QMM7DiNov/UdC8KHgwLGKn4u
+	 e2qrF+GskvyNuZQe7+9C54PBl5+y0UrOAIrqHxFAlRFojW4UJyuPGxZiF2wToABEU7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YWcwR2d9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RVFX101I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80A0A606F9DE;
-	Mon, 21 Dec 2026 17:37:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBBB460B139B;
+	Mon, 21 Dec 2026 17:37:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YWcwR2d9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 908BE1F000DE;
-	Mon, 21 Dec 2026 17:37:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RVFX101I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACBD31F000D9;
+	Mon, 21 Dec 2026 17:37:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874626;
-	bh=9dZ9q1vfOxCcFYBX14un/+FcMVTjxzw5EbXTXIRqKFo=;
+	s=k20260515; t=1797874627;
+	bh=nesh64qXmek9udXh6tuwLltSO+fSmNGCfxQHG0Ivgcw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YWcwR2d9dehx57rJYhmufXKhlfbX1GJVLBMIADYyn/HmHi7Th4Ys6W/6ajbldfvHC
-	 h1tPrLyb3erWRkyLcuuQEccnKuyZQCOwRPLXCzaTND+GKaC5s0MslROP7zW/tUNYIT
-	 P9/enK+8BQMMfUbofKzsLlDg5Y7B+z/CY1o9iVpakhRJe1k7PREaTkucyZJrdxDUcn
-	 DxlfCPFGb4A0wfMQIiYyNefdilcLaS2xXkW+Ug4tFEf3JEU7bhFQ3kZ8DJDNRxYDVH
-	 VHpIXHz17GKze337YQfVyHGr+PnG66aW37O15etrHnanrf/W18oP2KQLA2DzDEOrzd
-	 G9TKL4FyZVmbA==
+	b=RVFX101Izp62AIXj2oZ6ufw5hrqdOBVr+NVZxQso9Vkvo51KC3YtsfCen1pWATyPB
+	 iBIE9sravOSlzfvxEAbkHvyd0lgsBf+KE5IZOFB8F7LH8D4IoSeMvwjsVFMqYcCJzR
+	 QnQkxIY8kBqsE4xU+VdbtWw2/KLj2wFcvQhWtCwVttFKWD00yM3h9bSHVHwGusOOqG
+	 5Bu21ZVGoXL+LmZdSM2aW54o46fGzYXeIn9sLQbf76KvhKjDSRjf5hYRWhf5zIQMIH
+	 LyYfX/FvILwxWsYA/8q6EbVjfYKdBS10y3onDYbhEpQnh5iTVDKKi6SgC6ygMx7nb0
+	 djJwblhbZMiXw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Erikas Bitovtas <xerikasxx@gmail.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-	=?UTF-8?q?Andr=C3=A9=20Apitzsch?= <git@apitzsch.eu>,
-	Bjorn Andersson <andersson@kernel.org>,
+Cc: Maxim Skokov <skokovmaksimevg@gmail.com>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	agross@kernel.org,
-	mturquette@baylibre.com,
-	sboyd@kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] clk: qcom: gcc-msm8939: mark Venus core GDSCs as hardware controlled
-Date: Mon, 21 Dec 2026 12:01:26 -0500
-Message-ID: <20261221171316.1184659-771-sashal@kernel.org>
+	andrii@kernel.org,
+	daniel@iogearbox.net,
+	shuah@kernel.org,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] selftests/bpf: Cover test_run csum validation after bpf_skb_change_tail()
+Date: Mon, 21 Dec 2026 12:01:27 -0500
+Message-ID: <20261221171316.1184659-772-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,370 +67,252 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Erikas Bitovtas <xerikasxx@gmail.com>
+From: Maxim Skokov <skokovmaksimevg@gmail.com>
 
-[ Upstream commit 5666238d25f1bfd8edfd679ffcb8777aacdbecff ]
+[ Upstream commit 2e6be13e8ca42348ca9c68544f014f29cc677894 ]
 
-Allow Venus core GDSCs to have their control passed to hardware, so they
-can be powered on by Venus firmware and explicitly state that the vcodec
-clocks' halt bit should be checked.
+Add BPF_F_TEST_SKB_CHECKSUM_COMPLETE tests for tc programs that move the
+skb out of CHECKSUM_COMPLETE with bpf_skb_change_tail():
 
-Signed-off-by: Erikas Bitovtas <xerikasxx@gmail.com>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-[André: Update commit message]
-Signed-off-by: André Apitzsch <git@apitzsch.eu>
-Link: https://lore.kernel.org/r/20260731-msm8939-venus-rfc-v10-1-9ac503250fc7@apitzsch.eu
-Signed-off-by: Bjorn Andersson <andersson@kernel.org>
+- change_tail_trim trims the last 4 bytes of pkt_v4. They hold the
+  non-zero tcp.urg_ptr, so the stale skb->csum no longer matches the
+  packet.
+- change_tail_grow_write appends 4 zero bytes, which on their own do
+  not change the sum, and then writes a byte with BPF_F_RECOMPUTE_CSUM.
+  That write can no longer update skb->csum.
+
+Both return -EBADMSG without the preceding test_run fix and pass with
+it.
+
+Also add store_no_recompute as a negative test. It writes a byte
+without BPF_F_RECOMPUTE_CSUM, so the skb stays CHECKSUM_COMPLETE with a
+stale skb->csum, and test_run must keep returning -EBADMSG. This checks
+that the validation still runs for CHECKSUM_COMPLETE skbs. The passing
+case, a CHECKSUM_COMPLETE skb whose checksum is updated correctly, is
+already covered by test_skb_pkt_end.
+
+Signed-off-by: Maxim Skokov <skokovmaksimevg@gmail.com>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261009174755.22026-3-skokovmaksimevg@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `5666238d25f1b` to the checked-out v7.3.6 tree.** Its MSM8939
-Venus driver already asks the clock controller to hand two codec power
-domains to firmware. The controller lacks the callbacks, and the driver
-silently accepts the resulting `-EOPNOTSUPP`. The author observed that
-the cores would not power up without the handoff. The patch supplies it
-with two flags. The other two added lines preserve existing clock
-behavior. [Local Venus power sequence](/home/sasha/linux-
-cve/drivers/media/platform/qcom/venus/pm_helpers.c:396) · [Author’s
-hardware
-findings](https://lkml.iu.edu/hypermail/linux/kernel/2605.3/03331.html)
+## Analysis: selftests/bpf: Cover test_run csum validation after
+bpf_skb_change_tail()
 
-The practical limit is the device tree. None of this checkout’s board
-DTs enables MSM8939 Venus. A boot-supplied DT can nevertheless describe
-the device using the binding already shipped in v7.3.6. The backport
-fixes that supported configuration independently of the companion board
-patches. [MSM8939 binding and example](/home/sasha/linux-
-cve/Documentation/devicetree/bindings/media/qcom,msm8939-venus.yaml:57)
-· [arm64 DT boot protocol](/home/sasha/linux-
-cve/Documentation/arch/arm64/booting.rst:165)
+**Recommendation: YES.** This commit only adds tests. The kernel fix it
+tests is already in this 7.3.6 tree, the two test files are new so the
+patch applies cleanly, and it carries no runtime risk.
 
-### Phase 1 · Commit message
+### Phase 1: Commit message
+- **1.1 Subject.** Prefix `selftests/bpf`, verb "Cover". It adds tests
+  for the checksum check that `bpf_prog_test_run` does under
+  `BPF_F_TEST_SKB_CHECKSUM_COMPLETE`.
+- **1.2 Tags.** SoB from the author (Maxim Skokov) and from Alexei
+  Starovoitov, the BPF maintainer. The Link is patch 2 of the series
+  (`...22026-3-...`); patch 1 is `...22026-2-...`. There is no Fixes:,
+  Reported-by: or Cc: stable.
+- **1.3 Body.** It adds three subtests:
+  - `change_tail_trim` and `change_tail_grow_write` return -EBADMSG
+    without "the preceding test_run fix" and pass with it.
+  - `store_no_recompute` is a negative test: the check must still fire
+    when the skb stays CHECKSUM_COMPLETE but `skb->csum` is stale.
+- **1.4 Hidden fix?** No. It is test coverage only, the companion to a
+  kernel fix.
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `clk: qcom: gcc-msm8939`. Verb `mark`. The stated
-intent is to let Venus firmware control the two codec-core power
-domains. |
-| 1.2 | `Signed-off-by` Erikas Bitovtas `<xerikasxx@gmail.com>`, André
-Apitzsch `<git@apitzsch.eu>`, and Bjorn Andersson
-`<andersson@kernel.org>`. `Reviewed-by` Konrad Dybcio
-`<konrad.dybcio@oss.qualcomm.com>` and Bryan O'Donoghue
-`<bryan.odonoghue@linaro.org>`. André’s bracketed note records a message
-edit. The sole `Link` points to the [v10
-submission](https://lore.kernel.org/r/20260731-msm8939-venus-
-rfc-v10-1-9ac503250fc7@apitzsch.eu). There are no `Fixes`, `Reported-
-by`, `Tested-by`, `Acked-by`, or `Cc` trailers. |
-| 1.3 | The body explains the missing firmware handoff and the intent to
-make clock halt checking explicit. It gives no affected version, trace,
-or user-visible symptom. The core power-up failure is documented in the
-series correspondence. |
-| 1.4 | The subject understates the fix for this checkout. The local
-media driver already requests the handoff, so the missing provider
-capability has a concrete consumer. |
+### Phase 2: Diff
+- **2.1** Two new files: `prog_tests/skb_csum_complete.c` (+39) and
+  `progs/skb_csum_complete.c` (+46). Nothing existing changes.
+- **2.2–2.3** The BPF programs use the existing helpers
+  `bpf_skb_change_tail` and `bpf_skb_store_bytes`. The runner uses the
+  existing `pkt_v4` and the existing `BPF_F_TEST_SKB_CHECKSUM_COMPLETE`
+  flag. No kernel code is touched.
+- **2.4** Zero runtime risk. The only failure mode would be a failing
+  test in this tree, and the fix that makes it pass is present (Phase
+  3).
 
-### Phase 2 · Diff
+### Phase 3: Git history
+- **3.1/3.2** No Fixes: tag of its own. The companion fix is
+  80a72fea12e77 "bpf: test_run: Fix false -EBADMSG after skb leaves
+  CHECKSUM_COMPLETE" (upstream 36edb1c7738d). It is in this tree's
+  `net/bpf/test_run.c` history, and that fix carries `Fixes:
+  a3cfe84cca28`.
+- **3.3** This is patch 2 of a two-patch series. Patch 1 is already
+  here, so nothing else is needed.
+- **3.4** The author also wrote the fix, and the patch was applied by
+  the BPF maintainer.
+- **3.5** Dependencies are the flag (present at
+  `include/uapi/linux/bpf.h:1486`), `pkt_v4` (present at
+  `network_helpers.h:56`) and the test_run fix (present). It stands
+  alone otherwise.
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `drivers/clk/qcom/gcc-msm8939.c`, **+4/−0**. Four
-static initializers change. No function changes. |
-| 2.2 | Hunks 1 and 2 set `halt_check = BRANCH_HALT` on
-`gcc_venus0_core0_vcodec0_clk` and `gcc_venus0_core1_vcodec0_clk`.
-`BRANCH_HALT` equals zero, the previous implicit value of both fields.
-Hunks 3 and 4 set `HW_CTRL_TRIGGER` on `venus_core0_gdsc` and
-`venus_core1_gdsc`, enabling hardware-mode callbacks for each domain. |
-| 2.3 | Hardware power-control bug. Without a setter,
-`dev_pm_genpd_set_hwmode()` returns `-EOPNOTSUPP`.
-`vcodec_domains_set_hw()` explicitly tolerates that error and continues.
-With the flag, the existing GDSC setter updates `HW_CONTROL_MASK` in the
-requested core’s register. |
-| 2.4 | The change is surgical. It uses existing clock and power-domain
-operations. Regression exposure is confined to mode transitions on the
-two MSM8939 domains. The local driver already enables the clocks before
-handing control to firmware and requests software control before
-disabling them. |
+### Phase 4: Mailing list
+I did not run b4 dig or fetch lore. Series membership comes from the
+Link msgid numbering (-2 is the fix, -3 is this test). Review
+discussion: UNVERIFIED.
 
-[Clock halt definition](/home/sasha/linux-cve/drivers/clk/qcom/clk-
-branch.h:31) · [Generic PM-domain return path](/home/sasha/linux-
-cve/drivers/pmdomain/core.c:691) · [GDSC callback
-installation](/home/sasha/linux-cve/drivers/clk/qcom/gdsc.c:520)
+### Phase 5: Semantics
+Only selftest code is involved. The kernel path it exercises is
+`bpf_prog_test_run_skb()`, where the post-run check is at about
+`net/bpf/test_run.c:1245`. That function is reachable through the
+BPF_PROG_TEST_RUN syscall.
 
-### Phase 3 · Git history
+### Phase 6: This tree
+- **6.1** The tree is v7.3.6. The fix under test is present and the test
+  files are not.
+- **6.2** New files, so it applies cleanly.
+- **6.3** No equivalent test exists in the tree.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Line blame attributes all four descriptors to Bryan O’Donoghue’s
-`1664014e46792`, first released in v5.8. The relevant consumer arrived
-later. `197789c60a11e` added the MSM8939 Venus resource table and
-compatible, first released in v7.2. That is when the provider omission
-became relevant to this upstream driver. |
-| 3.2 | No `Fixes` target to follow. I checked the provider and consumer
-origins directly. Both are ancestors of local `HEAD`. |
-| 3.3 | The earlier local Venus GCC fix `680b86da10a23` corrected clock
-frequencies. It did not implement hardware-mode switching. The candidate
-is patch 1 of a four-patch series. |
-| 3.4 | Erikas Bitovtas co-maintains the MSM8939 Venus binding and
-authored the local Venus power-domain implementation, `86a366c02ddbe`.
-Bjorn Andersson is the listed Qualcomm clock maintainer. Bryan authored
-the original GCC driver. |
-| 3.5 | The GDSC callback implementation `f7ccdaad612a0`, Venus power
-sequence `86a366c02ddbe`, MSM8939 resources `197789c60a11e`, and DT
-binding `e49686fff1f11` are all ancestors of `HEAD`. The candidate has
-no missing C prerequisite. |
+### Phase 7: Subsystem
+BPF selftests. The subsystem is active, and stable trees routinely take
+selftests that go with backported fixes.
 
-### Phase 4 · Mailing-list investigation
+### Phase 8: Impact and risk
+- **Benefit:** a regression test for a fix that was backported to this
+  tree. It stops that fix from silently regressing in later stable
+  updates.
+- **Risk:** none at runtime. It only affects the bpf selftest build and
+  run.
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the patch by patch ID. `-a` found v1 through
-v10, with v10 the latest match. In v8, Taniya Das and Bryan questioned
-handing control to hardware before enabling clocks. The author corrected
-the order in v9. Konrad explained that `BRANCH_HALT` was already the
-default and requested the wording reflected in v10. The reviewed v9 and
-v10 threads contain no outstanding objection to this patch. [Sequencing
-review](https://lore.kernel.org/r/d4473a79-0629-4a62-bb59-
-a7b7a917594b@oss.qualcomm.com) · [Konrad’s review](https://lore.kernel.o
-rg/r/4cd6248a-04e0-4056-b72e-00b860624dae@oss.qualcomm.com) |
-| 4.2 | `b4 dig -w` confirmed recipients included Bjorn Andersson,
-Konrad Dybcio, Venus maintainer Vikash Garodia, and the clock, media,
-ARM MSM, and DT lists. Bryan and Konrad each supplied an explicit
-review. [Bryan’s review](https://lore.kernel.org/r/607a69d1-cc2e-4543-
-9dc9-a63f83a1ee0b@kernel.org) |
-| 4.3 | The author reported that the cores failed to power up without
-the flag and handoff. An earlier clock warning came from an Asus ZenFone
-2 Laser/Selfie running a development revision with different sequencing.
-The published series tests achieved successful decodes but also recorded
-failures, including a power-collapse timeout. There is no independent
-affected-user count or isolated v7.3.6 hardware test. [Hardware report](
-https://lore.kernel.org/r/01f9a303-846a-4048-8115-
-c94b9b78078a@gmail.com) · [Series test
-report](https://lkml.iu.edu/hypermail/linux/kernel/2607.3/16776.html) |
-| 4.4 | The three v10 companion patches add the SoC Venus node and
-enable it on the Longcheer L9100 and Asus Z00T. They supply in-tree
-board descriptions. The local driver can already bind to the same
-compatible supplied at boot. [v10
-series](https://lkml.iu.edu/hypermail/linux/kernel/2607.3/16776.html) |
-| 4.5 | The stable archive returned no matches for the exact subject or
-the combined MSM8939/Venus subject search. A control query for a known
-release returned results. I found no stable nomination or stable-
-specific objection in the discussions examined. |
-
-### Phase 5 · Code semantics and reachability
-
-| Step | Record: |
-|---|---|
-| 5.1 | All four changes are data declarations. The relevant executing
-functions are `gdsc_init()`, `gdsc_set_hwmode()`, `core_power_v1()`, and
-`vcodec_domains_set_hw()`. |
-| 5.2 | `gcc_msm8939_probe()` passes the descriptor tables to
-`qcom_cc_really_probe()`. `gdsc_register()` calls `gdsc_init()` for the
-domains. On the consumer side, MSM8939 selects HFI 1xx power operations,
-and `venus_runtime_resume()` calls `core_power_v1()`. |
-| 5.3 | On power-up, `core_power_v1()` enables domains and clocks, then
-requests hardware mode. The GDSC setter updates the control bit. When
-switching back to software mode, it polls for power-on. The clock enable
-and disable paths retain their existing halt check. |
-| 5.4 | `venus_probe()` requests runtime PM before booting firmware. A
-decoder output-queue stream start also calls `vdec_pm_get()`, which
-resumes the decoder device and can resume its Venus parent. Userspace
-reachability therefore requires a bound device and access to its V4L2
-node. Probe itself needs no userspace video operation. |
-| 5.5 | The local SM8250 video clock driver uses `HW_CTRL_TRIGGER` on
-both of its video domains. The MSM8939 patch reuses that existing
-mechanism. |
-
-[Provider probe](/home/sasha/linux-cve/drivers/clk/qcom/gcc-
-msm8939.c:4101) · [Venus probe](/home/sasha/linux-
-cve/drivers/media/platform/qcom/venus/core.c:511) · [Decoder stream
-start](/home/sasha/linux-
-cve/drivers/media/platform/qcom/venus/vdec.c:1185) · [Sibling
-implementation](/home/sasha/linux-cve/drivers/clk/qcom/videocc-
-sm8250.c:291)
-
-### Phase 6 · Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 | `HEAD` is `1a0388846138e`, tag **v7.3.6**. Both core-domain
-descriptors lack the flag. The Venus resource table names `venus`,
-`vcodec0`, and `vcodec1`, and the local binding maps those names to the
-GCC domains. A search of `arch/` found no DTS with `qcom,msm8939-venus`.
-|
-| 6.2 | **Clean apply.** The local GCC file and the candidate’s parent
-have the same full Git blob ID. `git apply --check` succeeded without
-offsets or edits. |
-| 6.3 | The local descriptors, generic callback registration, and file
-history show no equivalent fix. The earlier frequency-table correction
-addresses a separate issue. |
-
-[Local domain definitions](/home/sasha/linux-cve/drivers/clk/qcom/gcc-
-msm8939.c:3752) · [Local MSM8939 resource table](/home/sasha/linux-
-cve/drivers/media/platform/qcom/venus/core.c:771)
-
-### Phase 7 · Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL** in scope. The affected provider is the MSM8939
-global clock controller, specifically its two Venus codec-core domains.
-|
-| 7.2 | Qualcomm clock development is active. The latest 20 local
-subsystem commits include register-offset, power-domain, and clock-
-enable corrections. The affected MSM8939 descriptors themselves still
-blame to the original driver. |
-
-### Phase 8 · Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 | Affected users have MSM8939 hardware, the GCC and Venus drivers,
-and an enabled Venus node in the boot DT. Machines using the unmodified
-board DTs in this checkout see no codec benefit from this patch alone. |
-| 8.2 | The trigger is normal Venus power-up on a matching device. It is
-deterministic at the callback level. An application with video-device
-access can exercise runtime PM. Deployment prevalence is unverified. |
-| 8.3 | **HIGH for the affected device function.** The author found that
-the two required cores would not power up for decoding. The evidence
-establishes loss of hardware video functionality. It does not establish
-a system crash, corruption, or security impact. |
-| 8.4 | **High benefit on affected devices, low regression risk.** Two
-functional lines let the existing driver complete the documented
-handoff. The limited DT population narrows the benefit. Series-level
-power-management failures limit what can be claimed about overall codec
-reliability. |
-
-### Phase 9 · Synthesis
-
-**9.1 Record:** The case for backporting is the combination of a real
-hardware observation, an existing local consumer that silently loses its
-handoff, reviewed sequencing, and a clean four-line patch. The
-counterevidence is limited reach with the shipped DTs and incomplete
-codec test success. Unverified items are deployment count, isolated
-before-and-after testing on this exact kernel, and the cause of the
-other power-collapse failures.
-
-**9.2 Record:**
-
-| Stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS** for the handoff. The callback
-path and ordering match hardware review, and the author exercised the
-series on hardware. Exact-tree runtime validation remains unverified. |
-| Fixes a real user-affecting bug | **PASS** — firmware cannot take
-control of the two domains that the local media driver hands over. The
-author observed failure to power the cores. |
-| Important issue | **PASS** — loss of hardware video decoding on an
-affected configuration. |
-| Small and contained | **PASS** — four lines in one SoC driver, two
-with runtime effect. |
-| No new feature or API | **PASS** — satisfies a request already made by
-the existing driver through an existing API. |
-| Applies to this checkout | **PASS** — identical preimage and
-successful patch application check. |
-
-**9.3 Record:** SoC-specific hardware power-control correction for an
-existing driver. It qualifies on its demonstrated functional effect.
-
-**9.4 Record:** The driver, binding, and power sequencing are already in
-v7.3.6. Supplying the missing GCC callbacks is independently worthwhile
-for a machine that describes Venus through that binding.
+### Phase 9: Synthesis
+- **For:** it is the companion test to a fix already in 7.3.6. The patch
+  is small, self-contained and new-file-only, and the BPF maintainer
+  applied it.
+- **Against:** it fixes no kernel bug by itself.
+- **Stable rules:**
+  1. Correct: PASS
+  2. Real bug: PASS (it validates a real fix)
+  3. Important: PASS (support material for an included fix)
+  4. Small: PASS
+  5. No new features: PASS
+  6. Applies: PASS
+- **Exception category:** selftest that accompanies a backported fix.
 
 ### Verification
-
-- **Phase 1.** Checked `git describe HEAD`, Makefile version fields,
-  candidate metadata, full message, and trailers. The initial sandbox
-  startup failed because `/tmp` had exhausted its inodes. The read-only
-  checks succeeded on retry. The matching project directory had no
-  memory index.
-- **Phase 2.** Read the complete upstream diff and `--numstat`, then
-  checked the branch constant, halt polling, GDSC flag, register mask,
-  and callback implementation.
-- **Phase 3.** Ran bounded line blame, file and author history, commit
-  inspection, and named-release ancestry checks. Verified the original
-  descriptors, first release of the consumer, all four implementation
-  prerequisites, and the separate frequency fix.
-- **Phase 4.** Ran `b4 dig`, `-a`, `-w`, and read the v8–v10 mailboxes.
-  Direct web access to lore failed, but b4 retrieved the discussions.
-  Mailbox-format bug and stable searches succeeded. Raw test logs showed
-  18/135 H.264, 26/147 HEVC, and 6/61 VP8 cases passing, 38/48 V4L2
-  compliance checks passing, and a power-collapse timeout. These are
-  series results. [H.264](https://pastebin.com/C15qeq5W) ·
-  [HEVC](https://pastebin.com/WDsnxvuk) ·
-  [VP8](https://pastebin.com/egAgEm15) ·
-  [V4L2](https://pastebin.com/VpBhEFc1) · [Timeout
-  log](https://pastebin.com/rTivMcpK)
-- **Phase 5.** Semcode was unavailable. Used source searches and
-  function reads to trace GCC registration, genpd dispatch, Venus probe
-  and runtime PM, decoder stream start, parent resume, and the sibling
-  SM8250 descriptors.
-- **Phase 6.** Compared Git blobs, searched local DTS sources and scoped
-  fix history, checked the companion commits’ ancestry, and ran `git
-  apply --check`. Host GCC syntax checks passed on both source versions
-  with the checkout’s x86 headers. The first invocation omitted the
-  kernel’s anonymous-struct compiler option and failed on both versions.
-  No arm64 build or hardware run was performed here.
-- **Phase 7.** Checked `MAINTAINERS`, the binding maintainers, and the
-  latest 20 file-scoped and subsystem-scoped commits.
-- **Phase 8.** Checked driver Kconfig and Makefiles, the arm64 boot
-  protocol, the binding example, runtime-PM ordering, the author’s
-  hardware observations, and the test logs. The affected population and
-  severity assessment are limited to that evidence.
-- **Phase 9.** Compared the findings with the [local stable-kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:8). The verdict rests on the verified provider/consumer
-  mismatch and observed loss of function. Deployment prevalence and
-  complete codec reliability remain unverified.
+- [Phase 6] `git describe HEAD` gives v7.3.6.
+- [Phase 3] `git log -- net/bpf/test_run.c` shows 80a72fea12e77
+  (upstream 36edb1c7738d), the preceding fix, in the tree.
+- [Phase 3] `git grep BPF_F_TEST_SKB_CHECKSUM_COMPLETE` finds the flag
+  in the uapi header and in test_run.c.
+- [Phase 6] Neither `skb_csum_complete.c` test file exists, so the patch
+  is a clean new-file apply.
+- [Phase 3] `network_helpers.h` declares `pkt_v4`.
+- UNVERIFIED: lore review thread (b4 dig not run). I did not build or
+  run the selftest in this tree.
 
 **YES**
 
- drivers/clk/qcom/gcc-msm8939.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../bpf/prog_tests/skb_csum_complete.c        | 39 ++++++++++++++++
+ .../selftests/bpf/progs/skb_csum_complete.c   | 46 +++++++++++++++++++
+ 2 files changed, 85 insertions(+)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/skb_csum_complete.c
+ create mode 100644 tools/testing/selftests/bpf/progs/skb_csum_complete.c
 
-diff --git a/drivers/clk/qcom/gcc-msm8939.c b/drivers/clk/qcom/gcc-msm8939.c
-index ffd7f14fcbaf8..3900a06189ff9 100644
---- a/drivers/clk/qcom/gcc-msm8939.c
-+++ b/drivers/clk/qcom/gcc-msm8939.c
-@@ -3665,6 +3665,7 @@ static struct clk_branch gcc_venus0_vcodec0_clk = {
- 
- static struct clk_branch gcc_venus0_core0_vcodec0_clk = {
- 	.halt_reg = 0x4c02c,
-+	.halt_check = BRANCH_HALT,
- 	.clkr = {
- 		.enable_reg = 0x4c02c,
- 		.enable_mask = BIT(0),
-@@ -3682,6 +3683,7 @@ static struct clk_branch gcc_venus0_core0_vcodec0_clk = {
- 
- static struct clk_branch gcc_venus0_core1_vcodec0_clk = {
- 	.halt_reg = 0x4c034,
-+	.halt_check = BRANCH_HALT,
- 	.clkr = {
- 		.enable_reg = 0x4c034,
- 		.enable_mask = BIT(0),
-@@ -3754,6 +3756,7 @@ static struct gdsc venus_core0_gdsc = {
- 	.pd = {
- 		.name = "venus_core0",
- 	},
-+	.flags = HW_CTRL_TRIGGER,
- 	.pwrsts = PWRSTS_OFF_ON,
- };
- 
-@@ -3762,6 +3765,7 @@ static struct gdsc venus_core1_gdsc = {
- 	.pd = {
- 		.name = "venus_core1",
- 	},
-+	.flags = HW_CTRL_TRIGGER,
- 	.pwrsts = PWRSTS_OFF_ON,
- };
- 
+diff --git a/tools/testing/selftests/bpf/prog_tests/skb_csum_complete.c b/tools/testing/selftests/bpf/prog_tests/skb_csum_complete.c
+new file mode 100644
+index 0000000000000..919f24dbacd3d
+--- /dev/null
++++ b/tools/testing/selftests/bpf/prog_tests/skb_csum_complete.c
+@@ -0,0 +1,39 @@
++// SPDX-License-Identifier: GPL-2.0
++#include <test_progs.h>
++#include <network_helpers.h>
++#include "skb_csum_complete.skel.h"
++
++static void run(struct bpf_program *prog, int expected_err)
++{
++	LIBBPF_OPTS(bpf_test_run_opts, topts,
++		.data_in = &pkt_v4,
++		.data_size_in = sizeof(pkt_v4),
++		.repeat = 1,
++		.flags = BPF_F_TEST_SKB_CHECKSUM_COMPLETE,
++	);
++	int err;
++
++	err = bpf_prog_test_run_opts(bpf_program__fd(prog), &topts);
++	if (!ASSERT_EQ(err, expected_err, "test_run"))
++		return;
++	if (!expected_err)
++		ASSERT_EQ(topts.retval, 0, "retval");
++}
++
++void test_skb_csum_complete(void)
++{
++	struct skb_csum_complete *skel;
++
++	skel = skb_csum_complete__open_and_load();
++	if (!ASSERT_OK_PTR(skel, "skel_open_and_load"))
++		return;
++
++	if (test__start_subtest("change_tail_trim"))
++		run(skel->progs.change_tail_trim, 0);
++	if (test__start_subtest("change_tail_grow_write"))
++		run(skel->progs.change_tail_grow_write, 0);
++	if (test__start_subtest("store_no_recompute"))
++		run(skel->progs.store_no_recompute, -EBADMSG);
++
++	skb_csum_complete__destroy(skel);
++}
+diff --git a/tools/testing/selftests/bpf/progs/skb_csum_complete.c b/tools/testing/selftests/bpf/progs/skb_csum_complete.c
+new file mode 100644
+index 0000000000000..644731a12dc87
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/skb_csum_complete.c
+@@ -0,0 +1,46 @@
++// SPDX-License-Identifier: GPL-2.0
++#include <vmlinux.h>
++#include <bpf/bpf_helpers.h>
++
++SEC("tc")
++int change_tail_trim(struct __sk_buff *skb)
++{
++	/*
++	 * Drops CHECKSUM_COMPLETE. skb->csum still covers the trimmed bytes,
++	 * which hold the non-zero tcp.urg_ptr of pkt_v4, so it no longer
++	 * matches the packet.
++	 */
++	if (bpf_skb_change_tail(skb, skb->len - 4, 0))
++		return 1;
++	return 0;
++}
++
++SEC("tc")
++int change_tail_grow_write(struct __sk_buff *skb)
++{
++	__u8 val = 0xab;
++
++	/*
++	 * Drops CHECKSUM_COMPLETE. The new bytes are zero and do not change
++	 * the sum, but the write below can no longer update skb->csum.
++	 */
++	if (bpf_skb_change_tail(skb, skb->len + 4, 0))
++		return 1;
++	if (bpf_skb_store_bytes(skb, skb->len - 1, &val, sizeof(val),
++				BPF_F_RECOMPUTE_CSUM))
++		return 2;
++	return 0;
++}
++
++SEC("tc")
++int store_no_recompute(struct __sk_buff *skb)
++{
++	__u8 val = 0xab;
++
++	/* skb stays CHECKSUM_COMPLETE, but skb->csum is not updated. */
++	if (bpf_skb_store_bytes(skb, skb->len - 1, &val, sizeof(val), 0))
++		return 1;
++	return 0;
++}
++
++char _license[] SEC("license") = "GPL";
 -- 
 2.53.0
 
