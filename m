@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875110;
-	b=owtQSmeHic9lnaK6RqqJ3jd5M1cN5CQM1R3oOwxh8U7/zSnpxgijOTzqBXMQ8slxFxka
-	 PRSmyG/ppRyaCdcpYwZ5DT8oOhicH3IVFAH/aIXw4Jk9wnbz0+aOSEGUCPtfQiBlqKdEq
-	 pJbRvUMLpi7mdVkpa2Bm/DSa0oFP91qM3jmmxUhHwE9btCVnLjN9jt+bsK5R2lcsxNkwR
-	 3rTbq9x+wcHJpoLcbXV360/afV1M3BEIRisJa0i4WAW+s0SIVu75AKujfUCJRuyAsWDo1
-	 TtUDyIaCdcJ6DDr4P17iLAoQhU15EQPTscnZ5sLoeCWrSi0jxB+ZBPGg6VAo3/VqQog==
+	t=1797875111;
+	b=tmLVcYoD9MJ2zZ0PoklE90BM8CihgUilAUz69GZpVnYtXkjDDz3E4TRnpMqkr65JbFaN
+	 zVfiidrccYkEW1tCX43T1e8yVsc4PIz4+xpJtU2g7jPky3qQzbCtIdWPHQ3bguLcWX9bu
+	 KYaUDyhHCwV5R210WVwiHLQyOXkilSfJooaHUYRuJJoBQaitWQ54XgKXwTy8JcGOdGZke
+	 0/ruwFTxeRnaF7Qf3l4A6bU4IUcYp30bR4aSaBGsdzy5QXlAJy4III/mJz3frJbvCro9V
+	 biETyKsUr1ln16LUiO2a35LzHQ+eojsUTKb+9mWtO+opRSrMKSizXa3sPCBoCOVxmhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875110;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875111;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=9xuagZkuXAQHxK47yJVZHGVDqc/3JI0NGogcyjrSY30=;
-	b=Jpt/0JvdI7b42XpV7Zky/9Ji/cVujmPOcsxELc9R+qh7a84pM0v3L1d72SodG4g60CIv
-	 2B4yoCvUMh7l7dL0jiWdhL6BRkfkY/dzF3zaqJdvGYd4cP9Au6VBYpPkRq6pRwWHJoM2Y
-	 gmokOuac4bOPddp4EgDBzte3OsibgqnFZl8i0P/ovdj+HhxhtGZGhK4YOhtmzYhecBN/7
-	 EqZquRZiabZ/FItfnOLX9ywhUeMJqRG3N65eXXUFredmjfo6upyPGCVUeGMeLnKGsYFDm
-	 PsXcflzyGkiR714ztG2yJMWfopLbCnlyz5Q6+S5NhKvqF4ikmRQDdgc5WDnSVb+aHVg==
+	bh=0GMm3n36U/Dfc+XK7KOTjVE5WEVwx0+cdKQa0M4nvmE=;
+	b=WT69Fo213iLoLaZdaklvmldCw9PgHoM66/BGqY270ox5NNKZC8PVFM8ZacYeu99mwk/F
+	 BftiKFWun0C5w20eiiNIxTeJFVBcJbuaSJ0dVXWWnZ+UjZtACbstnPf8y6XuYjPH4BIw8
+	 gqXEuYxbo7gJyQOc4iTENgJX5b4X0vEQKveN7oVTFjepdHbUNfLjtRSZpCA/SHo44ES+4
+	 1ctQzKLtAW0IjH0515KoFODwE/JcGkKQLbHkptax9/l3dTzNstuADB18s9SCLzmgy77lN
+	 Q/y5b1o1vfU/kE2Ir9Wm8e1tKF2BqmK+LJLTZfd0ETZsQRCYQQMC6DatLSMD4pbITBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QZB8baUq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iV2Hzq/t";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E40CF60894C1;
-	Mon, 21 Dec 2026 17:45:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66CBC617E564;
+	Mon, 21 Dec 2026 17:45:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QZB8baUq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 918F31F00AEB;
-	Mon, 21 Dec 2026 17:45:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iV2Hzq/t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C8F61F000D9;
+	Mon, 21 Dec 2026 17:45:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875109;
-	bh=9xuagZkuXAQHxK47yJVZHGVDqc/3JI0NGogcyjrSY30=;
+	s=k20260515; t=1797875111;
+	bh=0GMm3n36U/Dfc+XK7KOTjVE5WEVwx0+cdKQa0M4nvmE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QZB8baUqxILeRsiWX+bmLRB3F5iaZaUyDTJM47pEMe4Zhv+Rxb3YRncI/jwqDlmbc
-	 zZfQBZRsYgUTgSY4/lztHxml/0VAu7dgIz4Rh393GP3/N51kM8fiqcungn2MDGrqzL
-	 3xoALqoHXhU5US1ywdYGoHzK96f9NgE5H+mZ7qCwwNRrcvXWOs6TnSpwcGXlyKRRJF
-	 h6WInviyccRu2TmQHNLE9SXMCO1TN+sMxMLC1tY85DvaIYoEhV5PjUv7nifulAfCR4
-	 nUEsmGm2KHOXRxzTv+YDjiyCMAtuO7QqvO1XjDFF5Ot3uMwlDH1SPFO9GgXdWJZqoH
-	 Z4guPxHrZYEvQ==
+	b=iV2Hzq/tNawJn1ZiG7oNupc1LGnZt/Ct68J2exledeeKClZCW97ztIbYQa0MyxYIO
+	 yiLD4G+GtEM3u30gxh8PEqjn5bEeUnGIZFKiIofCu7JLaOCYvoi4fBYZYiVsSwZshA
+	 /Iic5buwVAmxBt4qAo7HH/NKHceQM+cVj5qGdxS3d5NtHM5pXSL4hzLMPC1uYPZcEU
+	 shh2EJSfRB1GOL361UW69t3I7KGb+/1ulKA0BaHPzdbrq0Kv4LIwSZt88PWaMdfuMl
+	 E0zt3Rzi5SHeZSXHUT44G3w7evp8QmcLO65VFbc+Dx5xtVRdGLX9Xp8zIVIwW7wvgf
+	 l+XjVSzGHyJxg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
-	"Dr. David Alan Gilbert" <dave@treblig.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: Namjae Jeon <linkinjeon@kernel.org>,
+	Petr Vorel <pvorel@suse.cz>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-usb@vger.kernel.org,
+	sj1557.seo@samsung.com,
+	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] usb: typec: mux: ps883x: disable USB4 on incomplete USB4 platforms
-Date: Mon, 21 Dec 2026 12:06:01 -0500
-Message-ID: <20261221171316.1184659-1046-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] exfat: map allocated extents for swap activation
+Date: Mon, 21 Dec 2026 12:06:02 -0500
+Message-ID: <20261221171316.1184659-1047-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,427 +70,285 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+From: Namjae Jeon <linkinjeon@kernel.org>
 
-[ Upstream commit 647f31f34d4010fa565de284ef4a5bbd099f6575 ]
+[ Upstream commit 4483ab85d1e0d934dfc827a828c8b265e82cdb4f ]
 
-On Qualcomm X1E80100 / X1P42100 platforms using the Parade PS883x
-retimer, hotplugging USB4-capable docks such as the Lenovo 40B0 can
-result in working USB but no DisplayPort output.
+exFAT reports allocated ranges beyond valid_size as IOMAP_HOLE when
+IOMAP_REPORT is set. iomap_swapfile_activate() also uses IOMAP_REPORT
+while collecting physical extents for a swap file, so it treats the
+preallocated tail as unallocated and rejects the file with -EINVAL.
 
-When the dock negotiates USB4, the retimer receives TYPEC_MODE_USB4
-and forwards it via typec_mux_set(). The qmp-combo PHY then selects
-USB3-only because no classic DP altmode SVID is present in the state,
-leaving the DP transmitter and AUX channel disabled.
+Use swap-specific iomap operations that suppress IOMAP_REPORT before
+mapping the file. This reports physically allocated ranges as
+IOMAP_UNWRITTEN during swap activation without changing the
+byte-accurate SEEK_HOLE and SEEK_DATA behavior of the regular iomap
+operations.
 
-Reject USB4 with -EOPNOTSUPP on platforms whose USB4 / DP-tunneling
-stack is not ready yet. The Type-C stack then falls back to USB3 + DP
-Alt Mode. DP altmode configuration continues to use the existing
-ps883x_set() path.
-
-Use a machine-compatible table rather than a DT property so the quirk
-stays inside the kernel and can be removed later without creating ABI.
-
-Assisted-by: Grok(xAI):4.6
-Tested-by: Dr. David Alan Gilbert <dave@treblig.org>
-Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Signed-off-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
-Link: https://patch.msgid.link/20260922-ps883x-disable-usb4-v5-3-02c0414978e6@oldschoolsolutions.biz
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Tested-by: Petr Vorel <pvorel@suse.cz>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.y. The patch applies cleanly to
-v7.3.6, and the USB4 code it guards has been in the driver since v6.19.
-One caveat: for the Lenovo 40B0 dock named in the commit message, it
-also needs its two sibling patches from the same series (details under
-Concerns).
+## Analysis: exfat: map allocated extents for swap activation (upstream
+4483ab85d1e0d)
 
-## Phase 1: Commit message
+### Phase 1: Commit message
 
-**Step 1.1. Subject**
-- Record: [usb: typec: mux: ps883x] [disable] Reject USB4 mode in the
-  PS883x retimer on Snapdragon X platforms, whose USB4 support isn't
-  finished, so the link falls back to USB3 + DP Alt Mode.
+- **1.1 Subject.** Subsystem `exfat:`. The verb is "map", which
+  describes a fix. The commit makes swap activation see the physically
+  allocated extents.
+  Record: [exfat] [map] Stop rejecting preallocated swapfiles in
+  `swapon`.
+- **1.2 Tags.**
+  - `Tested-by: Petr Vorel <pvorel@suse.cz>`, an LTP maintainer.
+  - `Signed-off-by: Namjae Jeon`, the exFAT maintainer (confirmed in
+    MAINTAINERS).
+  - The committed version has no Fixes:, Reported-by:, Link: or Cc:
+    stable. The version posted on the LTP list did carry `Fixes:
+    03a43677ca91 ("exfat: add swap_activate support")`; it was dropped
+    when the patch was applied.
+- **1.3 Body.** On exFAT, allocated space beyond valid_size (VDL) is
+  reported as `IOMAP_HOLE` when `IOMAP_REPORT` is set.
+  `iomap_swapfile_activate()` iterates with `IOMAP_REPORT`, so it sees
+  the preallocated tail as a hole and fails with -EINVAL ("has
+  unallocated extents"). The visible symptom is that `swapon` fails on
+  any exFAT swapfile created with `fallocate`.
+- **1.4 Hidden fix?** No. This is a plain functional bug fix, and the
+  LTP thread shows it is a regression.
 
-**Step 1.2. Tags**
-- Record:
-  - Tested-by: Dr. David Alan Gilbert.
-  - Acked-by: Heikki Krogerus, the Type-C maintainer.
-  - Signed-off-by: Jens Glathe (author) and Greg Kroah-Hartman.
-  - Link: patch.msgid.link/…-v5-3-….
-  - Assisted-by: Grok.
-  - No Fixes:, Reported-by: or Cc: stable tag on the commit itself.
-    However, the v3, v4 and v5 cover letters all Cc'd
-    stable@vger.kernel.org, so the author meant the series for stable.
+### Phase 2: Diff
 
-**Step 1.3. Commit body**
-- Record: On X1E80100/X1P42100 with the PS883x retimer, hotplugging a
-  USB4-capable dock can negotiate USB4. The retimer then forwards
-  TYPEC_MODE_USB4 to the qmp-combo PHY. The PHY sees no DP SVID and
-  selects USB3-only, so DP is dead: USB works but there is no display
-  output.
+- **2.1 Scope.** One file, `fs/exfat/iomap.c`, +27/−1. It adds
+  `exfat_swap_iomap_begin()`, `exfat_swap_iomap_next` and
+  `exfat_swap_iomap_ops`, all under `CONFIG_SWAP`, and changes
+  `exfat_iomap_swap_activate()` to use them. This is a surgical change.
+- **2.2 Behaviour.**
+  - Before: swap activation went through `exfat_iomap_ops` with
+    `IOMAP_REPORT`. Ranges at or beyond valid_size came back as
+    `IOMAP_HOLE`, so activation was rejected.
+  - After: swap activation clears `IOMAP_REPORT`.
+    `__exfat_iomap_begin()` then returns `IOMAP_UNWRITTEN` for those
+    ranges, and the straddling extent is rounded up to the block
+    boundary. `iomap_swapfile_iter()` accepts both `IOMAP_MAPPED` and
+    `IOMAP_UNWRITTEN` (verified at `fs/iomap/swapfile.c:97-106`).
+  - Regular `exfat_iomap_ops`, used by SEEK_HOLE/SEEK_DATA and reads, is
+    unchanged.
+- **2.3 Category.** Logic/correctness. The iomap mapping type was wrong
+  for the swap consumer.
+- **2.4 Quality.** The change is obviously correct. It reuses the
+  existing non-REPORT branch of `__exfat_iomap_begin()`, the same path
+  the normal read code already takes. Leaving the swap tail unwritten
+  matches what ext4 and XFS do: swap only reads pages it has written
+  itself. The `#ifdef CONFIG_SWAP` exists because 0-day reported an
+  unused-variable warning; `iomap_swapfile_activate` is a macro that
+  returns -EIO when !SWAP (`include/linux/iomap.h:767`). Regression risk
+  is very low because only `swapon` on exFAT is affected.
 
-**Step 1.4. Hidden fix?**
-- Record: This is a platform workaround (quirk) for a user-visible
-  failure. It isn't a feature removal: USB4 cannot work on these
-  platforms in this tree anyway (see Phase 6).
+### Phase 3: Git history
 
-## Phase 2: Diff analysis
+- **3.1 Blame.** The line `iomap_swapfile_activate(...,
+  &exfat_iomap_ops)` comes from 03a43677ca91e, "exfat: add swap_activate
+  support", which landed in v7.2-rc1. The IOMAP_REPORT→HOLE logic comes
+  from b4b7fe2c7cbf5 (SEEK_HOLE/SEEK_DATA, v7.2-rc1). The iomap
+  conversion itself is 82a81a7352bcf (v7.2-rc1). All three are in this
+  tree.
+- **3.2 Fixes: target.** The posted Fixes: target, 03a43677ca91e, is in
+  this tree.
+- **3.3 Related history.** exFAT got many valid_size-related fixes in
+  7.4-rc1, several of which are already backported here (v7.3..HEAD).
+  The candidate is standalone and has no prerequisites.
+- **3.4 Author.** Namjae Jeon is the exFAT maintainer.
+- **3.5 Dependencies.** It needs `DEFINE_IOMAP_ITER_NEXT` and
+  `.iomap_next` in `struct iomap_ops`. Both exist in this tree;
+  `exfat_iomap_ops` already uses them. The later mainline API change
+  9e8fc16dc6b47 ("pass iomap_iter_next_fn directly") comes after the
+  candidate, so it is not needed.
 
-**Step 2.1. Scope**
-- Record: One file, +37/−0 lines. It adds:
-  - a compatible table;
-  - a `disable_usb4` bool;
-  - the helper `ps883x_should_disable_usb4()`;
-  - an early `-EOPNOTSUPP` in the `TYPEC_MODE_USB4` case of
-    `ps883x_set()`;
-  - a probe-time `dev_info`.
-- The change is surgical and limited to one driver.
+### Phase 4: Mailing list
 
-**Step 2.2. Behaviour change**
-- Record: Before, USB4 mode programmed `CONN_STATUS_2_USB4_CONNECTED`,
-  and `ps883x_retimer_set()` forwarded the state to the PHY mux. After,
-  on the listed machines, `ps883x_set()` returns `-EOPNOTSUPP` before
-  touching registers. `ps883x_retimer_set()` then returns early without
-  forwarding, and `pmic_glink_altmode_enable_usb4()` only logs the
-  error.
-- The DP and TBT altmode paths and the USB2/USB3/SAFE paths are
-  unchanged.
+- b4 dig could not match anything because lore returned errors. A lei
+  search on the body found the thread.
+- **LTP thread, "[LTP] [PATCH v1 1/1] swap: Add exfat to filesystems
+  requiring tst_fill_file" (2026-08-25/26):**
+  - Petr Vorel: "before v7.2 swap worked on exfat, now even with
+    82a81a7352bc ... and your fix 03a43677ca91 ... is not working."
+  - Cyril Hrubis: pre-filling the fallocated file shouldn't be needed
+    now that swap_activate was added.
+  - Namjae posted the fix inline with the Fixes: tag. Petr replied
+    "LGTM. Tested-by".
+- **0-day (2026-08-28).** The first version warned "exfat_swap_iomap_ops
+  defined but not used" when !SWAP. Namjae said he would fix it, and the
+  committed version has the `#ifdef`. This is the final version.
+- No NAKs or objections. No explicit stable request was found.
 
-**Step 2.3. Bug category**
-- Record: (h) hardware/platform quirk. It works around software support
-  that hasn't been written yet, which leaves docks and Thunderbolt
-  cables without DP output or USB networking.
+### Phase 5: Code semantics
 
-**Step 2.4. Fix quality**
-- Record: Obviously correct, and it only affects machines matching the
-  four root compatibles. Regression risk is small: a USB4 link can't
-  carry USB or DP traffic on these SoCs in 7.3 anyway, and USB4 devices
-  are required to fall back to USB3 or Alt Mode.
+- **Function involved.** `exfat_iomap_swap_activate()`, the
+  `.swap_activate` hook in `exfat_aops` (`fs/exfat/inode.c:313`).
+- **Call path.** `swapon(2)` → `setup_swap_extents` →
+  `a_ops->swap_activate`. Only privileged users (CAP_SYS_ADMIN) can call
+  `swapon`.
+- **How the bad state arises.** `exfat_fallocate()` calls
+  `exfat_cont_expand()`, which allocates clusters but never advances
+  valid_size (verified). `mkswap` then writes only the header. As a
+  result, almost the whole swapfile sits beyond VDL.
+- I found no other iomap_swapfile users with this pattern; this is
+  specific to exFAT's VDL design.
 
-## Phase 3: Git history
+### Phase 6: This tree
 
-**Step 3.1. Blame**
-- Record: The USB4 case comes from 832c8d3fce77c ("usb: typec: ps883x:
-  Add USB4 mode and TBT3 altmode support", 2025-10-14, first released in
-  v6.19). It is present in v7.3.6.
+- **6.1** The tree is v7.3.6. The buggy code is present, and the
+  regression dates from v7.2.
+- **6.2** `git apply --check` applies cleanly, with offsets of 32 and 29
+  lines. I applied it in a scratch worktree and built `fs/exfat/iomap.o`
+  with W=1:
+  - CONFIG_SWAP=y: clean.
+  - CONFIG_SWAP=n: clean, no warnings, and `inode.o` also built.
+- **6.3** No equivalent fix is in this tree, and there are no follow-up
+  fixes for 4483ab85d1e0d upstream.
 
-**Step 3.2. Fixes: tag**
-- Record: None. Heikki asked whether it fixes 0c8ee850572b
-  ("UCSI_USB4_IMPLIES_USB quirk for X1E80100"). The author said it does
-  not; that reference was only "semi-related" and was dropped in v4.
+### Phase 7: Subsystem
 
-**Step 3.3. File history**
-- Record: Upstream the commit is 647f31f34d401. It is patch 3/3 of a
-  series; the other two are:
-  - 42411ff1a7bbd: support `TYPEC_DP_STATE_F` (one line);
-  - d9eadbba6663a: 30 ms delay after the config writes.
-- Neither is in v7.3.6, and patch 3/3 does not need either of them to
-  compile or apply.
+The change is in fs/exfat, an IMPORTANT filesystem used on removable
+media, SD cards and Android/embedded systems. The subsystem is very
+active, with the iomap rewrite in 7.2 and many follow-up fixes.
 
-**Step 3.4. Author**
-- Record: Jens Glathe is a regular contributor of X1/Hamoa board DTs and
-  ps883x/typec fixes, not the maintainer. Heikki (Type-C maintainer)
-  acked it.
+### Phase 8: Impact and risk
 
-**Step 3.5. Dependencies**
-- Record: Only `of_machine_is_compatible()`, which exists in
-  `include/linux/of.h`. The patch applies cleanly here with offsets
-  (checked with `git apply --check` and `-3`).
+- **Who is affected:** exFAT users who put a swapfile on exFAT.
+- **Trigger:** the standard swapfile recipe (`fallocate` + `mkswap` +
+  `swapon`) always fails. Files created with dd still work. LTP swap
+  tests fail on exFAT.
+- **Severity:** MEDIUM. This is a userspace-visible functional
+  regression (swapon -EINVAL) relative to v7.1. It does not crash
+  anything or corrupt data.
+- **Benefit vs. risk:** the benefit is restoring v7.1 behaviour. The
+  risk is very low: about 27 lines, limited to the swap-activation path,
+  maintainer-authored, tested in LTP, and compile-tested here. The
+  trade-off is favourable.
 
-## Phase 4: Mailing list
+### Phase 9: Synthesis
 
-**Step 4.1. Discussion and revisions**
-- Record: v1 (5 patches, 2026-07-18) used a DT property,
-  `parade,disable-usb4`.
-  - Sebastian Reichel, Krzysztof Kozlowski and the sashiko bot objected
-    that DT shouldn't encode a software limitation.
-  - Reichel proposed the `of_machine_is_compatible()` approach, which
-    became v2.
-  - v3 reduced the STATE_F patch to one line after Konrad Dybcio's
-    review.
-  - v4 dropped the stray link.
-  - v5 is the version that was applied. No NAKs.
+**For backporting:**
+- It is a real regression introduced in v7.2, which this tree has.
+- The fix is small and self-contained, from the maintainer, and tested
+  by an LTP maintainer.
+- It applies cleanly and builds in both SWAP configurations.
+- The posted version had a Fixes: tag pointing at a commit in this tree.
 
-**Step 4.2. Reviewers**
-- Record: Heikki Krogerus, Greg, Abel Vesa, Bjorn Andersson, Konrad
-  Dybcio and Sebastian Reichel were on To. linux-usb, linux-arm-msm and
-  stable were on Cc.
-- Heikki acked v3, v4 and v5. Konrad and Abel reviewed v1 parts.
+**Against:** this is a functional failure, not a crash, and swap on
+exFAT is a niche setup.
 
-**Step 4.3. Bug report**
-- Record: There is no bugzilla entry. Dr. Gilbert reported on the list
-  that a Thunderbolt-capable C-to-C cable could not carry USB networking
-  between two Snapdragon laptops while an older cable worked. He tested
-  the fix on a pair of Zenbook A14s ("Seems to work here"). The author
-  reproduced the no-DP failure with a Lenovo 40B0 dock.
+**Unresolved:** I did not run swapon on exFAT myself; I am relying on
+Petr Vorel's Tested-by.
 
-**Step 4.4. Series context**
-- Record: Patch 1/3 is needed for docks that request DP pin assignment
-  F, which includes the 40B0. Patch 2/3 makes hotplug reliable. Patch
-  3/3 has standalone value for the Thunderbolt-cable USB-networking
-  case, which doesn't involve DP at all.
+**Stable rules:**
 
-**Step 4.5. Stable list**
-- Record: stable@ was Cc'd on the cover letters. No stable-specific
-  objections were found, and no post-merge regressions or follow-up
-  fixes turned up on lore or upstream.
+| # | Criterion | Result |
+|---|-----------|--------|
+| 1 | Obviously correct and tested | PASS (Tested-by; compile-tested
+here) |
+| 2 | Fixes a real bug | PASS (LTP failure, swapon EINVAL) |
+| 3 | Important issue | PASS, borderline. It is a regression of basic
+functionality, though not a crash. |
+| 4 | Small and contained | PASS (+27/−1, one file) |
+| 5 | No new features or APIs | PASS (internal ops only) |
+| 6 | Applies to this tree | PASS (clean apply with offsets) |
 
-## Phase 5: Semantic analysis
+No exception category applies. It is a regression fix restoring pre-v7.2
+behaviour.
 
-**Step 5.1. Functions**
-- Record: `ps883x_set()`, `ps883x_retimer_probe()`, and the new
-  `ps883x_should_disable_usb4()`.
+### Verification
 
-**Step 5.2. Callers**
-- Record: `ps883x_set()` is called via `ps883x_retimer_set()`
-  (`typec_retimer_set`) from `pmic_glink_altmode_enable_usb4()`
-  (`drivers/soc/qcom/pmic_glink_altmode.c:267`, called at line 382 when
-  `mux_ctrl == MUX_CTRL_STATE_TUNNELING`).
+- [Phase 1] `git show 4483ab85d1e0d`: tags are Tested-by Petr Vorel and
+  SoB Namjae Jeon. No Fixes: in the committed version.
+- [Phase 2] Read `__exfat_iomap_begin()` in this tree. Without
+  `IOMAP_REPORT`, ranges at or beyond valid_size become
+  `IOMAP_UNWRITTEN`. With it, they become `IOMAP_HOLE`.
+- [Phase 2] `fs/iomap/swapfile.c:149` sets `.flags = IOMAP_REPORT`.
+  Lines 97-106 accept only MAPPED/UNWRITTEN and fail other types with
+  "has unallocated extents".
+- [Phase 3] `git describe --contains` puts 03a43677ca91e and
+  b4b7fe2c7cbf5 in the 7.2-rc1 window. `git blame` shows line 307 comes
+  from 03a43677ca91e.
+- [Phase 3] `git merge-base --is-ancestor 4483ab85d1e0d HEAD`: the
+  candidate is not in the tree. Upstream it is part of the exfat-
+  for-7.4-rc1 merge, whose message describes it.
+- [Phase 3] MAINTAINERS: Namjae Jeon is the exFAT maintainer.
+- [Phase 4] lei on lore: found the LTP thread containing Petr's "before
+  v7.2 swap worked on exfat" statement, the posted patch with its Fixes:
+  tag, and the Tested-by. Also found the 0-day unused-variable warnings
+  and Namjae's "I will fix it".
+- [Phase 4] b4 dig: failed because lore returned server errors.
+- [Phase 5] `exfat_fallocate()` → `exfat_cont_expand()` never touches
+  valid_size, verified with grep and awk.
+- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check` is clean
+  (offsets 32/29).
+- [Phase 6] Scratch worktree build of `fs/exfat/iomap.o`, W=1: clean
+  with CONFIG_SWAP=y and with CONFIG_SWAP=n. The scratch worktree and
+  build directories have been removed.
+- [Phase 6] `git log 4483ab85d1e0d..linus-next -- fs/exfat fs/iomap`: no
+  follow-up fixes found.
+- UNVERIFIED: I did not run swapon at runtime on this tree; I rely on
+  Petr Vorel's test.
 
-**Step 5.3. Callees**
-- Record: `of_machine_is_compatible()` at probe only. Nothing new on the
-  hot path except a bool test.
-
-**Step 5.4. Reachability**
-- Record: Plugging in a USB4-capable dock or a Thunderbolt/USB4 cable
-  makes the ADSP firmware send a tunneling notification, which reaches
-  this code. It happens on ordinary hotplug.
-
-**Step 5.5. Similar patterns**
-- Record: `qmp_combo_typec_mux_set()` maps any non-DP SVID to
-  `QMPPHY_MODE_USB3_ONLY` (`phy-qcom-qmp-combo.c:4835-4837`). That is
-  the reason DP is lost on USB4.
-
-## Phase 6: Local tree (v7.3.6)
-
-**Step 6.1. Is the buggy code here?**
-- Record: Yes. The `TYPEC_MODE_USB4` handling (from v6.19) and
-  `pmic_glink_altmode_enable_usb4()` are both present.
-- `drivers/thunderbolt` has no platform/OF host-router driver. USB4
-  tunneling therefore cannot work on these SoCs in this tree, and
-  disabling USB4 costs nothing.
-- All ps883x DT users are X1E, X1P, Hamoa or Purwa boards (T14s, XPS 13
-  9345, Yoga Slim 7x, Zenbook A14, Vivobook S15, IdeaCentre Mini, CRD,
-  and others). I found 29 DTS files carrying the matched root
-  compatibles.
-
-**Step 6.2. Backport difficulty**
-- Record: Clean apply with offsets.
-
-**Step 6.3. Related fixes already here?**
-- Record: None for this issue. 0c8ee850572b (the UCSI quirk) is present
-  but unrelated.
-
-## Phase 7: Subsystem
-
-**Step 7.1. Subsystem and criticality**
-- Record: USB Type-C retimer driver. Peripheral, but it is on every
-  Snapdragon X Elite/Plus laptop running Linux.
-
-**Step 7.2. Activity**
-- Record: Actively developed. Several fixes landed in 2025–26 (unbind
-  Oops, mutex_unlock, DP+USB3 config).
-
-## Phase 8: Impact and risk
-
-**Step 8.1. Who is affected**
-- Record: Users of X1E/X1P laptops and desktops whose boards use the
-  PS883x retimer.
-
-**Step 8.2. Trigger**
-- Record: Plugging in a common USB4/Thunderbolt 4 dock or a Thunderbolt
-  cable. Ordinary usage, no special privileges needed.
-
-**Step 8.3. Severity**
-- Record: Functional failure with no crash: no external display, and no
-  USB networking over Thunderbolt cables. MEDIUM, but very visible to
-  laptop users.
-
-**Step 8.4. Risk vs. benefit**
-- Record: Benefit is medium-high, since it makes docks and Thunderbolt
-  cables usable on popular hardware. Risk is very low: 37 lines,
-  platform-gated, and it only rejects a mode that can't work yet.
-
-## Phase 9: Synthesis
-
-**Step 9.1. Evidence**
-- For:
-  - A real, reproduced failure on widely used laptops, tested by a third
-    party.
-  - Acked by the Type-C maintainer.
-  - The author Cc'd stable.
-  - Small, contained, and applies cleanly.
-  - The affected code is in v7.3.6.
-  - Nothing is lost, because USB4 host support doesn't exist here.
-- Against:
-  - It is patch 3/3; the 40B0 dock case also needs 1/3 (STATE_F) and
-    benefits from 2/3 (delay).
-  - The "falls back" behaviour depends on PD firmware renegotiating
-    after the `-EOPNOTSUPP`. That was confirmed empirically by two
-    testers, not from documentation.
-- Unresolved: I could not independently confirm how the firmware
-  renegotiates after the retimer refuses USB4.
-
-**Step 9.2. Stable rules**
-1. Obviously correct and tested: PASS (Tested-by, maintainer ack).
-2. Fixes a real bug: PASS (no DP, no networking on USB4/Thunderbolt
-   links).
-3. Important issue: PASS, through the hardware-quirk exception. The
-   severity on its own is moderate (a functional failure with no crash).
-4. Small and contained: PASS (+37 lines, one driver).
-5. No new features or APIs: PASS (a kernel-internal quirk table, no DT
-   ABI).
-6. Applies to this tree: PASS.
-
-**Step 9.3. Exception category**
-- Record: Hardware/platform quirk.
-
-**Step 9.4. Decision**
-- YES. Backport alongside 42411ff1a7bbd and d9eadbba6663a, so the 40B0
-  example from the commit message is fully fixed.
-
-## Explanation
-
-- **Problem:** On Snapdragon X laptops, a USB4-capable dock or cable
-  negotiates USB4. Linux has no USB4 host support for these SoCs, so DP
-  output (and USB networking with Thunderbolt cables) silently fails.
-  Rejecting USB4 at the retimer makes the link fall back to USB3 + DP
-  Alt Mode, which works.
-- **Stable rules:** It is small and platform-gated, adds no API, and was
-  tested and maintainer-acked.
-- **Risk vs. benefit:** It disables only a mode that cannot work in 7.3,
-  so there is essentially no downside.
-- **Concerns:**
-  - On its own this patch fully fixes the Thunderbolt-cable USB-
-    networking case.
-  - The 40B0 dock also needs 42411ff1a7bbd. Without it, `ps883x_set()`
-    handles STATE_F through the `default: /* MODE_E */` branch, so after
-    falling back the retimer is not set up for that dock's requested pin
-    mode.
-  - For reliable hotplug the delay patch d9eadbba6663a is also
-    recommended.
-
-## Verification
-
-- [Phase 1] Read the upstream commit 647f31f34d401 (`git show`): tags
-  confirmed, including Tested-by Gilbert, Acked-by Heikki, and Assisted-
-  by Grok; no Fixes:.
-- [Phase 2] Diff: +37/−0, one file. The early return in the USB4 case
-  skips both `ps883x_configure()` and the forward to the PHY in
-  `ps883x_retimer_set()` (local lines 316-333).
-- [Phase 3] `git blame` lines 251-258: from 832c8d3fce77c (2025-10-14,
-  released in v6.19), which is in this tree.
-- [Phase 3] Upstream `git log origin/master` on the file: the siblings
-  42411ff1a7bbd and d9eadbba6663a exist upstream and are absent here
-  (`merge-base --is-ancestor`).
-- [Phase 3] `git apply --check` on v7.3.6: applies cleanly with offsets.
-- [Phase 4] `b4 dig -a`: v1 (DT property), then v2 (compatible table),
-  then v3/v4/v5. The applied version is v5.
-- [Phase 4] Thread via `b4 dig -m` and lei: Reichel proposed this
-  approach; Heikki acked; Gilbert's TB-cable networking report and
-  Tested-by; the v3/v4/v5 cover letters Cc stable@; no NAKs.
-- [Phase 4] Upstream grep for 647f31f34d40 and a lore search: no follow-
-  up fix or revert found.
-- [Phase 5] `pmic_glink_altmode.c:267-302,378-382,495`: the USB4 path is
-  entered on tunneling notifications, and the DP mode is derived from
-  the pin assignment, so docks requesting pin F produce STATE_F.
-- [Phase 5] `phy-qcom-qmp-combo.c:4813-4838`: a non-DP SVID gives
-  USB3_ONLY mode, confirming the mechanism described in the commit.
-- [Phase 6] `git describe`: v7.3.6. No OF/platform driver in
-  `drivers/thunderbolt`. All ps883x DT users are X1/Hamoa/Purwa boards.
-  `of_machine_is_compatible()` is in `include/linux/of.h`.
-- UNVERIFIED: exactly how the ADSP firmware renegotiates after the
-  retimer refuses USB4. I am relying on the two testers' results, not on
-  documentation.
-- UNVERIFIED: I did not build or boot-test this in the local tree.
+Conclusion: the patch fixes a v7.2 regression in which `swapon` fails
+with EINVAL on fallocate-created swapfiles on exFAT, and this 7.3.y tree
+has that regression. It is a small, maintainer-authored, tested change
+limited to swap activation that applies and builds cleanly here.
 
 **YES**
 
- drivers/usb/typec/mux/ps883x.c | 37 ++++++++++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
+ fs/exfat/iomap.c | 28 +++++++++++++++++++++++++++-
+ 1 file changed, 27 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/usb/typec/mux/ps883x.c b/drivers/usb/typec/mux/ps883x.c
-index 15aee1d613b1a..2ec57cfe748a9 100644
---- a/drivers/usb/typec/mux/ps883x.c
-+++ b/drivers/usb/typec/mux/ps883x.c
-@@ -13,6 +13,7 @@
- #include <linux/kernel.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
-+#include <linux/of.h>
- #include <linux/regmap.h>
- #include <linux/regulator/consumer.h>
- #include <linux/usb/pd.h>
-@@ -42,6 +43,22 @@
- #define CONN_STATUS_2_TBT_UNIDIR_LSRX_ACT_LT	BIT(4)
- #define CONN_STATUS_2_USB4_CONNECTED		BIT(7)
- 
-+/*
-+ * Platforms where the USB4 / DP-tunneling stack is not ready yet. Rejecting
-+ * USB4 here lets the Type-C stack fall back to USB3 + DP Alt Mode instead of
-+ * negotiating USB4 and then failing to drive DisplayPort.
-+ *
-+ * This is a temporary, kernel-contained quirk (not DT ABI). Drop the entries
-+ * once the corresponding USB4 support is complete.
-+ */
-+static const char * const ps883x_disable_usb4_compats[] = {
-+	"qcom,x1e80100",
-+	"qcom,x1p42100",
-+	"qcom,hamoa",
-+	"qcom,purwa",
-+	NULL,
-+};
-+
- struct ps883x_retimer {
- 	struct i2c_client *client;
- 	struct gpio_desc *reset_gpio;
-@@ -63,8 +80,21 @@ struct ps883x_retimer {
- 
- 	enum typec_orientation orientation;
- 	bool in_reset;
-+	bool disable_usb4;
+diff --git a/fs/exfat/iomap.c b/fs/exfat/iomap.c
+index f734d13d3fce5..e50ecbfbfbe0f 100644
+--- a/fs/exfat/iomap.c
++++ b/fs/exfat/iomap.c
+@@ -189,6 +189,27 @@ const struct iomap_ops exfat_iomap_ops = {
+ 	.iomap_next = exfat_iomap_next,
  };
  
-+static bool ps883x_should_disable_usb4(void)
++#ifdef CONFIG_SWAP
++static int exfat_swap_iomap_begin(struct inode *inode, loff_t offset,
++		loff_t length, unsigned int flags, struct iomap *iomap,
++		struct iomap *srcmap)
 +{
-+	const char * const *compat;
-+
-+	for (compat = ps883x_disable_usb4_compats; *compat; compat++) {
-+		if (of_machine_is_compatible(*compat))
-+			return true;
-+	}
-+
-+	return false;
++	/*
++	 * Swap activation needs the physical mappings of preallocated
++	 * ranges. Do not report the VDL tail as a hole.
++	 */
++	return __exfat_iomap_begin(inode, offset, length,
++			flags & ~IOMAP_REPORT, iomap, false);
 +}
 +
- static int ps883x_enable_vregs(struct ps883x_retimer *retimer)
++static DEFINE_IOMAP_ITER_NEXT(exfat_swap_iomap_next,
++		exfat_swap_iomap_begin);
++
++static const struct iomap_ops exfat_swap_iomap_ops = {
++	.iomap_next = exfat_swap_iomap_next,
++};
++#endif
++
+ /*
+  * exfat_write_iomap_end - Update the state after write
+  *
+@@ -304,5 +325,10 @@ const struct iomap_read_ops exfat_iomap_bio_read_ops = {
+ int exfat_iomap_swap_activate(struct swap_info_struct *sis,
+ 			       struct file *file, sector_t *span)
  {
- 	struct device *dev = &retimer->client->dev;
-@@ -260,6 +290,9 @@ static int ps883x_set(struct ps883x_retimer *retimer, struct typec_retimer_state
- 			cfg0 |= CONN_STATUS_0_USB_3_1_CONNECTED;
- 			break;
- 		case TYPEC_MODE_USB4:
-+			if (retimer->disable_usb4)
-+				return -EOPNOTSUPP;
-+
- 			eudo_data = state->data;
- 
- 			cfg2 |= CONN_STATUS_2_USB4_CONNECTED;
-@@ -389,6 +422,10 @@ static int ps883x_retimer_probe(struct i2c_client *client)
- 
- 	retimer->client = client;
- 
-+	retimer->disable_usb4 = ps883x_should_disable_usb4();
-+	if (retimer->disable_usb4)
-+		dev_info(dev, "USB4 disabled until platform USB4 support is complete\n");
-+
- 	mutex_init(&retimer->lock);
- 
- 	retimer->regmap = devm_regmap_init_i2c(client, &ps883x_retimer_regmap);
+-	return iomap_swapfile_activate(sis, file, span, &exfat_iomap_ops);
++#ifdef CONFIG_SWAP
++	return iomap_swapfile_activate(sis, file, span,
++				       &exfat_swap_iomap_ops);
++#else
++	return -EIO;
++#endif
+ }
 -- 
 2.53.0
 
