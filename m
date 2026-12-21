@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869682;
-	b=0HSA834TpgkFek262Tf9h6Au9vCOfdhss2TvaokcdtfhchDZuXQ7I6G/eP0yESLf+YoW
-	 0Mi9GJk5JWEAsvqktNNC4Y+WIzAC93sXrc1TdFB6tPTehJAk5Yu4AtThw+hVmu2tHyW1d
-	 G3wo9cfACh9LPWX0T4PoJ9BCudtVJmnYYGUKvwatYYStPe5HX4G4n6Y6EBQQLiM3PxhR2
-	 l/819DT26j/ikTSp6DOGvqgRobEuXbUb35C34n8MfVIbiDWXVuFdtV17/HIRtRYd/VOhs
-	 vd+xYDHCjRr8ULDFFvwPBdBIUxCi8DCE1iW/LDUXS11z+gi/rQTRl/eoHZoLgKem29Q==
+	t=1797869685;
+	b=gLa3YSjCjvCf0lw2XqkpkecJQoJVIIjT7nHbBCISg2nxHNWvTij0tfqBY0lsZtdHMC8c
+	 NeBY3JTcioZn9UpTZJW7u9R5kazfErKSUihzj361OfE94l4gZRN6fF+514sk4cbrLQka5
+	 0krCAmNrv++0Vuyz30EvaPHtZAWBkVR+1p+IxWeZhksfOuhlWzel3EIbSpIU2XRS9elzx
+	 VKvSWlWe2HVgFd3pUw8soBMgW7RrVHHd5nhsrdh3UlhCjrI5n1uSjRC/XxCedlzbCsUxK
+	 V1FyNRDimDam/+clxKttRRk/EHuY2MbrwbbB5pADmt5bqydPwKz5BiL94gebTo/Nvnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869682;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869685;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MlqfGM4Wgl7AIc9b00fyi+WpfPwN2WYcLkrCTPYCW5A=;
-	b=IadxaymAvVDJ2BjD5PoJBXhOI1f01lxxBWp+6IIQvzf2tmidk9mKHDeW60hjAAeJz/uQ
-	 PGEseOgYiBIoBpi+5YKCzCg8bABdIhkP2vIsUjOe2xqlmLAWMkfnU8i9emzimHGC9Wkpp
-	 IEMhhDnpo0zeOzIPABre92PE2mZT3Ijt1+pB3U2eJkmjxAcTiLFReIlF+3bBTo4eKoOxj
-	 Ra/pdDL9DBYmohaYFR++t1hM8a6+c3Wvs7kUXeL9Dq47iEXbQ7mMp3MuHD/AUS25l+t9O
-	 a7jpOmAjELqSx9MeEIs0AWQewDIEYD4h1hBy6Z7FPQjSbHDoQEcf8rPMLa4GPkc0lIQ==
+	bh=ihmQm5HxuwPkIklHHVmZLYYpGbXoRXJktetpa1G0R4Q=;
+	b=zt1eTLNu7FnKtg6/C9Ac/oMsPKodDDu7qLvqh8jhDCNHaWSZNPkxiH8jmlTjtkwUJgJL
+	 +Ohu4SXb+EVn66WFsLqiwCzinB1c/iDVW/mGmB/1zPHhGeIEurC/HCaHKVhoXzx6aXlHs
+	 Hl9FAL6oaaaC4cYaT+DRo/mml20etD//6Zk4m97lGG/yGtgqT46EfDrXJSTYG4CZSYdgl
+	 tMJcVh4CmMA94WnnLkyFvmjsbACswEtZS5GQ4Tn6+mjkJPt1YJ2Eu9IqlPCl8XkaMDkUr
+	 V6Cs0oh9XhuhnNZ8OlJmnJOW16zkCUb/7wK89v9fjsKMBV37kAsWjGrjI7pk9ZrNP/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sgSEkjNe;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k0zdwVJA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC98B606A33D;
-	Mon, 21 Dec 2026 16:14:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B71E606A31A;
+	Mon, 21 Dec 2026 16:14:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sgSEkjNe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 453B01F000D9;
-	Mon, 21 Dec 2026 16:14:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k0zdwVJA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDCF51F000D9;
+	Mon, 21 Dec 2026 16:14:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869682;
-	bh=MlqfGM4Wgl7AIc9b00fyi+WpfPwN2WYcLkrCTPYCW5A=;
+	s=korg; t=1797869685;
+	bh=ihmQm5HxuwPkIklHHVmZLYYpGbXoRXJktetpa1G0R4Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sgSEkjNeWK4hePivFCII5TsJSWUxHRXZYhJElNjMu1kb7s0HJkF62gwUghKCVf1Jz
-	 iqR4PPEVk7DYRt9K4jNqaXXrrgPK68k4AlGwpoSF7w3f0/2LkZzgfTVaZ4MImvN66O
-	 AhEjR/tRC/Aa8jzECLRmu7M3+70uKwUCY91lTt1I=
+	b=k0zdwVJAUvCf5NOJC8IrY7fkza0x5zgYcsx1Z96jyPLvHkaKjdr65T1vyb7ccCbSW
+	 Akg0V0y6fllDLAlweONd4TORkBhALDAdX2Cu7331+FOMqk5Y+jlcg7LLA3oIgd3ywc
+	 /jL8i6dRqKqSQB6to+3LYhgpiVeqkl/S1gHUlrE4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Rosen Penev <rosenp@gmail.com>,
 	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 6.18 135/336] watchdog: booke_wdt: do not reset 4xx boards when stopping the watchdog
-Date: Mon, 21 Dec 2026 16:51:16 +0100
-Message-ID: <20261221155106.476084382@linuxfoundation.org>
+Subject: [PATCH 6.18 136/336] watchdog: booke_wdt: wait for the other CPUs to update the watchdog
+Date: Mon, 21 Dec 2026 16:51:17 +0100
+Message-ID: <20261221155106.498949332@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -69,95 +69,65 @@ Content-Transfer-Encoding: 8bit
 
 From: Rosen Penev <rosenp@gmail.com>
 
-commit 53a5a34b159f77423d78f33249d77e9ce733c80c upstream.
+commit 1e8695a6f621a287927d96c57d7a3d5677c7138b upstream.
 
-TCR[WRC] cannot be cleared once it is set, so booke_wdt_stop() "disables"
-the watchdog by setting its period to 0. On e500 that selects the most
-significant time base bit, which practically never toggles. On 4xx, WP 0
-is the shortest period, 2^21 time base clocks, 2.6 ms on an 800 MHz
-APM82181. Stopping the watchdog therefore resets the board right away.
+The driver sets up, pings and stops the watchdog on all CPUs with
+on_each_cpu(), but does not wait for the other CPUs. When the module is
+unloaded, it can be freed while another CPU has yet to run the function
+that stops the watchdog there, and start, stop and timeout changes can
+return before every CPU has them.
 
-On a Meraki MX60 (APM82181), a magic close from userspace
+All callers can sleep, so wait for all CPUs.
 
-  ubus call system watchdog '{"magicclose": true, "stop": true}'
-
-resets the board at once, and TSR[WRS] reports a chip reset forced by the
-watchdog after the reboot.
-
-The driver builds for e500 and 44x/47x only (BOOKE_WDT depends on
-BOOKE || 4xx, that is PPC_E500 || 44x), and already uses CONFIG_PPC_E500
-to choose the TCR[WP] layout. Whether the watchdog can be stopped is a
-property of that layout: only e500 has a period that practically never
-expires. Say so in a WDT_CAN_STOP definition next to the layout.
-
-When the watchdog cannot be stopped, leave it running and set
-WDOG_HW_RUNNING, so the watchdog core keeps pinging it. Ping it before
-that, as the core's first ping comes half a heartbeat after the stop,
-however long ago the last ping was.
-
+Fixes: f172ddc61ad7 ("[WATCHDOG] Fix booke_wdt.c on MPC85xx SMP system's")
 Fixes: fbdd7144cead ("powerpc/watchdog: Allow the Book-E driver to be compiled as a module")
+Fixes: 6ae98ed186cb ("watchdog: Propagate Book E WDT period changes to all cores")
 Cc: stable@vger.kernel.org
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Link: https://patch.msgid.link/20261212233710.415874-2-rosenp@gmail.com
+Link: https://patch.msgid.link/20261212233710.415874-5-rosenp@gmail.com
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/watchdog/booke_wdt.c |   25 +++++++++++++++++++++++--
- 1 file changed, 23 insertions(+), 2 deletions(-)
+ drivers/watchdog/booke_wdt.c |    8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 --- a/drivers/watchdog/booke_wdt.c
 +++ b/drivers/watchdog/booke_wdt.c
-@@ -27,12 +27,21 @@
-  */
+@@ -127,7 +127,7 @@ static void __booke_wdt_set(void *data)
  
- 
-+/*
-+ * The driver builds for e500 and for 44x/47x only. TCR[WRC] cannot be
-+ * cleared once it is set, so the watchdog can only be stopped by setting a
-+ * period that practically never expires. e500 has one: period 0 selects the
-+ * most significant time base bit. On 44x/47x period 0 is the shortest
-+ * period, 2^21 time base clocks, and the longest is 2^33.
-+ */
- #ifdef	CONFIG_PPC_E500
- #define WDTP(x)		((((x)&0x3)<<30)|(((x)&0x3c)<<15))
- #define WDTP_MASK	(WDTP(0x3f))
-+#define WDT_CAN_STOP	true
- #else
- #define WDTP(x)		(TCR_WP(x))
- #define WDTP_MASK	(TCR_WP_MASK)
-+#define WDT_CAN_STOP	false
- #endif
- 
- static bool booke_wdt_enabled;
-@@ -152,8 +161,8 @@ static void __booke_wdt_enable(void *dat
-  *
-  * This function is called on each CPU.  It disables the watchdog on that CPU.
-  *
-- * TCR[WRC] cannot be changed once it has been set to non-zero, but we can
-- * effectively disable the watchdog by setting its period to the maximum value.
-+ * Only used when WDT_CAN_STOP: setting period 0 effectively disables the
-+ * watchdog, as TCR[WRC] cannot be cleared.
-  */
- static void __booke_wdt_disable(void *data)
+ static void booke_wdt_set(void *data)
  {
-@@ -178,6 +187,18 @@ static int booke_wdt_start(struct watchd
+-	on_each_cpu(__booke_wdt_set, data, 0);
++	on_each_cpu(__booke_wdt_set, data, 1);
+ }
  
- static int booke_wdt_stop(struct watchdog_device *wdog)
+ static void __booke_wdt_ping(void *data)
+@@ -137,7 +137,7 @@ static void __booke_wdt_ping(void *data)
+ 
+ static int booke_wdt_ping(struct watchdog_device *wdog)
  {
-+	/*
-+	 * Without a period that practically never expires, the disable
-+	 * sequence would reset the board: keep the watchdog running and let
-+	 * the watchdog core ping it. Ping it now, as the core's first ping
-+	 * only comes half a heartbeat later.
-+	 */
-+	if (!WDT_CAN_STOP) {
-+		booke_wdt_ping(wdog);
-+		set_bit(WDOG_HW_RUNNING, &wdog->status);
-+		return 0;
-+	}
-+
- 	on_each_cpu(__booke_wdt_disable, NULL, 0);
+-	on_each_cpu(__booke_wdt_ping, NULL, 0);
++	on_each_cpu(__booke_wdt_ping, NULL, 1);
+ 
+ 	return 0;
+ }
+@@ -179,7 +179,7 @@ static void __booke_wdt_disable(void *da
+ 
+ static int booke_wdt_start(struct watchdog_device *wdog)
+ {
+-	on_each_cpu(__booke_wdt_enable, wdog, 0);
++	on_each_cpu(__booke_wdt_enable, wdog, 1);
+ 	pr_debug("watchdog enabled (timeout = %u sec)\n", wdog->timeout);
+ 
+ 	return 0;
+@@ -199,7 +199,7 @@ static int booke_wdt_stop(struct watchdo
+ 		return 0;
+ 	}
+ 
+-	on_each_cpu(__booke_wdt_disable, NULL, 0);
++	on_each_cpu(__booke_wdt_disable, NULL, 1);
  	pr_debug("watchdog disabled\n");
  
+ 	return 0;
 
 
