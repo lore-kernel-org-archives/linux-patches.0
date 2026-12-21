@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873799;
-	b=ZWHsnhty9V1sucJkaLzWYgxTaqOQ5q8wf77E9MobgPSEMRTAl+pC05i8P5YDoqRQcF5o
-	 rByjldUDzyN3FTTZiWcRCLETWFgvdfZWGwDmpLulc+dXI65xCEXb4W6tu8vMG0ZJFemRl
-	 L5eypQtvRqN1zTPkm/2lmwnMHhqVgBnX7EaYeInO455FbEQ4EzDgFpuce9gGMLDKvwqDj
-	 uNiqS2fRnLhsJfytsBx4jnQ6SSpgbH0KkyBi0effOMzGBjJzA05JvOknDDDdDVpFLkjZY
-	 SEZP0YL85iu0gX3vc+Oz7VGHr+TcWRSO1PxR4iElV8bjLps//ZY8YqmGg+qMycYJ0OQ==
+	t=1797873801;
+	b=VpKkyEq+MZSHgbG7DGohJagObOhqaDmfNv08zCl0w5y97u+Um71R+ykBUb2JfZz9CKJn
+	 UkmXr6WLvloejKo+l0L1FBJNXOTdmCJLDqKXVhb2Pw8R8rJmfC/wbjFZ4TxmLHPa1GPUt
+	 Rg+lK6LClcfkiXGjQkvtDDy1t+ljHhtXU1yLOR/Br+CbgpeudzFWMuhVGhi+VDi29CaZF
+	 oNvH0Xw+ziBKshX8i+HHLtZFdvDk/Dc7rPyZsqPyvVsy4Xd7lD2xHxFe/Xsiz2Q6/hMJI
+	 IS0rXFFaGsOkXSlviRohJcHBmNEJjYELyPqc1dvI13JD1LMyQSKtqsVmUv/WEZRfzdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873799;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873801;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=25ezk2sv41w2acOMQYqaSxDqT1AwSxwBbhsvW4+waHI=;
-	b=tkJvlgM4PKudLZ4GbU1p7BUwGDsM84TKnMn4upxT8AQlD/liwdWH17ucF0/Rw8VqaQcD
-	 PVaO0S8kfws2EA/75NbHGzPwrqoCUrPVQZTbBaACV6RdCCV9dTYcLpveuiTrdyU+bOYgn
-	 D3G8md1hDLsEtxQScGbL85njQJQQ23HtyCAwpeouGDf+7Y+1E0o7OFU3XHp3RbMxycTGd
-	 4mLmKuvYCbstame031OHs/t4e7cV+t4PKLNdctPhJ3iUmAqMoUI4pUbPceopZE9NGv8xI
-	 kXgmAxQwZUGduW2Uq3K2B3N28pXVLVhcXyXcUp78FQQutR4PpuPjyg5fmeb0mVYqB7w==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=BwfKXjCBxBaLVLxzrLPPPdZtvMoc2aBchzujwaVX37E=;
+	b=eqMT2DUZXJr99LHksj8jkIDpiL1rH6WdyF2735NtAPc5iik2vvqedkZ4BsEen0nht0Y4
+	 GpO13O9eOUs+IbUKvE6/xRPcQoVBDShtR4Q0Kh/Wm6uUO4BiqoKcHhownvqTUOV+efCiR
+	 Pn5I75l0iHMlOSCgYW3z3z7Vi4mkCPTLAWdD6ALmb9Z3aQmCuTuuUNXZYZOR/W8ptiqZs
+	 wicSuCDlg7VKgI3BancmL3QBfKW2t7877sBzRO/oKZJ/iNAksk9hxY8rkaV8y2iwe9Sa5
+	 ezncwkZYYlMQKu4UL4YR8PhekvIOg6SqTZs9Er85sEHIfnp50bFiLcr/iwGlai8zRUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C4sAbN9o;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P2u9wVgA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B498B606B9BB;
-	Mon, 21 Dec 2026 17:23:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8839B606CB69;
+	Mon, 21 Dec 2026 17:23:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C4sAbN9o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5383A1F000D9;
-	Mon, 21 Dec 2026 17:23:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P2u9wVgA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7869B1F000DC;
+	Mon, 21 Dec 2026 17:23:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873799;
-	bh=25ezk2sv41w2acOMQYqaSxDqT1AwSxwBbhsvW4+waHI=;
+	s=k20260515; t=1797873801;
+	bh=BwfKXjCBxBaLVLxzrLPPPdZtvMoc2aBchzujwaVX37E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=C4sAbN9omyHwhnDMuF6HfxMdt96VoE/BrU/B24SMZueH6eqUSz924wUElXBF5WREs
-	 7F2CDQqOBuw0A/NVW92/2ti+jGMPfbOr3ITL45y48Ces7wJsJYpksUEULIEyLVNuQV
-	 +8tZ7Od1ItFD7QyTS4NKQkOQy/QhAJ8Bmg3aoyYXQbugHRjYZvvKIkD1g4kiS4/PTS
-	 PX8cwykUbsHbuIMRD5F6d9BD4sVOV5a97pYp1YEgh1YSKNjnMNo5NYrSnUPd/Iwsua
-	 2UkjL98jE1DoWLbUogJPtyInj9y7cghAcL1fPjY+W7qt5FccjEixZJeRfzEwJgOXVu
-	 1YxjHp43wWjtg==
+	b=P2u9wVgA5ybvXm5aboTXu84dcw3ro/2KzIdI1Q3FhW4/d7u7BobAZQE6/EHnlfqiI
+	 82qMeiilmysq2S+YrIQ5QAqPrPJw+Ype7hXazWuHGLDUPHDAx2BeYS7OToc8n5BISU
+	 k229K6MqRkL0r/sr70NlJtP79tTmW53trPLS8pSBH2X5GxGyXbX6qwdCOLtnKlNtga
+	 9+MBw1+lSr+RtJoXCdC/dsQLoMyQdmYs7W69ARG7lMLoWRiD6Tgy2rYMOMXzMcYOVQ
+	 YAnqTSC8BoaHBDv3PcVmLigDeXH+DMiDO5K9fVjg3p4GRs2cTmbK8CxIMy7YIONn84
+	 K1vctldPoYe6A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chen-Yu Yeh <chenyou910331@gmail.com>,
-	Weijie Yuan <wy@wyuan.org>,
-	Alex Shi <alexs@kernel.org>,
+Cc: Alan Stern <stern@rowland.harvard.edu>,
+	Minseo Kim <neck3922@gmail.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	src.res@email.cn,
-	corbet@lwn.net,
-	linux-doc-tw-discuss@lists.sourceforge.net,
-	linux-doc@vger.kernel.org,
+	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] docs/zh_TW: process: localize terminology in stable-kernel-rules.rst
-Date: Mon, 21 Dec 2026 11:54:03 -0500
-Message-ID: <20261221171316.1184659-328-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] USB: gadgetfs: Fix races and locking in asynchronous I/O
+Date: Mon, 21 Dec 2026 11:54:04 -0500
+Message-ID: <20261221171316.1184659-329-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,575 +64,601 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chen-Yu Yeh <chenyou910331@gmail.com>
+From: Alan Stern <stern@rowland.harvard.edu>
 
-[ Upstream commit 41f9ea6798398ff7330b9b7f09dc242d0c5fd67e ]
+[ Upstream commit 4ea75eeaf4e55ef0447037f552abbaba4af06144 ]
 
-Retranslate from the current English text, which was heavily
-restructured upstream (three submission options, stable tag variants,
-tree list), and localize mainland terms to Taiwanese Mandarin
-(內核→核心, 隊列→佇列, 數據→資料, ...).
+It has been known for a long time that the asynchronous I/O handling
+in the gadgetfs driver is subject to multiple races and locking
+issues.  Even the very first version of AIO support -- see:
 
-update to commit 10466b17af65 ("docs: stable-kernel-rules: fix typo
-sent->send")
+https://git.kernel.org/pub/scm/linux/kernel/git/tglx/history.git/commit/drivers/usb/gadget/inode.c?id=75787d943ab3770270c6c3f6e154ab8e59f693ef
 
-Reviewed-by: Weijie Yuan <wy@wyuan.org>
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
-Signed-off-by: Alex Shi <alexs@kernel.org>
+-- had weird locking in ep_aio_cancel(), a tacit acknowledgment that
+it wasn't being done correctly.  (I vaguely recall some discussion
+about this on the linux-usb-devel mailing list, eventually concluding
+that the problem was too hard to solve then.  See for example these
+threads:
+
+	https://marc.info/?l=linux-usb-devel&m=118530826204776&w=2
+	https://marc.info/?l=linux-usb-devel&m=119129049420190&w=2
+
+Note: usbfs2 was an attempt to update the usbfs API.  It never went
+anywhere.)
+
+Regardless, it's well past time to fix all these issues.  Minseo Kim
+has done very thorough testing, and all the races he was able to find
+are fixed by this patch.  So are the lockdep violations.
+
+The key is keeping explicit track of the various stages of
+asynchronous URB submission/completion as well as of AIO cancellation,
+because bad interactions between those two are responsible for the
+races.  Doing this required adding a new spinlock to serialize access
+to the new state variables, as well as making local copies of values
+belonging to a private data structure that could be deallocated at
+unexpected times.
+
+Fixing the lockdep problems required moving the usb_unlink_urb()
+operation to a separate worker thread (see the comment added to
+ep_aio_cancel()).  Aside from that, the overall structure of the code
+was not changed very much, although there is quite a lot of churn in
+several of the AIO-handling subroutines.
+
+Reported-by: Minseo Kim <neck3922@gmail.com>
+Closes: https://lore.kernel.org/CAFmvuTWc880R=mw7=kixfx3Yb8u9thLHPA7D=rm6a8p9dYBBDA@mail.gmail.com/
+Tested-by: Minseo Kim <neck3922@gmail.com>
+Signed-off-by: Alan Stern <stern@rowland.harvard.edu>
+Link: https://patch.msgid.link/c06cb937-6872-401a-8c94-1944f2838007@rowland.harvard.edu
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `41f9ea679839` to the checked-out **v7.3.6**
-tree (`1a0388846138`). Its Taiwanese Mandarin guide tells contributors
-to email their patch to the stable list and omits the preferred route of
-tagging a patch when submitting it upstream. The candidate restores all
-three submission options from this tree’s English guide. It applies
-cleanly, and a focused Sphinx build passed with warnings treated as
-errors. [Current Taiwanese instructions](/home/sasha/linux-
-cve/Documentation/translations/zh_TW/process/stable-kernel-rules.rst:41)
-· [Local English procedure](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:43)
+# USB: gadgetfs: Fix races and locking in asynchronous I/O — backport
+review for v7.3.6
 
-### Phase 1. Commit message
+**Recommendation: backport to this tree (v7.3.6).** The commit fixes a
+reproducible KASAN null-pointer dereference and use-after-free in
+`ep_aio_cancel()`, reachable through the `io_cancel()` syscall, plus a
+self-deadlock in the same cancel path. The buggy code dates from before
+git history (2005) and is present here. The patch applies cleanly to
+this tree. Upstream it is 4ea75eeaf4e55, in mainline since v7.4-rc1,
+with nothing in mainline marked as fixing it.
 
-| Record: step | Finding |
-|---|---|
-| 1.1 Subject | Subsystem `docs/zh_TW: process`. The verb is *localize*.
-The stated intent is to update Taiwanese terminology and retranslate the
-stable rules from English. |
-| 1.2 Trailers | `Reviewed-by: Weijie Yuan <wy@wyuan.org>` · `Assisted-
-by: Claude:claude-opus-5` · `Signed-off-by: Chen-Yu Yeh
-<chenyou910331@gmail.com>` · `Signed-off-by: Alex Shi
-<alexs@kernel.org>`. These are all the commit trailers. |
-| 1.3 Body | The author identifies three omissions from the translation:
-submission options, stable-tag variants, and the tree list. The body
-cites `10466b17af65` as its English baseline. It gives no affected-
-version range or report of a failed submission. |
-| 1.4 Hidden fix | The subject understates the change. A reader
-following the old guide never learns when to tag an upstream submission,
-request pickup of a merged commit, or send an adjusted backport. Those
-are distinct decisions in the local English guide. |
+## Phase 1: Commit message
 
-### Phase 2. Diff
+**Step 1.1 (subject).** Subsystem is "USB: gadgetfs:"
+(`drivers/usb/gadget/legacy/inode.c`). The verb is "Fix": it fixes races
+and lockdep-reported locking problems in the AIO submit, complete and
+cancel paths.
 
-| Record: step | Finding |
-|---|---|
-| 2.1 Inventory | One file,
-`Documentation/translations/zh_TW/process/stable-kernel-rules.rst`, with
-**208 insertions and 48 deletions**. No functions change. |
-| 2.2 Hunks | The first Git hunk changes the term used for “original
-document” in the contact paragraph. The second adds a translator credit
-and replaces the Linux 2.6-era body. It updates eligibility, submission
-and security procedures, tag examples, review and release-candidate
-handling, repository locations, and review committee wording. |
-| 2.3 Mechanism | Documentation drift. The old page gives one general
-submission instruction. The replacement explains when each of the three
-routes applies and what information a contributor must supply. |
-| 2.4 Quality | The procedures, addresses, examples, and tree URLs agree
-with the local English source. The change is large for a stable patch,
-but its scope is one translated page. The relevant regression risks are
-inaccurate instructions and broken documentation links. |
+**Step 1.2 (tags).**
+- Reported-by and Tested-by: Minseo Kim.
+- Closes: a lore link to the KASAN bug report.
+- Author: Alan Stern. Committed by Greg Kroah-Hartman.
+- Link: patch.msgid.link/c06cb937-....
+- There is no Fixes: tag and no Cc: stable, which is expected for
+  candidates under review.
 
-### Phase 3. Git history
+**Step 1.3 (body).** The author says gadgetfs AIO has had races and
+locking problems since AIO support was first added. The fix tracks
+submit/complete state and cancel state under a new `aio_lock` spinlock.
+It takes local copies of fields whose owning struct can be freed early.
+It moves `usb_ep_dequeue()` out of the cancel callback into a work item,
+because a synchronous giveback there deadlocks on the aio context lock.
+All races the reporter found and all the lockdep violations are fixed.
 
-| Record: step | Finding |
-|---|---|
-| 3.1 Blame | `390f915a12a66` introduced the translation with both the
-Linux 2.6 wording and the direct-email instruction. It first appeared in
-the v5.15 release cycle. Blame still attributes the submission
-instruction at local line 44 to that commit. |
-| 3.2 Origin reference | There is no `Fixes:` target. I checked the
-cited `10466b17af65` separately. It corrects *sent* to *send* in English
-and is an ancestor of `HEAD`. The English file at that commit and at
-`HEAD` has the same blob ID, `edf90bbe30f43`. |
-| 3.3 Related history | Local translation history contains the original
-addition and three updates, most recently `335bbdf01d255`. Meanwhile,
-English commits `88d99e8701431`, `bb12799503d75`, and `af3e4a5ab9a01`
-updated the review cycle, unpublished-fix tagging, and automation opt-
-out respectively. Those instructions are present in the local English
-guide. |
-| 3.4 Author | Local `MAINTAINERS` lists both author Chen-Yu Yeh and
-reviewer Weijie Yuan as Traditional Chinese documentation maintainers.
-The author also updated neighboring process guides, including `coding-
-style.rst` and `email-clients.rst`. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:27795) |
-| 3.5 Prerequisites | Patch 8 belongs to a translation series, but it
-needs no sibling patch here. Its include and English cross-reference
-targets already exist, and it defines its three new option labels
-itself. |
+**Step 1.4.** This is an explicit bug fix, not a disguised one.
 
-### Phase 4. Mailing-list research
+## Phase 2: Diff analysis
 
-| Record: step | Finding |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the patch ID to **v3,
-patch 8/16**. It found v1, v2, and v3. Weijie reviewed patch 8 in v2.
-The v3 range-diff shows trailer changes only for this patch, and Weijie
-subsequently confirmed that the v2 concerns had been resolved. I found
-no patch-specific NAK or stable nomination in the retrieved discussion.
-[Original submission](https://lore.kernel.org/linux-
-doc/20260806181949.65648-9-chenyou910331@gmail.com/) · [v2
-review](https://lore.kernel.org/linux-doc/anNiwt5jL-tYUeNs@wyuan.org/) ·
-[v3 review follow-up](https://lore.kernel.org/linux-
-doc/anx4SPAL0Yx13xk5@wyuan.org/) |
-| 4.2 Recipients | `b4 dig -w` confirmed that the patch went to Jonathan
-Corbet and Alex Shi, with Dongliang Mu, Yanteng Si, Weijie Yuan, Hu
-Haowen, the author, `linux-doc`, and `linux-kernel` copied. [Archived
-patch headers](https://lists.openwall.net/linux-kernel/2026/08/06/2015)
-|
-| 4.3 Bug report | The commit has no `Reported-by:` or `Link:` trailer.
-I found no individual report of a misdirected submission. The
-discrepancy is directly verifiable in the two local guides. |
-| 4.4 Series | The cover letter describes a document-by-document update
-and reports manual review against English plus a translation build
-without new warnings. Dongliang raised a delivery issue with patch 16,
-the glossary. Patch 8 has no reference to that glossary. [Series cover
-letter](https://lists.openwall.net/linux-kernel/2026/08/06/2004) ·
-[Delivery discussion](https://lists.openwall.net/linux-
-kernel/2026/08/07/86) |
-| 4.5 Stable-list history | An exact-subject search of the stable
-archive returned no results. I found no separate stable nomination or
-objection. Discussion under a different subject remains unverified. |
+**Step 2.1 (scope).** One file, +151/−33.
+- New: the `aio_lock` spinlock, two state enums, and
+  `ep_unlink_worker()`.
+- Rewritten: `ep_aio_cancel()`, `ep_aio_complete()`, `ep_aio()`.
+- Small change in `ep_user_copy_worker()`.
 
-### Phase 5. Semantic impact
+It is a single-file fix confined to the AIO path.
 
-| Record: step | Finding |
-|---|---|
-| 5.1 Functions | None. The diff changes reStructuredText prose,
-examples, and cross-references. |
-| 5.2 Callers | The documentation entry point is the existing Taiwanese
-process index, which already includes `stable-kernel-rules`. [Process
-index](/home/sasha/linux-
-cve/Documentation/translations/zh_TW/process/index.rst:49) |
-| 5.3 Callees | The page includes the existing Taiwanese disclaimer and
-links to the English stable rules, patch-submission guide, and security
-guide. All three English links and all three translated option links
-resolve in the rendered HTML. |
-| 5.4 Reachability | A reader can navigate from the Taiwanese
-documentation index through the process index to this page. The change
-has no syscall, boot, interrupt, or device execution path. [Taiwanese
-documentation index](/home/sasha/linux-
-cve/Documentation/translations/zh_TW/index.rst:31) |
-| 5.5 Similar patterns | The local Simplified Chinese counterpart also
-retains the Linux 2.6 wording and the direct-email instruction. It is
-outside this candidate’s diff and is not a prerequisite. [Sibling
-translation](/home/sasha/linux-
-cve/Documentation/translations/zh_CN/process/stable-kernel-rules.rst:20)
-|
+**Step 2.2 (before and after).**
+- **`ep_aio_cancel()`:**
+  - Before: it read `iocb->private` and `priv->epdata` with no lock that
+    `ep_aio_complete()` also took, then called `usb_ep_dequeue()`.
+    Meanwhile `ep_aio_complete()` could free `priv` before it cleared
+    `iocb->private`, giving either a NULL dereference or a use-after-
+    free.
+  - After: it checks `priv` and its state under `aio_lock`, and runs the
+    dequeue from a work item.
+- **`ep_aio_complete()`:** it now clears `iocb->private` under
+  `aio_lock` first. It frees `req`, `epdata` and `priv` only when no
+  unlink is in flight; otherwise the unlink worker frees them.
+- **`ep_aio()`:** it calls `kiocb_set_cancel_fn()` and `usb_ep_queue()`
+  outside `dev->lock`, with `udc_usage` raised so unbind waits. It
+  handles a cancel that arrives during submission by re-issuing it.
 
-### Phase 6. Applicability to the checkout
+**Step 2.3 (bug type).** Race causing use-after-free and NULL
+dereference, plus a deadlock caused by lock ordering. I confirmed the
+deadlock in this tree:
+1. `io_cancel()` and `free_ioctx_users()` call `->ki_cancel` while
+   holding `ctx->ctx_lock` with IRQs off (`fs/aio.c:715-723` and
+   `2263-2269`).
+2. The old cancel callback calls `usb_ep_dequeue()`. In
+   `dummy_dequeue()` that gives the request back synchronously
+   (`dummy_hcd.c:812`).
+3. The giveback calls `ep_aio_complete()`, which calls `ki_complete`,
+   which is `aio_complete_rw()`.
+4. `aio_complete_rw()` calls `aio_remove_iocb()`, which takes `ctx_lock`
+   again (`fs/aio.c:1550`). That is a self-deadlock with IRQs off.
 
-| Record: step | Finding |
-|---|---|
-| 6.1 Defect present | `git describe HEAD` returned `v7.3.6`. Its
-Taiwanese page is byte-for-byte the candidate’s preimage, blob
-`2f8f064f86294`. The obsolete instructions are present in this checkout.
-|
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check
---verbose` succeeded on the candidate diff. A standalone render using
-this checkout’s documentation dependencies also succeeded. No backport
-edits are needed. |
-| 6.3 Existing fixes | The local file history and exact preimage match
-establish that none of the previous translation updates supplied the
-missing procedure. |
+**Step 2.4 (quality).** The state machine is careful and was exercised
+extensively by the reporter over about three months under KASAN and
+lockdep.
 
-### Phase 7. Subsystem context
+Risk is moderate because of the size. One detail worth noting:
+`ep_aio_complete()` reads `priv->epdata` after queueing `copy_work`. The
+resulting code is identical to mainline, so this tree would get no extra
+residual risk.
 
-| Record: step | Finding |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** in kernel-runtime terms. The affected
-subsystem is Traditional Chinese process documentation. Its audience
-includes contributors preparing stable submissions. |
-| 7.2 Activity | The latest 20 commits touching
-`Documentation/translations/zh_TW/` include terminology, link, and
-formatting fixes. This particular guide has only four commits in local
-history and retains its original submission instruction. |
+## Phase 3: Git history
 
-### Phase 8. Impact and risk
+**Step 3.1 (blame).** Most of `ep_aio_cancel()` and `ep_aio_complete()`
+is from ^1da177e4c3f41 (v2.6.12-rc2, 2005). The bug is present in every
+stable tree, including this one.
 
-| Record: step | Finding |
-|---|---|
-| 8.1 Population | Readers using the Taiwanese Mandarin stable-
-submission guide. The change is independent of hardware and kernel
-configuration. |
-| 8.2 Trigger | Opening the existing guide exposes the stale
-instructions. No privileges or special conditions are required. How many
-readers acted on them is unknown. |
-| 8.3 Severity | **LOW** for kernel operation. The demonstrated failure
-is incomplete contributor guidance. No crash, data loss, or actual
-disclosure was reported. |
-| 8.4 Trade-off | **Meaningful benefit for the affected readers, low
-backport risk.** The preferred upstream-tag workflow, the information
-needed to request a pickup, and the procedure for an adjusted patch all
-match v7.3.6’s English rules. Maintainer review and a successful render
-address the main risks of a translation update. |
+**Step 3.2 (Fixes target).** None. This is a long-standing bug.
 
-### Phase 9. Stable decision
+**Step 3.3 (related commits).** This is patch 1/3 of a series.
+- 2/3 is 6f41c4ff394f5, which adds `is_read`. It is an independent fix:
+  AIO reads through `ITER_UBUF` have `to_free == NULL` (confirmed in
+  `dup_iter()` in this tree), so their data is never copied back to
+  userspace.
+- 3/3 is dfb7052396e35, which adds a dedicated workqueue so module
+  unload waits for work items. It depends on 1/3.
+- The dummy_hcd companion b263ff9b0fc5c is already in this tree.
 
-**Record: 9.1 — Evidence.** The case for backporting rests on a
-demonstrably obsolete instruction, an exact English-source match, review
-by a listed translation maintainer, a clean application, and a
-successful documentation build. The counterweights are the patch’s size
-and its lack of runtime impact. The number of affected readers and any
-differently titled stable-list discussion remain unknown. Neither is
-needed to establish the documentation defect.
+**Step 3.4 (author).** Alan Stern is the long-time USB core and gadget
+reviewer.
 
-**Record: 9.2 — Criteria.** [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9)
+**Step 3.5 (dependencies).** The patch applies on its own. 2/3 and 3/3
+are not required for 1/3 to be correct.
 
-| Criterion | Result | Evidence |
+## Phase 4: Mailing list
+
+**Step 4.1.**
+- `b4 dig` failed on the patch-id search ("Server returned an error").
+  Its author+subject fallback found the series (v1 1/3 at
+  patch.msgid.link/c06cb937-...).
+- `b4 dig -a` showed only v1; the applied version is v1.
+- I fetched the thread with lei: three patch messages, no replies, no
+  objections or NAKs.
+
+**Step 4.2 (reviewers).** None appear in the thread. I did not run `b4
+dig -w`. Greg applied the series.
+
+**Step 4.3 (bug report).** "[BUG] usb: gadgetfs: KASAN null-ptr-deref
+and intermittent UAF in ep_aio_cancel()", reported on v7.2-rc1, with the
+stack running from `io_cancel` into `ep_aio_cancel`. It is a 45-message
+thread with Alan, including about two months of reproduction and testing
+with each patch. Andrey Konovalov also took part.
+
+**Step 4.4.** The series context is as in Step 3.3. The final thread
+messages confirm the fixes work, with dummy_hcd plus the gadgetfs
+patches.
+
+**Step 4.5.** Grepping both mbox files for "stable" or "backport" found
+nothing; there is no stable-specific discussion.
+
+## Phase 5: Code reach
+
+**Steps 5.1–5.4 (functions and callers).**
+- `ep_aio()` is called from `ep_read_iter()` and `ep_write_iter()`
+  (lines 635 and 697) for async kiocbs submitted through `io_submit`.
+- `ep_aio_cancel()` is reached from the `io_cancel(2)` syscall, and from
+  `free_ioctx_users()` on `io_destroy` or process exit with AIO still
+  outstanding.
+- `ep_aio_complete()` runs from UDC giveback, usually in IRQ context.
+
+The bug is reachable from userspace by any process that can open
+gadgetfs endpoint files, which in practice usually means root or the
+gadget daemon.
+
+**Step 5.5.** There are no other instances of this pattern in the file.
+
+## Phase 6: This tree
+
+**Step 6.1.** The tree is v7.3.6. The pre-image code exists here
+unchanged. The only differences between 4ea75eeaf4e55^ and HEAD in this
+file are the `__GFP_NOWARN` and `get_dev` stable backports, which are
+unrelated.
+
+**Step 6.2.** `git apply --check` passes cleanly. The
+`kiocb_set_cancel_fn()` and `ki_cancel` aio API is the same as in
+mainline.
+
+**Step 6.3.** None of 4ea75eeaf4e55, 6f41c4ff394f5 or dfb7052396e35 is
+in HEAD, and mainline has no follow-up commit citing 4ea75eeaf4e55.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** USB gadget, legacy gadgetfs. It is peripheral but used on
+embedded and Android-style gadget setups.
+
+**Step 7.2.** Moderately active; several recent fixes in this file have
+been backported to stable.
+
+## Phase 8: Impact
+
+**Step 8.1.** Affects systems that use gadgetfs with AIO
+(`CONFIG_USB_GADGETFS`).
+
+**Step 8.2.** Triggered by AIO cancel or io_destroy racing with
+completion, or simply cancelling an in-flight AIO write. The reporter
+reproduced it repeatedly. It needs access to gadgetfs files.
+
+**Step 8.3.** Severity is HIGH to CRITICAL: NULL dereference or use-
+after-free oops, and a hard self-deadlock with IRQs off.
+
+**Step 8.4.** Benefit is high for gadgetfs users. Risk is moderate given
+the ~180 changed lines, but it is confined to the AIO path, heavily
+tested, and has been in mainline since v7.4-rc1 with no reported
+regressions.
+
+## Phase 9: Synthesis
+
+**Step 9.1 (evidence).**
+- For: a KASAN-confirmed use-after-free and NULL dereference reachable
+  from a syscall; a self-deadlock I confirmed in this tree; a 20-year-
+  old bug; the reporter's Tested-by after long testing; a maintainer-
+  level author; a clean apply; no follow-up fixes needed.
+- Against: the diff is fairly large; the hardware and config base is
+  niche.
+- Unresolved: no explicit reviewer acks are on list.
+
+**Step 9.2 (stable rules).**
+
+| # | Criterion | Result |
 |---|---|---|
-| Obviously correct and tested | **PASS** | Compared with the exact
-English baseline, maintainer-reviewed, author-reported translation
-build, and independently rendered locally. |
-| Fixes a real user-facing bug | **PASS** | The local translation omits
-the preferred submission route and the distinction between a pickup
-request and an adjusted backport. |
-| Fixes an important runtime issue | **FAIL** | Severity is low. The
-defect affects documentation. |
-| Small and contained | **FAIL** | Contained to one page, but 208
-additions alone exceed the documented 100-line limit. |
-| No new features or APIs | **PASS** | Only an existing translated
-`.rst` file changes. |
-| Applies to this tree | **PASS** | Exact preimage match and successful
-`git apply --check`. |
+| 1 | Obviously correct and tested | PASS: thoroughly tested by the
+reporter, matches mainline |
+| 2 | Fixes a real bug | PASS: reproduced KASAN reports |
+| 3 | Important issue | PASS: use-after-free, oops, deadlock |
+| 4 | Small and contained | PASS, borderline: one file, AIO path only |
+| 5 | No new features or APIs | PASS |
+| 6 | Applies to this tree | PASS: clean |
 
-**Record: 9.3 — Exception.** This qualifies under the requested
-**documentation-fix exception**. It corrects instructions that
-contributors can act on, including which submission route to use and
-where to find the patch queues.
+**Step 9.3.** No exception category applies.
 
-**Record: 9.4 — Decision rationale.** The documentation exception
-outweighs the size objection here. The larger diff restores sections
-that already exist in the authoritative guide shipped in this checkout.
-The patch can be taken independently.
+**Step 9.4 (decision).** Backport. Companions 6f41c4ff394f5 (AIO reads
+with a single buffer lose their data) and dfb7052396e35 (work items can
+outlive module unload) are worth taking alongside it as separate
+candidates.
 
-### Verification
-
-- **Phase 1.** Matched the supplied subject and blob IDs to
-  `41f9ea679839`. Read its full message and trailers with `git show`.
-  The checkout-specific project memory directory had no `memory/` index.
-- **Phase 2.** Inspected the full diff, both document texts, raw blob
-  IDs, and `--numstat`. Confirmed one file, two default-context Git
-  hunks, and `+208/−48`. `git show --check` passed.
-- **Phase 3.** Used line-range blame, path-limited file and author logs,
-  the introducing commit’s file contents, and `git merge-base --is-
-  ancestor`. Confirmed `390f915a12a66` is absent from v5.14 and present
-  in v5.15-rc1 and local `HEAD`. Inspected `10466b17af65`, verified its
-  ancestry, compared English blob IDs, and checked the local maintainer
-  entry.
-- **Phase 4.** Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes.
-  Inspected the saved 25-message v3 thread, the earlier review, and the
-  cover-letter range-diff. Some direct web requests failed and some `b4`
-  lookups returned HTTP 503. The retrieved mail verified the revision,
-  review, recipients, and reported build. Stable-list mailbox searches
-  returned “No results found” for this subject.
-- **Phase 5.** Inspected the Taiwanese indexes, disclaimer, candidate
-  references, English target labels, and sibling translation. Checked
-  the generated HTML links against their destination anchors.
-- **Phase 6.** Verified the release with `git describe HEAD` and the
-  Makefile. Compared the candidate preimage with `HEAD`, checked local
-  file history, and ran a read-only applicability check. A first
-  isolated render warned about an omitted English reference page. After
-  including that local page, a fresh `sphinx-build -E -W -b html`
-  completed with **zero warnings**. This was a focused build.
-- **Phase 7.** Inspected `MAINTAINERS` and the latest 20 path-limited
-  translation commits to establish ownership and activity.
-- **Phase 8.** Traced the documentation navigation and inspected the
-  complete changed-file list to establish readership and runtime scope.
-  Actual submission failures and reader counts remain unverified.
-- **Phase 9.** Compared those findings with the local eligibility and
-  size rules and the documentation exception specified for this review.
-  All verification commands finished.
+## Verification
+- [Phase 1] Read the full upstream message with `git show
+  4ea75eeaf4e55`; tags are as listed above.
+- [Phase 2] Compared the diff with the code in this tree (`sed -n
+  430,720p`). Confirmed the deadlock chain in `fs/aio.c` (lines 715-723,
+  2263-2269, 1550) and in `dummy_hcd.c:812`.
+- [Phase 3] `git blame`: the buggy lines come from ^1da177e4c3f41
+  (2005).
+- [Phase 3] `merge-base --is-ancestor`: none of the three series patches
+  is in HEAD. 4ea75eeaf4e55 is in v7.4-rc1.
+- [Phase 3] `git log --grep` on origin/master: nothing references
+  4ea75eeaf4e55, 6f41c4ff394f5 or dfb7052396e35.
+- [Phase 3] dummy_hcd companion b263ff9b0fc5c is present in HEAD.
+- [Phase 4] `b4 dig -a`: v1 only, 1/3 of a 3-patch series (patch-id
+  search failed; matched by author and subject). lei fetch: series
+  thread (3 messages, no replies); report thread (45 messages, testing
+  history, no stable mention).
+- [Phase 5] Callers checked in `inode.c` and `fs/aio.c`; the cancel
+  callback is reachable from `io_cancel` and `free_ioctx_users`.
+- [Phase 6] `git describe`: v7.3.6. `git apply --check` is clean. Diffed
+  4ea75eeaf4e55^ against HEAD for this file (only unrelated hunks).
+  `kiocb_set_cancel_fn` matches mainline. `dup_iter` returns NULL for
+  UBUF, confirming the separate is_read bug.
+- UNVERIFIED: I did not compile the patched file here. The pre-image is
+  byte-identical in the touched hunks and the patch applies without
+  fuzz, so build risk is minimal.
+- UNVERIFIED: I did not run `b4 dig -w`, so the full Cc list on the
+  submission is unchecked.
 
 **YES**
 
- .../zh_TW/process/stable-kernel-rules.rst     | 256 ++++++++++++++----
- 1 file changed, 208 insertions(+), 48 deletions(-)
+ drivers/usb/gadget/legacy/inode.c | 184 ++++++++++++++++++++++++------
+ 1 file changed, 151 insertions(+), 33 deletions(-)
 
-diff --git a/Documentation/translations/zh_TW/process/stable-kernel-rules.rst b/Documentation/translations/zh_TW/process/stable-kernel-rules.rst
-index 2f8f064f86294..7d286ad54f2ea 100644
---- a/Documentation/translations/zh_TW/process/stable-kernel-rules.rst
-+++ b/Documentation/translations/zh_TW/process/stable-kernel-rules.rst
-@@ -6,7 +6,7 @@
+diff --git a/drivers/usb/gadget/legacy/inode.c b/drivers/usb/gadget/legacy/inode.c
+index 716c873233b28..46261bf4d0a07 100644
+--- a/drivers/usb/gadget/legacy/inode.c
++++ b/drivers/usb/gadget/legacy/inode.c
+@@ -236,6 +236,8 @@ static void put_ep (struct ep_data *data)
+ static const char *CHIP;
+ static DEFINE_MUTEX(sb_mutex);		/* Serialize superblock operations */
  
- :Original: :ref:`Documentation/process/stable-kernel-rules.rst <stable_kernel_rules>`
++static DEFINE_SPINLOCK(aio_lock);	/* Protect aio cancellation info */
++
+ /*----------------------------------------------------------------------*/
  
--如果想評論或更新本文的內容，請直接聯繫原文檔的維護者。如果你使用英文
-+如果想評論或更新本文的內容，請直接聯繫原文件的維護者。如果你使用英文
- 交流有困難的話，也可以向中文版維護者求助。如果本翻譯更新不及時或者翻
- 譯存在問題，請聯繫中文版維護者::
+ /* NOTE:  don't use dev_printk calls before binding to the gadget
+@@ -433,40 +435,104 @@ static long ep_ioctl(struct file *fd, unsigned code, unsigned long value)
  
-@@ -16,53 +16,213 @@
-             - 李陽  Li Yang <leoyang.li@nxp.com>
-             - Kangkai Yin <e12051@motorola.com>
-             - 胡皓文 Hu Haowen <2023002089@link.tyut.edu.cn>
-+            - 葉宸佑 Chen-Yu Yeh <chenyou910331@gmail.com>
+ /* ASYNCHRONOUS ENDPOINT I/O OPERATIONS (bulk/intr/iso) */
  
--所有你想知道的事情 - 關於linux穩定版發佈
--========================================
--
--關於Linux 2.6穩定版發佈，所有你想知道的事情。
--
--關於哪些類型的補丁可以被接收進入穩定版代碼樹，哪些不可以的規則：
------------------------------------------------------------------
--
--  - 必須是顯而易見的正確，並且經過測試的。
--  - 連同上下文，不能大於100行。
--  - 必須只修正一件事情。
--  - 必須修正了一個給大家帶來麻煩的真正的bug（不是“這也許是一個問題...”
--    那樣的東西）。
--  - 必須修正帶來如下後果的問題：編譯錯誤（對被標記爲CONFIG_BROKEN的例外），
--    內核崩潰，掛起，數據損壞，真正的安全問題，或者一些類似“哦，這不
--    好”的問題。簡短的說，就是一些致命的問題。
--  - 沒有“理論上的競爭條件”，除非能給出競爭條件如何被利用的解釋。
--  - 不能存在任何的“瑣碎的”修正（拼寫修正，去掉多餘空格之類的）。
--  - 必須被相關子系統的維護者接受。
--  - 必須遵循Documentation/translations/zh_CN/process/submitting-patches.rst裏的規則。
--
--向穩定版代碼樹提交補丁的過程：
--------------------------------
--
--  - 在確認了補丁符合以上的規則後，將補丁發送到stable@vger.kernel.org。
--  - 如果補丁被接受到隊列裏，發送者會收到一個ACK回覆，如果沒有被接受，收
--    到的是NAK回覆。回覆需要幾天的時間，這取決於開發者的時間安排。
--  - 被接受的補丁會被加到穩定版本隊列裏，等待其他開發者的審查。
--  - 安全方面的補丁不要發到這個列表，應該發送到security@kernel.org。
--
--審查週期：
------------
-+所有你想知道的事情 - 關於Linux -stable 版本發布
-+===============================================
++enum aio_req_state {
++	AIO_SUBMITTING,
++	AIO_RUNNING,
++	AIO_COMPLETED,
++	AIO_GIVEN_BACK,
++};
 +
-+關於哪些類型的補丁會被接收進入 "-stable" 樹、哪些不會被接收的規則：
++enum aio_cancel_state {
++	AIO_NOT_CANCELLED,
++	AIO_UNLINKING,
++	AIO_UNLINK_DONE,
++};
 +
-+- 該補丁或一個等效的修復必須已經存在於Linux主線（上游）。
-+- 它必須是顯而易見正確的，並且經過測試的。
-+- 連同上下文，它不能大於100行。
-+- 它必須遵循
-+  :ref:`Documentation/process/submitting-patches.rst <submittingpatches>`
-+  裡的規則。
-+- 它必須要麼修復一個困擾人們的真實的缺陷，要麼只是添加一個裝置ID。
-+  對於前者，詳細來說：
-+
-+  - 它修復的問題，像是oops、當機、資料損壞、真實的安全問題、硬體怪癖
-+    （hardware quirk）、建置錯誤（但不包括標記為CONFIG_BROKEN的東西），
-+    或者一些“喔，這可不好”之類的問題。
-+  - 發行版核心的使用者所報告的嚴重問題，如果修復的是顯著的效能或互動性
-+    問題，也可以被考慮。由於這些修復不那麼顯而易見，並且有較高的風險引入
-+    不易察覺的迴歸，它們應該只由發行版核心的維護者提交，並附上補充說明，
-+    給出指向bugzilla條目（如果存在）的連結，以及關於使用者可見影響的額外
-+    資訊。
-+  - 不接受“這可能是一個問題...”之類的東西，比如“理論上的競爭條件”，除非
-+    同時提供了缺陷如何被利用的解釋。
-+  - 不接受對使用者沒有好處的“瑣碎”修復（拼寫更改、空白清理等）。
-+
-+
-+向 -stable 樹提交補丁的流程
-+---------------------------
-+
-+.. note::
-+
-+   安全補丁不應（只）由 -stable 審查流程處理，而應遵循
-+   :ref:`Documentation/process/security-bugs.rst <securitybugs>`
-+   的流程。
-+
-+要向 -stable 樹提交更改，有三個選項：
-+
-+1. 在你隨後提交到主線的補丁的描述中，加上一個“stable標籤”。
-+2. 請求穩定版團隊撿取一個已經合併到主線的補丁。
-+3. 向穩定版團隊提交一個與已合併到主線的更改等效的補丁。
-+
-+以下小節更詳細地描述每個選項。
-+
-+:ref:`tw_option_1` 是 **強烈** 推薦的做法，它最簡單也最常見。
-+:ref:`tw_option_2` 主要用於提交時沒有考慮向後移植的更改。 :ref:`tw_option_3`
-+是前兩個選項之外的替代方案，用於已合併到主線的補丁需要調整才能套用到較舊系列
-+的情況（例如由於API變化）。
-+
-+使用選項2或3時，可以要求將你的更改包含到特定的穩定版系列中。這麼做時，要確保
-+該修復或等效修復適用於、已提交到、或已經存在於所有仍在維護的較新穩定版樹中。
-+這是為了防止使用者日後更新時可能遇到的迴歸，例如一個合併於5.19-rc1的修復被
-+向後移植到5.10.y，卻沒有移植到5.15.y。
-+
-+.. _tw_option_1:
-+
-+選項1
-+*****
-+
-+要讓你提交到主線的補丁之後被自動撿取到穩定版樹，請在簽署（sign-off）區加上
-+這個標籤::
-+
-+  Cc: stable@vger.kernel.org
-+
-+當修復未公開的漏洞時，請改用 ``Cc: stable@kernel.org``：它可以降低透過
-+'git send-email' 意外將修復公開的機會，因為發送到該地址的郵件不會被投遞到
-+任何地方。
-+
-+補丁合併到主線後，它將被套用到穩定版樹，而無需作者或子系統維護者再做任何
-+事情。
-+
-+要向穩定版團隊發送額外的指示，可使用shell風格的行內註解來傳遞任意的或預定義
-+的備註：
-+
-+* 指明揀選（cherry pick）所需的額外補丁前置條件::
-+
-+    Cc: <stable@vger.kernel.org> # 3.3.x: a1f84a3: sched: Check for idle
-+    Cc: <stable@vger.kernel.org> # 3.3.x: 1b9508f: sched: Rate-limit newidle
-+    Cc: <stable@vger.kernel.org> # 3.3.x: fd21073: sched: Fix affinity logic
-+    Cc: <stable@vger.kernel.org> # 3.3.x
-+    Signed-off-by: Ingo Molnar <mingo@elte.hu>
-+
-+  上面標籤序列的含義為::
-+
-+    git cherry-pick a1f84a3
-+    git cherry-pick 1b9508f
-+    git cherry-pick fd21073
-+    git cherry-pick <this commit>
-+
-+  注意，對於一個補丁系列，你不必把系列中已有的補丁列為前置條件。例如，如果
-+  你有如下補丁系列::
-+
-+    patch1
-+    patch2
-+
-+  其中patch2依賴patch1，如果你已經把patch1標記為穩定版收錄，就不必再把它列
-+  為patch2的前置條件。
-+
-+* 指出核心版本的前置條件::
-+
-+    Cc: <stable@vger.kernel.org> # 3.3.x
-+
-+  該標籤的含義為::
-+
-+    git cherry-pick <this commit>
-+
-+  對每個從指定版本開始的“-stable”樹執行。
-+
-+  注意，如果穩定版團隊可以從Fixes:標籤推導出適當的版本，則無需這樣標記。
-+
-+* 延遲補丁的撿取::
+ struct kiocb_priv {
+ 	struct usb_request	*req;
+ 	struct ep_data		*epdata;
++	struct usb_ep		*ep;
+ 	struct kiocb		*iocb;
+ 	struct mm_struct	*mm;
+-	struct work_struct	work;
++	struct work_struct	copy_work;
++	struct work_struct	unlink_work;
+ 	void			*buf;
+ 	struct iov_iter		to;
+ 	const void		*to_free;
+ 	unsigned		actual;
++	enum aio_req_state	req_state;
++	enum aio_cancel_state	cancel_state;
+ };
  
--  - 當穩定版的維護者決定開始一個審查週期，補丁將被髮送到審查委員會，以
--    及被補丁影響的領域的維護者（除非提交者就是該領域的維護者）並且抄送
--    到linux-kernel郵件列表。
--  - 審查委員會有48小時的時間，用來決定給該補丁回覆ACK還是NAK。
--  - 如果委員會中有成員拒絕這個補丁，或者linux-kernel列表上有人反對這個
--    補丁，並提出維護者和審查委員會之前沒有意識到的問題，補丁會從隊列中
--    丟棄。
--  - 在審查週期結束的時候，那些得到ACK回應的補丁將會被加入到最新的穩定版
--    發佈中，一個新的穩定版發佈就此產生。
--  - 安全性補丁將從內核安全小組那裏直接接收到穩定版代碼樹中，而不是通過
--    通常的審查週期。請聯繫內核安全小組以獲得關於這個過程的更多細節。
--
--審查委員會：
--------------
--  - 由一些自願承擔這項任務的內核開發者，和幾個非志願的組成。
-+    Cc: <stable@vger.kernel.org> # after -rc3
-+
-+* 指出已知的問題::
-+
-+    Cc: <stable@vger.kernel.org> # see patch description, needs adjustments for <= 6.3
-+
-+此外，stable標籤還有一種變體，可以讓穩定版團隊的向後移植工具（例如AUTOSEL
-+或尋找含有'Fixes:'標籤的提交的腳本）忽略一個更改::
-+
-+     Cc: <stable+noautosel@kernel.org> # reason goes here, and must be present
-+
-+.. _tw_option_2:
-+
-+選項2
-+*****
-+
-+如果補丁已經合併到主線，請發送一封電子郵件到stable@vger.kernel.org，內容
-+包含補丁的標題、提交ID、你認為它應該被套用的原因，以及你希望它被套用到哪些
-+核心版本。
-+
-+.. _tw_option_3:
-+
-+選項3
-+*****
-+
-+在確認補丁符合上述規則後，將補丁發送到stable@vger.kernel.org，並註明你希望
-+它被套用到的核心版本。這麼做時，你必須在你所提交補丁的更改日誌中註明上游的
-+提交ID，並在提交說明文字上方以單獨一行標註，像這樣::
-+
-+  commit <sha1> upstream.
-+
-+或者::
-+
-+  [ Upstream commit <sha1> ]
-+
-+如果提交的補丁與原始的上游補丁有出入（例如因為需要為較舊的API調整），則必須
-+在補丁描述中非常清楚地記錄並說明理由。
-+
-+
-+提交之後
-+--------
-+
-+當補丁被接受進入佇列後，發送者會收到一個ACK；如果補丁被拒絕，則會收到NAK。
-+這個回覆可能需要幾天時間，取決於穩定版團隊成員的日程安排。
-+
-+如果被接受，補丁將被加入 -stable 佇列，供其他開發人員和相關子系統維護者
-+審查。
-+
-+
-+審查週期
-+--------
-+
-+- 當 -stable 維護者決定進行審查週期時，補丁將被發送到審查委員會，以及補丁
-+  影響領域的維護者（除非提交者就是該領域的維護者），並抄送到linux-kernel
-+  郵件列表。
-+- 審查委員會有48小時的時間對補丁作出ACK或NAK。
-+- 如果補丁被委員會成員拒絕，或者linux-kernel列表上的成員反對這個補丁並提出
-+  了維護者和委員會成員沒有意識到的問題，補丁將從佇列中移除。
-+- 通過ACK的補丁將作為釋出候選（-rc）版本的一部分再次發布，以供開發人員和
-+  測試人員測試。
-+- 通常只會產生一個 -rc 版本，然而如果存在未解決的問題，某些補丁可能會被修改
-+  或移除，或者有額外的補丁進入佇列。此後會發布更多的 -rc 版本並加以測試，
-+  直到不再發現問題為止。
-+- 可以在郵件列表上發送帶有任何所需測試資訊的“Tested-by:”郵件來回覆 -rc
-+  版本。“Tested-by:”標籤將被收集並加入到發布提交中。
-+- 在審查週期結束時，新的 -stable 版本將被發布，其中包含所有排隊的、經過測試
-+  的補丁。
-+- 安全補丁將由核心安全團隊直接接受進入 -stable 樹，而不經過正常的審查週期。
-+  關於這一流程的更多細節，請聯繫核心安全團隊。
-+
-+
-+樹
-+--
-+
-+- 已完成版本和進行中版本的補丁佇列可以在以下位置找到：
-+
-+    https://git.kernel.org/pub/scm/linux/kernel/git/stable/stable-queue.git
-+
-+- 所有穩定版核心的最終定版並打上標籤的版本，可以在以下位置的每個版本各自的
-+  分支中找到：
-+
-+    https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
-+
-+- 所有穩定版核心版本的釋出候選版本可以在以下位置找到：
-+
-+    https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git/
-+
-+  .. warning::
-+     -stable-rc 樹是stable-queue樹在某個時間點的快照，會頻繁變動，因此會經常
-+     被rebase。它只應被用於測試目的（例如供CI系統使用）。
-+
-+
-+審查委員會
-+----------
+-static int ep_aio_cancel(struct kiocb *iocb)
++static void ep_unlink_worker(struct work_struct *work)
+ {
+-	struct kiocb_priv	*priv = iocb->private;
++	struct kiocb_priv	*priv;
++	struct usb_request	*req;
+ 	struct ep_data		*epdata;
+-	int			value;
++	struct usb_ep		*ep;
++	enum aio_req_state	req_state;
  
-+- 審查委員會由一些自願承擔這項任務的核心開發人員組成，還有幾位不是自願的。
+-	local_irq_disable();
++	priv = container_of(work, struct kiocb_priv, unlink_work);
++	req = priv->req;
+ 	epdata = priv->epdata;
+-	// spin_lock(&epdata->dev->lock);
+-	if (likely(epdata && epdata->ep && priv->req))
+-		value = usb_ep_dequeue (epdata->ep, priv->req);
+-	else
+-		value = -EINVAL;
+-	// spin_unlock(&epdata->dev->lock);
+-	local_irq_enable();
++	ep = priv->ep;
+ 
+-	return value;
++	usb_ep_dequeue(ep, req);
++
++	spin_lock_irq(&aio_lock);
++	req_state = priv->req_state;
++	priv->cancel_state = AIO_UNLINK_DONE;
++	spin_unlock_irq(&aio_lock);
++
++	/*
++	 * req and epdata are freed after unlinking and completion are both done.
++	 * priv is freed after unlinking and giveback are both done.
++	 */
++	if (req_state >= AIO_COMPLETED) {
++		/* priv may have been freed already, depending on req_state */
++		usb_ep_free_request(ep, req);
++		put_ep(epdata);
++		if (req_state == AIO_GIVEN_BACK)
++			kfree(priv);
++	}
++}
++
++static int ep_aio_cancel(struct kiocb *iocb)
++{
++	struct kiocb_priv	*priv;
++	unsigned long		flags;
++
++	spin_lock_irqsave(&aio_lock, flags);
++	priv = iocb->private;
++	if (!priv || priv->cancel_state != AIO_NOT_CANCELLED) {
++		spin_unlock_irqrestore(&aio_lock, flags);
++		return -EINVAL;		/* Already completed or cancelled */
++	}
++	if (priv->req_state == AIO_SUBMITTING) {
++		priv->cancel_state = AIO_UNLINK_DONE;
++		spin_unlock_irqrestore(&aio_lock, flags);
++		return 0;	/* ep_aio() will call us again if needed */
++	}
++
++	priv->cancel_state = AIO_UNLINKING;
++	spin_unlock_irqrestore(&aio_lock, flags);
++
++	/*
++	 * We are called with the aio core holding iocb's context lock.
++	 * usb_ep_dequeue() is allowed to run synchronously, calling the
++	 * completion handler ep_aio_complete() before it returns.
++	 * But ep_aio_complete() may call iocb->io_complete(), which
++	 * tries to acquire the context lock, leading to deadlock.
++	 * For this reason, do the dequeue operation in a work routine.
++	 */
++	INIT_WORK(&priv->unlink_work, ep_unlink_worker);
++	schedule_work(&priv->unlink_work);
++	return 0;
+ }
+ 
+ static void ep_user_copy_worker(struct work_struct *work)
+ {
+-	struct kiocb_priv *priv = container_of(work, struct kiocb_priv, work);
++	struct kiocb_priv *priv = container_of(work, struct kiocb_priv, copy_work);
+ 	struct mm_struct *mm = priv->mm;
+ 	struct kiocb *iocb = priv->iocb;
+ 	size_t ret;
+@@ -488,19 +554,25 @@ static void ep_user_copy_worker(struct work_struct *work)
+ 
+ 	kfree(priv->buf);
+ 	kfree(priv->to_free);
+-	kfree(priv);
++
++	spin_lock_irq(&aio_lock);
++	priv->req_state = AIO_GIVEN_BACK;
++	if (priv->cancel_state != AIO_UNLINKING)
++		kfree(priv);
++	spin_unlock_irq(&aio_lock);
+ }
+ 
+ static void ep_aio_complete(struct usb_ep *ep, struct usb_request *req)
+ {
+ 	struct kiocb		*iocb = req->context;
+ 	struct kiocb_priv	*priv = iocb->private;
+-	struct ep_data		*epdata = priv->epdata;
++	enum aio_req_state	new_req_state;
++	enum aio_cancel_state	cancel_state;
+ 
+-	/* lock against disconnect (and ideally, cancel) */
+-	spin_lock(&epdata->dev->lock);
+-	priv->req = NULL;
+-	priv->epdata = NULL;
++	/* Prevent future cancellation */
++	spin_lock(&aio_lock);
++	iocb->private = NULL;
++	spin_unlock(&aio_lock);
+ 
+ 	/* if this was a write or a read returning no data then we
+ 	 * don't need to copy anything to userspace, so we can
+@@ -510,25 +582,35 @@ static void ep_aio_complete(struct usb_ep *ep, struct usb_request *req)
+ 		mmdrop(priv->mm);
+ 		kfree(req->buf);
+ 		kfree(priv->to_free);
+-		kfree(priv);
+-		iocb->private = NULL;
+ 		iocb->ki_complete(iocb,
+ 				req->actual ? req->actual : (long)req->status);
++		new_req_state = AIO_GIVEN_BACK;
+ 	} else {
+ 		/* ep_copy_to_user() won't report both; we hide some faults */
+ 		if (unlikely(0 != req->status))
+-			DBG(epdata->dev, "%s fault %d len %d\n",
++			DBG(priv->epdata->dev, "%s fault %d len %d\n",
+ 				ep->name, req->status, req->actual);
+ 
+ 		priv->buf = req->buf;
+ 		priv->actual = req->actual;
+-		INIT_WORK(&priv->work, ep_user_copy_worker);
+-		schedule_work(&priv->work);
++		new_req_state = AIO_COMPLETED;
+ 	}
+ 
+-	usb_ep_free_request(ep, req);
+-	spin_unlock(&epdata->dev->lock);
+-	put_ep(epdata);
++	spin_lock(&aio_lock);
++	priv->req_state = new_req_state;
++	cancel_state = priv->cancel_state;
++	spin_unlock(&aio_lock);
++
++	if (new_req_state == AIO_COMPLETED) {
++		INIT_WORK(&priv->copy_work, ep_user_copy_worker);
++		schedule_work(&priv->copy_work);
++	}
++	if (cancel_state != AIO_UNLINKING) {
++		usb_ep_free_request(ep, req);
++		put_ep(priv->epdata);
++		if (new_req_state == AIO_GIVEN_BACK)
++			kfree(priv);
++	}
+ }
+ 
+ static ssize_t ep_aio(struct kiocb *iocb,
+@@ -539,11 +621,12 @@ static ssize_t ep_aio(struct kiocb *iocb,
+ {
+ 	struct usb_request *req;
+ 	ssize_t value;
++	struct usb_ep *ep;
++	bool need_unlink = false;
+ 
+ 	iocb->private = priv;
+ 	priv->iocb = iocb;
+ 
+-	kiocb_set_cancel_fn(iocb, ep_aio_cancel);
+ 	get_ep(epdata);
+ 	priv->epdata = epdata;
+ 	priv->actual = 0;
+@@ -555,10 +638,12 @@ static ssize_t ep_aio(struct kiocb *iocb,
+ 	 */
+ 	spin_lock_irq(&epdata->dev->lock);
+ 	value = -ENODEV;
+-	if (unlikely(epdata->ep == NULL))
++	ep = epdata->ep;
++	if (unlikely(ep == NULL))
+ 		goto fail;
++	priv->ep = ep;
+ 
+-	req = usb_ep_alloc_request(epdata->ep, GFP_ATOMIC);
++	req = usb_ep_alloc_request(ep, GFP_ATOMIC);
+ 	value = -ENOMEM;
+ 	if (unlikely(!req))
+ 		goto fail;
+@@ -568,12 +653,45 @@ static ssize_t ep_aio(struct kiocb *iocb,
+ 	req->length = len;
+ 	req->complete = ep_aio_complete;
+ 	req->context = iocb;
+-	value = usb_ep_queue(epdata->ep, req, GFP_ATOMIC);
++
++	priv->req_state = AIO_SUBMITTING;
++	priv->cancel_state = AIO_NOT_CANCELLED;
++
++	/* Not allowed to manipulate the aio context while holding dev->lock */
++	++epdata->dev->udc_usage;
++	spin_unlock_irq(&epdata->dev->lock);
++
++	kiocb_set_cancel_fn(iocb, ep_aio_cancel);
++	value = usb_ep_queue(ep, req, GFP_KERNEL);
++
++	spin_lock_irq(&epdata->dev->lock);
++	--epdata->dev->udc_usage;
++
+ 	if (unlikely(0 != value)) {
+-		usb_ep_free_request(epdata->ep, req);
++		spin_lock(&aio_lock);
++		iocb->private = NULL;
++		spin_unlock(&aio_lock);
++
++		usb_ep_free_request(ep, req);
+ 		goto fail;
+ 	}
+ 	spin_unlock_irq(&epdata->dev->lock);
++
++	spin_lock_irq(&aio_lock);
++	if (iocb->private != NULL) {
++		priv->req_state = AIO_RUNNING;
++
++		/* Cancelled before or just after submission? */
++		if (priv->cancel_state == AIO_UNLINK_DONE) {
++			priv->cancel_state = AIO_NOT_CANCELLED;
++			need_unlink = true;
++		}
++	}			/* Otherwise already completed */
++	spin_unlock_irq(&aio_lock);
++
++	if (need_unlink)	/* Redo cancel that was too early */
++		ep_aio_cancel(iocb);
++
+ 	return -EIOCBQUEUED;
+ 
+ fail:
 -- 
 2.53.0
 
