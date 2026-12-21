@@ -1,56 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874150;
-	b=TIoc9CnTfcmbMk2iU7qgWMW4F1gtV7tFObyb/YAJINx6fQodcRq7nqwhMsfpiMuwfIRE
-	 6pMEyVic5zPDNSI1LE+8GXeaEWWLYJfaI4fEQAsNcBL9ECyxlhKiRzsd2UY/dkpA9oMTF
-	 NNqOx6oV8xEkBWvrRxvMZW3mdzGu4o9VQ6Jv8MlGGbdgvvSS51EVTB3R/iodiv9FABV8L
-	 1oUq77M5Z6bTufV+2yD0JVhrNLR1h5FZXYPYBcnl84WlDIGock44VVJfEKRs3fBmT2lYb
-	 gH8A5hdAy/Ki5n0j5pNQMpSe87+DpEo3Uh4ceqTa+Z/jD25fde9d/lUofGQii/iHjUw==
+	t=1797874152;
+	b=W64a6brxR6QzYO/9WuK4ahBezpncxmZML41CzqnOLlu81dmhQg3tcSHbBjDjTeVsRMk7
+	 TEaSrEb7qB1Pxkyzf/PnGYlatatF/Q2XxEe++udeSequBRZyqJ7iB+na0R3SSNw/5YrXG
+	 jzjK3b3P2VeV5H4UuHbIxkOFOCMf2XHN2Awh2GrM5Vd2MFkMcVpa0HiKCKUFLx+ZKAXIx
+	 ekbgnQFYnOfOGsWxKEp9qGdR8Wz4jvPG325ivcJbW9qOIY9VP59qC5jodj2eSiJ4SKTwZ
+	 TXxhv0bTvfdI9LTQNS9KpgMVpc1gKJVfK9CbFmOmLR4hp35do/bzzELehmCAIAdLQXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874150;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874152;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=NLU6XdUNsIkR7+JU+52zsy48l61C7nQnzsvS5vYw9sk=;
-	b=ABvq4ukuppdYY+IbgBuL9TheFm0uTPVAFyJ8V0VXWMBtzOyT60DO7WaQFT/ESbYk9Lx8
-	 53nxf3MW0980xxZNFTHYu1MbqFhShKzJy0eEPb6izKZqS+7P3frnetnADQYPN8467+6pY
-	 rWI5AKiWMJuQYrhrFSrDflfxGTk08zCkeKVvB7Frbj33/mgrqsqXw8K2v9Ed1US7AzPEt
-	 FuSAitA0MP//XhqdYR9+K+z9Qt1QMp2N7SLFb06W2xZcThukRA+WzQMPvjHb8Z0zRIJbG
-	 il7YohYaQCbWlycZROFyB3eQoouzdwpzh8s1YQrnI7bKuRdFdzOp4VHaWxBKzENZOtA==
+	bh=lIcKP7IH8kS7YUivcUho4b9BWcJKodefWQjo+pBrmcc=;
+	b=JjvKRaW1U4J2m47ZOYa8mBRvVAdceiNBcppG+d99isay7MYaQM57Y7tPC1oKvdPmu3Ei
+	 7j4MEY9Cd2DWNd3PTL11t+y3bfNEKbphk3Jps0imAXPs3eLxel88sapGutDW4kSdecgx6
+	 jpxKfNfxg5DzXEJfaqX9G/dagbLWtMmwoEw3ts3rbg4HB2sZxXyjgDdF6gEmUFaCHoOwY
+	 vXxW5X+9vdWA8flaARvuwO/kA8mMr8F8UfHWFPQehJjjTkGqGgGxaM4GLKhBZ5MEohLRX
+	 HbeVlNzNy3z8PxlO7+RPoZXwSDBWvyxU4lEKo56aXeAbaz5tNsAEkUJ2ueIqp7lM1dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FjQvWHXF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d54812mH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08F406093175;
-	Mon, 21 Dec 2026 17:29:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3722B6093EDD;
+	Mon, 21 Dec 2026 17:29:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FjQvWHXF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 182EA1F008B3;
-	Mon, 21 Dec 2026 17:29:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d54812mH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5B791F008B4;
+	Mon, 21 Dec 2026 17:29:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874149;
-	bh=NLU6XdUNsIkR7+JU+52zsy48l61C7nQnzsvS5vYw9sk=;
+	s=k20260515; t=1797874151;
+	bh=lIcKP7IH8kS7YUivcUho4b9BWcJKodefWQjo+pBrmcc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FjQvWHXF4YZ8aElJDicnnHFsL3bke+juNZbXtxES+IEEXvaiRX2i4oNe9jNIYUZU+
-	 lAtjCcpsefQA437R25yGCm0NxKjBDudx3JhLONxgCepmXhsKj5/ssLMLYZfdOj7Nwp
-	 6AsORceFWUOSgfuYaMATYbKvf4a2Ncu4wiJTPrlZqrN+EoWdvArOKk/NCLZ1xWFICf
-	 GYIjW5EriRZELNwQv0X0nCkbMzR0jG3xb3jMzemBpkzdn1GJFqXE/ZvhdQXmlDNfRZ
-	 mgvHbtjGYZsg03eXnsuwOIenGLhBPaEkL1aoSnt+cyKe4ng/ZlPbTJDBI4omi3ES6K
-	 Im2tF8s5LhA7w==
+	b=d54812mHLVEdBFfMq1v3ET0rmLhVl1tRthNheXge+zHos6miWGuPWWAe4O10qcgdQ
+	 3QpciAC3QSFugNrR5iWeAMdh/+zgY2g+QEwNXyeYYutG7ndTdTXHPK9vPCxgLEXaHt
+	 ZhsckwAWYS8fN7jEQFTfjlCftntDZISVbmifLrsrNRv8sMX20hBaEvMf6f2fYlf9ws
+	 7NBE3vdxuQTZdkV8kLBSArpwts5yjNj2Ev+70ccusDLpREZay55N4zOUQiINuBh77Z
+	 OiFdmCF5Hx0TbU96eppuxTsioV7CjTSJQsJoqWuzUIjCZCXNkGXpxAbR5A7mSiEwC0
+	 rk+fXeulG+eKA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Orgad Shaneh <orgads@gmail.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+Cc: Filipe Manana <fdmanana@suse.com>,
+	Alex <linuxkernel+co@alexs.space>,
+	Qu Wenruo <wqu@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-mips@vger.kernel.org,
+	clm@fb.com,
+	josef@toxicpanda.com,
+	linux-btrfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] MIPS: Octeon: offer the RedBoot parser when it is modular
-Date: Mon, 21 Dec 2026 11:57:00 -0500
-Message-ID: <20261221171316.1184659-505-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] btrfs: drop the link count of a subvolume inode when deleting the subvolume
+Date: Mon, 21 Dec 2026 11:57:01 -0500
+Message-ID: <20261221171316.1184659-506-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,267 +73,434 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Orgad Shaneh <orgads@gmail.com>
+From: Filipe Manana <fdmanana@suse.com>
 
-[ Upstream commit 17b0e14d7bb155299c7702dfe81973052001cadb ]
+[ Upstream commit 016bbc403305b3d5d61e5a1b543bd69dc7c813c3 ]
 
-The bootbus flash driver lists "RedBoot" among the partition parsers to
-try under "#ifdef CONFIG_MTD_REDBOOT_PARTS", so building that parser as
-a module drops it from the list and the partitions on such a chip are
-never found.
+When we delete a subvolume we don't drop the link count of the subvolume's
+inode. This is harmless in general, however if someone is holding an open
+file descriptor on the inode while and after the subvolume is deleted, the
+subvolume will still be listed by btrfs-progs.
 
-Use IS_ENABLED(), like the USB device-tree fixups in octeon-platform.c.
+Example reproducer:
 
-Untested - I have no board with RedBoot partitions; the change is by
-inspection, in the same family as the two above.
+  $ cat test.sh
+  #!/bin/bash
 
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Orgad Shaneh <orgads@gmail.com>
-Signed-off-by: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+  DEV=/dev/sdi
+  MNT=/mnt/sdi
+
+  mkfs.btrfs -f $DEV
+  mount $DEV $MNT
+
+  btrfs subvolume create $MNT/sv
+
+  echo "*** Setting up inotify ***"
+  inotifywait -m $MNT/sv &
+  sleep 1
+  echo "*** Setup done ***"
+
+  echo "*** Deleting subvolume ***"
+  btrfs subvolume delete $MNT/sv
+  echo "*** Subvolume deleted ***"
+
+  echo "*** Sleeping and syncing ***"
+  sleep 30
+  btrfs filesystem sync $MNT
+
+  echo "*** Listing subvolumes ***"
+  btrfs subvolume list -d $MNT
+
+  echo "*** Killing inotify and syncing ***"
+  kill %1
+  sleep 5
+  btrfs filesystem sync $MNT
+
+  echo "*** Listing subvolumes again ***"
+  btrfs subvolume list -d $MNT
+  echo "*** Done ***"
+
+  umount $MNT
+
+When running this, the first subvolume listing still shows the deleted
+subvolume and inotify does not report the subvolume as deleted:
+
+  $ ./test.sh
+  (...)
+  Create subvolume '/mnt/sdi/sv'
+  *** Setting up inotify ***
+  Setting up watches.
+  Watches established.
+  *** Setup done ***
+  *** Deleting subvolume ***
+  Delete subvolume 256 (no-commit): '/mnt/sdi/sv'
+  /mnt/sdi/sv/ OPEN,ISDIR
+  /mnt/sdi/sv/ CLOSE_NOWRITE,CLOSE,ISDIR
+  *** Subvolume deleted ***
+  *** Sleeping and syncing ***
+  *** Listing subvolumes ***
+  ID 256 gen 9 top level 0 path DELETED
+  *** Killing inotify and syncing ***
+  *** Listing subvolumes again ***
+  *** Done ***
+
+Fix this by dropping the subvolume's inode link count when we delete a
+subvolume.
+
+After this, running the reproducer gives us:
+
+  $ ./test.sh
+  (...)
+  Create subvolume '/mnt/sdi/sv'
+  *** Setting up inotify ***
+  Setting up watches.
+  Watches established.
+  *** Setup done ***
+  *** Deleting subvolume ***
+  Delete subvolume 256 (no-commit): '/mnt/sdi/sv'
+  /mnt/sdi/sv/ OPEN,ISDIR
+  /mnt/sdi/sv/ CLOSE_NOWRITE,CLOSE,ISDIR
+  /mnt/sdi/sv/ DELETE_SELF
+  *** Subvolume deleted ***
+  *** Sleeping and syncing ***
+  *** Listing subvolumes ***
+  *** Killing inotify and syncing ***
+  *** Listing subvolumes again ***
+  *** Done ***
+
+The subvolume is no longer listed after deleting it while inotifywait is
+running and inotifywait reports the deletion.
+
+Reported-by: Alex <linuxkernel+co@alexs.space>
+Link: https://lore.kernel.org/linux-btrfs/18e431317f832f21-26f56778@a-workstation/
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
+Reviewed-by: David Sterba <dsterba@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `17b0e14d7bb1` to the checked-out **Linux v7.3.6** tree. With
-`CONFIG_MTD_REDBOOT_PARTS=m`, the Octeon flash driver omits the name
-that tells MTD to look up or load the RedBoot parser. I reproduced the
-omission in a MIPS64 driver object and verified that the one-line patch
-restores the name. The patch applies cleanly. Hardware partition
-discovery remains untested.
-
-## Verification
+**Backport `016bbc403305` to the checked-out v7.3.6 tree.** A Syncthing
+user reported that deleting a watched Btrfs subvolume removed its name
+but left the subvolume pending cleanup until Syncthing released its
+watch. The local source has the same missing link-count update. Both
+hunks apply cleanly, and the author’s before-and-after test demonstrates
+that the watcher receives `DELETE_SELF` and the deleted subvolume clears
+while the watcher is still running. [User
+report](https://lore.kernel.org/linux-
+btrfs/18e431317f832f21-26f56778@a-workstation/) · [Final patch and test
+output](https://lore.kernel.org/linux-btrfs/1b1749d57e2b5be1c47b04937f5d
+7b9e2546c178.1793994629.git.fdmanana@suse.com/)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** The subsystem is `MIPS: Octeon` and the action verb is
-  “offer.” The stated intent is to let the bootbus flash driver try the
-  RedBoot parser when built as a module.
-- **1.2 Record:** `git show` confirmed three trailers: `Assisted-by:
-  Claude:claude-opus-5`, `Signed-off-by: Orgad Shaneh
-  <orgads@gmail.com>`, and `Signed-off-by: Thomas Bogendoerfer
-  <tsbogend@alpha.franken.de>`. There are no `Fixes`, `Reported-by`,
-  `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`, or stable `Cc`
-  trailers.
-- **1.3 Record:** The author describes missing flash partitions and
-  identifies the preprocessor guard as the cause. The message gives no
-  affected release or crash trace and explicitly says the author had no
-  board with RedBoot partitions. [Original submission](https://lkml.iu.e
-  du/hypermail/linux/kernel/2609.1/18190.html)
-- **1.4 Record:** This is an explicit configuration bug. The subject
-  says “offer,” but the body describes an existing parser that the
-  driver unintentionally omits.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `btrfs` is the subsystem. The verb is “drop.” The intent
+is to decrement the subvolume root inode’s link count when deletion
+succeeds. |
+| 1.2 Trailers | In order, `Reported-by: Alex
+<linuxkernel+co@alexs.space>`, `Link: https://lore.kernel.org/linux-
+btrfs/18e431317f832f21-26f56778@a-workstation/`, `Reviewed-by: Qu Wenruo
+<wqu@suse.com>`, `Signed-off-by: Filipe Manana <fdmanana@suse.com>`,
+`Reviewed-by: David Sterba <dsterba@suse.com>`, `Signed-off-by: David
+Sterba <dsterba@suse.com>`. No `Fixes`, `Tested-by`, `Acked-by`, or
+stable `Cc` trailer. |
+| 1.3 Body | Before the fix, `btrfs subvolume list -d` still showed
+`path DELETED` after a 30-second wait and a filesystem sync. The watch
+received open and close events but missed `DELETE_SELF`. After the fix,
+it received `DELETE_SELF` and the first listing was empty. The commit
+gives no kernel version. The linked report identifies a CachyOS 7.3.0
+build. |
+| 1.4 Hidden fix | The subject describes a bookkeeping operation. Its
+user-visible purpose is to deliver a missing deletion event and allow a
+watched subvolume to finish cleanup. The commit supplies output for both
+effects. |
 
-### Phase 2 — Diff and fix quality
+### Phase 2 — Diff
 
-- **2.1 Record:** `git show --numstat` reported one insertion and one
-  deletion in `arch/mips/cavium-octeon/flash_setup.c`. The sole hunk
-  changes the file-scope `part_probe_types[]` initializer. No function
-  changes. [Parser list](/home/sasha/linux-cve/arch/mips/cavium-
-  octeon/flash_setup.c:23)
-- **2.2 Record:** I compiled and ran the exact before-and-after
-  initializers with this tree’s Kconfig macros. All six results matched
-  the table below. [Kconfig macro definitions](/home/sasha/linux-
-  cve/include/linux/kconfig.h)
-
-  | RedBoot configuration | Before | After |
-  |---|---|---|
-  | `n` | `cmdlinepart` | `cmdlinepart` |
-  | `m` | `cmdlinepart` | `cmdlinepart`, `RedBoot` |
-  | `y` | `cmdlinepart`, `RedBoot` | `cmdlinepart`, `RedBoot` |
-
-- **2.3 Record:** This is a tristate logic error on the normal probe
-  path. Kconfig represents `m` with `CONFIG_MTD_REDBOOT_PARTS_MODULE`.
-  The old `#ifdef` misses it. `IS_ENABLED()` recognizes both enabled
-  states. [RedBoot Kconfig](/home/sasha/linux-
-  cve/drivers/mtd/parsers/Kconfig:153)
-- **2.4 Record:** The fix is minimal. The driver supplies a string and
-  acquires no link-time dependency on module code. The only additional
-  work is a RedBoot lookup and possible module load and flash scan when
-  `cmdlinepart` has yielded no partitions. [MTD parser
-  loop](/home/sasha/linux-cve/drivers/mtd/mtdpart.c:686)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `fs/btrfs/inode.c`, **9 additions, 0 removals**, two
+functions. |
+| 2.2 Hunk behavior | In `btrfs_delete_subvolume()`, the `!ret` path now
+calls `drop_nlink(inode)` immediately before `d_invalidate()`. In
+`btrfs_evict_inode()`, a root-directory inode with zero Btrfs root
+references takes the existing `out` cleanup path before per-inode
+truncation. |
+| 2.3 Mechanism | Btrfs already set the deleted tree’s root-reference
+count to zero, but left the VFS inode link count at one. The VFS tests
+`i_nlink == 0` **and** an empty dentry-alias list before sending the
+self-deletion event and clearing marks. A surviving inotify mark can pin
+the inode, delaying dead-root cleanup. [Btrfs
+deletion](/home/sasha/linux-cve/fs/btrfs/inode.c:4838) · [VFS
+notification condition](/home/sasha/linux-cve/fs/dcache.c:459) |
+| 2.4 Quality and risk | Both changes belong together. Dropping the last
+link makes the old positive-link eviction shortcut inapplicable. The
+second hunk preserves the appropriate cleanup for the deleted root,
+whose B-tree is dropped as a whole. Its checks cover both the root-
+directory object ID and zero root references. Both deletion callers hold
+the target inode lock. [Local eviction path](/home/sasha/linux-
+cve/fs/btrfs/inode.c:5623) · [Deleted-tree cleanup](/home/sasha/linux-
+cve/fs/btrfs/transaction.c:2701) |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** `git blame -L 22,29` traced the guard to David Daney’s
-  `5b3b16880f404`, which introduced the Octeon flash setup. The parser
-  was already tristate in that commit. Ancestry checks place the
-  introduction after v2.6.28 and in v2.6.29, and confirm the commit is
-  an ancestor of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` target to follow. Inspection of
-  the blame-identified commit independently confirmed both the original
-  guard and its use in partition discovery.
-- **3.3 Record:** Path-limited history shows that `5851becb5bae1`
-  converted MTD registration and `7f481716bc904` moved flash probing to
-  device tree. Both retained the guard. The candidate was submitted as
-  patch 2/2.
-- **3.4 Record:** Author-filtered MIPS history shows other Octeon
-  contributions from Orgad Shaneh, including the modular USB fix
-  `126f16e0a1b35`. `MAINTAINERS` identifies signatory Thomas
-  Bogendoerfer as the MIPS maintainer. [MIPS maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:18207)
-- **3.5 Record:** Patch 1/2, `f1dd1f0c8d595`, changes OHCI bounce-buffer
-  sizing in `dma-octeon.c`. Inspection of both diffs and the clean
-  application check confirm that the RedBoot change stands alone.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and origin | `76dda93c6ae2` introduced the destroy ioctl
+with the missing decrement and the positive-link eviction shortcut. It
+first reached v2.6.32, verified by release-tag ancestry and the original
+code. `f60a2364a4ee` later extracted the shared deletion helper. This
+dates the code defect. The directly verified runtime report is from
+7.3.0. |
+| 3.2 Fixes target | No `Fixes` trailer to follow. Inspection of
+`76dda93c6ae2` independently established the origin, and `git merge-base
+--is-ancestor` confirmed it is in local `HEAD`. |
+| 3.3 Related history | `a79a464d5675` made empty-subvolume `rmdir()`
+use this path. `3324d0547861` changed deletion locking and
+`b7b1167c3635` simplified eviction exits. The current bodies retain the
+defect. The recent file history showed no prerequisite in an adjacent
+patch. |
+| 3.4 Author | Filipe Manana is a regular Btrfs contributor. The path-
+limited author log includes inode, xattr, and other filesystem fixes.
+Local `MAINTAINERS` names reviewer David Sterba as Btrfs maintainer.
+[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:5675) |
+| 3.5 Dependencies | The local tree provides `drop_nlink()`,
+`btrfs_ino()`, `BTRFS_FIRST_FREE_OBJECTID`, `btrfs_root_refs()`, and the
+common eviction exit. The fix stands alone. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing lists
 
-- **4.1 Record:** `b4 dig -c 17b0e14d7bb1` matched the submission by
-  patch ID. `-a` found one revision, v1. I read the four-message series
-  with `-m`. Bogendoerfer replied that he applied the patch to `mips-
-  next`. The thread contains no objection, requested change, hardware
-  test, or stable nomination. [Original thread](https://patch.msgid.link
-  /20260915081828.25800-2-orgads@gmail.com) · [Maintainer
-  reply](https://lists.openwall.net/linux-kernel/2026/09/26/515)
-- **4.2 Record:** `b4 dig -w` identified Shaneh, Bogendoerfer, `linux-
-  mips@vger.kernel.org`, and `linux-kernel@vger.kernel.org` as the
-  original participants. The maintainer replied directly.
-- **4.3 Record:** The submission contains no separate bug report.
-  Subject and symptom searches found no independent report of this
-  configuration failure. The number of affected users is unverified.
-- **4.4 Record:** The thread confirms that the board observation in
-  patch 1/2 concerns USB. It supplies no hardware test evidence for
-  RedBoot.
-- **4.5 Record:** I found no stable-specific discussion in the retrieved
-  messages or indexed searches. Direct stable-archive requests returned
-  HTTP 403, including on retry, and the list-filtered archive query
-  returned HTTP 404. An exhaustive negative result is **unverified**.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` found v1, v2, and v3. V1 put the
+decrement in a helper also used by rename. V2 moved it into the ioctl
+after review identified a rename `BUG_ON()` concern. V3 put it in the
+shared deletion path to cover `rmdir()` and added the eviction guard. V3
+was the latest revision found. Its executable changes match the commit.
+A comment was reworded. [Revision notes](https://lore.kernel.org/linux-b
+trfs/1b1749d57e2b5be1c47b04937f5d7b9e2546c178.1793994629.git.fdmanana@su
+se.com/) |
+| 4.2 Recipients and reviewers | `b4 dig -w` identified
+`fdmanana@kernel.org` and `linux-btrfs@vger.kernel.org`. Qu Wenruo
+reviewed v3 and suggested a named helper for the root-directory
+predicate as a future cleanup. David Sterba’s review and sign-off appear
+in the commit. No outstanding objection appeared in the retrieved
+thread. [Qu’s review](https://lore.kernel.org/linux-
+btrfs/18b6b846-6af3-4c77-ad3e-4f203dc86fea@gmx.com/) |
+| 4.3 Bug report | One independent reporter, Alex, observed the problem
+with Syncthing and reproduced it with `inotifywait`. Alex reported
+missing `IN_DELETE_SELF` and `IN_IGNORED`, and the same behavior with
+`rmdir()` on an empty subvolume. Releasing the watch allowed cleanup.
+[Original report](https://lore.kernel.org/linux-
+btrfs/18e431317f832f21-26f56778@a-workstation/) |
+| 4.4 Series | Three revisions of one patch. Neither earlier revision
+needs to be applied. |
+| 4.5 Stable discussion | Searches of the stable archive by patch
+subject and by `subvolume` with `inotify` returned no matches. The
+retrieved review contained no stable nomination or stable-specific
+objection. |
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-- **5.1 Record:** Source inspection identified `part_probe_types[]` as
-  the sole changed object and `octeon_flash_probe()` as its sole
-  consumer. [Probe call site](/home/sasha/linux-cve/arch/mips/cavium-
-  octeon/flash_setup.c:113)
-- **5.2 Record:** `octeon_flash_init()` registers a platform driver
-  matching `cfi-flash`. The platform core invokes its `.probe` callback.
-  This puts the affected code on the device-binding path. [Driver
-  registration](/home/sasha/linux-cve/arch/mips/cavium-
-  octeon/flash_setup.c:122) · [Platform probe
-  dispatch](/home/sasha/linux-cve/drivers/base/platform.c:1507)
-- **5.3 Record:** After a successful CFI probe,
-  `mtd_device_parse_register()` passes the explicit list to
-  `parse_mtd_partitions()`. MTD looks up each named parser, calls
-  `request_module()` on a miss, and retries the lookup. The RedBoot
-  module registers `parse_redboot_partitions` and declares the exact
-  alias `RedBoot`. [MTD registration](/home/sasha/linux-
-  cve/drivers/mtd/mtdcore.c:1147) · [Parser lookup](/home/sasha/linux-
-  cve/drivers/mtd/mtdpart.c:705) · [RedBoot registration and
-  alias](/home/sasha/linux-cve/drivers/mtd/parsers/redboot.c:319)
-- **5.4 Record:** On success, RedBoot reads the flash image directory
-  and MTD registers its entries as child partitions. With the old
-  modular configuration and no command-line partitions, the Octeon
-  driver supplies zero fallback partitions, so MTD can register the
-  whole flash device alone. Users can observe the missing partition
-  names in `/proc/mtd` when procfs is enabled. [Partition
-  registration](/home/sasha/linux-cve/drivers/mtd/mtdpart.c:720) ·
-  [Whole-device fallback](/home/sasha/linux-
-  cve/drivers/mtd/mtdcore.c:1151) · [Procfs listing](/home/sasha/linux-
-  cve/drivers/mtd/mtdcore.c:2574)
-- **5.5 Record:** Nearby Octeon USB fixups use `IS_ENABLED()`. The
-  SA1100 flash driver also supplies `"RedBoot"` by name after
-  `"cmdlinepart"`. [Octeon USB precedent](/home/sasha/linux-
-  cve/arch/mips/cavium-octeon/octeon-platform.c:21) · [SA1100 parser
-  list](/home/sasha/linux-cve/drivers/mtd/maps/sa1100-flash.c:256)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `btrfs_delete_subvolume()` and `btrfs_evict_inode()`.
+|
+| 5.2 Callers | `btrfs_ioctl_snap_destroy()` and the empty-subvolume
+branch of `btrfs_rmdir()` call the deletion helper.
+`btrfs_evict_inode()` is the Btrfs `.evict_inode` callback invoked by
+VFS eviction. [Destroy ioctl](/home/sasha/linux-
+cve/fs/btrfs/ioctl.c:2451) · [Btrfs rmdir](/home/sasha/linux-
+cve/fs/btrfs/inode.c:4897) · [Eviction registration](/home/sasha/linux-
+cve/fs/btrfs/super.c:2535) |
+| 5.3 Callees | Deletion calls `btrfs_unlink_subvol()`, zeroes the
+tree’s root references, ends the transaction, invalidates the dentry,
+and prunes aliases. Ordinary zero-link eviction can call
+`btrfs_truncate_inode_items()`. The new guard takes the exit that still
+calls `btrfs_remove_delayed_node()` and `clear_inode()`. |
+| 5.4 Reachability | Both destroy ioctl variants and `rmdir()` reach the
+fix. On last-alias teardown, `dentry_unlink_inode()` checks the link
+count, then `fsnotify_inoderemove()` sends `FS_DELETE_SELF` and clears
+the marks. When the last inode leaves a zero-reference Btrfs root, Btrfs
+can queue that root for cleanup. A separately held directory descriptor
+can still delay last-alias teardown. The author’s demonstrated result is
+for an inotify watch. [fsnotify removal](/home/sasha/linux-
+cve/include/linux/fsnotify.h:310) · [Dead-root
+queuing](/home/sasha/linux-cve/fs/btrfs/inode.c:5865) |
+| 5.5 Similar paths | Ordinary `btrfs_unlink_inode()` already decrements
+the link count after successful unlink. Rename and exchange also use
+`btrfs_unlink_subvol()`, confirming the review concern about placing the
+decrement there. [Ordinary unlink](/home/sasha/linux-
+cve/fs/btrfs/inode.c:4497) · [Subvolume rename](/home/sasha/linux-
+cve/fs/btrfs/inode.c:8722) |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138e`. The local file contains the original guard at line
-  25, and its blob exactly matches the candidate’s parent. [Local
-  guard](/home/sasha/linux-cve/arch/mips/cavium-octeon/flash_setup.c:25)
-- **6.2 Record:** `git apply --check --index` passed. In an isolated
-  build, I cross-compiled the original and patched MIPS64 flash driver
-  with `CONFIG_MTD=y` and `CONFIG_MTD_REDBOOT_PARTS=m`. ELF inspection
-  found only `cmdlinepart` in the original parser strings and both names
-  in the patched object. The compiled parser object advertised
-  `alias=RedBoot`. Clang rejected the default CN63XX pass-1 erratum
-  assembler flag, so both builds used `CONFIG_CAVIUM_CN63XXP1=n`.
-- **6.3 Record:** File history, a path-limited RedBoot search, and
-  inspection of the actual local parser list found no equivalent fix.
-  The working-tree file was unchanged by the checks.
+| Step | Record: |
+|---|---|
+| 6.1 Affected checkout | `git describe HEAD` returned **v7.3.6**,
+commit `1a0388846138`. Its successful deletion path goes directly to
+`d_invalidate()` with the link count still positive. Its eviction
+function lacks the companion guard. [Deletion site](/home/sasha/linux-
+cve/fs/btrfs/inode.c:4888) · [Eviction site](/home/sasha/linux-
+cve/fs/btrfs/inode.c:5645) |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check
+--verbose` accepted both upstream hunks with a 15-line offset each,
+including with the supplied 20 lines of context. No edits are needed. |
+| 6.3 Equivalent fix | Inspection of both function bodies and the path-
+limited history found no equivalent fix. The local source file matched
+`HEAD`. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **PERIPHERAL**, by affected population. The change is
-  in the Cavium Octeon platform flash driver, built under `CONFIG_MTD`.
-  [Platform selection](/home/sasha/linux-
-  cve/arch/mips/Kbuild.platforms:10) · [Driver build
-  rule](/home/sasha/linux-cve/arch/mips/cavium-octeon/Makefile:18)
-- **7.2 Record:** The last 20 path-limited Octeon commits show ongoing
-  maintenance, including USB configuration fixes. The flash file’s
-  latest local change was a DT include update in 2023. Blame shows the
-  parser guard survived that work.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT**, filesystem-specific. Both changes are
+in Btrfs. The VFS and fsnotify code explain the effect but require no
+changes. |
+| 7.2 Activity | The latest 20 non-merge commits under `fs/btrfs`
+included recent inode, extent, qgroup, and deletion fixes. Blame and the
+original ioctl show that this particular omission is longstanding. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Affected users run this Octeon driver on CFI bootbus
-  flash, rely on a RedBoot partition table, and build the parser as a
-  module.
-- **8.2 Record:** The omission is deterministic at probe when
-  `cmdlinepart` supplies no partitions. The corrected path requires the
-  module to be loaded or available to load at probe time. The traced
-  trigger is device binding. No ordinary unprivileged syscall trigger
-  was identified.
-- **8.3 Record:** **HIGH functional impact for the affected
-  configuration.** The RedBoot-defined partitions are unavailable as
-  individual MTD devices. The evidence establishes loss of partition
-  access. A crash, boot failure, or data corruption is unverified.
-- **8.4 Record:** **High benefit for affected systems, low regression
-  risk.** The compiled configuration matrix isolates the change to `m`,
-  command-line partition precedence is preserved, and the driver uses
-  MTD’s existing module-loading path.
+| Step | Record: |
+|---|---|
+| 8.1 Affected population | Btrfs users deleting watched subvolumes,
+with a documented Syncthing case. The demonstrated configuration
+requires Btrfs and userspace inotify support. |
+| 8.2 Trigger and privileges | A watch persists across successful
+deletion of the subvolume root. No timing race was needed in either
+published account. An unprivileged user with sufficient directory
+permissions can use `rmdir()` on an empty subvolume. Unprivileged use of
+the destroy ioctl additionally requires `user_subvol_rm_allowed` and its
+permission checks. Frequency in deployed systems is unknown. [VFS
+permissions](/home/sasha/linux-cve/fs/namei.c:5493) · [Ioctl
+permissions](/home/sasha/linux-cve/fs/btrfs/ioctl.c:2406) |
+| 8.3 Severity | **MEDIUM.** The watcher misses the deletion event, and
+the deleted subvolume can remain pending cleanup for the lifetime of the
+watch. The evidence establishes a filesystem lifecycle defect. Neither
+the report nor the test describes a crash, corruption, or security
+impact. |
+| 8.4 Trade-off | **Moderate benefit, low regression risk.** The fix
+restores observable behavior for a real workload. The decrement is
+confined to successful deletion, and the companion guard preserves
+whole-tree cleanup. The principal risk identified in review,
+decrementing a still-live subvolume during rename, was addressed before
+the final revision. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting includes a reproduced
-  configuration defect, a verified module alias and lookup path, a clean
-  application, and a successful target-object build. The principal
-  limitation is the absence of an end-to-end test on RedBoot-equipped
-  Octeon hardware. Deployment prevalence and exhaustive stable-list
-  history are also unverified.
-- **9.2 Record:** Applying the six requested criteria to this checkout
-  gives the following results. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+**9.1 Record:** The case for backporting is the matching defect in
+v7.3.6, an independent application-level report, the author’s before-
+and-after test, subsystem review, and a clean application of both hunks.
+The limiting factors are the filesystem-specific scope and the lack of a
+local runtime test. The available evidence does not establish how many
+installations are affected.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Six initializer tests and
-  before/after MIPS64 object checks verify the changed behavior.
-  Hardware discovery remains untested. |
-  | Fixes a real user-visible bug | PASS | The old driver cannot select
-  the modular parser, even if it is already loaded. |
-  | Important issue | PASS | Affected systems lose individual partition
-  devices for their RedBoot layout. |
-  | Small and contained | PASS | One guard in one driver, `+1/−1`. |
-  | No new feature or API | PASS | Uses the existing parser, alias, and
-  MTD interface. |
-  | Applies to this tree | PASS | Exact parent blob match, clean patch
-  check, successful patched-object build. |
+**9.2 Record:** The local stable rules accept a demonstrated bug that
+bothers users. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
 
-- **9.3 Record:** No exception is needed. This is a functional fix for
-  an existing driver configuration.
-- **9.4 Record:** The verified loss of partition discovery and the
-  narrow, tested correction justify backporting the commit to v7.3.6.
+| Criterion | Result |
+|---|---|
+| 1. Obviously correct and tested | **PASS.** The local VFS predicate
+explains the failure. The author demonstrated the corrected event and
+completed cleanup. |
+| 2. Real user-facing bug | **PASS.** Independently reported with
+Syncthing and reproduced with `inotifywait`. |
+| 3. Important issue | **PASS.** A persistent watch can prevent deleted-
+subvolume cleanup and deprive the watcher of its deletion event. |
+| 4. Small and contained | **PASS.** Nine additions in two functions in
+one file. |
+| 5. No new feature or API | **PASS.** Uses existing inode accounting,
+notification, and cleanup interfaces. |
+| 6. Applies to this tree | **PASS.** Both hunks passed the local
+applicability check without adjustment. |
+
+**9.3 Record:** No exception category applies. This qualifies as a
+filesystem correctness fix.
+
+**9.4 Record:** Take the complete two-hunk commit for v7.3.6. The
+eviction guard is part of the fix.
+
+### Verification
+
+- **Phase 1.** Located the exact non-merge commit in `origin/master`,
+  read its full message and trailers, and matched its before/after blob
+  IDs to the supplied diff. The older local `master` lookup had returned
+  no candidate.
+- **Phase 2.** Inspected the full upstream diff, `--numstat`, and both
+  local function bodies. Confirmed nine additions, the success
+  condition, the two-part eviction predicate, and common cleanup. `git
+  diff --check` passed.
+- **Phase 3.** Ran bounded blame on both changed regions, inspected the
+  original destroy ioctl and historical VFS link-count check, and tested
+  release-tag and `HEAD` ancestry. Checked path-limited file, function,
+  and author history plus `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Direct WebFetch
+  failed and direct HTTP GET returned 403. Recovered and read the patch
+  and report threads through `b4` and `lei`. Compared v3 against the
+  commit after their patch IDs differed and verified the sole changed
+  addition was comment wording. Confirmed the stable archive returned
+  “No results found” for the targeted searches and returned messages for
+  a control query.
+- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
+  direct source reads to trace ioctl dispatch, `rmdir`, inode locking,
+  dentry teardown, mark pinning and removal, VFS eviction, and Btrfs
+  dead-root cleanup. An initial search included a nonexistent
+  `fs/notify/inode_mark.c` path. The relevant implementation was
+  verified in `fs/notify/mark.c` and `fs/notify/fsnotify.c`.
+- **Phase 6.** Verified the tag, `HEAD`, Makefile version, candidate
+  ancestry, clean target file, and absence of both changes. Ran read-
+  only application checks at standard and 20-line context. Both passed.
+- **Phase 7.** Checked subsystem ownership, filesystem scope, and the
+  latest 20 non-merge Btrfs commits in this tree.
+- **Phase 8.** Checked Btrfs and inotify configuration, ioctl privilege
+  and mount-option checks, and VFS `rmdir()` permissions. The severity
+  assessment uses the observed missing events and delayed cleanup.
+- **Phase 9.** Read the checkout’s stable rules and checked all six
+  criteria. **Unverified locally:** no patched runtime or build test was
+  performed. The workspace `.config` disables Btrfs and the running
+  kernel differs from the target. Runtime evidence comes from the
+  published report and author test.
 
 **YES**
 
- arch/mips/cavium-octeon/flash_setup.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/btrfs/inode.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/arch/mips/cavium-octeon/flash_setup.c b/arch/mips/cavium-octeon/flash_setup.c
-index 3395acde4d60a..66d173b57c3ff 100644
---- a/arch/mips/cavium-octeon/flash_setup.c
-+++ b/arch/mips/cavium-octeon/flash_setup.c
-@@ -22,7 +22,7 @@ static struct map_info flash_map;
- static struct mtd_info *mymtd;
- static const char *part_probe_types[] = {
- 	"cmdlinepart",
--#ifdef CONFIG_MTD_REDBOOT_PARTS
-+#if IS_ENABLED(CONFIG_MTD_REDBOOT_PARTS)
- 	"RedBoot",
- #endif
- 	NULL
+diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
+index 4498cf3994fbc..705e6b0635c96 100644
+--- a/fs/btrfs/inode.c
++++ b/fs/btrfs/inode.c
+@@ -4870,6 +4870,7 @@ int btrfs_delete_subvolume(struct btrfs_inode *dir, struct dentry *dentry)
+ out_up_write:
+ 	up_write(&fs_info->subvol_sem);
+ 	if (!ret) {
++		drop_nlink(inode);
+ 		d_invalidate(dentry);
+ 		btrfs_prune_dentries(dest);
+ 		ASSERT(dest->send_in_progress == 0);
+@@ -5629,6 +5630,14 @@ void btrfs_evict_inode(struct inode *inode)
+ 	if (is_bad_inode(inode))
+ 		goto out;
+ 
++	/*
++	 * For a deleted subvolume we drop the link count to 0 and we don't need
++	 * to truncate items in its btree (which is dropped all at once).
++	 */
++	if (btrfs_ino(BTRFS_I(inode)) == BTRFS_FIRST_FREE_OBJECTID &&
++	    btrfs_root_refs(&root->root_item) == 0)
++		goto out;
++
+ 	if (test_bit(BTRFS_FS_LOG_RECOVERING, &fs_info->flags))
+ 		goto out;
+ 
 -- 
 2.53.0
 
