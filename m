@@ -1,63 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874745;
-	b=2eObrkYcPZVu1bKUs5bensoN8TZNHeCefDC0HgLAZzDJK6mlF63LRKiJF9lGcvzUDo+a
-	 4slcZ/o5zOwHfJor9sIJ587ONTGeiHPCNnkHieRbM3JrIWGDrymtzluwUtxXUciLGwln7
-	 GGAa/9KZNsQ1EMm0W5L4sES9oYHmf47zG4edgk0DnBWIiAKoMNsMtkxzwmFXgUKQIQsiN
-	 K5amrlQ3Fu5aKSxeZr/YvMoi40TWxAFvwzhCtpBT1kpLxOaSzZQDkDqaWW3ElMWXHxXl1
-	 BwMBh1zqwdbTuli7SnAuTgCXNODUVncf+kcnMhMStd4Qib3Siw02iNlQQP6MulWDVHA==
+	t=1797874747;
+	b=IKtXGACwFRftGNdAn1N+0DRNo2oII9k69XYncvQFTRumVJxOcBZR60ue94vIOVXqwksT
+	 d2kg/G10UGOPBMPEB6hC7rQMbHI3SxKIHDg5QutKdUQQS7jZKshI8/Bn8W7w1asEsKLZB
+	 ri1BGesst7UYm8baedqg3K14/XC6h3eJXAaCfRBcoEfNeWbBjx3jHNslip3TqqbdLGh2E
+	 J+ViF4WA00/rJpXGftTht+IJUbiwtpUTvC1VadxFSMEjDJDFDZ3ByhpOGa+FjSwqv8R66
+	 if0LYU17uHivdvLGlkxZx0iUwsAjLk0PftLT8IB5bSTNaIUH9z7q9ISmar2lb0N4P3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874745;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874747;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=n+OBlb5+VTNsLN2ap48Ug/T0VLxehtfRhmmud3d7A0U=;
-	b=VIBiZtF4+MnElW4WvI7G0LDFVSQZ2Q/8HGIC+8Apacr5lAb8et5P1nIzkJ4Ro1av5E/E
-	 qa03nEmjXvrfrrEejleMwaovBfTm4cDlAUDnpUoHrvV3yfPPtgiUjEdy1gH8spove+r5e
-	 0+GSaNzoE1BxrLkuUer2NEcSuK+VN3P4SMB8dCRtGOSzBQ+DgUw0mht5EH4cFkZJl48cY
-	 mCE03JiXGRx8kCztz+un4DxAXX0IF+Mu9we1bravxphnGYC7ktDKpZ5Ro131j0jPPN0fB
-	 h+zjCe10lXken/pQR5nx4cQkxR6Fwr/hy0bx0wFy5b6LrpFtVag0cYvEH1otA/mt7xw==
+	bh=9RTbR/PizksTzEO/CLhIs3+V+ATJ0VzCyeeL1SfSCsg=;
+	b=E4x1BK0lkUIn3LGJPn/pmZtbWxT4IQ9PwiS72XI9QEsr1on54MHNukBjViKYc1yz+Jdt
+	 4dsZnf85RBn4iuG9m/DCHz3evuODDhNUbTo0G7TEC/FV+fURoPJBlUbrGY1tdR+LL0zzb
+	 TkQoyyvI8ppelV8BmWBrhMPJMMA4LAoqP7NHPBIqMNg0tBYRiFj5nVgWfaG0wslViXn2G
+	 znWgf1/trlWlSUXGdmkfZIF78PXpToS4pjdT7FDW5XcWS1i4Q0RPB0XcQx2++TokRtWmc
+	 KDF5wmV8DR0Tevur1BKDRTbIESBwPxs+DnBVqmJFPGoEk1mA0oxi//9/GIDNIoyIH/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GQ/1bwBj";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7Cg2f6i;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 746A86072052;
-	Mon, 21 Dec 2026 17:39:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 983FA60B831A;
+	Mon, 21 Dec 2026 17:39:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GQ/1bwBj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCB5D1F000DA;
-	Mon, 21 Dec 2026 17:39:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7Cg2f6i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FF701F00ACA;
+	Mon, 21 Dec 2026 17:39:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874745;
-	bh=n+OBlb5+VTNsLN2ap48Ug/T0VLxehtfRhmmud3d7A0U=;
+	s=k20260515; t=1797874747;
+	bh=9RTbR/PizksTzEO/CLhIs3+V+ATJ0VzCyeeL1SfSCsg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GQ/1bwBjgRC0hHufaCkcLiBx5A7y8Uyi+9Tsl8890f64SgONJGNLYlDXDKUIsrxrU
-	 9tt2nenK0eVt6meSzkONX/AXWKOk9aZu2gGM5/w6fLCpsIl9paRt5ICiFnHHvVrYmC
-	 189fXszAxkfPD5pQXfqHhyrMGaPr8Itm/oecYC5MZM0PlGEgIXmO2c+WQVZ1q2KkSl
-	 0FcltJ0d1zowY8LhcZnJ54+tTejtmVWSPNnWCNwTSxTTulSWnSYvPLl0nrpAMgEEQX
-	 3Ivq6qIyJD3QuvWtvZoy1TakxM8vZuzoAMABo7Ca1avcNT5sBumxskS3HhrJhDtIZs
-	 UdGAmQxnN7USw==
+	b=E7Cg2f6i2Fb0IB19WPtw3wUVYk6ta7jqXNm/QUo3lp6PK4lIyKo71aelJoYiVYq5V
+	 j7N+oubcI6BDuIYOg+6EX61QdIjr54WERuWokffn0dUhEMD6/pUIvm6eIzy5/1WP+G
+	 Lr9djwiJB5iEcoRSPOBlR5rb01RjXhJHaSo3EygLp7+j6Tn9+lWpmbm3EefIlVW05I
+	 B19ibyoht0B4is9WErweUoF3TSIasfsf9WvKITLWyt4mMtS8xPtveTMiX+SWreCvUo
+	 JRL8dv8zePSqF5gaBoGDKA77xIce+hkWj0hngA84PbbMP/wGRv/CjsoWrFNJgfIyw8
+	 Z6IY07yy3mb0w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chih-Kang Chang <gary.chang@realtek.com>,
-	Maxim Skokov <skokovmaksimevg@gmail.com>,
-	Ping-Ke Shih <pkshih@realtek.com>,
+Cc: Zhenhao Wan <whi4ed0g@gmail.com>,
+	Yuhao Jiang <danisjiang@gmail.com>,
+	Lyude Paul <lyude@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	bskeggs@redhat.com,
+	kherbst@redhat.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	dri-devel@lists.freedesktop.org,
+	nouveau@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: 8851b: avoid using CPUIO feature with old firmware
-Date: Mon, 21 Dec 2026 12:02:32 -0500
-Message-ID: <20261221171316.1184659-837-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] drm/nouveau: prevent NULL deref of gr in GETPARAM_GRAPH_UNITS
+Date: Mon, 21 Dec 2026 12:02:33 -0500
+Message-ID: <20261221171316.1184659-838-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,320 +75,174 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chih-Kang Chang <gary.chang@realtek.com>
+From: Zhenhao Wan <whi4ed0g@gmail.com>
 
-[ Upstream commit cb43c5421fb37c520b6a8bdb9dbf51a74e92ef46 ]
+[ Upstream commit f569473c1393c0a0f2d9061a4c34cb3f7cefc8fe ]
 
-The old firmware for RTL8851B doesn't support CPUIO feature. Add firmware
-feature check to avoid C2H register polling timeout.
+nouveau_abi16_ioctl_getparam() fetches the graphics engine with
+gr = nvxx_gr(drm) (i.e. drm->nvkm->gr) and, for the
+NOUVEAU_GETPARAM_GRAPH_UNITS parameter, passes it straight to
+nvkm_gr_units(), which dereferences gr->func with no NULL check.
 
-Reported-by: Maxim Skokov <skokovmaksimevg@gmail.com>
-Closes: https://lore.kernel.org/linux-wireless/20260912193939.5565-1-skokovmaksimevg@gmail.com/
-Signed-off-by: Chih-Kang Chang <gary.chang@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Tested-by: Maxim Skokov <skokovmaksimevg@gmail.com>
-Link: https://patch.msgid.link/20260916074000.65960-1-pkshih@realtek.com
+When graphics-engine construction returns -ENODEV, NVKM treats it as an
+optional absent engine: the NVKM_LAYOUT_ONCE device constructor deletes
+the subdevice, leaves device->gr == NULL and continues probing, and
+Nouveau still registers a render node. An unprivileged client holding a
+/dev/dri/renderD* fd can then issue DRM_IOCTL_NOUVEAU_GETPARAM with
+NOUVEAU_GETPARAM_GRAPH_UNITS and oops the kernel on the NULL gr.
+
+Report 0 units when gr is absent. This matches nvkm_gr_units() itself,
+which already returns 0 when the engine exposes no units callback.
+
+Reported-by: Yuhao Jiang <danisjiang@gmail.com>
+Assisted-by: LLM
+Signed-off-by: Zhenhao Wan <whi4ed0g@gmail.com>
+Reviewed-by: Lyude Paul <lyude@redhat.com>
+Signed-off-by: Lyude Paul <lyude@redhat.com>
+Link: https://patch.msgid.link/20260812-nouveau-nvkm-absent-subdev-null-deref-v1-2-7e057f6aeba0@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `cb43c5421fb37` to the checked-out Linux `v7.3.6` tree.** Its
-RTL8851B driver sends a Wake-on-WLAN (WoWLAN) command that older
-firmware never acknowledges. On an RTL8851BE, the reporter measured
-**22.2 seconds from suspend entry to task restart before the patch and
-3.2 seconds afterward**. All six register timeouts disappeared. The one-
-line change applies cleanly and the patched `fw.o` builds against this
-checkout. [Reporter’s before-and-after test](https://marc.info/?l=linux-
-wireless&m=178954695715450&w=4)
+## Backport analysis: drm/nouveau GETPARAM_GRAPH_UNITS NULL gr
+dereference (tree: v7.3.6)
 
-### Phase 1 — Commit message
+**Verdict: YES.** An unprivileged process with a render-node fd can oops
+the kernel with one ioctl. This happens on a common configuration
+(Maxwell2 or newer GPU without signed firmware installed). The fix is a
+one-line NULL guard and the buggy code exists in this tree.
 
-| Step | Record: |
+### Phase 1: Commit message
+- **1.1** Subject: `drm/nouveau`, verb "prevent". It prevents a NULL
+  dereference of `gr` in the `GETPARAM_GRAPH_UNITS` ioctl.
+- **1.2** Tags:
+  - Reported-by: Yuhao Jiang
+  - Reviewed-by and Signed-off-by: Lyude Paul (nouveau maintainer)
+  - Assisted-by: LLM
+  - Link: patch.msgid (v1, patch 2 of a series on absent nvkm subdevs)
+  - No Fixes: or Cc: stable tag, which is expected for this review.
+- **1.3** The message describes the bug:
+  - When the gr constructor returns -ENODEV, the `NVKM_LAYOUT_ONCE`
+    device constructor deletes the subdev and leaves `device->gr` NULL.
+    The render node is still registered.
+  - `DRM_IOCTL_NOUVEAU_GETPARAM` with `GRAPH_UNITS` then calls
+    `nvkm_gr_units(NULL)`, which oopses.
+- **1.4** This is an explicit bug fix, not a hidden one.
+
+### Phase 2: Diff
+- **2.1** One line changed in `nouveau_abi16_ioctl_getparam()`.
+- **2.2** Before: `nvkm_gr_units(gr)` is called unconditionally. After:
+  it returns 0 when `gr` is NULL.
+- **2.3** Category: NULL-pointer dereference. Verified that
+  `nvkm_gr_units()` in `nvkm/engine/gr/base.c:73-77` dereferences
+  `gr->func` with no check.
+- **2.4** The fix is obviously correct. Returning 0 matches what
+  `nvkm_gr_units()` already returns when there is no `units` callback.
+  Regression risk is essentially zero.
+
+### Phase 3: Git history
+- **3.1** Buggy code is present in this tree: `gr = nvxx_gr(drm)` at
+  `nouveau_abi16.c:253` and the unguarded call at `nouveau_abi16.c:309`.
+  This is long-standing ABI16 code.
+- **3.2** No Fixes: tag to follow.
+- **3.3** Recent file history (f1ef16495b494, 6ccf996a0dec1,
+  15dcf7609fc04) touches nothing that conflicts with this line.
+- **3.4** The author is not a regular contributor. The maintainer
+  reviewed and applied the patch.
+- **3.5** No prerequisites. The other patches in the series address
+  other absent subdevs; this one stands alone.
+
+### Phase 4: Mailing list
+Not fetched in this run (b4/lore not consulted). The patch is v1 with a
+maintainer Reviewed-by. I did not check for review objections or stable
+discussion; this is listed under unverified below.
+
+### Phase 5: Reachability
+The path is `DRM_IOCTL_NOUVEAU_GETPARAM` →
+`nouveau_abi16_ioctl_getparam`. The ioctl is available on render nodes,
+so an unprivileged user can reach it. Verified ways for `gr` to end up
+NULL in this tree:
+- **Missing firmware:** `gm200_gr_nofw()` returns -ENODEV with "firmware
+  unavailable". It is the fallback for gm200, gm20b, gp100, gp102,
+  gp104, gp107, gp108, gp10b and gv100. Any Maxwell2/Pascal/Volta system
+  without NVIDIA signed firmware installed gets a NULL `gr` and an oops
+  from one ioctl.
+- **GSP-RM:** `tu102_gr_new()` and `ga102_gr_new()` return -ENODEV when
+  `nvkm_gsp_rm()` is true.
+- **Constructor handling:** the `NVKM_LAYOUT_ONCE` macro calls
+  `nvkm_subdev_del()` and tolerates -ENODEV.
+
+### Phase 6: This tree
+- The code exists and the context matches upstream exactly, so it should
+  apply cleanly.
+- No earlier fix for this is present.
+
+### Phase 7: Subsystem
+- nouveau DRM driver, IMPORTANT tier (widely used on distro desktops).
+- Actively developed.
+
+### Phase 8: Impact
+- **Affected users:** nouveau users on GPUs where gr fails to load,
+  which is common without linux-firmware's nvidia blobs.
+- **Trigger:** a single ioctl from an unprivileged local user.
+- **Failure mode:** kernel oops, i.e. a local DoS. Severity HIGH.
+- **Risk vs benefit:** benefit high, risk negligible (one line).
+
+### Phase 9: Synthesis
+Against: nothing material.
+
+Stable rules checklist:
+
+| Criterion | Result |
 |---|---|
-| 1.1 Subject | `wifi: rtw89: 8851b` · **avoid** · Skip unsupported
-CPUIO on older RTL8851B firmware. |
-| 1.2 Tags | `Reported-by` and `Tested-by` both name Maxim Skokov
-`<skokovmaksimevg@gmail.com>`. The two `Signed-off-by` entries are Chih-
-Kang Chang `<gary.chang@realtek.com>` and Ping-Ke Shih
-`<pkshih@realtek.com>`. `Closes` points to the [original
-report](https://lore.kernel.org/linux-
-wireless/20260912193939.5565-1-skokovmaksimevg@gmail.com/). `Link`
-points to the [patch submission](https://patch.msgid.link/20260916074000
-.65960-1-pkshih@realtek.com). The commit has no `Fixes`, `Reviewed-by`,
-`Acked-by`, or stable `Cc` trailer. |
-| 1.3 Body | The author identifies a firmware capability mismatch. The
-driver waits for a controller-to-host (C2H) reply to an unsupported
-command until register polling times out. The body gives no kernel
-version, timings, or stack trace. The diff supplies the firmware cutoff
-and the reporter supplies the measurements. |
-| 1.4 Hidden fix | The subject and body describe the failure directly.
-The significant detail in the report is that the timeout recurs on both
-suspend and resume. [Original report](https://lists.openwall.net/linux-
-kernel/2026/09/12/786) |
+| Obviously correct | PASS |
+| Fixes a real bug | PASS |
+| Important (user-triggerable oops) | PASS |
+| Small and contained (1 line) | PASS |
+| No new features or APIs | PASS |
+| Applies to this tree | PASS |
 
-### Phase 2 — Diff
-
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/net/wireless/realtek/rtw89/fw.c`,
-**+1/−0**. The sole hunk adds an initializer to `fw_feat_tbl[]`. No
-function changes. |
-| 2.2 Before and after | Before, the table lacked an RTL8851B rule for
-`NO_WOW_CPU_IO_RX`. After, firmware recognition sets that flag for
-RTL8851B versions **strictly below `0.29.57.0`**. At exactly
-`0.29.57.0`, the predicate is false. [Local feature table and
-comparator](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/fw.c:841) |
-| 2.3 Mechanism | Without the flag, the driver sends `WOW_CPUIO_RX_CTRL`
-and waits for its acknowledgement. With the flag, the existing helper
-returns success before sending it. An existing second check also skips
-the WoWLAN readiness-register write on entry. The AX caller ignores the
-command’s return value, which explains why the reported cycle completes
-after the delays. [Local MAC implementation](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/mac.c:7328) |
-| 2.4 Quality and risk | The rule reuses the driver’s existing
-compatibility path and matches both chip and firmware version. The
-substantive risk is choosing the wrong firmware boundary. The Realtek
-maintainer supplied that boundary, and the reporter verified the fix on
-`0.29.41.5`. [Maintainer’s cutoff](https://lists.openwall.net/linux-
-kernel/2026/09/15/51) · [Hardware test](https://marc.info/?l=linux-
-wireless&m=178954695715450&w=4) |
-
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame and introduction | Blame traces the AX command and its
-suspend/resume calls to `6a03a349be1b2`, authored by Chih-Kang Chang.
-RTL8851B WoWLAN support already existed in `2273dd724a6c6`. Ancestry
-checks place the command’s first mainline release at **v6.11**. Both
-commits are ancestors of local `HEAD`. |
-| 3.2 `Fixes` target | No `Fixes` trailer to follow. Inspection of
-`6a03a349be1b2` independently confirms that it added the command,
-acknowledgement check, and both AX call sites. |
-| 3.3 Related changes | `fc442560016d9` introduced the compatibility
-flag and guards for older RTL8852A/B firmware. `72dbc78594a19` added
-retries. Both are in this checkout. The candidate is a standalone table
-correction. |
-| 3.4 Author | Chang authored the original AX command change, RTL8851B
-WoWLAN support, and other rtw89 power-management changes. `MAINTAINERS`
-names co-signer Ping-Ke Shih as the rtw89 maintainer. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:23044) |
-| 3.5 Prerequisites | The posted patch carries `prerequisite-patch-id:
-a874231735fadfceb48a05d7f3b8e9c698976037`. I matched it to
-`3b68565ba7674`, a separate block-acknowledgement CAM change. Its `fw.c`
-hunks affect BA CAM helpers. The firmware table, flag, and consumers
-needed here already exist locally, and the candidate compiled without
-that commit. |
-
-### Phase 4 — Mailing lists
-
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the patch ID. `b4 dig -a`
-found one revision, v1, dated September 16, 2026. The three-message
-thread contains the submission, Skokov’s hardware test, and Shih’s
-acknowledgement of application to `rtw-next`. It contains no objection,
-revision request, or stable nomination. [Original
-submission](https://marc.info/?l=linux-wireless&m=178954478313404&w=4) |
-| 4.2 Participants | `b4 dig -w` identified Shih, Chang, Skokov, and
-`linux-wireless@vger.kernel.org`. The maintainer submitted the patch and
-the reporter tested it independently of the author. |
-| 4.3 Bug report | One reporter reproduced the issue on RTL8851BE with
-firmware `0.29.41.3` and `0.29.41.5`. With WoWLAN armed, three of three
-cycles showed the problem. With it disabled, all three controls were
-quiet. The trace attributed all six waits to the same command. The
-patched comparison on `7.3.0-rc1` used `0.29.41.5`. [Original
-measurements](https://lists.openwall.net/linux-kernel/2026/09/12/786) ·
-[Patched comparison](https://marc.info/?l=linux-
-wireless&m=178954695715450&w=4) |
-| 4.4 Series | `b4` found a single, unnumbered patch. The submission’s
-prerequisite marker was resolved in step 3.5. |
-| 4.5 Stable discussion | The direct stable archive returned HTTP 403.
-Searches of its public-inbox mirror for `8851b` with `CPUIO`, and for
-`WOW_CPUIO_RX_CTRL`, returned no matches. I found no stable-specific
-nomination or objection in the records searched. |
-
-### Phase 5 — Code semantics
-
-| Step | Record: |
-|---|---|
-| 5.1 Changed functions | None. The changed object is the static
-`fw_feat_tbl[]` array. |
-| 5.2 Callers | `rtw89_fw_iterate_feature_cfg()` reads the table. Both
-early firmware recognition and `rtw89_fw_recognize_features()` call it.
-The latter uses the normal firmware image’s version. [Local table
-consumers](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/fw.c:988) |
-| 5.3 Callees and effects | The iterator checks the chip ID, calls the
-version predicate, and sets the feature bit. On the unguarded path,
-`rtw89_fw_msg_reg()` writes the host command and calls
-`rtw89_fw_read_c2h_reg()`, which polls the reply register and warns on
-timeout. [Register polling](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/fw.c:9243) |
-| 5.4 Reachability | The mac80211 suspend/resume callbacks reach
-`rtw89_wow_suspend()` and `rtw89_wow_resume()`. WoWLAN entry calls
-`rtw89_wow_enable_trx_post()` and exit calls
-`rtw89_wow_disable_trx_pre()`. Both dispatch to the AX MAC configuration
-on RTL8851B and invoke `rtw89_mac_cpu_io_rx()`. Its retry limit is three
-per transition. [WoWLAN call sites](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/wow.c:1382) · [Retry
-limit](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/mac.h:20) |
-| 5.5 Similar patterns | This checkout already sets the same flag for
-RTL8852A below `0.13.37.0` and RTL8852B below `0.29.30.0`. Both use the
-same early return. [Sibling rules](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/fw.c:901) |
-
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Affected tree | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The top-level Makefile agrees. The checkout contains
-RTL8851B WoWLAN support, the AX command, and the retry loop. Its feature
-table omits the RTL8851B exemption. |
-| 6.2 Backport difficulty | **Clean apply.** The local `fw.c` matches
-`HEAD` and `git apply --check --verbose` passed. I then applied the
-unmodified patch to a temporary copy of the driver from `HEAD` and
-compiled `fw.o` against the prepared `7.3.6` tree. |
-| 6.3 Equivalent fix | The path-limited history and a driver-wide search
-for the flag found the sibling-chip fix. Inspection of both AX call
-sites and the complete local table found no equivalent RTL8851B guard. |
-
-### Phase 7 — Subsystem
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for this decision. The affected code
-is in the Realtek rtw89 wireless driver, with the new rule restricted to
-one chip’s firmware compatibility. |
-| 7.2 Activity | The last 20 local rtw89 commits show active
-maintenance, including November fixes to WoWLAN handling, firmware
-parsing, and RTL8851B calibration. The CPUIO command predates that
-recent work. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Users of RTL8851B with firmware below `0.29.57.0`
-who use WoWLAN. The local callbacks are built under `CONFIG_PM`.
-RTL8851BE PCIe is the hardware independently tested. [Chip
-capabilities](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/rtw8851b.c:2566) |
-| 8.2 Trigger | System suspend and resume with WoWLAN armed. The test
-used magic-packet and disconnect wake settings. Configuring WoWLAN
-through `NL80211_CMD_SET_WOWLAN` requires `CAP_NET_ADMIN` in the
-relevant user namespace. Once configured, an ordinary system sleep cycle
-reaches the path. [Netlink operation](/home/sasha/linux-
-cve/net/wireless/nl80211.c:20284) · [Permission
-check](/home/sasha/linux-cve/net/netlink/genetlink.c:1186) |
-| 8.3 Severity | **MEDIUM.** The verified failure is a recurring,
-roughly 19-second excess delay across a sleep/wake cycle. The reporter’s
-system resumed. The separate `Unknown wakeup reason 0` message appeared
-in both comparison runs. [Test results](https://marc.info/?l=linux-
-wireless&m=178954695715450&w=4) |
-| 8.4 Trade-off | **High benefit for affected users, very low backport
-risk.** One chip/version rule removes six failed transactions on the
-tested device. The patch changes no shared timeout, retry count,
-locking, or interface. |
-
-### Phase 9 — Stable rules and synthesis
-
-**9.1 Record:** The evidence for backporting is the controlled hardware
-comparison, a matching local call path, an established workaround, a
-maintainer-supplied cutoff, and a successful standalone build. The
-evidence is limited to one reporter’s hardware. Runtime behavior at the
-exact firmware boundary and on this exact `v7.3.6` checkout was not
-independently tested.
-
-| 9.2 Record: stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS** — chip and version matching
-lead to an existing guard. The reporter verified all six timeouts
-disappeared. |
-| Fixes a real user-visible bug | **PASS** — the reporter reproduced the
-delay with WoWLAN armed and measured the improvement after patching. |
-| Important issue | **PASS** — a repeatable, roughly 19-second
-suspend/resume penalty from a firmware incompatibility qualifies as a
-consequential hardware quirk under the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:12). |
-| Small and contained | **PASS** — one initializer added to one driver
-file. |
-| No new feature or API | **PASS** — uses an existing internal
-compatibility flag. |
-| Applies to this tree | **PASS** — unmodified patch passed the apply
-check and the patched object compiled. |
-
-**9.3 Record:** Hardware/firmware compatibility workaround for an
-existing device.
-
-**9.4 Record:** Backport the single upstream commit to this checkout. No
-companion patch or adaptation is needed.
+No exception category applies; it qualifies on its own merits.
 
 ### Verification
-
-- **Phase 1.** Checked the repository root, `HEAD`, release description,
-  and Makefile. The matching project directory had no memory index. A
-  date- and path-limited subject lookup found the upstream object on
-  `origin/master`. `git show` confirmed the message and all trailers.
-- **Phase 2.** `git show --numstat` and the unified diff confirmed one
-  insertion. Read the table macro, packed-version comparison, feature
-  iterator, and both MAC guards to verify the exact boundary and
-  effects.
-- **Phase 3.** Ran line-limited blame, inspected the introducing and
-  follow-up commits, and checked ancestry with `git merge-base --is-
-  ancestor`. Reviewed path-limited file and author histories and
-  `MAINTAINERS`. The posted preimage blob was unavailable by its
-  abbreviated ID. Computing the prerequisite patch ID from path-limited
-  history identified `3b68565ba7674`; inspecting its hunks established
-  what it changed.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the saved
-  three-message thread, original bug report, maintainer’s reply, and
-  hardware test. Some direct archive requests returned 403/503 or a
-  cache miss. The saved thread and mailing-list mirrors supplied the
-  messages. The stable mirror searches returned no matches, while a
-  control query against its wireless archive returned all three patch-
-  thread messages.
-- **Phase 5.** Semcode was unavailable. Used source searches and
-  function-body inspection to trace firmware recognition, mac80211
-  callbacks, WoWLAN entry/exit, AX dispatch, retries, and register
-  polling. Searched the full driver for other consumers of the flag.
-- **Phase 6.** Checked `fw.c` against `HEAD`, reviewed its recent
-  history, searched for equivalent fixes, ran the non-modifying apply
-  check, and built the patched `fw.o` from temporary sources. The build
-  produced an x86-64 relocatable object.
-- **Phase 7.** Checked the driver’s maintainer entry, Kconfig, chip
-  definition, and 20 most recent path-limited subsystem commits.
-- **Phase 8.** Checked `CONFIG_PM` guards, WoWLAN capabilities, the
-  nl80211 permission flag, and its generic-netlink capability check.
-  Severity and timing come from the reporter’s trace and before/after
-  logs.
-- **Phase 9.** Compared the verified findings with this checkout’s
-  `Documentation/process/stable-kernel-rules.rst`. **Unverified:** an
-  independent hardware run on `v7.3.6`, runtime behavior at exactly
-  `0.29.57.0`, and prevalence beyond the reported adapter.
+- [Phase 3] `git describe HEAD` gives v7.3.6.
+- [Phase 3] Grepped `nouveau_abi16.c`: `gr = nvxx_gr(drm)` at line 253,
+  unguarded `nvkm_gr_units(gr)` at line 309.
+- [Phase 3] `git log` on the file: last three commits don't touch the
+  GETPARAM path.
+- [Phase 2] Read `nvkm_gr_units()` in `gr/base.c`: dereferences
+  `gr->func` without a NULL check.
+- [Phase 5] Read `gm200_gr_nofw()`: returns -ENODEV; grep shows it is
+  used as the fallback by the gm200 through gv100 gr variants.
+- [Phase 5] Read `tu102_gr_new()` and `ga102_gr_new()`: return -ENODEV
+  under GSP-RM.
+- [Phase 5] `device/base.c` `NVKM_LAYOUT_ONCE`: calls
+  `nvkm_subdev_del()` and tolerates -ENODEV.
+- UNVERIFIED: lore review thread and stable-list discussion (b4 dig not
+  run).
+- UNVERIFIED: whether GSP mode recreates `gr` through another path. This
+  doesn't affect the verdict; the missing-firmware path is enough on its
+  own.
 
 **YES**
 
- drivers/net/wireless/realtek/rtw89/fw.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/gpu/drm/nouveau/nouveau_abi16.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw89/fw.c b/drivers/net/wireless/realtek/rtw89/fw.c
-index 41d43746c61d5..79bc788e08e44 100644
---- a/drivers/net/wireless/realtek/rtw89/fw.c
-+++ b/drivers/net/wireless/realtek/rtw89/fw.c
-@@ -892,6 +892,7 @@ static const struct __fw_feat_cfg fw_feat_tbl[] = {
- 	__CFG_FW_FEAT(RTL8851B, ge, 0, 29, 37, 1, TX_WAKE),
- 	__CFG_FW_FEAT(RTL8851B, ge, 0, 29, 37, 1, SCAN_OFFLOAD),
- 	__CFG_FW_FEAT(RTL8851B, ge, 0, 29, 41, 0, CRASH_TRIGGER_TYPE_0),
-+	__CFG_FW_FEAT(RTL8851B, lt, 0, 29, 57, 0, NO_WOW_CPU_IO_RX),
- 	__CFG_FW_FEAT(RTL8851B, ge, 0, 29, 127, 0, SER_L1_BY_EVENT),
- 	__CFG_FW_FEAT(RTL8851B, ge, 0, 29, 130, 0, SIM_SER_L0L1_BY_HALT_H2C),
- 	__CFG_FW_FEAT(RTL8852A, le, 0, 13, 29, 0, OLD_HT_RA_FORMAT),
+diff --git a/drivers/gpu/drm/nouveau/nouveau_abi16.c b/drivers/gpu/drm/nouveau/nouveau_abi16.c
+index e876f154963d0..edf867c1fdcb0 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_abi16.c
++++ b/drivers/gpu/drm/nouveau/nouveau_abi16.c
+@@ -306,7 +306,7 @@ nouveau_abi16_ioctl_getparam(ABI16_IOCTL_ARGS)
+ 		getparam->value = 1;
+ 		break;
+ 	case NOUVEAU_GETPARAM_GRAPH_UNITS:
+-		getparam->value = nvkm_gr_units(gr);
++		getparam->value = gr ? nvkm_gr_units(gr) : 0;
+ 		break;
+ 	case NOUVEAU_GETPARAM_EXEC_PUSH_MAX: {
+ 		int ib_max = getparam_dma_ib_max(device);
 -- 
 2.53.0
 
