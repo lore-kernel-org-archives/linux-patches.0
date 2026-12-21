@@ -1,62 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873605;
-	b=32Mk2i1oPYIJ1zwejiiHXO2SJL9UjZ2ET4H1CX4ewIaGFhxXHbuPxv0dH24Ym8cd4l9O
-	 OJQJb8tQG2phnxg0nGsfWIT+UDKHki8WQcELqy48AkMIt77HEnzgNOyBCDzz/vFIyDnZn
-	 5UUHwrW6PqlOCROzH7nSjU02Hs/64kHu17ZbXGf8C3Yag76jQKGr8tvFjVgzlwYXQFlfD
-	 7qs56po9odaIRr2PB+8PFuShzOPJ6Gfn52weSsGCGvrk1oWE0u00vI9D7x+bFqji/eotJ
-	 7Brakg0PIJMfjOlATItqhca6FQzgY09ezDKF9fqhif+3Xg6KEvBQleqn1uau+kMA5tQ==
+	t=1797873606;
+	b=YIPZqI6HF2ViSb3nDjZ4+YvYMshFI5U7KCPjmV4HaueSDmY+Lje4pVCmNTEAd+kpBwqz
+	 gq2CcwqPwJB9+RFdIhUwGwRwTD4+2j7VFik4pDtPpZ1YSFMo+KO7Ia03pDPcxVmpkblnd
+	 zeyLf6S6voYJ09+y4Ko6XMe0AXkzCAApenVgZGMZDchyoQnK/thixeZmFYt2fX0gg6R/4
+	 QzU1vcv2ATBRM9s+09Wp4NxQqCkAO1Y8f2e6x4SL459/1EYR9jCbG0EkvzVKSAW0SU7Dm
+	 n6NtbcHginpsHNWOb8ogQwiGjIclGrWJGrbNRZL/dcavxyHnJahJ38HvRineqPb0eFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873605;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873606;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=AgC884eTCqkSNeLAyADgW4xNUbQNV77iDbwmncqi7L8=;
-	b=OreYN/Fr0ff9tDeefJ+PTcyEXHnzSKLJMm7qNeRitL3sPqPKGv2zO65NkTpK+opa1hDV
-	 ydkME0oF1f3ZM+XViLkG1lVJQLbnoZQxu9AQag77MGHOggTt3rIuX0HUfzS5x6C9cEKgb
-	 vmCJW3tEyfK5rbUpO8kn10Yzp7l8f4rtpzvemKxq8qYFvZPRxamjny9Q2JfZiZ4ehmetN
-	 bJGL/t18CSAlzp4U+dsgLCHpX2d3Dkne+0uWw18vAhpk4zSnIedvjslwZvLwVPOLtmCMX
-	 xdTP/feU++luLRuQ0CZcHoFbYOj55ckMK+PJulG0KH9zmSrvjqN5HwwQeA1E8VK1fag==
+	bh=aD+b6q9xZGE3NJ3erjCSQGFr31fpzy1Ky9hUmTqTSG0=;
+	b=um+1zBLylnx6nEtJzoPMoKmZBwcLrgU46bD92VyruylmWU9Z1TSYXHbzGdljkKz6eSgV
+	 QS8WkXDMM6gxcsvSbWejhxVPzy7XLwdEsbdwxQgTbNQIfFaPLm4U0FoXZW0c/xwSFz74t
+	 vNzj0lUOaPHsYRLcpe/MjEtcLLzMzrFRej0qhCIOkjIpiTOABde6uyGcBwwWOyNLU1EPB
+	 guZOES9g/hGOs1ThOe9fmCIM34ZdoxxUPKxlFVwCTqyMaJh5FpUV+teyYG2kEDPD11PSx
+	 LOcVkGZNK3DxpKc0xukXeUNca3hn+MxFlIfFNQ8VlJPE9suhuYJBOYrDdbGIr9RUULA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N03wdi6J;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QWKFl5F2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E449606A33D;
-	Mon, 21 Dec 2026 17:20:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83C516079618;
+	Mon, 21 Dec 2026 17:20:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N03wdi6J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46EA51F000DE;
-	Mon, 21 Dec 2026 17:20:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QWKFl5F2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 499101F000D9;
+	Mon, 21 Dec 2026 17:20:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873604;
-	bh=AgC884eTCqkSNeLAyADgW4xNUbQNV77iDbwmncqi7L8=;
+	s=k20260515; t=1797873606;
+	bh=aD+b6q9xZGE3NJ3erjCSQGFr31fpzy1Ky9hUmTqTSG0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=N03wdi6J14i0FWMcUQ22APzgsB/qScPyF6ECIOYRR1RWwEYteaD1uPsHT7LrLsNbS
-	 wh+b+DRf6NTIo/iwCH3VVIwpax8EOod63+rDLFW0GJUhDLZUPgaLka1CY9eWxf4dus
-	 nX550rKpucM0HcjhTmEZg88Ricc7IJzyB4gDzVUPoCS3j4j2GCh4FD0FtBCcjc54mm
-	 pCgha9V4McyO0mjenUqJWjnKPweoqk3l2Gksy1P1PYxQn4YEF4HMu7YbzGPHXKTx0r
-	 eQr9BJVpXrAMgViqVVj7biY1vwP7vGrlem2Yy8gDOMPAlDeP32LU1M/WWuyuscUVHL
-	 ZxQ6NDN0Vustg==
+	b=QWKFl5F2GTvbHlkkdaOUh0EUjdf3HLhbZQlU84zAOLsMS3AoEozMrdVwR0yoMgC1D
+	 fhThgmIky0w75OkxTdQlDx3QNwYVVv1JtPW+8i447iCt4utr8WyENS19/u470hTjZp
+	 fzADzGdgbFyRvnVAfDXZImjWWJMVcwH0Lr8QOJFbgPmHJNPlEt4ZsQpWlShlxp6I/T
+	 4FcmOAFA0OjaW2lcjnrJ7vOmegxpSoDVxTxSPQcWyAQaYvadngMk42E5hg8LoGYLcF
+	 kY85Cn/ByN9k8LKxWD0zz0mgXFSdpNGrTNkeretFEc52cGWtbUj0zrWVWwXWJqDX2N
+	 8E3SRcHn3Ms4A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Yongzhao Chen <yongzhao.derek@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Wanwu Li <liwanwu@kylinos.cn>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	f.fainelli@gmail.com,
-	olteanv@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
+	mingo@redhat.com,
+	peterz@infradead.org,
+	juri.lelli@redhat.com,
+	vincent.guittot@linaro.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] net: dsa: qca8k: do not clear MASTER_EN after a failed page select
-Date: Mon, 21 Dec 2026 11:52:15 -0500
-Message-ID: <20261221171316.1184659-220-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] sched_ext: Make scx_locked_rq() return NULL from NMI
+Date: Mon, 21 Dec 2026 11:52:16 -0500
+Message-ID: <20261221171316.1184659-221-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,369 +72,453 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Yongzhao Chen <yongzhao.derek@gmail.com>
+From: Wanwu Li <liwanwu@kylinos.cn>
 
-[ Upstream commit 2fc23f832e30a7918ca3e97e03845ea2f863af45 ]
+[ Upstream commit 8848333264b73cb6617fc04e11c245ab1bd22b28 ]
 
-qca8k_mdio_write() and qca8k_mdio_read() take the common exit path when
-selecting the page of QCA8K_MDIO_MASTER_CTRL fails. That path clears
-MASTER_CTRL[31:16] with a raw write to phy 0x10, reg 0x1f, which only
-addresses MASTER_CTRL while page 0 is selected. After a failed page
-select that did not reach the switch, the previous page remains selected.
-The write can then clear the upper half of an unrelated register at
-page * 0x200 + 0x3c.
+scx_locked_rq() reads the per-CPU scx_locked_rq_state, which tracks the
+rq locked by the context running on the CPU. Tracing progs can call
+kfuncs from NMI, and an NMI interrupts - rather than replaces - the
+context that set scx_locked_rq_state, so a non-NULL read from NMI
+falsely tells the caller that it holds the interrupted context's rq
+lock.
 
-No MDIO master transaction has been started at that point, so there is
-nothing to clean up. Unlock and return the error directly.
+Three "any"-category kfuncs read scx_locked_rq() on their success path
+and take an unsafe fast path on a non-NULL return:
 
-qca8k_set_page() also keeps the old cached page when the page write
-fails. If the write did reach the switch, a later access to the cached
-page skips the page select and reaches the wrong register. Invalidate
-the cache on failure so that the next access selects the page again.
+ - scx_bpf_task_set_slice() writes p->scx.slice directly, racing
+   update_curr_scx()'s non-atomic read-modify-write of the same field.
+ - scx_bpf_dsq_nr_queued() resolves %SCX_DSQ_LOCAL to
+   (scx_locked_rq() ?: this_rq()) and can report the interrupted
+   context's local DSQ length instead of the caller's.
+ - scx_bpf_locked_rq() hands the interrupted context's rq to the BPF
+   program, which may then operate on it as if it owned the rq lock.
 
-The Sashiko review of v1 identified the stray cleanup write. A userspace
-model of the driver's functions reproduces both problems by injecting
-page-select failures with and without a hardware page change; these cases
-pass after this change.
+Make scx_locked_rq() return NULL from NMI so that all three take their
+unlocked paths: scx_bpf_task_set_slice() stashes the request into the
+atomic p->scx.slice_oob for application under the rq lock,
+scx_bpf_dsq_nr_queued() falls back to this_rq(), and
+scx_bpf_locked_rq() reports an error and aborts the scheduler through
+the NMI-safe exit path.
 
-The cleanup write comes from commit 759bafb8a322 ("net: dsa: qca8k: add
-support for internal phy and internal mdio"), and the stale page cache
-from commit ba5707ec58cf ("net: dsa: qca8k: handle qca8k_set_page
-errors").
+The kfuncs that take scheduler locks reject NMI calls through
+scx_kf_allowed_ctx() before reaching scx_locked_rq(), and the internal
+callers only run from struct_ops callbacks, which never run in NMI, so
+no other caller is affected.
 
-Signed-off-by: Yongzhao Chen <yongzhao.derek@gmail.com>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Link: https://patch.msgid.link/20261003172405.342-3-yongzhao.derek@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Suggested-by: Tejun Heo <tj@kernel.org>
+Link: https://lore.kernel.org/r/d84b31727f04e1ed0d40042ba1c09e61@kernel.org
+Signed-off-by: Wanwu Li <liwanwu@kylinos.cn>
+Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `2fc23f832e30` to the checked-out **Linux v7.3.6** tree. Both
-defects are present. A failed MDIO page selection can direct a cleanup
-write to an unrelated switch register, and the cached page can misdirect
-a later access. The upstream diff needs a small adjustment for this
-tree. I verified that the adjusted patch applies, builds for arm64 with
-`W=1`, and passes six local mock-bus checks. [Verified v7.3.6
-backport](/tmp/qca8k-v736-review.7X5Xy8yV/qca8k-v7.3.6.patch)
+The v7.3.6 tree still has the bug: an NMI tracing program can observe
+another context’s runqueue lock and take the locked fast paths. The fix
+is a four-line `in_nmi()` reject in `scx_locked_rq()` and is safe to
+take on its own here.
 
-## Verification
+## Phase 1: Commit message forensics
 
-### Phase 1 — Commit message
+**Step 1.1**
+Record: [sched_ext] [Make] `scx_locked_rq()` return NULL from NMI so
+callers stop treating the interrupted context’s rq lock as their own.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `git show` identified `net: dsa: qca8k` as the subsystem
-and “do not clear” as the action. The intent is to skip MDIO master
-cleanup when page selection fails before the transaction begins. |
-| 1.2 Tags | The commit has four trailers. `Signed-off-by: Yongzhao Chen
-<yongzhao.derek@gmail.com>`, `Reviewed-by: Andrew Lunn
-<andrew@lunn.ch>`, `Link:
-https://patch.msgid.link/20261003172405.342-3-yongzhao.derek@gmail.com`,
-and `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The mailed
-submission additionally carried `Assisted-by: LLM`. [Original submission
-](https://patch.msgid.link/20261003172405.342-3-
-yongzhao.derek@gmail.com) |
-| 1.3 Body | The author describes two possible hardware outcomes after
-the page write returns an error. If the switch retained its previous
-page, the immediate cleanup can write to the wrong register. If the
-switch changed pages, the old cache can make a later access skip a
-necessary page selection. The body reports model tests and identifies
-two historical commits. It gives no affected release or field incident.
-|
-| 1.4 Hidden fix | The cache defect is a second correctness fix beyond
-the subject. Skipping the immediate cleanup alone leaves later accesses
-exposed to a stale cache hit. |
+**Step 1.2**
+Record: Tags present:
+- Suggested-by: Tejun Heo <tj@kernel.org> (sched_ext maintainer)
+- Link:
+  https://lore.kernel.org/r/d84b31727f04e1ed0d40042ba1c09e61@kernel.org
+- Signed-off-by: Wanwu Li <liwanwu@kylinos.cn>
+- Signed-off-by: Tejun Heo <tj@kernel.org>
 
-### Phase 2 — Diff and control flow
+No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Acked-by:, or Cc:
+stable. That absence is expected for this review and is not a reason to
+reject the patch. No syzbot report.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `git show --numstat` reports **6 insertions and 2
-deletions** in `drivers/net/dsa/qca/qca8k-8xxx.c`. The three modified
-functions are `qca8k_set_page()`, `qca8k_mdio_write()`, and
-`qca8k_mdio_read()`. |
-| 2.2 Hunks | The first hunk invalidates `*cached_page` on a failed
-selector write. In each MDIO function, one hunk redirects the page-
-selection error to `unlock`, and a second places that label after the
-cleanup write. Once page selection succeeds, the existing transaction
-and cleanup paths still run. |
-| 2.3 Mechanism | `QCA8K_MDIO_MASTER_CTRL` is `0x3c`.
-`qca8k_split_addr()` maps its upper half to PHY `0x10`, register `0x1f`,
-on page zero. The cleanup writes zero there without selecting a page. On
-another page it instead addresses the upper half of `page * 0x200 +
-0x3c`. This is switch-register corruption on an I/O error. [Address
-split and write helper](/home/sasha/linux-
-cve/drivers/net/dsa/qca/qca8k-8xxx.c:28) · [Register
-definition](/home/sasha/linux-cve/drivers/net/dsa/qca/qca8k.h:76) |
-| 2.4 Quality | The page field is ten bits, so no valid page equals
-`0xffff`. The driver already initializes the cache to that value at
-probe. Both changed branches run under the existing bus mutex, release
-it once, and preserve the selector error in the low-level helper. [Page
-cache](/home/sasha/linux-cve/drivers/net/dsa/qca/qca8k-8xxx.c:142) ·
-[Probe initialization](/home/sasha/linux-
-cve/drivers/net/dsa/qca/qca8k-8xxx.c:2096) |
+**Step 1.3**
+Record: Tracing BPF programs may call sched_ext kfuncs from NMI. NMI
+nests on the context that wrote per-CPU `scx_locked_rq_state`, so a non-
+NULL read falsely claims that rq lock. Three “any”-category kfuncs then
+take an unsafe fast path:
+- `scx_bpf_task_set_slice()` stores `p->scx.slice` directly and races
+  `update_curr_scx()`’s non-atomic read-modify-write
+- `scx_bpf_dsq_nr_queued()` reports the interrupted context’s local DSQ
+  length for `%SCX_DSQ_LOCAL`
+- `scx_bpf_locked_rq()` returns that rq to BPF as if the caller owned
+  the lock
 
-### Phase 3 — Git history and dependencies
+The intended result is the existing unlocked paths: stash the slice in
+atomic `p->scx.slice_oob`, fall back to `this_rq()`, or `scx_error()`
+and abort through the NMI-safe exit path. No kernel version range is
+named.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Range-limited `git blame` and the historical diffs confirm
-that `ba5707ec58cf` retained the previous cached page on error.
-`759bafb8a322` changed cleanup to a raw write on the selected page.
-Later, `a4165830ca23` narrowed that write to the upper half. Ancestry
-checks place both original defects in the v5.14 development cycle and in
-local `HEAD`. |
-| 3.2 Introducing commits | The candidate has no `Fixes:` trailer. I
-followed both SHAs named in its body. `git show` confirms the changes
-above, and `git merge-base --is-ancestor` succeeds for both against
-v7.3.6. |
-| 3.3 File history | The path-limited local history includes lock
-nesting, MDIO registration, and phylink changes. The upstream candidate
-immediately follows `d11306ac2689`, which propagates MDIO errors and
-changes the surrounding cleanup code. |
-| 3.4 Author | The path-limited author search found Yongzhao Chen’s
-three related qca8k commits upstream. Local `MAINTAINERS` lists
-Christian Marangi for qca8k and Andrew Lunn and Vladimir Oltean for DSA.
-Lunn reviewed this patch. [qca8k maintainership](/home/sasha/linux-
-cve/MAINTAINERS:22337) · [DSA maintainership](/home/sasha/linux-
-cve/MAINTAINERS:18963) |
-| 3.5 Prerequisites | `d11306ac2689` is absent from local `HEAD`. It
-explains the textual conflict. The standalone backport built and passed
-the checks below using v7.3.6’s existing helpers. Patch 3,
-`fe0811dd1a33`, changes management-Ethernet polling and is independent
-of this fix. |
+**Step 1.4**
+Record: This is an explicit bug fix, not a cleanup. The subject and body
+describe a false lock claim and the races that follow.
 
-### Phase 4 — Mailing-list evidence
+## Phase 2: Diff analysis
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig -c 2fc23f832e30` matched **v3
-2/3** by patch ID. `-a` found v2 and v3. Reading the v1 thread confirmed
-that Sashiko identified the stray cleanup while reviewing an earlier
-patch. This candidate first appeared separately in v2. Lunn questioned
-field impact during v2 review and requested `net-next` routing in the
-absence of reports. He gave the v3 candidate his `Reviewed-by`. I found
-no later revision or technical objection to v3 in the retrieved threads.
-[v1 discussion](https://lore.kernel.org/netdev/20260928220858.1982-1-
-yongzhao.derek@gmail.com/) · [v2 feedback](https://lore.kernel.org/netde
-v/12875133-1659-4507-a007-c3cfa425ec76@lunn.ch/) · [v3 review](https://l
-ore.kernel.org/netdev/6c5a59a0-a75e-4d0b-8231-9a126ed9fa9a@lunn.ch/) |
-| 4.2 Recipients | `b4 dig -w` confirmed that Marangi, Lunn, Oltean,
-Jakub Kicinski, other networking maintainers, `netdev`, and `linux-
-kernel` received the patch. Lunn’s reply verifies his review
-independently of the recipient list. |
-| 4.3 Report and tests | Chen explicitly said he knew of no real MDIO
-failure reports. His model exercised both possible page-selection
-outcomes. He also reported normal connectivity checks on a QCA8337
-board, but that board used the SoC MDIO bus and did not exercise the
-internal-master failure path. The number of affected users is unknown.
-[Author’s reply](https://lore.kernel.org/netdev/20260930212323.1031-1-
-yongzhao.derek@gmail.com/) · [Test coverage](https://lore.kernel.org/net
-dev/20261003172405.342-1-yongzhao.derek@gmail.com/) |
-| 4.4 Series | The retrieved cover letter and commits identify three
-changes in order: MDIO error propagation, this page-selection fix, and
-management-Ethernet busy-wait handling. The local build and mock checks
-isolate the middle fix. [Series cover letter](https://lore.kernel.org/ne
-tdev/20261003172405.342-1-yongzhao.derek@gmail.com/) |
-| 4.5 Stable discussion | I found no explicit stable nomination or
-stable-specific rejection in the retrieved review. Direct archive
-fetches failed, but `b4` retrieved the review threads. Separate stable-
-archive queries returned HTTP 404 and the web search returned no hits.
-**Unverified:** whether a separate stable-list discussion exists. |
+**Step 2.1**
+Record: One file, `kernel/sched/ext/internal.h`. One function,
+`scx_locked_rq()`. About +9/−0. Single-file surgical change.
 
-### Phase 5 — Callers, callees, and reachability
+**Step 2.2**
+Record: Before, `scx_locked_rq()` always returned
+`__this_cpu_read(scx_locked_rq_state)`. After, `unlikely(in_nmi())`
+returns NULL first. Every caller, NMI or not, goes through this inline.
+Non-NMI behavior is unchanged.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | Diff headers and local source confirm three existing
-functions changed and no function added. |
-| 5.2 Callers | `qca8k_set_page()` has five local callers: the two MDIO
-master functions, `qca8k_read_mii()`, `qca8k_write_mii()`, and
-`qca8k_regmap_update_bits_mii()`. The internal MDIO bus callbacks invoke
-the master functions when management Ethernet is unavailable or fails.
-The legacy callbacks delegate to the internal ones. [Register-access
-callers](/home/sasha/linux-cve/drivers/net/dsa/qca/qca8k-8xxx.c:429) ·
-[PHY callbacks and registration](/home/sasha/linux-
-cve/drivers/net/dsa/qca/qca8k-8xxx.c:898) |
-| 5.3 Callees | The selector calls `bus->write()`. After selection, the
-master functions issue the command and poll for completion. The read
-path then reads the low half. Both use `qca8k_mii_write_hi()` for
-cleanup. On this checkout, the outer internal-read callback maps a
-negative low-level result to `0xffff`. The backport preserves that
-existing callback behavior. [Local MDIO
-implementation](/home/sasha/linux-
-cve/drivers/net/dsa/qca/qca8k-8xxx.c:816) |
-| 5.4 Reachability | On a DSA port with a PHY on this bus, a Clause 22
-MII register ioctl passes through the DSA and phylink handlers to
-`mdiobus_read()` or `mdiobus_write()`, then to the registered driver
-callback. The ioctl route requires `CAP_NET_ADMIN` in the relevant user
-namespace. I found no evidence that an unprivileged user can force the
-underlying bus error. [DSA ioctl](/home/sasha/linux-
-cve/net/dsa/user.c:579) · [Phylink dispatch](/home/sasha/linux-
-cve/drivers/net/phy/phylink.c:3541) · [Permission
-checks](/home/sasha/linux-cve/net/core/dev_ioctl.c:757) |
-| 5.5 Sibling paths | The three ordinary MII register helpers already
-jump directly to unlock on a selector error. All three benefit from
-invalidating the shared page cache. A source search found the raw high-
-half zero cleanup at the two master paths identified by the candidate. |
+**Step 2.3**
+Record: [Race / false lock ownership]. Mechanism: per-CPU lock tracking
+does not distinguish the interrupted context from the NMI. Returning
+NULL forces the unlocked paths that already exist for “no rq lock held.”
 
-### Phase 6 — Local applicability
+**Step 2.4**
+Record: The change is obviously correct for the three kfuncs named in
+the message. `in_nmi()` is the same test this tree already uses in
+`scx_kick_cpu()` and `scx_finish_exit()`. Regression risk on the non-NMI
+path is none. Risk is only if some caller that really runs in NMI
+dereferences the result or takes a lock when it sees NULL. That was
+checked in Phases 5–6: those callers are not reachable from NMI in this
+tree.
 
-| Step | Record: |
-|---|---|
-| 6.1 Tree and defects | `git describe --exact-match HEAD` returned
-`v7.3.6`, commit `1a0388846138`. The Makefile independently gives
-`7.3.6`. Direct inspection confirmed the stale-cache return and both
-jumps to raw cleanup. [Selector error](/home/sasha/linux-
-cve/drivers/net/dsa/qca/qca8k-8xxx.c:151) · [Write
-path](/home/sasha/linux-cve/drivers/net/dsa/qca/qca8k-8xxx.c:835) ·
-[Read path](/home/sasha/linux-cve/drivers/net/dsa/qca/qca8k-8xxx.c:872)
-|
-| 6.2 Backport adjustment | `git apply --check` rejected the upstream
-diff at the write path. The local version uses a `void` write helper and
-has one fewer branch to cleanup. I redirected both selector failures to
-unlock, invalidated the cache, and removed the write path’s now-unused
-`exit` label. The result is **+6/−3**. It passed `git apply --check
---whitespace=error` and built as `qca8k.o` with `ARCH=arm64`,
-`CONFIG_NET_DSA_QCA8K=m`, and `W=1` in an isolated source and build
-directory. [Adjusted
-patch](/tmp/qca8k-v736-review.7X5Xy8yV/qca8k-v7.3.6.patch) |
-| 6.3 Equivalent fixes | The path-limited history search found the
-earlier cache relocation and master cleanup changes. Reading `HEAD`
-confirmed neither corrects these failure paths. The tracked checkout was
-clean after verification. |
+## Phase 3: Git history
 
-### Phase 7 — Subsystem context
+**Step 3.1**
+Record: `scx_locked_rq()` was introduced by `0c2b8356e43022` (Tejun Heo,
+2025-09-03) and is unchanged in this tree. The direct slice write that
+makes a non-NULL result unsafe landed in `46a85ae6fe5b46` (2026-07-13,
+“Tie cpu occupancy to SCX_CAP_BASE through the task slice”).
+`%SCX_DSQ_LOCAL` resolution via `scx_locked_rq()` landed in
+`3dd52416e44a70` (2026-08-11). Both are ancestors of HEAD. The bug is in
+code this tree already has, not in something added after 7.3 branched.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT, driver-specific.** Kconfig and the
-device match table identify the QCA8327, QCA8328, QCA8334, and QCA8337
-switch driver. The affected code controls switch register and PHY
-access. [Driver configuration](/home/sasha/linux-
-cve/drivers/net/dsa/qca/Kconfig:11) · [Device table](/home/sasha/linux-
-cve/drivers/net/dsa/qca/qca8k-8xxx.c:2214) |
-| 7.2 Activity | The latest 20 path-limited commits under
-`drivers/net/dsa/qca` include LED, fixed-link, phylink, locking, and
-bridge changes. The introducing-commit ancestry establishes that this
-particular defect predates those changes. |
+**Step 3.2**
+Record: No Fixes: tag. Not applicable. The introducing behavior is the
+combination of per-CPU lock tracking (2025) and the locked fast paths
+(July–August 2026), all present here.
 
-### Phase 8 — Impact and risk
+**Step 3.3**
+Record: Recent `kernel/sched/ext/` history is active bugfix work
+(stalls, UAF, bypass). This change is patch 1/2 of “two more context-
+safety fixes.” Patch 2/2 is a separate idle-nodemask irqsave fix and is
+not a prerequisite. An earlier for-7.4 commit, “Reject NMI calls to
+lock-taking kfuncs,” adds `scx_kf_allowed_ctx()`, which this message
+cites. That symbol is not in this tree (`git log --grep` on
+`kernel/sched/ext/` is empty). The patch does not depend on it for
+correctness here; see Phase 6.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | QCA8K users whose switch registers are accessed over
-paged MDIO are exposed to the stale cache. The immediate stray cleanup
-specifically affects the internal PHY master’s MDIO path. |
-| 8.2 Trigger | The driver must need a page change and the selector
-write must return an error. The subsequent effect depends on whether the
-switch accepted that write. The code and reported model tests establish
-the mechanism. Its frequency on deployed hardware is unverified. |
-| 8.3 Severity | **HIGH for switch-register integrity.** An operation
-that already returned an error can also overwrite an unrelated register,
-or leave later accesses targeting the wrong page. The evidence
-establishes the register-level failure. A particular outage, kernel
-crash, or security impact remains unverified. |
-| 8.4 Benefit and risk | The benefit is preventing a second, unintended
-hardware operation during error handling. Regression risk is **low**. I
-compiled the adapted functions against a mock bus and ran six cases
-covering read and write, each with selector failure, busy timeout, and
-success. All passed. The checks verified unlock and error return, no
-transaction or cleanup after selector failure, reselection of the
-formerly cached page, and retained cleanup after a transaction starts. |
+**Step 3.4**
+Record: Author Wanwu Li has only comment/NULL-deref fixes in this tree.
+Tejun Heo, the sched_ext maintainer, suggested the approach and signed
+off. He applied the series to `sched_ext/for-7.4`.
 
-### Phase 9 — Synthesis and stable criteria
+**Step 3.5**
+Record: The diff only needs `in_nmi()`, `scx_locked_rq_state`, and the
+existing unlocked paths (`slice_oob`, `this_rq()`, `scx_error()`). All
+of those exist. `scx_claim_exit()` is documented in this tree as lock-
+free and safe from NMI (`f883dbb64ca53` is an ancestor). The patch can
+apply standalone.
 
-**9.1 Record:** The strongest evidence for inclusion is the pair of
-demonstrable register-addressing errors in local code, the narrow
-correction, and the standalone build and test results. The strongest
-evidence against inclusion is the absence of a known field incident, the
-reviewer’s explicit concern about real-world impact, and the lack of
-hardware fault-path coverage. The decision rests on the verified wrong-
-register operation. It does not require assuming a particular outage or
-trigger frequency.
+## Phase 4: Mailing list
 
-**9.2 Record:** I checked the six requested criteria against the local
-stable rules. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9)
+**Step 4.1**
+Record: lore.kernel.org returned 403. The submission is message-id
+`20260903035719.721445-1-liwanwu@kylinos.cn` (Thu, 3 Sep 2026), patch
+1/2. Tejun applied 1–2 to `sched_ext/for-7.4` (reply
+`7567d46cf1bbae3377b0c84aa5e4a030@kernel.org`). The v7.4 pull (19 Oct
+2026) lists this commit among NMI/IRQ nesting hardening that “could
+hard-lock the CPU or pick a wrong idle CPU.” No NAK. No stable
+nomination in the thread. The committed diff matches the submitted diff.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Correct and tested | PASS | Control-flow inspection, author’s fault
-model, local arm64 build, and six passing mock-bus cases. |
-| Real bug affecting users of the driver | PASS | The registered access
-paths can use the wrong hardware register after a selector error. Field
-incidence is unknown. |
-| Important issue | PASS | Unintended modification of switch-register
-state and misdirection of subsequent accesses. |
-| Small and contained | PASS | Three internal functions in one file. The
-adjusted diff is 49 lines including context. |
-| No new feature or API | PASS | The changes are confined to error
-branches and the existing cache field. |
-| Applies to this tree | PASS | The linked v7.3.6 adjustment applies
-cleanly and builds independently of the surrounding series. |
+**Step 4.2**
+Record: Recipients were Tejun Heo, Andrea Righi, David Vernet, Changwoo
+Min, Emil Tsalapatis, `sched-ext@lists.linux.dev`, and `linux-kernel`.
+The maintainer applied it. `b4 dig -c` was not run: the commit is not in
+this checkout and no SHA was supplied.
 
-**9.3 Record:** No exception category is needed. This is a driver
-correctness fix.
+**Step 4.3**
+Record: No Reported-by, bugzilla, or syzbot link. The bug was found by
+an NMI kfunc audit, not a user crash report. Severity is from the code,
+not a reporter count.
 
-**9.4 Record:** Use the verified standalone backport for v7.3.6. It
-fixes both failure modes while preserving cleanup whenever the local
-driver has attempted a transaction.
+**Step 4.4**
+Record: Series mate is “Protect the idle-search scratch nodemask with
+irqsave” (different bug). Prerequisite-by-narrative is “Reject NMI calls
+to lock-taking kfuncs” (`20260902093611.52651-1`), which adds
+`scx_kf_allowed_ctx()` and rejects NMI in `scx_bpf_destroy_dsq`,
+`scx_bpf_dsq_reenq`, `scx_bpf_cpuperf_set` / `scx_bpf_cidperf_set`, DSQ
+iterators, and sub-cap grant/revoke. That commit is for 7.4 and is not
+in v7.3.6. This patch does not need it to compile or to be safe; see
+Phase 6.
+
+**Step 4.5**
+Record: No stable-list discussion found. The v7.4 pull describes the NMI
+series as lockup hardening, not as something deliberately kept out of
+stable.
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1**
+Record: Only `scx_locked_rq()` is modified. Callers in this tree:
+`switch_rq_lock()`, `scx_dsq_move()`, `scx_bpf_task_set_slice()`,
+`scx_bpf_dsq_nr_queued()`, `scx_bpf_dsq_reenq()`, `scx_cpuperf_set()`,
+`scx_bpf_locked_rq()`, the `SCX_CALL_OP*` macros,
+`scx_bpf_sub_dispatch()`, and `select_cpu_from_kfunc()`.
+
+**Step 5.2**
+Record: `BPF_PROG_TYPE_TRACING` may call the “any”, “idle”, and “cid”
+sets unless the kfunc is in `scx_kfunc_ids_no_tracing`
+(`scx_kfunc_context_filter()`). Registered for tracing and calling
+`scx_locked_rq()`:
+- `scx_bpf_task_set_slice` — NULL takes `set_task_slice_oob()`
+  (atomic64). No lock.
+- `scx_bpf_dsq_nr_queued` — `scx_locked_rq() ?: this_rq()` is a read.
+- `scx_bpf_dsq_reenq` — uses `locked_rq ?: this_rq()`. NULL selects
+  `schedule_deferred()` (irq_work) instead of
+  `schedule_deferred_locked()`, which writes `rq->scx.flags` under the
+  assumption the caller holds the rq lock. The `deferred_reenq_lock`
+  acquisition is pre-existing and happens either way.
+- `scx_bpf_locked_rq` — NULL calls `scx_error()` and returns NULL.
+  `scx_claim_exit()` is lock-free and marked NMI-safe;
+  `scx_finish_exit()` already skips `stack_trace_save()` when
+  `in_nmi()`.
+
+Not reachable from tracing, so not from an NMI BPF program:
+- `scx_bpf_cpuperf_set` / `scx_cpuperf_set` are in
+  `scx_kfunc_ids_no_tracing`. A NULL result would take the rq lock;
+  tracing cannot call them.
+- `scx_bpf_dsq_move` is only in the unlocked and dispatch sets.
+- `scx_bpf_sub_dispatch` is dispatch-only. A NULL rq would be
+  dereferenced (`cpu_of(rq)`), but tracing cannot call it.
+- select_cpu kfuncs take `pi_lock` when `scx_locked_rq()` is NULL, and
+  `idle.c` registers them only for `STRUCT_OPS` and `SYSCALL`, with a
+  comment that they must stay out of tracing.
+
+`SCX_CALL_OP*` and `switch_rq_lock()` run from scheduler ops while the
+rq lock is held. Those ops are task, softirq, or hardirq context. The
+NMI hardlockup path (`scx_hardlockup()` → `handle_lockup()` →
+`scx_vexit()`) does not call `scx_locked_rq()`.
+
+**Step 5.3**
+Record: The inline itself only calls `in_nmi()` and `__this_cpu_read()`.
+The unlocked callees are `set_task_slice_oob()` (`atomic64_set`),
+`this_rq()` plus `READ_ONCE` of `local_dsq.nr`, and `scx_error()` →
+`scx_vexit()` → `scx_claim_exit()` plus `irq_work_queue()`.
+
+**Step 5.4**
+Record: Reachable from userspace only as a privileged BPF tracing
+program (`BPF_PROG_TYPE_TRACING` is explicitly allowed to call these
+kfuncs) attached to a function that runs in NMI, and only when that NMI
+interrupts an SCX section that has set `scx_locked_rq_state`. The rq
+lock is taken with IRQs disabled, so hardirq cannot nest; NMI can. That
+is a real window, not a hypothetical one, but it is config- and
+workload-specific (`CONFIG_SCHED_CLASS_EXT` plus such a tracing
+program).
+
+**Step 5.5**
+Record: The same NMI rule already exists for `scx_bpf_kick_cpu()`
+(`in_nmi()` → `scx_error()`). Lock-taking siblings (`destroy_dsq`, DSQ
+iteration, cpuperf set, sub-cap grant/revoke) are still unguarded in
+this tree; that is the other for-7.4 patch, not a hole this one opens.
+
+## Phase 6: This tree
+
+**Step 6.1**
+Record: `git describe HEAD` is `v7.3.6`. Makefile is `VERSION=7`,
+`PATCHLEVEL=3`, `SUBLEVEL=6`. `scx_locked_rq()` at
+`kernel/sched/ext/internal.h:2326` is the unfixed read. All three fast
+paths and `slice_oob` exist. The bug is in this tree.
+
+**Step 6.2**
+Record: Clean apply. The function body matches the patch context.
+`internal.h` includes `../sched.h`, which includes `<linux/interrupt.h>`
+and `<linux/sched.h>` (and thus `in_nmi()`). No backport edit needed.
+
+**Step 6.3**
+Record: No later commit in this tree adds an `in_nmi()` check to
+`scx_locked_rq()`. `git log --grep='scx_kf_allowed_ctx' --
+kernel/sched/ext/` is empty. Nothing else fixes this false-lock bug.
+
+`scx_kf_allowed_ctx()` missing does not make this patch unsafe. In
+v7.3.6 the kfuncs that would take a scheduler lock on a NULL
+`scx_locked_rq()` are not registered for `BPF_PROG_TYPE_TRACING`, and
+struct_ops callbacks do not run in NMI (Tejun’s note on the sibling
+patch: `ops.tick()` is the tick interrupt, not NMI). The one tracing-
+reachable caller that both reads `scx_locked_rq()` and takes a lock,
+`scx_bpf_dsq_reenq()`, takes `deferred_reenq_lock` on both the old and
+new paths; NULL only stops it from calling `schedule_deferred_locked()`
+and writing rq flags it does not own.
+
+## Phase 7: Subsystem
+
+**Step 7.1**
+Record: Scheduler class `kernel/sched/ext/`. Criticality IMPORTANT: it
+is the sched_ext class, config-gated by `CONFIG_SCHED_CLASS_EXT`, not a
+universal path, and not staging.
+
+**Step 7.2**
+Record: Active. The last 30 commits on these files are 7.3-rc fixes
+(stalls, UAF, bypass, proxy exec). The buggy fast paths are recent
+(July–August 2026) and already merged here.
+
+## Phase 8: Impact and risk
+
+**Step 8.1**
+Record: Config-specific. Users running a sched_ext scheduler who also
+run a tracing program that calls these kfuncs from NMI.
+
+**Step 8.2**
+Record: Trigger is an NMI while `scx_locked_rq_state` is set (normal
+during rq-locked SCX ops; IRQs are off, so only NMI nests) and a tracing
+program calls one of those kfuncs. Privileged BPF only. Not a syscall
+any unprivileged user can hit. The window is realistic on machines with
+an NMI watchdog or perf NMIs if a tracing program is attached to an NMI-
+context function; it is not the common sched_ext path.
+
+**Step 8.3**
+Record: Failure mode is a data race on `p->scx.slice` against
+`update_curr_scx()` (lost slice update; the July commit treats slice as
+the CPU-occupancy grant, including `SCX_CAP_BASE` revocation), a wrong
+local DSQ count, and a rq pointer the caller does not own.
+`scx_bpf_dsq_reenq()` can also take `schedule_deferred_locked()` and set
+`SCX_RQ_BAL_CB_PENDING` without the rq lock. That is scheduler-state
+corruption and can stall or mis-schedule tasks. It is not, by itself, a
+guaranteed oops. Severity HIGH.
+
+**Step 8.4**
+Record: Benefit is high for the sched_ext + tracing-from-NMI case and
+zero for everyone else (the check is `unlikely(in_nmi())`). Risk is very
+low: one predicate, existing unlocked paths, non-NMI behavior unchanged,
+maintainer-applied. Ratio favors backport.
+
+## Phase 9: Synthesis
+
+**Step 9.1**
+For: real false lock ownership; slice RMW race; rq handed out without
+the lock; rq-flag update from `schedule_deferred_locked()`; tiny and
+obviously correct; unlocked and NMI-safe exit paths already in this
+tree; Tejun suggested and applied it; applies cleanly to v7.3.6.
+
+Against: narrow trigger (privileged tracing BPF in NMI, not every
+sched_ext user); no crash report; the hard-lockup of lock-taking kfuncs
+is a different commit that this tree also lacks. That other bug is not
+introduced or widened by this patch.
+
+Unresolved: the git SHA of the for-7.4 commit was not in this checkout,
+so `b4 dig` was not run. The submitted patch text was verified from the
+mailing-list copy.
+
+**Step 9.2**
+1. Obviously correct and tested? PASS — one predicate; maintainer
+   applied it to for-7.4; behavior outside NMI is unchanged.
+2. Fixes a real bug that affects users? PASS — false rq-lock ownership
+   on a path the kernel registers for tracing programs.
+3. Important? PASS — scheduler-state race (slice and rq flags), severity
+   HIGH, not a cosmetic wrong count alone.
+4. Small and contained? PASS — one inline, about nine lines.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS — buggy code and the unlocked fallbacks
+   are present; no context conflict.
+
+**Step 9.3**
+Record: Not a device-id, quirk, DT, build, or documentation exception.
+It qualifies as a normal bugfix.
+
+**Step 9.4**
+Backport it to this 7.3.6 tree. The false lock claim is real, the repair
+is the unlocked paths this tree already has, and callers that would take
+a lock or dereference NULL when `scx_locked_rq()` is NULL cannot run
+from NMI here.
+
+Verification:
+- [Phase 1] Parsed subject and tags from the given message: Suggested-by
+  and Signed-off-by Tejun Heo; Link to lore; no Fixes/Reported-
+  by/syzbot/Cc stable
+- [Phase 2] Diff is the `in_nmi()` early return in `scx_locked_rq()`
+  only
+- [Phase 2] Confirmed current body at `kernel/sched/ext/internal.h:2326`
+  is the bare `__this_cpu_read`
+- [Phase 2] Confirmed `scx_bpf_task_set_slice()` (`ext.c:9944`) writes
+  `p->scx.slice` only when `scx_locked_rq()` matches, else
+  `set_task_slice_oob()`
+- [Phase 2] Confirmed `update_curr_scx()` (`ext.c:1420`) does a non-
+  atomic `curr->scx.slice -= ...`
+- [Phase 2] Confirmed `scx_bpf_dsq_nr_queued()` (`ext.c:10131`) uses
+  `scx_locked_rq() ?: this_rq()`
+- [Phase 2] Confirmed `scx_bpf_locked_rq()` (`ext.c:10934`) returns that
+  rq or calls `scx_error()`
+- [Phase 3] `git blame`: `scx_locked_rq()` from `0c2b8356e43022`
+  (2025-09-03); direct slice path from `46a85ae6fe5b46` (2026-07-13);
+  DSQ local resolution from `3dd52416e44a70` (2026-08-11)
+- [Phase 3] `git merge-base --is-ancestor` for those two later commits
+  against HEAD: both ancestors
+- [Phase 3] `git log --grep='scx_kf_allowed_ctx' -- kernel/sched/ext/`:
+  no match. `git grep scx_kf_allowed_ctx`: no match
+- [Phase 3] `git log --oneline --grep=NMI -- kernel/sched/ext/`:
+  `e06ece82d7b07` and `f883dbb64ca53` are present (NMI kick error and
+  lock-free exit claim)
+- [Phase 4] lore.kernel.org fetch of the Link URL: 403. Patch and
+  Tejun’s “Applied 1-2 to sched_ext/for-7.4” retrieved from lore mirrors
+  / openwall / lkml archives. Message-ids `20260903035719.721445-1` and
+  `7567d46cf1bbae3377b0c84aa5e4a030`
+- [Phase 4] Sibling patch `20260902093611.52651-1` adds
+  `scx_kf_allowed_ctx()` and is not in this tree. v7.4 pull text
+  describes NMI nesting as a hard-lock hazard
+- [Phase 4] `b4 dig` not run: commit is not in this checkout and no SHA
+  was given
+- [Phase 5] `scx_kfunc_context_filter()` (`ext.c:11341`) allows tracing
+  only for any/idle/cid and rejects `scx_kfunc_ids_no_tracing`
+- [Phase 5] `scx_kfunc_ids_any` contains `scx_bpf_task_set_slice`,
+  `scx_bpf_dsq_nr_queued`, `scx_bpf_dsq_reenq`, `scx_bpf_locked_rq`.
+  Registered for `BPF_PROG_TYPE_TRACING` at `ext.c:11526`
+- [Phase 5] `scx_bpf_cpuperf_set` is in `scx_kfunc_ids_no_tracing`.
+  select_cpu kfuncs are not registered for tracing (`idle.c:1566`).
+  `scx_bpf_sub_dispatch` is dispatch-only
+- [Phase 5] `scx_claim_exit()` comment at `ext.c:7025`: “Lock-free and
+  safe to call from any context including NMI.” `scx_finish_exit()`
+  skips the backtrace when `in_nmi()`
+- [Phase 5] `scx_hardlockup()` does not call `scx_locked_rq()`
+- [Phase 5] `schedule_deferred_locked()` writes `rq->scx.flags` and
+  asserts the rq lock; `schedule_deferred()` queues irq_work
+- [Phase 6] `git describe HEAD` = `v7.3.6`; Makefile `7.3.6`
+- [Phase 6] `in_nmi()` is provided via `preempt.h` / `interrupt.h`
+  included from `kernel/sched/sched.h`, which `internal.h` includes
+- [Phase 8] Trigger and failure mode verified from the kfunc bodies
+  above, not from a bug report
+- UNVERIFIED: mainline commit SHA (not in this tree). No user or syzbot
+  reproduction was found. Whether a given BPF program writes `struct rq`
+  fields after `scx_bpf_locked_rq()` depends on that program; the kernel
+  side of the false return was verified
 
 **YES**
 
- drivers/net/dsa/qca/qca8k-8xxx.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ kernel/sched/ext/internal.h | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/drivers/net/dsa/qca/qca8k-8xxx.c b/drivers/net/dsa/qca/qca8k-8xxx.c
-index 27c0f527bed90..c3170db8e662f 100644
---- a/drivers/net/dsa/qca/qca8k-8xxx.c
-+++ b/drivers/net/dsa/qca/qca8k-8xxx.c
-@@ -153,6 +153,8 @@ qca8k_set_page(struct qca8k_priv *priv, u16 page)
+diff --git a/kernel/sched/ext/internal.h b/kernel/sched/ext/internal.h
+index f12d15b059f41..baa02f88ca098 100644
+--- a/kernel/sched/ext/internal.h
++++ b/kernel/sched/ext/internal.h
+@@ -2349,6 +2349,15 @@ static inline void scx_schedule_reenq_local(struct rq *rq, u64 reenq_flags)
+  */
+ static inline struct rq *scx_locked_rq(void)
+ {
++	/*
++	 * Tracing progs can call kfuncs from NMI. scx_locked_rq_state tracks
++	 * the rq locked by the interrupted context, so a non-NULL read from
++	 * NMI would falsely claim its lock. Return NULL from NMI so that
++	 * callers take their unlocked paths.
++	 */
++	if (unlikely(in_nmi()))
++		return NULL;
++
+ 	return __this_cpu_read(scx_locked_rq_state);
+ }
  
- 	ret = bus->write(bus, 0x18, 0, page);
- 	if (ret < 0) {
-+		/* The switch may or may not have switched pages. */
-+		*cached_page = 0xffff;
- 		dev_err_ratelimited(&bus->dev,
- 				    "failed to set qca8k page\n");
- 		return ret;
-@@ -839,7 +841,7 @@ qca8k_mdio_write(struct qca8k_priv *priv, int phy, int regnum, u16 data)
- 
- 	ret = qca8k_set_page(priv, page);
- 	if (ret)
--		goto exit;
-+		goto unlock;
- 
- 	ret = qca8k_mii_write32(bus, 0x10 | r2, r1, val);
- 	if (ret < 0)
-@@ -854,6 +856,7 @@ qca8k_mdio_write(struct qca8k_priv *priv, int phy, int regnum, u16 data)
- 	if (!ret)
- 		ret = ret1;
- 
-+unlock:
- 	mutex_unlock(&bus->mdio_lock);
- 
- 	return ret;
-@@ -880,7 +883,7 @@ qca8k_mdio_read(struct qca8k_priv *priv, int phy, int regnum)
- 
- 	ret = qca8k_set_page(priv, page);
- 	if (ret)
--		goto exit;
-+		goto unlock;
- 
- 	ret = qca8k_mii_write_hi(bus, 0x10 | r2, r1 + 1, val);
- 	if (ret < 0)
-@@ -899,6 +902,7 @@ qca8k_mdio_read(struct qca8k_priv *priv, int phy, int regnum)
- 	if (!ret)
- 		ret = ret1;
- 
-+unlock:
- 	mutex_unlock(&bus->mdio_lock);
- 
- 	if (ret >= 0)
 -- 
 2.53.0
 
