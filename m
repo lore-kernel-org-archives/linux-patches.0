@@ -1,59 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873333;
-	b=1XCnU3KemBN2k/pHaYCMW5sJTF/QhlxTjkt2WgfdZvUvAD8DCZs5/XkiI4eIUjvZ5nEW
-	 oUKKDxCd7ehcFQ1C0KwFGrtblSET/lkJswkLzsbzgc6hTQr8Im0Kl98gt0paJuuGDxP4r
-	 7eAtmwWAPmgkvauI4nUiyED5ZVotWtzgPKoIagMN6Wg7mfv4Xoa/yzNySNvG65i0Nu8pX
-	 vSDt/naEzLTHORzR4YSD8ACeNZHL77Hb8xNcVYdHNUMRGcBsrGjb8HD916jPOk6wdHOVn
-	 q3KsL7X/CaSOLZkeAybVgsYy5otnIkP0hJQD/lg+9mf+NWmUMhAnv9CAYWpfmC4lfLA==
+	t=1797873335;
+	b=TWPu2eAv2w8foMyyJd6HeQf4zSWXKNuACYdUkhlRGyRCDwUApfGOwu5fvtvKO2RiCElO
+	 SlRp0xqEethYWrb3f4UkG16On31dZgjpUK8ED6ZwrbhWJ9HfVPvyuu7VBZ1pJtN3w6IKa
+	 FpPvFhh3zl2u9OqztNar71IYbvT+uFtrtu+wozup07e57je+dz27bcbJOfuefjujEw3rx
+	 o0zlNONEOpxrfZ9Hen4bBPz/ttw1WUk9AHIH5KaweFKEyp8gSFE7qhsTY86D60zhv/LWd
+	 4nXasxXvIeoJmBWTVnW6ilP2laUcZsRpAbqDB5jeHTKIguo4e7aao4W+dCkrFo4UXBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873333;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873335;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Dyid7uw4AXK52p/GGBubdU6W9xI1M3/CcZhbYfN7ijE=;
-	b=d5FY+WxlfEKzgVkMfGvd9nbvmBCtune4/SLA3ovvK0QwM0RPTqh4HIBAVTCi11COvX4E
-	 dHkP+tApaNckavL6OCHkHg6KirgPW8Onul5SiTLmuLj/i3HYJtBpSTQ11KeZTIVI+C1il
-	 fsRcOHWcXxSJnn6sWv7IdGF+DvIVf5/234H+VBHk+HqlmIw/KV/lu6XiW7ozHm6wEkjwA
-	 50/joufrA2Hs3GHrg9qw4LvvFTiqjvrFOQWTgEDQ7aEaManQd3wAyvkouQVxNP4K0hMEf
-	 Ak4rZKnaWD/EI86V9oP59rXd+LWJopquBf4bvB/qSUG3lFR9/8KquqxDnVosqPZuG0w==
+	bh=lGQQ2rMVw+iw1uIxn2ysSTdyDs1HZC9ghG5UpmitAWA=;
+	b=Cp/gpHtvfw/0+fK1SHvSRnRdnDL5uYHQP/xfahOKCKdBH1IYAu9asXH1LiwwjBxKLclO
+	 u4awToIhw51DbguNuE0ijuPcr6Kxj5gY4MtW0oHR161yhV0OGKE77FFYGPLiDwiIPI+mC
+	 AHT30FK0opccGou+QH5W6VhbSaya/JfeCm8jGvZhUyPOC0P7Nmfx8oIQTIquPRgRUTIYa
+	 w9Ndat4xk+h6adPTM7QSXru0+spUBQCB4ZI12IgaaF6X7RyoRrJafYds85Z1xlgjk9qdg
+	 YwyBWDI4V2/xuJ8Mm2Mb4KvnQ9nCjlNUR2pctbWX615PRb/QqimcwOO8QDsp/e28Ucw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UZCGCn/A";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oissqxaj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 733B9606F9E3;
-	Mon, 21 Dec 2026 17:15:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 819A9606A33B;
+	Mon, 21 Dec 2026 17:15:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UZCGCn/A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BF5D1F00AC4;
-	Mon, 21 Dec 2026 17:15:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oissqxaj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C93D71F000E7;
+	Mon, 21 Dec 2026 17:15:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873333;
-	bh=Dyid7uw4AXK52p/GGBubdU6W9xI1M3/CcZhbYfN7ijE=;
+	s=k20260515; t=1797873335;
+	bh=lGQQ2rMVw+iw1uIxn2ysSTdyDs1HZC9ghG5UpmitAWA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UZCGCn/AbS222ABV9sRBbwfW787h2PLduQGbfnNm/b5HEU4Ew/Blk7BPD18RB01ay
-	 tGhyxbtVATID93c0LLYwz2O0LoJa/T45P26xlJHcQsRGi7LmRs3R5OfE0i74ShSL2j
-	 rddUFGx8oC2CP1fR3/QwpDqWPVP3P04YaGZnfKOfTSjk0KU5QY1mnTE+MKne8lYWD9
-	 Z4tNwgriTEvk1U3dkaWzUM86LY+NeG26TgCM5Cmw9LxazcMOua2YHkFfDQEhomqAwL
-	 txOgbxq8q7Zw8ru++pqu5lSFavbsXb2HdrGf5pGagCA33hIgNKEF0YWOJq/3g5/Qfj
-	 21iNcWqXjZjfg==
+	b=Oissqxajjp9d1xMnZZqNUpqCY449BTIRxArka61SJBKibmkhlVrntVsnU1tGxwVA6
+	 xKpzsJ9teDCsctEdn97USJBll2sLoMyqNP5peJuI1SsBKDrcQur//WsC0PEIGidws4
+	 PHGgnhVImJzhKMvGwK/oN2w5VQ7KQs5mdLV4SDHo/vFYZXM/D91YmnfMwwfkiAEKfX
+	 BTXOhU5YMK0L4C2AKovlBQb5jaTgYipT7624SCXiNVtCtGAjAeNWkOqAJzhhLLXgIA
+	 4lUJ8+ke/RjRXSkYwpK5baO6wuEJuIAB0ZkvLubqvHgHlQ3ULS76q+6V+Y6ax5qRpB
+	 L7X1idVpspaxg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>,
-	Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
+Cc: Srish Srinivasan <ssrish@linux.ibm.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	agross@kernel.org,
-	linux-arm-msm@vger.kernel.org,
+	jejb@linux.ibm.com,
+	zohar@linux.ibm.com,
+	dhowells@redhat.com,
+	paul@paul-moore.com,
+	jmorris@namei.org,
+	serge@hallyn.com,
+	linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] firmware: qcom: scm: Allow QSEECOM on the Glymur QCB
-Date: Mon, 21 Dec 2026 11:49:49 -0500
-Message-ID: <20261221171316.1184659-74-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] keys/trusted/tpm2: Validate TPM2_Create object sizes separately
+Date: Mon, 21 Dec 2026 11:49:50 -0500
+Message-ID: <20261221171316.1184659-75-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,300 +77,367 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+From: Srish Srinivasan <ssrish@linux.ibm.com>
 
-[ Upstream commit d745bbeb0f780d7e2dbe9a5ba08db3ee89eec8c0 ]
+[ Upstream commit 9dbaf2346de978331f202d1a700b07af84c5795b ]
 
-Add Glymur QCB board to the QSEECOM allowlist for enabling access to
-efivars and uefi bootloader.
+TPM2_Create returns outPrivate, outPublic, creationData, creationHash and
+creationTicket in its response parameter area. However, only outPrivate and
+outPublic are included in the trusted key blob. The size of the blob is
+therefore not determined by the size of the complete response parameter
+area.
 
-Reviewed-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Signed-off-by: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260908-glymur-qcb-v3-3-c194c0219218@oss.qualcomm.com
-Signed-off-by: Bjorn Andersson <andersson@kernel.org>
+tpm2_seal_trusted() currently compares the size of the complete response
+parameter area against MAX_BLOB_SIZE. This can reject a valid response
+when the remaining response outputs cause the entire response parameter
+area to exceed MAX_BLOB_SIZE, even though the outPrivate and outPublic
+TPM2B structures consumed by tpm2_key_encode() remain small enough to be
+encoded in the key blob.
+
+This is observed when creating larger trusted keys using the swtpm TPM 2.0
+emulator backed by libtpms.
+
+For example, requesting a 113-byte key succeeds, 114 fails.
+
+~$ keyctl add trusted trusted_key1 "new 113 keyhandle=0x81000001" @u
+520504613
+~$ keyctl add trusted trusted_key2 "new 114 keyhandle=0x81000001" @u
+add_key: Argument list too long
+~$
+
+Remove the MAX_BLOB_SIZE check on the complete response parameter area.
+Instead, use the response length passed to tpm2_key_encode() to validate
+that the outPrivate and outPublic TPM2B structures are fully contained
+in the response before accessing them.
+
+Previously, a response parameter area larger than MAX_BLOB_SIZE was
+rejected with -E2BIG before ASN.1 encoding. With this change, if the
+resulting encoded blob does not fit in payload->blob, the error returned by
+asn1_encode_sequence() is propagated instead.
+
+Also, use scope-based cleanup to simplify resource management.
+
+Signed-off-by: Srish Srinivasan <ssrish@linux.ibm.com>
+Link: https://lore.kernel.org/r/20260926184203.479203-1-ssrish@linux.ibm.com
+Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `d745bbeb0f78` to the checked-out Linux v7.3.6 tree.** It
-adds one board ID to an existing driver. The main applicability question
-is that v7.3.6 does not ship a Glymur QCB device tree. I compiled the
-upstream QCB board description against this checkout’s own device-tree
-includes and checked its root identifiers against the local allowlist.
-The QCB went from no match to a match with the candidate applied. Both
-Glymur boards already shipped by v7.3.6 continued to match. This
-verifies the ID change. End-to-end EFI-variable access on physical QCB
-hardware remains unverified.
+I recommend backporting this to v7.3.6 (YES). It isn't a crash fix. It
+fixes a documented key-creation request that fails, and it adds bounds
+checks on data returned by the TPM. It needs a small context change to
+apply.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-- **1.1 Record:** The subsystem is `firmware: qcom: scm`. The verb is
-  “Allow.” The stated intent is to enable QSEECOM on the Glymur Qualcomm
-  Compute Board.
-- **1.2 Record:** The complete trailers are `Reviewed-by: Mukesh Ojha
-  <mukesh.ojha@oss.qualcomm.com>`, `Reviewed-by: Dmitry Baryshkov
-  <dmitry.baryshkov@oss.qualcomm.com>`, `Signed-off-by: Gopikrishna
-  Garmidi <gopikrishna.garmidi@oss.qualcomm.com>`, the `Link:` below,
-  and `Signed-off-by: Bjorn Andersson <andersson@kernel.org>`. There is
-  no `Reported-by`, `Tested-by`, `Acked-by`, `Fixes`, or stable `Cc`
-  trailer. [Commit’s Link
-  trailer](https://patch.msgid.link/20260908-glymur-
-  qcb-v3-3-c194c0219218@oss.qualcomm.com)
-- **1.3 Record:** The author identifies EFI-variable and UEFI bootloader
-  access as the purpose. The message gives no affected kernel version,
-  crash, reproducer, or failed boot. The series cover reports that the
-  board boots to a shell with its root filesystem on NVMe. [Series cover
-  letter](https://patch.msgid.link/20260908-glymur-
-  qcb-v3-0-c194c0219218@oss.qualcomm.com)
-- **1.4 Record:** This is explicit hardware enablement. The concrete
-  limitation is that the SCM driver skips QSEECOM registration when the
-  QCB’s root identifiers do not match its allowlist.
+- **1.1** Record: subsystem `keys/trusted/tpm2`. Verb "Validate", which
+  here is a correctness fix. The intent is to stop rejecting valid
+  TPM2_Create responses, and to check the outPrivate/outPublic sizes
+  against the actual response length.
+- **1.2** Record: tags are `Signed-off-by: Srish Srinivasan` (IBM),
+  `Link: lore 20260926184203.479203-1-ssrish@linux.ibm.com`, `Reviewed-
+  by: Jarkko Sakkinen` (TPM/KEYS-TRUSTED maintainer), and `Signed-off-
+  by: Jarkko Sakkinen`. There are no Reported-by, Tested-by, Fixes or
+  Cc: stable tags.
+- **1.3** Record:
+  - **Bug:** `tpm2_seal_trusted()` compares the size of the whole
+    TPM2_Create response parameter area against MAX_BLOB_SIZE (512).
+    That area includes outPrivate, outPublic, creationData, creationHash
+    and creationTicket, but only outPrivate and outPublic go into the
+    blob.
+  - **Symptom:** `keyctl add trusted k "new 114 keyhandle=..."` fails
+    with E2BIG ("Argument list too long"); 113 works. The documented
+    range is 32–128 bytes.
+  - **Where seen:** swtpm/libtpms. No kernel version is named.
+- **1.4** Record: this is an open bug fix (wrongly rejected valid
+  input). It also hides a hardening change: the TPM-supplied TPM2B sizes
+  are now checked against the response length before being dereferenced.
 
-### Phase 2 — Diff
+## Phase 2: Diff analysis
 
-- **2.1 Record:** One file, `drivers/firmware/qcom/qcom_scm.c`, changes
-  by **+1/−0**. The sole hunk adds an initializer to
-  `qcom_scm_qseecom_allowlist[]`. No function changes.
-- **2.2 Record:** Before the change, a QCB that passes the QSEECOM
-  firmware-version query reaches the unmatched-machine branch, logs
-  `qseecom: untested machine, skipping`, and returns success without
-  registering the child device. With the new ID, the same board proceeds
-  to `platform_device_alloc()` and `platform_device_add()` on the normal
-  probe path. [Local QSEECOM initialization]( /home/sasha/linux-
-  cve/drivers/firmware/qcom/qcom_scm.c:2359)
-- **2.3 Record:** The mechanism is a missing board-specific match. The
-  QCB advertises `qcom,glymur-qcb` and `qcom,glymur`. Neither matches
-  the existing CRD-specific entry, `qcom,glymur-crd`.
-- **2.4 Record:** The string agrees exactly with the upstream board
-  description. Regression risk is low and confined to machines
-  advertising the new ID. The driver explains why board validation
-  matters here: its QSEECOM implementation has limited support for re-
-  entrant calls. [Allowlist and rationale](/home/sasha/linux-
-  cve/drivers/firmware/qcom/qcom_scm.c:2308)
+- **2.1** Record: one file, `security/keys/trusted-keys/trusted_tpm2.c`,
+  +24/−18. Two functions change, `tpm2_key_encode()` and
+  `tpm2_seal_trusted()`. It is a single-file surgical change.
+- **2.2** Record, before → after per hunk:
+  - **`tpm2_key_encode()`, before:** `priv_len` (a u16) is read from the
+    TPM data without any check against `len`. `get_unaligned_be16(src +
+    priv_len)` can read up to about 64 KB past the 4096-byte response
+    buffer. A size of 0xFFFE or 0xFFFF wraps the u16 when 2 is added.
+  - **`tpm2_key_encode()`, after:** `len < 4` returns -EINVAL. `priv_len
+    + 2 > len` and `priv_len + pub_len > len` return -EIO. The lengths
+    are now u32. Scratch memory uses `__free(kfree)`, which replaces the
+    goto/kfree error path.
+  - **`tpm2_seal_trusted()`:** the `blob_len > MAX_BLOB_SIZE` check is
+    dropped. The TPM_BUF_INVALID check and the `buf->length - offset <
+    blob_len` check stay.
+- **2.3** Record: two things are fixed. The main one is a logic fix: a
+  size check applied to the wrong quantity. The second is memory safety:
+  TPM-provided sizes were not validated before access. That second issue
+  (a 2-byte out-of-bounds read) is only reachable with a malformed or
+  malicious TPM response.
+- **2.4** Record: the output is still bounded. `asn1_encode_sequence()`
+  limits writes to `sizeof(payload->blob)`, and the scratch-size WARN
+  check is unchanged. No new write path. Low regression risk. One
+  caveat: on 64-bit, a response whose `blob_len` has the top bit set
+  becomes negative as an `int`. That passed the old check and still
+  passes after this patch, so it is neither fixed nor introduced here.
 
-### Phase 3 — Git history
+## Phase 3: Git history
 
-- **3.1 Record:** Blame traces the version query and skip behavior to
-  `00b1248606ba`, first present in v6.7. Commit `f83b42705782` converted
-  the root match to the current helper. Commit `87a1698cb806` added the
-  distinct Glymur CRD. These establish the history of the gate; there is
-  no identified QCB regression-introducing commit.
-- **3.2 Record:** No `Fixes:` target was supplied. I inspected the
-  original QSEECOM implementation and neighboring CRD addition instead.
-- **3.3 Record:** Recent local SCM history includes comparable allowlist
-  additions for the Asus Zenbook A16 (`ca8c96d3187a`) and Honor
-  Magicbook Art 14 (`cfe9b47ef18b`). The candidate was patch 3 of a
-  four-patch QCB bring-up series.
-- **3.4 Record:** Gopikrishna Garmidi previously contributed the local
-  Mahua CRD allowlist entry, `0ff62b7f1b35`. The checkout identifies
-  Bjorn Andersson and Konrad Dybcio as maintainers for this file.
-  Andersson signed the candidate.
-- **3.5 Record:** The C change has no missing driver prerequisite. Its
-  runtime input is a DT advertising the QCB ID. Companion commits
-  `4368f1e36171` and `fab66eeb06b3` document that ID and supply the
-  board DTS, respectively. An arm64 bootloader can supply the DTB
-  independently of the kernel build. [arm64 boot
-  protocol](/home/sasha/linux-
-  cve/Documentation/arch/arm64/booting.rst:165)
+- **3.1** Record:
+  - The parsing in `tpm2_key_encode()` comes from f2219745250f ("use
+    ASN.1 TPM2 key format", v5.13).
+  - The E2BIG check goes back to 2e19e10131a08 (2019), reworked by
+    3d9e043dab0a0.
+  - Since v5.13 only priv and pub are stored, but the whole-area check
+    was kept. It has been overly strict ever since.
+- **3.2** Record: there is no Fixes: tag. The logical origin is
+  f2219745250f, which is in this tree.
+- **3.3** Record: the mainline parent is d909d83901496 ("move TPM-
+  specific fields into struct trusted_key_tpm"). It is part of the PKWM
+  refactor series and is not in this tree. That causes only a context
+  difference: `private->` versus `options->`. No mainline follow-up
+  fixes to 9dbaf2346de97 exist.
+- **3.4** Record: the author (IBM) is an active contributor to trusted
+  keys (the PKWM series, f92d0ccb05bf9). The maintainer reviewed the
+  patch over three revisions.
+- **3.5** Record: there is no functional prerequisite. `__free()`
+  already exists and is used in this file.
 
-### Phase 4 — Mailing lists
+## Phase 4: Mailing list
 
-- **4.1 Record:** `b4 dig` matched the upstream commit by patch ID. It
-  found v1, v2, and v3, with v3 the latest revision found. The one-line
-  SCM addition is identical across all three. Mukesh Ojha and Dmitry
-  Baryshkov reviewed v1. I found no objection or stable nomination for
-  the SCM change in the retrieved threads. [Original review
-  thread](https://lore.kernel.org/linux-arm-msm/20260717-glymur-
-  qcb-v1-3-aaf1cff84aab@oss.qualcomm.com/) · [v2
-  posting](https://lkml.iu.edu/hypermail/linux/kernel/2608.1/02748.html)
-  · [v3 posting](https://patch.msgid.link/20260908-glymur-
-  qcb-v3-3-c194c0219218@oss.qualcomm.com)
-- **4.2 Record:** `b4 dig -w` confirmed both local maintainers were
-  recipients, together with the `linux-arm-msm`, `devicetree`, and
-  `linux-kernel` lists. The two `Reviewed-by` trailers are supported by
-  review replies.
-- **4.3 Record:** The commit links to the submission. The archive search
-  for the board and `efivars` returned series and pull-request
-  correspondence. I found no separate user incident, affected-user
-  count, or QCB EFI-variable test result.
-- **4.4 Record:** The other patches document the board ID, document its
-  embedded controller, and add its DTS. The v3 cover records a rebase
-  and removal of an earlier series prerequisite after it landed in
-  linux-next. The QSEECOM hunk itself references no symbol from those
-  patches. [Series and change
-  history](https://patch.msgid.link/20260908-glymur-
-  qcb-v3-0-c194c0219218@oss.qualcomm.com)
-- **4.5 Record:** I found no stable-specific technical discussion. The
-  stable archive returned HTTP 404 for the exact subject, while a
-  release-subject control query succeeded. That search cannot establish
-  that no discussion exists.
+- **4.1** Record: `b4 dig -a` found three revisions, v1 (09-02), v2
+  (09-10) and v3 (09-27). The applied version is v3, the latest. Jarkko
+  asked for simpler checks, for -EIO instead of -EFAULT, and for
+  `__free`. He then gave Reviewed-by: "leaves the tree to cleaner
+  state". There were no NAKs. The Sashiko bot made one Low-severity
+  style remark about mixing goto and `__free` in `tpm2_seal_trusted()`,
+  which was not acted on. No one asked for stable.
+- **4.2** Record: the TPM maintainer (Jarkko) reviewed it on linux-
+  integrity.
+- **4.3** Record: there is no separate bug report. The commit message
+  has a reproducer.
+- **4.4** Record: this is a standalone patch, not part of a series.
+- **4.5** Record: there is no thread on the stable list.
 
-### Phase 5 — Code semantics
+## Phase 5: Code semantics
 
-- **5.1 Record:** No function is added or modified. The direct consumer
-  of the changed table is `qcom_scm_qseecom_init()`.
-- **5.2 Record:** Its caller is `qcom_scm_probe()`, the SCM platform-
-  driver probe. The match occurs during device initialization. [Probe
-  call site](/home/sasha/linux-
-  cve/drivers/firmware/qcom/qcom_scm.c:2945)
-- **5.3 Record:** The initializer queries the firmware version, matches
-  the live DT root, and registers the `qcom_qseecom` platform device.
-  Its driver looks up `qcom.tz.uefisecapp` and registers an auxiliary
-  client if the app is available. [Root matching](/home/sasha/linux-
-  cve/drivers/of/base.c:488) · [Client registration](/home/sasha/linux-
-  cve/drivers/firmware/qcom/qcom_qseecom.c:36)
-- **5.4 Record:** The auxiliary driver calls `efivars_register()` with
-  the Qualcomm variable operations. Userspace can then access those
-  operations through `efivarfs` when configured. The board match itself
-  has no direct unprivileged syscall entry point in the traced path.
-  [EFI registration](/home/sasha/linux-
-  cve/drivers/firmware/qcom/qcom_qseecom_uefisecapp.c:831) · [Kconfig
-  description](/home/sasha/linux-cve/drivers/firmware/qcom/Kconfig:81)
-- **5.5 Record:** The existing CRD and Zenbook entries use the same
-  board-specific pattern. Both retained their positive matches in the
-  before-and-after comparison.
+- **5.1** Record: `tpm2_key_encode()` and `tpm2_seal_trusted()`.
+- **5.2** Record: `tpm2_seal_trusted()` is the TPM2 `seal` operation of
+  trusted keys. It runs from `trusted_instantiate()` on
+  `add_key("trusted", "new N ...")`. `tpm2_key_encode()` has only this
+  one caller.
+- **5.3** Record: the callees are the `asn1_encode_*` helpers and
+  `kmalloc`. The data comes from `tpm_transmit_cmd()` into a kzalloc'd
+  TPM_BUFSIZE buffer.
+- **5.4** Record: the path is reachable from userspace via `keyctl add
+  trusted`. The E2BIG failure is deterministic for key sizes above the
+  TPM's overhead threshold.
+- **5.5** Record: the load path (`tpm2_key_decode()`) already limits
+  priv+pub to MAX_BLOB_SIZE, so blobs from the patched seal path stay
+  loadable. The sibling bounds fixes 114f00d738f15 and 11077cbcc2695 are
+  in this tree; the latter was tagged Cc: stable (v5.13+).
 
-### Phase 6 — Local applicability
+## Phase 6: Local tree
 
-- **6.1 Record:** `HEAD` is `1a0388846138`, tagged **v7.3.6**. The SCM
-  driver, QSEECOM allowlist, UEFI client, and Glymur SCM node exist
-  here. The QCB entry, binding, DTS, and DTB Makefile target are absent.
-  Both companion commits are outside `HEAD` ancestry. [Local Glymur SCM
-  node](/home/sasha/linux-cve/arch/arm64/boot/dts/qcom/glymur.dtsi:402)
-  · [Local DTB targets](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/qcom/Makefile:19)
-- **6.2 Record:** `git apply --check --verbose` succeeded with a three-
-  line offset and no edits required. As a separate compatibility check,
-  I compiled the upstream QCB DTS against v7.3.6’s includes. The
-  resulting DTB contains both the expected QCB root ID and the
-  `qcom,scm` driver match. Compilation emitted duplicate-unit-address
-  warnings in the shared Glymur DTSI.
-- **6.3 Record:** A targeted local history search and inspection of the
-  actual allowlist found no equivalent QCB entry or generic Glymur
-  fallback. A static comparison using the compiled QCB root confirmed
-  that only the candidate table matches it.
+- **6.1** Record: the tree is v7.3.6. The buggy check (line 339) and the
+  unchecked parsing (lines 34–40) are both present.
+- **6.2** Record: as-is, `git apply --check` fails on the `private->`
+  context. After changing `private->blobauth_len`/`keyhandle` to
+  `options->` and dropping the `private` declaration line, `git apply
+  --recount --check` succeeds on all 5 hunks.
+- **6.3** Record: no equivalent fix is in this tree.
 
-### Phase 7 — Subsystem
+## Phase 7: Subsystem
 
-- **7.1 Record:** **Peripheral, platform-specific.** The affected
-  component is Qualcomm SCM firmware support. The added entry selects
-  one board.
-- **7.2 Record:** The local Qualcomm firmware history is active. Its
-  most recent 20 changes include PAS fixes, probe cleanup, and board-
-  specific QSEECOM additions.
+- **7.1** Record: `security/keys`, TPM2 trusted keys. IMPORTANT (used
+  for EVM, encrypted keys and dm-crypt key material on TPM systems).
+- **7.2** Record: actively maintained, with several 2026 fixes in this
+  file.
 
-### Phase 8 — Impact and risk
+## Phase 8: Impact and risk
 
-- **8.1 Record:** The beneficiaries are Glymur QCB users booting with
-  its identifying DTB and QSEECOM enabled. The arm64 defconfig enables
-  both QSEECOM and its UEFI client. [arm64 defconfig](/home/sasha/linux-
-  cve/arch/arm64/configs/defconfig:276)
-- **8.2 Record:** The omission affects each applicable SCM probe after a
-  successful version query. EFI-variable service also requires the
-  secure application to be available. The trigger is deterministic and
-  platform-specific.
-- **8.3 Record:** **Medium functional severity on the QCB.** The
-  omission suppresses this EFI-variable provider. The evidence supports
-  a loss of firmware functionality. It establishes neither a kernel
-  crash nor an inability to boot.
-- **8.4 Record:** **Meaningful board-specific benefit, low regression
-  risk.** The missing in-tree DTS limits who immediately benefits. The
-  externally supplied DTB test shows why the entry is still usable by
-  this kernel, and the firmware-version and application-presence checks
-  continue to apply.
+- **8.1** Record: users of TPM2 trusted keys, including VMs whose vTPM
+  is swtpm/libtpms.
+- **8.2** Record: triggered on any trusted-key creation whose full
+  TPM2_Create response exceeds 512 bytes. With swtpm that means 114–128
+  byte keys.
+  - A policy digest (outPublic) or blobauth (outPrivate sensitive area)
+    lowers that threshold byte for byte. This follows from the template
+    the kernel sends, but I did not test it.
+  - Triggering needs permission to add trusted keys.
+- **8.3** Record: a documented operation fails with E2BIG. Severity
+  MEDIUM, with no crash. The hardening part covers a LOW-severity out-
+  of-bounds read from a malformed TPM response.
+- **8.4** Record: moderate benefit, low risk (42 lines in one file,
+  maintainer-reviewed, output still bounded, in mainline since v7.4-rc1
+  with no follow-ups).
 
-### Phase 9 — Synthesis
+## Phase 9: Synthesis
 
-- **9.1 Record:** Evidence for inclusion is the exact board-ID match,
-  existing local driver stack, clean application, two reviews, and
-  verified match behavior. The limitations are the absent bundled QCB
-  DTB and lack of an end-to-end hardware test. Deployment prevalence and
-  the number of affected users are unknown.
-- **9.2 Record:** The requested stable criteria evaluate as follows.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8)
+- **9.1** Record:
+  - **For:** documented key sizes don't work, and the reproducer is
+    deterministic. The fix adds validation of untrusted TPM sizes (u16
+    wrap, out-of-bounds header read). It is small, reviewed by the
+    maintainer over three revisions, has no follow-ups, and blob
+    compatibility is kept.
+  - **Against:** no crash or corruption. The limitation has existed for
+    years. The `__free` cleanup is mixed in. A context adjustment is
+    needed.
+  - **Unresolved:** whether hardware TPMs hit the same threshold; only
+    swtpm is shown.
+- **9.2** Record:
+  1. Obviously correct and tested: PASS (reviewed; reproducer in the
+     commit message).
+  2. Real bug: PASS.
+  3. Important: borderline PASS (a valid documented request fails; also
+     hardening).
+  4. Small and contained: PASS.
+  5. No new features or APIs: PASS (it removes a wrong limit).
+  6. Applies here: PASS with a trivial context adaptation.
+- **9.3** Record: none of the exception categories apply.
+- **9.4** Record: YES.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS for the ID change | The compiled
-  board description matches the patched table. Both existing Glymur
-  controls retain their matches. Hardware operation is unverified. |
-  | Fixes a real user-facing limitation | PASS | The local code
-  demonstrably skips registration for the QCB identifiers. |
-  | Important crash, security, corruption, or deadlock fix | FAIL | The
-  verified impact is missing board functionality. |
-  | Small and contained | PASS | One initializer, one file, +1/−0. |
-  | No new feature implementation or API | PASS | Reuses the existing
-  QSEECOM and EFI-variable interfaces. |
-  | Applies to this tree | PASS | The upstream hunk passes the local
-  apply check. |
+## Verification
 
-- **9.3 Record:** The applicable stable exception is **adding a device
-  ID to an existing driver**. The local rules explicitly allow that
-  category independently of the serious-bug criterion.
-- **9.4 Record:** Include the single SCM entry in v7.3.6. A QCB DTB is
-  required at boot, but the companion board-DTS commit is not a
-  prerequisite for applying or using the driver change with a supplied
-  DTB.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked `git describe HEAD`, the Makefile version, and `git rev-
-parse HEAD`. A path-limited lookup on the older local `master` found no
-candidate. An exact-subject, non-merge lookup located `d745bbeb0f78`;
-its message and trailers match the supplied commit. |
-| 2 | Read the upstream patch, numstat, parent table, and local
-consumer. Confirmed one added initializer and the early-success path on
-a machine mismatch. |
-| 3 | Blamed the gate and adjacent entries, inspected the originating
-commits, checked release ancestry, and read path-limited file, author,
-and function histories. Ran `get_maintainer.pl` for the changed file. |
-| 4 | Ran `b4 dig` by commit, then its revision, recipient, and mailbox
-modes separately after the combined invocation was rejected. Read the
-three revision threads. Direct archive web fetches failed, but `b4`
-retrieved the correspondence and the v2 web archive was readable. The
-general archive search returned 38 series or pull-request messages. The
-stable-specific searches and control query are described in 4.5. |
-| 5 | Semcode was unavailable. Used source searches and function bodies
-to trace SCM probe, OF root matching, application discovery, auxiliary
-probe, and EFI registration. A search including a nonexistent EFI
-filename glob was repeated against the located Qualcomm source files. |
-| 6 | Checked local bindings, DTS files, DTB targets, relevant history,
-and companion-commit ancestry. Dry-ran the patch, applied it to a
-scratch copy, compiled and decoded the QCB DTB, and compared root
-identifiers against the before-and-after tables. The QCB changed from
-unmatched to matched. CRD and Zenbook remained matched. |
-| 7 | Read the most recent 20 path-limited Qualcomm firmware commits and
-checked the local maintainer mapping. |
-| 8 | Checked Kconfig dependencies, arm64 defaults, the SCM compatible,
-probe return paths, and the secure-app lookup. The workspace’s current
-`.config` has SCM disabled. No kernel or physical-board runtime test was
-performed. |
-| 9 | Compared the verified scope and behavior with the checked-out
-stable rules. The recommendation relies on the device-ID exception and
-demonstrated local applicability. |
+- [Phase 1] Parsed the tags: there is no Fixes, Cc: stable or Reported-
+  by; Jarkko gave Reviewed-by and committed it.
+- [Phase 2] Read the mainline diff (`git show 9dbaf2346de97`): +24/−18
+  in one file.
+- [Phase 3] `git describe HEAD` = v7.3.6. Blame: the parsing comes from
+  f2219745250f (in v5.13) and the E2BIG lines go back to 2e19e10131a08
+  and 3d9e043dab0a0.
+- [Phase 3] `git merge-base --is-ancestor d909d83901496 HEAD` shows it
+  is not in this tree, and it is a refactor only.
+- [Phase 3] `git log 9dbaf2346de97..origin/master` on the file shows no
+  follow-up fixes. The commit is in v7.4-rc1 through rc5.
+- [Phase 4] `b4 dig -a` found v1/v2/v3. Fetched all three threads with
+  `lei`: Jarkko's review is as described above, with no NAK and no
+  stable request. The v1 base had no `private->`, which confirms the
+  context dependency is cosmetic.
+- [Phase 4] A stable-list search for the subject found nothing.
+- [Phase 5] Confirmed in the local file:
+  - `tpm2_key_encode()` has a single caller.
+  - The response buffer is `kzalloc(TPM_BUFSIZE)`.
+  - The load path keeps `priv_len + pub_len > MAX_BLOB_SIZE`.
+  - Documentation gives the 32–128 byte range, and trusted_core.c
+    enforces MAX_KEY_SIZE.
+- [Phase 6] `git apply --check` of the raw patch fails on context. The
+  adapted patch (`private->` changed to `options->`) passes `git apply
+  --recount --check` on all 5 hunks.
+- UNVERIFIED:
+  - Whether hardware TPMs hit the same 113-byte threshold.
+  - The exact threshold reduction with policy digests, blobauth or
+    larger hash algorithms. I had no swtpm or tpm2-tools to measure it.
 
 **YES**
 
- drivers/firmware/qcom/qcom_scm.c | 1 +
- 1 file changed, 1 insertion(+)
+ security/keys/trusted-keys/trusted_tpm2.c | 42 +++++++++++++----------
+ 1 file changed, 24 insertions(+), 18 deletions(-)
 
-diff --git a/drivers/firmware/qcom/qcom_scm.c b/drivers/firmware/qcom/qcom_scm.c
-index 120b525ad82be..704d9034061bc 100644
---- a/drivers/firmware/qcom/qcom_scm.c
-+++ b/drivers/firmware/qcom/qcom_scm.c
-@@ -2339,6 +2339,7 @@ static const struct of_device_id qcom_scm_qseecom_allowlist[] __maybe_unused = {
- 	{ .compatible = "microsoft,romulus13", },
- 	{ .compatible = "microsoft,romulus15", },
- 	{ .compatible = "qcom,glymur-crd" },
-+	{ .compatible = "qcom,glymur-qcb" },
- 	{ .compatible = "qcom,hamoa-iot-evk" },
- 	{ .compatible = "qcom,mahua-crd" },
- 	{ .compatible = "qcom,purwa-iot-evk" },
+diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
+index a9b8a31a637ce..2b5d26a0a38d1 100644
+--- a/security/keys/trusted-keys/trusted_tpm2.c
++++ b/security/keys/trusted-keys/trusted_tpm2.c
+@@ -24,24 +24,36 @@ static int tpm2_key_encode(struct trusted_key_payload *payload,
+ 			   u8 *src, u32 len)
+ {
+ 	const int SCRATCH_SIZE = PAGE_SIZE;
+-	u8 *scratch = kmalloc(SCRATCH_SIZE, GFP_KERNEL);
+-	u8 *work = scratch, *work1;
+-	u8 *end_work = scratch + SCRATCH_SIZE;
++	u8 *scratch __free(kfree) = NULL;
++	u8 *work, *work1;
++	u8 *end_work;
+ 	u8 *priv, *pub;
+-	u16 priv_len, pub_len;
++	u32 priv_len, pub_len;
+ 	int ret;
+ 
++	if (len < 4)
++		return -EINVAL;
++
+ 	priv_len = get_unaligned_be16(src) + 2;
+-	priv = src;
++	if (priv_len + 2 > len)
++		return -EIO;
+ 
++	priv = src;
+ 	src += priv_len;
+ 
+ 	pub_len = get_unaligned_be16(src) + 2;
++	if (pub_len + priv_len > len)
++		return -EIO;
++
+ 	pub = src;
+ 
++	scratch = kmalloc(SCRATCH_SIZE, GFP_KERNEL);
+ 	if (!scratch)
+ 		return -ENOMEM;
+ 
++	work = scratch;
++	end_work = scratch + SCRATCH_SIZE;
++
+ 	work = asn1_encode_oid(work, end_work, tpm2key_oid,
+ 			       asn1_oid_len(tpm2key_oid));
+ 
+@@ -49,10 +61,9 @@ static int tpm2_key_encode(struct trusted_key_payload *payload,
+ 		unsigned char bool[3], *w = bool;
+ 		/* tag 0 is emptyAuth */
+ 		w = asn1_encode_boolean(w, w + sizeof(bool), true);
+-		if (WARN(IS_ERR(w), "BUG: Boolean failed to encode")) {
+-			ret = PTR_ERR(w);
+-			goto err;
+-		}
++		if (WARN(IS_ERR(w), "BUG: Boolean failed to encode"))
++			return PTR_ERR(w);
++
+ 		work = asn1_encode_tag(work, end_work, 0, bool, w - bool);
+ 	}
+ 
+@@ -64,8 +75,7 @@ static int tpm2_key_encode(struct trusted_key_payload *payload,
+ 	 */
+ 	if (WARN(work - scratch + pub_len + priv_len + 14 > SCRATCH_SIZE,
+ 		 "BUG: scratch buffer is too small")) {
+-		ret = -EINVAL;
+-		goto err;
++		return -EINVAL;
+ 	}
+ 
+ 	work = asn1_encode_integer(work, end_work, options->keyhandle);
+@@ -78,15 +88,10 @@ static int tpm2_key_encode(struct trusted_key_payload *payload,
+ 	if (IS_ERR(work1)) {
+ 		ret = PTR_ERR(work1);
+ 		pr_err("BUG: ASN.1 encoder failed with %d\n", ret);
+-		goto err;
++		return ret;
+ 	}
+ 
+-	kfree(scratch);
+ 	return work1 - payload->blob;
+-
+-err:
+-	kfree(scratch);
+-	return ret;
+ }
+ 
+ struct tpm2_key_context {
+@@ -336,10 +341,11 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
+ 		goto out;
+ 
+ 	blob_len = tpm_buf_read_u32(buf, &offset);
+-	if (blob_len > MAX_BLOB_SIZE || buf->flags & TPM_BUF_INVALID) {
++	if (buf->flags & TPM_BUF_INVALID) {
+ 		rc = -E2BIG;
+ 		goto out;
+ 	}
++
+ 	if (buf->length - offset < blob_len) {
+ 		rc = -EFAULT;
+ 		goto out;
 -- 
 2.53.0
 
