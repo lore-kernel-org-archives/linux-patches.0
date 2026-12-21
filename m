@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869959;
-	b=D/dlV8q+2pcUkulD+h5sKAi8uYXIl57yDOybzB6RlgAR2RgyjIhSblhcVRvLy/TFuQiU
-	 61FJWpYph4Ud5s5oDptYldgME/jGXbOCOT5bo5kOzCAaWlLxAW5l7H8AFfAPh8YQYwd66
-	 Q7U3u4cf0U3qQho/HAr0W7iH6cWpWzE8ePNOMxA6wF3cOFZRSiAzIjkCjclI0K7Mo+HK5
-	 3vzMGL5mXJzULoo16OZLfOKatjVipKJ4jKn5y2Jj4d5JONFhSiuRWZCXyAb2zkyGI0Nav
-	 bIf/Ys6phKmVzhW28fjW8Nd9kcmmAniJmVl5JsusHKEOV7DWcrQbaS+mWkEdVRDQEzQ==
+	t=1797869962;
+	b=JZMqc63QqGb/cCOMxjKm5cxAJAGOBD1vKQiywnKd3X2ggHBfSLYrveGPF8PnuMRDD1Ad
+	 Z/5wUmYCe/RJ2g4wX5+8DD1IyMy8Q8ZZvCA7GO+TzzpRuA7GDOBgMSh8gSXzw7WH0FjYv
+	 zNEv4PKAhMDA5QcLSa2cVSgfLtmptgKfdTX/mpzVqtIgAsF/C3XO0TEttllucPDVWjfP2
+	 A70uZKcVVM0hnVJkK7zyXQFF1ifledN443VJTG7l8JHaVuw/IIFQljqWp3TTMdda+qlH2
+	 8qv9jrtGRZ1o9KgOQlkFGbp7kcrd5GfBT6cwXkatCvnizkwbkGUAsk1Y+8f0wXjWNOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869959;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869962;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=AaosFSASAIflYC5rW+AqvUlYJC5afZWc1t07GHCfNJw=;
-	b=3UeZtmmVA1+tEE8rIIQ7IihPvrguGuIjXPCWarywOph7xkblb4OURfGatzH+AaCI/6+d
-	 nhuAYiejLrDHdBf/VmhYvA+bEeivXJp5OehOr9mqMH3gzUn3miqn5YkjVP9NylWBbxHoR
-	 vliROS+Hls/cN0OhyfDW2hMqniQFK0yoEUNVfB07Rovo3AyYe+naIDnX8Pdh5e2Y8tnHt
-	 Pgs6SzCk/35WW0xCoPlBiLllYVMbZkp7PdghNkF0scwFnF11gQgpo1RtDpXDy4emWLBun
-	 Is6T5tXls3MgI44kZZnZui5X1COjLS8PptrsJbRIroG2m9b+P00BoCIdgGEkELjMrXg==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=0uwuQvLhRltC3yn7McxzSLlTX48BJMEbNIDcYVzsIVk=;
+	b=lLu/VsKQqQN9ZqLW33iEJPDD/O5sjmeum9EJVnvI8vKjkOTyJngGW00YWw7zb8mePK+7
+	 2LUiO+6Sr0lJjLQj1XV8qEY3M08LEF1GoLpleALNh66qt/EMCzhpIORS76HcTjww3skjc
+	 2qZcMcGcKwuwm2qu+KQ55YQteW6SOe3K5kMQGS2hYrmjlgNyTZbrtcOw8q3wjh2f1BuKE
+	 g5sOwOyT+C83ha5L388pnNUFQCaOyyFLJyiE6ouu9DsLkICseAaIXFWgeQzbBZYlrC35h
+	 wtKklUyc3PA/TNy+IGivmCJAeUv8Q8rPmrgXUPBy3fjom9bkVzf2l19S+In068xd+rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kcq79YhE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DlNVPNLX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4A25606A31A;
-	Mon, 21 Dec 2026 16:19:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59262606A31A;
+	Mon, 21 Dec 2026 16:19:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kcq79YhE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4766D1F000D9;
-	Mon, 21 Dec 2026 16:19:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DlNVPNLX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB1961F000D9;
+	Mon, 21 Dec 2026 16:19:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869959;
-	bh=AaosFSASAIflYC5rW+AqvUlYJC5afZWc1t07GHCfNJw=;
+	s=korg; t=1797869962;
+	bh=0uwuQvLhRltC3yn7McxzSLlTX48BJMEbNIDcYVzsIVk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kcq79YhEpuBZy+z0EspKxGl1mxpKh1T0hg7J+cmy5Rqb5Yx77oDCfcfePWZRLJ3Ux
-	 EcWk1OZFhbSU9Z3BEU43q2gQkITq0uhOD60ylliVllfx9u4FAlXMOG9fYxsqL7SNpA
-	 mUpSjyeHJrJhMHra6Oolgd0UgHoH+0CxVSun8tcU=
+	b=DlNVPNLXEwxWN5xfzTZ0a3tnjcdmM7Pkp2mn2y1tZd95cTcLzSoZUbpaL9xImcMgC
+	 zGBREpWpr4/QFf95HkcUfWTdlRGS40suH+QzBpnE8Y5KxLy6t+ifo5ULF8WhYTA5za
+	 maf1lytEBlKKcfwqVIk/F7mPuMJuedzQlTOdRXEI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexander Lobakin <aleksander.lobakin@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Jason Xing <kerneljasonxing@gmail.com>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Magnus Karlsson <magnus.karlsson@intel.com>,
+	syzbot+9e2979f57ea95c9dd682@syzkaller.appspotmail.com,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 245/336] intel: Copy the exact length of XSk packets to skbs
-Date: Mon, 21 Dec 2026 16:53:06 +0100
-Message-ID: <20261221155109.070690695@linuxfoundation.org>
+Subject: [PATCH 6.18 246/336] tcp: Dont allow changing l3mdev between bind() and listen().
+Date: Mon, 21 Dec 2026 16:53:07 +0100
+Message-ID: <20261221155109.092499621@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -66,114 +64,133 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Björn Töpel <bjorn@kernel.org>
+From: Kuniyuki Iwashima <kuniyu@google.com>
 
-[ Upstream commit 8bf94d7d39792299d68fe6ef82ccb005202fbea8 ]
+[ Upstream commit 3626f6e1464838c66f61f3d731fe72a50c686a6c ]
 
-i40e, igb, igc and ixgbe copy an XSk zero-copy packet that the XDP
-program passes into a new skb, and round the length of the copy up to
-a multiple of 8 bytes. The copy then reads up to 7 bytes past the end
-of the data. When the data ends at the end of the last chunk of the
-UMEM, the read hits the guard page after the UMEM mapping and faults.
+syzbot reported the splat below. [0]
 
-On i40e the device can already fill a single-buffer chunk to its end.
+This can be triggered if SO_BINDTODEVICE or SO_BINDTOIFINDEX
+is changed between bind() and listen().
 
-Copy the exact length.
+  import os
+  from socket import *
+  s = socket()
+  s.bind(('', 0))
+  os.system('ip link add vrf1 type vrf table 1')
+  s.setsockopt(SOL_SOCKET, SO_BINDTODEVICE, b'vrf1')
+  s.listen()
+  [  214.449820] WARNING: net/ipv4/inet_connection_sock.c:579 at inet_csk_get_port+0x7dc/0x7f0, CPU#55: python3/1118
 
-Found by an AI code review agent in review of this series. Reproduced
-on igb in QEMU. An AF_XDP socket in zero copy with 4K chunks, a UMEM
-headroom of 2816 bytes and only the last chunk of the UMEM in the FILL
-ring gets a 1024 byte frame that ends at the end of the chunk. An XDP
-program that adds 4 bytes of metadata and passes the packet then
-gives, with KASAN:
+Also, the same warning can be triggered in two other ways by
+changing the effective l3mdev between bind() and listen():
 
-  BUG: KASAN: vmalloc-out-of-bounds in igb_clean_rx_irq_zc+0x704/0x13e8
-  Read of size 1032 at addr ffff800083488bfc by task ksoftirqd/3/37
+  by changing master:
 
-With this patch the same test passes.
+  os.system('ip link add dummy0 type dummy')
+  os.system('ip link add vrf1 type vrf table 1')
+  s = socket()
+  s.setsockopt(SOL_SOCKET, SO_BINDTODEVICE, b'dummy0')
+  s.bind(('', 0))
+  os.system('ip link set dummy0 master vrf1')
+  s.listen()
+  [  333.460375] WARNING: net/ipv4/inet_connection_sock.c:590 at inet_csk_get_port+0x10da/0x1440, CPU#14: python3/1113
 
-Fixes: 6dba29537c0f ("i40e: respect metadata on XSK Rx to skb")
-Fixes: f322a620be69 ("ixgbe: respect metadata on XSK Rx to skb")
-Fixes: f9e61d365baf ("igc: don't reserve excessive XDP_PACKET_HEADROOM on XSK Rx to skb")
-Fixes: 2c6196013f84 ("igb: Add AF_XDP zero-copy Rx support")
-Acked-by: Alexander Lobakin <aleksander.lobakin@intel.com>
-Reviewed-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Reviewed-by: Jason Xing <kerneljasonxing@gmail.com>
-Signed-off-by: Björn Töpel <bjorn@kernel.org>
-Link: https://patch.msgid.link/20261210075229.2611142-4-bjorn@kernel.org
-Acked-by: Magnus Karlsson <magnus.karlsson@intel.com>
+  by changing net.ipv4.tcp_l3mdev_accept:
+
+  os.system('ip link add vrf1 type vrf table 1')
+  os.system('sysctl -w net.ipv4.tcp_l3mdev_accept=0')
+  s = socket()
+  s.setsockopt(SOL_SOCKET, SO_BINDTODEVICE, b'vrf1')
+  s.bind(('', 0))
+  os.system('sysctl -w net.ipv4.tcp_l3mdev_accept=1')
+  s.listen()
+  [  281.368280] WARNING: net/ipv4/inet_connection_sock.c:590 at inet_csk_get_port+0x10da/0x1440, CPU#37: python3/975
+
+So, this cannot be prevented by simply forbidding SO_BINDTODEVICE
+and SO_BINDTOIFINDEX after bind().
+
+Once this happens, the newly allocated bhash/bhash2 buckets
+are leaked, the socket bypasses the conflict check, and
+reuseport grouping gets broken.
+
+Since no one has hit this for 8 years, there is no such use cases.
+
+Let's return an error in inet_csk_get_port() when the buggy
+l3mdev change happens.
+
+[0]:
+inet_csk(sk)->icsk_bind_hash != tb
+WARNING: net/ipv4/inet_connection_sock.c:580 at inet_csk_get_port+0x14eb/0x1740 net/ipv4/inet_connection_sock.c:580, CPU#0: syz-executor329/5951
+Modules linked in:
+CPU: 0 UID: 0 PID: 5951 Comm: syz-executor329 Not tainted syzkaller #0 PREEMPT(full)
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 10/07/2026
+RIP: 0010:inet_csk_get_port+0x14eb/0x1740 net/ipv4/inet_connection_sock.c:580
+Code: fe ff ff e8 c7 29 7c f7 4c 8b 64 24 08 e9 01 f8 ff ff e8 b8 29 7c f7 c7 44 24 28 00 00 00 00 e9 c1 fb ff ff e8 a6 29 7c f7 90 <0f> 0b 90 e9 8a fc ff ff e8 98 29 7c f7 90 0f 0b 90 e9 a7 fc ff ff
+RSP: 0018:ffffc9000351fc10 EFLAGS: 00010293
+RAX: ffffffff8a4be6da RBX: ffff88807715ae00 RCX: ffff8880286f8000
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
+RBP: ffffc900018184a8 R08: ffffffff8a4bf580 R09: 0000000000000000
+R10: ffff88807715ae00 R11: fffffbfff22f4e90 R12: 1ffff1100f039286
+R13: dffffc0000000000 R14: ffff8880781c8d00 R15: ffff8880781c9430
+FS:  0000555577589400(0000) GS:ffff888123abf000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007ffea795aedc CR3: 000000007a876000 CR4: 00000000003526f0
+Call Trace:
+ <TASK>
+ inet_csk_listen_start+0x17c/0x380 net/ipv4/inet_connection_sock.c:1358
+ __inet_listen_sk+0x2d3/0x5c0 net/ipv4/af_inet.c:225
+ inet_listen+0xa5/0x110 net/ipv4/af_inet.c:247
+ __sys_listen_socket net/socket.c:1999 [inline]
+ __sys_listen net/socket.c:2014 [inline]
+ __do_sys_listen net/socket.c:2019 [inline]
+ __se_sys_listen net/socket.c:2017 [inline]
+ __x64_sys_listen+0x1c7/0x240 net/socket.c:2017
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x166/0x520 arch/x86/entry/syscall_64.c:84
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f978c41ca97
+Code: 73 01 c3 48 c7 c1 d8 ff ff ff f7 d8 64 89 01 48 83 c8 ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 b8 32 00 00 00 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 d8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007ffea795c108 EFLAGS: 00000202 ORIG_RAX: 0000000000000032
+RAX: ffffffffffffffda RBX: 0000000000000003 RCX: 00007f978c41ca97
+RDX: 0000000000000000 RSI: 0000000000000003 RDI: 0000000000000003
+RBP: 00007f978c479224 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000202 R12: 00007ffea795c160
+R13: 0000000000000002 R14: 00007f978c479240 R15: 0000000000000002
+ </TASK>
+
+Fixes: 3c82a21f4320 ("net: allow binding socket in a VRF when there's an unbound socket")
+Reported-by: syzbot+9e2979f57ea95c9dd682@syzkaller.appspotmail.com
+Closes: https://lore.kernel.org/netdev/6b193e69.032c4f57.1554a0.0000.GAE@google.com/
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Link: https://patch.msgid.link/20261209114629.3120399-2-kuniyu@google.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/intel/i40e/i40e_xsk.c   | 3 +--
- drivers/net/ethernet/intel/igb/igb_xsk.c     | 3 +--
- drivers/net/ethernet/intel/igc/igc_main.c    | 3 +--
- drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c | 3 +--
- 4 files changed, 4 insertions(+), 8 deletions(-)
+ net/ipv4/inet_connection_sock.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/net/ethernet/intel/i40e/i40e_xsk.c b/drivers/net/ethernet/intel/i40e/i40e_xsk.c
-index e48fee2a4229e..659b65f59dbef 100644
---- a/drivers/net/ethernet/intel/i40e/i40e_xsk.c
-+++ b/drivers/net/ethernet/intel/i40e/i40e_xsk.c
-@@ -306,8 +306,7 @@ static struct sk_buff *i40e_construct_skb_zc(struct i40e_ring *rx_ring,
- 	if (unlikely(!skb))
- 		goto out;
+diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
+index a8f33ac99fcdd..ec40841d3c74a 100644
+--- a/net/ipv4/inet_connection_sock.c
++++ b/net/ipv4/inet_connection_sock.c
+@@ -523,6 +523,9 @@ int inet_csk_get_port(struct sock *sk, unsigned short snum)
+ 	struct net *net = sock_net(sk);
  
--	memcpy(__skb_put(skb, totalsize), xdp->data_meta,
--	       ALIGN(totalsize, sizeof(long)));
-+	memcpy(__skb_put(skb, totalsize), xdp->data_meta, totalsize);
+ 	l3mdev = inet_sk_bound_l3mdev(sk);
++	if (inet_csk(sk)->icsk_bind_hash &&
++	    inet_csk(sk)->icsk_bind_hash->l3mdev != l3mdev)
++		return -EINVAL;
  
- 	if (metasize) {
- 		skb_metadata_set(skb, metasize);
-diff --git a/drivers/net/ethernet/intel/igb/igb_xsk.c b/drivers/net/ethernet/intel/igb/igb_xsk.c
-index ce4a7b58cad2f..aa00c36fe63f6 100644
---- a/drivers/net/ethernet/intel/igb/igb_xsk.c
-+++ b/drivers/net/ethernet/intel/igb/igb_xsk.c
-@@ -280,8 +280,7 @@ static struct sk_buff *igb_construct_skb_zc(struct igb_ring *rx_ring,
- 	if (timestamp)
- 		skb_hwtstamps(skb)->hwtstamp = timestamp;
- 
--	memcpy(__skb_put(skb, totalsize), xdp->data_meta,
--	       ALIGN(totalsize, sizeof(long)));
-+	memcpy(__skb_put(skb, totalsize), xdp->data_meta, totalsize);
- 
- 	if (metasize) {
- 		skb_metadata_set(skb, metasize);
-diff --git a/drivers/net/ethernet/intel/igc/igc_main.c b/drivers/net/ethernet/intel/igc/igc_main.c
-index a8e7f4895e29e..e2b532c23c4d9 100644
---- a/drivers/net/ethernet/intel/igc/igc_main.c
-+++ b/drivers/net/ethernet/intel/igc/igc_main.c
-@@ -2752,8 +2752,7 @@ static struct sk_buff *igc_construct_skb_zc(struct igc_ring *ring,
- 	if (unlikely(!skb))
- 		return NULL;
- 
--	memcpy(__skb_put(skb, totalsize), xdp->data_meta,
--	       ALIGN(totalsize, sizeof(long)));
-+	memcpy(__skb_put(skb, totalsize), xdp->data_meta, totalsize);
- 
- 	if (metasize) {
- 		skb_metadata_set(skb, metasize);
-diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c b/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c
-index 7b941505a9d02..0e102bc17314d 100644
---- a/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c
-+++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c
-@@ -224,8 +224,7 @@ static struct sk_buff *ixgbe_construct_skb_zc(struct ixgbe_ring *rx_ring,
- 	if (unlikely(!skb))
- 		return NULL;
- 
--	memcpy(__skb_put(skb, totalsize), xdp->data_meta,
--	       ALIGN(totalsize, sizeof(long)));
-+	memcpy(__skb_put(skb, totalsize), xdp->data_meta, totalsize);
- 
- 	if (metasize) {
- 		skb_metadata_set(skb, metasize);
+ 	if (!port) {
+ 		head = inet_csk_find_open_port(sk, &tb, &tb2, &head2, &port);
 -- 
 2.53.0
 
