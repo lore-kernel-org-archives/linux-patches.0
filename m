@@ -1,65 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873458;
-	b=sFhBkNZuHKOdUFXkrB/AK1uS3hS6Uz90ZeY9oFpIYWlmFtHblvAfhKHv0Fl8iJyyviq8
-	 N+Kuw6+OVWzgrU4FkuEvXg5iWUlibd44PZcPYXTUVqyVO39DwGc3prC+ZmLgA9YW4PF/m
-	 EsWChJJ7hukZUool2Of49AWRbjPFbPnI7OB0XKcf2gaJvqylB8LQLZ0A9h0TXTjeaxJ7j
-	 fq19PDgNdbKLYyoXJS/iR/9KVCtJevri7EPZTU4qA6mhVxri/eAodr5iYEsV5f5Ti+HKk
-	 zQPWIC4jBKF/XMAyAgEJfD4mX2HlDDHOBIUl9yZlqZ6yb7ajD9TMmIcW6JJ80J/gzqQ==
+	t=1797873459;
+	b=nW7tDQH1L6iJ+gzA5XDrp8p/JYG5LZ09RChp2WOW1a7ndkugIyjKIevlYiklcvxEjGEs
+	 S8yeMYE+X59jNXjcP4bUQ9OCRe1Cxqqh779XGYGdFDYY0fVrUCyTy7eyOF0R4waG4/eXz
+	 AxyHY7d/LbULAs1faf0jgqo0bvdwuM7MA4XdUmQfciqkYOMtxUeFBpCMjUe+bWq37ZWHy
+	 pWRvfaQvoohl/6FqwEshcbwL9lezUzxxpEmZJsiAkxi9r/iAGxFsOwzxXQvCLuu6t74hW
+	 XsV3BEOr+m3P65YLcBBRpwm5oEI7cfgLZ90N+kOKFX2OoGnGBfcjJbMBder+S3N87DA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873458;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873459;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=AGLpUZwIkShfuxEW3UE+RYEKYn7OsGZgFfRTVQRSAH8=;
-	b=iCxJ6s87MvpHM080c/bywzG6RSar70GcOSx6dTZvsC7sX3OPnVGVB+LdsykaAxEhFdO+
-	 yXu7AFLCalTAsB3rjt0DjjODJu/VBtJd7j/kBgljASoXhppVbOq7AHbD2+MuiPoKI/mB5
-	 KCuE4T7Mq55gjkcKFCajtLDXiux7t49e0z2M/ku11BwBwVZZMcYtl+4h881Ed16K/mFER
-	 hbCKgP7rsTyetq1oW5e9vVwo4ViS9HpOPEVpNQe7rXe6lY50lzfydyK9iXss/gEPJRHt3
-	 LptcxCfjkuVPG97cvWZBJHf4uGZRuXf3Evx3vRK66E2Sy/CRZRIUbHt46Pvxe0zgePw==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=/Fx3EIlJUnFKI9ekXDLOa2Y8Pjdzntex/xgmb9da+gU=;
+	b=ITXEaoi+8n9CplQfePGq3ftA02PdBbbYQFgsxhyuIZA2Zdc8E6Xd18OccUNEkBMypLEI
+	 H3AAITLWIXWTtPmp7UZNb4cqPKQPwvMJsTqRxbp9d6vt5cBxdLSHGN1/fuBcbQ852vejl
+	 +J56fb/dxqP54rzKnufd3QqkqDK8I8bbRFphuYuc2Fl9KduEPD/Pt4uJwU7d+8kbYc5p7
+	 0lUXkE416F7kmMLHLOJCkR8JftSILDE2SHBLN+VIg1V+2cAnu+u5FiAk/ZubePwgtCQsC
+	 L/SHuhnFyrBgjCISR2g6XewLeRd28+B2GWqVdUBTzdGcVOyeaWJ031P2kXI3Iq9Ux8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+BLXEnN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQRTWsS3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EFBB6081B87;
-	Mon, 21 Dec 2026 17:17:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B18E6606B98B;
+	Mon, 21 Dec 2026 17:17:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+BLXEnN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FAAF1F000DA;
-	Mon, 21 Dec 2026 17:17:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQRTWsS3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 247B91F000DB;
+	Mon, 21 Dec 2026 17:17:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873457;
-	bh=AGLpUZwIkShfuxEW3UE+RYEKYn7OsGZgFfRTVQRSAH8=;
+	s=k20260515; t=1797873459;
+	bh=/Fx3EIlJUnFKI9ekXDLOa2Y8Pjdzntex/xgmb9da+gU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=f+BLXEnN/QZRf5gcLVmL5omDNgCNhiWRyMnG6B8nQWpuVw+ppIHOcrYAcuXU4gFwU
-	 aHjsuBQrBbmroJga3g11UP6dAnzE7ibJUesvrgyz1TlrzBcISr5M43Q2Tgsyc8aKPj
-	 fPFgWla3+YEe64XoVxLZ561cILJvypEipaHBabiaqgX88/BtaJ2N2WQA/OaoHYVW5i
-	 cwZkWCHYPX8jbORuwbwk7bIpKyTRlLeyA1WcT6EXhuIgN6oBzDpa1p7aeN5TkoWbvf
-	 0s1ozYKBnea9uW5Xq0hywZ8yv3tZa8+wqmH/Hka72R69cTD8WdLMBqDXtNka0lRkqG
-	 NNqPpbXnxUyrg==
+	b=AQRTWsS3rDTBoVGPcb8ibyrWudh5WSKj7t/4jksdunQCkSf/KbQp81RJWmbNfExo0
+	 T9D5NGUp1u7YIpSw2sDS/OtBxshSuXOuk58xeducDIr85klr0D7n9fqXxn6zE7kwbx
+	 F1hlVGgeS0dgKRMP1HeiehvTzcPJHI1I0ZhAN7gUAEhPNYVGWNPI5lZNxtggFfil/W
+	 liS0DDQZPylWfuUFSaUMRu6LUhVen7CObFo/aomuZpKub1Y1nKnY39+VMFK2UAAEuK
+	 0E6StUZGrWblgwlxnVKX4iSd0+fPf7+OD/rSmx1U6sk1fyOO3CBquj7VPUzyM5k4Kw
+	 Qg2uctWzSW6jg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: JJ Gault <jgault87@gmail.com>,
-	Bard Liao <yung-chuan.liao@linux.intel.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Randy Dunlap <rdunlap@infradead.org>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	cezary.rojewski@intel.com,
-	pierre-louis.bossart@linux.intel.com,
-	liam.r.girdwood@linux.intel.com,
-	peter.ujfalusi@linux.intel.com,
-	ranjani.sridharan@linux.intel.com,
-	kai.vehmanen@linux.intel.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: Intel: soc-acpi-intel-arl-match: Add RT713 + dual RT1320 support
-Date: Mon, 21 Dec 2026 11:50:54 -0500
-Message-ID: <20261221171316.1184659-139-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] net: natsemi: xtsonic: make probe function static
+Date: Mon, 21 Dec 2026 11:50:55 -0500
+Message-ID: <20261221171316.1184659-140-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,318 +67,250 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: JJ Gault <jgault87@gmail.com>
+From: Randy Dunlap <rdunlap@infradead.org>
 
-[ Upstream commit 51dc835b59caca983ed27065233be4b81cd8ac14 ]
+[ Upstream commit 26a8396802ea06c27c014f6d40eaa5ac4ef99a7a ]
 
-Add a SoundWire machine-driver match entry for boards with an RT713
-(SDCA "VB" jack/dmic variant) on link 0 and two RT1320 speaker amps
-sharing link 2 (distinguished by unique_id 0/1, left/right).
+Avoid a build warning by making the probe function static:
 
-This exact codec pairing is already supported on Panther Lake
-(ptl_sdw_rt713_vb_l2_rt1320_l13) and Lunar Lake
-(lnl_sdw_rt713_vb_l2_rt1320_l13); Arrow Lake was missing the
-corresponding entry, so affected boards fell back to the generic
-skl_hda_dsp_generic driver and only exposed HDMI outputs.
+drivers/net/ethernet/natsemi/xtsonic.c:200:5: warning: no previous prototype for 'xtsonic_probe' [-Wmissing-prototypes]
+  200 | int xtsonic_probe(struct platform_device *pdev)
 
-Confirmed on an MSI Raider 16 Max HX B2WI (MS-2651): the kernel now
-correctly identifies the hardware and no longer falls back to the
-generic HDA driver.
-
-No dedicated topology has been built for this link0/link2 layout yet,
-so sof_tplg_filename is set to a placeholder ("sof-arl-dummy.tplg")
-rather than pointing at an existing but unrelated topology, per review
-feedback.
-
-Signed-off-by: JJ Gault <jgault87@gmail.com>
-Signed-off-by: Bard Liao <yung-chuan.liao@linux.intel.com>
-Link: https://patch.msgid.link/20261002011532.3468261-3-yung-chuan.liao@linux.intel.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+Reviewed-by: Björn Töpel <bjorn@kernel.org>
+Link: https://patch.msgid.link/20261008183013.3223131-1-rdunlap@infradead.org
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this commit to 7.3.6 (**YES**). It adds one ACPI
-match-table entry for an existing driver, so it falls under the device-
-ID/quirk exception. Without it, the MSI Raider 16 Max HX B2WI has no
-speakers, headphone jack or mic on this tree. Every symbol and helper
-the entry uses already exists here, and the patch applies cleanly on its
-own.
+No xtensa cross-compiler is installed, so I couldn't reproduce the
+warning by building. Here is the analysis from the source and history
+checks.
 
 ## Phase 1: Commit message
 
-- **1.1 Subject.** Record: subsystem is `ASoC: Intel: soc-acpi-intel-
-  arl-match`; the verb is "Add"; it adds a SoundWire machine match for
-  RT713 (VB) on link 0 plus two RT1320 amps on link 2 for Arrow Lake.
-- **1.2 Tags.** Record: SoB from JJ Gault (author), Bard Liao (Intel
-  SoundWire/SOF developer) and Mark Brown (ASoC maintainer); `Link:` to
-  patch.msgid.link `20261002011532.3468261-3`. There are no Reported-by,
-  Tested-by, Fixes or Cc: stable tags.
-- **1.3 Body.** Record: ARL boards with this codec pairing fall back to
-  `skl_hda_dsp_generic` and expose only HDMI outputs. The same pairing
-  is already supported on PTL and LNL. The author confirmed the fix on
-  an MSI Raider 16 Max HX B2WI (MS-2651). The topology name is a "dummy"
-  placeholder, per review feedback.
-- **1.4 Hidden fix?** Record: yes, in effect. It is phrased as "add
-  support", but it is the same kind of change as a device-ID or quirk
-  addition: audio is missing on a shipping laptop.
+**Step 1.1.** Record: [net: natsemi: xtsonic] [make … static] Make
+`xtsonic_probe()` static to silence a `-Wmissing-prototypes` warning.
 
-## Phase 2: Diff analysis
+**Step 1.2.** Record: tags are SoB Randy Dunlap (author), Reviewed-by
+Björn Töpel, Link to
+patch.msgid.link/20261008183013.3223131-1-rdunlap@infradead.org, and SoB
+Paolo Abeni (netdev maintainer who applied it). There is no Fixes:,
+Reported-by:, Tested-by: or Cc: stable.
 
-- **2.1 Inventory.** Record: one file, about 70 lines added, nothing
-  removed. It adds data only: the `jack_dmic_endpoints[]`,
-  `rt713_vb_0_adr[]`, `rt1320_2_lr_adr[]` and
-  `arl_rt713_vb_l0_rt1320_l2[]` tables and one `snd_soc_acpi_mach`
-  entry. No functions change.
-- **2.2 Before and after.** Record: before, SOF's machine select finds
-  no match and the board falls back to HDA generic (HDMI only). After,
-  the board matches the `sof_sdw` entry, but only if a device in the
-  RT712-VB family is present (`machine_check`).
-- **2.3 Category.** Record: (h) hardware enablement through a match-
-  table entry.
-- **2.4 Quality.** Record: it mirrors the existing LNL
-  `lnl_sdw_rt713_vb_l2_rt1320_l13` and PTL entries. Two things limit
-  mis-matching on other boards:
-  - Matching needs all four conditions: link 0 and link 2 present, RT713
-    at 0x713 on link 0, RT1320 with uid 0 and uid 1 on link 2, and the
-    VB `machine_check`.
-  - The new entry sits before `arl_rt722_l0_rt1320_l2`, but RT722 boards
-    cannot match it because their part ID differs.
+**Step 1.3.** Record: the body quotes one compiler warning, `no previous
+prototype for 'xtsonic_probe' [-Wmissing-prototypes]` at xtsonic.c:200.
+It describes no runtime symptom and names no kernel version.
+
+**Step 1.4.** Record: this is not a hidden runtime fix. It is a build-
+warning fix, which is a listed exception category.
+
+## Phase 2: Diff
+
+**Step 2.1.** Record: one file, +1/−1. Only the signature of
+`xtsonic_probe()` changes. It is a single-line, single-file change.
+
+**Step 2.2.** Record: before, `xtsonic_probe()` had external linkage and
+no prototype in any header. After, it has internal linkage. The
+generated code is unchanged; only the symbol visibility differs.
+
+**Step 2.3.** Record: build-warning fix. The function is only referenced
+as `.probe = xtsonic_probe` at xtsonic.c:266 in the same file, so
+`static` is correct.
+
+**Step 2.4.** Record: obviously correct. A tree-wide `grep` finds no
+other reference, so nothing can fail to link. Runtime regression risk is
+effectively zero.
 
 ## Phase 3: Git history
 
-- **3.1 Blame.** Record: not applicable, nothing is modified. The file
-  has existed since ARL support was added and has had many similar entry
-  additions (`f193fb888d1da`, `242200c297030`, `25b905940832c`).
-- **3.2 Fixes: tag.** Record: none, so there is no target to follow.
-- **3.3 Related commits.** Record: this is patch 2/2. Patch 1/2 ("add
-  rt712 on link 0 config", `d25ac9e30cab5`) is an independent entry. The
-  upstream commit is `51dc835b59cac`, found in linux-next/master.
-- **3.4 Author.** Record: an external contributor, submitted through
-  Bard Liao (Intel) and applied by Mark Brown.
-- **3.5 Dependencies.** Record: every symbol the patch uses exists in
-  this tree:
-  - `spk_l_endpoint`, `spk_r_endpoint`, `sof_sdw_get_tplg_files`
-  - `snd_soc_acpi_intel_sdca_is_device_rt712_vb`
-  - the SDCA VB quirk, which covers part ID 0x713
-  - `sof_sdw` codec info for rt713
-  - SOF "dummy" topology handling, from `99c159279c6df` (already here)
+**Step 3.1.** Record: `git blame` shows the non-static signature at line
+200 came from 6980cbe4a6dbb3 (Bill Pemberton, 2012, `__devinit` removal,
+v3.8 era). Before that the function dates to 74f2a5f0ef643b (2008). So
+it has been non-static for about 14 years.
+
+**Step 3.2.** Record: there is no Fixes: tag. The warning only shows up
+in default builds since 0fcb70851fbfe ("Makefile.extrawarn: turn on
+missing-prototypes globally", v6.8 merge window), which is in this tree.
+`scripts/Makefile.warn:22` has `KBUILD_CFLAGS += -Wmissing-prototypes`.
+
+**Step 3.3.** Record: recent changes to the file are platform remove-
+callback conversions and older sonic fixes. Nothing related is pending.
+The patch is standalone.
+
+**Step 3.4.** Record: Randy Dunlap regularly fixes build and Kconfig
+problems across drivers/net/ethernet; b0f38e15979fa ("natsemi: xtensa:
+fix section mismatch warnings") is also his. He is not the driver
+maintainer, but the patch went in through the netdev maintainers.
+
+**Step 3.5.** Record: there are no dependencies. Upstream it is
+26a8396802ea0 (in next-20261014). `git merge-base --is-ancestor` shows
+it is NOT in this tree.
 
 ## Phase 4: Mailing list
 
-- **4.1 Thread.** Record: `b4 dig -a` finds a single revision (v1,
-  2026-10-02). Mark Brown's b4-ty reply says it was applied to
-  `broonie/sound for-7.4`. The thread has no objections.
-- **4.2 Reviewers.** Record: the patch went through the Intel SoundWire
-  developer (Bard Liao) and the ASoC maintainer (Mark Brown).
-- **4.3 Bug report.** Record: no separate report; the hardware
-  confirmation is in the commit message. The author has no posts on
-  lore, so the earlier review the message mentions is unverified.
-- **4.4 Series.** Record: 2/2 does not depend on 1/2.
-- **4.5 Stable list.** Record: `lei` finds no prior discussion of this
-  patch on the stable list.
+**Step 4.1.** Record: `b4 dig -a` finds a single revision, v1 "[PATCH
+net-next] …", dated 2026-10-08. It was sent to net-next, not net, so the
+author did not treat it as urgent.
+
+**Step 4.2.** Record: the thread has three messages: the patch, Björn
+Töpel's Reviewed-by (no other comments), and the patchwork-bot "applied"
+notice. There were no NAKs and no stable request.
+
+**Step 4.3.** Record: there is no bug report; the warning comes from the
+author's own build.
+
+**Step 4.4.** Record: this is a standalone single patch, not part of a
+series.
+
+**Step 4.5.** Record: `lei q` for xtsonic on the stable list returned 0
+hits.
 
 ## Phase 5: Code semantics
 
-- **5.1–5.3 Functions and callees.** Record: no functions change. The
-  table is `alt_machines` for both `arl_desc` and `arl_s_desc`
-  (`sound/soc/sof/intel/pci-mtl.c:64,94`) and is walked in
-  `sound/soc/sof/intel/hda.c:1348-1380`.
-- **5.4 Reachability.** Record: the table is read at boot during SOF
-  probe on ARL. ARL uses `mtl_chip_info` with `SOF_INTEL_ACE_1_0`. The
-  generic SoundWire machine fallback only runs on `ACE_2_0` and later
-  (`hda.c:1400-1401`), so on ARL this table entry is the only way the
-  board gets SoundWire audio.
-- **5.5 Similar patterns.** Record: the same pairing already exists for
-  LNL (`soc-acpi-intel-lnl-match.c:654,803`) and PTL (`ptl-
-  match.c:346,469`).
+**Step 5.1.** Record: one function, `xtsonic_probe()`.
+
+**Step 5.2.** Record: its only caller is the platform driver core,
+through `.probe` in `xtsonic_driver`.
+
+**Step 5.3.** Record: the callees (`platform_get_resource`,
+`alloc_etherdev`, `sonic_probe1`, …) do not change.
+
+**Step 5.4.** Record: no runtime behaviour changes, so reachability does
+not apply. The effect is compile-time only.
+
+**Step 5.5.** Record: the sibling drivers already declare their probes
+static (`jazz_sonic_probe` at jazzsonic.c:178,
+`mac_sonic_platform_probe` at macsonic.c:493). xtsonic is the odd one
+out.
 
 ## Phase 6: Local tree
 
-- **6.1 Code present?** Record: yes, the tree is v7.3.6 and the file and
-  all prerequisites exist.
-- **6.2 Apply.** Record: `git apply --check` succeeds; hunk 4 lands with
-  a -9 line offset because the absent 1/2 and SN624x entries shift it.
-- **6.3 Already fixed?** Record: no; this entry is not in the tree.
+**Step 6.1.** Record: the tree is v7.3.6. The non-static `xtsonic_probe`
+is at line 200, and `-Wmissing-prototypes` is on by default here, so the
+warning is present.
+
+**Step 6.2.** Record: `git apply --check` succeeds; the patch applies
+cleanly.
+
+**Step 6.3.** Record: no equivalent fix is in the tree.
 
 ## Phase 7: Subsystem
 
-- **7.1–7.2** Record: ASoC Intel SOF match tables, a peripheral area
-  that is actively developed and regularly gains board entries.
+**Step 7.1.** Record: a network driver for the Tensilica XT2000 board
+onboard SONIC. PERIPHERAL.
+
+**Step 7.2.** Record: the driver sees very little activity, only tree-
+wide API conversions.
 
 ## Phase 8: Impact and risk
 
-- **8.1–8.3 Who is affected and how badly.** Record: owners of this ARL
-  laptop. Built-in speakers, headphone jack and mic do not work; only
-  HDMI audio does. Severity is medium-high for those users, since it is
-  a functional hardware failure rather than a crash.
-- **8.4 Risk.** Record: very low. It is data only, and the strict match
-  conditions keep it off other boards.
-  - One edge case: if the installed sof-firmware is so old that it has
-    no function topologies at all, the "dummy" name gives "Function
-    topology is required, please upgrade sof-firmware". That is the same
-    behaviour as mainline, and the SOF code for it is already in this
-    tree.
+**Step 8.1.** Record: only builds with `XTENSA_PLATFORM_XT2000=y` (a
+non-default choice; the default is ISS) and `XTENSA_XT2000_SONIC`
+enabled are affected. That is platform- and config-specific.
+
+**Step 8.2.** Record: the trigger is compiling the driver. The warning
+appears on every such build. It becomes a build failure when
+`CONFIG_WERROR=y`, which defaults on with `COMPILE_TEST`, for example in
+xtensa randconfig builds.
+
+**Step 8.3.** Record: the failure mode is a compiler warning, or a build
+error under WERROR. There is no runtime impact. Severity is LOW to
+MEDIUM.
+
+**Step 8.4.** Record: the benefit is small (a cleaner, `-Werror`-safe
+build for one niche configuration). The risk is essentially zero (one
+token, `static`, on a file-local function). Benefit clearly outweighs
+risk.
 
 ## Phase 9: Synthesis
 
-- **Evidence for:** it fixes non-working internal audio on real hardware
-  and is confirmed on the device; it is an exception-category table
-  entry; the infrastructure is present; it applies cleanly; the
-  maintainer applied it.
-- **Evidence against:** it is not a crash fix; it relies on users having
-  a reasonably current sof-firmware; it was queued for 7.4 rather than
-  the fixes branch.
-- **Stable rules checklist:**
-  1. Obviously correct and tested: PASS (mirrors LNL/PTL, confirmed on
-     hardware).
-  2. Fixes a real bug: PASS (audio missing on a shipping laptop).
-  3. Important: PASS, as a hardware-enablement exception.
-  4. Small and contained: PASS (about 70 lines of data, one file).
-  5. No new features or APIs: PASS (table entry only).
-  6. Applies to this tree: PASS.
-- **Exception category:** hardware match/quirk entry for an existing
-  driver.
+**Step 9.1.**
+- **For:**
+  - It fixes a warning that is on by default in this tree and turns into
+    a build error under `CONFIG_WERROR`.
+  - It is a one-line, obviously correct change, reviewed and applied by
+    the netdev maintainers.
+  - It applies cleanly.
+  - It matches the style of the sibling drivers.
+- **Against:**
+  - It is a niche config on one xtensa board.
+  - The warning is not a runtime bug.
+  - The author sent it to net-next.
+- **Unresolved:** I did not reproduce the warning or the WERROR failure
+  because there is no xtensa toolchain on this host.
+
+**Step 9.2.**
+1. Obviously correct: PASS. The only reference is in the same file.
+2. Real bug: PASS (narrowly). It is a build warning in this tree's
+   default warning set and a build error under WERROR.
+3. Important: FAIL on its own (it is not a crash or corruption), but it
+   falls under the build-fix exception.
+4. Small: PASS, +1/−1.
+5. No new features: PASS.
+6. Applies: PASS (clean apply).
+
+**Step 9.3.** Record: build fix (compiler warning, and a `-Werror` build
+break) exception.
+
+**Step 9.4.** This is a zero-risk build fix for a warning that
+`-Wmissing-prototypes` triggers by default in 7.3.y. Its only cost is
+one more patch in the queue, and stable routinely takes this class of
+fix once the warning is default-on in the tree.
 
 ## Verification
-
-- [Phase 1] Read the commit message from `git show 51dc835b59cac`. No
-  Reported-by, Tested-by, Fixes or Cc: stable tags.
-- [Phase 3] `git describe HEAD` gives v7.3.6. Listed the file's history;
-  `3f17f5a1e2b2b` (function topology by default) is in the tree.
-- [Phase 3] Grepped the file: `spk_l_endpoint`, `spk_r_endpoint`,
-  `rt1320_2_single_adr` and the `rt712_vb` `machine_check` all exist.
-- [Phase 3] Located the upstream commit on linux-next/master, together
-  with sibling `d25ac9e30cab5`.
-- [Phase 4] `b4 dig -a`: one revision. Mbox reviewed: cover letter plus
-  Mark Brown's "Applied … for-7.4"; no objections.
-- [Phase 4] `lei` searches for the author's address and on the stable
-  list both returned 0 matches.
-- [Phase 5] `sdca_device.c:65-68`: the RT712_VB quirk accepts part ID
-  0x713. `soc_sdw_utils.c:385` has the rt713 codec info.
-- [Phase 5] `hda.c:1348-1401` (machine select): every listed device must
-  be present, and the generic fallback is limited to `ACE_2_0` and
-  later. `pci-mtl.c` and `mtl.c` show ARL is `ACE_1_0`.
-- [Phase 5] `topology.c:2528-2560` and `fw-file-profile.c:72` handle
-  "dummy" topology names; `99c159279c6df` is an ancestor of HEAD.
-- [Phase 6] `git apply --check` of the upstream diff succeeds (offset -9
-  on hunk 4).
-- UNVERIFIED: the earlier review feedback the commit message refers to,
-  and which sof-firmware version ships the needed function topologies
-  for this exact layout.
+- [Phase 1] Parsed the tags: Reviewed-by Björn Töpel; SoB Paolo Abeni;
+  no Fixes:, Reported-by: or Cc: stable.
+- [Phase 2] The diff changes only line 200. `grep -rn xtsonic_probe`
+  finds only the definition (line 200) and the `.probe` initializer
+  (line 266).
+- [Phase 3] `git blame`: line 200 is from 6980cbe4a6dbb3 (2012); the
+  function is from 74f2a5f0ef643b (2008).
+- [Phase 3] `git describe --contains 0fcb70851fbfe` shows missing-
+  prototypes went global for v6.8; `scripts/Makefile.warn:22` in this
+  tree enables it.
+- [Phase 3] Upstream commit 26a8396802ea0 (next-20261014~109^2~5) is not
+  an ancestor of HEAD.
+- [Phase 4] `b4 dig -a`: one revision, `[PATCH net-next]`. The thread
+  mbox has three messages, none mentioning stable.
+- [Phase 4] `lei q` on the stable list for xtsonic: 0 results.
+- [Phase 5] Sibling probes in jazzsonic.c and macsonic.c are already
+  static.
+- [Phase 6] `git describe HEAD` gives v7.3.6; `git apply --check` of the
+  upstream patch succeeds.
+- [Phase 7/8] Kconfig: `XTENSA_XT2000_SONIC` depends on
+  `XTENSA_PLATFORM_XT2000`, a non-default choice (the default is
+  `XTENSA_PLATFORM_ISS`). `init/Kconfig`: `WERROR` defaults to
+  `COMPILE_TEST`.
+- UNVERIFIED: I did not build to reproduce the warning or the WERROR
+  failure (no xtensa cross toolchain under ~/crosstool).
 
 **YES**
 
- .../intel/common/soc-acpi-intel-arl-match.c   | 68 +++++++++++++++++++
- 1 file changed, 68 insertions(+)
+ drivers/net/ethernet/natsemi/xtsonic.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/sound/soc/intel/common/soc-acpi-intel-arl-match.c b/sound/soc/intel/common/soc-acpi-intel-arl-match.c
-index 5a088005b2219..7cb5100cef7f3 100644
---- a/sound/soc/intel/common/soc-acpi-intel-arl-match.c
-+++ b/sound/soc/intel/common/soc-acpi-intel-arl-match.c
-@@ -70,6 +70,23 @@ static const struct snd_soc_acpi_endpoint jack_amp_g1_dmic_endpoints[] = {
- 	},
- };
+diff --git a/drivers/net/ethernet/natsemi/xtsonic.c b/drivers/net/ethernet/natsemi/xtsonic.c
+index c01a4cb5dc0f6..ca229c688a711 100644
+--- a/drivers/net/ethernet/natsemi/xtsonic.c
++++ b/drivers/net/ethernet/natsemi/xtsonic.c
+@@ -197,7 +197,7 @@ static int sonic_probe1(struct net_device *dev)
+  * Actually probing is superfluous but we're paranoid.
+  */
  
-+static const struct snd_soc_acpi_endpoint jack_dmic_endpoints[] = {
-+	/* Jack Endpoint */
-+	{
-+		.num = 0,
-+		.aggregated = 0,
-+		.group_position = 0,
-+		.group_id = 0,
-+	},
-+	/* DMIC Endpoint */
-+	{
-+		.num = 1,
-+		.aggregated = 0,
-+		.group_position = 0,
-+		.group_id = 0,
-+	},
-+};
-+
- static const struct snd_soc_acpi_adr_device cs35l56_2_lr_adr[] = {
- 	{
- 		.adr = 0x00023001FA355601ull,
-@@ -301,6 +318,35 @@ static const struct snd_soc_acpi_adr_device rt1320_2_single_adr[] = {
- 	}
- };
- 
-+/*
-+ * MSI Raider 16 Max HX B2WI (MS-2651): RT713 (jack/dmic, "VB" SDCA variant)
-+ * on link 0, two RT1320 speaker amps sharing link 2 (unique_id 0 = left,
-+ * unique_id 1 = right).
-+ */
-+static const struct snd_soc_acpi_adr_device rt713_vb_0_adr[] = {
-+	{
-+		.adr = 0x000030025D071301ull,
-+		.num_endpoints = ARRAY_SIZE(jack_dmic_endpoints),
-+		.endpoints = jack_dmic_endpoints,
-+		.name_prefix = "rt713"
-+	}
-+};
-+
-+static const struct snd_soc_acpi_adr_device rt1320_2_lr_adr[] = {
-+	{
-+		.adr = 0x000230025D132001ull,
-+		.num_endpoints = 1,
-+		.endpoints = &spk_l_endpoint,
-+		.name_prefix = "rt1320-1"
-+	},
-+	{
-+		.adr = 0x000231025D132001ull,
-+		.num_endpoints = 1,
-+		.endpoints = &spk_r_endpoint,
-+		.name_prefix = "rt1320-2"
-+	}
-+};
-+
- static const struct snd_soc_acpi_link_adr arl_n_mrd_es9356_link1[] = {
- 	{
- 		.mask = BIT(1),
-@@ -454,6 +500,20 @@ static const struct snd_soc_acpi_link_adr arl_rt711_l0_rt1316_l3[] = {
- 	{}
- };
- 
-+static const struct snd_soc_acpi_link_adr arl_rt713_vb_l0_rt1320_l2[] = {
-+	{
-+		.mask = BIT(0),
-+		.num_adr = ARRAY_SIZE(rt713_vb_0_adr),
-+		.adr_d = rt713_vb_0_adr,
-+	},
-+	{
-+		.mask = BIT(2),
-+		.num_adr = ARRAY_SIZE(rt1320_2_lr_adr),
-+		.adr_d = rt1320_2_lr_adr,
-+	},
-+	{}
-+};
-+
- static const struct snd_soc_acpi_link_adr arl_rt722_l0_rt1320_l2[] = {
- 	{
- 		.mask = BIT(0),
-@@ -569,6 +629,14 @@ struct snd_soc_acpi_mach snd_soc_acpi_intel_arl_sdw_machines[] = {
- 		.sof_tplg_filename = "sof-arl-cs42l43-l0-cs35l56-l2.tplg",
- 		.get_function_tplg_files = sof_sdw_get_tplg_files,
- 	},
-+	{
-+		.link_mask = BIT(0) | BIT(2),
-+		.links = arl_rt713_vb_l0_rt1320_l2,
-+		.drv_name = "sof_sdw",
-+		.machine_check = snd_soc_acpi_intel_sdca_is_device_rt712_vb,
-+		.sof_tplg_filename = "sof-arl-dummy.tplg",
-+		.get_function_tplg_files = sof_sdw_get_tplg_files,
-+	},
- 	{
- 		.link_mask = BIT(0) | BIT(2),
- 		.links = arl_rt722_l0_rt1320_l2,
+-int xtsonic_probe(struct platform_device *pdev)
++static int xtsonic_probe(struct platform_device *pdev)
+ {
+ 	struct net_device *dev;
+ 	struct sonic_local *lp;
 -- 
 2.53.0
 
