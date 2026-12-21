@@ -1,59 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873550;
-	b=qkDV9JztPOdGmWFy4BmoBBaK6eNQhdAhwl7UQWwbHko05xbUSvDwK6/qtlwWYnKBk02G
-	 qWSYl7XIviGMCwPV+Kb+NosqXeOojqjrfaHqcCIB3Z4SGbFZhBX36jTpZO48q6SK2ZMCq
-	 sjQScFyaFnKQEryzBThBc71UCujXJsMrYqltnHIOb6zOSJzb1+HlQKG4njptY27791wCu
-	 lMuHqq/5bNxpxMMKGrbx0lyGaWzmmI7EWPptxyCGFtktcq2RjPBZOBfb/BNJuHQVU5Nrz
-	 zFvqw+AxUz2QT7UnjJJjmdq31ZP64Nrzb6GfZHHuclAAKOl0621Dg5AAfshH7s1Q21A==
+	t=1797873552;
+	b=G8rNqSEhz9p2CinyDaB9hiEMokWAMkVpB+6rV1/KFC/fOnxRDZM38+T6mZXNOoKTNZLm
+	 D9bHjmAqtdptsCi/nko2UxHz/AlCC0EVW0hZUw9hQKf2lbe3dE5/3iYKASBQ8gZ3JsSUi
+	 ua93kvjGND5PdxOh3/J+BSfo/jKc7rDjjsZ208LG6cZ9aFu65S3dwTbA7ITUGpcBjtcut
+	 7SyAYuyHykSDv/DdiMxkduEayb6HN6hDhze3egnF+Z0DTi9BU3uDzOf/Hh5Vg58FP0r7G
+	 wFFWaMGV0mVJPXARFDmAWJ25PPj4aJCskOY1NYYE6wDUa63G9lUEHQLvqSN0xP/oeyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873550;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873552;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=sfWcubKR8P9uGdAuPn6q+uENThg9QMtu82ebOnzXkXA=;
-	b=PXsbZvMPp83j8MVgDhRLzfIeeeflpb73J0NAhq8kwFKfEypteRiIVMoJbJHEJCuoGkn1
-	 rFhC7nJ06ONCqfevtflrXAdsuYqucBMlkMThdPpcJvJh6dZ0+VPHk7UERAAW0UhJM/aRW
-	 vJnfyeSWfrlqQ3uq02krE+QWmmnZHVtL/1cvP4R0SDB2LWnuPNI0a/N/XpOS1U8ck7wph
-	 Uvpm6AMhAKybV7cXK35v3M269WfEOw+YaEIsHw0KW3dfYW6HvshnST+3Hi9IUtrIB75Qv
-	 bNEyXCGPmU61/LUn1wTawC+7dwm4TUzkSl0HRpgQFbrAK1ite+gJ8Q38Ayt/LgpAArg==
+	bh=o4lktDaGomXGR+wVOJIf30N9pgXtRCp6DhHF1hX4Y3U=;
+	b=NAg7ifi0QFZu9FxCXnOeB7BgdJi9+It1dfl126NsEMjNIHsW21e9asmnLvav14Ywqcaj
+	 E/owM0ewg14+92zmSHCuFVfAZImn+Mf4JdEeZEdB3AMVRodpeNDxS2rZFSQjdFV4SxoSG
+	 kMpuWvhjk6+HMCntTMMiwfSwChkq5QON6IgOoRrJiO7fXfViB1u3imVNwYFgrd18sBSEW
+	 awQjcmP0hKuOhtCuSHk1Muu57ZDtCC8hye7mjAdzeYcsHCkkeCWrsYNhd35Zx2SeVEd4k
+	 x7MS/JdGv2I3zzxLg7v10K01dZxrkojByYfPOHlA2az+H+POUsurLI517UlMDL0i4/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N7FiLqHZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RTgH/91U";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 544BC606C8A8;
-	Mon, 21 Dec 2026 17:19:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 038DD606C8B5;
+	Mon, 21 Dec 2026 17:19:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N7FiLqHZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD3DF1F000D9;
-	Mon, 21 Dec 2026 17:19:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTgH/91U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 705F41F000DA;
+	Mon, 21 Dec 2026 17:19:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873549;
-	bh=sfWcubKR8P9uGdAuPn6q+uENThg9QMtu82ebOnzXkXA=;
+	s=k20260515; t=1797873551;
+	bh=o4lktDaGomXGR+wVOJIf30N9pgXtRCp6DhHF1hX4Y3U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=N7FiLqHZyb0DQvizB8ZapO6ULm6czwV3jNiQgXF+KCUdhUYVFUnuopL29mQ0uQovh
-	 XIDAbD7adTPPjupr1o337o911o/+Eud12R6eVywOGDyoyObn0Xym2v0TOM96RZg4tJ
-	 vgiPVdSJSjl/LEThWy/VWcWq5ZHWX6mdKGNKiml4iAnFjo3tgtvS2/bZaFJ5lheYS/
-	 eMBHFrBPs5nAiW9rLtaoB/7jAjUCzom8m5eccCAQ27vn759Z+rf7D0G6L9oygo9dRX
-	 9FZe9rkkh4t0aWn93QCUBvb/V2206+oacuSal6JLtzTMnVnh+Mml20UtSmxgiTjAR+
-	 cG5msKkNKXXJg==
+	b=RTgH/91UOTiNQEY9iskcokV/oyLyPHmtS2WFfiKnGxxC82MxNRRJXBdNmKldmT4+L
+	 qsii+zPXpdl0WUYCF4KaZEonD/GkKhexDMQr1D6sa6fpe3S8XmeIslOgZq8RdIww0Q
+	 VaQn1an4/lQmsVw09o9BOrtM+A6X2XhlpfIaYrEoYKcMsK0dXiqSCA4CZaCVeoflE6
+	 d0taeZgS04zQnQVneounorOd9G9ZIrwpboHXvWiXoNppnGlXWutMmrq6nbVBuf6Iv9
+	 XPFKvkOAt3d2wxFcx7vaJpCOA0T30fV8tIrLzYkRJG61I297DUfxO0asA3Vbe7A0o8
+	 AHpIIwQPQpscQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Manuel Ebner <manuelebnerli@mailbox.org>,
-	"Borislav Petkov (AMD)" <bp@alien8.de>,
+Cc: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	tglx@linutronix.de,
-	mingo@redhat.com,
-	dave.hansen@linux.intel.com,
-	x86@kernel.org,
+	gregory.greenman@intel.com,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] x86/mtrr: Fix kernel-doc notation of amd_set_mtrr()
-Date: Mon, 21 Dec 2026 11:51:45 -0500
-Message-ID: <20261221171316.1184659-190-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] wifi: iwlwifi: fw: harden UEFI reduced-power TLV parsing
+Date: Mon, 21 Dec 2026 11:51:46 -0500
+Message-ID: <20261221171316.1184659-191-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,282 +76,297 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Manuel Ebner <manuelebnerli@mailbox.org>
+From: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
 
-[ Upstream commit c8beda268a6b21910d1325584ce1d45bce4f22f0 ]
+[ Upstream commit c9e7a64a7376700f712642cf8b4a122faad47069 ]
 
-Add ':' to arguments in kernel-doc comment to fix:
+UEFI reduced-power parsing advanced by ALIGN(tlv_len, 4) but
+validated only tlv_len. When remaining bytes were between these
+values, len could underflow and parsing could continue past the
+buffer boundary.
 
-  $ ./scripts/kernel-doc -none arch/x86/kernel/cpu/mtrr/amd.c
-  Warning: arch/x86/kernel/cpu/mtrr/amd.c:63 function parameter 'reg' not described in 'amd_set_mtrr'
-  Warning: arch/x86/kernel/cpu/mtrr/amd.c:63 function parameter 'base' not described in 'amd_set_mtrr'
-  Warning: arch/x86/kernel/cpu/mtrr/amd.c:63 function parameter 'size' not described in 'amd_set_mtrr'
-  Warning: arch/x86/kernel/cpu/mtrr/amd.c:63 function parameter 'type' not described in 'amd_set_mtrr'
+Validate remaining bytes against the aligned length before
+advancing in both TLV walkers.
 
-  [ bp: Massage commit message. ]
-
-Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>
-Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
-Link: https://patch.msgid.link/20260915103136.171924-3-manuelebnerli@mailbox.org
+Signed-off-by: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
+Assisted-by: GitHubCopilot:GPT-5.3-Codex
+Link: https://patch.msgid.link/20260926201527.2552432e98e8.I570750f27d9530d4c76922d2699a272d9c60a0ab@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `c8beda268a6b` to the checked-out Linux v7.3.6 tree.** I
-reproduced the documentation defect on this checkout. With the original
-file, kernel-doc renders all four parameters as *undescribed* and exits
-with status 3 under `-Werror`. With the candidate’s file, it renders all
-four descriptions correctly and exits 0. The patch applies cleanly and
-changes one comment. [Local source](/home/sasha/linux-
-cve/arch/x86/kernel/cpu/mtrr/amd.c:52)
+**Phase 1: Commit message**
+- 1.1 Record: subsystem `wifi: iwlwifi: fw:`. The verb is "harden": it
+  adds bounds validation to the UEFI reduced-power TLV parser.
+- 1.2 Record: tags are the author's SoB (Pagadala Yesu Anjaneyulu,
+  Intel), `Assisted-by: GitHubCopilot:GPT-5.3-Codex`, a Link to
+  patch.msgid.link, and the SoB of iwlwifi maintainer Miri Korenblit.
+  There are no Reported-by, Tested-by, Fixes: or Cc: stable tags.
+- 1.3 Record: both walkers check `len < tlv_len` but then subtract
+  `ALIGN(tlv_len, 4)`. When 1–3 bytes are missing, `len` (a size_t)
+  wraps to a huge value and the walk continues past the end of the
+  buffer.
+- 1.4 Record: this is a real bounds bug fix (size_t underflow leading to
+  an out-of-bounds read), even though the subject says "harden".
 
-### Phase 1 — Commit message
+**Phase 2: Diff**
+- 2.1 Record: one file, `fw/uefi.c`, about +27/−8. It touches
+  `iwl_uefi_reduce_power_section()` and `iwl_uefi_reduce_power_parse()`.
+  Surgical, single file.
+- 2.2 Record: both walkers now compute `tlv_len_aligned` once. They
+  reject a u32 ALIGN wrap and require `len >= tlv_len_aligned` before
+  advancing. The SKU debug print moves after the existing length check,
+  and two `%d` formats become `%u`. Nothing else changes.
+- 2.3 Record: bounds / integer-underflow bug. Example: remaining len =
+  13 and tlv_len = 13. The old check passes, then `len -= 16` wraps.
+  `data` now points past the kmemdup'd buffer, and the loop keeps
+  reading TLV headers from adjacent heap memory.
+- 2.4 Record: obviously correct. The only behaviour change is that an
+  image whose last TLV is unpadded is now rejected. With the old code
+  such an image already underflowed and walked into garbage, so a
+  working image cannot rely on that. Regression risk is very low.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `x86/mtrr`. Action `Fix`. The stated intent is
-to correct the kernel-doc notation for `amd_set_mtrr()`. |
-| 1.2 Tags | `Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>`
-and `Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>`. The sole
-`Link:` points to the [original submission](https://patch.msgid.link/202
-60915103136.171924-3-manuelebnerli@mailbox.org). No other trailers
-appear. |
-| 1.3 Body | The author gives the checker command and names the four
-parameters it flags at line 63: `reg`, `base`, `size`, and `type`. Their
-descriptions already exist, but each parameter name lacks the colon
-kernel-doc expects. The message identifies no affected release and
-reports no runtime failure. Petkov records an edit to the commit
-message. |
-| 1.4 Hidden fix | The subject accurately describes the fix. The
-additional verified consequence is that strict kernel-doc checking fails
-on this file. |
+**Phase 3: Git history**
+- 3.1 Record: blame shows every changed line comes from 9dad325f9d575
+  ("iwlwifi: support loading the reduced power table from UEFI"), which
+  landed in v5.14. The bug has been present in every tree since then.
+- 3.2 Record: there is no Fixes: tag. The implied origin is
+  9dad325f9d575, which is in this tree.
+- 3.3 Record: sibling fix f051995c53958 ("validate UEFI reduced-power
+  SKU TLV length") is in v7.3 and in HEAD. The diff's context includes
+  its check, so that prerequisite is present. There were no follow-up
+  fixes upstream after c9e7a64a73767.
+- 3.4 Record: the author is an Intel iwlwifi developer who sent several
+  validation fixes in the same cycle, for example "reject empty UEFI DSM
+  query bitmap".
+- 3.5 Record: no other dependencies. `git apply --check` applies cleanly
+  to 7.3.6; all hunks land at offset −78.
 
-### Phase 2 — Diff
+**Phase 4: Mailing list**
+- 4.1 Record: `b4 dig` matched patch 06/15 of "[PATCH v2 iwlwifi-next
+  00/15] wifi: iwlwifi: updates - 2026-09-24".
+  - Dan Carpenter's smatch run reported a duplicate `tlv_len < 12` check
+    in the linux-next version.
+  - Miri replied she would fix it. The committed version c9e7a64a73767
+    contains only one SKU length check, at line 344.
+  - Nobody NAKed the patch.
+- 4.2 Record: the patch went to linux-wireless and was applied by the
+  iwlwifi maintainer.
+- 4.3 Record: there is no bug report; the issue was found by AI-assisted
+  code review.
+- 4.4 Record: the patch stands alone. The other 14 patches in the series
+  are unrelated.
+- 4.5 Record: lei found that sibling f051995c was taken into 6.18.61 as
+  46403a03d416e. This commit itself appears only in the "Networking for
+  7.4" pull request.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One hunk in `arch/x86/kernel/cpu/mtrr/amd.c`,
-**+4/−5**. It edits the comment above `amd_set_mtrr()`. The
-`amd_get_mtrr()` name in the hunk header is preceding context. |
-| 2.2 Before and after | Before the edit, the generated parameter
-section shows four *undescribed* entries and puts the explanatory text
-in the general description. Adding the four colons and removing one
-blank comment line puts each explanation under its parameter. |
-| 2.3 Mechanism | This is a documentation parsing error. The proposed
-`@argument:` form matches the local [kernel-doc syntax
-guide](/home/sasha/linux-cve/Documentation/doc-guide/kernel-doc.rst:74).
-|
-| 2.4 Quality | The declaration, function body, and parameter
-descriptions are identical across the two blobs. The checker and
-rendered output both verify the correction. Runtime regression risk is
-negligible. |
+**Phase 5: Semantics**
+- Record: the call chain is mvm/mld firmware start → `iwl_pnvm_load()` →
+  `iwl_pnvm_load_reduce_power_to_trans()` →
+  `iwl_uefi_reduce_power_parse()`.
+- Record: parsed MEM_DESC chunks are later copied into DMA memory by
+  `memcpy(dram->block, …)` in `pcie/ctxt-info-v2.c`. So an out-of-bounds
+  walk can either oops on an unmapped page or copy adjacent heap memory
+  to the device.
+- Record: the input is the UEFI variable `UefiCnvWlanReducedPower`. It
+  is supplied by the OEM BIOS or written by root through efivarfs;
+  unprivileged users cannot set it.
+- Record: `pnvm.c` has the same ALIGN pattern for the firmware-file
+  parser. Upstream has not fixed that one yet, and this commit does not
+  depend on it.
 
-### Phase 3 — Git history
+**Phase 6: Local tree**
+- Record: the tree is v7.3.6. The buggy code is present unchanged, and
+  the sibling prerequisite is already in.
+- Record: no earlier version of this fix is in the tree, and the patch
+  applies cleanly.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `42204455f160d` converted the old comment to kernel-doc
-and introduced all four malformed entries in 2009. Ancestry checks place
-it after v2.6.31 and by v2.6.32-rc1. The first final release containing
-it was v2.6.32. It is an ancestor of local `HEAD`. |
-| 3.2 Fixes tag | None to follow. The introducing diff independently
-confirms the origin established by blame. |
-| 3.3 File history | Later changes include MTRR operations
-initialization (`f8bd9f25c9815`), vendor selection (`0340906952097`),
-and MSR access (`a415e3520545e`). The malformed comment persists through
-all three. |
-| 3.4 Author | The path-limited x86 author search through the candidate
-returned this patch alone. `MAINTAINERS` identifies signatory Borislav
-Petkov as an x86 maintainer. It does not list Manuel Ebner in that
-entry. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:29553) |
-| 3.5 Prerequisites | The candidate introduces no symbol or dependency.
-Its parent’s `amd.c` blob exactly matches the local `HEAD` blob,
-`a73715d6f05c1`. |
+**Phase 7: Subsystem**
+- Record: iwlwifi, an IMPORTANT driver. Intel Wi-Fi is very common on
+  laptops, and the UEFI PNVM/reduced-power path applies to AX210 and
+  later.
 
-### Phase 4 — Mailing lists
+**Phase 8: Impact**
+- Record: affects users of Intel AX210+ cards whose platform provides
+  the UEFI variable.
+- Record: the trigger is a malformed UEFI variable, from a buggy BIOS or
+  a root user.
+- Record: the failure is a heap out-of-bounds read during Wi-Fi bring-
+  up: an oops, or adjacent heap contents copied to the device. Severity
+  is MEDIUM-HIGH, with low likelihood.
+- Record: benefit is moderate and risk is very low. The same class of
+  fix, the SKU-length check, was already accepted into stable.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched Ebner’s September 15,
-2026 submission by patch ID. The recovered thread contains the patch and
-the tip-bot reply. `b4 dig -a` reported the bot message twice as v1. The
-author search found no later Ebner revision. The thread contains no
-objection or stable nomination. [Submission](https://patch.msgid.link/20
-260915103136.171924-3-manuelebnerli@mailbox.org) · [Reply](https://patch
-.msgid.link/178953287008.1720534.10988452891957515375.tip-bot2@tip-bot2)
-|
-| 4.2 Recipients and review | `b4 dig -w` confirmed Thomas Gleixner,
-Ingo Molnar, Borislav Petkov, Dave Hansen, H. Peter Anvin,
-`x86@kernel.org`, and the Linux kernel mailing list were included.
-Petkov signed off. The commit has no `Reviewed-by` or `Tested-by`
-trailer. |
-| 4.3 Bug reports | Ebner supplied the four diagnostics. Independently,
-Kael D’Alcamo reported the same four AMD warnings from `make W=1` in
-October 2025. This establishes impact on people building the kernel with
-extra checks. The number of affected users is unknown. [Earlier report](
-https://lore.kernel.org/all/20251005204200.191346-1-dev@kael-k.io/) |
-| 4.4 Related series | D’Alcamo’s earlier series also addressed a
-Centaur warning. Petkov requested a combined patch and a commit message.
-Ebner’s later AMD-only patch is standalone, as confirmed by the local
-parser test. [Earlier
-v2](https://lore.kernel.org/all/20251026195511.79300-1-dev@kael-k.io/) |
-| 4.5 Stable discussion | Targeted stable-list searches by subject and
-by `amd_set_mtrr` plus `kernel-doc` found no matching discussion. The
-verdict uses the local test results and patch scope. |
+**Phase 9: Synthesis**
+- For backporting:
+  - It fixes a real size_t underflow that leads to an out-of-bounds
+    read.
+  - The code has existed since v5.14.
+  - The fix is small, obviously correct, maintainer-applied, applies
+    cleanly, and has no follow-up fixes.
+  - A sibling fix to the same parser was already taken into stable.
+- Against: there is no real-world report, the trigger needs malformed
+  firmware data or root, and the patch includes some debug-format churn.
+- Stable rules:
+  1. Obviously correct and tested: PASS.
+  2. Fixes a real bug: PASS (out-of-bounds read).
+  3. Important issue: PASS (memory safety).
+  4. Small and contained: PASS (about 35 lines, one file).
+  5. No new features or APIs: PASS.
+  6. Applies to this tree: PASS.
+- No exception category applies.
 
-### Phase 5 — Code semantics
+**Verification**
+- [Phase 1] Read the commit message of upstream c9e7a64a73767; its tags
+  are as listed above.
+- [Phase 2] Read the local walkers at `fw/uefi.c:169-283` and confirmed
+  the `len < tlv_len` / `len -= ALIGN()` mismatch.
+- [Phase 3] `git blame` traced the lines to 9dad325f9d575, first in the
+  5.14 merge window.
+- [Phase 3] `git merge-base --is-ancestor` showed f051995c53958 is in
+  v7.3 and HEAD, and c9e7a64a73767 is in v7.4-rc1 but not in HEAD.
+- [Phase 3] No commits touch `uefi.c` after c9e7a64a73767 other than an
+  unrelated io-helper move.
+- [Phase 4] `b4 dig -a` found v2 patch 06/15. `b4 dig -m` produced the
+  thread; I decoded Dan Carpenter's smatch report and Miri's reply.
+- [Phase 4] Confirmed the committed file contains a single
+  `sizeof(*tlv_sku_id)` check.
+- [Phase 4] `lei q` found the sibling in 6.18.61-rc1 as 0158/1005, and
+  this commit only in the 7.4 networking pull.
+- [Phase 5] `git grep` found the `iwl_pnvm_load` callers in mvm/fw.c and
+  mld/fw.c, and the chunk memcpy in `ctxt-info-v2.c:381`.
+- [Phase 6] `git describe` gives v7.3.6. `git apply --check` succeeds
+  with all hunks at offset −78.
+- UNVERIFIED: whether any shipping BIOS actually carries a malformed or
+  unpadded reduced-power variable. I did not build-test the patched
+  file.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | `amd_set_mtrr()` is the sole documented function
-affected. The patch changes no executable statement. |
-| 5.2 Callers | `amd_mtrr_ops.set` points to `amd_set_mtrr()`. The MTRR
-rendezvous handler and legacy resume handler call the `.set` operation.
-[Operations table](/home/sasha/linux-
-cve/arch/x86/kernel/cpu/mtrr/amd.c:121) ·
-[Rendezvous](/home/sasha/linux-cve/arch/x86/kernel/cpu/mtrr/mtrr.c:118)
-· [Resume](/home/sasha/linux-cve/arch/x86/kernel/cpu/mtrr/legacy.c:59) |
-| 5.3 Callees | The setter reads `MSR_K6_UWCCR` with `rdmsrq()`,
-executes `wbinvd()`, and writes the register with `wrmsrq()`. All three
-calls are outside the diff. |
-| 5.4 Reachability | On the applicable AMD K6 path, an MTRR range update
-can reach the setter through `set_mtrr()` and
-`stop_machine_cpuslocked()`. The documentation defect has a separate,
-directly tested trigger: running kernel-doc on the source file. It
-requires neither K6 hardware nor access to `/proc/mtrr`. |
-| 5.5 Sibling pattern | `generic_set_mtrr()` already documents the same
-four parameters using the proposed colon syntax. [Sibling
-setter](/home/sasha/linux-cve/arch/x86/kernel/cpu/mtrr/generic.c:984) |
-
-### Phase 6 — Applicability to this checkout
-
-| Step | Record: |
-|---|---|
-| 6.1 Local defect | `git describe --exact-match HEAD` returned
-**v7.3.6**, at `1a0388846138`. Lines 55–58 contain the four malformed
-entries. |
-| 6.2 Backport difficulty | `git apply --check --verbose` accepted the
-exact candidate diff. No adjustment is required. |
-| 6.3 Equivalent fixes | The local file still reproduces the defect. A
-related local commit, `4e15b91c5b791`, corrected documentation in
-`generic.c` only. |
-
-### Phase 7 — Subsystem
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. The source
-implements the legacy 32-bit x86 AMD MTRR backend. The people directly
-affected by the defect are those checking or rendering its
-documentation. |
-| 7.2 Activity | The last 20 MTRR-directory commits show ongoing
-maintenance. The AMD file has eight entries in its local path history,
-with the latest changing MSR access. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Source-documentation readers and builders running
-extra checks on configurations that compile `amd.c`. Kbuild includes
-this backend under `CONFIG_MTRR` and `CONFIG_X86_32`. |
-| 8.2 Trigger | An ordinary user can run the checker directly. Kbuild
-also invokes kernel-doc for in-tree C compilation with extra warnings
-enabled and passes `KDOCFLAGS` to it. [Build rule](/home/sasha/linux-
-cve/scripts/Makefile.build:170) · [KDOCFLAGS
-documentation](/home/sasha/linux-
-cve/Documentation/kbuild/kbuild.rst:180) |
-| 8.3 Severity | **LOW.** On the local file, `-none` exits 0 and prints
-four distinct diagnostics, each twice. With `-Werror`, the checker exits
-3. The patched file produces no diagnostics and exits 0 in both modes. |
-| 8.4 Trade-off | The benefit is narrow and reproducible: readable
-parameter documentation and a passing strict check. One comment hunk
-delivers it with negligible regression risk. |
-
-### Phase 9 — Stable decision
-
-| Step | Record: |
-|---|---|
-| 9.1 Evidence balance | **For:** independently reported warnings,
-locally reproduced rendering and strict-check failures, verified
-corrected output, exact preimage, and clean application. **Against:**
-low severity and limited audience. A full kernel build and distribution-
-wide incidence are unverified. Neither is needed to establish the parser
-defect. |
-| 9.2 Stable criteria | **1. PASS** — verified with the local parser and
-renderer. **2. PASS** — two authors reported the warnings, and the
-generated parameter entries are defective. **3. FAIL** — low severity
-under the crash, security, corruption, or deadlock criterion. **4.
-PASS** — one comment, +4/−5. **5. PASS** — no feature or API change.
-**6. PASS** — exact patch applies to v7.3.6. |
-| 9.3 Exception | The requested **documentation-fix exception** applies.
-The local stable rules exclude trivial edits without user benefit. Here
-the corrected output and strict-check result demonstrate a concrete
-benefit. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15) |
-| 9.4 Decision | Backport the patch as written to this checkout. |
-
-### Verification
-
-- **Phase 1.** A path-limited subject search identified
-  `c8beda268a6b21910d1325584ce1d45bce4f22f0`. Its Git message confirmed
-  the subject, diagnostic text, editor’s note, and trailers.
-- **Phase 2.** `git show --numstat`, a preimage-to-postimage diff, and
-  numbered source inspection established the scope. Kernel-doc `-none`,
-  `-none -Werror`, and `-rst -function amd_set_mtrr` were run against
-  the checkout and candidate blob.
-- **Phase 3.** Line-limited blame, the introducing diff, tagged ancestry
-  checks, path-limited file and author histories, `MAINTAINERS`, and
-  blob IDs established origin, authorship context, and prerequisites.
-- **Phase 4.** Direct web retrieval failed. `b4 dig -c`, `-a`, `-w`, and
-  `-m` recovered the submission, revision information, recipients, and
-  thread. Public-inbox queries recovered the independent report and
-  earlier review. The stable subject query returned `404 No results
-  found`.
-- **Phase 5.** Semcode was unavailable. Source searches and function-
-  body inspection traced the operations table, both indirect callers,
-  the setter’s hardware operations, and the sibling notation.
-- **Phase 6.** The Makefile version, exact tag, `HEAD` blob, path
-  history, parser reproduction, and `git apply --check` verified local
-  applicability. The checkout was left untouched.
-- **Phase 7.** The x86 and MTRR Makefiles, legacy backend selection,
-  maintainer entry, and last 20 subsystem commits established scope and
-  activity.
-- **Phase 8.** The Kbuild recipe, `KDOCFLAGS` documentation, checker
-  exit statuses, and rendered parameter sections established the trigger
-  and severity. No full kernel build was run.
-- **Phase 9.** The local stable rules and the requested documentation
-  exception were checked against the measured effect. Initial sandbox
-  commands failed because `/tmp` had exhausted its inodes. The
-  repository checks succeeded on retry, with the patched file tested in
-  memory.
+This is a small, correct bounds-check fix for an out-of-bounds read in
+firmware-data parsing. It has been present since 5.14, applies cleanly
+to this tree, and has a sibling fix already in stable.
 
 **YES**
 
- arch/x86/kernel/cpu/mtrr/amd.c | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ drivers/net/wireless/intel/iwlwifi/fw/uefi.c | 47 ++++++++++++++------
+ 1 file changed, 33 insertions(+), 14 deletions(-)
 
-diff --git a/arch/x86/kernel/cpu/mtrr/amd.c b/arch/x86/kernel/cpu/mtrr/amd.c
-index a73715d6f05c1..9e440e30c1796 100644
---- a/arch/x86/kernel/cpu/mtrr/amd.c
-+++ b/arch/x86/kernel/cpu/mtrr/amd.c
-@@ -51,11 +51,10 @@ amd_get_mtrr(unsigned int reg, unsigned long *base,
+diff --git a/drivers/net/wireless/intel/iwlwifi/fw/uefi.c b/drivers/net/wireless/intel/iwlwifi/fw/uefi.c
+index 7c290b526383d..519524cd66842 100644
+--- a/drivers/net/wireless/intel/iwlwifi/fw/uefi.c
++++ b/drivers/net/wireless/intel/iwlwifi/fw/uefi.c
+@@ -173,15 +173,24 @@ static int iwl_uefi_reduce_power_section(struct iwl_trans *trans,
+ 	memset(pnvm_data, 0, sizeof(*pnvm_data));
  
- /**
-  * amd_set_mtrr - Set variable MTRR register on the local CPU.
-- *
-- * @reg The register to set.
-- * @base The base address of the region.
-- * @size The size of the region. If this is 0 the region is disabled.
-- * @type The type of the region.
-+ * @reg: The register to set.
-+ * @base: The base address of the region.
-+ * @size: The size of the region. If this is 0 the region is disabled.
-+ * @type: The type of the region.
-  *
-  * Returns nothing.
-  */
+ 	while (len >= sizeof(*tlv)) {
+-		u32 tlv_len, tlv_type;
++		u32 tlv_len, tlv_type, tlv_len_aligned;
+ 
+ 		len -= sizeof(*tlv);
+ 		tlv = (const void *)data;
+ 
+ 		tlv_len = le32_to_cpu(tlv->length);
+ 		tlv_type = le32_to_cpu(tlv->type);
++		tlv_len_aligned = ALIGN(tlv_len, 4);
+ 
+-		if (len < tlv_len) {
++		/* Make sure ALIGN() did not overflow for a malformed TLV length. */
++		if (tlv_len_aligned < tlv_len) {
++			IWL_ERR(trans,
++				"TLV len overflows on alignment: %u\n",
++				tlv_len);
++			return -EINVAL;
++		}
++
++		if (len < tlv_len_aligned) {
+ 			IWL_ERR(trans, "invalid TLV len: %zd/%u\n",
+ 				len, tlv_len);
+ 			return -EINVAL;
+@@ -200,13 +209,13 @@ static int iwl_uefi_reduce_power_section(struct iwl_trans *trans,
+ 				     "New REDUCE_POWER section started, stop parsing.\n");
+ 			goto done;
+ 		default:
+-			IWL_DEBUG_FW(trans, "Found TLV 0x%0x, len %d\n",
++			IWL_DEBUG_FW(trans, "Found TLV 0x%0x, len %u\n",
+ 				     tlv_type, tlv_len);
+ 			break;
+ 		}
+ 
+-		len -= ALIGN(tlv_len, 4);
+-		data += ALIGN(tlv_len, 4);
++		len -= tlv_len_aligned;
++		data += tlv_len_aligned;
+ 	}
+ 
+ done:
+@@ -227,15 +236,24 @@ int iwl_uefi_reduce_power_parse(struct iwl_trans *trans,
+ 	IWL_DEBUG_FW(trans, "Parsing REDUCE_POWER data\n");
+ 
+ 	while (len >= sizeof(*tlv)) {
+-		u32 tlv_len, tlv_type;
++		u32 tlv_len, tlv_type, tlv_len_aligned;
+ 
+ 		len -= sizeof(*tlv);
+ 		tlv = (const void *)data;
+ 
+ 		tlv_len = le32_to_cpu(tlv->length);
+ 		tlv_type = le32_to_cpu(tlv->type);
++		tlv_len_aligned = ALIGN(tlv_len, 4);
++
++		/* Make sure ALIGN() did not overflow for a malformed TLV length. */
++		if (tlv_len_aligned < tlv_len) {
++			IWL_ERR(trans,
++				"TLV len overflows on alignment: %u\n",
++				tlv_len);
++			return -EINVAL;
++		}
+ 
+-		if (len < tlv_len) {
++		if (len < tlv_len_aligned) {
+ 			IWL_ERR(trans, "invalid TLV len: %zd/%u\n",
+ 				len, tlv_len);
+ 			return -EINVAL;
+@@ -245,22 +263,23 @@ int iwl_uefi_reduce_power_parse(struct iwl_trans *trans,
+ 			const struct iwl_sku_id *tlv_sku_id =
+ 				(const void *)(data + sizeof(*tlv));
+ 
+-			IWL_DEBUG_FW(trans,
+-				     "Got IWL_UCODE_TLV_PNVM_SKU len %d\n",
+-				     tlv_len);
+ 			if (tlv_len < sizeof(*tlv_sku_id)) {
+ 				IWL_ERR(trans, "invalid PNVM SKU TLV len: %u\n",
+ 					tlv_len);
+ 				return -EINVAL;
+ 			}
+ 
++			IWL_DEBUG_FW(trans,
++				     "Got IWL_UCODE_TLV_PNVM_SKU len %u\n",
++				     tlv_len);
++
+ 			IWL_DEBUG_FW(trans, "sku_id 0x%0x 0x%0x 0x%0x\n",
+ 				     le32_to_cpu(tlv_sku_id->data[0]),
+ 				     le32_to_cpu(tlv_sku_id->data[1]),
+ 				     le32_to_cpu(tlv_sku_id->data[2]));
+ 
+-			data += sizeof(*tlv) + ALIGN(tlv_len, 4);
+-			len -= ALIGN(tlv_len, 4);
++			data += sizeof(*tlv) + tlv_len_aligned;
++			len -= tlv_len_aligned;
+ 
+ 			if (sku_id[0] == tlv_sku_id->data[0] &&
+ 			    sku_id[1] == tlv_sku_id->data[1] &&
+@@ -274,8 +293,8 @@ int iwl_uefi_reduce_power_parse(struct iwl_trans *trans,
+ 				IWL_DEBUG_FW(trans, "SKU ID didn't match!\n");
+ 			}
+ 		} else {
+-			data += sizeof(*tlv) + ALIGN(tlv_len, 4);
+-			len -= ALIGN(tlv_len, 4);
++			data += sizeof(*tlv) + tlv_len_aligned;
++			len -= tlv_len_aligned;
+ 		}
+ 	}
+ 
 -- 
 2.53.0
 
