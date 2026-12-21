@@ -1,62 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873507;
-	b=X+1Qj7ynqCJ7AG8hfbYnYUtoidgCDd516ojjLHpKfC4VFRWdcunFUWhDOIFUkeOcBZze
-	 58IEvUgK9laNUn7j6zPxGZX20YS5/EQfexK9JIUTGBPZEMMiZXUxsGV6vtaswToJSkKmz
-	 XhJnS8jWwruDktflT5U5CusUUIXcFBV5x5eZdcCoB0auIMvkrvGzRB/iGvrWvxXmJyA5A
-	 8cYkBm0w3diyGbROSxWjeRGms8+TVOQ3sybReof6DGSeK/N8LVELalXC8slv7LMVeqFke
-	 n832VYmK36i2ZjSEnn621qA+ZsBdPX4H2KedGgmlJwHwMCMqwowP9BZt8IqHlgO5RUg==
+	t=1797873508;
+	b=CGuemERnG0TrUGlaLRMQ+tLYi64zdIFUu6W5SMrsdqJu/1xMonWyH3+neimNSWJ1h8DK
+	 tWE5SZQ5iUmLkc9nAEI6vtmKsFC1UrWL9Y7bSN5rhLd+74AIfQhN2+Rp7FIPs1vvKfo4I
+	 vx6jqu0G9eZO/EH9EQ0m9KSHeq088buUB5IJFY66MElO+FCP6fW94fdlMba59Tdz173y3
+	 b2VUpzHXefGPfsNsGThgX+oLDtmBfPjPmCLWI1UdEWp7Epu8uKtVAV9NSPHJhqos75zoz
+	 eAbQI0Qd9KpJt44UvsrtLKGsF/sbIGRRLOWjBBEAFT98j3W48389jNAHX7JqJcfLS4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873507;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873508;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=7VDxDY4yBgF0pHYY4kaeQ5otFCOWucDmAqADdtDnUag=;
-	b=EYEErZTfdQyK362W+1GjaOz8kKdfxPsK7bz5K7l6l7plh+iYyx9GH2Yu0t2tyNJoZILu
-	 +iCFvJpgeVUS4rSAe2hHraSyqa/wu8FaRmz7ljta7Y+JGS5Hh/AVDjnHMdI3iOe84oA9C
-	 g8l8TXxTWswAc/o1JMLBkjtMdzuBOOtKetHpZy1QVQ5vSajZgTAFoZozwOu3vfl2I3UlD
-	 Y13xpvFIcvj9qx+EQoQK0bxjcNMjs5pLo+GJz0oYGu4ZWn8SOMEuxu1adt8boo8iJoLAr
-	 jKKPQCnUEmclfosJDdRnTXHkY2Vm1aBXM91cBNkVCmAbzJCEp2iORDZYXZNR6Yk+hDg==
+	bh=Ifdab+VYy1HJfv7llfvm1C94QRXUs52M5tIkKK58Ja0=;
+	b=QtDvL4WyutpDTYu5MyNiudZ2IwSDrfdQI4g3vvqvkzS+6Cx08OXWYov8U0IEm98UwvWV
+	 Xo9Wq0hDySfCzHO2amIHsprBiUi4joVVl2+PHpbRIFmUgT63HSdLp7StttRCGPxOYsi1e
+	 lpQ1sPchKZc6lQ8Mz6sCL9N8wHhmo+NR1KiwpTm7ukOxPAjsD3t1DihAKakYRMClErY/u
+	 xvF0wmLtwAHVWbPkAxZG0buyX0zIzwFxHCKWkC382o0TMw9YCVwtpnfGUVeT0mJuNGiWT
+	 pJ/oyc5g6dwDyNgFjsDWas+Npz6ouixZwjofzi59PgBfNKLc+jlNkoGw/SedFWraUVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QmFo/yDh";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nLrjrMmP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDC4C606AB09;
-	Mon, 21 Dec 2026 17:18:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7701608A8C9;
+	Mon, 21 Dec 2026 17:18:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QmFo/yDh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F31ED1F000D9;
-	Mon, 21 Dec 2026 17:18:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nLrjrMmP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE01F1F000DA;
+	Mon, 21 Dec 2026 17:18:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873507;
-	bh=7VDxDY4yBgF0pHYY4kaeQ5otFCOWucDmAqADdtDnUag=;
+	s=k20260515; t=1797873508;
+	bh=Ifdab+VYy1HJfv7llfvm1C94QRXUs52M5tIkKK58Ja0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QmFo/yDhves6tMzxU1D4LQnDUIuGmeuFiIB3drcF8mk6gnsibT0tgK33+5P0dNF/6
-	 s2kedbhqEDpWGwvg2r0FoeA8EY19tRxmdia0tkMN9zItw7aBNszeydEfMJtsdQkxnX
-	 nVMNdTA2/hNtbzfxt1x8uhJeuBwpy0m3VDSUGkWzmngkFDY5gBAffwbyDAr0KX9cmH
-	 PhQu+R21j9ja2zlEH6GKdJ0+wud313eEEQhY1nzup4OJgBZ9YuTmAPzmCgg+2gwmW+
-	 awxi2So+CSzUpVx/LR2IcCyk2SE8PY2KJHDMeeD4IKh+MLfPae6MlNI7GgzTuCL4GW
-	 8DbTXUZ8K21Hw==
+	b=nLrjrMmPr8GSpKdClk752Hl9hMNY3o9I4yxJ2i6ypj/NgdtfZngd6Z1KpmY0fP25B
+	 o2k2PbfbWH9GSUSaEv5PU1lVyUDj0nYsR55ad+qXTH0XfamEadPth9NHF8i0n2k9aH
+	 bALN0M8Y97zBDcXtXq3Q4woveIs1GfQbRC71/m6DitJpOPkDx2FW3ciUpLUJVprRze
+	 EvA1XFXaJooEr1ldRrHhOqFmQVR8xmolnBjWhYdBymkFyVk7TZ6Xoe7zPbAaVnpvG2
+	 KHTLb4TI19kw6xzy4TsyDz44Fmk6GpsS4KgcZqGetXw43ybMw/7cVn2/R3ub3eRnmK
+	 h87KYqvx1Bdaw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Bui Viet Dung <dungvn2345@gmail.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Bradley Morgan <include@grrlz.net>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	daniel.lezcano@linaro.org,
+	tglx@linutronix.de,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: cfg80211: Pin module for debugfs file operations
-Date: Mon, 21 Dec 2026 11:51:22 -0500
-Message-ID: <20261221171316.1184659-167-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] clocksource/drivers/timer-ti-dm: Unregister CPU PM notifier outside of the timer lock
+Date: Mon, 21 Dec 2026 11:51:23 -0500
+Message-ID: <20261221171316.1184659-168-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,348 +70,331 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Bui Viet Dung <dungvn2345@gmail.com>
+From: Bradley Morgan <include@grrlz.net>
 
-[ Upstream commit ad0726b61b85b0e75834581dcf9d00031dc5ec42 ]
+[ Upstream commit 04cb4f75f314e137f0a0c38f9b4fd5c2b4b5667d ]
 
-An open debugfs file retains its file_operations pointer in the
-debugfs proxy state. However, the file_operations defined by the
-DEBUGFS_READONLY_FILE and DEBUGFS_RADIO_READONLY_FILE macros, as well
-as ht40allow_map_ops in net/wireless/debugfs.c, have no .owner set to
-THIS_MODULE.
+omap_dm_timer_remove() calls cpu_pm_unregister_notifier() with
+dm_timer_lock held and interrupts disabled. Nothing sleeps in there
+today, but it pins the helper into a context where it can never be
+allowed to sleep, which is in the way of restoring the RCU grace
+period on the cpu_pm notifier chain.
 
-As a result, full_proxy_open_regular() calls fops_get() which succeeds
-without taking a reference to the cfg80211 module. When CONFIG_CFG80211=m
-and wireless debugfs is enabled, a userspace process can open any of these
-debugfs files (e.g. /sys/kernel/debug/ieee80211/phy0/rts_threshold or
-ht40allow_map) and keep the file descriptor open while the module is
-unloaded (rmmod cfg80211).
+Do the list lookup under the lock and move the unregister after the
+unlock. Nothing can race it at that point: remove() owns the device,
+and once the timer is off the list nobody can reach it anymore.
 
-When the userspace process subsequently closes the descriptor,
-full_proxy_release() accesses the already unmapped file_operations
-structure, triggering a kernel oops in full_proxy_release():
-
-  BUG: unable to handle page fault for address: fffffbfff8056f03
-  #PF: supervisor read access in kernel mode
-  Oops: 0000 [#1] SMP KASAN NOPTI
-  RIP: 0010:full_proxy_release+0x8e/0x140
-  Call Trace:
-   <TASK>
-   __fput+0x39f/0xa60
-   fput_close_sync+0xff/0x200
-   __x64_sys_close+0x8c/0xf0
-   do_syscall_64+0x115/0x6a0
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-   </TASK>
-
-The issue was discovered via manual code audit of
-net/wireless/debugfs.c.
-
-Set .owner = THIS_MODULE on all debugfs file_operations tables in
-net/wireless/debugfs.c so that debugfs pins the module until all open
-file descriptors have been closed.
-
-Signed-off-by: Bui Viet Dung <dungvn2345@gmail.com>
-Link: https://patch.msgid.link/20261008052936.555554-1-dungvn2345@gmail.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Bradley Morgan <include@grrlz.net>
+Link: https://patch.msgid.link/20260813074343.26460-2-include@grrlz.net
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `ad0726b61b85b` to the checked-out Linux v7.3.6 tree.** Its
-cfg80211 debugfs code matches the patch’s preimage exactly. The local
-debugfs release path dereferences a cfg80211 operations table after the
-module can be unloaded. Three initializers supply the missing module
-reference. I verified clean application and compiled both versions: the
-patched object has an owner reference in all six affected tables, and
-the original has none. The kernel oops was reported by the author. I did
-not run a post-fix runtime test.
+**Backport `04cb4f75f314` to the checked-out v7.3.6 tree.** Local commit
+`0a24ad2b5024d` restored `synchronize_rcu()` in
+`cpu_pm_unregister_notifier()`, but the TI timer driver still calls that
+helper while holding `dm_timer_lock` with interrupts disabled on non-RT
+kernels. Removing a timer with a registered notifier therefore reaches a
+potentially blocking RCU wait in atomic context. The candidate fixes
+that ordering, applies cleanly, and passed an ARM OMAP build and four
+isolated callback tests. [Timer removal](/home/sasha/linux-
+cve/drivers/clocksource/timer-ti-dm.c:1534) · [CPU PM
+unregister](/home/sasha/linux-cve/kernel/cpu_pm.c:83)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 | **`wifi: cfg80211:` · `Pin`.** Keep the module resident while an
-open debugfs file retains its operations table. |
-| 1.2 | The commit has three trailers. `Signed-off-by: Bui Viet Dung
-<dungvn2345@gmail.com>`, `Link:
-https://patch.msgid.link/20261008052936.555554-1-dungvn2345@gmail.com`,
-and `Signed-off-by: Johannes Berg <johannes.berg@intel.com>`. No
-`Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`, or
-stable `Cc:` appears in the commit. The submitted email differs as
-recorded in Phase 4. |
-| 1.3 | The author found the missing owner by manual audit and supplied
-a kernel-mode page-fault trace in `full_proxy_release()` during final
-close. The message identifies modular cfg80211 with wireless debugfs
-enabled. It gives no affected release number. [Original submission](http
-s://patch.msgid.link/20261008052936.555554-1-dungvn2345@gmail.com) |
-| 1.4 | The subject describes the repair. The body explicitly identifies
-the lifetime bug and its observed outcome. |
+- **1.1 · Record:** Subsystem `clocksource/drivers/timer-ti-dm`. Action
+  `Unregister`. The stated intent is to move CPU PM notifier removal
+  outside the timer-list spinlock.
+- **1.2 · Record:** The complete trailers are `Signed-off-by: Bradley
+  Morgan <include@grrlz.net>`, `Link:
+  https://patch.msgid.link/20260813074343.26460-2-include@grrlz.net`,
+  and `Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>`.
+  There are no reporter, tester, reviewer, acknowledgment, `Fixes`, or
+  stable trailers on this commit. [Original submission](https://patch.ms
+  gid.link/20260813074343.26460-2-include@grrlz.net)
+- **1.3 · Record:** The author explains that unregister ran with
+  interrupts disabled and that restoring the RCU grace period would make
+  this invalid. The message gives no affected version, observed crash,
+  or stack trace. Its description of a non-sleeping helper applied to
+  the submission baseline. The v7.3.6 helper explicitly documents that
+  it may sleep. [Local helper](/home/sasha/linux-cve/kernel/cpu_pm.c:75)
+- **1.4 · Record:** This was an explicit prerequisite upstream. With the
+  grace-period change present locally, it directly fixes a reachable
+  locking bug.
 
 ### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `net/wireless/debugfs.c`, **+3/−0**. Three static
-operations-table initializers change. No function body changes. |
-| 2.2 | Hunk 1 sets the owner for the four per-PHY threshold and retry
-tables. Hunk 2 sets it for the per-radio RTS threshold table. Hunk 3
-sets it for `ht40allow_map_ops`. Each previously had an implicitly null
-owner. [Local table definitions]( /home/sasha/linux-
-cve/net/wireless/debugfs.c:26) |
-| 2.3 | **Missing module reference, leading to use after unload.**
-`fops_get()` calls `try_module_get(owner)`. A null owner succeeds
-without incrementing a refcount. On final close, the proxy reads
-`real_fops->release` even when the table has no release callback.
-Reading the callback field itself requires the table to remain mapped.
-[VFS reference helpers](/home/sasha/linux-cve/include/linux/fs.h:2353) ·
-[Proxy release](/home/sasha/linux-cve/fs/debugfs/file.c:415) |
-| 2.4 | The existing proxy pairs a successful open with `fops_put()` on
-release and handles open errors. Supplying the owner completes that
-pairing. The intended operational effect is that ordinary unload reports
-the module is busy while an affected file holds a reference. [Proxy
-open](/home/sasha/linux-cve/fs/debugfs/file.c:434) · [Unload reference
-check](/home/sasha/linux-cve/kernel/module/main.c:772) |
+- **2.1 · Record:** One file, `drivers/clocksource/timer-ti-dm.c`, with
+  **6 additions and 3 deletions**. Both hunks are in
+  `omap_dm_timer_remove()`.
+- **2.2 · Record:** The first hunk initializes `found` to `NULL`. The
+  second removes the matched timer from the list and saves its pointer
+  under the lock. After restoring IRQ state, it unregisters only a
+  matched, non-always-on timer. Runtime PM disable still follows
+  unregister. A failed lookup still takes the existing error path.
+- **2.3 · Record:** The bug is a sleepable call inside a spinlocked
+  section. The CPU PM helper releases its *own* raw spinlock before
+  waiting for RCU, but the caller still holds the *driver’s* spinlock.
+  Moving the call outside that outer lock addresses the violation.
+  [Driver call site](/home/sasha/linux-cve/drivers/clocksource/timer-ti-
+  dm.c:1540) · [Grace-period wait](/home/sasha/linux-
+  cve/kernel/cpu_pm.c:88)
+- **2.4 · Record:** Regression risk is low. List deletion remains
+  serialized, so new list lookups cannot find the timer. An in-flight PM
+  callback can still hold its notifier pointer. The timer is device-
+  managed, unregister drains RCU readers, and the driver core releases
+  managed resources after `.remove` returns. Those facts establish the
+  saved pointer’s lifetime. [Timer allocation](/home/sasha/linux-
+  cve/drivers/clocksource/timer-ti-dm.c:1421) · [Driver-core teardown
+  order](/home/sasha/linux-cve/drivers/base/dd.c:1357)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame and release-tag ancestry place the per-PHY tables in
-`1ac61302dcd18` and the HT40 table in `80a3511d70e8f`, both first
-released in v2.6.31. The per-radio table arrived in `88de08348af8c`,
-first released in v6.19. The full proxy’s close-time table access is
-visible in `49d200deaa680`, first released in v4.7. All four commits are
-ancestors of local `HEAD`. |
-| 3.2 | The committed message has no `Fixes:` target. The **email**
-names `1da177e4c3f4` (`Linux-2.6.12-rc2`). I checked that commit: it is
-an ancestor, but it contains no `net/wireless/debugfs.c`. It cannot date
-the introduction of these tables. |
-| 3.3 | The latest local change to the file is the per-radio addition.
-Earlier nearby changes include locked debugfs wrappers (`b590b9ae1efc3`)
-and an HT40 reader return-type correction (`d776763f48084`). The
-candidate changes only the table initializers and stands alone. |
-| 3.4 | The path-limited author search found this candidate under
-`net/wireless` and a sibling mac80211 owner fix, `507b014f7f744`.
-`MAINTAINERS` lists Johannes Berg, the second signatory, as the cfg80211
-maintainer. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:112) |
-| 3.5 | No prerequisite backport was identified. Local `HEAD` already
-has both macros, the HT40 table, the owner-aware proxy, and the module
-get/put helpers. The exact patch passes `git apply --check`. |
+- **3.1 · Record:** Blame identifies `b34677b0999a7` as introducing the
+  under-lock unregister. It first appeared in v5.7, when the atomic-
+  notifier implementation also waited for RCU. The later raw-notifier
+  conversion `b2f6662ac08d` removed that wait. In the checked-out
+  release line, `0a24ad2b5024d` restored it in **v7.3.4**.
+- **3.2 · Record:** The candidate has no `Fixes:` target. I checked the
+  driver introduction and the local grace-period restoration directly.
+  Both are ancestors of `HEAD`.
+- **3.3 · Record:** The recent local TI changes `4ad5a8a10717b` and
+  `0e74599f1842c` concern runtime-resume failure and AM654 clock
+  registration. Neither changes the remove-side ordering. Upstream, the
+  candidate is the direct parent of the CPU PM fix `61f7eee7d4664`.
+- **3.4 · Record:** Bradley Morgan authored both patches. The scoped
+  history search found those two commits and no earlier clocksource
+  contribution by Morgan in `HEAD`. `MAINTAINERS` lists Daniel Lezcano
+  and Thomas Gleixner for clocksource drivers and Rafael Wysocki for PM
+  core. [Clocksource maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:6414) · [PM maintainer](/home/sasha/linux-
+  cve/MAINTAINERS:21734)
+- **3.5 · Record:** No prerequisite is missing for this candidate. The
+  dependency runs the other way: the restored wait requires this caller
+  to release its lock first.
 
 ### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the exact patch ID. Its revision search found
-one standalone v1, dated October 8, 2026. The exported thread contained
-one message. It showed no reviewer objection, requested change, or
-independent test result. [Matched thread](https://lore.kernel.org/all/20
-261008052936.555554-1-dungvn2345@gmail.com/) |
-| 4.2 | The author sent the patch to Johannes Berg and copied `linux-
-wireless`, `linux-kernel`, `stable`, and himself. Berg’s sign-off is in
-the commit. The thread contains no separate review reply. |
-| 4.3 | The submission itself contains the oops. A focused archive
-search for `ht40allow_map` and `full_proxy_release` found that same
-report. The number of affected installations is unverified. |
-| 4.4 | The author also submitted separate owner fixes for mac80211 and
-mac80211_hwsim. They concern different modules. Neither supplies code
-used by this patch. [mac80211 submission](https://patch.msgid.link/20261
-008052412.541780-1-dungvn2345@gmail.com) · [hwsim submission](https://pa
-tch.msgid.link/20261008122838.224835-1-dungvn2345@gmail.com) |
-| 4.5 | The original email explicitly includes `Cc:
-stable@vger.kernel.org` in its body. The stable-list searches found the
-author’s submission and no exact-subject discussion reply. The technical
-basis for inclusion is the verified lifetime defect. |
+- **4.1 · Record:** `b4 dig` matched the exact patch ID. `-a` found one
+  revision, v1 dated August 13, 2026. Rafael explicitly said patch 2
+  depended on patch 1 and that the review tool had identified only pre-
+  existing issues. The retrieved thread contains no NAK or requested
+  change to this patch. [Original thread](https://lore.kernel.org/all/20
+  260813074343.26460-2-include@grrlz.net/) · [Rafael’s dependency assess
+  ment](https://lore.kernel.org/all/CAJZ5v0iLnyRzM2g-
+  k5ky0ofgVOttYU5w5Agb0EE21ejS_vWJ0g@mail.gmail.com/)
+- **4.2 · Record:** `b4 dig -w` confirmed that Rafael, both clocksource
+  maintainer addresses, `linux-pm`, and `linux-kernel` were recipients.
+  Rafael’s explicit `Acked-by` in the discussion was for patch 2. I
+  found no independent clocksource acknowledgment or hardware test
+  report for patch 1. [Maintainer reply](https://lore.kernel.org/all/CAJ
+  Z5v0jJDUZ6HH44GK6sGdVKNAY+i7EMsqdFPNcGvoW4d7W4kg@mail.gmail.com/)
+- **4.3 · Record:** The commit link leads to the patch. The thread and
+  targeted archive search yielded no separate TI removal failure report,
+  affected-user count, or observed panic.
+- **4.4 · Record:** The cover letter assigns the driver lock change to
+  patch 1/2 and the RCU grace period to patch 2/2. The latter protects
+  notifier readers. This candidate makes that protection safe to invoke
+  from TI timer removal. [Cover letter](https://lore.kernel.org/all/2026
+  0813074343.26460-1-include@grrlz.net/)
+- **4.5 · Record:** The companion carried a stable nomination, and the
+  stable archive contains its posting for this release line. The exact-
+  subject search found no separate stable discussion of the driver
+  patch. The verdict rests on the code in `HEAD`. [Companion submission]
+  (https://lore.kernel.org/all/20260813074343.26460-3-
+  include@grrlz.net/) · [Stable-list posting](https://lore.kernel.org/st
+  able/20261107134943.513806777@linuxfoundation.org/)
 
 ### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 | The changed definitions are the `file_operations` initializers
-in `DEBUGFS_READONLY_FILE`, `DEBUGFS_RADIO_READONLY_FILE`, and
-`ht40allow_map_ops`. They produce six distinct tables. |
-| 5.2 | `wiphy_register()` calls `cfg80211_debugfs_rdev_add()`, which
-registers five files per PHY and one RTS file per configured radio.
-Their full `struct file_operations` type selects
-`debugfs_create_file_full()`, which installs the full proxy.
-[Registration](/home/sasha/linux-cve/net/wireless/core.c:1245) · [File
-creation](/home/sasha/linux-cve/net/wireless/debugfs.c:129) · [Proxy
-selection](/home/sasha/linux-cve/fs/debugfs/inode.c:459) |
-| 5.3 | `full_proxy_open_regular()` gets the real operations and calls
-`simple_open()`. That callback sets private data and leaves the proxy
-installed. On release, `fops_put()` drops the owner reference after the
-last access to the table. [Simple open](/home/sasha/linux-
-cve/fs/libfs.c:745) · [Proxy open and release](/home/sasha/linux-
-cve/fs/debugfs/file.c:415) |
-| 5.4 | The affected path is reachable from ordinary file operations. On
-final close, `fput_close_sync()` reaches `__fput()`, which invokes the
-proxy release callback. `wiphy_unregister()` removes the debugfs
-directory, but the release callback still consults the retained table.
-[Final close](/home/sasha/linux-cve/fs/file_table.c:615) · [VFS release
-dispatch](/home/sasha/linux-cve/fs/file_table.c:512) · [PHY
-teardown](/home/sasha/linux-cve/net/wireless/core.c:1375) |
-| 5.5 | ath10k has comparable debugfs tables pairing `simple_open` with
-`.owner = THIS_MODULE`. The candidate uses an established wireless-
-driver pattern. [ath10k example](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath10k/debug.c:201) |
+- **5.1 · Record:** `omap_dm_timer_remove()` is the sole modified
+  function.
+- **5.2 · Record:** The OMAP platform driver registers it as `.remove`.
+  The platform bus invokes it through `platform_remove()` during device
+  teardown. [Driver registration](/home/sasha/linux-
+  cve/drivers/clocksource/timer-ti-dm.c:1632) · [Platform
+  dispatch](/home/sasha/linux-cve/drivers/base/platform.c:1518)
+- **5.3 · Record:** The relevant operations are locked list lookup and
+  deletion, CPU PM notifier unregister, then runtime PM disable.
+  Unregister unlinks the notifier and calls `synchronize_rcu()` on
+  success. Tree RCU checks that sleeping is permitted and can wait for
+  completion. [Notifier unlink](/home/sasha/linux-
+  cve/kernel/notifier.c:39) · [RCU wait](/home/sasha/linux-
+  cve/kernel/rcu/tree.c:3315)
+- **5.4 · Record:** The verified userspace path is driver sysfs unbind →
+  `device_driver_detach()` → driver-core removal → `platform_remove()` →
+  `omap_dm_timer_remove()`. The unbind attribute is owner-write-only
+  (`0200`). `CONFIG_DEBUG_TEST_DRIVER_REMOVE` can also invoke removal
+  during probe. [Sysfs entry](/home/sasha/linux-
+  cve/drivers/base/bus.c:235) · [Probe-time removal](/home/sasha/linux-
+  cve/drivers/base/dd.c:740)
+- **5.5 · Record:** The other clocksource caller found was
+  `arch_timer_cpu_pm_deinit()`, reached during initialization error
+  handling. Its unregister has no surrounding timer-list lock. [Sibling
+  caller](/home/sasha/linux-
+  cve/drivers/clocksource/arm_arch_timer.c:994)
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. The
-Makefile independently reports 7.3.6. The local file’s blob is
-`f9e7fff1ef257`, the exact candidate preimage. [Kernel
-version](/home/sasha/linux-cve/Makefile:2) |
-| 6.2 | **Clean apply.** The full commit diff passed `git apply --check
---verbose`. Applying it to an isolated copy produced `63503dbd89385`,
-the exact upstream postimage. No adjustment is needed. |
-| 6.3 | The local source contains all three omissions, and the original
-module-mode object has zero `__this_module` relocations. File history
-and the current proxy code showed no equivalent local repair. |
+- **6.1 · Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. The checked-out driver contains the under-lock call,
+  and the checked-out helper contains the successful-unregister RCU
+  wait. Both files match `HEAD`.
+- **6.2 · Record:** `git apply --check --verbose` accepted the upstream
+  diff. Both hunks applied with a five-line offset. No edits or
+  prerequisite cherry-picks were needed.
+- **6.3 · Record:** The related CPU PM fix is present as
+  `0a24ad2b5024d`. Direct inspection of the callback rules out an
+  equivalent local driver fix.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 | **IMPORTANT** — cfg80211 is the wireless configuration
-subsystem. This particular defect is confined to its optional debugfs
-interface. [Kconfig](/home/sasha/linux-cve/net/wireless/Kconfig:169) ·
-[Object selection](/home/sasha/linux-cve/net/wireless/Makefile:13) |
-| 7.2 | The latest 20 local `net/wireless` history entries include
-active regulatory, lifetime, and bounds fixes. The affected file has
-seen comparatively little churn since its per-radio addition. |
+- **7.1 · Record:** **PERIPHERAL**, in the scope of this decision. The
+  change is specific to the TI dual-mode timer platform driver. The
+  shared CPU PM and RCU implementations are outside the diff.
+- **7.2 · Record:** The recent 20-commit clocksource history shows
+  active driver maintenance, including both TI changes above and fixes
+  in other timer drivers. The under-lock call itself dates to 2020.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 | Affected builds have modular cfg80211, cfg80211 debugfs enabled,
-and module unloading enabled. The checkout’s existing `.config` has
-built-in cfg80211 and disables `CONFIG_CFG80211_DEBUGFS`. The source
-tree supports the affected configuration, which I used for the isolated
-object check. |
-| 8.2 | The file must remain open across an otherwise permitted module
-unload. A reader needs debugfs access, and ordinary unload requires
-`CAP_SYS_MODULE` and no dependent modules. An unprivileged reader cannot
-independently perform the unload. Trigger frequency is unverified.
-[Debugfs default permissions](/home/sasha/linux-
-cve/fs/debugfs/inode.c:33) · [Module removal checks](/home/sasha/linux-
-cve/kernel/module/main.c:812) |
-| 8.3 | **CRITICAL under the supplied oops criterion.** The documented
-outcome is a kernel-mode page fault during close. The source confirms
-the stale dereference. The report establishes an oops; it provides no
-evidence of privilege escalation or data corruption. |
-| 8.4 | **High benefit for affected builds, very low regression risk.**
-The fix prevents a reported kernel fault through an existing reference-
-counting contract. It adds three fields to initializers, introduces no
-locking, and changes no read or seek implementation. In built-in code,
-`THIS_MODULE` evaluates to null. [Definition of
-`THIS_MODULE`](/home/sasha/linux-cve/include/linux/init.h:174) |
+- **8.1 · Record:** Exposure requires a bound TI dual-mode timer with a
+  registered CPU PM notifier. Probe registers one for timers without
+  `OMAP_TIMER_ALWON`. With `CONFIG_CPU_PM` disabled, unregister is a
+  stub. The ARM OMAP configuration used for verification enables
+  `CONFIG_OMAP_DM_TIMER`, `CONFIG_CPU_PM`, SMP, and Tree RCU. [Probe
+  condition](/home/sasha/linux-cve/drivers/clocksource/timer-ti-
+  dm.c:1473) · [CPU PM configuration guard](/home/sasha/linux-
+  cve/include/linux/cpu_pm.h:60)
+- **8.2 · Record:** The trigger is removal of a matching timer with
+  successful notifier unregister. It requires neither a concurrent PM
+  event nor a narrow timing window. Ordinary timer use does not enter
+  `.remove`. No unprivileged trigger was verified.
+- **8.3 · Record:** **HIGH** for an affected removal. On a non-RT SMP
+  kernel the driver enters the wait with IRQs and preemption disabled.
+  Debugging code can report an invalid sleep. If the scheduler detects
+  scheduling while atomic, its error path honors `panic_on_warn`. A
+  field panic or hang on TI hardware remains unverified. [Spinlock
+  implementation](/home/sasha/linux-
+  cve/include/linux/spinlock_api_smp.h:148) · [Scheduler
+  diagnostic](/home/sasha/linux-cve/kernel/sched/core.c:6075) ·
+  [Conditional panic](/home/sasha/linux-cve/kernel/panic.c:528)
+- **8.4 · Record:** High benefit on the affected path, low regression
+  risk. The change releases the list lock before the potentially long
+  wait while preserving list exclusion, notifier draining, and resource-
+  release order.
 
 ### Phase 9 — Synthesis
 
-**9.1 Record:** Evidence for inclusion is the author’s fault trace, the
-matching local release path, exact source applicability, and the
-verified owner reference in every patched table. The limiting factors
-are configuration-specific exposure and privileged unload. Post-fix
-runtime behavior and incident frequency were not independently measured.
+- **9.1 · Record:** Evidence for backporting includes the verified
+  caller/helper mismatch, reachable teardown path, maintainer-confirmed
+  dependency, clean application, ARM build, and callback tests. The
+  limitations are hardware-specific exposure, unknown field incidence,
+  and no on-device runtime test.
+- **9.2 · Record:** Applying the requested checklist to the [local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:7):
 
-**9.2 Record:** The six requested criteria, checked against the [local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:6).
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Lock and lifetime ordering
+  checked, patched ARM object compiled, four isolated callback cases
+  passed |
+  | Fixes a real user-affecting bug | PASS | Device removal reaches a
+  sleepable helper under the driver spinlock |
+  | Important issue | PASS | Invalid scheduling context with a
+  conditional panic path |
+  | Small and contained | PASS | One callback, six additions, three
+  deletions |
+  | No new feature or API | PASS | Only teardown ordering and a local
+  pointer change |
+  | Applies to this tree | PASS | Both upstream hunks applied cleanly |
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | The get/put pairing is
-visible in source. Both objects compiled, and ELF inspection verified
-the intended change in all six tables. Testing was at object level. |
-| Fixes a real user-visible bug | **PASS** | The submission contains an
-oops on final close, consistent with the local source. |
-| Important issue | **PASS** | Kernel-mode page fault from use after
-module unload. |
-| Small and contained | **PASS** | One file, three insertions, zero
-deletions. |
-| No new features or APIs | **PASS** | Sets an existing owner field on
-existing operations. |
-| Applies to the local tree | **PASS** | Exact preimage, successful
-application check, exact postimage. |
-
-**9.3 Record:** No exception category is needed. This qualifies as an
-ordinary crash fix.
-
-**9.4 Record:** Include the upstream change unchanged in the checked-out
-v7.3.6 tree.
+- **9.3 · Record:** No exception category is needed. This qualifies as a
+  locking correctness fix.
+- **9.4 · Record:** The technical reason to take the candidate is the
+  combination of the restored grace-period wait and the old TI caller in
+  this checkout.
 
 ### Verification
 
-- **Phase 1.** Located the commit by subject in path-limited history and
-  read its full message and trailers with `git log` and `git show`.
-- **Phase 2.** Compared the Git blobs, numstat, three hunks, macro
-  expansions, and existing proxy error handling.
-- **Phase 3.** Ran line-limited blame, inspected the introducing
-  commits, checked ancestry against adjacent release tags and `HEAD`,
-  and searched bounded file, function, and author history. Checked the
-  email’s proposed `Fixes:` target with `git ls-tree`.
-- **Phase 4.** Ran `b4 dig` with the commit, `-a`, `-w`, and `-m`. Read
-  the exported mbox and searched the wireless and stable archives.
-  Direct web fetches failed, including HTTP 403 responses. The b4
-  archive transport succeeded after its Python client was initialized
-  with the installed version’s configuration.
-- **Phase 5.** Semcode was unavailable. Traced registration, proxy
-  selection, get/put, teardown, close, and sibling implementations with
-  local source searches and direct reads.
-- **Phase 6.** Verified `HEAD`, Makefile version, preimage, clean
-  application, and postimage. The sandbox launcher initially failed
-  because `/tmp` had exhausted its inodes. The checks completed using an
-  isolated workspace directory, which was removed afterward. The
-  reviewed source still matched `HEAD`.
-- **Phase 7.** Read `MAINTAINERS`, Kconfig, Kbuild, and the latest 20
-  path-limited subsystem history entries.
-- **Phase 8.** Checked the local `.config`, unload capability and
-  reference checks, and built-in `THIS_MODULE` definition. Compiled
-  original and patched `debugfs.o` in isolated module mode. `readelf`
-  showed zero owner relocations before the patch and six afterward, one
-  at the owner field of each affected table.
-- **Phase 9.** Compared those results with the local stable rules.
-  **Unverified:** post-fix runtime testing, the number of affected
-  users, and trigger frequency.
+| Phase | Actions and results |
+|---|---|
+| 1 | Identified `HEAD` with `git describe`, `git rev-parse`, and the
+Makefile. Matched the subject in path-limited upstream history and read
+the complete commit body and trailers with `git show`. |
+| 2 | Read the standard and function-context diffs and checked
+`--numstat`. Inspected the probe allocation, callback, list readers, and
+driver-core teardown to verify scope and object lifetime. |
+| 3 | Blamed both the driver call and helper wait. Read the introducing
+and restoring commits, checked direct parentage, and ran path-limited
+file, author, and subject histories. `git merge-base --is-ancestor`
+bracketed the driver introduction between v5.6 and v5.7-rc1 and the
+local restoration between v7.3.3 and v7.3.4. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read the eight-message
+thread. Direct web opens and some archive queries failed. The thread
+mbox and configured lore client supplied the discussion and stable-list
+results. No independent TI failure report was verified. |
+| 5 | Semcode was unavailable. `git grep` and source inspection traced
+driver-core dispatch, permissions, notifier removal, RCU waiting, and
+the sibling clocksource caller. |
+| 6 | Compared the relevant files with `HEAD`, inspected local file
+history, and ran `git apply --check --verbose`. Applied the patch to a
+temporary source copy and cross-compiled `timer-ti-dm.o` with Clang and
+`omap2plus_defconfig`. ARM disassembly confirmed the IRQ-restoring
+unlock precedes unregister on the matching path. |
+| 7 | Read the clocksource and PM `MAINTAINERS` entries, driver Kconfig
+and Makefile, and the latest 20 clocksource history entries. |
+| 8 | Checked the generated ARM configuration, non-RT spinlock
+implementation, Tree RCU wait, and scheduler diagnostics. An isolated
+test of the patched callback passed all four cases: empty list,
+unmatched device, always-on match, and notifier-bearing match. The test
+used stand-ins for locking and PM calls. |
+| 9 | Checked the six criteria against the local stable rules. Hardware
+runtime behavior and field incidence remain unverified. No checkout
+changes were retained. |
 
 **YES**
 
- net/wireless/debugfs.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/clocksource/timer-ti-dm.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/net/wireless/debugfs.c b/net/wireless/debugfs.c
-index f9e7fff1ef257..63503dbd89385 100644
---- a/net/wireless/debugfs.c
-+++ b/net/wireless/debugfs.c
-@@ -24,6 +24,7 @@ static ssize_t name## _read(struct file *file, char __user *userbuf,	\
- }									\
- 									\
- static const struct file_operations name## _ops = {			\
-+	.owner = THIS_MODULE,						\
- 	.read = name## _read,						\
- 	.open = simple_open,						\
- 	.llseek = generic_file_llseek,					\
-@@ -42,6 +43,7 @@ static ssize_t name## _read(struct file *file, char __user *userbuf,	\
- }									\
- 									\
- static const struct file_operations name## _ops = {			\
-+	.owner = THIS_MODULE,						\
- 	.read = name## _read,						\
- 	.open = simple_open,						\
- 	.llseek = generic_file_llseek,					\
-@@ -113,6 +115,7 @@ static ssize_t ht40allow_map_read(struct file *file,
- }
+diff --git a/drivers/clocksource/timer-ti-dm.c b/drivers/clocksource/timer-ti-dm.c
+index 8012d3f3e1a3f..c6aea234572cc 100644
+--- a/drivers/clocksource/timer-ti-dm.c
++++ b/drivers/clocksource/timer-ti-dm.c
+@@ -1533,7 +1533,7 @@ static int omap_dm_timer_probe(struct platform_device *pdev)
+  */
+ static void omap_dm_timer_remove(struct platform_device *pdev)
+ {
+-	struct dmtimer *timer;
++	struct dmtimer *timer, *found = NULL;
+ 	unsigned long flags;
+ 	int ret = -EINVAL;
  
- static const struct file_operations ht40allow_map_ops = {
-+	.owner = THIS_MODULE,
- 	.read = ht40allow_map_read,
- 	.open = simple_open,
- 	.llseek = default_llseek,
+@@ -1541,14 +1541,17 @@ static void omap_dm_timer_remove(struct platform_device *pdev)
+ 	list_for_each_entry(timer, &omap_timer_list, node)
+ 		if (!strcmp(dev_name(&timer->pdev->dev),
+ 			    dev_name(&pdev->dev))) {
+-			if (!(timer->capability & OMAP_TIMER_ALWON))
+-				cpu_pm_unregister_notifier(&timer->nb);
+ 			list_del(&timer->node);
++			found = timer;
+ 			ret = 0;
+ 			break;
+ 		}
+ 	spin_unlock_irqrestore(&dm_timer_lock, flags);
+ 
++	/* Unregister outside the lock: cpu_pm_unregister_notifier() may sleep. */
++	if (found && !(found->capability & OMAP_TIMER_ALWON))
++		cpu_pm_unregister_notifier(&found->nb);
++
+ 	pm_runtime_disable(&pdev->dev);
+ 
+ 	if (ret)
 -- 
 2.53.0
 
