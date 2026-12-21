@@ -1,56 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874200;
-	b=sDn15/cLJGYSfpd9FFWwl0brOu3he1vnHy56n1YvFnsN9zL9yx3D5PTgA9XAuqCUn4Xl
-	 p6vBhxAzHjQWzFunLBGJ+iN5e15Gafg54TVLq4l/kllw7jokJfa5taRqTPo3iZ4fXH+4H
-	 KKAlJyqJbYCB3W/xDqYdqvyYtmJdG8HS+tFKDiRGP5a2WbS+kvrwf8HZyE0bHR6z5ec0/
-	 Z0CnkSJ9pUxMMsSh4ltsGdh5wH19lkavM0J33GS6Q9EMZS4t9iTHO6YnP6Q8rGDjEQteC
-	 EeDpNxruM0Of/CUQvQqBDXCzGzwvqfVXRTsDITZM/nr8ZgHlLwY9wFmREAFPsrKJwTw==
+	t=1797874202;
+	b=VinSTQZ3FivP8S8qUgDOR86vGoS3YHxhnHQOC41dlgivCuB6lD88r6MlbC4+LD3mx4Aa
+	 tmmgiXzRrPZWAsEGe8GW1KG1pjQTZfmNj6bqtEYQLTliOY0LktvvlciD5tOU8lO29Dyjq
+	 s+7sEsRTYYem4Cx9r2+i0c7vEzy5Um6SdNhkCCE75ssHppqc3xo4fGYXOPtnEJWH8qxRN
+	 qfKgmH0Zvt6SKUo4/Ixvj+RKO006DPbNQqFqi9mUTaph30g0TeSkERc77yqF131ACEzFC
+	 rpZCsBit3yGOWMnL0k59bFE4pn/fqmJG06yVd9gXSz/tcUS29k1ArONKQhp/bb+MolQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874200;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874202;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=7YwdgrasAxhAtsA4/Q85ll/XUuO6Wf4OvaIOzBJZzMU=;
-	b=tjHGU4pq9dU1W5WMrCAvLNCzAVKFJ0I5kRKsHSZT6RQZLY2lRyXp3FOvYzW3recf1aB9
-	 gh1oqiiNpuME7L1f9Ay3p9gjCDQ94sMy9aVoqOTU6unaBgkVXYvdw1ABkGMYayiYO5rJO
-	 OM9pYNEGip6+QE89qBU/IJeKQP+ylvyPLk0+wTUpZ0friIvO5f1PlLN9Pg6dnNcCFwS6q
-	 asvzIPqq1mpi4q3EWEKm6uz1KiZSBBVZUV9qAroltk/aQdnGlhBeMz67EmPDdxiIcyLvS
-	 4AFFCXQaiYA9QRWBs8LntMgKY8nbpW9FMDX1vBT/tJeObcjrUwAQb7NIvI+SjUQT1aA==
+	bh=jQ9rb2p4GToSGsvUDhHG1OVoqtvNOtDcFh7KpJ3GU4I=;
+	b=nOxfjiNliwdSDbBnfhc75zrsWxoYbQZGeJinzfjqY1q15WIXZ9bhjgZTNvHMyDy3euWY
+	 T7bou2eWB97KxsWStWtg7Uxd/dN/OwxdE0a4/2Fa0YGPP3Ab/dkHamBPrqOzHlA6XadBL
+	 H7D0zneh3HM/809kk7+0rwK6GKx7Jdu6s43P7rzzSTRFkdQdGK6AjKg6fOO+FsqK5fDFA
+	 sdSTUSicOdSlWQIY6vFvbr1tS4DetxKAYE+WhdxPRNjQCNsX4TG4pdAu3sPM1tCGyDIxU
+	 LitRG4/TsAOVUKojRVPFxt//o8BfpJyk2/s/hTrAbarADMlRMmZf66P70u9UTHAw33g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6h+t7Fz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e4WaSExc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF91760F4438;
-	Mon, 21 Dec 2026 17:29:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1350A60A381F;
+	Mon, 21 Dec 2026 17:30:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6h+t7Fz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 077531F000DA;
-	Mon, 21 Dec 2026 17:29:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e4WaSExc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C97A1F000D9;
+	Mon, 21 Dec 2026 17:30:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874199;
-	bh=7YwdgrasAxhAtsA4/Q85ll/XUuO6Wf4OvaIOzBJZzMU=;
+	s=k20260515; t=1797874201;
+	bh=jQ9rb2p4GToSGsvUDhHG1OVoqtvNOtDcFh7KpJ3GU4I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P6h+t7FzTmDeMInvi6lwTyUkjHjVFi4UOEBRiIQ8x2jWbe4dVUNDlZQ67WfIAoKF1
-	 I32bD1ClAgcjlJ9fuuMbc3Q+9g2D6Xg6dO6au40JQ5g6sy7tUy77kAsAjpWQHBkj1h
-	 1/WDoC2L0OncUKM/GAIeVBFBEodymGHHCXcVowugCq2+gtE5T0yVYLqZyNaD/m/gR6
-	 rpLnTqVq9lrj+ujAamKTzjQJwj8UlQtc61lMvjXjzN9/CMrck/IyuNq2RlzdTGkIwj
-	 juJ7l0NBjFDKiZggEZMdCXEiIW8EXcQ2KDyv6aCax/rOWUMbXjH6hV+hA38aJSyli7
-	 szNGAX97DKZ1A==
+	b=e4WaSExcuJWMS2hScEKe+9RGX5XEm5u/7c5bF94F6q6TTXMpB8FIqUUe5EcpKAF3k
+	 yVz3ozVIpm8IiEzVrdI6z3cLZVPmRpPRbxFgfc6Zy6Xqu/O3K+YUwECEhACSrKJPNF
+	 a9w7zPoc4A7rzpG/oVBmgNAnzC4xzViFICKxbnOWDv6CQDvy+snrg3WlxrRoAkOBq3
+	 c2tlEdWhRsJRW9eOipuGi/3UPRiVcop+GBEN/k6XtiOcjxIwMKbSkGLLa3KbuxUPRL
+	 KhPOJplxxB7GCCSWLv9HdrTlA7XuMXOak/Ryv6u2us0zFizrnHT06POHXaI6QcgiCg
+	 1rzOvtG6i6sZA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Orgad Shaneh <orgads@gmail.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+Cc: Rahul Kumar Rai <learn.rahul.rai@gmail.com>,
+	Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-mips@vger.kernel.org,
+	tony0620emma@gmail.com,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] MIPS: OCTEON: cvmx-l2c: add the CN66XX L2 geometry
-Date: Mon, 21 Dec 2026 11:57:28 -0500
-Message-ID: <20261221171316.1184659-533-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: rtw88: disable ASPM and deep PS on ASUS TUF Gaming A15 FA506IH
+Date: Mon, 21 Dec 2026 11:57:29 -0500
+Message-ID: <20261221171316.1184659-534-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,338 +76,357 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Orgad Shaneh <orgads@gmail.com>
+From: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
 
-[ Upstream commit 2d1d4f443975acc64d81f0ededd44864542dbd08 ]
+[ Upstream commit c5a8c4936dc5d80d1e7caa3867ed03de1ed3d766 ]
 
-cvmx_l2c_get_set_bits() and cvmx_l2c_get_num_assoc() know the CN63XX as
-the only OCTEON II part, so on a CN6635 both fell through to their
-"Unsupported OCTEON Model" defaults: 2048 sets, and 8 ways which the
-CN3XXX/CN5XXX fuse path - a read of L2D_FUS3, which is not a register
-on OCTEON II - then shifted down to 2.
+The RTL8822CE on the ASUS TUF Gaming A15 FA506IH fails to return from
+PCIe low-power states across system suspend. The device is inaccessible
+on the way back to D0, so the MAC power-on sequence and the firmware
+handshake that follow it fail, and the driver gives up. Wi-Fi stays
+unavailable until the machine is powered off completely:
 
-The CN66XX L2 has the CN63XX geometry, 16 ways and 1024 sets, and
-reports its fused-off ways in MIO_FUS_DAT3[l2c_crip] like the rest of
-OCTEON II, so name it in those three branches. With this the board
-reports assoc 16, sets 1024, and cvmx_l2c_lock_line() computes the tag
-alias from the right associativity.
+  rtw88_8822ce 0000:03:00.0: Unable to change power state from D3cold to D0, device inaccessible
+  rtw88_8822ce 0000:03:00.0: failed to poll offset=0x5 mask=0x2 value=0x0
+  rtw88_8822ce 0000:03:00.0: mac power on failed
+  rtw88_8822ce 0000:03:00.0: probe with driver rtw88_8822ce failed with error -114
 
-The CN68XX and CN61XX are deliberately left alone: their L2 geometry
-differs from the CN63XX, and the CN68XX also uses bit <2> of
-MIO_FUS_DAT3[l2c_crip], which the decoding here does not handle. I have
-no such board to test on.
+Reads of the ASPM link-configuration register over DBI also time out
+around the same transitions.
 
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Orgad Shaneh <orgads@gmail.com>
-Signed-off-by: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+This is not a one-off. It has been recurring on this machine for a long
+time. The kernel logs still on disk begin at 2026-07-20 and already
+contain six failed D-state transitions and three probe failures of this
+kind, and the problem was present well before that window.
+
+This is the same platform ASPM inter-operability problem already handled
+for other machines through rtw_pci_quirks[], including the closely
+related ASUS TUF Gaming A15 FA506II. The FA506IH reports a different DMI
+board name, so that entry does not match. Disabling PCI ASPM and deep
+power save stops the failure on this model as well.
+
+  DMI_SYS_VENDOR = ASUSTeK COMPUTER INC.
+  DMI_BOARD_NAME = FA506IH
+
+Signed-off-by: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+Acked-by: Ping-Ke Shih <pkshih@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/20260823-fa506ih-rtw88-quirk-v1-1-ef0984d59e72@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `2d1d4f443975` to the checked-out **Linux v7.3.6** tree. On the
-author’s CN6635, the existing helpers returned **2,048 sets and 2
-ways**. The patch selects the correct fuse register and returns **1,024
-sets and 16 ways** on that board. It applies cleanly, and the patched
-source cross-compiles for MIPS64. The separate register-selection fix
-`9a486d67423e` is needed for CN66XX to use the OCTEON II cache-locking
-path. The geometry correction has value independently. [Original
-submission](https://lore.kernel.org/linux-
-mips/20260915071306.15006-2-orgads@gmail.com/)
+The RTL8822CE quirk table in this tree already disables PCI ASPM and
+deep power save for the sibling ASUS TUF Gaming A15 FA506II. The FA506IH
+uses a different board name, so that entry never matches, and Wi-Fi on
+this model stays dead across suspend until a full power-off. The patch
+adds only that missing DMI match.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `MIPS: OCTEON: cvmx-l2c`. The verb is **add**. The
-stated intent is to describe the L2 geometry of an existing processor
-family. |
-| 1.2 | Complete trailers are `Assisted-by: Claude:claude-opus-5`,
-`Signed-off-by: Orgad Shaneh <orgads@gmail.com>`, and `Signed-off-by:
-Thomas Bogendoerfer <tsbogend@alpha.franken.de>`. The commit has no
-`Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`,
-or `Cc` trailers. |
-| 1.3 | The author reports before-and-after results on a CN6635. Both
-helpers missed the model. One defaulted to 2,048 sets. The other
-defaulted to 8 ways and then read `L2D_FUS3`, a register for earlier
-OCTEON families. The value read on this board reduced 8 to 2. The
-message gives no affected kernel version or crash report. |
-| 1.4 | This is a hardware correctness fix under an additive subject.
-The tree already recognizes CN66XX. The omission is in the cache
-helpers. |
+**Step 1.1:** Record: [wifi: rtw88] [disable] [PCI ASPM and deep PS on
+ASUS TUF Gaming A15 FA506IH via an existing DMI quirk]. The verb is
+“disable”; the intent is a board-specific workaround, not a new feature.
 
-### Phase 2 — Diff
+**Step 1.2:** Record: Tags present in the commit message:
+- Signed-off-by: Rahul Kumar Rai <learn.rahul.rai@gmail.com> (author)
+- Acked-by: Ping-Ke Shih <pkshih@realtek.com>
+- Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+- Link: https://patch.msgid.link/20260823-fa506ih-
+  rtw88-quirk-v1-1-ef0984d59e72@gmail.com
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `arch/mips/cavium-octeon/executive/cvmx-l2c.c`,
-**+6/−3**. Three hunks modify two existing functions. |
-| 2.2 | Hunk 1 gives CN66XX 10 set bits instead of the fallback 11. Hunk
-2 gives it 16 ways before fuse adjustment instead of 8. Hunk 3 reads
-`MIO_FUS_DAT3.l2c_crip` instead of `L2D_FUS3`. All three affect normal
-geometry queries. |
-| 2.3 | The defect is model selection. The corrected decoder returns 16,
-12, 8, or 4 ways for fuse values 0, 1, 2, or 3. Cavium’s SDK
-independently confirms the 1,024-set geometry, OCTEON II base
-associativity, and fuse-register choice. [Cavium SDK cache
-implementation](https://github.com/HighW4y2H3ll/OCTEON-
-im8724-SDK/blob/master/executive/cvmx-l2c.c#L1218) |
-| 2.4 | Regression risk is low. Each edit adds the same CN66XX predicate
-to an existing branch. The patch changes no interface or register write.
-CN61XX and CN68XX retain their existing behavior. |
+No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, or Cc: stable. The
+msgid suffix `v1-1` is a single-patch v1. Ping-Ke Shih is the rtw88
+maintainer in `MAINTAINERS`. Absence of a stable tag is expected for
+this review.
 
-### Phase 3 — Git history
+**Step 1.3:** Record: On the FA506IH, the RTL8822CE does not come back
+from PCIe low-power states across system suspend. The PCI core reports
+the device inaccessible on the D3cold to D0 transition; the MAC power-on
+poll and firmware handshake then fail; probe returns -114. Wi-Fi stays
+down until a cold power-off. The author says on-disk logs from
+2026-07-20 already contain six failed D-state transitions and three
+probe failures, and that the same failure existed before that window.
+DMI is `ASUSTeK COMPUTER INC.` / `FA506IH`, which does not match the
+existing FA506II entry. Those log counts were not independently
+reproduced here.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame traces the fallbacks to `58f07778ce9d` and the CN63XX
-geometry and fuse branches to `b8db85b5b5c2`, first released in v2.6.37.
-`751c9f684963` added the CN66XX model definition, first released in
-v3.3, without adding it to these branches. Both relevant changes are
-ancestors of local `HEAD`. This dates the identifiable omission, rather
-than the first successful boot on this board. |
-| 3.2 | No `Fixes:` target to follow. The introducing changes above were
-identified from blame, model-header history, and release ancestry. |
-| 3.3 | Local file history includes bitfield, type, and comment changes.
-The upstream file history places `9a486d67423e` immediately before the
-candidate. That companion broadens register-model checks across the L2
-implementation. |
-| 3.4 | Orgad Shaneh is a recurring OCTEON contributor. Local history
-includes his USB and swiotlb fixes. `MAINTAINERS` names Thomas
-Bogendoerfer, the committer and second signatory, as MIPS maintainer. |
-| 3.5 | The geometry helpers have no missing prerequisite. The claimed
-locking benefit has one. In v7.3.6, `cvmx_l2c_lock_line()` enters the
-OCTEON II way-search branch only for CN63XX. `9a486d67423e` extends that
-branch to CN66XX and is absent from `HEAD`. [Local locking
-branch](/home/sasha/linux-cve/arch/mips/cavium-
-octeon/executive/cvmx-l2c.c:314) |
+**Step 1.4:** Record: This is not a hidden bug fix. It is an explicit
+hardware quirk, the same class as the FA506II and HP entries already in
+this file.
 
-### Phase 4 — Mailing list
+## Phase 2: Diff analysis
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the patch by exact patch ID. It found one
-revision, v1, submitted September 15, 2026 as patch 2/5. Bogendoerfer
-replied on September 26 that he had applied it to `mips-next`. The
-retrieved thread contains no objection, requested revision, or stable
-nomination. [Patch](https://lore.kernel.org/linux-
-mips/20260915071306.15006-2-orgads@gmail.com/) · [Maintainer
-reply](https://lore.kernel.org/linux-
-mips/areRvL0ywRZ76NWZ@alpha.franken.de/) |
-| 4.2 | `b4 dig -w` identified Shaneh, Bogendoerfer, `linux-mips`, and
-`linux-kernel`. The maintainer’s reply confirms acceptance. There is no
-independent review or testing trailer. |
-| 4.3 | The submission documents one CN6635 board. Cavium’s product
-brief lists a 2 MB L2 for that model, consistent with 1,024 sets × 16
-ways × 128 bytes. I found no independent board report or affected-user
-count. [Cavium CN66XX product brief, p.
-2](https://datasheet.octopart.com/CN6640-210SV-G-Cavium-Networks-
-datasheet-25352748.pdf) |
-| 4.4 | Patch 1 changes the register model used by locking and other L2
-operations. Patch 3 fixes a separate fuse read in `prom_init()`. Patches
-4 and 5 address packet-I/O arbitration and a prefetch workaround. The
-severe boot-memory loss described in patch 1 cannot be credited to patch
-2 alone. [Patch 1](https://lore.kernel.org/linux-
-mips/20260915071306.15006-1-orgads@gmail.com/) · [Patch
-3](https://lore.kernel.org/linux-
-mips/20260915071306.15006-3-orgads@gmail.com/) |
-| 4.5 | No stable-specific discussion was verified. Direct archive
-access and stable-list searches returned access or server errors. The
-original MIPS thread was retrievable through `b4`. |
+**Step 2.1:** Record: `drivers/net/wireless/realtek/rtw88/pci.c`,
++10/−0. One new `dmi_system_id` in `rtw_pci_quirks[]`. No other
+functions change. Single-file, surgical.
 
-### Phase 5 — Code semantics
+**Step 2.2:** Record: Before, `dmi_check_system()` in `rtw_pci_probe()`
+can set `rtw_pci_disable_aspm` and `rtw_disable_lps_deep_mode` only for
+the HP P3S95EA#ACB and the FA506II. After, a FA506IH match runs the same
+callback with the same two bits. Every other board is unchanged. The
+affected path is probe-time quirk selection; the flags then stay set for
+later ASPM and LPS decisions.
 
-| Step | Record: |
-|---|---|
-| 5.1 | The modified functions are `cvmx_l2c_get_set_bits()` and
-`cvmx_l2c_get_num_assoc()`. [Local geometry helpers](/home/sasha/linux-
-cve/arch/mips/cavium-octeon/executive/cvmx-l2c.c:770) |
-| 5.2 | Set bits feed `cvmx_l2c_get_num_sets()` and the index and tag-
-address macros. Associativity feeds the core and hardware way-partition
-setters, cache-size calculation, flush, tag validation, lock, and unlock
-code. In `lock_line()`, **set bits determine the tag shift**, while
-**associativity bounds the way search**. [Macro
-definitions](/home/sasha/linux-
-cve/arch/mips/include/asm/octeon/cvmx-l2c.h:38) |
-| 5.3 | The helpers use `OCTEON_IS_MODEL()`. The associativity helper
-reads one CSR and decodes its fuse bits. Neither helper allocates memory
-or takes a lock. |
-| 5.4 | The verified external path is `setup_arch()` → `prom_init()` →
-`cvmx_l2c_lock_mem_region()` → `cvmx_l2c_lock_line()`, conditional on
-the L2-lock configuration and boot fuse test. The local CN66XX legacy
-branch can use set bits for aliasing. The OCTEON II way search requires
-patch 1. No direct userspace trigger was found. [Boot call
-sites](/home/sasha/linux-cve/arch/mips/cavium-octeon/setup.c:803) |
-| 5.5 | Local `octeon-model.c` already restricts its `L2D_FUS3` read to
-CN3XXX/CN5XXX. Also, `cvmx_l2c_flush()` already selects its indexed
-flush loop for CN6XXX and uses both geometry helpers. Correct geometry
-therefore fixes that loop’s bounds independently, although the tree-wide
-search found no external caller of this flush routine. [Model
-detection](/home/sasha/linux-cve/arch/mips/cavium-
-octeon/executive/octeon-model.c:74) · [Flush loop](/home/sasha/linux-
-cve/arch/mips/cavium-octeon/executive/cvmx-l2c.c:431) |
+**Step 2.3:** Record: Hardware workaround. `rtw_pci_disable_caps()`
+already turns those bits into the existing module flags.
+`rtw_pci_aspm_set()` and `rtw_pci_clkreq_set()` return immediately when
+ASPM is disabled. `rtw_update_lps_deep_mode()` returns
+`LPS_DEEP_MODE_NONE` when deep LPS is disabled, so 8822C (which supports
+both PG and LCLK deep modes) never enters them.
 
-### Phase 6 — Local applicability
+**Step 2.4:** Record: The new entry is a copy of the in-tree FA506II
+entry with the board string changed to `FA506IH`. `DMI_MATCH` is a
+substring test (`strstr` in `dmi_matches()`). `FA506II` is not a
+substring of `FA506IH`, and the reverse is also false, so the existing
+entry cannot cover this machine and the new entry does not steal the
+FA506II. The callback returns 1, which stops further scanning; these two
+ASUS entries do not overlap. Regression scope is that one board, and the
+effect is the already-shipped workaround: ASPM and deep PS stay off, at
+the cost of a bit more power on that laptop. No new API, lock, or data
+structure.
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138`.
-The local file contains all three faulty decisions, and the local
-headers define the model and register used by the fix. |
-| 6.2 | `git apply --check --verbose` passed against the checkout. The
-exact patch also applied to an isolated copy of the local source, and
-the patched object cross-compiled for big-endian MIPS64. No backport
-edit was required. |
-| 6.3 | Path-limited history and direct inspection found no equivalent
-geometry correction. The companion register-model commit is also absent.
-|
+## Phase 3: Git history
 
-### Phase 7 — Subsystem
+**Step 3.1:** Record: `git blame` on `rtw_pci_quirks[]` shows the table
+and the HP entry from `b2bf9d61e14af` (Ping-Ke Shih, 2026-03-16) and the
+FA506II entry from `b0034a2e41560` (Mihail Dimoski, 2026-07-18). Both
+are ancestors of HEAD. The FA506IH lines are not in the file. The
+underlying ASPM and deep-LPS machinery is much older (`rtw_pci_probe()`
+dates to 2019–2021).
 
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL** by population. This is architecture-specific L2
-cache code for Cavium OCTEON. It handles cache operations important to
-the affected platform. |
-| 7.2 | The latest 20 changes under `arch/mips/cavium-octeon/` show
-ongoing platform maintenance. The narrower L2 file history shows the
-CN63XX-only geometry decisions surviving across that work. |
+**Step 3.2:** Record: No Fixes: tag. Not applicable. The bug is platform
+interop with code that is already here, not a regression introduced by
+one later commit.
 
-### Phase 8 — Impact and risk
+**Step 3.3:** Record: Newest commit on this file is the FA506II quirk.
+The patch’s pre-image index `5b00c1e1eec6c` matches
+`HEAD:drivers/net/wireless/realtek/rtw88/pci.c`
+(`5b00c1e1eec6c1c451b1ac658d2493d68068b259`). `git log --grep=FA506IH --
+drivers/net/wireless/realtek/rtw88/` is empty. Standalone, not part of a
+multi-patch series.
 
-| Step | Record: |
-|---|---|
-| 8.1 | The change affects CN66XX systems using the OCTEON executive
-cache helpers. The hardware observation is specifically from a CN6635. |
-| 8.2 | A geometry query on this model takes the wrong branches
-deterministically. The observed two-way result depends on the value read
-from the unsupported register. Boot locking has additional configuration
-and fuse gates. No race or unprivileged trigger was established. |
-| 8.3 | **MEDIUM** verified severity. The kernel reads an unsupported
-register and computes wrong hardware geometry. With the author’s
-reported values, the cache-size helper computes 512 KiB for a 2 MiB
-cache. A crash, corruption event, or boot-memory loss caused by this
-geometry error alone is unverified. |
-| 8.4 | **Meaningful platform benefit, low regression risk.** Three
-model checks correct the register read, set count, and way count. The
-benefit is established on hardware, and the scope is narrow enough for
-this tree. |
+**Step 3.4:** Record: Rahul Kumar Rai has no other rtw88 commits in this
+tree. Ping-Ke Shih is the listed rtw88 maintainer and committed both
+existing quirk patches.
 
-### Phase 9 — Synthesis
+**Step 3.5:** Record: The patch uses `rtw_pci_disable_caps`,
+`QUIRK_DIS_CAP_PCI_ASPM`, `QUIRK_DIS_CAP_LPS_DEEP`, and
+`dmi_check_system()`, all present. No prerequisite commit is missing. It
+applies on its own.
 
-**9.1 — Record:** Evidence for backporting includes the board
-observation, the SDK implementation, the incorrect local CSR path, clean
-application, cross-compilation, and fuse-decoder tests. The limiting
-evidence is one reported board, no independent hardware retest, and the
-separate dependency for boot locking.
+## Phase 4: Mailing list
 
-**9.2 — Record:** The six requested stable criteria evaluate as follows.
-[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:8)
+**Step 4.1:** Record: The patch link and the lore message-id
+`20260823-fa506ih-rtw88-quirk-v1-1-ef0984d59e72@gmail.com` could not be
+read. lore and patch.msgid.link returned a bot wall (HTTP 403), yhbt.net
+returned 503, and git.kernel.org timed out. `b4 dig` needs a commit
+object, and this commit is not in this checkout. Review thread, revision
+history, and any stable nomination beyond the supplied Acked-by are
+unverified.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Author’s CN6635 result, SDK
-corroboration, MIPS64 object build, and four tested fuse values. |
-| Fixes a real user-affecting bug | PASS | The board returned the wrong
-number of sets and ways. |
-| Important issue | PASS | Confirmed unsupported hardware register
-access and incorrect cache-operation parameters. Severity is medium. |
-| Small and contained | PASS | One file, two helpers, +6/−3. |
-| No new feature or API | PASS | Only existing model predicates change.
-|
-| Applies to this tree | PASS | Exact diff applied and compiled without
-adjustment. |
+**Step 4.2:** Record: Recipients from `b4 dig -w` are unverified. The
+commit message’s Acked-by and Signed-off-by are from Ping-Ke Shih,
+confirmed in `MAINTAINERS` as the rtw88 maintainer (`linux-
+wireless@vger.kernel.org`).
 
-**9.3 — Record:** This fits the hardware-specific correction exception
-for an already supported processor.
-**9.4 — Record:** The standalone geometry defect warrants the backport
-to v7.3.6. The boot-locking dependency limits which symptoms this commit
-resolves.
+**Step 4.3:** Record: No separate bugzilla or syzbot link. The failure
+strings in the message match this tree: PCI core `"Unable to change
+power state from %s to D0, device inaccessible"` (`drivers/pci/pci.c`),
+`"failed to poll offset=..."` and `"mac power on failed"`
+(`drivers/net/wireless/realtek/rtw88/mac.c`). Probe error -114 is
+`-EALREADY` (`include/uapi/asm-generic/errno.h`).
+`rtw_mac_power_switch()` returns `-EALREADY` when the requested power
+state already matches the one it reads, and `rtw_mac_power_on()`
+propagates that if the off/on retry still returns it.
 
-### Verification
+**Step 4.4:** Record: Message-id `v1-1` indicates a one-patch series. No
+related patches could be fetched.
 
-- **Phase 1.** Checked the repository root, Makefile and `HEAD`. Located
-  the exact upstream subject with path-limited `git log` and read the
-  complete commit with `git show`.
-- **Phase 2.** Checked `--numstat`, all three hunks, the local helper
-  bodies, model definitions, CSR layout, and Cavium SDK source. The SDK
-  register definition restricts `L2D_FUS3` to the older families. [SDK
-  register definition](https://github.com/HighW4y2H3ll/OCTEON-
-  im8724-SDK/blob/master/executive/cvmx-l2d-defs.h)
-- **Phase 3.** Ran line-range blame on the helpers and model header,
-  inspected the introducing commits, checked release boundaries and
-  local ancestry with `git merge-base --is-ancestor`, and searched file
-  and author history. Inspected the full companion diff to identify the
-  locking dependency.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read the saved
-  ten-message thread. The recipient and mbox options required separate
-  invocations. Direct web retrieval failed, but the mbox supplied the
-  submission and replies. Stable-specific archive results remain
-  **unverified**.
-- **Phase 5.** Semcode was unavailable. Used `rg`, tree-wide `git grep`
-  at `HEAD`, macro expansion, and function-body inspection to verify
-  callers, CSR reads, the boot chain, configuration gates, tag shift,
-  way-search bound, and flush bounds.
-- **Phase 6.** Checked the local file against its history and upstream
-  parent, ran the clean-application check, then applied the patch in a
-  temporary source tree. The first build setup encountered generated
-  files from the checkout. After isolating them, Clang rejected the
-  default CN63XX pass-1 assembler option. With `CONFIG_CAVIUM_CN63XXP1`
-  disabled, the patched object built successfully. `file` and `llvm-nm`
-  confirmed big-endian MIPS64 output containing both helpers.
-- **Phase 7.** Checked `MAINTAINERS`, the OCTEON build rules, and the
-  latest 20 path-limited subsystem commits.
-- **Phase 8.** Compiled the actual local helper bodies before and after
-  patching with mocked model and CSR inputs. A legacy-register value
-  with bit 35 set reproduced 2,048 sets and 2 ways. The patched code
-  selected `MIO_FUS_DAT3` and returned 1,024 sets with 16/12/8/4 ways.
-  All 40 comparisons across ten other model inputs were unchanged. This
-  test verifies software behavior. Physical fuse variants and a local
-  hardware boot remain **unverified**.
-- **Phase 9.** Compared the findings with the checked-out stable rules.
-  The verdict relies on the verified hardware-description defect. It
-  takes no credit for the separate boot-memory failure.
+**Step 4.5:** Record: Stable-list search was not possible for the same
+network block. No evidence in this tree of a reason to keep the quirk
+out.
+
+## Phase 5: Code paths
+
+**Step 5.1:** Record: No function is modified. The only addition is a
+`rtw_pci_quirks[]` element whose callback is the existing
+`rtw_pci_disable_caps()`.
+
+**Step 5.2:** Record: `dmi_check_system(rtw_pci_quirks)` runs at the
+start of `rtw_pci_probe()`, before `pci_enable_device()` and before MAC
+power-on. `rtw_pci_link_ps()` (the ASPM toggle) is the PCI `link_ps` op,
+used from `rtw_enter_ips()` / LPS entry and exit in `ps.c`, and from
+NAPI poll when `rx_no_aspm` is set. `rtw_update_lps_deep_mode()` runs
+from `rtw_core_start()`, which is `ieee80211` start and the idle-power-
+save wakeup path. `rtw_ops_suspend()` / `rtw_ops_resume()` go through
+WoWLAN. 8822C advertises both deep-LPS modes.
+
+**Step 5.3:** Record: On match, the callback only sets two existing
+booleans. Those booleans gate DBI ASPM/CLKREQ programming and the deep-
+LPS mode chosen after firmware load.
+
+**Step 5.4:** Record: Reachable on this laptop whenever the rtw88 PCI
+driver probes, and on every later suspend, idle, or LPS transition. An
+unprivileged user does not need to do anything special; ordinary suspend
+is enough. Other machines never enter the new match.
+
+**Step 5.5:** Record: The same two-bit quirk already exists for the HP
+P3S95EA#ACB (hard lockup and LPS/H2C failures) and the FA506II (ASPM DBI
+read `-EIO`, link drop, Wi-Fi dead until a cold power cycle). This
+commit extends that table by one board name.
+
+## Phase 6: This tree
+
+**Step 6.1:** Record: Local tree is `v7.3.6` (`Makefile` `VERSION=7`,
+`PATCHLEVEL=3`, `SUBLEVEL=6`, tag commit `1a0388846138e`, 2026-11-23).
+`drivers/net/wireless/realtek/rtw88/pci.c` has the quirk table, both
+flags, and the FA506II entry. `FA506IH` is absent. `CONFIG_RTW88_8822CE`
+exists. The bug’s code is in this tree; only the board match is missing.
+
+**Step 6.2:** Record: Clean apply. The file blob is the patch’s base,
+and the insertion point is the FA506II entry immediately above the table
+terminator.
+
+**Step 6.3:** Record: No earlier FA506IH fix. The FA506II entry does not
+match this board name.
+
+## Phase 7: Subsystem
+
+**Step 7.1:** Record: Wi-Fi driver
+(`drivers/net/wireless/realtek/rtw88/`). Criticality is peripheral in
+the sense that only FA506IH owners with an RTL8822CE hit it, and
+important for those machines because the adapter is the built-in Wi-Fi
+and the failure takes it out until a cold boot.
+
+**Step 7.2:** Record: The PCI file is still receiving functional fixes
+in 2026 (quirks, NAPI leak fix, RX descriptor checks, AER). The quirk
+mechanism is the current, maintained way to handle this platform bug.
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Record: One laptop model, and only when `RTW88_8822CE` is
+bound. Everyone else is unaffected.
+
+**Step 8.2:** Record: Trigger is system suspend (and the following probe
+or MAC power-on). The author describes it as recurring on this machine,
+not a one-off. No special privilege is required beyond using suspend.
+
+**Step 8.3:** Record: The device is left inaccessible. MAC power-on
+fails, probe fails with `-EALREADY`, and Wi-Fi stays unavailable until
+the machine is powered off completely. That is a serious device failure,
+not a warning-only or cosmetic issue. Severity is high for users of this
+laptop (loss of the only wireless NIC across suspend, requiring a cold
+boot). It is not a whole-system panic.
+
+**Step 8.4:** Record: Benefit is high for that hardware: the same
+workaround already shipped here for the FA506II. Risk is very low: ten
+lines, one DMI row, no behavior change on any other machine, and the
+flags it sets are the existing module-parameter path.
+
+## Phase 9: Synthesis
+
+**Step 9.1:** For: real, repeated suspend failure; Wi-Fi dead until cold
+power-off; error strings and `-EALREADY` match this tree; identical
+quirk pattern already present and maintainer-acked; ten lines; clean
+apply onto the current blob; maintainer Acked-by in the commit. Against:
+affects a single board; slightly higher power use on that board by
+leaving ASPM and deep PS off; the mailing-list thread itself could not
+be fetched. Unresolved: the lore discussion and the author’s raw log
+counts.
+
+**Step 9.2:**
+1. Obviously correct and tested? PASS. It copies the in-tree FA506II
+   entry; the maintainer acked it. Independent re-test on the laptop was
+   not possible here.
+2. Fixes a real bug that affects users? PASS. Suspend leaves the 8822CE
+   inaccessible and the driver probe fails.
+3. Important issue? PASS. The NIC stays down until a full power-off.
+   This is the hardware-quirk class stable already carries.
+4. Small and contained? PASS. +10 lines, one table entry, one file.
+5. No new features or APIs? PASS. It only selects existing disable flags
+   for one DMI id.
+6. Can apply to this tree? PASS. Base blob matches HEAD and the symbols
+   it uses are present.
+
+**Step 9.3:** Record: Hardware quirk / workaround for a broken platform.
+That category is appropriate for stable. The driver and the quirk
+mechanism are already in this tree; only the board id is new.
+
+**Step 9.4:** This should be backported to v7.3.6. The failure is a
+concrete loss of Wi-Fi across suspend on hardware whose sibling SKU is
+already quirked here, and the fix does not change any other machine.
+
+Verification:
+- [Phase 1] Parsed subject and tags from the supplied commit message:
+  Acked-by and Signed-off-by Ping-Ke Shih; Link msgid `20260823-fa506ih-
+  rtw88-quirk-v1-1-...`; no Fixes/Cc stable/syzbot
+- [Phase 1] Failure text lists D3cold→D0 inaccessible, poll offset `0x5`
+  mask `0x2` value `0x0`, `mac power on failed`, probe error `-114`
+- [Phase 2] Diff is +10 lines, one `rtw_pci_quirks[]` entry, same
+  callback and bits as FA506II
+- [Phase 2] `rtw_pci_disable_caps()` sets `rtw_pci_disable_aspm` and
+  `rtw_disable_lps_deep_mode` (`pci.c` 1757–1767)
+- [Phase 2] `rtw_pci_aspm_set()` / `rtw_pci_clkreq_set()` return
+  immediately when `rtw_pci_disable_aspm` is set (`pci.c` 1325, 1366)
+- [Phase 2] `rtw_update_lps_deep_mode()` returns `LPS_DEEP_MODE_NONE`
+  when `rtw_disable_lps_deep_mode` is set (`main.c` 1358–1361)
+- [Phase 2] `DMI_MATCH` is substring match (`include/linux/device-
+  id/dmi.h`; `dmi_matches()` uses `strstr`). `FA506II` does not match
+  `FA506IH`
+- [Phase 3] `git describe HEAD` = `v7.3.6`; Makefile `7.3.6`; HEAD
+  `1a0388846138e`
+- [Phase 3] `git blame` FA506II entry = `b0034a2e41560`; HP entry =
+  `b2bf9d61e14af`; both `git merge-base --is-ancestor` of HEAD
+- [Phase 3] `git log --grep=FA506IH --
+  drivers/net/wireless/realtek/rtw88/` empty; author Rahul Kumar Rai has
+  no rtw88 commits here
+- [Phase 3] Current blob `5b00c1e1eec6c1c451b1ac658d2493d68068b259`
+  matches the patch index `5b00c1e1eec6c`
+- [Phase 4] Fetch of lore, patch.msgid.link, and yhbt failed (403 bot
+  wall / 503); git.kernel.org timed out. Thread contents UNVERIFIED
+- [Phase 4] `MAINTAINERS` lists Ping-Ke Shih for
+  `drivers/net/wireless/realtek/rtw88/`
+- [Phase 5] `dmi_check_system(rtw_pci_quirks)` called from
+  `rtw_pci_probe()` before `rtw_pci_claim()` / `pci_enable_device()`
+- [Phase 5] `link_ps` used from `ps.c` IPS/LPS paths; deep mode chosen
+  in `rtw_core_start()`; 8822C sets both deep-LPS bits (`rtw8822c.c`)
+- [Phase 6] `CONFIG_RTW88_8822CE` present; FA506IH string absent from
+  `pci.c`
+- [Phase 8] PCI message is `drivers/pci/pci.c:1365`; poll and `mac power
+  on failed` are `mac.c:180` and `mac.c:408`; `EALREADY` is 114;
+  `rtw_mac_power_switch()` returns `-EALREADY` when power state already
+  matches
+- UNVERIFIED: mailing-list replies, any later patch revision, and the
+  author’s count of six D-state failures and three probe failures
 
 **YES**
 
- arch/mips/cavium-octeon/executive/cvmx-l2c.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ drivers/net/wireless/realtek/rtw88/pci.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/arch/mips/cavium-octeon/executive/cvmx-l2c.c b/arch/mips/cavium-octeon/executive/cvmx-l2c.c
-index 33b303691bc2c..d7ce276e6fbc9 100644
---- a/arch/mips/cavium-octeon/executive/cvmx-l2c.c
-+++ b/arch/mips/cavium-octeon/executive/cvmx-l2c.c
-@@ -773,7 +773,9 @@ int cvmx_l2c_get_set_bits(void)
+diff --git a/drivers/net/wireless/realtek/rtw88/pci.c b/drivers/net/wireless/realtek/rtw88/pci.c
+index 5b00c1e1eec6c..fcb6f4c4cc2d0 100644
+--- a/drivers/net/wireless/realtek/rtw88/pci.c
++++ b/drivers/net/wireless/realtek/rtw88/pci.c
+@@ -1789,6 +1789,16 @@ static const struct dmi_system_id rtw_pci_quirks[] = {
+ 		.driver_data = (void *)(BIT(QUIRK_DIS_CAP_PCI_ASPM) |
+ 					BIT(QUIRK_DIS_CAP_LPS_DEEP)),
+ 	},
++	{
++		.callback = rtw_pci_disable_caps,
++		.ident = "ASUS TUF Gaming A15 FA506IH",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
++			DMI_MATCH(DMI_BOARD_NAME, "FA506IH"),
++		},
++		.driver_data = (void *)(BIT(QUIRK_DIS_CAP_PCI_ASPM) |
++					BIT(QUIRK_DIS_CAP_LPS_DEEP)),
++	},
+ 	{}
+ };
  
- 	if (OCTEON_IS_MODEL(OCTEON_CN56XX) || OCTEON_IS_MODEL(OCTEON_CN58XX))
- 		l2_set_bits = 11;	/* 2048 sets */
--	else if (OCTEON_IS_MODEL(OCTEON_CN38XX) || OCTEON_IS_MODEL(OCTEON_CN63XX))
-+	else if (OCTEON_IS_MODEL(OCTEON_CN38XX) ||
-+		 OCTEON_IS_MODEL(OCTEON_CN63XX) ||
-+		 OCTEON_IS_MODEL(OCTEON_CN66XX))
- 		l2_set_bits = 10;	/* 1024 sets */
- 	else if (OCTEON_IS_MODEL(OCTEON_CN31XX) || OCTEON_IS_MODEL(OCTEON_CN52XX))
- 		l2_set_bits = 9;	/* 512 sets */
-@@ -805,7 +807,8 @@ int cvmx_l2c_get_num_assoc(void)
- 	    OCTEON_IS_MODEL(OCTEON_CN50XX) ||
- 	    OCTEON_IS_MODEL(OCTEON_CN38XX))
- 		l2_assoc = 8;
--	else if (OCTEON_IS_MODEL(OCTEON_CN63XX))
-+	else if (OCTEON_IS_MODEL(OCTEON_CN63XX) ||
-+		 OCTEON_IS_MODEL(OCTEON_CN66XX))
- 		l2_assoc = 16;
- 	else if (OCTEON_IS_MODEL(OCTEON_CN31XX) ||
- 		 OCTEON_IS_MODEL(OCTEON_CN30XX))
-@@ -816,7 +819,7 @@ int cvmx_l2c_get_num_assoc(void)
- 	}
- 
- 	/* Check to see if part of the cache is disabled */
--	if (OCTEON_IS_MODEL(OCTEON_CN63XX)) {
-+	if (OCTEON_IS_MODEL(OCTEON_CN63XX) || OCTEON_IS_MODEL(OCTEON_CN66XX)) {
- 		union cvmx_mio_fus_dat3 mio_fus_dat3;
- 
- 		mio_fus_dat3.u64 = cvmx_read_csr(CVMX_MIO_FUS_DAT3);
 -- 
 2.53.0
 
