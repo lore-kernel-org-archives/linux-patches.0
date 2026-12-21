@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873393;
-	b=iufDdYcfLZD/M7REa9FAL1q9ggluNqMEVzXp7IWXoTt2Vtf1n4wuQcBGJ3GdCLvs12Du
-	 IIj5GATgvxEFwGFCPTsjEvVwIiJMe4XWkaKR45u9t5WUF7y+PKuQickM6ICNTKDZDz5PE
-	 vTLWS5weej7FclddJHQ86cbUXTyeAnVSqHIOsF2Swq9Kr+b5dCSYFEsW9UGL0IbUztIDl
-	 igJFJWiGXEpC5ENakbET3PFmmrdgRwwq1klm48hoVjLQqwF5jZpUlNbxzSTPr2HbRniTK
-	 IXbrLaQPsDMRQFx4xWZHSO8QK2h5VudV6SV3FkJdgnpzuQa2BpFteN1GpPm1y3NRXIg==
+	t=1797873395;
+	b=cPfmxnmMHnkipiPjcbsX7sqaStqEdxzki8pU+Jiq7oPDsw2PWm/LUbf1/h1apJV21Fq9
+	 PlMPYJCuLLCbngzsseZ/H5DgVqsMYlwfQ4edbELikCNLmbGVoShzB3xHPqzAHd6nwFkKP
+	 09SnrzR36S40y0Pxs691a1BPZN7cP916M6knIxIuN8/lyh6FsSEqM1zj3sJrisqP6uwKP
+	 gsSlVtUVwgncbjSZGH606GWOvUyz36BrglhT3NjhgLJbtTkmCC7+YiLaNgzFBqRSovlVT
+	 RaYVcEUs2T3ngPVBJWB1wZtZR9gKZStWOtpb93pb9bVMtYyg2SQIiXjmlU1dCRnG/YQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873393;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873395;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=z97b9WtVPB+UxkrB5HputVk5u4MrSzT89YhuAMtdl6A=;
-	b=xmQKAznz/moTwTpG3Z+Px1uDBDMYuAr+IJi0mvzoWXLjUIyzN3Qo5LcdYEcorORS/9A6
-	 D/6zFUDXiQFI55jfhK693LBggDPHiZlWX169JgBn3zoNA4/3xK88gkboQvT85LixFHQv/
-	 EZesWflIi8tdpd45SpnxJ/81PRdcYfmt1xiNNygr5X0nEhSAB5wT2rSYOBetAFqmwewe7
-	 9PNrVhwp0EME66jNVd9kND5pLIoDhrpu9iGpzkX2Z07zSe0MUP7ZRYFtPgjrh0LW0LIPT
-	 A6uKOIWVfWmbhsUSjMz2IisUaGn/s+fpFPX9RgMxI+yT9PS8mepSzgpE/jlXCaPkExw==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=2pq7QbF+q6pMr8SbofQsTzoX6PH4dM4D68hkbqO62cA=;
+	b=NaoEZFg2hFHiOCsO6Lc16HQpdMW1vqBUs/n19DbnS79I9F0yogPnBW1mBAFMXLLvwWbu
+	 lhNNeSZCGv7WODUGvtoE62WxXTJnbrjZ3a1JsWvB929LEvH4TC3AwwB899uChixVjUFxo
+	 ZT568bBkQqvWAff8E8FE8ztCI8lkds/WibjFgVtvos3M+GZoUctrQjSvk/hcjkdA0CP5i
+	 ffaKOAtzwmOEpZWEqM+cZpp733D5uGIRltYcgCvlzCgfFKYDhXz0eBpTaqNOsmNwGiUCM
+	 xwj5dkqZXlCl1GNZ/v4pvYssplClS8BGXCpNRQZadtxqpeftQjJMaqtF6CW4BO73X0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LXH3xdQ0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZQ4LEFcn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 477796079630;
-	Mon, 21 Dec 2026 17:16:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB3FC606A64E;
+	Mon, 21 Dec 2026 17:16:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LXH3xdQ0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 991161F000D9;
-	Mon, 21 Dec 2026 17:16:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZQ4LEFcn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85FF81F000D9;
+	Mon, 21 Dec 2026 17:16:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873392;
-	bh=z97b9WtVPB+UxkrB5HputVk5u4MrSzT89YhuAMtdl6A=;
+	s=k20260515; t=1797873394;
+	bh=2pq7QbF+q6pMr8SbofQsTzoX6PH4dM4D68hkbqO62cA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LXH3xdQ0f36hqMpCTr5euOd9O7Ehy9PaALQhCBmAgCC4e6pkA5wxEXZaxmQ1Mcxa2
-	 e6UulCOADp/qnbn14y/D7JPu0W9NKwrOFDNDbZKo27CRQYzmJ4Y88WxLg6lNC7t08f
-	 8RqV3PjJVeG7O10X5nFl1HGJ7z+Kw9z5dt0zUlcdR5FFudkkdPuLVC41fQgOsiKZa5
-	 TYtGrOiGp0L7mmG3O19lYPXFtESnTAfIJavufBMfzqgLQzYP7tmxv+fD3HDcG7PL8+
-	 pINiO42+4QtrM7CEol7Fb99P9zLqZ0RfCcWpzxFvaIRLJ863rdEt3wUcIl/9iVlwpj
-	 mdJol/BtoYAyA==
+	b=ZQ4LEFcnmufOn57fKUO0VD4R0fFyQQU2jkxWE4Yxqj7BOmtAxu3LlzDdo5OL36M83
+	 jWnlqX0JPzVi/Mjb3r/x3ClxzepMPfzSoQCve39xP5YvHapjTwobbUo1XlVeki4OWn
+	 1SkZQxMaUAeSOvRLOL9vNkYB2Z5BSBz/IJtUki4NJLMeDXYCBZEJSq/2biAVA3YbCR
+	 65ey45+lc6bJVeXaqMbJpCB2fmeMSEwTv3id3sFgAIRfioltbh3MUtekbZJo7B8HCe
+	 TmPl0Hi4MnVqq++HvQDObynNUTzIsx4Zh/spZzuLeIxTCt/wt532w4s4DuEtjOIMbn
+	 FA1Jg1OMM0HMA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Rosen Penev <rosenp@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Daniel Borkmann <daniel@iogearbox.net>,
 	Sasha Levin <sashal@kernel.org>,
-	dmaengine@vger.kernel.org,
+	ast@kernel.org,
+	andrii@kernel.org,
+	shuah@kernel.org,
+	bpf@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] dmaengine: mv_xor: return descriptor to free pool on io_win failure
-Date: Mon, 21 Dec 2026 11:50:21 -0500
-Message-ID: <20261221171316.1184659-106-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] selftests/bpf: Test non-sleepable kfunc context
+Date: Mon, 21 Dec 2026 11:50:22 -0500
+Message-ID: <20261221171316.1184659-107-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,339 +70,248 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 
-[ Upstream commit 5d5f4b3407d6ec86e76d094c332301135f493636 ]
+[ Upstream commit 8295510622f35cf5721d412ec7d3c223f929ebea ]
 
-When mv_xor_prep_dma_xor() allocates a descriptor slot and then
-mv_xor_add_io_win() fails in the source-address loop, the slot
-stays on the allocated list and is never reclaimed, leaking a
-descriptor resource.
+A sleepable kfunc call can be rejected because the program itself is
+not sleepable or because a sleepable program is inside an active
+critical section.
 
-Return the slot to the free pool under the channel lock before
-returning NULL on failure.
+Exercise the two causes separately. Call a sleepable kfunc directly
+from a non-sleepable tracing program, then call it from a sleepable
+tracing program inside an RCU read-side critical section. Assert both
+the legacy verifier messages and the structured reasons.
 
-Assisted-by: opencode:big-pickle
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20260909234924.103418-1-rosenp@gmail.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
+Link: https://lore.kernel.org/bpf/2e42a1a2bf45f4d2aba7495bdc9f147558055740e2f3c8b9dae255f6c57fc13c@mail.kernel.org/
+Link: https://lore.kernel.org/r/20260924170646.2366016-6-memxor@gmail.com
+Link: https://lore.kernel.org/bpf/20260926133048.2962553-2-memxor@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `5d5f4b3407d6` to the checked-out Linux v7.3.6 tree.** Each
-failed source-window setup strands one descriptor until channel
-resources are freed. Repeated failures can exhaust the pool and prevent
-subsequent valid DMA requests from obtaining a descriptor. The patch
-applies cleanly, and a focused test confirmed that the same slot can
-serve a valid request after the error. [Local failure
-path](/home/sasha/linux-cve/drivers/dma/mv_xor.c:583) · [Upstream commit
-](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/com
-mit/?id=5d5f4b3407d6ec86e76d094c332301135f493636)
+# Should "selftests/bpf: Test non-sleepable kfunc context" (upstream
+8295510622f3) be backported to 7.3.y?
 
-### Phase 1 — Commit message
+**Recommendation: yes.** This commit fixes no bug on its own; it is a
+test. But it is the test for a verifier change that 7.3.6 already
+carries, it applies cleanly, and it touches no kernel code. The only way
+it gets into 7.3.y is with an explicit pick. The 7.3 code it exercises
+matches mainline, so it should pass here too. I did not build or run the
+BPF selftests.
 
-- **1.1 Record:** Subsystem `dmaengine: mv_xor`. Action verb `return`.
-  The intent is to return an allocated descriptor to the channel’s free
-  pool when source I/O-window setup fails.
-- **1.2 Record:** The commit has five trailers, in order: `Assisted-by:
-  opencode:big-pickle`, `Signed-off-by: Rosen Penev <rosenp@gmail.com>`,
-  `Reviewed-by: Frank Li <Frank.Li@nxp.com>`, `Link:
-  https://patch.msgid.link/20260909234924.103418-1-rosenp@gmail.com`,
-  and `Signed-off-by: Vinod Koul <vkoul@kernel.org>`. The commit has no
-  `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
-  trailer. The original submission does identify the introducing commit.
-  [Original submission](https://patch.msgid.link/20260909234924.103418-
-  1-rosenp@gmail.com)
-- **1.3 Record:** The author describes a source-address check returning
-  an error after slot allocation. The caller receives `NULL` and loses
-  access to the slot. The message gives no crash trace, reproducer,
-  affected release, or field report. Its “never reclaimed” wording
-  applies during channel use. Channel-resource teardown explicitly
-  drains `allocated_slots`. [Teardown](/home/sasha/linux-
-  cve/drivers/dma/mv_xor.c:647)
-- **1.4 Record:** This is an explicit resource-leak fix. Each qualifying
-  error leaves one fewer descriptor available for subsequent work.
+## Phase 1: Commit message
+- **1.1 Subject:** `selftests/bpf:`, verb "Test". It adds verifier
+  failure tests for calling a sleepable kfunc where sleeping isn't
+  allowed.
+- **1.2 Tags:** author Kumar Kartikeya Dwivedi (memxor), committed by
+  Daniel Borkmann. Three `Link:` tags: a bpf-ci review mail, the v3 6/7
+  posting and the v4 1/3 posting. No Fixes:, Reported-by:, Tested-by: or
+  Cc: stable.
+- **1.3 Body:** a sleepable kfunc can be rejected for two reasons.
+  Either the program is not sleepable, or a sleepable program is inside
+  a critical section. The commit tests each reason on its own and checks
+  both the old verifier message and the new structured diagnostic text.
+- **1.4 Hidden fix?** No. It is purely a test.
 
-### Phase 2 — Diff and ownership
+## Phase 2: Diff
+- **2.1 Scope:** one file,
+  `tools/testing/selftests/bpf/progs/preempt_lock.c`, +26/-0. It adds
+  two `extern` kfunc declarations and two programs,
+  `non_sleepable_kfunc` and `sleepable_kfunc_in_rcu`.
+- **2.2 What changes:** both programs are expected to fail loading.
+  - `non_sleepable_kfunc` (plain fentry) must log "program must be
+    sleepable to call sleepable kfunc bpf_copy_from_user_str" and
+    "cannot be used in non-sleepable program".
+  - `sleepable_kfunc_in_rcu` (fentry.s) must log "is sleepable within
+    rcu_read_lock region" and "cannot be used in RCU read lock region".
+- **2.3 Category:** test coverage. No bug mechanism.
+- **2.4 Quality and risk:** both programs are marked "?" (not auto-
+  loaded). Nothing outside the selftest changes, so there is no kernel
+  runtime risk.
 
-- **2.1 Record:** One file, `drivers/dma/mv_xor.c`, one hunk, one
-  function, **6 insertions and 1 deletion**. The only function modified
-  is `mv_xor_prep_dma_xor()`.
-- **2.2 Record:** Before the patch, `mv_chan_alloc_slot()` moves a node
-  from `free_slots` to `allocated_slots`. If a source-window check then
-  fails, preparation returns `NULL` immediately. The patch takes
-  `mv_chan->lock` with `spin_lock_bh()`, moves that node back to
-  `free_slots`, releases the lock, and returns the same `NULL`. The
-  destination check occurs before allocation.
-  [Allocator](/home/sasha/linux-cve/drivers/dma/mv_xor.c:349) ·
-  [Preparation](/home/sasha/linux-cve/drivers/dma/mv_xor.c:571)
-- **2.3 Record:** The leaked resource is a slot in a bounded per-channel
-  pool. Normal cleanup examines `completed_slots` and the submitted
-  `chain`. The failed descriptor sits on neither. Only a later
-  `mv_xor_tx_submit()` would put it on the hardware chain, and the
-  failed preparation returns no descriptor to submit.
-  [Cleanup](/home/sasha/linux-cve/drivers/dma/mv_xor.c:263) ·
-  [Submission](/home/sasha/linux-cve/drivers/dma/mv_xor.c:382)
-- **2.4 Record:** The rollback uses the allocator’s lock and reverses
-  its list move. Reuse is safe even if an earlier source was already
-  recorded. The next preparation resets `desc_command`, and each
-  accepted source sets its enable bit anew. The additional critical
-  section contains one list operation and runs only on this error path.
-  [Descriptor initialization](/home/sasha/linux-
-  cve/drivers/dma/mv_xor.c:48) · [Source programming](/home/sasha/linux-
-  cve/drivers/dma/mv_xor.c:89)
+## Phase 3: Git history
+- **3.1 Blame:** the code being tested comes from upstream dac3b7a30d7e
+  "bpf: Report non-sleepable kfunc programs accurately". That is v3
+  patch 5/7 of the same series, and this test was 6/7.
+- **3.2 Fixes: tag:** none. The relevant link is the companion fix
+  dac3b7a30d7e, which is **already in this tree** as e86347ee1ec5a. It
+  came in as `Stable-dep-of: 9bdd5e7f5d83` ("bpf: Forbid sleeping in
+  hash map for_each callbacks").
+- **3.3 File history:** the test file in 7.3.6 already has the
+  neighbouring tests (`preempt_sleepable_kfunc`, faultable stack helper
+  contexts). The commit applies standalone.
+- **3.4 Author:** Kumar is the author of the verifier-diagnostics series
+  and a long-time BPF verifier contributor.
+- **3.5 Dependencies:** the only dependency is the companion fix, which
+  is present. `bpf_copy_from_user_str` (KF_SLEEPABLE | KF_PERFMON) and
+  `bpf_rcu_read_lock` both exist in `kernel/bpf/helpers.c`.
 
-### Phase 3 — Git history
+## Phase 4: Mailing list
+- **4.1 Revisions (`b4 dig -a`):** it started as v3 6/7 on 2026-09-24
+  and was respun as v4 1/3 on 2026-09-26. v4 is the version that was
+  applied.
+- **4.2 Thread:** five messages, including the v4 0/3 cover letter, 2/3
+  and 3/3 ("Correct Program Structure diagnostic context" plus its test,
+  not needed here) and the patchwork-bot "applied" reply.
+- **4.3 Bug report:** none, since this is a test.
+- **4.4 Series:** this test only depends on dac3b7a30d7e, which is
+  present.
+- **4.5 Stable discussion:** none in the thread. No objections or NAKs.
 
-- **3.1 Record:** Blame attributes the source-window check and bare
-  `return NULL` to Stefan Roese’s `77ff7a706f01`, “dmaengine: mv_xor:
-  Add support for IO (PCIe) src/dst areas.” Its diff introduced that
-  return after allocation. Ancestry checks place it in v4.9-rc1 and
-  v4.9, outside v4.8, and in the local `HEAD`. The first mainline
-  release containing it was **v4.9**. [Introducing commit](https://git.k
-  ernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=77ff7
-  a706f014a56d38f07acf220f381a8fe0fd8)
-- **3.2 Record:** The committed message has no `Fixes:` trailer to
-  follow. The mailed patch names `77ff7a706f01`, independently
-  confirming the blame result. The intervening file history and current
-  source show that the error return survived in this checkout. [Mailed p
-  atch](https://patch.msgid.link/20260909234924.103418-1-
-  rosenp@gmail.com)
-- **3.3 Record:** The recent local change `493949e28a12` kills a tasklet
-  on channel-add failure. It is the only difference in this file between
-  the candidate’s parent and local `HEAD`, and its hunk is in
-  `mv_xor_channel_add()`. It does not alter descriptor preparation.
-- **3.4 Record:** Rosen Penev is a recurring DMAengine contributor.
-  Path-limited author history includes the separate `mv_xor` tasklet fix
-  and several `fsl_raid` fixes. `MAINTAINERS` identifies Vinod Koul as
-  DMAengine maintainer and Frank Li as reviewer. [DMAengine
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:7700)
-- **3.5 Record:** The commit is standalone. All lists, lock operations,
-  and descriptor fields it uses exist in this checkout. Subsequent
-  upstream changes to this file also leave the repaired hunk intact.
+## Phase 5: Code semantics
+- **5.1 Code exercised:** `check_kfunc_call()` (the sleepable check),
+  `non_sleepable_context_description()` and `bpf_diag_ctx_forbidden()`.
+- **5.2 Kfunc check:** the sleepable check block in `check_kfunc_call()`
+  is **byte-identical** between 7.3.6 and upstream 8295510622f3.
+- **5.3 Diagnostics:** `kernel/bpf/diagnostics.c` differs from upstream
+  only by an unrelated new `bpf_diag_arg_type_plain()` and a
+  `diag_record_mod()` condition. `bpf_diag_ctx_forbidden()`,
+  `diag_context_name()` and the line-wrapping code are the same. So the
+  structured text comes out the same as upstream, including "non-
+  sleepable program" and "RCU read lock region".
+- **5.4 Context description:** 7.3.6 has one extra fallback string,
+  "callback running under rcu_read_lock". Neither test reaches it: the
+  RCU test has `active_rcu_locks` set, and the non-sleepable test fails
+  `in_sleepable()`, which returns "non-sleepable prog".
+- **5.5 Runner:** `prog_tests/preempt_lock.c` runs everything in the
+  file through `RUN_TESTS(preempt_lock)`, so the new programs are picked
+  up automatically.
 
-### Phase 4 — Mailing-list evidence
+## Phase 6: Local tree
+- **6.1 Tree:** v7.3.6. The upstream commit first appears in v7.4-rc1
+  and is not an ancestor of HEAD. The code under test (e86347ee1ec5a) is
+  present.
+- **6.2 Apply:** `git apply --check` of the upstream patch succeeds
+  cleanly.
+- **6.3 Already here?** No other test checks these strings. Neither new
+  test function exists in the tree yet.
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID. Its revision
-  search found one unnumbered v1, posted September 9, 2026. Frank Li
-  supplied his review, and Vinod Koul linked the resulting upstream
-  commit. An automated reviewer raised three explicitly pre-existing
-  concerns about MBus synchronization and teardown. The four-message
-  thread contains no NAK, requested change to this rollback, or stable
-  nomination. [Review thread](https://lore.kernel.org/dmaengine/20260909
-  234924.103418-1-rosenp@gmail.com/T/)
-- **4.2 Record:** `b4 dig -w` identified Rosen Penev, Vinod Koul, Frank
-  Li, Stefan Roese, `dmaengine@vger.kernel.org`, and `linux-
-  kernel@vger.kernel.org`. Frank Li’s reply verifies the review
-  independently of the recipient list. [Review
-  reply](https://lore.kernel.org/dmaengine/aqILzde0y_CTT8gM@SMW015318/)
-- **4.3 Record:** The commit link leads to the patch submission. A lore
-  search for the driver, descriptor, and `io_win` returned that patch
-  and its three replies. I found no separate user or sanitizer report.
-  Field incidence and the number of affected users are unknown.
-- **4.4 Record:** The maintainer’s reply identifies this as patch `1/1`.
-  The author also posted separate tasklet and descriptor-ordering
-  changes. Neither supplies anything referenced by this patch.
-  [Maintainer reply](https://lore.kernel.org/dmaengine/178904943964.1183
-  20.2401943102810826405.b4-ty@kernel.org/)
-- **4.5 Record:** A stable-archive query for `mv_xor` and `io_win`
-  returned no matches. A broader descriptor search returned other
-  cleanup and ordering patches. I found no stable-specific objection or
-  nomination for this change in those searches.
+## Phase 7: Subsystem
+- **7.1** BPF selftests: only built and run by people who run BPF
+  selftests (peripheral).
+- **7.2** BPF is very active. 7.3.y has many recent verifier backports,
+  so regression coverage is useful.
 
-### Phase 5 — Call paths and semantics
+## Phase 8: Impact and risk
+- **8.1 Who benefits:** stable testers and CI running BPF selftests.
+- **8.2 Trigger:** only by running the selftests.
+- **8.3 Failure modes:** no runtime effect on the kernel. The worst case
+  is a test failure, and that is unlikely since the exercised code
+  matches upstream.
+- **8.4 Risk vs benefit:**
 
-- **5.1 Record:** `mv_xor_prep_dma_xor()` is the sole modified function.
-- **5.2 Record:** It is the registered XOR preparation callback. The
-  memcpy wrapper, the dummy-transfer interrupt-preparation wrapper, and
-  the driver’s XOR self-test also call it. The memcpy self-test reaches
-  it through the wrapper. The hardware IRQ handler schedules a cleanup
-  tasklet. [Wrappers](/home/sasha/linux-cve/drivers/dma/mv_xor.c:599) ·
-  [Callback registration](/home/sasha/linux-
-  cve/drivers/dma/mv_xor.c:1098) · [IRQ handler](/home/sasha/linux-
-  cve/drivers/dma/mv_xor.c:730)
-- **5.3 Record:** `mv_xor_add_io_win()` accepts a cached mapping and
-  treats an address without an MBus I/O-window match as SDRAM. For a
-  recognized I/O region that needs a new mapping, it returns `-ENOMEM`
-  when the selected index is beyond the eight hardware windows.
-  `mv_chan_alloc_slot()`, `mv_desc_init()`, and `mv_desc_set_src_addr()`
-  establish the ownership and partial-initialization state at that
-  return. [Window lookup](/home/sasha/linux-
-  cve/drivers/dma/mv_xor.c:483) · [Window count](/home/sasha/linux-
-  cve/drivers/dma/mv_xor.h:75)
-- **5.4 Record:** One real consumer path is MD RAID5 parity work →
-  `async_xor_offs()` → `do_async_xor()` → the selected device’s XOR
-  callback. `do_async_xor()` retries when preparation returns `NULL`, so
-  exhaustion can prevent later XOR work from progressing. This
-  establishes an impact on kernel I/O clients. I did not verify an
-  unprivileged userspace path that can force the special I/O-window
-  condition. [RAID5 parity](/home/sasha/linux-
-  cve/drivers/md/raid5.c:1898) · [DMA selection](/home/sasha/linux-
-  cve/crypto/async_tx/async_xor.c:169) · [Retry loop](/home/sasha/linux-
-  cve/crypto/async_tx/async_xor.c:65)
-- **5.5 Record:** The nearest comparable operations already move
-  finished descriptors to `free_slots` under channel serialization. The
-  destination-window failure needs no rollback because it precedes
-  allocation. The memcpy wrapper shares the fixed source path.
-  [Completion cleanup](/home/sasha/linux-cve/drivers/dma/mv_xor.c:234)
-
-### Phase 6 — Local applicability
-
-- **6.1 Record:** `git describe --exact-match HEAD` returned **v7.3.6**,
-  at `1a0388846138`. The Makefile agrees. The local driver still has the
-  bare error return at line 587. [Makefile](/home/sasha/linux-
-  cve/Makefile:2) · [Local error return](/home/sasha/linux-
-  cve/drivers/dma/mv_xor.c:585)
-- **6.2 Record:** `git apply --check --verbose` passed against the
-  checkout. The exact diff also applied to a temporary copy of its
-  driver source. The patched driver compiled as a kernel object with the
-  non-stub MBus lookup enabled. **No backport adjustment is required.**
-- **6.3 Record:** Path-limited history searches found no equivalent
-  rollback. Inspection of allocation, submission, normal cleanup, and
-  teardown confirms the leak remains. The checked-out driver’s blob
-  matched `HEAD` after verification.
-
-### Phase 7 — Subsystem context
-
-- **7.1 Record:** **PERIPHERAL**, platform-specific Marvell XOR hardware
-  under DMAengine. `CONFIG_MV_XOR` selects the driver. Its table covers
-  Orion, Armada 380, and Armada 3700, but the 3700 returns success
-  immediately from the window helper and cannot reach this error.
-  [Kconfig](/home/sasha/linux-cve/drivers/dma/Kconfig:461) · [Device
-  matches](/home/sasha/linux-cve/drivers/dma/mv_xor.c:1300) · [3700
-  bypass](/home/sasha/linux-cve/drivers/dma/mv_xor.c:493)
-- **7.2 Record:** The latest 20 local `drivers/dma/` commits show active
-  subsystem maintenance. The narrower file history and blame show that
-  this particular source-error branch dates to 2016.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** Affected users are those running the `mv_xor` driver
-  on hardware using programmable MBus windows. Once slots are stranded,
-  other DMA clients sharing that channel have fewer descriptors
-  available.
-- **8.2 Record:** The destination check must succeed, a slot must be
-  allocated, and a source must then require an I/O window the controller
-  cannot provide. Existing mappings and ordinary SDRAM take successful
-  paths through the helper. Trigger frequency and direct unprivileged
-  control remain unverified.
-- **8.3 Record:** **HIGH if the channel pool is exhausted.** The pool
-  holds at most 3,072 slots. Each qualifying failure removes one from
-  circulation for the channel-resource lifetime. Even a subsequent valid
-  transfer can then fail allocation, and an async XOR caller can keep
-  retrying. The verified failure is loss of DMA capacity and potentially
-  forward progress. I found no field evidence of a system-wide hang or
-  data corruption. [Pool size](/home/sasha/linux-
-  cve/drivers/dma/mv_xor.h:14) · [Pool allocator](/home/sasha/linux-
-  cve/drivers/dma/mv_xor.c:434) · [Async XOR retry](/home/sasha/linux-
-  cve/crypto/async_tx/async_xor.c:72)
-- **8.4 Record:** **High benefit on affected channels, low regression
-  risk.** The patch preserves a scarce resource after every qualifying
-  failure. It adds one locked list move to the error path and preserves
-  the caller’s failure result. It does not make an unmappable request
-  succeed.
-
-### Phase 9 — Synthesis and stable rules
-
-- **9.1 Record:** The decisive evidence is the live buggy branch,
-  bounded pool, lack of normal reclamation, clean application, and
-  successful slot-reuse test. The limiting factors are the hardware-
-  specific trigger, unknown field frequency, and absence of a physical
-  Marvell hardware run.
-- **9.2 Record:** Applying the six requested criteria to this checkout
-  gives the following results. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7)
-
-| Criterion | Result | Evidence |
+| | Level | Why |
 |---|---|---|
-| Obviously correct and tested | PASS | Ownership reversal verified in
-code. The patched object compiled, and a focused test passed for both
-source-error positions and subsequent reuse. |
-| Fixes a real bug | PASS | A failed preparation leaves its allocated
-node outside the lists serviced by normal cleanup. |
-| Important issue | PASS | Cumulative slot loss can exhaust the channel
-and prevent valid DMA work from progressing. |
-| Small and contained | PASS | One error hunk in one function, +6/−1. |
-| No new feature or API | PASS | Internal list rollback using existing
-primitives. |
-| Applies to the local tree | PASS | The upstream diff passed `git apply
---check` and applied cleanly to a copy of the local source. |
+| Benefit | low to medium | Regression coverage for a verifier change
+already shipped in 7.3.6, which the tree currently doesn't test. |
+| Risk | essentially zero | Selftest-only change. |
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  resource-leak fix.
-- **9.4 Record:** The verified loss of usable descriptors and the
-  narrow, tested rollback favor inclusion in v7.3.6.
+## Phase 9: Synthesis
+- **9.1 For:** the companion verifier change is already in 7.3.6, from
+  the same series. The test applies cleanly, touches no kernel code, and
+  the exercised verifier and diagnostics code matches upstream, so it
+  should pass.
+- **9.1 Against:** it fixes no bug, and the verifier change it covers is
+  about diagnostic accuracy rather than a crash or security issue.
+- **9.1 Not verified:** I did not build or run the BPF selftests (clang,
+  BTF and a booted 7.3.6 VM would be needed). Expected behaviour comes
+  from reading the code only.
+- **9.2 Stable rules checklist:**
+  1. Obviously correct: PASS (merged upstream; strings checked against
+     this tree).
+  2. Fixes a real bug: FAIL on its own. It is a test for a fix already
+     backported here.
+  3. Important issue: FAIL (test only).
+  4. Small and contained: PASS (+26 lines, one test file).
+  5. No new features or APIs: PASS.
+  6. Applies to this tree: PASS (clean).
+- **9.3 Exception category:** a selftest that goes with a fix already in
+  this tree, which stable usually accepts.
+- **9.4 Decision:** take it. It locks in behaviour that 7.3.y already
+  ships, at no runtime risk.
 
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject on `origin/master`. `git show` verified
-the author, committer, body, and trailers. The local `master` search had
-no match. |
-| 2 | `git show --numstat --patch` verified the hunk and counts. Read
-descriptor initialization, allocation, submission, completion, and
-channel-resource teardown to check ownership and reuse. |
-| 3 | Ran line-limited `git blame`, inspected `77ff7a706f01`, checked
-ancestry against `HEAD` and release tags, and searched path-limited
-file, function, and author histories. Compared the candidate parent with
-local `HEAD` and checked subsequent upstream changes to the file. |
-| 4 | Ran `b4 dig -c`, then its separate `-a`, `-w`, and `-m` modes, and
-read all four archived messages. The web fetcher could not open lore
-directly. `b4` and `lei` retrieved the thread and archive search
-results. An initial combined `b4` invocation and an unsupported `lei`
-limit option were corrected. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
-for the driver callbacks, self-tests, IRQ handler, MBus implementation,
-DMAengine clients, and RAID5 call chain. |
-| 6 | Verified the version with Git and the Makefile, compared file
-hashes, checked ancestry, dry-ran the patch, and applied it to a
-temporary source copy. Kbuild produced an x86-64 compile-test object.
-`nm` confirmed that it retained the real MBus lookup reference. |
-| 7 | Read `MAINTAINERS`, the driver Kconfig and Makefile, platform
-configuration, device matches, and the last 20 path-limited subsystem
-commits. |
-| 8 | Checked the pool limit, hardware window limit, allocation failure,
-and client retry behavior. A host-side test used the patched preparation
-and allocator function bodies with mocked window and lock operations.
-Destination failure, first-source failure, later-source failure, and
-successful reuse of the same slot all passed. An initial duplicate
-assertion macro in the harness was removed before the successful run. |
-| 9 | Compared the findings with the checked-out stable rules.
-**Unverified:** physical-hardware behavior, field incidence, affected-
-user count, and direct unprivileged triggering. The verdict relies on
-the verified ownership defect. |
+## Verification
+- [Phase 1] Read the commit message and tags: author SoB, Daniel
+  Borkmann SoB, three Link: tags; no Fixes:, Reported-by: or Cc: stable.
+- [Phase 2] Diff: one selftest file, +26, two "?" failure programs, two
+  kfunc externs.
+- [Phase 3] `git log -- preempt_lock.c` on origin/master found upstream
+  8295510622f3. `merge-base --is-ancestor` shows it is in v7.4-rc1 and
+  not in HEAD; dac3b7a30d7e is in v7.4-rc1 and not in v7.3.
+- [Phase 3] `git show e86347ee1ec5a` confirms the backport of
+  dac3b7a30d7e is in 7.3.6, marked Stable-dep-of 9bdd5e7f5d83.
+- [Phase 4] `b4 dig -a` shows v3 6/7, then v4 1/3 (applied). `b4 dig -m`
+  gave a five-message thread with no stable mentions and no objections.
+- [Phase 5] grep of `verifier.c` found both legacy messages in this tree
+  (lines 14119 and 14123).
+- [Phase 5] `diag_context_name()` returns "RCU read lock region" and
+  "non-sleepable program".
+- [Phase 5] The `check_kfunc_call()` sleepable block is identical to
+  upstream. The diagnostics.c differences are unrelated.
+  `non_sleepable_context_description()` has one extra fallback that
+  these tests don't reach.
+- [Phase 5] `helpers.c` has `bpf_copy_from_user_str` with KF_SLEEPABLE |
+  KF_PERFMON, and `bpf_rcu_read_lock` is present.
+- [Phase 6] `git describe` gives v7.3.6. `git apply --check` of the
+  upstream patch is clean.
+- NOT RUN: building and running `test_progs -t preempt_lock` on 7.3.6.
+  The expected pass is inferred from the code comparison only.
 
 **YES**
 
- drivers/dma/mv_xor.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ .../selftests/bpf/progs/preempt_lock.c        | 26 +++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
-diff --git a/drivers/dma/mv_xor.c b/drivers/dma/mv_xor.c
-index 24f22db5dfa11..c4e0dce3ca64e 100644
---- a/drivers/dma/mv_xor.c
-+++ b/drivers/dma/mv_xor.c
-@@ -583,8 +583,13 @@ mv_xor_prep_dma_xor(struct dma_chan *chan, dma_addr_t dest, dma_addr_t *src,
- 		while (src_cnt--) {
- 			/* Check if a new window needs to get added for 'src' */
- 			ret = mv_xor_add_io_win(mv_chan, src[src_cnt]);
--			if (ret)
-+			if (ret) {
-+				spin_lock_bh(&mv_chan->lock);
-+				list_move_tail(&sw_desc->node,
-+					       &mv_chan->free_slots);
-+				spin_unlock_bh(&mv_chan->lock);
- 				return NULL;
-+			}
- 			mv_desc_set_src_addr(sw_desc, src_cnt, src[src_cnt]);
- 		}
- 	}
+diff --git a/tools/testing/selftests/bpf/progs/preempt_lock.c b/tools/testing/selftests/bpf/progs/preempt_lock.c
+index 81c459435680d..955391da326ab 100644
+--- a/tools/testing/selftests/bpf/progs/preempt_lock.c
++++ b/tools/testing/selftests/bpf/progs/preempt_lock.c
+@@ -6,6 +6,8 @@
+ #include "bpf_experimental.h"
+ 
+ extern int bpf_copy_from_user_str(void *dst, u32 dst__sz, const void *unsafe_ptr__ign, u64 flags) __weak __ksym;
++extern void bpf_rcu_read_lock(void) __ksym;
++extern void bpf_rcu_read_unlock(void) __ksym;
+ 
+ SEC("?tc")
+ __failure __msg("BPF_EXIT instruction in main prog cannot be used inside bpf_preempt_disable-ed region")
+@@ -179,6 +181,30 @@ int preempt_sleepable_kfunc(void *ctx)
+ 	return 0;
+ }
+ 
++SEC("?fentry/" SYS_PREFIX "sys_getpgid")
++__failure __msg("program must be sleepable to call sleepable kfunc bpf_copy_from_user_str")
++__msg("cannot be used in non-sleepable program")
++int non_sleepable_kfunc(void *ctx)
++{
++	u32 data;
++
++	bpf_copy_from_user_str(&data, sizeof(data), NULL, 0);
++	return 0;
++}
++
++SEC("?fentry.s/" SYS_PREFIX "sys_getpgid")
++__failure __msg("kernel func bpf_copy_from_user_str is sleepable within rcu_read_lock region")
++__msg("cannot be used in RCU read lock region")
++int sleepable_kfunc_in_rcu(void *ctx)
++{
++	u32 data;
++
++	bpf_rcu_read_lock();
++	bpf_copy_from_user_str(&data, sizeof(data), NULL, 0);
++	bpf_rcu_read_unlock();
++	return 0;
++}
++
+ int __noinline preempt_global_subprog(void)
+ {
+ 	preempt_balance_subprog();
 -- 
 2.53.0
 
