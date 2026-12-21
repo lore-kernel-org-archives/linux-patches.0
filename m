@@ -1,55 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873313;
-	b=Us0Cg5rnd7sKODWQnP1QmmWHweP7WtVd8iMvYS9hYT7g/VUC2a2evhz5Ng1Ly7PXjeI1
-	 w+3aZ3SkMe3FeaE5Gg7DusSj2XFLk4lGzZYngb1Fdejpx2afxBdRQYgZnCn6TEgAC9UQr
-	 jhZTJRf1S4k7QHUvBQ13OR4npRPL9fxnJZSEDQvSNrC/wiH5jo7wPB+XgojwBKTIeESNB
-	 8RJ43Vet5bQmRjBgyzJ0Oee/ZgwVU4T8xCWn7mamtKUzYghkeLhKCf3llOsGHHWVfMNaX
-	 HrqC1ekAEHfepAmJEJCjxp2lRPANLpxKBRgQdRvV3BjnYNmbI8FbcHUAYNUFvXEI2+Q==
+	t=1797873315;
+	b=5apgqBkJ5XzFekwJu+Kub9/selhNIMONVL0XabPJ6qgZqMI9wydMllNfLpHMuwrMKj5a
+	 8rl73MASq37rfuEYsAZhG5kPYXeZ3wADrrN95dxE+jPX9lHYELuphhTs02XU25riQZ3Un
+	 5/ukEM+ApON58UX9KJ4q4eOojiV/BxWIhLeuAoz5j8l1lLUXdSz3uK+u6fmIgZQos3vYR
+	 D7TmxCTP50TwmWegnuSSd8NgIllDDzb1sJLo9jgmvi4Mbu7nTJbaIt+C2zSXt+0FJjQfv
+	 c3wYL/FWOg7DZw2i8aW5ZcrQrueD411yZpsQnqUTLglUIZ1PNnvY1Df5OatN9XoV10g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873313;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873315;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Ry0BeLPjUQ4zZTDp4Qr5Q32MrYAQih0gMZon7nopcng=;
-	b=vNIjSDe9TLyKCDWpo9Hf+t6T7rhxnj1bn5ziBPejIeZhl3UpktsOicUkg8Z8sJCJ672u
-	 7HiKXrUjiMm7GBoq0Yl/UtAgmOaEzjOOYOFpbI8DxUVjkUoahugnq6bMQHg9YeVT4RjJD
-	 iBHubohNRKfnqr1h7MQumJmzkPc3dgKlhRkzl7dlGrfqlkh5LyZwyVPL3AhOnxolEpmYj
-	 fd6Kdyxt1JsOmUqdzAwOSGA554sMF+MaITfEiRd0iGZPFo9hdoLOXlG8IXtHSbDKtgExz
-	 rnJTB+yC0Fu2Yc66JH+zXujx2vNKJt/QAoiY/jIIZlUPgorf5QQZILmOu8h5NIWy3TA==
+	bh=02BV7BveRlYsPtrZW4iaEDxyqsODX46bp49SDk1sN3I=;
+	b=g5WTRNRVjQ14ur/HTQoRu86GITHoVNkKGxvx8nFzbKyT3gyylPt6zHT1hfdQYIb5keQK
+	 xNdXAXYALFu3tV/bwVSix0QZy3WY8TL7TguvD/iJSN5HP8t6tdk/JWyEvbW0aUQM0XswJ
+	 P7MFTj5jhW5485n6bEFnbrJjWTBLUlEk9m71+q1Lt7kIlBmEdcZF1pncbOf+ZUNBoExgu
+	 wZKvWEcDeT/5UFBAdo4UwKXLXKHhSWGs2ISbfWXBeXOXsTPBrFonyNOEdycazYMS+qy9R
+	 YrR0W5g5ZnBkVbwMdQXwXPGM1JwnXSzFGHkBA3vZEp3wXwqch6KbdUyvoOiDFgGWjEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jm49HmPy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EsTHZqBs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37A9E606A664;
-	Mon, 21 Dec 2026 17:15:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77549606CB94;
+	Mon, 21 Dec 2026 17:15:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jm49HmPy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E3171F008B4;
-	Mon, 21 Dec 2026 17:15:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EsTHZqBs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D31AF1F008B5;
+	Mon, 21 Dec 2026 17:15:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873313;
-	bh=Ry0BeLPjUQ4zZTDp4Qr5Q32MrYAQih0gMZon7nopcng=;
+	s=k20260515; t=1797873315;
+	bh=02BV7BveRlYsPtrZW4iaEDxyqsODX46bp49SDk1sN3I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Jm49HmPyNbVIeUPD7OfXrVzzJdFpCsuXp7q7a1Xo1/vufnQo7qShae0FpAA1gwCPn
-	 iwgcFa96XSh4ROkQOr4aFXHtlJF9GzB7RpF5RCA1d2zZrg0d36JJh2zWabPQlL3I+m
-	 ZtKNyvlBlo2gRiLLm/lHytyoaHvRPYHYmB9olaJF8SPOjpPupNXRack2GQmtdCQgbL
-	 fQGCgpvwTZ1+VmGBhO3BJHtyOYvnZgpkEpKw/wD4+W8Cds1DA5CuiO3Z1FCrY2YEeo
-	 qKo1eRBNyVtSuDy0NpJW+cxlpNiEfTGcZOtAqg3M0AdGDMkMggdQ+6lfnZOCh7CLSr
-	 nlIY/5avR4qXA==
+	b=EsTHZqBsmvX/ebsB173uXn7gIE8nn+xFo8Q+yb4ejDrraLYT3546p9YaaISjD/l7c
+	 wyzNN35ZEdBXtM+7dLZ1tEnnvOsFBIZg9cFJw8/po5kQf4hJLQPJ2dTyIrdRY7wFPC
+	 5kbWMsafV2JJYiLIodbZCNaCYOxZZkm5WYKXuU4OptRmVU9EyzaRByoBKFMLruuf2l
+	 cW6UwjP/xtzOMoMdo5ZKCgys274KUSPF9/uAA0nhJUYgMrfVmeTPBRhFwC0gs6qLo9
+	 +MWmeG0/PYjggTxcksLdQpwKQZ8mUnhyCbZpsJcXKiMcNC/B1ulN22JyePwdBdmKsK
+	 scHATB84fmNQA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mike Marshall <hubcap@omnibond.com>,
+Cc: Perry Yuan <perry.yuan@amd.com>,
+	Philip Yang <philip.yang@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	devel@lists.orangefs.org,
+	Felix.Kuehling@amd.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] orangefs: don't continue on to gpf if client dies on write.
-Date: Mon, 21 Dec 2026 11:49:38 -0500
-Message-ID: <20261221171316.1184659-63-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] drm/amdkfd: don't gate userptr cleanup on the owning mm
+Date: Mon, 21 Dec 2026 11:49:39 -0500
+Message-ID: <20261221171316.1184659-64-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,328 +76,426 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Mike Marshall <hubcap@omnibond.com>
+From: Perry Yuan <perry.yuan@amd.com>
 
-[ Upstream commit 2bc09cb0e9e44c7e622b956332ebfb9b638fd5f7 ]
+[ Upstream commit 679574a7529f4b6497a2bd3d941cf58b013873ab ]
 
-I got a message from Farhad Alemi (farhad.alemi@berkeley.edu)
-showing that this can happen:
+amdgpu_ttm_tt_get_usermm() returns gtt->usertask->mm. By the time KFD
+frees its BOs from kfd_process_wq_release(), the process has long since
+run exit_mm() and that pointer is NULL, so the cleanup below is simply
+skipped on process teardown. mem->user_pages then leaks along with the
+page references it still holds, or mem->range on HMM builds.
 
-Oops: general protection fault, probably for non-canonical address
-0xdffffc0000000002: 0000 [#1] SMP KASAN NOPTI
-  KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]
-  RIP: 0010:orangefs_writepages_callback fs/orangefs/inode.c:144 [inline]
-  RIP: 0010:orangefs_writepages+0x642/0xc60 fs/orangefs/inode.c:205
-  Call Trace:
-   orangefs_writepages+0x642/0xc60 fs/orangefs/inode.c:205
-   do_writepages+0x328/0x550 mm/page-writeback.c:2571
-   filemap_write_and_wait_range+0x332/0x3f0 mm/filemap.c:685
-   orangefs_flush+0x44/0x60 fs/orangefs/file.c:566
-   filp_flush+0xbd/0x190 fs/open.c:1467
-   filp_close+0x1d/0x40 fs/open.c:1480
-   close_files fs/file.c:494 [inline]
-   put_files_struct+0x1b6/0x340 fs/file.c:509
-   do_exit+0x6a8/0x2360 kernel/exit.c:971
+Check the USERPTR alloc flag instead. It is set when the BO is created
+and stays valid no matter what the process does.
 
-With the help of Grok I created a reproducer program that
-causes a gpf on the same line: "ow->folios[ow->nfolios++] = folio;"
-in orangefs_writepages_callback. The reproducer program flows into
-this new code after this patch.
-
-Signed-off-by: Mike Marshall <hubcap@omnibond.com>
+Signed-off-by: Perry Yuan <perry.yuan@amd.com>
+Reviewed-by: Philip Yang <philip.yang@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `2bc09cb0e9e44` to the checked-out v7.3.6 tree with one
-adjustment: assign `ow->maxpages = maxpages` from the value the patch
-already checked.** The local tree contains the reported OrangeFS
-writeback crash, and the patch applies cleanly. As submitted, it reads
-the buffer-map size a second time before allocation. Client teardown can
-clear the map between the two reads and leave the original fault
-reachable. Both the submitted and adjusted versions compiled against
-this checkout.
+The checked-out tree is v7.3.6, and it still skips KFD userptr teardown
+cleanup whenever the owner’s `mm` is already gone. That cleanup is what
+releases an in-flight HMM range, so the one-line flag check should be
+backported here.
 
-### Phase 1 — Commit message
+## PHASE 1: COMMIT MESSAGE FORENSICS
 
-- **1.1 Record:** Subsystem `orangefs`. Action “don't continue.” The
-  intent is to prevent a general protection fault when the userspace
-  client dies during writeback.
-- **1.2 Record:** The sole trailer is `Signed-off-by: Mike Marshall
-  <hubcap@omnibond.com>`. The body credits Farhad Alemi
-  `<farhad.alemi@berkeley.edu>`. There are no `Fixes`, `Reported-by`,
-  `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailers.
-- **1.3 Record:** Alemi reported a KASAN near-NULL dereference in
-  `orangefs_writepages_callback()` during file close at process exit.
-  Marshall independently reproduced the fault at the first folio-array
-  store and reported that his test entered the new branch after
-  patching. The message gives no affected release or post-patch data-
-  integrity result. [Original report](https://lore.kernel.org/linux-fsde
-  vel/CA+0ovChOY+cRnRkfRWr5X9gcdXsz_L6BkBpXvL6=zdFBWFfUwg@mail.gmail.com
-  /) · [Patch submission](https://patch.msgid.link/20260908154152.230936
-  -1-hubcap@kernel.org)
-- **1.4 Record:** This is an explicit crash fix. The stack trace and the
-  author’s test identify the same failing store.
+**Step 1.1:** Subject is `drm/amdkfd: don't gate userptr cleanup on the
+owning mm`. Subsystem is amdgpu KFD GPUVM. The verb is “don’t gate”:
+stop deciding userptr teardown from the owner mm.
 
-### Phase 2 — Diff
+**Record:** [drm/amdkfd] [don’t gate] [run userptr/HMM cleanup from the
+USERPTR alloc flag instead of the owner mm]
 
-- **2.1 Record:** One hunk changes `orangefs_writepages()` in
-  `fs/orangefs/inode.c`, with 20 insertions and one deletion. The
-  callback named in the trace is an existing consumer of the affected
-  allocation.
-- **2.2 Record:** Originally, writeback allocated two arrays using the
-  buffer-map capacity and then entered the batching callback. The patch
-  initializes `error`, checks the capacity, and sends each folio
-  returned by `writeback_iter()` through the existing single-folio
-  helper when capacity is below one page. It records the mapping error,
-  unlocks the folio, ends writeback, and returns the iterator’s error.
-- **2.3 Record:** With no buffer map, the size query returns zero. A
-  zero-byte kernel allocation can return `ZERO_SIZE_PTR`, whose value is
-  `0x10`. That passes the existing NULL checks. The callback then writes
-  the first folio pointer at index zero, matching the reported KASAN
-  range `0x10–0x17`. [Local allocation contract](/home/sasha/linux-
-  cve/include/linux/slab.h:264) · [Faulting store](/home/sasha/linux-
-  cve/fs/orangefs/inode.c:144)
-- **2.4 Record:** The fallback correctly pairs the helper’s
-  `folio_start_writeback()` with `folio_end_writeback()`. The remaining
-  defect is the second size query. Each query drops
-  `orangefs_bufmap_lock` before returning, and client-device release can
-  clear the map under that lock. Reusing the checked count makes the
-  guard cover both allocations. [Size query](/home/sasha/linux-
-  cve/fs/orangefs/orangefs-bufmap.c:207) · [Map
-  teardown](/home/sasha/linux-cve/fs/orangefs/orangefs-bufmap.c:585)
+**Step 1.2:** Tags in the commit message: `Signed-off-by: Perry Yuan
+<perry.yuan@amd.com>`, `Reviewed-by: Philip Yang <philip.yang@amd.com>`,
+`Signed-off-by: Alex Deucher <alexander.deucher@amd.com>`. No `Fixes:`,
+`Reported-by:`, `Tested-by:`, `Link:`, or `Cc: stable`. Absence of those
+tags is expected for this review. The original posting already carried
+Philip Yang’s `Reviewed-by`; Alex Deucher’s sign-off is the maintainer
+apply.
 
-### Phase 3 — Git history
+**Record:** [SOB Perry Yuan, Reviewed-by Philip Yang, SOB Alex Deucher.
+No syzbot, no bugzilla link.]
 
-- **3.1 Record:** `8f04e1be7848` introduced the unchecked capacity and
-  first array store in the page-based implementation, first present in
-  v5.2. `73f233b972ce` converted the array to folios, first present in
-  v6.15. Both commits are ancestors of this checkout.
-- **3.2 Record:** There is no `Fixes` trailer to follow. The original
-  diff and release ancestry independently establish the origin.
-- **3.3 Record:** File history shows the folio conversion and later
-  allocator-helper conversions. The candidate was submitted as a
-  standalone patch. The other changes in the maintainer pull concern
-  shutdown and debugfs. [Maintainer pull](https://kernel.googlesource.co
-  m/pub/scm/linux/kernel/git/torvalds/linux.git/+/9206d6c40b52fab9bd59e8
-  a8f7dd2d9a68d71a21)
-- **3.4 Record:** `MAINTAINERS` lists Marshall as the OrangeFS
-  maintainer. His local subsystem history includes buffer-map folio
-  management (`e61bc5e4d874`) and a readahead buffer-slot fix
-  (`415e507cdefc`). [Maintainer entry](/home/sasha/linux-
-  cve/MAINTAINERS:20579)
-- **3.5 Record:** No prerequisite is missing. The iterator, single-folio
-  write helper, mapping-error helper, and buffer-map query are present.
-  The complete local inode source is byte-identical to the candidate’s
-  parent version.
+**Step 1.3:** `amdgpu_ttm_tt_get_usermm()` returns `gtt->usertask->mm`.
+`kfd_process_wq_release()` frees leftover BOs only after `exit_mm()` has
+cleared that pointer, so the cleanup block is skipped. The message says
+`mem->user_pages` and its page references leak, or `mem->range` on HMM
+builds. This tree has no `mem->user_pages` field; the HMM half is the
+one that matches the code.
 
-### Phase 4 — Mailing list
+**Record:** [Bug: teardown free skips userptr cleanup because `task->mm`
+is NULL. Symptom: leaked HMM range. Root cause: lifetime of
+`usertask->mm` is shorter than the BO.]
 
-- **4.1 Record:** `b4 dig` matched the submission by patch ID. `b4 dig
-  -a` found one revision, v1, dated September 8, 2026. The retrieved
-  thread contains Alemi’s report, Marshall’s request for the reproducer,
-  and the patch. It contains no NAK, requested revision, or stable
-  nomination. [Patch thread](https://patch.msgid.link/20260908154152.230
-  936-1-hubcap@kernel.org)
-- **4.2 Record:** `b4 dig -w` identified linux-fsdevel, the OrangeFS
-  development list, Alemi, Marshall, and VFS maintainers Al Viro and
-  Christian Brauner. The thread contains no review endorsement from
-  either VFS maintainer.
-- **4.3 Record:** Alemi reported the kernel oops and offered to test.
-  Marshall documented his own reproduction. One original reporter is
-  identifiable. Independent post-patch testing and the number of
-  affected installations remain unverified. [Report
-  thread](https://lore.kernel.org/linux-fsdevel/CA+0ovChOY+cRnRkfRWr5X9g
-  cdXsz_L6BkBpXvL6=zdFBWFfUwg@mail.gmail.com/)
-- **4.4 Record:** The archive and maintainer pull identify a single
-  writeback patch. The adjacent pull commits modify `super.c` and
-  `orangefs-debugfs.c`.
-- **4.5 Record:** I could not verify a separate stable-list discussion.
-  Direct lore searches returned HTTP 403 or an archive error, and the
-  fallback web search surfaced no substantive stable-specific review.
-  This carries no weight in the verdict.
+**Step 1.4:** Not disguised. The subject and body describe a missed free
+on process teardown.
 
-### Phase 5 — Code semantics
+**Record:** [Direct bug fix, not a hidden cleanup.]
 
-- **5.1 Record:** `orangefs_writepages()` is the only modified function.
-  OrangeFS registers it as its address-space `.writepages` operation.
-  [Registration](/home/sasha/linux-cve/fs/orangefs/inode.c:608)
-- **5.2 Record:** The direct dispatcher is `do_writepages()`. Both file
-  flush and background inode writeback reach it.
-  [Dispatcher](/home/sasha/linux-cve/mm/page-writeback.c:2551) ·
-  [Background caller](/home/sasha/linux-cve/fs/fs-writeback.c:1809)
-- **5.3 Record:** The fallback calls `orangefs_writepage_locked()`,
-  which starts writeback, attempts I/O, records failure, and detaches
-  the private write range. `wait_for_direct_io()` propagates buffer-slot
-  acquisition errors. `writeback_iter()` preserves the first error
-  during synchronous writeback and can stop at the first error during
-  background writeback. [Single-folio helper](/home/sasha/linux-
-  cve/fs/orangefs/inode.c:19) · [I/O helper](/home/sasha/linux-
-  cve/fs/orangefs/file.c:49) · [Iterator](/home/sasha/linux-cve/mm/page-
-  writeback.c:2462)
-- **5.4 Record:** The reported user-visible route is process exit → file
-  close → `orangefs_flush()` → `filemap_write_and_wait_range()` →
-  `do_writepages()` → OrangeFS. The local file operations and writeback
-  dispatcher confirm that route. [OrangeFS flush](/home/sasha/linux-
-  cve/fs/orangefs/file.c:554) · [Filemap writeback](/home/sasha/linux-
-  cve/mm/filemap.c:674)
-- **5.5 Record:** The existing callback already uses the same single-
-  folio write, error, unlock, and end-writeback sequence for folios it
-  cannot batch. `orangefs_launder_folio()` also uses the helper.
-  [Callback fallback](/home/sasha/linux-cve/fs/orangefs/inode.c:166) ·
-  [Launder operation](/home/sasha/linux-cve/fs/orangefs/inode.c:477)
+## PHASE 2: DIFF ANALYSIS
 
-### Phase 6 — Local applicability
+**Step 2.1:** One file,
+`drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c`, one condition in
+`amdgpu_amdkfd_gpuvm_free_memory_of_gpu()`. The posted diff is 1 line
+changed. Scope is a single-function surgical fix. The same `if` body is
+already in this tree at lines 1986–1990.
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The unchecked capacity and first-folio store are both
-  present. [Capacity calculation](/home/sasha/linux-
-  cve/fs/orangefs/inode.c:190)
-- **6.2 Record:** The local file and upstream preimage have blob ID
-  `cd3273c88e030`. `git apply --check` passed. The one-line adjustment
-  addresses correctness. No textual adaptation is needed.
-- **6.3 Record:** The local file still executes the faulty path.
-  Inspection of its history and a path-limited search for related fixes
-  found no equivalent guard.
+**Record:** [1 file, +1/−1, function
+`amdgpu_amdkfd_gpuvm_free_memory_of_gpu`, surgical]
 
-### Phase 7 — Subsystem
+**Step 2.2:** Before: cleanup runs only when
+`amdgpu_ttm_tt_get_usermm(mem->bo->tbo.ttm)` is non-NULL. That helper
+returns `gtt->usertask->mm` after a NULL check on `usertask`
+(`amdgpu_ttm.c`). After: cleanup runs when `mem->alloc_flags &
+KFD_IOC_ALLOC_MEM_FLAGS_USERPTR`. The body is unchanged:
+`amdgpu_hmm_unregister()`, `amdgpu_hmm_range_free(mem->range)`,
+`mem->range = NULL`. This is the free path, including process teardown.
 
-- **7.1 Record:** **IMPORTANT**, filesystem-specific. OrangeFS registers
-  its own writeback operation. `CONFIG_ORANGEFS_FS` controls the build.
-  The checkout’s current `.config` disables it, while the source tree
-  supports it. [Kconfig](/home/sasha/linux-cve/fs/orangefs/Kconfig:2)
-- **7.2 Record:** The latest 20 local OrangeFS commits show active
-  maintenance, including readdir error handling, readahead bounds, and
-  buffer-map changes. Blame establishes that this particular batching
-  defect predates those changes.
+**Record:** [before: skip cleanup when owner mm is NULL → after: key off
+the alloc flag, which is set at create and never cleared]
 
-### Phase 8 — Impact and risk
+**Step 2.3:** Resource-leak fix, with a wrong lifetime check.
+`(*mem)->alloc_flags = flags` is stored only at allocation.
+`KFD_IOC_ALLOC_MEM_FLAGS_USERPTR` is what causes `init_user_pages()` to
+register the HMM interval notifier. `mem->range` is not kept for the
+whole BO life: `init_user_pages()` frees its local range, and the
+restore worker publishes `mem->range` only between
+`update_invalid_user_pages()` and `confirm_valid_user_pages_locked()`,
+including the `-EAGAIN` and failed-validate exits that reschedule the
+worker. `amdgpu_hmm_range_free()` drops that object and its `hmm_pfns`
+array. `hmm_range_fault()` in this tree does not take page pins, so this
+is not a pinned-page leak. `amdgpu_gem_object_free()` already calls
+`amdgpu_hmm_unregister()`, so the interval-notifier `mmgrab` is released
+even when this `if` is skipped. The leak this `if` uniquely causes is
+`mem->range` when it is still non-NULL: `amdgpu_amdkfd_release_notify()`
+then `kfree`s `kgd_mem` without freeing `range`.
 
-- **8.1 Record:** The affected population is users of an enabled,
-  mounted OrangeFS filesystem with dirty file data.
-- **8.2 Record:** The observed case is writeback after the userspace
-  client has lost its buffer map. Ordinary file close or exit reaches
-  flush. Whether an unprivileged user can independently cause client
-  loss, and how often it occurs in production, remain unverified.
-- **8.3 Record:** **CRITICAL** under the requested rubric. The observed
-  outcome is a kernel oops during close. A system-wide panic was not
-  reported.
-- **8.4 Record:** **High benefit, low implementation risk with the one-
-  line adjustment.** The fallback gives writeback a defined error path
-  and releases each returned folio. It cannot recover data while the
-  client remains unavailable. Buffer-slot acquisition can wait for a
-  timeout per folio, so synchronous flush can still take time after
-  client loss. [Slot wait](/home/sasha/linux-cve/fs/orangefs/orangefs-
-  bufmap.c:81)
+**Record:** [Memory leak of an in-flight `amdgpu_hmm_range` plus its pfn
+array. Notifier `mmgrab` is already balanced in GEM free. No
+`user_pages` pin list in this tree.]
 
-### Phase 9 — Synthesis
+**Step 2.4:** The new predicate matches the only path that registers the
+notifier. `amdgpu_hmm_range_free(NULL)` returns immediately. Unregister
+is idempotent (`notifier.mm` is cleared). Free takes
+`process_info->lock` and removes the BO from the restore list before
+dropping the lock and freeing the range, and the restore worker holds
+that same lock across `update_invalid_user_pages()`, so it cannot be
+using `mem->range` at the same time. No new API, no lock-order change.
 
-- **9.1 Record:** Evidence for backporting includes the reported oops,
-  the maintainer’s reproduction, the exact local preimage, existing
-  writeback helpers, and successful compilation. The substantive concern
-  is the unchecked second read. Outstanding evidence is runtime
-  validation of the adjusted version, independent post-patch testing,
-  and stable-specific discussion.
-- **9.2 Record:** The stable-rule assessment is below. [Local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:10)
+**Record:** [Obviously correct, one line, low regression risk. Applies
+to the code already in this file.]
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **FAIL as submitted** | The author
-exercised the new branch, but the allocation uses a second, unchecked
-size. The adjusted version was compile-tested only. |
-| Fixes a real user-visible bug | **PASS** | Reporter’s KASAN trace and
-maintainer’s independent reproduction. |
-| Fixes an important issue | **PASS** | Kernel oops during filesystem
-writeback. |
-| Small and contained | **PASS** | One filesystem function, 20
-insertions and one deletion. |
-| No new feature or API | **PASS** | Uses existing internal writeback
-and error-handling interfaces. |
-| Applies to this tree | **PASS** | Identical preimage, successful apply
-check, and successful object compilation. |
+## PHASE 3: GIT HISTORY
 
-- **9.3 Record:** No exception category is needed. A reported kernel
-  oops meets the ordinary stable bug-fix criterion.
-- **9.4 Record:** The v7.3.6 backport should use the checked `maxpages`
-  for `ow->maxpages`. That single assignment closes the remaining zero-
-  capacity allocation window.
+**Step 3.1:** `git blame` puts the `get_usermm()` check at
+`f95f51a4c3357e` (`drm/amdgpu: Add notifier lock for KFD userptrs`,
+Felix Kuehling, committed 2022-12-14). `amdgpu_ttm_tt_get_usermm()` has
+returned `gtt->usertask->mm` since `0919195f2b0d74` (2018). `exit_mm()`
+sets `current->mm = NULL` before `mmput()`.
 
-### Verification
+**Record:** [Buggy check introduced by `f95f51a4c3357e` (2022). Present
+in this tree: `git merge-base --is-ancestor` exit status 0.]
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Read the upstream commit object and full message. Confirmed the
-subject, sole trailer, named reporter, stack trace, and author’s stated
-test result. |
-| 2 | Compared the before/after blobs and `--numstat`. Read the
-allocator definition, callback, single-folio helper, buffer-map query,
-teardown, and device-release path. Confirmed the `0x10` sentinel and
-separately locked size reads. |
-| 3 | Ran targeted blame, inspected the introducing diff and original
-size query, checked release-boundary and `HEAD` ancestry, and reviewed
-path-limited file, function, and author history. Checked the maintainer
-entry and sibling pull commits. |
-| 4 | Ran `b4 dig`, `-a`, `-w`, and `b4 mbox` on both the patch and
-original report. Recovered the three-message thread. Direct web fetches
-and the stable archive query failed. The initialized b4 author/subject
-search recovered the same three messages. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
-to trace dispatch, close/exit, background writeback, I/O errors,
-iterator behavior, and sibling helper use. |
-| 6 | Verified the tag, commit, Makefile version, blob identity, local
-history, and clean apply check. Compiled both inode objects in a
-temporary module build against the prepared v7.3.6 headers. Both
-succeeded. |
-| 7 | Checked OrangeFS Kconfig, Makefile, local `.config`,
-`MAINTAINERS`, and the latest 20 subsystem commits. |
-| 8 | Cross-checked the reported failure against the local close path,
-device release, buffer-slot wait, and synchronous iterator behavior.
-Production frequency and independent unprivileged control of client loss
-remain unverified. |
-| 9 | Compared the evidence with the checkout’s stable rules. Runtime
-behavior of the adjusted build remains unverified. |
+**Step 3.2:** No `Fixes:` tag. Nothing to look up.
+
+**Record:** [No Fixes tag.]
+
+**Step 3.3:** Recent history of this file is other KFD leak and lifetime
+fixes (`drm_gem` import ref, validate-list double delete, userptr ref
+leak). None of them replace this condition. The patch is standalone, not
+“patch X/Y”.
+
+**Record:** [Standalone. No prerequisite series in this tree.]
+
+**Step 3.4:** Perry Yuan has other small amdgpu leak fixes in this tree.
+Philip Yang has a long series of commits on this file, including
+`drm/amdkfd: Fix kfd process ref leaking when userptr unmapping`. Alex
+Deucher is the amdgpu maintainer who applied it.
+
+**Record:** [Author is an amdgpu fixer. Reviewer is a KFD userptr
+developer. Maintainer SOB.]
+
+**Step 3.5:** The patch uses only symbols already in this file:
+`alloc_flags`, `KFD_IOC_ALLOC_MEM_FLAGS_USERPTR`,
+`amdgpu_hmm_unregister`, `amdgpu_hmm_range_free`, `mem->range`. No
+dependent commit.
+
+**Record:** [Applies standalone.]
+
+## PHASE 4: MAILING LIST
+
+**Step 4.1:** The commit is not in this checkout, so `b4 dig -c <sha>`
+has no hash to resolve. Lore search returned HTTP 403. The original
+posting is on amd-gfx, 1 Sep 2026, one revision, same diff as the commit
+under review: https://www.mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg150483.html. The fetched page shows no
+replies, NAKs, or stable nomination.
+
+**Record:** [Single-version posting, already Reviewed-by Philip Yang. No
+NAK visible. Stable nomination not in the fetched copy.]
+
+**Step 4.2:** `b4 dig -w` not run (no local sha). The message itself
+lists Philip Yang and Alex Deucher.
+
+**Record:** [KFD developer reviewed it; amdgpu maintainer applied it.]
+
+**Step 4.3:** No `Reported-by` or bug-tracker URL.
+
+**Record:** [No external bug report. Mechanism is from code inspection.]
+
+**Step 4.4:** The fetched posting is a one-patch change, not a series. A
+separate Feb 2026 proposal (`cleanup_userptr_resources()`) still gated
+cleanup on `amdgpu_ttm_tt_get_usermm()` and is not this fix; it is not
+in this tree.
+
+**Record:** [Standalone patch. Not part of the batch-userptr refactor.]
+
+**Step 4.5:** No stable-list discussion found. Lore was 403.
+
+**Record:** [No stable-list thread retrieved.]
+
+## PHASE 5: CODE SEMANTIC ANALYSIS
+
+**Step 5.1:** Only `amdgpu_amdkfd_gpuvm_free_memory_of_gpu()` changes.
+
+**Record:** [One function.]
+
+**Step 5.2:** Callers:
+
+- `kfd_ioctl_free_memory_of_gpu()` and the alloc error path in
+  `kfd_chardev.c` (process still alive)
+- `kfd_process_free_gpuvm()` / map helper (kernel BOs, not userptr)
+- `kfd_process_device_free_bos()` from `kfd_process_wq_release()`
+  (process teardown)
+
+`kfd_process_ref_release()` queues that work from the mmu-notifier
+`free_notifier`, which runs only after `exit_mmap()` / `exit_mm()`.
+
+**Record:** [Teardown caller is `kfd_process_wq_release` →
+`kfd_process_device_free_bos`. Explicit ioctl free still happens with a
+live mm.]
+
+**Step 5.3:** The block calls `amdgpu_hmm_unregister()`
+(`mmu_interval_notifier_remove()`, which `mmdrop`s the `mmgrab` taken at
+insert) and `amdgpu_hmm_range_free()` (`kvfree` of `hmm_pfns`,
+`amdgpu_bo_unref`, `kfree`). GEM destroy repeats the unregister.
+
+**Record:** [Range free is the cleanup that nothing else does.
+Unregister is also in `amdgpu_gem_object_free`.]
+
+**Step 5.4:** Userspace reaches this via the KFD free ioctl, and every
+leftover userptr BO reaches it from process exit. `do_exit()` calls
+`exit_mm()` before `exit_files()`. `exit_mm()` clears `current->mm`
+before `mmput()`. The workqueue runs later. `gtt->usertask` is
+`current->group_leader` from `amdgpu_ttm_tt_set_userptr()`. After the
+leader has run `exit_mm()`, `get_usermm()` is NULL even if the free is
+this late workqueue pass. Unprivileged users who can open KFD can
+allocate userptr and exit.
+
+**Record:** [Reachable from KFD process exit. The mm check is false on
+that path.]
+
+**Step 5.5:** Other `get_usermm()` uses in this file are map/validate
+paths that are not supposed to run after the mm is gone. The free path
+is the one that must run after it is gone.
+
+**Record:** [Same helper, different lifetime. Only the free-path use is
+wrong.]
+
+## PHASE 6: THIS TREE
+
+**Step 6.1:** `git describe HEAD` is `v7.3.6` (`VERSION = 7`,
+`PATCHLEVEL = 3`, `SUBLEVEL = 6`). The old check is still at
+`amdgpu_amdkfd_gpuvm.c:1986`. `kgd_mem.range` exists.
+`KFD_IOC_ALLOC_MEM_FLAGS_USERPTR` exists. The introducing commit is an
+ancestor of HEAD.
+
+**Record:** [Bug is in v7.3.6. Fix is not.]
+
+**Step 6.2:** The hunk context matches this file (reserve, then the
+cleanup comment, then `amdgpu_hmm_unregister` /
+`amdgpu_hmm_range_free`). Clean apply.
+
+**Record:** [Clean apply.]
+
+**Step 6.3:** No other commit in this file changes this condition. `git
+log -S` on the helper shows the 2022 introduction and unrelated later
+callers, not a replacement fix.
+
+**Record:** [No existing fix for this bug in this tree.]
+
+## PHASE 7: SUBSYSTEM
+
+**Step 7.1:** DRM amdgpu / amdkfd. GPU compute memory management.
+Important for ROCm/KFD users, not global kernel core.
+
+**Record:** [IMPORTANT, driver-specific.]
+
+**Step 7.2:** The file is actively fixed (several 2026 leak and lifetime
+patches). The buggy check itself has been stable since 2022.
+
+**Record:** [Active driver, long-lived bug.]
+
+## PHASE 8: IMPACT AND RISK
+
+**Step 8.1:** Users of AMD KFD userptr (ROCm/HIP process allocations).
+Config-dependent on amdgpu HMM userptr, which this tree builds with
+(`amdgpu_hmm_range_free` is the real function, not the empty stub).
+
+**Record:** [Driver-specific, KFD userptr users.]
+
+**Step 8.2:** Every free from `kfd_process_wq_release()` skips the
+block, because the leader’s `mm` is already NULL. `mem->range` is NULL
+in the steady state, so the skip is a no-op then. It is non-NULL while a
+userptr restore has faulted pages in and has not yet passed
+`confirm_valid_user_pages_locked()` (concurrent invalidation `-EAGAIN`,
+or validate failure). The worker retries every 1 ms
+(`AMDGPU_USERPTR_RESTORE_DELAY_MS`). Killing the process in that window,
+which is a normal job-cancel path, leaks the range. An unprivileged KFD
+client can do this.
+
+**Record:** [Trigger: process teardown while a userptr restore range is
+outstanding. Not every exit; every such exit leaks.]
+
+**Step 8.3:** Leaked object is `struct amdgpu_hmm_range` plus `hmm_pfns`
+(`unsigned long` per page). A 1 GiB userptr is about 2 MiB of pfn
+storage; larger mappings scale linearly. It is not a pinned-page leak
+and not an oops. The notifier pin on `mm_struct` is dropped later by GEM
+free.
+
+**Record:** [Failure: permanent kernel memory leak sized to the userptr.
+Severity HIGH for the leak, not CRITICAL (no crash or corruption).]
+
+**Step 8.4:** Benefit is real for KFD userptr workloads that exit or are
+killed during restore. Risk is one condition, same body, already
+serialized with the restore worker by `process_info->lock`.
+
+**Record:** [Benefit: stops a real teardown leak. Risk: very low. Favor
+backport.]
+
+## PHASE 9: SYNTHESIS
+
+**Step 9.1:** For: wrong condition on the standard teardown free path;
+verified `exit_mm()` clears `task->mm` before this work runs;
+`mem->range` is then leaked by `kfree(kgd_mem)`; fix is one line;
+reviewed by a KFD userptr developer and applied by the amdgpu
+maintainer; code and symbols exist here; clean apply. Against: no crash,
+no pinned-page leak in this tree (`mem->user_pages` does not exist;
+`hmm_range_fault` does not pin); leak only when a restore range is still
+published; notifier `mmgrab` is already released in
+`amdgpu_gem_object_free()`. Unresolved: full lore reply thread (403) and
+whether anyone nominated it for stable.
+
+**Step 9.2:**
+
+1. Obviously correct and tested? **PASS** — flag is set only for userptr
+   create; NULL range free is safe; reviewer sign-off. No separate
+   `Tested-by`.
+2. Fixes a real bug that affects users? **PASS** — teardown skips
+   `amdgpu_hmm_range_free()` whenever the owner mm is gone.
+3. Important? **PASS** — kernel memory leak proportional to the userptr,
+   on process kill/exit during restore. Not a crash.
+4. Small and contained? **PASS** — one condition, one function.
+5. No new features or APIs? **PASS**.
+6. Applies to this tree? **PASS** — v7.3.6 still has the old check and
+   the same body.
+
+**Step 9.3:** Not a device ID, quirk, DT, build, or docs fix.
+
+**Record:** [No exception category. It qualifies as a leak fix.]
+
+**Step 9.4:** Backport it to this tree. v7.3.6 contains the 2022 check
+and the HMM range object. Process-exit free runs only after `exit_mm()`
+has NULLed `usertask->mm`, so the cleanup that releases `mem->range`
+does not run. GEM destroy still unregisters the notifier; it does not
+free `mem->range`. The replacement test is the alloc flag set when the
+userptr BO is created.
+
+## Verification
+
+- [Phase 1] Parsed subject and tags from the commit message: Perry Yuan,
+  Reviewed-by Philip Yang, SOB Alex Deucher. No Fixes/Reported-by/Cc
+  stable.
+- [Phase 1] Body claims `get_usermm()` is `usertask->mm` and that
+  `kfd_process_wq_release()` runs after `exit_mm()`. Both checked in
+  tree.
+- [Phase 2] Diff is one condition in
+  `amdgpu_amdkfd_gpuvm_free_memory_of_gpu`. Local lines 1986–1990 still
+  call `amdgpu_ttm_tt_get_usermm()` around `amdgpu_hmm_unregister` /
+  `amdgpu_hmm_range_free`.
+- [Phase 2] `amdgpu_ttm_tt_get_usermm()` returns `gtt->usertask->mm`
+  (`amdgpu_ttm.c`). `usertask` is `current->group_leader` with a task
+  ref (`amdgpu_ttm_tt_set_userptr`).
+- [Phase 2] `exit_mm()` assigns `current->mm = NULL` before `mmput()`
+  (`kernel/exit.c`). `do_exit()` calls `exit_mm()` before
+  `exit_files()`.
+- [Phase 2] `kgd_mem` has `range` and `alloc_flags`, not `user_pages`
+  (`amdgpu_amdkfd.h`). `alloc_flags` is assigned only at create.
+- [Phase 2] `init_user_pages()` frees its local range and does not store
+  `mem->range`. `mem->range` is assigned only in
+  `update_invalid_user_pages()`, freed in
+  `confirm_valid_user_pages_locked()` or on get-pages failure.
+- [Phase 2] `amdgpu_hmm_range_free()` frees pfns and the struct; no
+  `put_page`. `mm/hmm.c` has no `pin_user_pages` / `get_page` in the
+  fault path.
+- [Phase 2] `amdgpu_gem_object_free()` always calls
+  `amdgpu_hmm_unregister()`. `mmu_interval_notifier_insert()` does
+  `mmgrab`; remove does `mmdrop`.
+- [Phase 2] `amdgpu_amdkfd_release_notify()` `kfree`s `bo->kfd_bo` with
+  no `range` free.
+- [Phase 2] Restore worker holds `process_info->lock` across the range
+  update; free deletes the BO from the list under that lock before
+  `range_free`.
+- [Phase 3] `git blame -L 1980,1995` → `f95f51a4c3357e` for the check.
+  `git merge-base --is-ancestor f95f51a4c3357e HEAD` succeeded.
+- [Phase 3] `git log -S 'amdgpu_ttm_tt_get_usermm(mem->bo->tbo.ttm)' --
+  drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c` shows introduction,
+  not a later replacement. `git log --oneline -25 -- <file>` shows no
+  equivalent fix.
+- [Phase 3] `git log --author='Perry Yuan'` and `--author='Philip Yang'`
+  on the amdgpu/KFD paths show both as active fix authors. No `Fixes:`
+  tag to follow.
+- [Phase 4] `b4 dig` not run: the patch is not in this checkout, so
+  there is no sha. Lore query returned 403. Mail-archive msg150483 is
+  the v1 posting (1 Sep 2026), same one-line diff, Reviewed-by Philip
+  Yang, no replies on that page.
+- [Phase 5] `git grep amdgpu_amdkfd_gpuvm_free_memory_of_gpu` callers:
+  ioctl and alloc-error paths in `kfd_chardev.c`, kernel-BO frees and
+  `kfd_process_device_free_bos()` in `kfd_process.c`. The last is called
+  from `kfd_process_wq_release()`, queued from the mmu-notifier free
+  path.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile
+  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. Old condition still present.
+- [Phase 8] Restore delay is 1 ms (`AMDGPU_USERPTR_RESTORE_DELAY_MS`).
+  Leak size is the pfn array, not pinned user pages.
+- UNVERIFIED: later lore replies or an explicit stable nomination (lore
+  fetch was 403; mail-archive page showed none). This did not decide the
+  verdict.
 
 **YES**
 
- fs/orangefs/inode.c | 21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/orangefs/inode.c b/fs/orangefs/inode.c
-index cd3273c88e030..c088a02e8215a 100644
---- a/fs/orangefs/inode.c
-+++ b/fs/orangefs/inode.c
-@@ -181,8 +181,27 @@ static int orangefs_writepages(struct address_space *mapping,
- {
- 	struct orangefs_writepages *ow;
- 	struct blk_plug plug;
--	int error;
-+	int error = 0;
- 	struct folio *folio = NULL;
-+	int maxpages;
-+
-+	maxpages = orangefs_bufmap_size_query() / PAGE_SIZE;
-+	if (maxpages < 1) {
-+		/*
-+		 * Probably the client is dead and there's no bufmap.
-+		 * Walk writeback_iter anyway so each dirty folio is unlocked
-+		 * and writeback is ended. wait_for_direct_io will fail; the
-+		 * data is not written.
-+		 */
-+		gossip_err("%s: maxpages < 1. \n", __func__);
-+		while ((folio = writeback_iter(mapping, wbc, folio, &error))) {
-+			error = orangefs_writepage_locked(folio, wbc);
-+			mapping_set_error(mapping, error);
-+			folio_unlock(folio);
-+			folio_end_writeback(folio);
-+		}
-+		return error;
-+	}
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
+index d5b676c6e711a..a6616447abc80 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
+@@ -1983,7 +1983,7 @@ int amdgpu_amdkfd_gpuvm_free_memory_of_gpu(
+ 		return ret;
  
- 	ow = kzalloc_obj(struct orangefs_writepages);
- 	if (!ow)
+ 	/* Cleanup user pages and MMU notifiers */
+-	if (amdgpu_ttm_tt_get_usermm(mem->bo->tbo.ttm)) {
++	if (mem->alloc_flags & KFD_IOC_ALLOC_MEM_FLAGS_USERPTR) {
+ 		amdgpu_hmm_unregister(mem->bo);
+ 		amdgpu_hmm_range_free(mem->range);
+ 		mem->range = NULL;
 -- 
 2.53.0
 
