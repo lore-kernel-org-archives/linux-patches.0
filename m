@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869950;
-	b=GA9WevrIUnyqLB4/2QsCooW9HnkTEzWXuwLoLZ/pVqJZII4zsTUdwbFr4CE0pfZu6SXz
-	 bccgU0bS+awzoe2FImZJu47mKT1Maf8Cap4BtdSQyNbM/rkn0SMHp/swBD7mGd/EJ6nwf
-	 oEsQazBrmwxZ1exxEhJRKsib0Y7BDfRuqMuT9GkrDfaf076FXPbxCUzKPeUGERG1mUmCy
-	 IMO0gkMBRTDu3bPVmz5jZXnMJeKeRV/Kwlbm7PUAzc4LsPzWJkS4kRySza5XOPOy1yFWP
-	 Mb2VGwkaI6rsgqwrOlDwtdkgo5iSEnp9J/psv9bGNB6RcqQAHsTkXYslJzr42qlxH/w==
+	t=1797869952;
+	b=SzBitti1v1f6aZWZGIQS4yOigI+145kO3T3jrygQumn8+kFyU+SOtphatfplR91IWn6k
+	 q4eVnzun+N75ErIf1Tldp4TRkZlDW4eUeBMAz3HtcIQtKMCvygc+tSMJtWJMs/D+yj9iW
+	 kMDK5O1hkNbv4Dke91Za3ZfjEFjXkdt5+yuIVE5oXoBxiPfpdAeW0JXYWIUu020ah2QRP
+	 kwVztb1statF6tDHWfzyDPGPE/ew1iuu326L6VtiF81yN8T1elswsKY9q0NHtxS3ZXvs7
+	 mot5hbISNvf9DI0o2MELix18LB3dsrGlaQfxGxcr6JA/zui4mr8LVQznfqYekHyL5qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869950;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869952;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=zBk5oEgvzAihZoLBJHGBb7xyRDZJkZPUfjgQzx0s4Y8=;
-	b=vauGa9cgE8lh/85/6/jK16ocV8sRExevhBCFiZehtBXNqfHAlQWzgZd0n5mhzWaUMCFD
-	 4U8WC4GtpD6EY16M/QqoyYtkbHdEsP+Nnhq4ek9NL3ae3GSM0b0A8F2qLfKn/nOljwkQH
-	 fDMiSPD9xow59/7UgiBTYLxQSQfi/ta3aInry8W83x8FvZtOxcQvNjvB8VpyP3MRT2U6u
-	 p5FYnSgwZfLCkrQrOrQadtAIcVRk8QoaX/wm6cDd1RfXaABISqVFXARrKRsZRkzdHsM7m
-	 GFfY1ZIgGj3/jiwQS700CSpH4UTBo7ULcCSnP+0F5/D7/McHB+AYcLpPzqnXppAGA/g==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=hCwLSv/Hy5n7uyU6yyCNdveCkElqXUg3mCe6G1psASw=;
+	b=fRlwCCeuEaaynJ3Z+saNqzcbML505iIkX3nh6EgiA/nWr3m1eeMQsOMIlF5h6g2YSn6P
+	 YsXmx+wDG2rUUgaXxWtw7aZOEXec3pj+yhrdwpCcksiGFv6eoMLZNmMo7D64OdmHfgCSm
+	 3R1VpqiowqLEjA9/zg1bmhPbYwZN+6bN3kyyEQ8eTD5RSsOKMNo9NyzIQ/UGNeh5a5A++
+	 O4YtwEWainpvlZ9Huwk/wPUOa/bFWk+HPkXAuOyAlg3yNxAZZSJaA+RPpcXzGccKg2DAW
+	 7M/T20p3jJUPakITnLtfbb1R5xIo8thWKYCWzRCmJ+PgkubTCxh3IWQfDqmCEGe2zGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fXZsmLXZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XLzb2L9O;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECD0D606A31A;
-	Mon, 21 Dec 2026 16:19:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B15F606A31A;
+	Mon, 21 Dec 2026 16:19:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fXZsmLXZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 599821F000D9;
-	Mon, 21 Dec 2026 16:19:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XLzb2L9O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEE261F000D9;
+	Mon, 21 Dec 2026 16:19:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869949;
-	bh=zBk5oEgvzAihZoLBJHGBb7xyRDZJkZPUfjgQzx0s4Y8=;
+	s=korg; t=1797869952;
+	bh=hCwLSv/Hy5n7uyU6yyCNdveCkElqXUg3mCe6G1psASw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fXZsmLXZtFhA6aaJiz4BGik/udX2HsqzChcpdqqVlLw4WDavTqv0+d5MrAUAaJHGl
-	 zSR/BG0EdUyiHnzM3hxzzSauf7d13Gzc9Sr5hoUsnozIXlIIPiasxo/EIGruaBK+GM
-	 bqEb762I6uKsgl0bItxe8UaAZwtXaLWysYx8uWOU=
+	b=XLzb2L9OAapleblCATM5XR8RCOqc9SwN8VGXww4CDFWZH5MBrY9ktjDSaiYaH3mHn
+	 Tyqq2UmZbogabME/MPqyjJKfS3dT9HYwJeWEQLj3vrPUbSfrm05275aEpFu+RN4fHc
+	 ln3fJmTetHFHDQnTBBdFexUKKLyRx0JlhOKr4ah8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Jason Xing <kerneljasonxing@gmail.com>,
-	Magnus Karlsson <magnus.karlsson@intel.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Ja Mozart <zhangtao.ma@rock-chips.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	Hans Zhang <18255117159@163.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 241/336] xsk: Annotate the lockless accesses of cached_need_wakeup
-Date: Mon, 21 Dec 2026 16:53:02 +0100
-Message-ID: <20261221155108.977217945@linuxfoundation.org>
+Subject: [PATCH 6.18 242/336] PCI: dwc: Fix uninitialized pre_pos in dw_pcie_remove_ext_capability()
+Date: Mon, 21 Dec 2026 16:53:03 +0100
+Message-ID: <20261221155109.000809966@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -64,202 +64,66 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Björn Töpel <bjorn@kernel.org>
+From: Ja Mozart <zhangtao.ma@rock-chips.com>
 
-[ Upstream commit 548a0565220f0d095aa203f03f0c84dd33f5cebc ]
+[ Upstream commit 9888b5f7401546695692cc1f5120385941c67e36 ]
 
-Drivers set and clear the need_wakeup flags of a buffer pool from
-their NAPI, while sendmsg, recvmsg and poll read them without a lock.
-Currently, the RX and TX flags share one byte, and all accesses are
-plain. RX and TX may run in different NAPIs, as on igb with separate
-RX and TX vectors. Then the helpers of one direction read the byte
-while the other changes it, and two updates at once could lose one.
+PCI_FIND_NEXT_EXT_CAP() stores the preceding capability position through a
+u16 pointer:
 
-KCSAN reports the race with igb in zero-copy mode:
+  *(u16 *)prev_ptr = __prev_pos;
 
-  BUG: KCSAN: data-race in xsk_clear_rx_need_wakeup / xsk_poll
+but dw_pcie_remove_ext_capability() declares pre_pos as int.  Only the low
+16 bits get initialized, the upper 16 bits keep whatever was on the stack,
+and that garbage is later used as a DBI register offset:
 
-  read-write to 0xffff0000ca569ba5 of 1 bytes by interrupt on cpu 0:
-   xsk_clear_rx_need_wakeup+0x6c/0x90
-   igb_clean_rx_irq_zc+0xac0/0xb28
-   igb_poll+0x7ac/0x20c8
-   __napi_poll+0x64/0x218
-   net_rx_action+0x2c4/0x670
+  pre_header = dw_pcie_readl_dbi(pci, pre_pos);
 
-  read to 0xffff0000ca569ba5 of 1 bytes by task 328 on cpu 2:
-   xsk_poll+0x14c/0x2e8
-   sock_poll+0x158/0x180
-   do_sys_poll+0x520/0x8a8
+which can read from an unmapped address and crash:
 
-  value changed: 0x03 -> 0x02
+  Unable to handle kernel paging request at virtual address ffff80009bd10148
+  ...
+  dw_pcie_read
+  dw_pcie_remove_ext_capability
+  rockchip_pcie_ep_init
+  dw_pcie_ep_init_registers
 
-Keep each direction in a field of its own, with a single writer, and
-access the fields with READ_ONCE() and WRITE_ONCE(). Poll reads each
-field once. The TX flag still starts set at bind, also in copy mode
-and for drivers that never clear it. The ring flags are still set
-before the cached flags, as before.
+Declare pre_pos (and cap_pos) as u16 so the whole variable is initialized
+by the macro, as already done in dw_pcie_remove_capability() for the
+standard capability path.
 
-Found with KCSAN on igb in QEMU, with a zero-copy socket whose FILL
-ring runs dry. Without this patch, a run gives 103 reports, or 257
-with RX and TX vectors on different CPUs. An AI review of v1 found the
-plain reads it left, which still give 3 reports there. With this patch
-there are none, and the AF_XDP selftests on igb and veth are
-unchanged. Not tested on hardware.
-
-Fixes: 77cd0d7b3f25 ("xsk: add support for need_wakeup flag in AF_XDP rings")
-Signed-off-by: Björn Töpel <bjorn@kernel.org>
-Reviewed-by: Jason Xing <kerneljasonxing@gmail.com>
-Acked-by: Magnus Karlsson <magnus.karlsson@intel.com>
-Link: https://patch.msgid.link/20261209062415.1395606-1-bjorn@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Fixes: 0183562f1e82 ("PCI: dwc: Add new APIs to remove standard and extended Capability")
+Signed-off-by: Ja Mozart <zhangtao.ma@rock-chips.com>
+Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
+Tested-by: Shawn Lin <shawn.lin@rock-chips.com>
+Reviewed-by: Shawn Lin <shawn.lin@rock-chips.com>
+Reviewed-by: Hans Zhang <18255117159@163.com>
+Link: https://patch.msgid.link/20261214025212.1113825-1-zhangtao.ma@rock-chips.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/xsk_buff_pool.h |  3 ++-
- net/xdp/xsk.c               | 27 +++++++++++++++------------
- net/xdp/xsk_buff_pool.c     |  2 +-
- 3 files changed, 18 insertions(+), 14 deletions(-)
+ drivers/pci/controller/dwc/pcie-designware.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/include/net/xsk_buff_pool.h b/include/net/xsk_buff_pool.h
-index 93b60d7294afb..63f7a710b99f3 100644
---- a/include/net/xsk_buff_pool.h
-+++ b/include/net/xsk_buff_pool.h
-@@ -85,7 +85,8 @@ struct xsk_buff_pool {
- 	u32 tx_zc_pending_descs;
- 	u32 xdp_zc_max_segs;
- 	u8 tx_metadata_len; /* inherited from umem */
--	u8 cached_need_wakeup;
-+	u8 cached_rx_need_wakeup;
-+	u8 cached_tx_need_wakeup;
- 	bool uses_need_wakeup;
- 	bool unaligned;
- 	bool tx_sw_csum;
-diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-index bd15e1176c92f..538df47c54245 100644
---- a/net/xdp/xsk.c
-+++ b/net/xdp/xsk.c
-@@ -51,11 +51,11 @@ static struct kmem_cache *xsk_tx_generic_cache;
+diff --git a/drivers/pci/controller/dwc/pcie-designware.c b/drivers/pci/controller/dwc/pcie-designware.c
+index f2e2dbae050b2..71fe184e2ae8b 100644
+--- a/drivers/pci/controller/dwc/pcie-designware.c
++++ b/drivers/pci/controller/dwc/pcie-designware.c
+@@ -260,7 +260,8 @@ EXPORT_SYMBOL_GPL(dw_pcie_remove_capability);
  
- void xsk_set_rx_need_wakeup(struct xsk_buff_pool *pool)
+ void dw_pcie_remove_ext_capability(struct dw_pcie *pci, u8 cap)
  {
--	if (pool->cached_need_wakeup & XDP_WAKEUP_RX)
-+	if (READ_ONCE(pool->cached_rx_need_wakeup))
- 		return;
+-	int cap_pos, next_pos, pre_pos;
++	u16 cap_pos, pre_pos;
++	int next_pos;
+ 	u32 pre_header, header;
  
- 	pool->fq->ring->flags |= XDP_RING_NEED_WAKEUP;
--	pool->cached_need_wakeup |= XDP_WAKEUP_RX;
-+	WRITE_ONCE(pool->cached_rx_need_wakeup, XDP_WAKEUP_RX);
- }
- EXPORT_SYMBOL(xsk_set_rx_need_wakeup);
- 
-@@ -63,7 +63,7 @@ void xsk_set_tx_need_wakeup(struct xsk_buff_pool *pool)
- {
- 	struct xdp_sock *xs;
- 
--	if (pool->cached_need_wakeup & XDP_WAKEUP_TX)
-+	if (READ_ONCE(pool->cached_tx_need_wakeup))
- 		return;
- 
- 	rcu_read_lock();
-@@ -72,17 +72,17 @@ void xsk_set_tx_need_wakeup(struct xsk_buff_pool *pool)
- 	}
- 	rcu_read_unlock();
- 
--	pool->cached_need_wakeup |= XDP_WAKEUP_TX;
-+	WRITE_ONCE(pool->cached_tx_need_wakeup, XDP_WAKEUP_TX);
- }
- EXPORT_SYMBOL(xsk_set_tx_need_wakeup);
- 
- void xsk_clear_rx_need_wakeup(struct xsk_buff_pool *pool)
- {
--	if (!(pool->cached_need_wakeup & XDP_WAKEUP_RX))
-+	if (!READ_ONCE(pool->cached_rx_need_wakeup))
- 		return;
- 
- 	pool->fq->ring->flags &= ~XDP_RING_NEED_WAKEUP;
--	pool->cached_need_wakeup &= ~XDP_WAKEUP_RX;
-+	WRITE_ONCE(pool->cached_rx_need_wakeup, 0);
- }
- EXPORT_SYMBOL(xsk_clear_rx_need_wakeup);
- 
-@@ -90,7 +90,7 @@ void xsk_clear_tx_need_wakeup(struct xsk_buff_pool *pool)
- {
- 	struct xdp_sock *xs;
- 
--	if (!(pool->cached_need_wakeup & XDP_WAKEUP_TX))
-+	if (!READ_ONCE(pool->cached_tx_need_wakeup))
- 		return;
- 
- 	rcu_read_lock();
-@@ -99,7 +99,7 @@ void xsk_clear_tx_need_wakeup(struct xsk_buff_pool *pool)
- 	}
- 	rcu_read_unlock();
- 
--	pool->cached_need_wakeup &= ~XDP_WAKEUP_TX;
-+	WRITE_ONCE(pool->cached_tx_need_wakeup, 0);
- }
- EXPORT_SYMBOL(xsk_clear_tx_need_wakeup);
- 
-@@ -1368,7 +1368,7 @@ static int __xsk_sendmsg(struct socket *sock, struct msghdr *m, size_t total_len
- 		return 0;
- 
- 	pool = xs->pool;
--	if (pool->cached_need_wakeup & XDP_WAKEUP_TX) {
-+	if (READ_ONCE(pool->cached_tx_need_wakeup)) {
- 		if (xs->zc)
- 			return xsk_wakeup(xs, XDP_WAKEUP_TX);
- 		return xsk_generic_xmit(sk);
-@@ -1408,7 +1408,7 @@ static int __xsk_recvmsg(struct socket *sock, struct msghdr *m, size_t len, int
- 	if (xsk_no_wakeup(sk))
- 		return 0;
- 
--	if (xs->pool->cached_need_wakeup & XDP_WAKEUP_RX && xs->zc)
-+	if (READ_ONCE(xs->pool->cached_rx_need_wakeup) && xs->zc)
- 		return xsk_wakeup(xs, XDP_WAKEUP_RX);
- 	return 0;
- }
-@@ -1431,6 +1431,7 @@ static __poll_t xsk_poll(struct file *file, struct socket *sock,
- 	struct sock *sk = sock->sk;
- 	struct xdp_sock *xs = xdp_sk(sk);
- 	struct xsk_buff_pool *pool;
-+	u8 need_wakeup;
- 
- 	sock_poll_wait(file, sock, wait);
- 
-@@ -1439,10 +1440,12 @@ static __poll_t xsk_poll(struct file *file, struct socket *sock,
- 		goto out;
- 
- 	pool = xs->pool;
-+	need_wakeup = READ_ONCE(pool->cached_rx_need_wakeup) |
-+		      READ_ONCE(pool->cached_tx_need_wakeup);
- 
--	if (pool->cached_need_wakeup) {
-+	if (need_wakeup) {
- 		if (xs->zc)
--			xsk_wakeup(xs, pool->cached_need_wakeup);
-+			xsk_wakeup(xs, need_wakeup);
- 		else if (xs->tx)
- 			/* Poll needs to drive Tx also in copy mode */
- 			xsk_generic_xmit(sk);
-diff --git a/net/xdp/xsk_buff_pool.c b/net/xdp/xsk_buff_pool.c
-index 930bf80caee0f..30b36fde95a00 100644
---- a/net/xdp/xsk_buff_pool.c
-+++ b/net/xdp/xsk_buff_pool.c
-@@ -208,7 +208,7 @@ int xp_assign_dev(struct xsk_buff_pool *pool,
- 	 * for supporting drivers that do not implement this
- 	 * feature. They will always have to call sendto() or poll().
- 	 */
--	pool->cached_need_wakeup = XDP_WAKEUP_TX;
-+	pool->cached_tx_need_wakeup = XDP_WAKEUP_TX;
- 
- 	dev_hold(netdev);
- 	/*
+ 	cap_pos = PCI_FIND_NEXT_EXT_CAP(dw_pcie_read_cfg, 0, cap, &pre_pos, pci);
 -- 
 2.53.0
 
