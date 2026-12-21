@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874672;
-	b=c7VS2XuLR1bS5MH+/GTve8eK3+HOXR7GG+JkDr4vtDaEge6v6uojLoPYr4LEcEq5Y4hE
-	 VdANoZjSDTnXRE7Q0V36t6W0OM1MXMe29fswv5ce8o2SvwBgj7ZbFw5BnuWcsii/SlQN+
-	 IF530iNr+oiy5BRnPKBJLqfZ790UOYn3yPtlROZY1OFjPixNZiLWMJKAKGRkm0ZPraWq3
-	 CSgauUCf6506VaO/NY2HSJCkTst+g2Do8rQd+h6ivIZ7FkKIpc4+hknhxmxR7It8I683b
-	 LOo1BfRlfrK6fjoOL1R7e1Oxk7K/tP8JHcDt8dokSY1thNPrLJenuhZE33GZwScMImQ==
+	t=1797874673;
+	b=YxEpnysN0nzj4IQCsFyvOB6HHlEBnfrNRuo9vUZ2O3/gn0H1BfV+usz6HWuxuZJOdFpx
+	 cDCjO41XqS7ecFOQYvDTCV7fD+LV9NslmKMV1FWl+Ub+tKZ9xoNvgW21mFLUzGM/XrF/o
+	 ftoG1OAhMyEEid/US0+IElJvL3Uh2VuM1epjcCVXiNTegdTykE7NcXqMfYC7Q/LxqbCi+
+	 4xaUqwHOtwgIU7YdFPwptkqjs/oafQRn0pDfZs00xIrRgFcV/w3AYDx1pzMObYPNLJQUB
+	 Yr+ZFOaQrb6ZVcOj4147UlHeVWhXIEAdVQ7ohRmC05v3N+KTLOfuMAUKqyUmUrhz6UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874672;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874673;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=KH4JvUpv7i3WdiO+PmFsYhelRlz5yENo7XruS/JZ89k=;
-	b=twfnP7HMhBsdzLP/d/qbbSAKtyCEH8Dw18vrDhsNp1XGsPV16nJww9AurlSBPKzg7Qv2
-	 YDPHyePl6NU4yt0LlPQ5hA9aVrbBdUcVJmOQDeUjlqdxPZEdSBZpPA1a/nfrC6yHGZpHl
-	 2HdTupBetT6D3ULMlH05RrpSuz2rlEwWTYVIpFI/D6MPvwUhZewAh0AD8PKUlXO+IjtRn
-	 16LfjqXNpKLHTQt/Y+btPskvsdsaaYXTCIgQlGhz4rcGJBvlLlIcahmLdEdAZkSr83vS6
-	 XFLHv8CTnmTOSdX7cTNpq8uIs+a10l5pe/ryhKIfFmroj9Pc6ZXYTG+1LhvvaCedSQg==
+	bh=MLsYFLUIj42ZfxEvBcEjpFirTeJu7cW0M4vXef0/5Lk=;
+	b=lj6IdRGRwOcD168y/NP5oI6jba3e+NHgpq47+YuGCNBmLIGV2Taa9jWlUrjgr1AfoHBL
+	 E55agLxbMtNGGh6YOGh16TknFbpD+GxKzyoZpP3yVEdjYr4nAjDPJsF9uXaAKFyHb/62U
+	 /MA9No9Ie9MACfWxBIYmm3xycA6Olhu1tDhRvMiJXlqvxCHbgqVRmFn9wYR3zn+j5fAU6
+	 QJTQeye6GJFYEYOfNCjFOCggKZQFsQRoVx0bLWhDnZX/BJBt3WTAKS02IwTm96uogYXYh
+	 s+ALi+8DbteOocTnugPsGu/yz6DWjYyBqCvtw1ro6YPNSW9byGCCa+A+UpLTPzhiTPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YRZeljqz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBAQSM6h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 439B8613B505;
-	Mon, 21 Dec 2026 17:37:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4EBA606A333;
+	Mon, 21 Dec 2026 17:37:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YRZeljqz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C933B1F000DD;
-	Mon, 21 Dec 2026 17:37:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBAQSM6h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 718721F000DD;
+	Mon, 21 Dec 2026 17:37:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874671;
-	bh=KH4JvUpv7i3WdiO+PmFsYhelRlz5yENo7XruS/JZ89k=;
+	s=k20260515; t=1797874673;
+	bh=MLsYFLUIj42ZfxEvBcEjpFirTeJu7cW0M4vXef0/5Lk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YRZeljqzsEP7nLILr1Vm+FpqHU/+fs/K9d9MTl2eH8PhtCac9kJv4T4msy6fFxMpi
-	 tCghsrL8iVJej53QUnVVs+r40tscpbuW4KvLXAjqPUesVU2/w9gaj8Iw+lIM9r4phF
-	 4YNg8biHdMLs+CtUJohDT/JlfC278YjQeTTYg1Rf454dDI71KAueWSYyQ/UCWKrP7f
-	 5qv7RAJ15NTl/3ALBHuuf8uAo7YxYTDRI/Dn2cY2NdK5kd1CDHe4L8RczBiJEYBy+z
-	 D7Shxlvmr5SCTRSrivWHNzaMxmG81+dF3PEUUVhYSdsl4f4nV+pab5na3AN3ACqA/B
-	 Ki+f45KwHSqkw==
+	b=DBAQSM6huPs2nN+7+ndgCW+8VJ3rcBXCb3Er+USFQHB9GJItszN2VUo5ZPHfcoqH9
+	 zOIi+ZyHs4H+/KdstxEIVbJrJYMQq+sI9IvYWEvslUJWKlkY1BEUCXbX9Sso3BMuIz
+	 PWmjtfkHAN7UWhWXFfFN7kHcNv1vzEXVGNHcDFzUwT4iF9ymAFwQmXQ1mFX9jMJg9O
+	 juUc5QwwrXU2ib843KGxw7I/+SG6CaBd+iXZaSBrOACTNDiaznr+Cpqi/W6f0alXMu
+	 ozp6l3MhTOCrFKLrCddCpuuqBA4ktSlefQZs6nRxgzSVCO3LIgaX20sgqbb4zpLj9l
+	 ONlh1sU8tQiag==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Quentin Strydom <qstrydom0@gmail.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+Cc: Zhang Heng <zhangheng@kylinos.cn>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	marcel@holtmann.org,
-	johan.hedberg@gmail.com,
-	luiz.dentz@gmail.com,
-	linux-bluetooth@vger.kernel.org,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] Bluetooth: btusb: add ASUS 0b05:1868 to QCA Rome quirks
-Date: Mon, 21 Dec 2026 12:01:53 -0500
-Message-ID: <20261221171316.1184659-798-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] ASoC: amd: yc: Add DMI quirk for MSI Alpha 17 C7VF
+Date: Mon, 21 Dec 2026 12:01:54 -0500
+Message-ID: <20261221171316.1184659-799-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,175 +72,169 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Quentin Strydom <qstrydom0@gmail.com>
+From: Zhang Heng <zhangheng@kylinos.cn>
 
-[ Upstream commit d54601f21faf1ab5728e98e2102c3f738be0c177 ]
+[ Upstream commit fcea06d4598ed7072dc201bd659a2f253a514fb6 ]
 
-The Bluetooth controller with USB ID 0b05:1868 found on ASUS
-systems uses a Qualcomm QCA Rome chipset, but is currently matched
-only by the generic Bluetooth USB entry.
+The DMIC does not work on the MSI Alpha 17 C7VF because the ACP6x
+machine driver lacks a matching DMI quirk. Add the DMI entry so the
+driver binds correctly and the DMIC is functional.
 
-Without BTUSB_QCA_ROME, the driver does not load the QCA rampatch and
-NVM firmware. BLE scanning also repeatedly reports:
-
-    Bluetooth: hci0: unexpected event for opcode 0x2005
-
-Mark the device as BTUSB_QCA_ROME with wideband speech support, in
-line with the other QCA Rome USB IDs.
-
-With the quirk applied, btusb loads:
-
-    qca/rampatch_usb_00000302.bin
-    qca/nvm_usb_00000302.bin
-
-and the unexpected LE Set Random Address completion events are no
-longer observed.
-
-Tested-on: ASUS USB 0b05:1868, QCA Rome 0x302
-
-Signed-off-by: Quentin Strydom <qstrydom0@gmail.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222112
+Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
+Link: https://patch.msgid.link/20261016124030.664895-1-zhangheng@kylinos.cn
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The analysis is done: the patch applies cleanly to 7.3.6, and the device
-ID it adds lands in code that is already in the tree. Writing up the
-result now.
+## Analysis: ASoC: amd: yc: Add DMI quirk for MSI Alpha 17 C7VF
+(upstream fcea06d4598ed)
 
-## Analysis: Bluetooth: btusb: add ASUS 0b05:1868 to QCA Rome quirks
+### Phase 1: Commit message
+- **1.1** Subsystem `ASoC: amd: yc`. Verb "Add". The patch adds a DMI
+  quirk so the internal digital microphone (DMIC) works on the MSI Alpha
+  17 C7VF.
+- **1.2** Tags:
+  - `Closes:` bugzilla.kernel.org #222112, a user-filed report.
+  - Author Zhang Heng (Kylin), with a Signed-off-by.
+  - Applied by Mark Brown, the ASoC maintainer.
+  - `Link:` to patch.msgid.
+  - No Fixes:, Reported-by:, Tested-by: or Cc: stable tags (missing
+    Fixes:/Cc: stable is expected for these candidates).
+- **1.3** Bug: the laptop's internal microphone does not work, because
+  the ACP6x machine driver only binds through a DMI match on this
+  machine. Symptom: no internal mic.
+- **1.4** This is a hardware quirk addition, not a hidden fix.
 
-**Phase 1: Commit message**
-- Record: Subsystem `Bluetooth: btusb`, verb "add", adds a USB ID to the
-  QCA Rome quirk list.
-- Record: Tags are the author's SoB (Quentin Strydom) and the
-  maintainer's SoB (Luiz Augusto von Dentz). There is also an informal
-  `Tested-on: ASUS USB 0b05:1868, QCA Rome 0x302` line. There are no
-  Reported-by, Link or Fixes tags.
-- Record: Without the quirk the controller binds only through the
-  generic btusb class entry. The QCA rampatch/NVM firmware never loads,
-  and BLE scanning keeps logging `unexpected event for opcode 0x2005`.
-  With the quirk, `qca/rampatch_usb_00000302.bin` and
-  `qca/nvm_usb_00000302.bin` load and the errors stop.
-- Record: Not a disguised fix. It is plainly a device-ID/quirk addition
-  that makes existing hardware work properly.
+### Phase 2: Diff
+- **2.1** One file, +7/-0, one new entry in the `yc_acp_quirk_table[]`
+  initializer.
+- **2.2** Before: `dmi_first_match()` finds nothing for this machine. If
+  ACPI does not set the driver data either, `acp6x_probe()` returns
+  -ENODEV. After: the entry sets `acp6x_card` as driver data and the
+  card registers.
+- **2.3** Category (h): DMI quirk table entry.
+- **2.4** The change is obviously correct. It is the same shape as the
+  dozens of entries around it, and the same as the sibling "Bravo 15
+  C7VF" entry. It only takes effect when both the board vendor and the
+  product name match. Regression risk is close to zero.
 
-**Phase 2: Diff**
-- Record: Two lines added to `quirks_table[]` in
-  `drivers/bluetooth/btusb_main.c`: `{ USB_DEVICE(0x0b05, 0x1868),
-  .driver_info = BTUSB_QCA_ROME | BTUSB_WIDEBAND_SPEECH }`. No code
-  logic changes.
-- Record: Before, the device matched the generic entry with no
-  driver_info, so no vendor setup ran. After, `btusb_probe()` finds the
-  quirk entry and installs `btusb_setup_qca`, `btusb_shutdown_qca`,
-  `btusb_qca_reset` and the ath3012 bdaddr hook, as it does for the ~20
-  other Rome IDs.
-- Record: Category is a hardware ID / quirk table entry. It is obviously
-  correct and touches nothing except this one VID:PID.
+### Phase 3: Git history
+- **3.1** The quirk table and probe logic have been in the tree since
+  v5.x. The neighbouring MSI entries come from c6dce23ec993f (Bravo 15
+  C7VF, v6.8) and 0e60d96616640 (Bravo 15 C7VE, in this tree).
+- **3.2** No Fixes: tag. This is a quirk addition.
+- **3.3** The file sees steady quirk additions, and many are already in
+  7.3.y (b2249e3dd6050, d0cb7a7b2a490, d395e1b62d969, …). The patch is
+  standalone.
+- **3.4** The same author also wrote the sibling quirks 5195b34346115
+  (Crosshair A17), 9080b18ad561a and dfab155ecc7b2. None of them is a
+  prerequisite.
+- **3.5** No dependencies. `git apply --check` of the upstream patch on
+  v7.3.6 succeeds cleanly. The context in the shown diff includes the
+  Crosshair A17 entry, which this tree lacks, but that is outside the
+  3-line patch context.
 
-**Phase 3: Git history**
-- Record: The commit is in linux-next as d54601f21faf1 and in bluetooth-
-  next as 949dedf5a511. It is not on this tree's mainline ref. It stands
-  alone, with no prerequisites and no series.
-- Record: The QCA Rome table and `BTUSB_QCA_ROME` handling
-  (`btusb_main.c:4417`) are present in this tree. Rome 3.2
-  (`0x00000302`) is in `qca_devices_table` (`btusb_main.c:3484`, blamed
-  to b40f58b973865, 2020), so the firmware path this ID needs is already
-  here.
-- Record: No other `0x0b05, 0x1868` entry exists in the tree. The ASUS
-  vendor-wide entry (`USB_VENDOR_AND_INTERFACE_INFO(0x0b05, 0xff, 0x01,
-  0x01)` → BCM_PATCHRAM) matches only vendor-class interfaces. The
-  commit says this device is matched only by the generic Bluetooth
-  entry, which is consistent with that vendor-class entry not applying.
+### Phase 4: Mailing list
+- **4.1** `b4 dig -a`: a single v1 posted on 2026-10-16. A b4-ty
+  "applied" reply from the maintainer was found. No NAKs were seen.
+- **4.2** Applied by Mark Brown, the ASoC maintainer.
+- **4.3** The bug is in bugzilla #222112. I did not fetch it
+  (UNVERIFIED), and the verdict does not depend on it.
+- **4.4/4.5** Standalone single patch. No stable-specific discussion was
+  checked.
 
-**Phase 4: Mailing list**
-- Record: `b4 dig` found a single v1 at
-  https://patch.msgid.link/20260928143655.22223-1-qstrydom0@gmail.com.
-  The BlueZ CI bot passed every check (checkpatch, build, sparse, LLVM,
-  32-bit, test runner). The patchwork bot confirms Luiz applied it to
-  bluetooth-next. There were no objections and no NAKs.
-- Record: A lore search for the device ID found no stable-specific
-  discussion.
+### Phase 5: Semantics
+- **5.1–5.4** `acp6x_probe()` calls
+  `dmi_first_match(yc_acp_quirk_table)` (line 979). If it gets a match,
+  it sets driver data and calls `devm_snd_soc_register_card()`. If not,
+  and ACPI did not provide a card, it returns -ENODEV. This runs once at
+  platform device probe.
+- **5.5** There is no existing "Alpha" entry, so no substring match
+  already covers this machine. The same pattern is used for many other
+  MSI Ryzen 7000-series laptops.
 
-**Phase 5: Code semantics**
-- Record: The entry is used only through `usb_match_id(intf,
-  quirks_table)` in `btusb_probe()` when the matched `btusb_table` entry
-  has no driver_info. Its effect is limited to devices with VID:PID
-  0b05:1868.
+### Phase 6: Local tree
+- **6.1** The tree is v7.3.6. The table and probe code are present.
+- **6.2** The patch applies cleanly (verified).
+- **6.3** The quirk is not already here.
 
-**Phase 6: Local tree (v7.3.6)**
-- Record: `git apply --check` of d54601f21faf1 on v7.3.6 succeeds; the
-  patch applies cleanly. All the infrastructure it relies on is present.
+### Phase 7: Subsystem
+The AMD ACP6x (Yellow Carp/Rembrandt) audio machine driver is a
+peripheral, laptop-specific driver. It is under active maintenance,
+mostly through quirk additions.
 
-**Phase 7: Subsystem**
-- Record: Bluetooth USB driver. This is IMPORTANT-tier, widely used on
-  laptops. Quirk-ID additions to btusb go to stable routinely.
+### Phase 8: Impact and risk
+- **Affected users:** owners of the MSI Alpha 17 C7VF.
+- **Trigger:** every boot on that laptop.
+- **Failure:** the internal mic does not work at all. That is a
+  functional hardware failure with medium severity.
+- **Benefit:** high for the affected users.
+- **Risk:** essentially zero. The change is a 7-line data-only table
+  entry matched on an exact vendor and product name.
 
-**Phase 8: Impact and risk**
-- Record: Affects owners of ASUS systems with this QCA Rome module. On
-  their machines the controller runs without its rampatch/NVM firmware,
-  and LE scanning misbehaves with repeated unexpected-event errors.
-- Record: The risk is close to zero. It is two lines of table data, the
-  flags match every sibling Rome entry, and it cannot affect any other
-  device.
-
-**Phase 9: Synthesis**
-- For backporting: a textbook device-ID/quirk addition to an existing
-  driver. It is tested on the real hardware, applied by the subsystem
-  maintainer, passed CI, and applies cleanly.
-- Against: none.
-- Stable rules check:
+### Phase 9: Synthesis
+- **For:** this is a standard hardware quirk (an exception category), it
+  has a user bug report, the maintainer applied it, it applies cleanly,
+  and similar entries are routinely backported to 7.3.y.
+- **Against:** none.
+- **Stable rules:**
   1. Obviously correct: PASS.
-  2. Fixes a real bug: PASS (firmware not loaded, BLE errors).
-  3. Important: PASS under the hardware-quirk exception.
-  4. Small: PASS (+2 lines).
+  2. Real bug: PASS (bugzilla report).
+  3. Important: PASS, under the hardware-quirk exception (a broken mic).
+  4. Small: PASS (+7 lines).
   5. No new API: PASS.
-  6. Applies to this tree: PASS (clean).
-- Exception category: device ID / hardware quirk for an existing driver.
+  6. Applies: PASS.
 
-**Verification:**
-- [Phase 1] Read the full commit message of d54601f21faf1 in linux-
-  next/master. Tags are two SoBs plus the `Tested-on:` line.
-- [Phase 2] Diff: 2 insertions in `quirks_table[]`,
-  `drivers/bluetooth/btusb_main.c`.
-- [Phase 3] `grep` of the local tree: the QCA ROME table starts at line
-  271. `BTUSB_QCA_ROME` setup is at line 4417 and the `quirks_table`
-  match in probe at line 4207. Rome 3.2 `0x00000302` is in
-  `qca_devices_table`.
-- [Phase 3] `git blame`: the Rome 3.2 table entry dates from
-  b40f58b973865 (2020).
-- [Phase 3] No existing `0x0b05, 0x1868` entry in the tree.
-- [Phase 4] `b4 dig -c`/`-a`/`-m`: single v1. The CI bot reports all
-  PASS, and the patchwork bot confirms it was applied by Luiz to
-  bluetooth-next (949dedf5a511).
-- [Phase 4] `lei q` for the "0b05:1868" string returned no hits, so no
-  prior stable discussion was found.
-- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check` of the
-  upstream patch succeeds.
-- UNVERIFIED: that the 0x302 rampatch/NVM firmware files ship in linux-
-  firmware (this is the standard Rome 3.2 firmware, and the commit says
-  it loads them). Also unverified: the device's USB interface class,
-  which the commit asserts.
+### Verification
+- [Phase 1] Read the upstream commit fcea06d4598ed. Tags are Closes:
+  bugzilla 222112 and the SoBs of Zhang Heng and Mark Brown.
+- [Phase 2] The diff adds one DMI entry to `yc_acp_quirk_table`, +7
+  lines.
+- [Phase 3] `git blame` shows the adjacent MSI entries come from
+  c6dce23ec993f (v6.8) and 0e60d96616640 (in tree). `git log` shows
+  frequent quirk additions to this file in 7.3.y.
+- [Phase 3] 5195b34346115 and cadc502ad7ec4 are not in the tree, and
+  neither is needed.
+- [Phase 4] `b4 dig -c fcea06d4598ed -a` found a single v1 with a b4-ty
+  applied reply.
+- [Phase 5] Read `acp6x_probe()`. The DMI match decides whether the card
+  registers when ACPI does not provide it.
+- [Phase 5] `grep` finds no existing "Alpha" or matching entry in the
+  table.
+- [Phase 6] `git describe` gives v7.3.6. `git apply --check` of the
+  upstream patch: clean.
+- UNVERIFIED: the contents of bugzilla #222112 (not fetched).
+
+This is a trivial, data-only DMI quirk that makes the internal mic work
+on an existing laptop supported by an existing driver. It falls in the
+hardware-quirk exception and applies cleanly to this tree.
 
 **YES**
 
- drivers/bluetooth/btusb_main.c | 2 ++
- 1 file changed, 2 insertions(+)
+ sound/soc/amd/yc/acp6x-mach.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
-index afd883ebd9c2e..7c0362246c46d 100644
---- a/drivers/bluetooth/btusb_main.c
-+++ b/drivers/bluetooth/btusb_main.c
-@@ -269,6 +269,8 @@ static const struct usb_device_id quirks_table[] = {
- 	{ USB_DEVICE(0x0489, 0xe03c), .driver_info = BTUSB_ATH3012 },
- 
- 	/* QCA ROME chipset */
-+	{ USB_DEVICE(0x0b05, 0x1868), .driver_info = BTUSB_QCA_ROME |
-+						     BTUSB_WIDEBAND_SPEECH },
- 	{ USB_DEVICE(0x0cf3, 0x535b), .driver_info = BTUSB_QCA_ROME |
- 						     BTUSB_WIDEBAND_SPEECH },
- 	{ USB_DEVICE(0x0cf3, 0xe007), .driver_info = BTUSB_QCA_ROME |
+diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
+index 81124d0a0e5aa..4a5a05877ce67 100644
+--- a/sound/soc/amd/yc/acp6x-mach.c
++++ b/sound/soc/amd/yc/acp6x-mach.c
+@@ -535,6 +535,13 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "Bravo 15 C7VF"),
+ 		}
+ 	},
++	{
++		.driver_data = &acp6x_card,
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "Micro-Star International Co., Ltd."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Alpha 17 C7VF"),
++		}
++	},
+ 	{
+ 		.driver_data = &acp6x_card,
+ 		.matches = {
 -- 
 2.53.0
 
