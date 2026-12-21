@@ -1,58 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874019;
-	b=wxoImbzje3HKhKLjT+OrjVS0q6v2PMHtrVQbtlKsSgfDmZbmLPgbiPu9YTViiT23kUHh
-	 1O3kH9V6zW3NzOFqXyYDlqLJexLjkHZT5X0V2ivODr5rU3nLqhe5GtjTvY2iKHFi87n/e
-	 nXPbYxHqvpWfCl44ltMWqUlhFVE4Yp/6U2GljX4dk0lQoN/PW/G0b4oOVOCp2yX7YJ1hd
-	 sbbJ7A4bSyoGmag3ltjYmwyEMNoNphJZvMYsCE/fXCCEjz6hK3iOCNuw/a2mfrxgg1lYV
-	 HWlimtBMKwi9Ieq1Xds5cHIx8nwDUML4IhVkaDFb2H8Ib2dwpk9vj6tqeTkr5eASsyg==
+	t=1797874022;
+	b=B0a4yXGk/dzMu0bkzxioOJuNE/CL3yn5M0eYHBnKc2a9SMbTGHdGyuzARj5NdfiEoCtR
+	 /OoAdcZVeHcOCK4Iih91UuDAteGzQAsUs4+noWXyqMCadk/9+jQ16A4w3HP+HuCuFJzmb
+	 btqB/r5W3P48GDEQ7wkqDV3A7/8ZZzXuK7lMurwxcx+WUKlYXbbml21xONwxh3eVeIacP
+	 26NV+qzuyiHGoKCXgZTmhrmc/lE5gtTZwneDMHy/9SqzGTOwgJUL9l81CVYt49HQ56WQC
+	 cpiTgfdpYivFU4BhKIQRv1dJ8RL9fJTqPR3W5PNZF/SBlDAbGEKHf2/XyY15nmP2H9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874019;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874022;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=jQd357KEgM1n+aVBdHAOe0SkfP0uvmvXU1t6S48smMo=;
-	b=ZXdbiopUQYcim7u75ZFgrNRUgkVf043pJynBijWniL/6IQVGjzGkHmQId1DaztF+EvFX
-	 QW0ET5We1C4C+EBBiuFvpUI6n0dtgaxeZ0LhgBZeTlcc+TNrQWAL+9O7179BaaTi7ElOu
-	 9P4oGV5aD4fVX7masXweDt77UiWabhpMG5nwnYH3fo/Cspny9xGakf5NS1cJf+HghYOTn
-	 VAQEvUxJaAPXGqv5w+fZOSYRfdrrM6g7GXS3YCkTpGTA8LuJectQp4Da9HJtzkePOtP0H
-	 8AbxOoPE6f0umlVNh/N68/dgKFWEWvXpAQcjuSCs1QU7E4Jpobv3Y23/0+Dcb/ZZOuA==
+	bh=sO1+DB2GIRrCfSymmv2s1peR24fwXQ1n90A7mCYq6aU=;
+	b=n+EdQct2HxafsPO+TKtoqoVOLqMlOaUd8zLokUKfSNHdxcXMCW5nZb6ZYWBbhec+Y2K2
+	 1U5kYHM9Kia6q5CQ2pyPePHHwuWU6AfhxgE4sGZJagtn5rMWL3fK4ZNWA1uCamNhM9ETe
+	 iWF3RKnoYmSCf2+9t5zgLMAOdUjaJua4FD5iyTX3zzDRG38W0MvJUfSdJj/alaPLLzcmN
+	 iOn2u8kvsGcoJdqHTur9esDBrPY21PAXMZv2lEHwNKUOy5n3CetL1+hWwHSrc7zW1BLo/
+	 DJtMSzSrUn327k7qum19Hv5r29hYH4Y6jOFyDYINOWs7PsOWA5gA/fwQqOKioAAPTFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="h2dWu/qd";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eyBo6bFE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87B746075AF0;
-	Mon, 21 Dec 2026 17:26:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07C3D608DAB4;
+	Mon, 21 Dec 2026 17:27:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h2dWu/qd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 618621F000E4;
-	Mon, 21 Dec 2026 17:26:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eyBo6bFE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 630DD1F000DD;
+	Mon, 21 Dec 2026 17:27:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874019;
-	bh=jQd357KEgM1n+aVBdHAOe0SkfP0uvmvXU1t6S48smMo=;
+	s=k20260515; t=1797874021;
+	bh=sO1+DB2GIRrCfSymmv2s1peR24fwXQ1n90A7mCYq6aU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=h2dWu/qdFxHTi8krU9zbCbMa5gIiJ0M7e+7yUgUKZjvsbANL9E3yhMrlmWGf+lxVb
-	 u4mTpZC1fAROasAE4XK5C+qKhfWihfGPKpe/7ZzW7qT3Z1TBruMTZsh/i6u4Sr+ns6
-	 KC3xo2yJGUScqbGao8b5dpl+Lirajb4WTEaewg9ytd+YFLT9vsIX3A0aW9koi7CqjG
-	 pvvJCglAJe6MQTCv+yXKwmInvuBv2B2IkKq2FI/3kI0jxInsPaOaJq+EpUyp8h6Rgy
-	 STJoO1BNrUqUybhN0DCag/zSkJyIxPcALvKSdudHKnrmLsUSWvz0PmfqWQSvY+rwza
-	 gegwLc4+O8/sA==
+	b=eyBo6bFEV6afT7GvIEXz6XplVxqGK/wZ1GGv70sVzQjUArW4tr6HCUzML9lw55OH+
+	 F2qdJ0tvcWBgIo9XEfqCXl52hgCHKegxGuFCBAeyEIFAeNasksbSvqZJPy9HRPopqE
+	 xkNiSys3TDqIkhzRwGv8y6hiJ8Ysf2L8E4F2bmJabpfA+pcywnpVxBLunupDKm78og
+	 kQGXm/v4roL5ZLDwiM4gid1W/+xHm8QzNHNSCxB6sLBHBeEXKceYJsa7s0G/cJu0l2
+	 RQ6upsL1oIZlBYNRLVtgHctd9EWFx7WxgFy2JM0xjN4cvDRHU3sqpfRv+Gys9k1/6H
+	 qMMMnQLuAN3WQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sascha Hauer <s.hauer@pengutronix.de>,
-	Dmitry Osipenko <dmitry.osipenko@collabora.com>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
+Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Rob Clark <robin.clark@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	mchehab@kernel.org,
-	linux-media@vger.kernel.org,
+	robdclark@gmail.com,
+	quic_abhinavk@quicinc.com,
+	dmitry.baryshkov@linaro.org,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] media: synopsys: hdmirx: stop logging a missing signal at error level
-Date: Mon, 21 Dec 2026 11:55:50 -0500
-Message-ID: <20261221171316.1184659-435-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] drm/msm/a5xx: Add hangcheck progress detection
+Date: Mon, 21 Dec 2026 11:55:51 -0500
+Message-ID: <20261221171316.1184659-436-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,332 +76,407 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Sascha Hauer <s.hauer@pengutronix.de>
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-[ Upstream commit 760e3b055c501ba3b99626846851339d88558b6a ]
+[ Upstream commit 65222fbe88896d7999b6c7dd779ecb52889ffd66 ]
 
-hdmirx_query_dv_timings() refuses with -ENOLINK while the source is not
-driving the connector's +5V line and with -ENOLCK while the receiver has
-not locked, and prints both at v4l2_err level. Neither is a driver error.
-They are the two states a receiver sits in whenever nothing is plugged
-in, and the way userspace waits for a source is to poll until they clear,
-so an application doing the expected thing fills the kernel log.
+A5xx has no progress callback, so any submit still running when the
+hangcheck timer expires is declared hung, and long compute dispatches
+such as KHR-GLES31.core.compute_shader.simple-compute-shared_context are
+reset on A530 while still making progress.
 
-Both states are now reported through VIDIOC_ENUMINPUT as
-V4L2_IN_ST_NO_POWER and V4L2_IN_ST_NO_SIGNAL, from the same two helpers,
-so the prints no longer carry anything userspace cannot ask for. Drop
-them to v4l2_dbg level 1, where the other non-error outcome of this
-function, timings out of range, already is.
+Comparing the CP IB1/IB2 state, as a3xx and a6xx do, is not enough: during
+a long dispatch the CP has fetched the whole IB and waits in one packet.
+Also count ALU working cycles on SP performance counter 0, which Mesa
+leaves to the kernel (and the kernel hasn't been using up to now).
 
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Sascha Hauer <s.hauer@pengutronix.de>
-Reviewed-by: Dmitry Osipenko <dmitry.osipenko@collabora.com>
-Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+Assisted-by: LLM
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Patchwork: https://patchwork.freedesktop.org/patch/757302/
+Message-ID: <20260930-adreno-progress-v2-3-3882f0fcd7b4@oss.qualcomm.com>
+Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `760e3b055c50` to the checked-out **Linux v7.3.6** tree. An
-application waiting for HDMI input can generate one kernel error per
-timing query while the cable is absent or the receiver is acquiring
-lock. The two-line change suppresses those routine messages by default,
-retains them at debug level 1, and preserves both documented ioctl
-results. It applies cleanly without the adjacent input-status patch.
-[Local timing-query handler](/home/sasha/linux-
-cve/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c:496) · [V4L2
-ioctl contract](/home/sasha/linux-cve/Documentation/userspace-
-api/media/v4l/vidioc-query-dv-timings.rst:57)
+**Backport `65222fbe88896` to the checked-out v7.3.6 tree
+(`1a0388846138`).** A valid compute dispatch can keep the A530 shaders
+busy while its completion fence and command-processor position stay
+unchanged. The local driver treats that condition as a GPU lockup.
+Recovery can reset the GPU and retire the unfinished submission. The
+patch gives that work more time while preserving the existing three-
+retry limit for a genuine hang. [Local hangcheck](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/msm_gpu.c:639) · [Recovery
+path](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.c:539) · [A530
+report](https://patchwork.freedesktop.org/patch/757302/)
+
+The patch applied without adjustment and the patched A5xx object
+compiled for arm64. I also tested the callback and retry logic with
+controlled register samples. The remaining validation gap is an A530
+hardware run of the named test after the fix.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `media: synopsys: hdmirx`. Action `stop
-logging`. The intent is to lower the severity of two expected receiver
-states. |
-| 1.2 Tags | `Assisted-by: Claude:claude-opus-5` · `Signed-off-by:
-Sascha Hauer <s.hauer@pengutronix.de>` · `Reviewed-by: Dmitry Osipenko
-<dmitry.osipenko@collabora.com>` · `Signed-off-by: Hans Verkuil
-<hverkuil+cisco@kernel.org>`. These are all four trailers. |
-| 1.3 Body | The author describes repeated timing queries filling the
-kernel log while userspace waits for a source. The driver correctly
-returns `-ENOLINK` for absent source power and `-ENOLCK` for lack of
-lock. The unconditional error print on each return causes the problem.
-The message gives no affected version or crash trace. |
-| 1.4 Hidden fix | The operational effect is explicit. Repeated queries
-produce repeated error records during normal use. |
+| 1.1 | **`drm/msm/a5xx` · `Add`**. Supply the progress callback that
+the MSM watchdog uses to distinguish ongoing GPU work from a lockup. |
+| 1.2 | The complete trailers are `Assisted-by: LLM`, `Signed-off-by:
+Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>`, `Patchwork:
+https://patchwork.freedesktop.org/patch/757302/`, `Message-ID:
+<20260930-adreno-progress-v2-3-3882f0fcd7b4@oss.qualcomm.com>`, and
+`Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>`. There is no
+reporter, tester, reviewer, acknowledgment, `Fixes`, `Link`, or stable
+Cc trailer. |
+| 1.3 | The author identifies a specific failure on A530 in `KHR-
+GLES31.core.compute_shader.simple-compute-shared_context`. The command
+processor has fetched the indirect buffer and waits in one packet while
+the shaders execute. A fence or command-position check alone misses that
+work. The message gives no affected kernel version, stack trace, or
+post-fix test result. [Original
+submission](https://patchwork.freedesktop.org/patch/757302/) |
+| 1.4 | This is a correctness fix despite the verb “Add.” The missing
+callback has an observable consequence on an existing workload, and the
+local recovery path confirms how that submission can be lost. |
 
 ### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file,
-`drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c`, with two
-insertions and two deletions in `hdmirx_query_dv_timings()`. |
-| 2.2 Behavior | In the single hunk, the no-link branch changes its
-print to `v4l2_dbg(1, debug, …)` and returns `-ENOLINK`. The no-lock
-branch makes the same change and returns `-ENOLCK`. |
-| 2.3 Mechanism | `v4l2_err` emits `KERN_ERR` on every call.
-`v4l2_dbg(1, …)` emits `KERN_DEBUG` when `debug >= 1`. The driver's
-`debug` parameter defaults to zero. [Logging macros](/home/sasha/linux-
-cve/include/media/v4l2-common.h:57) · [Driver
-parameter](/home/sasha/linux-
-cve/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c:53) |
-| 2.4 Quality | The edit is confined to the two logging calls. The
-diagnostic trade-off is that operators must enable driver debugging to
-see these messages in the log. Applications still receive the precise
-reason on every query. |
+| 2.1 | `drivers/gpu/drm/msm/adreno/a5xx_gpu.c` gains 27 lines and
+`a5xx_gpu.h` gains 2. There are no removals. The four hunks touch one
+existing function, add one function, register it in the operations
+table, and extend one private structure. |
+| 2.2 | **Initialization:** `a5xx_hw_init()` programs shader processor
+counter 0 (SP0) to count ALU working cycles. **Timer sampling:** the new
+`a5xx_progress()` reads the two indirect-buffer bases, their remaining
+sizes, and SP0. It compares them with the previous samples and saves the
+new values. **Dispatch:** `a5xx_gpu_funcs.base.progress` supplies the
+callback to the existing watchdog. **Storage:** `struct a5xx_gpu` gains
+`last_alu_cycles`; the command-processor sample already has per-ring
+storage. |
+| 2.3 | **Watchdog logic error.** An unchanged completion fence with
+work outstanding currently suffices to queue recovery on A5xx. With the
+fix, movement in either the command stream or the shader counter permits
+another interval, subject to the retry cap. [Local decision
+point](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.c:654) |
+| 2.4 | The implementation is small and uses the registers defined for
+A5xx. Mesa reserves SP0, including in its older A5xx counter table. The
+material risk is that shader activity can also occur in a job that will
+never finish. The common watchdog limits the resulting delay. [A5xx
+register definitions](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/registers/adreno/a5xx.xml:1269) · [Mesa counter
+table](https://gitlab.freedesktop.org/mesa/mesa/-/blob/mesa-
+24.3.0/src/freedreno/perfcntrs/fd5_perfcntr.c#L329) |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | Both prints came from `7b59b132ad439`, which introduced
-the HDMI input driver. Ancestry checks place it outside v6.14, in
-v6.15-rc1 and v6.15, and in local `HEAD`. Its first mainline release was
-v6.15. |
-| 3.2 Fixes target | The candidate has no `Fixes:` trailer. Inspection
-of the introducing commit independently confirmed both original print-
-and-return pairs. |
-| 3.3 File history | Recent local changes include `d054be8f78605` for
-pixel-clock calculation and `ecb28e53fe854` for the 5 V detection IRQ.
-Both error prints survive those changes. Upstream, `d029dfa8170b5`
-immediately precedes the candidate and adds `VIDIOC_ENUMINPUT` status
-reporting. |
-| 3.4 Author | The path-limited author search found this candidate by
-Sascha Hauer in upstream Synopsys driver history. Hauer also signed off
-the companion status patch. `MAINTAINERS` lists reviewer Dmitry Osipenko
-as the HDMI RX driver maintainer. [Maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:26545) |
-| 3.5 Dependencies | `d029dfa8170b5` supplies the status flags mentioned
-in the commit message. Its changes are confined to
-`hdmirx_enum_input()`. The candidate uses the existing debug parameter
-and macros, and its two return codes already convey both states on
-v7.3.6. |
+| 3.1 | `b5f103ab98c77` introduced A5xx support. At that revision the
+common watchdog already recovered on a stationary outstanding fence. The
+driver first appeared in v4.10, whose device table includes A530. Blame
+attributes the current missing-callback fallback to `d73b1d02de085`,
+which introduced optional progress detection in v6.2. The later
+operations-table move, `491fadb2b818e`, did not introduce the failure. |
+| 3.2 | There is no `Fixes:` target. I checked the original driver and
+watchdog history directly. `d73b1d02de085` explicitly records that an
+earlier A5xx implementation was dropped over concerns about command-
+processor buffering. Its tested-by trailer applies to that earlier
+framework change. |
+| 3.3 | Recent local A5xx history includes `20f4f677801cc`, which guards
+GPMU register reads. Upstream, this candidate is patch 3/3 alongside
+`a43726b835b2b` for A2xx and `2c6eb25fecd71` for A3xx. Each sibling
+changes only its own GPU source file. |
+| 3.4 | Dmitry Baryshkov is a regular Adreno contributor, including the
+local A5xx GPMU fix and the two sibling progress callbacks. The checkout
+lists Rob Clark, the final signatory, as Adreno GPU maintainer.
+[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:8278) |
+| 3.5 | The common callback, `struct msm_cp_state`, per-ring snapshot,
+bounded retries, MMIO helpers, and A5xx register definitions are present
+in v7.3.6. The candidate builds independently of the A2xx and A3xx
+changes. |
 
 ### Phase 4 — Mailing-list evidence
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and review | `b4 dig` matched the exact patch ID to v1,
-patch 3/3, posted September 21, 2026. The revision search found only v1.
-Osipenko replied with `Reviewed-by` on September 22. The retrieved
-thread contains no objection or requested revision to patch 3.
-[Submission](https://lore.kernel.org/linux-media/20260921-hdmirx-
-fixes-v1-3-495be0beaf93@pengutronix.de/) ·
-[Review](https://lore.kernel.org/linux-
-media/b636eebe-552c-404d-8cea-3ae2d29ce4b8@collabora.com/) |
-| 4.2 Recipients | The submission went to Dmitry Osipenko, Mauro
-Carvalho Chehab, Shreeya Patel, Hans Verkuil, and Dingxian Wen. Copies
-went to `linux-media`, `kernel@collabora.com`, `linux-kernel`, and
-Sascha Hauer. |
-| 4.3 Report | The cover letter says the problems were found during
-RK3588 board bring-up and specifically describes polling filling the
-log. The thread gives no affected-user count or independent hardware
-test result for patch 3. [Cover letter](https://lore.kernel.org/linux-
-media/20260921-hdmirx-fixes-v1-0-495be0beaf93@pengutronix.de/) |
-| 4.4 Series | Patch 1 fixes pixel-clock calculation. Patch 2 exposes
-cable and lock status through `VIDIOC_ENUMINPUT`. The author grouped
-patches 2 and 3 together. The standalone application and callback tests
-below establish that patch 3 delivers its logging fix on this tree
-independently. |
-| 4.5 Stable discussion | The retrieved thread explicitly nominates
-patch 1 for stable. It contains no such request or objection for patch
-3. A separate stable-list discussion remains unverified because the
-archive searches returned HTTP errors. |
+| 4.1 | `b4 dig` matched the submission by patch ID. I found v1 and v2.
+The A5xx diff has the same patch ID in both and in the commit. No A5xx
+NAK, requested change, or stable nomination appeared in the retrieved
+thread. [v1 submission](https://lore.kernel.org/r/20260927-adreno-
+progress-v1-2-f0bbbd6a4ac7@oss.qualcomm.com) · [v2
+discussion](https://patchwork.freedesktop.org/patch/757302/) |
+| 4.2 | `b4 dig -w` confirmed that Rob Clark and listed Adreno reviewers
+Sean Paul, Konrad Dybcio, and Akhil P Oommen received the patch, along
+with `linux-arm-msm`, `dri-devel`, `freedreno`, and `linux-kernel`. The
+commit records Clark’s sign-off. Recipient status alone supplies no
+review or testing endorsement. |
+| 4.3 | The A530 evidence comes from the author’s named workload.
+Searching for the workload and A530 returned the two patch revisions.
+One other person, Nickolay Goppen, reported continuing SDM660 hangs and
+said he thought they were unrelated. The author directed that issue to
+Mesa and identified a separate GPMU fix. The exchange supplies no
+independent post-fix A530 result or affected-user count. [Discussion](ht
+tps://patchwork.freedesktop.org/patch/757302/#comment_1398303) ·
+[Separate GPMU fix](https://patchwork.freedesktop.org/series/174541/) |
+| 4.4 | The v2 cover letter identifies the series change as adding an
+A2xx patch. The identical A5xx patch IDs and disjoint sibling diffs
+confirm that patch 3 can be taken alone. [v2 cover
+letter](https://lore.kernel.org/r/20260930-adreno-
+progress-v2-0-3882f0fcd7b4@oss.qualcomm.com) |
+| 4.5 | Direct stable-archive queries returned HTTP 403. A stable-list
+mirror returned the older generic watchdog patch, and a second archive
+returned no exact-subject match. I found no candidate-specific technical
+objection or nomination in those results. Archive coverage is
+incomplete. [Stable archive mirror
+search](https://yhbt.net/lore/stable/?q=a5xx+hangcheck) |
 
-### Phase 5 — Code semantics
+### Phase 5 — Call paths and semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 Changed function | `hdmirx_query_dv_timings()` is the sole
-modified function. |
-| 5.2 Caller | The driver registers it as `.vidioc_query_dv_timings`.
-The V4L2 ioctl table dispatches `VIDIOC_QUERY_DV_TIMINGS` to that
-callback in the calling process. [Driver
-registration](/home/sasha/linux-
-cve/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c:1695) · [Core
-dispatch](/home/sasha/linux-
-cve/drivers/media/v4l2-core/v4l2-ioctl.c:2996) |
-| 5.3 Callees | `port_no_link()` checks the source’s 5 V GPIO through
-`tx_5v_power_present()`. If power is present, `signal_not_lock()` reads
-the hardware lock indicators. Either early return precedes
-`hdmirx_get_detected_timings()` and timing validation. [Power and lock
-checks](/home/sasha/linux-
-cve/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c:226) |
-| 5.4 Reachability | A process with access to the registered video node
-can issue the ioctl through `video_ioctl2()`, `video_usercopy()`, the
-core dispatcher, and the driver callback. This query has no driver-
-specific capability check or streaming prerequisite. Polling here means
-issuing the timing query repeatedly. [File
+| 5.1 | The executable changes are in `a5xx_hw_init()` and the new
+`a5xx_progress()`. The adjacent `a5xx_get_rptr()` is unchanged. |
+| 5.2 | `msm_gpu_hw_init()` invokes the hardware-init operation. The
+hangcheck timer calls `hangcheck_handler()`, obtains the active ring,
+and calls `made_progress()` when the fence is outstanding and unchanged.
+That helper is the caller of the new callback. [Hardware-init
+dispatch](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.c:160) ·
+[Timer path](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.c:639) |
+| 5.3 | The initialization hunk adds one `gpu_write()`. The callback
+uses `gpu_read64()`, `gpu_read()`, and `memcmp()`, then stores the two
+snapshots. The register map confirms adjacent low/high halves for both
+buffer bases and SP0. There is no allocation or lock acquisition in the
+added callback. |
+| 5.4 | The ordinary `MSM_GEM_SUBMIT` render ioctl queues a scheduler
+job. `msm_job_run()` calls `msm_gpu_submit()`, which submits the work
+and arms the timer. If recovery runs while the submission is still
+pending, it advances the active ring’s fence, calls `a5xx_recover()` to
+reset the GPU, and retires the presumed hung job. [Render
+ioctl](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_drv.c:804) ·
+[Scheduler](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/msm_ringbuffer.c:14) ·
+[Submission](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.c:793) ·
+[A5xx reset](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/adreno/a5xx_gpu.c:1011) |
+| 5.5 | Local A6xx code already compares per-ring command-processor
+snapshots and accounts for prefetched data. The upstream A2xx and A3xx
+siblings also sample command state. A5xx adds the shader signal needed
+for the reported single-packet wait. [A6xx
+implementation](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/adreno/a6xx_gpu.c:2414) |
+
+### Phase 6 — Applicability to this checkout
+
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned `v7.3.6`, consistent with the
+Makefile. Its A530 catalog entry selects `a5xx_gpu_funcs`, which omits
+`.progress`. Its common watchdog returns false for that missing
+callback. The failure mechanism is present. [A530 catalog
+entry](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/adreno/a5xx_catalog.c:116) · [A5xx
 operations](/home/sasha/linux-
-cve/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c:1719) · [Core
-ioctl entry](/home/sasha/linux-
-cve/drivers/media/v4l2-core/v4l2-ioctl.c:3531) |
-| 5.5 Similar handling | The same handler already uses debug level 1 for
-out-of-range timings. The ADV7604 and ADV7842 receiver drivers also use
-level 1 for missing-signal diagnostics. [ADV7604](/home/sasha/linux-
-cve/drivers/media/i2c/adv7604.c:1577) · [ADV7842](/home/sasha/linux-
-cve/drivers/media/i2c/adv7842.c:1543) |
+cve/drivers/gpu/drm/msm/adreno/a5xx_gpu.c:1822) |
+| 6.2 | **Clean apply.** Both target files have identical Git blob IDs
+at local HEAD and at the candidate’s parent. `git apply --check` passed.
+An isolated application compiled for arm64 with `CONFIG_DRM_MSM=m`, and
+the resulting object contains `a5xx_progress`. |
+| 6.3 | The local history and operations table show the common framework
+and hardware fault detection, with no equivalent A5xx software progress
+check. The separate GPMU guard discussed in review is present locally. |
 
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Affected code | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The affected calls are at local lines 505 and 510.
-[Affected branches](/home/sasha/linux-
-cve/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c:504) |
-| 6.2 Application | `git apply --check --verbose` succeeded with a nine-
-line offset. Applying the unmodified diff to a temporary copy of the
-`HEAD` file also succeeded. The patched driver source compiled to an
-x86-64 kernel object with the local build setup. |
-| 6.3 Related fixes | The local pixel-clock fix addresses a different
-path. The local `hdmirx_enum_input()` omits both status flags. The
-timing-query errno values and both unconditional error prints are
-present, establishing that the logging issue persists here. [Local input
-enumeration](/home/sasha/linux-
-cve/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c:1199) |
-
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL.** This is the Synopsys DesignWare HDMI
-capture driver. Its local device-tree match is `rockchip,rk3588-hdmirx-
-ctrler`. [Device match](/home/sasha/linux-
-cve/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c:2809) |
-| 7.2 Activity | The path history shows ongoing maintenance, including
-hot-plug timing, GPIO handling, IRQ handling, and pixel-clock fixes.
-Blame traces these particular prints back to the original driver. |
+| 7.1 | **IMPORTANT, driver-specific.** The change affects Qualcomm
+Adreno A5xx GPU submission and recovery. The register programming and
+callback registration are confined to that GPU family. |
+| 7.2 | The latest 20 local MSM changes include fixes in A5xx, A6xx,
+A8xx, and display code. The subsystem is active, while the fence-only
+behavior on A5xx dates to the original driver. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Users of systems with `CONFIG_VIDEO_SYNOPSYS_HDMIRX`
-and the receiver exposed as a video device. [Driver
-Kconfig](/home/sasha/linux-
-cve/drivers/media/platform/synopsys/hdmirx/Kconfig:3) |
-| 8.2 Trigger | Each timing query that reaches either branch generates
-one error record. A disconnected port alone does not issue queries. A
-process permitted to open the device can encounter this during ordinary
-use. |
-| 8.3 Severity | **LOW per query.** Repetition creates the operational
-problem observed during board bring-up. In an isolated test, 100 queries
-in either state produced 100 error records before the patch. At default
-debug level, the patched callback produced zero and returned the
-expected errno on all 100 calls. |
-| 8.4 Benefit and risk | **Moderate benefit for affected users, very low
-regression risk.** The fix removes a sustained source of misleading
-errors. With debug level 1, the same test retained one debug record per
-query for troubleshooting. |
+| 8.1 | The affected population is users of the MSM driver on A5xx
+hardware. A530 is the model with a documented example. Incidence on
+other A5xx models is unverified. |
+| 8.2 | The trigger is an outstanding submission that continues
+executing across a hangcheck sample without advancing the completion
+fence. An ordinary process with render-node access can submit this work.
+The evidence identifies a conformance workload but gives no frequency
+estimate for general use. |
+| 8.3 | **HIGH for the affected workload.** Recovery can discard valid
+GPU work and reset the device. The worker rechecks whether the
+submission is pending before acting. The documented failure is a GPU
+reset during computation. [Recovery worker](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/msm_gpu.c:480) |
+| 8.4 | **High benefit for affected jobs, low regression risk.** SP0 is
+reserved and the common watchdog still recovers after three progress
+extensions with the same fence. Registering the callback also changes
+the nominal default sampling period from 500 ms to 250 ms. The retry cap
+limits the delay if shader activity persists during a genuine hang.
+[Watchdog constants](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/msm_gpu.h:237) · [Timer
+initialization](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.c:916)
+|
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis and stable rules
 
-**9.1 Record:** The case for inclusion is the board bring-up report, the
-verified userspace path, the maintainer’s review, and the measured
-change in logging with both errno values preserved. The considerations
-against inclusion are the narrow hardware scope, low per-event severity,
-and reduced default log visibility. Physical-board validation of the
-backport, deployment frequency, and separate stable-list discussion
-remain unverified.
+**9.1 Record:** The named A530 failure, verified local recovery path,
+reserved counter, bounded retries, and clean arm64 build support
+backporting. The trade-off is a possible delay in recovering a genuinely
+stuck but active shader. Unresolved items are physical A530 post-fix
+validation, incidence across other A5xx models, and complete stable-list
+coverage.
 
-**9.2 Record:** I applied the checked-out tree’s stable rules, including
-its criterion for a concrete problem that bothers users. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9)
+**9.2 Record:** I applied the requested criteria against the local
+stable rules. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:7)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Driver-maintainer review, local
-object compilation, and before/after tests of both affected branches at
-debug levels 0 and 1. |
-| Real user-visible bug | PASS | The board bring-up report and the local
-callback test independently establish the repeated logging behavior. |
-| Important enough for stable | PASS | An application waiting for input
-can continuously fill the kernel log with false errors. The operational
-impact comes from repetition. |
-| Small and contained | PASS | Two logging calls in one function,
-`+2/−2`. |
-| No new feature or API | PASS | Existing debug control and ioctl
-results suffice. |
-| Applies to this tree | PASS | The upstream hunk applied directly to
-v7.3.6. |
+| Obviously correct and tested | **PASS** | The patched object compiled.
+A controlled-register test of the actual callback and common retry
+helper passed for stationary samples, shader-only activity, command-only
+movement, and retry exhaustion. Hardware validation remains open. |
+| Fixes a real user-visible bug | **PASS** | The author identifies the
+A530 dispatch that resets. The local code explains the recovery decision
+and loss of unfinished work. |
+| Fixes an important issue | **PASS** | A valid GPU submission can be
+retired during a device reset. |
+| Small and contained | **PASS** | 29 additions across two A5xx files.
+The standard diff is 65 lines including context and headers. |
+| No new feature or public API | **PASS** | Implements an existing
+internal watchdog hook. The ioctl, UAPI, and configuration interfaces
+are unchanged. |
+| Applies to the local tree | **PASS** | Identical preimage blobs,
+successful apply check, and successful arm64 object build. |
 
-**9.3 Record:** No exception category applies. This qualifies as a user-
-visible bug fix.
+**9.3 Record:** No exception is needed. The patch qualifies as a driver
+correctness fix under the ordinary stable rules.
 
-**9.4 Record:** Backport the two logging changes to v7.3.6. The existing
-timing-query interface gives userspace both reasons even without the
-companion `VIDIOC_ENUMINPUT` change.
+**9.4 Record:** The concrete cost of incorrectly resetting a working GPU
+outweighs the bounded delay this patch can introduce in genuine-hang
+recovery.
 
 ### Verification
 
-- **Phase 1.** A path-limited subject search located
-  `760e3b055c501ba3b99626846851339d88558b6a`. `git show` verified its
-  subject, body, four trailers, author, and committer.
-- **Phase 2.** `git show --numstat`, the full hunk, `git diff --check`,
-  and the local macro definitions verified the scope, log levels, debug
-  threshold, and return values.
-- **Phase 3.** Range-limited blame on `HEAD` and the candidate’s parent
-  identified `7b59b132ad439`. `git show` and `git merge-base --is-
-  ancestor` verified its contents and release ancestry. Path-limited
-  file, author, and subject histories, inspection of `d029dfa8170b5`,
-  and `MAINTAINERS` established the series relationship and reviewer
-  role.
-- **Phase 4.** `b4 dig -c`, `-a`, `-w`, and `-m` matched the submission,
-  identified v1 and the recipients, and retrieved the seven-message
-  thread. I read the cover letter, three patches, and three reviews.
-  Direct web retrieval failed, but the b4 mailbox supplied the original
-  discussion. Separate stable-archive requests returned HTTP 403/404,
-  leaving that search inconclusive.
-- **Phase 5.** Source searches and reads traced video-node registration,
-  open, ioctl dispatch, the driver callback, GPIO and register checks,
-  and sibling receiver behavior. The initial ADV76xx filename lookup
-  missed; the implementation was verified in `adv7604.c`. The local V4L2
-  documentation confirmed both errno meanings.
-- **Phase 6.** The Makefile and `git describe HEAD` agreed on v7.3.6. I
-  inspected both local handlers, checked ancestry and path history, dry-
-  ran the patch, applied it to a temporary copy, and compiled the
-  patched source. The reviewed driver directory remained clean.
-- **Phase 7.** The driver’s Kconfig, device-match table, maintainer
-  entry, and path-limited history verified its hardware scope and
-  maintenance activity.
-- **Phase 8.** A compiled harness exercised the actual before/after
-  callback bodies and local V4L2 logging macros with simulated hardware
-  states and a captured `printk`. All eight combinations of revision,
-  receiver state, and debug level passed, with 100 calls per
-  combination. This was a callback test, not an RK3588 hardware run.
-- **Phase 9.** I checked the six criteria against the local stable
-  rules. The recommendation rests on the verified logging behavior,
-  direct applicability, and board bring-up report.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked `git describe HEAD`, the Makefile version, and HEAD SHA.
+Located the candidate by path-limited subject search and read its
+complete commit message and trailers. The project-specific memory
+directory was absent. |
+| 2 | Read every hunk with `git show --numstat --patch`, counted the
+standard diff, and checked the A5xx XML register definitions, the local
+SP reservation, and Mesa’s current and older counter tables. |
+| 3 | Ran line-range `git blame` on the A5xx source, private header, and
+common watchdog. Inspected original commits, historical A530
+registration, release-tag ancestry, path-limited file and author logs,
+the sibling diffs, and `MAINTAINERS`. Confirmed the framework is an
+ancestor of HEAD. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Compared v1,
+v2, and Git patch IDs. Read the saved thread, v1 mailbox, Patchwork
+comments, and separate GPMU series. Direct web fetches and some `b4`
+lookups failed with access or server errors. The mailbox, Patchwork, and
+mirror searches supplied the evidence reported above. |
+| 5 | Semcode was unavailable. Used path-limited `git grep` and source
+reads to trace render ioctl, scheduler, hardware initialization, GPU
+submit, timer, active-ring selection, recovery, and reset. Compared
+sibling implementations. |
+| 6 | Compared the candidate parent and HEAD blobs, searched local
+history for equivalent fixes, ran `git apply --check`, and applied the
+patch to isolated source files. Built `a5xx_gpu.o` with arm64 defconfig
+and confirmed the new symbol with `nm`. The working-tree driver files
+remained clean. |
+| 7 | Read MSM Kconfig, its Makefile, the A5xx catalog, the Adreno
+maintainer entry, and the last 20 local MSM changes. |
+| 8 | Checked render-node permissions, pending-submit recheck, fence
+advancement, reset, retirement, timer period, and retry limit. Compiled
+and ran the callback and common helper with controlled register inputs,
+including the missing-hook baseline. All assertions passed. No A530 was
+available for runtime testing. |
+| 9 | Compared the findings with `Documentation/process/stable-kernel-
+rules.rst`. The decision rests on the reported A530 failure, verified
+local code, and bounded behavior of the fix. |
 
 **YES**
 
- drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/msm/adreno/a5xx_gpu.c | 27 +++++++++++++++++++++++++++
+ drivers/gpu/drm/msm/adreno/a5xx_gpu.h |  2 ++
+ 2 files changed, 29 insertions(+)
 
-diff --git a/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c b/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c
-index 3b9d78e69aac3..628b5d8eee0b0 100644
---- a/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c
-+++ b/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c
-@@ -502,12 +502,12 @@ static int hdmirx_query_dv_timings(struct file *file, void *priv,
- 	int ret;
+diff --git a/drivers/gpu/drm/msm/adreno/a5xx_gpu.c b/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
+index 3974aaf6fd33f..16c7335c4b1f8 100644
+--- a/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
++++ b/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
+@@ -748,6 +748,9 @@ static int a5xx_hw_init(struct msm_gpu *gpu)
+ 	/* Select RBBM0 to countable 6 to get the busy status for devfreq */
+ 	gpu_write(gpu, REG_A5XX_RBBM_PERFCTR_RBBM_SEL_0, 6);
  
- 	if (port_no_link(hdmirx_dev)) {
--		v4l2_err(v4l2_dev, "%s: port has no link\n", __func__);
-+		v4l2_dbg(1, debug, v4l2_dev, "%s: port has no link\n", __func__);
- 		return -ENOLINK;
- 	}
++	/* Select SP0 to count ALU cycles for hangcheck progress detection */
++	gpu_write(gpu, REG_A5XX_SP_PERFCTR_SP_SEL_0, PERF_SP_ALU_WORKING_CYCLES);
++
+ 	/* Increase VFD cache access so LRZ and other data gets evicted less */
+ 	gpu_write(gpu, REG_A5XX_UCHE_CACHE_WAYS, 0x02);
  
- 	if (signal_not_lock(hdmirx_dev)) {
--		v4l2_err(v4l2_dev, "%s: signal is not locked\n", __func__);
-+		v4l2_dbg(1, debug, v4l2_dev, "%s: signal is not locked\n", __func__);
- 		return -ENOLCK;
- 	}
+@@ -1730,6 +1733,29 @@ static uint32_t a5xx_get_rptr(struct msm_gpu *gpu, struct msm_ringbuffer *ring)
+ 	return ring->memptrs->rptr = gpu_read(gpu, REG_A5XX_CP_RB_RPTR);
+ }
  
++static bool a5xx_progress(struct msm_gpu *gpu, struct msm_ringbuffer *ring)
++{
++	struct adreno_gpu *adreno_gpu = to_adreno_gpu(gpu);
++	struct a5xx_gpu *a5xx_gpu = to_a5xx_gpu(adreno_gpu);
++	struct msm_cp_state cp_state = {
++		.ib1_base = gpu_read64(gpu, REG_A5XX_CP_IB1_BASE),
++		.ib2_base = gpu_read64(gpu, REG_A5XX_CP_IB2_BASE),
++		.ib1_rem  = gpu_read(gpu, REG_A5XX_CP_IB1_BUFSZ),
++		.ib2_rem  = gpu_read(gpu, REG_A5XX_CP_IB2_BUFSZ),
++	};
++	u64 alu_cycles = gpu_read64(gpu, REG_A5XX_RBBM_PERFCTR_SP_0_LO);
++	bool progress;
++
++	/* The CP can stall on one packet while shaders keep running */
++	progress = !!memcmp(&cp_state, &ring->last_cp_state, sizeof(cp_state)) ||
++		   alu_cycles != a5xx_gpu->last_alu_cycles;
++
++	ring->last_cp_state = cp_state;
++	a5xx_gpu->last_alu_cycles = alu_cycles;
++
++	return progress;
++}
++
+ static void check_speed_bin(struct device *dev)
+ {
+ 	struct nvmem_cell *cell;
+@@ -1843,6 +1869,7 @@ const struct adreno_gpu_funcs a5xx_gpu_funcs = {
+ 		.gpu_state_put = a5xx_gpu_state_put,
+ 		.create_vm = adreno_create_vm,
+ 		.get_rptr = a5xx_get_rptr,
++		.progress = a5xx_progress,
+ 	},
+ 	.init = a5xx_gpu_init,
+ 	.get_timestamp = a5xx_get_timestamp,
+diff --git a/drivers/gpu/drm/msm/adreno/a5xx_gpu.h b/drivers/gpu/drm/msm/adreno/a5xx_gpu.h
+index 407bb950d3502..fb05f1ca3e81a 100644
+--- a/drivers/gpu/drm/msm/adreno/a5xx_gpu.h
++++ b/drivers/gpu/drm/msm/adreno/a5xx_gpu.h
+@@ -36,6 +36,8 @@ struct a5xx_gpu {
+ 	uint64_t preempt_iova[MSM_GPU_MAX_RINGS];
+ 	uint32_t last_seqno[MSM_GPU_MAX_RINGS];
+ 
++	uint64_t last_alu_cycles;
++
+ 	atomic_t preempt_state;
+ 	spinlock_t preempt_start_lock;
+ 	struct timer_list preempt_timer;
 -- 
 2.53.0
 
