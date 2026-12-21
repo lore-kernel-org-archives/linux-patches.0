@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869595;
-	b=2nlxFfx6sgjU1QXpGhBxZIEFL/ipxjR4gtYA1I6RGPJZB3VaTJ8o0YJiXmV6iTaFVRVN
-	 K77k0E9CBWlXSWYT2RRG8zTRH7MYqKHwbcC7lFxbQGAjRX3V9qhrcT/ebH91xcDrG68ng
-	 fDRYtoVKdRlRZK4o7vTOFC5rL5kihxLHlWgfEW3m+fzHkK8heZ8Uuc8VOBzVpbNtunzLP
-	 sEx1XwYK/RJ4r7bE1jxrqEYIaNy64RFZ4arbNylDHvuPUL78Uv4AY0xAxdg3CMIP4S2n6
-	 Nid+kRqet5fpvOzNn2YOLn9GcaY/AKWILg+8LsNbvm5j7n0Q5Qb8Iu4oTTVoJcD7vDA==
+	t=1797869598;
+	b=2+tKsWlSd9skH58aP/aJN5HPE+RDvlidjbG9EBjzdSQdMcA6keSlfwclWS/LsTQqSh4Y
+	 VbMLoIU3RcIBulUCLQQCWKn6RDXOxPMjTzHcx1DWvxtFNYxun7S7pEh7IFI/w+n/5hZsK
+	 h7+q29ZWE6jRb3fZq1Fibz+vp2KTsyP0XwshkgnMGD+TQmPWRysO7QxTuQseqDurExe7v
+	 CWXx+cTKR4fMNdVkvX5XVVPfJVFxaBk9PscIB28YRCpKk6q8DHr1nv/QC6s2p7hstb8+K
+	 ijpg4CkHLAKe3CZCXWEdw4wVlxC2lzDxMzQ0OTyxLQ2Yojs9jtpNnuaSyOql5+e4L9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869595;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869598;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=iz6uypVWnR4hf07rb6pnYYghwngpsBZWy0I2sb5ppzU=;
-	b=IW7UHWr+ooSI+vQMKR+Rj9DaFWPXB5XiAsLj5wusA2xOU7yQMyp8PCISfEMnIZEyi+wN
-	 h0TrMDDrAIVc2Z7vBnI4EUIcPw4ld2SqjnoNl1Q/hvTzYArvhQpKFehYqqHj/pc/BzFJk
-	 I+Y7QItNHEcjaip/eRr21JdLp0BXzNJKdnwx96LpUF7FnFtv6BXqbNPTsffdhkoOBiQpe
-	 MDgyWo3ymWCOGQnL7u3Ka9gZITyG0dZ1s88v9DxQMEpjvlJgcaxQnIZAPWGDf0UubzeRj
-	 T8sRIvCMfkqgpdo3zW9H4yJVRd1meXfEeBVeM1sNFnJEn2/MTJKhio478P7wf1xUA0w==
+	bh=TlsTcWOm44qsaqLTdb2ISQunfgRi3eo4ZpCH+aP2VLU=;
+	b=fq9ZzWfDM9xVKHplNsYXKks+rCjJdLfg08jC7N5OqphTbhJiF8qF3arglL9jJdsJHhoZ
+	 gQ0f5kjDQJQAN3B3pZ7dAirZFcWdev89VtLnGW/4WywEHkrCxZwmJKfd2rQ89LTI0JkZh
+	 ysfyezm67/+0f9SmYwb/RGlhUQi6+/Yg0YwT0y4CQwysKmUckWv7flJaS9aOlZfgTE+TF
+	 J4e/W2WWl4qdTz/7EN42bxv2DA1I85RprTUnWqBhN3R+FgfrJPgc+EW10QZk/wFWkgP1K
+	 OfY2nQ/H2DP8OgbpPqmz9nctApwOJ8y9BIXWe57iV1Hvf4vBDnC4fkgHustVYMq33Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tul1R37z;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="igsG/lg4";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA845606A333;
-	Mon, 21 Dec 2026 16:13:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 385E7606A333;
+	Mon, 21 Dec 2026 16:13:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tul1R37z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29D101F000D9;
-	Mon, 21 Dec 2026 16:13:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=igsG/lg4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B1171F000D9;
+	Mon, 21 Dec 2026 16:13:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869595;
-	bh=iz6uypVWnR4hf07rb6pnYYghwngpsBZWy0I2sb5ppzU=;
+	s=korg; t=1797869598;
+	bh=TlsTcWOm44qsaqLTdb2ISQunfgRi3eo4ZpCH+aP2VLU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tul1R37zYX4pio/MpIXrsLFAvsOtraKlgL91VNd6QZETpqoeZlFNkuEgaG/SBTNSt
-	 YUxqdqN6qv9wC6RsC8QJgkC9S3eumVcvTsCKmSUby4PTfN3zi4vTshrdyu+6yfq4ip
-	 Fi9rvnXUHVI/dtyyH8u1v5KFsl+kTpP8hS9pAGiU=
+	b=igsG/lg4/PiXVzf/BMwI3fps1Y8avzsI3d8UCYpnaR81SJZfJ2WcNKVbRhCuj/ZcD
+	 H4ndkwPWiW8wpw9Afk5vvPFFGnWn4ntTGRDteiD3lwvt8UFNJQ7uB1877Mp8dr4YOe
+	 IAXHK9+hcizdDoSKEHgCEeVzcRErmzQa1PYwaJH4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jeremy Dean Clifton <deaner92@yahoo.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Lee Jones <lee@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 099/336] Bluetooth: hci_conn: Refuse new connections once HCI_UP is cleared
-Date: Mon, 21 Dec 2026 16:50:40 +0100
-Message-ID: <20261221155105.634752025@linuxfoundation.org>
+Subject: [PATCH 6.18 100/336] Input: stinger - zero-initialise driver state in stinger_connect()
+Date: Mon, 21 Dec 2026 16:50:41 +0100
+Message-ID: <20261221155105.658268863@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -68,54 +68,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jeremy Dean Clifton <deaner92@yahoo.com>
+From: Lee Jones <lee@kernel.org>
 
-[ Upstream commit 56abe5c17b4d7e3bdc83b9671549f407a7113ceb ]
+[ Upstream commit 5c49f10c44a50c6dca6ba28ca1141e85525ea1f9 ]
 
-hci_dev_close_sync() clears HCI_UP and later calls hci_conn_hash_flush()
-to delete every connection. A connection created by __hci_conn_add()
-after the flush has run is never deleted. It keeps the hci_dev_hold()
-reference and the sysfs device taken in __hci_conn_add(), so the
-hci_dev is never freed, and its works can still be queued after the
-workqueue is drained.
+stinger_connect() allocates struct stinger with kmalloc_obj() without
+initialising the signed packet index stinger->idx.
 
-Check HCI_UP in __hci_conn_add(), which serves both hci_conn_add() and
-hci_conn_add_unset(). All callers hold hdev->lock: the HCI event
-handlers, create_pa_complete() in hci_sync.c, and the l2cap, sco, iso
-and mgmt paths that reach the hci_connect_*() and hci_bind_*() helpers.
-hci_conn_hash_flush() runs under hdev->lock too, so a connection is
-either added before the flush and deleted by it, or refused.
+When serial bytes arrive in stinger_interrupt(), negative values of
+stinger->idx pass the stinger->idx < STINGER_MAX_LENGTH check and cause
+stinger->data[stinger->idx++] to write before the start of stinger->data
+on the heap, corrupting stinger->dev or adjacent slab memory.  Initial
+values of 4 or greater never match the stinger->idx == 4 reset check and
+permanently wedge packet assembly.
 
-Also include lockdep_assert_held() so the locking rule is checked.
+Allocate struct stinger with kzalloc_obj() so stinger->idx and the
+packet buffer start zeroed.
 
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Jeremy Dean Clifton <deaner92@yahoo.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Fixes: 17dd3f0f7aa7 ("[PATCH] drivers/input/joystick: convert to dynamic input_dev allocation")
+Closes: https://sashiko.dev/#/bug/linux-bad333c0-5b62-4ca5-ad93-204400bcba3a
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+Link: https://patch.msgid.link/20261123183200.3900004-6-lee@kernel.org
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+[ sashal: Adjusted the patch context to match kmalloc(sizeof(*stinger), GFP_KERNEL) instead of kmalloc_obj(*stinger). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_conn.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/input/joystick/stinger.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
-index 61e331c1f353f..804b70bf3e8a2 100644
---- a/net/bluetooth/hci_conn.c
-+++ b/net/bluetooth/hci_conn.c
-@@ -1035,6 +1035,15 @@ static struct hci_conn *__hci_conn_add(struct hci_dev *hdev, int type,
- 	struct hci_conn *conn;
- 	struct smp_irk *irk = NULL;
+diff --git a/drivers/input/joystick/stinger.c b/drivers/input/joystick/stinger.c
+index 1b24ea21aa304..021216f811c0a 100644
+--- a/drivers/input/joystick/stinger.c
++++ b/drivers/input/joystick/stinger.c
+@@ -118,7 +118,7 @@ static int stinger_connect(struct serio *serio, struct serio_driver *drv)
+ 	struct input_dev *input_dev;
+ 	int err = -ENOMEM;
  
-+	lockdep_assert_held(&hdev->lock);
-+
-+	/* hci_dev_close_sync() clears HCI_UP before hci_conn_hash_flush().
-+	 * A connection added after that would never be flushed, so refuse
-+	 * it. The caller holds hdev->lock, which the flush also takes.
-+	 */
-+	if (!test_bit(HCI_UP, &hdev->flags))
-+		return ERR_PTR(-ENETDOWN);
-+
- 	switch (type) {
- 	case ACL_LINK:
- 		if (!hdev->acl_mtu)
+-	stinger = kmalloc(sizeof(*stinger), GFP_KERNEL);
++	stinger = kzalloc_obj(*stinger);
+ 	input_dev = input_allocate_device();
+ 	if (!stinger || !input_dev)
+ 		goto fail1;
 -- 
 2.53.0
 
