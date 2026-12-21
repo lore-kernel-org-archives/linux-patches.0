@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874982;
-	b=UBX6lJ9poRH5tkHOIseCdkbqbzBzC/RuSCdxgkCUZvPDCpPAb4rys5s0ljMDoghDuuvQ
-	 WuWivtHFY3X/2GfLBLuNy9RNr7yIsrB5BoGliNLLc+Oe7uY404TjfNRnKjz0u8yn0Un/N
-	 a6FoLETaPCDP3i+Gs39RZd3QXskT58VoY99v99Xlzgd3C3C21VzKZaaBArok5Bc1fvIp/
-	 a1Y3/DHViLENxuhiMsRY+l1ZjEt2d2rYGq7Hd9+tQYQqXdpNa4bKT5s4GO5AytUsKmis8
-	 3nyhF/te7ZPL78qLaJUvmT5tDltc/wwqPrVih4KGN8jo/wT4GcvnB59cJR7d1wlyCGA==
+	t=1797874984;
+	b=0FHJcpphyF9VcB9WLhxue5NDuSuJ5gKwda+ZQbsuarc+dY1beygejBTgx2IRr6O05tpY
+	 WfXa9DzAndhuD1Me2ru8bUqsIG0DguYqUEt8LTfQOSxj5MeIfs/eysb1p2x65OiEwS6fn
+	 0U0HUe5O0K/zLPQtYe+MtYo4ecNU7kMOMQpFdMNlstwzlRgGliHXQLEVcJwVujyaHEePr
+	 7f6Df/110spb2ECvSpKhuasgUA2PGXvBhKyR+smY/YahVEAXu3SVhevZJZGlgcC3R4aM9
+	 7QYlwvKH0j4Q227Z5DROwF937BNXYXWfEZ+DbQSGDeHYjeCWEyI7QeKwCllIt3nxgYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874982;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874984;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=4K5LPxuA4tpsQjvaUMuxKj0zgjuRyuTA9O38SMNwmuc=;
-	b=ulP5ptDTY43h/HtGlr20Hv4r8qGcyY38sL1nPEUZyjFfqq9ZeMNxwlp+Itzj0KniLXif
-	 drQdNZpl4zATcvaYaskWH20i0LtTg+BYv5MgwXTUXYmR0I4/d2BZMxi8WTiUKJrwM1XzY
-	 57u21gObUhPSWLwz5cHRp/e9SSS5u0tx/lm5JVeKC2v4GadGZTi5TBhfZLCHjChQZoyhg
-	 SUp/QThs4ja2g4+3DBVHYIO0Ux61RH+ZrbCzZhgPGbkanxWlNw7HWUZBLYCxcsyJJgxzh
-	 F9pGDjq5NVdgWnfOhFAR95IZWCc86cyNHW4ggdSXkIwuHVWLv5N5kZZ1mFNORH6Eplg==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=CLvZoWONCR3cs3Lnp9k3eOUTCxV+0AUhZz6YPC5O4ig=;
+	b=Sd/H0ObgAIMl2yFXacOtEUBrol1qK1mqMLjFEg74f4wpTcETGyj6IEuRiFP7mvE6xMNU
+	 tke8h4ddySgN1TrUerfKKVK1lQbeAGYHPAiIW5G2mdKC7us+nYK82rksqlnCqtXHZjcEJ
+	 2dlEQohS8S6q51PmnWVjVFH9o8EJ9a3Uo4YyeVnUnusKMpshsq0uRSluqJ1dgKqbVIsPu
+	 TEZD4tu/IBtWVzg0QPgQbSK8U2lyrcLq/3AEsm+WTqn5jWcDfpbOVn83FAd9DC7asHp42
+	 KBcCt8yThFX73ur/cy4zRHMbqvMFqJosTz74gBWk0VS4BWObO9eAaERFq8m/dIU20GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mCjrlo/n";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsywC7m6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F90760C6280;
-	Mon, 21 Dec 2026 17:43:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C1B06085E0A;
+	Mon, 21 Dec 2026 17:43:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mCjrlo/n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2436B1F000DB;
-	Mon, 21 Dec 2026 17:43:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsywC7m6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A75871F000DB;
+	Mon, 21 Dec 2026 17:43:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874982;
-	bh=4K5LPxuA4tpsQjvaUMuxKj0zgjuRyuTA9O38SMNwmuc=;
+	s=k20260515; t=1797874983;
+	bh=CLvZoWONCR3cs3Lnp9k3eOUTCxV+0AUhZz6YPC5O4ig=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mCjrlo/nMqGzkEAqTLs8ruPQj7q8rAL1xoQ79m1aCWMjkd4qagVGsiZJk0D/EC5/l
-	 Ks3tg8K3HcfPpPGSNZWS3HMZg1+4VEGIBvO4OdC8HRQno7XcbICjg9dD9+R7xz3CA9
-	 XM6WhCYa+Wlf3L2MNTohpRKggrfBMU38eFde5bhvi0oyj5jD64q3MbFrueuGY/IMcI
-	 XMdIxdBlXA4NKqbj2mUuHtjZV0w+jylR7Vz2zq4691xVK0fPqcsYTpkn3SGMf+EsIq
-	 BkJUFgnR/PfPgjIw66gtNquU7dkfXoV4TdjXRddNz1R+WmaXq70V3Wkm+RrUgzolmr
-	 vJAgAAldmAwTA==
+	b=GsywC7m6oviyN8zXlHoiBiGfS0nRRXAQpNIezrxQDxfChDVGLV/1RfURQVtjgMg9k
+	 BkuD3vx3ZtS3pURWUmemj9OAn9oOhPtXntIs84yful4tBrLNqwpunWLg067BgSmNps
+	 g+dKg2wNnm3jUmEHD88BaFF2lszQPvKspqlwhnQH79gVVQx/QB4J4sZqDUQU8sM/p+
+	 +Fqb3F11c4SC1HBNC8sq+Gls4HHQMLf6RNSt0LRZrEEr5AkkYnQ6GgO//Q+TQw2QwG
+	 ZuCR/WDspLnVkSBHYwEayQXSLVVvX+4lRY+s7pGQbZHDSViCcuwkMV/lQQ3DYdwaaL
+	 4pei+++/kJ5ng==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mikael Magnusson <mikachu@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Randy Dunlap <rdunlap@infradead.org>,
+	Andy Shevchenko <andy@kernel.org>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: pcm: update state after xrun
-Date: Mon, 21 Dec 2026 12:04:49 -0500
-Message-ID: <20261221171316.1184659-974-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] docs: iio: backend: use literal block for commands
+Date: Mon, 21 Dec 2026 12:04:50 -0500
+Message-ID: <20261221171316.1184659-975-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,325 +64,303 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Mikael Magnusson <mikachu@gmail.com>
+From: Randy Dunlap <rdunlap@infradead.org>
 
-[ Upstream commit 81d17d6911a79acdb69d6cfb213c847e84df18cb ]
+[ Upstream commit 39b53621ca8c5f2ad444000272554ad6f2e2e3b9 ]
 
-If the snd_pcm_update_hw_ptr call from snd_pcm_status is what triggers
-the xrun state (eg, as opposed to an IRQ), the returned status->state
-was stale and told userspace the device was still playing, so they could
-get confused about device state and hang indefinitely.
+Use literal blocks for 'cat' and 'echo' commands to separate them from
+the surrounding text. Otherwise the lines run together, without any
+clear break before or after the commands.
 
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222201
-Signed-off-by: Mikael Magnusson <mikachu@gmail.com>
-Link: https://patch.msgid.link/20261112094636.13671-1-mikachu@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Use shell comment style to go along with the shell commands.
+
+Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+Reviewed-by: Andy Shevchenko <andy@kernel.org>
+Reviewed-by: Nuno Sá <nuno.sa@analog.com>
+Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The checked-out **Linux 7.3.6** tree should receive commit
-`81d17d6911a79`. A PCM status query can itself detect an underrun, stop
-playback, and still tell the application that playback is running. The
-reporter encountered this in mpv, which could then wait indefinitely.
-The patch applies cleanly, and a focused before-and-after test confirmed
-that it returns the updated state and trigger timestamp. [Bug
-222201](https://bugzilla.kernel.org/show_bug.cgi?id=222201) · [Local
-status code](/home/sasha/linux-cve/sound/core/pcm_native.c:1090)
+Backport `39b53621ca8c5` to the checked-out **v7.3.6** tree. I
+reproduced two user-visible problems in the IIO backend documentation.
+The generated HTML runs the commands together as prose, and a shell
+given the example tries to execute `Reading` as a command. The patch
+fixes both, applies cleanly, and changes one documentation file.
+[Affected ABI entry](/home/sasha/linux-
+cve/Documentation/ABI/testing/debugfs-iio-backend:11)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `ALSA: pcm`; action `update`. The claimed
-  intent is to report the state reached during the status query.
-- **1.2 Record:** The complete trailers, in order, are `Closes:
-  https://bugzilla.kernel.org/show_bug.cgi?id=222201`, `Signed-off-by:
-  Mikael Magnusson <mikachu@gmail.com>`, `Link:
-  https://patch.msgid.link/20261112094636.13671-1-mikachu@gmail.com`,
-  and `Signed-off-by: Takashi Iwai <tiwai@suse.de>`. There are no
-  `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
-  stable `Cc` trailers. The bug report identifies Magnusson as the
-  reporter. [Bug
-  report](https://bugzilla.kernel.org/show_bug.cgi?id=222201) · [Patch s
-  ubmission](https://patch.msgid.link/20261112094636.13671-1-
-  mikachu@gmail.com)
-- **1.3 Record:** The message describes a status query that detects an
-  XRUN before an interrupt does. The query has already copied the
-  running state, so the application receives stale information and can
-  hang. The message gives no affected version or stack trace.
-- **1.4 Record:** This is an explicit correctness fix. The subject says
-  “update,” but the body identifies both the incorrect result and its
-  consequence.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `docs: iio: backend`. Action verb `use`. The
+stated intent is to format the register-access commands as a literal
+block. |
+| 1.2 Tags | `Signed-off-by: Randy Dunlap <rdunlap@infradead.org>` ·
+`Reviewed-by: Andy Shevchenko <andy@kernel.org>` · `Reviewed-by: Nuno Sá
+<nuno.sa@analog.com>` · `Signed-off-by: Jonathan Cameron
+<jonathan.cameron@oss.qualcomm.com>`. These are all four commit
+trailers. |
+| 1.3 Body | Dunlap describes a rendering defect. The command lines run
+together because the example is ordinary paragraph text. He also changes
+its annotations to shell comments. The message gives no affected
+release, crash trace, or separate bug report. |
+| 1.4 Hidden fix | The rendering fix is explicit. The comment change has
+a second observable benefit. With `/bin/sh -e`, the old example stops at
+its first annotation, before reaching the first `echo`. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff and behavior
 
-- **2.1 Record:** One hunk in `sound/core/pcm_native.c`, seven lines
-  added and one removed. `snd_pcm_status64()` is the only function
-  changed.
-- **2.2 Record:** Previously, the running-stream path copied state and
-  trigger time, called `snd_pcm_update_hw_ptr()`, and ignored its
-  return. The patch calls the helper once and, on a negative return,
-  recopies `state`, `suspended_state`, and both components of
-  `trigger_tstamp`. The ioctl can then return a successful status
-  snapshot describing the stopped stream. [Local status
-  path](/home/sasha/linux-cve/sound/core/pcm_native.c:1067) · [Submitted
-  hunk](https://patch.msgid.link/20261112094636.13671-1-
-  mikachu@gmail.com)
-- **2.3 Record:** The bug is the order of operations within one locked
-  query. The pointer update can stop the stream and return `-EPIPE`. The
-  stop callback updates the trigger timestamp and state, after the query
-  has copied their earlier values. No concurrent writer is needed.
-  [Pointer update](/home/sasha/linux-cve/sound/core/pcm_lib.c:324) ·
-  [Stop callback](/home/sasha/linux-cve/sound/core/pcm_native.c:1579)
-- **2.4 Record:** The fix reads the actual post-update state under the
-  existing stream lock. That matters because `-EPIPE` can also mean
-  playback draining completed, in which case the correct state is
-  `SETUP`. The patch handles both transitions and adds no lock, driver
-  operation, allocation, or ABI change. [State
-  update](/home/sasha/linux-cve/sound/core/pcm_lib.c:209) · [Drain
-  completion](/home/sasha/linux-cve/sound/core/pcm_native.c:1622)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One hunk in `Documentation/ABI/testing/debugfs-iio-
+backend`, with 8 insertions and 8 deletions. It changes only the
+`direct_reg_access` description. No functions are modified. |
+| 2.2 Before and after | The patch changes the introductory `:` to `::`,
+indents the example, and marks all three annotations with `#`. Both
+`echo` commands, both `cat` commands, their arguments, and their order
+are preserved. |
+| 2.3 Mechanism | The local Sphinx build emitted two HTML `<p>` elements
+containing the command sequences. With the patch it emitted one `<pre>`
+element that preserved each command line and the blank line between
+reading and writing. |
+| 2.4 Quality | Both versions built with warnings treated as errors.
+Only the patched output preserved the intended layout and passed the
+shell example check. The diff contains no driver, ABI implementation, or
+documentation-generator change. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame traces the unchecked pointer update to the
-  initial Git import, `1da177e4c3f4` (`v2.6.12-rc2`). Reading that
-  snapshot confirmed both the state-before-update ordering and a
-  pointer-update path that could stop on XRUN. This establishes the
-  earliest verifiable version in this history. The current
-  `runtime->state` spelling comes from `f0061c18c169`.
-- **3.2 Record:** There is no `Fixes` target to follow. An ancestry
-  check confirmed that the initial import is an ancestor of the local
-  tree.
-- **3.3 Record:** Recent local file history includes `ab0801e5c86d0`, a
-  correction to 32-bit driver-timestamp reporting, and `bac6a5a3c9623`,
-  a drain/unlink reference-count fix. Neither corrects this snapshot
-  ordering. The candidate is a standalone patch.
-- **3.4 Record:** The author-filtered `sound/core/` history through the
-  candidate returned this one commit for Mikael Magnusson. The local
-  `MAINTAINERS` file lists Jaroslav Kysela and Takashi Iwai for SOUND.
-  Iwai signed off the commit and reviewed the specific change in the
-  thread. [SOUND maintainers](/home/sasha/linux-cve/MAINTAINERS:25610) ·
-  [Iwai’s review](https://lore.kernel.org/linux-sound/87ld7j19l0.wl-
-  tiwai@suse.de/)
-- **3.5 Record:** The patch references no prerequisite commit. The
-  helper, its negative return, the stream lock, and all four destination
-  fields exist locally. Applying the upstream diff to the local source
-  required no edits.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | `git blame` attributes the example to
+Nuno Sá’s `cdf01e0809a4c`, *iio: backend: add debugFs interface*. The
+entry says `KernelVersion: 6.11`, but the file is absent at `v6.11`. The
+introducing commit and file are present at `v6.12-rc1` and `v6.12`. The
+first final release containing this example was **v6.12**. |
+| 3.2 Fixes target | There is no `Fixes:` trailer. I checked the blame-
+identified commit directly. It added the ABI file and is an ancestor of
+local `HEAD`. |
+| 3.3 File history | The introducing commit is the only change to this
+file in the checkout’s history. The candidate’s file history contains
+the introduction followed by this correction. |
+| 3.4 Author context | `MAINTAINERS` lists Dunlap as a documentation
+reviewer. His path-limited history includes other ABI documentation
+corrections, including `a888754e51e91` and `72f4d6fca699a`. Nuno Sá, who
+reviewed this patch and wrote the original entry, is the listed IIO
+backend maintainer. [Backend maintainers](/home/sasha/linux-
+cve/MAINTAINERS:12645) |
+| 3.5 Prerequisites | The existing ABI entry is the only prerequisite.
+The patch introduces no symbol or directive, and the checkout’s existing
+renderer handles it. |
 
-### Phase 4 — Mailing list and bug report
+### Phase 4 — Mailing-list investigation
 
-- **4.1 Record:** `b4 dig` matched v2 by patch ID. It found v1 on
-  October 27 and v2 on November 12, 2026. Sashiko identified the stale
-  trigger timestamp in v1. Iwai agreed and suggested recopying the
-  fields only on a negative return. V2 incorporated both points. Iwai
-  accepted it. The retrieved threads contained no NAK or stable
-  nomination. [V1 discussion](https://lore.kernel.org/linux-
-  sound/20261027131233.17692-1-mikachu@gmail.com/) · [V2
-  discussion](https://lore.kernel.org/linux-
-  sound/20261112094636.13671-1-mikachu@gmail.com/)
-- **4.2 Record:** `b4 dig -w` identified Magnusson, `linux-
-  sound@vger.kernel.org`, and Iwai. Iwai participated directly.
-  Magnusson’s v2 note says he had waited for an opportunity to reboot to
-  test it. The thread gives no independent test result. [V2 submission](
-  https://patch.msgid.link/20261112094636.13671-1-mikachu@gmail.com)
-- **4.3 Record:** Bugzilla documents one reporter and one named
-  application, mpv. Magnusson observed that the returned state indicated
-  playback while the buffer was empty. mpv could supply more data and go
-  back to sleep without another wakeup. Bugzilla lists normal/P3
-  severity and gives no affected kernel version. [Bug
-  222201](https://bugzilla.kernel.org/show_bug.cgi?id=222201)
-- **4.4 Record:** V1 and v2 are revisions of the same single patch. The
-  archive search and both threads identified no companion patch.
-- **4.5 Record:** Stable-list archive searches by subject, bug number
-  with function name, and full commit ID each returned “No results
-  found.” No stable-specific rationale was found in those searches.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | I found v1 and v2. Andy Shevchenko
+asked for shell comments during v1 review. Dunlap made that change in
+v2. Shevchenko and Sá then gave `Reviewed-by`, and Cameron acknowledged
+applying it upstream. The v2 patch ID matches the commit exactly. The
+seven retrieved messages contain no NAK, outstanding objection, or
+stable nomination. [v1 review
+exchange](https://lists.openwall.net/linux-kernel/2026/09/16/2453) · [v2
+thread identified by b4](https://lore.kernel.org/linux-
+iio/20260916180739.2296401-1-rdunlap@infradead.org/) |
+| 4.2 Recipients | `b4 dig -w` confirmed distribution to `linux-kernel`,
+`linux-iio`, and `linux-doc`, including Cameron, Sá, Shevchenko, Olivier
+Moysan, David Lechner, Jonathan Corbet, and Shuah Khan. The actual
+review replies came from Shevchenko and Sá. [Archived
+submission](https://lists.openwall.net/linux-kernel/2026/09/16/2648) |
+| 4.3 Bug report | The commit has no `Reported-by:` or `Link:` trailer.
+The author describes the defect in the submission. I reproduced it
+locally. The number of affected readers is unverified. |
+| 4.4 Series | Each revision was a single patch. `b4 mbox -c` recovered
+both revisions and their replies. A similarly titled TPMI submission was
+separate. No companion patch is needed. |
+| 4.5 Stable discussion | I found no stable-specific request or
+objection in the retrieved threads. Direct stable-archive searches
+returned access or search errors, so independent discussion elsewhere on
+that list remains unverified and carries no weight in the decision. |
 
-### Phase 5 — Code semantics
+### Phase 5 — Semantic analysis
 
-- **5.1 Record:** `snd_pcm_status64()` is the sole changed function.
-- **5.2 Record:** Four direct callers appear in the local source:
-  `snd_pcm_status_user64()`, `snd_pcm_status_user32()`,
-  `snd_pcm_status_user_compat64()`, and
-  `snd_pcm_substream_proc_status_read()`. They serve native and
-  compatibility status ioctls and the proc status reader. [Native
-  callers](/home/sasha/linux-cve/sound/core/pcm_native.c:1141) · [Compat
-  caller](/home/sasha/linux-cve/sound/core/pcm_compat.c:181) · [Proc
-  caller](/home/sasha/linux-cve/sound/core/pcm.c:431)
-- **5.3 Record:** `snd_pcm_update_hw_ptr()` calls
-  `snd_pcm_update_hw_ptr0()` in non-interrupt mode. A driver-reported
-  XRUN or a stop-threshold crossing can invoke `__snd_pcm_xrun()` and
-  return `-EPIPE`. The status function then reads availability and
-  computes delay using the current stream state. This explains how the
-  old result could mix pre-stop state with post-stop buffer information.
-  [Pointer update](/home/sasha/linux-cve/sound/core/pcm_lib.c:286) ·
-  [Threshold handling](/home/sasha/linux-cve/sound/core/pcm_lib.c:209) ·
-  [Status result](/home/sasha/linux-cve/sound/core/pcm_native.c:1128)
-- **5.4 Record:** The playback and capture file operations dispatch a
-  status ioctl through `snd_pcm_ioctl()`, `snd_pcm_common_ioctl()`, and
-  a status wrapper to `snd_pcm_status64()`. A process with access to the
-  PCM device can reach this path through an ordinary status query. The
-  status command has no additional capability check. [Ioctl
-  dispatch](/home/sasha/linux-cve/sound/core/pcm_native.c:3411) · [File
-  operations](/home/sasha/linux-cve/sound/core/pcm_native.c:4275)
-- **5.5 Record:** The other direct pointer-update site in
-  `pcm_native.c`, `do_pcm_hwsync()`, propagates the helper’s return. The
-  native and compatibility status wrappers share the affected
-  implementation, so one change covers all of them. [Hardware
-  sync](/home/sasha/linux-cve/sound/core/pcm_native.c:2988)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The diff modifies no functions. |
+| 5.2 Callers | The relevant consumer is the admin guide’s `kernel-abi::
+testing` directive. There is no changed kernel caller. [Admin
+guide](/home/sasha/linux-cve/Documentation/admin-guide/abi-
+testing.rst:21) |
+| 5.3 Callees | The directive obtains the ABI parser, iterates its
+generated documentation, and passes the text to the reStructuredText
+parser. The focused HTML test exercised this path. [Sphinx
+directive](/home/sasha/linux-cve/Documentation/sphinx/kernel_abi.py:127)
+|
+| 5.4 Reachability | A reader encounters the defect by viewing the
+rendered entry. The underlying debugfs read and write handlers are
+separate. The driver creates `direct_reg_access` with mode `0600` when
+the backend supports register access. [IIO backend
+implementation](/home/sasha/linux-cve/drivers/iio/industrialio-
+backend.c:231) |
+| 5.5 Similar patterns | Other IIO ABI entries already use `::` and
+indentation for examples. A scoped search found `//readback` only in the
+affected entry. [Sibling example](/home/sasha/linux-
+cve/Documentation/ABI/testing/sysfs-bus-iio-distance-srf08:15) |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`; `HEAD` was
-  `1a0388846138`. The checked-out file matched its committed blob. Lines
-  1090–1097 contain the premature state and timestamp copies followed by
-  the unchecked update. [Affected code](/home/sasha/linux-
-  cve/sound/core/pcm_native.c:1090)
-- **6.2 Record:** `git apply --check --verbose` succeeded at line 1094
-  with a −33-line offset. The upstream hunk applies verbatim.
-- **6.3 Record:** The local implementation still returns the early
-  snapshot. The related timestamp fix `ab0801e5c86d0` changes which
-  fields the 32-bit wrapper copies for `driver_tstamp`; it leaves the
-  state and trigger-time issue intact. [32-bit status
-  wrapper](/home/sasha/linux-cve/sound/core/pcm_native.c:1165)
+| Step | Record: |
+|---|---|
+| 6.1 Target and defect | `git describe HEAD` returned `v7.3.6`, and the
+Makefile independently reports `7.3.6`. The checkout contains the
+original example verbatim. |
+| 6.2 Backport difficulty | The working file, the `HEAD` blob, and the
+candidate’s parent blob all hash to `01ab94469432c…`. `git apply --check
+--verbose` succeeded. No adjustment is needed. |
+| 6.3 Equivalent fix | The file history contains only its introduction,
+and rendering local `HEAD` reproduced the defect. An equivalent
+correction is absent here. |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT.** This is shared ALSA PCM core code.
-  `CONFIG_SND_PCM` builds `pcm_native.o` and `pcm_lib.o` into `snd-pcm`,
-  giving the fix scope across PCM drivers. [Build
-  rules](/home/sasha/linux-cve/sound/core/Makefile:17)
-- **7.2 Record:** `sound/core/` is actively maintained. Its 20 most
-  recent local history entries included fixes to PCM channel maps,
-  linked streams, DMA synchronization, and timestamp reporting. The
-  import-era source independently establishes the age of this particular
-  bug.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL for this change.** The affected
+material is a debugging example for Industrial I/O backend users. The
+backend framework has a designated maintainer, who reviewed the
+correction. |
+| 7.2 Activity | The latest 20 local `drivers/iio/` commits include DAC,
+ADC, accelerometer, and sensor fixes. The subsystem is active, while
+this particular ABI file has had no intervening edits. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is applications querying ALSA
-  PCM streams. The code is shared by playback and capture. The
-  documented user impact is playback in mpv. [Local running-state
-  predicate](/home/sasha/linux-cve/include/sound/pcm.h:711) · [mpv
-  report](https://bugzilla.kernel.org/show_bug.cgi?id=222201)
-- **8.2 Record:** The query must reach the stream while it is running
-  and its own hardware-pointer update must detect the XRUN. If the
-  stream is already in XRUN when queried, the initial copy sees that
-  state. An unprivileged process with device access can issue the query.
-  Trigger frequency is unmeasured.
-- **8.3 Record:** **HIGH** for the affected application. Playback can
-  hang indefinitely because the application trusts a successful status
-  response. The report establishes an application hang; it supplies no
-  evidence of a kernel panic, system-wide deadlock, or data loss.
-  [Reporter’s
-  account](https://bugzilla.kernel.org/show_bug.cgi?id=222201)
-- **8.4 Record:** **High benefit for affected applications, low backport
-  risk.** The change corrects the information an application needs for
-  recovery. A focused C test of the local status function observed the
-  stale state and timestamp before the patch and the correct values
-  afterward, for both XRUN and drain completion. Successful running
-  queries and queries on prepared and open streams retained their
-  expected behavior.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Readers of the IIO backend register-access
+instructions, particularly those copying the example. |
+| 8.2 Trigger | Rendering the current entry consistently produced the
+malformed layout in the focused test. Any reader can encounter it
+without device access. I tested the shell text against a temporary
+regular file, without accessing hardware. |
+| 8.3 Severity | **LOW.** The rendering obscures command boundaries. In
+the shell test, the current example exited with status `127` at
+`Reading`; the patched example ran all four commands and exited with
+status `0`. There is no kernel execution failure in the diff. |
+| 8.4 Trade-off | The benefit is narrow and demonstrated. Regression
+risk is very low because the edit is confined to one tested example and
+preserves every register command and operand. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Synthesis and stable rules
 
-- **9.1 Record:** Evidence supporting backporting includes the mpv
-  report, the verified local stop path, maintainer review, a successful
-  before-and-after test, and a clean apply. The main limitations are one
-  documented reporter, unknown incidence, and no end-to-end hardware run
-  performed for this review. No conflicting local change or missing
-  dependency was found.
-- **9.2 Record:** The six requested checks against the [local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:10) are:
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For inclusion:** reproduced HTML and shell defects,
+verified correction, backend-maintainer review, exact preimage match,
+and clean application. **Against inclusion:** low severity and a limited
+audience. **Unresolved:** affected-reader count and independent stable-
+list discussion. Neither is needed to establish the defect. |
+| 9.2 Stable criteria | The six requested checks are recorded below. |
+| 9.3 Exception | **Documentation correction.** The local stable rules
+exclude trivial changes without user benefit. The rendering and shell
+tests demonstrate a concrete benefit here. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:15) |
+| 9.4 Decision | Include the patch in this checkout under the
+documentation-fix exception. |
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Stop-path inspection and the
-  focused test confirm the post-update state and timestamp. |
-  | Fixes a real user bug | PASS | The reporter identified the
-  inconsistent result in mpv. |
-  | Important issue | PASS | Playback can hang indefinitely. |
-  | Small and contained | PASS | One function, one file, +7/−1. |
-  | No new feature or API | PASS | The patch fills existing status
-  fields from the current runtime values. |
-  | Applies to this tree | PASS | The unmodified upstream hunk passed
-  the local apply check. |
-
-- **9.3 Record:** No exception category is needed. The patch qualifies
-  as a user-visible hang fix.
-- **9.4 Record:** Backport `81d17d6911a79` to the checked-out tree.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct and tested | PASS | Focused Sphinx and shell
+tests verified both intended effects. |
+| 2. Fixes a real user-visible bug | PASS | The current HTML obscures
+command boundaries, and the copied annotations cause a shell error. |
+| 3. Fixes a serious runtime issue | FAIL | Severity is low. The
+demonstrated impact is confined to the instructions. |
+| 4. Small and contained | PASS | One documentation hunk, 8 additions
+and 8 deletions. |
+| 5. No new feature or API | PASS | Only the presentation and comments
+in an existing example change. |
+| 6. Applies to this tree | PASS | Identical preimage and successful
+`git apply --check`. |
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the Makefile and `git describe HEAD`. A date- and path-
-limited subject search found the commit on `origin/master`; the local
-`master` search had no match. Read the complete message and trailers
-with `git show`. |
-| 2 | Read `git show --numstat --patch`, the complete pre-change
-function, and local update and stop helpers. Confirmed one hunk, +7/−1,
-the lock scope, and the four copied fields. |
-| 3 | Blamed the local hunk at lines 1090–1098. Read both PCM files from
-the initial import and checked its ancestry. Inspected path-limited
-file, function, and author histories, the nearby timestamp fix, and
-`MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read both revision threads
-and the Bugzilla report. Direct web-tool fetches failed and the indexed
-web search returned no results. Direct HTTP retrieval of Bugzilla and
-the mail archives succeeded. The stable archive’s HTML query returned
-403; its public-inbox mailbox search returned explicit no-match
-responses for all three queries. |
-| 5 | No semcode tool was available. Used `git grep` and source reads to
-trace the four callers, native and compat ioctl dispatch, the non-
-interrupt pointer update, both XRUN paths, drain completion, and the
-neighboring hardware-sync call. |
-| 6 | Compared the working-file hash with the `HEAD` blob, ran `git
-apply --check --verbose`, searched the local file history for related
-fixes, and inspected `ab0801e5c86d0`. Rechecked `HEAD` and the clean
-target file at the end. |
-| 7 | Read the SOUND maintainer entry, PCM Kconfig and Makefile entries,
-and the 20 most recent path-limited `sound/core/` commits. |
-| 8 | Applied the exact diff to a temporary copy. Compiled the extracted
-local `snd_pcm_status64()` and `snd_pcm_running()` before and after,
-with a simulated hardware-pointer transition. Ran five cases with
-timestamp mode both on and off. All 10 observations per version matched
-expectations. **Unverified:** hardware timing, an end-to-end mpv run on
-this checkout, and incidence beyond the reporter. |
-| 9 | Read the checkout’s stable rules and checked each requested
-criterion against the source, report, review, test, and applicability
-results. |
+- **Phase 1.** Matched the exact subject in path-limited upstream
+  history and read the commit object, body, author, and four trailers.
+- **Phase 2.** Inspected the full patch and `--numstat`. Built the
+  original and patched entry with the checkout’s `kernel_abi` Sphinx
+  extension and inspected the resulting HTML elements and command text.
+  An initial isolated build omitted the file’s cross-reference target.
+  Including that target produced two warning-free builds with `sphinx-
+  build -W`.
+- **Phase 3.** Ran line-limited blame, inspected `cdf01e0809a4c`,
+  checked tag trees and ancestry, and reviewed path-limited file,
+  author, and related-change histories. Compared the results with
+  `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes. Its
+  exact-ID network query failed, but its author-and-subject fallback
+  found v2. `b4 mbox -c` recovered seven messages across v1 and v2.
+  Independent `git patch-id --stable` comparison matched only v2 to the
+  commit. Web archive searches corroborated the submission and v1
+  feedback. Direct stable-list searches were inconclusive.
+- **Phase 5.** Semcode was unavailable. Scoped source searches and
+  direct reads identified the documentation consumer, rendering path,
+  separate debugfs handlers, and neighboring literal-block examples.
+- **Phase 6.** Checked `git describe`, Makefile version fields, the
+  working-file and Git blob hashes, path-limited history, and `git apply
+  --check --verbose`. The target file remained unmodified.
+- **Phase 7.** Read the IIO backend and subsystem maintainer entries and
+  inspected the latest 20 local `drivers/iio/` commits.
+- **Phase 8.** Ran both extracted examples under `/bin/sh -e` with a
+  temporary file. After correcting a test assertion for the shell’s
+  exact error wording, the original returned `127` and the revision
+  returned `0`. This verifies shell behavior only.
+- **Phase 9.** Read the checkout’s stable rules, confirmed the candidate
+  is in upstream history, and ran `git diff --check` successfully. The
+  decision rests on the verified documentation defect, clean
+  application, and limited scope.
 
 **YES**
 
- sound/core/pcm_native.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ Documentation/ABI/testing/debugfs-iio-backend | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
-index 0428552aab527..dd01c0e5bc995 100644
---- a/sound/core/pcm_native.c
-+++ b/sound/core/pcm_native.c
-@@ -1112,7 +1112,13 @@ int snd_pcm_status64(struct snd_pcm_substream *substream,
- 	status->trigger_tstamp_sec = runtime->trigger_tstamp.tv_sec;
- 	status->trigger_tstamp_nsec = runtime->trigger_tstamp.tv_nsec;
- 	if (snd_pcm_running(substream)) {
--		snd_pcm_update_hw_ptr(substream);
-+		if (snd_pcm_update_hw_ptr(substream) < 0) {
-+			/* update_hw_ptr may have put us in xrun state, update state */
-+			status->state = runtime->state;
-+			status->suspended_state = runtime->suspended_state;
-+			status->trigger_tstamp_sec = runtime->trigger_tstamp.tv_sec;
-+			status->trigger_tstamp_nsec = runtime->trigger_tstamp.tv_nsec;
-+		}
- 		if (runtime->tstamp_mode == SNDRV_PCM_TSTAMP_ENABLE) {
- 			status->tstamp_sec = runtime->status->tstamp.tv_sec;
- 			status->tstamp_nsec =
+diff --git a/Documentation/ABI/testing/debugfs-iio-backend b/Documentation/ABI/testing/debugfs-iio-backend
+index 01ab94469432c..2a2f2e5508c05 100644
+--- a/Documentation/ABI/testing/debugfs-iio-backend
++++ b/Documentation/ABI/testing/debugfs-iio-backend
+@@ -8,13 +8,13 @@ What:		/sys/kernel/debug/iio/iio:deviceX/backendY/direct_reg_access
+ KernelVersion:	6.11
+ Contact:	linux-iio@vger.kernel.org
+ Description:
+-		Directly access the registers of backend Y. Typical usage is:
++		Directly access the registers of backend Y. Typical usage is::
+ 
+-		Reading address 0x50
+-		echo 0x50 > direct_reg_access
+-		cat direct_reg_access
++		  # Reading address 0x50
++		  echo 0x50 > direct_reg_access
++		  cat direct_reg_access
+ 
+-		Writing address 0x50
+-		echo 0x50 0x3 > direct_reg_access
+-		//readback address 0x50
+-		cat direct_reg_access
++		  # Writing address 0x50
++		  echo 0x50 0x3 > direct_reg_access
++		  # readback address 0x50
++		  cat direct_reg_access
 -- 
 2.53.0
 
