@@ -1,64 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874519;
-	b=kfrdRGaHDdi0lJYJ3YYLTbL1AblwR1WdPGdV+jUna/FLfCSoExD4EzpCYK2/k0yp7VXb
-	 hh5UTeDNAideWgPvmFw66VJ1mwZE9i9XY5n8AeKzVZQj5ozgwde3F1QyQ9lpqF3/ameTi
-	 bprPGVUWyOHMnObLvSiRj5cGZqa8W6KUOl7JVTcOSNluHvaUcpEBD9XVtSsSORMhNVBLP
-	 kS3djxJXoKZiRCJ20j865eJlFY364SNDOKWXzqZaZ0bOmXoUPsKmzl+nS+u3VnaHwtcxM
-	 sKOxI2lDG+sMIb9EkMCQUbhIkPYzexXymPkE370RMRzXbK1jQznjkVN1f720yUAj3Qw==
+	t=1797874521;
+	b=Oz89F4WXRkbGJbrl5P7csl9q7kWN2V4ClD8rHr4e0p3LrRlJho0m3vatwsVfcq66CEhm
+	 y/s1z+dicrhL3zCUSS4j/9T9YZi38mfayWMhJOsk5be3WF/EgBi9LUNjDGuOsst1eGn1a
+	 zk1VTVJJhuqJzQLfT0KuulRv+dYoAb6XPuAniCD4dcpVw1rfSpRFZ8M6ISQ9VBMf4Qrtk
+	 E592OtV4AdHXWgZYN1WbEsC/6nbNR2nnSGZDT9Xzbl62UMo8pFnB4RyIa8ebWkj67xBUs
+	 4NcXq7uZYjrfRfVeLO6Gr5kMhX2scUcBo0EWwD4Oez4L9AVGpejHN3aWV4xzJCk+bEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874519;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874521;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=2EGneVHQTJJlcX5IHMTSpDugUFHDg0GSu8atFrhmCF0=;
-	b=bKP93ma5n/FegaIlcsI2l8meVaKWmJM4mgl4TclLAG+VsFC9vf87IlplQLp90tP3vGsW
-	 H3gsczJ5W53BzQhrc9FIERt/+gYfcCrhX4I3NHAIXWiTOHx7PkbBcqbSHXlPuZ4YSTJ7a
-	 KcXZkvdq7984OLHMMNPeWlMZLnll4QyzZtxHwhfrymM2hViKum7+gkyMokNkiLniHo70P
-	 ERLPxcffwKJvv7gN+6JuMUMEKyF1RcB6/NTX1whQHnP4Ew+OtP5rE/Dh1fHD1rFCOcDo+
-	 06kLlbNX9+Gebk1QJuPBPJqBZMiDPwoU4MzY50OIIxJ8gbUBT3g/6jxAURr1f9N68vw==
+	bh=anMbMtxs8NbwCJgSfiqGzT/FPHy6+rGdVmK+HMa9q6c=;
+	b=vYK3XFCabczZDxv6DGzLS/IrDfZhs9LKxVEqvldJ9PdkLvHkd/lWTHFyLSaW2nlvbOpq
+	 7csVdGqhf0/WGXXGHeSKPTxTeTWKQVgOCqdMrbeR2VBcfQy85UFg7vbaqFAN9K6oaUuNu
+	 +7K7UJBGHFf/OpEq4YWbJn7Qc6drcbmkCACtzQRn9Mt8jKs3vZ+KPmMct+seRUhhwZGEF
+	 P277lj11akKYLPUcRsDLeX8woX9aQQq5uonBLjLEBmJtbGo7qL/rvfU1QfTbZHA4hGZFz
+	 tmQTvr5JrO6OoQsfHsJM+QasV7vzRVKDuOrRCEABAd9Tniy+Hn96ihvf/opuLH7T+AQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bBT29cbe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lu23gJc4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC2C960AB5D8;
-	Mon, 21 Dec 2026 17:35:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D88D8606F3AB;
+	Mon, 21 Dec 2026 17:35:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bBT29cbe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 375231F000D9;
-	Mon, 21 Dec 2026 17:35:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lu23gJc4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F5C11F000DA;
+	Mon, 21 Dec 2026 17:35:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874519;
-	bh=2EGneVHQTJJlcX5IHMTSpDugUFHDg0GSu8atFrhmCF0=;
+	s=k20260515; t=1797874521;
+	bh=anMbMtxs8NbwCJgSfiqGzT/FPHy6+rGdVmK+HMa9q6c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bBT29cbeUH4R2auutb4HV73p0v5sGTf7h8ngvvJUt/CKqGe9rzetFR9EWd54CeSSC
-	 cHOqg9sTSfD9q2WoUuruEzfLEgtGEmLdERiyy/qDcBqEJhGSt9FR/A4pbai9e1/Ddx
-	 nHKt5mz/BJsd/+6PvpyweoHgFTOa3SQ87PXAsNpTIQ0hqaD4Cq4VSiFndoYoKp5s2K
-	 9tsRlqRW5JyElLoqRYjrVYDl9dibvignLd1++CGxcXJr855sroORJ6KEAgvW+/lGyf
-	 H+9pPQvIxIETHA4YD6SXY7gGi78hY0bRZU5pNo4zaLtbVU0crX/frAyXg1J6mFAxB6
-	 TnRnxTdOVZPow==
+	b=Lu23gJc4XbglNR34zOOqtMn4VE3g72qn4Qp9AmSG3BPDVrNB68N/UQrkZYazW2n1C
+	 CMQC62NCZOetlIGB0DQqlz98n1AVcyRMw/MWG/Wq8fiyGOgUqCPKWQYRVhHFmRStal
+	 0Cl0hUt+eCGZdyQsS9/Py2fgwMwfZ8vtWcRq2uAsA0BeD61RmZLDoiOelEuGnfO2k5
+	 iJNQ4PzpP2Eo/yCaldgdpo0BiGhQ8RGQJxhWamD739qNqvUm6+hq8kv4aQy9ns+TN9
+	 JF4p0RYSsMaQffIcuR1jX1g83qa82DI8T5PGuNmTv2sQBfPXm83p8bTmGkyrh/tKY6
+	 8RO6StDNfeaJw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sven Eckelmann <sven@narfation.org>,
-	Sashiko <sashiko-bot@kernel.org>,
+Cc: Cristian Deluxe <me@cristiandeluxe.dev>,
+	Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>,
-	mareklindner@neomailbox.ch,
-	sw@simonwunderlich.de,
-	a@unstable.cc,
+	tony0620emma@gmail.com,
+	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
 	pabeni@redhat.com,
-	b.a.t.m.a.n@lists.open-mesh.org,
+	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] batman-adv: bat_v: fix bonding candidate selection
-Date: Mon, 21 Dec 2026 12:00:29 -0500
-Message-ID: <20261221171316.1184659-714-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] wifi: rtw88: 8703b: complete the card-disable to card-emulation transition
+Date: Mon, 21 Dec 2026 12:00:30 -0500
+Message-ID: <20261221171316.1184659-715-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,362 +76,396 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Sven Eckelmann <sven@narfation.org>
+From: Cristian Deluxe <me@cristiandeluxe.dev>
 
-[ Upstream commit 77f653e6f7223634111366a1f5b6b0340770105e ]
+[ Upstream commit 43f6347e8bbe947d664f2ec3667c6cb6fb5e447e ]
 
-batadv_v_neigh_is_sob() implements the metric (throughput) similarity check
-as:
+On an RTL8723CS the driver cannot power the MAC on after a warm reboot:
+the power-on sequence waits forever for power ready and probe fails.
 
-  neigh2 (the reference) has a better throughput than 3/4 of the neigh1
-  (candidate) throughput
+  rtw88_8723cs mmc2:0001:1: failed to poll offset=0x6 mask=0x2 value=0x2
+  rtw88_8723cs mmc2:0001:1: mac power on failed
 
-But this results in a selection of bonding candidates in
-batadv_find_router() which have a really low throughput. But the goal must
-be to select candidates which have a good throughput.
+trans_carddis_to_cardemu_8703b has a single entry, clearing the hardware
+power-down bit. Its sibling trans_carddis_to_cardemu_8723d has six more,
+and 8822b and 8822c carry the same SDIO pair: withdraw the SDIO suspend
+request on local register 0x86 and wait for the interface to leave the
+suspended state, clear the WL suspend bit alongside the power-down bit,
+and take the 12H LDO out of sleep mode. The transition is the reverse of
+trans_cardemu_to_carddis_8703b, which sets 0x23[4] and asks the
+interface to suspend, so with those operations missing neither is ever
+undone.
 
-The neigh1/neigh2 operands must be swapped in the comparison to use the
-reference as such and select only neighbor+interface combinations with good
-throughput.
+The chip then comes back with the WLAN MAC unpowered while the SDIO
+function still enumerates and CMD52 still works, and nothing in the
+sequence wakes it. rtw_mac_pre_system_cfg() does not cover it either: it
+returns early for 8051 wcpu chips, of which this is one.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Signed-off-by: Sven Eckelmann <sven@narfation.org>
+It survives a reboot on any board where WL_REG_ON is the only reset the
+host has and the chip's rail is not switchable. On the Denver TAQ-102
+the pwrseq reset line, the BT enable line, the 32.768 kHz clock and
+every switchable PMIC rail were each toggled against a wedged chip and
+none of them cleared it, while the vendor driver recovered it every
+time.
+
+Take the operations 8723d has and this table lacks. That table's USB-only
+and PCI-only entries are left out: this chip has no such variant.
+
+Tested on an RTL8723CS over SDIO: recovers a chip left wedged by a
+previous boot, and survives repeated warm reboots and loader-mode flash
+cycles.
+
+Signed-off-by: Cristian Deluxe <me@cristiandeluxe.dev>
+Acked-by: Ping-Ke Shih <pkshih@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/178914109042.64584.1377616159988360897@cristiandeluxe.dev
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The bonding check in this tree is inverted. With B.A.T.M.A.N. V and
-bonding enabled, `batadv_find_router()` accepts next hops of arbitrarily
-low throughput. The patch swaps the comparison so a candidate must be
-above three quarters of the reference, which matches the callback
-contract and the B.A.T.M.A.N. IV implementation. It is a four-line logic
-fix and applies to the code in this checkout.
+**Backport `43f6347e8bbe` to the checked-out Linux `v7.3.6` tree.** Its
+RTL8723CS driver has the exact one-command power transition that left
+Wi-Fi unavailable after a warm reboot on the Denver TAQ-102. The fix
+restores the SDIO wake sequence, was tested on that hardware, and
+applies cleanly without the companion patch.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Subject: `batman-adv: bat_v: fix bonding candidate
-selection`. Subsystem is batman-adv B.A.T.M.A.N. V. The verb is "fix".
-The claim is that neighbor bonding picks the wrong throughput
-candidates.
+- **1.1 Record:** The subsystem is `wifi: rtw88: 8703b`. The verb is
+  “complete.” The stated intent is to bring the chip out of card-disable
+  before the driver tries to activate the MAC.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Cristian
+  Deluxe <me@cristiandeluxe.dev>`, `Acked-by: Ping-Ke Shih
+  <pkshih@realtek.com>`, `Signed-off-by: Ping-Ke Shih
+  <pkshih@realtek.com>`, and the `Link` below. There are no `Fixes`,
+  `Reported-by`, `Tested-by`, `Reviewed-by`, or `Cc` trailers. The
+  author describes the hardware test in the body. [Original submission](
+  https://patch.msgid.link/178914109042.64584.1377616159988360897@cristi
+  andeluxe.dev)
+- **1.3 Record:** The author reports that SDIO still enumerated and
+  CMD52 worked after warm reboot, but MAC register `0x06` never asserted
+  power-ready bit 1. Probe failed. The vendor driver could recover the
+  same device. The commit body gives no kernel version. The cover letter
+  identifies the test kernel as `7.3.0-rc2` and the board as a Denver
+  TAQ-102. [Hardware report and test
+  conditions](https://lore.kernel.org/linux-
+  wireless/178914109042.64584.1681714272474754544@cristiandeluxe.dev/)
+- **1.4 Record:** This is a functional fix. The failed poll, failed
+  probe, and recovery of a previously wedged device give a concrete
+  before-and-after result.
 
-**Step 1.2.** Tags in the candidate message:
-- `Reported-by: Sashiko <sashiko-bot@kernel.org>` (automated reviewer,
-  not a user or syzbot)
-- `Signed-off-by: Sven Eckelmann <sven@narfation.org>` (author; also a
-  batman-adv maintainer)
+### Phase 2 — Diff and fix quality
 
-No `Fixes:`, no `Cc: stable`, no `Tested-by`, no `Reviewed-by`. The
-absence of `Fixes:` and `Cc: stable` is expected for this review and is
-not a negative signal. The mailing-list copy also carries `Signed-off-
-by: Simon Wunderlich <sw@simonwunderlich.de>` (maintainer pull).
+- **2.1 Record:** One hunk changes one static command table,
+  `trans_carddis_to_cardemu_8703b[]`, in
+  `drivers/net/wireless/realtek/rtw88/rtw8703b.c`. The diff is **29
+  insertions and one deletion**. No function changes.
+- **2.2 Record:** Previously the transition only cleared MAC `0x05[7]`.
+  The replacement executes five operations in order: clear MAC
+  `0x05[3,7]`, clear the suspend request at SDIO-local `0x86[0]`, poll
+  until `0x86[1]` signals resume-ready, clear MAC `0x05[3,4]`, and clear
+  MAC `0x23[4]` to wake the 12H LDO. These run on the normal power-on
+  path before the power-ready poll. [Local transition and activation
+  sequence](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/rtw8703b.c:189)
+- **2.3 Record:** The bug is an incomplete hardware power-state
+  transition. Two details qualify the commit message. The local disable
+  table explicitly sets the LDO sleep bit, but contains no explicit
+  write to SDIO `0x86`. Also, “waits forever” describes the hardware’s
+  failure to become ready. The driver’s poll is bounded and returns
+  `-EBUSY`, which explains the failed probe. [Disable
+  table](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/rtw8703b.c:198) · [Poll
+  implementation](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/mac.c:140)
+- **2.4 Record:** All five operations match the local 8723D table’s
+  SDIO-applicable entries, field for field and in the same order. The
+  interpreter preserves register bits outside each write mask. The
+  concrete regression risk is the added resume-ready check on every
+  8703B power-on. A device that never asserts that bit will fail at the
+  new bounded poll. The sibling sequences and the hardware results
+  support taking that risk. [8723D table](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/rtw8723d.c:1583) · [Command
+  interpreter](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/mac.c:185)
 
-**Step 1.3.** `batadv_v_neigh_is_sob()` treats the candidate (`neigh1`)
-as the reference and accepts `neigh2` when its throughput is above three
-quarters of the candidate. `batadv_find_router()` then keeps neighbors
-whose throughput is very low. The operands need to be swapped so only
-good neighbor and interface pairs are bonding candidates. No crash,
-oops, or version range is stated. The failure mode is wrong next-hop
-selection.
+### Phase 3 — Git history
 
-**Step 1.4.** This is an explicit bug fix, not a disguised cleanup. The
-commit body describes an inverted comparison and the user-visible
-result.
+- **3.1 Record:** `git blame` attributes the entire one-command
+  transition to Fiona Klute’s `61a486bcd782`, “wifi: rtw88: Add
+  rtw8703b.c.” Release-tag ancestry places its first mainline release at
+  `v6.10`. The introducing commit is an ancestor of this checkout.
+- **3.2 Record:** There is no `Fixes` tag to follow. Blame independently
+  identifies the introducing commit. The RTL8723CS SDIO binding was
+  added by `64be03575f9e`.
+- **3.3 Record:** Local file history includes the power-control refactor
+  `fbb5e1b3637a` and RX/TX fix `a806a8160a0f`. The affected table still
+  has its original contents. Upstream, the candidate was patch 1 of 2.
+- **3.4 Record:** Path-limited author history identifies Cristian Deluxe
+  as the author of both 8703B changes in this series. `MAINTAINERS`
+  lists Ping-Ke Shih as the rtw88 maintainer. He acknowledged this
+  patch. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:23037)
+- **3.5 Record:** The second commit, `73e3b1c94c7d`, restricts a PCIe
+  DMA register write in `trans_act_to_lps_8703b[]`. It changes a
+  different table and follows the candidate. This fix uses commands and
+  register addressing already implemented in `v7.3.6` and applies
+  independently.
 
-## Phase 2: Diff analysis
+### Phase 4 — Mailing list and external evidence
 
-**Step 2.1.** One file, `net/batman-adv/bat_v.c`. The functional change
-is four lines in `batadv_v_neigh_is_sob()` plus a kernel-doc update.
-Scope is a single-function logic fix. The stat on the list is 5
-insertions and 5 deletions.
+- **4.1 Record:** `b4 dig` found the September 11 submission by author
+  and subject after its patch-ID lookup returned a server error. `b4 dig
+  -a` returned v1 only. Comparing the mailed and committed hunks
+  confirmed identical register operations. Ping-Ke Shih suggested
+  describing the vendor-driver origin more directly, confirmed the
+  settings matched, and acknowledged the patch. The retrieved thread
+  contains no NAK or stable nomination.
+  [Submission](https://lore.kernel.org/linux-
+  wireless/178914109042.64584.1377616159988360897@cristiandeluxe.dev/) ·
+  [Maintainer review](https://lore.kernel.org/linux-
+  wireless/e78eb1e6ce404a04a3001b13a1f87002@realtek.com/)
+- **4.2 Record:** `b4 dig -w` listed Cristian Deluxe, Ping-Ke Shih,
+  `linux-wireless@vger.kernel.org`, and `linux-kernel@vger.kernel.org`.
+  The maintainer replied on the thread.
+- **4.3 Record:** The author reports recovery of a previously wedged
+  RTL8723CS and successful repeated warm reboots and loader-mode flash
+  cycles. One board is documented. The cover letter’s 35 hours of
+  continuous association was a test of **both patches together**. The
+  archive search found no separate reporter. [Test
+  report](https://lore.kernel.org/linux-
+  wireless/178914109042.64584.1681714272474754544@cristiandeluxe.dev/)
+- **4.4 Record:** The cover letter and patch 2 confirm that the
+  companion change addresses a PCIe-only write during entry to low
+  power. It supplies no part of the wake sequence evaluated here.
+  [Companion patch](https://lore.kernel.org/linux-
+  wireless/178914109042.64584.11316164845616306056@cristiandeluxe.dev/)
+- **4.5 Record:** Direct lore web queries were inaccessible. The b4
+  archive backend returned the six-message wireless thread for the
+  symptom and series searches. Stable-list searches by subject and by
+  `RTL8723CS` plus “warm reboot” returned no match. I found no stable-
+  specific nomination or objection in the material retrieved.
 
-**Step 2.2.** Before, the threshold is `ifinfo1->bat_v.throughput -
-throughput/4` (three quarters of the candidate) and the function returns
-true when `ifinfo2->bat_v.throughput > threshold`. After, the threshold
-is taken from `ifinfo2` (the reference) and the function returns true
-when `ifinfo1->bat_v.throughput > threshold`. The path is the bonding
-candidate check, not probe or error cleanup.
+### Phase 5 — Code semantics and reachability
 
-**Step 2.3.** Logic/correctness. The callback contract in `types.h` says
-`is_similar_or_better` is true when neigh1 is similar or better than
-neigh2. `batadv_find_router()` calls it as `(cand_router,
-cand->if_outgoing, router, recv_if)`, so neigh1 is the candidate and
-neigh2 is the selected router. B.A.T.M.A.N. IV implements that order in
-`batadv_iv_ogm_neigh_is_sob()` (`diff >
--BATADV_TQ_SIMILARITY_THRESHOLD`). The V helper does the opposite: a
-candidate of throughput 10 against a router of 100 yields threshold 7
-and `100 > 7`, so the bad candidate is accepted. A candidate of 200
-against a router of 100 yields threshold 150 and `100 > 150`, so the
-better candidate is rejected. After the swap, the candidate must be
-strictly above three quarters of the reference.
+- **5.1 Record:** The changed object is
+  `trans_carddis_to_cardemu_8703b[]`. Its only direct consumer is
+  `card_enable_flow_8703b[]`, which runs it immediately before
+  `trans_cardemu_to_act_8703b[]`. [Power-on flow](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/rtw8703b.c:481)
+- **5.2 Record:** The RTL8723CS SDIO ID selects `rtw8703b_hw_spec`,
+  whose `pwr_on_seq` selects that flow. Both device probe and the
+  mac80211 start callback reach MAC power-on. [SDIO
+  binding](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/rtw8723cs.c:11) · [Chip
+  specification](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/rtw8703b.c:1886) · [Start
+  callback](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/mac80211.c:53)
+- **5.3 Record:** `rtw_mac_power_switch()` selects `chip->pwr_on_seq`.
+  `rtw_pwr_seq_parser()` and `rtw_sub_pwr_seq_parser()` filter commands
+  by interface and chip cut, issue masked writes, and call
+  `rtw_pwr_cmd_polling()`. Both writes and polls honor
+  `SDIO_LOCAL_OFFSET`. The 8703B uses an 8051 WLAN CPU, so
+  `rtw_mac_pre_system_cfg()` returns before the generic SDIO resume
+  handshake. [Power sequencing](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/mac.c:150) · [8051 early
+  return](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/mac.c:62)
+- **5.4 Record:** The failing probe chain is `rtw_sdio_probe()` →
+  `rtw_chip_info_setup()` → `rtw_chip_efuse_info_setup()` →
+  `rtw_chip_efuse_enable()` → `rtw_mac_power_on()` →
+  `rtw_mac_power_switch()` → sequence parser. The error propagates back
+  to probe before `rtw_register_hw()`. Ordinary device enumeration
+  reaches the failure without a userspace request. [Probe and
+  registration order](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/sdio.c:1381) · [Efuse power-
+  on](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/main.c:1919)
+- **5.5 Record:** In addition to the full 8723D match, the local 8822B
+  and 8822C tables use the same two-command SDIO suspend-request/resume-
+  ready handshake. [8822B](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/rtw8822b.c:1603) ·
+  [8822C](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/rtw8822c.c:4575)
 
-**Step 2.4.** The swap is obviously correct and matches the only caller
-and the IV callback. No locks, allocations, or API changes. The strict
-`>` is unchanged, so an exact three-quarter value still returns false.
-That mismatch with the words "at least" is pre-existing and is corrected
-only in a later comment patch. Regression risk is limited to nodes that
-already depend on the inverted selection.
+### Phase 6 — Applicability to the checkout
 
-## Phase 3: Git history
+- **6.1 Record:** `HEAD` is `1a0388846138`, tagged exactly `v7.3.6`; the
+  Makefile also reports `7.3.6`. Both the committed driver file and its
+  working copy match `b5e7ae7ebd95a`, the candidate’s preimage.
+- **6.2 Record:** `git apply --check --verbose` succeeded on the
+  upstream diff with exit status 0. No context adjustment or
+  prerequisite backport is needed.
+- **6.3 Record:** The local table still contains only the `0x05[7]`
+  write. The 8051 preconfiguration path skips the generic handshake, and
+  the path-limited history search found no equivalent fix.
 
-**Step 3.1.** `git blame` shows the comparison lines coming from
-`9786906022eba3` ("batman-adv: B.A.T.M.A.N. V - implement neighbor
-comparison API calls", Antonio Quartulli, author date 2016-01-16, commit
-date 2016-02-29). `git merge-base --is-ancestor 9786906022eba3 HEAD`
-succeeds. The same inverted arithmetic is in that commit's original
-`batadv_v_neigh_is_sob()`.
+### Phase 7 — Subsystem context
 
-**Step 3.2.** No `Fixes:` tag. The introducing commit is the one above
-and is in this tree. No intermediate commit changes the comparison. `git
-log --grep='neigh_is_sob' -- net/batman-adv/` only finds `a45e932a3c58e`
-(NULL-deref avoidance), which does not fix the operand order.
+- **7.1 Record:** **PERIPHERAL, hardware-specific.** This is the Realtek
+  rtw88 RTL8723CS SDIO driver. Its Kconfig option depends on MMC and
+  selects the 8703B chip support. [Kconfig](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw88/Kconfig:148)
+- **7.2 Record:** The subsystem is active. The latest 20 local rtw88
+  commits include SDIO, USB, PCI, and shared-core fixes. Blame shows
+  that the specific transition under review has retained its original
+  contents.
 
-**Step 3.3.** Recent history of `bat_v.c` is style, kernel-doc, and
-unrelated protocol work. This change is not patch `X/Y` in the commit
-subject. On the list it is patch 3 of a 15-patch net-next pull. Patch 4
-only changes "at least" to "more than" in the comment. Patch 5 renames
-variables. Neither is required for the comparison fix.
+### Phase 8 — Impact and risk
 
-**Step 3.4.** Sven Eckelmann is listed in `MAINTAINERS` for BATMAN
-ADVANCED and is a regular author of fixes in `net/batman-adv/`. Simon
-Wunderlich, also a maintainer, sent the pull.
+- **8.1 Record:** The affected population is users of the RTL8723CS SDIO
+  driver on hardware that retains the disabled state across reboot. The
+  Denver TAQ-102 is the verified example.
+- **8.2 Record:** The observed trigger is a warm reboot with the chip’s
+  power state retained. The author also tested loader-mode flash cycles.
+  Probe reaches the bug automatically. The available evidence
+  establishes neither prevalence across boards nor a direct unprivileged
+  trigger.
+- **8.3 Record:** **HIGH for affected users.** Probe aborts before
+  wireless hardware registration, leaving Wi-Fi unavailable. The cover
+  letter reports that disconnecting the battery cleared the wedged
+  hardware on the test board. [Hardware
+  report](https://lore.kernel.org/linux-
+  wireless/178914109042.64584.1681714272474754544@cristiandeluxe.dev/)
+- **8.4 Record:** **High benefit on affected hardware, low backport
+  risk.** Recovering a device that otherwise stays unusable across
+  reboot outweighs the risk of an additional bounded ready check. The
+  change is confined to one chip’s table, uses an established sequence,
+  and has direct hardware test evidence.
 
-**Step 3.5.** The diff uses only fields and helpers already in this
-file. It does not depend on the other patches in the series. It can be
-applied alone.
+### Phase 9 — Stable decision
 
-## Phase 4: Mailing list
+- **9.1 Record:** Evidence for backporting includes a reproduced loss of
+  Wi-Fi, a matching local failure path, successful recovery on hardware,
+  the maintainer acknowledgment, matching sibling commands, and a clean
+  dry-run. The limitations are single-board test coverage and the new
+  ready check on every power-on. The exact origin of the retained SDIO
+  suspend state is unverified.
+- **9.2 Record:** The six requested stable criteria evaluate as follows.
 
-**Step 4.1.** `b4` is installed, but the commit is not in this tree, so
-`b4 dig -c <sha>` cannot be run. lore.kernel.org returned an Anubis
-challenge. The thread is on the netdev archive:
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | All five commands match the
+8723D SDIO sequence. The author demonstrated recovery and repeated warm
+reboots. |
+| Fixes a real user-visible bug | PASS | The affected device fails probe
+before Wi-Fi registration. |
+| Fixes an important issue | PASS | The adapter can remain unusable
+across warm reboots. |
+| Small and contained | PASS | One file, one static table, 29 insertions
+and one deletion. |
+| No new feature or API | PASS | The patch uses existing commands to
+correct an existing power transition. |
+| Applies to this tree | PASS | Exact preimage match and successful `git
+apply --check` on `v7.3.6`. |
 
-- Cover: https://lists.openwall.net/netdev/2026/08/31/388
-  (`20260831135117.574836-1-sw@simonwunderlich.de`), "pull request for
-  net-next: batman-adv 2026-08-31", described as a cleanup pull
-- Patch: https://lists.openwall.net/netdev/2026/08/31/423 (patch 03/15)
-- Follow-up comment-only patch 04/15 and rename patch 05/15
+- **9.3 Record:** The applicable exception category is a hardware-
+  specific workaround. The reproduced probe failure also meets the local
+  stable rules’ ordinary real-bug criterion. [Local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:9)
+- **9.4 Record:** Backport the candidate unchanged to this checkout. Its
+  technical merit stands independently of patch 2.
 
-Simon included this patch in the pull. A review bot asked whether the
-new kernel-doc still says "at least" while the code uses `>`. Sven
-replied that this is out of scope and adjusted in a later patch (patch
-04, comment only). The same review asked for a `Fixes:` tag and a stable
-indication, noting that every kernel containing `9786906022eb` still
-accepts arbitrarily low-throughput bonding candidates. Sven replied that
-he is not allowed to add `Fixes:` lines on patches targeting net-next.
-That is a process constraint, not a rejection of the bug. No NAK.
+### Verification
 
-**Step 4.2.** Recipients were netdev, the batman-adv list, David Miller,
-Eric Dumazet, Jakub Kicinski, Paolo Abeni, Simon Horman, and Sven. The
-maintainer sent it.
+| Phase | Actions and results |
+|---|---|
+| 1 | Read the Makefile and exact HEAD tag. A path-limited mainline
+subject search located `43f6347e8bbe`. `git show` verified the subject,
+body, author, and four trailers. Initial sandbox startup failed because
+`/tmp` had exhausted its inodes. The repository reads succeeded on
+retry. The matching project had no memory directory. |
+| 2 | Compared the preimage and postimage blobs and checked `git show
+--stat`. Read the enable, disable, and activation tables and the masked-
+write and poll implementations. These verified the line count, five
+operations, LDO reversal, absence of an explicit disable-table `0x86`
+write, and bounded failure behavior. |
+| 3 | Ran line-limited `git blame`, inspected the introducing and SDIO-
+binding commits, and tested ancestry against `HEAD` and release tags.
+`61a486bcd782` is absent from `v6.9` and present in `v6.10` and `HEAD`.
+Path-limited file and author logs, the companion diff, and `MAINTAINERS`
+verified history, authorship, review role, and dependency independence.
+|
+| 4 | Ran `b4 dig`, `-a`, `-w`, and `-m`. Read the six-message mbox and
+compared the mailed and committed hunks. Direct web access failed and
+web search returned no results. After initializing b4’s archive client,
+the report and series searches retrieved the thread. Both stable-
+specific searches returned 404/no match. |
+| 5 | Semcode was unavailable. `git grep`, `rg`, and source reads traced
+the ID binding, probe, interface start, efuse setup, 8051 branch, table
+interpreter, and error propagation. A field-by-field comparison verified
+the five-command 8723D match and the 8822B/8822C handshake matches. |
+| 6 | `git describe --exact-match HEAD`, `git rev-parse`, `git hash-
+object`, `git diff HEAD`, path-limited history, and `git apply --check
+--verbose` verified the target, identical preimage, and clean
+applicability. |
+| 7 | Read the rtw88 `MAINTAINERS` and Kconfig entries and the latest 20
+local subsystem commits to verify scope and activity. |
+| 8 | Cross-checked the author’s hardware results against the local
+power-ready poll and probe’s registration order. Severity and risk are
+assessments based on those findings. |
+| 9 | Read the checked-out stable rules, verified the candidate is
+reachable from the mainline ref, and checked the final diff for
+whitespace errors. The target source file remained unchanged. |
 
-**Step 4.3.** `Reported-by` is Sashiko, an automated review bot. No
-syzkaller report, no bugzilla, no human user report. The open-mesh
-changelog for 2026.4 lists this under "bugs squashed" as "bat_v: fix
-bonding candidate selection".
-
-**Step 4.4.** The functional fix is self-contained. Patches 04 and 05
-are documentation and renaming. The rest of the 15-patch series is DAT,
-alignment, and translation-table work and does not touch this
-comparison.
-
-**Step 4.5.** No stable-list thread was found. The only stable
-discussion is the netdev review above. lore search itself was blocked.
-
-## Phase 5: Code semantics
-
-**Step 5.1.** The only modified function is `batadv_v_neigh_is_sob()`.
-It is installed as `batadv_batman_v.neigh.is_similar_or_better`.
-
-**Step 5.2.** The only call of `is_similar_or_better` is
-`batadv_find_router()` in `net/batman-adv/routing.c`. That runs only
-when `recv_if == BATADV_IF_DEFAULT` (NULL) and `bat_priv->bonding` is
-set. Callers that pass NULL, and therefore can bond, include locally
-originated unicast in `batadv_send_skb_unicast()` (`send.c`), ICMP echo
-replies, the throughput meter, and TVLV. Forwarded unicast passes the
-receive interface, so bonding is skipped. `BATADV_IF_DEFAULT` is NULL
-and is a real ifinfo key, not an error. Throughput for that key is the
-`u32` path metric written from OGMv2.
-
-**Step 5.3.** The helper gets two `batadv_neigh_ifinfo` objects,
-compares `bat_v.throughput`, and puts both references. No allocation and
-no locks of its own.
-
-**Step 5.4.** Reachable from the mesh transmit path when a user sets the
-routing algorithm to `BATMAN_V` and enables bonding. The default
-algorithm is `BATMAN_IV` (`bat_algo.c`) and bonding is initialized to 0
-(`mesh-interface.c`). `CONFIG_BATMAN_ADV_BATMAN_V` defaults to y but is
-described in Kconfig as experimental and not compatible with IV. An
-unprivileged process cannot enable this by itself. It requires the
-ability to configure the mesh interface.
-
-**Step 5.5.** The IV callback already uses candidate-versus-reference
-order. No other V site has this inverted threshold.
-
-## Phase 6: This tree
-
-**Step 6.1.** `git describe HEAD` is `v7.3.6` (`VERSION=7`,
-`PATCHLEVEL=3`, `SUBLEVEL=6`). `net/batman-adv/bat_v.c` still has the
-old comparison:
-
-```543:546:net/batman-adv/bat_v.c
-        threshold = ifinfo1->bat_v.throughput / 4;
-        threshold = ifinfo1->bat_v.throughput - threshold;
-
-        ret = ifinfo2->bat_v.throughput > threshold;
-```
-
-The bug has been in this lineage since the 2016 introduction of the V
-neighbor API.
-
-**Step 6.2.** The pre-image text matches this file, including the
-kernel-doc sentence being replaced. Expected to apply cleanly. Line
-numbers differ slightly from the patch context, but the function body
-matches.
-
-**Step 6.3.** `git log --grep` on `net/batman-adv/` shows no earlier fix
-of this comparison.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Networking, batman-adv mesh routing. Criticality is
-important for mesh users and peripheral for everyone else. It is not in
-`drivers/staging`.
-
-**Step 7.2.** The subsystem is actively maintained. The file's recent
-commits are mostly maintenance, while the broken comparison has been
-stable since 2016.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Config-specific: `CONFIG_BATMAN_ADV` plus `BATMAN_V`
-selected as the routing algorithm, plus bonding enabled, plus more than
-one candidate neighbor. Defaults do not hit it.
-
-**Step 8.2.** Trigger is ordinary locally originated traffic once those
-settings are on. It is not a rare race. It is not reachable by an
-unprivileged user who cannot configure the mesh.
-
-**Step 8.3.** Failure mode is wrong next hop. A share of that node's own
-traffic is sent over neighbors that can be far below the selected
-router, including very low throughput. That is severe throughput loss
-and practical packet loss on those flows. It is not an oops, deadlock,
-memory corruption, or privilege boundary. Severity is high for users of
-the feature and none for the default configuration.
-
-**Step 8.4.** Benefit is restoring the bonding rule that already exists
-for B.A.T.M.A.N. IV: only similar or better links are used. Risk is very
-low: four arithmetic lines, no new state, no effect when bonding is off.
-The behavior change is the fix.
-
-## Phase 9: Synthesis
-
-**For:** The comparison is inverted relative to its only caller, the
-ops-table comment, and the IV implementation. It has been wrong since
-the feature was added and is still wrong in v7.3.6. When bonding is on,
-candidates with arbitrarily low throughput are accepted and much better
-ones can be rejected. The fix is tiny, obviously correct, maintainer-
-authored, and carried in the maintainer's pull. It needs no other patch.
-The project changelog lists it as a bug fix. The missing `Fixes:` tag is
-because the series was sent to net-next, which the author said does not
-allow that tag.
-
-**Against:** Bonding defaults off, the default algorithm is still IV,
-and Kconfig calls V experimental. The report is from a review bot, not a
-user, and the bug sat unnoticed since 2016. The cover letter calls the
-batch a cleanup pull. It does not fix a crash, hang, or memory-safety
-bug.
-
-**Unresolved:** lore.kernel.org could not be fetched directly (Anubis).
-No separate stable-list discussion was found. No human reproduction
-report was found. The openwall copy of the patch and Sven's reply were
-fetched.
-
-**Stable rules:**
-1. Obviously correct and tested? PASS. The arithmetic matches the caller
-   and the IV callback. No separate `Tested-by`. The maintainer
-   submitted it.
-2. Fixes a real bug that affects users? PASS. Bonding on V selects bad
-   next hops for locally originated traffic.
-3. Important? PASS as an "oh, that's not good" misroute of user traffic
-   onto arbitrarily poor links. It is not an oops or a security bug.
-4. Small and contained? PASS. One function, about ten lines with
-   context.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS. The buggy code is present and the pre-
-   image matches.
-
-**Exception category:** None. This is a normal bug fix.
-
-The users who turn bonding on are the ones this path exists for, and for
-them the feature currently does the opposite of what it is specified to
-do. The patch does not change any other configuration.
-
-Verification:
-- [Phase 1] Parsed the candidate message: fix subject, `Reported-by:
-  Sashiko`, `Signed-off-by: Sven Eckelmann`. No `Fixes:` or `Cc:
-  stable`.
-- [Phase 2] Diff is four comparison lines plus kernel-doc in
-  `batadv_v_neigh_is_sob()`. Confirmed against the local function body.
-- [Phase 2] Caller in `routing.c` passes `(cand_router,
-  cand->if_outgoing, router, recv_if)`. `types.h` defines neigh1 as the
-  one that should be similar or better. IV uses that order
-  (`bat_iv_ogm.c`).
-- [Phase 3] `git blame`: comparison from `9786906022eba3` (2016). `git
-  merge-base --is-ancestor` confirms it is in HEAD. `git show` of that
-  commit shows the same inverted threshold.
-- [Phase 3] `git log --grep` on `net/batman-adv/` found no prior operand
-  fix. Author is a listed batman-adv maintainer.
-- [Phase 4] Openwall patch 03/15 matches this diff. Patch 04 is comment-
-  only. Sven declined `Fixes:` because the target was net-next, and did
-  not dispute the bug. lore fetch blocked by Anubis. `b4 dig` not run
-  because the commit is not in this tree.
-- [Phase 5] `is_similar_or_better` is only called from
-  `batadv_find_router()`, and only when `bonding` is set and `recv_if`
-  is NULL. Bonding default is 0. Default algorithm string is
-  `BATMAN_IV`.
-- [Phase 6] `git describe HEAD` is `v7.3.6`. Lines 543–546 of
-  `net/batman-adv/bat_v.c` still contain the buggy comparison. No
-  conflicting fix in this file's history.
-- [Phase 8] Failure mode is selection of arbitrarily low-throughput
-  bonding candidates for locally originated mesh traffic. Not a crash.
-- UNVERIFIED: No human bug report or runtime test log was found. No
-  stable-list thread was retrieved.
+**Unverified:** I did not build the kernel or independently repeat the
+hardware test. Other boards’ behavior, an unprivileged trigger, and the
+precise cause of the retained suspend state remain unverified. The
+decision rests on the documented hardware failure and recovery, the
+matching local code, and the verified patch applicability.
 
 **YES**
 
- net/batman-adv/bat_v.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ drivers/net/wireless/realtek/rtw88/rtw8703b.c | 30 ++++++++++++++++++-
+ 1 file changed, 29 insertions(+), 1 deletion(-)
 
-diff --git a/net/batman-adv/bat_v.c b/net/batman-adv/bat_v.c
-index 0c27447cf6889..2d3045733db1d 100644
---- a/net/batman-adv/bat_v.c
-+++ b/net/batman-adv/bat_v.c
-@@ -519,8 +519,8 @@ static int batadv_v_neigh_cmp(struct batadv_neigh_node *neigh1,
-  * @neigh2: second neighbour to compare
-  * @if_outgoing2: outgoing interface to use for @neigh2
-  *
-- * Return: true if the throughput of @neigh2 is at least 3/4 of the
-- *  @neigh1 throughput
-+ * Return: true if the throughput of @neigh1 is at least 3/4 of the
-+ *  @neigh2 throughput
-  */
- static bool batadv_v_neigh_is_sob(struct batadv_neigh_node *neigh1,
- 				  struct batadv_hard_iface *if_outgoing1,
-@@ -540,10 +540,10 @@ static bool batadv_v_neigh_is_sob(struct batadv_neigh_node *neigh1,
- 	if (!ifinfo2)
- 		goto err_ifinfo2;
+diff --git a/drivers/net/wireless/realtek/rtw88/rtw8703b.c b/drivers/net/wireless/realtek/rtw88/rtw8703b.c
+index b5e7ae7ebd95a..956b5093b9af7 100644
+--- a/drivers/net/wireless/realtek/rtw88/rtw8703b.c
++++ b/drivers/net/wireless/realtek/rtw88/rtw8703b.c
+@@ -187,11 +187,39 @@ static const struct rtw_pwr_seq_cmd trans_pre_enable_8703b[] = {
+ };
  
--	threshold = ifinfo1->bat_v.throughput / 4;
--	threshold = ifinfo1->bat_v.throughput - threshold;
-+	threshold = ifinfo2->bat_v.throughput / 4;
-+	threshold = ifinfo2->bat_v.throughput - threshold;
+ static const struct rtw_pwr_seq_cmd trans_carddis_to_cardemu_8703b[] = {
++	/* clear WL suspend enable and HW power down enable */
+ 	{0x0005,
+ 	 RTW_PWR_CUT_ALL_MSK,
+ 	 RTW_PWR_INTF_ALL_MSK,
+ 	 RTW_PWR_ADDR_MAC,
+-	 RTW_PWR_CMD_WRITE, BIT(7), 0},
++	 RTW_PWR_CMD_WRITE, BIT(3) | BIT(7), 0},
++	/* withdraw the SDIO suspend request */
++	{0x0086,
++	 RTW_PWR_CUT_ALL_MSK,
++	 RTW_PWR_INTF_SDIO_MSK,
++	 RTW_PWR_ADDR_SDIO,
++	 RTW_PWR_CMD_WRITE, BIT(0), 0},
++	/* and wait for the interface to leave the suspended state */
++	{0x0086,
++	 RTW_PWR_CUT_ALL_MSK,
++	 RTW_PWR_INTF_SDIO_MSK,
++	 RTW_PWR_ADDR_SDIO,
++	 RTW_PWR_CMD_POLLING, BIT(1), BIT(1)},
++	/* disable WL suspend */
++	{0x0005,
++	 RTW_PWR_CUT_ALL_MSK,
++	 RTW_PWR_INTF_ALL_MSK,
++	 RTW_PWR_ADDR_MAC,
++	 RTW_PWR_CMD_WRITE, BIT(3) | BIT(4), 0},
++	/*
++	 * take the 12H LDO back out of sleep mode, which the card-disable
++	 * transition put it into
++	 */
++	{0x0023,
++	 RTW_PWR_CUT_ALL_MSK,
++	 RTW_PWR_INTF_SDIO_MSK,
++	 RTW_PWR_ADDR_MAC,
++	 RTW_PWR_CMD_WRITE, BIT(4), 0},
+ 	{TRANS_SEQ_END},
+ };
  
--	ret = ifinfo2->bat_v.throughput > threshold;
-+	ret = ifinfo1->bat_v.throughput > threshold;
- 
- 	batadv_neigh_ifinfo_put(ifinfo2);
- err_ifinfo2:
 -- 
 2.53.0
 
