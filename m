@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873884;
-	b=QG+AaH2AdQVfPBSUbBpLCzyMpwL8g8EFcaK5qTIYGpBnRZvItmDUofbwvUJ6CFP6FmYR
-	 S0gHBrxaz/rboBQ08AgbFWuGsd0KsmgnmeD1pEUgF+lrhDzHUeaNPDG8EV0dhAcjiKw1N
-	 IZJszlta1sKsGBNkGpuvVbd+h/eWeFrIrMSfVtR7damPoBYSyICIRRwopBeRMRmLpWn89
-	 uzY1cHtQJ/a/VsmdR7fDzReEQWBgmHbyxBYTMziLcWLiBEQKPLOfgiTyPgmvQC22/Ha3/
-	 GlLv+z4oyr9mtN/2g7tIkeoHUidS8X1c816QMr+EqGCMzlky+aKaCPopQB6XNzPnstQ==
+	t=1797873886;
+	b=bP0v2cH+U7eQ1IgjuyTfKwP0/8sHsA3XIlzqEg5JqDo4JXcGuYLvX1QzFS+rBbCLlppN
+	 dgSvBDPQGhEPr3dqLdwkQf0fLxr6ZPnDqtCzKrARAiBqxvETGH9VdzEI4+wSEU1kWV/BL
+	 kBudlQE5l2/F/T4wHdzIjaZD96wVEMp+2Ko2qCkhTR3NxGSnjcfGZW9xCb9CStyrAFPID
+	 IhujwK0+/a0wXvYXI5vD94jTahuzRNhBnl2gdCR7/9szK17a+AthPyVTW5Mi6LVR+FvHB
+	 gaJsPYpJ/wJVsmjKRLiqugs8P1VavHnbaUSv5dh5TN7gN1fOIVdOCsG5iXF5rekZonw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873884;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873886;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=k23sVnxj2WJbDnjKoW1qYIWB3zxyPwrQiC63UaikgoA=;
-	b=guWsGYekSzfMN9ic84QtP6iaLZn4lu1X1vZSnPwAwjt64ARQEnr4nU9W1ye8yTmMPm2y
-	 fOHFW6ymtjr98XEvVRxRxYg+1AW2N6z87Srh+5iZFNZZWpEnDiCbLmMy8JgbwSwmchdRv
-	 XbpG70Hh1v59PgSbcnHnxgxSDNIyutnGUx7ef5ujrLt+gI7EQ4WU4xZm84lyyHZBSSo/c
-	 aaQEcUChpKplTswZ69pqxdQfVir+hk39APo9bJ87aBAe/Ss7/VtsqrutzDBTKegbYHuzA
-	 VCLDjSNv48fImJm/s3zATXCWZ2nDiRqAbWB6YzPpqHO6BfUNb4dep4cbPVGLT3HKHgA==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=wGKacmlV7xGMQaiFDQNQ18XPQyxejXUgOPCYeJzbz50=;
+	b=yGXdwTGswE56FNkbrbXyNjuBxXXISMJPLIK4L6UfXmyHkQVpfmdj6i0mtn+597u/YUX8
+	 InSl/mqecAea5Mho43zHor+adRRUs1qrgi9TWwhLYIJcyWxgBb0JdKilbZtt1/mF4kM3K
+	 mFmQbYBuG03wf0ERfsMwwpWLpLQzsw82eYqli2AvFwmxhE28f/BuEGydpW6ZumDsNV5qB
+	 9R0mfyf/232WWcskuTbW3NwCm0rIO/ZlvSEGuT9BD6msDlaKcm6QHxtdWydLpYCdF7wH4
+	 CHSbisKDnlHnNQhAPSEk+4W8qVzx0yuOsAG29sQJuYsbNiuQgoHYl6BM1uv0ndmd7zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d4xuP4YW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3EXW+TP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15DE56073503;
-	Mon, 21 Dec 2026 17:24:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 595966073502;
+	Mon, 21 Dec 2026 17:24:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d4xuP4YW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1D551F000D9;
-	Mon, 21 Dec 2026 17:24:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3EXW+TP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1A271F000DA;
+	Mon, 21 Dec 2026 17:24:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873883;
-	bh=k23sVnxj2WJbDnjKoW1qYIWB3zxyPwrQiC63UaikgoA=;
+	s=k20260515; t=1797873885;
+	bh=wGKacmlV7xGMQaiFDQNQ18XPQyxejXUgOPCYeJzbz50=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=d4xuP4YWMVaFzZF1NDC4BoiS3uVFXCuIc4Jfc7dEoLbUb1v5gboNDLlYHZgOI2EIj
-	 6saM9iq1FplRC3mdjA5Ay5sVLP1UGaYbyiStz/Tl83eSDlnpqfguziZlk815m5wBOT
-	 PepJ31UlQ3tNtHKOA00zU/r/bmlch4zRbo2FAzW7nbcYZU97CtopvPa3vqGM/VElpJ
-	 xwjPnSsmSc81ZvVNvvtLdfMCiQcikTwEkhNuar4D2idFIOXfe3Usp7vK4cQisl4fhV
-	 po09GDii0b6gQH3OX5qYeOR+UKP3ja3mUerapuQskOXrZzoe+G0K/BHMYKkO/EaEwJ
-	 RzlDcZBTWHVng==
+	b=e3EXW+TPQ44biwZJLy2h3PGEPbwwAgFErUKAzFiSdoNYThJZho+PgHa5fd29ERTMH
+	 f2NXGtuiKHYyAhSj8pmWeclVvYlHu3L0vR/mB6k52UhPAsGSxRTzGLMc91v/fnMg/2
+	 rDbNJw0EPAfO0hCQOE1qy7TfyhpNWpQJRlSQprjEMWQaOqyrvR+OByNWWybxXa8I6M
+	 sKiicEJ9aMMaNhK7GeS71TeMGmYAuvSt9cMDGotxoGHoVt55afTEm3SCHdqi8jH1Up
+	 kv77i30+tQMRIaqAJQlPQuYY0e7EVhxgAWQlPKHN6LCACDaPwUSlVBWIPD7sJkcleD
+	 9FeSJFkLWenVQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Richard Guy Briggs <rgb@redhat.com>,
-	Roman Dolgikh <rmd4work@mail.ru>,
-	Ricardo Robaina <rrobaina@redhat.com>,
-	Bradley Morgan <include@grrlz.net>,
-	Paul Moore <paul@paul-moore.com>,
+Cc: Marco Scardovi <scardracs@disroot.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	eparis@redhat.com,
-	audit@vger.kernel.org,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] audit: free proctitle in context so it can be re-set by fork on exec_binprm
-Date: Mon, 21 Dec 2026 11:54:47 -0500
-Message-ID: <20261221171316.1184659-372-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] platform/x86: asus-armoury: add power limits quirk for G614FM
+Date: Mon, 21 Dec 2026 11:54:48 -0500
+Message-ID: <20261221171316.1184659-373-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,344 +65,303 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Richard Guy Briggs <rgb@redhat.com>
+From: Marco Scardovi <scardracs@disroot.org>
 
-[ Upstream commit b09cfc161840ad3544812ad17537b4dc0e40506e ]
+[ Upstream commit d7fc7bb66283476ceab2c8e39b03f66842f7d230 ]
 
-Between the actual process startup (fork systemd) and the executable file
-replacement (exec), systemd sets a temporary file name (executable file
-name in parentheses). If an auditable system call occurs at this point,
-the audit context will latch the temporary process name into the cache.
-This name will not change again. The patch clears proctitle into the
-audit cache when the exec call is made, allowing the new process name to
-be latched.
+Add a power limits quirk entry for the ASUS G614FM laptop.
+The limits are extracted from the device's ThrottleGear XML
+configuration.
 
-Suggested-by: Roman Dolgikh <rmd4work@mail.ru>
-Link: https://github.com/linux-audit/audit-kernel/issues/170
-Signed-off-by: Richard Guy Briggs <rgb@redhat.com>
-Reviewed-by: Ricardo Robaina <rrobaina@redhat.com>
-Reviewed-by: Bradley Morgan <include@grrlz.net>
-Signed-off-by: Paul Moore <paul@paul-moore.com>
+Signed-off-by: Marco Scardovi <scardracs@disroot.org>
+Link: https://patch.msgid.link/4d561b599712eeb483c2d1f7c042827c6f8c8719.1789794282.git.scardracs@disroot.org
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The proctitle cache in this 7.3.6 tree is never dropped on exec, so a
-cmdline sampled between fork and exec stays in every later audit record
-for that task. The two-line fix belongs in this tree.
+# platform/x86: asus-armoury: add power limits quirk for G614FM
+(upstream d7fc7bb66283) → 7.3.y
 
-## Phase 1: Commit message forensics
+My verdict is YES. This is a pure-data DMI quirk entry for one laptop
+model in an existing driver, and it applies cleanly to v7.3.6. Without
+the entry, a G614FM shows the PPT tunables in sysfs, but every read and
+write of them returns -ENODEV.
 
-**Step 1.1:** [audit] [free] proctitle in the per-task audit context on
-exec so a later record can sample the new cmdline.
+## Phase 1: Commit message
 
-**Step 1.2:** Tags on `b09cfc161840` ("audit: free proctitle in context
-so it can be re-set by fork on exec_binprm"):
-- Suggested-by: Roman Dolgikh <rmd4work@mail.ru>
-- Link: https://github.com/linux-audit/audit-kernel/issues/170
-- Signed-off-by: Richard Guy Briggs <rgb@redhat.com>
-- Reviewed-by: Ricardo Robaina <rrobaina@redhat.com>
-- Reviewed-by: Bradley Morgan <include@grrlz.net>
-- Signed-off-by: Paul Moore <paul@paul-moore.com> (audit maintainer)
-- No Fixes: tag and no Cc: stable. That is expected for a commit in this
-  review queue, not a reason to reject it.
+**Step 1.1.** Record: [platform/x86: asus-armoury] [add] [a DMI power-
+limits table entry for the ASUS G614FM].
 
-**Step 1.3:** systemd, between fork and exec, installs a temporary
-cmdline (the executable name in parentheses). If any auditable syscall
-runs in that window, `audit_log_proctitle()` stores that string in
-`context->proctitle` and never replaces it. Symptom: `AUDIT_PROCTITLE`
-stays on the temporary name for the rest of the task, while `comm=` and
-`exe=` already show the real binary. Issue #170 shows this on
-NetworkManager (`proctitle=(kManager)` with
-`exe=/usr/sbin/NetworkManager`), systemd-hostnamed, and syslog-ng. The
-reporter's own patch, tested on their 6.1 kernel, changed the post-exec
-record to `proctitle=/usr/sbin/NetworkManager --no-daemon`.
+**Step 1.2.** Record: Signed-off-by Marco Scardovi (author). Reviewed-by
+and Signed-off-by Ilpo Järvinen, the pdx86 maintainer. A Link: to the v2
+submission. There is no Fixes:, Reported-by:, Tested-by: or Cc: stable
+tag.
 
-**Step 1.4:** Not a hidden bug fix. The subject and body describe a
-real, user-visible audit-record bug.
+**Step 1.3.** Record: the limits come from the laptop's ASUS
+ThrottleGear XML. No crash or trace is described. The issue is missing
+per-model data, so power tuning does not work on this laptop.
+
+**Step 1.4.** Record: this is not a disguised bug fix. It is a hardware
+quirk/ID-style table addition.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1:** One file, `kernel/auditsc.c`, +2 lines. Function modified:
-`__audit_bprm()`. Single-file surgical fix.
+**Step 2.1.** Record: one file, `drivers/platform/x86/asus-armoury.h`,
++32/-0. The only thing touched is the static `power_limits[]`
+`dmi_system_id` table. No function changes.
 
-**Step 2.2:** Before, `__audit_bprm()` only set `context->type =
-AUDIT_EXECVE` and `context->execve.argc`. After, it first calls
-`audit_proctitle_free(context)`, which `kfree`s the cached string, sets
-`value` to NULL, and sets `len` to 0. The next `audit_log_proctitle()`
-sees an empty cache and calls `get_cmdline()`. This runs on the
-successful-exec path, not on an error path.
+**Step 2.2.** Record: before, `dmi_first_match(power_limits)` finds
+nothing for board "G614FM". `init_rog_tunables()` logs "No matching
+power limits found" and returns 0 (`asus-armoury.c:1032-1035`). In that
+case `ac_rog_tunables` is NULL, so `asus_fw_attr_add()` still creates
+every power attribute whose WMI devstate exists (`asus-armoury.c:977`).
+The show/store macros then return -ENODEV whenever `!tunables ||
+!tunables->power_limits` (`asus-armoury.h:228`, `:242`, `:261`, `:278`).
 
-**Step 2.3:** Logic/correctness bug in a cache that outlives the data it
-describes. `audit_reset_context()` does not free `proctitle`. Only
-`audit_free_context()` does, and that runs at task exit.
-`audit_log_proctitle()` fills the cache once and then reuses it. Exec
-replaces `mm->arg_start`/`mm->arg_end` (ELF: `setup_arg_pages()` then
-`create_elf_tables()`) but leaves the cache. The helper is NULL-safe
-(`kfree(NULL)`), and it NULLs the pointer, so the later free in
-`audit_free_context()` cannot double-free.
+After the patch, the table entry supplies the AC/DC min/max/default
+values:
+- `pl1_spl`, `pl2_sppt` and `pl3_fppt` become writable within those
+  bounds.
+- `nv_dynamic_boost` and `nv_temp_target` also get bounds.
+- Attributes left with a max of 0 (`apu_sppt`, `platform_sppt`,
+  `nv_tgp`) are not created, through `has_valid_limit()`.
+- `requires_fan_curve = true` gates PPT writes behind an active custom
+  fan curve (`armoury_set_devstate()`, `asus-armoury.c:223-235`).
 
-**Step 2.4:** Obviously correct and minimal. `__audit_bprm()` is only
-reached from `audit_bprm()` when `audit_dummy_context()` is false, so
-`context` is non-NULL and not a dummy. The audit context is per-task.
-`audit_log_proctitle()` copies into the audit buffer and is only called
-from `audit_log_exit()` at syscall exit, which is after `exec_binprm()`
-has called `audit_bprm()`. No new API, no lock, no behavior change
-except resampling the cmdline after a successful exec. Regression risk
-is very low: one extra `get_cmdline()` per successful exec when auditing
-is on, which is what the cache was avoiding at the cost of staying
-stale.
+**Step 2.3.** Record: category (h), a hardware quirk / DMI match table
+entry.
+
+**Step 2.4.** Record: the entry is a copy of the existing G614FP entry
+without the `nv_tgp` fields, and it sits between G614FP and G614FR. Only
+the G614FM board matches it. The fan-curve gating and the min/max checks
+in `armoury_attr_uint_store` still apply. Regression risk is very low.
 
 ## Phase 3: Git history
 
-**Step 3.1:** `git blame` on `__audit_bprm()`: the function body dates
-to `d9cfea91e97d5` (Richard Guy Briggs, 2013) and `cdfb6b341f0f2`
-(2018). `audit_proctitle_free()` was added in `3f1c82502c299` (William
-Roberts, 2014, "audit: Audit proc/<pid>/cmdline aka proctitle"). The
-lifetime bug was introduced by `c3f3ea8af44d0` (2022-08-26, "audit: free
-audit_proctitle only on task exit"), which removed
-`audit_proctitle_free()` from `audit_reset_context()` and left it only
-in `audit_free_context()`. That commit's own message says the cache
-exists to avoid regenerating the string. It is a performance cache, not
-a security latch.
+**Step 3.1.** Record: the table and its consumer came with the driver in
+f99eb098090e4 ("move existing tunings to asus-armoury module", v6.19
+merge window). The neighbouring G614FP entry is d2723918d51b2.
 
-**Step 3.2:** No Fixes: tag. The introducing commit `c3f3ea8af44d0` is
-an ancestor of HEAD. `git log --oneline --grep=proctitle --
-kernel/auditsc.c` shows no later fix of this cache in this tree.
+**Step 3.2.** Record: there is no Fixes: tag. That is expected for a new
+table entry.
 
-**Step 3.3:** Recent `kernel/auditsc.c` history is unrelated audit/LSM
-work. This fix is standalone. Upstream submission was a single patch
-(v2, then v3), not a multi-patch series. The "1/5" label on the audit-
-tree merge is just pull order next to unrelated audit commits.
+**Step 3.3.** Record: the file's history is dozens of standalone "add
+support for <model>" and "add power limits quirk for <model>" commits.
+Upstream, this commit sits on top of c58bd28e12ee1 (GX651AR) and
+f03ec815842c4 (GA401IHR). It needs neither one: its context is only the
+G513R/G614FP entries, which are already in this tree.
 
-**Step 3.4:** Richard Guy Briggs is a long-time audit contributor (he
-also wrote `c3f3ea8af44d0`). Paul Moore, the audit maintainer, committed
-it.
+**Step 3.4.** Record: the author has a run of similar single-model quirk
+commits upstream: GU605CM, G533QS, GA402NV, FA608UP, FA608UH, FA608PM
+and G713QR. The author is a contributor, not the maintainer. The
+maintainer reviewed and applied the patch.
 
-**Step 3.5:** No prerequisite. `audit_proctitle_free()` is `static
-inline` in the same file and already used by `audit_free_context()`.
-`git diff cee9395acd804 HEAD -- kernel/auditsc.c` is empty: this file
-has not changed since Linux 7.3-rc1, which is the parent of
-`b09cfc161840`. The fix cherry-picks cleanly.
+**Step 3.5.** Record: no prerequisites. Every struct field it uses
+(`ppt_pl*_def`, `nv_*`, `requires_fan_curve`) already exists in `struct
+power_limits` / `struct power_data` in this tree (`asus-
+armoury.h:310-342`).
 
-## Phase 4: Mailing list and external research
+## Phase 4: Mailing list
 
-**Step 4.1:** `b4 dig -c b09cfc161840` found https://patch.msgid.link/ef
-5bf18a4b3805ec0fe5fb638963ccbdfc01d6fe.1787077711.git.rgb@redhat.com.
-`b4 dig -a` shows v2 (2026-08-06) and v3 (2026-08-18). v3 is what was
-merged. An earlier draft exported `__audit_proctitle_free()` and called
-it from `fs/exec.c`. v2 moved the call into `__audit_bprm()`. v3 reused
-the local `context` pointer instead of calling `audit_context()` twice.
-Paul Moore merged v3 into audit/dev-staging, then audit/dev, and dropped
-a redundant attachment link. No NAKs. He did not add Cc: stable. Bradley
-Morgan replied "LGTM" with Reviewed-by.
+**Step 4.1.** Record: `b4 dig -a` finds two revisions.
+- v1 (2026-08-28) used `DMI_EXACT_MATCH`, was placed in the wrong spot
+  and was badly indented.
+- Ilpo pointed out those problems on 2026-09-18.
+- v2 (2026-09-19) switched to `DMI_MATCH`, moved the entry next to the
+  other G614 models and added `requires_fan_curve`.
+- v2 is the committed version. Ilpo applied it on 2026-10-05 (b4-ty).
 
-**Step 4.2:** `b4 dig -w` recipients: linux-audit, LKML, linux-fsdevel,
-audit@vger.kernel.org, Paul Moore, Eric Paris, Steve Grubb, Roman
-Dolgikh, Ricardo Robaina. The maintainer was on the patch and applied
-it.
+There were no NAKs and nobody mentioned stable.
 
-**Step 4.3:** Issue #170, opened 2025-06-04 by rmd4ctf, labeled "bug" by
-Paul Moore. Real audit logs from a running system. The reporter traced
-`prctl(PR_SET_NAME, "(yslog-ng)")` in the systemd child, then
-`do_execveat_common` of `/usr/sbin/syslog-ng`, and showed that an
-audited syscall in between latches the temporary name. Their tested fix
-on 6.1 produced the correct post-exec proctitle, including arguments.
+**Step 4.2.** Record: recipients were Ilpo, Hans de Goede, Corentin
+Chary, Denis Benato, Luke Jones, platform-driver-x86 and LKML. The right
+maintainers were covered.
 
-**Step 4.4:** Standalone. The other commits in that audit pull
-(capability storage, filter accounting, skb length, `unlikely` hints) do
-not touch this path.
+**Step 4.3.** Record: there is no separate bug report. The data source
+is the vendor XML.
 
-**Step 4.5:** No stable-list discussion found for this subject. Nothing
-on record says it was rejected for stable.
+**Step 4.4.** Record: a standalone 1/1 patch.
 
-## Phase 5: Code semantic analysis
+**Step 4.5.** Record: a lore search of the stable list for asus-armoury
+found only "fix mini-LED mode get/set on MODE2 devices" (7.0) and
+"Prevent disabling dGPU when in use" (7.3). No model entries have been
+posted for stable, and nothing argues against them.
 
-**Step 5.1:** Modified function: `__audit_bprm()`. Helper used:
-`audit_proctitle_free()`. Consumer of the cache:
-`audit_log_proctitle()`.
+## Phase 5: Code semantics
 
-**Step 5.2:** Call chain, verified in this tree:
-- `exec_binprm()` (`fs/exec.c`) calls `audit_bprm()` only after
-  `search_binary_handler()` returns success.
-- `audit_bprm()` (`include/linux/audit.h`) calls `__audit_bprm()` only
-  when the context is not dummy.
-- `audit_log_proctitle()` has one caller: `audit_log_exit()`, and only
-  when `context->context == AUDIT_CTX_SYSCALL`.
-- `audit_log_exit()` runs from `__audit_syscall_exit()` / the uring exit
-  path's syscall side, at syscall exit, after exec has installed the new
-  mm.
+**Step 5.1.** Record: no functions are changed. The data is consumed by
+`init_rog_tunables()`, `asus_fw_attr_add()`/`has_valid_limit()` and the
+`ASUS_ATTR_GROUP_ROG_TUNABLE` show/store handlers.
 
-**Step 5.3:** `audit_proctitle_free()` only `kfree`s and clears the two
-fields. `audit_log_proctitle()` then `kmalloc`s and `get_cmdline()`,
-which reads `mm->arg_start`/`arg_end` under `mm->arg_lock`. Those are
-set by `setup_arg_pages()` and `create_elf_tables()` before the binfmt
-handler returns, so the resample sees the new image.
+**Step 5.2.** Record: `init_rog_tunables()` runs once at module init.
+The handlers are reached through the firmware-attributes sysfs files
+`/sys/class/firmware-attributes/asus-armoury/attributes/ppt_*`, which
+root writes.
 
-**Step 5.4:** Reachable from `execve`/`execveat` whenever syscall
-auditing is enabled. systemd enables audit on typical distro systems
-(the comment on `audit_uring_entry()` in this tree says so). A fresh
-`fork` gets a zeroed context from `audit_alloc()` → `kzalloc_obj()`, so
-a child that execs with no audited syscall in between is unaffected. The
-broken path is any audited syscall in the same task before exec.
-systemd's child does that on purpose (mounts, `prctl`, and so on) before
-exec. The same task that later serves requests keeps the stale cache
-until exit.
+**Step 5.3.** Record: the store path calls `armoury_attr_uint_store`
+with bounds, which calls `armoury_set_devstate` (fan-curve gate), which
+calls `asus_wmi_set_devstate`.
 
-**Step 5.5:** No sibling copy of this cache. `comm` and `exe` are read
-live at log time. Only proctitle is cached for the life of the task.
+**Step 5.4.** Record: the effect is only reachable on a machine whose
+DMI board name contains "G614FM".
+
+**Step 5.5.** Record: no other entry is a prefix of "G614FM". The only
+G614 entries are G614FP, G614FR, G614J and G614PR, so `DMI_MATCH`
+substring matching does not hit another entry first.
 
 ## Phase 6: This tree
 
-**Step 6.1:** `git describe HEAD` is `v7.3.6` (`Makefile`: VERSION 7,
-PATCHLEVEL 3, SUBLEVEL 6). `__audit_bprm()` in this checkout does not
-call `audit_proctitle_free()`. `b09cfc161840` is in the object store and
-is **not** an ancestor of HEAD. Its parent is `cee9395acd804` ("Linux
-7.3-rc1"), which **is** an ancestor. The bug introduced by
-`c3f3ea8af44d0` (2022) is present here.
+**Step 6.1.** Record: `git describe` gives v7.3.6. The driver and table
+are present, and there is no G614FM entry.
 
-**Step 6.2:** `kernel/auditsc.c` is identical between 7.3-rc1 and 7.3.6.
-Clean apply, no context adjustment.
+**Step 6.2.** Record: `git apply --check` of the upstream patch succeeds
+(hunk at offset -41). It is a clean apply.
 
-**Step 6.3:** No other proctitle-refresh fix in this tree's history for
-this file.
+**Step 6.3.** Record: no G614FM handling exists yet. The only asus-
+armoury commit in v7.3..HEAD is 100c0e14fdbb2 (the dGPU fix).
 
 ## Phase 7: Subsystem
 
-**Step 7.1:** `kernel/auditsc.c` is the syscall-audit subsystem.
-Criticality: IMPORTANT. It does not run on every machine, but it is the
-security audit trail on enterprise and distro kernels, and a wrong
-cmdline is a wrong security record.
+**Step 7.1.** Record: x86 platform driver for ASUS ROG laptops.
+Criticality is PERIPHERAL (one laptop model).
 
-**Step 7.2:** The file is actively maintained (audit and LSM changes
-through 2026). The buggy cache behavior has been in place since 2022,
-not added after 7.3 branched.
+**Step 7.2.** Record: very active development, mostly per-model table
+additions.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1:** Config-specific (`CONFIG_AUDIT` / syscall auditing) and
-then common: every systemd-started service that hits an audit rule
-between fork and exec, plus any process that is audited and then execs
-in the same task. That is normal service startup, not a rare error path.
+**Step 8.1.** Record: owners of the ASUS ROG Strix G16 G614FM.
 
-**Step 8.2:** Trigger is ordinary service start, not a crafted race.
-Unprivileged users do not have to do anything special. The window is the
-systemd child setup, which routinely issues audited calls such as
-`mount`. Once latched, the bad proctitle is logged on every later
-audited syscall of that process.
+**Step 8.2.** Record: every boot on that model. Today the user sees PPT
+attributes whose reads and writes all fail with -ENODEV. Using them
+needs root.
 
-**Step 8.3:** Failure mode is a permanently wrong `AUDIT_PROCTITLE` (the
-full command line, including arguments). `comm` and `exe` stay correct,
-so the binary path is not lost, but the arguments and the real argv are.
-Severity: HIGH for audit integrity, not a crash or memory corruption.
-Stable rules cover this as a real bug that bothers users and an "oh,
-that's not good" issue: the audit record does not describe the process
-that actually ran.
+**Step 8.3.** Record: missing hardware functionality (CPU/GPU power
+tuning does not work). No crash or corruption. Severity is LOW–MEDIUM,
+which is typical for a quirk/ID addition.
 
-**Step 8.4:** Benefit is high for anyone relying on audit logs. Risk is
-very low (2 lines, existing helper, same-task, NULL-safe, file unchanged
-since 7.3-rc1). The reporter already tested the equivalent change and
-the maintainer merged this version.
+**Step 8.4.** Record: the benefit is moderate for affected users. The
+risk is negligible: pure data, one DMI match, bounded writes, and fan-
+curve gating like the other G614 entries.
 
 ## Phase 9: Synthesis
 
-**For:** User-reported and reproduced; maintainer merged it; two
-reviewers signed off; the introducing commit is in this tree; the fix is
-two lines and applies cleanly; it restores the cmdline audit is supposed
-to record, including arguments `comm`/`exe` do not carry; the stale
-value lasts for the life of long-running services.
+**Step 9.1. Evidence.**
+- For:
+  - It is an exception-category table addition to an existing driver.
+  - It applies cleanly with no dependencies.
+  - The maintainer reviewed it, and it went through a review-driven v2.
+  - The values mirror the G614FP entry.
+  - Only one machine can match it.
+- Against:
+  - It enables functionality rather than fixing a crash.
+  - I found no stable precedent for asus-armoury model entries; earlier
+    ones were not backported.
+- Unresolved: I could not check that the numbers match the real
+  ThrottleGear XML.
 
-**Against:** Not a crash, leak, or privilege escalation. `comm` and
-`exe` remain accurate. No Cc: stable on the upstream commit. Those do
-not outweigh a wrong security log on the common systemd startup path,
-given how small and local the fix is.
+**Step 9.2. Stable rules checklist.**
+1. Obviously correct and tested: PASS. Data copied from the sibling
+   model, maintainer-reviewed. There is no Tested-by.
+2. Fixes a real bug that affects users: PASS, in the quirk sense. The
+   model's tunables are exposed but unusable.
+3. Important issue: FAIL in the strict sense. This rests on the quirk
+   exception, not on severity.
+4. Small and contained: PASS. 32 data lines in one table.
+5. No new features or APIs: PASS. The sysfs interface already exists;
+   only per-model data is added.
+6. Applies to this tree: PASS. Clean apply was verified.
 
-**Unresolved:** No stable-list thread either nominating or rejecting it.
-v1's exact lore message was not in the `b4 dig -a` list (v2 and v3
-were); the earlier three-file draft was only seen on a patch-CI page,
-and it is not what was merged.
+**Step 9.3.** Record: hardware quirk / DMI ID entry for existing
+hardware in an existing driver.
 
-Stable-rules checklist:
-1. Obviously correct and tested? **PASS** — maintainer applied v3;
-   reporter tested the same behavior change.
-2. Fixes a real bug that affects users? **PASS** — issue #170, with
-   logs.
-3. Important issue? **PASS** — durable corruption of the audit cmdline
-   field ("oh, that's not good"), not a crash.
-4. Small and contained? **PASS** — +2 lines, one function.
-5. No new features or APIs? **PASS** — the merged patch does not export
-   anything.
-6. Applies to this tree? **PASS** — `auditsc.c` matches the parent of
-   the fix.
+**Step 9.4.** This is an allowed exception (quirk/ID addition), with
+negligible regression risk for anyone except G614FM owners, who get
+working power tuning.
 
-Exception category: none. It qualifies as a normal bugfix.
-
-This should be backported to the checked-out 7.3.6 tree.
-
-Verification:
-- [Phase 1] `git show b09cfc161840`: subject, body, Suggested-by, Link
-  to issue #170, two Reviewed-by, Paul Moore's Signed-off-by. No Fixes:,
-  no Cc: stable.
-- [Phase 2] Diff is two lines in `__audit_bprm()` calling
-  `audit_proctitle_free()`. Helper at `kernel/auditsc.c:916` kfree's,
-  NULLs `value`, sets `len` to 0. `audit_reset_context()` does not touch
-  proctitle. `audit_free_context()` does.
-- [Phase 2] `audit_log_proctitle()` (`:1573`) caches only when
-  `proctitle.value` is NULL, via `get_cmdline()`.
-- [Phase 3] `git blame`: cache lifetime changed by `c3f3ea8af44d0`
-  (2022-08-26). `git merge-base --is-ancestor c3f3ea8af44d0 HEAD`
-  succeeded. `3f1c82502c299` is also an ancestor.
-- [Phase 3] `git log --grep=proctitle -- kernel/auditsc.c`: no later
-  refresh fix in this tree.
-- [Phase 4] `b4 dig -c b09cfc161840`: v3 thread at the msgid link above.
-  `b4 dig -a`: v2 then v3, merged version is v3. `b4 dig -w`: Paul Moore
-  and linux-audit were on the submission.
-- [Phase 4] Patchew thread: Bradley Morgan "LGTM"; Paul Moore merged to
-  audit/dev-staging then audit/dev; no NAK.
-- [Phase 4] GitHub issue #170: real logs, reporter's before/after test,
-  label "bug".
-- [Phase 4] Stable-list search for this subject: no relevant hits.
-- [Phase 5] `audit_bprm()` only from `fs/exec.c:1839` after a successful
-  `search_binary_handler()`. `audit_log_proctitle()` only from
-  `audit_log_exit()` at `:1786`. `get_cmdline()` in `mm/util.c` reads
-  `arg_start`/`arg_end`. ELF sets those in `setup_arg_pages()` and
-  `create_elf_tables()` before the handler returns.
-- [Phase 6] `git describe HEAD` = v7.3.6. `__audit_bprm()` at `:2600`
-  has no free. `git merge-base --is-ancestor b09cfc161840 HEAD` failed
-  (not in this tree). Parent `cee9395acd804` is "Linux 7.3-rc1" and is
-  an ancestor. `git diff` of `kernel/auditsc.c` between that parent and
-  HEAD is empty.
-- [Phase 8] Failure mode verified from the issue logs and from the cache
-  lifetime in this tree: wrong `proctitle` for the rest of the task, not
-  an oops.
-- UNVERIFIED: exact v1 lore URL (only v2/v3 came back from `b4 dig -a`).
-  Not used in the decision.
+## Verification
+- [Phase 1] Read the upstream commit d7fc7bb662834 on origin/master:
+  tags as listed. First appears at next-20261016.
+- [Phase 2] Read `init_rog_tunables()`, `asus_fw_attr_add()`,
+  `has_valid_limit()`, `armoury_set_devstate()` and the
+  `__ROG_TUNABLE_*` macros. Confirmed that an unmatched board gives
+  -ENODEV on the power attributes and that the entry adds bounds plus
+  fan-curve gating.
+- [Phase 3] Driver added by f99eb098090e4 (contained in platform-
+  drivers-x86-v6.19-1). The G614FP entry is d2723918d51b2 and is in this
+  tree. All struct fields used exist (`asus-armoury.h:310-342`).
+- [Phase 4] `b4 dig -a`: v1 on 2026-08-28, v2 on 2026-09-19, v2 applied
+  2026-10-05 by Ilpo. Read the thread: review comments were about
+  placement and the match macro, no NAKs, no stable discussion.
+- [Phase 4] A lei search of the stable list for asus-armoury found only
+  two fix backports (mini-LED MODE2 and dGPU) and no model entries.
+- [Phase 4] Stable branches 7.0.y, 7.1.y and 7.2.y carry no asus-
+  armoury.h changes beyond their base, so there is no precedent for
+  model entries.
+- [Phase 5] Grepped `DMI_BOARD_NAME "G6…"` entries. Nothing matches
+  before the new G614FM entry.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` of the
+  upstream patch succeeds (offset -41).
+- UNVERIFIED: whether the limit values match the vendor's ThrottleGear
+  XML, and whether a G614FM user has tested this on real hardware.
 
 **YES**
 
- kernel/auditsc.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/platform/x86/asus-armoury.h | 32 +++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
-diff --git a/kernel/auditsc.c b/kernel/auditsc.c
-index 2b9ce0b525111..ee7e53d2cd523 100644
---- a/kernel/auditsc.c
-+++ b/kernel/auditsc.c
-@@ -2601,6 +2601,8 @@ void __audit_bprm(struct linux_binprm *bprm)
- {
- 	struct audit_context *context = audit_context();
- 
-+	/* clear proctitle in audit context to allow replacement */
-+	audit_proctitle_free(context);
- 	context->type = AUDIT_EXECVE;
- 	context->execve.argc = bprm->argc;
- }
+diff --git a/drivers/platform/x86/asus-armoury.h b/drivers/platform/x86/asus-armoury.h
+index d605af2fdaa10..7134f80c0c427 100644
+--- a/drivers/platform/x86/asus-armoury.h
++++ b/drivers/platform/x86/asus-armoury.h
+@@ -2029,6 +2029,38 @@ static const struct dmi_system_id power_limits[] = {
+ 			.requires_fan_curve = true,
+ 		},
+ 	},
++	{
++		.matches = {
++			DMI_MATCH(DMI_BOARD_NAME, "G614FM"),
++		},
++		.driver_data = &(struct power_data) {
++			.ac_data = &(struct power_limits) {
++				.ppt_pl1_spl_min = 30,
++				.ppt_pl1_spl_max = 120,
++				.ppt_pl2_sppt_min = 65,
++				.ppt_pl2_sppt_def = 140,
++				.ppt_pl2_sppt_max = 165,
++				.ppt_pl3_fppt_min = 65,
++				.ppt_pl3_fppt_def = 140,
++				.ppt_pl3_fppt_max = 165,
++				.nv_temp_target_min = 75,
++				.nv_temp_target_max = 87,
++				.nv_dynamic_boost_min = 5,
++				.nv_dynamic_boost_max = 15,
++			},
++			.dc_data = &(struct power_limits) {
++				.ppt_pl1_spl_min = 25,
++				.ppt_pl1_spl_max = 65,
++				.ppt_pl2_sppt_min = 25,
++				.ppt_pl2_sppt_max = 65,
++				.ppt_pl3_fppt_min = 35,
++				.ppt_pl3_fppt_max = 75,
++				.nv_temp_target_min = 75,
++				.nv_temp_target_max = 87,
++			},
++			.requires_fan_curve = true,
++		},
++	},
+ 	{
+ 		.matches = {
+ 			DMI_MATCH(DMI_BOARD_NAME, "G614FP"),
 -- 
 2.53.0
 
