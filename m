@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869558;
-	b=O1m3Xmq4tut7VjJTcSr2h0ycEjQQAUOFj3nwazariRjLuiwDHYyrebNW6mRhwNs4+Yum
-	 mIQNc0mDc1HGwMMwGD721iWqX1Y3TdEQmxsFqOGYHld/eibLC48J2Lthat8awMi0U3aOz
-	 t+m2Sfw0AtU+a8ScWZVBMSf/IoRsD7wIcNDqhZb75LKhb7hOt47pcb7quHXFW4pd4fh7r
-	 aSpcDRocDJODMiQKrnlAch9yc1k5OUhKb1QkCkcfv1wopNXKvZxWaODUjhNMKQACBvnQB
-	 B2W9m6wmc6XgUkfh5hFFRtUo+H8epHZN5KuhCa7vbDwLKzUJ97wVTCTpFlRn1pI2KsA==
+	t=1797869561;
+	b=dsebAcBh93nY6AiR6X5RIJBmQAcUy0bIlFtzKKKkN1b9PHPcO11KdEKw8ctplVejHXti
+	 dUkjBTg+8wN5Ae2jQD1IAj/hhdgs92HO61OIY7BbjlCX0gk7wSHtNtFd5/Vy/tt4cqm6A
+	 1dkkw76qA/MjPK9H4XtxXAJUmxP0yDQC6Kzxvq5bm3keWEsRCCdcjWL3xgu2rrNdZTpX/
+	 JgDSniIAapHb+3ss7DEKkO5RZ97kdEW0/tebJqiTB6nQIqsziBdmNhxojz1+vshOh+u6/
+	 WpmnobyZNGkCvloOwweSo63gIGHgNegEDGoc8z539vHAe4AHYgI+ql3rVW+re64mJBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869558;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869561;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=clmYMRqMnuUKTB7YL5OXIsP9Dqjcjll3gVu2sgwXF3g=;
-	b=o5a94kK7OZ4XfnlbjCYqe4iDlVa51lL2P+4XCov2RZe/zMC8yf8yh+ZzrTVaijdgH8V8
-	 2KemBqTXPZdxZ3DsDkpvTx0oF3tX9hRvkSM78VZat6WEs5TQ7BuGnu8PcRaBwXM7ZlZa1
-	 w2bw/UUnV69DLDsPW6p+ktX9VtVuR7NQZymJcTqxuIHUBB4hra7MQLEbZaj8zidEZSrJa
-	 8XGBJzqSYG7vlTE4Nda5CR6I2b6mK1mxtPL6KYPO0/qM+fPJjx57dNIyilaQmQW6IsDpA
-	 l+BhsWkvXtXvk5QZ4YzwoyxWetvYptu40UcN5FMiE5ESpmirCIurACAthn4Fg9EtJ6w==
+	bh=aCn2RTs3OgmYcMIc4cVj41IgWIT6nu0pTM+JFgqrfU0=;
+	b=4+rubioVeCD+iVfV32kDa5PhY78uAhS19sOKZuQbSAqPkpwxZoQCuJVAx8kAwyinasd3
+	 5UYg6MfcBTJgMFtvwslN3tonfCUI8nz+nv1IugdKxE8a5vqmwOWJkQp1X03aQnxrFGWL+
+	 6gHG0wZ5pm3h0iIa5NVo03zt1n/yOhC4GJ54PinTZWSTtXRqANUN96gaxz7XSeqKpKVIo
+	 sS4n/d5UfULpKrmem8lVot6NJo8nCZwFAeu/hknhkbzE8Nbdm9wmb++Fxt/qsyqvkv+Oj
+	 F0lSRYCdEFRZn8h1O1kP7TnLUZtfsBg2CGaHajP6fea5/+epvKpcAvJ2q4E5RTTE3yQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aPiNKBMG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KrShjFcQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69BF1606A31A;
-	Mon, 21 Dec 2026 16:12:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2296606A333;
+	Mon, 21 Dec 2026 16:12:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aPiNKBMG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC68C1F000DB;
-	Mon, 21 Dec 2026 16:12:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KrShjFcQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 507F81F000D9;
+	Mon, 21 Dec 2026 16:12:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869558;
-	bh=clmYMRqMnuUKTB7YL5OXIsP9Dqjcjll3gVu2sgwXF3g=;
+	s=korg; t=1797869560;
+	bh=aCn2RTs3OgmYcMIc4cVj41IgWIT6nu0pTM+JFgqrfU0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aPiNKBMGTU/YUEmDSJ2R29DaLoWQlYCdkkQyE6OCv0s9pvK203Qqgrrf4O09vOaml
-	 lge+MjtFw1E/FKswPCX/JbT6Z6CLCZAcn4yIGJRzobcv+nEMA6TXLHYXWYE+9EKMMf
-	 9yyYjiwqaz58fUqCC1/tpXK11bsOfgXddPlm7eD4=
+	b=KrShjFcQ1BvBo5ALjplzce1iAA3i89HWO3FR+CAPV2z2N22W5QKTJzv8AhHaZoJIa
+	 2rNJvFxrApECNrf3+/sMYEA0kVPmfLn52VoIEfVpQTLt6DGPfaUYPQ6k926zcFIFd3
+	 VmhoIgsdv70ynd7Z87a8lgeBKQoAORvndd3P6ddw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nikolai Kalinin <nikolai@kalinidze.me>,
-	Vladimir Petrzhikovskii <vladimir@dfb.sh>,
-	Dragos Tatulea <dtatulea@nvidia.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>
-Subject: [PATCH 6.18 077/336] vdpa/mlx5: Bound the KLM count of the user MR
-Date: Mon, 21 Dec 2026 16:50:18 +0100
-Message-ID: <20261221155105.120532085@linuxfoundation.org>
+	Pauli Virtanen <pav@iki.fi>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Mark Bundschuh <mkbund@amazon.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 086/336] Bluetooth: L2CAP: add l2cap_chan_close_unlocked() and locking helpers
+Date: Mon, 21 Dec 2026 16:50:27 +0100
+Message-ID: <20261221155105.330160972@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -69,118 +69,182 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Vladimir Petrzhikovskii <vladimir@dfb.sh>
+From: Pauli Virtanen <pav@iki.fi>
 
-commit 8ce544de43bf4fe732a9d45f1fbc98ef77b3a34a upstream.
+[ Upstream commit 608e0b7a675b2affbbf38167cad0fa63d8e064f7 ]
 
-create_user_mr() builds one indirect MKey that covers the whole vhost
-IOTLB. It fills each gap between two mappings with null KLMs, one per
-GiB, and never checks the total number of KLMs against the device
-limit, MLX5_CAP_GEN(log_max_klm_list_size).
+l2cap_chan_close() requires holding chan->lock and chan->conn->lock if
+associated chan->conn exists, to guard eg. conn->chan_l. Taking the
+locks with right ordering requires handling a race condition.
 
-With a virtio-IOMMU the guest chooses the IOVAs: the VMM (QEMU)
-forwards each map the guest makes to the vhost-vDPA device. If the
-guest maps one page at IOVA 0 and one at IOVA 2^58, the driver needs
-more than 2^28 KLMs. create_indirect_key() computes the buffer size in
-an int, which overflows: the driver allocates 336 bytes, and
-fill_indir() then writes 16 bytes per KLM, 4 GiB in total, far past
-the end of the buffer.
+Add helper function l2cap_chan_(un)lock_conn that do the locking right.
 
-For a huge gap the count is also wrong: the number of null KLMs of one
-gap does not fit in the int that holds it, and rounding the gap up to
-whole GiB wraps.
+Add l2cap_chan_close_unlocked() that does not require locks to be held,
+as all callsites do this lock -> close -> unlock pattern.
 
-Refuse a map that needs more KLMs than the device supports, or more
-than fit in a CREATE_MKEY command, before any key is created. A normal
-guest is unaffected: memory at 0-3 GiB and 4-68 GiB needs 68 KLMs.
-
-Found by an LLM code review agent auditing vhost-vDPA backends. We have
-no mlx5 hardware, so the fix is untested on it.
-
-Fixes: 94abbccdf291 ("vdpa/mlx5: Add shared memory registration code")
-Cc: stable@vger.kernel.org
-Co-developed-by: Nikolai Kalinin <nikolai@kalinidze.me>
-Signed-off-by: Nikolai Kalinin <nikolai@kalinidze.me>
-Signed-off-by: Vladimir Petrzhikovskii <vladimir@dfb.sh>
-Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20261120-b4-mlx5-klm-v2-1-5b37ace483ff@dfb.sh>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Link: https://syzkaller.appspot.com/bug?extid=0e4ebcc970728e056324
+Signed-off-by: Pauli Virtanen <pav@iki.fi>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Stable-dep-of: 79ff49a72c06 ("Bluetooth: L2CAP: fix race condition in l2cap_sock_shutdown()")
+[ 3269701cb256 ("compiler-context-analysis: Add infrastructure for
+  Context Analysis with Clang") is not backported because it adds the
+  Clang context analysis framework this branch lacks, so the
+  __must_not_hold, __acquires/__cond_acquires, __context_unsafe go. ]
+Signed-off-by: Mark Bundschuh <mkbund@amazon.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/vdpa/mlx5/core/mlx5_vdpa.h |    2 +-
- drivers/vdpa/mlx5/core/mr.c        |   23 ++++++++++++++++++++---
- 2 files changed, 21 insertions(+), 4 deletions(-)
+ include/net/bluetooth/l2cap.h | 15 +++++++++
+ net/bluetooth/l2cap_core.c    | 60 ++++++++++++++++++++++++++++++++---
+ 2 files changed, 70 insertions(+), 5 deletions(-)
 
---- a/drivers/vdpa/mlx5/core/mlx5_vdpa.h
-+++ b/drivers/vdpa/mlx5/core/mlx5_vdpa.h
-@@ -32,7 +32,7 @@ struct mlx5_vdpa_mr {
- 	/* list of direct MRs descendants of this indirect mr */
- 	struct list_head head;
- 	unsigned long num_directs;
--	unsigned long num_klms;
-+	u64 num_klms;
+diff --git a/include/net/bluetooth/l2cap.h b/include/net/bluetooth/l2cap.h
+index d21644d0f69c7..3f612956c53b1 100644
+--- a/include/net/bluetooth/l2cap.h
++++ b/include/net/bluetooth/l2cap.h
+@@ -969,6 +969,7 @@ int l2cap_add_scid(struct l2cap_chan *chan,  __u16 scid);
  
- 	struct vhost_iotlb *iotlb;
+ struct l2cap_chan *l2cap_chan_create(void);
+ void l2cap_chan_close(struct l2cap_chan *chan, int reason);
++void l2cap_chan_close_unlocked(struct l2cap_chan *chan, int reason);
+ int l2cap_chan_connect(struct l2cap_chan *chan, __le16 psm, u16 cid,
+ 		       bdaddr_t *dst, u8 dst_type, u16 timeout);
+ int l2cap_chan_reconfigure(struct l2cap_chan *chan, __u16 mtu);
+@@ -995,4 +996,18 @@ void l2cap_conn_put(struct l2cap_conn *conn);
+ int l2cap_register_user(struct l2cap_conn *conn, struct l2cap_user *user);
+ void l2cap_unregister_user(struct l2cap_conn *conn, struct l2cap_user *user);
  
---- a/drivers/vdpa/mlx5/core/mr.c
-+++ b/drivers/vdpa/mlx5/core/mr.c
-@@ -206,6 +206,15 @@ static int klm_byte_size(int nklms)
- 	return 16 * ALIGN(nklms, 4);
++bool l2cap_chan_lock_conn(struct l2cap_chan *chan);
++
++/* Release macro for l2cap_chan_lock_conn */
++#define l2cap_chan_unlock_conn(chan, conn_locked)			\
++	({								\
++		struct l2cap_chan *__chan = (chan);			\
++		struct l2cap_conn *__conn = __chan->conn;		\
++		l2cap_chan_unlock(__chan);				\
++		if (conn_locked) {					\
++			mutex_unlock(&__conn->lock);			\
++			l2cap_conn_put(__conn);				\
++		}							\
++	})
++
+ #endif /* __L2CAP_H */
+diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
+index 72de4b3fc2f47..10d1e01d6ef93 100644
+--- a/net/bluetooth/l2cap_core.c
++++ b/net/bluetooth/l2cap_core.c
+@@ -62,6 +62,7 @@ static void l2cap_tx(struct l2cap_chan *chan, struct l2cap_ctrl *control,
+ static void l2cap_retrans_timeout(struct work_struct *work);
+ static void l2cap_monitor_timeout(struct work_struct *work);
+ static void l2cap_ack_timeout(struct work_struct *work);
++static void __l2cap_chan_close(struct l2cap_chan *chan, int reason);
+ 
+ static inline u8 bdaddr_type(u8 link_type, u8 bdaddr_type)
+ {
+@@ -448,7 +449,7 @@ static void l2cap_chan_timeout(struct work_struct *work)
+ 	else
+ 		reason = ETIMEDOUT;
+ 
+-	l2cap_chan_close(chan, reason);
++	__l2cap_chan_close(chan, reason);
+ 
+ 	chan->ops->close(chan);
+ 
+@@ -859,7 +860,7 @@ static void l2cap_chan_connect_reject(struct l2cap_chan *chan)
+ 	l2cap_send_cmd(conn, chan->ident, L2CAP_CONN_RSP, sizeof(rsp), &rsp);
  }
  
-+#define MLX5_VDPA_MAX_KLMS_INLEN \
-+	ALIGN_DOWN((INT_MAX - MLX5_ST_SZ_BYTES(create_mkey_in)) / 16, 4)
+-void l2cap_chan_close(struct l2cap_chan *chan, int reason)
++static void __l2cap_chan_close(struct l2cap_chan *chan, int reason)
+ {
+ 	struct l2cap_conn *conn = chan->conn;
+ 
+@@ -908,8 +909,57 @@ void l2cap_chan_close(struct l2cap_chan *chan, int reason)
+ 		break;
+ 	}
+ }
 +
-+static u64 max_klms(struct mlx5_vdpa_dev *mvdev)
++void l2cap_chan_close(struct l2cap_chan *chan, int reason)
 +{
-+	return min_t(u64, BIT_ULL(MLX5_CAP_GEN(mvdev->mdev, log_max_klm_list_size)),
-+		     MLX5_VDPA_MAX_KLMS_INLEN);
++	__l2cap_chan_close(chan, reason);
++}
+ EXPORT_SYMBOL(l2cap_chan_close);
+ 
++/* Take chan->lock. If chan->conn is non-NULL, take new reference on it, take
++ * chan->conn->lock, and return true. Otherwise return false.
++ */
++bool l2cap_chan_lock_conn(struct l2cap_chan *chan)
++{
++	/* Handle conn->lock > chan->lock ordering + race on chan->conn */
++	for (;;) {
++		struct l2cap_conn *conn;
++
++		l2cap_chan_lock(chan);
++		conn = chan->conn;
++		if (conn)
++			l2cap_conn_get(conn);
++		l2cap_chan_unlock(chan);
++
++		if (conn)
++			mutex_lock(&conn->lock);
++
++		l2cap_chan_lock(chan);
++
++		if (chan->conn != conn) {
++			l2cap_chan_unlock(chan);
++			if (conn) {
++				mutex_unlock(&conn->lock);
++				l2cap_conn_put(conn);
++			}
++			schedule();
++			continue;
++		}
++
++		return chan->conn;
++	}
 +}
 +
- #define MLX5_VDPA_MTT_ALIGN 16
- 
- static int create_direct_keys(struct mlx5_vdpa_dev *mvdev, struct mlx5_vdpa_mr *mr)
-@@ -502,6 +511,7 @@ static int create_user_mr(struct mlx5_vd
- {
- 	struct mlx5_vdpa_direct_mr *dmr;
- 	struct mlx5_vdpa_direct_mr *n;
-+	u64 klm_limit = max_klms(mvdev);
- 	struct vhost_iotlb_map *map;
- 	u32 pperm = U16_MAX;
- 	u64 last = U64_MAX;
-@@ -509,7 +519,7 @@ static int create_user_mr(struct mlx5_vd
- 	u64 pe = U64_MAX;
- 	u64 start = 0;
- 	int err = 0;
--	int nnuls;
-+	u64 nnuls;
- 
- 	INIT_LIST_HEAD(&mr->head);
- 	for (map = vhost_iotlb_itree_first(iotlb, start, last); map;
-@@ -523,8 +533,8 @@ static int create_user_mr(struct mlx5_vd
- 					/* We have a hole in the map. Check how
- 					 * many null keys are required to fill it.
- 					 */
--					nnuls = MLX5_DIV_ROUND_UP_POW2(map->start - pe,
--								       LOG_MAX_KLM_SIZE);
-+					nnuls = DIV_ROUND_UP_POW2(map->start - pe,
-+								  MAX_KLM_SIZE);
- 					mr->num_klms += nnuls;
- 				}
- 				err = add_direct_chain(mvdev, mr, ps, pe - ps, pperm, iotlb);
-@@ -540,6 +550,13 @@ static int create_user_mr(struct mlx5_vd
- 	if (err)
- 		goto err_chain;
- 
-+	if (mr->num_klms > klm_limit) {
-+		mlx5_vdpa_warn(mvdev, "map needs %llu KLMs, limit is %llu\n",
-+			       mr->num_klms, klm_limit);
-+		err = -E2BIG;
-+		goto err_chain;
-+	}
++void l2cap_chan_close_unlocked(struct l2cap_chan *chan, int reason)
++{
++	bool have_conn;
 +
- 	err = create_direct_keys(mvdev, mr);
- 	if (err)
- 		goto err_chain;
++	have_conn = l2cap_chan_lock_conn(chan);
++	__l2cap_chan_close(chan, reason);
++	l2cap_chan_unlock_conn(chan, have_conn);
++}
++EXPORT_SYMBOL(l2cap_chan_close_unlocked);
++
+ static inline u8 l2cap_get_auth_type(struct l2cap_chan *chan)
+ {
+ 	switch (chan->chan_type) {
+@@ -1602,7 +1652,7 @@ static void l2cap_conn_start(struct l2cap_conn *conn)
+ 			if (!l2cap_mode_supported(chan->mode, conn->feat_mask)
+ 			    && test_bit(CONF_STATE2_DEVICE,
+ 					&chan->conf_state)) {
+-				l2cap_chan_close(chan, ECONNRESET);
++				__l2cap_chan_close(chan, ECONNRESET);
+ 				l2cap_chan_unlock(chan);
+ 				continue;
+ 			}
+@@ -1610,7 +1660,7 @@ static void l2cap_conn_start(struct l2cap_conn *conn)
+ 			if (l2cap_check_enc_key_size(conn->hcon, chan))
+ 				l2cap_start_connection(chan);
+ 			else
+-				l2cap_chan_close(chan, ECONNREFUSED);
++				__l2cap_chan_close(chan, ECONNREFUSED);
+ 
+ 		} else if (chan->state == BT_CONNECT2) {
+ 			struct l2cap_conn_rsp rsp;
+@@ -7773,7 +7823,7 @@ static inline void l2cap_check_encryption(struct l2cap_chan *chan, u8 encrypt)
+ 			__set_chan_timer(chan, L2CAP_ENC_TIMEOUT);
+ 		} else if (chan->sec_level == BT_SECURITY_HIGH ||
+ 			   chan->sec_level == BT_SECURITY_FIPS)
+-			l2cap_chan_close(chan, ECONNREFUSED);
++			__l2cap_chan_close(chan, ECONNREFUSED);
+ 	} else {
+ 		if (chan->sec_level == BT_SECURITY_MEDIUM)
+ 			__clear_chan_timer(chan);
+-- 
+2.53.0
+
 
 
