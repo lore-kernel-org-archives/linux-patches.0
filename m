@@ -1,67 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875023;
-	b=FfaboFMFivfx0MxfKUJ9MFqwdw/fRX4rRsJhUcB+OKTWTT6v4FQUTzCifNrzkGkbu2GA
-	 fnPm7AaM6e6GK+01UffnauifOzLB4KcGE8pVyE1oQyQXlUBA3vvAxRciVsOVy+GR9O6eI
-	 jn3OXwxtfutc1a782KaUwh/7qyBgT4gC+4uguy/X7wK6DCCMKV4rUiZb4jKkEeyiD85XG
-	 URV0hto1PZJk6SMpxmEkzpMO8w9+fmTNm01oRXkTmFy0DROjPdXFhLyoDSZwaQr+Eyqee
-	 q/KbAqs0Q/j5EkP/qQqovJ4Uq5I+v3LmMBhKoA/Uar5LNHYkztUmFQ7bfj1lOxKaKUA==
+	t=1797875024;
+	b=wiWOJesISOtsQ+UeKGxltQmya7audbc4tCbWKKX+921j7GMO1pIu7MXTLjX4wzRUsd42
+	 NYAwpX3x7Us0MF4KcXqz9wmvT9oGOVJUcVeq8DcgI1ehxumPfOHzbS4uikq3x8gESUC1K
+	 Z399WnKLae0BggRYdBCfKbxl5Tt+MUGQJTexC2sQVnxm67fAeBocBNepNYyYzOL5RFhep
+	 aO8lwJx5UOSAjnDozpC7+8gj0fLkSpWeI+uKzqiFysR7Yeede+IQURHVUs4K5zzzFtPfA
+	 dCJXMIbf7piu1LwMrwULaVZBIUt8dliZHQ8dTQsxGDKydJWiNSbVT/lEEYSgCrWVqKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875023;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875024;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=5z/1M8svulRF8ZRTzvz54Y8/jnapzP0iopG/8t1CGLw=;
-	b=O7rPyttzWhF6kr3i4fA5/gi/0urxLVg27s+jDV+Wt5m6uikYsZUwLZcyCUk8e4PvOHYF
-	 LADNm1rhCv05HZjBajylw07ff3HHeX7vDANtc4hc6ag3iQsSrsFSEqw5LFZpZhcbgxcMl
-	 ol0pybxYWGNpL3bplmKEJd7dOuM9t1iJY+W9C8jkX4X4eCVZNTbGCNUIoOJlKyvLP12Mp
-	 ztWVshPCflcnERJ3eJn1LLyPN6mQtbJpnQLZdvIu7nLQD+ujg3PqrnJ2MBfOkKlcP0Dnp
-	 y5DcqXbDeUByj4RgNZ4Yi14vePk47fsp5nh8ldz7Njvc25C340CkIqEXqYnv/VEs5uA==
+	bh=MGnQBMixfaFQcCvefOkl3PwVJh7W0wx2HMDN9QiKRkQ=;
+	b=w8oA/g3XJf962XF5UPnMJkzGEaGQzniCheNd7tS1bJetFQn0CIcZe4lC3BoLNMvtO/GA
+	 P7PZdyxBCJ7ddtkCoqZcoZGUXGhrlNQi2bEo1zG8MKhbsQJ0NgpZ9cJ08+yMbEw3jqn6s
+	 628WIktn/0M7ub3vgADS+yS8MjYgWj9CS+WAV9zRIM28uxxBaoJ3erAwnNDzxtKtW2OOp
+	 BQhFdIRUKumZjNUEZiWI65v3gTl8xmEZvxGHeDB+H9yUAtvDJ52b96C1kKaZisx3xc116
+	 N2TYXD8BSRArZ5jl3XXRYbdWjKYYfpFH14TkylFyGFwXvURH3Rbmd2EOe5LCYVJGedQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oRI1xDM9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izf9ahw6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04E786087934;
-	Mon, 21 Dec 2026 17:43:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5DE96170F8D;
+	Mon, 21 Dec 2026 17:43:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oRI1xDM9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FE7D1F008B5;
-	Mon, 21 Dec 2026 17:43:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izf9ahw6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4823A1F000DC;
+	Mon, 21 Dec 2026 17:43:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875022;
-	bh=5z/1M8svulRF8ZRTzvz54Y8/jnapzP0iopG/8t1CGLw=;
+	s=k20260515; t=1797875024;
+	bh=MGnQBMixfaFQcCvefOkl3PwVJh7W0wx2HMDN9QiKRkQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oRI1xDM93oD8NmD+l8Fypfs7yOfxuYg1iKuJv/yJDBkcAW8bRorTPbK9Qvd0kzbuC
-	 6xgMQkQcyqHXzWABbDP9z9fl1ei08BPjQyoXdWnzaAfLu9roJV5g77jJ0v62NCuiHB
-	 jQflcMaINJQLPwEaB+vj6Woq85uWmFemrKmA0i4JBWSP4sDDfJYsmDVsJEPXyP07TI
-	 FBzU7v13RqCEYg21NuVdK/qKndFHoQkQl6JRKK6GBnWnsPpj2uU7p8Kp9/4IfgXjtL
-	 dl70amyDmXTm1Wp8pzdFrWVclI/XScfieVuY61BWPONpC0W9I+o4CQig5fJVt4cAqp
-	 yM0G5dGwgiPSA==
+	b=izf9ahw6AlJ6IXRwXRsWf8JVd9VrNyU9fJvWH70XM5o+B9PglubAFPEFw0l53revj
+	 2FP3x/SIN4wKZTtxlUNVnKQEigxtHo0l9wChE/FH1Qwi62CTCzadPm2HPb/fVJ6eet
+	 RSo8p4LolEMa8Jq6/oKKhkBtYqNoErL9lZVIqQsfXIgFhtu7GmDUH6ewkEJi110E5L
+	 UjGJfgQiiVl83Dg+qbqN4BkkwFk9aj8ZV1uOZWbh4xb7nK1Lg/fEO5n4VCZ4Zg89VV
+	 EeoiiemN3hSpC7mw9DDWrTokllILnQKjWxXHObHaVKIG/XJAKp96Ul1tHM1lzi/BW0
+	 YrTbMNOUgf4Kg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Tomasz Siemek <tomasz.siemek@amd.com>,
-	Alvin Lee <alvin.lee2@amd.com>,
-	James Lin <pinglei.lin@amd.com>,
-	Daniel Wheeler <daniel.wheeler@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Oleg Keri <okerixx@gmail.com>,
+	Jiri Kosina <jkosina@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	harry.wentland@amd.com,
-	sunpeng.li@amd.com,
-	Rodrigo.Siqueira@amd.com,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	jikos@kernel.org,
+	benjamin.tissoires@redhat.com,
+	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Use mpcc_id instead of hubp instance
-Date: Mon, 21 Dec 2026 12:05:12 -0500
-Message-ID: <20261221171316.1184659-997-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] HID: lenovo: suppress phantom radio control input on Yoga Slim 7x Gen 11
+Date: Mon, 21 Dec 2026 12:05:13 -0500
+Message-ID: <20261221171316.1184659-998-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -80,372 +71,334 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Tomasz Siemek <tomasz.siemek@amd.com>
+From: Oleg Keri <okerixx@gmail.com>
 
-[ Upstream commit 8e4670efd6dd231967bcf19e52efc31c5b7c7d4f ]
+[ Upstream commit 79aff9af185a96664218c2bad407046dccb4cf0a ]
 
-[why]
-Hubp pointer is not initialized for older asics.
+The ITE keyboard controller (048d:83db) declares a Wireless Radio Controls
+application collection, which hid-input registers as a second input device
+advertising KEY_RFKILL. That collection never reports anything: the
+airplane mode key is wired to the embedded controller and reaches the host
+as EC event 0x19, where the platform driver emits the key.
 
-[how]
-Use mpcc_id field from plane resources instead of instance number
-by dereferencing hupb pointer.
+Map the collection to nothing so hidinput_has_been_populated() discards it
+and userspace is left with a single, real KEY_RFKILL source.
 
-Reviewed-by: Alvin Lee <alvin.lee2@amd.com>
-Signed-off-by: Tomasz Siemek <tomasz.siemek@amd.com>
-Signed-off-by: James Lin <pinglei.lin@amd.com>
-Tested-by: Daniel Wheeler <daniel.wheeler@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Oleg Keri <okerixx@gmail.com>
+Signed-off-by: Jiri Kosina <jkosina@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The checked-out tree is **v7.3.6**. This commit stops a NULL dereference
-of `plane_res.hubp` when the MPCC id is filled in, which is the crash on
-DCE (Vega and older) introduced by refactors already in this tree. It
-should be backported here.
+**Backport `79aff9af185a` to the checked-out v7.3.6 tree.** When the
+Yoga Slim 7x Gen 11 keyboard enumerates, the local HID code advertises
+an airplane-mode key that the keyboard never reports. The patch removes
+that false capability. Its device-ID prerequisite is present, the patch
+applies cleanly, and the patched driver compiles.
 
-## Phase 1: Commit message
+The benefit is limited to accurate input enumeration. v7.3.6 lacks both
+the Gen 11 board device tree and the platform driver that delivers the
+real airplane-mode key. Suppressing the unused HID source works
+independently of that driver. This backport alone does not provide a
+working airplane-mode key.
 
-**Record:** [drm/amd/display] [Use] Replace `hubp->inst` with
-`plane_res.mpcc_inst` because the HUBP pointer is not initialized on
-older ASICs.
+### Phase 1 — Commit message
 
-Tags present: `Reviewed-by: Alvin Lee`, `Signed-off-by: Tomasz Siemek`,
-`Signed-off-by: James Lin`, `Tested-by: Daniel Wheeler`, `Signed-off-by:
-Alex Deucher`. No `Fixes:`, no `Reported-by:`, no `Cc: stable`, no
-`Link:`. Absence of those tags is expected for this review.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `HID: lenovo`. Action `suppress`. The claimed
+intent is to remove a phantom radio-control input on the Yoga Slim 7x
+Gen 11. |
+| 1.2 Tags | `Signed-off-by: Oleg Keri <okerixx@gmail.com>` and `Signed-
+off-by: Jiri Kosina <jkosina@suse.com>` are the complete trailers. There
+is no reporter, tester, reviewer, `Fixes`, `Link`, or stable trailer. |
+| 1.3 Body | The author reports that ITE `048d:83db` declares a Wireless
+Radio Controls collection that never sends a key event. Userspace sees
+`KEY_RFKILL` on that input. The physical key signals EC event `0x19`.
+The message gives no affected release, crash trace, or report of
+duplicate keypresses. [Original
+submission](https://lore.kernel.org/linux-
+input/20260910063051.4556-3-okerixx@gmail.com/) |
+| 1.4 Hidden fix | This is an explicit hardware-correctness fix. The
+defect is visible when userspace enumerates input capabilities, before
+anyone presses the key. |
 
-The body says the HUBP pointer is not initialized on older ASICs, so
-reading `hubp->inst` is invalid. The fix reads `mpcc_inst` from plane
-resources instead. No stack trace is in the message itself.
+### Phase 2 — Diff
 
-This is a bug fix written without the word “fix”: it removes a pointer
-dereference that faults when `hubp` is NULL.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/hid/hid-lenovo.c`, with 14
+insertions and zero deletions. There are three changes: a new helper, a
+case in `lenovo_input_mapping()`, and an entry in `lenovo_devices[]`. |
+| 2.2 Before and after | The new table entry lets `hid-lenovo` bind the
+generic-group I²C device `048d:83db`. The new switch case dispatches
+that product to `lenovo_input_mapping_yoga7x_g11_kbd()`. The helper
+returns `-1` for the radio application and `0` for every other
+application. All three changes affect normal device setup. |
+| 2.3 Mechanism | The HID core treats a negative mapping result as an
+instruction to ignore the usage. This bypasses the generic mapping to
+`KEY_RFKILL`. If an input has no remaining capabilities,
+`hidinput_connect()` frees it before registration. [Mapping
+callback](/home/sasha/linux-cve/drivers/hid/hid-input.c:771) · [Generic
+radio mapping](/home/sasha/linux-cve/drivers/hid/hid-input.c:968) ·
+[Registration check](/home/sasha/linux-cve/drivers/hid/hid-input.c:2417)
+|
+| 2.4 Quality and risk | The match restricts the quirk by bus, group,
+vendor, and product. One regression consideration is that
+`hid_generic_probe()` sets `HID_QUIRK_INPUT_PER_APP`, while
+`lenovo_probe()` does not. Other collections on this controller can
+therefore be grouped differently. The resulting hardware layout was not
+measured here. [Generic probe](/home/sasha/linux-cve/drivers/hid/hid-
+generic.c:60) · [Lenovo probe](/home/sasha/linux-cve/drivers/hid/hid-
+lenovo.c:1383) |
 
-## Phase 2: Diff
+### Phase 3 — Git history
 
-**Record:** One file,
-`drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c`. Six assignments
-change, no other logic. Functions: `hwss_build_fast_sequence` (gamut
-remap and output transfer function), `hwss_add_dpp_program_gamut_remap`,
-`hwss_add_dpp_set_output_transfer_func`,
-`hwss_set_output_transfer_func`, `hwss_program_gamut_remap`. Surgical,
-single-file.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `61df56bef97e` introduced the generic radio-key mapping,
+first released in v4.13. `f07b3c1da92d` introduced generic per-
+application splitting, first released in v4.18. Neither establishes when
+this particular laptop first exhibited the symptom. The Gen 11 ID
+entered by v7.3-rc5 through `39e8e085710a`. |
+| 3.2 Fixes target | No `Fixes:` trailer to follow. Blame and ancestry
+checks independently establish that the relevant HID behavior exists at
+`HEAD`. |
+| 3.3 File history | The prior Yoga change `a45f15808fb7` fixes a
+descriptor on product `0x8987`. The Gen 11 controller has product
+`0x83db`. Recent ThinkPad mapping changes also address other products. |
+| 3.4 Author | Oleg Keri authored both Gen 11 HID patches. `MAINTAINERS`
+lists Jiri Kosina and Benjamin Tissoires for HID core, and Derek J.
+Clark and Mark Pearson for Lenovo HID. Kosina signed the candidate. |
+| 3.5 Dependencies | The candidate’s immediate parent, `39e8e085710a`,
+defines the Gen 11 ID and adds an I²C reset quirk. It is an ancestor of
+local `HEAD`. The ID definition is the build dependency. The reset delay
+and the radio mapping address separate behaviors. [Local ID
+definition](/home/sasha/linux-cve/drivers/hid/hid-ids.h:770) |
 
-Before, those helpers set `mpcc_id` from `plane_res.hubp->inst`. After,
-they set it from `plane_res.mpcc_inst`. In this tree,
-`hwss_set_output_transfer_func` already has Timur Kristóf’s NULL check
-(`hubp ? hubp->inst : 0`); the patch replaces that with `mpcc_inst`. The
-visual-confirm and MPC memory-power lines in `hwss_build_fast_sequence`
-still dereference `hubp->inst` and are not part of this commit.
+### Phase 4 — Mailing-list investigation
 
-**Bug class:** NULL pointer dereference. `struct plane_resource` has
-both `struct hubp *hubp` and `uint8_t mpcc_inst`. DCE pipes never own a
-HUBP. The same file already uses `mpcc_inst` for the input transfer
-function and `dc_stream_set_gamut_remap`.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the September 10 v2
+patch 2/2 by patch ID. The September 8 standalone v1 failed to compile
+because the Gen 11 ID was undefined. An ordered v2 was posted September
+8 and resent September 10. The author confirmed identical code. Two
+build-robot reports corroborate the v1 failure. The matched discussion
+contains no human NAK or stable nomination. An automated review flagged
+two pre-existing Lenovo paths for other products. [v1 discussion](https:
+//lore.kernel.org/all/20260908091907.5653-1-okerixx@gmail.com/) · [v2
+cover letter](https://lore.kernel.org/all/20260910063051.4556-1-
+okerixx@gmail.com/) |
+| 4.2 Review recipients | `b4 dig -w` identified Kosina, Tissoires,
+Clark, Pearson, `linux-input`, and `linux-kernel`. The recipients
+include both sets of maintainers. The commit records Kosina’s sign-off
+and no `Reviewed-by` trailer. |
+| 4.3 Bug and testing evidence | The author describes the silent
+collection and reports compiling both driver objects at each step of the
+ordered series. A separate EC series reports testing on a Gen 11, DMI
+`83QR`, and implements `0x19` → `KEY_RFKILL`. That hardware test
+concerns the EC series. I found no independent before-and-after input
+capture for this HID patch or verified count of affected users. [HID
+build report](https://lore.kernel.org/all/20260908111812.43837-1-
+okerixx@gmail.com/) · [EC hardware test](https://lore.kernel.org/all/202
+61014132315.4659-1-okerixx@gmail.com/) · [EC implementation](https://lor
+e.kernel.org/all/20261014132315.4659-3-okerixx@gmail.com/) |
+| 4.4 Series context | Patch 1/2 supplies the identifier used by 2/2.
+The cover letter identifies ordering as the correction. Local ancestry
+and compilation confirm that the dependency is satisfied. |
+| 4.5 Stable discussion | Stable-list subject and hardware-ID searches
+yielded no verified technical objection or independent nomination. Some
+archive requests returned errors, so this is limited to the results
+retrieved. |
 
-**Fix quality:** The substitution matches the field the neighboring code
-already trusts. On DCN, pipe acquire stores `mpcc_inst` from
-`dpps[pipe]->inst`, and hubp/dpp objects for that slot are constructed
-with the same instance, so the value does not change when `hubp` is non-
-NULL. On DCE, `dc_state` is `kvzalloc`’d and DCE resource setup never
-writes `mpcc_inst`, so it stays 0. `dce110_set_output_transfer_func` and
-DCE `program_gamut_remap` do not read `mpcc_id`. Regression risk is low.
-The patch is not a new API or a feature.
+### Phase 5 — Code semantics
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `lenovo_input_mapping()` is modified.
+`lenovo_input_mapping_yoga7x_g11_kbd()` is added. The device-ID table is
+the third changed location. |
+| 5.2 Callers | `hidinput_configure_usage()` calls the driver’s
+`.input_mapping` callback while constructing input capabilities. The
+Lenovo dispatcher is the new helper’s only caller. |
+| 5.3 Callees | The helper calls no functions. It compares
+`field->application` with `HID_GD_WIRELESS_RADIO_CTLS`. On the ignore
+path, HID core clears the usage type and code. [Ignore
+path](/home/sasha/linux-cve/drivers/hid/hid-input.c:1520) |
+| 5.4 Reachability | The path is I²C-HID probe → HID driver probe →
+`hid_hw_start()` → `hid_connect()` → `hidinput_connect()` → usage
+configuration. Registered inputs expose their key bitmap through evdev
+`EVIOCGBIT`. Hardware enumeration triggers the issue without a keypress
+or userspace ioctl. [I²C-HID registration](/home/sasha/linux-
+cve/drivers/hid/i2c-hid/i2c-hid-core.c:1090) · [evdev capability
+query](/home/sasha/linux-cve/drivers/input/evdev.c:1202) |
+| 5.5 Similar patterns | The same Lenovo driver already returns `-1` to
+suppress a spurious F23 usage on the ThinkPad 10 Ultrabook keyboard. The
+negative return convention is established locally. [Existing
+quirk](/home/sasha/linux-cve/drivers/hid/hid-lenovo.c:421) |
 
-**Record:** The bad reads were introduced in this tree by Tomasz Siemek:
+### Phase 6 — Local-tree applicability
 
-- `d5622bd3a7f81` “Refactor DPP_PROGRAM_GAMUT_REMAP to drop pipe_ctx
-  param” (2026-07-07) — gamut helpers and `hwss_program_gamut_remap`
-- `6bfca938471b1` “Refactor DPP_SET_OUTPUT_TRANSFER_FUNC to drop
-  pipe_ctx” (2026-07-07) — output-TF helpers
-- `86507b581fb74` “Use current mpc pipe in set output transfer func”
-  (2026-07-15) — fast-sequence output TF
+| Step | Record: |
+|---|---|
+| 6.1 Code present | `git describe HEAD` reports **v7.3.6**, commit
+`1a0388846138`. The checkout contains the generic radio mapping, input
+registration logic, I²C transport, and Gen 11 product ID. Its Lenovo
+driver has no Gen 11 mapping. The separate Gen 11 EC driver
+`f6f1e70a9d24` and board DTS `a741ecde8949` are absent. |
+| 6.2 Backport difficulty | **Clean apply.** The local `hid-lenovo.c`
+blob is byte-identical to the candidate’s preimage. `git apply --check`
+passed, and the patched `hid-lenovo.o` compiled against this checkout’s
+headers. No adjustment is needed. |
+| 6.3 Equivalent fixes | The local `0x83db` I²C quirk changes reset
+handling only. The existing `0x8987` Lenovo quirk repairs a different
+descriptor. Neither suppresses the Gen 11 radio capability. [Local reset
+quirk](/home/sasha/linux-cve/drivers/hid/i2c-hid/i2c-hid-core.c:129) ·
+[Earlier Yoga descriptor fix](/home/sasha/linux-cve/drivers/hid/hid-
+lenovo.c:189) |
 
-All three are ancestors of HEAD. There is no `Fixes:` tag to follow.
+### Phase 7 — Subsystem
 
-`6411a35690453` “Fix crash in hwss_set_output_transfer_func()” (Timur
-Kristóf, 2026-08-03) is also in this tree. It only NULL-checks that one
-function and documents the failure: `plane_res.hubp` is NULL on all DCE
-hardware, and the dereference oopses Vega and older GPUs. It names
-`6bfca938471b` as the commit that introduced it.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. It modifies one
+hardware-specific HID driver. The shared HID core is unchanged. |
+| 7.2 Activity | The last 20 path-limited HID commits include driver
+fixes through November 23. The Lenovo file history includes recent
+ThinkPad changes, but its relevant source still matches the candidate’s
+preimage exactly. |
 
-Recent history of this file is the block-sequence refactor by the same
-author. This commit is a standalone follow-up to that refactor, not
-patch N of a series that must be applied together. `mpcc_inst` already
-exists and is already written on DCN pipe acquire (`dc_resource.c`) and
-DCN hwseq init. No missing prerequisite.
+### Phase 8 — Impact and risk
 
-Tomasz Siemek authored the refactor that introduced the bug and this
-follow-up. Alvin Lee reviewed it. Alex Deucher is the amdgpu maintainer
-who committed it.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of the Gen 11 ITE keyboard. The fix takes
+effect when `CONFIG_HID_LENOVO` is available and the driver binds the
+device. |
+| 8.2 Trigger | Enumeration of the controller with the reported
+descriptor. The failure is deterministic for that descriptor. No timing
+race or unprivileged triggering action is required. Boot and enumeration
+on a physical Gen 11 using this exact checkout were not verified. |
+| 8.3 Severity | **LOW.** The verified defect is a falsely advertised
+input capability. The evidence establishes neither a double radio toggle
+nor a crash, security issue, or data loss. |
+| 8.4 Trade-off | Modest benefit and low, device-specific risk. Removing
+the false capability is worthwhile even where the EC hotkey source is
+unavailable. The main residual risk is the input grouping change when
+the Lenovo driver takes ownership. |
 
-## Phase 4: Mailing list
+### Phase 9 — Synthesis
 
-**Record:** The commit is not in this checkout, so `b4 dig -c <sha>`
-cannot be run. Lore search returned HTTP 403.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence balance | **For:** documented hardware behavior, exact
+device match, existing driver convention, satisfied prerequisite, clean
+application, successful object build, and passing mapping checks.
+**Against:** low severity, limited hardware reach, and possible
+regrouping of other collections. **Unresolved:** physical input layout
+after binding on v7.3.6 and end-to-end enumeration with this tree’s
+available board support. |
+| 9.2 Stable criteria | **1. PASS** — code inspection, object
+compilation, and four mapping checks support correctness, with hardware-
+test limits stated above. **2. PASS** — userspace is offered a key
+source that cannot produce the key. **3. FAIL** under the severe-failure
+criterion — the demonstrated impact is low. **4. PASS** — 14 additions
+in one driver. **5. PASS** — no new feature or API. **6. PASS** —
+applies to v7.3.6 without modification. |
+| 9.3 Exception | **Device-specific hardware quirk** in an existing
+driver. The local stable rules explicitly include hardware quirks among
+qualifying fixes. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15) |
+| 9.4 Decision | Include the HID quirk. Its standalone effect on this
+tree is to suppress a false capability whenever the matching keyboard
+enumerates. That effect needs no additional platform-driver backport. |
 
-Web search places the subject in the September 2026 amdgpu `drm-
-next-7.4` pull, in a Tomasz Siemek display series. Surrounding refactors
-from that series (`HUBP_WAIT_FOR_DCC_META_PROP`,
-`DPP_SET_INPUT_TRANSFER_FUNC`) are already in v7.3.6; this one is not.
+### Verification
 
-A related patch, “[PATCH] drm/amd/display: avoid NULL hubp deref when
-filling mpcc_id on DCE” (Honglei Huang, 2026-08-05, dri-devel), reports
-the same bug with a trace:
-
-- `BUG: kernel NULL pointer dereference, address: 0000000000000088`
-- RIP `hwss_set_output_transfer_func`
-- Call chain: `dce110_program_front_end_for_pipe` →
-  `dce110_apply_ctx_for_surface` → `commit_planes_for_stream` → atomic
-  commit, triggered by `plymouthd` on the first modeset of a Vega20
-  (DCE)
-- “HUBP only exists on DCN. On DCE, `pipe_ctx->plane_res.hubp` stays
-  NULL.”
-- “DCE never uses `mpcc_id`, so 0 is fine. On DCN the MPCC id matches
-  the HUBP instance.”
-
-That patch NULL-checks every `mpcc_id` assignment, including visual
-confirm and MPC power-on, which this commit leaves alone. No NAK of the
-Tomasz change showed up in what could be fetched. Stable-list discussion
-was not found (lore 403). **UNVERIFIED:** the full review thread of the
-Tomasz submission itself.
-
-## Phase 5: Call paths
-
-**Record:** Modified functions are the six above. No new functions.
-
-Callers in this tree:
-
-- `hwss_set_output_transfer_func`: `dce110_hwseq.c` (front-end program,
-  the oops path), `dce60_hwseq.c`, `dcn10_hwseq.c`,
-  `dcn20_program_pipe`, `dcn401_hwseq.c`. Userspace modeset and plane
-  commits reach this through `amdgpu_dm_atomic_commit_tail`.
-- `hwss_program_gamut_remap`: `dcn10`, `dcn20`, and `dcn50` plane
-  programming only. Those functions already use `hubp` before the call,
-  so `hubp` is non-NULL there. DCE programs gamut through its own
-  callback and does not call this wrapper. The userspace gamut path in
-  `dc.c` (`dc_stream_set_gamut_remap`) already passes `mpcc_inst`.
-- `hwss_build_fast_sequence`: only `commit_planes_for_stream_fast`. That
-  runs only when `enable_legacy_fast_update` is false. Every `dce*`
-  resource file sets that flag true, so DCE does not enter it. DCN30 and
-  later do.
-- `hwss_add_dpp_program_gamut_remap`: only
-  `commit_planes_do_stream_update_sequence`, and only if
-  `dc->debug.enable_block_sequence_programming` is set. Nothing in the
-  tree sets that flag; `struct dc` is `kvzalloc`’d, so it stays false.
-- `hwss_add_dpp_set_output_transfer_func`: `dcn401` only.
-
-DCE `dce110_set_output_transfer_func` uses `xfm` and `stream` only.
-DCN30’s output TF and gamut remap do pass `mpcc_id` into the MPC. On DCN
-that id is the DPP instance either way.
-
-No second copy of this bug pattern was searched outside this file beyond
-the sites the diff and Honglei’s patch already name. Visual confirm and
-MPC mem-power in `hwss_build_fast_sequence` still use `hubp->inst`.
-
-## Phase 6: This tree
-
-**Record:** `git describe HEAD` is `v7.3.6` (`VERSION=7`,
-`PATCHLEVEL=3`, `SUBLEVEL=6`). The pre-change lines are present and
-still read `hubp->inst`, including the ternary at
-`hwss_set_output_transfer_func`. The bug was introduced in the 7.3 cycle
-(July 2026 refactors). The fix landed in the 7.4 drm-next pull and is
-not in this checkout (`git log --grep` on this file is empty).
-
-The minus side of the diff matches this file, including the ternary that
-`6411a35690453` added, so it should apply cleanly. No other fix of the
-remaining sites is in the file.
-
-## Phase 7: Subsystem
-
-**Record:** AMD display core (`drivers/gpu/drm/amd/display`), inside
-amdgpu. Importance is driver-specific but high: it is the modeset path
-for every AMD GPU this driver supports, including Vega and older DCE
-parts. The file is under active refactor in this release; the bug is a
-product of that refactor, not of ancient code.
-
-## Phase 8: Impact and risk
-
-**Record:** Affected users are AMD GPU owners, specifically DCE (Vega
-and older) for the NULL deref, and all DCN parts for the id source.
-Trigger for the reported oops is the first modeset (`plymouthd` / fbdev
-restore), which is every boot on those machines. An unprivileged user
-can also commit a modeset through DRM if they can open the device; the
-reported trigger is the boot-time client.
-
-Failure mode if `hubp` is dereferenced: kernel NULL-pointer oops in the
-display commit path. Severity CRITICAL. In v7.3.6 the one function in
-that oops trace is already guarded. The other assignments this commit
-changes are the same bug in helpers that DCE’s default fast-update and
-gamut paths do not call. DCN callers have a real HUBP, and `hubp->inst`
-equals `mpcc_inst` because both objects are created with the same pipe
-instance and acquire copies `dpp->inst` into `mpcc_inst`.
-
-Benefit: closes the remaining unchecked `hubp->inst` reads from the
-refactor, and replaces the one-site “use 0” workaround with the field
-that is already 0 on DCE and already the MPCC id on DCN. Risk: very low.
-Six lines, one file, no locking, no API, no behavior change on the paths
-that run today. Benefit outweighs risk.
-
-## Phase 9: Decision
-
-For backporting: the NULL deref is real and oopses older AMD GPUs; the
-introducing commits are in v7.3.6; the fix is the upstream change,
-reviewed and tested at AMD; it is six lines and matches code already in
-this file; on DCE `mpcc_inst` is 0 and ignored, which is what the in-
-tree workaround already does; on DCN the two ids are the same instance.
-
-Against: `6411a35690453` already stops the reported `plymouthd` oops in
-`hwss_set_output_transfer_func`. DCE does not call
-`hwss_build_fast_sequence` (`enable_legacy_fast_update` is true).
-`hwss_program_gamut_remap` is only called from DCN paths that already
-require `hubp`. Block-sequence helpers are behind a debug flag that
-stays false. Visual confirm and MPC power-on in the fast sequence still
-dereference `hubp`.
-
-That partial mitigation does not make the rest of the refactor safe, and
-it does not make this patch wrong. The patch is the small, tested
-correction for every site it touches, and it applies to this tree as
-written.
-
-Stable rules:
-
-1. Obviously correct and tested: PASS. Field swap to a value this file
-   already uses; AMD `Tested-by` and maintainer sign-off. On DCN, hubp
-   and dpp for a pipe index are constructed with the same `inst`.
-2. Fixes a real bug: PASS. NULL deref of `hubp` on DCE, with an oops
-   trace on modeset. Introducing commits are in this tree.
-3. Important: PASS. Kernel oops during display commit. CRITICAL for the
-   unguarded sites; the one reported site is already guarded, and this
-   commit is still the complete form of that fix.
-4. Small and contained: PASS. Six lines, one file.
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS. Current lines match the diff, including
-   the existing ternary.
-
-Not a device-id, quirk, DT, build, or documentation exception. It is a
-straight crash fix.
-
-## Verification
-
-- [Phase 1] Parsed subject and body: HUBP pointer uninitialized on older
-  ASICs; use `mpcc_inst`. Tags: Reviewed-by Alvin Lee, Tested-by Daniel
-  Wheeler, SOB Tomasz Siemek, James Lin, Alex Deucher. No
-  Fixes/Reported-by/Cc stable/Link.
-- [Phase 2] Diff vs tree: six `hubp->inst` → `mpcc_inst` assignments in
-  `dc_hw_sequencer.c`. Tree still has those reads at lines 1522, 1567,
-  2295, 2341, 2358–2359, 4331. `mpcc_inst` is `struct plane_resource` in
-  `core_types.h`. Input TF at line 1489 and `dc_stream_set_gamut_remap`
-  already use `mpcc_inst`.
-- [Phase 2] DCE consumers ignore `mpcc_id`:
-  `dce110_set_output_transfer_func` uses only `xfm` and `stream`; DCE
-  `program_gamut_remap` uses `xfm` and `stream`.
-- [Phase 3] `git blame`: gamut reads from `d5622bd3a7f81`, output-TF
-  reads from `6bfca938471b1` and `86507b581fb74`, ternary from
-  `6411a35690453`. `git merge-base --is-ancestor` confirms all four are
-  in HEAD.
-- [Phase 3] `git show 6411a35690453`: DCE `hubp` NULL, oops on Vega and
-  older, fixes `6bfca938471b`, one function only.
-- [Phase 3] `git log --grep='mpcc_id instead of hubp'` on this file:
-  empty. Author’s other commits on the file are the refactors, not this
-  fix.
-- [Phase 4] Web search: subject is in the Sept 2026 `drm-next-7.4`
-  amdgpu pull. Honglei Huang’s dri-devel patch (2026-08-05) has the
-  Vega20 NULL-deref oops at `hubp->inst` offset 0x88 during first
-  modeset. Lore fetch returned 403. `b4 dig` not run: commit is not in
-  this repo, so there is no local sha.
-- [Phase 5] Callers grepped: DCE calls `hwss_set_output_transfer_func`
-  from `dce110` and `dce60`. `hwss_program_gamut_remap` callers are
-  dcn10/20/50 only. `hwss_build_fast_sequence` only from
-  `commit_planes_for_stream_fast`, gated on
-  `!enable_legacy_fast_update`. All `dce*` resource files set
-  `enable_legacy_fast_update = true`.
-  `enable_block_sequence_programming` has no assignment in the tree.
-- [Phase 6] `git describe HEAD` → `v7.3.6`. Makefile
-  `VERSION/PATCHLEVEL/SUBLEVEL` = 7/3/6. Buggy lines present.
-  `dc_state_create` uses `kvzalloc_obj`, so untouched `mpcc_inst` is 0.
-  DCE110 underlay setup sets `mi`/`xfm` and never `hubp` or `mpcc_inst`.
-  DCN acquire sets `hubp = pool->hubps[pipe_idx]` and `mpcc_inst =
-  dpps[pipe_idx]->inst`. `dcn10_resource.c` creates `hubps[j]` and
-  `dpps[j]` with the same instance `i`.
-- [Phase 8] Failure mode from the in-tree commit message and the Honglei
-  trace: NULL deref → oops on modeset. Severity CRITICAL. Residual sites
-  this commit does not touch: visual confirm and MPC mem-power in
-  `hwss_build_fast_sequence` (lines 1577 and 1583).
-- UNVERIFIED: the Tomasz patch’s own lore thread and any stable-list
-  discussion (lore 403, no local sha for `b4 dig`). Not used for the
-  verdict. The code, the introducing commits, and the oops report were
-  verified locally or from the fetched dri-devel patch.
+- **Phase 1:** Located the exact subject on `origin/master` and read the
+  commit object, body, and trailers. `git describe HEAD`, `git rev-parse
+  HEAD`, and the top-level Makefile agreed on the target tree.
+- **Phase 2:** Compared the preimage and postimage blobs, inspected all
+  three zero-context hunks, and checked `--numstat` and `--check`.
+  Confirmed one file, `+14/−0`, with no whitespace errors.
+- **Phase 3:** Ran line-limited blame, path-limited file and author
+  histories, release-tag ancestry checks, and `git merge-base --is-
+  ancestor` against `HEAD`. These established the generic mapping’s
+  history, the older Yoga’s different ID, and the presence of
+  `39e8e085710a`.
+- **Phase 4:** Ran `b4 dig -c`, then `-a`, `-w`, and `-m` separately
+  after the tool rejected combining those modes. Read the standalone
+  thread, both v2 postings, the build-robot replies, and the EC series.
+  Direct web fetches failed, but `b4` recovered the primary threads.
+  Stable-list searches did not establish an independent nomination or
+  objection.
+- **Phase 5:** Semcode was unavailable. Source searches and function-
+  body reads traced device matching, probe, mapping, registration, and
+  evdev capability queries. An isolated test of the exact new helper
+  returned `-1` for radio and `0` for keyboard, consumer control, and
+  system control.
+- **Phase 6:** Compared the local driver blob with the candidate parent,
+  ran `git apply --check`, and compiled the patched object with the
+  local x86-64 build configuration in a temporary directory. Checked the
+  Gen 11 DTS and EC paths and their introducing commits against `HEAD`.
+  Neither is present. The repository driver source was left untouched.
+- **Phase 7:** Checked `MAINTAINERS`, HID Kconfig and Makefile entries,
+  and the latest 20 HID and Lenovo-file commits.
+- **Phase 8:** Compared generic and Lenovo probe behavior, the per-
+  application grouping condition, and the empty-input check. The target
+  device was absent from the host HID inventory. There was no physical
+  Gen 11 runtime test.
+- **Phase 9:** Checked the recommendation against the local stable
+  rules. It rests on the verified HID behavior and the hardware-quirk
+  exception. Delivery of a working EC hotkey on this checkout is outside
+  the demonstrated benefit.
 
 **YES**
 
- .../gpu/drm/amd/display/dc/core/dc_hw_sequencer.c   | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ drivers/hid/hid-lenovo.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c b/drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c
-index c98055364b8ea..c567b393a3f0d 100644
---- a/drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c
-+++ b/drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c
-@@ -1519,7 +1519,7 @@ void hwss_build_fast_sequence(struct dc *dc,
- 					params->dpp = current_mpc_pipe->plane_res.dpp;
- 					params->mpc = dc->res_pool->mpc;
- 					params->xfm = current_mpc_pipe->plane_res.xfm;
--					params->mpcc_id = current_mpc_pipe->plane_res.hubp->inst;
-+					params->mpcc_id = current_mpc_pipe->plane_res.mpcc_inst;
- 					params->plane = current_mpc_pipe->plane_state;
- 					params->stream = current_mpc_pipe->stream;
- 					params->is_top_pipe = current_mpc_pipe->top_pipe == NULL;
-@@ -1564,7 +1564,7 @@ void hwss_build_fast_sequence(struct dc *dc,
- 				otf_params->dpp = current_mpc_pipe->plane_res.dpp;
- 				otf_params->xfm = current_mpc_pipe->plane_res.xfm;
- 				otf_params->mpc = dc->res_pool->mpc;
--				otf_params->mpcc_id = current_mpc_pipe->plane_res.hubp->inst;
-+				otf_params->mpcc_id = current_mpc_pipe->plane_res.mpcc_inst;
- 				otf_params->is_top_pipe = resource_is_pipe_type(current_mpc_pipe, OPP_HEAD);
- 				otf_params->stream = current_mpc_pipe->stream;
- 				block_sequence[*num_steps].func = DPP_SET_OUTPUT_TRANSFER_FUNC;
-@@ -2292,7 +2292,7 @@ void hwss_add_dpp_program_gamut_remap(struct block_sequence_state *seq_state,
- 		params->xfm = pipe_ctx->plane_res.xfm;
- 		params->dpp = pipe_ctx->plane_res.dpp;
- 		params->mpc = pipe_ctx->stream->ctx->dc->res_pool->mpc;
--		params->mpcc_id = pipe_ctx->plane_res.hubp->inst;
-+		params->mpcc_id = pipe_ctx->plane_res.mpcc_inst;
- 		params->plane = pipe_ctx->plane_state;
- 		params->stream = pipe_ctx->stream;
- 		params->is_top_pipe = pipe_ctx->top_pipe == NULL;
-@@ -2338,7 +2338,7 @@ void hwss_add_dpp_set_output_transfer_func(struct block_sequence_state *seq_stat
- 			.xfm = pipe_ctx->plane_res.xfm,
- 			.dpp = pipe_ctx->plane_res.dpp,
- 			.mpc = dc->res_pool->mpc,
--			.mpcc_id = pipe_ctx->plane_res.hubp->inst,
-+			.mpcc_id = pipe_ctx->plane_res.mpcc_inst,
- 			.is_top_pipe = resource_is_pipe_type(pipe_ctx, OPP_HEAD),
- 			.stream = pipe_ctx->stream,
- 		};
-@@ -2355,8 +2355,7 @@ void hwss_set_output_transfer_func(struct dc *dc, struct pipe_ctx *pipe_ctx)
- 				.xfm = pipe_ctx->plane_res.xfm,
- 				.dpp = pipe_ctx->plane_res.dpp,
- 				.mpc = dc->res_pool->mpc,
--				.mpcc_id = pipe_ctx->plane_res.hubp ?
--						pipe_ctx->plane_res.hubp->inst : 0,
-+				.mpcc_id = pipe_ctx->plane_res.mpcc_inst,
- 				.is_top_pipe = resource_is_pipe_type(pipe_ctx, OPP_HEAD),
- 				.stream = pipe_ctx->stream,
- 			}
-@@ -4328,7 +4327,7 @@ void hwss_program_gamut_remap(struct pipe_ctx *pipe_ctx)
- 			.xfm = pipe_ctx->plane_res.xfm,
- 			.dpp = pipe_ctx->plane_res.dpp,
- 			.mpc = dc->res_pool->mpc,
--			.mpcc_id = pipe_ctx->plane_res.hubp->inst,
-+			.mpcc_id = pipe_ctx->plane_res.mpcc_inst,
- 			.stream = pipe_ctx->stream,
- 			.plane = pipe_ctx->plane_state,
- 			.is_top_pipe = pipe_ctx->top_pipe == NULL,
+diff --git a/drivers/hid/hid-lenovo.c b/drivers/hid/hid-lenovo.c
+index 3976d7b53b14b..617bba6626592 100644
+--- a/drivers/hid/hid-lenovo.c
++++ b/drivers/hid/hid-lenovo.c
+@@ -476,6 +476,16 @@ static int lenovo_input_mapping_x1_tab_kbd(struct hid_device *hdev,
+ 	return 0;
+ }
+ 
++static int lenovo_input_mapping_yoga7x_g11_kbd(struct hid_device *hdev,
++		struct hid_input *hi, struct hid_field *field,
++		struct hid_usage *usage, unsigned long **bit, int *max)
++{
++	if (field->application == HID_GD_WIRELESS_RADIO_CTLS)
++		return -1;
++
++	return 0;
++}
++
+ static int lenovo_input_mapping(struct hid_device *hdev,
+ 		struct hid_input *hi, struct hid_field *field,
+ 		struct hid_usage *usage, unsigned long **bit, int *max)
+@@ -510,6 +520,8 @@ static int lenovo_input_mapping(struct hid_device *hdev,
+ 	case USB_DEVICE_ID_LENOVO_X1_TAB2:
+ 	case USB_DEVICE_ID_LENOVO_X1_TAB3:
+ 		return lenovo_input_mapping_x1_tab_kbd(hdev, hi, field, usage, bit, max);
++	case I2C_DEVICE_ID_ITE_LENOVO_YOGA_SLIM_7X_G11_KEYBOARD:
++		return lenovo_input_mapping_yoga7x_g11_kbd(hdev, hi, field, usage, bit, max);
+ 	default:
+ 		return 0;
+ 	}
+@@ -1568,6 +1580,8 @@ static const struct hid_device_id lenovo_devices[] = {
+ 		     USB_VENDOR_ID_LENOVO, USB_DEVICE_ID_LENOVO_X13_TAB) },
+ 	{ HID_DEVICE(BUS_I2C, HID_GROUP_GENERIC,
+ 		     USB_VENDOR_ID_ITE, I2C_DEVICE_ID_ITE_LENOVO_YOGA_SLIM_7X_KEYBOARD) },
++	{ HID_DEVICE(BUS_I2C, HID_GROUP_GENERIC,
++		     USB_VENDOR_ID_ITE, I2C_DEVICE_ID_ITE_LENOVO_YOGA_SLIM_7X_G11_KEYBOARD) },
+ 	{ }
+ };
+ 
 -- 
 2.53.0
 
