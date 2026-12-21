@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868594;
-	b=EuFyUWabiRd7qd9FcJqor7Ag2rcRaFAGyosC3oBwLUEBVppWd7mjZs3P4RSbEaJ/BsBL
-	 KiypMWfnsIw56Qsvu4p+Y+AZAI3ChVuAMnVdxkj247HVYWCPLgELXQSVHXPwi9ddvnXHv
-	 HKrzV8KBPihYunn82WZn5ZcmxBXTncHpvmTv1XLIsQ2/REV6hcn8ot/FJCmp+dfbueUhh
-	 DvulhpR043yWzJSFXi4ZORdyJOtJ9Gq8QVAVnPqNLCuHEIFNPzx+lftPNkXI0Y9+stey4
-	 yDZeCJIHEhF8xXkBLeDUdJHv4N5ESQk7mQwJi43LyLHIC6IWqQMmKFwiWPUhW4IVXXg==
+	t=1797868596;
+	b=0HKKVarlfjwDe7G48wSQqO6IvixgzIHIZ1sIIfwWK92gyHUTEa6STfd4V0HVd8THbOPi
+	 62zC2r2XKRRu+8t/Dli+nZl1eus4Ndtiv9DgEfIR7T/Q1TBGkC6MEITU7Kw9Vn6ZRXbbU
+	 rDXOTyhdfBD7CS2XUANdFWOeYLued7s3/zVa5Cpq7ZCt45DSiVTLMu3hsY1Uz3ZFn8ZRA
+	 SdpIt8U1UoAZiAi4Td1GdblD5ATKpG13nlR22R6uCJG+qkGTYR15Z62p26tsdlOStb9jD
+	 4PrrL6T7HvmD3XTtNmAxRzT2qOZfakEF4jup99ze18KH5b8OUFKu/mnjqsI3JHiYftw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868594;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868596;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=f+U0jA7Nsil2h3uYIL+dxIrY8z1kgeO0g6BWZlJt3NE=;
-	b=YsBrnDjDZYwdDsySigfB/wKi7MSvaemKIZcPHut1BgqVTWXhZ2bya6/2bKbGvUsz+z03
-	 oEkVHGquIVlRmmwbGTdbiqILIcBjQLW+bdqDO6vFhE+aFYWXl+nKiz4KCqcw78OWpdmfk
-	 yVvZdhanaaZ1FtNdAC2ZcJdFEMAjJYc/Sn+I5B01Bhv9ICFE2jooAkwIV5ijPIYhn3ZEU
-	 LLhAm8i26/c9YhEBvan2H1bVcc+MB1o3N7lZjlzF+AMkEZUerzXsD6/V+vGtQKGyt7/9D
-	 O0raNXbQI+T71b15Gb2jKvaR9sJoUAHs8+YIBt0oQMSDYXOnM49RULZKbIU1tgpt/iw==
+	bh=jBcrYDaDwfLI/+3Qhqj4CKbgB8tgzuNCPIZ2IeZlXp0=;
+	b=n78EB1giklFP9Yt8jhOoURI0+f/A7CK+pvjRjYHJtBSNvywLN4Bey51UKVwsYQrAyXrg
+	 VdC9QiqivdONMR/wa5Yqb/2Yddrr7fEOaMhv2QtPNfmrat3Xs/3/tsyKg8U7RohKn2nvd
+	 gnsK2kyWPY1eK9PzI2S3kPtRINqITyE75EuSskXlPMMB5rGdxiV8xik8KsBqdmDuZ+PjL
+	 IezMWSR95W/E6P/1VIxAPG38cZVGSBnZkRe7DbjRFrbQZfq3WRUoYfEZusOlCb9nG/8+P
+	 1mi5i9gD6b2j8GiQG3sg9by2fYq3ise6G2yZTycnjlLplKcugXYmErty75sRWAHGsjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jQexvcXV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fyzIDoGQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30A27606A31A;
-	Mon, 21 Dec 2026 15:56:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B02A0606A31A;
+	Mon, 21 Dec 2026 15:56:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jQexvcXV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BDC21F000D9;
-	Mon, 21 Dec 2026 15:56:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fyzIDoGQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C9481F000D9;
+	Mon, 21 Dec 2026 15:56:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868594;
-	bh=f+U0jA7Nsil2h3uYIL+dxIrY8z1kgeO0g6BWZlJt3NE=;
+	s=korg; t=1797868596;
+	bh=jBcrYDaDwfLI/+3Qhqj4CKbgB8tgzuNCPIZ2IeZlXp0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jQexvcXVAQBXv726OuJmqpIF2kG3OWPhlLP4M7h20a/p7d1+Y1qvFqN22y4uIywcU
-	 b8qFfATeyWKNFnZ3VcZeieXJImAMQXrOBU4DDn7jTw2QipP9xu6c5PCBnvAiRbsfzg
-	 KRryXeR039M2asDMgduzcvH+qnjQBn6TYYEvLwMg=
+	b=fyzIDoGQ9kPWgiFLBFTOdlIDW0N/K40dy6qu5OSMdeFNf5goD9ae0GlkzBUWLniy4
+	 cZVBpU58nsSEgRWv7ysT5E1XdNm06MFEdDQVJiCHDJCtf8aurjQLvJUOSExooa2k4Q
+	 pjedR3g+L+E7ZJ6BRjZyir90LnqonoWsWR+P3syU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hyunwoo Kim <imv4bel@gmail.com>,
 	Juan Agustin Niccolini <juanagusnicco@gmail.com>,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 7.3 058/359] ipv4: ignore ICMP errors for IPv6 sockets that never send IPv4
-Date: Mon, 21 Dec 2026 16:49:18 +0100
-Message-ID: <20261221155107.358477392@linuxfoundation.org>
+Subject: [PATCH 7.3 059/359] tcp: fix IPv4/IPv6 type confusion on receive
+Date: Mon, 21 Dec 2026 16:49:19 +0100
+Message-ID: <20261221155107.382856023@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -70,193 +69,117 @@ Content-Transfer-Encoding: 8bit
 
 From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
 
-commit 10d1066aa67c856816581a4c474dc57db092078e upstream.
+commit e84bb99b8176a962ac79f64540e25c23efbb72e5 upstream.
 
-tcp_v4_err() and udp_err() look up the socket that sent the quoted
-packet by its IPv4 address fields, and can find an IPv6 socket that
-never sends IPv4. Such a socket holds the LOOPBACK4_IPV6 placeholder
-(127.0.0.6) in those fields, which a remote sender can write in the
-quoted header, and a UDP socket bound to :: is found by port alone.
+tcp_v6_early_demux() attaches the found socket's cached input route
+without checking its family. A v4-mapped socket caches an IPv4 route
+and is hashed by its IPv4 tuple, so an IPv6 packet from ::ffff:R to
+::ffff:L whose IPv6 hash collides with that hash gets the rtable and is
+passed to ip_local_deliver(). Later packets in the same receive list to
+that destination inherit the route through the route hint, so IPv4 code
+parses IPv6 headers chosen by the sender.
 
-The IPv4 handler then acts on the IPv6 socket. A Fragmentation Needed
-caches an IPv4 route in it, which the next IPv6 transmit reads as an
-rt6_info, 32 bytes past the end of the rtable:
+A follower that IPv4 sees as the final ACK of an IPv4 handshake on a
+dual-stack listener creates an IPv6 child that ends up holding an IPv4
+route. Its next transmit reads rt6i_idev past the object and increments
+a per-CPU counter through the value read:
 
   BUG: KASAN: slab-out-of-bounds in ip6_xmit+0x141/0x1020
-  Read of size 8 at addr ff110000110c19d0 by task v4mapped_rtable/239
+  Read of size 8 at addr ff110000127e36d0 by task python3/265
 
-A destination unreachable aborts a pending IPv6 handshake, and
-ipv4_sk_update_pmtu() reads a cached rt6_info as an rtable.
+Two followers that IPv4 reassembles into a datagram shorter than the
+IPv6 transport offset make skb->len wrap: an ICMP port unreachable then
+quotes 511 bytes from past the received frame to an address the sender
+chooses. Others reach BUG() in __skb_pull() or a NULL pointer
+dereference in ipv6_dup_options().
 
-This is remotely reachable in at least three ways. A TCP child that
-cookie_v6_check() creates from an ACK with a v4-mapped source address is
-hashed by the placeholder (2^29 guesses for the cookie). An ordinary IPv6
-connection is found the same way if its hash equals the hash of the
-placeholder tuple (2^32 attempts, as long as nothing leaks the keys).
-The third way is an L2TP tunnel socket over UDP/IPv6 bound to ::, which
-is found by port alone.
+The sender must be on the same link and find a colliding tuple. Without
+the hash keys that is about 2^32 candidates, and a half-open ICMPv6
+probe serves as an oracle that tests each one without completing a
+connection. Once a colliding tuple is found, a sender can use it as
+many times as they want.
 
-Fix this where the handlers act on the socket:
-- tcp_v4_err() ignores the error if the socket sends IPv6: its
-  icsk_af_ops build an IPv6 header, or it is a request made from an
-  IPv6 SYN. The address alone is not enough, as an IPv6 connection can
-  have a v4-mapped local address.
-- udp_err() and __udp4_lib_err_encap() ignore an IPv6 socket whose
-  local address is neither :: nor v4-mapped, and ipv4_sk_update_pmtu()
-  leaves a cached route of another family alone. The latter covers an
-  unconnected kernel L2TP socket bound to ::, which sends IPv6.
+A local user who can create a user namespace can skip the search: the
+order of /proc/net/tcp, /proc/net/tcp6 and the tcp_metrics dump gives
+away the keys of its own network namespace. That leak is out of the
+scope of this fix.
 
-Also, make mptcpv6_handle_mapped() and mptcp_subflow_tcp_fallback() use
-WRITE_ONCE() so this can't introduce a data race with tcp_v4_err(),
-which now reads icsk_af_ops even while the user owns the socket.
+tcp_v4_early_demux() can likewise attach an IPv6 route to an IPv4
+packet when ip6_dst_check() ignores the cookie.
 
-Tested on v7.4-rc7 and on stable 7.3, 6.18, 6.12, 6.6 and 6.1 with KASAN.
-Without the patch, a forged ICMPv4 error triggers the report above
-through each of the three routes; with it, none do. v4-mapped sockets
-and dual-stack sockets that send IPv4 still get their ICMP errors.
+Without early demux, the same packets still reach tcp_v6_rcv() when
+::ffff:L is routed locally, as with a transparent proxy's local ::/0
+table or in a user's own network namespace. The established lookup then
+hands them to the v4-mapped socket or its request: a backlogged segment
+is processed by tcp_v4_do_rcv(), and an ACK completing an IPv4 request
+takes the IPv6 branch of tcp_v6_syn_recv_sock().
 
-I found the second and third remote routes during an LLM-based variant
-analysis of netdev patches that had KASAN reports. Hyunwoo Kim found the
-first route.
+Fix early demux like commit 5636e6732056 ("udp: do not use a
+cross-family sk_rx_dst in early demux"): only use the cached route if
+its family matches the packet. Drop TCP segments with a v4-mapped source
+in tcp_v6_rcv(): tcp_v6_conn_request() already refuses them on a SYN,
+so no IPv6 connection can have such a peer.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: 41063e9dd119 ("ipv4: Early TCP socket demux.")
+Fixes: c7109986db3c ("ipv6: Early TCP socket demux")
+Fixes: dcc32f4f183a ("ipv6: weaken the v4mapped source check")
 Cc: stable@vger.kernel.org
-Reported-by: Hyunwoo Kim <imv4bel@gmail.com>
-Link: https://lore.kernel.org/netdev/avFvW7nn7GIZmZ-a@v4bel/
 Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Link: https://patch.msgid.link/20261216080634.11985-1-juanagusnicco@gmail.com
+Link: https://patch.msgid.link/20261213065447.56333-1-juanagusnicco@gmail.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv4/route.c     |    3 ++-
- net/ipv4/tcp_ipv4.c  |   28 ++++++++++++++++++++++++++++
- net/ipv4/udp.c       |   15 ++++++++++++++-
- net/mptcp/protocol.h |    2 +-
- net/mptcp/subflow.c  |    2 +-
- 5 files changed, 46 insertions(+), 4 deletions(-)
+ net/ipv4/ip_input.c  |    7 ++++++-
+ net/ipv6/ip6_input.c |    5 ++++-
+ net/ipv6/tcp_ipv6.c  |    6 ++++++
+ 3 files changed, 16 insertions(+), 2 deletions(-)
 
---- a/net/ipv4/route.c
-+++ b/net/ipv4/route.c
-@@ -1175,7 +1175,8 @@ void ipv4_sk_update_pmtu(struct sk_buff
+--- a/net/ipv4/ip_input.c
++++ b/net/ipv4/ip_input.c
+@@ -354,8 +354,13 @@ static int tcp_v4_early_demux(struct sk_
+ 		if (sk_fullsock(sk)) {
+ 			struct dst_entry *dst = rcu_dereference(sk->sk_rx_dst);
  
- 	odst = sk_dst_get(sk);
+-			if (dst)
++			/* IPv6 sockets carry LOOPBACK4_IPV6 as their IPv4
++			 * addresses, so one can be found here with an IPv6 dst.
++			 */
++			if (dst && dst->ops->family == AF_INET)
+ 				dst = dst_check(dst, 0);
++			else
++				dst = NULL;
+ 			if (dst &&
+ 			    sk->sk_rx_dst_ifindex == skb->skb_iif)
+ 				skb_dst_set_noref(skb, dst);
+--- a/net/ipv6/ip6_input.c
++++ b/net/ipv6/ip6_input.c
+@@ -76,8 +76,11 @@ static void tcp_v6_early_demux(struct sk
+ 		if (sk_fullsock(sk)) {
+ 			struct dst_entry *dst = rcu_dereference(sk->sk_rx_dst);
  
--	if (sock_owned_by_user(sk) || !odst) {
-+	if (sock_owned_by_user(sk) || !odst ||
-+	    odst->ops->family != AF_INET) {
- 		__ipv4_sk_update_pmtu(skb, sk, mtu);
- 		goto out;
- 	}
---- a/net/ipv4/tcp_ipv4.c
-+++ b/net/ipv4/tcp_ipv4.c
-@@ -490,6 +490,23 @@ void tcp_ld_RTO_revert(struct sock *sk,
-  *
-  */
+-			if (dst)
++			/* An IPv6 socket can cache an IPv4 dst. */
++			if (dst && dst->ops->family == AF_INET6)
+ 				dst = dst_check(dst, sk->sk_rx_dst_cookie);
++			else
++				dst = NULL;
+ 			if (dst &&
+ 			    sk->sk_rx_dst_ifindex == skb->skb_iif)
+ 				skb_dst_set_noref(skb, dst);
+--- a/net/ipv6/tcp_ipv6.c
++++ b/net/ipv6/tcp_ipv6.c
+@@ -1777,6 +1777,12 @@ INDIRECT_CALLABLE_SCOPE int tcp_v6_rcv(s
+ 	th = (const struct tcphdr *)skb->data;
+ 	hdr = ipv6_hdr(skb);
  
-+/* Checks the ops, not sk_family, because v4-mapped sockets and requests
-+ * made from an IPv4 SYN are AF_INET6 too but send IPv4.
-+ */
-+static bool tcp_sk_sends_ipv6(const struct sock *sk)
-+{
-+#if IS_ENABLED(CONFIG_IPV6)
-+	if (sk->sk_family != AF_INET6)
-+		return false;
-+	if (sk->sk_state == TCP_NEW_SYN_RECV)
-+		return inet_reqsk(sk)->rsk_ops->family == AF_INET6;
-+	return READ_ONCE(inet_csk(sk)->icsk_af_ops)->net_header_len ==
-+	       sizeof(struct ipv6hdr);
-+#else
-+	return false;
-+#endif
-+}
-+
- int tcp_v4_err(struct sk_buff *skb, u32 info)
- {
- 	const struct iphdr *iph = (const struct iphdr *)skb->data;
-@@ -529,6 +546,11 @@ int tcp_v4_err(struct sk_buff *skb, u32
- 
- 	seq = ntohl(th->seq);
- 	if (sk->sk_state == TCP_NEW_SYN_RECV) {
-+		if (unlikely(tcp_sk_sends_ipv6(sk))) {
-+			sock_gen_put(sk);
-+			__ICMP_INC_STATS(net, ICMP_MIB_INERRORS);
-+			return -ENOENT;
-+		}
- 		tcp_req_err(sk, seq, type == ICMP_PARAMETERPROB ||
- 				     type == ICMP_TIME_EXCEEDED ||
- 				     (type == ICMP_DEST_UNREACH &&
-@@ -542,6 +564,12 @@ int tcp_v4_err(struct sk_buff *skb, u32
- 	}
- 
- 	bh_lock_sock(sk);
-+	if (unlikely(tcp_sk_sends_ipv6(sk))) {
-+		bh_unlock_sock(sk);
-+		sock_put(sk);
-+		__ICMP_INC_STATS(net, ICMP_MIB_INERRORS);
-+		return -ENOENT;
++	if (unlikely(ipv6_addr_v4mapped(&hdr->saddr))) {
++		__IP6_INC_STATS(net, NULL, IPSTATS_MIB_INHDRERRORS);
++		drop_reason = SKB_DROP_REASON_IP_INHDR;
++		goto discard_it;
 +	}
- 	/* If too many ICMPs get dropped on busy
- 	 * servers this needs to be solved differently.
- 	 * We do take care of PMTU discovery (RFC1191) special case :
---- a/net/ipv4/udp.c
-+++ b/net/ipv4/udp.c
-@@ -859,6 +859,17 @@ static int __udp4_lib_err_encap_no_sk(st
- 	return -ENOENT;
- }
- 
-+static bool inet6_sk_no_ipv4_addr(const struct sock *sk)
-+{
-+#if IS_ENABLED(CONFIG_IPV6)
-+	return sk->sk_family == AF_INET6 &&
-+	       !ipv6_addr_any(&sk->sk_v6_rcv_saddr) &&
-+	       !ipv6_addr_v4mapped(&sk->sk_v6_rcv_saddr);
-+#else
-+	return false;
-+#endif
-+}
 +
- /* Try to match ICMP errors to UDP tunnels by looking up a socket without
-  * reversing source and destination port: this will match tunnels that force the
-  * same destination port on both endpoints (e.g. VXLAN, GENEVE). Note that
-@@ -911,7 +922,7 @@ static struct sock *__udp4_lib_err_encap
- 		up = udp_sk(sk);
- 
- 		lookup = READ_ONCE(up->encap_err_lookup);
--		if (!lookup || lookup(sk, skb))
-+		if (!lookup || inet6_sk_no_ipv4_addr(sk) || lookup(sk, skb))
- 			sk = NULL;
- 	}
- 
-@@ -964,6 +975,8 @@ int udp_err(struct sk_buff *skb, u32 inf
- 			       iph->saddr, uh->source, skb->dev->ifindex,
- 			       inet_sdif(skb), NULL);
- 
-+	if (sk && unlikely(inet6_sk_no_ipv4_addr(sk)))
-+		sk = NULL;
- 	if (!sk || READ_ONCE(udp_sk(sk)->encap_type)) {
- 		/* No socket for error: try tunnels before discarding */
- 		if (static_branch_unlikely(&udp_encap_needed_key)) {
---- a/net/mptcp/protocol.h
-+++ b/net/mptcp/protocol.h
-@@ -929,7 +929,7 @@ static inline void mptcp_subflow_tcp_fal
- 	sk->sk_write_space = sk_stream_write_space;
- 	sk->sk_error_report = ctx->tcp_error_report;
- 
--	inet_csk(sk)->icsk_af_ops = ctx->icsk_af_ops;
-+	WRITE_ONCE(inet_csk(sk)->icsk_af_ops, ctx->icsk_af_ops);
- }
- 
- void __init mptcp_proto_init(void);
---- a/net/mptcp/subflow.c
-+++ b/net/mptcp/subflow.c
-@@ -1656,7 +1656,7 @@ void mptcpv6_handle_mapped(struct sock *
- 		return;
- 
- 	subflow->icsk_af_ops = icsk->icsk_af_ops;
--	icsk->icsk_af_ops = target;
-+	WRITE_ONCE(icsk->icsk_af_ops, target);
- }
- #endif
- 
+ lookup:
+ 	sk = __inet6_lookup_skb(skb, __tcp_hdrlen(th),
+ 				th->source, th->dest, inet6_iif(skb), sdif,
 
 
