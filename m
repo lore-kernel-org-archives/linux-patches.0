@@ -1,56 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873357;
-	b=r5s2zFH2KdZKInCX+SMh9oTF+6XelBdZolMqt/ML5ALHnHmD38DhgrOxyBrWI6wK5oQb
-	 1w81YwV4iH9Hibt/yyXA8MGONaWoaCilBkliyCUT+qIVwj/25Ocrv8W6XM+qggy3bCjEu
-	 yc+DJBCjCn26bv6qL6A85UDMLxeSw+WaNbKc/u0MkWmfUA80d9Kmh+3HZyTDAr+lx5P7w
-	 +lbCiJncmRjMZkndkREMYBRlvFPyFVh9Jrgxqau9fcAcVPdRBjWiIQ9fLSfOFS/rgT0tE
-	 Bf+l29enRD/RzPNFk7tWNrbTGEZfLtbVsPrr1hN5HuwY9w6n+LGrUkfA0QmrCrh+iqw==
+	t=1797873359;
+	b=u+W+wjGfh+Z3ljobVRHT40UP0JcOpDEbeuEH1L8rTf5kHHFllU+KDbb7SqFjpNguSog/
+	 WTi+Fy9PpjJ90JyFUUMvoIfziuHahSaCOnGrQGVr33bZyiZYaEESS1peowkseGipYQdrx
+	 wqQ4qh5L6WbuzH7WTktQitrXKkOyljbYKOz8Z1JfZwCfEGLyktN83Qs8h1UtUSbir5kHF
+	 I/EozlEWTXIF06pQ06F6XsHfs7Q7UpL+i9U+vieiu0Cx34HO3h0nMVepj0h5znqawVgig
+	 OdmXoSZqBE+AaqrzDTlEvKj2kdWjNTkpGAemBdTu26QmVdzTq9MRTmVZEogY5Kjy52w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873357;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873359;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=hk6uLbVGIcicugORCcpczh6kL1ASPDEwDZQNbKd+jkY=;
-	b=xIyz6dSvKz7prZ23A6mJk+ZMuiGp2rELx3qXUPCzricqvh+TPaaRD2a1dsiyHCyLvcLW
-	 etNNVeMuor8woDwf0HqBCiZ0SwPK57dQI2UO9FQ2NF9GvOov80iSFkgeM8rpsktUnldKX
-	 WA9Fo96z8QN6/1Bv+JazO0x80BkuBa2fe2Jet7tSwjKUFfKmpzROEGuNJzElzrP2qcBEx
-	 do6vtDIp2U10dGmibLWV+sm0a/Ic+rGTfpp7dz9b9yZnEp9VaE1FjCIRJabzlDFK0wG6v
-	 3dHpmFPk8CPOUPXpMJbEaTi132zPJguAf7yZqUhv7kMs72foa3o0kbV067x0kNWQ0Xw==
+	bh=HlWSkqvOF3p+H292na0sc3HVt7xsE62ajaLcGiezHPY=;
+	b=Q0dN6HiEMWlFMoNzThM1GXgz2BfW4o31kPRRc3F+fodur+O/+lUhDTll3ZVJYKEIV7e5
+	 TCLCA5IySkOJLozftpy5Mto9HBAoJDSOwYK8eZKv6r1vW/5B/vo0PP88M3rGCSTgMI9l6
+	 7AgWUGO4Z0gdFtkNdfX+xaEWY5ieW9/FSjw/xD0QQdQakZovvMAiTsBH/JlHYoe4d7JuP
+	 Xpeg/ZuyV58ugkluT4zQIOyWAy13sgWklapgvVyh8wSmj+FQAujvswpmK+L+g+Tujd2LF
+	 fNPI1PNLGhIqzK7wBnNBbheeLl6aAPK5BieLGA6mnhzMFF9J7G4o94Iu8p1Vqkc5PeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="onCBhe//";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KBiSYEyT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 446856075407;
-	Mon, 21 Dec 2026 17:15:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB44E606BA6D;
+	Mon, 21 Dec 2026 17:15:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=onCBhe//
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CCC81F00AED;
-	Mon, 21 Dec 2026 17:15:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KBiSYEyT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 061A61F000D9;
+	Mon, 21 Dec 2026 17:15:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873356;
-	bh=hk6uLbVGIcicugORCcpczh6kL1ASPDEwDZQNbKd+jkY=;
+	s=k20260515; t=1797873359;
+	bh=HlWSkqvOF3p+H292na0sc3HVt7xsE62ajaLcGiezHPY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=onCBhe//HWui9g7eUL/PcWK/z+5NHmO+d6ksVxqCdYwYtjKE/s9N1pwE36iQd7u/y
-	 CK5l9IFv8AGgFIjRI5nGKWPv+pNv8CqxtNUFIsnubqyDgVRBNyLLyYhCOXaYNMkiP0
-	 DKo9huKe/LvB8ceg+EZ18vy6MsbTaOxq5SuzAYJnlQTuIbmdpZ6/07spye4G98UXUE
-	 HtSaP7ahciMKMoJQfAzCf5S4gJ1cXtT3de5qs9D6vV0S6IlqeQDBHezohb5VPw1t/H
-	 /IzwkoNj7uI/CqsqihJxkP+VnCOp/0b6tHKy9qaZ27P0B950PYibnh+anOT0lwBns0
-	 5IfWSsEHbDROg==
+	b=KBiSYEyTtkuSZI70+Z+Qfw8OtUZov8veTz6G5XGmCB3cIML4hXcyg1F7m5Md1D4bL
+	 TYlkQrIVhPrtWMkj2bRp3zVdKBs2s1Kp5Z07BQqazr/RWdGDi0vI1mlvzOCCoxtIoD
+	 SQW5pToXdrz1UX59kR8bXzCyl6+LuH9uUIG6ORV5LkgzDBmGfE3gxpMSmLYPuoPN4l
+	 Q7s3sopvrwn4AAHmbGLMyD8URkVfrS8j65RM26qf7a8wh/SN+62rzfIlRoK62xn4RI
+	 tTxZxZPwnNogZEg4odxU2LUONG2gQ6iN3LI7fKr0ux22khu6uVqJI9xvET012d67hN
+	 Ue9mnTgCYWVWQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Orgad Shaneh <orgads@gmail.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+Cc: Wanwu Li <liwanwu@kylinos.cn>,
+	Andrea Righi <arighi@nvidia.com>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-mips@vger.kernel.org,
+	mingo@redhat.com,
+	peterz@infradead.org,
+	juri.lelli@redhat.com,
+	vincent.guittot@linaro.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] MIPS: OCTEON: program L2C_CTL, not L2C_CFG, on OCTEON II
-Date: Mon, 21 Dec 2026 11:50:03 -0500
-Message-ID: <20261221171316.1184659-88-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] sched_ext: Reject NMI calls to lock-taking kfuncs
+Date: Mon, 21 Dec 2026 11:50:04 -0500
+Message-ID: <20261221171316.1184659-89-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,349 +73,545 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Orgad Shaneh <orgads@gmail.com>
+From: Wanwu Li <liwanwu@kylinos.cn>
 
-[ Upstream commit bd978130307cfe330b98e7a5fccfd489d736f6a7 ]
+[ Upstream commit c659e506f9a77d7a0e100d3555bccd5a44babf0e ]
 
-cvmx_helper_initialize_packet_io_global() sets the L2 arbitration modes
-by rewriting L2C_CFG. That register (0x1180080000000) does not exist on
-OCTEON II; there the L2 controller is configured through L2C_CTL
-(0x1180080800000), whose corresponding fields are rsp_arb_mode and
-xmc_arb_mode.
+commit e06ece82d7b0 ("sched_ext: Report NMI kicks with scx_error()") made
+scx_bpf_kick_cpu() reject NMI calls, and its cover letter describes the
+reachability: sched_ext kfuncs in the "any" category "are callable from
+tracing progs that can attach to functions running in NMI", and an unlucky
+call from there "could deadlock the machine". The fix in that series made
+the error/exit path lock-free so scx_error() is safe to call from NMI. That
+closes the *error* path of every kfunc, but not a kfunc's own
+business-logic lock acquisition on its success path.
 
-On a CN6335 the stray write hung the board hard when this function ran -
-no exception, no watchdog, just a dead console.
+The remaining lock-taking kfuncs that scx_kfunc_context_filter() exposes to
+BPF_PROG_TYPE_TRACING have the same hazard: if an NMI lands on a CPU whose
+interrupted context already holds the lock, the kfunc's raw spinlock
+acquisition spins forever and hard-locks the CPU:
 
-Keep the L2C_CFG write for CN3XXX/CN5XXX and program L2C_CTL on CN6XXX
-with the values the vendor SDK uses there (rsp_arb_mode 1,
-xmc_arb_mode 0), which is the same trade the existing code makes for
-the older parts: keep IO blocks from being starved under high L2 load.
+ - scx_bpf_destroy_dsq()                    -> dsq->lock
+ - scx_bpf_dsq_reenq()                      -> rq's deferred_reenq_lock
+ - scx_bpf_cpuperf_set() / scx_bpf_cidperf_set() -> rq->lock
+ - scx_bpf_sub_grant() / scx_bpf_sub_revoke()     -> pshard lock
+   (via the shared sub_cap_preamble())
+ - bpf_iter_scx_dsq_next() / bpf_iter_scx_dsq_destroy() -> dsq->lock
+   (the reject is placed in bpf_iter_scx_dsq_new(), which is otherwise
+    lockless, so next() and destroy() are no-ops while it leaves kit->dsq
+    NULL)
 
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Orgad Shaneh <orgads@gmail.com>
-Signed-off-by: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+As things stand, there is no scenario for reenqueueing, iterating a DSQ,
+setting a performance target or granting sub-caps from NMI. The guards
+defend against a buggy or malicious BPF program turning an "any"-category
+kfunc into a machine-wide hard-lockup through the door that
+scx_kfunc_context_filter() already opens. This matches the intent of
+scx_bpf_kick_cpu()'s NMI check, which the commit cited above added not to
+enable an NMI use case but to surface such a bug as a clean abort.
+
+Route all of them through a new scx_kf_allowed_ctx() helper and reuse
+scx_bpf_kick_cpu()'s existing in_nmi() check - now shared with its cid
+equivalent scx_bpf_kick_cid() through scx_kick_cpu() - so the rule is
+stated once and the coverage is auditable from one place. scx_error() is
+already NMI-safe (commit f883dbb64ca5 ("sched_ext: Make exit claiming
+lock-free")), so the reject-abort cannot deadlock the lock acquisition.
+Kfuncs with an error return report -EDEADLK, the situation being avoided.
+
+Read-only members of the reachable sets (dsq_peek, dsq_nr_queued,
+cpuperf_cur/cap, sub_caps, the idle cpumask helpers and the cid lookups)
+take no scheduler lock on the path a tracing program reaches them, and were
+audited to that effect; they are correctly left unguarded. The select_cpu
+kfuncs do take pi_lock, but scx_kfunc_context_filter() only exposes the
+any/idle/cid sets to BPF_PROG_TYPE_TRACING, and struct_ops programs never
+run in NMI, so no lock-taking path here is reachable from NMI.
+
+Link: https://lore.kernel.org/r/20260901095652.1009104-1-liwanwu@kylinos.cn
+Signed-off-by: Wanwu Li <liwanwu@kylinos.cn>
+Acked-by: Andrea Righi <arighi@nvidia.com>
+Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `bd978130307cf` to the checked-out v7.3.6 tree
-(`1a0388846138`).** Its Ethernet probe still accesses an L2 register
-that the hardware SDK excludes on CN6XXX. The author observed a CN6335
-board hang at that access. The patch applies cleanly, the patched kernel
-object cross-builds, and the new register address and field values match
-the SDK. The main limitation is CNF71XX coverage, which the author
-addressed in a separate follow-up. [Local register
-access](/home/sasha/linux-cve/arch/mips/cavium-octeon/executive/cvmx-
-helper.c:1032) · [Hardware report](https://lore.kernel.org/linux-
-mips/20260915071306.15006-4-orgads@gmail.com/) · [CNF71XX follow-
-up](https://lists.openwall.net/linux-kernel/2026/10/19/258)
+The checkout is Linux 7.3.6. This commit closes a real NMI hard-lockup
+in sched_ext kfuncs that tracing programs can still call here, and it
+should be backported.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `MIPS: OCTEON`. Action verb `program`. The
-stated intent is to select the correct L2 arbitration register on OCTEON
-II. |
-| 1.2 Tags | `Assisted-by: Claude:claude-opus-5`; `Signed-off-by: Orgad
-Shaneh <orgads@gmail.com>`; `Signed-off-by: Thomas Bogendoerfer
-<tsbogend@alpha.franken.de>`. These are all the trailers. |
-| 1.3 Body | The author reports that writing `L2C_CFG` during packet-I/O
-initialization hung a CN6335, with a dead console and no observed
-exception or watchdog recovery. The body identifies the board and
-register addresses but gives no affected kernel release or stack trace.
-|
-| 1.4 Hidden fix | The subject describes a register change. The body
-explicitly identifies the board hang it fixes. High L2 load explains the
-arbitration policy; the reported hang occurred during initialization. |
+**Step 1.1**
+Record: [sched_ext] [Reject] NMI calls into lock-taking BPF kfuncs, so a
+tracing program cannot spin forever on a scheduler raw spinlock.
 
-### Phase 2 — Diff
+**Step 1.2**
+Record: No Fixes: tag. No Reported-by, Tested-by, Reviewed-by, or Cc:
+stable. Link:
+https://lore.kernel.org/r/20260901095652.1009104-1-liwanwu@kylinos.cn.
+Acked-by: Andrea Righi <arighi@nvidia.com>. Signed-off-by: Wanwu Li
+<liwanwu@kylinos.cn>, Tejun Heo <tj@kernel.org>. The cited parents are
+e06ece82d7b0 and f883dbb64ca5. Absence of a Fixes: or Cc: stable tag is
+expected for this review.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `arch/mips/cavium-octeon/executive/cvmx-
-helper.c`, with 15 insertions and 5 deletions in
-`cvmx_helper_initialize_packet_io_global()`. |
-| 2.2 Hunks | The first hunk removes the function-wide `l2c_cfg`
-declaration. The second replaces the unconditional `L2C_CFG` read-
-modify-write with a model check. CN6XXX reads `L2C_CTL`, sets
-`rsp_arb_mode=1` and `xmc_arb_mode=0`, then writes it back. The fallback
-performs the original `L2C_CFG` operation with both original fields
-cleared. |
-| 2.3 Mechanism | Hardware register selection. The SDK restricts
-`L2C_CFG` (`0x1180080000000`) to CN3XXX/CN5XXX and lists `L2C_CTL`
-(`0x1180080800000`) for CN61XX, CN63XX, CN66XX and CN68XX. Its
-packet-I/O initializer uses the candidate’s two field values. [SDK
-register definitions](https://github.com/HighW4y2H3ll/OCTEON-im8724-
-SDK/blob/45fe77bbbc785a3cd7b8889604f02d68ab4a25b3/executive/cvmx-l2c-
-defs.h#L298) · [SDK
-initialization](https://github.com/HighW4y2H3ll/OCTEON-
-im8724-SDK/blob/45fe77bbbc785a3cd7b8889604f02d68ab4a25b3/executive/cvmx-
-helper.c#L1860) |
-| 2.4 Quality | The change preserves unrelated register bits and
-introduces no locking, allocation, API or error-path change. Its scope
-is narrower than its title because the local `OCTEON_IS_OCTEON2()`
-predicate also includes CNF71XX. [Local model
-definitions](/home/sasha/linux-cve/arch/mips/include/asm/octeon/octeon-
-model.h:388) |
+**Step 1.3**
+Record: A BPF_PROG_TYPE_TRACING program can call "any"-set sched_ext
+kfuncs, including from a function that runs in NMI. If that NMI
+interrupts a context that already holds the kfunc's raw spinlock, the
+kfunc spins forever and hard-locks the CPU. scx_bpf_kick_cpu() already
+rejects this. The error path is NMI-safe after f883dbb64ca5, but the
+success path of the other lock-taking kfuncs is not. There is no
+legitimate NMI use of these operations; the guard turns the lockup into
+an scx_error() abort (-EDEADLK where the kfunc returns an errno).
 
-### Phase 3 — Git history
+**Step 1.4**
+Record: Not a hidden fix. The subject and body describe a deadlock/hard-
+lockup directly.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | All four unconditional register-access lines trace to
-`80ff0fd3ab645`, the original Octeon Ethernet import, first released in
-v2.6.31. CN63XX model detection arrived separately in `a70b13a9f07ae`,
-first released in v2.6.37. Those dates establish code history. The first
-release on which a CN6335 actually hung is unverified. |
-| 3.2 Fixes target | The candidate has no `Fixes:` trailer. Blame and
-release-tag ancestry establish the origin of the affected lines
-independently. |
-| 3.3 File history | Related changes include OCTEON II interface
-detection (`d8ce75934b888`), CN66XX interface support (`aa88b7066a10e`)
-and an interface-mode type conversion (`1397bb27f46ed`). The local file
-is byte-identical to the candidate’s parent version. |
-| 3.4 Author | Orgad Shaneh has other Octeon contributions in local
-history, including USB device-tree handling and Ethernet TX cleanup.
-`MAINTAINERS` lists Thomas Bogendoerfer, the candidate’s committer and
-second signatory, as MIPS maintainer. [MIPS entry](/home/sasha/linux-
-cve/MAINTAINERS:18207) |
-| 3.5 Prerequisites | The model predicate, both register addresses, both
-unions and all four fields exist locally. The preceding series patches
-change L2-cache helpers and early boot code. The candidate builds
-against v7.3.6 independently of them. |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing list and hardware evidence
+**Step 2.1**
+Record: Three files. kernel/sched/ext/ext.c (guards in scx_kick_cpu,
+scx_bpf_destroy_dsq, bpf_iter_scx_dsq_new, scx_bpf_dsq_reenq,
+scx_bpf_cpuperf_set, scx_bpf_cidperf_set), kernel/sched/ext/internal.h
+(new __scx_kf_allowed_ctx() / scx_kf_allowed_ctx()),
+kernel/sched/ext/sub.c (guard in sub_cap_preamble(), covering
+scx_bpf_sub_grant() and scx_bpf_sub_revoke()). Roughly 40 lines, one
+helper plus early returns. Single-subsystem, surgical.
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion | `b4 dig` matched the exact patch ID to the September
-15 submission, patch 4/5. Its revision search found v1. Thomas replied
-that he applied it to `mips-next`. The recovered original thread
-contains no objection or stable nomination. [Original
-submission](https://lore.kernel.org/linux-
-mips/20260915071306.15006-4-orgads@gmail.com/) · [Maintainer
-reply](https://lists.openwall.net/linux-kernel/2026/09/26/516) |
-| 4.2 Recipients | `b4 dig -w` identified Orgad Shaneh, Thomas
-Bogendoerfer, `linux-mips@vger.kernel.org` and `linux-
-kernel@vger.kernel.org`. The maintainer’s reply confirms receipt. There
-is no separate `Reviewed-by` or `Tested-by` trailer. |
-| 4.3 Bug report | The original submission is the firsthand report for
-one CN6335. I found no independent board report or explicit post-fix
-hardware test result in the recovered exchange. |
-| 4.4 Series and follow-up | The four siblings concern L2 register
-selection in cache helpers, CN66XX cache geometry, cache fuses and a
-prefetch erratum. A separate October patch, resent in November, broadens
-this candidate’s predicate to cover CNF71XX. The author explicitly
-describes that follow-up as inspection-only. [Follow-
-up](https://lists.openwall.net/linux-kernel/2026/10/19/258) · [Resend](h
-ttps://lkml.indiana.edu/hypermail/linux/kernel/2611.2/06361.html) |
-| 4.5 Stable discussion | Searches of the stable-list mirror for the
-subject and for `CN6335 L2C_CFG` returned no matching discussion. The
-broader `CN6335` query returned unrelated flash-driver patches. [Stable-
-list subject search](https://lore-
-kernel.gnuweeb.org/stable/?q=s%3A%22program+L2C_CTL%22) |
+**Step 2.2**
+Record:
+- scx_kick_cpu(): the existing in_nmi() reject moves into the shared
+  helper. Non-NMI kicking is unchanged. scx_bpf_kick_cid() is covered
+  because it calls scx_kick_cpu().
+- scx_bpf_destroy_dsq(): returns before destroy_dsq() if in NMI.
+  destroy_dsq() takes dsq->lock with raw_spin_lock_irqsave().
+- bpf_iter_scx_dsq_new(): returns -EDEADLK before kit->dsq is set.
+  next() and destroy() already no-op when kit->dsq is NULL, and those
+  two take dsq->lock.
+- scx_bpf_dsq_reenq(): returns before schedule_dsq_reenq(), which takes
+  rq->scx.deferred_reenq_lock. scx_bpf_reenqueue_local___v2() calls this
+  and is covered.
+- scx_bpf_cpuperf_set() / scx_bpf_cidperf_set(): return before
+  scx_cpuperf_set(), which takes the target rq lock when scx_locked_rq()
+  is NULL. cidperf_set returns -EDEADLK.
+- sub_cap_preamble(): returns -EDEADLK before the pshard-lock section in
+  grant/revoke. Callers are only those two kfuncs.
 
-### Phase 5 — Code semantics and reachability
+**Step 2.3**
+Record: [Deadlock / hard lockup] NMI does not honor irqsave. A raw
+spinlock held by the interrupted context is taken again from NMI and
+never released. The fix bails out before the lock acquisition and
+reports through the already NMI-safe scx_error() path.
 
-| Step | Record: |
-|---|---|
-| 5.1 Function | `cvmx_helper_initialize_packet_io_global()` is the only
-modified function. |
-| 5.2 Callers | A tree-wide C/header search found one call site, in
-`cvm_oct_probe()`. The other matches are the definition, export,
-declaration and compile-test stub. [Probe call](/home/sasha/linux-
-cve/drivers/staging/octeon/ethernet.c:718) |
-| 5.3 Callees | The helper uses `cvmx_read_csr()` and `cvmx_write_csr()`
-for the hardware access, before `cvmx_pko_initialize_global()`,
-interface probing and IPD/PKO setup. [CSR accessors](/home/sasha/linux-
-cve/arch/mips/include/asm/octeon/cvmx.h:266) · [Initialization
-order](/home/sasha/linux-cve/arch/mips/cavium-octeon/executive/cvmx-
-helper.c:1032) |
-| 5.4 Call chain | A matching `cavium,octeon-3860-pip` device binds to
-the platform driver. Its probe configures common hardware and calls the
-helper. This is reachable during driver binding, before packet traffic.
-I found no direct unprivileged userspace entry point. [Driver
-registration](/home/sasha/linux-
-cve/drivers/staging/octeon/ethernet.c:1015) |
-| 5.5 Similar patterns | Local `cvmx_l2c_address_to_index()` already
-selects `L2C_CTL` for CN6XXX and `L2C_CFG` on the fallback path. In the
-affected helper file, interface-mode detection explicitly groups CNF71XX
-with CN6XXX, corroborating the later coverage concern. [Cache
-helper](/home/sasha/linux-cve/arch/mips/cavium-
-octeon/executive/cvmx-l2c.c:735) · [Interface
-detection](/home/sasha/linux-cve/arch/mips/cavium-octeon/executive/cvmx-
-helper.c:309) |
+**Step 2.4**
+Record: The check is the same unlikely(in_nmi()) test already used by
+scx_kick_cpu(). On every non-NMI path it is a false branch and behavior
+is unchanged. The abort cannot itself take the scheduler locks:
+scx_claim_exit() is lock-free and documented as NMI-safe, and the kick
+path already calls scx_error() from NMI. No new API, no data-structure
+change. Regression risk is low.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`. Lines
-1032–1035 still read and write `CVMX_L2C_CFG` unconditionally. |
-| 6.2 Backport difficulty | Clean apply. `git apply --check` passed.
-Applying the patch to an isolated copy produced the exact upstream
-result blob, `107b1be4a45ee`. The patched object cross-built with
-`cavium_octeon_defconfig`, including the CN63XX pass-1 erratum option. |
-| 6.3 Equivalent fix | The unconditional access remains in the checked-
-out source. The file matches the upstream preimage `1985cd66806a8`, and
-a path-limited history search found no alternative arbitration fix. |
+**Step 3.1**
+Record: The kick NMI reject was introduced by 8b75c71f23e52 (2026-07-13)
+and switched to scx_error() by e06ece82d7b0 (2026-07-27).
+destroy_dsq()'s kfunc body dates to 2024–2026 and still calls
+destroy_dsq() with no NMI test. bpf_iter_scx_dsq_new() dates to
+650ba21b131e (2024-07-08). scx_bpf_dsq_reenq() dates to 9c34c5074d1b
+(2026-03-07). All of that code is in this tree.
 
-### Phase 7 — Subsystem
+**Step 3.2**
+Record: No Fixes: tag. The two commits the message depends on are both
+ancestors of HEAD: e06ece82d7b078b511d36fbaca46df231c647e16 and
+f883dbb64ca53f75d9006d1e73180c9d9ecfc9a2. scx_claim_exit() in this tree
+is explicitly "Lock-free and safe to call from any context including
+NMI."
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** in population scope. The changed code
-is MIPS Octeon architecture support, called by the staging Octeon
-Ethernet driver. A failure can nevertheless stop the entire affected
-board. |
-| 7.2 Activity | The last 20 local Octeon architecture commits include
-USB fixes and executive-library maintenance. The arbitration block
-itself still blames to the original import. |
+**Step 3.3**
+Record: This tree already has two related but different fixes:
+e62ca4fcc7148 ("Reject rq-lock-taking kfuncs in tracing programs") and
+008b4e9bb2976 ("Reject scx_bpf_sub_grant/revoke() in tracing programs").
+They add scx_kfunc_ids_no_tracing so the verifier refuses
+scx_bpf_cpuperf_set, scx_bpf_cidperf_set, scx_bpf_sub_grant, and
+scx_bpf_sub_revoke from BPF_PROG_TYPE_TRACING. They do not list
+scx_bpf_destroy_dsq, scx_bpf_dsq_reenq, or the DSQ iterator. Those three
+stay in scx_kfunc_ids_any, which is registered for
+BPF_PROG_TYPE_TRACING, and the filter allows them. Standalone relative
+to those commits; not a "patch X/Y" series.
 
-### Phase 8 — Impact and risk
+**Step 3.4**
+Record: Author Wanwu Li has other sched_ext fixes in this tree (for
+example 0a85182723b65). Tejun Heo is the sched_ext maintainer and
+applied the patch. Andrea Righi, who reviewed the NMI-safe exit work,
+acked it.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Octeon CN6XXX systems that bind the packet-I/O
-Ethernet driver. The local Octeon defconfig enables
-`CONFIG_OCTEON_ETHERNET=y`. The CN6335 is the model with a firsthand
-hang report. [Defconfig](/home/sasha/linux-
-cve/arch/mips/configs/cavium_octeon_defconfig:132) |
-| 8.2 Trigger | The old code accesses the register whenever the real
-helper reaches this initialization block. The normal probe path requires
-neither packet load nor a timing race. The hardware failure rate across
-boards is unknown. |
-| 8.3 Severity | **CRITICAL** on the reported board. The author observed
-a system-wide hang with loss of console and no watchdog recovery. |
-| 8.4 Trade-off | **High benefit, low regression risk.** The patch
-removes the reported invalid access on CN6335, uses SDK-confirmed
-settings and confines changed behavior to CN6XXX. CNF71XX continues down
-its pre-existing legacy path; that omission limits coverage without
-diminishing the CN6335 fix. |
+**Step 3.5**
+Record: Depends on NMI-safe scx_error() and on the existing kick helper.
+Both are present. The patched function bodies match this tree.
+scx_kf_allowed_ctx() is new and has no prior dependency. Can apply
+standalone.
 
-### Phase 9 — Stable decision
+## Phase 4: Mailing list
 
-**9.1 Record:** Evidence for backporting includes the firsthand board
-hang, the reachable probe, the SDK register map, the matching local
-preimage and successful build and register tests. The principal
-limitation is incomplete OCTEON II coverage. Post-fix operation on
-physical hardware, the earliest failing release and the number of
-affected boards remain unverified.
+**Step 4.1**
+Record: b4 retrieved the thread
+20260901095652.1009104-1-liwanwu@kylinos.cn (13 messages). v1 (1 Sep
+2026) used scx_kfunc_nmi_safe() and -EBUSY, and put iterator checks on
+next/destroy. Andrea asked whether the mutating kfuncs should be removed
+from the tracing set entirely. Tejun rejected a full ban because kicking
+or reenqueueing from a trace event is useful. v2/v3 incorporated his
+review: one scx_kf_allowed_ctx() helper, the iterator reject only in
+bpf_iter_scx_dsq_new(), unlikely(!sch) in destroy_dsq. Tejun applied v3
+to sched_ext/for-7.4 on 2 Sep 2026, restoring the inline-plus-macro form
+that matches the committed diff, and corrected the commit text to say
+struct_ops never runs in NMI (ops.tick() runs from the tick interrupt).
+No NAK. Lore HTML itself was blocked by the site's bot check; the mbox
+from b4 is the source.
 
-**9.2 Record:** The six requested criteria give the following results.
-[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:10)
+**Step 4.2**
+Record: Reviewers on the thread are Andrea Righi and Tejun Heo. Tejun is
+the maintainer and applied it.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | SDK agreement, successful
-MIPS64 object build and 32 passing mocked register checks. Physical
-post-fix testing remains unverified. |
-| Fixes a real user-visible bug | **PASS** | Firsthand CN6335 report and
-reachable local driver path. |
-| Important issue | **PASS** | Whole-board hang during Ethernet
-initialization. |
-| Small and contained | **PASS** | One function, one file, +15/−5. |
-| No new feature or API | **PASS** | Corrects register selection inside
-an existing initializer. |
-| Applies to this checkout | **PASS** | Clean application, exact
-upstream result blob and successful cross-build. |
+**Step 4.3**
+Record: No syzbot or bugzilla report. The reachability argument is the
+same one already accepted for scx_bpf_kick_cpu() in e06ece82d7b0. A
+later bot note on v2 pointed at a separate, non-lockup bug in
+scx_bpf_task_set_slice() (an NMI seeing the interrupted context's
+scx_locked_rq() and writing p->scx.slice directly). Tejun scoped that
+out of this patch: make scx_locked_rq() return NULL in NMI in a follow-
+up. That follow-up is not in this tree (scx_locked_rq() is still a plain
+__this_cpu_read). It is a data race, not the hard lockup this commit
+fixes, and it does not make this commit incorrect.
 
-**9.3 Record:** The hardware-specific fix qualifies under the stable
-rules’ explicit hang criterion.
+**Step 4.4**
+Record: Single patch, three revisions, applied version is v3 plus the
+maintainer's two edit notes. The author said a follow-up would cover
+scx_locked_rq() and a preempt-only idle-mask scratch buffer. Tejun
+treated the scratch-buffer case as out of scope ("as long as the machine
+doesn't crash"). This commit does not depend on those follow-ups.
 
-**9.4 Record:** Backport the candidate to v7.3.6. The CNF71XX follow-up
-is independently relevant and is not a prerequisite for fixing the
-reported CN6335 hang.
+**Step 4.5**
+Record: No stable-list discussion was retrieved. The public-inbox web UI
+returned an Anubis challenge, so a stable-archive search could not be
+read. That absence is not used as a reason to reject the fix.
 
-### Verification
+## Phase 5: Code semantic analysis
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Read the full upstream commit and trailers with `git show`.
-Matched the subject, author, hardware report and trailers against the
-supplied candidate. |
-| 2 | Inspected both diff hunks and `--numstat`. Checked the local CSR
-addresses, bitfields and model definitions against the SDK register
-checks and initialization code. |
-| 3 | Ran line-limited `git blame`, path-limited file, author and
-subject histories, `git show` on related commits, and release-tag
-ancestry checks. Confirmed the original lines and subsequent CN63XX
-detection separately. The historical helper path is absent in v2.6.30
-and present in v2.6.31. |
-| 4 | Ran `b4 dig` with `-c`, `-a`, `-w` and `-m`; read all ten messages
-in the saved series thread. Some individual lore fetches returned HTTP
-503, and direct web searches encountered access errors. The saved thread
-and archive mirrors supplied the original exchange, the later follow-up
-and the stable-list search results. |
-| 5 | Used `git grep` and source inspection because semcode was
-unavailable. Checked the platform match, probe, real-helper versus stub
-selection, CSR accessors, initialization order and sibling register-
-selection logic. |
-| 6 | Checked `HEAD`, the Makefile version, ancestry, local history,
-both blob IDs and `git apply --check`. Initial scratch-build attempts
-exposed missing scheduler/syscall build inputs and an LLVM assembler
-limitation. After supplying the inputs and using GNU `as`, the unchanged
-Octeon defconfig produced a big-endian MIPS64 `cvmx-helper.o` containing
-the patched symbol. |
-| 7 | Read the MIPS `MAINTAINERS` entry, Octeon Ethernet Kconfig and
-defconfig, and the last 20 local Octeon architecture commits. |
-| 8 | Ran the extracted patched register block under `qemu-mips64` with
-mocked CSRs and the local model and bitfield definitions. Eight
-processor IDs × four initial register values passed checks for address,
-read/write count and bit preservation. A forced legacy-path negative
-control failed on the first CN63XX case as expected. This tested
-register programming without emulating a physical board hang. [Register
-test](/tmp/octeon-l2-review.6Fsr0nsu/register-check.c) |
-| 9 | Read the checkout’s stable rules and verified the upstream
-commit’s mainline ancestry. The verdict rests on the local defect,
-hardware report, applicability and test results. |
+**Step 5.1**
+Record: Modified or newly guarded: scx_kick_cpu, scx_bpf_destroy_dsq,
+bpf_iter_scx_dsq_new, scx_bpf_dsq_reenq, scx_bpf_cpuperf_set,
+scx_bpf_cidperf_set, sub_cap_preamble. Added: __scx_kf_allowed_ctx /
+scx_kf_allowed_ctx.
+
+**Step 5.2**
+Record: These are __bpf_kfunc entry points. scx_kfunc_set_any is
+registered for BPF_PROG_TYPE_STRUCT_OPS, BPF_PROG_TYPE_TRACING, and
+BPF_PROG_TYPE_SYSCALL. For a non-struct_ops program the filter allows a
+kfunc when it is in the any/idle/cid sets and not in
+scx_kfunc_ids_no_tracing. Tracing callers are the NMI-relevant ones.
+sub_cap_preamble() is called only from scx_bpf_sub_grant() and
+scx_bpf_sub_revoke().
+
+**Step 5.3**
+Record: destroy_dsq() takes dsq->lock. schedule_dsq_reenq() takes
+rq->scx.deferred_reenq_lock. bpf_iter_scx_dsq_next/destroy take
+dsq->lock. scx_cpuperf_set() takes the rq lock. grant/revoke take pshard
+locks. scx_error() goes through scx_vexit() to scx_claim_exit() and
+irq_work_queue().
+
+**Step 5.4**
+Record: Reachable from userspace by loading a tracing program
+(fentry/tp_btf and similar) that calls these kfuncs and attaching it to
+a function that runs in NMI. That requires BPF privileges, not an
+unprivileged syscall, but it is the same door the maintainer already
+closed for kick_cpu. Struct_ops callbacks do not run in NMI, so the new
+branches stay false for normal scheduler ops.
+
+**Step 5.5**
+Record: In this tree the October tracing bans already stop cpuperf_set,
+cidperf_set, sub_grant, and sub_revoke at load time. The runtime guards
+on those four are redundant here and harmless. The hole that remains is
+destroy_dsq, dsq_reenq / reenqueue_local, and the DSQ iterator. Read-
+only helpers that were spot-checked (scx_bpf_dsq_peek,
+scx_bpf_dsq_nr_queued, scx_bpf_get_possible_cpumask) do not take those
+locks. scx_bpf_sub_kill_bstr() uses the NMI-safe exit path rather than a
+scheduler spinlock. scx_bpf_task_set_slice() still has the separate NMI
+data-race noted in review; this commit does not claim to fix it.
+
+## Phase 6: This tree
+
+**Step 6.1**
+Record: git describe HEAD is v7.3.6 (VERSION 7, PATCHLEVEL 3, SUBLEVEL
+6). The buggy kfuncs and their locks are present. scx_kf_allowed_ctx()
+is not. The bug was introduced when these kfuncs were exposed to
+BPF_PROG_TYPE_TRACING, which this tree still does for the DSQ destroy,
+reenqueue, and iterator kfuncs. CONFIG_SCHED_CLASS_EXT exists in
+kernel/Kconfig.preempt.
+
+**Step 6.2**
+Record: Clean apply expected. The pre-change bodies of scx_kick_cpu,
+destroy_dsq, bpf_iter_scx_dsq_new, scx_bpf_dsq_reenq,
+scx_bpf_cpuperf_set, scx_bpf_cidperf_set, sub_cap_preamble, and the
+scx_error() macro site in internal.h match the diff context. sub.c
+includes internal.h. The no_tracing set lives elsewhere in ext.c and
+does not overlap these hunks.
+
+**Step 6.3**
+Record: No earlier copy of this NMI helper. The kick_cpu check is the
+only in_nmi() reject, and this patch generalizes it. The no_tracing bans
+are a different fix (recursive rq lock from a normal tracepoint such as
+sched_switch) and do not cover dsq->lock or deferred_reenq_lock.
+
+## Phase 7: Subsystem
+
+**Step 7.1**
+Record: kernel/sched/ext, the BPF extensible scheduler. Criticality
+IMPORTANT: it is the active scheduler class when configured, not a
+peripheral driver, and a locked CPU in the scheduler path stalls tasks
+and can stall RCU.
+
+**Step 7.2**
+Record: Actively developed through 2026. The NMI-safe exit work and the
+tracing bans both landed in this series, so the surrounding context this
+patch assumes is already here.
+
+## Phase 8: Impact and risk
+
+**Step 8.1**
+Record: Config-specific. Only kernels built with CONFIG_SCHED_CLASS_EXT,
+and only when a tracing program calls the still-exposed mutating kfuncs.
+That is the sched_ext user base, which includes production BPF
+schedulers.
+
+**Step 8.2**
+Record: Trigger is a tracing program running in NMI while the
+interrupted context holds dsq->lock or deferred_reenq_lock. Those locks
+are taken on ordinary DSQ destroy/iteration/reenqueue paths, so the
+window is real whenever sched_ext is running. It is not a hot-path
+accident for struct_ops code. A privileged BPF program can aim at it; an
+unlucky tracing attachment can hit it. Not an unprivileged syscall.
+
+**Step 8.3**
+Record: Failure mode is a CPU stuck in NMI spinning on a raw spinlock.
+The hard-lockup watchdog itself runs in NMI, so this wedge is not a
+clean WARN. If the interrupted context held a lock other CPUs need, the
+stall spreads. Severity CRITICAL for the CPU, and potentially system-
+wide.
+
+**Step 8.4**
+Record: Benefit is high for sched_ext systems: the same class of bug
+already fixed for kick_cpu, still open for DSQ destroy, reenqueue, and
+iteration. Risk is low: one unlikely branch, no behavior change outside
+NMI, abort path already used from NMI. The redundant guards on kfuncs
+this tree already bans from tracing do not change load-time rejection.
+
+## Phase 9: Synthesis
+
+**Step 9.1**
+For: hard lockup on kfuncs this tree still exports to tracing; same
+remedy the maintainer already shipped for kick_cpu; scx_error() is NMI-
+safe here; patch is small; Tejun applied it and Andrea acked it; context
+matches v7.3.6.
+Against: needs CONFIG_SCHED_CLASS_EXT and a tracing program in NMI; four
+of the guarded kfuncs are already unreachable from tracing because of
+the October verifier bans; a lesser NMI data race in
+scx_bpf_task_set_slice() remains for a follow-up; no syzbot report.
+Unresolved: stable-archive search could not be read through the lore web
+UI. Not used in the decision.
+
+**Step 9.2**
+1. Obviously correct and tested? PASS. Same in_nmi() pattern as the in-
+   tree kick path; maintainer applied it after review.
+2. Fixes a real bug that affects users? PASS. destroy_dsq, dsq_reenq,
+   and the DSQ iterator are still tracing-callable and take raw
+   spinlocks.
+3. Important issue? PASS. CPU hard lockup, not a warning.
+4. Small and contained? PASS. One helper and early returns in three
+   files.
+5. No new features or APIs? PASS. -EDEADLK is returned only on a path
+   that previously deadlocked.
+6. Can apply to this tree? PASS. Preconditions are ancestors; hunk
+   context matches.
+
+**Step 9.3**
+Record: No device-id, quirk, DT, build, or documentation exception. It
+qualifies as a deadlock fix.
+
+**Step 9.4**
+The October bans do not make this obsolete. They stop cpuperf and sub-
+cap updates from tracing because those deadlock on the rq lock even
+outside NMI. Tejun kept kick and reenqueue available to tracing on
+purpose, and destroy_dsq plus the DSQ iterator were left in the tracing
+set. Those still hard-lock the CPU if an NMI hits them while the
+interrupted context holds the lock. This patch is the missing half of
+the protection that v7.3.6 already has for kick_cpu.
+
+Verification:
+- [Phase 1] Parsed subject and tags from the supplied message. Link
+  message-id 20260901095652.1009104-1-liwanwu@kylinos.cn. No Fixes:,
+  Reported-by, or Cc: stable.
+- [Phase 2] Read destroy_dsq() at kernel/sched/ext/ext.c:5367:
+  raw_spin_lock_irqsave(&dsq->lock). schedule_dsq_reenq() takes
+  rq->scx.deferred_reenq_lock. bpf_iter_scx_dsq_next/destroy return
+  immediately when kit->dsq is NULL, otherwise take dsq->lock.
+  scx_cpuperf_set() takes the rq lock when scx_locked_rq() is NULL.
+  sub_cap_preamble() is only called from sub_grant and sub_revoke, which
+  take pshard locks later.
+- [Phase 3] git merge-base --is-ancestor: e06ece82d7b0 and f883dbb64ca5
+  are ancestors. git blame: kick NMI check is e06ece82d7b0 /
+  8b75c71f23e52; destroy/iter/reenq bodies predate this patch and have
+  no in_nmi() test. git log --grep=NMI -- kernel/sched/ext found no
+  existing "Reject NMI calls" commit.
+- [Phase 3] git log -1 e62ca4fcc7148 and 008b4e9bb2976: verifier ban
+  covers only cpuperf_set, cidperf_set, sub_grant, sub_revoke. Confirmed
+  by reading scx_kfunc_ids_no_tracing and the filter at ext.c:11365.
+- [Phase 4] b4 mbox on that message-id: 13 messages. Andrea proposed
+  banning the kfuncs from tracing; Tejun kept them for trace events.
+  Tejun applied v3 to sched_ext/for-7.4 with the helper form in the
+  committed diff. Follow-up for scx_locked_rq() was explicitly deferred.
+- [Phase 4] WebFetch and curl of lore.kernel.org returned 403 / Anubis.
+  Thread content came from b4. Stable-archive page not read.
+- [Phase 5] scx_kfunc_ids_any includes destroy_dsq, dsq_reenq,
+  reenqueue_local, and the iterator. scx_init() registers that set for
+  BPF_PROG_TYPE_TRACING. sub.c includes internal.h.
+- [Phase 5] scx_claim_exit() comment and body: atomic_try_cmpxchg, RCU
+  walk, irq_work_queue, no scx_sched_lock. scx_locked_rq() has no
+  in_nmi() test, so the slice follow-up is absent.
+- [Phase 6] git describe HEAD: v7.3.6. Makefile
+  VERSION/PATCHLEVEL/SUBLEVEL = 7.3.6. Grep found no scx_kf_allowed_ctx.
+  CONFIG_SCHED_CLASS_EXT is in kernel/Kconfig.preempt.
+- [Phase 8] Failure mode verified from the lock sites: raw_spin_lock
+  from NMI while the interrupted context holds the same lock spins
+  forever. Severity CRITICAL.
+- UNVERIFIED: Whether anyone posted this to stable@ after it was
+  applied. Not used for the verdict.
 
 **YES**
 
- .../cavium-octeon/executive/cvmx-helper.c     | 20 ++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+ kernel/sched/ext/ext.c      | 30 +++++++++++++++++++++---------
+ kernel/sched/ext/internal.h | 16 ++++++++++++++++
+ kernel/sched/ext/sub.c      |  3 +++
+ 3 files changed, 40 insertions(+), 9 deletions(-)
 
-diff --git a/arch/mips/cavium-octeon/executive/cvmx-helper.c b/arch/mips/cavium-octeon/executive/cvmx-helper.c
-index 1985cd66806a8..107b1be4a45ee 100644
---- a/arch/mips/cavium-octeon/executive/cvmx-helper.c
-+++ b/arch/mips/cavium-octeon/executive/cvmx-helper.c
-@@ -1014,7 +1014,6 @@ int cvmx_helper_initialize_packet_io_global(void)
- {
- 	int result = 0;
- 	int interface;
--	union cvmx_l2c_cfg l2c_cfg;
- 	const int num_interfaces = cvmx_helper_get_number_of_interfaces();
+diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+index b1114d6403fa6..105ba52382315 100644
+--- a/kernel/sched/ext/ext.c
++++ b/kernel/sched/ext/ext.c
+@@ -10143,14 +10143,8 @@ void scx_kick_cpu(struct scx_sched *sch, s32 cpu, u64 flags)
+ 	struct rq *this_rq;
+ 	unsigned long irq_flags;
  
- 	/*
-@@ -1029,10 +1028,21 @@ int cvmx_helper_initialize_packet_io_global(void)
- 	 * to the cores. This avoids conditions where IO blocks might
- 	 * be starved under very high L2 loads.
- 	 */
--	l2c_cfg.u64 = cvmx_read_csr(CVMX_L2C_CFG);
--	l2c_cfg.s.lrf_arb_mode = 0;
--	l2c_cfg.s.rfb_arb_mode = 0;
--	cvmx_write_csr(CVMX_L2C_CFG, l2c_cfg.u64);
-+	if (OCTEON_IS_MODEL(OCTEON_CN6XXX)) {
-+		union cvmx_l2c_ctl l2c_ctl;
+-	/*
+-	 * The per-cpu kick list is guarded only by local_irq_save(), which does
+-	 * not mask NMIs, so kicking from NMI could corrupt it and is unsupported.
+-	 */
+-	if (unlikely(in_nmi())) {
+-		scx_error(sch, "scx_bpf_kick_cpu() called from NMI");
++	if (!scx_kf_allowed_ctx(sch))
+ 		return;
+-	}
+ 
+ 	local_irq_save(irq_flags);
+ 
+@@ -10318,8 +10312,13 @@ __bpf_kfunc void scx_bpf_destroy_dsq(u64 dsq_id, const struct bpf_prog_aux *aux)
+ 
+ 	guard(rcu)();
+ 	sch = scx_prog_sched(aux);
+-	if (sch)
+-		destroy_dsq(sch, dsq_id);
++	if (unlikely(!sch))
++		return;
 +
-+		l2c_ctl.u64 = cvmx_read_csr(CVMX_L2C_CTL);
-+		l2c_ctl.s.rsp_arb_mode = 1;
-+		l2c_ctl.s.xmc_arb_mode = 0;
-+		cvmx_write_csr(CVMX_L2C_CTL, l2c_ctl.u64);
-+	} else {
-+		union cvmx_l2c_cfg l2c_cfg;
++	if (!scx_kf_allowed_ctx(sch))
++		return;
 +
-+		l2c_cfg.u64 = cvmx_read_csr(CVMX_L2C_CFG);
-+		l2c_cfg.s.lrf_arb_mode = 0;
-+		l2c_cfg.s.rfb_arb_mode = 0;
-+		cvmx_write_csr(CVMX_L2C_CFG, l2c_cfg.u64);
++	destroy_dsq(sch, dsq_id);
+ }
+ 
+ /**
+@@ -10356,6 +10355,9 @@ __bpf_kfunc int bpf_iter_scx_dsq_new(struct bpf_iter_scx_dsq *it, u64 dsq_id,
+ 	if (unlikely(!sch))
+ 		return -ENODEV;
+ 
++	if (!scx_kf_allowed_ctx(sch))
++		return -EDEADLK;
++
+ 	if (flags & ~__SCX_DSQ_ITER_USER_FLAGS)
+ 		return -EINVAL;
+ 
+@@ -10494,6 +10496,9 @@ __bpf_kfunc void scx_bpf_dsq_reenq(u64 dsq_id, u64 reenq_flags,
+ 		return;
+ 	}
+ 
++	if (!scx_kf_allowed_ctx(sch))
++		return;
++
+ 	/* not specifying any filter bits is the same as %SCX_REENQ_ANY */
+ 	if (!(reenq_flags & __SCX_REENQ_FILTER_MASK))
+ 		reenq_flags |= SCX_REENQ_ANY;
+@@ -10914,6 +10919,9 @@ __bpf_kfunc void scx_bpf_cpuperf_set(s32 cpu, u32 perf, const struct bpf_prog_au
+ 	if (unlikely(!sch))
+ 		return;
+ 
++	if (!scx_kf_allowed_ctx(sch))
++		return;
++
+ 	scx_cpuperf_set(sch, cpu, perf);
+ }
+ 
+@@ -10939,6 +10947,10 @@ __bpf_kfunc s32 scx_bpf_cidperf_set(s32 cid, u32 perf,
+ 	sch = scx_prog_sched(aux);
+ 	if (unlikely(!sch))
+ 		return -ENODEV;
++
++	if (!scx_kf_allowed_ctx(sch))
++		return -EDEADLK;
++
+ 	cpu = scx_cid_to_cpu(sch, cid);
+ 	if (cpu < 0)
+ 		return cpu;
+diff --git a/kernel/sched/ext/internal.h b/kernel/sched/ext/internal.h
+index 86a8567a5170a..f12d15b059f41 100644
+--- a/kernel/sched/ext/internal.h
++++ b/kernel/sched/ext/internal.h
+@@ -2243,6 +2243,22 @@ extern struct scx_sched *scx_enabling_sub_sched;
+ #define scx_error(sch, fmt, args...)						\
+ 	scx_exit((sch), SCX_EXIT_ERROR, 0, fmt, ##args)
+ 
++/*
++ * Tracing progs can call kfuncs from NMI. Kfuncs that take scheduler locks or
++ * touch the kick lists, which are only protected by irq masking, can't run
++ * there, so abort the scheduler instead. scx_error() is NMI-safe.
++ */
++static __always_inline bool __scx_kf_allowed_ctx(struct scx_sched *sch, const char *who)
++{
++	if (unlikely(in_nmi())) {
++		scx_error(sch, "%s called from NMI", who);
++		return false;
 +	}
++	return true;
++}
++
++#define scx_kf_allowed_ctx(sch)	__scx_kf_allowed_ctx((sch), __func__)
++
+ /**
+  * scx_root_protected_live - Root sched for paths that only run while live
+  *
+diff --git a/kernel/sched/ext/sub.c b/kernel/sched/ext/sub.c
+index 8321a79d7d00e..76a7743a56232 100644
+--- a/kernel/sched/ext/sub.c
++++ b/kernel/sched/ext/sub.c
+@@ -2533,6 +2533,9 @@ static s32 sub_cap_preamble(u64 cgroup_id, u64 caps, const struct bpf_prog_aux *
+ 	if (unlikely(!parent))
+ 		return -ENODEV;
  
- 	cvmx_pko_initialize_global();
- 	for (interface = 0; interface < num_interfaces; interface++) {
++	if (!scx_kf_allowed_ctx(parent))
++		return -EDEADLK;
++
+ 	if (!scx_is_cid_type()) {
+ 		scx_error(parent, "sub-cap kfuncs require a cid-form scheduler");
+ 		return -EOPNOTSUPP;
 -- 
 2.53.0
 
