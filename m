@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868648;
-	b=q8FWmini/lNEZ++8dzhDioPbpxJTqDuNdMbf6I2cHzS3vAN4vvvI2MUfKEsg5taDGxWH
-	 AZnDyZv6Up6f4vgrcWggI9MihvPqVGLlFa55VxRH5tSei30BHIpUHqryZ32OYbfEXKDmC
-	 uiTmg/DR/3GCbh0vE+FWMOEAQqOl8NJj+OVDF7H4lADsTHkIccqa+Li9n7OD9RNAve4RR
-	 1/mgBLC9S/3KEpTLqiZY12T5MeoJMLey/o0wtUoPZTHrs3nfh0VnZP2ryLNpd+EQeq2tZ
-	 G+nQtcrwNgvZ9DKKpioLxGexS+ou39LTQLkC7JXd+ifjRjUfekO6Ye9LBGmTftWwxhg==
+	t=1797868651;
+	b=1XgUx9MkqmZhttDvIAwyil8FmEpDKLpYXT/atT5iW/fpKS+J3nOGtrKhqFNFr1r3uJmJ
+	 KwHhU2sxgvm4c0X+vsOSfYi94B2qSXWIZVEdGt3n+/ZqkzSyVGBsbQbagy1e/k5xNJwUj
+	 gL01KLpc+U7RwZZO+T1RJpOEXgVH2oUOU9biJRk2AHfqcQk76g6gb5nQXd5SS1M9NOC5c
+	 rg4rQj4XPVkFTvEwp+veoTTYdmOikyp46yO89kAbPYGQxbQelui72N3M8fToQPKfB7wX7
+	 ckjYYcBBk+Dkht+WnMWkR08dsG4M/MtPypiS0bZnnDCZL+BzRxNtYWQZ5ehgNg+MKAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868648;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868651;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3TdTivCSy6AfMov2cDooy3/DQp7adfHnqUiPZVl8RK4=;
-	b=fQPqnGULF1xJADb3WW6QmCBkrmXBXzB1Tee1crkJwqDI6AbHCXBCrn4uK22spMNyA2MZ
-	 wEdQAv+OQkweEqnlHNrPbFs5bkLDgUc5hUQnW6RxIJ2cyVPDHYe0A4BkxEk784ET8BKEt
-	 ALjd8bETEmMlb0pReC7Ebcmi13Rfh/HVN6eaE6ESDGQYvWGBQ5YD4vR3Afjd+DG3Y+Hjb
-	 sgGYVNyABZCJegCz6UslvUkUhHB39UB0mtE8rhW7J+bwCWrakCBbP6/c1YflZlQsc/X7V
-	 PYLF9EUP2uKyACXV9CcPRqLHeGwV8eXvNp/x4sbNcWAV0np+/69aLk7UlJU8I0yfakg==
+	bh=mwszC4yRCqvXXTG6f83GhO4E86H0Gf7UtZGol2JCeKo=;
+	b=4ciXjHoAq9/FyaOv5qrB87ZF9LIMKHqRZxztv5urs7mt7cNbp4ruC3w71Jqx4a13zYUS
+	 GsOPWudtLcM0z1ENgfjYYFkKczc6XGvEYmc2j0+/1e7/WRW9RHMmRfkyamPm0DAJg3abp
+	 xpJ7MqmytJohK1fTruPEQRUZo5UoqjMST52KefO4Tk3jkAyVZuvs/DXwq+4YHvcn9Hfi+
+	 83yKTHvRVptWdw5J5eIdwxc0vjXir2m62YAZB486LrjlO+BSvsYYKzhXlAcb7iuZsroo8
+	 ME7m/Z/DB/hLGRAJpRAJd0IRXN8aneUhCdfcYe08wHKWLjQNPcCtTy1JhxisxI+3A/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=edLDAcge;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tao997os;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C99E4606A31A;
-	Mon, 21 Dec 2026 15:57:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4792F606A31A;
+	Mon, 21 Dec 2026 15:57:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=edLDAcge
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 370E11F000D9;
-	Mon, 21 Dec 2026 15:57:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tao997os
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAF5C1F000D9;
+	Mon, 21 Dec 2026 15:57:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868648;
-	bh=3TdTivCSy6AfMov2cDooy3/DQp7adfHnqUiPZVl8RK4=;
+	s=korg; t=1797868651;
+	bh=mwszC4yRCqvXXTG6f83GhO4E86H0Gf7UtZGol2JCeKo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=edLDAcgeyFYkBNfx+KGRkkbj3WQ3rgVKXtWa7NxLS7+6XZ4S4x/KGpxJR50JPtLt/
-	 Y+hiZb9+yvhlJn8ZP2Jaqupfz2N4bwdRHnOrH483nW2sBrncurLAhWC6JxNqtB5Uu9
-	 xQjA+TYfxWdcWFCHiLNBLyiYShTlhcOiGHBXt/I8=
+	b=tao997os3uJWDstW3+5KgPy0vamNfW1QywSiX6Mqiv51CoUt8Q8/TI1amw2YjMZvV
+	 Ve661vDDLGpFE7AmecjtThEhXOB2cG2WOkatxME7qb/52OUjf4sqaT8EfQ5aDCIP/C
+	 Ogl/6gT1VT4mf0yAPAM48dExdwhJ6XQKbKWqo9tc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Michael Kelley <mhklinux@outlook.com>,
-	Nam Cao <namcao@linutronix.de>,
-	Naman Jain <namjain@linux.microsoft.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Wei Liu <wei.liu@kernel.org>
-Subject: [PATCH 7.3 026/359] x86/hyperv: Set irq_retrigger for root partition PCI/MSI irqchip
-Date: Mon, 21 Dec 2026 16:48:46 +0100
-Message-ID: <20261221155106.618302016@linuxfoundation.org>
+	Kyuwon Cho <kyuwon.cho@skku.edu>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>
+Subject: [PATCH 7.3 075/359] splice: clamp an over-reported sendmsg result in splice_to_socket()
+Date: Mon, 21 Dec 2026 16:49:35 +0100
+Message-ID: <20261221155107.750983605@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -70,48 +67,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Naman Jain <namjain@linux.microsoft.com>
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
 
-commit a2288c27550f4e163ac34ea55c95709d97cb6f5f upstream.
+commit 3b6bee7159cf66ac984c6e357780f2e3d2ff008b upstream.
 
-The Hyper-V root partition vPCI MSI irqchip lost its irq_retrigger()
-callback when it was converted to msi_create_parent_irq_domain(). The
-callback was present on the original irqchip and was dropped during that
-conversion.
+splice_to_socket() hands sock_sendmsg() a bvec iterator of len - remain
+bytes from the pipe and then releases pipe buffers for as many bytes as
+sock_sendmsg() reports. A packet socket with a TX ring sends the frames
+of its ring instead of the iterator and returns their size, which can
+be more than it was given. The loop then walks past the buffers it
+handed over and releases an empty pipe buffer:
 
-On CPU hot-unplug fixup_irqs() migrates the interrupts which are affine to
-the outgoing CPU to a new target. If an interrupt still has its pending bit
-set in the outgoing CPU's IRR at that point, fixup_irqs() resends it on the
-new target through the irqchip's irq_retrigger() callback. As the root
-partition PCI/MSI chip no longer provides that callback, the pending
-interrupt is silently dropped, which can result in lost interrupts, stalls
-and "No irq handler for vector" messages during CPU hotplug.
+  KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
+  RIP: 0010:splice_to_socket (fs/splice.c:827)
+  Call Trace:
+   do_splice (fs/splice.c:863 fs/splice.c:1304)
+   __do_splice (fs/splice.c:1386)
+   __x64_sys_splice (fs/splice.c:1583 fs/splice.c:1565)
 
-Restore irq_chip_retrigger_hierarchy() as the irq_retrigger() callback for
-the root partition PCI/MSI irqchip, so that a pending interrupt is resent
-on its new target CPU via the parent x86 vector domain.
+Commit 2d956723e82c ("fs/splice: clamp an over-reported write_iter
+result") does the same for iter_file_splice_write(). Clamp the result
+to the bytes that were passed to sock_sendmsg().
 
-Fixes: 4691db0704ac ("x86/hyperv: Switch to msi_create_parent_irq_domain()")
+Fixes: 2dc334f1a63a ("splice, net: Use sendmsg(MSG_SPLICE_PAGES) rather than ->sendpage()")
 Cc: stable@vger.kernel.org
-Reviewed-by: Michael Kelley <mhklinux@outlook.com>
-Reviewed-by: Nam Cao <namcao@linutronix.de>
-Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
-Reviewed-by: Thomas Gleixner <tglx@kernel.org>
-Signed-off-by: Wei Liu <wei.liu@kernel.org>
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+Link: https://patch.msgid.link/179607207060.562302.2730435649142138817@skku.edu
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/x86/hyperv/irqdomain.c |    1 +
+ fs/splice.c |    1 +
  1 file changed, 1 insertion(+)
 
---- a/arch/x86/hyperv/irqdomain.c
-+++ b/arch/x86/hyperv/irqdomain.c
-@@ -316,6 +316,7 @@ static bool hv_init_dev_msi_info(struct
- 		return false;
+--- a/fs/splice.c
++++ b/fs/splice.c
+@@ -887,6 +887,7 @@ ssize_t splice_to_socket(struct pipe_ino
+ 		ret = sock_sendmsg(sock, &msg);
+ 		if (ret <= 0)
+ 			break;
++		ret = min_t(ssize_t, ret, len - remain);
  
- 	chip->flags |= IRQCHIP_SKIP_SET_WAKE | IRQCHIP_MOVE_DEFERRED;
-+	chip->irq_retrigger = irq_chip_retrigger_hierarchy;
- 
- 	info->ops->msi_prepare = pci_msi_prepare;
- 
+ 		spliced += ret;
+ 		len -= ret;
 
 
