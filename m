@@ -1,64 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874712;
-	b=Xxq+xdccsMHtvbnJbxkl9ZNC6Jg0+3pwtK4bvmtbgBa3qsARs7WyrGN+vCWpQ+sQqjy2
-	 feALtVGenuKWKebW2gyzTAeNdShs5F2//QoeJpgt5+tHCCIaLkDGbgQz4oT/5k4+GbW6P
-	 QCUdP1IQtdLSHkV+QE9b/oftpeFyildLTDnhnXHdLEoY2WMVtr08krzUbA6gCbAYYtRrT
-	 yrB1DPe5zzyU1wlzuGEN0aKWXGGvjObqvrpBwdCsYB5BEINSKXorwRcSgXzzowuvMlBTt
-	 QdcGRj7nHISny3rDIBceObSn/anj5+nDT9H0kK6uw1IBrVrCtKsgVY3mX40W+A9pbLA==
+	t=1797874714;
+	b=s7ogX3s3hi5KJXBZsNxAqM2DzYw5fyHaB7LtDBhvxH4YjHNhRHd8ACEahRKy0zmMShbO
+	 CuRtWluWGvPVO736/RL3LgqtVscJVQp2W/aevwq9/GA9mSl27XK0Q13hV+yXp1/KmPLdw
+	 WQMrQZKwhWF4Cg3I/MUnGHT9+sSOhbct/eisdoCWbilVitw8XRhKXMccg/mo1/Hgq+zd7
+	 VyF2nnJxRnubCXyxDYQs3YuK3CgREb0dGWokwvSfkp3HYTqcaW5Jh9dNCvqQzZ+mZXlIs
+	 LLsQRB3ipt3ErC3LWxdteIyvKX3IoKtzdwZ3LLGqhX07ZaTLieck2iR7GZNXAErUCcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874712;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874714;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=yY38O2Ay9oKA9swbjhFsQFopW0rI8nTy9a3KcfTV+lo=;
-	b=cKS7O0wh/+kS1yjKUzn/UE2qXOjHniluM64NP8K2zHDuvUSXdplNiOmeROVic96MceqF
-	 t8WmIycwXRfHRQ5fL/AK8pl5kYzVPUwZSGs9dRKpRJgANKjjxsX4tuXo/XB4w4Rseju82
-	 A5krCoWEmw6YSrivdrAbvkPj2D9C555LvPbaChC8jvKNeDCy393uSr3rsZm+RU8/iVhUa
-	 if/Fs5Ewb3kLkCpCaQ9Z8xsfPrAgE0KaT1cb5y4S7ekb2eR8/jVI0pC86MUFir5JIT5SH
-	 iCLJvTHXOhkqBgqW5XrMgT0mKvJVsJhOUl77hVUrGPGF+LEJTFvy4RfI1ZtgTNfZC7g==
+	bh=GcNwAZz5MToEKrhJi3cHrc3SYLBWj4NBVm0Lbq8V1Sw=;
+	b=KghiHoV/E3kIrzGriCtvX/SLn2qJNQJqMUF2gVP+hFb4lzQrXRFewQyHxD+M3cP6/AH1
+	 ZzFbb5kz25US30C3x8gFBoHDDL4Y1QydP3MS+vNFhsgaAf+mY+3hI2u4iwAQnAQUxPgfT
+	 JJbT1oWI8ynsIQMmA4sGkisj005QFzZ5hVfK2ssvCPM/GkCeeKLQgVdpXz07T5yQqeb2U
+	 BiCbhuOIQPvVuF48F9Q7UZJwmVwdlvw+wWeCpSHVndUk6x6KRv9h45Ghwuv30qB65nPB1
+	 3JN0IIk9HlhLM7vJmcCehqNAZ7ZAkp02vq7ZtatvXrWNXyciQgM0CVSqWM5sjStPwjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CzQ3zV0c;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vx8QSZwV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCF08613F71D;
-	Mon, 21 Dec 2026 17:38:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82119606B9A4;
+	Mon, 21 Dec 2026 17:38:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CzQ3zV0c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DD8D1F008B3;
-	Mon, 21 Dec 2026 17:38:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vx8QSZwV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 881FC1F00AEC;
+	Mon, 21 Dec 2026 17:38:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874712;
-	bh=yY38O2Ay9oKA9swbjhFsQFopW0rI8nTy9a3KcfTV+lo=;
+	s=k20260515; t=1797874714;
+	bh=GcNwAZz5MToEKrhJi3cHrc3SYLBWj4NBVm0Lbq8V1Sw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CzQ3zV0com7nCW1ESGhuvUf68r8/QgQ0dlsDk6WW72NH1O9PuAUAdU7OlcV6VG2ex
-	 hF5aMqP0cm63P2gCeAXxFHETsmRkI5HanLkAGBwuClCH5+/5ha+MA+BnwZErHZGK88
-	 TKNkpUiRC/1XMFehNwP/GuZPTnKu5gmaEHQPHsr1u6Ifoz7mAgdiuUGkPOtHe1Pts1
-	 ruEFyZz4UfJEzGBd0vEUczBncsPhzJ3PA1sPUnQSQo9B7mVFpijqgK6PGrRGJGzLwj
-	 ip4Tn0lFcY9J3LYEynbz5VhVRHa+QENr5+eBCXklz4jlC50RQcUx7+jUQNrT/NFQm+
-	 oL+FkypTO/v/w==
+	b=Vx8QSZwVq3m47BCmMK0y9kHdNbrH8HhUSQooBagh2UW4I8Fmgnwom4WbmqLUdUYWA
+	 4sRlC9n+cWRCXsNHqEsMmX+unKlwffNl5SV9q84purhctlPsJ/5bb256ERcESKCzP/
+	 VWSrUcSWAGayMd+0P0Pl1MauoQkIkGkzPFUT4zl4AZ9fX4aT2CwXW755185e8lU1By
+	 83lJgx4im5A5VM1PL++drUjgAvtPkk6Y3bCv01vfr8E1OpDQ38WJR3truYItMkUfh8
+	 dbzRUmZcxgKsbiuD8BnDeineYQpVra/1wO3sh6c4wfaglcLAUo34MqiVmmI6SQFoC9
+	 PcjM8og5o2eeA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Karl Mehltretter <kmehltretter@gmail.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	jk@codeconstruct.com.au,
-	matt@codeconstruct.com.au,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
 	corbet@lwn.net,
-	netdev@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] docs: mctp: Fix the struct mctp_sk_key name
-Date: Mon, 21 Dec 2026 12:02:14 -0500
-Message-ID: <20261221171316.1184659-819-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] netlink: specs: devlink: add pad to the subsets carrying padded u64s
+Date: Mon, 21 Dec 2026 12:02:15 -0500
+Message-ID: <20261221171316.1184659-820-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,276 +69,359 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Karl Mehltretter <kmehltretter@gmail.com>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit 0b799884350f722208206bdecb3f405138e54d92 ]
+[ Upstream commit 826e2a736e333cb5a13461fa5098d692e84ccea8 ]
 
-struct sk_key does not exist; the type is struct mctp_sk_key.
+We are missing the pad attribute in a number of subsets.
+Worse, dl-attr-stats which is a separate attr space doesn't
+define pad, but reuses the value from the root attr set
+(DEVLINK_ATTR_PAD). This would break parsing stats on
+an arch without CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS.
 
-Use it.
-
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-Reviewed-by: Randy Dunlap <rdunlap@infradead.org>
-Link: https://patch.msgid.link/20260905095150.42180-1-kmehltretter@gmail.com
+Link: https://patch.msgid.link/20260915161341.1053476-9-kuba@kernel.org
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `0b799884350f` to the checked-out v7.3.6 tree under the
-documentation-fix exception.** Its MCTP guide tells readers that
-`reasm_head` belongs to `struct sk_key`. The local header declares it in
-`struct mctp_sk_key`, and the receive code uses that type. The one-line
-patch applies without adjustment. I rendered the guide before and after
-applying it and verified that the type name was the only change in the
-HTML body. [Guide](/home/sasha/linux-
-cve/Documentation/networking/mctp.rst:299) · [Type
-declaration](/home/sasha/linux-cve/include/net/mctp.h:141) · [Reassembly
-code](/home/sasha/linux-cve/net/mctp/route.c:385)
+**Backport `826e2a736e33` to the checked-out v7.3.6 tree.** Its strict
+Python YNL decoder rejects valid devlink replies containing padding
+attribute 61. I verified the failure in all six affected attribute sets.
+With only this patch applied to a temporary copy of the local
+specification, the same messages decoded correctly, unpadded messages
+still passed, and the generated kernel source and header were byte-for-
+byte identical.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** The prefix is `docs: mctp:` and the verb is `Fix`. The
-  subject identifies the incorrect structure name in the MCTP
-  documentation.
-- **1.2 Record:** The committed trailers, in order, are `Signed-off-by:
-  Karl Mehltretter <kmehltretter@gmail.com>`, `Reviewed-by: Randy Dunlap
-  <rdunlap@infradead.org>`, `Link:` to the original submission below,
-  and `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The commit has
-  no `Fixes:`, `Reported-by:`, `Tested-by:`, `Acked-by:`, or stable
-  `Cc:` trailer. [Original submission](https://patch.msgid.link/20260905
-  095150.42180-1-kmehltretter@gmail.com)
-- **1.3 Record:** The author identifies the incorrect name and supplies
-  the actual type. The message describes no packet-processing failure,
-  reproducer, or affected version.
-- **1.4 Record:** This is an explicit documentation correction. The diff
-  contains no hidden executable change.
+- **1.1 Record:** The subsystem is `netlink: specs: devlink`. The action
+  is `add`. The stated intent is to describe padding already emitted
+  alongside 64-bit values.
+- **1.2 Record:** The complete trailers are `Link:
+  https://patch.msgid.link/20260915161341.1053476-9-kuba@kernel.org` and
+  `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The commit carries
+  no reporter, tester, reviewer, acknowledgment, `Fixes`, or stable
+  trailer. [Original submission](https://patch.msgid.link/20260915161341
+  .1053476-9-kuba@kernel.org)
+- **1.3 Record:** The author identifies missing padding declarations in
+  several subsets. The statistics nest has its own numbering but the
+  kernel emits the root `DEVLINK_ATTR_PAD` inside it. The stated symptom
+  is a statistics parsing failure on architectures without
+  `CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS`. The message gives no
+  affected release, user report, or crash trace.
+- **1.4 Record:** This is a functional fix despite the subject’s use of
+  “add.” The YAML controls attribute lookup in the in-tree decoder. The
+  missing entry causes an exception on a valid message. [Decoder
+  lookup](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:1045)
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** `Documentation/networking/mctp.rst` is the only
-  changed file, with one insertion and one deletion in one hunk. No
-  functions change.
-- **2.2 Record:** In the diagram for a multi-packet message arriving at
-  a local endpoint, `struct sk_key->reasm_head` becomes `struct
-  mctp_sk_key->reasm_head`. The edit concerns the description of first-
-  fragment storage.
-- **2.3 Record:** The defect is an incorrect C type name in prose. The
-  local declaration contains `struct sk_buff *reasm_head`, and
-  `mctp_frag_queue()` takes a `struct mctp_sk_key *key` and assigns the
-  first fragment through `key->reasm_head`. [Member
-  declaration](/home/sasha/linux-cve/include/net/mctp.h:165) ·
-  [Assignment](/home/sasha/linux-cve/net/mctp/route.c:399)
-- **2.4 Record:** The replacement matches both declaration and use. It
-  changes no markup delimiters, kernel code, or public interface. The
-  rendered comparison confirmed the scope.
+- **2.1 Record:** One file changes,
+  `Documentation/netlink/specs/devlink.yaml`, with 14 insertions and
+  zero deletions across six upstream hunks. No function is modified.
+  [Local specification](/home/sasha/linux-
+  cve/Documentation/netlink/specs/devlink.yaml:991)
+- **2.2 Record:** Five subsets gain a reference to the root `pad`. They
+  are `dl-dpipe-table`, `dl-dpipe-entry`, `dl-resource`, `dl-region-
+  chunk`, and `dl-health-reporter`. The sixth hunk gives `dl-attr-stats`
+  its own `pad` entry with type `pad` and explicit value 61. All six
+  changes affect normal reply decoding.
+- **2.3 Record:** This is a protocol-description error. Subsets inherit
+  the numeric ID of a listed root attribute. The independent stats set
+  numbers its counters 0, 1, and 2, so an implicit next entry would get
+  3. The explicit 61 matches the kernel UAPI. YNL looks up the numeric
+  ID before it can recognize and skip padding. [Attribute
+  numbering](/home/sasha/linux-
+  cve/tools/net/ynl/pyynl/lib/nlspec.py:213) · [Kernel
+  UAPI](/home/sasha/linux-cve/include/uapi/linux/devlink.h:486)
+- **2.4 Record:** The fix is surgical. Both schema versions validated.
+  The patched decoder preserved the tested counter values, and
+  regenerating the kernel devlink source and header produced identical
+  files. Regression risk is very low.
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** `git blame` attributes line 299 to Jeremy Kerr’s
-  `f4d41c59135d`, *doc/mctp: Add a little detail about kernel
-  internals*, dated September 29, 2021. Its diff introduced the
-  erroneous line. Ancestry checks and direct inspection place its first
-  mainline release cycle at v5.16, with the line present in v5.16-rc1.
-- **3.2 Record:** The committed message has no `Fixes:` trailer. The
-  original submission does name `f4d41c59135d`, and that commit is an
-  ancestor of local `HEAD`. Subsequent local document history covers
-  socket address types and tag-control ioctls. The typo survives at
-  `HEAD`.
-- **3.3 Record:** The adjacent upstream commit `a07a9480298f` corrects
-  `struct net_device` near line 22 of the same guide. It touches a
-  different paragraph and has a separate submission.
-- **3.4 Record:** Karl Mehltretter also authored that `net_device`
-  correction and a Phonet documentation correction, `413999d2e588`, on
-  September 5, 2026. The local MCTP maintainer entry names Jeremy Kerr
-  and Matt Johnston. [MCTP maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:15712)
-- **3.5 Record:** The candidate introduces no symbol or prerequisite.
-  The local document lacks the adjacent `net_device` correction, and the
-  candidate still passes the apply check on its own.
+- **3.1 Record:** Blame and the introducing diffs identify
+  `f2f9dd164db0` for the dpipe table, dpipe entry, and resource subsets,
+  first present in v6.7. Commit `68c84289bcc0` introduced the region
+  chunk, health reporter, and stats sets, first present in v6.8. Both
+  commits are ancestors of this checkout.
+- **3.2 Record:** There is no `Fixes:` target to follow. I checked the
+  introducing commits directly. The earlier partial devlink
+  specification, `74bf6477c18b`, contained none of these six sets.
+- **3.3 Record:** Recent local changes `496a3e469fe0` and `d9a8d1dc40a6`
+  describe nested devlink handles. Neither supplies the missing padding.
+  Upstream, the candidate was one member of a larger devlink
+  specification series.
+- **3.4 Record:** Jakub Kicinski is listed as a general networking
+  maintainer. His nearby commits cover devlink nested handles and region
+  attributes. Jiri Pirko is the listed devlink maintainer. [Networking
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:19014) · [Devlink
+  maintainer](/home/sasha/linux-cve/MAINTAINERS:7539)
+- **3.5 Record:** The patch references no prerequisite commit. The root
+  padding definition, all six sets, and YNL’s padding handling already
+  exist locally. Applying and testing this patch alone established that
+  no companion patch is required for this fix.
 
 ### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID. It found one
-  revision, an unnumbered `[PATCH net-next]` posted September 5. The
-  three-message thread contains the submission, Randy Dunlap’s review,
-  and a netdev patchwork notification. The posted patch also carries
-  `Fixes: f4d41c59135d` and `Assisted-by: LLM`. The thread contains no
-  requested changes, objection, or stable nomination. [Original thread](
-  https://lore.kernel.org/netdev/20260905095150.42180-1-
-  kmehltretter@gmail.com/T/)
-- **4.2 Record:** Both MCTP maintainers were direct recipients. The
-  author copied `netdev`, `linux-doc`, Jonathan Corbet, Shuah Khan, and
-  Randy Dunlap. Dunlap, listed locally as a documentation reviewer,
-  supplied the review. Kicinski, listed as a networking maintainer,
-  signed the commit. [Review reply](https://lore.kernel.org/netdev/0955b
-  c99-242c-4e6f-9791-3a8dd8c1eaa3@infradead.org/) · [Documentation
-  reviewers](/home/sasha/linux-cve/MAINTAINERS:7793) · [Networking
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:19014)
-- **4.3 Record:** The `Link:` resolves to the patch submission. The
-  thread and targeted archive search yielded no separate bug report,
-  crash report, or affected-user count.
-- **4.4 Record:** The author posted the `net_device` correction as a
-  separate, unnumbered patch with its own message ID. No companion patch
-  is needed here. [Related submission](https://lore.kernel.org/netdev/20
-  260905095116.42147-1-kmehltretter@gmail.com/)
-- **4.5 Record:** Targeted stable-list searches by subject terms and
-  commit ID found no nomination, objection, or technical reason to
-  exclude this correction through November 27, 2026.
+- **4.1 Record:** `b4 dig` matched the upstream commit to v2 patch 8/9.
+  The first submission was patch 8/8. Both revisions have the same patch
+  ID, and the author marked v2 unchanged. Sashiko’s automated review
+  suggested a `Fixes:` trailer for backport tracking. I found no patch-
+  specific NAK or requested code change in the retrieved discussion. [V1
+  review](https://lists.openwall.net/netdev/2026/09/11/390) · [V2
+  submission](https://lists.openwall.net/netdev/2026/09/15/564) · [V2
+  review](https://lists.openwall.net/netdev/2026/09/16/517)
+- **4.2 Record:** `b4 dig -w` and the message headers confirm that the
+  patch went to David Miller and copied `netdev`, Jiri Pirko, and other
+  networking maintainers. The retrieved patch has no independent human
+  review or test trailer.
+- **4.3 Record:** The commit link leads to the patch submission. I found
+  no separate reporter, affected-user count, or hardware test report
+  there.
+- **4.4 Record:** The series also covered port-function policy, nested
+  handles, region multiplicity, and rate validation. The v2 cover letter
+  identifies changes to other patches. The local standalone test
+  establishes this patch’s independence. [Series cover
+  letter](https://lists.openwall.net/netdev/2026/09/15/548)
+- **4.5 Record:** The retrieved netdev discussion contains the automated
+  backport-tracking suggestion. Direct stable-list searches returned
+  HTTP 403, and indexed searches did not establish a separate stable
+  nomination or objection. Stable-list history is **unverified** and
+  carries no weight in the verdict.
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** The candidate modifies no function.
-  `mctp_frag_queue()` verifies the meaning of the edited line.
-- **5.2 Record:** Local `mctp_dst_input()` calls `mctp_frag_queue()`
-  during receive-side reassembly. This also identifies a separate dated
-  label in the diagram, which calls the handler `mctp_route_input()`.
-  [Local input handler](/home/sasha/linux-cve/net/mctp/route.c:434) ·
-  [Diagram](/home/sasha/linux-cve/Documentation/networking/mctp.rst:297)
-- **5.3 Record:** On the first fragment, `mctp_frag_queue()` stores the
-  result of `skb_unshare()` in `key->reasm_head`. On successful
-  completion, the input handler passes that head to
-  `sock_queue_rcv_skb()`. [First fragment](/home/sasha/linux-
-  cve/net/mctp/route.c:393) · [Completed message](/home/sasha/linux-
-  cve/net/mctp/route.c:605)
-- **5.4 Record:** The documented path runs from `mctp_pkttype_receive()`
-  through destination lookup and the local input callback to fragment
-  queuing. The typo itself is encountered by reading the guide. It has
-  no syscall or packet trigger. [Receive dispatch](/home/sasha/linux-
-  cve/net/mctp/route.c:1388) · [Local callback
-  selection](/home/sasha/linux-cve/net/mctp/route.c:1232)
-- **5.5 Record:** The guide also uses bare `sk_key` as shorthand in
-  lookup and continuation steps. Line 299 is the sole explicit `struct
-  sk_key` occurrence in the searched MCTP guide, core, and header.
-  [Continuation diagram](/home/sasha/linux-
-  cve/Documentation/networking/mctp.rst:305)
+- **5.1 Record:** The patch changes six schema definitions. The relevant
+  existing functions are the devlink reply builders,
+  `devlink_nl_put_u64()`, the netlink alignment helpers, and
+  `YnlFamily._decode()`.
+- **5.2 Record:** The kernel emits the affected values while
+  constructing dpipe table and entry replies, resource descriptions,
+  region-read chunks, health-reporter replies, and trap, trap-group, or
+  policer statistics. YNL’s normal `do()` and `dump()` reply path calls
+  `_decode()` with the operation’s attribute set.
+  [Dpipe](/home/sasha/linux-cve/net/devlink/dpipe.c:156) ·
+  [Resources](/home/sasha/linux-cve/net/devlink/resource.c:174) ·
+  [Regions](/home/sasha/linux-cve/net/devlink/region.c:764) ·
+  [Health](/home/sasha/linux-cve/net/devlink/health.c:259) · [YNL reply
+  path](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:1427)
+- **5.3 Record:** `devlink_nl_put_u64()` passes `DEVLINK_ATTR_PAD` to
+  `nla_put_u64_64bit()`. When alignment requires it, `nla_align_64bit()`
+  emits a zero-payload attribute before the u64. On receipt, strict YNL
+  raises on an unknown ID and skips an attribute whose declared type is
+  `pad`. [Devlink emitter](/home/sasha/linux-
+  cve/net/devlink/devl_internal.h:227) · [Alignment test and
+  emission](/home/sasha/linux-cve/include/net/netlink.h:2364) ·
+  [Decoder](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:1054)
+- **5.4 Record:** One verified path is `DEVLINK_CMD_TRAP_GET` →
+  `devlink_nl_trap_get_doit()` → `devlink_nl_trap_fill()` →
+  `devlink_trap_stats_put()` → `devlink_nl_put_u64()`. The handler
+  returns the message through `genlmsg_reply()`. This is reachable
+  through an ordinary userspace query against a device exposing the
+  trap. [Operation registration](/home/sasha/linux-
+  cve/net/devlink/netlink_gen.c:1191) · [Stats
+  serialization](/home/sasha/linux-cve/net/devlink/trap.c:209) · [Reply
+  handler](/home/sasha/linux-cve/net/devlink/trap.c:304)
+- **5.5 Record:** The devlink root already declares `pad`, and the
+  ethtool specification also uses typed padding. Upstream commit
+  `398f802dba01` applies the same subset-padding correction to DPLL.
+  [Devlink root padding](/home/sasha/linux-
+  cve/Documentation/netlink/specs/devlink.yaml:466) · [Ethtool
+  padding](/home/sasha/linux-
+  cve/Documentation/netlink/specs/ethtool.yaml:462)
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `HEAD` is `1a0388846138`, tagged exactly `v7.3.6`. The
-  incorrect line, correct type, and `reasm_head` member are all present
-  in this checkout.
-- **6.2 Record:** The only difference between the candidate’s parent
-  document and the local document is the separate `net_device` spelling
-  near line 22. `git apply --check` passed, and the unmodified candidate
-  applied successfully to an isolated copy of the `HEAD` document.
-- **6.3 Record:** Direct inspection and path-limited history confirm
-  that the local guide still needs the correction. No equivalent local
-  documentation fix was found.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The Makefile confirms 7.3.6. All six incomplete
+  definitions are present in the checked-out file. [Kernel
+  version](/home/sasha/linux-cve/Makefile:2) · [Local stats
+  definition](/home/sasha/linux-
+  cve/Documentation/netlink/specs/devlink.yaml:1276)
+- **6.2 Record:** `git apply --check --verbose` accepted all six
+  upstream hunks with line offsets only. Applying the same diff to a
+  temporary copy succeeded without edits.
+- **6.3 Record:** The scoped file history and current schema showed no
+  equivalent local repair. The unpatched decoder failed on attribute 61
+  in every affected set.
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **IMPORTANT** at the subsystem level. MCTP is a
-  maintained networking protocol with a socket interface. This patch’s
-  audience is narrower: readers of its kernel-internals guide. [MCTP
-  overview](/home/sasha/linux-cve/Documentation/networking/mctp.rst:7)
-- **7.2 Record:** The local `net/mctp/` history shows active
-  maintenance, including October 2026 reassembly work in
-  `dcc521f4255a3`. Blame shows the documentation error predates that
-  work by five years.
+- **7.1 Record:** **IMPORTANT** — devlink is a networking device-
+  management interface. The affected users are those reading the
+  relevant device information through a consumer of this specification.
+  [Devlink operations](/home/sasha/linux-
+  cve/net/devlink/netlink_gen.c:1191)
+- **7.2 Record:** The subsystem is active. The recent path-limited
+  history includes resource-dump support, health-reporter configuration,
+  nested-handle descriptions, and region fixes. Blame dates these
+  particular schema omissions to 2023.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is developers and maintainers
-  using the guide to locate the structure that owns fragment reassembly
-  state.
-- **8.2 Record:** Any reader can encounter the error without privileges,
-  hardware, or a particular kernel configuration. Reader frequency and
-  the number affected are unverified.
-- **8.3 Record:** **LOW severity.** Following the explicit type name in
-  the guide leads to no matching declaration in the MCTP implementation.
-  The defect has no kernel runtime effect.
-- **8.4 Record:** The benefit is modest and concrete: the corrected
-  identifier leads directly to the owning structure. Regression risk is
-  negligible given the single literal-text change, clean application,
-  and verified rendering.
+- **8.1 Record:** The verified impact is configuration- and client-
+  specific. It affects strict schema-driven clients reading padded
+  replies from a devlink device that exposes the requested information.
+- **8.2 Record:** The kernel emits the pad when
+  `CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS` is unset and the message
+  position requires alignment. This is deterministic for a given layout.
+  Trap GET and dump have no generic-netlink admin-permission flag, so an
+  unprivileged reader can encounter the issue on a visible device. Field
+  frequency is unverified. [Alignment condition](/home/sasha/linux-
+  cve/include/net/netlink.h:2364) · [Trap operation
+  flags](/home/sasha/linux-cve/net/devlink/netlink_gen.c:1191) ·
+  [Permission checks](/home/sasha/linux-
+  cve/net/netlink/genetlink.c:1182)
+- **8.3 Record:** **MEDIUM** — userspace loses the requested reply. In
+  the nested-stats test, the local decoder raised `Space 'dl-attr-stats'
+  has no attribute with value '61'`. With the patch, the same bytes
+  returned 12 packets and 345 bytes.
+- **8.4 Record:** The benefit is restoring affected device queries. The
+  risk is very low given the existing UAPI value, successful padded and
+  unpadded controls, and identical generated kernel code. The benefit
+  outweighs the risk.
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting is the demonstrated local
-  error, exact match to the implementation, independent review, clean
-  application, and successful render comparison. The limiting factor is
-  low severity. No user incident or impact count was verified, and
-  neither is assumed.
-- **9.2 Record:** The six requested criteria evaluate as follows.
+- **9.1 Record:** Evidence for backporting is the reproduced parser
+  failure, verified kernel encoding, clean standalone application, and
+  successful regression controls. The limiting factors are the
+  architecture- and client-specific exposure. Live affected-hardware
+  behavior, deployment prevalence, and separate stable-list discussion
+  remain unverified.
+- **9.2 Record:** The six requested stable criteria evaluate as follows.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7)
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Header and assignment confirm
-the name. Both document versions rendered successfully. |
-| Fixes a real error affecting users | PASS | The published guide
-directs its readers to an incorrect type. |
-| Fixes an important runtime issue | FAIL | The effect is limited to
-documentation accuracy. |
-| Small and contained | PASS | One line replaced in one RST file. |
-| No new features or APIs | PASS | Only the displayed type name changes.
-|
-| Applies to this checkout | PASS | Dry-run and isolated application
-both succeeded. |
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | UAPI value checked at compile
+  time. Padded and unpadded decoder tests passed with the patch. |
+  | Fixes a real user-facing bug | PASS | The local strict decoder
+  rejected valid input in all six sets. |
+  | Important issue | PASS | A valid management query can lose its
+  entire reply. Severity is medium. |
+  | Small and contained | PASS | One YAML file, 14 additions, six hunks.
+  |
+  | No new feature or API | PASS | The patch describes an attribute the
+  kernel already emits. |
+  | Applies to this checkout | PASS | All upstream hunks applied without
+  adjustment. |
 
-- **9.3 Record:** The requested **documentation-fix exception** applies.
-  The local stable rules exclude trivial edits without user benefit.
-  Here, correcting the identifier lets readers find the actual
-  declaration and its member. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:15)
-- **9.4 Record:** The correction merits inclusion in v7.3.6 on
-  documentation accuracy grounds. It needs no prerequisite or backport
-  adjustment.
+- **9.3 Record:** The applicable exception is a
+  documentation/specification correction. Its demonstrated effect on the
+  decoder also qualifies it as a functional fix.
+- **9.4 Record:** Recommend backporting the upstream change as written
+  to this checkout.
 
 ### Verification
 
-| Phase | Verification actions and results |
+| Phase | Actions and results |
 |---|---|
-| 1 | Read the Git commit object and matched its author, subject, body,
-and four trailers to the supplied candidate. |
-| 2 | Inspected the complete patch and `--numstat`, confirming one RST
-hunk and `+1/−1`. Checked the declaration and member in
-`include/net/mctp.h`. |
-| 3 | Ran line-range blame, inspected the introducing diff, checked
-release and `HEAD` ancestry, and read path-limited file and author
-histories. Inspected the sibling commit to establish its separate scope.
+| 1 | Located the exact subject in path-limited upstream history. `git
+show` verified the author, message, two trailers, and supplied blob IDs.
 |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the headers and bodies
-of all three messages. Direct web opens were unavailable, but `b4`
-retrieved the thread and `lei` searched the original and stable
-archives. Targeted searches found no separate incident or stable-
-specific discussion. |
-| 5 | Semantic-index tools were unavailable. Used `git grep` and read
-the local receive dispatch, callback selection, fragment helper, and
-socket delivery. Checked explicit and shorthand uses of `sk_key` in the
-guide. |
-| 6 | Checked the exact Git tag, commit ID, Makefile version, working-
-file agreement with `HEAD`, candidate-parent difference, and local fix
-history. The dry-run and isolated application both passed. |
-| 7 | Read the MCTP, documentation, and networking entries in
-`MAINTAINERS`, the guide’s overview, and the latest 20 local commits
-under `net/mctp/`. |
-| 8 | Rendered the original and patched RST with Docutils and compared
-the HTML bodies. Only the intended identifier differed. The thread
-supplied no affected-reader count. |
-| 9 | Checked the local stable rules against the diff, source, review,
-and render results. Applied the requested documentation exception while
-recording the failed runtime-severity criterion. |
+| 2 | Compared both Git blobs, inspected every hunk, and ran `git diff
+--check`. Confirmed 14 additions, zero deletions, and a clean whitespace
+check. |
+| 3 | Ran line-limited blame, inspected both introducing diffs and the
+initial partial spec, and checked release and `HEAD` ancestry with `git
+merge-base --is-ancestor`. Read path-limited file and author histories
+and the relevant `MAINTAINERS` entries. |
+| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. The mbox helper
+encountered HTTP 503. Direct download of the compressed v2 thread
+succeeded and yielded 21 messages. Patchwork confirmed identical v1/v2
+patch IDs, and the thread verified recipients and feedback. Direct
+stable archive queries returned 403. |
+| 5 | Traced operation registration, reply builders, padding helpers,
+numeric lookup, and recursive userspace decoding in local source.
+Compiled assertions against the local UAPI confirming pad ID 61 and
+stats IDs 0, 1, and 2. Inspected the sibling DPLL diff. |
+| 6 | Checked the tag, Makefile, exact `HEAD`, current YAML, and scoped
+history. Dry-ran the patch, then applied it only to a temporary copy.
+Verified the reviewed checkout files still matched `HEAD`. |
+| 7 | Read the devlink maintainer entry, Kconfig/build wiring, and
+recent history under `net/devlink` and `Documentation/netlink/specs`. |
+| 8 | Validated both schemas and exercised the checkout’s actual Python
+decoder offline. All six padded fixtures failed before and passed after.
+All six unpadded controls passed both times. A nested stats reply
+preserved both counters. Read the generic-netlink permission checks and
+trap operation flags. The test host has efficient unaligned access, so
+live strict-alignment hardware was not exercised. |
+| 9 | Regenerated `netlink_gen.c` and `netlink_gen.h` from both
+specifications. Both outputs matched each other and the tracked files
+byte for byte. Compared the demonstrated functional impact and patch
+scope with the local stable rules. |
 
 **YES**
 
- Documentation/networking/mctp.rst | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ Documentation/netlink/specs/devlink.yaml | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/Documentation/networking/mctp.rst b/Documentation/networking/mctp.rst
-index 3bff00c11702e..1b4bffa1ed74d 100644
---- a/Documentation/networking/mctp.rst
-+++ b/Documentation/networking/mctp.rst
-@@ -296,7 +296,7 @@ There are a few possible packet flows in the MCTP stack:
- 	: route lookup
- 	-> rt->output() (== mctp_route_input)
- 	   : sk_key lookup
--	   : stores skb in struct sk_key->reasm_head
-+	   : stores skb in struct mctp_sk_key->reasm_head
+diff --git a/Documentation/netlink/specs/devlink.yaml b/Documentation/netlink/specs/devlink.yaml
+index d61b6bf14a9c5..85b6fb5a78afb 100644
+--- a/Documentation/netlink/specs/devlink.yaml
++++ b/Documentation/netlink/specs/devlink.yaml
+@@ -1030,6 +1030,8 @@ attribute-sets:
+         name: dpipe-table-resource-id
+       -
+         name: dpipe-table-resource-units
++      -
++        name: pad
  
- 	mctp_pkttype_receive()
- 	: route lookup
+   -
+     name: dl-dpipe-table-matches
+@@ -1064,6 +1066,8 @@ attribute-sets:
+         name: dpipe-entry-action-values
+       -
+         name: dpipe-entry-counter
++      -
++        name: pad
+ 
+   -
+     name: dl-dpipe-entry-match-values
+@@ -1202,6 +1206,8 @@ attribute-sets:
+         name: resource-unit
+       -
+         name: resource-occ
++      -
++        name: pad
+ 
+   -
+     name: dl-resource-list
+@@ -1252,6 +1258,8 @@ attribute-sets:
+         name: region-chunk-data
+       -
+         name: region-chunk-addr
++      -
++        name: pad
+ 
+   -
+     name: dl-fmsg
+@@ -1292,6 +1300,8 @@ attribute-sets:
+         name: health-reporter-auto-dump
+       -
+         name: health-reporter-burst-period
++      -
++        name: pad
+ 
+   -
+     name: dl-attr-stats
+@@ -1306,6 +1316,10 @@ attribute-sets:
+       -
+         name: stats-rx-dropped
+         type: u64
++      -
++        name: pad
++        type: pad
++        value: 61
+ 
+   -
+     name: dl-trap-metadata
 -- 
 2.53.0
 
