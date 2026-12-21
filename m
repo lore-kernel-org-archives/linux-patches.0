@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869126;
-	b=1qW0Z4sJh09CG8F2D2h7ueo5Pbbcu5A2+txiXzSUgxbL6INsASbDj3A8ljtx5PaLbgui
-	 X0miqhHLlMRjf9k326IbHgdAgLLy2t9zjHfgbH/kumrNQZkR9i8AmweB8POq/NftE6rtY
-	 pHt1f4HXR7Z8Yjsa6lu16qdT7hrowzEo/0w/pfr4rYytV43yvaPySICrAspiQllSOLTYh
-	 IP/OsFbq3OXUoTiv9TNhwyafeqZdvDCXpGDy9WLNYMZzKjRnPMTY/YQm/50i8wxdXZGvM
-	 xQObTDhFDdJKv5lSlqP6hGiUo90b4nCYER+0xwpXLDq3JzibDO/1yM80b4C23tiCpJA==
+	t=1797869129;
+	b=Y8DCQ+JdkMIEk694krcV9uU8GxI2iQanEX7p1p80fw5PN124rPtpqzSZtxCm2eiG8Azg
+	 IKTarcsOvXVtcyzYoIGDTjiD3LFyrNzVDX2zozz5m5jHzbtGzbZ0R4osSTnRxm/0Z3GlR
+	 hXUeGG/KJUZKb/qpJHlUVjoOY5rnWw1FqaA+piFwFvDlxMaghEPxOaHYJOYlLXFGtuylS
+	 I1zEhWayv0C9D1s1deCFksX/Cxw5WP2NK+ydOC2W0DznbvZqFG1u9RYF52L3mHbI4NHTT
+	 Wp29rlrODu2pN75sl2xy2Umaeu0WQbPYTvVBq3HyDWkNqdnlLjQAYTUcKnS3fjtHoRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869126;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869129;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=JwBuPeRFliozTnNkdvK1ucqm6NlwVeNOXTh384mhonc=;
-	b=kT82A7WwOwZ7CMeGSs72Ukw8dbjHSp0j5TT3wL1w4/P7CEV1VYt+DFyDsjiFBGCIwcy1
-	 U1H8jyU6guva6a33m761oVbu+IGbun9PkjI/ytUCYCl3sPkOXUl9pywS51QKH1gBJPAlF
-	 xyLHBErE21ODmRHXAp2bPuD7NXA1q50suvKoQYM8Tie7o/XSt2K+Ww04Cwn775EsX+Ae5
-	 hHsXD+FWKHMTahFgfL8vmLmrhVC7LKoj+FT14s45e8fi4flf82393i2AbtWIU3bSirL+Z
-	 xk0t+asAauDOPJR3LKvH3Npo08quKR2Xdary00cOpouwfko3eK9Qnzk1UuDr5YKLJuw==
+	bh=IMUirZQx0fuzpcJpZR/oslfs5v8vd7rtETg4wj8QY3w=;
+	b=eomkts8jdW0fIc3VaYrq/jnYZR2TIUJHD8DHtPIGAJEHEAhDNvJG49hMyRy+/CmUyXr5
+	 bTjg/PwmA1WSqK2DpH2Zk7KMKdpSJWqfDG21i8fo3vfyA4QdMY513J2aFY37D+lwrlZ5r
+	 EPXvgeBz1/QdVg0qqKsVHDNzJI+7kYLaGxeogdnWTop4IH2IlQSBLRHFbl/iVPI31KEef
+	 nFkCnd86IDJHf6XTtgkg55cWd0mDWwVnwZm+AFai+dAdhDVynPoi/Fyq2TlCBEUBQxnrX
+	 WFCAjr81SC4aN/0rvWd/I9E2j9aYP7xLTBtiJ44A0o0wQohqqJGV4Tq76+VLR8vhWrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1NvSQ+Jx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YcjKxSHa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2995606A31A;
-	Mon, 21 Dec 2026 16:05:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45FE3606A31A;
+	Mon, 21 Dec 2026 16:05:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1NvSQ+Jx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E703A1F000DA;
-	Mon, 21 Dec 2026 16:05:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YcjKxSHa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FE591F000D9;
+	Mon, 21 Dec 2026 16:05:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869126;
-	bh=JwBuPeRFliozTnNkdvK1ucqm6NlwVeNOXTh384mhonc=;
+	s=korg; t=1797869128;
+	bh=IMUirZQx0fuzpcJpZR/oslfs5v8vd7rtETg4wj8QY3w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1NvSQ+JxHZ84iycPrUP+2SYuYIIehnl1FC5egKnvj4Ueg7Zi/fDV70SuEdJyjB1HB
-	 8yAVzIq9oZH7Ug+OrArsudLkmakg/drh9P46anvV/vH47IhBZoYff/o9N2VCuG/i5P
-	 xDrWvQESvuC4WE9F0f37yHO6H0ERxlkWYig/FouM=
+	b=YcjKxSHagsXI2rypaxNcpcfu4FxGDUxr9ssLpR+G8/rV3MQjuCKkJ/PpVSpOhE97g
+	 s4QegL/vm+YVIawDQAhI1fVvDycbg8ilFRQlie1b7nsEwcK8ME/KgKEVze2xMFqp6S
+	 /HWi9jvPeY65qU/VWCEIgaaopUv9ATWyeUHdDc4k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dan Carpenter <dan@pereq.eu>,
+	Wei-Lin Chang <weilin.chang@arm.com>,
+	Aashish Sharma <aashish@aashishsharma.net>,
 	Marc Zyngier <maz@kernel.org>
-Subject: [PATCH 7.3 227/359] KVM: arm64: nv: Fix AT emulation for TCR2_EL1
-Date: Mon, 21 Dec 2026 16:52:07 +0100
-Message-ID: <20261221155111.332802145@linuxfoundation.org>
+Subject: [PATCH 7.3 218/359] KVM: arm64: Do not free split_page_cache in kvm_arch_flush_shadow_all()
+Date: Mon, 21 Dec 2026 16:51:58 +0100
+Message-ID: <20261221155111.128409485@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -67,198 +68,96 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dan Carpenter <dan@pereq.eu>
+From: Aashish Sharma <aashish@aashishsharma.net>
 
-commit f888858a9b6a1409ee56ee2fc5c9aaa7023f7755 upstream.
+commit 69d2d6dede2d6e424c58d74031a2680994374b73 upstream.
 
-Arm provides an AT instruction that translates a virtual address the way
-the MMU would and returns the result.  We emulate this instruction by
-setting up the state and calling the actual AT instruction.  There is a
-bug in how the TCR2_EL1 permission bits are handled.
+kvm_arch_flush_shadow_all() is called from the MMU notifier ->release()
+callback, which can run concurrently from __mmu_notifier_release() and
+mmu_notifier_unregister() when the last mm and KVM fd references are
+dropped at the same time. Calling kvm_uninit_stage2_mmu() there invokes
+kvm_mmu_free_memory_cache() without locking, which is not thread-safe
+and can double-free split_page_cache.
 
-The TCR2_EL1 register has bits which turn on permission indirection (PIE)
-and permission overlays (POE).  When these bits are set, the AT
-instruction reads the permissions stored in permission registers PIR_EL1,
-PIRE0_EL1, POR_EL1 and POR_EL0.  If you have the right features and
-permissions then the return value from the AT instruction has bit that is
-0 if the access is allowed or 1 if it would fault.
+Remove kvm_uninit_stage2_mmu() and call kvm_free_stage2_pgd() directly
+in kvm_arch_flush_shadow_all() and on the kvm_arch_init_vm() error path
+(where split_page_cache is still empty). Keep freeing both the stage-2
+PGD and split_page_cache in kvm_arch_destroy_vm(), which runs once after
+mmu_notifier_unregister() completes and all VM references are gone (see
+commit a3ca3bfd01b7 ("KVM: arm64: Destroy stage-2 page-table in
+kvm_arch_destroy_vm()")).
 
-The bug is that the current code assumes that if the VM doesn't have
-the feature then the host doesn't have it either, and isn't necessarily
-true.  The host can have the features but disable them for a guest.  The
-way the current code is written, if the VM doesn't have the features then
-KVM doesn't bother to load the TCR2_EL1 or the permission registers, but
-uses whatever was left there previously.
-
-The impact of this information leak is very small.  It's hard to imagine
-how knowing someone else's permission bits is useful to an attacker.
-Claude suggests that potentially two guests could set up a secret
-back channel where they communicate by flipping their permissions on and
-off.  :)
-
-Fix this by clearing the PIE and POE bits in effective_tcr2() when the
-VM doesn't have those features, and load the result into TCR2_EL1
-whenever the CPU has TCR2, not only when the VM has it.
-
-When the AT runs on the guest hypervisor's own registers, in
-__kvm_at_s1e2() and __kvm_at_s1e01_fast(), use the new load_guest_tcr2()
-function to load the guest's TCR2_EL2 for the AT and restore the
-original value afterwards.  If the VM doesn't have the PIE and POE
-features, those bits of TCR2_EL2 are RES0 because
-kvm_vcpu_apply_reg_masks() clears them.
-
-There is a closely related bug in __kvm_at_s1e01_fast().  Here the issue
-is that KVM is performing an AT command for a guest hypervisor but the
-POR_EL0 isn't loaded, so we use the VMM's.  This bug is triggered when
-the guest hypervisor runs with HCR_EL2.{E2H,TGE} = {1,1}.  Fix this by
-loading the guest's POR_EL0 before the AT and restoring the VMM's value
-afterwards.
-
-Fixes: 477e89cabb14 ("KVM: arm64: nv: Add basic emulation of AT S1E{0,1}{R,W}")
-Fixes: 23e7a34c8397 ("KVM: arm64: Add AT fast-path support for S1PIE")
-Fixes: 846c993df982 ("KVM: arm64: Add POE save/restore for AT emulation fast-path")
-Cc: stable@vger.kernel.org
-Signed-off-by: Dan Carpenter <dan@pereq.eu>
-Link: https://patch.msgid.link/20261202-nv-tcr2-v4_send-v4-1-6baf9cfdae8e@pereq.eu
-[maz: regig the save/restore slightly]
+Fixes: e7bf7a490c68 ("KVM: arm64: Split huge pages when dirty logging is enabled")
+Cc: stable@vger.kernel.org # 6.6.x: a3ca3bfd01b7: KVM: arm64: Destroy stage-2 page-table in kvm_arch_destroy_vm()
+Suggested-by: Wei-Lin Chang <weilin.chang@arm.com>
+Signed-off-by: Aashish Sharma <aashish@aashishsharma.net>
+Reviewed-by: Wei-Lin Chang <weilin.chang@arm.com>
+Link: https://patch.msgid.link/20261130221638.3810805-1-aashish@aashishsharma.net
 Signed-off-by: Marc Zyngier <maz@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/arm64/kvm/at.c |   59 ++++++++++++++++++++++++++++++++++++++++++++++------
- 1 file changed, 53 insertions(+), 6 deletions(-)
+ arch/arm64/include/asm/kvm_mmu.h |    1 -
+ arch/arm64/kvm/arm.c             |    5 +++--
+ arch/arm64/kvm/mmu.c             |    6 ------
+ arch/arm64/kvm/nested.c          |    2 +-
+ 4 files changed, 4 insertions(+), 10 deletions(-)
 
---- a/arch/arm64/kvm/at.c
-+++ b/arch/arm64/kvm/at.c
-@@ -91,11 +91,18 @@ static enum trans_regime compute_transla
- static u64 effective_tcr2(struct kvm_vcpu *vcpu, enum trans_regime regime)
+--- a/arch/arm64/include/asm/kvm_mmu.h
++++ b/arch/arm64/include/asm/kvm_mmu.h
+@@ -176,7 +176,6 @@ void kvm_stage2_wp_range(struct kvm_s2_m
+ 
+ void stage2_unmap_vm(struct kvm *kvm);
+ int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long type);
+-void kvm_uninit_stage2_mmu(struct kvm *kvm);
+ void kvm_free_stage2_pgd(struct kvm_s2_mmu *mmu);
+ int kvm_phys_addr_ioremap(struct kvm *kvm, phys_addr_t guest_ipa,
+ 			  phys_addr_t pa, unsigned long size, bool writable);
+--- a/arch/arm64/kvm/arm.c
++++ b/arch/arm64/kvm/arm.c
+@@ -281,7 +281,7 @@ int kvm_arch_init_vm(struct kvm *kvm, un
+ 	return 0;
+ 
+ err_uninit_mmu:
+-	kvm_uninit_stage2_mmu(kvm);
++	kvm_free_stage2_pgd(&kvm->arch.mmu);
+ 	kvm_destroy_nested(kvm);
+ err_free_cpumask:
+ 	free_cpumask_var(kvm->arch.supported_cpus);
+@@ -332,7 +332,8 @@ void kvm_arch_destroy_vm(struct kvm *kvm
+ 	if (is_protected_kvm_enabled())
+ 		pkvm_destroy_hyp_vm(kvm);
+ 
+-	kvm_uninit_stage2_mmu(kvm);
++	kvm_free_stage2_pgd(&kvm->arch.mmu);
++	kvm_mmu_free_memory_cache(&kvm->arch.mmu.split_page_cache);
+ 	kvm_destroy_mpidr_data(kvm);
+ 
+ 	kfree(kvm->arch.sysreg_masks);
+--- a/arch/arm64/kvm/mmu.c
++++ b/arch/arm64/kvm/mmu.c
+@@ -1055,12 +1055,6 @@ out_free_pgtable:
+ 	return err;
+ }
+ 
+-void kvm_uninit_stage2_mmu(struct kvm *kvm)
+-{
+-	kvm_free_stage2_pgd(&kvm->arch.mmu);
+-	kvm_mmu_free_memory_cache(&kvm->arch.mmu.split_page_cache);
+-}
+-
+ static void stage2_unmap_memslot(struct kvm *kvm,
+ 				 struct kvm_memory_slot *memslot)
  {
- 	if (regime == TR_EL10) {
-+		u64 val;
-+
- 		if (vcpu_has_nv(vcpu) &&
- 		    !(__vcpu_sys_reg(vcpu, HCRX_EL2) & HCRX_EL2_TCR2En))
- 			return 0;
- 
--		return vcpu_read_sys_reg(vcpu, TCR2_EL1);
-+		val = vcpu_read_sys_reg(vcpu, TCR2_EL1);
-+		if (!kvm_has_s1pie(vcpu->kvm))
-+			val &= ~TCR2_EL1_PIE;
-+		if (!kvm_has_s1poe(vcpu->kvm))
-+			val &= ~(TCR2_EL1_POE | TCR2_EL1_E0POE);
-+		return val;
+--- a/arch/arm64/kvm/nested.c
++++ b/arch/arm64/kvm/nested.c
+@@ -1336,7 +1336,7 @@ void kvm_arch_flush_shadow_all(struct kv
+ 		if (!WARN_ON(atomic_read(&mmu->refcnt)))
+ 			kvm_free_stage2_pgd(mmu);
  	}
- 
- 	return vcpu_read_sys_reg(vcpu, TCR2_EL2);
-@@ -1385,6 +1392,23 @@ compute_par:
+-	kvm_uninit_stage2_mmu(kvm);
++	kvm_free_stage2_pgd(&kvm->arch.mmu);
  }
  
  /*
-+ * Load the guest's TCR2_EL2 and return the original TCR2 so we can restore
-+ * it after running the AT command.
-+ */
-+static u64 load_guest_tcr2(struct kvm_vcpu *vcpu)
-+{
-+	u64 orig = read_sysreg_el1(SYS_TCR2);
-+
-+	/*
-+	 * TCR2 features are not always exposed to the guests.  If they
-+	 * aren't exposed then the bits are RES0.
-+	 */
-+	write_sysreg_el1(vcpu_read_sys_reg(vcpu, TCR2_EL2), SYS_TCR2);
-+
-+	return orig;
-+}
-+
-+/*
-  * Return the PAR_EL1 value as the result of a valid translation.
-  *
-  * If the translation is unsuccessful, the value may only contain
-@@ -1395,9 +1419,9 @@ compute_par:
-  */
- static u64 __kvm_at_s1e01_fast(struct kvm_vcpu *vcpu, u32 op, u64 vaddr)
- {
-+	bool fail, mmu_cs, tcr2_cs, por_el0_cs;
- 	struct mmu_config config;
- 	struct kvm_s2_mmu *mmu;
--	bool fail, mmu_cs;
- 	u64 par;
- 
- 	par = SYS_PAR_EL1_F;
-@@ -1419,8 +1443,18 @@ static u64 __kvm_at_s1e01_fast(struct kv
- 	 */
- 	mmu_cs = (vcpu_has_nv(vcpu) &&
- 		  !(vcpu_el2_e2h_is_set(vcpu) && vcpu_el2_tge_is_set(vcpu)));
--	if (!mmu_cs)
-+	if (!mmu_cs) {
-+		tcr2_cs = vcpu_has_nv(vcpu) && cpus_have_final_cap(ARM64_HAS_TCR2);
-+		if (tcr2_cs)
-+			config.tcr2 = load_guest_tcr2(vcpu);
-+		por_el0_cs = vcpu_has_nv(vcpu) && kvm_has_s1poe(vcpu->kvm);
-+		if (por_el0_cs) {
-+			config.por_el0 = read_sysreg_s(SYS_POR_EL0);
-+			write_sysreg_s(vcpu_read_sys_reg(vcpu, POR_EL0), SYS_POR_EL0);
-+		}
-+
- 		goto skip_mmu_switch;
-+	}
- 
- 	/*
- 	 * Obtaining the S2 MMU for a L2 is horribly racy, and we may not
-@@ -1437,8 +1471,9 @@ static u64 __kvm_at_s1e01_fast(struct kv
- 	write_sysreg_el1(vcpu_read_sys_reg(vcpu, TTBR1_EL1),	SYS_TTBR1);
- 	write_sysreg_el1(vcpu_read_sys_reg(vcpu, TCR_EL1),	SYS_TCR);
- 	write_sysreg_el1(vcpu_read_sys_reg(vcpu, MAIR_EL1),	SYS_MAIR);
-+	if (cpus_have_final_cap(ARM64_HAS_TCR2))
-+		write_sysreg_el1(effective_tcr2(vcpu, TR_EL10), SYS_TCR2);
- 	if (kvm_has_tcr2(vcpu->kvm)) {
--		write_sysreg_el1(vcpu_read_sys_reg(vcpu, TCR2_EL1), SYS_TCR2);
- 		if (kvm_has_s1pie(vcpu->kvm)) {
- 			write_sysreg_el1(vcpu_read_sys_reg(vcpu, PIR_EL1), SYS_PIR);
- 			write_sysreg_el1(vcpu_read_sys_reg(vcpu, PIRE0_EL1), SYS_PIRE0);
-@@ -1487,8 +1522,14 @@ skip_mmu_switch:
- 
- 	write_sysreg_hcr(HCR_HOST_VHE_FLAGS);
- 
--	if (mmu_cs)
-+	if (mmu_cs) {
- 		__mmu_config_restore(&config);
-+	} else {
-+		if (tcr2_cs)
-+			write_sysreg_el1(config.tcr2, SYS_TCR2);
-+		if (por_el0_cs)
-+			write_sysreg_s(config.por_el0, SYS_POR_EL0);
-+	}
- 
- 	return par;
- }
-@@ -1544,7 +1585,7 @@ int __kvm_at_s1e2(struct kvm_vcpu *vcpu,
- 	 * switching context behind everybody's back, disable interrupts...
- 	 */
- 	scoped_guard(write_lock_irqsave, &vcpu->kvm->mmu_lock) {
--		u64 val, hcr;
-+		u64 val, hcr, orig_tcr2;
- 		bool fail;
- 
- 		val = hcr = read_sysreg(hcr_el2);
-@@ -1554,6 +1595,9 @@ int __kvm_at_s1e2(struct kvm_vcpu *vcpu,
- 		if (!vcpu_el2_e2h_is_set(vcpu))
- 			val |= HCR_NV | HCR_NV1;
- 
-+		if (cpus_have_final_cap(ARM64_HAS_TCR2))
-+			orig_tcr2 = load_guest_tcr2(vcpu);
-+
- 		write_sysreg_hcr(val);
- 		isb();
- 
-@@ -1577,6 +1621,9 @@ int __kvm_at_s1e2(struct kvm_vcpu *vcpu,
- 		if (!fail)
- 			par = read_sysreg_par();
- 
-+		if (cpus_have_final_cap(ARM64_HAS_TCR2))
-+			write_sysreg_el1(orig_tcr2, SYS_TCR2);
-+
- 		write_sysreg_hcr(hcr);
- 		isb();
- 	}
 
 
