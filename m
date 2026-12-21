@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874456;
-	b=DDZJqU2qcXzPYZirlmSe1j3+MnGCKDx1qcblIP/dSAUU1NVzUoDJ6MgXNPftuVJsTWly
-	 QrLIgj0+LqMWoldJ5PJB4cl/ldSfp9cbUPW/aSC8qXIDgKzIBxHRMB2y2laJVDg3QPIQa
-	 R4+jU/cXm7FirlIxHQougPA0Fur76hAqMPhVWxmFEhe8k5CjnDBS+IM9Izns/DK5Ah7Ci
-	 IeHSZ1wl3CqjpjnaxdEFHvpsKATvhEYcXQ9mV0VUmSZACmiYtmyYA4Ox7CTVp88igRNBy
-	 MJrTF62+qQPe2TyVMCH6pmX2BgCTA+07Uti7V2qB/WvCMEQV/JuLnmptiFQbMdE7H8Q==
+	t=1797874457;
+	b=s5NPVSLTfo+pRlpvtmNX+mdSYphcm6eXJU0Fh3titFnOklsYtPMlFZxOaPJoZ2Bxn9Ca
+	 hB0BAWnqR7x1m8TlpM+EX4peKDqXo7tDoGq8j3SZOBKMAkI4IIYrhBMrR61Y56dg5safZ
+	 PZGTUWNHIiV/8C25Ib10fkO0nIw0to60sGduWbMeTA8kYAbPnm4I4wiTd3ghOev6wJxdM
+	 HTwZy3UFRggNSF1G7pR6zoxcno/zzLmY1e3qgvf1hwvqXRsYrQTw37TvrQh/5kdDvjdf6
+	 g4hjIPxMednWPXvy0UBf/w+MZGYmp9cazU6s6bZlt7aSVctKNwhO17QvxGuU/ziz2bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874456;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874457;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=XC9+EvUh0ybaskZQa8OMb3sfwYQwEDJ/Xs2bkMOck9I=;
-	b=wgLScZGoS0P0ouZTs4idYPYt98+1+x2PA5Yn90B/0NY84KOkvGQNCs5PPEqMbjMBqbb0
-	 MZywTE62XM49pvx/luYRw8RWxc+8Gjj2pga3G3zgshLF6w94p42PCjCFi666WWCoHbpBp
-	 wTc98ol3vPGwUwl2olNhQ0BDVe1l6P+XbBzLxe2nJR71u0AW2HlyucjYX6WainJqWWnc5
-	 Ejlo/FHnglpgCyGa9UGA/IZqpzRYZvgDmrw48FQ/Ja7QBbxIzWI5r2PfdLGEbhnSgjGlo
-	 A+XfwN5mii68caZmcdBH6IJXX6wc59RpYkoxhpYNAlc1usQZ+YzWdYNAsf+YglvuHXQ==
+	bh=qBEfzuDgAHovmgdD76pikHbUd3XgieVlLGHv1it4Cp4=;
+	b=5XTTSHzJeFSXO7xz4uJ0NIFsk4UbupFMvxc77rLrgCOwyJ/c0LqmJYSuQx5DRe7gLc1X
+	 z5LTVPrmw7lteELyKvGsJFMAItDtyLRd0NJBbGYeK1TZXn+8VJcKYDQ7ogAa/vUcEayqh
+	 N8fZdtxik8e9+OVnpWJrOQ0UJkxaaL8iXr/bA7Vf2G5LLZTCrn9msT1trQCXEuE9m8yO+
+	 ZjEnay+w/k95HGZtPoAhnJeqykMX0AgpXZjEAc8PtZraSCTMfdSRdbIsx8KFb9iJnCZYp
+	 2a7lehi1uHMfbaICYuDCIhVeq+SVZnViSHm6L3GZWCROGBaNDxiwhhJJX1oDvLDadpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ndXE55Vm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="e/AkqJ6h";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C610606F16C;
-	Mon, 21 Dec 2026 17:34:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FDA160A7C0C;
+	Mon, 21 Dec 2026 17:34:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ndXE55Vm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB9271F008B5;
-	Mon, 21 Dec 2026 17:34:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e/AkqJ6h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A0D31F000D9;
+	Mon, 21 Dec 2026 17:34:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874456;
-	bh=XC9+EvUh0ybaskZQa8OMb3sfwYQwEDJ/Xs2bkMOck9I=;
+	s=k20260515; t=1797874457;
+	bh=qBEfzuDgAHovmgdD76pikHbUd3XgieVlLGHv1it4Cp4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ndXE55VmePdAeH4zhQ4CY8A9/7yX6C3GfJZz3x0B+aEPrAvb1ndqbO0W6o8SfLE9e
-	 PB+5fYvwBEYIM+702eN0Ct4ImWvYkGQ6luSGrPxXkAhk2kM8ws3u1T2hwxRbKJ8sEi
-	 hIfawPsNCwHZQIQ0oMV3HT2MxB92NIXSKumlaVUA3OSXfBInZzPB03mBZkj4ZmWA1c
-	 VcJ71Z9KbTkvkyzRIxuZ6fFXw2L6qYP2tJX5sgzScqXLxC2Y/tqzt5ahJ7C2XWM9K1
-	 BsoNhXYncnD/IwepbSfmBGDMEJ8/cmIrvUbSBDznnZtL6bkKlP0rHmA3+f0sPaeddI
-	 bimjW6sO2GAgw==
+	b=e/AkqJ6hm3URHOA93QOi1N/14Cvms3U1ipn7dg2BxnQtM3paSl9zBVXiHURxkGEMV
+	 z7Bc3XZEwcuJJDp4Sz1D1aJz7lvRVJEHr0W/HsiwfK1MyqLJZbKehjil/gYcqMK4b8
+	 cEn7WTXR8RilRG04UkXTt6GrxUb0PjZmCXlw9fg/QbioX5jXktBOrrqMZjStgDuCyi
+	 VPmdlh5tbH/1a1i8bI90DIFICzLGuwRTlzDRbXnS8RObW5BdCnzpnVVXolKGTBghPh
+	 BeUDVy5N8RXxPm7m55ZWg6cojVXFMJB2bnxYR+yEAx0djRGZOeg5EyYAn8PcAkCrM6
+	 tLvw5gZBvJ+xw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Fan Ye <fy15309206903@gmail.com>,
-	Mika Westerberg <mika.westerberg@linux.intel.com>,
+Cc: Matthias Goergens <matthias.goergens@gmail.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	Mikulas Patocka <mpatocka@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	andreas.noever@gmail.com,
-	michael.jamet@intel.com,
-	YehezkelShB@gmail.com,
-	linux-usb@vger.kernel.org,
+	agk@redhat.com,
+	snitzer@kernel.org,
+	dm-devel@redhat.com,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] thunderbolt: Stop waiting on a path pending bit that never clears
-Date: Mon, 21 Dec 2026 11:59:49 -0500
-Message-ID: <20261221171316.1184659-674-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] dm-delay: advertise flush support
+Date: Mon, 21 Dec 2026 11:59:50 -0500
+Message-ID: <20261221171316.1184659-675-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,486 +72,361 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Fan Ye <fy15309206903@gmail.com>
+From: Matthias Goergens <matthias.goergens@gmail.com>
 
-[ Upstream commit ae35035da9dace0557ae61f4d4b8e7b720735954 ]
+[ Upstream commit 74d433a7886166108ef80862e22ea18d53c8c6c0 ]
 
-__tb_path_deactivate_hop() waits up to 500 ms for a hop's pending bit to
-read back clear. On an ASMedia ASM4242 host router the host interface
-adapter latches it once enough frames have gone through the DMA ring and
-never clears it again: the teardown finds it already set, seconds after
-the last frame and with the path still up. USB4 v2 table 8-23 has the
-field read only and zero unless packets belonging to the path are waiting
-to be dequeued, so the wait is right and this adapter is not.
+dm-delay has a flush delay class: the 9-argument table form takes
+<flush_device> <flush_offset> <flush_delay>, delay_map() routes
+REQ_PREFLUSH bios to it, num_flush_bios is 1, and
+Documentation/admin-guide/device-mapper/delay.rst documents it. But
+the target never sets ti->flush_supported, so the dm device only
+supports flushes when an underlying device stacks BLK_FEAT_WRITE_CACHE
+into its limits. Over a write-through device (write_cache "write
+through") it does not: submit_bio_noacct() strips REQ_PREFLUSH and
+REQ_FUA before any bio reaches the target, and a configured flush
+delay measures nothing.
 
-Make the wait a per-adapter length and quirk those routers to zero, which
-leaves the loop reading the bit exactly once. A hop that does drain still
-says so on that read, and one that does not answers -ETIMEDOUT without
-burning the timeout: bringing the interface down takes 6 ms where it took
-506.
+Set ti->flush_supported when dc->flush.delay is non-zero. A configured
+flush delay then always sees its flushes. Without one, dm-delay keeps
+stacking flush support from the underlying device like the other
+targets, so an undelayed dm-delay behaves like linear for flushes.
+As for any table with flush support, the dm queue then also
+advertises FUA; delay_map() keeps routing REQ_FUA writes to the
+write class, and only REQ_PREFLUSH goes to the flush class.
 
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Fan Ye <fy15309206903@gmail.com>
-Signed-off-by: Mika Westerberg <mika.westerberg@linux.intel.com>
+Verified in a VM with dm-delay over a write-through virtio-scsi disk,
+using a 9-argument table with write delay 0 and a flush delay of 200
+or 800 ms. Without this change the dm queue reports write_cache "write
+through", fua 0, and five 4 KiB dd oflag=dsync writes to the dm device
+complete in 0-1 ms. With it the queue reports "write back", fua 1, and
+the same writes take 204-210 ms and 812-880 ms. Zero-delay tables over
+the write-through disk and over a write-back disk behave the same with
+and without the change and keep the underlying queue's settings.
+
+Suggested-by: Benjamin Marzinski <bmarzins@redhat.com>
+Signed-off-by: Matthias Goergens <matthias.goergens@gmail.com>
+Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The ASM4242 pending-bit stall is still present in this 7.3.6 tree, and
-the patch is a small hardware quirk that removes a wait which cannot
-succeed on that adapter.
+**Backport `74d433a788616` to the checked-out v7.3.6 tree.** A user can
+configure an 800 ms flush delay and see a synchronous write finish in
+0–1 ms because the block layer completes the flush before dm-delay sees
+it. The patch restores the documented behavior with one constructor
+assignment. The patch applies cleanly, and I compiled the patched target
+against this checkout. The latency measurements come from the author’s
+VM test. [Author’s test and
+results](https://lkml.rescloud.iu.edu/2609.2/04278.html)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Subsystem `thunderbolt`, action "stop waiting". Intent: do
-not poll a hop Pending Packets bit that an ASMedia ASM4242 host
-interface adapter never clears.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `dm-delay`. Action `advertise`. The target
+should advertise flush support when its configured flush delay is
+nonzero. |
+| 1.2 Tags | `Suggested-by: Benjamin Marzinski <bmarzins@redhat.com>` ·
+`Signed-off-by: Matthias Goergens <matthias.goergens@gmail.com>` ·
+`Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>`. These are the
+complete trailers. |
+| 1.3 Body | Over a write-through virtio-scsi disk, the author set write
+delay to zero and tested five 4 KiB `dd oflag=dsync` writes. Before the
+fix they took 0–1 ms. With 200 ms and 800 ms flush delays they took
+204–210 ms and 812–880 ms, respectively. The DM queue changed from
+`write through`/FUA `0` to `write back`/FUA `1`. Zero-flush-delay
+controls retained the backing queue’s settings on both write-through and
+write-back disks. The message identifies no affected kernel version.
+[Test report](https://lkml.rescloud.iu.edu/2609.2/04278.html) |
+| 1.4 Hidden fix | “Advertise” describes a correctness fix. The local
+documentation already promises flush delays, including a delay specified
+independently of write latency. [dm-delay
+documentation](/home/sasha/linux-cve/Documentation/admin-guide/device-
+mapper/delay.rst:15) |
 
-**Step 1.2.** Tags present:
-- `Assisted-by: Claude:claude-opus-5`
-- `Signed-off-by: Fan Ye <fy15309206903@gmail.com>`
-- `Signed-off-by: Mika Westerberg <mika.westerberg@linux.intel.com>`
-  (Thunderbolt maintainer)
+### Phase 2 — Diff
 
-No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Cc: stable`,
-or `Link:` on the committed message. That absence is expected for this
-review. The maintainer sign-off is the notable tag.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/md/dm-delay.c`, with **2 insertions
+and 1 deletion**. The only changed function is `delay_ctr()`. The second
+hunk edits the static `delay_target` descriptor. |
+| 2.2 Before and after | Hunk 1 keeps `num_flush_bios = 1` and sets
+`flush_supported` from `dc->flush.delay != 0` on successful
+construction. Hunk 2 changes the reported target version from `1.5.0` to
+`1.6.0`. `delay_iterate_devices()` appears in the hunk header but its
+body is untouched. [Constructor](/home/sasha/linux-cve/drivers/md/dm-
+delay.c:303) · [Target descriptor](/home/sasha/linux-cve/drivers/md/dm-
+delay.c:452) |
+| 2.3 Mechanism | DM inherits cache features from the backing queues. It
+also enables write-cache and FUA features when a target sets both
+`num_flush_bios` and `flush_supported`. Without an effective write
+cache, `submit_bio_noacct()` clears `REQ_PREFLUSH` and `REQ_FUA` and
+completes a zero-sector flush successfully. That early success bypasses
+the configured delay. [DM queue setup](/home/sasha/linux-
+cve/drivers/md/dm-table.c:2058) · [Block-layer
+filter](/home/sasha/linux-cve/block/blk-core.c:854) |
+| 2.4 Quality and risk | The existing flag is expressly intended for
+targets that need flushes regardless of backing-device support. All
+three table forms initialize `dc->flush.delay` before the assignment.
+The material side effect is queue-wide FUA advertisement. A FUA-only
+write still takes the write class; `REQ_PREFLUSH` selects the flush
+class. The patch changes no locking, allocation, or per-I/O mapping
+code. [Flag contract](/home/sasha/linux-cve/include/linux/device-
+mapper.h:363) · [Class selection](/home/sasha/linux-cve/drivers/md/dm-
+delay.c:370) |
 
-**Step 1.3.** `__tb_path_deactivate_hop()` waits up to 500 ms for
-`hop.pending` to read back clear. On ASM4242 the host interface adapter
-latches that bit after enough DMA frames and never clears it, even
-seconds after the last frame and while the path is still up. USB4 v2
-table 8-23 defines the field as read-only and zero unless packets for
-that path are waiting to be dequeued, so the wait is correct for
-compliant adapters and wrong for this one. The fix makes the wait per
-adapter and sets it to 0 on these routers, so the loop reads the bit
-once. A hop that has drained is reported on that read; one that has not
-returns `-ETIMEDOUT` without the 500 ms. Measured result: bringing the
-interface down takes 6 ms instead of 506 ms.
+### Phase 3 — Git history
 
-**Step 1.4.** This is an explicit bug fix, not a cleanup. It is also a
-hardware quirk for a non-compliant host router.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `cda6b5ab7f593` introduced the separate flush class and
+`REQ_PREFLUSH` routing. Its constructor omitted the override, and its
+contemporary block layer already filtered flushes on write-through
+queues. Ancestry places the explicit flush-class bug in **v4.19** and
+confirms it is in local `HEAD`. The older `num_flush_bios` assignment
+blames to `55a62eef8d1b5`. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer. I followed the
+blame result and inspected `cda6b5ab7f593` directly. Its stated purpose
+was to let users control flush timing separately so that tests could
+model slow sectors accurately. |
+| 3.3 File history | The 20-entry local history includes `64eb88d6caee2`
+for maximum-delay calculation and `33304b75df651` for worker sleeping.
+Neither repairs flush advertisement. The candidate is a standalone
+target change. |
+| 3.4 Author | A path-limited author search found this candidate as
+Goergens’s only `drivers/md/` commit through the candidate revision, and
+none through local `HEAD`. The local `MAINTAINERS` file lists both
+Marzinski, who suggested the condition, and Patocka, who signed off and
+committed it. [Device-mapper maintainers](/home/sasha/linux-
+cve/MAINTAINERS:7506) |
+| 3.5 Prerequisites | The local tree already has the class field, target
+flag, DM queue-limit handling and mapping callback. The target source is
+byte-identical to the candidate’s parent. No prerequisite commit or
+adaptation is needed. |
 
-## Phase 2: Diff analysis
+### Phase 4 — Mailing-list investigation
 
-**Step 2.1.** Four files, about +26/−1:
-- `drivers/thunderbolt/path.c` — one line in
-  `__tb_path_deactivate_hop()`
-- `drivers/thunderbolt/quirks.c` — `quirk_stuck_pending()` and one table
-  entry
-- `drivers/thunderbolt/switch.c` — `TB_PORT_PENDING_TIMEOUT` (500) and
-  the port initializer
-- `drivers/thunderbolt/tb.h` — `struct tb_port.pp_timeout_msec`
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig` found v1 dated August 14 and
+v2 dated September 17. Marzinski corrected v1’s claim that all backing
+devices were affected and suggested conditioning the flag on a nonzero
+flush delay. V2 adopted both corrections and repeated the test with zero
+write delay. The commit carries v2’s functional change and uses target
+version `1.6.0`; posted v2 used `1.5.1`. Patocka confirmed the update.
+The retrieved thread contains no NAK or stable nomination. [Original
+thread](https://lore.kernel.org/dm-
+devel/20260814045813.3148127-1-matthias.goergens@gmail.com/) ·
+[Maintainer reply](https://lore.kernel.org/dm-devel/0ab89280-9279-f4dd-
+bf82-26997dbfcedd@redhat.com/) |
+| 4.2 Recipients | `b4 dig -w` identified Goergens, Alasdair Kergon,
+Mike Snitzer, Patocka, Marzinski, `dm-devel` and `linux-kernel`. The
+mbox confirms substantive feedback from Marzinski and a response from
+Patocka. [Marzinski’s review](https://www.mail-archive.com/linux-
+kernel%40vger.kernel.org/msg2650418.html) |
+| 4.3 Bug report | The author supplied the VM reproduction and controls.
+There is no separate `Reported-by:` or bug-report link. The number of
+other affected users is unknown. |
+| 4.4 Series | The archive returned two revisions of one patch. V2 also
+withdrew v1’s claim that FUA reached the physical disk. The final
+rationale relies on measured flush latency. [V2
+changelog](https://lkml.rescloud.iu.edu/2609.2/04278.html) |
+| 4.5 Stable discussion | Stable-list searches by exact subject and by
+flush-delay terms over the submission period returned no matching
+discussion. A broader search returned older worker and timing
+discussions. I found no stable-specific technical objection. |
 
-Scope: single-subsystem, surgical.
+### Phase 5 — Code semantics
 
-**Step 2.2.**
-- `path.c`: the drain deadline changes from a hard-coded 500 ms to
-  `port->pp_timeout_msec`. The do-while still reads at least once.
-  Timeout 0 means one read, then `-ETIMEDOUT` if `pending` is set.
-  `usleep_range(10, 20)` is microseconds, so the extra sleep is not
-  another 500 ms wait.
-- `switch.c`: every port starts at 500 ms, including the early return
-  for the control adapter, which is set first.
-- `quirks.c`: for router config vendor `0x174c` device `0x2428`, NHI
-  ports (`tb_port_is_nhi()`) get timeout 0.
-- `tb.h`: documents that 0 means a single read. The field is internal to
-  the Thunderbolt driver.
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `delay_ctr()` is the sole modified function.
+The version is descriptor data exposed by the existing target-version
+query. [Version reporting](/home/sasha/linux-cve/drivers/md/dm-
+ioctl.c:794) |
+| 5.2 Callers | `DM_TABLE_LOAD_CMD` dispatches to `table_load()`, then
+`populate_table()`, `dm_table_add_target()` and `ti->type->ctr()`. Early
+DM setup also uses `dm_table_add_target()` and permits the `delay`
+target. The changed assignment runs during table construction.
+[Constructor dispatch](/home/sasha/linux-cve/drivers/md/dm-table.c:749)
+· [Early target list](/home/sasha/linux-cve/drivers/md/dm-init.c:44) |
+| 5.3 Callees | `delay_class_ctr()` parses each delay and opens its
+device. The three-argument form reuses the read delay for flushes, the
+six-argument form reuses the write delay, and the nine-argument form
+supplies a separate flush delay. The constructor sets up the existing
+worker or timer before publishing the capability. [Table
+parsing](/home/sasha/linux-cve/drivers/md/dm-delay.c:240) |
+| 5.4 Reachability | A buffered `O_DSYNC` block-device write can reach
+`blkdev_fsync()` and `blkdev_issue_flush()`, which submits an empty
+`REQ_PREFLUSH` bio. Once that bio passes the block-layer filter, DM
+calls `__send_empty_flush()` and maps a clone through `delay_map()`. dm-
+delay does not opt into the flush-map bypass. `delay_bio()` queues the
+clone until its deadline. [Flush submission](/home/sasha/linux-
+cve/block/blk-flush.c:476) · [DM flush dispatch](/home/sasha/linux-
+cve/drivers/md/dm.c:1537) · [Delay deadline](/home/sasha/linux-
+cve/drivers/md/dm-delay.c:319) |
+| 5.5 Similar patterns | `dm-log-writes` and `dm-writecache` already use
+`flush_supported` alongside `num_flush_bios`. `dm-linear` sets the count
+and inherits backing capabilities. These existing uses support the
+distinction the patch makes at zero delay. [Log-
+writes](/home/sasha/linux-cve/drivers/md/dm-log-writes.c:572) ·
+[Linear](/home/sasha/linux-cve/drivers/md/dm-linear.c:61) |
 
-**Step 2.3.** Hardware quirk plus a logic change. The hop is still
-disabled before the wait. Flow-control clearing still happens only when
-`pending` reads clear. On ASM4242 the stuck bit still yields
-`-ETIMEDOUT`; the driver just stops blocking for a clear that will not
-come. Every other adapter keeps 500 ms.
+### Phase 6 — Local-tree applicability
 
-**Step 2.4.** Obviously equivalent for non-matching hardware: the
-constant 500 moves into a field initialized to 500. On ASM4242, author
-measurements (below) show that once the bit is set it does not clear in
-30 s or across module reload, and when a hop will drain it is already
-clear on the first read. Outcome of success versus timeout does not
-change; only the failure latency does. No new API, no lock, no change to
-the hop programming sequence. Regression risk is low and confined to
-that router’s host interface adapter.
+| Step | Record: |
+|---|---|
+| 6.1 Local defect | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138`. Its constructor sets `num_flush_bios` and omits
+`flush_supported`. The local mapper, queue setup and early-completion
+path establish the defect in this checkout. |
+| 6.2 Application | The local source and candidate parent have the same
+blob, `4864671c2222f`. `git apply --check --index` passed. Applying the
+patch to a temporary copy produced the exact candidate blob,
+`20c97e92d8061`, and Kbuild compiled it to an x86-64 object against the
+local 7.3.6 headers. |
+| 6.3 Equivalent fixes | The path-limited history and the live
+capability checks show no equivalent fix at `HEAD`. The existing worker
+and timer fixes operate after a bio reaches dm-delay. |
 
-## Phase 3: Git history
+### Phase 7 — Subsystem context
 
-**Step 3.1.** `git blame` of `drivers/thunderbolt/path.c` line 401: the
-500 ms wait comes from `4944269305df09` (`thunderbolt: Properly disable
-path`, 2019-04-18), which is an ancestor of `HEAD`. The pending check
-itself is from `44242d6c9703` (2018). This tree still has the hard-coded
-timeout. `pp_timeout_msec` and `quirk_stuck_pending` are absent.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL for this change.** Device-mapper is the
+containing block subsystem. The patch touches only its optional latency-
+injection target, which Kconfig identifies as useful for testing.
+[DM_DELAY Kconfig](/home/sasha/linux-cve/drivers/md/Kconfig:516) |
+| 7.2 Activity | The latest 20 local DM changes include active work on
+snapshot, bufio, writecache and DM core. The target’s separate flush
+class is longstanding, as established by its introducing commit. |
 
-**Step 3.2.** No `Fixes:` tag. The behavior being corrected is the 2019
-drain wait, which is in this tree.
+### Phase 8 — Impact and risk
 
-**Step 3.3.** Related commits already in this tree:
-- `68bf02b6b4ad3` (`net: thunderbolt: Tear down DMA paths before
-  stopping the rings`, 2026-08-06). Stops the rings only after path
-  teardown. On ASM4242, stopping the rings first left in-flight frames
-  with nowhere to drain, the pending bit never cleared, and repeated
-  teardowns could take down the XDomain control channel until a power
-  cycle. That ordering bug is already fixed here.
-- `7e49bb89df860` and `1881f2efbf7f7` are also present. The author’s
-  test base included all three and still saw the latch.
-- `395e9f2967a7a` (Anker Prime TB5 CLx quirk, 2026-09-28) is in
-  `quirks.c` and is not in the patch context.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of `CONFIG_DM_DELAY` with a nonzero effective
+flush delay and a mapped queue that would otherwise lack write-cache
+support. This includes inherited delays in short table forms. The
+workspace’s saved `.config` disables this optional target;
+configurations that enable it build from the affected source. |
+| 8.2 Trigger | An ordinary preflush on such a mapping is sufficient.
+The failure is deterministic under those conditions. Loading the table
+through the control ioctl requires `CAP_SYS_ADMIN`. Once configured, a
+process with write access can exercise the buffered synchronous-write
+path. [Control permission check](/home/sasha/linux-cve/drivers/md/dm-
+ioctl.c:2179) · [Block write path](/home/sasha/linux-
+cve/block/fops.c:835) |
+| 8.3 Severity | **MEDIUM.** A requested latency can disappear entirely
+while I/O reports success, invalidating the storage test. The evidence
+establishes faulty timing. It contains no report of corruption, a crash
+or a durability failure. |
+| 8.4 Trade-off | **High benefit for affected users, low regression
+risk.** The fix restores an observable target function. A nonzero delay
+can change the queue’s advertised FUA capability and hence upper-layer
+I/O choices. The condition limits that change, and the author tested the
+zero-delay controls. |
 
-This commit is standalone. It does not depend on the companion series
-patch that propagated teardown errors; `tb_path_deactivate()` is still
-`void` here, and the committed diff does not touch that.
+### Phase 9 — Synthesis and stable rules
 
-**Step 3.4.** Mika Westerberg is the Thunderbolt maintainer and signed
-off. Fan Ye is the author. A maintainer reply on the earlier draft
-pointed at `68bf02b6b4ad3` as a possible existing fix; the landed quirk
-was signed off two days later, after the author had already measured
-with that commit applied.
+**9.1 Record:** The case for backporting rests on a documented feature
+that silently fails, measured before-and-after behavior, maintainer
+feedback incorporated into the condition, exact source compatibility and
+a successful object build. The counterweights are the target’s narrow
+audience and the queue-wide FUA effect. Independent local latency
+measurements and the number of affected installations remain unverified.
 
-**Step 3.5.** Symbols the diff uses all exist here: `tb_port_is_nhi()`,
-`tb_switch_for_each_port()`, `tb_init_port()`, `tb_check_quirks()`,
-`TB_TYPE_NHI`. Ports are allocated with `kzalloc_objs()`.
-`tb_switch_add()` calls `tb_init_port()` and then `tb_check_quirks()`,
-so the default 500 ms is installed before the quirk overrides NHI ports.
-No missing prerequisite.
+**9.2 Record:** The local stable rules admit real, user-visible
+functional failures. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8)
 
-## Phase 4: Mailing list
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The flag’s documented contract
+matches the defect. The author tested two delays and both zero-delay
+controls. |
+| Real user-visible bug | PASS | A configured flush delay completed at
+baseline latency in the author’s test. |
+| Important issue | PASS | Medium-severity functional failure. The
+target can silently invalidate the measurement it was configured to
+make. |
+| Small and contained | PASS | One constructor assignment and one
+version update in one file. |
+| No new feature or API | PASS | Existing table syntax, delay class and
+target flag. |
+| Applies to this tree | PASS | Identical preimage, clean applicability
+check and successful object compilation. |
 
-**Step 4.1.** `b4 dig` was not usable: the commit is not in this
-checkout. Lore search returned HTTP 403; OpenWall returned 504. The
-thread was recovered from the lkml archive and a mirror.
+**9.3 Record:** No exception category is needed. This qualifies as a
+functional bug fix.
 
-Message `<20260809-b4-tb-teardown-v1-0-c88bbfe5c127@gmail.com>` (9 Aug
-2026) was a two-patch series. Patch 2/2 was a different implementation:
-a `no_drain_status` flag that, after one timeout on any NHI, skipped the
-wait and returned success. The author called that patch the one they
-were least sure of, and wrote that they could not show skipping the wait
-is safe. Controllers sometimes stop answering config space (`-110`, cold
-boot to recover); that happened on unmodified kernels at the same rate
-and did not fall inside the link-cycle runs.
+**9.4 Record:** Backport the commit as written to v7.3.6.
 
-The committed patch is not that draft. It is a vendor quirk, still
-returns `-ETIMEDOUT` when the bit is set, and does not disable the wait
-for any other adapter that happens to time out once. Commit date 12 Aug
-2026, maintainer `Signed-off-by`. No NAK of the landed form was found.
-No later revert showed up in the current mainline copies of `quirks.c` /
-`switch.c` / `tb.h`.
+### Verification
 
-Measured on two ASM4242 hosts, `hw_vendor_id 0x174c`, `hw_device_id
-0x2428`, NVM `200011.250708`, on a base that already contained
-`68bf02b6b4ad`:
-- Ring 128: 100 frames, 0/5 teardown failures; 120 frames, 5/5. Ring
-  256: 240 frames 0/5, 260 frames 5/5. The bit read before the disable
-  write matched the outcome.
-- Bit still set after 30 s (237528 reads), after 60 s idle, and across
-  module reload. The lane-adapter hop of the same tunnel drained on the
-  first read (~125 µs).
-- 200 up/down cycles: 213 and 206 timeouts without the change. Traffic
-  still ran at full rate, so the stuck bit is not a queue of real
-  packets.
-- Wall clock dropped by about 110 s over those 200 cycles, matching a
-  500 ms timeout per cycle. The committed message’s 506 ms to 6 ms is
-  the same measurement on one interface down.
-
-**Step 4.2.** Recipients were Andreas Noever, Mika Westerberg, Yehezkel
-Bernat, `linux-usb`, `linux-kernel`. Mika replied.
-
-**Step 4.3.** No separate bugzilla or syzbot report. The report is the
-author’s two-host measurement, with device IDs that match the quirk
-entry.
-
-**Step 4.4.** The original 1/2 ("report DMA path teardown failures") is
-not in this commit and is not required for it. Netdev patches 1 and 2
-from that investigation (`2f1463554d056`, `3c8b26ebf525b`) are already
-in this tree. The author said 3 and 4 wanted them only so that a warning
-splat would not drown the test runs, not for correctness of the timeout
-change.
-
-**Step 4.5.** No stable-list discussion was retrieved (lore stable
-search was not available). Not used as a negative signal.
-
-## Phase 5: Call chain
-
-**Step 5.1.** Functions touched: `__tb_path_deactivate_hop()`,
-`tb_init_port()`, `quirk_stuck_pending()`, `tb_check_quirks()` table.
-
-**Step 5.2.** `__tb_path_deactivate_hop()` callers in this tree:
-- `tb_path_deactivate_hop()` → `tb_switch_reset_host()` (lane, USB3, DP,
-  and PCIe adapters only; not NHI)
-- `__tb_path_deactivate_hops()` → `tb_path_deactivate()` and the
-  activation error path
-- `tb_path_activate()`, which ignores the return value and only waits if
-  the hop is still enabled
-
-`tb_path_deactivate()` is reached from `tb_tunnel_deactivate()` /
-`tb_deactivate_and_free_tunnel()`, used for DMA, USB3, DP, and PCIe
-tunnels, including resume-from-hibernate teardown (`tb.c` around the
-discovered-tunnel walk).
-
-DMA TX paths use the NHI as `hops[0].in_port` (`tb_tunnel_match_dma()`).
-That is the hop this quirk changes. Thunderbolt-net reaches it via
-`tbnet_tear_down()` → `tb_xdomain_disable_paths()` →
-`tb_disconnect_xdomain_paths()`, which holds `tb->lock` across the
-deactivate.
-
-**Step 5.3.** The function reads and writes hop config space
-(`tb_port_read` / `tb_port_write`) and sleeps. It does not take its own
-lock.
-
-**Step 5.4.** Reachable from userspace by taking a Thunderbolt
-networking interface down (`CAP_NET_ADMIN`), and from unplug, suspend,
-and hibernate restore when a DMA tunnel is torn down. Ordinary dock
-tunnels (PCIe, USB3, DP) do not ingress on the NHI, so they keep the 500
-ms wait and are unaffected by the quirk.
-
-**Step 5.5.** The same 500 ms pattern exists in `tunnel.c`, `nhi.c`, and
-`stream.c`. Those are different waits. This patch only changes hop drain
-in `path.c`. The lane adapter on the same router was measured to drain
-on the first read, which is why the quirk is limited to NHI ports.
-
-## Phase 6: This tree
-
-**Step 6.1.** `git describe HEAD` is `v7.3.6` (`VERSION 7`, `PATCHLEVEL
-3`, `SUBLEVEL 6`). The buggy code is here: `path.c` line 401 is
-`ktime_add_ms(ktime_get(), 500)`. `struct tb_port` ends with `redrive`,
-the exact insertion point. ASMedia routers are already supported
-(`nvm.c` vendor `0x174c`). The bug has been in-tree since 2019; the
-ASM4242 latch shows up as soon as that router is used with the current
-driver.
-
-**Step 6.2.** `path.c`, `switch.c`, and `tb.h` match the patch context.
-`quirks.c` does not: this tree has the Anker Prime TB5 entry
-(`395e9f2967a7a`) between the Barlow Ridge bandwidth quirk and the
-runtime-PM quirk, so that hunk will not apply cleanly. The change itself
-is adding a function and one table row at the end of `tb_quirks[]`.
-Backport difficulty: trivial context fix in `quirks.c` only.
-
-**Step 6.3.** Nothing in this tree sets a per-port drain timeout or
-matches `0x174c:0x2428`. `68bf02b6b4ad3` fixes a different, necessary
-ordering bug and is already present. The author’s runs with that commit
-still hit a full timeout on every later teardown. No equivalent fix is
-here.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Thunderbolt / USB4 connection manager. Important, not
-core: it affects hosts with that controller, and this particular failure
-only the host-interface hop of DMA tunnels (Thunderbolt networking and
-similar host-to-host DMA).
-
-**Step 7.2.** Actively maintained. Recent history on these files
-includes quirks, path-activation fixes, and the August 2026 teardown
-reorder. The quirk table is the established place for this class of
-workaround.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Driver-specific and device-specific. ASM4242 host routers
-(`config.vendor_id 0x174c`, `config.device_id 0x2428`) during DMA path
-teardown. Other routers keep today’s behavior.
-
-**Step 8.2.** After on the order of 100–260 frames (threshold moves with
-ring size), every subsequent teardown of an enabled NHI hop waits the
-full 500 ms. That includes `ip link set down` and any tunnel deactivate
-that holds `tb->lock` (`tb_disconnect_xdomain_paths()`). Not an
-unprivileged security bug. Trigger is normal use of Thunderbolt
-networking on this controller, not a rare race.
-
-**Step 8.3.** Failure mode is a 500 ms stall and a `hop deactivation
-failed` warning. The hop enable bit is already cleared; callers of
-`tb_path_deactivate()` ignore `-ETIMEDOUT` and still mark the path
-inactive. `tb_xdomain_disable_paths()` still returns 0. Severity is
-medium: it bothers users and blocks the domain lock for half a second,
-and it is not an oops, hang, or corruption. The power-cycle failure mode
-described in `68bf02b6b4ad3` is the ordering bug, already fixed in this
-tree.
-
-**Step 8.4.** Benefit: removes a wait that this adapter will not
-complete, on every later teardown, under the connection-manager mutex.
-About 500 ms per interface down, confirmed on two hosts. Risk: very low
-for every other controller. On ASM4242 the success/failure result of the
-poll stays the same, because a hop that drains is already clear on the
-first read and a latched bit does not clear inside the old window. The
-landed quirk does not have the v1 draft’s failure mode of permanently
-disabling the wait on a healthy adapter after one spurious timeout.
-
-## Phase 9: Synthesis
-
-**For.** Real, measured hardware bug on a supported USB4 host
-controller. Hardware quirks are explicitly in
-`Documentation/process/stable-kernel-rules.rst` ("a hardware quirk") and
-in the stable exception list. Fix is ~26 lines, keeps 500 ms for
-everyone else, maintainer-signed, and the code it changes is in this
-tree. The earlier teardown-order fix is present and is not sufficient.
-
-**Against.** It does not stop the `-ETIMEDOUT` warning; it only stops
-paying 500 ms for it. Impact is Thunderbolt networking / DMA on one
-router, not dock tunnels. `quirks.c` needs a trivial context adjustment
-because of the Anker quirk. The author’s safety caveat applied to the
-broader dynamic-flag draft, not to this vendor-specific form, but it is
-still the same wait being shortened.
-
-**Unresolved.** Full lore thread HTML was not fetched (403/504). Follow-
-up discussion between Mika’s "try the reorder commit" reply and the 12
-Aug sign-off was not read in full. No evidence of a revert was found in
-current mainline copies of these files.
-
-**Stable checklist.**
-1. Obviously correct and tested: PASS. Non-quirked path is the same 500
-   ms. Author measured 506 ms to 6 ms and the 200-cycle runs; maintainer
-   signed off the quirk form.
-2. Fixes a real bug that affects users: PASS. Every DMA teardown on this
-   host router stalls half a second for a bit that does not clear.
-3. Important issue: PASS as a hardware quirk. Not a crash or corruption.
-   The stall holds `tb->lock`.
-4. Small and contained: PASS. About 26 lines, four files, one subsystem.
-5. No new features or APIs: PASS. Internal field, no userspace change.
-6. Applies to this tree: PASS with a trivial `quirks.c` context fix.
-   `path.c`, `switch.c`, and `tb.h` match.
-
-**Exception category.** Hardware quirk for a non-compliant device, in
-the existing Thunderbolt quirk table.
-
-This should be backported to 7.3.6. The controller latches a status bit
-the driver is required to poll, the poll cannot succeed, and the
-workaround does not change drain behavior for any other adapter.
-
-Verification:
-- [Phase 1] Parsed the committed message: no `Fixes:`/`Reported-
-  by:`/`Cc: stable`; maintainer SOB Mika Westerberg; symptom is a 500 ms
-  teardown wait on ASM4242, 506 ms down to 6 ms
-- [Phase 2] Diff is +26/−1 across `path.c`, `quirks.c`, `switch.c`,
-  `tb.h`; timeout becomes `port->pp_timeout_msec`, default 500, quirk
-  sets NHI to 0 for `0x174c:0x2428`
-- [Phase 2] Confirmed the do-while reads once when the deadline is
-  already expired; `usleep_range(10, 20)` is microseconds
-- [Phase 3] `git blame` path.c:401 → `4944269305df09` (2019), ancestor
-  of HEAD; `pp_timeout_msec` absent
-- [Phase 3] `68bf02b6b4ad3`, `7e49bb89df860`, `1881f2efbf7f7` are
-  ancestors of HEAD; Anker quirk `395e9f2967a7a` is in `quirks.c` and
-  breaks patch context
-- [Phase 3] `tb_switch_add()` calls `tb_init_port()` then
-  `tb_check_quirks()`; ports come from `kzalloc_objs()`
-- [Phase 4] Archive of `<20260809-b4-tb-
-  teardown-v1-2-c88bbfe5c127@gmail.com>`: v1 was a dynamic flag; Mika
-  asked the author to try `68bf02b6b4ad3`; author’s base already
-  included it and still timed out; landed commit is the vendor quirk
-  dated 12 Aug 2026
-- [Phase 4] Author measurements: device `0x174c:0x2428`, bit stuck for
-  30 s and across reload, ring-size threshold, 213/206 timeouts over 200
-  cycles
-- [Phase 4] UNVERIFIED: full post-reply lore thread (WebFetch 403/504).
-  No revert found in current mainline `quirks.c` text
-- [Phase 5] Callers: `tbnet_tear_down` → `tb_xdomain_disable_paths` →
-  `tb_disconnect_xdomain_paths` (holds `tb->lock`) →
-  `tb_tunnel_deactivate` → `__tb_path_deactivate_hop`; NHI is the TX
-  path ingress (`tunnel.c`)
-- [Phase 5] `tb_switch_reset_host()` does not walk NHI ports
-- [Phase 6] `git describe HEAD` = `v7.3.6`; hard-coded 500 ms still at
-  `path.c:401`; `struct tb_port` ends at `redrive`
-- [Phase 8] Failure mode is a 500 ms stall plus the existing warning,
-  not an oops; ordering-induced controller death is the already-merged
-  `68bf02b6b4ad3` fix
+- **Phase 1.** Identified the checkout with `git describe HEAD`, `git
+  rev-parse HEAD` and the Makefile. Matched the supplied subject, body
+  and trailers to `git show 74d433a788616`. The checkout-specific
+  project memory directory contained no `memory/` index.
+- **Phase 2.** Checked both diff hunks, `--numstat`, the target
+  documentation, all constructor forms, the target flag contract, queue-
+  limit stacking, early bio completion and FUA routing.
+- **Phase 3.** Ran range-limited blame, inspected `cda6b5ab7f593` and
+  its contemporary DM and block code, and checked ancestry against
+  v4.18, v4.19-rc1, v4.19 and `HEAD`. Ran path-limited target, author
+  and dependency searches and checked `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c`, then `-a`, `-w` and `-m` separately
+  after b4 rejected the combined options. Exact patch-ID lookup returned
+  a server error. Author/subject lookup recovered the five-message
+  thread. Direct Lore HTML requests were blocked, so I checked the
+  downloaded mbox, the archived LKML submission and Lore mbox search
+  results for `dm-devel` and `stable`.
+- **Phase 5.** Semcode was unavailable. Source searches and function-
+  body reads verified constructor dispatch, permissions, synchronous I/O
+  submission, DM flush cloning, target routing, delayed completion and
+  sibling-target behavior.
+- **Phase 6.** Compared Git blobs, checked candidate ancestry, searched
+  local history for equivalent fixes, ran the clean-apply check, applied
+  in a temporary directory, verified the resulting blob and compiled
+  `dm-delay.o`. The author’s VM timings were not independently rerun.
+- **Phase 7.** Checked `drivers/md/Kconfig`, the target Makefile entry,
+  the saved `.config` and 20 path-limited DM history entries.
+- **Phase 8.** Checked the capability gate, device write path, FUA
+  selection and flush-map bypass against the reported workload. Severity
+  and regression risk are assessments from that evidence.
+- **Phase 9.** Read the checkout’s stable rules and verified the
+  candidate’s upstream ancestry. The recommendation is based on the
+  defect and clean application to v7.3.6.
 
 **YES**
 
- drivers/thunderbolt/path.c   |  2 +-
- drivers/thunderbolt/quirks.c | 18 ++++++++++++++++++
- drivers/thunderbolt/switch.c |  4 ++++
- drivers/thunderbolt/tb.h     |  3 +++
- 4 files changed, 26 insertions(+), 1 deletion(-)
+ drivers/md/dm-delay.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/thunderbolt/path.c b/drivers/thunderbolt/path.c
-index b2c322e76b8ad..05249eed3f644 100644
---- a/drivers/thunderbolt/path.c
-+++ b/drivers/thunderbolt/path.c
-@@ -398,7 +398,7 @@ static int __tb_path_deactivate_hop(struct tb_port *port, int hop_index,
- 		return ret;
+diff --git a/drivers/md/dm-delay.c b/drivers/md/dm-delay.c
+index 4864671c2222f..20c97e92d8061 100644
+--- a/drivers/md/dm-delay.c
++++ b/drivers/md/dm-delay.c
+@@ -301,6 +301,7 @@ static int delay_ctr(struct dm_target *ti, unsigned int argc, char **argv)
+ 	}
  
- 	/* Wait until it is drained */
--	timeout = ktime_add_ms(ktime_get(), 500);
-+	timeout = ktime_add_ms(ktime_get(), port->pp_timeout_msec);
- 	do {
- 		ret = tb_port_read(port, &hop, TB_CFG_HOPS, 2 * hop_index, 2);
- 		if (ret)
-diff --git a/drivers/thunderbolt/quirks.c b/drivers/thunderbolt/quirks.c
-index 96b7fe0386e38..2722918e0e095 100644
---- a/drivers/thunderbolt/quirks.c
-+++ b/drivers/thunderbolt/quirks.c
-@@ -52,6 +52,19 @@ static void quirk_block_rpm_in_redrive(struct tb_switch *sw)
- 	tb_sw_dbg(sw, "preventing runtime PM in DP redrive mode\n");
- }
+ 	ti->num_flush_bios = 1;
++	ti->flush_supported = dc->flush.delay != 0;
+ 	ti->num_discard_bios = 1;
+ 	ti->accounts_remapped_io = true;
+ 	ti->per_io_data_size = sizeof(struct dm_delay_info);
+@@ -451,7 +452,7 @@ static int delay_iterate_devices(struct dm_target *ti,
  
-+static void quirk_stuck_pending(struct tb_switch *sw)
-+{
-+	struct tb_port *port;
-+
-+	tb_switch_for_each_port(sw, port) {
-+		if (!tb_port_is_nhi(port))
-+			continue;
-+
-+		port->pp_timeout_msec = 0;
-+		tb_port_dbg(port, "pending bit does not clear, reading it once\n");
-+	}
-+}
-+
- struct tb_quirk {
- 	u16 hw_vendor_id;
- 	u16 hw_device_id;
-@@ -117,6 +130,11 @@ static const struct tb_quirk tb_quirks[] = {
- 	{ 0x0438, 0x0209, 0x0000, 0x0000, quirk_clx_disable },
- 	{ 0x0438, 0x020a, 0x0000, 0x0000, quirk_clx_disable },
- 	{ 0x0438, 0x020b, 0x0000, 0x0000, quirk_clx_disable },
-+	/*
-+	 * ASMedia ASM4242 never clears the Pending Packets bit of its host
-+	 * interface adapter.
-+	 */
-+	{ 0x174c, 0x2428, 0x0000, 0x0000, quirk_stuck_pending },
- };
- 
- /**
-diff --git a/drivers/thunderbolt/switch.c b/drivers/thunderbolt/switch.c
-index cf571a7c98d09..d22d8db8f8906 100644
---- a/drivers/thunderbolt/switch.c
-+++ b/drivers/thunderbolt/switch.c
-@@ -19,6 +19,9 @@
- 
- #include "tb.h"
- 
-+/* How long a hop is given to drain when a path is deactivated */
-+#define TB_PORT_PENDING_TIMEOUT		500 /* ms */
-+
- /* Switch NVM support */
- 
- struct nvm_auth_status {
-@@ -712,6 +715,7 @@ static int tb_init_port(struct tb_port *port)
- 	int cap;
- 
- 	INIT_LIST_HEAD(&port->list);
-+	port->pp_timeout_msec = TB_PORT_PENDING_TIMEOUT;
- 
- 	/* Control adapter does not have configuration space */
- 	if (!port->port)
-diff --git a/drivers/thunderbolt/tb.h b/drivers/thunderbolt/tb.h
-index 5b3bf280bbf79..da8ee1abf68a0 100644
---- a/drivers/thunderbolt/tb.h
-+++ b/drivers/thunderbolt/tb.h
-@@ -273,6 +273,8 @@ struct tb_bandwidth_group {
-  * @max_bw: Maximum possible bandwidth through this adapter if set to
-  *	    non-zero.
-  * @redrive: For DP IN, if true the adapter is in redrive mode.
-+ * @pp_timeout_msec: How long a hop of this adapter is given to drain when a
-+ *		     path is deactivated. %0 means a single read.
-  *
-  * In USB4 terminology this structure represents an adapter (protocol or
-  * lane adapter).
-@@ -302,6 +304,7 @@ struct tb_port {
- 	struct list_head group_list;
- 	unsigned int max_bw;
- 	bool redrive;
-+	unsigned int pp_timeout_msec;
- };
- 
- /**
+ static struct target_type delay_target = {
+ 	.name	     = "delay",
+-	.version     = {1, 5, 0},
++	.version     = {1, 6, 0},
+ 	.features    = DM_TARGET_PASSES_INTEGRITY | DM_TARGET_ZONED_HM,
+ 	.module      = THIS_MODULE,
+ 	.ctr	     = delay_ctr,
 -- 
 2.53.0
 
