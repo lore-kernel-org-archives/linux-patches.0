@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869855;
-	b=O28kePlN7/rr8bdUMA1vpuGc5si+VdoPdE7K1NL2DhqrWfozy7aI2DgK/9VLnzg0Z4GF
-	 7RbWwXm3mMmAh42J6AtkFlHc9PkGSKu/ChLCr3ll9BAwH/JFNKAW4JIw1A4tKyhNH4kDm
-	 AlWmUq3/y6qOu96WHuhwp93jAkgCw2MtZ9oDXX9KesRjNPEWqUY/n7SUcI7xMFaMuUa/m
-	 XvsOTOJywoErnUjulCZy8HwWRXuRVNfVn24fOcJDZ9V9g154ERepG0+FLagu7RzGwFuQO
-	 fRgr1YN46NQaaefbmzqsRYABqeiRSoJXfz3KYBejmd6kXJ1zqEqdnePwC7JelVF+emA==
+	t=1797869857;
+	b=BiRME31uJSgjryKstwoMX/VIKg05rLlhGmLz4R5j/xItSIllZYxLwHwh33/ypAdzXcd6
+	 MlnIgK6AAnoPh2V+mMoG5pdbHFmDOBWKYRj+3ITIZzQK/dcDTJMXhK6HPFC9XAU5dgQ/u
+	 sNiW1gb6m71qowwFAhJ8xJEu/RumJ0WNAYTHyiIKKDI5ZQhcZnAuUTYj0Y8KCCvLIBkH2
+	 3yNPaes2eM0u4ulP31ut814Ro8A5aJreIBc1PI52w8N7K5eBSEKcWWCDSJFTd84AES5UW
+	 pZ39gYyqDbxLtQMlrh7Q/7/pskHgLZMbfXF51jnClYdrhCD5lHc5E0QXornmiD9KcIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869855;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869857;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bG1emI5OluM8+GD1wqGHVIwtrkpNT3FGivJxRwy+MCo=;
-	b=aicGmQPQ2tAo8PQ8N10hK+Vw/kYqL4k8aZ02PAnEgpGTlqc/zqiGZ509wadalAaA3iEm
-	 sXlBsMw3Bya8rPpR4dnrmtTs9NNkXD2F248ch/v7fVf2sCEuqb2an1XmtHwxsETYpLfCL
-	 3AeGWnJlbAP+EvxBrYeqoX3tsDv8dmT/ik7sjsqihAlu3lRemQ78BNpGnqTI+uzV2ltV/
-	 oKpSE3Fw4JdNZC2QnXrL9dkd5TNpupoWUVOaGo6Sh/0gnJe3rWnliKfAT08kpWBibvC4T
-	 8gkseBuvrIRMdOUQNbg7Eo+FNmeewvsDZ+bJSIjYzcAiVSVNOU7QJvvdwlpNE8rm7bw==
+	bh=UfYchnaNWc5RgrSdMs5UGVLdeDtLK1XouqVW/WI1ido=;
+	b=otoHEElqkGazPS1J/mhyfRtxEe6B/RKZm1CFFjWudVugReZR50rQQoMlG4ixisx6uGbz
+	 ds8D+tIdEt4K0APxqGhRgF/oSzlgOkDD5C5kUTsTvWADLJvWiosAot/PjAg4p3pIYrDma
+	 zqHz+k8Dr6dcLaIQHJZDrTU3IQfgi/4ZLoqobsgcrPcWCs+rLkblPYsJKttSC41TBsflu
+	 Ctg2qkvv8v5pIFpcsXMroAfOJd5AeJCsqgi9Hf6CUf7O4lJzJ7MG6uzslf+0Zaj/r6Lti
+	 RoZmrqk8w6bzA97f0xwOV7vE9S5YYyWfmwDI9xTqzpCsxxtv/1UWKGioTrNetLA2PQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M7xe0bos;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XFie3ynt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A9BF606A31A;
-	Mon, 21 Dec 2026 16:17:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D324606A333;
+	Mon, 21 Dec 2026 16:17:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M7xe0bos
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D85F1F000D9;
-	Mon, 21 Dec 2026 16:17:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XFie3ynt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0D9C1F000D9;
+	Mon, 21 Dec 2026 16:17:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869855;
-	bh=bG1emI5OluM8+GD1wqGHVIwtrkpNT3FGivJxRwy+MCo=;
+	s=korg; t=1797869857;
+	bh=UfYchnaNWc5RgrSdMs5UGVLdeDtLK1XouqVW/WI1ido=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=M7xe0bost3rxkKEfxn6iDrvVEdkMXTkPsro4dsoba1jtngVlqcDsoRPEJyLcsci0W
-	 2FT794Q0XgxSsq4+mHEbGJHf/5BDpm1kEOllVyjunSYAI6/NtdqVrJY6TJ9OZ2+1j3
-	 m9BHVu6uW46XqpACwkIh2S8Zdcbew7LYDSpOUqwQ=
+	b=XFie3yntLhVorYYQCeOXNcthklZ78GVLuDWTqsOni+2JRJHhZy2T1owNKHOwPN6ya
+	 jdeR/y/qDZoySXI33rZ6Miu+wP0+ZF2FSDG1G0MnLmnhiPGU6QMaoqHQkwUhuNYiEi
+	 Am3wQP+Q5mS+UJibVq0TY5dMSZaiSEBubeCy6dlU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Josef Bacik <josef@toxicpanda.com>,
+	Jim Mattson <jmattson@google.com>,
 	Sean Christopherson <seanjc@google.com>,
 	Paolo Bonzini <pbonzini@redhat.com>
-Subject: [PATCH 6.18 202/336] KVM: x86: Cancel the hypervisor timer before the local APICs hrtimer
-Date: Mon, 21 Dec 2026 16:52:23 +0100
-Message-ID: <20261221155108.066929967@linuxfoundation.org>
+Subject: [PATCH 6.18 203/336] KVM: x86: Explicitly cancel the hypervisor timer on writes to MSR_IA32_TSC_DEADLINE
+Date: Mon, 21 Dec 2026 16:52:24 +0100
+Message-ID: <20261221155108.090556219@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -68,57 +68,74 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Sean Christopherson <seanjc@google.com>
 
-commit d36a259b1e10ad7ef656a6e1c91d1d0447927832 upstream.
+commit e097350cc32c719e38e8357ae17538cc321d174a upstream.
 
-When canceling the local APIC timer, cancel the hypervisor timer (VMX
-Preemption Timer) before canceling the hrtimer, as it's possible for KVM
-to fall back to the hrtimer if the vCPU is preempted and migrated to a
-different pCPU, and reprogramming the hypervisor timer fails.  E.g. if KVM
-is configured to post local APIC timers and APICv is activated while the
-vCPU is scheduled out, then KVM will fallback to the hrtimer and leave said
-timer running after it's supposed to be canceled.
+Cancel the hypervisor timer (if it's active), not just the hrtimer (again,
+if it's active) on writes to the TSC Deadline.  I.e. give deadline mode the
+same treatment that commit e898da784aed ("KVM: LAPIC: Write 0 to TMICT
+should also cancel vmx-preemption timer") gave to one-shot and periodic.
 
-Leaving the hrtimer running is mostly harmless, but can lead to a WARN if
-the timer was canceled because the LVTT was switched from TSC deadline to
-periodic mode (KVM sees a virtual interrupt for a periodic timer without a
-valid period):
+Except for preemption+migration edge cases, the bug is benign because KVM
+will ultimately cancel the hypervisor timer anyways, as start_hv_timer()
+will bail on tscdeadline==0, and start_sw_timer() cancels the hypervisor
+timer if necessary.  However, if the vCPU is preempted and migrated to a
+different pCPU, and using the hypervisor timer because impossible in the
+meanwhile (e.g. because APICv was activated with posted timers), then it's
+possible for kvm_lapic_restart_hv_timer() to fall back to the hrtimer and
+incorrectly leave it running.
 
-  WARNING: arch/x86/kvm/lapic.c:3148 at apic_timer_fn+0xe4/0x120 [kvm]
+Explicitly cancel the timer so that the logic around arming and disarming
+the APIC timer is as consistent as possible for all modes, and to fix the
+edge case around task migration.
 
-Fixes: 94be4b85d895 ("KVM: LAPIC: Also cancel preemption timer when disarm LAPIC timer")
+Note, at first glance, it _looks_ like using cancel_apic_timer() adds a
+potentially unwanted change in behavior with respect to pending timer IRQs.
+In reality, it's a similar mess of confusion: __start_apic_timer() purges
+all pending IRQs too.
+
+Regarding purging pending timer IRQs, it's not strictly necessary, and is
+arguably flat out wrong.  The SDM explicitly states that disarming the
+timer does NOT prevent in-flight IRQs from being delivered:
+
+  If software disarms the timer or postpones the deadline, race conditions
+  may result in delivery of a timer interrupt associated with the original
+  deadline. If the deadline has been postponed, software can identify such
+  interrupts by reading the time-stamp counter and comparing its value to
+  the new deadline.
+
+However, while dropping IRQs is rarely a good thing and somewhat dubious in
+this case, there is value in doing so when switching between modes, which
+is where the code in cancel_apic_timer() came from, thanks to commit
+619f51da0979 ("KVM: LAPIC: Drop pending LAPIC timer injection when canceling
+the timer").  When disarming or postponing the timer without changing modes,
+preserving an in-flight IRQ is relatively safe.  E.g. expired_tscdeadline is
+still valid even if the new desired deadline has changed.  But for the case
+where the mode itself is changing, preserving an in-flight IRQ could confuse
+KVM itself as to why an APIC timer IRQ is pending/firing.
+
+Fixes: ce7a058a2117 ("KVM: x86: support using the vmx preemption timer for tsc deadline timer")
 Cc: stable@vger.kernel.org
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-[sean: massage changelog+comment]
+Cc: Jim Mattson <jmattson@google.com>
 Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261216154456.93771-5-seanjc@google.com
+Link: https://patch.msgid.link/20261216154456.93771-6-seanjc@google.com
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/x86/kvm/lapic.c |    8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ arch/x86/kvm/lapic.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 --- a/arch/x86/kvm/lapic.c
 +++ b/arch/x86/kvm/lapic.c
-@@ -1907,11 +1907,17 @@ static void cancel_hv_timer(struct kvm_l
+@@ -2818,7 +2818,7 @@ void kvm_set_lapic_tscdeadline_msr(struc
+ 	if (!kvm_apic_present(vcpu) || !apic_lvtt_tscdeadline(apic))
+ 		return;
  
- static void cancel_apic_timer(struct kvm_lapic *apic)
- {
 -	hrtimer_cancel(&apic->lapic_timer.timer);
-+	/*
-+	 * Cancel the hypervisor timer *before* canceling the hrimter, as KVM
-+	 * can fall back to the hrtimer if the hypervisor timer is in-use and
-+	 * the vCPU task is preempted+migrated (KVM must re-arm the hypervisor
-+	 * timer if the vCPU is migrated to a different pCPU).
-+	 */
- 	preempt_disable();
- 	if (apic->lapic_timer.hv_timer_in_use)
- 		cancel_hv_timer(apic);
- 	preempt_enable();
-+	hrtimer_cancel(&apic->lapic_timer.timer);
- 	atomic_set(&apic->lapic_timer.pending, 0);
++	cancel_apic_timer(apic);
+ 	apic->lapic_timer.tscdeadline = data;
+ 	start_apic_timer(apic);
  }
- 
 
 
