@@ -1,51 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869912;
-	b=q/vG96qNGU8KHvN8qZklTWRIlvN61ffhdISyIwJtCApyvl4wZB+jRDmPNax/81DRxuBD
-	 lOjpjxxcvblkOwYRN/XNhXqtD29O2hGHrmzVRfYSNUXZM9c3aA97gE+yQqWBoleR8B4jI
-	 2gokGS6kqDyMOCaNey/YJqV/eK3bBC/56JCe1dZ7P2mH7oQdqy1yhxS6nIveo7zHR/N7Q
-	 qqYcO3xL2zen2WSIQO7GcXvyu6fqDiqZwXNcUnoqX1q2ZCIdAx7AYMdLWk3bqXZcrsCns
-	 P5aWVjwIlYZcf4QPHDP5zAnA2mJnOUgWBZoM2E/tfRRd7Zf+oHhJnhHa9Nb9MCc9Exg==
+	t=1797869914;
+	b=4OBCU8RzpQefLN37kYn4s0z4hi8u+yIShEARjFTnj2Kyii79i+hEGp4BZzyD600aVwwc
+	 ITQAQ3DQ1Srh81e7WiDmjwcFlxLkRffSayvhroRniyJUbTYwv+7ftAdKr3pavQ9/++vNa
+	 aMq6iO9gYRpcwrw7TZX842y37/1Tx+6T99+vT8HmtpLf0+rGHDK8tVocpA2mRM3due/pN
+	 o+6Ng68mbjtUWXocbTm9BpfxDpUpuaflCIWETgLvQOw/2WGs5xz0JbfhTsd1lYEY57kvV
+	 oQA/s4gkVrnBS7uFWGEMcs8/Iw8xcpqNkV/xdjDIwegoCk+MOSsGkup8lmec3KRyYsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869912;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869914;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MEkz/yx7szE9xqKQB0IxJccGGKg4qVf560LPbjr2prA=;
-	b=xbnY1qk62gvJrJdcZ7ShAiQR9rYV9oFJrnz3t3bFceBj53l2n/fKkttd3s3c+Kl5Csiy
-	 LRRTvYEjzDeuHU717umqWi5YBAVTRn/GuJZDYKRJOexapjtHXvMHo5WmBU26/6pHNtPgZ
-	 B24XCRhiYq8saLGm9OUiRqAd/1mIG+caULL3dF6qSRGcqmqVOX0+1ipnhqiMg5qeUgR8R
-	 hNS0c3Be5xLfsZH0bZAamEIj5FqKYfpqDlsvPZe76tE6JgEgNmRsFrgY3roeUErJ7NoZf
-	 WXKOL/cSA3e6gHefFvWSME6vo38ArjJBL5/q0kwj1kczn29XiZJjI04lkxsQ6fmKmZA==
+	bh=2jEnn451SPKd/KHMRjDZkUOuy4d9n1mhsEHDrQUyffU=;
+	b=1Y8m/eqXLHW2zoYoBDC4PGaZuvLjC/QYtqbylXZnyHWHAG4B++NlaADqcYB15Av5ACpa
+	 RaMDYc7leLbGhsOgmnYv5dIVd818kunTIgRLuU4zi2ohyMDtp05zMeIZwPDnEdLqyAA92
+	 xJbtTwaEBfy7N0y5HqF885XEXdNDTCwlNbUXYXtACb5Qat2jOLdzc5//MA/hb2sAkYUi+
+	 MSXdkmQjD7YL/9gqBBJyffV42HH0dVlWrdGS+eApgSs7hcnPrGt/2w/zUoEbQ6fYqYUZz
+	 /Z6I0KKagLW0gU0YUcd/1YC53MJ16fMqdGjhhqFXpWHSLNFbF4VGApVwItkN2GBm0jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wXMtCpPE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tAMfsjE6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A8F9606A31A;
-	Mon, 21 Dec 2026 16:18:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8C93606A31A;
+	Mon, 21 Dec 2026 16:18:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wXMtCpPE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98D201F000D9;
-	Mon, 21 Dec 2026 16:18:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tAMfsjE6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AA2E1F000D9;
+	Mon, 21 Dec 2026 16:18:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869912;
-	bh=MEkz/yx7szE9xqKQB0IxJccGGKg4qVf560LPbjr2prA=;
+	s=korg; t=1797869914;
+	bh=2jEnn451SPKd/KHMRjDZkUOuy4d9n1mhsEHDrQUyffU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wXMtCpPEue/AQ5mDAYPVX5o0p7KFB7NyQE7tJsafg8GeoI+5yBTSiaFWjkVNz86bq
-	 StAsJKG/+AK8pKBizAlfqeGfxIBrSwDvsBgnDCcktFkuOQ+Cjg8A28wfssKrr5d7AP
-	 JVr1Vq0R8fAwgKBmC91eVVoLnqgqOK2xqE9B2k8E=
+	b=tAMfsjE6QYwfvBPv7t1XVFuGBzL0ogv3Ycef5L+a4BYjUVkcut0E1HA369zYNDhiZ
+	 dlhyTRJCgOImxuzEyYfDKjCyLotirob4MYlRh65H+Vy4NNSDPW/1XPwZck/ohtjYFp
+	 GsNEyOy0lzEb9xrmUJ0rj3S6P1rFRpX0B2Rr/t5s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Frank Min <Frank.Min@amd.com>,
+	Charlene Liu <charlene.liu@amd.com>,
+	Deshui Guo <deshui.guo@amd.com>,
+	Ivan Lipski <ivan.lipski@amd.com>,
+	Dan Wheeler <daniel.wheeler@amd.com>,
+	Alex Hung <alex.hung@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 6.18 180/336] drm/amdgpu/gfx12: fix mutex unlock position for ucode loading
-Date: Mon, 21 Dec 2026 16:52:01 +0100
-Message-ID: <20261221155107.521102739@linuxfoundation.org>
+Subject: [PATCH 6.18 181/336] drm/amd/display: Add set_low_power_state for DCN315 clk_mgr
+Date: Mon, 21 Dec 2026 16:52:02 +0100
+Message-ID: <20261221155107.544500999@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -67,33 +71,80 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Frank Min <Frank.Min@amd.com>
+From: Deshui Guo <deshui.guo@amd.com>
 
-commit f9506fd6caf5712891fbb401f2a57186ca2d3543 upstream.
+commit 75153a3579a0e9f24f8ea9bab0557803ece49808 upstream.
 
-Reset the GRBM selection before dropping srbm_mutex.
+[WHY]
+DCN315 clk_mgr does not implement set_low_power_state, while DCN31,
+DCN35 and DCN42 do. When power_down_on_boot runs with no active
+display (e.g. the 30s power down timeout when the iGPU drives no
+display), the clk_mgr low power hook is skipped and PMFW is never
+told that display is idle. The idle optimization is only sent from
+update_clocks, which does not run without a commit.
 
-Signed-off-by: Frank Min <Frank.Min@amd.com>
-Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
+[HOW]
+Add dcn315_set_low_power_state, aligned with the DCN31 version and
+the existing safe_to_lower path in dcn315_update_clocks: when there
+is no active display and the state is not already low power, send
+SetDisplayIdleOptimizations and mark pwr_state as low power. The
+existing update_clocks path restores mission mode when a display
+becomes active.
+
+Cc: Charlene Liu <charlene.liu@amd.com>
+Signed-off-by: Deshui Guo <deshui.guo@amd.com>
+Signed-off-by: Ivan Lipski <ivan.lipski@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Reviewed-by: Alex Hung <alex.hung@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 6c164f839a6984a2c578dfa9132758f2bc5d3c0f)
+(cherry picked from commit f1b5f6c7912c4396a57d5017731206b130f7037e)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/amd/display/dc/clk_mgr/dcn315/dcn315_clk_mgr.c |   26 +++++++++-
+ 1 file changed, 25 insertions(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c
-@@ -2894,8 +2894,8 @@ static int gfx_v12_0_cp_compute_load_mic
- 		WREG32_SOC15(GC, 0, regCP_CPC_IC_BASE_HI,
- 			     upper_32_bits(adev->gfx.mec.mec_fw_gpu_addr));
- 	}
--	mutex_unlock(&adev->srbm_mutex);
- 	soc24_grbm_select(adev, 0, 0, 0, 0);
-+	mutex_unlock(&adev->srbm_mutex);
+--- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn315/dcn315_clk_mgr.c
++++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn315/dcn315_clk_mgr.c
+@@ -589,6 +589,29 @@ static void dcn315_enable_pme_wa(struct
+ 	dcn315_smu_enable_pme_wa(clk_mgr);
+ }
  
- 	/* Trigger an invalidation of the L1 instruction caches */
- 	tmp = RREG32_SOC15(GC, 0, regCP_MEC_DC_OP_CNTL);
++static void dcn315_set_low_power_state(struct clk_mgr *clk_mgr_base)
++{
++	int display_count;
++	struct clk_mgr_internal *clk_mgr = TO_CLK_MGR_INTERNAL(clk_mgr_base);
++	struct dc *dc = clk_mgr_base->ctx->dc;
++	struct dc_state *context = dc->current_state;
++
++	if (clk_mgr_base->clks.pwr_state != DCN_PWR_STATE_LOW_POWER) {
++		display_count = dcn315_get_active_display_cnt_wa(dc, context);
++		/* if we can go lower, go lower */
++		if (display_count == 0) {
++			union display_idle_optimization_u idle_info = { 0 };
++
++			idle_info.idle_info.df_request_disabled = 1;
++			idle_info.idle_info.phy_ref_clk_off = 1;
++			idle_info.idle_info.s0i2_rdy = 1;
++			dcn315_smu_set_display_idle_optimization(clk_mgr, idle_info.data);
++			/* update power state */
++			clk_mgr_base->clks.pwr_state = DCN_PWR_STATE_LOW_POWER;
++		}
++	}
++}
++
+ static struct clk_mgr_funcs dcn315_funcs = {
+ 	.get_dp_ref_clk_frequency = dce12_get_dp_ref_freq_khz,
+ 	.get_dtb_ref_clk_frequency = dcn31_get_dtb_ref_freq_khz,
+@@ -596,7 +619,8 @@ static struct clk_mgr_funcs dcn315_funcs
+ 	.init_clocks = dcn31_init_clocks,
+ 	.enable_pme_wa = dcn315_enable_pme_wa,
+ 	.are_clock_states_equal = dcn31_are_clock_states_equal,
+-	.notify_wm_ranges = dcn315_notify_wm_ranges
++	.notify_wm_ranges = dcn315_notify_wm_ranges,
++	.set_low_power_state = dcn315_set_low_power_state
+ };
+ extern struct clk_mgr_funcs dcn3_fpga_funcs;
+ 
 
 
