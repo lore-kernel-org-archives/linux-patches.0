@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874464;
-	b=q5TnH2X6T7b0u5dE+Tjima/vEvwSmJ1ZXbe9e4DX49e/OF04AZbJ47JnIgQKCwR4JRD9
-	 vf0alBJCzi4npuN8clyn30uIUT1APl9G82/HkEl4NBmrh9KdaJqQ9xHxu4FVeckh80itE
-	 ILTyBRkwQ4PFTL5Ubas5/CPXOTf+yu8f+TBUeQ0S+TOW1On0SrZlLXyzVwbYh1kVA6Jeu
-	 zt9w6Xxz6/WoDe96ZcowtO56AQ6jWbJ9gmuwdHbauyrA5JJYt0TUaXDsKIdRReIL9AS3/
-	 NKMIqOI7ilQ3K56IxvFPZvauxbw8XDZtkCmbu971oKQDRxqTlKHWxNCOZ5+OBb7ymKw==
+	t=1797874465;
+	b=VnQKqDs1VLyR7iKt1td6lFZ1YptPT/knqBlDhigg8zFDcKvbe5obXVVpEvFI09wVlwdh
+	 YVBG63J9scPYtR+TQLiNVESyaPvzuymgl0tzDK9YaqFMEoK9yuE4yR03iCzD76I1wQocG
+	 oGPfxXBZL2ln7YombloyE81a3axDwiMQXGFDqZMPelp4fXpbRMbCSJ7QOjpU9wTkucaNd
+	 lbNf+FUV9xASzGxWhBudltPjxD5h/htZBsLYb+zzTWPE/ogsLJczHg/aPN77QsypzromP
+	 e284sf6jwzOOe5ZsGR3wB5ONkzL7zyB63xBIsLaSwWKDKPu3vdUU+8oCbEW8xifXj3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874464;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874465;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Jg8te5cgnsqrQLo702QC/d8v6iJfxRwGuIH6PozBGLg=;
-	b=4oLps7taziMo0DSkhnhh4swZ3fIpRgaQUQ6ua7yEttrHkQkbPJhHvsGbq9DzA60JUNKE
-	 SpM1ZdEeyMquAqD2paZj1paf9dUC38MqVSUfS5kThXGXiYRWawI/Zv96uF9VigPd5GXmy
-	 WascGTvntcXwet/IAaRNKAtM9MJRvyvZ3cYF9vnReLUpa2hNfO8YLqb/RwBhedyMsY3pl
-	 WqXPswAqR2miB+gwD960OgMsA7EuvxuuB0ZnyYiTGd4CNQ51uXHxqxVgXU7t3qKZ8f0rO
-	 Ux64yO0rDz7nuJ0mX6x7tCyFXhAK1usVbpDUC7P0mzNlY9rUR5NEieXiRdm/Bw0x0SQ==
+	bh=ZJm5jwLSpl8m7qAxW893gtWBPJo9XhS4RdbOXAWMnHA=;
+	b=P6cocCHz/N79jMZYw6n2wGLRMYNkgf/tGZlR/JUpHgHRit7Hqouo7IRD+w18SKNYTHnO
+	 unWF8xUbVu728H3STczqGC0LoAps2n4dPU8pGb4oFe4PFnA6yxfozh6PdP52mlHmGpfRl
+	 sa1QfW45bMkAQMVxrWnARiRxB3/RJ90InskIdPqbkm5gcQA+6PfpM9EzMSLZCuiIIdwwv
+	 D0psv+F2T37HI0xnhcyE3eS31Oc+KaTJl3YpNqrikgjB8Zq6pVYgcY6vlPASEFOaGGbNY
+	 KUnEyLkR2dMo7Y/Uaxj7ENfDHlG/L8JCFutp8qigYpB/KzOAXDzoeXQC1xcmH+mVCyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LwxuuS0A;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mM/rzJuO";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69ADA606F39E;
-	Mon, 21 Dec 2026 17:34:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBFB160A881F;
+	Mon, 21 Dec 2026 17:34:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LwxuuS0A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1218C1F000D9;
-	Mon, 21 Dec 2026 17:34:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mM/rzJuO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E83A1F000E4;
+	Mon, 21 Dec 2026 17:34:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874464;
-	bh=Jg8te5cgnsqrQLo702QC/d8v6iJfxRwGuIH6PozBGLg=;
+	s=k20260515; t=1797874465;
+	bh=ZJm5jwLSpl8m7qAxW893gtWBPJo9XhS4RdbOXAWMnHA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LwxuuS0A0joZxjvBaDJ+x2aEU+sqThzQVHcGI0lh8C6z+SjQbHJ8SGZXs2P4+fDVZ
-	 EyztHATynz6pDe3HBAzTQ+2NNzniUGmD4c3dXGQJcCMMqVlnDqUvo32HZWMIwVMo/L
-	 L5/pxZ+XRlcmYikCqPbhnCB1ox4ikEGD6dGpbGnaNRFvqgpqCWyxsvURcCOuaNf9KE
-	 soY9V8kL5B33YkVxHnuCclZiLQKBxW/woH0GoOqRdLBbMBny4XiRiCcteCnBcQTamG
-	 vtsITToFdJjt+kB4aMWJanl4Daq5KNWF48UD0TWSyyBevFhWIZKuQdIJY9qMnghpeZ
-	 Ai5ivFv1ZpnaQ==
+	b=mM/rzJuOMgv6pLK9kZNRS2ECZd3HJPjpWfSDrJ69vCZ4FEW7fAEqwaH1v9S5NLyDv
+	 2OEIeccJfG7t2PdbDzgEk95Tk4IFA5vqnHPb3mSVbBSTW07Jfz3wQOy71n8fsEgHV9
+	 aKNN4Rf0g5Rxv3WXtvWuiWbJJRDFf6KNGKr+vfhPLRKagXBsd+qiGstKSfYLdd2ZHg
+	 9O7uJJ8nD/Y+T5uTJSCQ1vSJZNJyT5T54rus3SibfIZytSXn89mwvAQF/7o/t8yCyf
+	 KDQ+hDRNiwbt7OCYANoUH1YSxNc2An8kfnXlWzUugReBL2GdRnaiPzbSzWptzBz7se
+	 M2si1t8IpRsrg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
-	Sashiko <netdev-bot+sashiko@kernel.org>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
+Cc: Qian Xiao <heyheyco@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>,
 	Sasha Levin <sashal@kernel.org>,
+	jdelvare@suse.com,
 	corbet@lwn.net,
+	linux-hwmon@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] netlink: specs: conntrack: timestamp is a nest, not a be64
-Date: Mon, 21 Dec 2026 11:59:54 -0500
-Message-ID: <20261221171316.1184659-679-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] hwmon: (asus_wmi_sensors) Reword BIOS upgrade advice
+Date: Mon, 21 Dec 2026 11:59:55 -0500
+Message-ID: <20261221171316.1184659-680-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,368 +72,244 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Qian Xiao <heyheyco@gmail.com>
 
-[ Upstream commit 68fd293d99e469159bb131e1a965f076adbc160d ]
+[ Upstream commit 58d7d43e48044642d22c4c7afc4c5b99103dd684 ]
 
-ctnetlink_dump_timestamp() wraps CTA_TIMESTAMP_START
-and CTA_TIMESTAMP_STOP in a nest, but the spec declares CTA_TIMESTAMP
-as a flat be64. ynl picks reply attributes out of the attribute set rather
-than the operation's attribute list, so the mistyped attribute stops
-the whole dump:
+The Known Issues section suggests that upgrading to a BIOS with WMI
+method version two or greater should rectify the problem. However, the
+driver refuses to bind when the BIOS reports a version below two, so
+every system using the driver already meets that condition and the
+advice does not help.
 
-  Error decoding 'timestamp' from 'conntrack-attrs'
-  Traceback (most recent call last):
-    File "tools/net/ynl/pyynl/cli.py", line 314, in main
-      reply = ynl.dump(args.dump, attrs)
-    File "tools/net/ynl/pyynl/lib/ynl.py", line 1082, in _decode
-      decoded = attr.as_scalar(attr_spec['type'], attr_spec.byte_order)
-    File "tools/net/ynl/pyynl/lib/ynl.py", line 291, in as_scalar
-      return format_.unpack(self.raw)[0]
-  struct.error: unpack requires a buffer of 8 bytes
+Instead, suggest that upgrading to a more recent BIOS version might
+help. While at it, fix a typo in the preceding sentence.
 
-The tstamp extension is only attached when CONFIG_NF_CONNTRACK_TIMESTAMP
-is enabled and nf_conntrack_timestamp is turned on, which is off by default
-and is why every dump does not hit this.
-
-stop is omitted for live entries, so it stays optional like every other
-member here.  The pad member mirrors counter-attrs, which covers the same
-nla_put_be64() padding.
-
-Reported-by: Sashiko <netdev-bot+sashiko@kernel.org>
-Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260826220444.4054714-1-i.maximets@ovn.org
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Link: https://patch.msgid.link/20260910003852.2184031-2-kuba@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Link: https://lore.kernel.org/linux-hwmon/CAFGXJCm6ZWK0NsFhZ1_ycgYtTTT3nhqj9mose60t+Rrry1aPvw@mail.gmail.com/
+Suggested-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Qian Xiao <heyheyco@gmail.com>
+Link: https://patch.msgid.link/20261016163509.249020-1-heyheyco@gmail.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `68fd293d99e4` to the checked-out v7.3.6 tree.** Its YNL
-conntrack specification describes `CTA_TIMESTAMP` as a single 64-bit
-integer, while its kernel emits a nested attribute. I reproduced the
-reported exception through v7.3.6’s `YnlFamily.dump('get', {})` using
-synthetic Netlink replies. A timestamp on the second entry caused the
-entire dump to fail. With only this commit’s YAML change, the same call
-returned both entries with the correct timestamp values. The patch
-applies cleanly.
+I've finished the checks on the local tree (v7.3.6) and the lore thread.
+Here is the full analysis.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `netlink: specs: conntrack`. The subject uses
-“is” to identify a type mismatch. The intended action is to correct the
-timestamp declaration. |
-| 1.2 Tags | `Reported-by: Sashiko <netdev-bot+sashiko@kernel.org>` ·
-`Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>` · `Signed-off-by:
-Jakub Kicinski <kuba@kernel.org>`. The other two trailers are the linked
-`Closes` and `Link` below. There is no `Fixes`, `Tested-by`, `Acked-by`,
-or stable `Cc` trailer. [Closes](https://netdev-ai.bots.linux.dev/sashik
-o/#/patchset/20260826220444.4054714-1-i.maximets@ovn.org) · [Link](https
-://patch.msgid.link/20260910003852.2184031-2-kuba@kernel.org) |
-| 1.3 Body | The author reports `struct.error: unpack requires a buffer
-of 8 bytes` during a conntrack dump. YNL looks up incoming attributes in
-`conntrack-attrs` and passes the entire timestamp nest to the scalar
-unpacker. The message identifies optional flow timestamping as the
-trigger and gives no affected kernel version. [Upstream commit](https://
-kernel.googlesource.com/pub/scm/linux/kernel/git/netdev/net-
-next/+/68fd293d99e469159bb131e1a965f076adbc160d) |
-| 1.4 Hidden fix | The subject describes a schema correction. The
-traceback and local decoder test establish its operational consequence:
-one timestamped entry prevents the caller from receiving the dump. |
+**Step 1.1 (subject).** The subsystem is `hwmon: (asus_wmi_sensors)` and
+the verb is "Reword".
+- Record: [hwmon/asus_wmi_sensors docs] [reword] [replace BIOS-upgrade
+  advice that cannot help, and fix a typo]
 
-### Phase 2 — Diff analysis
+**Step 1.2 (tags).**
+- Two Link: tags. One points to Guenter's earlier mail that prompted the
+  change; the other is patch.msgid.link
+  20261016163509.249020-1-heyheyco@gmail.com.
+- Suggested-by: Guenter Roeck, the hwmon maintainer.
+- Signed-off-by: Qian Xiao (author) and Guenter Roeck (maintainer).
+- No Fixes:, Reported-by:, Tested-by: or Cc: stable.
+- Record: the maintainer suggested and applied it. No bug reports and no
+  syzbot.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file,
-`Documentation/netlink/specs/conntrack.yaml`, **+16/−2** in two hunks.
-No function changes. |
-| 2.2 Hunk behavior | The first hunk defines `timestamp-attrs` with big-
-endian `u64` children `start` and `stop`, plus `pad`. The second changes
-the parent `timestamp` from a big-endian scalar to a nest referencing
-that set. This changes ordinary reply decoding. |
-| 2.3 Mechanism | `ctnetlink_dump_timestamp()` starts a `CTA_TIMESTAMP`
-nest, writes `START`, writes `STOP` only when nonzero, and uses
-`CTA_TIMESTAMP_PAD` for alignment. The UAPI assigns the three child IDs
-in exactly the order declared by the patch. [Kernel
-encoder](/home/sasha/linux-cve/net/netfilter/nf_conntrack_netlink.c:309)
-· [UAPI enum](/home/sasha/linux-
-cve/include/uapi/linux/netfilter/nfnetlink_conntrack.h:149) |
-| 2.4 Quality and risk | The change matches the existing wire format and
-preserves the parent attribute ID. The test verified optional `stop`,
-correct byte order, padding, and replies without timestamps. Regression
-risk is very low and confined to consumers of this specification. |
+**Step 1.3 (body).** The Known Issues section tells users to upgrade to
+a BIOS whose WMI method version is ≥ 2. The driver already refuses to
+bind when the version is below 2, so every system running the driver
+already meets that condition and the advice is useless. The commit
+replaces it with "a more recent BIOS might help" and fixes "you
+computer" to "your computer".
+- Record: an inaccurate statement in the documentation. No code
+  behaviour is involved, and no kernel versions are named.
 
-### Phase 3 — Git history
+**Step 1.4 (hidden fix?).** No. The patch only touches an .rst file.
+- Record: this is not a hidden code fix. It is a pure documentation
+  correction.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `git blame` attributes the scalar declaration to Florian
-Westphal’s `23fc9311a526a`, which introduced the conntrack dump
-specification. Ancestry and file checks place its first mainline release
-at **v6.15** and confirm its presence in local `HEAD`. |
-| 3.2 Introducing commit | There is no `Fixes` trailer to follow.
-Inspection of the blame-identified commit independently confirms that
-its original file contained the incorrect type. |
-| 3.3 Related history | The most recent local changes to this file,
-`2a004bfb62bdb` and `8b348496cbec0`, correct the dump filter type and
-add mask attributes. The timestamp patch was submitted first in a seven-
-patch series. |
-| 3.4 Author | `MAINTAINERS` lists Jakub Kicinski as a YNL and
-networking maintainer. His path-limited history also shows nearby
-specification corrections for DPLL, handshake, and FOU. [YNL
-maintainers](/home/sasha/linux-cve/MAINTAINERS:30079) |
-| 3.5 Dependencies | Patch 2, `19be13c9c1e94`, adds `timestamp` to the
-`get` reply lists. It is **not a prerequisite** for this fix. The local
-Python decoder uses the operation’s attribute set, and the candidate-
-only test passed while `timestamp` was still absent from the dump reply
-list. [Reply decoder](/home/sasha/linux-
-cve/tools/net/ynl/pyynl/lib/ynl.py:1427) |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing list and bug report
+- **Step 2.1:** One file, `Documentation/hwmon/asus_wmi_sensors.rst`,
+  with 2 lines added and 3 removed in the Known Issues paragraph.
+  - Record: a single-file documentation change.
+- **Step 2.2:**
+  - Record: before, the text gave advice that cannot apply. After, it
+    gives generic advice and the typo is fixed.
+- **Step 2.3:**
+  - Record: this is a documentation inaccuracy. The code has no bug
+    mechanism to classify.
+- **Step 2.4:**
+  - Record: obviously correct, and there is zero runtime risk.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the exact patch ID to
-`[PATCH net-next 1/7]`. Its revision search found v1 only. Hangbin Liu
-reviewed the series against the conntrack code. The saved thread
-contains no NAK, timestamp-specific objection, request for a revision,
-or stable nomination. [Original submission](https://patch.msgid.link/202
-60910003852.2184031-2-kuba@kernel.org) ·
-[Review](https://lists.openwall.net/netdev/2026/09/10/161) |
-| 4.2 Recipients | `b4 dig -w` confirmed that the recipients included
-YNL maintainer Donald Hunter, Netfilter maintainers Pablo Neira Ayuso
-and Florian Westphal, and the `netdev` and `netfilter-devel` lists.
-Hangbin supplied the recorded review. |
-| 4.3 Bug report | Sashiko finding `main-2-3` identifies the flat-
-versus-nested mismatch, traces the scalar decoder, and rates the finding
-**Medium**. The author’s submission supplies the traceback. The record
-identifies one automated reporter and gives no affected-user count.
-[Sashiko report](https://netdev-ai.bots.linux.dev/sashiko/#/patchset/202
-60826220444.4054714-1-i.maximets@ovn.org) |
-| 4.4 Series context | The six later patches address reply lists, SCTP
-state names, NAT attribute IDs, helper information, per-CPU statistics,
-and obsolete attributes. The first patch alone fixed the tested dump
-failure. [Series and
-review](https://lists.openwall.net/netdev/2026/09/10/161) |
-| 4.5 Stable discussion | The canonical stable archive query returned
-HTTP 403. A public-inbox mirror returned no matches for either the exact
-subject or the encoder plus attribute-set names. I found no stable-
-specific rationale in the retrieved material. Archive coverage is
-unverified. |
+## Phase 3: Git history
 
-### Phase 5 — Code semantics and reachability
+- **Step 3.1:** `git blame` shows that the doc lines 75-77 and the
+  driver gate at `drivers/hwmon/asus_wmi_sensors.c:630` (`if
+  (sensor_data->wmi.sensor_count <= 0 || version < 2)`) both come from
+  548820e21ce10 ("hwmon: (asus_wmi_sensors) Support X370 Asus WMI.",
+  2021-11-16). That commit landed in the v5.17 merge window.
+  - Record: the contradictory text has been present since the driver was
+    added, and it is in this tree.
+- **Step 3.2:**
+  - Record: there is no Fixes: tag. The text effectively originates in
+    548820e21ce10, which is in this tree.
+- **Step 3.3:** The only commit touching this doc file in this tree is
+  548820e21ce10.
+  - Record: no prerequisites, standalone v2 patch.
+- **Step 3.4:**
+  - Record: the author is a contributor, not the maintainer. The
+    maintainer suggested and applied the change.
+- **Step 3.5:** The context lines in this tree match the diff exactly.
+  - Record: no dependencies.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The diff modifies YAML only. The relevant functions
-are the producer `ctnetlink_dump_timestamp()` and the consumers
-`YnlFamily._decode()` and `NlAttr.as_scalar()`. |
-| 5.2 Callers | The encoder has three direct callers in this tree:
-`ctnetlink_dump_extinfo()` for extended replies,
-`ctnetlink_conntrack_event()` on the destroy-event path, and
-`__ctnetlink_glue_build()`. The demonstrated failure is on the ordinary
-`get` dump path. [Encoder and callers](/home/sasha/linux-
-cve/net/netfilter/nf_conntrack_netlink.c:555) |
-| 5.3 Callees | The encoder calls `nf_conn_tstamp_find()`, skips the
-attribute when the extension is absent, and otherwise uses
-`nla_nest_start()`, `nla_put_be64()`, and `nla_nest_end()`. In YNL, the
-`nest` branch recursively decodes children, the `pad` branch skips
-padding, and `as_scalar()` requires an exact-size buffer. [YNL decoding
-branches](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:1045) |
-| 5.4 Reachability | A userspace `get` dump reaches
-`ctnetlink_get_conntrack()` → `ctnetlink_dump_table()` →
-`ctnetlink_fill_info()` with extended information enabled →
-`ctnetlink_dump_extinfo()` → `ctnetlink_dump_timestamp()`. The CLI calls
-`ynl.dump()` before printing its result, so an exception prevents output
-of previously decoded entries too. [Dump handler](/home/sasha/linux-
-cve/net/netfilter/nf_conntrack_netlink.c:1668) ·
-[CLI](/home/sasha/linux-cve/tools/net/ynl/pyynl/cli.py:314) |
-| 5.5 Similar patterns | `counter-attrs` already models nested big-
-endian 64-bit values with a padding attribute, matching
-`dump_counters()`. The separately named `CTA_TIMESTAMP_EVENT` is emitted
-directly as a scalar and its declaration remains correct. [Counter
-specification](/home/sasha/linux-
-cve/Documentation/netlink/specs/conntrack.yaml:106) · [Event timestamp
-encoder](/home/sasha/linux-cve/net/netfilter/nf_conntrack_netlink.c:387)
-|
+## Phase 4: Mailing list
 
-### Phase 6 — Local applicability
+- **Step 4.1:** I fetched the thread with `lei q -t
+  m:20261016163509.249020-1-heyheyco@gmail.com`. It holds three
+  messages: the [PATCH v2], a Sashiko bot review ("found no issues") and
+  Guenter's "Applied."
+  - Record: v2 was applied. There were no objections and no stable
+    nomination.
+- **Step 4.2:** Cc'd were Ed Brindley and Denis Pauk (the driver
+  authors), Corbet, Shuah, Randy Dunlap, linux-hwmon, linux-doc and
+  LKML.
+  - Record: the right people were Cc'd.
+- **Step 4.3:**
+  - Record: there is no bug report. The change came out of a maintainer
+    discussion.
+- **Step 4.4:**
+  - Record: standalone, not part of a series.
+- **Step 4.5:**
+  - Record: I did not search the stable list. The patch-id lookup only
+    covered the submission thread.
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138e`. Its tracked YAML still declares `timestamp` as `u64`,
-and its tracked kernel source emits the nest. [Local
-declaration](/home/sasha/linux-
-cve/Documentation/netlink/specs/conntrack.yaml:460) |
-| 6.2 Backport difficulty | **Clean apply.** The local specification and
-the candidate’s parent specification have the identical Git blob
-`b1eb102ab8432`. `git apply --check --verbose` succeeded against the
-checkout. No adjustments are needed. |
-| 6.3 Equivalent fixes | The path-limited timestamp history search found
-no alternate fix. The old declaration and the failing test directly
-confirm that the problem persists in this checkout. |
+## Phase 5: Code semantic analysis
 
-### Phase 7 — Subsystem context
+- **Steps 5.1-5.4:**
+  - Record: not applicable, since no code changes. I read
+    `asus_wmi_probe()` only to confirm the commit message's claim: it
+    returns -ENODEV when `version < 2`. The claim is correct.
+- **Step 5.5:**
+  - Record: not applicable.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT** for Netfilter conntrack inspection
-through YNL. The affected deliverable is the machine-readable Netlink
-specification used by the client. |
-| 7.2 Activity | The last 20 path-limited commits under
-`Documentation/netlink/specs/` show active specification maintenance,
-including conntrack filter corrections. The corresponding Netfilter
-history also shows ongoing conntrack dump maintenance. Blame dates this
-particular defect to the original specification. |
+## Phase 6: Local tree cross-reference
 
-### Phase 8 — Impact and risk
+- **Step 6.1:** `git describe HEAD` gives v7.3.6. The paragraph exists
+  verbatim at lines 68-78, including "leave you computer".
+  - Record: the outdated text is present.
+- **Step 6.2:**
+  - Record: the context matches exactly, so the patch should apply
+    cleanly.
+- **Step 6.3:** A `git log --grep` on master for the subject found
+  nothing.
+  - Record: no earlier fix for this text is in the tree.
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected population | Users of the affected YNL specification who
-inspect a conntrack table containing entries with the timestamp
-extension. Flow timestamping is disabled by default. [Sysctl
-documentation](/home/sasha/linux-
-cve/Documentation/networking/nf_conntrack-sysctl.rst:159) |
-| 8.2 Trigger and privilege | Creating a timestamped entry requires
-`CONFIG_NF_CONNTRACK_TIMESTAMP` and timestamping enabled for its network
-namespace when the extension is attached. A dump containing such an
-entry triggers the failure deterministically. The live nfnetlink request
-requires `CAP_NET_ADMIN` in the user namespace governing the network
-namespace. [Extension allocation](/home/sasha/linux-
-cve/include/net/netfilter/nf_conntrack_timestamp.h:27) · [Receive
-permission check](/home/sasha/linux-cve/net/netfilter/nfnetlink.c:659) |
-| 8.3 Severity | **MEDIUM.** The caller loses the complete requested
-table dump, including entries decoded before the timestamped one. The
-observed failure is a Python exception. |
-| 8.4 Risk against benefit | The benefit is restoration of the full dump
-for affected users. Risk is very low: the patch corrects one schema
-attribute, and the decoder test passed both with and without timestamp
-data. |
+## Phase 7: Subsystem context
 
-### Phase 9 — Stable decision
+- **Step 7.1:**
+  - Record: Documentation for one hwmon driver (ASUS WMI sensors).
+    PERIPHERAL.
+- **Step 7.2:**
+  - Record: the file has had one commit since 2021, so it is a mature,
+    low-churn file.
 
-**9.1 Record:** Evidence for backporting includes the verified local
-mismatch, reproduced loss of the whole dump, successful candidate-only
-test, subsystem review, identical patch base, and clean application. The
-default-off setting limits exposure. A live dump from a running v7.3.6
-kernel, deployment prevalence, and exhaustive stable-list coverage were
-not verified.
+## Phase 8: Impact and risk
 
-**9.2 Record:** Assessment against the requested checklist and the
-[local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:9).
+- **Step 8.1:**
+  - Record: affects readers of this driver's documentation on ASUS
+    boards it supports.
+- **Step 8.2:**
+  - Record: nothing can trigger anything, because this is documentation.
+- **Step 8.3:** A user may hunt for a BIOS "method version ≥ 2" that
+  they already have.
+  - Record: the failure mode is misleading advice. Severity LOW.
+- **Step 8.4:**
+  - Record: small benefit (accurate docs), zero risk. The case rests on
+    the documentation-fix exception, not on bug severity.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | PASS | Child IDs, types, byte order,
-and padding match the encoder. Both specifications were schema-validated
-and compared through the local dump API. |
-| 2. Real user-visible bug | PASS | A valid timestamp nest raises the
-reported exception and aborts the request. |
-| 3. Important issue | PASS | Complete loss of a requested diagnostic
-dump is a concrete functional failure of medium severity. |
-| 4. Small and contained | PASS | One YAML file, +16/−2, two hunks. |
-| 5. No new features or APIs | PASS | The patch describes data the local
-kernel already emits. |
-| 6. Applies to this tree | PASS | Identical preimage and successful
-`git apply --check`. |
+## Phase 9: Synthesis
 
-**9.3 Record:** Documentation/specification correction with a directly
-tested userspace benefit.
+**For backporting:**
+- It corrects a factually wrong statement in the user-facing
+  documentation.
+- The wrong statement contradicts the driver's own probe check, which I
+  verified at line 630.
+- The maintainer suggested it.
+- It has zero runtime risk and applies cleanly to v7.3.6.
+- Documentation fixes are an explicit stable exception category.
 
-**9.4 Record:** The standalone patch restores timestamped conntrack
-dumps on v7.3.6 with no backport adjustment.
+**Against backporting:**
+- No functional bug, crash or user report.
+- The impact is cosmetic or advisory.
 
-### Verification
+**Unresolved:**
+- No stable-list discussion was checked.
+- The upstream SHA is not in the local master yet, so I could not run
+  `b4 dig` on the commit itself and used the message-id instead.
 
-- **Phase 1.** Checked the repository root, Makefile, `git describe
-  HEAD`, and exact-subject history. The matching project directory had
-  no memory index. Read the upstream commit body and all five trailers
-  from Git.
-- **Phase 2.** Inspected `git show --numstat -p`, both YAML hunks, the
-  UAPI enum, and the encoder. The standard diff is 36 lines including
-  headers and context.
-- **Phase 3.** Ran line-limited blame, inspected `23fc9311a526a`,
-  checked ancestry against release tags and `HEAD`, and read the v6.15
-  declaration. Reviewed path-limited file and author histories,
-  `MAINTAINERS`, candidate-parent blob IDs, and the diff of
-  `19be13c9c1e94`.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. The installed `b4`
-  requires `-w` and `-m` separately. Initial Lore requests
-  intermittently returned HTTP 503, but `b4` retrieved the matching
-  11-message thread. Read the series, replies, and Sashiko’s public
-  report. Checked the canonical stable archive and searched its mirror
-  by subject and underlying bug.
-- **Phase 5.** Semcode was unavailable. Searched the local source for
-  encoder callers and read the dump registration, extended-info path,
-  timestamp helpers, sibling encoders, CLI output path, and Python
-  attribute decoder.
-- **Phase 6.** Compared the local and parent blobs, checked tracked-file
-  state, searched path-limited history for an equivalent correction, and
-  dry-ran the exact patch successfully. The checkout was not modified.
-- **Phase 7.** Read the networking, YNL, and Netfilter maintainer
-  entries and the last 20 commits under both the specification and
-  Netfilter directories.
-- **Phase 8.** Checked the timestamp configuration, namespace setting,
-  extension allocation, stop assignment on deletion, and Netlink
-  capability check. Exercised the local public dump method with
-  synthetic two-entry multipart replies. The original schema passed the
-  no-timestamp control and failed all four timestamp cases. The
-  candidate passed all five, including start-only, start-plus-stop, and
-  padded variants, with exact values asserted.
-- **Phase 9.** Compared the results with the checked-out stable rules
-  and confirmed upstream ancestry. **Unverified:** a live v7.3.6 dump.
-  The running kernel differed from the checkout and the process lacked
-  effective `CAP_NET_ADMIN`; the behavioral test used a simulated socket
-  and the checkout’s actual decoder.
+**Stable rules checklist:**
+1. Obviously correct: PASS (a two-line text change, matching the code).
+2. Real issue: PASS, marginally. The documentation contradicts the code.
+3. Important: FAIL on severity, but the documentation exception covers
+   it.
+4. Small: PASS (+2/−3 lines).
+5. No new features: PASS.
+6. Applies to this tree: PASS (the context matches verbatim).
+
+**Exception category:** documentation fix (incorrect documentation plus
+a typo).
+
+**Decision.** The commit fixes documentation that gives advice the
+driver's own probe check makes pointless, plus a typo. It cannot cause a
+regression and applies cleanly to this tree. It is not an important
+functional fix, but the stable rules allow documentation corrections,
+and here the text is actually wrong rather than just stylistically weak.
+On balance it is acceptable for this tree.
+
+## Verification
+
+- [Phase 1] Parsed the tags. Suggested-by and SoB are from Guenter Roeck
+  (the maintainer). There are two Link: tags and no Reported-by or
+  Fixes.
+- [Phase 2] The diff is one .rst file, +2/−3 lines, inside the Known
+  Issues paragraph.
+- [Phase 3] `git blame`: doc lines 75-77 and the driver line 630 version
+  gate both come from 548820e21ce10 (2021-11-16). `git describe
+  --contains` places it in the v5.17 merge window.
+- [Phase 3] `git log -- Documentation/hwmon/asus_wmi_sensors.rst` lists
+  only 548820e21ce10, so there are no prerequisites.
+- [Phase 4] `lei q` on the patch message-id found three messages: [PATCH
+  v2], a Sashiko "no issues" review, and Guenter's "Applied." There were
+  no NAKs and no Cc: stable suggestion.
+- [Phase 5] I read `asus_wmi_probe()` (lines 620-636). It returns
+  -ENODEV with "version: %u ... is unsupported" when `version < 2`,
+  which confirms the commit message.
+- [Phase 6] `git describe HEAD` gives v7.3.6. Lines 68-78 of the doc
+  match the diff's pre-image exactly, including the "you computer" typo.
+- [Phase 6] The upstream commit is not found on the local master by
+  subject grep, so I could not run `b4 dig -c`.
+- UNVERIFIED: any stable-list discussion of this patch (not searched).
 
 **YES**
 
- Documentation/netlink/specs/conntrack.yaml | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ Documentation/hwmon/asus_wmi_sensors.rst | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/Documentation/netlink/specs/conntrack.yaml b/Documentation/netlink/specs/conntrack.yaml
-index b1eb102ab8432..2b7f16cc4133b 100644
---- a/Documentation/netlink/specs/conntrack.yaml
-+++ b/Documentation/netlink/specs/conntrack.yaml
-@@ -345,6 +345,20 @@ attribute-sets:
-       -
-         name: secctx-name
-         type: string
-+  -
-+    name: timestamp-attrs
-+    attributes:
-+      -
-+        name: start
-+        type: u64
-+        byte-order: big-endian
-+      -
-+        name: stop
-+        type: u64
-+        byte-order: big-endian
-+      -
-+        name: pad
-+        type: pad
-   -
-     name: synproxy-attrs
-     attributes:
-@@ -458,8 +472,8 @@ attribute-sets:
-         nested-attributes: secctx-attrs
-       -
-         name: timestamp
--        type: u64
--        byte-order: big-endian
-+        type: nest
-+        nested-attributes: timestamp-attrs
-       -
-         name: mark-mask
-         type: u32
+diff --git a/Documentation/hwmon/asus_wmi_sensors.rst b/Documentation/hwmon/asus_wmi_sensors.rst
+index 8f2096cf51837..741111c9d86c7 100644
+--- a/Documentation/hwmon/asus_wmi_sensors.rst
++++ b/Documentation/hwmon/asus_wmi_sensors.rst
+@@ -72,7 +72,6 @@ Known Issues:
+    X470 Pro seems particularly bad for this. The more frequently the WMI
+    interface is polled the greater the potential for this to happen. Until you
+    have subjected your computer to an extended soak test while polling the
+-   sensors frequently, don't leave you computer unattended. Upgrading to new
+-   BIOS version with method version greater than or equal to two should
+-   rectify the issue.
++   sensors frequently, don't leave your computer unattended. Upgrading to a
++   more recent BIOS version might help.
+  * A few boards report 12v voltages to be ~10v.
 -- 
 2.53.0
 
