@@ -1,63 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873723;
-	b=rRt7MG7aUNg6g9cXj0UhttSzE54yO93qIo0Hr64d3eX2UpVqeNSAoiWSOS8ysZxPeF8O
-	 XqzXC1b0VV0rxy+S/yE7x9FMF6TWlaBwYIG3Q7PwUECkZA9ldxbQkeY643Hykn7zbiOEY
-	 J4iJsFLnOO/hjWKmY24xDPYLtRBLyiieWPJjRusjIzPWqNkichGIqyNGDBBPpZMccmwDU
-	 naqUNRPbB0F4eTs9rzfeP3dEHM8j3CWVCaoo/qcEaU0ExG/u7W8KQFIPNBkUXHV2a6Yjx
-	 3HiCnAKY4fd8LS4vhi2jWxqhhl364c7BUbWr62rJfUcBpTtODEuB/ly7yHEJj2/7syQ==
+	t=1797873724;
+	b=rqHp/CijojePKYa7h4EAa+1Vx+bNkOV7ekUdChpFn6nkG7bM/6XW+6gRkxbJAreJWjVK
+	 7S911LvwJ/ZGTfgC/mlvNP59fvT/ysybvylgaUvTP1qtvxsRssSHAdcUgIes4VMlUwm2H
+	 ZJ3gbu08vLQeNsN+9ieY5+8ojer8pzxmdi4oeWoV76VihvhYEgll3jHp4lEkKkyokVk+t
+	 cED+PfM8oVW+9hGsPYGAHnR/YPC9cGjePH7Z5FKLJyrVl/yUFVe/zg6OWa0zaOUFU3Fb5
+	 JAJvpNOMlotnZ0pLCy9LDCq/VU0OEhwUDG+WCShIJIUY70lmIf1BHAD7BqqgSbQqTGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873723;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873724;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=F69pPnR9HsqF8lzUpsLKaxJTIxt6O3BVCQ/RVtYVCeo=;
-	b=ysDGZS/+XWRn0POx4+UfH3dt/cWtkNcTSmpC+WNqpaBUfzPWeDE58mkBN5G9QZMLpyK2
-	 N+KQ59m/m2yMIt6E7QfWXoEbS5QINvlM33udj3nViQRhefeW6kSloPN8k2FHkWKpD1GKC
-	 SLCfCLpsMPAsn0HKffdoG2l2ejoUz6f5yC6CbBSZJXZViDwwLUUxPR4a1vMWouRfGmImr
-	 HRNrCT+iYxm6JlhA7XZREcnswMNAOgNGGUrJ7h2H27NLZCTEV/gFPxixy0L5fOTxj0/5G
-	 RPU7DgpREnha4zELTsucegkVnJzQdKFsB2vstLizZCGPD7USux4gd4sJc30zzcB6RTg==
+	bh=TkaEqCEl49eCKN+NtNU6Cf2vs3cKfCfRfGRa9a8WmZs=;
+	b=w8D4E4G4HjWriMbyXVpqYyHv7Nbtt5YpmEFi01K8eLcy1mpQ99bPyO2ybFZ3YYQWIKti
+	 XwrMerQ7HmxHCieDmeLqGkG7c9vtIQpo2NuKUph2udXktYUC3IJCryCg8O0jFoBoXNgZx
+	 /2nu6iD3RhyCJntSMcqn/h9s7aug7+eJ6+hJN9ynTaVKHBshfFNtbFU+pWR0+jDLdTob/
+	 J2HR1FFMF9K2tCfXWHrx1ulPE+kdqRQmbprP6b0nVlEgLwkvnXyCdrMj/HVVZvN2pZ+As
+	 ju7QoS8E5qGX6+r+WfU7Fdby5Xg4TFSFHJ+WQODrshhMRx/Vz7khGaqE/4avVQKe/iA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M4G8JGkw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwHQKoXS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68B69606A60F;
-	Mon, 21 Dec 2026 17:22:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBB7A606A636;
+	Mon, 21 Dec 2026 17:22:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M4G8JGkw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE3DF1F000DA;
-	Mon, 21 Dec 2026 17:22:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwHQKoXS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA6EE1F000D9;
+	Mon, 21 Dec 2026 17:22:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873723;
-	bh=F69pPnR9HsqF8lzUpsLKaxJTIxt6O3BVCQ/RVtYVCeo=;
+	s=k20260515; t=1797873724;
+	bh=TkaEqCEl49eCKN+NtNU6Cf2vs3cKfCfRfGRa9a8WmZs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=M4G8JGkwXzDdTpSpFLywnDav6P13L9HlP6Fjlz9N2pemwf+UsPL+74wOEubDE0+A9
-	 TNUm6vYDzXqsItPiRy88Vkw+E+oc3GrovLou1UbMchCe3snNktphCl734oy6DU2O9/
-	 dGE34fjkC9vBEaf5iJbOBhR6u96WU3TDAhnZMTshF88djgxkey9Khfm0asgkNIVbel
-	 6yqj7t0DmjI7gz+BtvJD3OOTVQY0LCn0uuVQMmrKIgkd0HEj4LlnWekKMC+/GVyRdH
-	 mnZIjU/G3ZAdZZ+QpMQ/0ZJaP3YwGvZzWD0/gVTKPOMyf3vZbIoAWSnuRAbpaEYtd6
-	 YeTDJr82CQr3A==
+	b=dwHQKoXS4qUqtHbCdHpbUAX2sa05gsjK0vQCsLdKFpZWtISFLuUqNNJ5woXDKBQYA
+	 DDia0R2Zv9WRp0gq7Jg9OUYfKLD1VRgZsgfKtCdJJxC/Moi1MY0iej0hgwAtOM4ijV
+	 2cPfO7PiD9NP8IuCy+By12Ry5JII/jJZ+92ame7aq5Q/qtBex0Kt1oXsftDiBpKlyP
+	 GreEr+gyWuO0Os9T71b/X5nf3ICGzC3ikAVnL9af8gw8Bw1owz9xE4IioNCDchUv6A
+	 eHXIfflUwC2Lkqz79Q6hNV+j9LaVUWMPN6W0DOrN5Ec4PVNm9PIB0raHDsWpi0Mht6
+	 2sHnxj1bJuVtQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shahar Tzarfati <shahar.tzarfati@intel.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+Cc: Felipe Pesce <coding@fpesce.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] wifi: iwlwifi: validate TLV length before reading fields
-Date: Mon, 21 Dec 2026 11:53:21 -0500
-Message-ID: <20261221171316.1184659-286-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] ALSA: hda/cirrus: Control SPDIF out pin on MacBookPro 11,1
+Date: Mon, 21 Dec 2026 11:53:22 -0500
+Message-ID: <20261221171316.1184659-287-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,359 +71,339 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shahar Tzarfati <shahar.tzarfati@intel.com>
+From: Felipe Pesce <coding@fpesce.com>
 
-[ Upstream commit ef292778d590e9db4a4620175221786f84d6c34c ]
+[ Upstream commit 94d2c57e3997b94fd3fc9a755fdc6b914c1f2cae ]
 
-The INI/Yoyo debug TLVs are parsed from an untrusted firmware-debug
-file. The dispatcher only guarantees that the
-TLV length covers the 8-byte common header, yet several per-type
-handlers dereferenced fields located beyond that header before
-checking the TLV length.
+The MacBookPro 11,1 (CS4208, codec SSID 0x106b5d00) has the same
+combo headphone / mini-TOSLINK jack as the MacBookPro 11,2, but is
+missing from cs4208_mac_fixup_tbl, so it only gets the default GPIO0
+fixup. As a result the "IEC958 Playback Switch" does not touch the
+SPDIF pin (0x21), whose pin control stays at PIN_OUT, and the red
+optical light in the jack turns on whenever the codec is powered up,
+even with no optical cable plugged in.
 
-Add the missing minimum-length check in iwl_dbg_tlv_config_set() so
-the short TLV is rejected before it is stored, and move the field
-reads in the other handlers to after their existing length checks so
-no field is dereferenced before the buffer is known to be large
-enough.
+Apply the CS4208_MBP11 fixup to this model as well. Tested with
+model=mbp11 on a MacBookPro11,1: turning off the IEC958 switch now
+clears the pin control and the light stays off across runtime
+suspend/resume, while analog headphone, speaker and mic are
+unaffected.
 
-Signed-off-by: Shahar Tzarfati <shahar.tzarfati@intel.com>
-Assisted-by: GitHub-Copilot:claude-opus-4-8
-Link: https://patch.msgid.link/20260921233730.6127e849e40a.If963f766dbe29cbb8c226e163ab678be97240730@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Signed-off-by: Felipe Pesce <coding@fpesce.com>
+Link: https://patch.msgid.link/20261126-macbookpro11-1-spdif-v1-1-8316370457f8@fpesce.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# wifi: iwlwifi: validate TLV length before reading fields (upstream
-ef292778d590e): backport review for v7.3.6
+This is a one-line hardware quirk for the MacBookPro 11,1 CS4208 codec.
+The 7.3.6 tree already has the SPDIF pin-control fixup and simply never
+matches this machine, so the optical jack stays forced on.
 
-The local tree is **v7.3.6**. The upstream commit is ef292778d590e,
-first in v7.4-rc1. `iwl-dbg-tlv.c` here is the same blob (11763dec77eca)
-as the patch's parent, and `git apply --check` succeeds. Recommendation:
-backport. The `iwl_dbg_tlv_config_set()` part fixes a real heap out-of-
-bounds read and a near-unbounded register-write loop that a malformed
-debug TLV can trigger.
+## Phase 1: Commit message forensics
 
-## Phase 1: Commit message
+**Step 1.1:** Record: [ALSA hda/cirrus] [Control] [Add the existing
+CS4208 MacBookPro 11 SPDIF fixup for MacBookPro 11,1, codec SSID
+0x106b5d00.]
 
-- **1.1 Subject.** Subsystem is `wifi: iwlwifi:` (the debug TLV parser).
-  The verb is "validate", so it adds a missing safety check.
-- **1.2 Tags.**
-  - Author SoB: Shahar Tzarfati (Intel).
-  - Committer SoB: Miri Korenblit (iwlwifi maintainer).
-  - `Assisted-by: GitHub-Copilot:claude-opus-4-8`.
-  - `Link:` to patch.msgid.link.
-  - There are no Reported-by, Tested-by, Reviewed-by, Fixes or Cc:
-    stable tags.
-- **1.3 Body.** Debug TLVs come from an untrusted file. The dispatcher
-  only guarantees the 8-byte common header, but per-type handlers read
-  fields past it before checking the length. The patch adds the missing
-  length check in `iwl_dbg_tlv_config_set()` and moves field reads after
-  the existing checks in the other handlers.
-- **1.4 Hidden fix?** It is an explicit input-validation fix. The
-  changelog plays down the config-set consequence, which turns out to be
-  the serious part (see 2.3).
+**Step 1.2:** Record:
+- Author: Felipe Pesce <coding@fpesce.com>
+- Signed-off-by: Felipe Pesce; Takashi Iwai <tiwai@suse.de> (HDA
+  maintainer, applied the patch)
+- Link: https://patch.msgid.link/20261126-macbookpro11-1-spdif-v1-1-
+  8316370457f8@fpesce.com
+- No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Acked-by:, or Cc:
+  stable tag. Absence of those tags is expected for this review.
+- The lore copy of the submission (below the `---` cut) says the SSID
+  was read from `/sys/class/sound/hwC1D0/subsystem_id` on a
+  MacBookPro11,1 running Debian 6.12. That note is not in the committed
+  message.
+
+**Step 1.3:** Record: MacBookPro 11,1 has the same combo headphone /
+mini-TOSLINK jack as MacBookPro 11,2 but is missing from
+`cs4208_mac_fixup_tbl`, so it only gets the default GPIO0 fixup. Pin
+0x21 stays at `PIN_OUT`. The IEC958 Playback Switch does not touch that
+pin, and the red optical light turns on whenever the codec is powered,
+with no optical cable plugged in. The author tested `model=mbp11` on a
+MacBookPro11,1: the switch clears the pin, the light stays off across
+runtime suspend/resume, and analog headphone, speaker, and mic still
+work. No kernel version range is claimed in the committed text.
+
+**Step 1.4:** Record: This is a direct bug fix, not a hidden cleanup. It
+assigns an existing fixup to a model the table skipped.
 
 ## Phase 2: Diff analysis
 
-**2.1 Scope.** One file, +24/−10, four functions:
-`iwl_dbg_tlv_alloc_hcmd`, `iwl_dbg_tlv_alloc_region`,
-`iwl_dbg_tlv_alloc_trigger` and `iwl_dbg_tlv_config_set`. It is a
-surgical single-file change.
+**Step 2.1:** Record: `sound/hda/codecs/cirrus/cs420x.c`, +1/−0. One new
+`SND_PCI_QUIRK` line in `cs4208_mac_fixup_tbl`. No function body
+changes. Single-file, surgical.
 
-**2.2 Hunks.**
-- **hcmd, region, trigger:** the field reads (`time_point`, `id`,
-  `type`, `reset_fw`) move from before the existing `tlv->length` check
-  to after it. Logic is otherwise identical, including the region id
-  masking by `hdr.version`, which is inside the 8-byte header.
-- **config_set:** there was no length check at all. It now rejects TLVs
-  with `length < sizeof(struct iwl_fw_ini_conf_set_tlv)` (20 bytes:
-  header 8 + time_point + set_type + addr_offset).
+**Step 2.2:** Record: Before, Apple CS4208 codecs whose codec SSID is
+0x106b5d00 miss every entry in `cs4208_mac_fixup_tbl`.
+`cs4208_fixup_mac()` then falls through to `CS4208_GPIO0`. After, that
+SSID selects `CS4208_MBP11`, which runs `cs4208_fixup_spdif_switch()`
+and then chains to the same `CS4208_GPIO0` fixup. The new path is codec
+probe / control build on that one machine.
 
-**2.3 Bug mechanism.**
-- **hcmd, region, trigger:** a read of a few bytes past the TLV payload,
-  whose value is thrown away because the length check then rejects the
-  TLV. This only matters if the TLV is the last one in the firmware
-  buffer, and then mostly as KASAN noise.
-- **config_set is a real bug.** A conf-set TLV of 8 to 19 bytes with a
-  valid time point and type is stored by `iwl_dbg_tlv_add()`, which
-  allocates exactly `len` payload bytes. Later,
-  `iwl_dbg_tlv_apply_config()` (iwl-dbg-tlv.c:874) computes `len =
-  (le32_to_cpu(node->tlv.length) - sizeof(*config_list)) / 8` in u32.
-  - For a 16-byte TLV this underflows to about 0x1FFFFFFF iterations.
-  - Each iteration reads `addr_val[count]` beyond the heap node and
-    writes the values through `iwl_trans_write_prph()`,
-    `iwl_trans_write_mem32()` or `iwl_write32()`.
-  - In the PERIPHERY_MAC case the loop runs with NIC access held.
-  - It also reads `addr_offset` out of bounds.
-  - The result is a heap OOB read that runs off the slab, giving an oops
-    or lockup, plus garbage writes to device registers.
+**Step 2.3:** Record: [Hardware quirk] `CS4208_MBP11` replaces the
+IEC958 Playback Switch put callback with `cs4208_spdif_sw_put()`, which
+sets digital-out pin 0 (`spec->gen.autocfg.dig_out_pins[0]`, pin 0x21 on
+this codec) to `PIN_OUT` or 0. Without the hook the pin control stays
+`PIN_OUT`, so the optical transmitter stays enabled. The same hook has
+been used for MacBookPro 11,2 since 2013 (`0c52db8cca7b0`, "ALSA: hda -
+Control SPDIF out pin on MacBookPro 11,2").
 
-**2.4 Quality.** The fix is obviously correct. Well-formed TLVs are
-never rejected:
-- `apply_config` already assumes `length >= 20`, so any shipped firmware
-  with a shorter conf-set TLV would already crash today.
-- Moving reads after the checks cannot change behaviour for valid input.
-
-Regression risk is negligible.
+**Step 2.4:** Record: The change is obviously correct.
+`SND_PCI_QUIRK(0x106b, 0x5d00, ...)` matches subvendor/subdevice with
+mask `0xffff` (`include/sound/core.h`). It is consulted only from
+`cs4208_fixup_mac()` after the Apple vendor match. Other machines keep
+their current entries. `CS4208_MBP11` chains to `CS4208_GPIO0`, which is
+the fallback this model already uses, so GPIO EAPD setup does not
+change. `cs4208_fixup_spdif_switch()` returns without touching the mixer
+if there is no digital-out pin or no IEC958 control. Regression risk is
+low and confined to this SSID.
 
 ## Phase 3: Git history
 
-- **3.1 Blame.** `iwl_dbg_tlv_config_set()` and
-  `iwl_dbg_tlv_apply_config()` came from f21baf244112e6 (Mukesh
-  Sisodiya, 2021-10) and 1a5daead217c4b (2021-10). The
-  hcmd/region/trigger ordering dates back to a9248de42464e5 (2019-07).
-  All of it is present in this tree.
-- **3.2 Fixes tag.** None; the buggy code is from 2021, so it is in this
-  tree.
-- **3.3 File history.** Since v7.3 upstream touched this file with:
-  - ef292778d590e (this commit)
-  - 5450e8b28cb4b ("dbg: validate dram_alloc_id from debug TLV")
-  - 1f602dd4678ab ("Don't allocate a DRAM buffer with an invalid ID")
-  - 80f864fa6fa79 and 27a4816f37ce9 (refactors)
+**Step 3.1:** Record: The SPDIF switch hook and the MacBookPro 11,2
+entry were introduced by `0c52db8cca7b0` (Takashi Iwai, 2013-11-11) in
+`sound/pci/hda/patch_cirrus.c`. That behavior is in this tree. The
+missing 11,1 row is the original gap, not a recent regression.
 
-  The siblings are independent hardening; 5450e8b28cb4b sits on top of
-this one but is not needed by it. Earlier hardening already in the tree:
-856ab29632c50 ("bound aligned TLV walk length") and 9318bc0c41b24
-("guard against division by zero…").
-- **3.4 Author.** Intel iwlwifi developer with several recent input-
-  validation fixes (e.g. 56fe437aef2dc, a31b0e535fd11, 9d7657aae8c15).
-  Applied by the subsystem maintainer.
-- **3.5 Dependencies.** None. The patch only uses existing struct fields
-  and applies to the identical blob.
+**Step 3.2:** Record: No Fixes: tag. Not applicable. The mechanism being
+reused is the 2013 MacBookPro 11,2 fix, which cites bugzilla 64401 for
+that model.
+
+**Step 3.3:** Record: Recent commits on this file are other machine
+quirks (MacBookAir 7,2, iMac 16,1, MacPro 6,1), a GPIO helper cleanup,
+and the cs420x/cs421x split. None of them add 0x5d00. This patch is
+standalone, not "patch X/Y". `git log v7.3.6..HEAD --
+sound/hda/codecs/cirrus/cs420x.c` shows this change as the only delta to
+the file since Linux 7.3.6.
+
+**Step 3.4:** Record: Felipe Pesce has this one ALSA change. Takashi
+Iwai, the HDA maintainer, committed the upstream patch the day after it
+was posted.
+
+**Step 3.5:** Record: No prerequisite commit.
+`v7.3.6:sound/hda/codecs/cirrus/cs420x.c` already contains
+`CS4208_MBP11`, `cs4208_fixup_spdif_switch()`, `cs4208_spdif_sw_put()`,
+and `cs4208_mac_fixup_tbl`. The new line inserts directly above the
+existing 0x5e00 MacBookPro 11,2 entry. It applies standalone.
 
 ## Phase 4: Mailing list
 
-- **4.1 Submission.** `b4 dig` found it as `[PATCH iwlwifi-next 07/15]`
-  in the "wifi: iwlwifi: updates - 2026-09-21" batch. That batch is
-  unrelated patches, not a dependent series. Only v1 exists, and the
-  applied version matches it.
-- **4.2 Recipients.** To the maintainer (Miri), Cc linux-wireless.
-- **4.3 Bug report.** None; the problem was found by code inspection.
-- **4.4 Related patches.** Patches 06, 08, 10 and 11 in the same batch
-  are other independent validation fixes. Patch 07 stands alone.
-- **4.5 Discussion.** The saved thread had 16 messages (cover plus 15
-  patches) and no replies. A lei search for the subject turned up only
-  that thread, with no stable discussion.
+**Step 4.1:** Record: `b4 dig -c 94d2c57e3997` matched a single
+revision: https://patch.msgid.link/20261126-macbookpro11-1-spdif-v1-1-
+8316370457f8@fpesce.com (2026-11-26, v1 only). Takashi Iwai replied on
+2026-11-27: "Applied now. Thanks." (https://lore.kernel.org/linux-
+sound/87cxrqmb5z.wl-tiwai@suse.de/). No NAK, no requested changes, no
+stable nomination in the thread.
 
-## Phase 5: Code semantics
+**Step 4.2:** Record: Recipients were Takashi Iwai, Jaroslav Kysela,
+linux-sound, and linux-kernel. The HDA maintainer applied it.
 
-- **5.1 Functions.** The four handlers above, plus the consumer
-  `iwl_dbg_tlv_apply_config()`.
-- **5.2 Callers.** Handlers are reached through the `dbg_tlv_alloc[]`
-  table from `iwl_dbg_tlv_alloc()`, which has two callers:
-  - `iwl-drv.c:1399` parses TLVs from the main `.ucode` file when
-    `enable_ini` is set. `enable_ini` defaults to `ENABLE_INI`, i.e. on.
-  - `iwl_dbg_tlv_parse_bin()` parses the optional `iwl-debug-yoyo.bin`.
-- **5.3 Consumer.** `apply_config` runs from `_iwl_dbg_tlv_time_point()`
-  (iwl-dbg-tlv.c:1392–1415), which is fired automatically during
-  firmware bring-up time points.
-- **5.4 Reachability.** Triggered by a malformed firmware or debug file
-  in the firmware search path. That needs root, not an unprivileged
-  user. Once present, it fires on every device start.
-- **5.5 Similar patterns.**
-  `IWL_FW_INI_CONFIG_SET_TYPE_PERIPH_SCRATCH_HWM` reads `addr_val[0]`
-  even when the TLV is exactly 20 bytes. This patch leaves that alone;
-  it is a minor 4–8 byte over-read.
+**Step 4.3:** Record: There is no separate bugzilla or syzbot report for
+11,1. The report is the patch itself, with a hardware test on a
+MacBookPro11,1. Severity is a stuck SPDIF pin and a red optical LED that
+turns on with the codec, including across runtime suspend/resume until
+the switch is hooked.
 
-## Phase 6: Local tree
+**Step 4.4:** Record: One patch, not a series. No dependent patches.
 
-- **6.1** All the buggy code is present in v7.3.6.
-- **6.2** The patch applies cleanly (identical blob, `git apply --check`
-  OK).
-- **6.3** No equivalent fix is in this tree.
+**Step 4.5:** Record: A stable-lore search for this 11,1 patch returned
+no thread. The same class of fix was backported before: "ALSA: hda -
+Apply SPDIF pin ctl to MacBookPro 12,1" was added to the 3.14, 4.1, and
+4.2 stable trees in 2015. That is the same `CS4208_MBP11` table entry
+for another model that had been left out.
 
-## Phase 7: Subsystem
+## Phase 5: Code semantic analysis
 
-- **7.1** iwlwifi is IMPORTANT: it is the most common laptop Wi-Fi
-  driver.
-- **7.2** It is actively developed, with steady recent firmware-input
-  hardening.
+**Step 5.1:** Record: No function is modified. The data change is
+`cs4208_mac_fixup_tbl`. The behavior it selects is `cs4208_fixup_mac()`
+→ `cs4208_fixup_spdif_switch()` → `cs4208_spdif_sw_put()`, chained to
+`cs4208_fixup_gpio0()`.
+
+**Step 5.2:** Record: `cs4208_probe()` calls `snd_hda_pick_fixup()` with
+`cs4208_fixup_tbl`. Apple vendor 0x106b selects `CS4208_MAC_AUTO`, whose
+function is `cs4208_fixup_mac()`, which matches `cs4208_mac_fixup_tbl`.
+`cs4208_probe()` is called from `cs_codec_probe()` when the vendor nid
+is `CS4208_VENDOR_NID` (codec id 0x10134208). The driver is bound with
+`module_hda_codec_driver()`. This runs at HDA codec probe, which is the
+normal path when this laptop's audio device is present.
+
+**Step 5.3:** Record: The selected put callback calls
+`snd_hda_set_pin_ctl_cache()` on the first digital-out pin, then the
+original IEC958 put. The build-time hook uses
+`snd_hda_find_mixer_ctl(codec, "IEC958 Playback Switch")` and bails out
+if the control or the pin is missing.
+
+**Step 5.4:** Record: Reachable when a CS4208 with codec SSID
+0x106b:0x5d00 is probed, and again when userspace toggles IEC958
+Playback Switch. Not a universal syscall path. It is the normal audio
+path on that laptop.
+
+**Step 5.5:** Record: The same `CS4208_MBP11` value is already used for
+MacBookPro 11,2 (0x5e00), MacBookPro 12,1 (0x7b00), and iMac 16,1
+(0x7f00). This adds the missing sibling. No second copy of this SSID
+exists elsewhere under `sound/`.
+
+## Phase 6: This tree
+
+**Step 6.1:** Record: This checkout is Linux 7.3.6 (`Makefile`
+VERSION/PATCHLEVEL/SUBLEVEL; `git describe HEAD` is
+`v7.3.6-9106-gd1461b6bd0c5b`). In
+`v7.3.6:sound/hda/codecs/cirrus/cs420x.c`, `cs4208_mac_fixup_tbl` has
+MacBookPro 11,2 and does not have 0x5d00. `git grep 0x5d00 v7.3.6 --
+sound/hda/codecs/cirrus/cs420x.c` finds nothing. The bug is present. The
+fixup it depends on has been in-tree since 2013. Upstream `94d2c57e3997`
+is not an ancestor of `v7.3.6` or of `HEAD`.
+
+**Step 6.2:** Record: Clean apply. The 7.3.6 table has the same
+surrounding entries (0x5e00 immediately below the insertion point). One
+line, no context drift in the functions the entry calls.
+
+**Step 6.3:** Record: No other fix for SSID 0x106b5d00 is in v7.3.6. The
+file's only change after the 7.3.6 tag is this quirk line.
+
+## Phase 7: Subsystem context
+
+**Step 7.1:** Record: [ALSA HDA, Cirrus CS420x codec driver] [PERIPHERAL
+to IMPORTANT]. It is a specific codec driver, but it is the built-in
+audio device on these Macs, and stable has historically taken this exact
+quirk class.
+
+**Step 7.2:** Record: The Cirrus HDA directory is still receiving
+machine-specific fixes (jack detect, Mac quirks). The CS4208 Mac table
+is mature; the 11,1 gap has sat next to the 11,2 entry since the fixup
+was added.
 
 ## Phase 8: Impact and risk
 
-- **8.1 Who is affected:** every iwlwifi user with family > 8000. Debug
-  TLVs in the main `.ucode` are parsed by default.
-- **8.2 Trigger:** a malformed or crafted firmware or debug file. It
-  needs root to install, and is unlikely with official linux-firmware.
-- **8.3 Failure:** heap OOB read leading to an oops, a long loop holding
-  NIC access, and arbitrary register writes. Severity is HIGH for
-  robustness; security impact is limited by the root precondition.
-- **8.4 Balance:** benefit is moderate (it closes a crash and memory-
-  corruption path from malformed firmware input). Risk is very low (24
-  lines, reordering plus one bounds check that valid TLVs always pass).
+**Step 8.1:** Record: Platform-specific. Users of MacBookPro 11,1 with
+the CS4208 codec SSID 0x106b5d00. Every other machine's quirk id is
+unchanged.
+
+**Step 8.2:** Record: Triggers whenever that codec is powered up
+(optical transmitter left enabled) and whenever the user toggles IEC958
+Playback Switch (control has no effect on pin 0x21). Ordinary laptop
+use, not a race and not limited to an error path. An unprivileged user
+with access to the sound device can toggle the control; they cannot
+currently turn the pin off.
+
+**Step 8.3:** Record: Failure mode is wrong audio-jack behavior: SPDIF
+pin stuck at `PIN_OUT`, red optical light on with no cable, IEC958
+switch ineffective, including across runtime suspend/resume. Not a
+panic, data corruption, or privilege escalation. Severity is MEDIUM as a
+functional hardware bug. Local `Documentation/process/stable-kernel-
+rules.rst` lists a hardware quirk alongside oops, hang, corruption, and
+security issues as a stable-worthy bug.
+
+**Step 8.4:** Record: Benefit is real for owners of this machine and
+matches prior stable backports of the same fixup. Risk is very low: one
+table line, existing callback, same GPIO chain the machine already uses,
+maintainer-applied, tested on the hardware. Benefit outweighs risk.
 
 ## Phase 9: Synthesis
 
-**Evidence for:**
-- A concrete u32 underflow leading to an out-of-bounds heap walk and
-  device writes.
-- Tiny, obviously correct and self-contained.
-- Applies cleanly.
-- The code has existed since 2021.
-- Applied by the maintainer, and it matches the earlier dbg-tlv
-  hardening already in this tree.
+**Step 9.1:** For: real, hardware-tested jack bug; one line; reuses a
+fixup that has been in stable trees for the sibling models; HDA
+maintainer applied v1 with no comments; 7.3.6 has the infrastructure and
+lacks the SSID; historical stable backports of "apply SPDIF pin ctl" to
+another Mac. Against: narrow user population, no crash or security
+impact, no separate multi-user bug tracker entry. Unresolved: no second
+independent source in-tree for the 0x106b5d00 ↔ MacBookPro11,1 mapping
+beyond the author's sysfs/DMI reading and on-device test. That report is
+specific and was enough for the maintainer to apply it.
 
-**Evidence against:**
-- Needs a root-supplied malformed file.
-- No user report.
-- No public review discussion.
+**Step 9.2:**
+1. Obviously correct and tested? PASS. One existing quirk id; author
+   tested on the laptop; Takashi Iwai applied it.
+2. Fixes a real bug that affects users? PASS. SPDIF pin and optical LED
+   are wrong on this model.
+3. Important issue? PASS as a hardware quirk (the stable rules name that
+   category explicitly). Severity of the symptom itself is MEDIUM, not a
+   crash.
+4. Small and contained? PASS. +1 line in one table.
+5. No new features or APIs? PASS. No new control, model name, or ioctl.
+   It selects an existing fixup.
+6. Can apply to this tree? PASS. v7.3.6 has `cs4208_mac_fixup_tbl` and
+   `CS4208_MBP11` and does not have 0x5d00.
 
-**Unresolved:**
-- Whether any shipped firmware contains a conf-set TLV shorter than 20
-  bytes. This is very unlikely, since current code would already
-  misbehave on one.
+**Step 9.3:** Record: Audio codec hardware quirk. Same category as the
+existing `SND_PCI_QUIRK` rows in this table.
 
-**Stable rules:**
+**Step 9.4:** The MacBookPro 11,1 gap is still in this 7.3.6 tree, the
+fix is the same one-line table entry stable has taken for the other
+CS4208 Macs, and it does not depend on anything this tree lacks.
 
-| # | Criterion | Result |
-|---|---|---|
-| 1 | Obviously correct | PASS (verified by reading) |
-| 2 | Real bug | PASS (underflow in `apply_config`) |
-| 3 | Important | PASS (OOB read/oops and arbitrary register writes on
-malformed input) |
-| 4 | Small | PASS (+24/−10, one file) |
-| 5 | No new features | PASS |
-| 6 | Applies | PASS |
-
-**Exception category:** none. This is a plain bug fix.
-
-## Verification
-
-- [Phase 1] Ran `git show ef292778d590e` on origin/master: tags as
-  listed. `git describe --contains` gives next-20261014; `merge-base
-  --is-ancestor` puts it in v7.4-rc1.
-- [Phase 2] Read the local handlers (iwl-dbg-tlv.c:166–311): they are
-  identical to the pre-patch code. Struct layouts in `fw/api/dbg-tlv.h`
-  confirm `iwl_fw_ini_conf_set_tlv` = 8 + 12 = 20 bytes.
-- [Phase 2] Read `iwl_dbg_tlv_apply_config()` (iwl-dbg-tlv.c:866–960):
-  confirmed the unsigned `len` underflow and the per-iteration writes
-  through prph, mem32 and CSR.
-- [Phase 2] Read `iwl_dbg_tlv_add()`: the node payload is exactly
-  `tlv->length` bytes.
-- [Phase 3] Ran `git blame`: f21baf244112e6 and 1a5daead217c4b (2021)
-  for config set, a9248de42464e5 (2019) for the other handlers.
-- [Phase 3] Ran `git log v7.3..origin/master` on the file: sibling fixes
-  listed, none needed as prerequisites.
-- [Phase 3] Author history via `git log --author`.
-- [Phase 4] `b4 dig -a`: single v1, patch 07/15 of an iwlwifi-next
-  batch. Saved mbox: 16 messages, no replies, no stable Cc. A lei search
-  for the subject returned only that thread.
-- [Phase 5] Callers via `git grep`: `iwl-drv.c:1399` (gated on
-  `enable_ini`, default `ENABLE_INI`) and `iwl_dbg_tlv_parse_bin()`. The
-  `apply_config` call sites are in `_iwl_dbg_tlv_time_point()`.
-- [Phase 5] The `iwl-drv.c` TLV walker bounds `tlv_len` against the
-  remaining data (lines 846–858).
-- [Phase 6] `git describe HEAD` = v7.3.6. The file blob equals
-  `ef292778d590e~1`'s blob, and `git apply --check` passed.
-- UNVERIFIED: that no shipped Intel firmware carries a conf-set TLV
-  shorter than 20 bytes. This is reasoned from the existing
-  `apply_config` assumption, not checked against linux-firmware blobs.
+Verification:
+- [Phase 1] Parsed the commit body: missing `cs4208_mac_fixup_tbl`
+  entry, pin 0x21 stuck at `PIN_OUT`, red optical light, IEC958 switch
+  ineffective; tested with `model=mbp11`.
+- [Phase 1] Tags: SOB Felipe Pesce and Takashi Iwai; Link to msgid
+  `20261126-macbookpro11-1-spdif-v1-1-8316370457f8@fpesce.com`. No
+  Fixes/Reported-by/Cc stable.
+- [Phase 2] Diff is one added `SND_PCI_QUIRK(0x106b, 0x5d00, "MacBookPro
+  11,1", CS4208_MBP11)` in `cs4208_mac_fixup_tbl`.
+- [Phase 2] Read `cs4208_fixup_mac()`, `cs4208_fixups[CS4208_MBP11]`,
+  `cs4208_fixup_spdif_switch()`, and `cs4208_spdif_sw_put()` in
+  `sound/hda/codecs/cirrus/cs420x.c`. MBP11 chains to GPIO0 and hooks
+  the IEC958 put to `snd_hda_set_pin_ctl_cache()`.
+- [Phase 2] `SND_PCI_QUIRK` in `include/sound/core.h` matches
+  subvendor/subdevice with mask `0xffff`.
+- [Phase 3] `0c52db8cca7b0` (2013-11-11) introduced the SPDIF pin
+  control for MacBookPro 11,2 and cites bugzilla 64401.
+- [Phase 3] `git log v7.3.6..HEAD -- sound/hda/codecs/cirrus/cs420x.c`
+  lists only this quirk change.
+- [Phase 3] `git log --author='Felipe Pesce' -- sound/hda` shows only
+  this commit.
+- [Phase 4] `b4 dig -c 94d2c57e3997` found v1 only at the msgid above.
+  `b4 dig -a` shows no v2. `b4 dig -w` lists Iwai, Kysela, linux-sound,
+  linux-kernel.
+- [Phase 4] Fetched Takashi's reply: "Applied now. Thanks." No NAK.
+- [Phase 4] Lore patch trailer: SSID read on a MacBookPro11,1 on Debian
+  6.12.
+- [Phase 4] Stable lore search found the 2015 stable picks of the
+  MacBookPro 12,1 SPDIF pin-control quirk, not a thread for this 11,1
+  patch.
+- [Phase 5] `cs_codec_probe()` calls `cs4208_probe()` for CS4208; probe
+  picks `cs4208_fixup_tbl`; Apple ids go through `cs4208_fixup_mac()`
+  into `cs4208_mac_fixup_tbl`.
+- [Phase 5] `git grep` under `sound/` found 0x5d00 for this codec only
+  on the new quirk line.
+- [Phase 6] `Makefile` is 7.3.6. `git describe HEAD` is
+  `v7.3.6-9106-gd1461b6bd0c5b`. `git show
+  v7.3.6:sound/hda/codecs/cirrus/cs420x.c` has `CS4208_MBP11` and the
+  0x5e00 row and no 0x5d00 row. `git merge-base --is-ancestor
+  94d2c57e3997 v7.3.6` is false.
+- [Phase 7] `git log --oneline -15 -- sound/hda/codecs/cirrus/` shows
+  ongoing machine-quirk work in this driver.
+- [Phase 8] Failure mode taken from the commit message and from
+  `cs4208_spdif_sw_put()`: pin control stuck at `PIN_OUT`. Not a crash
+  path.
+- UNVERIFIED: Did not open bugzilla 64401; only the 2013 commit
+  message's citation was checked. Did not independently confirm Apple's
+  SSID assignment outside the author's on-device report.
 
 **YES**
 
- .../net/wireless/intel/iwlwifi/iwl-dbg-tlv.c  | 34 +++++++++++++------
- 1 file changed, 24 insertions(+), 10 deletions(-)
+ sound/hda/codecs/cirrus/cs420x.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/iwl-dbg-tlv.c b/drivers/net/wireless/intel/iwlwifi/iwl-dbg-tlv.c
-index 7f2e157ceec39..5576598cc6e7b 100644
---- a/drivers/net/wireless/intel/iwlwifi/iwl-dbg-tlv.c
-+++ b/drivers/net/wireless/intel/iwlwifi/iwl-dbg-tlv.c
-@@ -167,11 +167,13 @@ static int iwl_dbg_tlv_alloc_hcmd(struct iwl_trans *trans,
- 				  const struct iwl_ucode_tlv *tlv)
- {
- 	const struct iwl_fw_ini_hcmd_tlv *hcmd = (const void *)tlv->data;
--	u32 tp = le32_to_cpu(hcmd->time_point);
-+	u32 tp;
+diff --git a/sound/hda/codecs/cirrus/cs420x.c b/sound/hda/codecs/cirrus/cs420x.c
+index 85c2ecf46d383..160c4e10714e8 100644
+--- a/sound/hda/codecs/cirrus/cs420x.c
++++ b/sound/hda/codecs/cirrus/cs420x.c
+@@ -576,6 +576,7 @@ static const struct hda_quirk cs4208_fixup_tbl[] = {
  
- 	if (le32_to_cpu(tlv->length) <= sizeof(*hcmd))
- 		return -EINVAL;
- 
-+	tp = le32_to_cpu(hcmd->time_point);
-+
- 	/* Host commands can not be sent in early time point since the FW
- 	 * is not ready
- 	 */
-@@ -194,9 +196,14 @@ static int iwl_dbg_tlv_alloc_region(struct iwl_trans *trans,
- {
- 	const struct iwl_fw_ini_region_tlv *reg = (const void *)tlv->data;
- 	struct iwl_ucode_tlv **active_reg;
--	u32 id = le32_to_cpu(reg->id);
--	u8 type = reg->type;
- 	u32 tlv_len = sizeof(*tlv) + le32_to_cpu(tlv->length);
-+	u32 id;
-+	u8 type;
-+
-+	if (le32_to_cpu(tlv->length) < sizeof(*reg))
-+		return -EINVAL;
-+
-+	id = le32_to_cpu(reg->id);
- 
- 	/*
- 	 * The higher part of the ID from version 2 is debug policy.
-@@ -205,9 +212,6 @@ static int iwl_dbg_tlv_alloc_region(struct iwl_trans *trans,
- 	if (le32_to_cpu(reg->hdr.version) >= 2)
- 		id &= IWL_FW_INI_REGION_ID_MASK;
- 
--	if (le32_to_cpu(tlv->length) < sizeof(*reg))
--		return -EINVAL;
--
- 	/* for safe use of a string from FW, limit it to IWL_FW_INI_MAX_NAME */
- 	IWL_DEBUG_FW(trans, "WRT: parsing region: %.*s\n",
- 		     IWL_FW_INI_MAX_NAME, reg->name);
-@@ -217,6 +221,8 @@ static int iwl_dbg_tlv_alloc_region(struct iwl_trans *trans,
- 		return -EINVAL;
- 	}
- 
-+	type = reg->type;
-+
- 	if (type <= IWL_FW_INI_REGION_INVALID ||
- 	    type >= IWL_FW_INI_REGION_NUM) {
- 		IWL_ERR(trans, "WRT: Invalid region type %u\n", type);
-@@ -263,13 +269,14 @@ static int iwl_dbg_tlv_alloc_trigger(struct iwl_trans *trans,
- 				     const struct iwl_ucode_tlv *tlv)
- {
- 	const struct iwl_fw_ini_trigger_tlv *trig = (const void *)tlv->data;
--	u32 tp = le32_to_cpu(trig->time_point);
--	u32 rf = le32_to_cpu(trig->reset_fw);
-+	u32 tp, rf;
- 	struct iwl_ucode_tlv *new_tlv;
- 
- 	if (le32_to_cpu(tlv->length) < sizeof(*trig))
- 		return -EINVAL;
- 
-+	tp = le32_to_cpu(trig->time_point);
-+
- 	if (tp <= IWL_FW_INI_TIME_POINT_INVALID ||
- 	    tp >= IWL_FW_INI_TIME_POINT_NUM) {
- 		IWL_ERR(trans,
-@@ -278,6 +285,8 @@ static int iwl_dbg_tlv_alloc_trigger(struct iwl_trans *trans,
- 		return -EINVAL;
- 	}
- 
-+	rf = le32_to_cpu(trig->reset_fw);
-+
- 	IWL_DEBUG_FW(trans,
- 		     "WRT: time point %u for trigger TLV with reset_fw %u\n",
- 		     tp, rf);
-@@ -300,8 +309,13 @@ static int iwl_dbg_tlv_config_set(struct iwl_trans *trans,
- 				  const struct iwl_ucode_tlv *tlv)
- {
- 	const struct iwl_fw_ini_conf_set_tlv *conf_set = (const void *)tlv->data;
--	u32 tp = le32_to_cpu(conf_set->time_point);
--	u32 type = le32_to_cpu(conf_set->set_type);
-+	u32 tp, type;
-+
-+	if (le32_to_cpu(tlv->length) < sizeof(*conf_set))
-+		return -EINVAL;
-+
-+	tp = le32_to_cpu(conf_set->time_point);
-+	type = le32_to_cpu(conf_set->set_type);
- 
- 	if (tp <= IWL_FW_INI_TIME_POINT_INVALID ||
- 	    tp >= IWL_FW_INI_TIME_POINT_NUM) {
+ /* codec SSID matching */
+ static const struct hda_quirk cs4208_mac_fixup_tbl[] = {
++	SND_PCI_QUIRK(0x106b, 0x5d00, "MacBookPro 11,1", CS4208_MBP11),
+ 	SND_PCI_QUIRK(0x106b, 0x5e00, "MacBookPro 11,2", CS4208_MBP11),
+ 	SND_PCI_QUIRK(0x106b, 0x6c00, "MacMini 7,1", CS4208_MACMINI),
+ 	SND_PCI_QUIRK(0x106b, 0x7100, "MacBookAir 6,1", CS4208_MBA6),
 -- 
 2.53.0
 
