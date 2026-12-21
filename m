@@ -1,62 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875191;
-	b=mo/W1pxVRbG85zaD4z49BVgXuhrky5L402BNiSfkLtkN5PiC+meAND7grRJq7iYKg8S2
-	 NMKYnghVhwiYklSkbu8lqNz24P8tDLfknNQgMtGn3J8tBHb28UoCrbF54zohf1+VtOqza
-	 VHxDeU4d6R/BHWo2vZp7D6JezfwQX6AXL0qnKYrp1VP7dKlxv9xKA45J0s1/Fi1pvn9dd
-	 B3m2NFx9FYyfBK6yflW7/mKIu9EAtgQ4/gp5+MxIK9UWRBrEqD6q/9igXA4n6Ja2GVsfJ
-	 tf4SKnrob6pxiaf+cUZsaAV3JfN2B/h6bd4DynX1m6M0uuan+8ToPbZe2Xr1sgfauBg==
+	t=1797875193;
+	b=Yxio8F69pxwDFtRr2Sr7yxQVFazlKIMjVaOPFcU4/Q5cECDeK+MnFK4EUcx25Ne4BUeG
+	 Yg4qYXfflGguDNiAy8+5etHli25jnndnGjESGraldo2yU4ECj0YvlNalQvsZey4Fn0hXn
+	 JaWx5DQSfqPUffkQA52XKu2i272fA9U/mdJVibBgobNZ1ML1a+8YvSVH1qNuuoWSgTbqq
+	 /Nretv1ryP1fidiq69DEJlJNNQmJtKbOc14JaTVr0U5MfSSYtxYqxoKgqM8InoRN+Zf0i
+	 s4tcyaopgx/UKChdiGYHUz6AW8uutuehLj//vRVZzujI5QtzR6+yR1F+1BKehYDErrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875191;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875193;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=NFg9GzjHzNRwLI6EbBiOifw3YQwtlv2WOozfQqjLqEQ=;
-	b=jUXt7Ug2Tx9raUxEU0U41dJsOCPNmc0omnogJH+6EejubGBhEBd1SsSzhBFsau/Sqg+N
-	 D7WQ99WxSo8KzRab8ZFoK6/NPSFhsM3yHBdvO/S0DrYyfOTSA1zsYVEQXjYGoKsNSABNa
-	 gd1rL0o3H/LsKHfvYKmdfzlQPE5Z87v3Dc1Z16VSj9uKQWDiHfRtN6FxuCUlsm4Uz4yIA
-	 FD15nLyOrCozH1zstBuzNYN3RSQ1+P+AwY69GIemWdyG+Da4RB3mdlUe8C2oVi3VcIPrY
-	 PV0Bjk8SSiuXCd2KOR+kybV263ATPT3iWg/Y0I6ke0+AmmPV3eK8fYXE+XkthLVPmWA==
+	bh=awdRwdIdjmkfwsgA4VkwGswwb85f9zk349bJncTueNg=;
+	b=GITQf3/OxWtMWeZ2Br/aJ0oW9CeJJWagD0wjNRO1axoa+1W6Oz1TS1QrwRA9zl/zHYzS
+	 yWp8g6egjATkfpEgrWAqs/d9XetMH4cIeDn3SqV8xKNGMYGtVb4PcLj2qRfc4oV5cXjhM
+	 ho8JGXmCn2yF511Gs1AE97lqrldKqOUOsP+9ayz9O+ePZtk4fu6XfHiptBzciX9iwiPRc
+	 bGc/4VI1PLfuwX+JjSbFrmO3AD8McYtaV1Mxx1K0yaA8Icp0Xsc3GM9r9NecL5CD+juER
+	 PCv/cRpTK9rtZXulBNuwYvmCHJuSmD6c2PON0/+PFjDweF36xXyBZX8Zk80ZoYnE/rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UznQm0pQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LAElE80X;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F3A2608B3CB;
-	Mon, 21 Dec 2026 17:46:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7595260D0469;
+	Mon, 21 Dec 2026 17:46:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UznQm0pQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69F551F000D9;
-	Mon, 21 Dec 2026 17:46:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LAElE80X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 977C31F000E8;
+	Mon, 21 Dec 2026 17:46:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875190;
-	bh=NFg9GzjHzNRwLI6EbBiOifw3YQwtlv2WOozfQqjLqEQ=;
+	s=k20260515; t=1797875193;
+	bh=awdRwdIdjmkfwsgA4VkwGswwb85f9zk349bJncTueNg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UznQm0pQ8Q8zIRpNKmrw3JpStVgZpNXhjXGmfbAW1aQx95AalgM2Mwq6FcW8rhgQM
-	 9v7CnV7vuxm54ahLPnjkYqePxOlWDANfMfGMhOok3fzJ+5vY5RHM3R/fprz0vwlVGF
-	 B50birHUBlkwZdZYeTmO0jafASsnZTR4bYH9QY0zX21f4trMwOHXjPN8hBsxcYr+oQ
-	 kNWjxA0DlHr1HWFhB2KEtOtaq68W3BvqgRuqrbvzQ9E2McdnJ0RQFD4BUb86jf9L3j
-	 S8x/5LBw/FkEByuaXfHMGRpPNPMBVsxB+BFPv17zJKqYMU/a4N9XAz2NnQc2ESAWQz
-	 vvGvGm4o5sDbw==
+	b=LAElE80XDBRvEP4UywJnkgCb1E2jlRAlxRoPVOkcL0sGvTlSIVIuoeM3djF44NGPf
+	 xYdG+yQ9+ez4uiEX496aw1g56rTEgXkgCmI6Ik5tdrhC9cYyKf9RqdlZiEwuzMjy7/
+	 ZG0lBmdgvuY9pxwnmY3B1fDxDyA84snQLWDhOXRWw8G9FSfrRxy+bmYzhHj71fKJgH
+	 U6LqmvlBBgLM+rVzmLR+eJ/KUrC5WviMVW5y/hSzcsX8POsYY/OmPZfeEvofF6KWK4
+	 VzmPqRdQipREkpQzbhXjZI6tVepjVD1kpKakqFlgmXwlXQfgyn8n5NUqIH6Ixx1eR9
+	 cElqWMr02BLSg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ilan Peer <ilan.peer@intel.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
+	gregory.greenman@intel.com,
+	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
 	pabeni@redhat.com,
-	linux-kernel@vger.kernel.org,
 	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: cfg80211: do not use NAN beacons to update the BSS table
-Date: Mon, 21 Dec 2026 12:06:46 -0500
-Message-ID: <20261221171316.1184659-1091-sashal@kernel.org>
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.12] wifi: iwlwifi: dbg: validate dram_alloc_id from debug TLV
+Date: Mon, 21 Dec 2026 12:06:47 -0500
+Message-ID: <20261221171316.1184659-1092-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,309 +76,234 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ilan Peer <ilan.peer@intel.com>
+From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 
-[ Upstream commit 41da18108d25fb487c503c9a63b72cc543a9e72a ]
+[ Upstream commit 5450e8b28cb4bae56dbf6027541668c2312608bf ]
 
-As NAN beacons have a different structure compared to beacons
-defined in the IEEE802.11 specification, e.g., they do not contain
-a SSID element etc., they cannot be used to update the BSS table.
+iwl_dbg_tlv_alloc_region() did not validate reg->dram_alloc_id for
+IWL_FW_INI_REGION_DRAM_BUFFER regions, and the DRAM monitor dump
+consumers in fw/dbg.c used it directly to index the fw_mon_ini array.
 
-Add a utility function to check if a frame is a NAN beacon and
-use it do return early in cfg80211_inform_bss_frame_data().
+Check that dram_alloc_id is in range at TLV parse time, and add bounds
+checks in iwl_dump_ini_mon_dram_iter(), iwl_dump_ini_mon_dram_ranges()
+and iwl_dump_ini_mon_dram_get_size() before accessing the array.
 
-Signed-off-by: Ilan Peer <ilan.peer@intel.com>
-Link: https://patch.msgid.link/20261005084458.3666739-5-ilan.peer@intel.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+Link: https://patch.msgid.link/20260921233730.4c896fab0bb7.I3296a5523ce58df085ea0867694ea157c00945bd@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `41da18108d25` to the checked-out v7.3.6 tree.** An ordinary
-mac80211 receiver can put a neighboring Wi-Fi Aware (NAN) cluster into
-the scan cache, and `NL80211_CMD_GET_SCAN` can then report that cluster
-as a wireless network. The fix prevents that incorrect result without
-requiring the rest of the NAN Instant Communication series. It applied
-cleanly, the patched scan code compiled, and the classifier passed 52
-focused tests.
+I recommend backporting this to 7.3.y (YES). It's a small, purely
+additive bounds check that applies cleanly to v7.3.6 and needs nothing
+else first. The bug is real but only triggers with a malformed firmware
+or debug file, so the benefit is moderate and the risk is close to zero.
+
+## Phase 1: Commit message
+- **1.1** Subsystem `wifi: iwlwifi: dbg:`. Verb "validate", which here
+  means adding a missing bounds check. Intent: reject an out-of-range
+  `dram_alloc_id` before it is used as an array index.
+- **1.2** Tags: author Emmanuel Grumbach (Intel iwlwifi developer),
+  `Link:` to patch.msgid.link, committed by Miri Korenblit (iwlwifi
+  maintainer). There are no Reported-by, Tested-by, Reviewed-by, Fixes
+  or Cc: stable tags.
+- **1.3** The bug: `dram_alloc_id` comes from a region TLV in the
+  firmware or debug file. It was never checked, and three dump functions
+  in `fw/dbg.c` use it directly as an index into `fw_mon_ini[]`, which
+  has 5 entries. The result is an out-of-bounds read. The message gives
+  no symptom or version.
+- **1.4** Not a hidden fix. It openly adds input validation that was
+  missing.
+
+## Phase 2: Diff
+- **2.1** Two files, 21 lines added, none removed. In `fw/dbg.c` (+9) it
+  adds a `WARN_ON_ONCE` bounds check to `iwl_dump_ini_mon_dram_iter()`,
+  `iwl_dump_ini_mon_dram_ranges()` and
+  `iwl_dump_ini_mon_dram_get_size()`. In `iwl-dbg-tlv.c` (+12) it adds a
+  parse-time check in `iwl_dbg_tlv_alloc_region()`.
+- **2.2** Before: a DRAM_BUFFER region with any `dram_alloc_id` was
+  stored, and the error dump read `fw_mon_ini[alloc_id]`. After: the
+  region is rejected unless 1 ≤ id < 5, and each consumer checks again
+  before indexing.
+- **2.3** Category: out-of-bounds read from untrusted input. With an id
+  of 5 or more, `num_frags` and the `frags` pointer are read from past
+  the end of the array. `iter()` then does `memcpy(range->data,
+  frag->block, frag->size)` through that garbage pointer. That means an
+  oops, or kernel memory copied into the devcoredump.
+- **2.4** Obviously correct. The new returns are already handled by the
+  callers. A `get_size()` of 0 hits "size didn't include space for
+  header" and the region is skipped. `fill_range() < 0` leads to `goto
+  out_err`. A rejected TLV only sets the cfg state to CORRUPTED, which
+  appears only in the dump header. Regression risk is close to zero; the
+  worst case is a debug-only region being dropped.
+
+## Phase 3: Git history
+- **3.1** The indexing lines come from 593fae3e5e905 ("iwlwifi: dbg_ini:
+  add monitor dumping support"), merged in the v5.5 cycle (2019). The
+  bug is present in this tree.
+- **3.2** There is no Fixes: tag. The effective origin is 593fae3e5e905,
+  which is in 7.3.y.
+- **3.3** It is patch 10/15 of an iwlwifi-next batch. Related hardening
+  patches in the same batch: 56fe437aef2dc (INI dump size overflow),
+  ef292778d590e (TLV length before field reads) and 1f602dd4678ab (alloc
+  id 0). None of them is a prerequisite. ef292778d590e only changes
+  context: it moves `type = reg->type;`.
+- **3.4** The author is a long-time iwlwifi developer, and the patch
+  went through the maintainer's tree.
+- **3.5** No dependencies. `git apply --check` on v7.3.6 succeeds
+  (offsets -17 and -6, no fuzz). No upstream commit has a Fixes:
+  pointing at 5450e8b28cb4b.
+
+## Phase 4: Mailing list
+- **4.1** `b4 dig -a` shows a single v1 in "[PATCH iwlwifi-next 00/15]
+  updates - 2026-09-21". The thread mbox has 16 messages and no replies,
+  so there was no review discussion, no NAK and no stable nomination.
+- **4.2** Posted by the maintainer.
+- **4.3** No bug report or reporter.
+- **4.4** The related batch patches are listed in 3.3; this one stands
+  alone.
+- **4.5** A `lei` search found no stable-list discussion; the results it
+  returned were unrelated.
+
+## Phase 5: Code analysis
+- **5.1** Functions: `iwl_dbg_tlv_alloc_region` and the three `mon_dram`
+  dump operations.
+- **5.2** `iwl_dbg_tlv_alloc_region` is reached from
+  `iwl_dbg_tlv_alloc()`. That is called from the `.ucode` TLV parser in
+  `iwl-drv.c:1399` when `enable_ini` is set, which is the default
+  (`ENABLE_INI`). It is also called from `iwl_dbg_tlv_load_bin()` for
+  `iwl-debug-yoyo.bin`. The dump operations run from
+  `iwl_dump_ini_mem()` during a firmware-error dump or a debug collect.
+- **5.3/5.4** Input source: firmware files under /lib/firmware, which
+  only root can write. It is not reachable by an unprivileged user. The
+  trigger is a corrupt or crafted firmware or debug file, followed by
+  any firmware dump.
+- **5.5** The failed-alloc cleanup at `iwl-dbg-tlv.c:1356` also uses
+  `BIT(dram_alloc_id)` without a check. It is covered by the new parse-
+  time check.
+
+## Phase 6: This tree (v7.3.6)
+- **6.1** The buggy code is present at `fw/dbg.c:347`, `:960` and
+  `:1071`.
+- **6.2** Applies cleanly. No stable-side changes to these files since
+  v7.3.
+- **6.3** No equivalent fix is already present.
+
+## Phases 7–8: Impact
+- **7** Peripheral but widely used: the Intel Wi-Fi driver, found in
+  most x86 laptops. The subsystem is actively developed and the code has
+  been stable since 2019.
+- **8.1** Users of iwlwifi.
+- **8.2** Needs malformed firmware or debug TLVs. Root-only, and rare in
+  practice.
+- **8.3** Out-of-bounds read, then a wild-pointer memcpy during the
+  dump. That is an oops, or a kernel memory leak into the devcoredump.
+  Severity is HIGH when triggered, but the trigger is unlikely.
+- **8.4** Benefit is moderate: it hardens firmware parsing against an
+  out-of-bounds access. Risk is very low: 21 additive lines that only
+  reject invalid ids.
+
+## Phase 9: Synthesis
+- **For:** a real out-of-bounds access, present since v5.5. Small,
+  obviously correct, applies cleanly, no prerequisites. Firmware-input
+  validation fixes are routinely taken into stable.
+- **Against:** only root-controlled firmware files can trigger it. It
+  went through -next with no report or review discussion.
+- **Unresolved:** whether any shipped firmware has a DRAM region with id
+  0 (now rejected). Even if one does, only a debug dump region is lost.
+- **Stable rules:** (1) correct: PASS. (2) real bug: PASS. (3)
+  important: PASS, it is a memory-safety issue (out-of-bounds read, wild
+  pointer). (4) small: PASS, +21 lines. (5) no new features: PASS. (6)
+  applies: PASS.
+- **Exception category:** none.
 
 ## Verification
-
-### Phase 1 — Commit message
-
-- **1.1 Record:** `git show` confirmed the `wifi: cfg80211:` prefix and
-  the action “do not use.” The stated intent is to exclude NAN beacons
-  from BSS table updates.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Ilan Peer
-  <ilan.peer@intel.com>`, the `Link` to the submission, and `Signed-off-
-  by: Johannes Berg <johannes.berg@intel.com>`. There are no `Fixes`,
-  `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc`
-  trailers. [Original submission](https://patch.msgid.link/2026100508445
-  8.3666739-5-ilan.peer@intel.com)
-- **1.3 Record:** The author explains that NAN beacons have a different
-  element layout and omit the SSID. The reported defect is their use as
-  BSS observations. The message gives no crash, reproduction procedure,
-  affected release, or user count.
-- **1.4 Record:** The fix is explicit. The new helper implements the
-  test needed to correct an existing scan result.
-
-### Phase 2 — Diff and code flow
-
-- **2.1 Record:** `git show --numstat --patch` found two hunks.
-  `include/linux/ieee80211-nan.h` gains 26 lines for
-  `ieee80211_is_nan_beacon()`. `net/wireless/scan.c` gains four lines in
-  `cfg80211_inform_bss_frame_data()`. Total scope is 30 additions and
-  zero removals.
-- **2.2 Record:** The first hunk recognizes a beacon by its subtype, NAN
-  cluster BSSID prefix, and first vendor information element. The second
-  returns `NULL` on a match, before tracing, parsing, allocation, or
-  cache update. Previously the same frame took the ordinary beacon path.
-- **2.3 Record:** This is a classification bug. The local cache accepts
-  a beacon without an SSID. In particular, `cfg80211_combine_bsses()`
-  returns success when the SSID element is absent, allowing its caller
-  to proceed to insertion. [Missing-SSID handling](/home/sasha/linux-
-  cve/net/wireless/scan.c:1798) · [BSS insertion](/home/sasha/linux-
-  cve/net/wireless/scan.c:2126)
-- **2.4 Record:** The helper checks that the six bytes it inspects after
-  the fixed beacon header are present. It uses unaligned reads and
-  requires both the cluster prefix and the NAN vendor type. The
-  principal regression risk is dropping a legitimate scan result. The
-  existing hwsim receiver uses the same identifying fields, and the
-  negative classifier tests passed. [Existing hwsim
-  checks](/home/sasha/linux-
-  cve/drivers/net/wireless/virtual/mac80211_hwsim_nan.c:282)
-
-### Phase 3 — Git history and prerequisites
-
-- **3.1 Record:** Line-limited `git blame`, `git show`, and release-tag
-  ancestry checks trace generic frame ingestion to `2a5193119269`, first
-  released in v2.6.30, and the current forwarding call to
-  `7e899c1d6f0d`, first released in v6.9. A concrete in-tree producer of
-  these NAN beacons arrived in `42d3002bc323`, first released in v7.2.
-  These dates establish that both paths predate this checkout. The first
-  release affected by an external NAN transmitter is unverified.
-- **3.2 Record:** No `Fixes` target was supplied. The blame results
-  establish history without attributing the protocol oversight to a
-  particular refactor.
-- **3.3 Record:** The path-limited 20-commit history includes hidden-BSS
-  ownership and grouping fixes, stale-entry handling, S1G processing,
-  and NAN header definitions. The candidate belongs to a series, but the
-  local scan path already exists independently.
-- **3.4 Record:** Author-limited history shows Ilan Peer previously
-  implemented cfg80211 NAN cluster-ID storage (`1884e2594b08`) and
-  action-frame support (`78e3bd0133f1`). `MAINTAINERS` lists Johannes
-  Berg, the committing maintainer, and the linux-wireless list.
-  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:112)
-- **3.5 Record:** Searches by function and subject, inspection of the
-  local headers, and the isolated build found no missing prerequisite.
-  Later series patch `37c7e192b3c5` reuses this helper in hwsim. The
-  dependency runs from that later patch to this one.
-
-### Phase 4 — Mailing-list evidence
-
-- **4.1 Record:** `b4 dig -c 41da18108d25` matched v3 patch 04/11 by
-  patch ID. `b4 dig -a` found v2 and v3, and their patch IDs are
-  identical. The original seven-patch thread shows Berg requested a
-  split, questioned running the classifier on every received frame, and
-  asked why a general BSS rule lived in mac80211. Peer moved it to
-  cfg80211. The v2 discussion concerned the series base, and v3 was
-  rebased. No later revision or outstanding objection to this hunk
-  surfaced. [Original review](https://lore.kernel.org/linux-wireless/132
-  7040865acb1ef04142b28b7aa6c878c692123.camel@sipsolutions.net/) · [v3
-  cover letter](https://lore.kernel.org/linux-
-  wireless/20261005084458.3666739-1-ilan.peer@intel.com/)
-- **4.2 Record:** `b4 dig -w` identified Ilan Peer, Johannes Berg, and
-  `linux-wireless@vger.kernel.org`. Berg’s substantive review is
-  documented in the original thread.
-- **4.3 Record:** The commit link resolves to the submission. Archive
-  searches found patch and pull-request discussions. I found no separate
-  user incident, sanitizer report, or affected-user count.
-- **4.4 Record:** The retrieved series covers Instant Communication
-  configuration, beacon registration and delivery, and hwsim support.
-  Patch 04 changes only admission to the existing BSS cache. The split
-  requested in review and the standalone build both support taking it
-  independently.
-- **4.5 Record:** Stable-list and stable-recipient searches returned no
-  matching nomination or objection. Direct web access to lore returned
-  access errors. I retrieved the threads and ran the archive searches
-  through `b4` instead.
-
-### Phase 5 — Callers, callees, and reachability
-
-- **5.1 Record:** Source inspection identified one added function,
-  `ieee80211_is_nan_beacon()`, and one changed caller,
-  `cfg80211_inform_bss_frame_data()`.
-- **5.2 Record:** A source search found direct callers in mac80211 scan
-  updates, mac80211 IBSS joining, two wil6210 firmware-event paths, and
-  the `cfg80211_inform_bss_frame()` wrapper. WILC1000 and rtl8723bs use
-  the wrapper. The mac80211 receive-side caller uses `GFP_ATOMIC` and
-  handles a `NULL` result. [mac80211 caller](/home/sasha/linux-
-  cve/net/mac80211/scan.c:230) · [Wrapper](/home/sasha/linux-
-  cve/include/net/cfg80211.h:8295)
-- **5.3 Record:** The helper reads frame fields without allocating or
-  taking a lock. On the existing path, `cfg80211_inform_bss_data()`
-  calls `cfg80211_inform_single_bss_data()`, which copies the elements
-  and calls `__cfg80211_bss_update()` under `bss_lock`. [Cache update
-  path](/home/sasha/linux-cve/net/wireless/scan.c:2327)
-- **5.4 Record:** I traced beacon reception through
-  `ieee80211_scan_rx()` and `ieee80211_bss_info_update()` into cfg80211.
-  A broadcast beacon on an enabled channel can take this path with an
-  ordinary interface open. The receiver needs no NAN interface. On the
-  userspace side, `nl80211_dump_scan()` walks the BSS list, and
-  `nl80211_send_bss()` emits the BSSID and information elements. This
-  establishes how a spurious entry reaches scan clients. [Receive
-  dispatch](/home/sasha/linux-cve/net/mac80211/rx.c:5434) · [Scan
-  admission](/home/sasha/linux-cve/net/mac80211/scan.c:277) · [Scan
-  dump](/home/sasha/linux-cve/net/wireless/nl80211.c:12584)
-- **5.5 Record:** The local hwsim transmitter builds both discovery and
-  synchronization beacons with a broadcast destination, cluster BSSID,
-  and a leading NAN vendor element, without an SSID. Its receiver
-  already recognizes this layout. Drivers that submit decomposed BSS
-  data directly bypass the changed full-frame entry point. [Beacon
-  construction](/home/sasha/linux-
-  cve/drivers/net/wireless/virtual/mac80211_hwsim_nan.c:695)
-
-### Phase 6 — Applicability to the checkout
-
-- **6.1 Record:** `git describe HEAD`, the top-level Makefile, and `git
-  show -s HEAD` identify **v7.3.6**, commit `1a0388846138`. Its frame
-  handler forwards qualifying beacons without a NAN check. [Local frame
-  handler](/home/sasha/linux-cve/net/wireless/scan.c:3319)
-- **6.2 Record:** `git apply --check --verbose` accepted both hunks,
-  with a one-line offset in `scan.c`. I applied the patch to temporary
-  copies and compiled the patched `scan.o` against this checkout’s
-  configured x86-64 headers. No source adjustment was needed.
-- **6.3 Record:** The path-limited history search and inspection of the
-  current code found no equivalent cache filter. `git diff --exit-code
-  HEAD` confirmed the two checkout files were unchanged by verification.
-
-### Phase 7 — Subsystem context
-
-- **7.1 Record:** **IMPORTANT**. cfg80211 provides the wireless
-  configuration and scan interface. The change affects drivers reporting
-  complete beacon frames. [cfg80211 Kconfig](/home/sasha/linux-
-  cve/net/wireless/Kconfig:17)
-- **7.2 Record:** The most recent 20 commits under `net/wireless/` show
-  active maintenance, including scan-cache, regulatory, and NAN fixes.
-  The file history and call trace establish that this particular path
-  predates the Instant Communication work.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The affected population is Wi-Fi users whose driver
-  passes received NAN beacons through the full-frame reporting path. A
-  neighboring NAN transmitter is sufficient.
-- **8.2 Record:** Receipt of a qualifying beacon on the channel is the
-  trigger. It requires neither a timing race nor a local process
-  starting NAN. `GET_SCAN` exposes cached results without the
-  administrative flag required by `TRIGGER_SCAN`. Deployment frequency
-  is unverified. [nl80211 command registration](/home/sasha/linux-
-  cve/net/wireless/nl80211.c:20028)
-- **8.3 Record:** **MEDIUM correctness impact.** A scan client can
-  receive an entry for a cluster that supplies no BSS. That entry also
-  consumes a slot in the bounded cache. At capacity, inserting it can
-  expire the oldest eligible entry. I found no evidence of a crash,
-  security impact, or observed connection failure. [Cache
-  limit](/home/sasha/linux-cve/net/wireless/scan.c:73) · [Eviction
-  logic](/home/sasha/linux-cve/net/wireless/scan.c:493)
-- **8.4 Record:** **Moderate benefit, low regression risk.** Filtering
-  before insertion corrects an externally observable result. Tests
-  against the compiled helper covered all 42 shorter-than-minimum
-  lengths, both ends of the cluster range, a minimum-length match,
-  ordinary SSID-first beacons, probe responses, S1G beacons, and
-  mismatched vendor fields. All 52 cases passed.
-
-### Phase 9 — Synthesis and stable rules
-
-- **9.1 Record:** Evidence for backporting is the verified receive-to-
-  userspace path, an existing in-tree producer, maintainer review of the
-  filter placement, clean application, successful compilation, and
-  focused tests. The limiting factors are the hardware-dependent
-  exposure and moderate severity. **Unverified:** field prevalence and
-  end-to-end behavior on a running radio. The user-visible consequence
-  was established by tracing the local code.
-- **9.2 Record:** I checked the six criteria against the local stable
-  rules, which expressly allow real user-visible correctness problems.
-  [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Matches the existing hwsim
-classifier. Patched object compiled and 52 classifier cases passed. |
-| Fixes a real user-facing bug | PASS | The local receive path admits
-the entry and the scan dump exposes it. |
-| Important enough for stable | PASS | Public scan results can contain a
-nonexistent network, and the entry competes for bounded cache space. |
-| Small and contained | PASS | 30 added lines across two files, with one
-filtering call site. |
-| No new feature or public API | PASS | Internal predicate and early
-return. No userspace interface change. |
-| Applies to the local tree | PASS | Clean application and successful
-compilation on v7.3.6. |
-
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  scan-result correctness fix.
-- **9.4 Record:** Backport this commit alone to v7.3.6. The existing
-  scan path benefits independently of NAN Instant Communication support.
+- [Phase 1] `git log --grep` found 5450e8b28cb4b in origin/master and
+  an/linus-next. It is an ancestor of v7.4-rc1. Tags read via `git
+  show`.
+- [Phase 2] Read the local `iwl_dbg_tlv_alloc_region()`,
+  `iwl_dump_ini_mem()` (error handling at 1391–1418), the `get_size`
+  gating at 1314–1318, `iwl_dbg_tlv_alloc()` (sets CORRUPTED on error),
+  and the enum (`IWL_FW_INI_ALLOCATION_NUM` = 5).
+- [Phase 3] `git blame` traces the indexing lines to 593fae3e5e905
+  (2019, v5.5 cycle). `git log v7.3..origin/master` on the touched files
+  lists the sibling patches. `git show` of ef292778d590e shows it only
+  moves the `type` read.
+- [Phase 3] `git apply --check` of the format-patch on v7.3.6 succeeds.
+- [Phase 4] `b4 dig -a`: one revision, iwlwifi-next 10/15. `b4 mbox`: 16
+  messages, no replies. `lei` stable search: nothing relevant.
+- [Phase 5] `grep`: TLV sources are `iwl-drv.c:1399` (ucode,
+  `enable_ini` default on) and `iwl_dbg_tlv_load_bin` (yoyo.bin).
+- [Phase 6] `git describe`: v7.3.6. No changes to these files in
+  v7.3..HEAD.
+- UNVERIFIED: no reproducer or crash report exists. The oops-versus-leak
+  outcome is inferred from reading the code, not observed.
 
 **YES**
 
- include/linux/ieee80211-nan.h | 26 ++++++++++++++++++++++++++
- net/wireless/scan.c           |  4 ++++
- 2 files changed, 30 insertions(+)
+ drivers/net/wireless/intel/iwlwifi/fw/dbg.c      |  9 +++++++++
+ drivers/net/wireless/intel/iwlwifi/iwl-dbg-tlv.c | 12 ++++++++++++
+ 2 files changed, 21 insertions(+)
 
-diff --git a/include/linux/ieee80211-nan.h b/include/linux/ieee80211-nan.h
-index 455033955e545..b332a94671ba0 100644
---- a/include/linux/ieee80211-nan.h
-+++ b/include/linux/ieee80211-nan.h
-@@ -74,4 +74,30 @@ struct ieee80211_nan_anchor_master_info {
- 	     _attr = (const struct ieee80211_nan_attr *)		\
- 		(_attr->data + le16_to_cpu(_attr->length)))
+diff --git a/drivers/net/wireless/intel/iwlwifi/fw/dbg.c b/drivers/net/wireless/intel/iwlwifi/fw/dbg.c
+index a314fabbf06dc..8c8d15ac71ac0 100644
+--- a/drivers/net/wireless/intel/iwlwifi/fw/dbg.c
++++ b/drivers/net/wireless/intel/iwlwifi/fw/dbg.c
+@@ -344,6 +344,9 @@ iwl_dump_ini_mon_dram_iter(struct iwl_fw_runtime *fwrt,
+ 	struct iwl_dram_data *frag;
+ 	u32 alloc_id = le32_to_cpu(reg->dram_alloc_id);
  
-+static inline bool ieee80211_is_nan_beacon(const struct ieee80211_mgmt *mgmt,
-+					   size_t len)
-+{
-+	const struct element *elem;
++	if (WARN_ON_ONCE(alloc_id >= ARRAY_SIZE(fwrt->trans->dbg.fw_mon_ini)))
++		return -EINVAL;
 +
-+	/* The NAN IE is at least 6 octets */
-+	if (len < offsetofend(struct ieee80211_mgmt, u.beacon) + 6)
-+		return false;
-+
-+	if (!ieee80211_is_beacon(mgmt->frame_control))
-+		return false;
-+
-+	/* NAN Cluster IDs range from 50-6F-9A-01-00-00 to 50-6F-9A-01-FF-FF */
-+	if (get_unaligned_be32(mgmt->bssid) != ((WLAN_OUI_WFA << 8) | 0x01))
-+		return false;
-+
-+	elem = (const struct element *)mgmt->u.beacon.variable;
-+	if (elem->id != WLAN_EID_VENDOR_SPECIFIC ||
-+	    elem->datalen < 4 ||
-+	    get_unaligned_be32(elem->data) !=
-+	    (WLAN_OUI_WFA << 8 | WLAN_OUI_TYPE_WFA_NAN))
-+		return false;
-+
-+	return true;
-+}
-+
- #endif /* LINUX_IEEE80211_NAN_H */
-diff --git a/net/wireless/scan.c b/net/wireless/scan.c
-index 319d9624b595d..7e9654fc06663 100644
---- a/net/wireless/scan.c
-+++ b/net/wireless/scan.c
-@@ -3340,6 +3340,10 @@ cfg80211_inform_bss_frame_data(struct wiphy *wiphy,
- 	if (WARN_ON(!wiphy))
- 		return NULL;
+ 	frag = &fwrt->trans->dbg.fw_mon_ini[alloc_id].frags[idx];
  
-+	/* NAN beacons are not a BSS, don't add to the BSS table */
-+	if (ieee80211_is_nan_beacon(mgmt, len))
-+		return NULL;
-+
- 	BUILD_BUG_ON(offsetof(struct ieee80211_mgmt, u.probe_resp.variable) !=
- 		     offsetof(struct ieee80211_mgmt, u.beacon.variable));
+ 	range->dram_base_addr = cpu_to_le64(frag->physical);
+@@ -957,6 +960,9 @@ iwl_dump_ini_mon_dram_ranges(struct iwl_fw_runtime *fwrt,
+ 	u32 ranges = 0, alloc_id = le32_to_cpu(reg->dram_alloc_id);
+ 	int i;
  
++	if (WARN_ON_ONCE(alloc_id >= ARRAY_SIZE(fwrt->trans->dbg.fw_mon_ini)))
++		return 0;
++
+ 	fw_mon = &fwrt->trans->dbg.fw_mon_ini[alloc_id];
+ 
+ 	for (i = 0; i < fw_mon->num_frags; i++) {
+@@ -1085,6 +1091,9 @@ iwl_dump_ini_mon_dram_get_size(struct iwl_fw_runtime *fwrt,
+ 	u32 size = 0, alloc_id = le32_to_cpu(reg->dram_alloc_id);
+ 	int i;
+ 
++	if (WARN_ON_ONCE(alloc_id >= ARRAY_SIZE(fwrt->trans->dbg.fw_mon_ini)))
++		return 0;
++
+ 	fw_mon = &fwrt->trans->dbg.fw_mon_ini[alloc_id];
+ 
+ 	for (i = 0; i < fw_mon->num_frags; i++) {
+diff --git a/drivers/net/wireless/intel/iwlwifi/iwl-dbg-tlv.c b/drivers/net/wireless/intel/iwlwifi/iwl-dbg-tlv.c
+index 11763dec77eca..7f2e157ceec39 100644
+--- a/drivers/net/wireless/intel/iwlwifi/iwl-dbg-tlv.c
++++ b/drivers/net/wireless/intel/iwlwifi/iwl-dbg-tlv.c
+@@ -223,6 +223,18 @@ static int iwl_dbg_tlv_alloc_region(struct iwl_trans *trans,
+ 		return -EINVAL;
+ 	}
+ 
++	if (type == IWL_FW_INI_REGION_DRAM_BUFFER) {
++		u32 alloc_id = le32_to_cpu(reg->dram_alloc_id);
++
++		if (alloc_id <= IWL_FW_INI_ALLOCATION_INVALID ||
++		    alloc_id >= ARRAY_SIZE(trans->dbg.fw_mon_ini)) {
++			IWL_ERR(trans,
++				"WRT: Invalid dram_alloc_id %u for region %u\n",
++				alloc_id, id);
++			return -EINVAL;
++		}
++	}
++
+ 	if (type == IWL_FW_INI_REGION_INTERNAL_BUFFER) {
+ 		trans->dbg.imr_data.sram_addr =
+ 			le32_to_cpu(reg->internal_buffer.base_addr);
 -- 
 2.53.0
 
