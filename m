@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873846;
-	b=UcKmCfTkxqkj8PDwcEk2sTIBMkNlRaLFA51sVMIfsXlKqfG2NDPWt0CcJEzGhgSoOd73
-	 gLoPcnVlSZghxHheLAl9z/nIT1AALhYeqjSRWe4rIBYr+OhV+IarBhgyHMONlbpHhWVtb
-	 0qRIkVvQdWssDT++92OSXS98yVL33Uod+exuUyC99kY9I2JWhw/PYzAU07B+t5gCB3rRU
-	 GKY/paHVY2eP/htkXrVa1+UppCiWVd9Zwdb0mrpRcx4FKA2wGOxfigXa5D9rTNyymjJD8
-	 +d2dhecqX1bCuUB9py6IIjiMOaaGuVf37eTDvAQ4uRs4YRaTVqRu4lAy8harqO7gtDQ==
+	t=1797873849;
+	b=oU2y5cK8W6X94sLWXasKETXdw3XmCqnOdHtzKqbr55RCugZ8aOMK1i5BWus2ihhZoiay
+	 9PjnzT/U22DUJaDHp8aW9SZbuzRMoLHP0R4V8sTG4NYrEtYJJc/8/hnBj/21ZFw7KoNr+
+	 W7z3Xuomz748Q2WcCBTldglRKq+FcI6C7P9qWpXMbna9ejCqd28Dej4eH+ZFKAjDFNJ35
+	 s4o5Td2biTgQmCzZ4reK53jR1UO5E7x/KH45Pe8XHbayzh6mrTQu9kk7QbtWuqSr4P/xv
+	 FOWBjyDfbtAeRQGCejG0Aixcwcg6iBrKSBC5mMRkHlyMOoJB5TZg5R0i1jUBZDyJKxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873846;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873849;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=0xslL5qgDzLV3epc/7z23NY/nLGfacFMk2e2znoDAY0=;
-	b=oOMYGgP5/6GqpYM+QXj/T634oMSLHEJnhlHOq+7MV6BvzzB6L4aDhkV2cIuGHUVEqCRl
-	 CDpY5EkCHbPJ3Gc162Nj6EzFAgYzOdyMC7NCNcGtBd1OJTdjYYJqg0Tyvbo/ux6r/62M0
-	 a79ARERLl0GpcS/KAWKnGFFNKUvOj+kgz5yyMUS1SGvQ4UlDfSED7fHxpgTvQU/SCftql
-	 LYDvxhZ/U3+QGAsJd27JuErbnN1OiALN2Fu4gxqGrmN0Jqh7tOCepCuEnZS0EHoLuIMHG
-	 oe4QBQ0or2KoZCBZ3xGUbFJWlI4uHkWcK7BEyNa+iGvYhjCNwpSRcbzSn24EuGLsweA==
+	bh=vfQPUrCxutlpgASxoAyK2c7mjP1db4ncWcBxNfPG7FE=;
+	b=I1/+qM+DG0Cb3n0fSdoMZ+q4LpEWt8yhrW74CCN3BM9R/sRoyJXTxNhiP39tT+Z/2Ban
+	 QMJUoQZp/9j8G2MR/UO1Mduqqg8MkEhRbIR4/vqufPFpOH6lXKtmYT5AUJJvPfuP7Ge9q
+	 1ZwwP8iZqo2m32WMFVGAysDiQwaVYnnflOKysgZH7IGbiIamdj1RueEH3inymP8o6DCVP
+	 vRIlzlDyXrZXUBNjyNjHxvFYhvpTpwrHXSkChghv7d2/uEPK/T1/XNo2u0HRjBDpOkX6R
+	 O5cbPjphPO02j7MeXDOn1Mv6KfZRiWvl+Juxj6a3mMuizCEqcFJZMR5jGYdOrVhjByw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TJa7TRWN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LPDhIqFd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D757E60C047F;
-	Mon, 21 Dec 2026 17:24:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D6F66085561;
+	Mon, 21 Dec 2026 17:24:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TJa7TRWN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA43E1F000E4;
-	Mon, 21 Dec 2026 17:24:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LPDhIqFd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8902E1F000DB;
+	Mon, 21 Dec 2026 17:24:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873846;
-	bh=0xslL5qgDzLV3epc/7z23NY/nLGfacFMk2e2znoDAY0=;
+	s=k20260515; t=1797873848;
+	bh=vfQPUrCxutlpgASxoAyK2c7mjP1db4ncWcBxNfPG7FE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TJa7TRWNBcWXJK7+5OcRN++BZ/wtV+3DjchZgXHkPyNAQh8rusEEpBZcQktjkZjBn
-	 +sW1qbXxDFdq/bgUOpTH/ET6fKh4HW5rA9LZ8QJo7AP4S6mPIBzSUDIUZnrls/V54o
-	 wnVuebC1Ouwy0yShEtynAs9LZDT7hEZ2hlJ6ZdpYKaFK4g5I9TizdLtMzfoTJZkI3U
-	 ML3AHy8qAy/lxg6Kkfk/njyxEm97buL4ArPSvjGVOnvhkL6RGBa7KK+G6A+8wgzprz
-	 TuZ7Gu5yoFxv4J9suRMvKrx0pApQfd4wmu8w+Yi7FrlzI49Dh33edeVjJPD71OyJpv
-	 OuzmX02xivYZg==
+	b=LPDhIqFdZm6J90iTi9kwovG3tgJJ4+9J450L+NFTYtT1Sp0YqWrPjTIfeIjVvgyJP
+	 thuDNHW5v2u3YA+0VO4vfSmMg1JEkSnmbtdadQ57QmeGxLTTB3aORFFkhKd071s8b3
+	 pANuh11rzdc+h+EnLcD7oMiakybKkCPaFydqtZZ5C0UCEjteEoQQ6NQhOMRYCnye4l
+	 0pkFCmlpaMzolIW1FqKSWMalM+RG3ON8yQSyxZcFLHA2Q+9LmqbCFEyeDjm8yRGqxx
+	 Tk9pMo+rjH+biTwfHtWsHxwdcgzLbctqUaLLF2fHGaWdYi3yCqBEg823FmBXxnBIdp
+	 hcKW5qMHoPSOA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Dennis Rijsdijk <hello@dennis.gg>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	tglx@linutronix.de,
+	mingo@redhat.com,
+	bp@alien8.de,
+	x86@kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: usb-audio: Add generic implicit feedback quirk for Elgato Wave:3
-Date: Mon, 21 Dec 2026 11:54:30 -0500
-Message-ID: <20261221171316.1184659-355-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] x86/mm: Fix void/int conditional in pgd_clear()
+Date: Mon, 21 Dec 2026 11:54:31 -0500
+Message-ID: <20261221171316.1184659-356-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,322 +72,300 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Dennis Rijsdijk <hello@dennis.gg>
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
 
-[ Upstream commit 8871f7433d225c24b27c00a0a6130977b8b4c61e ]
+[ Upstream commit 4f8c177caac8ecdedeb95caa673214fc3f6a75cb ]
 
-The Elgato Wave:3 (0fd9:0070) records digital silence from its
-microphone when capture is started while playback to its headphone
-jack is already running. Starting capture first works. With PipeWire
-this makes the microphone go silent when an application starts
-recording while audio is playing.
+sparse building mm/ reports an error for every pgd_clear() caller:
 
-The Elgato XLR Dock had the same problem and was fixed by enforcing the
-generic implicit feedback mode. The same flag fixes the Wave:3: with it,
-capture returns audio in both start orders. One case remains at 96 kHz,
-which the device advertises but Elgato's specifications do not list
-(only 48 kHz): when playback starts first right after the device ran at
-48 kHz, capture is still occasionally silent (2 of 10 tries, against
-every try without the flag). At a steady rate, and at 48 kHz in all
-cases tried, it did not happen.
+  mm/pgtable-generic.c:30:9: error: incompatible types in conditional expression (different base types):
+  mm/pgtable-generic.c:30:9:    void
+  mm/pgtable-generic.c:30:9:    int
 
-Add a quirk entry for the device.
+pgtable_l5_enabled() ? native_pgd_clear(pgd) : 0 mixes a void function
+call with an int constant. C11 6.5.15 requires the second and third
+operands of a conditional expression to both have arithmetic type, both
+have the same structure or union type, both have void type, or to be
+compatible pointer types. void and int are none of those, so this is a
+type error, not just a style issue. GCC accepts it as an extension, and
+the result type is void, so there is no runtime effect today.
 
-The patch and this description were prepared with an AI coding
-assistant (Claude Code, Claude Opus 5.5); I reproduced the problem and
-tested the fix on the device.
+The macro only exists when the p4d level is not folded, that is, when
+CONFIG_PGTABLE_LEVELS > 4; with a folded p4d, asm-generic/pgtable-nop4d.h
+defines pgd_clear() as a no-op.
 
-Link: https://lore.kernel.org/all/CAOUQ8cqoTYm-0xeh1jk6bPo7Qd81+rFBz+my-ByMudzZ_6E0wQ@mail.gmail.com/
-Signed-off-by: Dennis Rijsdijk <hello@dennis.gg>
-Link: https://patch.msgid.link/20261124-b4-implicit-fb-v1-1-99c0526a01f0@dennis.gg
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+All callers use pgd_clear() as a statement (mm/memory.c and friends), so
+use the do { } while (0) form, matching the paravirt definition in
+asm/paravirt.h.
+
+Found by running sparse 0.6.5-rc1 over mm/. No functional change.
+
+Signed-off-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Signed-off-by: Dave Hansen <dave.hansen@linux.intel.com>
+Link: https://patch.msgid.link/20260923212731.19599-1-azpijr@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `8871f7433d225` to the checked-out v7.3.6 tree.** With
-headphone playback already running, the Wave:3 recorded silence in every
-unquirked 48 kHz trial. Enabling the existing implicit-feedback mode
-produced audio in more than 60 consecutive playback-first starts. The
-local backport needs only the two upstream lines with adjusted context.
-It passes `git apply --check`, and the patched `quirks.o` compiles.
-[Hardware test results](https://patch.msgid.link/20261124-b4-implicit-
-fb-v1-1-99c0526a01f0@dennis.gg) · [Verified v7.3.6
-backport](/tmp/wave3-review.jNRLTYQh/wave3-v7.3.6.patch)
+**Backport `4f8c177caac8e` to the checked-out Linux 7.3.6 tree.** I
+reproduced a build failure on the actual `mm/pgtable-generic.o` target
+when sparse errors are fatal. The patch fixes that failure, applies
+cleanly, and produces a byte-identical GCC object.
 
-**One correction matters for stable users.** Elgato lists both 48 and 96
-kHz for the original Wave:3. The remaining silence in 2 of 10 playback-
-first trials immediately after switching from 48 to 96 kHz is therefore
-a limitation at a supported rate. The quirk still improved that case and
-passed all 30 steady-rate 96 kHz trials. [Elgato
-specifications](https://help.elgato.com/hc/en-
-us/articles/360044557692-Elgato-Wave-3-MK-1-Technical-Specifications) ·
-[Author’s test matrix](https://patch.msgid.link/20261124-b4-implicit-
-fb-v1-1-99c0526a01f0@dennis.gg)
+| Local test on Linux 7.3.6 | Before patch | After patch |
+|---|---|---|
+| GCC build of `mm/pgtable-generic.o` | Passed | Passed, identical
+object |
+| `make C=2 mm/pgtable-generic.o` | Printed the `void`/`int` error,
+exited 0 | Clean, exited 0 |
+| `make C=2 CF=-Wsparse-error mm/pgtable-generic.o` | Failed, `make`
+exited 2 | Passed, exited 0 |
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** `ALSA: usb-audio` · `Add` · select generic implicit
-  feedback for Elgato Wave:3, USB ID `0fd9:0070`.
-- **1.2 Record:** The four trailers, in order, are `Link:` to the [XLR
-  Dock report](https://lore.kernel.org/all/CAOUQ8cqoTYm-
-  0xeh1jk6bPo7Qd81+rFBz+my-ByMudzZ_6E0wQ@mail.gmail.com/), `Signed-off-
-  by: Dennis Rijsdijk <hello@dennis.gg>`, `Link:` to the [Wave:3
-  submission](https://patch.msgid.link/20261124-b4-implicit-
-  fb-v1-1-99c0526a01f0@dennis.gg), and `Signed-off-by: Takashi Iwai
-  <tiwai@suse.de>`. There are no other trailers. The author reports
-  personal hardware testing in the body.
-- **1.3 Record:** Applications receive all-zero microphone samples when
-  capture starts after headphone playback. Capture-first works. The
-  author identifies stream order and feedback selection as the
-  conditions that change the result. The internal device cause and first
-  affected kernel are unknown. The submission identifies the test kernel
-  as v7.4-rc4 and the device release as `bcdDevice 1.24`.
-- **1.4 Record:** The subject says “Add,” but the body documents a
-  reproducible recording failure and measures the effect of the
-  workaround.
+- **1.1 Record:** Subsystem `x86/mm`, action **Fix**. The patch corrects
+  the operand types in the native `pgd_clear()` macro.
+- **1.2 Record:** `Signed-off-by: Jose A. Perez de Azpillaga
+  <azpijr@gmail.com>`, `Signed-off-by: Dave Hansen
+  <dave.hansen@linux.intel.com>`, and `Link:` to the [original submissio
+  n](https://patch.msgid.link/20260923212731.19599-1-azpijr@gmail.com).
+  These are the complete trailers.
+- **1.3 Record:** The author reported sparse 0.6.5-rc1 diagnosing
+  `mm/pgtable-generic.c:30:9`. One arm of `?:` calls a function
+  returning `void`; the other is the integer `0`. The message identifies
+  the unfolded-P4D configuration and gives no affected release number or
+  runtime failure.
+- **1.4 Record:** This is an explicit type-correctness fix. The reported
+  symptom and the locally reproduced symptom match.
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One hunk in `sound/usb/quirks.c`, two lines added,
-  zero removed. It changes the static `quirk_flags_table[]` initializer.
-  No function changes.
-- **2.2 Record:** Before the change, the default table lookup has no
-  Wave:3 match. Afterward, a match for `0fd9:0070` sets
-  `QUIRK_FLAG_GENERIC_IMPLICIT_FB` during card creation. Playback format
-  setup can then select a suitable capture endpoint as its feedback
-  source. [Table lookup](/home/sasha/linux-cve/sound/usb/quirks.c:2739)
-  · [Flag consumer](/home/sasha/linux-cve/sound/usb/implicit.c:352)
-- **2.3 Record:** This is a hardware workaround for order-dependent
-  silent capture. The driver already implements the endpoint handling.
-  The patch supplies the missing device-specific default.
-- **2.4 Record:** The match uses an exact vendor and product ID. The
-  regression surface is the Wave:3’s duplex behavior. The author also
-  tested capture-first, restarting playback during capture, and
-  headphone output. The principal qualification is the remaining rate-
-  transition failure.
+- **2.1 Record:** One file, one hunk, five lines added and one removed.
+  The only changed definition is `pgd_clear()` in [the x86 page-table
+  header](/home/sasha/linux-cve/arch/x86/include/asm/pgtable.h:69).
+- **2.2 Record:** Previously the conditional called `native_pgd_clear()`
+  when five-level paging was active and evaluated `0` otherwise. The
+  replacement uses `do { if (...) native_pgd_clear(pgdp); } while (0)`.
+  Both forms evaluate the pointer argument only on the active branch.
+- **2.3 Record:** This is a C conditional-expression type error. A
+  statement-form `if` expresses the operation without combining
+  incompatible operands.
+- **2.4 Record:** Regression risk is very low. The predicate and clear
+  operation are preserved, every relevant caller uses statement syntax,
+  and GCC generated identical objects for the tested caller.
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the neighboring Hauppauge entry to
-  `ce47d47e5cc8` and the generic-feedback flag check to `0f1f7a666139`.
-  Ancestry checks place the flag in v5.19-rc1 and in local `HEAD`.
-  Neither commit establishes when the Wave:3 first exhibited silent
-  capture.
-- **3.2 Record:** No `Fixes:` target exists to investigate. The XLR Dock
-  commit mentioned in the body is a precedent for the workaround.
-- **3.3 Record:** Local file history includes independent quirks for
-  PreSonus and Logitech devices. Upstream `84ea739fa99f` added the
-  adjacent XLR Dock row for `0fd9:00a6`. It is absent locally and
-  accounts for the patch-context conflict.
-- **3.4 Record:** The path-limited author search through the candidate
-  found only this `sound/usb` commit by Dennis Rijsdijk. He supplied the
-  hardware tests. Takashi Iwai, listed as a SOUND maintainer, committed
-  the change. [Local MAINTAINERS](/home/sasha/linux-
-  cve/MAINTAINERS:25610)
-- **3.5 Record:** The local tree contains the table macro, flag, parser
-  and endpoint implementation. The Wave:3 row has no dependency on the
-  XLR Dock row. The one-patch submission stands alone.
+- **3.1 Record:** Blame attributes the current line to `ed7588d5dc6f5`,
+  which changed the spelling of `pgtable_l5_enabled()`. Following blame
+  through its parent found the actual introduction in `98219dda2ab56`,
+  *x86/mm: Fold p4d page table layer at runtime*. Its diff first adds `:
+  0`. Release ancestry places it after v4.16 and in v4.17-rc1. It is an
+  ancestor of local `HEAD`.
+- **3.2 Record:** The candidate has no `Fixes:` trailer to follow. The
+  introducing commit was independently verified from the diff and
+  ancestry.
+- **3.3 Record:** The last 20 local header changes include THP, PTE-
+  accessor, and `ptdesc` work. The only difference between the candidate
+  parent’s header and the local header is in `pmd_modify()`, outside the
+  candidate hunk.
+- **3.4 Record:** The bounded x86 author-history search found this
+  candidate as Jose A. Perez de Azpillaga’s only matching change since
+  January 2025 through the upstream reference searched. Dave Hansen
+  committed it and is listed as an x86 and x86 MM maintainer.
+  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:29613)
+- **3.5 Record:** The patch is standalone. Both the predicate and native
+  helper exist locally, and the change introduces no dependency.
 
-### Phase 4 — Mailing list and external evidence
+### Phase 4 — Mailing list
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID. It found one
-  revision, v1, dated November 24. Iwai’s reply confirmed acceptance.
-  The retrieved thread contains no objection, revision request, or
-  stable nomination.
-  [Submission](https://patch.msgid.link/20261124-b4-implicit-
-  fb-v1-1-99c0526a01f0@dennis.gg) · [Maintainer
-  reply](https://lore.kernel.org/all/87v75l8ks1.wl-tiwai@suse.de/)
-- **4.2 Record:** `b4 dig -w` listed Dennis Rijsdijk, SOUND maintainers
-  Jaroslav Kysela and Takashi Iwai, `linux-sound`, and `linux-kernel`.
-  Iwai replied. The thread supplies no formal `Reviewed-by:` or
-  independent `Tested-by:`.
-- **4.3 Record:** Rijsdijk’s Wave:3 tests used direct ALSA playback and
-  capture as well as PipeWire 1.6.10. With the flag, PipeWire captured
-  audio in 6/6 trials at 48 kHz and 8/8 at forced 96 kHz. The linked
-  report from James Barnette concerns the **XLR Dock**. A separate
-  Wave:3 report concerns mixer probing. Neither supplies a second
-  reporter for this Wave:3 start-order failure. [Wave:3
-  tests](https://patch.msgid.link/20261124-b4-implicit-
-  fb-v1-1-99c0526a01f0@dennis.gg) · [Dock report](https://lore.kernel.or
-  g/all/CAOUQ8cqoTYm-0xeh1jk6bPo7Qd81+rFBz+my-
-  ByMudzZ_6E0wQ@mail.gmail.com/) · [Separate mixer
-  report](https://lore.kernel.org/all/CAPDzCUta6FOAVR1rVJjYrsTdqNKvU-
-  OTh=1UnjC1vn4vJu2rXA@mail.gmail.com/)
-- **4.4 Record:** The archive identifies the Wave:3 change as a single
-  patch. The XLR Dock patch had its own submission and revision history.
-  [XLR Dock submission](https://patch.msgid.link/20261123081549.2237366-
-  1-calmasacow@gmail.com)
-- **4.5 Record:** Stable-list and stable-recipient searches for the
-  product name and USB ID returned no matches. I found no stable-
-  specific technical objection or nomination.
+- **4.1 Record:** `b4 dig` matched the submission by exact patch ID. `b4
+  dig -a` printed a duplicate v1 result. Reading the thread and
+  searching the subject resolved that duplication to one `[PATCH]`
+  submission and one tip-bot application notice. I found no later
+  revision, objection, or reviewer nomination in that record. [Original
+  thread](https://lore.kernel.org/all/20260923212731.19599-1-
+  azpijr@gmail.com/)
+- **4.2 Record:** `b4 dig -w` confirmed recipients included Dave Hansen,
+  Thomas Gleixner, Ingo Molnar, Borislav Petkov, `x86@kernel.org`,
+  Andrew Morton, and LKML. Hansen’s sign-off and committer identity are
+  verified. The thread contains no separate `Reviewed-by` or `Tested-by`
+  reply. [Application notice](https://lore.kernel.org/all/179027786597.2
+  819794.11702575723414712469.tip-bot2@tip-bot2/)
+- **4.3 Record:** The submission is the author’s first-hand sparse
+  report. Searching the diagnostic found the submission and bot notice.
+  The number of other affected users is unverified.
+- **4.4 Record:** The original was a single, unnumbered patch. The
+  author and subject searches found no companion patch needed for the
+  fix.
+- **4.5 Record:** Stable-list searches for the subject and diagnostic
+  found no matching discussion. The verdict rests on the local build
+  results.
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** No function is added or modified. The direct reader of
-  the changed table is `snd_usb_init_quirk_flags_table()`.
-- **5.2 Record:** The initialization path is `usb_audio_probe()` →
-  `snd_usb_audio_create()` → `snd_usb_init_quirk_flags()` →
-  `snd_usb_init_quirk_flags_table()`. The lookup occurs during USB
-  device setup. [Card creation](/home/sasha/linux-
-  cve/sound/usb/card.c:792) · [Default lookup](/home/sasha/linux-
-  cve/sound/usb/card.c:724)
-- **5.3 Record:** During stream parsing,
-  `snd_usb_audioformat_set_sync_ep()` calls
-  `snd_usb_parse_implicit_fb_quirk()`. For asynchronous playback, the
-  generic helper checks adjacent interfaces for an asynchronous
-  isochronous IN endpoint. A match records the endpoint and sets
-  `fmt->implicit_fb`. [Endpoint selection](/home/sasha/linux-
-  cve/sound/usb/implicit.c:237) · [Format update](/home/sasha/linux-
-  cve/sound/usb/implicit.c:84)
-- **5.4 Record:** PCM hardware setup finds the matching capture format,
-  opens the sync endpoint and associates it with playback. In implicit-
-  feedback mode, playback can queue outgoing transfers from returning
-  capture transfers. Normal ALSA PCM operations reach this path, as the
-  direct ALSA and PipeWire tests confirm. [PCM setup](/home/sasha/linux-
-  cve/sound/usb/pcm.c:506) · [Transfer startup](/home/sasha/linux-
-  cve/sound/usb/endpoint.c:1603)
-- **5.5 Record:** Local Yamaha THR5, Steinberg UR22 and M-Audio Fast
-  Track entries already select this flag by device ID. [Yamaha and
-  Steinberg entries](/home/sasha/linux-cve/sound/usb/quirks.c:2296) ·
-  [M-Audio entries](/home/sasha/linux-cve/sound/usb/quirks.c:2362)
+- **5.1 Record:** `pgd_clear()` is the only modified macro. No function
+  body changes.
+- **5.2 Record:** The x86 and generic MM sources contain statement uses
+  in `pgd_clear_bad()`, `free_p4d_range()`, `pgd_clear_tests()`,
+  `pgd_populate_tests()`, `destroy_args()`, `kasan_free_p4d()`,
+  `kasan_remove_zero_shadow()`, `clear_pgds()`, and `mop_up_one_pmd()`.
+  The last is used by preallocated-PMD cleanup, whose loop counts are
+  zero on the affected non-PAE configuration. [Reported
+  caller](/home/sasha/linux-cve/mm/pgtable-generic.c:30) · [Teardown
+  caller](/home/sasha/linux-cve/mm/memory.c:282)
+- **5.3 Record:** `native_pgd_clear()` returns `void` and calls
+  `native_set_pgd(pgd, native_make_pgd(0))`. The setter performs the
+  page-table write. [Native implementation](/home/sasha/linux-
+  cve/arch/x86/include/asm/pgtable_64.h:158)
+- **5.4 Record:** Ordinary process exit can reach the macro. On the last
+  `mm` reference, `mmput()` leads through `__mmput()`, `exit_mmap()`,
+  `free_pgtables()`, `free_pgd_range()`, and `free_p4d_range()`. The
+  verified failure occurs during source checking, before any process
+  executes that path. [Last-reference handling](/home/sasha/linux-
+  cve/kernel/fork.c:1212) · [Page-table teardown](/home/sasha/linux-
+  cve/mm/mmap.c:1327)
+- **5.5 Record:** The paravirtual `pgd_clear()` already uses a guarded
+  `do/while` statement. The compile-time folded implementation is an
+  empty `void` function. Nearby native `p4d_clear()`, `pud_clear()`, and
+  `pmd_clear()` definitions directly invoke their helpers. [Paravirtual
+  definition](/home/sasha/linux-cve/arch/x86/include/asm/paravirt.h:447)
+  · [Folded definition](/home/sasha/linux-cve/include/asm-
+  generic/pgtable-nop4d.h:24)
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138`. The local default table lacks `0fd9:0070`. Local
-  `sound/usb/implicit.c` is byte-identical to that of the author’s test
-  kernel. The missing default is verified locally. Physical reproduction
-  on v7.3.6 was unavailable.
-- **6.2 Record:** The upstream diff fails `git apply --check`, and a
-  three-way file merge conflicts at the missing XLR Dock row. Inserting
-  the exact two upstream lines between the local Hauppauge and
-  SteelSeries entries passes `git apply --check`. The adapted
-  translation unit compiled with local Kbuild. [Local insertion
-  point](/home/sasha/linux-cve/sound/usb/quirks.c:2410) · [Checked
-  patch](/tmp/wave3-review.jNRLTYQh/wave3-v7.3.6.patch)
-- **6.3 Record:** Searches of local USB-audio code and path-limited
-  history found no equivalent Wave:3 default. The existing `implicit_fb`
-  option can select the behavior manually. [Local option
-  documentation](/home/sasha/linux-cve/Documentation/sound/alsa-
-  configuration.rst:2269)
+- **6.1 Record:** `HEAD` is exactly `v7.3.6`, commit `1a0388846138e`.
+  The offending expression is present at line 69. The tested x86-64
+  configuration has `CONFIG_PGTABLE_LEVELS=5` with `CONFIG_PARAVIRT_XXL`
+  disabled.
+- **6.2 Record:** `git apply --check` passed. The original patch also
+  applied to an isolated copy of the local header and passed the
+  targeted build without adjustment.
+- **6.3 Record:** The local header retains the original expression, the
+  path-limited history search found no equivalent fix, and the unpatched
+  target reproduced the diagnostic.
 
 ### Phase 7 — Subsystem
 
-- **7.1 Record:** ALSA USB audio is an **IMPORTANT** device-driver
-  subsystem. This change affects one product in `snd-usb-audio`, built
-  under `CONFIG_SND_USB_AUDIO`. [Driver Makefile](/home/sasha/linux-
-  cve/sound/usb/Makefile:32)
-- **7.2 Record:** The latest 20 local `sound/usb` commits show active
-  maintenance, including device quirks, mixer fixes and transfer
-  handling. That history establishes subsystem activity. It does not
-  date the hardware issue.
+- **7.1 Record:** **CORE**, within x86 memory management. The macro
+  participates in address-space teardown. The diagnostic affects builds
+  selecting the native, unfolded definition.
+- **7.2 Record:** The latest 20 local `arch/x86/mm` commits show active
+  maintenance, including ASID allocation, page attributes, and page-
+  table freeing. Blame dates this particular expression to 2018.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is users of USB ID `0fd9:0070`
-  who record through the microphone while playing through its headphone
-  output.
-- **8.2 Record:** Starting capture during playback triggers the failure
-  through ordinary audio operations. A user with access to the PCM
-  device or desktop audio session can encounter it. The unquirked 48 kHz
-  failure occurred on every reported playback-first attempt.
-- **8.3 Record:** **HIGH for the affected recording.** Capture delivers
-  all-zero samples, so the application misses the microphone audio for
-  that take. The report describes a device-function failure with no
-  kernel crash or system hang.
-- **8.4 Record:** **High benefit for affected users, low regression
-  risk.** The exact-ID quirk eliminated observed 48 kHz failures and
-  improved 96 kHz behavior. The residual failures after a rate change
-  limit the benefit at 96 kHz. The baseline failed every trial in that
-  case. [Test matrix](https://patch.msgid.link/20261124-b4-implicit-
-  fb-v1-1-99c0526a01f0@dennis.gg)
+- **8.1 Record:** The affected population is developers and build
+  systems checking the relevant x86 configuration with sparse.
+- **8.2 Record:** Checking a translation unit containing the expanded
+  macro triggers the diagnostic regardless of the build host’s runtime
+  paging mode. With `CF=-Wsparse-error`, that diagnostic stops the
+  tested Kbuild target. An unprivileged process can reach ordinary page-
+  table teardown, but the build diagnostic has no userspace runtime
+  trigger.
+- **8.3 Record:** **MEDIUM for strict sparse builds.** The target fails
+  deterministically. Default sparse checking reports the error and exits
+  successfully. No kernel crash, corruption, or security impact was
+  established.
+- **8.4 Record:** The benefit is narrow and demonstrated. The change
+  restores the strict checker build at very low regression risk. The
+  full 11,416-byte GCC object for `mm/pgtable-generic.c` matched before
+  and after.
 
-### Phase 9 — Stable criteria and decision
+### Phase 9 — Stable decision
 
-- **9.1 Record:** Evidence for backporting includes repeatable hardware
-  results, a single-device match, mature local feedback code, maintainer
-  acceptance and a compile-checked adaptation. The qualifications are
-  incomplete recovery after a 48→96 kHz transition and a minor context
-  conflict. The first affected release, internal device cause and
-  physical behavior on this exact checkout remain unverified.
+- **9.1 Record:** Evidence for backporting is the reproduced strict-
+  build failure, clean application, independent before-and-after test,
+  statement-only callers, and identical generated object. The limiting
+  factor is that ordinary GCC compilation already succeeds. Broader
+  deployment impact is unverified.
 - **9.2 Record:** The six requested criteria evaluate as follows. The
-  local rules explicitly include hardware quirks among qualifying fixes.
-  [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+  local rules explicitly include build errors. [Stable kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:10)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Exact flag and ID, hardware A/B
-tests, local object compiled |
-| Fixes a real user-visible bug | PASS | Direct ALSA and PipeWire
-recordings contained silence |
-| Important issue | PASS | Loss of the device’s primary recording
-function |
-| Small and contained | PASS | One table entry, two added lines |
-| No new feature or API | PASS | Selects existing feedback behavior |
-| Applies to this tree | PASS | Context-adjusted patch passes `git apply
---check` |
+| Obviously correct and tested | PASS | Before-and-after Kbuild and
+sparse tests |
+| Fixes a real bug affecting users | PASS | Reproduced error in a
+documented kernel checking workflow |
+| Important issue | PASS | Strict sparse checking stops the build target
+|
+| Small and contained | PASS | One macro, +5/−1 |
+| No new feature or API | PASS | Existing statement callers and clear
+semantics preserved |
+| Applies to the local tree | PASS | Dry-run, actual application, and
+targeted build succeeded |
 
-- **9.3 Record:** The qualifying exception is a device-specific hardware
-  workaround in an existing driver.
-- **9.4 Record:** Backport the Wave:3 entry to v7.3.6 with the verified
-  context adjustment. The XLR Dock commit is unnecessary for this fix.
+- **9.3 Record:** The **build-fix exception** applies. Kbuild documents
+  both `C=2` and `CF` for running and configuring sparse. [Kernel sparse
+  documentation](/home/sasha/linux-cve/Documentation/dev-
+  tools/sparse.rst:74)
+- **9.4 Record:** The demonstrated build benefit and low regression risk
+  justify backporting this commit to Linux 7.3.6.
 
 ### Verification
 
-| Phase | Actions and results |
+| Phase | Verification performed and result |
 |---|---|
-| 1 | Located the candidate by a subject search restricted to
-`sound/usb/quirks.c`. `git show` confirmed the author, committer, body
-and all four trailers. |
-| 2 | `git show --numstat` and the full hunk confirmed `+2/−0`.
-Inspected `DEVICE_FLG`, the table reader and the flag consumer. |
-| 3 | Used line-limited `git blame`, path-limited file and author
-history, `git show` on the flag and Dock commits, and `git merge-base
---is-ancestor` against release tags and `HEAD`. Checked maintainer
-identities in `MAINTAINERS`. |
-| 4 | `b4 dig -c`, `-a`, `-w`, `-m` and `b4 mbox` recovered the exact
-submission, revision, recipients, reply and linked report. Direct web
-access to lore failed, and an initial Python b4 query failed to
-initialize its cache. The archive queries succeeded through liblore. A
-positive-control query confirmed stable-list search was working. Checked
-the sample rates against Elgato’s official specifications. |
-| 5 | Semcode was unavailable. Searched and read the probe, format
-parser, PCM callbacks, endpoint startup and sibling device entries.
-Traced PCM operation dispatch in `sound/core/pcm_native.c`. |
-| 6 | `git describe`, the Makefile and `git rev-parse` established the
-target. Compared parser blob IDs, searched for equivalent defaults,
-tested the upstream patch and three-way merge, then checked the adapted
-diff and compiled `quirks.o` in `/tmp`. |
-| 7 | Read USB-audio Kconfig and Makefile entries and the latest 20
-path-limited subsystem commits. |
-| 8 | Checked the reported outcomes by rate, start order and audio
-stack. Local USB enumeration showed no Wave:3, so hardware results are
-attributed to the author. |
-| 9 | Read the checked-out stable rules, verified upstream ancestry and
-evaluated all six criteria against the hardware report and local
-applicability checks. |
+| 1 | Located the non-merge commit by path and subject. `git show`
+confirmed the message, authorship, diagnostic, and complete trailers. |
+| 2 | Inspected `git show --numstat --patch`, the macro guards, and the
+native helper. Confirmed one hunk and the same conditional clear
+operation. |
+| 3 | Used line-limited blame, parent diffs, path-limited history and
+author searches, release-boundary ancestry checks, and `MAINTAINERS`.
+Distinguished the introducing commit from the later spelling change. |
+| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Direct browser fetches failed, so
+I retrieved the lore thread mbox and archive search responses directly.
+The stable subject search returned “No results found.” |
+| 5 | Semcode was unavailable. `git grep`, `rg`, and function-body
+inspection verified the callers, callees, folded alternatives, and last-
+reference teardown chain. |
+| 6 | Checked the exact Git tag, Makefile version, configuration, local
+source, candidate-parent diff, and clean application. The reviewed files
+matched `HEAD` after testing. |
+| 7 | Read the local x86 maintainer entries and the last 20 path-limited
+`arch/x86/mm` commits. |
+| 8 | Ran GCC, default sparse, and strict sparse directly and through
+the actual Kbuild target. Used Debian’s checksum-verified `0.6.5~rc1-2`
+sparse package. A separate minimal GCC/Clang test also diagnosed the
+mixed operands under `-Wpedantic -Werror`. |
+| 9 | Checked the results against the local stable rules. Testing
+covered the affected translation unit. A full kernel build, boot test,
+and distribution adoption of strict sparse checking were unverified. |
+
+The sandbox and the first scratch patch attempt encountered exhausted
+`/tmp` inodes. The comparison was rerun successfully using workspace
+temporary storage. All commands finished and the temporary build
+directories were removed.
 
 **YES**
 
- sound/usb/quirks.c | 2 ++
- 1 file changed, 2 insertions(+)
+ arch/x86/include/asm/pgtable.h | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index 735e114962676..9e79f833122b2 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -2594,6 +2594,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
- 		   QUIRK_FLAG_FIXED_RATE),
- 	DEVICE_FLG(0x0fd9, 0x0008, /* Hauppauge HVR-950Q */
- 		   QUIRK_FLAG_SHARE_MEDIA_DEVICE | QUIRK_FLAG_ALIGN_TRANSFER),
-+	DEVICE_FLG(0x0fd9, 0x0070, /* Elgato Wave:3 */
-+		   QUIRK_FLAG_GENERIC_IMPLICIT_FB),
- 	DEVICE_FLG(0x0fd9, 0x00a6, /* Elgato XLR Dock */
- 		   QUIRK_FLAG_GENERIC_IMPLICIT_FB),
- 	DEVICE_FLG(0x1038, 0x1294, /* SteelSeries Arctis Pro Wireless */
+diff --git a/arch/x86/include/asm/pgtable.h b/arch/x86/include/asm/pgtable.h
+index d551120a7c889..c79554dac5f75 100644
+--- a/arch/x86/include/asm/pgtable.h
++++ b/arch/x86/include/asm/pgtable.h
+@@ -66,7 +66,11 @@ extern pmdval_t early_pmd_flags;
+ 
+ #ifndef __PAGETABLE_P4D_FOLDED
+ #define set_pgd(pgdp, pgd)		native_set_pgd(pgdp, pgd)
+-#define pgd_clear(pgd)			(pgtable_l5_enabled() ? native_pgd_clear(pgd) : 0)
++#define pgd_clear(pgdp)			\
++do {					\
++	if (pgtable_l5_enabled())	\
++		native_pgd_clear(pgdp);	\
++} while (0)
+ #endif
+ 
+ #ifndef set_p4d
 -- 
 2.53.0
 
