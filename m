@@ -1,62 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873369;
-	b=iBC14926f89q5MxGjN16PfVRiUH6eqxEiJovHBlPgb0mysWAYmRGU9ZzuelxHDbBZRuc
-	 +ws+IVkHErJ71OY+KDo7EXe0L5n4tR8EmndFi+5J3PxxXSpL4pl/Owu0VGunHazkR+RhZ
-	 9o39XnNDIx7MXmQoUXLVkHoPCh/Wmv/smP80OPARAU9RY1CVMwKCXuSaSEhNjFSBiDmKC
-	 zOelIMqPAI3V2G71jvYoBxxwAlLgEQeaF/Lw9AUcsf+nX/I0T8EbPOqd3+j1YVuytWnna
-	 4OJmYGdmESGF7/DqR4EIwLdBDtq8HxYxGkChs2bJNECNkIPwTZpq49RnWcv+IhushzQ==
+	t=1797873371;
+	b=kbDUDy20k7EK3jGt1yZTdMGVDJ2ZTm8z15cITV6WUEdMJfvXmaiNWl4zNVj8MSHLN6kk
+	 pPSiIWfcpvqMJAYIeh3gTP6aHSz04cpf1QDu0qf0+lc+oqEu783rsqnzjrfOHCrBTIVkS
+	 S3DMMyH2l1LHo3J2NCvWm8ZEDA14y9X41K7FmpMesCgglEcnMxOpFJWSvZw+w5jDYhmht
+	 vVfYPnKkZXplMgCx+SGq/S1cYSZDyzoLO/ccK1JZACyU56uBrnKrKz79Ytoe8ZM8UwrK1
+	 bYtKzhS73KytXODKB2c3IZqQiE4cLSvgnZeQrW+/sSwN4ofdVMQZZrU2TAtYooc1g2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873369;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873371;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=RGt+AoU1u6CTlYX68yIEqBjqm3jPu09pzUf/2ymA320=;
-	b=LcS07lR/07++yoKnTzZithiqLlyF9K/ke50MAiY23SIOHGnC9Dj4pTmAUG5JBZ85v2i/
-	 kBcCLo6aGHyHyFzSyfHI00BcAHo3tipvBlnPqQ8pwZj4xuWtXCzaP8InnAZELJHCh6gyk
-	 /fM9WyxhsJcM/jDDDKR6WIhYNPyIWiZaXQHbmHwDCrxCVO/hgikCiokGdbP+T1uXdsRIx
-	 40gy8/+9ygB+EmZn+IXjXwU5FoAIyGpp0XR8UhGwf+jHMUNuptWMXqrcKf6CTY/ovC1WQ
-	 MMvT9zVm9ncpr56EL6BjaCffkDSfw7UuaoeVRhQ/xxvarsHjtX1H497PlYRgwF/Impw==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=bd32lggLI+U2kdi475r5P/Ewfq9Po71BajfaAIMBpIg=;
+	b=AmSpxPRTESHhdLH9pWcqfvRd+/K5+wlyNHQxkDfRrDZ7m473rleZOwlbP1pmJN1Vl0/j
+	 lEtYFQxatgErOya5htS40rmtnRDTHCs4TxXpPXWup2KaubZhkklXab7SwsCXvQYkoh409
+	 sQibWggCHcsqGjkrdTfQ8v1zaFbXvWCsJSC9kpws5g9ufWZEL+c6BwTmGPh8+KPYeDAsw
+	 jp/ufEOomMoYJORax/g0YVxkFS+wCu9dgHdsCVJTZ2oE2GmfwD1htz88b/+tfAYBLOW58
+	 +t8kKLTpx4lnYOfJdn/j46Q08scQpzwVsRhRy/rIR3qz7LyJg3aE18NqDfW5a21gXcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hvBQ3UcQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TOfwGsUV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88C2660A380D;
-	Mon, 21 Dec 2026 17:16:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F9CD606A6B3;
+	Mon, 21 Dec 2026 17:16:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hvBQ3UcQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 108D61F00AE9;
-	Mon, 21 Dec 2026 17:16:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TOfwGsUV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F63F1F000DB;
+	Mon, 21 Dec 2026 17:16:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873369;
-	bh=RGt+AoU1u6CTlYX68yIEqBjqm3jPu09pzUf/2ymA320=;
+	s=k20260515; t=1797873371;
+	bh=bd32lggLI+U2kdi475r5P/Ewfq9Po71BajfaAIMBpIg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hvBQ3UcQsbtwm9iYXqZe8+RjkadsGNeh+iB8vItEw8ix5btBbv2YvxzDvdvBhzgJi
-	 3sf+Zyh9e5Ox3LLOsbP8pwemIsCRv/2dnQ1RzPpaMTKc6v2MXXKMBvV7MYktI7/V2E
-	 IcFAI0+ulWl8xm2K6vlgHr20CJuLgi1m68V55PMWh+WmBW5rdiuY/CejPZ0XulW3lr
-	 uGg4orVCTt8IgBBpvhBvmhTiL8M19q2ATyWqNnoPR36uUr6OivnV9YeLrDZs8zUsIv
-	 J0IyhDGgfHROP8+o37xIQMmPEWqMP1F6l3mMadzKNXAcBfgnc2cewBU64E7LtAp8NU
-	 jLvIb2KCAUMLg==
+	b=TOfwGsUVz4o5GKfcUI2ca4k01nDFoLEpNoQ1qCi75JH1gM++GlOKhEdbCXEwG9b4t
+	 YSV5w1S+R6glXiyE30Z7U4Ju8ecvY1owHVrZNbzfaTDd6PiUFtx7qWO3MgwxZwVxx0
+	 0fDFtwP0uw5P+OLGspfXqE55LLurAnVF869SqfBMf98hcXOPHeaYrsIrHJ+tQ/Wppe
+	 CIFfCak6xtPbUhAaezh6iWpTVF6McwMdhHEXpFYZ7IZPcsQiUXmyz4CgaiyG+zkLQJ
+	 ADe/XzLe3nfEP9lPFbeFRMGCE10nMqB5rVF53ZhnEf2+SY8i9+D1SiUtDXTXt/bz2K
+	 zh/n3kfMiPdaQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Lijo Lazar <lijo.lazar@amd.com>,
-	Mukul Joshi <mukul.joshi@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: =?UTF-8?q?Iv=C3=A1n=20Ezequiel=20Rodriguez?= <ivanrwcm25@gmail.com>,
+	Jonathan Corbet <corbet@lwn.net>,
 	Sasha Levin <sashal@kernel.org>,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: Use 100M as refclock for SOCv1.0
-Date: Mon, 21 Dec 2026 11:50:09 -0500
-Message-ID: <20261221171316.1184659-94-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] docs: vduse: align documentation with current uapi and driver
+Date: Mon, 21 Dec 2026 11:50:10 -0500
+Message-ID: <20261221171316.1184659-95-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,304 +63,358 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Lijo Lazar <lijo.lazar@amd.com>
+From: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
 
-[ Upstream commit 90580da8ce3f78461b1c33d075cb4ebf847d1efe ]
+[ Upstream commit 61b8aea52f539ca5e6a9e20c226c5bdfa53df4b1 ]
 
-When VBIOS is not available, fallback to use 100M for refclock value.
+Update supported device IDs (block, net, fs), all six read/write message
+types, the VDUSE_VQ_INJECT_IRQ ioctl name, and VQ_SETUP group vs asid
+usage per include/uapi/linux/vduse.h.
 
-Signed-off-by: Lijo Lazar <lijo.lazar@amd.com>
-Reviewed-by: Mukul Joshi <mukul.joshi@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
+Signed-off-by: Jonathan Corbet <corbet@lwn.net>
+Message-ID: <20260831143125.151360-6-ivanrwcm25@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The checked-out tree is v7.3.6. `soc_v1_0_get_xclk()` is already here
-and still returns an uninitialized reference clock when VBIOS is absent.
-This change supplies the 100 MHz default on that path and should be
-backported.
+Backport `61b8aea52f53` to the checked-out **Linux v7.3.6** tree. Its
+VDUSE guide names an ioctl and a structure member that both fail to
+compile against this tree’s UAPI. The replacements compile, the driver
+implements all six documented requests, and the patch applies cleanly
+without prerequisites or code changes.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Subsystem `drm/amdgpu`, action "Use". Intent: when VBIOS
-is missing on SOCv1.0, use a 100 MHz reference clock.
+| Step | Record: |
+|---|---|
+| 1.1 | Subsystem `docs: vduse`. Action verb `align`. The stated intent
+is to bring the userspace guide into agreement with the VDUSE UAPI and
+driver. |
+| 1.2 | The complete trailers are `Signed-off-by: Iván Ezequiel
+Rodriguez <ivanrwcm25@gmail.com>`, `Signed-off-by: Jonathan Corbet
+<corbet@lwn.net>`, and `Message-ID:
+<20260831143125.151360-6-ivanrwcm25@gmail.com>`. There are no reporter,
+tester, reviewer, acknowledgment, `Fixes`, `Link`, or stable Cc
+trailers. |
+| 1.3 | The body identifies four discrepancies: supported device types,
+the message list, the interrupt ioctl, and the queue-setup field. It
+describes documentation drift and gives no crash, user incident, or
+affected version. The series cover letter says the author found the
+discrepancies while checking v7.3-rc1. [Cover letter](https://lore.kerne
+l.org/all/20260831143125.151360-1-ivanrwcm25@gmail.com/) |
+| 1.4 | The neutral verb understates a concrete defect. C code following
+either of two explicit instructions in the existing guide fails to
+compile. |
 
-**Step 1.2.** Tags present:
-- `Signed-off-by: Lijo Lazar <lijo.lazar@amd.com>` (author)
-- `Reviewed-by: Mukul Joshi <mukul.joshi@amd.com>`
-- `Signed-off-by: Alex Deucher <alexander.deucher@amd.com>` (amdgpu
-  maintainer)
-- No `Fixes:`, `Reported-by:`, `Tested-by:`, `Link:`, or `Cc: stable`.
-  That absence is expected for this review and is not a reason to reject
-  the patch.
+### Phase 2 — Diff analysis
 
-**Step 1.3.** The body says that if VBIOS is unavailable, the refclock
-falls back to 100 MHz. It does not include a stack trace, a reproducer,
-or a version range. The failure mode is an unset reference clock, which
-this driver reports to userspace as the GPU timestamp frequency.
+| Step | Record: |
+|---|---|
+| 2.1 | One file, `Documentation/userspace-api/vduse.rst`, with 21
+insertions and 12 deletions. No function changes. |
+| 2.2 | The five Git hunks (1) expand the supported-device list from
+block to block, network, and filesystem, (2) replace the three-message
+count with a description of requests delivered by `read(2)`, (3) add
+group-ASID, queue-ready, and suspend requests with their conditions, (4)
+correct `VDUSE_INJECT_VQ_IRQ` to `VDUSE_VQ_INJECT_IRQ`, and (5) document
+`vduse_vq_config.group` for queue setup and the separate request that
+assigns an ASID to a group. |
+| 2.3 | This is a userspace documentation correctness bug. The old text
+gives an undefined ioctl, identifies a nonexistent setup member, and
+omits requests a backend can receive. |
+| 2.4 | The technical corrections agree with the local header and
+driver. Both revisions of the page parsed without Docutils diagnostics.
+The remaining concern is the clarity of the device-security paragraph,
+which Corbet raised in review. [Review
+reply](https://lore.kernel.org/all/87ik4670u4.fsf@trenco.lwn.net/) |
 
-**Step 1.4.** This is a real bug fix written as a fallback, not a
-feature. The same class of change (hardcoded 100 MHz RLC reference clock
-so GPU timestamps are valid) was previously sent to stable for Renoir
-(`6e80fb8ab04f6`).
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 | Blame traces the reversed ioctl name to `7bc7f61897b66`, the
+original v5.15 guide. The correct macro already existed then. The block-
+only statement became stale when network support landed in v6.10
+(`894452180d732`), followed by filesystem support in v6.15
+(`fc80842a2799f`). The erroneous `.asid` instruction came from
+`7a9dc249e7509` in v7.0. Group-ASID messaging also landed in v7.0, and
+queue-ready and suspend messaging landed in v7.3. |
+| 3.2 | No `Fixes` trailer to follow. Blame and release-tag ancestry
+independently establish the origins above. |
+| 3.3 | The local guide has three commits in its history: its
+introduction, an underline-warning fix, and the ASID section. The
+candidate was submitted as patch 5/7. The other six patches touch
+different files. |
+| 3.4 | Rodriguez’s path-limited history includes UAPI documentation
+corrections for ntsync, futex2, and DMA-BUF heaps. `MAINTAINERS`
+identifies Corbet as documentation maintainer and Jason Wang as a
+virtio-core maintainer. |
+| 3.5 | The implementation commits for group ASIDs (`079212f6877e5`),
+queue-ready (`4c318d91cc60a`), and suspend (`b282418bc3661`) are all
+ancestors of local `HEAD`. The documentation change stands alone here. |
 
-**Step 2.1.** One file, `drivers/gpu/drm/amd/amdgpu/soc_v1_0.c`. One
-function, `soc_v1_0_get_xclk()`. About +5/−1. Single-function surgical
-change.
+### Phase 4 — Mailing-list investigation
 
-**Step 2.2.** Before, the function always returned
-`adev->clock.spll.reference_freq`. After, if `adev->bios` is NULL it
-returns `10000` (100 MHz in the driver's 10 kHz units). If a VBIOS image
-is present, the return value is unchanged.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched patch 5/7 by exact patch ID. Its revision
+search found v1 only. Corbet said the revised security paragraph was
+harder to understand and asked what “security implications” meant. His
+reply raised no objection to the UAPI corrections and made no stable
+nomination. [Original patch](https://lore.kernel.org/all/20260831143125.
+151360-6-ivanrwcm25@gmail.com/) · [Corbet’s
+reply](https://lore.kernel.org/all/87ik4670u4.fsf@trenco.lwn.net/) |
+| 4.2 | `b4 dig -w` identified Rodriguez, Corbet, Wang, Bartosz
+Golaszewski, Mickaël Salaün, Sumit Semwal, and the linux-doc, linux-
+kernel, and linux-gpio lists. Corbet replied directly. The recovered
+thread contains no VDUSE review or test endorsement from Wang. |
+| 4.3 | There is no linked bug report or `Reported-by` trailer. The
+cover letter attributes the finding to a source comparison. The number
+of affected users is unknown. |
+| 4.4 | The series covers futex2, Landlock, GPIO, DMA-BUF heaps, VDUSE,
+and the ioctl registry. The GPIO behavior change is independent of
+VDUSE. [Series cover letter](https://lore.kernel.org/all/20260831143125.
+151360-1-ivanrwcm25@gmail.com/) |
+| 4.5 | No stable-specific discussion appeared in the recovered thread.
+A wider stable-list search was inconclusive because direct archive
+requests returned HTTP 403 and fallback searches yielded no verifiable
+discussion. |
 
-**Step 2.3.** Logic/correctness fix and a hardware default.
-`reference_freq` is filled only by
-`amdgpu_atomfirmware_get_clock_info()` /
-`amdgpu_atombios_get_clock_info()`, and `amdgpu_device.c` runs that only
-when `adev->bios` is set. `adev` comes from `devm_drm_dev_alloc()` →
-`kzalloc()`, so with no VBIOS the field stays 0. The only caller that
-applies to this generation is `AMDGPU_INFO_DEV_INFO` in `amdgpu_kms.c`,
-which publishes `gpu_counter_freq = amdgpu_asic_get_xclk(adev) * 10`. A
-zero result is a 0 kHz crystal frequency for GPU timestamps. Legacy
-powerplay callers of `amdgpu_asic_get_xclk()` do not run on GC 12.1 /
-SOCv1.0.
+### Phase 5 — Code semantics
 
-**Step 2.4.** The change is obviously correct and minimal. The VBIOS
-path is untouched, so it cannot change clocks on boards that have a
-VBIOS. `10000` is the same constant `soc15_get_xclk()` already returns
-for several data-center MP1 versions, and it matches `core_refclk_10khz`
-in the atom firmware parser. Regression risk is low.
+| Step | Record: |
+|---|---|
+| 5.1 | The patch modifies no functions. The relevant implementation is
+the VDUSE ioctl handler, vDPA callbacks, and per-device read/write
+handlers. |
+| 5.2 | The control-device ioctl dispatches `VDUSE_CREATE_DEV` through
+`vduse_validate_config()`, which checks the device allowlist. The per-
+device file operations dispatch queue setup and interrupt injection to
+`vduse_dev_ioctl()`. The vDPA operation tables register the group-ASID
+and queue-ready callbacks. The driver selects the suspend-capable table
+when `VDUSE_F_SUSPEND` is enabled. [VDUSE driver](/home/sasha/linux-
+cve/drivers/vdpa/vdpa_user/vduse_dev.c:2566) |
+| 5.3 | `VDUSE_VQ_SETUP` validates and stores `config.group`.
+`vduse_set_group_asid()` sends the group and ASID together and updates
+the mapping after a successful response. The queue-ready callback tests
+`VDUSE_F_QUEUE_READY` before sending its request. [Queue
+setup](/home/sasha/linux-cve/drivers/vdpa/vdpa_user/vduse_dev.c:1574) ·
+[Group-ASID callback](/home/sasha/linux-
+cve/drivers/vdpa/vdpa_user/vduse_dev.c:736) |
+| 5.4 | All six request types have driver producers. They use
+`vduse_dev_msg_sync()` to queue a request. The backend reads it through
+`vduse_dev_read_iter()` and writes a response matched by request ID
+through `vduse_dev_write_iter()`. These are userspace-facing operations
+on the per-device file. [Request enum](/home/sasha/linux-
+cve/include/uapi/linux/vduse.h:335) · [Message
+handling](/home/sasha/linux-cve/drivers/vdpa/vdpa_user/vduse_dev.c:258)
+|
+| 5.5 | A scoped search found the reversed IRQ spelling only in the
+guide. The UAPI definition and driver ioctl case agree on
+`VDUSE_VQ_INJECT_IRQ`. The nearby `VDUSE_IOTLB_GET_FD2` example
+legitimately uses `.asid` on a *different structure*, which explains why
+the field distinction matters. [Ioctl definition](/home/sasha/linux-
+cve/include/uapi/linux/vduse.h:245) · [IOTLB example](/home/sasha/linux-
+cve/Documentation/userspace-api/vduse.rst:258) |
 
-## Phase 3: Git history
+### Phase 6 — Local applicability
 
-**Step 3.1.** `git blame` attributes `soc_v1_0_get_xclk()` to
-`297b0cebbcc3aa` ("drm/amdgpu: Add soc v1_0 support", 2025-12-08). That
-commit is an ancestor of HEAD. The one-line return has not been modified
-since the file was added.
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` reports `v7.3.6` at `1a0388846138`. The
+guide’s blob is `81479d47c8b91`, exactly the candidate’s preimage. All
+four discrepancies are present. |
+| 6.2 | `git apply --check --verbose` succeeded on the checkout. No
+context adjustment or prerequisite backport is needed. |
+| 6.3 | The local file history, exact blob match, and direct inspection
+confirm that no equivalent correction has reached this guide. |
 
-**Step 3.2.** No `Fixes:` tag. The bug arrived with the SOCv1.0 support
-commit itself.
+### Phase 7 — Subsystem context
 
-**Step 3.3.** Recent history of this file is other SOCv1.0 bring-up
-(partition zero-divisor guards, reset, doorbells, clockgating). None of
-those change `get_xclk`. The mailed series is `[PATCH 1/4]` through
-`[PATCH 4/4]`, but patches 2–4 are unrelated (PM unload timeout, a reset
-handler, SMU v15.0.8 reset init) and are not prerequisites.
+| Step | Record: |
+|---|---|
+| 7.1 | **IMPORTANT, subsystem-specific.** This is the userspace API
+guide for VDUSE backends. Runtime use of the driver is gated by
+`CONFIG_VDPA_USER`. [Kconfig](/home/sasha/linux-
+cve/drivers/vdpa/Kconfig:35) |
+| 7.2 | The last 20 local VDUSE driver commits include feature
+negotiation, queue-ready, suspend, alignment validation, and compat
+ioctl changes. The guide’s most recent local update covers ASIDs and
+predates the two newest message types. |
 
-**Step 3.4.** Lijo Lazar writes and reviews amdgpu SOC/PM code
-(including the review on `a101cfbd27711`, the SOCv1.0 zero-divisor
-guard). Alex Deucher applied the patch. The drm-next-7.4 pull lists it
-under Lijo Lazar.
+### Phase 8 — Impact and risk
 
-**Step 3.5.** No dependency on another commit. The function,
-`adev->bios`, and `adev->clock.spll.reference_freq` all exist in this
-tree. It can be applied by itself.
+| Step | Record: |
+|---|---|
+| 8.1 | The affected population is developers implementing VDUSE
+userspace backends, particularly those using queue groups or negotiating
+queue-ready or suspend support. |
+| 8.2 | Following either incorrect identifier in C triggers a
+deterministic compiler error. This requires no privilege, running VDUSE
+device, or timing condition. Receiving the optional messages at runtime
+requires the corresponding API version or feature. |
+| 8.3 | **LOW kernel severity, concrete userspace build impact.** The
+compiler rejected both `VDUSE_INJECT_VQ_IRQ` and `.asid` on `struct
+vduse_vq_config`. No kernel crash, corruption, security incident, or
+deployed backend failure was established. |
+| 8.4 | **Moderate benefit for affected developers, very low backport
+risk.** The change supplies usable names and a complete request list for
+this checkout. Its only identified drawback is the unclear security
+wording. |
 
-## Phase 4: Mailing list
+### Phase 9 — Synthesis
 
-**Step 4.1.** The commit is not in this tree, so there is no local SHA
-for `b4 dig`. Lore search found the submission:
-https://lore.kernel.org/amd-
-gfx/20260821161147.753435-1-alexander.deucher@amd.com/ (21 Aug 2026,
-`[PATCH 1/4]`). The diff matches the candidate. No v2 was found. No
-replies, NAKs, or stable nominations turned up on that message. It is
-listed in Alex Deucher's `[pull] amdgpu, amdkfd, drm, UAPI drm-next-7.4`
-(https://lore.kernel.org/all/20260910213040.826425-1-
-alexander.deucher@amd.com/).
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** two reproduced compilation errors, three omitted
+request types, verified device support, exact preimage, and a clean
+apply. **Against:** limited audience, low severity, and Corbet’s wording
+concern. **Unresolved:** independent stable-list discussion, field
+incidence, and end-to-end backend testing. None is needed to establish
+the two identifier errors. |
+| 9.2 | **1. Correct and tested — PASS.** UAPI compiler probes, driver
+inspection, and RST parsing verified the changes. **2. Real user-facing
+bug — PASS.** Two documented instructions fail against the shipped
+header. **3. Serious runtime issue — FAIL.** No crash, security failure,
+corruption, or deadlock was established. **4. Small and contained —
+PASS.** One RST file, +21/−12. **5. No new feature or API — PASS.** All
+documented interfaces exist locally. **6. Applies locally — PASS.**
+Direct apply check succeeded. |
+| 9.3 | The documentation-fix exception applies. The local stable rules
+exclude trivial edits without user benefit. Correcting two unusable
+programming instructions has a demonstrated benefit. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:10) |
+| 9.4 | The technical corrections are accurate for v7.3.6 and
+independently useful. The wording concern does not undermine the device
+IDs, message conditions, ioctl name, or queue-group semantics. |
 
-**Step 4.2.** Recipients were `amd-gfx@lists.freedesktop.org`, with Lijo
-Lazar, Mukul Joshi, and Alex Deucher on Cc. `Reviewed-by: Mukul Joshi`
-was already on the patch. Alex Deucher sent it and later pulled it.
+### Verification
 
-**Step 4.3.** No bug-report `Link:` or `Reported-by:`.
-
-**Step 4.4.** The 2/4–4/4 patches are separate fixes bundled in one `git
-send-email` invocation. This patch does not depend on them.
-
-**Step 4.5.** A lore stable-list query for this subject returned HTTP
-404. No stable discussion was found. That is not evidence against the
-fix.
-
-## Phase 5: Call chain
-
-**Step 5.1.** Modified function: `soc_v1_0_get_xclk()`. It is installed
-as `soc_v1_0_asic_funcs.get_xclk` and reached through
-`amdgpu_asic_get_xclk()`.
-
-**Step 5.2.** Callers of `amdgpu_asic_get_xclk()` in this tree are
-`amdgpu_kms.c` (`AMDGPU_INFO_DEV_INFO`) and old powerplay/DPM code (SI,
-CI, Tonga, Fiji, Vega10/20, Polaris, SMU7). SOCv1.0 is GC 12.1.0 and
-does not use those powerplay paths. The reachable caller is the info
-ioctl, which any DRM client can issue.
-
-**Step 5.3.** The function only reads `adev->bios` and
-`adev->clock.spll.reference_freq`. No locks, allocations, or I/O.
-
-**Step 5.4.** Reachable from userspace via `DRM_IOCTL_AMDGPU_INFO`. The
-zero value is produced only when the driver has continued init without a
-VBIOS. That path exists: `amdgpu_device_get_vbios_flags()` returns
-`AMDGPU_VBIOS_OPTIONAL` when `aid_mask` is set and
-`amdgpu_passthrough()` is true, and init then logs "proceeding without
-VBIOS image" and skips clock init. `soc_v1_0_init_soc_config()` fills
-`aid_mask` from `amdgpu_discovery_set_ip_blocks()`, which runs before
-that VBIOS check. GC 12.1.0 is not in the discovery list that sets
-`AMD_IS_APU`, so the `AMDGPU_VBIOS_SKIP` APU path does not apply to this
-chip in this tree. The reachable case is multi-AID SOCv1.0 passthrough
-with no VBIOS image.
-
-**Step 5.5.** `soc15_get_xclk()` already returns `10000` for MP1
-12.0.0/12.0.1/13.0.6/13.0.12/13.0.14. `nv_get_xclk()` and
-`soc24_get_xclk()` still return `reference_freq` with no fallback. Those
-are different ASICs; this patch does not need to change them.
-
-## Phase 6: This tree
-
-**Step 6.1.** `git describe HEAD` is `v7.3.6` (`VERSION=7`,
-`PATCHLEVEL=3`, `SUBLEVEL=6`). `soc_v1_0.c` is present.
-`soc_v1_0_get_xclk()` still returns `adev->clock.spll.reference_freq`
-with no VBIOS check. The bug is in this tree. The string "100MHz is the
-default" is not in the tree.
-
-**Step 6.2.** The pre-change function body matches the patch context.
-Expected to apply cleanly.
-
-**Step 6.3.** No other fix for this refclock is in the file history.
-`git log --grep` limited to this file found nothing.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** DRM amdgpu, a specific new ASIC (SOCv1.0 / GC 12.1.0).
-Criticality: important for users of that GPU, peripheral relative to the
-whole kernel.
-
-**Step 7.2.** The file is actively changing (clockgating, VCN,
-partition, reset). The missing fallback was left in the original support
-commit and is still unfixed here.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Driver-specific and config-specific: SOCv1.0 devices that
-probe without a VBIOS. In this tree that is multi-AID passthrough where
-VBIOS fetch fails. Boards that have a VBIOS are unaffected.
-
-**Step 8.2.** Trigger is device init without a VBIOS, then any client
-querying `AMDGPU_INFO_DEV_INFO` or converting `AMDGPU_INFO_TIMESTAMP`
-with that frequency. Unprivileged clients that can open the DRM node can
-observe it. It is not a timing race.
-
-**Step 8.3.** Kernel failure mode is not an oops. Userspace is told the
-GPU counter runs at 0 kHz, so timestamp conversion is wrong and a
-divisor of zero is possible in userspace. Severity: high for that
-configuration, medium as a kernel bug (wrong ABI data, not a panic or
-corruption). The analogous Renoir clock fix was treated as stable
-material because it broke GPU timestamps.
-
-**Step 8.4.** Benefit is a correct timestamp frequency on a path the
-driver already allows. Risk is very low: one function, VBIOS behavior
-unchanged, constant already used for other AMD data-center parts.
-
-## Phase 9: Synthesis
-
-For backporting: the bug is present in v7.3.6; a missing VBIOS leaves
-the refclock at 0; that 0 is published as `gpu_counter_freq`; the fix is
-five lines, maintainer-applied, and reviewed; the 100 MHz value matches
-existing amdgpu practice; the VBIOS path does not change.
-
-Against: no kernel crash, no CVE, no syzbot report, and the trigger is
-limited to SOCv1.0 without VBIOS. The commit message does not spell out
-the userspace symptom.
-
-Stable checklist:
-1. Obviously correct and tested: PASS. Straight fallback, maintainer
-   sign-off, reviewed. No separate `Tested-by`.
-2. Fixes a real bug that affects users: PASS. Zero GPU counter frequency
-   on the no-VBIOS path this driver supports.
-3. Important: PASS. Wrong/zero timestamp clock on supported hardware.
-   Same issue class as the Renoir stable fix. Not a panic.
-4. Small and contained: PASS. One function, about five lines.
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS. The buggy function is unchanged since it
-   was introduced.
-
-Exception category: hardware clock workaround for an existing driver,
-same idea as a quirk. Not a new device ID, DT update, build fix, or docs
-fix.
-
-Verification:
-- [Phase 1] Parsed subject and body. Tags: Lijo Lazar SOB, Mukul Joshi
-  Reviewed-by, Alex Deucher SOB. No Fixes, Reported-by, Link, or Cc
-  stable.
-- [Phase 2] Diff is `soc_v1_0_get_xclk()`: return `10000` when
-  `!adev->bios`, otherwise `spll.reference_freq`.
-- [Phase 2] `amdgpu_device.c` initializes clocks only inside `if
-  (adev->bios)`.
-- [Phase 2] `amdgpu_atomfirmware.c` writes `spll->reference_freq` from
-  `core_refclk_10khz` / gfx_info refclk.
-- [Phase 2] `drm_drv.c` `__devm_drm_dev_alloc()` uses `kzalloc`, so an
-  unread `reference_freq` is 0.
-- [Phase 2] `amdgpu_kms.c:950` sets `gpu_counter_freq =
-  amdgpu_asic_get_xclk(adev) * 10`.
-- [Phase 2] Tree-wide search of `amdgpu_asic_get_xclk` shows no other
-  caller on the GC 12.1 path. No kernel divide-by-xclk on this ASIC.
-- [Phase 3] `git blame -L 145,160`: lines from `297b0cebbcc3aa`. `git
-  merge-base --is-ancestor` of that commit against HEAD succeeded.
-- [Phase 3] `git log --oneline -30 -- soc_v1_0.c`: no refclock fallback.
-  Zero-divisor commit `a101cfbd27711` is a different bug.
-- [Phase 3] Lore series mates 2/4, 3/4, 4/4 have different subjects and
-  authors' areas; not prerequisites.
-- [Phase 4] Lore: https://lore.kernel.org/amd-
-  gfx/20260821161147.753435-1-alexander.deucher@amd.com/
-- [Phase 4] amdgpu 7.4 pull lists "drm/amdgpu: Use 100M as refclock for
-  SOCv1.0" under Lijo Lazar.
-- [Phase 4] Stable-list query returned HTTP 404. No discussion recorded.
-- [Phase 5] `soc_v1_0_asic_funcs.get_xclk` wired at `soc_v1_0.c:265`.
-- [Phase 5] `amdgpu_device_get_vbios_flags()`: `AMDGPU_VBIOS_OPTIONAL`
-  iff `aid_mask` and `amdgpu_passthrough()`. `AMDGPU_VBIOS_SKIP` also
-  requires `AMD_IS_APU`.
-- [Phase 5] Discovery sets `AMD_IS_APU` for GC 9.1.0 through 11.7.1
-  only. GC 12.1.0 is not in that list.
-- [Phase 5] `soc_v1_0_init_soc_config()` sets `aid_mask` and is called
-  from `amdgpu_discovery_set_ip_blocks()` before the VBIOS read.
-- [Phase 6] `git describe HEAD` → `v7.3.6`. Current
-  `soc_v1_0_get_xclk()` still returns `reference_freq` only. Fallback
-  comment is absent.
-- [Phase 8] Failure mode verified as a 0 kHz `gpu_counter_freq` ioctl
-  result, not a kernel oops.
-- UNVERIFIED: no upstream SHA was extracted, and no userspace divisor
-  was executed. The ioctl value of 0 is what this tree publishes.
+- **Phase 1.** Located the candidate by a path-limited subject search.
+  `git show -s` verified the author, committer, body, and complete
+  trailers.
+- **Phase 2.** `git show --numstat` and the full diff verified the file
+  count, line counts, and five hunks. `git diff --check` passed.
+  Docutils parsed both Git blobs without diagnostics.
+- **Phase 3.** Range-limited `git blame`, path-limited file and author
+  logs, historical header inspection, and `git merge-base --is-ancestor`
+  against release tags and `HEAD` verified the origins, release
+  boundaries, and local prerequisites.
+- **Phase 4.** `b4 dig -c`, `-a`, `-w`, and `-m` identified the exact
+  patch, revision, recipients, and discussion. I read the recovered
+  12-message thread, including Corbet’s patch-specific reply. Direct web
+  access failed, mirror requests failed, and the `lei` retries timed out
+  or returned no messages. An independent stable-list discussion remains
+  **unverified**.
+- **Phase 5.** Semcode was unavailable. Scoped `git grep`, `rg`, and
+  direct reads verified the six request producers, feature checks,
+  callback tables, file operations, group storage, response matching,
+  and IRQ dispatch. I also checked the separate management-device class
+  table: it advertises block and net, while the actual VDUSE creation
+  allowlist accepts block, net, and filesystem.
+- **Phase 6.** `git describe HEAD`, the Makefile version, the guide’s
+  blob ID, a targeted worktree comparison, file history, and `git apply
+  --check --verbose` verified the exact target and clean applicability.
+- **Phase 7.** `MAINTAINERS`, VDUSE Kconfig, and path-limited driver and
+  guide histories verified ownership, configuration, and subsystem
+  activity.
+- **Phase 8.** Separate `cc -fsyntax-only` probes against the checkout’s
+  header rejected the old macro and old member. A probe using the
+  corrected ioctl, `.group`, all six request types, both feature bits,
+  and the group-ASID payload passed. No runtime backend or full kernel
+  documentation build was run.
+- **Phase 9.** Read the checkout’s stable rules and compared them with
+  the verified scope, compiler results, review concern, and apply
+  result. The initial shell sandbox failed because `/tmp` had exhausted
+  its inodes. The repository checks were rerun successfully, and all
+  verification commands finished.
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/soc_v1_0.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ Documentation/userspace-api/vduse.rst | 33 +++++++++++++++++----------
+ 1 file changed, 21 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c b/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c
-index 4820171be1d2b..90d750d660b17 100644
---- a/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c
-@@ -149,7 +149,11 @@ static u32 soc_v1_0_get_config_memsize(struct amdgpu_device *adev)
+diff --git a/Documentation/userspace-api/vduse.rst b/Documentation/userspace-api/vduse.rst
+index 81479d47c8b91..d316857ca5bde 100644
+--- a/Documentation/userspace-api/vduse.rst
++++ b/Documentation/userspace-api/vduse.rst
+@@ -11,11 +11,10 @@ to make the device emulation more secure, the emulated vDPA device's
+ control path is handled in the kernel and only the data path is
+ implemented in the userspace.
  
- static u32 soc_v1_0_get_xclk(struct amdgpu_device *adev)
- {
--	return adev->clock.spll.reference_freq;
-+	/* 100MHz is the default */
-+	if (!adev->bios)
-+		return 10000;
-+	else
-+		return adev->clock.spll.reference_freq;
- }
+-Note that only virtio block device is supported by VDUSE framework now,
+-which can reduce security risks when the userspace process that implements
+-the data path is run by an unprivileged user. The support for other device
+-types can be added after the security issue of corresponding device driver
+-is clarified or fixed in the future.
++Note that virtio block, network, and filesystem device types are supported
++by the VDUSE framework. Other device types may be added after the security
++implications of the corresponding device driver are clarified or fixed in
++the future.
  
- void soc_v1_0_grbm_select(struct amdgpu_device *adev,
+ Create/Destroy VDUSE devices
+ ----------------------------
+@@ -135,7 +134,8 @@ module as follows:
+ 		return 0;
+ 	}
+ 
+-There are now three types of messages introduced by VDUSE framework:
++The following control message types may be delivered via read(2) on
++/dev/vduse/$NAME:
+ 
+ - VDUSE_GET_VQ_STATE: Get the state for virtqueue, userspace should return
+   avail index for split virtqueue or the device/driver ring wrap counters and
+@@ -151,6 +151,15 @@ There are now three types of messages introduced by VDUSE framework:
+   IOVA range, userspace should firstly remove the old mapping, then setup the new
+   mapping via the VDUSE_IOTLB_GET_FD ioctl.
+ 
++- VDUSE_SET_VQ_GROUP_ASID: Notify userspace to change the address space of a
++  virtqueue group (API version 1).
++
++- VDUSE_SET_VQ_READY: Notify userspace that a virtqueue should become ready or
++  not ready (when VDUSE_F_QUEUE_READY is negotiated).
++
++- VDUSE_SUSPEND: Notify userspace that the device is being suspended (when
++  VDUSE_F_SUSPEND is negotiated).
++
+ After DRIVER_OK status bit is set via the VDUSE_SET_STATUS message, userspace is
+ able to start the dataplane processing as follows:
+ 
+@@ -227,7 +236,7 @@ able to start the dataplane processing as follows:
+    described by the descriptors in the descriptor table should be also mapped into
+    userspace via the VDUSE_IOTLB_GET_FD ioctl before accessing.
+ 
+-5. Inject an interrupt for specific virtqueue with the VDUSE_INJECT_VQ_IRQ ioctl
++5. Inject an interrupt for specific virtqueue with the VDUSE_VQ_INJECT_IRQ ioctl
+    after the used ring is filled.
+ 
+ Enabling ASID (API version 1)
+@@ -238,11 +247,11 @@ version 1. Set it up with ioctl(VDUSE_SET_API_VERSION) on `/dev/vduse/control`
+ and pass `VDUSE_API_VERSION_1` before creating a new VDUSE instance with
+ ioctl(VDUSE_CREATE_DEV).
+ 
+-Afterwards, you can use the member asid of ioctl(VDUSE_VQ_SETUP) argument to
+-select the address space of the IOTLB you are querying.  The driver could
+-change the address space of any virtqueue group by using the
+-VDUSE_SET_VQ_GROUP_ASID VDUSE message type, and the VDUSE instance needs to
+-reply with VDUSE_REQ_RESULT_OK if it was possible to change it.
++Afterwards, ioctl(VDUSE_VQ_SETUP) takes a virtqueue group index in
++struct vduse_vq_config::group.  The driver can change the address space
++of any virtqueue group by using the VDUSE_SET_VQ_GROUP_ASID message type,
++and the VDUSE instance needs to reply with VDUSE_REQ_RESULT_OK if it was
++possible to change it.
+ 
+ Similarly, you can use ioctl(VDUSE_IOTLB_GET_FD2) to obtain the file descriptor
+ describing an IOVA region of a specific ASID. Example usage:
 -- 
 2.53.0
 
