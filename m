@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868963;
-	b=E3R3GYqsgD6hpPWNGNaJkv3RKyi2YtD4GJZwrMkzpyN9r7azj87k+kRWzBQ7VrsTQYqN
-	 skxDfXxtMUmdJq1DXrzo0bnTb61bWDCth21YA033R7Cls87Z54zU27kDj3ZNBGAgw9H15
-	 mfd4NsX1QG08liFvgubRR4rQ+VWcgc2iVfPGJjXMPA9kItdghaUPTmMTO+RFiSm45AdgU
-	 Keh9kN2lLG6phO2pVGacB2GYVX0XAQHNjYDwUmlRgRhxGNzzmV8p45wDp40LbdES4RB5Z
-	 aEnXvtn86LXcQDV9TidmEodbDreK//heDhkfqORMehhFqokmAFV1ORV3BCyFZ4JJNxQ==
+	t=1797868966;
+	b=GVaib0uutpT34aKyL7bmw08kmmP+A39AaMPaBbICKZfSUwzOpbTgiZM02UcNZuvyvF2f
+	 xnzE0ucR7LWbYuYsJ4entWIrlzzM4pY2lZRsCkL1qmLMMxIP82x1st/V8nsLXj60waqiF
+	 NplQb5rzZt6Fy9tQiNFrFQ1B/+UJlDZRtfvOl7Oz/GkGuW+UdJFx81TXFBdXKbnSCHpxV
+	 VympPMJLWAyy8DZqP9cuBwv+3yTQ7OQufYM4z06heXJqkf5B6gd3+pTE1/f1NXqm/yW6i
+	 zubyJ5fyu7OqhdxgQAreSX5nZ/sp2iYfDcqyRv8kGZQ4zf0+za5lzdGpTIvOfoG/mDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868963;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868966;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tXAqtOKcYuUFa6MWQWT4fIu24g11GslOwkZVn1+v8XU=;
-	b=FlnD6ciyzGU/GPczjxkHBmgrhj3LwhFbdzvan3k25kXvvaDeIuB6xylVmaSMeGBle5Xr
-	 EESaWrEwtlxDJRoyJwdd3QaHyPECyp0+LX6ap7KLvA86ogc0Bfk0dsrj7EiWs+pWn9gS0
-	 dWrFfdOINyIUahDQR9LFe1z0IuPIhNGkrbeAAfthGzrFIiBLHPWF/jtkx8YJUquhlHREc
-	 1ZKB13AbclG/rRKYoJ0IuhJwQ2tSSvR8E798wg4y3d+cCWzqvP59yifQ/XeUgqh0JUR80
-	 mmoc8V/ei/s/X5LLmZgBRci08t8pN8GfWK7IgUuHgCkR90/QxMbFlzDxi8MPVhybgDw==
+	bh=VMxBl6k4/81c79IK16RhvHRjijUBtl7Xnhw7KHh9lAA=;
+	b=TVkLDkFkSA9asB8Emtlij/CAqXvRvLtjsqQ5UGZae4ej62TtEgqsDqbF11MSXavzDERD
+	 OAvFWrhwS7qo4/ODSrWmMmd7HUhu6iRiNlJkxunP7moykcA6Z3WogjTH5YPopjPTdlavK
+	 /9siiDjw9G1MLKmbaCWMEOw06vYzRkODSRHd35Ni4NqKmNdhpx7sqZ8BbFxXfi0DCoKhs
+	 pYO2UYd8zbsNeZS32Ihax2drukFPsJkTy+LOYJIugPh+or9WpylJuHg9lNsgUvfDzZCdv
+	 Ou7/IIKEAP8Bqf+/tFWP8Tajl+LsbKkqESnjbmu0SHFrRmqurR3fQGMfTd5OfuXYjaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e2emOHBJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q9vHqrLe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8D89606A31A;
-	Mon, 21 Dec 2026 16:02:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E292606A685;
+	Mon, 21 Dec 2026 16:02:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e2emOHBJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 274111F000D9;
-	Mon, 21 Dec 2026 16:02:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q9vHqrLe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A05951F000DA;
+	Mon, 21 Dec 2026 16:02:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868963;
-	bh=tXAqtOKcYuUFa6MWQWT4fIu24g11GslOwkZVn1+v8XU=;
+	s=korg; t=1797868966;
+	bh=VMxBl6k4/81c79IK16RhvHRjijUBtl7Xnhw7KHh9lAA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=e2emOHBJ1rcalo2sFAabW9+PaNuG65PsVFTnvHZtK50NG0dwLVvlbDo2SMCnOW5uj
-	 4N2eYWA/0J4sqWoGx0dqi0rAB2LFCpcEetjfkaIzfVZG3NTs3KoIie3yQApatl4xtr
-	 88avJp1ZVd82OrmSDrhLEMfJiTj/Fc/1st83HgIg=
+	b=q9vHqrLeAP7uZUS0ReiE3gVZH6fu6tCkvQuLF118BTviyo/F9VLhkX+l9Ivt2hdLP
+	 DvRzOJdFLxNfRapyaJHQgxaPnmTbCKi1rtBh5fmeJ144OyUCg8UJJSkMO1FM4ooW+9
+	 dFWgxSvCitvn+GbQ44Cbhg90btLDdnOLMz1qf41U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Timo Keller <tkeller@linux.ibm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>
-Subject: [PATCH 7.3 206/359] s390/uvdevice: Fix UVIO_SUPP_UDEV_INFO definition
-Date: Mon, 21 Dec 2026 16:51:46 +0100
-Message-ID: <20261221155110.852778688@linuxfoundation.org>
+	Patrick Lister <patrick.lister.dev@gmail.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Russell King <rmk+kernel@armlinux.org.uk>
+Subject: [PATCH 7.3 207/359] ARM: 9527/1: nwfpe: use task_pt_regs() to find user registers
+Date: Mon, 21 Dec 2026 16:51:47 +0100
+Message-ID: <20261221155110.876215126@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,37 +68,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Timo Keller <tkeller@linux.ibm.com>
+From: Patrick Lister <patrick.lister.dev@gmail.com>
 
-commit f4688a0803ff99d90b1e391bc9678fcc2fa5aa26 upstream.
+commit d2000735150e3eddc510075dec7b4e84d764fc76 upstream.
 
-UVIO_SUPP_UDEV_INFO refers to UVIO_IOCTL_UDEV_INFO_NR, which does not
-exist. The enum value is named UVIO_IOCTL_UVDEV_INFO_NR. The macro is
-not used in the kernel, so the typo went unnoticed, but any userspace
-using it fails to compile.
+NWFPE locates the trapping process's saved registers relative to
+current_thread_info(), assuming thread_info sits at the bottom of the
+kernel stack. Since ARM moved thread_info into task_struct, that
+expression points past the end of the task_struct instead.
 
-Use the correct enum value.
+This breaks FPA instruction emulation, as the user registers are
+never read or written and causes out-of-bounds reads and writes of
+kernel memory beyond the task_struct. Any unprivileged process can
+trigger this.
 
-Fixes: ea9d97163523 ("s390/uvdevice: Add info IOCTL")
-Cc: stable@vger.kernel.org # 6.5+
-Signed-off-by: Timo Keller <tkeller@linux.ibm.com>
-Reviewed-by: Steffen Eiden <seiden@linux.ibm.com>
-Signed-off-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+Fix by using task_pt_regs(current), which finds the registers on the
+stack.
+
+The bug was found with assistance from Claude Code (Anthropic), model
+Claude Opus 5.5 (claude-opus-5-5).
+
+Fixes: 18ed1c01a7dd ("ARM: smp: Enable THREAD_INFO_IN_TASK")
+Fixes: 9c46929e7989 ("ARM: implement THREAD_INFO_IN_TASK for uniprocessor systems")
+Cc: stable@vger.kernel.org # 5.16+
+Signed-off-by: Patrick Lister <patrick.lister.dev@gmail.com>
+Reviewed-by: Arnd Bergmann <arnd@arndb.de>
+Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/s390/include/uapi/asm/uvdevice.h |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/arm/nwfpe/fpa11.h |    7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
---- a/arch/s390/include/uapi/asm/uvdevice.h
-+++ b/arch/s390/include/uapi/asm/uvdevice.h
-@@ -96,7 +96,7 @@ enum UVIO_IOCTL_NR {
- #define UVIO_IOCTL_RETR_SECRET		UVIO_IOCTL(UVIO_IOCTL_RETR_SECRET_NR)
+--- a/arch/arm/nwfpe/fpa11.h
++++ b/arch/arm/nwfpe/fpa11.h
+@@ -13,13 +13,12 @@
+ #define GET_FPA11() ((FPA11 *)(&current_thread_info()->fpstate))
  
- #define UVIO_SUPP_CALL(nr)		(1ULL << (nr))
--#define UVIO_SUPP_UDEV_INFO		UVIO_SUPP_CALL(UVIO_IOCTL_UDEV_INFO_NR)
-+#define UVIO_SUPP_UDEV_INFO		UVIO_SUPP_CALL(UVIO_IOCTL_UVDEV_INFO_NR)
- #define UVIO_SUPP_ATT			UVIO_SUPP_CALL(UVIO_IOCTL_ATT_NR)
- #define UVIO_SUPP_ADD_SECRET		UVIO_SUPP_CALL(UVIO_IOCTL_ADD_SECRET_NR)
- #define UVIO_SUPP_LIST_SECRETS		UVIO_SUPP_CALL(UVIO_IOCTL_LIST_SECRETS_NR)
+ /*
+- * The processes registers are always at the very top of the 8K
+- * stack+task struct.  Use the same method as 'current' uses to
+- * reach them.
++ * The process's registers are saved at the top of its kernel stack.
+  */
+-#define GET_USERREG() ((struct pt_regs *)(THREAD_START_SP + (unsigned long)current_thread_info()) - 1)
++#define GET_USERREG() task_pt_regs(current)
+ 
+ #include <linux/thread_info.h>
++#include <linux/sched/task_stack.h>
+ 
+ /* includes */
+ #include "fpsr.h"		/* FP control and status register definitions */
 
 
