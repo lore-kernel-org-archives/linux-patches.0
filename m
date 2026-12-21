@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868861;
-	b=eHwLmFJ2/0pJDVFFOdifq8+FKXJURYFGY0T8uOARHKCSojQeFNRzOtXXz8o1UsGdzqFk
-	 g6FFHvl5AL+GjBGlXubf+ORmYc42ZK+wTLf4ujpvz6ml/DKcmyVJVK7W0PNNfnptjtFlo
-	 2fSh/3cX/2NHWFsFlHUh+9V6hwPRG4kgu/OSVjRnz/1D3g86tjqPyvzXlFrMc8w5p168G
-	 KIKOxKM9D9u7Aw/2tzhJXno/OkOlHo/fMdk4H5wImzDgRMKi2vwXabH7rz1oXTjxtsxkx
-	 gV3vhD0A83sXNXADcICD3cAhIM8lRenrvZ18+AmCZD9iyCWna1IL8zT3uUaPNxWwOlQ==
+	t=1797868864;
+	b=tylnHI8qaMWSAcIbok2fyW9yw+iVziC4uH/QFUH6A48VU5/xX3DpEtKH18X4EPIn9QGI
+	 1F+ZsLopdV2k/oxIPxjcA46iXI7naC9ht6XpNCbs6Y2mxwQKKcc8yLD7sXueArFd9f4i+
+	 /hAQCmycTA4lAHcInugmQn7QqV7ZaQcOkKzdsFxcWwMJi19sJp+8pPhN8blnz9aGM5TZ8
+	 g3ITxw4cjw3MTkkGiLSjDaGINTyv1Wt8SSI+rwleGxkk2b7KB7tdFwAEB7clk/nXucgYJ
+	 0MMevNzTUk1yAzvrNeeLuN1CCtx0vyFKVQMTHlAbv6C9UH8aSDR95jhGy8JQCVK83dQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868861;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868864;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=I5+rvCGkLFZXtUSOpDi2SFc2HuSDGDXcDhMWSoy4TJw=;
-	b=P+cFauV3UujxThr5CJLQuYr5t692VxVqKpcdjXGiycCCrtZ7SN5T9U9+YPrmAijVS0m+
-	 zlqrrZ7hPVxYYLgOV4Jy3WPmyeBWn/cEjVuZrWUJ2+r37ZGyYo+NVLQKqZgBMqYYhYB97
-	 BJafUHctzsxDiBK20SV49tVmE7qOI+F0LMOb3azExnKv0W7e87P1zMR/BOCWcMISxG9oI
-	 9d0qwj+a1hsT1/F3NTuVF58Y09JWTe8nCe7HSbkn5Z5a1nMm29bSIEDQfngkAcYU5o5MC
-	 Px24kw8DHWdnhS0bvMv9ZT27Jzr/4NECujV68B6f7K2FvSXaVQ9uUjAUjstfkSdNt6A==
+	bh=Jtbjdt6Kt2GWscWIaWC8oc1uTp9a9XYL2i+Ch3jjhYs=;
+	b=b6hgouEGMOnrGdQTCvxvSlePGMlHvLcq5QuEd7yDYnZCGKL+PM+DftkSTX9J95qREwgC
+	 hDz2jRsV+LPAP9yXq1SucBgPKYpil4ooOtKJ5pLp99FXv5cG8itK6aMXX+qLsAPStJ5HW
+	 RJOIrG4LebBGCeebIj/hnJgmLxMU744ej+wVF4vZs556gVNPTjR++Je9+xk7e/rS6E6jp
+	 5rP9LwTLE5xdyr0dcMQgvV7ISPwkC3bKAtuhzoeLgLJmc/PnyrFePEO83THgRV6N9VaDG
+	 rzWEOBjJDAg7nXtnfScVKWm7NJvCvCvV+hPdBQ769ztG6WybgbMP7F3SXl/B1UpAEIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HfDzW9qC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fjqN6Up7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 771CF606A33C;
-	Mon, 21 Dec 2026 16:01:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED6C0606A31A;
+	Mon, 21 Dec 2026 16:01:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HfDzW9qC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D99441F000DA;
-	Mon, 21 Dec 2026 16:01:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fjqN6Up7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B59E1F000DA;
+	Mon, 21 Dec 2026 16:01:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868861;
-	bh=I5+rvCGkLFZXtUSOpDi2SFc2HuSDGDXcDhMWSoy4TJw=;
+	s=korg; t=1797868863;
+	bh=Jtbjdt6Kt2GWscWIaWC8oc1uTp9a9XYL2i+Ch3jjhYs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HfDzW9qCG1BlMNN/vjYjFIdKK5Q9468UUQIg2VduyJSDaQOXamvygMKKPQu3ONyml
-	 F9qA7fntIZz/fIJP/Yv5fwZC8XUmRnIRtc69XG1i8TSTFlFcrQ567Pt5AbIkSSFSWn
-	 FaeslGndYMGU7mAAdRfB1ZBu8+LLKmuTFbNpFCYc=
+	b=fjqN6Up7hcW1TVjy0lz66D6QGUMiNUnmpqmwO37G0m/IW3rbPl9TwoOHlzkuIW7Te
+	 9YEsSRSD3crRXfW8nWxbXUGoNxbf72NsGUPTDqNfF+pkfPbUyO/PgsCGXcpleLqSKB
+	 NnZb9PMsCIbdbA29znBow9BhYqUE3K3WXG8IJvZs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tiezhu Yang <yangtiezhu@loongson.cn>,
+	Haoyu Sun <shyliuli@aosc.io>,
 	Huacai Chen <chenhuacai@loongson.cn>
-Subject: [PATCH 7.3 164/359] LoongArch: Only send SIGTRAP signal for ptrace single-step in do_watch()
-Date: Mon, 21 Dec 2026 16:51:04 +0100
-Message-ID: <20261221155109.887059964@linuxfoundation.org>
+Subject: [PATCH 7.3 165/359] LoongArch: Probe ftop instead of eflags for LBT sigcontext access
+Date: Mon, 21 Dec 2026 16:51:05 +0100
+Message-ID: <20261221155109.908645865@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -67,172 +67,81 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tiezhu Yang <yangtiezhu@loongson.cn>
+From: Haoyu Sun <shyliuli@aosc.io>
 
-commit 71080e781c6a3b516fa8de3ba361607e58608046 upstream.
+commit 68924007e279b221d3ddac98bcb55fe92b758620 upstream.
 
-This partially reverts commit f087903018e3 ("LoongArch: Only send
-SIGTRAP signal if necessary in do_watch()"), removing the redundant
-need_sigtrap variable and moving the ptrace SIGTRAP delivery into
-the TIF_SINGLESTEP branch where it is actually needed to notify the
-debugger after a single-step exception.
+In protected_save_lbt_context() and protected_restore_lbt_context(), the
+retry loop touches user memory outside lock_lbt_owner() to handle faults
+(such as COW) that cannot be resolved while page faults are disabled.
 
-Previously, the main aim of adding attr.sigtrap checks was to avoid
-forcing a SIGTRAP signal when attr.sigtrap is 0 so that normal perf
-tests could run properly.
+Currently it probes regs[0] and eflags, but "struct lbt_context" is laid
+out as:
 
-However, it mistakenly assumed that perf_bp_event() would not send
-a signal when attr.sigtrap is 1, which led to adding the redundant
-checks in breakpoint_handler() and watchpoint_handler().
+  struct lbt_context {
+      __u64 regs[4];
+      __u32 eflags;
+      __u32 ftop;
+  };
 
-The signals are already properly delivered through the functions
-{breakpoint,watchpoint}_handler() -> perf_bp_event() in the else
-branch (which handles hardware breakpoints and watchpoints):
+On the save path, extframe_alloc() enforces 16-byte alignment, so eflags
+and ftop stay on the same page and this cannot happen. On the restore
+path (rt_sigreturn), the context comes from userspace, where a misaligned
+frame could place ftop on a separate page.
 
-(1) For ptrace breakpoints and watchpoints, ptrace_hbptriggered()
-calls force_sig_ptrace_errno_trap() to send SIGTRAP with si_code
-TRAP_HWBKPT.
-
-(2) For perf events with attr.sigtrap set, send_sig_perf() sends
-SIGTRAP with si_code TRAP_PERF.
-
-So sending an extra SIGTRAP with si_code SI_KERNEL in do_watch() for
-the else branch is redundant, and breaks the perf_event semantics by
-delivering unexpected si_code SI_KERNEL instead of TRAP_PERF, causing
-the BPF selftest "perf_skip" to fail.
-
-Remove the redundant attr.sigtrap handling, and only send SIGTRAP for
-ptrace single-step in do_watch().
-
-Before:
-  $ sudo ./test_progs -t perf_skip
-  ...
-  handle_sigtrap:FAIL:si_code unexpected si_code: actual 128 != expected 6
-  ...
-  Summary: 0/0 PASSED, 0 SKIPPED, 1/0 FAILED
-
-After:
-  $ sudo ./test_progs -t perf_skip
-  ...
-  Summary: 1/0 PASSED, 0 SKIPPED, 0/0 FAILED
+Although the previous patch adds 16-byte alignment checks to reject the
+misaligned frames, probing ftop instead of eflags makes the code clearer
+and avoids relying implicitly on alignment to cover the end of the data
+struct. Since sizeof(struct lbt_context) is much smaller than a page, so
+probing regs[0] and ftop covers the entire struct.
 
 Cc: stable@vger.kernel.org
-Fixes: f087903018e3 ("LoongArch: Only send SIGTRAP signal if necessary in do_watch()")
-Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
+Link: https://github.com/AOSC-Dev/aosc-os-abbs/issues/18594
+Fixes: bd3c5798484a ("LoongArch: Add Loongson Binary Translation (LBT) extension support")
+Signed-off-by: Haoyu Sun <shyliuli@aosc.io>
 Signed-off-by: Huacai Chen <chenhuacai@loongson.cn>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/loongarch/include/asm/hw_breakpoint.h |    4 ++--
- arch/loongarch/kernel/hw_breakpoint.c      |   18 ++----------------
- arch/loongarch/kernel/traps.c              |   12 +++++-------
- 3 files changed, 9 insertions(+), 25 deletions(-)
+ arch/loongarch/kernel/signal.c |    8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
---- a/arch/loongarch/include/asm/hw_breakpoint.h
-+++ b/arch/loongarch/include/asm/hw_breakpoint.h
-@@ -116,8 +116,8 @@ extern void arch_uninstall_hw_breakpoint
- extern int hw_breakpoint_slots(int type);
- extern void hw_breakpoint_pmu_read(struct perf_event *bp);
+--- a/arch/loongarch/kernel/signal.c
++++ b/arch/loongarch/kernel/signal.c
+@@ -600,7 +600,7 @@ static int protected_save_lbt_context(st
+ 	struct lbt_context __user *lbt_ctx =
+ 		(struct lbt_context *)get_ctx_through_ctxinfo(info);
+ 	uint64_t __user *regs	= (uint64_t *)&lbt_ctx->regs;
+-	uint32_t __user *eflags	= (uint32_t *)&lbt_ctx->eflags;
++	uint32_t __user *ftop	= (uint32_t *)&lbt_ctx->ftop;
  
--bool breakpoint_handler(struct pt_regs *regs);
--bool watchpoint_handler(struct pt_regs *regs);
-+void breakpoint_handler(struct pt_regs *regs);
-+void watchpoint_handler(struct pt_regs *regs);
+ 	err |= __put_user(LBT_CTX_MAGIC, &info->magic);
+ 	err |= __put_user(extctx->lbt.size, &info->size);
+@@ -621,7 +621,7 @@ static int protected_save_lbt_context(st
+ 		if (likely(!err))
+ 			break;
+ 		/* Touch the LBT context and try again */
+-		err = __put_user(0, &regs[0]) | __put_user(0, eflags);
++		err = __put_user(0, &regs[0]) | __put_user(0, ftop);
  
- #ifdef CONFIG_HAVE_HW_BREAKPOINT
- extern void ptrace_hw_copy_thread(struct task_struct *task);
---- a/arch/loongarch/kernel/hw_breakpoint.c
-+++ b/arch/loongarch/kernel/hw_breakpoint.c
-@@ -485,11 +485,10 @@ NOKPROBE_SYMBOL(update_bp_registers);
- /*
-  * Debug exception handlers.
-  */
--bool breakpoint_handler(struct pt_regs *regs)
-+void breakpoint_handler(struct pt_regs *regs)
- {
- 	int i;
- 	unsigned int clear_mask = 0;
--	bool need_sigtrap = false;
- 	struct perf_event *bp, **slots;
+ 		if (err)
+ 			return err;
+@@ -637,7 +637,7 @@ static int protected_restore_lbt_context
+ 	struct lbt_context __user *lbt_ctx =
+ 		(struct lbt_context *)get_ctx_through_ctxinfo(info);
+ 	uint64_t __user *regs	= (uint64_t *)&lbt_ctx->regs;
+-	uint32_t __user *eflags	= (uint32_t *)&lbt_ctx->eflags;
++	uint32_t __user *ftop	= (uint32_t *)&lbt_ctx->ftop;
  
- 	slots = this_cpu_ptr(bp_on_reg);
-@@ -499,27 +498,20 @@ bool breakpoint_handler(struct pt_regs *
- 			bp = slots[i];
- 			if (bp == NULL)
- 				continue;
--
- 			perf_bp_event(bp, regs);
--			if (bp->attr.sigtrap)
--				need_sigtrap = true;
--
- 			clear_mask |= (0x1 << i);
- 		}
- 	}
+ 	while (1) {
+ 		lock_lbt_owner();
+@@ -654,7 +654,7 @@ static int protected_restore_lbt_context
+ 		if (likely(!err))
+ 			break;
+ 		/* Touch the LBT context and try again */
+-		err = __get_user(tmp, &regs[0]) | __get_user(tmp, eflags);
++		err = __get_user(tmp, &regs[0]) | __get_user(tmp, ftop);
  
- 	if (clear_mask)
- 		csr_write32(clear_mask | CSR_FWPS_SKIP, LOONGARCH_CSR_FWPS);
--
--	return need_sigtrap;
- }
- NOKPROBE_SYMBOL(breakpoint_handler);
- 
--bool watchpoint_handler(struct pt_regs *regs)
-+void watchpoint_handler(struct pt_regs *regs)
- {
- 	int i;
- 	unsigned int clear_mask = 0;
--	bool need_sigtrap = false;
- 	struct perf_event *wp, **slots;
- 
- 	slots = this_cpu_ptr(wp_on_reg);
-@@ -529,19 +521,13 @@ bool watchpoint_handler(struct pt_regs *
- 			wp = slots[i];
- 			if (wp == NULL)
- 				continue;
--
- 			perf_bp_event(wp, regs);
--			if (wp->attr.sigtrap)
--				need_sigtrap = true;
--
- 			clear_mask |= (0x1 << i);
- 		}
- 	}
- 
- 	if (clear_mask)
- 		csr_write32(clear_mask | CSR_MWPS_SKIP, LOONGARCH_CSR_MWPS);
--
--	return need_sigtrap;
- }
- NOKPROBE_SYMBOL(watchpoint_handler);
- 
---- a/arch/loongarch/kernel/traps.c
-+++ b/arch/loongarch/kernel/traps.c
-@@ -821,8 +821,6 @@ asmlinkage void noinstr do_watch(struct
- #ifndef CONFIG_HAVE_HW_BREAKPOINT
- 	pr_warn("Hardware watch point handler not implemented!\n");
- #else
--	bool need_sigtrap = !!current->ptrace;
--
- 	if (kgdb_breakpoint_handler(regs))
- 		goto out;
- 
-@@ -858,13 +856,13 @@ asmlinkage void noinstr do_watch(struct
- 				goto out;
- 			}
- 		}
-+
-+		if (current->ptrace)
-+			force_sig(SIGTRAP);
- 	} else {
--		need_sigtrap |= breakpoint_handler(regs);
--		need_sigtrap |= watchpoint_handler(regs);
-+		breakpoint_handler(regs);
-+		watchpoint_handler(regs);
- 	}
--
--	if (need_sigtrap)
--		force_sig(SIGTRAP);
- out:
- #endif
- 	irqentry_exit(regs, state);
+ 		if (err)
+ 			return err;
 
 
