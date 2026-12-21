@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874943;
-	b=pV4XREFVD1OZVx2X1sjQsAMIJKkoyRlxY3oKleMq+PQJtSJNRhx6al03E9DLfOI06IYC
-	 m3sAc5ZCPZNZ5hEcLjV1Srt5VL+tMEN3KKiD8g8Ernad+TrForZCtyAGNASTiYmmabK3O
-	 vJXN0cIXEx3gM6LDKxeBTbTC5Bjs0C605Z1Ky3HmhKItKlxS6R4OFhh22iOthRa7ZDrxG
-	 bf2+fXRdKbw7SSM+jowA1XdfJR/VwLq6AzkaBJEYw2j+5WjAFx9pQU4kepnqIhFtz8hEa
-	 gRXdDOrOvBm9nnSOKWMjxVxrWXO5DvDMHxHFqsmJpZQuuLYHxrNZV1t/ug+a+WMNT8A==
+	t=1797874945;
+	b=Z4/ZI3IsqPiUUCWP24bbMjrmUJcelNrk9KfoKv+RnhMRibryhtveWVkwfDFaDkrbY/9T
+	 e5tniF/xHvd2btBcL1LEkhlk4GjjJEzdpnofhoZPzG0aVwEbn/mbwPdaFZV0hFNFU6lNW
+	 zdWOov4Kjg2jYxQtpiyh8bwUXVxJiiAb7Gk65fvg0fpbrQTHmvx5xFNgOpO/jmLDT8G3b
+	 TW+05KmNS2A2uE4ngNUJtIvyNUFAOIDZn+TTggSawlKxVws0fJty0qfq7SD2eQ7SiDGFd
+	 xmKA/8uLE9shnHqLK66trfAN2fbXgeCkBYInvSsHHTfMo7ewnqW6Mu8cLDXpzty2/jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874943;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874945;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=zp1Pzn3rc+S5gj9c32reAs7nKBOTHGYW42DES4nltSE=;
-	b=N4Qqxew1Bc5gjanRVpPCTWMYkr17PZc+7AJ3GYoiNi8+45HPHptdW/ByH/kqquFKsUhM
-	 7gn01XnM3zyLTRCK20vvemuR/V9VQ7xWZ4VWw2jozPWOcfze8Z1eop+tsRU990jMXP31b
-	 fOvmJNPPj1WhtBWluc/s+RILYvcupFgDPAw2czvyBLYsyGbrctDvNU0pxIgffWk4sVhji
-	 VqKmnE2i3NPb4YaFr2ejwe3DtfVMzehfMvUCOHZ/G81lPd7o/3CKkO4p9dz1xp4/Mszf5
-	 4oICddShm/IkKNTBpr/3uIv+K/e9Nz3Q96XmQy725lVoO9tP0KefghLKUI/fvGkE74Q==
+	bh=C9dzy3r9N6h0kn6SGf8hwY5kwnjk0G4pBDTTRMl+EI4=;
+	b=VFh5iu/KouseDG7Cq0AUZxdV3XC7cPiNmwHOu6n9FU4CYNHLTUvfH09ewHGhJ/iKOemx
+	 kSOXDSLW4I/E6HPQSWwE1D2bfIedAKravQht5T0w1dWR9voHObcYGJ+VJfjpKKNMGjLVK
+	 1oPVGGVLZft9aMKJ9woGarnY8YFtRz4JVeP4xZU8HB9Q8GiwPiNu/xDG22HnxUS+M9tWL
+	 BbQYJ6T1JHqPKSDPkDGrl1/GMTXYnog3ZNcFikA89VU+vPdRmRy/kjSUv2fX6+ERP+qB6
+	 VjSsnCBrSo9NPP9z78Z82K4pCHaV6XosprZQpWL3uCdtehpAs1R1ZJyK3E7rfIZBs6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dXQAHxpV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OY1IOavQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F24F60C3710;
-	Mon, 21 Dec 2026 17:42:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 052ED60C3717;
+	Mon, 21 Dec 2026 17:42:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dXQAHxpV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7996A1F000DB;
-	Mon, 21 Dec 2026 17:42:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OY1IOavQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF8301F000D9;
+	Mon, 21 Dec 2026 17:42:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874943;
-	bh=zp1Pzn3rc+S5gj9c32reAs7nKBOTHGYW42DES4nltSE=;
+	s=k20260515; t=1797874944;
+	bh=C9dzy3r9N6h0kn6SGf8hwY5kwnjk0G4pBDTTRMl+EI4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dXQAHxpVhoaVilcK69XhGUzVcYfaBzFLZnVHGYyilhMEovpP84GJi107dRUVa2Wit
-	 YoWfHzQFjkrfwR9lPy+CU2YKLdn+IGJH5h4UrDR6wcCgH7Tit8trHsWcPankHBa48L
-	 oAhStxq3gnOPi8f0wXGGgkPvDi5Z8CxMkZIDogTZyETeA2imc9w18Q8TdDmeicN1xI
-	 GnWDDcT/tcFxBJwwLKohbHZ/SvExU51SLqSK87UH7/2uH96+AAjc+lNRXvBWGIS486
-	 8vl/uzHyJZFDR6zDVU5iBn6JeFr45ZX4bH96jG3+0aMQja87Fm49H02yn0mDIixVb5
-	 O7VN49PpYQmRA==
+	b=OY1IOavQ7paMcLMJI/+J7lQStiq9Hx29RnnnVUWX9BWOtnxQZ1ZEmT886sd39vFTH
+	 0NLSIdlMmGYfFrOaKzW3Ujv3SDlT8DT41y/qpIE08ABFFYtGBanwWo0OGs1c0Olw9T
+	 GZVDvLodrK7s7zRwHgGLo/93Sp1dOugdUO68cz9aBzPXmIUgQNrAlZHNEK3XZBdzjn
+	 vj0fNBV8f16yQUfqRVh575Hvu1+1toXkbmylCRnTlNPQM/mCmZTzajz8ClHZSRo1iE
+	 x3BVrPXE9f9TUzCWcwwi1Lev9Oo75BATFRbPTWIOiTYRIZKO8OawJkzs5xu28spRmg
+	 uJwBykJQVkm5w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Niranjan H Y <niranjan.hy@ti.com>,
-	Bard Liao <yung-chuan.liao@linux.intel.com>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: Konstantin Nazarov <qwertyuiopyyy@gmail.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	alsa-devel@alsa-project.org,
+	marcel@holtmann.org,
+	johan.hedberg@gmail.com,
+	luiz.dentz@gmail.com,
+	linux-bluetooth@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] soundwire: intel_auxdevice: add tac5xx2 family to wake_capable_list
-Date: Mon, 21 Dec 2026 12:04:26 -0500
-Message-ID: <20261221171316.1184659-951-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] Bluetooth: btusb: add ASUS 0b05:1825 to QCA Rome quirks
+Date: Mon, 21 Dec 2026 12:04:27 -0500
+Message-ID: <20261221171316.1184659-952-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,334 +72,241 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Niranjan H Y <niranjan.hy@ti.com>
+From: Konstantin Nazarov <qwertyuiopyyy@gmail.com>
 
-[ Upstream commit 1d4d3198ccce18ec1d58ac41c47e7b2aabba2e94 ]
+[ Upstream commit cfa67a1dbfd9425044f6eef037a114b2d108f436 ]
 
-Add tac5572, tac5682 to the wake_capable_list as it can generate jack
-events whilst the bus is stopped.
+The Bluetooth controller with USB ID 0b05:1825 found on ASUS
+systems uses a Qualcomm QCA Rome chipset, but is currently matched
+only by the generic Bluetooth USB entry.
 
-Signed-off-by: Niranjan H Y <niranjan.hy@ti.com>
-Signed-off-by: Bard Liao <yung-chuan.liao@linux.intel.com>
-Link: https://patch.msgid.link/20260901012812.231057-1-yung-chuan.liao@linux.intel.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Without BTUSB_QCA_ROME, the driver does not load the QCA rampatch and
+NVM firmware. BLE scanning also repeatedly reports:
+
+    Bluetooth: hci0: unexpected event for opcode 0x2005
+
+Mark the device as BTUSB_QCA_ROME with wideband speech support, in
+line with the other QCA Rome USB IDs.
+
+Similar issue but with different device id. After patching bluetooth is
+working fine, no unexpected events in log.
+
+Link: https://lore.kernel.org/linux-bluetooth/20260928143655.22223-1-qstrydom0@gmail.com
+
+Tested-on: Qualcomm Atheros QCA6174 SoC integrated in motherboard
+ASUS Z170I PRO GAMING, USB device id: 0b05:1825
+
+Signed-off-by: Konstantin Nazarov <qwertyuiopyyy@gmail.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The local tree is v7.3.6. TAC5572 and TAC5682 are already supported
-here, but they are missing from the Intel SoundWire wake-capable quirk
-list, so in-band wake while the bus is stopped is not programmed.
+I've finished checking, and the scratch files are cleaned up. Here is
+the analysis.
+
+# Backport analysis: `Bluetooth: btusb: add ASUS 0b05:1825 to QCA Rome
+quirks` (upstream cfa67a1dbfd94) for 7.3.6
 
 ## Phase 1: Commit message forensics
+- **1.1 Subject.** `Bluetooth: btusb:`, verb "add". It adds a USB ID to
+  the QCA Rome quirk table. Record: this is a device ID / quirk
+  addition.
+- **1.2 Tags.**
+  - Link: the 0b05:1868 sibling patch on lore.
+  - "Tested-on: QCA6174 on ASUS Z170I PRO GAMING, 0b05:1825". This is
+    the author's own hardware test.
+  - SoB from the author and from Luiz Augusto von Dentz, the Bluetooth
+    maintainer.
+  - No Reported-by, Fixes:, Cc: stable or Reviewed-by.
 
-**Step 1.1.** Subject prefix is `soundwire: intel_auxdevice`. The verb
-is `add`. The change puts the TI TAC5xx2 parts TAC5572 and TAC5682 on
-`wake_capable_list`.
-
-**Step 1.2.** Tags:
-- `Signed-off-by: Niranjan H Y <niranjan.hy@ti.com>` (codec author, TI)
-- `Signed-off-by: Bard Liao <yung-chuan.liao@linux.intel.com>` (Intel
-  SoundWire maintainer, submitter)
-- `Link: https://patch.msgid.link/20260901012812.231057-1-yung-
-  chuan.liao@linux.intel.com`
-- `Signed-off-by: Vinod Koul <vkoul@kernel.org>` (subsystem maintainer)
-- No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, or `Cc:
-  stable`. Absence of those tags is expected for this review.
-
-Upstream object `1d4d3198ccce18ec1d58ac41c47e7b2aabba2e94` matches this
-message. It is not an ancestor of `HEAD`.
-
-**Step 1.3.** The body says these parts can generate jack events while
-the SoundWire bus is stopped. That is the same failure mode used for
-every existing entry in this table (for example cs42l44, es9356). No
-stack trace and no version range in the message. The root cause is that
-the controller only treats listed parts as wake-capable at enumeration
-time.
-
-**Step 1.4.** This is a hardware quirk, not a hidden cleanup. The table
-exists because firmware does not report wake capability in time for
-device-number allocation.
+  Record: maintainer-applied, tested on real hardware by the submitter.
+- **1.3 Body.** The QCA6174 (Rome) controller at 0b05:1825 binds only
+  through the generic `USB_DEVICE_INFO(0xe0, 0x01, 0x01)` entry. Without
+  the quirk, btusb never loads the rampatch or NVM firmware, and BLE
+  scanning keeps logging `unexpected event for opcode 0x2005`. With the
+  patch applied, the author says Bluetooth works. Record: the user-
+  visible symptom is a controller running without its firmware, with
+  broken BLE scanning.
+- **1.4 Hidden fix?** It is not hidden. This is an ordinary device ID
+  quirk that makes existing hardware work.
 
 ## Phase 2: Diff analysis
-
-**Step 2.1.** One file, `drivers/soundwire/intel_auxdevice.c`, two lines
-added, none removed. The only edit is two rows in `wake_capable_list[]`.
-Scope is a single-file quirk addition.
-
-**Step 2.2.** Before, manufacturer `0x0102` parts `0x5572` and `0x5682`
-fall through `is_wake_capable()` and return false. After, those IDs
-return true. Enumeration, device-number assignment, and `program_sdi`
-then treat them as wake-capable. No error-path or hot-path logic
-changes.
-
-**Step 2.3.** Hardware quirk / device-ID addition. `is_wake_capable()`
-is consulted from:
-- `intel_get_device_num_ida()` — wake-capable parts take system-wide
-  device numbers `SDW_INTEL_DEV_NUM_IDA_MIN` (6) through
-  `SDW_MAX_DEVICES` (11)
-- `intel_put_device_num_ida()` — those numbers are released from that
-  IDA
-- `generic_new_peripheral_assigned()` — calls `hw_ops->program_sdi()`
-  only when the part is wake-capable
-
-`intel_program_sdi()` (ACE 2.0+ ops) sets `BIT(dev_num)` in the HDA
-multi-link `LSDIID` register via `hdac_bus_eml_sdw_set_lsdiid()`. The
-register comment states that `LSDIID` is filled in by hardware for HDA
-links and must be programmed by software for alternate links, which is
-what SoundWire is.
-
-Device number assignment runs in `sdw_assign_device_num()` before the
-codec driver probe. `tac5xx2_sdw_read_prop()` runs only after probe
-(`drivers/soundwire/bus_type.c`), and it does not set `wake_capable`
-itself. At enumeration the slave property is still zero, so the quirk
-table is the only input. Clock-stop `WAKE_UP_EN` in
-`sdw_slave_clk_stop_prepare()` uses `slave->prop.wake_capable` later and
-is not what this patch changes.
-
-The IDs match the codec already in this tree: `SDW_SLAVE_ENTRY(0x0102,
-0x5572, 0)` and `SDW_SLAVE_ENTRY(0x0102, 0x5682, 0)` in
-`sound/soc/codecs/tac5xx2-sdw.c`, and the same vendor/part pairs in
-`sound/soc/sdw_utils/soc_sdw_utils.c`. The struct field order is
-`{mfg_id, part_id}`.
-
-**Step 2.4.** The change is obviously correct and limited to two part
-IDs. Machines without these parts do not match. The IDA pool is consumed
-only when such a device is actually enumerated. Vinod Koul applied it
-the same day with no requested changes.
+- **2.1 Scope.** One file, +2 lines. The only change is one new entry in
+  the `quirks_table[]` array.
+- **2.2 Effect.** `USB_DEVICE(0x0b05, 0x1825)` is added with
+  `BTUSB_QCA_ROME | BTUSB_WIDEBAND_SPEECH`, the same flags as every
+  other entry in that block.
+- **2.3 Category.** (h) Hardware workaround / device ID. At
+  `btusb_main.c:4417`, `BTUSB_QCA_ROME` sets:
+  - `setup_on_usb = btusb_setup_qca`
+  - `shutdown = btusb_shutdown_qca`
+  - `set_bdaddr`
+  - `reset = btusb_qca_reset`
+  - `HCI_QUIRK_SIMULTANEOUS_DISCOVERY`
+  - `btusb_check_needs_reset_resume()`
+- **2.4 Quality.** The fix is obviously correct, because it is identical
+  in form to the neighbouring entries. The only risk is to the device
+  with this exact VID:PID.
 
 ## Phase 3: Git history
-
-**Step 3.1.** `git blame` shows the table was introduced by
-`e66f91a2d10b9` (2023-07-31, Pierre-Louis Bossart), “add hybrid IDA-
-based device_number allocation”. That commit states ACPI does not
-provide wake information before enumeration, so a quirk table is
-required and is expected to grow for each new headset codec. Later rows
-(cs42l43, cs42l44, cs42l45, cs42l49, CS47L47, rt721, es9356) were added
-the same way and are already in this tree. The TAC rows are not.
-
-**Step 3.2.** No `Fixes:` tag. The behavior being corrected is the
-missing quirk, not a regression of a single later commit.
-
-**Step 3.3.** Recent history of this file is a sequence of one-line
-wake-list additions. This patch is standalone (not “patch X/Y”). The
-codec driver landed in this tree as `38c89fededd5a` (2026-05-07, “ASoC:
-tac5xx2-sdw: add soundwire based codec driver”). The MTL ACPI match is
-`c4e19a93df81a` the same day. Both are ancestors of `HEAD`. No
-prerequisite commit is missing.
-
-**Step 3.4.** Bard Liao is the Intel SoundWire maintainer and has a long
-series of commits under `drivers/soundwire/`. Niranjan H Y is the
-tac5xx2 codec author (`38c89fededd5a` and follow-ups). Vinod Koul is the
-SoundWire maintainer who applied it.
-
-**Step 3.5.** The patch uses only `wake_capable_list`, which is present.
-`program_sdi` exists on `sdw_intel_lnl_hw_ops`. No new helper or
-structure is required. It applies on its own.
+- **3.1 Blame.** QCA Rome support dates from 3267c884cefa8 (2015, "Add
+  support for QCA ROME chipset family"), so the infrastructure has been
+  in place for a long time. The local tree has the btusb split
+  (backported as 10ed5a995f9f8), so `btusb_main.c` exists here.
+- **3.2 Fixes: tag.** There is none to follow.
+- **3.3 Related commits.** Upstream, d54601f21faf1 "add ASUS 0b05:1868
+  to QCA Rome quirks" (2026-09-28) comes immediately before this commit
+  in the same table block. That sibling is **not** in 7.3.6, and it is
+  not in queue-7.3 or staging-7.3.
+- **3.4 Author.** Konstantin Nazarov; this is their only upstream
+  commit. Luiz von Dentz (maintainer) applied it.
+- **3.5 Dependencies.** There is no functional dependency. The
+  dependency is textual: this patch's trailing context is the 0b05:1868
+  entry.
 
 ## Phase 4: Mailing list
+- **4.1** `b4 dig -a` shows three revisions:
+  - v1 (2026-09-30): the author withdrew it as "based on the wrong
+    tree".
+  - v2: the same change, on the right tree.
+  - v3 (2026-10-01): style fixes only.
 
-**Step 4.1.** `b4 dig -c 1d4d3198ccce` found one revision only:
+  The committed version is v3, the latest. There were no NAKs and no
+review objections.
+- **4.2** It went to Marcel Holtmann and Luiz von Dentz plus linux-
+  bluetooth, and Luiz applied it. The BlueZ CI on v3 passed every check,
+  including CheckPatch, BuildKernel, BuildKernel32, CheckSparse,
+  CheckKernelLLVM and IncrementalBuild.
+- **4.3** There is no separate bug report; the author is the user who
+  hit the problem. The linked 0b05:1868 thread describes the same
+  symptom on another ASUS ID, and Luiz applied that one the same day.
+- **4.4** This is a standalone patch, not part of a series. The 1868
+  patch is an independent sibling.
+- **4.5** `lei` found nothing about 0b05:1825 on the stable list.
 
-https://patch.msgid.link/20260901012812.231057-1-yung-
-chuan.liao@linux.intel.com
+## Phase 5: Semantic analysis
+- **5.1** No functions are modified; only table data changes.
+- **5.2–5.4** `quirks_table` is matched in `btusb_probe()` on USB
+  enumeration. That path runs whenever the device is present: at every
+  boot and on every hotplug.
+- **5.5** The same pattern appears for 0b05:1868 and for the other
+  `0cf3:*`/`0489:*` Rome IDs. A grep confirms nothing in
+  `drivers/bluetooth/` matches 0x1825 yet.
 
-v1, 2026-09-01, Bard Liao. The applied commit is that v1. Openwall has
-the full message and Vinod Koul’s reply the same day: “Applied, thanks!”
-with commit `1d4d3198ccce`. No NAK, no revision requests, no stable
-nomination in the thread.
+## Phase 6: Local tree (v7.3.6)
+- **6.1** The QCA Rome quirk path and the table exist here, and the
+  0x1825 entry is missing, so the bug exists in this tree.
+- **6.2 Applying the patch.**
+  - `git apply --check` and `patch --dry-run` (fuzz 2) both **fail** on
+    7.3.6, because the trailing context line `{ USB_DEVICE(0x0b05,
+    0x1868), ...` is not present here.
+  - On a scratch copy of the 7.3.6 file, applying d54601f21faf1 first
+    and then this patch: both apply cleanly in sequence.
 
-**Step 4.2.** Original recipients from `b4 dig -w`: `linux-
-sound@vger.kernel.org`, Vinod Koul, Pierre-Louis Bossart, Peter
-Ujfalusi, Bard Liao, Niranjan H Y. The subsystem maintainer and the
-Intel SoundWire developers were on the patch.
-
-**Step 4.3.** No `Reported-by` or bug link in the commit. A later Ubuntu
-report, Launchpad 2167689 (mail archive, 2026-11-23), describes NVL
-systems with this codec family failing to resume from suspend because
-the codec was not wake-capable, and names `1d4d3198ccce` as the kernel
-fix. That report is distro text, not an upstream `Reported-by`. The code
-path above is what makes an in-band wake invisible: `LSDIID` never gets
-`BIT(dev_num)`.
-
-**Step 4.4.** Single patch, not a series. The 7.4 SoundWire pull lists
-it next to the same kind of additions for rt718 and rt766/rt767. Nothing
-else in the series is required for these two IDs.
-
-**Step 4.5.** No stable-list discussion turned up. Lore itself returned
-an anti-bot page to a direct fetch; `b4` and the openwall copies are the
-thread.
-
-## Phase 5: Call paths
-
-**Step 5.1.** Modified data, not a new function: `wake_capable_list`.
-Readers are `is_wake_capable()`, used by `intel_get_device_num_ida()`,
-`intel_put_device_num_ida()`, and `generic_new_peripheral_assigned()`.
-
-**Step 5.2.** `sdw_master_ops` in this file sets `.get_device_num`,
-`.put_device_num`, and `.new_peripheral_assigned` to those three
-functions. `sdw_assign_device_num()` in `drivers/soundwire/bus.c` calls
-them when a peripheral is enumerated. That runs for every Intel
-SoundWire peripheral on probe and after clock-stop re-enumeration.
-`hda_sdw_probe()` in `sound/soc/sof/intel/hda.c` selects
-`sdw_intel_lnl_hw_ops` (the ops that implement `program_sdi`) when
-`hw_ip_version >= SOF_INTEL_ACE_2_0`. This tree has Lunar Lake (ACE
-2.0), Panther Lake (ACE 3.0), and Nova Lake (ACE 4.0) on that path.
-Meteor Lake is ACE 1.0 and uses `sdw_intel_cnl_hw_ops`, which has no
-`program_sdi`; the device-number half of the quirk still runs there.
-
-**Step 5.3.** `program_sdi` calls `hdac_bus_eml_sdw_set_lsdiid()`, which
-ORs `BIT(dev_num)` into `LSDIID`.
-
-**Step 5.4.** Reachable on every boot that enumerates a TAC5572 or
-TAC5682 on an Intel SoundWire link. Jack insertion while audio is idle
-(bus clock-stopped) is the normal laptop path, not an error path. The
-codec’s UAJ/jack code is in `tac5xx2-sdw.c` (`tac5xx2_set_jack`,
-`tac5xx2_jack_init`).
-
-**Step 5.5.** The same two-line pattern is already used for Cirrus,
-Realtek, and Everest parts in this file. No second copy of the bug
-remains for these two part IDs. TAC5672 (`0x5672`) is a sibling with a
-jack DAI and is not in this patch; that does not make these two entries
-wrong.
-
-## Phase 6: This tree
-
-**Step 6.1.** `git describe HEAD` is `v7.3.6` (`VERSION=7`,
-`PATCHLEVEL=3`, `SUBLEVEL=6`). `wake_capable_list` is present and ends
-at `{0x04b3, 0x9356}`, which is the patch context. `{0x0102, 0x5572}`
-and `{0x0102, 0x5682}` are absent. `git merge-base --is-ancestor
-1d4d3198ccce HEAD` is false. The codec driver and the MTL machine
-entries for both parts are in this tree. ACE 2.0+ controllers that honor
-`program_sdi` are in this tree.
-
-**Step 6.2.** Clean apply. The surrounding entries and
-`is_wake_capable()` match the patch. No backport edit is required.
-
-**Step 6.3.** `git log --grep=tac5 -- drivers/soundwire/` is empty. No
-other fix for this gap is in the file.
+  Record: take d54601f21faf1 as a prerequisite (itself a 2-line device
+ID addition with the same symptom), or adjust context.
+- **6.3** No other fix for this ID is present.
 
 ## Phase 7: Subsystem
-
-**Step 7.1.** SoundWire Intel aux manager, `drivers/soundwire/`.
-Importance is driver-specific: Intel laptops with these TI codecs. The
-controller is on the suspend/resume and jack path, so a missed wake is a
-real functional failure for those machines.
-
-**Step 7.2.** The file is actively maintained. The quirk table has been
-extended repeatedly through 2026, which is the design the 2023 commit
-described.
+- **7.1** Bluetooth USB driver. Its importance is in hardware support:
+  QCA6174 is a common combo chip on desktop boards.
+- **7.2** btusb is actively developed, with ID and quirk additions
+  arriving routinely.
 
 ## Phase 8: Impact and risk
-
-**Step 8.1.** Users of TAC5572 or TAC5682 on Intel SoundWire. This tree
-already binds those parts on Meteor Lake (`soc-acpi-intel-mtl-match.c`,
-topologies `sof-mtl-tac5572.tplg` and `sof-mtl-tac5682.tplg`). ACE 2.0
-and newer controllers in this tree are where `program_sdi` makes the
-missing entries drop in-band wake.
-
-**Step 8.2.** Trigger is enumeration of those part IDs, then a jack or
-other peripheral wake while the bus clock is stopped (idle audio or
-suspend). An unprivileged user plugging in a headset hits the jack path.
-It is not a timing race.
-
-**Step 8.3.** Failure mode is a dropped in-band wake: jack events while
-the bus is stopped are not recognized, because the device number is
-outside the wake pool and `LSDIID` is not programmed. The Ubuntu NVL
-report describes a stronger symptom, resume from suspend failing until
-this list is updated. Severity is high for the machines that have the
-codec. It is not a memory-safety bug.
-
-**Step 8.4.** Benefit is restoring wake and jack detection for hardware
-this kernel already supports. Risk is two table entries gated on exact
-manufacturer and part IDs, the same change already used for the other
-codecs in the list. Benefit outweighs risk.
+- **8.1** Affected users: owners of ASUS boards with a 0b05:1825
+  QCA6174.
+- **8.2** The problem triggers at every boot on that hardware.
+- **8.3** Failure mode: no firmware is loaded and BLE scanning is
+  broken, with repeated error messages. Severity is MEDIUM to HIGH for
+  those users, since Bluetooth does not work properly.
+- **8.4** Benefit is high for affected users. Risk is minimal: 2 lines
+  of table data that only affect this VID:PID.
 
 ## Phase 9: Synthesis
+**For:**
+- Classic device ID / quirk addition to an existing driver.
+- Real-hardware test by the submitter.
+- Applied by the maintainer; CI clean.
+- Same pattern as the sibling ID.
+- Practically zero regression risk.
 
-For backporting: the quirk infrastructure and both codecs are already in
-v7.3.6; without the IDs, ACE 2.0+ never programs `LSDIID` for them; the
-patch is two lines and matches this file; the SoundWire maintainer
-applied it; it is the same class of hardware quirk stable already
-carries in this file.
+**Against:**
+- It does not apply cleanly to 7.3.6 without the 0b05:1868 sibling
+  d54601f21faf1, which is a trivial context dependency.
 
-Against: no upstream `Tested-by` or `Cc: stable`; the commit text only
-mentions jack events, and the suspend-resume wording comes from a distro
-bug rather than the patch discussion; Meteor Lake (the platform with
-explicit ACPI matches here) uses the CNL ops, so `program_sdi` is a no-
-op there and only the device-number pool changes; TAC5672 is not
-included.
+**Unresolved:** none that affect the decision.
 
-Stable checklist:
-1. Obviously correct and tested: PASS. Mechanical ID addition,
-   maintainer applied v1 unchanged. No separate `Tested-by`.
-2. Fixes a real bug that affects users: PASS. Wake-capable parts already
-   supported in this tree are omitted from the enumeration quirk.
-3. Important issue: PASS. Missed in-band wake while the bus is stopped
-   (jack detection; distro report also cites failed resume).
-4. Small and contained: PASS. Two lines, one table.
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS. Context matches; dependencies are
-   present.
+**Stable rules:**
+1. Obviously correct and tested: PASS (Tested-on real hardware, CI
+   PASS).
+2. Fixes a real bug: PASS (the controller is unusable without firmware).
+3. Important: PASS under the device-ID/quirk exception.
+4. Small: PASS (+2 lines).
+5. No new features or APIs: PASS (only a new ID for an existing driver
+   path).
+6. Applies to the local tree: PASS with prerequisite d54601f21faf1. It
+   FAILS standalone.
 
-Exception category: hardware quirk / device-ID addition to an existing
-driver.
+**Exception category:** device ID addition / hardware quirk.
 
-This should be backported to v7.3.6.
+**Decision:** YES. Backport d54601f21faf1 along with it (before it) so
+the patch applies without hand edits. The 1868 patch is itself a valid
+backport candidate for the same reason.
 
-Verification:
-- [Phase 1] Commit message tags recorded from the provided message and
-  confirmed with `git show -s 1d4d3198ccce`
-- [Phase 2] Local `wake_capable_list` read at
-  `drivers/soundwire/intel_auxdevice.c` lines 48–88 and call sites at
-  135–153, 265–284; IDs checked against `tac5xx2-sdw.c` slave entries
-  and `soc_sdw_utils.c`
-- [Phase 2] `sdw_slave_clk_stop_prepare()` uses `prop.wake_capable`
-  only; the quirk list is not on that path
-- [Phase 3] `git blame -L 53,77` attributes the table to
-  `e66f91a2d10b9`; codec added by `38c89fededd5a`; MTL match
-  `c4e19a93df81a`
-- [Phase 3] `git merge-base --is-ancestor 1d4d3198ccce HEAD` exit 1;
-  `git log --grep=tac5 -- drivers/soundwire/` empty
-- [Phase 4] `b4 dig -c 1d4d3198ccce`, `-a` (v1 only), `-w` (linux-sound,
-  Vinod Koul, Pierre-Louis Bossart, Peter Ujfalusi, Bard Liao, Niranjan
-  H Y)
-- [Phase 4] Openwall copies of the submission and Vinod Koul’s “Applied”
-  reply; direct lore fetch blocked by anti-bot
-- [Phase 4] Ubuntu LP 2167689 text seen via web search of the ubuntu-
-  bugs mail, naming this commit for NVL resume failure
-- [Phase 5] Call chain: `sdw_assign_device_num` →
-  `intel_get_device_num_ida` / `generic_new_peripheral_assigned` →
-  `intel_program_sdi` → `hdac_bus_eml_sdw_set_lsdiid`; ops selection in
-  `hda_sdw_probe()`
-- [Phase 6] `git describe HEAD` = v7.3.6; Makefile
-  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6; list context matches the patch
-- [Phase 7] File history is a series of wake-list additions through 2026
-- [Phase 8] `SDW_INTEL_DEV_NUM_IDA_MIN` is 6, `SDW_MAX_DEVICES` is 11;
-  LNL/PTL/NVL `hw_ip_version` values confirmed in `lnl.c`, `ptl.c`,
-  `nvl.c`; MTL is ACE 1.0 and does not use `program_sdi`
-- UNVERIFIED: Did not load the Launchpad page itself, only the mailed
-  bug text from search results. Did not run the codec on hardware.
+## Verification
+- [Phase 1] `git show cfa67a1dbfd94`: confirmed the message, tags and
+  2-line diffstat. Upstream is in next-20261015 and origin/master.
+- [Phase 2] Diff: one `quirks_table[]` entry with `BTUSB_QCA_ROME |
+  BTUSB_WIDEBAND_SPEECH`. Read `btusb_main.c:4417-4424` in 7.3.6 to
+  confirm what that flag enables.
+- [Phase 3] `git log -S BTUSB_QCA_ROME v7.3 --
+  drivers/bluetooth/btusb.c`: earliest hit is 3267c884cefa8 (2015).
+- [Phase 3] `git log origin/master -- drivers/bluetooth/btusb_main.c`:
+  d54601f21faf1 (0b05:1868) comes just before cfa67a1dbfd94.
+- [Phase 3] `merge-base --is-ancestor`: neither d54601f21faf1 nor
+  cfa67a1dbfd94 is in HEAD. The split is present locally as
+  10ed5a995f9f8.
+- [Phase 3] Author query: this is Konstantin Nazarov's only upstream
+  commit.
+- [Phase 4] `b4 dig -a`: v1/v2/v3 found, v3 applied. The v1 withdrawal
+  was "wrong tree". v3 changelog: "Fixed code styling issues".
+- [Phase 4] `lei` on the v3 thread: BlueZ CI all PASS, no reviewer
+  objections.
+- [Phase 4] 1868 thread: patchwork-bot shows Luiz applied it to
+  bluetooth-next.
+- [Phase 4] `lei` search of the stable list for "0b05:1825": no hits.
+- [Phase 5] grep: no existing 0x1825 entry in `drivers/bluetooth/`. The
+  generic `USB_DEVICE_INFO(0xe0,0x01,0x01)` is at line 83.
+- [Phase 6] `git describe`: v7.3.6.
+- [Phase 6] `git apply --check` and `patch --dry-run` on 7.3.6: hunk
+  FAILED. Applying d54601f21faf1 and then this patch on a scratch copy
+  of the 7.3.6 file: both clean.
+- [Phase 6] grep of `~/stable-queue` queue-7.3/staging-7.3/releases:
+  neither sibling is queued or released.
+- UNVERIFIED: the runtime behaviour on the 0b05:1825 hardware. I relied
+  on the author's Tested-on statement.
 
 **YES**
 
- drivers/soundwire/intel_auxdevice.c | 2 ++
+ drivers/bluetooth/btusb_main.c | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/drivers/soundwire/intel_auxdevice.c b/drivers/soundwire/intel_auxdevice.c
-index 9b1465af26458..ece5fba7c6b76 100644
---- a/drivers/soundwire/intel_auxdevice.c
-+++ b/drivers/soundwire/intel_auxdevice.c
-@@ -74,6 +74,8 @@ static struct wake_capable_part wake_capable_list[] = {
- 	{0x025d, 0x721},
- 	{0x025d, 0x722},
- 	{0x04b3, 0x9356},
-+	{0x0102, 0x5572},
-+	{0x0102, 0x5682},
- };
+diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
+index 7c0362246c46d..67c0c4a971ff7 100644
+--- a/drivers/bluetooth/btusb_main.c
++++ b/drivers/bluetooth/btusb_main.c
+@@ -269,6 +269,8 @@ static const struct usb_device_id quirks_table[] = {
+ 	{ USB_DEVICE(0x0489, 0xe03c), .driver_info = BTUSB_ATH3012 },
  
- static bool is_wake_capable(struct sdw_slave *slave)
+ 	/* QCA ROME chipset */
++	{ USB_DEVICE(0x0b05, 0x1825), .driver_info = BTUSB_QCA_ROME |
++						     BTUSB_WIDEBAND_SPEECH },
+ 	{ USB_DEVICE(0x0b05, 0x1868), .driver_info = BTUSB_QCA_ROME |
+ 						     BTUSB_WIDEBAND_SPEECH },
+ 	{ USB_DEVICE(0x0cf3, 0x535b), .driver_info = BTUSB_QCA_ROME |
 -- 
 2.53.0
 
