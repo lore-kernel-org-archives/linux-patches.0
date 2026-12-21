@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874462;
-	b=T78bVWELI+bJsE+KYNVD5OcE9GPP+tV+6/HTiC+zReik6TnH7bccejMJQMbNKSKtSF0K
-	 liTzDfGd/s0i6vyRxKjEXKDrNAhpmm3HGLmPXSv8QyHpfglo8cB9GLQ4e+tmAaMQ1/d+g
-	 HjE/+0XYYrXVz7HpKPMWiT5yvuoVu1sUtBZfj1tyYJChiIU283V+vTeH/iJeF1iTJYOjC
-	 YP3kaZ60Pr4bkZFIWUc8WAjR7yECgzL0AeKIvp2ODElsEsQUD5KEkfHk6zd/n8BHoAH/7
-	 QeyUkIqbVgoaQN8Z8oiOg+ESLXCdmZ5L48KaoXrf74oqW8I19PxDS63ogbrYjKQvJxg==
+	t=1797874464;
+	b=q5TnH2X6T7b0u5dE+Tjima/vEvwSmJ1ZXbe9e4DX49e/OF04AZbJ47JnIgQKCwR4JRD9
+	 vf0alBJCzi4npuN8clyn30uIUT1APl9G82/HkEl4NBmrh9KdaJqQ9xHxu4FVeckh80itE
+	 ILTyBRkwQ4PFTL5Ubas5/CPXOTf+yu8f+TBUeQ0S+TOW1On0SrZlLXyzVwbYh1kVA6Jeu
+	 zt9w6Xxz6/WoDe96ZcowtO56AQ6jWbJ9gmuwdHbauyrA5JJYt0TUaXDsKIdRReIL9AS3/
+	 NKMIqOI7ilQ3K56IxvFPZvauxbw8XDZtkCmbu971oKQDRxqTlKHWxNCOZ5+OBb7ymKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874462;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874464;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=T185eC+srzb2AxUlOqemEZT/BYhItQRi0vL2CieIe40=;
-	b=JOGZEJVKeandsQJgM3TARCJcJD9NL4O3Ph/iMNuBLrBkyE5I1t0v4qJPZuv0l0Fj2MDe
-	 ZKmI4LMuFwUzC+VOyDQ2EyyDvG/MNWF2XwqyxTrfgnVYC3bD/uY9nGflXJ+r+PblL5C2q
-	 +7TyEQLYduddVfV5IgRoBUuEEkQARaOKH6OHmK0NZJP6OytkC7iaqsMl/ZnnaATG6tLTH
-	 FsxSMARGg/PxT54V1w7nsUB9N9HSNhXmP5JiFWybTyfoB7KvclJujSf5u2A2mpi11hCOA
-	 UNLa/ARMTIS3SzIfN+74Y4ZTil0DLuLR4AMRJ81FVup1qCLSOmz7ywEnqHPgA2I8kGA==
+	bh=Jg8te5cgnsqrQLo702QC/d8v6iJfxRwGuIH6PozBGLg=;
+	b=4oLps7taziMo0DSkhnhh4swZ3fIpRgaQUQ6ua7yEttrHkQkbPJhHvsGbq9DzA60JUNKE
+	 SpM1ZdEeyMquAqD2paZj1paf9dUC38MqVSUfS5kThXGXiYRWawI/Zv96uF9VigPd5GXmy
+	 WascGTvntcXwet/IAaRNKAtM9MJRvyvZ3cYF9vnReLUpa2hNfO8YLqb/RwBhedyMsY3pl
+	 WqXPswAqR2miB+gwD960OgMsA7EuvxuuB0ZnyYiTGd4CNQ51uXHxqxVgXU7t3qKZ8f0rO
+	 Ux64yO0rDz7nuJ0mX6x7tCyFXhAK1usVbpDUC7P0mzNlY9rUR5NEieXiRdm/Bw0x0SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ffXYodKp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LwxuuS0A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C201660A86CB;
-	Mon, 21 Dec 2026 17:34:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69ADA606F39E;
+	Mon, 21 Dec 2026 17:34:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ffXYodKp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A261E1F000D9;
-	Mon, 21 Dec 2026 17:34:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LwxuuS0A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1218C1F000D9;
+	Mon, 21 Dec 2026 17:34:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874462;
-	bh=T185eC+srzb2AxUlOqemEZT/BYhItQRi0vL2CieIe40=;
+	s=k20260515; t=1797874464;
+	bh=Jg8te5cgnsqrQLo702QC/d8v6iJfxRwGuIH6PozBGLg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ffXYodKpB0/tuap8o4NU1Nh1RqiQyhpaaoi2U4znaRaBxyAvMzo17iuEPOw5Vg/jg
-	 60D3JBm/GQRC5dQnUpHqKn6itOQD8p00f/lt/tP27pSWRK8aRT0xjv422Z52AcMqwN
-	 muen/mDlpZz47PqJEKcARRsolRkEVfs5BBa1FaNF2c/O9RrXFO/8BuyUPIAtsN0SxG
-	 Cpf4tdg1GJB7xjFqNPcotb/JKAnZqJg9YsHVIuT2ikHO05qP4vGr+vm1O5k+6kflZS
-	 4RG7B8cWdXnMVCWXM6wMYWHsOc98z/XrhghKFcYBvGTwlAVywHNjFKcOOAIzxQUmra
-	 1V20Shco80MKA==
+	b=LwxuuS0A0joZxjvBaDJ+x2aEU+sqThzQVHcGI0lh8C6z+SjQbHJ8SGZXs2P4+fDVZ
+	 EyztHATynz6pDe3HBAzTQ+2NNzniUGmD4c3dXGQJcCMMqVlnDqUvo32HZWMIwVMo/L
+	 L5/pxZ+XRlcmYikCqPbhnCB1ox4ikEGD6dGpbGnaNRFvqgpqCWyxsvURcCOuaNf9KE
+	 soY9V8kL5B33YkVxHnuCclZiLQKBxW/woH0GoOqRdLBbMBny4XiRiCcteCnBcQTamG
+	 vtsITToFdJjt+kB4aMWJanl4Daq5KNWF48UD0TWSyyBevFhWIZKuQdIJY9qMnghpeZ
+	 Ai5ivFv1ZpnaQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Avi Weiss <thnkslprpt@gmail.com>,
-	Jan Kara <jack@suse.cz>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+Cc: Jakub Kicinski <kuba@kernel.org>,
+	Sashiko <netdev-bot+sashiko@kernel.org>,
+	Hangbin Liu <liuhangbin@kylinos.cn>,
 	Sasha Levin <sashal@kernel.org>,
-	viro@zeniv.linux.org.uk,
-	linux-fsdevel@vger.kernel.org,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] fs: clamp FIONREAD result to int range
-Date: Mon, 21 Dec 2026 11:59:53 -0500
-Message-ID: <20261221171316.1184659-678-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] netlink: specs: conntrack: timestamp is a nest, not a be64
+Date: Mon, 21 Dec 2026 11:59:54 -0500
+Message-ID: <20261221171316.1184659-679-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,312 +71,368 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Avi Weiss <thnkslprpt@gmail.com>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit d87631c337258a90e10ffa76eb76bb5b5d559a40 ]
+[ Upstream commit 68fd293d99e469159bb131e1a965f076adbc160d ]
 
-FIONREAD returns the difference between the file size and the current
-position in an int. When the difference is outside the int range, the
-result wraps, so a file with 4 GiB remaining can be reported as empty.
+ctnetlink_dump_timestamp() wraps CTA_TIMESTAMP_START
+and CTA_TIMESTAMP_STOP in a nest, but the spec declares CTA_TIMESTAMP
+as a flat be64. ynl picks reply attributes out of the attribute set rather
+than the operation's attribute list, so the mistyped attribute stops
+the whole dump:
 
-Clamp the result to the signed int range before returning it to userspace.
-Preserve negative counts for file positions past EOF.
+  Error decoding 'timestamp' from 'conntrack-attrs'
+  Traceback (most recent call last):
+    File "tools/net/ynl/pyynl/cli.py", line 314, in main
+      reply = ynl.dump(args.dump, attrs)
+    File "tools/net/ynl/pyynl/lib/ynl.py", line 1082, in _decode
+      decoded = attr.as_scalar(attr_spec['type'], attr_spec.byte_order)
+    File "tools/net/ynl/pyynl/lib/ynl.py", line 291, in as_scalar
+      return format_.unpack(self.raw)[0]
+  struct.error: unpack requires a buffer of 8 bytes
 
-Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
-Link: https://patch.msgid.link/20261031072208.3096100-2-thnkslprpt@gmail.com
-Reviewed-by: Jan Kara <jack@suse.cz>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+The tstamp extension is only attached when CONFIG_NF_CONNTRACK_TIMESTAMP
+is enabled and nf_conntrack_timestamp is turned on, which is off by default
+and is why every dump does not hit this.
+
+stop is omitted for live entries, so it stays optional like every other
+member here.  The pad member mirrors counter-attrs, which covers the same
+nla_put_be64() padding.
+
+Reported-by: Sashiko <netdev-bot+sashiko@kernel.org>
+Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260826220444.4054714-1-i.maximets@ovn.org
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Link: https://patch.msgid.link/20260910003852.2184031-2-kuba@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `d87631c33725` to the checked-out v7.3.6 tree.** Its regular-
-file FIONREAD handler can report zero with 4 GiB left to read. On the
-running host kernel, I observed the ioctl succeed with a count of zero,
-then read a byte from the same file descriptor. The checkout contains
-the exact faulty expression. The patch applies cleanly, compiles against
-the checkout, and preserves every count the existing `int` result can
-represent.
+**Backport `68fd293d99e4` to the checked-out v7.3.6 tree.** Its YNL
+conntrack specification describes `CTA_TIMESTAMP` as a single 64-bit
+integer, while its kernel emits a nested attribute. I reproduced the
+reported exception through v7.3.6’s `YnlFamily.dump('get', {})` using
+synthetic Netlink replies. A timestamp on the second entry caused the
+entire dump to fail. With only this commit’s YAML change, the same call
+returned both entries with the correct timestamp values. The patch
+applies cleanly.
 
-## Phase 1 — Commit message forensics
-
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `fs`, action `clamp`. The patch bounds the
-regular-file FIONREAD result before writing it to userspace. |
-| 1.2 Tags | `Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>` · `Link:
-https://patch.msgid.link/20261031072208.3096100-2-thnkslprpt@gmail.com`
-· `Reviewed-by: Jan Kara <jack@suse.cz>` · `Signed-off-by: Christian
-Brauner (Amutable) <brauner@kernel.org>`. These are all four trailers. |
-| 1.3 Body | The file size and position yield a difference that can
-exceed the signed `int` output range. Narrowing can make a nonempty file
-appear empty. The author gives 4 GiB as a concrete example and
-explicitly preserves negative counts past EOF. The message names no
-affected release. |
-| 1.4 Hidden fix | The bug is explicit. The subject describes the remedy
-and the body identifies an observable wrong answer. |
-
-## Phase 2 — Diff analysis
+### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `fs/ioctl.c`, with 3 insertions and 2
-deletions. Two hunks affect one include and one function,
-`do_vfs_ioctl()`. |
-| 2.2 Before and after | The first hunk includes `<linux/minmax.h>`. The
-second changes the normal regular-file path from writing
-`i_size_read(inode) - filp->f_pos` directly to bounding that difference
-in `loff_t` before `put_user()` writes the `int`. |
-| 2.3 Mechanism | Signed integer narrowing at the userspace boundary. A
-positive difference above `INT_MAX` now yields `INT_MAX`. A difference
-below `INT_MIN` yields `INT_MIN`. Values between the bounds pass
-through, including zero at EOF and `-1` one byte past EOF. |
-| 2.4 Quality | The comparison happens at the width of the file offsets.
-The patch keeps the existing file-type guard, ioctl number, output type,
-and user-copy operation. The compatibility exposure is confined to
-callers observing formerly wrapped values. [Local FIONREAD
-handler](/home/sasha/linux-cve/fs/ioctl.c:549) · [Clamp
-implementation](/home/sasha/linux-cve/include/linux/minmax.h:181) |
+| 1.1 Subject | Subsystem `netlink: specs: conntrack`. The subject uses
+“is” to identify a type mismatch. The intended action is to correct the
+timestamp declaration. |
+| 1.2 Tags | `Reported-by: Sashiko <netdev-bot+sashiko@kernel.org>` ·
+`Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>` · `Signed-off-by:
+Jakub Kicinski <kuba@kernel.org>`. The other two trailers are the linked
+`Closes` and `Link` below. There is no `Fixes`, `Tested-by`, `Acked-by`,
+or stable `Cc` trailer. [Closes](https://netdev-ai.bots.linux.dev/sashik
+o/#/patchset/20260826220444.4054714-1-i.maximets@ovn.org) · [Link](https
+://patch.msgid.link/20260910003852.2184031-2-kuba@kernel.org) |
+| 1.3 Body | The author reports `struct.error: unpack requires a buffer
+of 8 bytes` during a conntrack dump. YNL looks up incoming attributes in
+`conntrack-attrs` and passes the entire timestamp nest to the scalar
+unpacker. The message identifies optional flow timestamping as the
+trigger and gives no affected kernel version. [Upstream commit](https://
+kernel.googlesource.com/pub/scm/linux/kernel/git/netdev/net-
+next/+/68fd293d99e469159bb131e1a965f076adbc160d) |
+| 1.4 Hidden fix | The subject describes a schema correction. The
+traceback and local decoder test establish its operational consequence:
+one timestamped entry prevents the caller from receiving the dump. |
 
-## Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Blame points to `0a061743af93`, but its diff shows that it
-**moved** the existing subtraction. The same subtraction and `int __user
-*` destination are visible in `1da177e4c3f4`, the Linux 2.6.12-rc2 Git
-import. That establishes a lower bound on the bug’s age. Its original
-introduction predates or coincides with that snapshot. |
-| 3.2 Fixes target | No `Fixes:` trailer to follow. The historical
-source and the local handler independently establish applicability. |
-| 3.3 Related history | `0a061743af93` changed FIONREAD dispatch for
-devices. `19bbfe7b5fcc` added the anonymous-inode guard. Both are
-ancestors of local `HEAD`. Neither bounds the count. |
-| 3.4 Author | The scoped `fs/` author history also found Avi Weiss’s
-unrelated Btrfs fix `d0285dfbc3b4`. The local VFS entry lists Christian
-Brauner as a maintainer and Jan Kara as a reviewer. Both participated in
-this patch. [VFS maintainers](/home/sasha/linux-cve/MAINTAINERS:10061) |
-| 3.5 Dependencies | No prerequisite backport identified. The local tree
-provides `clamp_t`, `loff_t`, and both integer limits. The full source
-file matches the candidate’s parent, and the patched file compiled. |
-
-## Phase 4 — Mailing list and external research
+### Phase 2 — Diff analysis
 
 | Step | Record: |
 |---|---|
-| 4.1 Original discussion | `b4 dig` matched the submission by patch ID.
-It found one revision, v1, dated October 31, 2026. The three-message
-thread contains Jan Kara’s review and Christian Brauner’s maintainer
-reply. It contains no objection, revision request, or stable nomination.
-[Original submission](https://patch.msgid.link/20261031072208.3096100-2-
-thnkslprpt@gmail.com) · [Review](https://lists.openwall.net/linux-
-kernel/2026/11/05/1763) |
-| 4.2 Review coverage | `b4 dig -w` identified Brauner, Alexander Viro,
-Kara, and the `linux-fsdevel`, `linux-api`, and `linux-kernel` lists
-among the original participants. Kara supplied the `Reviewed-by`.
-[Maintainer reply and recipients](https://lists.openwall.net/linux-
-kernel/2026/11/05/3539) |
-| 4.3 Bug report | The commit link leads to the patch itself. The
-submission describes the false-zero case. The thread gives no
-independent reporter, affected-user count, or test result. I verified
-the observable failure separately. |
-| 4.4 Series | `b4` found a single patch, and Brauner identified it as
-`[1/1]`. The subsequent VFS pull request also describes the 4 GiB
-failure. [Maintainer reply](https://lists.openwall.net/linux-
-kernel/2026/11/05/3539) · [VFS pull request](https://lore.kernel.org/all
-/20261110-vfs-7.4-rc3.fixes-a971ed79be85@brauner/) |
-| 4.5 Stable discussion | I found no stable-specific rationale or
-objection for this change. The October–November stable-archive search
-returned five subjects mentioning FIONREAD, all concerning a different
-sockmap issue. This finding is limited to the searches performed. |
+| 2.1 Inventory | One file,
+`Documentation/netlink/specs/conntrack.yaml`, **+16/−2** in two hunks.
+No function changes. |
+| 2.2 Hunk behavior | The first hunk defines `timestamp-attrs` with big-
+endian `u64` children `start` and `stop`, plus `pad`. The second changes
+the parent `timestamp` from a big-endian scalar to a nest referencing
+that set. This changes ordinary reply decoding. |
+| 2.3 Mechanism | `ctnetlink_dump_timestamp()` starts a `CTA_TIMESTAMP`
+nest, writes `START`, writes `STOP` only when nonzero, and uses
+`CTA_TIMESTAMP_PAD` for alignment. The UAPI assigns the three child IDs
+in exactly the order declared by the patch. [Kernel
+encoder](/home/sasha/linux-cve/net/netfilter/nf_conntrack_netlink.c:309)
+· [UAPI enum](/home/sasha/linux-
+cve/include/uapi/linux/netfilter/nfnetlink_conntrack.h:149) |
+| 2.4 Quality and risk | The change matches the existing wire format and
+preserves the parent attribute ID. The test verified optional `stop`,
+correct byte order, padding, and replies without timestamps. Regression
+risk is very low and confined to consumers of this specification. |
 
-## Phase 5 — Code semantics and reachability
+### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 5.1 Function | `do_vfs_ioctl()` is the only modified function. |
-| 5.2 Callers | The native `ioctl` syscall calls it after descriptor
-validation and the security hook. The `CONFIG_COMPAT` ioctl default path
-calls it after its corresponding checks and pointer conversion. [Native
-call](/home/sasha/linux-cve/fs/ioctl.c:583) · [Compat
-call](/home/sasha/linux-cve/fs/ioctl.c:638) |
-| 5.3 Callees | The affected branch reads the inode size through
-`i_size_read()`, subtracts the file’s `loff_t` position, and writes
-through `int __user *` with `put_user()`. Nonregular files and inodes
-marked `S_ANON_INODE` take the existing `vfs_ioctl()` branch. [Dispatch
-and output](/home/sasha/linux-cve/fs/ioctl.c:549) |
-| 5.4 Reachability | A process with an accessible regular-file
-descriptor can reach the calculation through an ordinary FIONREAD ioctl.
-I exercised this path as effective UID 1000. |
-| 5.5 Similar patterns | A search under `fs/` found this exact
-subtraction only in `fs/ioctl.c`. The pipe FIONREAD handler sums queued
-pipe-buffer lengths. It uses a separate calculation. [Pipe
-handler](/home/sasha/linux-cve/fs/pipe.c:700) |
+| 3.1 Blame | `git blame` attributes the scalar declaration to Florian
+Westphal’s `23fc9311a526a`, which introduced the conntrack dump
+specification. Ancestry and file checks place its first mainline release
+at **v6.15** and confirm its presence in local `HEAD`. |
+| 3.2 Introducing commit | There is no `Fixes` trailer to follow.
+Inspection of the blame-identified commit independently confirms that
+its original file contained the incorrect type. |
+| 3.3 Related history | The most recent local changes to this file,
+`2a004bfb62bdb` and `8b348496cbec0`, correct the dump filter type and
+add mask attributes. The timestamp patch was submitted first in a seven-
+patch series. |
+| 3.4 Author | `MAINTAINERS` lists Jakub Kicinski as a YNL and
+networking maintainer. His path-limited history also shows nearby
+specification corrections for DPLL, handshake, and FOU. [YNL
+maintainers](/home/sasha/linux-cve/MAINTAINERS:30079) |
+| 3.5 Dependencies | Patch 2, `19be13c9c1e94`, adds `timestamp` to the
+`get` reply lists. It is **not a prerequisite** for this fix. The local
+Python decoder uses the operation’s attribute set, and the candidate-
+only test passed while `timestamp` was still absent from the dump reply
+list. [Reply decoder](/home/sasha/linux-
+cve/tools/net/ynl/pyynl/lib/ynl.py:1427) |
 
-## Phase 6 — Local-tree applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe --exact-match HEAD` returned `v7.3.6`,
-commit `1a0388846138`. Its FIONREAD branch writes the unbounded
-subtraction to the caller’s `int`. [Local faulty
-line](/home/sasha/linux-cve/fs/ioctl.c:553) |
-| 6.2 Backport difficulty | Clean application. `HEAD:fs/ioctl.c` and the
-upstream parent’s file have identical blob ID `1c152c2b1b67d`. `git
-apply --check` passed. The patched translation unit compiled with the
-checkout’s x86-64 headers and kernel compiler flags. |
-| 6.3 Equivalent fix | The local FIONREAD history shows the earlier
-dispatch fix. Direct inspection confirms the narrowing remains in the
-current handler. |
-
-## Phase 7 — Subsystem context
+### Phase 4 — Mailing list and bug report
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **CORE**. `fs/ioctl.o` is built into the VFS. The
-affected operation is specifically a byte-count query on ordinary
-regular files. [VFS build list](/home/sasha/linux-cve/fs/Makefile:10) |
-| 7.2 Activity | The latest 20 local `fs/` history entries show active
-maintenance. File-specific history and the matching parent blob
-establish that intervening work poses no application conflict here. |
+| 4.1 Submission and review | `b4 dig` matched the exact patch ID to
+`[PATCH net-next 1/7]`. Its revision search found v1 only. Hangbin Liu
+reviewed the series against the conntrack code. The saved thread
+contains no NAK, timestamp-specific objection, request for a revision,
+or stable nomination. [Original submission](https://patch.msgid.link/202
+60910003852.2184031-2-kuba@kernel.org) ·
+[Review](https://lists.openwall.net/netdev/2026/09/10/161) |
+| 4.2 Recipients | `b4 dig -w` confirmed that the recipients included
+YNL maintainer Donald Hunter, Netfilter maintainers Pablo Neira Ayuso
+and Florian Westphal, and the `netdev` and `netfilter-devel` lists.
+Hangbin supplied the recorded review. |
+| 4.3 Bug report | Sashiko finding `main-2-3` identifies the flat-
+versus-nested mismatch, traces the scalar decoder, and rates the finding
+**Medium**. The author’s submission supplies the traceback. The record
+identifies one automated reporter and gives no affected-user count.
+[Sashiko report](https://netdev-ai.bots.linux.dev/sashiko/#/patchset/202
+60826220444.4054714-1-i.maximets@ovn.org) |
+| 4.4 Series context | The six later patches address reply lists, SCTP
+state names, NAT attribute IDs, helper information, per-CPU statistics,
+and obsolete attributes. The first patch alone fixed the tested dump
+failure. [Series and
+review](https://lists.openwall.net/netdev/2026/09/10/161) |
+| 4.5 Stable discussion | The canonical stable archive query returned
+HTTP 403. A public-inbox mirror returned no matches for either the exact
+subject or the encoder plus attribute-set names. I found no stable-
+specific rationale in the retrieved material. Archive coverage is
+unverified. |
 
-## Phase 8 — Impact and risk
+### Phase 5 — Code semantics and reachability
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Programs using FIONREAD on ordinary regular files.
-The relevant condition is the distance between the current position and
-EOF, so file size alone does not determine exposure. |
-| 8.2 Trigger | The difference falls outside `INT_MIN` through
-`INT_MAX`. The result is deterministic for a fixed size and position.
-The unprivileged host test exercised both sides of the range. Workload
-prevalence is unverified. |
-| 8.3 Severity | **MEDIUM**, a demonstrably wrong userspace result. On a
-4 GiB file at offset zero, the ioctl succeeded and wrote `0`. An
-immediate read returned the byte `B`. This assessment rests on the false
-count itself. |
-| 8.4 Trade-off | **Clear correctness benefit, low regression risk.**
-Saturation keeps a large positive count positive and a far-past-EOF
-count negative. Every representable count keeps its exact value. The
-only identified compatibility concern is software relying on the old
-wraparound. |
+| 5.1 Functions | The diff modifies YAML only. The relevant functions
+are the producer `ctnetlink_dump_timestamp()` and the consumers
+`YnlFamily._decode()` and `NlAttr.as_scalar()`. |
+| 5.2 Callers | The encoder has three direct callers in this tree:
+`ctnetlink_dump_extinfo()` for extended replies,
+`ctnetlink_conntrack_event()` on the destroy-event path, and
+`__ctnetlink_glue_build()`. The demonstrated failure is on the ordinary
+`get` dump path. [Encoder and callers](/home/sasha/linux-
+cve/net/netfilter/nf_conntrack_netlink.c:555) |
+| 5.3 Callees | The encoder calls `nf_conn_tstamp_find()`, skips the
+attribute when the extension is absent, and otherwise uses
+`nla_nest_start()`, `nla_put_be64()`, and `nla_nest_end()`. In YNL, the
+`nest` branch recursively decodes children, the `pad` branch skips
+padding, and `as_scalar()` requires an exact-size buffer. [YNL decoding
+branches](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:1045) |
+| 5.4 Reachability | A userspace `get` dump reaches
+`ctnetlink_get_conntrack()` → `ctnetlink_dump_table()` →
+`ctnetlink_fill_info()` with extended information enabled →
+`ctnetlink_dump_extinfo()` → `ctnetlink_dump_timestamp()`. The CLI calls
+`ynl.dump()` before printing its result, so an exception prevents output
+of previously decoded entries too. [Dump handler](/home/sasha/linux-
+cve/net/netfilter/nf_conntrack_netlink.c:1668) ·
+[CLI](/home/sasha/linux-cve/tools/net/ynl/pyynl/cli.py:314) |
+| 5.5 Similar patterns | `counter-attrs` already models nested big-
+endian 64-bit values with a padding attribute, matching
+`dump_counters()`. The separately named `CTA_TIMESTAMP_EVENT` is emitted
+directly as a scalar and its declaration remains correct. [Counter
+specification](/home/sasha/linux-
+cve/Documentation/netlink/specs/conntrack.yaml:106) · [Event timestamp
+encoder](/home/sasha/linux-cve/net/netfilter/nf_conntrack_netlink.c:387)
+|
 
-The host syscall ran on `7.3.4+deb14-amd64`. The patched column comes
-from a separate executable test of the candidate expression with the
-checkout’s actual `i_size_read()` and `clamp_t` definitions.
+### Phase 6 — Local applicability
 
-| Bytes to EOF | Host ioctl output | Patched expression |
-|---:|---:|---:|
-| 4,294,967,296 | 0 | 2,147,483,647 |
-| 2,147,483,648 | −2,147,483,648 | 2,147,483,647 |
-| 0 | 0 | 0 |
-| −1 | −1 | −1 |
-| −2,147,483,649 | 2,147,483,647 | −2,147,483,648 |
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138e`. Its tracked YAML still declares `timestamp` as `u64`,
+and its tracked kernel source emits the nest. [Local
+declaration](/home/sasha/linux-
+cve/Documentation/netlink/specs/conntrack.yaml:460) |
+| 6.2 Backport difficulty | **Clean apply.** The local specification and
+the candidate’s parent specification have the identical Git blob
+`b1eb102ab8432`. `git apply --check --verbose` succeeded against the
+checkout. No adjustments are needed. |
+| 6.3 Equivalent fixes | The path-limited timestamp history search found
+no alternate fix. The old declaration and the failing test directly
+confirm that the problem persists in this checkout. |
 
-## Phase 9 — Final synthesis
+### Phase 7 — Subsystem context
 
-**9.1 Record:** The case for backporting rests on a directly observed
-false count, the identical faulty source in v7.3.6, a reviewed single-
-function fix, clean application, compilation, and passing boundary
-tests. The compatibility consideration is the change to previously
-wrapped results. I did not boot a patched v7.3.6 kernel or run a compat
-binary. The number of affected applications and the exact pre-Git origin
-remain unverified.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** for Netfilter conntrack inspection
+through YNL. The affected deliverable is the machine-readable Netlink
+specification used by the client. |
+| 7.2 Activity | The last 20 path-limited commits under
+`Documentation/netlink/specs/` show active specification maintenance,
+including conntrack filter corrections. The corresponding Netfilter
+history also shows ongoing conntrack dump maintenance. Blame dates this
+particular defect to the original specification. |
 
-**9.2 Record:** Assessment against the local [stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9).
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Affected population | Users of the affected YNL specification who
+inspect a conntrack table containing entries with the timestamp
+extension. Flow timestamping is disabled by default. [Sysctl
+documentation](/home/sasha/linux-
+cve/Documentation/networking/nf_conntrack-sysctl.rst:159) |
+| 8.2 Trigger and privilege | Creating a timestamped entry requires
+`CONFIG_NF_CONNTRACK_TIMESTAMP` and timestamping enabled for its network
+namespace when the extension is attached. A dump containing such an
+entry triggers the failure deterministically. The live nfnetlink request
+requires `CAP_NET_ADMIN` in the user namespace governing the network
+namespace. [Extension allocation](/home/sasha/linux-
+cve/include/net/netfilter/nf_conntrack_timestamp.h:27) · [Receive
+permission check](/home/sasha/linux-cve/net/netfilter/nfnetlink.c:659) |
+| 8.3 Severity | **MEDIUM.** The caller loses the complete requested
+table dump, including entries decoded before the timestamped one. The
+observed failure is a Python exception. |
+| 8.4 Risk against benefit | The benefit is restoration of the full dump
+for affected users. Risk is very low: the patch corrects one schema
+attribute, and the decoder test passed both with and without timestamp
+data. |
+
+### Phase 9 — Stable decision
+
+**9.1 Record:** Evidence for backporting includes the verified local
+mismatch, reproduced loss of the whole dump, successful candidate-only
+test, subsystem review, identical patch base, and clean application. The
+default-off setting limits exposure. A live dump from a running v7.3.6
+kernel, deployment prevalence, and exhaustive stable-list coverage were
+not verified.
+
+**9.2 Record:** Assessment against the requested checklist and the
+[local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:9).
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | **PASS** | VFS review, successful
-x86-64 compilation, and 12 passing boundary cases using the candidate
-expression. |
-| Fixes a real user-visible bug | **PASS** | Successful ioctl reported
-zero immediately before a successful read. |
-| Important issue | **PASS** | False emptiness is a material correctness
-failure in an existing userspace interface. The local rules explicitly
-admit this class of practical problem. |
-| Small and contained | **PASS** | One include and one expression, 3
-insertions and 2 deletions in one file. |
-| No new feature or API | **PASS** | Existing command, argument, and
-signed `int` output. |
-| Applies to the local tree | **PASS** | Identical starting blob,
-successful application check, and successful compilation. |
+| 1. Obviously correct and tested | PASS | Child IDs, types, byte order,
+and padding match the encoder. Both specifications were schema-validated
+and compared through the local dump API. |
+| 2. Real user-visible bug | PASS | A valid timestamp nest raises the
+reported exception and aborts the request. |
+| 3. Important issue | PASS | Complete loss of a requested diagnostic
+dump is a concrete functional failure of medium severity. |
+| 4. Small and contained | PASS | One YAML file, +16/−2, two hunks. |
+| 5. No new features or APIs | PASS | The patch describes data the local
+kernel already emits. |
+| 6. Applies to this tree | PASS | Identical preimage and successful
+`git apply --check`. |
 
-**9.3 Record:** No exception category is needed. This qualifies as a
-direct bug fix.
+**9.3 Record:** Documentation/specification correction with a directly
+tested userspace benefit.
 
-**9.4 Record:** Recommend backporting the upstream commit as written to
-v7.3.6.
+**9.4 Record:** The standalone patch restores timestamped conntrack
+dumps on v7.3.6 with no backport adjustment.
 
-## Verification
+### Verification
 
-- **Phase 1.** Located the commit by a path-limited subject search and
-  read its full message. Verified the author, four trailers, stated
-  failure, and past-EOF requirement.
-- **Phase 2.** Inspected `git show --numstat -p`, the local file and
-  offset types, the clamp definition, integer limits, and x86
-  `put_user()` conversion. Confirmed two hunks and the precise narrowing
-  point.
-- **Phase 3.** Ran line-limited blame, inspected the dispatch commit and
-  initial Git snapshot, checked ancestry, and searched path-limited
-  file, function, and author histories. An initial bad revision argument
-  was corrected using the import hash from the file history. Checked
-  reviewer roles against `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig -c`, then its revision, recipient, and mbox
-  modes. The installed version required separate `-a` and `-w` calls.
-  Read all three messages and the VFS pull request. Direct archive pages
-  returned access errors. The mbox, public mail mirror, and broader
-  archive queries supplied the discussion and stable-search results.
-- **Phase 5.** Semcode was unavailable. Searched the checkout for
-  callers, the exact subtraction, and sibling handlers. Read both
-  syscall entry points, the file-type guard, `i_size_read()`, and the
-  pipe handler.
-- **Phase 6.** Verified the exact tag, Makefile version, blob
-  identities, local history, clean patch application, and compilation of
-  the complete patched `fs/ioctl.c` in a temporary directory. Verified
-  the checkout’s file still matched `HEAD`.
-- **Phase 7.** Checked `fs/Makefile`, the VFS maintainer entry, and 20
-  path-limited `fs/` history entries.
-- **Phase 8.** Ran ten unprivileged host ioctl boundary cases,
-  independently checked the false-zero result against an actual read,
-  and ran 12 patched-expression cases covering both signed limits, in-
-  range values, and extreme file offsets. All assertions passed.
-- **Phase 9.** Read the checkout’s stable rules and confirmed mainline
-  ancestry of the candidate. The verdict uses the local source, observed
-  behavior, and scoped tests. Full patched-kernel runtime testing and
-  application prevalence remain unverified.
+- **Phase 1.** Checked the repository root, Makefile, `git describe
+  HEAD`, and exact-subject history. The matching project directory had
+  no memory index. Read the upstream commit body and all five trailers
+  from Git.
+- **Phase 2.** Inspected `git show --numstat -p`, both YAML hunks, the
+  UAPI enum, and the encoder. The standard diff is 36 lines including
+  headers and context.
+- **Phase 3.** Ran line-limited blame, inspected `23fc9311a526a`,
+  checked ancestry against release tags and `HEAD`, and read the v6.15
+  declaration. Reviewed path-limited file and author histories,
+  `MAINTAINERS`, candidate-parent blob IDs, and the diff of
+  `19be13c9c1e94`.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. The installed `b4`
+  requires `-w` and `-m` separately. Initial Lore requests
+  intermittently returned HTTP 503, but `b4` retrieved the matching
+  11-message thread. Read the series, replies, and Sashiko’s public
+  report. Checked the canonical stable archive and searched its mirror
+  by subject and underlying bug.
+- **Phase 5.** Semcode was unavailable. Searched the local source for
+  encoder callers and read the dump registration, extended-info path,
+  timestamp helpers, sibling encoders, CLI output path, and Python
+  attribute decoder.
+- **Phase 6.** Compared the local and parent blobs, checked tracked-file
+  state, searched path-limited history for an equivalent correction, and
+  dry-ran the exact patch successfully. The checkout was not modified.
+- **Phase 7.** Read the networking, YNL, and Netfilter maintainer
+  entries and the last 20 commits under both the specification and
+  Netfilter directories.
+- **Phase 8.** Checked the timestamp configuration, namespace setting,
+  extension allocation, stop assignment on deletion, and Netlink
+  capability check. Exercised the local public dump method with
+  synthetic two-entry multipart replies. The original schema passed the
+  no-timestamp control and failed all four timestamp cases. The
+  candidate passed all five, including start-only, start-plus-stop, and
+  padded variants, with exact values asserted.
+- **Phase 9.** Compared the results with the checked-out stable rules
+  and confirmed upstream ancestry. **Unverified:** a live v7.3.6 dump.
+  The running kernel differed from the checkout and the process lacked
+  effective `CAP_NET_ADMIN`; the behavioral test used a simulated socket
+  and the checkout’s actual decoder.
 
 **YES**
 
- fs/ioctl.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ Documentation/netlink/specs/conntrack.yaml | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-diff --git a/fs/ioctl.c b/fs/ioctl.c
-index 1c152c2b1b67d..ecc2a4cfe6100 100644
---- a/fs/ioctl.c
-+++ b/fs/ioctl.c
-@@ -7,6 +7,7 @@
- 
- #include <linux/syscalls.h>
- #include <linux/mm.h>
-+#include <linux/minmax.h>
- #include <linux/capability.h>
- #include <linux/compat.h>
- #include <linux/file.h>
-@@ -550,8 +551,8 @@ static int do_vfs_ioctl(struct file *filp, unsigned int fd,
- 		if (!S_ISREG(inode->i_mode) || IS_ANON_FILE(inode))
- 			return vfs_ioctl(filp, cmd, arg);
- 
--		return put_user(i_size_read(inode) - filp->f_pos,
--				(int __user *)argp);
-+		return put_user(clamp_t(loff_t, i_size_read(inode) - filp->f_pos,
-+					INT_MIN, INT_MAX), (int __user *)argp);
- 
- 	case FS_IOC_GETFLAGS:
- 		return ioctl_getflags(filp, argp);
+diff --git a/Documentation/netlink/specs/conntrack.yaml b/Documentation/netlink/specs/conntrack.yaml
+index b1eb102ab8432..2b7f16cc4133b 100644
+--- a/Documentation/netlink/specs/conntrack.yaml
++++ b/Documentation/netlink/specs/conntrack.yaml
+@@ -345,6 +345,20 @@ attribute-sets:
+       -
+         name: secctx-name
+         type: string
++  -
++    name: timestamp-attrs
++    attributes:
++      -
++        name: start
++        type: u64
++        byte-order: big-endian
++      -
++        name: stop
++        type: u64
++        byte-order: big-endian
++      -
++        name: pad
++        type: pad
+   -
+     name: synproxy-attrs
+     attributes:
+@@ -458,8 +472,8 @@ attribute-sets:
+         nested-attributes: secctx-attrs
+       -
+         name: timestamp
+-        type: u64
+-        byte-order: big-endian
++        type: nest
++        nested-attributes: timestamp-attrs
+       -
+         name: mark-mask
+         type: u32
 -- 
 2.53.0
 
