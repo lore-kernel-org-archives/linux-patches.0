@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874770;
-	b=WyKZHGdAHDPgy/ecTe1e2KQWzP1BllXEZ4bbVQGOkot7lRiUEav85KvFEcpHyZCeWOby
-	 MHlbI45YVyyHOppwOabKqfE4/tzd1sBWwc1qdPG9RuLdtYC/cyCSH2uCmmHGxPk13RzVe
-	 7JXDDkHbDZDmnO095D9ixmBU3wEYzb1nGZDVyrYmI3Y1mPFBCUVii+wPwPlb09XwkebN4
-	 vUybfGjRYZOXiYrJ4WyUDnuNw69o3TUgCDLfh6ooRrGtI411EF4sRYMlkVinaQXpR0lLw
-	 1Ub9JsYxlqbRLWhN7Nemox27TA5MDXrsvvu8k5Ix0/2TPWCtB8fM5/Y/DBW3lxo9LQQ==
+	t=1797874772;
+	b=PR8KE67kkEHrrbSU+LEu0Ih9Q+yAy/W1So8KIun3dZs1/klvTBf0Hq4wRwHBDBPPloXM
+	 jK8zDZ5Xw/duYrgQ8CucYy+4aqqwuqxwisL7yMCWDhb4DReJhw/oitHUyb8t2nEjOmVR0
+	 P9s42F77p2LtbCvH1n0vS1FXh4ME62iEQX5JfrKmsWLQla2zHgmx4JDYE4tDRmoLXGWKg
+	 0dkZTVnEKnXc/hl8MqlPQ9kndUZ9GEhh9PnrQXfIbyY52twbpfnQhwfOhj5mMw6UpQ1UM
+	 YTOd07fHnaYMeTd57Lu/Nywv6yW994bVIWq+1BPjnFtqc3K0lVzxlgvEHJIbJcGqV9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874770;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874772;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=4qv+49eFBbarLT7GaVGwjLJsWbJGax7x4admoo0B10I=;
-	b=EgKjszr1QqVLzUeL6Yaq1mcGiA0y4SyGhGJIqhstuAS4F4RygP61NUCapkd/Jl4iVQrn
-	 nY1t7BX5YdmShzSzLG09E5E/vAEPrhAzuoSm5LeGlynJ36JlBYV4ZdwDXP91q4sHHJCkX
-	 6cfxNu+RaSDqZiQuenkY/78VFPrA9Y4XdbYER3+ObzzZvndYxnpOe6nOEr1As2Ppo1tU2
-	 8JvlPP4RflvqAkNDjIgwhWVSzBVv83WiVoWfgDrQimNn0ifhdSZjQFB+xs/9Xc5nKN0Yf
-	 dwv1C0ProBOvuJiiwcKkUQ6+rsVd8ddCM/UcU+bodhukoJn89hNy7ug9MIbMlq8UM4A==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=ylUpQh7REZmwznqZbjuUhQWtJFL06ddL7Mlz4ftX4vY=;
+	b=iJEMbsIqZjTHZTPQUcMeo37O34VAsxR6RfX73LKCzJLYLBL6bktYulo1xnh44yUfdAud
+	 zYndpM1bPBSXIKZhIcNftiCDZ3+QSPgWtl+hUGOG1M+VSGkHtahavqeK4LNycuesGHm7b
+	 GCq7iE7dAIIqEBJm3GOwau3PGpT7u8hsUMF/cvRd69fwBnoL7TYoAHA0jsVRHd3tPXRB7
+	 raGQscZS9MdtfMXs53trhLwRDsrgSo6Bp2y5HNRGm57Z3JXGfaTqir0x1nTzD6iP2dHpP
+	 nZR5XiQD0zQncwsFXJrS6QGrGb5jOOQ39HVcQApEEaK2qjSyVm5Ek+Du4Jp4JnyTKHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bxDDEdqm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BhnknNAv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9D9260BA203;
-	Mon, 21 Dec 2026 17:39:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D240606F9EF;
+	Mon, 21 Dec 2026 17:39:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bxDDEdqm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E3981F000DB;
-	Mon, 21 Dec 2026 17:39:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BhnknNAv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DE591F000DD;
+	Mon, 21 Dec 2026 17:39:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874770;
-	bh=4qv+49eFBbarLT7GaVGwjLJsWbJGax7x4admoo0B10I=;
+	s=k20260515; t=1797874772;
+	bh=ylUpQh7REZmwznqZbjuUhQWtJFL06ddL7Mlz4ftX4vY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bxDDEdqm6rX6BhpvEoeKxaIRsFFTi3qz14oN992RCfWLOpkaif40/3chg5AGMIewk
-	 exKdVPhwWK8XNADDkhjxpnG/NmZZvRkX+5mg+CFdjynjeawatmFpT0tZT+xbXJRMdf
-	 sPuP8UYX66UkI/00Oy9i3Pqicpgcuay0OPpN9GiOLxzO5XS+NCOKkptjHAAhhxW/hw
-	 siwlWkIIF+dQ9ButP7tFBG+GNK8hh4aWb8d78iYu5+A2ZxM/xchqxweDJigxe+pw2a
-	 ngfAKkTmr5uLmur+Y5WuPjt65wA0j6ZyjwD479fDEhx8Ume/lZwKhgt5jK/RXjaL9H
-	 Q5N9Mf1OIx3Zg==
+	b=BhnknNAvROVOBXtRtWOyneXJMBi8msqVscXXm+hpmrc3ddH1CGk3c8R7nkp4Bv3m9
+	 MnJOMlSHdMC6H0y28eAtuEj1qU0QUfm3NKpErLWZ7bJYQSGjozgz8O5nB550DEwe9q
+	 t8jE94rLKNZ4smxUfBJbr+N95LMTnhR9ooOzl2brAGLC2MKRCb1AtgHxKLOFHzxqRW
+	 Zs2MIsPB3rOVqB+m6dlW8drtper1Gr7GYT0LbX90rHl/EJYcz0NEiZueKD6PTtnHDV
+	 o08uhxere5HhBOXcq6rS4HDtFUsOrHP5h4S4zUKfP9FzeZYpSSaOPf/cGntE3RcunY
+	 lN+9jTsJCgOAw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: David Stephenson <git@davidstephenson.net>,
-	Sebastian Reichel <sre@kernel.org>,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+Cc: Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	andrew@lunn.ch,
+	hkallweit1@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] platform: arm64: thinkpad-t14s-ec: don't send KEY_KBDILLUMTOGGLE on Fn+Space
-Date: Mon, 21 Dec 2026 12:02:47 -0500
-Message-ID: <20261221171316.1184659-852-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] net: phy: avoid double-free after LED trigger registration failure
+Date: Mon, 21 Dec 2026 12:02:48 -0500
+Message-ID: <20261221171316.1184659-853-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -64,263 +68,346 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: David Stephenson <git@davidstephenson.net>
+From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 
-[ Upstream commit 7de070313d444e37d2e0e2c3d026b887e69f1558 ]
+[ Upstream commit f7f619ecda5761bd48578764ef5ff9e8fd97b916 ]
 
-On the T14s, the EC already steps the keyboard backlight when you press
-Fn+Space: off, then low, then high.
+phy_led_triggers_register() frees phy_led_triggers when a speed trigger
+registration fails, but leaves the pointer set to the freed allocation
+before clearing phy_num_led_triggers.
 
-We report that change with t14s_kbd_bl_update() (brightness_hw_changed).
-We then also send KEY_KBDILLUMTOGGLE.
+phy_probe() ignores the registration error. If a later probe step fails,
+its error path calls phy_led_triggers_unregister(); normal teardown during
+an unbind or MDIO bus removal calls the same helper from phy_remove().
+In either case, the trigger count is zero, so the per-trigger unregister
+loop is skipped, but the dangling pointer is still freed unconditionally.
 
-The extra key is the problem. Desktops treat it as "please toggle the
-light." GNOME calls Keyboard.Toggle() and changes the LED itself. That
-fights the EC's three steps. The on-screen bar also stays empty,
-because Toggle() always returns 0%.
+Clear the pointer when partial registration cleanup frees the array, and
+make phy_led_triggers_unregister() free the array only when its pointer is
+non-NULL.
 
-thinkpad_acpi on x86 already skips the key when the firmware changed
-the light. It only uses brightness_hw_changed. Do the same here: keep
-the LED update, do not send KEY_KBDILLUMTOGGLE.
-
-Tested on a Lenovo ThinkPad T14s Gen 6 (21N1, Snapdragon X Elite) with
-GNOME. After this change the OSD bar tracks off / 50% / 100%.
-
-Signed-off-by: David Stephenson <git@davidstephenson.net>
-Reviewed-by: Sebastian Reichel <sre@kernel.org>
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260825193556.133277-1-git@davidstephenson.net
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Link: https://patch.msgid.link/20260823035600.188864-7-xuanqiang.luo@linux.dev
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Backport review: thinkpad-t14s-ec, stop sending KEY_KBDILLUMTOGGLE on
-Fn+Space (upstream 7de070313d444, v7.4-rc1)
-
-**Local tree:** v7.3.6 (`git describe HEAD`; Makefile says 7.3.6).
-
-**Recommendation: backport.** When Fn+Space is pressed, the driver
-reports a key event that GNOME answers by toggling the keyboard
-backlight itself, which conflicts with the EC's own off/low/high cycle.
-Fn+Space has misbehaved this way since the driver was added in v6.18.
-The fix changes one line and adds a comment, applies cleanly to v7.3.6,
-was reviewed by the driver author, Hans de Goede and the subsystem
-maintainer, and was tested on the hardware. The risk is low and limited
-to one laptop model.
+The double-free and the follow-on NULL dereference are both present in
+this 7.3.6 tree, and the patch fixes them in place. It should be
+backported.
 
 ## Phase 1: Commit message forensics
-- **1.1 Subject.** `platform: arm64: thinkpad-t14s-ec:`, verb "don't
-  send". It stops a key event that is wrong for this hardware.
-- **1.2 Tags.**
-  - Signed-off-by: David Stephenson (author) and Ilpo Järvinen (pdx86
-    maintainer).
-  - Reviewed-by: Sebastian Reichel (wrote the driver), Hans de Goede
-    (former pdx86 maintainer), Ilpo Järvinen.
-  - Link:
-    patch.msgid.link/20260825193556.133277-1-git@davidstephenson.net
-  - No Fixes:, Reported-by:, Tested-by: or Cc: stable tags. The body
-    says it was tested on a T14s Gen 6 (21N1, Snapdragon X Elite) with
-    GNOME.
-- **1.3 Body.** On Fn+Space the EC already steps the backlight off → low
-  → high. The driver reports that through `brightness_hw_changed`, then
-  also sends KEY_KBDILLUMTOGGLE. GNOME treats the key as "toggle", so it
-  calls `Keyboard.Toggle()` and sets the LED itself, overriding the EC.
-  The on-screen display bar also stays empty.
-- **1.4 Hidden fix?** It is an open bug fix for wrong hotkey behaviour,
-  though it is not described with "fix" wording.
+
+**Step 1.1:** [net: phy] [avoid] a double-free after a speed LED trigger
+fails to register.
+
+**Step 1.2:** Tags in the submitted patch (the prepared commit text
+dropped `Fixes:`):
+- `Fixes: b7f0ee992adf ("net: phy: leds: fix memory leak")`
+- `Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>`
+- `Signed-off-by: Jakub Kicinski <kuba@kernel.org>` (maintainer apply)
+- `Link: https://patch.msgid.link/20260823035600.188864-7-
+  xuanqiang.luo@linux.dev`
+- Subject on the list: `[PATCH net v5 6/6]`
+- No `Reported-by:`, `Tested-by:`, `Cc: stable`, or `Reviewed-by:` on
+  this patch. Andrew Lunn and Maxime Chevallier reviewed other patches
+  in the same series.
+
+**Step 1.3:** `phy_led_triggers_register()` `kfree()`s the speed-trigger
+array on a partial failure and then clears `phy_num_led_triggers`, but
+leaves `phy->phy_led_triggers` pointing at the freed block.
+`phy_probe()` ignores that error. A later probe failure and normal
+unbind both call `phy_led_triggers_unregister()`, which skips the per-
+trigger loop because the count is 0 and then `kfree()`s the dangling
+pointer. Failure mode is a double-free. No version range is stated. Root
+cause is the missing NULL store after the error-path free, introduced
+when the memory-leak fix switched these allocations from `devm_*` to
+plain `kzalloc`/`kfree`.
+
+**Step 1.4:** This is an explicit bug fix, not a cleanup disguised as
+one.
 
 ## Phase 2: Diff analysis
-- **2.1 Scope.** One file, +7/−1, in `t14s_ec_irq_handler()`. Six of the
-  added lines are a comment; the only code change is `fallthrough;` →
-  `break;`.
-- **2.2 Before and after.** Before, the `T14S_EC_EVT_KEY_FN_SPACE` case
-  called `t14s_kbd_bl_update()` and then fell through to
-  `sparse_keymap_report_event()`, which emitted KEY_KBDILLUMTOGGLE.
-  After, it calls `t14s_kbd_bl_update()` and stops. Every other key case
-  is unchanged.
-- **2.3 Bug type.** Logic and hardware interaction: the driver tells
-  userspace to do something the firmware has already done.
-- **2.4 Quality.** Trivially correct. `t14s_kbd_bl_update()` calls
-  `led_classdev_notify_brightness_hw_changed()` (line 348), and the LED
-  is registered with `LED_BRIGHT_HW_CHANGED` (line 354). The only
-  regression risk is that userspace no longer sees KEY_KBDILLUMTOGGLE
-  from this device.
+
+**Step 2.1:** `drivers/net/phy/phy_led_triggers.c` only. About +7/−4.
+Functions: `phy_led_triggers_register()`,
+`phy_led_triggers_unregister()`. Single-file surgical fix.
+
+**Step 2.2:**
+- Error path `out_unreg`: after `kfree(phy->phy_led_triggers)`, the
+  pointer is now set to NULL before `phy_num_led_triggers` is cleared.
+- `phy_led_triggers_unregister()`: the unregister loop and `kfree()` run
+  only when `phy->phy_led_triggers` is non-NULL. The success path is
+  unchanged: a live array is still walked and freed, then the pointer is
+  cleared. The link trigger is still guarded by its own NULL check.
+
+**Step 2.3:** Double-free, plus a NULL dereference that the same guard
+closes.
+
+Verified in this tree:
+- `out_unreg` frees the array and does not clear the pointer
+  (`drivers/net/phy/phy_led_triggers.c`).
+- `phy_probe()` ignores the return value and, on any later error, calls
+  `phy_led_triggers_unregister()`. `phy_remove()` always does the same
+  for non-SFP PHYs.
+- `phy_led_triggers_unregister()` does not clear `phy_num_led_triggers`.
+  After a successful unregister the count stays at N and the pointer is
+  NULL.
+- The next `phy_probe()` that fails before `phy_led_triggers_register()`
+  takes the same `out` path. The loop then evaluates
+  `&phy->phy_led_triggers[0]` with a NULL base. `trigger` is the first
+  member of `struct phy_led_trigger`, so `led_trigger_unregister()`
+  immediately touches `trig->next_trig` and oopses.
+- `led_trigger_register()` itself fails only with `-EEXIST`, so the
+  double-free needs a duplicate trigger name. The NULL deref does not:
+  any successful bind, unbind, and failed rebind is enough. `phy_device`
+  is allocated once with `kzalloc_obj()` and is not reallocated across
+  `phy_remove()`.
+
+**Step 2.4:** Obviously correct. NULL after `kfree` makes a later
+`kfree` a no-op; the pointer check also skips the stale-count loop. No
+API or locking change. Regression risk is low: the normal
+register/unregister path still frees a non-NULL array.
 
 ## Phase 3: Git history
-- **3.1 Blame.** Lines 488–494 come from 60b7ab6ce0309, "new driver"
-  (Sebastian Reichel, v6.18, `platform-drivers-x86-v6.18-1~25`). The bug
-  has existed since the driver was first added.
-- **3.2 Fixes: tag.** None. In effect the buggy code is 60b7ab6ce0309,
-  which is in this tree.
-- **3.3 File history.** The tree has the driver plus 29be646f75c4 (IRQ
-  race), 752630cb8c62, fc62cb6a3e11, 3c79c2e28a24 and fbab18baaf9a3.
-  Upstream, the commits around this one are e70b4921c51d7 (dev_err_probe
-  cleanup) and 4dd10fbbeb9c3 (treewide devm_kmalloc_obj); neither
-  touches this hunk.
-- **3.4 Author.** This is David Stephenson's only upstream commit in
-  drivers/platform, so it carries weight through the reviewers: the
-  driver author and two pdx86 maintainers.
-- **3.5 Dependencies.** None. It is a single-line change in the switch
-  statement.
+
+**Step 3.1:** The dangling `kfree` in unregister comes from
+`b7f0ee992adf6` (2025-04-22, “net: phy: leds: fix memory leak”), which
+replaced `devm_kzalloc`/`devm_kfree` with `kzalloc`/`kfree` and added an
+unconditional `kfree(phy->phy_led_triggers)` without clearing the count.
+Clearing `phy_num_led_triggers` on registration failure is from
+`8a87fca8dd587` (v4.10 era). Both are ancestors of HEAD. The file blob
+in this tree is `4eb7716bb9d6c`, the same index as the patch, so the bug
+is the code the patch was written against.
+
+**Step 3.2:** `Fixes: b7f0ee992adf6` is in this tree. That commit is
+what made the second free a real double-free and what left a NULL array
+with a stale count. No later commit in
+`drivers/net/phy/phy_led_triggers.c` addresses it. `git log
+--grep='avoid double-free' -- drivers/net/phy/` is empty.
+
+**Step 3.3:** Recent history of the file is allocation-API conversion
+(`kmalloc_obj` / `kzalloc_objs`) plus `b7f0ee992adf6`. This patch is 6/6
+of “net: phy: fix cleanup after probe failure”. The other five patches
+change `phy_probe()` cleanup order. This one only touches
+`phy_led_triggers.c` and does not depend on them. The NULL deref they
+describe at the call site is already fixed inside
+`phy_led_triggers_unregister()` by this patch alone.
+
+**Step 3.4:** Xuanqiang Luo already has phylib fixes in this tree
+(`dp83640`). Not the PHY maintainer. Jakub Kicinski applied the series.
+
+**Step 3.5:** No prerequisite. The functions, the `out_unreg` label, and
+`phy->phy_led_triggers` all exist here. Standalone.
 
 ## Phase 4: Mailing list
-- **4.1** `b4 dig` found one version (v1, 2026-08-25) with no respins.
-  The thread has four messages: Hans de Goede gave a plain R-b,
-  Sebastian Reichel gave a plain R-b, and Ilpo applied it to review-
-  ilpo-next on 2026-09-18. The thank-you mail includes the boilerplate
-  note that fixes are mostly routed through for-next. There were no
-  NAKs, no concerns and no stable nomination.
-- **4.2 Recipients.** The author, Sebastian Reichel (driver author),
-  Hans de Goede, and platform-driver-x86@vger.
-- **4.3 Bug report.** No separate report; the author found it on their
-  own hardware.
-- **4.4 Series.** Standalone. `lei` on "thinkpad-t14s-ec" since August
-  shows only this patch and an unrelated dt-bindings series.
-- **4.5 Stable discussion.** None found.
 
-## Phase 5: Semantic analysis
-- **5.1** The only function touched is `t14s_ec_irq_handler()`.
-- **5.2** It is a threaded IRQ handler registered with
-  `devm_request_threaded_irq()` (line 593), and it runs on every EC
-  event.
-- **5.3** It calls `t14s_ec_read_evt()`, `t14s_kbd_bl_update()` →
-  `led_classdev_notify_brightness_hw_changed()`, and
-  `sparse_keymap_report_event()`.
-- **5.4 Reachability.** Any user pressing Fn+Space on the laptop
-  triggers it. Physical keypress only; there is no security angle.
-- **5.5 Precedent.** In `thinkpad_acpi.c` the TP_HKEY_EV_KBD_LIGHT case
-  (lines 11537–11557) only calls
-  `led_classdev_notify_brightness_hw_changed()` and returns false, "Key
-  events are suppressed by default hotkey_user_mask". When kbdlight is
-  supported, `kbdlight_init` adds `TP_ACPI_HKEY_KBD_LIGHT_MASK` to the
-  driver mask (line 5170). That confirms the commit's claim that the x86
-  ThinkPad driver handles this the same way. No other arm64 EC driver
-  sends KBDILLUM keys.
+**Step 4.1:** Lore thread: https://lore.kernel.org/netdev/20260823035600
+.188864-1-xuanqiang.luo@linux.dev/ (v5, 23 Aug 2026). Patch 6/6 is https
+://lore.kernel.org/netdev/20260823035600.188864-7-
+xuanqiang.luo@linux.dev/. The applied diff matches v5; no newer
+revision. Paolo Abeni (27 Aug) asked for a PHY-maintainer ack because
+the sashiko bot had flagged pre-existing issues as borderline for this
+series. The series was still applied.
 
-## Phase 6: Local tree
-- **6.1** The buggy code is present here (lines 490–492,
-  `fallthrough;`).
-- **6.2** `git apply --check` of the upstream diff succeeds cleanly on
-  v7.3.6.
-- **6.3** No earlier fix for this is in the tree; 7de070313d444 is not
-  an ancestor of HEAD.
+**Step 4.2:** To/Cc included Andrew Lunn, Heiner Kallweit, Russell King,
+Maxime Chevallier, and the netdev maintainers. Andrew acked patches 3
+and 4. Maxime reviewed patches 1 and 2 after the apply. This patch has
+no separate `Reviewed-by`.
+
+**Step 4.3:** No external bug tracker or syzbot report. The mechanism is
+fully visible in the current callers.
+
+**Step 4.4:** Cover letter lists patch 6 as its own item: “prevents a
+double-free after partial LED trigger registration.” The other patches
+are separate probe-unwind fixes.
+
+**Step 4.5:** No stable-list discussion found. pwbot recorded the series
+landing in `netdev/net-next`, not `net`:
+https://git.kernel.org/netdev/net-next/c/f7f619ecda57 (31 Aug 2026).
+That is why 7.3.6 does not have it. It is not a reason to reject the
+patch on technical merit; the rest of the series is larger than this
+fix.
+
+Sashiko’s specific notes returned 403, so their contents are unverified.
+Paolo described them as pre-existing issues, and the maintainer applied
+the patch anyway.
+
+## Phase 5: Code semantics
+
+**Step 5.1:** `phy_led_triggers_register`,
+`phy_led_triggers_unregister`.
+
+**Step 5.2:** Only callers are in `phy_probe()` and `phy_remove()`
+(`drivers/net/phy/phy_device.c`). Both are driver-core bind/unbind, not
+interrupt context. `phy_probe()` calls unregister from the shared `out`
+label on every error after the driver probe starts. `phy_remove()` calls
+it on every non-SFP unbind.
+
+**Step 5.3:** Register calls `phy_supported_speeds()`,
+`phy_led_trigger_register()` → `led_trigger_register()`, and `kfree`.
+Unregister calls `phy_led_trigger_unregister()` →
+`led_trigger_unregister()` and `kfree`.
+
+**Step 5.4:** Reachable from PHY driver bind and unbind. Userspace can
+trigger that through sysfs driver bind (privileged). With
+`CONFIG_LED_TRIGGER_PHY`, a successful probe of a PHY that has at least
+one speed sets `phy_num_led_triggers > 0`. Unbind frees the array and
+leaves the count. A later probe that fails before registration (driver
+`probe` error, ability read, port setup, allocation failure)
+dereferences NULL. The double-free is the narrower path:
+`led_trigger_register()` returns `-EEXIST`, probe ignores it, and the
+next unregister frees the pointer again.
+
+**Step 5.5:** The link trigger is already handled correctly:
+`led_link_trigger` is set to NULL after free, and unregister checks it.
+The speed-trigger array is the one that was missed.
+`phy_led_trigger_change_speed()` can still observe a stale
+`last_triggered` after unregister; this patch does not touch that, and
+that leftover is not part of this decision.
+
+## Phase 6: This tree
+
+**Step 6.1:** HEAD is `v7.3.6` (`VERSION = 7`, `PATCHLEVEL = 3`,
+`SUBLEVEL = 6`). The buggy `out_unreg` and unconditional `kfree` are in
+`drivers/net/phy/phy_led_triggers.c`. The introducing commit
+`b7f0ee992adf6` is an ancestor. The fix is not in the tree.
+
+**Step 6.2:** Clean apply. The preimage blob is
+`4eb7716bb9d6c020e396dd091f5cac33c9bda521`, identical to the patch
+index.
+
+**Step 6.3:** No other fix for this double-free or for the stale count
+in unregister.
 
 ## Phase 7: Subsystem
-- **7.1** drivers/platform/arm64: the EC driver for one laptop family.
-  Peripheral, but it is the stock Snapdragon X Elite ThinkPad.
-- **7.2** The arm64 EC drivers are under active development.
+
+**Step 7.1:** `drivers/net/phy/` — phylib, shared by Ethernet drivers.
+Important, not core-mm. Gated by `CONFIG_LED_TRIGGER_PHY` (depends on
+`LEDS_TRIGGERS`, not selected by in-tree defconfigs).
+
+**Step 7.2:** The file is old (trigger support from 2016) with
+occasional fixes. Active enough that the 2025 leak fix is what created
+this bug.
 
 ## Phase 8: Impact and risk
-- **8.1 Who is affected.** Owners of the T14s Gen 6 Snapdragon (and
-  other boards using this EC driver) running GNOME or a similar desktop.
-- **8.2 Trigger.** Every Fn+Space press.
-- **8.3 Severity.** Low to medium. A hardware hotkey misbehaves (the
-  desktop fights the firmware's backlight cycle, and the OSD is wrong).
-  Nothing crashes and no data is lost.
-- **8.4 Benefit vs risk.** Clear user-visible benefit at very low risk.
-  Two caveats:
-  - Userspace that bound KEY_KBDILLUMTOGGLE from this device loses that
-    event.
-  - If `CONFIG_LEDS_BRIGHTNESS_HW_CHANGED` is off, nothing is sent to
-    userspace at all. The driver does not select it and it is not in the
-    arm64 defconfig. The EC still cycles the backlight in that case.
+
+**Step 8.1:** Config-specific. Every non-SFP PHY when
+`CONFIG_LED_TRIGGER_PHY=y`. That option is how routers and boards drive
+link/speed LEDs; the leak fixed by `b7f0ee992adf6` was found on a router
+restart test.
+
+**Step 8.2:** NULL deref: successful probe, unbind, then a probe that
+fails before trigger registration. Double-free: speed-trigger
+`led_trigger_register()` fails (`-EEXIST` only) and a later probe error
+or `phy_remove()` runs. Not an unprivileged syscall bug. The NULL deref
+is deterministic once that rebind fails.
+
+**Step 8.3:** NULL dereference in `led_trigger_unregister()` is an oops.
+Double-free is slab corruption. Severity high on those paths.
+
+**Step 8.4:** Benefit is a real oops/double-free in phylib teardown.
+Risk is a 7-line pointer clear in one file, success path unchanged.
+Benefit outweighs risk.
 
 ## Phase 9: Synthesis
-**For:**
-- Real, reproducible, user-visible hotkey malfunction on supported
-  hardware.
-- One-line code change, tested on hardware, reviewed by the driver
-  author and two pdx86 maintainers.
-- Matches the long-standing thinkpad_acpi behaviour.
-- Applies cleanly with no dependencies and no follow-up fixes upstream.
 
-**Against:**
-- Not a crash or corruption fix.
-- Changes which input events userspace sees.
-- The maintainer routed it through for-next, but per the boilerplate
-  that is the default path for fixes now, so it says little.
+**For:** Real double-free and a reachable NULL deref after ordinary
+unbind; introducing commit is in this tree; fix is tiny, local, and
+applies with no dependency on the other five patches; netdev maintainer
+applied it.
 
-**Stable rules checklist:**
+**Against:** Optional config; double-free needs a trigger-name
+collision; NULL deref needs a failed rebind rather than every boot; no
+`Tested-by` on this patch; the series went to net-next rather than net;
+sashiko comments were not readable.
 
-| Rule | Result |
-|---|---|
-| Obviously correct and tested | PASS (hardware-tested, three R-bs) |
-| Real bug | PASS (backlight hotkey conflicts with the firmware under
-GNOME) |
-| Important issue | PASS (functional hardware breakage that bothers
-users, though not a crash) |
-| Small and contained | PASS (+7/−1, one switch case) |
-| No new features or APIs | PASS (removes a spurious event) |
-| Applies to this tree | PASS (clean apply) |
+**Stable rules:**
+1. Obviously correct and tested? **PASS** — the pointer invariant is
+   locally checkable; applied by the net maintainer. No separate
+   `Tested-by`.
+2. Fixes a real bug that affects users? **PASS** — confirmed in
+   `phy_probe` / `phy_remove` / `phy_led_triggers_unregister`.
+3. Important issue? **PASS** — oops and double-free.
+4. Small and contained? **PASS** — one file, +7/−4.
+5. No new features or APIs? **PASS**.
+6. Applies to this tree? **PASS** — identical blob, bug present, fix
+   absent.
 
-**Exception category:** close to a hardware-behaviour workaround or
-quirk for a specific laptop.
+**Exception category:** none. It qualifies as a normal memory-safety
+fix.
 
-## Verification
-- [Phase 1] `git show 7de070313d444` confirms the message and tags; it
-  sits at v7.4-rc1~47^2~189.
-- [Phase 2] Diff shows one `fallthrough;` → `break;` plus a comment. The
-  local file confirms `t14s_kbd_bl_update()` notifies hw_changed (line
-  348) and the LED is registered with `LED_BRIGHT_HW_CHANGED` (line
-  354).
-- [Phase 3] `git blame -L 488,494` gives 60b7ab6ce0309, the "new driver"
-  commit, contained in platform-drivers-x86-v6.18-1.
-- [Phase 3] `git log origin/master --grep=7de070313d44 --
-  drivers/platform/` finds no follow-up fixes. The author has no other
-  commits in drivers/platform.
-- [Phase 4] `b4 dig -a`: only v1 exists. `b4 dig -m`: the thread holds
-  R-bs from Hans de Goede and Sebastian Reichel and Ilpo's applied
-  notice for review-ilpo-next. No NAKs and no stable discussion.
-- [Phase 4] `lei` on "thinkpad-t14s-ec" since 2026-08 found no related
-  fixes or stable requests.
-- [Phase 5] `thinkpad_acpi.c` lines 11537–11557 and 5169–5170 confirm
-  the x86 driver suppresses the key and uses only
-  `brightness_hw_changed`.
-- [Phase 5] `git grep` finds no other arm64 EC driver emitting KBDILLUM
-  keys.
-- [Phase 6] `git describe HEAD` = v7.3.6. `git merge-base --is-ancestor`
-  shows the commit is not in the tree. `git apply --check` applies
-  cleanly.
-- [Phase 8] Kconfig shows the driver selects LEDS_CLASS but not
-  LEDS_BRIGHTNESS_HW_CHANGED.
-- UNVERIFIED: how KDE or other desktops handle the old double signal;
-  whether distro arm64 configs enable LEDS_BRIGHTNESS_HW_CHANGED;
-  whether any userspace depends on KEY_KBDILLUMTOGGLE from this device.
+Verification:
+- [Phase 1] Parsed the lore copy of v5 6/6: `Fixes: b7f0ee992adf`, no
+  `Reported-by` / `Cc: stable` / `Reviewed-by` on this patch.
+- [Phase 2] Read `phy_led_triggers_register()` /
+  `phy_led_triggers_unregister()` and `phy_probe()` / `phy_remove()`:
+  error path `kfree`s without clearing the pointer; unregister `kfree`s
+  unconditionally and does not clear `phy_num_led_triggers`.
+- [Phase 2] Read `led_trigger_register()`: only failure is `-EEXIST`.
+  Read `led_trigger_unregister()`: dereferences `trig->next_trig` with
+  no NULL check.
+- [Phase 2] `phy_device_create()` uses `kzalloc_obj()`; `phy_remove()`
+  does not free or reallocate `phy_device` and does not clear the
+  trigger count.
+- [Phase 3] `git blame` and `git show b7f0ee992adf6`: unconditional
+  `kfree` added there. `git merge-base --is-ancestor` confirms
+  `b7f0ee992adf6` and `8a87fca8dd587` are in HEAD. `git log
+  --grep='avoid double-free' -- drivers/net/phy/` found nothing.
+- [Phase 3] `git rev-parse HEAD:drivers/net/phy/phy_led_triggers.c` =
+  `4eb7716bb9d6c020e396dd091f5cac33c9bda521`, matching the patch.
+- [Phase 4] Fetched the v5 cover letter and patch 6 raw mail. Series
+  applied to net-next as `f7f619ecda57`. Paolo asked for a PHY ack;
+  sashiko page returned 403.
+- [Phase 5] `git grep` callers: only `phy_device.c` probe and remove.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Buggy code present, fix
+  absent, clean apply.
+- [Phase 8] Failure mode: NULL deref on failed rebind, double-free if
+  speed-trigger registration hits `-EEXIST`.
+- UNVERIFIED: sashiko bot comments (HTTP 403). Not used for the verdict.
 
 **YES**
 
- drivers/platform/arm64/lenovo-thinkpad-t14s.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ drivers/net/phy/phy_led_triggers.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/platform/arm64/lenovo-thinkpad-t14s.c b/drivers/platform/arm64/lenovo-thinkpad-t14s.c
-index e7acb66b77f22..1ff9b1fe7a582 100644
---- a/drivers/platform/arm64/lenovo-thinkpad-t14s.c
-+++ b/drivers/platform/arm64/lenovo-thinkpad-t14s.c
-@@ -488,8 +488,14 @@ static irqreturn_t t14s_ec_irq_handler(int irq, void *data)
- 	case T14S_EC_EVT_NONE:
- 		break;
- 	case T14S_EC_EVT_KEY_FN_SPACE:
-+		/*
-+		 * Firmware already cycles the keyboard backlight
-+		 * (off / low / high). Notify userspace through the LED
-+		 * class only. Emitting KEY_KBDILLUMTOGGLE as well makes
-+		 * desktop environments toggle the LED a second time.
-+		 */
- 		t14s_kbd_bl_update(ec);
--		fallthrough;
-+		break;
- 	case T14S_EC_EVT_KEY_FN_F4:
- 	case T14S_EC_EVT_KEY_FN_F7:
- 	case T14S_EC_EVT_KEY_FN_4:
+diff --git a/drivers/net/phy/phy_led_triggers.c b/drivers/net/phy/phy_led_triggers.c
+index 4eb7716bb9d6c..ff6e518395be0 100644
+--- a/drivers/net/phy/phy_led_triggers.c
++++ b/drivers/net/phy/phy_led_triggers.c
+@@ -126,6 +126,7 @@ int phy_led_triggers_register(struct phy_device *phy)
+ 	while (i--)
+ 		phy_led_trigger_unregister(&phy->phy_led_triggers[i]);
+ 	kfree(phy->phy_led_triggers);
++	phy->phy_led_triggers = NULL;
+ out_unreg_link:
+ 	phy_led_trigger_unregister(phy->led_link_trigger);
+ out_free_link:
+@@ -141,10 +142,12 @@ void phy_led_triggers_unregister(struct phy_device *phy)
+ {
+ 	int i;
+ 
+-	for (i = 0; i < phy->phy_num_led_triggers; i++)
+-		phy_led_trigger_unregister(&phy->phy_led_triggers[i]);
+-	kfree(phy->phy_led_triggers);
+-	phy->phy_led_triggers = NULL;
++	if (phy->phy_led_triggers) {
++		for (i = 0; i < phy->phy_num_led_triggers; i++)
++			phy_led_trigger_unregister(&phy->phy_led_triggers[i]);
++		kfree(phy->phy_led_triggers);
++		phy->phy_led_triggers = NULL;
++	}
+ 
+ 	if (phy->led_link_trigger) {
+ 		phy_led_trigger_unregister(phy->led_link_trigger);
 -- 
 2.53.0
 
