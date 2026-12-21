@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873904;
-	b=EZapqZt9cex60asxA85oZ0TjCKkE83YDimbs9khml+by4xHIlMvIfGXvzstX4qkvJYm5
-	 XnCGdSNDArFn5+UfmhoxNImErwbrsMKHwp01mxuyv4pJ5wncEi+kYCIjarALftFXChwWa
-	 2tboEOzugMXhqFAnW2WeYjnWE2oE+KjVdet6q+WElBa8lbfyCL741Hzb+CRZBg0ZoZ+GA
-	 Z0qJk6vMBsMWB2m9pRT2s2W1Wo9lkAUlEG/FfBfmA3ezdCUImfVyadXxjJt2wruSviuI3
-	 y7UNAAGPQa0heX3MJa73H7GB2ch1KUrzDFz7Dv/m9O4ricukBV9yP66kO0bj2RiMKRA==
+	t=1797873906;
+	b=qICOJYatYCPXkTqqKzBVR2G+II4rxUojTum21mabRH8xXkOhsAzlfDI2Tgw2zhFXm61R
+	 JXuiL1T/R0zEJYha3s472kCcpsGmqrLd6rmkcY6O9dCu3JXtG5GdsexPP6XkHnJtwZSBs
+	 L8n81ZWRRhbe/pYQmlt2f9RmPyhhn9wPEWIAtbs/RAFyULFqZb3HXdTHJVGRr0jf4eOiO
+	 g6APqkMQqvN0Uwm3sPn9tErs23AG7iKPjpWvxHiMTEpQ9Hw1dJuMkpf++Fxt3So+O9NT3
+	 NGhS7SvOWyY3OZs45Un/r47Vf/lynoT+r1lvAcpFo59BLrE74Wni6CVkHtQFRHro/9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873904;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873906;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=UXEl50+Uhk9/k0qDgg5L6ymJIG4n4srWgSzoXqt7q04=;
-	b=PIDZ7lJk6AAGY09hvh54RA/4IiCcy6n0X1kV029CTmJve9P/RV5e6MsbNk2n8UfYBlhG
-	 iAWukM8+K90pk2N77k7wsFVyKR0HbgrR+04xOqPHQN8ZZ1omWJPGjMBMM00tPyOkfKNK8
-	 tTT7mJkHj/7vPTwXok6GxEN9EO44OYK1Rwkw+CDD+gyLrlcBjEcUhwR3IxytGlBy+q5y2
-	 dBE7BSPvyzRpD7xCDqJDLIL4rAlzgIFtUyj2DnV9wd8BAQsbklTCdmrk52fbxa6t99ITk
-	 3xQqS/hHb/+bXeEJx7F59APMZ3JNHStcHx9GOuEaTm3NEy+deA76g/c0QoM/PjW3C5w==
+	bh=IxGlMCBL/AKMwoWAw0TJDj8+ivV3VqeXovPaLzRjkTo=;
+	b=gt/iZ+XM1L3lyJNagDZzVEbNc8SUqRnlgQEKvB685rh30Nh2hrPODcBkb6vByTnq/jJu
+	 UsT9f4t01osTcVV4tyGMoNNphBBxTKdnfz7F2S8m6rQgA27Y/gZAVBEAzA143cFtiQKW3
+	 kThg0m7vhIG8ZU+pBoLD9EsJqauQy7pZ30IFs3u1lD9f4A71OI1TPPxweiwjDWC3lQJCQ
+	 2T8W3AxiYvGz5dPIOBwiflPZG7NpMeXe+PaOZ02V+cio5b/bCGXO29kd6KkJ1Fdd1tQ9C
+	 1Wy5spbFES579wiQi+EZ9zJMQ8wnENzwfbJHpcYdp/rGYl8pZblUTAUSmqmT3v69DcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=be6KIJYG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKPUzUbd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E63476073526;
-	Mon, 21 Dec 2026 17:25:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A17AA6073532;
+	Mon, 21 Dec 2026 17:25:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=be6KIJYG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A85B1F000DA;
-	Mon, 21 Dec 2026 17:25:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKPUzUbd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5DE51F000DA;
+	Mon, 21 Dec 2026 17:25:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873903;
-	bh=UXEl50+Uhk9/k0qDgg5L6ymJIG4n4srWgSzoXqt7q04=;
+	s=k20260515; t=1797873906;
+	bh=IxGlMCBL/AKMwoWAw0TJDj8+ivV3VqeXovPaLzRjkTo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=be6KIJYG+zCgIEUpyII6OV/y8d7XrDYzE5Gw5i87YrqGspAKoEgOnY3J6czQAzN58
-	 m+Ubj82E3wcxWv5uZCALN3yKiHQJQ2JltJLC09fXjHDRau8jlLIFkA3sW+XXqE1PtC
-	 akX4A20KoLl30o0NS8VugO+mdhM3c6/GN8qqPGyS6LCdsL9gkN3YQaupYjvUEFCxwI
-	 zxFzFyyAu8YJjfP43WBWfgQw2Ve3cV1oWqRcXm2Vd/KQt3Qe9xiehNtBUmY7y6mGbz
-	 0YA24ySXmMcJyKpmj4ZiIvYI7Hw2jqw44p0bm0w4HJ8zbcrd8Id0aiSzd7PrXOb8p6
-	 RoaPoNt6YHyQA==
+	b=fKPUzUbdu0w9S8aegoGeLar72KL2sImGYuq8wWwuPSF5y7em6WXkEQLv/b75JBtjz
+	 vL69fqxz+a+W+qHGWWb4vz52RYPlwa2EYE/+1HU0aN9pr0HBmolxO6b4RCvMfIisCz
+	 Qr3VBIKgt4zUvy6hfQfHhiS02spZ97mlg97p6AAt2mtytGKBKNL3mQw2wn46ii0Ugd
+	 ARHfHeE4CyHpsSDzSPn+cRMK8i0CuFsJEhjYYsRlfSYT3wmgamQXxYk9cCqwuBlsL6
+	 m7/BBUGAD/yp18Kqosai+Z5EWe04nsYBkzzsHFlhKVm7Ufo1TU9Osu9KddRkULu9XI
+	 UQfCu2AU4gIsg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Xilin Wu <sophon@radxa.com>,
-	Daniele Briguglio <hello@superkali.me>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+Cc: Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	andrzej.hajda@intel.com,
-	neil.armstrong@linaro.org,
-	robert.foss@linaro.org,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	dri-devel@lists.freedesktop.org,
+	johannes@sipsolutions.net,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/bridge: simple: add Chrontel CH7218A
-Date: Mon, 21 Dec 2026 11:54:57 -0500
-Message-ID: <20261221171316.1184659-382-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: cfg80211: fix kernel-doc %field -> @field cross-references
+Date: Mon, 21 Dec 2026 11:54:58 -0500
+Message-ID: <20261221171316.1184659-383-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,305 +75,335 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Xilin Wu <sophon@radxa.com>
+From: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
 
-[ Upstream commit f146c6086b792cb2c6b3ce5106f0cce62e408df8 ]
+[ Upstream commit 0fdd10cac4425bf5ee818aac1c1c0c8ced3ebf75 ]
 
-The Chrontel CH7218A automatically boots its embedded firmware and
-operates without host-side configuration.
+Struct field cross-references in kernel-doc use @field, not %field (which
+is for constants and #defines). Fix eight instances, while also correcting
+%elems -> @elem naming in cfg80211_mbssid_elems and cfg80211_rnr_elems.
 
-Add the CH7218A to the simple bridge driver and expose its output as an
-HDMI Type-A connector.
-
-Tested-by: Daniele Briguglio <hello@superkali.me>
-Signed-off-by: Xilin Wu <sophon@radxa.com>
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261009-q8b-dts-v2-2-eda11e5dea8b@radxa.com
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Assisted-by: LLM
+Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261007-cfg80211-kdoc-v1-1-157b358b291f@oss.qualcomm.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `f146c6086b79` to the checked-out Linux v7.3.6 tree.** It
-adds the `chrontel,ch7218a` device-tree ID to an existing driver. The
-local driver is byte-for-byte identical to the candidate’s parent, and
-the patch passes `git apply --check`. The stable rules explicitly accept
-device-ID additions. The practical limit is that v7.3.6 does not ship
-the Radxa Dragon Q8B device tree, so this backport benefits systems that
-supply a matching device tree separately. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:15)
+I recommend backporting `0fdd10cac442` to the checked-out **v7.3.6**
+tree under the documentation-fix exception. Both array descriptions tell
+readers to look for `elems`, while the structures declare `elem[]`. I
+verified that the original patch applies cleanly and corrects the
+generated documentation at all eight sites. The other six edits change
+formatting only. [Local cfg80211 header](/home/sasha/linux-
+cve/include/net/cfg80211.h:1413)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** `drm/bridge: simple` is the subsystem, `add` is the
-  action, and the stated intent is to recognize the Chrontel CH7218A and
-  expose HDMI Type-A output.
-- **1.2 Record:** The complete trailers, in order, are `Tested-by:
-  Daniele Briguglio <hello@superkali.me>`, `Signed-off-by: Xilin Wu
-  <sophon@radxa.com>`, `Reviewed-by: Dmitry Baryshkov
-  <dmitry.baryshkov@oss.qualcomm.com>`, `Link: https://patch.msgid.link/
-  20261009-q8b-dts-v2-2-eda11e5dea8b@radxa.com`, and `Signed-off-by:
-  Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>`. There are no
-  other trailers.
-- **1.3 Record:** The author explains that the chip boots its embedded
-  firmware and requires no host-side configuration. That explains why
-  the existing simple bridge driver is suitable. The message gives no
-  crash, reproduction steps, regression, or affected kernel version.
-  [Original submission](https://lore.kernel.org/all/20261009-q8b-dts-v2-
-  2-eda11e5dea8b@radxa.com/)
-- **1.4 Record:** This is an explicit hardware-ID addition. Both the
-  subject and the implementation describe the same change.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `wifi: cfg80211`. Action `fix`. The stated
+intent is to correct kernel-doc references to structure members. |
+| 1.2 Tags | `Assisted-by: LLM` · `Signed-off-by: Jeff Johnson
+<jeff.johnson@oss.qualcomm.com>` · `Link:` [original submission](https:/
+/patch.msgid.link/20261007-cfg80211-kdoc-v1-1-
+157b358b291f@oss.qualcomm.com) · `Signed-off-by: Johannes Berg
+<johannes.berg@intel.com>`. These are all the trailers. |
+| 1.3 Body | The author identifies eight instances of constant-style
+markup on member names. Two also use the wrong identifier. The message
+gives no affected version, diagnostic, or runtime symptom. |
+| 1.4 Hidden fix | The member-name correction is explicit and
+independently verifiable. The diff contains no hidden change to
+executable code. |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** `drivers/gpu/drm/bridge/simple-bridge.c` is the only
-  file changed, with five lines added and zero removed. The single hunk
-  modifies the `simple_bridge_match[]` data table. It changes no
-  function.
-- **2.2 Record:** Before the patch, a DT node specifying only
-  `chrontel,ch7218a` has no match in this table. Afterward, that string
-  selects a `simple_bridge_info` with `.connector_type =
-  DRM_MODE_CONNECTOR_HDMIA`. The affected path is normal device matching
-  and initialization. [Local match table](/home/sasha/linux-
-  cve/drivers/gpu/drm/bridge/simple-bridge.c:256)
-- **2.3 Record:** The mechanism is a missing OF device ID. The patch
-  supplies the mapping that lets the platform driver bind and register
-  the bridge.
-- **2.4 Record:** Regression risk is very low. The entry follows the
-  adjacent HDMI bridge entries, uses an existing connector type, and
-  changes no executable code, timing, resource handling, or existing
-  match data.
+**2.1 Record:** One file, `include/net/cfg80211.h`, with eight additions
+and eight deletions. All changed lines are inside six structure
+documentation blocks. No function or declaration changes.
+
+**2.2 Record:** The edits cover the following member descriptions.
+
+| Structure | Before → after |
+|---|---|
+| `cfg80211_mbssid_elems` | `cnt` refers to `%elems` → `@elem`, matching
+the declared array. |
+| `cfg80211_rnr_elems` | The same correction to its `cnt` description. |
+| `cfg80211_scan_info` | `tsf_bssid` refers to `%scan_start_tsf` →
+`@scan_start_tsf`. |
+| `cfg80211_inform_bss` | The `parent_tsf` and `parent_bssid`
+descriptions switch their reciprocal references from `%` to `@`. |
+| `cfg80211_nan_local_sched` | Both `schedule` and `n_channels` refer to
+`%nan_channels` → `@nan_channels`. |
+| `cfg80211_nan_non_evac_channels` | `n_channels` refers to `%chandefs`
+→ `@chandefs`. |
+
+**2.3 Record:** This is a documentation correctness bug. The local
+generator emits inline literals for the old `%` forms and bold member
+names for the new `@` forms. Neither form generates a hyperlink here.
+The two `elem` corrections change what the reader sees as well as how it
+is formatted. [Kernel-doc markup guide](/home/sasha/linux-
+cve/Documentation/doc-guide/kernel-doc.rst:424)
+
+**2.4 Record:** Every replacement matches its local declaration. A
+before-and-after kernel-doc run changed exactly the eight expected
+output lines. The patch has no runtime regression path.
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the per-device connector data to
-  `272378ec0eb9`, “Add support for non-VGA bridges.” Ancestry checks
-  place that infrastructure in v5.7 and in local `HEAD`. The neighboring
-  ASL and MStar entries came from `d525f967e7a4` and `7dbca56a79fe`.
-  There is no identified bug-introducing release for an ID being added
-  for the first time.
-- **3.2 Record:** There is no `Fixes:` target to investigate.
-- **3.3 Record:** The driver’s recent history includes comparable
-  entries for Algoltek, ASL, MStar, Parade, Realtek, and Radxa bridges.
-  The candidate’s immediate parent, `377682cf9170`, adds the CH7218A
-  string to the DT binding schema. It changes one YAML line.
-- **3.4 Record:** The path-limited author search found no earlier
-  bridge-driver commit by Xilin Wu in local `HEAD`. Searching from the
-  candidate found this commit. `MAINTAINERS` lists other developers for
-  DRM bridge chips. [Bridge maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:8737)
-- **3.5 Record:** The driver entry has no missing code prerequisite. Its
-  structure, connector constant, match table, and consumer all exist
-  locally. The companion YAML change documents the ID for schema
-  validation. The board DTS supplies a runtime consumer.
+**3.1 Record:** Line-specific blame identified five introducing commits.
+Release-tag ancestry established when each entered the history relevant
+to this checkout.
 
-### Phase 4 — Mailing-list evidence
+| Affected text | Introducing commit | First release |
+|---|---|---|
+| Scan and parent timestamp references | `1d76250bd34a` | v4.8 |
+| MBSSID `elems` | `dc1e3cb8da8b` | v5.16 |
+| RNR `elems` | `dbbb27e183b1` | v6.4 |
+| Local NAN schedule references | `6e78b70c9a3d` | v7.1 |
+| Non-evacuable NAN channel reference | `ffc44913f1a7` | v7.3.6 in this
+tree. The structure is absent from v7.3.5. |
 
-- **4.1 Record:** `b4 dig` matched the patch by patch ID. The driver
-  change was v1 patch 3/6 and v2 patch 2/4. Both revisions have the same
-  patch ID, `e56ea26f6f125bd77e547e932617046275f8a29c`. V2 was the
-  latest driver revision found. Dmitry Baryshkov and Neil Armstrong each
-  sent a `Reviewed-by`. The retrieved driver replies contained no NAK or
-  stable nomination. Krzysztof Kozlowski disputed a trailer on the
-  companion binding patch. [Driver review](https://lore.kernel.org/all/p
-  34hqt4x5pthm5ailvwvde4le3ubhcsxsiixi4y4f3mae2qehrr@54mthvv3carp/) ·
-  [Neil Armstrong’s review](https://lore.kernel.org/all/6b9cdfd7-9f01-
-  4ed9-a4d7-6b2949452b6c@linaro.org/) · [Binding objection](https://lore
-  .kernel.org/all/9a2f4dd8-c300-4ec7-b45c-a9f7df4d0bd3@kernel.org/)
-- **4.2 Record:** `b4 dig -w` identified all three listed bridge
-  maintainers among the recipients, Andrzej Hajda, Neil Armstrong, and
-  Robert Foss, along with `dri-devel`, `devicetree`, and `linux-arm-
-  msm`. Neil’s reply provides direct bridge-maintainer review.
-- **4.3 Record:** The commit links to the submission. Daniele Briguglio
-  supplied `Tested-by` in a reply to the v1 series cover letter. The
-  reply gives no HDMI test procedure or results for individual modes. No
-  separate bug report or affected-user count was identified. [Tester’s r
-  eply](https://lore.kernel.org/all/20260903110024.2385113-1-
-  hello@superkali.me/)
-- **4.4 Record:** The v2 board DTS connects the Qualcomm DP output to a
-  node whose sole compatible is `chrontel,ch7218a`, then connects that
-  node to an HDMI Type-A connector. The cover letter assigns the
-  separate PCI boot dependency to the board DTS and explicitly allows
-  the display patches to proceed independently. [Board DTS](https://lore
-  .kernel.org/all/20261009-q8b-dts-v2-4-eda11e5dea8b@radxa.com/) ·
-  [Series cover letter](https://lore.kernel.org/all/20261009-q8b-dts-v2-
-  0-eda11e5dea8b@radxa.com/)
-- **4.5 Record:** Stable-specific discussion remains **unverified**.
-  Direct stable-archive access returned HTTP 403, list-scoped b4 queries
-  returned server errors, and a web search returned no results. This did
-  not affect the recommendation.
+| Step | Record: |
+|---|---|
+| 3.2 Fixes target | No `Fixes:` trailer. Blame and ancestry provided
+the provenance above. |
+| 3.3 Related changes | The recent header history includes
+`ffc44913f1a7`, which supplies the structure used by the last hunk. It
+is present at `HEAD`. |
+| 3.4 Author | Jeff Johnson maintains wireless drivers including ath11k
+and ath12k and previously corrected cfg80211 kernel-doc in
+`62cc206cb18b`. Johannes Berg is the listed cfg80211 maintainer and
+signed off this commit. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:112) |
+| 3.5 Prerequisites | All referenced members exist. The candidate names
+no prerequisite, and applying the exact diff required no preparatory
+change. |
+
+### Phase 4 — Mailing list
+
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig` matched the exact patch ID. It
+found one revision, v1, dated October 7, 2026. The retrieved thread
+contained only the submission, with no reviewer objection, requested
+change, or stable nomination. [Original
+thread](https://lore.kernel.org/linux-
+wireless/20261007-cfg80211-kdoc-v1-1-157b358b291f@oss.qualcomm.com/) |
+| 4.2 Recipients | `b4 dig -w` listed Jeff Johnson, Johannes Berg,
+`linux-wireless`, and `linux-kernel`. Berg’s sign-off is recorded in
+Git. There is no `Reviewed-by:` trailer. |
+| 4.3 Bug report | The author says the issue surfaced during review of
+another feature. The link leads to the patch submission. It supplies no
+separate user report or affected-user count. |
+| 4.4 Series | `b4 dig -a`, the thread, and the author/subject archive
+search identified a standalone patch. |
+| 4.5 Stable discussion | The archive-wide subject search returned only
+the wireless submission. Stable-list-specific requests returned HTTP
+errors, so a separate stable discussion remains unverified. |
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** The only modified symbol is `simple_bridge_match[]`.
-  No function was added or modified.
-- **5.2 Record:** `simple_bridge_driver.driver.of_match_table` points to
-  the table, and `MODULE_DEVICE_TABLE` exports it for module matching.
-  The platform bus checks OF matches and invokes `simple_bridge_probe()`
-  through the driver’s probe callback. [Driver
-  registration](/home/sasha/linux-cve/drivers/gpu/drm/bridge/simple-
-  bridge.c:318) · [Platform matching](/home/sasha/linux-
-  cve/drivers/base/platform.c:1436)
-- **5.3 Record:** Probe reads `of_device_get_match_data()`, resolves the
-  downstream bridge, obtains optional regulator and GPIO resources, and
-  calls `devm_drm_bridge_add()`. During attach, the driver passes the
-  selected type to `drm_connector_init_with_ddc()` when it is
-  responsible for creating the connector. [Probe](/home/sasha/linux-
-  cve/drivers/gpu/drm/bridge/simple-bridge.c:170) ·
-  [Attach](/home/sasha/linux-cve/drivers/gpu/drm/bridge/simple-
-  bridge.c:104)
-- **5.4 Record:** The user-visible consequence is traceable on the
-  submitted board topology. The Qualcomm DP probe looks up its
-  downstream bridge. With a described endpoint and no registered panel
-  or bridge, the lookup returns `-EPROBE_DEFER`, which the DP probe
-  propagates. Matching the CH7218A lets the simple driver register that
-  link once its own downstream bridge is ready. This is a device-probe
-  path. [Qualcomm DP probe](/home/sasha/linux-
-  cve/drivers/gpu/drm/msm/dp/dp_display.c:1069) · [DRM
-  lookup](/home/sasha/linux-cve/drivers/gpu/drm/drm_of.c:285)
-- **5.5 Record:** The neighboring `algoltek,ag6311`, `asl-tek,cs5263`,
-  and `mstar,tsumu88adt3-lf-1` entries use exactly the same HDMI-A
-  match-data pattern. [Sibling entries](/home/sasha/linux-
-  cve/drivers/gpu/drm/bridge/simple-bridge.c:269)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | None modified or added. The six affected structures
+are listed in Phase 2. |
+| 5.2 Callers | No changed function has callers to trace. The relevant
+consumer is kernel-doc. |
+| 5.3 Callees | No changed line invokes a function or performs I/O,
+allocation, or locking. |
+| 5.4 Reachability | The verified path is header comment → kernel-doc →
+generated reStructuredText. There is no affected syscall, driver
+operation, or interrupt path. |
+| 5.5 Similar patterns | Neighboring descriptions already use
+`@short_ssid`, `@chain_signal`, and `@nan_channels` for member
+references. [Local examples](/home/sasha/linux-
+cve/include/net/cfg80211.h:3170) |
 
-### Phase 6 — Local-tree applicability
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `HEAD` is exactly `v7.3.6`, commit `1a0388846138`. The
-  driver and the HDMI match infrastructure exist. Searches found no
-  CH7218A entry in the local driver, display binding, or in-tree board
-  device trees.
-- **6.2 Record:** **Clean apply.** Both `HEAD` and the candidate’s
-  parent resolve this driver file to blob
-  `3fba7002322e95262f6fd454abe13dafdcc78bbe`. The working copy matched
-  `HEAD`, and `git apply --check --verbose` accepted the upstream patch
-  without adjustments.
-- **6.3 Record:** The path-limited history and source search found no
-  equivalent local match or alternate fix. The companion binding commit
-  is also absent. Its absence affects schema recognition, while the
-  compiled driver uses the C table.
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. All eight original references and all six declarations
+are present. |
+| 6.2 Application | `git apply --check --verbose` passed. Four hunks
+moved by line offsets only. The patch also applied to a copy of the
+`HEAD` header with fuzz disabled. |
+| 6.3 Equivalent fix | All eight old references remain in the checked-
+out header. The path-limited history search found no equivalent
+correction. |
 
 ### Phase 7 — Subsystem
 
-- **7.1 Record:** **PERIPHERAL** for this change. It affects one chip
-  handled by the DRM display bridge driver. The Kconfig entry for
-  `CONFIG_DRM_SIMPLE_BRIDGE` depends on OF. [Kconfig](/home/sasha/linux-
-  cve/drivers/gpu/drm/bridge/Kconfig:341)
-- **7.2 Record:** The bridge subsystem is active. The latest 20 local
-  commits under `drivers/gpu/drm/bridge/` include probe, resource-
-  lifetime, DT-property, and hardware-specific fixes. The exact target
-  file nevertheless matches the candidate’s parent.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** subsystem, 802.11 wireless
+configuration. This particular change affects its driver API
+documentation. [cfg80211 documentation](/home/sasha/linux-
+cve/Documentation/driver-api/80211/cfg80211.rst:102) |
+| 7.2 Activity | The last 20 local `net/wireless` commits include
+cfg80211 and nl80211 changes to regulatory handling, scanning, and NAN.
+Direct inspection established which structures this checkout contains. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is systems with a CH7218A, an
-  appropriate DT graph, and the simple bridge driver enabled. The
-  submitted Dragon Q8B description establishes a concrete consumer. The
-  checkout ships no such board DTS.
-- **8.2 Record:** The trigger is enumeration of that compatible during
-  device probe. It is deterministic for the described configuration. No
-  unprivileged userspace trigger was identified.
-- **8.3 Record:** **MEDIUM**, as a functional limitation. Without a
-  driver match, the described HDMI display chain cannot complete through
-  this bridge. The code supports that conclusion. There is no reported
-  system crash, data loss, or security impact attributable to the
-  missing ID.
-- **8.4 Record:** The benefit is substantial for a matching display path
-  and narrow across the overall stable population. The regression risk
-  is very low because the five-line entry selects existing behavior for
-  one newly recognized ID.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Developers reading the cfg80211 header or its
+generated API documentation. |
+| 8.2 Trigger | Reading or generating the affected descriptions exposes
+the error. Privilege, hardware, and timing are irrelevant. |
+| 8.3 Severity | **LOW.** Two descriptions give a nonexistent member
+name. Six others use inconsistent formatting. Kernel-doc completed
+without diagnostics both before and after. |
+| 8.4 Risk versus benefit | Modest, demonstrated benefit for
+documentation readers. Regression risk is very low because the patch
+changes only comments, and the generated output was checked. |
 
-### Phase 9 — Decision
+### Phase 9 — Stable decision
 
-- **9.1 Record:** The evidence for backporting is the explicit device-ID
-  rule, a concrete board consumer, independent test and review trailers,
-  an established driver pattern, and an exact preimage match. The
-  principal limitation is the absence of a bundled board DTS. Deployment
-  count, individual HDMI test results, and stable-list history remain
-  unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows.
+**9.1 Record:** The evidence for backporting is the two incorrect member
+names, exact local applicability, and verified documentation output. The
+limiting factor is severity: six edits are formatting-only, and no build
+or runtime failure was demonstrated. Separate stable-list discussion
+remains unverified and carries no weight in the decision.
+
+**9.2 Record:** The requested stable criteria give the following
+results. The local rules exclude trivial edits without user benefit. The
+corrected array name supplies a concrete benefit to readers. [Local
+stable-kernel rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:10)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Identical sibling pattern,
-series-level `Tested-by`, and two driver reviews |
-| Fixes a real bug affecting existing support | FAIL as an ordinary bug
-fix | This introduces recognition of a device. The local rule expressly
-accepts a device ID as an independent ground for inclusion. |
-| Fixes a serious stability or security issue | FAIL | The demonstrated
-impact is loss of the affected display path. |
-| Small and contained | PASS | Five additions, one table, one file |
-| No new feature or API beyond the permitted ID | PASS | Uses the
-existing driver and HDMI-A connector type |
-| Applies to this checkout | PASS | Identical preimage and successful
-apply check |
+| Obviously correct and tested | PASS | Matched each member to its
+declaration and compared kernel-doc output. |
+| Fixes a real bug affecting users | PASS | Two generated descriptions
+identify the array as `elems` instead of `elem`. |
+| Fixes an important operational issue | FAIL | The demonstrated impact
+is documentation accuracy, severity LOW. |
+| Small and contained | PASS | Eight comment lines replaced in one
+header. |
+| No new feature or API | PASS | Every C declaration is unchanged. |
+| Applies to the local tree | PASS | Clean application to v7.3.6 with
+zero fuzz. |
 
-- **9.3 Record:** The applicable exception is **a new device ID in an
-  existing driver**. An OF compatible is the identifier used by this
-  driver’s device-match table. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:15)
-- **9.4 Record:** The device-ID exception applies directly to v7.3.6.
-  The driver change can be backported independently of the board series.
+**9.3 Record:** The requested **documentation-fix exception** applies.
+
+**9.4 Record:** Backport the commit to this checkout. The deciding
+evidence is the correction of a real identifier in both array
+descriptions.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Checked the repository root, Makefile, `HEAD`, and exact release
-tag. Located the candidate with a file-scoped history search and read
-its full Git message. Initial sandbox commands failed during temporary-
-mount setup and were rerun successfully. The matching project had no
-memory index. |
-| 2 | Used `git show --numstat` and inspected the full hunk and
-surrounding table. Confirmed `+5/-0` and a single new initializer. |
-| 3 | Ran line-limited blame, file and author histories, a symbol-scoped
-history search, commit inspection, and `merge-base --is-ancestor`
-checks. Verified driver provenance, comparable IDs, and the YAML-only
-companion change. |
-| 4 | Ran `b4 dig`, `b4 dig -a`, and `b4 dig -w`. Read both threads with
-`b4 mbox` after direct web access failed. Compared the mailed diffs with
-`git patch-id --stable`, read the review and testing replies, and
-inspected the board graph. Retried the stable-list query through b4
-after initializing its configuration. The stable-specific archive result
-remained unverified. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
-to trace platform matching, probe, bridge registration, connector
-creation, Qualcomm DP lookup, and the deferred-probe return. |
-| 6 | Compared Git blob IDs, checked the working copy against `HEAD`,
-dry-ran the patch, searched local DTS and binding files, and inspected
-path-limited history and ancestry. Confirmed a clean apply and no
-equivalent local ID. |
-| 7 | Read `MAINTAINERS`, Kconfig, the bridge Makefile, and the latest
-20 bridge-subsystem commits. Verified ownership, configuration scope,
-and activity. |
-| 8 | Cross-checked the submitted board wiring against the local probe
-paths. The checkout’s build configuration has `CONFIG_OF` disabled. No
-local build or hardware test was performed. |
-| 9 | Read the checked-out stable rules and applied their device-ID
-alternative to the verified diff and local preimage. |
+| 1 | Located the exact subject in path-limited `origin/master` history.
+Read the commit body and all four trailers. Verified upstream ancestry
+with `git merge-base --is-ancestor`. |
+| 2 | Inspected `git show --numstat`, every hunk, the six local
+declarations, and the kernel-doc guide. Ran `scripts/kernel-doc -rst
+-Werror` for all six structures before and after applying the patch to a
+temporary copy. Both runs exited zero with empty stderr. Their outputs
+differed on exactly eight lines. |
+| 3 | Blamed the affected lines, read the introducing commit subjects,
+checked each commit against adjacent release tags and `HEAD`, and
+inspected path-limited header and author histories. Checked maintainer
+entries and confirmed the last NAN structure is absent from v7.3.5. |
+| 4 | Ran `b4 dig` by commit, then with `-a`, `-w`, and `-m`. Read the
+saved thread. Direct web fetches failed, but b4 recovered the
+submission. An initial b4 archive query needed configuration
+initialization. The retried author and global subject queries found the
+submission. Stable-specific queries returned HTTP 403/404. |
+| 5 | Inspected the diff, searched the local header for sibling member
+references, checked the cfg80211 documentation directives, and exercised
+the documentation consumer directly. |
+| 6 | Cross-checked `git describe HEAD` against the Makefile version.
+Searched `HEAD` for the eight old references, checked recent file
+history, and ran `git apply --check --verbose`. A final `git diff
+--exit-code HEAD -- include/net/cfg80211.h` confirmed the checkout’s
+header was unchanged. |
+| 7 | Read the 802.11 `MAINTAINERS` entry and the most recent 20 path-
+limited `net/wireless` commits. |
+| 8 | Used the comment-only diff and the generated-output comparison to
+establish the affected audience, reader-visible error, and low severity.
+|
+| 9 | Read the checkout’s stable rules and applied the documentation
+exception specified in the request. The initial sandbox and temporary-
+file checks encountered exhausted `/tmp` inodes. The local checks
+completed using approved read access and workspace scratch space. |
 
 **YES**
 
- drivers/gpu/drm/bridge/simple-bridge.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ include/net/cfg80211.h | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/gpu/drm/bridge/simple-bridge.c b/drivers/gpu/drm/bridge/simple-bridge.c
-index 3fba7002322e9..fab793fb12b5a 100644
---- a/drivers/gpu/drm/bridge/simple-bridge.c
-+++ b/drivers/gpu/drm/bridge/simple-bridge.c
-@@ -275,6 +275,11 @@ static const struct of_device_id simple_bridge_match[] = {
- 		.data = &(const struct simple_bridge_info) {
- 			.connector_type = DRM_MODE_CONNECTOR_HDMIA,
- 		},
-+	}, {
-+		.compatible = "chrontel,ch7218a",
-+		.data = &(const struct simple_bridge_info) {
-+			.connector_type = DRM_MODE_CONNECTOR_HDMIA,
-+		},
- 	}, {
- 		.compatible = "mstar,tsumu88adt3-lf-1",
- 		.data = &(const struct simple_bridge_info) {
+diff --git a/include/net/cfg80211.h b/include/net/cfg80211.h
+index 9aa818492c557..f72595af35ad2 100644
+--- a/include/net/cfg80211.h
++++ b/include/net/cfg80211.h
+@@ -1410,7 +1410,7 @@ struct cfg80211_mbssid_config {
+ /**
+  * struct cfg80211_mbssid_elems - Multiple BSSID elements
+  *
+- * @cnt: Number of elements in array %elems.
++ * @cnt: Number of elements in array @elem.
+  *
+  * @elem: Array of multiple BSSID element(s) to be added into Beacon frames.
+  * @elem.data: Data for multiple BSSID elements.
+@@ -1427,7 +1427,7 @@ struct cfg80211_mbssid_elems {
+ /**
+  * struct cfg80211_rnr_elems - Reduced neighbor report (RNR) elements
+  *
+- * @cnt: Number of elements in array %elems.
++ * @cnt: Number of elements in array @elem.
+  *
+  * @elem: Array of RNR element(s) to be added into Beacon frames.
+  * @elem.data: Data for RNR elements.
+@@ -2904,7 +2904,7 @@ struct cfg80211_ssid {
+  * @scan_start_tsf: scan start time in terms of the TSF of the BSS that the
+  *	wireless device that requested the scan is connected to. If this
+  *	information is not available, this field is left zero.
+- * @tsf_bssid: the BSSID according to which %scan_start_tsf is set.
++ * @tsf_bssid: the BSSID according to which @scan_start_tsf is set.
+  * @aborted: set to true if the scan was aborted for any reason,
+  *	userspace will be notified of that
+  */
+@@ -3164,8 +3164,8 @@ enum cfg80211_signal_type {
+  *	ktime_get_boottime_ns() is likely appropriate.
+  * @parent_tsf: the time at the start of reception of the first octet of the
+  *	timestamp field of the frame. The time is the TSF of the BSS specified
+- *	by %parent_bssid.
+- * @parent_bssid: the BSS according to which %parent_tsf is set. This is set to
++ *	by @parent_bssid.
++ * @parent_bssid: the BSS according to which @parent_tsf is set. This is set to
+  *	the BSS that requested the scan in which the beacon/probe was received.
+  * @chains: bitmask for filled values in @chain_signal.
+  * @chain_signal: per-chain signal strength of last received BSS in dBm.
+@@ -4232,9 +4232,9 @@ struct cfg80211_nan_channel {
+  *
+  * This struct defines NAN local schedule parameters
+  *
+- * @schedule: a mapping of time slots to chandef indexes in %nan_channels.
++ * @schedule: a mapping of time slots to chandef indexes in @nan_channels.
+  *	An unscheduled slot will be set to %NL80211_NAN_SCHED_NOT_AVAIL_SLOT.
+- * @n_channels: number of channel definitions in %nan_channels.
++ * @n_channels: number of channel definitions in @nan_channels.
+  * @nan_avail_blob: pointer to NAN Availability attribute blob.
+  *	See %NL80211_ATTR_NAN_AVAIL_BLOB for more details.
+  * @nan_avail_blob_len: length of the @nan_avail_blob in bytes.
+@@ -4262,7 +4262,7 @@ struct cfg80211_nan_local_sched {
+  * This struct defines the set of NAN local schedule channels that must not
+  * be evacuated for concurrent operations.
+  *
+- * @n_channels: number of channel definitions in %chandefs.
++ * @n_channels: number of channel definitions in @chandefs.
+  * @chandefs: array of channel definitions that must not be evacuated. Each
+  *	must match a channel of the current local schedule.
+  */
 -- 
 2.53.0
 
