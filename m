@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869272;
-	b=OtGhsQxf6uOWn/8xXFslIP9zf4v6+UQ1beNv7O3bDpFCTBamNYWUrgVa3sj0ROBw9kO+
-	 viZuT4sVeQguaHjqbULMzjU4iJxtj28SbNMHCaw1swiUOZ4HiSpYqwBm/INwXetomGJG2
-	 MzydBpJUDrVec4+F+EK43orm6vIwgNT4FwAG7MBfcrNB5KpC+F0VkWRTG6zg4TO2HXr+U
-	 iQ1AENrK9UsJiaHCirs9YeD3bl/WzsjxpCIR0ND292i5dANwdtoEJqdJccGuJxUMIKRTr
-	 qeKbxwe7XINjLBbnqUsJlmM6HLGM9OOmPTnRbFASBrrw1w5Xj0ZXrtji+2wqpC4Z/bg==
+	t=1797869274;
+	b=1tyLHqwYtT1+idMZi+UuAQIQWKBO6QbDC2ItrZrE+RSK+Xi5JnoIiHHGSoaAYbD6ZlIA
+	 xqU6MogqDxSO7s5bQ/7t36eCM/ZE5Akz3oECXv/2dWkiqrtqaI9unzRZFHyJ21tT3GLEB
+	 9UEoJwt3JVy+W4D22+zAv2enVuZosBEMyBTP5ughQoTmtnUCvZGRSmPftEGe7cYdQVMff
+	 PyUkEYIAgrYQY6CftuSTBCHfTDuY+L+xO8fqOEwvZPaRW1bv0iAYoJJ8k5pcXa1cJDPuM
+	 ggq121BNrPnle7EcCDI3FDTVM0ZQrzOYQ8cPxJjTIG+Jh2sfuOdUrqNgezUQOgvzMWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869272;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869274;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Bmj2yhvtFOQOsVIDsz+azXdVcKBkILLrmKQtckkIssU=;
-	b=Lx/HMOhx3r1l+sCwpHRaEWeMSoLKw2qB8Nnf4tZpzlcORhvvN/3n9KuTO7NJTGmVkqQ9
-	 7mFZlevvceBAemEV6/nD5QeIZAFoGtND4bOJI92ajJUU3IPUK3lLdXbf8BikqQ/gyGs9e
-	 IqZkBZRFxppj9CkZutnJvGczeXWzmw0E1Uwc3HA2RRtGzHlYmNqTyEmPlyshySiVSqHko
-	 Gh+JQsiZx1H6BgHa0WDsb0AhewIsTnn8ufvgaSVoy4zDZxS9TXHGxrc6VuntRbEVYofJQ
-	 1o3CDsRorljJZBUNsW2tUrvY1RZ0GbWUJYkpG1BJVvK4kPVQTjGyyd/LyB1SJw2ChHA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Ha5QLczA6ZtSBuU+wQtQ/pfdz0y8DPIEpiVLsPouugQ=;
+	b=489FvMA2uDmJYiZE+KMFh7AOrD4EaTpXxbEN3/lx8qQ11JKVwVFksRLVNhKJTUMcWGgp
+	 3NQp7qXIipe6easo9QAd/91zLVxoIWbIpwcEwOKH0R0ivHscYsBWYQ9cr5ab30jY/bWsI
+	 /UbvIndOPEk6DbWXvQz1Ye+wNZv5F0EtwRjYUa1Zr+1Hwekq77SUbXo6l0BuWSr5DXPAL
+	 vYo9IibbsEKzvUzCI4/nwWLkKlm4joKc4bOQD0eSWiENgwxhGct7jIjkCZ1JItme5coEA
+	 kleZ+A5AEDgC6VTbx2trb65fRZVMfUpLrpsNp39migPWMNEPlWS7HZbG0NxQQJU3o0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qsLUkD8i;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oAMLKzhk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36362606A31A;
-	Mon, 21 Dec 2026 16:07:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C51E0606A31A;
+	Mon, 21 Dec 2026 16:07:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qsLUkD8i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 983D91F000D9;
-	Mon, 21 Dec 2026 16:07:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oAMLKzhk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E9BB1F000D9;
+	Mon, 21 Dec 2026 16:07:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869272;
-	bh=Bmj2yhvtFOQOsVIDsz+azXdVcKBkILLrmKQtckkIssU=;
+	s=korg; t=1797869274;
+	bh=Ha5QLczA6ZtSBuU+wQtQ/pfdz0y8DPIEpiVLsPouugQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qsLUkD8i/WsJKfGkrYwiqxvaZQ+PLvYbULiCxgyCG4byiXcK7VX1/AEGW1myCGq1c
-	 h3Jxz+TGh/8MtC0+OKvRkntLxBX2QZpS5cercUvQXbHMy/MdfURayYX7lr3eIJSVeY
-	 JaCPjUXXwNF8zi0aA3+yqPwvBSfIZq0h9bTj4UxY=
+	b=oAMLKzhkIakzdALoO3QAYrhVyuEGSsCW3A91B7TNUXExYcRz9l8USG5+F2c2y0UZ9
+	 kSyDc2WdhX7hikDf7kTRzoW0cYn9nrzU8SnA+rfPepvSWYXDci5SoCrGSEqPDLhKj+
+	 jzn8RdripeSgdF/dHGMxN3N/QQLi20cRQjMvyvkc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Michael Chan <michael.chan@broadcom.com>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	lkp@intel.com,
+	Tung Nguyen <tung.quang.nguyen@est.tech>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 331/359] bnxt_en: Return XDP_TX fragments when freeing a TX ring
-Date: Mon, 21 Dec 2026 16:53:51 +0100
-Message-ID: <20261221155113.717839341@linuxfoundation.org>
+Subject: [PATCH 7.3 332/359] tipc: fix incorrect initialization of replicast node counter
+Date: Mon, 21 Dec 2026 16:53:52 +0100
+Message-ID: <20261221155113.739749979@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -63,115 +63,75 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Björn Töpel <bjorn@kernel.org>
+From: Tung Nguyen <tung.quang.nguyen@est.tech>
 
-[ Upstream commit 6a892330932e9f21e64ffa9a84507953138048d1 ]
+[ Upstream commit 57f37cc793dcbf3dc40dd35493c128e2577eadd2 ]
 
-bnxt sends the fragments of a multi-buffer XDP_TX frame from pages of
-the RX page pool, and returns them when the frame completes. With TPH,
-a queue restart, as bnxt_tph_update() does, frees the TX ring, so
-frames still in flight never complete. bnxt_free_one_tx_ring_skbs()
-frees only skbs and XDP_REDIRECT frames, so their fragments stay in
-flight, and the old page pool is never released.
+The TIPC name table uses rc_dests to track the number of nodes
+available for replicast transmission. This counter is used to decide
+whether to use broadcast or replicast links when sending bulk messages.
 
-Return the fragments to the page pool of their RX ring. Close, reset
-and a failed open run the same walk, with the NAPI disabled or never
-enabled. Like the one for skbs, it must not race with the NAPI
-completing the same frames, but the restart walks the TX ring before
-it disables the NAPI. Free only the TX ring while the NAPI runs, as
-the ring free waits for a completion that the NAPI handles. Free the
-completion ring and walk the TX ring once the NAPI is disabled. A
-failed ring free is handled as before.
+However, code inspection revealed a race between tipc_net_finalize(),
+which initializes rc_dests, and tipc_named_node_up(), which
+increments it, as illustrated below:
 
-On a BCM57504 at MTU 9000, a link partner sent 8062-byte UDP frames at
-49.9 Gb/s, which XDP_TX returned, so the XDP ring was full. 300 RX
-queue restarts from a test-only debugfs hook left 154 page pools with
-47764 pages in flight. With this patch, none, also under KASAN,
-kmemleak and lockdep.
+Thread 1 (tipc_net_finalize) | Thread 2 (tipc_named_node_up)
+                             | ...
+                             | nt->rc_dests++;
+...                          |
+ tipc_named_reinit()         |
+   nt->rc_dests = 0;         |
 
-Fixes: fe96d717d38e ("bnxt_en: Extend queue stop/start for TX rings")
-Reviewed-by: Michael Chan <michael.chan@broadcom.com>
-Signed-off-by: Björn Töpel <bjorn@kernel.org>
-Link: https://patch.msgid.link/20261214133447.3099126-4-bjorn@kernel.org
+If tipc_named_reinit() (Thread 1) executes after nt->rc_dests++
+(Thread 2), the counter will be reset to zero. As a result, two
+unexpected behaviors can occur:
+
+1. User publications are sent via the broadcast link instead of the
+   replicast link:
+
+   tipc_sk_publish()
+    tipc_nametbl_publish()
+     tipc_node_broadcast()
+      if (!rc_dests && tipc_bcast_get_mode(net) != BCLINK_MODE_RCAST)
+       tipc_bcast_xmit()
+
+2. nt->rc_dests can underflow to -1 when the node goes down. As a
+   result, publications are sent via the replicast link even though no
+   replicast nodes are available:
+
+   tipc_publ_notify()
+    nt->rc_dests--;
+
+Fix this issue by removing initialization of nt->rc_dests in
+tipc_named_reinit().
+
+Fixes: cad2929dc432 ("tipc: update a binding service via broadcast")
+Cc: lkp@intel.com
+Signed-off-by: Tung Nguyen <tung.quang.nguyen@est.tech>
+Link: https://patch.msgid.link/20261214015608.87129-1-tung.quang.nguyen@est.tech
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/broadcom/bnxt/bnxt.c | 34 +++++++++++++++++++++--
- 1 file changed, 31 insertions(+), 3 deletions(-)
+ net/tipc/name_distr.c | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-index d475857a22b40..665d5f6951c42 100644
---- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-+++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-@@ -3511,6 +3511,26 @@ static void bnxt_free_one_tx_ring_skbs(struct bnxt *bp,
- 			continue;
- 		}
- 
-+		/* The head of an XDP_TX frame stays on the RX ring, but its
-+		 * fragments go back to the page pool only on completion, see
-+		 * bnxt_tx_int_xdp()
-+		 */
-+		if (idx < bp->tx_nr_rings_xdp && tx_buf->action == XDP_TX) {
-+			struct page_pool *pool = txr->bnapi->rx_ring->page_pool;
-+
-+			last = tx_buf->nr_frags;
-+			tx_buf->action = 0;
-+			for (j = 1; j <= last; j++) {
-+				tx_buf = &txr->tx_buf_ring[(i + j) &
-+							   bp->tx_ring_mask];
-+				page_pool_put_full_page(pool, tx_buf->page,
-+							false);
-+				tx_buf->page = NULL;
-+			}
-+			i += last + 1;
-+			continue;
-+		}
-+
- 		skb = tx_buf->skb;
- 		if (!skb) {
- 			i++;
-@@ -11914,9 +11934,6 @@ static void bnxt_tx_queue_stop(struct bnxt *bp, int idx)
- 			continue;
- 
- 		bnxt_hwrm_tx_ring_free(bp, txr, true);
--		bnxt_hwrm_cp_ring_free(bp, txr->tx_cpr);
--		bnxt_free_one_tx_ring_skbs(bp, txr, txr - bp->tx_ring);
--		bnxt_clear_one_cp_ring(bp, txr->tx_cpr);
- 	}
+diff --git a/net/tipc/name_distr.c b/net/tipc/name_distr.c
+index ba4f4906e13b7..1dfe8475a75dc 100644
+--- a/net/tipc/name_distr.c
++++ b/net/tipc/name_distr.c
+@@ -415,6 +415,5 @@ void tipc_named_reinit(struct net *net)
+ 		p->sk.node = self;
+ 	list_for_each_entry_rcu(p, &nt->cluster_scope, binding_node)
+ 		p->sk.node = self;
+-	nt->rc_dests = 0;
+ 	spin_unlock_bh(&tn->nametbl_lock);
  }
- 
-@@ -16798,6 +16815,7 @@ static int bnxt_queue_stop(struct net_device *dev, void *qmem, int idx)
- {
- 	struct bnxt *bp = netdev_priv(dev);
- 	struct bnxt_rx_ring_info *rxr;
-+	struct bnxt_tx_ring_info *txr;
- 	struct bnxt_cp_ring_info *cpr;
- 	struct bnxt_vnic_info *vnic;
- 	struct bnxt_napi *bnapi;
-@@ -16831,6 +16849,16 @@ static int bnxt_queue_stop(struct net_device *dev, void *qmem, int idx)
- 	napi_disable_locked(&bnapi->napi);
- 
- 	if (bp->tph_mode) {
-+		/* With the NAPI disabled, nothing else uses the TX rings
-+		 * bnxt_tx_queue_stop() freed or their completion rings.
-+		 */
-+		if (bp->flags & BNXT_FLAG_SHARED_RINGS)
-+			bnxt_for_each_napi_tx(i, bnapi, txr) {
-+				bnxt_hwrm_cp_ring_free(bp, txr->tx_cpr);
-+				bnxt_free_one_tx_ring_skbs(bp, txr,
-+							   txr - bp->tx_ring);
-+				bnxt_clear_one_cp_ring(bp, txr->tx_cpr);
-+			}
- 		bnxt_hwrm_cp_ring_free(bp, rxr->rx_cpr);
- 		bnxt_clear_one_cp_ring(bp, rxr->rx_cpr);
- 	}
 -- 
 2.53.0
 
