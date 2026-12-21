@@ -1,65 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875147;
-	b=rc7SABUcRpY+F/k/RcDC7sxwG6lF/cNMuXqQw7auwRJxUItj3g9vrz3JGlHnFHwZmaM5
-	 1Mosb7K3otFJmr++oHqWMZG9I0EpthzugdgRQo5oYFN9pw+8HCdcFKjvRIbb1XnNoVWN+
-	 YIYxDeNRz43YnFmI1BLiGHrIDfij90camektrJUj8AFuqLTlArR0feFQ42R0HTXgWPqt8
-	 fa9BRBAgFR9g0ZhJ8H5kqZ+nEaLsYiERMSCh8lVC7iHxvtLD33pzovfwrKc5KOn6q9Sbq
-	 5M1XFItCkIyYwyWr6E9Nl+MJsk4fyHpFAVfFmuWK0R3y5bpJW1ptGA417mwtO0DNxyw==
+	t=1797875149;
+	b=UD33llErL2CN+B4FzdkDL9qJZ4ocaoaSb3EYvLUzMeXzrNHP63uFt3DifvXcNRoDVsKN
+	 kLIwUc4I7Vwnr6musOwGqkkkLgMbnl2tubQ/pNECbJzyDUk1SLDxYArVtJ+tkI1zYTD3V
+	 LsvbKRyasWdDJObOVb8KDCMvomIcg9A70AH0ODhfQ28EaCR2QS7hePArnGNJGfQm7telc
+	 hpZfZsJM4FKaypgnqLrzJqdE0hB80scPkOHJ3oACYSP7/wLm+vLGh22N9JVTIzNa/vZSq
+	 LjjNjQO33EdiSug6HblPfvWR1rGFck5qIrVm6j5b9gQR3gG3iS+hUp+FiCLwg020umA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875147;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875149;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=YxjhiPWvhS+UVJKTgmfWO2lyQBAZPmrJ/sGB3Wm7ttA=;
-	b=b6FG7zpuzUrnxAVc959yv9slR5ng86imNfmMs29IIJBB4hPvoDQ5o7bVxpV3KhIaicHF
-	 U7WdNFcH+jUrpLPbm+3aoLyNFq/FF1vI/jC65t8I0tqEXjpC5PI+8GW7Cq3Sza1RB8Pjn
-	 AzrFwPCzmqlyHurWwQ0oQ7AHLQZyPyNTzaIxGOv58F2ivJzjuj9pHtfkjGiYecBQW250W
-	 CJJ+S1RB71XkctPYZZ4/w+zvbS1FqQ1QPW0svBCMZBg7aU03wzsxT5Uhfd3DNg35E3/jq
-	 kCq+Quxwy1F1L5gO6YY/yz5BIHNHv11LOMaQFa4S2El6sfmEMt0h3U+9Ix1nF7tPYPw==
+	bh=SgnjYnlXalaN/Odt3OtfsL6cIA7rH4UVNg8KvFGwx3s=;
+	b=aXeFIpIwdcOTcTumf/sFDhvzcbV/kun/qix6u4INor4mAIjTaIoff4Qu9+YLPG1uuEXT
+	 kpCJueNu+wXcqZSbuS7hmLYOQ5uzUT7wLIxIqNuT70868l8tB3/DV/HXQJbKLFdi3XJTp
+	 jNp8coPjH7GahnyvGlbjLZS5Bl+t+nx2kr5GAVGSaNyBgc3YcdyFqfPZBDvqsIApGojkI
+	 QpjOdC/MHcg2gD0ozuIZSu+zG9v1AXd6OQOrR9IYZEayxV0Km54Cnf9DvMNaJwX5yRVEL
+	 QV3Z1xp2tRkfx1kcoLfrbkKfOxbyG69wMemcCGOKToQDG63k4S8W5AgQn9XRrRzYYaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1mtU1Oy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kRL9CAEy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D79C608A279;
-	Mon, 21 Dec 2026 17:45:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E545C608A217;
+	Mon, 21 Dec 2026 17:45:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1mtU1Oy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81A271F000DE;
-	Mon, 21 Dec 2026 17:45:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kRL9CAEy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA2E81F000DA;
+	Mon, 21 Dec 2026 17:45:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875147;
-	bh=YxjhiPWvhS+UVJKTgmfWO2lyQBAZPmrJ/sGB3Wm7ttA=;
+	s=k20260515; t=1797875148;
+	bh=SgnjYnlXalaN/Odt3OtfsL6cIA7rH4UVNg8KvFGwx3s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k1mtU1OyJZHpdUZKvdlCwGio1ovtuzzxbvTkuvltsnblukrZtD0Ql85lKx0qdQJDv
-	 IwYjptNEsEf60E8cdioYqtYoiFbORoE2KBSiyIX6oSt3cQ8RUy8LRaOLdFrwBv9oCD
-	 VSueIyKG8evIBjZZwDS6bnIz9MnOoGqFGqU5CCnD5s7dBYwWzxIoR8RCACrYPucfdb
-	 3iszBpiOLQqf2TyQAAEwDSikaMIp3OboeFDK0JiN4Y4Z1WCth4Ae6EIdjAi0Nwyo0K
-	 /2ZWpu6syY+CA2oWhYiaONxr5DmdnEROe8bhD97GicM2KqdTckGO2rka0B1RbIG884
-	 W+HhIsp+S3ZQQ==
+	b=kRL9CAEybc/tDkjOkljh8GqCHpUtCoi8lTHixw5EmeohoIktgAij3+xHcAnHNudBW
+	 vC9FMrUoE8DJ5Z4vF/zSDfTlut21chvZOPlzxX5NYv92GS0QIFH0j+T16fcd3OSmrc
+	 YWdfm/O68O5bsP3ffJkSN1qJvfPV5h7kEBcnewYlWSqxuy7ZxKgjWpdjuKonZ9skJH
+	 JdUJnySFSUdx/c9SD28kZ5gLZwCunzvnlpqprYD0BlUZl7fvKBWs9HBAXriHe0ONPe
+	 1NGIPI+Q5P1Wd9fgnZN8bGmuR1ReRQchovpZwe7zA/lxaC7HK8G3YJL/K2qxgpos15
+	 E6XRJQUVNT4Jg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: HyeongJun An <sammiee5311@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Li RongQing <lirongqing@baidu.com>,
+	Joerg Roedel <joerg.roedel@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	cezary.rojewski@intel.com,
-	pierre-louis.bossart@linux.intel.com,
-	liam.r.girdwood@linux.intel.com,
-	peter.ujfalusi@linux.intel.com,
-	yung-chuan.liao@linux.intel.com,
-	ranjani.sridharan@linux.intel.com,
-	kai.vehmanen@linux.intel.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	joro@8bytes.org,
+	will@kernel.org,
+	iommu@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: Intel: sof_sdw: Add quirk for Dell Latitude 9420
-Date: Mon, 21 Dec 2026 12:06:22 -0500
-Message-ID: <20261221171316.1184659-1067-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] iommu/amd: Fix leak of data->entry in irq_remapping_alloc() error path
+Date: Mon, 21 Dec 2026 12:06:23 -0500
+Message-ID: <20261221171316.1184659-1068-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -78,297 +71,304 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: HyeongJun An <sammiee5311@gmail.com>
+From: Li RongQing <lirongqing@baidu.com>
 
-[ Upstream commit c1a50397202986cbd5cd20f4dec2ce992a02c85f ]
+[ Upstream commit 108657f24706d2209c5ecc5bae933fab3975481e ]
 
-The Dell Latitude 9420 (SKU 0A5B) is missing from the quirk table, so
-it gets the default RT711_JD1 jack detection source. With JD1 the
-rt711-sdca reports a headset with nothing plugged in, and the
-Headphone Jack and Headset Mic Jack controls stay on.
+In irq_remapping_alloc() each per-IRQ iteration allocates two objects:
+the amd_ir_data (chip_data) and its data->entry (union irte / struct
+irte_ga). The out_free_data error path only freed chip_data via
+kfree(irq_data->chip_data), leaking data->entry for every already
+initialized IRQ.
 
-Add the SKU with the same quirks as the other Dell Tiger Lake SKUs,
-SOF_SDW_TGL_HDMI and RT711_JD2.
+Free data->entry alongside data on the error path.
 
-Signed-off-by: HyeongJun An <sammiee5311@gmail.com>
-Link: https://patch.msgid.link/20261106064408.2224910-1-sammiee5311@gmail.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Li RongQing <lirongqing@baidu.com>
+Signed-off-by: Joerg Roedel <joerg.roedel@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `c1a503972029` to the checked-out v7.3.6 tree.** The Latitude
-9420 reports a headset when its jack is empty. The author verified on
-the affected laptop that selecting JD2 clears both jack controls and
-correctly detects insertion and removal. The patch applies cleanly and
-changes one Dell SKU.
+**Backport `108657f24706d` to the checked-out v7.3.6 tree.** If a multi-
+vector PCI MSI allocation fails after the AMD IOMMU driver has
+initialized one or more vectors, v7.3.6 leaks one heap allocation per
+completed vector. The patch restores the same freeing order the driver
+already uses on normal teardown. It applies cleanly, and the patched
+cleanup loop passed 64 mock cases. [Local allocation and error
+path](/home/sasha/linux-cve/drivers/iommu/amd/iommu.c:3862) · [Normal
+teardown](/home/sasha/linux-cve/drivers/iommu/amd/iommu.c:3914)
 
 ### Phase 1 — Commit message
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 1.1 Subject | `ASoC: Intel: sof_sdw` · `Add` · Select the correct
-jack-detection source for the Dell Latitude 9420. |
-| 1.2 Tags | `Signed-off-by: HyeongJun An <sammiee5311@gmail.com>`;
-`Link: https://patch.msgid.link/20261106064408.2224910-1-
-sammiee5311@gmail.com`; `Signed-off-by: Mark Brown
-<broonie@kernel.org>`. These are the complete trailers. The author
-supplied hardware test results in the submission. |
-| 1.3 Body | SKU `0A5B` is missing from the table, so the machine driver
-supplies JD1. With the socket empty, both `Headphone Jack` and `Headset
-Mic Jack` stay on. The body names the codec and SKU and gives no
-affected kernel version. |
-| 1.4 Hidden fix | The subject describes a table addition. The body
-identifies a concrete failure in existing hardware support. |
+| 1.1 Subject | `iommu/amd` · `Fix` · release `data->entry` when
+`irq_remapping_alloc()` unwinds a partial allocation. |
+| 1.2 Tags | The complete trailer list is `Signed-off-by: Li RongQing
+<lirongqing@baidu.com>` and `Signed-off-by: Joerg Roedel
+<joerg.roedel@amd.com>`. |
+| 1.3 Body | The author identifies two allocations per vector and only
+one free during unwind. The stated symptom is leaked kernel memory. The
+message gives no affected version, field report, stack trace, or test
+result. |
+| 1.4 Hidden fix | The subject and body explicitly identify the
+ownership bug. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff and ownership
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 2.1 Inventory | One hunk in `sound/soc/intel/boards/sof_sdw.c`, **10
-additions, 0 deletions**. It adds one initializer to
-`sof_sdw_quirk_table[]`. No function changes. |
-| 2.2 Before and after | During normal probe, the 9420 previously used
-the machine driver's JD1 default. The new entry matches vendor substring
-`Dell Inc` and exact product SKU `0A5B`, then selects `SOF_SDW_TGL_HDMI
-\| RT711_JD2`. An explicit module override still takes precedence. |
-| 2.3 Mechanism | Hardware-specific configuration error. JD2 makes the
-codec program its alternate detection input. The HDMI bit also selects
-four display-audio links in place of the default three. |
-| 2.4 Quality | The callback and both flags already exist. Four
-neighboring Dell SKUs use this exact combination. Applying the patch to
-a copy of local `HEAD` preserved every pre-existing entry and its order.
-The HDMI link-count change is the principal effect beyond jack
-detection. |
+| 2.1 Inventory | One file, `drivers/iommu/amd/iommu.c`, one hunk in
+`irq_remapping_alloc()`, five lines added and two removed. |
+| 2.2 Before and after | The old loop frees only `irq_data->chip_data`.
+The patch checks that `irq_data` and `chip_data` exist, retrieves the
+wrapper, frees `data->entry`, then frees the wrapper. |
+| 2.3 Mechanism | `data->entry` is separately allocated for both
+supported entry formats. `free_irte()` clears the hardware-table slot
+and flushes the change. It does not release the heap object. [Entry
+allocations](/home/sasha/linux-cve/drivers/iommu/amd/iommu.c:3870) ·
+[Table-slot release](/home/sasha/linux-
+cve/drivers/iommu/amd/iommu.c:3550) |
+| 2.4 Correctness | The loop starts at `i - 1`, so it visits only
+completed iterations. If the current entry allocation fails, the
+existing branch has already freed its wrapper. The patch therefore
+releases each completed pair once, in the order used by
+`irq_remapping_free()`. [Failure branch and unwind](/home/sasha/linux-
+cve/drivers/iommu/amd/iommu.c:3879) |
 
 ### Phase 3 — Git history
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 3.1 Blame and introduction | Blame attributes the current JD1
-declaration to `6785244f3dfd` (making the variable static). Following
-the initializer back found JD1 in the original machine driver,
-`52db12d193d4`, first released in v5.7. The RT711-SDCA codec driver,
-`7ad4d237e7c4`, first appeared in v5.13, where the board code already
-supplied the JD source. These dates establish the mechanism's age. The
-first release exhibiting the symptom on a physical 9420 is unverified. |
-| 3.2 Fixes target | The commit has no `Fixes:` trailer. The relevant
-history is the missing SKU and the longstanding default. |
-| 3.3 File history | `1071f2415b6b` added the neighboring Latitude 9520
-SKU. More recent history includes Dell quirks in `efd80de2de9d`. The
-candidate uses the existing table format and stands alone. |
-| 3.4 Author | HyeongJun An has other ASoC fixes, including codec-
-control fixes in `f28c09b7e62f` and `77623752c156`. The local
-`MAINTAINERS` lists Mark Brown as an ASoC maintainer and lists the Intel
-ASoC maintainers separately. |
-| 3.5 Dependencies | The DMI callback, match macros, HDMI flag, JD2
-value and codec implementation are present locally. The upstream
-parent's changes elsewhere in this file concern allocation helpers. The
-quirk requires none of them. |
+| 3.1 Origin | Blame dates the wrapper-only cleanup to `7c71d306c97b`.
+The **leak** began with `77bdab46f04f`, “iommu/amd: Add support for
+multiple IRTE formats.” Its diff introduced the separate allocation and
+added the matching free only to normal teardown. Ancestry checks place
+its first mainline release at v4.9 and confirm it is in this checkout. |
+| 3.2 Fixes tag | There is no `Fixes:` trailer to follow. The origin
+above was verified independently from blame and the introducing diff. |
+| 3.3 Related history | The last 20 local file changes include
+`3ba149029a43`, concerning IRQ-domain selection, and `80a4e3ad8dab`,
+concerning interrupt-handler checks. Neither supplies part of this
+cleanup. The original submission was a single patch. |
+| 3.4 Author | Li RongQing previously contributed `843e14998966` and
+`1e0c8d6b6952` to this driver. The local maintainer entry lists Joerg
+Roedel as AMD IOMMU maintainer. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:1182) |
+| 3.5 Prerequisites | The function-name history found `9873ae6e944d`, an
+IOMMU lookup change. The candidate needs only the local `data` variable,
+its existing `entry` field, and `kfree()`. The exact patch passes the
+local application check. |
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing-list research
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 4.1 Submission and review | `b4 dig` matched the patch by patch ID. It
-found one revision, v1, posted November 6. Mark Brown replied on
-November 9 confirming application to his ASoC tree. The two-message
-thread contains no objection, requested revision or stable nomination. [
-Submission](https://lore.kernel.org/all/20261106064408.2224910-1-
-sammiee5311@gmail.com/) · [Maintainer reply](https://lore.kernel.org/all
-/179422863326.3711751.7864762434656919974.b4-ty@b4/) |
-| 4.2 Recipients | `b4 dig -w` confirmed that Brown, the listed Intel
-ASoC maintainers, reviewer Pierre-Louis Bossart, `linux-sound` and
-`linux-kernel` received the patch. Brown signed off. No independent
-review or test trailer appears. |
-| 4.3 Hardware evidence | On a 9420 with BIOS 1.39.1, the author
-observed both controls switch off with the socket empty and a four-pole
-headset register correctly on insertion and removal. The existing `0x22`
-override reproduced the fix. With `0x23` (JD2 100K), insertion went
-undetected. The author also reported the same `mixer-test` and `pcm-
-test` results before and after. [Author’s test report](https://lore.kern
-el.org/all/20261106064408.2224910-1-sammiee5311@gmail.com/) |
-| 4.4 Related work | This was a single patch. The same author later
-reported that an **already plugged-in** headset could lose its
-microphone classification after runtime resume with JD2, in 17 of 69
-resumes. That limits what this quirk fixes. The later report also
-recorded correct classification on all five physical insertions. [Resume
-report](https://lore.kernel.org/all/20261113075729.1441921-1-
-sammiee5311@gmail.com/) |
-| 4.5 Stable discussion | Stable archive searches by subject and by SKU
-plus codec returned “No results found.” The recommendation rests on the
-code and hardware evidence. |
+| 4.1 Submission | `b4 dig` matched the exact patch ID. It found one
+revision, posted September 22, 2026. Roedel replied “Applied, thanks.”
+The two-message thread contains no objection, requested revision, test
+report, or stable nomination. [Original patch](https://lore.kernel.org/r
+/20260922090035.1724-1-lirongqing@baidu.com/) · [Maintainer
+reply](https://lore.kernel.org/r/arURoy4S2KIfvEhg@8bytes.org/) |
+| 4.2 Recipients | `b4 dig -w` listed Li RongQing, Joerg Roedel, Suravee
+Suthikulpanit, Vasant Hegde, Will Deacon, Robin Murphy,
+`iommu@lists.linux.dev`, and `linux-kernel@vger.kernel.org`. Roedel’s
+reply establishes maintainer acceptance. |
+| 4.3 Bug report | The commit and submission contain no `Reported-by:`
+or bug-report link. Field incidence and affected-user count are
+unverified. |
+| 4.4 Series | `b4 dig -a` returned only the standalone v1. No companion
+patch was identified. |
+| 4.5 Stable discussion | The stable inbox returned no results for the
+allocator name and `leak` in the subject. A broader query failed, so the
+search establishes no further stable-specific discussion. [Stable inbox
+query](https://lore.kernel.org/stable/?q=s%3Airq_remapping_alloc+AND+s%3
+Aleak&x=A) |
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 5.1 Changed functions | None. The changed object is the DMI table. |
-| 5.2 Callers | The `sof_sdw` platform driver registers `mc_probe()`.
-During probe, `dmi_check_system()` scans the table and invokes
-`sof_sdw_quirk_cb()` on a match. [Machine probe](/home/sasha/linux-
-cve/sound/soc/intel/boards/sof_sdw.c:1483) |
-| 5.3 Callees | The callback copies `driver_data` to `sof_sdw_quirk` and
-returns `1` to stop the scan. Probe saves the selected value in
-`ctx->mc_quirk`. The RT711-SDCA link initializer publishes its jack-
-source bits through `realtek,jd-src`. [Callback](/home/sasha/linux-
-cve/sound/soc/intel/boards/sof_sdw.c:52) · [Property
-construction](/home/sasha/linux-
-cve/sound/soc/sdw_utils/soc_sdw_rt_sdca_jack_common.c:26) |
-| 5.4 Reachability | Codec component probe reads `realtek,jd-src`. Jack
-initialization programs the selected mode. The codec's detection worker
-passes headset status to `snd_soc_jack_report()`, which feeds the ALSA
-jack controls. The failure is visible during ordinary use without a
-privileged operation. [Codec property read](/home/sasha/linux-
-cve/sound/soc/codecs/rt711-sdca.c:1274) · [JD2
-programming](/home/sasha/linux-cve/sound/soc/codecs/rt711-sdca.c:471) ·
-[Status reporting](/home/sasha/linux-
-cve/sound/soc/codecs/rt711-sdca.c:344) |
-| 5.5 Similar patterns | Dell SKUs `0A3E`, `0A3F`, `0A5D` and `0A5E` use
-the same vendor match, exact-SKU match and flags. [Local quirk
-table](/home/sasha/linux-cve/sound/soc/intel/boards/sof_sdw.c:123) |
+| 5.1 Modified function | `irq_remapping_alloc()` is the only modified
+function. |
+| 5.2 Callers | `amd_ir_domain_ops.alloc` points to it. AMD
+initialization registers those operations when interrupt remapping is
+enabled. The IRQ-domain core invokes the callback through
+`domain->ops->alloc`. [AMD domain registration](/home/sasha/linux-
+cve/drivers/iommu/amd/iommu.c:4216) · [IRQ-domain
+dispatch](/home/sasha/linux-cve/kernel/irq/irqdomain.c:1619) |
+| 5.3 Callees | The allocator reserves parent IRQs and table slots,
+allocates the two per-vector objects, and prepares the entry. On
+failure, `irq_domain_free_irqs_common()` resets the IRQ data and frees
+parent IRQs. That reset clears `chip_data`, so it cannot recover the
+lost entry. [Common teardown](/home/sasha/linux-
+cve/kernel/irq/irqdomain.c:1570) · [IRQ-data reset](/home/sasha/linux-
+cve/kernel/irq/irqdomain.c:1312) |
+| 5.4 Reachability | A PCI driver can request multiple MSI vectors
+through `pci_alloc_irq_vectors_affinity()`. The MSI core passes
+`desc->nvec_used` into IRQ-domain allocation and forwards the count to
+the AMD parent, which advertises multi-vector PCI MSI support. This
+verifies device-setup reachability. Direct unprivileged reachability is
+unverified. [PCI entry point](/home/sasha/linux-
+cve/drivers/pci/msi/api.c:252) · [Vector-count
+handoff](/home/sasha/linux-cve/kernel/irq/msi.c:1336) · [Parent
+allocation](/home/sasha/linux-cve/kernel/irq/msi.c:713) · [AMD domain
+flags](/home/sasha/linux-cve/drivers/iommu/amd/iommu.c:4208) |
+| 5.5 Similar pattern | The sibling `irq_remapping_free()` checks both
+pointers and explicitly frees the entry before its wrapper. It provides
+a direct ownership reference for the fix. [Normal
+teardown](/home/sasha/linux-cve/drivers/iommu/amd/iommu.c:3914) |
 
 ### Phase 6 — Local applicability
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 6.1 Affected code | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138`. The local machine driver defaults to JD1 and lacks
-`0A5B`. The RT711-SDCA driver consumes the board-supplied property. |
-| 6.2 Backport difficulty | **Clean apply.** Both working-tree and
-index-aware `git apply --check` passed. Applying the exact diff to a
-temporary copy of the local file also succeeded. No adjustment is
-needed. |
-| 6.3 Equivalent fixes | The local DMI and subsystem-ID tables, targeted
-source search and path-limited history search yielded no existing 9420
-fix. The manual quirk override is a workaround. |
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. The Makefile agrees. The checked-out unwind still
+contains only `kfree(irq_data->chip_data)`.
+[Makefile](/home/sasha/linux-cve/Makefile:2) · [Local
+unwind](/home/sasha/linux-cve/drivers/iommu/amd/iommu.c:3893) |
+| 6.2 Application | `git apply --check --verbose` accepted the exact
+upstream diff at line 3893, with a 32-line offset. No backport edits are
+required. |
+| 6.3 Equivalent fix | Inspection of the allocator, `free_irte()`, and
+common IRQ teardown confirms the entry has no later free on this path.
+The scoped local history search found no equivalent repair. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. It affects one
-laptop SKU using the Intel ASoC SoundWire machine driver. |
-| 7.2 Activity | The last 20 local Intel ASoC commits include board
-quirks, probe-error fixes and stream-recovery changes. The specific Dell
-JD2 pattern dates to 2021. |
+| 7.1 Criticality | **IMPORTANT.** AMD-Vi interrupt remapping is a
+platform-specific part of PCI interrupt setup. Its scope is narrower
+than the generic IRQ core. |
+| 7.2 Activity | The latest 20 local `drivers/iommu/amd/` commits
+include interrupt handling, ACPI parsing, and device-table fixes. Blame
+and the introducing diff independently establish the age of this
+particular bug. |
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 8.1 Population | Dell Latitude 9420 SKU `0A5B` using
-`CONFIG_SND_SOC_INTEL_SOUNDWIRE_SOF_MACH` and the RT711-SDCA codec. |
-| 8.2 Trigger | Normal machine probe with the default quirk selection.
-The reported false positive is observable with the jack empty. It
-requires neither unusual timing nor special user privileges. |
-| 8.3 Severity | **MEDIUM.** Two user-visible audio controls
-persistently report a connected headset and microphone when neither is
-present. |
-| 8.4 Trade-off | **High benefit for affected owners, low regression
-risk.** The fix restores automatic jack reporting with one tested SKU
-entry. The extra HDMI link warrants noting. The submission reports
-equivalent PCM test results; physical HDMI playback on this stable
-checkout was not independently verified. |
+| 8.1 Population | x86-64 systems using the AMD IOMMU driver with
+`CONFIG_IRQ_REMAP` and AMD interrupt remapping active. [AMD
+Kconfig](/home/sasha/linux-cve/drivers/iommu/amd/Kconfig:3) · [IRQ
+remapping Kconfig](/home/sasha/linux-cve/drivers/iommu/Kconfig:201) ·
+[Runtime gate](/home/sasha/linux-cve/drivers/iommu/amd/init.c:2012) |
+| 8.2 Trigger | At least one iteration must succeed before a later
+iteration fails its IRQ-configuration check or either allocation. The
+local guard accepts `nr_irqs > 1` only for `X86_IRQ_ALLOC_TYPE_PCI_MSI`.
+A single-vector failure therefore leaks zero earlier entries. Production
+frequency is unverified. [Request guard](/home/sasha/linux-
+cve/drivers/iommu/amd/iommu.c:3803) · [Loop failure
+branches](/home/sasha/linux-cve/drivers/iommu/amd/iommu.c:3862) |
+| 8.3 Severity | **LOW per failed request.** The loss is one small
+kernel allocation per completed vector and accumulates across qualifying
+failures. There is no verified crash, system OOM, corruption, or
+security impact. |
+| 8.4 Trade-off | **Modest benefit, very low regression risk.** The
+patch eliminates definite resource loss on partial failure. Its only new
+free matches the allocation and the established teardown order. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-**9.1 Record:** The strongest evidence is the author's before-and-after
-hardware test, including the comparison between the two JD2 settings.
-Local code explains those results, and the patch applies without
-prerequisites. The remaining limits are the single documented test
-machine, the absence of a local hardware run, and the distinct runtime-
-resume issue.
+**9.1 Record:** The evidence for backporting is the demonstrated leak in
+the target, verified device-setup path, matching normal teardown, clean
+application, and passing cleanup-loop test. The limits are its narrow
+trigger, small loss per vector, and lack of hardware or field
+measurements.
 
-**9.2 Record:** The checked-out stable rules explicitly recognize
-hardware quirks as qualifying fixes. [Local stable
+**9.2 Record:** The six criteria evaluate as follows. [Local stable
 rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
 rules.rst:9)
 
-| Stable criterion | Result |
-|---|---|
-| 1. Obviously correct and tested | **PASS** — the chosen source matches
-the local codec implementation and the author's controlled hardware
-test. |
-| 2. Real user-visible bug | **PASS** — both jack controls falsely
-report an attached device. |
-| 3. Important issue | **PASS** — demonstrated hardware malfunction,
-medium severity, explicitly covered by the hardware-quirk rule. |
-| 4. Small and contained | **PASS** — 10 added lines in one table. |
-| 5. No new feature or API | **PASS** — selects two existing settings
-for one SKU. |
-| 6. Applies to this tree | **PASS** — verified against v7.3.6. |
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Ownership matches normal
+teardown. The exact patched loop passed 64 mock cases covering zero
+through seven completed vectors and the null guards. |
+| Real bug affecting users | PASS | Failed multi-vector device setup
+loses allocated kernel memory in this tree. |
+| Important enough for stable | PASS | Repeated partial failures
+accumulate unrecoverable kernel allocations. The verified impact is
+resource loss. |
+| Small and contained | PASS | One error-path hunk, +5/−2, in one
+function. |
+| No new feature or API | PASS | The diff changes only cleanup of
+existing driver-private allocations. |
+| Applies to this tree | PASS | The unmodified upstream diff passes `git
+apply --check` on v7.3.6. |
 
-**9.3 Record:** Hardware-specific DMI quirk for an existing driver.
+**9.3 Record:** No exception category is needed. This qualifies as an
+ordinary resource-leak fix.
 
-**9.4 Record:** The measured correction to empty-jack and
-insertion/removal reporting justifies the narrowly scoped change on
-v7.3.6.
+**9.4 Record:** The local ownership bug and low-risk correction justify
+backporting to v7.3.6.
 
 ### Verification
 
-- **Phase 1.** Identified the repository root, detached `HEAD`, release
-  tag and Makefile version. Located the candidate by a date- and path-
-  limited subject search and read its full commit message and trailers.
-  The matching project directory had no `memory/` index.
-- **Phase 2.** Read `git show --numstat --patch`, the neighboring DMI
-  entries, callback, mode enum and HDMI count definitions. Confirmed one
-  data-only hunk and both effects of its flags.
-- **Phase 3.** Ran line-limited blame, path-limited initializer and
-  file-history searches, author searches, `git show` on the relevant
-  historical commits, and ancestry checks against release tags and
-  `HEAD`. Those checks date the code, not the first observed hardware
-  failure.
-- **Phase 4.** Ran `b4 dig` in default, revision, recipient and mbox
-  modes. Read both thread messages and fetched the later resume report.
-  Direct web and Atom archive requests failed; the mailing-list mbox
-  searches succeeded, including both stable-list queries.
-- **Phase 5.** Semcode was unavailable. Traced the platform probe, DMI
-  matcher, SoundWire link initializer, codec property read, JD register
-  writes and ALSA control reporting in the checkout. Compared all four
-  neighboring Dell entries.
-- **Phase 6.** Compared the local file with the candidate parent,
-  checked the local target file against `HEAD`, searched for an
-  equivalent fix, ran both apply checks, and applied the diff to a
-  temporary copy. Verified the added match and flags and compared the
-  contents and order of all original entries.
-- **Phase 7.** Read the Intel ASoC and general ASoC `MAINTAINERS`
-  entries and the last 20 path-limited Intel ASoC changes.
-- **Phase 8.** Checked Kconfig and Makefile selection, probe-time
-  override precedence and HDMI link creation. Compared the author's
-  empty-socket, insertion/removal and resume observations. No local
-  kernel build or physical-device test was performed.
-- **Phase 9.** Checked the six criteria against the local stable rules,
-  upstream commit, local application results and original hardware
-  report.
+- **Phase 1:** Matched the supplied subject, body, and trailers against
+  `git show` for `108657f24706d`. Confirmed the commit is an ancestor of
+  the Torvalds `origin/master` ref.
+- **Phase 2:** Inspected the upstream patch and numstat, then read the
+  local allocation loop, error exits, table-slot release, and normal
+  destructor. This established the allocation count, ownership, free
+  order, and scope.
+- **Phase 3:** Ran line-limited `git blame`, inspected the introducing
+  diff, and checked ancestry against v4.8, v4.9-rc1, v4.9, and local
+  `HEAD`. Ran path-limited file, function-name, and author history
+  searches and checked `MAINTAINERS`.
+- **Phase 4:** Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Read both
+  archived messages. Direct web fetches failed, but b4 recovered the
+  thread. An initial b4 library search failed to initialize and was
+  retried. The direct stable-inbox subject query succeeded with zero
+  matches. A broader stable query returned HTTP 404.
+- **Phase 5:** Semcode was unavailable. Source searches and function-
+  body inspection traced PCI MSI setup, vector-count propagation, IRQ-
+  domain dispatch, AMD registration, and IRQ-data reset. Compared the
+  adjacent AMD teardown.
+- **Phase 6:** Checked the repository root, `HEAD`, release tag,
+  Makefile, local file status, scoped history, and verbose patch dry
+  run. Initial sandbox launches failed because `/tmp` had exhausted its
+  inodes. The checkout checks succeeded on retry. The reviewed driver
+  file had no local diff.
+- **Phase 7:** Read the AMD IOMMU maintainer entry and the latest 20
+  path-limited subsystem commits.
+- **Phase 8:** Checked both Kconfig definitions, the runtime
+  registration guard, the multi-vector type restriction, both IRTE
+  formats, and each loop failure branch. Production frequency,
+  unprivileged triggering, and downstream failures remain unverified.
+- **Phase 9:** Read the checkout’s stable rules. Confirmed the local
+  preimage of the cleanup loop matched upstream, then compiled and
+  exercised the exact replacement loop with mock IRQ records and tracked
+  frees. All 64 cases passed. This was an isolated cleanup test. A full
+  kernel build and hardware fault-injection test were not performed.
 
 **YES**
 
- sound/soc/intel/boards/sof_sdw.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ drivers/iommu/amd/iommu.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/sound/soc/intel/boards/sof_sdw.c b/sound/soc/intel/boards/sof_sdw.c
-index 72fe013fffe86..41cc0969a4281 100644
---- a/sound/soc/intel/boards/sof_sdw.c
-+++ b/sound/soc/intel/boards/sof_sdw.c
-@@ -139,6 +139,16 @@ static const struct dmi_system_id sof_sdw_quirk_table[] = {
- 		.driver_data = (void *)(SOF_SDW_TGL_HDMI |
- 					RT711_JD2),
- 	},
-+	{
-+		/* Dell Latitude 9420 */
-+		.callback = sof_sdw_quirk_cb,
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc"),
-+			DMI_EXACT_MATCH(DMI_PRODUCT_SKU, "0A5B")
-+		},
-+		.driver_data = (void *)(SOF_SDW_TGL_HDMI |
-+					RT711_JD2),
-+	},
- 	{
- 		/* Dell XPS 9710 */
- 		.callback = sof_sdw_quirk_cb,
+diff --git a/drivers/iommu/amd/iommu.c b/drivers/iommu/amd/iommu.c
+index b19496f8c1b0f..e0fe635bf7c3b 100644
+--- a/drivers/iommu/amd/iommu.c
++++ b/drivers/iommu/amd/iommu.c
+@@ -3893,8 +3893,11 @@ static int irq_remapping_alloc(struct irq_domain *domain, unsigned int virq,
+ out_free_data:
+ 	for (i--; i >= 0; i--) {
+ 		irq_data = irq_domain_get_irq_data(domain, virq + i);
+-		if (irq_data)
+-			kfree(irq_data->chip_data);
++		if (irq_data && irq_data->chip_data) {
++			data = irq_data->chip_data;
++			kfree(data->entry);
++			kfree(data);
++		}
+ 	}
+ 	for (i = 0; i < nr_irqs; i++)
+ 		free_irte(iommu, devid, index + i);
 -- 
 2.53.0
 
