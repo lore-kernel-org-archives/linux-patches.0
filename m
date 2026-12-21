@@ -1,60 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874414;
-	b=LxFEnKaMS3rmxwvHXhk/DreYGjdYg7zs5JtlAGIiZkLUKEJweNzjEGG/BXsQ9k3BvbSf
-	 7ZPisQDVibW33dhzodypACtCpT1hmMm3dCahd/DH7X+8KqH+ZV5hMgYOVXphysNH8yyj9
-	 043MliOCEHwLxf1ugEt2aZMWKFtrNaFvNhEEXSUZ5RESTZHwDdwaz3ikDfc4zwWKnOrNB
-	 tOfOrz0mSPHWLkv9nzXKANjvCQ14UgoG6r2C52RyxE2IJ1Y6MIgik2B0t+5JjjwrUSAZM
-	 +xTwySXJLhAgu7+H8UMaOIar34r/pIJCzoFrKAHdpYw44qIrw8a0/i/CCvCZgoTi1JQ==
+	t=1797874416;
+	b=xGc2cvpX6e4a+B148rJhk6Hzwfp8sP0RlMrKpwck7MwvYVjPcrJbKl89hqNjz7oDGLBq
+	 kFBmNluVU3tXoc5Ee6CxiCXdOOW/zNp1bfPOKYUGwIXmqLzJ55A1hDMEp3/BkuGon4hoD
+	 POGRzsajqHkvesxc80/7TpJpdyr8Kke4RogRLBT9tsnlSLtXMkQuWtCwsFH316KqmzxP5
+	 nnTb1u4E7NVKPiFSUlUdijVbwRGq8AK2LMUA9hC8G4S3QTiqQ4aCfR/xtAqVHllM9uqsK
+	 d95HNb47pHBfXdLs33vZbnnpJ/xunQf3/tfkkjgYEPZRby7WNIKmHg8oX+5aNkdAvcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874414;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874416;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=lDJyJOybP5s4jz2HvGAz1BojjLAZyMoRE24Cj6Ra/+s=;
-	b=jfyszo1+A1FdjkYrSYvRhFxAcns9BR7d8Y956IRsQdQ2+qWQ6IG1n42to0F5aHuPHY8g
-	 Qfz8K94vbX+C/q1n3/I2cNijbKDhFGeq2L6eH/Kws0saMRAYcY8rKB5QsKT+POfuWp+oE
-	 ZxCQ1X7JmvrAu03Whj8dsVqQ7hpT/GxtayXl8r3dRksJScUZMGO36zy4mk2OEqah5MXt5
-	 svkTid4QjphON8TmREPlgF2/rmkT2wo+aKJ4iBAGBkTa886wynmHPAW/URNMzhadOX6sh
-	 ph+STqNX0M8iZLyo2S3G8/eBVAcS39bQSgC8Xmm6rQI2nA+UfnQxDn//5/Iykptq5SQ==
+	bh=gh4Q8QHN8IHqcQTwtmjhgdwFSitQmqw4X69iW71Lbfc=;
+	b=vKSQIihU1jwwxppfHhehX1WduX0cuFbDoBM7tG/zqZXwKz+y+ovC9KfWtywIX40oyyXQ
+	 tRj61utAJ3caeD49OORkjXZ1IMq74y2mOAXz6wjWrZGPmZd0NDMIJu50Qp3cTZ+W8nMbL
+	 /CzNdFwdj87FYYarMlK7K0UjJAObliPyltu8yjc7Xh/pWHTQsFY1PU+fWk0Pj+WWlJkB6
+	 QRjccjy617ExyJEnluoEOuKaQEg4DOKJvEdzGSAs98Jk0+sBq/c3TqezqTGxJJm2BmzaD
+	 neC1tj/8cR3CBkerVLvxCai2pHmL5+4Eo6o4ljqgJYI0YDF/Mnp8+rPRwSoZ4260NOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WxrBydTh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ms2U8qdL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1115A611574C;
-	Mon, 21 Dec 2026 17:33:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D8D1607C896;
+	Mon, 21 Dec 2026 17:33:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WxrBydTh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BABD21F000D9;
-	Mon, 21 Dec 2026 17:33:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ms2U8qdL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52B1F1F000DA;
+	Mon, 21 Dec 2026 17:33:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874413;
-	bh=lDJyJOybP5s4jz2HvGAz1BojjLAZyMoRE24Cj6Ra/+s=;
+	s=k20260515; t=1797874415;
+	bh=gh4Q8QHN8IHqcQTwtmjhgdwFSitQmqw4X69iW71Lbfc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WxrBydThrEPOuhTJrz0PnwvFRFMxq7lljhSI/dTHF3iCYfc3TB9UDXqjiPdBOoEdI
-	 91k4FRQCdCyPCrDdvCzl3pynzK8iXQp9/VdaLSUE/a48BisI0LCCS6mZnGdO9HBnSO
-	 5jKJRB2ky38m4N4vHzZnRCLf332lddH+/8DR8o7gSiMTZRN/LfOm4kxUuEbVicrOpK
-	 UwRiWfAoSP3FnIwo8IDhLI6JhvmuqKq5iuntjow6Vv+P4q5v2dBxMWQO3LqSjrU02j
-	 E9nJ7I+lUsGPaDXmBJ5O9ymxlUpoymckx27SYRbiitZoDk14vFZvNnIxyqt6QBxKfa
-	 /5zzijtfUoawA==
+	b=ms2U8qdLChn94mhhkkpibAgo7o5oevrp3uv3o4c3lC62cOpqXWlY68prcw3pLA3+Q
+	 /IHxCXgRdVWpyebt8nabqe/KUKCXda9UMXXJtpiBbX69DU/y6KAEtxlc6djf95r489
+	 zqfcErfWlcwny1qu93u7iacn6xq0KlNJyrKgWzd3QKCIW1va8QXrZR3dZn6oqWHTX8
+	 kTDYC6oTtMhDyEhGCnlMW93F6oDh/bj6azCOzZ2zDcgkW1IuqmPc2yQSJry51rur0Y
+	 z+ohZV2jE2rsIpZXMFS00SAMz0nWzbPLpZ1XJ2etpJbieP8aJUw2IpTEET/ccM63gM
+	 Q/WKFlKk4DuNQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Gourav Kumar <gouravk@qti.qualcomm.com>,
-	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
+Cc: Zong-Zhe Yang <kevin_yang@realtek.com>,
+	Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>,
-	agross@kernel.org,
-	linux-arm-msm@vger.kernel.org,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] soc: qcom: ubwcg: Add Nord UBWC config
-Date: Mon, 21 Dec 2026 11:59:23 -0500
-Message-ID: <20261221171316.1184659-648-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: fw: cmd_ofld_flush always reset counter
+Date: Mon, 21 Dec 2026 11:59:24 -0500
+Message-ID: <20261221171316.1184659-649-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,284 +75,336 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Gourav Kumar <gouravk@qti.qualcomm.com>
+From: Zong-Zhe Yang <kevin_yang@realtek.com>
 
-[ Upstream commit f9f690d2559df2b33f039e4de3bcd87952fb4a43 ]
+[ Upstream commit a6e919d1473f4bdab0da5f67c7169e8f05871adb ]
 
-Map qcom,nord to glymur_data in qcom_ubwc_configs[], since Nord shares
-Glymur's UBWC capabilities.
+Callers expect cmd offload counter is reset after flushing, and then
+use counter++ with array index. Previously, it might cause OOB since
+cmd_ofld_flush gets an error, e.g out of memory, and does not reset
+the cmd offload counter. Fix cmd_ofld_flush to always reset it.
 
-Signed-off-by: Gourav Kumar <gouravk@qti.qualcomm.com>
-Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Link: https://lore.kernel.org/r/20260903014309.314962-1-shengchao.guo@oss.qualcomm.com
-Signed-off-by: Bjorn Andersson <andersson@kernel.org>
+Resolve OVERRUN (Out-of-bounds write) reported by Coverity.
+Pass info to cmd_ofld_flush to make Coverity aware the changes on
+cmd offload counter.
+
+Signed-off-by: Zong-Zhe Yang <kevin_yang@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/20260909070004.35353-8-pkshih@realtek.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `3ae4bd9cdcd2` to the checked-out **Linux
-v7.3.6** tree under the stable rule for adding a device ID. I cross-
-compiled the driver before and after the patch. The patched object maps
-`qcom,nord` to `glymur_data` and preserves the configuration of all 60
-existing IDs. The limitation is platform coverage. This checkout ships
-no Nord board device tree, and I could not verify a running v7.3.6
-system affected by the omission. [Stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:15)
+Backport `a6e919d1473f` to the checked-out **Linux v7.3.6** tree. Its
+rtw89 driver can write past a 125-entry command array when flushing a
+full batch fails. The patch fixes both error exits, applies without
+edits, and passed 12 isolated tests of the patched helper. The tests
+used mocked firmware operations. Hardware behavior remains unverified.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** The subsystem prefix is `soc: qcom: ubwcg:` and the
-  verb is `Add`. The stated intent is to recognize Qualcomm Nord in the
-  Universal Bandwidth Compression (UBWC) configuration table.
-- **1.2 Record:** The trailers, in order, are `Signed-off-by: Gourav
-  Kumar <gouravk@qti.qualcomm.com>`, `Signed-off-by: Shawn Guo
-  <shengchao.guo@oss.qualcomm.com>`, `Reviewed-by: Abel Vesa
-  <abel.vesa@oss.qualcomm.com>`, `Reviewed-by: Konrad Dybcio
-  <konrad.dybcio@oss.qualcomm.com>`, the `Link` below, and `Signed-off-
-  by: Bjorn Andersson <andersson@kernel.org>`. There are no `Fixes`,
-  `Reported-by`, `Tested-by`, `Acked-by`, or `Cc` trailers. [Original su
-  bmission](https://lore.kernel.org/r/20260903014309.314962-1-
-  shengchao.guo@oss.qualcomm.com)
-- **1.3 Record:** The author states that Nord shares Glymur’s UBWC
-  capabilities. The message identifies the missing mapping and gives no
-  affected version, crash, reproducer, or observed user symptom.
-- **1.4 Record:** The subject describes the change directly. Its
-  functional consequence is visible in the getter, which returns
-  `-EINVAL` when it cannot match the machine. [UBWC
-  lookup](/home/sasha/linux-cve/drivers/soc/qcom/ubwc_config.c:192)
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `wifi: rtw89: fw`. The action is “reset.” The
+stated intent is to reset the command-offload counter on every flush
+exit. |
+| 1.2 Tags | `Signed-off-by: Zong-Zhe Yang <kevin_yang@realtek.com>` and
+`Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>`. The sole `Link:`
+points to the [original patch](https://patch.msgid.link/20260909070004.3
+5353-8-pkshih@realtek.com). There are no `Fixes:`, `Reported-by:`,
+`Tested-by:`, `Reviewed-by:`, `Acked-by:`, or stable `Cc:` trailers. |
+| 1.3 Body | The author attributes an `OVERRUN` finding to Coverity. A
+flush error leaves the counter at capacity, and the caller uses it as
+its next array index. The message gives allocation failure as an
+example. It provides no affected version, crash trace, or hardware
+incident. |
+| 1.4 Hidden fix | The body explicitly identifies the out-of-bounds
+write. Passing `info` helps static analysis follow the state change.
+Routing the error exits through the reset is what fixes the bug. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff and correctness
 
-- **2.1 Record:** `drivers/soc/qcom/ubwc_config.c` gains one line and
-  loses zero. The sole hunk changes the static `qcom_ubwc_configs[]`
-  table. It modifies no function.
-- **2.2 Record:** Before the patch, a root compatible list containing
-  `qcom,nord` and no other recognized ID misses the table. Afterward,
-  Nord selects the Glymur record and continues through the existing
-  highest-bank-bit handling. [Getter and error paths](/home/sasha/linux-
-  cve/drivers/soc/qcom/ubwc_config.c:180)
-- **2.3 Record:** This is a missing hardware ID. The reused record
-  specifies UBWC 5.0, disables level-2 and level-3 swizzling, and
-  supplies a default highest bank bit of 16. [Glymur
-  configuration](/home/sasha/linux-
-  cve/drivers/soc/qcom/ubwc_config.c:92)
-- **2.4 Record:** The change is surgical. Comparison of the compiled
-  tables confirmed that Nord points to the intended record and every
-  previous ID retains the same target and configuration bytes. Physical
-  Nord testing remains unverified.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/net/wireless/realtek/rtw89/fw.c`,
+with **7 additions and 6 deletions**. The three changed functions are
+`rtw89_fw_cmd_ofld_flush()`, `rtw89_fw_cmd_ofld_unpack()`, and
+`rtw89_fw_cmd_ofld_enqueue()`. |
+| 2.2 Five hunks | **1.** Flush takes the caller’s `info` pointer.
+**2.** Failed skb allocation jumps to the reset. **3.** Failed
+transmission still frees the skb, then jumps to the reset. Successful
+transmission still honors the accumulated delay before resetting. **4.**
+Unpack passes `info` when closing the outermost nonempty batch. **5.**
+Enqueue passes `info` when flushing a full batch. |
+| 2.3 Mechanism | The valid indices are 0–124. In v7.3.6, either error
+returns with `cnt == 125` on a full batch. Enqueue then takes
+`&info->cmds[info->cnt++]` and writes the command there. The array is
+the last member of the allocated structure. Resetting `cnt` makes the
+next write use index zero. [Enqueue](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/fw.c:12685) · [Array
+definition](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/fw.h:3239) |
+| 2.4 Quality | Both failure paths clear `cnt` and `accu_delay`
+together. The behavioral trade-off is that a failed batch is discarded.
+The existing flush interface returns `void`, and neither caller
+implements error recovery. The change adds no lock, allocation, or
+public interface. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame traces `glymur_data` to `9b21c3bd24803`, present
-  by v6.19-rc1 and ancestral to this checkout. `d39d5ff3e5503` accounts
-  for the neighboring table lines. Neither commit establishes a Nord
-  regression or a first affected release.
-- **3.2 Record:** There is no `Fixes` target to investigate.
-- **3.3 Record:** `85adc680c60bc` added Mahua using the same Glymur
-  record. The candidate parent also has Hawi and Maili entries absent
-  locally. Those entries reference a separate configuration and are
-  independent of Nord.
-- **3.4 Record:** Gourav Kumar authored the change and Shawn Guo
-  submitted it. The path-limited author search through the candidate
-  found this one commit under `drivers/soc/qcom`. The local Qualcomm
-  maintainer entry names Bjorn Andersson and reviewer Konrad Dybcio.
-  Reviewer Abel Vesa authored the original Glymur configuration.
-  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:3432)
-- **3.5 Record:** The table, data object, and lookup function all exist
-  locally. The message identifies no prerequisite, and both the clean
-  application and arm64 build confirm the entry can be backported on its
-  own.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `ae3d327515f2`, “wifi: rtw89: add IO offload support via
+firmware,” introduced both early returns, the capacity check, and the
+indexed write. Release ancestry places its first mainline release at
+v7.2. It is an ancestor of local `HEAD`. |
+| 3.2 Introducing commit | There is no `Fixes:` target. Inspecting the
+blame-identified commit independently confirmed that it introduced
+firmware batching and the faulty flush contract together. |
+| 3.3 Related history | Local commit `730dbda6dc70` changes the firmware
+source field for delay commands. Its diff touches neither flush cleanup
+nor array indexing. The candidate was posted in a series and works
+independently of its neighbors. |
+| 3.4 Author | Path-limited history shows Zong-Zhe Yang repeatedly
+contributed to rtw89, including firmware and bounds fixes. The local
+`MAINTAINERS` entry names co-signatory Ping-Ke Shih as the rtw89
+maintainer. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:23044)
+|
+| 3.5 Prerequisites | The batching implementation, state fields, and
+both callers exist locally. No preparatory patch is needed. |
 
-### Phase 4 — Mailing lists
+### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` matched the original submission by patch ID.
-  It found one revision, v1. The four-message thread contains the patch,
-  two positive reviews, and Bjorn Andersson’s acknowledgment of
-  application. It contains no objection, requested revision, test
-  result, or stable nomination. [Review thread](https://lore.kernel.org/
-  r/20260903014309.314962-1-shengchao.guo@oss.qualcomm.com)
-- **4.2 Record:** The original recipients included Andersson, Dybcio,
-  Kumar, Guo, `linux-arm-msm`, and `linux-kernel`. Dybcio and Vesa
-  supplied the two reviews.
-- **4.3 Record:** The commit link leads to the patch submission. Neither
-  the thread nor the targeted archive search identified a Nord UBWC
-  failure report or an affected-user count.
-- **4.4 Record:** The submission was a single patch. A separate Nord
-  display series documents the additional device-tree and driver work
-  needed for display output. Those are relevant to full board bring-up,
-  while the UBWC table change builds independently. [Nord display series
-  ](https://lore.kernel.org/r/20260920091930.2215803-1-
-  shengchao.guo@oss.qualcomm.com)
-- **4.5 Record:** Targeted stable-list searches found no matching
-  request or objection in the accessible archive. Direct lore web
-  requests failed, including an HTTP 403 on the stable search. I used
-  `b4` and its archive backend to recover the original thread and search
-  list history. Archive-wide absence remains unverified.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the exact patch ID to
+**07/15**, posted September 9, 2026. `b4 dig -a` found v1 only. The
+retrieved thread contains a series-application reply and no patch-
+specific objection, requested revision, test report, or stable
+nomination. [Submission thread](https://lore.kernel.org/linux-
+wireless/20260909070004.35353-8-pkshih@realtek.com/) |
+| 4.2 Recipients | `b4 dig -w` listed Ping-Ke Shih, `linux-
+wireless@vger.kernel.org`, and the Realtek addresses `dian_syuan0116`,
+`echuang`, `phhuang`, and `kevin_yang`. Maintainer sign-off is
+documented. Independent review is unverified. |
+| 4.3 Bug report | The linked submission identifies Coverity as the
+source. It contains no separate Coverity report, reproducer, or
+affected-user count. |
+| 4.4 Series | The cover letter groups patches 05–08 as Coverity fixes.
+The adjacent patches address `ctrl_sco_cck` bounds and TX queue flag
+storage. Neither supplies code used by this fix. [Series cover
+letter](https://lore.kernel.org/linux-
+wireless/20260909070004.35353-1-pkshih@realtek.com/) |
+| 4.5 Stable discussion | Broader stable-list discussion is
+**unverified**. Direct lore searches returned HTTP 403, a mirror timed
+out, and indexed searches returned no results. The original wireless
+thread was retrievable in mailbox format. |
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** No function changes. `qcom_ubwc_config_get_data()` is
-  the sole reader of the modified table.
-- **5.2 Record:** Five callers use the getter during probe or
-  initialization. They are `msm_mdss_init()`, `dpu_kms_hw_init()`,
-  `a5xx_gpu_init()`, `a6xx_gpu_init()`, and `iris_probe()`. All five
-  check for an error and stop that initialization path.
-- **5.3 Record:** The getter checks Qualcomm shared memory availability,
-  matches the device-tree root, and retrieves the DRAM highest bank bit.
-  It returns the matched record if firmware supplies no bank-bit data,
-  or copies the record and overrides that field when firmware supplies
-  it. [Getter](/home/sasha/linux-cve/drivers/soc/qcom/ubwc_config.c:185)
-  · [Root matching](/home/sasha/linux-cve/drivers/of/base.c:488)
-- **5.4 Record:** One verified path is `mdss_probe()` →
-  `msm_mdss_init()` → `qcom_ubwc_config_get_data()`. A lookup error
-  propagates back from probe. The relevant input is the boot device
-  tree. I found no direct unprivileged trigger.
-  [Probe](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_mdss.c:469) ·
-  [Error propagation](/home/sasha/linux-
-  cve/drivers/gpu/drm/msm/msm_mdss.c:380)
-- **5.5 Record:** The existing Glymur and Mahua entries both point to
-  `glymur_data`. Nord follows that verified pattern. [Match
-  table](/home/sasha/linux-cve/drivers/soc/qcom/ubwc_config.c:108)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | Flush, unpack, and enqueue change. The neighboring
+pack function is diff context. |
+| 5.2 Callers | Flush has two direct callers, enqueue at capacity and
+unpack at the end of a batch. Nine helpers call enqueue: three MAC write
+widths, three PHY write widths, RF write, microsecond delay, and
+millisecond delay. Unpack is an I/O callback. Both direct flush callers
+assert the wiphy lock. [Driver I/O operations](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/fw.c:12912) |
+| 5.3 Callees | Flush allocates an skb, copies the commands, sets the
+firmware header, and calls `rtw89_h2c_tx()`. Allocation can return
+`NULL`. Transmission can return an error. Flush frees the skb on
+transmission failure and sleeps for the accumulated delay after success.
+[Allocator](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/fw.c:78) · [Transmit
+helper](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/core.c:1373) |
+| 5.4 Reachability | Ordinary interface bring-up can invoke the mac80211
+start callback, `rtw89_core_start()`, and packed baseband register
+initialization. The PHY write callback then reaches enqueue. This
+establishes a device-operation path. Independent unprivileged control
+over the failure is unverified. [Interface open](/home/sasha/linux-
+cve/net/mac80211/iface.c:1472) · [Driver start](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/core.c:6691) · [Packed
+initialization](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/phy.c:1894) |
+| 5.5 Similar patterns | A driver-wide search found this single
+`cmds[info->cnt++]` site. All nine enqueue callers share the corrected
+helper. |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` reports **v7.3.6**, at
-  `1a0388846138`. This tree contains the UBWC implementation, the Glymur
-  record, and Nord-specific display and GPU clock drivers. Its UBWC
-  table lacks the Nord ID, and its arm64 Qualcomm device trees contain
-  no Nord board root. The separate Nord SoC and Ride DTS commits are
-  outside this checkout’s ancestry. [Nord display clock
-  driver](/home/sasha/linux-cve/drivers/clk/qcom/dispcc0-nord.c:1983) ·
-  [Nord GPU clock driver](/home/sasha/linux-cve/drivers/clk/qcom/gpucc-
-  nord.c:572)
-- **6.2 Record:** `git apply --check --verbose` succeeded with a nine-
-  line offset. No edit was needed. The patched object compiled with
-  arm64 `defconfig` and `CONFIG_QCOM_UBWC_CONFIG=m`.
-- **6.3 Record:** The local file and its scoped history show no
-  equivalent Nord mapping. The compiled baseline independently confirms
-  its absence.
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `HEAD` is `1a0388846138`, tagged **v7.3.6**. Its `fw.c`
+contains both early returns before the reset and the unchecked write
+after flush. [Local flush](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/fw.c:12608) |
+| 6.2 Application | `git apply --check --verbose` accepted all five
+hunks. Each had a 38-line offset. No source adjustment was required. |
+| 6.3 Equivalent fix | The current source still exhibits the defect. The
+scoped history search found no counter-reset fix, and inspection of the
+related delay-command commit confirmed it addresses a different field. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT, platform-specific.** The Qualcomm SoC
-  driver supplies configuration shared by display, GPU, and video
-  drivers. Kconfig makes it dependent on `QCOM_SMEM`.
-  [Kconfig](/home/sasha/linux-cve/drivers/soc/qcom/Kconfig:322)
-- **7.2 Record:** The last 20 local Qualcomm SoC changes show active
-  maintenance, including SMEM fixes and `f24cfafd1e11f`, a UBWC link fix
-  for `QCOM_SMEM=n`.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** by reach. The code belongs to
+Realtek’s rtw89 wireless driver, and firmware command offload has an
+additional USB and chip-capability gate. |
+| 7.2 Activity | The latest 20 local rtw89 commits include USB,
+firmware, coexistence, scan, and hardware fixes. Line blame shows the
+affected control flow survived that activity unchanged. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The direct beneficiaries are Nord systems supplying a
-  matching device tree and initializing a UBWC consumer. Arm64 accepts a
-  bootloader-supplied DTB, so the absence of a bundled Nord DTS limits
-  demonstrated coverage without preventing the entry from being used.
-  [Arm64 boot protocol](/home/sasha/linux-
-  cve/Documentation/arch/arm64/booting.rst:165)
-- **8.2 Record:** On an uncached lookup with SMEM available, the missing
-  match is deterministic. There is no timing window. The frequency of
-  this configuration in deployed v7.3.6 systems is unknown.
-- **8.3 Record:** **MEDIUM, conditional.** The verified failure is
-  `-EINVAL` and loss of the affected consumer’s initialization. The
-  reviewed evidence establishes no Nord crash, corruption, or security
-  issue.
-- **8.4 Record:** The benefit is narrow and specific. Regression risk is
-  very low because the sole new ID reuses reviewed data and the compiled
-  comparison confirms that every existing mapping is preserved.
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | In this checkout, only the 8852C chip definition
+sets `support_fw_cmd_ofld` to true. USB adapters bound through
+`CONFIG_RTW89_8852CU` use that definition. Successful allocation of
+offload state selects the affected operations. [Selection
+logic](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/fw.c:12927) · [Chip
+capability](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/rtw8852c.c:3207) |
+| 8.2 Trigger | Firmware must be ready, packing must be active, and
+flushing a full batch must encounter an allocation or transmit error.
+The driver batches register-table writes during initialization. Field
+frequency is unknown. No race is required. |
+| 8.3 Severity | **CRITICAL consequence** under the requested rubric:
+the driver writes beyond a kernel allocation. The exact outcome on
+hardware, including whether it crashes, is unverified. |
+| 8.4 Benefit and risk | **High benefit for affected devices, low
+regression risk.** The fix prevents a concrete memory-corruption path.
+Its cost on failure is loss of the unsent batch. The isolated tests
+confirmed the reset, skb cleanup, and delay behavior across both
+failures and success. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Synthesis and stable rules
 
-- **9.1 Record:** Evidence for backporting includes the device-ID
-  exception, existing local prerequisites, two relevant reviews, clean
-  application, and compiled verification. The strongest counterweight is
-  the absence of a shipped Nord board tree. Hardware validation and the
-  number of affected stable users remain unknown.
-- **9.2 Record:** The six requested checks are below.
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Two reviews, successful arm64
-compilation, and before/after verification of every compiled mapping.
-Hardware testing is unverified. |
-| Fixes a real user bug | FAIL | A conditional lookup failure is
-demonstrated. An affected v7.3.6 user is unverified. The rule separately
-admits device IDs. |
-| Fixes an important incident | FAIL | No verified crash, corruption,
-deadlock, or security incident. |
-| Small and contained | PASS | One added initializer in one file. |
-| No new feature or API beyond the permitted ID | PASS | Uses the
-existing table, getter, and configuration record. |
-| Applies to this tree | PASS | Clean application and successful build
-against v7.3.6. |
-
-- **9.3 Record:** The applicable exception is **a new device ID in an
-  existing driver**. The local stable rules explicitly allow that as an
-  independent basis for inclusion. [Stable kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:15)
-- **9.4 Record:** Backport the one-line match to v7.3.6. Its standalone
-  value is making the existing lookup return the reviewed configuration
-  for a Nord root.
+| Step | Record: |
+|---|---|
+| 9.1 Balance | Direct source evidence, a reachable driver path, a clean
+application, and passing helper tests favor backporting. The hardware
+scope is narrow, failed commands are discarded, and hardware testing and
+field incidence remain unverified. |
+| 9.2 Stable criteria | **1. Correct and tested — PASS.** All 12
+isolated patched-helper cases passed. **2. Real bug — PASS.** A failed
+full-batch flush leaves an invalid index in local code. **3. Important —
+PASS.** The consequence is kernel memory corruption. **4. Contained —
+PASS.** One file, +7/−6. **5. No new feature or API — PASS.** Only a
+private helper signature and its error handling change. **6. Applies
+locally — PASS.** All five hunks apply. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8) |
+| 9.3 Exceptions | No exception is needed. This qualifies as a memory-
+safety fix. |
+| 9.4 Decision | Backport the upstream patch as written to v7.3.6. |
 
 ### Verification
 
-| Phase | Verification action and result |
-|---|---|
-| 1 | Located the exact subject in path-limited upstream history and
-read `git show -s --format=fuller`. The author, subject, body, and
-trailers match the supplied candidate. |
-| 2 | Inspected the committed patch, its blob IDs, `--numstat`, and `git
-diff --check`. Confirmed one initializer, `+1/−0`, and no whitespace
-error. |
-| 3 | Ran line-limited blame, scoped file and author logs, prerequisite
-searches, release ancestry checks, and a candidate-parent-to-HEAD file
-diff. Confirmed Glymur provenance, the Mahua precedent, and unrelated
-Hawi/Maili differences. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read all four messages.
-Direct web retrieval failed. After initializing the `b4` archive client,
-exact-subject, stable-recipient, and failure-report searches returned no
-relevant additional discussion. Read the separate Nord display cover
-letter. |
-| 5 | No semcode tool was available. Used scoped `git grep` and source
-inspection to trace all five callers, their error branches, the SMEM
-handling, and the OF root matcher. |
-| 6 | Checked `HEAD`, the Makefile version, local DTS roots, Nord clock
-drivers, DTS commit ancestry, and scoped Nord history. Ran `git apply
---check`. Built original and patched arm64 objects in temporary storage
-and compared IDs, relocation targets, and data bytes. The sole addition
-was `qcom,nord → glymur_data`. |
-| 7 | Read `MAINTAINERS`, the SoC and consumer Kconfig entries, and the
-last 20 local `drivers/soc/qcom` commits. Confirmed ownership,
-configuration scope, and active maintenance. |
-| 8 | Checked the arm64 DTB handoff, root-match failure, and propagation
-through consumer initialization. Physical Nord behavior, deployment
-prevalence, and an affected-user count remain **unverified**. |
-| 9 | Checked the local stable rules and confirmed candidate ancestry in
-`origin/master`. The recommendation rests on the device-ID exception and
-verified local applicability. |
+- **Phase 1.** Matched the supplied subject and blob IDs to
+  `a6e919d1473f` in local Git. Read its complete message and trailers.
+- **Phase 2.** Inspected `git show --numstat`, all five diff hunks, the
+  local state structure, and the post-flush writes. `git diff --check`
+  passed.
+- **Phase 3.** Ran line-limited blame, inspected `ae3d327515f2`, and
+  checked ancestry against v7.1, v7.2-rc1, v7.2, and `HEAD`. Read file-
+  and author-limited histories, the delay-command diff, and
+  `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, and `-w`. Read the original
+  17-message mailbox, including the cover letter and maintainer reply.
+  The web viewer and broader archive searches had the limitations
+  recorded in 4.5.
+- **Phase 5.** Semcode was unavailable. Local source searches and
+  function-body inspection verified both flush callers, all nine enqueue
+  callers, the I/O dispatch, the skb error paths, and the mac80211
+  startup chain.
+- **Phase 6.** Verified the release tag, Makefile version, and that
+  working-tree `fw.c` matched `HEAD`. Ran the forward apply check and
+  searched local file history for an equivalent fix.
+- **Phase 7.** Inspected the last 20 local rtw89 commits and checked the
+  USB and chip-selection logic.
+- **Phase 8.** Applied the patch to a temporary copy of local `fw.c` and
+  confirmed its flush helper matched upstream. Compiled and ran that
+  helper with the local command structures and mocked I/O. All
+  combinations of success, allocation failure, and send failure passed
+  for partial and full batches, with zero and nonzero delay. The
+  checkout’s `.config` disables rtw89. A full driver build, hardware
+  run, and independent field failure rate remain unverified.
+- **Phase 9.** Checked the local stable rules and confirmed the
+  candidate’s mainline ancestry. The initial sandbox launcher exhausted
+  temporary-file inodes. The verification commands subsequently
+  completed outside that launcher, and the final `fw.c` comparison
+  matched `HEAD`.
 
 **YES**
 
- drivers/soc/qcom/ubwc_config.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/net/wireless/realtek/rtw89/fw.c | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/soc/qcom/ubwc_config.c b/drivers/soc/qcom/ubwc_config.c
-index 23901a4c51f73..0090ce2d4a7f4 100644
---- a/drivers/soc/qcom/ubwc_config.c
-+++ b/drivers/soc/qcom/ubwc_config.c
-@@ -127,6 +127,7 @@ static const struct of_device_id qcom_ubwc_configs[] __maybe_unused = {
- 	{ .compatible = "qcom,msm8976", .data = &no_ubwc_data },
- 	{ .compatible = "qcom,msm8996", .data = &ubwc_1_0_hbb15 },
- 	{ .compatible = "qcom,msm8998", .data = &ubwc_1_0_hbb15 },
-+	{ .compatible = "qcom,nord", .data = &glymur_data },
- 	{ .compatible = "qcom,qcm2290", .data = &ubwc_0_0_hbb15, },
- 	{ .compatible = "qcom,qcm6490", .data = &ubwc_3_1_hbb14, },
- 	{ .compatible = "qcom,qcs8300", .data = &ubwc_4_0_hbb16, },
+diff --git a/drivers/net/wireless/realtek/rtw89/fw.c b/drivers/net/wireless/realtek/rtw89/fw.c
+index 2525ddba86af8..57b5e741e4797 100644
+--- a/drivers/net/wireless/realtek/rtw89/fw.c
++++ b/drivers/net/wireless/realtek/rtw89/fw.c
+@@ -12602,9 +12602,9 @@ static int rtw89_fw_cmd_ofld_pack(struct rtw89_dev *rtwdev)
+ 	return 0;
+ }
+ 
+-static void rtw89_fw_cmd_ofld_flush(struct rtw89_dev *rtwdev)
++static void rtw89_fw_cmd_ofld_flush(struct rtw89_dev *rtwdev,
++				    struct rtw89_fw_cmd_ofld_info *info)
+ {
+-	struct rtw89_fw_cmd_ofld_info *info = rtwdev->fw_cmd_ofld_info;
+ 	struct sk_buff *skb;
+ 	int ret;
+ 	u32 len;
+@@ -12613,7 +12613,7 @@ static void rtw89_fw_cmd_ofld_flush(struct rtw89_dev *rtwdev)
+ 	skb = rtw89_fw_h2c_alloc_skb_with_hdr(rtwdev, len);
+ 	if (!skb) {
+ 		rtw89_err(rtwdev, "alloc skb fail\n");
+-		return;
++		goto out;
+ 	}
+ 
+ 	skb_put_data(skb, info->cmds, len);
+@@ -12628,12 +12628,13 @@ static void rtw89_fw_cmd_ofld_flush(struct rtw89_dev *rtwdev)
+ 	if (ret) {
+ 		rtw89_err(rtwdev, "failed to send cmd ofld\n");
+ 		dev_kfree_skb_any(skb);
+-		return;
++		goto out;
+ 	}
+ 
+ 	if (info->accu_delay)
+ 		fsleep(info->accu_delay);
+ 
++out:
+ 	info->cnt = 0;
+ 	info->accu_delay = 0;
+ }
+@@ -12653,7 +12654,7 @@ static int rtw89_fw_cmd_ofld_unpack(struct rtw89_dev *rtwdev)
+ 	if (info->cnt == 0)
+ 		return 0;
+ 
+-	rtw89_fw_cmd_ofld_flush(rtwdev);
++	rtw89_fw_cmd_ofld_flush(rtwdev, info);
+ 
+ 	return 0;
+ }
+@@ -12680,7 +12681,7 @@ static int rtw89_fw_cmd_ofld_enqueue(struct rtw89_dev *rtwdev,
+ 		return -EFAULT;
+ 
+ 	if (info->cnt >= ARRAY_SIZE(info->cmds))
+-		rtw89_fw_cmd_ofld_flush(rtwdev);
++		rtw89_fw_cmd_ofld_flush(rtwdev, info);
+ 
+ 	h2c = &info->cmds[info->cnt++];
+ 
 -- 
 2.53.0
 
