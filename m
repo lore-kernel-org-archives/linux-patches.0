@@ -1,59 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874157;
-	b=QEHePvo65eGUaphQbcAfYii2lRJC+nV0u11GFAVit0ZiiYm7/UxXUpV+E4332j1gtd+d
-	 YS7WMHPvUKdkewElQYfgeEN3x5Ze9MtGweMYCPwCK3oIpmrlrmfvWBqIC3CK3RrhAzEX/
-	 1T3Vi8cfVVm9+pcGpvbjI3qh0bIvPMbglrHz280Unuxkqfi+jI6rtgHUYP9L7TihQz09d
-	 xnTDxh6POpzQZ0DYuhAr39UAyjKXRixmyUGosN6x2tyw7QSyynucqti45g5su7EvN7kSe
-	 K9XuWJFxCPBT8Du8LPJmlpVrrLeRAD/7nhVZeLp+Q2uhUduAhfpfLtHl62PF5T6rjMw==
+	t=1797874158;
+	b=g4IRcun9MksDWWI/F85wwWTUPjGlkZTe/ggOxZbmX40tIZsO7asigb2GG8ICnuofqOUH
+	 IgCexCBqBt/WpQv7H52ZIM2B76mmB9LbUWDVSM8DOf5hVrHUX/heBuxe+MBVAE0/2z72m
+	 UpeqFDcx9jCqV+3KPtlJSWAG5EaaUUvfqNVD0n/j/BMFMk4mk2cv6PneVQnlsH5lNnlxD
+	 pGjNerTMAbA0gzPYyKeZrcd1i3VM9FEM6eX6XUA89OUHC9k97Z36AtU3WAgbtjgRj96j4
+	 RifBHM8Ztcun7hV/BHKw3jncANDSqgrcIZkXbpOTLju8Lhp6Wgs4fJlQCQvOlNAdcaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874157;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874158;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=3fZaD7noQMx+IY8pSOL4lINNQA4KDhAqfzUUbvfaAeA=;
-	b=o0ZbNyaqrlpmjVcbNQKWsbIUzuCRPlVjS7kF7ngqRzzNDERb2oR0tt/eeh+9i8ajPUPg
-	 ReJQPGAfUCrX6KQNWi16Alc32mMxEXGnT889CtXqluBv2plWaTmrp3A2za648gQ1L3d4a
-	 Sd4TgzmskP6LUMfcBu4asGBctbRJwr87Yc4ZO89yFgepsoI6kiqwLxIgNhKtOeTH5doyt
-	 8o6ELNPLTC7QXZDTuDKdA2QZOgVWa17RhVkhkVxDhhrX6Keo4ts7xUa7kfxKwY7NjhZQS
-	 x8HSf8QYJWsqzmM6gzruZ8QjU9PhuKtwn46p7wrWagFZnmwG/D0dN4tM3UakqQEaKAA==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=m1IBL7dBEnm1PGHk8FbjnDkUTcQ3k2uZ6Ca41niW7M8=;
+	b=QWebiEWtr6tVWb8kYqM6wBqBDxYFbLpofFeHjec4TNcWyjzeZkRRdn54IcWxulW0YIw7
+	 dRMSGeQDs9IrDHsUv2pRz4Ioy3/C68/EGJobUmqDPdDrrDg+QJ42C5PKxOZP4SO+KmHOK
+	 CtOTPijUe0IE4kwrt1UTBPGs1gm3//NkU3CrTU+VsDe7XnGXW5+RBsi8lwMRF+CEDJVoO
+	 eefeMtTmWT1BgSa/NO+HVL8EimPThc41TrnTJBQiyqskyt+kdJEqxwXv9jB1NeCm2VE0j
+	 V5zAKJ2TF2U+k5Tmm7r1eOZDbR3f9+JgC/H93D4tZcZSTVDl0jlUL4upWW37mtCObMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eEnK9Xqy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JF22otv4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 651B860ED487;
-	Mon, 21 Dec 2026 17:29:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BC8160ED49D;
+	Mon, 21 Dec 2026 17:29:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eEnK9Xqy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 330181F008B4;
-	Mon, 21 Dec 2026 17:29:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JF22otv4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6E161F000D9;
+	Mon, 21 Dec 2026 17:29:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874157;
-	bh=3fZaD7noQMx+IY8pSOL4lINNQA4KDhAqfzUUbvfaAeA=;
+	s=k20260515; t=1797874158;
+	bh=m1IBL7dBEnm1PGHk8FbjnDkUTcQ3k2uZ6Ca41niW7M8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eEnK9XqyPjILknZIsnmxJOvTgGQ3b8wequqCSbyyMIR8HbY7yZQjRMlzPC0cq9Vsd
-	 YvtNVtJ5h5hr8odrDjt/MFz/GC4UEgY+Ddw8bEvQ8PvoOrgaOKh2kkKrPQTE4XMzaI
-	 ZBBcvSFxo517SsqsSyTtlsTXjlN+SUN4I8MAOjPc7E4m8AvWjNUptOlltdtrlvqv4z
-	 NJDauRjIKKkY+BgjwBHnidAiYJyNrYBVAw8sTeWjGDnb56swW1VzbAr3/qW572WYc3
-	 we587jXZ/bC/koV05zp87Yjps5d0neSIOWh1K46tb6VO3KLSkQ08ZJzh4MTcxEh1Wp
-	 EZBCiewI8NviQ==
+	b=JF22otv4iBObwZOhoXpbEXIwcTXzsdddgp76SAKgb1tTFMMDjaFJwUwSz+pAi73mS
+	 PyN4mpwZOEs3tuMKo2HnTNwvP5d5X8qVMD8KCaH3+mLSlZ4o9EQcLVczX8BGWHU7ap
+	 SSdUwHVfrOxd03tP1BA8va0TdKE8Qmgg/8jmBmLzGFzK42PFnAjvSvyAeRNrLX3G1Y
+	 KFaSq1maoEIKZdbEx0hc2uPpA9VS72vcUI4kEwFgzVrWuXaANQD9vg4j+IWaUIsPiR
+	 SpNzKVrRUN5jlhkpUrGcHQQ9kYaMPx/Fe47iibPBMrnQV5t84btbeyZvfvJJWTBHj/
+	 wWm88xyvxacdA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shengzhuo Wei <me@cherr.cc>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
 	Sasha Levin <sashal@kernel.org>,
-	richard@nod.at,
-	anton.ivanov@cambridgegreys.com,
-	johannes@sipsolutions.net,
-	linux-um@lists.infradead.org,
+	ntfs3@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] um: mconsole: Fix out-of-bounds read in mconsole_log()
-Date: Mon, 21 Dec 2026 11:57:04 -0500
-Message-ID: <20261221171316.1184659-509-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] fs/ntfs3: reject unaligned hole punching on compressed files
+Date: Mon, 21 Dec 2026 11:57:05 -0500
+Message-ID: <20261221171316.1184659-510-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,339 +65,247 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shengzhuo Wei <me@cherr.cc>
+From: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 
-[ Upstream commit af20aad1ddcea3e74a1c779a84a57fc9e9cbdd08 ]
+[ Upstream commit c9d3f5031aa911cf0da848d7f72ed0c7d626f713 ]
 
-mconsole_parse() matches the 3-byte prefix "log", but mconsole_log()
-skips strlen("log ") = 4 bytes, advancing ptr past the NUL terminator
-when a client sends "log" without a trailing space.
+attr_punch_hole() handles a range that is not cluster aligned by
+reporting the frame size back to the caller, which zeroes the partial
+clusters and retries.
 
-The length then comes from req->len, the raw recvfrom() count, instead
-of req->request.len, so printk() reads up to req->len - 4 bytes of
-stale data from a previous request left in the static mc_request
-buffer, leaking it to the kernel log.
+Return -EINVAL for an unaligned punch on a compressed attribute; the
+sparse case is unaffected.
 
-Use req->cmd->command for the actual command length, add skip_spaces(),
-use req->request.len, and guard against non-positive length.
-
-Signed-off-by: Shengzhuo Wei <me@cherr.cc>
-Link: https://patch.msgid.link/20260425-mconsole-oob-read-leak-v1-1-7d46e5892c5c@cherr.cc
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `af20aad1ddce` to the checked-out Linux v7.3.6 tree.** Its
-UML management console can write bytes from an earlier request into the
-guest kernel log. The upstream patch applies cleanly, the patched UML
-object compiles, and seven focused handler tests passed. The fix needs
-no prerequisite commit. [Local log handler](/home/sasha/linux-
-cve/arch/um/drivers/mconsole_kern.c:115) · [Upstream commit](https://git
-.kernel.org/linus/af20aad1ddcea3e74a1c779a84a57fc9e9cbdd08)
+I recommend **YES** for 7.3.6, with medium confidence. The commit
+message describes no bug and has no Fixes:, reporter or stable tag. The
+case for it comes from my reading of the 7.3.6 code; I did not reproduce
+it on a running kernel.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `um: mconsole`. Action `Fix`. The stated
-intent is to prevent an out-of-bounds read in `mconsole_log()`. |
-| 1.2 Tags | The committed message has three trailers, in order.
-`Signed-off-by: Shengzhuo Wei <me@cherr.cc>`, `Link:
-https://patch.msgid.link/20260425-mconsole-oob-read-
-leak-v1-1-7d46e5892c5c@cherr.cc`, and `Signed-off-by: Johannes Berg
-<johannes.berg@intel.com>`. The original email also carried a `Fixes:`
-trailer, examined in Phase 3. |
-| 1.3 Body | The parser accepts the three-character command `log`. The
-old handler assumes a fourth character and uses the entire datagram
-length to bound the print. On an argument-free request, it can start
-beyond the current command’s terminator and print stale bytes. The
-stated destination is the UML kernel log. The message gives no affected
-release, crash trace, or observed incident count. |
-| 1.4 Hidden fix | The subject explicitly identifies the memory-read
-error, and the body identifies the user-visible consequence. |
+- **1.1 Subject:** `fs/ntfs3:`; verb "reject"; makes an unaligned hole
+  punch on a compressed NTFS file fail with -EINVAL.
+- **1.2 Tags:** only the author's Signed-off-by (Konstantin Komarov, the
+  ntfs3 maintainer). No Fixes:, Reported-by:, Tested-by:, Reviewed-by:,
+  Link: or Cc: stable.
+- **1.3 Body:** describes the current flow (`attr_punch_hole()` returns
+  the frame size and the caller zeroes the partial clusters itself, then
+  retries) and the new rule (-EINVAL when the attribute is compressed;
+  sparse files are unchanged). It names no symptom.
+- **1.4 Hidden fix?** Yes. It closes off a path that sends compressed
+  files through the generic iomap write path, which ntfs3 does not
+  support for them elsewhere (details in Phase 2).
 
-### Phase 2 — Diff
+## Phase 2: Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `arch/um/drivers/mconsole_kern.c`. One hunk
-in `mconsole_log()`, with 5 insertions and 3 deletions. |
-| 2.2 Code flow | On the normal request path, the handler now advances
-by the registered command’s length, skips whitespace, and computes the
-remaining length from `req->request.len`. It calls `printk()` only for a
-positive remainder. Every request still receives the empty success
-reply. |
-| 2.3 Mechanism | This is a read beyond the **current payload**. The
-interrupt handler reuses a static request object. The receiver
-terminates the command at its declared length, but the old handler can
-step past that terminator. Its print precision then includes bytes
-counted by `recvfrom()` outside the command text. That suffices to
-explain disclosure of prior request data. |
-| 2.4 Quality and risk | The receiver already bounds the declared length
-and inserts the terminator before dispatch. `skip_spaces()` stops there,
-and the positive-length guard suppresses an empty log write. One
-observable formatting change is that multiple leading separators are
-stripped. The patch introduces no allocation, locking, or wire-format
-change. |
+- **2.1 Scope:** `fs/ntfs3/attrib.c`, +6 lines, one hunk in
+  `attr_punch_hole()`.
+- **2.2 Before and after:**
+  - Before: an unaligned range on a non-resident sparse or compressed
+    attribute returned `E_NTFS_NOTALIGNED` with `*frame_size = mask +
+    1`. `ntfs_fallocate()` then zeroed the head and tail with
+    `iomap_zero_range(..., &ntfs_iomap_ops, ...)` and punched the
+    aligned middle.
+  - After: a compressed attribute returns -EINVAL right away. Sparse
+    attributes behave as before.
+- **2.3 Bug mechanism** (logic error: wrong I/O path for compressed
+  files), all checked in this tree:
+  - `ntfs_aops_cmpr` (`fs/ntfs3/inode.c:2313`) has only `read_folio`,
+    `dirty_folio`, `release_folio` and `invalidate_folio`. It has **no
+    `writepages`**; only `ntfs_aops` has one (inode.c:2305).
+  - `do_writepages()` (`mm/page-writeback.c:2561`) returns 0 when
+    `->writepages` is missing, so the folio stays dirty and nothing is
+    written.
+  - Compressed writes never go through writeback. `ntfs_write_iter`
+    sends them to `ntfs_compress_write()`, which calls
+    `ni_write_frame()` directly (`file.c:1295`, `file.c:1081`). Writable
+    mmap of a compressed file is refused with "mmap(write) compressed
+    not supported" (`file.c:409`).
+  - `ntfs_fallocate` allows a punch when `is_sparsed(ni) ||
+    is_compressed(ni)`. The `NI_FLAG_COMPRESSED_MASK` WARN at
+    `file.c:514` covers only externally (WOF) compressed files, not
+    native NTFS compression.
+  - Result: the zeroed head and tail of the punch exist only in the page
+    cache and never reach disk, yet fallocate returns success. After the
+    inode is evicted or the volume remounted, the old data is back.
+  - In `ntfs_iomap_begin`, a lookup that hits the run cache returns the
+    raw LCN of compressed data clusters. A sub-block zero range then
+    reads raw compressed bytes into a folio and marks it uptodate.
+    Readers can see those bytes, and a later `ntfs_compress_write` in
+    the same frame skips re-reading uptodate folios, so it could
+    compress them and write them to disk.
+  - When the run is not cached, the slow path returns `COMPRESSED_LCN`,
+    which `ntfs_iomap_begin` rejects with -EOPNOTSUPP ("should never be
+    here").
+- **2.4 Fix quality:** the check is a plain early return, before
+  `run_lock` is taken and before any state changes. It cannot deadlock
+  or leak. The only behaviour change is that some calls now get -EINVAL
+  instead of a success that was not real.
 
-[Request parser and terminator](/home/sasha/linux-
-cve/arch/um/drivers/mconsole_user.c:81) · [Request
-structures](/home/sasha/linux-cve/arch/um/drivers/mconsole.h:20) ·
-[`skip_spaces()`](/home/sasha/linux-cve/lib/string_helpers.c:846)
+## Phase 3: Git history
 
-### Phase 3 — Git history
+- **3.1 Blame:** the unaligned-handling block in `attr_punch_hole` dates
+  from `be71b5cba2e64` (2021, the original ntfs3). The iomap zeroing in
+  the punch path comes from `099ef9ab9203d` ("fs/ntfs3: implement iomap-
+  based file operations"), which is in v7.0 and therefore in this tree.
+  Before that conversion `ntfs_aops_cmpr` had no `writepages` either.
+- **3.2 Fixes: tag:** none to follow.
+- **3.3 Series:** patch 10/11 of "[PATCH 00/11] Bugfix and refactoring".
+  The cover letter lists patch 11 as the main fix and says patch 10
+  "rejects unaligned hole punching on compressed attributes". Patch 10
+  does not depend on any other patch in the series.
+- **3.4 Author:** the ntfs3 maintainer.
+- **3.5 Dependencies:** none. `is_attr_compressed()` exists in this tree
+  (`ntfs.h:422`). `git apply --check` succeeds with a -10 line offset.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and introduction | Local blame places both faulty
-calculations at `1da177e4c3f4`, the Linux 2.6.12-rc2 Git import. The
-historical repository identifies the actual mainline introduction as
-`1cded5514cb5`. The handler is absent in v2.6.9-rc1 and present in
-v2.6.9-rc2. The first final release containing it was v2.6.9. |
-| 3.2 `Fixes:` target | The submitted email names `1da177e4c3f4
-("Linux-2.6.12-rc2")`. I confirmed it is an ancestor of local `HEAD` and
-contains the faulty handler and matching parser. Later commit
-`ae2587e41254` added `KERN_WARNING` to the print and retained both
-calculations. |
-| 3.3 File history | The preceding upstream change `5bde583d13ef` bounds
-version-string formatting in the adjacent `mconsole_version()`. Local
-history also includes `1a3a6a2a035b`, which fixes stop/go handling.
-Neither supplies a dependency for this patch. |
-| 3.4 Author | The path-limited author search through the candidate
-found this as Shengzhuo Wei’s only `arch/um` commit in that history.
-Local `MAINTAINERS` lists Johannes Berg, the committer and second
-signatory, as a UML maintainer. |
-| 3.5 Dependencies | The command descriptor, declared payload length,
-and whitespace helper all exist in v7.3.6. The clean application and
-object build verify that the patch stands alone. |
+## Phase 4: Mailing list
 
-[Historical introduction](https://git.kernel.org/pub/scm/linux/kernel/gi
-t/tglx/history.git/commit/?id=1cded5514cb55603df3e512ccf0ee1a998f6c8b1)
-· [Original submission](https://lore.kernel.org/all/20260425-mconsole-
-oob-read-leak-v1-1-7d46e5892c5c@cherr.cc/) · [UML
-maintainers](/home/sasha/linux-cve/MAINTAINERS:28498)
+- **4.1** `b4 dig` found
+  `20261009171704.11379-11-almaz.alexandrovich@paragon-software.com`.
+  The saved mbox has no replies, so no review, objections or stable
+  nomination. Only one revision was found.
+- **4.2** Sent to ntfs3@lists.linux.dev, with Cc to linux-kernel and
+  linux-fsdevel.
+- **4.3** No bug report exists.
+- **4.4** No other patch in the series is needed.
+- **4.5** A `lei` search found no stable-list discussion. The search
+  matched loosely, so this is only a weak negative.
 
-### Phase 4 — Mailing lists
+## Phase 5: Code semantics
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the April 25 submission
-by patch ID. `b4 dig -a` found v1. A separate archive search found a
-June 16 resend with the same patch ID. Each retrieved thread contained
-only its submission. Neither thread recorded an objection, requested
-change, independent test, or stable nomination. |
-| 4.2 Recipients | `b4 dig -w` and the email headers identify all three
-listed UML maintainers as recipients: Richard Weinberger, Anton Ivanov,
-and Johannes Berg. The author copied `linux-um` and `linux-kernel`. Berg
-signed the commit. No `Reviewed-by:` or `Tested-by:` trailer appears. |
-| 4.3 Bug report | The commit’s link leads to the author’s patch. I
-found no independent incident report, sanitizer report, or affected-user
-count. An older report with a similar subject concerned delayed log
-output due to newline handling. |
-| 4.4 Series | Both submissions contain one patch. The resend carries
-the same code as the committed version. |
-| 4.5 Stable discussion | Public-inbox searches of `stable` for
-`mconsole_log` and for `mconsole` with `stale data` returned no matches.
-I found no stable-specific objection or nomination in those searches. |
+- **5.1** One function changes: `attr_punch_hole()`.
+- **5.2** It is called only from `ntfs_fallocate()`, at file.c:539 (with
+  `frame_size`) and file.c:569 (aligned range, `NULL`). The second call
+  is not affected.
+- **5.3** The functions that matter are `iomap_zero_range`,
+  `ntfs_iomap_begin`, `attr_data_get_block` and `do_writepages`.
+- **5.4 Reachability:** `fallocate(FALLOC_FL_PUNCH_HOLE)` with an
+  unaligned range on a natively compressed ntfs3 file. Any user with
+  write access to such a file can trigger it.
+- **5.5 Same pattern elsewhere:** ntfs3 already refuses page-cache
+  writes for compressed files (mmap write, `ntfs_compress_write`). This
+  change makes the punch path follow the same rule.
 
-[April submission](https://lore.kernel.org/all/20260425-mconsole-oob-
-read-leak-v1-1-7d46e5892c5c@cherr.cc/) · [June
-resend](https://lore.kernel.org/all/20260616-mconsole-oob-read-
-leak-v1-1-528d711f63fb@cherr.cc/) · [Earlier newline
-report](https://lore.kernel.org/all/401AC241.1080205@darkman.de/)
+## Phase 6: This tree
 
-### Phase 5 — Code semantics
+- **6.1** This is v7.3.6. The code the patch touches is identical here,
+  and the iomap punch path has been present since v7.0.
+- **6.2** The patch applies cleanly at a -10 line offset.
+- **6.3** No related fix is in v7.3..v7.3.6. Upstream has no follow-up
+  or revert of `c9d3f5031aa9` up to v7.4-rc5.
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `mconsole_log()` is the only modified
-function. |
-| 5.2 Callers | The command table registers `log` as `MCONSOLE_INTR`.
-`mconsole_interrupt()` normally dispatches it directly. The command loop
-in `mconsole_stop()` can also dispatch it while UML is stopped. |
-| 5.3 Callees | The patched handler uses `strlen()`, `skip_spaces()`,
-conditional `printk()`, and `mconsole_reply()`. The kernel string
-formatter stops at NUL or at the supplied precision. |
-| 5.4 Reachability | `mconsole_init()` creates a host Unix-domain
-datagram socket and registers its read interrupt.
-`mconsole_get_request()` receives and parses the command, then dispatch
-reaches the log handler. This establishes reachability from a host-side
-management client with socket access. |
-| 5.5 Similar code | Nearby `mconsole_proc()`, `mconsole_config()`, and
-`mconsole_sysrq()` already skip the command name and then whitespace.
-The log handler was the occurrence using `req->len` for the print bound
-in this file. |
+## Phase 7: Subsystem
 
-[Command table](/home/sasha/linux-
-cve/arch/um/drivers/mconsole_user.c:15) · [Interrupt
-dispatch](/home/sasha/linux-cve/arch/um/drivers/mconsole_kern.c:78) ·
-[Stopped-state dispatch](/home/sasha/linux-
-cve/arch/um/drivers/mconsole_kern.c:225) · [Socket
-initialization](/home/sasha/linux-
-cve/arch/um/drivers/mconsole_kern.c:718) · [String
-formatter](/home/sasha/linux-cve/lib/vsprintf.c:641)
+- **7.1** fs/ntfs3, a specific filesystem, rated IMPORTANT. Volumes
+  shared with Windows often use NTFS compression.
+- **7.2** ntfs3 is actively developed, with many fixes in v7.3.y.
 
-### Phase 6 — Local applicability
+## Phase 8: Impact and risk
 
-| Step | Record: |
-|---|---|
-| 6.1 Affected checkout | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The Makefile independently reports 7.3.6. The checked-
-out handler contains both the fixed four-byte skip and the raw receive-
-length calculation. |
-| 6.2 Backport difficulty | `git apply --check --verbose` accepted the
-upstream diff without adjustment. The patched local
-`arch/um/drivers/mconsole_kern.o` compiled with `ARCH=um` and
-`CONFIG_MCONSOLE=y`. |
-| 6.3 Equivalent local fix | The local handler and parser still
-implement the faulty path. Focused file-history and subject searches
-found no equivalent correction. The reviewed source files match `HEAD`.
-|
+- **8.1 Who is affected:** ntfs3 users who punch holes in natively
+  compressed files.
+- **8.2 Trigger:** an unprivileged fallocate punch that is not aligned
+  to the compression frame (usually 64K). A 4K-aligned punch is enough.
+- **8.3 Severity:** HIGH for the affected users. The punched data is not
+  persistently removed despite a success return, raw compressed bytes
+  can show up in the page cache, and a later write to the same frame
+  could put that garbage on disk.
+- **8.4 Risk-benefit:** six lines, early return, low risk. The benefit
+  is moderate (a niche case, but a data-integrity one). The change to
+  -EINVAL is visible to applications, but the success it replaces was
+  false.
 
-### Phase 7 — Subsystem context
+## Phase 9: Decision
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** by the supplied classification. This
-is the architecture-specific UML management console. `CONFIG_MCONSOLE`
-depends on `PROC_FS` and defaults on when available. |
-| 7.2 Activity | The last 20 `arch/um` changes include scheduler-
-behavior, host-build, and driver fixes. The subsystem is maintained,
-while blame shows that these particular length calculations are
-longstanding. |
+**For:**
+- Stops a path that reports success while leaving the data on disk.
+- Stops a path that can put raw compressed bytes in the page cache and
+  possibly on disk.
+- Tiny and self-contained, written by the maintainer, applies cleanly,
+  no upstream follow-up needed.
 
-[UML configuration](/home/sasha/linux-cve/arch/um/Kconfig:195) ·
-[Management-console documentation](/home/sasha/linux-
-cve/Documentation/virt/uml/user_mode_linux_howto_v2.rst:713)
+**Against:**
+- The commit message claims no bug, there is no report, and no one
+  reviewed it on the list.
+- It is a user-visible change from success to -EINVAL.
+- The corruption analysis is from code reading, not a runtime test.
 
-### Phase 8 — Impact and risk
+**Stable rules:**
+1. Obviously correct: PASS (an early return before any state changes).
+2. Fixes a real bug: PASS from code analysis (not reproduced at
+   runtime).
+3. Important: PASS, a data-integrity problem on a filesystem.
+4. Small: PASS (+6 lines).
+5. No new feature: PASS (it removes a broken case).
+6. Applies here: PASS.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | UML instances with a working management console. The
-exposed destination is that instance’s kernel log. |
-| 8.2 Trigger and privilege | An argument-free log command reaches the
-faulty path. Disclosure depends on residual request bytes. There is no
-timing race. A non-root host user can operate UML and can reach this
-interface when socket permissions allow. Deployment permissions and
-trigger frequency are unverified. |
-| 8.3 Severity | **CRITICAL under the supplied information-disclosure
-rubric**, with exposure limited by management-socket access and
-visibility of the UML log. The verified consequence is disclosure of
-previous command data. The client receives an empty acknowledgment. |
-| 8.4 Trade-off | **High benefit for affected instances, low regression
-risk.** The patch removes a confidentiality failure with a single-
-handler change. The main compatibility consideration is whitespace
-handling, which the focused tests exercised. |
+No exception category applies.
 
-[Host socket creation](/home/sasha/linux-cve/arch/um/os-
-Linux/file.c:542) · [Unix socket permission check](/home/sasha/linux-
-cve/net/unix/af_unix.c:1225)
+## Verification
 
-### Phase 9 — Synthesis
-
-**9.1 Record:** The case for backporting rests on a reachable disclosure
-in the local code, a self-contained upstream fix, clean application, a
-successful UML object build, and passing handler tests. The
-considerations against are limited to the scope of affected deployments
-and the change in leading-whitespace treatment. A full booted-UML test,
-production incidence, and independent third-party testing remain
-unverified.
-
-**9.2 Record:** I applied the six requested criteria against the
-checkout’s [stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8).
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Parser and handler bounds agree.
-The patched object built, and seven isolated handler tests passed. |
-| Fixes a real user-affecting bug | PASS | The reachable local handler
-can print data left by an earlier management request. |
-| Important issue | PASS | Prior command contents can enter the UML
-kernel log. |
-| Small and contained | PASS | One function, one file, +5/−3. |
-| No new feature or API | PASS | The existing command, request format,
-and reply format are retained. |
-| Applies to this tree | PASS | The exact upstream diff passed the
-applicability check and compiled against v7.3.6. |
-
-**9.3 Record:** No exception category is needed. The ordinary security-
-fix criterion applies.
-
-**9.4 Record:** Backport the upstream change as written to this
-checkout.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the commit with a path-limited subject search. `git show`
-verified its author, committer, message, and three trailers. |
-| 2 | Inspected the patch, `--numstat`, request structures, receive
-path, `skip_spaces()`, and formatter. These established the +5/−3 scope
-and the distinction between datagram length and payload length. |
-| 3 | Ran line-limited blame, inspected the import and later formatting
-change, and confirmed import ancestry. Compared historical tagged
-sources around v2.6.9 and inspected the introducing diff. Checked file
-history, author history, adjacent changes, and `MAINTAINERS`. An initial
-historical-log endpoint denied access, so I verified the introduction
-through kernel.org’s historical repository. |
-| 4 | Ran `b4 dig` in default, `-a`, and `-w` modes. Read both thread
-mailboxes and matched the resend’s patch ID to
-`369bd243d666682d280b37e2814b35125a2f8f7a`. Direct browser and archive
-GET searches failed. Public-inbox POST searches recovered both
-submissions and returned no stable-list matches. |
-| 5 | Semcode was unavailable. Scoped `git grep`, source reads, and the
-UML documentation verified the command table, both dispatch paths,
-socket registration, callees, and neighboring handlers. |
-| 6 | Verified checkout identity with Git and the Makefile. Initial
-sandbox startup failed because `/tmp` had exhausted its inodes. The
-checks succeeded on retry. `git apply --check` passed. Kbuild initially
-rejected the preconfigured source directory, then compiled the patched
-object from an isolated source layout. |
-| 7 | Inspected UML Kconfig, its driver Makefile, the maintainer entry,
-and the last 20 path-limited subsystem commits. |
-| 8 | Checked socket creation and write-permission enforcement. Seven
-tests of the patched handler covered empty, whitespace-only, ordinary,
-prefix-adjacent, and maximum-length inputs. They checked print
-precision, text, and acknowledgment using stand-ins for `printk()` and
-the reply function. |
-| 9 | Compared the findings with the local stable rules and confirmed
-the reviewed source files match `HEAD`. The recommendation relies on
-source inspection, the object build, and isolated tests. No booted-guest
-result or production incident count is claimed. |
+- [Phase 1] `git show c9d3f5031aa9`: only the author's SoB; dated Oct
+  2026; in origin/master before v7.4-rc5.
+- [Phase 2] Read `attr_punch_hole` (attrib.c:2323-2389), the
+  `ntfs_fallocate` punch path (file.c:469-575), and
+  `ntfs_iomap_begin`/`_end`/`put_folio` (inode.c:940-1162).
+- [Phase 2] Confirmed `ntfs_aops_cmpr` has no `writepages`
+  (inode.c:2313-2318) and that only `ntfs_aops` sets `.writepages`
+  (inode.c:2305).
+- [Phase 2] Confirmed `do_writepages` returns 0 without `->writepages`
+  (mm/page-writeback.c:2561-2565).
+- [Phase 2] Confirmed compressed writes use `ntfs_compress_write` and
+  `ni_write_frame` (file.c:1295, 987-1100), and that writable mmap is
+  refused for compressed files (file.c:409-414).
+- [Phase 2] Confirmed the fast path in `attr_data_get_block` returns
+  cached LCNs without checking for compression, and the slow path
+  returns `COMPRESSED_LCN` (attrib.c:963-971, 1107-1115).
+- [Phase 3] `git blame`: the unaligned branch is from `be71b5cba2e6`
+  (2021); the iomap zeroing in the punch path is from `099ef9ab9203d`
+  (in v7.0 and v7.1).
+- [Phase 3] `git log v7.3..v7.3.6 -- fs/ntfs3`: no related fix present.
+- [Phase 3] `git log c9d3f5031aa9..origin/master -- fs/ntfs3`: no revert
+  or follow-up.
+- [Phase 4] `b4 dig -c`: found patch 10/11; saved the mbox; no replies;
+  the cover letter describes patch 10 as rejecting unaligned compressed
+  punches.
+- [Phase 4] `lei` search: no stable-list discussion found (the query
+  matched loosely).
+- [Phase 6] `git describe HEAD` = v7.3.6; `git apply --check` succeeds
+  (Hunk #1 at 2376, offset -10).
+- UNVERIFIED: I did not run the pre-patch behaviour in a VM. The claims
+  that the punch data is not persisted and that raw compressed bytes
+  reach the page cache come from code reading only.
 
 **YES**
 
- arch/um/drivers/mconsole_kern.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ fs/ntfs3/attrib.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/arch/um/drivers/mconsole_kern.c b/arch/um/drivers/mconsole_kern.c
-index 18d0ec15557c9..f01b7d8a07bca 100644
---- a/arch/um/drivers/mconsole_kern.c
-+++ b/arch/um/drivers/mconsole_kern.c
-@@ -117,10 +117,12 @@ void mconsole_log(struct mc_request *req)
- 	int len;
- 	char *ptr = req->request.data;
+diff --git a/fs/ntfs3/attrib.c b/fs/ntfs3/attrib.c
+index 73ccb4816e691..03f1a68abb6c9 100644
+--- a/fs/ntfs3/attrib.c
++++ b/fs/ntfs3/attrib.c
+@@ -2383,6 +2383,12 @@ int attr_punch_hole(struct ntfs_inode *ni, u64 vbo, u64 bytes, u32 *frame_size)
  
--	ptr += strlen("log ");
-+	ptr += strlen(req->cmd->command);
-+	ptr = skip_spaces(ptr);
- 
--	len = req->len - (ptr - req->request.data);
--	printk(KERN_WARNING "%.*s", len, ptr);
-+	len = req->request.len - (ptr - req->request.data);
-+	if (len > 0)
-+		printk(KERN_WARNING "%.*s", len, ptr);
- 	mconsole_reply(req, "", 0, 0);
- }
- 
+ 	if ((vbo | bytes) & mask) {
+ 		/* We have to zero a range(s). */
++		if (is_attr_compressed(attr_b)) {
++			/* Compressed file punch must be frame aligned. */
++			return -EINVAL;
++		}
++
++		/* Sparse files can be punched. */
+ 		if (!frame_size) {
+ 			/* Caller insists range is aligned. */
+ 			return -EINVAL;
 -- 
 2.53.0
 
