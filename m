@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869685;
-	b=gLa3YSjCjvCf0lw2XqkpkecJQoJVIIjT7nHbBCISg2nxHNWvTij0tfqBY0lsZtdHMC8c
-	 NeBY3JTcioZn9UpTZJW7u9R5kazfErKSUihzj361OfE94l4gZRN6fF+514sk4cbrLQka5
-	 0krCAmNrv++0Vuyz30EvaPHtZAWBkVR+1p+IxWeZhksfOuhlWzel3EIbSpIU2XRS9elzx
-	 VKvSWlWe2HVgFd3pUw8soBMgW7RrVHHd5nhsrdh3UlhCjrI5n1uSjRC/XxCedlzbCsUxK
-	 V1FyNRDimDam/+clxKttRRk/EHuY2MbrwbbB5pADmt5bqydPwKz5BiL94gebTo/Nvnw==
+	t=1797869688;
+	b=aBsFG7ml4uJO24m5rG69VOGG5KQ7Sgk8VNwwhb5QPWPtp48h1Xh3v7HlNLCgqr+agFW4
+	 a52bKGJwNZgVIsZ0Svk9UDwqBfbj3alEZEalOiQ4yupOiNNpUgDeixKxMm/MXaSF9CfXA
+	 4Nibx+1iwXHul3ayK9yDWDDmj0uKa7AeEgUdAq3JbO574kCL5hPFuRwxGAJsOeTScHENY
+	 EzpzkL6hFXqCQly6DmRssKWdy5g8DD/HZF3IHmFMtEBndWXOYd2HeYD2FRm3u3q5OludV
+	 vhZBeGmrv9Bvg+dj+CZPyRhUmFgrbI6ZrDQC0KeNwC9WaNlqsgAAxxbTtQd003/nM1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869685;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869688;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ihmQm5HxuwPkIklHHVmZLYYpGbXoRXJktetpa1G0R4Q=;
-	b=zt1eTLNu7FnKtg6/C9Ac/oMsPKodDDu7qLvqh8jhDCNHaWSZNPkxiH8jmlTjtkwUJgJL
-	 +Ohu4SXb+EVn66WFsLqiwCzinB1c/iDVW/mGmB/1zPHhGeIEurC/HCaHKVhoXzx6aXlHs
-	 Hl9FAL6oaaaC4cYaT+DRo/mml20etD//6Zk4m97lGG/yGtgqT46EfDrXJSTYG4CZSYdgl
-	 tMJcVh4CmMA94WnnLkyFvmjsbACswEtZS5GQ4Tn6+mjkJPt1YJ2Eu9IqlPCl8XkaMDkUr
-	 V6Cs0oh9XhuhnNZ8OlJmnJOW16zkCUb/7wK89v9fjsKMBV37kAsWjGrjI7pk9ZrNP/Q==
+	bh=tDdTZ9mZw5WF4yXlwaV+6q1IH+0AoE3nwZCKfEvMjcs=;
+	b=oL0dTc+HEd+ERVBOl+keY9HV1BtGoQvU4FqbVPbZi8/aIITlmsl21i0UgQGxrUnmWt0m
+	 Coos/VXZ9RYZ6OjivgOMw6ONWBL0w5c2z11Zz9LWjKmWZjwlSPASEVH/0MDp1QeaIdSuI
+	 syctJ3hhEbGkAWUhFQ68P3aC21xnXfgZL/d2XPp/FGr9NKFHTuZf2M1Y3ysULYjWQFq4H
+	 VD7g606px0YB46A84FjbkxB/4di8sdxV4JKVp7KNdp4eotqzZMptL39+QzhtfBsnEPOu0
+	 E3iELr3IkVWhrrqPWqOD5ecZgHHkYQbLul956HQHxh9jNoR5c61AWs4Pwruu+ANAL0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k0zdwVJA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="QI/fTjBw";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B71E606A31A;
-	Mon, 21 Dec 2026 16:14:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0E01606A31A;
+	Mon, 21 Dec 2026 16:14:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k0zdwVJA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDCF51F000D9;
-	Mon, 21 Dec 2026 16:14:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QI/fTjBw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C2581F000D9;
+	Mon, 21 Dec 2026 16:14:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869685;
-	bh=ihmQm5HxuwPkIklHHVmZLYYpGbXoRXJktetpa1G0R4Q=;
+	s=korg; t=1797869687;
+	bh=tDdTZ9mZw5WF4yXlwaV+6q1IH+0AoE3nwZCKfEvMjcs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k0zdwVJAUvCf5NOJC8IrY7fkza0x5zgYcsx1Z96jyPLvHkaKjdr65T1vyb7ccCbSW
-	 Akg0V0y6fllDLAlweONd4TORkBhALDAdX2Cu7331+FOMqk5Y+jlcg7LLA3oIgd3ywc
-	 /jL8i6dRqKqSQB6to+3LYhgpiVeqkl/S1gHUlrE4=
+	b=QI/fTjBwJAIZVmNsY46aImGfsxfw8RFMHF86GAYqsSN5AWhafxcxz4mGnXL3fydMu
+	 lijwFJcCiygjoPFFLP/Sdp6aMQXllh/UKGAnXhPgxi4M1VuZs7PyA8M4xNbFK7ydwd
+	 csa81zgwdd3glsz9EtM4sMyJFOvCTv/nM731aLgo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Rosen Penev <rosenp@gmail.com>,
+	Stefan Ghetu <stefan.ghetu@nxp.com>,
+	Frank Li <Frank.Li@nxp.com>,
 	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 6.18 136/336] watchdog: booke_wdt: wait for the other CPUs to update the watchdog
-Date: Mon, 21 Dec 2026 16:51:17 +0100
-Message-ID: <20261221155106.498949332@linuxfoundation.org>
+Subject: [PATCH 6.18 137/336] watchdog: imx2_wdt: Request the pretimeout IRQ after setting driver data
+Date: Mon, 21 Dec 2026 16:51:18 +0100
+Message-ID: <20261221155106.522248383@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -67,67 +68,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Stefan Ghetu <stefan.ghetu@nxp.com>
 
-commit 1e8695a6f621a287927d96c57d7a3d5677c7138b upstream.
+commit f20a44ba54b56cdf0434d95a66eae51f9d33ffc1 upstream.
 
-The driver sets up, pings and stops the watchdog on all CPUs with
-on_each_cpu(), but does not wait for the other CPUs. When the module is
-unloaded, it can be freed while another CPU has yet to run the function
-that stops the watchdog there, and start, stop and timeout changes can
-return before every CPU has them.
+The pretimeout interrupt is requested before the watchdog clock is
+enabled and before watchdog_set_drvdata() is called. If the interrupt
+is already pending when it is requested, for example because the
+bootloader enabled the pretimeout interrupt, imx2_wdt_isr() runs with
+a NULL driver data pointer and dereferences it.
 
-All callers can sleep, so wait for all CPUs.
+Request the interrupt at the end of probe, once the clock is enabled
+and the driver data is set. This also means the interrupt is freed
+before the clock is disabled when the devres actions are released.
 
-Fixes: f172ddc61ad7 ("[WATCHDOG] Fix booke_wdt.c on MPC85xx SMP system's")
-Fixes: fbdd7144cead ("powerpc/watchdog: Allow the Book-E driver to be compiled as a module")
-Fixes: 6ae98ed186cb ("watchdog: Propagate Book E WDT period changes to all cores")
-Cc: stable@vger.kernel.org
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Link: https://patch.msgid.link/20261212233710.415874-5-rosenp@gmail.com
+Fixes: 39487f6688a5 ("watchdog: imx2_wdt: add pretimeout function support")
+Cc: stable@vger.kernel.org # 142eabff7909: watchdog: imx2_wdt: Use dev_err_probe() for the clock lookup
+Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Link: https://patch.msgid.link/20261215125024.2253228-3-stefan.ghetu@nxp.com
+[groeck: Resolved conflict against commit 0161945c64b0]
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/watchdog/booke_wdt.c |    8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/watchdog/imx2_wdt.c |   17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
---- a/drivers/watchdog/booke_wdt.c
-+++ b/drivers/watchdog/booke_wdt.c
-@@ -127,7 +127,7 @@ static void __booke_wdt_set(void *data)
+--- a/drivers/watchdog/imx2_wdt.c
++++ b/drivers/watchdog/imx2_wdt.c
+@@ -335,13 +335,6 @@ static int __init imx2_wdt_probe(struct
+ 	wdev->no_ping = !of_device_is_compatible(dev->of_node, "fsl,imx7d-wdt");
+ 	platform_set_drvdata(pdev, wdog);
+ 	watchdog_set_drvdata(wdog, wdev);
+-
+-	ret = platform_get_irq(pdev, 0);
+-	if (ret > 0)
+-		if (!devm_request_irq(dev, ret, imx2_wdt_isr, 0,
+-				      dev_name(dev), wdog))
+-			wdog->info = &imx2_wdt_pretimeout_info;
+-
+ 	watchdog_set_nowayout(wdog, nowayout);
+ 	watchdog_set_restart_priority(wdog, 128);
+ 	watchdog_init_timeout(wdog, timeout, dev);
+@@ -360,6 +353,16 @@ static int __init imx2_wdt_probe(struct
+ 	 */
+ 	regmap_write(wdev->regmap, IMX2_WDT_WMCR, 0);
  
- static void booke_wdt_set(void *data)
- {
--	on_each_cpu(__booke_wdt_set, data, 0);
-+	on_each_cpu(__booke_wdt_set, data, 1);
++	/*
++	 * Request the pretimeout interrupt only after the clock is enabled and
++	 * the driver data is set, as the interrupt may already be pending.
++	 */
++	ret = platform_get_irq(pdev, 0);
++	if (ret > 0)
++		if (!devm_request_irq(dev, ret, imx2_wdt_isr, 0,
++				      dev_name(dev), wdog))
++			wdog->info = &imx2_wdt_pretimeout_info;
++
+ 	return devm_watchdog_register_device(dev, wdog);
  }
  
- static void __booke_wdt_ping(void *data)
-@@ -137,7 +137,7 @@ static void __booke_wdt_ping(void *data)
- 
- static int booke_wdt_ping(struct watchdog_device *wdog)
- {
--	on_each_cpu(__booke_wdt_ping, NULL, 0);
-+	on_each_cpu(__booke_wdt_ping, NULL, 1);
- 
- 	return 0;
- }
-@@ -179,7 +179,7 @@ static void __booke_wdt_disable(void *da
- 
- static int booke_wdt_start(struct watchdog_device *wdog)
- {
--	on_each_cpu(__booke_wdt_enable, wdog, 0);
-+	on_each_cpu(__booke_wdt_enable, wdog, 1);
- 	pr_debug("watchdog enabled (timeout = %u sec)\n", wdog->timeout);
- 
- 	return 0;
-@@ -199,7 +199,7 @@ static int booke_wdt_stop(struct watchdo
- 		return 0;
- 	}
- 
--	on_each_cpu(__booke_wdt_disable, NULL, 0);
-+	on_each_cpu(__booke_wdt_disable, NULL, 1);
- 	pr_debug("watchdog disabled\n");
- 
- 	return 0;
 
 
