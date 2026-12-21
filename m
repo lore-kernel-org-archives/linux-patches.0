@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874718;
-	b=0I+igyPcL7PR9w8VvLkMdotmMaOUPZczfIsWtv68GXpSB7t2CQHxK8oSxHzEyU93xrOZ
-	 lJ/UQFpfemiV3OBHUdqG1TZhIBGPkR27VilwBRVxKU80EGP5Wb8GxsM6qi8bdT39yqhY6
-	 zz4MIg1BKeiBmNO/cKoXhZl2cGxzCOufepddaOlPJndmoFeY/Cc7cSoRPc2t+cKwUWfb3
-	 Q8p+rN7lk+GyASnhWvIvqdz8ziFZBcVNPpgyh6qSAsJhm+p/q7YgREShmi0lJvIOpnpZu
-	 lQbZlL7/gNipBzkHzTtpWFIabjjaHubpmSpyfe6709HQ8dZs4YB7o+ggdwL/2sX3h+g==
+	t=1797874720;
+	b=cN/9PRGstd6OPfDhDGAbMHJpmDhEBg1tfNDb7GwZKFH1RYYQ2N82vrG+vsJmQEQzoCRW
+	 IkeG4oVPJ8YHQE8J7LiYCxhW93uKGATO6YBmim7lQuPUcuBoSCs7rLnmm3XhEWKyyqw4V
+	 BAFyb8oR8CxJp3cdjDZg07eELJxM866YwGOZbyP35ICHQp2/KFZDooKL6YdH7Wn7swriF
+	 9zIXjdASIGBD9fMXDWXXulR/+D0JpCQEhs2pmlsL6kzGnaVt/LEBMHtSrLOLzBnbWYQCT
+	 Ts5LJ12KesaizdK0wJestd0PthcThNHir/aUtR+9YGbGQ+C3uPBrE3KqN+GbwVWhGGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874718;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874720;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=xJ4t+A6Mj52+nmSjKegCUIxjskZ7N9lz0xOmt4AR4jM=;
-	b=FtJy/isuVjnfaIHT1VOI6tSG3erwjfZRHsVRRaFt3oKTZWEW4HWvVC770oqAq/NOzMRl
-	 Y0U1OacbspRYvm4kQx39TFhptOyt63GF9t+bI5y4eUCCSWj7HLz8z4p5TzxOR07xqhuUj
-	 hTmBv1Am1tuuzlZEToBL8YCJLijxIJZ4n/ED2avCjoZGI5ekFbWT2usSsaNJPwdlLD4vD
-	 CEMAE19sb1p/xQTBDrymstvqAE8vV8G92ZJXwCuYHF/Ho4U5yXSFK1DfUVeHYY0+5AW2C
-	 +8OGuICiQEpb2R14xDEWx8s9rpqP7ad375W2N6AoTKbB7wWYoB56hYj34iu/5iW4V8g==
+	bh=E3a8c04f7XdCg77dZmHLRzlksxb0qQhT5WeMx7OCdvU=;
+	b=DySWYZ+IQ5C3/aariLU7EQKW9c/uloTUa596ZmNXBpvbvkDyoU+9PYuNoaE3tJT5yc8+
+	 /2I5W0xBkmE+Aid3pEvXKL4Xfr6dLgFS37ZX6Yd/BIeOFXg83LQ0xJVS5f4OeZW5asAbd
+	 qxt0DSjt/bKgw9CtnthZVRjlz5Yg+0AGGpcCf9L1C5gGrAm/LpouHVAdaa7cqCRW/h9mS
+	 HLOtaASLDBvO8uaJfCCSTSEkcvHpgk7VrIRFpPkbCe6+37oJBnRT1LTZSK+2eRUx0NBGZ
+	 lQq1Zok5aVqg3yijJmHLKSHmooGrq3a8SxQZHxmjlv7T9A/QdDGL4LjCEOvc30GQ00Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Be13H8xT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZbWP6oRd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40C8B6081BA1;
-	Mon, 21 Dec 2026 17:38:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 273B56081BB3;
+	Mon, 21 Dec 2026 17:38:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Be13H8xT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EFD81F000D9;
-	Mon, 21 Dec 2026 17:38:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZbWP6oRd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F00E11F00AC4;
+	Mon, 21 Dec 2026 17:38:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874718;
-	bh=xJ4t+A6Mj52+nmSjKegCUIxjskZ7N9lz0xOmt4AR4jM=;
+	s=k20260515; t=1797874720;
+	bh=E3a8c04f7XdCg77dZmHLRzlksxb0qQhT5WeMx7OCdvU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Be13H8xTBIIVRiXfP4QWSgCQXRBTLkLtBj0gQ/pR3LAL1Jq2wqG0nzFdheg9IywJL
-	 XZwaWmRhuU5j2kr/s3k+/T4lJDGILuhTxr4oIlk73pQk/DZ5nRucRTZEOp7Ckc7M23
-	 j6W95Q3rfGVrilIXmwaMFDabfk9mzwK1+S3jaou9vP4SzK1HTHJ5FmPsmDXwXuQkJN
-	 lza629UgGcXHuEF1ClzYbfaeeni6BJciIoYdQ/uKB4hlzQ15xZRAygvKi671YJoj0l
-	 n75cHMjzpvBl/Ac967Gqi0f/k/BZgYkbilYLDVG54DMFNtMGlkoW8S3jCnPU/gjWga
-	 U2wNBDXOZd66Q==
+	b=ZbWP6oRdi2zTnoK2b6I8emcq/fMv/S3Al8CDGYuP+cTsNZtfznjshXuNyzrJG5LHN
+	 jv9NuwAYtaJHkwqemKPvxAnjYx7gKJyoXns3n/MvlhuaAnMMmArDAIDManp0KgkEYt
+	 tb76Vy/m5mS+NvJuh3r5tsWs5BgIxtRcR6MA4znZAy+cqd7iGX01DALD025x4pAnO/
+	 i0gKKcghXAlNPaHjXIUhJsdkT99sGQZPJ9OUE7/8YEhqrEzwM4pyWsGaNjCaBGBO07
+	 9H2bYNQx4l5JHGKRg+GGnEgOtHluYKbFqXWLh/pS6aZZ0fTg5JqLT2LN+HPsrBAesE
+	 YtTCLQS2OMYZQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Filipe Manana <fdmanana@suse.com>,
-	Qu Wenruo <wqu@suse.com>,
-	David Sterba <dsterba@suse.com>,
+Cc: Alban Bedel <alban.bedel@lht.dlh.de>,
+	Mika Westerberg <westeri@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	clm@fb.com,
-	josef@toxicpanda.com,
-	linux-btrfs@vger.kernel.org,
+	linus.walleij@linaro.org,
+	brgl@bgdev.pl,
+	linux-gpio@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] btrfs: qgroup: abort transaction on failure to add qgroup relation
-Date: Mon, 21 Dec 2026 12:02:17 -0500
-Message-ID: <20261221171316.1184659-822-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] gpiolib: acpi: Fix GPIO lookup using relative path
+Date: Mon, 21 Dec 2026 12:02:18 -0500
+Message-ID: <20261221171316.1184659-823-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,297 +72,234 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Filipe Manana <fdmanana@suse.com>
+From: Alban Bedel <alban.bedel@lht.dlh.de>
 
-[ Upstream commit ba35b470084d97d729da87e6d2a1e55571a9aada ]
+[ Upstream commit 3fd4bf93d586cb07304cdcb5e8b3c51ac1d8284f ]
 
-When adding a qgroup relation, if we fail to add the relation item from
-"dst" to "src", we attempt to delete the relation item from "src" to "dst"
-that we added just before, however we ignore the deletion result and if we
-failed to delete we leave an inconsistency in the quota root. So check the
-result of the deletion and if it fails, abort the transaction to avoid
-persisting an inconsistent state.
+ACPI allow to use relative path in resources, pass the device handle
+to acpi_get_gpiod() to allow resolving such path.
 
-Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
-Reviewed-by: David Sterba <dsterba@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Alban Bedel <alban.bedel@lht.dlh.de>
+Acked-by: Mika Westerberg <westeri@kernel.org>
+Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# btrfs: qgroup: abort transaction on failure to add qgroup relation
-(upstream ba35b470084d9, in v7.4-rc1)
+The answer is **YES** for this tree (v7.3.6). The patch is a 6-line fix
+that lets firmware with relative GPIO controller paths work, and it
+leaves absolute-path lookups exactly as they were.
 
-**Local tree:** v7.3.6 (`git describe HEAD`; Makefile shows 7.3.6).
+## What the commit fixes
 
-**Short answer:** this should go into 7.3.y. It is a 5-line, reviewed
-change to a rarely reached error path. Without it, a half-written qgroup
-relation can be committed to disk, and after the next mount the quota
-numbers are silently wrong. It applies cleanly and has no prerequisites.
+For each GpioIo/GpioInt resource, `acpi_get_gpiod()` resolves the GPIO
+controller path from the resource with `acpi_get_handle(NULL, path,
+...)`. ACPICA rejects a relative path when the parent is NULL; its own
+comment says "Relative path with null prefix is disallowed" and it
+returns `AE_BAD_PARAMETER`. So a resource naming its controller as
+`"^GP01"` or `"GPO0"` always fails with `-ENODEV`. The fix passes the
+handle of the device whose `_CRS` is being walked as the parent. I2C
+(since 2015) and serdev already resolve ResourceSource this way.
 
-## Phase 1: Commit message
+Consequences on this tree today:
+- **`_CRS` fallback lookups:** the `-ENODEV` reaches the driver.
+  `gpiod_not_found()` only treats `-ENOENT` as "not found", so even
+  `gpiod_get_optional()` fails and the driver's probe fails.
+- **GpioInt interrupts:** `acpi_dev_gpio_irq_wake_get_by()` returns the
+  same error, so the device gets no IRQ.
+- **`_DSD`-named GPIOs:** the GPIO is silently missing.
 
-**1.1 Subject.**
-- Record: [btrfs: qgroup] [abort] [stop an inconsistent quota tree from
-  being committed when the rollback inside `btrfs_add_qgroup_relation()`
-  fails]
+## Phase walkthrough
 
-**1.2 Tags.**
-- Record: Reviewed-by Qu Wenruo and Reviewed-by David Sterba (btrfs
-  maintainer). Signed-off-by Filipe Manana (author) and David Sterba.
-- Record: no Reported-by, Link, Fixes or Cc: stable tags.
+**Phase 1: commit message**
+- Record: subsystem `gpiolib: acpi`; verb "Fix"; intent is to let
+  relative ResourceSource paths resolve.
+- Record: tags are the author's SoB (Alban Bedel), `Acked-by: Mika
+  Westerberg` (the ACPI GPIO maintainer), and a SoB from Andy Shevchenko
+  (maintainer, applied it). There is no Reported-by, Tested-by, Link,
+  Fixes or Cc: stable.
+- Record: the body says ACPI allows relative paths and the fix passes
+  the device handle so they can be resolved. It names no symptom and no
+  affected kernel versions.
+- Record: it is labelled a fix outright; nothing is disguised.
 
-**1.3 Body.**
-- Record: the function adds the relation item "src→dst", then "dst→src".
-  If the second insert fails it tries to delete the first one, but it
-  ignores what that delete returns. If the delete also fails, the quota
-  root is left with only one of the two relation items.
-- Record: the symptom is an inconsistent on-disk quota tree. No kernel
-  versions are mentioned.
+**Phase 2: the diff**
+- Record: one file, +6/−4. `acpi_get_gpiod()` gains an `acpi_handle
+  parent` argument, and its only caller, `acpi_populate_gpio_lookup()`,
+  passes `acpi_device_handle(info->adev)`. The kernel-doc is updated
+  too.
+- Record: before, any relative path gave `AE_BAD_PARAMETER` and then
+  `-ENODEV`. After, the path resolves against the device's scope.
+- Absolute paths (`\...`) are unaffected: ACPICA starts from the root
+  and ignores the parent.
+- Record: this is a logic/firmware-compatibility bug.
+- Record: the fix is obviously correct and minimal. `info->adev` is
+  already dereferenced unconditionally a few lines later
+  (`&info->adev->dev`), so it can't be NULL here. If the handle were
+  NULL, behaviour would simply be the same as before.
 
-**1.4 Hidden fix?**
-- Record: this is an outright fix for an error path that does not check
-  a return value.
+**Phase 3: history**
+- Record: blame shows `acpi_get_handle(NULL, path, ...)` dates from
+  `e29482e848795` (Mathias Nyman, Nov 2012, about v3.8). The limitation
+  has existed in every tree since then, including this one.
+- Record: there is no Fixes: target to follow.
+- Record: upstream it is `3fd4bf93d586c`, first in v7.4-rc1. It is a
+  standalone v1 patch with no prerequisites.
+- Record: the author is not a regular contributor here. The same day he
+  sent the SPI counterpart, `4825287f6d234` ("spi: Fix ACPI SPI
+  resources using relative path"), which is upstream but not in 7.3.6.
+  It is independent and not needed by this commit.
 
-## Phase 2: Diff
+**Phase 4: mailing list**
+- Record: `b4 dig -a` finds a single revision, v1 (msgid
+  `20261001152343.1995157-1-alban.bedel@lht.dlh.de`).
+- Record: the thread has Mika's Ack, then Andy asking "do you have IRL
+  case, or is it for the to be productised platform?" There is no reply
+  from the author in the thread. Andy applied it on 2026-10-15.
+- Record: there were no NAKs and nobody nominated it for stable.
+  Searching lore for the subject found no stable discussion.
+- Record: the recipients were the right people: linux-gpio, linux-acpi,
+  Mika, Andy, Linus Walleij and Bartosz.
 
-**2.1 Inventory.**
-- Record: `fs/btrfs/qgroup.c`, +5/−1 lines, one function
-  (`btrfs_add_qgroup_relation`). Single-file, surgical.
+**Phase 5: code reach**
+- Record: the only caller is `acpi_populate_gpio_lookup()`, reached from
+  `acpi_gpio_resource_lookup()`.
+- Record: that is reached from `acpi_find_gpio()` (every `gpiod_get*()`
+  on an ACPI device) and `acpi_dev_gpio_irq_wake_get_by()` (GpioInt
+  IRQs, including I2C client IRQs). Both run during device probe.
+- Record: ACPICA's `acpi_get_handle()` explicitly supports "Parent +
+  Relative pathname". I2C and serdev pass `lookup->device_handle`. SPI
+  and int3472 still pass NULL.
 
-**2.2 Code flow.**
-- Record: before, the result of `del_qgroup_relation_item(trans, src,
-  dst)` was thrown away.
-- Record: after, if that delete returns < 0,
-  `btrfs_abort_transaction(trans, ret)` runs. Both before and after, the
-  function then returns the original error.
+**Phase 6: this tree**
+- Record: `git describe` gives v7.3.6. The pre-image blob
+  `220f0ac4204ef` is identical to this tree's file, and `git apply
+  --check` succeeds, so it applies cleanly.
+- Record: no other fix for this is already in the tree.
 
-**2.3 Bug mechanism.**
-- Record: category (a)/(g), a missing check on an error path.
-- Record: the caller `btrfs_ioctl_qgroup_assign()`
-  (`fs/btrfs/ioctl.c:3706-3720`) always ends with
-  `btrfs_end_transaction()`, even when an error comes back. So the
-  leftover src→dst item gets committed.
-- Record: at the next mount, `btrfs_read_qgroup_config()`
-  (`qgroup.c:581-593`) builds relations only from items whose objectid
-  is lower than their offset. That is exactly the leftover member→parent
-  item, so it is loaded as a real relation.
-- Record: `quick_update_accounting()` never ran for that relation, and
-  nothing marks quotas inconsistent. The parent qgroup's usage and
-  limits are therefore silently wrong until a rescan.
+**Phase 7: subsystem**
+- Record: GPIO ACPI glue is IMPORTANT tier, used by every x86/ARM64 ACPI
+  system with GPIO-described devices.
+- Record: the file is actively maintained; there were recent bounds-
+  checking fixes.
 
-**2.4 Fix quality.**
-- Record: obviously correct, and it follows the usual btrfs rule of
-  aborting when a metadata update fails halfway.
-- Record: the only new behaviour is an abort (filesystem goes read-only)
-  in a path that requires two failures in a row. Regression risk is
-  essentially zero.
+**Phase 8: impact and risk**
+- Record: only systems whose firmware (or user-loaded SSDT overlays)
+  uses relative controller paths are affected. How common that is in
+  shipped firmware is unknown.
+- Record: the trigger is deterministic at probe time, not a race, and
+  not triggerable by an unprivileged user.
+- Record: the failure is a device that doesn't work (probe failure,
+  missing IRQ or GPIO). Severity is MEDIUM: there is no crash or
+  corruption.
+- Record: risk is very low. Only lookups that previously always failed
+  change outcome.
+- The one behaviour change is that a GPIO which was silently missing may
+  now be requested and driven, which is what the firmware asked for.
+- Overall the benefit outweighs the risk.
 
-## Phase 3: Git history
-
-**3.1 Blame.**
-- Record: the rollback call that ignores its result comes from
-  99d7f09ac01cbe (Lu Fengqi, 2018, about v4.19). The underlying
-  structure dates back to bed92eae26ccf2 (2012).
-- Record: the bug has been in every tree since then, including this one.
-
-**3.2 Fixes: tag.**
-- Record: none present, so there was nothing to follow.
-
-**3.3 File history.**
-- Record: this is patch 2/6 of Filipe's v2 series "btrfs: some qgroup
-  fixes and cleanups". Of that series, only 1/6 (the swapped-blocks fix)
-  is in this tree, as fbf5826ca9ccd.
-- Record: 2/6 does not depend on any of the other patches.
-
-**3.4 Author.**
-- Record: Filipe Manana is a long-time core btrfs developer. Several of
-  his qgroup fixes landed in the same window.
-
-**3.5 Dependencies.**
-- Record: none. `git apply --check` of the upstream patch succeeds on
-  v7.3.6 with only a −11 line offset.
-
-## Phase 4: Mailing list
-
-**4.1 Original thread.**
-- Record: `b4 dig` found v1 (2026-10-02) and v2 (2026-10-03). v2 only
-  changed a comment in 1/6 and added review tags. The applied version is
-  v2.
-- Record: Qu Wenruo replied with a plain Reviewed-by and no concerns.
-  There were no NAKs.
-
-**4.2 Reviewers.**
-- Record: Qu Wenruo reviewed the patch, and David Sterba (maintainer)
-  reviewed and applied it.
-
-**4.3 Bug report.**
-- Record: none. The bug was found by code inspection.
-
-**4.4 Series.**
-- Record: the other patches are independent fixes or cleanups. This one
-  stands alone.
-
-**4.5 Stable list.**
-- Record: the patch thread contains no stable nomination. A lore phrase
-  search returned only unrelated matches.
-- Record: there is precedent. A similar Filipe patch, "btrfs: abort
-  transaction on failure to update inode for hole punching and
-  reflinking", shipped in 7.2.8.
-
-## Phase 5: Code semantics
-
-**5.1 Functions modified.**
-- Record: `btrfs_add_qgroup_relation()`.
-
-**5.2 Callers.**
-- Record: its only caller is `btrfs_ioctl_qgroup_assign()`
-  (BTRFS_IOC_QGROUP_ASSIGN). That ioctl requires CAP_SYS_ADMIN.
-
-**5.3 Callees.**
-- Record: `add_qgroup_relation_item()` and `del_qgroup_relation_item()`.
-  Both can fail with -ENOMEM (path allocation) or with errors from
-  `btrfs_search_slot()`, `btrfs_insert_empty_item()` or
-  `btrfs_del_item()`, such as I/O errors.
-
-**5.4 Reachability.**
-- Record: path is ioctl → add relation → second insert fails → rollback
-  delete fails. A privileged user can reach it, but only under error
-  conditions.
-
-**5.5 Similar patterns.**
-- Record: `__del_qgroup_relation()` also returns early after a partial
-  deletion without aborting. This patch does not touch it.
-
-## Phase 6: Local tree
-
-**6.1 Is the bug here?**
-- Record: yes. The ignoring call is at `fs/btrfs/qgroup.c:1608`.
-
-**6.2 Backport difficulty.**
-- Record: clean apply.
-
-**6.3 Related fixes already here?**
-- Record: none.
-
-## Phase 7: Subsystem
-
-**7.1 Subsystem and criticality.**
-- Record: btrfs qgroups (fs/), IMPORTANT. Quotas are used by snapper-
-  style setups and container hosts.
-
-**7.2 Activity.**
-- Record: the subsystem is very active, with many qgroup fixes in
-  7.4-rc1. The specific bug is old.
-
-## Phase 8: Impact and risk
-
-**8.1 Who is affected.**
-- Record: btrfs users with quotas enabled.
-
-**8.2 Trigger.**
-- Record: a relation-insert failure followed by a failed rollback
-  delete, for example from ENOMEM or I/O errors. This is rare and needs
-  a privileged caller.
-
-**8.3 Failure mode.**
-- Record: an inconsistent quota tree is persisted, leaving a phantom
-  relation with wrong accounting and limits that the kernel does not
-  flag. Severity is MEDIUM: metadata inconsistency, but no data loss.
-
-**8.4 Risk and benefit.**
-- Record: benefit is low to medium. Risk is very low: five lines, active
-  only in a double-failure path.
-- Record: the ratio is favourable.
-
-## Phase 9: Synthesis
-
-**Evidence for:**
-- It prevents committing inconsistent filesystem metadata.
-- It is tiny, reviewed by Qu and by the maintainer, and applies cleanly.
-- The buggy code is in this tree.
-- Btrfs abort-on-failure fixes of the same kind have shipped in stable
-  before (7.2.8).
+**Phase 9: decision**
+1. Obviously correct and tested: PASS. It is trivially verifiable
+   against `acpi_get_handle()` semantics and was acked by the
+   maintainer.
+2. Fixes a real bug: PASS. Spec-legal firmware fails GPIO lookup with a
+   hard `-ENODEV`.
+3. Important issue: PASS, at a moderate level. It is the
+   hardware/firmware enablement kind of failure (device unusable).
+4. Small and contained: PASS (+6/−4, one function signature, one call
+   site).
+5. No new feature or API: PASS. The function is static and the only
+   behavioural change is in error cases.
+6. Applies to this tree: PASS (clean).
+- Exception category: closest to a firmware-compatibility workaround.
 
 **Evidence against:**
-- The trigger is rare and needs root.
-- The consequence is wrong quota accounting rather than a crash or data
-  loss.
+- No affected shipping platform is named.
+- Andy's "IRL case?" question went unanswered.
+- The limitation is about 14 years old rather than a regression.
 
-**Unresolved:**
-- Whether `btrfs check` reports the orphaned half-relation. I did not
-  test this.
-
-**Stable rules checklist:**
-1. Obviously correct and tested: PASS. It is trivially verifiable and
-   was reviewed by two btrfs developers.
-2. Fixes a real bug: PASS. The ignored rollback failure leaves a
-   committed half-relation.
-3. Important issue: PASS, at the margin. It is metadata inconsistency,
-   the class btrfs routinely backports aborts for.
-4. Small and contained: PASS. +5/−1 lines in one function.
-5. No new features or APIs: PASS.
-6. Applies to the local tree: PASS. Clean apply.
-
-**Exception category:** none.
-
-**Decision:** the benefit is modest, but the risk is close to zero and
-it matches btrfs fixes that stable has taken before.
+These are outweighed by how small the fix is, the near-zero risk, the
+maintainer ack, and the fact that I2C and serdev already behave this
+way.
 
 ## Verification
-- [Phase 1] Read the upstream commit ba35b470084d9 (`git show`). Its
-  tags are only Reviewed-by Qu Wenruo and David Sterba plus sign-offs.
-  `git describe --contains` places it in the 7.4-rc1 merge window.
-- [Phase 2] Read the diff and confirmed it only adds the return-value
-  check and the abort.
-- [Phase 2] Confirmed `btrfs_ioctl_qgroup_assign()` calls
-  `btrfs_end_transaction()` on error (`ioctl.c:3712-3723`).
-- [Phase 2] Confirmed `btrfs_read_qgroup_config()` loads objectid<offset
-  relation items as real relations (`qgroup.c:581-593`).
-- [Phase 3] `git blame` shows line 1608 comes from 99d7f09ac01cbe (2018)
-  and the surrounding code from bed92eae26ccf2 (2012).
-- [Phase 3] Checked the series siblings by subject. Only the swapped-
-  blocks fix is in HEAD (fbf5826ca9ccd).
-- [Phase 3] `git apply --check` succeeds with a −11 line offset.
-- [Phase 4] `b4 dig -a` showed v1 and v2. `b4 dig -m` saved the thread;
-  I read the cover letter, the v2 2/6 patch and Qu's Reviewed-by reply.
-  There were no objections and no stable nomination.
-- [Phase 4] The lei phrase search returned no relevant stable
-  discussion.
-- [Phase 4] Found the precedent `btrfs-abort-transaction-on-failure-to-
-  update-inode-f.patch` in `stable-queue/releases/7.2.8`.
-- [Phase 5] `git grep` shows `btrfs_add_qgroup_relation` has one caller,
-  which is gated by CAP_SYS_ADMIN.
-- [Phase 5] Read `add_qgroup_relation_item()` and
-  `del_qgroup_relation_item()` to establish their failure modes.
-- [Phase 6] Confirmed the buggy call is at `qgroup.c:1608` in v7.3.6.
-- UNVERIFIED: whether `btrfs check` flags the orphan half-relation, and
-  how often the double-failure happens in practice.
+- [Phase 1] Read the commit text: Acked-by Mika Westerberg, applied by
+  Andy Shevchenko; no Fixes, Reported-by or stable tags.
+- [Phase 2] Diff read: +6/−4 in `drivers/gpio/gpiolib-acpi-core.c`.
+  Confirmed `info->adev` is dereferenced unconditionally in the same
+  block.
+- [Phase 2] Read `drivers/acpi/acpica/nsxfname.c`: a NULL parent plus a
+  relative path returns `AE_BAD_PARAMETER`; absolute paths ignore the
+  parent.
+- [Phase 3] git blame: `acpi_get_handle(NULL, ...)` dates from
+  `e29482e848795` (2012) and is present in this tree.
+- [Phase 3] Upstream commit `3fd4bf93d586c` is first contained in
+  v7.4-rc1.
+- [Phase 3] SPI counterpart `4825287f6d234` is upstream and not in
+  7.3.6. It is independent and not a prerequisite.
+- [Phase 3] I2C precedent `166c2ba398640` (2015) introduced
+  `acpi_get_handle(lookup->device_handle, ...)`.
+- [Phase 4] `b4 dig -a`: a single v1. Fetched the thread with `lei`:
+  Mika's Ack, Andy's unanswered IRL question, the b4 thank-you on
+  2026-10-15. No NAKs.
+- [Phase 4] lore subject search found no stable-list discussion.
+- [Phase 5] `__acpi_find_gpio()` returns the `-ENODEV` to callers;
+  `gpiod_get_index_optional()` only swallows not-found errors
+  (`gpiod_not_found()`), so the error is fatal to probe;
+  `acpi_dev_gpio_irq_wake_get_by()` also returns it.
+- [Phase 6] `git rev-parse HEAD:<file>` equals the upstream pre-image
+  blob `220f0ac4204ef`; `git apply --check` succeeds.
+- UNVERIFIED: the exact ACPI spec wording that ResourceSource may be
+  relative. I relied on the commit's claim and on ACPICA explicitly
+  supporting parent plus relative path.
+- UNVERIFIED: whether any shipping firmware uses relative GPIO
+  controller paths. The author's platform was not identified.
 
 **YES**
 
- fs/btrfs/qgroup.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ drivers/gpio/gpiolib-acpi-core.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/fs/btrfs/qgroup.c b/fs/btrfs/qgroup.c
-index 5fd0292765082..8fe2b2c93f7a4 100644
---- a/fs/btrfs/qgroup.c
-+++ b/fs/btrfs/qgroup.c
-@@ -1605,7 +1605,11 @@ int btrfs_add_qgroup_relation(struct btrfs_trans_handle *trans, u64 src, u64 dst
+diff --git a/drivers/gpio/gpiolib-acpi-core.c b/drivers/gpio/gpiolib-acpi-core.c
+index 220f0ac4204ef..f94f456dbe5f3 100644
+--- a/drivers/gpio/gpiolib-acpi-core.c
++++ b/drivers/gpio/gpiolib-acpi-core.c
+@@ -116,7 +116,8 @@ static int acpi_gpiochip_find(struct gpio_chip *gc, const void *data)
  
- 	ret = add_qgroup_relation_item(trans, dst, src);
- 	if (ret) {
--		del_qgroup_relation_item(trans, src, dst);
-+		int ret2;
-+
-+		ret2 = del_qgroup_relation_item(trans, src, dst);
-+		if (ret2 < 0)
-+			btrfs_abort_transaction(trans, ret);
- 		goto out;
- 	}
+ /**
+  * acpi_get_gpiod() - Translate ACPI GPIO pin to GPIO descriptor usable with GPIO API
+- * @path:	ACPI GPIO controller full path name, (e.g. "\\_SB.GPO1")
++ * @parent:	parent ACPI handle to resolve relative path
++ * @path:	ACPI GPIO controller path name, (e.g. "\\_SB.GPO1" or "^GP01")
+  * @pin:	ACPI GPIO pin number (0-based, controller-relative)
+  *
+  * Returns:
+@@ -128,12 +129,12 @@ static int acpi_gpiochip_find(struct gpio_chip *gc, const void *data)
+  * controller does not have GPIO chip registered at the moment. This is to
+  * support probe deferral.
+  */
+-static struct gpio_desc *acpi_get_gpiod(char *path, unsigned int pin)
++static struct gpio_desc *acpi_get_gpiod(acpi_handle parent, char *path, unsigned int pin)
+ {
+ 	acpi_handle handle;
+ 	acpi_status status;
  
+-	status = acpi_get_handle(NULL, path, &handle);
++	status = acpi_get_handle(parent, path, &handle);
+ 	if (ACPI_FAILURE(status))
+ 		return ERR_PTR(-ENODEV);
+ 
+@@ -733,7 +734,8 @@ static int acpi_populate_gpio_lookup(struct acpi_resource *ares, void *data)
+ 		if (info->quirks & ACPI_GPIO_QUIRK_ABSOLUTE_NUMBER)
+ 			desc = gpio_to_desc(agpio->pin_table[pin_index]);
+ 		else
+-			desc = acpi_get_gpiod(agpio->resource_source.string_ptr,
++			desc = acpi_get_gpiod(acpi_device_handle(info->adev),
++					      agpio->resource_source.string_ptr,
+ 					      agpio->pin_table[pin_index]);
+ 		lookup->desc = desc;
+ 		info->pin_config = agpio->pin_config;
 -- 
 2.53.0
 
