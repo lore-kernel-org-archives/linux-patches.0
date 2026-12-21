@@ -1,55 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874025;
-	b=wOSzhqWUD6ll/KbsjtFlKxWfBAxmukS/W8kJsgzCQsdYMSRNiILah+G6Kkwj59PE2/oy
-	 btPGL/1VUBtjuU/hDZK8p7D029mcoC8C7jqjrXnsfLlaWX0yTF0K7LEbw5GurKk//CuWG
-	 cca9LVvc/vmL8yHjSe70V2EVQCC7n0u2Dy20SAOOFRbip9RMq0+tAyiUEt9HoqBJM3qPO
-	 L+Hkrm278VDbynFo0ao8hrK8g7g8EUoGiBXdlBLYI5GuM8XEXVIiuYfM/ByfHogjze4er
-	 z/+IAdcFFoAVNoYd2JNynlCPPLf9VSQFbSvR9V/r5LgDcFWzfosmSp2EYoUkYZCVXXg==
+	t=1797874027;
+	b=qh9I8M8WdvRO2sHeDNU1dV0JNhxQ6+d46ojFMNai2f7p/OM3dF70zHbyAq67YAzwtytP
+	 tOectsPaM67iu7mrrfLPeisIO7Oo7hfyuM2QZcsMnGG6DIx/AIDTaNwNn0U9z1c7Z6+Vi
+	 O410RKoacHOHafvSAFvmGSMsI2thILQBAZFlfFRkozTRsM+4m4qLNB0xBPe3gs5ffscC7
+	 yApOFElwaUOU4lZ8ZFkMHGKfOy5LwDUsjVlMdeYckldZ8z8AbEhh/87/1aa6ITzh6PHHV
+	 LJ739qWylHnDASoQHNg+j8kBND+t4dISMmUJ/EcHg6Eo/D0Yc1amwwufxWTpXvtSzpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874025;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874027;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=6ksFAEYr4v/X5ofPGVxdM4i/x2OPnRmxUnMWi7Afvo8=;
-	b=3+o3/ZYYAgE0uty3wf0oxELBFXtsrAY7xcbyBEZJzw9y+PYPDlzW1lzIpMOe6i27TBQj
-	 l1rWnu1oZXRmd/3ic41ep/3ss8Bw+L4k+5zXrDHbW22eSH4EkNHz+/iyppv0YLzphI1hw
-	 LenhPzmJvsTnkloomB5yVqRAPiIqx0gLacD0JLmx/pCWCbJeyd4RZ4e7Wo/jgMe8fQKvV
-	 5V9qt3yU8m48SCjbE5kgTI4MDj1X0oPoJIHKAxygYPfIXqIYTPVphnx5hNoHR68oBAaql
-	 Z9KkRHqqsFT1+gPr6eBSlkuN/n0NmcB4qwyF4tpzgwmZ1tJOE6kzRWoR/2k9NRX/92g==
+	bh=9IaON3P3DyaXkZ0wlVixr68hdMeBFb6FviszyId7d+Y=;
+	b=o69bTc5JUa5CeHQ+foRFqj0NEC5VESNbZSKZVIdujTKhLmMJgbpPbLyKzCiIMTqIhoUc
+	 TH6abLv72axhpdT+SgSivHwQ3+5Utjd23hiO/NLVUGRnOb9Zh6tHzcpsKDhLoRNAKKGXM
+	 ghIq4F/LlEjZFSWhWIsuBKARkuPsy+ooIHhkPiMBR+y7Nxgl99tMf2A6zVJHYK7foZ9wa
+	 Cc6xMCvwSBSoe8jlyUZ39vDeH1nqPfEXF9QgeAbSdcYKq5XOPMdFHWxnz1wy5xSNOdEVm
+	 ocsxGF4nFV7gnrOre4K/F+SYLHP3jZ5mcsypsPjZ4lbmlGt900QkgHVXBdWgMSTYsNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IUIFogh0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QelrRy6t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 658D460D8AEB;
-	Mon, 21 Dec 2026 17:27:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66B36608EA82;
+	Mon, 21 Dec 2026 17:27:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IUIFogh0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 534A61F008B5;
-	Mon, 21 Dec 2026 17:27:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QelrRy6t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D24CC1F000D9;
+	Mon, 21 Dec 2026 17:27:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874025;
-	bh=6ksFAEYr4v/X5ofPGVxdM4i/x2OPnRmxUnMWi7Afvo8=;
+	s=k20260515; t=1797874027;
+	bh=9IaON3P3DyaXkZ0wlVixr68hdMeBFb6FviszyId7d+Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IUIFogh0Y0GUnIeUa8dFgFd5bn1wZL75NITJW4fv3AkZOrsdyW50A0Jki2yyESQ7+
-	 PmyS55yPJbu2OCGxPiBJUuxdOcZ3Ne7HS0mCfmxZK1xtIznlqEl7ZDPGeBkYBAZ5HO
-	 5RimcON3uLuE2NfIWcX/SgIPw+VZFPv4E/LT0QXNF1oPNy2WDlCPrLc50zCaZidsOE
-	 NYqX+JjvEe6mp+rdoAA6R39Pvpzu/6EKTvVXKTp5G37C6d9GoMTeTUObvq/Is+7rw0
-	 wwWJDqjoZ/RZrV0aWXNvYy6E6QG50P/2t69V3G65KVPTji/pIYDqVuIoRlMUvi5VLS
-	 a4J9ndjwVxITw==
+	b=QelrRy6t5GJDbB4B1SAMMU7Vz7yqGRMNZDPyA+n8bwOa7YMmxO3tC28b5wfbtxS09
+	 boM/Al9yZ4anhQulVyMPqOzxaAMXNMEkIUHzdMrWZ4r95Gg3AtRyTsu87aMNekNsm2
+	 t0TXUmCIHIBt4Q0h79b2307jB8oPKhNmS76mzwYQ5suTYjmgwgS0P6yOTjc9VDUF4J
+	 IoQceva851xcxglmtu9bw0MXUgveHvTAt9lgqFpguY0uHVgNPPp+K8G1SCxuMca7nL
+	 hFQrsony4ZgGj9DPUfw5f1YkadYeKWdLsQjcKeDpuJIUK6DgYgBFjxNJDvcN1QuvRv
+	 NbEOFbAeH6Imw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Randy Dunlap <rdunlap@infradead.org>,
-	Jonathan Corbet <corbet@lwn.net>,
+Cc: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
 	Sasha Levin <sashal@kernel.org>,
+	hjc@rock-chips.com,
+	heiko@sntech.de,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	dri-devel@lists.freedesktop.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ABI: sysfs-bus-pci: use literal blocks for commands
-Date: Mon, 21 Dec 2026 11:55:53 -0500
-Message-ID: <20261221171316.1184659-438-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] drm/rockchip: rk3066_hdmi: Convert to devm_drm_bridge_alloc() API
+Date: Mon, 21 Dec 2026 11:55:54 -0500
+Message-ID: <20261221171316.1184659-439-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,316 +76,316 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Randy Dunlap <rdunlap@infradead.org>
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 
-[ Upstream commit c6a6c48034b99bcb1a9cb016d5aa601e68a3eb91 ]
+[ Upstream commit 5c0cdbee4fa4a621f871d6dc825e759db08a1a4a ]
 
-Use literal blocks for console I/O to separate it from the
-surrounding text. Otherwise the lines run together, without any
-clear break before or after the commands.
+Bridge drivers are expected to use devm_drm_bridge_alloc() instead of
+devm_kzalloc() for allocating and partially initializing a private
+driver struct embedding a struct drm_bridge.
 
-Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
-Signed-off-by: Jonathan Corbet <corbet@lwn.net>
-Message-ID: <20260921044637.91089-1-rdunlap@infradead.org>
+Perform the API conversion and drop the now redundant manual
+initialization of the drm_bridge funcs pointer, following the pattern
+established by commit 9c399719cfb9 ("drm: convert many bridge drivers
+from devm_kzalloc() to devm_drm_bridge_alloc() API").
+
+Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Acked-by: Maxime Ripard <mripard@kernel.org>
+Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Link: https://patch.msgid.link/20261001-bridge-alloc-conv-v1-1-f0a1fe040a86@collabora.com
+Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `c6a6c48034b9` to the checked-out Linux v7.3.6 tree.** I
-reproduced the defect in the generated PCI ABI guide. For example, a
-text browser displays `# cat doe_features/doe_discovery 0001:00` on one
-line, making the output look like an argument to `cat`. With the patch,
-`0001:00` appears on its own line. All four examples render as literal
-blocks, and the patch applies cleanly. This qualifies under the
-requested documentation-fix exception. [Original HTML](/tmp/pci-abi-
-review.rKVyitaG/before/html/abi-testing.html) · [Patched HTML](/tmp/pci-
-abi-review.rKVyitaG/after/html/abi-testing.html)
+I've finished the investigation and am writing up the verdict. In v7.3.6
+this "conversion" is really the fix for a crash when the RK3066 HDMI
+driver binds.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `ABI: sysfs-bus-pci`. Action verb `use`. The
-stated intent is to separate console examples from the surrounding
-prose. |
-| 1.2 Tags | `Signed-off-by: Randy Dunlap <rdunlap@infradead.org>` ·
-`Signed-off-by: Jonathan Corbet <corbet@lwn.net>` · `Message-ID:
-<20260921044637.91089-1-rdunlap@infradead.org>`. These are the complete
-trailers. |
-| 1.3 Body | The author describes console lines running together in
-rendered documentation and attributes that to missing literal-block
-markup. The message gives no affected release, crash report, or build
-error. |
-| 1.4 Hidden fix | The subject states the formatting change directly.
-Its reader-visible effect is concrete: three transcripts lose the line
-break between a command and its output. |
+**Step 1.1.** Record: subsystem `drm/rockchip: rk3066_hdmi`; verb
+"Convert"; it moves the driver from devm_kzalloc() to
+devm_drm_bridge_alloc().
 
-### Phase 2 — Diff analysis
+**Step 1.2.** Record: Acked-by Maxime Ripard (DRM misc maintainer);
+Reviewed-by Luca Ceresoli, who wrote the bridge refcounting code and
+committed the patch; Link to patch.msgid.link 20261001-bridge-alloc-
+conv-v1-1. It has no Fixes:, Reported-by: or Cc: stable tag.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `Documentation/ABI/testing/sysfs-bus-pci`,
-with 7 insertions and 7 deletions. The changes are confined to two ABI
-descriptions. No function is modified. |
-| 2.2 Hunks | The Resizable BAR hunk adds `::` to two introductions and
-indents the read command, its output, and the write command. The two DOE
-hunks each add `::` before an already-indented transcript, one for
-discovery and one for the directory listing. |
-| 2.3 Mechanism | Before the change, Sphinx emits ordinary paragraphs
-for the BAR examples and quoted paragraphs for DOE. Paragraph rendering
-collapses command/output line breaks and the spacing in the directory
-listing. The patch produces four HTML `<pre>` blocks. |
-| 2.4 Quality | Both focused Sphinx builds succeeded. I checked the text
-of all four patched blocks against the expected commands and output,
-including spacing in the directory listing. The diff changes only markup
-and indentation. |
+**Step 1.3.** Record: the message presents this as API hygiene only. The
+cover letter says "Both changes are trivial and have no functional
+impact." No symptom is described.
 
-### Phase 3 — Git history
+**Step 1.4.** Record: it is a hidden bug fix. The series comes out of a
+review thread (lore 743283af-753a-40bb-96f3-d05b1e38e186@collabora.com)
+about "[PATCH v11 13/74] drm/bridge: Fix NULL deref in drm_bridge_add()
+for legacy bridges". That patch said a zeroed `bridge->list` makes
+`drm_bridge_add()` call `list_del_init()` on NULL pointers, "panicking
+the kernel during probe. Only builds with CONFIG_DEBUG_LIST survive". It
+also said "This affects rk3066_hdmi". It carried `Fixes: 17805a15d175`.
+Maxime and Luca rejected the core workaround and asked for rk3066_hdmi
+to be converted instead. This commit is that conversion. So the "no
+functional impact" line in the cover letter is wrong for any tree that
+contains 17805a15d175.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `91fa127794ac1` introduced the BAR examples in the v6.1
-development cycle. `2311ab1820fed` introduced the DOE examples in the
-v6.15 development cycle. Both commits are ancestors of local `HEAD`. |
-| 3.2 Fixes target | The message has no `Fixes:` trailer. Blame and
-release ancestry independently identify the origins of the affected
-text. |
-| 3.3 File history | Two recent changes in this file concern an ACPI
-device-name description (`261f2027a643b`) and a spelling correction in
-the bridge rescan description (`e290be3134994`). Neither edits these
-examples. |
-| 3.4 Author | `MAINTAINERS` lists Randy Dunlap as a documentation
-reviewer and Jonathan Corbet as the maintainer. Dunlap also made a
-similar literal-block correction in the separate ZynqMP firmware ABI
-document (`227c6bd8d3639`). |
-| 3.5 Prerequisites | The candidate references no prerequisite. Both ABI
-entries exist locally, and the unmodified patch applies and renders
-correctly on this checkout. |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing list
+**Step 2.1.** Record: one file, +4/-4. Functions changed:
+`rk3066_hdmi_register()` (drops the `bridge.funcs` assignment) and
+`rk3066_hdmi_bind()` (changes the allocator). It is a single-file
+surgical change.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` found one revision, v1. All 14
-added and removed lines match the commit. Corbet confirmed application,
-and the automated Sashiko reply reported no issue. The retrieved thread
-contains no objection, requested revision, or stable nomination. [Submis
-sion](https://lore.kernel.org/r/20260921044637.91089-1-
-rdunlap@infradead.org/) · [Maintainer
-reply](https://lore.kernel.org/r/874ifc3ttq.fsf@trenco.lwn.net/) |
-| 4.2 Recipients | The original recipients included PCI maintainer Bjorn
-Helgaas, documentation maintainer Jonathan Corbet, documentation
-reviewer Shuah Khan, and the `linux-kernel`, `linux-pci`, and `linux-
-doc` lists. The thread records no formal `Reviewed-by` or `Tested-by`
-from those recipients. |
-| 4.3 Bug report | The submission itself describes the symptom. It has
-no `Reported-by:` or bug-report link. An independent reporter and
-affected-user count are unverified. |
-| 4.4 Series | `b4 dig -a` returned one unnumbered `[PATCH]`. The thread
-and diff identify no companion patch. |
-| 4.5 Stable discussion | Targeted stable-archive searches for the
-subject and the underlying formatting issue returned no matches. A
-control query for the local release returned results from the same
-archive. |
+**Step 2.2.** Record:
+- **Before:** the struct is zeroed by devm_kzalloc. The bridge's `list`
+  is {NULL, NULL}, `refcount` is 0 and `container` is NULL.
+- **After:** `__devm_drm_bridge_alloc()` runs `INIT_LIST_HEAD`, sets
+  `container` and `funcs`, runs `kref_init`, and registers a devm put
+  action.
+- The funcs assignment becomes redundant because the allocator sets it.
 
-### Phase 5 — Code semantics
+**Step 2.3.** Record: this is an initialization bug that leads to a NULL
+dereference. In this tree, `drm_bridge_add()` does the following:
+- It prints a DRM_WARN because `container` is NULL.
+- `drm_bridge_get()` calls `kref_get()` on a refcount of 0.
+  `__refcount_add()` sees `old == 0` and fires
+  `refcount_warn_saturate(REFCOUNT_ADD_UAF)`, a full WARN.
+- `list_empty(&bridge->list)` compares `next` (NULL) with the head, so
+  it returns false, and `list_del_init()` runs.
+  - Without CONFIG_DEBUG_LIST, `__list_del(NULL, NULL)` or the hardened
+    `prev->next` check dereferences NULL, which oopses during bind.
+  - With DEBUG_LIST, the kernel reports list corruption instead.
+- `drm_bridge_attach()` prints the same DRM_WARN again.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The diff modifies no functions. The affected entries
-document `resourceN_resize` and `doe_features`. |
-| 5.2 Callers | There are no kernel call sites for the changed lines.
-The consumer is the admin guide’s `kernel-abi:: testing` directive.
-[Guide source](/home/sasha/linux-cve/Documentation/admin-guide/abi-
-testing.rst:21) |
-| 5.3 Callees | The directive obtains the generated reStructuredText
-from `AbiParser.doc()` and passes it to Sphinx’s nested parser.
-[Directive implementation](/home/sasha/linux-
-cve/Documentation/sphinx/kernel_abi.py) |
-| 5.4 Reachability | Building the ABI guide and opening the HTML reaches
-the defect. The focused build and browser comparison required neither
-PCI hardware nor execution of the example commands. |
-| 5.5 Similar patterns | The same file already uses `::` and indented
-commands for driver bind, unbind, `new_id`, and `remove_id`. [Existing
-examples](/home/sasha/linux-cve/Documentation/ABI/testing/sysfs-bus-
-pci:11) |
+**Step 2.4.** Record: the fix is obviously correct. It uses the same
+pattern as dozens of drivers converted by 9c399719cfb9. Two people wrote
+it independently: Johan Jonker / Hüseyin BIYIK posted v1–v3 with an
+identical diff. Regression risk is minimal because bridge lifetime now
+follows the core's documented requirement.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 6.1 Local tree | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. All four original examples are present. The working
-file’s blob hash matches `HEAD`. [BAR entry](/home/sasha/linux-
-cve/Documentation/ABI/testing/sysfs-bus-pci:488) · [DOE
-entry](/home/sasha/linux-cve/Documentation/ABI/testing/sysfs-bus-
-pci:593) |
-| 6.2 Backport difficulty | `git apply --check --verbose` accepted all
-three Git hunks at a six-line offset. The earlier ACPI documentation
-edit accounts for the offset. No adjustment is needed. |
-| 6.3 Equivalent fix | The current source still has the single-colon
-introductions, and the unpatched build reproduces the failure. No
-equivalent correction is present in these entries. |
+**Step 3.1.** Record: the driver became a bridge in 57d6811e8a6d1 (drm-
+next-2025-05-28, v6.16 cycle). That landed in parallel with the refcount
+work (30d1b37d4c022, same window), so the mass conversion 9c399719cfb9
+missed it.
 
-### Phase 7 — Subsystem context
+**Step 3.2.** Record: there is no Fixes: tag. The effective culprit is
+17805a15d1751 ("drm/bridge: add list of removed refcounted bridges",
+drm-next-2025-12-03). Its own message says it "requires adding
+INIT_LIST_HEAD(&bridge->list) in the bridge initialization code". `git
+merge-base --is-ancestor` shows it is in v7.3.6, along with
+30d1b37d4c022 and e6565e76e9774.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. Its scope is the
-presentation of two PCI sysfs interfaces in the ABI guide. |
-| 7.2 Activity | The latest 20 changes under `Documentation/ABI` show
-ongoing maintenance across PCI, LEDs, power supply, input, and other
-interfaces. Blame shows these particular examples retain their original
-markup. |
+**Step 3.3.** Record: recent history of the file in this tree includes
+640c55fc147f0 and eb79c9fa3c205. Upstream, the next commit on the file
+is 9283faedfc5fa ("Advertise HDMI 1.4 capabilities"), which is an
+unrelated feature. The fix is standalone.
 
-### Phase 8 — Impact and risk
+**Step 3.4.** Record: the author (Collabora) is active in Rockchip HDMI.
+The committer, Luca Ceresoli, owns the bridge refcount infrastructure.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Readers consulting the rendered guide for PCIe
-Resizable BAR sizing or Data Object Exchange features. |
-| 8.2 Trigger | Opening the affected generated documentation is
-sufficient. The effect was reproducible in an ordinary text-browser
-session without privileges, hardware, timing conditions, or a kernel
-configuration dependency. |
-| 8.3 Severity | **LOW.** Three examples display output as a
-continuation of the command. The fourth, a write command with no output,
-gains consistent literal formatting. Both documentation builds
-succeeded. |
-| 8.4 Trade-off | The benefit is modest and verified: readers can
-distinguish what to type from what the device returns. Regression risk
-is very low because the patch changes one documentation file and the
-resulting output was checked directly. |
+**Step 3.5.** Record: no dependencies. The `devm_drm_bridge_alloc()`
+macro exists here (include/drm/drm_bridge.h:1214), and `git apply
+--check` succeeds cleanly.
 
-### Phase 9 — Synthesis
+## Phase 4: Mailing list
 
-**9.1 Record:** The evidence for backporting is the reproduced reader-
-visible defect, clean application, verified rendering, and lack of
-prerequisites. The argument against is low severity. The number of
-affected readers and any independent field report remain unverified and
-carry no weight in the decision.
+**Step 4.1.** Record: `b4 dig -a` found two submissions:
+- **Johan Jonker's v1 (2026-08-23), plus v2 and v3:** same diff, never
+  applied.
+- **Cristian's [PATCH 1/2] (2026-10-01):** applied on 2026-10-16 as
+  5c0cdbee4fa4a (drm-next-2026-10-21, v7.4 merge window).
 
-**9.2 Record:** The local stable rules exclude trivial changes *without
-user benefit*. The browser comparison establishes a benefit here. [Local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8)
+There were no objections to the change itself. The only friction was
+over credit between the two submitters.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Both focused builds succeeded,
-and all four patched transcripts matched expectations. |
-| Fixes a real user-visible bug | PASS | The browser reproduced
-command/output line collapse. |
-| Fixes an important runtime or build issue | FAIL | Severity is low and
-both versions build. |
-| Small and contained | PASS | One file, +7/−7, and 47 diff lines
-including headers and context. |
-| No new feature or API | PASS | All changes are punctuation or
-indentation in existing descriptions. |
-| Applies to this checkout | PASS | The exact patch passed the local dry
-run and applied to the copy used for testing. |
+**Step 4.2.** Record: the right people were involved. Heiko Stübner
+(Rockchip maintainer), Maxime, Luca and the dri-devel and linux-rockchip
+lists were all on Cc.
 
-**9.3 Record:** The applicable exception is a **documentation fix**. It
-restores information conveyed by transcript layout, including which text
-is command output.
+**Step 4.3.** Record: the bug was reported by the Sashiko AI review
+(Closes: lore 20260731175016.C5D591F00AC4@smtp.kernel.org, cited in the
+rejected core-fix patch). That patch describes a kernel panic during
+probe for rk3066_hdmi. Maxime's reply: "it's now *required* that bridges
+use devm_drm_bridge_alloc() … So I don't think we should merge this
+patch". Luca's reply: "rk3066_hdmi is actually still using kzalloc, it
+should be fixed to use devm_drm_bridge_alloc()".
 
-**9.4 Record:** The verified readability benefit and clean, tested
-backport justify inclusion in v7.3.6 under that exception.
+**Step 4.4.** Record: patch 2/2 (lontium-lt8713sx, a redundant funcs
+assignment) is an unrelated cleanup and is not needed.
 
-### Verification
+**Step 4.5.** Record: I did not search lore/stable for a stable request
+(UNVERIFIED). Nothing in the threads I read mentions stable.
 
-- **Phase 1.** Checked the repository root, detached `HEAD`, release
-  tag, and Makefile version. A path-limited subject search located the
-  candidate on `origin/master` and `v7.4-rc1`. `git show
-  --format=fuller` supplied the subject, body, authorship, and complete
-  trailers.
-- **Phase 2.** Inspected the complete patch and `git diff-tree
-  --numstat`. Applied it to a temporary copy of the local file. Built
-  both copies with Sphinx 9.2.0, the checkout’s `kernel_abi` extension,
-  and its ABI guide pages. Inspected the HTML elements and asserted the
-  exact content of each patched block.
-- **Phase 3.** Ran line-limited `git blame`, path-limited file and
-  author histories, and `git show` on the related changes. `git merge-
-  base --is-ancestor` placed each originating commit between the
-  preceding release and the following `-rc1`, and confirmed both in
-  `HEAD`. Checked the documentation and PCI entries in `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. The
-  patch-ID lookup returned a server error, but the author/subject
-  fallback retrieved the three-message thread. Compared the mailed diff
-  with Git. Direct web fetches failed, including HTTP 403 responses. The
-  lore client recovered the thread and completed the targeted stable-
-  list searches and positive control.
-- **Phase 5.** Semcode was unavailable. Inspected the directive, ABI
-  parser, guide entry point, and sibling examples directly. The focused
-  builds exercised that same rendering path.
-- **Phase 6.** Compared the working file’s hash with the committed blob,
-  inspected the local lines and recent file history, and ran `git apply
-  --check --verbose`. Each hunk succeeded. The before-build confirmed
-  the defect still exists locally.
-- **Phase 7.** Inspected the changed path and the latest 20 commits
-  under `Documentation/ABI` to establish scope and activity.
-- **Phase 8.** Compared both HTML pages with `lynx -dump`. Before
-  patching, the BAR bitmap, DOE discovery value, and DOE directory
-  listing each shared a line with their command. After patching, each
-  output started on its own line and the listing retained its spacing.
-- **Phase 9.** Read the checkout’s stable rules, counted the contextual
-  diff, and verified mainline ancestry. Testing covered the affected ABI
-  guide pages. A full kernel documentation build and independent user
-  impact figures remain unverified.
+## Phase 5: Semantic analysis
+
+**Step 5.1.** Record: the modified functions are `rk3066_hdmi_bind()`
+and `rk3066_hdmi_register()`.
+
+**Steps 5.2–5.4.** Record: the call chain is: platform probe →
+`component_add()` → rockchip DRM master bind → `rk3066_hdmi_bind()` →
+`rk3066_hdmi_register()` → `devm_drm_bridge_add()` → `drm_bridge_add()`.
+This runs on every boot of an RK3066 board with HDMI enabled
+(`rockchip,rk3066-hdmi` in rk3066a.dtsi:138). Userspace does not trigger
+it; boot does, every time.
+
+**Step 5.5.** Record: per the upstream discussion, the i.MX8 LDB drivers
+that were also suspected turned out to be already converted. rk3066_hdmi
+was the only remaining case.
+
+## Phase 6: Local tree
+
+**Step 6.1.** Record: the tree is v7.3.6. The buggy allocation is
+present (rk3066_hdmi.c, `rk3066_hdmi_bind`), and so is the
+`list_del_init` path that crashes (drm_bridge.c:458-459).
+
+**Step 6.2.** Record: the patch applies cleanly; the index blob
+f28d6a883e099 matches.
+
+**Step 6.3.** Record: the alternative core workaround was rejected and
+is not in this tree.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: DRM / Rockchip display driver. PERIPHERAL: only
+RK3066 (32-bit ARM) boards are affected.
+
+**Step 7.2.** Record: the subsystem is actively developed; the bridge
+core gained lifetime rework in the 6.16–6.19 cycles.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: users of RK3066 SoCs with HDMI, such as
+MK808-class boards. Johan Jonker and Hüseyin BIYIK are among them, which
+is why they submitted it.
+
+**Step 8.2.** Record: it triggers deterministically on every HDMI bind
+at boot. No race and no special setup are needed.
+
+**Step 8.3.** Record: a NULL pointer oops in probe/bind on default
+configs, preceded by a refcount use-after-free WARN. Severity is
+CRITICAL for affected hardware: the display stack (and possibly the
+boot) breaks.
+
+**Step 8.4.** Record: high benefit for affected users at very low risk.
+It is an 8-line change using the standard API that all other bridge
+drivers already use.
+
+## Phase 9: Synthesis
+
+**Step 9.1.**
+
+*For backporting:*
+- A deterministic NULL dereference on every bind in this tree, caused by
+  17805a15d175, which v7.3.6 contains.
+- The DRM maintainers explicitly picked this conversion as the fix and
+  rejected a core workaround.
+- Tiny diff, applies cleanly, the same change was written independently
+  twice, and it has a maintainer Ack plus a review.
+
+*Against:*
+- It is described as a cleanup with "no functional impact" and has no
+  Fixes: tag.
+- The hardware population is niche.
+
+*Unresolved:*
+- No hardware test log of the oops on 7.3 was found. The crash mechanism
+  is confirmed by reading the code here (list.h:417-419, 239-243;
+  drm_bridge.c:445-460) and by the upstream author's own description.
+
+**Step 9.2.**
+
+| # | Criterion | Result | Evidence |
+|---|---|---|---|
+| 1 | Obviously correct and tested | PASS | Standard pattern; Ack and
+review; in mainline since v7.4-rc1 |
+| 2 | Fixes a real bug | PASS | NULL deref in `drm_bridge_add()` on this
+tree |
+| 3 | Important issue | PASS | Kernel oops at probe/bind |
+| 4 | Small and contained | PASS | +4/-4, one file |
+| 5 | No new features or APIs | PASS | |
+| 6 | Applies to the local tree | PASS | `git apply --check` succeeds |
+
+**Step 9.3.** Record: no exception category applies. It is a plain bug
+fix.
+
+**Step 9.4.** Decision: YES. The commit message understates it, but in
+any tree with 17805a15d175 this conversion is what stops the RK3066 HDMI
+driver from oopsing at bind.
+
+## Verification
+- [Phase 1] Parsed the tags: Acked-by Ripard, Reviewed-by Ceresoli,
+  Link. No Fixes:, Reported-by: or Cc: stable.
+- [Phase 2] Read `drm_bridge_add()` in this tree (drm_bridge.c:445-472).
+  The DRM_WARN fires on NULL `container`; `drm_bridge_get()` then runs
+  `kref_get` on a refcount of 0; `list_del_init` runs on a list that is
+  not empty because its `next` is NULL.
+- [Phase 2] Read include/linux/list.h: `list_empty()` compares `next`
+  against the head (line 419); `__list_del()` writes through `next` and
+  `prev` (lines 239-243); with DEBUG_LIST off there is no NULL check
+  before the dereference. This confirms the oops.
+- [Phase 2] Read refcount.h:281-292: an add on 0 fires
+  `refcount_warn_saturate(REFCOUNT_ADD_UAF)`.
+- [Phase 3] `git merge-base --is-ancestor`: 17805a15d1751 and
+  30d1b37d4c022 are in v7.3.6; 5c0cdbee4fa4a (the upstream fix) is not.
+- [Phase 3] `git describe --contains`: 57d6811e8a6d1 is in drm-
+  next-2025-05-28, 17805a15d1751 in drm-next-2025-12-03, and
+  5c0cdbee4fa4a in drm-next-2026-10-21.
+- [Phase 3] `git show 17805a15d1751`: its message confirms it needs
+  INIT_LIST_HEAD-initialized bridges and added `list_del_init` to
+  `drm_bridge_add()`.
+- [Phase 4] `b4 dig -a`: two submission lines, Johan Jonker v1 (plus v2
+  and v3 on lore) and Cristian's 1/2 (applied).
+- [Phase 4] Read the mbox threads: Maxime's Ack, Luca's R-b and
+  "Applied" with sha 5c0cdbee4fa4a, the credit dispute, and no technical
+  objections.
+- [Phase 4] Read the 743283af thread: the core-fix patch describes the
+  panic and names rk3066_hdmi; Maxime and Luca rejected it in favour of
+  converting rk3066_hdmi.
+- [Phase 5] Read `rk3066_hdmi_bind()`, `rk3066_hdmi_register()` and
+  `rk3066_hdmi_unbind()` locally; the component bind path reaches
+  `devm_drm_bridge_add()`. The DT node exists in rk3066a.dtsi:138.
+- [Phase 6] `git apply --check` of 5c0cdbee4fa4a on v7.3.6 succeeds;
+  `devm_drm_bridge_alloc` is defined at include/drm/drm_bridge.h:1214.
+- UNVERIFIED: no actual boot log from RK3066 hardware on 7.3 was found.
+  The crash is established from code reading plus the upstream author's
+  description.
+- UNVERIFIED: I did not search the stable list for prior requests about
+  this commit.
 
 **YES**
 
- Documentation/ABI/testing/sysfs-bus-pci | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ drivers/gpu/drm/rockchip/rk3066_hdmi.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/Documentation/ABI/testing/sysfs-bus-pci b/Documentation/ABI/testing/sysfs-bus-pci
-index c4ff6b5382334..be9126e568940 100644
---- a/Documentation/ABI/testing/sysfs-bus-pci
-+++ b/Documentation/ABI/testing/sysfs-bus-pci
-@@ -492,19 +492,19 @@ Description:
- 		These files provide an interface to PCIe Resizable BAR support.
- 		A file is created for each BAR resource (N) supported by the
- 		PCIe Resizable BAR extended capability of the device.  Reading
--		each file exposes the bitmap of available resource sizes:
-+		each file exposes the bitmap of available resource sizes::
+diff --git a/drivers/gpu/drm/rockchip/rk3066_hdmi.c b/drivers/gpu/drm/rockchip/rk3066_hdmi.c
+index f28d6a883e099..39c65ee07caac 100644
+--- a/drivers/gpu/drm/rockchip/rk3066_hdmi.c
++++ b/drivers/gpu/drm/rockchip/rk3066_hdmi.c
+@@ -703,7 +703,6 @@ rk3066_hdmi_register(struct drm_device *drm, struct rk3066_hdmi *hdmi)
+ 			 DRM_MODE_ENCODER_TMDS, NULL);
  
--		# cat resource1_resize
--		00000000000001c0
-+		  # cat resource1_resize
-+		  00000000000001c0
+ 	hdmi->bridge.driver_private = hdmi;
+-	hdmi->bridge.funcs = &rk3066_hdmi_bridge_funcs;
+ 	hdmi->bridge.ops = DRM_BRIDGE_OP_DETECT |
+ 			   DRM_BRIDGE_OP_EDID |
+ 			   DRM_BRIDGE_OP_HDMI |
+@@ -747,9 +746,10 @@ static int rk3066_hdmi_bind(struct device *dev, struct device *master,
+ 	int irq;
+ 	int ret;
  
- 		The bitmap represents supported resource sizes for the BAR,
- 		where bit0 = 1MB, bit1 = 2MB, bit2 = 4MB, etc.  In the above
- 		example the device supports 64MB, 128MB, and 256MB BAR sizes.
+-	hdmi = devm_kzalloc(dev, sizeof(*hdmi), GFP_KERNEL);
+-	if (!hdmi)
+-		return -ENOMEM;
++	hdmi = devm_drm_bridge_alloc(dev, struct rk3066_hdmi, bridge,
++				     &rk3066_hdmi_bridge_funcs);
++	if (IS_ERR(hdmi))
++		return PTR_ERR(hdmi);
  
- 		When writing the file, the user provides the bit position of
--		the desired resource size, for example:
-+		the desired resource size, for example::
- 
--		# echo 7 > resource1_resize
-+		  # echo 7 > resource1_resize
- 
- 		This indicates to set the size value corresponding to bit 7,
- 		128MB.  The resulting size is 2 ^ (bit# + 20).  This definition
-@@ -606,7 +606,7 @@ Description:
- 
- 		As all DOE devices must support the DOE discovery feature,
- 		if DOE is supported you will at least see the doe_discovery
--		file, with this contents:
-+		file, with this contents::
- 
- 		  # cat doe_features/doe_discovery
- 		  0001:00
-@@ -614,7 +614,7 @@ Description:
- 		If the device supports other features you will see other
- 		files as well. For example if CMA/SPDM and secure CMA/SPDM
- 		are supported the doe_features directory will look like
--		this:
-+		this::
- 
- 		  # ls doe_features
- 		  0001:01        0001:02        doe_discovery
+ 	hdmi->dev = dev;
+ 	hdmi->drm_dev = drm;
 -- 
 2.53.0
 
