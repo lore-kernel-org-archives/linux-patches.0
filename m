@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868834;
-	b=Y07fhqZJNILAQzLFhCiLkA8kuGdTiWnNXh7m+KdSGpYhHM4ybW9q2CeMhjHZ5txtqHw6
-	 gjKLyKsDezmlmopvRdWdPzJSOcHmLSRNJV633SGmxZ81sWHOeGDqcJbk/MSV3f7Yod/CV
-	 iEBLuIDOhocttDZE4h7oUB9HtNZLqVlI7jg1pqx88fj3MGEKLls+ZjR5umjO5Gwl3zYcl
-	 v5GgMNCqsn+IiT9uhPE6LY/v91Zf3s58epS/RmgjbUgak2+8FvM9af5WGVq9rAnAENsH3
-	 liyeU+otwUAIbxYhDSIhLvvYxsTEByZrrxjzDx/V9LKRUv9BZ4rVxC5DHkcJn+k+WJw==
+	t=1797868836;
+	b=S6N6mQOhJTRYcr6RyfqBn1yo5y6HVVoFFbNG1IjUk8mtneXPTgrSso28fiSgRSpbYP/L
+	 vRVKYg59xwMGduuvDIJODZXdKF37nfglxUkcm+wfftzLMnHs5MoNpZjdWJ0zWM0YFrPTA
+	 MctR78hXihFRuLZoueE8A34E4jlPiol8aMBr/lloL5DzZWOyVJVZK7HpL+9NV2NjTailm
+	 ijJjofffSAhRTlJQImxS7P9p5NqxU5Hdqc0ukKvt0K1ZLGt6Bwg4bCWxSsnxbZHBZNeEx
+	 5yIQthPhkAsj2aKwQlemmHQ1GMXLhCTghvZ7Xd5IIZ6NN7P5d3Go4s0+gTVUt4y79mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868834;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868836;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dn1BttAavh0LrGpy8I2oEW2pdcR5BC06V1vM793j25I=;
-	b=xW1YopdzRljF82DsvroImxXtR3X7J/KkjByFSKalpVtidaFkQ5VYGtvsFj9VdCYFdyY0
-	 MJZeJRmXHI5qi+zrvcIes5tsXIqDWxVATjhF7IoMgm1/erxPDXzRyIkndBs0j9yjQq6S4
-	 YV3OTC1i7hn/HYFyzfmXjtYGf9dXmtPWDHreSVUv3osMjQ3M57RGo9CHIcrQrFCm9hlq1
-	 He0QJXG7Tkr6vC9aajYHc/UnII3MOwK/bjZy3AGSuwqPLaxkrNGVXLIAslsz0frfvqM5x
-	 xU7VtMq1d38X6VwkIOYZt7myWLiGFN/sDHU1N00Thctfbn7HLG9QTe6fbaFcXOhCjLQ==
+	bh=T+yxL/bSduaiG9yywuQNgTCHI4SCGa4uHutJrHISKCM=;
+	b=WIjsFLl7iuxxWb7uf9kxWkzBLadmmkNRBmt91C73QxBrOZLDfOh3NfehFyPlm/U0cJ3N
+	 GGH1/fjmXgj66aKcog+Is+uN+gg5QFT7G63DGUp7Z/R1OlAwrneYii6mjG5kcjbfEFDZV
+	 7S9oM3Rk2zxAAHcK+m5MbiUSEluiJOvjIsgGpRzLRR23qgQA6fFyCatN7x49PnJIMHk/D
+	 QidMsw9Zy0Yxd9E8cfIt24DvBKyuuI4nBeGKt6ed2ADWxUifEhVYuUWu0+Cf/fA4oHhgF
+	 Nal3no4MMepVPyCLNme2xYmZfZXbL1QxgDmI6LsIY8jINyP2e12sxL+0abV5AKdbvdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fORAliL3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ILhyFUcb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E69B6606A333;
-	Mon, 21 Dec 2026 16:00:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68958606A333;
+	Mon, 21 Dec 2026 16:00:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fORAliL3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54BDE1F000E8;
-	Mon, 21 Dec 2026 16:00:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ILhyFUcb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB2281F000D9;
+	Mon, 21 Dec 2026 16:00:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868833;
-	bh=dn1BttAavh0LrGpy8I2oEW2pdcR5BC06V1vM793j25I=;
+	s=korg; t=1797868836;
+	bh=T+yxL/bSduaiG9yywuQNgTCHI4SCGa4uHutJrHISKCM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fORAliL3dddEMy1UzsO6k23em4Sp8TSdxaupxfD8K/iv534CDKTZL9HXHlVQsGajn
-	 pdCQYZgSfwYLETCKZgQcwdI6YDKkqa3N1lrwIUHWsqnwU4Enyu4x8ut2Rhta37Qepb
-	 8PQ07ao6Lfe3BTjI8AdYc9qFlNgHa2zmfIuuL/J8=
+	b=ILhyFUcbwvRJ4D+E9s+kDPDnlMZliIUZiL0kXEOCaTS6JEh7pXuu5sYWVQgdI67Wq
+	 DV4EWpm9GQrhAcBDgA+sy918prjOY18U2zPNK0mUG46OtzEs6rZY8sJINw+Rina6gO
+	 vR6iHDmQbVxTmaWuboNYzsJi68bSxeQpUejSEkjg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Sashiko <sashiko-bot@kernel.org>,
 	George Guo <guodongtai@kylinos.cn>,
+	Tiezhu Yang <yangtiezhu@loongson.cn>,
 	Huacai Chen <chenhuacai@loongson.cn>
-Subject: [PATCH 7.3 154/359] LoongArch: BPF: Fix the offset of stptr.w and stptr.d stores
-Date: Mon, 21 Dec 2026 16:50:54 +0100
-Message-ID: <20261221155109.655513859@linuxfoundation.org>
+Subject: [PATCH 7.3 155/359] LoongArch: Call fixup_exception() for unaligned accesses
+Date: Mon, 21 Dec 2026 16:50:55 +0100
+Message-ID: <20261221155109.678056465@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -67,114 +69,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: George Guo <guodongtai@kylinos.cn>
+From: Tiezhu Yang <yangtiezhu@loongson.cn>
 
-commit 1e5833fa31cb4aa3934cf89416ff8e285a9bd821 upstream.
+commit b285a221cf1ec987e2e8eea12854cba40229898f upstream.
 
-When testing bpf selftests "jit_insns" and "jit_insns_blinded", the
-"ldst_offsets" subtest fails for word and doubleword stores:
+On LoongArch, atomic memory instructions (AM*) require a natural
+alignment and always raise an EXCCODE_ALE exception when given an
+unaligned address, whereas unaligned regular loads and stores are
+either handled in hardware or emulated in software.
 
-  $ sudo ./test_progs -t jit_insns/ldst_offsets | grep FAIL | head -1
-  store_offsets:FAIL:stx size=0 base=r0 src=r1: byte at offset -16384
-
-The JIT incorrectly treats the signed 14-bit immediate of stptr.w and
-stptr.d as a byte offset. For offsets outside the signed 12-bit range
-of st.w and st.d, it checks the byte offset with is_signed_imm14() and
-encodes it unchanged. However, the hardware scales the encoded immediate
-by 4 when calculating the memory address. For example, a store at offset
--4096 writes at offset -16384 instead, outside the memory range checked
-by the verifier.
-
-Pass the offset in units of 4 bytes when emitting stptr.w and stptr.d
-for both immediate and register stores. Use these instructions only for
-offsets that are multiples of 4 in the range [-32768, 32764], and keep
-the register-offset fallback for other offsets that don't fit the signed
-12-bit immediate of st.w or st.d.
-
-Before:
-  $ sudo ./test_progs -t jit_insns/ldst_offsets | tail -1
-  Summary: 0/0 PASSED, 0 SKIPPED, 2/2 FAILED
-
-After:
-  $ sudo ./test_progs -t jit_insns/ldst_offsets | tail -1
-  Summary: 2/2 PASSED, 0 SKIPPED, 0/0 FAILED
+Consult fixup_exception() on the failure paths of both do_ale() and
+emulate_load_store_insn() so that registered exception handlers can
+catch and recover from unaligned access faults.
 
 Cc: stable@vger.kernel.org
-Fixes: 5dc615520c4d ("LoongArch: Add BPF JIT support")
-Signed-off-by: George Guo <guodongtai@kylinos.cn>
+Closes: https://lore.kernel.org/bpf/sashiko-outbox-243049@kernel.org/
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Reviewed-by: George Guo <guodongtai@kylinos.cn>
+Tested-by: George Guo <guodongtai@kylinos.cn>
+Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
 Signed-off-by: Huacai Chen <chenhuacai@loongson.cn>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/loongarch/net/bpf_jit.c |   16 ++++++++--------
- arch/loongarch/net/bpf_jit.h |    6 +++++-
- 2 files changed, 13 insertions(+), 9 deletions(-)
+ arch/loongarch/kernel/traps.c     |   12 ++++++++----
+ arch/loongarch/kernel/unaligned.c |    4 ++++
+ 2 files changed, 12 insertions(+), 4 deletions(-)
 
---- a/arch/loongarch/net/bpf_jit.c
-+++ b/arch/loongarch/net/bpf_jit.c
-@@ -1352,8 +1352,8 @@ static int build_insn(const struct bpf_i
- 			move_imm(ctx, t1, imm, is32);
- 			if (is_signed_imm12(off)) {
- 				emit_insn(ctx, stw, t1, dst, off);
--			} else if (is_signed_imm14(off)) {
--				emit_insn(ctx, stptrw, t1, dst, off);
-+			} else if (is_aligned_signed_imm16(off)) {
-+				emit_insn(ctx, stptrw, t1, dst, off >> 2);
- 			} else {
- 				move_imm(ctx, t2, off, is32);
- 				emit_insn(ctx, stxw, t1, dst, t2);
-@@ -1363,8 +1363,8 @@ static int build_insn(const struct bpf_i
- 			move_imm(ctx, t1, imm, is32);
- 			if (is_signed_imm12(off)) {
- 				emit_insn(ctx, std, t1, dst, off);
--			} else if (is_signed_imm14(off)) {
--				emit_insn(ctx, stptrd, t1, dst, off);
-+			} else if (is_aligned_signed_imm16(off)) {
-+				emit_insn(ctx, stptrd, t1, dst, off >> 2);
- 			} else {
- 				move_imm(ctx, t2, off, is32);
- 				emit_insn(ctx, stxd, t1, dst, t2);
-@@ -1412,8 +1412,8 @@ static int build_insn(const struct bpf_i
- 		case BPF_W:
- 			if (is_signed_imm12(off)) {
- 				emit_insn(ctx, stw, src, dst, off);
--			} else if (is_signed_imm14(off)) {
--				emit_insn(ctx, stptrw, src, dst, off);
-+			} else if (is_aligned_signed_imm16(off)) {
-+				emit_insn(ctx, stptrw, src, dst, off >> 2);
- 			} else {
- 				move_imm(ctx, t1, off, is32);
- 				emit_insn(ctx, stxw, src, dst, t1);
-@@ -1422,8 +1422,8 @@ static int build_insn(const struct bpf_i
- 		case BPF_DW:
- 			if (is_signed_imm12(off)) {
- 				emit_insn(ctx, std, src, dst, off);
--			} else if (is_signed_imm14(off)) {
--				emit_insn(ctx, stptrd, src, dst, off);
-+			} else if (is_aligned_signed_imm16(off)) {
-+				emit_insn(ctx, stptrd, src, dst, off >> 2);
- 			} else {
- 				move_imm(ctx, t1, off, is32);
- 				emit_insn(ctx, stxd, src, dst, t1);
---- a/arch/loongarch/net/bpf_jit.h
-+++ b/arch/loongarch/net/bpf_jit.h
-@@ -45,13 +45,17 @@ do {										\
- } while (0)
+--- a/arch/loongarch/kernel/traps.c
++++ b/arch/loongarch/kernel/traps.c
+@@ -564,8 +564,10 @@ asmlinkage void noinstr do_ale(struct pt
+ 	irqentry_state_t state = irqentry_enter(regs);
  
- #define is_signed_imm12(val)	signed_imm_check(val, 12)
--#define is_signed_imm14(val)	signed_imm_check(val, 14)
- #define is_signed_imm16(val)	signed_imm_check(val, 16)
- #define is_signed_imm26(val)	signed_imm_check(val, 26)
- #define is_signed_imm32(val)	signed_imm_check(val, 32)
- #define is_signed_imm52(val)	signed_imm_check(val, 52)
- #define is_unsigned_imm12(val)	unsigned_imm_check(val, 12)
+ #ifndef CONFIG_ARCH_STRICT_ALIGN
+-	die_if_kernel("Kernel ale access", regs);
+-	force_sig_fault(SIGBUS, BUS_ADRALN, (void __user *)regs->csr_badvaddr);
++	if (!fixup_exception(regs)) {
++		die_if_kernel("Kernel ale access", regs);
++		force_sig_fault(SIGBUS, BUS_ADRALN, (void __user *)regs->csr_badvaddr);
++	}
+ #else
+ 	bool pie = regs_irqs_disabled(regs);
+ 	unsigned int *pc;
+@@ -594,8 +596,10 @@ asmlinkage void noinstr do_ale(struct pt
+ 	goto out;
  
-+static inline bool is_aligned_signed_imm16(int val)
-+{
-+	return !(val & 3) && is_signed_imm16(val);
-+}
+ sigbus:
+-	die_if_kernel("Kernel ale access", regs);
+-	force_sig_fault(SIGBUS, BUS_ADRALN, (void __user *)regs->csr_badvaddr);
++	if (!fixup_exception(regs)) {
++		die_if_kernel("Kernel ale access", regs);
++		force_sig_fault(SIGBUS, BUS_ADRALN, (void __user *)regs->csr_badvaddr);
++	}
+ out:
+ 	if (!pie)
+ 		local_irq_disable();
+--- a/arch/loongarch/kernel/unaligned.c
++++ b/arch/loongarch/kernel/unaligned.c
+@@ -491,6 +491,10 @@ fault:
+ 	return;
+ 
+ sigbus:
++	/* Did we have an exception handler installed? */
++	if (fixup_exception(regs))
++		return;
 +
- static inline int bpf2la_offset(int bpf_insn, int off, const struct jit_ctx *ctx)
- {
- 	/* BPF JMP offset is relative to the next instruction */
+ 	die_if_kernel("Unhandled kernel unaligned access", regs);
+ 	force_sig(SIGBUS);
+ 
 
 
