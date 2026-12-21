@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874273;
-	b=jaYBY1n8WSVYT5qc2Vqi3Xk6MA33yisODckpfqsogoriu7ixC6hZlm/elMjKDjIvgroR
-	 lGulV6l8W1otYpdR6o609E5HCuSQ9M7VUuDz1iM4Q3R8SO2qvZ7dHCMNqvvqRztvuah5m
-	 w28imjCizViGIbhehvHEXOTb6HlT8VYeN0mwaS8zLeu/XpZ9dFuUXSaVnqX3j+KGNAfL6
-	 MbXygfDXjn1z2+RRRkXmEla+B6L7edBVNWdOfw7j/eOUlaCAxNcw2EoUuVbF8QcHZoP6p
-	 vO1mZVobT1JsflSvnpF6fo8svq0WELlCfBQR7aNGIiD69ejJyvgFu0iaEkBsNFZ99cw==
+	t=1797874275;
+	b=tct5Oq/QEtVHAq90wBAwKKdDIr6YAOeZz89cUmsM3Vp/rhKjZKAItjzdYcwsLJYmu/1/
+	 xnQoCiTYgQzAmKoVpG1N/M7mUSsMLRAAQW84ACsz0qrwC0p6KApMI34X4UfLFxWigokJQ
+	 hpbFMW1kDmtShEIUi8/oLaNY0p6m/3EEjLKXsANUr+JoovROc2R/coI7vzAZeAoxdvs84
+	 Y4YFD/gPV3iLtWRiW2l1FintHsHApw5sgmEiT9khnu1277Nn0vaVXnth1FkfJEzzbEk6X
+	 QlVasVE2pSyNw7+ETaN/6azEfN0bqIvHNW+5QWXpSfAa6KVHME5H+R6Dzp4tusq0yDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874273;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874275;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=xKcDABNCgnlrb42kE2X/Mo9c+D5KfD7FLBMkD/UxzY8=;
-	b=zDgnIhXQw1cYdsQy1X5wjS1l+HzNLBqKcG1mRsZZznfjfu2n7Nnv5OzlLqsLAS25E2AQ
-	 kc77rBWUeWIjiBruPQjShf51fTX9ViYOcjr+vwrF+XTyJmvvImqUsWivxflza3y2+vJwX
-	 lmAuaroJiiBtkjiDmaW6sSD3EV2ukwcerPO/SMzRMrksIYJorH+e9DQ0twQbJAF8w1HgI
-	 FZRJuZMGD+y5HuJvazEGdjAQw1qUqWoSB1Jo5vLdY02y/5lHX6Px4mO9lRFGVcEoDPMfj
-	 j7RO4+A4gmYH/SmsYOXtYasYreHrEt4++T0kH6DqKsV3rgC8W42tG8LMiWx9jSzXUxw==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=NppqbK9umYeQop0iGtdIdJDPK5YKaR4JbXBOM8k9G9Q=;
+	b=dBUFoYYIOeuQ4QlhMJ87mFYnUcJR9ln3tmHB7fGOtVE5zcs0IaHQgWLk48sNFG+2Pjri
+	 5pVAu1YTh38XQK+xeNG+LklLxhMKTJWfZIG/Tkp+iU7ZrxSVp6qKoTKLrhX4SVFTFvy2h
+	 IDDcyyx9ruCLlEGIfNZaEZVKaFxC8XuyvV6zsGJSfu2nlEiU6RG+/kuAE7pCnCGlEBrdg
+	 4UfM1lRRypNsg7gY+G5QZX5BmCJkXZYSmbQcXWMvBR/KeZUbyjFkKH4mT43axCJxcMvvi
+	 yaWXHpGrQFALmE28SJepGYYl7z7qInTEDnHGm5Fv+qqdQ//eyCo9Gjqqz7vRnwjN56Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K0KvoZ7F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faMsTE6U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CD286099C03;
-	Mon, 21 Dec 2026 17:31:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61E03609A00A;
+	Mon, 21 Dec 2026 17:31:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K0KvoZ7F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F9FB1F000DE;
-	Mon, 21 Dec 2026 17:31:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faMsTE6U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5318D1F000E7;
+	Mon, 21 Dec 2026 17:31:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874273;
-	bh=xKcDABNCgnlrb42kE2X/Mo9c+D5KfD7FLBMkD/UxzY8=;
+	s=k20260515; t=1797874275;
+	bh=NppqbK9umYeQop0iGtdIdJDPK5YKaR4JbXBOM8k9G9Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=K0KvoZ7FNWvlcw2lKiVctX7Jlv5/AvkFvNbWB95nsHIoudYqluv31Sb60CuKpTc/w
-	 EahOH2gkbP/yQXMjJkWpvlNKtlOQvzEWBftNVDUTFkPQ909z3Xka8Wn3SzG8Ji635I
-	 6FJ/XYP11KfwQWcMmwFcw/mEQsS2vxt8EPf2b1021y9wPWB8+MdsGNVRPvMVE3gT+e
-	 zASzXMkYRvnNBz2krquagHCi72BQPTNmYsrBZ7hCFO/Ytk3+v+57sbXj6/tqUROH8B
-	 Q6sZlAdiZBYU35/NrFSiDBfCs0JpdyWs5BrMcDWXDQft2A8g55dJ9jmN2rUO8jjVDF
-	 fy4FF3MBK8Knw==
+	b=faMsTE6U1wa4cwCHIRW4/h/dPX1FoYzt/s3VxJ9Rtph7fjc1aCIgRGu9oNwq+aVil
+	 NtLws6C8NwwbEHZh44/3OEV76ZMTwcRlLajTHvBfBEOSHQ1wKT5bkn9ls7Jv8mpCeu
+	 KnnAxL5sszwi15qJsHDrm2WrhdcGdht7qUGyluRpa4LuwnAuhVnvYt9XQO9KMazc+8
+	 Qh0ecBK9cxKrzZ8iQrWOIbdJ3ivgMNiKyg7OEcEl9kTsTGKpDZpq1VkKX6TlUa+oW2
+	 XFEyOIZ9zRc/vECeFzlDgEBtfGA0qpplj2k+TvXfU37TP7JYy+0tikeQRcUEhLRRnD
+	 cqqMEHviCNOEw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Christian Brauner <brauner@kernel.org>,
+Cc: Jiannan Du <shatyuka@qq.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	shuah@kernel.org,
-	mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com,
-	linux-kselftest@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org,
+	jirislaby@kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] selftests/filesystems: check listmount() with a U64_MAX cursor
-Date: Mon, 21 Dec 2026 11:58:09 -0500
-Message-ID: <20261221171316.1184659-574-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] tty: hvc: dcc: Detect JTAG connection only on CPU core 0
+Date: Mon, 21 Dec 2026 11:58:10 -0500
+Message-ID: <20261221171316.1184659-575-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,168 +67,274 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Christian Brauner <brauner@kernel.org>
+From: Jiannan Du <shatyuka@qq.com>
 
-[ Upstream commit 8c407f829ac7b344ba0a8f43eb7b0c0e40b67afa ]
+[ Upstream commit 1184f87e2790e8af9be3116f608d2e86b4792d7d ]
 
-Pass the largest possible mount id as the cursor and check that
-listmount() returns no entries instead of starting over at the first
-mount.
+On SMP, migration can occur inside hvc_dcc_check() during device_initcall,
+so the CPU writing the probe character and the CPU reading the TXfull
+status may not be the same, which can hang the system.
 
-Link: https://patch.msgid.link/20261021-work-mount-statmount_listns_fixes-v1-4-8917a4c1bd14@kernel.org
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Commit 4419da5d5d4b1788568b ("tty: hvc: dcc: Bind driver to CPU core0
+for reads and writes") cached the DCC availability detected on core 0
+during console_initcall. However, this is not sufficient: if core 0
+does not detect DCC as available and another CPU later calls
+hvc_dcc_check(), the check is not actually performed on core 0.
+
+Since JTAG is not expected to be plugged or unplugged during kernel
+boot, especially between console_initcall and device_initcall, checking
+DCC availability multiple times is unnecessary. Cache the return value
+from hvc_dcc_console_init and reuse it in hvc_dcc_init. This avoids
+complex SMP-related code and ensures the result is always from core 0.
+
+Signed-off-by: Jiannan Du <shatyuka@qq.com>
+Link: https://patch.msgid.link/tencent_77968AD30F111278CBAE934BCFD0AF00E807@qq.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Analysis: 8c407f829ac7b "selftests/filesystems: check listmount() with
-a U64_MAX cursor" for this tree (v7.3.6)**
+**Recommendation: YES for this v7.3.6 tree.** It fixes a boot-time race
+that can lock up the system, the change is 8 lines added and 22 removed
+in one file, and it applies cleanly here.
 
-## Phase 1: Commit message
-- **1.1** Subsystem `selftests/filesystems` (statmount/listmount). Verb
-  "check". It adds a regression test for the listmount U64_MAX cursor
-  wraparound.
-- **1.2** Tags: Link to patch.msgid (series `work-mount-
-  statmount_listns_fixes-v1`, patch 4/6), SoB Christian Brauner (VFS
-  maintainer). No Fixes:, Reported-by: or Cc: stable on this patch. The
-  kernel fix it tests (patch 3/6, 95a5412022e43) has `Reported-by:
-  shaos`, `Fixes: b4c2bea8ceaa`, `Cc: stable` and `Reviewed-by: Jeff
-  Layton`.
-- **1.3** The test passes `UINT64_MAX` as the listmount cursor and
-  asserts that 0 entries come back, not a restart from the first mount.
-- **1.4** Record: this is not a hidden bug fix. It is test-only coverage
-  for a kernel fix in the same series.
+## Phase 1: Commit message forensics
+- **1.1** Subsystem is `tty: hvc: dcc` (the ARM JTAG DCC console). The
+  verb is "detect ... only on CPU core 0". The intent is to make sure
+  the JTAG check result always comes from core 0.
+- **1.2** Tags: the author's SoB (Jiannan Du), a `Link:` to the v3
+  posting, and Greg KH's SoB. There is no Fixes:, Reported-by:, Tested-
+  by:, Reviewed-by: or Cc: stable.
+- **1.3** The bug: `hvc_dcc_check()` writes a probe character and then
+  polls the TX-full status. If the task migrates between the write and
+  the poll during device_initcall, the poll reads another CPU's DCC
+  status register. The commit says this "can hang the system". Commit
+  4419da5d5d4b1 cached a positive core-0 result, but when core 0 found
+  DCC unavailable, a later call on another CPU still ran a real check
+  there.
+- **1.4** This is an explicit hang fix, written as a simplification.
 
-## Phase 2: Diff
-- **2.1** One file, `listmount_test.c`, +11/-0. It adds a new
-  `TEST(listmount_cursor_max)`.
-- **2.2** Before: the U64_MAX boundary was not tested. After: one
-  listmount call with the max cursor, expecting `nr_mounts == 0`.
-- **2.3** Category: test coverage. It fixes no kernel bug.
-- **2.4** Trivially correct. The kernel runtime risk is zero because
-  only selftest code changes.
+Record: tty/hvc_dcc; a race in the JTAG probe leads to a false result
+and then a hang.
+
+## Phase 2: Diff analysis
+- **2.1** One file, `drivers/tty/hvc/hvc_dcc.c`, +8/-22. It touches
+  `hvc_dcc_check()`, `hvc_dcc_console_init()` and `hvc_dcc_init()`.
+  Surgical, single file.
+- **2.2**
+  - The function-static `dcc_core0_available` moves to file scope.
+  - The `get_cpu()`/SERIALIZE_SMP shortcut is removed from
+    `hvc_dcc_check()`.
+  - The console_initcall now stores the check result.
+  - The device_initcall reads the cached value instead of probing again.
+- **2.3** Category: race / logic fix. Here is the failure path I traced:
+  1. With no JTAG attached, the console_initcall probe on CPU0 leaves
+     CPU0's TX-full bit stuck.
+  2. The device_initcall probe writes on CPU X and migrates to CPU Y,
+     whose TX bit is clear. `hvc_dcc_check()` returns true by mistake.
+  3. `hvc_alloc()` registers hvc0, and `hvc_check_console()` may
+     register it as the console.
+  4. The next write spins forever in `hvc_dcc_put_chars()` (`while
+     (__dcc_getstatus() & DCC_STATUS_TX) cpu_relax();`). That runs under
+     `spin_lock_irqsave(&hp->lock)` from `hvc_write()`, so it is a hard
+     lockup with interrupts off.
+- **2.4** The fix is obviously correct. `console_init()` runs in
+  `start_kernel()` (init/main.c:1127), before `smp_init()`
+  (init/main.c:1667), so the cached value always comes from the boot
+  CPU, which is CPU 0. The only behaviour change is that there is no
+  second probe: a JTAG attached between console_initcall and
+  device_initcall would no longer be seen. Regression risk is very low.
 
 ## Phase 3: Git history
-- **3.1** The test file was introduced by 3ab8a0b2a0ff10 (v6.14) and is
-  present here. The underlying kernel bug dates to b4c2bea8ceaa (the
-  original listmount(2) syscall).
-- **3.2** The kernel fix 95a5412022e43 is **already in this tree** as
-  b399a48c1ee79: `git merge-base --is-ancestor` succeeded. It adds `else
-  if (last_mnt_id == U64_MAX) first = NULL;` in `do_listmount()`.
-- **3.3** Mainline series order: 11eef75006819 (statmount fix),
-  e4ada0bf878ad (its selftest), 95a5412022e43 (listmount fix),
-  **8c407f829ac7b (this one)**, 2a1887000e2d4 (listns fix),
-  486b257357c23 (its selftest). All three kernel fixes are in 7.3.6
-  (a522c991eb26a, b399a48c1ee79, d855919d745eb). None of the three
-  selftests are.
-- **3.4** The author is the VFS maintainer and wrote both the fix and
-  the test.
-- **3.5** No dependencies. `LSMT_ROOT`, the `listmount()` helper and
-  `LISTMNT_BUFFER` are already used by the existing tests in this file,
-  and `<stdint.h>` (for `UINT64_MAX`) is included via `statmount.h`.
+- **3.1** Blame: `hvc_dcc_check()` comes from f377775dc0835 (v3.13). The
+  second probe in the device initcall dates from 3d27070108216 (v4.4) or
+  earlier. The SERIALIZE_SMP cache comes from 4419da5d5d4b1 (v5.19). All
+  of them are in this tree.
+- **3.2** There is no Fixes: tag. The referenced commit 4419da5d5d4b1 is
+  in HEAD.
+- **3.3** This is a standalone patch, not part of a series. Upstream it
+  is 1184f87e2790e, which is in v7.4-rc1. I found no later commits to
+  `drivers/tty/hvc/` that build on it or reference it.
+- **3.4** The author has no other tty commits (first-time contributor).
+  It was merged by Greg KH, the tty maintainer.
+- **3.5** No prerequisites. `git diff HEAD 1184f87e2790e~1 --
+  drivers/tty/hvc/hvc_dcc.c` is empty, so the file here is identical to
+  upstream's parent.
 
 ## Phase 4: Mailing list
-- `b4 dig -c 8c407f829ac7b -a`: there is only one revision (v1, 6-patch
-  series, 2026-10-21) and the applied version is that v1.
-- The fix patches carry Cc: stable and the selftests do not, which is
-  normal for a series that pairs each fix with a test. b4 found no NAKs
-  or concerns. I did not read the individual replies in detail.
+- **4.1** `b4 dig` found v2 and v3. The lei search also showed a v1
+  posting with three replies; I only read the bot's reply, not the other
+  two.
+  - v1 and v2: the sashiko-bot only flagged that the commit message had
+    the initcall order backwards. The author agreed it was a typo.
+  - v2 changed only the SoB name.
+  - v3 fixed the commit message and a comment. The bot reported no
+    issues, and v3 is what was applied.
+- **4.2** Sent to Greg KH, Jiri Slaby, linux-serial and LKML.
+- **4.3** There is no bug report. Nobody objected or NAKed. Nobody asked
+  for stable.
+- **4.4/4.5** Single patch, no series. No stable discussion of this fix
+  was found.
 
-## Phase 5: Semantics
-- The test exercises `listmount()` → `do_listmount()` forward path,
-  reachable unprivileged (per the fix's reproducer). There is no kernel
-  call chain to trace, since only test code changes.
+## Phase 5: Code semantics
+- **5.1/5.2** `hvc_dcc_check()` has two callers, both `__init` initcalls
+  in this file.
+- **5.3** It calls `__dcc_putchar` and `__dcc_getstatus` (reads of the
+  per-CPU `mdccsr_el0` register).
+- **5.4** The racy path runs on every boot with CONFIG_HVC_DCC=y and
+  SMP. It is not reachable by unprivileged users.
+  - arm64 selects ARCH_HAS_PREEMPT_LAZY, and in 7.3 PREEMPT_NONE and
+    PREEMPT_VOLUNTARY are unavailable there. So the up-to-100 ms busy-
+    poll loop can be preempted and migrated.
+  - The hang shows up once hvc0 is written to, either as the console or
+    by userspace.
+- **5.5** No sibling code has the same pattern.
 
 ## Phase 6: Local tree
-- **6.1** The test file exists. The fix the test checks is present, so
-  the new test **passes** on this tree; it does not fail on a missing
-  fix.
-- **6.2** `git apply --check` is clean. The file content at HEAD is
-  byte-identical to upstream's pre-image.
-- **6.3** The fix is already here. Only the test is missing.
+- **6.1** The tree is v7.3.6. The buggy two-probe code is present, with
+  the SERIALIZE_SMP cache from v5.19.
+- **6.2** The patch applies cleanly; the file is byte-identical to the
+  upstream parent.
+- **6.3** No earlier fix for this is in the tree.
 
 ## Phase 7: Subsystem
-- kselftest for VFS mount APIs (peripheral, test-only). 7.3.y already
-  carries 86 selftest commits since v7.3, including several in
-  `selftests/filesystems` and `selftests/namespaces`.
+This is a peripheral driver: a debug JTAG console for ARMv6+ and arm64,
+not in the arm64 defconfigs. The file changes rarely.
 
-## Phase 8: Risk/benefit
-- Affected: only people running kselftests. There is no kernel runtime
-  effect.
-- Benefit: low to moderate. It gives regression coverage in 7.3.y for a
-  Cc: stable fix that is already shipped here, so a later stable change
-  that breaks the boundary would be caught.
-- Risk: essentially none: 11 lines, a test-only change, a clean apply,
-  and the test passes on this tree.
+## Phase 8: Impact and risk
+- **Who is affected:** arm64 and ARMv6+ kernels built with
+  CONFIG_HVC_DCC and SMP.
+- **Trigger:** a timing-dependent migration during the boot probe,
+  usually with no JTAG attached.
+- **Failure mode:** a hard lockup when writing to hvc0. Severity is high
+  when it triggers.
+- **Benefit vs risk:** moderate benefit (rare, but it is a hang) against
+  very low risk (net 14 lines removed, init-only code, obviously correct
+  ordering).
 
 ## Phase 9: Synthesis
-- **For:** it pairs with a fix already backported to this tree; it
-  applies cleanly; it has zero kernel risk; it was written by the
-  subsystem maintainer; and 7.3.y routinely takes selftest updates.
-- **Against:** it does not itself fix a bug, and it adds a test rather
-  than fixing a broken one.
-- **Stable rules:** (1) obviously correct: PASS. (2) fixes a real bug:
-  FAIL on its own, but it validates a real fix present here. (3)
-  important issue: FAIL/N/A. (4) small: PASS (11 lines). (5) no new
-  features/APIs: PASS (test only). (6) applies: PASS.
-- **Exception category:** none formally. It is a regression test for a
-  stable fix in the same series.
+- **For:** it fixes a real hang mechanism, which I verified by tracing
+  the code. The change is small and simplifies the code, applies
+  cleanly, was merged by the maintainer, needs no prerequisites and has
+  no follow-up fixes.
+- **Against:** niche config, no user report, and a race window that is
+  not easy to hit.
+- **Stable rules checklist:**
 
-This is borderline, because test-only changes are not fixes. However, it
-is the companion test for a Cc: stable fix that this tree already
-carries, it applies cleanly, it passes here, and it cannot affect the
-running kernel. Taking it keeps the regression coverage together with
-the fix.
+| Rule | Result |
+|---|---|
+| Obviously correct | PASS |
+| Fixes a real bug | PASS |
+| Important issue (hang / hard lockup) | PASS |
+| Small and contained | PASS |
+| No new features or APIs | PASS |
+| Applies to this tree | PASS |
+
+- **Exception categories:** none apply.
 
 ## Verification
-- [Phase 1] Read the commit message of 8c407f829ac7b on origin/master
-  (v7.4-rc5): Link and SoB only.
-- [Phase 2] Diff: +11 lines, one new TEST in `listmount_test.c`.
-- [Phase 3] `git describe HEAD` = v7.3.6.
-- [Phase 3] `git show b399a48c1ee79`: backport of 95a5412022e43 with Cc:
-  stable and Fixes: b4c2bea8ceaa; `git merge-base --is-ancestor` reports
-  it in-tree.
-- [Phase 3] `git log --grep=statmount_listns_fixes`: series membership
-  confirmed. The three fixes are in 7.3.y; selftests e4ada0bf878ad,
-  8c407f829ac7b and 486b257357c23 are not.
-- [Phase 4] `b4 dig -a`: a single v1 6-patch series from 2026-10-21.
-- [Phase 6] `git apply --check`: clean. The HEAD file equals the
-  upstream pre-image (diff shows only the added test).
-- [Phase 6] `statmount.h` includes `<stdint.h>`; `LSMT_ROOT` and
-  `listmount()` are already used by the existing tests in the file.
-- [Phase 7] `git log v7.3..HEAD -- tools/testing/selftests | wc -l` =
-  86, so selftests are routinely taken in this series.
-- UNVERIFIED: I did not compile or run the selftest locally.
+- [Phase 1] Read the upstream commit 1184f87e2790e with `git show`; tags
+  are as listed above.
+- [Phase 2] Read the current `hvc_dcc.c`; `hvc_dcc_put_chars()` busy-
+  waits on TX-full. `hvc_write()` holds `spin_lock_irqsave`, and
+  `hvc_alloc()` calls `hvc_check_console()`.
+- [Phase 2] init/main.c: `console_init()` (line 1127) runs before
+  `smp_init()` (line 1667).
+- [Phase 3] Blame gives f377775dc0835 (v3.13) and 4419da5d5d4b1 (v5.19);
+  both are ancestors of HEAD. 1184f87e2790e is in v7.4-rc1. No follow-
+  ups in `drivers/tty/hvc/`.
+- [Phase 3] `git diff` against upstream's parent is empty, so the patch
+  applies cleanly.
+- [Phase 4] Read the v2 and v3 threads with `b4 dig -a` and `b4 mbox`,
+  and the v1 bot reply via lei. Only bot comments about the commit
+  message; no NAKs.
+- [Phase 5] arm64/Kconfig selects ARCH_HAS_PREEMPT_LAZY; Kconfig.preempt
+  limits PREEMPT_NONE to ARCH_NO_PREEMPT.
+- [Phase 6] `git describe` gives v7.3.6.
+- UNVERIFIED: which distributions ship CONFIG_HVC_DCC=y, and whether
+  anyone has actually hit this hang (there is no report).
+- UNVERIFIED: the contents of the two other replies to the v1 posting.
 
 **YES**
 
- .../selftests/filesystems/statmount/listmount_test.c  | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ drivers/tty/hvc/hvc_dcc.c | 30 ++++++++----------------------
+ 1 file changed, 8 insertions(+), 22 deletions(-)
 
-diff --git a/tools/testing/selftests/filesystems/statmount/listmount_test.c b/tools/testing/selftests/filesystems/statmount/listmount_test.c
-index 8bc82f38c42ff..e603525ce17b9 100644
---- a/tools/testing/selftests/filesystems/statmount/listmount_test.c
-+++ b/tools/testing/selftests/filesystems/statmount/listmount_test.c
-@@ -63,4 +63,15 @@ TEST(listmount_backward)
- 	}
+diff --git a/drivers/tty/hvc/hvc_dcc.c b/drivers/tty/hvc/hvc_dcc.c
+index dfc5c9c38f074..0223b26b5b284 100644
+--- a/drivers/tty/hvc/hvc_dcc.c
++++ b/drivers/tty/hvc/hvc_dcc.c
+@@ -29,6 +29,9 @@ static DEFINE_SPINLOCK(dcc_lock);
+ static DEFINE_KFIFO(inbuf, u8, DCC_INBUF_SIZE);
+ static DEFINE_KFIFO(outbuf, u8, DCC_OUTBUF_SIZE);
+ 
++/* Cached result of hvc_dcc_check() on core 0 */
++static bool dcc_core0_available;
++
+ static void dcc_uart_console_putchar(struct uart_port *port, u8 ch)
+ {
+ 	while (__dcc_getstatus() & DCC_STATUS_TX)
+@@ -90,36 +93,18 @@ static ssize_t hvc_dcc_get_chars(uint32_t vt, u8 *buf, size_t count)
  }
  
-+/* A cursor at the largest possible mount id must not wrap around. */
-+TEST(listmount_cursor_max)
-+{
-+	uint64_t list[LISTMNT_BUFFER];
-+	ssize_t nr_mounts;
-+
-+	nr_mounts = listmount(LSMT_ROOT, 0, UINT64_MAX, list,
-+			      LISTMNT_BUFFER, 0);
-+	ASSERT_EQ(nr_mounts, 0);
-+}
-+
- TEST_HARNESS_MAIN
+ /*
+- * Check if the DCC is enabled. If CONFIG_HVC_DCC_SERIALIZE_SMP is enabled,
+- * then we assume then this function will be called first on core0. That way,
+- * dcc_core0_available will be true only if it's available on core0.
++ * Check if the DCC is enabled. This function will be called once on core 0.
+  */
+ static bool hvc_dcc_check(void)
+ {
+ 	unsigned long time = jiffies + (HZ / 10);
+-	static bool dcc_core0_available;
+-
+-	/*
+-	 * If we're not on core 0, but we previously confirmed that DCC is
+-	 * active, then just return true.
+-	 */
+-	int cpu = get_cpu();
+-
+-	if (IS_ENABLED(CONFIG_HVC_DCC_SERIALIZE_SMP) && cpu && dcc_core0_available) {
+-		put_cpu();
+-		return true;
+-	}
+-
+-	put_cpu();
+ 
+ 	/* Write a test character to check if it is handled */
+ 	__dcc_putchar('\n');
+ 
+ 	while (time_is_after_jiffies(time)) {
+-		if (!(__dcc_getstatus() & DCC_STATUS_TX)) {
+-			dcc_core0_available = true;
++		if (!(__dcc_getstatus() & DCC_STATUS_TX))
+ 			return true;
+-		}
+ 	}
+ 
+ 	return false;
+@@ -265,7 +250,8 @@ static int __init hvc_dcc_console_init(void)
+ {
+ 	int ret;
+ 
+-	if (!hvc_dcc_check())
++	dcc_core0_available = hvc_dcc_check();
++	if (!dcc_core0_available)
+ 		return -ENODEV;
+ 
+ 	/* Returns -1 if error */
+@@ -279,7 +265,7 @@ static int __init hvc_dcc_init(void)
+ {
+ 	struct hvc_struct *p;
+ 
+-	if (!hvc_dcc_check())
++	if (!dcc_core0_available)
+ 		return -ENODEV;
+ 
+ 	if (IS_ENABLED(CONFIG_HVC_DCC_SERIALIZE_SMP)) {
 -- 
 2.53.0
 
