@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869247;
-	b=xhTLODdYEMKv2i9X/YTfc95QY01Gix8OdvkaVJzkwxxfCm11JDEXmkck5s0tNB+lFrcs
-	 86vNBbeLr+vnwhb2dXVVrkDsL//Zpv88SUmK8SK8fcErf2CBprIAKvQcCP8ul4SJPX9H3
-	 9G0aJlDLxmniEk0n3BNOd2qujNdQwlgFBtK4bYZppJRRmELpwKzB8It1YxRzwOdPXrn6h
-	 ec7TVdk+AsY/BNSDqq9jdsW0nNlovvVq9afeh6u5hrV8OWC73EInMjUMQm6DhJqIXqun8
-	 dEKCsVixPzVpbxLlunWKTfHJtGRRF/5YdQic61Lws/4MytdrpIDDEnggxETrOodTlpQ==
+	t=1797869249;
+	b=0u/o2lgpS8FAL0FBXtD9Jgp/RSlSgm58L3uYLeF10OaenhkaBDann5C8U/QLv6GNLGzY
+	 34CcTwXXf1WwD6oRugUuFYU9+kyy2Eucuu13EKG6ARaXJVUqG/0eqFfm5ni7GKzjTW4Y9
+	 K/6kpjg4rH/OyRUK6cLrekhmo86jf0FO0nDP+lrLIZx/pLeXOvULNQPyubzoqHHCtkwuA
+	 fL6llHRG8rWDD0jD1aqOR2mhINWouPtFLo03PlrGken03lvSqbSfoSa3yHOO1Fcvis8d3
+	 Q2cZWXzMEi09ug/FDVjJlqEcqsEoN59q+Lxfls2rh1DBhfAO9MrVeA35cGOaIRIQoog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869247;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869249;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NWs+eHph6SLt6ZSNOhwROiq6UJxA+tKLHxJVGkr2Yc0=;
-	b=TZcrB78d35BsXetSdwnLGvEcUXaFQL1l3zgyp3OAzYF+KtFO+TRN65RQJSvYrUpq76L7
-	 xmf7P4gRu0CMij5G9wLekmD7A8DFbdOirwX4uNwp/7JTn6vC6XHU0rD5qQGpy9yDN7S2p
-	 qF3Vg0jOy+aTZUecyFArD4oUvfqfatk0T8V2vun15F1XI4KftCAP8hq3m35sgPtsYRGNL
-	 T++JYjs28Q6aKvXAxZjL7h+JBgAiraPOvvcLuwOHkomMvycLuuqg+RqBm664fxML+ud2u
-	 2lbeMW6A34sa7zcSA5krEnbRAsRUf+xByoLLn+yMqeO5J9jpq+yCMTOVoVJTbclGwzA==
+	bh=9z0u7zbrfWU6jB7YnYtKUZSJdeNnyjzm6lAIzXCOies=;
+	b=O4h77gBQj3C2dZDiiM+hAEU8AGHYRQNaAlrIRolD7KkyOk1NMCryYvaZWho3aAnPvacu
+	 RgkpT5Z+avtjUwsvZDfcCmuZdn4KOqVP4MZ2sKUtSsnoMUDOjHrdVYPswHlty/KFZfCLb
+	 DM7yySH1LEDeYmus4OFcnyv8SykUHL86phNexwPtjUmvwNgwrHHoWRko7I4U7ky1SXY1i
+	 EwNR6qILfMkLtaqzIAD0Tif3x8BTLd984GcQcCU6M1KA7Wyj/z4W8Fdu+zxBWbaL6NRHF
+	 p+9ixTf5CGpZo6/rg9fkYfpThloCd7zGwYIVWp/kN/GkWYb6LzYW8Z3CQiBygydcybQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xee3yjHC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="lNMD7/DS";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5156A606A31A;
-	Mon, 21 Dec 2026 16:07:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D805D606A31A;
+	Mon, 21 Dec 2026 16:07:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xee3yjHC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2B991F000D9;
-	Mon, 21 Dec 2026 16:07:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lNMD7/DS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 309A61F000D9;
+	Mon, 21 Dec 2026 16:07:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869247;
-	bh=NWs+eHph6SLt6ZSNOhwROiq6UJxA+tKLHxJVGkr2Yc0=;
+	s=korg; t=1797869249;
+	bh=9z0u7zbrfWU6jB7YnYtKUZSJdeNnyjzm6lAIzXCOies=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xee3yjHCpRQ6ykk6cygGh5r2m1dumEsHBuaH1pu6joJXW3tz68dq+lh9AiLP4XqcO
-	 dtPSU+GydVJNJLkqaTATnpDYK/M4IKngp5rTF8iEhSBsVRe4tbHAohwVyw43hbmNlh
-	 Ehxe6s9VtHkZiLK8Axkab9cbCnlyHlODgP3PsFT4=
+	b=lNMD7/DSoUPLY8dVn2q7SwtK+Ns0UsX54+6HAz6N72aztwoFPZNvBqkSWNfwXpiKg
+	 wfPVe5RfKFrh3aLTXiyZTFY+CY2eF4yflzmPLukNRCn8xCW+Dalcv4zSwnhlrr6O29
+	 vAlBX2vNOjnvT1iv+4KYO+fmC/6d/Uuu/y52FNP8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Julius Bairaktaris <julius@bairaktaris.de>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Shengjiu Wang <shengjiu.wang@nxp.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 275/359] net: gso: count the SCTP header of encapsulated SCTP GSO packets
-Date: Mon, 21 Dec 2026 16:52:55 +0100
-Message-ID: <20261221155112.437359453@linuxfoundation.org>
+Subject: [PATCH 7.3 266/359] ASoC: fsl_sai: Enter cache-only mode before disabling clocks
+Date: Mon, 21 Dec 2026 16:52:46 +0100
+Message-ID: <20261221155112.227173810@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,56 +68,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Julius Bairaktaris <julius@bairaktaris.de>
+From: Shengjiu Wang <shengjiu.wang@nxp.com>
 
-[ Upstream commit e5058a30a2464eb3a06fb4a3623b373427058f69 ]
+[ Upstream commit c187bb58a2ca5e15b9fa53c96d066958477224cf ]
 
-skb_gso_transport_seglen() adds the SCTP common header for an SCTP GSO
-packet only in its unencapsulated branch. SCTP over UDP (RFC 6951)
-sends its GSO packets encapsulated: sctp_v4_xmit() and sctp_v6_xmit()
-add SKB_GSO_UDP_TUNNEL_CSUM and set skb->encapsulation and the inner
-transport header at the SCTP header. The encapsulated branch then
-counts only the outer UDP header, and skb_gso_size_check() adds the
-length of each frag_list member, which holds the chunks of one segment:
-every segment is counted 12 bytes short. The MTU checks of ip_forward(),
-ip6_forward(), ip_finish_output_gso() and ip6_finish_output_gso() then
-let segments that exceed the MTU by up to 12 bytes leave whole.
+Runtime suspend disables the SAI bus clock before putting the regmap
+in cache-only mode. If the interrupt handler runs in that interval,
+its volatile status read can reach the hardware with the clock off.
 
-Add the SCTP header in the encapsulated branch as well.
+Switch the regmap to cache-only mode before disabling the clocks. The
+regmap lock serializes the transition with in-flight register accesses,
+and subsequent status reads fail without touching the hardware. The
+interrupt handler already checks those read errors.
 
-An SCTP association over UDP with a 1500-byte path MTU, forwarded by a
-router whose egress has a 1496-byte MTU (QEMU, network namespaces): on
-net the router hands the egress 20 (IPv4) and 28 (IPv6) GSO packets
-with segments of up to 1500 bytes, in each of 2 runs; with this change
-none, and it counts the packets it refuses in FragFails and
-Ip6InTooBigErrors (5 runs, one with KASAN).
-
-The missing case was pointed out by the Sashiko review of the inner
-UDP header fix.
-
-Fixes: 600af7fd809a ("sctp: support for sending packet over udp4 sock")
-Fixes: 259db53ba593 ("sctp: support for sending packet over udp6 sock")
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
-Link: https://patch.msgid.link/ff8be6c888c6a45940d53ea4cd241583abeefe60.1796548830.git.julius@bairaktaris.de
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Fixes: 2277e7e36b4b ("ASoC: fsl_sai: Don't use devm_regmap_init_mmio_clk")
+Signed-off-by: Shengjiu Wang <shengjiu.wang@nxp.com>
+Link: https://patch.msgid.link/20261210020957.2465166-1-shengjiu.wang@oss.nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/gso.c | 2 ++
- 1 file changed, 2 insertions(+)
+ sound/soc/fsl/fsl_sai.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/net/core/gso.c b/net/core/gso.c
-index 1d573f2f73386..13c525f4b3b2f 100644
---- a/net/core/gso.c
-+++ b/net/core/gso.c
-@@ -154,6 +154,8 @@ static unsigned int skb_gso_transport_seglen(const struct sk_buff *skb)
- 			thlen += inner_tcp_hdrlen(skb);
- 		else if (shinfo->gso_type & SKB_GSO_UDP_L4)
- 			thlen += sizeof(struct udphdr);
-+		else if (unlikely(skb_is_gso_sctp(skb)))
-+			thlen += sizeof(struct sctphdr);
- 	} else if (likely(shinfo->gso_type & (SKB_GSO_TCPV4 | SKB_GSO_TCPV6))) {
- 		thlen = tcp_hdrlen(skb);
- 	} else if (unlikely(skb_is_gso_sctp(skb))) {
+diff --git a/sound/soc/fsl/fsl_sai.c b/sound/soc/fsl/fsl_sai.c
+index d232c8f530615..566719c28ece5 100644
+--- a/sound/soc/fsl/fsl_sai.c
++++ b/sound/soc/fsl/fsl_sai.c
+@@ -1928,6 +1928,9 @@ static int fsl_sai_runtime_suspend(struct device *dev)
+ {
+ 	struct fsl_sai *sai = dev_get_drvdata(dev);
+ 
++	/* Block register access before disabling the clocks. */
++	regcache_cache_only(sai->regmap, true);
++
+ 	if (sai->mclk_streams & BIT(SNDRV_PCM_STREAM_CAPTURE))
+ 		clk_disable_unprepare(sai->mclk_clk[sai->mclk_id[0]]);
+ 
+@@ -1939,8 +1942,6 @@ static int fsl_sai_runtime_suspend(struct device *dev)
+ 	if (sai->soc_data->flags & PMQOS_CPU_LATENCY)
+ 		cpu_latency_qos_remove_request(&sai->pm_qos_req);
+ 
+-	regcache_cache_only(sai->regmap, true);
+-
+ 	return 0;
+ }
+ 
 -- 
 2.53.0
 
