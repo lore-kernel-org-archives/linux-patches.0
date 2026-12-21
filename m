@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875428;
-	b=x5WDCH576lOFj8usTl3pqBy7QmCK/iNkHb+9XTY0kULDarBw57GKcTP5PQHE2AIO9g96
-	 K9UfLjYFFxsGgzB4Yv8hmkjtQBacFdSmFIn3hjwUmPLYvZc2CzeCIqwQzBAKgiCMkB9YR
-	 7PtT+yTXkYdc8Av9v9gA2EWceycIGROIR9v2hutQjreBy68wbBGSn83evNhBJdS2HqZla
-	 rSjTpge/5xzRKm81mwu4sIbB2LOkhsPASCUN//iNepGFN3HblewhbolYOFnDc+G50vym8
-	 JJOiRALJFWNUGrVyvsQV8Fy+JpeDGGVjGuLLIV5zS+J6fSo4n6RbJwu5MfsUff166Hw==
+	t=1797875410;
+	b=sytaGMEwEvnsIJMMDiRK7OdFvOj0Wvr13BcVaMNaxCVNnJNmManunoEWnYtOB22CgoZF
+	 V+gxsZWbcoL3jrI3yRHqTALHpwLyAZhnpK7Ai6eL2RcpFYORonJ1pZ6bRZJgrtPM1N1Hb
+	 4wkbdobCIzd7hyuRYOe1RupUHBUvRKVTbv2wrbcUfaRJeMzHsL7MHHeij/a6Ihw1IJVj7
+	 b4K0C2B3nXH5OKLH7ndKhEiWnVPvJYLQxuuMR4vm8x3+KTXUbm3grpG44/1KtZpTdzPw0
+	 /E5po52y9J+n3ik/ZkAEWCQ0RJvJbp+ad/nYnImje+OhtV1wOT2TRem9OmXDNCwV79Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875428;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875410;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=PmkaVjdS5ewH3KnkrOmPQZ0p633kNc+VlzU/5+QmNRE=;
-	b=ufDLqo+02t0tAMXXSweUI9QzXgRJX/5K2GeCHO37W7YIA9zg6jBrUqjl6UQNaVJqW6ml
-	 gz5hzFtYVu+CbrVpNkcnGcTMFGce7FwKQdj/Dy/sAA7wR9NPdXMx2VgHfHrB5CpztszzN
-	 JO2lB+DOnkcQZypGBWjW8OLcNaOzFW8VNUQRSBCz20+3LcugGNMIUMiqdkwyWPI+S+NZG
-	 wF+mF/+4WC/chaHFonQXF4b/A0Ble8cDuweNlvb+LcKuaOweKcvmM9HQMBREzneK0XJbe
-	 jkyb4MmTdTdLNcKYeHO8j+0uVk6GFjJ6c3Sv619YCYhxD25QiVeNOTAm6+4uToB6fGA==
+	bh=txd6kHZx/0RqfryPFqTkWflLTG2XkpvYa2jrXkSg93A=;
+	b=jRivlewxPY7dDN28RqGJUxgF2wK0IOU1Pq2VypUggbucdIDMERtXAO59j5jcvb71dZKR
+	 lIP17PF2AXE4BoMiknKXB8YfFEcJmXuFMNbToAukQpshH7FnJUBbWbgG03qm/z9l+CYwc
+	 FeV9Xa8GDvcsYQSCkac4sCIoEvWOk9klt2sXoZLgoebahnB32nUjZ68t95qJD/Je/hw1N
+	 DAEmKqZ5atzYf6kDf65mExilREuoq/lTb5665n1MWIGe5tIaCG7omDU9NvY7Td40/kLAB
+	 w+OHQhf5KSyA0wPGitUARa9C6KQvWBZWJ82VNLw1f92A3dtPajqZmjWUZ4UuAJXXg+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhO6U6i7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mSG8LfW0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD0E560DAA2B;
-	Mon, 21 Dec 2026 17:50:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90FCD608EBF7;
+	Mon, 21 Dec 2026 17:50:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhO6U6i7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 247C41F000DA;
-	Mon, 21 Dec 2026 17:50:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mSG8LfW0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AEE11F000DB;
+	Mon, 21 Dec 2026 17:50:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875428;
-	bh=PmkaVjdS5ewH3KnkrOmPQZ0p633kNc+VlzU/5+QmNRE=;
+	s=k20260515; t=1797875410;
+	bh=txd6kHZx/0RqfryPFqTkWflLTG2XkpvYa2jrXkSg93A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NhO6U6i7PSOHoo8xxgkM6w3p6OavqtSiRmEyLFT9otmasycTs5xXWNHeZkPeR8Z4V
-	 nKBKN+7Z8KoxmD36lWtF7Vl7tfakdIf7Q2ZAawO1xJyQYoTeBthyepuTv8kwQrf+Do
-	 sO/+UrBs+vFhRWLjWKwVdcRFhVoOCVP8sbzPeAuUAHN2hga1O+SAdfvPCHXrvXkwKC
-	 TkKqlzVZf5qwGwXLOm0AA5nGZNW5L6U1TVvaxqXAEhimPbi337uG2tnMqlpyEMzQiW
-	 j7lKMvPRQM24MTbVKQdHFfirjdNOd9qg6SCplOI/rRDo3ogn9XAUMbPUzFSVkmoqjl
-	 tlaI7md+0tKmw==
+	b=mSG8LfW0okKWorAqizSn/CfS3tusVHdN1XT3LR8RZ7oYgXjNtA4Cs+aauhzIjDkXY
+	 mCUnp7wfvtjYui6zPoLwD985IIgRuSA61SDNMV4l5kQ7E+fFv3nlDF6bOY7yDNTFza
+	 LdzGfSdD7zmJEm2tNPlDLn/mXu8Q/YH0RrsXvzq/xsa0PnbwzzyX0BHKCFatBhxiU3
+	 7rdasDfinAZxTkZ+eCYup0PK1al5tUG2jwLjiVauBmihr9Cgeu5a6xlUjBWGSumAW8
+	 A9IytQSHMXVYVwKGQMzXmbqcEZENmDFTqucD6B0T0mwUXB5fp6TqequVmOdqJZgxMh
+	 PhTDKywSX/BRw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mykyta Yatsenko <yatsenko@meta.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
+Cc: Mikolaj Kucharski <mikolaj@kucharski.name>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	bpf@vger.kernel.org,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] libbpf: Defer arena map size check to load time
-Date: Mon, 21 Dec 2026 12:08:50 -0500
-Message-ID: <20261221171316.1184659-1215-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: amd: yc: Add DMI quirk for Xiaomi REDMI Book 14 2025 (AMD)
+Date: Mon, 21 Dec 2026 12:08:40 -0500
+Message-ID: <20261221171316.1184659-1205-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,332 +72,330 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Mykyta Yatsenko <yatsenko@meta.com>
+From: Mikolaj Kucharski <mikolaj@kucharski.name>
 
-[ Upstream commit a4c6292256f1172aaed795af9e0dbd2aab6de6ec ]
+[ Upstream commit e35cdd54ef7779e97e8057d30ebb432974df60f9 ]
 
-init_arena_map_data() used the build-host page size while it opened an
-object. This could reject skeleton generation when the build host and
-target use different page sizes.
+The internal digital microphones on the Xiaomi REDMI Book 14 2025 (AMD),
+board TM2422, are not detected because the BIOS exposes neither the
+_WOV method nor the AcpDmicConnected property. The ACP6x PCI driver
+creates the acp_yc_mach platform device, but acp6x_probe() returns
+-ENODEV, so no capture card is registered.
 
-Validate the size during load, before libbpf calculates the arena data
-offset. This uses the running kernel page size and rejects an
-undersized map before relocation.
+Add a DMI quirk entry for this board, in the same way as for the
+related TM2423 board.
 
-This problem manifested when cross compiling BPF selftests for
-arm64 (64K page) on x86 (4K page). In this setup skeleton generation
-fails.
+DMI information:
+  sys_vendor:   XIAOMI
+  product_name: REDMI Book 14 2025(AMD)
+  board_vendor: XIAOMI
+  board_name:   TM2422
+  bios_version: RMARB4B1P0606
 
-Signed-off-by: Mykyta Yatsenko <yatsenko@meta.com>
-Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
-Reviewed-by: Emil Tsalapatis <emil@etsalapatis.com>
-Link: https://lore.kernel.org/bpf/20260908-libbpf_arena_thing-v1-1-0092c0e0d91b@meta.com
+The ACP is PCI 1022:15e2 rev 0x60, subsystem 1d72:2422.
+
+Diagnosis and patch were prepared with the help of an AI coding
+assistant (Claude Code); the change was reviewed and tested by the
+submitter.
+
+Signed-off-by: Mikolaj Kucharski <mikolaj@kucharski.name>
+Link: https://patch.msgid.link/awNg5lUNAYmZ2tOx@gdkpeagp.my.home.arpa
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `a4c6292256f1` to the checked-out Linux 7.3.6 tree.** On a 4
-KiB-page x86 host, I reproduced the skeleton-generation failure with
-this tree’s `verifier_arena_globals2` selftest compiled for 64 KiB
-pages. Its 32-page arena holds 2 MiB on the intended target, but
-unpatched libbpf calculated a capacity of 128 KiB and rejected the
-object. Patched bpftool generated a working skeleton from the same
-object. The 4 KiB control produced byte-identical skeletons before and
-after the patch.
-
-## Verification
+**Backport `e35cdd54ef77` to the checked-out Linux v7.3.6 tree.** On the
+reported Xiaomi TM2422, the existing driver reaches its DMI fallback but
+finds no matching board, so it returns `-ENODEV` before registering the
+internal microphone. The seven-line quirk supplies the missing match. I
+verified that the reported DMI values match exactly one entry after the
+change and that the patched driver object compiles. The submitter
+performed the hardware test. [Local probe](/home/sasha/linux-
+cve/sound/soc/amd/yc/acp6x-mach.c:963) · [Original submission](https://l
+ore.kernel.org/all/awNg5lUNAYmZ2tOx@gdkpeagp.my.home.arpa/)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** `git log` located
-  `a4c6292256f1172aaed795af9e0dbd2aab6de6ec`. The subsystem is `libbpf`,
-  the verb is *defer*, and the stated intent is to validate arena
-  capacity when preparing to load the object.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Mykyta
-  Yatsenko <yatsenko@meta.com>`, `Signed-off-by: Andrii Nakryiko
-  <andrii@kernel.org>`, `Reviewed-by: Emil Tsalapatis
-  <emil@etsalapatis.com>`, and the `Link` below. There are no `Fixes`,
-  `Reported-by`, `Tested-by`, `Acked-by`, or `Cc` trailers. [Original su
-  bmission](https://lore.kernel.org/bpf/20260908-libbpf_arena_thing-v1-
-  1-0092c0e0d91b@meta.com/)
-- **1.3 Record:** The author reports that skeleton generation failed
-  while cross-compiling BPF selftests on 4 KiB-page x86 for 64 KiB-page
-  arm64. Opening the ELF object used the build host’s page size to judge
-  a map whose capacity is specified in pages. The message gives no
-  affected kernel version or crash trace.
-- **1.4 Record:** This is an explicit build fix. The message identifies
-  the failing build step, and the before-and-after test reproduced it.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `ASoC: amd: yc`. Action `Add`. The stated
+intent is to restore internal microphone detection on the AMD REDMI Book
+14 2025 with board TM2422. |
+| 1.2 Tags | `Signed-off-by: Mikolaj Kucharski <mikolaj@kucharski.name>`
+· `Link:
+https://patch.msgid.link/awNg5lUNAYmZ2tOx@gdkpeagp.my.home.arpa` ·
+`Signed-off-by: Mark Brown <broonie@kernel.org>`. These are the complete
+commit trailers. The body attributes review and testing to the
+submitter. |
+| 1.3 Body | The submitter reports that BIOS `RMARB4B1P0606` exposes
+neither `_WOV` nor `AcpDmicConnected`. The ACP is `1022:15e2`, revision
+`0x60`, subsystem `1d72:2422`. The PCI driver creates `acp_yc_mach`, but
+machine probe returns `-ENODEV` and the capture card is missing. The
+report gives no affected kernel version or stack trace. |
+| 1.4 Hidden fix | The symptom is explicit. “Add” describes the table
+edit that repairs a user-visible failure. |
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff and correctness
 
-- **2.1 Record:** `git show --numstat` and `git diff-tree` found one
-  changed file, `tools/lib/bpf/libbpf.c`, with 13 insertions and 18
-  deletions across three functions. The supplied blob IDs match the
-  commit.
-- **2.2 Record:** `init_arena_map_data()` loses the open-time capacity
-  check and still allocates and copies the ELF data.
-  `bpf_object__init_user_btf_maps()` drops the two obsolete section
-  arguments at its call site. `bpf_object__relocate()` now compares
-  page-rounded data size with arena capacity and returns `-E2BIG` if it
-  exceeds capacity. Only the subsequent end-of-arena offset calculation
-  depends on `FEAT_LDIMM64_FULL_RANGE_OFF`.
-- **2.3 Record:** The bug is a validation-timing error. For arenas,
-  `bpf_map_mmap_sz()` returns `max_entries × sysconf(_SC_PAGE_SIZE)`. An
-  open-only build tool therefore made a target-dependent decision using
-  its own kernel. [Arena size calculation](/home/sasha/linux-
-  cve/tools/lib/bpf/libbpf.c:1848)
-- **2.4 Record:** The new check runs after any CO-RE pass, before the
-  offset subtraction, ordinary data relocations, and arena map creation.
-  It protects the subtraction and preserves rejection of genuinely
-  undersized maps. The compatibility cost is that an open-only caller
-  can now copy an object’s arena data before a later prepare/load
-  reports the size error. [Relocation ordering](/home/sasha/linux-
-  cve/tools/lib/bpf/libbpf.c:7493) · [Prepare
-  ordering](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:9116)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `sound/soc/amd/yc/acp6x-mach.c`, one hunk,
+**+7/−0**. Only `yc_acp_quirk_table[]` changes. No function body
+changes. |
+| 2.2 Before and after | On the reported firmware, a failed `_WOV`
+lookup jumps to `check_dmi_entry`. Before the patch, the reported DMI
+values select no entry and the null-card check returns `-ENODEV`.
+Afterward, the new entry supplies `&acp6x_card` and probe reaches
+`devm_snd_soc_register_card()`. |
+| 2.3 Mechanism | A board-specific firmware workaround on the normal
+device-probe path. The existing `acp6x_card` already defines a capture-
+only `DMIC capture` link. |
+| 2.4 Quality and risk | The entry follows the adjacent TM2423 quirk and
+requires both board vendor `XIAOMI` and board name `TM2422`. `DMI_MATCH`
+uses substring matching, so a longer board identifier containing
+`TM2422` from a matching vendor could also qualify. The patch changes no
+probe logic or interfaces. |
+
+The card definition, neighboring quirk, and DMI comparison are all
+present in this checkout. [Capture card](/home/sasha/linux-
+cve/sound/soc/amd/yc/acp6x-mach.c:30) · [TM2423
+entry](/home/sasha/linux-cve/sound/soc/amd/yc/acp6x-mach.c:923) · [DMI
+matching implementation](/home/sasha/linux-
+cve/drivers/firmware/dmi_scan.c:847)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Bounded `git blame` and `git show` traced the original
-  open-time check to `2e7ba4f8fd1f`, *libbpf: Recognize __arena global
-  variables*. Ancestry checks placed it after v6.8 and in v6.9-rc1,
-  making v6.9 its first mainline release. Blame traced the current
-  prepare-time offset calculation to `d7988720ef3e`.
-- **3.2 Record:** There is no `Fixes` target to follow. Independently,
-  `git merge-base --is-ancestor` confirmed the introducing commit is in
-  local `HEAD`.
-- **3.3 Record:** Path-limited file history and blame identified
-  `0238c45fbbf8` for arena relocations, `c1f61171d44b` for end
-  placement, `728ff167910e` for feature gating, and `d7988720ef3e` for
-  moving the feature check to preparation. All four are ancestors of
-  local `HEAD`. The last change moved the feature probe while leaving
-  the size check at open.
-- **3.4 Record:** The author-filtered libbpf history shows Mykyta
-  Yatsenko previously split object preparation from loading
-  (`1315c28ed809`) and exported the prepare function (`2693227c1150`).
-  `MAINTAINERS` lists signer Andrii Nakryiko as a libbpf maintainer and
-  reviewer Emil Tsalapatis as a BPF reviewer.
-  [Maintainers](/home/sasha/linux-cve/MAINTAINERS:5019)
-- **3.5 Record:** The function-name history search, ancestry checks, and
-  successful patched build identified no missing prerequisite. The
-  change works standalone on this checkout.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `fa991481b8b22` introduced the machine driver and its
+unmatched-DMI rejection in v5.16. `984795e76def` established the current
+failed-`_WOV` fallback in v6.13. `bc734d167ac5` added the neighboring
+RedmiBook 16 TM2423 entry. These date the mechanism and precedent. The
+first kernel on which anyone observed the TM2422 failure is unknown. |
+| 3.2 Fixes target | No `Fixes:` trailer or identified regression commit
+to follow. The issue is a missing board entry. |
+| 3.3 File history | Recent local changes include comparable quirks for
+HP, Acer, Lenovo and Xiaomi. The candidate is a standalone table
+addition. |
+| 3.4 Author | A path-limited author search found this candidate as
+Kucharski’s only matching commit under `sound/soc/amd` through the
+candidate revision. `MAINTAINERS` lists Vijendar Mukunda for AMD ASoC
+and Mark Brown among the ASoC maintainers. |
+| 3.5 Dependencies | I checked the nearby upstream commit
+`cadc502ad7ec`, which handles `_WOV` **returning zero**. It is absent
+from local `HEAD`. The reported TM2422 firmware **omits the method**,
+and v7.3.6 already takes the DMI fallback on evaluation failure. That
+upstream change is unnecessary for this backport. |
 
-### Phase 4 — Mailing-list research
+### Phase 4 — Mailing list and report
 
-- **4.1 Record:** `b4 dig -c a4c6292256f1` found the submission after
-  its patch-ID queries returned server errors. `-a` found a single
-  posted v1. `-m` retrieved five messages. Review identified a redundant
-  `obj->arena_data` condition, which Andrii removed when applying the
-  patch. Emil reviewed it and disputed a bot’s `SHT_NOBITS` concern. The
-  local ELF parser records arena data in the nonempty `SHT_PROGBITS`
-  branch. The thread contains no NAK or explicit stable nomination.
-  [Review thread](https://lore.kernel.org/bpf/20260908-
-  libbpf_arena_thing-v1-1-0092c0e0d91b@meta.com/#r) · [ELF section
-  handling](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:4038)
-- **4.2 Record:** `b4 dig -w` confirmed recipients included the BPF
-  list, both listed libbpf maintainers, Alexei Starovoitov, Daniel
-  Borkmann, and Kumar Kartikeya Dwivedi. Emil supplied the review;
-  Andrii confirmed the edit. The linked CI failure was an automated
-  review job whose failing step checked for a review file. [CI
-  run](https://github.com/kernel-patches/bpf/actions/runs/34258328082)
-- **4.3 Record:** The linked submission contains the author’s firsthand
-  build-failure report. The number of other affected users is
-  unverified.
-- **4.4 Record:** The submission was one unnumbered patch. Neither the
-  retrieved thread nor the revision listing identified a companion
-  patch.
-- **4.5 Record:** Direct stable-lore searches returned HTTP 403. A
-  stable-list mirror returned zero matches for the subject and for the
-  combination of arena, skeleton generation, and page size. Wider
-  stable-list discussion remains unverified and carries no weight in the
-  verdict. [Stable-list mirror search](https://www.mail-archive.com/sear
-  ch?l=stable%40vger.kernel.org&q=%22Defer+arena+map+size+check%22)
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig` matched the patch by patch ID.
+It found one revision, v1, submitted November 22, 2026. The retrieved
+thread contains the submission and Mark Brown’s November 23 upstream
+application reply. It contains no requested change, objection or
+reviewer stable nomination. |
+| 4.2 Recipients | The original email went to Mark Brown and Vijendar
+Mukunda, with `linux-sound`, `linux-kernel` and `stable` copied. Brown
+replied. The thread contains no separate review or test from Mukunda. |
+| 4.3 Bug report | Kucharski supplied the hardware and firmware
+identifiers and reported reviewing and testing the change. The archive
+search found one reporting submitter and no independent hardware test. |
+| 4.4 Series | The original subject is `[PATCH]`, `b4` returned only v1,
+and Brown’s reply identifies it as `[1/1]`. No companion patch was
+found. |
+| 4.5 Stable discussion | A stable-list search for `TM2422` returned the
+same submission and reply. The stable address was in the email Cc
+header. Neither message gives a separate stable-specific technical
+assessment. |
 
-### Phase 5 — Code semantics
+[Original report and patch](https://lore.kernel.org/all/awNg5lUNAYmZ2tOx
+@gdkpeagp.my.home.arpa/) · [Maintainer reply](https://lore.kernel.org/al
+l/179545628055.25092.17562854443052654825.b4-ty@b4/)
 
-- **5.1 Record:** No semcode tool was available. I used the diff, `git
-  grep`, and function bodies to inspect `init_arena_map_data()`,
-  `bpf_object__init_user_btf_maps()`, and `bpf_object__relocate()`.
-- **5.2 Record:** On open, `bpf_object__init_maps()` calls
-  `bpf_object__init_user_btf_maps()`, which calls
-  `init_arena_map_data()` for an arena with ELF data. On prepare/load,
-  `bpf_object_prepare()` calls `bpf_object__relocate()`. These are
-  userspace libbpf paths. [Open path](/home/sasha/linux-
-  cve/tools/lib/bpf/libbpf.c:3136) · [Prepare path](/home/sasha/linux-
-  cve/tools/lib/bpf/libbpf.c:9116)
-- **5.3 Record:** The relevant operations are `malloc()` and `memcpy()`
-  at open, followed during preparation by page-size lookup,
-  `bpf_map_mmap_sz()`, validation, and the feature-gated offset
-  calculation. Data relocation consumes that offset. Map creation
-  subsequently uses it when copying globals into the mapping. [Data
-  relocation](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:6503) ·
-  [Arena initialization](/home/sasha/linux-
-  cve/tools/lib/bpf/libbpf.c:5730)
-- **5.4 Record:** The selftest Makefile invokes `bpftool gen skeleton`.
-  Its `do_skeleton()` calls `bpf_object__open_mem()`, reaching the
-  faulty check during a normal unprivileged build. I verified this path
-  under UID 1000 with no effective capabilities. [Selftest build
-  rule](/home/sasha/linux-cve/tools/testing/selftests/bpf/Makefile:640)
-  · [bpftool open call](/home/sasha/linux-
-  cve/tools/bpf/bpftool/gen.c:1309)
-- **5.5 Record:** A nearby-code search found one arena-capacity
-  diagnostic. Array maps have a separate sizing helper. The local light-
-  skeleton change `2f81905d912b` addresses the mapping size emitted into
-  generated loaders and leaves this arena open-time check in place.
+### Phase 5 — Code semantics and reachability
+
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The diff changes static table data. Its sole local
+consumer is `acp6x_probe()`. |
+| 5.2 Callers | `acp6x_mach_driver.probe` points to `acp6x_probe()`. The
+platform bus invokes that callback when the `acp_yc_mach` device binds.
+|
+| 5.3 Callees | The probe reads `AcpDmicConnected`, evaluates `_WOV`,
+calls `dmi_first_match()`, retrieves the selected card and calls
+`devm_snd_soc_register_card()`. The added entry changes the card
+selected at the DMI step. |
+| 5.4 Call chain | `snd_acp6x_probe()` accepts PCI revision `0x60`. On
+its PDM path it registers the DMA, DMIC codec and `acp_yc_mach` platform
+devices. Machine-driver binding then evaluates the quirk. The user
+experiences the failure when trying to record, but the decision occurs
+during device probe. |
+| 5.5 Similar patterns | The local TM2423 entry uses the same board-
+vendor and board-name fields and selects the same card. I checked the
+full local table against the submitted DMI values. It yielded zero
+matches before the patch and exactly one afterward. |
+
+[PCI probe](/home/sasha/linux-cve/sound/soc/amd/yc/pci-acp6x.c:144) ·
+[Platform-device registration](/home/sasha/linux-
+cve/sound/soc/amd/yc/pci-acp6x.c:250) · [Machine-driver
+binding](/home/sasha/linux-cve/sound/soc/amd/yc/acp6x-mach.c:998)
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`; the Makefile
-  confirmed 7.3.6 at `1a0388846138`. The checked-out file contains both
-  the host-size rejection and the later offset calculation. [Open-time
-  rejection](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:3030)
-- **6.2 Record:** `git apply --check --verbose` accepted all three
-  upstream hunks with line offsets only. I applied the exact patch to a
-  temporary copy of `HEAD` and rebuilt libbpf and bootstrap bpftool
-  successfully. The checkout’s `libbpf.c` remained identical to `HEAD`.
-- **6.3 Record:** Path-limited history and direct inspection found no
-  equivalent local fix. The unpatched binary’s failure on the same
-  object independently confirmed that the bug remains present.
+| Step | Record: |
+|---|---|
+| 6.1 Local tree | `git describe HEAD` returned **`v7.3.6`**, commit
+`1a0388846138e`. The Makefile agrees. This checkout contains the driver,
+capture card, DMI fallback and TM2423 entry. Its AMD ASoC code has no
+TM2422 entry. |
+| 6.2 Apply and build | The upstream commit’s normal diff passed `git
+apply --check` at line 927, offset −28. The expanded 20-line context
+supplied in the question fails verbatim because it includes later
+unrelated board entries. The same expanded diff passes with `-C3`. The
+seven added lines require **no edits**. I applied the normal diff to a
+temporary source copy and compiled `acp6x-mach.o` with the checkout’s
+Kbuild. |
+| 6.3 Equivalent fixes | Searches of the local source and path-limited
+history found other Xiaomi quirks and firmware-detection fixes. Testing
+the reported identifiers against the current table confirmed that none
+covers this board. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem and maintainers
 
-- **7.1 Record:** **IMPORTANT** for BPF tooling. The changed file
-  belongs to the maintained userspace libbpf library used by bpftool.
-  The patch changes one library source file and no kernel execution
-  path.
-- **7.2 Record:** The last 20 commits under `tools/lib/bpf/` show active
-  maintenance, including fixes for CO-RE relocation, BTF bounds
-  checking, and skeleton loading.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** in kernel-wide scope. This is the AMD
+Yellow Carp ASoC machine driver. The affected function is the laptop’s
+built-in microphone capture. |
+| 7.2 Activity | The most recent 20 local `sound/soc/amd` commits
+include device quirks, DMA rollback fixes and configuration fixes. The
+machine-driver file also has recent board-specific additions. |
+
+[AMD ASoC maintainers](/home/sasha/linux-cve/MAINTAINERS:1047) · [ASoC
+maintainers](/home/sasha/linux-cve/MAINTAINERS:25662)
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Affected users include cross-builders generating
-  ordinary skeletons for objects with arena globals. The local
-  `verifier_arena_globals2` test declares a 32-page arena and fills it
-  with a 32-page global. Its test runner includes the generated
-  skeleton. [Selftest declaration](/home/sasha/linux-
-  cve/tools/testing/selftests/bpf/progs/verifier_arena_globals2.c:12) ·
-  [Test runner](/home/sasha/linux-
-  cve/tools/testing/selftests/bpf/prog_tests/verifier.c:13)
-- **8.2 Record:** I compiled that selftest with the arm64 target define
-  and 4 KiB and 64 KiB page constants. An initial attempt with host BTF
-  failed on an architecture-specific `thread_info` field. For the
-  successful comparison I used an arm64 BTF header and changed only its
-  page-size constant for the 64 KiB case. `readelf` confirmed arena
-  sections of 131,072 and 2,097,152 bytes. Both objects passed the
-  selftest rule’s three link passes. [Arm64 header used for compilation]
-  (https://github.com/libbpf/vmlinux.h/blob/main/include/aarch64/vmlinux
-  _6.19.h)
-- **8.3 Record:** **MEDIUM severity, deterministic build failure.** On
-  the 64 KiB object, unpatched bpftool reported 131,072 bytes of
-  capacity for 2,097,152 bytes of globals and emitted an empty skeleton
-  file. Patched bpftool emitted the header, and a program compiled
-  against it successfully opened and destroyed the skeleton. On the 4
-  KiB control, `cmp` confirmed byte-identical headers.
-- **8.4 Record:** **High benefit for the affected build, low backport
-  risk.** I also exercised the patched load path using `gen skeleton -L`
-  on the 4 KiB host. It reached the new map-specific diagnostic and
-  rejected the 2 MiB object at load. This confirms the ordinary skeleton
-  build succeeds while the capacity check still operates when loading is
-  requested.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of the reported TM2422 hardware and firmware
+with the ACP6x PCI and YC machine drivers enabled and DMI available.
+`CONFIG_SND_SOC_AMD_YC_MACH` depends on `CONFIG_SND_SOC_AMD_ACP6x` and
+ACPI. |
+| 8.2 Trigger | Ordinary device binding on the reported firmware is
+sufficient. The failure is deterministic for the supplied identifiers
+and driver path. No unprivileged action or timing race is required. |
+| 8.3 Severity | **MEDIUM**. The internal microphone capture card is
+unavailable to applications. The observed consequence is complete loss
+of that hardware function. |
+| 8.4 Benefit and risk | **High benefit for affected users, low
+regression risk.** The quirk restores the existing capture path using
+two DMI fields. The residual matching risk is the substring behavior
+described in step 2.4. |
 
-### Phase 9 — Synthesis and stable rules
+### Phase 9 — Stable decision
 
-- **9.1 Record:** The decisive evidence is the reproduced failure,
-  successful patched build, byte-identical control, preserved load-time
-  rejection, and clean application. The trade-off is later error
-  reporting for callers that open a genuinely undersized object.
-  **Unverified:** actual program loading on a 64 KiB arm64 kernel, a
-  full selftest-suite run, and wider stable-list discussion. The verdict
-  rests on the verified build failure and its correction.
-- **9.2 Record:** I checked the six requested criteria against the local
-  rules, which explicitly include build errors. [Stable kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:8)
+**9.1 Record:** The evidence in favor is a submitter-tested hardware
+failure, a verified local path to `-ENODEV`, a matching precedent, a
+clean standard-context apply and a successful object build. The
+limitations are one hardware report and substring-based board matching.
+The first affected kernel and behavior on other BIOS revisions remain
+unverified.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Same-object before/after test,
-  matching-page control, and load-path rejection |
-  | Fixes a real user-visible bug | PASS | Reproduced the reported
-  skeleton-generation failure |
-  | Important issue | PASS | Blocks building an existing BPF selftest
-  for the intended target |
-  | Small and contained | PASS | One file, three functions, +13/−18 |
-  | No new feature or API | PASS | Moves an existing internal check;
-  public interfaces are unchanged |
-  | Applies to this tree | PASS | All hunks applied and the patched
-  tools built successfully |
+**9.2 Record:** The local stable rules explicitly include hardware
+quirks among qualifying real-world fixes. [Stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9)
 
-- **9.3 Record:** The applicable stable category is a **build fix**.
-- **9.4 Record:** The exact candidate corrects a demonstrated build
-  failure on Linux 7.3.6 with no prerequisite or backport adjustment.
+| Criterion | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct and tested | PASS | Submitter-tested, local DMI
+selection verified before and after, patched object compiled. |
+| 2. Fixes a real user bug | PASS | The reported firmware leaves the
+internal microphone without a registered capture card. |
+| 3. Important issue | PASS | Complete loss of built-in microphone
+capture on the affected board qualifies as a hardware quirk. |
+| 4. Small and contained | PASS | Seven additions in one existing driver
+table. |
+| 5. No new feature or API | PASS | Reuses the existing capture card and
+registration path. |
+| 6. Applies to the local tree | PASS | The upstream commit diff applies
+without modification to v7.3.6. |
+
+**9.3 Record:** The applicable exception is a board-specific hardware
+workaround in an existing driver.
+
+**9.4 Record:** The technical evidence supports including this commit in
+the checked-out tree. No prerequisite or source-level adjustment is
+needed.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject with a file-limited Git search and read
+the full commit. Confirmed the author, all three trailers, hardware
+identifiers, firmware diagnosis and submitter’s test statement. |
+| 2 | Inspected `git show --numstat`, the full hunk, card definition,
+probe, `DMI_MATCH` macro and `dmi_matches()`. Confirmed +7/−0, both
+required substrings and reuse of the capture-only card. `git diff
+--check` passed. |
+| 3 | Blamed the local probe and neighboring entry, inspected the
+original driver and relevant follow-up commits, and checked ancestry
+against release boundaries and `HEAD`. Examined recent file history,
+function-related history, author history and `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w` and `-m` variants. Read both
+messages in the downloaded mbox. Board, author/subsystem and stable-list
+searches through b4’s Lore client returned the same thread. Direct web
+access failed, including an HTTP 403 from Lore. The mbox supplied the
+message contents and headers. |
+| 5 | Used Git grep and source inspection to trace PCI identification,
+platform-device creation, platform binding, machine probe and ASoC
+registration. Evaluated the complete DMI tables before and after
+applying the patch to a temporary copy. |
+| 6 | Verified the tag, Makefile version, `HEAD` and working-file blob.
+Checked ordinary and extended-context apply results, compiled the
+patched object and confirmed its probe, quirk table and registration
+reference with `nm`. The checkout’s `.config` has ASoC disabled, so this
+was an explicit object build. No full audio-stack or local hardware test
+was performed. |
+| 7 | Read both applicable maintainer entries and the latest 20 path-
+limited commits for the machine-driver file and AMD ASoC subsystem. |
+| 8 | Checked Kconfig, Kbuild, the PCI revision switch, PDM device-
+registration branch and missing-card return path against the submitter’s
+report. Severity and risk are assessments of that verified scope. |
+| 9 | Read the checkout’s stable rules and verified that the candidate
+is reachable from `origin/master`. Independent hardware testing,
+population size and behavior on other BIOS revisions remain unverified
+and were not used to broaden the recommendation. |
 
 **YES**
 
- tools/lib/bpf/libbpf.c | 31 +++++++++++++------------------
- 1 file changed, 13 insertions(+), 18 deletions(-)
+ sound/soc/amd/yc/acp6x-mach.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
-index 81d4e0e4c265a..db9f790333cc7 100644
---- a/tools/lib/bpf/libbpf.c
-+++ b/tools/lib/bpf/libbpf.c
-@@ -3031,20 +3031,8 @@ static int bpf_object__init_user_btf_map(struct bpf_object *obj,
- }
- 
- static int init_arena_map_data(struct bpf_object *obj, struct bpf_map *map,
--			       const char *sec_name, int sec_idx,
- 			       void *data, size_t data_sz)
- {
--	const long page_sz = sysconf(_SC_PAGE_SIZE);
--	const size_t data_alloc_sz = roundup(data_sz, page_sz);
--	size_t mmap_sz;
--
--	mmap_sz = bpf_map_mmap_sz(map);
--	if (data_alloc_sz > mmap_sz) {
--		pr_warn("elf: sec '%s': declared ARENA map size (%zu) is too small to hold global __arena variables of size %zu\n",
--			sec_name, mmap_sz, data_sz);
--		return -E2BIG;
--	}
--
- 	obj->arena_data = malloc(data_sz);
- 	if (!obj->arena_data)
- 		return -ENOMEM;
-@@ -3120,8 +3108,7 @@ static int bpf_object__init_user_btf_maps(struct bpf_object *obj, bool strict,
- 		obj->arena_map_idx = i;
- 
- 		if (obj->efile.arena_data) {
--			err = init_arena_map_data(obj, map, ARENA_SEC, obj->efile.arena_data_shndx,
--						  obj->efile.arena_data->d_buf,
-+			err = init_arena_map_data(obj, map, obj->efile.arena_data->d_buf,
- 						  obj->efile.arena_data->d_size);
- 			if (err)
- 				return err;
-@@ -7509,12 +7496,20 @@ static int bpf_object__relocate(struct bpf_object *obj, const char *targ_btf_pat
- 		bpf_object__sort_relos(obj);
- 	}
- 
--	/* place globals at the end of the arena (if supported) */
--	if (obj->arena_map_idx >= 0 && kernel_supports(obj, FEAT_LDIMM64_FULL_RANGE_OFF)) {
-+	if (obj->arena_map_idx >= 0) {
- 		struct bpf_map *arena_map = &obj->maps[obj->arena_map_idx];
-+		size_t data_sz = roundup(obj->arena_data_sz, sysconf(_SC_PAGE_SIZE));
-+		size_t mmap_sz = bpf_map_mmap_sz(arena_map);
-+
-+		if (data_sz > mmap_sz) {
-+			pr_warn("map '%s': declared ARENA map size (%zu) is too small to hold global __arena variables of size %zu\n",
-+				arena_map->name, mmap_sz, obj->arena_data_sz);
-+			return -E2BIG;
+diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
+index 64e5620c7ceb2..2fc16cc62cb8a 100644
+--- a/sound/soc/amd/yc/acp6x-mach.c
++++ b/sound/soc/amd/yc/acp6x-mach.c
+@@ -969,6 +969,13 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
+ 			DMI_MATCH(DMI_BOARD_NAME, "TM2423"),
+ 		}
+ 	},
++	{
++		.driver_data = &acp6x_card,
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "XIAOMI"),
++			DMI_MATCH(DMI_BOARD_NAME, "TM2422"),
 +		}
- 
--		obj->arena_data_off = bpf_map_mmap_sz(arena_map) -
--				      roundup(obj->arena_data_sz, sysconf(_SC_PAGE_SIZE));
-+		/* place globals at the end of the arena (if supported) */
-+		if (kernel_supports(obj, FEAT_LDIMM64_FULL_RANGE_OFF))
-+			obj->arena_data_off = mmap_sz - data_sz;
- 	}
- 
- 	/* Before relocating calls pre-process relocations and mark
++	},
+ 	{
+ 		.driver_data = &acp6x_card,
+ 		.matches = {
 -- 
 2.53.0
 
