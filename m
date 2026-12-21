@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874160;
-	b=1H2Ps3qxb9o54tseEdZwDBHFM1InNYNIgrquzxz61L4Q3F7wThlWEoVisvVO3YBtVpms
-	 HfjNTULOknuB+E6WWSYeabdjX0VkE08z8aO1+OZSerbU13wH0ZRfJaa0caimDugKQhB6O
-	 cTuz6g1TIGjQcE8A1WhGlzDc6eOMyQ8dfl1uruLIZgZBdF2rkvM5TN1tpYqguGk6If2Mj
-	 vH6TscAhzExaN92235O0YU0ZpZSNwjLhJTezywx0/L3QnqUtzGeSSvRC2sZhsRxUX+6EJ
-	 4hiChzEPTu4+gOrkXpl1lQ8EQsYRLPjjKf27329wiU8F7Pg2Q8kOTKfoht/xd0IhPag==
+	t=1797874161;
+	b=Qp5L3/sPjZ6pqZoOV7+TYQcJujte4MuxR5kolbDLj63co57TkDo4eZ/CqHxWQTU7WLku
+	 UXcE2e0rLBd8hvF7RUqrq9jxuqt2L5GUBnQavm/uxDZ3sNO6Y3V0dountTW4LFJk+zIYa
+	 jj0yfmXmMtcyOpEx9XjOKRxAHxywDjiDOawZN1pcZzC/JUqO3rjMfrOOkcaghDR05BKP8
+	 f7SDW6A1dVG4PqaIbDc3SQExNZ6LCQ2Fr5deDl2FUOwUbcWpkDCVEZhsvQNOnSF0lbY5o
+	 k4be/meJCnXzrGavpWm/zrc+1L9WEKwjQ9l+gA6ra7viNZGP6rjGaPvDweexX+JNPhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874160;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874161;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=pRExD+nciriggoeCyuHL5RRymFB3X/YBq4PsVE0K3YY=;
-	b=lbN4POZ6MEtKD/DpQGCCvdci42PC9wsd04oGzq8YEiZXnTjvCRU2p7kd1urwlpDrkWxt
-	 lb/+5mMUEL691uvLgst93RuiP68v7u3Y2Sj1sFtg/gmjjYxhfLLuuA6EHTPTGglWObLVM
-	 ldqmbvYBfFXc8Zeu5Lylh0oTi8N4tGaFIssPBkm+FgAzFGwrpbxPsULdRFNvc34iDP+lA
-	 Ha1x4XxdfBaH0nz0RqnYitxDBydyBC42zpUFJkQqP/OXn0ENRDzUYEloRJr0qU2JS21PL
-	 eIxanLVFWp3hKKjCvtKkYXfbbJsAfuNI62zZgZP8AP3lUacMCcrIHuiI/PNpaUTS/3g==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=sc0wYZEdQAkVOx9ynLP6qbouqx4JWs2hmpopzxR/zBU=;
+	b=y0zDEy2jLIPlsCm2ylQaUH78mjSp4jhUXOQvi8l24MYzlfd2nwLZOJ8Q4VS0N+okN5kS
+	 d7nDJEGJBs7YA8RS3aGxx+AmWWZUnghlPIy3p7G453zVtWIAkq0texd3xlga+oVjGgCdv
+	 SazIXVvJ0Q4SebeOQe1lramKB1aLngNC5kFwe5I4kCfGiWOZdzOLkBD2ORHR4lIC280xB
+	 rgR4CYnzpqrtlFtgEbo3wCBloV1fsyCOd1vKJakgInBiUpXFbf5yh6q0VakRppH09VGft
+	 kH4Owgshx4dwyIrlOD3YB10TCQaRDw9u0nq4FApj5crxgwndzgTAJ9c6qehMT6Rq4tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oximvS2x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDRhB8W7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76CF160EE545;
-	Mon, 21 Dec 2026 17:29:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD7ED606CBBC;
+	Mon, 21 Dec 2026 17:29:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oximvS2x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 077581F000E4;
-	Mon, 21 Dec 2026 17:29:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDRhB8W7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80E701F000D9;
+	Mon, 21 Dec 2026 17:29:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874160;
-	bh=pRExD+nciriggoeCyuHL5RRymFB3X/YBq4PsVE0K3YY=;
+	s=k20260515; t=1797874161;
+	bh=sc0wYZEdQAkVOx9ynLP6qbouqx4JWs2hmpopzxR/zBU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oximvS2x3j/1DtQe7T0iGCuzQwph1BrxMq4N0Hya8rqsZ8+Qc1H2Ud0S29Poif/7v
-	 WHS2haH0JSKFeFpQ0h/RwURWtBD7+dsuN9rhcLJCYVoXXOQmp2RXzjSnSUsSijqvZp
-	 wkc9/a4yhYKV4gkv1xTz2jWFpFvUbvQ7KPNCxrz1Vc26JshWQsAY5J37VO8yjdAZBN
-	 KEU1BCfi8rL1SUqxzmt0bzTyP6kWb8krWlF1ICQ8jtOy8eOR3n8U5ZToCdtjpLtjdl
-	 CEIuRk+3lpRqJnjeZ/aZfgRFSXiRqfEtrXKGhMwyM/LmG+2FUmQsfdZYTKVfZavyJ3
-	 4VV0f45ZyvU/Q==
+	b=gDRhB8W70YZ8F3rfyC+JbtcWCYfFcONEBHKhbqY5NLM6LdZE/sGxiD/nz8vSRHMdS
+	 YA/QJhDjX4OMFkgsHnzeolsk5QcFb5ef5v8Pv5/Ee53Cq9mlaxQthm6r4juFCN3jOE
+	 UTr4I0mqmpvdA76DIeOCtkU9c83d2msX4J4P0uVYoowCQ4KIdKkUeNs+Z4rurcfFaT
+	 kSFsDna/RPgecBAJil2KDZ3hT0DFSXkgTYPpK9X/iI7RtsocbwwDtJswQDO66/Ujlu
+	 aALNH+j4W/JG+0kLnv1+kAxwTsGrklfEEIXtsfWiUQEYAhbNE3XxVxiC16K/IXKmyy
+	 rViDIMEWGf94w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: ZhaoJinming <zhaojinming@uniontech.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+Cc: Deepanshu Kartikey <kartikey406@gmail.com>,
+	syzbot+7134530b25073b4ef373@syzkaller.appspotmail.com,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Rihyeon Kim <rihyeon8648@gmail.com>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	marcel@holtmann.org,
-	johan.hedberg@gmail.com,
-	luiz.dentz@gmail.com,
-	linux-bluetooth@vger.kernel.org,
+	linux-pci@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] Bluetooth: virtio_bt: Fix use-after-free and memory leak in probe error paths
-Date: Mon, 21 Dec 2026 11:57:06 -0500
-Message-ID: <20261221171316.1184659-511-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] PCI/sysfs: Reject unaligned resource I/O port accesses
+Date: Mon, 21 Dec 2026 11:57:07 -0500
+Message-ID: <20261221171316.1184659-512-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,269 +69,219 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: ZhaoJinming <zhaojinming@uniontech.com>
+From: Deepanshu Kartikey <kartikey406@gmail.com>
 
-[ Upstream commit 9fb154391dcf2ddc869273091cd13a52104a7855 ]
+[ Upstream commit c6479aac4f877d2c64b0eb3553ddd529423a9074 ]
 
-When virtbt_open_vdev() fails in virtbt_probe(), hci_free_dev(hdev) is
-called without first calling hci_unregister_dev(hdev). Since
-hci_register_dev() already succeeded, the HCI device remains registered
-while its memory is freed, leading to a use-after-free when accessed
-via sysfs or HCI sockets.
+pci_resource_io() validates that off+count stays within the BAR's range but
+never checks that the resulting port is aligned to the access size. A
+pwrite64()/pread64() on a resourceN file with an odd offset and count=2 or
+count=4 reaches outw()/outl() with a misaligned address. On arm64 this
+becomes a store/load to a Device-memory mapping (PCI_IOBASE + port), which
+architecturally requires natural alignment, causing an alignment fault and
+kernel oops.
 
-Additionally, the probe function leaks the virtio_bluetooth structure
-(vbt) in several error paths:
-  - When virtio_find_vqs() fails, vbt is not freed.
-  - When hci_alloc_dev() or hci_register_dev() fails, vbt is not freed.
-  - When virtbt_open_vdev() fails, vbt is not freed.
+Reject misaligned accesses before they reach the low-level accessor.
 
-Furthermore, when virtbt_open_vdev() fails after virtio_device_ready()
-has been called, the device is left live (DRIVER_OK set) while its
-virtqueues are torn down, and any scheduled work is not flushed,
-potentially allowing a use-after-free from device-initiated callbacks.
-
-Fix all of these by restructuring the error labels to properly unwind
-in reverse order of the allocation/registration sequence. The new
-labels err_del_vqs and err_free_vbt ensure that del_vqs and kfree(vbt)
-are called as appropriate for each failure point. For the
-virtbt_open_vdev() failure path, call virtio_reset_device() and
-virtbt_close_vdev() before unregistering the HCI device, matching the
-cleanup pattern in virtbt_remove().
-
-Signed-off-by: ZhaoJinming <zhaojinming@uniontech.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Reported-by: syzbot+7134530b25073b4ef373@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=7134530b25073b4ef373
+Signed-off-by: Deepanshu Kartikey <kartikey406@gmail.com>
+Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
+Tested-by: Rihyeon Kim <rihyeon8648@gmail.com>
+Acked-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260809045946.15638-1-kartikey406@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.6 (YES). It fixes a use-after-free
-and several leaks in `virtbt_probe()` error paths. The fix is small,
-applies cleanly here, and only changes code that runs when probe fails.
+The lore search for stable-list discussion timed out, so I'm writing up
+with that check marked unverified.
 
-## Phase 1: Commit message forensics
-- **1.1** Record: [Bluetooth: virtio_bt] [Fix] [use-after-free and
-  memory leak in the probe error paths]
-- **1.2** Record: tags are the author's SoB (ZhaoJinming, uniontech) and
-  the maintainer's SoB (Luiz Augusto von Dentz). There is no Fixes:,
-  Reported-by:, Tested-by:, Reviewed-by:, Link: or Cc: stable.
-- **1.3** Record: the message describes three bugs:
-  1. When `virtbt_open_vdev()` fails, `hci_free_dev()` runs on an hdev
-     that is still registered, so later sysfs or HCI socket access hits
-     freed memory.
-  2. `vbt` leaks on every probe failure after its allocation.
-  3. When `virtbt_open_vdev()` fails, the device is left in DRIVER_OK
-     with its vqs deleted, and the rx work is never flushed.
-- **1.4** Record: this is an explicit fix, not a hidden one.
+## Analysis: PCI/sysfs: Reject unaligned resource I/O port accesses
+(upstream c6479aac4f877)
 
-## Phase 2: Diff analysis
-- **2.1** Record: one file, `drivers/bluetooth/virtio_bt.c`, +13/−8.
-  Only `virtbt_probe()` changes. Surgical, single function.
-- **2.2** Record, per hunk:
-  - `virtio_find_vqs` failure: was `return err` (leaks vbt), now `goto
-    err_free_vbt`.
-  - `hci_alloc_dev` failure: was `goto failed` (del_vqs only), now `goto
-    err_del_vqs`, which also frees vbt.
-  - `hci_register_dev` failure: was `hci_free_dev` + `goto failed`, now
-    `hci_free_dev` + `goto err_del_vqs`.
-  - `virtbt_open_vdev` failure: was `hci_free_dev` with no unregister.
-    Now it runs `hci_unregister_dev`, `virtio_reset_device`,
-    `virtbt_close_vdev`, `hci_free_dev`, then `goto err_del_vqs`.
-- **2.3** Record: two bug classes. The open-failure path is a missing-
-  unregister UAF. The rest are leaks on error paths.
-  `hci_register_dev()` adds hdev to `hci_dev_list` and sysfs and queues
-  `hdev->power_on` (`net/bluetooth/hci_core.c:2650`). Freeing it without
-  `hci_unregister_dev()` leaves a dangling list entry and a pending work
-  item.
-- **2.4** Record: the fix is obviously correct. The new open-failure
-  sequence matches `virtbt_remove()` line for line. The success path is
-  unchanged, so regression risk is very low. One nit: the message says
-  reset/close happen "before unregistering", but the code (correctly)
-  unregisters first, same as `virtbt_remove()`.
+### Phase 1: Commit message
+- **1.1** Subsystem is `PCI/sysfs`. The verb is "Reject", which adds a
+  missing input check. The commit stops unaligned 2- and 4-byte I/O port
+  accesses through the `resourceN` sysfs files.
+- **1.2** Tags:
+  - Reported-by: syzbot+7134530b25073b4ef373, with a Closes: link to the
+    syzkaller report. It is fuzzer-found.
+  - Tested-by: Rihyeon Kim.
+  - Acked-by: Manivannan Sadhasivam (PCI controller co-maintainer).
+  - Applied by Bjorn Helgaas, the PCI maintainer.
+  - Link: to the patch.msgid of the v1 submission.
+  - No Fixes: or Cc: stable tag, which is expected for a commit that
+    needs manual review.
+- **1.3** The bug: `pci_resource_io()` checks that `off + count` stays
+  inside the BAR, but it never checks that the port is aligned to the
+  access size. `pread64()` or `pwrite64()` with an odd offset and
+  `count` of 2 or 4 then calls `inw()/outw()/inl()/outl()` on a
+  misaligned port. On arm64 that becomes an access to Device memory at
+  `PCI_IOBASE + port`, which must be naturally aligned. The result is an
+  alignment fault and a kernel oops.
+- **1.4** This is an explicit crash fix, not a hidden one.
 
-## Phase 3: Git history
-- **3.1** Record: blame shows the vbt leaks and the `hci_register_dev`
-  path come from afd2daa26c7a (driver added, v5.13). The `open_failed`
-  path, which skips unregister, comes from dc65b4b0f90a ("Bluetooth:
-  virtio_bt: fix device removal", merged for v6.2). Both are in this
+### Phase 2: Diff analysis
+- **2.1** One file, `drivers/pci/pci-sysfs.c`, gains 3 lines in
+  `pci_resource_io()`. It is a surgical, single-function change.
+- **2.2** Before the change, any in-bounds offset with `count` of 1, 2
+  or 4 went straight to the port accessor. After it, a port not aligned
+  to `count` returns -EINVAL first.
+- **2.3** The bug class is missing input validation that leads to an
+  alignment fault and an oops.
+- **2.4** The fix is obviously correct:
+  - For `count` of 1, 2 or 4, `IS_ALIGNED(port, count)` is exactly the
+    right check.
+  - For any other `count`, the mask test is meaningless, but the
+    `switch` already rejects those sizes with -EINVAL. Sashiko raised
+    this point, and both the tester and Maciej Rozycki confirmed it
+    makes no difference.
+  - The only behaviour change is that unaligned multi-byte accesses now
+    fail. On x86 those used to succeed, because unaligned `in`/`out`
+    instructions are legal there. Such accesses are nonsensical for
+    device registers, so the regression risk is negligible.
+
+### Phase 3: Git history
+- **3.1** Blame shows the bounds checks date from 8633328be2426 (Alex
+  Williamson, 2010) and dca40b186b757 (2017). The bug has existed since
+  the I/O BAR read/write support was added.
+- **3.2** There is no Fixes: tag. The bug predates every active stable
   tree.
-- **3.2** Record: no Fixes: tag. The effective origins are afd2daa26c7a
-  and dc65b4b0f90a, both present here.
-- **3.3** Record: recent file history in this tree has rx hardening
-  fixes (21bd244b6de5, daf23014e5d9, 502adc06ba76), already in 7.3.6.
-  Unrelated to probe. The fix is standalone (b4 shows v1, single patch).
-- **3.4** Record: the author is not the subsystem maintainer. The BT
-  maintainer applied it.
-- **3.5** Record: no dependencies. It uses only `virtio_reset_device()`
-  and `virtbt_close_vdev()`, which `virtbt_remove()` already uses in
-  this file.
+- **3.3** Recent file history includes 04fbecc947ec3 ("Only allow
+  supported resource types in I/O and MMIO helpers"), which is already
+  in this tree. Upstream, the only change to this file between v7.3 and
+  c6479aac4f877 is c6479aac4f877 itself. The commit is standalone, not
+  part of a series.
+- **3.4** The author is an occasional syzbot-fix contributor. The commit
+  went in through Bjorn's `pci/sysfs` branch.
+- **3.5** No prerequisites. `IS_ALIGNED` is long-standing.
 
-## Phase 4: Mailing list
-- **4.1** Record: `b4 dig` found one revision, v1 (20260811-virtio-bt-
-  fix-probe-errors-v1-1-2f1acfde8336@uniontech.com). The applied version
-  is the only one. The thread has 3 messages: the patch, the bluez CI
-  bot (all checks PASS: checkpatch, builds, sparse, TestRunnerSetup),
-  and the patchwork "applied to bluetooth-next" notice (444612a87229).
-- **4.2** Record: sent to Marcel Holtmann and Luiz von Dentz, Cc linux-
-  bluetooth and LKML. No human review replies, no NAKs.
-- **4.3** Record: no bug report. Found by code inspection.
-- **4.4** Record: standalone single patch.
-- **4.5** Record: a `lei` search returned nothing usable, and my local
-  review notes have no record of this commit.
+### Phase 4: Mailing list
+- **4.1** `b4 dig` found `[PATCH] PCI: sysfs: Reject unaligned resource
+  I/O port accesses` at 20260809045946.15638-1-kartikey406@gmail.com.
+  The thread went as follows:
+  - Sashiko flagged the non-power-of-two `count` point.
+  - David Laight suggested putting per-case `& 1` / `& 3` checks in the
+    switch instead, and the author sent a v2 along those lines.
+  - Maciej Rozycki argued that v1 was clearer and correct.
+  - Bjorn applied v1 to `pci/sysfs` for v7.4. The upstream diff matches
+    v1.
+  - There were no NAKs.
+- **4.2** Bjorn Helgaas applied it, Manivannan Sadhasivam acked it, and
+  both are PCI maintainers.
+- **4.3** Rihyeon Kim tested it on v7.2-rc4 arm64 defconfig under QEMU,
+  over every offset and width on an I/O BAR:
+  - Unaligned 2- and 4-byte accesses went from an oops to -EINVAL, in
+    both read and write directions.
+  - Aligned accesses were unchanged.
 
-## Phase 5: Semantic analysis
-- **5.1** Record: only `virtbt_probe()` is modified.
-- **5.2** Record: `virtbt_probe()` is the `.probe` of `virtbt_driver`
-  (`module_virtio_driver`). It runs when a virtio-bt device binds in a
-  guest.
-- **5.3** Record: `virtbt_open_vdev()` fails only if
-  `alloc_skb(GFP_KERNEL)` or `virtqueue_add_inbuf()` fails.
-  `virtbt_close_vdev()` does `cancel_work_sync(&vbt->rx)` and drains
-  unused buffers. `hci_unregister_dev()` runs
-  `disable_work_sync(&hdev->power_on)`, plus the rx/cmd/tx work, and
-  removes hdev from `hci_dev_list`.
-- **5.4** Record: reached at device probe, which only fails under memory
-  pressure or with a broken or misbehaving virtio device. Once the open
-  path fails, the freed-but-registered hdev is reachable by userspace
-  through HCI sockets and sysfs, and by the queued `power_on` work.
-- **5.5** Record: no other instance; this is the only probe in this
-  driver.
+  Rihyeon also noted that the read path has no lockdown check, so reads
+still fault even when lockdown is at integrity level or above.
+- **4.4** The patch is standalone. v2 was not applied.
+- **4.5** A lore search for stable discussion timed out (UNVERIFIED).
 
-## Phase 6: Local tree
-- **6.1** Record: the tree is v7.3.6. The buggy code is present exactly
-  as in the pre-fix upstream. The upstream commit (9fb154391dcf) is not
-  an ancestor of HEAD.
-- **6.2** Record: `git apply --check` of the upstream patch succeeds
+### Phase 5: Code semantics
+- **5.1/5.2** `pci_resource_io()` is called only from
+  `pci_read_resource()` and `pci_write_resource()`. Those are the
+  read/write handlers of the `resourceN` bin attributes, which are mode
+  0600 (`pci-sysfs.c:1298`, `:1307`).
+- **5.3** It calls `inb/inw/inl` and `outb/outw/outl`. On arm64,
+  `_inw()` in `include/asm-generic/io.h:596` does
+  `__raw_readw(PCI_IOBASE + addr)`, which is a Device-memory MMIO
+  access.
+- **5.4** The crash is reachable from userspace via `pread`/`pwrite` on
+  `/sys/bus/pci/devices/*/resourceN` for any I/O BAR. It needs root, and
+  syzbot reproduced it.
+- **5.5** No sibling accessors with the same issue are in scope.
+
+### Phase 6: The local tree
+- **6.1** The tree is v7.3.6, and the buggy code is present at
+  `drivers/pci/pci-sysfs.c:1195-1239`.
+- **6.2** The local blob `1f21856aac8a7` is exactly the pre-image index
+  in the upstream commit, and `git apply --check` succeeds. It applies
   cleanly.
-- **6.3** Record: no other fix for these paths is in this tree. Mainline
-  and linux-next have no follow-up that references 9fb154391dcf.
+- **6.3** No equivalent fix is already in the tree.
 
-## Phase 7: Subsystem
-- **7.1** Record: Bluetooth transport driver for virtio guests,
-  PERIPHERAL (VMs exposing virtio-bt).
-- **7.2** Record: the file gets occasional fixes, recently a hardening
-  series.
+### Phase 7: Subsystem
+PCI core sysfs is an important subsystem. Impact is limited to
+architectures where port I/O is MMIO-backed with strict alignment
+(arm64, and likely others using `PCI_IOBASE`) and that have I/O BARs.
 
-## Phase 8: Impact and risk
-- **8.1** Record: affects guests with `CONFIG_BT_VIRTIO` and a virtio-bt
-  device.
-- **8.2** Record: triggered by probe failures: allocation failure,
-  `find_vqs` failure, `hci_register_dev` failure, or `add_inbuf` failure
-  (a hostile or broken device in untrusted-host setups). Rare. Users
-  can't trigger the failure themselves, but once it happens they can
-  reach the freed hdev.
-- **8.3** Record: UAF of a registered hci_dev, which means a crash or
-  memory corruption: HIGH. The vbt leaks are LOW.
-- **8.4** Record: benefit is moderate (a real UAF on a rare path). Risk
-  is very low (13/8 lines, error paths only, copies the existing remove
-  sequence). The ratio favours backporting.
+### Phase 8: Impact and risk
+- **Who is affected:** arm64 and similar platforms with PCI I/O BARs.
+- **Trigger:** a root user, or a root-run tool or fuzzer, reads or
+  writes a `resourceN` file with an unaligned offset. The read side
+  bypasses lockdown.
+- **Severity:** a kernel oops (alignment fault), which is HIGH.
+- **Risk:** 3 lines of input validation, so very low.
+- **Benefit vs risk:** moderate benefit for very low risk, a clearly
+  favourable trade.
 
-## Phase 9: Synthesis
-- **9.1** For: a real UAF (registered hdev freed, `power_on` work still
-  queued) and real leaks; tiny; clean apply; same teardown as
-  `virtbt_remove()`; maintainer applied it; CI passed. Against: rare
-  trigger; no Tested-by or human review. Unresolved: the patched file
-  was not compiled locally.
-- **9.2**
-  1. Obviously correct and tested: PASS (matches the remove path;
-     upstream CI build passed).
-  2. Fixes a real bug: PASS (code-verified missing `hci_unregister_dev`
-     and missing `kfree(vbt)`).
-  3. Important issue: PASS (UAF), though only on rare paths.
-  4. Small and contained: PASS (+13/−8, one function).
-  5. No new features or APIs: PASS.
-  6. Applies to the local tree: PASS (clean).
-- **9.3** Record: no exception category; this is a normal bug fix.
-- **9.4** Decision: YES.
+### Phase 9: Synthesis
+- **For backporting:** syzbot-reproduced oops, tested on arm64, acked
+  and applied by the PCI maintainers, 3 lines, applies cleanly, and the
+  bug has existed since 2010.
+- **Against:** the trigger needs root, and the affected architectures
+  are a subset.
+- **Stable rules:**
+  1. Obviously correct and tested: PASS
+  2. Fixes a real bug: PASS (syzbot)
+  3. Important issue: PASS (oops)
+  4. Small and contained: PASS (3 lines)
+  5. No new features or APIs: PASS
+  6. Applies to this tree: PASS (clean)
 
 ## Verification
-- [Phase 1] Read the upstream commit
-  9fb154391dcf2ddc869273091cd13a52104a7855 message: only SoBs, no other
-  tags.
-- [Phase 2] Read the local `virtbt_probe()`: confirmed `open_failed`
-  calls `hci_free_dev` without `hci_unregister_dev`, and `vbt` is never
-  freed on any error path.
-- [Phase 3] `git blame`: error paths come from afd2daa26c7a (v5.13) and
-  dc65b4b0f90a (merged for v6.2). Both are in v7.3.6.
-- [Phase 3] `git describe --contains 9fb154391dcf` gives next-20261015,
-  and `merge-base --is-ancestor` confirms it is NOT in HEAD.
-- [Phase 3] Mainline and linux-next show no commits referencing
-  9fb154391dcf (no follow-up fixes).
-- [Phase 4] `b4 dig -a`: single v1 revision. `b4 dig -m`: 3-message
-  thread (patch, CI all PASS, applied notice). No reviewer comments.
-- [Phase 5] `hci_unregister_dev` (hci_core.c:2666) disables `power_on`
-  and the other work items. `hci_register_dev` queues `power_on`
-  (hci_core.c:2650).
-- [Phase 5] `virtbt_open_vdev` fails only on `alloc_skb` or
-  `virtqueue_add_inbuf` failure (virtio_bt.c:30-64).
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` of the
-  upstream patch: clean.
-- [Phase 4] `lei` lore search returned nothing usable; local review
-  notes have no record of this commit.
-- UNVERIFIED: no local compile of the patched file. It applies cleanly
-  and only uses identifiers already used in this file.
-- UNVERIFIED: no runtime reproduction of the UAF; the analysis rests on
-  reading the code.
+- [Phase 1] Ran `git show c6479aac4f877`. The tags match the candidate:
+  syzbot Reported-by and Closes, Tested-by, Acked-by, Bjorn's SoB.
+- [Phase 2] The diff is +3 lines in `pci_resource_io()` only.
+- [Phase 3] `git blame -L 1204,1213`: the bounds checks come from
+  8633328be2426 (2010) and dca40b186b757 (2017), and 04fbecc947ec3 is
+  present locally.
+- [Phase 3] `git describe --contains`: the upstream commit is in
+  v7.4-rc1 (pci-v7.4-changes).
+- [Phase 4] `b4 dig -c` plus a saved mbox of 12 messages. I read
+  Sashiko's comment, Rihyeon's test report, Laight's v2 suggestion,
+  Maciej's support for v1, and Bjorn's "Applied to pci/sysfs for v7.4".
+- [Phase 5] `_inw()` in `include/asm-generic/io.h:596` uses
+  `__raw_readw(PCI_IOBASE + addr)`, and arm64 defines `PCI_IOBASE`.
+- [Phase 5] The `resourceN` attributes are mode 0600, so the trigger
+  needs root.
+- [Phase 6] `git describe HEAD` gives v7.3.6. The local blob
+  `1f21856aac8a7` equals the upstream pre-image, and `git apply --check`
+  passes.
+- UNVERIFIED: the lei search of lore for stable-list discussion and the
+  v2 posting timed out.
+- UNVERIFIED: I did not fetch the syzkaller report page itself. The
+  crash details come from the commit message and the tester's arm64 QEMU
+  reproduction.
+
+This is a small, obviously correct fix for a syzbot-found kernel oops
+whose bug is present in v7.3.6, and the patch applies cleanly.
 
 **YES**
 
- drivers/bluetooth/virtio_bt.c | 21 +++++++++++++--------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+ drivers/pci/pci-sysfs.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/bluetooth/virtio_bt.c b/drivers/bluetooth/virtio_bt.c
-index c67f329b67529..638140406b06e 100644
---- a/drivers/bluetooth/virtio_bt.c
-+++ b/drivers/bluetooth/virtio_bt.c
-@@ -315,12 +315,12 @@ static int virtbt_probe(struct virtio_device *vdev)
+diff --git a/drivers/pci/pci-sysfs.c b/drivers/pci/pci-sysfs.c
+index 1965c02532db3..d337b9649f874 100644
+--- a/drivers/pci/pci-sysfs.c
++++ b/drivers/pci/pci-sysfs.c
+@@ -1212,6 +1212,9 @@ static ssize_t pci_resource_io(struct file *filp, struct kobject *kobj,
+ 	if (port + count - 1 > pci_resource_end(pdev, bar))
+ 		return -EINVAL;
  
- 	err = virtio_find_vqs(vdev, VIRTBT_NUM_VQS, vbt->vqs, vqs_info, NULL);
- 	if (err)
--		return err;
-+		goto err_free_vbt;
- 
- 	hdev = hci_alloc_dev();
- 	if (!hdev) {
- 		err = -ENOMEM;
--		goto failed;
-+		goto err_del_vqs;
- 	}
- 
- 	vbt->hdev = hdev;
-@@ -390,20 +390,25 @@ static int virtbt_probe(struct virtio_device *vdev)
- 	if (hci_register_dev(hdev) < 0) {
- 		hci_free_dev(hdev);
- 		err = -EBUSY;
--		goto failed;
-+		goto err_del_vqs;
- 	}
- 
- 	virtio_device_ready(vdev);
- 	err = virtbt_open_vdev(vbt);
--	if (err)
--		goto open_failed;
-+	if (err) {
-+		hci_unregister_dev(hdev);
-+		virtio_reset_device(vdev);
-+		virtbt_close_vdev(vbt);
-+		hci_free_dev(hdev);
-+		goto err_del_vqs;
-+	}
- 
- 	return 0;
- 
--open_failed:
--	hci_free_dev(hdev);
--failed:
-+err_del_vqs:
- 	vdev->config->del_vqs(vdev);
-+err_free_vbt:
-+	kfree(vbt);
- 	return err;
- }
- 
++	if (!IS_ALIGNED(port, count))
++		return -EINVAL;
++
+ 	switch (count) {
+ 	case 1:
+ 		if (write)
 -- 
 2.53.0
 
