@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868539;
-	b=0DfdEqY8uOsxXJ6+/ejKmpvH+3s9eQDpC+SbW61LJtpUWqD5amoeA3pEEvLbT3ZSczQY
-	 C0hZoojNzKSFacWn/x7c7CJVqhlIBrdEC7clD8nniVhHd1Ig2QQqF6FXb2GCZ/dkGw8KG
-	 C3a+Qr9q4XXN0sQ5ElmUTfEGCPE307T61GyQqC1PGsadnw443dr8+59ntB9quAD4GmAin
-	 /e7UPc7Nbz75S/qfFQXxfmlLTcZSfAgF2wkQSisFog4jP9dNwGTVnaFL0VliJnTlGPDCc
-	 PcXPaPKxz4OBKvliVqMeXL+2zXwvTJijzMplntpYtUIU+DEzU4MIAve9TIinH14F2vg==
+	t=1797868541;
+	b=3EubdXm8ILTiqX2qj9GXHjLWuqj2D/apptyzOWuhtEwSaJWnuafMBMARfE8CZwCkxU34
+	 MJZZp4EOaimdCYXHKjSCtxjAf7ZyUO/C6xzKtH1W0crpMj/fLoBpdukvUt5Hes6P2z8jk
+	 HYLtX5d6u06usaI6gOGXTQncHDrhOoUFnPu0fnhfPeK+oKQmsB1ieRgUord0mdKolPu/d
+	 aCE/eEYFnby81Ys0TjeaJGd2ZKAUkRhHNpysGZqpgEdl/YWRnAjVtwxjfPv4D0Z6TSt5d
+	 5gCADDLBFU+UUMbs/Cxz8YCrezfKs5gs/i2TAZWiyPB/l4shgn2PEi1V3UKddUt51LQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868539;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868541;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dKyR0MU2o1NC9zrK6mY5luik7HKT4L73wiPj+iG4tms=;
-	b=jPRx2tRerkVzlYYT+0k1gwTlvH81SXqf4kaCu+CdFmydnDy+HQT9+O7jYdzqjkim5Bvv
-	 RUUBWmKZnPOrfwPFDB3FiWvOde1qpHj7duV0szdPrtMfMDmdIS4LDTb0dPeBh9C02x6rX
-	 ObWbHTbEafd0HcGuEKbW+jG1sVWu7y6usEEG9W1M4tgoeGRsRpdu5yhqDdT6ounAQ02w6
-	 DzB5vPQIuAe3ud6troBTo0QugH99F6KWCzuvJbIbA8ZgYiW5+6DOsYKHSc9czLRlTSWI1
-	 XBK+bBwCWfJJr9E2EnySvGd8m6f/TCPS/aDR0yh2+bIJhir3OOK6Nc/IFO4IG8aZ6+w==
+	bh=X4QV5JiD+I/WPsQkvANxyCI32BAovg/0xvMTzYfeB4w=;
+	b=nuX5vYOBmb1xfPnEP5tiycTms5mA4Buf3dHqyVG3l77hSWSxvXrJAHAV9XJM3r4+3Etj
+	 CkWVXovI2BV9PfG6pMLKx/zDrHvPrMcpzNHs6RxVlBHSrK6NELQ6PCiiwGS7q41slHrlU
+	 ydvVRrT+Q+leXPWQl25A+rDAWp/UA1ax4OY3xncLKldKUU3MbLmotWuZQAUpCpBoDXDty
+	 UiWAhV518BFieNTdyelZe7gSOlD++zvkikvZZ6N7qaqGHRiXcEyYYw66G8AmMiN5vF8N0
+	 NTFV+tOKl5V8VUhMrdcpC7P+xXgQsqom2ACcM272iXbmyrBdN/XyzEz3pF4l0LmzpnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=17EyKMwX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=knuGlrVs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24170606A334;
-	Mon, 21 Dec 2026 15:55:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 662FC606A31A;
+	Mon, 21 Dec 2026 15:55:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=17EyKMwX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F92C1F000D9;
-	Mon, 21 Dec 2026 15:55:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=knuGlrVs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA2571F000D9;
+	Mon, 21 Dec 2026 15:55:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868538;
-	bh=dKyR0MU2o1NC9zrK6mY5luik7HKT4L73wiPj+iG4tms=;
+	s=korg; t=1797868541;
+	bh=X4QV5JiD+I/WPsQkvANxyCI32BAovg/0xvMTzYfeB4w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=17EyKMwXxz5E/pEsDFTynJ8DGhetX56NofsSSemwwoOhkNaW0sc+mApfo4xTC//QI
-	 zouU8eh5wFOtXYijc5dTrG/fapbgws13o8EjdgPRRGWy2pkxrfz3Cg882l1WA1eCo7
-	 yeuOPz9BSrDhLZEIhEZYk8/OUZxMZv/o4hFuoMa8=
+	b=knuGlrVstq9HAXMs36fPwMGbnTZcHjvIhWLkpyp0njtNTgUhV0PXg1IJHsc2GZmx3
+	 PzINs0VmPYi5PeqqVTUcfYOrqKVcLG7sDP7be2+gd9I95EfmbPLpXZBGcnm0+x8EfL
+	 dol3EtwgcLQq0fI/77jyD38/MmaPlQfgmJyy9E1s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lin Qiaojie <linqj@xiaopeng.com>,
-	Guo Zihao <guozh23@xiaopeng.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Lee Jones <lee@kernel.org>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 7.3 038/359] gpio: grgpio: reject irqmap values outside the uirqs array
-Date: Mon, 21 Dec 2026 16:48:58 +0100
-Message-ID: <20261221155106.898702960@linuxfoundation.org>
+Subject: [PATCH 7.3 039/359] gpio: mpsse: Allocate DMA-safe buffer in mpsse_write()
+Date: Mon, 21 Dec 2026 16:48:59 +0100
+Message-ID: <20261221155106.921864525@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,87 +68,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guo Zihao <guozh23@xiaopeng.com>
+From: Lee Jones <lee@kernel.org>
 
-commit d001dd2545e790e3c193cd96899c611b7ac3ed53 upstream.
+commit 5d46fbd62334e90251ba94cde5c0032f06f6750c upstream.
 
-grgpio_probe() takes the index of the underlying irq that serves a line
-from the irqmap property and stores it in lirq->index, which is used to
-index priv->uirqs[].  The previous patch made sure that the property is
-long enough to be read; this one bounds the values themselves.
+gpio_mpsse_set_bank() and gpio_mpsse_get_bank() pass stack-allocated
+buffers to mpsse_write(), which hands them directly to usb_bulk_msg().
+Performing USB DMA from the kernel stack triggers warnings and transfer
+failures under CONFIG_VMAP_STACK.
 
-	for (i = 0; i < gc->ngpio; i++) {
-		lirq = &priv->lirqs[i];
-		lirq->index = irqmap[i];
+Duplicate the caller buffer with kmemdup() in mpsse_write() so
+usb_bulk_msg() always receives a DMA-safe heap buffer.
 
-		if (lirq->index < 0)
-			continue;
-
-		ret = platform_get_irq(ofdev, lirq->index);
-		if (ret <= 0)
-			continue;
-
-		priv->uirqs[lirq->index].uirq = ret;
-		atomic_set(&priv->uirqs[lirq->index].refcnt, 0);
-	}
-
-uirqs[] holds GRGPIO_MAX_NGPIO (32) entries and the property value is
-not bounded.  A value between 32 and 127 passes the "no irq" test and
-both assignments write past the end of the array.  grgpio_irq_map(),
-which a consumer reaches through gpiod_to_irq(), takes the address of
-priv->uirqs[index] as well, so such a value hands it a pointer outside
-the array.
-
-A value of 0x100 fails in a different way: lirq->index is an s8, so the
-store truncates it to 0 and the line silently moves to the first
-underlying irq.
-
-Ignore the values that do not name one of the underlying irqs, and leave
-those lines without an irq.
-
-A userspace copy of the probe, given irqmap = <100> for a chip with 32
-lines and a platform with interrupt entries to match, is reported by
-AddressSanitizer:
-
-  ERROR: AddressSanitizer: heap-buffer-overflow
-  WRITE of size 1
-
-uirqs[100] sits 800 bytes into the 256-byte array, and the same input
-makes no access outside it once the values are checked.
-
-Fixes: 08ffb2229faf ("gpio: grgpio: Add irq support")
+Fixes: c46a74ff05c0 ("gpio: add support for FTDI's MPSSE as GPIO")
+Closes: https://sashiko.dev/#/bug/linux-0aa65a1f-4c07-4943-92c9-c25c317b1625
 Cc: stable@vger.kernel.org
-Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
-Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
-Link: https://patch.msgid.link/20261215121136.1731486-2-guozh23@xiaopeng.com
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Signed-off-by: Lee Jones <lee@kernel.org>
+Link: https://patch.msgid.link/20261213164134.3360665-9-lee@kernel.org
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpio/gpio-grgpio.c |   10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ drivers/gpio/gpio-mpsse.c |   12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
---- a/drivers/gpio/gpio-grgpio.c
-+++ b/drivers/gpio/gpio-grgpio.c
-@@ -407,13 +407,17 @@ static int grgpio_probe(struct platform_
+--- a/drivers/gpio/gpio-mpsse.c
++++ b/drivers/gpio/gpio-mpsse.c
+@@ -11,6 +11,7 @@
+ #include <linux/gpio/driver.h>
+ #include <linux/mutex.h>
+ #include <linux/rcupdate.h>
++#include <linux/slab.h>
+ #include <linux/spinlock.h>
+ #include <linux/usb.h>
  
- 		for (i = 0; i < gc->ngpio; i++) {
- 			struct grgpio_lirq *lirq;
-+			int index;
- 			int ret;
+@@ -135,18 +136,19 @@ static int mpsse_bulk_xfer(struct usb_in
+ static int mpsse_write(struct usb_interface *intf,
+ 		       u8 *buf, size_t len)
+ {
+-	int ret;
++	u8 *tx_buf __free(kfree) = kmemdup(buf, len, GFP_KERNEL);
+ 	struct bulk_desc desc;
  
- 			lirq = &priv->lirqs[i];
--			lirq->index = irqmap[i];
--
--			if (lirq->index < 0)
-+			index = irqmap[i];
-+			if (index < 0 || index >= GRGPIO_MAX_NGPIO) {
-+				lirq->index = -1;
- 				continue;
-+			}
++	if (!tx_buf)
++		return -ENOMEM;
 +
-+			lirq->index = index;
+ 	desc.len_actual = 0;
+ 	desc.tx = true;
+-	desc.data = buf;
++	desc.data = tx_buf;
+ 	desc.len = len;
+ 	desc.timeout = MPSSE_WRITE_TIMEOUT;
  
- 			ret = platform_get_irq(ofdev, lirq->index);
- 			if (ret <= 0) {
+-	ret = mpsse_bulk_xfer(intf, &desc);
+-
+-	return ret;
++	return mpsse_bulk_xfer(intf, &desc);
+ }
+ 
+ static int mpsse_read(struct usb_interface *intf, u8 *buf, size_t len)
 
 
