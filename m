@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869380;
-	b=KtX4KisEptZhZ741L/0s5raCiOsmO2r5m6d8Y56oiIaRsa+E7TbOaFkqJTQsucI/DrEM
-	 eYjpqnvkrEUdRH1SN1BR8p5car/VN4m+tvbDG1weN3NAOMHZhxlPki7ftDEQjaBx+NdOu
-	 XkzFl/BtPToNkAChQJM+SmLf771MsSDuH/TqhMhKxrzzxw6yxB843YWRYzqlIk2zHl+fI
-	 7R3+YPS7IaZzNkaZ+MDuqPq9Im6Ij+ae+1Xqev3aclMYNtRI2AyuwmzLeYCjEFOmXekoZ
-	 fJJ3dBHXWtauUd3O5MzLXNistJI834hBMkkSNuKVZ5AjYEBzeCbsL5LIYetovHZPc6A==
+	t=1797869382;
+	b=Y8x2pjJN+IYB5/Tk8TZAQKs9wRyCRFmXZrtDoyMCCjnKrvnPBm2st6mTOns7yukZrYkt
+	 0SxevnQS1Q+2/TXUNfCy6U7Xc4WTTcCQfxOlyot/Q4a5haIjpR9LYLdYj7dyMsNs3WgrC
+	 xpBL0GoY/uuKNfO/qpa2CTmZZPhFHMYZqqXdwm1ta5KQf+Ul+NGO819ZgfS5VEUZ/2geF
+	 b7v1k58KyZZbPBvKVycyRNlOH1cVd4i0QAYUI6rSEWiJTeSjbDzot6qzL+lL+pkFyw3xb
+	 Risz3vgDNQM7/S4JAPnX/mcGidY066PZS8PtXURpXTXL4eei0d5AiPKM+efrULbXdNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869380;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869382;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vbaePgPg8+F+abAtHKlYSNgokug5JhM0Zr/e+Itps0g=;
-	b=R8rddFzFZBLtiSzqbNuKb3WiFScliLdWhi1731bdVkaOY6T+05uUT/ONF52Opga1a1P6
-	 HU33mhnTzQ+0xtCW+BF9Xm8j0y7d+LDWvARA3kROnQyJMD5M18IJR/7MYvb7g/nk7HYv5
-	 U2dCwW63cqhhc6uVmAoRRNrkU4T8YTHZ69rC2gEDCLLl0FneP8AJIPmd3SawgONa1jHcA
-	 dk7QdGqljdGTMg631A66+BjrCyYK3ML3OzIEI2MWIrqaEQPmGSTI8oO7HKWGasaseatQA
-	 C5jVXp0mZ0nfR1m8swRDQM6U1XxajEJDGuMrCRC6pf7Y0pWrayUJPSR+yDw3SFIzRrg==
+	bh=yyBSlkUcJ5aKdN4+SOX2qC10pZLc/GSic2fA2WDeODQ=;
+	b=djutcEck1Egv4PA8bW/1L9WnQS89kk8J/8C1kyexHOinxMIN2HAw2BVTiKU03dWRqqgk
+	 O0cTv3Bb5MfsYov8iQohDeUsxEjNYRsetyvz0IBjCZmHYe6OavESbqM/iZXA3TWllPYrr
+	 paZe8TvwnBIQ13VvdRrWPmdCTbk+AcfmGkzjBGnQfmZYk+oVlTdGnEwJuXDS/ay4ZDF64
+	 8VE+QQeI2eFuo3UlZ0frL0VpouyAVRhoVLTt3nqxvjtkeJD4+oQxtVTjV09opjyoeFbSE
+	 mHn13tZ7VJYaFkRZs2XwS12XOt40X801TcYDwU5U/0mUwuVXGjUr5isLWmAKP3XOSAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=my3KUuLt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gqp8oNgR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37879606A31A;
-	Mon, 21 Dec 2026 16:09:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEFAB606A31A;
+	Mon, 21 Dec 2026 16:09:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=my3KUuLt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97EA11F000D9;
-	Mon, 21 Dec 2026 16:09:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gqp8oNgR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CD6B1F000D9;
+	Mon, 21 Dec 2026 16:09:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869380;
-	bh=vbaePgPg8+F+abAtHKlYSNgokug5JhM0Zr/e+Itps0g=;
+	s=korg; t=1797869382;
+	bh=yyBSlkUcJ5aKdN4+SOX2qC10pZLc/GSic2fA2WDeODQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=my3KUuLtTrt3xp05CWz5xUGfgRHkqHA853a9Ph7NGqYSPCuouAUzZ75uL/Agji9jT
-	 mQQSI5yxEB2Ctqn3sS0V95l6CsSXW5kGUYf0XueQ3JI5k/kvQfxAJ4LZRCLz5MhCsp
-	 eriXqqvxky9/eQsg937z/xVMG3UPV2dp3hnAmqdw=
+	b=gqp8oNgRx8lB5cSFDQW1xE/GjuJMazTlvY4qDXM8BgXk4CtHL7y66cAinf+FIaR6Y
+	 zTpC1hioEYq45mNoymy8wg+sTbmB4r5Mu28yvS6uI6zQFJQD0RBvKONnyhSbib7Sxe
+	 vzDs6qi6+DqyZlfCv/aCCN4Ck6/5FW1zZ4as1ufI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Fei Yu <fei.yu@intel.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>
-Subject: [PATCH 6.18 014/336] crypto: iaa - Only set cache control when the device supports it
-Date: Mon, 21 Dec 2026 16:49:15 +0100
-Message-ID: <20261221155103.651152755@linuxfoundation.org>
+	Andrey Misiurov <amisiurov@cloudlinux.com>,
+	Naman Jain <namjain@linux.microsoft.com>,
+	Hamza Mahfooz <hamza@kernel.org>
+Subject: [PATCH 6.18 015/336] Drivers: hv: util: Fix transport teardown on util_probe() failure
+Date: Mon, 21 Dec 2026 16:49:16 +0100
+Message-ID: <20261221155103.673444905@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -67,96 +68,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Fei Yu <fei.yu@intel.com>
+From: Andrey Misiurov <amisiurov@cloudlinux.com>
 
-commit ac88f4eb828a3fc03b52105f07618f674b2f9770 upstream.
+commit ee553219316d2012856d24e2bcf47c750030b64b upstream.
 
-iaa_crypto sets IDXD_OP_FLAG_CC in every compress, decompress and
-verify descriptor. Cache control is optional: GENCAP bit 2 (Cache
-Control Support (Memory), cache_control_mem) tells whether the device
-accepts CC=1. The IAA on Nova Lake does not advertise it (GENCAP
-0x671f00801f1411), and fails each descriptor with status 0x11 (invalid
-flags) and invalid_flags 0x100, so no request is ever offloaded:
+Commit 07a756a49f4b ("Drivers: hv: util: Avoid accessing a ringbuffer
+not initialized yet") moved the creation of the KVP and VSS transports
+after vmbus_open(). util_probe() still calls srv->util_deinit() when
+vmbus_open() or util_init_transport() fails, and hv_kvp_deinit() and
+hv_vss_deinit() destroy hvt unconditionally.
 
-  total_comp_calls: 654612
-  total_completion_einval_errors: 654612
+On the first probe, or when hvutil_transport_init() has failed, hvt is
+NULL and hvutil_transport_destroy() dereferences it.  After an unbind,
+hvt still points to the transport freed by util_remove(), so a failed
+re-probe frees it a second time.
 
-zswap then stores every page uncompressed, which hides the failure
-apart from the error counter and a "cmp-rec" dump per request.
+Skip the destroy when there is no transport and clear hvt after it.
 
-Set IDXD_OP_FLAG_CC only when the device advertises Cache Control
-Support (Memory). The capability is read once when the IAA device is
-added, and stored in struct iaa_device. Devices that support it, such
-as the Sapphire Rapids IAA (GENCAP 0x71f10901f0105), keep the current
-behavior.
-
-Fixes: 2ec6761df889 ("crypto: iaa - Add support for deflate-iaa compression algorithm")
+Fixes: 07a756a49f4b ("Drivers: hv: util: Avoid accessing a ringbuffer not initialized yet")
 Cc: stable@vger.kernel.org
-Signed-off-by: Fei Yu <fei.yu@intel.com>
-Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Andrey Misiurov <amisiurov@cloudlinux.com>
+Reviewed-by: Naman Jain <namjain@linux.microsoft.com>
+[hamza: drop last 2 lines of commit message]
+Signed-off-by: Hamza Mahfooz <hamza@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/crypto/intel/iaa/iaa_crypto.h      |    3 +++
- drivers/crypto/intel/iaa/iaa_crypto_main.c |   16 +++++++++++++---
- 2 files changed, 16 insertions(+), 3 deletions(-)
+ drivers/hv/hv_kvp.c      |    5 ++++-
+ drivers/hv/hv_snapshot.c |    5 ++++-
+ 2 files changed, 8 insertions(+), 2 deletions(-)
 
---- a/drivers/crypto/intel/iaa/iaa_crypto.h
-+++ b/drivers/crypto/intel/iaa/iaa_crypto.h
-@@ -68,6 +68,9 @@ struct iaa_device {
- 	struct list_head		list;
- 	struct idxd_device		*idxd;
+--- a/drivers/hv/hv_kvp.c
++++ b/drivers/hv/hv_kvp.c
+@@ -827,5 +827,8 @@ void hv_kvp_deinit(void)
  
-+	/* IDXD_OP_FLAG_CC if the device supports cache control, else 0 */
-+	u32				cache_control;
-+
- 	struct iaa_device_compression_mode	*compression_modes[IAA_COMP_MODES_MAX];
+ 	hv_kvp_cancel_work();
  
- 	int				n_wq;
---- a/drivers/crypto/intel/iaa/iaa_crypto_main.c
-+++ b/drivers/crypto/intel/iaa/iaa_crypto_main.c
-@@ -533,6 +533,14 @@ static struct iaa_device *add_iaa_device
- 		return NULL;
+-	hvutil_transport_destroy(hvt);
++	if (hvt) {
++		hvutil_transport_destroy(hvt);
++		hvt = NULL;
++	}
+ }
+--- a/drivers/hv/hv_snapshot.c
++++ b/drivers/hv/hv_snapshot.c
+@@ -461,5 +461,8 @@ void hv_vss_deinit(void)
  
- 	iaa_device->idxd = idxd;
-+	/*
-+	 * Cache control (CC=1) hints the device to allocate its writes in the
-+	 * cache. It is optional: a device that does not advertise Cache Control
-+	 * Support (Memory) in GENCAP fails each descriptor with CC=1 with an
-+	 * invalid flags error.
-+	 */
-+	if (idxd->hw.gen_cap.cache_control_mem)
-+		iaa_device->cache_control = IDXD_OP_FLAG_CC;
+ 	hv_vss_cancel_work();
  
- 	list_add_tail(&iaa_device->list, &iaa_devices);
- 
-@@ -1165,7 +1173,7 @@ static int iaa_compress(struct crypto_tf
- 	desc = idxd_desc->iax_hw;
- 
- 	desc->flags = IDXD_OP_FLAG_CRAV | IDXD_OP_FLAG_RCR |
--		IDXD_OP_FLAG_RD_SRC2_AECS | IDXD_OP_FLAG_CC;
-+		IDXD_OP_FLAG_RD_SRC2_AECS | iaa_device->cache_control;
- 	desc->opcode = IAX_OPCODE_COMPRESS;
- 	desc->compr_flags = IAA_COMP_FLAGS;
- 	desc->priv = 0;
-@@ -1318,7 +1326,8 @@ static int iaa_compress_verify(struct cr
- 
- 	/* Verify (optional) - decompress and check crc, suppress dest write */
- 
--	desc->flags = IDXD_OP_FLAG_CRAV | IDXD_OP_FLAG_RCR | IDXD_OP_FLAG_CC;
-+	desc->flags = IDXD_OP_FLAG_CRAV | IDXD_OP_FLAG_RCR |
-+		      iaa_device->cache_control;
- 	desc->opcode = IAX_OPCODE_DECOMPRESS;
- 	desc->decompr_flags = IAA_DECOMP_FLAGS | IAA_DECOMP_SUPPRESS_OUTPUT;
- 	desc->priv = 0;
-@@ -1402,7 +1411,8 @@ static int iaa_decompress(struct crypto_
- 	}
- 	desc = idxd_desc->iax_hw;
- 
--	desc->flags = IDXD_OP_FLAG_CRAV | IDXD_OP_FLAG_RCR | IDXD_OP_FLAG_CC;
-+	desc->flags = IDXD_OP_FLAG_CRAV | IDXD_OP_FLAG_RCR |
-+		      iaa_device->cache_control;
- 	desc->opcode = IAX_OPCODE_DECOMPRESS;
- 	desc->max_dst_size = PAGE_SIZE;
- 	desc->decompr_flags = IAA_DECOMP_FLAGS;
+-	hvutil_transport_destroy(hvt);
++	if (hvt) {
++		hvutil_transport_destroy(hvt);
++		hvt = NULL;
++	}
+ }
 
 
