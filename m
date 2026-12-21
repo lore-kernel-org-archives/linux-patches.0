@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869237;
-	b=Ior9JavanFROsugl0Em3AXYhXNd6EIopBxruD9V2XIj9HNoewf9EJ7onGphemOdK7AiS
-	 vtV9rhPv0tszU5XXSKKBq5NImfAP/atxMFMyU+Guba8pwQf3akIFpLb3OrS/gRr20/Fnp
-	 LqejlZPaHSmhWJoEw3jeClYGXsXs59zYPZ03WRSvnlHrwLJCYDO6hWZc81wg0xGAPq7q9
-	 r6/spw6hsH2bPqGocDj1kfKuOH5rnBdKUUFOZFoqfR2ojy/PCTNlS/ol5IEmOJRAiLC24
-	 OdKjUfwRx6yBKNIMXPNn5G4BpL/cnY/Joxsk9J08f74mWMj7yS0VMPRQDdPzt+Ty9iw==
+	t=1797869239;
+	b=N4cfjGi+CGaGmvi7I49saY2WSuCXyQZIDU2+e34+dHBQBhxG9sRyZ4m+BH9wfzKp2Fio
+	 mAGRD0eCqdHRreR95UulYRwtjz2oO8YUSTth5EpSGgfnyTunyKnEiQ2ftigamm7sP30v8
+	 xx4mfVP9yvhPPShfTMl5Tk1d5BXV+dwzn/pJNwBy0Zos+lCZfGISmsZHCul2zdLQuJspC
+	 Vc97UvXMRr/b5NNusabV1V6RBZLVP6OyqakH4TmOxXGHRV1kwb9uUoXoCi7ELkPg+P20q
+	 +oEiRBdyP+DD5pbXLuu1w/5Z/MkL0kPbam+mQPsDNv4sk8p0owM/nJC3vwp2Plx60dQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869237;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869239;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SY9TN13aoqyMmtv1gyeKTCGGXQspmB9s1I0dipRgRPE=;
-	b=GH0K/cf5+WQBosQTlxiftwJUXkRO3upcAKOnd7RJiyt0Ve4q7KxdeYlBWbX88jJ6Hbwt
-	 yG6wRkS8CTtQ71qUWzZAWAIqSDYy91dg6eS+lhx5ziQBFrsFrDQKDDdH0kUb3X/h1PyRs
-	 KMYubeE8m0lewNGjqVBQKvlZMipRx88BP4Ly/vltFZNLBBquXiB/f3DODXUu/Y+LsIAPz
-	 Iux4oNjyirDviAurAjc7sPXDDhvNfwLgndjJXcJNyseXFmO2G+Gdayv7IZ8XyJBE3uR6b
-	 jpE4VciUP3QiK0t4wBG3fSvkq1iuJ4G/UfArIwGV39+jtTo0UmLKBDGnRIKi5NFijBg==
+	bh=M5kR2z65wHsXX2AWFmNcpLg5j/1qdHxWokxsJuE838k=;
+	b=ED6Z2bX3nKSIeMQWtnYcblQRjgrLD9YZZ/GUJk2Tl0fZdaOmTfHDi3sKr4iJdG+PmAa/
+	 HoqyHmKXVWIn3YZnOjRpdn4X+rOAMZTIaI5GcOMcZSii0B3anV508ttBSxNMxU+9L1jUP
+	 4U1cuapyq7sU8QTQVhnMzu19fGYBPokURbfERVuQqt4sGmspwJifNn5XLmbO+MfIq65Dr
+	 TPzcitLGGRWUCEShpC69VuLphr8O9DrDTHA7mERgAIBFz9Kyz1y0l42b5t9LCH7bKncuu
+	 +9Qbedxs/bU2QLSAx5v9cHdQ8iEe7ECLd3OJeY5IBOCXlyNUZQaJKn3Pvk2dk2KOS8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1hjFE2hZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xuwgDmTd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 572EC606A31A;
-	Mon, 21 Dec 2026 16:07:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D268A606A31A;
+	Mon, 21 Dec 2026 16:07:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1hjFE2hZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9BF81F000D9;
-	Mon, 21 Dec 2026 16:07:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xuwgDmTd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F3BB1F000D9;
+	Mon, 21 Dec 2026 16:07:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869237;
-	bh=SY9TN13aoqyMmtv1gyeKTCGGXQspmB9s1I0dipRgRPE=;
+	s=korg; t=1797869239;
+	bh=M5kR2z65wHsXX2AWFmNcpLg5j/1qdHxWokxsJuE838k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1hjFE2hZOCPY0QtbCLI7l4JBjHsIuro2OmmL4A+1SnahuXkWngk+uCuYNbPSJuCkp
-	 sFONviXIjLnENn3YzJDy+3UjZ1UTaHIAnRDl1RQ+zVcSfouw8DkYcA907AwKjqUPsl
-	 m6aX/8j37jVkkEBScYYX/YjXgnj2ymM2a2FxRPHY=
+	b=xuwgDmTdWpkJ0aWSxbswpFxPP7rUs9RQXwVCd+4OlISm7Jlo5r3nXzmGUPipIolK7
+	 u/oXKs+rc8Bp6KTlAiIqJopMsbO3PHUCH4DDe7P8XlnjSs167fqP6FBqDDBEK98KGc
+	 /SNMmUudogILVod4j/P0ScZBLrCr5VI39x//Jocw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Valery Teslenko <teslenko.70@mail.ru>,
-	Mark Brown <broonie@kernel.org>,
+	Haoran Wang <wanghr2026@mail.zgclab.edu.cn>,
+	Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 271/359] ASoC: amd: acp3x-es83xx: Add HP GPIO active-low quirk for Huawei BOM-WXX9
-Date: Mon, 21 Dec 2026 16:52:51 +0100
-Message-ID: <20261221155112.343776688@linuxfoundation.org>
+Subject: [PATCH 7.3 272/359] accel/qaic: hold dma_resv lock when mapping imported buffers
+Date: Mon, 21 Dec 2026 16:52:52 +0100
+Message-ID: <20261221155112.366352935@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,62 +68,57 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Valery Teslenko <teslenko.70@mail.ru>
+From: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
 
-[ Upstream commit be5c4810e92e3a5e68109f9a45a13cc9d5d3e284 ]
+[ Upstream commit 4e517da1a6753d9d03fa620d5b22d82c1c5db497 ]
 
-On the Huawei BOM-WXX9 (M1010) the headphone amplifier enable GPIO
-(_CRS GpioIo entry 1) is active low, while the driver unconditionally
-configures it as active high. As a result the headphone amplifier is
-driven with inverted polarity and there is no sound from the headphone
-jack.
+qaic_prepare_import_bo() maps an imported dma-buf with
+dma_buf_map_attachment() and qaic_unprepare_import_bo() unmaps it with
+dma_buf_unmap_attachment().  Those are the locked variants: the dma-buf
+locking convention requires importers to hold the buffer's reservation
+lock when calling them, and both assert it via dma_resv_assert_held(),
+i.e. lockdep_assert_held() on attach->dmabuf->resv.
 
-Add an ES83XX_HP_ACTIVE_LOW quirk bit and enable it for this model.
-Speaker GPIO polarity is unchanged.
+qaic calls both without holding the reservation lock, so on a
+lockdep-enabled kernel every slice attach/detach against an imported
+buffer trips the lockdep assertion (a WARNING with a backtrace).
 
-Tested on Huawei BOM-WXX9 (M1010) with kernel 7.3.8: with the quirk
-applied, headphone output works.
+Use the dedicated dma_buf_map_attachment_unlocked() and
+dma_buf_unmap_attachment_unlocked() helpers, which take the reservation
+lock around the map and unmap calls.
 
-Signed-off-by: Valery Teslenko <teslenko.70@mail.ru>
-Fixes: 54fcd9dd44b2 ("ASoC: amd: acp: Add machine driver that enables sound for systems with a ES8336 codec")
-Link: https://patch.msgid.link/20261211-for-next-v1-1-17a958c7598f@mail.ru
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Fixes: ff13be830333 ("accel/qaic: Add datapath")
+Signed-off-by: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
+Reviewed-by: Jeff Hugo <jeff.hugo@oss.qualcomm.com>
+Signed-off-by: Jeff Hugo <jeff.hugo@oss.qualcomm.com>
+Link: https://patch.msgid.link/179620523445.1748.9890336734113660703@mail.zgclab.edu.cn
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/amd/acp/acp3x-es83xx/acp3x-es83xx.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/accel/qaic/qaic_data.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/sound/soc/amd/acp/acp3x-es83xx/acp3x-es83xx.c b/sound/soc/amd/acp/acp3x-es83xx/acp3x-es83xx.c
-index 80985d044896c..0ca461411ef3e 100644
---- a/sound/soc/amd/acp/acp3x-es83xx/acp3x-es83xx.c
-+++ b/sound/soc/amd/acp/acp3x-es83xx/acp3x-es83xx.c
-@@ -30,6 +30,7 @@
+diff --git a/drivers/accel/qaic/qaic_data.c b/drivers/accel/qaic/qaic_data.c
+index be3ceb8c51a09..988b8464e069c 100644
+--- a/drivers/accel/qaic/qaic_data.c
++++ b/drivers/accel/qaic/qaic_data.c
+@@ -895,7 +895,7 @@ static int qaic_prepare_import_bo(struct qaic_bo *bo, struct qaic_attach_slice_h
+ 	struct sg_table *sgt;
+ 	int ret;
  
- #define ES83XX_ENABLE_DMIC	BIT(4)
- #define ES83XX_48_MHZ_MCLK	BIT(5)
-+#define ES83XX_HP_ACTIVE_LOW	BIT(6)
+-	sgt = dma_buf_map_attachment(obj->import_attach, hdr->dir);
++	sgt = dma_buf_map_attachment_unlocked(obj->import_attach, hdr->dir);
+ 	if (IS_ERR(sgt)) {
+ 		ret = PTR_ERR(sgt);
+ 		return ret;
+@@ -936,7 +936,7 @@ static int qaic_prepare_bo(struct qaic_device *qdev, struct qaic_bo *bo,
  
- struct acp3x_es83xx_private {
- 	bool speaker_on;
-@@ -237,7 +238,7 @@ static int acp3x_es83xx_configure_gpios(struct acp3x_es83xx_private *priv)
- 	priv->enable_hp_gpio.crs_entry_index = 1;
+ static void qaic_unprepare_import_bo(struct qaic_bo *bo)
+ {
+-	dma_buf_unmap_attachment(bo->base.import_attach, bo->sgt, bo->dir);
++	dma_buf_unmap_attachment_unlocked(bo->base.import_attach, bo->sgt, bo->dir);
+ 	bo->sgt = NULL;
+ }
  
- 	priv->enable_spk_gpio.active_low = false;
--	priv->enable_hp_gpio.active_low = false;
-+	priv->enable_hp_gpio.active_low = !!(priv->quirk & ES83XX_HP_ACTIVE_LOW);
- 
- 	priv->gpio_mapping[0].name = "speakers-enable-gpios";
- 	priv->gpio_mapping[0].data = &priv->enable_spk_gpio;
-@@ -364,7 +365,8 @@ static const struct dmi_system_id acp3x_es83xx_dmi_table[] = {
- 			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "BOM-WXX9"),
- 			DMI_EXACT_MATCH(DMI_PRODUCT_VERSION, "M1010"),
- 		},
--		.driver_data = (void *)(ES83XX_ENABLE_DMIC|ES83XX_48_MHZ_MCLK),
-+		.driver_data = (void *)(ES83XX_ENABLE_DMIC | ES83XX_48_MHZ_MCLK |
-+					ES83XX_HP_ACTIVE_LOW),
- 	},
- 	{
- 		.matches = {
 -- 
 2.53.0
 
