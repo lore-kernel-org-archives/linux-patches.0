@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875285;
-	b=Otvw8PB2yDnzacATxwQvigPBt5+NKHw7+K4MeHARvNeBfj6Red/IrEDL0xISuo85L3db
-	 +n6blkAjhbtwdBGG/cveWa67ER9EOEWZrSbOImG1qsIQ1Uhy8chLmPY4iunFrnZ6JR/js
-	 jkYl0Y0HjxdD7wyyRC0Zzuzv2kMDFsd4drw45Pm97RscM7I/TjL49p/ZjCy5bbm+qd0sn
-	 xlbEJgZBQrqHgVeEq6JiDt43p+l+md2H34K+sfxisBXpPClxhDgMydR46vX49pGp+gwzi
-	 gm7NrfOgp99fwiANUPHOhbCv7Y/aw+P7fP8sd6WmsVpIoSJbd1WC2l2h2lUCoM0fcJw==
+	t=1797875288;
+	b=Nd/mD2ZAdBWOj6v9xuZ1GhVFsGPQ8kUfW90YiS/1a38+gYxYHpJzZbXiFnbPeQQV1D/O
+	 xh1k5ageKtnLPKv+VIWd1Rctt35R/Nk1Zb6Ca0xi2sITmW64EXpEkj7s1kxi1aVjrkDUT
+	 rXzsGXv6o7TGlb3/LmsUVj9vCH15hWPCpy41A3CL2I67cjX7ikzvI181UqwKmEXLUEVjx
+	 8KykU7h1OB+DLGPb+bfUyh94C04ziGOKSpVln/4ZZ/xC6p8YZ7zG2DMexdnbDHsL4XmLn
+	 dvBk73gCtSdYnA8X+oo6eL9OHe+PaVVrqPknx+6VurCa0USkP1hPfaDGVpULGC7TYEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875285;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875288;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=sMDglsUbKOPKVR0tKFiwHQnO+FNNPt9P5tXIojeLh3w=;
-	b=FNdF5Adj75saZfbFcVUiFzzb065BVQqp2yTFFmh6BvedXdpALuqh4IuEPGIy0Udwiwc0
-	 Btj1zKMTxJ42PT2XRkZ3GPXzPFga0VAvn643AP/pSrE6vbR9X1AAtPnC8+Uso6BfdrZJS
-	 cAznzx8pizxz+ruOxjCUEjU9+M6KitIYsHVbio4k6N3dmPfLcrQQ1H/ri4qjnUOLO/CpV
-	 CtkyKG3lXOVxwoEHELTb3PvXFoZHlQtv8EIZCBg8ZraMxX/kYx6Zac1vCSqxrp5t2hqQ5
-	 Gl/4uSvRuDInLPf/OuvltQmcIPxSpbIbLbEOqJrupsFxWTngLAi1NM9ZhtapKjeaU9g==
+	bh=Dsq7LqsyJGBxGnQ//tyjAwMvzbbCCz+//wXJXiN7SSY=;
+	b=1S0zIhy2LQfLJ9HKy/8TnumP7o9BshD1intLwfxPN8v18OfkS9MZXgNiQuH+OfrBmXuR
+	 oaXgoHA7Z4S8MMKiIIm6qbUGBJ8MOaI0JZqrYjZk9XMnpHWP5ILWcRgKP0fAKaabV08FY
+	 rQrJbWsS1WtL7x9pIynCjtz9S7slJaN4+2rpBng6/XK0WQlGDPyVLR/Naxtm1+tThlojC
+	 xtig73l9TAjNcLQ1Djin444hILUvISP1rxJ7EHbvPZ/89ti0e/QhhpwASf4j6fuCXV3sx
+	 uHS0bqv5tVCuCr9FAct+Z2VNKDONciP4cKceLIhaXOTKnYgx5DQ6A5XunfHerIgechA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EaTT0QwL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VTYTwQ4p;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABAD3619A0E5;
-	Mon, 21 Dec 2026 17:48:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2054160D4CD7;
+	Mon, 21 Dec 2026 17:48:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EaTT0QwL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4569C1F00AC4;
-	Mon, 21 Dec 2026 17:48:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VTYTwQ4p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AB1B1F00AC4;
+	Mon, 21 Dec 2026 17:48:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875285;
-	bh=sMDglsUbKOPKVR0tKFiwHQnO+FNNPt9P5tXIojeLh3w=;
+	s=k20260515; t=1797875287;
+	bh=Dsq7LqsyJGBxGnQ//tyjAwMvzbbCCz+//wXJXiN7SSY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EaTT0QwLPvj5zaR+VcXKTPUlabpk+Kdr0CwZDbTQ2WSxjaGITHwTqXU2FBHWKPjbR
-	 XGlkiwNdy3Yd7DVMmRofgeuAQdLOwkkFgNOoLHiwvpwmRowsfSHuHz3n/903IhAsC6
-	 0kcbDZ3RM4vGp5yiWngsbbrMiNVbS623HVSCpSwtxc7733UkyN01Fz5UH+mSvFJcKn
-	 zIWRYgs89lr5fuQN4KGRxHNuEYGdSyI6YNtq6mmmNUStS4PDP3Qh/PPcckPOzBiLGj
-	 E1eDO8LOhTaTpFFknh2yfDwnlfgl7aQkU0r+2AgD0/Vz+DpeinlGtTQ77e5emh60pN
-	 0VdaWFyiMdixg==
+	b=VTYTwQ4p0xM069dIK86t5hde/KSmh0EqCdRGGY4TgzF38jf4fXR/Aw3YKRYvfzKUg
+	 8m9jhGO4EXS1+vthAB77WtIae0H4LWr8nm2Z73kyEU47eCSpLldYGOVD7wTGQWVWHo
+	 QnSongibDuOo2OjOT33usTmYdizpVnBDZFO4JpZYVUDnDdRgwzaFAH/CcrhX6bpi38
+	 CrwSLkAlC9G5LnvYlVOCWh08dpqtFD9UJKJSf8fqEIfhClzilHpS4cI5AqxMA68VSO
+	 vOFizOs11lIQbZG6KDBwj4tvHDNX8K4TIEqQVA9exSDCyApeOFrOSSglfS3iPhLeM1
+	 D+UYu1CS8DFxQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johannes Berg <johannes.berg@intel.com>,
+Cc: Randy Dunlap <rdunlap@infradead.org>,
+	Mark Pearson <mpearson-lenovo@squebb.ca>,
+	Jonathan Corbet <corbet@lwn.net>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	markpearson@lenovo.com,
+	divya.bharathi@dell.com,
+	prasanth.ksr@dell.com,
+	platform-driver-x86@vger.kernel.org,
+	Dell.Client.Kernel@dell.com,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: mac80211_hwsim: fix potential channel crash
-Date: Mon, 21 Dec 2026 12:07:31 -0500
-Message-ID: <20261221171316.1184659-1136-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] docs: ABI: sysfs-class-firmware-attributes: use literal blocks for console commands
+Date: Mon, 21 Dec 2026 12:07:32 -0500
+Message-ID: <20261221171316.1184659-1137-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,405 +74,292 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Randy Dunlap <rdunlap@infradead.org>
 
-[ Upstream commit abc142dab56c649ec11ec3615f2b3b6f50478de5 ]
+[ Upstream commit af10d9c17a4836830d834bab67ce1e802e836eec ]
 
-If wmediumd is used together with a hwsim radio that has
-channel contexts enabled, the channel pointer can be NULL.
+Use a literal block for console I/O so that the lines aren't merged
+together in the produced output.
 
-Track the frequency so we don't need it at that point,
-avoiding the crash but still reporting the right freq.
+Also correct some punctuation.
 
-Link: https://patch.msgid.link/20260911154632.44cf5d8492c2.I9448bd3cea76eb90554ae73fc77e0a3092ff1271@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
+Signed-off-by: Jonathan Corbet <corbet@lwn.net>
+Message-ID: <20260923024957.845198-1-rdunlap@infradead.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `abc142dab56c` to the checked-out **Linux v7.3.6** tree. Its
-transmit-status handler can pass a NULL radio-wide channel to the
-monitor even though the frame was transmitted on a valid channel. The
-patch saves the frequency with the frame, so both the frame report and
-its ACK report use the correct value. It applies cleanly, and the
-patched driver compiled against this checkout. [Local completion
-handler](/home/sasha/linux-
-cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6444)
+Backport `af10d9c17a483` to the checked-out **v7.3.6** tree. I
+reproduced the defect in its generated HTML. The `cat` command and its
+output `single` run together, making the output look like another
+argument. With the patch, the output appears on its own line and all
+three examples render as console blocks. The patch applies cleanly and
+changes one documentation file.
 
 ### Phase 1 — Commit message
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 1.1 | **Record:** Subsystem `wifi: mac80211_hwsim`. Action `fix`. The
-claimed intent is to prevent a channel-related crash during monitoring.
-|
-| 1.2 | **Record:** The complete trailer list is `Signed-off-by:
-Johannes Berg <johannes.berg@intel.com>` and one `Link:` to the
-[original submission](https://patch.msgid.link/20260911154632.44cf5d8492
-c2.I9448bd3cea76eb90554ae73fc77e0a3092ff1271@changeid). |
-| 1.3 | **Record:** The author identifies wmediumd operating with a
-channel-context radio, a potentially NULL channel pointer, and a crash.
-The proposed fix tracks the transmit frequency. The message gives no
-affected release, crash trace, or test result. |
-| 1.4 | **Record:** This is an explicit crash fix. Tracking frequency
-also preserves the information the monitor needs to report the frame
-correctly. |
+| 1.1 | The subsystem is `docs: ABI: sysfs-class-firmware-attributes`.
+The action is “use literal blocks” to preserve console formatting. |
+| 1.2 | The complete trailers are `Signed-off-by: Randy Dunlap
+<rdunlap@infradead.org>`, `Reviewed-by: Mark Pearson <mpearson-
+lenovo@squebb.ca>`, `Signed-off-by: Jonathan Corbet <corbet@lwn.net>`,
+and `Message-ID: <20260923024957.845198-1-rdunlap@infradead.org>`. There
+is no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, `Link`, or stable
+`Cc` trailer. |
+| 1.3 | The author says console lines merge in the produced output and
+identifies missing literal-block markup as the cause. The body also
+mentions punctuation. It gives no affected version, crash, or separate
+bug report. |
+| 1.4 | The formatting fix is explicit. Reading the complete diff found
+no hidden driver or error-handling change. |
 
-### Phase 2 — Diff and correctness
+### Phase 2 — Diff
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 2.1 | **Record:** One file,
-`drivers/net/wireless/virtual/mac80211_hwsim_main.c`, with 14 insertions
-and 12 deletions across six functions. The ordinary three-line-context
-diff contains 92 changed and context lines. |
-| 2.2 | **Record:** Hunks 1–4 change `mac80211_hwsim_monitor_rx()` and
-`mac80211_hwsim_monitor_ack()` to accept a frequency and write it into
-their radiotap headers. Hunk 5 saves `channel->center_freq` in the
-original skb’s `rate_driver_data[1]`. Hunks 6–7 update the synchronous
-RX and ACK callers to pass their transmit channel’s frequency. Hunks
-8–11 declare and recover the saved frequency in the completion handler,
-move the skb control-block lookup ahead of status clearing, and pass the
-value to both monitor calls. |
-| 2.3 | **Record:** The bug is a NULL dereference on the normal
-completion path. Channel-context TX can select `chanctx_conf->def.chan`
-while `data->channel` is NULL. Completion currently passes
-`data2->channel` to helpers that dereference it when the monitor is
-running. The frame-report call occurs before the ACK decision, so the
-crash does not require an acknowledged frame. |
-| 2.4 | **Record:** The fix records the same `u32` frequency already
-sent in `HWSIM_ATTR_FREQ`. Slot 0 retains the cookie. Slot 1 has room in
-the existing driver-private array, and completion copies it to a local
-variable before `ieee80211_tx_info_clear_status()` wipes the array. Both
-radiotap fields retain their existing little-endian encoding. Regression
-risk is low. [TX frequency](/home/sasha/linux-
-cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:1708) · [TX
-control-block layout](/home/sasha/linux-cve/include/net/mac80211.h:1417)
-· [Status clearing](/home/sasha/linux-cve/include/net/mac80211.h:1518) |
+| 2.1 | One hunk changes [the firmware-attributes ABI
+document](/home/sasha/linux-cve/Documentation/ABI/testing/sysfs-class-
+firmware-attributes:387), with 12 insertions and 9 deletions. No
+function changes. |
+| 2.2 | Each `E.g:` becomes `E.g::` followed by a blank line and an
+indented example. This separates `cat` from its output and presents
+`echo bulk` and `echo save` as distinct command examples. Two prose
+edits remove commas. The commands and sample output retain their
+original text. |
+| 2.3 | This is a documentation correctness bug. Ordinary paragraph
+rendering collapses the whitespace that distinguishes shell input from
+output. Literal blocks preserve that distinction. |
+| 2.4 | The change is confined to the three examples and adjacent
+punctuation. The neighboring `reset_bios` entry already uses the same
+markup. I verified the result with the local renderer. |
 
 ### Phase 3 — Git history
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 3.1 | **Record:** Blame identifies two origins. `e75129031f1c` moved
-frame monitoring into deferred completion, first present in v7.2. The
-ACK call dates to `c0e30763f7ef`, first present in v3.13, whose
-rationale assumed wmediumd lacked multichannel support. `361c3e0485c7`,
-first present in v3.15, allowed a **single-channel** radio to use
-channel contexts. All three changes are ancestors of this checkout. |
-| 3.2 | **Record:** The candidate has no `Fixes:` trailer. The
-originating diffs and release ancestry above were checked directly. |
-| 3.3 | **Record:** Local file history includes `f15350104130` for TX-
-status link reporting, `3dc723ac78a6` for TX-info length validation, and
-`87840d4a3a21` for receive handling during stop. The current completion
-handler still contains both radio-wide channel uses. |
-| 3.4 | **Record:** Johannes Berg is the listed maintainer for this
-driver and a regular contributor. His local history includes
-`87840d4a3a21` and `847f7ead7bdc` in hwsim.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:15661) |
-| 3.5 | **Record:** The private storage, cookie handling, pending queue,
-and both monitor helpers exist locally. The candidate works as the first
-patch of its series and applies independently. |
+| 3.1 | Blame attributes the entire entry to Mark Pearson’s
+`318d97849fc2c`, “platform/x86: think-lmi: Add bulk save feature.” The
+entry says `KernelVersion: 6.6`, but it is absent from the v6.6 release
+tag and present in v6.7-rc1. Its first mainline release was **v6.7**.
+The introducing commit is an ancestor of local `HEAD`. |
+| 3.2 | No `Fixes` trailer exists. I inspected the blame-identified
+commit directly and confirmed that it introduced the attribute and
+examples together. |
+| 3.3 | Later file changes `c7842e69e4508` and `5dcb5ef125907` concern
+certificate support. Blame still assigns the affected examples to the
+original bulk-save commit. |
+| 3.4 | `MAINTAINERS` lists Randy Dunlap as a documentation reviewer.
+His path-limited history includes similar console-formatting fixes for
+the USB, PCI, and IFS ABI documents. |
+| 3.5 | The patch references no prerequisite commit. Its entire input
+file matches the local blob byte for byte, and the fix works standalone.
+|
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing list
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 4.1 | **Record:** `b4 dig` matched the exact patch ID. It found v1,
-posted September 11, 2026, as patch 1/2. The retrieved thread contains
-the two submissions and no review replies, objections, revision
-requests, or stable nominations. [Original
-thread](https://lore.kernel.org/linux-wireless/20260911154632.44cf5d8492
-c2.I9448bd3cea76eb90554ae73fc77e0a3092ff1271@changeid/) |
-| 4.2 | **Record:** `b4 dig -w` and the message headers identify `linux-
-wireless@vger.kernel.org` and Johannes Berg at his `sipsolutions.net`
-and Intel addresses. The maintainer authored the patch. Independent
-review is unverified. |
-| 4.3 | **Record:** The link leads to the patch submission. The wireless
-archive search returned the series. I found no separate incident report,
-sanitizer trace, or affected-user count. |
-| 4.4 | **Record:** Patch 2/2, `41416127e37e`, changes which skb is
-reported and adds a monitor-suppression attribute. Neither is needed to
-save and recover the transmit frequency. [Companion submission](https://
-patch.msgid.link/20260911154632.c06da6d18055.Iaba24acec4c5765fbad7737641
-8b17d1b863791b@changeid) |
-| 4.5 | **Record:** Exact-subject and date-limited underlying-bug
-searches found no matching stable-list discussion. The broader search
-surfaced unrelated hwsim patches. No stable-specific endorsement or
-objection was verified. |
+| 4.1 | `b4 dig` recovered one v1 submission and two replies. Mark
+Pearson supplied his review and Jonathan Corbet acknowledged application
+upstream. The posted hunk matches the committed hunk. Neither reply
+raised an objection, requested a revision, or nominated it for stable.
+[Original discussion](https://lore.kernel.org/all/20260923024957.845198-
+1-rdunlap@infradead.org/) |
+| 4.2 | Original recipients included Pearson, Corbet, Hans de Goede,
+Ilpo Järvinen, Shuah Khan, and the `linux-doc`, `platform-driver-x86`,
+and `linux-kernel` lists. Pearson is the listed ThinkPad LMI maintainer
+and Corbet the documentation maintainer. [ThinkPad LMI
+entry](/home/sasha/linux-cve/MAINTAINERS:27200) · [Documentation
+entry](/home/sasha/linux-cve/MAINTAINERS:7793) |
+| 4.3 | No separate report is linked or identified in the thread. The
+number of affected readers is unverified. |
+| 4.4 | `b4 dig -a` found a single unnumbered patch. No companion patch
+was needed for the local render test. |
+| 4.5 | The archive-wide exact-subject search returned only the three
+`linux-doc` messages. Stable-specific archive requests returned HTTP
+errors, so a separate stable-list discussion remains unverified. |
 
-### Phase 5 — Call paths
+### Phase 5 — Code semantics
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 5.1 | **Record:** The six modified functions are
-`mac80211_hwsim_monitor_rx`, `mac80211_hwsim_monitor_ack`,
-`mac80211_hwsim_tx_frame_nl`, `mac80211_hwsim_tx_frame_no_nl`,
-`mac80211_hwsim_tx`, and `hwsim_tx_info_frame_received_nl`. |
-| 5.2 | **Record:** `monitor_rx` is called by `tx_frame_no_nl` and the
-completion handler. `monitor_ack` is called by `tx` and the completion
-handler. Both `tx_frame_*` functions are called by `tx` and
-`mac80211_hwsim_tx_frame`. `tx` is a mac80211 driver callback and is
-called by `ieee80211_hwsim_wake_tx_queue`. Generic netlink and the
-virtio receive dispatcher both call the completion handler. |
-| 5.3 | **Record:** The netlink TX helper sends the frame description
-and queues the original skb. Completion unlinks the cookie-matched skb
-under the pending-queue lock, reports it to the monitor, and calls
-`ieee80211_tx_status_irqsafe()`. The monitor helpers allocate or copy a
-report skb and deliver it through `netif_rx()`. |
-| 5.4 | **Record:** The userspace path is reachable during ordinary
-wmediumd operation. Radio creation permits channel contexts with one
-channel, while wmediumd registration checks the channel count.
-Consequently, registration can succeed for a radio whose transmit path
-uses a context-specific channel. [Radio
-configuration](/home/sasha/linux-
-cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6838) ·
-[Registration check](/home/sasha/linux-
-cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6611) |
-| 5.5 | **Record:** The synchronous path already uses the frame’s
-selected channel. The sibling cloned-frame receive handler separately
-handles channel contexts and checks for a missing channel before its
-fallback frequency dereference. [Cloned-frame
-handler](/home/sasha/linux-
-cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6488) |
+| 5.1 | No functions were added or modified. |
+| 5.2 | There are no changed runtime callers. The consumer of the edited
+text is the admin guide’s `kernel-abi:: testing` directive. [ABI testing
+guide](/home/sasha/linux-cve/Documentation/admin-guide/abi-
+testing.rst:21) |
+| 5.3 | There are no changed callees. The relevant rendering path uses
+`AbiParser.doc()` and Sphinx’s nested reStructuredText parser.
+[Renderer](/home/sasha/linux-cve/Documentation/sphinx/kernel_abi.py) |
+| 5.4 | Building the guide produces the affected output. Reading the
+page exposes the defect without executing a command or accessing
+firmware. The driver’s `save_settings_show()` and
+`save_settings_store()` are outside the diff. [Driver
+handlers](/home/sasha/linux-cve/drivers/platform/x86/lenovo/think-
+lmi.c:1295) |
+| 5.5 | The adjacent `reset_bios` example already separates shell
+commands and output with `::`, a blank line, and indentation. [Existing
+example](/home/sasha/linux-cve/Documentation/ABI/testing/sysfs-class-
+firmware-attributes:378) |
 
-### Phase 6 — Applicability to the checkout
+### Phase 6 — Local applicability
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 6.1 | **Record:** `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. Both unsafe arguments are present in this checkout at
-lines 6444 and 6474. [Frame report](/home/sasha/linux-
-cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6444) · [ACK
-report](/home/sasha/linux-
-cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6474) |
-| 6.2 | **Record:** `git apply --check --index` passed for the upstream
-diff. I also applied it to a temporary copy of the exact `HEAD` sources
-and compiled the combined x86-64 `mac80211_hwsim.o`. No adaptation was
-needed. |
-| 6.3 | **Record:** A path-limited history search and direct inspection
-found no equivalent local repair. The local driver stores the cookie but
-does not save a per-frame frequency for completion. |
+| 6.1 | `git describe HEAD` returned `v7.3.6` at `1a0388846138`. All
+three plain-paragraph examples are present in this checkout. |
+| 6.2 | Local `HEAD` and the candidate’s parent have the same file blob,
+`2713efa509b46`. `git apply --check --verbose` succeeded without
+adjustment. |
+| 6.3 | File history and the before-patch HTML confirm that the local
+tree still exhibits the defect. |
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 7.1 | **Record:** **PERIPHERAL.** `CONFIG_MAC80211_HWSIM` is the
-optional simulated-radio driver used to test the mac80211 networking
-stack. Exposure is specific to hosts using that driver. [Driver
-Kconfig](/home/sasha/linux-cve/drivers/net/wireless/virtual/Kconfig:1) |
-| 7.2 | **Record:** The subsystem is active. The latest 20 local
-virtual-wireless changes include fixes to TX status, queue draining,
-userspace message validation, and shutdown handling. |
+| 7.1 | **PERIPHERAL** for this change. Its scope is the user
+documentation for Lenovo ThinkPad LMI firmware settings. |
+| 7.2 | The last 20 changes under `Documentation/ABI` show active
+maintenance, including corrections to documented power-supply and input
+attribute names. The affected examples themselves retain their original
+markup. |
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 8.1 | **Record:** The affected population is hwsim users monitoring
-simulated wireless traffic, including test hosts running wmediumd with
-channel-context radios. |
-| 8.2 | **Record:** A valid TX completion can reach the dereference when
-the radio-wide channel is NULL, the monitor is running, and report
-allocation succeeds. This follows from the configured state without a
-timing race. Wmediumd registration requires `CAP_NET_ADMIN` in the
-relevant network namespace’s owning user namespace, and ordinary netlink
-completions must match the registered sender. Incident frequency and
-independent unprivileged setup are unverified. [Netlink
-permissions](/home/sasha/linux-cve/net/netlink/genetlink.c:1186) |
-| 8.3 | **Record:** **CRITICAL under the requested oops
-classification.** The handler can dereference NULL in kernel context. A
-host panic was not observed, and the evidence does not establish
-privilege escalation or data corruption. |
-| 8.4 | **Record:** Benefit is high for affected test hosts. Risk is low
-because the patch carries one scalar through existing per-skb storage,
-preserves the cookie and queue locking, and leaves the userspace
-interface intact. |
+| 8.1 | The affected population is readers using the rendered
+`save_settings` instructions, particularly administrators configuring
+Lenovo firmware attributes. |
+| 8.2 | The defect appeared on an ordinary HTML render of the local
+entry. Viewing it requires neither special privileges nor a timing
+condition. |
+| 8.3 | **LOW** severity. The verified failure is loss of the visual
+boundary between a command and its output. Neither the diff nor the
+discussion identifies a kernel or firmware failure. |
+| 8.4 | The benefit is modest and demonstrated. Regression risk is very
+low because the patch changes only markup and punctuation, and the
+focused render test verified all three examples. |
 
 ### Phase 9 — Stable decision
 
-**9.1 Record:** The evidence for backporting is a reachable kernel fault
-in local code, correct per-frame frequency reporting, a clean
-application, and successful build and focused data-path checks. The
-considerations against are limited exposure and the absence of an end-
-to-end runtime test. Independent incident frequency and external testing
-remain unverified.
+**9.1 Record:** The case for backporting rests on the reproduced reader-
+visible defect, a successful before-and-after test, review by the driver
+maintainer, and an exact match to the local source. The limiting factor
+is low severity. Readership and any separate stable-list discussion
+remain unverified and carry no weight in the decision.
 
-| 9.2 Record: stable criterion | Result |
+**9.2 Record:**
+
+| Stable criterion | Result |
 |---|---|
-| Obviously correct and tested | **PASS.** The selected TX frequency
-survives through completion. The driver compiled, and a focused test
-verified frame and ACK frequency reporting across status clearing. |
-| Fixes a real user-affecting bug | **PASS.** A supported hwsim
-configuration reaches a NULL channel dereference with the monitor
-running. |
-| Important issue | **PASS.** Kernel oops in the simulated-radio
-transmit-status path. |
-| Small and contained | **PASS.** One driver file, 26 changed lines, 92
-lines including ordinary diff context. |
-| No new feature or API | **PASS.** The patch changes driver-private
-storage and internal helper arguments. |
-| Applies to this tree | **PASS.** Exact upstream diff accepted and
-patched driver object built on v7.3.6. |
+| Obviously correct and tested | **PASS** — both focused Sphinx builds
+succeeded, and the resulting HTML verified the intended change. |
+| Fixes a real user-visible bug | **PASS** — before the patch, `single`
+renders inline with the command that prints it. |
+| Important crash, security, corruption, or deadlock issue | **FAIL** —
+the demonstrated impact is documentation readability. |
+| Small and contained | **PASS** — one hunk, one documentation file, 12
+insertions and 9 deletions. |
+| No new feature or API | **PASS** — the commands, attribute, and driver
+behavior are unchanged. |
+| Applies to this checkout | **PASS** — identical preimage and clean
+apply check. |
 
-**9.3 Record:** No exception category is needed. This qualifies as an
-ordinary crash fix under the [local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8).
+**9.3 Record:** The requested documentation-fix exception applies. The
+local stable rules exclude trivial edits without user benefit.
+Preserving the boundary between a command and its output provides a
+concrete reader benefit beyond the comma edits. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9)
 
-**9.4 Record:** Backport the candidate alone to v7.3.6. The companion
-patch is unnecessary for this fix.
+**9.4 Record:** Backport the patch to v7.3.6 as written.
 
 ### Verification
 
-- **Phase 1:** Located the upstream object by path-limited subject
-  search and read its full message and trailers with `git show`. The
-  initial searches of local `master` and `HEAD` had no subject match.
-  The mainline release-candidate history supplied the exact object.
-- **Phase 2:** Read the complete diff, counted its hunks and context,
-  and checked the frequency type, radiotap fields, private-array
-  capacity, and status-clearing implementation against the checkout.
-- **Phase 3:** Ran line-limited `git blame`, inspected the originating
-  diffs, checked ancestry against `HEAD` and the bounding release tags,
-  and searched path-limited file, author, and function history.
-- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both
-  archived messages. Direct HTML retrieval failed, but the public-inbox
-  mbox endpoint returned the thread and answered the wireless and stable
-  searches.
-- **Phase 5:** Traced definitions, callers, pending-queue operations,
-  radio configuration, sender checks, and virtio dispatch in the source.
-  Semcode was unavailable, so the call review used repository searches
-  and direct source reads.
-- **Phase 6:** Verified the tag, commit, Makefile version, exact
-  application against the index and worktree, and successful build of
-  the combined driver object from patched temporary sources. The tracked
-  driver files remained untouched.
-- **Phase 7:** Checked `MAINTAINERS`, driver Kconfig, hwsim
-  documentation, and the latest 20 path-limited subsystem changes.
-- **Phase 8:** Checked the monitor-running and allocation guards,
-  channel selection, netlink capability check, and registered-sender
-  check. A focused userspace test using the local kernel types, the
-  patch’s frequency operations, and the actual status-clearing helper
-  passed two pairs of frequencies completed in reverse order. Both frame
-  and ACK fields retained the expected values.
-- **Phase 9:** Compared the results with the checkout’s stable rules.
-  **Unverified:** end-to-end wmediumd execution on a booted patched
-  kernel, an independently observed crash or panic, and the number of
-  affected users.
+- **Phase 1.** A path-limited subject search located `af10d9c17a483`. I
+  compared its full commit message and trailers with the supplied
+  candidate.
+- **Phase 2.** `git diff-tree --numstat` and `git show` verified the
+  complete file inventory, line counts, single hunk, and unchanged
+  command text.
+- **Phase 3.** Range-limited `git blame`, `git show 318d97849fc2c`,
+  ancestry tests, and direct tag-content checks established the origin
+  and release boundary. Path-limited file and author logs checked
+  related work. `MAINTAINERS` verified the review roles.
+- **Phase 4.** `b4 dig -c`, `-a`, `-w`, and `-m` recovered the
+  submission, revisions, recipients, and three-message thread. The
+  patch-ID search returned a server error, but the author/subject
+  fallback succeeded and a direct hunk comparison matched. I read both
+  replies. Direct web and stable-archive searches were inconclusive.
+- **Phase 5.** Source searches traced the admin-guide directive through
+  the local ABI renderer, located the driver handlers, and confirmed the
+  neighboring literal-block precedent.
+- **Phase 6.** `git describe HEAD`, the Makefile version, blob
+  comparison, working-file diff, file history, and `git apply --check
+  --verbose` verified the target and clean applicability.
+- **Phase 7.** The last 20 path-limited ABI commits and the ThinkPad LMI
+  maintainer entry verified subsystem activity and ownership.
+- **Phase 8.** I built the affected ABI file in isolation with the
+  checkout’s `kernel_abi` Sphinx extension before and after the patch.
+  Both builds exited successfully without diagnostics. HTML inspection
+  found the three examples in prose paragraphs before the change and in
+  three `<pre>` blocks afterward, with a preserved newline before
+  `single`.
+- **Phase 9.** I compared those results with the checkout’s stable rules
+  and the requested documentation exception. The test covered the
+  affected ABI file; a full documentation build was not performed.
 
 **YES**
 
- .../wireless/virtual/mac80211_hwsim_main.c    | 26 ++++++++++---------
- 1 file changed, 14 insertions(+), 12 deletions(-)
+ .../testing/sysfs-class-firmware-attributes   | 21 +++++++++++--------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/net/wireless/virtual/mac80211_hwsim_main.c b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
-index bcc24eb87107d..7b9843dc233af 100644
---- a/drivers/net/wireless/virtual/mac80211_hwsim_main.c
-+++ b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
-@@ -1337,7 +1337,7 @@ mac80211_hwsim_get_tx_rate(struct ieee80211_hw *hw,
+diff --git a/Documentation/ABI/testing/sysfs-class-firmware-attributes b/Documentation/ABI/testing/sysfs-class-firmware-attributes
+index 2713efa509b46..40e35fe97a7d8 100644
+--- a/Documentation/ABI/testing/sysfs-class-firmware-attributes
++++ b/Documentation/ABI/testing/sysfs-class-firmware-attributes
+@@ -397,22 +397,25 @@ Description:
+ 		unlimited attributes.
  
- static void mac80211_hwsim_monitor_rx(struct ieee80211_hw *hw,
- 				      struct sk_buff *tx_skb,
--				      struct ieee80211_channel *chan)
-+				      u32 freq)
- {
- 	struct mac80211_hwsim_data *data = hw->priv;
- 	struct sk_buff *skb;
-@@ -1369,7 +1369,7 @@ static void mac80211_hwsim_monitor_rx(struct ieee80211_hw *hw,
- 	hdr->rt_tsft = __mac80211_hwsim_get_tsf(data);
- 	hdr->rt_flags = 0;
- 	hdr->rt_rate = bitrate / 5;
--	hdr->rt_channel = cpu_to_le16(chan->center_freq);
-+	hdr->rt_channel = cpu_to_le16(freq);
- 	flags = IEEE80211_CHAN_2GHZ;
- 	if (txrate && txrate->flags & IEEE80211_RATE_ERP_G)
- 		flags |= IEEE80211_CHAN_OFDM;
-@@ -1387,8 +1387,7 @@ static void mac80211_hwsim_monitor_rx(struct ieee80211_hw *hw,
- }
- 
- 
--static void mac80211_hwsim_monitor_ack(struct ieee80211_channel *chan,
--				       const u8 *addr)
-+static void mac80211_hwsim_monitor_ack(u32 freq, const u8 *addr)
- {
- 	struct sk_buff *skb;
- 	struct hwsim_radiotap_ack_hdr *hdr;
-@@ -1410,7 +1409,7 @@ static void mac80211_hwsim_monitor_ack(struct ieee80211_channel *chan,
- 					  (1 << IEEE80211_RADIOTAP_CHANNEL));
- 	hdr->rt_flags = 0;
- 	hdr->pad = 0;
--	hdr->rt_channel = cpu_to_le16(chan->center_freq);
-+	hdr->rt_channel = cpu_to_le16(freq);
- 	flags = IEEE80211_CHAN_2GHZ;
- 	hdr->rt_chbitmask = cpu_to_le16(flags);
- 
-@@ -1735,6 +1734,9 @@ static void mac80211_hwsim_tx_frame_nl(struct ieee80211_hw *hw,
- 	if (nla_put_u64_64bit(skb, HWSIM_ATTR_COOKIE, cookie, HWSIM_ATTR_PAD))
- 		goto nla_put_failure;
- 
-+	/* track the frequency */
-+	info->rate_driver_data[1] = (void *)(uintptr_t)channel->center_freq;
+ 		Read the attribute to check what save mode is enabled (single or bulk).
+-		E.g:
+-		# cat /sys/class/firmware-attributes/thinklmi/attributes/save_settings
+-		single
++		E.g::
 +
- 	genlmsg_end(skb, msg_head);
++		  # cat /sys/class/firmware-attributes/thinklmi/attributes/save_settings
++		  single
  
- 	if (hwsim_virtio_enabled) {
-@@ -1912,7 +1914,7 @@ static bool mac80211_hwsim_tx_frame_no_nl(struct ieee80211_hw *hw,
+ 		Write the attribute with 'bulk' to enable bulk save mode.
+-		Write the attribute with 'single' to enable saving, after every attribute set.
++		Write the attribute with 'single' to enable saving after every attribute set.
+ 		The default setting is single mode.
+-		E.g:
+-		# echo bulk > /sys/class/firmware-attributes/thinklmi/attributes/save_settings
++		E.g::
++
++		  # echo bulk > /sys/class/firmware-attributes/thinklmi/attributes/save_settings
  
- 	mac80211_hwsim_write_tsf(data, skb, sim_tsf);
+ 		When in bulk mode write 'save' to trigger a save of all currently modified attributes.
+-		Note, once a save has been triggered, in bulk mode, attributes can no longer be set and
++		Note, once a save has been triggered in bulk mode, attributes can no longer be set and
+ 		will return a permissions error. This is to prevent users hitting the 48+ save limitation
+ 		(which requires entering the BIOS to clear the error condition)
+-		E.g:
+-		# echo save > /sys/class/firmware-attributes/thinklmi/attributes/save_settings
++		E.g::
++
++		  # echo save > /sys/class/firmware-attributes/thinklmi/attributes/save_settings
  
--	mac80211_hwsim_monitor_rx(hw, skb, chan);
-+	mac80211_hwsim_monitor_rx(hw, skb, chan->center_freq);
- 
- 	memset(&rx_status, 0, sizeof(rx_status));
- 	rx_status.flag |= RX_FLAG_MACTIME_START;
-@@ -2276,7 +2278,7 @@ static void mac80211_hwsim_tx(struct ieee80211_hw *hw,
- 	ack = mac80211_hwsim_tx_frame_no_nl(hw, skb, channel);
- 
- 	if (ack && skb->len >= 16)
--		mac80211_hwsim_monitor_ack(channel, hdr->addr2);
-+		mac80211_hwsim_monitor_ack(channel->center_freq, hdr->addr2);
- 
- 	ieee80211_tx_info_clear_status(txi);
- 
-@@ -6397,6 +6399,7 @@ static int hwsim_tx_info_frame_received_nl(struct sk_buff *skb_2,
- 	int i;
- 	unsigned long flags;
- 	bool found = false;
-+	u32 freq;
- 
- 	if (!info->attrs[HWSIM_ATTR_ADDR_TRANSMITTER] ||
- 	    !info->attrs[HWSIM_ATTR_FLAGS] ||
-@@ -6442,7 +6445,9 @@ static int hwsim_tx_info_frame_received_nl(struct sk_buff *skb_2,
- 	if (!found)
- 		goto out;
- 
--	mac80211_hwsim_monitor_rx(data2->hw, skb, data2->channel);
-+	txi = IEEE80211_SKB_CB(skb);
-+	freq = (uintptr_t)txi->rate_driver_data[1];
-+	mac80211_hwsim_monitor_rx(data2->hw, skb, freq);
- 
- 	/* Tx info received because the frame was broadcasted on user space,
- 	 so we get all the necessary info: tx attempts and skb control buff */
-@@ -6451,8 +6456,6 @@ static int hwsim_tx_info_frame_received_nl(struct sk_buff *skb_2,
- 		       info->attrs[HWSIM_ATTR_TX_INFO]);
- 
- 	/* now send back TX status */
--	txi = IEEE80211_SKB_CB(skb);
--
- 	ieee80211_tx_info_clear_status(txi);
- 
- 	for (i = 0; i < IEEE80211_TX_MAX_RATES; i++) {
-@@ -6472,8 +6475,7 @@ static int hwsim_tx_info_frame_received_nl(struct sk_buff *skb_2,
- 	if (!(hwsim_flags & HWSIM_TX_CTL_NO_ACK) &&
- 	   (hwsim_flags & HWSIM_TX_STAT_ACK)) {
- 		if (skb->len >= 16)
--			mac80211_hwsim_monitor_ack(data2->channel,
--						   hdr->addr2);
-+			mac80211_hwsim_monitor_ack(freq, hdr->addr2);
- 		txi->flags |= IEEE80211_TX_STAT_ACK;
- 	}
- 
+ What:		/sys/class/firmware-attributes/*/attributes/debug_cmd
+ Date:		July 2021
 -- 
 2.53.0
 
