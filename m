@@ -1,60 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874787;
-	b=HNpbZR1lDHALrqqhx0mEM+VisUEYvFlbzsC2c2vJM06JuNb3+fjXg9n7iJMLC0mxcZoz
-	 sNgHZUMvmopeFv8MUQPJ+5UQBgaNLO+DX2erfgykor86hqxBDvOqFooBfxD/QnI6zxsbY
-	 EpDsoNoXB7waemgubvuPJXJG1y7MNpvsLGAkzpYTMN9KEvxdSs+ifFrmpwhSNBjZzl0vY
-	 boLjnWdR3sesw7e/TNnWsUPgmH93rUlIQYVjtXFVNknQ+E3Nh0FeI+jBu6wFEH1RxX5hI
-	 DL4A+cTvbBW8jf0WtyEdVIgwf+WcbjHgTNTvwcwn1yHgyYRxvUylAXX38w/Ig9qMrKA==
+	t=1797874791;
+	b=xC5QkAdlXqgXoviczm9QEwT86YLsiIf/koGyLAUMXe9fSeM7lvzS/fDYuQ4nVaWciCvF
+	 eWhX7fM9QVhE3Gr4WFPxmZv7cMrc8nobXAUqUEli6W8PXazpdMBEcN4rMMB6P8E3z5kGy
+	 6x26VwAnUpiD2NElVXfwF4SeON/EZ2zDyiYi4ReRrOVj9Z2/sN4kFlov2Bkr396AU5KnL
+	 XPtO2kwHAY0ERsmVLw1zbPuK73YdYKVQdiIKa/PNnHULjtELnH1KIXb0+hNdLndVGDF/J
+	 R9iKKRDHrbCOLXjTl/6Oyp1Yysl0oI1054I+zMWPmb5hBPpxGPPaXnHUgD8zmZELZ9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874787;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874791;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=UyC3Bnb3b/9E/wonSWtaevdfhOklkS/7XgaP5pt4ZFE=;
-	b=LdXqGymfu9CxvwDYwHvBmHNQS7o74RPyAFmVBnvG7141SztL9XlL7++utLWjOicw3Jnw
-	 GnVFyaSF5Ka2/lqM6d/dsnqweYULtp6MIW9IBGs8ohB58VT3C61YZ3HPqBigPLzWw4AMJ
-	 8jSUBQoAUmsp2zZxvzyAXoqjzdAZkVdsXeFctMan1C+G2XvM8Gq94DYE42+WR6rO/Y19P
-	 2AdUXnP0Zv35H+f/R1XfX5bJwNxyYmDSSBYarza66aK4kP0e42QmOY+3ivZGITKhvPpd1
-	 KP8yPkLHQZq4qTHFg7AYEIzGskHwec0QztxcqNjHvd4gHUjNy3VzPIq2k7QKrfmcvHg==
+	bh=h3PEpyZrmC2OtLzjTZ/0piu2qffYqQWZRIFm74gemJw=;
+	b=QpjUloEkniVrrVPKsCIaGGdUXI5P3sO3QY3xyp3WEVCwKIsQ5hFP3CeKhxtaUKj/pP1h
+	 qYGsEsbYz05pSYyMNeyRtXtPqQ0R3LboDGc8BOVfOzvZGFOAcgoz7uzIr6o0nB0IxKFfV
+	 CsVSb2MJ41BLd8fsVVxJ542KlQwHA0NSOx5bRO5jBYE/tBajgw11zl28kP4amT+3QvHAs
+	 FG02IpqSFGwD4g7yG4EFpxUB2uOs/qZfFrdoE9oKD1v7DWVtsgLSV/qyWHtSV6uHpdgKW
+	 RMRJttjnI1MX2sQ3Utqitx6+rXug3VIbtdAEkDVJiH2UYnfBXit6YEagWGefL3mYIxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EXdDp3X9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqZhphSR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFD2E6149E0D;
-	Mon, 21 Dec 2026 17:39:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FABD60BAC21;
+	Mon, 21 Dec 2026 17:39:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EXdDp3X9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BF0E1F000DA;
-	Mon, 21 Dec 2026 17:39:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqZhphSR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D61A31F000D9;
+	Mon, 21 Dec 2026 17:39:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874787;
-	bh=UyC3Bnb3b/9E/wonSWtaevdfhOklkS/7XgaP5pt4ZFE=;
+	s=k20260515; t=1797874790;
+	bh=h3PEpyZrmC2OtLzjTZ/0piu2qffYqQWZRIFm74gemJw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EXdDp3X9iEvAwU1lFCe53/oda2KNaAhoKTRFO/qsNJi9LlAKIk8pPLavZf0keakWD
-	 Fno8ir/dYuXyGjaDGXn/iXZdFOjnfm3Xs4lQwkNed5bBvZt+BBgVEPCLVaU2kbActp
-	 EJgImoSpt365LquhmbixtR181burKpM/3sUL6dw+Sa8L4TxMxiXUVhUMPmVne0zXPk
-	 2B/83RYhapjXywppHec/UNXiwmdv/9TbqGC3l44L0ShXZbt8TJa0HhiXCJMPvrEB5l
-	 ch7oGVRZo4yWWDV29X4Bnczan4vm7lQAFEZwJpOhh+g1V8VvkAq5Wb9CJVsQcAdfn0
-	 BsYJAX9R9NukQ==
+	b=CqZhphSRieLf940O9FtrddB15ZA1Ca+s7OKPOhUn4xDQsU+rHfFmyEJmiLP3JrHBW
+	 86YFUWiE+g8FMBbc5F5V8R1njS/M4GVRqWIJWQcJcX+qj2mRV3XJRzXEv8OvLya/Az
+	 I6Vi032FarpAHIKi8sRZTGcpnkwhjtYvS9mgxhRtFEvZNOkvzY1Tq0KyYcO5wCQHid
+	 hF9MS59PNVCpCF5rC7kgAzwJBOuNwQ8oMVXYaG7HDuolpSFZ8UicspGb2UJBWBz2GC
+	 7oopJw6BO6QlJVcKnc5zHOqzvPEcorWtDYApN11gLXYVPteLqLGZAdLS/JAjns+hpn
+	 RlRebM3+AUkxA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Yonghong Song <yonghong.song@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>,
+Cc: Ovidiu Bunea <ovidiu.bunea@amd.com>,
+	Leo Chen <leo.chen@amd.com>,
+	Chenyu Chen <chen-yu.chen@amd.com>,
+	Daniel Wheeler <daniel.wheeler@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	andrii@kernel.org,
-	daniel@iogearbox.net,
-	shuah@kernel.org,
-	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] selftests/bpf: Test trampoline stack args in a program that can tail call
-Date: Mon, 21 Dec 2026 12:02:56 -0500
-Message-ID: <20261221171316.1184659-861-sashal@kernel.org>
+	harry.wentland@amd.com,
+	sunpeng.li@amd.com,
+	Rodrigo.Siqueira@amd.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Remove SDPIF_PORT_CONTROL programming for DCN31/35/42
+Date: Mon, 21 Dec 2026 12:02:57 -0500
+Message-ID: <20261221171316.1184659-862-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,400 +80,384 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Yonghong Song <yonghong.song@linux.dev>
+From: Ovidiu Bunea <ovidiu.bunea@amd.com>
 
-[ Upstream commit 6b26307ce697732224a5bfb26d77e25734b9d5d3 ]
+[ Upstream commit ad4ac1b342562d8cbbe90abcc2a7abe5583077c2 ]
 
-Test the previous patch with a target program made of two call chains:
+[why & how]
+DCN IP team recommends SDPIF_PORT_CONTROL=0 as POR value for APUs.
 
-	run() -> call_stack() -> callee_stack(a, b, c, d, e, f, g, h)
-	run() -> subprog_tail() -> bpf_tail_call()
+The new POR value ensures that DCHUBBUB will not disconnect the SDP port to DF unless it explicitly
+receives the pre_cstate_req signal. SDPIF_PORT_CONTROL=1 will only be used for IPS entry sequences,
+where it will be restored to 0 upon IPS exit.
 
-callee_stack() takes eight u64 arguments, so g and h are passed on the
-stack. Because run() can reach a tail call, a trampoline on any function
-of the program keeps the tail call counter pointer. callee_stack()
-itself does not lead to the tail call, which is why the verifier still
-lets it take stack arguments.
-
-Attach fentry and fexit programs to callee_stack(). The fentry program
-checks that it sees g and h, and the test checks the value that
-callee_stack() returns when the fexit trampoline calls it.
-
-Without the previous patch, the function takes the counter pointer for
-its first stack argument:
-
-  test_stack_arg_tailcall:FAIL:stack ret unexpected stack ret: actual -359789677662885869 != expected 204
-  test_stack_arg_tailcall:FAIL:stack fexit ret unexpected stack fexit ret: actual -359789677662885869 != expected 204
-
-Signed-off-by: Yonghong Song <yonghong.song@linux.dev>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261016183049.1133231-1-yonghong.song@linux.dev
+Reviewed-by: Leo Chen <leo.chen@amd.com>
+Signed-off-by: Ovidiu Bunea <ovidiu.bunea@amd.com>
+Signed-off-by: Chenyu Chen <chen-yu.chen@amd.com>
+Tested-by: Daniel Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: selftests/bpf: Test trampoline stack args in a program that
-can tail call (upstream 6b26307ce6977)
+**Backport `ad4ac1b34256` to the checked-out v7.3.6 tree.** On DCN35,
+normal display initialization forces `SDPIF_PORT_CONTROL=1`. On DCN42,
+the normal watermark sequence writes it back to `1`. Both override AMD’s
+specified APU behavior, under which the display hub waits for the Data
+Fabric’s `pre_cstate_req` signal before disconnecting the port. The
+patch removes those overrides, applies cleanly, and has hardware test
+coverage. A particular crash, hang, or display failure attributable to
+this register setting remains unverified. [Original AMD
+submission](https://www.mail-archive.com/amd-
+gfx%40lists.freedesktop.org/msg150891.html) · [AMD test
+report](https://www.mail-archive.com/amd-
+gfx%40lists.freedesktop.org/msg151294.html)
 
-**Recommendation: YES for v7.3.6.** This is a test-only commit. It is
-the companion regression test for the x86 fix that 7.3.6 already
-carries, and it applies cleanly.
+### Phase 1 — Commit message
 
-### Phase 1: Commit message
-- **1.1 Subject.** Record: `selftests/bpf`, verb "Test", adds a
-  regression test for the previous patch in its series.
-- **1.2 Tags.** Record: Signed-off-by Yonghong Song (author) and Alexei
-  Starovoitov (BPF maintainer), plus a Link: to patch.msgid. There is no
-  Reported-by, Tested-by, Fixes: or Cc: stable.
-- **1.3 Body.** Record: the test builds a program where `run()` reaches
-  a tail call through `subprog_tail()`, and also calls `callee_stack()`
-  with 8 u64 args, so g and h go on the stack. fentry and fexit are
-  attached to `callee_stack()`. Without the fix, the fexit trampoline
-  places the tail-call-counter pointer where g belongs. The result is a
-  corrupted return value (`actual -359789677662885869 != expected 204`).
-- **1.4 Hidden fix?** Record: no. It is purely a test, and the bug fix
-  itself is patch 1/9.
-
-### Phase 2: Diff
-- **2.1 Inventory.** Record: `prog_tests/tracing_struct.c` gains 59
-  lines (two includes, `test_stack_arg_tailcall()` and a subtest hook).
-  Two new BPF programs are added: `tracing_stack_arg_tailcall_tgt.c`
-  (+59) and `tracing_stack_arg_tailcall_tracer.c` (+23). Nothing outside
-  `tools/testing/selftests/bpf` changes.
-- **2.2 Flow.** Record: there is a new `stack_arg_tailcall` subtest. It
-  skips on architectures other than x86_64 and aarch64, and when clang
-  lacks `__BPF_FEATURE_STACK_ARGUMENT`. It checks that fentry sees g=7
-  and h=8, and that `callee_stack` returns 204 both directly and via
-  fexit.
-- **2.3 Bug category.** Record: not applicable. The test covers a
-  trampoline/calling-convention bug: x86 `push rax` placed between the
-  stack args and the return address.
-- **2.4 Quality.** Record: self-contained, with skip paths for
-  unsupported toolchains and architectures. It adds no kernel runtime
-  code, so it has no runtime regression risk.
-
-### Phase 3: Git history
-- **3.1 Blame / introduction.** Record: the bug comes from 324c3ca6eed6
-  ("bpf,x86: Implement JIT support for stack arguments"), which first
-  appeared around next-20260519 and is an ancestor of HEAD. This tree
-  has the buggy feature.
-- **3.2 Fixes target.** Record: the fix 9f9c30435ca92 is in 7.3.6 as
-  189c4356a409d. Its +/- lines are identical to upstream.
-- **3.3 File history.** Record: `tracing_struct.c` in this tree already
-  has 13cc6b788b1a3 (`test_int128_args`, `tracing_struct_int128`
-  skeleton), which is the context this patch's hunks need. Later
-  upstream tests in the same file (b68782116bfdc, 9c6fc12a8e4e2,
-  8395b40318816) are separate patches.
-- **3.4 Author.** Record: Yonghong Song is a long-time BPF core
-  contributor and wrote both the fix and the test.
-- **3.5 Dependencies.** Record: `bpf_tail_call_static` and `barrier_var`
-  are present in `tools/lib/bpf/bpf_helpers.h`.
-  `__BPF_FEATURE_STACK_ARGUMENT` is already used by several 7.3
-  selftests (`stack_arg.c` and others). The only kernel prerequisite is
-  the fix, which is already present.
-
-### Phase 4: Mailing list
-- **4.1 Thread.** Record: `b4 dig` matched [PATCH bpf-next v4 2/9]. The
-  thread has 12 messages, and the only replies are the patchwork-bot
-  "applied" notice on 0/9 and one reply on 8/9. There were no review
-  objections on 2/9.
-- **4.2 Reviewers.** Record: bpf@vger, ast, andrii, daniel and eddyz87
-  were on the To/Cc list. Alexei applied the series.
-- **4.3 Bug report.** Record: none. The failure output in the commit
-  message comes from the author's own run.
-- **4.4 Series.** Record: 9 patches. Only 1/9 (the fix) is in 7.3.6.
-  Patches 3–9 deal with __int128 and by-value struct placement and are
-  independent of this test. Patch 8/9 (refuse trampolines on unreliable
-  static functions) is absent here; that only means 7.3 attaches the
-  trampoline unconditionally, which this test needs anyway.
-- **4.5 Stable discussion.** Record: none found in the thread.
-
-### Phase 5: Code semantics
-- **5.1–5.4 Functions and reach.** Record: this is test code only. The
-  kernel path it exercises is the x86 `arch_prepare_bpf_trampoline`
-  fexit path, for a target in a tail-call-reachable program whose callee
-  takes stack args. That path is reachable by a privileged BPF user.
-- **5.5 Similar patterns.** Record: none in 7.3. No existing 7.3
-  selftest covers fentry/fexit on a BPF function with stack args; grep
-  of `progs/*stack_arg*` for fentry/fexit found nothing. This test fills
-  that gap.
-
-### Phase 6: This tree
-- **6.1 Buggy code and fix present?** Record: the tree is v7.3.6. Stack-
-  arg JIT support exists for x86 and arm64 (`bpf_out_stack_arg_cnt`,
-  `bpf_jit_supports_stack_args`), and the fix is present.
-- **6.2 Backport difficulty.** Record: `git apply --check` succeeds on
-  all three files, so it is a clean apply.
-- **6.3 Related fixes.** Record: 189c4356a409d is present. There are no
-  later upstream changes to the two new progs files.
-
-### Phase 7: Subsystem
-- **7.1 Subsystem.** Record: BPF selftests, testing the x86 BPF JIT
-  (IMPORTANT tier).
-- **7.2 Activity.** Record: the BPF stack-argument support is new and
-  still changing quickly, so regression coverage in stable is useful.
-
-### Phase 8: Impact and risk
-- **8.1 Who is affected.** Record: only people who run BPF selftests.
-- **8.2 Trigger.** Record: not applicable (test only).
-- **8.3 Severity of the bug being guarded.** Record: silent argument
-  corruption in BPF programs traced with fexit (HIGH correctness
-  impact). The fix for it is already in 7.3.6.
-- **8.4 Benefit vs risk.** Record: benefit is regression coverage for a
-  fix backported to this exact tree. Risk is zero for kernel runtime,
-  and the test skips itself where the toolchain lacks support.
-
-### Phase 9: Synthesis
-**For:**
-- It is the dedicated companion test for a fix already in 7.3.6.
-- It applies cleanly, uses only helpers this tree has, and adds no
-  kernel code.
-
-**Against:**
-- It fixes no bug by itself.
-
-**Unresolved:**
-- I did not build or run the test.
-- I did not confirm it passes on arm64 7.3 at runtime. arm64 passes args
-  6–8 in x5–x7, so I expect it to pass.
-
-**Stable rules checklist:**
-
-| Rule | Result |
+| Step | Record: |
 |---|---|
-| 1. Obviously correct and tested | PASS (unchanged upstream since
-merge) |
-| 2. Fixes a real bug | FAIL alone; covers one that is fixed in this
-tree |
-| 3. Important issue | Not applicable; the covered bug is argument
-corruption |
-| 4. Small and contained | PASS (~140 lines, selftests only) |
-| 5. No new features or APIs | PASS |
-| 6. Applies to this tree | PASS (clean apply) |
+| 1.1 Subject | `drm/amd/display` · `Remove` · Stop programming SDP port
+control during APU display initialization and watermark updates. |
+| 1.2 Tags | `Reviewed-by: Leo Chen <leo.chen@amd.com>` · `Signed-off-
+by: Ovidiu Bunea <ovidiu.bunea@amd.com>` · `Signed-off-by: Chenyu Chen
+<chen-yu.chen@amd.com>` · `Tested-by: Daniel Wheeler
+<daniel.wheeler@amd.com>` · `Signed-off-by: Alex Deucher
+<alexander.deucher@amd.com>`. These are all five trailers. There is no
+`Fixes`, `Reported-by`, `Acked-by`, `Link`, or stable `Cc` trailer. |
+| 1.3 Body | AMD’s DCN IP team specifies `0` for normal APU operation
+and reserves `1` for IPS entry, with restoration to `0` on exit. The
+stated failure mechanism is that the hub can disconnect the SDP port
+without an explicit Data Fabric request. The message gives no affected
+kernel version, end-user symptom, or reproducer. |
+| 1.4 Hidden fix | The subject sounds like cleanup, but the deleted
+statements write a hardware register. Removing them corrects which
+component controls port disconnection during normal operation. |
 
-**9.3 Exception category:** none formally. It is a selftest paired with
-a backported fix, which stable routinely accepts.
+### Phase 2 — Diff
+
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `dcn31_hubbub.c` +0/−5, `dcn35_hubbub.c` +1/−6,
+`dcn42_hubbub.c` +1/−12. Total **+2/−23** across three implementations
+of one hardware block. The two additions are a blank line and a revised
+comment. |
+| 2.2 Before and after | `hubbub31_init()` and `hubbub35_init()` each
+lose an unconditional write of `1`. DCN42 loses
+`hubbub42_set_sdp_control()` and both calls from
+`hubbub42_program_watermarks()`. With `disable_stutter_for_wm_program`
+enabled, the old code wrote `0` when `safe_to_lower` was false and `1`
+when it was true. The patched watermark path leaves the field alone. |
+| 2.3 Mechanism | Hardware-programming correctness. The DCN35 source
+explicitly says that `1` ignores `df_pre_cstate_req`. The DCN42 optimize
+phase re-established that setting outside IPS entry. |
+| 2.4 Quality and risk | The change is limited to the port-control
+field. DCN35 still programs request limits, and DCN42 still controls
+self-refresh and programs watermarks. The important qualification is
+that removing a write preserves the incoming register value. The patch
+itself never writes `0` or implements IPS-exit restoration. |
+
+### Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 Blame | The DCN31 write came from `dbc2309cac2a` in **v6.3**, the
+DCN35 write from `4435fc424000` in **v6.7**, and the DCN42 helper and
+calls from `bd096a56da7c` in **v7.1**. All three introducing commits are
+ancestors of local `HEAD`. These versions date the code’s introduction.
+|
+| 3.2 Fixes target | No `Fixes` target was supplied. Line blame and
+release ancestry independently identify the origins above. |
+| 3.3 Related history | `c446748aa3f2` updated DCN42 HUBBUB callbacks,
+and `cb50faeb0d75` split out arbiter programming. The targeted port
+writes survive both changes. The candidate was part of AMD’s DC 3.2.398
+batch. |
+| 3.4 Author | Ovidiu Bunea is a recurring AMD Display contributor. His
+local history includes IPS-exit work in `f44c09444966`. `MAINTAINERS`
+lists Harry Wentland and Leo Li for AMD Display Core and Alex Deucher
+for the broader AMDGPU driver. |
+| 3.5 Dependencies | No code prerequisite identified. The related
+`322a0695ac2c` addresses the **DCHVM–rIOMMU** port through a DMU
+command. Its documented IOMMU hang concerns that separate connection.
+The later `162fac7a8eed` explicitly initializes port control on
+**DCN60**. Neither supplies code used by this patch. |
+
+### Phase 4 — Mailing-list investigation
+
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` encountered server errors. I
+recovered the September 8 submission from the archive and independently
+matched its Git patch ID to the commit. The AMD-GFX subject search found
+one revision. The archived thread contains no direct reply to patch 04,
+NAK, or requested change for it. [Original
+message](https://lore.kernel.org/amd-gfx/20260908113338.2433445-5-chen-
+yu.chen@amd.com/) · [Readable archive copy](https://www.mail-
+archive.com/amd-gfx%40lists.freedesktop.org/msg150891.html) |
+| 4.2 Recipients and testing | The raw message went to `amd-gfx`, with
+both listed Display Core maintainers, reviewer Leo Chen, and tester
+Daniel Wheeler copied. Wheeler reported series testing on **two APUs and
+two discrete GPUs**, including display reconfiguration, suspend/resume,
+and IGT. The report does not identify the tested DCN revisions or give
+register readbacks. [Test report](https://www.mail-archive.com/amd-
+gfx%40lists.freedesktop.org/msg151294.html) |
+| 4.3 Bug reports | The commit links no report. Searches for the
+register and handshake found the submission but no independent report
+tying this change to a crash, flicker, black screen, or hang. The number
+of affected users is unknown. |
+| 4.4 Series | This was **patch 04/66**. The adjacent patches refactor
+RMCM and add a sink-stream test. The diff uses no interface from either,
+and the standalone application check passed. [Series cover
+letter](https://www.mail-archive.com/amd-
+gfx%40lists.freedesktop.org/msg150888.html) |
+| 4.5 Stable discussion | Stable-archive searches for
+`SDPIF_PORT_CONTROL` and `pre_cstate_req` returned no matches. I found
+no candidate-specific nomination or objection. |
+
+### Phase 5 — Code semantics and reachability
+
+| Step | Record: |
+|---|---|
+| 5.1 Functions | Modified `hubbub31_init()`, `hubbub35_init()`, and
+`hubbub42_program_watermarks()`. Deleted `hubbub42_set_sdp_control()`. |
+| 5.2 Callers | **DCN31:** the initializer has a declaration and
+definition, but no in-tree caller or callback assignment. **DCN35:**
+`dcn35_init_hw()` calls `.dchubbub_init`, bound to `hubbub35_init()`.
+**DCN42:** `.program_watermarks` points to
+`hubbub42_program_watermarks()`, the sole caller of the deleted helper.
+[DCN31 callback table](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/hubbub/dcn31/dcn31_hubbub.c:1057) ·
+[DCN35 initialization](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/hwss/dcn35/dcn35_hwseq.c:219) ·
+[DCN42 callback table](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/hubbub/dcn42/dcn42_hubbub.c:541) |
+| 5.3 Callees | The deleted DCN42 helper performs one `REG_UPDATE`. The
+enclosing function separately handles urgent, stutter, pstate, USR, and
+Z8 watermarks. DCN31 and DCN35 use a separate register for clock gating.
+|
+| 5.4 Reachability | DCN35 reaches the write through AMD display
+hardware initialization and the D0 resume path. On DCN42, a DRM atomic
+modeset can reach `amdgpu_dm_atomic_commit_tail()` →
+`amdgpu_dm_commit_streams()` → `dc_commit_streams()` →
+`dc_commit_state_no_check()`. The prepare/optimize bandwidth callbacks
+reach the watermark function with `safe_to_lower` false/true
+respectively. The port-control branch is enabled in the DCN42 and DCN42B
+production defaults. [Mode-commit dispatch](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:5058) · [DCN42
+production setting](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/resource/dcn42/dcn42_resource.c:804)
+|
+| 5.5 Similar code | DCN32 also writes this field and uses explicit
+ASIC-revision checks around its watermark toggles. The candidate leaves
+that implementation intact. [DCN32 watermark path](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/hubbub/dcn32/dcn32_hubbub.c:769) |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Local code | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138`. The old writes are present at DCN31 line 1055, DCN35
+line 538, and in the DCN42 helper called at lines 454 and 482. The
+verified runtime benefit comes from DCN35 and DCN42 paths. |
+| 6.2 Application | `git apply --check --index --verbose` passed for all
+three files. The DCN35 hunk moved by one line. No adjustment is
+required. |
+| 6.3 Equivalent fix | Inspection of the local functions and their
+callers confirms the old behavior is still active. The path-limited
+local history search found no equivalent correction. |
+
+### Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT.** AMD Display Core’s HUBBUB controls
+the display hardware’s connection to the Data Fabric. Exposure is
+specific to supported AMD display hardware. |
+| 7.2 Activity | The latest 20 local AMD Display commits include DCN42
+bandwidth and pstate changes and an IPS resume fix. The subsystem is
+active. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Affected systems use AMD Display Core with the
+relevant DCN resource pool. The DCN35 implementation is shared by
+DCN3.5, 3.5.1, and 3.6. DCN4.2 and 4.2B share the affected watermark
+implementation. These resource pools are under `CONFIG_DRM_AMD_DC_FP`. |
+| 8.2 Trigger | The driver programs the field during ordinary hardware
+initialization, D0 resume, or qualifying display commits. No timing race
+is required. The atomic modesetting ioctl requires DRM master access. I
+found no unrestricted userspace trigger. The frequency of actual
+unwanted disconnections is unknown. |
+| 8.3 Severity | **MEDIUM** for the verified hardware-handshake error.
+The driver enables autonomous disconnection during normal operation. A
+user-visible outage, data loss, or security impact attributable to this
+setting has not been established. |
+| 8.4 Trade-off | **Moderate benefit, low regression risk.** The change
+removes a known override in reachable paths and follows the hardware
+team’s guidance. The remaining uncertainty is the field value supplied
+by hardware or firmware across reset and IPS exit on individual
+platforms. |
+
+### Phase 9 — Stable rules and decision
+
+**9.1 Record:** The evidence for backporting is a specific hardware
+handshake, conflicting writes on live paths in v7.3.6, a small
+standalone correction, and AMD hardware testing. The limitations are the
+unused DCN31 initializer, series-level test coverage, and the absence of
+a measured register trace or independently reported end-user symptom.
+
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | Removes the two reachable
+overrides identified by the hardware guidance. AMD supplied review and
+hardware testing. |
+| Fixes a real bug affecting users’ hardware | **PASS** | Production
+initialization and modesetting select a port-control mode AMD reserves
+for IPS entry. |
+| Important issue | **PASS** | Hardware-quirk correction with a
+specified failure mechanism. Evidence supports medium severity. |
+| Small and contained | **PASS** | Three related files, +2/−23, with 56
+hunk lines including ordinary diff context. |
+| No new features or APIs | **PASS** | The only added lines are a
+comment and whitespace. |
+| Applies to the local tree | **PASS** | The exact commit diff passed
+the indexed application check. |
+
+**9.3 Record:** The applicable exception is a hardware-specific
+programming correction. The local stable rules explicitly include
+hardware quirks. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15)
+
+**9.4 Record:** Backport the commit as written to v7.3.6. The verified
+DCN35 and DCN42 behavior is sufficient to justify it.
 
 ### Verification
-- [Phase 1] Read the commit message and tags from `git show
-  6b26307ce6977` on origin/master (v7.4-rc5).
-- [Phase 2] Read the diff: three files under
-  `tools/testing/selftests/bpf`, no kernel changes.
-- [Phase 3] `git describe HEAD` gives v7.3.6.
-- [Phase 3] `git merge-base --is-ancestor 324c3ca6eed6 HEAD` succeeded,
-  so the buggy commit is in the tree.
-- [Phase 3] Found the fix backport 189c4356a409d ("[ Upstream commit
-  9f9c30435ca9… ]"); its +/- lines diff identical to upstream.
-- [Phase 3] grep confirmed `bpf_tail_call_static`, `barrier_var`,
-  `__BPF_FEATURE_STACK_ARGUMENT` users and `tracing_struct_int128` exist
-  in the tree.
-- [Phase 4] `b4 dig -c 6b26307ce6977` found v4 2/9 at
-  patch.msgid.link/20261016183049.1133231-1-yonghong.song@linux.dev.
-- [Phase 4] Read the thread mbox: only the patchwork-bot "applied" reply
-  (on 0/9) and one reply on 8/9; no stable discussion.
-- [Phase 4] Listed the series commits upstream; only patch 1/9 is in
-  7.3.6.
-- [Phase 5] `git grep` found no existing fentry/fexit test on BPF
-  functions with stack args in 7.3.
-- [Phase 6] `git format-patch 6b26307ce6977` then `git apply --check`
-  gave a clean apply.
-- [Phase 6] `git log 6b26307ce6977..origin/master` on the new progs
-  files showed no follow-up changes.
-- [Phase 6] Checked afdbb4cdd3d27 (arm64 placement, not in 7.3): it
-  covers 16-byte aligned args only and does not affect this u64 test.
-- UNVERIFIED: the test was not built or run on x86_64 or arm64 v7.3.6.
 
-The test is self-contained, applies cleanly, and covers a fix that 7.3.6
-already ships.
+- **Phase 1:** Located the commit by exact subject in path-limited
+  upstream history. Read the complete commit object and compared its
+  rationale and five trailers with the supplied message.
+- **Phase 2:** Used `git show --numstat --patch` and inspected each hunk
+  against the local function bodies. Confirmed the per-file counts, the
+  two added non-executable lines, and the scope of the MMIO changes.
+- **Phase 3:** Ran targeted `git blame`, inspected the introducing and
+  related commits, and checked release boundaries and local ancestry
+  with `git merge-base --is-ancestor`. Reviewed path-limited file,
+  symbol, and author histories and the local `MAINTAINERS` entries.
+- **Phase 4:** Tried `b4 dig -c`, `-a`, and `-w`. The default endpoint
+  returned server errors, as did a mirror retry with `b4`. Direct
+  archive retrieval recovered the raw submission and full thread. The
+  posted diff and Git diff independently produced patch ID
+  `afe58eb3fba24c4ee1d5de4abe18d008b2bf69a3`. Checked recipients,
+  replies, the cover letter, test report, alternate revisions, bug
+  keywords, and stable-archive results. [Submission](https://www.mail-
+  archive.com/amd-gfx%40lists.freedesktop.org/msg150891.html) ·
+  [Testing](https://www.mail-archive.com/amd-
+  gfx%40lists.freedesktop.org/msg151294.html)
+- **Phase 5:** Semcode was unavailable. Used `git grep`, `rg`, and
+  direct source inspection to trace callback assignments, resource
+  constructors, initialization, resume, DRM atomic dispatch, watermark
+  arguments, production flags, and sibling register writers.
+- **Phase 6:** Verified the tag, SHA, and Makefile version. Checked the
+  exact diff against the index and working tree. All hunks passed, and
+  the three reviewed files had no staged or unstaged changes.
+- **Phase 7:** Read subsystem ownership and the latest 20 path-limited
+  AMD Display commits.
+- **Phase 8:** Checked Kconfig and resource-pool guards, the DRM master
+  permission check, the register writers, and AMD’s description of
+  disconnection. **Unverified:** actual disconnect frequency, a
+  resulting user-visible failure, exact APU revisions in the test
+  report, and register values across reset or IPS exit. No local build
+  or hardware test was run.
+- **Phase 9:** Compared the evidence with the checked-out stable rules,
+  confirmed upstream ancestry, and counted the patch with standard
+  context. All investigation commands completed before the verdict.
 
 **YES**
 
- .../selftests/bpf/prog_tests/tracing_struct.c | 59 +++++++++++++++++++
- .../progs/tracing_stack_arg_tailcall_tgt.c    | 59 +++++++++++++++++++
- .../progs/tracing_stack_arg_tailcall_tracer.c | 23 ++++++++
- 3 files changed, 141 insertions(+)
- create mode 100644 tools/testing/selftests/bpf/progs/tracing_stack_arg_tailcall_tgt.c
- create mode 100644 tools/testing/selftests/bpf/progs/tracing_stack_arg_tailcall_tracer.c
+ .../drm/amd/display/dc/hubbub/dcn31/dcn31_hubbub.c  |  5 -----
+ .../drm/amd/display/dc/hubbub/dcn35/dcn35_hubbub.c  |  7 +------
+ .../drm/amd/display/dc/hubbub/dcn42/dcn42_hubbub.c  | 13 +------------
+ 3 files changed, 2 insertions(+), 23 deletions(-)
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/tracing_struct.c b/tools/testing/selftests/bpf/prog_tests/tracing_struct.c
-index 15b95d0235b52..8086586d3e196 100644
---- a/tools/testing/selftests/bpf/prog_tests/tracing_struct.c
-+++ b/tools/testing/selftests/bpf/prog_tests/tracing_struct.c
-@@ -5,6 +5,8 @@
- #include "tracing_struct.skel.h"
- #include "tracing_struct_many_args.skel.h"
- #include "tracing_struct_int128.skel.h"
-+#include "tracing_stack_arg_tailcall_tgt.skel.h"
-+#include "tracing_stack_arg_tailcall_tracer.skel.h"
- 
- static void test_struct_args(void)
- {
-@@ -146,6 +148,61 @@ static void test_int128_args(void)
- #endif
+diff --git a/drivers/gpu/drm/amd/display/dc/hubbub/dcn31/dcn31_hubbub.c b/drivers/gpu/drm/amd/display/dc/hubbub/dcn31/dcn31_hubbub.c
+index cbcd227890139..35c94ca8335a0 100644
+--- a/drivers/gpu/drm/amd/display/dc/hubbub/dcn31/dcn31_hubbub.c
++++ b/drivers/gpu/drm/amd/display/dc/hubbub/dcn31/dcn31_hubbub.c
+@@ -1048,11 +1048,6 @@ void hubbub31_init(struct hubbub *hubbub)
+ 				DISPCLK_R_DCHUBBUB_GATE_DIS, 1,
+ 				DCFCLK_R_DCHUBBUB_GATE_DIS, 1);
+ 	}
+-
+-	/*
+-	only the DCN will determine when to connect the SDP port
+-	*/
+-	REG_UPDATE(DCHUBBUB_SDPIF_CFG0,	SDPIF_PORT_CONTROL, 1);
  }
- 
-+/*
-+ * A trampoline on a function of a tail_call_reachable program keeps the tail
-+ * call counter pointer on its stack, and has to hand the function its stack
-+ * arguments past it.
-+ */
-+static void test_stack_arg_tailcall(void)
-+{
-+#if defined(__x86_64__) || defined(__aarch64__)
-+	struct tracing_stack_arg_tailcall_tracer *tracer = NULL;
-+	struct tracing_stack_arg_tailcall_tgt *tgt;
-+	LIBBPF_OPTS(bpf_test_run_opts, topts);
-+	int err, fd;
+ static const struct hubbub_funcs hubbub31_funcs = {
+ 	.update_dchub = hubbub2_update_dchub,
+diff --git a/drivers/gpu/drm/amd/display/dc/hubbub/dcn35/dcn35_hubbub.c b/drivers/gpu/drm/amd/display/dc/hubbub/dcn35/dcn35_hubbub.c
+index 5e5a7a74346d6..43028d8f7a3d1 100644
+--- a/drivers/gpu/drm/amd/display/dc/hubbub/dcn35/dcn35_hubbub.c
++++ b/drivers/gpu/drm/amd/display/dc/hubbub/dcn35/dcn35_hubbub.c
+@@ -530,12 +530,7 @@ void hubbub35_init(struct hubbub *hubbub)
+ 	hubbub35_set_fgcg(hubbub2,
+ 			  hubbub->ctx->dc->debug.enable_fine_grain_clock_gating
+ 				  .bits.dchubbub);
+-	/*
+-	ignore the "df_pre_cstate_req" from the SDP port control.
+-	only the DCN will determine when to connect the SDP port
+-	*/
+-	REG_UPDATE(DCHUBBUB_SDPIF_CFG0,
+-			SDPIF_PORT_CONTROL, 1);
 +
-+	tgt = tracing_stack_arg_tailcall_tgt__open_and_load();
-+	if (!ASSERT_OK_PTR(tgt, "tgt__open_and_load"))
-+		return;
-+	if (!tgt->rodata->has_stack_arg) {
-+		test__skip();
-+		goto out;
-+	}
-+	fd = bpf_program__fd(tgt->progs.run);
-+
-+	tracer = tracing_stack_arg_tailcall_tracer__open();
-+	if (!ASSERT_OK_PTR(tracer, "tracer__open"))
-+		goto out;
-+
-+	err = bpf_program__set_attach_target(tracer->progs.stack_entry, fd, "callee_stack");
-+	err = err ?: bpf_program__set_attach_target(tracer->progs.stack_exit, fd, "callee_stack");
-+	if (!ASSERT_OK(err, "set_attach_target"))
-+		goto out;
-+
-+	err = tracing_stack_arg_tailcall_tracer__load(tracer);
-+	if (!ASSERT_OK(err, "tracer__load"))
-+		goto out;
-+	err = tracing_stack_arg_tailcall_tracer__attach(tracer);
-+	if (!ASSERT_OK(err, "tracer__attach"))
-+		goto out;
-+
-+	err = bpf_prog_test_run_opts(fd, &topts);
-+	if (!ASSERT_OK(err, "test_run") || !ASSERT_EQ(topts.retval, 0, "retval"))
-+		goto out;
-+
-+	ASSERT_EQ(tracer->bss->stack_g, 7, "stack:g");
-+	ASSERT_EQ(tracer->bss->stack_h, 8, "stack:h");
-+	ASSERT_EQ(tgt->bss->ret_stack, 204, "stack ret");
-+	ASSERT_EQ(tracer->bss->stack_ret, 204, "stack fexit ret");
-+
-+out:
-+	tracing_stack_arg_tailcall_tracer__destroy(tracer);
-+	tracing_stack_arg_tailcall_tgt__destroy(tgt);
-+#else
-+	test__skip();
-+#endif
-+}
-+
- static void test_union_args(void)
- {
- 	struct tracing_struct *skel;
-@@ -181,6 +238,8 @@ void test_tracing_struct(void)
- 		test_struct_many_args();
- 	if (test__start_subtest("int128_args"))
- 		test_int128_args();
-+	if (test__start_subtest("stack_arg_tailcall"))
-+		test_stack_arg_tailcall();
- 	if (test__start_subtest("union_args"))
- 		test_union_args();
+ 	/*Set SDP's max outstanding request
+ 	When set to 1: Max outstanding is 512
+ 	When set to 0: Max outstanding is 256
+diff --git a/drivers/gpu/drm/amd/display/dc/hubbub/dcn42/dcn42_hubbub.c b/drivers/gpu/drm/amd/display/dc/hubbub/dcn42/dcn42_hubbub.c
+index ddfc60e845a49..71bc926c70354 100644
+--- a/drivers/gpu/drm/amd/display/dc/hubbub/dcn42/dcn42_hubbub.c
++++ b/drivers/gpu/drm/amd/display/dc/hubbub/dcn42/dcn42_hubbub.c
+@@ -431,13 +431,6 @@ static void hubbub42_allow_self_refresh_control(struct hubbub *hubbub, bool allo
+ 			DCHUBBUB_ARB_ALLOW_SELF_REFRESH_FORCE_VALUE, 0,
+ 			DCHUBBUB_ARB_ALLOW_SELF_REFRESH_FORCE_ENABLE, !allow);
  }
-diff --git a/tools/testing/selftests/bpf/progs/tracing_stack_arg_tailcall_tgt.c b/tools/testing/selftests/bpf/progs/tracing_stack_arg_tailcall_tgt.c
-new file mode 100644
-index 0000000000000..5fde710c4e370
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/tracing_stack_arg_tailcall_tgt.c
-@@ -0,0 +1,59 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/* Copyright (c) 2026 Meta Platforms, Inc. and affiliates. */
-+#include <vmlinux.h>
-+#include <bpf/bpf_helpers.h>
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_PROG_ARRAY);
-+	__uint(max_entries, 1);
-+	__uint(key_size, sizeof(__u32));
-+	__uint(value_size, sizeof(__u32));
-+} jmp_table SEC(".maps");
-+
-+__u64 base;
-+__u64 ret_stack;
-+
-+#if defined(__clang__) && defined(__BPF_FEATURE_STACK_ARGUMENT)
-+
-+const volatile bool has_stack_arg = true;
-+
-+/* g and h are on the stack, for the x86-64 kernel convention too. */
-+static __noinline __u64 callee_stack(__u64 a, __u64 b, __u64 c, __u64 d,
-+				     __u64 e, __u64 f, __u64 g, __u64 h)
-+{
-+	return a + b * 2 + c * 3 + d * 4 + e * 5 + f * 6 + g * 7 + h * 8;
-+}
-+
-+/* No stack args of its own, so it can share a program with a tail call. */
-+static __noinline __u64 call_stack(__u64 x)
-+{
-+	return callee_stack(x + 1, x + 2, x + 3, x + 4, x + 5, x + 6, x + 7,
-+			    x + 8);
-+}
-+
-+#else
-+
-+const volatile bool has_stack_arg = false;
-+
-+#endif
-+
-+/* Makes the program tail_call_reachable, though callee_stack() is not. */
-+static __noinline int subprog_tail(void *ctx)
-+{
-+	int ret = 0;
-+
-+	bpf_tail_call_static(ctx, &jmp_table, 0);
-+	barrier_var(ret);
-+	return ret;
-+}
-+
-+SEC("syscall")
-+int run(void *ctx)
-+{
-+#if defined(__clang__) && defined(__BPF_FEATURE_STACK_ARGUMENT)
-+	ret_stack = call_stack(base);
-+#endif
-+	return subprog_tail(ctx);
-+}
-+
-+char _license[] SEC("license") = "GPL";
-diff --git a/tools/testing/selftests/bpf/progs/tracing_stack_arg_tailcall_tracer.c b/tools/testing/selftests/bpf/progs/tracing_stack_arg_tailcall_tracer.c
-new file mode 100644
-index 0000000000000..1800e7b7afe2d
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/tracing_stack_arg_tailcall_tracer.c
-@@ -0,0 +1,23 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/* Copyright (c) 2026 Meta Platforms, Inc. and affiliates. */
-+#include <vmlinux.h>
-+#include <bpf/bpf_helpers.h>
-+
-+long stack_g, stack_h, stack_ret;
-+
-+SEC("fentry/callee_stack")
-+int stack_entry(unsigned long long *ctx)
-+{
-+	stack_g = ctx[6];
-+	stack_h = ctx[7];
-+	return 0;
-+}
-+
-+SEC("fexit/callee_stack")
-+int stack_exit(unsigned long long *ctx)
-+{
-+	stack_ret = ctx[8];
-+	return 0;
-+}
-+
-+char _license[] SEC("license") = "GPL";
+-static void hubbub42_set_sdp_control(struct hubbub *hubbub, bool dc_control)
+-{
+-	struct dcn20_hubbub *hubbub2 = TO_DCN20_HUBBUB(hubbub);
+-
+-	REG_UPDATE(DCHUBBUB_SDPIF_CFG0,
+-			SDPIF_PORT_CONTROL, dc_control);
+-}
+ 
+ static bool hubbub42_program_watermarks(
+ 		struct hubbub *hubbub,
+@@ -449,9 +442,8 @@ static bool hubbub42_program_watermarks(
+ 	struct dcn20_hubbub *hubbub2 = TO_DCN20_HUBBUB(hubbub);
+ 
+ 	if (!safe_to_lower && hubbub->ctx->dc->debug.disable_stutter_for_wm_program) {
+-		/* before raising watermarks, SDP control give to DF, stutter must be disabled */
++		/* before raising watermarks, stutter must be disabled */
+ 		wm_pending = true;
+-		hubbub42_set_sdp_control(hubbub, false);
+ 		hubbub42_allow_self_refresh_control(hubbub, false);
+ 	}
+ 	if (hubbub42_program_urgent_watermarks(hubbub, watermarks, safe_to_lower))
+@@ -478,9 +470,6 @@ static bool hubbub42_program_watermarks(
+ 
+ 	if (safe_to_lower || hubbub->ctx->dc->debug.disable_stutter)
+ 		hubbub42_allow_self_refresh_control(hubbub, !hubbub->ctx->dc->debug.disable_stutter);
+-	if (safe_to_lower && hubbub->ctx->dc->debug.disable_stutter_for_wm_program) {
+-		hubbub42_set_sdp_control(hubbub, true);
+-	}
+ 	hubbub32_force_usr_retraining_allow(hubbub, hubbub->ctx->dc->debug.force_usr_allow);
+ 
+ 	return wm_pending;
 -- 
 2.53.0
 
