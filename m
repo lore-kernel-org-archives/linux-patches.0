@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870065;
-	b=xjfLactfi0ZSoMQ9nmU71mBEQWfdi+Tq21C1FGpssgfLkBtUovKMOjcoHSBHETmcqsdm
-	 CnWwc1adrAZd4AkdfppE3AZixUXZjaG+b7Hh/dBZeVl50V/cYG88nc0cCCei0k/d+ZJTk
-	 I/Y0vfwHGN7Jr6U9+a1bZ5BdYEjdY6oNN9kwmcbS6+Pv6o46vVyFEy4doYNlHND7jqSVS
-	 EhEVej0du0VpQS6vrrbS6hoEjzFUsY1dj3+GOcY7sPgu2X99jwVsCLYX+UA6+WMr7weng
-	 c/XXPr9aTGophzVDy0sZ7wVRiwPGQLqLBz372xsPvWrFbpuBSb4NNNR/tNII10U3PDQ==
+	t=1797870067;
+	b=osVEuJDEMdBp0Jo+nAPatNjOabZFTHMOIDHqW8K54zj6NJShCopi+bGUSKXilktrGOXT
+	 anlc6/1gE30BBHaH0vsf7tfHx43nPX17sc1fn9+jWdbJbl1lAtdjiGYHvqHNB//zvn33/
+	 irmgpd5O2wPS3FupIVQv8Hl0S3MTQnDpPy3x2mB9hQKc6l/PnHw4NXnoeofm1UWYjCxxj
+	 F6q4m53OcrQMb8+mF+scPglzAi1Me2c8sZGG8WqclKPLLRtmfDNIYy68iGEz93Ut5OV0f
+	 m2p+U52JVx9NyKvl7FzNSxumnWGPOxtSBYSwSuAsEfs8MQWue/lXSjozhIZJPlst6mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870065;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870067;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=igjEemtCvYtsN8ySdYTkMLSv0JCZAT/BfEE96P05BNg=;
-	b=z3krj1c9zUo/3aThQZ3R9I+N3kDQ1Pg/clRb9+7RJl7VLj58ruo4W+TkriLZ/MoPIYs2
-	 DfNKFXhib/VJN9/y+5mnkohG5Y3/TBz8GL/yOXuRj3lljNDN1az0qO+DiRL4GCKgxNGud
-	 6zMUm6Y2pu9BKKEtWSGQN6BqITd/BDutZp4alfcN2a84HinPSpOY9TtcCrX62+Ixjuii1
-	 HzmDgfu/3dURzDZFpHoQA0hI0MDIYPPAR990Bu1OLfwuk2eo2CdDJI1FDJZW4hxezCqX5
-	 NZ0EmXqboj0umiZIfdr+xvv/FRJL87TyBant7/5hQkWGSZrEPc3qfqnLyiJ0aM2RLUg==
+	bh=6lo2vAi63K7Y5Pvb0gcJ8wArk9rHnKDkTrA+Qfatxxc=;
+	b=EbtqIz86mo6PJtuH0P+dDw+2mO2FkCXJx671NfZCx/Vmyv75i5uuZxaXtDqb3ja2/xl0
+	 tOSmJ+kvkTv+AQLdiowsJn/l2Q42L1+LVp8MNIoRiycmCnV7EWL0Ip01aWXhOtfrMtNPp
+	 MDwaeX5eAXdR8kNg/7GZb6T78+VslvC+/Fipdlj7VtP7qW1r+Msl5LtsP9qa7S70LGuUf
+	 xAM+bR7nyIkB5sy7skr14XBi5HPF9LgfcD030gKljXmAsz7fQmrSs8n9zdDu31MWM7Bjw
+	 gIgGI5Pgn6uQfje5gWAAN0KqQhpjkCg1zu7zwUf7Rf0acMC9KG3N4PB79ZRG32i4uiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E3B3H3CI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0mu9KuDV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 099F8606A31A;
-	Mon, 21 Dec 2026 16:21:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84AA8606A337;
+	Mon, 21 Dec 2026 16:21:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E3B3H3CI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 661C21F000DE;
-	Mon, 21 Dec 2026 16:21:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0mu9KuDV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5FF81F000DA;
+	Mon, 21 Dec 2026 16:21:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870064;
-	bh=igjEemtCvYtsN8ySdYTkMLSv0JCZAT/BfEE96P05BNg=;
+	s=korg; t=1797870067;
+	bh=6lo2vAi63K7Y5Pvb0gcJ8wArk9rHnKDkTrA+Qfatxxc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=E3B3H3CId3W9oMcozYLs+0dmv4ANvLjI+zseDz7ZdToiNrGKKHZ36mc9vv/Von4gW
-	 qvIDkm6qN3tNVrdDx/tn6TVMhBXupkdsJlSRQleVP2O8Pp+KlluZjhfC16pOIJZpDq
-	 jIG0eMpttPh5ZUHmHGRF4QICsjnL3yb6PDzULnE0=
+	b=0mu9KuDVDqjzl69KX5JQbgR2C9BaBnuzrTbzmOx/gAA1jvCRSuG2kxm3Pj7QzBH6U
+	 xlATqGJ+L+5YSDH5oYtgTgYmxC76TbcqxOigSptPHDguveAVdwNLKJBtbOtGQZAAbW
+	 IyH+cdAf6ZlpjvpP5tvfG2LDJIz9zefpd6x+cxgw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Louis Chauvet <louis.chauvet@bootlin.com>,
-	Oarora Etimis <oaroraetimis@gmail.com>,
+	James Burton <jamesburton@meta.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 288/336] drm/vkms: widen the packed pixel offset to size_t
-Date: Mon, 21 Dec 2026 16:53:49 +0100
-Message-ID: <20261221155110.071623280@linuxfoundation.org>
+Subject: [PATCH 6.18 271/336] tun: disallow CAIF and InfiniBand link types in TUNSETLINK
+Date: Mon, 21 Dec 2026 16:53:32 +0100
+Message-ID: <20261221155109.678033480@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -68,66 +68,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Oarora Etimis <oaroraetimis@gmail.com>
+From: James Burton <jamesburton@meta.com>
 
-[ Upstream commit d5e920f93daaafb80aa52a2b915e7c722705de71 ]
+[ Upstream commit f6e87caf0e30920d7397d6ce5792629e8cf3684b ]
 
-block_y * block_pitch can exceed INT_MAX and make the offset negative,
-which reads in front of the buffer. Use size_t for the block pitch and
-the offset.
+TUNSETLINK accepts link types whose consumers assume the device was
+initialized by the corresponding driver. An unprivileged user namespace can
+instead give a TUN device one of those types.
 
-Fixes: d6dc39e49567 ("drm/vkms: Update pixels accessor to support packed and multi-plane formats.")
-Reviewed-by: Louis Chauvet <louis.chauvet@bootlin.com>
-Link: https://patch.msgid.link/20261207090522.12675-1-oaroraetimis@gmail.com
-Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
+Relabeling a TUN device as CAIF made the CAIF notifier overwrite TUN
+private state and led to an oops in tun_device_event on Ubuntu 22.04.
+Relabeling one as InfiniBand let IPoIB child creation cast the TUN parent
+private area and caused a NULL dereference in ipoib_new_child_link on
+AlmaLinux 9.
+
+TUN devices cannot implement either type. Extend the existing TUNSETLINK
+deny list, matching checks for other types whose consumers trust
+driver-specific state.
+
+Fixes: ff4cc3ac93e1 ("[TUNTAP]: Allow setting the linktype of the tap device from userspace")
+Signed-off-by: James Burton <jamesburton@meta.com>
+Link: https://patch.msgid.link/20261210013223.3467998-2-jamesburton@meta.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/vkms/vkms_formats.c | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ drivers/net/tun.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/vkms/vkms_formats.c b/drivers/gpu/drm/vkms/vkms_formats.c
-index 4d5fcaeb82c58..26061db5319c8 100644
---- a/drivers/gpu/drm/vkms/vkms_formats.c
-+++ b/drivers/gpu/drm/vkms/vkms_formats.c
-@@ -32,7 +32,7 @@
-  * With this function, the caller just have to extract the correct pixel from the block.
-  */
- static void packed_pixels_offset(const struct vkms_frame_info *frame_info, int x, int y,
--				 int plane_index, int *offset, int *rem_x, int *rem_y)
-+				 int plane_index, size_t *offset, int *rem_x, int *rem_y)
- {
- 	struct drm_framebuffer *fb = frame_info->fb;
- 	const struct drm_format_info *format = frame_info->fb->format;
-@@ -45,8 +45,8 @@ static void packed_pixels_offset(const struct vkms_frame_info *frame_info, int x
- 
- 	int block_x = x / drm_format_info_block_width(format, plane_index);
- 	int block_y = y / drm_format_info_block_height(format, plane_index);
--	int block_pitch = fb->pitches[plane_index] * drm_format_info_block_height(format,
--										  plane_index);
-+	size_t block_pitch = (size_t)fb->pitches[plane_index] *
-+			     drm_format_info_block_height(format, plane_index);
- 	*rem_x = x % drm_format_info_block_width(format, plane_index);
- 	*rem_y = y % drm_format_info_block_height(format, plane_index);
- 	*offset = fb->offsets[plane_index] +
-@@ -75,7 +75,7 @@ static void packed_pixels_addr(const struct vkms_frame_info *frame_info,
- 			       int x, int y, int plane_index, u8 **addr, int *rem_x,
- 			       int *rem_y)
- {
--	int offset;
-+	size_t offset;
- 
- 	packed_pixels_offset(frame_info, x, y, plane_index, &offset, rem_x, rem_y);
- 	*addr = (u8 *)frame_info->map[0].vaddr + offset;
-@@ -128,7 +128,8 @@ static int get_block_step_bytes(struct drm_framebuffer *fb, enum pixel_read_dire
- static void packed_pixels_addr_1x1(const struct vkms_frame_info *frame_info,
- 				   int x, int y, int plane_index, u8 **addr)
- {
--	int offset, rem_x, rem_y;
-+	size_t offset;
-+	int rem_x, rem_y;
- 
- 	WARN_ONCE(drm_format_info_block_width(frame_info->fb->format,
- 					      plane_index) != 1,
+diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+index d75d3ca12a810..15ea9f991a5fd 100644
+--- a/drivers/net/tun.c
++++ b/drivers/net/tun.c
+@@ -3288,7 +3288,9 @@ static long __tun_chr_ioctl(struct file *file, unsigned int cmd,
+ 		} else if ((unsigned short)arg == ARPHRD_IEEE802154 ||
+ 			   (unsigned short)arg == ARPHRD_IEEE802154_MONITOR ||
+ 			   (unsigned short)arg == ARPHRD_6LOWPAN ||
+-			   (unsigned short)arg == ARPHRD_MCTP) {
++			   (unsigned short)arg == ARPHRD_MCTP ||
++			   (unsigned short)arg == ARPHRD_CAIF ||
++			   (unsigned short)arg == ARPHRD_INFINIBAND) {
+ 			ret = -EINVAL;
+ 		} else {
+ 			unsigned char addr_len = tun_get_addr_len(arg);
 -- 
 2.53.0
 
