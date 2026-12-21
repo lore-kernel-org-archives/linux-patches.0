@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869770;
-	b=3YAEWDxKV+inNzQIMWxLFDqDh52QzWyfL6HfWacZbPKESI8RqMCxECPJg5tENifWzz5d
-	 sVcrbKKhOGs/O2Zyqx43setvKY6pFraoFAapgg+3M9Qf9GMPJ33Y6Q27HEPScYtpxtDjR
-	 SEhpFLQJlSwkfVu2akZzLgV2X4GNouhrjugLjPEyEqV7+WAT5c0Hqj6ytqLT1Z6CCbD+J
-	 hssJMAmmKHupD/MIeusKCbh5U6t2UcAYL3jFyi61StzsdS3rIORYR/gj8bgTLcBM9KPrU
-	 v8GQvWyJe4UErT+B86+AFubhGzMjmkqKUJMFGgiWE8j1KIuBgQe+90Yom+dsRV4CkZg==
+	t=1797869773;
+	b=zigKezTKIYluM5vD8PFe53leR2ey9Xo3Z9YoNP28Lmkpbg2xyd9ADpSKC4MLNj27NOYf
+	 1pEaxS1j+vrOHD6yfxHEj+jPeS40B3bSSaUGzQY6edo9PKXqL9gGtcVuQSqYFGn/RzUhD
+	 7g8EdmvcJ4S2cXbz6KNaXq8ykreW6qCG65LmQgjRRHsLLfOyXXtoKIlnOP/2jri44FQy7
+	 IlkT23uqFVhtYSrqtpIsmp68NBkGmmiFHY+9J3RejwqiHnb9ENq6qn3ra3aWrq3zphCSU
+	 3lqtFL5oe3cgbSlMvVUT8SkmZb7MKuQI9ExYmOOqHl4CxkFcvegjkyeo/vddQfcurug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869770;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869773;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=x59v8uemh6+OQ84mnX3ZsSbvxxCAZ/lAvUViwahfBGA=;
-	b=r4B9zXPRj+QbNNp/16O8dNb6dZ4hhbQ0fOmLAomxZ2its+jwlljRXPDKj02Egh5S1xwS
-	 WOYTnXIogEW6s/v6mDFUeWskx0+uKYLL9IRejVrVdZLMrnAMRktp4HZttH4eiQRDWiz1g
-	 ACXJNmNZaguJME0vc0Cg4lZBOuGh2UWmbC9n5aZKWyjbkwMKcN8bAcoOigJnJUREown0x
-	 UVtnr0QXZIkRs0r+QXQQo5gLVVCN9s12uateGBc2I2aAA2AgjokLsi3YPOv0/ZIB/O9iJ
-	 JeHjTfDrTlHGZYKvef8BG9Il0HUi8yLUtLIstTre0f2ySkiVCotitVr+hTWA2Sf9kPg==
+	bh=myja4jRqshwZvNLVv7QZk2qE1HWb3PU+n4u5JJdietE=;
+	b=z5Ltv+6Q6xOMmAJjlxC+PSrrVnKlpB+4UGPfi+9lCoy5xw3RjaghDa5PnyqcqZSOu8pw
+	 BvdTcHRrlUimiOsW1YFEpaXVSzmx/34p4nSdH1XZkzMZx90Sr5KIG6sjP44yUm7T1CC7f
+	 6Y4elGu3VF1HkPBDrwDsQCgm3u4hTtT/i6aMM//ahDSgZckhwu/iWKxfNUk1PvKbVNMqL
+	 7Hqp2TMzTGHAO/N8T85WAND070k7GVnRzmykZkTWw6ChgeB6ffX5ZKCT/Apevhb3BLX64
+	 du88EP2hK5Jra4Ky//1J2jGzepAdDhyLBlUzmilauQPVLFb9n/fCjK5TC5Tq3oJiHUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PjgcVlor;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wr2VMQhX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CF00606A31A;
-	Mon, 21 Dec 2026 16:16:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3783606A31A;
+	Mon, 21 Dec 2026 16:16:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PjgcVlor
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE1041F000D9;
-	Mon, 21 Dec 2026 16:16:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wr2VMQhX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51D911F000D9;
+	Mon, 21 Dec 2026 16:16:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869770;
-	bh=x59v8uemh6+OQ84mnX3ZsSbvxxCAZ/lAvUViwahfBGA=;
+	s=korg; t=1797869772;
+	bh=myja4jRqshwZvNLVv7QZk2qE1HWb3PU+n4u5JJdietE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PjgcVloruIH7HH5ObgHqSL/OqDGinVIRJ3tA4cP6WfZfu2MIwyGlrZfRoV72FETYC
-	 YVCllD9pMjr+W6MvbFrNRagOrKNxsoRTL4Gqo7/yxmv8STM3x2n0nEwSCy3M1FJKjk
-	 wc2V0ZRPo0cGhMjmOj6jXd85BTtpvtt/t5O7Ul9M=
+	b=Wr2VMQhXZvWycZ2CVXqAIknnftwzxQeS5DFBT78LHkCPeYlzjshjZIJhlWiEsApsO
+	 whrSA4Nc6la22U76X4Mqh5Z0VS+ow8396HEIqwbYMdmnN6ITLFY2j+bwFhpWjqWP+u
+	 fUnj3Af7bT8/oTeyl36qycShfs0AQZ4wAsLvh6Zo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tao Cui <cuitao@kylinos.cn>,
+	Haoyu Sun <shyliuli@aosc.io>,
+	Hanlu Li <lihanlu@loongson.cn>,
 	Huacai Chen <chenhuacai@loongson.cn>
-Subject: [PATCH 6.18 167/336] LoongArch: Fix return address offset in function graph tracing
-Date: Mon, 21 Dec 2026 16:51:48 +0100
-Message-ID: <20261221155107.220700562@linuxfoundation.org>
+Subject: [PATCH 6.18 168/336] LoongArch: Handle faults when saving and restoring FTOP
+Date: Mon, 21 Dec 2026 16:51:49 +0100
+Message-ID: <20261221155107.243958772@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -67,64 +68,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tao Cui <cuitao@kylinos.cn>
+From: Hanlu Li <lihanlu@loongson.cn>
 
-commit 664d65efc9f52410000ca62ee2394da5f8f8abe2 upstream.
+commit acd053391ad1e6bd87d83c61b86b390ef9deb113 upstream.
 
-Enabling the function graph tracer on LoongArch breaks tracing: the
-recorded call tree does not match what the traced function actually
-calls, and set_graph_function() can't scope the trace to the requested
-function. With set_graph_function() set to vfs_write(), the tracer
-records a bogus vfs_write() frame whose children are the unrelated IRQ
-handlers:
+Haoyu Sun reported a kernel oops in _save_ftop_context() during signal
+delivery on a Loongson-3B6000. The FTOP store to the user signal frame
+runs with page faults disabled and has no exception table entry. The
+corresponding load on sigreturn has the same problem.
 
-  0)               |  vfs_write() {
-  0)               |    irq_enter_rcu() {
-  0) ! 130.380 us  |      irqtime_account_irq();
-  0)               |    handle_cpu_irq() {
-  0)               |          hrtimer_interrupt() { ...
+Use the existing EX macro for both accesses so the helpers can return
+-EFAULT to the signal code when the user access faults.
 
-Worse, for shallow frames the tracer writes 8 bytes below the thread
-stack, and LoongArch has no VMAP_STACK, so neighbouring kernel memory
-allocations get corrupted.
-
-Now the offset of the saved return address is computed by
-ftrace_get_parent_ra_addr(), which scans the function prologue for the
-"st.d ra, sp, imm" instruction. And is_ra_save_ins() only accepts a non-
-negative imm, so the slot is sp + imm, but the offset is evaluated as
--((1 << 12) - imm), i.e. imm - 4096: the tracer reads the parent address
-from, and stores its return hook 4096 bytes below, the real slot.
-
-Compute the offset directly from the encoded immediate. The graph tracer
-then records the scoped subtree:
-
-  1)               |  vfs_write() {
-  1)               |    rw_verify_area() {
-  1) ! 125.050 us  |      security_file_permission();
-  1)               |    }
-
-This path is reached only through the function graph tracer since plain
-function tracing passes the parent address in registers.
+In a LoongArch KVM guest, a boot-time test observed -EFAULT from both
+helpers. On the kernel with just this fix, all eight FTOP values were
+saved and restored correctly across 64 signal deliveries.
 
 Cc: stable@vger.kernel.org
-Fixes: dbe3ba3018ec1fc5 ("LoongArch/ftrace: Add basic support")
-Signed-off-by: Tao Cui <cuitao@kylinos.cn>
+Link: https://github.com/AOSC-Dev/aosc-os-abbs/issues/18594
+Fixes: bd3c5798484a ("LoongArch: Add Loongson Binary Translation (LBT) extension support")
+Reported-by: Haoyu Sun <shyliuli@aosc.io>
+Signed-off-by: Hanlu Li <lihanlu@loongson.cn>
 Signed-off-by: Huacai Chen <chenhuacai@loongson.cn>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/loongarch/kernel/ftrace.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/loongarch/kernel/lbt.S |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/arch/loongarch/kernel/ftrace.c
-+++ b/arch/loongarch/kernel/ftrace.c
-@@ -36,7 +36,7 @@ static int ftrace_get_parent_ra_addr(uns
- 		limit--;
- 
- 		if (is_ra_save_ins(insn))
--			*ra_off = -((1 << 12) - insn->reg2i12_format.immediate);
-+			*ra_off = insn->reg2i12_format.immediate;
- 
- 	} while (!is_stack_alloc_ins(insn) && limit);
- 
+--- a/arch/loongarch/kernel/lbt.S
++++ b/arch/loongarch/kernel/lbt.S
+@@ -118,7 +118,7 @@ EXPORT_SYMBOL_GPL(_restore_lbt_context)
+  */
+ SYM_FUNC_START(_save_ftop_context)
+ 	x86mftop	t1
+-	st.w		t1, a0, 0
++	EX	st.w	t1, a0, 0
+ 	li.w		a0, 0			# success
+ 	jr		ra
+ SYM_FUNC_END(_save_ftop_context)
+@@ -128,7 +128,7 @@ EXPORT_SYMBOL_GPL(_save_ftop_context)
+  * a0: ftop
+  */
+ SYM_FUNC_START(_restore_ftop_context)
+-	ld.w		t1, a0, 0
++	EX	ld.w	t1, a0, 0
+ 	andi		t1, t1, 0x7
+ 	la.pcrel	a0, 1f
+ 	alsl.d		a0, t1, a0, 3
 
 
