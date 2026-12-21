@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874501;
-	b=NxLfoalnyPTmwm1tGr0zwyivwm6uCES6LJPCjlODDGYd07dSWrF34QRc76TVPg+5hTYn
-	 YAR5cmv6AelVbZcieTmhCwvU1lDzxAJHuVGGlrKJT4SG2Vkugxkd4C89tD+1W1/slQPi1
-	 p0fGxxcKt17HipPXE+gEPysl/MZN/mRFadvugoz/DS9hiDdlg0Lvapaomcg1x3BzfMvW2
-	 m3r3p4VZmvtBeSsmqiytdth1rg1BityPGOIw9Cp0MEeZHkT4rpQQCNhzZYR+zTZpMQ49Q
-	 2gXjogZnuK8FhGnyY7jvjni37qjyMmKidbW1KynPDoTlcVIaMHJSvd0qOMxKBZlqgrg==
+	t=1797874502;
+	b=HhIqg6fjsUmowwU0B/BZ65ScypxwtIZTcKyarDa4Byb3VYfcvZ22hAEfS8y0GycByKZy
+	 W/97yIXMCJsBMqNFpM1yJQvuFzd5uxyuo1C7cJOEc9kfj2Kb/YT9WAQ5AUaMJKrJ0/2Mb
+	 Pym9TIYYxRqEc3YTvKF5VvVAq4xqPVPpBkRnEx/sVEj8Ql/Cc/tDlHHVr7sh3qi+6LLeA
+	 0NhsjMKnzg77cvYhBCtewNCg+yPMugjNtggRARyti8ved/A6htT4/pMpfcPSzqdj1r9Na
+	 V4iexYZGDYv2jhwW07t/BUuUAsCnMUEBjRZbvKr3XnHoK6DhRaEDaNL2HTcHmDJp60g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874501;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874502;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=7neKFrUU786J5m7C6nD6QeIsyh+RE39JmrOMA/kHXo4=;
-	b=dpJ5Emw+8gxFqapsUQ3M7xkGtstwN1r3pkXUv5VtYEaGAbP41VA8KN9pWvOfhbhf9wWy
-	 QxFJZ/b6XEaKrXZpCZeTgYSjdyzd71y4qKUAeKg7YW7EOVRWyyPK7GR10ka8XEmYCmjep
-	 orRCIUN0/v0/XHiLywp4ZOSvB222oNlodQhVGyTpUVuAAuodWXrd+Ov43/y++Ct+q1BLA
-	 H1DwD2/uHU8HguBr8SeNOilDinfE0qJjSNzpkhO/RYB+i4DKgiADg0a4FC4vSDf19DUQr
-	 VyYLSQOh/jQ0Zki0dAt3gtkbLwEbhj23Y2eIj4BbYKS+ndy1rv08N2TN8PjX1dorSmQ==
+	bh=7mf6zMStvySXPxR7uO1zBMLhYcLmr4feyr3+IIEFNLY=;
+	b=EvMp1ntCwUFQ5P7hcSmycUrGR5dwyu2obfnNcpWq47fpVoiuXFnhC9Rjzqddd7NpUgRe
+	 lDKZX46bL2a/boOF78cjCnzYvx1E+loI8uFspJRpZkPRWrULeMcNQ5pI9u57Yb19BX2qc
+	 +ehrhfMIJDscSCe5aYdiNQ6X6f5lqTaymP3YSUIxmokUyDVTyOY8JZ9oTOZSUX9ROT+49
+	 SmQo4VNbj0SijtIAnD46fljO8+GN4/nNscQFxlICY4tDlAbH3SAIOQrM4lRbBuwSU9OXS
+	 T+aG/l6eECE4lxOtyHcXUgkWMrsSmjhn01Sq9akcWtGRSVs+XoXtg+MB+00ZIPYil/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mj6O+x26;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rby4LkdC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A6D8606EB3F;
-	Mon, 21 Dec 2026 17:35:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4F1A60AA82A;
+	Mon, 21 Dec 2026 17:35:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mj6O+x26
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE6DB1F000D9;
-	Mon, 21 Dec 2026 17:34:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rby4LkdC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9856D1F000D9;
+	Mon, 21 Dec 2026 17:35:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874501;
-	bh=7neKFrUU786J5m7C6nD6QeIsyh+RE39JmrOMA/kHXo4=;
+	s=k20260515; t=1797874502;
+	bh=7mf6zMStvySXPxR7uO1zBMLhYcLmr4feyr3+IIEFNLY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mj6O+x26ab/rBGUr9ZPVhba1PfrXn07l1IHhbDM95kPQCFjVSw5hzc3KRusnSU95o
-	 h5DHOPN/4BXrzzY7IPmj6rXt5mVOXjI9jb/MTC3DJrynli/wuDeSnIMxvTx6SD0Oxh
-	 BdcBdzaoQADuGj854iFIuTrOoBefKat0sfDQGZWsFvBOUSXWj7yv5t7/qRKYrcx/8c
-	 MZd7PwdHCPXOGOiNKpZyEEY12daAFMeaNFv1vFWaWq2filGHpyA32XAM+u2067iSMb
-	 ZQP//iPt+WcyF5ucVutHicStcYuydvNax8iWLaC27by7lhN+9PRcySsAl2R35VYysT
-	 dXumyG17sqIjg==
+	b=Rby4LkdCFX8woYaunnCwl3akyAKfsVWCmj7pK1+fvV5mr0Mds6xEnjtR2TIbKyz9a
+	 KbjKdFbjloaiiNbH2RGcbyr/ABWAQVi8CfRsT4r+PhSsP9s08hfOV2f9B107HxVwyb
+	 qLnLJV05TzFqejXYNO8CW8QYQ8W7DY1i2LROoLqHV/KZJv2U++S7F9tfTG00F+RQpV
+	 uttPvchxG87D4W8r1HfDnladYiTKPZO12B+oroj/8mB6TZ/Jv5C598lFaqc9hdz2YS
+	 6Qt1e/V+Z4CVse3oGtY/1Rf0kLARIKKO83CzkAggeVM9dnVsjVdr1lgyXGaRHZxd3w
+	 KLFn8OiQ3roXA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Hugo Deco <hugodeco@sufficit.com.br>,
-	Christoph Hellwig <hch@lst.de>,
-	Keith Busch <kbusch@kernel.org>,
+Cc: Alexander Selishchev <alexanderselishchev@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	axboe@fb.com,
-	sagi@grimberg.me,
-	linux-nvme@lists.infradead.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] nvme-pci: add NO_FUA quirk for ADATA XPG GAMMIX S70 BLADE
-Date: Mon, 21 Dec 2026 12:00:18 -0500
-Message-ID: <20261221171316.1184659-703-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: hda/realtek: Add mute LED quirk for HP Pavilion 14-dv0xxx
+Date: Mon, 21 Dec 2026 12:00:19 -0500
+Message-ID: <20261221171316.1184659-704-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,376 +71,316 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Hugo Deco <hugodeco@sufficit.com.br>
+From: Alexander Selishchev <alexanderselishchev@gmail.com>
 
-[ Upstream commit f4ae106069982da3e36293d8e627cb9a540034a0 ]
+[ Upstream commit 8e7597b1fdca4ebb8cd95d840b83070c6b65f4d0 ]
 
-On the ADATA XPG GAMMIX S70 BLADE (PCI 1cc1:5370, firmware 03020P5E)
-every Write with the FUA bit set takes 200, 400 or 600 ms to complete,
-always a multiple of ~200 ms, while a plain Write completes in
-0.0-0.4 ms and a Flush in ~1.3 ms. Tracing nvme_setup_cmd and
-nvme_complete_rq shows the whole delay is between submission and
-completion, i.e. inside the device (e.g. FUA write, control 0x4000:
-598.3 ms).
+Add a SND_PCI_QUIRK entry for HP Pavilion 14-dv0xxx (PCI SSID
+103c:87c9) with ALC287_FIXUP_HP_GPIO_LED to enable the mute LED.
 
-Because ext4/jbd2 issue FUA for every journal commit, fsync() on this
-drive stalls for 250-890 ms and desktop applications freeze.
-
-Add NVME_QUIRK_NO_FUA, which stops advertising BLK_FEAT_FUA while
-keeping the volatile write cache enabled, so the block layer emulates
-FUA with a Write followed by a Flush. Durability semantics are
-unchanged. Apply it to the S70 BLADE through nvme_id_table.
-
-With the quirk applied, 4 KiB O_DIRECT|O_DSYNC writes and
-create+write+fsync drop from 250-890 ms to a 0.82-0.85 ms median
-(30 samples, two partitions on the same drive).
-
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Hugo Deco <hugodeco@sufficit.com.br>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+Signed-off-by: Alexander Selishchev <alexanderselishchev@gmail.com>
+Link: https://patch.msgid.link/20261128215544.7127-1-alexanderselishchev@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `f4ae106069982` to the checked-out v7.3.6 tree.** This tree
-sends native Force Unit Access (FUA) writes to the affected SSD. On the
-tested drive, ordinary `fsync()` operations stalled for 250–890 ms. The
-quirk preserves the write-cache flush guarantee, applies cleanly, and
-compiled against the local kernel. The main uncertainty is firmware
-coverage: the PCI ID match covers every revision, while the measurements
-cover `03020P5E`. [Patch and measurements](https://lore-
-kernel.gnuweeb.org/linux-nvme/CAGFVba_n%2BFhrp42X4Yn5hjBd%3DYWP-
-_2FVpCsxO_mogWGrfHd3w%40mail.gmail.com/T/)
+The mute LED on the HP Pavilion 14-dv0xxx stays off because PCI
+subsystem ID `103c:87c9` is missing from the Realtek quirk table. This
+tree is Linux 7.3.6, and that table, the `ALC287_FIXUP_HP_GPIO_LED`
+fixup, and the neighboring HP entries are already present. One new table
+line is enough.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** Subsystem `nvme-pci`. Action `add`. The patch adds a
-  device-specific workaround for unusually slow FUA writes on the ADATA
-  XPG GAMMIX S70 BLADE.
-- **1.2 Record:** The complete trailers are `Reviewed-by: Christoph
-  Hellwig <hch@lst.de>`, `Signed-off-by: Hugo Deco
-  <hugodeco@sufficit.com.br>`, and `Signed-off-by: Keith Busch
-  <kbusch@kernel.org>`. There are no `Fixes`, `Reported-by`, `Tested-
-  by`, `Acked-by`, `Link`, or `Cc` trailers. The author supplies the
-  test evidence in the body. [Upstream commit](https://linux.googlesourc
-  e.com/linux/kernel/git/torvalds/linux/%2B/f4ae106069982da3e36293d8e627
-  cb9a540034a0)
-- **1.3 Record:** On PCI `1cc1:5370`, firmware `03020P5E`, the author
-  measured FUA writes taking roughly 200, 400, or 600 ms. Ordinary
-  writes took 0–0.4 ms and an explicit flush about 1.3 ms. One traced
-  FUA command took 598.3 ms between submission and completion.
-  Applications waiting for synchronous I/O froze visibly. The report
-  identifies the firmware but gives no affected kernel release.
-  [Author’s report](https://lore-kernel.gnuweeb.org/linux-nvme/CAGFVba_n
-  %2BFhrp42X4Yn5hjBd%3DYWP-_2FVpCsxO_mogWGrfHd3w%40mail.gmail.com/)
-- **1.4 Record:** The word “add” describes the implementation. The
-  before-and-after measurements establish a hardware workaround with a
-  concrete user-visible benefit.
+**Step 1.1:** Record: [ALSA: hda/realtek] [Add] [mute LED quirk for HP
+Pavilion 14-dv0xxx, PCI SSID `103c:87c9`, fixup
+`ALC287_FIXUP_HP_GPIO_LED`].
 
-### Phase 2 — Diff analysis
+**Step 1.2:** Record:
+- No `Fixes:` tag (expected for this review).
+- No `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`, or `Cc:
+  stable`.
+- `Link: https://patch.msgid.link/20261128215544.7127-1-
+  alexanderselishchev@gmail.com`
+- `Signed-off-by: Alexander Selishchev <alexanderselishchev@gmail.com>`
+- `Signed-off-by: Takashi Iwai <tiwai@suse.de>` (ALSA maintainer,
+  applied the patch)
 
-- **2.1 Record:** `drivers/nvme/host/core.c` adds 2 lines,
-  `drivers/nvme/host/nvme.h` adds 8, and `drivers/nvme/host/pci.c` adds
-  2. Total **12 insertions, 0 deletions**, all in the NVMe host driver.
-- **2.2 Record:** The four hunks have distinct effects.
-  `nvme_update_ns_info_block()` clears `BLK_FEAT_FUA` after the existing
-  cache-capability decision. `enum nvme_quirks` allocates bit 24.
-  `nvme_quirk_name()` maps that bit to `no_fua`. `nvme_id_table[]`
-  assigns it to `1cc1:5370` before the generic NVMe class match. The
-  behavioral change occurs during namespace configuration. [Candidate di
-  ff](https://linux.googlesource.com/linux/kernel/git/torvalds/linux/%2B
-  /f4ae106069982da3e36293d8e627cb9a540034a0%5E%21/)
-- **2.3 Record:** The mechanism is a hardware quirk. On a write-cached
-  queue without native FUA, `blk_insert_flush()` keeps any requested
-  preflush, strips FUA from the data write, and schedules a postflush.
-  The block layer completes the sequence after the postflush or returns
-  an error. This preserves the kernel’s durability contract. [Local
-  flush sequencing](/home/sasha/linux-cve/block/blk-flush.c:390)
-- **2.4 Record:** The implementation is small and uses the existing
-  flush path. Its main regression risk is an extra flush on another
-  firmware revision with the same PCI ID and efficient native FUA. The
-  patch contains no firmware-version filter. [PCI matching
-  definition](/home/sasha/linux-cve/include/linux/pci.h:1061)
+**Step 1.3:** Record: The Pavilion 14-dv0xxx mute LED is not wired up.
+The failure is a dark mute LED, not a crash. The root cause is a missing
+quirk entry. No kernel version is named in the message. The author
+explains the fix (bind that SSID to the existing GPIO LED fixup). The
+on-hardware test note is in the mailing-list copy, below the `---` line,
+so it is not in the committed message.
 
-### Phase 3 — Git history
+**Step 1.4:** Record: This is a hardware quirk, not a disguised cleanup.
+The subject matches the diff.
 
-- **3.1 Record:** Blame attributes the paired `BLK_FEAT_WRITE_CACHE |
-  BLK_FEAT_FUA` assignments to `1122c0c1cc71` (first in v6.11) and the
-  namespace `no_vwc` condition to `8a825d22a709` (v6.13). The underlying
-  policy goes back to `a7d2ce2832d8` (v3.16), which advertised flush and
-  FUA together for NVMe devices with a volatile cache. These commits
-  date the **driver policy**. The first kernel on which someone
-  experienced the S70 BLADE symptom is unverified.
-- **3.2 Record:** No `Fixes:` target was supplied. Inspection of
-  `1122c0c1cc71` shows that its predecessor already passed `vwc, vwc` to
-  `blk_queue_write_cache()`. The queue-limits conversion preserved the
-  earlier behavior.
-- **3.3 Record:** Recent local history includes the KIOXIA XG10d quirk
-  (`f333182e8881`) and Micron 4100AT quirk (`c72f9f7bd23c`). Both
-  concern DMA alignment. Neither supplies a prerequisite for this patch.
-- **3.4 Record:** The author-filtered NVMe host history returned this
-  contribution from Hugo Deco. The local `MAINTAINERS` file lists
-  reviewer Christoph Hellwig and committer Keith Busch as NVMe
-  maintainers. [NVM Express maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:19580)
-- **3.5 Record:** The patch is standalone. The local tree has the
-  feature bits, quirk-name helper, PCI quirk propagation, and block-
-  layer postflush implementation. Bit 24 is available. The application
-  and compilation checks below confirmed compatibility.
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list research
+**Step 2.1:** Record: `sound/hda/codecs/realtek/alc269.c`, +1 line,
+inside `alc269_fixup_tbl[]`. Single-file, one-line quirk addition.
 
-- **4.1 Record:** `b4 dig` located v2 by author and subject after the
-  patch-ID endpoint returned an error. `b4 dig -a` listed v2. A separate
-  archive search found v1 on October 22 and v2 on November 3. In v1,
-  Busch requested PCI-ID matching, and Hellwig acknowledged the
-  magnitude of the improvement despite his general reluctance to add
-  quirks. V2 incorporated Busch’s request and received Hellwig’s review.
-  I found no later revision or outstanding objection. [V1 submission](ht
-  tps://lore.kernel.org/r/CAGFVba_mDRomduXFV5HugBvb9sKhNzdhgDvkCvUvcdOhy
-  4ri4Q@mail.gmail.com/) · [Busch’s requested
-  change](https://lore.kernel.org/r/aun-iBepyYhdGsZ5@kbusch-mbp/) · [V2
-  review thread](https://lore-kernel.gnuweeb.org/linux-nvme/CAGFVba_n%2B
-  Fhrp42X4Yn5hjBd%3DYWP-_2FVpCsxO_mogWGrfHd3w%40mail.gmail.com/T/)
-- **4.2 Record:** `b4 dig -w` confirmed submission to `linux-nvme`, with
-  Keith Busch, Jens Axboe, Christoph Hellwig, Sagi Grimberg, and Andres
-  Freund copied. Hellwig supplied the explicit review.
-- **4.3 Record:** The submission is the first-hand bug report. Deco
-  tested 4 KiB `O_DIRECT|O_DSYNC` writes and create/write/`fsync()`
-  across two partitions of **one physical drive**, reporting 30 samples
-  and patched medians of **0.82–0.85 ms**. I found no independent
-  reproduction on another S70 BLADE. [Test report](https://lore-
-  kernel.gnuweeb.org/linux-nvme/CAGFVba_n%2BFhrp42X4Yn5hjBd%3DYWP-
-  _2FVpCsxO_mogWGrfHd3w%40mail.gmail.com/)
-- **4.4 Record:** V1 and v2 are revisions of one patch. Their difference
-  in matching strategy requires no companion patch. The v2 and committed
-  diffs have identical added code.
-- **4.5 Record:** Stable-list searches for the model and firmware
-  returned no matches. Neither retrieved review thread contained a
-  stable nomination or a stable-specific objection.
+**Step 2.2:** Record: Before, `103c:87c8` is followed directly by
+`103c:87cb` / `103c:87cc`, all three using `ALC287_FIXUP_HP_GPIO_LED`.
+After, `103c:87c9` ("HP Pavilion 14-dv0xxx") is inserted with that same
+fixup. This runs at codec probe when the PCI subsystem ID matches. Other
+IDs are unchanged.
 
-### Phase 5 — Code semantics and reachability
+**Step 2.3:** Record: Hardware quirk. `SND_PCI_QUIRK` matches vendor and
+device with `subdevice_mask` `0xffff` (`include/sound/core.h`).
+`alc269_probe()` calls `snd_hda_pick_fixup()` on `alc269_fixup_tbl`
+first. `snd_hda_pick_fixup()` returns immediately once `codec->fixup_id`
+is set, so this exact SSID wins over the later vendor-wide HP entry
+`ALC269_FIXUP_HP_MUTE_LED`. That vendor fallback only programs a VREF
+mute LED when a DMI string `HP_Mute_LED_%d_%x` names a pin in
+`0x0a`–`0x0f`. This model uses GPIO bit `0x10`:
+`alc287_fixup_hp_gpio_led()` calls `alc_fixup_hp_gpio_led(codec, action,
+0x10, 0)`. There is no `SND_PCI_QUIRK_MASK(0x103c, ...)` in this file,
+so no earlier mask swallows `0x87c9`. The same GPIO fixup is already
+used for the adjacent Pavilion IDs and for `103c:8987` ("HP Pavilion
+14-dv1001TU").
 
-- **5.1 Record:** The two modified functions are
-  `nvme_update_ns_info_block()` and `nvme_quirk_name()`. The other edits
-  are the enum and PCI ID table.
-- **5.2 Record:** `nvme_update_ns_info()` calls the block helper for NVM
-  namespaces and supported zoned namespaces. Namespace allocation and
-  validation both call it during scanning. `nvme_quirk_name()` serves
-  the existing PCI quirk-parameter parser and the controller’s `quirks`
-  sysfs display. [Namespace dispatch](/home/sasha/linux-
-  cve/drivers/nvme/host/core.c:2544) · [Parameter
-  parser](/home/sasha/linux-cve/drivers/nvme/host/pci.c:116) · [Sysfs
-  display](/home/sasha/linux-cve/drivers/nvme/host/sysfs.c:703)
-- **5.3 Record:** `nvme_pci_alloc_dev()` takes quirks from
-  `id->driver_data` and passes them to `nvme_init_ctrl()`. The namespace
-  helper identifies the namespace and commits its queue limits with
-  `queue_limits_commit_update()`. The name helper returns a string and
-  calls no other function. [PCI setup](/home/sasha/linux-
-  cve/drivers/nvme/host/pci.c:3689) · [Queue-limit
-  commit](/home/sasha/linux-cve/drivers/nvme/host/core.c:2512)
-- **5.4 Record:** An ordinary file `fsync()` reaches `ext4_sync_file()`.
-  When a full journal commit is needed, JBD2 submits the commit record
-  with `REQ_PREFLUSH | REQ_FUA` if barriers are enabled and asynchronous
-  commit is disabled. The PCI submission path reaches `nvme_setup_rw()`,
-  which translates `REQ_FUA` to `NVME_RW_FUA`. With the quirk, the block
-  layer instead sequences the postflush, and `nvme_setup_flush()` emits
-  an NVMe Flush. This path is reachable by an unprivileged process
-  syncing its own file. [VFS entry](/home/sasha/linux-cve/fs/sync.c:202)
-  · [ext4 fsync](/home/sasha/linux-cve/fs/ext4/fsync.c:96) · [JBD2
-  condition](/home/sasha/linux-cve/fs/jbd2/commit.c:151) · [NVMe write
-  setup](/home/sasha/linux-cve/drivers/nvme/host/core.c:1016)
-- **5.5 Record:** The local SCSI disk driver uses the same capability
-  combination. Its `broken_fua` handling clears FUA support, and
-  `sd_set_flush_flag()` independently advertises the write cache. [SCSI
-  precedent](/home/sasha/linux-cve/drivers/scsi/sd.c:204)
+**Step 2.4:** Record: Obviously correct and minimal. It does not add a
+fixup function, pin table, or API. The only machines affected are those
+with PCI SSID `103c:87c9`. The fixup is not chained and does not
+retarget pins, so playback paths stay on the generic parser. Regression
+risk is limited to that one SSID, and the submitter tested mute-LED
+toggling on that hardware.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
-  `1a0388846138`. This checkout advertises native FUA when the
-  controller has a volatile cache and the namespace permits it. PCI
-  `1cc1:5370` has no specific entry and falls through to the generic
-  NVMe match. The neighboring S50 and S70 entries have different PCI
-  IDs. [Local cache decision](/home/sasha/linux-
-  cve/drivers/nvme/host/core.c:2481) · [Local PCI
-  table](/home/sasha/linux-cve/drivers/nvme/host/pci.c:4254)
-- **6.2 Record:** `git apply --check --verbose` passed on all three
-  files. The PCI hunk had a two-line offset and needed no edit. I
-  applied the patch to a temporary copy of the v7.3.6 driver and
-  compiled `core.o`, `pci.o`, and `sysfs.o` against the local kernel
-  headers.
-- **6.3 Record:** Local code and path-limited history searches found no
-  equivalent workaround. The unrelated S70 entry at `1dbe:5236` sets
-  `NVME_QUIRK_BOGUS_NID`, which does not change FUA handling.
+**Step 3.1:** Record: At tag `v7.3.6`, `0x87c8` is at line 7608 and
+`0x87cb` at line 7609; `0x87c9` is absent. `ALC287_FIXUP_HP_GPIO_LED` is
+present (enum, fixup entry, and `alc287_fixup_hp_gpio_led()`). Those
+lines were brought into this file by `aeeb85f26c3bb` ("ALSA: hda: Split
+Realtek HD-audio codec driver", Takashi Iwai, 2025-07-09). The missing
+SSID is the bug, and it is still missing on the 7.3.6 base.
 
-### Phase 7 — Subsystem context
+**Step 3.2:** Record: No `Fixes:` tag. Not applicable. The behavior
+being corrected is the lack of an entry, not a single bad commit.
 
-- **7.1 Record:** **IMPORTANT** — NVMe host storage. The generic block
-  layer supplies the existing fallback. The automatic behavioral change
-  is scoped by the PCI device match.
-- **7.2 Record:** The latest 20 local `drivers/nvme/host/` commits show
-  active maintenance across PCI, core, and fabrics, including device
-  quirks and namespace fixes. The FUA policy itself predates that recent
-  activity.
+**Step 3.3:** Record: Recent history of `alc269.c` is a long series of
+one-line HP/ASUS/Lenovo mute-LED quirks using existing fixups. This
+change is standalone. No prerequisite patch is named, and none is
+required: the fixup and the insertion point already exist at `v7.3.6`.
 
-### Phase 8 — Impact and risk
+**Step 3.4:** Record: Alexander Selishchev has this one commit under
+`sound/hda/codecs/realtek/alc269.c`. Takashi Iwai, the subsystem
+maintainer, applied it.
 
-- **8.1 Record:** The affected population is hardware-specific: systems
-  using the matching PCI SSD through `CONFIG_BLK_DEV_NVME`. The
-  workspace’s saved `.config` disables that driver. For the compile
-  check I explicitly selected its objects. The verdict concerns v7.3.6
-  source builds that enable the driver. [NVMe
-  Kconfig](/home/sasha/linux-cve/drivers/nvme/host/Kconfig:5)
-- **8.2 Record:** The trigger is a write requiring persistence on the
-  affected write-cached drive. The author reproduced it with ordinary
-  synchronous file workloads. The local journal path confirms that it
-  requires neither privileged device access nor a timing race.
-- **8.3 Record:** **MEDIUM severity** under the supplied scale. The
-  demonstrated failure is a repeated application-visible stall of up to
-  890 ms. The report establishes a serious interactivity problem, with
-  no reported panic, deadlock, or data loss.
-- **8.4 Record:** **High benefit for affected users, low backport
-  risk.** The author measured sub-millisecond patched medians. The local
-  code preserves requested preflush and post-write persistence ordering.
-  The residual risk is the performance of the additional flush on
-  untested firmware sharing the ID. [Measurements and
-  review](https://lore-kernel.gnuweeb.org/linux-nvme/CAGFVba_n%2BFhrp42X
-  4Yn5hjBd%3DYWP-_2FVpCsxO_mogWGrfHd3w%40mail.gmail.com/T/) · [Block-
-  layer durability contract](/home/sasha/linux-
-  cve/Documentation/block/writeback_cache_control.rst:86)
+**Step 3.5:** Record: No dependency on a new helper. `ALC287` is already
+a bound codec ID (`HDA_CODEC_ID(0x10ec0287, "ALC287")`). The patch can
+apply on its own.
 
-### Phase 9 — Stable criteria and decision
+## Phase 4: Mailing list
 
-- **9.1 Record:** Evidence for inclusion is the measured application
-  stall, maintainer-reviewed PCI match, existing flush implementation,
-  clean application, and successful object build. The evidence limiting
-  confidence is the single drive and firmware tested. Independent
-  hardware reproduction, other firmware revisions, and power-loss
-  testing remain unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:9)
+**Step 4.1:** Record: `b4 dig` matched upstream
+`8e7597b1fdca4ebb8cd95d840b83070c6b65f4d0` to patch-id
+`441bed9b55892c9e00bdbefff0447c22bf99b0e5`.
+- v2: https://patch.msgid.link/20261128215544.7127-1-
+  alexanderselishchev@gmail.com (2026-11-29)
+- v1 is cited from v2: https://lore.kernel.org/all/20261128211455.6085-
+  1-alexanderselishchev@gmail.com
+- v2 changelog: only adds the missing `Signed-off-by` requested in
+  review. The diff is unchanged (same patch-id).
+- Below the cut: "Tested on HP Pavilion Laptop 14-dv0087ur: mute LED
+  toggles correctly with the F5/mute key."
+- Takashi Iwai replied on 2026-12-01: "Applied now. Thanks." No NAKs or
+  code changes requested.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Local flush sequencing checked,
-author tested the hardware, patched objects compiled |
-| Real bug affecting users | PASS | Repeatable synchronous-I/O stalls on
-the identified drive |
-| Important issue | PASS | Ordinary journal commits can visibly freeze
-applications |
-| Small and contained | PASS | 12 added lines in three NVMe host files,
-52-line standard diff including context and headers |
-| No new feature or API | PASS | Adds a quirk value to existing driver
-machinery, including its existing display and parser |
-| Applies to this local tree | PASS | All hunks apply to v7.3.6 without
-editing |
+**Step 4.2:** Record: Recipients were Takashi Iwai (`tiwai@suse.de`),
+`alsa-devel@alsa-project.org`, and `linux-sound@vger.kernel.org`. The
+maintainer applied the patch.
 
-- **9.3 Record:** The applicable stable exception is a **hardware-
-  specific workaround** in an existing driver. The local stable rules
-  explicitly recognize hardware quirks.
-- **9.4 Record:** The measured reduction in synchronous-I/O latency and
-  the verified flush ordering justify taking the patch as written for
-  v7.3.6.
+**Step 4.3:** Record: No separate bugzilla or syzbot report. The report
+is the patch itself, from the owner of a 14-dv0087ur, with a positive
+on-device test.
 
-### Verification
+**Step 4.4:** Record: Single patch, not a series. v1 and v2 are the same
+one-line change.
 
-| Phase | Checks performed and results |
-|---|---|
-| 1 | Identified the checkout using `git rev-parse`, `git describe
-HEAD`, and the Makefile. Located the exact non-merge commit by a path-
-limited subject search and checked its full message and trailers. |
-| 2 | Inspected `git show --stat --patch` and `git diff --check`.
-Confirmed four hunks, 12 additions, three files, and no whitespace
-errors. |
-| 3 | Ran line-limited blame on all affected areas, inspected the
-historical diffs, tested release ancestry with `git merge-base --is-
-ancestor`, and checked file-, function-, and author-specific history.
-These establish the policy history and local prerequisites. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, retrieved v1 separately,
-and read both three-message threads. Direct archive web fetches failed,
-but mailbox retrieval succeeded. Raw v2 and commit patch IDs differed. A
-direct diff comparison found only blob indexes, hunk location, and blank
-context-line formatting differed. Archive searches recovered both
-revisions and returned no stable-list model or firmware match. |
-| 5 | Semcode was unavailable. Used source searches and function-body
-inspection across NVMe, VFS, ext4, JBD2, block flush handling, and SCSI
-to verify the callers, request flags, NVMe commands, completion
-ordering, and analogous workaround. |
-| 6 | Checked the local device table, quirk enum, cache flags, and
-recent history. Ran the application check, applied the patch in a
-temporary directory, and confirmed all three compiled outputs. The
-reviewed checkout files remained clean. |
-| 7 | Checked `MAINTAINERS`, the NVMe host Kconfig, and the latest 20
-path-limited host commits for ownership, scope, and activity. |
-| 8 | Checked the author’s measurements against the workload path and
-the breadth of `PCI_DEVICE()`. No matching device was visible in local
-PCI sysfs, so the timings are the author’s hardware results. |
-| 9 | Compared the verified results with the checked-out stable rules.
-Hardware behavior beyond the reported firmware and physical power-loss
-durability were not independently tested. |
+**Step 4.5:** Record: A lore stable search was not readable (HTTP 403).
+No stable nomination or rejection was found in the linux-sound thread.
+UNVERIFIED whether the stable list discussed it.
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1:** Record: No function body changes. Data added to
+`alc269_fixup_tbl`. The runtime path is `alc269_probe()` →
+`snd_hda_pick_fixup()` → `alc287_fixup_hp_gpio_led()` →
+`alc_fixup_hp_gpio_led()`.
+
+**Step 5.2:** Record: `alc269_fixup_tbl` is used only from
+`alc269_probe()` (`alc269.c:9733`). `alc269_probe` is `.probe` of
+`alc269_codec_ops` for the ALC215–ALC287 family, including ALC287. That
+probe runs when the HDA codec driver binds. After probe, mute toggles
+call `gpio_mute_led_set` through the LED class device registered by
+`alc_fixup_hp_gpio_led()`.
+
+**Step 5.3:** Record: `alc_fixup_hp_gpio_led()`
+(`sound/hda/codecs/realtek/realtek.c`) calls `alc_fixup_gpio()` and, on
+`HDA_FIXUP_ACT_PRE_PROBE`, `snd_hda_gen_add_mute_led_cdev()` when the
+mute mask is non-zero. The mic-mute mask passed here is 0, so no mic-
+mute LED is registered.
+
+**Step 5.4:** Record: Reachable on machines whose HDA codec is driven by
+this driver and whose PCI subsystem ID is `103c:87c9`. That is the
+Pavilion 14-dv0xxx. It is not a general syscall path. The user-visible
+effect is the mute key and the mute control updating the LED.
+
+**Step 5.5:** Record: The same `ALC287_FIXUP_HP_GPIO_LED` entry is
+already used for many HP Pavilion SSIDs in this file, including `87c8`,
+`87cb`, `87cc`, and `8987` (14-dv1001TU). `0x87c9` appears only in the
+new line.
+
+## Phase 6: This tree
+
+**Step 6.1:** Record: `git describe HEAD` is
+`v7.3.6-9106-gd1461b6bd0c5b`. Makefile is `VERSION=7`, `PATCHLEVEL=3`,
+`SUBLEVEL=6`. `sound/hda/codecs/realtek/alc269.c` exists at `v7.3.6`.
+`git grep 0x87c9 v7.3.6 -- sound/hda/codecs/realtek/alc269.c` finds
+nothing. The fixup and the `87c8`/`87cb` neighbors are in that tag. This
+tree has the bug.
+
+**Step 6.2:** Record: Clean apply. The insertion context (`87c8`
+immediately followed by `87cb`) is the same at `v7.3.6`. No rework.
+
+**Step 6.3:** Record: No other entry for `103c:87c9` in `sound/hda`.
+Upstream `8e7597b1fdca4ebb8cd95d840b83070c6b65f4d0` is not an ancestor
+of HEAD (`git merge-base --is-ancestor` exit 1). The 7.3.6 base does not
+already contain this fix.
+
+## Phase 7: Subsystem
+
+**Step 7.1:** Record: ALSA HDA Realtek codec driver
+(`sound/hda/codecs/realtek/`). Criticality: IMPORTANT for users of that
+laptop, peripheral for everyone else. Audio still plays; the indicator
+does not.
+
+**Step 7.2:** Record: The file is actively receiving one-line quirk
+additions. The quirk mechanism itself is long-standing (GPIO LED helpers
+predate the 2025 file split).
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Record: Driver-specific and machine-specific. Only HP
+Pavilion 14-dv0xxx with PCI SSID `103c:87c9`, confirmed on the
+14-dv0087ur.
+
+**Step 8.2:** Record: Every boot of that laptop probes the codec and
+misses the GPIO LED setup. Mute-key and mixer mute then leave the LED
+unchanged. Not an unprivileged security trigger.
+
+**Step 8.3:** Record: Mute LED does not track mute state. Severity for
+stable is the hardware-quirk class in `Documentation/process/stable-
+kernel-rules.rst` (a real bug that bothers people; hardware quirks are
+explicitly accepted). It is not a panic, leak, or data corruption.
+
+**Step 8.4:** Record: Benefit is high for owners of this laptop and
+matches a pattern already shipped for the surrounding HP SSIDs. Risk is
+very low: one line, existing fixup, exact SSID match, maintainer-
+applied, tested on the hardware. Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1:** Record:
+- For: real user-visible hardware bug; existing fixup; one line; tested
+  on a 14-dv0087ur; applied by the ALSA maintainer; stable rules list
+  hardware quirks; the 7.3.6 tree has the table and the fixup and lacks
+  this SSID; context applies cleanly.
+- Against: no crash, corruption, or security impact; effect is limited
+  to one laptop family. That is the normal scope of an HDA quirk, not a
+  reason to exclude it.
+- Unresolved: stable-list search returned HTTP 403, so a prior stable
+  discussion could not be checked. Nothing in the linux-sound thread
+  argues against backporting.
+
+**Step 9.2:** Stable rules checklist:
+1. Obviously correct and tested? PASS. One existing-fixup entry;
+   submitter tested mute-LED toggle; maintainer applied it.
+2. Fixes a real bug that affects users? PASS. Mute LED stays off on this
+   Pavilion.
+3. Important issue? PASS. Hardware quirk, named in `stable-kernel-
+   rules.rst`.
+4. Small and contained? PASS. +1 line in one table.
+5. No new features or APIs? PASS. No new fixup, sysfs, or module
+   parameter.
+6. Can apply to this tree? PASS. `v7.3.6` has the file, the fixup, and
+   the adjacent entries, and does not have `0x87c9`.
+
+**Step 9.3:** Record: Hardware quirk for an existing driver. This is an
+accepted stable exception.
+
+**Step 9.4:** The 7.3.6 tree should get this commit. It turns on the
+mute LED for one known laptop by reusing a fixup that adjacent HP
+Pavilion IDs already use.
+
+Verification:
+- [Phase 1] Parsed subject and tags from the commit message: Link to
+  msgid `20261128215544.7127-1-alexanderselishchev@gmail.com`; SOBs from
+  Selishchev and Takashi Iwai; no Fixes, Reported-by, or Cc: stable.
+- [Phase 2] Diff is one added `SND_PCI_QUIRK(0x103c, 0x87c9, "HP
+  Pavilion 14-dv0xxx", ALC287_FIXUP_HP_GPIO_LED)` in `alc269_fixup_tbl`.
+- [Phase 2] `include/sound/core.h`: `SND_PCI_QUIRK` uses
+  `subdevice_mask` `0xffff`.
+- [Phase 2] `snd_hda_pick_fixup()` returns if `fixup_id` is already set;
+  the SSID table is consulted before `alc269_fixup_vendor_tbl`.
+- [Phase 2] Vendor fallback is `SND_PCI_QUIRK_VENDOR(0x103c, "HP",
+  ALC269_FIXUP_HP_MUTE_LED)`, which only handles a DMI
+  `HP_Mute_LED_%d_%x` VREF pin.
+- [Phase 2] `alc287_fixup_hp_gpio_led()` calls
+  `alc_fixup_hp_gpio_led(codec, action, 0x10, 0)`.
+- [Phase 2] No `SND_PCI_QUIRK_MASK(0x103c` in `alc269.c`. `0x87c9`
+  appears only on the new line.
+- [Phase 3] `v7.3.6` grep: fixup present at lines 4326 and 6440;
+  `87c8`/`87cb`/`87cc` present; `0x87c9` absent.
+- [Phase 3] `git blame` on the current file attributes the GPIO helper
+  block to `aeeb85f26c3bb` (2025-07-09 file split). No `Fixes:` tag to
+  follow.
+- [Phase 3] `git log --oneline -30 -- sound/hda/codecs/realtek/alc269.c`
+  shows sibling one-line LED quirks. Author log under that path shows
+  only this commit.
+- [Phase 5] `alc269_fixup_tbl` referenced only from `alc269_probe()`;
+  ops `.probe = alc269_probe`; `HDA_CODEC_ID(0x10ec0287, "ALC287")`
+  present.
+- [Phase 6] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`; Makefile
+  `7.3.6`. `git merge-base --is-ancestor
+  8e7597b1fdca4ebb8cd95d840b83070c6b65f4d0 HEAD` exit 1. Adjacent lines
+  at `v7.3.6` match the hunk context.
+- [Phase 4] `b4 dig -c 8e7597b1fdca` found v2 and saved the thread. v2
+  states the 14-dv0087ur test. Takashi Iwai: "Applied now."
+- [Phase 4] `b4 dig -a` shows v2 (2026-11-29); v2 changelog says v1 only
+  lacked `Signed-off-by`. `b4 dig -w` lists tiwai, alsa-devel, linux-
+  sound.
+- [Phase 4] WebFetch of lore returned 403; curl of the stable search
+  also returned 403. Stable-list discussion UNVERIFIED.
+- [Phase 7–8] Failure mode confirmed from the fixup code and the
+  submitter's test note: mute LED does not toggle until this SSID is
+  bound to the GPIO fixup.
+- [Phase 9] `Documentation/process/stable-kernel-rules.rst` lines 15–20:
+  real bugs that bother people, including a hardware quirk, and patches
+  must be obviously correct, tested, and not bigger than 100 lines.
 
 **YES**
 
- drivers/nvme/host/core.c | 2 ++
- drivers/nvme/host/nvme.h | 8 ++++++++
- drivers/nvme/host/pci.c  | 2 ++
- 3 files changed, 12 insertions(+)
+ sound/hda/codecs/realtek/alc269.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index f1b7d7c50d65f..0c4423d98f32e 100644
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -2493,6 +2493,8 @@ static int nvme_update_ns_info_block(struct nvme_ns *ns,
- 		lim.features |= BLK_FEAT_WRITE_CACHE | BLK_FEAT_FUA;
- 	else
- 		lim.features &= ~(BLK_FEAT_WRITE_CACHE | BLK_FEAT_FUA);
-+	if (ns->ctrl->quirks & NVME_QUIRK_NO_FUA)
-+		lim.features &= ~BLK_FEAT_FUA;
- 
- 	if (info->is_rotational)
- 		lim.features |= BLK_FEAT_ROTATIONAL;
-diff --git a/drivers/nvme/host/nvme.h b/drivers/nvme/host/nvme.h
-index 11d82eb62f677..0b353cb7cb089 100644
---- a/drivers/nvme/host/nvme.h
-+++ b/drivers/nvme/host/nvme.h
-@@ -192,6 +192,12 @@ enum nvme_quirks {
- 	 * Admin queue DMA buffers must be page aligned
- 	 */
- 	NVME_QUIRK_ADMIN_PAGE_ALIGN		= (1 << 23),
-+
-+	/*
-+	 * The device is extremely slow on FUA writes but fast on Flush;
-+	 * do not advertise FUA so the block layer emulates it.
-+	 */
-+	NVME_QUIRK_NO_FUA			= (1 << 24),
- };
- 
- static inline char *nvme_quirk_name(enum nvme_quirks q)
-@@ -245,6 +251,8 @@ static inline char *nvme_quirk_name(enum nvme_quirks q)
- 		return "dmapool_align_512";
- 	case NVME_QUIRK_ADMIN_PAGE_ALIGN:
- 		return "admin_page_align";
-+	case NVME_QUIRK_NO_FUA:
-+		return "no_fua";
- 	}
- 
- 	return "unknown";
-diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
-index fc245ed2dded1..d09d1380cefcb 100644
---- a/drivers/nvme/host/pci.c
-+++ b/drivers/nvme/host/pci.c
-@@ -4266,6 +4266,8 @@ static const struct pci_device_id nvme_id_table[] = {
- 		.driver_data = NVME_QUIRK_BOGUS_NID, },
- 	{ PCI_DEVICE(0x1cc1, 0x5350),   /* ADATA XPG GAMMIX S50 */
- 		.driver_data = NVME_QUIRK_BOGUS_NID, },
-+	{ PCI_DEVICE(0x1cc1, 0x5370),   /* ADATA XPG GAMMIX S70 BLADE */
-+		.driver_data = NVME_QUIRK_NO_FUA, },
- 	{ PCI_DEVICE(0x1dbe, 0x5216),   /* Acer/INNOGRIT FA100/5216 NVMe SSD */
- 		.driver_data = NVME_QUIRK_BOGUS_NID, },
- 	{ PCI_DEVICE(0x1dbe, 0x5236),   /* ADATA XPG GAMMIX S70 */
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 883a1afb7863f..c2c4e3bfb1412 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -7810,6 +7810,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x103c, 0x87b2, "HP Pavilion Gaming Laptop 15-ec1xxx", ALC285_FIXUP_HP_MUTE_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x87b7, "HP Laptop 14-fq0xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
+ 	SND_PCI_QUIRK(0x103c, 0x87c8, "HP", ALC287_FIXUP_HP_GPIO_LED),
++	SND_PCI_QUIRK(0x103c, 0x87c9, "HP Pavilion 14-dv0xxx", ALC287_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x87cb, "HP Pavilion 15-eg0xxx", ALC287_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x87cc, "HP Pavilion 15-eg0xxx", ALC287_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x87d3, "HP Laptop 15-gw0xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
 -- 
 2.53.0
 
