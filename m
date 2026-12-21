@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873714;
-	b=uyLdj1ZzWUYfjFk23+OBjmcwC6DqZ+3P0tAu7S/2xD3xUfiuLW8+tJtoUJvj2cnF+ZVa
-	 O00Kh5r0wdO092t18F1teoiBiyVb2QHxfqcD7FJrRhQDxueFxyPwa9pGjka++peozFbXk
-	 7HlptLInQHkwRMOqf3cT9bBodcK94gk908pjspiXTWmaNvUN4fYoHcRa+saECOV1dj73t
-	 mgm7hZV98Y/Xg9h8s+MMhprupLCywA+CRhuAbdZ7FS5Smqt+j+2sbEsukDgfp7iG/h0ow
-	 aPRfgFP6AHpBcIqFs6fQi0wXyiuCH5eSdpaiwf9oS2HNGIe7fIKfuTfALElONyzfHDQ==
+	t=1797873716;
+	b=vdERAAxF39BUykdex7lAOJ73OTxEjT3dYUd3hYR9741NENt8EREdKRcmx16s1Fu/IM5N
+	 O+W7uba0kOGkaqnn9mmQFOU9cNCKW/hTca43L65BxnDwPc0wcFeI+/RbYFCjS8Xli3mRV
+	 cawh3YUa1a0I5U/8aJKiqFWhJL6DjfO9FZDF8wUmLpTH66IDL3JTKuC3dKtuiCPav6Mt8
+	 hqo9HV04k4ucPFf5IkKNH3AOXQFa4gmdinggubascNN3RR2oEDDSxT2X0vuT4bFNbJxaF
+	 iaY0wdzoSClhxMcvtTzuf2Q2W7R3wrj//6Svz3R8LFweQIwC1E/Ymltebaa6WBhBVWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873714;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873716;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Y/c8ZXL5/8bnlrfz7wuMBtGMkkB+cZ9DiesLSKrsUT8=;
-	b=msooWzrT4iyckwTBWmlop8D5vu1RlD1jirJQFQkzqhj1iuBUEcdVvDPTCQoGc3ENzXi6
-	 qi17eHgGTH1VwzCDrDm0aAUwnZSTWL0UaxCaqMZwbp+8/KQuH8dXQhNyCbtyU/TlnaWVM
-	 gqHYSGLIRYIzQasIw3E2LSJ9PMX55x84/oZklUf2YCq20RufMq1gvVY56Plc8KAe5yqA8
-	 U7vJZMeikYMegiWTYlLKr+0UZZjzOgIDk9+NQX5xM/PiYM0kfGjw4caRf675SQFM88Uqs
-	 QAmhWbCVUpSyfEMBlQICb+I9B7Q7IebyQ1HRHeX0pu4EpnU4NCJAQYkk/pAL4qhtr8Q==
+	bh=L2MCvxn17In4gAshoJOn6v1qKLndIS0pZtGb2lN8A2I=;
+	b=wakiG6XR5ZUcm8RkgVfXEE6dUAZTgrT3x0YENz9dLat3TfVdAzWGTUkqBO3tijk0wv83
+	 x9Ic+/6XpNTDChMGf3QlTcbXer+3rKWctLQ1YJUGxjahGZUGe50k3Y7aZbzla6cNvskkM
+	 KIxh/cOgfJVzMITLrjOneHJsYRUrD7ef8bbrKhWtQWifTkm9GbjlerDZlsBTGaCan3bjn
+	 5xWpCrOxVv+xjdcHT+ikQdWmZevz5QQeQSqSvWzQS06uNVRWQKJ9xwvhtuzJzZ/ve+oap
+	 jFTgReslBRf+JTjanJ7Qt4Tn6uhgVdYQoUhMwHs/VNtDBKQ4HCzDdmQxJ8n9oghUVTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fzvmnxzS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R09Q4eQN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8BE3607EB29;
-	Mon, 21 Dec 2026 17:21:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 725D460AB5E7;
+	Mon, 21 Dec 2026 17:21:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fzvmnxzS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F99F1F000D9;
-	Mon, 21 Dec 2026 17:21:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R09Q4eQN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 087641F000D9;
+	Mon, 21 Dec 2026 17:21:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873714;
-	bh=Y/c8ZXL5/8bnlrfz7wuMBtGMkkB+cZ9DiesLSKrsUT8=;
+	s=k20260515; t=1797873716;
+	bh=L2MCvxn17In4gAshoJOn6v1qKLndIS0pZtGb2lN8A2I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fzvmnxzS27HB6hI6coRJUGkYBSdOzL01yZQuqn5glxvTgL14apNbDxQJQhfHbXlKf
-	 bum2tSbcfE85gPTdbWs++XaCn/DfyUMg+w00n7TaED+gOJ4956KCFlA5zlTrpuhAI9
-	 UoUt77kwjXBvsp31Rn74MSqlHDJt61CprxtSMvxbJJYkQ/plSjt6pMajQgfkPrY1da
-	 FL5fbS5bimNqNoem7fCixdRWJT4UfQbVuSgo+SMnJQaQaRaqc4VF4zFgACuAaQKtF9
-	 66VDjaUVDWY9HgfDMyBmVt3r2KPpcnoJ0qchk3wRqFIauVmAomScadRY4QVgK97VRW
-	 DNipD8iEFHEGg==
+	b=R09Q4eQNKbN5LhrrZx6UQ+Jt/GlzRHnmDSbfk7vsUrIIwKubhgrszXdy5ONBPupjw
+	 r/CW/gwcJ/Ml6Jkrc9Ae+p+L+N0wQgVmonrUHej9hBEjfdvW79gwUagf87wjXuJeE8
+	 XWehTKYn62qpQ+e+hS6ibTJt0vOTnAuVi7qx/vdrtPX/rTXjzBu0PaqrkYLxb3BK2w
+	 WYzDIbtrT/LVrg612cyfog7lIpV3D1gpjE4vTmR3xXUg5H7XIcZvXjua44ISg9mAeK
+	 fmGB1P+fOeOQoevdZr8pSc/eLFO/I0EaKLcV6RZxKBvRomJhc9wJB5uktZGgutYGiJ
+	 7mrRQeUtTbQug==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Niklas Cassel <cassel@kernel.org>,
-	syzbot+891c7b195b408052e519@syzkaller.appspotmail.com,
-	Damien Le Moal <dlemoal@kernel.org>,
+Cc: Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	damien.lemoal@opensource.wdc.com,
-	linux-ide@vger.kernel.org,
+	andrew@lunn.ch,
+	f.fainelli@gmail.com,
+	olteanv@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ata: ata_generic: Do not bind to devices that are not IDE controllers
-Date: Mon, 21 Dec 2026 11:53:16 -0500
-Message-ID: <20261221171316.1184659-281-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] net: dsa: mv88e6xxx: check the port when deleting a policy rule
+Date: Mon, 21 Dec 2026 11:53:17 -0500
+Message-ID: <20261221171316.1184659-282-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,448 +74,280 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Niklas Cassel <cassel@kernel.org>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit 29b8602629661391a7586503b71628faade45e30 ]
+[ Upstream commit 242ebf4c51148d5202b9c57841082c44c4284082 ]
 
-syzbot force-bound ata_generic to 0000:00:03.0 on a QEMU arm64 virt
-machine. That device is a virtio-blk-pci device holding the root file
-system, and it reports PCI class 0x010000, i.e. PCI_CLASS_STORAGE_SCSI.
+ETHTOOL_SRXCLSRLDEL removes the policy the location names out of the
+switch-wide IDR without checking which port owns it, then hands it to
+mv88e6xxx_policy_apply() along with the port the request arrived on.
+Deleting another port's rule therefore purges an ATU entry on and clears
+the policy register of the requesting port, while the owning port keeps
+its hardware policy - and, with the software object freed, no longer has
+a location that can be used to remove it.
 
-QEMU gives the virtio-blk-pci device a legacy virtio I/O BAR0 and a 4 KiB
-MSI-X BAR1, so both resources are non-empty, the port is not discarded,
-and the device control register ends up in the middle of the MSI-X table.
+Initially I thought that we're just able to delete a rule from one port
+using another port as a handle. But if the reading of the code outlined
+above is correct, this is just broken, not a "feature" someone could
+depend on.
 
-The emulated device rejects the byte write, and arm64 reports the
-resulting bus error as a fatal synchronous external abort:
-
-  Internal error: synchronous external abort: 0000000096000050 [#1]  SMP
-  pc : ata_sff_freeze+0x7c/0x90 drivers/ata/libata-sff.c:1606
-  Call trace:
-   ata_sff_freeze+0x7c/0x90
-   ata_eh_freeze_port+0x34/0x5c
-   ata_host_start+0x13c/0x228
-   ata_pci_sff_activate_host+0x50/0x340
-   ata_pci_init_one+0x19c/0x1d8
-   ata_pci_bmdma_init_one+0x14/0x20
-   ata_generic_init_one+0xc4/0x1ac
-   local_pci_probe+0x40/0xa8
-   pci_device_probe+0xd8/0x288
-   really_probe+0xbc/0x2bc
-   device_driver_attach+0x48/0xb4
-   bind_store+0x7c/0xd8
-
-Refuse devices which neither report the IDE class nor appear in our ID
-table. Table entries keep binding as before, because some of the listed
-controllers cannot be assumed to report the IDE class. A controller which
-needs ata_generic but does not report the IDE class should get an ID table
-entry, which is what the table is for.
-
-Binding a driver to unrelated hardware requires root and is what
-driver_override is meant to do, so this does not fix a privilege boundary.
-
-This change only stops ata_generic from binding to a PCI device which it
-has no reason to believe to be an IDE controller.
-
-Reported-by: syzbot+891c7b195b408052e519@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/linux-ide/6a82bc54.10853dc7.22f513.001b.GAE@google.com/
-Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
-Link: https://lore.kernel.org/r/20260818094205.2672967-2-cassel@kernel.org
-Signed-off-by: Niklas Cassel <cassel@kernel.org>
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Link: https://patch.msgid.link/20260918185326.3940857-3-kuba@kernel.org
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The checkout is Linux 7.3.6. The fatal `ata_generic` misbind is present
-here, and the upstream fix applies to this file as-is.
+I recommend backporting `242ebf4c5114` to the checked-out **Linux
+v7.3.6** tree. A delete request on the wrong switch port can discard the
+owning port’s only software handle for a hardware drop rule. Matching
+traffic can then continue to be dropped even though ethtool no longer
+lists the rule. The patch applies cleanly, the patched driver object
+builds, and all three ownership cases passed an isolated test.
 
-## Phase 1: Commit message forensics
+## Verification
 
-**Step 1.1**
-Record: [ata] [Do not bind] Stop `ata_generic` from probing a PCI device
-that is neither an IDE-class device nor one of its own ID-table entries.
+### Phase 1 — Commit message
 
-**Step 1.2**
-Record: Tags present:
-- Reported-by: syzbot+891c7b195b408052e519@syzkaller.appspotmail.com
-- Closes: https://lore.kernel.org/linux-
-  ide/6a82bc54.10853dc7.22f513.001b.GAE@google.com/
-- Reviewed-by: Damien Le Moal <dlemoal@kernel.org> (LIBATA maintainer)
-- Link:
-  https://lore.kernel.org/r/20260818094205.2672967-2-cassel@kernel.org
-- Signed-off-by: Niklas Cassel <cassel@kernel.org> (LIBATA maintainer)
-- No Fixes: tag and no Cc: stable tag (expected for this review; not
-  treated as a negative signal)
+- **1.1 Record:** `git show` identified the subsystem as `net: dsa:
+  mv88e6xxx` and the action as **check**. The stated intent is to verify
+  port ownership before deleting a policy rule.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Jakub
+  Kicinski <kuba@kernel.org>`, `Link:
+  https://patch.msgid.link/20260918185326.3940857-3-kuba@kernel.org`,
+  and `Signed-off-by: Paolo Abeni <pabeni@redhat.com>`. There is no
+  reporter, tester, reviewer, acknowledgment, `Fixes`, or stable
+  trailer. [Original submission](https://patch.msgid.link/20260918185326
+  .3940857-3-kuba@kernel.org)
+- **1.3 Record:** The author describes a switch-wide rule lookup
+  followed by hardware cleanup on the *requesting* port. The owning port
+  loses the rule location while its hardware policy can persist. The
+  message gives no affected version, crash trace, or field report.
+- **1.4 Record:** This is an explicit correctness fix. The deletion path
+  changes which requests can remove a live configuration object.
 
-The syzbot report is the only reporter. Upstream commit is
-`29b8602629661391a7586503b71628faade45e30` (not in this tree).
+### Phase 2 — Diff and hardware behavior
 
-**Step 1.3**
-Record: syzbot set `driver_override` and wrote the device into
-`ata_generic`'s `bind` attribute, attaching the driver to QEMU virtio-
-blk-pci `0000:00:03.0` (class `0x010000`, `PCI_CLASS_STORAGE_SCSI`),
-which held the root filesystem. Probe mapped BAR0/BAR1 as ATA command
-and control blocks. The control-register write landed in the device's
-MSI-X BAR. QEMU rejected the byte write, and arm64 turned that into a
-fatal synchronous external abort in `ata_sff_freeze`. The author states
-that binding unrelated hardware this way requires root and does not
-cross a privilege boundary. The fix only refuses devices the driver has
-no reason to treat as IDE controllers. Listed ID-table devices still
-bind, including ones that do not report the IDE class.
+- **2.1 Record:** `git show --numstat -p` found one hunk in
+  `mv88e6xxx_set_rxnfc()`, **3 insertions and 2 deletions** in one file.
+  [Local delete handler](/home/sasha/linux-
+  cve/drivers/net/dsa/mv88e6xxx/chip.c:2490)
+- **2.2 Record:** The old handler calls `idr_remove()` before examining
+  the rule. The patched handler first calls `idr_find()`. A missing or
+  foreign rule returns `-ENOENT` before mutation. An owned rule proceeds
+  through removal, hardware update, and free.
+- **2.3 Record:** This is a port-ownership error. Insertion records
+  `policy->port`, but deletion passes the requesting port to
+  `mv88e6xxx_policy_apply()`. The hardware consequence is conditional:
+  the ATU helper clears that port’s bit and purges the entry only if no
+  bits remain. The policy helper resets that port’s mapping only if no
+  other rule there needs it. That explains how the owner’s drop policy
+  can survive the loss of its software handle. [ATU
+  update](/home/sasha/linux-cve/drivers/net/dsa/mv88e6xxx/chip.c:2267) ·
+  [Policy application](/home/sasha/linux-
+  cve/drivers/net/dsa/mv88e6xxx/chip.c:2304) · [Ownership
+  assignment](/home/sasha/linux-
+  cve/drivers/net/dsa/mv88e6xxx/chip.c:2422)
+- **2.4 Record:** Lookup, ownership check, and removal all run under the
+  existing chip register mutex. The patch adds no lock ordering or
+  allocation. One pre-existing limitation remains relevant: an owned
+  deletion can still lose its software handle if the hardware update
+  fails. [Register mutex](/home/sasha/linux-
+  cve/drivers/net/dsa/mv88e6xxx/chip.h:877)
 
-**Step 1.4**
-Record: This is an explicit bug fix, not a disguised cleanup. The
-subject and body describe a reproduced fatal abort and the probe
-rejection that stops it.
+### Phase 3 — Git history and prerequisites
 
-## Phase 2: Diff analysis
+- **3.1 Record:** `git blame -L 2498,2518 HEAD` traced the delete
+  sequence to Vivien Didelot’s `da7dc8755304`, “net: dsa: mv88e6xxx: add
+  RXNFC support.” Ancestry checks placed it outside `v5.3`, inside
+  `v5.4-rc1`, and in local `HEAD`. Its first mainline release was v5.4.
+- **3.2 Record:** There is no `Fixes` trailer to follow. Independently,
+  `git show da7dc8755304` confirmed that this commit introduced ethtool
+  configuration of per-port Layer 2 drop policies.
+- **3.3 Record:** Path-limited history identified `b1fffc273112e`, which
+  bounds the rule-list dump, and `e3624f5eeac4`, which checks ownership
+  during single-rule readback. Inspection of both diffs confirmed that
+  they change the getter. The candidate changes the setter.
+- **3.4 Record:** The author-filtered DSA log showed that Jakub Kicinski
+  also wrote both related changes. `MAINTAINERS` lists Jakub and Paolo
+  Abeni as general networking maintainers and Andrew Lunn as the Marvell
+  driver maintainer. [Networking maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:19014) · [Driver maintainer](/home/sasha/linux-
+  cve/MAINTAINERS:15748)
+- **3.5 Record:** The local tree already has the IDR, stored owner,
+  lookup helper, and mutex. The readback companion is outside local
+  `HEAD`. Applying and compiling the deletion patch alone confirmed its
+  independence.
 
-**Step 2.1**
-Record: One file, `drivers/ata/ata_generic.c`, +16/−0. Functions
-touched: a forward declaration of `ata_generic[]`, and a new guard at
-the start of `ata_generic_init_one()`. Single-file surgical fix.
+### Phase 4 — Mailing list and external review
 
-**Step 2.2**
-Record: Before, `ata_generic_init_one()` trusted the `pci_device_id` the
-PCI core passed in. A `driver_override` or `new_id` match supplies a
-synthetic ID with `driver_data == 0`, so the later `ATA_GEN_CLASS_MATCH`
-/ `ATA_GEN_INTEL_IDER` checks do not reject it, and the function
-continues into `ata_pci_bmdma_init_one()`. After, if `pci_match_id()`
-does not find the device in the static table and `(dev->class >> 8) !=
-PCI_CLASS_STORAGE_IDE` (`0x0101`), probe returns `-ENODEV` before any
-BAR mapping or register write. Normal ID-table and IDE-class matches are
-unchanged, because `pci_match_id()` hits the static table (specific IDs,
-the Intel IDE-R entry, or the final `PCI_DEVICE_CLASS` IDE catch-all).
+- **4.1 Record:** `b4 dig` matched the exact patch ID. Separate `-a`,
+  `-w`, and `-m` runs recovered the revision, recipients, and six-
+  message thread after `b4` rejected combining those options. It found
+  one revision, **v1, patch 2/2**. The cover letter says the series was
+  build-tested only and characterizes the outcome as unlikely
+  misconfiguration. Automated review suggested a `Fixes` trailer for
+  stable tracking and raised the existing hardware-error issue. The
+  thread contains no human NAK or explicit human stable nomination.
+  [Cover letter](https://lore.kernel.org/netdev/20260918185326.3940857-
+  1-kuba@kernel.org/) · [Review of the deletion patch](https://lore.kern
+  el.org/netdev/179001694385.2160803.5943748264874534397@kernel.org/)
+- **4.2 Record:** `b4 dig -w` confirmed that netdev, Andrew Lunn,
+  Vladimir Oltean, Florian Fainelli, Vivien Didelot, and networking
+  maintainers received the patch. The thread records Paolo applying the
+  series to `net-next`. It contains no independent hardware-test
+  endorsement. [Maintainer application notice](https://lore.kernel.org/n
+  etdev/179007720874.3575540.14084472427997041384.git-patchwork-
+  notify@kernel.org/)
+- **4.3 Record:** The commit link leads to the patch submission. The
+  cover letter attributes discovery to Sashiko’s review of the earlier
+  dump fix. The archive search returned the submission thread without an
+  independent user report. Field incidence and the number of affected
+  users are unverified.
+- **4.4 Record:** The cover letter and both diffs identify patch 1 as
+  single-rule readback and patch 2 as deletion. Only patch 2 is required
+  to correct deletion. [Readback companion](https://lore.kernel.org/netd
+  ev/20260918185326.3940857-2-kuba@kernel.org/)
+- **4.5 Record:** Direct web fetches failed, and the stable archive
+  returned HTTP 403/404 through the attempted interfaces. A working
+  cross-list subject search returned only the netdev thread. A separate
+  stable-list discussion therefore remains **unverified** and carries no
+  weight in the verdict.
 
-**Step 2.3**
-Record: Logic / correctness fix on the probe path. Category: fatal MMIO
-write to a non-ATA device during probe (synchronous external abort).
-`pci_match_id()` is used on purpose: it ignores dynamic IDs, which is
-what the comment in `drivers/pci/pci-driver.c` documents, and that is
-the behavior this guard wants.
+### Phase 5 — Call paths and reachability
 
-**Step 2.4**
-Record: The guard is obviously correct against the ID table and
-`pci_match_device()` in this tree. It does not take locks, does not
-change the success path for table matches, and returns the same
-`-ENODEV` the function already uses for devices it declines. Regression
-surface: a root user who `new_id`s or `driver_override`s a controller
-that is not in the table and does not report the IDE class will now get
-`-ENODEV` instead of a probe. That is the fix. Real IDE-class devices
-and every static table entry still bind under the existing checks.
+- **5.1 Record:** The diff modifies only `mv88e6xxx_set_rxnfc()`. No
+  semcode tool was available, so I traced the definitions and operation
+  tables in the checkout.
+- **5.2 Record:** The Marvell switch operations register that setter.
+  `dsa_user_set_rxnfc()` obtains the DSA port from the selected
+  netdevice and passes `dp->index` to it. This is an ethtool
+  configuration path. [DSA caller](/home/sasha/linux-
+  cve/net/dsa/user.c:1765) · [Marvell operation
+  table](/home/sasha/linux-cve/drivers/net/dsa/mv88e6xxx/chip.c:7278)
+- **5.3 Record:** On deletion, the setter updates the IDR, calls
+  `mv88e6xxx_policy_apply()`, and frees the object. The hardware callees
+  use the supplied port for the ATU update and for the selected policy-
+  register field. [Port register implementations](/home/sasha/linux-
+  cve/drivers/net/dsa/mv88e6xxx/port.c:1673)
+- **5.4 Record:** The socket ethtool ioctl reaches
+  `ethtool_set_rxnfc()`, the DSA callback, and then the Marvell setter.
+  Deletion requires `CAP_NET_ADMIN` in the user namespace governing the
+  network namespace. [Capability check](/home/sasha/linux-
+  cve/net/ethtool/ioctl.c:3334) · [Delete dispatch](/home/sasha/linux-
+  cve/net/ethtool/ioctl.c:3466)
+- **5.5 Record:** Local count and list operations already filter on
+  `policy->port`. Local single-rule readback has the analogous omission
+  addressed by patch 1. These sibling operations establish that ethtool
+  presents the rules per port. [Local getter](/home/sasha/linux-
+  cve/drivers/net/dsa/mv88e6xxx/chip.c:2435)
 
-## Phase 3: Git history
+### Phase 6 — Local applicability
 
-**Step 3.1**
-Record: `ata_generic_init_one()` has been the probe hook since
-`669a5db411d85` (Jeff Garzik, 2006). The class-match gate is from
-`1529c69adce1e` (2010). `is_intel_ider()` is from `60039a5295b3d` (Alan
-Cox, 2010). The current `return ata_pci_bmdma_init_one(..., (void
-*)id->driver_data, 0)` is from `4f3075f629077` (Gary Guo, 2026-07-28),
-which is in this tree. The missing rejection of non-IDE, non-table
-devices has been the behavior of this probe for as long as
-`driver_override` could force a match.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, the Makefile
+  reports `7.3.6`, and `HEAD` is `1a0388846138`. Its delete handler
+  still contains the unconditional `idr_remove()`. [Local
+  source](/home/sasha/linux-cve/drivers/net/dsa/mv88e6xxx/chip.c:2504)
+- **6.2 Record:** `git apply --check --verbose` passed. I applied the
+  upstream diff to a temporary copy of the local file and built
+  `drivers/net/dsa/mv88e6xxx/chip.o` with DSA and the Marvell driver
+  enabled. `nm` confirmed that the object contains the setter. The
+  checkout’s own `.config` disables DSA, so the build used a separate
+  configuration. The checked-out driver file still matches `HEAD`.
+- **6.3 Record:** The path-limited local history and current source show
+  no equivalent delete guard. The related dump-bound fix is present and
+  leaves deletion untouched. A subsequent upstream source check also
+  found the candidate’s guard intact.
 
-**Step 3.2**
-Record: No Fixes: tag. Not applicable. The bug is the absence of a
-class/table check, not a single later commit.
+### Phase 7 — Subsystem context
 
-**Step 3.3**
-Record: Recent history of this file in this tree ends at `4f3075f629077`
-("Don't store pci_device_id"), then `9986ce65bebb9` (constify the ID
-table). Upstream `ata_generic.c` log shows `29b860262966` as the newest
-commit on that file, with no follow-up. The submitted patch was a single
-`[PATCH]`, applied as `[1/1]`. Message-id `...-1-cassel@kernel.org` does
-not exist (404). Standalone, not a series that needs another patch
-first.
+- **7.1 Record:** **PERIPHERAL, driver-specific.** The affected code
+  configures receive filtering on Marvell 88E6xxx DSA switches with a
+  `port_set_policy` operation. [Driver configuration](/home/sasha/linux-
+  cve/drivers/net/dsa/mv88e6xxx/Kconfig:2) · [Hardware support
+  check](/home/sasha/linux-cve/drivers/net/dsa/mv88e6xxx/chip.c:2316)
+- **7.2 Record:** The 20-entry driver-directory log shows active
+  maintenance, including statistics, PTP, PCS, and rule-dump fixes. Line
+  blame establishes that this particular delete sequence dates to 2019.
 
-**Step 3.4**
-Record: Niklas Cassel is a LIBATA maintainer (`MAINTAINERS`). Recent
-commits in `drivers/ata/` from him in this tree are real libata fixes
-(NO_FUA quirk shadowing, SFF IRQ/PIO race, probe error-path cleanup).
-Damien Le Moal, the other LIBATA maintainer, reviewed this patch.
+### Phase 8 — Impact and risk
 
-**Step 3.5**
-Record: No prerequisite commit. `pci_match_id()` is exported in this
-tree. The static `ata_generic[]` table, the `PCI_CLASS_STORAGE_IDE`
-catch-all, and `ata_generic_init_one()` all exist in the form the patch
-edits. `git hash-object drivers/ata/ata_generic.c` is
-`18ea740ca582938a257615720d813683245eb0b7`, the same blob the committed
-diff indexes as `18ea740ca5829`.
+- **8.1 Record:** Exposure is limited to users configuring hardware-
+  offloaded source- or destination-MAC discard rules on supported
+  switches. The insertion code verifies those supported rule types.
+  [Rule insertion](/home/sasha/linux-
+  cve/drivers/net/dsa/mv88e6xxx/chip.c:2353)
+- **8.2 Record:** The trigger is a privileged delete whose location
+  belongs to another port on the same switch. No race is required. The
+  author considers it unlikely, and the available evidence provides no
+  frequency estimate.
+- **8.3 Record:** **MEDIUM severity.** The concrete failure is loss of
+  configuration control: a hardware rule can continue dropping matching
+  traffic after its software location disappears. The evidence
+  establishes neither a kernel crash nor unprivileged deletion.
+- **8.4 Record:** **Moderate benefit, low regression risk.** An isolated
+  compiled test exercised the patched setter with mocked IDR and
+  hardware operations. Missing and foreign locations both returned
+  `-ENOENT` with no removal, hardware call, or free. An owned location
+  performed one removal, one hardware call, and one free. Physical-
+  switch behavior was not tested.
 
-## Phase 4: Mailing list and external research
+### Phase 9 — Stable decision
 
-**Step 4.1**
-Record: Thread saved with `b4 mbox` for
-`20260818094205.2672967-2-cassel@kernel.org` (7 messages). Lore HTML
-itself is behind Anubis and was not fetched directly. One revision only;
-the committed diff matches the submitted diff (16 lines). Damien Le
-Moal: "Looks sensible to me" and Reviewed-by. He preferred the
-class/table check over a suggested alternative that rejected non-I/O
-BARs in `ata_resources_present()`. Niklas noted that a syzbot
-`driver_override` of a completely unrelated device is a blunt test, and
-that the patch is small enough to take so those reports stop. No NAK. No
-reviewer asked for Cc: stable. Applied to libata `for-7.4` on
-2026-08-31.
+- **9.1 Record:** The case for backporting is the verified loss of a
+  hardware rule’s management handle, the existing per-port ownership
+  convention, clean application, successful build, and passing ownership
+  tests. The limiting evidence is the privileged and reportedly uncommon
+  trigger, absence of a field report or hardware test, and separate pre-
+  existing hardware-error path.
+- **9.2 Record:** Against the requested checklist and the [local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:7):
 
-An automated review mentioned a pre-existing use-after-free if the
-`pci_device_id` pointer were stored and later freed by `remove_id`. That
-does not apply to the committed patch or to this tree: `4f3075f629077`
-already stores `id->driver_data`, not the ID pointer.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Existing mutex covers the
+  guard. Patched object built and three isolated ownership cases passed.
+  |
+  | Fixes a real user-visible bug | PASS | A foreign delete removes the
+  owner’s software handle while its hardware rule can persist. |
+  | Important issue | PASS | Losing control of an active traffic-discard
+  rule is a material configuration failure. |
+  | Small and contained | PASS | One hunk, one function, three lines
+  added and two removed. |
+  | No new feature or API | PASS | Uses the existing owner field, IDR
+  API, and `-ENOENT` result. |
+  | Applies to the local tree | PASS | Clean application and compilation
+  on v7.3.6 without the companion patch. |
 
-**Step 4.2**
-Record: Author and reviewer are the two LIBATA maintainers. The patch
-went to linux-ide and was applied by Niklas Cassel.
-
-**Step 4.3**
-Record: syzbot bug "Internal error in ata_sff_freeze", extid
-`891c7b195b408052e519`. Status: reported with a C reproducer on
-2026-08-17. Label `prio:high`. Subsystem: ide. Fix commit recorded by
-syzbot: `29b860262966`. Stack ends in `bind_store`. First crash ~105
-days before the dashboard fetch, last ~92 days (stopped after the fix).
-No human bugzilla reporter.
-
-**Step 4.4**
-Record: Not a multi-patch series. The BAR-type idea was discussion only
-and was not applied. This patch stands alone.
-
-**Step 4.5**
-Record: No stable-list discussion retrieved. The thread does not
-nominate or reject stable backport.
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1**
-Record: Modified function: `ata_generic_init_one()`. Added declaration
-of the existing `ata_generic` ID table.
-
-**Step 5.2**
-Record: Only caller is the PCI driver probe. Chain in this tree:
-`bind_store()` (`drivers/base/bus.c`, mode `0200`) →
-`device_driver_attach()` → `pci_device_probe()` → `__pci_device_probe()`
-→ `pci_match_device()` → `pci_call_probe()` → `local_pci_probe()` →
-`pci_drv->probe()`, which is `ata_generic_init_one()`. `driver_override`
-is `DEVICE_ATTR_RW` on the PCI device. Both writes are root-owned sysfs.
-Normal PCI enumeration also calls this probe, but only after
-`pci_match_device()` hits the static table or a dynamic ID.
-
-**Step 5.3**
-Record: On the buggy path the function calls `ata_pci_bmdma_init_one()`
-→ `ata_pci_init_one()` → `ata_host_start()` → `ata_eh_freeze_port()` →
-`ata_sff_freeze()` → `ata_sff_set_devctl()` → `iowrite8()` at
-`ap->ioaddr.ctl_addr`. That address is set in `ata_pci_sff_init_host()`
-to `iomap[BAR1] | ATA_PCI_CTL_OFS` with `ATA_PCI_CTL_OFS = 2`.
-`ata_resources_present()` only checks that BAR0 and BAR1 are non-empty,
-which is true for the virtio legacy I/O BAR plus 4 KiB MSI-X BAR
-described in the report. The byte write therefore hits that MSI-X BAR.
-
-**Step 5.4**
-Record: Reachable from root sysfs (`driver_override` + `bind`), which is
-what syzbot did. Not reachable from an unprivileged syscall. Not on the
-normal boot path for a virtio-blk root disk, because that device does
-not match the ID table. `CONFIG_ATA_GENERIC` is tristate, "If unsure,
-say N", and depends on `PCI && ATA_BMDMA`.
-
-**Step 5.5**
-Record: The same "non-empty BARs are treated as an ATA taskfile" pattern
-lives in the shared helper `ata_pci_sff_init_host()`, used by other SFF
-PCI drivers. This patch only guards `ata_generic`, which is the driver
-whose table contains a class catch-all and which syzbot bound. No
-sibling change is required for this fix to work.
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
-`SUBLEVEL=6`). `drivers/ata/ata_generic.c` has the unfixed
-`ata_generic_init_one()`: no `pci_match_id()` guard. `git merge-base
---is-ancestor 29b8602629661391a7586503b71628faade45e30 HEAD` exits 1.
-The crash functions (`ata_sff_freeze`, `ata_eh_freeze_port`,
-`ata_host_start`, `ata_pci_bmdma_init_one`, `bind_store`,
-`pci_match_id`) are all present. `dev->class` is the 24-bit class code,
-so `class >> 8` is the base/subclass comparison the patch uses. The
-vulnerable code predates 7.3 by many releases.
-
-**Step 6.2**
-Record: Clean apply. The committed diff's preimage blob is the file in
-this checkout. No context drift.
-
-**Step 6.3**
-Record: `git log --grep="not IDE" -- drivers/ata/ata_generic.c` is
-empty. No other fix for this misbind is in this tree.
-
-## Phase 7: Subsystem context
-
-**Step 7.1**
-Record: libata / parallel ATA, `drivers/ata/ata_generic.c`. Criticality:
-PERIPHERAL. It claims a short list of old PCI IDE controllers, and only
-claims every IDE-class device when `all_generic_ide` is set. The
-failure, when triggered, is a kernel oops in the ATA helper path and can
-touch another PCI device's BAR (in the report, the root virtio-blk
-device).
-
-**Step 7.2**
-Record: libata is actively maintained (several Cassel fixes already in
-this tree). `ata_generic.c` itself is quiet: two commits in 2024–2026
-before this fix, both mechanical, after a long gap.
-
-## Phase 8: Impact and risk
-
-**Step 8.1**
-Record: Config-specific (`CONFIG_ATA_GENERIC`) and trigger-specific.
-Users who never force-bind the driver are unaffected. The machines that
-hit it lose the kernel.
-
-**Step 8.2**
-Record: Trigger is root writing `driver_override` and then `bind`.
-Syzbot has a C reproducer. An unprivileged user cannot write those
-files. It is not a boot-time or normal I/O path.
-
-**Step 8.3**
-Record: Failure mode is a fatal synchronous external abort (oops,
-`[#1]`) while probing. The write is into another device's MMIO.
-Severity: CRITICAL when triggered, with a narrow trigger.
-
-**Step 8.4**
-Record: Benefit is stopping a reproducible fatal oops and an MMIO write
-into whatever device root bound. Risk is low: 16 lines, one early
-`-ENODEV`, success path for real table entries unchanged, maintainer-
-reviewed, still present unchanged on mainline. Benefit outweighs risk
-for a stable tree that already contains this driver.
-
-## Phase 9: Synthesis
-
-**Step 9.1**
-For: reproduced syzbot oops with a stack and a C reproducer;
-`prio:high`; fatal arm64 external abort; MMIO write into a non-ATA BAR
-(the root disk in the report); 16-line probe guard; reviewed by Damien
-Le Moal and written by the other LIBATA maintainer; no follow-up fix
-needed; preimage matches this tree exactly; normal IDE binding
-preserved.
-
-Against: requires root `driver_override`/`bind`; the author describes
-the syzbot case as a blunt misbind and says it is not a privilege-
-boundary fix; `CONFIG_ATA_GENERIC` is off by default;
-`new_id`/`driver_override` of a non-IDE device that is not in the static
-table will start returning `-ENODEV`.
-
-Unresolved: the full syzbot C reproducer source was not downloaded. The
-stack and the code path are enough to confirm the mechanism. No stable-
-list thread was found.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. The condition matches the ID
-   table and `pci_match_device()` behavior; maintainer reviewed; syzbot
-   had a reproducer; mainline still has this exact check.
-2. Fixes a real bug that affects users? PASS. Root can oops the kernel
-   through the driver's bind interface. Stable rules list an oops as a
-   qualifying bug. The trigger is privileged, and the bug is still real.
-3. Important issue? PASS. Fatal oops / external abort, severity CRITICAL
-   on that path.
-4. Small and contained? PASS. +16 lines, one function, one file.
-5. No new features or APIs? PASS. Probe refuses devices it cannot
-   identify. No new sysfs, ioctl, or parameter.
-6. Can apply to this tree? PASS. Same blob, same helpers, dependency
-   `4f3075f629077` is already here.
-
-**Step 9.3**
-Record: Not a device-ID, quirk, DT, build, or documentation exception.
-It qualifies as an oops fix.
-
-**Step 9.4**
-This tree has the unfixed probe. Force-binding `ata_generic` to a non-
-IDE PCI device maps that device's BARs as an ATA taskfile and writes the
-control register, which on the reported virtio-blk device is a fatal
-abort. The fix returns `-ENODEV` before that write, leaves every static
-ID-table and IDE-class probe alone, and drops onto this file without
-edits. That is a stable backport.
-
-Verification:
-- [Phase 1] Parsed subject and tags from the supplied message and from
-  the upstream patch at `29b860262966`; syzbot Reported-by, Closes,
-  Reviewed-by Damien Le Moal, Link to the lore message-id.
-- [Phase 2] Diff is +16 in `ata_generic_init_one()`: forward declaration
-  plus `pci_match_id()` / IDE-class `-ENODEV` guard. Local file has no
-  such guard.
-- [Phase 2] `pci_match_id()` walks only the static table
-  (`drivers/pci/pci-driver.c`); `pci_match_device()` returns
-  `pci_device_id_any` when `driver_override` matches and the table does
-  not.
-- [Phase 2] ID table in this tree ends with the Intel IDE-R entry and
-  `PCI_DEVICE_CLASS(PCI_CLASS_STORAGE_IDE << 8, ...)`, then `{ 0, }`.
-  `PCI_CLASS_STORAGE_IDE` is `0x0101`, `PCI_CLASS_STORAGE_SCSI` is
-  `0x0100`. `pci_dev.class` is the 24-bit class.
-- [Phase 3] `git blame` on `ata_generic_init_one()`: probe from 2006,
-  class-match check from 2010, `id->driver_data` store from
-  `4f3075f629077` (2026-07-28), present in this tree.
-- [Phase 3] `git log --oneline -30 -- drivers/ata/ata_generic.c` shows
-  no later fix. Upstream log of that file lists `29b860262966` as the
-  tip, still the same check in master's `ata_generic.c`.
-- [Phase 3] `git merge-base --is-ancestor 29b860262966 HEAD` exit 1.
-  `git hash-object` of the local file is `18ea740ca5829…`, the committed
-  diff's index.
-- [Phase 3] `b4` lookup of `…-1-cassel@kernel.org` returned 404. Applied
-  mail says `[1/1]`.
-- [Phase 4] `b4 mbox` retrieved 7 messages. Damien Reviewed-by; Niklas
-  applied it to libata for-7.4 on 2026-08-31. No NAK.
-- [Phase 4] syzkaller dashboard: "Internal error in ata_sff_freeze", C
-  repro, `prio:high`, fix commit `29b860262966`.
-- [Phase 5] `ata_sff_freeze()` calls `ata_sff_set_devctl()` which
-  `iowrite8`s `ctl_addr`. `ata_pci_sff_init_host()` sets `ctl_addr` from
-  BAR1 `| ATA_PCI_CTL_OFS` (`2`) when both BARs are non-empty.
-  `local_pci_probe()` calls `pci_drv->probe()`. `bind` is mode `0200`.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile
-  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. Buggy probe is in this tree;
-  patch preimage matches.
-- [Phase 7] `MAINTAINERS` lists Damien Le Moal and Niklas Cassel for
-  `drivers/ata/`. `CONFIG_ATA_GENERIC` help text says "If unsure, say
-  N".
-- [Phase 8] Failure mode taken from the commit's oops trace and matched
-  to the local call chain. Trigger is root sysfs, not an unprivileged
-  syscall.
-- UNVERIFIED: Full syzbot C source and a stable@ mailing-list thread
-  were not retrieved. Neither changes the code-level conclusion.
+- **9.3 Record:** No exception category is needed. This is an ordinary
+  driver correctness fix.
+- **9.4 Record:** The ownership check prevents a privileged
+  configuration mistake from orphaning an active drop rule, at a
+  verified low cost to the local tree.
 
 **YES**
 
- drivers/ata/ata_generic.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ drivers/net/dsa/mv88e6xxx/chip.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/ata/ata_generic.c b/drivers/ata/ata_generic.c
-index 18ea740ca5829..2858aed4a648c 100644
---- a/drivers/ata/ata_generic.c
-+++ b/drivers/ata/ata_generic.c
-@@ -150,6 +150,9 @@ static int is_intel_ider(struct pci_dev *dev)
- 	return 1;
- }
- 
-+/* Forward declaration for the pci_match_id() call in ata_generic_init_one() */
-+static const struct pci_device_id ata_generic[];
-+
- /**
-  *	ata_generic_init_one		-	attach generic IDE
-  *	@dev: PCI device found
-@@ -172,6 +175,19 @@ static int ata_generic_init_one(struct pci_dev *dev, const struct pci_device_id
- 	};
- 	const struct ata_port_info *ppi[] = { &info, NULL };
- 
-+	/*
-+	 * A device matched through driver_override or through an ID added
-+	 * with new_id does not come from our ID table, so pci_match_device()
-+	 * hands us a synthetic ID with no driver_data and none of the checks
-+	 * below apply. Probing maps BAR0 and BAR1 as the ATA command and
-+	 * control blocks and writes to the device control register, so only
-+	 * continue for devices which report the IDE class or which we list
-+	 * ourselves.
-+	 */
-+	if (!pci_match_id(ata_generic, dev) &&
-+	    (dev->class >> 8) != PCI_CLASS_STORAGE_IDE)
-+		return -ENODEV;
-+
- 	/* Don't use the generic entry unless instructed to do so */
- 	if ((id->driver_data & ATA_GEN_CLASS_MATCH) && all_generic_ide == 0)
- 		return -ENODEV;
+diff --git a/drivers/net/dsa/mv88e6xxx/chip.c b/drivers/net/dsa/mv88e6xxx/chip.c
+index ee25a4695bc18..a067f9b34c051 100644
+--- a/drivers/net/dsa/mv88e6xxx/chip.c
++++ b/drivers/net/dsa/mv88e6xxx/chip.c
+@@ -2503,8 +2503,9 @@ static int mv88e6xxx_set_rxnfc(struct dsa_switch *ds, int port,
+ 		break;
+ 	case ETHTOOL_SRXCLSRLDEL:
+ 		err = -ENOENT;
+-		policy = idr_remove(&chip->policies, fs->location);
+-		if (policy) {
++		policy = idr_find(&chip->policies, fs->location);
++		if (policy && policy->port == port) {
++			idr_remove(&chip->policies, fs->location);
+ 			policy->action = MV88E6XXX_POLICY_ACTION_NORMAL;
+ 			err = mv88e6xxx_policy_apply(chip, port, policy);
+ 			devm_kfree(chip->dev, policy);
 -- 
 2.53.0
 
