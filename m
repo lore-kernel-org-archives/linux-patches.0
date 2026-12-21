@@ -1,56 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873955;
-	b=5GtvDFpQWCtPgMEs9GoeYAo6tYQ5+d3EAEQmKN33A9awP6t10dd1mKyccmjw9RQGEc0P
-	 XgFmsTDQYu7rB/jwOxjzgko/B24mXG7ii6BkkNfqM7p7SOOTFgxzhQZdGfmzqjFBekvvn
-	 7hATXYMHnPTEbJvZ3RrmrKViZ0+vHDcXPiGRQB6sysvRKOtDvnVT0kWmIOIuVGHrthqed
-	 TA12cGN4YKwQOJ7gAyO4gb+/R0+z3yYz2UPPtKNaRVxbn9kYSaRF/aBbrC+7elo8XwvTK
-	 tE6MqlupltGGxRo8O3dazstSgglqbhs8d5sEwd/S40/yKYmv9gakUSOj9CmgMvfE4oA==
+	t=1797873958;
+	b=aieK5h4QSol+8KizPfEwAkhsNgY2D+k0CqbDyTb/bXbBDBYWKsCT0Tsgl7E0X6FnWDIO
+	 /GLBAxZV7feAMjSdbSXr+AxzYiLDBUhAWx4q8DgelBFEOtjk/6hTImwNxiE4UyuXhkWqx
+	 mQMKQ88Ih4z97DGl2287mArNAoJ/FmN58KcRH3t1mzM1rhZ7XLn9s7swR6Q63VoEDWKDc
+	 tBFmn9gdfhgwgTGkRCR2n3WWNwsoZLTFc5uJJyEuguxZpLg7cKO19sALN8r6UApdg9JjT
+	 sy+/kD3kySjlXF2KycWJEqXIZJFiFfTegvJ+mXQ8FbIL1YWA7PUApexukIZ9dG97W4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873955;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873958;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=6eRsjzALgtzMHmh2MJ5P9nS7Cuw3mdcIgheLUV8r2Wo=;
-	b=LOUzfXBrhkKZIq+v27XgAK490jN1gOlKkK+jxCjCBuyB6pcCHP5D/NV7Mei8b/pgWGU1
-	 DisrCSCG1VfxulWhxYqdzN6tvN3AGKGKl7PgtkFaZgPRiqN+pr9Vap+HN0Yf3EaY4YGhE
-	 gD8KwlgnpzjB3y4GyxPUEd97t9mHGuuUKzvv/TNEXrCBEPIA+Jw+0nuct164Bn1dWG6m+
-	 0JYBU3IOXYPRK/A2b5yNixYnYaqDWufNzY6u/NmfnK01b5bwVn9rJE3ovFH+WKs98CbB/
-	 Ln7u3iAGwt/TRqzQdGK0fCpUN2D8WJSjNYyNhM6/L9ami54e7Q+8X5+xHTAmWdwGFgQ==
+	bh=ay2UOm/JQrPk+vIl9SIhP1WqJQsHMXpHuTmY+SoiEqE=;
+	b=cqAsg5hkhfUqZNCbrrr53vIeEwTksZm3A5ctjiP+aRSThCHrfAPlqnPDkN4jpZOgkosi
+	 UBnEMPfMWvLdNMtRfN8KHMUZf4g2BwYc524TKlpsrhy4iGqr0I1iKtoYfZTX4D8liTwfT
+	 tdU36IEz3G4LjHEnm+1wdtTEIdDbjlCbFxDPHjJZFUB3B3LwAcrAWMiABDNhcVgNUDei6
+	 lRrOf00nxqEDGp9FwAxPjo7UmnK/ZdxVjjN8VmV0vYoaNZhEVKRlxrykEG9906L6QB1UW
+	 tzTOBFV9yULatqwoxyufaK1fFlhswqYjVRCY9jT43vEiUjBXV963BLA8E9YhKwcm0hQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qn+ohnNK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTJcygxO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C06CF606AB0A;
-	Mon, 21 Dec 2026 17:25:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10CCF608A8E6;
+	Mon, 21 Dec 2026 17:25:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qn+ohnNK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCEE41F008B3;
-	Mon, 21 Dec 2026 17:25:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTJcygxO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CF261F000DB;
+	Mon, 21 Dec 2026 17:25:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873955;
-	bh=6eRsjzALgtzMHmh2MJ5P9nS7Cuw3mdcIgheLUV8r2Wo=;
+	s=k20260515; t=1797873957;
+	bh=ay2UOm/JQrPk+vIl9SIhP1WqJQsHMXpHuTmY+SoiEqE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Qn+ohnNKMXRX28B+7pYnXP9vl6pegZRKfuAS2EacrlvK7KQjfaBoo6RPCsJaCKkWU
-	 XcPN0OBC+moGl5B8dtipX91Zjhggj/NcFivwuv4sI+0p7Vgde+QTy/P8y9fuDWnJFL
-	 NuizkHUvtgkGBzjBEvowCMzDvrgS9ctnxHeHuS234013neaSxuhgWx6ERnGU/Dd/0M
-	 xac9cgIREwNaAiVLSN2HTraC7apr4qgDWpdv8AVx6zsC3/W6Yl16o/0jVZwjKBhvpW
-	 jv9mayc2oqj9Z81n1Qy5PiltQ8ebiB8QSnLJu3eIoC3xfD4sPXvCPvzwFu1m4OkGz6
-	 jqCdRxhARjCZQ==
+	b=ZTJcygxOY+12Su+UGXbu5CS9hFO0UoIc7KWgDCQ3QNXAecE9Mxj+ohn0hHkBOHAid
+	 K0yawvp5dzpGzF8huJXtfhXbxuHvzEfPlZvNt2qFiXzd97C6hLcg+l8kJPO1UI3Gu3
+	 mHg0O7erLF6IHYG+rx9tImIgXtF5LqOoROzKI+yQNtAZCSXWkslcwpf6rytiJPhwtt
+	 ils4Zvz17NKIqy7h6ifM7ANX9bSZPVyFDcrWiZi/EExKXX5GHXHV+sjrphvteHITaD
+	 vUqaybIWIRUkul+siM+m9iRRc4L1eJSkVFZrX6KHD77GwAY6DV0xoucHP44hs0T0VG
+	 yZUgvqp+23iKg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Orgad Shaneh <orgads@gmail.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+Cc: Arnd Bergmann <arnd@arndb.de>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-mips@vger.kernel.org,
+	Larry.Finger@lwfinger.net,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	b43-dev@lists.infradead.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] MIPS: OCTEON: cvmx-l2c: use the OCTEON II register model on all CN6XXX
-Date: Mon, 21 Dec 2026 11:55:21 -0500
-Message-ID: <20261221171316.1184659-406-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: b43legacy: work around stack frame size warning
+Date: Mon, 21 Dec 2026 11:55:22 -0500
+Message-ID: <20261221171316.1184659-407-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,446 +77,236 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Orgad Shaneh <orgads@gmail.com>
+From: Arnd Bergmann <arnd@arndb.de>
 
-[ Upstream commit 9a486d67423ea2f95d1f1b085a981f8c33c45452 ]
+[ Upstream commit f07554557ff2dacb36e05343e54a3323d0e010e6 ]
 
-The L2 helpers pick between the OCTEON II and the CN3XXX/CN5XXX
-register model with OCTEON_IS_MODEL(OCTEON_CN63XX), which matches the
-CN63XX only. Every other OCTEON II part - CN66XX, CN68XX, CN61XX -
-takes the CN3XXX/CN5XXX branch and touches registers that do not exist
-on it: L2C_DBG, L2C_LCKBASE, L2C_LCKOFF and L2C_SPAR4 instead of the
-LCKL2 cache operation, the L2C_WPAR_{PPX,IOBX} way-partitioning
-registers and L2C_TADX_TAG.
+I came across a rare warning in the b43legacy driver while building
+randconfig kernels using clang-21.1.8, with KASAN enabled:
 
-On a CN6635 board cvmx_l2c_lock_line(), called from prom_init() under
-CONFIG_CAVIUM_OCTEON_LOCK_L2 to lock the TLB refill and exception
-vectors, therefore went through L2C_DBG/L2C_LCKBASE. Whatever those
-writes hit inside the L2 controller left it silently dropping stores to
-DRAM above 512 MB: a probe that wrote 0x20400000, 0x40000000,
-0x80000000 and 0xe0000000 in prom_init read its values back before the
-lock block and the old contents right after it, on CCA 0, 2 and 3
-alike, while writes below 256 MB and every u-boot "mw" stuck. Since the
-cvmx bootmem free list keeps its nodes inside the free blocks
-themselves, the kernel's first split above 0x20000000 was lost, the
-walk of the free list stopped there, and the board came up with 248 MB
-of its 8 GB.
+drivers/net/wireless/broadcom/b43legacy/main.c:3250:12: error: stack frame size (1392) exceeds limit (1280) in 'b43legacy_wireless_core_init' [-Werror,-Wframe-larger-than]
+ 3250 | static int b43legacy_wireless_core_init(struct b43legacy_wldev *dev)
+      |            ^
 
-Match the whole CN6XXX family, which is what these register accesses
-are keyed to. The CN63XX keeps exactly the same path.
+There are no actual large variables on the stack here, just excessive
+spills, and the code looks fine otherwise, so this is really an
+optimization quirk in the compiler. Marking the prepare_phy_data_for_init()
+function as noinline completely avoids the issue, with no function in
+this file using more than 200 bytes of stack space, same as without KASAN.
 
-The geometry helpers in this file need the same treatment but not the
-same condition; they are handled in the next patch.
-
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Orgad Shaneh <orgads@gmail.com>
-Signed-off-by: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Link: https://pastebin.com/raw/KpV124Ep # .config
+Link: https://pastebin.com/CxWfsBN0 # assembler output, truncated
+Signed-off-by: Arnd Bergmann <arnd@arndb.de>
+Link: https://patch.msgid.link/20260925130749.4191347-1-arnd@kernel.org
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `9a486d67423e` to the checked-out **v7.3.6** tree. On a CN6635,
-the author traced silent loss of high-memory writes to the L2-locking
-block in early boot. The board exposed **248 MB of its 8 GB**. The local
-kernel contains the exact affected code. In a test using the local
-`cvmx_l2c_lock_line()` body, the patch eliminated all five writes to the
-legacy debug and lock registers on CN66XX and issued `LCKL2` instead.
-The patched object also cross-compiled with the OCTEON defconfig.
-[Original hardware report](https://lore.kernel.org/linux-
-mips/20260915071306.15006-1-orgads@gmail.com/)
+**Answer: YES.** This is a build fix for 7.3.6. It applies cleanly,
+changes no runtime behaviour, and fixes a `-Wframe-larger-than` build
+error with clang-21 and KASAN. Main limitation: the error needs an
+uncommon randconfig, so the benefit is small, but the risk is close to
+zero.
 
-There are two limits to that conclusion. The companion commit
-`2d1d4f443975` corrects CN66XX cache geometry, which the kernel needs to
-verify which way was locked. CN68XX also has a four-section cache for
-which the candidate’s index and tag lookup remain incorrect. Neither
-limitation requires the boot path to keep issuing the legacy register
-writes. [CN66XX geometry follow-up](https://lore.kernel.org/linux-
-mips/20260915071306.15006-2-orgads@gmail.com/) · [Cavium SDK index and
-section selection](https://github.com/HighW4y2H3ll/OCTEON-
-im8724-SDK/blob/master/executive/cvmx-l2c.c#L957-L1045)
+## Phase 1: Commit message
 
-### Phase 1 — Commit message
+**Step 1.1 (subject)**
+- Subsystem: `wifi: b43legacy:`
+- Verb: "work around"
+- Claimed intent: avoid a clang-21/KASAN stack frame size error in
+  `b43legacy_wireless_core_init()`.
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `MIPS: OCTEON: cvmx-l2c`. Action `use`. Select the
-OCTEON II L2 register model across the CN6XXX family. |
-| 1.2 | Complete trailers are `Assisted-by: Claude:claude-opus-5`,
-`Signed-off-by: Orgad Shaneh <orgads@gmail.com>`, and `Signed-off-by:
-Thomas Bogendoerfer <tsbogend@alpha.franken.de>`. There are no other
-trailers. Shaneh supplied the board observations in the body. |
-| 1.3 | On CN6635, high-memory probes read back the written values
-before the lock block and stale values afterward, across three cache
-attributes. Low-memory writes and U-Boot writes succeeded. The author
-attributed the lost bootmem free-list split to those dropped stores. The
-exact internal controller effect and the kernel version used on the
-board were unspecified. |
-| 1.4 | The subject describes a model-selection change. The body
-identifies a concrete boot failure and the operation that triggers it. |
+**Step 1.2 (tags)**
+- Signed-off-by: Arnd Bergmann (author).
+- Signed-off-by: Johannes Berg (wireless maintainer, applied it).
+- Two pastebin `Link:` tags: the `.config` and the assembler output.
+- `Link:` to patch.msgid 20260925130749.4191347-1-arnd@kernel.org.
+- No Fixes:, Reported-by:, Reviewed-by:, Tested-by: or Cc: stable.
 
-### Phase 2 — Diff analysis
+**Step 1.3 (body)**
+- Symptom: `error: stack frame size (1392) exceeds limit (1280) in
+  'b43legacy_wireless_core_init' [-Werror,-Wframe-larger-than]`.
+- Seen with clang-21.1.8 and KASAN in a randconfig build.
+- Cause, per the author: no large stack variables; clang inlines the
+  helper and spills a lot of registers.
+- Effect of the fix, per the author: no function in the file uses more
+  than about 200 bytes of stack.
 
-**2.1 Record:** One file, `arch/mips/cavium-
-octeon/executive/cvmx-l2c.c`, with 11 lines added and 11 removed across
-nine functions. Every replacement changes `OCTEON_CN63XX` to
-`OCTEON_CN6XXX`. [Upstream diff](https://git.kernel.org/linus/9a486d6742
-3ea2f95d1f1b085a981f8c33c45452)
+**Step 1.4 (hidden fix?)** No runtime bug is hidden here. It is a plain
+build fix.
 
-**2.2 Record:** The changes below describe the newly matched processors.
+## Phase 2: Diff analysis
 
-| Function or functions | Before → after |
-|---|---|
-| `cvmx_l2c_get_core_way_partition`, `cvmx_l2c_set_core_way_partition` |
-Packed `SPAR0`–`SPAR3` fields → per-core `WPAR_PPX`. The setter also
-permits an all-ways mask under the existing OCTEON II rule. |
-| `cvmx_l2c_get_hw_way_partition`, `cvmx_l2c_set_hw_way_partition` |
-`SPAR4` → `WPAR_IOBX(0)`. The setter makes the corresponding all-ways-
-mask change. |
-| `cvmx_l2c_lock_line` | Legacy debug-register writes and a fault-in
-load → physical-address `LCKL2`, followed by an indexed tag check. This
-is the change reached by the reported boot failure. |
-| `cvmx_l2c_unlock_line` | On a matching tag, indexed `flush_line` →
-physical-address `WBIL2`. |
-| `cvmx_l2c_get_tag` | Legacy debug-mode tag read → `LTGL2I`,
-synchronization, and a read of `TADX_TAG(0)`. |
-| `cvmx_l2c_address_to_index` | When index aliasing is enabled, the
-legacy index calculation → the calculation previously used for CN63XX. |
-| `cvmx_l2c_flush_line` | Debug-register flush → indexed `WBIL2I`. |
+- **Step 2.1:** one file, +2/−1. Only the declaration of
+  `prepare_phy_data_for_init()` in `main.c` changes. A single-line
+  surgical change.
+- **Step 2.2:** `static void` becomes `static noinline_for_stack void`.
+  The function body is identical. The only effect is that the compiler
+  can no longer inline it into `b43legacy_wireless_core_init()`.
+- **Step 2.3:** build fix (an error under `CONFIG_WERROR`, otherwise a
+  warning). The 1280 limit is the `FRAME_WARN` default for `!64BIT`, so
+  with default settings this hits 32-bit builds only.
+- **Step 2.4:** obviously correct. `noinline_for_stack` is the usual
+  annotation for this. The function runs once per core init and is not
+  hot, so an extra call costs nothing measurable. Regression risk is
+  essentially zero.
 
-**2.3 Record:** This is a hardware register-selection bug. The local
-model header distinguishes the CN63XX model from the CN6XXX family. A
-CN6635 consequently enters the branch that writes `L2C_DBG`,
-`L2C_LCKOFF`, and `L2C_LCKBASE`. [Local lock
-implementation](/home/sasha/linux-cve/arch/mips/cavium-
-octeon/executive/cvmx-l2c.c:314) · [Model predicate](/home/sasha/linux-
-cve/arch/mips/include/asm/octeon/octeon-model.h:351)
+## Phase 3: Git history
 
-**2.4 Record:** The fix reuses existing cache instructions and register
-definitions. The main correctness caveat is CN68XX. With aliasing
-enabled at address `0x1000`, the local pre-patch expression gives index
-32, the candidate gives 33, and Cavium’s SDK gives **37 and tag section
-1**. The candidate reads section 0. This establishes a remaining lookup
-defect on a model whose old calculation was also wrong. [SDK
-implementation](https://github.com/HighW4y2H3ll/OCTEON-
-im8724-SDK/blob/master/executive/cvmx-l2c.c#L957-L1045)
+- **Step 3.1:** blame shows `prepare_phy_data_for_init()` dates from
+  75388acd0cd827 (Larry Finger, 2007). The code exists in this tree
+  unchanged.
+- **Step 3.2:** no Fixes: tag. The trigger is compiler behaviour
+  (clang-21), not a kernel commit.
+- **Step 3.3:** recent changes to the file in this tree are treewide
+  `kmalloc_obj` conversions and mac80211 API changes. None touch this
+  function. The fix is standalone.
+- **Step 3.4:** Arnd Bergmann routinely sends compiler warning and build
+  fixes. Sibling fixes of the same kind under `drivers/net/wireless`:
+  - 0e7facea6da2b "wifi: iwlegacy: work around excessive stack usage on
+    clang/kasan"
+  - 2baacfe833460 "wifi: rtlwifi: avoid stack size warning for
+    _read_eeprom_info"
+- **Step 3.5:** no prerequisites. `noinline_for_stack` already exists in
+  this tree and is used, for example, in `brcmfmac/pcie.c:1684`.
 
-### Phase 3 — Git history
+## Phase 4: Mailing list
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame and the introducing diff trace all 11 predicates to
-`b8db85b5b5c2`, David Daney’s CN63XX L2 update. One line last changed in
-whitespace cleanup `7034228792cc`. The predicates first shipped in
-v2.6.37. Named detection for CN61XX, CN66XX, and CN68XX followed in
-`751c9f684963`, first shipped in v3.3. These dates establish code
-history. The first failing board boot is unknown. |
-| 3.2 | No `Fixes:` trailer to follow. The blame-derived introducing
-commit is an ancestor of local `HEAD`. |
-| 3.3 | Local file history shows a warning fix, whitespace and bitfield
-changes, a static spinlock change, and documentation cleanup. The last
-local file change was in 2021. Upstream, the next change to this file is
-the CN66XX geometry correction. |
-| 3.4 | Shaneh has other OCTEON and MIPS fixes in the path-limited
-history. `MAINTAINERS` lists Bogendoerfer as MIPS maintainer. He
-committed the patch and replied to its submission. |
-| 3.5 | All symbols and both register-access implementations exist
-locally. The geometry follow-up is needed for correct CN66XX set counts,
-way counts, and lock verification. The physical-address `LCKL2`
-operation and the removal of legacy writes work independently of that
-follow-up. |
+- **Step 4.1:** `b4 dig` found the submission at
+  https://patch.msgid.link/20260925130749.4191347-1-arnd@kernel.org.
+  Only v1 exists, so the applied version is the only version. The thread
+  (fetched with lei) has no replies: no review comments, no NAKs, no
+  stable nomination.
+- **Step 4.2:** recipients included linux-wireless, b43-dev,
+  llvm@lists.linux.dev, Nathan Chancellor, Nick Desaulniers, Bill
+  Wendling, Justin Stitt and Kees Cook. Johannes Berg applied it.
+- **Step 4.3:** no bug report. Arnd found it in his own randconfig
+  builds.
+- **Step 4.4:** single patch, not part of a series.
+- **Step 4.5:** no stable discussion found in the thread.
 
-### Phase 4 — Mailing-list and external evidence
+## Phase 5: Code semantics
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the original by patch ID. `-a` found v1, patch
-1/5, dated September 15, 2026. The retrieved thread contained five
-patches and five maintainer replies. Bogendoerfer confirmed application
-to `mips-next` on September 26. The thread contained no objection,
-revision request, or stable nomination. [Original
-submission](https://lore.kernel.org/linux-
-mips/20260915071306.15006-1-orgads@gmail.com/) · [Maintainer
-reply](https://lists.openwall.net/linux-kernel/2026/09/26/532) |
-| 4.2 | `b4 dig -w` identified Shaneh, Bogendoerfer, `linux-
-mips@vger.kernel.org`, and `linux-kernel@vger.kernel.org`. The
-maintainer’s reply establishes acceptance. It supplies no independent
-hardware-test result. |
-| 4.3 | The submission itself is the bug report. It documents one CN6635
-board, the before-and-after store probes, and the memory shortfall. The
-archive search returned the same thread. No separate reporter or
-affected-user count was verified. |
-| 4.4 | Patch 2 fixes CN66XX geometry. Patch 3 fixes the boot-time fuse
-check that decides whether to attempt locking. Patches 4 and 5 concern
-packet-I/O arbitration and a prefetch erratum. None supplies an API
-needed by patch 1. [Geometry patch](https://lore.kernel.org/linux-
-mips/20260915071306.15006-2-orgads@gmail.com/) · [Boot fuse
-patch](https://lore.kernel.org/linux-
-mips/20260915071306.15006-3-orgads@gmail.com/) |
-| 4.5 | Targeted stable-archive searches for the subject and for `CN6635
-bootmem` returned no matches. Broader archive requests encountered
-access errors, so an exhaustive absence of stable discussion is
-unverified. |
+- **Step 5.1:** one function annotated, `prepare_phy_data_for_init()`.
+- **Step 5.2:** its only caller is `b43legacy_wireless_core_init()`
+  (main.c:3286). That function is called from main.c lines 2620, 3464,
+  3575 and 3951 (core init, start, restart and resume paths).
+- **Step 5.3:** the helper only fills fields of `dev->phy` with default
+  values and calls the `b43legacy_default_*` helpers.
+- **Step 5.4:** runtime reachability is irrelevant here. The problem is
+  at compile time.
+- **Step 5.5:** the same clang/KASAN stack-usage workaround pattern has
+  been applied to other wireless drivers (the iwlegacy and rtlwifi
+  commits above).
 
-### Phase 5 — Code semantics and reachability
+## Phase 6: Local tree
 
-| Step | Record: |
-|---|---|
-| 5.1 | The nine modified functions are listed in Phase 2.2. |
-| 5.2 | `lock_mem_region` calls `lock_line`. `unlock_mem_region` calls
-`unlock_line`. Both line helpers call `address_to_index`. `unlock_line`
-and the deprecated `cvmx_get_l2c_tag` wrapper call `get_tag`. The legacy
-unlock and full-cache flush branches call `flush_line`. The source
-search found no in-tree caller of the four way-partition helpers. |
-| 5.3 | The important operations are CSR reads and writes, physical-
-address cache locking, indexed tag loads, synchronization, and
-writeback/invalidation. Set bits determine the index and tag shifts.
-Associativity bounds the tag search. `prom_init()` ignores the region-
-lock return value. |
-| 5.4 | The verified path is `start_kernel → setup_arch → prom_init →
-cvmx_l2c_lock_mem_region → cvmx_l2c_lock_line`. Later,
-`plat_mem_setup()` obtains memory from `cvmx_bootmem_phy_alloc()`. That
-allocator writes the next pointer and size into newly split free blocks.
-The reported path runs before userspace. [Boot-time lock
-calls](/home/sasha/linux-cve/arch/mips/cavium-octeon/setup.c:803) ·
-[Bootmem split](/home/sasha/linux-cve/arch/mips/cavium-
-octeon/executive/cvmx-bootmem.c:364) |
-| 5.5 | The local full-cache flush already uses `CN6XXX` for `WBIL2I`.
-The local index helper already uses `CN6XXX` to select `L2C_CTL`. These
-sibling cases support the family-wide register distinction. The SDK
-documents the finer CN68XX distinction for index and tag lookup. |
+- **Step 6.1:** the tree is v7.3.6, and the affected code is present at
+  main.c:3210.
+- **Step 6.2:** `git apply --check` of the upstream diff succeeds, so it
+  applies cleanly.
+- **Step 6.3:** no other workaround for this warning is in the tree.
 
-### Phase 6 — Applicability to this checkout
+## Phase 7: Subsystem
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned `v7.3.6` at `1a0388846138`. The
-Makefile agrees. The local file and the candidate’s parent have the
-identical blob `33b303691bc2`. All affected predicates are present. |
-| 6.2 | `git apply --check` passed without adjustment. Applying the
-candidate to a temporary copy produced the exact upstream result blob
-`535efed7b1a2`. The resulting L2 object built for MIPS64 with
-`cavium_octeon_defconfig`. The geometry follow-up also passed a dry run
-after the candidate. |
-| 6.3 | Local path history, ancestry checks, and direct source
-inspection found no equivalent register correction or CN66XX geometry
-correction in this tree. |
+- **Step 7.1:** a legacy Broadcom wireless driver. Peripheral.
+- **Step 7.2:** low activity. The file only receives treewide changes.
 
-### Phase 7 — Subsystem context
+## Phase 8: Impact and risk
 
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL by reach:** MIPS Cavium OCTEON platform code. Its
-boot-time role is critical on the affected board because the subsequent
-memory-discovery path depends on reliable DRAM writes. |
-| 7.2 | The platform directory has 2026 changes, including USB and
-SWIOTLB fixes. The affected L2 helper file has seen little recent churn
-in this checkout. |
+- **Step 8.1:** affects people building `CONFIG_B43LEGACY` on 32-bit
+  with clang-21+ and KASAN. That mainly means randconfig and CI
+  builders.
+- **Step 8.2:** a build-time trigger only. It becomes a hard failure
+  under `CONFIG_WERROR`, which defaults on with `COMPILE_TEST`, or with
+  `W=e`.
+- **Step 8.3:** the build fails. Severity MEDIUM for affected builders;
+  there is no runtime impact.
+- **Step 8.4:** benefit is low to moderate: a build fix for a supported
+  compiler. Risk is close to zero: one annotation, no logic change. The
+  trade is favourable.
 
-### Phase 8 — Impact and risk
+## Phase 9: Synthesis
 
-| Step | Record: |
-|---|---|
-| 8.1 | Platform- and configuration-specific. The newly matched named
-models are CN61XX, CN66XX, and CN68XX. The demonstrated memory failure
-is on CN6635. |
-| 8.2 | The trigger is a normal boot that enters the L2-lock block with
-a region selected for locking. The OCTEON Kconfig defaults enable L2
-locking and the TLB and exception-vector options. The local fuse check
-can skip the block. The verified trigger requires neither a timing race
-nor an unprivileged syscall. [OCTEON Kconfig](/home/sasha/linux-
-cve/arch/mips/cavium-octeon/Kconfig:30) |
-| 8.3 | **CRITICAL on the reported board.** Stores silently failed to
-persist in high DRAM, bootmem metadata was lost, and the kernel
-discovered only 248 MB. The report documents a degraded boot. |
-| 8.4 | **High benefit, low integration risk, residual hardware-
-correctness risk.** The patch removes the demonstrated bad writes,
-applies exactly, and builds. The geometry and CN68XX lookup limitations
-constrain what can be promised about lock verification. |
+**Evidence for**
+- A real build failure with a current, supported clang under `-Werror`.
+- Falls in the build-fix exception category.
+- A one-token, obviously correct change from an expert in this kind of
+  fix, applied by the subsystem maintainer.
+- Applies cleanly to 7.3.6.
 
-### Phase 9 — Stable rules and decision
+**Evidence against**
+- Only shows up in an uncommon config (32-bit, clang-21, KASAN).
+- Nobody else reviewed it.
 
-**9.1 Record:** The evidence for backporting is the board-level failure,
-the default-enabled boot path, exact local applicability, and the
-verified elimination of invalid register writes. The evidence against
-treating the candidate as a complete L2 correction is the missing CN66XX
-geometry and the concrete CN68XX index mismatch. An isolated post-patch
-boot showing all 8 GB and physical testing on CN61XX or CN68XX remain
-unverified.
+**Unresolved:** whether the sibling iwlegacy and rtlwifi workarounds
+were taken into stable. Not verified, and not relied on for the verdict.
 
-**9.2 Record:**
+**Step 9.2: stable rules checklist**
 
-| Stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS for the reported register-write
-fix.** The hardware report isolates the failing block, the routing test
-confirms the correction, and the target object builds. Family-wide tag
-lookup has the limitation documented above. |
-| Fixes a real user-visible bug | **PASS.** One board lost access to
-most of its installed RAM. |
-| Important issue | **PASS.** Silent loss of DRAM writes affected boot
-allocator metadata. |
-| Small and contained | **PASS.** Eleven predicate replacements in one
-architecture-specific file. |
-| No new features or APIs | **PASS.** Existing helpers, registers, and
-cache instructions are reused. |
-| Applies to the local tree | **PASS.** Exact preimage, clean
-application, matching result blob, and successful cross-build. |
+| # | Rule | Result |
+|---|------|--------|
+| 1 | Obviously correct | PASS: annotation only, function body unchanged
+|
+| 2 | Fixes a real bug | PASS: a real `-Werror` build failure |
+| 3 | Important issue | PASS under the build-fix category; no runtime
+severity |
+| 4 | Small and contained | PASS: 2+/1− |
+| 5 | No new features or APIs | PASS |
+| 6 | Applies to this tree | PASS: clean apply |
 
-**9.3 Record:** Hardware-specific correctness fix for an existing
-platform. It qualifies on the demonstrated bug and its impact.
+**Step 9.3 (exception category):** build fix.
 
-**9.4 Record:** Include the register-model correction in v7.3.6.
-Carrying `2d1d4f443975` alongside it addresses the separate CN66XX
-geometry defect. The candidate has independent value because it stops
-the damaging writes even before the geometry correction.
+**Step 9.4 (decision):** YES, for the reasons above.
 
-### Verification
+## Verification
 
-- **Phase 1:** Matched the supplied subject and diff to `9a486d67423e`
-  on `origin/master`. Read the complete message with `git show` and
-  parsed its three trailers with `git interpret-trailers`.
-- **Phase 2:** Checked `--numstat`, each changed predicate, the
-  surrounding function bodies, model definitions, CSR definitions, and
-  cache-instruction macros. Compared the index and tag calculations with
-  Cavium’s SDK. An executable comparison reproduced candidate index 33
-  versus SDK index 37 and section 1.
-- **Phase 3:** Blamed all 11 lines, inspected the introducing and
-  whitespace commits, and checked release-tag ancestry. Read file,
-  function-name, and author history with path limits. Inspected the
-  companion commits and the MIPS maintainer entry.
-- **Phase 4:** Ran `b4 dig` with the commit, `-a`, `-w`, and `-m`. Read
-  the saved thread and the maintainer replies. Direct web retrieval and
-  some broader archive queries failed. The original thread was recovered
-  through `b4`, and the targeted stable-list queries returned no
-  matches.
-- **Phase 5:** Semcode was unavailable. Searched source and headers for
-  callers, including the deprecated wrapper. Traced boot ordering,
-  ignored lock returns, free-block metadata writes, and the memory-
-  registration loop.
-- **Phase 6:** Checked the version, ancestry, preimage and result blobs,
-  clean application, whitespace, and companion dry run. The first
-  temporary build lacked a syscall table, and Clang’s integrated
-  assembler rejected the defconfig’s erratum flag. Restoring the table
-  and using Clang 22 with GNU MIPS binutils produced the patched MIPS64
-  object with the original defconfig.
-- **Phase 7:** Checked platform Kbuild inclusion, `MAINTAINERS`, and the
-  latest 20 path-limited platform history entries. [MIPS maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:18207)
-- **Phase 8:** Ran the original and patched lock routine against nine
-  representative processor IDs with mocked register and cache
-  operations. CN61XX, CN66XX, and CN68XX each changed from five legacy
-  writes to zero and issued one `LCKL2`. Both tested CN63XX revisions
-  retained their original routing. This test verifies dispatch. The DRAM
-  observations come from the author’s board.
-- **Phase 9:** Compared the results with the local stable rules. No
-  full-kernel boot, isolated post-patch RAM measurement, or independent
-  physical-board test was performed. [Local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:7)
+- [Phase 1] Read the commit with `git show` on f07554557ff2d. Confirmed
+  the tags listed above and no Fixes:, Reported-by: or Cc: stable.
+- [Phase 2] Diff: annotation change only, function body untouched.
+- [Phase 2] `lib/Kconfig.debug`: `FRAME_WARN` defaults to 1280 for
+  `!64BIT` and 2048 for 64BIT. `init/Kconfig`: `WERROR` defaults to
+  `COMPILE_TEST`.
+- [Phase 3] `git blame` on main.c:3210-3215: the code is from
+  75388acd0cd827 (2007).
+- [Phase 3] `git log` on main.c: no related changes in 7.3.6. `git
+  describe --contains` places the upstream commit at next-20260928.
+- [Phase 3] `git grep noinline_for_stack`: the macro exists and is used
+  in `brcmfmac/pcie.c`.
+- [Phase 4] `b4 dig -a`: only v1. `b4 dig -w`: recipients as listed. lei
+  fetch of the thread: no replies.
+- [Phase 5] grep of main.c: one caller of the helper (line 3286);
+  `b43legacy_wireless_core_init()` called at lines 2620, 3464, 3575 and
+  3951.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` of the
+  upstream diff succeeds.
+- UNVERIFIED: the stack size numbers (1392 bytes, about 200 bytes after
+  the fix). I did not reproduce the build; they come from the commit
+  message.
+- UNVERIFIED: whether the sibling iwlegacy and rtlwifi workarounds went
+  to stable.
 
 **YES**
 
- arch/mips/cavium-octeon/executive/cvmx-l2c.c | 22 ++++++++++----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+ drivers/net/wireless/broadcom/b43legacy/main.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/arch/mips/cavium-octeon/executive/cvmx-l2c.c b/arch/mips/cavium-octeon/executive/cvmx-l2c.c
-index d7ce276e6fbc9..373907e1e6686 100644
---- a/arch/mips/cavium-octeon/executive/cvmx-l2c.c
-+++ b/arch/mips/cavium-octeon/executive/cvmx-l2c.c
-@@ -54,7 +54,7 @@ int cvmx_l2c_get_core_way_partition(uint32_t core)
- 	if (core >= cvmx_octeon_num_cores())
- 		return -1;
+diff --git a/drivers/net/wireless/broadcom/b43legacy/main.c b/drivers/net/wireless/broadcom/b43legacy/main.c
+index 6b3e0b2bbca7d..dfff3710dea3d 100644
+--- a/drivers/net/wireless/broadcom/b43legacy/main.c
++++ b/drivers/net/wireless/broadcom/b43legacy/main.c
+@@ -3207,7 +3207,8 @@ static void b43legacy_wireless_core_exit(struct b43legacy_wldev *dev)
+ 	ssb_bus_may_powerdown(dev->dev->bus);
+ }
  
--	if (OCTEON_IS_MODEL(OCTEON_CN63XX))
-+	if (OCTEON_IS_MODEL(OCTEON_CN6XXX))
- 		return cvmx_read_csr(CVMX_L2C_WPAR_PPX(core)) & 0xffff;
- 
- 	/*
-@@ -91,14 +91,14 @@ int cvmx_l2c_set_core_way_partition(uint32_t core, uint32_t mask)
- 	mask &= valid_mask;
- 
- 	/* A UMSK setting which blocks all L2C Ways is an error on some chips */
--	if (mask == valid_mask && !OCTEON_IS_MODEL(OCTEON_CN63XX))
-+	if (mask == valid_mask && !OCTEON_IS_MODEL(OCTEON_CN6XXX))
- 		return -1;
- 
- 	/* Validate the core number */
- 	if (core >= cvmx_octeon_num_cores())
- 		return -1;
- 
--	if (OCTEON_IS_MODEL(OCTEON_CN63XX)) {
-+	if (OCTEON_IS_MODEL(OCTEON_CN6XXX)) {
- 		cvmx_write_csr(CVMX_L2C_WPAR_PPX(core), mask);
- 		return 0;
- 	}
-@@ -147,10 +147,10 @@ int cvmx_l2c_set_hw_way_partition(uint32_t mask)
- 	mask &= valid_mask;
- 
- 	/* A UMSK setting which blocks all L2C Ways is an error on some chips */
--	if (mask == valid_mask	&& !OCTEON_IS_MODEL(OCTEON_CN63XX))
-+	if (mask == valid_mask	&& !OCTEON_IS_MODEL(OCTEON_CN6XXX))
- 		return -1;
- 
--	if (OCTEON_IS_MODEL(OCTEON_CN63XX))
-+	if (OCTEON_IS_MODEL(OCTEON_CN6XXX))
- 		cvmx_write_csr(CVMX_L2C_WPAR_IOBX(0), mask);
- 	else
- 		cvmx_write_csr(CVMX_L2C_SPAR4,
-@@ -160,7 +160,7 @@ int cvmx_l2c_set_hw_way_partition(uint32_t mask)
- 
- int cvmx_l2c_get_hw_way_partition(void)
+-static void prepare_phy_data_for_init(struct b43legacy_wldev *dev)
++static noinline_for_stack void
++prepare_phy_data_for_init(struct b43legacy_wldev *dev)
  {
--	if (OCTEON_IS_MODEL(OCTEON_CN63XX))
-+	if (OCTEON_IS_MODEL(OCTEON_CN6XXX))
- 		return cvmx_read_csr(CVMX_L2C_WPAR_IOBX(0)) & 0xffff;
- 	else
- 		return cvmx_read_csr(CVMX_L2C_SPAR4) & (0xFF);
-@@ -313,7 +313,7 @@ static void fault_in(uint64_t addr, int len)
- 
- int cvmx_l2c_lock_line(uint64_t addr)
- {
--	if (OCTEON_IS_MODEL(OCTEON_CN63XX)) {
-+	if (OCTEON_IS_MODEL(OCTEON_CN6XXX)) {
- 		int shift = CVMX_L2C_TAG_ADDR_ALIAS_SHIFT;
- 		uint64_t assoc = cvmx_l2c_get_num_assoc();
- 		uint64_t tag = addr >> shift;
-@@ -460,7 +460,7 @@ void cvmx_l2c_flush(void)
- int cvmx_l2c_unlock_line(uint64_t address)
- {
- 
--	if (OCTEON_IS_MODEL(OCTEON_CN63XX)) {
-+	if (OCTEON_IS_MODEL(OCTEON_CN6XXX)) {
- 		int assoc;
- 		union cvmx_l2c_tag tag;
- 		uint32_t tag_addr;
-@@ -661,7 +661,7 @@ union cvmx_l2c_tag cvmx_l2c_get_tag(uint32_t association, uint32_t index)
- 			     (int)index, cvmx_l2c_get_num_sets());
- 		return tag;
- 	}
--	if (OCTEON_IS_MODEL(OCTEON_CN63XX)) {
-+	if (OCTEON_IS_MODEL(OCTEON_CN6XXX)) {
- 		union cvmx_l2c_tadx_tag l2c_tadx_tag;
- 		uint64_t address = CVMX_ADD_SEG(CVMX_MIPS_SPACE_XKPHYS,
- 						(association << CVMX_L2C_TAG_ADDR_ALIAS_SHIFT) |
-@@ -745,7 +745,7 @@ uint32_t cvmx_l2c_address_to_index(uint64_t addr)
- 	}
- 
- 	if (indxalias) {
--		if (OCTEON_IS_MODEL(OCTEON_CN63XX)) {
-+		if (OCTEON_IS_MODEL(OCTEON_CN6XXX)) {
- 			uint32_t a_14_12 = (idx / (CVMX_L2C_MEMBANK_SELECT_SIZE/(1<<CVMX_L2C_IDX_ADDR_SHIFT))) & 0x7;
- 
- 			idx ^= idx / cvmx_l2c_get_num_sets();
-@@ -881,7 +881,7 @@ void cvmx_l2c_flush_line(uint32_t assoc, uint32_t index)
- 		return;
- 	}
- 
--	if (OCTEON_IS_MODEL(OCTEON_CN63XX)) {
-+	if (OCTEON_IS_MODEL(OCTEON_CN6XXX)) {
- 		uint64_t address;
- 		/* Create the address based on index and association.
- 		 * Bits<20:17> select the way of the cache block involved in
+ 	struct b43legacy_phy *phy = &dev->phy;
+ 	int i;
 -- 
 2.53.0
 
