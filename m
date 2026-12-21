@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869870;
-	b=gxiF0dC2HKWNWHxC+BfuXJhNUavgXX6JYcNRp7YmxLkeMjeymvHjOdyu+W5DCs4kcFuF
-	 gv4Nnxo55GXkorNXmxBpK08wodyJ297R+lHcAlCGi+a5QvEah+1D3XmUkBiFZwcIAVg6y
-	 bACk2tcABbXfVyWG2NL7Wfph9GaLCM6c6Y+fhc9CIwG2ttNrCYR8KfZJZFO1QacbiPzXh
-	 tbY6flDZ4FnMcNoFlKxmll7eLwTmvYKv/8WbvlsnvA2Do9XVuGCalfmejSOEsj6RlUOIz
-	 uyQcQl9051785i5/gIb2evEt3nR4AwkctvE9EpJ4Ezx+ouQtfTgbvquWCSubbKGuuaQ==
+	t=1797869872;
+	b=qoGZffud9YDByH4z/dVK32XkQtQN+tXt1CD6sNIEBMLd2/6y07xUXGqIlEu5ul+sTIo7
+	 PLpHeCZwR4aLAQzunKHQtRLQrsIMmuvgl5Pf2W5aKyH+/2gSQk7JX9dssL0g5CQO1XWY0
+	 K5kQa2FaLD46qm6xf32K3duJax/p++fDvFggbqCO1W7ZqENWbgPANKamSNE6yp9VMbeI+
+	 T5UzzjZ7QVdXB/LjSaS/nujFI+ckDAzsKcqLUfz29C51W9hTA0afBRVSR+6jGiT9QY+S8
+	 gXrAqcrYT08L/VpUvXDklzRVMYggzO+XQA0jK6uuQYkbkuN53x5g/jC2l4B1Xlc0ERQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869870;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869872;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1eVbzafcxXebyP/IjsTI4xDYjM95hi817Gk9isUkak4=;
-	b=l1QSHKU/lt8HOh1CCClbkecGy5lUDopM1TIvRUSRFaPSi7LLN71hHeaqJ/ajfcbnpnml
-	 0Nh1P/nENN1jTz4JhT+RyQTu/falDyUSFDX09rB/uEbiT3A1G37DLXF1tkBOg8BYOURuk
-	 oFEn5p5LwtEULJq8IXKINl6xUYQ52GL/4xAojM5w+RmQJ35JzJ/eusbiwjYb+JmbOXaHw
-	 HAyqXtwQFQDSDmjIFY+3Z4T3kobVDde3wkx80Ec84r+7BTjQJBTsG923rpcx1eWtQdxxb
-	 mUUdM7TSS16NXr5Vk2Y9cwBUCnrH0diZvBOAa6YoWYDx8rKcWZSAkhcEQPNboZL7HyA==
+	bh=euMgXsFUiB+5MUO1hl3fUX7vm2EKxBnyZtrnxYFkWiM=;
+	b=5cDq7UHjUWcgXicH98xdgeHmTS26hAGbAHxfyykeKCi2ufv7Qm5jt/fTavfLuhb1MQur
+	 ikXHhh3opfpHhhTlDnO+LPS+j34W2goLYeJuFPeS4Eoizkvp1BYdTRmObmDHYk+G57SoT
+	 4nnp4+zuuhDRZwk/Lm0p02077xu3Va/12mAcpO29osLZJjVuRhybu/mwQEY3IegMzqoSX
+	 Oyo2bCBBLFYqH2dT54ce8Te02DiXMLbJg6MdUrrM0DrD+v8/0INng6hYRMS+iSE24TXcq
+	 /o0dgtJM9A/WRQDEqtbMniau3hbjBJdEkYH1LOxD1UwKcfIfgoKrdBa9Yicl38h1idQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VgW5M4yt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xpfHlxxV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E361C606A31A;
-	Mon, 21 Dec 2026 16:17:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E1F1606A333;
+	Mon, 21 Dec 2026 16:17:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VgW5M4yt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 525921F000D9;
-	Mon, 21 Dec 2026 16:17:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xpfHlxxV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DACF51F000D9;
+	Mon, 21 Dec 2026 16:17:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869869;
-	bh=1eVbzafcxXebyP/IjsTI4xDYjM95hi817Gk9isUkak4=;
+	s=korg; t=1797869872;
+	bh=euMgXsFUiB+5MUO1hl3fUX7vm2EKxBnyZtrnxYFkWiM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VgW5M4ytqB1liltwXYwIyTL1++3hl+pbROWlCCOLsvbx53nO9e02lYqv7gtOnzk3l
-	 yp/bvA8eF1mUg7UGRQankk9KYbNF5oiISJe8NGhVCNyQ6wOJXw2wf95Qcz34WJZEDE
-	 W35dm+7F2BjRH/rPsIMvAw7MOyQlDwYQABGmOYU8=
+	b=xpfHlxxVuS4VEjUOvr2ukQFKCy9zoC+645ldBftMJMPBZiyvaZAM0ElWXNqRsTSbB
+	 SUj2R2Mxe1JIFiwLnA1rpyH7xOszsOi6iEhKtbIHoxqZfUznrMwRiw2HpwD7Ev9nvn
+	 xgq2PRcCDC2GV7YpUKExa18p4tytPR1dVQQQaB3g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dan Carpenter <dan@pereq.eu>,
+	Mark Brown <broonie@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
 	Marc Zyngier <maz@kernel.org>
-Subject: [PATCH 6.18 208/336] KVM: arm64: Fix fault reporting when the walk configuration is invalid
-Date: Mon, 21 Dec 2026 16:52:29 +0100
-Message-ID: <20261221155108.210638008@linuxfoundation.org>
+Subject: [PATCH 6.18 209/336] KVM: arm64: Handle trapped reads of SCTLR2_EL2
+Date: Mon, 21 Dec 2026 16:52:30 +0100
+Message-ID: <20261221155108.233729057@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -67,38 +68,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Marc Zyngier <maz@kernel.org>
+From: Mark Brown <broonie@kernel.org>
 
-commit 2382d7e472c1a354e7f893707850dbc351ad6350 upstream.
+commit bafb0d70cc7982aff58fb78c08a5c69bf767c812 upstream.
 
-In all cases where the parameters defining a walk are invalid, the
-reported fault is at level 0, and just 0. The start level is never used.
+A read of SCTLR2_EL2 from virtual EL2 can trap to the hypervisor for
+local emulation.  The descriptor for it uses access_vm_reg(), which
+is intended to handle writes trapped by HCR_EL2.TVM and calls BUG_ON()
+for a read.
 
-Fix the nonsense introduced by dabf9f73fed86 ("KVM: arm64: Report faults
-from S1 walk setup at the expected start level") and stick to 0.
+Use access_rw() for SCTLR2_EL2, as is done for SCTLR_EL2, which provides
+a straightforward read path.  For the write path this drops the use of
+kvm_toggle_cache() which checks if cache flushes or disabling of
+HCR_EL2.TVM are required.  The cache state is not managed in SCTLR2_EL2
+so a write to it cannot trigger a flush.  If the caches were already on
+we would delay disabling HCR_EL2.TVM.  Since SCTLR2_EL2 should only be
+present on systems with FEAT_S2FWB this should not occur, but in any
+case it would be a performance rather than correctness issue.
 
-Reported-by: Dan Carpenter <dan@pereq.eu>
-Link: https://lore.kernel.org/r/awk7z5-ZlzQDqfcz@stanley.mountain
-Fixes: dabf9f73fed86 ("KVM: arm64: Report faults from S1 walk setup at the expected start level")
-Signed-off-by: Marc Zyngier <maz@kernel.org>
+Fixes: 81fbef164766 ("KVM: arm64: Wire up SCTLR2_ELx sysreg descriptors")
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Cc: stable@vger.kernel.org
+Tested-by: Fuad Tabba <fuad.tabba@linux.dev>
+Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+Link: https://patch.msgid.link/20261128-kvm-arm64-sctlr2-read-v1-1-a72a88a86215@kernel.org
+Signed-off-by: Marc Zyngier <maz@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/arm64/kvm/at.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ arch/arm64/kvm/sys_regs.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/arch/arm64/kvm/at.c
-+++ b/arch/arm64/kvm/at.c
-@@ -347,8 +347,8 @@ addrsz:
- 	return -EFAULT;
- 
- transfault:
--	/* Translation Fault on start level */
--	fail_s1_walk(wr, ESR_ELx_FSC_FAULT_L(wi->sl), false);
-+	/* Translation Fault on level 0 */
-+	fail_s1_walk(wr, ESR_ELx_FSC_FAULT_L(0), false);
- 	return -EFAULT;
- }
- 
+--- a/arch/arm64/kvm/sys_regs.c
++++ b/arch/arm64/kvm/sys_regs.c
+@@ -3623,7 +3623,7 @@ static const struct sys_reg_desc sys_reg
+ 	EL2_REG_VNCR(VMPIDR_EL2, reset_unknown, 0),
+ 	EL2_REG(SCTLR_EL2, access_rw, reset_val, SCTLR_EL2_RES1),
+ 	EL2_REG(ACTLR_EL2, access_rw, reset_val, 0),
+-	EL2_REG_FILTERED(SCTLR2_EL2, access_vm_reg, reset_val, 0,
++	EL2_REG_FILTERED(SCTLR2_EL2, access_rw, reset_val, 0,
+ 			 sctlr2_el2_visibility),
+ 	EL2_REG_VNCR(HCR_EL2, reset_hcr, 0),
+ 	EL2_REG(MDCR_EL2, access_mdcr, reset_mdcr, 0),
 
 
