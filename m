@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875370;
-	b=st3rY2awUvMnu/OYHepP1ORkaA/qMr/mc2uVNRWm7ZwUKsjf/+ZF8NJU+BRzkfsQXcLS
-	 o4QQPEzj3906X4Ms0S8Zq7MMqdK6fHewnunM/B+rDMhhrGmQpQImydur0bimSRyre7Bpr
-	 J3CltMEJavWKjTOt6stjPnMcqBzpv+TvN9dSzkvOUf5y/kDrU1eQVLgDAHig6NRhDWaP2
-	 3DjOZM3RIm+9RQubJQYFgyvwB8XYn2lFrCK25DukA8xdLL787TMWxdsYgmkoJIQLEsi4F
-	 OtjFe1UOF50wiTYhHsRfZQYRsJRrCaSologu2fBLF+DgZ3rq2OxIpoT22RRup0DdZyQ==
+	t=1797875372;
+	b=te54EvgT+Mb/nqgH/pvbDZ04sAoFeRdWOKMEyLBo6c1txHZy5U5xzOCu/R4MAYD6Aw7t
+	 rLFSqPTrKWzqLwHRLag8WAbTUfyVsfoxxN2ngRRoYZLyNZVzf1cMjrZrG/1RBD4WSocpH
+	 FP4qQK084BN8bjY5+QAv/hyqlLJlK1Lt3150k4d4BfT36erv4m4ZjZ1tV7SSj6svdOMqk
+	 Nn/4K8pxryVv9BzgVp6HOZuSCzpslbNKeDSxs3VBBjHUBRxhs2wJVC4CNcbsmH1RHwxNA
+	 AbHeMjiaRzMqL7y8RrWNyp09EFBJkswc3f97Av42yDeEBGTJHihLXBB1yVSttMT+GYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875370;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875372;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=CiKFzpbWN76RVn0gu1IxOLY6FpH18TRH71zwioy7yO0=;
-	b=A72yUlwNFCKJ+L1TVVHtXULFivXQQtG76VH62mIQDf0gfO1s3NL6XewSAoz3CxqZQ6+i
-	 Wkneb/M5ZeM2E/1JiiX16eNHeQXfdehCDBFKuY8CAbEi8zfEy2ZTpoJ7WnnWP/xtqyxXH
-	 HdGSLMCsh2W7EM2RDpuTH8SYtVjg6PcjSkPB6rktKoF+0dmS/65XmX0emu31Y6o2hN9CJ
-	 2tbqJsPReK18OWyGMYx4WcrF9+3mFWESOjEOcZfapEoKoTH5sjaqBKz/ks2j63U8RWETJ
-	 2UE8iumvdSnopGGS8mz9KFkDzRKp3gDAcmvkX9iYzXw5c1QyBfMAFXbWqT7teOotIYg==
+	bh=r+D1qlnfdb6jG26BijPWm3cuhXUXsye8NsauH9uNT7I=;
+	b=onFSkJElK/3rMQlR33lLjVCHmJ9YpLRkqJwlt4FQj9hCfS2fxxrtM+3lX3CWBssCSUdj
+	 apJspgLKMam7gTD2VrPaWxW+QeptXdf7OjtTCWJpDAktwZ9imIAuFzdkgxfs2Kl1NYbXd
+	 3H3D/R9q1tHP/WackxgRzm3aXgH64+mlv/U7t0/QGib14RcizPjJYYismYePl1SKSYYSV
+	 R3ErgVpieSJjKlJE+uy1QMMYpHWqjE+EL35MmEIkiG69sfqF4RhUt0SlTV8k/AlcbH3FW
+	 wir+1e/s211KESHswrjaI/dPDA4OezS5jDy09dV1CZUvsY1qgAQRK2mTk2DUHcGbocQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c33s7YHR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRCfFpEa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB710608DA9E;
-	Mon, 21 Dec 2026 17:49:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65F05608DAA3;
+	Mon, 21 Dec 2026 17:49:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c33s7YHR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58FF31F000DA;
-	Mon, 21 Dec 2026 17:49:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRCfFpEa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31CF71F00AEB;
+	Mon, 21 Dec 2026 17:49:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875370;
-	bh=CiKFzpbWN76RVn0gu1IxOLY6FpH18TRH71zwioy7yO0=;
+	s=k20260515; t=1797875372;
+	bh=r+D1qlnfdb6jG26BijPWm3cuhXUXsye8NsauH9uNT7I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c33s7YHRCAf+c9SMnESJR/1UWQ3fWHoOMuPKRzs6aN5q2ZoGyv2/UWFzlBEzdLAKx
-	 Ew01f017v3bnCpyIKJCQFI79+wqPgQjiWMda0efsjTmoY+KUN1y6SLpgkx2AHpd29I
-	 fpGHjgMrsQnP1NhEeHzrT+YflrZm4NDbb7Il996SC4EaLhiLe4TvbWE/upPEYZqgE1
-	 FxvgwZzS1urJNsJX+F/k9osf00ELIwN+3KB8ki94EE/6k67wlX7K1VzcFpVE5yNPGP
-	 EXGAieZ8nzYEDu8wLAOFl6fheVMH5JiKxDpPr9dqJV0TwUXcxhWw+KE5QBMQ5OWCHp
-	 k3iGdqZ1wtAuQ==
+	b=HRCfFpEahnu5MOP3qgclGaZusxZBPI5gjq8d+hFbZ1R/xmy54t+pICQ3f4DYxfb7i
+	 JrKHDEWh5FzvFWjmP1+fKorVxPpDShTy9aE0m6lB9OH0r6j6/ViVuScBUANkAjcEVn
+	 Sk1P1qg9AOFij7pgqVgCrCiW5T1dn79rLfUiILwuMp9uoSnnDHyt4+MhfVZETe+OEV
+	 Le9MGyg0hcdvVP59Fe1MK3ONrFm33MjZONixzgcBr5/4qqiYfOSIrSQGkpsa5QEm7L
+	 xUN1X3zXTElSak8PukeHSyyBNVXcA1rsI6Blo7whKzSxsM/aimoSOb9NYa2c7jqE/+
+	 nHTlMEnCcYJig==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Linkui Xiao <xiaolinkui@kylinos.cn>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	yoshfuji@linux-ipv6.org,
-	dsahern@kernel.org,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
+	kishon@kernel.org,
+	linux-phy@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ipmr, ip6mr: annotate data-races in vif_seq_show()
-Date: Mon, 21 Dec 2026 12:08:19 -0500
-Message-ID: <20261221171316.1184659-1184-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] phy: core: Add missing kerneldoc colon in two locations
+Date: Mon, 21 Dec 2026 12:08:20 -0500
+Message-ID: <20261221171316.1184659-1185-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,335 +72,309 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Linkui Xiao <xiaolinkui@kylinos.cn>
+From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
 
-[ Upstream commit 0019aa65bbc6223b3c29f519c0c8e040b26ef97e ]
+[ Upstream commit fcce260fa4ba624dced020789d0a9a0cc1670062 ]
 
-ipmr_vif_seq_show() and ip6mr_vif_seq_show() read vif->bytes_in,
-vif->pkt_in, vif->bytes_out and vif->pkt_out with only rcu_read_lock()
-held: since commit b96ef16d2f83 ("ipmr: convert /proc handlers to
-rcu_read_lock()") both seq_start helpers are annotated __acquires(RCU)
-and no longer take mrt_lock.
+Correct missing colon after Return in kernel doc.
 
-Those counters are updated from softirq context and the writers already
-use WRITE_ONCE(): ipmr_prepare_xmit() and ip_mr_forward() on the IPv4
-side, ip6mr_prepare_xmit() and ip6_mr_forward() on the IPv6 side. The
-other lockless readers use READ_ONCE() as well - ipmr_ioctl(),
-ipmr_compat_ioctl(), ipmr_fill_vif(), ip6mr_ioctl() and
-ip6mr_compat_ioctl().
-
-The two vif_seq_show() helpers are the only remaining bare readers, so
-KCSAN flags them and the compiler is free to tear or reload the values
-while the /proc/net/ip_mr_vif and /proc/net/ip6_mr_vif lines are being
-formatted. Annotate them like the other readers; these are plain
-statistics, no locking is needed.
-
-Signed-off-by: Linkui Xiao <xiaolinkui@kylinos.cn>
-Link: https://patch.msgid.link/20260910093452.2070079-1-xiaolinkui@126.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Suggested-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Signed-off-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+Link: https://patch.msgid.link/20260918-b4-linux-next-25-03-13-dtsi-x1e80100-camss-v20-4-dc244e124e71@linaro.org
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `0019aa65bbc6` to the checked-out Linux 7.3.6 tree.** Both
-multicast-routing proc files read four live counters while forwarding
-can update them. The patch applies cleanly. In a strict-KCSAN build, I
-verified that it changes exactly four plain loads to marked loads in
-each formatter. The benefit is reliable sampling of individual
-statistics. I found no evidence of a forwarding failure, crash, or
-security impact.
+Backport `d1e85ed92b55` to the checked-out **Linux v7.3.6** tree. Its
+kernel-doc parser currently files three PHY return-value descriptions
+under **Description** and warns that each function lacks return
+documentation. I applied the candidate to a copy of the local source and
+verified that all three descriptions move under **Return** and all three
+warnings disappear. The patch applies cleanly and changes only comments.
 
 ## Phase 1 — Commit message
 
-- **1.1 Record:** The subsystem is IPv4 and IPv6 multicast routing
-  (`ipmr, ip6mr`). The action is *annotate*. The stated intent is to
-  mark concurrent reads in the two virtual-interface statistics
-  formatters.
-- **1.2 Record:** The committed trailers are `Signed-off-by: Linkui Xiao
-  <xiaolinkui@kylinos.cn>`, the `Link` to the original submission, and
-  `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The commit carries
-  no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
-  stable `Cc` trailer. [Original submission](https://patch.msgid.link/20
-  260910093452.2070079-1-xiaolinkui@126.com)
-- **1.3 Record:** The author reports that KCSAN flags bare reads of
-  `bytes_in`, `pkt_in`, `bytes_out`, and `pkt_out`. The explanation is
-  that the proc iterator holds RCU while forwarding updates the counters
-  with `WRITE_ONCE()`. The message identifies `b96ef16d2f83` as the RCU
-  conversion. It supplies no kernel version, trace, observed bad counter
-  value, or reproduction procedure.
-- **1.4 Record:** This is a correctness fix despite the verb *annotate*.
-  `READ_ONCE()` constrains the compiler’s access to each counter and
-  changes how KCSAN instruments that access. Both effects are verifiable
-  independently of the author’s report.
+- **1.1 Record:** The subsystem is `phy: core`, the verb is “Add,” and
+  the intent is to supply missing kernel-doc colons. The subject says
+  two locations. The diff changes three.
+- **1.2 Record:** The complete trailers are `Suggested-by` Manivannan
+  Sadhasivam `<manivannan.sadhasivam@oss.qualcomm.com>`, `Signed-off-by`
+  Bryan O'Donoghue `<bryan.odonoghue@linaro.org>`, `Reviewed-by`
+  Manivannan Sadhasivam `<manivannan.sadhasivam@oss.qualcomm.com>`,
+  `Reviewed-by` Neil Armstrong `<neil.armstrong@linaro.org>`, `Link` to
+  the original submission, and `Signed-off-by` Vinod Koul
+  `<vkoul@kernel.org>`. There are no `Fixes`, `Reported-by`, `Tested-
+  by`, `Acked-by`, or `Cc` trailers. [Original
+  submission](https://patch.msgid.link/20260918-b4-linux-
+  next-25-03-13-dtsi-x1e80100-camss-v20-4-dc244e124e71@linaro.org)
+- **1.3 Record:** The body identifies the missing colon. It gives no
+  affected version, diagnostic, crash, or reproduction procedure. The
+  rendering and warning results above come from testing this checkout.
+- **1.4 Record:** This is an explicit documentation fix. Inspection of
+  every changed line found no hidden change to PHY lookup, locking, or
+  reference counting.
 
 ## Phase 2 — Diff
 
-- **2.1 Record:** `net/ipv4/ipmr.c` and `net/ipv6/ip6mr.c` each change
-  by +3/−2 lines, for +6/−4 total. The only modified functions are
-  `ipmr_vif_seq_show()` and `ip6mr_vif_seq_show()`.
-- **2.2 Record:** In each hunk, the normal per-interface row passes four
-  plain counter expressions to `seq_printf()` before the patch and four
-  `READ_ONCE()` expressions afterward. The header branch, format string,
-  field order, and function return are identical. [IPv4
-  formatter](/home/sasha/linux-cve/net/ipv4/ipmr.c:3184) · [IPv6
-  formatter](/home/sasha/linux-cve/net/ipv6/ip6mr.c:469)
-- **2.3 Record:** This is a reader/writer data race. The fields are
-  naturally aligned `unsigned long` members. RCU permits the reader and
-  forwarder to run concurrently. `READ_ONCE()` gives each field one
-  marked, native-word load and prevents compiler-introduced tearing or
-  refetching. Each column is still sampled independently. [Counter
-  definitions](/home/sasha/linux-cve/include/linux/mroute_base.h:28) ·
-  [Kernel memory-barrier documentation](/home/sasha/linux-
-  cve/Documentation/memory-barriers.txt:1773)
-- **2.4 Record:** The fix is surgical and matches the existing ioctl
-  readers. It introduces no lock ordering, allocation, error path, or
-  change to packet accounting. Both modified objects compiled
-  successfully.
+- **2.1 Record:** One file, `drivers/phy/phy-core.c`, changes by
+  `+3/−3`. Each replacement inserts one colon in a kernel-doc comment.
+  No function body changes.
+- **2.2 Record:** Hunk 1 marks the phandle lookup result for
+  `_of_phy_get()`. Hunk 2 marks the return and release information for
+  `of_phy_get()`. Hunk 3 does the same for `phy_get()`. In each case the
+  local parser moves the existing paragraph from **Description** to
+  **Return**. [First comment](/home/sasha/linux-cve/drivers/phy/phy-
+  core.c:614) · [Second comment](/home/sasha/linux-cve/drivers/phy/phy-
+  core.c:668) · [Third comment](/home/sasha/linux-cve/drivers/phy/phy-
+  core.c:784)
+- **2.3 Record:** The defect is machine-readable markup. The local
+  kernel-doc guide accepts both `Return` and `Returns` as section names.
+  The colon makes the parser recognize the heading. [Kernel-doc return-
+  value syntax](/home/sasha/linux-cve/Documentation/doc-guide/kernel-
+  doc.rst:145)
+- **2.4 Record:** The change is minimal and its intended effect is
+  directly tested. It preserves the return descriptions, function
+  signatures, and executable code.
 
 ## Phase 3 — Git history
 
-- **3.1 Record:** IPv4 already had the bare reads in `1da177e4c3f4`, the
-  v2.6.12-rc2 Git baseline. IPv6 gained them with `7bc570c8b4f7` in
-  v2.6.26. In both historical implementations, the proc iterator and the
-  forwarding path held `mrt_lock` in **read** mode, which allowed them
-  to overlap. `b96ef16d2f83` established the current RCU form in v6.0.
-  The underlying concurrency predates that conversion.
-- **3.2 Record:** The committed message has no `Fixes` trailer. The
-  original email did name `b96ef16d2f83` in one. Its diff replaces
-  `read_lock(&mrt_lock)` with `rcu_read_lock()` in both VIF iterators,
-  and ancestry testing confirms it is in local `HEAD`. Later table-
-  lookup RCU fixes `fc9c273d6daa` and `f1553c9894b4` left the counter
-  reads bare. [Submitted email](https://lists.openwall.net/linux-
-  kernel/2026/09/10/1095)
-- **3.3 Record:** `559260fd9d9a` and `638cf4a24a09` established the IPv4
-  and IPv6 ioctl and writer annotations. Both are ancestors of `HEAD`.
-  Another related-looking fix, `3440fa34ad99`, covers multicast
-  forwarding-cache counters in `struct mr_mfc`. The VIF counters
-  reviewed here belong to `struct vif_device`.
-- **3.4 Record:** Linkui Xiao also authored `46bc52d13594`, an IPv4 FIB
-  data-race fix in local history. `MAINTAINERS` lists Jakub Kicinski,
-  the final signatory, as a networking maintainer. It does not list Xiao
-  as an IPv4/IPv6 maintainer. [Networking
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:19014)
-- **3.5 Record:** The candidate uses an existing macro on existing
-  fields. The scoped history, single-patch submission, clean
-  application, and successful build support taking it standalone.
+- **3.1 Record:** Blame and the introducing diffs trace the
+  `_of_phy_get()` and `phy_get()` wording to `ff764963479a1` in v3.13.
+  The former was originally named `of_phy_get()`. The comment for
+  today’s exported `of_phy_get()` came with `0b3f3b2c777a2` in v3.15.
+  Both commits are ancestors of local `HEAD`.
+- **3.2 Record:** There is no `Fixes` target. The origins above were
+  verified independently.
+- **3.3 Record:** Local history includes `8a9f16b5237eb`, a race fix in
+  the lookup path, and `4c75fe2a5ec40`, which corrected the release-
+  function name in the `of_phy_get()` comment. Both left the missing
+  colon in place.
+- **3.4 Record:** Bryan O'Donoghue is a PHY contributor. His path-scoped
+  history includes the lookup race fix and two Qualcomm USB PHY
+  dependency fixes. `MAINTAINERS` lists Vinod Koul as generic PHY
+  maintainer and both patch reviewers as designated reviewers. [Generic
+  PHY maintainers](/home/sasha/linux-cve/MAINTAINERS:10996)
+- **3.5 Record:** Two new lookup helpers precede the candidate in
+  upstream file history. Neither is a prerequisite. The candidate
+  applies and produces the intended result against local `HEAD` by
+  itself.
 
-## Phase 4 — Mailing lists
+## Phase 4 — Mailing list
 
-- **4.1 Record:** `b4 dig` matched the original submission by patch ID.
-  `-a` found one revision, v1, dated September 10, 2026. The retrieved
-  thread contains the submission and a patchwork-bot reply. It contains
-  no human review objection, requested revision, or stable nomination.
-  The email also carried `Assisted-by: Qwen:Qwen3.8-max` and the `Fixes`
-  trailer described above. [Patch thread](https://lore.kernel.org/netdev
-  /20260910093452.2070079-1-xiaolinkui@126.com/T/)
-- **4.2 Record:** `b4 dig -w` confirmed recipients David Ahern, Ido
-  Schimmel, David Miller, Eric Dumazet, Jakub Kicinski, Paolo Abeni,
-  Simon Horman, netdev, and linux-kernel. The thread establishes
-  notification of the appropriate maintainers. It contains no
-  independent review or test attestation.
-- **4.3 Record:** The commit link leads to the patch submission itself.
-  I found the author’s KCSAN statement, but no independent report, stack
-  trace, affected-user count, or observed incorrect output.
-- **4.4 Record:** The submission is a single `[PATCH net]` covering both
-  protocol families. `b4` found no companion patch or later revision.
-- **4.5 Record:** The recovered thread contains no stable-specific
-  discussion. Direct stable-archive searches returned HTTP 403/503, and
-  an indexed search found no separate discussion. Stable-list history
-  beyond the recovered thread remains unverified.
+- **4.1 Record:** `b4 dig` matched the exact patch ID to v20, patch 4 of
+  6. The cover letter says v20 added this separate correction after
+  Manivannan flagged the markup. Neil and Manivannan reviewed it. The
+  automated review flagged the subject’s two-versus-three count. I found
+  no objection to the edits, stable nomination, or later revision of
+  this patch in the retrieved results. [Cover
+  letter](https://lore.kernel.org/r/20260918-b4-linux-
+  next-25-03-13-dtsi-x1e80100-camss-v20-0-dc244e124e71@linaro.org) ·
+  [Count discrepancy](https://lore.kernel.org/r/20260918140801.A5C1D1F00
+  0FF@smtp.kernel.org)
+- **4.2 Record:** `b4 dig -w` confirms that Vinod Koul, both designated
+  reviewers, and `linux-phy` received the submission. The thread
+  contains both reviewers’ endorsements. [Neil’s review](https://lore.ke
+  rnel.org/r/e93ea498-d71a-4b1d-8064-42cc465afe57@linaro.org) ·
+  [Manivannan’s review](https://lore.kernel.org/r/qjmvybdgxf7vpxhiqogzgw
+  gaiz3klheil33lxohgrlbjaexm74@wvjxm6clvmfe)
+- **4.3 Record:** The commit link leads to the patch submission. It
+  contains no separate end-user bug report or affected-user count.
+- **4.4 Record:** Patch 1 addressed a race, patches 2–3 added PHY lookup
+  helpers, and patches 5–6 changed Qualcomm CAMSS. The cover letter
+  names a series-level dependency. The clean standalone application and
+  parser test establish that patch 4 needs none of those changes.
+  [Series cover letter](https://lore.kernel.org/r/20260918-b4-linux-
+  next-25-03-13-dtsi-x1e80100-camss-v20-0-dc244e124e71@linaro.org)
+- **4.5 Record:** Targeted stable-archive searches by subject terms and
+  commit ID found no relevant discussion. This result carries no weight
+  in the verdict.
 
 ## Phase 5 — Code semantics
 
-- **5.1 Record:** The two `.show` callbacks are the entire functional
-  scope. Neither function is added or removed.
-- **5.2 Record:** Each callback is registered in its protocol’s VIF
-  `seq_operations`. `proc_create_net()` exposes those operations through
-  `ip_mr_vif` or `ip6_mr_vif`. A process reading the file reaches
-  `.show` through `seq_read()` and `seq_read_iter()`. [IPv4
-  registration](/home/sasha/linux-cve/net/ipv4/ipmr.c:3340) · [IPv6
-  registration](/home/sasha/linux-cve/net/ipv6/ip6mr.c:1381) · [Seq-file
-  dispatch](/home/sasha/linux-cve/fs/seq_file.c:231)
-- **5.3 Record:** The `.start` and `.stop` callbacks bracket iteration
-  with RCU. `.show` calls `seq_puts()` for the header or
-  `vif_dev_read()` and `seq_printf()` for an interface row. The shared
-  iterator selects existing VIF entries from the table. [VIF
-  iterator](/home/sasha/linux-cve/net/ipv4/ipmr_base.c:126)
-- **5.4 Record:** On IPv4, multicast route input reaches `ip_mr_input()`
-  → `ip_mr_forward()` for input accounting and `ipmr_queue_fwd_xmit()` →
-  `ipmr_prepare_xmit()` for output accounting. On IPv6, `ip6_mc_input()`
-  reaches `ip6_mr_input()` → `ip6_mr_forward()`, with `ip6mr_forward2()`
-  → `ip6mr_prepare_xmit()` on output. These receive paths can run in
-  softirq context while a process reads procfs. Both cache-resolution
-  paths can also call the forwarders for queued packets. [IPv4 input
-  accounting](/home/sasha/linux-cve/net/ipv4/ipmr.c:2126) · [IPv6 input
-  accounting](/home/sasha/linux-cve/net/ipv6/ip6mr.c:2252)
-- **5.5 Record:** The native and compat VIF-count ioctls for both
-  protocols already use `READ_ONCE()` on all four fields. IPv4’s
-  `ipmr_fill_vif()` does likewise for netlink. The proc formatters are
-  the outliers among these statistics-export paths. [IPv4
-  ioctl](/home/sasha/linux-cve/net/ipv4/ipmr.c:1723) · [IPv6
-  ioctl](/home/sasha/linux-cve/net/ipv6/ip6mr.c:1972) · [Netlink
-  export](/home/sasha/linux-cve/net/ipv4/ipmr.c:3027)
+- **5.1 Record:** The documented functions are `_of_phy_get()`,
+  `of_phy_get()`, and `phy_get()`. All executable statements are
+  identical across the patch.
+- **5.2 Record:** Direct C callers of `_of_phy_get()` are
+  `of_phy_get()`, `phy_get()`, and `devm_of_phy_get_by_index()`. Callers
+  of `of_phy_get()` are `devm_of_phy_get()`, `dpaa2_mac_connect()`, and
+  `ocelot_port_configure_serdes()`. Callers of `phy_get()` are
+  `devm_phy_get()` and the Renesas R-Car Gen 2 and RZ/A2 USB hardware-
+  init functions.
+- **5.3 Record:** `_of_phy_get()` parses the phandle, looks up the
+  provider, and invokes `of_xlate`. The public getters acquire module
+  and device references. `phy_get()` also handles lookup by name and
+  calls `device_link_add()`. The patch touches only the comments above
+  these operations. [Local PHY lookup implementation](/home/sasha/linux-
+  cve/drivers/phy/phy-core.c:620)
+- **5.4 Record:** One verified runtime chain is `usbhs_probe()` →
+  `hardware_init` → `usbhs_rza2_hardware_init()` → `phy_get()` →
+  `_of_phy_get()` for a device-tree device. The documentation symptom is
+  independently reproducible by running kernel-doc on the source,
+  without hardware or a kernel syscall trigger. [USB
+  probe](/home/sasha/linux-cve/drivers/usb/renesas_usbhs/common.c:754) ·
+  [RZ/A2 callback](/home/sasha/linux-
+  cve/drivers/usb/renesas_usbhs/rza2.c:15)
+- **5.5 Record:** `phy_notify_connect()` already uses `Returns:` in the
+  same file. The three candidate lines were the only comment lines there
+  beginning with the exact phrase `Returns the phy`. [Sibling
+  example](/home/sasha/linux-cve/drivers/phy/phy-core.c:479)
 
 ## Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. Both bare-read sites are present in this checkout.
-  [IPv4 site](/home/sasha/linux-cve/net/ipv4/ipmr.c:3202) · [IPv6
-  site](/home/sasha/linux-cve/net/ipv6/ip6mr.c:488)
-- **6.2 Record:** `git apply --check --verbose` succeeded. The IPv4 hunk
-  moved by 21 lines and the IPv6 hunk matched directly. No backport
-  edits were needed.
-- **6.3 Record:** Inspection of the actual callbacks and a path-limited
-  search for related fixes found no equivalent correction. The two
-  checked-out source files matched `HEAD` before and after verification.
+- **6.1 Record:** `git describe HEAD` reports `v7.3.6` at
+  `1a0388846138`. The Makefile independently reports `7.3.6`. All three
+  original lines are present at 614, 668, and 784. [Local
+  version](/home/sasha/linux-cve/Makefile:2)
+- **6.2 Record:** `git apply --check --verbose` accepted all three
+  hunks, with line offsets of −32, −16, and −16. Applying the actual Git
+  patch to a temporary copy of the `HEAD` file also succeeded without
+  edits.
+- **6.3 Record:** The earlier documentation fix corrected `phy_put()` to
+  `of_phy_put()`. Direct inspection and the before-patch parser output
+  confirm that this tree still has all three markup defects.
 
 ## Phase 7 — Subsystem
 
-- **7.1 Record:** **IMPORTANT**, with configuration-specific reach.
-  These are IPv4 and IPv6 multicast-router statistics exposed through
-  procfs.
-- **7.2 Record:** The last 20 commits touching the IPv4/IPv6 directories
-  and the separate affected-file history show active maintenance,
-  including `e81f8fd56caf` and `3b5b353968ba` in these two multicast-
-  routing files. The blame results establish the age of the readers
-  independently of that recent activity.
+- **7.1 Record:** **IMPORTANT** generic PHY driver framework.
+  `CONFIG_GENERIC_PHY` controls the `phy-core.o` build. The
+  documentation check can also run directly on the source. [PHY
+  Makefile](/home/sasha/linux-cve/drivers/phy/Makefile:8)
+- **7.2 Record:** The latest 20 path-scoped commits show active PHY
+  development, including Rockchip module-reload handling, Qualcomm PCIe
+  PHY checks, and Kconfig fixes. Blame dates these specific comments
+  independently of that activity.
 
 ## Phase 8 — Impact and risk
 
-- **8.1 Record:** Affected users are readers of multicast virtual-
-  interface statistics on kernels with `CONFIG_PROC_FS` and the
-  corresponding `CONFIG_IP_MROUTE` or `CONFIG_IPV6_MROUTE`. The
-  checkout’s `.config` enables the IPv4 path. I enabled both protocols
-  in the isolated test configuration.
-- **8.2 Record:** The relevant overlap is a process reading an existing
-  VIF row while traffic updates a counter for that VIF. Both proc
-  entries request mode zero, which `proc_create_reg()` expands to world-
-  readable permissions. An ordinary process with access to that proc
-  mount can perform the read. The frequency of real-world overlap is
-  unmeasured. [Proc permission handling](/home/sasha/linux-
-  cve/fs/proc/generic.c:572)
-- **8.3 Record:** **MEDIUM** for a reachable statistics race. The
-  observable surface is a KCSAN diagnostic or a potentially unreliable
-  displayed counter. The counter value is passed to `seq_printf()`. I
-  found no evidence of a crash, packet loss, security exposure, or a
-  field observation of a torn value.
-- **8.4 Record:** The benefit is modest and specific. The regression
-  risk is very low because only eight loads in proc formatting change,
-  with no additional synchronization in packet forwarding. That trade-
-  off favors backporting.
+- **8.1 Record:** The affected users are developers generating or
+  checking PHY API documentation. The original output already contained
+  the return text, but placed it under the wrong heading.
+- **8.2 Record:** Running kernel-doc on this file reproduces the
+  rendering issue. Enabling `-Wreturn` exposes the diagnostics. The
+  check needs only source access. Kbuild also passes `-Wall` to kernel-
+  doc when extra warning level 2 is requested. [Kbuild documentation
+  check](/home/sasha/linux-cve/scripts/Makefile.build:170)
+- **8.3 Record:** **LOW severity.** The verified failure is three
+  missing-return diagnostics and three misclassified paragraphs. Default
+  kernel-doc exited successfully before and after.
+- **8.4 Record:** **Modest benefit, negligible runtime regression
+  risk.** The backport improves the generated reference and removes
+  three reproducible diagnostics with three punctuation edits.
 
-## Phase 9 — Stable criteria and decision
+## Phase 9 — Decision
 
-**9.1 Record:** The evidence for backporting is the verified overlap,
-existing writer annotations, matching sibling readers, clean
-application, and successful before-and-after builds. The limiting
-evidence is the statistics-only impact and lack of an independent
-runtime report. The number of affected users and any separate stable-
-list discussion remain unknown.
-
-**9.2 Record:**
+- **9.1 Record:** Evidence for inclusion is the measured parser
+  improvement, two designated reviewers’ endorsements, longstanding
+  local applicability, clean application, and comment-only scope. The
+  limiting factors are low severity and the fact that readers could
+  already see the return text. The number of affected readers is
+  unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows.
 
 | Stable criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Both objects built before and
-after with strict KCSAN. Disassembly confirmed all eight intended access
-changes. |
-| Fixes a real user-reachable bug | PASS | A world-readable proc
-callback uses plain loads on live counters updated by forwarding. |
-| Important enough for stable | PASS | A concrete concurrency defect
-affects exported kernel statistics. Severity is medium and the fix has
-very low risk. |
-| Small and contained | PASS | Two functions, +6/−4 lines. |
-| No new feature or API | PASS | Same proc files, columns, format
-strings, and counter types. |
-| Applies to the local tree | PASS | Both hunks applied as written and
-both objects compiled. |
+| Obviously correct and tested | PASS | Local before-and-after tests
+confirm the intended headings and diagnostics. |
+| Fixes a real user-facing defect | PASS | Generated API reference
+output misclassifies all three return descriptions. |
+| Fixes an important failure | FAIL | The demonstrated impact is limited
+to documentation and warnings. |
+| Small and contained | PASS | Three colons in one file. |
+| No new feature or API | PASS | Only comment text changes. |
+| Applies to this tree | PASS | The unmodified patch applied to the
+v7.3.6 source. |
 
-- **9.3 Record:** No special exception is needed. This qualifies as a
-  targeted concurrency fix.
-- **9.4 Record:** The technical evidence supports taking the candidate
-  for this checkout.
+- **9.3 Record:** The requested **documentation-fix exception** applies.
+  The local stable rules exclude trivial edits *without user benefit*.
+  Corrected output and removed diagnostics establish a concrete benefit
+  here. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:15)
+- **9.4 Record:** The documentation benefit and clean, standalone
+  application justify inclusion in this checkout.
 
 ## Verification
 
-- **Phase 1:** Read the candidate with `git log` and `git show` and
-  compared its subject, body, and trailers with the submitted email.
-- **Phase 2:** Checked both full hunks and `--numstat`, the `struct
-  vif_device` layout, `READ_ONCE()` implementation, and kernel
-  documentation on compiler-introduced loads and tearing.
-- **Phase 3:** Ran line-limited `git blame` on both formatters and
-  iterator starts. Inspected the historical forwarding code, RCU
-  conversion, writer-annotation commits, and related cache-counter fix.
-  Used `git merge-base --is-ancestor` for ancestry and release
-  boundaries. File, author, and subject history searches were path-
-  limited.
-- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Parsed the two-
-  message mailbox and checked the archived submission. An initial
-  recipient lookup returned 503 and succeeded on retry. Direct web and
-  stable-list queries were incomplete due to archive errors.
-- **Phase 5:** Used source searches and function-body inspection to
-  trace proc registration, open/read dispatch, VIF iteration, input and
-  output accounting, cache replay, and sibling exports. Semcode was
-  unavailable.
-- **Phase 6:** Verified the tag, Makefile version, source contents, and
-  clean patch application. Built baseline and patched `ipmr.o` and
-  `ip6mr.o` for x86-64 with both routing options, procfs, and strict
-  KCSAN. An initial temporary build setup exhausted available `/tmp`
-  inodes. I removed it, used a smaller isolated setup, and completed
-  both builds.
-- **Phase 7:** Checked `MAINTAINERS`, both routing Kconfig and Makefile
-  entries, and the last 20 path-limited subsystem changes.
-- **Phase 8:** Traced proc permissions and inspected both compiled
-  callbacks with `objdump`. In **each** callback, `__tsan_read8` calls
-  fell from 6 to 2 and `__tsan_volatile_read8` calls rose from 1 to 5.
-  This verifies exactly four newly marked reads per protocol. I did not
-  run a live KCSAN workload or observe a torn counter.
-- **Phase 9:** Compared those results with the checkout’s stable rules.
-  The verdict rests on the local code, application check, and compiled
-  behavior. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:10)
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked repository root, `HEAD`, `git describe`, and Makefile
+version. A file-scoped subject search missed on `master` and found
+`d1e85ed92b55` on `origin/master`. `git show` verified the body, author,
+trailers, and link. |
+| 2 | Inspected the commit stat and every hunk. Compared the three edits
+with the return-section syntax in the local kernel-doc guide. |
+| 3 | Ran line-limited blame, inspected both introducing diffs, and used
+`merge-base --is-ancestor` against adjacent release tags and `HEAD`.
+Checked the last 20 file commits, author history under `drivers/phy/`,
+function-related history, and `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms. Read the
+original patch, cover letter, and replies from the retrieved mailbox.
+`b4 -a` warned of duplicate indices in older series, so the patch’s
+introduction in v20 was verified from the cover letter. Direct web
+fetches failed. `b4` and `lei` supplied the archive evidence. A broad
+stable search returned unrelated results, and the targeted searches
+returned no matches. |
+| 5 | Semcode was unavailable. Used `git grep` for direct C callers,
+inspected all three local function bodies and the Renesas callback
+wiring, and searched nearby comments for both return-heading forms. |
+| 6 | Compared the working file with `HEAD`, dry-ran the Git patch, and
+applied it to a temporary copy. Checked relevant file history and the
+earlier release-function documentation fix. The working-tree source
+remained unmodified. |
+| 7 | Checked the PHY Makefile, maintainer entry, and latest 20 commits
+under `drivers/phy/`. |
+| 8 | Compared generated reStructuredText and ran default, `-Wreturn
+-Werror`, and `-Wall` checks. With the three symbols selected for
+rendering, whole-file strict diagnostics fell from **14 to 11**. The
+same 11 unrelated warnings kept that command at exit 3. A strict test
+isolated to the three affected comments changed from **exit 3 to exit
+0**. The Kbuild-style `-Wall` check also lost exactly those three
+distinct diagnostics. A shell quoting error in an auxiliary search was
+corrected and the Kbuild rule verified directly. |
+| 9 | Compared the measured results against the local stable rules and
+the requested documentation exception. No full kernel or Sphinx build
+was run. The verdict relies on the exact affected parser output and
+clean applicability. |
 
 **YES**
 
- net/ipv4/ipmr.c  | 5 +++--
- net/ipv6/ip6mr.c | 5 +++--
- 2 files changed, 6 insertions(+), 4 deletions(-)
+ drivers/phy/phy-core.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/net/ipv4/ipmr.c b/net/ipv4/ipmr.c
-index 365cf1cf39f38..f7b4e03b1b5bc 100644
---- a/net/ipv4/ipmr.c
-+++ b/net/ipv4/ipmr.c
-@@ -3203,8 +3203,9 @@ static int ipmr_vif_seq_show(struct seq_file *seq, void *v)
- 		seq_printf(seq,
- 			   "%2td %-10s %8ld %7ld  %8ld %7ld %05X %08X %08X\n",
- 			   vif - mrt->vif_table,
--			   name, vif->bytes_in, vif->pkt_in,
--			   vif->bytes_out, vif->pkt_out,
-+			   name,
-+			   READ_ONCE(vif->bytes_in), READ_ONCE(vif->pkt_in),
-+			   READ_ONCE(vif->bytes_out), READ_ONCE(vif->pkt_out),
- 			   vif->flags, vif->local, vif->remote);
- 	}
- 	return 0;
-diff --git a/net/ipv6/ip6mr.c b/net/ipv6/ip6mr.c
-index da21022d1bb71..b7ae220d6b21d 100644
---- a/net/ipv6/ip6mr.c
-+++ b/net/ipv6/ip6mr.c
-@@ -485,8 +485,9 @@ static int ip6mr_vif_seq_show(struct seq_file *seq, void *v)
- 		seq_printf(seq,
- 			   "%2td %-10s %8ld %7ld  %8ld %7ld %05X\n",
- 			   vif - mrt->vif_table,
--			   name, vif->bytes_in, vif->pkt_in,
--			   vif->bytes_out, vif->pkt_out,
-+			   name,
-+			   READ_ONCE(vif->bytes_in), READ_ONCE(vif->pkt_in),
-+			   READ_ONCE(vif->bytes_out), READ_ONCE(vif->pkt_out),
- 			   vif->flags);
- 	}
- 	return 0;
+diff --git a/drivers/phy/phy-core.c b/drivers/phy/phy-core.c
+index 89addd732bff3..971005eda90d2 100644
+--- a/drivers/phy/phy-core.c
++++ b/drivers/phy/phy-core.c
+@@ -611,7 +611,7 @@ EXPORT_SYMBOL_GPL(phy_validate);
+  * @np: device_node for which to get the phy
+  * @index: the index of the phy
+  *
+- * Returns the phy associated with the given phandle value,
++ * Returns: the phy associated with the given phandle value,
+  * after getting a refcount to it or -ENODEV if there is no such phy or
+  * -EPROBE_DEFER if there is a phandle to the phy, but the device is
+  * not yet loaded. This function uses of_xlate call back function provided
+@@ -665,7 +665,7 @@ static struct phy *_of_phy_get(struct device_node *np, int index)
+  * @np: device_node for which to get the phy
+  * @con_id: name of the phy from device's point of view
+  *
+- * Returns the phy driver, after getting a refcount to it; or
++ * Returns: the phy driver, after getting a refcount to it; or
+  * -ENODEV if there is no such phy. The caller is responsible for
+  * calling of_phy_put() to release that count.
+  */
+@@ -781,7 +781,7 @@ EXPORT_SYMBOL_GPL(of_phy_simple_xlate);
+  * @string: the phy name as given in the dt data or the name of the controller
+  * port for non-dt case
+  *
+- * Returns the phy driver, after getting a refcount to it; or
++ * Returns: the phy driver, after getting a refcount to it; or
+  * -ENODEV if there is no such phy.  The caller is responsible for
+  * calling phy_put() to release that count.
+  */
 -- 
 2.53.0
 
