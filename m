@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875365;
-	b=aqCIHI6eq/rvB6Gb3+aVsXtEPpsz4DqKPqJ3EuUq5RmP99m1T9OzMaHzAWv4ZcfZbIys
-	 VlpDLhnufycTn+K33XU+DJD6u+yja2aDdVchbcMmvuJrAyiQO4xhR/mQqPltcOjb0Vz9p
-	 mKJ4riOH6ePzgfIHh0p3jQP68O1P/75MaBEj5Sl8tsaRa9aZs9W9WK4y4qUmIn+3AWq59
-	 qWr73BJab3Xgr/QlRzkFX1qqhO97PwyK0PvFls0VvnW229l5UUuWQNm6WH0qO9nnTMllO
-	 ejk8JZTE7zztKBbK+kZWS2870jOGIfPNZkm0CN/XFmMu/LejDRlN+AmFN5mDCi5bICg==
+	t=1797875367;
+	b=bpP4+6Y5J+UtOg0XkBRRaqq3i7Lf60febnE4yT5cI3ZO6Gr9sI2naOnTP7HiQgJDAg6+
+	 09KNz/2YIhPzQFrFsMLpXJ7kyshb1LIx2LC000EMhEkARdCnV534DRSoeA7hc3cDUJOiL
+	 YFVxAb+upSgeUUN/MFQnzH6JPPqmgglK7jNet+EqK0hsQZ0BI6sjPik7EzTVqgAxvg8G8
+	 H2mAI9TXUgladHTbRH0o/45Md6b+CZc/x0WnjzVDSvDO1MwSrJg4YvrylTIFptWjvgH0T
+	 LGRrx72ofAI3SPZan3IbjyBGL3OxVghpuYZmKv/HBmzfjJEGx3rdXCPguIsmDKQbR8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875365;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875367;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=FtskRIWTBTH8pq6RKZnF9ESAu39M1lIg7rwq0nnYA1Y=;
-	b=v4TBchYqJvtXwx/crtc3fg4ndCnxgSJ55CReRsfj8PuB8cRL02H70+QdYKxqTuQDwBRr
-	 wK4UgKRMg2wd2rl4i3wRmTC7arrQ6Z8Yp72hLxagJiKg8gOnJVBfxT0hQXfEne/dpO4KE
-	 vAzIDzqrPdxQzEWf52uPzf1U5L1HaTGCu8MmG/q2QCn3x2V/Oxr79EMNUtj73RRaRheDW
-	 9VjenED1jxekxl5/G6T3kAyhkMGZoKe0ZkfqytRfeBuBKBsUck2vOTnfUNke8cW59MDqs
-	 ZAwLdc/w7L0DzDlBihcMrLnp2XBBtgcw0WLJNwkmjiwxicwLWgryv03rqkSR1BrvrDQ==
+	bh=Y5jchqIzW7ezoF5YlLcgU9qelKUDUfngeMt6sdAY0sM=;
+	b=QJ0NF8DTOS0GQk6ALNCn15caCzDCtIzMN6Cat5R6L7NRi1ZzqIEx8etVPbwx3li6UyOq
+	 +xaKNMv4PTq3HTQ29VO8sfSb8dWRzVWIEte31JDTxmNxSTWqUigrXgIdDSlZzSfmtm6Nk
+	 5Y7On80MQOoen6q0+crvPQ06IndnWnXzMICyTsFvPoL7Y4J8VF2dnQg9mILyJ/ap4QgkH
+	 jZAwxa8z7Qz6B6+gfnMbj9oOeDCqRV2IeunuBfamBdY6tarDmrowJ7EkkKYu79a2WQt1d
+	 lW+66iPk0zHg/iJWCButfanl4RQt8dr+RMAXRpVKYz1wBOnC9FYVNekJLp6MtusmxoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ow2H6FzU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NpHAyLNe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 921856075AE6;
-	Mon, 21 Dec 2026 17:49:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 196D96075423;
+	Mon, 21 Dec 2026 17:49:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ow2H6FzU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F6911F000DB;
-	Mon, 21 Dec 2026 17:49:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NpHAyLNe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED1F41F000DC;
+	Mon, 21 Dec 2026 17:49:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875365;
-	bh=FtskRIWTBTH8pq6RKZnF9ESAu39M1lIg7rwq0nnYA1Y=;
+	s=k20260515; t=1797875367;
+	bh=Y5jchqIzW7ezoF5YlLcgU9qelKUDUfngeMt6sdAY0sM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ow2H6FzUTj5g5iIzYCDfemy+nxKnNAV3yPkUvCHoIUzCMu2qtlBWLbBRWSHOlBckJ
-	 FW8B1T/FZ1BM3boUGuAsT3DdtWbsjf6bV/1VfIypbDul5uNhwd+o+ZYpqDOAUvnpqL
-	 xodbwrfxN4hL7Ty2yBScMkegH9E2NkeK7MqdJEsG3ZQDet4J9dfxcXJCpcw6+r/9rj
-	 9tQ44z6pGd0S/RK3K8OvCTi9szWKZ9vru2X0CeqgEKa6XfVSIUmfP1XAKCxKnJ7xZd
-	 Rp5mMyGgMcggbB8GbD/gf9AbKzABbOzbeUVTeRxLFHyyz/+bhnSiNDgv9RgmnhlZca
-	 ehRAsOL1/o8PQ==
+	b=NpHAyLNeRuCdiKb8sVvXDrWWy/YkuzJF0PYp9vedsOpndjTT9XjR8rSEu3l4Rv5sq
+	 SMgRcV4odbDaQMj0twyTwIr5BG1+7kMNtppTW5wy2hj5UKUnXCbXuxfTrk/rVLT4mQ
+	 4GsMn7hgk9xUbp+9MZ5zWjpZ9u920Yz4prayJJyEexmWZ4Ep5mF591YeArqrwubjk1
+	 y12sulv4K8f84BhYouMDBRt1PFxaBVQGQoho5sklt4hJzuzBoAQaczfdWTX1gmdcvb
+	 CWnk/BLDrPbgjNlCu0vooLoba3kWp3NcLGyGxJOGjmofyXcEFl9mCMmt87LvJt7WP7
+	 LVh1coXE3/BEQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Wei Deng <wei.deng@oss.qualcomm.com>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+Cc: Nicolai Buchwitz <nb@tipi-net.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
+	linux@armlinux.org.uk,
+	jirislaby@kernel.org,
+	linux-serial@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] power: sequencing: pwrseq-pcie-m2: Support PCIe switch topologies
-Date: Mon, 21 Dec 2026 12:08:16 -0500
-Message-ID: <20261221171316.1184659-1181-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] serial: amba-pl011: drive the bus during break in RS485 mode
+Date: Mon, 21 Dec 2026 12:08:17 -0500
+Message-ID: <20261221171316.1184659-1182-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,362 +71,397 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Wei Deng <wei.deng@oss.qualcomm.com>
+From: Nicolai Buchwitz <nb@tipi-net.de>
 
-[ Upstream commit 935ecc5c86c5ae2693b2fbff83fc1bd086a9c915 ]
+[ Upstream commit 1b6d660e038b6ba0db07e0f3413c1857073adbba ]
 
-The PCI parent OF node check in pwrseq_pcie_m2_notify() and
-pwrseq_pcie_m2_create_serdev() only looks at the immediate parent of the
-PCI endpoint device. This fails when a PCIe switch inserts one or more
-intermediate bridges between the root port and the endpoint.
+In RS485 mode the transceiver is enabled only while data is sent. A
+break set with TIOCSBRK therefore never reaches the bus, and protocols
+that start each frame with a break, like DMX512, do not work.
 
-For example, on lemans-evk with IFP Mezzanine board, the Toshiba TC9562
-PCIe switch creates two bridge devices (upstream and downstream ports)
-without OF nodes, so the WCN6855 BT device appears at depth 3 and its
-immediate parent has of_node=NULL.
+Handle an active break like a transmission. Enable the transceiver
+before setting the break, after delay_rts_before_send if one is
+configured. When the break ends, stop transmitting unless the TX path
+is still sending data.
 
-Add a helper pwrseq_pcie_m2_pci_parent_matches() that walks the PCI
-parent chain upward until it finds a device whose OF node matches the
-expected connector port node, or reaches a non-PCI device. Replace both
-single-level checks with this helper to handle arbitrary PCIe switch
-depths.
-
-Signed-off-by: Wei Deng <wei.deng@oss.qualcomm.com>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260907122129.1577279-1-wei.deng@oss.qualcomm.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Signed-off-by: Nicolai Buchwitz <nb@tipi-net.de>
+Link: https://patch.msgid.link/20261013-devel-pl011-rs485-break-v2-1-31c9f80d3e3d@tipi-net.de
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `935ecc5c86c5` to the checked-out Linux v7.3.6 tree.** The
-driver already supports WCN6855 Bluetooth, and the local Lemans EVK
-device tree already connects the M.2 slot to a PCIe root port and a
-UART. With a switch between the root port and the card, both discovery
-paths skip the card before creating its Bluetooth serial device. The
-patch applies cleanly, the patched arm64 driver compiles, and the exact
-matching helper passed eight topology tests. Physical-board operation
-remains unverified.
+# Should "serial: amba-pl011: drive the bus during break in RS485 mode"
+(mainline 1b6d660e038b6) go to 7.3.y?
 
-### Phase 1 — Commit message
+Yes. The tree is v7.3.6 and the patch fixes a real, long-standing bug:
+on a PL011 in RS485 mode, a break requested with TIOCSBRK never reaches
+the bus, so break-led protocols like DMX512 don't work. The commit
+applies cleanly, the two RS485 fixes it sits on are already in this
+tree, and the same bug in max310x was already fixed in this tree.
 
-- **1.1 Record:** The subsystem is `power: sequencing: pwrseq-pcie-m2`.
-  The verb is “Support.” The stated intent is to recognize an M.2 card
-  behind intermediate PCIe bridges.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Wei Deng
-  <wei.deng@oss.qualcomm.com>`, `Reviewed-by: Manivannan Sadhasivam
-  <manivannan.sadhasivam@oss.qualcomm.com>`, the original submission
-  link, and `Signed-off-by: Bartosz Golaszewski
-  <bartosz.golaszewski@oss.qualcomm.com>`. There is no `Fixes`,
-  `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc` trailer.
-  [Original submission](https://patch.msgid.link/20260907122129.1577279-
-  1-wei.deng@oss.qualcomm.com)
-- **1.3 Record:** Wei Deng describes a Lemans EVK with an IFP Mezzanine
-  and WCN6855. Two switch ports intervene between the card and root
-  port. The reported immediate parent has no OF node, so it cannot match
-  the connector’s root-port node. The message gives no affected kernel
-  version or crash trace. [Author’s hardware report](https://lkml.indian
-  a.edu/hypermail/linux/kernel/2609.0/15736.html)
-- **1.4 Record:** Despite the subject’s wording, this fixes an existing
-  function. v7.3.6 already identifies WCN6855 UART variants by PCI
-  subsystem ID and maps them to `qcom,wcn6855-bt`. The faulty topology
-  check prevents the driver from reaching that table. [Local device
-  table](/home/sasha/linux-cve/drivers/power/sequencing/pwrseq-
-  pcie-m2.c:187)
+## Phase 1: Commit message
 
-### Phase 2 — Diff
+- **1.1 Subject.** Record: `serial: amba-pl011`, verb "drive". Intent:
+  make the transceiver drive the bus while a break is active in RS485
+  mode. Not worded as a fix, but it describes broken behaviour.
+- **1.2 Tags.** Record: author Nicolai Buchwitz, SoB Greg Kroah-Hartman,
+  Link to the v2 posting. There is no Fixes:, Reported-by:, Tested-by:,
+  Reviewed-by:, Acked-by: or Cc: stable.
+- **1.3 Body.** Record: in RS485 mode the transceiver is enabled only
+  while data is sent, so TIOCSBRK never reaches the bus and "protocols
+  that start each frame with a break, like DMX512, do not work". The
+  symptom is a silent functional failure: the break is set in the
+  register but nothing appears on the wire. The fix treats the break as
+  a transmission:
+  - enable the transceiver first, waiting out `delay_rts_before_send`;
+  - when the break ends, stop transmitting unless the TX path is still
+    busy.
+  - The posting notes say it was found and tested on a CM5 driving a
+    DMX512 fixture.
+- **1.4 Hidden fix?** Record: yes. A break that never reaches the wire
+  is broken TIOCSBRK behaviour, not a new feature. The max310x commit
+  for the same problem was titled "fix breaks not reaching the wire in
+  RS485 mode" and carried a Fixes: tag.
 
-- **2.1 Record:** One file changes, `drivers/power/sequencing/pwrseq-
-  pcie-m2.c`, with **17 insertions and 2 deletions**. The patch adds
-  `pwrseq_pcie_m2_pci_parent_matches()` and changes one condition each
-  in `pwrseq_pcie_m2_notify()` and `pwrseq_pcie_m2_create_serdev()`.
-  [Upstream commit](https://kernel.googlesource.com/pub/scm/linux/kernel
-  /git/next/linux-next/+/935ecc5c86c5ae2693b2fbff83fc1bd086a9c915)
-- **2.2 Record:** The helper starts at the immediate parent, compares
-  its OF node, and advances while the current device is PCI. It checks
-  the first non-PCI ancestor once and goes no farther. The notifier uses
-  this predicate before add/remove handling. The probe-time scan uses it
-  before the PCI ID check for already-enumerated devices. Both callers
-  guard against a missing target node.
-- **2.3 Record:** This is a device-association logic bug. The old test
-  requires the connector’s root port to be the *immediate* parent. An
-  intervening bridge defeats that test whether its OF node is absent or
-  simply different. Walking the parent chain finds the root port in
-  either case.
-- **2.4 Record:** The fix is surgical. Direct attachment still matches
-  on the first comparison. The principal regression consideration is
-  that every qualifying card beneath the same graph-linked root port can
-  pass the topology check. The existing PCI ID filter and occupied-UART-
-  controller check still constrain creation. I found no reported
-  misassociation in the review thread. [Controller
-  check](/home/sasha/linux-cve/drivers/power/sequencing/pwrseq-
-  pcie-m2.c:275)
+## Phase 2: Diff
 
-### Phase 3 — Git history
+- **2.1 Inventory.** Record: one file, +64/−1. Changes:
+  - a new `rs485_break` field;
+  - a `pl011_dma_tx_queued()` helper (DMA and non-DMA versions);
+  - early return in `pl011_rs485_tx_stop()`;
+  - a `uart_tx_stopped()` check in `pl011_trigger_start_tx()`;
+  - RS485 handling in `pl011_break_ctl()`;
+  - resetting the flag in `pl011_shutdown()` and `pl011_rs485_config()`.
 
-- **3.1 Record:** Blame identifies `3f736aecbdc8` as the origin of the
-  notifier comparison, first present in v7.1-rc1, and `c4be520907a4` as
-  the origin of the probe-scan comparison, first present in v7.2-rc1.
-  Both commits are ancestors of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` trailer to follow. Inspection of
-  both blame-identified commits confirms that the first introduced
-  Bluetooth serdev creation after PCI enumeration and the second added
-  the scan for devices present before probe.
-- **3.3 Record:** Local file history includes `2abcfdd91e6a`, which
-  added WCN6855 support, and `a39ac4651e3b`, which narrowed matching to
-  UART variants. Subsequent ID and regulator changes leave both
-  immediate-parent comparisons intact.
-- **3.4 Record:** Wei Deng authored both WCN6855 changes and the Lemans
-  connector description, `a6d4bb0a6ace`. The local `MAINTAINERS` file
-  names reviewer Manivannan Sadhasivam as the M.2 driver maintainer and
-  Bartosz Golaszewski as the power-sequencing maintainer. [Maintainer
-  entries](/home/sasha/linux-cve/MAINTAINERS:21748)
-- **3.5 Record:** No prerequisite backport was identified. Both callers,
-  the graph lookup, the PCI ID filter, and `dev_is_pci()` exist locally.
-  The patch introduces only a file-local helper.
+  It is a single-driver surgical change.
+- **2.2 Flow.** Record:
+  - **Before:** `break_ctl` only toggled LCRH.BRK. With RS485 idle, TXE
+    and RTS/DE stay deasserted, so the break goes nowhere.
+  - **After, break on:** if the state is not already SEND or
+    WAIT_AFTER_RTS, call `pl011_rs485_tx_start()`. If that leaves the
+    state at WAIT_AFTER_RTS, drop the lock,
+    `msleep(delay_rts_before_send)`, re-lock, and move to SEND if the
+    timer hasn't already. Then set BRK.
+  - **During the break:** `rs485_tx_stop()` is a no-op, so an empty TX
+    path cannot drop the transceiver mid-break.
+  - **Break off:** clear the flag. If TX is stopped, or there is no
+    queued DMA and the xmit FIFO is empty, run the normal
+    `rs485_tx_stop()` sequence (drain plus `delay_rts_after_send`).
+  - The `trigger_start_tx` timer no longer restarts TX while the tty is
+    stopped.
+- **2.3 Category.** Record: logic/correctness bug in the RS485 TX state
+  machine. Break is not treated as transmit activity, so the transceiver
+  is never enabled for it.
+- **2.4 Quality.** Record: the code is careful. Every exit path clears
+  the flag (break end, shutdown, rs485_config). `msleep` is legal
+  because `uart_break_ctl()` runs under `guard(mutex)(&port->mutex)`
+  (checked in `serial_core.c`). Non-RS485 ports see no change:
+  `rs485_break` is only set when `SER_RS485_ENABLED`. The only change
+  outside break handling is the `uart_tx_stopped()` check in
+  `trigger_start_tx`. In normal operation `stop_tx` already moves the
+  state out of WAIT_AFTER_RTS when TX stops, so that check rarely fires.
+  Regression risk is low to medium and confined to RS485 plus break.
 
-### Phase 4 — Mailing lists
+## Phase 3: Git history
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID and found one
-  revision, v1, submitted September 7, 2026. The four-message thread
-  contains the submission, an automated review, Manivannan’s review, and
-  Bartosz’s upstream acceptance. Manivannan mentioned a possible generic
-  iterator but endorsed the patch as written. The thread contains no NAK
-  or stable nomination. [Review](https://lists.openwall.net/linux-
-  kernel/2026/09/09/1191) · [Maintainer
-  reply](https://lists.openwall.net/linux-kernel/2026/09/09/1510)
-- **4.2 Record:** `b4 dig -w` confirmed both maintainers received the
-  submission, along with `linux-pci`, `linux-pm`, and `linux-kernel`.
-  [Original thread](https://lore.kernel.org/all/20260907122129.1577279-
-  1-wei.deng@oss.qualcomm.com/)
-- **4.3 Record:** The submission itself is the hardware report. A
-  targeted archive search returned that report. It documents one board
-  configuration. An independent affected-user count and a post-fix
-  hardware test are unverified.
-- **4.4 Record:** `b4 dig -a` returned a standalone submission, and the
-  upstream maintainer identified it as `[1/1]`. There is no companion
-  patch in the series.
-- **4.5 Record:** Stable-archive searches by subject and by `TC9562
-  WCN6855 serdev` returned no matches. I found no stable-specific
-  objection or nomination in those searches.
+- **3.1 Blame.** Record: `pl011_break_ctl()` dates back to 2005, with
+  2014/2015/2023 edits. The RS485 state machine came from 8d479237727c
+  ("add RS485 support", v5.15 merge window). The bug has existed since
+  RS485 support was added.
+- **3.2 Fixes: tag.** Record: none. The effective origin is
+  8d479237727c, which is in this tree.
+- **3.3 File history.** Record: upstream order is 8a9750209596b (honour
+  `delay_rts_before_send` for every write), then 97f85204275ae (keep
+  transmitter enabled when disabling RS485), then this commit. v2 was
+  explicitly "rebased onto tty-testing, which has the RS485 TXE and
+  delay_rts_before_send fixes". Both are in 7.3.6 as 86e5bd2e911ad and
+  7a74f375e55db. No later fix for this commit exists in origin/master
+  (v7.4-rc5).
+- **3.4 Author.** Record: Nicolai Buchwitz wrote the two sibling RS485
+  fixes (both tagged Fixes/Cc: stable and both already in 7.3.6). The
+  author is not the maintainer. Greg applied all three.
+- **3.5 Dependencies.** Record: the code depends on the WAIT_AFTER_RTS
+  handling from 8a9750209596b and the `rs485_config` disable path from
+  97f85204275ae; both are present. `uart_tx_stopped`, `kfifo_is_empty`,
+  `msleep` (via `linux/delay.h`) and `dmatx.queued` all exist here. It
+  works standalone in this tree.
 
-### Phase 5 — Code semantics
+## Phase 4: Mailing list
 
-- **5.1 Record:** The affected functions are the new parent matcher, the
-  PCI bus notifier, and the existing-device serdev scan.
-- **5.2 Record:** `pwrseq_pcie_m2_probe()` calls the scan and then
-  registers the PCI notifier. The driver core delivers device-add and
-  device-removed events through a blocking notifier chain. Both entry
-  points therefore handle device lifecycle events.
-  [Probe](/home/sasha/linux-cve/drivers/power/sequencing/pwrseq-
-  pcie-m2.c:552) · [Bus notifier](/home/sasha/linux-
-  cve/drivers/base/bus.c:1093)
-- **5.3 Record:** On a matching addition,
-  `pwrseq_pcie_m2_create_serdev_one()` finds the UART controller,
-  creates a Bluetooth OF node, and calls `serdev_device_add()`. On
-  removal the notifier calls `pwrseq_pcie_m2_remove_serdev()`. The
-  Qualcomm Bluetooth driver has a matching `qcom,wcn6855-bt` entry.
-  [Serdev creation](/home/sasha/linux-
-  cve/drivers/power/sequencing/pwrseq-pcie-m2.c:267) · [Bluetooth
-  driver](/home/sasha/linux-cve/drivers/bluetooth/hci_qca.c:2792)
-- **5.4 Record:** PCI setup assigns the endpoint’s device parent to its
-  bus bridge. Thus ordinary enumeration on the switched topology reaches
-  the faulty comparison without a userspace action. A user sees the
-  consequence when the expected Bluetooth device fails to appear. [PCI
-  parent assignment](/home/sasha/linux-cve/drivers/pci/probe.c:2036)
-- **5.5 Record:** Searching `drivers/power/sequencing/` found exactly
-  the two immediate-parent OF comparisons addressed by the patch. The
-  separate `pwrseq_pcie_m2_match()` compares a power-sequencing consumer
-  with a graph peer and serves a different purpose. [Consumer
-  matching](/home/sasha/linux-cve/drivers/power/sequencing/pwrseq-
-  pcie-m2.c:167)
+- **4.1 Submission.** Record: `b4 dig -a` found v1 (2026-10-11) and v2
+  (2026-10-13); v2 is what was applied. The v1→v2 change was a rebase
+  only.
+- **4.2 Reviewers.** Record: sent to Russell King, Greg KH and Jiri
+  Slaby, Cc Lino Sanfilippo (the RS485 author), linux-serial and LKML.
+  The only replies were Sashiko ("no issues") on both versions and
+  Greg's "Does not apply to the tty-testing branch" on v1. There was no
+  human code review and no NAK.
+- **4.3 Bug report.** Record: none external; the author found it on
+  hardware (CM5 DMX master). They also note the 8250 em485 code probably
+  has the same issue.
+- **4.4 Series.** Record: single patch. The related RS485 fixes are
+  separate patches already in the tree.
+- **4.5 Stable discussion.** Record: none found. Related precedent:
+  max310x commit 4efacb600bf98 (same bug class) is in 7.3.y as
+  8b8ef09b1340a.
 
-### Phase 6 — Local applicability
+## Phase 5: Code semantics
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138`. Both faulty predicates are present. The compiled local
-  Lemans IFP device tree links connector port 0 to the root port and
-  port 3 to UART17, with the switch bridges below that root port.
-  [Notifier predicate](/home/sasha/linux-
-  cve/drivers/power/sequencing/pwrseq-pcie-m2.c:397) · [Probe
-  predicate](/home/sasha/linux-cve/drivers/power/sequencing/pwrseq-
-  pcie-m2.c:471) · [Connector graph](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/qcom/lemans-evk.dts:123)
-- **6.2 Record:** `git apply --check --verbose` accepted all three
-  standard diff hunks with a four-line offset. No backport edits were
-  required. The patched driver compiled as an arm64 object with PCI, OF,
-  dynamic OF, serdev, and the M.2 sequencing driver enabled.
-- **6.3 Record:** The target file’s history and current contents show no
-  equivalent ancestry fix. There is one hardware-description discrepancy
-  worth preserving. The submission names a TC9562 with node-less
-  bridges. Local board commit `b64abb26a291` names a TC9563, and the
-  shipped overlay explicitly describes the bridges. The local immediate-
-  parent comparison fails in either representation because the connector
-  graph names the root port. [Local switch hierarchy](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/qcom/lemans-evk-ifp-mezzanine.dtso:218)
+- **5.1 Functions.** Record: `pl011_break_ctl`, `pl011_rs485_tx_stop`,
+  `pl011_trigger_start_tx`, `pl011_shutdown`, `pl011_rs485_config`, and
+  the new `pl011_dma_tx_queued`.
+- **5.2 Callers.** Record: `break_ctl` is reached from the
+  TIOCSBRK/TIOCCBRK/TCSBRK ioctls (`tcsendbreak`) through
+  `uart_break_ctl()` under the port mutex. `rs485_tx_stop` is reached
+  from `pl011_stop_tx()` (TX IRQ, DMA completion, flow control) and the
+  stop hrtimer.
+- **5.3 Callees.** Record: `pl011_rs485_tx_start` (TXE/RTS plus the
+  start hrtimer), `pl011_start_tx`, `hrtimer_try_to_cancel`, `msleep`.
+- **5.4 Reachability.** Record: any user with the tty open can call
+  `tcsendbreak()`; the fix only matters when RS485 is enabled via DT or
+  TIOCSRS485.
+- **5.5 Similar code.** Record: max310x had the same bug and was fixed
+  in 7.3.y; 8250 em485 likely has it too (author's claim, not checked).
 
-### Phase 7 — Subsystem
+## Phase 6: This tree
 
-- **7.1 Record:** **PERIPHERAL** in scope. This is the PCIe M.2
-  connector power-sequencing driver’s Bluetooth enumeration path. PCI
-  core and the Bluetooth subsystem have no changed files.
-- **7.2 Record:** The subsystem is active. The latest 20 local power-
-  sequencing commits include M.2 device IDs, regulator cleanup,
-  sequencing-core fixes, and a build fix. File history places the faulty
-  comparisons at the introduction of their respective paths.
+- **6.1 Code present?** Record: yes. The RS485 state machine and
+  `break_ctl` are in 7.3.6, and the bug is present.
+- **6.2 Backport difficulty.** Record: `git apply --check` succeeds. The
+  file differs from the upstream parent only in unrelated DMA API
+  conversions (`dmaengine_get_dma_device` and similar), none in the
+  patched hunks.
+- **6.3 Related fixes already here?** Record: none for pl011 break; the
+  two prerequisite RS485 fixes are present.
 
-### Phase 8 — Impact and risk
+## Phase 7: Subsystem
 
-- **8.1 Record:** The affected population is hardware- and
-  configuration-specific. It requires the M.2 sequencing driver, a
-  connector exposing PCIe and UART, and a supported card behind an
-  intervening bridge. [Kconfig](/home/sasha/linux-
-  cve/drivers/power/sequencing/Kconfig:40)
-- **8.2 Record:** On that topology the mismatch is deterministic. It
-  occurs during the scan at probe or on later PCI addition. Ordinary
-  boot enumeration suffices. I found no direct unprivileged software
-  trigger in the traced paths. The PCI bus rescan attribute is owner-
-  write-only. [PCI rescan](/home/sasha/linux-cve/drivers/pci/pci-
-  sysfs.c:463)
-- **8.3 Record:** **HIGH for the affected peripheral.** The guard
-  silently skips creation of the UART Bluetooth device, losing the
-  entire Bluetooth function through this driver. The evidence
-  establishes a functional failure. It supplies no crash, corruption, or
-  security impact.
-- **8.4 Record:** **High benefit on affected hardware, low regression
-  risk.** The change restores both enumeration orders with one
-  predicate. The remaining scope concern is a topology with multiple
-  supported cards below one graph-linked root port, where ancestry alone
-  cannot distinguish the slots. That follows from the matching rule.
-  Such a failure was neither reported nor observed in this review.
+- **7.1** Record: TTY serial, PL011 driver. Peripheral, but PL011 is a
+  very common ARM UART (Raspberry Pi, many SoCs), and RS485 is used in
+  industrial and lighting setups.
+- **7.2** Record: active; several pl011 RS485 fixes landed in 7.3 and
+  7.4.
 
-### Phase 9 — Decision
+## Phase 8: Impact and risk
 
-- **9.1 Record:** Evidence for backporting includes an existing
-  supported card, a matching topology in the local board description,
-  two verified paths that skip Bluetooth creation, maintainer review,
-  clean application, a successful arm64 build, and focused behavioral
-  tests. The limitations are the broader subtree match and lack of a
-  physical-board retest.
-- **9.2 Record:** The six requested criteria give the following results.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8)
+- **8.1 Who is affected.** Record: PL011 ports in RS485 mode that use
+  breaks (DMX512, LIN-style framing).
+- **8.2 Trigger.** Record: every break sent in RS485 mode. It fails
+  deterministically, not as a race.
+- **8.3 Severity.** Record: total functional failure of break-led
+  protocols (no data corruption or crash). MEDIUM-HIGH for affected
+  users.
+- **8.4 Risk vs benefit.** Record: benefit is that a broken ioctl works
+  on the wire; risk is low to medium (65 lines, tested on hardware,
+  confined to RS485 plus break). The ratio is favourable.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Eight matched or rejected
-topologies behaved as expected with the exact helper. The patched driver
-compiled for arm64. |
-| Fixes a real user-visible bug | PASS | A supported card loses its
-Bluetooth serial device behind a switch. |
-| Important issue | PASS | Complete loss of Bluetooth on the affected
-configuration. |
-| Small and contained | PASS | One driver, 17 insertions, 2 deletions. |
-| No new feature or public API | PASS | Corrects connector association
-for IDs and interfaces the driver already handles. |
-| Applies to this checkout | PASS | Unmodified upstream diff applied and
-compiled against v7.3.6. |
+## Phase 9: Synthesis
 
-- **9.3 Record:** This qualifies under the ordinary real-bug rule. It
-  needs no device-ID, DT, or hardware-quirk exception.
-- **9.4 Record:** The verified loss of an existing hardware function and
-  the small, tested correction justify backporting to this checkout.
+- **For:**
+  - It is a real, deterministic bug since v5.15: TIOCSBRK does nothing
+    on the bus in RS485 mode.
+  - It was tested on real hardware.
+  - It is a single file, contained to the RS485 break path, and applies
+    cleanly.
+  - Its prerequisites are already in 7.3.6.
+  - The same fix for max310x is already in 7.3.y, which keeps behaviour
+    consistent across drivers.
+- **Against:**
+  - The author tagged the sibling fixes for stable but not this one; the
+    branch name is `devel-`.
+  - No human Reviewed-by.
+  - It adds an `msleep` and lock drop to `break_ctl`, a moderately
+    subtle state-machine interaction.
+- **Unresolved:** exact PL011 BRK behaviour on the pin while TXE is
+  clear (not checked against the TRM).
+- **Stable rules checklist:**
+  1. Correct and tested: PASS. Tested on hardware; my logic audit found
+     no issues.
+  2. Fixes a real bug: PASS.
+  3. Important: PASS, borderline. It is total failure of a feature for
+     RS485 users.
+  4. Small: PASS (+64/−1, one file).
+  5. No new API: PASS. Existing ioctl semantics, no new uAPI.
+  6. Applies: PASS.
+- **9.3 Exception category:** none.
+- **9.4 Decision:** YES. A user-visible bug with deterministic failure,
+  low risk outside RS485 plus break, and a matching max310x fix already
+  in this tree.
 
-### Verification
+## Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the repository root, `HEAD`, Makefile version, and `git
-describe`. Read the upstream commit object and compared its subject,
-body, author, and complete trailers with the submission. |
-| 2 | Read `git show --numstat` and every diff hunk. Inspected both
-local predicates, the PCI ID table, and controller and duplicate-device
-checks. Confirmed the helper compares the first non-PCI ancestor before
-stopping. |
-| 3 | Blamed both predicates, read both introducing diffs, and checked
-ancestry against release tags and `HEAD`. Examined path-limited file,
-author, and function history, `MAINTAINERS`, and the diff between the
-candidate’s parent and local driver. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read all four archived
-messages. Some direct web and archive fetches returned errors, including
-HTTP 403 and 503. The `b4` mbox recovered the discussion. Separate `lei`
-searches found the original hardware report and no stable-list matches
-for the tested queries. |
-| 5 | Semcode was unavailable. Used `git grep` and source inspection to
-trace platform probe, PCI parent assignment, bus notifications, serdev
-creation/removal, and the Bluetooth compatible match. Searched sibling
-sequencing code for the same predicate. |
-| 6 | Checked local ancestry, file history, and all patch hunks. Applied
-the patch to a temporary copy. Two initial build attempts exposed
-omitted inputs in that temporary source copy. Restoring those v7.3.6
-build inputs produced a successful arm64 object. Built the combined
-Lemans IFP DTB and verified reciprocal PCIe/UART graph links and the
-switch nodes beneath the root port. The reviewed checkout’s driver was
-left untouched. |
-| 7 | Read the driver Kconfig and both maintainer entries. Inspected the
-latest 20 local commits under `drivers/power/sequencing/`. |
-| 8 | Compiled and ran the exact new helper against the old scan
-expression using modeled device structures. All eight cases passed. They
-covered direct PCI attachment, two node-less bridges, two bridges with
-nonmatching nodes, an unrelated root, a missing parent, a direct non-PCI
-match, a non-PCI match after a PCI hop, and a target beyond the non-PCI
-boundary. Checked the PCI rescan implementation and sysfs mode. |
-| 9 | Read the checkout’s stable rules and weighed the verified
-functional loss against the expanded subtree match. **Unverified:**
-physical-board operation after patching, the precise switch variant on
-the reporter’s board, and behavior with multiple qualifying cards under
-one shared root. |
+- [Phase 1] Read the upstream message of 1b6d660e038b6: no
+  Fixes/Cc/Reported tags; DMX512 symptom described.
+- [Phase 2] Read the diff hunks and the in-tree `pl011_rs485_tx_start`,
+  `pl011_rs485_tx_stop`, `pl011_stop_tx`, `pl011_start_tx` and
+  `pl011_trigger_start_tx`. Walked the state transitions for break
+  on/off, stopped tty, and `rs485_config` disabling RS485 mid-break.
+- [Phase 2] Read `uart_break_ctl()` in `serial_core.c`: it holds
+  `guard(mutex)(&port->mutex)`, so `msleep` is legal.
+- [Phase 3] `git blame` on `pl011_break_ctl`: lines from 2005–2023. `git
+  describe --contains 8d479237727c` gives the v5.15 merge window.
+- [Phase 3] `git merge-base --is-ancestor`: 86e5bd2e911ad, 7a74f375e55db
+  and 8b8ef09b1340a are all in HEAD.
+- [Phase 3] `git log origin/master -- amba-pl011.c`: no follow-up fix
+  after 1b6d660e038b6 up to v7.4-rc5.
+- [Phase 4] `b4 dig -a`: v1 (2026-10-11) and v2 (2026-10-13); v2
+  applied.
+- [Phase 4] `lei q` on both message-ids: only Sashiko "no issues"
+  replies and Greg's "does not apply" on v1; no NAK or human review.
+- [Phase 5] `git log --grep` found max310x 4efacb600bf98 (same bug
+  class, Fixes: tag), present here as 8b8ef09b1340a.
+- [Phase 6] `git describe HEAD` gives v7.3.6.
+- [Phase 6] `git apply --check` of the format-patch succeeds.
+- [Phase 6] Diff of the file from the upstream parent to HEAD: only DMA
+  API hunks, none overlapping the patch.
+- UNVERIFIED: whether 8250 em485 has the same bug (author's claim).
+- UNVERIFIED: PL011 pin behaviour with BRK set and TXE clear.
+- UNVERIFIED: the hardware test; I relied on the author's statement.
+- NOT RUN: a compile test. The touched code and every symbol it uses are
+  identical to the upstream parent.
 
 **YES**
 
- drivers/power/sequencing/pwrseq-pcie-m2.c | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+ drivers/tty/serial/amba-pl011.c | 65 ++++++++++++++++++++++++++++++++-
+ 1 file changed, 64 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/power/sequencing/pwrseq-pcie-m2.c b/drivers/power/sequencing/pwrseq-pcie-m2.c
-index 5fe11e9540d14..211e9050352c1 100644
---- a/drivers/power/sequencing/pwrseq-pcie-m2.c
-+++ b/drivers/power/sequencing/pwrseq-pcie-m2.c
-@@ -378,6 +378,21 @@ static void pwrseq_pcie_m2_remove_serdev(struct pwrseq_pcie_m2_ctx *ctx,
- 	mutex_unlock(&ctx->list_lock);
+diff --git a/drivers/tty/serial/amba-pl011.c b/drivers/tty/serial/amba-pl011.c
+index c5e3b120060f9..5e1a6122cd177 100644
+--- a/drivers/tty/serial/amba-pl011.c
++++ b/drivers/tty/serial/amba-pl011.c
+@@ -327,6 +327,7 @@ struct uart_amba_port {
+ 	char			type[12];
+ 	ktime_t			rs485_tx_drain_interval; /* nano */
+ 	enum pl011_rs485_tx_state	rs485_tx_state;
++	bool			rs485_break;
+ 	struct hrtimer		trigger_start_tx;
+ 	struct hrtimer		trigger_stop_tx;
+ 	bool			console_line_ended;
+@@ -1280,6 +1281,11 @@ static inline bool pl011_dma_rx_running(struct uart_amba_port *uap)
+ 	return uap->using_rx_dma && uap->dmarx.running;
  }
  
-+static bool pwrseq_pcie_m2_pci_parent_matches(struct pci_dev *pdev,
-+					       struct device_node *pci_parent)
++static inline bool pl011_dma_tx_queued(struct uart_amba_port *uap)
 +{
-+	struct device *dev = pdev->dev.parent;
++	return uap->dmatx.queued;
++}
 +
-+	while (dev) {
-+		if (dev->of_node == pci_parent)
-+			return true;
-+		if (!dev_is_pci(dev))
-+			break;
-+		dev = dev->parent;
-+	}
+ #else
+ /* Blank functions if the DMA engine is not available */
+ static inline void pl011_dma_remove(struct uart_amba_port *uap)
+@@ -1331,6 +1337,11 @@ static inline bool pl011_dma_rx_running(struct uart_amba_port *uap)
+ 	return false;
+ }
+ 
++static inline bool pl011_dma_tx_queued(struct uart_amba_port *uap)
++{
 +	return false;
 +}
 +
- static int pwrseq_pcie_m2_notify(struct notifier_block *nb, unsigned long action,
- 			      void *data)
+ #define pl011_dma_flush_buffer	NULL
+ #endif
+ 
+@@ -1358,6 +1369,10 @@ static void pl011_rs485_tx_stop(struct uart_amba_port *uap)
  {
-@@ -392,7 +407,7 @@ static int pwrseq_pcie_m2_notify(struct notifier_block *nb, unsigned long action
- 	 */
- 	struct device_node *pci_parent __free(device_node) =
- 			of_graph_get_remote_node(dev_of_node(ctx->dev), 0, 0);
--	if (!pci_parent || (pci_parent != pdev->dev.parent->of_node))
-+	if (!pci_parent || !pwrseq_pcie_m2_pci_parent_matches(pdev, pci_parent))
- 		return NOTIFY_DONE;
+ 	struct uart_port *port = &uap->port;
  
- 	switch (action) {
-@@ -466,7 +481,7 @@ static int pwrseq_pcie_m2_create_serdev(struct pwrseq_pcie_m2_ctx *ctx)
++	/* pl011_break_ctl() stops the transmission when the break ends */
++	if (uap->rs485_break)
++		return;
++
+ 	if (uap->rs485_tx_state == SEND)
+ 		uap->rs485_tx_state = WAIT_AFTER_SEND;
  
- 	/* Create serdev for existing PCI devices if required */
- 	for_each_pci_dev(pdev) {
--		if (!pdev->dev.parent || pci_parent != pdev->dev.parent->of_node)
-+		if (!pwrseq_pcie_m2_pci_parent_matches(pdev, pci_parent))
- 			continue;
+@@ -1480,7 +1495,9 @@ static enum hrtimer_restart pl011_trigger_start_tx(struct hrtimer *t)
+ 	uart_port_lock_irqsave(&uap->port, &flags);
+ 	if (uap->rs485_tx_state == WAIT_AFTER_RTS) {
+ 		uap->rs485_tx_state = SEND;
+-		pl011_start_tx(&uap->port);
++		/* A break can arm the timer while TX is stopped */
++		if (!uart_tx_stopped(&uap->port))
++			pl011_start_tx(&uap->port);
+ 	}
+ 	uart_port_unlock_irqrestore(&uap->port, flags);
  
- 		if (!pci_match_id(pwrseq_m2_pci_ids, pdev))
+@@ -1773,16 +1790,60 @@ static void pl011_break_ctl(struct uart_port *port, int break_state)
+ {
+ 	struct uart_amba_port *uap =
+ 	    container_of(port, struct uart_amba_port, port);
++	struct tty_port *tport = &port->state->port;
++	bool rs485 = port->rs485.flags & SER_RS485_ENABLED;
+ 	unsigned long flags;
+ 	unsigned int lcr_h;
+ 
+ 	uart_port_lock_irqsave(&uap->port, &flags);
++
++	/*
++	 * In RS485 mode the transceiver only drives the bus while
++	 * transmitting. Treat a break as a transmission.
++	 */
++	if (rs485 && break_state == -1 && !uap->rs485_break) {
++		uap->rs485_break = true;
++
++		/* Pending data already enabled the transceiver */
++		if (uap->rs485_tx_state != SEND &&
++		    uap->rs485_tx_state != WAIT_AFTER_RTS)
++			pl011_rs485_tx_start(uap);
++
++		/*
++		 * Wait out delay_rts_before_send before starting the break.
++		 * The state stays WAIT_AFTER_RTS, so the TX path behaves as
++		 * without a break. Start it here if trigger_start_tx is late.
++		 */
++		if (uap->rs485_tx_state == WAIT_AFTER_RTS) {
++			uart_port_unlock_irqrestore(&uap->port, flags);
++			msleep(port->rs485.delay_rts_before_send);
++			uart_port_lock_irqsave(&uap->port, &flags);
++
++			if (uap->rs485_tx_state == WAIT_AFTER_RTS) {
++				hrtimer_try_to_cancel(&uap->trigger_start_tx);
++				uap->rs485_tx_state = SEND;
++				if (!uart_tx_stopped(port))
++					pl011_start_tx(port);
++			}
++		}
++	}
++
+ 	lcr_h = pl011_read(uap, REG_LCRH_TX);
+ 	if (break_state == -1)
+ 		lcr_h |= UART01x_LCRH_BRK;
+ 	else
+ 		lcr_h &= ~UART01x_LCRH_BRK;
+ 	pl011_write(lcr_h, uap, REG_LCRH_TX);
++
++	if (break_state == 0 && uap->rs485_break) {
++		uap->rs485_break = false;
++		/* An active TX path stops the transmission when it is done */
++		if (rs485 && (uart_tx_stopped(port) ||
++			      (!pl011_dma_tx_queued(uap) &&
++			       kfifo_is_empty(&tport->xmit_fifo))))
++			pl011_rs485_tx_stop(uap);
++	}
++
+ 	uart_port_unlock_irqrestore(&uap->port, flags);
+ }
+ 
+@@ -2103,6 +2164,7 @@ static void pl011_shutdown(struct uart_port *port)
+ 	hrtimer_cancel(&uap->trigger_stop_tx);
+ 
+ 	uart_port_lock_irq(port);
++	uap->rs485_break = false;
+ 	if (uap->rs485_tx_state != OFF)
+ 		pl011_rs485_tx_stop_now(uap);
+ 	uart_port_unlock_irq(port);
+@@ -2399,6 +2461,7 @@ static int pl011_rs485_config(struct uart_port *port, struct ktermios *termios,
+ 	struct uart_amba_port *uap =
+ 		container_of(port, struct uart_amba_port, port);
+ 
++	uap->rs485_break = false;
+ 	if ((port->rs485.flags & SER_RS485_ENABLED) &&
+ 	    !(rs485->flags & SER_RS485_ENABLED)) {
+ 		bool tx_pending = uap->rs485_tx_state == WAIT_AFTER_RTS;
 -- 
 2.53.0
 
