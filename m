@@ -1,63 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875093;
-	b=vc4/f2tbFu5C8NqOvKKRE7kpmCEWfP7DrWPS55pXlR/xBm5r/oZBYfeSrT92P0dhrtqN
-	 uAbP/5A8iezVL/ADYqDNGyMpWaFUG7kNIRW7bVgyjst5PaKG0B4Ap/N4KyhDfNUuz0npw
-	 3U9tczfN4tfR8iHhTd38+D3CZjFIVs3FtxKvzTiTZQGwW2leOotk6TWJ71mYHPl7SNr7q
-	 D3BnJOksxeEDoGiEUcG0Xqr79ORcsxRjCxzh4laxujRh4UyQmdPqu33pt+x/KZZxWJFJT
-	 0fJvoLptA0fk7ZRAlKsy9OSGxjGOwaCXUZlec7dku6byUvg4MJrbgCRz59pLix+uP2A==
+	t=1797875095;
+	b=pDFwZ9ip+F6LnfNnZCmPZwzyLq7JjA79QgOeqeKP3jnoSKfG01pOgaJy0ZzEu3CVCTqR
+	 keelOYQhcS4E1SWAe+xVujdp4831pqGnLaCyCiLRaiM9uQWZ7u9rUqo/ih7KB5u5vWsks
+	 wj7rptBk+7IyVOvwdP3CDt8uorN+bhEv/LD+xHNFEXjUCm9ShF8t6ELlzRcd++Io1AG8l
+	 +GZv+BR4dwOsnplVkr1LJEcBVHi4gAfVmDgwc0kj8kobYbZ/iv8xsJ17U5hPBNdsJy17Z
+	 HW02OuMaxmZ8mIoeU13yn5irDYem22jVsn3uvzTI9MOSo3bZ3jVFUOcHxTud6SlmUMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875093;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875095;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=H+tsMVXRCSTffUKQ5/AvHogUYcyUuwyBJu+m29lenZM=;
-	b=40QZnuSvzieiDOY+ZCVeLA/w5xYaskcHDoaUeQd8/EUVLMnV4VxVdGWWJ2e9V/d1BwGP
-	 7oow5OccSk9loufofOPq4VKWI6SZuGSHJ6AURceaZYZcN0pudNUWnNYA/AdUEbERt6JpX
-	 uU2iyOCtTI2rSv8SBGDdsS0cSkPlEIL86Y8Hy3RYzuUuKFr/tDNIjuBw6nWSaqDLwUZYz
-	 yo0mZ8i4hk1UTndhZ16hbKWX8T1mOSHWlZV4WcxLXHVQVRWacV8BA0vnydgZnjJyDgF06
-	 18uWEUS1yYTl+RltBXEW7+Co3PUVp9fzc2Ex7U/7F2pT1GKfAxHvvuGgF42hYMA84Lg==
+	bh=rZBuy8qk8Mhd2O+DMKPj3xgXKFInBilZ/DMmwkpakws=;
+	b=5SPVl2dgQrKxLU1HgavjMbkgxRIZTqEgUG+u0XqdLGYBMXpeIVk09w2HDMH0x26+DQy/
+	 eM5c6wM/fTj3hDfAv/TmSHXEMsHuLrQfcZtx0UhXbigtzbeVwZLa3XvMVYprMmi16GvKL
+	 u+AcfStim5JsYKlsxr5wD4wo6ibU4cFlQLGHP/t5w4GEr5ooKjB0hiFoT9PjWppWnPTU1
+	 fOITt8HZDQ0uVlrl6sWLLItkV6k6XddoBc+o4KYfjzcpk+TXfHGFxB4YeUWi6fDbzLxnJ
+	 Kh9cymK2/k5aHwsdVVDNYo9Ly5OiOuw7rkT1ZUqkMqBw2UOJ9bVIdjoRP8t9KU1VnzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Zi/k97ry";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQ+40YeJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF73C60726F3;
-	Mon, 21 Dec 2026 17:44:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BFB66073B75;
+	Mon, 21 Dec 2026 17:44:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zi/k97ry
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F53D1F000DB;
-	Mon, 21 Dec 2026 17:44:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQ+40YeJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E6471F000E8;
+	Mon, 21 Dec 2026 17:44:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875092;
-	bh=H+tsMVXRCSTffUKQ5/AvHogUYcyUuwyBJu+m29lenZM=;
+	s=k20260515; t=1797875095;
+	bh=rZBuy8qk8Mhd2O+DMKPj3xgXKFInBilZ/DMmwkpakws=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Zi/k97ry0nXH0xuyhtqA6xKisb0b/2c9VjZ2d/u50ObSM22lxW0u2QU4pThzqzjZD
-	 dE2O9tgIavNdjCpdyoAPlHXi3VpPN5GfYHhIVmJvns9oAwDdDwHqSGkgNjJ8zykWMz
-	 VPfOlcWwBGKnpxOoUJokcPZurSSn/XoVh9nC5r6fJIaEh1X+oqKzKrfPG5+GLM7U8c
-	 vxSGSMGBbD/CNvly/G/Xg+hZ7nywhZUaeZJOAgoKSuPWnQfu4hp8mDOHGLYz3WPSh3
-	 550QAWDbaNqhsSBcmeY+LmGJSkhxjrDTehSQgE/1aAwQghLRG60unc0I0eIr8hRMFT
-	 XVxRlmHUlt9ig==
+	b=WQ+40YeJcQu2zOCLQQAP7cHky5vDB6R7jkN6oySam/6NV0WE1LLZMQB9x3U/CyVOn
+	 MwszjhJdOOmQsuogLb+LzAuVIRgMeNuHQlYfiVlYmsCnyrccI4FbaZ69rc5DozRSvS
+	 y5LLBj47uM21LQ0Ytd9BGKqYr6jY/WEkw+7TFpYnCyceShLBZXflNWNzrMchhWkHXf
+	 zfeyBSWi5Bg3MB75GwBApalp0mrQU30TEtpkBpOtsk7ZGKdP0SZ/Q14mHcXGLCw+Jt
+	 ewvzrW4R81K5iGsyOweKjavBZTTcYssFlNZZyweu1J24rhVMe6XoCG/lz4p2Nou2Hb
+	 EQDfWH35+vATw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	Sumit Garg <sumit.garg@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	sumit.garg@linaro.org,
+	jejb@linux.ibm.com,
+	zohar@linux.ibm.com,
+	dhowells@redhat.com,
+	paul@paul-moore.com,
+	jmorris@namei.org,
+	serge@hallyn.com,
+	linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] wifi: iwlwifi: poke the config space in case of command timeout
-Date: Mon, 21 Dec 2026 12:05:52 -0500
-Message-ID: <20261221171316.1184659-1037-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] KEYS: trusted: TEE: Disable sysfs bind attributes
+Date: Mon, 21 Dec 2026 12:05:53 -0500
+Message-ID: <20261221171316.1184659-1038-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,210 +78,313 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+From: Jarkko Sakkinen <jarkko@kernel.org>
 
-[ Upstream commit a552da3e4fd01672c4f72754f0d2ca21d943302b ]
+[ Upstream commit a361f81c2db79f92e5af145d7728ab757d81f55d ]
 
-There is a race between the PCI link power save flow and the
-notification flow from the firmware. The firmware prepares the
-notification in DRAM and then sends an MSI-X message to interrupt the
-CPU and let it know it can handle the notification. In case the PCI
-link goes L1.2 between the access to the DRAM to copy the notification
-and the MSI-X interrupt, the host won't be interrupted.
+Suppress sysfs bind and unbind attributes on trusted_key_driver so that
+userspace cannot unbind the driver and unregister key_type_trusted while
+the trusted module remains loaded.
 
-Add a work-around to cope with this situation. If the command response
-was not received after 200ms, read the config space of the device just
-to wake up the link. This will allow the MSI-X interrupt to go through
-and the CPU will get the interrupt.
-
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221501
-Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
-Link: https://patch.msgid.link/20260922144819.ef433f3da32b.I017c1c7a1dd3ac6f111d4640966968b82f37e291@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The code this patch touches is unchanged in 7.3.6 and the patch applies
-cleanly. It works around a hardware race, reported by users, that ends
-in command timeouts and forced firmware restarts. I recommend YES.
+I recommend backporting `a361f81c2db7` to the checked-out **v7.3.6**
+tree. A privileged sysfs unbind of one TEE client unregisters the global
+`trusted` key type while the module remains loaded. On this tree,
+unregistration marks existing keys of that type dead and destroys their
+payloads. Rebinding can restore the type for new keys, but it cannot
+restore those live key instances. The patch closes that administrative
+path with one driver flag and applies cleanly. [TEE
+driver](/home/sasha/linux-cve/security/keys/trusted-
+keys/trusted_tee.c:247) · [Key-type unregistration](/home/sasha/linux-
+cve/security/keys/key.c:1263) · [Payload destruction](/home/sasha/linux-
+cve/security/keys/gc.c:366)
 
-**Phase 1: Commit message**
-- **1.1 Subject.** Record: `wifi: iwlwifi:` / "poke" / adds a
-  workaround: if a host command gets no response, read PCI config space
-  to wake the link.
-- **1.2 Tags.** Record: `Closes:` bugzilla 221501, `Link:` patch.msgid
-  (iwlwifi-next 02/15, 2026-09-22), SoB from the author (Emmanuel
-  Grumbach) and from Miri Korenblit, the iwlwifi maintainer. There is no
-  Reported-by, Tested-by, Reviewed-by or Fixes.
-- **1.3 Body.** Record: the firmware writes a notification to DRAM and
-  then sends an MSI-X. If the PCIe link drops into L1.2 between those
-  two steps, the interrupt never reaches the host. The command response
-  is lost and the 2s sync-command timeout fires.
-- **1.4 Hidden fix?** Record: yes. It is called a "work-around", but it
-  fixes a real hang/timeout. It belongs with the hardware workarounds.
+### Phase 1 — Commit message
 
-**Phase 2: Diff**
-- **2.1 Scope.** Record: one file (`pcie/gen1_2/tx.c`), +27/−4, one
-  function (`iwl_trans_pcie_send_hcmd_sync()`).
-- **2.2 Before and after.** Record: before, a single
-  `wait_event_timeout()` of 2s. After, a 200ms wait; if no response
-  arrives, one `pci_read_config_dword(PCI_VENDOR_ID)` plus a debug
-  print, then a 2s wait. The error path after a timeout is unchanged.
-- **2.3 Category.** Record: (h) hardware workaround for a link power
-  state race that drops an interrupt.
-- **2.4 Quality.** Record: obviously correct. The normal case still
-  returns as soon as the response arrives. The worst case only gets
-  200ms longer (2.2s instead of 2s). A config read is harmless in this
-  sleepable context. Regression risk is very low.
+- **1.1 Record:** Subsystem `KEYS: trusted: TEE`. Action `Disable`. The
+  stated intent is to prevent userspace from manually detaching the
+  trusted-key driver through sysfs.
+- **1.2 Record:** The complete trailers are `Reviewed-by: Sumit Garg
+  <sumit.garg@oss.qualcomm.com>` and `Signed-off-by: Jarkko Sakkinen
+  <jarkko@kernel.org>`. There is no `Fixes`, `Reported-by`, `Tested-by`,
+  `Acked-by`, `Link`, or `Cc` trailer.
+- **1.3 Record:** The author identifies a lifetime mismatch. Userspace
+  can trigger device removal and key-type unregistration independently
+  of module unload. The message gives no affected version, crash trace,
+  or incident report.
+- **1.4 Record:** This is an explicit behavioral fix. The important
+  consequence established from the local code is that unregistering the
+  type also invalidates existing keys. [Submitted patch](https://lore.ke
+  rnel.org/keyrings/20261112040242.247168-9-jarkko@kernel.org/) · [Local
+  key garbage collector](/home/sasha/linux-cve/security/keys/gc.c:226)
 
-**Phase 3: Git history**
-- **3.1 Blame.** Record: the wait/timeout code is long-standing (most
-  lines from 49101078be769e, which is well before 7.3).
-- **3.2 Fixes tag.** Record: none, so nothing to follow.
-- **3.3 Related changes.** Record: mainline's later changes to this file
-  are a folder-move revert (fb15d5e114151) and a TSO leak fix. Neither
-  is needed here. There is no follow-up fix to a552da3e4fd01 in
-  mainline: no "Fixes: a552da3e4fd0" commits, and the code is unchanged
-  in v7.4-rc5.
-- **3.4 Author.** Record: Emmanuel Grumbach is a long-time Intel iwlwifi
-  developer; the maintainer applied the patch.
-- **3.5 Dependencies.** Record: standalone. `IWL_DEBUG_HC` (iwl-
-  debug.h:185) and `trans_pcie->pci_dev` (internal.h:552) exist in this
-  tree.
+### Phase 2 — Diff
 
-**Phase 4: Mailing list**
-- **4.1 Thread.** Record: `b4 dig` found it as patch 02/15 of the
-  "iwlwifi updates 2026-09-22" pull for iwlwifi-next. Only one version
-  was posted, and the thread has no replies (16 messages: the cover
-  letter plus 15 patches).
-- **4.2 Reviewers.** Record: none on the list; the maintainer took it.
-- **4.3 Bug report.** Record: bugzilla 221501 could not be read: a web
-  fetch returned 403 and a curl request was denied by the permission
-  checker. A lore search found that the same bug is closed by an earlier
-  fix, 093305d801fae ("pcie: simplify the resume flow if fast resume is
-  not used"). That fix was tagged Cc: stable, went out in 6.18 and 7.0
-  stable reviews, and is already in this tree (v7.1-rc7). So the bug was
-  a real user report, and this patch is the second workaround for it.
-- **4.4 Series.** Record: the other 14 patches in the pull are
-  unrelated.
-- **4.5 Stable discussion.** Record: none found for this patch.
+- **2.1 Record:** One file, `security/keys/trusted-keys/trusted_tee.c`,
+  with two lines added and one removed. The sole hunk modifies the
+  static `trusted_key_driver` initializer. No function body changes.
+- **2.2 Record:** Previously the zero-initialized `suppress_bind_attrs`
+  field allowed the driver core to publish `bind` and `unbind`. Setting
+  it to `true` skips publication of both files at registration. The
+  `.name` edit changes alignment only.
+- **2.3 Record:** The bug category is object lifetime and availability.
+  A device-level control can tear down a system-wide key type. The fix
+  prevents that specific teardown path.
+- **2.4 Record:** The implementation is surgical. Automatic attachment
+  has a separate condition in `bus_add_driver()`. The compatibility cost
+  is that administrators lose both manual controls for this driver.
+  [Driver registration and attribute creation](/home/sasha/linux-
+  cve/drivers/base/bus.c:775) · [Flag definition](/home/sasha/linux-
+  cve/include/linux/device/driver.h:107)
 
-**Phase 5: Code reach**
-- Record: the path is `iwl_trans_send_cmd()` →
-  `iwl_trans_pcie_send_hcmd()` (iwl-trans.c:322) →
-  `iwl_trans_pcie_send_hcmd_sync()`. Every synchronous firmware command
-  on PCIe iwlwifi devices goes through it, so it runs constantly in
-  normal operation.
-- Record: on timeout the driver calls `iwl_trans_pcie_sync_nmi()`, which
-  forces a firmware NMI (`iwl_force_nmi`). The user gets a firmware
-  error dump and a restart, and WiFi drops.
+### Phase 3 — Git history
 
-**Phase 6: This tree (v7.3.6)**
-- Record: the code is identical to the mainline pre-image.
-- Record: `git apply --check` succeeds, with both hunks at offset −8.
-- Record: 093305d801fae, the earlier fix for the same bug, is already
-  here. It did not fully fix the problem, which is why this patch
-  exists.
+- **3.1 Record:** Blame attributes the registration, unregistration, and
+  original driver initializer to Sumit Garg’s `0a95ebc91305a`, *KEYS:
+  trusted: Introduce TEE based Trusted Keys*. It is an ancestor of
+  `HEAD`. The file is absent at `v5.12` and present at `v5.13-rc1`,
+  making v5.13 its first final release.
+- **3.2 Record:** The candidate has no `Fixes` target. I verified the
+  introducing commit independently through blame, its diff, release
+  tags, and ancestry.
+- **3.3 Record:** Local commits `7b7e532b58e89` and `c6ef3e90575b7`
+  migrated the driver to TEE-specific registration and bus callbacks.
+  Both are present. Upstream, the candidate follows `f8b462c497549` for
+  static-call initialization and `b8d381d5ed798` for session lifetime.
+- **3.4 Record:** Jarkko Sakkinen is a listed trusted-keys maintainer
+  and a recurring contributor to this directory. Sumit Garg is the
+  listed trusted-keys TEE maintainer and wrote the original backend.
+  [Maintainer entries](/home/sasha/linux-cve/MAINTAINERS:14457) · [TEE
+  maintainer entry](/home/sasha/linux-cve/MAINTAINERS:14496)
+- **3.5 Record:** Neither neighboring upstream change is an ancestor of
+  local `HEAD`. Neither is required for this flag. The local driver
+  already embeds `struct device_driver`, and the local driver core
+  already honors the field. Parent-device teardown remains a separate
+  issue.
 
-**Phase 7: Subsystem**
-- Record: an IMPORTANT driver, used on very many laptops. The subsystem
-  is actively developed.
+### Phase 4 — Mailing-list investigation
 
-**Phase 8: Impact and risk**
-- **Who:** Intel PCIe WiFi users whose links use L1.2 power saving.
-- **Trigger:** a timing race in normal operation.
-- **Failure:** "Error sending X: time out", then a forced firmware error
-  and restart (MEDIUM-HIGH).
-- **Benefit vs risk:** moderate-high benefit for very low risk.
+- **4.1 Record:** `b4 dig -c` matched RFC v3, and `-a` found v1 through
+  v3. A subject search found v4 through v6 as well. The v6 posting,
+  patch 8 of 13, has the **same Git patch ID** as the candidate. The
+  later v7 series omitted this hunk and proposed a separate change to
+  key-type unregistration. [Initial
+  submission](https://lore.kernel.org/linux-
+  integrity/20261102121518.1197453-2-jarkko@kernel.org/) · [b4 match](ht
+  tps://lore.kernel.org/keyrings/20261105005311.804098-7-
+  jarkko@kernel.org/) · [v6 patch](https://lore.kernel.org/keyrings/2026
+  1112040242.247168-9-jarkko@kernel.org/) · [v7 follow-up](https://lore.
+  kernel.org/keyrings/20261129170543.2915157-13-jarkko@kernel.org/)
+- **4.2 Record:** `b4 dig -w` confirmed that the recipients included
+  Sumit Garg, David Howells, James Bottomley, Mimi Zohar, `keyrings`,
+  and `linux-integrity`. Garg explicitly reviewed v5, and v6 carries his
+  trailer. I found no patch-specific NAK or request for a change in the
+  reviewed replies. [Garg’s
+  review](https://lore.kernel.org/keyrings/avF19RckYZWu_3FD@sumit-
+  xelite/)
+- **4.3 Record:** The commit provides no reporter or bug link. I found
+  no user incident, affected-user count, or hardware test report for
+  this hunk in the retrieved discussion.
+- **4.4 Record:** The series covered key garbage collection and module
+  pinning. Its cover letter distinguishes the static-call ordering fix,
+  TEE session synchronization, and suppression of the sysfs attributes.
+  Only the last behavior is under consideration here. [Series cover
+  letter](https://lists.openwall.net/linux-kernel/2026/11/12/569)
+- **4.5 Record:** I found no explicit stable nomination or objection for
+  this hunk in the retrieved replies. Direct queries to the stable
+  archive returned HTTP 403, including on retry, so a separate stable-
+  list discussion remains unverified.
 
-**Phase 9: Synthesis**
-- **For:** a real, user-reported bug in a widely used driver; small and
-  self-contained; applies cleanly; only touches the timeout path; same
-  bugzilla as a fix already shipped to stable.
-- **Against:** sent through -next without a stable tag; no review on the
-  list; the bugzilla details could not be checked.
-- **Stable rules:**
-  1. Obviously correct: PASS.
-  2. Real bug: PASS.
-  3. Important: PASS (firmware restart and connection loss).
-  4. Small: PASS (27/−4).
-  5. No new features: PASS.
-  6. Applies: PASS.
-- **Exception category:** hardware workaround.
+### Phase 5 — Code semantics
 
-**Verification:**
-- [Phase 1] `git show a552da3e4fd01`: the tags are as listed above; the
-  commit is in v7.4-rc1.
-- [Phase 2] Read the function in the local tree; the pre-image matches.
-- [Phase 3] `git blame`: the code is long-standing. A mainline log
-  search found no follow-up fix.
-- [Phase 4] `b4 dig -a` and `-m`: a single version with no replies.
-- [Phase 4] `lei` lore search: bug 221501 is also closed by
-  093305d801fae, which is in this tree.
-- [Phase 5] Checked the `send_hcmd` dispatch and the `sync_nmi` timeout
-  handling in this tree.
-- [Phase 6] `git describe` = v7.3.6; `git apply --check` is clean; the
-  helpers it uses exist here.
-- UNVERIFIED: the bugzilla contents (hardware, frequency, whether this
-  patch was tested there). The web fetch got 403 and the REST request
-  was denied.
+- **5.1 Record:** The changed object is `trusted_key_driver`. Its
+  relevant callbacks are `trusted_key_probe()` and
+  `trusted_key_remove()`. The patch changes neither body.
+- **5.2 Record:** `init_trusted()` selects the backend and calls its
+  initializer. `trusted_tee_init()` registers `trusted_key_driver`. The
+  TEE bus dispatches probe and remove through that driver’s callback
+  table. [Backend selection](/home/sasha/linux-
+  cve/security/keys/trusted-keys/trusted_core.c:376) · [TEE bus
+  callbacks](/home/sasha/linux-cve/drivers/tee/tee_core.c:1445)
+- **5.3 Record:** Probe opens the TEE context and session, then
+  registers `key_type_trusted`. Remove unregisters the type before
+  closing the session and context. The key core removes the type from
+  its lookup list and runs garbage collection. [Probe and
+  remove](/home/sasha/linux-cve/security/keys/trusted-
+  keys/trusted_tee.c:205) · [Unregistration](/home/sasha/linux-
+  cve/security/keys/key.c:1267)
+- **5.4 Record:** The verified path is `unbind_store()` → device detach
+  → `device_remove()` → TEE bus remove → `trusted_key_remove()`.
+  Existing trusted keys are marked dead. A subsequent `add_key()` for
+  `"trusted"` reaches a failed type lookup, which the creation path maps
+  to `-ENODEV` while the type is absent. [Sysfs
+  handler](/home/sasha/linux-cve/drivers/base/bus.c:235) · [Driver-core
+  removal](/home/sasha/linux-cve/drivers/base/dd.c:1357) · [Key
+  creation](/home/sasha/linux-cve/security/keys/key.c:835)
+- **5.5 Record:** The DCP and CAAM trusted-key backends unregister the
+  type in their backend exit paths. Other drivers also use
+  `suppress_bind_attrs` to opt out of manual binding. [DCP
+  exit](/home/sasha/linux-cve/security/keys/trusted-
+  keys/trusted_dcp.c:354) · [CAAM exit](/home/sasha/linux-
+  cve/security/keys/trusted-keys/trusted_caam.c:181) · [Another driver
+  using the flag](/home/sasha/linux-
+  cve/drivers/firmware/qcom/qcom_scm.c:2986)
+
+### Phase 6 — Local applicability
+
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The local Makefile agrees. The initializer omits the
+  flag, and the remove callback unregisters the type. [Local
+  initializer](/home/sasha/linux-cve/security/keys/trusted-
+  keys/trusted_tee.c:261)
+- **6.2 Record:** `git apply --check --verbose` succeeded at a 44-line
+  offset. I applied the unmodified commit diff to a temporary copy and
+  compiled both original and patched driver objects against this
+  checkout. GDB read the field as `false` before and `true` after. The
+  compiled `.text` was identical, and `.data` differed by exactly one
+  byte.
+- **6.3 Record:** The local file history, initializer, and driver-core
+  gate show no equivalent suppression. The checkout’s own `.config`
+  disables trusted keys and TEE. The object builds were targeted compile
+  checks, and I did not run a live OP-TEE test.
+
+### Phase 7 — Subsystem context
+
+- **7.1 Record:** **IMPORTANT**, with platform-specific exposure. The
+  changed code implements the TEE backend of kernel trusted keys. Its
+  build is gated by `CONFIG_TRUSTED_KEYS_TEE`, and its context match
+  requires OP-TEE with registered-memory support.
+  [Kconfig](/home/sasha/linux-cve/security/keys/trusted-keys/Kconfig:41)
+  · [Context match](/home/sasha/linux-cve/security/keys/trusted-
+  keys/trusted_tee.c:196)
+- **7.2 Record:** The latest 20 local trusted-keys directory commits
+  include active maintenance of several backends. The TEE file itself
+  has only six commits in the checked-out history, beginning with its
+  introduction.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** Affected systems have the TEE trusted-key backend
+  enabled, selected, and bound to a matching device. Consumers of
+  existing TEE-backed trusted keys can lose their live keys even though
+  the trusted module remains loaded.
+- **8.2 Record:** The trigger is an explicit administrative detach of
+  the bound client. Both sysfs attributes have mode `0200` and default
+  root ownership. No timing race is needed for the verified availability
+  failure. Its frequency in deployments is unknown. [Attribute
+  permissions](/home/sasha/linux-cve/drivers/base/bus.c:251) · [Default
+  ownership](/home/sasha/linux-cve/lib/kobject.c:50)
+- **8.3 Record:** **HIGH for affected workloads with live keys.**
+  Unregistration destroys existing payloads, and re-registering the type
+  does not recreate them. The evidence establishes loss of in-memory
+  keys and temporary loss of key creation. It does not establish a
+  kernel crash, privilege escalation, or loss of a separately saved
+  sealed blob. [Garbage collection](/home/sasha/linux-
+  cve/security/keys/gc.c:366) · [Trusted payload
+  destructor](/home/sasha/linux-cve/security/keys/trusted-
+  keys/trusted_core.c:323)
+- **8.4 Record:** The benefit outweighs the low implementation risk. A
+  device-level administrative operation currently invalidates every live
+  key of the type. The cost is concrete and narrow: workflows using this
+  driver’s manual sysfs bind or unbind files lose those operations.
+  Parent-device removal still follows its own path. [OP-TEE device
+  teardown](/home/sasha/linux-cve/drivers/tee/optee/device.c:183)
+
+### Phase 9 — Synthesis
+
+- **9.1 Record:** Evidence for backporting includes the verified
+  destruction of live keys, the TEE maintainer’s review, the existing
+  driver-core flag, the clean application, and the before-and-after
+  object check. Evidence against is the loss of an administrative
+  interface for a privileged trigger. Deployment frequency, independent
+  hardware testing, and any separate stable-list discussion remain
+  unverified.
+- **9.2 Record:** Applying the requested criteria against the [local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:9):
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | The driver-core gate is
+  explicit. Both objects compiled, and the field change was verified
+  directly. Testing was at object level. |
+  | Fixes a real user-visible bug | PASS | Manual detachment unregisters
+  the global type and invalidates existing trusted keys. |
+  | Important issue | PASS | Loss of live key payloads affects every
+  consumer holding those keys on the affected system. |
+  | Small and contained | PASS | One initializer, +2/−1, one functional
+  assignment. |
+  | No new feature or API | PASS | Uses an existing driver-core flag to
+  suppress two existing controls. |
+  | Applies to this tree | PASS | The original diff applies without
+  edits and the patched object compiles. |
+
+- **9.3 Record:** No exception category applies. The technical basis is
+  a driver and key-type lifetime bug.
+- **9.4 Record:** Backport the candidate to the checked-out tree. Its
+  standalone benefit is preventing manual TEE client detachment from
+  destroying live trusted keys.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Matched the supplied subject in path-limited Git history. `git
+show` confirmed the body, author, and two trailers. |
+| 2 | Inspected the patch, numstat, driver flag declaration, and both
+driver-core attribute gates. Confirmed one functional initializer
+change. |
+| 3 | Used line-limited blame, scoped file and author logs, commit
+inspection, release-tag file checks, and `merge-base --is-ancestor`.
+Established introduction, maintainer roles, and the status of the two
+neighboring changes. |
+| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Read archived
+submissions and replies, checked later revisions, and compared the v6
+and commit patch IDs. Both were
+`c2da93870719160faeb9228bc9b080ecf487ed6d`. General archive searches
+succeeded. Direct stable-list searches failed as recorded above. |
+| 5 | Semcode was unavailable. Used source searches and call-site reads
+in the driver core, TEE bus, trusted-key backends, key syscalls, and
+garbage collector to trace registration, removal, and user-visible
+effects. |
+| 6 | Verified `HEAD`, Makefile version, local configuration, file
+history, clean patch application, and both object builds. Checked the
+compiled field with GDB and compared the `.text` and `.data` sections.
+The tracked checkout was clean afterward. |
+| 7 | Read Kconfig, Kbuild, `MAINTAINERS`, the OP-TEE matching code, and
+subsystem-scoped history to establish exposure and activity. |
+| 8 | Checked sysfs mode and ownership, dead-key marking, the payload
+destructor, failed type lookup, and the independent parent-removal path.
+Severity and risk are judgments based on those effects. |
+| 9 | Compared the verified behavior and test scope with
+`Documentation/process/stable-kernel-rules.rst`. The decision relies on
+the local key-loss path. |
 
 **YES**
 
- .../wireless/intel/iwlwifi/pcie/gen1_2/tx.c   | 31 ++++++++++++++++---
- 1 file changed, 27 insertions(+), 4 deletions(-)
+ security/keys/trusted-keys/trusted_tee.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c b/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c
-index dc2fe0c4f68c8..ac6c82ba6f78b 100644
---- a/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c
-+++ b/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c
-@@ -2552,6 +2552,7 @@ void iwl_pcie_freeze_txq_timer(struct iwl_trans *trans,
- 	}
- }
+diff --git a/security/keys/trusted-keys/trusted_tee.c b/security/keys/trusted-keys/trusted_tee.c
+index ad9c7baddcef4..87ea549f7f0b9 100644
+--- a/security/keys/trusted-keys/trusted_tee.c
++++ b/security/keys/trusted-keys/trusted_tee.c
+@@ -307,7 +307,8 @@ static struct tee_client_driver trusted_key_driver = {
+ 	.remove		= trusted_key_remove,
+ 	.id_table	= trusted_key_id_table,
+ 	.driver		= {
+-		.name		= DRIVER_NAME,
++		.name			= DRIVER_NAME,
++		.suppress_bind_attrs	= true,
+ 	},
+ };
  
-+#define HOST_COMPLETE_QUICK_TIMEOUT	msecs_to_jiffies(200)
- #define HOST_COMPLETE_TIMEOUT	(2 * HZ)
- 
- static int iwl_trans_pcie_send_hcmd_sync(struct iwl_trans *trans,
-@@ -2585,10 +2586,32 @@ static int iwl_trans_pcie_send_hcmd_sync(struct iwl_trans *trans,
- 		return ret;
- 	}
- 
--	ret = wait_event_timeout(trans_pcie->wait_command_queue,
--				 !test_bit(STATUS_SYNC_HCMD_ACTIVE,
--					   &trans->status),
--				 HOST_COMPLETE_TIMEOUT);
-+	/*
-+	 * There is a race between the PCI link power save flows and the
-+	 * notification / MSI-X interrupt in the firmware.
-+	 * If we didn't get a response after 200ms, poke the config space
-+	 * to force a wake-up of the PCI link.
-+	 */
-+	for (int i = 0; i < 2; i++) {
-+		ret = wait_event_timeout(trans_pcie->wait_command_queue,
-+					 !test_bit(STATUS_SYNC_HCMD_ACTIVE,
-+						   &trans->status),
-+					 i == 0 ? HOST_COMPLETE_QUICK_TIMEOUT :
-+						  HOST_COMPLETE_TIMEOUT);
-+		if (ret)
-+			break;
-+
-+		if (i == 0) {
-+			u32 val;
-+
-+			pci_read_config_dword(trans_pcie->pci_dev,
-+					      PCI_VENDOR_ID, &val);
-+			IWL_DEBUG_HC(trans,
-+				     "write_ptr: %d: no response after %ums poking config space\n",
-+				     txq->write_ptr,
-+				     jiffies_to_msecs(HOST_COMPLETE_QUICK_TIMEOUT));
-+		}
-+	}
- 	if (!ret) {
- 		IWL_ERR(trans, "Error sending %s: time out after %dms.\n",
- 			cmd_str, jiffies_to_msecs(HOST_COMPLETE_TIMEOUT));
 -- 
 2.53.0
 
