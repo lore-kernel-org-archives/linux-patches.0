@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873338;
-	b=eoXpHgrS8prd3OuDDnXPNNi4ATuwzOqFP8GZtgxNAAddMf/wunJa+VJNq96g//bb5J/U
-	 KAYsA5Rv5osrygRNAc+DWHCHfWZO1kSZmGYtRV6zNS9A9YpaiQYqk4jlIcc16TTaNPL+H
-	 NcpKup692s42Nh780mDAVbOQTHzd+Q/o5mH7mctaCiT2FHeh4oTtOhsowQGSRTyf6XyGU
-	 Z1HTWDgdMgDPkFNk3uFAQdlkIyfScfG2D2mKbLiTZVdjjW9A3jiY8xYH9juEr6TDD5+jD
-	 c6VAR0HOAzCj6p9wC73FQ6sH9wCzdKYibyD73FYfRXjPW+6BVZBR7q/g78CRTjnfC4w==
+	t=1797873340;
+	b=4NW9WljLvHEGdN/k+BBC2P+cXjkd7fklVD4/p095cfT98Vu5Vrz7Jh4TohPg5c9pzCqs
+	 WzQ7Hz+qGC1eUg9TulURkyptMjV6U6Xqc/UmJLxbngJguwxOj8zHtanXqw6jUJQqru6gt
+	 DVT51NgudPo3fzKjcoGTxkmg6Oby21md8hlnzSeo8lZHwQ6XriSgqywDtUSYs1raPYRc3
+	 bTm3j18egqGlOEIjZFRHFO4jbHy16PX4waFz7kic+RV8S80l5DqjoHMlWCF4DWJhEQFX9
+	 j4vc2T+TiQGr2Fmhfuh+qVW8nDi2895LKyYSxr13diY9uGZEXWsSjgV12Kj4bp1dZoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873338;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873340;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=fRy5ra02V7dD8WDXP1NBazfG9CFJwNXk5b3ZSv2dJLE=;
-	b=QIksHs9O7O4asRW2ZOfY1IB8ZIsH+dRCp7bTEH7+YUr1Mw/L2Hn1iKldBGqImd7dJM5w
-	 7OsuBmxNzd7atggVN15P/dDRl13wTeVEWDVMuwGFWDy6jDArIc0tYiQnGac5VYeETk1Xb
-	 henVYMUY7Uehdv+qIEUjc+imVV1D412PeJ2JxmfzaiH2ohV5mCrCdvl0I2C/j6otBVhzC
-	 jJI/6Ic40bAYSXPgWcIQBlHAyjVsLZOjF4L+Cbgfb6yBcBYe/PR7BEXZ5mH1pZrbM5KyF
-	 XE2r/pEKDt/h35gwD24Jz4xAi87R6nNs/8zAxYcZtkaURUKXlsnEFNtiyM5sL/t9hZA==
+	bh=1Yy4eWxgLuy6vfax+YGyvdZRxRIaoZKnNU7MDaye8xs=;
+	b=ox0KTBaECK1LA+6sHtsklIfoRxzGLGd2AHwkW76QQ6yGi9FTXHxrDGESfxpKo5LBshvL
+	 OPBB23TwLspvkReUdmJkpTuUaZnujZALMg043mq63Zefj43Atg9ks8NScJjQiboYBr/n1
+	 BaVK6rLr5+R7C9e4qxAG3idCGnXEgFBh/lVyk6y/RSvP4ZV/NThZQNY9xNSfyd3k/+rNW
+	 Zbw9LfHGozC0ZIo+8zngx7p3SdNsvbI+/waiEHCJkaj2RTXeYcOejlkpGh9YB9EUkegBv
+	 06W7KB6cizVHbuOBAh79eQpFnYL2yBu9C+/iwfDAuGdcDUDH0bnvhQzbZ4fyvfLEHfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Phz4+yva;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bWGCn9pl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BCDD606B9A0;
-	Mon, 21 Dec 2026 17:15:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E3C9606B9AE;
+	Mon, 21 Dec 2026 17:15:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Phz4+yva
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 962871F000DE;
-	Mon, 21 Dec 2026 17:15:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bWGCn9pl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F13321F000E7;
+	Mon, 21 Dec 2026 17:15:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873338;
-	bh=fRy5ra02V7dD8WDXP1NBazfG9CFJwNXk5b3ZSv2dJLE=;
+	s=k20260515; t=1797873340;
+	bh=1Yy4eWxgLuy6vfax+YGyvdZRxRIaoZKnNU7MDaye8xs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Phz4+yvacBf2BStJIr2MVx6F++y/SjbJlWGzuAGS5zUYpYFuIaLYZlZPguQQiY9ge
-	 kx8ilklLeZAeDeWnyFIh29orPScLjw+Njh4jfQVF9FZ8PNXN/4Oye26ofeNvmsLqd1
-	 RiEiOtitvOhnKawBsWkJdqHMZkfKyk/SlcwAF+QLg1XhNtxm3Z1+x2e/fGvoHi+HQm
-	 ysncmHavKQkNv8OQ8OQkDJ3f4LG63ebWVpUtaIIFPUvB0NR1GPqOuVM3Aoysm4Km9w
-	 UyfDwaAYB3dBM/8kz4HMAd7dxQwaNCavjDHQ7XCe5dU4NtfQjqM+ZoSSwEHYbhdbuY
-	 zqsD8BYgxATlA==
+	b=bWGCn9plhcSksVDnIhMBlOPXuNwLDpMRL/HyVJIB9SWyBQDxl3veZ2RiwRN8i75Fi
+	 gq+6NuawYZZIT9/P61/EkIXWAR3PEXtNhXaJdk+asf1w+iU96BskkJfOdf7tH8iv19
+	 S5Ver1xytvRO3WVu7EaMjBerYB7uX7ZEQ61QDFA1mgFfPRThtttV+FHSrHXje0S46L
+	 sarEH2OLrRKWTnxTG/eJ4PBt2deO23u8qPV+ysrB1j6RzWpzaM2JQIdxZO1HvyGBS9
+	 jHSRWH6u2YiT/kBs8j8mEUqy6CPctUjKE3u9fs5jSimTl6com/8C9/9FUAFzmRER+g
+	 SpfNfPDI7YTLA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
-	Huacai Chen <chenhuacai@loongson.cn>,
+Cc: Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	chenhuacai@kernel.org,
-	loongarch@lists.linux.dev,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] LoongArch: Set NX compat flag in PE/COFF efi header
-Date: Mon, 21 Dec 2026 11:49:52 -0500
-Message-ID: <20261221171316.1184659-77-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] netlink: specs: devlink: populate multi-attr attrs for region read and line card
+Date: Mon, 21 Dec 2026 11:49:53 -0500
+Message-ID: <20261221171316.1184659-78-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,233 +69,386 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit 21e3af1bc639c4bd2376d155def53fe0e9ea1264 ]
+[ Upstream commit b1380f907cb0e02f12114a2d94a7e20a59fda723 ]
 
-The flag IMAGE_DLLCHARACTERISTICS_NX_COMPAT informs the firmware that
-the EFI stub binary does not rely on pages that are both executable and
-writable.
+Three attributes are emitted repeatedly inside their nest:
 
-As the Linux kernel neither has RWX sections nor needs RWX pages for
-relocation we should set the flag.
+ - devlink_nl_region_read_fill() calls
+   devlink_nl_cmd_region_read_chunk_fill() once per 256 byte unit
+ - devlink_nl_region_snapshots_id_put() emits one
+   DEVLINK_ATTR_REGION_SNAPSHOT sub-nest per entry on the region's
+   snapshot list
+ - devlink_nl_linecard_fill() emits one DEVLINK_ATTR_LINECARD_TYPE per
+   linecard->types_count entry
 
-Signed-off-by: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
-Signed-off-by: Huacai Chen <chenhuacai@loongson.cn>
+In all three cases we're missing the multi-attr properties, and the
+attributes themselves are missing from the attr list used by C code gen.
+
+Link: https://patch.msgid.link/20260915161341.1053476-7-kuba@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend **YES** for 7.3.6. It's a one-line PE/COFF header change
-that applies cleanly and matches the same change already taken into
-stable for arm64, RISC-V and zboot. The main caveat: no user has
-reported a failure on LoongArch.
+**Backport `b1380f907cb0` to the checked-out v7.3.6 tree.** I reproduced
+the defect with the local YNL decoder. Given two 256-byte chunks in one
+reply, it returned only the chunk at offset 256. With the candidate
+applied, it returned both chunks at offsets 0 and 256. The same test
+confirmed that the fix preserves multiple snapshot IDs and supported
+line-card types. The patch applies cleanly, and the generated kernel C
+source and header are byte-identical before and after.
 
-## Phase 1: Commit message
+### Phase 1 — Commit message forensics
 
-- **1.1 Subject:** `LoongArch:` with the verb "Set". It sets the NX-
-  compatible flag in the EFI PE/COFF header.
-- **1.2 Tags:** only two Signed-off-by lines (Heinrich Schuchardt of
-  Canonical, the author, and Huacai Chen, the LoongArch maintainer).
-  There is no Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Link: or
-  Cc: stable.
-- **1.3 Body:** `IMAGE_DLLCHARACTERISTICS_NX_COMPAT` tells the firmware
-  or loader that the image never needs memory that is both writable and
-  executable. The kernel has no RWX sections and needs no RWX pages to
-  relocate, so the flag should be set. No crash or reproducer is
-  described. The practical effect comes from the identical RISC-V commit
-  by the same author (d41373a4b9109): "The flag is used by some distro
-  versions of GRUB to decide if the EFI binary may be executed."
-- **1.4 Hidden bug fix?** Partly. Leaving the flag at 0 under-declares
-  the image, so loaders or firmware that require NX compatibility (for
-  example under Secure Boot policies) can refuse to load it or relax
-  protections. Upstream treated the same omission as a stable-worthy bug
-  on RISC-V (Fixes: + Cc: stable) and on arm64 (Cc: stable).
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `netlink: specs: devlink`. Action `populate`.
+The intent is to describe repeated attributes in devlink replies and
+expose their enclosing attributes to C code generation. |
+| 1.2 Tags | `Link:
+https://patch.msgid.link/20260915161341.1053476-7-kuba@kernel.org` and
+`Signed-off-by: Jakub Kicinski <kuba@kernel.org>` are the complete
+trailers. |
+| 1.3 Body | The author identifies three kernel emission loops, one per
+region-read chunk, region snapshot, or supported line-card type. The
+spec omits their multiplicity and relevant reply attributes. The message
+gives no affected version, crash trace, or user report. |
+| 1.4 Hidden fix | The verb understates the effect. The local Python
+decoder overwrites earlier entries, and the generated C reply structures
+omit fields the kernel supplies. Both effects were verified locally. |
 
-## Phase 2: Diff
+### Phase 2 — Diff analysis
 
-- **2.1** One file, `arch/loongarch/kernel/efi-header.S`: one line
-  added, one removed. It changes data in the header macro only; no code.
-- **2.2** Before, the DllCharacteristics field was `0`. After, it is
-  `IMAGE_DLLCHARACTERISTICS_NX_COMPAT` (0x0100). Nothing changes in the
-  kernel at run time; only how the firmware or loader treats the image.
-- **2.3** Category: firmware compatibility metadata, like a quirk. The
-  real question is whether the claim it makes is true. I checked:
-  - The PE `.text` section, from `.Lefi_header_end` to `__inittext_end`,
-    is marked CODE|READ|EXECUTE. It holds head, text and init/exit text.
-  - The PE `.data` section, from `__initdata_begin` to `_end`, is marked
-    DATA|READ|WRITE.
-  - The stub is built with `--prefix-alloc-sections=.init`. Its globals
-    land in `INIT_DATA_SECTION`/`.init.bss`, which sit in the RW region,
-    and `.got` is also in the RW region.
-  - So no section is RWX.
-- **2.4** The change is trivially correct as written. The only possible
-  regression is firmware changing its policy because the flag is set;
-  Phase 8 covers that.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `Documentation/netlink/specs/devlink.yaml`,
+with 24 insertions and 4 deletions. No function is modified. |
+| 2.2 Hunk behavior | The first three changes mark `region-snapshot`,
+`region-chunk`, and nested `linecard-type` as repeatable. For `region-
+get`, the patch removes the request-list anchor and explicitly adds
+`region-size`, `region-max-snapshots`, and `region-snapshots` to the
+reply. The `region-read` dump reply gains `region-chunks`. The
+`linecard-get` reply gains `linecard-state`, `linecard-type`, `linecard-
+supported-types`, and `nested-devlink`. Both GET dump replies inherit
+the corrected lists. Every request description compares equal after YAML
+expansion. |
+| 2.3 Mechanism | This is a reply-decoding correctness bug. Python YNL
+assigns a scalar for an attribute declared singular, overwriting its
+previous value. The C generator uses each operation’s reply list to
+determine which fields its parser exposes. |
+| 2.4 Quality and risk | The change matches the kernel emitters and
+scopes multiplicity to the correct nests. In particular, the current
+line-card type still decodes as one string, while the supported types
+decode as a list. The compatibility consideration is the corrected
+Python result shape and the changed layout of regenerated userspace C
+reply structures. |
 
-## Phase 3: Git history
+### Phase 3 — Git history
 
-- **3.1 Blame:** the `.short 0` line comes from ead384d956345
-  ("efi/loongarch: Add efistub booting support", 2022, the v6.1 cycle).
-  It has never been changed since.
-- **3.2 Fixes:** there is no Fixes: tag. The logical origin is
-  ead384d956345, which is in this tree.
-- **3.3 File history:** 7b2afeafaf9c2, 46550e2b878d6 (which renamed the
-  macro to `IMAGE_DLLCHARACTERISTICS_NX_COMPAT`, v6.16 cycle),
-  414cefc798a30 and ead384d956345. The renamed macro exists in this tree
-  (`include/linux/pe.h:150`). The patch is standalone; it is not part of
-  a series.
-- **3.4 Author:** Heinrich made the RISC-V equivalent and many other
-  RISC-V/EFI commits. The maintainer, Huacai Chen, applied this one.
-- **3.5 Dependencies:** none beyond the macro, which is present.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `7199c86247e9` introduced the abbreviated region and line-
+card GET descriptions, first released in v6.6. `f2f9dd164db0` introduced
+the abbreviated region-read reply, first released in v6.7.
+`68c84289bcc0` introduced the three subset entries without multiplicity,
+first released in v6.8. All three are ancestors of this checkout. |
+| 3.2 Fixes target | No `Fixes:` trailer was supplied. The provenance
+above comes from line blame and release-tag ancestry. |
+| 3.3 Related changes | This is patch 6 of a nine-patch series. The
+relevant earlier change describes `nested-devlink`, which the candidate
+names in the line-card reply. The local tree contains that definition in
+`d9a8d1dc40a6`. |
+| 3.4 Author | `MAINTAINERS` lists Jakub Kicinski for both YNL and
+general networking. His local spec history includes the `nested-devlink`
+definition and `496a3e469fe0`, which describes the parent-device
+namespace ID. |
+| 3.5 Prerequisites | The local generator supports subset overrides,
+repeated nests, and repeated strings. Applying only this candidate to
+the local spec was sufficient to generate, compile, and exercise the
+corrected userspace parsers. |
 
-## Phase 4: Mailing list
+### Phase 4 — Mailing-list research
 
-- **4.1** `b4 dig` found a single version: "[PATCH 1/1] loongarch: efi:
-  Set NX compat flag in PE/COFF header", 2026-09-20,
-  <20260920091237.136637-1-heinrich.schuchardt@canonical.com>. The
-  thread is two messages. The only reply is Huacai's "Applied, thanks."
-  There were no objections and no stable discussion.
-- **4.2** Huacai's reply was Cc'd to WANG Xuerui, Arnd Bergmann, Jiaxun
-  Yang, Ard Biesheuvel, loongarch@lists.linux.dev and LKML, so the EFI
-  maintainer (Ard) saw it.
-- **4.3** No bug report is linked.
-- **4.4** Siblings on other architectures, all upstream:
-  - x86: 24b72bb12e84c (2022)
-  - zboot: c7d9e628b8ff4, "Cc: stable # v6.2+"
-  - arm64: 3c66bb1918c26, Cc: stable
-  - riscv: d41373a4b9109, Cc: stable + Fixes:, acked by Ard
-- **4.5** A `lei` search for NX_COMPAT + LoongArch found no stable
-  discussion.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the exact patch ID. It
+found v1 on September 10 and v2 on September 15. Automated review of v1
+identified that `region-get` still omitted its snapshot list. V2 added
+it along with region size and maximum snapshot count. V2 is the revision
+matching the commit. No NAK appeared in the retrieved thread. [V1
+review](https://lists.openwall.net/netdev/2026/09/11/393) · [V2
+submission](https://lists.openwall.net/netdev/2026/09/15/554) |
+| 4.2 Recipients | `b4 dig -w` confirmed that the submission included
+`netdev`, devlink maintainer Jiri Pirko, YNL maintainer Donald Hunter,
+and networking maintainers. The patch-specific v2 feedback I found was
+automated. [Original submission](https://patch.msgid.link/20260915161341
+.1053476-7-kuba@kernel.org) |
+| 4.3 Bug report | The commit link leads to the patch. The v2 review
+described last-value-wins decoding and suggested a `Fixes:` tag. I
+verified the decoding behavior independently. No separate field report
+or affected-user count was established. [V2
+review](https://lists.openwall.net/netdev/2026/09/16/554) |
+| 4.4 Series context | Patch 3 supplied the `nested-devlink` description
+already present locally. Patch 8, `826e2a736e33`, addresses a separate
+omission of alignment padding in several subsets, including `dl-region-
+chunk`. Its effect is distinguishable in testing below. |
+| 4.5 Stable discussion | The retrieved netdev thread contained no
+explicit stable nomination or objection. Direct stable-archive requests
+returned HTTP 403 or 503, and indexed searches found no separate
+request. The wider stable-list history remains unverified. |
 
-## Phase 5: Code semantics
+### Phase 5 — Code semantics and reachability
 
-- **5.1–5.3** The changed field is read by UEFI firmware and PE loaders
-  (GRUB, shim) when they load `vmlinux.efi`. The LoongArch stub then
-  copies the kernel into an `EFI_LOADER_DATA` allocation
-  (`efi_relocate_kernel`) and jumps to it after ExitBootServices
-  (`efi_boot_kernel`).
-- **5.4** Both LoongArch defconfigs set `CONFIG_EFI_ZBOOT=y`, so the
-  default image is `vmlinuz.efi`. The zboot header
-  (`drivers/firmware/efi/libstub/zboot-header.S:66`) already sets
-  NX_COMPAT, and zboot reaches the same `efi_stub_common` →
-  `handle_kernel_image` → relocate-and-jump path. That path has been
-  booting with the flag declared since 2023. This patch only affects
-  users who boot the uncompressed `vmlinux.efi` (EFI_ZBOOT=n).
-- **5.5** Every other EFI-stub architecture in this tree already sets
-  the flag: arm64, riscv, x86 and zboot. LoongArch was the only one
-  missing it.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The patch changes YAML. The three kernel producers
+named in the message are `devlink_nl_region_read_fill()`,
+`devlink_nl_region_snapshots_id_put()`, and
+`devlink_nl_linecard_fill()`. |
+| 5.2 Callers | `devlink_nl_region_read_dumpit()` calls the read filler.
+The region GET do and dump paths reach the snapshot helper through
+`devlink_nl_region_fill()`. Line-card GET do, dump, and notification
+paths call the line-card filler. |
+| 5.3 Callees | The read filler obtains at most 256 bytes per iteration
+and calls `devlink_nl_cmd_region_read_chunk_fill()` to emit data and
+address. The snapshot helper calls `devlink_nl_region_snapshot_id_put()`
+once per list entry. The line-card filler calls `nla_put_string()` once
+per supported type and emits the current type separately. |
+| 5.4 Reachability | Generic Netlink dispatch registers all three
+operations. Region GET and line-card GET allow unprivileged queries for
+visible objects. Region READ sets `GENL_ADMIN_PERM`, which dispatch
+checks against `CAP_NET_ADMIN`. |
+| 5.5 Similar patterns | The same spec already marks repeated DPIPE
+table nests and device-info version nests with `multi-attr`. The line-
+card change uses the subset override so that only the supported-types
+nest changes multiplicity. |
 
-## Phase 6: This tree
+Sources for these paths are the local [region
+implementation](/home/sasha/linux-cve/net/devlink/region.c:94), [line-
+card implementation](/home/sasha/linux-cve/net/devlink/linecard.c:73),
+[operation registrations](/home/sasha/linux-
+cve/net/devlink/netlink_gen.c:1029), and [Python reply
+decoder](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:999).
 
-- **6.1** The tree is v7.3.6. The buggy line exists here, unchanged
-  since v6.1.
-- **6.2** The file blob here (6df56241cb95a) is identical to the
-  upstream parent's blob, and `git apply --check` passes. It applies
-  cleanly.
-- **6.3** No other fix for this is present.
+### Phase 6 — Local applicability
 
-## Phase 7: Subsystem
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `HEAD` is exactly `v7.3.6`, commit `1a0388846138`.
+Its spec contains all three singular subset entries and all three
+incomplete reply descriptions. |
+| 6.2 Backport difficulty | Clean apply. `git apply --check --verbose`
+accepted all seven default-context hunks with line offsets only. The
+local schema validated the patched YAML. |
+| 6.3 Other fixes | The local `nested-devlink` and parent-device
+corrections do not fix these replies. The baseline decoder and generated
+headers independently demonstrate that the defect persists at `HEAD`. |
 
-- **7.1** This is LoongArch EFI boot, which is architecture-specific:
-  important for LoongArch users, peripheral overall.
-- **7.2** The file rarely changes (five commits since 2022).
+### Phase 7 — Subsystem and maintainer context
 
-## Phase 8: Impact and risk
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** for devlink diagnostics and
+management. The affected consumers use the machine-readable networking
+spec to interpret device replies. |
+| 7.2 Activity | The local 20-commit histories show active maintenance
+in both `net/devlink/` and `Documentation/netlink/specs/`, including
+region snapshot lifetime fixes and devlink specification corrections. |
 
-- **8.1 Who is affected:** LoongArch systems that boot `vmlinux.efi`
-  through UEFI.
-- **8.2 Trigger:** a loader or firmware policy that requires or honours
-  NX_COMPAT. Without the flag, the image can be refused or loaded with
-  weaker protections. I did not verify which LoongArch distro GRUB or
-  shim builds enforce this.
-- **8.3 Severity:** if a loader refuses the image, the kernel does not
-  boot (high, but only under that policy). Otherwise the effect is
-  reduced hardening (low/medium).
-- **8.4 Benefit vs risk:** the benefit is moderate (bootability and
-  consistency with every other architecture). The risk is very low: a
-  one-line metadata change whose claim holds for the section layout, and
-  whose boot path is already exercised by zboot images that set the
-  flag.
+### Phase 8 — Impact and risk
 
-## Phase 9: Synthesis
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of spec-driven devlink clients querying devices
+with regions or line cards. Kernel support is gated by
+`CONFIG_NET_DEVLINK`. |
+| 8.2 Trigger | A reply containing two or more like-named entries in one
+nest deterministically loses earlier entries in the old Python decoder.
+Generated C clients lack the omitted reply fields even for one entry.
+The operation-specific privilege checks are recorded in step 5.4. |
+| 8.3 Severity | **MEDIUM.** A successful diagnostic read can silently
+return incomplete data to the application. In the two-chunk test, 256 of
+512 payload bytes were absent from the decoded result. The snapshot
+inventory and supported-type list were likewise truncated. |
+| 8.4 Trade-off | The benefit is complete diagnostic output on the
+affected paths. Kernel regression risk is very low: generated kernel
+source and header compared byte-for-byte equal. The practical risk is
+confined to consumers of the corrected userspace representations. |
 
-**For backporting:**
-- It's one line, applies cleanly and has no dependencies.
-- The same change was taken as a stable fix on arm64, RISC-V (with
-  Fixes:) and zboot.
-- The section layout shows no RWX.
-- The default zboot images have run the same stub path with the flag
-  declared for years.
+### Phase 9 — Synthesis and stable rules
 
-**Against backporting:**
-- No reported failure.
-- No stable tag from the maintainer.
-- It only affects non-zboot images.
+**9.1 Record:** The evidence for backporting is a reproduced loss of
+reply data, a clean standalone application, and successful Python and
+generated C parser tests. The considerations against are the userspace
+result-shape change and the separate padding limitation. A strict Python
+decoder rejected a chunk containing `DEVLINK_ATTR_PAD` both before and
+after this patch. That limitation does not diminish the demonstrated fix
+for repeated entries. Live-hardware behavior and deployment prevalence
+remain unverified.
 
-**Stable rules checklist:**
+**9.2 Record:** Assessment against the [local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9).
 
-| # | Criterion | Result |
+| Criterion | Result | Evidence |
 |---|---|---|
-| 1 | Obviously correct | PASS (section flags checked) |
-| 2 | Fixes a real problem | PASS, weak (wrong capability declaration;
-enforcement by specific loaders not verified) |
-| 3 | Important | PASS, borderline (bootability under NX-enforcing
-loaders) |
-| 4 | Small | PASS (1 line) |
-| 5 | No new features | PASS (header metadata; the same class as the
-stable-tagged siblings) |
-| 6 | Applies | PASS |
+| Obviously correct and tested | PASS | Local Python and generated C
+parsers preserved both entries in all three test cases. |
+| Fixes a real user-visible bug | PASS | The original Python decoder
+discarded data, and original C reply structures omitted it. |
+| Important issue | PASS | Silent loss of requested diagnostic data
+meets the rules’ user-visible correctness threshold. |
+| Small and contained | PASS | One YAML file, +24/−4. |
+| No new feature or kernel API | PASS | The kernel already emits these
+attributes. All parsed request descriptions and generated kernel code
+compare equal. |
+| Applies to this tree | PASS | The exact patch passed the apply check
+and worked against the v7.3.6 tools. |
 
-**Exception category:** firmware compatibility workaround, similar to a
-quirk.
+**9.3 Record:** The documentation/specification correction exception
+applies. The executable decoder tests also establish a functional
+benefit.
 
-## Verification
+**9.4 Record:** The verified benefit to devlink users and the small
+regression surface justify backporting this commit to v7.3.6.
 
-- [Phase 1] Read the upstream commit 21e3af1bc639c (`git describe
-  --contains`: v7.4-rc1); its only tags are two SoBs.
-- [Phase 2] `efi-header.S:70-96`: `.text` is CODE|READ|EXECUTE and
-  `.data` is DATA|READ|WRITE. `vmlinux.lds.S:44-112` puts
-  `.init.data`/`.init.bss`/`.got` after `__initdata_begin`. Stub section
-  prefixing is at `drivers/firmware/efi/libstub/Makefile:154`.
-- [Phase 3] `git blame -L54`: the line comes from ead384d956345 (v6.1
-  cycle). The macro is at `include/linux/pe.h:150`.
-- [Phase 3] `git show` of 3c66bb1918c26 (arm64), c7d9e628b8ff4 (zboot)
-  and d41373a4b9109 (riscv): all carry Cc: stable. 24b72bb12e84c (x86)
-  is in this tree.
-- [Phase 4] `b4 dig -a`: v1 only. The mbox has two messages; the only
-  reply is Huacai's "Applied, thanks."
-- [Phase 4] `lei` search: no stable-list discussion found.
-- [Phase 5] `loongarch-stub.c:39-123` and `loongarch.c:60-104`:
-  relocation into `EFI_LOADER_DATA`, then a jump after ExitBootServices.
-- [Phase 5] `zboot-header.S:66` sets NX_COMPAT;
-  `loongson32/64_defconfig` have `CONFIG_EFI_ZBOOT=y`.
-- [Phase 6] `git describe`: v7.3.6. The file blob matches the upstream
-  parent exactly; `git apply --check` passes.
-- UNVERIFIED: which LoongArch GRUB/shim/firmware builds actually refuse
-  images without NX_COMPAT. I also don't know whether LoongArch UEFI
-  firmware enforces NX on `EFI_LOADER_DATA` depending on this flag; that
-  risk is the same one the zboot path already carries.
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, Makefile version, exact HEAD tag, and
+project-memory location. The matching project had no `memory/` index. A
+path-limited subject lookup and `git show` confirmed the upstream SHA,
+author, body, and both trailers. |
+| 2 | Inspected the full diff, blob IDs, and `--numstat`. Compared
+parsed YAML before and after. Only the indicated replies gained
+attributes, and all request descriptions compared equal. |
+| 3 | Ran line-range blame, path-limited file and author histories, `git
+show`, and `git merge-base --is-ancestor` checks against HEAD and
+release tags. Read the maintainer entries and generator type handling. A
+malformed initial maintainer-search expression was corrected and rerun
+successfully. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the saved thread, the
+netdev archive copies, and the series patches. Direct archive access was
+intermittent. The stable-list search limitation is recorded in step 4.5.
+|
+| 5 | Semcode was unavailable. Used `git grep` and source inspection to
+trace registrations, callers, loops, attribute writes, sibling specs,
+and decoder assignment behavior. |
+| 6 | Ran `git apply --check`, applied the patch to a temporary copy of
+the local spec, validated it, and generated userspace and kernel C
+sources and headers before and after. Both userspace versions compiled.
+Both kernel outputs compared identical. The checkout’s reviewed files
+remained clean. |
+| 7 | Checked `MAINTAINERS`, `net/Kconfig`, `net/Makefile`, and path-
+limited subsystem histories for ownership, configuration, and activity.
+|
+| 8 | Ran local Python decoding against paired chunks, snapshot IDs, and
+type strings. Ran the three patched generated C reply parsers on in-
+memory Netlink messages and checked counts, values, chunk addresses, and
+payload bytes. Two initial test-harness compile errors in dump-list
+cleanup were corrected before the successful run. Separately confirmed
+the pre-existing strict-Python padding error. |
+| 9 | Checked the local stable rules, upstream ancestry, patch scope,
+apply result, and test results. No live-device test, field incidence
+estimate, or exhaustive stable-list result was used to decide the
+verdict. |
 
 **YES**
 
- arch/loongarch/kernel/efi-header.S | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ Documentation/netlink/specs/devlink.yaml | 28 ++++++++++++++++++++----
+ 1 file changed, 24 insertions(+), 4 deletions(-)
 
-diff --git a/arch/loongarch/kernel/efi-header.S b/arch/loongarch/kernel/efi-header.S
-index 6df56241cb95a..c041dad5bbb6c 100644
---- a/arch/loongarch/kernel/efi-header.S
-+++ b/arch/loongarch/kernel/efi-header.S
-@@ -51,7 +51,7 @@
- 	.long	.Lefi_header_end - _head		/* SizeOfHeaders */
- 	.long	0					/* CheckSum */
- 	.short	IMAGE_SUBSYSTEM_EFI_APPLICATION		/* Subsystem */
--	.short	0					/* DllCharacteristics */
-+	.short	IMAGE_DLLCHARACTERISTICS_NX_COMPAT	/* DllCharacteristics */
- 	.quad	0					/* SizeOfStackReserve */
- 	.quad	0					/* SizeOfStackCommit */
- 	.quad	0					/* SizeOfHeapReserve */
+diff --git a/Documentation/netlink/specs/devlink.yaml b/Documentation/netlink/specs/devlink.yaml
+index 85b6fb5a78afb..584fa11591b15 100644
+--- a/Documentation/netlink/specs/devlink.yaml
++++ b/Documentation/netlink/specs/devlink.yaml
+@@ -1235,6 +1235,7 @@ attribute-sets:
+     attributes:
+       -
+         name: region-snapshot
++        multi-attr: true
+ 
+   -
+     name: dl-region-snapshot
+@@ -1249,6 +1250,7 @@ attribute-sets:
+     attributes:
+       -
+         name: region-chunk
++        multi-attr: true
+ 
+   -
+     name: dl-region-chunk
+@@ -1339,6 +1341,7 @@ attribute-sets:
+     attributes:
+       -
+         name: linecard-type
++        multi-attr: true
+ 
+   -
+     name: dl-selftest-id
+@@ -1985,7 +1988,7 @@ operations:
+         post: devlink-nl-post-doit
+         request:
+           value: 42
+-          attributes: &region-id-attrs
++          attributes:
+             - bus-name
+             - dev-name
+             - index
+@@ -1993,7 +1996,15 @@ operations:
+             - region-name
+         reply: &region-get-reply
+           value: 42
+-          attributes: *region-id-attrs
++          attributes:
++            - bus-name
++            - dev-name
++            - index
++            - port-index
++            - region-name
++            - region-size
++            - region-max-snapshots
++            - region-snapshots
+       dump:
+         request:
+           attributes: *dev-id-attrs
+@@ -2059,6 +2070,7 @@ operations:
+             - index
+             - port-index
+             - region-name
++            - region-chunks
+ 
+     -
+       name: port-param-get
+@@ -2458,14 +2470,22 @@ operations:
+         post: devlink-nl-post-doit
+         request:
+           value: 78
+-          attributes: &linecard-id-attrs
++          attributes:
+             - bus-name
+             - dev-name
+             - index
+             - linecard-index
+         reply: &linecard-get-reply
+           value: 80
+-          attributes: *linecard-id-attrs
++          attributes:
++            - bus-name
++            - dev-name
++            - index
++            - linecard-index
++            - linecard-state
++            - linecard-type
++            - linecard-supported-types
++            - nested-devlink
+       dump:
+         request:
+           attributes: *dev-id-attrs
 -- 
 2.53.0
 
