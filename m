@@ -1,56 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874767;
-	b=5Mjf9EbWRSjJPXvrxJAgwYTEgI6nzh56qNVFQjZG6jJ6JaujEV6PxSdWxh/d5AGPz5kL
-	 iOZX/qm9rGEycgeURD6s4EMjwU2GK7Xf36w6leVSXbu9aeJcKY4qVOLHEVKu8J21BwWIu
-	 8tGmll0A5FFtb1kUtHpC0hfAkBnT3UJiNHU2vh06Y1DiobP3TBVOnRB2qbTkfb3Fyc8u7
-	 7k0t2Hvsu0nk92LeRxsJbYpQxucmHjlvOLkwNWZbv2Iv7uuwqxJnXOXQidm+DAuIR6K33
-	 hXEk9Asukqrv1+dOYd8Al0v3uFnrTSLKwk5MCClwTN9EmbvaC/aXxZdFgixa8UFXUCQ==
+	t=1797874769;
+	b=rQZtPdN7O57/xB4C4IW8Srxq7as4VZ2C1u35OaXaBQzeJovJvObcbfAEGJT6f5mc2tZd
+	 wrB5Tli2Ejgv5xxp26v4a9fz+O3zKXa+fIy/x5KgfRczp07JU81JgdpPRnTF1v2J67w1M
+	 JzXZOZaq/QhZ/GyEI4X12mK5fKA9Ir5bms1rQoYrERbxFAynSTbgiwrso5ZZvmbjGrp2j
+	 caHkbKCHwHN0Kzwc1qK3O/aH8O2dl8q4HoZA9PsmSSTdV/WxvskfM6FhL/mYjKxpzVipM
+	 RJtPgLi3ss3vGnSQW3BFiTdsPuGt7HVHIaoorYFR3qYOD6kZTfc+Ru/XmWV7Ntjd8NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874767;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874769;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=TsUj6QETJMx/S+lCEGeTQGeNbdQEH8w1ax+X7SML7HY=;
-	b=PUqiI4M6WXgc7Pm2rjB7t6ZzRRfZFfGwo9F9x4ibiPWSfjEEJbNOplJ+sDhVkjl4EdUk
-	 j39yHKSAMDxM8Jv5WF81ouCVAglI1rvu/Gw0Ky3PC3R1ZlJTv3VAEVrM8trm2a6/8gQ1H
-	 4V4d8H7kvNJujC77sV2BlSY2TKMI6N8COGukHwRzeDzZbzA7A+pQC4H+Rvev1WuHbtHDD
-	 E9uQCCCaNb2Sb4YLix4ItFkckIOXNiZHFV5q6ngziZ9PH0MekrY8nAAOTQ/f3izo3AtW9
-	 Ov0JvXbm8osS03ocWVHYng3AW6tmloFby8GQIcZkgdzCS7hyDGennUNzey2htE7XZrA==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=piil6UyLLqMWOruphW6YhjVGsg/cP4ieG23d6BiscG4=;
+	b=tIfyT1NbQZx4VXDzbtqCa233GybHD5BFp0YXRwgMmYu7XfW9h8qUeoKAPV7FkYljIKP3
+	 HEeXnyTohMfExlpQ7p6vdEwsZfrL++sv6DWgRuQo+n7/jTk+Sp5YkjFnAiptO2xG0Hghj
+	 X394slic0ZzvtuHq+6mesMJqbwCVoFkNhgwAZFvUfoi6rEej85YaDlcdB3xsBk1wZOw58
+	 UzyNMWGrNU117TIrj59vpgeCVCg51FPnv/tLpzS7mXfI+80OlSUFmxwJ2qLFemV23eWrl
+	 FnmjmK/fTNE7RGDvCl6ULHIp0p7b1kTQpV51pPhTtZeavURIyuS+AVmsWbeEo8WcxXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLhR0W3Z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iDZXhoF5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88F3A61464AA;
-	Mon, 21 Dec 2026 17:39:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C6E1606B9BF;
+	Mon, 21 Dec 2026 17:39:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLhR0W3Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0C7C1F000DA;
-	Mon, 21 Dec 2026 17:39:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iDZXhoF5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD31F1F000E4;
+	Mon, 21 Dec 2026 17:39:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874767;
-	bh=TsUj6QETJMx/S+lCEGeTQGeNbdQEH8w1ax+X7SML7HY=;
+	s=k20260515; t=1797874769;
+	bh=piil6UyLLqMWOruphW6YhjVGsg/cP4ieG23d6BiscG4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SLhR0W3Z+mNctsKbvZB2p611vKeiHY9ok5i7gVdL/7tKOvQJba7IIt3EdliRiR5JZ
-	 j9XT1k3no7TvbvCkS7QQiaHPCHg2Z1C3xKlVDWQCVEpwoGkANy14qQT92ayS2/5sl+
-	 zIcG/eEH5EK34yNTE1F4vluiTCqUu+/SOQwTwdg0TbzEWUHwkAwG8KTWJaP5e+riCY
-	 fWnQ6JOHPj6Cu0X9j5+Zm5EPu8tIHVbhKDDzdwRU2BW0hsJ/IzqbTzGua/brESVFZ4
-	 vMCMGj14aCoBCFOeyvpu9BAEGgmx6OohTRFTNDbT6c4JpcblyE2LwXeZPfzgvNNaPt
-	 QTm7FHshf8pOA==
+	b=iDZXhoF5TB3fMkNqFJW5RfMs3l8oP2NhH8i+83VYFF6q97ihmt09FeTK1tyknv4Kb
+	 jtb7ewRUmfvAMM0rIO28V+d+vM3fruThgWlNLY5jPeTRl8Wfs39+1RKnvWHmeeWABg
+	 aHni2pRPqjzHuvb/XAnjJuDr7VqBI19PSb64jeHVK25HwElDW/YrsQsdtgdQxVb0nw
+	 P7tJ+mJfFa5VfUCoYJHk6k32gRNBomeCwps+NkmesZm6OSLdKse14tv9nvtnM/Sj+f
+	 1qB8yc6WfJl0Wsn+mgXuc68yqSRJXXnJrv28RNNHa4FctWwVYZGZe6PwLT6EQX99e3
+	 maD4XzPD6ecsA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	Justin Chen <justin.chen@broadcom.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] tools/power/x86/intel-speed-select: Increase wait time after SST PP level switch
-Date: Mon, 21 Dec 2026 12:02:45 -0500
-Message-ID: <20261221171316.1184659-850-sashal@kernel.org>
+	justinpopo6@gmail.com,
+	alcooperx@gmail.com,
+	kishon@kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-phy@lists.infradead.org
+Subject: [PATCH AUTOSEL 7.3-6.6] phy: broadcom: brcm-usb: unwind late probe failures
+Date: Mon, 21 Dec 2026 12:02:46 -0500
+Message-ID: <20261221171316.1184659-851-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -63,266 +68,398 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+From: Pengpeng Hou <pengpeng@iscas.ac.cn>
 
-[ Upstream commit 8f91d453a541026ff7d00d9daa634228c8a2bf45 ]
+[ Upstream commit 21cddea2dd1f1b32f0800c119d98375533ca17e4 ]
 
-After an Intel Speed Select Performance Profile (SST PP) level switch, hardware
-takes time to update the HWP CAPABILITIES register. The current 2 ms wait time
-is insufficient on some platforms, leading to stale capability readings.
+brcm_usb_phy_probe() registers a PM notifier and may create a sysfs group
+before registering the OF PHY provider. If provider registration fails,
+probe returns the error with those resources still active.
 
-Increase the wait time to 10 ms. Because level switching is an infrequent operation
-done only during configuration and not in a fast path, the slight delay has
-negligible impact.
+Track which optional resources were installed and remove them on the late
+provider-registration failure path. Use the same state in remove() so
+cleanup matches probe progress.
 
-Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Reviewed-by: Justin Chen <justin.chen@broadcom.com>
+Link: https://patch.msgid.link/20260615070123.51155-1-pengpeng@iscas.ac.cn
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Backport review: tools/power/x86/intel-speed-select: Increase wait
-time after SST PP level switch (v7.3.6 tree)
+**Backport `21cddea2dd1f1` to the checked-out Linux v7.3.6 tree.** If OF
+PHY provider registration fails, the driver core frees the Broadcom
+driver’s private data while its embedded PM notifier can still be
+registered. A later system sleep notification can therefore access freed
+memory. The patch closes that lifetime gap, applies to the exact local
+source, and compiled for ARM64. [Local driver](/home/sasha/linux-
+cve/drivers/phy/broadcom/phy-brcm-usb.c:547) · [Driver-core failure
+path](/home/sasha/linux-cve/drivers/base/dd.c:707)
 
-This is a borderline YES. The patch changes one line in a userspace tool
-(a 2 ms wait becomes 10 ms) to work around a hardware timing problem. It
-cannot affect the kernel and applies cleanly to this tree. The benefit
-is limited: it only shows up with the `-o` option, and no user report
-backs it.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `phy: broadcom: brcm-usb`. The verb is
+**unwind**. The stated intent is to release resources acquired before a
+late probe failure. |
+| 1.2 Tags | `Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>` ·
+`Reviewed-by: Manivannan Sadhasivam
+<manivannan.sadhasivam@oss.qualcomm.com>` · `Reviewed-by: Justin Chen
+<justin.chen@broadcom.com>` · `Signed-off-by: Vinod Koul
+<vkoul@kernel.org>`. The only other trailer is the `Link:` to the
+[original submission](https://patch.msgid.link/20260615070123.51155-1-
+pengpeng@iscas.ac.cn). |
+| 1.3 Body | The author identifies two resources that outlive failed
+probe: the PM notifier and any successfully created sysfs group. The
+message gives the failing operation and its ordering. It contains no
+crash trace, affected-version claim, reproducer, or field report. |
+| 1.4 Hidden fix | The missing cleanup is explicit. The more serious
+consequence, a dangling notifier in a global callback chain, follows
+from the local code. |
 
-- **1.1 Subject:** Subsystem is `tools/power/x86/intel-speed-select`.
-  The action verb is "Increase". The claimed intent: give the hardware
-  enough time to update HWP CAPABILITIES after an SST-PP level switch.
-- **1.2 Tags:**
-  - Signed-off-by: Srinivas Pandruvada, the tool's author and
-    maintainer.
-  - Signed-off-by: Ilpo Järvinen, the pdx86 maintainer.
-  - There is no Fixes:, Reported-by:, Tested-by:, Link: or Cc: stable
-    tag.
-- **1.3 Body:** After an SST-PP level switch, the hardware takes time to
-  update the HWP CAPABILITIES register. The current 2 ms is too short on
-  some platforms (not named), so the tool reads stale capabilities. The
-  wait becomes 10 ms. The commit argues this is harmless because level
-  switching is rare and not a fast path.
-- **1.4 Hidden fix?** Yes. This is a hardware timing workaround: reads
-  that happen too early return stale data.
+### Phase 2 — Diff analysis
 
-Record: the commit fixes stale hardware capability reads by lengthening
-a delay. It names no platform and has no reporter.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/phy/broadcom/phy-brcm-usb.c`, with
+**25 insertions and 4 deletions**. It changes the private
+`brcm_usb_phy_data` structure, `brcm_usb_phy_probe()`, and
+`brcm_usb_phy_remove()`. |
+| 2.2 Before and after | **Private state:** two flags start false
+because probe uses `devm_kzalloc()`. **Notifier registration:** probe
+now checks the result, warns on error, and records success. **Sysfs
+creation:** probe records success and retains the existing warning on
+error. **Provider registration:** success returns zero. Failure removes
+the recorded sysfs group, unregisters the recorded notifier, and returns
+the original provider error. **Normal removal:** the same flags govern
+both releases. |
+| 2.3 Mechanism | This fixes an error-path resource leak with a use-
+after-free consequence. The notifier is embedded in the managed
+allocation. The sysfs handlers separately fetch and dereference driver
+data, which the core clears after releasing managed resources. [PM
+callback](/home/sasha/linux-cve/drivers/phy/broadcom/phy-brcm-usb.c:81)
+· [Sysfs handler](/home/sasha/linux-cve/drivers/phy/broadcom/phy-brcm-
+usb.c:226) · [Core cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594)
+|
+| 2.4 Quality | The cleanup runs while private state is still valid and
+releases the two resources in reverse acquisition order. With
+`CONFIG_PM_SLEEP` disabled, both notifier helpers are matching no-ops.
+The change adds no lock, public interface, or hardware-programming
+operation. [PM helper definitions](/home/sasha/linux-
+cve/include/linux/suspend.h:489) |
 
-## Phase 2: Diff analysis
+### Phase 3 — Git history
 
-- **2.1 Inventory:** One file, `isst-config.c`, one line changed
-  (+1/-1), in `set_tdp_level_for_cpu()`. It is a single-line surgical
-  change.
-- **2.2 Code flow:** The wait only runs when `force_online_offline &&
-  id->cpu >= 0`, which means `perf-profile set-config-level -l N -o`.
-  - After the wait, the tool calls `isst_adjust_uncore_freq()`. The TPMI
-    version reads uncore frequencies through an ioctl and does not touch
-    HWP CAPABILITIES.
-  - It then reads the core mask.
-  - If cgroup v2 isolation is not used, it onlines or offlines CPUs and
-    calls `adjust_scaling_max_from_base_freq()`. That function reads
-    `cpufreq/base_frequency`.
-  - In `intel_pstate`, `show_base_frequency()`
-    (`drivers/cpufreq/intel_pstate.c:832`) takes the CPPC guaranteed
-    value or `HWP_GUARANTEED_PERF(MSR_HWP_CAPABILITIES)`. So a stale MSR
-    gives a stale `base_frequency`.
-- **2.3 Mechanism:** Category h, a hardware timing adjustment. The tool
-  reads a hardware register before firmware has updated it after the
-  level change.
-- **2.4 Quality:** Obviously correct. The only cost is 8 ms more sleep
-  in a rarely used configuration command. Kernel regression risk is
-  zero.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `415060b21f318` introduced sysfs creation before provider
+registration. It first appears in the v4.15 release cycle.
+`42fed57046fc7` introduced the PM notifier and its remove-only
+unregister. It first appears in v5.17-rc4. Both commits are ancestors of
+local `HEAD`. |
+| 3.2 Fixes trailer | There is no `Fixes:` trailer. Blame and the
+introducing diffs independently identify both origins. |
+| 3.3 File history | `d9e100829fca6` added sysfs removal on normal
+driver removal. Its diff leaves the provider-error return untouched.
+More recent changes include the platform remove-callback conversion,
+BCM74110 support, and module-alias removal. The candidate is standalone.
+|
+| 3.4 Author | Pengpeng Hou is a PHY contributor. Author-filtered
+upstream history also shows Samsung and StarFive PHY error-handling
+fixes. The local maintainer entry names Justin Chen and Al Cooper for
+this driver. [Driver maintainers](/home/sasha/linux-
+cve/MAINTAINERS:5419) |
+| 3.5 Prerequisites | The candidate uses registration and removal APIs
+already present in the checkout. The local file matches the candidate’s
+parent blob exactly. No prerequisite cherry-pick or adaptation is
+required. |
 
-Record: a delay workaround; regression risk is essentially nil.
+### Phase 4 — Mailing-list research
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig` matched the patch ID. Its
+revision search found one v1 submission. Justin Chen and Manivannan
+Sadhasivam reviewed it, and Vinod Koul acknowledged applying it
+upstream. The five-message thread contains no NAK or stable nomination.
+An automated review raised two **pre-existing** issues: the shared sysfs
+attribute array and clock handling on earlier initialization errors.
+[Original patch](https://lists.openwall.net/linux-kernel/2026/06/15/451)
+· [Reviewer reply](https://lists.openwall.net/linux-
+kernel/2026/09/08/748) · [Maintainer
+reply](https://lists.openwall.net/linux-kernel/2026/09/13/425) |
+| 4.2 Recipients | `b4 dig -w` identified both Broadcom driver
+maintainers, the Broadcom review list, Vinod Koul, Neil Armstrong,
+`linux-phy`, `linux-kernel`, and the author. Justin Chen is a listed
+driver maintainer. Manivannan Sadhasivam is a listed generic PHY
+reviewer. [PHY maintainers](/home/sasha/linux-cve/MAINTAINERS:10996) |
+| 4.3 Bug report | The linked message is the patch submission. The
+retrieved thread contains no separate reporter, sanitizer result,
+hardware test, or count of affected users. |
+| 4.4 Series | The maintainer identified the submission as 1/1. Hou
+posted a similar fix for a TI PHY the same day in a separate submission
+touching a different driver. [TI
+submission](https://lists.openwall.net/linux-kernel/2026/06/15/456) |
+| 4.5 Stable discussion | I found no independent stable-specific
+discussion in the indexed results. Direct stable-archive queries
+returned HTTP 403, including on retry, so the wider archive history is
+**unverified**. |
 
-- **3.1 Blame:** The `usleep(2000)` line traces to 14f0cf6cfa53a (2023,
-  code moved). `git log -S` shows it was first added in f981dc171c04c,
-  "Set scaling_max_freq to base_frequency" (December 2020, about v5.12).
-  The short wait has been in place since then.
-- **3.2 Fixes: tag:** None, so there is nothing to follow.
-- **3.3 Related changes:** Upstream it sits in a small batch:
-  e31e445b6ca10 (macro name), cd0342cbad708 (BIT() UB), 346629565a356
-  (clean target), 8f91d453a5410 (this patch) and 0e264bd2743cd (v1.27
-  release). None of them is a prerequisite. The patch stands alone.
-- **3.4 Author:** Srinivas Pandruvada maintains the tool and writes all
-  its version-bump commits.
-- **3.5 Dependencies:** None. The pre-image blob `2faff1aead526` is
-  exactly the file in v7.3.6.
+### Phase 5 — Code semantics
 
-## Phase 4: Mailing list
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The two modified functions are `brcm_usb_phy_probe()`
+and `brcm_usb_phy_remove()`. The existing `brcm_pm_notifier()` and sysfs
+handlers establish the lifetime requirements. |
+| 5.2 Callers | The platform driver installs the two functions as
+`.probe` and `.remove`. `platform_probe()` invokes the former during
+binding. `platform_remove()` invokes the latter during removal. A driver
+probe error branches past `device_remove()` in `really_probe()`.
+[Platform callbacks](/home/sasha/linux-cve/drivers/base/platform.c:1481)
+· [Probe error handling](/home/sasha/linux-cve/drivers/base/dd.c:764) |
+| 5.3 Callees | `__devm_of_phy_provider_register()` can return `-ENOMEM`
+from its devres allocation or the underlying provider allocation.
+`register_pm_notifier()` links the embedded block into the blocking PM
+chain. `unregister_pm_notifier()` removes it. `sysfs_remove_group()`
+removes entries described by the attribute group. [PHY
+provider](/home/sasha/linux-cve/drivers/phy/phy-core.c:1223) · [PM
+chain](/home/sasha/linux-cve/kernel/power/main.c:156) · [Sysfs
+removal](/home/sasha/linux-cve/fs/sysfs/group.c:310) |
+| 5.4 Reachability | Failed binding reaches `device_unbind_cleanup()`,
+which releases devres and clears driver data. A subsequent system sleep
+transition traverses the PM chain. Separately, a surviving mode
+attribute exposes a userspace read callback that expects valid driver
+data. These paths establish the consequences by code inspection.
+[Suspend notification](/home/sasha/linux-cve/kernel/power/suspend.c:376)
+· [Attribute callback](/home/sasha/linux-cve/drivers/phy/broadcom/phy-
+brcm-usb.c:226) |
+| 5.5 Similar patterns | A scoped search found this PM-notifier/sysfs
+registration pair only in this driver under `drivers/phy/broadcom/`. The
+relevant historical parallel is the same driver’s normal-unbind fix,
+`d9e100829fca6`. |
 
-- **4.1** `b4 dig -c 8f91d453a5410` found nothing; lore searches failed
-  with "Server returned an error". A `lei` search of Srinivas's intel-
-  speed-select mail since September 2026 found no standalone posting of
-  this patch. It reached mainline through his GIT PULL "for-
-  sst-v7.4.rc1" (28 Sep 2026, Message-ID 645699e90b0c…@intel.com). Ilpo
-  replied "Pulled into review-ilpo-next. Thanks." on 2 Oct 2026.
-- **4.2** There was no review discussion. It went in through the
-  maintainer's own pull.
-- **4.3** There is no bug report or Reported-by:.
-- **4.4** The batch is independent cleanups and fixes plus a version
-  bump.
-- **4.5** I found no discussion of this patch on the stable list.
+### Phase 6 — Local applicability
 
-## Phase 5: Semantic analysis
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138e`. The checked-out probe returns
+`PTR_ERR_OR_ZERO(phy_provider)` directly. Both explicit releases are in
+`.remove()`. [Local probe return and removal](/home/sasha/linux-
+cve/drivers/phy/broadcom/phy-brcm-usb.c:583) |
+| 6.2 Backport difficulty | **Clean apply.** The local preimage is
+`59d756a10d6cb`. `git apply --check` passed, and applying the diff to a
+temporary copy produced the exact candidate postimage `e606db489698a`.
+The patched driver object compiled with ARM64 defconfig and the Broadcom
+USB PHY enabled. |
+| 6.3 Equivalent fix | The normal-unbind sysfs fix is present. File
+history, the current probe body, and the exact preimage confirm that the
+late-error cleanup is still missing. |
 
-- **5.1** Only `set_tdp_level_for_cpu()` changes.
-- **5.2** Its callers are `set_tdp_level()`, which iterates over target
-  CPUs or power domains. That handles the `perf-profile set-config-
-  level` command.
-- **5.3** The functions that depend on the wait are
-  `adjust_scaling_max_from_base_freq()` (which reads `base_frequency`,
-  derived from HWP CAPABILITIES) and CPU online through
-  `set_cpu_online_offline()`.
-- **5.4** The path is a root or privileged admin command
-  (`check_privilege()`). It is not reachable by unprivileged users and
-  has no security angle.
-- **5.5** This is the only post-switch wait in the tool.
+### Phase 7 — Subsystem context
 
-Note on the impact: `adjust_scaling_max_from_base_freq()` only acts if
-`scaling_max_freq < base_freq || no_turbo()`. When turbo is off, it
-raises the limit regardless of the value read. So the stale read mainly
-matters with turbo on and a lowered `scaling_max_freq`. The fact that
-`intel_pstate` reads HWP capabilities when a CPU comes online, right
-after this wait, is plausible but I have not verified it.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL, platform-specific.** This is the
+Broadcom STB USB PHY driver. Its Kconfig entry identifies it as required
+by the corresponding XHCI, EHCI, and OHCI drivers. [Driver
+Kconfig](/home/sasha/linux-cve/drivers/phy/broadcom/Kconfig:94) |
+| 7.2 Activity | The generic PHY subsystem and Broadcom directory both
+have recent changes in local history. The last local change to this
+particular source file was the August 2025 module-alias removal. The
+faulty ordering predates it. |
 
-## Phase 6: This tree
+### Phase 8 — Impact and risk
 
-- **6.1** The tree is v7.3.6 (Makefile 7.3.6). `usleep(2000)` is at
-  `tools/power/x86/intel-speed-select/isst-config.c:1548`, and the bug
-  is present.
-- **6.2** `git apply --check` passes, so the patch applies cleanly.
-- **6.3** There are no intel-speed-select commits in v7.3..v7.3.6, and
-  the upstream commit is not in this tree.
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Systems binding a matching device-tree node with
+`CONFIG_PHY_BRCM_USB` enabled. The notifier consequence requires
+`CONFIG_PM_SLEEP`. The sysfs consequence requires successful creation of
+actual attributes. [Device match table](/home/sasha/linux-
+cve/drivers/phy/broadcom/phy-brcm-usb.c:337) |
+| 8.2 Trigger | Provider registration must fail late in probe.
+Allocation failure is a verified path. Its field frequency and an
+unprivileged way to induce it are unverified. Once the stale sysfs state
+exists, `dr_mode` has ordinary read permissions. |
+| 8.3 Severity | **HIGH.** A PM chain entry can refer to freed kernel
+memory. A surviving sysfs handler can dereference cleared driver data.
+Either can cause a kernel fault. I found no report of an observed crash
+in the reviewed thread. |
+| 8.4 Trade-off | **High benefit on the affected failure path, low
+regression risk.** The patch closes a concrete lifetime gap without
+changing PHY operation on successful registration. One limit matters:
+sysfs removal walks the current shared attribute array. If another
+instance has shortened that array since creation, `dual_select` can
+still be missed. That pre-existing limitation does not impair the
+notifier fix. [Driver’s shared array update](/home/sasha/linux-
+cve/drivers/phy/broadcom/phy-brcm-usb.c:559) · [Sysfs removal
+loop](/home/sasha/linux-cve/fs/sysfs/group.c:20) |
 
-## Phase 7: Subsystem
+### Phase 9 — Synthesis
 
-- **7.1** This is a userspace tool for Intel Xeon SST, shipped by
-  distros in their kernel-tools / linux-tools packages. It is peripheral
-  and only matters on server platforms.
-- **7.2** It gets moderate activity, with one release every few months.
-- **Precedent:** Stable has taken fixes for this tool before. "Fix file
-  descriptor leak in isolate_cpus()" went to 6.12.y and 6.18.y, and
-  "Harden daemon pidfile open" went to 6.12.y, 6.18.y and 7.1.y.
+**9.1 Record:** The case for backporting rests on the verified provider
+failure, the driver core’s release of notifier storage, the exact source
+match, review by a driver maintainer, and successful build and cleanup
+checks. The limitations are the narrow trigger, the shared-array issue,
+and the absence of a hardware runtime result. Field incidence and wider
+stable-list discussion remain unverified.
 
-## Phase 8: Impact and risk
+**9.2 Record:** I applied the six requested criteria against the [local
+stable-kernel rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:6).
 
-- **8.1 Who is affected:** Users of SST-PP level switching with `-o` on
-  Intel server platforms that update HWP CAPABILITIES slowly.
-- **8.2 Trigger:** An admin-run configuration command. It happens every
-  time on an affected platform.
-- **8.3 Failure mode:** The tool reads stale frequency capabilities, so
-  frequency limits can be wrong after a profile switch. That is a
-  performance or configuration error, not a crash or corruption.
-  Severity is low to medium.
-- **8.4 Risk and benefit:** The benefit is modest. The risk is
-  essentially zero: one constant in a userspace sleep, with no kernel
-  code involved.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | Ownership and release order
+follow from the code. The patched ARM64 object built. All eight
+combinations of notifier, sysfs, and provider success or failure passed
+a mocked test of the patched cleanup blocks. |
+| Fixes a real bug | **PASS** | The local error path releases private
+storage while the PM chain can retain its address. |
+| Important issue | **PASS** | Kernel use-after-free and stale sysfs
+access have potential crash impact. |
+| Small and contained | **PASS** | One driver file, 25 insertions, 4
+deletions. The standard Git diff is 68 lines including headers and
+context. |
+| No new feature or API | **PASS** | The additions are private
+bookkeeping, a diagnostic, and teardown calls. |
+| Applies to this tree | **PASS** | Clean application, exact postimage,
+successful target-object build. |
 
-## Phase 9: Synthesis
+**9.3 Record:** No device-ID, quirk, DT, build, or documentation
+exception is needed. This qualifies as a driver lifetime fix.
 
-**For backporting:**
-- It is a hardware timing workaround by the vendor maintainer.
-- It changes one line, has no dependencies and applies cleanly.
-- The bug has been present since v5.12.
-- Stable has taken fixes for this tool before.
-- It cannot introduce a kernel regression.
+**9.4 Record:** The verified use-after-free path and low-risk, directly
+applicable fix justify backporting to this checkout.
 
-**Against:**
-- No user report, and the affected platforms are not named.
-- The effect is narrow (the `-o` path only) and limited to performance
-  or configuration.
-- There was no public review, because it came in through a pull.
+### Verification
 
-**Unresolved:** I could not identify which platforms need the 10 ms wait
-or confirm how the stale CPU-online read shows up for users.
-
-**Stable rules checklist:**
-1. Obviously correct and tested: PASS. It is trivially correct and the
-   maintainer shipped it in v1.27.
-2. Fixes a real bug: PASS. The vendor says some platforms read stale
-   values.
-3. Important issue: FAIL. It is a performance or configuration problem,
-   not a crash or corruption, though it is offset by the hardware-
-   workaround exception below.
-4. Small and contained: PASS, one line.
-5. No new features: PASS.
-6. Applies to this tree: PASS (clean apply verified).
-
-**Exception category:** A hardware timing workaround (a delay adjustment
-for hardware behaviour).
-
-**Decision:** The benefit is modest, but the risk is zero, the fix is a
-vendor-provided hardware timing workaround, and stable already takes
-fixes for this tool. On balance that favours backporting.
-
-## Verification
-
-- [Phase 1] Read the upstream commit 8f91d453a5410 with `git show`. Tags
-  are only the two SoBs; there is no Reported-by:, Link: or Fixes:.
-- [Phase 2] Read `set_tdp_level_for_cpu()` (lines 1544-1594). The wait
-  runs only on the `force_online_offline` path; next come the uncore
-  adjust, the core mask read, then cgroup v2 isolation or online/offline
-  plus `adjust_scaling_max_from_base_freq()`.
-- [Phase 2] `drivers/cpufreq/intel_pstate.c:832`:
-  `show_base_frequency()` takes the CPPC guaranteed value or
-  `MSR_HWP_CAPABILITIES`, which confirms where the stale value comes
-  from.
-- [Phase 2] `isst-core-tpmi.c:641`: `tpmi_adjust_uncore_freq()` uses the
-  `ISST_IF_GET_PERF_LEVEL_INFO` ioctl and does not read HWP caps.
-- [Phase 3] `git blame` gives 14f0cf6cfa53a. `git log -S"usleep(2000)"`
-  gives f981dc171c04c (December 2020).
-- [Phase 3] `git log master -- tools/power/x86/intel-speed-select/`
-  shows the batch (e31e445b6ca10, cd0342cbad708, 346629565a356,
-  8f91d453a5410, 0e264bd2743cd), with no prerequisites.
-- [Phase 4] `b4 dig -c 8f91d453a5410 -a`: the lore server returned
-  errors and nothing matched.
-- [Phase 4] A `lei q` search for Srinivas's intel-speed-select mail
-  since 2026-09-01 found the GIT PULL "for-sst-v7.4.rc1" listing this
-  patch, and Ilpo's "Pulled into review-ilpo-next" reply. No standalone
-  posting or review was found.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git merge-base --is-
-  ancestor 8f91d453a5410 HEAD` says it is not in the tree.
-- [Phase 6] `HEAD:isst-config.c` is blob 2faff1aead526, matching the
-  patch's pre-image. `git apply --check` succeeds.
-- [Phase 7] `git log v<ver>..stable-push/linux-<ver>.y` shows intel-
-  speed-select fixes in 6.12.y, 6.18.y and 7.1.y (fd leak, pidfile
-  hardening).
-- UNVERIFIED: which platforms need more than 2 ms; how much stale HWP
-  caps affect `intel_pstate` init when CPUs are onlined right after the
-  wait.
+- **Phase 1.** Read the supplied message and `git show -s
+  --format=fuller 21cddea2dd1f1`. Subject, body, author, reviewers,
+  link, and sign-offs matched.
+- **Phase 2.** Compared both Git blobs, inspected every changed block,
+  and ran `git diff --numstat` and `git diff --check`. Confirmed one
+  file, `+25/−4`, and a clean whitespace check.
+- **Phase 3.** Ran line-limited `git blame`, inspected the introducing
+  diffs, and checked release boundaries and local ancestry with `git
+  merge-base --is-ancestor`. Path-limited file, author, and subject
+  histories confirmed the origins, related changes, and contributor
+  context.
+- **Phase 4.** Ran `b4 dig` in match, revision, recipient, and mbox
+  modes. Read all five messages. Independently computed the same stable
+  patch ID, `d08594b5e7c4`, from the email and Git diff. The maintainer
+  reply’s commit `402266bacb702` has the same preimage and postimage.
+  Mailing-list mirrors corroborated the submission and review. Direct
+  archive searches returned 403.
+- **Phase 5.** Semcode was unavailable. Used scoped `git grep` and
+  source inspection to trace the platform callbacks, provider
+  allocations, failed-probe cleanup, devres release, PM chain, and sysfs
+  dispatch. Checked sibling drivers for the same registration pattern.
+- **Phase 6.** Verified the version using `git describe HEAD` and the
+  Makefile. Checked local file identity, clean patch application, and
+  the resulting blob hash. Cross-compiled the patched source in a
+  temporary build with `CONFIG_PHY_BRCM_USB`, `CONFIG_OF`, and
+  `CONFIG_PM_SLEEP` enabled. The first build hit a temporary space
+  error. The retry completed, and object inspection confirmed AArch64
+  code referencing the real notifier, sysfs, and provider APIs.
+- **Phase 7.** Read the driver and framework entries in `MAINTAINERS`,
+  the driver Kconfig and match table, and the latest 20 path-limited
+  commits for both `drivers/phy/` and `drivers/phy/broadcom/`.
+- **Phase 8.** Checked notifier behavior with and without PM sleep,
+  sysfs permissions, driver-data clearing, and the shared-array removal
+  loop. A host test using the patched registration and cleanup blocks
+  with mocked APIs verified the returned provider error, release order,
+  and exactly-once cleanup across eight cases. Hardware behavior and
+  field incidence remain unverified.
+- **Phase 9.** Compared the findings with the checkout’s stable rules.
+  The decision rests on local code, applicability, and bounded test
+  results.
 
 **YES**
 
- tools/power/x86/intel-speed-select/isst-config.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/phy/broadcom/phy-brcm-usb.c | 29 +++++++++++++++++++++++++----
+ 1 file changed, 25 insertions(+), 4 deletions(-)
 
-diff --git a/tools/power/x86/intel-speed-select/isst-config.c b/tools/power/x86/intel-speed-select/isst-config.c
-index 2faff1aead526..e1aa4c2853b3f 100644
---- a/tools/power/x86/intel-speed-select/isst-config.c
-+++ b/tools/power/x86/intel-speed-select/isst-config.c
-@@ -1545,7 +1545,7 @@ static void set_tdp_level_for_cpu(struct isst_id *id, void *arg1, void *arg2, vo
- 		struct isst_pkg_ctdp_level_info ctdp_level;
+diff --git a/drivers/phy/broadcom/phy-brcm-usb.c b/drivers/phy/broadcom/phy-brcm-usb.c
+index 59d756a10d6cb..e606db489698a 100644
+--- a/drivers/phy/broadcom/phy-brcm-usb.c
++++ b/drivers/phy/broadcom/phy-brcm-usb.c
+@@ -71,6 +71,8 @@ struct brcm_usb_phy_data {
+ 	int			wake_irq;
+ 	struct brcm_usb_phy	phys[BRCM_USB_PHY_ID_MAX];
+ 	struct notifier_block	pm_notifier;
++	bool			pm_notifier_registered;
++	bool			sysfs_group_created;
+ 	bool			pm_active;
+ };
  
- 		/* Wait for updated base frequencies */
--		usleep(2000);
-+		usleep(10000);
+@@ -545,7 +547,11 @@ static int brcm_usb_phy_probe(struct platform_device *pdev)
+ 		return err;
  
- 		/* Adjusting uncore freq */
- 		if (!is_dmr_plus_platform())
+ 	priv->pm_notifier.notifier_call = brcm_pm_notifier;
+-	register_pm_notifier(&priv->pm_notifier);
++	err = register_pm_notifier(&priv->pm_notifier);
++	if (err)
++		dev_warn(dev, "Error registering PM notifier\n");
++	else
++		priv->pm_notifier_registered = true;
+ 
+ 	mutex_init(&priv->mutex);
+ 
+@@ -561,6 +567,8 @@ static int brcm_usb_phy_probe(struct platform_device *pdev)
+ 	err = sysfs_create_group(&dev->kobj, &brcm_usb_phy_group);
+ 	if (err)
+ 		dev_warn(dev, "Error creating sysfs attributes\n");
++	else
++		priv->sysfs_group_created = true;
+ 
+ 	/* Get piarbctl syscon if it exists */
+ 	rmap = syscon_regmap_lookup_by_phandle(dev->of_node,
+@@ -581,16 +589,29 @@ static int brcm_usb_phy_probe(struct platform_device *pdev)
+ 	clk_disable_unprepare(priv->usb_30_clk);
+ 
+ 	phy_provider = devm_of_phy_provider_register(dev, brcm_usb_phy_xlate);
++	err = PTR_ERR_OR_ZERO(phy_provider);
++	if (err)
++		goto err_remove_debug;
++
++	return 0;
++
++err_remove_debug:
++	if (priv->sysfs_group_created)
++		sysfs_remove_group(&dev->kobj, &brcm_usb_phy_group);
++	if (priv->pm_notifier_registered)
++		unregister_pm_notifier(&priv->pm_notifier);
+ 
+-	return PTR_ERR_OR_ZERO(phy_provider);
++	return err;
+ }
+ 
+ static void brcm_usb_phy_remove(struct platform_device *pdev)
+ {
+ 	struct brcm_usb_phy_data *priv = dev_get_drvdata(&pdev->dev);
+ 
+-	sysfs_remove_group(&pdev->dev.kobj, &brcm_usb_phy_group);
+-	unregister_pm_notifier(&priv->pm_notifier);
++	if (priv->sysfs_group_created)
++		sysfs_remove_group(&pdev->dev.kobj, &brcm_usb_phy_group);
++	if (priv->pm_notifier_registered)
++		unregister_pm_notifier(&priv->pm_notifier);
+ }
+ 
+ #ifdef CONFIG_PM_SLEEP
 -- 
 2.53.0
 
