@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869425;
-	b=QNHHhlui9g20KJrU3cbS20qSM+YosbYOqz/VZ6vXjVaaQiJSIQVHxOBkD7hN4WmtCP8N
-	 pWMy1MITp8KkIijRF4Kt7eHvSev/JFE6E90ZlhwFhiMrtB68BF3Y4TY1r1auCs/JeeAK3
-	 /iS1PUfr7jAe04pjBqIjUSulOhKODdgxnVCPcqo0qX2wt3blmU2UfU9s06H9vesSTuJKL
-	 5fMB/f7isQWFR4L73a7hFGFmYmJn/SwAgrFbMsl8dpS2Ik1NJRGOfGyI/IUwYMUeIP3cf
-	 +1CsW1w4Gf57psW28g1XOUKulxnsBL9BrwTqzV69DPPE0TEQeYfJ1J4j7bGejkNvFtg==
+	t=1797869427;
+	b=BLXTjQUm7BerU82cVXJdts+7rmv2HdhuBfon+KBdJB+Uaaeb1JWAf8YNekgN1p19EONA
+	 HpK27z/IVikzTHuusFRDH5W9vK7SZ+esXaa6T9Da+eHWAzbdIzDstqR0l4oWYBRV3IRdG
+	 rMM4VzU5WotjIy+b3EwFRjhHazJRh3bCvhuwjbuwzhih+9JSzniRHfhhqQd4Z7pCkLicQ
+	 CHZfk+BCuGq1v7qdi2yC0qXBELsjHK+0KeAqMZmJTbR4SDYI9l5o8GKI6aa4oSHXyMaRb
+	 Ap8m8XnKjAn8XbwdG8SkMT/VA+Wk48xsumiSeKL5CyTqEoTfNAPYKWRatlRUWcoYKPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869425;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869427;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2qDiS6nN0ge57zlkwBZlBAeLxawbCiiZ6S0TrR6/c3c=;
-	b=Ku75EJqPy+v7Q807Z7ETJbyEa3Lp9um9oW8MzsySf/aLPBT9eyVQH8DKlj9Y7XXDsxnP
-	 C22cQd51XqD9jWECwzTwSLSE3noEhFnPJOp0r+99AC/Vx4/HJ5Z9oDG8JSPLH2R6/FBgX
-	 8FaQlUQoIBy6CvRPJ6C4rl/15oWAMrcj13XLzSz2QW9HO3urp6CTNjG4z7btkVKoj8vNF
-	 SpcM0QwXrn2HXa/gR9ZKw7SgmPEd+S60BBE5RTcYhqJsqYI+5Dd5WbPirLKI7R3V6Jomo
-	 iLipB29Cs57UmfSCZyCO6D3CP8UmwHaAE8tTEIPDPuepYvQ2F8fcWqC8B8iIA8PC4CQ==
+	bh=YPdnY3MmwajMoCs3/+zHHlhDboFz4AM5v7fCFhj8N6k=;
+	b=IBLseJuqVgmUE98GLZc/EtzRrHQd5KUeGjDmxibcTxfYvodKY74QvlLc6oJoBV+zoac2
+	 BdI2TW7qed4Yh2ccx2RaA+jhCTIlxTgn3bMBztUu/6QaiLBvDcqdfB7pnNQI7aIOC0PDf
+	 pZuGi9pTUUunZeQayEHkWSSfAV3LQaAZYLaZm63TosonAU7IpF+wSUPlez844sPnojC4D
+	 n4gERvwHCt1AldHwtY2bKUzN2OefqeLwd581gizGeDgZy5Tq4r3OXHFxUy5/eawdUXs+1
+	 cHBuPMOL7gBqaplCwbxbW4quHLVexwnY0QB8SxeE9zGBZQZMAY8ldXa+KVoiVB1LX+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qmKG70RK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f+vsdmPP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 430CF606A31A;
-	Mon, 21 Dec 2026 16:10:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1FC5606A31A;
+	Mon, 21 Dec 2026 16:10:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qmKG70RK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6FD51F000D9;
-	Mon, 21 Dec 2026 16:10:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f+vsdmPP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E2DE1F000D9;
+	Mon, 21 Dec 2026 16:10:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869425;
-	bh=2qDiS6nN0ge57zlkwBZlBAeLxawbCiiZ6S0TrR6/c3c=;
+	s=korg; t=1797869427;
+	bh=YPdnY3MmwajMoCs3/+zHHlhDboFz4AM5v7fCFhj8N6k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qmKG70RKcCrAJrSX+2WIfG+qRv3Hpf6vBJQ0Z1Tu+Fjq3+8/cpjhXN6MOyReqFNOd
-	 r6/oUPP3jYme2CcK8ZQnG7xNGj8QM+TEPotbsPVAFnlqDq0h5iOgWc12NK6uUAVXMa
-	 BPmjGjEIG1UL9hrEmiRJ9oZbDw2pNmnfNQ3yUF64=
+	b=f+vsdmPPVEmeA563iHx7mvsWQQUumDOVCSi6RRFWgwBBFmirvOpHgy8Gt7gnq0En4
+	 fLcCfX5V9Q836YEI8nwQEM3TcIs5DyWaLWEN/EKtf5bq6Y4Kk2X/vp+zpkh8o8Ux9F
+	 rG3r7I9X6flPNDqgjnDKFuHt9+rtk4itk/Gc2qW0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	SJ Park <sj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
+	Jim Broadus <jbroadus@gmail.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 007/336] mm/damon/core: do not update stat for core filter rejecting region
-Date: Mon, 21 Dec 2026 16:49:08 +0100
-Message-ID: <20261221155103.486238403@linuxfoundation.org>
+Subject: [PATCH 6.18 008/336] tpm: tpm_tis: store entire did_vid
+Date: Mon, 21 Dec 2026 16:49:09 +0100
+Message-ID: <20261221155103.510136774@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -68,61 +68,110 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: SJ Park <sj@kernel.org>
+From: Jim Broadus <jbroadus@gmail.com>
 
-commit 3bf51e1c8407258d5560bd0be4d480f26697a6d9 upstream.
+[ Upstream commit c4d52950536bb421eaf11d83c0ba8612c443bb20 ]
 
-damos_apply_scheme() update stats for regions that were unable to apply
-the scheme due to the quota.  Those are counted as tried and failed.  It
-doesn't update stats for regions that were rejected by DAMOS core filters.
-Those are counted as not tried at all.
+The entire 32 bit did_vid is read from the device, but only the 16 bit
+vendor id portion was stored in the tpm_tis_data structure. Storing the
+entire value allows the device id to be used to handle quirks. Printing
+the vid and did in the error case also helps identify problem devices.
 
-However, the DAMOS quota-driven failure is handled before DAMOS core
-filters.  Regions that would be rejected by the core filter can, hence, be
-accounted as tried and failed.  As a result, users could show confusing
-stat changes.
-
-Fix by handling core filters before quotas.
-
-The user impact is not critical.  No crash or leak happens.  Only the
-DAMOS stat could occasionally move in an unexpected way.
-
-Link: https://patch.msgid.link/20261129185631.89391-1-sj@kernel.org
-Fixes: ab9bda001b68 ("mm/damon/core: introduce address range type damos filter")
-Closes: https://sashiko.dev/#/bug/linux-9c51890e-a25c-4534-afab-ef33f22a9557
-(cherry picked from commit 3bf51e1c8407258d5560bd0be4d480f26697a6d9)
-Signed-off-by: SJ Park <sj@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Signed-off-by: SJ Park <sj@kernel.org>
-Cc: <stable@vger.kernel.org> # 6.6.x
+Signed-off-by: Jim Broadus <jbroadus@gmail.com>
+Link: https://lore.kernel.org/r/20260526232245.5409-2-jbroadus@gmail.com
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/damon/core.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/char/tpm/tpm_tis_core.c | 22 ++++++++++++++--------
+ drivers/char/tpm/tpm_tis_core.h |  2 +-
+ 2 files changed, 15 insertions(+), 9 deletions(-)
 
-diff --git a/mm/damon/core.c b/mm/damon/core.c
-index 369a58ad9c27d..a929ea7111f69 100644
---- a/mm/damon/core.c
-+++ b/mm/damon/core.c
-@@ -2015,6 +2015,9 @@ static void damos_apply_scheme(struct damon_ctx *c, struct damon_target *t,
+diff --git a/drivers/char/tpm/tpm_tis_core.c b/drivers/char/tpm/tpm_tis_core.c
+index 148c559779002..e831b849f9ae4 100644
+--- a/drivers/char/tpm/tpm_tis_core.c
++++ b/drivers/char/tpm/tpm_tis_core.c
+@@ -800,9 +800,10 @@ static int probe_itpm(struct tpm_chip *chip)
+ static bool tpm_tis_req_canceled(struct tpm_chip *chip, u8 status)
+ {
+ 	struct tpm_tis_data *priv = dev_get_drvdata(&chip->dev);
++	u16 vendor_id = priv->did_vid;
+ 
+ 	if (!test_bit(TPM_TIS_DEFAULT_CANCELLATION, &priv->flags)) {
+-		switch (priv->manufacturer_id) {
++		switch (vendor_id) {
+ 		case TPM_VID_WINBOND:
+ 			return ((status == TPM_STS_VALID) ||
+ 				(status == (TPM_STS_VALID | TPM_STS_COMMAND_READY)));
+@@ -1123,7 +1124,8 @@ int tpm_tis_core_init(struct device *dev, struct tpm_tis_data *priv, int irq,
+ 		      const struct tpm_tis_phy_ops *phy_ops,
+ 		      acpi_handle acpi_dev_handle)
+ {
+-	u32 vendor;
++	u16 vendor_id;
++	u16 device_id;
+ 	u32 intfcaps;
+ 	u32 intmask;
+ 	u32 clkrun_val;
+@@ -1156,19 +1158,20 @@ int tpm_tis_core_init(struct device *dev, struct tpm_tis_data *priv, int irq,
+ 
+ 	dev_set_drvdata(&chip->dev, priv);
+ 
+-	rc = tpm_tis_read32(priv, TPM_DID_VID(0), &vendor);
++	rc = tpm_tis_read32(priv, TPM_DID_VID(0), &priv->did_vid);
+ 	if (rc < 0)
+ 		return rc;
+ 
+-	priv->manufacturer_id = vendor;
++	vendor_id = priv->did_vid;
++	device_id = priv->did_vid >> 16;
+ 
+-	if (priv->manufacturer_id == TPM_VID_ATML &&
++	if (vendor_id == TPM_VID_ATML &&
+ 		!(chip->flags & TPM_CHIP_FLAG_TPM2)) {
+ 		priv->timeout_min = TIS_TIMEOUT_MIN_ATML;
+ 		priv->timeout_max = TIS_TIMEOUT_MAX_ATML;
  	}
  
- 	if (c->ops.apply_scheme) {
-+		if (damos_filter_out(c, t, r, s))
-+			return;
-+		sz = damon_sz_region(r);
- 		if (quota->esz && quota->charged_sz + sz > quota->esz) {
- 			sz = ALIGN_DOWN(quota->esz - quota->charged_sz,
- 					c->min_sz_region);
-@@ -2023,8 +2026,6 @@ static void damos_apply_scheme(struct damon_ctx *c, struct damon_target *t,
- 			if (damon_split_region_at(t, r, sz))
- 				goto update_stat;
- 		}
--		if (damos_filter_out(c, t, r, s))
--			return;
- 		sz = damon_sz_region(r);
- 		ktime_get_coarse_ts64(&begin);
- 		trace_damos_before_apply(cidx, sidx, tidx, r,
+-	if (priv->manufacturer_id == TPM_VID_IFX)
++	if (vendor_id == TPM_VID_IFX)
+ 		set_bit(TPM_TIS_STATUS_VALID_RETRY, &priv->flags);
+ 
+ 	if (is_bsw()) {
+@@ -1255,9 +1258,9 @@ int tpm_tis_core_init(struct device *dev, struct tpm_tis_data *priv, int irq,
+ 	if (rc < 0)
+ 		goto out_err;
+ 
+-	dev_info(dev, "%s TPM (device-id 0x%X, rev-id %d)\n",
++	dev_info(dev, "%s TPM (vendor-id 0x%X, device-id 0x%X, rev-id %d)\n",
+ 		 (chip->flags & TPM_CHIP_FLAG_TPM2) ? "2.0" : "1.2",
+-		 vendor >> 16, rid);
++		 vendor_id, device_id, rid);
+ 
+ 	probe = probe_itpm(chip);
+ 	if (probe < 0) {
+@@ -1323,6 +1326,9 @@ int tpm_tis_core_init(struct device *dev, struct tpm_tis_data *priv, int irq,
+ 
+ 	return 0;
+ out_err:
++	dev_err(dev, "TPM vid 0x%X, did 0x%X init failed with error %d\n",
++		vendor_id, device_id, rc);
++
+ 	if (chip->ops->clk_enable != NULL)
+ 		chip->ops->clk_enable(chip, false);
+ 
+diff --git a/drivers/char/tpm/tpm_tis_core.h b/drivers/char/tpm/tpm_tis_core.h
+index 6c3aa480396b6..f2c77844062a8 100644
+--- a/drivers/char/tpm/tpm_tis_core.h
++++ b/drivers/char/tpm/tpm_tis_core.h
+@@ -94,7 +94,7 @@ enum tpm_tis_flags {
+ 
+ struct tpm_tis_data {
+ 	struct tpm_chip *chip;
+-	u16 manufacturer_id;
++	u32 did_vid;
+ 	struct mutex locality_count_mutex;
+ 	unsigned int locality_count;
+ 	int locality;
 -- 
 2.53.0
 
