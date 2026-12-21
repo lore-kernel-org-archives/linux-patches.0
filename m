@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875338;
-	b=AuTnPSd8W8Sk1Ke9fOAEoH1x6DJGl6OiexRswvivzJ+bZw/dL+r+o67lQ4TaAKO1ohJR
-	 pJu+Q23d/ZtvZQARNOav3I4MFpwO6ojEEnCCNDZzAwizn4I/zwomYSHicSr5Lp6eJfzfA
-	 B/p19hTbsAIjHW09yGsuV0KNSZWaro0kJMv7N0HLrM/fviWl9UjJcoEE5v2TCb/ETXkYI
-	 YP72GeCg0ofsBqz3giJzzKMinwLrBF+rZI4Yz8DuM5/HKGPSJxBO9n8coZQ8S5hWLQKXq
-	 +LYfjx1Sn3laFsm3IfnKPecXbvgi2XQIUekbqxERR8J1HEpdrPzILKx2V+1i/KrW6zw==
+	t=1797875339;
+	b=xNST1sxeSiCR2T1N5Dlr68TqC9UyhrHWq1UY8rb/Vh9JhYC3BF3hRPGyFqg5YCh9g0kV
+	 lHuH/DTSgS2Rp5vJOTYm+N8RRosko2nP0xWUbOFs2V0tzgIO48YU/A99WPBdBFVNOTbRc
+	 9PnzzgdMZEMV69WzDP4zYhtl97DdxuzRT/0KS71thckzIvMp6PeJB78rLVpDPzw94Ui4W
+	 GYidDEtC/6juqMxVXBLJaO9S928Nu4zn4lLalhANIqM+J+ND8iOyDhR8Ep5P1EgtGmJG1
+	 BGNCXDTkMhxaXwwKnGVoFemDRWyJoHMJ7fPFN2UqHZKUX0X6ufsY8Ir9Z3FyYOlfARg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875338;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875339;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=GREPZteq8zzUIBteG3SIoiMKZHQG/jyKJc/NaYchQ+k=;
-	b=3lzPbRjbWiG7RCPTBTmnIba3HWjogwVbRRK2rGybKiXRMHpnU76t+bWBLkAepzU0R1m0
-	 BqVF/eHgbPIh2UKOIOzHlI4sF0p7a1WkmWmC1NG0SI+HPjulQ112OE/S5ID/Wn5ZinAg6
-	 AQqlLJeZzH/LveCSUljYw7RXWnfIVrnvVAcGMGO0cU3idxHu8uPdUqpS6MRHE0uAvmXpo
-	 sfCBsKq5SdcA6ZHNLJYaZ5UI23Y456kGw+TZXSDBwY1aAVP2vjKjuzXS3PMlgKs+ekb+d
-	 rv6GyVPH3KwiogL+Xb1wya6vl75rPxMqtAmdyeiSkEGFBgLqlo+0saYWFAsS74QXuAA==
+	bh=j8ObsnNIpsiGykibffeqecWWakRGomUl3wQm0iASaT4=;
+	b=KNraLPTPm/esMKptti3AaJKQEl5E/11XLSaSdhrfgLOhBncvHlzQrvnvjsuYXaun45Ra
+	 ubLnGyo4wVBEU5bUuXVkdbd6VVCwGCsQvpgITy8ZOt9NAoCZkUATfKEXQnbF0ke/duRbz
+	 JdKoJ7FxcErFS4xGQsWMUx4Zr6BztjuRBeyVmS9Zq9Q9XMjjl3vFt9EZeKoXmkxYykpzm
+	 71flLVzCWK/SF1J4tKQfpkP92CjOjJ0PwQOa+SQ3wPsOs3WHhe6Wrpf1gLvXFDSBZ6BhM
+	 EpN2gkDSYEflkbh5tOHvmb6T5f8I/D4+RwhNT4sX8O7aWLlIee8ZM9DRLt5wg4MhSEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IZZMZIfj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dojs8Muq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 286B461A39FE;
-	Mon, 21 Dec 2026 17:48:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4A5360D741A;
+	Mon, 21 Dec 2026 17:48:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IZZMZIfj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CB431F000D9;
-	Mon, 21 Dec 2026 17:48:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dojs8Muq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67F131F000DA;
+	Mon, 21 Dec 2026 17:48:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875338;
-	bh=GREPZteq8zzUIBteG3SIoiMKZHQG/jyKJc/NaYchQ+k=;
+	s=k20260515; t=1797875339;
+	bh=j8ObsnNIpsiGykibffeqecWWakRGomUl3wQm0iASaT4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IZZMZIfjWV+tRo4wXNQmaTvDd92qWTWyd+7/qbLDsF4YZhofKo9o/ZSG021e7o5tJ
-	 TlipU5pTQYZCgrVogApUl96Qao6/11/eVRxYVsqVPJKV07kVdotuMdwq5EvurZcyc0
-	 4wccBTsE9JcH4VYFnQREeq/yzlf8K24xgvWyM2OeZ6evQCTc5yTeEzzaRohSWbcq0C
-	 DxQNO/O2wBmKObUrMmY2TdxgiSXus7wkoY8j64X6L0nU6rUFYkejsH6UVzqqeWH03a
-	 uI3zGjuG8Wm9LeNsQH92gDikShIdZVvfwkEgIMNhxuSPK/yI6I2ZGs1I+YriEyt3cj
-	 QJIiqD/LQlGOw==
+	b=dojs8MuqJxugi2DE0IGX/ovGP7XYE25SGBr1V4iqbMsezo6bOASwDJLqU/02NuhEE
+	 OboXvVqFvdTr5dPaUR6isKyzSvB5jcJ2lGFbfVsf0V9qpQqIdacEeESVCLLCqocW9t
+	 PXkSRx3iv8e8fvxtgIR8RcyQO8Zx8259H7xu1dk/MhfxkjFRzrFEi97UHnNXOJX+M3
+	 VYcxoXx61khq1ocx8AWf9UgqoYcouXw6dq+jcsoCbKDHiWfXmtXeUrPgU7JpN3nMe8
+	 bMq5MWojdADRyRNk97kfPsVB+esRao37YDrMy0BJjnIC5ZY3p22pRV3+GIezdAOqRY
+	 NzJMKk40byH6g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Derin Eryilmaz <derineryilmaz0@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: "D. Manresa" <dmanresa@gmail.com>,
+	Hans de Goede <johannes.goede@oss.qualcomm.com>,
+	Jakob Berg Jespersen <dev@berg.pm>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	djrscally@gmail.com,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Enable mic-mute LED on HP OmniBook X 16-bg0xxx
-Date: Mon, 21 Dec 2026 12:08:00 -0500
-Message-ID: <20261221171316.1184659-1165-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] platform/x86: int3472: map the ov7251 power enable GPIO to "vdda"
+Date: Mon, 21 Dec 2026 12:08:01 -0500
+Message-ID: <20261221171316.1184659-1166-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,315 +74,472 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Derin Eryilmaz <derineryilmaz0@gmail.com>
+From: "D. Manresa" <dmanresa@gmail.com>
 
-[ Upstream commit 44a441dbb431a9a15f5ed4e6ed6f6269d66b59b4 ]
+[ Upstream commit 59cab094b8b50d7d4483bb04143294e1fb66aacc ]
 
-The HP OmniBook X Laptop 16-bg0xxx has an ALC245 codec and reports PCI
-SSID 103c:8e60. That SSID is already listed for the HP OmniBook 7
-Laptop 16-bh0xxx. The current entry sets up the speaker mute LED
-through COEF 0x0b, but it does not configure the microphone mute LED.
-There is no micmute entry in /sys/class/leds and the LED never lights.
+On IPU6 designs carrying an OV7251 IR sensor (ACPI HID INT347E) the INT3472
+describes the sensor's single gated rail as a power-enable GPIO, which the
+driver registers as a regulator with con_id "avdd". The ov7251 driver and its
+DT bindings name the sensor supplies vdda, vddd and vdddo, so the lookup finds
+nothing, the rail is never enabled, and probe fails on the first I2C access:
 
-This fix makes the microphone LED work properly, confirmed on my device.
-The same SSID is shared with the 16-bh0xxx, which I do not have.
+  int3472-discrete INT3472:02: avdd  \_SB.GPI0 pin 131 active-high
+  ov7251 i2c-INT347E:00: supply vdda not found, using dummy regulator
+  ov7251 i2c-INT347E:00: probe with driver ov7251 failed with error -121
 
-Signed-off-by: Derin Eryilmaz <derineryilmaz0@gmail.com>
-Link: https://patch.msgid.link/20261210174324.153032-1-derineryilmaz0@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Map the power-enable GPIO to con_id "vdda" for INT347E, the same way the
+existing entries map it to "vdd" for the mt9m114 and to "vana" for the imx471.
+The sensor's other two supplies keep falling back to the dummy regulator,
+which is correct here: the firmware gates a single rail.
+
+The table already has an INT347E entry mapping the reset GPIO to "enable",
+added when the ov7251 was brought up on these machines; this is the same class
+of firmware-vs-binding name mismatch for the remaining pin.
+
+Tested on a Microsoft Surface Pro 7+ (Tiger Lake, IPU6): with this change the
+IR sensor probes, the illuminator strobes, and the camera streams 640x480 at
+30 fps through libcamera. The same failure was reproduced independently on a
+second Pro 7+ running stock firmware and a distro kernel, with no out-of-tree
+code, in [1].
+
+Developed with the assistance of an AI tool (Claude) and verified on hardware.
+
+Link: https://github.com/linux-surface/linux-surface/issues/1702 [1]
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Signed-off-by: D. Manresa <dmanresa@gmail.com>
+Tested-by: Jakob Berg Jespersen <dev@berg.pm>   # Surface Pro 7+, probe/power-on
+Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The mic-mute LED on HP machines with PCI SSID `103c:8e60` stays dark on
-this 7.3.6 tree because the existing quirk only programs the speaker
-mute LED. The one-line switch to the already-present mic-mute fixup is a
-hardware quirk that belongs in this tree.
+The OV7251 power-rail name mismatch is present in this 7.3.6 tree, and
+the mapping change applies cleanly here. It should be backported.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1.** Record: [ALSA hda/realtek] [Enable] [mic-mute LED on HP
-OmniBook X 16-bg0xxx (SSID 103c:8e60)].
+**Step 1.1**
+Record: [platform/x86: int3472] [map] [Register the INT347E / OV7251
+power-enable GPIO under the supply name `vdda` instead of the default
+`avdd`.]
 
-**Step 1.2.** Tags on upstream
-`44a441dbb431a9a15f5ed4e6ed6f6269d66b59b4`:
-- Signed-off-by: Derin Eryilmaz <derineryilmaz0@gmail.com>
-- Link: https://patch.msgid.link/20261210174324.153032-1-
-  derineryilmaz0@gmail.com
-- Signed-off-by: Takashi Iwai <tiwai@suse.de> (ALSA maintainer, who
-  applied it)
-- No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Acked-by:, or Cc:
-  stable. Absence of those tags is expected for this review.
+**Step 1.2**
+Record:
+- Fixes: absent (expected for this review)
+- Reported-by: absent; the report is the Link and the independent
+  Tested-by
+- Tested-by: Jakob Berg Jespersen <dev@berg.pm> (Surface Pro 7+,
+  probe/power-on)
+- Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+  (platform/x86 maintainer)
+- Acked-by: absent
+- Link: https://github.com/linux-surface/linux-surface/issues/1702
+- Cc: stable: absent (not a negative signal)
+- Signed-off-by: D. Manresa <dmanresa@gmail.com>; Sakari Ailus
+  <sakari.ailus@linux.intel.com>
+- Pattern: maintainer review, second-machine test, public bug tracker.
+  No syzbot tag.
 
-**Step 1.3.** Record: The OmniBook X 16-bg0xxx (ALC245, PCI SSID
-`103c:8e60`) shares the quirk already listed for the OmniBook 7
-16-bh0xxx. That entry programs the speaker mute LED through coefficient
-`0x0b` and does not create a mic-mute LED. Symptom: no `micmute` entry
-under `/sys/class/leds`, and the LED never lights. The author confirmed
-the LED works after the change on their machine, and noted they do not
-have the 16-bh0xxx that shares the SSID. No kernel version range is
-stated.
+**Step 1.3**
+Record: On IPU6 machines with an OV7251 IR sensor (ACPI HID `INT347E`),
+INT3472 exposes the sensor’s single gated rail as a power-enable GPIO
+and registers it as regulator `avdd`. `ov7251` and its DT binding look
+up `vdda`, `vddd`, and `vdddo`. The lookup misses, the GPIO stays off,
+and the first I2C write fails:
 
-**Step 1.4.** Record: This is an explicit hardware-quirk fix, not a
-cleanup disguised as one.
+```
+int3472-discrete INT3472:02: avdd  \_SB.GPI0 pin 131 active-high
+ov7251 i2c-INT347E:00: supply vdda not found, using dummy regulator
+ov7251 i2c-INT347E:00: probe with driver ov7251 failed with error -121
+```
+
+`-121` is `EREMOTEIO`. The author reports that on a Surface Pro 7+ the
+IR sensor then probes, the illuminator strobes, and libcamera streams
+640x480 at 30 fps. `vddd` and `vdddo` staying on the dummy regulator is
+intentional: firmware gates one rail. Root cause is a firmware-versus-
+binding supply name mismatch, the same class as the existing `enable` /
+`vdd` / `vana` map entries.
+
+**Step 1.4**
+Record: This is a hardware quirk, not a disguised cleanup. The verb is
+“map”, and the body describes a concrete probe failure on shipping
+hardware.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1.** Record: `sound/hda/codecs/realtek/alc269.c`, one line in
-`alc269_fixup_tbl[]`. Scope: single-file quirk substitution.
+**Step 2.1**
+Record: One file, `drivers/platform/x86/intel/int3472/discrete.c`. About
++12 lines. Adds `power_enable_hids_vdda[]` (`"INT347E"`) and one
+`int3472_gpio_map` entry. Scope: single-file quirk-table addition.
 
-**Step 2.2.** Record: Before, SSID `103c:8e60` selects
-`ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED`. After, it selects
-`ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED`. The path is codec probe
-on that PCI ID.
+**Step 2.2**
+Record:
+- New HID array: `INT347E` is listed for the `vdda` supply name.
+- New map entry: GPIO type `INT3472_GPIO_TYPE_POWER_ENABLE` stays a
+  power-enable GPIO, `con_id` becomes `"vdda"`, enable time stays
+  `GPIO_REGULATOR_ENABLE_TIME` (2 ms, the same default the fallback path
+  already uses).
+- The existing `INT347E` entry still maps reset to `"enable"`. Matching
+  is type plus HID, so the two entries select different pins.
+- Unmatched power-enable pins still fall through to `con_id = "avdd"`.
 
-**Step 2.3.** Record: Hardware quirk. In this tree both fixups chain to
-`ALC287_FIXUP_CS35L41_I2C_2` (`cs35l41_fixup_i2c_two()`, which only
-binds the two CS35L41 amps). The new function
-`alc245_fixup_cs35l41_mute_micmute()` calls
-`alc245_fixup_hp_mute_led_coefbit()` (same COEF `0x0b` speaker mute LED
-as before) and then `alc245_fixup_hp_gpio_led()`, which sets mic-mute
-polarity and registers a GPIO `0x04` mic-mute LED through
-`alc_fixup_hp_gpio_led(codec, action, 0, 0x04)`. Speaker mute behavior
-is kept; the mic-mute classdev is added. `cs35l41_fixup_i2c_two()` does
-not touch GPIO.
+**Step 2.3**
+Record: Hardware workaround / logic fix.
+`skl_int3472_register_regulator()` uses `con_id` as the regulator supply
+name (`supply_name`, plus an upper-case alias) bound to the sensor
+device. `ov7251_probe()` calls `devm_regulator_get(dev, "vdda")`. With
+the rail registered as `avdd`, that get returns the dummy regulator,
+`regulator_enable()` does not toggle the GPIO, and
+`ov7251_set_power_on()` fails the first I2C access. `"vdda"` is 4
+characters; `GPIO_SUPPLY_NAME_LENGTH` is 6, so the existing length check
+accepts it. DT binding
+`Documentation/devicetree/bindings/media/i2c/ovti,ov7251.yaml` names the
+supplies `vdda`, `vddd`, and `vdddo`.
 
-**Step 2.4.** Record: The change is one identifier, and the destination
-fixup is already used in this file for HP Envy 16 (`103c:8be5`).
-Regression surface is the shared SSID: GPIO bit `0x04` becomes an output
-and toggles with mic mute on the untested 16-bh0xxx as well. That is the
-usual HP ALC245 mic-mute wiring, and the speaker-mute path is unchanged.
-No new API, no locking, no cross-subsystem edit. After the switch,
-`ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED` has no remaining quirk user in
-this file; leaving that table entry in place is harmless.
+**Step 2.4**
+Record: Obviously correct and minimal. It copies the existing `vana` /
+`vdd` entries. Polarity stays the default active-high. Enable time is
+unchanged from the fallback. Only `INT347E` power-enable pins change
+name. Regression risk is low: in-tree, `INT347E` is the OV7251 ACPI id
+(`ov7251_acpi_match`, IPU bridge comment “Omnivision OV7251”), and that
+driver never requests `avdd`. The TPS68470 board data for
+`i2c-INT347E:00` already uses `vdda` / `vddd` / `vdddo`.
 
 ## Phase 3: Git history
 
-**Step 3.1.** Record: `git blame` on the quirk line names the candidate
-change itself. The buggy assignment was introduced by `73ff3916d803f`
-(Zhang Heng, 2026-03-27, “change quirk for HP OmniBook 7 Laptop
-16-bh0xxx”), which replaced `ALC287_FIXUP_CS35L41_I2C_2` with
-`ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED` so the speaker mute LED would work
-(bugzilla 221214). That commit is an ancestor of tag `v7.3.6`. The SSID
-itself first appeared in `29951021367f3` (Stefan Binding, 2025-03-22) as
-an “HP Trekker” CS35L41 entry, also an ancestor of `v7.3.6`.
+**Step 3.1**
+Record: The wrong name is the default in
+`int3472_get_con_id_and_polarity()`:
 
-**Step 3.2.** Record: No Fixes: tag. The incomplete LED setup comes from
-`73ff3916d803f`, which is in this tree. `git log -S '0x8e60'` on this
-file shows only that change and this mic-mute change afterward. No
-intermediate fix for the mic LED.
+```259:262:drivers/platform/x86/intel/int3472/discrete.c
+        case INT3472_GPIO_TYPE_POWER_ENABLE:
+                *con_id = "avdd";
+                *gpio_flags = GPIO_ACTIVE_HIGH;
+                break;
+```
 
-**Step 3.3.** Record: `ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED` and
-`alc245_fixup_cs35l41_mute_micmute()` were added by `40ce3ee67f232`
-(2026-11-23, HP ENVY 16 `103c:8be5`). That commit is an ancestor of
-`v7.3.6`, so the fixup this patch points at is already in the 7.3.6
-baseline. Standalone; not a numbered series.
+`git blame` attributes `"avdd"` to `033234bdc6cfb` (“platform/x86:
+int3472: Make regulator supply name configurable”, Hans de Goede,
+2025-04-17). The INT347E reset-to-`enable` entry came from
+`569617dbbd062` (2025-02-11). Both are ancestors of HEAD. OV7251 ACPI
+enumeration is `6766cff6154e7` (2022-05-17), also an ancestor. The HID-
+array map shape this patch extends is `edd0dd59aca03` (2026-07-30), also
+an ancestor.
 
-**Step 3.4.** Record: Derin Eryilmaz has this one change under
-`sound/hda`. Takashi Iwai applied it. Zhang Heng wrote the earlier mute-
-only quirk for the same SSID.
+**Step 3.2**
+Record: No Fixes: tag. The mismatch is the default `avdd` name plus the
+OV7251 binding, not a single later regression. Nothing to follow.
 
-**Step 3.5.** Record: No prerequisite commit beyond symbols already in
-`v7.3.6`. Upstream `44a441dbb431` is not an ancestor of `v7.3.6`
-(`merge-base --is-ancestor` exit 1). The `v7.3.6` line is still
-`ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED`.
+**Step 3.3**
+Record: Recent history of this file in this tree is handshake delay and
+a warning fix (`aa6c2e1ab3b4a`, `18be38d3ac80c`), then the multi-HID
+refactor and the IMX471 `vana` entry (`f8ae10fe4b81e`). `git log
+--grep=vdda -- drivers/platform/x86/intel/int3472/` is empty. The commit
+is standalone. It does not depend on the separate OV5693 or OV8865
+Surface patches discussed in the bug tracker.
 
-## Phase 4: Mailing list
+**Step 3.4**
+Record: D. Manresa has no other commits under
+`drivers/platform/x86/intel/int3472/` in this tree. The patch was
+reviewed by Hans de Goede and signed off by Sakari Ailus. The same
+file’s existing quirk entries are from those maintainers and from Kate
+Hsuan (`vana`).
 
-**Step 4.1.** Record: `b4 dig -c 44a441dbb431` found https://patch.msgid
-.link/20261210174324.153032-1-derineryilmaz0@gmail.com. `b4 dig -a`
-lists v2 as the matched series. Lore search also shows v1
-(`20261209162558.858772-1-derineryilmaz0@gmail.com`, subject without
-“16-bg0xxx”). Takashi’s v1 reply (`87qzfp8q5k.wl-tiwai@suse.de`) says
-only that the mailer broke the diff and asks for a resend. The diff text
-is the same one-line quirk swap. v2 was applied (`87wlph6lvu.wl-
-tiwai@suse.de`: “Applied now. Thanks.”). No NAK and no technical
-objection. An automated review note asked whether the now-unused
-`ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED` entry should be deleted; the
-applied patch leaves it.
+**Step 3.5**
+Record: The diff uses only symbols already in this file:
+`INT3472_GPIO_TYPE_POWER_ENABLE`, `GPIO_REGULATOR_ENABLE_TIME`,
+`int3472_gpio_map`, `int3472_gpio_map_hids_match()`. `git apply --check`
+of the provided diff against this tree exits 0. The public v2 email was
+written against a tree that also had a `dvdd` / 45 ms map entry in the
+context; that neighbor is not required by the change, and the committed
+diff matches this checkout’s table (enable entry, then vana entry).
 
-**Step 4.2.** Record: To Takashi Iwai; Cc Jaroslav Kysela, linux-sound,
-linux-kernel. The subsystem maintainer applied it.
+## Phase 4: Mailing list and external reports
 
-**Step 4.3.** Record: No separate bug tracker link. The report is the
-author’s device: missing sysfs LED, LED never lights, confirmed fixed on
-that laptop. The earlier speaker-mute bug for the shared SSID is
-bugzilla 221214, fixed by `73ff3916d803f` (that commit carried `Cc:
-stable` and `Tested-by: Artem S. Tashkinov`).
+**Step 4.1**
+Record: The commit object is not in this checkout, so `b4 dig -c <sha>`
+could not be run. The thread was recovered from the Message-ID
+`<20260831102306.36610-1-dmanresa@gmail.com>` (31 Aug 2026):
 
-**Step 4.4.** Record: v1 and v2 are the same functional change. No
-companion patches.
+- https://lists.openwall.net/linux-kernel/2026/08/31/1122
+- lore search: https://lore.kernel.org/all/?q=map+the+ov7251+power+enabl
+  e+GPIO+to+vdda
 
-**Step 4.5.** Record: A lore.kernel.org/stable search for this subject
-finds no thread. No stable nomination and no recorded rejection.
+v1 never reached the lists (mail tooling dropped Cc). v2 has no code
+changes; Hans had already given Reviewed-by and asked for `platform-
+driver-x86` on Cc. No NAK. No later revision turned up in the lore
+search. No reviewer asked for `Cc: stable`.
 
-## Phase 5: Code semantics
+**Step 4.2**
+Record: To: Daniel Scally (INT3472 author), Sakari Ailus, Hans de Goede,
+Ilpo Järvinen. Cc: platform-driver-x86, linux-media, linux-kernel, Jakob
+Berg Jespersen. The platform and camera maintainers were on the
+submission.
 
-**Step 5.1.** Record: No function body is edited. The changed data is
-`alc269_fixup_tbl[]`. The selected callback becomes
-`alc245_fixup_cs35l41_mute_micmute()`.
+**Step 4.3**
+Record: GitHub issue linux-surface/linux-surface#1702 is an open Surface
+Pro 7+ camera report (several users, 2025–2026). On 28 Aug 2026 luqqas96
+posted a stock-kernel log from a second Pro 7+, with no out-of-tree
+code:
 
-**Step 5.2.** Record: `alc269_fixup_tbl` is passed to
-`snd_hda_pick_fixup()` from the ALC269 codec probe path in `alc269.c`
-(around the call at line 9733). That runs when the HDA codec is probed,
-which is every boot of a machine with this PCI SSID. It is not a syscall
-hot path.
+```
+int3472-discrete INT3472:02: avdd \_SB.GPI0 pin 131 active-high
+ov7251 i2c-INT347E:00: supply vdda not found, using dummy regulator
+ov7251 i2c-INT347E:00: probe with driver ov7251 failed with error -121
+```
 
-**Step 5.3.** Record: `alc245_fixup_cs35l41_mute_micmute()` calls
-`alc245_fixup_hp_mute_led_coefbit()` and `alc245_fixup_hp_gpio_led()`.
-The fixup entry chains to `cs35l41_fixup_i2c_two()` →
-`comp_generic_fixup()` for the amps. GPIO setup goes through
-`alc_fixup_hp_gpio_led()` → `alc_setup_gpio()` and
-`snd_hda_gen_add_micmute_led_cdev()`.
+Jakob Berg Jespersen’s reply (31 Aug 2026) tested this patch alone on
+v7.3-rc1, taint 0. Before: the same `-121` on `ov7251_write_reg`. After:
+`OV7251 revision 7 (1F) detected at address 0x60`, with `vddd` and
+`vdddo` still dummy. He did not get a libcamera stream on that machine
+because in-tree ov7251 exposes `V4L2_CID_GAIN` and libcamera 0.7.1
+requires `V4L2_CID_ANALOGUE_GAIN` (`0x009e0903`); that is a separate
+control-id mismatch, not a failure of this regulator rename. The author
+reports streaming and illuminator strobe on their Pro 7+.
 
-**Step 5.4.** Record: Reachable on boot for PCI `103c:8e60`. Users of
-the OmniBook X 16-bg0xxx (and the 16-bh0xxx that shares the ID) hit it.
-An unprivileged user does not trigger it separately from plugging in or
-booting that hardware.
+**Step 4.4**
+Record: Single patch, not part of a numbered series. The bug tracker
+also discusses OV5693 binning and OV8865 `dvdd`/`pwr1` fixes. Those are
+different sensors and are not prerequisites of this diff.
 
-**Step 5.5.** Record: The same
-`ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED` entry is already bound to
-HP Envy 16 `103c:8be5` in `v7.3.6`. No second copy of the `8e60` bug
-remains in this file.
+**Step 4.5**
+Record: A stable-list search for this subject did not return this patch.
+No discussion found that it was rejected for stable.
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1**
+Record: No function bodies change. Data added for `int3472_gpio_map[]`,
+consumed by `int3472_get_con_id_and_polarity()`.
+
+**Step 5.2**
+Record: `int3472_get_con_id_and_polarity()` is static and has one
+caller, `skl_int3472_handle_gpio_resources()` (line 349), the ACPI
+`_CRS` callback. That runs from `int3472_discrete_parse_crs()`, called
+by `skl_int3472_discrete_probe()` and by
+`drivers/staging/media/atomisp/pci/atomisp_csi2_bridge.c`. Probe
+context, ACPI device `INT3472`. The new entry matches only when the
+sensor HID is `INT347E` and the GPIO type is power-enable.
+
+**Step 5.3**
+Record: On a match, the con_id is stored and later
+`skl_int3472_register_regulator()` builds `regulator_consumer_supply`
+entries for the sensor device name. `ov7251_probe()` then
+`devm_regulator_get("vdda")`, and `ov7251_set_power_on()` →
+`ov7251_regulators_enable()` enables io, analog (`vdda`), then core
+before the enable GPIO and the first register write.
+
+**Step 5.4**
+Record: Reachable whenever a discrete INT3472 with an INT347E sensor is
+enumerated (boot / module load on that hardware). Not a syscall-
+triggered security bug. Users of that laptop hit it on every boot: the
+IR camera never binds.
+
+**Step 5.5**
+Record: The same table already special-cases `INT33F0` → `vdd`,
+`INT347E` reset → `enable`, and `SONY471A`/`TBE20A0` → `vana`. This is
+the missing power-enable row for the HID that already has the reset row.
+No other `INT347E` power-enable mapping exists in `discrete.c` (`git
+grep vdda` on that file is empty).
 
 ## Phase 6: This tree
 
-Local tree: `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`.
-Makefile is `VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. Tag
-`v7.3.6` is “Linux 7.3.6” (2026-11-23).
+**Step 6.1**
+Record: Local tree is `v7.3.6` (`Makefile` `VERSION=7`, `PATCHLEVEL=3`,
+`SUBLEVEL=6`, `git describe HEAD` = `v7.3.6`). The buggy default `avdd`
+path, the `int3472_gpio_map` HID arrays, OV7251’s `vdda` request, and
+ACPI id `INT347E` are all present. `power_enable_hids_vdda` is absent.
+The bug has been present in this series since the configurable supply
+name and the OV7251 driver landed; both predate 7.3 (tagged 2026-10-18).
+Jakob’s confirmation was on v7.3-rc1.
 
-**Step 6.1.** Record: The bug is in this tree. At
-`v7.3.6:sound/hda/codecs/realtek/alc269.c:7901` the quirk is still
-`ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED`.
-`alc245_fixup_cs35l41_mute_micmute()` in that tag is the same two-call
-function as HEAD. The mute-only behavior has been in the 7.3 baseline
-since `73ff3916d803f`.
+**Step 6.2**
+Record: Clean apply. `git apply --check` of the provided diff exited 0.
+No rework needed on this checkout.
 
-**Step 6.2.** Record: Minor context fuzz against the upstream diff. In
-`v7.3.6` the neighbors are “HP Agusta” for `8e3b` and there is no
-`HDA_CODEC_QUIRK(0x103c, 0x84ee)` immediately above `8e60`. The replaced
-line is byte-for-byte the old side of the patch, and the new fixup name
-exists, so the backport is a one-line substitution.
+**Step 6.3**
+Record: No earlier `vdda` fix in this file. The related commits that are
+present are the reset-name quirk (`569617dbbd062`) and the IMX471 `vana`
+quirk (`f8ae10fe4b81e`). They do not cover the OV7251 power rail.
 
-**Step 6.3.** Record: `git log --grep=8e60 --
-sound/hda/codecs/realtek/alc269.c` shows only `73ff3916d803f` and this
-mic-mute change. No other fix for the missing mic LED is in the 7.3.6
-baseline.
+## Phase 7: Subsystem context
 
-## Phase 7: Subsystem
+**Step 7.1**
+Record: `drivers/platform/x86` Intel camera power controller (INT3472
+discrete GPIOs), consumed by `drivers/media/i2c/ov7251.c`. Criticality:
+IMPORTANT for IPU6 / Surface-class laptops, peripheral for everyone
+else. Config: `CONFIG_INTEL_SKL_INT3472` (ACPI, clk, I2C, GPIOLIB, LEDS,
+regulator).
 
-**Step 7.1.** Record: Sound subsystem, Realtek HDA codec quirks.
-Criticality: PERIPHERAL (one PCI subsystem ID), but it is a user-visible
-hardware defect on shipping HP laptops.
-
-**Step 7.2.** Record: `alc269.c` is actively receiving quirk updates
-(many 2026 HP/ASUS/Lenovo LED and model quirks on this file). The quirk
-mechanism itself is long-standing.
+**Step 7.2**
+Record: The file is still actively maintained in 7.3.y (handshake delay
+and a warning fix landed after v7.3). The quirk table is the established
+place for these name mismatches.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1.** Record: Driver-specific. Machines whose HDA codec reports
-PCI SSID `103c:8e60`: HP OmniBook X 16-bg0xxx and HP OmniBook 7
-16-bh0xxx.
+**Step 8.1**
+Record: Driver- and platform-specific. Affected users are machines whose
+OV7251 is powered by a discrete INT3472 power-enable GPIO, confirmed on
+Microsoft Surface Pro 7+ (Tiger Lake, IPU6). Other sensors keep their
+existing map rows.
 
-**Step 8.2.** Record: Every boot/probe of that SSID. Common for owners
-of these laptops, absent for everyone else. Not an unprivileged-user
-security trigger.
+**Step 8.2**
+Record: Trigger is probe of that ACPI device, every boot, with stock
+firmware. An unprivileged user does not need to do anything; the camera
+simply never appears. Not a privilege-escalation bug.
 
-**Step 8.3.** Record: Failure mode is a dead microphone mute LED and no
-LED class device. Severity MEDIUM: real, confirmed, user-visible
-hardware bug. It does not oops, corrupt data, or hang.
-`Documentation/process/stable-kernel-rules.rst` in this tree lists a
-hardware quirk as a problem stable accepts.
+**Step 8.3**
+Record: Failure mode is a dead IR camera: dummy regulator, rail never
+enabled, probe returns `-EREMOTEIO`. The kernel does not oops. Severity
+for those users is HIGH (device does not work). It is not a panic,
+deadlock, or data corruption.
 
-**Step 8.4.** Record: Benefit is high for owners of this SSID (the LED
-starts working; speaker mute LED programming stays). Risk is low: one
-line, existing fixup, speaker-mute path preserved. Residual risk is GPIO
-`0x04` on the untested 16-bh0xxx that shares the SSID; the maintainer
-applied the patch with that caveat in the message.
+**Step 8.4**
+Record: Benefit is high for the affected laptops (already-supported
+sensor starts probing and can be powered). Risk is very low: a 12-line
+table addition, same enable time as today, no API or lock change, and
+`git apply --check` succeeds. The second tester’s remaining libcamera
+failure is a separate control-id issue and is not introduced by this
+rename.
 
 ## Phase 9: Synthesis
 
-**Step 9.1.** For: confirmed missing mic-mute LED; one-line switch to a
-fixup already in `v7.3.6`; speaker mute COEF setup and CS35L41 amp chain
-preserved; same pattern already used for another HP machine in this
-file; ALSA maintainer applied v2; the bug-introducing quirk is in this
-tree and was itself a stable-tagged LED fix. Against: shared SSID was
-not retested on the 16-bh0xxx; the defect is an LED, not a crash; the
-old fixup enum becomes unused. Unresolved: no stable-list thread; no
-second-machine test of GPIO `0x04`.
+**Step 9.1**
+For: real probe failure, reproduced on two Surface Pro 7+ machines, one
+of them on v7.3-rc1 with this patch as the only change; same mechanism
+as quirks already in this tree; reviewed by Hans de Goede; signed off by
+Sakari Ailus; tiny diff; applies cleanly; supply name matches the in-
+tree ov7251 driver, its DT binding, and the TPS68470 INT347E board data.
+Against: not a crash or security fix; streaming beyond probe was fully
+confirmed by the author and only partially by the second tester; affects
+one sensor HID.
+Unresolved: `b4 dig -c` could not be run without a commit object in this
+repo. The public v2 thread and the applied diff were compared directly.
+No stable-list rejection was found.
 
-**Step 9.2.** Stable rules:
-1. Obviously correct and tested? PASS. Author verified the LED on the
-   OmniBook X; the new callback is a superset of the old one; Takashi
-   Iwai applied it.
-2. Fixes a real bug that affects users? PASS. Mic-mute LED never lights
-   on this SSID.
-3. Important issue? PASS as a hardware quirk (the category named in this
-   tree’s stable rules). Severity of the symptom itself is MEDIUM.
-4. Small and contained? PASS. One line, one table entry.
-5. No new features or APIs? PASS. Reuses an existing fixup id.
-6. Can apply to the local tree? PASS. The old line and the new fixup
-   both exist in `v7.3.6`; only surrounding context differs from the
-   upstream diff.
+**Step 9.2**
+1. Obviously correct and tested? PASS. Table entry mirrors existing
+   rows; two machines; v7.3-rc1 test shows the chip ID after the change.
+2. Fixes a real bug that affects users? PASS. Probe `-121` on stock
+   firmware, documented in the commit and in issue 1702.
+3. Important issue? PASS as a hardware quirk that makes an existing
+   camera probe. Severity is device-dead, not a kernel crash.
+4. Small and contained? PASS. One file, about 12 lines, one HID and one
+   GPIO type.
+5. No new features or APIs? PASS. Renames an existing GPIO regulator’s
+   consumer id. No new driver, sysfs, or module parameter.
+6. Can apply to this tree? PASS. `git apply --check` exited 0; every
+   symbol it uses is already here.
 
-**Step 9.3.** Record: Audio codec hardware quirk for an existing driver.
-That is an accepted stable exception.
+**Step 9.3**
+Record: Hardware quirk / workaround. Same class as the USB/PCI/codec
+quirk exceptions: a device-specific table row so firmware’s pin name
+matches what the existing driver already requests.
 
-**Step 9.4.** The 7.3.6 baseline has the incomplete quirk, the
-replacement fixup, and the same amp chain. Backporting turns on the mic-
-mute LED without changing speaker mute or amplifier setup.
+**Step 9.4**
+This 7.3.6 tree already binds OV7251 as `INT347E` and already remaps
+that sensor’s reset GPIO to `enable`, then registers the power pin as
+`avdd`. The sensor driver asks for `vdda`, the rail stays off, and probe
+fails with `-EREMOTEIO`. The patch adds the missing map row, was tested
+on v7.3-rc1, and applies without edits. Stable users of these laptops
+get a working probe path; other machines do not change behavior.
 
 Verification:
-- [Phase 1] Parsed upstream `44a441dbb431`: author Derin Eryilmaz,
-  applier Takashi Iwai, Link to the v2 msgid; no Fixes/Reported-by/Cc
-  stable.
-- [Phase 2] Diff is one `SND_PCI_QUIRK` line for `103c:8e60`. Read
-  `alc245_fixup_cs35l41_mute_micmute()` (calls coef mute then GPIO mic-
-  mute), both fixup table entries (same `chain_id`
-  `ALC287_FIXUP_CS35L41_I2C_2`), `alc245_fixup_hp_gpio_led()` (mask `0`,
-  micmute `0x04`), and `cs35l41_fixup_i2c_two()` (amp bind only).
-- [Phase 3] `73ff3916d803f` introduced `MUTE_LED` for this SSID and is
-  an ancestor of `v7.3.6`. `40ce3ee67f232` added `MUTE_MICMUTE_LED` and
-  is an ancestor of `v7.3.6`. `29951021367f3` added the SSID and is an
-  ancestor of `v7.3.6`.
-- [Phase 3] `git merge-base --is-ancestor 44a441dbb431 HEAD` exit 1.
-  `v7.3.6` still has `ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED` at line 7901.
-- [Phase 4] `b4 dig -c 44a441dbb431` → v2 lore thread. `b4 dig -a` shows
-  v2. `b4 dig -w`: Iwai, Kysela, linux-sound, linux-kernel. Mbox:
-  Takashi applied v2; v1 reply was a mailer reject only.
-- [Phase 4] Stable search for the subject: no matching thread. WebFetch
-  to lore returned 403; curl and `b4` were used instead.
-- [Phase 5] `snd_hda_pick_fixup(codec, alc269_fixup_models,
-  alc269_fixup_tbl, alc269_fixups)` in the ALC269 probe function.
-- [Phase 6] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`; Makefile
-  7.3.6. `v7.3.6` function body matches HEAD. Neighboring quirk lines
-  differ from the upstream diff context.
-- [Phase 8] Failure mode from the commit message and the code: missing
-  mic-mute LED classdev, LED stays off. Severity MEDIUM, category
-  hardware quirk.
-- UNVERIFIED: Behavior of GPIO `0x04` on the 16-bh0xxx was not tested by
-  the author and cannot be checked from this tree.
+- [Phase 1] Parsed subject and tags from the provided message: Reviewed-
+  by Hans de Goede, Tested-by Jakob Berg Jespersen, Link to linux-
+  surface issue 1702, SOB D. Manresa and Sakari Ailus. No Fixes: and no
+  Cc: stable.
+- [Phase 1] Body symptom matched later to errno 121 = `EREMOTEIO`.
+- [Phase 2] Diff is +12 lines in `discrete.c`:
+  `power_enable_hids_vdda[]` and one map entry (`POWER_ENABLE` → `con_id
+  "vdda"`, `GPIO_REGULATOR_ENABLE_TIME`).
+- [Phase 2] Read `int3472_get_con_id_and_polarity()` fallback: power-
+  enable default is `"avdd"` at lines 259–261.
+- [Phase 2] Read `skl_int3472_register_regulator()`: `supply_name` is
+  the consumer supply bound to `int3472->sensor_name`.
+- [Phase 2] Read `ov7251_probe()` lines 1665–1687: `devm_regulator_get`
+  for `vdddo`, `vddd`, `vdda`; enable GPIO name is `enable`.
+- [Phase 2] Read `ov7251_regulators_enable()` / `ov7251_set_power_on()`:
+  analog regulator is enabled before the first I2C write.
+- [Phase 2] DT binding `ovti,ov7251.yaml` lists `vdda-supply`, `vddd-
+  supply`, `vdddo-supply`.
+- [Phase 2] `GPIO_REGULATOR_ENABLE_TIME` is `2 * USEC_PER_MSEC`;
+  `GPIO_SUPPLY_NAME_LENGTH` is 6
+  (`include/linux/platform_data/x86/int3472.h`).
+- [Phase 3] `git blame` on the map and the `avdd` case: `033234bdc6cfb`,
+  `569617dbbd062`, `edd0dd59aca03`, `f8ae10fe4b81e`. `git merge-base
+  --is-ancestor` of those commits against HEAD succeeded.
+- [Phase 3] `git log --grep=vdda -- drivers/platform/x86/intel/int3472/`
+  returned nothing. `git grep vdda` in `discrete.c` is empty.
+- [Phase 3] `git apply --check` of the provided diff: exit 0.
+- [Phase 4] Openwall copy of v2 (`Message-ID
+  <20260831102306.36610-1-dmanresa@gmail.com>`): v1 dropped, v2 no code
+  change, Reviewed-by already collected.
+- [Phase 4] Jakob’s reply on v7.3-rc1: probe `-121` before, chip
+  revision `7 (1F)` after; libcamera still blocked on
+  `V4L2_CID_ANALOGUE_GAIN`.
+- [Phase 4] GitHub issue 1702: independent stock-kernel log of the same
+  `avdd` / dummy `vdda` / `-121` sequence on a second Pro 7+.
+- [Phase 4] lore query listed the v2 thread and the test reply; no NAK
+  and no newer patch revision. Stable-list search did not find this
+  patch.
+- [Phase 4] UNVERIFIED via `b4 dig`: commit SHA is not in this checkout,
+  so `b4 dig -c` was not run. Thread content was taken from the public
+  archives above.
+- [Phase 5] Only caller of `int3472_get_con_id_and_polarity` is
+  `skl_int3472_handle_gpio_resources` (line 349).
+  `int3472_discrete_parse_crs` is called from
+  `skl_int3472_discrete_probe` (line 538) and from the atomisp CSI-2
+  bridge.
+- [Phase 5] `ov7251_acpi_match` is `{ "INT347E" }`. IPU bridge labels
+  `INT347E` as OV7251. TPS68470 board data already supplies `vdda` to
+  `i2c-INT347E:00`. `discrete_quirks.c` `avdd_second_sensor` is Lenovo
+  Miix 510 / OVTI2680 only.
+- [Phase 6] `git describe HEAD` = `v7.3.6`; Makefile `7.3.6`. `v7.3` tag
+  date 2026-10-18, `v7.3.6` 2026-11-23. Bug code is in this tree; the
+  fix is not.
+- [Phase 8] Failure mode verified in code and in two hardware logs:
+  dummy regulator, I2C `-EREMOTEIO`, probe failure. No oops path
+  identified.
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/platform/x86/intel/int3472/discrete.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 9f42aa1361071..3c691304bc9fe 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -8119,7 +8119,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x103c, 0x8e3b, "HP OmniBook 7", ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8e43, "HP Laptop 15-fd2xxx", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_GPIO),
- 	HDA_CODEC_QUIRK(0x103c, 0x84ee, "HP Pavilion AiO 24", ALC225_FIXUP_HP_AIO_SPK),
--	SND_PCI_QUIRK(0x103c, 0x8e60, "HP OmniBook 7 Laptop 16-bh0xxx", ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED),
-+	SND_PCI_QUIRK(0x103c, 0x8e60, "HP OmniBook 7 Laptop 16-bh0xxx", ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8e61, "HP Trekker ", ALC287_FIXUP_CS35L41_I2C_2),
- 	SND_PCI_QUIRK(0x103c, 0x8e62, "HP Trekker ", ALC287_FIXUP_CS35L41_I2C_2),
- 	SND_PCI_QUIRK(0x103c, 0x8e75, "HP Trekker G7JC", ALC287_FIXUP_CS35L41_I2C_2),
+diff --git a/drivers/platform/x86/intel/int3472/discrete.c b/drivers/platform/x86/intel/int3472/discrete.c
+index 6bc0ab3e8d1f4..ac146397d1497 100644
+--- a/drivers/platform/x86/intel/int3472/discrete.c
++++ b/drivers/platform/x86/intel/int3472/discrete.c
+@@ -144,6 +144,11 @@ static const char * const power_enable_hids_enable[] = {
+ 	NULL
+ };
+ 
++static const char * const power_enable_hids_vdda[] = {
++	"INT347E", /* ov7251 */
++	NULL
++};
++
+ /**
+  * struct int3472_gpio_map - Map GPIOs to whatever is expected by the
+  * sensor driver (as in DT bindings)
+@@ -179,6 +184,13 @@ static const struct int3472_gpio_map int3472_gpio_map[] = {
+ 		.type_to = INT3472_GPIO_TYPE_RESET,
+ 		.con_id = "enable",
+ 	},
++	{	/* Sensors which expect "vdda" as con_id for power enable */
++		.hids = power_enable_hids_vdda,
++		.type_from = INT3472_GPIO_TYPE_POWER_ENABLE,
++		.type_to = INT3472_GPIO_TYPE_POWER_ENABLE,
++		.con_id = "vdda",
++		.enable_time_us = GPIO_REGULATOR_ENABLE_TIME,
++	},
+ 	{	/* Sensors which expect "vana" as con_id for power enable */
+ 		.hids = power_enable_hids_vana,
+ 		.type_from = INT3472_GPIO_TYPE_POWER_ENABLE,
 -- 
 2.53.0
 
