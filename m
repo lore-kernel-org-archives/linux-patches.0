@@ -1,63 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874668;
-	b=B9vtLo+HnNwQ9KIG2GnLqasVHLP5wn/aWlMXGx5Otf4383RDB1bA1uFFdMQk8miTq4v8
-	 8PcqaESFAZXg2TH68OOHhO6jNSOEdcLsGAZ8lXKDlQobVwpuEi6z3D1nu4TDiZjKmH0IL
-	 ktzstB7ib1LdhLYVGbQU9ByQTyjfO9Gs+XwneAZJlqA7Rtd5iEvWDu3fTLpzU1XnnNl/w
-	 bg4AECva8kTbZC9hfQJhvhxKmMzdLZ3CJCgFHWl1S4+NnBoagh23pijZb0/96IRX7ZHmO
-	 nmcBC5o29/XdouKKRgiUj1JIvAOHp+39iZjjZDEixoef7bdgyNhsygEf92bKCTpqo9w==
+	t=1797874670;
+	b=ithKtCOfWO1B4NMqIjxblZM+uiFXkqF57w2t7udWcKDZ0kc8ir4FxBVDrx6MjjD3U9H6
+	 QYjA5TrRManSsPfge4swvBCRok1iFyZsaSTWhuctLnXpGSlvjW/JV9+KdWLf00RcPWpz5
+	 8ukoSYDLcbqrUZ/9d+Rtc5qb2Z+DIHMLU3NcQNnEUZrTivCgHVnvtZebFMArtDhqAR5z1
+	 2ik6v9T6zVS8AQ1gDr/fVv5mPSMOh8bU+rGQ5rRwoHWjaPbjuj7SJhoDkmrdOo/tOawqs
+	 VrhlWm4J49g596y0XNEqui+mUl4lXaR26t8/5h+dQWoUDhAU5fQa6drDUf0nlOvw1zQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874668;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874670;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=JHHBOUdL0nS/Y353I7LxpPo+QQPfgbDdu3OSOJXdo8g=;
-	b=amhxVgGhvn0TqWBdmoIPZbRs9iB4SlyM4yGFlaeurYKG+r/hUz/GPDRHsBDNdLYGhKSl
-	 vd2ZePa9QSOhQ5pZOkSB8wtILkyBbNODLRfm48NkzLVQ1xtujXNZ8MERx3uBNZdJF4skl
-	 ZLBuDaqW1PAV4bB6gcBAeTezLOTA4pqcxTLk2cJCXY662/YBq5vO48v+m71FX1dXLDstZ
-	 d4syKlT9peYTgbJqvUx6nNpW5Agr0oAyoUnz+x63d09+HQ+yB5P5pblkEelzIXay3+jwe
-	 ao+6MhUrOBZ00K8GJ1hfuDgnaZPWA33vEJ9TvqRPcEQKIn/U7mP06oVgRtJYpaAYuFg==
+	bh=yG2wS+Sb7uzr7MQ6cAZKIX0hyTDYMj02ttS+GyB0As8=;
+	b=ytWGPUdhJdEyBh0etahql7uh/RFNsIzypWZyQ5/BGokyCF/aDPmm5XaXXaDm1odJNw1d
+	 gmDwNqWPTC2frFjaIerOV0yYRekGMntpBZtz1IrO+tKRE14V5cdK5wC9ntBf2Vd+y1LLl
+	 iUd3ZV/c2Gyiva8VW1fWMHuioMG3ohqcIVYd12BT0yY8ttFpqVhLBqxLgOR99NiYt5Pgd
+	 zBoyaPVClTkhACC/sI9Fot1LXDfC5ShwnQq9cjYlHPgcyuBhn35WrCqAeS5dilyCWhPUa
+	 mdD5a9CLCpptCwW07jzl9JJHrnr8zTYc+c+GOtWWvRcgVd0eIWnpX8WmPKF6fsurHgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKpVhrzo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZ+gHrKD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3BF26081470;
-	Mon, 21 Dec 2026 17:37:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7907260B467C;
+	Mon, 21 Dec 2026 17:37:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKpVhrzo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 195B51F000DB;
-	Mon, 21 Dec 2026 17:37:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZ+gHrKD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BC841F008B4;
+	Mon, 21 Dec 2026 17:37:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874668;
-	bh=JHHBOUdL0nS/Y353I7LxpPo+QQPfgbDdu3OSOJXdo8g=;
+	s=k20260515; t=1797874670;
+	bh=yG2wS+Sb7uzr7MQ6cAZKIX0hyTDYMj02ttS+GyB0As8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IKpVhrzojA6LjHGjC9anNSAo9IcMtTUvauOIBniIpk0EHFn3E8bnIvZyGJZRKdAfq
-	 TpeWVQLrImYBBqAITcSCBepi1P1ICP+nXFpuKGEFBOTt4PTpxWVOKylr63WH9Ta9xO
-	 jS40MiMKaku73CQqNSTAePkdActDc5tL+4A+gt4zyfbAhdsIqPibg5aEoLwQrNOAdR
-	 jdNVAVJDsicF/El3C5L6OYKtr0bMu4ZuyITwoOMQX8loo1MFnMxLNqaqAgDDlk27N+
-	 IpPd/Bq3cksp3jUJKldDZ/E4WPxg4kwzqrjP9aMNxzr7OVzOWgyyQY165dSXyNKsIl
-	 0N13EncNwc3FA==
+	b=CZ+gHrKDO/j6ErXtAcpYybB8vT2snbRuwtpEUG31ZR17TJPHVS04KVCEHcJz1Xn8e
+	 6SWPbXYl7y46jxw60gpiNfk2klJJ3EyGpLhuC5MdS8T5t4sOxaUioNuBHPOR9ff9QM
+	 6hWOOishDfSEN2rXpMZcIAdebsxVBLnPOv4jcb6NvAJ+1ojh5DSM5MsrBtHWdiiiEy
+	 /BjWeS2FjpNeriUDiFO6hZwa/EARvNaPaXlaLL4QdgTlJdALKFMV1MaU4/FB0Jp/Oa
+	 6q9BrP3K3U75U6fJ3jKcYPi/YIPKq3ulBewbzG1NplyBt4AvnP+1Xo6HP1Y6KH2dXM
+	 gPzJXUQfH4fIA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alastair D'Silva <alastair@d-silva.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
+Cc: Cong Wang <cwang@multikernel.io>,
+	Kees Cook <kees@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	mturquette@baylibre.com,
-	sboyd@kernel.org,
-	wens@csie.org,
-	jernej.skrabec@gmail.com,
-	samuel@sholland.org,
-	linux-clk@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
+	keescook@chromium.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] clk: sunxi-ng: ccu_common: Use readl_relaxed_poll_timeout_atomic for PLL lock
-Date: Mon, 21 Dec 2026 12:01:51 -0500
-Message-ID: <20261221171316.1184659-796-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] seccomp: allow addfd to transfer O_PATH descriptors
+Date: Mon, 21 Dec 2026 12:01:52 -0500
+Message-ID: <20261221171316.1184659-797-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,330 +69,319 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Alastair D'Silva <alastair@d-silva.org>
+From: Cong Wang <cwang@multikernel.io>
 
-[ Upstream commit 9ef62592b80c7ffb8cd987d889f659c1dc4f9f16 ]
+[ Upstream commit 54971c8061943d1cd10290ec754b3597452eb15a ]
 
-The Allwinner sunxi-ng CCU driver currently uses
-readl_relaxed_poll_timeout() in ccu_helper_wait_for_lock() to wait for
-PLLs to lock.
+SECCOMP_IOCTL_NOTIF_ADDFD uses fget() to acquire the supervisor's
+source descriptor. fget() rejects FMODE_PATH files, so injecting an
+O_PATH descriptor fails with EBADF before the receiving task can
+install it.
 
-This non-atomic poll macro relies on ktime_get() and the kernel
-timekeeping infrastructure. During early boot or sensitive clock
-transitions (such as CPUfreq DVFS scaling) where timer interrupts or
-timekeeping may be suspended or unstable, ktime_get() fails to advance.
-This turns the timeout calculation into an infinite busy-wait loop,
-causing RCU stalls and system freezes if the PLL lock bit does not
-assert immediately.
+Use fget_raw() to acquire the source file. This takes the same
+reference while allowing FMODE_PATH. The existing receive_fd() and
+receive_fd_replace() paths retain their security_file_receive()
+checks and preserve the file's O_PATH semantics.
 
-Switch to readl_relaxed_poll_timeout_atomic(). This atomic variant relies
-on udelay() rather than timekeeping, making it safe to execute even when
-timekeeping is suspended or uninitialized.
-
-Assisted-by: LLM
-Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
-Link: https://patch.msgid.link/20260916042910.382744-1-alastair@d-silva.org
-Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
+Assisted-by: Codex:gpt-6
+Signed-off-by: Cong Wang <cwang@multikernel.io>
+Link: https://patch.msgid.link/20260924223018.564548-2-xiyou.wangcong@gmail.com
+Signed-off-by: Kees Cook <kees@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `9ef62592b80c7` to the checked-out v7.3.6 tree.** The local
-driver still uses a sleepable, timekeeping-dependent timeout for PLL
-lock. The author reports that the replacement resolved intermittent boot
-freezes and CPU-frequency lockups on Allwinner H616 and H618 hardware.
-The patch applies cleanly, and the local atomic polling implementation
-has the required timeout semantics. [Hardware test
-report](https://lkml.iu.edu/2609.2/00023.html) · [Local PLL
-wait](/home/sasha/linux-cve/drivers/clk/sunxi-ng/ccu_common.c:25) ·
-[Local atomic polling implementation](/home/sasha/linux-
-cve/include/linux/iopoll.h:85)
+**Backport `54971c806194` to the checked-out Linux v7.3.6 tree.** Its
+seccomp notification ioctl rejects a valid `O_PATH` descriptor, which
+prevents the Sandlock supervisor from returning the descriptor an
+application requested. The one-line fix applies cleanly, compiles
+against the local configuration, and preserves the receiver’s security
+checks. The submission includes a regression test that distinguishes the
+broken behavior from the fixed behavior. [Local failing
+lookup](/home/sasha/linux-cve/kernel/seccomp.c:1738) · [Sandlock report
+and test results](https://lore.kernel.org/all/20260924223018.564548-1-
+xiyou.wangcong@gmail.com/)
 
-### Phase 1 — Commit message forensics
-
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `clk: sunxi-ng: ccu_common`. Action verb
-`Use`. The intent is to make the PLL lock wait expire even when kernel
-timekeeping cannot provide a deadline. |
-| 1.2 Tags | `Assisted-by: LLM` · `Signed-off-by: Alastair D'Silva
-<alastair@d-silva.org>` · `Link:
-https://patch.msgid.link/20260916042910.382744-1-alastair@d-silva.org` ·
-`Signed-off-by: Chen-Yu Tsai <wens@kernel.org>`. These are all four
-trailers. Testing is documented in the submission notes. |
-| 1.3 Body | The author describes RCU stalls and freezes during boot or
-CPU-frequency changes. The proposed cause is a deadline based on
-`ktime_get()` that cannot expire if observed time stops advancing. The
-message gives no affected kernel version, stack trace, or reproducer. |
-| 1.4 Hidden fix | The neutral subject describes a real hang fix. The
-hardware observations appear below the `---` in the original submission,
-which explains why they are absent from the Git commit body. [Original
-v2 submission](https://lkml.iu.edu/2609.2/00023.html) |
-
-### Phase 2 — Diff analysis
+### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `drivers/clk/sunxi-ng/ccu_common.c`. One
-insertion and one deletion in `ccu_helper_wait_for_lock()`. |
-| 2.2 Hunk | Previously, the helper read the register immediately and
-could sleep for 26–100 µs between unsuccessful reads, checking a
-`ktime_get()` deadline. The replacement also reads immediately, then
-uses `udelay(100)` and deducts each delay from a local budget. The
-register choice, lock mask, 70,000 µs parameter, zero-mask early return,
-and timeout warning are identical. [Polling macros](/home/sasha/linux-
-cve/include/linux/iopoll.h:34) |
-| 2.3 Mechanism | This is a timeout-progress bug. The old code can wait
-indefinitely if the bit stays clear and the deadline or timer-backed
-sleep cannot progress. The commit’s phrase “infinite busy-wait” is
-imprecise because the old loop calls `usleep_range()`. A late lock bit
-alone also does not establish a hang. [Sleep
-implementation](/home/sasha/linux-cve/kernel/time/sleep_timeout.c:362) |
-| 2.4 Quality and risk | The replacement directly removes both
-dependencies. Its cost is CPU time during unsuccessful polling. In a
-local test of the patched helper, an immediately locked PLL incurred
-zero delays, and a permanently clear bit produced 700 delays before the
-warning condition. The 70 ms is a nominal delay budget, not a measured
-wall-clock bound. |
+| 1.1 Subject | Subsystem `seccomp`. Action `allow`. The stated intent
+is to transfer `O_PATH` descriptors through the existing ADDFD ioctl. |
+| 1.2 Tags | The commit contains `Assisted-by: Codex:gpt-6`, `Signed-
+off-by: Cong Wang <cwang@multikernel.io>`, `Link: https://patch.msgid.li
+nk/20260924223018.564548-2-xiyou.wangcong@gmail.com`, and `Signed-off-
+by: Kees Cook <kees@kernel.org>`. The mailed patch additionally
+identifies `7cf97b125455` in a `Fixes:` trailer. The commit carries no
+reporter, tester, reviewer, acknowledgement, or stable trailer. |
+| 1.3 Body | The supervisor receives `EBADF` because `fget()` filters
+out `FMODE_PATH` before the descriptor reaches the receiving task. The
+author proposes changing the source lookup. The body gives no affected
+version or crash trace. |
+| 1.4 Hidden fix | The subject reads like an extension. The original
+ADDFD commit explicitly intended supervisors to emulate `open()` and
+install the resulting descriptor. The cover letter identifies a broker
+for which that operation fails. [Original submission](https://lore.kerne
+l.org/all/20200603011044.7972-4-sargun@sargun.me/) · [Cover letter](http
+s://lore.kernel.org/all/20260924223018.564548-1-
+xiyou.wangcong@gmail.com/) |
+
+### Phase 2 — Diff
+
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `kernel/seccomp.c`, one addition and one
+deletion, one function, `seccomp_notify_addfd()`. |
+| 2.2 Before and after | The sole hunk replaces `fget(addfd.srcfd)` with
+`fget_raw(addfd.srcfd)` on the normal ioctl path. A valid `O_PATH`
+source can proceed to notification validation and installation. An
+invalid source still returns `EBADF`. |
+| 2.3 Mechanism | This is a descriptor-lookup logic error. Both helpers
+look up the supervisor’s descriptor and acquire a reference through the
+same implementation. `fget()` supplies the exclusion mask `FMODE_PATH`,
+while `fget_raw()` supplies zero. Opening with `O_PATH` sets
+`FMODE_PATH`. [Lookup helpers](/home/sasha/linux-cve/fs/file.c:1105) ·
+[`O_PATH` initialization](/home/sasha/linux-cve/fs/open.c:947) |
+| 2.4 Quality | The existing `fput()` balances the source reference.
+Both receiver helpers call `security_file_receive()` before installing
+the same file, so the transfer preserves its path-only mode. The diff
+changes no locking, notification state, flag validation, or UAPI layout.
+Regression risk is low. [Reference release](/home/sasha/linux-
+cve/kernel/seccomp.c:1822) · [Receive helpers](/home/sasha/linux-
+cve/fs/file.c:1385) |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | Blame attributes today’s line to `3de64bf187ce8`, which
-added a separate lock-status register. Its parent already used the
-sleepable poll. `1d80c14248d60` introduced that choice, and
-`156ad0d7eae48` corrected the lock-bit polarity. Both changes were
-present in the first released v4.8 and are ancestors of local `HEAD`. |
-| 3.2 Fixes tag | The candidate has no `Fixes:` trailer. The introducing
-commit and polarity correction were verified directly from their diffs.
-|
-| 3.3 File history | The polarity correction, separate-register support,
-and `02ae2bc6febd9` PLL notifier addition explain the present code.
-Recent changes include probe-error cleanup and allocation updates. The
-candidate changes none of those paths. |
-| 3.4 Author | The path-limited author search through the upstream
-release candidate returned this single sunxi-ng commit for Alastair
-D’Silva. Chen-Yu Tsai, the committer and final signatory, is a listed
-maintainer for `drivers/clk/sunxi-ng/`. [Local MAINTAINERS
-entry](/home/sasha/linux-cve/MAINTAINERS:2517) |
-| 3.5 Prerequisite | The important prerequisite is `7349a69cf3125`,
-which removed timekeeping from `read_poll_timeout_atomic()`. It is an
-ancestor of local `HEAD`, and the local header implements the countdown.
-The driver change can be taken alone. |
+| 3.1 Blame | `git blame` attributes the local `fget()` and `-EBADF`
+lines to `7cf97b125455`, “seccomp: Introduce addfd ioctl to seccomp user
+notifier.” Release ancestry places its first mainline release at v5.9.
+It is an ancestor of local HEAD. |
+| 3.2 Introducing commit | Although the candidate commit has no `Fixes:`
+trailer, the mailed patch names the same commit that blame identified.
+Its original diff introduced both the lookup and the early return.
+Subsequent changes split the receive helpers and added atomic add-and-
+send, while the local source lookup retained `fget()`. |
+| 3.3 Related history | Local commit `71a0eaa2ac84` fixes interrupted
+`SECCOMP_ADDFD_FLAG_SEND` state handling later in this function. The
+candidate was submitted as patch 1/2. Patch 2/2, `c96a4cb2c8ba`, adds
+the regression test. |
+| 3.4 Author | Path-limited history shows Cong Wang authored this
+change, its test, and a separate notification-restart change and test.
+Local `MAINTAINERS` identifies Kees Cook, the candidate’s committer, as
+seccomp maintainer. [Maintainer entry](/home/sasha/linux-
+cve/MAINTAINERS:24684) |
+| 3.5 Prerequisites | The local tree supplies `fget_raw()`,
+`receive_fd()`, and `receive_fd_replace()`. The candidate applies and
+compiles independently of the restart changes, companion test, and later
+explanatory comment. |
 
-### Phase 4 — Mailing list and external research
-
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched v2 by patch ID. `-a`
-found v1 and v2. V1 proposed a handwritten loop with a 100 ms limit.
-Sashiko’s review suggested the existing atomic helper. V2 adopted it and
-retained the driver’s 70 ms parameter. The retrieved thread contains no
-outstanding objection or reviewer stable nomination. [V1 and review](htt
-ps://patchwork.armbian.eu/project/patchwork/patch/20260916041104.239999-
-1-alastair%40d-silva.org/) · [V2 thread](https://patch.msgid.link/202609
-16042910.382744-1-alastair@d-silva.org) |
-| 4.2 Recipients | `b4 dig -w` identified sunxi maintainers Chen-Yu
-Tsai, Jernej Skrabec, and Samuel Holland, clock maintainers Stephen
-Boyd, Brian Masney, and Jerome Brunet, and the clock, sunxi, ARM, and
-kernel lists. Chen-Yu replied confirming upstream application. Recipient
-status alone establishes no individual review. [V2 and maintainer reply]
-(https://patchwork.armbian.eu/project/patchwork/patch/20260916042910.382
-744-1-alastair%40d-silva.org/) |
-| 4.3 Hardware report | The author reports testing on Armbian with an
-H618 Mellow Fly-C5 and H616 boards. The reported outcomes were
-resolution of intermittent boot freezes and DVFS lockups. The thread
-gives no exact kernel build, occurrence rate, independent tester count,
-or trace of the stopped time source. [Author’s test
-notes](https://lkml.iu.edu/2609.2/00023.html) |
-| 4.4 Series | A standalone patch with two revisions. The maintainer’s
-reply identifies it as `[1/1]`. [Maintainer reply](https://patchwork.arm
-bian.eu/project/patchwork/patch/20260916042910.382744-1-alastair%40d-
-silva.org/) |
-| 4.5 Stable discussion | The retrieved thread and stable-specific
-searches yielded no separate nomination, objection, or reason to
-withhold it. Direct Lore web access was unavailable, so this is limited
-to the retrieved messages and indexed searches. |
-
-### Phase 5 — Code semantics and reachability
+### Phase 4 — Mailing list
 
 | Step | Record: |
 |---|---|
-| 5.1 Function | `ccu_helper_wait_for_lock()` is the sole modified
+| 4.1 Discussion | `b4 dig` matched the exact patch ID. Its revision
+search found v1. The four-message thread contains the cover letter, two
+patches, and Kees Cook’s acceptance. It contains no objection, requested
+revision, or explicit stable nomination. [Patch](https://lore.kernel.org
+/all/20260924223018.564548-2-xiyou.wangcong@gmail.com/) · [Maintainer re
+ply](https://lore.kernel.org/all/179127542653.155111.1802753417132891175
+5.b4-ty@kernel.org/) |
+| 4.2 Recipients | `b4 dig -w` listed Cong Wang, Kees Cook, Andy
+Lutomirski, Will Drewry, Christian Brauner, and `linux-
+kernel@vger.kernel.org`. Cook’s reply verifies maintainer acceptance.
+The recipient list alone establishes no individual review endorsement. |
+| 4.3 Bug report | The author identifies **Sandlock** as a seccomp open
+broker that needs to return genuine `O_PATH` descriptors for application
+compatibility. This establishes one affected project. The number of
+affected deployments is unverified. [Cover letter](https://lore.kernel.o
+rg/all/20260924223018.564548-1-xiyou.wangcong@gmail.com/) |
+| 4.4 Series and tests | The companion test reports failure with
+`fget()` and success with `fget_raw()`. It checks the received `O_PATH`
+flag, requested `FD_CLOEXEC`, and `EBADF` on `read()`. The author
+reports 112 functional tests and seven benchmark checks passed. These
+are upstream results. [Regression test](https://lore.kernel.org/all/2026
+0924223018.564548-3-xiyou.wangcong@gmail.com/) · [Test totals](https://l
+ore.kernel.org/all/20260924223018.564548-1-xiyou.wangcong@gmail.com/) |
+| 4.5 Stable discussion | Searches of the stable archive for the exact
+subject and for `addfd`, `O_PATH`, and `EBADF` returned no matches. I
+found no stable-specific technical objection or nomination in the
+material retrieved. |
+
+### Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `seccomp_notify_addfd()` is the only modified
 function. |
-| 5.2 Callers | Seven direct callers in the local source:
-`ccu_mult_set_rate`, `ccu_nk_set_rate`, `ccu_nkm_set_rate`,
-`ccu_nkmp_set_rate`, `ccu_nm_set_rate`, `ccu_frac_helper_set_rate`, and
-`ccu_pll_notifier_cb`. The rate setters release their local register
-spinlock before polling. The notifier waits after re-enabling the PLL on
-`POST_RATE_CHANGE`. [Multiplier rate setter](/home/sasha/linux-
-cve/drivers/clk/sunxi-ng/ccu_mult.c:140) · [PLL
-notifier](/home/sasha/linux-cve/drivers/clk/sunxi-ng/ccu_common.c:82) |
-| 5.3 Callees | Both versions perform `readl_relaxed()` and feed the
-timeout result to `WARN_ON()`. The old path uses `ktime_get()` and
-`usleep_range()`. The new path uses `udelay()` and local accounting. On
-arm64, `udelay()` itself uses the architectural counter, so the fix
-still requires that counter to run. [I/O polling](/home/sasha/linux-
-cve/include/linux/iopoll.h:85) · [arm64 delay
-implementation](/home/sasha/linux-cve/arch/arm64/lib/delay.c:35) |
-| 5.4 Reachability | The local CPUFreq DT target calls
-`dev_pm_opp_set_rate()`. The OPP clock setter reaches `clk_set_rate()`,
-and the clock core invokes the PLL rate operation. On H616, `CLK_CPUX`
-propagates rate changes to its parent, `pll-cpux` uses `ccu_mult_ops`
-with lock bit 28, and probe registers a post-change PLL notifier. H618
-board DTs use the H616 clock and OPP definitions. This establishes a
-concrete DVFS path. [CPUFreq target](/home/sasha/linux-
-cve/drivers/cpufreq/cpufreq-dt.c:51) · [H616 CPU PLL](/home/sasha/linux-
-cve/drivers/clk/sunxi-ng/ccu-sun50i-h616.c:38) · [H616 notifier
-registration](/home/sasha/linux-cve/drivers/clk/sunxi-ng/ccu-
-sun50i-h616.c:1239) |
-| 5.5 Similar code | The sunxi-ng rate setters converge on this helper.
-Samsung’s PLL driver also uses `readl_relaxed_poll_timeout_atomic()` and
-documents why its own hardware requires a zero-delay variant. [Samsung
-PLL wait](/home/sasha/linux-cve/drivers/clk/samsung/clk-pll.c:79) |
+| 5.2 Callers | Its direct caller is `seccomp_notify_ioctl()`, through
+the ADDFD command on a seccomp notification listener. Native and compat
+ioctl entries use that handler in process context.
+[Dispatch](/home/sasha/linux-cve/kernel/seccomp.c:1827) · [Listener
+operations](/home/sasha/linux-cve/kernel/seccomp.c:1885) |
+| 5.3 Callees | The function copies and validates the request, obtains
+the source file, checks the notification under `notify_lock`, queues the
+transfer, waits for completion, and drops its reference. The local
+failure occurs before the lock or queue. [Handler](/home/sasha/linux-
+cve/kernel/seccomp.c:1710) |
+| 5.4 Reachability | The supervisor issues the ioctl on its listener. In
+the notified task, `SECCOMP_RET_USER_NOTIF` leads to
+`seccomp_do_user_notification()`, which dispatches queued transfers to
+`seccomp_handle_addfd()`. That function selects `receive_fd()` or
+`receive_fd_replace()` according to `SETFD`. [Notification
+dispatch](/home/sasha/linux-cve/kernel/seccomp.c:1335) · [Queue
+processing](/home/sasha/linux-cve/kernel/seccomp.c:1217) ·
+[Receiver](/home/sasha/linux-cve/kernel/seccomp.c:1124) |
+| 5.5 Similar patterns | The local `SCM_RIGHTS` source-copy path and
+`dup()` already use `fget_raw()` to obtain a file for transfer or
+duplication. The affected line is the only `fget()` or `fget_raw()` call
+in local `kernel/seccomp.c`. [SCM source lookup](/home/sasha/linux-
+cve/net/core/scm.c:115) · [`dup()`](/home/sasha/linux-
+cve/fs/file.c:1481) |
 
-### Phase 6 — Applicability to the checkout
+### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Local code | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138`. The Makefile agrees. The sleepable poll is present at
-line 38. [Local source](/home/sasha/linux-cve/drivers/clk/sunxi-
-ng/ccu_common.c:38) |
-| 6.2 Application | The local file’s Git blob, `43d8eca6abeed`, exactly
-matches the patch preimage. `git apply --check --index` succeeded. No
-adaptation is needed. |
-| 6.3 Equivalent fixes | The local file history and current source show
-the lock-polarity and register-selection fixes. The sleepable wait
-remains, so neither addresses this timeout failure. |
+| 6.1 Presence | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. The Makefile agrees. The checked-out source still
+contains the original failing lookup at line 1738.
+[Makefile](/home/sasha/linux-cve/Makefile:2) · [Failing
+lookup](/home/sasha/linux-cve/kernel/seccomp.c:1738) |
+| 6.2 Backport difficulty | `git apply --check --verbose` accepted the
+upstream diff with an eight-line offset and no edits. I applied the
+exact diff to a temporary copy of the local file and successfully
+compiled `seccomp.o` with the local v7.3.6 configuration. |
+| 6.3 Equivalent fixes | A path-limited local history search found no
+`O_PATH` fix in `kernel/seccomp.c`. The current function body
+independently confirms that a valid path-only source still reaches
+`-EBADF`. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **IMPORTANT, platform-specific.** This helper serves
-multiple Allwinner PLL types, including the CPU PLL on the tested SoC
-family. [sunxi-ng configuration](/home/sasha/linux-
-cve/drivers/clk/sunxi-ng/Kconfig:2) |
-| 7.2 Activity | The latest 20 local sunxi-ng commits include timer-
-clock fixes, mux rate propagation, RTC work, and probe cleanup. The
-polling choice itself dates to the original CCU infrastructure. |
+| 7.1 Criticality | **CORE**, seccomp syscall filtering. This change is
+confined to its userspace-notification descriptor-transfer operation. |
+| 7.2 Activity | The last 20 local changes across seccomp
+implementation, headers, documentation, and tests include notification
+state fixes, syscall-entry work, and selftest fixes. Blame shows the
+particular lookup survived that activity from ADDFD’s introduction. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Users of Allwinner platforms whose configured CCU
-polls a nonzero PLL lock mask. The hardware evidence specifically covers
-H616 and H618. |
-| 8.2 Trigger | A PLL rate transition reaches the wait while the lock
-bit is clear and timekeeping or timer-backed wakeups cannot make
-progress. The author calls the freezes intermittent. A CPUFreq policy
-write can request a transition with the userspace governor. The relevant
-sysfs attribute is mode `0644`; a direct unprivileged trigger was not
-established. [CPUFreq attribute permissions](/home/sasha/linux-
-cve/include/linux/cpufreq.h:335) |
-| 8.3 Severity | **CRITICAL when triggered.** The reported user-visible
-failure is a frozen system during boot or frequency scaling. The exact
-interrupt state and RCU sequence on the boards remain unverified.
-[Hardware report](https://lkml.iu.edu/2609.2/00023.html) |
-| 8.4 Trade-off | **High benefit, low regression risk.** A tested one-
-line change addresses system freezes. A slow or failed PLL now consumes
-CPU in 100 µs delay intervals, and actual elapsed time can exceed the
-nominal budget. A PLL already indicating lock returns on the first read.
-|
+| 8.1 Population | Config- and workload-specific. The affected users are
+seccomp supervisors transferring `O_PATH` descriptors. The local build
+configuration enables `CONFIG_SECCOMP_FILTER`. |
+| 8.2 Trigger | A supervisor with a notification listener submits a
+valid `O_PATH` source to ADDFD. The rejection follows directly from the
+mode mask, independent of timing. Unprivileged use is reachable when
+filter setup is permitted with `no_new_privs`, as exercised by the
+upstream selftest. Deployment frequency is unverified. [Filter
+permission check](/home/sasha/linux-cve/kernel/seccomp.c:691) |
+| 8.3 Severity | **MEDIUM.** The ioctl fails outright and prevents
+faithful emulation of the requested open. Sandlock supplies a concrete
+compatibility impact. The verified failure is a userspace operation
+returning `EBADF`. |
+| 8.4 Trade-off | **High benefit for affected brokers, low regression
+risk.** The operation becomes usable for the reported workload. Ordinary
+source descriptors follow the same reference-taking path, invalid
+descriptors still fail, and both destination paths retain the security
+hook. |
 
-### Phase 9 — Synthesis and stable rules
+### Phase 9 — Synthesis
 
-**9.1 Record:** The strongest evidence for backporting is the reported
-hardware result, the verified local DVFS path, and the exact match
-between the local file and the patch preimage. The evidence against is
-the CPU cost while waiting for slow hardware. Open questions are the
-exact time-source failure on the tested systems and worst-case wall-
-clock latency. Neither is needed to establish the reported fix or its
-applicability.
-
-**9.2 Record:** The six requested criteria pass. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Local macro implements the
-required countdown. Author reports H616/H618 tests. Five local mocked
-cases passed. |
-| Real user-affecting bug | PASS | Intermittent boot freezes and DVFS
-lockups reported on hardware. |
-| Important issue | PASS | System hang. |
-| Small and contained | PASS | One replaced line in one driver helper. |
-| No new feature or API | PASS | Uses an existing polling macro. |
-| Applies to this tree | PASS | Exact preimage, clean indexed
-applicability check, prerequisite present. |
-
-**9.3 Record:** Ordinary runtime hang fix. No exception category is
-needed.
-
-**9.4 Record:** The hardware evidence and clean local applicability
-outweigh the bounded busy-wait cost on a slow PLL.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** a named affected project, deterministic
+failure in this checkout, an upstream before-and-after regression test,
+a one-line fix, clean application, and a successful local object build.
+**Against:** the impact is limited to brokers using this descriptor
+class, and accepting it changes a longstanding observable error.
+**Unresolved:** deployment count and runtime results on a booted,
+patched v7.3.6 kernel. |
+| 9.2 Stable rules | **1. Correct and tested — PASS.** The code and
+upstream regression test agree. **2. Real user bug — PASS.** Sandlock
+reports the failed operation. **3. Important issue — PASS.** It prevents
+an existing ioctl from performing a documented broker operation, with
+medium functional severity. **4. Small and contained — PASS.** One line
+in one function. **5. No new feature or API — PASS.** It corrects source
+lookup for the existing descriptor-transfer interface. **6. Local
+applicability — PASS.** The exact patch applies and compiles. [Local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8) · [Local ADDFD documentation](/home/sasha/linux-
+cve/Documentation/userspace-api/seccomp_filter.rst:262) |
+| 9.3 Exceptions | No exception is needed. This qualifies as a user-
+visible correctness fix. |
+| 9.4 Decision basis | The verified broker failure and narrow, tested
+correction justify backporting the candidate to v7.3.6. |
 
 ### Verification
 
-- **Phase 1.** Located the upstream commit by a path-limited subject
-  search. Read the full Git message, all trailers, and the original v2
-  submission.
-- **Phase 2.** Checked `git show --numstat`, the complete hunk, both
-  macro expansions, `ktime_get()`, and `usleep_range_state()`. Compiled
-  the patched driver object with the checkout’s configured x86-64
-  headers. Exercised the patched helper and local `iopoll.h` with mocked
-  MMIO and delay calls. Zero mask, immediate lock, delayed lock, final-
-  read success, and permanent unlock all passed. The last case returned
-  `-ETIMEDOUT` after 701 reads and 700 delays.
-- **Phase 3.** Ran line-scoped blame, inspected the introducing and
-  intermediate diffs, checked release and `HEAD` ancestry with `git
-  merge-base --is-ancestor`, and searched path-limited file, author, and
-  polling-header history. Confirmed the timekeeping-independent atomic
-  implementation is present.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read all four
-  retrieved messages and cross-checked the original submission in the
-  LKML mirror. Direct Lore web fetches failed, and stable-filtered
-  archive searches returned no matches. [V2 archive
-  copy](https://lkml.iu.edu/2609.2/00023.html)
-- **Phase 5.** Used Git grep and source inspection to enumerate the
-  seven callers, follow the CPUFreq/OPP/clock path, check H616 PLL and
-  notifier definitions, and compare Samsung polling and arm64 delay
-  behavior.
-- **Phase 6.** Checked `git describe HEAD`, the Makefile, local blob ID,
-  file history, and indexed patch applicability. The driver and polling
-  header have no local changes.
-- **Phase 7.** Read the sunxi and clock framework `MAINTAINERS` entries,
-  CCU Kconfig and Makefile, and 20 path-limited subsystem commits.
-- **Phase 8.** Checked the CPUFreq attribute mode, userspace governor,
-  board DT and OPP wiring, polling bounds, and author’s hardware
-  observations. Exact freeze timing, incidence, and any independent
-  board reproduction remain **unverified**.
-- **Phase 9.** Compared those results with the checked-out stable rules.
-  Local testing covered compilation and polling logic. The board-level
-  result comes from the author’s report.
+- **Phase 1.** Matched the subject in path-limited upstream history,
+  read `git show` for `54971c806194`, and compared the commit text with
+  the archived submission. This established the trailers and the mailed
+  `Fixes:` distinction.
+- **Phase 2.** Checked `git show --numstat --patch`, read the complete
+  local ioctl handler, and inspected `fs/open.c`, the common file
+  lookup, both receive helpers, and the LSM hook. These establish the
+  mode rejection, reference handling, security checks, and one-line
+  scope.
+- **Phase 3.** Blamed lines 1735–1741, inspected the introducing diff,
+  and checked ancestry against HEAD and release tags. The introduction
+  is absent from v5.8 and present in v5.9-rc1 and v5.9. Reviewed path-
+  limited file, function, and author history, the companion test, and
+  `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
+  all four saved messages and checked the related documentation
+  discussion. Direct web fetches failed, and direct archive queries
+  returned HTTP 403. The `b4` archive interface recovered the thread.
+  After initializing its search configuration, author/subject search
+  confirmed the series, and stable-list queries returned the archive’s
+  HTTP 404 no-match response. This establishes the search result only.
+- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
+  direct source reads to trace listener creation, ioctl dispatch,
+  target-side notification handling, both receiver branches, and the
+  analogous `SCM_RIGHTS` and `dup()` lookups.
+- **Phase 6.** Cross-checked the tag, HEAD, Makefile, and clean local
+  source. An initial combined blob lookup failed, then individual
+  lookups verified both candidate blob IDs. Dry-ran the candidate and
+  companion test separately. Built the patched x86-64 object in a
+  temporary directory and used `nm` to confirm its references to
+  `fget_raw`, `receive_fd`, and `receive_fd_replace`.
+- **Phase 7.** Checked the seccomp maintainer entry, Kconfig
+  dependencies, and the last 20 path-limited subsystem changes.
+- **Phase 8.** Compared the local permission and mode checks with the
+  Sandlock cover letter and the companion test assertions.
+  **Unverified:** affected deployment count and a runtime test on
+  patched v7.3.6. The local verification was an object build. Runtime
+  pass/fail results are attributed to the submitter.
+- **Phase 9.** Compared the verified impact and diff with the checked-
+  out stable rules and ADDFD documentation. The verdict rests on the
+  local failure, reported user impact, test evidence, and successful
+  applicability checks.
 
 **YES**
 
- drivers/clk/sunxi-ng/ccu_common.c | 2 +-
+ kernel/seccomp.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/clk/sunxi-ng/ccu_common.c b/drivers/clk/sunxi-ng/ccu_common.c
-index 43d8eca6abeed..248e58c9562d8 100644
---- a/drivers/clk/sunxi-ng/ccu_common.c
-+++ b/drivers/clk/sunxi-ng/ccu_common.c
-@@ -35,7 +35,7 @@ void ccu_helper_wait_for_lock(struct ccu_common *common, u32 lock)
- 	else
- 		addr = common->base + common->reg;
+diff --git a/kernel/seccomp.c b/kernel/seccomp.c
+index 94c7ba80a8f74..78f602b420db7 100644
+--- a/kernel/seccomp.c
++++ b/kernel/seccomp.c
+@@ -1735,7 +1735,7 @@ static long seccomp_notify_addfd(struct seccomp_filter *filter,
+ 	if (addfd.newfd && !(addfd.flags & SECCOMP_ADDFD_FLAG_SETFD))
+ 		return -EINVAL;
  
--	WARN_ON(readl_relaxed_poll_timeout(addr, reg, reg & lock, 100, 70000));
-+	WARN_ON(readl_relaxed_poll_timeout_atomic(addr, reg, reg & lock, 100, 70000));
- }
- EXPORT_SYMBOL_NS_GPL(ccu_helper_wait_for_lock, "SUNXI_CCU");
+-	kaddfd.file = fget(addfd.srcfd);
++	kaddfd.file = fget_raw(addfd.srcfd);
+ 	if (!kaddfd.file)
+ 		return -EBADF;
  
 -- 
 2.53.0
