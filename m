@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869310;
-	b=TylAdp93OTY51Vge+LbWzHgeph2rzy+2javqQiJ2faCjRSPLTpEa6wgjaXgphGAdkteY
-	 ohuMNck7e01CHQpdxBYXR1mkD4RV+o1MXgV8z7xalQ+KIr/z5dnq1yLPf+Nvbwi/yBDh6
-	 g6GyxnYlbgY7d5WbUavU+SyYfzFRxGzQoWqRlaEGIZlCtUuISCK5pvfZz58VjhChi2pcX
-	 5/l0DPzdYfC67AU2y0QqUfUeP6brVtjnz/hj5e2vpZXahsN4thX7aYBLLOjh9UHEmqWYX
-	 JyuqDnNAeWL9P90q9WYfYkoeb+LQQ3npcL3GQ2p3pghk4RWZUzsGsNxx1kEdfBD0AhA==
+	t=1797869313;
+	b=a2Pbwdj17PFNlroUvpZaUbyqFN720Rzy38gnXHyFbJyimb0RAYrPR36nYJdjrCmBFiT4
+	 9a0ok0eDVDjfVZV1YSQRDeT1brVNfaAR7/QsliPDJTLmedkLxPdjfRJkFHwqFCGM/C7k+
+	 fxXRIN3MkXYDliiax0z9fM7CvrIDOrGyV1YqPKkHY/3IoQMV0HmfmmOQaKpMhwonUv9Kt
+	 36ei5hIVRpvzwT+SeIBK25AALNLJpZ3xLVltaCuaoKeyKC1zFKkr6xWYDFfQhBes4D8hF
+	 RBG97cAVzGH1PphlVDXvCcQX6xCpt74B0glChTLsbG2OFWwYRykdb3mda4rJ5vdGMmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869310;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869313;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gfoztyizwC6Ji/YRreFyMg35xoDcfLI35AASr6lmPeI=;
-	b=Qy0VYFPzBZbbSE+/xT5tv5C/THbZ8tlESiihTCwJg7ZmpTpqqQGNSNr17h/qtkEo/R4N
-	 hCJ+Kk+6jDkfJz+gR/yYw3wdLhaws3IyoSRmh1A9bM3eIuelqVyjS4oY4JS9tHqkTz139
-	 ZDFJmoqq6DacxWPmqvn8USg7B2os0l1ZrkG7gt10sBhswh2uUgKubYvtdorKEX5Ls2RPh
-	 MeiWsYE8yPXg5wfQSUxxGL8h08ljnbKjPbLikLOlHtSm3tuhzGHYKNkmEUNqKNFpfTG5w
-	 CQY7BU1eEiW8XidpvKs8KkvdM0rhTocDl6rHUNaEukkc5U+H/zgLT49rASUHKcZNkog==
+	bh=16Obz1V01c0fWRkxPlXOMlPWtA8gYZyLEnte6P4G5sg=;
+	b=rwIBdcFTtNg1KpAyl76b5tKZkrFNFWcBeghVzCmRkFopYqr4jYP1a8qO5eJ4IfokvT5G
+	 dhcoSS7PFQzj9UF66r7FTNgufdyWkvwG6Qxi2p6C4i6au9xPO7lw3MOeYVn8iU/K5d+KO
+	 Mz+5RMiS9I9jmwt0f1PKG7irxoh+d4tIpzxJSp2HyTuJsqNSKM2vnOCELI0QVIzbCR/0k
+	 I0FKUTRv58JMur/U5fdOGAno8WB/qA1amvCJRGMYOQtNklqrz0Icc0zgCHAXxj/49Tz66
+	 5F99+6xd0qxHof2rrUUMVPq8AXGZkAYsDEyNvhVymifmeSKyHax6rnJcTmjTWyp0EqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QhUS5+y2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A3rhI0Jx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B8C5606A31A;
-	Mon, 21 Dec 2026 16:08:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF367606A31A;
+	Mon, 21 Dec 2026 16:08:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QhUS5+y2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AA881F000D9;
-	Mon, 21 Dec 2026 16:08:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A3rhI0Jx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1314F1F000D9;
+	Mon, 21 Dec 2026 16:08:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869309;
-	bh=gfoztyizwC6Ji/YRreFyMg35xoDcfLI35AASr6lmPeI=;
+	s=korg; t=1797869312;
+	bh=16Obz1V01c0fWRkxPlXOMlPWtA8gYZyLEnte6P4G5sg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QhUS5+y2dCHQ3CzC7W3O4g/ErSUiOJc48w18GtPzgbbMVxO/UCKLtTnPpYroA4vRs
-	 mGJ3tRzujbfWJKb9SHf+CKwI34lTcHchq5zbJDXzra9qZBleypNYw4ndEQkbgEkEed
-	 7risMLL3VbN87RQwo4XVAhf6zMKMZPy2IS2UYrAI=
+	b=A3rhI0JxgzhxvJMiffwwXDirGkONrqGtKBfsBsxWyaP3KknPBuw1Kn5zVakjj9grC
+	 nH2lFtaNgsyS+2mBnmPcJlheIoVyumObZlVssO38F2Wv47li1Hq8rLxr7+Q51jNCzT
+	 QqP3xfJBGHO8DDmx5p8uKFKvYvgBD7AQdbYZ7FHs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Seth Langer <langerseth15@gmail.com>,
-	Nathan Chancellor <nathan@kernel.org>,
+	Daniel von Mitschke <hello@danielvonmitschke.com>,
+	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 344/359] kconfig: merge_config.sh: preserve mismatch warnings with -r
-Date: Mon, 21 Dec 2026 16:54:04 +0100
-Message-ID: <20261221155114.010143757@linuxfoundation.org>
+Subject: [PATCH 7.3 345/359] firewire: sbp2: use coherent DMA for the management ORB login response
+Date: Mon, 21 Dec 2026 16:54:05 +0100
+Message-ID: <20261221155114.032343138@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,59 +68,117 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Seth Langer <langerseth15@gmail.com>
+From: Daniel von Mitschke <hello@danielvonmitschke.com>
 
-[ Upstream commit 45906a16c1b14b9fbddcdf6f754d58830c1f35cf ]
+[ Upstream commit f8e7e34610a3e32f849ff30b4781902f1cd5c529 ]
 
-The -r option enables reporting of redundant configuration entries.
-However, the AWK-based configuration verification introduced an early
-return in warn_mismatch() when this option is enabled, suppressing
-warnings about requested configuration values that did not take effect.
+On systems where DMA is not cache-coherent, logging in to an SBP-2 device
+over a PCIe FireWire controller (observed on the Raspberry Pi 5, BCM2712)
+fails: the management ORB for the login completes, but the login response
+read back by the driver is corrupted. The response carries the command
+block agent base address and the login ID, so with a bad response no
+further ORBs can be sent and the device never becomes usable.
 
-When -r and -s are used together, the script still exits with an error
-but fails to identify the configuration symbols responsible.
+sbp2_send_management_orb() obtains the response buffer by calling
+dma_map_single() on &orb->response, a field embedded in the larger
+kmalloc()'d struct sbp2_management_orb that the CPU accesses while the
+DMA is in flight. On a non-coherent platform this is unsafe:
+&orb->response is not a cache-line exclusive buffer, so the required
+cache maintenance can corrupt the DMA'd-in response.
 
-Remove the early return and the unused warnoverride/warnredun arguments
-from the second AWK invocation, restoring mismatch diagnostics
-independently of redundant entry reporting.
+Allocate the response buffer with dma_alloc_coherent() instead, copy it
+into orb->response once the ORB has completed, and free it. This makes
+login reliable on non-coherent platforms; on cache-coherent platforms
+the behaviour is unchanged.
 
-ChatGPT assisted in identifying the regression. Codex assisted
-with implementation and automated regression testing.
+The function also runs for a reconnect, while I/O to the device is
+stalled, so memory reclaim must not issue I/O from it. The ORB was
+therefore allocated with GFP_NOIO. On arm64 with non-coherent DMA,
+dma_alloc_coherent() remaps the buffer with vmap(), which allocates
+internally with GFP_KERNEL regardless of the caller's flags. Enter a
+memalloc_noio_save() scope for the whole function instead, which also
+covers such nested allocations, and allocate both the ORB and the
+response buffer with GFP_KERNEL inside it.
 
-Fixes: dfc97e1c5da5 ("scripts: kconfig: merge_config.sh: use awk in checks too")
-Signed-off-by: Seth Langer <langerseth15@gmail.com>
-[nathan: Adjust commit message and remove warnoverride argument from
-         second awk invocation, as it is unused even indfc97e1c5da5]
-Link: https://patch.msgid.link/20261217204752.52581-1-langerseth15@gmail.com
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+Signed-off-by: Daniel von Mitschke <hello@danielvonmitschke.com>
+Fixes: 9ba136d0fe5a ("firewire: Add SBP-2 protocol driver for storage devices.")
+Link: https://patch.msgid.link/20261218085740.86012-1-hello@danielvonmitschke.com
+Signed-off-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- scripts/kconfig/merge_config.sh | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ drivers/firewire/sbp2.c | 34 +++++++++++++++++++++++-----------
+ 1 file changed, 23 insertions(+), 11 deletions(-)
 
-diff --git a/scripts/kconfig/merge_config.sh b/scripts/kconfig/merge_config.sh
-index ec242e03f509f..71c85cd5f19e1 100755
---- a/scripts/kconfig/merge_config.sh
-+++ b/scripts/kconfig/merge_config.sh
-@@ -295,9 +295,7 @@ make KCONFIG_ALLCONFIG=$TMP_FILE $OUTPUT_ARG $ALLTARGET
+diff --git a/drivers/firewire/sbp2.c b/drivers/firewire/sbp2.c
+index 31ee94ecb892b..7a55cf047cc17 100644
+--- a/drivers/firewire/sbp2.c
++++ b/drivers/firewire/sbp2.c
+@@ -31,6 +31,7 @@
+ #include <linux/module.h>
+ #include <linux/moduleparam.h>
+ #include <linux/scatterlist.h>
++#include <linux/sched/mm.h>
+ #include <linux/slab.h>
+ #include <linux/spinlock.h>
+ #include <linux/string.h>
+@@ -551,22 +552,30 @@ static int sbp2_send_management_orb(struct sbp2_logical_unit *lu, int node_id,
+ {
+ 	struct fw_device *device = target_parent_device(lu->tgt);
+ 	struct sbp2_management_orb *orb;
+-	unsigned int timeout;
++	unsigned int timeout, noio_flags;
++	__be32 *response_buf;
+ 	int retval = -ENOMEM;
  
- # Check all specified config values took effect (might have missed-dependency issues)
- if ! "$AWK" -v prefix="$CONFIG_PREFIX" \
--	-v warnoverride="$WARNOVERRIDE" \
--	-v strict="$STRICT" \
--	-v warnredun="$WARNREDUN" '
-+	-v strict="$STRICT" '
- BEGIN {
- 	strict_violated = 0
- 	cfg_regex = "^" prefix "[a-zA-Z0-9_]+"
-@@ -318,7 +316,6 @@ function get_cfg(line) {
+ 	if (function == SBP2_LOGOUT_REQUEST && fw_device_is_shutdown(device))
+ 		return 0;
+ 
+-	orb = kzalloc_obj(*orb, GFP_NOIO);
++	/*
++	 * A reconnect runs while I/O to the device is stalled, so memory
++	 * reclaim must not issue I/O here. A scope also covers allocations
++	 * nested in dma_alloc_coherent().
++	 */
++	noio_flags = memalloc_noio_save();
++
++	orb = kzalloc_obj(*orb, GFP_KERNEL);
+ 	if (orb == NULL)
+-		return -ENOMEM;
++		goto fail_alloc_orb;
+ 
+ 	kref_init(&orb->base.kref);
+-	orb->response_bus =
+-		dma_map_single(device->card->device, &orb->response,
+-			       sizeof(orb->response), DMA_FROM_DEVICE);
+-	if (dma_mapping_error(device->card->device, orb->response_bus))
+-		goto fail_mapping_response;
++	response_buf = dma_alloc_coherent(device->card->device,
++					  sizeof(orb->response),
++					  &orb->response_bus, GFP_KERNEL);
++	if (!response_buf)
++		goto fail_alloc_response;
+ 
+ 	orb->request.response.high = 0;
+ 	orb->request.response.low  = cpu_to_be32(orb->response_bus);
+@@ -633,12 +642,15 @@ static int sbp2_send_management_orb(struct sbp2_logical_unit *lu, int node_id,
+ 	dma_unmap_single(device->card->device, orb->base.request_bus,
+ 			 sizeof(orb->request), DMA_TO_DEVICE);
+  fail_mapping_request:
+-	dma_unmap_single(device->card->device, orb->response_bus,
+-			 sizeof(orb->response), DMA_FROM_DEVICE);
+- fail_mapping_response:
++	memcpy(orb->response, response_buf, sizeof(orb->response));
++	dma_free_coherent(device->card->device, sizeof(orb->response),
++			  response_buf, orb->response_bus);
++ fail_alloc_response:
+ 	if (response)
+ 		memcpy(response, orb->response, sizeof(orb->response));
+ 	kref_put(&orb->base.kref, free_orb);
++ fail_alloc_orb:
++	memalloc_noio_restore(noio_flags);
+ 
+ 	return retval;
  }
- 
- function warn_mismatch(cfg, merged, final) {
--	if (warnredun == "true") return
- 	if (final == "" && !(merged ~ / is not set$/ || merged ~ /=n$/)) {
- 		print "WARNING: Value requested for " cfg " not in final .config"
- 		print "Requested value: " merged
 -- 
 2.53.0
 
