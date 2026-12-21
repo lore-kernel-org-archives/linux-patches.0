@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875348;
-	b=U74/4L0+zz3A5WEQtTkW0y5bXBZgdmZtY721ougUoZPYB9EnB0PYJcRB8IQLoU7Vx/4Q
-	 fpzVM0UFK5J158EpDVsgemeT+1c9pNj7EnOzFLEMMeVpy6Q4tPILTLU0JKa46Uwh3iGcY
-	 BvubwK6dyh0WwmbE2Db4OW/7c8krMU2OrA19oejqElWFJzsZyVslo9CfHsV+nLuXQB27v
-	 q4v5mOOZNi+hf7NxoYO+IsCv1Yiu2gVK44tNeysdhRvjoMImozQk6sW08VWOAZIC018nl
-	 KwgKz7Ysah/ajJ/9Ua0JY2uk0rlUYBnWjFfIevMnh2oHQEHEeIfADQc6YSjI/QsZLdQ==
+	t=1797875349;
+	b=iMsywjrOtN9vIiwBlrADnAq9ax7NCmcrv4j/C6Wqf50fHAJFKq5v3ywxABtBpmJlIJkB
+	 Br8Xmg6T7uSU27km9+Y+vVbteXrNjR1s3jSKpYvDZeRKuEcFW0RRb+aLtEeoS5LuazYtf
+	 hRjsctnplQk8u8OI3QSlV+TYAjBHoXW/Rkl28qQSO3VQR0MvmDmxTAebqt6D53ILugiyI
+	 kOUdmvKcv0O8ElpjA9R47EygXrnUgk+T3yB2idnT6+uZvrB5yoj5B17d/nAJhY+w4KhsW
+	 KaPEK+xIGPa4mrf54qUXM7u66e5BoFOivnI2DCGheBLEu6iH4qdwxxu9pX81oZbEYGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875348;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875349;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=3vsBgKJOJdXKWoQuQi8nom6x/RIeMnkRtCeS8qv53Gw=;
-	b=s9gC0j8q55F4q9HOu6L8bRQJu/a4bXy6R7s9iFatIRmq76K9OYgQyPGIQu4vrs4OZy4P
-	 9C2umKpZXpAdo5/fyhcvBeI4dha7Xdjbs9RAy15p/ksirMM4M/LkKInYb3XCRCOvLVGxs
-	 WJ8fp42vBPCBxvRKNk5AVkSgI9ENkoXZ4q4QBzTOboH1FM8nG3wRcq9BcHk/itMH9bhUo
-	 /4xNSoJM+ESYUOWQuvXpk1CIa6KQqCGir2cXaIoexfoMtHN4qzo+EmjEpTekImsQw9P5C
-	 t5Ip25Fwe+mHA/kiHkL8F97lFsd7CnYHBee3SW03QXbHRWPUjK9RLeX51FQqYQGoIjA==
+	bh=ZPVr1oQ29/1+vXA9kJ5k9+yed6iMWeMYz1OKBbC2igI=;
+	b=iSIxHWOqJDO1XF05qUL6dtBvt0XyXy3ZbSoge9QglHKrDneCMr9bInPKGeyuut87hjM+
+	 C3UvgPvmWm6qN/uwar8DdunC36pn1ZLq0IjazBYJZ41dNFt39M/gg6sx9YUYMUCsL5Zcd
+	 LG+DZc2LQF2Aqn7P8/x0NmoAKBEWm3xB+9kUPRsUvMeuF9dW/jUjVZ8AGxZbblSlPd/FX
+	 VFH4PZ4UHiC9tH7xH5pceCdfyCE6IiKv+/Tyi/WyXBNGkUE5dudMtcMDEVzGYHvg3CDvy
+	 xOf+AslDWEGAqoEQKbPd9qJdQtTw229gnEJ3cmjSC/8eOukq1XVvR+FxFoS0d8ZgiTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LaJZIaqa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BExlkNb0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14FD9608DFC6;
-	Mon, 21 Dec 2026 17:49:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1CB5608DFD9;
+	Mon, 21 Dec 2026 17:49:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LaJZIaqa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6EB61F00ACA;
-	Mon, 21 Dec 2026 17:49:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BExlkNb0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6813C1F000DD;
+	Mon, 21 Dec 2026 17:49:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875347;
-	bh=3vsBgKJOJdXKWoQuQi8nom6x/RIeMnkRtCeS8qv53Gw=;
+	s=k20260515; t=1797875349;
+	bh=ZPVr1oQ29/1+vXA9kJ5k9+yed6iMWeMYz1OKBbC2igI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LaJZIaqai2baOTRRUTCiBdQp3uydCXNRThXAnnX2EnG+nZ+zOz/7Y+AUxKADPjMib
-	 7S16PMIhnk6JYcH4ncw3jRkUby0/HwF1KT+1OFSEiqFdZdgbEYVxxEesAM2aSo8fIq
-	 jriiTIAFtXtXuUpIX5kARIBkhg/5tF+zzsrOuBniYooJ2ZNnh/mQOJ2jp8rw4s4jjP
-	 BdpVl7Kk788YMNw5bnYpOl/TvlAKFWZDpkxkExv8W2sN1ioXaOFwhnr+uo8LyLSmGU
-	 qdB/9qi6XOMgWF91qUtFOvbFsbCZ50zDp2S8iRG61eMnP7H1GObEXik4iafPX3xZKe
-	 wOn6x+Av2VwfQ==
+	b=BExlkNb0XqIzOkrdBKUAeJBtdVC0vwUcHHEB7GaWjhvAaWlASpfuXT4tjjD2OZMeU
+	 8QC3Vl6MMeCjD/mf77I4iSZ6xjZcsbbc2LgAlzhVTTpSOENTEswMzfIii8fv9TenLD
+	 ptvaXsVitu+jCeRznxUAfKDKlaoe9WxCsx4SHKm4iepVEZI62rfN1pCa37bT9GK4U0
+	 z0dJw+AJgmcehPF9dLS7SHA+xSLHarsba5MCkG78GsbRfITmANRv+dB++YIb25gCw3
+	 T2C9C1KnQ1+5GtLKtUc1g2wuYmjJ36JYxZhnfWFgeHOrlg6dSl3w9z0BMVtyUTI9bB
+	 /ablGGNAdSIuA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Clark Wallace <clark.wallace@me.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Dustin Tacy <tacydustin@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: amd: yc: Add DMI quirk for Acer Aspire AG14-21P
-Date: Mon, 21 Dec 2026 12:08:06 -0500
-Message-ID: <20261221171316.1184659-1171-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: hda/realtek: Add mute LED quirk for HP OMEN 15t-ek000
+Date: Mon, 21 Dec 2026 12:08:07 -0500
+Message-ID: <20261221171316.1184659-1172-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,313 +71,275 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Clark Wallace <clark.wallace@me.com>
+From: Dustin Tacy <tacydustin@gmail.com>
 
-[ Upstream commit 13ad872349939d516e1ffd3d7d81ff7fb6b9b91e ]
+[ Upstream commit 83fb5e67c75cd27ca673121b02bf7491849bbbf4 ]
 
-The Acer Aspire Go 14 AG14-21P has its internal microphone connected to
-the ACP as a digital microphone, but the BIOS does not advertise it via
-the AcpDmicConnected ACPI property, so the acp6x machine driver does not
-register a card and the internal microphone is missing.
+HP OMEN 15t-ek000 with PCI subsystem ID 103c:878a uses an ALC245 codec.
+The mute LED requires a quirk to work.
+Enabling ALC245_FIXUP_HP_MUTE_LED_COEFBIT on this SSID.
+Verified on my HP Omen 15t-ek000.
 
-Add a DMI quirk for it, like the existing entry for the Aspire AG14-22P.
-
-Tested on an AG14-21P (board Dove_MDU, BIOS V1.04) with the v7.3.4
-driver plus this entry: the acp6x card registers and the internal
-microphone records speech on both channels.
-
-The quirk entry and this changelog were prepared with an AI coding
-assistant (Claude). I reviewed the change and tested it on the hardware.
-
-Signed-off-by: Clark Wallace <clark.wallace@me.com>
-Link: https://patch.msgid.link/20261214234318.9483-1-clark.wallace@me.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Dustin Tacy <tacydustin@gmail.com>
+Link: https://patch.msgid.link/20261118030254.29314-1-tacydustin@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The Acer Aspire AG14-21P internal microphone stays disabled on this
-7.3.6 tree because the ACP6x machine driver never registers a card when
-the BIOS omits `AcpDmicConnected`. Adding the existing-style DMI quirk
-fixes that, and the same seven-line change applies cleanly here.
+**Backport commit `83fb5e67c75c` to the checked-out Linux v7.3.6 tree.**
+The HP OMEN 15t-ek000 owner verified the fix on the affected laptop.
+This tree already has the ALC245 speaker-mute LED implementation, but
+lacks the `103c:878a` entry that selects it. The one-line patch applies
+cleanly and needs no prerequisite backport. [Original
+submission](https://lore.kernel.org/linux-
+sound/20261118030254.29314-1-tacydustin@gmail.com/) · [Local quirk
+table](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:7605)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Record: [ASoC: amd: yc] [Add] [DMI quirk so the Acer
-Aspire AG14-21P internal digital mic is registered by the existing acp6x
-machine driver].
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `ALSA: hda/realtek`. Action verb `Add`. The
+stated intent is to select a mute-LED quirk for the HP OMEN 15t-ek000. |
+| 1.2 Tags | `Signed-off-by: Dustin Tacy <tacydustin@gmail.com>` ·
+`Link:
+https://patch.msgid.link/20261118030254.29314-1-tacydustin@gmail.com` ·
+`Signed-off-by: Takashi Iwai <tiwai@suse.de>`. These are the complete
+trailers. The author records his hardware test in the body. |
+| 1.3 Body | The author identifies an ALC245 codec and PCI subsystem ID
+`103c:878a`, reports that the mute LED needs a quirk to work, and says
+he verified it on his laptop. He gives no affected kernel version or
+crash report. |
+| 1.4 Hidden fix | “Add” describes the table edit. The user-visible
+defect is explicit: the speaker-mute indicator does not work on this
+model. |
 
-**Step 1.2.** Record: No `Fixes:` tag (expected for this review). No
-`Reported-by:`, `Tested-by`, `Reviewed-by`, or `Acked-by`. `Link:
-https://patch.msgid.link/20261214234318.9483-1-clark.wallace@me.com`.
-`Signed-off-by: Clark Wallace <clark.wallace@me.com>` and `Signed-off-
-by: Mark Brown <broonie@kernel.org>`. No `Cc: stable`. The author states
-they tested the entry on the hardware. The pipeline `Signed-off-by:
-Sasha Levin` and `[ Upstream commit
-13ad872349939d516e1ffd3d7d81ff7fb6b9b91e ]` markers were ignored as
-selection evidence. The upstream object itself is real: committed by
-Mark Brown on 2026-12-15.
+### Phase 2 — Diff
 
-**Step 1.3.** Record: On the Aspire Go 14 AG14-21P the internal mic is
-wired to the ACP as a DMIC, but the BIOS does not publish
-`AcpDmicConnected`, so `acp6x` does not register a card and the mic is
-absent. The fix copies the existing Aspire AG14-22P quirk. Tested on
-board Dove_MDU, BIOS V1.04, with the v7.3.4 driver plus this entry: the
-acp6x card registers and both channels record speech. Root cause given
-by the author is a missing DMI match for a BIOS that does not advertise
-the mic.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `sound/hda/codecs/realtek/alc269.c`, **+1/−0**. One
+hunk adds a row to `alc269_fixup_tbl[]`. No function changes. |
+| 2.2 Before and after | During normal codec probe, the table previously
+had no entry for `103c:878a`. The new row selects
+`ALC245_FIXUP_HP_MUTE_LED_COEFBIT` before the driver considers pin-based
+and vendor fallbacks. |
+| 2.3 Mechanism | The missing board match is a hardware quirk. The
+existing handler sets bits 3:2 of codec coefficient `0x0b` to binary
+`10` for LED on and `01` for off. It registers the callback for the
+speaker-mute LED. |
+| 2.4 Quality and risk | The patch uses an exact subsystem ID and an
+existing handler. The three nearby OMEN IDs use
+`ALC285_FIXUP_HP_MUTE_LED`; the patch preserves all three mappings. The
+owner’s test supports the choice of the ALC245 handler for this
+particular board. |
 
-**Step 1.4.** Record: This is a hardware quirk, not a disguised cleanup.
-The subject and body both describe a missing microphone and add one DMI
-match.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame and origin | Blame attributes the adjacent OMEN rows in the
+current file to driver split `aeeb85f26c3b`. Earlier history shows
+`375f8426ed99` added neighboring ID `8788`. ALC245 codec support first
+appeared in v5.7 (`7fbdcd8301a8`), and the coefficient fixup first
+appeared in v6.6 (`93dc18e11b1a`). Neither establishes when an owner
+first experienced the `878a` defect. |
+| 3.2 `Fixes:` target | No `Fixes:` trailer. The history shows a missing
+model entry and identifies no specific regression commit. |
+| 3.3 Related changes | Local history includes HP ENVY mute-LED fix
+`8eb707581c17` and Pavilion quirk `775aa96c310d`. The candidate is a
+standalone table addition. |
+| 3.4 Author | A path-limited author search found this submission as
+Dustin Tacy’s only commit in the Realtek paths searched. He identifies
+himself as the hardware owner. Takashi Iwai, listed as a SOUND
+maintainer, signed off and committed it. |
+| 3.5 Prerequisites | `93dc18e11b1a` is an ancestor of local `HEAD`. The
+fixup, brightness callback, and coefficient-update helper have identical
+bodies in v7.3.6 and the candidate’s parent. |
 
-**Step 2.1.** Record: `sound/soc/amd/yc/acp6x-mach.c`, +7/−0. One new
-element in `yc_acp_quirk_table`. Single-file, surgical.
+### Phase 4 — Mailing list
 
-**Step 2.2.** Record: Before, the table matched Acer `Aspire AG14-22P`
-and then other products, with no AG14-21P entry. After, an entry for
-vendor `Acer` and product `Aspire AG14-21P` sets `driver_data` to the
-existing `acp6x_card`. Affected path is `acp6x_probe()` on that machine
-only.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig` matched the submitted diff by
+patch ID. It found one revision, v1. The thread contains the patch and
+Iwai’s acceptance reply, with no objection, requested change, or stable
+nomination. [Original thread](https://lore.kernel.org/linux-
+sound/20261118030254.29314-1-tacydustin@gmail.com/) · [Maintainer
+reply](https://lore.kernel.org/linux-sound/87se0ywb6j.wl-tiwai@suse.de/)
+|
+| 4.2 Reviewers and recipients | Tacy sent the patch to `linux-
+sound@vger.kernel.org` and copied SOUND maintainers Jaroslav Kysela and
+Takashi Iwai, plus himself. Iwai replied. There is no separate
+`Reviewed-by` or `Tested-by` trailer. |
+| 4.3 Bug report | The original submission is the first-hand report and
+test. The archive search located one reporting owner. He verified the
+LED on the exact model and supplied no test-kernel version. |
+| 4.4 Series | The submission is a single `[PATCH]`. The archive search
+and `b4 dig -a` identified no companion patch or later revision. |
+| 4.5 Stable discussion | Stable-list archive searches for `15t-ek000`
+and `103c:878a` both returned “No results found.” |
 
-**Step 2.3.** Record: Hardware workaround. `acp6x_probe()` sets the card
-from `AcpDmicConnected` and otherwise uses
-`dmi_first_match(yc_acp_quirk_table)`. With no match and no ACPI
-property, `platform_get_drvdata()` is NULL and probe returns `-ENODEV`,
-so no sound card is registered. The new entry makes that match return
-`&acp6x_card`. `DMI_MATCH` is a substring match (`strstr` in
-`dmi_matches()`); `Aspire AG14-21P` does not match `Aspire AG14-22P`.
+### Phase 5 — Code semantics
 
-**Step 2.4.** Record: Obviously correct and minimal. It uses the same
-`driver_data` and match style as the AG14-22P entry already in this
-tree. Regression risk is limited to machines whose DMI vendor is Acer
-and whose product string contains `Aspire AG14-21P`. A wrong string
-would leave the mic missing; it would not change other machines. No new
-API, lock, or card structure.
+| Step | Record: |
+|---|---|
+| 5.1 Changed functions | None. The affected data is
+`alc269_fixup_tbl[]`. |
+| 5.2 Caller | `alc269_probe()` passes this table to
+`snd_hda_pick_fixup()` at codec probe. The driver’s codec ID table
+includes ALC245 (`0x10ec0245`). [Probe and fixup
+selection](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:9458)
+|
+| 5.3 Callees | `snd_hda_apply_fixup(..., HDA_FIXUP_ACT_PRE_PROBE)`
+dispatches the selected `HDA_FIXUP_FUNC`.
+`alc245_fixup_hp_mute_led_coefbit()` registers `coef_mute_led_set()`
+through `snd_hda_gen_add_mute_led_cdev()`. The callback updates the
+masked coefficient bits. [ALC245 handler](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:1629) |
+| 5.4 User reachability | The HDA mixer marks its master playback switch
+for speaker-LED updates. A permitted userspace mixer write can notify
+the ALSA control-LED layer, which drives the `audio-mute` trigger and
+the registered brightness callback. [Master playback
+switch](/home/sasha/linux-cve/sound/hda/codecs/generic.c:5247) · [LED
+trigger update](/home/sasha/linux-cve/sound/core/control_led.c:179) |
+| 5.5 Similar patterns | HP Victus `103c:8a25` already selects this
+exact fixup locally. The generic HP fallback instead looks for a
+firmware DMI string and uses a pin-voltage callback. Which fallback the
+unpatched laptop actually took is unverified. [Victus
+entry](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:7695) ·
+[HP fallback](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:1303) |
 
-## Phase 3: Git history
+### Phase 6 — Local applicability
 
-**Step 3.1.** Record: `yc_acp_quirk_table` was introduced by
-`fa991481b8b22a` (2021-10-18, "ASoC: amd: add YC machine driver using
-dmic"), which is an ancestor of `v7.3.6`. The AG14-22P entry was added
-by `a9df7939a2c5e3` (2026-07-23) and is also an ancestor of `v7.3.6`.
-The missing AG14-21P match is a hole in that long-standing table.
+| Step | Record: |
+|---|---|
+| 6.1 Affected tree | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. The local table goes directly from HP `8788` to `87b2`.
+The ALC245 codec and fixup are both present. |
+| 6.2 Apply check | `git apply --check --verbose` succeeded with both
+standard context and the supplied 20-line context. The hunk moved by 188
+lines and required no edit. Applying it to a temporary copy confirmed
+that `878a` was the only HP mapping changed. |
+| 6.3 Equivalent fix | Searches of the local HDA source and relevant
+file history found no entry for this SSID or model and no earlier
+equivalent model-specific fix. |
 
-**Step 3.2.** Record: No `Fixes:` tag. The analogous bug is the BIOS not
-advertising the mic; the mechanism the quirk plugs into has been in this
-driver since 2021.
+### Phase 7 — Subsystem
 
-**Step 3.3.** Record: Recent history of this file is a long series of
-independent DMI entries (HP, MSI, Lenovo, Xiaomi, Acer Extensa,
-AG14-22P). This commit is standalone, not "patch X/Y". The Extensa
-215-23 entry sits next to it only in later context; it is not a
-prerequisite. `patch --dry-run` of upstream `13ad87234993` applies
-cleanly onto the `v7.3.6` file.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this decision. The change is in
+the ALSA Realtek HDA codec driver and targets one board ID. |
+| 7.2 Activity | The last 20 local Realtek commits include multiple
+model-specific speaker, microphone, and LED corrections, including HP
+ENVY LED fixes dated November 17 and 23, 2026. |
 
-**Step 3.4.** Record: Clark Wallace has this one change under
-`sound/soc/amd/`. Mark Brown, the ASoC maintainer, committed it
-upstream. Vijendar Mukunda is the driver author and was on the original
-patch.
+### Phase 8 — Impact and risk
 
-**Step 3.5.** Record: No prerequisite commit. `acp6x_card`,
-`yc_acp_quirk_table`, and the DMI check in `acp6x_probe()` are in
-`v7.3.6`. On `v7.3.6`, a successful `_WOV` evaluation that returns 0
-still returns `-ENODEV` before the DMI table (`c1418abd81f5a`, the `_WOV
-== 0` fallback, is not in `v7.3.6`). The author tested this exact entry
-on the v7.3.4 driver and the card registered, so this laptop reaches the
-DMI table with the 7.3.y probe. The later `_WOV` fallback is not
-required for this machine.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of the affected HP board with the ALC245 codec
+and the `CONFIG_SND_HDA_CODEC_ALC269` driver. |
+| 8.2 Trigger | The driver selects the quirk at probe. The defect is
+visible during ordinary speaker mute and unmute. A user with write
+access to the ALSA mixer control can exercise it. |
+| 8.3 Severity | **LOW.** The reported failure is loss of the physical
+speaker-mute indication. The report describes no failure of audio muting
+itself. |
+| 8.4 Trade-off | The benefit is a working indicator on confirmed
+hardware. Regression risk is very low because the change adds one exact
+match and reuses the same implementation tested by the owner. |
 
-## Phase 4: Mailing list
+### Phase 9 — Synthesis
 
-**Step 4.1.** Record: `b4 dig` found a single revision:
-https://patch.msgid.link/20261214234318.9483-1-clark.wallace@me.com
-(2026-12-14). The saved thread has two messages: the submission, and
-Mark Brown's apply reply (2026-12-15) to `for-7.4` as commit
-`13ad87234993`. No NAK, no requested changes, no reviewer `Cc: stable`.
+**9.1 Record:** The owner’s hardware test, the exact ID match, the
+existing local implementation, and the clean apply support backporting.
+The limited severity and single reporting machine bound the benefit. The
+precise first affected release and an independent hardware test on
+v7.3.6 remain unverified.
 
-**Step 4.2.** Record: Recipients were Clark Wallace, Mark Brown,
-Vijendar Mukunda, Liam Girdwood, Venkata Prasad Potturu, Jaroslav
-Kysela, Takashi Iwai, and linux-sound.
+**9.2 Record:** The local stable rules explicitly list hardware quirks
+as qualifying fixes. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15)
 
-**Step 4.3.** Record: No separate bugzilla or syzbot report. The report
-is the patch itself, with a named board and BIOS and a positive
-microphone test.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | Exact board ID, existing
+handler, owner verification on that model. |
+| Fixes a real user-visible bug | **PASS** | The owner reported and
+verified the speaker-mute LED correction. |
+| Qualifying importance | **PASS** | Low-severity functional defect
+covered by the hardware-quirk rule. |
+| Small and contained | **PASS** | One insertion in one table. |
+| No new feature or API | **PASS** | Selects an existing codec fixup
+through the existing LED interface. |
+| Applies to the local tree | **PASS** | Both patch-context checks
+succeeded against v7.3.6. |
 
-**Step 4.4.** Record: One-patch series. No companion patches.
+**9.3 Record:** Hardware-specific audio-codec quirk in an existing
+driver.
 
-**Step 4.5.** Record: lore.kernel.org returned 403 to both WebFetch and
-curl, so the stable-list archive was not readable. The submission thread
-itself contains no stable discussion. UNVERIFIED whether anyone later
-asked stable@ for this commit.
+**9.4 Record:** Backport the one-line patch as submitted to the checked-
+out tree.
 
-Upstream `13ad87234993` is an ancestor of `v7.4` (released 2026-12-20)
-and of `origin/master`. It is not an ancestor of `v7.4-rc7`, `v7.3`, or
-`v7.3.6`.
+### Verification
 
-## Phase 5: Call chain
-
-**Step 5.1.** Record: The diff adds a table entry only. The consumer is
-`acp6x_probe()`.
-
-**Step 5.2.** Record: `acp6x_probe()` is the probe of platform driver
-`acp_yc_mach` (`module_platform_driver`). `snd_acp6x_probe()` in
-`sound/soc/amd/yc/pci-acp6x.c` registers that platform device when the
-ACP pin config selects PDM mode. Same registration is present at
-`v7.3.6` (`pci-acp6x.c:250`). This runs at PCI probe on Yellow Carp /
-Rembrandt / Raphael ACP6x hardware, not from a general syscall.
-
-**Step 5.3.** Record: `acp6x_probe()` reads ACPI `AcpDmicConnected` and
-`_WOV`, calls `dmi_first_match()`, then `devm_snd_soc_register_card()`.
-
-**Step 5.4.** Record: Reachable on every boot of an AG14-21P whose ACP
-comes up in PDM mode and whose `SND_SOC_AMD_YC_MACH` module is loaded
-(`depends on SND_SOC_AMD_ACP6x && ACPI`, which depends on `X86 && PCI`).
-An unprivileged user does not trigger it through a syscall. The owner of
-this laptop hits it at boot.
-
-**Step 5.5.** Record: The file is a large table of the same pattern.
-`AG14-21P` appears only in this new entry. `v7.3.6` has no `AG14-21P`
-string under `sound/` or `drivers/`.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: This checkout is `v7.3.6-9106-gd1461b6bd0c5b`
-(`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`, branch `autosel`). `v7.3.6`
-has `sound/soc/amd/yc/acp6x-mach.c`, `yc_acp_quirk_table`, the AG14-22P
-entry, and the probe path that returns `-ENODEV` when neither ACPI nor
-DMI supplies a card. `v7.3.6` has no `Aspire AG14-21P` match. The bug
-has been present for every 7.3.y kernel that has this driver.
-
-**Step 6.2.** Record: Clean apply. `patch --dry-run` of `13ad87234993`
-onto `v7.3.6:sound/soc/amd/yc/acp6x-mach.c` succeeded. The three lines
-of trailing context are the start of the next `acp6x_card` entry, which
-is the same shape in `v7.3.6`.
-
-**Step 6.3.** Record: No other AG14-21P fix in `v7.3.6`. The AG14-22P
-quirk is the sibling pattern and is already in this tree.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: ASoC AMD Yellow Carp machine driver
-(`sound/soc/amd/yc/`). Important to owners of these laptops, peripheral
-relative to the whole kernel. The stable rules list a hardware quirk as
-a backportable bug class.
-
-**Step 7.2.** Record: The quirk table is actively extended; the driver
-core dates to 2021 and is stable. This change does not alter that core.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: Driver-specific and platform-specific. Users of
-the Acer Aspire Go 14 AG14-21P with `CONFIG_SND_SOC_AMD_YC_MACH`.
-
-**Step 8.2.** Record: Every boot on that hardware when the ACP is in PDM
-mode. Not an unprivileged-user security trigger. The author reproduced
-the missing mic and the fix on v7.3.4, which is this same series.
-
-**Step 8.3.** Record: The internal microphone is missing because probe
-returns `-ENODEV` and no card is registered. Severity is a real device
-failure on that laptop (hardware quirk), not a panic or data corruption.
-
-**Step 8.4.** Record: Benefit is high for owners of this laptop and zero
-for everyone else. Risk is very low: seven lines, one specific DMI
-match, existing card object, hardware-tested, maintainer-applied,
-already in mainline v7.4. Benefit outweighs risk.
-
-## Phase 9: Decision
-
-Evidence for backporting: real missing microphone; the failure path is
-in this tree; the change matches a quirk already shipped in `v7.3.6`;
-author tested speech capture on v7.3.4; Mark Brown applied it; it is in
-mainline v7.4; it applies cleanly to `v7.3.6`; stable rules explicitly
-accept hardware quirks; size is far under 100 lines; no new feature or
-API.
-
-Evidence against: the user population is one laptop model; there is no
-separate bug tracker entry and no explicit stable nomination. Those do
-not outweigh a tested, contained hardware quirk.
-
-Unresolved: the stable-list archive could not be fetched (HTTP 403).
-
-Stable checklist:
-
-1. Obviously correct and tested: PASS. One table entry, same shape as
-   AG14-22P, tested on Dove_MDU BIOS V1.04, applied by the ASoC
-   maintainer.
-2. Fixes a real bug that affects users: PASS. Internal mic does not
-   exist until the card is registered.
-3. Important issue: PASS. `Documentation/process/stable-kernel-
-   rules.rst` lists a hardware quirk alongside oops, hang, corruption,
-   and build errors.
-4. Small and contained: PASS. +7 lines, one file, one table slot.
-5. No new features or APIs: PASS. Reuses `acp6x_card`.
-6. Applies to this tree: PASS. Dry-run against the `v7.3.6` file
-   succeeded, and that file already has the quirk table and the probe
-   path this entry uses.
-
-Exception category: hardware quirk for an existing driver.
-
-Verification:
-
-- [Phase 1] Parsed the upstream message of `13ad87234993`: Link, two
-  Signed-off-by lines, hardware test on AG14-21P / Dove_MDU / BIOS V1.04
-  / v7.3.4, no Fixes or Cc stable.
-- [Phase 2] Diff is +7 lines in `yc_acp_quirk_table` only. Probe at
-  lines 1018–1073 returns `-ENODEV` when `dmi_first_match()` fails and
-  ACPI did not set a card.
-- [Phase 2] `include/linux/device-id/dmi.h` defines `DMI_MATCH` as a
-  substring; `drivers/firmware/dmi_scan.c` uses `strstr`.
-- [Phase 3] `git blame` shows the table from `fa991481b8b22a`
-  (2021-10-18) and AG14-22P from `a9df7939a2c5e3`. Both are ancestors of
-  `v7.3.6`.
-- [Phase 3] `c1418abd81f5a` (`_WOV == 0` fallback) is not an ancestor of
-  `v7.3.6`. Author's v7.3.4 test shows this laptop still reaches the DMI
-  table without it.
-- [Phase 3] `git log --oneline --author='Clark Wallace' --
-  sound/soc/amd/` shows only this change.
-- [Phase 4] `b4 dig -c 13ad87234993`, `-a`, and `-w`: single v1,
-  maintainer and linux-sound included. Mbox has Mark Brown's "Applied to
-  for-7.4" reply and no NAK.
-- [Phase 4] `git merge-base --is-ancestor 13ad87234993 v7.4` succeeded.
-  It failed for `v7.4-rc7` and `v7.3.6`.
-- [Phase 4] WebFetch and curl against lore.kernel.org returned 403.
-  Stable-list discussion UNVERIFIED.
-- [Phase 5] `snd_acp6x_probe()` registers `acp_yc_mach`; `acp6x_probe()`
-  consumes the table. `SND_SOC_AMD_YC_MACH` depends on
-  `SND_SOC_AMD_ACP6x && ACPI`.
-- [Phase 6] `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`.
-  Makefile is 7.3.6. `git grep AG14-21P v7.3.6` found nothing. `patch
-  --dry-run` of the upstream diff onto the v7.3.6 file exited 0.
-- [Phase 8] Failure mode is `acp6x_probe()` returning `-ENODEV`, so the
-  internal microphone never appears.
+- **Phase 1.** Located the commit by a date- and path-limited subject
+  search on `origin/master`; `git show` confirmed the author, committer,
+  message, and all trailers.
+- **Phase 2.** Inspected the complete diff, numstat, local fixup
+  definition, and `SND_PCI_QUIRK` macro. Confirmed one insertion, the
+  `0xffff` subsystem-device mask, and the LED coefficient values.
+- **Phase 3.** Ran line-limited blame, path-limited file and author
+  histories, historical diff searches, and release-tag ancestry checks.
+  The initial pre-split path lookup missed an intermediate rename;
+  inspecting `aeeb85f26c3b` identified `sound/hda/codecs/realtek.c` and
+  confirmed the older definitions.
+- **Phase 4.** Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`, then read
+  both messages in the matched mailbox. Direct HTML fetches failed;
+  lore’s mailbox endpoint supplied the thread and search results,
+  including both stable-list queries.
+- **Phase 5.** Semcode was unavailable. Source searches and direct reads
+  traced codec binding, exact-ID and fallback matching, fixup dispatch,
+  mixer writes, LED notifications, and coefficient updates. An initial
+  lookup used a nonexistent `quirks.c` path; the matching implementation
+  was verified in [auto_parser.c](/home/sasha/linux-
+  cve/sound/hda/common/auto_parser.c:962).
+- **Phase 6.** Checked `HEAD`, Makefile version, source, file history,
+  helper bodies, and both dry runs. A temporary table comparison
+  initially omitted codec-specific quirk macros; the corrected
+  comparison covered both macro forms and found only the new `878a`
+  mapping. The checkout’s driver file was unmodified.
+- **Phase 7.** Checked the local `MAINTAINERS`, Realtek Kconfig and
+  Makefile, and 20 most recent Realtek directory commits.
+- **Phase 8.** Checked the ALSA control write-permission path and
+  speaker-LED trigger. The impact assessment uses the author’s reported
+  symptom. I did not build or boot a patched kernel or independently
+  test the laptop.
+- **Phase 9.** Compared the verified change with the checked-out stable
+  rules, including their explicit hardware-quirk provision.
 
 **YES**
 
- sound/soc/amd/yc/acp6x-mach.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ sound/hda/codecs/realtek/alc269.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
-index d2faa67c472b6..51dfc554dc035 100644
---- a/sound/soc/amd/yc/acp6x-mach.c
-+++ b/sound/soc/amd/yc/acp6x-mach.c
-@@ -52,6 +52,13 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
- 			DMI_MATCH(DMI_PRODUCT_NAME, "Aspire AG14-22P"),
- 		}
- 	},
-+	{
-+		.driver_data = &acp6x_card,
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "Aspire AG14-21P"),
-+		}
-+	},
- 	{
- 		.driver_data = &acp6x_card,
- 		.matches = {
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 066e92a172a32..6c86ff5441cc4 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -7770,6 +7770,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x103c, 0x8786, "HP OMEN 15", ALC285_FIXUP_HP_MUTE_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8787, "HP OMEN 15", ALC285_FIXUP_HP_MUTE_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8788, "HP OMEN 15", ALC285_FIXUP_HP_MUTE_LED),
++	SND_PCI_QUIRK(0x103c, 0x878a, "HP OMEN 15t-ek000", ALC245_FIXUP_HP_MUTE_LED_COEFBIT),
+ 	SND_PCI_QUIRK(0x103c, 0x87b2, "HP Pavilion Gaming Laptop 15-ec1xxx", ALC285_FIXUP_HP_MUTE_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x87b7, "HP Laptop 14-fq0xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
+ 	SND_PCI_QUIRK(0x103c, 0x87c8, "HP", ALC287_FIXUP_HP_GPIO_LED),
 -- 
 2.53.0
 
