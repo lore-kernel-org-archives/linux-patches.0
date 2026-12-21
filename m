@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873342;
-	b=00EhW1Von0QGzWLAIwX3yQ1GbHdQFRfBoxXtrZ982YK86Np9u9cqtgwAbCz+IJHl7j0h
-	 HZSu1/ED176ElilUiEJQchi2R9LSx5yPBQvdzYnQeB5cTWNqi9FG8zeNgEwDHCG1vrDz7
-	 NHhQGdiloYpMxTSbn3EMBd9LYo3dfNxtRiF9FEFzpnVvnA9DCzhH08WzGtGb+DpYmxpKu
-	 yj+Inqp3ePB98PQXnxukDzUn4Rkh3usqe4Eq7kOJjK+jyVj/lCEjyYelUQQ1hmzHno0/4
-	 yvIcUc6zGrGjj1EUq3Yrp2xtt40xXxxWXZ/7hTTdi9Ps/O/wcV7PK38g0E2wEUduS5A==
+	t=1797873343;
+	b=g8TSzP86kG67REIED5EqFpVx5rfc5MTWJcGfDP9t5zeqWsH7f7Pq0Fsd88qK55wL0AXO
+	 VPix8tr/OuASfU0swDaQw6G3VB9/e4brbW+5CHdyKN9MEwv6Exd1QlpcxkDgSdRbePL0w
+	 2jyMv2AANEVwYvLXGPK3uKlPLYbf57Vur+q4bKW8tZ5TrOmOZ3cA92VcXz0wpoGjWksTP
+	 QK8hcTr/swTu1EVFlH/kJgQ8TGYj0HR8898+ljRyRpFUu2pWyXbW5QgSojZv1/4SJhI6R
+	 tfnNYOvz9eMVPJaS9H0VePWOjvt9WxqZ2nA0+qVXHMTKy0czKrDLBTdUorj6TjjmXxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873342;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873343;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Igfb91e6TwSvsFAd4YMFSEIDC8HT+HJfjXnrnOll/3Q=;
-	b=bvHWiPv+od/4CvZCQBSyi4YOgrSTgTKitZeOLD/QGdpyDyEnVu0RmaDbqiazXHFm+bNT
-	 jdHxleHQDD7MBuV/KBDkvZPxZvKvhb/E7xDL20kzCip06/2+wcLbgbJEFx5HybfdFbR6c
-	 KIlh9dpGa8GzisDVUV7tEOdn4g7empRbrQ9Kmu4aOJmMCi6Mz4misozTj3XzARM3lFnpP
-	 hi+ZREe/15aTESDmikXAwLaueFBN84q5rx665G2Cj2bWkt6uCMHLwkD9WjQZdwPNIT1Zj
-	 Pgy1R+QOtxTWkGtCAAldvs6i9J9ae3SlILi3NbPKCbWpcCBf6PYOOBu3kOgw+uwZ6mw==
+	bh=BcBsRf0o3TPF1xo0eBInWsydI7FQKvj7Bf3bX7wC40c=;
+	b=Zz4FtcroHRKfHelwQSDktCF1zr8h+Ah5JhqBJ6dY8uB4eSobBz8oVNMJ+Md5g7tNf9zj
+	 ZB8knzx7FC/yGGupsUIw8dUGJoUmWR9C+1+7zauBvwoqqeTC5JX/voXBeGuN+rT2qbozh
+	 SnRE1Bn7vfiGGXJu+PHVG7pCpjDzASXB4htJVYC5Nwh2qTZu8kxFG5kjbErZioZ0Mu/fG
+	 LcmFU7gbI7hbRgXwoGUQwimtiLqaFAQTKV98CckMTxshzE05rGln2NGOdqnlu2coswfhB
+	 Kxf2inO8YM+ITJEdwQHOnDM+/sgQweAPCo+wbOK1ls1EG/VgkQzsM2UPKi0sdVhb+tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LSH68s4H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l0P4TSe5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E728C60A261A;
-	Mon, 21 Dec 2026 17:15:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A594A60726D9;
+	Mon, 21 Dec 2026 17:15:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LSH68s4H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A83FB1F000E7;
-	Mon, 21 Dec 2026 17:15:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l0P4TSe5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93D3E1F000DE;
+	Mon, 21 Dec 2026 17:15:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873341;
-	bh=Igfb91e6TwSvsFAd4YMFSEIDC8HT+HJfjXnrnOll/3Q=;
+	s=k20260515; t=1797873343;
+	bh=BcBsRf0o3TPF1xo0eBInWsydI7FQKvj7Bf3bX7wC40c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LSH68s4HuVRf5GReDTgzqQRNE2UawNdEC/Q6aN8NREKEY7jSRclK5W5oEERAWz16x
-	 3OKHdkH9Ng2cdhxmnw0ADixrv7kv+fABksxB6vz9egKtBGaAYpphdOxdF2yl882y4W
-	 BLi6PEnid0W9Wuhaqyl1Chg0kWJ7N2LZfsprm7yzJwQjSM/1WDCxsfGV1nJARe4OC+
-	 sh4JDiK0AG8z5GFFSApbu8Q1ueTiLVVXYWJtXVX1/x9CKG10JPsB+WlWEG4kLYC9kT
-	 G8UQv4lpdAETNYTM9a2CFJhgMbvStF4Gqw3dWsWFPfea35ZkPMeVZQexe4dAZ4BMdl
-	 dLdkwMIIfpGRg==
+	b=l0P4TSe5HlvqH2HTUekp2e66cEmLU1NkB1kTyRA6Ad/kpklRUKWz6FieRer9xtEeg
+	 k6aofaJd8QKUHdST4WvE1bs36skkCtapw1Q0JVONSOUvA2PDLPeGfnXICGvqafVvTL
+	 eohBqEPSCFSsHzrTK3qlApsHxTKpOiFUkeaXYEmie0PSKYmJov5286cHabbSQFxqaq
+	 Sqnuj36R25Kd7xPvRh3yTAg5insKHKlfCkDU9x/QhsBSefClvu1d+xPMXQTueTmAtg
+	 zV7ZNup6SbmAADe3QRzy2MKLQLXOgXpkkvOeU7yloK3JFwK4Fx6A0+q/xMODQ7B4tp
+	 Yfd7CwbVwVkXw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zhang Heng <zhangheng@kylinos.cn>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Ray Lee <hburaylee@gmail.com>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	phillip@squashfs.org.uk,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: amd: yc: Add DMI quirk for Acer Nitro AN515-46
-Date: Mon, 21 Dec 2026 11:49:54 -0500
-Message-ID: <20261221171316.1184659-79-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] squashfs: fix inode number description in documentation
+Date: Mon, 21 Dec 2026 11:49:55 -0500
+Message-ID: <20261221171316.1184659-80-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,298 +71,287 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Zhang Heng <zhangheng@kylinos.cn>
+From: Ray Lee <hburaylee@gmail.com>
 
-[ Upstream commit 874d50f9be871d1ded0452d3807b04484e7745a6 ]
+[ Upstream commit bfe240aab4a1be5270bb8560d6895fd9550b8719 ]
 
-Add a DMI match entry so the ACP6x sound card is selected on the
-Acer Nitro AN515-46.
+The documentation incorrectly described the inode identifier as a
+48-bit number.  In reality it is a 64-bit integer where the upper 48
+bits hold the location of the compressed metadata block and the lower
+16 bits hold the byte offset into the uncompressed block.
 
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222239
-Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
-Link: https://patch.msgid.link/20261110025236.206625-1-zhangheng@kylinos.cn
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Ray Lee <hburaylee@gmail.com>
+Link: https://patch.msgid.link/20260908130103.272230-1-hburaylee@gmail.com
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The Acer Nitro AN515-46 quirk should be backported to this 7.3.6 tree.
-The Yellow Carp ACP6x machine driver is already here, the laptop's ACPI
-does not enable the digital mic, and one DMI table entry turns it on.
+**Backport `bfe240aab4a1` to the checked-out v7.3.6 tree.** Its Squashfs
+format guide calls a packed inode reference a 48-bit number, but the
+root inode reference and export lookup entries each occupy **eight
+bytes** on disk. The patch corrects that distinction in three lines and
+applies cleanly. [Local format guide](/home/sasha/linux-
+cve/Documentation/filesystems/squashfs.rst:178) · [Superblock
+field](/home/sasha/linux-cve/fs/squashfs/squashfs_fs.h:253) · [Export
+lookup entry](/home/sasha/linux-cve/fs/squashfs/export.c:45)
 
-## Phase 1: Commit message forensics
+There is an implementation limit worth preserving in this assessment.
+The packed format assigns the high 48 bits to the block location and the
+low 16 to the offset within the decompressed block. In v7.3.6,
+`SQUASHFS_INODE_BLK()` narrows the shifted value to 32 bits, and
+directory entries supply a 32-bit block location. The patch accurately
+describes the **stored reference**. The local reader’s effective block-
+address width is narrower, and the inode number exposed through VFS
+comes from a separate 32-bit field. [Format
+description](https://github.com/AgentD/squashfs-tools-
+ng/blob/master/doc/format.adoc#22-packing-metadata) · [Local
+decoder](/home/sasha/linux-cve/fs/squashfs/squashfs_fs.h:130) ·
+[Directory lookup](/home/sasha/linux-cve/fs/squashfs/namei.c:193) · [VFS
+inode assignment](/home/sasha/linux-cve/fs/squashfs/inode.c:51)
 
-**Step 1.1:** Record: [ASoC: amd: yc] [Add] [DMI quirk so the ACP6x card
-is selected on the Acer Nitro AN515-46].
+## Verification
 
-**Step 1.2:** Record:
-- Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222239
-- Link:
-  https://patch.msgid.link/20261110025236.206625-1-zhangheng@kylinos.cn
-- Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
-- Signed-off-by: Mark Brown <broonie@kernel.org>
-- No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, or Acked-by on the
-  upstream commit `874d50f9be871d1ded0452d3807b04484e7745a6`
-- Upstream author date 2026-11-10, committed by Mark Brown 2026-11-30
+### Phase 1 — Commit message
 
-**Step 1.3:** Record: The internal ACP6x DMIC is not created on the Acer
-Nitro AN515-46, so capture falls back to the muffled ALC287 analog mic.
-The author states the fix is a DMI match that selects `acp6x_card`. Bug
-222239 was filed against 7.2.15-300.fc45 on an AN515-46 (Ryzen 7 6800H,
-AMD ACP `[1022:15e2]` rev 60) with `product_name=Nitro AN515-46`,
-`board_vendor=RB`, `board_name=Jimny_RBH`. Zhang Heng wrote that the
-acpidump shows this machine needs the quirk.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `squashfs`, verb `fix`. The claimed purpose is
+to correct the inode reference width in the filesystem documentation. A
+path-limited subject search located the commit on `origin/master`, and
+`git show` confirmed its identity and message. |
+| 1.2 Tags | `Signed-off-by: Ray Lee <hburaylee@gmail.com>` · `Link:
+https://patch.msgid.link/20260908130103.272230-1-hburaylee@gmail.com` ·
+`Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>`.
+These are the complete trailers. |
+| 1.3 Body | The author identifies the error as describing the entire
+reference as 48 bits and explains the 48/16 packing. The message gives
+no affected version, crash, reproducer, or observed tooling failure.
+[Original submission](https://patch.msgid.link/20260908130103.272230-1-
+hburaylee@gmail.com) |
+| 1.4 Hidden fix | The fix is explicit. The commit contains only a prose
+change. |
 
-**Step 1.4:** Record: This is not a hidden bug fix. It is an explicit
-hardware-quirk addition.
+### Phase 2 — Diff
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `git show --stat --numstat --patch` and `--name-
+status` found one file, `Documentation/filesystems/squashfs.rst`, with
+**3 additions and 3 deletions** in one hunk. No function changed. |
+| 2.2 Before and after | Section 3.2 previously gave one width, 48 bits,
+for the entire `<block, offset>` pair. The replacement gives the 64-bit
+storage width and the widths of its two components. |
+| 2.3 Mechanism | Documentation correctness. A reader determining the
+size of a serialized export entry needs eight bytes. The local lookup
+code reads `sizeof(__le64)`, and the table indexing macro uses
+`sizeof(u64)`. [Export reader](/home/sasha/linux-
+cve/fs/squashfs/export.c:39) · [Lookup indexing](/home/sasha/linux-
+cve/fs/squashfs/squashfs_fs.h:155) |
+| 2.4 Quality | The change is confined to the relevant paragraph. `git
+diff --check` passed. Docutils parsed both versions of section 3.2 as
+four paragraphs with zero diagnostics. The wording is accurate for the
+packed format, subject to the local decoder limit above. |
 
-**Step 2.1:** Record: `sound/soc/amd/yc/acp6x-mach.c`, +7/−0. One new
-element in `yc_acp_quirk_table`. Single-file, surgical.
+### Phase 3 — Git history
 
-**Step 2.2:** Record: Before, `dmi_first_match()` skips this laptop and
-`acp6x_probe()` returns `-ENODEV` when ACPI also does not set the card.
-After, board vendor `RB` plus product name `Nitro AN515-46` sets driver
-data to `&acp6x_card`, and the probe registers the DMIC card. Normal
-probe path only; other machines are unchanged.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `git blame` traced all three original lines to Phillip
+Lougher’s `9eb425c046f4`, “Squashfs: documentation,” dated January 5,
+2009. Ancestry checks placed it after v2.6.28, in v2.6.29-rc1 and
+v2.6.29, and in the checked-out `HEAD`. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer to follow. `git
+show 9eb425c046f4` independently confirmed that the blamed commit added
+the original documentation file. |
+| 3.3 Related changes | Path-limited history found the ReST conversion
+`31771f45c8e4`, mount-option documentation `48aa137e5a94`, and
+documentation update `f2cad9850ede`. Blame shows the sentence survived
+all three. |
+| 3.4 Author | Author searches by name and email found this candidate as
+Ray Lee’s only matching change in the Squashfs code and guide through
+the candidate. `MAINTAINERS` lists Phillip Lougher for Squashfs and
+Christian Brauner for VFS. [Squashfs maintainership](/home/sasha/linux-
+cve/MAINTAINERS:25869) · [VFS maintainership](/home/sasha/linux-
+cve/MAINTAINERS:10061) |
+| 3.5 Prerequisites | The diff requires only the existing paragraph.
+Comparing the candidate’s parent with `HEAD` found identical guide,
+inode, directory-lookup, export, and format-header files. Path-limited
+follow-up history found no subsequent change to the examined guide or
+decoding files through `origin/master`. |
 
-**Step 2.3:** Record: Hardware quirk. `DMI_MATCH` is a substring match
-(`strstr` in `dmi_matches()`). The pair matches the reporter's DMI
-strings and follows the existing `RB` + `Nitro ANV15-41` / `Nitro
-AN17-41` entries. Those product names do not overlap `Nitro AN515-46`.
+### Phase 4 — Mailing lists
 
-**Step 2.4:** Record: Obviously correct and minimal. A non-match leaves
-the bug in place; it does not change other laptops. No new API, lock, or
-data structure. The bugzilla draft matched `DMI_PRODUCT_NAME` against
-`Jimny_RBH` (that is the board name). The committed patch uses `Nitro
-AN515-46`, which is the product name the reporter published.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion | `b4 dig -c bfe240aab4a1` matched the exact patch ID.
+`-a` found one revision, v1. `-m` retrieved three messages: Ray Lee’s
+submission, Christian Brauner’s upstream application notice, and Lee’s
+thanks. The thread contains no objection, technical revision request, or
+stable nomination. [Submission and thread](https://lore.kernel.org/all/2
+0260908130103.272230-1-hburaylee@gmail.com/) |
+| 4.2 Recipients and review | `b4 dig -w` and the mail headers confirmed
+that Phillip Lougher was addressed directly and that `squashfs-devel`
+and `linux-fsdevel` were copied. Brauner replied. The retrieved thread
+contains no review or test endorsement from Lougher. [Brauner’s
+reply](https://lore.kernel.org/all/20260910-bedrucken-wipfel-beraten-
+dca08f04b19c@brauner/) |
+| 4.3 Bug report | The `Link:` resolves to the patch submission. Neither
+it nor its replies identifies a broken tool, an affected deployment, or
+a separate bug report. The number of affected readers is unverified. |
+| 4.4 Series | Brauner identified the patch as `1/1`. The `b4` revision
+search and focused `lei` author and subject searches found no companion
+patch. |
+| 4.5 Stable discussion | Focused `lei` searches of the stable archive
+by subject and by the distinctive body terms returned no matches. Direct
+web access to lore and direct HTTP searches failed, and the first `lei`
+text-output attempt was rejected. The successful `b4` retrieval and JSON
+`lei` searches supplied the results above. |
 
-## Phase 3: Git history
+### Phase 5 — Code semantics
 
-**Step 3.1:** Record: The machine driver dates to `fa991481b8b22`
-(2021-10-18, "ASoC: amd: add YC machine driver using dmic"), which is in
-`v7.3.6`. The surrounding Swift SFA16-41 and IRBIS 15NBC1011 entries are
-in `v7.3.6` at the insertion point. `git blame` attributes the new entry
-to `3c3bb5b9f99cc` (Zhang Heng, 2026-11-10).
+| Step | Record: |
+|---|---|
+| 5.1 Functions | No functions changed. Semcode was unavailable, so I
+used source searches and inspected the local definitions and call sites.
+|
+| 5.2 Callers | `squashfs_fill_super()` passes the root reference to
+`squashfs_read_inode()`. Directory lookup and export lookup reach that
+reader through `squashfs_iget()` when it instantiates a new inode.
+[Mount path](/home/sasha/linux-cve/fs/squashfs/super.c:453) · [Directory
+path](/home/sasha/linux-cve/fs/squashfs/namei.c:200) · [Export
+path](/home/sasha/linux-cve/fs/squashfs/export.c:74) · [Inode
+instantiation](/home/sasha/linux-cve/fs/squashfs/inode.c:79) |
+| 5.3 Callees | `squashfs_read_inode()` extracts the relative block
+location and low-16-bit offset, adds the inode-table base, and calls
+`squashfs_read_metadata()`. That function applies the offset to the
+decompressed metadata. A C compile-time check against the checkout
+confirmed the eight-byte root field, four-byte directory block field,
+two-byte directory offset, and 32-bit result of block extraction. [Inode
+reader](/home/sasha/linux-cve/fs/squashfs/inode.c:107) · [Metadata
+reader](/home/sasha/linux-cve/fs/squashfs/cache.c:431) |
+| 5.4 Reachability and test | The representation is used during mount
+and pathname lookup. I also built an ordinary 320-file image with
+`mksquashfs` and checked it with `unsquashfs -s`. Reading its eight-byte
+root reference yielded `0x00000000025b0800`. Relative block **603** and
+decompressed offset **2048** located the root directory inode, whose
+separate inode number was **321**. This was a format test, without
+mounting the image. |
+| 5.5 Similar descriptions | A nearby search found the old “48-bit
+inode” description in `inode.c`. Blame traced it to `6545b246a2c8`. It
+is consistent with the 32+16 bits used by directory lookup. The
+squashfs-tools writer also packs its reference with a 16-bit shift and
+uses a narrower block field when writing directories. [Local
+comment](/home/sasha/linux-cve/fs/squashfs/inode.c:14) · [Image
+writer](https://raw.githubusercontent.com/plougher/squashfs-
+tools/master/squashfs-tools/mksquashfs.c) |
 
-**Step 3.2:** Record: No Fixes: tag. Nothing to follow.
+### Phase 6 — Local applicability
 
-**Step 3.3:** Record: The file is a long series of one-entry DMI quirks.
-This patch is standalone, not "patch X/Y". The same author also wrote
-`c1418abd81f5a` ("Fall back to DMI quirk table when `_WOV` returns 0").
-That change is not in the `v7.3.6` tag. It is not required for this
-laptop (Phase 5).
+| Step | Record: |
+|---|---|
+| 6.1 Target and preimage | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. The Makefile independently reported `7.3.6`. The local
+guide still contains the old sentence at line 180.
+[Makefile](/home/sasha/linux-cve/Makefile:2) · [Affected
+paragraph](/home/sasha/linux-
+cve/Documentation/filesystems/squashfs.rst:180) |
+| 6.2 Application | The local document and the candidate’s parent have
+the same blob, `45653b3228f9`. `git apply --check --verbose` succeeded
+against the checkout. No adjustment is needed. |
+| 6.3 Equivalent fixes | Local file history, a path-limited subject
+search, and direct inspection of the paragraph found no equivalent
+correction. A scoped worktree status check was clean. |
 
-**Step 3.4:** Record: Zhang Heng is a regular contributor of `yc` DMI
-quirks. Mark Brown, the ASoC maintainer, applied the patch.
+### Phase 7 — Subsystem
 
-**Step 3.5:** Record: The patch only needs `yc_acp_quirk_table`,
-`acp6x_card`, and the existing `check_dmi_entry` path. All three are in
-`v7.3.6`. It applies at the Swift SFA16-41 / IRBIS boundary with no
-context drift.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT**, filesystem-specific. The affected
+artifact is the Squashfs on-disk design guide. The local Kconfig
+describes Squashfs as a compressed, read-only filesystem.
+[Kconfig](/home/sasha/linux-cve/fs/squashfs/Kconfig:1) |
+| 7.2 Activity | The last 20 commits under `fs/squashfs/` include
+metadata-offset validation (`fdb24a820a58`, `e300eb500292`) and cache
+wakeup changes (`f6f47a9ca82b`). The subsystem is maintained, while the
+particular documentation sentence dates to its original addition. |
 
-## Phase 4: Mailing list and bug report
+### Phase 8 — Impact and risk
 
-**Step 4.1:** Record: `b4 dig` found a single v1,
-https://patch.msgid.link/20261110025236.206625-1-zhangheng@kylinos.cn.
-The saved thread has the submission and Mark Brown's apply message only.
-He applied it to `broonie/sound.git for-7.4` as commit `874d50f9be87`.
-No NAK, no requested changes, no stable nomination in the thread.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Readers using the v7.3.6 guide to interpret Squashfs
+images, particularly the root and export-table references. |
+| 8.2 Trigger | Consulting section 3.2 for the serialized reference
+width exposes the discrepancy. Privilege, timing, and kernel runtime
+configuration are immaterial to this documentation issue. |
+| 8.3 Severity | **LOW.** The verified failure is an inaccurate format
+description. The reviewed material establishes no crash, corruption,
+security effect, or reported application failure. |
+| 8.4 Trade-off | The benefit is modest and concrete: the guide gives
+the right storage width and offset layout. The patch changes only prose.
+Its main limitation is that a reader still needs the implementation
+detail about the narrower block address supported by this kernel. |
 
-**Step 4.2:** Record: Recipients were Mark Brown, `linux-
-sound@vger.kernel.org`, and `linux-kernel@vger.kernel.org`.
+### Phase 9 — Synthesis and stable rules
 
-**Step 4.3:** Record: Bug 222239, status NEW, importance P3, one
-reporter (AstomKhan, 2026-11-06). Modules `snd_acp6x_pdm_dma`,
-`snd_soc_dmic`, and `snd_soc_acp6x_mach` load with use count 0; `arecord
--l` shows only ALC287 analog. Zhang's 2026-11-10 comment says the
-attached acpidump confirms a DMI entry is required. No user Tested-by
-after the final strings.
+**9.1 Record:** The 64-bit on-disk fields, the format description, the
+sample image, and the clean application support backporting. The
+narrower local decoder and the absence of a reported operational failure
+limit the claim to documentation accuracy. The number of readers
+affected and any independent testing by the submitter are unverified and
+carry no weight in the decision.
 
-**Step 4.4:** Record: Not part of a multi-patch series.
+**9.2 Record:** I checked the six requested criteria against the diff,
+the tests above, and the local stable rules. The local rules exclude
+trivial edits without user benefit. Correcting the size of a serialized
+field has a specific benefit for a format reader. [Stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9)
 
-**Step 4.5:** Record: No stable-list discussion in the thread. Lore web
-fetch returned 403; the mbox from `b4 dig -m` is the discussion that was
-available.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | On-disk types, writer
+packing, compile-time checks, sample-image decoding, and ReST parsing
+support the format correction. |
+| Fixes a real user-facing bug | **PASS** | Section 3.2 gives the wrong
+storage width for references that occupy eight bytes. |
+| Fixes a serious runtime issue | **FAIL** | Documentation severity is
+low. |
+| Small and contained | **PASS** | One paragraph, +3/−3, one file. |
+| No new feature or API | **PASS** | The complete diff is prose. |
+| Applies to this tree | **PASS** | Identical preimage and successful
+`git apply --check`. |
 
-## Phase 5: Code semantics
+**9.3 Record:** The requested **documentation-fix exception** applies.
+The change corrects a format fact that readers can verify against an
+image.
 
-**Step 5.1:** Record: `yc_acp_quirk_table` only. The probe that consumes
-it is `acp6x_probe()`.
-
-**Step 5.2:** Record: `yc_acp_quirk_table` is used only from
-`acp6x_probe()` via `dmi_first_match()`. `acp6x_probe()` is the probe of
-platform device `acp_yc_mach`, registered from `snd_acp6x_probe()` in
-`sound/soc/amd/yc/pci-acp6x.c` when the PCI revision is 0x60, 0x6f, or
-0x62 and the pin config selects PDM mode. The bug report's device is rev
-60, which this PCI probe accepts. This runs at device enumeration on
-boot.
-
-**Step 5.3:** Record: On match, the probe sets platform driver data to
-`&acp6x_card` and calls `devm_snd_soc_register_card()`.
-
-**Step 5.4:** Record: Reachable on this laptop whenever the ACP6x PCI
-driver binds. The acpidump shows why the quirk is the path that works:
-
-- `\_SB.PCI0.GP17.ACP._WOV` exists and returns `\F5WV`.
-- `\F5WV` is a `Name` initialized to `0x01` in `ssdt5` and is not
-  written by any other table, so `_WOV` returns 1.
-- `AcpDmicConnected` does not appear in any extracted table, so
-  `is_dmic_enable` stays false.
-
-In `v7.3.6`, a successful non-zero `_WOV` does not return early. With
-`AcpDmicConnected` absent, the probe falls through to the DMI table and
-returns `-ENODEV` when nothing matches. This entry is what makes `card`
-non-NULL. The separate `_WOV == 0` fallback is a different path; this
-machine's `_WOV` returns 1.
-
-**Step 5.5:** Record: `v7.3.6` already has the same shape of entry for
-`RB` / `Nitro ANV15-41` and `RB` / `Nitro AN17-41`. No existing string
-matches `Nitro AN515-46`.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: Local tree is `v7.3.6-9106-gd1461b6bd0c5b`,
-Makefile `7.3.6`. `sound/soc/amd/yc/acp6x-mach.c` and `acp6x_probe()`
-exist in tag `v7.3.6`. `git merge-base --is-ancestor
-874d50f9be871d1ded0452d3807b04484e7745a6 v7.3.6` is false, and `v7.3.6`
-has no `Nitro AN515-46` entry. The bug is present on this baseline. The
-reporter hit it on 7.2.15, which uses the same probe logic.
-
-**Step 6.2:** Record: Clean apply. The pre- and post-context lines
-(Swift SFA16-41, then IRBIS 15NBC1011) are unchanged in `v7.3.6`.
-
-**Step 6.3:** Record: No other commit in `v7.3.6` adds this product.
-`git log --grep='Nitro AN515-46' -- sound/soc/amd/yc/acp6x-mach.c` shows
-only this change.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** Record: `sound/soc/amd` machine driver. Driver-specific.
-Importance is the laptop's internal microphone, not a core kernel path.
-
-**Step 7.2:** Record: The quirk table is actively extended; `v7.3.6`
-already carries many equivalent entries, and the driver itself has been
-in-tree since 2021. `CONFIG_SND_SOC_AMD_YC_MACH` depends on
-`SND_SOC_AMD_ACP6x` and `ACPI` (`X86 && PCI`). Fedora's 7.2 kernel built
-it.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: Users of the Acer Nitro AN515-46 (board vendor
-`RB`). Every other machine keeps its current behavior.
-
-**Step 8.2:** Record: Trigger is boot-time probe on that DMI identity.
-Not an unprivileged syscall attack. The reporter's machine hits it on
-every boot: DMIC card absent, only the analog mic is listed.
-
-**Step 8.3:** Record: Missing internal digital microphone. Severity
-MEDIUM (broken audio function on that laptop; the analog mic still
-enumerates). No oops, leak, or corruption. This is the hardware-quirk
-exception: a one-entry workaround so existing driver code binds to
-broken/incomplete BIOS data.
-
-**Step 8.4:** Record: Benefit is a working DMIC for this laptop, which
-is what bug 222239 asks for. Risk is very low: seven lines, data only,
-same pattern as quirks already in this file. Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1:** For: real user bug with DMI strings and an acpidump;
-`_WOV` returns 1 and `AcpDmicConnected` is absent, so the DMI table is
-the enabling path in `v7.3.6`; strings match the report; identical to
-quirks already shipped in this driver; maintainer applied it; tiny and
-machine-specific.
-
-Against: no runtime Tested-by from the reporter, and the failure is a
-missing mic rather than a crash. The draft bugzilla patch used the board
-name in the product field; the committed patch uses the product name the
-reporter gave.
-
-Unresolved: none that affect the verdict. The acpidump return value of
-`_WOV` was checked directly.
-
-**Step 9.2:**
-1. Obviously correct and tested? PASS. Table entry matches reported DMI;
-   maintainer applied it; acpidump confirms the probe reaches the table.
-   No separate runtime Tested-by.
-2. Fixes a real bug that affects users? PASS. Bug 222239, internal DMIC
-   not created.
-3. Important issue? PASS as a hardware quirk for non-functional onboard
-   audio. Failure severity itself is MEDIUM.
-4. Small and contained? PASS. +7 lines, one file.
-5. No new features or APIs? PASS. Existing card, new match only.
-6. Can apply to this tree? PASS. Context is present in `v7.3.6` and the
-   dependency path does not need the `_WOV == 0` fallback.
-
-**Step 9.3:** Record: Hardware quirk / workaround for an existing
-driver. That category is stable material.
-
-**Step 9.4:** Backport it. Owners of this Nitro lose the internal
-digital mic on 7.3.6, the fix is the same seven-line DMI pattern this
-file already uses, and the ACPI tables show the quirk is sufficient on
-this baseline.
-
-Verification:
-- [Phase 1] Upstream `874d50f9be87`: subject, Closes bug 222239, SOBs
-  from Zhang Heng and Mark Brown; no Fixes/Reported-by/Tested-by
-- [Phase 2] Diff is +7 in `yc_acp_quirk_table`: `DMI_BOARD_VENDOR "RB"`
-  and `DMI_PRODUCT_NAME "Nitro AN515-46"`
-- [Phase 2] `dmi_matches()` in `drivers/firmware/dmi_scan.c` uses
-  `strstr` unless `exact_match` is set
-- [Phase 3] Driver introduced by `fa991481b8b22` (2021-10-18), ancestor
-  of `v7.3.6`; insertion context Swift SFA16-41 / 15NBC1011 present in
-  `v7.3.6`
-- [Phase 3] `c1418abd81f5a` / upstream `cadc502ad7ec` (`_WOV == 0`
-  fallback) is not an ancestor of `v7.3.6`
-- [Phase 4] `b4 dig -c 874d50f9be87`: single v1; `b4 dig -w`: Brown,
-  linux-sound, linux-kernel; mbox contains only the patch and Brown's
-  for-7.4 apply
-- [Phase 4] Bugzilla 222239: reporter on 7.2.15, DMI strings as cited,
-  Zhang confirmed from acpidump; attachment 311416 used product name
-  `Jimny_RBH`; committed patch uses `Nitro AN515-46`
-- [Phase 5] `acp6x_probe()` calls `dmi_first_match(yc_acp_quirk_table)`;
-  `snd_acp6x_probe()` accepts PCI rev 0x60 and registers `acp_yc_mach`
-- [Phase 5] `v7.3.6` probe returns `-ENODEV` only when `_WOV` evaluates
-  successfully and is 0; otherwise it reaches the DMI table
-- [Phase 5] acpidump from attachment 311420, `iasl -d ssdt5.dat`: `_WOV`
-  returns `\F5WV`; `Name (F5WV, 0x01)`; `F5WV` occurs only in
-  `ssdt5.dat`; no `AcpDmicConnected` in any extracted table
-- [Phase 6] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`; Makefile
-  VERSION/PATCHLEVEL/SUBLEVEL = 7.3.6; quirk ancestor check against
-  `v7.3.6` failed; `git grep Nitro AN515-46 v7.3.6` found nothing
-- [Phase 6] `v7.3.6` already has `RB` / `Nitro ANV15-41` and `RB` /
-  `Nitro AN17-41`
-- [Phase 7] `CONFIG_SND_SOC_AMD_YC_MACH` depends on `SND_SOC_AMD_ACP6x
-  && ACPI`
-- [Phase 8] Failure mode is a missing DMIC card on one laptop model,
-  triggered at probe
+**9.4 Record:** Backport the candidate as submitted to **v7.3.6**.
 
 **YES**
 
- sound/soc/amd/yc/acp6x-mach.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ Documentation/filesystems/squashfs.rst | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
-index 5325ecd0515db..2d5772370aaa2 100644
---- a/sound/soc/amd/yc/acp6x-mach.c
-+++ b/sound/soc/amd/yc/acp6x-mach.c
-@@ -682,6 +682,13 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
- 			DMI_MATCH(DMI_PRODUCT_NAME, "Swift SFA16-41"),
- 		}
- 	},
-+	{
-+		.driver_data = &acp6x_card,
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "RB"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "Nitro AN515-46"),
-+		}
-+	},
- 	{
- 		.driver_data = &acp6x_card,
- 		.matches = {
+diff --git a/Documentation/filesystems/squashfs.rst b/Documentation/filesystems/squashfs.rst
+index 45653b3228f97..d6397961d16ba 100644
+--- a/Documentation/filesystems/squashfs.rst
++++ b/Documentation/filesystems/squashfs.rst
+@@ -177,9 +177,9 @@ or if the compressed block was larger than the uncompressed block.
+ 
+ Inodes are packed into the metadata blocks, and are not aligned to block
+ boundaries, therefore inodes overlap compressed blocks.  Inodes are identified
+-by a 48-bit number which encodes the location of the compressed metadata block
+-containing the inode, and the byte offset into that block where the inode is
+-placed (<block, offset>).
++by a 64-bit number: the upper 48 bits encode the location of the compressed
++metadata block containing the inode, and the lower 16 bits give the byte offset
++into that block where the inode is placed (<block, offset>).
+ 
+ To maximise compression there are different inodes for each file type
+ (regular file, directory, device, etc.), the inode contents and length
 -- 
 2.53.0
 
