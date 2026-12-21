@@ -1,59 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873849;
-	b=oU2y5cK8W6X94sLWXasKETXdw3XmCqnOdHtzKqbr55RCugZ8aOMK1i5BWus2ihhZoiay
-	 9PjnzT/U22DUJaDHp8aW9SZbuzRMoLHP0R4V8sTG4NYrEtYJJc/8/hnBj/21ZFw7KoNr+
-	 W7z3Xuomz748Q2WcCBTldglRKq+FcI6C7P9qWpXMbna9ejCqd28Dej4eH+ZFKAjDFNJ35
-	 s4o5Td2biTgQmCzZ4reK53jR1UO5E7x/KH45Pe8XHbayzh6mrTQu9kk7QbtWuqSr4P/xv
-	 FOWBjyDfbtAeRQGCejG0Aixcwcg6iBrKSBC5mMRkHlyMOoJB5TZg5R0i1jUBZDyJKxA==
+	t=1797873850;
+	b=R5Zx3IIQqL9TELjJXH1clyNZdaEOMQe27su6HETPS2lCdR7oMm2fQWsDnF4ZdUDGhTF5
+	 xm9FI/2rV01ATnOm9dq2LEOKbVhcGJ+IPiMusO69K9PCaF2Z6T5O3QFhhqYvEb1+xIcSA
+	 HA6FjZBYTxeHMs/MSGhAr+lS9EDHO+otTPN+UREA0+YRkqEhorEnO+uNBXM5xP81WlX/a
+	 oEDq0U6nwQeHDqv04QREnaa3KFUSh6C9GSNddtnuwSUFme1vdwozSO+20xhde21zHwxsw
+	 kYirKV7ZRFOnQukH8x2mpXaZy0agMwnJYXq0uf2BRiKpZ5NJpmioYhBiBkJfzjTeDWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873849;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873850;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=vfQPUrCxutlpgASxoAyK2c7mjP1db4ncWcBxNfPG7FE=;
-	b=I1/+qM+DG0Cb3n0fSdoMZ+q4LpEWt8yhrW74CCN3BM9R/sRoyJXTxNhiP39tT+Z/2Ban
-	 QMJUoQZp/9j8G2MR/UO1Mduqqg8MkEhRbIR4/vqufPFpOH6lXKtmYT5AUJJvPfuP7Ge9q
-	 1ZwwP8iZqo2m32WMFVGAysDiQwaVYnnflOKysgZH7IGbiIamdj1RueEH3inymP8o6DCVP
-	 vRIlzlDyXrZXUBNjyNjHxvFYhvpTpwrHXSkChghv7d2/uEPK/T1/XNo2u0HRjBDpOkX6R
-	 O5cbPjphPO02j7MeXDOn1Mv6KfZRiWvl+Juxj6a3mMuizCEqcFJZMR5jGYdOrVhjByw==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=W5xFN+iL11cGacORWcjdQ21KQ54e5PKYy65c+H76h6I=;
+	b=1pZbcyDxT1rtPUYHM8KfqkKxkcYnNYGt7WDAG6mE+QF8pdn451TnFQG0LvIoNfzWEYuM
+	 AOdBW0ZSWAXMXONnBxNFlB0WchTaSJJ9YYlxfhT8eGp6cJ6BL9HEv+kr6rYOAVKLRIt0r
+	 19TP7rMd1qHLp3FRTIuJApJ5ldEOSD1oeKODy4F/ZgdqNdr2Vapdyr4iNFWGVuXOFMrpk
+	 jOdpN6BVtwJrpqtYK/zNdmz2bcjcQ6nrDRr4N1YxY8GF1gSFS/dLRDxCugbKmu8gJkpCa
+	 cWXFkDUuG/Tu4vkRFr8n3Uf51r4NFXli3phecUp35zauuOej75R7hAMVp5jeP/LVIcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LPDhIqFd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErLPRZeT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D6F66085561;
-	Mon, 21 Dec 2026 17:24:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94DC26085577;
+	Mon, 21 Dec 2026 17:24:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LPDhIqFd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8902E1F000DB;
-	Mon, 21 Dec 2026 17:24:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErLPRZeT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FCA61F000DC;
+	Mon, 21 Dec 2026 17:24:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873848;
-	bh=vfQPUrCxutlpgASxoAyK2c7mjP1db4ncWcBxNfPG7FE=;
+	s=k20260515; t=1797873850;
+	bh=W5xFN+iL11cGacORWcjdQ21KQ54e5PKYy65c+H76h6I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LPDhIqFdZm6J90iTi9kwovG3tgJJ4+9J450L+NFTYtT1Sp0YqWrPjTIfeIjVvgyJP
-	 thuDNHW5v2u3YA+0VO4vfSmMg1JEkSnmbtdadQ57QmeGxLTTB3aORFFkhKd071s8b3
-	 pANuh11rzdc+h+EnLcD7oMiakybKkCPaFydqtZZ5C0UCEjteEoQQ6NQhOMRYCnye4l
-	 0pkFCmlpaMzolIW1FqKSWMalM+RG3ON8yQSyxZcFLHA2Q+9LmqbCFEyeDjm8yRGqxx
-	 Tk9pMo+rjH+biTwfHtWsHxwdcgzLbctqUaLLF2fHGaWdYi3yCqBEg823FmBXxnBIdp
-	 hcKW5qMHoPSOA==
+	b=ErLPRZeT49/9He6Yv71zfPCVb+5HYmLvjh0hKeJvw9aHREWJdl3ON82hI9pMaDklS
+	 +gZApyG8bxKWxnEJJm9YWrlDfQ363nd4yV0bzsK6kodKT6jjA2FRzLBBwMwBr7ZN13
+	 JYFNwrGEjO+a80lJTLUTAqXq0kIzhN+k9vfvnM87tJ0lcEk9kCYQPKql2GhNCn9P3A
+	 xh0RJ/MyGQPrvAZ/cyPWIDUkK7BNQFxOV0GtS8MqMeWSdzM4v+Y0o3EkAr6WTXQg+s
+	 kWBhs+ZMiA/1w0MsDZXtt+fThjKHoSEmH0+0QpIDC2Xj9QUZwxHNHPgh9iKIyTptYZ
+	 mPYHGPNN1C/aA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
+Cc: =?UTF-8?q?Asbj=C3=B8rn=20Sloth=20T=C3=B8nnesen?= <ast@fiberby.net>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Hangbin Liu <liuhangbin@kylinos.cn>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	tglx@linutronix.de,
-	mingo@redhat.com,
-	bp@alien8.de,
-	x86@kernel.org,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] x86/mm: Fix void/int conditional in pgd_clear()
-Date: Mon, 21 Dec 2026 11:54:31 -0500
-Message-ID: <20261221171316.1184659-356-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] netlink: specs: ethtool: re-align module-fw-flash-status
+Date: Mon, 21 Dec 2026 11:54:32 -0500
+Message-ID: <20261221171316.1184659-357-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,306 +68,240 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+From: Asbjørn Sloth Tønnesen <ast@fiberby.net>
 
-[ Upstream commit 4f8c177caac8ecdedeb95caa673214fc3f6a75cb ]
+[ Upstream commit a9a98457342a8a353671bf09dee4bc226d84f209 ]
 
-sparse building mm/ reports an error for every pgd_clear() caller:
+Correct the values for enum ethtool_module_fw_flash_status:
 
-  mm/pgtable-generic.c:30:9: error: incompatible types in conditional expression (different base types):
-  mm/pgtable-generic.c:30:9:    void
-  mm/pgtable-generic.c:30:9:    int
+- ETHTOOL_MODULE_FW_FLASH_STATUS_STARTED is 1, not 0.
+- ETHTOOL_MODULE_FW_FLASH_STATUS_IN_PROGRESS is 2, not 1.
+- ETHTOOL_MODULE_FW_FLASH_STATUS_COMPLETED is 3, not 2.
+- ETHTOOL_MODULE_FW_FLASH_STATUS_ERROR is 4, not 3.
 
-pgtable_l5_enabled() ? native_pgd_clear(pgd) : 0 mixes a void function
-call with an int constant. C11 6.5.15 requires the second and third
-operands of a conditional expression to both have arithmetic type, both
-have the same structure or union type, both have void type, or to be
-compatible pointer types. void and int are none of those, so this is a
-type error, not just a style issue. GCC accepts it as an extension, and
-the result type is void, so there is no runtime effect today.
+Re-align the YNL spec by explicitly setting the first value to 1.
 
-The macro only exists when the p4d level is not folded, that is, when
-CONFIG_PGTABLE_LEVELS > 4; with a folded p4d, asm-generic/pgtable-nop4d.h
-defines pgd_clear() as a no-op.
-
-All callers use pgd_clear() as a statement (mm/memory.c and friends), so
-use the do { } while (0) form, matching the paravirt definition in
-asm/paravirt.h.
-
-Found by running sparse 0.6.5-rc1 over mm/. No functional change.
-
-Signed-off-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Signed-off-by: Dave Hansen <dave.hansen@linux.intel.com>
-Link: https://patch.msgid.link/20260923212731.19599-1-azpijr@gmail.com
+CC: Andrew Lunn <andrew@lunn.ch>
+CC: Oleksij Rempel <o.rempel@pengutronix.de>
+Reviewed-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Asbjørn Sloth Tønnesen <ast@fiberby.net>
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Link: https://patch.msgid.link/20260925213918.204767-7-ast@fiberby.net
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `4f8c177caac8e` to the checked-out Linux 7.3.6 tree.** I
-reproduced a build failure on the actual `mm/pgtable-generic.o` target
-when sparse errors are fatal. The patch fixes that failure, applies
-cleanly, and produces a byte-identical GCC object.
+# Backport analysis: "netlink: specs: ethtool: re-align module-fw-flash-
+status" for 7.3.6
 
-| Local test on Linux 7.3.6 | Before patch | After patch |
-|---|---|---|
-| GCC build of `mm/pgtable-generic.o` | Passed | Passed, identical
-object |
-| `make C=2 mm/pgtable-generic.o` | Printed the `void`/`int` error,
-exited 0 | Clean, exited 0 |
-| `make C=2 CF=-Wsparse-error mm/pgtable-generic.o` | Failed, `make`
-exited 2 | Passed, exited 0 |
+My verdict for this tree (v7.3.6) is YES. The patch changes only the YNL
+spec file, so the kernel binary does not change at all. It fixes a bug I
+reproduced here: in-tree YNL tooling gives the wrong name for every
+module firmware flash status, and the Python tool fails on an actual
+error status. The patch adds one line and applies cleanly.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-- **1.1 Record:** Subsystem `x86/mm`, action **Fix**. The patch corrects
-  the operand types in the native `pgd_clear()` macro.
-- **1.2 Record:** `Signed-off-by: Jose A. Perez de Azpillaga
-  <azpijr@gmail.com>`, `Signed-off-by: Dave Hansen
-  <dave.hansen@linux.intel.com>`, and `Link:` to the [original submissio
-  n](https://patch.msgid.link/20260923212731.19599-1-azpijr@gmail.com).
-  These are the complete trailers.
-- **1.3 Record:** The author reported sparse 0.6.5-rc1 diagnosing
-  `mm/pgtable-generic.c:30:9`. One arm of `?:` calls a function
-  returning `void`; the other is the integer `0`. The message identifies
-  the unfolded-P4D configuration and gives no affected release number or
-  runtime failure.
-- **1.4 Record:** This is an explicit type-correctness fix. The reported
-  symptom and the locally reproduced symptom match.
+- **1.1 Subject.** Subsystem `netlink: specs: ethtool:`. The verb is
+  "re-align", which means a correction. Intent: make the spec's enum
+  values match the uapi header.
+- **1.2 Tags.** Reviewed-by from Jakub Kicinski (netdev maintainer) and
+  Hangbin Liu. Signed-off-by from the author (Asbjørn Sloth Tønnesen)
+  and Paolo Abeni (netdev maintainer, who applied it). Andrew Lunn and
+  Oleksij Rempel are on CC. There is a Link: to the v2 submission. There
+  is no Reported-by, Tested-by, Fixes: or Cc: stable.
+- **1.3 Body.** The spec numbers `module-fw-flash-status` from 0
+  (started=0 … error=3). The uapi header numbers it from 1 (STARTED=1 …
+  ERROR=4). The patch sets `value: 1` on the first entry.
+- **1.4 Hidden fix?** No, it is an open correction. Anything that
+  decodes using the spec is off by one.
 
-### Phase 2 — Diff
+## Phase 2: Diff
 
-- **2.1 Record:** One file, one hunk, five lines added and one removed.
-  The only changed definition is `pgd_clear()` in [the x86 page-table
-  header](/home/sasha/linux-cve/arch/x86/include/asm/pgtable.h:69).
-- **2.2 Record:** Previously the conditional called `native_pgd_clear()`
-  when five-level paging was active and evaluated `0` otherwise. The
-  replacement uses `do { if (...) native_pgd_clear(pgdp); } while (0)`.
-  Both forms evaluate the pointer argument only on the active branch.
-- **2.3 Record:** This is a C conditional-expression type error. A
-  statement-form `if` expresses the operation without combining
-  incompatible operands.
-- **2.4 Record:** Regression risk is very low. The predicate and clear
-  operation are preserved, every relevant caller uses statement syntax,
-  and GCC generated identical objects for the tested caller.
+- **2.1** One file, `Documentation/netlink/specs/ethtool.yaml`, +1/-0,
+  in the `module-fw-flash-status` definition.
+- **2.2** Before: the entries take implicit values 0..3. After: they are
+  1..4, the same as `include/uapi/linux/ethtool.h:1089-1092`.
+- **2.3** This is a logic/value fix (off by one). It falls in the
+  documentation exception: a machine-readable spec that was wrong.
+- **2.4** It is plainly correct when compared with the uapi enum. The
+  kernel binary does not change, so it has no runtime risk.
 
-### Phase 3 — Git history
+## Phase 3: Git history
 
-- **3.1 Record:** Blame attributes the current line to `ed7588d5dc6f5`,
-  which changed the spelling of `pgtable_l5_enabled()`. Following blame
-  through its parent found the actual introduction in `98219dda2ab56`,
-  *x86/mm: Fold p4d page table layer at runtime*. Its diff first adds `:
-  0`. Release ancestry places it after v4.16 and in v4.17-rc1. It is an
-  ancestor of local `HEAD`.
-- **3.2 Record:** The candidate has no `Fixes:` trailer to follow. The
-  introducing commit was independently verified from the diff and
-  ancestry.
-- **3.3 Record:** The last 20 local header changes include THP, PTE-
-  accessor, and `ptdesc` work. The only difference between the candidate
-  parent’s header and the local header is in `pmd_modify()`, outside the
-  candidate hunk.
-- **3.4 Record:** The bounded x86 author-history search found this
-  candidate as Jose A. Perez de Azpillaga’s only matching change since
-  January 2025 through the upstream reference searched. Dave Hansen
-  committed it and is listed as an x86 and x86 MM maintainer.
-  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:29613)
-- **3.5 Record:** The patch is standalone. Both the predicate and native
-  helper exist locally, and the change introduces no dependency.
+- **3.1** `git blame` shows the uapi enum (`STARTED = 1`) came from
+  46fb3ba95b93d1 (Danielle Ratson, v6.11 cycle). The spec entries came
+  from 0187e602c03c87 ("ynl: add missing pieces to ethtool spec…", v6.14
+  cycle), which left out `value: 1`. The mismatch has existed since
+  v6.14 and is present in this tree.
+- **3.2** No Fixes: tag. The bug was introduced by 0187e602c03c8, which
+  is in this tree.
+- **3.3** In mainline this is a9a98457342a8, patch 6 of a 9-patch v2
+  series (merge 62d7b9186cad0, "netlink: specs: enum alignment fixes").
+  Its siblings fix other enums in other specs, plus `c33-pse-ext-state`
+  in the same file. They are independent, and none is needed for this
+  patch.
+- **3.4** The author regularly contributes YNL/spec work. Netdev
+  maintainers reviewed and applied the patch.
+- **3.5** No dependencies.
 
-### Phase 4 — Mailing list
+## Phase 4: Mailing list
 
-- **4.1 Record:** `b4 dig` matched the submission by exact patch ID. `b4
-  dig -a` printed a duplicate v1 result. Reading the thread and
-  searching the subject resolved that duplication to one `[PATCH]`
-  submission and one tip-bot application notice. I found no later
-  revision, objection, or reviewer nomination in that record. [Original
-  thread](https://lore.kernel.org/all/20260923212731.19599-1-
-  azpijr@gmail.com/)
-- **4.2 Record:** `b4 dig -w` confirmed recipients included Dave Hansen,
-  Thomas Gleixner, Ingo Molnar, Borislav Petkov, `x86@kernel.org`,
-  Andrew Morton, and LKML. Hansen’s sign-off and committer identity are
-  verified. The thread contains no separate `Reviewed-by` or `Tested-by`
-  reply. [Application notice](https://lore.kernel.org/all/179027786597.2
-  819794.11702575723414712469.tip-bot2@tip-bot2/)
-- **4.3 Record:** The submission is the author’s first-hand sparse
-  report. Searching the diagnostic found the submission and bot notice.
-  The number of other affected users is unverified.
-- **4.4 Record:** The original was a single, unnumbered patch. The
-  author and subject searches found no companion patch needed for the
-  fix.
-- **4.5 Record:** Stable-list searches for the subject and diagnostic
-  found no matching discussion. The verdict rests on the local build
-  results.
+- **4.1** `b4 dig -a` found v1 as "[PATCH net-next 07/10]" (2026-09-11)
+  and v2 as "[PATCH net-next v2 6/9]" (2026-09-25, the version applied).
+  Jakub reviewed the whole series on v1 and his only request was to drop
+  the netkit patch. Hangbin Liu reviewed v2. No NAKs or concerns.
+- **4.2** The netdev maintainers and the relevant ethtool people were
+  included.
+- **4.3** No bug report. The author found the problem by auditing the
+  spec against uapi.
+- **4.4** The series patches are independent.
+- **4.5** There was no stable discussion. The series went to net-next,
+  not net, so the maintainers did not treat it as urgent.
 
-### Phase 5 — Code semantics
+## Phase 5: Impact
 
-- **5.1 Record:** `pgd_clear()` is the only modified macro. No function
-  body changes.
-- **5.2 Record:** The x86 and generic MM sources contain statement uses
-  in `pgd_clear_bad()`, `free_p4d_range()`, `pgd_clear_tests()`,
-  `pgd_populate_tests()`, `destroy_args()`, `kasan_free_p4d()`,
-  `kasan_remove_zero_shadow()`, `clear_pgds()`, and `mop_up_one_pmd()`.
-  The last is used by preallocated-PMD cleanup, whose loop counts are
-  zero on the affected non-PAE configuration. [Reported
-  caller](/home/sasha/linux-cve/mm/pgtable-generic.c:30) · [Teardown
-  caller](/home/sasha/linux-cve/mm/memory.c:282)
-- **5.3 Record:** `native_pgd_clear()` returns `void` and calls
-  `native_set_pgd(pgd, native_make_pgd(0))`. The setter performs the
-  page-table write. [Native implementation](/home/sasha/linux-
-  cve/arch/x86/include/asm/pgtable_64.h:158)
-- **5.4 Record:** Ordinary process exit can reach the macro. On the last
-  `mm` reference, `mmput()` leads through `__mmput()`, `exit_mmap()`,
-  `free_pgtables()`, `free_pgd_range()`, and `free_p4d_range()`. The
-  verified failure occurs during source checking, before any process
-  executes that path. [Last-reference handling](/home/sasha/linux-
-  cve/kernel/fork.c:1212) · [Page-table teardown](/home/sasha/linux-
-  cve/mm/mmap.c:1327)
-- **5.5 Record:** The paravirtual `pgd_clear()` already uses a guarded
-  `do/while` statement. The compile-time folded implementation is an
-  empty `void` function. Nearby native `p4d_clear()`, `pud_clear()`, and
-  `pmd_clear()` definitions directly invoke their helpers. [Paravirtual
-  definition](/home/sasha/linux-cve/arch/x86/include/asm/paravirt.h:447)
-  · [Folded definition](/home/sasha/linux-cve/include/asm-
-  generic/pgtable-nop4d.h:24)
+- **5.1** No C functions change. The consumers are YNL's spec loader and
+  code generator.
+- **5.2 Kernel side.** `net/ethtool/module.c:513` sends the status with
+  `nla_put_u32(…, status)` using the uapi values 1..4. Only the
+  attribute IDs are in `ethtool_netlink_generated.h`; the enum values
+  are not. The kernel build does not use this enum from the spec.
+- **5.3 Python ynl.** `tools/net/ynl/pyynl/lib/ynl.py:918-926`,
+  `_get_enum_or_unknown()`, maps raw values through `entries_by_val`.
+  For a value it doesn't know, it raises `KeyError` unless `--process-
+  unknown` is given.
+- **5.4 C ynl.** `ynl_gen_c.py` `put_enum_to_str()` builds
+  `[entry.value] = "name"` from the spec. As a result,
+  `ethtool_module_fw_flash_status_str(COMPLETED=3)` returns "error", and
+  `ERROR=4` returns NULL.
+- **5.5 Reproduced here.** I loaded the 7.3.6 spec with `SpecFamily`. It
+  gives `{'started': 0, 'in-progress': 1, 'completed': 2, 'error': 3}`,
+  and kernel value 4 maps to None.
+  - Effect: `ynl --family ethtool` monitoring of a module firmware flash
+    shows a successful flash as "error".
+  - Without `--process-unknown`, a real error crashes the tool with
+    `KeyError`.
+- **5.6** The same kind of misalignment exists elsewhere (`c33-pse-ext-
+  state` and others in the series).
 
-### Phase 6 — Local applicability
+## Phase 6: This tree
 
-- **6.1 Record:** `HEAD` is exactly `v7.3.6`, commit `1a0388846138e`.
-  The offending expression is present at line 69. The tested x86-64
-  configuration has `CONFIG_PGTABLE_LEVELS=5` with `CONFIG_PARAVIRT_XXL`
-  disabled.
-- **6.2 Record:** `git apply --check` passed. The original patch also
-  applied to an isolated copy of the local header and passed the
-  targeted build without adjustment.
-- **6.3 Record:** The local header retains the original expression, the
-  path-limited history search found no equivalent fix, and the unpatched
-  target reproduced the diagnostic.
+- **6.1** v7.3.6. The spec has no `value:` on `started` (lines 41-58),
+  and the uapi header has `STARTED = 1`. The bug is present.
+- **6.2** `git apply --check` succeeds; the patch applies cleanly.
+- **6.3** The spec commits after v7.3 here are two devlink spec fixes,
+  one of them carrying Fixes:. That shows 7.3.y already takes spec-only
+  fixes. Nothing here already fixes this enum.
 
-### Phase 7 — Subsystem
+## Phase 7: Subsystem
 
-- **7.1 Record:** **CORE**, within x86 memory management. The macro
-  participates in address-space teardown. The diagnostic affects builds
-  selecting the native, unfolded definition.
-- **7.2 Record:** The latest 20 local `arch/x86/mm` commits show active
-  maintenance, including ASID allocation, page attributes, and page-
-  table freeing. Blame dates this particular expression to 2018.
+- **7.1** Networking/ethtool YNL spec and in-tree tooling. Peripheral:
+  it matters to YNL users who flash module firmware.
+- **7.2** The spec is actively maintained.
 
-### Phase 8 — Impact and risk
+## Phase 8: Risk and benefit
 
-- **8.1 Record:** The affected population is developers and build
-  systems checking the relevant x86 configuration with sparse.
-- **8.2 Record:** Checking a translation unit containing the expanded
-  macro triggers the diagnostic regardless of the build host’s runtime
-  paging mode. With `CF=-Wsparse-error`, that diagnostic stops the
-  tested Kbuild target. An unprivileged process can reach ordinary page-
-  table teardown, but the build diagnostic has no userspace runtime
-  trigger.
-- **8.3 Record:** **MEDIUM for strict sparse builds.** The target fails
-  deterministically. Default sparse checking reports the error and exits
-  successfully. No kernel crash, corruption, or security impact was
-  established.
-- **8.4 Record:** The benefit is narrow and demonstrated. The change
-  restores the strict checker build at very low regression risk. The
-  full 11,416-byte GCC object for `mm/pgtable-generic.c` matched before
-  and after.
+- **8.1 Who is affected.** Users of the in-tree YNL tools (Python CLI or
+  C library built from this tree) who watch ethtool module firmware
+  flash notifications.
+- **8.2 Trigger.** Every flash notification is decoded wrong. Flashing
+  needs CAP_NET_ADMIN.
+- **8.3 Severity.** Low to medium: a userspace tool shows the wrong
+  status, and an exception on the error status. No kernel crash or data
+  corruption.
+- **8.4 Benefit and risk.** The benefit is small but real: correct
+  status decoding. The risk is essentially none: one YAML line, no
+  kernel object changes, and the new values are the ones the kernel
+  actually sends.
 
-### Phase 9 — Stable decision
+## Phase 9: Synthesis
 
-- **9.1 Record:** Evidence for backporting is the reproduced strict-
-  build failure, clean application, independent before-and-after test,
-  statement-only callers, and identical generated object. The limiting
-  factor is that ordinary GCC compilation already succeeds. Broader
-  deployment impact is unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows. The
-  local rules explicitly include build errors. [Stable kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:10)
+**For backporting:**
+- The bug is real and I reproduced it in this tree.
+- The fix is obviously correct when checked against the uapi header.
+- It is one line, applies cleanly, and does not change kernel runtime
+  behaviour.
+- The netdev maintainer reviewed it.
+- Spec-only fixes already go into 7.3.y.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Before-and-after Kbuild and
-sparse tests |
-| Fixes a real bug affecting users | PASS | Reproduced error in a
-documented kernel checking workflow |
-| Important issue | PASS | Strict sparse checking stops the build target
-|
-| Small and contained | PASS | One macro, +5/−1 |
-| No new feature or API | PASS | Existing statement callers and clear
-semantics preserved |
-| Applies to the local tree | PASS | Dry-run, actual application, and
-targeted build succeeded |
+**Against:**
+- It affects only userspace tooling, not the kernel.
+- It has no Fixes: tag and went through net-next, so the maintainers saw
+  it as low priority.
 
-- **9.3 Record:** The **build-fix exception** applies. Kbuild documents
-  both `C=2` and `CF` for running and configuring sparse. [Kernel sparse
-  documentation](/home/sasha/linux-cve/Documentation/dev-
-  tools/sparse.rst:74)
-- **9.4 Record:** The demonstrated build benefit and low regression risk
-  justify backporting this commit to Linux 7.3.6.
+**Stable rules checklist:**
+1. Correct: PASS (matches the uapi enum; reviewed by the maintainer).
+2. Real bug: PASS (wrong YNL decoding, reproduced).
+3. Important: borderline FAIL (wrong tool output and a Python exception,
+   not a kernel crash), but covered by the documentation/spec exception.
+4. Small: PASS (+1 line).
+5. No new features: PASS.
+6. Applies: PASS (clean).
 
-### Verification
+**Exception category:** documentation fix (machine-readable spec) with
+no runtime risk.
 
-| Phase | Verification performed and result |
-|---|---|
-| 1 | Located the non-merge commit by path and subject. `git show`
-confirmed the message, authorship, diagnostic, and complete trailers. |
-| 2 | Inspected `git show --numstat --patch`, the macro guards, and the
-native helper. Confirmed one hunk and the same conditional clear
-operation. |
-| 3 | Used line-limited blame, parent diffs, path-limited history and
-author searches, release-boundary ancestry checks, and `MAINTAINERS`.
-Distinguished the introducing commit from the later spelling change. |
-| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Direct browser fetches failed, so
-I retrieved the lore thread mbox and archive search responses directly.
-The stable subject search returned “No results found.” |
-| 5 | Semcode was unavailable. `git grep`, `rg`, and function-body
-inspection verified the callers, callees, folded alternatives, and last-
-reference teardown chain. |
-| 6 | Checked the exact Git tag, Makefile version, configuration, local
-source, candidate-parent diff, and clean application. The reviewed files
-matched `HEAD` after testing. |
-| 7 | Read the local x86 maintainer entries and the last 20 path-limited
-`arch/x86/mm` commits. |
-| 8 | Ran GCC, default sparse, and strict sparse directly and through
-the actual Kbuild target. Used Debian’s checksum-verified `0.6.5~rc1-2`
-sparse package. A separate minimal GCC/Clang test also diagnosed the
-mixed operands under `-Wpedantic -Werror`. |
-| 9 | Checked the results against the local stable rules. Testing
-covered the affected translation unit. A full kernel build, boot test,
-and distribution adoption of strict sparse checking were unverified. |
+**Decision:** The importance is low, but the bug is real and present in
+this tree. The patch carries no risk to the kernel, and spec corrections
+are already accepted into 7.3.y. Benefit outweighs risk.
 
-The sandbox and the first scratch patch attempt encountered exhausted
-`/tmp` inodes. The comparison was rerun successfully using workspace
-temporary storage. All commands finished and the temporary build
-directories were removed.
+## Verification
+
+- [Phase 1] Read a9a98457342a8 (found via `git log an/linus-next --grep
+  -- ethtool.yaml`). Tags are as listed above, with no Fixes:, Cc:
+  stable or Reported-by.
+- [Phase 2] `git show --stat`: 1 file, +1 line.
+- [Phase 3] `git blame` of uapi `ethtool.h:1089`: 46fb3ba95b93d1. `git
+  blame` of spec lines 44-49: 0187e602c03c87. `git describe --contains
+  0187e602c03c87`: acpi-6.14-rc1-2, so the 6.14 cycle.
+- [Phase 3] `git log 62d7b9186cad0^1..62d7b9186cad0^2`: 9 independent
+  series patches, none carrying Fixes:.
+- [Phase 4] `b4 dig -c a9a98457342a8 -a`: v1 (2026-09-11) and v2
+  (2026-09-25), v2 applied. Read the v1 cover letter and Jakub's reply:
+  Reviewed-by, no concerns, no stable mention.
+- [Phase 5] `net/ethtool/module.c:513/538-564`: the kernel sends uapi
+  values 1..4. `ethtool_netlink_generated.h` has only the attribute IDs,
+  not the enum values.
+- [Phase 5] Loaded the 7.3.6 spec with
+  `tools/net/ynl/pyynl/lib/nlspec.SpecFamily`: values 0..3, and 4 maps
+  to None. `ynl.py:918-926`: unknown values raise `KeyError` without
+  `process_unknown`.
+- [Phase 5] Read `ynl_gen_c.py:2031-2084`: the C strmap is indexed by
+  spec values, so the generated `_str()` helpers return wrong names or
+  NULL.
+- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check` on the
+  patch: clean. `git log v7.3..HEAD -- Documentation/netlink/specs/`:
+  two devlink spec fixes (496a3e469fe0f with Fixes:, d9a8d1dc40a65 as a
+  Stable-dep-of).
+- UNVERIFIED: how many distributions ship the YNL tools or specs built
+  from stable kernel sources.
 
 **YES**
 
- arch/x86/include/asm/pgtable.h | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ Documentation/netlink/specs/ethtool.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/x86/include/asm/pgtable.h b/arch/x86/include/asm/pgtable.h
-index d551120a7c889..c79554dac5f75 100644
---- a/arch/x86/include/asm/pgtable.h
-+++ b/arch/x86/include/asm/pgtable.h
-@@ -66,7 +66,11 @@ extern pmdval_t early_pmd_flags;
- 
- #ifndef __PAGETABLE_P4D_FOLDED
- #define set_pgd(pgdp, pgd)		native_set_pgd(pgdp, pgd)
--#define pgd_clear(pgd)			(pgtable_l5_enabled() ? native_pgd_clear(pgd) : 0)
-+#define pgd_clear(pgdp)			\
-+do {					\
-+	if (pgtable_l5_enabled())	\
-+		native_pgd_clear(pgdp);	\
-+} while (0)
- #endif
- 
- #ifndef set_p4d
+diff --git a/Documentation/netlink/specs/ethtool.yaml b/Documentation/netlink/specs/ethtool.yaml
+index 5dd4d1b5d94bb..ba34d853a5f5c 100644
+--- a/Documentation/netlink/specs/ethtool.yaml
++++ b/Documentation/netlink/specs/ethtool.yaml
+@@ -47,6 +47,7 @@ definitions:
+       -
+         name: started
+         doc: The firmware flashing process has started.
++        value: 1
+       -
+         name: in-progress
+         doc: The firmware flashing process is in progress.
 -- 
 2.53.0
 
