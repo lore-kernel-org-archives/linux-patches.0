@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869648;
-	b=ca1TtDD9WDQ192/5lZTzyhTTeiZAG3ylMAxLxcHfEf+nlhcjyrTDfy03CW8h0lSZPX1K
-	 7XmpJkmitYWM951odlMy+zzADoevtpQvbK03GB7zjVAzPDMKtIQwID5SDXSXtM0OJOUSR
-	 n8ifmYvzYNMi9Hv0YUPACV52KsYGt5aeJgTV0puVxFTckf+ionujHWrV5qU7Qv0xnUXgt
-	 LE2ReQ1Xj09mU+fdmI/lVJk6FYSCQ+vulqT9Paiqs1e958Yu/01Srasv+ESBmrUka1oFb
-	 lVwdagKLccuO3AhXYW7+uNTq5ndF4D1EDRo7RXlbfUvUN9xSrvJD9v/4hxXqxYGuVuw==
+	t=1797869650;
+	b=TNR+xsccYtUDJTKrI5zn7aLU9NQlBUhUlYozkRmZj0lgx+7LFbMZjTkgr7uBeCEKvFCW
+	 LEtfSG6wBTQry5Iz95+LadyB5hpNW7LYvpfd60MvstMD1vW5hEQSmKRRcX/5ftW+3Uv9q
+	 VAPPijwVhio3RzB7aU1XaeEDXsaQed7aJN6kT3jnirMgt1qUFAH9Rn7eGh9ec7uy9z8vS
+	 Ijq8qRUxzQYm4PATS/MhpQ4WiyxC8XZrpUO28uYX1K21+1yFNJWpR3Yi9rFMt0r05Hxza
+	 GYsujWF24dXHBKvpiof2cPih35EKjaNdRH7G27qbBQloXmq5RtMaqndCII05gl9sjkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869648;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869650;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wyRETYME2aZzn75DypVuB43h1LYK2QYVSNvhXyop9Dk=;
-	b=ptXAhInEURD+sVKoquhMIQtQxpdTYYTgi19UQsOg1kvsGzPML1VX3CMPl66VJ12l/1Vi
-	 kSr1/tvvwoHOoD7idm8dFmXdA/9laPM16Kt2LVzjpd/LI/EgSNJlNB/Vid32Bj4sLsq/g
-	 BmQUVU20xHRSV6M+5a4L8OAEY/1WKtoOAVmXspHsY8ACm74MRwr5zxi4U1n1mnzb5uPEx
-	 Lobsx6H9P5XV6Z/3FvzU2aLAPlDQpDoP6xaYJD8AxDO/1r4mFXdnniBerGkHevAPf4jpm
-	 OdumLBWhdBZvacX8nA/Ne4yMhtmPwWXt86nxtVDkuFeuetytJfRbeoIBcVg6E7s7OGw==
+	bh=4sJj0v8uZiVdBPakcykUxvQ1iastXJI7rjnAzPyF35g=;
+	b=drkWqxa/6GHT9e/Y0+tVkqngwTevf61g5VGvVNUxPVJvqaN06Uw+oZPBoDLfu6Ft5+OY
+	 Ie/BJPXS+Q2iS1+jolTf5GzTFFSo7fdA8Hi33Nd97CPn6YfDviCcobY58+OmjZCnaWd8R
+	 VIiqIYqreu+jvj2L3r6iRS3iIfQN5ug7aSxtjt8k3ZpDcIHyiconYpwzA192EWsQNiZYK
+	 uXOMQZdZ5bHpCsmdiEXrxKX8rT/sK9feYzI3w4cGNFhEVhmHRFBi6kXt626ScHTjwY0UI
+	 gAO3ZVjy0pv5NYeenrl6OaHNXsvIcBBqdb+YoUtQyLKVvwMCgvzohtQgOVv0fvl59ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RaWC4STG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o1jKoBN3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 079BC606A31A;
-	Mon, 21 Dec 2026 16:14:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 844EA606A31A;
+	Mon, 21 Dec 2026 16:14:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RaWC4STG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69C831F000D9;
-	Mon, 21 Dec 2026 16:14:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o1jKoBN3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E46F51F000D9;
+	Mon, 21 Dec 2026 16:14:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869647;
-	bh=wyRETYME2aZzn75DypVuB43h1LYK2QYVSNvhXyop9Dk=;
+	s=korg; t=1797869650;
+	bh=4sJj0v8uZiVdBPakcykUxvQ1iastXJI7rjnAzPyF35g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RaWC4STGmRZHhFjHm2caJbWcNCZKFUZAp42/GJTIHDEGxtobcRz380mbO0Al4C+/d
-	 F93TtH+cpi1ZnbYxdJ+UurlHLziIJmTKTbqLdM4ZLXlZqzXIqCbLUrXOh4wNcOBiRZ
-	 9XIQmjKKi35QFG5/1Othd39Y6vp7tNFiAYkKeXXY=
+	b=o1jKoBN3Hb3OeE3aCrvSny64s/3TUZ1pVDW/Il+M+61lt7BdupTNjj/1qgRHt+N+F
+	 p9hqhjLqyKM7zXH0Ui2yJo3eZzPw7+Z6wOyXi/TkkYmlCtJqandR+DcesjkjeB4hKb
+	 58sNx6s0NKx+vpsxZbkyMBSNWj5FISR+mQhwkipg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>,
-	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
-	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
-	Srinivas Kandagatla <srini@kernel.org>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Christoph Berliner <caberliner@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 118/336] misc: fastrpc: make put_work scheduling lock-free
-Date: Mon, 21 Dec 2026 16:50:59 +0100
-Message-ID: <20261221155106.078831686@linuxfoundation.org>
+Subject: [PATCH 6.18 119/336] drm/amdgpu/gfx9: deactivate the KIQ before MODE2 on APUs
+Date: Mon, 21 Dec 2026 16:51:00 +0100
+Message-ID: <20261221155106.102083687@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -70,88 +68,94 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
+From: Christoph Berliner <caberliner@gmail.com>
 
-[ Upstream commit d2aa638ce2187b0bf32a7027316b3c1701885d53 ]
+[ Upstream commit 6aa8bc0cd6f3d51df869ddb5201c062f6471f4c2 ]
 
-fastrpc_context_schedule_put_work() guards the once-only schedule_work()
-with fl->lock. That helper is called from fastrpc_rpmsg_callback(), which
-runs in hard-IRQ context on the glink rx interrupt, while every other
-user of fl->lock takes it with a plain spin_lock() in process context
-with interrupts enabled.
+MODE2 does not reset the CP HQD registers on gfx9 APUs. "drm/amdgpu/gfx9:
+deactivate all compute HQDs before MODE2 on APUs" deactivates all compute
+HQDs before MODE2 except the KIQ, on the assumption that
+gfx_v9_0_kiq_init_register() reprograms it on resume. It does, but the
+KIQ HQD is then still active, so kiq_init_register() takes its "disable
+the queue if it's active" branch and issues CP_HQD_DEQUEUE_REQUEST right
+after gfx_v9_0_cp_resume() has halted the MEC and put its pipes into
+reset. Recovery itself succeeds, but the CP fetcher never becomes idle
+again. Right after the KIQ setup CP_CPF_BUSY_STAT shows a pending HQD
+message (HQD_MESSAGE_BUSY, HQD_ROQ_ALIGN_BUSY, HQD_ROQ_PQ_BUSY,
+HQD_FETCHER_ARB_BUSY). From then on CP_CPF_STATUS keeps HQD_BUSY,
+CP_CPF_BUSY_STAT keeps HQD_ROQ_PQ_BUSY/HQD_FETCHER_ARB_BUSY and GRBM
+reports CP_BUSY, while CP_STAT and CP_CPC_BUSY_STAT are 0 and no HQD has
+pending work. The RLC therefore never sees the GFX block idle: clock
+gating and light sleep stay off (RLC_GPM_STAT), gpu_busy_percent reads 99
+and the sclk stays at the top DPM level until the next reboot.
 
-If the glink interrupt fires on a CPU that is already holding fl->lock,
-for example fastrpc_context_put_wq() -> fastrpc_context_free() or
-fastrpc_free_map() running in a kworker on that CPU, the handler spins
-on the lock the interrupted code holds. The holder can never run again,
-so the CPU hangs with interrupts masked, an RCU stall is reported for
-it, and the system is eventually reset by the watchdog. It is easy to
-hit because schedule_work() queues onto the local CPU's worker pool, so
-the worker that takes fl->lock tends to run on the very CPU that
-receives the glink interrupt.
+On a fresh boot the KIQ HQD starts inactive and the CPF stays idle after
+the KIQ setup. Run the CAIL deinitialize sequence that is already used
+when unbinding the driver (gfx_v9_0_kiq_fini_register()) before MODE2 on
+APUs as well. The dequeue is then handled while the MEC is still running,
+exactly like on unbind, and the KIQ is set up after the reset the same
+way as on boot. Nothing uses the KIQ after this point of gfx hw_fini
+during a reset: KCQ unmapping and the GMC TLB flushes are skipped while
+the reset domain is locked, and KFD only uses the KIQ again in post-reset,
+after it has been set up again.
 
-The same helper is also called by fastrpc_notify_users() while it holds
-user->lock, and ctx->fl == user, so a context left on fl->pending or
-fl->interrupted when the channel is removed deadlocks on the same lock
-there too.
+Tested on Ryzen 5 5600G (Cezanne, gfx90c, GC 9.3.0), MEC firmware 0x1e3,
+HWS enabled, amdgpu.noretry=1, with forced MODE2 resets on an idle GPU via
+amdgpu_gpu_recover. Without this change the GPU stayed at 99 % / max sclk
+after every reset (5 forced resets, each from a fresh boot; one run
+instrumented: CPF idle at the start of gfx_v9_0_hw_init() and busy right
+after gfx_v9_0_kiq_resume()). With it (3 forced resets, two of them in the
+same boot without a reboot in between): the KIQ HQD is inactive at
+hw_init, the CPF is idle after the KIQ setup, and after the resets the GPU
+idles at 0 % / 400 MHz as after boot, with RLC_GPM_STAT back to its
+pre-reset value. HIP/rocBLAS and Vulkan work afterwards. Not tested on
+other gfx9 APUs, and not tested with a reset after a real hang.
 
-The flag is only used to make sure put_work is queued once, so no lock
-is needed. Turn it into an atomic_t and claim it with atomic_xchg().
-Whichever caller sees the old value 0 queues the work; any later or
-racing caller sees 1 and does nothing. This makes the helper safe from
-hard-IRQ context and with fl->lock already held.
-
-Fixes: 28b1f55cba43 ("misc: fastrpc: fix context leak and hang on signal-interrupted invoke")
+Fixes: c3988a7ad479 ("drm/amdgpu/gfx9: Fix Ring and IB test fail after mode2")
+Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/6206
+Assisted-by: Claude:Opus 5.5
+Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Christoph Berliner <caberliner@gmail.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 20f26c255b8269e346e9258954f721936f454a13)
 Cc: stable@vger.kernel.org
-Signed-off-by: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
-Tested-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Reviewed-by: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
-Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
-Link: https://patch.msgid.link/20261201232434.537327-2-srini@kernel.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/misc/fastrpc.c | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index f8f7b059c3045..dae572ccd6e1d 100644
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -239,8 +239,8 @@ struct fastrpc_invoke_ctx {
- 	u32 *crc;
- 	u64 ctxid;
- 	u64 msg_sz;
--	/* set once put_work has been scheduled for this ctx, guarded by fl->lock */
--	bool put_work_scheduled;
-+	/* set once put_work is queued; atomic as it's set from IRQ context */
-+	atomic_t put_work_scheduled;
- 	struct kref refcount;
- 	struct list_head node; /* list of ctxs */
- 	struct completion work;
-@@ -587,17 +587,13 @@ static void fastrpc_context_put_wq(struct work_struct *work)
- 	fastrpc_context_put(ctx);
- }
- 
--/* Schedules put_work at most once per ctx; racing callers may both try. */
-+/*
-+ * Schedules put_work at most once per ctx. Must stay lock-free: it runs from
-+ * the glink rx hard-IRQ and from fastrpc_notify_users() with fl->lock held.
-+ */
- static void fastrpc_context_schedule_put_work(struct fastrpc_invoke_ctx *ctx)
+diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c
+index 7d3bc8d52ac58..922f73db61a9c 100644
+--- a/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c
+@@ -4084,7 +4084,8 @@ static bool gfx_v9_0_deactivate_hqd(struct amdgpu_device *adev,
+  * active, because KFD cannot unmap/destroy them while the reset domain is
+  * locked. After MODE2 the MEC then resumes with stale HQDs and the HWS no
+  * longer answers (qcm fence timeout on the next KFD queue). Deactivate every
+- * active HQD of all MECs except the KIQ, which is reprogrammed on resume.
++ * active HQD of all MECs except the KIQ, which gfx_v9_0_hw_fini() deactivates
++ * separately with the CAIL deinitialize sequence.
+  */
+ static void gfx_v9_0_deactivate_all_hqd(struct amdgpu_device *adev)
  {
--	bool do_schedule;
--
--	spin_lock(&ctx->fl->lock);
--	do_schedule = !ctx->put_work_scheduled;
--	ctx->put_work_scheduled = true;
--	spin_unlock(&ctx->fl->lock);
--
--	if (do_schedule)
-+	if (!atomic_xchg(&ctx->put_work_scheduled, 1))
- 		schedule_work(&ctx->put_work);
- }
+@@ -4154,9 +4155,15 @@ static int gfx_v9_0_hw_fini(struct amdgpu_ip_block *ip_block)
+ 		gfx_v9_0_deactivate_all_hqd(adev);
  
+ 	/* Use deinitialize sequence from CAIL when unbinding device from driver,
+-	 * otherwise KIQ is hanging when binding back
++	 * otherwise KIQ is hanging when binding back. MODE2 does not reset the
++	 * HQD registers on APUs either, so do the same before MODE2: otherwise
++	 * the KIQ HQD is still active after the reset, kiq_init_register()
++	 * dequeues it while the MEC is halted, and the CPF stays busy, so GFX
++	 * never goes idle again until reboot.
+ 	 */
+-	if (!amdgpu_in_reset(adev) && !adev->in_suspend) {
++	if ((!amdgpu_in_reset(adev) && !adev->in_suspend) ||
++	    ((adev->flags & AMD_IS_APU) && amdgpu_in_reset(adev) &&
++	     amdgpu_asic_reset_method(adev) == AMD_RESET_METHOD_MODE2)) {
+ 		mutex_lock(&adev->srbm_mutex);
+ 		soc15_grbm_select(adev, adev->gfx.kiq[0].ring.me,
+ 				adev->gfx.kiq[0].ring.pipe,
 -- 
 2.53.0
 
