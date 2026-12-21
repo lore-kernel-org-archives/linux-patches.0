@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868678;
-	b=vcPdnXfY35WknZzNfXDDhDMJeLey2L8Lw/XUamNZxzQMTgl1V6i9wE8ZZGtxM9NwgU7a
-	 ubTeI3vVWjsw+fu+UePpNNbcj4hB6mtCasqya0stj7+10jRKAMIu9SYm55zyIDFS7VIpF
-	 p/3sajJyaNKgwAoVujeNzwwQozPy9YdZf4pbcPYnpReI2Ud1U9AZO2zeY2kAKOYcXk/Gv
-	 NrYUVu0IjGe4pEEF2pc67yqsuQakeuOqKaJLw5QYd1k54SxdgkIwliRUVEoORhwbdnfqu
-	 PbBvRArV4nUYamcHur2b8m86dFwNIXN91lYvYsEQkzXsWyYe8BKfgXT8cD8yOu9X4ig==
+	t=1797868681;
+	b=dNsgmK0YiXTsYMVYIV/61kcCpFmVkf6si2ssQkKMaPmCe2hxSTe2VsRR8vjnO+IzwEX/
+	 fQVyOi2CbC9c7HkR9mqJFjQd6GeY0OiXYUhO/29MAahY3GZneDAydWKW7YlcWJpV5SNGB
+	 nOG6Z/280oMzKPMq2x1S5jj9DL5LuYqmEFJmLruuLCrwS3b5l4Qg6x7Qz14y4FL+OIzF/
+	 hVAgezs2GVEveZyRqxD9TTB1j0Tsl0G4FgMqJAHXQ3TIdr5o7Lu6K0DQ+0SwM/3PfxMXx
+	 FntIwY4IysHpLgvGV76F7Z2WGWKQPV/POHoEUGifsQCWdGJkW6WgCrNDuQkXbtSSm5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868678;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868681;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zPhITTDG8mcoDUiMd6lkK3qoqf5OiJzvRhr2ku9GE7Q=;
-	b=13ZAnCDTc+6XzV3DLrNWlyQ8HlNBkaksG7mVjFfVjSPTZKa5MpkJMv4VqD/EUZZEn6bl
-	 ncBAdqF7OBk4YDJbdzYuOnUfTF1S9e8f7MnouLgV4xv5sya5FUTMZnU5EANrSo003fDFh
-	 fZXYKmpGTfh+m/F4/z3vQGN3hk4YOfgoblIqrNQ9mf2bSB67A1NSzc5+VFl6ozyzBHyzQ
-	 1CJBc+zTQSIJU9Qw4U+qCjRl5ZiDss3RU+S9NtGIQVnQFVCH0QisABYMMVrJkPZNLsiMw
-	 kxtFmXvPe9/1SFqmj1t9cvIa5htOQUok/eyV1JHBYOkLzMJSbuHfjYoWjy9GF8zHNow==
+	bh=5RrWwWc/kDWOIX34V2lCbpXvlPsJa80AY9chfTlkNRk=;
+	b=cnETx/9ZkGyrvvyolLK5clAgGbuGURBUCAdAsT9WappQ7eaosgr3NsnMcFHYfXh/vzJM
+	 f6j9CGByRLZxnEubaeuMd7xymugvKYizf8qoyWWIMjFoZb4YKppiFeP5w9/EVd3XuAb2e
+	 YQw3AWyRnBZRGWZnPa2OkDCiFSUx18U0EC6WEijgGutil4jT+rUt0GwbPz7eccpKNL+Jc
+	 19vQGoDkDeRzB7CK9KcR3FqBhICIEA5utAfchW4l5oXmHgP47eGebX1Wg7a7MS80mYMQc
+	 PJ0a59alTI1VP92uMFIlB57reLCm96xxQKQG1qt61rV02vREsIYCOCSMjb8U3Qa8MMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GsHHGcvG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C1DryFm8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2384606A31A;
-	Mon, 21 Dec 2026 15:57:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E3B7606A31A;
+	Mon, 21 Dec 2026 15:58:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GsHHGcvG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 404221F000D9;
-	Mon, 21 Dec 2026 15:57:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C1DryFm8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDFC21F000D9;
+	Mon, 21 Dec 2026 15:58:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868678;
-	bh=zPhITTDG8mcoDUiMd6lkK3qoqf5OiJzvRhr2ku9GE7Q=;
+	s=korg; t=1797868681;
+	bh=5RrWwWc/kDWOIX34V2lCbpXvlPsJa80AY9chfTlkNRk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GsHHGcvGsqw06Qn+qi0z4RSdnPBs368pGiXZIyhOGO8ASvQEE55X2o9m4LLVlSpsu
-	 k2UUKehKi0vZvAFJvJPsg0cDZjMzzSbCqMw10iY6DRyK/l6dC5H25o1Ns2hrGbbxIB
-	 7e7KJYFdJfd1rTSNpOrqZRYzigZ0fOu2+AoedurY=
+	b=C1DryFm83/zc9hTThs8VMjTvzpTfp6q0glJ0J7oQQR7BFa9SvQSBrWCn3c6J6vxOm
+	 6QrfOmu1ROR+3J7fhXet6QWDmMRWfJV1yEhZ93hrJaLKNG0czJ8k9zyx/0anhOhiyf
+	 OkJaW5oK4Ax6UHgGu4DxisJZlg9LNjkgWHx97lK4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hungyu Lin <dennylin0707@gmail.com>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>
-Subject: [PATCH 7.3 076/359] splice: also clear FMODE_NOWAIT for io_uring splice and sendfile
-Date: Mon, 21 Dec 2026 16:49:36 +0100
-Message-ID: <20261221155107.774334014@linuxfoundation.org>
+	Srinivas Kandagatla <srini@kernel.org>,
+	Sanman Pradhan <psanman@juniper.net>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 094/359] nvmem: core: reject reads and writes beyond the device size
+Date: Mon, 21 Dec 2026 16:49:54 +0100
+Message-ID: <20261221155108.240375760@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -67,101 +68,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hungyu Lin <dennylin0707@gmail.com>
+From: Sanman Pradhan <psanman@juniper.net>
 
-commit af992e15b9c0696f8faf51e1dd5e6b3ee186de6a upstream.
+[ Upstream commit ae35ac13e1a527e9daae791598cbb1c11e0026f9 ]
 
-Splice holds the pipe lock around I/O, so commit 0f99fc513ddd ("splice:
-clear FMODE_NOWAIT on file if splice/vmsplice is used") clears
-FMODE_NOWAIT on a pipe that splice uses. It does this with
-pipe_clear_nowait() in __do_splice(), which only splice(2) goes through.
+The nvmem core passes the requested offset and length to the provider
+callbacks without checking them against the device size. The sysfs
+binary attribute is bounded by its size, but the in-kernel device and
+cell APIs are not, so a caller can request a range that extends past
+the end of the device.
 
-do_splice() is also used by io_uring for IORING_OP_SPLICE, and
-sendfile() to a pipe calls splice_file_to_pipe() directly, so neither
-clears the flag. If either one blocks with the pipe locked, e.g. on a
-socket, preadv2() or pwritev2() with RWF_NOWAIT on that pipe sleeps on
-the pipe lock instead of failing with -EOPNOTSUPP as it does after
-splice(2).
+Add a bounds check to nvmem_access_locked(), the common entry point for
+device and cell reads and writes, so out-of-range requests are rejected
+before keepout processing or provider access, rather than relying on
+each provider to validate. The subtraction-based test avoids an
+offset + bytes overflow.
 
-Move the pipe_clear_nowait() calls from __do_splice() to do_splice(), so
-they're done for io_uring as well, and clear the flag on the output pipe
-in do_sendfile().
-
-Fixes: afed6271f5b0 ("pipe: set FMODE_NOWAIT on pipes")
+Fixes: 69aba7948cbe ("nvmem: Add a simple NVMEM framework for consumers")
+Suggested-by: Srinivas Kandagatla <srini@kernel.org>
 Cc: stable@vger.kernel.org
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
-Link: https://patch.msgid.link/20261209224600.4033-1-dennylin0707@gmail.com
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Signed-off-by: Sanman Pradhan <psanman@juniper.net>
+Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
+Link: https://patch.msgid.link/20261201232657.537736-10-srini@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+[ sashal: placed the check in nvmem_reg_read() and nvmem_reg_write() because nvmem_access_locked() is missing ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/internal.h   |    1 +
- fs/read_write.c |    1 +
- fs/splice.c     |   21 ++++++++++-----------
- 3 files changed, 12 insertions(+), 11 deletions(-)
+ drivers/nvmem/core.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
---- a/fs/internal.h
-+++ b/fs/internal.h
-@@ -264,6 +264,7 @@ int do_statx_fd(int fd, unsigned int fla
- /*
-  * fs/splice.c:
-  */
-+void pipe_clear_nowait(struct file *file);
- ssize_t splice_file_to_pipe(struct file *in,
- 			    struct pipe_inode_info *opipe,
- 			    loff_t *offset,
---- a/fs/read_write.c
-+++ b/fs/read_write.c
-@@ -1373,6 +1373,7 @@ static ssize_t do_sendfile(int out_fd, i
- 		retval = do_splice_direct(fd_file(in), &pos, fd_file(out), &out_pos,
- 					  count, fl);
- 	} else {
-+		pipe_clear_nowait(fd_file(out));
- 		if (fd_file(out)->f_flags & O_NONBLOCK)
- 			fl |= SPLICE_F_NONBLOCK;
- 
---- a/fs/splice.c
-+++ b/fs/splice.c
-@@ -45,7 +45,7 @@
-  * here if set to avoid blocking other users of this pipe if splice is
-  * being done on it.
-  */
--static noinline void pipe_clear_nowait(struct file *file)
-+noinline void pipe_clear_nowait(struct file *file)
+diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
+index 489dd3947cf56..2d6cf10f3ee4b 100644
+--- a/drivers/nvmem/core.c
++++ b/drivers/nvmem/core.c
+@@ -154,6 +154,9 @@ static int nvmem_access_with_keepouts(struct nvmem_device *nvmem,
+ static int nvmem_reg_read(struct nvmem_device *nvmem, unsigned int offset,
+ 			  void *val, size_t bytes)
  {
- 	fmode_t fmode = READ_ONCE(file->f_mode);
- 
-@@ -1316,6 +1316,11 @@ ssize_t do_splice(struct file *in, loff_
- 	ipipe = get_pipe_info(in, true);
- 	opipe = get_pipe_info(out, true);
- 
-+	if (ipipe)
-+		pipe_clear_nowait(in);
-+	if (opipe)
-+		pipe_clear_nowait(out);
++	if (offset > nvmem->size || bytes > nvmem->size - offset)
++		return -ERANGE;
 +
- 	if (ipipe && opipe) {
- 		if (off_in || off_out)
- 			return -ESPIPE;
-@@ -1410,16 +1415,10 @@ static ssize_t __do_splice(struct file *
- 	ipipe = get_pipe_info(in, true);
- 	opipe = get_pipe_info(out, true);
+ 	if (!nvmem->nkeepout)
+ 		return __nvmem_reg_read(nvmem, offset, val, bytes);
  
--	if (ipipe) {
--		if (off_in)
--			return -ESPIPE;
--		pipe_clear_nowait(in);
--	}
--	if (opipe) {
--		if (off_out)
--			return -ESPIPE;
--		pipe_clear_nowait(out);
--	}
-+	if (ipipe && off_in)
-+		return -ESPIPE;
-+	if (opipe && off_out)
-+		return -ESPIPE;
+@@ -163,6 +166,9 @@ static int nvmem_reg_read(struct nvmem_device *nvmem, unsigned int offset,
+ static int nvmem_reg_write(struct nvmem_device *nvmem, unsigned int offset,
+ 			   void *val, size_t bytes)
+ {
++	if (offset > nvmem->size || bytes > nvmem->size - offset)
++		return -ERANGE;
++
+ 	if (!nvmem->nkeepout)
+ 		return __nvmem_reg_write(nvmem, offset, val, bytes);
  
- 	if (off_out) {
- 		if (copy_from_user(&offset, off_out, sizeof(loff_t)))
+-- 
+2.53.0
+
 
 
