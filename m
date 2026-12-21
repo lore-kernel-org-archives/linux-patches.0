@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869297;
-	b=H7++bCroVaMDnt8WolnoZ2EbdZUKAIVx08fSzJoYtjwwNDFcIN+2gORWJhG9R+p39+sD
-	 MS4Bjxi8vv865IhePkh1vsBOsN9m5lHmLLzXOU4DJfrVxDhGq0jRNUuuJjMvWaoVRVRo/
-	 T72r+BJjdqXV5rnBRNZ7y4Auw3tY4VUnCdIBbeG0R1tdOKdviagoaGMa1h9Zni0B5xMRK
-	 cJogEq6YeYIa2JZH4sxB3HDyhUVFEFVVTNoGx7UGu+2UQjQssi/40jz/cWBEu5z6aOnK2
-	 KI8pxBc3Oc3i6IE5jBGEdWEsg+mymJCSsql1tTVLGawV0yNk/Hpg5Ous3NBumVegd3Q==
+	t=1797869300;
+	b=1aaqjitSPzChS7GuFB8awFDU6ZiCou7VRHOxEiC8hxAI2e2d3z/DSv5wCJyg+36nnGNf
+	 Bo3zOLf8zhaK2OFpcvPh6DeEhBYbgekCn8ipuown3lg2XTB1842Box1FTJSCRR4dsKt1d
+	 g3wygzeb5C9LuiYOAwMoNRq3zX3TQCwAilxvlLQ+KluD2Ao+eAnCMpVdUO0pybrWxlWsP
+	 Xnys0v9M6PSeuqbB+PvRWH/1oazBj2lKWfTlV9+Hmg/xOWtZQvuT+5/io08pMEm8yrb4u
+	 PilHh5T2WDG7S3JNyrxYX2YmLqpv3ycafTZ/sB9axfhIiPLEberpyrU+jPAMpWbIF3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869297;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869300;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fL4AVHn5NCilXMpARbTmksclP4KvP6SbIcMti01ASYA=;
-	b=WmXfuiVPXGUAclFqlwV4Ln2yGRMCG3rWZCnsAko7CXg7X7d9pKKjIEsvgV/VLpneqkv+
-	 V3cd9lvPJE6lV3J9H+HzlOdiUniaYmmPnfyd5tNO6nuTSfBKvxljZohXO+2vimyc994KA
-	 aWl4m34T2F2y/f0gwJ3pbkYs37M55/mrUXFKG5IcY+yyVyNHLFCByy1gDfkD4/40LDf+l
-	 AbCDPVhhW3zpgePoeSTbuqHWc1cR8jPNHiIJWkagDRL/kaNm4oElDlUIkzLZZ0ZVeYTf3
-	 f/VVrAYgAjEyMHAuENoUyxdStBnMbZYOJadGfl3c2wk+qvCLsY588nFT/Kp1WYTptBg==
+	bh=vPnxO6dxaHsWx4q4a+xojzxbQ4U3Rwlgkz+GVCiu3sI=;
+	b=mNtFnKhIMdTolN27eUWIhamB8vGRWFqIIECM8w3MYHNQWsXWFMDR/bFZbucGwUPzanXA
+	 y5cdi8/O63OASdct8BXazGREoUkfPRTbGelZNuRcqbw7a8p6jp16rw2uf44d2J3JAoOuY
+	 txvzE94uayzwxGLcc4hOBN97xdDINL2RY4S5M3fAtr55JCGUhIhXIjmS5/EfdCnDHCFtj
+	 oZTBMuA5spSmdHaJvXgvGU9QZMNefNDpcIRYAJ/tvGLprVOQWjdWp7T9TxFZZ1m3jmDVE
+	 XuisaYcb/pLB8d9rZlm+nCqUNiW9M8cHDvwgi8Y+cQPRykAnCWmKuBrFmYMzc4PMvyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=afv2wjYa;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m02kvWTu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88605606A31A;
-	Mon, 21 Dec 2026 16:08:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43A8F606A31A;
+	Mon, 21 Dec 2026 16:08:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=afv2wjYa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF8031F000D9;
-	Mon, 21 Dec 2026 16:08:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m02kvWTu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66A9E1F000D9;
+	Mon, 21 Dec 2026 16:08:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869297;
-	bh=fL4AVHn5NCilXMpARbTmksclP4KvP6SbIcMti01ASYA=;
+	s=korg; t=1797869299;
+	bh=vPnxO6dxaHsWx4q4a+xojzxbQ4U3Rwlgkz+GVCiu3sI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=afv2wjYabl8ZFm719yrl3futHyfCJnkCb58F52Rst9BVwfpBbmD1NgDxzFYNdFq6L
-	 4cRl6chHm+1fB8vtCCXmD8xlNr1PkK0TMnmRlNDlvB/n7Mm2g0E1z/RgfnHgU3pInj
-	 w7quMEcMvgAORq4524wnbGrFNz1vhd3gi8x9T6VU=
+	b=m02kvWTudo8hB+g7H5Yi72VzDXnTi7/+6CUdWvCWb/4fIVv3ft/l1Z/VguN3L3FZn
+	 K4wfvTKvxmP3UaCtsVZEE5cpPzHPCMCvqV9ndw8A/Nu98RLO20Uwy68PmbtoInt5CI
+	 Pwzkd+anDoMSIaWMQeedonFb2LZy1M8Q1OgtDivo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Ryan Neph <ryanneph@google.com>,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>,
 	Matthew Brost <matthew.brost@intel.com>,
+	Rodrigo Vivi <rodrigo.vivi@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 340/359] drm/xe/guc: Fix chunk boundary overrun in crash dump check
-Date: Mon, 21 Dec 2026 16:54:00 +0100
-Message-ID: <20261221155113.919475225@linuxfoundation.org>
+Subject: [PATCH 7.3 341/359] drm/xe/guc: Reduce GuC log snapshot chunk size to 16 KiB
+Date: Mon, 21 Dec 2026 16:54:01 +0100
+Message-ID: <20261221155113.942537821@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -71,133 +71,103 @@ Content-Transfer-Encoding: 8bit
 
 From: Ryan Neph <ryanneph@google.com>
 
-[ Upstream commit 49b0fcd994ead6795883be7839128eae3fe39913 ]
+[ Upstream commit d0147a1e569aabf0a50efd2df05ad276b45ff52a ]
 
-xe_guc_log_snapshot_alloc() splits the GuC log snapshot into separate
-GUC_LOG_CHUNK_SIZE allocations stored in snapshot->copy[]. While
-xe_guc_log_print_chunks() walks ranges across chunk boundaries, the
-all-zero check in xe_guc_log_add_crash_dump() starts at
-snapshot->copy[chunk_id] + chunk_from and reads entry->buf_size bytes
-linearly without advancing to subsequent chunks, causing out-of-bounds
-buffer reads.
+xe_guc_log_snapshot_alloc() allocates GuC log snapshot buffers in
+GUC_LOG_CHUNK_SIZE (SZ_2M) chunks. During GPU hang devcoredump capture,
+this runs in atomic context (GFP_ATOMIC), where order-9 (2 MiB)
+contiguous allocations frequently fail under memory fragmentation
+because direct reclaim and compaction cannot run, resulting in lost GuC
+logs in devcoredumps.
 
-With GUC_LOG_CHUNK_SIZE set to SZ_2M, the current GuC log layouts
-happened to keep the crash dump section within a single chunk, hiding
-the bug. However, if the crash dump section crosses a chunk boundary
-(for example when using the smaller SZ_16K chunk size), an all-zero
-crash dump reads past the end of snapshot->copy[chunk_id].
+Reduce GUC_LOG_CHUNK_SIZE to SZ_16K, keeping each chunk buffer and the
+snapshot->copy pointer array below PAGE_ALLOC_COSTLY_ORDER (order-3).
 
-Walk [offset, offset + buf_size) chunk by chunk using memchr_inv(),
-matching the chunking logic in xe_guc_log_print_chunks().
+Add compile-time assertions ensuring GUC_LOG_CHUNK_SIZE remains large
+enough for the 4 KiB GuC log state header read from snapshot->copy[0]
+and stays below PAGE_ALLOC_COSTLY_ORDER. Also pass __GFP_RETRY_MAYFAIL
+for non-atomic GFP_KERNEL snapshot allocations so diagnostic log
+capture avoids invoking the OOM killer under severe memory pressure.
 
-Fixes: 09fb6bccef82 ("drm/xe/guc: Only add GuC crash dump if available")
+Fixes: d8ce1a977226 ("drm/xe/guc: Use a two stage dump for GuC logs and add more info")
 Signed-off-by: Ryan Neph <ryanneph@google.com>
-Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
-Link: https://patch.msgid.link/20261215-guc_log_chunk_size-v1-1-5e9ee67f0db0@google.com
+Reviewed-by: Matthew Brost <matthew.brost@intel.com>
+Link: https://patch.msgid.link/20261215-guc_log_chunk_size-v1-3-5e9ee67f0db0@google.com
 Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
-(cherry picked from commit 61c712f17b0870dc0b77068f6137136c5e3c8559)
+(cherry picked from commit 484e9abf6add74fcf8612cddc91862e18189ecdb)
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/xe/xe_guc_log.c | 66 ++++++++++++++++++---------------
- 1 file changed, 37 insertions(+), 29 deletions(-)
+ drivers/gpu/drm/xe/xe_guc_log.c | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/gpu/drm/xe/xe_guc_log.c b/drivers/gpu/drm/xe/xe_guc_log.c
-index d713c7de846b0..fe11be61b2c9c 100644
+index fe11be61b2c9c..b0d8f6fb5ed55 100644
 --- a/drivers/gpu/drm/xe/xe_guc_log.c
 +++ b/drivers/gpu/drm/xe/xe_guc_log.c
 @@ -7,6 +7,7 @@
  
  #include <linux/error-injection.h>
  
-+#include <linux/string.h>
++#include <linux/mmzone.h>
+ #include <linux/string.h>
  #include <linux/utsname.h>
  #include <drm/drm_managed.h>
+@@ -23,8 +24,6 @@
+ #include "xe_mmio.h"
+ #include "xe_module.h"
  
-@@ -499,47 +500,54 @@ xe_guc_log_add_log_event(struct drm_printer *p, struct xe_guc_log_snapshot *snap
- 	return size;
- }
+-#define GUC_LOG_CHUNK_SIZE			SZ_2M
+-
+ /* Magic keys define */
+ #define GUC_LFD_DRIVER_KEY_STREAMING		0x8086AAAA474C5346
+ #define GUC_LFD_LOG_BUFFER_MARKER_2		0xDEADFEED
+@@ -43,6 +42,13 @@
+ #define GUC_LOG_BUFFER_STATE_HEADER_LENGTH	4096
+ #define GUC_LOG_BUFFER_INIT_CONFIG		3
  
-+static bool
-+xe_guc_log_has_nonzero(struct xe_guc_log_snapshot *snapshot, size_t offset,
-+		       size_t buf_size)
-+{
-+	size_t chunk_from = offset % GUC_LOG_CHUNK_SIZE;
-+	u32 chunk_id = offset / GUC_LOG_CHUNK_SIZE;
-+	size_t remain = buf_size;
++/* Keep under PAGE_ALLOC_COSTLY_ORDER to improve reliability of guc log capture
++ * under memory fragmentation and near-OOM.
++ */
++#define GUC_LOG_CHUNK_SIZE			SZ_16K
++static_assert(GUC_LOG_CHUNK_SIZE >= GUC_LOG_BUFFER_STATE_HEADER_LENGTH);
++static_assert(GUC_LOG_CHUNK_SIZE < (PAGE_SIZE << PAGE_ALLOC_COSTLY_ORDER));
 +
-+	while (remain) {
-+		size_t len = min(GUC_LOG_CHUNK_SIZE - chunk_from, remain);
-+
-+		if (memchr_inv(snapshot->copy[chunk_id] + chunk_from, 0, len))
-+			return true;
-+
-+		remain -= len;
-+		chunk_id++;
-+		chunk_from = 0;
-+	}
-+
-+	return false;
-+}
-+
- static int
- xe_guc_log_add_crash_dump(struct drm_printer *p, struct xe_guc_log_snapshot *snapshot,
- 			  struct guc_lic_save *config)
+ struct guc_log_buffer_entry_list {
+ 	u32 offset;
+ 	u32 rd_ptr;
+@@ -114,11 +120,12 @@ log_to_xe(struct xe_guc_log *log)
+ 
+ static struct xe_guc_log_snapshot *xe_guc_log_snapshot_alloc(struct xe_guc_log *log, bool atomic)
  {
- 	struct guc_log_buffer_entry_list *entry;
--	int chunk_from, chunk_id;
--	int from, to, i;
--	size_t size = 0;
--	u32 *buf32;
-+	struct guc_lfd_data lfd;
-+	size_t size;
++	gfp_t gfp = atomic ? GFP_ATOMIC : (GFP_KERNEL | __GFP_RETRY_MAYFAIL);
+ 	struct xe_guc_log_snapshot *snapshot;
+ 	size_t remain;
+ 	int i;
  
- 	entry = &config->entry[GUC_LOG_TYPE_CRASH_DUMP];
+-	snapshot = kzalloc_obj(*snapshot, atomic ? GFP_ATOMIC : GFP_KERNEL);
++	snapshot = kzalloc_obj(*snapshot, gfp);
+ 	if (!snapshot)
+ 		return NULL;
  
--	/* Skip zero sized crash dump */
--	if (!entry->buf_size)
-+	/* Skip zero sized or all-zero crash dump */
-+	if (!entry->buf_size ||
-+	    !xe_guc_log_has_nonzero(snapshot, entry->offset, entry->buf_size))
- 		return 0;
+@@ -131,7 +138,7 @@ static struct xe_guc_log_snapshot *xe_guc_log_snapshot_alloc(struct xe_guc_log *
+ 	snapshot->num_chunks = DIV_ROUND_UP(snapshot->size, GUC_LOG_CHUNK_SIZE);
  
--	/* Check if crash dump section are all zero */
--	from = entry->offset;
--	to = entry->offset + entry->buf_size;
--	chunk_from = from % GUC_LOG_CHUNK_SIZE;
--	chunk_id = from / GUC_LOG_CHUNK_SIZE;
--	buf32 = snapshot->copy[chunk_id] + chunk_from;
--
--	for (i = 0; i < entry->buf_size / sizeof(u32); i++)
--		if (buf32[i])
--			break;
--
--	/* Buffer has non-zero data? */
--	if (i < entry->buf_size / sizeof(u32)) {
--		struct guc_lfd_data lfd;
-+	size = xe_guc_log_add_lfd_header(&lfd);
-+	lfd.header |= FIELD_PREP(GUC_LFD_DATA_HEADER_MASK_TYPE, GUC_LFD_TYPE_FW_CRASH_DUMP);
-+	/* Calculate data length */
-+	lfd.data_count = DIV_ROUND_UP(entry->buf_size, sizeof(u32));
-+	/* Output GUC_LFD_TYPE_FW_CRASH_DUMP header */
-+	lfd_output_binary(p, (char *)&lfd, size);
+ 	snapshot->copy = kzalloc_objs(*snapshot->copy, snapshot->num_chunks,
+-				      atomic ? GFP_ATOMIC : GFP_KERNEL);
++				      gfp);
+ 	if (!snapshot->copy)
+ 		goto fail_snap;
  
--		size = xe_guc_log_add_lfd_header(&lfd);
--		lfd.header |= FIELD_PREP(GUC_LFD_DATA_HEADER_MASK_TYPE, GUC_LFD_TYPE_FW_CRASH_DUMP);
--		/* Calculate data length */
--		lfd.data_count = DIV_ROUND_UP(entry->buf_size, sizeof(u32));
--		/* Output GUC_LFD_TYPE_FW_CRASH_DUMP header */
--		lfd_output_binary(p, (char *)&lfd, size);
-+	/* rd/wr ptr is not used for crash dump */
-+	xe_guc_log_print_chunks(p, snapshot, entry->offset,
-+				entry->offset + entry->buf_size);
+@@ -139,7 +146,7 @@ static struct xe_guc_log_snapshot *xe_guc_log_snapshot_alloc(struct xe_guc_log *
+ 	for (i = 0; i < snapshot->num_chunks; i++) {
+ 		size_t size = min(GUC_LOG_CHUNK_SIZE, remain);
  
--		/* rd/wr ptr is not used for crash dump */
--		xe_guc_log_print_chunks(p, snapshot, from, to);
--	}
- 	return size;
- }
- 
+-		snapshot->copy[i] = kmalloc(size, atomic ? GFP_ATOMIC : GFP_KERNEL);
++		snapshot->copy[i] = kmalloc(size, gfp);
+ 		if (!snapshot->copy[i])
+ 			goto fail_copy;
+ 		remain -= size;
 -- 
 2.53.0
 
