@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868646;
-	b=AtNDEU5cY+Ntw8NYLIRcRCF928sUkf5capPlbxRKeHmFW6ie0+krnCpgrl9smJwEm7zM
-	 WpQoEVPGPxRxAn6vNpULOdfISS+5yjK5C2EisNoHzD9dyPfLJij+yfH0jhOapQdGLKTU1
-	 exzPau32TxituPzK5307KwTdQqhEsO3GLENUScZjwVsVcc+TX+8g6LTM9xZaqZFmqir2+
-	 BEsOJh0cgKZIKo+smO3D+/h6nPjn2M84IFILQAf40jEseeqbOLRRBqeCZebstt6kUhkR6
-	 R5A6EFFVheXpLpNyjIFJG17bHhZ5k3CXG6KUShgeHdVC1OGCFsLgA1kWXhP5LpD69dg==
+	t=1797868648;
+	b=q8FWmini/lNEZ++8dzhDioPbpxJTqDuNdMbf6I2cHzS3vAN4vvvI2MUfKEsg5taDGxWH
+	 AZnDyZv6Up6f4vgrcWggI9MihvPqVGLlFa55VxRH5tSei30BHIpUHqryZ32OYbfEXKDmC
+	 uiTmg/DR/3GCbh0vE+FWMOEAQqOl8NJj+OVDF7H4lADsTHkIccqa+Li9n7OD9RNAve4RR
+	 1/mgBLC9S/3KEpTLqiZY12T5MeoJMLey/o0wtUoPZTHrs3nfh0VnZP2ryLNpd+EQeq2tZ
+	 G+nQtcrwNgvZ9DKKpioLxGexS+ou39LTQLkC7JXd+ifjRjUfekO6Ye9LBGmTftWwxhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868646;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868648;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PE4UxVb3yK08hi3HjkVjv/4t9IcAi3YyVPq9lhT28g0=;
-	b=KhGDqsyffN8HFogYd3X0js6QeAERsQH03SlJaXFcueDOKrrYyXE4fy1QPfvCDGw0Lij/
-	 q5AhY3cQr83lFXgCmkA+PQPmaF2m0tAs25BoDnGxSpZQu3DSKsAx2YZcbnR0BbUPue0cx
-	 hwftN+T/gtZKPycmCclIv+5G5wGmCZBOU17oU7A5gCoe3WTdti2JA3cngIr7qBinExOU5
-	 mEeFI1wGq7JA4jdDkAiWGaEJb19np5BOFq+Ww1hXWsoKtC+NG05soI06moRy602Scb852
-	 gKgOcH0su0wKvt7BG0BAQpWX7EeP4RmBYXgwNhzq6k/Xh//uqqpFtiHvoI8ZxENVkTg==
+	bh=3TdTivCSy6AfMov2cDooy3/DQp7adfHnqUiPZVl8RK4=;
+	b=fQPqnGULF1xJADb3WW6QmCBkrmXBXzB1Tee1crkJwqDI6AbHCXBCrn4uK22spMNyA2MZ
+	 wEdQAv+OQkweEqnlHNrPbFs5bkLDgUc5hUQnW6RxIJ2cyVPDHYe0A4BkxEk784ET8BKEt
+	 ALjd8bETEmMlb0pReC7Ebcmi13Rfh/HVN6eaE6ESDGQYvWGBQ5YD4vR3Afjd+DG3Y+Hjb
+	 sgGYVNyABZCJegCz6UslvUkUhHB39UB0mtE8rhW7J+bwCWrakCBbP6/c1YflZlQsc/X7V
+	 PYLF9EUP2uKyACXV9CcPRqLHeGwV8eXvNp/x4sbNcWAV0np+/69aLk7UlJU8I0yfakg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z0HhUBeH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=edLDAcge;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50E2D606A31A;
-	Mon, 21 Dec 2026 15:57:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C99E4606A31A;
+	Mon, 21 Dec 2026 15:57:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z0HhUBeH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B23E91F000D9;
-	Mon, 21 Dec 2026 15:57:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=edLDAcge
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 370E11F000D9;
+	Mon, 21 Dec 2026 15:57:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868646;
-	bh=PE4UxVb3yK08hi3HjkVjv/4t9IcAi3YyVPq9lhT28g0=;
+	s=korg; t=1797868648;
+	bh=3TdTivCSy6AfMov2cDooy3/DQp7adfHnqUiPZVl8RK4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z0HhUBeHNyTgSCtP91+GWMRySqYw3ss3AY1Czg/z0FaUv/BW6X/CIQhTTbGhphN+K
-	 EUvqQxeYL3cS3dGVfKaLuZNOcdeSHDXwRRq/jFIQPIgitn4E8ki1Xw31oVIEs4MTjS
-	 ObTxqBpiwIa+WJhnkik/6WaYuZGzOG25L68oGz2U=
+	b=edLDAcgeyFYkBNfx+KGRkkbj3WQ3rgVKXtWa7NxLS7+6XZ4S4x/KGpxJR50JPtLt/
+	 Y+hiZb9+yvhlJn8ZP2Jaqupfz2N4bwdRHnOrH483nW2sBrncurLAhWC6JxNqtB5Uu9
+	 xQjA+TYfxWdcWFCHiLNBLyiYShTlhcOiGHBXt/I8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tian Xun Ng <tianxun.ng@bytedance.com>,
-	Emil Tantilov <emil.s.tantilov@intel.com>,
-	Samuel Salin <Samuel.salin@intel.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>
-Subject: [PATCH 7.3 035/359] idpf: keep the mailbox up while tearing down vports on shutdown
-Date: Mon, 21 Dec 2026 16:48:55 +0100
-Message-ID: <20261221155106.829659517@linuxfoundation.org>
+	Michael Kelley <mhklinux@outlook.com>,
+	Nam Cao <namcao@linutronix.de>,
+	Naman Jain <namjain@linux.microsoft.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Wei Liu <wei.liu@kernel.org>
+Subject: [PATCH 7.3 026/359] x86/hyperv: Set irq_retrigger for root partition PCI/MSI irqchip
+Date: Mon, 21 Dec 2026 16:48:46 +0100
+Message-ID: <20261221155106.618302016@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -69,229 +70,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tian Xun Ng <tianxun.ng@bytedance.com>
+From: Naman Jain <namjain@linux.microsoft.com>
 
-commit 2d03acea61cb79ce97a2a3ea32f5f44695130b13 upstream.
+commit a2288c27550f4e163ac34ea55c95709d97cb6f5f upstream.
 
-Since commit 4c9106f4906a ("idpf: fix adapter NULL pointer dereference
-on reboot"), idpf_shutdown() calls idpf_vc_core_deinit() directly instead
-of idpf_remove(), so IDPF_REMOVE_IN_PROG is not set on shutdown.
-idpf_vc_core_deinit() uses that flag to decide when to shut the virtchnl
-transaction manager down. Without it, libie_ctlq_xn_shutdown() runs
-before idpf_deinit_task() tears the vports down, so every message sent
-during that teardown (disable vport, disable queues, destroy vport)
-fails at once, and the device is never told that the vports are gone.
+The Hyper-V root partition vPCI MSI irqchip lost its irq_retrigger()
+callback when it was converted to msi_create_parent_irq_domain(). The
+callback was present on the original irqchip and was dropped during that
+conversion.
 
-A reset should clear that state, but on the system where this was found
-the device kept the queues enabled across a warm reboot. The first queue
-reconfiguration in the next kernel (udev setting the MTU) sends
-VIRTCHNL2_OP_DEL_QUEUES, and the device then writes SW_MARKER TX
-completions to the previous kernel's completion rings. With the IOMMU
-translating, those writes fault about 19 s into every such boot:
+On CPU hot-unplug fixup_irqs() migrates the interrupts which are affine to
+the outgoing CPU to a new target. If an interrupt still has its pending bit
+set in the outgoing CPU's IRR at that point, fixup_irqs() resends it on the
+new target through the irqchip's irq_retrigger() callback. As the root
+partition PCI/MSI chip no longer provides that callback, the pending
+interrupt is silently dropped, which can result in lost interrupts, stalls
+and "No irq handler for vector" messages during CPU hotplug.
 
-  arm-smmu-v3 arm-smmu-v3.12.auto: event: F_TRANSLATION client: 0006:01:00.0 sid: 0x30100 ssid: 0x0 iova: 0x3ef60840 ipa: 0x0
+Restore irq_chip_retrigger_hierarchy() as the irq_retrigger() callback for
+the root partition PCI/MSI irqchip, so that a pending interrupt is resent
+on its new target CPU via the parent x86 vector domain.
 
-In IOMMU pass-through mode they corrupt pages the new kernel has reused.
-
-Set IDPF_REMOVE_IN_PROG at the start of idpf_shutdown(), as
-idpf_remove() does, so that the event task cannot be requeued and the
-vports are destroyed while the mailbox is still up; the first two
-patches keep the Tx timestamp callback and the link event handler away
-from the state released on the way. So that an unresponsive control
-plane does not hold up a reboot for long, cap each transaction sent
-during the teardown at 500 ms instead of 60 s, through a new
-adapter->vc_xn_timeout_ms, and fail later synchronous ones at once after
-the first one times out. If the SW marker of one disabled Tx queue does
-not arrive, the remaining queues of that vport do not wait for theirs,
-but the mailbox messages that follow are still sent: the device has just
-answered DISABLE_QUEUES. A control plane that dies at that point costs
-one marker timeout per vport and one mailbox timeout. The statistics
-task stops sending once IDPF_REMOVE_IN_PROG is set. A request it already
-has waiting, or a reset already running in the event task, keeps its own
-timeouts, as bounding those would need support in libie. If the function
-has already been reset, for instance a VF whose PF went down first,
-idpf_is_reset_detected() fails the messages without waiting.
-
-Tested on two arm64 (64K pages) servers, each with two idpf PFs, with
-this series backported to a 6.17 kernel and the IOMMU translating: 20
-warm reboots without a fault. Each PF's teardown took about 1.2 s for
-six mailbox transactions, with all 64 Tx queue markers received; the
-slowest transaction, VIRTCHNL2_OP_DEALLOC_VECTORS, took about 300 ms.
-With the first Tx queue marker treated as missing, the other 63 queues
-did not wait, all six transactions still completed, the teardown took
-about 2 s per PF, and 3 of 3 warm reboots were clean. With the driver
-made to skip sending the teardown messages, every reboot faulted again.
-
-Fixes: 4c9106f4906a ("idpf: fix adapter NULL pointer dereference on reboot")
+Fixes: 4691db0704ac ("x86/hyperv: Switch to msi_create_parent_irq_domain()")
 Cc: stable@vger.kernel.org
-Signed-off-by: Tian Xun Ng <tianxun.ng@bytedance.com>
-Reviewed-by: Emil Tantilov <emil.s.tantilov@intel.com>
-Tested-by: Samuel Salin <Samuel.salin@intel.com>
-Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
+Reviewed-by: Michael Kelley <mhklinux@outlook.com>
+Reviewed-by: Nam Cao <namcao@linutronix.de>
+Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
+Reviewed-by: Thomas Gleixner <tglx@kernel.org>
+Signed-off-by: Wei Liu <wei.liu@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/ethernet/intel/idpf/idpf.h          |    5 ++-
- drivers/net/ethernet/intel/idpf/idpf_lib.c      |    3 ++
- drivers/net/ethernet/intel/idpf/idpf_main.c     |   11 ++++++++
- drivers/net/ethernet/intel/idpf/idpf_virtchnl.c |   33 ++++++++++++++++++++----
- drivers/net/ethernet/intel/idpf/idpf_virtchnl.h |    1 
- 5 files changed, 47 insertions(+), 6 deletions(-)
+ arch/x86/hyperv/irqdomain.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/net/ethernet/intel/idpf/idpf.h
-+++ b/drivers/net/ethernet/intel/idpf/idpf.h
-@@ -85,7 +85,7 @@ enum idpf_state {
-  * @IDPF_HR_FUNC_RESET: Hard reset when TxRx timeout
-  * @IDPF_HR_DRV_LOAD: Set on driver load for a clean HW
-  * @IDPF_HR_RESET_IN_PROG: Reset in progress
-- * @IDPF_REMOVE_IN_PROG: Driver remove in progress
-+ * @IDPF_REMOVE_IN_PROG: Driver remove or shutdown in progress
-  * @IDPF_MB_INTR_MODE: Mailbox in interrupt mode
-  * @IDPF_VC_CORE_INIT: virtchnl core has been init
-  * @IDPF_FLAGS_NBITS: Must be last
-@@ -625,6 +625,8 @@ struct idpf_vport_config {
-  * @asq: Send control queue info
-  * @arq: Receive control queue info
-  * @xnm: Xn transaction manager
-+ * @vc_xn_timeout_ms: Upper bound for each Xn transaction timeout, shortened
-+ *		      on shutdown and set to 0 once a shortened one timed out
-  * @num_avail_msix: Available number of MSIX vectors
-  * @num_msix_entries: Number of entries in MSIX table
-  * @msix_entries: MSIX table
-@@ -684,6 +686,7 @@ struct idpf_adapter {
- 	struct libie_ctlq_info *asq;
- 	struct libie_ctlq_info *arq;
- 	struct libie_ctlq_xn_manager *xnm;
-+	u32 vc_xn_timeout_ms;
- 	u16 num_avail_msix;
- 	u16 num_msix_entries;
- 	struct msix_entry *msix_entries;
---- a/drivers/net/ethernet/intel/idpf/idpf_lib.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_lib.c
-@@ -1358,6 +1358,9 @@ void idpf_statistics_task(struct work_st
- 	for (i = 0; i < adapter->max_vports; i++) {
- 		struct idpf_vport *vport = adapter->vports[i];
+--- a/arch/x86/hyperv/irqdomain.c
++++ b/arch/x86/hyperv/irqdomain.c
+@@ -316,6 +316,7 @@ static bool hv_init_dev_msi_info(struct
+ 		return false;
  
-+		if (test_bit(IDPF_REMOVE_IN_PROG, adapter->flags))
-+			return;
-+
- 		if (vport && !test_bit(IDPF_HR_RESET_IN_PROG, adapter->flags))
- 			idpf_send_get_stats_msg(netdev_priv(vport->netdev),
- 						&vport->port_stats);
---- a/drivers/net/ethernet/intel/idpf/idpf_main.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_main.c
-@@ -194,8 +194,18 @@ static void idpf_shutdown(struct pci_dev
- {
- 	struct idpf_adapter *adapter = pci_get_drvdata(pdev);
+ 	chip->flags |= IRQCHIP_SKIP_SET_WAKE | IRQCHIP_MOVE_DEFERRED;
++	chip->irq_retrigger = irq_chip_retrigger_hierarchy;
  
-+	/* As in idpf_remove(): keep the event task from being requeued, and
-+	 * destroy the vports while the mailbox is still up.
-+	 */
-+	set_bit(IDPF_REMOVE_IN_PROG, adapter->flags);
- 	cancel_delayed_work_sync(&adapter->serv_task);
- 	cancel_delayed_work_sync(&adapter->vc_event_task);
-+
-+	/* Bound the teardown transactions started from here on, so that an
-+	 * unresponsive control plane costs a single timeout. A reset or a
-+	 * transaction that is already running keeps its own timeouts.
-+	 */
-+	WRITE_ONCE(adapter->vc_xn_timeout_ms, IDPF_VC_XN_SHUTDOWN_TIMEOUT_MSEC);
- 	idpf_vc_core_deinit(adapter);
- 	idpf_deinit_dflt_mbx(adapter);
+ 	info->ops->msi_prepare = pci_msi_prepare;
  
-@@ -267,6 +277,7 @@ static int idpf_probe(struct pci_dev *pd
- 	adapter->req_rx_splitq = true;
- 
- 	adapter->pdev = pdev;
-+	adapter->vc_xn_timeout_ms = IDPF_VC_XN_DEFAULT_TIMEOUT_MSEC;
- 
- 	err = idpf_dev_init(adapter, ent);
- 	if (err) {
---- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-@@ -194,20 +194,32 @@ static void idpf_prepare_ptp_mb_msg(stru
-  * Cleanup the mailbox queue entries of the previously sent message to
-  * unmap and release the buffer.
-  *
-+ * The transaction timeout is capped at adapter->vc_xn_timeout_ms. Once a
-+ * synchronous transaction with a shortened timeout times out, later ones
-+ * fail at once instead of waiting again.
-+ *
-  * Return: 0 if the request was successful, -%EBUSY if reset is detected
-- *	   or Tx control queue is full, other negative error code on failure.
-+ *	   or Tx control queue is full, -%ETIMEDOUT if a shortened transaction
-+ *	   already timed out, other negative error code on failure.
-  */
- int idpf_send_mb_msg(struct idpf_adapter *adapter,
- 		     struct libie_ctlq_xn_send_params *xn_params,
- 		     void *send_buf, size_t send_buf_size)
- {
-+	u32 timeout_ms = READ_ONCE(adapter->vc_xn_timeout_ms);
- 	struct libie_ctlq_msg ctlq_msg = {};
-+	int err = 0;
-+
-+	if (idpf_is_reset_detected(adapter))
-+		err = -EBUSY;
-+	else if (!timeout_ms)
-+		err = -ETIMEDOUT;
- 
--	if (idpf_is_reset_detected(adapter)) {
-+	if (err) {
- 		if (!libie_cp_can_send_onstack(send_buf_size))
- 			kfree(send_buf);
- 
--		return -EBUSY;
-+		return err;
- 	}
- 
- 	idpf_prepare_ptp_mb_msg(adapter, xn_params->chnl_opcode, &ctlq_msg);
-@@ -218,10 +230,15 @@ int idpf_send_mb_msg(struct idpf_adapter
- 	xn_params->xnm = adapter->xnm;
- 	xn_params->ctlq = xn_params->ctlq ? xn_params->ctlq : adapter->asq;
- 	xn_params->rel_tx_buf = kfree;
-+	xn_params->timeout_ms = min_t(u64, xn_params->timeout_ms, timeout_ms);
- 
- 	idpf_mb_clean(xn_params->ctlq, false);
- 
--	return libie_ctlq_xn_send(xn_params);
-+	err = libie_ctlq_xn_send(xn_params);
-+	if (err == -ETIMEDOUT && timeout_ms < IDPF_VC_XN_DEFAULT_TIMEOUT_MSEC)
-+		WRITE_ONCE(adapter->vc_xn_timeout_ms, 0);
-+
-+	return err;
- }
- 
- /**
-@@ -371,6 +388,11 @@ static int idpf_wait_for_marker_event_se
- 	struct net_device *netdev;
- 	struct idpf_tx_queue *txq;
- 	bool markers_rcvd = true;
-+	bool wait_all;
-+
-+	/* On shutdown, once one marker is missing, don't wait for the rest */
-+	wait_all = READ_ONCE(qs->adapter->vc_xn_timeout_ms) >=
-+		   IDPF_VC_XN_DEFAULT_TIMEOUT_MSEC;
- 
- 	for (u32 i = 0; i < qs->num; i++) {
- 		switch (qs->qs[i].type) {
-@@ -380,7 +402,8 @@ static int idpf_wait_for_marker_event_se
- 			netdev = txq->netdev;
- 
- 			idpf_queue_set(SW_MARKER, txq);
--			idpf_wait_for_sw_marker_completion(txq);
-+			if (markers_rcvd || wait_all)
-+				idpf_wait_for_sw_marker_completion(txq);
- 			markers_rcvd &= !idpf_queue_has(SW_MARKER, txq);
- 			break;
- 		default:
---- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.h
-+++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.h
-@@ -7,6 +7,7 @@
- #include <linux/net/intel/virtchnl2.h>
- 
- #define IDPF_VC_XN_DEFAULT_TIMEOUT_MSEC	(60 * 1000)
-+#define IDPF_VC_XN_SHUTDOWN_TIMEOUT_MSEC	500
- 
- struct idpf_adapter;
- struct idpf_netdev_priv;
 
 
