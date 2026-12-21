@@ -1,65 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875292;
-	b=KzlsdHpTYJk5MEjtBkZuD2Gv1UybYRciCvh1bgLWEDFOEnMm7i6I5dQ887hsJRRsCgTU
-	 qxpLyqM21qceEUikTQhmKeIGHl7yQYQooBAz/GaOjbq1138gnHa2Wtq3b5GS1eZuG/zjd
-	 CDUAf1Rp7kWNx92VVXMkk+4Z8117XoqK1fPMaayUsrl8KJNdEbt8q/D3OvkceQr0unbly
-	 N2InCCEQMrhR+Gzxw9kFsq6UXATwxXmTTImKnAWV7lLsIrqIb+8mQW96k7g5zDrLut56C
-	 QAz8jciLpfPww0g7lY2ULTPbdBmIX8Y5jwUtHNu1aYxNcco9+P6OMXey6wDTf493eag==
+	t=1797875294;
+	b=GYRVo6XX6mrhshv4LbUejUFyFlYXiSBKKaLMDo81JzILDh4ZE4Mr+QXmNNjwF1Y8dHtl
+	 XGT5u7NMCMyH4OZt1ep70owEJesGN42DEHFATdsmup8A75fjj6Y+6pQzrEbakZ0eGLNHx
+	 OvosHBnSU9fp1H5pPKnOKZCnzCkGBysvqvbuaBVgQjW6+u0Ki98m08iHyh05bWevRfYw0
+	 N4F1lL7WTBKvTXvY2V6HraJex4YD29Ew9BNOAeD3RbtZFxXboATKHoZMWtM+4nQP+MVvX
+	 ABSow8FL3Eo53DY4Mt2Hs3tWJVWECqCbRxCfgiZ2xZPfTMxF2HLGBNYc1bxUuomRIWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875292;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875294;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=cRbK79lSDrFnyMCjX6ljL4vXBGv4C8P/Zi4HT88fcIg=;
-	b=l+VIC4xFu+Meb3wSZeNxHUhatyrEwfoD/e5Wbl8Yh3aJUoVWlGedQxuAoU3jMvp0Xtyq
-	 icqCSqqT5i+y47noldpkjsmWxg3F+VSn3jSZZa5qO1L0bNOiRYWPVwwcBuQxAYO4+Vy+8
-	 SttRrc/bRjIb64tPlazZ0ae8xXj7x3kmJHbJJxBUbqHGONcTYm3sisN0r8UvzAHX/ApQu
-	 ++YyuhT89cUKSJRHT2M0CWvZ4Sm6NbwnXygknlZjYEHivf4KRoqelIjAdFJmhqkZEs13P
-	 Wbnxw/Z2tYo7nWpG7Mt3RGWlC+X0M4wPy0+v9YIto7EPYyG8Mz2bLlb4lh+Y6ZCMilw==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=xNuetUpItdjfAbkEuOvwxLjcjDJ3lZHfLlMnjPY5AH4=;
+	b=NR77vjn+ZlZfSySfVmCr3m1HA+EdA1lx3Yojcc9fqZgsYa8+hDWpyGMpUQXpUWzmVcpE
+	 bRzmmDBlY/aXzwmGmR++ZT8v3lyp8s5YGtlaTNgL/NS48fct901BB0cGZW2FCtXfH9GlN
+	 89NEAxEUuzkBh4NbewAHlDEygBRA53P+gS18t+5c437NYqdzoQPGjk6dAPbU6TGjOtG58
+	 THsedg2Md+/7wJLVV4yBhjYmsMIEnEilOkBpqME+GLiB1qwiu7lbCxKoW7WigtA2fiytq
+	 N2Mpn8uOwwdkqG9JtPuTt54vnnKWypzZXCpioP9Bnbs6h1HMEscic0T7TP79cgB5Atw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lQ/HT+vq";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Im0HtdqM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C70196074F9E;
-	Mon, 21 Dec 2026 17:48:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BB13619BA1E;
+	Mon, 21 Dec 2026 17:48:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQ/HT+vq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFC6B1F000D9;
-	Mon, 21 Dec 2026 17:48:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Im0HtdqM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4652B1F00AE7;
+	Mon, 21 Dec 2026 17:48:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875292;
-	bh=cRbK79lSDrFnyMCjX6ljL4vXBGv4C8P/Zi4HT88fcIg=;
+	s=k20260515; t=1797875294;
+	bh=xNuetUpItdjfAbkEuOvwxLjcjDJ3lZHfLlMnjPY5AH4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lQ/HT+vqXq1tJ5GapgkpZQpR1qc5DplSEEIG7Y7GxboCOOhgfgnZ1T87WSIuwDK0n
-	 xo5jwQLgBEZsES3uFxUkJVwVIzCygWkRY5OE06NU9HxZIL/7FfhPN4Qnmlark/x9SZ
-	 K418pLugyTTH89nc4pPu3i7Jo3SBTJTh+6OLuKiIl0zGvJkuaaPx6+bWab8sEGmpnx
-	 tABuacn8hAoR2RmBCfqlZ/jBMe033GZIwKaW39FJe4QRlReSsxzFmdRMF/zr+LPNYT
-	 zXdJgBlBlquU8FF3g5aYA1lzk4xGJKFXcGzCulxCgoiJHotNcOaKurJTdxtLDPuXSR
-	 gmih2oTo/E61w==
+	b=Im0HtdqMqlj/DI7F90SejHkGRbcebxVjqE6G3NXBS6CXnUipoyXKzgkX7C1BsjaU5
+	 MYZYdStW8PAsghAssP/YYSqlFWqf5Lgr57qm7gHoL1kd5AVwk1YPbE7H+G1sxL/fO1
+	 dJpmyfusaayuTnkCcsEjMa4HKHso2NpwvpUbddh7USbzpNtE/T7Ao7GRYgIiqt3H/X
+	 8OK3AFtjUq6YM4G85TvqcRJ3IRoY5T+zA4BiIcPNJajhhvUbRn4hFM4Hc9BJZsMGvV
+	 Zmuq7ZVBxjtCjzbp/XEqRKB1y9ulLrCW1DOAmvSOsv3QZQ5n31scBDxU4hXiDRAFMf
+	 mWLq64f1onE2A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Hannes Laimer <h.laimer@proxmox.com>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	Petr Machata <petrm@nvidia.com>,
-	Gabriel Goller <g.goller@proxmox.com>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
-	Paolo Abeni <pabeni@redhat.com>,
+Cc: Fabrice Gasnier <fabrice.gasnier@foss.st.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	shuah@kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] selftests: forwarding: vxlan_reserved: add gbp changelink test
-Date: Mon, 21 Dec 2026 12:07:34 -0500
-Message-ID: <20261221171316.1184659-1139-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] usb: typec: mux: gpio-sbu: enable when only used for orientation
+Date: Mon, 21 Dec 2026 12:07:35 -0500
+Message-ID: <20261221171316.1184659-1140-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,179 +67,300 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Hannes Laimer <h.laimer@proxmox.com>
+From: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
 
-[ Upstream commit e7cb2f638f7e4f5f95ca7956566de70e5e915ba3 ]
+[ Upstream commit 40a050c1bca6ddad5546feb88950b03b87dc8fc6 ]
 
-On a device created with gbp, run the reserved bit probes before and
-after an unrelated changelink. Check that what the device accepts has
-not changed.
+When used as orientation-switch only (no mode-switch, e.g. no altmode),
+the optional enable gpio remains disabled.
+Enable it from the switch_set() routine, in this case, when the
+orientation is set and the enable-gpios property has been provided.
+Move enable GPIO configuration after the swapped configuration has
+been done, to avoid possible glitches in case both signals are changed.
 
-Signed-off-by: Hannes Laimer <h.laimer@proxmox.com>
-Reviewed-by: Nikolay Aleksandrov <razor@blackwall.org>
-Reviewed-by: Petr Machata <petrm@nvidia.com>
-Link: https://patch.msgid.link/20261023-b4-vxlan-changelink-gbp-v1-2-f0d13951c09b@proxmox.com
-Tested-by: Gabriel Goller <g.goller@proxmox.com>
-Reviewed-by: Gabriel Goller <g.goller@proxmox.com>
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Link: https://patch.msgid.link/20260826-usb-fusb340-v1-v3-2-11927682504d@foss.st.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Applying the analysis checklist to this tree:
+The orientation-only enable path is missing from this v7.3.6 tree, and
+the patch turns the mux on for boards that already describe that setup.
+It should be backported.
 
-**Phase 1: Commit message**
-- Subject: `selftests: forwarding: vxlan_reserved:`, verb "add". It adds
-  a regression test for a GBP changelink case.
-- Tags: three Reviewed-by on the original posting (Nikolay Aleksandrov,
-  Petr Machata, who wrote `vxlan_reserved.sh`), and Gabriel Goller and
-  Hangbin Liu added Tested-by/Reviewed-by later. Signed off by Paolo
-  Abeni (net maintainer). Link: is patch 2/2 of series `b4-vxlan-
-  changelink-gbp-v1`. No Fixes:, Reported-by or Cc: stable, which is
-  expected for a test.
-- Body: the test creates a vxlan device with `gbp` and runs the
-  reserved-bit probes before and after an unrelated `ip link set ...
-  ageing 300`. It checks that the set of accepted bits does not change.
-- Hidden bug fix? No. This is test-only. The bug fix is patch 1/2.
+## Phase 1: Commit message forensics
 
-**Phase 2: Diff**
-- One file, +15/-0: one new entry in `ALL_TESTS`, plus new
-  `gbp_changelink_test_do()` and `gbp_changelink_test()`.
-- No kernel code changes, so runtime risk is zero. It reuses the
-  existing helpers `vxlan_device_add`, `__default_test_do` and
-  `in_defer_scope`.
-- The test expects 25 unreserved bits for GBP. That matches this tree's
-  `VXLAN_GBP_USED_BITS = VXLAN_HF_GBP | 0xFFFFFF` (1 + 24 bits) in
-  `include/net/vxlan.h:114`.
+**Record:** [usb: typec: mux] [enable] [drive the optional enable GPIO
+from the orientation switch when the device is not a mode-switch]
 
-**Phase 3: Git history**
-- Companion fix: e3a629477d52a, "vxlan: keep reserved_bits across
-  changelink". It has `Fixes: e4f8647767cf ("vxlan: Track reserved bits
-  explicitly as part of the configuration")`, and e4f8647767cf is in
-  this tree.
-- That fix is **already in v7.3.6** as 4ce635a28e1ea (`[ Upstream commit
-  e3a629477d52a ]`). The `} else if (!changelink) {` change is present
-  at `drivers/net/vxlan/vxlan_core.c:4361`.
-- The local `vxlan_reserved.sh` history goes back to d84b5dccf3ebd,
-  which added the reserved_bits selftest, and includes the later adf_*
-  renames. Comparing this file between HEAD and mainline, the only
-  difference is this 15-line commit.
-- The author (Proxmox) is not the subsystem maintainer. The test was
-  reviewed by the original test author (Petr Machata).
+Tags present:
+- `Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>` (Type-C
+  maintainer)
+- `Signed-off-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>`
+- `Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>`
+- `Link: https://patch.msgid.link/20260826-usb-
+  fusb340-v1-v3-2-11927682504d@foss.st.com`
 
-**Phase 4: Mailing list**
-- `b4 dig` found `[PATCH net 2/2]` in the thread "[PATCH net 0/2] vxlan:
-  keep reserved_bits on changelink" (10 messages). It was sent to the
-  `net` fixes tree, not net-next, as a regression test for the fix. The
-  thread has review tags and no objections. Nobody in it nominated it
-  for stable.
+No `Fixes:`, `Reported-by:`, `Tested-by:`, or `Cc: stable`. That absence
+is expected for this review.
 
-**Phase 5: Code semantics**
-- Not applicable beyond the helper check: no kernel functions are
-  touched. Everything the test calls exists locally: `in_defer_scope`
-  (`net/lib/sh/defer.sh:119`), `adf_ip_link_add` (`net/lib.sh:582`),
-  `tc_rule_stats_get` (`net/lib.sh:309`) and `link_stats_get`
-  (`forwarding/lib.sh:947`). The `lib.sh` differences from mainline
-  (`log_test_expected` and others) are not used by this test.
+The body describes a real failure: with orientation-switch only (no
+mode-switch / no altmode), `enable-gpios` stays at the probe default
+(inactive). The fix asserts it from `gpio_sbu_switch_set()` when
+orientation is normal or reverse, and programs the select GPIO before
+the enable GPIO so both edges do not glitch the switch.
 
-**Phase 6: Local tree**
-- This tree is v7.3.6. Both the buggy code and its fix are present.
-- `git apply --check` passes, so the patch applies cleanly.
+This is a hidden functional fix. "Enable" here means the switch was left
+off.
 
-**Phase 7: Subsystem**
-- kselftest for net/forwarding (vxlan). It has no runtime effect on
-  users. It matters to CI and to anyone validating stable kernels.
+## Phase 2: Diff analysis
 
-**Phase 8: Impact and risk**
-- Benefit: this tree already carries the vxlan fix, and nothing here
-  tests it. Without this test, a later stable change could bring the
-  regression back unnoticed: GBP packets silently dropped after any
-  changelink. This was a real user-hit bug (ifupdown2).
-- Risk: none for the kernel. The only possible downside is a test
-  failure, and the bit count matches this tree's code.
+**Record:** `drivers/usb/typec/mux/gpio-sbu-mux.c`, +10/−3. Functions:
+`gpio_sbu_switch_set()`, `gpio_sbu_mux_probe()`. Single-file surgical
+change.
 
-**Phase 9: Synthesis**
-- For: it is the selftest half of a 2-patch `net` fix series whose fix
-  is already in this tree; it applies cleanly; it changes only test
-  code; it was reviewed by the test's author.
-- Against: it does not fix a kernel bug by itself.
-- Stable rules: (1) correct and tested: PASS (Tested-by, multiple
-  reviews). (2) Real bug: PASS indirectly, since it covers a real user-
-  hit bug whose fix is in this tree. (3) Important: PASS for the bug it
-  covers (silent packet drops). The test itself is not a fix. (4) Small:
-  PASS (+15 lines). (5) No new features or APIs: PASS. (6) Applies:
-  PASS.
-- Exception category: none formally. Stable trees routinely take a
-  selftest that goes with a backported fix.
+Before: `enabled` is copied from the saved flag.
+`TYPEC_ORIENTATION_NONE` forces it false. Normal/reverse only update
+`swapped`. The enable GPIO is written only when that flag changes, so it
+stays low unless `gpio_sbu_mux_set()` later sets it for a DisplayPort
+state. Enable is written before select.
 
-**Verification**
-- [Phase 1] Read the commit tags and body for e7cb2f638f7e4 on
-  origin/master (v7.4-rc5).
-- [Phase 2] Diff is +15 in one shell script. Confirmed
-  `VXLAN_GBP_USED_BITS` in `include/net/vxlan.h:114` gives 25 bits,
-  matching the test's expected count.
-- [Phase 3] `git merge-base --is-ancestor e4f8647767cf HEAD` succeeded,
-  so the Fixes target is in the tree. 4ce635a28e1ea is the 7.3.y
-  backport of e3a629477d52a, and the `else if (!changelink)` change is
-  at `vxlan_core.c:4361`.
-- [Phase 3] Comparing `vxlan_reserved.sh` between HEAD and origin/master
-  shows only this commit's +15 lines.
-- [Phase 4] `b4 dig -c e7cb2f638f7e4` found the series `[PATCH net 0/2]
-  vxlan: keep reserved_bits on changelink`. The saved mbox has 10
-  messages and none mention stable.
-- [Phase 5] Grepped for each helper the test calls; all exist in the
-  local `lib.sh`, `forwarding/lib.sh` and `lib/sh/defer.sh`.
-- [Phase 6] `git describe HEAD` returns v7.3.6. `git format-patch | git
-  apply --check` succeeds.
-- UNVERIFIED: I did not run the selftest on a 7.3.6 kernel.
+After: probe stores `device_property_read_bool(dev, "mode-switch")`
+before `typec_switch_register()`. If that property is absent,
+normal/reverse set `enabled = true`. Select is written first, then
+enable.
 
-This test-only commit is the regression test for a vxlan fix that is
-already in this 7.3.6 tree. It applies cleanly, uses only helpers that
-exist here, its expected bit count matches this tree's code, and it
-cannot affect the running kernel.
+Bug class: logic/correctness on the cable-orientation path. Devices that
+are not mode-switches never reach the altmode path that turns the switch
+on.
+
+Quality: the new assignment is gated on `!mode_switch`, so altmode
+boards keep enable under `gpio_sbu_mux_set()`.
+`gpiod_set_value_cansleep(NULL, …)` is a silent no-op (`validate_desc()`
+returns 0 for NULL), so orientation-only nodes without `enable-gpios`
+stay safe. The property is read before registration, which closes the
+probe race called out on v1. No new API, no lock-order change, no public
+structure change.
+
+## Phase 3: Git history
+
+**Record:** The enable-stays-low behavior comes from `065ded319d39c`
+(2023-01-24, "usb: typec: mux: Introduce GPIO-based SBU mux"), which is
+an ancestor of HEAD. `df1c5d55abc11` (2024-06-04) made the enable GPIO
+optional for orientation-only use and did not start driving it. Recent
+history of this file is that introduction, the optional-GPIO change,
+sleep-capable GPIO access, and the platform-remove conversion. No
+prerequisite series is missing. `device_property_read_bool()` is already
+in `include/linux/property.h`. The patch is standalone; patch 1/2 of the
+same series only adds an `onnn,fusb340` compatible and is not required
+for this driver change.
+
+Fabrice Gasnier is a long-time STM32/USB contributor, not the gpio-sbu
+author. Heikki Krogerus maintains the Type-C mux core.
+
+## Phase 4: Mailing list
+
+**Record:** Thread `20260826-usb-
+fusb340-v1-v3-2-11927682504d@foss.st.com` (9 messages). Series is
+`[PATCH v3 0/2]`, and this commit is patch 2/2. Cover letter: FUSB340 on
+STM32MP25 DK is an orientation-only SuperSpeed switch whose enable pin
+is a SoC GPIO, so the switch never turns on. v1 was acked by Heikki.
+v2/v3 moved the property read before `typec_switch_register()` and the
+enable write after the select write, matching the v1 review notes. v3 is
+the applied version. Greg took the series. Xu Yang questioned putting a
+SuperSpeed switch compatible in the SBU binding (patch 1/2 only); no NAK
+of the driver change. No `Cc: stable` in the thread. A lore stable
+search page did not mention this subject.
+
+## Phase 5: Call chain
+
+**Record:** Modified functions are `gpio_sbu_switch_set` and
+`gpio_sbu_mux_probe`.
+
+`gpio_sbu_switch_set` is the `typec_switch_desc.set` callback. Callers:
+`typec_switch_set()` → `typec_set_orientation()`. That is reached from
+TCPM (`tcpm_mux_set()`, used by the PTN5110/TCPCI ports on the i.MX
+boards), UCSI, and TI TPS6598x. It runs when a cable orientation is
+detected, which is a normal plug-in path, not an error path.
+
+`gpio_sbu_mux_set` runs only if a consumer found the device via the
+`mode-switch` property (`fwnode_typec_mux_get()`). Without that property
+the mux callback is never invoked, which is why enable stayed false.
+
+No sibling driver in this tree has the same missing orientation-enable
+assignment.
+
+## Phase 6: This tree (v7.3.6)
+
+**Record:** `git describe HEAD` is `v7.3.6`. `Makefile` is `VERSION=7`,
+`PATCHLEVEL=3`, `SUBLEVEL=6`. `drivers/usb/typec/mux/gpio-sbu-mux.c`
+matches the pre-patch blob `1834f1a2dd9d`. `mode_switch` is absent. The
+patch applies cleanly.
+
+In-tree users of `gpio-sbu-mux` with `enable-gpios` and `orientation-
+switch` and without `mode-switch`, wired to USB-C `port@1` (SuperSpeed):
+
+- `arch/arm64/boot/dts/freescale/imx8qxp-mek.dts` (since
+  `2faf4ebcee2e5`, 2023-04-06)
+- `arch/arm64/boot/dts/freescale/imx8qm-mek.dts` (since `b237975b2cd58`,
+  2024-09-04)
+- `arch/arm64/boot/dts/freescale/imx8mp-ultra-mach-sbc.dts` (since
+  `d1c1400bd3b8b`, 2025-08-20)
+
+Binding `5220d8b04a840` already allows a missing `mode-switch` for the
+i.MX8QXP CBDTU02043. Qualcomm boards that also have `mode-switch` keep
+the old altmode enable path. Orientation-only nodes with no enable GPIO
+(Huawei Gaokun, Aquila) hit the NULL-GPIO no-op. `onnn,fusb340` and the
+STM32MP25 DT are not in this tree; the same bug is already present on
+the three i.MX boards. No earlier fix for this behavior is in the file
+history.
+
+## Phase 7: Subsystem
+
+**Record:** USB Type-C mux, `CONFIG_TYPEC_MUX_GPIO_SBU`. Criticality:
+IMPORTANT for boards that route SuperSpeed through this GPIO switch;
+peripheral relative to the whole kernel. The driver has been stable
+since 2023 with only small follow-ups.
+
+## Phase 8: Impact and risk
+
+**Record:** Affected population is config- and board-specific
+(`CONFIG_TYPEC_MUX_GPIO_SBU` plus an orientation-only node that has
+`enable-gpios`). Trigger is plugging a USB-C cable so TCPM/UCSI sets
+orientation. Not an unprivileged software trigger. Failure mode: the
+enable GPIO stays inactive, so the SuperSpeed switch stays off and the
+port falls back to USB 2.0. Severity HIGH for those boards (link does
+not come up at SuperSpeed), not a panic or memory-safety bug.
+
+Benefit: those boards get a working SuperSpeed mux; altmode laptops are
+unchanged. Risk: low. About ten lines, maintainer-acked, behavior change
+limited to `!mode_switch`.
+
+## Phase 9: Synthesis
+
+For backporting: the enable pin is never asserted on a real plug-in
+path; three in-tree boards hit it; the fix is small, correct, and acked
+by the Type-C maintainer; altmode users keep the old enable policy; NULL
+enable GPIOs stay safe; the patch applies to this file as-is.
+
+Against: not a crash, leak, or CVE; the series was written for STM32MP25
+hardware whose DT is not here yet; no `Tested-by` on the i.MX boards; no
+stable nomination. Those do not outweigh a broken SuperSpeed switch on
+boards this tree already ships.
+
+Stable checklist:
+1. Obviously correct and tested: PASS (code matches the DT model; Heikki
+   acked v1 and v3; v3 includes the probe-order and glitch fixes)
+2. Fixes a real bug that affects users: PASS (i.MX8QM/QXP MEK and
+   Ultratronik i.MX8MP)
+3. Important issue: PASS (SuperSpeed path left disabled)
+4. Small and contained: PASS (+10/−3, one file)
+5. No new features or APIs: PASS (uses the existing `mode-switch`
+   property)
+6. Applies to this tree: PASS (blob `1834f1a2dd9d` is the current file)
+
+Not a device-ID, quirk-table, DT-only, build, or documentation
+exception. It is a driver logic fix for hardware that is already
+described.
+
+## Verification
+
+- [Phase 1] Parsed subject and tags from the supplied message; Acked-by
+  Heikki Krogerus, SOB Fabrice Gasnier and Greg KH, Link msgid
+  `20260826-usb-fusb340-v1-v3-2-11927682504d@foss.st.com`. No
+  Fixes/Reported-by/Tested-by/Cc stable.
+- [Phase 2] Diff is +10/−3 in `gpio_sbu_switch_set` and
+  `gpio_sbu_mux_probe`. Current file matches that pre-image.
+- [Phase 2] `gpiod_set_value_cansleep()` uses `VALIDATE_DESC()`;
+  `validate_desc()` returns 0 for NULL with no warning
+  (`drivers/gpio/gpiolib.c`).
+- [Phase 3] `git blame`: switch logic from `065ded319d39c` (2023-01-24);
+  optional enable from `df1c5d55abc11` (2024-06-04). Both are ancestors
+  of HEAD.
+- [Phase 3] `git log --oneline -- drivers/usb/typec/mux/gpio-sbu-mux.c`:
+  no `mode_switch` commit. `device_property_read_bool` exists in
+  `include/linux/property.h`.
+- [Phase 4] `b4 mbox` on the msgid: v3 2/2, cover letter describes
+  STM32MP25 FUSB340 SuperSpeed enable stuck off. Heikki Acked-by. v1→v3
+  fixed probe ordering and GPIO order. Xu Yang's comment is about the
+  FUSB340 compatible in patch 1/2.
+- [Phase 4] Stable lore search page had no hit for this subject. No
+  stable nomination in the thread.
+- [Phase 5] `typec_set_orientation()` calls `typec_switch_set()`; TCPM
+  calls it from `tcpm_mux_set()`. `fwnode_typec_mux_get()` matches only
+  nodes with `mode-switch`.
+- [Phase 6] `git describe HEAD` → `v7.3.6`. File blob
+  `1834f1a2dd9dd082648050c6aace4124ed70fd38`. `mode_switch` absent.
+- [Phase 6] DT: `imx8qxp-mek.dts`, `imx8qm-mek.dts`, `imx8mp-ultra-mach-
+  sbc.dts` have `enable-gpios` + `orientation-switch` and no `mode-
+  switch`, linked to connector `port@1`. Binding says `port@1` is
+  SuperSpeed. `onnn,fusb340` is not in `gpio-sbu-mux.yaml`.
+- [Phase 8] Failure is a disabled SuperSpeed switch on cable
+  orientation, not an oops. Altmode nodes keep `mode_switch == true`, so
+  enable stays under `gpio_sbu_mux_set()`.
+- UNVERIFIED: no runtime test on i.MX hardware, and the CBTU02043 pin
+  datasheet was not fetched. The DT `enable-gpios` flags plus the driver
+  treating logical 1 as "enabled" are what the code and bindings say.
 
 **YES**
 
- .../selftests/net/forwarding/vxlan_reserved.sh    | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ drivers/usb/typec/mux/gpio-sbu-mux.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/tools/testing/selftests/net/forwarding/vxlan_reserved.sh b/tools/testing/selftests/net/forwarding/vxlan_reserved.sh
-index 7098451237271..0ce264cc57f82 100755
---- a/tools/testing/selftests/net/forwarding/vxlan_reserved.sh
-+++ b/tools/testing/selftests/net/forwarding/vxlan_reserved.sh
-@@ -40,6 +40,7 @@
- 	reserved_31_test
- 	reserved_56_test
- 	reserved_63_test
-+	gbp_changelink_test
-     "}
+diff --git a/drivers/usb/typec/mux/gpio-sbu-mux.c b/drivers/usb/typec/mux/gpio-sbu-mux.c
+index 1834f1a2dd9dd..b1aa976aca240 100644
+--- a/drivers/usb/typec/mux/gpio-sbu-mux.c
++++ b/drivers/usb/typec/mux/gpio-sbu-mux.c
+@@ -17,6 +17,7 @@ struct gpio_sbu_mux {
  
- NUM_NETIFS=4
-@@ -338,6 +339,20 @@ reserved_63_test()
- 	    reserved_test 63
- }
+ 	struct typec_switch_dev *sw;
+ 	struct typec_mux_dev *mux;
++	bool mode_switch;
  
-+gbp_changelink_test_do()
-+{
-+	vxlan_device_add gbp
-+	__default_test_do 25 "gbp"
-+	ip link set dev vx1 type vxlan ageing 300
-+	__default_test_do 25 "gbp after changelink"
-+}
+ 	struct mutex lock; /* protect enabled and swapped */
+ 	bool enabled;
+@@ -40,19 +41,24 @@ static int gpio_sbu_switch_set(struct typec_switch_dev *sw,
+ 		enabled = false;
+ 		break;
+ 	case TYPEC_ORIENTATION_NORMAL:
++		if (!sbu_mux->mode_switch)
++			enabled = true;
+ 		swapped = false;
+ 		break;
+ 	case TYPEC_ORIENTATION_REVERSE:
++		if (!sbu_mux->mode_switch)
++			enabled = true;
+ 		swapped = true;
+ 		break;
+ 	}
+ 
+-	if (enabled != sbu_mux->enabled)
+-		gpiod_set_value_cansleep(sbu_mux->enable_gpio, enabled);
+-
+ 	if (swapped != sbu_mux->swapped)
+ 		gpiod_set_value_cansleep(sbu_mux->select_gpio, swapped);
+ 
++	/* If both enabled and swapped transition, set enable GPIO after to avoid glitches */
++	if (enabled != sbu_mux->enabled)
++		gpiod_set_value_cansleep(sbu_mux->enable_gpio, enabled);
 +
-+gbp_changelink_test()
-+{
-+	in_defer_scope \
-+	    gbp_changelink_test_do
-+}
-+
- trap cleanup EXIT
+ 	sbu_mux->enabled = enabled;
+ 	sbu_mux->swapped = swapped;
  
- setup_prepare
+@@ -120,6 +126,7 @@ static int gpio_sbu_mux_probe(struct platform_device *pdev)
+ 	sw_desc.fwnode = dev_fwnode(dev);
+ 	sw_desc.set = gpio_sbu_switch_set;
+ 
++	sbu_mux->mode_switch = device_property_read_bool(dev, "mode-switch");
+ 	sbu_mux->sw = typec_switch_register(dev, &sw_desc);
+ 	if (IS_ERR(sbu_mux->sw))
+ 		return dev_err_probe(dev, PTR_ERR(sbu_mux->sw),
 -- 
 2.53.0
 
