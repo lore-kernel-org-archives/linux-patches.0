@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869362;
-	b=IzIr+anuQp8ZkJPHfsp/Zwn+gFdzbY/E0cB5ekCYYVjk9/K+mWxVhSIBnv8D9oTHN4YF
-	 br39kfivPbpNUDwCJM3nuluUtMDpHKV+7LhsWw8J6wTA4wWdY5/PG+aZaslerc7qxe8V1
-	 tAENzDyxLgY0wue3btqUcqxZaPyBas6cPf74LW0X78EjwcFfMZ7g3QoiDFoYyjILWfB3s
-	 A1+7jkS2B6/SqdEuT1L8rcIV5gYjA/Z51R1fXzi+rX8XzYtsY0F0MYJcR1bPeBZKGewLy
-	 HZmVANQft+VD5P3NMyTH//eM1CuwJBvKFAm4RWDd5fUW3Gs5KU4oiXohNfRe4LWYgMQ==
+	t=1797869365;
+	b=e5f6Sgbo6fV47GFDML7HEhfdSRx6ai80do4Mbo+eCgu5S0pnTfV792jiB1IU++djf8VL
+	 i2wSsuFhzhqGQvN+QpkTvTX8/1C8TcYzOWXDrFBM3aIkzKGz56XiumVOmxX8FGrQUTAOc
+	 sOnMAlJxqNyE7aWX6IqrYohzKe+5S9BPdMJheDr6+lHzLZGMZzgd43GF69YeCE6jN8hQU
+	 onBXNUH/zq7PacnXjpQgOMXYf32aYhoh7170rd+YOV5ITUImSR+AHO1mu5NAPNIHxKboV
+	 QExUbMoCX7U+MeFOhwvw722UApnUxKx2CnCUv6aMLakqjvPZixJdxtwhLaJNhVlyANQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869362;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869365;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zp0AJIGywFBCffMY4/Pa7kYpz5pBunCt0xBxLKzZjpg=;
-	b=fRUvDoktdGsnNngt4FC9w0qorQRyEOgxFCO1VkaWGJ6dliXFPmDxTuAlIm8hB0AeHW4M
-	 dkXB9n4yNae+Vowxq9Sh8kqzXCxcQBoQ68DQ/h+bfaLBkQ7ZG/X/sUlLRJ1EG/cF8Edd6
-	 DNARnBuytsgzs997ZrTnxbqAJmzuwv17njFv+vSepuzxrPJCYD9SNLCUNorTKhIRuUSqb
-	 pCOGQnB78eYsRrkRTGM7rFSVfBhF71ug4lExJnanprxUiFZFKH9/nXHo+q6ReJjGi/Zs5
-	 egTXMTZOELsRG4ueyoJP2OONYKL3FTETQ/99vhE9moTZ8YaAzFPah0fLDBesEilZjgA==
+	bh=dRV5+tV79OpmexcZOaZvrjimErEX+tWmX8mL49T7kUA=;
+	b=gxx6jqni4zo0LV4yhFsdsUcockSKkDd02QBPJf9WzpQkOpiPjAa4DAsIoxGvav7OLvbq
+	 1NRfYITTh+OP+7pKaO/lZ+0geLtsDOTZ66LP8Jm9hlA4D1OxNY9y5cDNUdWEX0OEjrywF
+	 JzQ3rEFV0gtWD4ZGFHkvxJkAbOyPEx2VjKyq69Lh/CNW4fzw67/I/QJFxMMCeHU3J+9Mm
+	 S6YlnDAlHjZPOufax7Yi3fBdz5KgQUXcUfuHo9bACCfyKnq/TP10UFnyT5Uq9UFe0bNuu
+	 goAZhS8I9E1Eto2gg38mFcmQQa7h9Lna1XYapUJh7TOedaPn4zeHM+2gZq8oIrEOpdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BcgvH4tv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="lB/ILLvV";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF971606A31A;
-	Mon, 21 Dec 2026 16:09:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58C5A606A31A;
+	Mon, 21 Dec 2026 16:09:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BcgvH4tv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38E7D1F000D9;
-	Mon, 21 Dec 2026 16:09:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lB/ILLvV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B94071F000D9;
+	Mon, 21 Dec 2026 16:09:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869362;
-	bh=zp0AJIGywFBCffMY4/Pa7kYpz5pBunCt0xBxLKzZjpg=;
+	s=korg; t=1797869365;
+	bh=dRV5+tV79OpmexcZOaZvrjimErEX+tWmX8mL49T7kUA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BcgvH4tv2i/z5e7SqQMvzaRrKsV+1Wv2P5v+vOGTJ0IXTvyRqSpxz4MzlThbCPUvB
-	 w8x7ZY2B6x6QaZhOMCncVzY1DvjoVBdANhNNbKi5O5uLU27FOqFEhC5NK6iZKHcUwS
-	 YATguNUAhIutNdQ1v99TNW0oIpEZwbn8GqLu7+1k=
+	b=lB/ILLvVDYaiItlcCp5kx0lMhsh/Uabz5yXIbWN+8C0h59nGM571pM+yNiDT0kkHu
+	 a2CgyZ3B+eCeC7yQqFKmVQg5IhQx3Msl+y7AYo0pk19j+SVJY2NXxu1I0taXwsxxyD
+	 rGeFXVaR0Y+jKtG/F77XKOCStF+hzcQVn1D+xoPM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Gwanhyun Lee <gwanhyunlee@gmail.com>,
-	Junyoung Jang <graypanda.inzag@gmail.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Alexandre Marquet <tb@a-marquet.fr>,
+	Inki Dae <inki.dae@samsung.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 323/359] tap: clamp zero-copy copylen to remaining payload length
-Date: Mon, 21 Dec 2026 16:53:43 +0100
-Message-ID: <20261221155113.532655805@linuxfoundation.org>
+Subject: [PATCH 7.3 314/359] drm/exynos: dp: Enable pipe clock from encoder enable/disable callbacks
+Date: Mon, 21 Dec 2026 16:53:34 +0100
+Message-ID: <20261221155113.327426649@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -70,55 +69,137 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Junyoung Jang <graypanda.inzag@gmail.com>
+From: Marek Szyprowski <m.szyprowski@samsung.com>
 
-[ Upstream commit b8803d4874ac87bc98e5fd14392d472841c4507f ]
+[ Upstream commit da9b42f6ff546bef4e49f757b3c48ecc78908baa ]
 
-tap_get_user() chooses GOODCOPY_LEN when the virtio hdr_len is zero,
-without limiting it to the payload remaining after the virtio header.
-A 246-byte padded header and a 14-byte Ethernet frame give vhost-net a
-260-byte TX descriptor, above its 256-byte zero-copy threshold. The
-128-byte skb head then contains only 14 copied bytes; the rest can be
-transmitted as stale kernel heap contents.
+The FIMD -> DP video (pipe) clock is switched from the analogix_dp
+runtime PM callbacks through plat_data->power_on()/power_off(). This
+only works if the DP device runtime suspends while the encoder is still
+attached to the CRTC, i.e. synchronously from the bridge disable path,
+and runtime resumes from the bridge enable path. Otherwise power_off()
+bails out with -EPERM because encoder->crtc is already NULL, the FIMD
+driver keeps its cached dp_clk_enabled state set, and after FIMD loses
+power during system suspend the clock is never enabled again. Enabling
+the bridge on resume then fails on Exynos5250 Snow:
 
-The original macvtap zero-copy support introduced the copylen choice.
-Commit bab632d69ee4 ("vhost: vhost TX zero-copy support") connected
-the in-tree vhost-net caller, so this case predates the v6.15 header
-validation regression.
+  exynos-dp 145b0000.dp-controller: Timeout of slave video streamclk ok
+  exynos-dp 145b0000.dp-controller: unable to config video
+  [drm:analogix_dp_bridge_atomic_enable [analogix_dp]] *ERROR* dp commit error, ret = -110
+  exynos-dp 145b0000.dp-controller: failed to set bridge, retry: 0
+  ...
+  exynos-dp 145b0000.dp-controller: too many times retry set bridge, give it up
 
-Clamp copylen to the remaining payload before allocating the skb. This
-also covers cases where the entire frame fits in the skb's linear area.
+This happens whenever the DP device stays runtime active across the
+display disable, for example when runtime PM is blocked by writing "on"
+to its power/control sysfs attribute. Since commit f2b556e3dad6 ("PM:
+runtime: Update last_busy before calling rpm_suspend() in rpm_idle()")
+it also happens by default, because pm_runtime_put_sync() in the bridge
+disable path now only schedules an autosuspend after the 100ms delay and
+the device is runtime suspended only later by
+pm_runtime_force_suspend().
 
-An AI-assisted code review found this issue. An x86-64 QEMU/vhost-net
-reproducer observed a 128-byte frame from 14 input bytes, including a
-114-byte uncopied tail. The patched kernel delivered 14 bytes in the
-same test and in 400 repeated short-frame sends.
+Tie the pipe clock to the display state instead of the DP device power
+state: enable it from the encoder .enable callback and disable it from
+the encoder .disable callback. The atomic helpers call them after the
+CRTC is enabled and before the bridge enable, and after the bridge
+disable and before the CRTC disable, so the FIMD is active, the clock
+is running when the analogix DP configures the video input, and
+encoder->crtc is valid in both cases. This also matches the other Exynos
+DRM drivers, which switch the pipe clock from their enable/disable
+callbacks.
 
-Fixes: 97bc3633bec7 ("macvtap: macvtapTX zero-copy support")
-Co-developed-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
-Signed-off-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
-Signed-off-by: Junyoung Jang <graypanda.inzag@gmail.com>
-Reviewed-by: Willem de Bruijn <willemb@google.com>
-Link: https://patch.msgid.link/20261119144241.360238-3-graypanda.inzag@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Fixes: 3424e3a4f844 ("drm: bridge: analogix/dp: split exynos dp driver to bridge directory")
+Fixes: 73f613908eb1 ("drm/bridge: analogix_dp: move platform and PHY power handling into runtime PM")
+Closes: https://lore.kernel.org/all/av9AkwQDhB7O4wgl@google.com/
+Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
+Tested-by: Alexandre Marquet <tb@a-marquet.fr>
+Signed-off-by: Inki Dae <inki.dae@samsung.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/tap.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/gpu/drm/exynos/exynos_dp.c | 41 +++++++-----------------------
+ 1 file changed, 9 insertions(+), 32 deletions(-)
 
-diff --git a/drivers/net/tap.c b/drivers/net/tap.c
-index f22c45a76b80a..de0d817657afd 100644
---- a/drivers/net/tap.c
-+++ b/drivers/net/tap.c
-@@ -613,6 +613,8 @@ static ssize_t tap_get_user(struct tap_queue *q, void *msg_control,
- 		struct iov_iter i;
+diff --git a/drivers/gpu/drm/exynos/exynos_dp.c b/drivers/gpu/drm/exynos/exynos_dp.c
+index e1c9e2946b8ac..aae19cc992873 100644
+--- a/drivers/gpu/drm/exynos/exynos_dp.c
++++ b/drivers/gpu/drm/exynos/exynos_dp.c
+@@ -33,8 +33,6 @@
  
- 		copylen = clamp(hdr_len ?: GOODCOPY_LEN, ETH_HLEN, good_linear);
-+		/* The remaining payload may be shorter than copylen. */
-+		copylen = min_t(unsigned long, copylen, len);
- 		linear = copylen;
- 		i = *from;
- 		iov_iter_advance(&i, copylen);
+ #include "exynos_drm_crtc.h"
+ 
+-#define to_dp(nm)	container_of(nm, struct exynos_dp_device, nm)
+-
+ struct exynos_dp_device {
+ 	struct drm_encoder         encoder;
+ 	struct drm_device          *drm_dev;
+@@ -44,39 +42,20 @@ struct exynos_dp_device {
+ 	struct analogix_dp_plat_data plat_data;
+ };
+ 
+-static int exynos_dp_crtc_clock_enable(struct analogix_dp_plat_data *plat_data,
+-				bool enable)
+-{
+-	struct exynos_dp_device *dp = to_dp(plat_data);
+-	struct drm_encoder *encoder = &dp->encoder;
+-
+-	if (!encoder->crtc)
+-		return -EPERM;
+-
+-	exynos_drm_pipe_clk_enable(to_exynos_crtc(encoder->crtc), enable);
+-
+-	return 0;
+-}
+-
+-static int exynos_dp_poweron(struct analogix_dp_plat_data *plat_data)
+-{
+-	return exynos_dp_crtc_clock_enable(plat_data, true);
+-}
+-
+-static int exynos_dp_poweroff(struct analogix_dp_plat_data *plat_data)
+-{
+-	return exynos_dp_crtc_clock_enable(plat_data, false);
+-}
+-
+ static void exynos_dp_mode_set(struct drm_encoder *encoder,
+ 			       struct drm_display_mode *mode,
+ 			       struct drm_display_mode *adjusted_mode)
+ {
+ }
+ 
+-static void exynos_dp_nop(struct drm_encoder *encoder)
++static void exynos_dp_enable(struct drm_encoder *encoder)
++{
++	exynos_drm_pipe_clk_enable(to_exynos_crtc(encoder->crtc), true);
++}
++
++static void exynos_dp_disable(struct drm_encoder *encoder)
+ {
+-	/* do nothing */
++	exynos_drm_pipe_clk_enable(to_exynos_crtc(encoder->crtc), false);
+ }
+ 
+ static const struct drm_encoder_funcs exynos_dp_encoder_funcs = {
+@@ -85,8 +64,8 @@ static const struct drm_encoder_funcs exynos_dp_encoder_funcs = {
+ 
+ static const struct drm_encoder_helper_funcs exynos_dp_encoder_helper_funcs = {
+ 	.mode_set = exynos_dp_mode_set,
+-	.enable = exynos_dp_nop,
+-	.disable = exynos_dp_nop,
++	.enable = exynos_dp_enable,
++	.disable = exynos_dp_disable,
+ };
+ 
+ static int exynos_dp_bind(struct device *dev, struct device *master, void *data)
+@@ -185,8 +164,6 @@ static int exynos_dp_probe(struct platform_device *pdev)
+ 
+ 	/* The remote port can be either a panel or a bridge */
+ 	dp->plat_data.dev_type = EXYNOS_DP;
+-	dp->plat_data.power_on = exynos_dp_poweron;
+-	dp->plat_data.power_off = exynos_dp_poweroff;
+ 	dp->plat_data.ops = &exynos_dp_ops;
+ 
+ out:
 -- 
 2.53.0
 
