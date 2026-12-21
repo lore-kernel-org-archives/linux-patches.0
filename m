@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873406;
-	b=0ShKq5Ee0VkgkbLIDpQmiRyRuuTgJqhM47voWk6BKxj9rXr96wRrFXwOK4YZ/NHz/opL
-	 4xVE9k1CalVFoz+9Ioi8IEeMUmQpSewHvvOn7p0XwLSEb2XeSXLbOeLzCpU6TeIt5vLLi
-	 OzzpCrrYv1uliv6/PIePmIrnnO/Sq2rMSrIwOfLGAeu98hV7I5pRK4N9Q1KdX64f9XjYI
-	 h5VGhUoSfGNt6ddo9fZJ5axC3qn4yuyaWj2uwbulJ4JA1G69mZpQgU+7GLpHB7hvlYhHX
-	 7XWwOcgUhc7z0+R7IlskI5s/31JewgY4xwUR062vF3PGTI4PMJOEOVwHX8NqHlsb8bA==
+	t=1797873408;
+	b=FMLpWIeeOpeGLI/hyrmPs2NLXtYYYs1jc5rLIBtiakSkHHxrDQG2ngR+Ftl2+nGn4fuM
+	 uTO+Co1bzeNI07aYcAi1LHpiMS64FPlZ0wfBNqBwlWDyzj98Ayr15yteKeLK90dsIFyMv
+	 zy94C8WSa8284ct+vjD/e7Oltvtq/dNS+mm3C6i13txX3RMngy8WVYV4sOUxFHKI0UGp2
+	 MsQClkwnhLH7NKXYo0ssItJS0pHr7WFbK4zEOsAS/VcpKdPWwo9L4boTMsoPAKLsmzQbZ
+	 ew9hrqqDtnFUCmmlnevWNVy6uFzetLnQbRxSILUP4LHK+nG/mz8y3AqXAcTwtXm8LhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873406;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873408;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=D4ITaGNuUOAYpAipfNrrkqBga0pg2CMM/qdYggbiuVE=;
-	b=L3i1XMIT2KkykNKSC9WGk/6OkN2ebHT/X26L8Aha86xsFt+QQMhZiJHX0crn9d37Edvc
-	 AdXX0NC64565vVivhIR6WI/HCEMnggvxlF1xC3F5L91yfXVQgDvP51c+tvuBMJldFbS1h
-	 9CLcF7U5vBdpmR04a7jfKqhetNqWKaBcEtoPcfmepdpoAFPPInQ06HQAAA/uhz0StxsbA
-	 n1DMxZDz69y0EWI6o1aWJZZG3MvVjUT86yXEvdn2VYQKs5HnQ961lwcrIxvsJYdXzdwuR
-	 iOHOWbaXcPCJV2+e2Biw6KP8XLIJpmDA7jdDOYKqD+iPy/hmJ3PL2mOBEkqp0xlSTtQ==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=zdSIkD4Gv5KDmkNT+gy4s6gPpz4zGp8XZquQefBXz5Q=;
+	b=QxoalnbsPie3GNeTPOOTtZRVoKAOZRu9OIOEB9f/godGsMkAkMrECtq3WSzQEdkJYtui
+	 3R2izJ5c/CI5AiPodmt60ShDXAJqEdZK/e5Qoxn6OQRqp7UKoX5Tl9YHX8+x/v3JVSGKv
+	 EaZL+r9B8i6uFsnFn/Kz+W5E5H/W01M8axh64g5s9GWdSAUxgeVHSGdTXbekuHY3amYNE
+	 KZ4cZZev5chf2TiScDwDOWY7+KOKDsLJMaZDO+HySEVajeTqrUrybNK+ezsbqIcJFuCn4
+	 /hpxi1x52peCLcipu/aWsUI8ARRMCu9/hFREj3Kwl0jSiRI9gpjWYG5N9lPLiprhBtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQYGpJPD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fCQngtxn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03098606A6B2;
-	Mon, 21 Dec 2026 17:16:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04F9C607B8DA;
+	Mon, 21 Dec 2026 17:16:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQYGpJPD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F1B91F000DA;
-	Mon, 21 Dec 2026 17:16:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fCQngtxn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF53B1F000DE;
+	Mon, 21 Dec 2026 17:16:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873405;
-	bh=D4ITaGNuUOAYpAipfNrrkqBga0pg2CMM/qdYggbiuVE=;
+	s=k20260515; t=1797873407;
+	bh=zdSIkD4Gv5KDmkNT+gy4s6gPpz4zGp8XZquQefBXz5Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lQYGpJPDTM49Nab3REB392AbPQ7l+Fn+DEogsuxJ2Sn8mzOYSRGRW6lwTf1T4etUM
-	 k8MUjd55H7bZjtLG82UatiomLZ9aTqKXoCPaK5wot6CT3DqEzpAcb6oc/xH7B1kFW+
-	 wT0dpROV3O4lGFRbWC1QiKg8HgfWGXkTeaYSwktskwm9uNIGOKKbr/BEVQXLHYRm3M
-	 l/pTWEBGmBruxXWY7YmuhmDwHzKMP43bnmnCIGFajsVLnYUN0b1EXvbp9v9MSHiUcf
-	 XfaPD2RUHopEz2pL74NGNGIeKrb8IrgCtIJ00THH/QUXY1LDpCPhF9XEX1txmkyAxE
-	 iclVKZrXyuA4w==
+	b=fCQngtxnbYW5vfPi9PP8qINdAdYo556Hh3ARljP7mED7imS/K18rOuHKm+qv9mgjp
+	 McIGGe1tPz6Xika5L03ljyS3Mhox7jr0K68XjXR9WXHEl3w73k4OuDRgdFUWXAY2uE
+	 /3VlCQ7z/ChkV4u+0MOjRhMi7LxEyYMp/pzDHXlh7Evc5ONG37ONBr64WiETMhk/Mw
+	 A+nLv0JonlJWoQT3yzKydPwc27N1Vc5lU1RzU6muP+rfSHe+lFYYiitpg4JEE9T569
+	 FMB54Va5sa4bXlt1wfZTjd8T8jkKxfoyOrgzBlKvXkzvordMz9fpmthuwmeKUP4/q7
+	 lBnUIBWNjSUcA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johannes Berg <johannes.berg@intel.com>,
+Cc: Dennis Nilsson <kontakt@dennisnilsson.se>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	jlee@suse.com,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: mac80211_hwsim: call cfg80211 event with wiphy mutex
-Date: Mon, 21 Dec 2026 11:50:27 -0500
-Message-ID: <20261221171316.1184659-112-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] platform/x86: acer-wmi: Cycle platform profile on mode key 0x4
+Date: Mon, 21 Dec 2026 11:50:28 -0500
+Message-ID: <20261221171316.1184659-113-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,286 +66,243 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Dennis Nilsson <kontakt@dennisnilsson.se>
 
-[ Upstream commit 666a90322677f3444aa64674a5dd57e728414e07 ]
+[ Upstream commit d92df6048d22799d04c98616cc42f0601c0edcab ]
 
-These functions really require the wiphy mutex (though
-they're not yet documented as such), call them with it.
+On some Nitro models using the Predator Sense v4 interface, such as the
+Nitro AN16-41, the mode key raises WMID_GAMING_TURBO_KEY_EVENT with
+key_num 0x4 instead of 0x5. The driver routes key_num 0x4 to
+acer_toggle_turbo(), which returns immediately on machines without
+ACER_CAP_TURBO_LED because WMID_gaming_get_u64() rejects the missing
+capability, so the key press is silently dropped.
 
-Link: https://patch.msgid.link/20261006120655.34c6cd54cb9d.I4a45533cc3a020c472f7d90f33e854d7a89b2d3a@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Only toggle turbo for key_num 0x4 when the turbo LED capability is
+present, and cycle the platform profile otherwise. Machines with the
+turbo quirk keep their current behaviour, and on every other machine
+key_num 0x4 was previously a no-op.
+
+Tested on an Acer Nitro AN16-41 (BIOS V1.03), where the mode key sends
+the event payload 07 04 01 00 and now cycles the platform profile.
+
+Assisted-by: LLM
+Signed-off-by: Dennis Nilsson <kontakt@dennisnilsson.se>
+Link: https://patch.msgid.link/20261017-acer-nitro-an16-41-v1-1-c2e7a0ee7303@dennisnilsson.se
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `666a90322677` to the checked-out v7.3.6 tree.** The debugfs
-writer checks a simulated radio’s background channel and passes that
-same channel definition to cfg80211. CAC completion can clear it under
-the wiphy mutex. Taking the mutex before the check keeps the channel
-valid through event reporting. The patch applies cleanly and the patched
-driver object compiles.
+The mode key on Nitro laptops like the AN16-41 does nothing in 7.3.6.
+This 7-line change fixes that and doesn't change any machine with the
+turbo button. It's a hardware workaround that stable takes regularly, so
+it should go in, along with its sibling DMI patch.
 
-## Phase 1 — Commit message
+## Phase 1: Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `wifi: mac80211_hwsim`. Action `call`. The stated
-intent is to hold the wiphy mutex when reporting background radar and
-CAC cancellation. |
-| 1.2 | Two trailers. `Signed-off-by: Johannes Berg
-<johannes.berg@intel.com>` and the `Link` to the [original submission](h
-ttps://patch.msgid.link/20261006120655.34c6cd54cb9d.I4a45533cc3a020c472f
-7d90f33e854d7a89b2d3a@changeid). |
-| 1.3 | Berg says the calls require the mutex and that the requirement
-was undocumented. The message gives no affected version, user report,
-trace, or observed failure. |
-| 1.4 | This is a synchronization fix. Its placement protects both the
-driver’s channel check and subsequent use of that channel. |
+- **1.1 Subject:** `platform/x86: acer-wmi`, verb "Cycle". It makes the
+  mode key work when it reports key_num 0x4. **Record:** a hardware key-
+  handling fix.
+- **1.2 Tags:**
+  - No Fixes:, Reported-by:, Tested-by: or Cc: stable.
+  - Reviewed-by and Signed-off-by from Ilpo Järvinen, the platform/x86
+    maintainer.
+  - Link: patch.msgid.link `…-v1-1-…` (patch 1/2).
+  - "Assisted-by: LLM".
+  - **Record:** reviewed and merged by the maintainer; the author tested
+    it on the hardware.
+- **1.3 Body:** On the Nitro AN16-41 the mode key sends
+  `WMID_GAMING_TURBO_KEY_EVENT` with key_num 0x4. The driver sends 0x4
+  to `acer_toggle_turbo()`. That function returns at once without
+  `ACER_CAP_TURBO_LED`, so the key press is dropped. Tested on BIOS
+  V1.03 with payload `07 04 01 00`. **Record:** a hotkey that doesn't
+  work. No crash or corruption.
+- **1.4 Hidden fix?** **Record:** it's an open functional fix: the key
+  press is lost.
 
-## Phase 2 — Diff
+## Phase 2: The diff
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, one function, one hunk.
-`drivers/net/wireless/virtual/mac80211_hwsim_main.c` gains two lines in
-`hwsim_background_cac_write()`, one guard and one blank line. Zero
-deletions. |
-| 2.2 | Previously, a successful userspace copy led directly to an
-unlocked channel check and event dispatch. The guard now acquires the
-mutex after the copy and holds it through the check and dispatch. Scope
-cleanup releases it on every subsequent return. |
-| 2.3 | The driver’s setter assigns or zeroes the whole channel
-definition. The old writer could pass its `.chan` check and then supply
-an invalid definition to the radar path. The guard serializes those
-accesses with the setter. |
-| 2.4 | The lock matches the one held by CAC configuration and
-completion. The handler runs in process context. Cancellation queues
-work whose callback takes the mutex later. The change adds no
-synchronous wait for that callback. [Driver handler](/home/sasha/linux-
-cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:1122) · [CAC
-workers](/home/sasha/linux-cve/net/wireless/mlme.c:1270) |
+- **2.1 Scope:** One file, +7/−2, one function (`acer_wmi_notify()`).
+  **Record:** a small fix in one file.
+- **2.2 Before → after:**
+  - Before: key 0x4 always called `acer_toggle_turbo()`, which does
+    nothing when there's no turbo LED capability.
+  - After: key 0x4 still calls `acer_toggle_turbo()` when
+    `ACER_CAP_TURBO_LED` is set. Otherwise it calls
+    `acer_thermal_profile_change()` if `ACER_CAP_PLATFORM_PROFILE` is
+    set.
+  - Key 0x5 is unchanged.
+- **2.3 Category:** **Record:** (h) hardware workaround, routing a
+  firmware key event correctly.
+- **2.4 Quality:** **Record:**
+  - Obviously correct. Machines with `TURBO_LED` take exactly the same
+    path as before.
+  - On every other machine the 0x4 path did nothing before. It now
+    reaches an existing function that is already guarded by the
+    capability check.
+  - The new call is the same one the 0x5 branch already makes.
 
-## Phase 3 — Git history
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame attributes the handler, unlocked check, and both event
-calls to Janusz Dziedzic’s `668b233b7a3e`, “wifi: mac80211_hwsim:
-background CAC support.” Ancestry places its first mainline release at
-v7.1. It is an ancestor of this checkout. |
-| 3.2 | There is no `Fixes:` trailer. I checked the introducing commit
-identified by blame directly. |
-| 3.3 | The candidate was part of a wireless locking series. The
-preceding hwsim file change, `81a6e0248d83`, added module ownership to
-debugfs operations. It changes context visible in the supplied excerpt
-but is unnecessary for this hunk. |
-| 3.4 | `MAINTAINERS` lists Johannes Berg for both mac80211 and
-cfg80211. His local hwsim history includes `87840d4a3a21`, a fix to
-frame delivery during shutdown. [mac80211 entry](/home/sasha/linux-
-cve/MAINTAINERS:15661) · [cfg80211 entry](/home/sasha/linux-
-cve/MAINTAINERS:112) |
-| 3.5 | The local tree already has `f42d22d3f796`, which defines the
-wiphy guard. The adjacent DFS locking change `18b54e7928b4` and
-documentation change `d35dec0124b7` are absent. Neither is needed to
-protect hwsim’s channel definition here. |
+- **3.1 Blame:** **Record:**
+  - Key 0x4 → turbo came from ca42c119fc6746 (v5.15 merge window).
+  - Key 0x5 → profile came from 6bb5153dfbaf8 (v6.8, PHN16-71).
+  - Both are in this tree.
+- **3.2 Fixes:** **Record:** none; ca42c119fc6746 effectively assumed
+  0x4 always means turbo.
+- **3.3 Related commits:** **Record:** this is patch 1/2. Patch 2/2 is
+  164de1f81266b, "Add support for Acer Nitro AN16-41", a DMI quirk that
+  reuses `quirk_acer_nitro_an515_58`. Patch 1 doesn't need patch 2 to
+  build or run.
+- **3.4 Author:** **Record:** an outside contributor; the maintainer
+  reviewed it.
+- **3.5 Dependencies:** **Record:** none.
+  - `acer_thermal_profile_change()` (line 2208), `has_cap()`,
+    `ACER_CAP_TURBO_LED` and `ACER_CAP_PLATFORM_PROFILE` all exist in
+    7.3.6.
+  - `acer_thermal_profile_change()` is defined before
+    `acer_wmi_notify()`.
 
-## Phase 4 — Mailing-list research
+## Phase 4: Mailing list
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the commit by patch ID. The same guard appeared
-in v1 08/18, v2 08/18, and v3 09/19. V3 was the latest match. Its cover
-letter reports that the series passed internal CI. Across the retrieved
-threads, I found no direct review reply, objection, or stable nomination
-for this hunk. [V3 patch](https://lore.kernel.org/linux-wireless/2026100
-6120655.34c6cd54cb9d.I4a45533cc3a020c472f7d90f33e854d7a89b2d3a@changeid/
-) · [V3 cover letter](https://lore.kernel.org/linux-
-wireless/20261006100655.2687533-21-johannes@sipsolutions.net/) |
-| 4.2 | `b4 dig -w` and the original headers identify Berg as sender,
-`linux-wireless@vger.kernel.org` as recipient, and Berg’s Intel address
-on Cc. An independent reviewer or tester for this hunk was not
-identified. |
-| 4.3 | The linked message is the patch submission. The wireless archive
-search found no matching hwsim race report. The number of affected users
-and the frequency of failure are unknown. |
-| 4.4 | V3 patch 8 changes cfg80211 DFS-state locking and patch 10
-documents the radar/CAC locking contract. Brian Norris raised a worker
-lock-order concern for **mwifiex** on the documentation thread. The
-hwsim change acquires the lock in a debugfs write callback. [Review
-discussion](https://lore.kernel.org/linux-
-wireless/asPuIvquaejUkaLE@google.com/) |
-| 4.5 | Stable-list searches for the exact subject and for
-`dfs_background_cac` with `race` returned no matches. |
+- **4.1 Thread:** b4 dig found the v1 series, the only revision. The
+  cover letter says both patches were tested together on the AN16-41
+  running 7.0. Ilpo's b4-ty applied both to for-next on 2026-10-21.
+  **Record:** no objections, no NAKs, no stable nomination.
+- **4.2 Review:** **Record:** sent to the maintainers (Lee Chun-Yi, Hans
+  de Goede, Ilpo) and platform-driver-x86; reviewed by Ilpo.
+- **4.3 Bug report:** **Record:** none beyond the author's own hardware.
+- **4.4 Series:** **Record:** see 3.3; 2/2 is the matching DMI-quirk
+  patch.
+- **4.5 Stable history:** **Record:** nothing in queue-7.3. Stable has
+  taken similar acer-wmi patches before, e.g. support for Nitro
+  AN515-58, PH16-71 and PH18-71, "ignore backlight event", "ignore AC
+  events" and "support for P key on TM8372".
 
-## Phase 5 — Code semantics
+## Phase 5: Code analysis
 
-| Step | Record: |
-|---|---|
-| 5.1 | `hwsim_background_cac_write()` is the only modified function. |
-| 5.2 | Its sole registration is `.write` in `hwsim_background_cac_ops`.
-The driver installs those operations on `dfs_background_cac` when the
-simulated radio has background radar enabled.
-[Registration](/home/sasha/linux-
-cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6168) |
-| 5.3 | The two branches differ. `cfg80211_background_radar_event()`
-immediately uses the supplied channel to update DFS state and notify
-userspace. `cfg80211_background_cac_abort()` only queues work in v7.3.6.
-Both branches share the driver’s channel check. [Radar
-implementation](/home/sasha/linux-cve/net/wireless/mlme.c:1155) · [Abort
-implementation](/home/sasha/linux-cve/net/wireless/mlme.c:1303) |
-| 5.4 | VFS and debugfs dispatch a userspace write to this handler. On
-the other side, cfg80211’s CAC start, stop, and completion paths call
-`rdev_set_radar_background()` under the wiphy mutex. mac80211 forwards
-that call to the hwsim setter that assigns or clears the same field.
-[mac80211 forwarding](/home/sasha/linux-cve/net/mac80211/cfg.c:5812) ·
-[hwsim setter](/home/sasha/linux-
-cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:4279) |
-| 5.5 | The ordinary mac80211 radar worker already asserts that the
-wiphy mutex is held before reporting radar. This provides a local
-example of the intended calling convention. [Radar
-worker](/home/sasha/linux-cve/net/mac80211/util.c:3720) |
+- **5.1 Function:** **Record:** `acer_wmi_notify()`.
+- **5.2 Caller:** **Record:** the WMI event notify handler, which runs
+  on every firmware hotkey event.
+- **5.3 Callee:** **Record:** `acer_thermal_profile_change()` either
+  calls `platform_profile_cycle()` (`cycle_gaming_thermal_profile`
+  defaults to true) or toggles turbo through the WMI misc setting.
+- **5.4 Reachability:** **Record:** a physical key press on an affected
+  machine.
+- **5.5 Others affected:** **Record:** machines that have the platform
+  profile but no turbo LED.
+  - Through DMI: AN515-58, PHN16-71, PH16-71 and PH18-71.
+  - Anyone loading the driver with `predator_v4=1`.
+  - On these, a 0x4 event used to do nothing and now cycles the profile.
+    Whether their firmware ever sends 0x4 is not verified.
 
-## Phase 6 — Local applicability
+## Phase 6: This tree (v7.3.6)
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned `v7.3.6`, at `1a0388846138`. The
-Makefile independently reports 7.3.6. The checked-out handler contains
-the unlocked access. |
-| 6.2 | `git apply --check --verbose` succeeded with a one-line offset.
-No edit was required. I applied the upstream diff to a temporary copy of
-the local driver and compiled `mac80211_hwsim_main.o` against the
-checkout’s configured kernel headers. |
-| 6.3 | The path-limited history and current function body show no
-equivalent guard. Earlier background-CAC changes in cfg80211 coexist
-with the unlocked driver read. |
+- **6.1 Code present:** **Record:** yes, the same 0x4/0x5 code at lines
+  2532–2537.
+- **6.2 Applies:** **Record:** `git apply --check` succeeds (offset
+  −34). Patch 2/2 also applies cleanly.
+- **6.3 Already fixed:** **Record:** no other fix for this is in the
+  tree.
 
-## Phase 7 — Subsystem context
+## Phase 7: Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL.** `MAC80211_HWSIM` is a simulated-radio testing
-driver. The patch changes its debugfs handler. [Driver
-Kconfig](/home/sasha/linux-cve/drivers/net/wireless/virtual/Kconfig:1) |
-| 7.2 | The 20-entry local virtual-wireless history shows active
-maintenance, including hwsim fixes for shutdown, PMSR abort handling,
-and queue draining. |
+- **7.1 Criticality:** **Record:** platform/x86 laptop driver,
+  PERIPHERAL.
+- **7.2 Activity:** **Record:** active; 7 acer-wmi commits went into
+  mainline after v7.3.
 
-## Phase 8 — Impact and risk
+## Phase 8: Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 | The affected population is users testing background radar with
-hwsim and debugfs. The checkout’s current `.config` disables hwsim,
-although the affected driver is present in the source tree. |
-| 8.2 | The failure is timing-dependent. An event write must overlap a
-change to the simulated channel. The debugfs file is created with mode
-`0200`, and debugfs defaults to root-only access. Ordinary unprivileged
-access was not established. |
-| 8.3 | **MEDIUM.** An invalidated channel can reach
-`WARN_ON(!cfg80211_chandef_valid(chandef))`. If the channel is invalid
-during netlink encoding, cfg80211 discards the notification. These are
-code-supported consequences. I found no observed crash or evidence of
-security impact. [DFS validation](/home/sasha/linux-
-cve/net/wireless/chan.c:867) · [Netlink encoding](/home/sasha/linux-
-cve/net/wireless/nl80211.c:4607) · [Notification error
-path](/home/sasha/linux-cve/net/wireless/nl80211.c:22782) |
-| 8.4 | **Benefit exceeds risk.** The fix gives radar tests a consistent
-channel for state updates and notification. The added serialization is
-confined to a debugfs operation and uses the setter’s existing mutex. |
+- **8.1 Who is affected:** **Record:** Acer Nitro/Predator v4 laptops
+  with no turbo LED whose mode key sends 0x4. In 7.3.6 the AN16-41 needs
+  `predator_v4=1` unless 164de1f81266b is also taken.
+- **8.2 Trigger:** **Record:** every press of the mode key.
+- **8.3 Severity:** **Record:** LOW-MEDIUM. A dead hardware key, no
+  crash.
+- **8.4 Risk vs benefit:** **Record:** low benefit and very low risk.
+  - Benefit: the key works on real hardware.
+  - Risk: turbo machines are untouched, and elsewhere only a do-nothing
+    path changes, using an existing function that is already guarded by
+    a capability check.
 
-## Phase 9 — Synthesis
+## Phase 9: Decision
 
-**9.1 Record:** The case for backporting rests on the verified reader
-and writer accessing the same field, the warning and notification
-failure paths, and a one-line fix that builds independently on v7.3.6.
-The limitations are narrow exposure and the absence of a reported
-incident or race-specific runtime test.
-
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The guard covers the check
-through dispatch. The patched object compiled locally, and the author
-reported series-level CI success. |
-| Fixes a real bug affecting users | PASS | The unlocked handler
-consumes channel state that CAC completion clears under the mutex. |
-| Important issue | PASS | The race can trigger a kernel warning and
-suppress the radar notification the test requested. |
-| Small and contained | PASS | Two added lines, including whitespace, in
-one driver function. |
-| No new feature or API | PASS | The only executable addition is mutex
-acquisition through an existing guard. |
-| Applies to this tree | PASS | Clean applicability check and successful
-patched-object build. |
-
-**9.3 Record:** No exception category is needed. This is a driver
-synchronization fix.
-
-**9.4 Record:** The local locking defect and the independently
-applicable fix justify backporting to v7.3.6.
+- **9.1 Evidence:**
+  - For: tiny, reviewed by the maintainer, tested on hardware, in the
+    workaround category stable takes for this driver, applies cleanly.
+  - Against: not a crash or security fix. On its own it only helps
+    `predator_v4=1` users until the DMI quirk is also taken.
+  - Unresolved: whether other non-turbo v4 models ever send 0x4.
+- **9.2 Stable rules:**
+  1. Obviously correct and tested: PASS.
+  2. Fixes a real bug: PASS (dead mode key).
+  3. Important issue: borderline; it's hardware enablement for a
+     specific machine.
+  4. Small and contained: PASS (+7/−2).
+  5. No new features or APIs: PASS.
+  6. Applies to this tree: PASS.
+- **9.3 Exception category:** hardware workaround for a specific
+  laptop's firmware key reporting.
+- **9.4 Verdict:** backport it, ideally together with 164de1f81266b so
+  the AN16-41 works without a module parameter.
 
 ## Verification
 
-- **Phases 1–2.** Matched the subject in path-limited upstream history.
-  `git show` confirmed the author, complete trailers, file count, line
-  count, and guard placement. Compared the hunk with the checked-out
-  function.
-- **Phase 3.** Ran line-limited blame, inspected the introducing and
-  adjacent commits, checked ancestry, read `MAINTAINERS`, and examined
-  path-limited file and author history. The introducing commit is absent
-  from v7.0 and present in v7.1-rc1 and `HEAD`.
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. The
-  combined `-a -w` invocation was rejected, so I ran them separately.
-  The web viewer could not fetch lore, and direct page requests returned
-  HTTP 403. Lore’s mailbox endpoint succeeded. I inspected the
-  20-message v3 thread, the 65-message cross-revision result, the
-  related review, and the stable and wireless search results.
-- **Phase 5.** Semcode was unavailable. Source searches and function-
-  body inspection traced VFS/debugfs dispatch, the event callees, the
-  setter and its callers, and the sibling radar worker.
-- **Phase 6.** Verified the release by tag and Makefile, checked local
-  ancestry and relevant history, ran the apply check, and compiled the
-  patched translation unit in a temporary directory. The tracked driver
-  file remained unchanged. Initial sandbox reads failed from `/tmp`
-  inode exhaustion and succeeded on retry.
-- **Phases 7–8.** Inspected Kconfig, `.config`, debugfs registration and
-  permissions, subsystem history, DFS validation, netlink failure
-  handling, and the CAC workers. These support the stated scope,
-  severity, and locking assessment.
-- **Phase 9.** Checked the local stable rules against those findings.
-  **Unverified:** runtime reproduction, race-specific CI coverage, and
-  incident frequency. The recommendation relies on the verified code
-  paths. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8)
+- [Phase 1] Read the commit message of d92df6048d227 in `origin/master`.
+  It is in tag `platform-drivers-x86-v7.4-1`.
+- [Phase 2] Read the diff against the local code.
+  `WMID_gaming_get_u64()` returns `AE_BAD_PARAMETER` without the
+  capability, so `acer_toggle_turbo()` returns −1 and does nothing.
+- [Phase 3] `git blame` lines 2532–2537: ca42c119fc6746 (v5.15) and
+  6bb5153dfbaf8 (v6.8). Listed v7.3..origin/master: the sibling patch is
+  164de1f81266b.
+- [Phase 4] `b4 dig -a`: only v1. Saved the thread mbox: cover letter
+  says tested on 7.0; Ilpo applied it; no NAKs and no stable mention.
+- [Phase 5] Read `acer_thermal_profile_change()`, `set_quirks()`,
+  `find_quirks()` and the DMI table to get the list of affected models.
+- [Phase 6] `git describe` gives v7.3.6. `git apply --check` passes for
+  both patches. Grepped `~/stable-queue` and found nothing for this
+  commit.
+- [Phase 7/8] Looked at acer-wmi patches already in stable releases to
+  compare with past decisions.
+- UNVERIFIED: no compile test. Correctness was checked by reading: every
+  symbol used is in scope. Also unverified whether AN515-58, PHN16-71,
+  PH16-71 or PH18-71 firmware ever sends key_num 0x4.
 
 **YES**
 
- drivers/net/wireless/virtual/mac80211_hwsim_main.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/platform/x86/acer-wmi.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/virtual/mac80211_hwsim_main.c b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
-index 9bd03bb639201..b4d733d22b361 100644
---- a/drivers/net/wireless/virtual/mac80211_hwsim_main.c
-+++ b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
-@@ -1132,6 +1132,8 @@ static ssize_t hwsim_background_cac_write(struct file *file,
- 	if (copy_from_user(buf, user_buf, count))
- 		return -EFAULT;
- 
-+	guard(wiphy)(data->hw->wiphy);
-+
- 	/* Check if background radar channel is configured */
- 	if (!data->radar_background_chandef.chan)
- 		return -ENOENT;
+diff --git a/drivers/platform/x86/acer-wmi.c b/drivers/platform/x86/acer-wmi.c
+index 5b5fdc939d9cc..3b81675effdad 100644
+--- a/drivers/platform/x86/acer-wmi.c
++++ b/drivers/platform/x86/acer-wmi.c
+@@ -2539,8 +2539,13 @@ static void acer_wmi_notify(union acpi_object *obj, void *context)
+ 		acer_kbd_dock_event(&return_value);
+ 		break;
+ 	case WMID_GAMING_TURBO_KEY_EVENT:
+-		if (return_value.key_num == 0x4)
+-			acer_toggle_turbo();
++		if (return_value.key_num == 0x4) {
++			/* Models without a turbo button report their mode key as 0x4 */
++			if (has_cap(ACER_CAP_TURBO_LED))
++				acer_toggle_turbo();
++			else if (has_cap(ACER_CAP_PLATFORM_PROFILE))
++				acer_thermal_profile_change();
++		}
+ 		if (return_value.key_num == 0x5 && has_cap(ACER_CAP_PLATFORM_PROFILE))
+ 			acer_thermal_profile_change();
+ 		break;
 -- 
 2.53.0
 
