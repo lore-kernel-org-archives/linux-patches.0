@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875407;
-	b=fkqkyUmmz0i4UV9Z8OjsuNTlm0ovMcASt/DO9KTBH/g3/lyjFGXeDahjmGPgniXjIO0f
-	 wPlEPwXzx7iB/WAxolV66clcHDOZAj5+Ih5os2ABDxeTw+tcI8uziyyEYooGEwECkJfbt
-	 vIiUQPmLzEblRbAlOzLRAtL8SKywkMyjBU1/OYWbDN4lcK8wCObzbTzurFCw55RPWA7fp
-	 eFvS8ZMFup3o4JJH8BnHAzzaUjUJr/IF27S/KafQ2/ySrRwpiVvFQL/Y49jB/Y0Tm3cgn
-	 Ob7Wbk+yUPWs/jxLCtQQLALjLgi5XZ7Xn3OaVODijqgJyLoLR5mKFjawv2/8RRJQ+EQ==
+	t=1797875408;
+	b=TPH4AyY7lshp4kCAFmlDAVq9jOiQ13jY6n7EIMNzxnt4SOgi96R97s0tzQoe0GEQMaWJ
+	 PVPoBQ+IQZS0Gh8HFca4QBQTSGi4MhGoW8aROgOMuezj15XITSXF6i9H1Gbe2tcxa9C3o
+	 shOVmVm431SXY8lyFltPOW7EKBCOh2dcxGgEz0/pXknU53M+rDLDFaXq6TPRNCmPBNMP2
+	 BFXhXlcYY8aovasieopjDqufDeHVUO/mDH7wHDe+H4/+ZMeB9WuvxvTazd5TDlTtjixAL
+	 NnXXXO1dEq5g+PWT4ZuazYyJIqzZsMZr0kpbVBc95qvNUtfnsYB2Qh0UKed7nK9MzRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875407;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875408;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=nRsWKg8egdvKiSbaQ9lev5kLkpioSg8/9iU2a6rPAho=;
-	b=M6R2nuTwYhAWnctOW4rFZjv9aHqvFbqs6AYa78P8gQZNx8nb3q1HB9Js31e3JJ8Rutdu
-	 gC3Q1Mf+AWJfPH1339RKdw6lAX3CiCQFx8S0XE5F1KfmI2Gd6oGmwGWEH2hsAWB4PhsAc
-	 pT2oCGEjfA7pbxVifpCHi2UjPAlOn6OEel4YLN2QtknOVsl5siT/Y1lq4j5GwQaIo8SUG
-	 4GLpSPh/sMK/XdGMobxJ8Styt8dzFqfnX4BRZoO9mf4/OLdGlKyzG46yZjIETmLRuTab/
-	 NHEMIQgX4k2goZNpkMN0WTOXyl4/UOigzISs5j+U8IffLUCMS84Y+RNUixBAt+ji6eA==
+	bh=36HoBbmbJQ54RwSwcaf/99tiO18ZsCoPmnk5fgGW6DY=;
+	b=agCrrKUEuvw0bKRrhHxGN6D1bUUvtGVYpQ1gJESUh/1K3aA2XXLMnd+Hm2Tm4jQW5V+v
+	 iLf9n/JjX0FQEnVjv/dSmZdvUu0aJ+TH2TZtzrO08DwlVvm5ukeiBvaxJYWUPVOfozH0L
+	 p5UdC4MLfX84kAksKSrdAnIJedGq76SKJbxBUCmnonNosZHt4Cz52mE/ZW54rWek9v/kc
+	 y2mUx0F0jokBd7i2DgQHQ4C8pkdF26yPavE8Be8IPvkL3g0SQCFhAx+SjrSaAQXpvGh3s
+	 VS1prqVhAXpn0CxIGKgbeL+YjKwtRESnu+E90a8tfzefYNjZBijBUHlZlqiYlKiiAww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjctI1r7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwGRGSI1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27AB5606BA6F;
-	Mon, 21 Dec 2026 17:50:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B39AD6075434;
+	Mon, 21 Dec 2026 17:50:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjctI1r7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC3721F000D9;
-	Mon, 21 Dec 2026 17:50:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwGRGSI1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A68DB1F000D9;
+	Mon, 21 Dec 2026 17:50:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875407;
-	bh=nRsWKg8egdvKiSbaQ9lev5kLkpioSg8/9iU2a6rPAho=;
+	s=k20260515; t=1797875408;
+	bh=36HoBbmbJQ54RwSwcaf/99tiO18ZsCoPmnk5fgGW6DY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IjctI1r7eVmj74NrVLH0DMNSVjDG6B3gMOfbV+KLeIBGDg4W2raXk+PPs6qD6v4Rr
-	 njMoQ380q0bQSCSARCSYBtwgjFGBMtwhwknZO76QZA17Tv6Pmw93VlLTF6lXB24yNr
-	 fv6/ypps9zN9e+Ga0hump9iDlfmCggT7rbtNIwvJNRfVLEtEx/EeMDVkH42m+nBA2D
-	 XfQSchYxHFLp3cCMEPzOrn5K/s9UPsmQmcDlq1eqIo1TeLLoaenmUazIktQvc/NlS/
-	 IdTqZxzDOB2Z8bKt9ahyrKDKdejw/MRd+NA9k6C4sqmAIDlvirMl5hziPgP/QOSG0R
-	 LSjTwSkTY14EA==
+	b=IwGRGSI1c52LZFIoXcuLF3hY7ep+sGvCATz2B8x4AZSm1qOHutly+L3mdBS0Rt3FQ
+	 eO2fU54Mf854muZRDaQdiUXyPQtNU0QUgLm/S4USgx3SwQt4IiVYuzKoh6ZQPWNsd/
+	 u2UWZ1NxFpORAAW2iWwIRwNuSrG4ohFVJnWoapyTQcQv27q2UmXDrrPs2lBm8p3xGO
+	 Y+9BbNpso3sqHSCYBFFX8XOcH2N+bTf3ff5TIo9ki7Qwwx9O1xFeG4Eg7lXSE8kI+I
+	 ReWE80pQFPN2baRK8rOnFecnipUFW0L664aB8YnUZEdSkL4E5+JW8VWqh8p38SGxJW
+	 MO8r8FiCHI/Uw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Hung-Jui Lin <alex.lin.programmer@gmail.com>,
-	Thomas Gleixner <tglx@kernel.org>,
+Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
 	Sasha Levin <sashal@kernel.org>,
-	jstultz@google.com,
-	tglx@linutronix.de,
-	shuah@kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] selftests: timers: Add a test for disarmed SIGEV_NONE timers
-Date: Mon, 21 Dec 2026 12:08:38 -0500
-Message-ID: <20261221171316.1184659-1203-sashal@kernel.org>
+	a.zummo@towertech.it,
+	linux-rtc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] rtc: pcf85063: preserve the alarm flag in clkout register updates
+Date: Mon, 21 Dec 2026 12:08:39 -0500
+Message-ID: <20261221171316.1184659-1204-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,258 +70,331 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Hung-Jui Lin <alex.lin.programmer@gmail.com>
+From: Alexander Sverdlin <alexander.sverdlin@siemens.com>
 
-[ Upstream commit 45aeb7b3039355cfaf01ee1f7e104a55a8d61d0b ]
+[ Upstream commit 09f5d9b8caafdfed36fb8115348e2cf1f1c31793 ]
 
-timer_gettime() must report a zero it_value for a disarmed timer. For
-SIGEV_NONE timers, common_timer_get() reported the remaining time of the
-previous arming instead.
+The clkout rate and enable/disable helpers update CTRL2 with
+regmap_update_bits() but leave the alarm flag (AF) out of the mask. AF is
+write-0-to-clear, so an AF that gets asserted between the read and the
+write of the read-modify-write is written back as 0 and the pending alarm
+interrupt is lost.
 
-Add check_sigev_none_disarm(). It arms a SIGEV_NONE oneshot timer, checks
-that a remaining time is reported, disarms the timer and checks that
-it_value is zero. Run it for CLOCK_MONOTONIC and CLOCK_PROCESS_CPUTIME_ID,
-as CPU timers use a separate implementation.
+Add AF to the mask and write it back as 1 (write-1-to-preserve) so a
+concurrently asserted alarm flag survives a clkout reconfiguration.
 
-Without the preceding fix, the CLOCK_MONOTONIC case fails.
-
-Signed-off-by: Hung-Jui Lin <alex.lin.programmer@gmail.com>
-Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-Link: https://patch.msgid.link/20261023151411.28685-2-alex.lin.programmer@gmail.com
+Signed-off-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+Link: https://patch.msgid.link/20260828164445.3907839-4-alexander.sverdlin@siemens.com
+Signed-off-by: Alexandre Belloni <alexandre.belloni@bootlin.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should "selftests: timers: Add a test for disarmed SIGEV_NONE timers"
-go into 7.3.y?
+Backport `09f5d9b8caaf` to the checked-out **Linux v7.3.6** tree. Both
+clock-output helpers can erase a newly asserted alarm before the IRQ
+handler sees it. The patch applies cleanly, and a register-model test of
+the actual helper code showed alarm loss on rate changes, enable, and
+disable before the patch. All three paths preserved the alarm after the
+patch.
 
-Yes. This is a test-only patch. It is the regression test for a kernel
-fix that 7.3.y already carries. It applies cleanly here, builds without
-warnings, and all 21 tests pass on a 7.3.4 host kernel that has the fix.
+## Phase 1 — Commit message
 
-## Phase 1: Commit message
-- **1.1** Subsystem is `selftests: timers`; the verb is "Add". The
-  intent is a regression test for `timer_gettime()` returning a non-zero
-  `it_value` on a disarmed SIGEV_NONE timer.
-- **1.2** Tags are the author's SoB (Hung-Jui Lin), Thomas Gleixner's
-  SoB as the timers maintainer, and a Link to
-  `20261023151411.28685-2-...`. There is no Reported-by, Tested-by,
-  Reviewed-by or Cc: stable.
-- **1.3** The message says `timer_gettime()` must report zero for a
-  disarmed timer, but `common_timer_get()` reported the remaining time
-  of the previous arming. The test arms and then disarms a oneshot
-  SIGEV_NONE timer and checks for zero. It runs on CLOCK_MONOTONIC and
-  on CLOCK_PROCESS_CPUTIME_ID (the separate CPU-timer code). "Without
-  the preceding fix, the CLOCK_MONOTONIC case fails."
-- **1.4** This is not a hidden fix. It is the test half of a two-patch
-  series whose patch 1 is the kernel fix.
+- **1.1 Record:** Subsystem `rtc: pcf85063`. Action `preserve`. The
+  intent is to keep a pending hardware alarm intact while changing the
+  clock output.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Alexander
+  Sverdlin <alexander.sverdlin@siemens.com>`, `Link:` to the original
+  submission, and `Signed-off-by: Alexandre Belloni
+  <alexandre.belloni@bootlin.com>`. There are no `Fixes`, `Reported-by`,
+  `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc` trailers. [Original su
+  bmission](https://patch.msgid.link/20260828164445.3907839-4-
+  alexander.sverdlin@siemens.com)
+- **1.3 Record:** The author describes a hardware alarm arriving between
+  regmap’s read and write of `CTRL2`. The read sampled the alarm flag,
+  AF, as zero. Writing that stale zero clears the newly asserted flag
+  and loses the pending interrupt. The message gives no affected
+  version, crash trace, or field report.
+- **1.4 Record:** This is an explicit correctness fix. Although the
+  series cover letter calls it preparatory, the two affected writes
+  already exist in v7.3.6 and can lose an alarm independently of the
+  series’ new feature. [Series cover
+  letter](https://lists.openwall.net/linux-kernel/2026/08/28/1627)
 
-## Phase 2: Diff
-- **2.1** One file, `tools/testing/selftests/timers/posix_timers.c`,
-  with 42 lines added and 1 removed. It adds
-  `check_sigev_none_disarm()`, calls it twice from `main()`, and changes
-  `ksft_set_plan(19)` to `ksft_set_plan(21)`.
-- **2.2** The new test calls `timer_create(SIGEV_NONE)`, arms the timer
-  for 100s, records whether a remaining time is reported, disarms it
-  with an all-zero itimerspec, and checks that `it_value` is 0. The plan
-  count matches the two new results.
-- **2.3** It fixes no kernel bug. It covers the bug fixed by "posix-
-  timers: Report zero remaining time for disarmed SIGEV_NONE timers".
-- **2.4** Kernel runtime risk is zero because only a userspace test
-  changes. The new calls sit inside the existing `run_sig_ign_tests`
-  (kernel ≥ 6.13) branch.
+## Phase 2 — Diff and register semantics
 
-## Phase 3: Git history
-- **3.1** In this tree the test file is identical to the upstream
-  parent: blob `a92d4b957747e` matches the patch's `index
-  a92d4b957747e..` line.
-- **3.2** There is no Fixes: tag. The companion fix's Fixes: target is
-  becf8b5d00f4 ("[PATCH] hrtimer: convert posix timers completely"),
-  which is very old code. That fix was tagged Cc: stable and is in this
-  tree as fbfee2e29499d. It was first released in v7.3.4 (`git describe
-  --contains` gives v7.3.4~151).
-- **3.3** Upstream, b03638013add0 ("Measure the CPU timers on the clock
-  they count") also touches this file but is not in this tree. Both
-  commits start from the same parent blob, so neither depends on the
-  other. The upstream file history is 54200b87489b3 (in tree), then
-  b03638013add0, then 45aeb7b303935 (this commit).
-- **3.4** The author also wrote the kernel fix. Thomas Gleixner
-  committed both through tip `timers/urgent`.
-- **3.5** The only dependency is the kernel fix, which is already in
-  this tree, so the patch stands alone.
+| Step | Record |
+|---|---|
+| 2.1 | **Record:** One file, `drivers/rtc/rtc-pcf85063.c`, with four
+insertions and two deletions across two existing functions. |
+| 2.2 | **Record:** `pcf85063_clkout_set_rate()` adds AF to the update
+mask and to the value containing the rate index.
+`pcf85063_clkout_control()` makes the same change when switching the
+output on or off. Its initial state check and early returns are intact.
+Both hunks affect normal clock operations. |
+| 2.3 | **Record:** This is a race between software and hardware. Regmap
+constructs the write from a register snapshot. The chip clears AF on a
+write of zero and preserves its current state on a write of one.
+Including AF in **both** mask and value protects an alarm that arrives
+after the snapshot. Writing one also leaves an inactive alarm inactive.
+[Regmap implementation](/home/sasha/linux-
+cve/drivers/base/regmap/regmap.c:3252) · [NXP PCF85063A datasheet,
+§7.2.2](https://www.nxp.com/docs/en/data-sheet/PCF85063A.pdf#page=11) |
+| 2.4 | **Record:** The fix is surgical. AF is bit 6 and the clock
+selector occupies bits 2–0. One observable cost is that a same-rate
+callback can issue an extra register write when AF reads zero, because
+the computed write byte now differs from the snapshot. The
+enable/disable helper still returns early when the output is already in
+the requested state. |
 
-## Phase 4: Mailing list
-- **4.1** `b4 dig -a` finds a single v1 series: [PATCH 1/2] is the
-  kernel fix and [PATCH 2/2] is this test, both posted 2026-10-23. tip-
-  bot2 picked both into `timers/urgent` on 2026-10-25. There was no v2.
-- **4.2** Patch 1/2 was Cc'd to stable@vger.kernel.org. Patch 2/2 was
-  not tagged for stable.
-- **4.3** There is no bug report link; the bug was found by the author.
-- **4.4** The test exists only to verify patch 1/2.
-- **4.5** The thread has no NAKs or objections; the only replies are the
-  tip-bot notices.
+## Phase 3 — Git history
 
-## Phase 5: Code
-- **5.1–5.4** The only function added is `check_sigev_none_disarm()`,
-  called from the test's `main()`. Nothing in the kernel changes, so
-  there is no kernel call chain to trace. The test exercises the
-  `timer_settime`/`timer_gettime` syscalls →
-  `common_timer_set()`/`common_timer_get()`, plus the posix-cpu-timers
-  path.
-- **5.5** The test is modelled on the existing `check_sigev_none()` in
-  the same file.
+- **3.1 Record:** Blame attributes both faulty writes to `8c229ab6048b`,
+  which introduced common-clock support. Ancestry checks place it after
+  v5.6 and in v5.7-rc1, v5.7, and local `HEAD`. Hardware alarm support,
+  `05cb3a56ee8c`, already existed when those writes were introduced.
+- **3.2 Record:** There is no `Fixes:` target to follow. The
+  introduction point above comes from blame, the introducing diff, and
+  ancestry checks.
+- **3.3 Record:** Local commit `c2d12e85336f` corrected which register
+  the control helper initially reads. `186ae1869880` corrected maximum-
+  rate handling. Both clock-output writes still omit AF after those
+  changes.
+- **3.4 Record:** Sverdlin authored this patch and the adjacent clock-
+  provider and IRQ-handler changes. The local `MAINTAINERS` file names
+  Belloni, the committer and final signatory, as RTC maintainer. [RTC
+  maintainer entry](/home/sasha/linux-cve/MAINTAINERS:22957)
+- **3.5 Record:** Comparing local `HEAD` with the candidate’s parent
+  found differences in clock-provider registration and IRQ
+  acknowledgement. Neither changes the two helpers, the AF constant, or
+  the regmap operation needed here. The fix stands alone.
 
-## Phase 6: This tree (v7.3.6)
-- **6.1** The kernel fix is present: `sig_none || timr->it_status !=
-  POSIX_TIMER_ARMED` appears in the local `kernel/time/posix-timers.c`.
-  The test file exists with the same `check_sigev_none()` context.
-- **6.2** `git apply --check` succeeds cleanly.
-- **6.3** The test is not in this tree. The only other change to timers
-  selftests since v7.3 is 02ea3f7341502 (clocksource-switch), which is
-  unrelated.
+## Phase 4 — Mailing-list investigation
 
-## Phase 7: Subsystem
-- **7.1** Selftests for the core POSIX timers code, which is a
-  peripheral area as far as runtime risk goes.
-- **7.2** The posix_timers selftest is actively maintained and gets
-  regular updates.
+- **4.1 Record:** `b4 dig` matched the exact patch ID to **v3 3/4**. The
+  feature proposal had v1 and v2 revisions. The clkout fix first
+  appeared as a separate patch in v3, the latest revision found. The
+  retrieved thread contains no NAK or stable nomination for this patch.
+  [Original patch and changelog](https://lists.openwall.net/linux-
+  kernel/2026/08/28/1636)
+- **4.2 Record:** `b4 dig -w` identified Sverdlin, Belloni, `linux-rtc`,
+  and `linux-kernel` as original recipients. Belloni subsequently
+  confirmed upstream application. The thread supplies no independent
+  hardware test result for this fix. [Maintainer
+  reply](https://lists.openwall.net/linux-kernel/2026/10/29/1156)
+- **4.3 Record:** The commit link leads to the patch. A targeted archive
+  search found no separate missed-alarm report. The number of affected
+  users and the field frequency are unverified.
+- **4.4 Record:** Patch 1 addresses clock-provider teardown, patch 2
+  changes IRQ acknowledgement, and patch 4 adds hardware-backed 1 Hz
+  update interrupts. An automated review of patch 3 also flagged
+  `pcf85063_rtc_alarm_irq_enable()`. Sverdlin replied that he believed
+  clearing a pending flag on enable was intended. That discussion
+  concerns a separate operation. Clock reconfiguration has no alarm-
+  acknowledgement purpose. [Series discussion and author
+  reply](https://lore-kernel.gnuweeb.org/linux-
+  rtc/1c69cb2bd8cff32853428fedf3773d430c8287b5.camel%40siemens.com/T/)
+- **4.5 Record:** Targeted searches of the stable list and stable-
+  addressed mail found no matching nomination, objection, or technical
+  reason to exclude this fix.
 
-## Phase 8: Impact and risk
-- **8.1** This affects people who run kselftests against 7.3.y kernels:
-  CI systems, distros and KernelCI.
-- **8.2–8.3** There is no kernel failure mode. The benefit is that 7.3.y
-  gets a regression test for a fix it already ships, and the test file
-  stays in sync with upstream.
-- **8.4** The benefit is modest and the risk is essentially zero. The
-  test is guarded by the existing ≥ 6.13 kernel version check, and the
-  plan count is updated consistently.
+## Phase 5 — Call paths and user impact
 
-## Phase 9: Synthesis
-- **For:**
-  - It is the companion test of a Cc: stable fix that is already in
-    7.3.y.
-  - It applies cleanly against an identical blob.
-  - It compiles without warnings.
-  - It passes 21/21 on a kernel that has the fix.
-  - It touches userspace test code only.
-  - It was committed by the subsystem maintainer.
-- **Against:** It is not a kernel bug fix in itself.
-- **Stable rules check:**
-  1. Correct and tested: PASS (built and run here).
-  2. Real bug: PASS, as the regression test for a real POSIX-compliance
-     bug that is fixed in this tree.
-  3. Importance: MEDIUM for the underlying bug; the test itself has no
-     runtime impact.
-  4. Small: PASS (42 lines, one file).
-  5. No new features or APIs: PASS.
-  6. Applies here: PASS.
-- **Exception category:** Not formally listed. Selftests that accompany
-  a backported fix are routinely taken into stable.
+| Step | Record |
+|---|---|
+| 5.1 | **Record:** The changed functions are
+`pcf85063_clkout_set_rate()` and `pcf85063_clkout_control()`. [Local
+helper definitions](/home/sasha/linux-cve/drivers/rtc/rtc-
+pcf85063.c:425) |
+| 5.2 | **Record:** The common clock framework invokes the first through
+`.set_rate`. The driver’s `.prepare` and `.unprepare` callbacks call the
+second. Clock consumers reach these through `clk_set_rate()`,
+`clk_prepare()`, and `clk_unprepare()`. The framework can also unprepare
+an unused, running clock during late initialization. [Driver
+callbacks](/home/sasha/linux-cve/drivers/rtc/rtc-pcf85063.c:467) ·
+[Clock core](/home/sasha/linux-cve/drivers/clk/clk.c:1515) |
+| 5.3 | **Record:** Both helpers call `regmap_update_bits()`. The
+control helper first calls `regmap_read()` to decide whether a
+transition is needed. The I²C and SPI regmap backends used here take the
+generic read/modify/write path. Its software lock cannot prevent the
+chip from asserting AF. |
+| 5.4 | **Record:** A process with RTC device access can arm an alarm
+through `RTC_WKALM_SET`, which reaches the driver’s `.set_alarm` through
+the RTC timer queue. The threaded hardware IRQ handler calls
+`rtc_update_irq()` only if it reads AF set. If the clock write clears AF
+first, the handler returns `IRQ_NONE` and the expected alarm
+notification can be missed. [RTC ioctl](/home/sasha/linux-
+cve/drivers/rtc/dev.c:379) · [Hardware IRQ handler](/home/sasha/linux-
+cve/drivers/rtc/rtc-pcf85063.c:228) |
+| 5.5 | **Record:** The final write in `pcf85063_rtc_set_alarm()`
+already uses the same AF-preservation convention. The IRQ handler
+deliberately clears AF after observing it. The separate alarm-enable
+callback updates only AIE, as the reviewer observed. [Local alarm
+operations](/home/sasha/linux-cve/drivers/rtc/rtc-pcf85063.c:203) |
+
+## Phase 6 — Applicability to this checkout
+
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6** at
+  `1a0388846138`, consistent with the Makefile. Both original masks are
+  present in the checkout. [Rate write](/home/sasha/linux-
+  cve/drivers/rtc/rtc-pcf85063.c:433) · [Enable/disable
+  write](/home/sasha/linux-cve/drivers/rtc/rtc-pcf85063.c:463)
+- **6.2 Record:** `git apply --check --verbose` accepted both hunks with
+  a one-line offset. I also applied the exact diff to a temporary copy
+  of the local driver and compiled the patched object with
+  `CONFIG_COMMON_CLK` enabled. No backport adjustment was necessary.
+- **6.3 Record:** File history, a targeted alarm/clkout history search,
+  and the current helper bodies show no equivalent local fix. The
+  checkout’s `.config` disables both the driver and common-clock
+  support. Exposure depends on the configuration built from this tree.
+
+## Phase 7 — Subsystem context
+
+- **7.1 Record:** **PERIPHERAL** by reach. The change is confined to one
+  RTC driver and its optional clock-output provider.
+- **7.2 Record:** The latest 20 local `drivers/rtc/` commits show active
+  maintenance, including alarm, wakeup, IRQ, and register-access fixes.
+  Blame establishes that these particular writes date back to the
+  original clock-provider implementation.
+
+## Phase 8 — Impact and risk
+
+- **8.1 Record:** Exposure requires an alarm-capable supported part, a
+  working alarm IRQ, and the driver’s clock provider. The driver enables
+  alarms after successful IRQ registration. It skips clock-provider
+  registration when firmware supplies a fixed `clock` child. The alarm-
+  capable configurations cover PCF85063A, PCA85073A, RV-8263, and
+  RV-8063. [Probe and device configurations](/home/sasha/linux-
+  cve/drivers/rtc/rtc-pcf85063.c:596)
+- **8.2 Record:** The trigger is a hardware alarm match during a clock-
+  output read/modify/write that writes the old zero back. A permitted
+  RTC client can arm the alarm. Direct unprivileged control of the
+  coincident clock operation and the frequency of that overlap on
+  deployed boards are unverified.
+- **8.3 Record:** **MEDIUM severity.** The verified consequence is loss
+  of a requested device event. The driver also supports using this IRQ
+  for wakeup, but I found no confirmed suspend-wakeup failure. The
+  missed alarm notification is sufficient user impact.
+- **8.4 Record:** **Meaningful benefit for affected systems, low
+  regression risk.** I tested the actual before-and-after helper bodies
+  with the local regmap update logic and a model of the documented
+  register semantics. Across 5,120 cases per version, the original code
+  lost AF in 896 rate, 16 enable, and 112 disable cases. The patched
+  code had zero mismatches. These counts describe the model coverage,
+  not field incidence. The alarm-less PCF85063TP documents bit 6 as
+  unimplemented. [PCF85063TP register
+  map](https://www.nxp.com/docs/en/data-sheet/PCF85063TP.pdf#page=5)
+
+## Phase 9 — Synthesis
+
+**9.1 Record:** The case for backporting rests on a documented hardware
+rule, two demonstrably faulty local writes, an observable loss of alarm
+delivery, a clean application, and a passing build and register-model
+test. The counterweights are limited hardware exposure, a narrow timing
+window, and the possibility of an extra bus write. Physical-board
+testing, deployment frequency, and an actual failed system wakeup remain
+unverified.
+
+**9.2 Record:** Applying the requested criteria and the checked-out
+stable rules gives the following results. [Local stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Vendor-defined write semantics,
+patched object build, and before/after register-model test. |
+| Fixes a real user-visible bug | PASS | Clearing AF suppresses the
+driver’s alarm-reporting path. |
+| Important issue | PASS | A requested alarm can be lost entirely. |
+| Small and contained | PASS | Four additions and two deletions in two
+helpers in one driver. |
+| No new feature or API | PASS | Only the mask and outgoing value of
+existing writes change. |
+| Applies to the local tree | PASS | Both hunks apply to v7.3.6 and the
+patched driver object compiles. |
+
+**9.3 Record:** No exception is needed. This qualifies as a functional
+hardware-driver fix.
+
+**9.4 Record:** The two clkout changes merit backporting on their own.
+The other patches in the submission are unnecessary for this fix.
 
 ## Verification
-- [Phase 1] `git show 45aeb7b303935`: tags as listed; no Cc: stable on
-  the test.
-- [Phase 3] `git describe HEAD` gives v7.3.6, and the Makefile says
-  7.3.6.
-- [Phase 3] `git rev-parse
-  HEAD:tools/testing/selftests/timers/posix_timers.c` gives
-  `a92d4b957747e…`, the same as the patch's preimage.
-- [Phase 3] `git show fbfee2e29499d`: the companion fix is in this tree
-  (upstream 141a27750ec3, Cc: stable, Fixes: becf8b5d00f4). `git merge-
-  base --is-ancestor` puts it in v7.3.4, v7.3.5 and v7.3.6.
-- [Phase 3] `git merge-base --is-ancestor b03638013add0 HEAD`: not in
-  the tree. Its diff shows the same preimage blob, so this commit does
-  not depend on it.
-- [Phase 4] `b4 dig -a`: two-patch v1 series, both patches picked into
-  tip `timers/urgent`.
-- [Phase 4] `lei q` on the thread: four messages (two patches, two tip-
-  bot notices). Only the fix patch had stable on Cc, and there were no
-  review replies or objections.
-- [Phase 6] `git apply --check` of the format-patch against HEAD: clean.
-- [Phase 6] `grep` of local `kernel/time/posix-timers.c` confirms the
-  fix's `sig_none ||` condition is present.
-- [Phase 8] I compiled the patched test from a scratch copy with `gcc
-  -O3 -Wall` and got no warnings. I ran it on the host kernel,
-  7.3.4+deb14, which by version would carry the fix since it shipped in
-  v7.3.4. The output was `1..21`, both `check_sigev_none_disarm` cases
-  passed, and the total was pass:21 fail:0.
-- UNVERIFIED: I did not run it on a kernel without the fix to see the
-  CLOCK_MONOTONIC case fail, as the commit message says it does.
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, `HEAD`, `git describe`, and Makefile.
+Found the upstream object by path-limited subject lookup and inspected
+its full message and trailers. The checkout-specific project directory
+had no memory index. |
+| 2 | Inspected the upstream diff and `--numstat`, local mask
+definitions, clock helpers, regmap wrapper, generic update
+implementation, and I²C/SPI backends. Cross-checked AF semantics in the
+vendor documentation. [NXP PCF85063A](https://www.nxp.com/docs/en/data-
+sheet/PCF85063A.pdf#page=11) · [NXP
+PCA85073A](https://www.nxp.com/docs/en/data-sheet/PCA85073A.pdf) ·
+[RV-8263 manual](https://www.microcrystal.com/fileadmin/Media/Products/R
+TC/App.Manual/RV-8263-C7_App-Manual.pdf) · [RV-8063 manual](https://www.
+microcrystal.com/fileadmin/Media/Products/RTC/App.Manual/RV-8063-C7_App-
+Manual.pdf) |
+| 3 | Ran bounded blame on both writes and the IRQ handler, inspected
+the introducing and related commits, checked release and `HEAD` ancestry
+with `merge-base --is-ancestor`, read the file and author histories, and
+compared the candidate parent with local `HEAD`. These establish v5.7 as
+the first release and show no missing prerequisite. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the 11-message thread,
+earlier revision history, reviewer concern, author response, and
+maintainer reply. Direct lore web fetches were blocked. The b4 archive
+interface and mailing-list mirrors supplied the thread, and targeted
+archive searches found no separate field report or stable-specific
+discussion. |
+| 5 | No semcode tool was available. Traced the driver, clock core, RTC
+ioctl, timer queue, IRQ work, and device read queue in source. Corrected
+an initial filename lookup to `drivers/rtc/dev.c`. A supplemental scan
+of 25 matching device-tree source files found no same-file labelled
+clock consumer, so no particular deployed board is claimed. |
+| 6 | Checked driver history and current content, dry-applied the diff,
+applied it to a temporary copy, built the object with the clock code
+enabled, and confirmed the callback symbols with `nm`. The working-tree
+driver remained clean. |
+| 7–8 | Checked `MAINTAINERS`, subsystem history, Kconfig, `.config`,
+probe conditions, and device match tables. Compiled and exercised both
+versions of the helper code against the register model. Only the
+original version lost AF. No physical RTC test was performed. |
+| 9 | Compared scope, user impact, testing, and applicability against
+`Documentation/process/stable-kernel-rules.rst`. The decision relies on
+the local code and verified register behavior. |
 
 **YES**
 
- tools/testing/selftests/timers/posix_timers.c | 43 ++++++++++++++++++-
- 1 file changed, 42 insertions(+), 1 deletion(-)
+ drivers/rtc/rtc-pcf85063.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/timers/posix_timers.c b/tools/testing/selftests/timers/posix_timers.c
-index 52b7289e1450c..464609b8ccdd7 100644
---- a/tools/testing/selftests/timers/posix_timers.c
-+++ b/tools/testing/selftests/timers/posix_timers.c
-@@ -496,6 +496,45 @@ static void check_sigev_none(int which)
- 			 "check_sigev_none %s\n", name);
+diff --git a/drivers/rtc/rtc-pcf85063.c b/drivers/rtc/rtc-pcf85063.c
+index af900fe8ae15e..a3af86456ccfc 100644
+--- a/drivers/rtc/rtc-pcf85063.c
++++ b/drivers/rtc/rtc-pcf85063.c
+@@ -431,7 +431,8 @@ static int pcf85063_clkout_set_rate(struct clk_hw *hw, unsigned long rate,
+ 		if (clkout_rates[i] == rate)
+ 			return regmap_update_bits(pcf85063->regmap,
+ 				PCF85063_REG_CTRL2,
+-				PCF85063_REG_CLKO_F_MASK, i);
++				PCF85063_REG_CLKO_F_MASK | PCF85063_CTRL2_AF,
++				i | PCF85063_CTRL2_AF);
+ 
+ 	return -EINVAL;
+ }
+@@ -460,7 +461,8 @@ static int pcf85063_clkout_control(struct clk_hw *hw, bool enable)
+ 	}
+ 
+ 	return regmap_update_bits(pcf85063->regmap, PCF85063_REG_CTRL2,
+-					PCF85063_REG_CLKO_F_MASK, buf);
++				  PCF85063_REG_CLKO_F_MASK | PCF85063_CTRL2_AF,
++				  buf | PCF85063_CTRL2_AF);
  }
  
-+static void check_sigev_none_disarm(int which)
-+{
-+	const char *name = clock_name(which);
-+	struct itimerspec its;
-+	struct sigevent sev;
-+	timer_t timerid;
-+	bool armed;
-+
-+	memset(&sev, 0, sizeof(sev));
-+	sev.sigev_notify = SIGEV_NONE;
-+
-+	if (timer_create(which, &sev, &timerid))
-+		fatal_error(name, "timer_create()");
-+
-+	/* Start a oneshot timer which does not expire during the test */
-+	memset(&its, 0, sizeof(its));
-+	its.it_value.tv_sec = 100;
-+	if (timer_settime(timerid, 0, &its, NULL))
-+		fatal_error(name, "timer_settime()");
-+
-+	if (timer_gettime(timerid, &its))
-+		fatal_error(name, "timer_gettime()");
-+	armed = its.it_value.tv_sec || its.it_value.tv_nsec;
-+
-+	/* Disarm it. The remaining time must be reported as 0 */
-+	memset(&its, 0, sizeof(its));
-+	if (timer_settime(timerid, 0, &its, NULL))
-+		fatal_error(name, "timer_settime()");
-+
-+	if (timer_gettime(timerid, &its))
-+		fatal_error(name, "timer_gettime()");
-+
-+	if (timer_delete(timerid))
-+		fatal_error(name, "timer_delete()");
-+
-+	ksft_test_result(armed && !its.it_value.tv_sec && !its.it_value.tv_nsec,
-+			 "%s %s\n", __func__, name);
-+}
-+
- static void check_gettime(int which)
- {
- 	const char *name = clock_name(which);
-@@ -681,7 +720,7 @@ int main(int argc, char **argv)
- 
- 	ksft_print_header();
- 	if (run_sig_ign_tests) {
--		ksft_set_plan(19);
-+		ksft_set_plan(21);
- 	} else {
- 		ksft_set_plan(10);
- 	}
-@@ -715,6 +754,8 @@ int main(int argc, char **argv)
- 		check_delete();
- 		check_sigev_none(CLOCK_MONOTONIC);
- 		check_sigev_none(CLOCK_PROCESS_CPUTIME_ID);
-+		check_sigev_none_disarm(CLOCK_MONOTONIC);
-+		check_sigev_none_disarm(CLOCK_PROCESS_CPUTIME_ID);
- 		check_gettime(CLOCK_MONOTONIC);
- 		check_gettime(CLOCK_PROCESS_CPUTIME_ID);
- 		check_gettime(CLOCK_THREAD_CPUTIME_ID);
+ static int pcf85063_clkout_prepare(struct clk_hw *hw)
 -- 
 2.53.0
 
