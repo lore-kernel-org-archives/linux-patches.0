@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873710;
-	b=IuFpNzRO2c+/35X6SCRrJ59rMQ/k2rR3g/Gj9WfvwzAf3XTVJe+c3W+0H8PyQs3PdfSD
-	 rE7diE5ltvtfEHRlPDaWkq6bO0LKcwDDQO5hV3dtGJ0Fdeiv8RLYNkbkiWabYeVqIJpLX
-	 1l2D6er3GAfw8rAyEIoNDm3fzkztYt92aD0G+GnbDOrTHMWrXYxYyVo/FlW98ooY0GnwT
-	 oI5uWXy671fhb4f6Yuz/HUv1IIBvVuYVi0TrAPefDKhc1LDKZZsELR4JR/43IFrsqOtzd
-	 gpz2jrl2ru8z1c0m1BJurPp6T/6XLW4Po7eI4UNCOy6E8hN5xVG5h812xP/wQhYmAYw==
+	t=1797873711;
+	b=4x0Zv6DN/T6LOryTLDx+iNRBWPyB4XNYiPG+2l54D0I3ivGDjsyLN/1FHYGPUxT1Rehz
+	 w5e5nmPnwDJetfcP/4nzj/pwxGh78LbpnwjMsHNfs9ZyaIeofX362ZPMM5AG/TpXAIdN/
+	 UAJ0AXYdu6eDJbg+Vql7ZSXRjNSseVv60v7XJ9hro79D76gbGiSso3XZXMfQUdcYco8Wl
+	 ZkqMuwc8HzZDTkFpWGk/bDZT0bkrrY5++BpLqN86amRamN2HqWJiTP/gpy187lLUySmFO
+	 nWrMdpobzCz/AErWR7z5RnVtMzbTf7NCxwAWIABWh9/5Pmh1iHIzdAGU2wgkhAsr3Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873710;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873711;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=TaALGYjsr9B7L1WudRo7QMV5mbXQd0kBwQsygSgh+ek=;
-	b=lPhf/QBSKDIVtsPA6+NdDsb/2T5omxT54qsa7NPj/yPVWK6vG2zr9GZIR5DV2nQrf7JQ
-	 EoFx3m6jPPu9aJ5ZnxSGJ+Ewprj3pyPtIdM4YjHiuMLD34X6v0VijTOJwCn9RRnIU4lLr
-	 SiixyrmALHjqVCKl1EkinaMGwSYq2OwVmLlioAIYBnODSFQnkp11fmshzBiQ0ptIkdyKN
-	 75DU2CjisONDg1uuDkbS8ErJ59bttm4ddp92/Dz0m+6fRd+JACBqA8MKqSCeP6HEby2uN
-	 KExWR9LrvHdO5TM1LpueE5Yg63ykdGaEOgcXhdM1Mcd6GwJwcaomdF1XiLr1uBWWn9w==
+	bh=bQVUKLFhMWRMQ4L994WdPOfrAXSPXEFpVNGNExW0jJk=;
+	b=F5RBdyH7fHMVpZ4lP8t0R+cU5tlVWi7jWmynGV6KhfZH561hkosGuQRwNXUo2BpHsZM1
+	 xa88Ek78sE3yBgdYp0ry1q6L7zL8riWZNMImtSMGu81Yaeje8nan4PlQiTPc7SPASAdfK
+	 VQNoSTOhL08KD42ku5LQtXUqaqjyQ7sgzeihU416COgGqEMmpu9Vt7Y6q4CrLlYq52f7N
+	 F0gf6GfsiOsgOybedw3G0gsBfc8K87ZEAqozoSBWDwl1VM1FdiTFxGhcUjFD42v/TioJd
+	 fKtNEK/Tvx4EN4DlRGPCgZ32/LYNz2yxdq19aaZTJjg1tKWAZ+tGqIYiGRlt9mDeRvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OylU4Xir;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SoKDYoiK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2977C607EABC;
-	Mon, 21 Dec 2026 17:21:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DE0A606F3AB;
+	Mon, 21 Dec 2026 17:21:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OylU4Xir
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F5491F000DA;
-	Mon, 21 Dec 2026 17:21:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SoKDYoiK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42E231F000DB;
+	Mon, 21 Dec 2026 17:21:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873709;
-	bh=TaALGYjsr9B7L1WudRo7QMV5mbXQd0kBwQsygSgh+ek=;
+	s=k20260515; t=1797873711;
+	bh=bQVUKLFhMWRMQ4L994WdPOfrAXSPXEFpVNGNExW0jJk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OylU4XirJmkiz7FyFhDfyUsVSbHCb2UClIFstPjMZic+YZPqJ5VCAlxZTmG1WDOzh
-	 /wIVAgLxGCtlkmHRkP3L7n+ep4uVcwyveNdKAL1U50udVQN/JlH/uoy16pj8JiH5Sk
-	 bmULwPw84VxA7wCCLPIWif1gVvYCaP7NkFNWGP9HsAtjjRCQL2NpyOALK0t8cVgEsl
-	 9yXS7OgKxeC/YXOhBFUHOwmNT21TD7O7ecf0ETfI/SvUzWioqE4HuFiUKAaGiMx+0u
-	 YUZwTZK85ZjVFtxcYwC635FUuRCXyMFIV/mjXipt5Md4una0mg5xLLM6n3d9DUOCGj
-	 t9RKDmvT6drNw==
+	b=SoKDYoiKqEkRXUtqA7VmmVMaTfkB94TXnzLMwgScbvCooWS6LeaQa6chPVs++LR3g
+	 A80Jzi2ic8U6OfJkNN0OLsJjFFetHchiIxTIArJCTkgFjcHZsd2bL8af6GVaN7I4qJ
+	 CaynFd2uDGgdYLXGbOdJzFUVtZP5je2HYAokBR+uCVrJ+8W0Nt1zYQaF7jOwql0EYm
+	 6OnCKhsz2cgCKbQlNqgxEyDXpxR/UKaSJUYZsrTViHpp2txlERZ68nwVrMwk6LHXJF
+	 1Ya35bGWN4THXLp2hZZ8ava8sXk96QiJhWUm0qWEiHUUQnsc/FlLWNedspfZSLvX3Z
+	 yDAW7Ic2QVvBw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Julian Braha <julianbraha@gmail.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	agross@kernel.org,
-	andersson@kernel.org,
-	linux-arm-msm@vger.kernel.org,
+	oder_chiou@realtek.com,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] tee: remove TZMEM_MODE_GENERIC
-Date: Mon, 21 Dec 2026 11:53:13 -0500
-Message-ID: <20261221171316.1184659-278-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ASoC: codecs: rt5616: Move mclk acquisition to the i2c probe
+Date: Mon, 21 Dec 2026 11:53:14 -0500
+Message-ID: <20261221171316.1184659-279-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,381 +73,333 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Julian Braha <julianbraha@gmail.com>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit 35abc3cd8ab65dd7d07d4fc48a0d7048ce47d055 ]
+[ Upstream commit b5c9df40ca561ac61df68834c667400640a24f75 ]
 
-'select' does not work on config options in a 'choice', so currently it is
-possible to enable QCOMTEE without QCOM_TZMEM_MODE_SHMBRIDGE, even though
-this is needed at runtime.
+component->dev is the underlying i2c device whose devres is only
+released on physical device removal, not on ASoC card unbind. Getting
+the codec clock with devm_clk_get_optional(component->dev, ...) in the
+component probe therefore leaks a clk reference on every card
+bind/unbind cycle.
 
-There are no users of the generic allocator option,
-QCOM_TZMEM_MODE_GENERIC, so let's remove it. Then, we can remove the
-containing choice..endchoice, which allows the 'select' to work as
-intended.
+Move the devm_clk_get_optional() to rt5616_i2c_probe() so the clk
+reference is tied to the physical device lifetime.
 
-Suggested-by: Arnd Bergmann <arnd@arndb.de>
-Signed-off-by: Julian Braha <julianbraha@gmail.com>
-Reviewed-by: Arnd Bergmann <arnd@arndb.de>
-Reviewed-by: Nathan Chancellor <nathan@kernel.org>
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260807175041.3299349-1-julianbraha@gmail.com
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Link: https://patch.msgid.link/20260923061305.4041197-11-chancel.liu@oss.nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `35abc3cd8ab6` to the checked-out **v7.3.6** tree. I reproduced
-a configuration in which QCOMTEE builds successfully but its shared-
-memory registration callback compiles to an immediate return of zero.
-With the patch, the same configuration builds a callback that calls
-`qcom_tzmem_shm_bridge_create()`. That distinction matters on firmware
-that requires buffers to be registered before QTEE will use them.
-[QCOMTEE maintainer’s explanation](https://lore.kernel.org/all/4da5a8eb-
-3d22-4aa6-9fc2-31143aad384a@oss.qualcomm.com/)
+**Backport `b5c9df40ca56` to the checked-out v7.3.6 tree.** Each time an
+ASoC card binds while its RT5616 codec stays attached, the current
+driver acquires another managed clock handle. Card unbind leaves that
+handle on the I²C device’s resource list. The patch moves acquisition to
+the callback that owns the resource, applies without modification, and
+passed a driver-object build and a targeted callback test. RT5616
+hardware testing remains unverified.
 
-### Phase 1 · Commit message
+### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `tee`, action `remove`. The subject names
-  the deleted configuration symbol. The intent is to make QCOMTEE’s
-  existing SHM Bridge dependency effective.
-- **1.2 Record:** `Suggested-by` Arnd Bergmann `<arnd@arndb.de>`.
-  `Signed-off-by` Julian Braha `<julianbraha@gmail.com>`. `Reviewed-by`
-  Arnd Bergmann `<arnd@arndb.de>`, Nathan Chancellor
-  `<nathan@kernel.org>`, and Bartosz Golaszewski
-  `<bartosz.golaszewski@oss.qualcomm.com>`. Final `Signed-off-by` Nathan
-  Chancellor `<nathan@kernel.org>`. The commit has one `Link` trailer
-  and no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
-  trailer. [Link trailer](https://patch.msgid.link/20260807175041.329934
-  9-1-julianbraha@gmail.com)
-- **1.3 Record:** The author identifies a Kconfig `select` targeting a
-  member of a `choice`. Kconfig can retain the generic default while
-  enabling QCOMTEE. The message describes a runtime dependency and gives
-  no affected release, crash trace, or hardware test result.
-- **1.4 Record:** This is a functional fix behind a removal subject. It
-  changes which implementation a valid QCOMTEE configuration compiles.
-  Generic allocation remains available when SHM Bridge is disabled.
+- **1.1 Record:** Subsystem `ASoC: codecs: rt5616`. Action `Move`. The
+  stated intent is to acquire the optional master clock once per I²C
+  driver binding.
+- **1.2 Record:** The three trailers are `Signed-off-by: Chancel Liu
+  <chancel.liu@nxp.com>`, `Link:` to the submission below, and `Signed-
+  off-by: Mark Brown <broonie@kernel.org>`. There are no `Fixes`,
+  `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc`
+  trailers. [Original submission](https://patch.msgid.link/2026092306130
+  5.4041197-11-chancel.liu@oss.nxp.com)
+- **1.3 Record:** The author describes a clock reference retained across
+  card unbind because `component->dev` is the codec’s I²C device. The
+  message identifies repeated binding as the trigger and gives no
+  affected version, crash trace, or observed audio failure.
+- **1.4 Record:** The subject describes a code move, but the body
+  explicitly identifies a resource leak. The local allocation and
+  teardown paths confirm it.
 
-### Phase 2 · Diff
+### Phase 2 — Diff
 
-- **2.1 Record:** `drivers/firmware/qcom/Kconfig` changes by +5/−21 and
-  `drivers/firmware/qcom/qcom_tzmem.c` by +2/−2. Total +7/−23 across two
-  files. No function body changes.
-- **2.2 Record:** The Kconfig hunk replaces the generic-default choice
-  with a standalone SHM Bridge boolean depending on `QCOM_TZMEM`. The
-  first C hunk compiles the generic stubs whenever that boolean is off.
-  The second makes the existing bridge implementation the other branch.
-- **2.3 Record:** This is a configuration correctness bug. The old
-  choice can override the driver’s intended selection. The standalone
-  boolean honors it for both built-in and modular QCOMTEE.
-- **2.4 Record:** The patch is narrow and preserves the allocator’s
-  existing runtime checks for unsupported firmware and listed platforms.
-  Its material regression risk is on configurations that previously
-  compiled generic mode and will now attempt bridge initialization at
-  SCM probe. The SM7125 case is detailed in phase 8.
+- **2.1 Record:** One file, `sound/soc/codecs/rt5616.c`, with five
+  insertions and five deletions across two probe callbacks. This is a
+  single-driver change.
+- **2.2 Record:** The first hunk removes the clock lookup and error
+  return from `rt5616_probe()`, which still stores the component
+  pointer. The second inserts the lookup and the same error check in
+  `rt5616_i2c_probe()`, after private data is installed and before
+  regmap setup or hardware access. [Component probe](/home/sasha/linux-
+  cve/sound/soc/codecs/rt5616.c:1221) · [I²C probe](/home/sasha/linux-
+  cve/sound/soc/codecs/rt5616.c:1336)
+- **2.3 Record:** This is a resource-lifetime bug. With a supplied
+  clock, each successful lookup allocates a clock consumer, takes a
+  clock-core reference, and registers a managed release. A later bind
+  overwrites `rt5616->mclk` while the earlier acquisition remains on the
+  device’s list. With the real managed-clock helper, even an absent
+  optional clock can leave a devres record containing `NULL`. [Clock
+  acquisition](/home/sasha/linux-cve/drivers/clk/clk.c:4261) · [Managed
+  lookup and release](/home/sasha/linux-cve/drivers/clk/clk-devres.c:22)
+- **2.4 Record:** The lookup uses the same device and clock name. Its
+  meaningful behavior change is timing: a provider error, including
+  `-EPROBE_DEFER`, now exits I²C probe before component registration. An
+  absent optional clock still succeeds. Clock enable and disable remain
+  in the bias callback. [Optional-clock semantics](/home/sasha/linux-
+  cve/include/linux/clk.h:1251) · [Bias handling](/home/sasha/linux-
+  cve/sound/soc/codecs/rt5616.c:1178)
 
-### Phase 3 · History
+### Phase 3 — Git history
 
-- **3.1 Record:** Blame dates the allocator choice to `84f5a7b67b61` and
-  its bridge member to `f86c61498a57`, both first present in v6.11. The
-  invalid selection began with `d6e290837e50` (“tee: add Qualcomm TEE
-  driver”), first present in v6.18. All three are ancestors of this
-  checkout.
-- **3.2 Record:** There is no `Fixes` trailer. I independently traced
-  the selecting line to `d6e290837e50` and verified the original driver
-  commit.
-- **3.3 Record:** Relevant local history includes `8aa1e3a6f0ff`, which
-  exported bridge create/delete, `9941fe8a04f3`, which fixed probe
-  retry, and `efa67bcf1a14`, which changed one-time initialization. The
-  current source still contains the original choice and selector.
-- **3.4 Record:** `MAINTAINERS` lists Julian Braha as a Kconfig
-  reviewer, Nathan Chancellor as a Kconfig maintainer, and Bartosz
-  Golaszewski as the Qualcomm TrustZone allocator maintainer. The path-
-  limited author search found this candidate as Braha’s only matching
-  commit in the searched Qualcomm firmware and TEE directories.
-- **3.5 Record:** The candidate uses the driver, allocator, and bridge
-  helpers already present locally. It applies and builds independently.
-  The later Kconfig diagnostic discussed during review is a consumer of
-  this cleanup, not a prerequisite. [Review discussion](https://lore.ker
-  nel.org/all/20260831235305.GA2963642@ax162/)
+- **3.1 Record:** `76d3204eaa93` introduced managed MCLK acquisition in
+  the codec probe, first released in v4.6. `01f8902fe451` carried it
+  into the component probe. Blame attributes the current optional-get
+  lines to `f76de61ad1eb`, first released in v6.9. That change preserved
+  the original lifetime mismatch. Both clock changes are ancestors of
+  local `HEAD`.
+- **3.2 Record:** There is no `Fixes:` target to follow. Blame, the
+  introducing diffs, and release ancestry establish provenance
+  independently.
+- **3.3 Record:** Recent local driver history includes `83a32d22b509`,
+  which propagates a resume cache-sync error, and `910714d4e79b`, which
+  changes I²C ID initializers. Neither changes clock ownership. The
+  submission belongs to a series of codec fixes.
+- **3.4 Record:** Chancel Liu is a recurring ASoC contributor. Local
+  history includes `4c51a83a4fe8` on machine-driver MCLK management, and
+  upstream history includes the corresponding RT5640 fix `e68e66353b8e`.
+  `MAINTAINERS` lists Oder Chiou for Realtek codecs and Mark Brown and
+  Liam Girdwood for ASoC. [Realtek maintainership](/home/sasha/linux-
+  cve/MAINTAINERS:22991) · [ASoC maintainership](/home/sasha/linux-
+  cve/MAINTAINERS:25662)
+- **3.5 Record:** The candidate uses an existing private field, helper,
+  and I²C callback. The neighboring series patches modify other codecs.
+  The RT5616 change builds on this checkout independently.
 
-### Phase 4 · Mailing lists
+### Phase 4 — Mailing lists
 
-- **4.1 Record:** `b4 dig` matched v3 by patch ID. `b4 dig -a` returned
-  v2 and v3, and v3 linked the differently titled v1. V1 removed the
-  ineffective `select`. V2 removed the choice but lost the intended
-  compile-time fallback. At Arnd’s request, v3 restored that fallback.
-  Nathan’s remaining comment concerned readability of the negative
-  preprocessor condition. I found no v4 or unresolved objection in the
-  retrieved threads. [V1](https://lore.kernel.org/all/20260715092539.183
-  84-1-julianbraha@gmail.com/) · [V2 review](https://lore.kernel.org/all
-  /a2c4c420-d7df-4fad-a952-e77192e1822b@app.fastmail.com/) · [V3
-  review](https://lists.trustedfirmware.org/archives/list/op-tee%40lists
-  .trustedfirmware.org/thread/K2WCS752MNDS4PU3JA5EXH2J25H5TI27/)
-- **4.2 Record:** `b4 dig -w` showed QCOMTEE maintainer Amirreza
-  Zarrabi, TEE maintainer Jens Wiklander, Bartosz, Arnd, Nathan, and the
-  OP-TEE and Linux kernel lists among the recipients. Arnd, Nathan, and
-  Bartosz supplied the final reviews. [V3 thread](https://lore.kernel.or
-  g/all/20260807175041.3299349-1-julianbraha@gmail.com/)
-- **4.3 Record:** The author found the issue with the Kconfig analyzer
-  `kconfirm`. Harshal Dev confirmed that TrustZone can refuse the
-  unregistered memory. Amirreza identified the precise failing
-  combination: firmware has SHM Bridge enabled while Linux has compiled
-  it out. The thread establishes the failure mechanism but gives no
-  affected-user count. [Harshal’s confirmation](https://lore.kernel.org/
-  all/6600d003-709e-4186-98c4-a9ac263d7d6b@oss.qualcomm.com/) ·
-  [Amirreza’s clarification](https://lore.kernel.org/all/4da5a8eb-3d22-
-  4aa6-9fc2-31143aad384a@oss.qualcomm.com/)
-- **4.4 Record:** V3 was a single patch. The Kbuild discussion concerned
-  a subsequent diagnostic for selecting choice members. [Kbuild follow-
-  up](https://lore.kernel.org/all/20260917234456.GA1570097@ax162/)
-- **4.5 Record:** The retrieved threads contain no explicit stable-
-  backport request or objection. Direct stable-archive searches returned
-  HTTP 403/503, so separate stable-list discussion remains unverified.
+- **4.1 Record:** `b4 dig` matched v2 patch 10/21 by patch ID. It found
+  v1 on September 21 and v2 on September 23, 2026. The v1 RT5616 diff
+  has the same patch ID as the commit. The cover letter credits Cezary
+  Rojewski with requesting the subject-prefix change. Mark Brown
+  confirmed upstream application. I found no RT5616-specific objection,
+  stable nomination, or newer revision in the retrieved discussion. [v1
+  patch](https://patch.msgid.link/20260921104640.1941554-11-
+  chancel.liu@oss.nxp.com) · [v2 cover
+  letter](https://lore.kernel.org/linux-
+  sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) · [Maintainer
+  reply](https://lore.kernel.org/linux-
+  sound/179016644123.322763.10859857651424691180.b4-ty@b4/)
+- **4.2 Record:** `b4 dig -w` confirmed recipients included Brown,
+  Girdwood, Chiou, Rojewski, `linux-sound`, and `linux-kernel`. Rojewski
+  reviewed neighboring codec patches. I found no individual review tag
+  for RT5616. [Submission](https://patch.msgid.link/20260923061305.40411
+  97-11-chancel.liu@oss.nxp.com)
+- **4.3 Record:** The author explicitly says the series came from code
+  inspection after observing the pattern during repeated WM8962 card
+  binding. The author did not hardware-test the individual codecs. I
+  found no RT5616-specific user report, affected-user count, or measured
+  memory loss. [Testing account in cover
+  letter](https://lore.kernel.org/linux-
+  sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/)
+- **4.4 Record:** The 21-patch series addresses resources retained
+  across card unbind in several codecs. RT5616 needs no shared
+  infrastructure or sibling fix. [Series](https://lore.kernel.org/linux-
+  sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/)
+- **4.5 Record:** Stable-list searches produced no matching discussion
+  in the retrieved subjects. Direct archive access and narrower queries
+  returned HTTP errors, so a separate stable discussion remains
+  unverified. This carries no weight in the verdict.
 
-### Phase 5 · Code semantics
+### Phase 5 — Code semantics
 
-- **5.1 Record:** The changed guards select implementations of
-  `qcom_tzmem_init()`, `qcom_tzmem_init_area()`, and
-  `qcom_tzmem_cleanup_area()`. They also enclose the exported bridge
-  create/delete implementations. [Allocator source](/home/sasha/linux-
-  cve/drivers/firmware/qcom/qcom_tzmem.c:53)
-- **5.2 Record:** SCM probe reaches allocator initialization through
-  `qcom_tzmem_enable()` and `qcom_tzmem_do_init()`. Pool allocation or
-  growth calls the area initializer. Pool destruction calls area
-  cleanup. QCOMTEE’s shared-memory registration and unregistration
-  callbacks use the exported bridge helpers. [SCM
-  probe](/home/sasha/linux-cve/drivers/firmware/qcom/qcom_scm.c:2862) ·
-  [QCOMTEE callbacks](/home/sasha/linux-
-  cve/drivers/tee/qcomtee/shm.c:102)
-- **5.3 Record:** Bridge initialization checks the platform list and
-  calls `qcom_scm_shm_bridge_enable()`. When the bridge is active,
-  create/delete issue SCM operations. With bridge support compiled out,
-  the public header supplies a create stub returning zero and an empty
-  delete stub. [Allocator implementation](/home/sasha/linux-
-  cve/drivers/firmware/qcom/qcom_tzmem.c:90) · [Header
-  stubs](/home/sasha/linux-
-  cve/include/linux/firmware/qcom/qcom_tzmem.h:65)
-- **5.4 Record:** A userspace QTEE object invocation reaches
-  `qcomtee_object_do_invoke_internal()`, which allocates message buffers
-  from the TEE pool. The pool calls `qcomtee_shm_register()` before the
-  invocation passes buffer addresses to SCM. The defect therefore
-  affects ordinary service calls from a process with access to the
-  device. [Invocation](/home/sasha/linux-
-  cve/drivers/tee/qcomtee/core.c:743) · [Buffer
-  registration](/home/sasha/linux-cve/drivers/tee/qcomtee/shm.c:102)
-- **5.5 Record:** A repository-wide symbol search found QCOMTEE as the
-  only selector of this bridge symbol. The generic symbol occurs only in
-  the choice and allocator guard. The arm64 defconfig explicitly sets
-  `QCOMTEE=m` and SHM Bridge `y`, so it already avoids the mismatch.
-  [arm64 defconfig](/home/sasha/linux-
-  cve/arch/arm64/configs/defconfig:275)
+- **5.1 Record:** The two modified functions are `rt5616_probe()` and
+  `rt5616_i2c_probe()`. Both already exist locally.
+- **5.2 Record:** `snd_soc_bind_card()` probes link components through
+  `soc_probe_link_components()` → `soc_probe_component()` →
+  `snd_soc_component_probe()`, which dispatches to `rt5616_probe()`. The
+  I²C core separately dispatches to `rt5616_i2c_probe()` through the I²C
+  driver’s `.probe`. [ASoC dispatch](/home/sasha/linux-
+  cve/sound/soc/soc-core.c:1582) · [Component
+  callback](/home/sasha/linux-cve/sound/soc/soc-component.c:328) · [I²C
+  dispatch](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:592)
+- **5.3 Record:** RT5616 registers its component using `&i2c->dev`, and
+  `snd_soc_component_alloc()` stores that device in `component->dev`.
+  Card teardown clears `component->card`. RT5616 provides no component
+  `.remove` callback to put the clock. The I²C core releases the
+  client’s managed resources on driver removal or failed probe.
+  [Registration](/home/sasha/linux-cve/sound/soc/codecs/rt5616.c:1383) ·
+  [Device assignment](/home/sasha/linux-cve/sound/soc/soc-
+  component.c:32) · [Card teardown](/home/sasha/linux-cve/sound/soc/soc-
+  core.c:1425) · [I²C cleanup](/home/sasha/linux-
+  cve/drivers/i2c/i2c-core-base.c:598)
+- **5.4 Record:** The RK3036 Kylin board describes a `simple-audio-card`
+  linked to an RT5616 with a named `mclk`. Its machine driver registers
+  the card on a separate platform device. Driver bind and unbind are
+  reachable through owner-writable sysfs attributes, so an
+  administrative machine-driver rebind can exercise the path while the
+  codec stays attached. [Board wiring](/home/sasha/linux-
+  cve/arch/arm/boot/dts/rockchip/rk3036-kylin.dts:334) · [Machine
+  driver](/home/sasha/linux-cve/sound/soc/generic/simple-card.c:732) ·
+  [Bind permissions](/home/sasha/linux-cve/drivers/base/bus.c:251)
+- **5.5 Record:** Local `rt5640_probe()` has the same component-device
+  clock lookup. Its separate upstream fix confirms that the series
+  handled the two drivers independently. [RT5640
+  lookup](/home/sasha/linux-cve/sound/soc/codecs/rt5640.c:2671)
 
-### Phase 6 · Local applicability
+### Phase 6 — Local applicability
 
 - **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. Both the ineffective selector and the generic-default
-  choice are present. [Selector](/home/sasha/linux-
-  cve/drivers/tee/qcomtee/Kconfig:8) · [Choice](/home/sasha/linux-
-  cve/drivers/firmware/qcom/Kconfig:37)
-- **6.2 Record:** `git apply --check` passed against this checkout. The
-  exact diff also applied to an isolated copy of the target files
-  without adjustment. Local allocator changes do not conflict with
-  either C hunk.
-- **6.3 Record:** There is no equivalent local fix. Six paired arm64
-  `olddefconfig` runs produced the following results.
+  `1a0388846138`; the Makefile independently reports 7.3.6. The affected
+  lookup is present at line 1226. [Local version](/home/sasha/linux-
+  cve/Makefile:2) · [Local lookup](/home/sasha/linux-
+  cve/sound/soc/codecs/rt5616.c:1226)
+- **6.2 Record:** `git apply --check --verbose` succeeded. The second
+  hunk had an 11-line offset and required no edit. I applied the exact
+  diff to a temporary copy and built `sound/soc/codecs/rt5616.o` with
+  RT5616, ASoC, I²C, and the common clock framework enabled.
+- **6.3 Record:** Comparison with the candidate’s parent showed local
+  differences in resume handling and DAI format declarations. Neither
+  changes either probe’s clock handling. Path-limited history and the
+  current code show no equivalent repair.
 
-| Configuration input | SHM Bridge on v7.3.6 | SHM Bridge after patch |
-|---|---:|---:|
-| QCOMTEE built in, allocator mode unspecified | `n` | `y` |
-| QCOMTEE built in, existing generic selection | `n` | `y` |
-| QCOMTEE modular, existing generic selection | `n` | `y` |
-| QCOMTEE, SCM, and TZMEM all modular | `n` | `y` |
-| QCOMTEE disabled, generic selected | `n` | `n` |
-| QCOMTEE disabled, bridge explicitly selected | `y` | `y` |
+### Phase 7 — Subsystem
 
-### Phase 7 · Subsystem context
+- **7.1 Record:** **PERIPHERAL** under the requested classification. The
+  patch changes only the Realtek RT5616 ASoC codec driver, behind
+  `CONFIG_SND_SOC_RT5616`, which depends on I²C.
+  [Kconfig](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:1854)
+- **7.2 Record:** The local codec subsystem is active. Its last 20
+  commits include clock, power, and unbind fixes across several drivers.
+  The RT5616 acquisition itself is long-standing, as established by
+  blame and release ancestry.
 
-- **7.1 Record:** **IMPORTANT**, platform-specific. The affected paths
-  implement Qualcomm trusted-firmware communication and shared memory
-  for QTEE clients.
-- **7.2 Record:** The last 20 local subsystem commits show active
-  maintenance, including SCM probe handling, TZMEM initialization, PAS
-  services, and QCOMTEE fixes. File history distinguishes those changes
-  from this configuration defect.
+### Phase 8 — Impact and risk
 
-### Phase 8 · Impact and risk
+- **8.1 Record:** Affected users are owners of RT5616-equipped systems
+  whose sound card rebinds while the codec driver remains attached. The
+  Kylin and NanoPC T6 device trees both describe the relevant hardware
+  and clock. [Kylin](/home/sasha/linux-
+  cve/arch/arm/boot/dts/rockchip/rk3036-kylin.dts:334) · [NanoPC
+  T6](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/rockchip/rk3588-nanopc-t6.dtsi:561)
+- **8.2 Record:** Each fresh component probe can add another
+  acquisition. Ordinary audio playback does not call that probe. The
+  verified manual trigger requires write access to the driver’s bind
+  controls. Deployment frequency and an unprivileged trigger remain
+  unverified.
+- **8.3 Record:** **MEDIUM severity.** Retained resources grow with
+  successive binds and are reclaimed at codec-driver detach. The code
+  establishes the leak; the available evidence establishes no crash,
+  data loss, or playback failure.
+- **8.4 Record:** **Moderate, targeted benefit and low regression
+  risk.** The fix stops cumulative retention using the same device,
+  clock name, and error handling. Earlier provider lookup is the
+  material change. A userspace harness exercised the patched probe
+  bodies with mocked hardware and provider calls. Present, absent,
+  deferred, and hard-error cases passed. The successful cases made one
+  lookup across three component probes and released the managed state at
+  simulated device teardown.
 
-- **8.1 Record:** The affected population is users of a kernel
-  configured with QCOMTEE and generic TZMEM on a platform whose secure
-  firmware requires bridge registration.
-- **8.2 Record:** The configuration mismatch is deterministic. An
-  ordinary QTEE request can encounter it once such a kernel is deployed.
-  Access depends on device permissions. Field prevalence and
-  unrestricted unprivileged access are unverified.
-- **8.3 Record:** **High functional severity for affected users.** QTEE
-  services that need registered message buffers can fail even though
-  Linux reports registration success. The evidence establishes loss of
-  driver functionality. It supplies no observed security breach,
-  corruption, or kernel panic from this defect.
-- **8.4 Record:** The benefit is restoring a required driver operation.
-  The implementation risk is generally low, with one concrete platform
-  caveat. Upstream `e2467151dcab0` documents boot-time RCU stalls with
-  SHM Bridge on SM7125. This checkout supports SM7125 and lacks that
-  platform exclusion. A custom kernel switching from generic mode could
-  newly encounter that issue. The one-line SM7125 workaround also
-  applies cleanly alongside the candidate and merits consideration for
-  those deployments. [SM7125 fix](https://git.kernel.org/linus/e2467151d
-  cab02a7b134eac32b74fb8267bc2a24)
+### Phase 9 — Synthesis
 
-### Phase 9 · Synthesis
-
-- **9.1 Record:** The case for backporting rests on a reproduced invalid
-  configuration, compiled-object proof of skipped registration,
-  maintainer confirmation of the firmware consequence, and a clean two-
-  file fix. The main counterweight is SM7125 exposure when changing
-  allocator mode. The stock arm64 defconfig already enables the bridge.
-  Hardware execution, affected-user count, and separate stable-list
-  discussion remain unverified.
-- **9.2 Record:** The stable criteria apply as follows.
+- **9.1 Record:** Evidence for backporting includes a demonstrable
+  lifetime mismatch, real board wiring, a clean standalone application,
+  and passing build and callback checks. The limitations are the driver-
+  specific rebind trigger, earlier error timing, and lack of RT5616
+  hardware testing. Field frequency and measured impact remain unknown.
+- **9.2 Record:** The six requested checks give the following results.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Six before/after Kconfig pairs,
-targeted arm64 builds, and object-code inspection |
-| Fixes a real user-affecting bug | PASS | The old callback returns
-success without registering memory that firmware requires |
-| Important issue | PASS | Affected configurations lose QTEE service
-functionality |
-| Small and contained | PASS | +7/−23 across two files, with two C guard
-edits |
-| No new feature or API | PASS | Uses existing allocator implementations
-and driver interfaces |
-| Applies to this tree | PASS | Exact patch passes the apply check and
-builds against v7.3.6 |
+| Obviously correct and tested | PASS | Device ownership and release
+order verified. Patched driver compiled and callback tests passed.
+Hardware coverage remains unverified. |
+| Fixes a real bug | PASS | A card rebind acquires a new handle while
+the previous acquisition remains attached to the I²C device. |
+| Important issue | PASS | Repeatable cumulative kernel resource
+retention on supported hardware. |
+| Small and contained | PASS | Five lines moved within one driver. |
+| No new feature or API | PASS | Existing clock helper, field,
+callbacks, and clock name. |
+| Applies to this tree | PASS | Exact diff passed the applicability
+check and compiled against v7.3.6. |
 
-- **9.3 Record:** No exception is needed. This is a runtime dependency
-  fix. The affected configuration can compile successfully before the
-  change.
-- **9.4 Record:** The verified loss of QTEE functionality warrants
-  backporting the candidate to this checkout.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  resource-leak fix.
+- **9.4 Record:** The verified leak and low-risk, independently
+  applicable fix justify backporting to this checkout.
 
 ### Verification
 
-- **Phase 1.** Located the exact subject in path-limited upstream
-  history and read the full Git message and trailers for
-  `35abc3cd8ab65dd7d07d4fc48a0d7048ce47d055`.
-- **Phase 2.** Checked `git show --numstat --patch`, `git diff --check`,
-  the local Kconfig choice evaluator, both allocator branches, and the
-  public header. The counts, selection logic, and stub behavior match
-  the analysis.
-- **Phase 3.** Ran line-limited blame on both changed files and the
-  QCOMTEE selector. Checked the introduction commits against release
-  tags and `HEAD` with `git merge-base --is-ancestor`. Reviewed path-
-  limited file, author, and related-commit histories and the relevant
-  `MAINTAINERS` entries.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read all four
-  messages in each of the v1 and v2 threads and all six in v3. The
-  revision search had intermittent HTTP 503 responses. Direct web access
-  to lore also failed, but the retrieved mailboxes and OP-TEE archive
-  supplied the original discussion. The separate stable-list search
-  remained inconclusive.
-- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
-  source inspection to trace SCM probe, pool allocation and cleanup, TEE
-  ioctl dispatch, QTEE message allocation, bridge registration, and the
-  firmware call. Searched tracked sources and defconfigs for both mode
-  symbols.
-- **Phase 6.** Verified the release using `git describe HEAD` and the
-  Makefile. Compared the target blobs, checked and applied the exact
-  patch in isolation, and ran all twelve `olddefconfig` evaluations.
-  Built the arm64 allocator and QCOMTEE objects before and after the
-  fix, plus the patched generic allocator.
-- **Phase 7.** Read the subsystem documentation, maintainer entries, and
-  20 most recent local commits under Qualcomm firmware and QCOMTEE.
-- **Phase 8.** `llvm-objdump` showed the original
-  `qcomtee_shm_register()` returning zero immediately and the patched
-  callback calling `qcom_tzmem_shm_bridge_create()`. `llvm-nm` confirmed
-  the patched allocator exports the corresponding helpers. Checked the
-  SM7125 commit, local device trees and exclusion list, and verified
-  that its quirk applies alongside the candidate.
-- **Phase 9.** Compared the findings with the checkout’s stable rules
-  and verified upstream ancestry. Testing covered configuration and
-  targeted compilation. No physical Qualcomm hardware test or full-
-  kernel boot was performed. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8)
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked project-memory discovery; the matching project has no
+`memory/` directory. Read the upstream commit with `git show` and
+matched its subject, full message, and trailers to the submission. |
+| 2 | Inspected both diff hunks, blob IDs, diffstat, and whitespace
+check. Read the clock getter, managed cleanup, optional-clock semantics,
+and bias callback. |
+| 3 | Ran line-limited blame on both probes, inspected the three
+historical diffs, checked release and `HEAD` ancestry, and searched
+path-limited file and author histories. Cross-checked contributor roles
+against `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the saved v2 thread,
+checked the v1 patch ID, and searched stable-list results. Direct web
+fetches failed, some lore requests returned 503, and an initial
+uninitialized `b4` library query was rerun successfully. The core
+submission, cover letter, and maintainer reply were recovered. |
+| 5 | Semcode was unavailable. Traced the callbacks and registration,
+allocation, teardown, and sysfs paths in local source. Checked the
+sibling codec and board descriptions. |
+| 6 | Checked `HEAD`, Makefile version, recent driver history,
+candidate-parent differences, and exact patch application. Built the
+patched object in a temporary tree and verified that it references
+`devm_clk_get_optional`. The checkout has no tracked changes. |
+| 7 | Checked driver Kconfig and Makefile selection, subsystem
+ownership, and the 20 most recent local codec changes. |
+| 8 | Checked board clock declarations, bind permissions, reference
+acquisition and release, and probe error handling. Ran all four
+callback-harness cases. No RT5616 device was available for a hardware
+run. |
+| 9 | Compared the verified scope, behavior, applicability, and test
+coverage with the checked-out stable rules. The decision does not depend
+on selection markers, an inferred crash, or a presumed user report. |
 
 **YES**
 
- drivers/firmware/qcom/Kconfig      | 26 +++++---------------------
- drivers/firmware/qcom/qcom_tzmem.c |  4 ++--
- 2 files changed, 7 insertions(+), 23 deletions(-)
+ sound/soc/codecs/rt5616.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/firmware/qcom/Kconfig b/drivers/firmware/qcom/Kconfig
-index c7f8413ab996c..95b968d88dc39 100644
---- a/drivers/firmware/qcom/Kconfig
-+++ b/drivers/firmware/qcom/Kconfig
-@@ -34,33 +34,17 @@ config QCOM_TZMEM
- 	tristate
- 	select GENERIC_ALLOCATOR
- 
--choice
--	prompt "TrustZone interface memory allocator mode"
--	depends on QCOM_TZMEM
--	default QCOM_TZMEM_MODE_GENERIC
--	help
--	  Selects the mode of the memory allocator providing memory buffers of
--	  suitable format for sharing with the TrustZone. If in doubt, select
--	  'Generic'.
--
--config QCOM_TZMEM_MODE_GENERIC
--	bool "Generic"
--	help
--	  Use the generic allocator mode. The memory is page-aligned, non-cachable
--	  and physically contiguous.
--
- config QCOM_TZMEM_MODE_SHMBRIDGE
--	bool "SHM Bridge"
-+	bool "TrustZone interface memory allocator: SHM Bridge"
-+	depends on QCOM_TZMEM
- 	help
--	  Use Qualcomm Shared Memory Bridge. The memory has the same alignment as
--	  in the 'Generic' allocator but is also explicitly marked as an SHM Bridge
--	  buffer.
-+	  Use Qualcomm Shared Memory Bridge as memory allocator. The memory has the
-+	  same alignment as in the 'Generic' allocator, which is used when this option
-+	  is disabled, but is also explicitly marked as an SHM Bridge buffer.
- 
- 	  With this selected, all buffers passed to the TrustZone must be allocated
- 	  using the TZMem allocator or else the TrustZone will refuse to use them.
- 
--endchoice
--
- config QCOM_QSEECOM
- 	bool "Qualcomm QSEECOM interface driver"
- 	depends on QCOM_SCM=y
-diff --git a/drivers/firmware/qcom/qcom_tzmem.c b/drivers/firmware/qcom/qcom_tzmem.c
-index 9fca7d3029433..4ba798fe01af1 100644
---- a/drivers/firmware/qcom/qcom_tzmem.c
-+++ b/drivers/firmware/qcom/qcom_tzmem.c
-@@ -50,7 +50,7 @@ static struct device *qcom_tzmem_dev;
- static RADIX_TREE(qcom_tzmem_chunks, GFP_ATOMIC);
- static DEFINE_SPINLOCK(qcom_tzmem_chunks_lock);
- 
--#if IS_ENABLED(CONFIG_QCOM_TZMEM_MODE_GENERIC)
-+#ifndef CONFIG_QCOM_TZMEM_MODE_SHMBRIDGE
- 
- static int qcom_tzmem_init(void)
+diff --git a/sound/soc/codecs/rt5616.c b/sound/soc/codecs/rt5616.c
+index 73a3d1d008f41..6242deed25c6f 100644
+--- a/sound/soc/codecs/rt5616.c
++++ b/sound/soc/codecs/rt5616.c
+@@ -1222,11 +1222,6 @@ static int rt5616_probe(struct snd_soc_component *component)
  {
-@@ -67,7 +67,7 @@ static void qcom_tzmem_cleanup_area(struct qcom_tzmem_area *area)
+ 	struct rt5616_priv *rt5616 = snd_soc_component_get_drvdata(component);
  
- }
+-	/* Check if MCLK provided */
+-	rt5616->mclk = devm_clk_get_optional(component->dev, "mclk");
+-	if (IS_ERR(rt5616->mclk))
+-		return PTR_ERR(rt5616->mclk);
+-
+ 	rt5616->component = component;
  
--#elif IS_ENABLED(CONFIG_QCOM_TZMEM_MODE_SHMBRIDGE)
-+#else
+ 	return 0;
+@@ -1346,6 +1341,11 @@ static int rt5616_i2c_probe(struct i2c_client *i2c)
  
- #include <linux/firmware/qcom/qcom_scm.h>
- #include <linux/of.h>
+ 	i2c_set_clientdata(i2c, rt5616);
+ 
++	/* Check if MCLK provided */
++	rt5616->mclk = devm_clk_get_optional(&i2c->dev, "mclk");
++	if (IS_ERR(rt5616->mclk))
++		return PTR_ERR(rt5616->mclk);
++
+ 	rt5616->regmap = devm_regmap_init_i2c(i2c, &rt5616_regmap);
+ 	if (IS_ERR(rt5616->regmap)) {
+ 		ret = PTR_ERR(rt5616->regmap);
 -- 
 2.53.0
 
