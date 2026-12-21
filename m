@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869131;
-	b=4/qfna2J+yq8npzgVZLV0QJ6ZEg84SON14WV+ZSfP2QEC2HV2pJ+85J/2MqT2n/XdzHX
-	 AeuDYysAy5ia76mLiiN6pOkKVn9zmsv00IeFYTmYhLyY6iwCprrR/KC9gs4iotJmwQg1c
-	 y55wTsKCAiDQZmm+P16yMk42hVG02hSc1y2raPX+E91Thjy6NzV2ngAeThJmCRUTrfol9
-	 yAX6G969KaLZ3bacdFReozBC7hqwJD6aqU9avcXpLXgW85kBOZzNVSzfl4YWjQ2Q4kGip
-	 cJYlaUbkkwzUFs4eNQrP7YPLll+bEy8ItFFaBVpMAtjZ9VETqsYq3Ju+HPEM5P79lCQ==
+	t=1797869134;
+	b=rybCJkWFhc6isokoiGSwSaMb0FgNwld8/hrpz8f3WlutqAhY6T3JvhElf+ikuLPKPwbi
+	 d/Gp0Gt3XwPf2OdzfFHJ2Oce/Q2Q1KryXh576Z0IoBmKN2fa0hCfZXjpSKU6NuDanZ7v4
+	 CXLgRc37cHyXHqjmTGrEzG8uXqZ3EM74eUFsT1ETdOajyleWET95NsT0Rsv9PN0+AUB9x
+	 DLopvBf4VQyY4F+5D5nm6ud53EPPaKvmm8VLlULsFVNR1B6+GyK9dw02IgjYZb4wFKJqg
+	 nydIvKaFSWyPd7W9phbaDRJH2SeaLsBFDD5+MD4J/LLXpEB432i9lXvyn9R5Ne+NpxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869131;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869134;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=64b22Kulgbmlcn36K1Yg7rtE9lAA8mFbarp/0FeCfTA=;
-	b=RsT4u7zyYk980C7H6nUNzkWa2BEeElH3q6UrfEfhqAsA/dhX0jllRPUNBocH7jAs9uDt
-	 a50CjV/pRH77zDuJzi75TRlkfcpsLWAg6N6XhW6H+JRau8IyLX4YMClvtvuLpNJP4QoOQ
-	 cLzNz0LBdksKbLR0gW+zJDtzTcr6s4QzQgBkwH6dyu21uSy7msuGnPj2GUp/MBHocY2dN
-	 sqI6msh+UlayQo/3Vjakv9Qd1rMXuoZQWPQdZY/TSrqw9YGnJXzul0by326MRxOuo1K6G
-	 3Arwo9x/CSH/vQV0rbvdUCNWlLFxa59GuJWLX5pLXaa6zX03NaTnp5wxK0p7QzjUuyQ==
+	bh=+IvxO4BMYdBqpZcbrd1D9YKuNP1V7NDlyFjEFqaWEFw=;
+	b=VErWbzX0Oe+EP4P5bMFsp8Ku6eyb9/SKx7CI26lTvn4EBjSAen2zvwbcd4pwlPDdyi3t
+	 x5+DnvUgMLY2wkkSCepR7gGqYSId7i4A/FridoHzUqh4xbCKxdQOt5E3/47ksOvfCoiSz
+	 uUqun92uNgMpDa2Ntwi61JNVbP+w5QZxHlHG7zDDKG0+/G/EMtKR7y5qpz5xj92J5atDg
+	 dnS1K5Rqs3qC9qXylOmvXz6vc9cYMBV/g6wsuZlZSdO4JRs5IWnW79/bmdMHnYw9DZUGB
+	 l2JDY2xOOapSaHSsSzQR4bv3A+UocDj2YDC9u4YaP169xdBqjya1GmoPlxvx2DRcuKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rOx41wqr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AuffPUvY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 914AA606A31A;
-	Mon, 21 Dec 2026 16:05:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14088606A31A;
+	Mon, 21 Dec 2026 16:05:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rOx41wqr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0AE01F000D9;
-	Mon, 21 Dec 2026 16:05:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AuffPUvY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 760781F000D9;
+	Mon, 21 Dec 2026 16:05:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869131;
-	bh=64b22Kulgbmlcn36K1Yg7rtE9lAA8mFbarp/0FeCfTA=;
+	s=korg; t=1797869133;
+	bh=+IvxO4BMYdBqpZcbrd1D9YKuNP1V7NDlyFjEFqaWEFw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rOx41wqrevoBTgbcJWiimW+eR1qyShZ6BecxjW/PfWBX1sfdtBS3tQj8ij9xM6tEu
-	 1ar2SKim1e/cuaEQgRBfr9ZSyzLa6PK0LvcSMcxII/e35BI9IgDyknfe09M0OIxbZL
-	 htCZwfsQAWNZG9hzboi0KOoUb21Y1rlIfsLAvRzs=
+	b=AuffPUvYwm1I7QzLY6w2tNXfBE49rg8XM13SrkR9Z2GOoC4//KlPKmi2B2qdWuxUj
+	 aiPQufOIyDOnPaI3UWdeoaYW5adwz1AC8opvzLUCX8vC9tP1sdSLr7hWdaNvuU/nWM
+	 O51ZjE6lRvqjlxmlbtBpvlsGG2aL2FKThlvXcqgM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zijie Zhao <zzjas98@gmail.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
+	Rosen Penev <rosenp@gmail.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 267/359] crypto: nx - Fix double of_node_put() in find_nx_device_tree()
-Date: Mon, 21 Dec 2026 16:52:47 +0100
-Message-ID: <20261221155112.251020864@linuxfoundation.org>
+Subject: [PATCH 7.3 276/359] gpio: mvebu: report the PWM polarity in .get_state()
+Date: Mon, 21 Dec 2026 16:52:56 +0100
+Message-ID: <20261221155112.459449170@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,68 +68,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zijie Zhao <zzjas98@gmail.com>
+From: Rosen Penev <rosenp@gmail.com>
 
-[ Upstream commit 703737c39ee5d84dd9ba67d3f617bed948be2d1f ]
+[ Upstream commit 50b8fab33b709eb6f1221c807223840d0818ac06 ]
 
-nx_powernv_probe_vas() walks the children of an NX node with
-for_each_child_of_node_scoped() and passes each child to
-find_nx_device_tree(). When the child is a matching NX FIFO node and
-vas_cfg_coproc_info() fails, find_nx_device_tree() drops the child
-reference with of_node_put(). The caller then returns the error, and
-the scoped iterator drops the same reference again when it goes out of
-scope.
+mvebu_pwm_get_state() fills in the period, duty cycle and enable state
+but never sets state->polarity, so callers that do not clear the state
+first read whatever their stack held. The "actual configuration" line
+in /sys/kernel/debug/pwm is one of them and shows the PWMs with inverse
+polarity, while the hardware only generates normal polarity output and
+mvebu_pwm_apply() rejects anything else.
 
-The helper never took a reference of its own, so the put there is
-wrong. It was correct when the caller just returned, but
-commit 1406f0f34402 ("crypto: nx - add missing call to of_node_put()")
-added a second put in the caller's error path, which
-commit f7738c07b5fe ("crypto: nx - Simplify with scoped for each OF
-child loop") later turned into the scoped iterator cleanup.
+Report PWM_POLARITY_NORMAL.
 
-With CONFIG_OF_DYNAMIC the node refcount is decremented once too often
-when NX VAS configuration fails at init, which can make
-of_node_release() complain about a bad of_node_put() on a node that is
-still in the tree.
-
-Remove the put from find_nx_device_tree() and leave the reference to
-the iterator that owns it.
-
-Jonathan Cameron pointed out this double put in 2024 while reviewing an
-earlier conversion of this loop to the scoped iterator, but no fix
-followed.
-
-Found by a static analysis tool.
-
-The fix and this changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
-
-Fixes: 1406f0f34402 ("crypto: nx - add missing call to of_node_put()")
-Link: https://lore.kernel.org/all/20240204210804.0febf2fc@jic23-huawei/
-Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
-Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Fixes: 757642f9a584 ("gpio: mvebu: Add limited PWM support")
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Link: https://patch.msgid.link/20261211061743.887745-2-rosenp@gmail.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/crypto/nx/nx-common-powernv.c | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ drivers/gpio/gpio-mvebu.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/crypto/nx/nx-common-powernv.c b/drivers/crypto/nx/nx-common-powernv.c
-index d6185740ff937..92995af3ff29c 100644
---- a/drivers/crypto/nx/nx-common-powernv.c
-+++ b/drivers/crypto/nx/nx-common-powernv.c
-@@ -895,11 +895,8 @@ static int __init find_nx_device_tree(struct device_node *dn, int chip_id,
- {
- 	int ret = 0;
+diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
+index 94345bf7f3965..f034bd54b7737 100644
+--- a/drivers/gpio/gpio-mvebu.c
++++ b/drivers/gpio/gpio-mvebu.c
+@@ -721,6 +721,7 @@ static int mvebu_pwm_get_state(struct pwm_chip *chip,
  
--	if (of_device_is_compatible(dn, devname)) {
-+	if (of_device_is_compatible(dn, devname))
- 		ret  = vas_cfg_coproc_info(dn, chip_id, vasid, type, ct);
--		if (ret)
--			of_node_put(dn);
--	}
+ 	regmap_read(mvchip->regs, GPIO_BLINK_EN_OFF + mvchip->offset, &u);
+ 	state->enabled = !!(u & BIT(pwm->hwpwm));
++	state->polarity = PWM_POLARITY_NORMAL;
  
- 	return ret;
- }
+ 	spin_unlock_irqrestore(&mvpwm->lock, flags);
+ 
 -- 
 2.53.0
 
