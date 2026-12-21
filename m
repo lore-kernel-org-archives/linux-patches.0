@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875149;
-	b=UD33llErL2CN+B4FzdkDL9qJZ4ocaoaSb3EYvLUzMeXzrNHP63uFt3DifvXcNRoDVsKN
-	 kLIwUc4I7Vwnr6musOwGqkkkLgMbnl2tubQ/pNECbJzyDUk1SLDxYArVtJ+tkI1zYTD3V
-	 LsvbKRyasWdDJObOVb8KDCMvomIcg9A70AH0ODhfQ28EaCR2QS7hePArnGNJGfQm7telc
-	 hpZfZsJM4FKaypgnqLrzJqdE0hB80scPkOHJ3oACYSP7/wLm+vLGh22N9JVTIzNa/vZSq
-	 LjjNjQO33EdiSug6HblPfvWR1rGFck5qIrVm6j5b9gQR3gG3iS+hUp+FiCLwg020umA==
+	t=1797875150;
+	b=GTMLrkF5DNPWvvinzD1z9gx7pMxpgK+c4TD9SswtCFAdaLJloEGSJNEe2WnPhsTjyb5h
+	 cF304O2EkihXn0Lpl4LE0EO7opWJSwSv5d8epDUdBv96LPQCNq3COufUu9ZPaBeFZQ/59
+	 WAwHvbdDjWyCHt2mTwtuTC3XP6EIrllOyvtHyn8PUHVYS1Q/JTBvpPU9+pUhkQaM/ZN46
+	 sF7jZA547+5hNFIjUIy5u4OB3L2obtnuXNfWDzJTK6MllqsSXRVmmVIpVlMhAKZPl1Fli
+	 JGsszJeOcwYRX+RrRhgBTw1jWId9BSN7PR6NhURkzGpeAqlry5xPKjZvMSRv3NNni1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875149;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875150;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=SgnjYnlXalaN/Odt3OtfsL6cIA7rH4UVNg8KvFGwx3s=;
-	b=aXeFIpIwdcOTcTumf/sFDhvzcbV/kun/qix6u4INor4mAIjTaIoff4Qu9+YLPG1uuEXT
-	 kpCJueNu+wXcqZSbuS7hmLYOQ5uzUT7wLIxIqNuT70868l8tB3/DV/HXQJbKLFdi3XJTp
-	 jNp8coPjH7GahnyvGlbjLZS5Bl+t+nx2kr5GAVGSaNyBgc3YcdyFqfPZBDvqsIApGojkI
-	 QpjOdC/MHcg2gD0ozuIZSu+zG9v1AXd6OQOrR9IYZEayxV0Km54Cnf9DvMNaJwX5yRVEL
-	 QV3Z1xp2tRkfx1kcoLfrbkKfOxbyG69wMemcCGOKToQDG63k4S8W5AgQn9XRrRzYYaA==
+	bh=ZWQpJd11cObMWnw8gzoMH0p7Wlrr3m7rj2WXSzSr3+M=;
+	b=wr56hwTfOucQq/QeoKioInJ2jxRFKTTPNTiXP+8Cj0k1YOaWMnncduDRCpltYONZbucm
+	 gjxk79Nqx7qtNu36tJwCUx82LZQT7l6+mUdeGiDygiKeTHsJMfMaXxMGZJffYJ4YIPhgk
+	 JS58zo9iLEtaKmvK1iaGLByXgNuHXW1R0vhSLnz3Ym7ElxmohOSQ9rJ7My8FltNqTwKDl
+	 MnRnEOb1Kh9nhMCDsDgZn5leTwYeDCJsuxHwPqS0OjodRRxOThxNRD4HRqCr2UZ/K+kEo
+	 YIE9V0MpV/iTm36G5I4n7+kI6PiZfRSuczDf8rvmkJnlfF5W4mAIafeqxo5yGB3Notw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kRL9CAEy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PMK5XPp7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E545C608A217;
-	Mon, 21 Dec 2026 17:45:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D37E5608A21E;
+	Mon, 21 Dec 2026 17:45:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kRL9CAEy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA2E81F000DA;
-	Mon, 21 Dec 2026 17:45:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PMK5XPp7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D8921F000E4;
+	Mon, 21 Dec 2026 17:45:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875148;
-	bh=SgnjYnlXalaN/Odt3OtfsL6cIA7rH4UVNg8KvFGwx3s=;
+	s=k20260515; t=1797875150;
+	bh=ZWQpJd11cObMWnw8gzoMH0p7Wlrr3m7rj2WXSzSr3+M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kRL9CAEybc/tDkjOkljh8GqCHpUtCoi8lTHixw5EmeohoIktgAij3+xHcAnHNudBW
-	 vC9FMrUoE8DJ5Z4vF/zSDfTlut21chvZOPlzxX5NYv92GS0QIFH0j+T16fcd3OSmrc
-	 YWdfm/O68O5bsP3ffJkSN1qJvfPV5h7kEBcnewYlWSqxuy7ZxKgjWpdjuKonZ9skJH
-	 JdUJnySFSUdx/c9SD28kZ5gLZwCunzvnlpqprYD0BlUZl7fvKBWs9HBAXriHe0ONPe
-	 1NGIPI+Q5P1Wd9fgnZN8bGmuR1ReRQchovpZwe7zA/lxaC7HK8G3YJL/K2qxgpos15
-	 E6XRJQUVNT4Jg==
+	b=PMK5XPp7hGWUTzLLWhtc2ppgFTKkGq2ttl2qYGdHpn9jCegdDujF8WvSXSAhSOgRj
+	 /0Wm+/3tG5BN9aerz9n8qRGz55czGl8qITxtst3OkMOg2/xy5bOAgofpiJnGJ4LCL1
+	 r5kvMQpfZ26LPsC6Z1FssLo6Ki+1cWnbFIPZ9nV4YevzdIxZsw8bMAi5H0IN7G7nVc
+	 c5pBYn2S8wor+Sj4yjGr2jsJUqEJSfQt/aMMrHzh56qe3/mcTHrY97y6ZVdxu9jLJC
+	 r9P/oxbeUu8+HQ+jGxRJiGxWrvA71ktmk9U2mki7B2tC/2RcEsTDQzFp+L7JxQpSNO
+	 b8LzakslRBHpg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Li RongQing <lirongqing@baidu.com>,
-	Joerg Roedel <joerg.roedel@amd.com>,
+Cc: Xiang Liu <xiang.liu@amd.com>,
+	Hawking Zhang <Hawking.Zhang@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	joro@8bytes.org,
-	will@kernel.org,
-	iommu@lists.linux.dev,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] iommu/amd: Fix leak of data->entry in irq_remapping_alloc() error path
-Date: Mon, 21 Dec 2026 12:06:23 -0500
-Message-ID: <20261221171316.1184659-1068-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/ras: tell KFD the reset came from an ECC error
+Date: Mon, 21 Dec 2026 12:06:24 -0500
+Message-ID: <20261221171316.1184659-1069-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,304 +75,377 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Li RongQing <lirongqing@baidu.com>
+From: Xiang Liu <xiang.liu@amd.com>
 
-[ Upstream commit 108657f24706d2209c5ecc5bae933fab3975481e ]
+[ Upstream commit 61ed5cff46f4d6a3aa396f682b8284265e054a3c ]
 
-In irq_remapping_alloc() each per-IRQ iteration allocates two objects:
-the amd_ir_data (chip_data) and its data->entry (union irte / struct
-irte_ga). The out_free_data error path only freed chip_data via
-kfree(irq_data->chip_data), leaking data->entry for every already
-initialized IRQ.
+kfd_signal_reset_event() picks between KFD_HW_EXCEPTION_ECC and
+KFD_HW_EXCEPTION_GPU_HANG from the SRAM ECC flag, and only delivers the
+memory exception event for the former. Nothing raises that flag on the
+RAS module paths, so a reset caused by an uncorrectable or a consumed
+poison error is reported to every process on the device as a plain hang
+and the runtime carries on instead of tearing the workload down.
 
-Free data->entry alongside data on the error path.
+Raise it the way the per IP callbacks used to.
 
-Signed-off-by: Li RongQing <lirongqing@baidu.com>
-Signed-off-by: Joerg Roedel <joerg.roedel@amd.com>
+Signed-off-by: Xiang Liu <xiang.liu@amd.com>
+Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `108657f24706d` to the checked-out v7.3.6 tree.** If a multi-
-vector PCI MSI allocation fails after the AMD IOMMU driver has
-initialized one or more vectors, v7.3.6 leaks one heap allocation per
-completed vector. The patch restores the same freeing order the driver
-already uses on normal teardown. It applies cleanly, and the patched
-cleanup loop passed 64 mock cases. [Local allocation and error
-path](/home/sasha/linux-cve/drivers/iommu/amd/iommu.c:3862) · [Normal
-teardown](/home/sasha/linux-cve/drivers/iommu/amd/iommu.c:3914)
+The v7.3.6 tree still reports unified-RAS uncorrectable and poison
+resets to KFD as ordinary GPU hangs. This three-line fix restores the
+ECC classification the older per-IP callbacks already used, and it
+applies cleanly here.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `iommu/amd` · `Fix` · release `data->entry` when
-`irq_remapping_alloc()` unwinds a partial allocation. |
-| 1.2 Tags | The complete trailer list is `Signed-off-by: Li RongQing
-<lirongqing@baidu.com>` and `Signed-off-by: Joerg Roedel
-<joerg.roedel@amd.com>`. |
-| 1.3 Body | The author identifies two allocations per vector and only
-one free during unwind. The stated symptom is leaked kernel memory. The
-message gives no affected version, field report, stack trace, or test
-result. |
-| 1.4 Hidden fix | The subject and body explicitly identify the
-ownership bug. |
+**Step 1.1:** Record: [drm/amd/ras] [tell] [raise KFD’s SRAM ECC flag on
+unified-RAS resets so the reset is reported as an ECC exception rather
+than a GPU hang].
 
-### Phase 2 — Diff and ownership
+**Step 1.2:** Record: No Fixes: tag (expected for this review). No
+Reported-by, Tested-by, Link, or Cc: stable. Reviewed-by: Hawking Zhang
+<Hawking.Zhang@amd.com>. Signed-off-by: Xiang Liu <xiang.liu@amd.com>
+and Alex Deucher <alexander.deucher@amd.com>. Sasha Levin’s sign-off is
+ignored as pipeline metadata. The mailing-list copy is `[PATCH 1/2]`.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/iommu/amd/iommu.c`, one hunk in
-`irq_remapping_alloc()`, five lines added and two removed. |
-| 2.2 Before and after | The old loop frees only `irq_data->chip_data`.
-The patch checks that `irq_data` and `chip_data` exist, retrieves the
-wrapper, frees `data->entry`, then frees the wrapper. |
-| 2.3 Mechanism | `data->entry` is separately allocated for both
-supported entry formats. `free_irte()` clears the hardware-table slot
-and flushes the change. It does not release the heap object. [Entry
-allocations](/home/sasha/linux-cve/drivers/iommu/amd/iommu.c:3870) ·
-[Table-slot release](/home/sasha/linux-
-cve/drivers/iommu/amd/iommu.c:3550) |
-| 2.4 Correctness | The loop starts at `i - 1`, so it visits only
-completed iterations. If the current entry allocation fails, the
-existing branch has already freed its wrapper. The patch therefore
-releases each completed pair once, in the order used by
-`irq_remapping_free()`. [Failure branch and unwind](/home/sasha/linux-
-cve/drivers/iommu/amd/iommu.c:3879) |
+**Step 1.3:** Record: `kfd_signal_reset_event()` chooses
+`KFD_HW_EXCEPTION_ECC` or `KFD_HW_EXCEPTION_GPU_HANG` from
+`sram_ecc_flag` and delivers the memory-exception event only for ECC.
+Unified RAS never sets that flag, so an uncorrectable or consumed-poison
+reset is announced to every process on the device as a hang, and the
+runtime keeps the workload running. The fix sets the flag the way the
+per-IP callbacks already do. No stack trace and no version range in the
+message.
 
-### Phase 3 — Git history
+**Step 1.4:** Record: This is an explicit correctness fix, not a
+disguised cleanup. The subject and body both describe a wrong userspace
+event and the missing flag that causes it.
 
-| Step | Record: |
-|---|---|
-| 3.1 Origin | Blame dates the wrapper-only cleanup to `7c71d306c97b`.
-The **leak** began with `77bdab46f04f`, “iommu/amd: Add support for
-multiple IRTE formats.” Its diff introduced the separate allocation and
-added the matching free only to normal teardown. Ancestry checks place
-its first mainline release at v4.9 and confirm it is in this checkout. |
-| 3.2 Fixes tag | There is no `Fixes:` trailer to follow. The origin
-above was verified independently from blame and the introducing diff. |
-| 3.3 Related history | The last 20 local file changes include
-`3ba149029a43`, concerning IRQ-domain selection, and `80a4e3ad8dab`,
-concerning interrupt-handler checks. Neither supplies part of this
-cleanup. The original submission was a single patch. |
-| 3.4 Author | Li RongQing previously contributed `843e14998966` and
-`1e0c8d6b6952` to this driver. The local maintainer entry lists Joerg
-Roedel as AMD IOMMU maintainer. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:1182) |
-| 3.5 Prerequisites | The function-name history found `9873ae6e944d`, an
-IOMMU lookup change. The candidate needs only the local `data` variable,
-its existing `entry` field, and `kfree()`. The exact patch passes the
-local application check. |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list research
+**Step 2.1:** Record:
+`drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_process.c` (+1),
+`drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c` (+2). Functions:
+`amdgpu_ras_process_handle_unexpected_interrupt()`,
+`amdgpu_ras_sys_poison_consumption_event()`. Scope: two-file, three-line
+surgical fix.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission | `b4 dig` matched the exact patch ID. It found one
-revision, posted September 22, 2026. Roedel replied “Applied, thanks.”
-The two-message thread contains no objection, requested revision, test
-report, or stable nomination. [Original patch](https://lore.kernel.org/r
-/20260922090035.1724-1-lirongqing@baidu.com/) · [Maintainer
-reply](https://lore.kernel.org/r/arURoy4S2KIfvEhg@8bytes.org/) |
-| 4.2 Recipients | `b4 dig -w` listed Li RongQing, Joerg Roedel, Suravee
-Suthikulpanit, Vasant Hegde, Will Deacon, Robin Murphy,
-`iommu@lists.linux.dev`, and `linux-kernel@vger.kernel.org`. Roedel’s
-reply establishes maintainer acceptance. |
-| 4.3 Bug report | The commit and submission contain no `Reported-by:`
-or bug-report link. Field incidence and affected-user count are
-unverified. |
-| 4.4 Series | `b4 dig -a` returned only the standalone v1. No companion
-patch was identified. |
-| 4.5 Stable discussion | The stable inbox returned no results for the
-allocator name and `leak` in the subject. A broader query failed, so the
-search establishes no further stable-specific discussion. [Stable inbox
-query](https://lore.kernel.org/stable/?q=s%3Airq_remapping_alloc+AND+s%3
-Aleak&x=A) |
+**Step 2.2:** Record:
+- Unexpected-interrupt path: before, it marked the device fatal and
+  requested a mode-1 reset with the ECC flag still clear. After, it
+  increments the SRAM ECC flag first, then marks fatal and resets.
+- Poison-consumption notifier: before, it only invoked an optional PASID
+  callback. After, it sets the same flag before that callback, so a
+  following `RAS_EVENT_ID__RESET_GPU` is classified as ECC.
 
-### Phase 5 — Code semantics and reachability
+**Step 2.3:** Record: [logic / userspace-event correctness] The reset-
+cause bit consumed by KFD was never raised on the unified RAS paths. The
+fix calls the existing `kgd2kfd_set_sram_ecc_flag()` helper, which is a
+NULL-checked `atomic_inc` of `nodes[0]->sram_ecc_flag`. No new API,
+lock, or data structure.
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `irq_remapping_alloc()` is the only modified
-function. |
-| 5.2 Callers | `amd_ir_domain_ops.alloc` points to it. AMD
-initialization registers those operations when interrupt remapping is
-enabled. The IRQ-domain core invokes the callback through
-`domain->ops->alloc`. [AMD domain registration](/home/sasha/linux-
-cve/drivers/iommu/amd/iommu.c:4216) · [IRQ-domain
-dispatch](/home/sasha/linux-cve/kernel/irq/irqdomain.c:1619) |
-| 5.3 Callees | The allocator reserves parent IRQs and table slots,
-allocates the two per-vector objects, and prepares the entry. On
-failure, `irq_domain_free_irqs_common()` resets the IRQ data and frees
-parent IRQs. That reset clears `chip_data`, so it cannot recover the
-lost entry. [Common teardown](/home/sasha/linux-
-cve/kernel/irq/irqdomain.c:1570) · [IRQ-data reset](/home/sasha/linux-
-cve/kernel/irq/irqdomain.c:1312) |
-| 5.4 Reachability | A PCI driver can request multiple MSI vectors
-through `pci_alloc_irq_vectors_affinity()`. The MSI core passes
-`desc->nvec_used` into IRQ-domain allocation and forwards the count to
-the AMD parent, which advertises multi-vector PCI MSI support. This
-verifies device-setup reachability. Direct unprivileged reachability is
-unverified. [PCI entry point](/home/sasha/linux-
-cve/drivers/pci/msi/api.c:252) · [Vector-count
-handoff](/home/sasha/linux-cve/kernel/irq/msi.c:1336) · [Parent
-allocation](/home/sasha/linux-cve/kernel/irq/msi.c:713) · [AMD domain
-flags](/home/sasha/linux-cve/drivers/iommu/amd/iommu.c:4208) |
-| 5.5 Similar pattern | The sibling `irq_remapping_free()` checks both
-pointers and explicitly frees the entry before its wrapper. It provides
-a direct ownership reference for the fix. [Normal
-teardown](/home/sasha/linux-cve/drivers/iommu/amd/iommu.c:3914) |
+**Step 2.4:** Record: The change matches the existing GFX, SDMA, and UMC
+callbacks (`amdgpu_gfx_process_ras_data_cb`,
+`amdgpu_sdma_process_ras_data_cb`, `amdgpu_umc_do_page_retirement`).
+`kgd2kfd_set_sram_ecc_flag()` is already declared in `amdgpu_amdkfd.h`,
+which `amdgpu.h` includes, and both files include `amdgpu.h`. A stub
+exists when `CONFIG_HSA_AMD` is off. Regression risk is low: the flag is
+the same sticky counter the old paths already set, and
+`kgd2kfd_post_reset()` clears it after reset.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The Makefile agrees. The checked-out unwind still
-contains only `kfree(irq_data->chip_data)`.
-[Makefile](/home/sasha/linux-cve/Makefile:2) · [Local
-unwind](/home/sasha/linux-cve/drivers/iommu/amd/iommu.c:3893) |
-| 6.2 Application | `git apply --check --verbose` accepted the exact
-upstream diff at line 3893, with a 32-line offset. No backport edits are
-required. |
-| 6.3 Equivalent fix | Inspection of the allocator, `free_irte()`, and
-common IRQ teardown confirms the entry has no later free on this path.
-The scoped local history search found no equivalent repair. |
+**Step 3.1:** Record: `git blame` attributes both functions to their
+introduction, with the ECC flag never added afterward.
+`amdgpu_ras_process_handle_unexpected_interrupt()` comes from
+`e221ac6f42716` (“drm/amd/ras: Amdgpu preprocesses ras interrupts”,
+committed 2025-10-13). `amdgpu_ras_sys_poison_consumption_event()` comes
+from `ffdab7f4e5707` (“drm/amd/ras: Add amdgpu ras system functions”,
+same day). Both are ancestors of HEAD. The ECC-vs-hang split in
+`kfd_signal_reset_event()` is the long-standing KFD contract
+(`KFD_HW_EXCEPTION_ECC` / `KFD_HW_EXCEPTION_GPU_HANG` in
+`include/uapi/linux/kfd_ioctl.h`).
 
-### Phase 7 — Subsystem context
+**Step 3.2:** Record: No Fixes: tag. The missing flag is original to
+those two October 2025 commits, not a later regression.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** AMD-Vi interrupt remapping is a
-platform-specific part of PCI interrupt setup. Its scope is narrower
-than the generic IRQ core. |
-| 7.2 Activity | The latest 20 local `drivers/iommu/amd/` commits
-include interrupt handling, ACPI parsing, and device-table fixes. Blame
-and the introducing diff independently establish the age of this
-particular bug. |
+**Step 3.3:** Record: Recent history on these files is other RAS work
+(SR-IOV poison forwarding, suspend-before-reset, fatal-error handling).
+None of it sets `sram_ecc_flag`. Standalone relative to those commits.
+It was submitted as patch 1/2; patch 2 is a separate hive `-EBUSY`
+follow-up and is not required for this change to be correct.
 
-### Phase 8 — Impact and risk
+**Step 3.4:** Record: Xiang Liu already has a series of RAS fixes in
+this tree (CPER, EEPROM, UMC address-allocation leaks). Hawking Zhang
+reviewed the series. Alex Deucher’s sign-off is in the supplied commit
+message; that commit object is not in this checkout, so the maintainer
+apply is not re-verified from local git.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | x86-64 systems using the AMD IOMMU driver with
-`CONFIG_IRQ_REMAP` and AMD interrupt remapping active. [AMD
-Kconfig](/home/sasha/linux-cve/drivers/iommu/amd/Kconfig:3) · [IRQ
-remapping Kconfig](/home/sasha/linux-cve/drivers/iommu/Kconfig:201) ·
-[Runtime gate](/home/sasha/linux-cve/drivers/iommu/amd/init.c:2012) |
-| 8.2 Trigger | At least one iteration must succeed before a later
-iteration fails its IRQ-configuration check or either allocation. The
-local guard accepts `nr_irqs > 1` only for `X86_IRQ_ALLOC_TYPE_PCI_MSI`.
-A single-vector failure therefore leaks zero earlier entries. Production
-frequency is unverified. [Request guard](/home/sasha/linux-
-cve/drivers/iommu/amd/iommu.c:3803) · [Loop failure
-branches](/home/sasha/linux-cve/drivers/iommu/amd/iommu.c:3862) |
-| 8.3 Severity | **LOW per failed request.** The loss is one small
-kernel allocation per completed vector and accumulates across qualifying
-failures. There is no verified crash, system OOM, corruption, or
-security impact. |
-| 8.4 Trade-off | **Modest benefit, very low regression risk.** The
-patch eliminates definite resource loss on partial failure. Its only new
-free matches the allocation and the established teardown order. |
+**Step 3.5:** Record: No prerequisite commit.
+`kgd2kfd_set_sram_ecc_flag()`, `adev->kfd.dev`, and both call sites
+exist. The change can be applied by itself.
 
-### Phase 9 — Stable decision
+## Phase 4: Mailing list and external research
 
-**9.1 Record:** The evidence for backporting is the demonstrated leak in
-the target, verified device-setup path, matching normal teardown, clean
-application, and passing cleanup-loop test. The limits are its narrow
-trigger, small loss per vector, and lack of hardware or field
-measurements.
+**Step 4.1:** Record: The commit is not in this tree, so `b4 dig -c
+<sha>` could not be run. `https://lore.kernel.org/amd-
+gfx/?q=tell+KFD+the+reset+came+from+an+ECC+error` returned 403. A web
+copy of the amd-gfx thread (24 Aug 2026) shows `[PATCH 1/2]` with this
+exact diff, then `[PATCH 2/2]` for the XGMI hive race, then Hawking
+Zhang: “Series is Reviewed-by: Hawking Zhang”. No NAK and no stable
+nomination in that thread. No newer revision of patch 1/2 is shown.
 
-**9.2 Record:** The six criteria evaluate as follows. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9)
+**Step 4.2:** Record: Recipients on the submission were Hawking Zhang,
+Tao Zhou, Stanley Yang, and Thomas Chai (AMD RAS). Hawking reviewed the
+series.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Ownership matches normal
-teardown. The exact patched loop passed 64 mock cases covering zero
-through seven completed vectors and the null guards. |
-| Real bug affecting users | PASS | Failed multi-vector device setup
-loses allocated kernel memory in this tree. |
-| Important enough for stable | PASS | Repeated partial failures
-accumulate unrecoverable kernel allocations. The verified impact is
-resource loss. |
-| Small and contained | PASS | One error-path hunk, +5/−2, in one
-function. |
-| No new feature or API | PASS | The diff changes only cleanup of
-existing driver-private allocations. |
-| Applies to this tree | PASS | The unmodified upstream diff passes `git
-apply --check` on v7.3.6. |
+**Step 4.3:** Record: No bugzilla or syzbot report. The failure mode is
+described by the author and matches the code: KFD reset events stay
+`KFD_HW_EXCEPTION_GPU_HANG`, and the memory-exception event is skipped.
 
-**9.3 Record:** No exception category is needed. This qualifies as an
-ordinary resource-leak fix.
+**Step 4.4:** Record: Patch 2/2 changes
+`amdgpu_ras_sys_detect_fatal_event()`. Today that function returns
+immediately when `amdgpu_ras_global_ras_isr()` returns non-zero.
+`amdgpu_ras_in_intr` is a single global atomic, so on an XGMI hive only
+the winner reaches `amdgpu_ras_process_handle_unexpected_interrupt()`.
+Patch 2 records the ECC flag on the losers. Patch 1 does not depend on
+it. Single-GPU fatal resets and poison-consumption resets are fixed by
+patch 1 alone; hive siblings stay mislabeled until patch 2.
 
-**9.4 Record:** The local ownership bug and low-risk correction justify
-backporting to v7.3.6.
+**Step 4.5:** Record: No stable-list discussion found. Lore stable
+search was not useful; the amd-gfx thread does not say the patch was
+rejected for stable.
 
-### Verification
+## Phase 5: Code semantic analysis
 
-- **Phase 1:** Matched the supplied subject, body, and trailers against
-  `git show` for `108657f24706d`. Confirmed the commit is an ancestor of
-  the Torvalds `origin/master` ref.
-- **Phase 2:** Inspected the upstream patch and numstat, then read the
-  local allocation loop, error exits, table-slot release, and normal
-  destructor. This established the allocation count, ownership, free
-  order, and scope.
-- **Phase 3:** Ran line-limited `git blame`, inspected the introducing
-  diff, and checked ancestry against v4.8, v4.9-rc1, v4.9, and local
-  `HEAD`. Ran path-limited file, function-name, and author history
-  searches and checked `MAINTAINERS`.
-- **Phase 4:** Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Read both
-  archived messages. Direct web fetches failed, but b4 recovered the
-  thread. An initial b4 library search failed to initialize and was
-  retried. The direct stable-inbox subject query succeeded with zero
-  matches. A broader stable query returned HTTP 404.
-- **Phase 5:** Semcode was unavailable. Source searches and function-
-  body inspection traced PCI MSI setup, vector-count propagation, IRQ-
-  domain dispatch, AMD registration, and IRQ-data reset. Compared the
-  adjacent AMD teardown.
-- **Phase 6:** Checked the repository root, `HEAD`, release tag,
-  Makefile, local file status, scoped history, and verbose patch dry
-  run. Initial sandbox launches failed because `/tmp` had exhausted its
-  inodes. The checkout checks succeeded on retry. The reviewed driver
-  file had no local diff.
-- **Phase 7:** Read the AMD IOMMU maintainer entry and the latest 20
-  path-limited subsystem commits.
-- **Phase 8:** Checked both Kconfig definitions, the runtime
-  registration guard, the multi-vector type restriction, both IRTE
-  formats, and each loop failure branch. Production frequency,
-  unprivileged triggering, and downstream failures remain unverified.
-- **Phase 9:** Read the checkout’s stable rules. Confirmed the local
-  preimage of the cleanup loop matched upstream, then compiled and
-  exercised the exact replacement loop with mock IRQ records and tracked
-  frees. All 64 cases passed. This was an isolated cleanup test. A full
-  kernel build and hardware fault-injection test were not performed.
+**Step 5.1:** Record: `amdgpu_ras_process_handle_unexpected_interrupt`,
+`amdgpu_ras_sys_poison_consumption_event`. Semcode tools are not
+available; callers were traced with search.
+
+**Step 5.2:** Record:
+- `amdgpu_ras_process_handle_unexpected_interrupt()` is called from
+  `amdgpu_ras_sys_detect_fatal_event()` (fatal ATHUB / uncorrectable)
+  and from `amdgpu_ras_mgr_handle_controller_interrupt()` for a non-UMC
+  block when poison is supported.
+- Fatal entry is `amdgpu_ras_interrupt_fatal_error_handler()` when
+  `amdgpu_uniras_enabled()` is true, then
+  `amdgpu_ras_mgr_handle_fatal_interrupt()` →
+  `ras_core_handle_fatal_error()` →
+  `RAS_EVENT_ID__FATAL_ERROR_DETECTED`.
+- Controller entry is `amdgpu_ras_interrupt_dispatch()` when uniras is
+  enabled.
+- Poison consumption is `RAS_EVENT_ID__POISON_CONSUMPTION` from
+  `ras_process_non_umc_event()`, which then notifies
+  `RAS_EVENT_ID__RESET_GPU` if `req.reset` is set. UMC IP ≥ 12 routes
+  `amdgpu_umc_pasid_poison_handler()` into
+  `amdgpu_ras_mgr_handle_consumer_interrupt()` and therefore this path.
+
+**Step 5.3:** Record: The unexpected path calls `amdgpu_ras_set_fed()`
+and `amdgpu_ras_mgr_reset_gpu()` → `amdgpu_ras_reset_gpu()`. The poison
+path optionally calls the PASID notifier. Reset later reaches
+`amdgpu_amdkfd_pre_reset()` → `kgd2kfd_pre_reset()` →
+`kfd_signal_reset_event()`, which reads `sram_ecc_flag`. The flag is
+cleared in `kgd2kfd_post_reset()`.
+
+**Step 5.4:** Record: Reachable from GPU RAS interrupts on uniras
+hardware, not from a generic syscall. KFD compute processes registered
+for `KFD_EVENT_TYPE_HW_EXCEPTION` and `KFD_EVENT_TYPE_MEMORY` are the
+consumers. The per-PASID poison path
+(`kfd_signal_poison_consumed_event()`) already notifies the consuming
+process; this bug is the device-wide reset event that every process on
+that GPU receives.
+
+**Step 5.5:** Record: The same
+`kgd2kfd_set_sram_ecc_flag(adev->kfd.dev)` call already exists in
+`amdgpu_gfx.c`, `amdgpu_sdma.c`, and `amdgpu_umc.c`. Those callbacks are
+what the old non-uniras path uses. A search of `drivers/gpu/drm/amd/ras`
+shows the unified path never calls it.
+
+## Phase 6: Local tree
+
+**Step 6.1:** Record: This checkout is v7.3.6 (`git describe HEAD`,
+Makefile `VERSION=7 PATCHLEVEL=3 SUBLEVEL=6`). Both functions exist and
+do not set the flag. The bug is present.
+
+**Step 6.2:** Record: A normal-context form of the two hunks applies
+cleanly (`git apply --check` succeeded). The wide context pasted in the
+request also shows a `gfx_ip_version` / `ras_core_get_ip_version()`
+prologue in `amdgpu_ras_process_handle_consumption_interrupt()` that
+this tree does not have; this tree’s version of that function (from
+`a0b2afa4c3644`) has an SR-IOV early return instead. That function is
+context only. The lines that actually change match this tree.
+
+**Step 6.3:** Record: `git log --grep=sram_ecc` under
+`drivers/gpu/drm/amd` and a tree-wide search for
+`kgd2kfd_set_sram_ecc_flag` show no equivalent fix on the RAS-manager
+paths.
+
+## Phase 7: Subsystem context
+
+**Step 7.1:** Record: [DRM amdgpu RAS / amdkfd] [IMPORTANT]. It is the
+GPU reliability path for AMD compute devices, not core mm/vfs, and not a
+staging driver.
+
+**Step 7.2:** Record: The RAS manager is actively developed in this tree
+(several commits after the October 2025 introduction, including fatal-
+error handling and SR-IOV poison forwarding). The missing flag has been
+there since the unified path was added.
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Record: Driver-specific and config-specific. Affected
+users are processes using KFD on an AMD GPU with unified RAS enabled
+(`amdgpu_uniras_enabled()`), which is the path taken for newer RAS
+hardware, including UMC 12+ poison handling. `CONFIG_HSA_AMD` off
+compiles to an empty stub.
+
+**Step 8.2:** Record: Trigger is an uncorrectable RAS error or consumed
+poison that leads to a GPU reset. It is not a boot or hot-path bug. It
+is not a generic unprivileged syscall trigger. It is the hardware-error
+path those GPUs exist to handle. On an XGMI hive, patch 1 covers the
+device that wins `amdgpu_ras_global_ras_isr()`; the other devices still
+return `-EBUSY` before the new call. That remainder is patch 2/2.
+
+**Step 8.3:** Record: [wrong reset cause delivered to every KFD process
+on the device; memory-exception event omitted; userspace keeps running
+after ECC or poison] [HIGH]. This is not a kernel oops. It is a broken
+reliability contract: the runtime is told the device merely hung, so it
+does not tear the workload down after uncorrectable or consumed-poison
+memory failure.
+
+**Step 8.4:** Record: Benefit is high for the machines that enable RAS
+specifically so compute jobs stop on ECC. Risk is very low: three lines,
+an existing helper, no lock or API change, same pattern as the per-IP
+callbacks. The flag can stay set if poison is reported without a reset;
+UMC page retirement already does that, and the next `post_reset` clears
+it.
+
+## Phase 9: Synthesis
+
+**Step 9.1:** Record:
+- For: real misreport of ECC/poison resets; workload continues; code is
+  in this tree; three lines; applies cleanly; same helper the old
+  callbacks use; reviewed by the AMD RAS reviewer; single-GPU and
+  poison-reset cases are fixed without patch 2.
+- Against: limited to uniras AMD GPUs with KFD; no crash; hive siblings
+  still need patch 2/2; no stable tag and no external bug report.
+- Unresolved: the upstream commit SHA is not in this repository, so `b4
+  dig` was not run against it. Alex Deucher’s sign-off was not re-
+  checked against a git object here.
+
+**Step 9.2:** Record:
+1. Obviously correct and tested? PASS. The flag is read only by
+   `kfd_signal_reset_event()`, set by the same helper elsewhere, and
+   reviewed by Hawking Zhang. No separate Tested-by tag.
+2. Fixes a real bug that affects users? PASS. Unified RAS resets are
+   reported as hangs, so KFD does not deliver the memory exception.
+3. Important? PASS. Continuing a compute workload after uncorrectable
+   ECC or consumed poison is a data-integrity failure for those jobs.
+   Severity HIGH, not a kernel panic.
+4. Small and contained? PASS. Three insertions, two functions.
+5. No new features or APIs? PASS. Reuses `kgd2kfd_set_sram_ecc_flag()`.
+6. Applies to this tree? PASS. `git apply --check` of the functional
+   hunks succeeded on v7.3.6.
+
+**Step 9.3:** Record: Not a device-ID, quirk, DT, build, or
+documentation exception. It qualifies as a small correctness fix for an
+existing driver path.
+
+**Step 9.4:** The bug is in this tree, the fix is the same signal the
+pre-uniras callbacks already raise, and leaving it out means KFD tells
+every process on the GPU that an ECC or poison reset was an ordinary
+hang. Patch 2/2 is additional hive coverage, not a dependency. This
+commit should be backported to v7.3.6.
+
+Verification:
+- [Phase 1] Parsed the supplied message: no Fixes/Reported-by/Link/Cc
+  stable; Reviewed-by Hawking Zhang; SOB Xiang Liu and Alex Deucher.
+- [Phase 2] Diff is two calls to
+  `kgd2kfd_set_sram_ecc_flag(adev->kfd.dev)` in the unexpected-interrupt
+  and poison-consumption functions.
+- [Phase 2] Local copies of both functions lack those calls
+  (`amdgpu_ras_process.c:90-94`, `amdgpu_ras_sys.c:47-62`).
+- [Phase 2] `kfd_signal_reset_event()` (`kfd_events.c:1169-1234`)
+  selects ECC vs hang from `sram_ecc_flag` and sends the memory event
+  only for ECC.
+- [Phase 2] Helper at `kfd_device.c:1463-1471` NULL-checks `kfd` and
+  increments `nodes[0]->sram_ecc_flag`; cleared in
+  `kgd2kfd_post_reset()` at line 1048.
+- [Phase 2] Same call already present in `amdgpu_gfx.c:1177`,
+  `amdgpu_sdma.c:122`, `amdgpu_umc.c:216` and `:240`.
+- [Phase 2] Declaration and `CONFIG_HSA_AMD` stub are in
+  `amdgpu_amdkfd.h`; `amdgpu.h` includes that header; both edited files
+  include `amdgpu.h` directly or through `ras_sys.h`.
+- [Phase 3] `git blame` names `e221ac6f42716` and `ffdab7f4e5707`, both
+  dated 2025-10-13; `git merge-base --is-ancestor` confirms both are in
+  HEAD.
+- [Phase 3] `git log` on the two files shows no later ECC-flag fix. `git
+  log --author="Xiang Liu"` shows prior RAS fixes in this tree.
+- [Phase 3] No Fixes: tag to follow.
+- [Phase 4] `b4` is installed; `b4 dig` was not usable because this
+  commit object is not in the checkout. Lore amd-gfx search returned
+  HTTP 403.
+- [Phase 4] Web copy of the 2026-08-24 amd-gfx thread shows this change
+  as `[PATCH 1/2]`, a hive `-EBUSY` follow-up as `[PATCH 2/2]`, and
+  Hawking Zhang’s Reviewed-by on the series. No NAK.
+- [Phase 5] Call chain verified: uniras fatal handler →
+  `amdgpu_ras_sys_detect_fatal_event` → unexpected interrupt →
+  `amdgpu_ras_mgr_reset_gpu` → `amdgpu_amdkfd_pre_reset` →
+  `kfd_signal_reset_event`. Poison path: `ras_process_non_umc_event`
+  notifies consumption, then reset when `req.reset` is set. UMC ≥ 12
+  uses `amdgpu_ras_mgr_handle_consumer_interrupt`.
+- [Phase 5] `amdgpu_ras_global_ras_isr()` (`amdgpu_ras.c:4153-4174`)
+  returns 0 for the uniras winner and `-EBUSY` otherwise;
+  `amdgpu_ras_in_intr` is one global atomic. That matches the patch 2/2
+  description and is still unfixed here.
+- [Phase 6] `git describe HEAD` is `v7.3.6`. Makefile is 7.3.6.
+  Functional hunks: `git apply --check` printed APPLY_OK.
+- [Phase 6] `handle_consumption_interrupt` in this tree does not contain
+  the `gfx_ip_version` prologue shown in the wide context; that function
+  is not modified by the fix.
+- [Phase 8] Failure mode verified from `kfd_signal_reset_event`: hang
+  cause, no memory-exception event, so userspace is not told to tear the
+  workload down.
+- UNVERIFIED: upstream commit SHA and whether Alex Deucher’s sign-off
+  appears on a lore message. Neither was required to confirm the bug or
+  the patch text in this tree.
 
 **YES**
 
- drivers/iommu/amd/iommu.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_process.c | 1 +
+ drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c     | 2 ++
+ 2 files changed, 3 insertions(+)
 
-diff --git a/drivers/iommu/amd/iommu.c b/drivers/iommu/amd/iommu.c
-index b19496f8c1b0f..e0fe635bf7c3b 100644
---- a/drivers/iommu/amd/iommu.c
-+++ b/drivers/iommu/amd/iommu.c
-@@ -3893,8 +3893,11 @@ static int irq_remapping_alloc(struct irq_domain *domain, unsigned int virq,
- out_free_data:
- 	for (i--; i >= 0; i--) {
- 		irq_data = irq_domain_get_irq_data(domain, virq + i);
--		if (irq_data)
--			kfree(irq_data->chip_data);
-+		if (irq_data && irq_data->chip_data) {
-+			data = irq_data->chip_data;
-+			kfree(data->entry);
-+			kfree(data);
-+		}
- 	}
- 	for (i = 0; i < nr_irqs; i++)
- 		free_irte(iommu, devid, index + i);
+diff --git a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_process.c b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_process.c
+index 285d81a85a99d..dc38921abdbb4 100644
+--- a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_process.c
++++ b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_process.c
+@@ -89,6 +89,7 @@ int amdgpu_ras_process_handle_umc_interrupt(struct amdgpu_device *adev, void *da
+ 
+ int amdgpu_ras_process_handle_unexpected_interrupt(struct amdgpu_device *adev, void *data)
+ {
++	kgd2kfd_set_sram_ecc_flag(adev->kfd.dev);
+ 	amdgpu_ras_set_fed(adev, true);
+ 	return amdgpu_ras_mgr_reset_gpu(adev, AMDGPU_RAS_GPU_RESET_MODE1_RESET);
+ }
+diff --git a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c
+index 0b36b689fcfc1..45d0cc8cda85e 100644
+--- a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c
++++ b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c
+@@ -54,6 +54,8 @@ static int amdgpu_ras_sys_poison_consumption_event(struct ras_core_context *ras_
+ 	if (!req)
+ 		return -EINVAL;
+ 
++	kgd2kfd_set_sram_ecc_flag(adev->kfd.dev);
++
+ 	if (req->pasid_fn) {
+ 		pasid_fn = (pasid_notify)req->pasid_fn;
+ 		pasid_fn(adev, req->pasid, req->data);
 -- 
 2.53.0
 
