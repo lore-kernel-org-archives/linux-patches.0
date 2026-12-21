@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869536;
-	b=iWt4a0YF6qRGNRat6Uq6Iv3BOBNz9+RfGhSWJuD0RW2S3ouE17ub+daL8ZTTFqPpJi+3
-	 OSQIhV4d7FyGEhqHSFgffg7n4MIRd0e+D5htKW3MIQkSLaU9sc+r1rv7j4B8e55rlFR5i
-	 gGwWG3cv/z0cpnby+PVHuviIN1BHiabZryOwJx1EjQiNZLBUghnCf1YAuRVdcmgG9YF/q
-	 Noav42jJZprzgU0x53/5He7gbcTGAY1D27/AQQXykotzkaelTGxlEF0X2kaYYw1hNovKq
-	 z9WMo7Ohr/FJJ3LJtUaWlrTb7RDd2NTE6nFMDkV/pB1r3Ehqv3MKZYRbph/7QuXiVHQ==
+	t=1797869538;
+	b=rVidMRCzF05c89/ScTLPY7/nHS3//fh/niWJQ2RrI+43DucgT/UBw5iGg0Sk29O+tLj7
+	 CldPAoxmZJ22/ooRtlqwCY8wE04epEKMLBhE7VCmD0hAs9AwJvnLHizCy2HrVk1MgKgVF
+	 D57wV5NybCHo91Gcx/inMHafEAr91OySwwHsM+HZcOKhQj76ALb10x+Y8Vs/wwnZsNo9n
+	 voTwdL+axGKHMCQ3ppT50XKwhXA0DfIqkOXrLaRLx2c7NSJUi5mvUzVZvZVXdsKYGzV19
+	 t1rxOmOus2sHiTEWqSbjw6EGG6qD0E65SfdhwS/d4Aeg1JoR8wj+vxAe4v0ilgePAVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869536;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869538;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6VV3zt4D40Cv9k8bSHaPsN+Gcnm6ofgcPoipAhHJnI4=;
-	b=Nodr9NSqyFYm6DGqmeGNH/08zaZnGn59V27T/DDaBvKHofSBPwwCGdttF4VdCnTm9o2b
-	 VFsRRicCPizNIzOrIDGsT7YIsSIiLOtxwqHNzzI99Rc/DNKE5OIaFgEs/BZ72V3ABFN1r
-	 8lZ29X9QhhgrFCQk+rWwTbrIw73yV33CqLaO3GJw25ShianQoqcV/2lROjMFI8U0LM0C2
-	 oY7O3eceDe49nBJ9wNj09352zJGSOpT4XgDKedjBAnLGJ4acIkZBOVBDm9gBHlTo1RpHj
-	 W5CZrpCBwF2kXCG3yLo+wXPbVJUMWJowTJkM1uU5z7JwFiWNg21lqPt0McCnJTTvesw==
+	bh=fOSH9tbIIHOGYSItidMNUSOZoYZf+ayuybMLK9c/UkM=;
+	b=3o0YsEdffxVaamgT2gDqNPnN+XNZk5eXOBjzdNgRbtFwWyJEhZ8PCPJN/GQEYgWdWXwm
+	 xwKMkrRDFktQVdpJPqO9yGNUE1nLEYGF9YObB4Whbskyh661fmka9h6ztjLoXUBHdfnGE
+	 763odLkFRMijx7cWBU5Az9Bmq2VwnTiEU+suzkLqI+Gb3XOBVY3pyoFEFyJvreImCYJy/
+	 3xkAhyYt10CMO6qUG/vXaFfD3Prp7qlBFeEhrSIE5B3Jk+bHU9YZDGX+Vj0x06gE/z6jB
+	 cSfyI2/1zUCnUB61xJvOEsnCj0qJRUuq76A8x27bW5R+SCkE/YgQVpp67Nmy5koe+KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iWHUxv9t;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qfJLa4i1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E393A606A33B;
-	Mon, 21 Dec 2026 16:12:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B998606A31A;
+	Mon, 21 Dec 2026 16:12:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iWHUxv9t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 548661F000DB;
-	Mon, 21 Dec 2026 16:12:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qfJLa4i1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD0801F000DA;
+	Mon, 21 Dec 2026 16:12:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869535;
-	bh=6VV3zt4D40Cv9k8bSHaPsN+Gcnm6ofgcPoipAhHJnI4=;
+	s=korg; t=1797869538;
+	bh=fOSH9tbIIHOGYSItidMNUSOZoYZf+ayuybMLK9c/UkM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iWHUxv9tvuX0kAVEenJc/tNXn4wFeuBSchFXCf0prHea3XdRKfK6LoacBNLlQJshV
-	 CbXCkdhRqBN8cDX2Si7+HZYBDOWZWIVgSLr1PY85OCh+jspAiyhdqOAEH0WLepJLVj
-	 52+VPKBMnSHUTMNL9mIr+koTpJUtz7bl5Kvyymbs=
+	b=qfJLa4i1DV2chqpfmfOQCY9kGBAbwMooUQMgYarXSMpPvXECqVTezvY7/yWHGQrwK
+	 RTAxUUs7y6CESYHVszb54UX9fygBvLO1bwhaxSP5i+UO9hv3Yqz5VfXwFSosM5FuBP
+	 nisLmJ/QRyNcomWh2PkKUGaO/XBIyskPPESHWgls=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Andi Shyti <andi.shyti@kernel.org>
-Subject: [PATCH 6.18 073/336] i2c: mxs: terminate and unmap DMA before releasing bounce buffer
-Date: Mon, 21 Dec 2026 16:50:14 +0100
-Message-ID: <20261221155105.024910280@linuxfoundation.org>
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Sally Haj <sallysocial-int@yahoo.com>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Diederik de Haas <diederik@cknow-tech.com>
+Subject: [PATCH 6.18 074/336] i2c: rk3x: Do not sleep in atomic polling transfers
+Date: Mon, 21 Dec 2026 16:50:15 +0100
+Message-ID: <20261221155105.048939016@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -68,74 +70,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
 
-commit 64d3fa5a315eb1cf3cfb6d8a6f2980e1dd82a927 upstream.
+commit 92a20818cdded215818b20363f6b1b74b21ae00c upstream.
 
-Fix three DMA buffer lifetime issues in mxs_i2c_xfer_msg() and
-mxs_i2c_dma_irq_callback():
+On the RK3576 Sige5 during shutdown the following trace appears on
+kernels with multi-core support and lockdep enabled:
 
-1. On transfer timeout, i2c_put_dma_safe_msg_buf() freed dma_buf before
-   the timeout path unmapped sg_io or stopped the DMA channel, causing a
-   use-after-free during DMA teardown/unmap.
-2. mxs_i2c_dma_irq_callback() called complete() before
-   mxs_i2c_dma_finish(), racing dma_unmap_sg() against
-   i2c_put_dma_safe_msg_buf() on SMP and risking a double unmap if the
-   callback raced with wait_for_completion_timeout().
-3. i2c_put_dma_safe_msg_buf() was unconditionally passed xferred = true,
-   overwriting msg->buf on timeout or controller error.
+[  167.961946] WARNING: kernel/irq_work.c:296 at irq_work_sync
+...
+[  167.963902] Hardware name: ArmSoM Sige5 (DT)
+...
+[  167.972228] Call trace:
+[  167.972445]  irq_work_sync+0xe8/0xf8 (P)
+[  167.972796]  disable_irq+0x44/0x60
+[  167.973101]  rk3x_i2c_xfer_common.isra.0+0x254/0x708
+[  167.973544]  rk3x_i2c_xfer_polling+0x20/0xa0
+[  167.973925]  __i2c_transfer+0x180/0x9d8
+[  167.974269]  i2c_transfer+0xc4/0x180
+[  167.974589]  regmap_i2c_read+0x64/0xc0
+[  167.974924]  _regmap_raw_read+0x120/0x468
+[  167.975283]  _regmap_bus_read+0x4c/0xa8
+[  167.975626]  _regmap_read+0x6c/0x260
+[  167.975945]  _regmap_update_bits+0x104/0x160
+[  167.976325]  regmap_update_bits_base+0x5c/0x90
+[  167.976720]  rk808_power_off+0x70/0x110
+...
 
-Leave only complete() in mxs_i2c_dma_irq_callback(), terminate the DMA
-channel with dmaengine_terminate_sync() on timeout, unmap sg_io in
-mxs_i2c_xfer_msg() before calling i2c_put_dma_safe_msg_buf(), and only
-sync back to msg->buf when the transfer succeeded.
+Avoid waiting for a handler from another CPU to finish to fix the
+problem. At shutdown time this won't happen as the other CPUs are
+already stopped. Apart from that disable_irq_nosync() still prevents new
+invocations of the handler, which is what avoids the spinlock recursion.
+A handler already running on another CPU is serialized against the poll
+loop via i2c->lock.
 
-Fixes: 62885f59a261 ("MXS: Implement DMA support into mxs-i2c")
-Fixes: 5190417bdf72 ("i2c: mxs: ensure that DMA buffers are safe for DMA")
-Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Cc: <stable@vger.kernel.org> # v6.3+
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Fixes: 19cde9c92b8d ("i2c: rk3x: fix potential spinlock recursion on poll")
+Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+Cc: <stable@vger.kernel.org> # v6.7+
+Reviewed-by: Heiko Stuebner <heiko@sntech.de>
+Tested-by: Diederik de Haas <diederik@cknow-tech.com>  # NanoPi-R5S
+Tested-by: Sally Haj <sallysocial-int@yahoo.com>
 Signed-off-by: Andi Shyti <andi.shyti@kernel.org>
-Link: https://patch.msgid.link/20261212004418.25588-3-gianfranco.mariotti94@gmail.com
+Link: https://patch.msgid.link/20261127-rk3x-atomic-transfer-fix-v1-1-076c94c07241@collabora.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/i2c/busses/i2c-mxs.c |    9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ drivers/i2c/busses/i2c-rk3x.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/i2c/busses/i2c-mxs.c
-+++ b/drivers/i2c/busses/i2c-mxs.c
-@@ -166,7 +166,6 @@ static void mxs_i2c_dma_irq_callback(voi
- 	struct mxs_i2c_dev *i2c = param;
+--- a/drivers/i2c/busses/i2c-rk3x.c
++++ b/drivers/i2c/busses/i2c-rk3x.c
+@@ -1096,7 +1096,7 @@ static int rk3x_i2c_xfer_common(struct i
+ 			time_left = wait_event_timeout(i2c->wait, !i2c->busy,
+ 						       msecs_to_jiffies(WAIT_TIMEOUT));
+ 		} else {
+-			disable_irq(i2c->irq);
++			disable_irq_nosync(i2c->irq);
+ 			rk3x_i2c_start(i2c);
  
- 	complete(&i2c->cmd_complete);
--	mxs_i2c_dma_finish(i2c);
- }
- 
- static int mxs_i2c_dma_setup_xfer(struct i2c_adapter *adap,
-@@ -601,11 +600,14 @@ static int mxs_i2c_xfer_msg(struct i2c_a
- 
- 		time_left = wait_for_completion_timeout(&i2c->cmd_complete,
- 						msecs_to_jiffies(1000));
--		i2c_put_dma_safe_msg_buf(dma_buf, msg, true);
- 		if (!time_left)
--			goto timeout;
-+			dmaengine_terminate_sync(i2c->dmach);
- 
-+		mxs_i2c_dma_finish(i2c);
- 		ret = i2c->cmd_err;
-+		i2c_put_dma_safe_msg_buf(dma_buf, msg, time_left && !ret);
-+		if (!time_left)
-+			goto timeout;
- 	}
- 
- 	if (ret == -ENXIO) {
-@@ -637,7 +639,6 @@ static int mxs_i2c_xfer_msg(struct i2c_a
- 
- timeout:
- 	dev_dbg(i2c->dev, "Timeout!\n");
--	mxs_i2c_dma_finish(i2c);
- 	ret = mxs_i2c_reset(i2c);
- 	if (ret)
- 		return ret;
+ 			time_left = rk3x_i2c_wait_xfer_poll(i2c);
 
 
