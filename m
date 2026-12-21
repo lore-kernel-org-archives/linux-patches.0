@@ -1,63 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874845;
-	b=r5odcwxjbE79vJRCWOXclWBrWMG3OlH3uvZguNZgKrVSb4Wm45zz3KW2xQeirjpkrTz+
-	 NBXH1Z8D/OJjPARvGD5q4UsaLVrCmMyPcnAssIijRWG9mEbt8S9gSFxqAHVtDEisMlUM2
-	 xFGKZQyHOIJWMtv2Rj8WqvAzkmqjPM9Qu9ryDuPU5mD91QJiOCziSs0YQGp/BOuT7ivGL
-	 Al2tLWu/j1P9UtismKf4WZ+7bCPFUWROP/7w7uLPGWXnH80V90YZd65gzmXY2o3zUYnPx
-	 0ukmdAycw9OBia6gDwvXQ4NLx3KjqHjCfzv5wVjH/2LOIB36UnI50tTb7WhYiKwdVFQ==
+	t=1797874846;
+	b=JuU1CRlKxVwo0tZBuBA6I+jRlpRxYG61rMRAGSlNk+A/UzsUqXg/FY24pm3ZxjzCLoA0
+	 +hfxaijaP6rwluQdHYvcksji8K+t8P18QR1ltR9YkvyaCGQbwnXG9tuXZ29/Pq0myNJWY
+	 sB2kgeT4GnatIBzA0AhFO500TMOjSLXN1QOJSkSySRd445eiIXN6RjXa9tCuSHR7MPkXD
+	 Uwo2OZTRO9ywCY2d91ze57N1WMymUxvnlOS/vBRRGRrEKN6/nheZc+PxsvpBJA4EJ3D4c
+	 quWmO8pxW3nqiMm06DXVctYO8pmf3uuz8xXumHukn1FoQPBwXvxCVgFTUZpgDbh2cqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874845;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874846;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=XBnr0cA85j2t97ZvXi7ErxZ1etlRyOdPF+wuk6+u6EA=;
-	b=Ha2L0lckPAJ0/UZQJeaYPYcp4Ugn+9ZDEfZNAvYxmEQ2o+WFoKqQ+fQ9lXN3T0hNv7RJ
-	 5GepjXPtjvKI6HQCVvT55u1voh8VNcoDyK6c35Xt5YbQZf226mZnuOvL+pkerKG9pGJvS
-	 ts7dUYsJ0rmvo2vzyzBJnCbLyn8IseUL8crH8Yb8ymfrFifJytO4vpWFa/gp1S7I8+/jn
-	 WBnp1Mau/r+mM01XDgFzQLt6BwA+94rkCAYliD3qGDhPUmb7XlSzJetqYDbxAGazUlFnh
-	 YLeO1zV33MUgcrC+ul9HEc1Eh8bhBfy1ObESDT7dy4ytydxRyO1sSJF5AjqSTFWIMOQ==
+	bh=vehSkntmGlnq5kU/rOq9OyJGnBWhPuaAb20FHCMbG4o=;
+	b=DY3NKBOJ4GmMuxvghlQc+OHoMA6hw1FY6xtIOoaDD2/IvCSjp59Wr4xGArLOHk2wED7e
+	 COM9UmyrV4gHPDURqUXP/OzjTmfBeafSj7mlj86ql3LYmNIXmBFyAqPvmq6A1N/FfSWRj
+	 SakfVWxrGcoM11ooJs+lGpJ0NQPnCWXpvmA2JWelrwzHPkP3V7klpp960dzbS5XdqJu8v
+	 AwWJO1MWQk9oteOZHxBLUdgJp9SOOHVqOyi4j0fZtgt3tpQ3VImvNdZNToiR/APMvDu11
+	 2m1Jh4ZM5tB+RfQfnUm5DRaJoQncyOJd4vhyeXN3FFW7hNlidwmBTXoZNLNsP7N0EaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fs+KJCnm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ro+aVFvB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25B666154650;
-	Mon, 21 Dec 2026 17:40:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B624F60BD4EE;
+	Mon, 21 Dec 2026 17:40:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fs+KJCnm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 566F71F000D9;
-	Mon, 21 Dec 2026 17:40:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ro+aVFvB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B46C1F000DE;
+	Mon, 21 Dec 2026 17:40:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874844;
-	bh=XBnr0cA85j2t97ZvXi7ErxZ1etlRyOdPF+wuk6+u6EA=;
+	s=k20260515; t=1797874846;
+	bh=vehSkntmGlnq5kU/rOq9OyJGnBWhPuaAb20FHCMbG4o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Fs+KJCnmrf9hYRZ09yTAY3iYm7NbGB+vQoupjnz8s+8K4RHBxmRR8EmFjPf9TZZc8
-	 BAt7kNiZ3AJYQcmlcX1VCRhJhye2+88nExeVkdeqHVmkGiGcu/O0prw7JBNwlGob3H
-	 I9/tnCT8ZSEhAUmw7lqLzPYvNMsnKbisEh5vwBFKeW+ZFD8CJ6yQPFs1W1EGWxV+I2
-	 Z0iVmUBivv84HNEHI0qcBPP/X6JHHXcdF34wAvH2m+2T9wAg8yGGvvYl8sWIpvRICJ
-	 MgKayC78FvNN0E82ut2liqv6CXBeAw2aNrFRQ4xfltqSpZCCQEGA/gb6u9ZVjCJwFT
-	 avEsxgxchyJZg==
+	b=Ro+aVFvBH6LVupf2v2h9abivj65zSS6fXGRWbPnMYyoRhwCxO8wx25YNVTSyaDPWB
+	 jD7cOHra3/TH6iUqhA791iN7cK74H4m1tsD8fSKwlTZSiwdPBKtBgSPkDdkIYgwIm6
+	 gnQJhwBcEMY2UnjZIc5SBOlDq+4Wk4ftgl+UbY9I5bOfopVzOt6ruCw3drgySpn3OX
+	 ooHalgnkzpuxVWz+WVjhoIBbrCdm8DkEb5rpGmEa8WbJf7R5zxTdMi8UJWexm5e9XT
+	 FIcKAobz7fW89Nt7VwO1VpqrV0g4Q8xi+LxNlypcnnjnpuBQ+lu+eUo20vAvNWeeMh
+	 xepSw+W7nrrQA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Igor Paunovic <royalnet026@gmail.com>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: Helge Bahmann <hcb@chaoticmind.net>,
+	Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
+	"Mario Limonciello (AMD)" <superm1@kernel.org>,
+	Jiri Kosina <jkosina@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	kishon@kernel.org,
-	heiko@sntech.de,
-	linux-phy@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
+	basavaraj.natikar@amd.com,
+	jikos@kernel.org,
+	benjamin.tissoires@redhat.com,
+	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] phy: rockchip: usbdp: Keep clocks running on PHY re-init
-Date: Mon, 21 Dec 2026 12:03:28 -0500
-Message-ID: <20261221171316.1184659-893-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] HID: amd_sfh: Add DMI quirk and module param to disable interrupts
+Date: Mon, 21 Dec 2026 12:03:29 -0500
+Message-ID: <20261221171316.1184659-894-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,354 +74,321 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
+From: Helge Bahmann <hcb@chaoticmind.net>
 
-[ Upstream commit 31fadcc97c033daa0b663dbd6e6acdf3121f1975 ]
+[ Upstream commit e24456115c87b96401647029049d9487b62a0fe4 ]
 
-When a mode change is required rk_udphy_power_on() disables
-the clocks and then calls rk_udphy_setup(), which then enables
-all the clocks again before continuing with rk_udphy_init().
+Expose intr_disable as a module parameter to allow runtime override.
+Add DMI quirk for ASUSTeK VivoBook TP420UA/TM420UA which requires
+interrupts disabled for correct sensor operation.
 
-Considering that rk_udphy_init() does assert the reset lines,
-re-enabling the clocks is just delaying things. Avoid it by
-directly calling rk_udphy_init().
-
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
-Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5 Plus
-Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260915-rockchip-usbdp-cleanup-v15-7-80e2c11d1ce8@collabora.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Signed-off-by: Helge Bahmann <hcb@chaoticmind.net>
+Signed-off-by: Basavaraj Natikar <Basavaraj.Natikar@amd.com>
+Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
+Signed-off-by: Jiri Kosina <jkosina@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `31fadcc97c033` to the checked-out v7.3.6 tree.** The
-deciding issue is clock reference accounting after a failed PHY re-
-initialization. This tree preserves the active USB user across a mode
-change, but its failure path releases that user’s clocks. A retry or the
-final USB shutdown then releases them again. I reproduced both sequences
-with the local driver functions and a simulated initialization failure.
-The candidate eliminated the unmatched release in both cases. [Local re-
-initialization path](/home/sasha/linux-cve/drivers/phy/rockchip/phy-
-rockchip-usbdp.c:979) · [Local clock cleanup](/home/sasha/linux-
-cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:852)
+**Backport `e24456115c87b` to the checked-out v7.3.6 tree.** The ASUS
+VivoBook TP420UA/TM420UA needs the **interrupt-disable bit cleared** in
+MP2 v2 sensor commands. The commit message reverses that detail. The
+code implements the behavior Helge Bahmann described in his original
+submission, and a local before-and-after test confirmed that the ASUS
+match changes the command bit from `1` to `0`. The patch applies cleanly
+and the patched driver object builds. [Author’s original
+submission](https://lore.kernel.org/linux-
+input/6879487.lOV4Wx5bFT@lothlorien/) · [Local driver](
+/home/sasha/linux-cve/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c:59)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `phy: rockchip: usbdp`. Action `Keep`. The
-  author intends to keep the combo PHY clocks running while re-
-  initializing an active PHY.
-- **1.2 Record:** The complete trailers are below. The commit carries no
-  `Fixes`, `Reported-by`, `Acked-by`, or stable `Cc` trailer. [Original
-  submission](https://lore.kernel.org/r/20260915-rockchip-usbdp-
-  cleanup-v15-7-80e2c11d1ce8@collabora.com)
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `HID: amd_sfh`, action `Add`. The stated intent is to
+restore ASUS sensor operation with a DMI quirk and expose an interrupt
+setting. |
+| 1.2 Tags | `Signed-off-by: Helge Bahmann <hcb@chaoticmind.net>` ·
+`Signed-off-by: Basavaraj Natikar <Basavaraj.Natikar@amd.com>` ·
+`Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>` · `Signed-
+off-by: Jiri Kosina <jkosina@suse.com>`. These are all the trailers. |
+| 1.3 Body | The author identifies incorrect sensor operation on the
+TP420UA/TM420UA. The message gives no affected release, trace, or error
+code. Its descriptions of interrupt polarity and a “runtime override”
+both need qualification from the code. |
+| 1.4 Hidden fix | The DMI addition restores operation on existing
+hardware. The module parameter is a separate, user-visible addition. |
 
-  | Trailer | Value |
-  |---|---|
-  | Reviewed-by | Neil Armstrong `<neil.armstrong@linaro.org>` |
-  | Tested-by | Igor Paunovic `<royalnet026@gmail.com>` — Orange Pi 5
-  Plus |
-  | Signed-off-by | Sebastian Reichel
-  `<sebastian.reichel@collabora.com>` |
-  | Reviewed-by | Manivannan Sadhasivam
-  `<manivannan.sadhasivam@oss.qualcomm.com>` |
-  | Link | [20260915-rockchip-usbdp-cleanup-v15-7-
-  80e2c11d1ce8@collabora.com](https://patch.msgid.link/20260915-
-  rockchip-usbdp-cleanup-v15-7-80e2c11d1ce8@collabora.com) |
-  | Signed-off-by | Vinod Koul `<vkoul@kernel.org>` |
+### Phase 2 — Diff analysis
 
-- **1.3 Record:** The final message describes an unnecessary clock
-  restart and the delay it adds. `rk_udphy_init()` already asserts the
-  reset lines. The message gives no latency measurement, affected
-  release, crash trace, or failure report.
-- **1.4 Record:** There is a separate correctness benefit in this
-  checkout. Calling `rk_udphy_init()` directly preserves the clock
-  enable held for the original PHY user if initialization fails. An
-  earlier review of the companion USB-status patch independently
-  identified the double-disable path. [Companion patch
-  review](https://lore.kernel.org/linux-
-  phy/20260714194910.13B941F000E9@smtp.kernel.org/)
-
-### Phase 2 — Diff and behavior
-
-- **2.1 Record:** One file, `drivers/phy/rockchip/phy-rockchip-usbdp.c`,
-  one hunk in `rk_udphy_power_on()`, one insertion and two deletions.
-- **2.2 Record:** Previously, active-mode re-init called
-  `rk_udphy_disable()`, which dropped the clocks and asserted reset,
-  then `rk_udphy_setup()`, which enabled the clocks and called
-  `rk_udphy_init()`. On initialization failure, setup dropped the clocks
-  again, undoing its own enable. The candidate calls init directly. Init
-  still asserts reset, waits 10–11 ms, programs the hardware, and
-  reasserts reset on error. Cold power-on still uses setup.
-  [Initialization](/home/sasha/linux-cve/drivers/phy/rockchip/phy-
-  rockchip-usbdp.c:758) · [Setup and disable](/home/sasha/linux-
-  cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:842)
-- **2.3 Record:** The bug category is an unbalanced clock disable on
-  error recovery. With USB active, a failed DP re-init leaves `status`
-  recording USB and `phy_needs_reinit` set. On v7.3.6 the driver has
-  already dropped its clock enable at that point. Retrying DP executes
-  another disable. Shutting down the last USB user instead also executes
-  another disable. The candidate keeps one enable for that outstanding
-  user. [Power-on and power-off](/home/sasha/linux-
-  cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:962)
-- **2.4 Record:** The change is surgical. It acquires no extra clock
-  reference on retry and preserves the existing error return. The
-  material behavior change is that clocks stay enabled after failed re-
-  init while the previous user remains recorded. The candidate does not
-  restore PHY operation after a failed reset or PLL lock.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/hid/amd-sfh-hid/amd_sfh_pcie.c`,
+**+9/−0**. Two lines declare and describe the parameter. Seven add a DMI
+entry. No function body changes. |
+| 2.2 Before and after | **Hunk 1:** `intr_disable` defaults to `true`
+and gains a Boolean boot/module-load parameter. Mode `0444` exposes it
+read-only in sysfs. **Hunk 2:** the ASUS previously retained `true`.
+Matching both its vendor and product now invokes `mp2_disable_intr()`,
+which assigns `false` during PCI probe. |
+| 2.3 Mechanism | The v2 start, stop, and stop-all routines copy that
+Boolean directly into the firmware command. The quirk clears the disable
+bit. PCI IRQ setup is a separate path. |
+| 2.4 Quality and risk | The quirk reuses the existing HP workaround.
+The principal limitation is parameter precedence: on either matching
+machine, probe overwrites an explicit `intr_disable=1`. On an unlisted
+v2 machine, the parameter changes behavior only when explicitly
+supplied. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes both the disable/setup pair and the
-  reset at init entry to `2f70bbddeb457`, the original driver, first
-  present in v6.10-rc1. The specific imbalance is newer. Local commit
-  `f687c230cdbbb` removed the active-status clear. It is in v7.3.6, and
-  the preceding v7.3.5 source still cleared status.
-- **3.2 Record:** The final commit has no `Fixes` target. I followed
-  blame and inspected `f687c230cdbbb` directly. Its reason for
-  preserving status was valid: USB can still require the PHY after DP
-  powers off.
-- **3.3 Record:** Local `12a7edf062840` keeps re-init pending after
-  failure. `f687c230cdbbb` preserves the USB user. `93a4209b472a3`
-  protects xHCI during a PHY reset. These changes explain the local
-  retry behavior and the surrounding diff conflict.
-- **3.4 Record:** Sebastian Reichel authored the original driver commit
-  and the ten most recent author-filtered Rockchip PHY changes returned
-  by the local history search, including the USB-status and xHCI fixes.
-  The PHY maintainer listed in this tree is Vinod Koul. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:10996)
-- **3.5 Record:** The candidate was patch 7 of a series. Its functional
-  edit uses a helper already present in v7.3.6. No additional commit is
-  needed to make that edit work here.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `b300667b33b2b` began setting the disable bit in all three
+v2 commands, first released in v5.17. `c1db0073212ef` introduced the
+Boolean and HP exception, first released in v6.9. Both are ancestors of
+local `HEAD`. These dates establish the code history. The exact first
+failing ASUS release is unverified. |
+| 3.2 `Fixes:` target | The candidate has no `Fixes:` trailer. The
+earlier HP fix does name `b300667b33b2b` and explains that the HP
+firmware cannot handle the disable bit being set. |
+| 3.3 Related history | The local file history includes MP2 version
+tracking, tablet-mode registration, and PCI BAR validation. None
+supplies the ASUS match. The candidate is patch 1 of a four-patch
+submission. |
+| 3.4 Author | The path-limited HID history search found this candidate
+under Helge Bahmann’s name upstream. `MAINTAINERS` lists signatories
+Basavaraj Natikar for AMD SFH and Jiri Kosina for HID core. |
+| 3.5 Prerequisites | The Boolean, DMI callback, table, probe call, and
+v2 command writers all exist locally. Patches 2–4 are independent new-
+SoC work. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing lists and reports
 
-- **4.1 Record:** The archive shows this patch in v2 through v15. V15 is
-  the latest matching submission I found. V2 described shortening
-  exposure to an xHCI SError during reset. The final submission
-  describes the redundant clock cycle. Neil Armstrong reviewed v4, and
-  Manivannan Sadhasivam reviewed v15. An automated v13 review raised a
-  possible clock leak on the premise that the branch cleared `status`. I
-  checked that premise against v7.3.6: the branch preserves `status`. I
-  found no NAK or stable nomination in the final patch thread. [V2
-  explanation](https://lkml.iu.edu/2602.1/07125.html) · [V13
-  concern](https://lore.kernel.org/linux-
-  phy/20260714194735.E50AE1F00ACF@smtp.kernel.org/) · [V15
-  review](https://lists.openwall.net/linux-kernel/2026/09/26/184)
-- **4.2 Record:** The original recipients included Koul, Armstrong,
-  Sadhasivam, Heiko Stuebner, Frank Wang, and the PHY and Rockchip
-  lists. `MAINTAINERS` lists both named reviewers for the generic PHY
-  framework. [Original message](https://lists.openwall.net/linux-
-  kernel/2026/09/15/1903) · [Maintainer entry](/home/sasha/linux-
-  cve/MAINTAINERS:10996)
-- **4.3 Record:** The final `Link` points to the submission. The author
-  separately reported real LCPLL timeouts after repeated cable replugs,
-  including failed initialization retries. That establishes that PHY
-  initialization can fail on hardware. The clock-accounting warning
-  itself was identified in review and reproduced here with simulated
-  failure. I found no hardware report establishing how many users
-  experienced it. [Hardware
-  report](https://lore.kernel.org/r/20260626-rockchip-usbdp-
-  cleanup-v8-0-47f682987895@collabora.com) · [Clock-accounting
-  review](https://lore.kernel.org/linux-
-  phy/20260709191920.B57BB1F00A3A@smtp.kernel.org/)
-- **4.4 Record:** V15 was patch 7 of 16 in part one of a larger
-  overhaul. The cover letter describes several distinct hotplug
-  problems. The local tree already has the separate xHCI workaround that
-  switches the PIPE clock source to UTMI before reset. The clock-
-  accounting benefit stands independently. [Series
-  cover](https://lore.kernel.org/r/20260915-rockchip-usbdp-
-  cleanup-v15-0-80e2c11d1ce8@collabora.com) · [xHCI
-  workaround](https://lore.kernel.org/r/20260915-rockchip-usbdp-cleanup-
-  part2-v15-9-8d507cb1174f@collabora.com)
-- **4.5 Record:** An exact-subject search of the stable archive returned
-  no results. A separate search found the v7.3 posting explaining the
-  xHCI workaround. I found no stable-specific technical objection to
-  this candidate. [Related stable discussion](https://lore.kernel.org/st
-  able/20261118150331.741405193@linuxfoundation.org/)
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the September 2 patch by
+patch ID. `-a` found v1 of this four-patch series. Earlier April and
+July submissions contain the same ASUS strings and callback. Bahmann
+explicitly described clearing the disable flag to restore operation. The
+September automated review flagged the reversed wording, parameter
+precedence, and read-only mode. The code confirms all three
+observations. No human NAK or stable nomination appeared in the
+retrieved thread. [Earlier discussion](https://lore-
+kernel.gnuweeb.org/linux-
+input/ecadaac8-e222-420a-ac5b-4d529fb3317e%40amd.com/T/) · [September
+review](https://lore-kernel.gnuweeb.org/linux-
+input/20260902135453.5C9351F000E9%40smtp.kernel.org/) |
+| 4.2 Recipients | `b4 dig -w` identified Basavaraj Natikar, Jiri
+Kosina, Benjamin Tissoires, `linux-input`, and Helge Bahmann. Mario
+Limonciello reviewed the series and Kosina acknowledged applying it
+upstream. [Series thread](https://lore-kernel.gnuweeb.org/linux-
+input/59682a31-49b9-4db2-b8b4-6abaf27fa9fc%40kernel.org/T/) |
+| 4.3 User impact | A TM420UA owner posted a sensor-discovery failure
+with zero sensors enabled and error `-95`. That establishes a real
+symptom on the named model. The report does not isolate this commit as
+the remedy. Bahmann’s submission is the direct evidence for the remedy.
+The affected population size is unknown. [TM420UA owner’s
+report](https://github.com/sebanc/brunch/issues/1940) · [Bahmann’s
+submission](https://lore.kernel.org/linux-
+input/6879487.lOV4Wx5bFT@lothlorien/) |
+| 4.4 Series context | The cover letter explicitly separates the ASUS
+quirk from patches 2–4, which add a PCI ID and change presence and
+device-mode reporting for newer SoCs. [Cover
+letter](https://lore.kernel.org/linux-
+input/20260902134431.3146117-1-Basavaraj.Natikar@amd.com/) |
+| 4.5 Stable discussion | Searches of the stable-list mirror by subject,
+model, and SHA returned no matches. A separate submission nominated a
+similar quirk for the **TP420IA** and reported hardware testing on that
+model. Its test and nomination apply to that different DMI entry.
+[TP420IA submission and test](https://lists.openwall.net/linux-
+kernel/2026/10/19/1674) |
 
-### Phase 5 — Call paths
+### Phase 5 — Code semantics
 
-- **5.1 Record:** `rk_udphy_power_on()` is the only modified function.
-- **5.2 Record:** Its two local callers are `rk_udphy_dp_phy_power_on()`
-  and `rk_udphy_usb3_phy_init()`. Both hold `udphy->mutex`. They are
-  registered as the DP `.power_on` and USB3 `.init` PHY operations. [DP
-  caller](/home/sasha/linux-cve/drivers/phy/rockchip/phy-rockchip-
-  usbdp.c:1014) · [USB caller and ops](/home/sasha/linux-
-  cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:1246)
-- **5.3 Record:** The relevant callees control the USB3 port, the bulk
-  clocks, reset lines, register programming, and PLL status checks. A
-  failed USB-mode LCPLL poll returns an error that propagates through
-  init and setup. [PLL check](/home/sasha/linux-
-  cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:713)
-- **5.4 Record:** A Type-C mode change sets `phy_needs_reinit`. DWC3 can
-  already hold the USB PHY when the DP bridge requests `phy_power_on()`
-  during detection or display enable. The RK3588 device tree connects
-  those consumers to the same combo PHY. Physical hotplug and display
-  operations establish reachability. A direct unprivileged software-only
-  trigger was not verified. [Mode setter](/home/sasha/linux-
-  cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:587) · [DP
-  detection](/home/sasha/linux-cve/drivers/gpu/drm/bridge/synopsys/dw-
-  dp.c:1714) · [DWC3 initialization](/home/sasha/linux-
-  cve/drivers/usb/dwc3/core.c:843)
-- **5.5 Record:** Within this driver, cold setup takes one bulk enable
-  and undoes it on failure. Normal last-user power-off releases one
-  enable. The active re-init branch is the sole path combining a
-  disable/setup cycle with a previously recorded user. [Driver clock
-  handling](/home/sasha/linux-cve/drivers/phy/rockchip/phy-rockchip-
-  usbdp.c:842)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | No functions are added or edited. The existing
+functions that determine the outcome are `mp2_disable_intr()`,
+`amd_start_sensor_v2()`, `amd_stop_sensor_v2()`, and
+`amd_stop_all_sensor_v2()`. |
+| 5.2 Callers | `amd_mp2_pci_probe()` passes the table to
+`dmi_check_system()`, which invokes the callback on a match. The v2
+operations table supplies start and stop during client initialization,
+power management, and teardown, and stop-all during removal and
+shutdown. |
+| 5.3 Callees | The callback assigns the Boolean and returns. The
+command writers encode it and use `writel()` to submit the command to
+MP2. The v2 IRQ handler separately clears pending interrupts. |
+| 5.4 Reachability | PCI probe selects the v2 operations and schedules
+`sfh_init_work()`. That calls `amd_sfh_hid_client_init()`, which starts
+sensors and checks their responses. If none enables, it returns
+`-EOPNOTSUPP` before registering sensor HID devices. In this checkout
+the failure occurs in deferred initialization. [PCI probe](
+/home/sasha/linux-cve/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c:544) ·
+[Sensor discovery]( /home/sasha/linux-cve/drivers/hid/amd-sfh-
+hid/amd_sfh_client.c:312) |
+| 5.5 Similar patterns | The HP ProBook x360 435 G7 uses this same
+callback. The SFH 1.1 command writers set their own bit directly. The
+new parameter controls the v2 writers that read the global. |
 
-### Phase 6 — Applicability to this checkout
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The exact two calls to replace are present at lines
-  983–984. [Local hunk](/home/sasha/linux-cve/drivers/phy/rockchip/phy-
-  rockchip-usbdp.c:983)
-- **6.2 Record:** Default `git apply --check` failed on surrounding
-  context. `git apply --check -C1` succeeded. Applying it to an isolated
-  copy confirmed that only the intended two calls change. The local port
-  disable, 10 µs delay, conditional port re-enable, and
-  `phy_needs_reinit` handling are preserved.
-- **6.3 Record:** The status, retry, and xHCI fixes are present. None
-  balances the outstanding clock enable after a failed active re-init.
-  The local failure-path test confirmed the remaining imbalance.
+| Step | Record: |
+|---|---|
+| 6.1 Affected code | `git describe HEAD` returned `v7.3.6`, commit
+`1a0388846138e`, confirmed by the Makefile. The local table contains
+only the HP quirk, so the ASUS receives the default disable bit. |
+| 6.2 Backport difficulty | `git apply --check --index` passed. Compared
+with the candidate’s parent, the local file differs only by PCI BAR
+checks farther down in probe. The exact patch applied to a temporary
+copy and the patched `amd_sfh.o` compiled and linked. |
+| 6.3 Equivalent fix | Local source and path-limited history searches
+found no TP420UA/TM420UA entry or alternate workaround for it. The
+existing HP entry cannot match the ASUS vendor and product. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **PERIPHERAL**, a platform-specific USB3/DisplayPort
-  PHY driver. Its match table covers RK3576 and RK3588.
-  `CONFIG_PHY_ROCKCHIP_USBDP` depends on Rockchip, OF, and Type-C
-  support. [Match table](/home/sasha/linux-cve/drivers/phy/rockchip/phy-
-  rockchip-usbdp.c:1570) · [Kconfig](/home/sasha/linux-
-  cve/drivers/phy/rockchip/Kconfig:135)
-- **7.2 Record:** The subsystem is active. The 20-entry Rockchip PHY
-  history includes changes to this driver’s status tracking, mode
-  changes, reset error handling, and high-speed-only behavior.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** by population. This concerns the AMD
+Sensor Fusion Hub PCI/HID driver on specific convertibles. Loss of the
+sensor hub is material to their owners. |
+| 7.2 Activity | The latest 20 local subsystem commits include November
+HID-report fixes, September BAR validation, and August tablet-mode work.
+The interrupt workaround predates that activity. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is users of this driver on
-  boards that reconfigure an active combo PHY. On RK3588, the combo
-  driver’s clock list includes the USB2 PHY’s 480 MHz output. The USB2
-  PHY also takes an enable on that clock when powering its own port.
-  [Clock wiring](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi:3402) · [USB2 clock
-  consumer](/home/sasha/linux-cve/drivers/phy/rockchip/phy-rockchip-
-  inno-usb2.c:600)
-- **8.2 Record:** The trigger requires an active user, a mode change, an
-  initialization failure, and then a retry or last-user shutdown. It is
-  an error-path sequence with no timing race required. Its frequency on
-  v7.3.6 hardware is unknown.
-- **8.3 Record:** **MEDIUM** for an unmatched disable on a clock whose
-  count is already zero, where the clock framework warns. **HIGH
-  potential impact** if the extra release consumes the last reference
-  held by another active user. In the shared-clock test, the local code
-  reduced that user’s remaining count from one to zero. The candidate
-  preserved it. On the RK3588 USB2 clock, the provider’s unprepare
-  callback switches off the output. Physical device disruption was not
-  measured. [Clock count checks](/home/sasha/linux-
-  cve/drivers/clk/clk.c:1117) · [Clock output
-  control](/home/sasha/linux-cve/drivers/phy/rockchip/phy-rockchip-inno-
-  usb2.c:356)
-- **8.4 Record:** **Meaningful benefit, low backport risk.** The patch
-  restores balanced clock ownership on two verified recovery paths. The
-  local edit is small, preserves the xHCI workaround, and has an
-  upstream board test. Residual uncertainty concerns hardware behavior
-  following initialization failure.
+| Step | Record: |
+|---|---|
+| 8.1 Population | The automatic change requires the AMD SFH driver, the
+matching ASUS DMI strings, and a command path that consumes the v2 bit.
+The Kconfig option is `CONFIG_AMD_SFH_HID`. |
+| 8.2 Trigger | Normal driver binding and sensor initialization are
+sufficient. No application action, timing race, or elevated user action
+is needed to encounter the failure. Supplying a module-load option is a
+separate administrative action. |
+| 8.3 Severity | **MEDIUM** for the system, with loss of sensor
+functionality on the affected laptop. A discovery failure is documented.
+The evidence establishes no crash, corruption, or security impact. |
+| 8.4 Trade-off | **High benefit for affected owners, low default
+regression risk.** The automatic behavior change is gated by both DMI
+strings. The broader cost is a new load-time interface with the
+precedence limitation described above. |
 
-### Phase 9 — Stable criteria and decision
+### Phase 9 — Decision
 
-- **9.1 Record:** Evidence for backporting includes the local status-
-  preservation change, two reproduced unmatched-release paths, a shared
-  clock consumer, independent review identifying the issue, and the
-  Orange Pi 5 Plus test. The counterarguments are the error-path trigger
-  and the change to how long clocks remain enabled after failure. The
-  field incidence, physical effect, and latency savings are unverified.
-- **9.2 Record:** Assessment against the [local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:8):
+**9.1 Record:** The evidence for backporting is the author’s model-
+specific workaround, an independent report of sensor-discovery failure,
+the existing HP precedent, a clean local build, and a verified command-
+bit change. The evidence against is the unnecessary breadth of the
+module parameter and the misleading changelog. An end-to-end run of the
+final commit on a TP420UA/TM420UA remains unverified.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | One existing enable belongs to
-  the active user. Focused tests confirmed the balance, and the commit
-  carries a board test. |
-  | Fixes a real bug affecting users | PASS | The local driver releases
-  an enable it no longer owns during ordinary recovery from failed re-
-  init. |
-  | Important issue | PASS | An extra release can consume another active
-  consumer’s clock reference. |
-  | Small and contained | PASS | One function, one insertion, two
-  deletions. |
-  | No new feature or API | PASS | Uses the existing internal init
-  helper. |
-  | Can apply to this tree | PASS | Verified with a context adjustment
-  and inspected the resulting local diff. |
+**9.2 Record:**
 
-- **9.3 Record:** No exception is needed. This qualifies as a resource-
-  accounting fix.
-- **9.4 Record:** Backport the two-call replacement while retaining
-  v7.3.6’s surrounding port-switch sequence.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** for the hardware fix | The
+author’s original description agrees with the command writers. The
+patched driver built, and before-and-after tests exercised DMI selection
+and command encoding. Hardware-test limits are stated above. |
+| Fixes a real user bug | **PASS** | The author reports restoring
+VivoBook operation. An owner independently documented failed discovery
+on the TM420UA. |
+| Important issue | **PASS** | Loss of sensor functionality qualifies
+under the local rules’ explicit hardware-quirk provision. |
+| Small and contained | **PASS** | Nine added lines in one existing
+driver. |
+| No new features or APIs | **FAIL** | `intr_disable` is a new user-
+visible boot/module-load parameter. |
+| Applies to this tree | **PASS** | Exact patch passed the index check
+and built against v7.3.6. |
+
+**9.3 Record:** The model-specific DMI entry qualifies for the hardware-
+workaround exception. [Local stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
+
+**9.4 Record:** I recommend the complete candidate for v7.3.6. The
+optional parameter has a documented limitation, but the ASUS workaround
+operates automatically and independently of it.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Checked `HEAD` and the Makefile. A path-limited subject search
-found the upstream object via `v7.4-rc4` after the local `master` search
-returned no match. `git show` confirmed the message and trailers. |
-| 2 | Inspected the candidate diff, both blob IDs, `--numstat`, and the
-parent and local helper bodies. Confirmed one hunk, the reset sequence,
-and the difference in error cleanup. |
-| 3 | Ran narrow blame on both call sites and the init reset. Inspected
-the introduction and companion diffs, path-limited file and author logs,
-and ancestry against release tags and `HEAD`. Confirmed the original
-sequence and the v7.3.6 status change separately. |
-| 4 | `b4 dig` matched the patch ID. The plain, `-a`, and `-w` lookups
-reached their time limits while expanding 488 messages. Direct web
-requests also encountered access errors. `b4 mbox` retrieved the
-34-message v15 thread, and targeted lore searches and raw messages
-supplied the revisions, recipients, reviews, hardware report, and
-stable-list results. |
-| 5 | Semcode was unavailable. `git grep`, `rg`, and source inspection
-established both callers, PHY-core dispatch, DWC3 and DP consumer paths,
-Type-C mode updates, device-tree wiring, and clock-helper usage. |
-| 6 | Checked the exact diff with default and reduced context, then
-inspected the applied result in an isolated copy. The repository driver
-stayed unmodified. |
-| 7 | Read Kconfig, the OF match table, `MAINTAINERS`, and the most
-recent 20 commits scoped to `drivers/phy/rockchip`. |
-| 8 | Compiled and ran the local and adapted driver control functions
-with simulated init and clock operations. Successful re-init and failed
-cold setup balanced in both. Failed active re-init followed by shutdown
-or retry produced one unmatched bulk disable each on `HEAD` and zero
-with the candidate. A separate shared-consumer test ended at zero
-references on `HEAD` and one with the candidate. Checked the real clock
-framework and RK3588 provider for the consequences of a last release. |
-| 9 | Checked the local stable rules against the diff, tests, and
-review. No local kernel build or physical-board failure test was
-performed. The verdict relies on the verified accounting defect. |
+| 1 | Checked the repository root, release, Makefile, and exact commit
+message. Compared the subject and all four trailers with the supplied
+candidate. The matching project directory had no memory index. |
+| 2 | Read `git show --numstat`, both hunks, the callback, all local
+`intr_disable` references, module-parameter declarations, and sysfs
+permission handling. Confirmed +9/−0, command-bit polarity, and `0444`
+behavior. |
+| 3 | Ran line-limited blame, inspected `b300667b33b2b` and
+`c1db0073212ef`, and checked ancestry against release boundaries and
+`HEAD`. Searched path-limited file, subsystem, and author history and
+checked `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms. Read the ten-
+message September mbox and the sixteen-message earlier thread. Direct
+lore requests and some `b4` lookups returned access or server errors.
+The saved threads and archive mirror supplied the discussions. Checked
+the TM420UA report, the separate TP420IA test, and the stable-list
+mirror. The HP Bugzilla page blocked access. The Ubuntu tracker entry
+concerned Zen 6 enablement. |
+| 5 | With no semcode tool available, used `git grep` and source
+inspection to trace DMI matching, PCI probe, deferred initialization,
+HID registration, v2 MMIO writes, power management, teardown, and the
+separate SFH 1.1 path. |
+| 6 | Compared the candidate parent with `HEAD`, searched for equivalent
+fixes, checked the exact patch against the index, and applied it to an
+archived copy. Built `amd_sfh_pcie.o` and `amd_sfh.o` with
+`CONFIG_AMD_SFH_HID=m`. `readelf` confirmed Boolean parameter metadata.
+The checkout’s driver sources remained clean. |
+| 7 | Read the driver Kconfig, maintainer entries, and latest 20 path-
+limited subsystem commits to verify scope and activity. |
+| 8 | Compiled a userspace harness using the baseline and patched DMI
+table, callback, kernel matching logic, and v2 start-command writer with
+simulated MMIO. All six cases passed on each version. The ASUS default
+changed from `1` to `0`. The existing HP case, different product,
+different vendor, and explicit-setting cases behaved as predicted. |
+| 9 | Compared the verified behavior with the checked-out stable rules
+and all six requested criteria. The hardware behavior of the final
+binary on the exact ASUS model, the first failing ASUS release, and the
+number of affected owners remain **unverified**. |
 
 **YES**
 
- drivers/phy/rockchip/phy-rockchip-usbdp.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ drivers/hid/amd-sfh-hid/amd_sfh_pcie.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/drivers/phy/rockchip/phy-rockchip-usbdp.c b/drivers/phy/rockchip/phy-rockchip-usbdp.c
-index 1d6ea291dbfed..c6fc578f13ff0 100644
---- a/drivers/phy/rockchip/phy-rockchip-usbdp.c
-+++ b/drivers/phy/rockchip/phy-rockchip-usbdp.c
-@@ -980,8 +980,7 @@ static int rk_udphy_power_on(struct rk_udphy *udphy, u8 mode)
- 		rk_udphy_u3_port_disable(udphy, true);
- 		udelay(10);
+diff --git a/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c b/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
+index 061a63519d441..ac24811ca3aa3 100644
+--- a/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
++++ b/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
+@@ -41,6 +41,8 @@ module_param_named(sensor_mask, sensor_mask_override, int, 0444);
+ MODULE_PARM_DESC(sensor_mask, "override the detected sensors mask");
  
--		rk_udphy_disable(udphy);
--		ret = rk_udphy_setup(udphy);
-+		ret = rk_udphy_init(udphy);
- 		if (ret)
- 			return ret;
+ static bool intr_disable = true;
++module_param_named(intr_disable, intr_disable, bool, 0444);
++MODULE_PARM_DESC(intr_disable, "override the interrupt disable sensor bit");
+ 
+ static int amd_sfh_wait_response_v2(struct amd_mp2_dev *mp2, u8 sid, u32 sensor_sts)
+ {
+@@ -313,6 +315,13 @@ static const struct dmi_system_id dmi_sfh_table[] = {
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "HP ProBook x360 435 G7"),
+ 		},
+ 	},
++	{
++		.callback = mp2_disable_intr,
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "VivoBook_ASUSLaptop TP420UA_TM420UA"),
++		},
++	},
+ 	{}
+ };
  
 -- 
 2.53.0
