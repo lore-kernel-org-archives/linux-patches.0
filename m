@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868554;
-	b=wZShe6/WNxwLtIShIy7plXbxWIOwacpYIWDfWP471eNiEGFdQosc7fZ/yRdE6j8CgAxA
-	 N6mOfmTaCW6+nUBRqAq/NpHlUrfTAC2uI/AX1OST9qaAJ7vZksEll2cIfxX8ZpB4lkESq
-	 fis5PlF6gTYiwHKygu/KeGmvLIcV9RnomgNOGLASsbJuf+9ezEY4Kr+Mk30Zl3FE/p9OG
-	 GUQcBsXbpkB7PrwTnb10Pl4ckRSN6PpkTqiTEFu9YHT5rOnWcBsIajHOkumYx7ti21Khx
-	 DAlpsigtjzC7D3b2KL4B2bCYjUJj7VrCOkS3WRz5SfGdAInobWDkSMGaasnEq/VN5zQ==
+	t=1797868556;
+	b=bhQdlx9iXeeZutimIfFWCb6vD6znl4h6KqsN1JAqGSdG3mc7h7JDV0LM5qigrPRMcol0
+	 eHK0gY5PUKN+KZPBSbPtpsepulK/90T53OmODGD3TB9zDSkYMedOHwvjk7zSFZ1FDJYLk
+	 H2dTWoLoLZz4nN56tFkNRNdxg/DvgQ7TFbbhxSsuBTrSk8pKL8dZuRF2J9N4kobUJOiBi
+	 NtglCO0QfekpS1HoIlEstEvY8QZIZixTkqaO2Yy1pPVbZn/fASPnds77xlWSF3gdhOrac
+	 dPfRJOnEH5DAgFG7mQU7JaEQKG7SVKwzyafkcunRVBjBsswec1UrhYEil4mpPAmtCUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868554;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868556;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wQbb3gDZeHatARt1RGuahYrncF5M5iai/QQEmXIIpZ8=;
-	b=hbZEO+bffoqBiZGe0WGN3WqufyemY31U48APmiQpO393KhMB5Kdwr3/8HRlU9kKew0+K
-	 XUQvHCS+JaP34flwFzoIdiaBOA16mc8gFHsqpHdDQRoIVLvTqQvUUNGsYcezZcXVdKD/N
-	 hbGP1S7lSHSYOylIRjHkJP+XWxRwNX5sskPOqQ9Kdn6/KDRS9ZO2W1GHWOl6m52QLvto1
-	 3oh/FKsmuWP2qadtEyLUdhoxBNQhs8fTL9f3etD7UAM/KDkoNUQO++ZEZigPuYRNIBUod
-	 afJ3WRWAws/2EFZW+Na3ej7liPSQL0YUrQN6/vGaSuUbWSxYUWLkxNJ2BTRivdp5reA==
+	bh=BWqhDGhoByn3A3E52g3XVeuPdmu2wGZpgBacjJwGwk0=;
+	b=uAuFEK8+SPOBAmnk79aN+z/oF6f2cjJuTsXW0CS87KGnaU7AIGr7Nkmg97ASj7c4IqHa
+	 riHnPHsNzIoLlwKi5PmKjAcFM9oQzx8WqC07SLwHwxh0lo/mIj/Ymrg8fg+f9qhR5Zqtz
+	 hFmYeI4DR9fYlWR5jfUn43aMOvYWh1laXF8hPXLf6OOOICF3tvSMC626vor1f77TdzDo5
+	 kwa+BnRzLeuRqH3cWnGvPWHuX3x5xsY/DKBpNDQZwjjgM5mNgOciRNkGnwyg1BFHql3bp
+	 WfVEPdWEgNSFAZnm2hGi+APhGdQWSeVvt7T7gWybQgI1xwA7/yBSlWM7j3xwwz+OD6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2e3fCWg8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ztoAAQQx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21F03606A31A;
-	Mon, 21 Dec 2026 15:55:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84DBE606A31A;
+	Mon, 21 Dec 2026 15:55:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2e3fCWg8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 707791F000D9;
-	Mon, 21 Dec 2026 15:55:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ztoAAQQx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E57FE1F000D9;
+	Mon, 21 Dec 2026 15:55:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868553;
-	bh=wQbb3gDZeHatARt1RGuahYrncF5M5iai/QQEmXIIpZ8=;
+	s=korg; t=1797868556;
+	bh=BWqhDGhoByn3A3E52g3XVeuPdmu2wGZpgBacjJwGwk0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2e3fCWg8z3aMgaJp5/DdgxFlh2vKbCY/CODomZXKAVcd1STndCnH2nA0eWcNVHv2M
-	 Uyzt5/zLUY3qwTCgqMSaOIGQZ0e8IKG88OXvCdIhdajgh4R7PhJn1ANYXb/dlJgKkV
-	 iAMoDmNbDs2GFV7KVgYDmLmFeQoV4Y8vzrYGb2kE=
+	b=ztoAAQQxL/ggEo2IWAEpE+DQh0pnzKQ8ukGUj05A8512Zd0OkOpCsAwzxkWqBP11T
+	 7NxUk/pWfTac22uZuIBbhMjsMohf48oNGOWZrFtM1YiROviSZcP76fPdwEbrQhk8Cw
+	 8Gq5sKdkc2zj8fYsX4b9wd99WaLS0IZbHF80hjR8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 7.3 044/359] gpiolib: dont let -ENOTSUPP from GPIO drivers leak to user-space
-Date: Mon, 21 Dec 2026 16:49:04 +0100
-Message-ID: <20261221155107.038404308@linuxfoundation.org>
+	Ayush Kumar <ayushkumar2.0ds@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>
+Subject: [PATCH 7.3 045/359] hwmon: (adm1029) fix out-of-bounds read of fan_div in fan_show()
+Date: Mon, 21 Dec 2026 16:49:05 +0100
+Message-ID: <20261221155107.061078762@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -67,114 +67,69 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+From: Ayush Kumar <ayushkumar2.0ds@gmail.com>
 
-commit 3dd6e974f19ac5b5503fb990daca848e2d9320af upstream.
+commit da769950efffad05ea688190a8c9ac920067bb53 upstream.
 
-Several GPIO drivers return the kernel-internal -ENOTSUPP from their
-direction and value callbacks. GPIO core passes it through unchanged and
-it ends up being returned to user-space via the character device or
-sysfs.
+fan1_min and fan2_min are fan_show() attributes with index 2 and 3,
+which fan_show() uses for data->fan[], a 4-entry array, and also for
+data->fan_div[], which has 2 entries and is the last member of
+struct adm1029_data. Every read of fan1_min or fan2_min with a fan
+reading other than 0 or 255 reads past the end of the driver's data:
 
-Convert -ENOTSUPP to -EOPNOTSUPP in the gpiochip_*() callback wrappers.
+  UBSAN: array-index-out-of-bounds in drivers/hwmon/adm1029.c:175:20
+  index 2 is out of range for type 'u8 [2]'
 
+and computes the minimum with whatever follows the struct as its
+divisor.
+
+The minimums use the divisor of their fan: take fan_div[] modulo its
+size.
+
+Found by running the driver against random register contents with
+UBSAN enabled.
+
+Tested with the same change on Linux 6.8 against a simulated chip, with
+and without it: UBSAN stays quiet and both minimums are read back. Not
+tested on hardware.
+
+The patch was written with the help of an AI coding assistant (Claude),
+which also found the bug with a test harness that runs the driver's
+own source against simulated chips.
+
+Fixes: cae2caae7825 ("hwmon: New driver for the Analog Devices ADM1029")
 Cc: stable@vger.kernel.org
-Fixes: af0a33e26c1f ("GPIO: Add driver for 74xx-ICs with MMIO access")
-Fixes: 1736f75d35e4 ("gpio: aspeed: Add banks Y, Z, AA, AB and AC")
-Fixes: 380639c7cc78 ("gpio: add generic single-register fixed-direction GPIO driver")
-Fixes: 856ed97af5cf ("drivers: gpio: Add support for GPIOs over Moxtet bus")
-Fixes: 57e30e00bd5b ("gpio: tps65219: add GPIO support for TPS65219 PMIC")
-Fixes: 6219132cad6c ("gpio: pcie-idio-24: Use -ENOTSUPP consistently")
-Fixes: 8d1e84ab0176 ("gpio: regmap: Use -ENOTSUPP consistently")
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Link: https://patch.msgid.link/20261211-gpio-get-dir-no-warn-v2-1-6da3cbf3896f@oss.qualcomm.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
+Link: https://patch.msgid.link/20261211202751.72157-1-ayushkumar2.0ds@gmail.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpio/gpiolib.c |   24 ++++++++++++++++++------
- 1 file changed, 18 insertions(+), 6 deletions(-)
+ drivers/hwmon/adm1029.c |    6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
---- a/drivers/gpio/gpiolib.c
-+++ b/drivers/gpio/gpiolib.c
-@@ -426,6 +426,15 @@ bool gpiod_is_equal(const struct gpio_de
- }
- EXPORT_SYMBOL_GPL(gpiod_is_equal);
- 
-+/*
-+ * -ENOTSUPP is a kernel-internal error code that must not reach user-space.
-+ * Some drivers return it from their callbacks so convert it to -EOPNOTSUPP.
-+ */
-+static int gpiochip_sanitize_errno(int ret)
-+{
-+	return ret == -ENOTSUPP ? -EOPNOTSUPP : ret;
-+}
-+
- static int gpiochip_get_direction(struct gpio_chip *gc, unsigned int offset)
+--- a/drivers/hwmon/adm1029.c
++++ b/drivers/hwmon/adm1029.c
+@@ -169,17 +169,19 @@ fan_show(struct device *dev, struct devi
  {
- 	int ret;
-@@ -437,7 +446,7 @@ static int gpiochip_get_direction(struct
+ 	struct sensor_device_attribute *attr = to_sensor_dev_attr(devattr);
+ 	struct adm1029_data *data = adm1029_update_device(dev);
++	/* fan1_min and fan2_min (index 2, 3) use the divisor of fan1 and fan2 */
++	int div = attr->index % ARRAY_SIZE(data->fan_div);
+ 	u16 val;
  
- 	ret = gc->get_direction(gc, offset);
- 	if (ret < 0)
--		return ret;
-+		return gpiochip_sanitize_errno(ret);
- 
- 	if (ret != GPIO_LINE_DIRECTION_OUT && ret != GPIO_LINE_DIRECTION_IN)
- 		ret = -EBADE;
-@@ -3002,7 +3011,7 @@ static int gpiochip_direction_input(stru
- 	if (ret > 0)
- 		ret = -EBADE;
- 
--	return ret;
-+	return gpiochip_sanitize_errno(ret);
- }
- 
- static int gpiochip_direction_output(struct gpio_chip *gc, unsigned int offset,
-@@ -3019,7 +3028,7 @@ static int gpiochip_direction_output(str
- 	if (ret > 0)
- 		ret = -EBADE;
- 
--	return ret;
-+	return gpiochip_sanitize_errno(ret);
- }
- 
- /**
-@@ -3110,7 +3119,7 @@ static int gpiochip_set(struct gpio_chip
- 	if (ret > 0)
- 		ret = -EBADE;
- 
--	return ret;
-+	return gpiochip_sanitize_errno(ret);
- }
- 
- static int gpiod_direction_output_raw_commit(struct gpio_desc *desc, int value)
-@@ -3461,6 +3470,9 @@ static int gpiochip_get(struct gpio_chip
- 
- 	/* Make sure this is called after checking for gc->get(). */
- 	ret = gc->get(gc, offset);
-+	if (ret < 0)
-+		return gpiochip_sanitize_errno(ret);
-+
- 	if (ret > 1) {
- 		gpiochip_warn(gc,
- 			"invalid return value from gc->get(): %d, consider fixing the driver\n",
-@@ -3523,7 +3535,7 @@ static int gpio_chip_get_multiple(struct
- 		ret = gc->get_multiple(gc, mask, bits);
- 		if (ret > 0)
- 			return -EBADE;
--		return ret;
-+		return gpiochip_sanitize_errno(ret);
+ 	mutex_lock(&data->update_lock);
+ 	if (data->fan[attr->index] == 0 ||
+-	    (data->fan_div[attr->index] & 0xC0) == 0 ||
++	    (data->fan_div[div] & 0xC0) == 0 ||
+ 	    data->fan[attr->index] == 255) {
+ 		mutex_unlock(&data->update_lock);
+ 		return sprintf(buf, "0\n");
  	}
  
- 	if (gc->get) {
-@@ -3894,7 +3906,7 @@ static int gpiochip_set_multiple(struct
- 		if (ret > 0)
- 			ret = -EBADE;
- 
--		return ret;
-+		return gpiochip_sanitize_errno(ret);
- 	}
- 
- 	/* set outputs if the corresponding mask bit is set */
+-	val = 1880 * 120 / DIV_FROM_REG(data->fan_div[attr->index])
++	val = 1880 * 120 / DIV_FROM_REG(data->fan_div[div])
+ 	    / data->fan[attr->index];
+ 	mutex_unlock(&data->update_lock);
+ 	return sprintf(buf, "%d\n", val);
 
 
