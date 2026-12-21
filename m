@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869302;
-	b=qTWKIvXEzGmDDRoyEkFybNaEnqT5POOIU6Ubd+FVOC6dfIY/jgj9eYtxMHvOsJyRcxOH
-	 cfyczn38gyPhryzDQp5rr1m8J0ijKMJl/q2BOwviBNfLqPabc3Ibfd8dKGfQdm4yDKwYy
-	 4WAjexBEqoPy8nxSxJxaDcg8p/VHPZ2QE0wOI9MvHOALXULIjRsin4Jr+X3v5Yf3Ea9gH
-	 uzk6e5rW2zWh0m9A9ry6t83PazNUYRV0MzGS4c4dIfJYNqg0sQuv5BqtzR69LNUVYMttX
-	 Fe5XgHIgrXD/AoGlPJqoE8NMlCoxUwTelFQxLmC5lZbFnPBGaf6EbQ3TVse7v+ponpA==
+	t=1797869305;
+	b=amMFqPfyo+B3ctJuJTZZL0jkfoXer2L9C9x9nr9KMSG9yhtqR4nZbaD7J976HZn+rlej
+	 qa9yrFKXRjBD3aAUC17oI645mjIuQvcwUZ6kNwTsCc04sZxl2u6V3xT3+qwPsA9F0vjD4
+	 NW4YrpaK/rSh3kdbxP3akjktaeUfw4WAWS+RN29CP05za5pd7EbDtx3ZzFra30D9xoG4Z
+	 eSN0caTugHrx6YYPLoybU2Y3LcuHRWrSWFMNyAHfghXhpC87hFVePLSaEzJvmeM4W+cVK
+	 lMqZtR/uAnWmwBqO8/9Y/d+yWQJgcX9GiGkuylLolzM/JYGGmTxZ8aPefu7oSuOufog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869302;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869305;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Xw9MlTDr8cxMSkvdiqzF1Azbg0if4yzZoY1yQ9267eA=;
-	b=bb3IBGVUs52xhBc+Mem+bMsxOAfSeN87xNjrk5m9eQxKItwI7QACBpVXD9JIhKDPiFzc
-	 NxV4eiB3oCWlQF3hxYbLECMS0aSIF5/oDEVxYIxD0IyGA7XH9M3gMSagbXuun1KSsycqm
-	 hTYCdUA/gMZUjutuAF9H4al3zPlywiyP0yNOBrTLzyZz1jmwDdWR8/7jItaFCs4ufQNMe
-	 5AeWO58y0+n96bShoqa/ujJnO10RZIzb5vHG3efxuKy5i9jWXSuMF7ASOoDc6vHLu/k/O
-	 24QXQU2yChjLAxWw9bQ0pB99W1DTkedtJh8mr8pRLZw5qhNKF94H+llBMQKE2JUKN6Q==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=cFOJ+NUa7VIfw/lptR29M3RqJvt2OWmfOgRDs0OqIPA=;
+	b=fjhRy8btXu41e8T0BYb8nd0HUORuOmUMVpZUAL1AboOUcdECKmjhiAH+v7gjc3nLiSz7
+	 iu7PlMd6MByYGHwVyMXpF7xzq7XQPZkGZct0Yxmq0PVidMd1vxfHjCmk3MjaRyA3JQxYi
+	 9ormP/SDSsqceB69SQR5Xm0Dcd6csjCATIiTGc1zcMqEDrKNisSfLTsq/Cts+Hne2jDc/
+	 1Jxq1To3lQmtqUwOo0fVfPOpNy3THuXK/4NqL0nWE87NL2ZLfYUvl8zB7mZyCrwvWQfwG
+	 +Pe9mDlM/gEqh8sjdT7TsF3qu5HUnc4kso82Qym+iObAes1+4G4DBnwQPcsWavIDyLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IsvZgSen;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hnE2I19L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FE46606A31A;
-	Mon, 21 Dec 2026 16:08:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A3D1606A31A;
+	Mon, 21 Dec 2026 16:08:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IsvZgSen
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E34771F000D9;
-	Mon, 21 Dec 2026 16:08:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hnE2I19L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77FE71F000D9;
+	Mon, 21 Dec 2026 16:08:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869302;
-	bh=Xw9MlTDr8cxMSkvdiqzF1Azbg0if4yzZoY1yQ9267eA=;
+	s=korg; t=1797869305;
+	bh=cFOJ+NUa7VIfw/lptR29M3RqJvt2OWmfOgRDs0OqIPA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IsvZgSen+Q54Yx0rT7BuopDpLin5EJYdwkQr4LoQi+IBgSua3X0E/2lqGVqz++ACd
-	 fIg2L1pZvaj5mm79JSdkK+Ujj2xdLR6IdSkq1FKRjAyeorDSsQ0yddMu+PLlK8HVts
-	 JnkpGHppyjyT8jpuGa+U7ae4k217eSpe4mxq5SDk=
+	b=hnE2I19L4ZgRzlc1x/uWrwgYysmTHl6owiG93u29HP+7NX2cRx0eJoESuP9Ywq1Eg
+	 HmyJd+h8mWKduwEOdXH7BjteT+WiEwxdNvsUAFsqos3p/jvXHXYl8AaFb6UI2aA8ss
+	 xIEc1eQxyKHFhrC71gw/I800s7Km2XttX8YaBmII=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
+	Gabriele Monaco <gmonaco@redhat.com>,
 	Nathan Chancellor <nathan@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 342/359] kbuild: inhibit all Python bytecode writing
-Date: Mon, 21 Dec 2026 16:54:02 +0100
-Message-ID: <20261221155113.964755450@linuxfoundation.org>
+Subject: [PATCH 7.3 343/359] kbuild: fix bash-completion for make on newer versions
+Date: Mon, 21 Dec 2026 16:54:03 +0100
+Message-ID: <20261221155113.987437575@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -62,51 +62,44 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Thomas Weißschuh <linux@weissschuh.net>
+From: Gabriele Monaco <gmonaco@redhat.com>
 
-[ Upstream commit 0af5ee5b900dd8e810bd5898bc3ae51f690d157e ]
+[ Upstream commit 4288bc8b9372c8eda4552ec6b5a9283ceea889ae ]
 
-By default Python will write bytecode of imported modules next to its
-source file. This is undesirable in kbuild in general and specifically
-it modifies the source directory in out of tree builds.
+Newer versions of bash-completion, like the one shipping on Fedora 45,
+moved some core completion scripts, including make's from the completion
+to the completion-core folder. As a result, the make completion script
+breaks on these systems.
 
-Currently the problem is solved on an ad-hoc bases by prefixing a few
-commands with PYTHONDONTWRITEBYTECODE=1. This is a lot of work, ugly
-to look at and still many places are missed.
+Add the $dir/bash-completion/completions-core to the searched dirs.
 
-Solve the problem by exporting the environment variable globally.
-
-Fixes: 48ebe1cbbeb5 ("kbuild: compress the kernel with pigz if available")
-Fixes: a8cccdd95473 ("init: lto: ensure initcall ordering")
-Signed-off-by: Thomas Weißschuh <linux@weissschuh.net>
-Link: https://patch.msgid.link/20261217-kbuild-python-bytecode-v1-1-0649c7388288@weissschuh.net
+Signed-off-by: Gabriele Monaco <gmonaco@redhat.com>
+Fixes: eb47ee018173 ("kbuild: add Kbuild bash completion")
+Link: https://patch.msgid.link/20261216133055.294981-1-gmonaco@redhat.com
 Signed-off-by: Nathan Chancellor <nathan@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- Makefile | 3 +++
- 1 file changed, 3 insertions(+)
+ scripts/bash-completion/make | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/Makefile b/Makefile
-index ffe0993fbed44..f1303888653ef 100644
---- a/Makefile
-+++ b/Makefile
-@@ -645,6 +645,9 @@ export RUSTC_BOOTSTRAP := 1
- # Allows finding `.clippy.toml` in out-of-srctree builds.
- export CLIPPY_CONF_DIR := $(srctree)
+diff --git a/scripts/bash-completion/make b/scripts/bash-completion/make
+index 42e8dcead25a9..0dcc6991a7acc 100644
+--- a/scripts/bash-completion/make
++++ b/scripts/bash-completion/make
+@@ -10,6 +10,7 @@ __kbuild_load_default_make_completion()
  
-+# Don't leave .pyc files in the source tree.
-+export PYTHONDONTWRITEBYTECODE := 1
-+
- export ARCH SRCARCH CONFIG_SHELL BASH HOSTCC KBUILD_HOSTCFLAGS CROSS_COMPILE LD CC HOSTPKG_CONFIG
- export RUSTC RUSTDOC RUSTFMT RUSTC_OR_CLIPPY_QUIET RUSTC_OR_CLIPPY BINDGEN LLVM_LINK
- export HOSTRUSTC KBUILD_HOSTRUSTFLAGS
+ 	for dir in ${XDG_DATA_DIRS:-/usr/local/share:/usr/share}; do
+ 	        dirs+=("$dir"/bash-completion/completions)
++	        dirs+=("$dir"/bash-completion/completions-core)
+ 	done
+ 	IFS=$ifs
+ 
 -- 
 2.53.0
 
