@@ -1,58 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874829;
-	b=W8AMWlJ1xI7I9njSzD9GzQwXK6F17tc0JW6ywjj+JOp1DA4LYqWblMl1oWDrL2XZ3q2j
-	 CjZmKyqE7E+rikqGsU3KEamL7NuzuSfeFW6mVvFi0PvF0af2Sjxx+wzyxIlyczj0bosvZ
-	 ZWMoo1o9D0wmvpj1mUaUE8yMLsKBCRZYN2KIxvOORplVvjfuPThGphhGMQm3KgxPVgDQ8
-	 sbasZtdD7VtKl9Y7maI7BxUUmDDVVfK7gWhJYcTHOGvc04r9QnFYRACPLyqdiidE/xhmu
-	 soLdSuklc4jZ5YxjSG8URoN+cXeleWrt26tzoWtUayBhbah4P1YdW1fayhvFzDNUMzQ==
+	t=1797874831;
+	b=2yoDQ40Ka3ZQZDPuhkPhta6zhORpJ/5enehvgUVFR6JTI1zRWJdhgB+jOrwYsLAYuWi7
+	 J49OCO9Tk+pZ5cp421JT9Y72Xy9tnCvCgt1aMqk2eNll0lX3Kc6hDxmXQi41EOOrzQUwo
+	 ksIUrcGLLuoogtc0YSLUQw5aF7R4UMbXZykcNdI8APoQFe6Kqdz6biG8A9tHyZtxXDePd
+	 uRn7W/woWzGVIGJ+szmVeTao2YR1KvK5QQd1NhgnZBzZUo0UYwu2FvEUOZ/CaTEBb2gxo
+	 yNQUnHoEgQf+cARUsG15zqA6PutHHgqeDAXABXwS9/6jz8OHMffCLQC2McwJUbfHVjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874829;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874831;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=NTQXfbjvIwWbB+Jpajt+M6yHoQYj5xFOE4v3ohAwy1k=;
-	b=3Hu+YWtg1AoZBKKR5t2V/eO8fwTIn+0gE+4OxqkuaEyc5NnFWOOvPqUETgGwpgGAEb24
-	 tQuCXy8hrpQa01fxpdPzynE9w0ix8tn//xDi0JVJAO8lvzV9eVH2nh46lrmqlnsppgUPp
-	 nbrzdOjXq7LUt6mQF4QEPzsrX+uUk2862zm5FVKqhhvJmfD06VSGy0iapkT5NQ0n4H1Db
-	 bGo9TAlmYNRI/MJIPuGe7K8LOkksbSpMRIqB8j+Ynh0xPBnvpleJhO4dx93dN8uz31rlu
-	 miNiJGd+u9DiS7ZaN0qEosSTXwhVgUzi6F8x56wR3ncwHXriJcIowVEitz6shtvhfXA==
+	bh=1obtnU8ussIOfFTzPmsa7nX++AJXjofBKIkDBpoMsD0=;
+	b=t8l9uQnIm5IAvxkemO1Zy/SiL3dolIXJ1QGQOKKnoNGqePCHjTHBbGJbMNWrNf9FnSgF
+	 eSYCOSbgfv4RSBAkosImfiMyUFpxvCXArmLRzxS2RPhqILHxIAUWL/+CIQtZZ8kIErVG9
+	 ZCtANucM29WTlv6Qc/3K/7o5KJtcevfJCdw0GTyiJyMIJ9mdsMBSvQEMTMc9t/nTVbzIw
+	 rVV76+bTGFDlb0azaRM98A3Kj3qvdyeh52ZyDY+vUHGz3yyISLq72nYtUhL8xtD2u34tr
+	 ZKi5NpHE4WyJWybBEOrLBJq8qoVaPdkEj9w3b8nmTlqwBalntq7L9mFyWzMvPsWDOyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PQLM9l0g;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aRpxRqc+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A7E5608427D;
-	Mon, 21 Dec 2026 17:40:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18A0960726CD;
+	Mon, 21 Dec 2026 17:40:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PQLM9l0g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26E621F000DD;
-	Mon, 21 Dec 2026 17:40:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aRpxRqc+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 888631F000DA;
+	Mon, 21 Dec 2026 17:40:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874829;
-	bh=NTQXfbjvIwWbB+Jpajt+M6yHoQYj5xFOE4v3ohAwy1k=;
+	s=k20260515; t=1797874831;
+	bh=1obtnU8ussIOfFTzPmsa7nX++AJXjofBKIkDBpoMsD0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PQLM9l0gl/Bx7Rcam1p4K60MSW3Fv8EdcpuJgmM4jQBPtuQafYx6S/wh3ZgUwsteS
-	 /ZBckT3sYZe9Iq3zAUzGMQiLH6Q16Ba65JEb6lc6p6xHHVtSuur+MCNqAHSqEW9JoT
-	 Kk0oMZ6djaOo3aFi44ZVV7ReT98TiNz610Y7B0BBUAuny7ieuvpUATdrdOZCahr3c3
-	 9WHyDTmMW7DT3pPflqkREsI3Y3IUfRjGjQ1yvHoHGE9YnZfOsBxZm0BQFOZPwIjyuB
-	 5/kxQbVkf1uGQ3q2XXcr12MqYNBPLjxxN33XVxk8gOO5POyh2uv4Mj7GwnHl1eQ3oa
-	 dORfR6UVgkT8g==
+	b=aRpxRqc+gpUs0F1mZPrxJYw7ZsmtQeXSS960YNAkrNL88MHL1uTSrrKt77cFNu5hc
+	 1/sYiiVasMdbPFR+1apvUqGd5Y+rkgnbyPTTCFKCI1iDthA7bW420Ug40Ir4M5EFvF
+	 W5hoG8boEHRARwBsTDwVvSm8/qGK7rXmtEt67u8hi9lZINaDauPxgHl0IV8QrPyc5F
+	 0SX9XEI3KDXn34xqkR7uPqEY1goIkux32Y8cIKgBDr5yIK70z2z6XuXkfdZ90hDqDL
+	 1CHhctPjYGUOpCRLjqyjTVbTi6GyLPX2Oac/RiZac7NAayW9xakTMLIJdv4L5Nma2z
+	 4n+huYbRXPfZw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Rosen Penev <rosenp@gmail.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Ulf Hansson <ulfh@kernel.org>,
+Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>,
-	ulf.hansson@linaro.org,
-	linux-mmc@vger.kernel.org,
+	kadlec@netfilter.org,
+	fw@strlen.de,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] mmc: sdhci-pxav3: disable clock inversion for SD HS cards
-Date: Mon, 21 Dec 2026 12:03:19 -0500
-Message-ID: <20261221171316.1184659-884-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] netfilter: conncount: use GFP_KERNEL_ACCOUNT
+Date: Mon, 21 Dec 2026 12:03:20 -0500
+Message-ID: <20261221171316.1184659-885-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,314 +76,304 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Pablo Neira Ayuso <pablo@netfilter.org>
 
-[ Upstream commit e2ecc51b2756efb5b6ef46e52281e5b89a632f1b ]
+[ Upstream commit 0e28586ee444ae85513c09a7a211483c540df9f5 ]
 
-The SDIO3 Configuration register branch of pxav3_set_uhs_signaling()
-only clears the clock-inversion and feedback-clock bits for
-MMC_TIMING_MMC_HS.  As a result, MMC_TIMING_SD_HS (ordinary SD High
-Speed) falls through to the default case, which sets SDIO3_CONF_CLK_INV
-and leaves the feedback clock cleared.
+GFP_KERNEL_ACCOUNT is preferred these days for memcg, replace
+GFP_KERNEL by GFP_KERNEL_ACCOUNT.
 
-According to erratum FE-2946959, clock inversion is only needed for
-slow frequencies when the card hold-time requirement is high and is not
-required nor desirable for high-speed modes.  SD High Speed runs at 50
-MHz, so the same timing argument that applies to MMC High Speed holds.
-Treat MMC_TIMING_SD_HS the same as MMC_TIMING_MMC_HS and clear the
-clock-inversion and feedback-clock bits for both.
+Allocate the internal nf_conncount datastructure via
+GFP_KERNEL_ACCOUNT.
 
-Assisted-by: opencode:big-pickle
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Acked-by: Adrian Hunter <adrian.hunter@intel.com>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `e2ecc51b2756e` to the checked-out v7.3.6 tree.** On Armada
-38x, this tree enables clock inversion when a card switches to ordinary
-SD High Speed. The patch corrects that register setting with a one-
-condition change. It applies cleanly, the patched driver object builds,
-and 8,704 before-and-after software comparisons found exactly the
-intended behavior change. Physical-card testing and the frequency of
-field failures remain unverified.
+**Backport `0e28586ee444` to the checked-out v7.3.6 tree.** Each xtables
+`connlimit` match allocates a private connection-counting table that
+lives until the match is destroyed. Open vSwitch also allocates one
+during network-namespace setup. On this tree, those allocations omit the
+memory-cgroup charge. In the x86-64 configuration I built, each request
+was **4,184 bytes**. The patch applies cleanly, and the only change in
+the compiled initializer is the accounting flag. [Allocation
+site](/home/sasha/linux-cve/net/netfilter/nf_conncount.c:695) · [Kernel
+allocation guidance](/home/sasha/linux-cve/Documentation/core-
+api/memory-allocation.rst:53)
 
-### Phase 1 — Commit message
+## Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `mmc: sdhci-pxav3`. Action `disable`. The
-intent is to disable clock inversion for SD High Speed. |
-| 1.2 Tags | `Assisted-by: opencode:big-pickle` · `Signed-off-by: Rosen
-Penev <rosenp@gmail.com>` · `Acked-by: Adrian Hunter
-<adrian.hunter@intel.com>` · `Signed-off-by: Ulf Hansson
-<ulfh@kernel.org>`. These are all four trailers. |
-| 1.3 Body | The author explains that erratum FE-2946959 calls for
-inversion at slow frequencies when the card needs additional hold time.
-SD High Speed falls into the driver's default inversion branch despite
-its nominal 50 MHz rate. The message identifies the incorrect register
-value. It gives no affected kernel version, failing card, error log, or
-reproducer. [Original submission](https://lore.kernel.org/linux-
-mmc/20260901003816.48460-1-rosenp@gmail.com/) |
-| 1.4 Hidden fix | This is an explicit hardware-timing correction. The
-subject names the setting, and the body identifies the mode the existing
-condition missed. |
+- **1.1 Record:** The subsystem is `netfilter: conncount`. The action is
+  “use `GFP_KERNEL_ACCOUNT`” for the internal conncount allocation.
+- **1.2 Record:** The sole trailer is `Signed-off-by: Pablo Neira Ayuso
+  <pablo@netfilter.org>`. The commit identifies no reporter, tester,
+  independent reviewer, `Fixes:` target, link, or stable nomination.
+- **1.3 Record:** The author describes the allocation flag and gives
+  memcg accounting as the reason. The message supplies no incident,
+  crash, reproducer, or affected version. [Posted
+  patch](https://lists.openwall.net/netdev/2026/09/11/149)
+- **1.4 Record:** The understated wording covers a correctness fix. The
+  local allocator defaults to `GFP_KERNEL`, while the kernel’s
+  allocation guide calls for charging untrusted userspace-triggered
+  allocations. The xtables caller makes the omission concrete. [Default
+  allocation flag](/home/sasha/linux-cve/include/linux/gfp.h:18) ·
+  [xtables caller](/home/sasha/linux-
+  cve/net/netfilter/xt_connlimit.c:98)
 
-### Phase 2 — Diff
+## Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, one function, one hunk, **2 insertions and 1
-deletion** in `pxav3_set_uhs_signaling()`. [Local driver](
-/home/sasha/linux-cve/drivers/mmc/host/sdhci-pxav3.c:280) |
-| 2.2 Before and after | With `sdio3_conf_reg` mapped and `uhs ==
-MMC_TIMING_SD_HS`, the old code writes clock inversion **1** and
-feedback clock **0**. The patch writes **0** and **0**. It adds SD High
-Speed to the existing MMC High Speed branch during normal timing
-configuration. |
-| 2.3 Mechanism | A missing timing-mode comparison selects the wrong
-clock polarity. Only bit 0 changes in the resulting register byte. Bit
-2, the feedback-clock bit, was already cleared for SD High Speed. |
-| 2.4 Quality | The patch reuses the existing masks and register access
-sequence. The comparison test confirmed identical results for every
-other defined timing mode and for hosts without the register. Residual
-risk is the electrical behavior of real cards and boards. |
+- **2.1 Record:** One file, `net/netfilter/nf_conncount.c`, one
+  insertion and one deletion. The single hunk modifies
+  `nf_conncount_init()`.
+- **2.2 Record:** After validating the key length, the initializer
+  previously called `kvzalloc_obj(*data)`. It now passes
+  `GFP_KERNEL_ACCOUNT`. Allocation failure still returns
+  `ERR_PTR(-ENOMEM)`. Successful allocation proceeds to the same root
+  and work-item initialization. [Initializer](/home/sasha/linux-
+  cve/net/netfilter/nf_conncount.c:685)
+- **2.3 Record:** The defect is missing kernel-memory accounting.
+  `GFP_KERNEL_ACCOUNT` adds `__GFP_ACCOUNT` to `GFP_KERNEL`, charging
+  the allocation to the active cgroup context when accounting is
+  enabled. `kvzalloc` supplies zeroing in both cases. [GFP
+  definition](/home/sasha/linux-cve/include/linux/gfp_types.h:372) ·
+  [Zeroing allocation](/home/sasha/linux-cve/include/linux/slab.h:1359)
+- **2.4 Record:** The change is surgical. Its behavioral consequence is
+  that a cgroup’s memory limit can now affect this setup allocation.
+  Both direct callers handle allocation failure. The compiled
+  initializer has identical control flow before and after the patch.
+  [xtables error handling](/home/sasha/linux-
+  cve/net/netfilter/xt_connlimit.c:98) · [Open vSwitch error
+  handling](/home/sasha/linux-cve/net/openvswitch/conntrack.c:1621)
 
-### Phase 3 — Git history
+## Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `1140011ee9d9` introduced the default that enables
-inversion, first in mainline **v4.0**. `fa7964147da5`, first in mainline
-**v4.3**, corrected MMC High Speed alone. Both are ancestors of local
-`HEAD`. [Original workaround](https://git.kernel.org/linus/1140011ee9d9c
-a34a2d3e4950c2e6c388188c5e6) · [MMC High Speed correction](https://git.k
-ernel.org/linus/fa7964147da57b2d40c2db2b6ed98fb7dc934bff) |
-| 3.2 `Fixes:` target | The candidate has no `Fixes:` trailer. Reading
-the two blamed commits established the origin independently. The MMC
-correction specifically documents the risk of a high-speed timing
-violation. |
-| 3.3 File history | Recent local changes include PM macro conversion
-(`4129dbbb53d7`) and pinctrl support (`9674f9e325e4`). An earlier fix,
-`0ca33b4ad9cf`, corrected SDR50/DDR50 capability discovery. The SD High
-Speed comparison is independent of those changes. |
-| 3.4 Author | Rosen Penev has other MMC contributions, including an
-`mtk-sd` clock-handling fix. `MAINTAINERS` lists Adrian Hunter for SDHCI
-and Ulf Hansson for MMC. Hunter acknowledged this patch and Hansson
-committed it. |
-| 3.5 Prerequisites | The local driver already has both register masks,
-the register mapping, and the MMC High Speed branch. The timing constant
-also exists. No prerequisite backport is needed. |
+- **3.1 Record:** Blame attributes the current `kvzalloc_obj` line to
+  `eae341ecfc24`, first present in v7.2-rc1. The accounting omission is
+  older. `625c556118f3` introduced the shared backend with
+  `kmalloc(sizeof(*data), GFP_KERNEL)` in the v4.16 cycle. Its diff also
+  shows that the predecessor in `xt_connlimit` used `GFP_KERNEL`. Both
+  commits are ancestors of local `HEAD`.
+- **3.2 Record:** There is no `Fixes:` target. I verified the backend’s
+  origin from blame, the introducing diff, and release ancestry.
+- **3.3 Record:** Recent file history includes per-instance locks,
+  sequence counters, garbage collection, and tuple-comparison fixes. The
+  candidate belongs to a wider accounting series. Its one hunk applies
+  independently.
+- **3.4 Record:** Pablo Neira Ayuso is a listed Netfilter maintainer.
+  His adjacent commits changed allocation flags in x_tables, nfnetlink,
+  nf_tables, synproxy, sysctl, and NAT. [Maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:18837) · [Series cover
+  letter](https://lists.openwall.net/netdev/2026/09/11/154)
+- **3.5 Record:** No prerequisite is missing. The local tree has the
+  allocation helper, its explicit-flags form, and the flag itself. The
+  isolated build used this patch alone.
 
-### Phase 4 — Mailing list and external evidence
+## Phase 4 — Mailing lists
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID and
-found one standalone v1. The three-message thread contains Rosen Penev's
-submission, Adrian Hunter's acknowledgment, and Ulf Hansson's acceptance
-for his next tree. Neither reply raised an objection, requested changes,
-or nominated it for stable. [Review
-thread](https://lore.kernel.org/linux-
-mmc/20260901003816.48460-1-rosenp@gmail.com/T/#u) |
-| 4.2 Recipients | `b4 dig -w` identified `linux-mmc`, `linux-kernel`,
-Hunter, Hansson, and Penev. Both responsible maintainers were included.
-[Original submission headers](https://lists.openwall.net/linux-
-kernel/2026/09/01/109) |
-| 4.3 Bug report | There is no `Reported-by:` or `Link:` trailer.
-Searches for the erratum and SD High Speed found the patch discussion. I
-found no separate SD-card failure report, affected-user count, or
-hardware test result. |
-| 4.4 Series | The author separately submitted a PXAv3 managed-clock
-enablement change. It has a different message ID and subject. The
-candidate was submitted on its own and applies on its own. [Separate
-clock-management submission](https://lore.kernel.org/linux-
-mmc/20260901004243.50052-1-rosenp@gmail.com/) |
-| 4.5 Stable discussion | Stable-archive searches for the candidate
-subject and for the erratum in 2026 returned no matches. A control
-search found the historical MMC-only discussion. I found no stable-
-specific objection to the SD correction. |
+- **4.1 Record:** `b4 dig` matched the patch by patch ID. The recovered
+  submissions were v1 **10/10** on August 21, v2 **7/8** on September 3,
+  and v3 **7/8** on September 7. All three contain the same conncount
+  change. The September 11 net-next posting also matches. I found no
+  conncount-specific objection, requested change, or independent test in
+  the recovered messages. [Original v3
+  submission](https://lore.kernel.org/netfilter-
+  devel/20260907185552.1422008-7-pablo@netfilter.org/) · [Net-next
+  posting](https://lists.openwall.net/netdev/2026/09/11/149)
+- **4.2 Record:** `b4 dig -w` identified Pablo and `netfilter-
+  devel@vger.kernel.org`. The net-next posting also copied `netdev` and
+  Netfilter maintainer Florian Westphal. The recipient lists establish
+  who received it. I found no independent review endorsement. [Posting
+  headers](https://lists.openwall.net/netdev/2026/09/11/149)
+- **4.3 Record:** There is no linked bug or reporter to follow. I could
+  not verify a production incident or a count of affected users.
+- **4.4 Record:** The cover letter describes a group of Netfilter memcg-
+  accounting changes. The other patches edit separate allocation sites.
+  [Cover letter](https://lists.openwall.net/netdev/2026/09/11/154)
+- **4.5 Record:** I could not verify a stable-specific nomination or
+  objection. The direct stable archive search returned HTTP 403, the
+  alternate b4 query returned 404, and the indexed search produced no
+  relevant stable discussion.
 
-### Phase 5 — Code semantics and reachability
+## Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Function | `pxav3_set_uhs_signaling()` is the only modified
-function. |
-| 5.2 Caller | `pxav3_sdhci_ops.set_uhs_signaling` registers the
-callback. `sdhci_set_ios()` invokes it with `ios->timing` in its SDHCI
-v3-or-later branch. [SDHCI dispatch]( /home/sasha/linux-
-cve/drivers/mmc/host/sdhci.c:2493) |
-| 5.3 Callees | `readb()` and `writeb()` access the optional SDIO3
-configuration byte. `sdhci_readw()` and `sdhci_writew()` access
-`SDHCI_HOST_CONTROL2`. The patch changes only the value calculated for
-the former register. |
-| 5.4 Reachability | Card-detection work runs `mmc_rescan()` →
-`mmc_rescan_try_freq()` → `mmc_attach_sd()` → `mmc_sd_init_card()`. A
-successful `mmc_sd_switch_hs()` selects `MMC_TIMING_SD_HS` via
-`mmc_set_timing()` → `mmc_set_ios()` → `sdhci_set_ios()` → the PXAv3
-callback. SDIO High Speed initialization also uses this timing value.
-[SD initialization]( /home/sasha/linux-cve/drivers/mmc/core/sd.c:1525) ·
-[SDIO initialization]( /home/sasha/linux-
-cve/drivers/mmc/core/sdio.c:876) |
-| 5.5 Similar patterns | Generic SDHCI code already groups SD and MMC
-High Speed when setting `SDHCI_CTRL_HISPD`. The two Armada-specific
-register masks occur only in this host driver. [Generic high-speed
-handling]( /home/sasha/linux-cve/drivers/mmc/host/sdhci.c:2436) |
+- **5.1 Record:** `nf_conncount_init()` is the only modified function.
+- **5.2 Record:** A tree-wide C call-site search found two direct
+  callers. `connlimit_mt_check()` allocates state per xtables match.
+  `ovs_ct_limit_init()` allocates state per network namespace when Open
+  vSwitch conntrack and conncount support are active.
+  [xtables](/home/sasha/linux-cve/net/netfilter/xt_connlimit.c:78) ·
+  [Open vSwitch](/home/sasha/linux-cve/net/openvswitch/conntrack.c:1600)
+- **5.3 Record:** The initializer allocates the object, initializes 256
+  roots, obtains a hash seed, and initializes GC work.
+  `nf_conncount_destroy()` disables the work, destroys the trees, and
+  calls `kvfree(data)`. The omitted charge therefore lasts for the
+  object’s lifetime. [Object layout](/home/sasha/linux-
+  cve/net/netfilter/nf_conncount.c:35) ·
+  [Destruction](/home/sasha/linux-cve/net/netfilter/nf_conncount.c:736)
+- **5.4 Record:** IPv4 and IPv6 table replacement validate each match
+  through `xt_check_match()`, which invokes its `checkentry` callback.
+  The Open vSwitch per-net callback calls `ovs_ct_init()`, then
+  `ovs_ct_limit_init()`. Both are setup paths. Packet processing uses
+  the previously allocated state. [xtables dispatch](/home/sasha/linux-
+  cve/net/netfilter/x_tables.c:563) · [Open vSwitch per-net
+  setup](/home/sasha/linux-cve/net/openvswitch/datapath.c:2711)
+- **5.5 Record:** The enclosing xtables table allocation already uses
+  `GFP_KERNEL_ACCOUNT`. Native nftables connlimit also charges its
+  separately allocated list during initialization. The candidate covers
+  the shared backend object only. Packet-path tuple and tree-node
+  allocations are separate sites. [xtables table](/home/sasha/linux-
+  cve/net/netfilter/x_tables.c:1278) · [Native nftables
+  list](/home/sasha/linux-cve/net/netfilter/nft_connlimit.c:74) ·
+  [Packet-path allocations](/home/sasha/linux-
+  cve/net/netfilter/nf_conncount.c:465)
 
-### Phase 6 — Applicability to this checkout
+## Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The local condition at line 287 matches only
-`MMC_TIMING_MMC_HS`, so SD High Speed still takes the inversion branch.
-[Local condition](/home/sasha/linux-cve/drivers/mmc/host/sdhci-
-pxav3.c:287) |
-| 6.2 Backport difficulty | **Clean apply.** The local driver blob and
-the upstream patch's parent blob are identical (`d082c4e21aa9`). `git
-apply --check --index` succeeded. No adjustments are needed. |
-| 6.3 Existing fixes | The local tree contains the earlier MMC-only
-correction. Inspection of the current code and file history found no
-equivalent correction for SD High Speed. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138`. The uncharged allocation is present at line 695.
+  [Local source](/home/sasha/linux-cve/net/netfilter/nf_conncount.c:695)
+- **6.2 Record:** The working file, `HEAD` blob, and candidate parent
+  blob all matched `4292c3d9addde`. `git apply --check --index` passed.
+  Applying the candidate in an isolated copy produced the expected
+  `eca7a8d330ce6` blob. No adjustment is required.
+- **6.3 Record:** I found no equivalent local fix. The file-history
+  search’s “accounting” hit, `35d8deb80c30`, concerns counting network
+  connections. The allocation itself still uses the default flags.
 
-### Phase 7 — Subsystem context
+## Phase 7 — Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** by scope. This is a platform-specific
-MMC host-driver quirk. The driver maps `conf-sdio3` in the Armada 38x
-setup path for `marvell,armada-380-sdhci`. [Resource
-mapping](/home/sasha/linux-cve/drivers/mmc/host/sdhci-pxav3.c:135) |
-| 7.2 Activity | The last 20 local MMC host commits include active
-driver fixes in 2026. The most recent local PXAv3 file changes date to
-2025, and blame dates the affected logic to 2015. |
+- **7.1 Record:** **IMPORTANT.** This is Netfilter connection-counting
+  infrastructure shared with Open vSwitch. The affected population is
+  limited to configurations and operations that instantiate this object.
+  [Netfilter build selection](/home/sasha/linux-
+  cve/net/netfilter/Makefile:81) · [Open vSwitch configuration
+  guard](/home/sasha/linux-cve/net/openvswitch/conntrack.c:2045)
+- **7.2 Record:** The local 20-commit Netfilter history shows active
+  maintenance across conntrack, flowtables, nftables, and IPVS. The
+  file-specific history independently establishes that this allocation
+  policy predates the recent work.
 
-### Phase 8 — Impact and risk
+## Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Armada 38x systems using `CONFIG_MMC_SDHCI_PXAV3`, a
-mapped `conf-sdio3` resource, and a card operating in
-`MMC_TIMING_SD_HS`. The local Armada 38x device tree defines the
-resource, and the ClearFog board description enables the slot.
-[Controller resource](/home/sasha/linux-
-cve/arch/arm/boot/dts/marvell/armada-38x.dtsi:622) · [ClearFog
-slot](/home/sasha/linux-
-cve/arch/arm/boot/dts/marvell/armada-388-clearfog.dtsi:43) |
-| 8.2 Trigger | Selecting SD High Speed during ordinary card
-initialization deterministically reaches the affected setting on a
-qualifying host. The default SD High Speed maximum is 50 MHz, subject to
-host limits. Physical insertion can initiate detection without a
-privileged userspace operation. A software-only unprivileged trigger was
-not established. |
-| 8.3 Severity | **MEDIUM.** The verified failure is incorrect clock
-polarity during normal high-speed operation. The historical Marvell-
-authored fix explains the timing concern. An SD-card I/O failure, data
-corruption, or system crash was not demonstrated in the evidence
-reviewed. |
-| 8.4 Trade-off | **Moderate benefit on affected hardware, low
-regression risk.** The benefit is correcting the timing configuration
-every time this mode is selected. The limited register change, existing
-MMC precedent, and unchanged results for the other modes favor
-backporting. |
+- **8.1 Record:** The users who benefit are those relying on kernel-
+  memory accounting for cgroups whose tasks configure xtables connlimit
+  matches or initialize the affected Open vSwitch namespace state.
+- **8.2 Record:** The charge is omitted on each qualifying
+  initialization, without a race or traffic prerequisite. Legacy rule
+  configuration requires `CAP_NET_ADMIN` in the relevant user namespace.
+  Network-namespace creation has its own namespace-relative capability
+  check. A host-unprivileged process can consequently reach the relevant
+  setup where namespace policy grants those capabilities. Deployment
+  frequency is unverified. [IPv4 capability check](/home/sasha/linux-
+  cve/net/ipv4/netfilter/ip_tables.c:1618) · [IPv6 capability
+  check](/home/sasha/linux-cve/net/ipv6/netfilter/ip6_tables.c:1632) ·
+  [Namespace capability check](/home/sasha/linux-
+  cve/kernel/nsproxy.c:221)
+- **8.3 Record:** **MEDIUM.** The verified failure is under-accounting
+  of resident kernel memory against the active cgroup’s budget. The
+  x86-64 build requested 4,184 bytes per object, so the omission grows
+  with the number of live objects. I found no evidence of a crash, host
+  OOM, or data corruption attributable to this site. [Memory-controller
+  limit semantics](/home/sasha/linux-cve/Documentation/admin-
+  guide/cgroup-v2.rst:1403)
+- **8.4 Record:** **Moderate benefit, low regression risk.** The patch
+  restores enforcement for a repeatable allocation with a lifetime
+  controlled by configuration. The main compatibility consequence is
+  that setup under a tight memory limit can encounter allocation
+  failure. Both callers already propagate the error and unwind their
+  preceding setup.
 
-### Phase 9 — Stable rules and decision
+## Phase 9 — Stable decision
 
-**9.1 Record:** Evidence for backporting includes the reachable local
-defect, the documented high-speed timing rationale, the SDHCI
-maintainer's acknowledgment, the exact source match, and the software
-test. The principal limitation is the lack of a reported physical-card
-test. The original vendor erratum text, failure frequency, and specific
-affected card models remain unverified.
+- **9.1 Record:** The case for backporting rests on a verified
+  accounting omission, two reachable callers, existing error handling,
+  an exact source match, and a successful build. The limiting evidence
+  is the absence of a verified field incident or live memcg test. The
+  resource-accounting defect is directly visible in the code and
+  compiled allocator arguments.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:10)
 
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
+| Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | The branch implements the stated
-register setting. The patched object compiled and the callback
-comparison passed. Testing covered software behavior only. |
-| Fixes a real bug | PASS | Normal SD High Speed negotiation selects the
-incorrect inversion setting in this checkout. |
-| Important issue | PASS | The local stable rules explicitly include
-hardware quirks. Correct clock polarity on an active storage interface
-qualifies. |
-| Small and contained | PASS | One condition in one driver function,
-+2/−1. |
-| No new features or APIs | PASS | The change uses an existing timing
-mode and register operation. |
-| Applies to the local tree | PASS | Identical preimage and successful
-indexed apply check. |
+| Obviously correct and tested | PASS | Both versions compiled.
+Disassembly and compile-time assertions verified the exact allocator
+flag change. Testing was at object-code level. |
+| Fixes a real user-affecting bug | PASS | A persistent allocation made
+on behalf of a cgroup omits its charge. |
+| Important issue | PASS | The omission weakens enforcement of a
+configured memory limit and accumulates across live instances. |
+| Small and contained | PASS | One allocation argument in one function.
+|
+| No new feature or API | PASS | Uses existing allocator and memcg
+behavior. |
+| Applies to this tree | PASS | Exact preimage, successful apply check,
+and successful patched-object build. |
 
-**9.3 Record:** The applicable exception is a **hardware erratum
-workaround**. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15)
+- **9.3 Record:** No exception category applies. This qualifies as a
+  resource-accounting correction.
+- **9.4 Record:** Backport the individual commit to v7.3.6. Its benefit
+  is independent of the other Netfilter accounting patches.
 
-**9.4 Record:** Include the candidate in the checked-out tree. The
-verified register correction and narrow scope justify the backport
-without relying on a claim of observed data loss.
+## Verification
 
-### Verification
-
-- **Phase 1:** Located the candidate with a file-limited `git log` on
-  `origin/master`. `git show` confirmed the subject, author, body, and
-  four trailers.
-- **Phase 2:** Compared the upstream diff with the local function and
-  mask definitions. Bit 0 controls inversion and bit 2 controls
-  feedback. The hunk changes one comparison.
-- **Phase 3:** Ran line-limited `git blame`, read the originating and
-  MMC-only commits, and checked release boundaries and local ancestry
-  with `git merge-base --is-ancestor`. Path-limited file, subject, and
-  author histories identified the related changes. Checked maintainer
-  roles in `MAINTAINERS`.
-- **Phase 4:** Ran `b4 dig -c e2ecc51b2756e`, `-a`, `-w`, and `-m`, and
-  read all three archived messages. Direct archive GETs failed, but
-  public-inbox POST searches returned the MMC thread and author results.
-  Stable queries returned no matches, and the historical MMC control
-  query succeeded. The public functional specification search did not
-  verify the original erratum text.
-- **Phase 5:** Semcode was unavailable. Used `git grep`, `rg`, and
-  source inspection to verify callback registration, SDHCI dispatch, SD
-  and SDIO timing selection, delayed rescan work, register accessors,
-  and sibling high-speed handling.
-- **Phase 6:** Checked `git describe HEAD`, Makefile version fields,
-  generated release, driver blob hashes, recent file history, and `git
-  apply --check --index`. The working driver file remained clean.
-- **Phase 7:** Read the Kconfig entry, Armada probe and mapping code,
-  device trees, and the last 20 local MMC host changes.
-- **Phase 8:** Traced the mode switch and clock limits. Compiled the
-  original and patched callback bodies with mocked register access, then
-  compared **17 timing modes × 256 starting register bytes × 2 mapping
-  states**. All 8,704 comparisons passed. Exactly the 256 mapped SD High
-  Speed cases changed, each by the inversion bit alone.
-- **Phase 9:** Built the complete patched driver object with the
-  checkout's v7.3.6 x86-64 Kbuild configuration, verified its source
-  hash against the candidate, confirmed mainline ancestry, and checked
-  the local stable rules. Armada electrical behavior and field failure
-  rates remain unverified.
+| Phase | Actions and results |
+|---|---|
+| 1 | Matched the subject with a path-limited Git search. `git show -s
+--format=fuller` verified the author, body, and sole trailer. |
+| 2 | Compared the supplied blobs and checked `git show --numstat`. Read
+the local initializer, `default_gfp`, `kvzalloc_obj`, `kvzalloc`, and
+`GFP_KERNEL_ACCOUNT`. Together they establish the one-line scope,
+retained zeroing, and added charge. |
+| 3 | Ran line-limited blame, inspected both historical diffs, and
+checked ancestry against `HEAD` and release boundaries. Path-limited
+file, function, and author histories established the related changes.
+`MAINTAINERS` confirmed the author’s role. |
+| 4 | Ran `b4 dig` by hash and with `-a`, `-w`, and `-m`. The initial
+lookup encountered HTTP 503. The retry recovered a patch-ID match.
+Compared the three archived hunks, v3 mailbox, net-next posting, and
+cover letter. The direct stable-list check remained inconclusive. |
+| 5 | Semcode was unavailable. Used `git grep` and source inspection for
+both callers, callback registration, permission checks, allocation and
+destruction, sibling allocations, and the separate packet path. |
+| 6 | Checked `git describe`, `HEAD`, Makefile version, working-file
+hash, both commit blobs, the index-aware apply check, and local file
+history. All source-applicability checks passed. |
+| 7 | Checked Kconfig, Makefile selections, Open vSwitch guards, and the
+20 most recent path-limited Netfilter commits. |
+| 8 | Read the slab and page charging paths and cgroup documentation.
+Built baseline and patched `nf_conncount.o` in an isolated x86-64 copy
+with `CONFIG_MEMCG=y` and `CONFIG_NETFILTER_CONNCOUNT=y`. Initial
+partial-checkout builds lacked build-support headers. After restoring
+them, both builds passed. `objdump` showed a 4,184-byte request and a
+single changed immediate, `0xdc0` to `0x400dc0`. Compile-time assertions
+verified that the difference is exactly `__GFP_ACCOUNT`. |
+| 9 | Compared the findings with the checked-out stable rules. Live
+memcg behavior, deployment frequency, a production incident, and a
+stable-list endorsement remain unverified. None is assumed in the
+decision. |
 
 **YES**
 
- drivers/mmc/host/sdhci-pxav3.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ net/netfilter/nf_conncount.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/mmc/host/sdhci-pxav3.c b/drivers/mmc/host/sdhci-pxav3.c
-index d082c4e21aa9e..181b4989c74d6 100644
---- a/drivers/mmc/host/sdhci-pxav3.c
-+++ b/drivers/mmc/host/sdhci-pxav3.c
-@@ -284,7 +284,8 @@ static void pxav3_set_uhs_signaling(struct sdhci_host *host, unsigned int uhs)
- 		    uhs == MMC_TIMING_UHS_DDR50) {
- 			reg_val &= ~SDIO3_CONF_CLK_INV;
- 			reg_val |= SDIO3_CONF_SD_FB_CLK;
--		} else if (uhs == MMC_TIMING_MMC_HS) {
-+		} else if (uhs == MMC_TIMING_MMC_HS ||
-+			   uhs == MMC_TIMING_SD_HS) {
- 			reg_val &= ~SDIO3_CONF_CLK_INV;
- 			reg_val &= ~SDIO3_CONF_SD_FB_CLK;
- 		} else {
+diff --git a/net/netfilter/nf_conncount.c b/net/netfilter/nf_conncount.c
+index 4292c3d9addde..eca7a8d330ce6 100644
+--- a/net/netfilter/nf_conncount.c
++++ b/net/netfilter/nf_conncount.c
+@@ -692,7 +692,7 @@ struct nf_conncount_data *nf_conncount_init(struct net *net, unsigned int keylen
+ 	    keylen == 0)
+ 		return ERR_PTR(-EINVAL);
+ 
+-	data = kvzalloc_obj(*data);
++	data = kvzalloc_obj(*data, GFP_KERNEL_ACCOUNT);
+ 	if (!data)
+ 		return ERR_PTR(-ENOMEM);
+ 
 -- 
 2.53.0
 
