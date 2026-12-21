@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873618;
-	b=Hae6fMrzOcw3BX5eIDINC8qcXrfVxCjXRDMFoRlb/E1tBTi/E1t2or5Knxf+MZiV/0hk
-	 /2zGdAFpyTnkH/VZZYdoFNQkbeIUf3TyePaZWpyZkkTRFfezud50tTRXPmALVc7fSiZaN
-	 XtGdDika5vbXUTwE1MvYsV+nSkAafsB8fzsX4PaXHrNa+ybTdVTrjwXAj3pbY2rZemL90
-	 nkj3ZW1bz93IW48bwSi72FH6baPXb6762Iezf6WfXs4tuFU3aD0z25DD5riyGl8m4t1UI
-	 g1ni+7eUrcqL3vWGNxwlf0rnsw9lJN/UIuVh/XRENASJnIQ3oKmsXUIH6WfSRYB+eyQ==
+	t=1797873620;
+	b=INzXI7rK9stG1vnz5WN5+HxXQJv/juUJ2lHotRrD/jpzRv5AMvUPLY7Fv6qHkP9zoz5b
+	 PxWkIPLdAkADJX4GigCA2D8kQxflnUIW9LPbQvE8K5oUjLQUH1sHv8aEgDSEtMjuBmHT4
+	 tkwItPJd65aPCBb/PoHm22vux2PklPIy7hyzUJMgWfpJWZwiGaGaARkkD2YFUaZ1CCGq1
+	 5oPAcIkDKjiPpHBuyzLBlVq3LV83TSMzV8Ty9tue/oYEaKDSbMbV0jWIg5LrVMmt+SDAH
+	 9MV6/bDqWsBJUzX3JZrbxLTJVJkQ+mC8eS74T07MN6V2yvlCRkydcK3iY/pUyzqqskQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873618;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873620;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=F4Jy2cNSh6awsFeWf1vpvlxorfxZ1Y1SYx0qRJOHhiw=;
-	b=jWwR29AGj47ZZN1fl9Kb17QPONpzkfCLcXn+QL3ceS2vLSiW4gclCg3NG4eGgTVGTrix
-	 w396bOg9Y+h+2GRuNMIiX2EFFup6KY2ykE8c3vDRDFItBkg1UWmxXOzZGR9bCJ2dcLQyy
-	 PaOhYQd/JdCmHuhHHK7jvhEPdCMuis4yYIoMCwIxGZUXLF/xNGdVK596gpMgaZbOm3m5x
-	 vCegN+sZ2gxYiWw8QnjghdYYGiV7N5KBunNXMdxEXsi9BbB/NQ8mgMDqqC2i+Ndp8046W
-	 L4I8/jtW5lVF9BQDyFSYR3LUABBhNTyQ9n31Qvamif7eYyfYHKbNWxquFA39t9MdOjQ==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=wy3Pr9jUTSCv/XLCZQDBxncIFRBjHvlwepnr8RGJnm8=;
+	b=Qb9CFbZy6/nVvvnb5O9WAMtnkFuWS92hzwk7803RFu+GB6yEoqq7SMe+YWvd1hEODOpZ
+	 zZjSLgI1/wFcwXALlVEk6aj0GDiU00EtbHqCKjHuFya0lgjyC1SffkPiBTuEkKSNi3Hme
+	 q4HGYGlRSHw2Kd/RricBvUEkxjjLYp2NnEx2CSJ29QCOekCbS1WYbNtN+Jkxi50Fdm0Fl
+	 8O6FWYN/kMgIJLp0GYVta+noZMPPdggrM0qCCnTS0ivRJBO2qkttNWDP4gCXVtmQx5OL/
+	 v9YO8sRHyNbwCAfzU70RTfkSz/TfImrqi4LeY+U+HtOBZ9fHXPK5yvt7v4GXgsL8s2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kxbm5dy2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1pw8Kib;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B38D606A64C;
-	Mon, 21 Dec 2026 17:20:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4683F6099C1D;
+	Mon, 21 Dec 2026 17:20:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kxbm5dy2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FDFB1F000E8;
-	Mon, 21 Dec 2026 17:20:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1pw8Kib
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C91E81F000DA;
+	Mon, 21 Dec 2026 17:20:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873618;
-	bh=F4Jy2cNSh6awsFeWf1vpvlxorfxZ1Y1SYx0qRJOHhiw=;
+	s=k20260515; t=1797873619;
+	bh=wy3Pr9jUTSCv/XLCZQDBxncIFRBjHvlwepnr8RGJnm8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Kxbm5dy2paXQdUSYoUPH8JY1HrgCm4ZEdfxJnu2bahey8AT2Pm180jVVmKUBoR4Zb
-	 zpSL/bYcAJqOt6NObJiseMKLxZSCtIslrgjHZ0IhP0IKpZ2KV0RDr/d49BiPoVCm4k
-	 dBSpYhjrNWwSiyAwahQLTKRhzxoWi62rmcAbBQm5cnnbHZG60+1VbfmWGLeO74iQW9
-	 cgPKsnLP/RHV0d/xKQwd6GFHZHhdZKFGpNRq9tTKj+BjBYiV5qHAL+J56i9AxZ4pQ9
-	 yIvXoTOBQTepqYXHpYZ6aILDLET0Kx76rLAB6+srO0OwTOGHstarUyxbY9ZfRwscSt
-	 ytlcBHNSuACKg==
+	b=L1pw8Kib6Ww/MF5nFNLeQbkztbVmfPoelme2RPiIoY76Hzz7xgXSdc5RYsJjtoY5b
+	 3x3Hu9B/5ht3gy7mULsKoYN51jXN9ytIatN6dDlF0QQxqZnxAT4rtUmV0m7gHIwj2H
+	 3UDCZl6WyXjtEWaOuT3zIZv3jD1uJVqiSLqavZysl+Ew0VYw3NrLKqSm1P5Jil/YTv
+	 2f8YLI6EwFAj7mrMh7EwMZ4oHXzSKUYfOPm99XjBkCytZdLdaOMdHFRJx2cgZDkpCn
+	 Af6je0D5FfDB1/Oaq/imHLhM8XKDhzTxidlbqjPHNQX944fWCeXE2IENwvL96XNBIY
+	 xy0QT4gF190Uw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Woojin Ji <random6.xyz@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Jiri Olsa <jolsa@kernel.org>,
+Cc: Moritz Hiller <m.hiller@pc-heini.de>,
+	Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	andrii@kernel.org,
-	daniel@iogearbox.net,
-	shuah@kernel.org,
-	bpf@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+	axboe@fb.com,
+	sagi@grimberg.me,
+	linux-nvme@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] selftests/bpf: Test out-of-range index bits in bpf_get_func_arg()
-Date: Mon, 21 Dec 2026 11:52:23 -0500
-Message-ID: <20261221171316.1184659-228-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] nvme-pci: wait for MMIO to come back after resume from suspend
+Date: Mon, 21 Dec 2026 11:52:24 -0500
+Message-ID: <20261221171316.1184659-229-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,266 +69,406 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Woojin Ji <random6.xyz@gmail.com>
+From: Moritz Hiller <m.hiller@pc-heini.de>
 
-[ Upstream commit 38dbc3047a2fa706f6b4485679eb5eb62ff55b87 ]
+[ Upstream commit b2e0423d643818158371825a998401cfd257c74d ]
 
-The inlined expansion of bpf_get_func_arg() bounds-checks only the low 32
-bits of the index, so a helper prototype that keeps the upper bits of the
-index is needed to reach it.
+On an ASUS ROG STRIX X570-F GAMING (BIOS 5044) with a Samsung 9100 PRO
+attached directly to a CPU root port, the root NVMe drive sporadically
+does not come back after resume from S3 (roughly 5-10% of resumes):
 
-Add check_wide_index() and call it from the fexit and tp_btf tests. It
-drives the helper with indices that have upper bits set and with indices
-whose low 32 bits are out of range, and it checks that the destination is
-left untouched when the helper reports -EINVAL. Without the previous patch
-the wide index is shifted as 64-bit and the load uses an address far
-outside the context.
+  nvme nvme0: Disabling device after reset failure: -19
 
-Signed-off-by: Woojin Ji <random6.xyz@gmail.com>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Acked-by: Jiri Olsa <jolsa@kernel.org>
-Link: https://patch.msgid.link/20261018-get-func-arg-v2-2-048848b3eddf@gmail.com
+The single readl() of CSTS in nvme_pci_enable() returns all-ones about
+200 ms after resume. At that point config space answers, the link is
+up, the device is in D0 and there are no AER errors. The controller is
+not dead, it just needs a few hundred milliseconds longer before its
+MMIO space responds.
+
+The platform apparently removes power from the device during S3 while
+the PCI core still treats it as D3hot. pci_power_up() finds PMCSR
+already in D0 and does not wait, and pci_bridge_wait_for_secondary_bus()
+only runs after D3cold and only checks config space, so nothing waits
+for MMIO to come back.
+
+Move the CSTS check into a helper. If CSTS reads all-ones and the
+controller was shut down for suspend (NVME_CC_SHN_NORMAL still set in
+ctrl_config, the same test nvme_reset_work() uses), poll CSTS every
+100 ms for up to 10 s while the device is still present. Controllers
+that answer on the first read, probe and other resets are not affected.
+
+Without the patch, 4 of 39 automated S3 cycles on the machine above
+failed. With it, none of 45 failed (30 on a v7.3.4 based kernel, 15 on
+v7.4-rc2), and whenever the wait triggered the controller answered
+after 200-400 ms. This version has been running on the same machine
+for several days of normal use: 9 resumes from S3, none failed, and
+the wait triggered 4 times (200-400 ms).
+
+The failure analysis, the code reading and this patch were done with
+the help of an LLM assistant (Claude). I reviewed the change and ran
+all tests on my hardware.
+
+Link: https://lore.kernel.org/r/598ee2b4-32aa-4ad3-99c7-db7f9a7e7736@pc-heini.de
+Signed-off-by: Moritz Hiller <m.hiller@pc-heini.de>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.6 (YES). It's the regression test
-for a fix this tree already has, and it applies cleanly.
+The 7.3 tree still fails a root NVMe on S3 resume when MMIO lags config
+space. This wait belongs in that tree: it is the mainline fix, it is
+small, and controllers that answer on the first CSTS read are unchanged.
 
-**The fix it tests is already here.** The companion patch is
-`1c1dda9ba9f3a ("bpf: Zero-extend the index in inlined
-bpf_get_func_arg()")`. It was backported as `85f8579916b99` and first
-shipped in v7.3.6. `kernel/bpf/fixups.c:2333` already has
-`BPF_ALU32_IMM(BPF_LSH, BPF_REG_2, 3)`. That fix closes a real verifier
-hole. The inlined helper checked only the low 32 bits of the index, then
-shifted all 64 bits to compute the address. An index like `1ULL << 32`
-passed the check as index 0, and the load then read from `ctx + (1ULL <<
-35)`, far outside the context.
+This checkout is the 7.3 series (`git describe HEAD` is
+`v7.3.6-9106-gd1461b6bd0c5b`, Makefile `7.3.6`). Upstream
+`b2e0423d643818` is in v7.4 and is not in v7.3.10. v7.3.6 and v7.3.10
+still give up on the first all-ones CSTS read in `nvme_pci_enable()`.
 
-**It applies cleanly.** The local test file is byte-identical to the
-file this patch was written against, and `git apply --check` passes.
+## Phase 1: Commit message forensics
 
-**It runs as-is here.** The harness already checks the two result
-variables the test feeds into. Both traced functions exist in this tree
-and are called with arguments 2 and 3, which the test assumes.
+**Step 1.1:** Record: [nvme-pci] [wait] After S3, poll CSTS until MMIO
+answers instead of disabling the controller on the first all-ones read.
 
-**There is precedent in this branch.** 31 commits since v7.3 touch the
-BPF selftests, and that includes fix-plus-test pairs. One pair is from
-the same author: `69fdbe63e1691` with its test `e693da913d2cd`.
+**Step 1.2:** Record: No Fixes: tag (expected). No Reported-by tag; the
+author is the reporter. Reviewed-by: Christoph Hellwig. Signed-off-by:
+Moritz Hiller, Keith Busch. Link:
+https://lore.kernel.org/r/598ee2b4-32aa-4ad3-99c7-db7f9a7e7736@pc-
+heini.de. No Cc: stable (expected). No Tested-by tag; the body describes
+the author’s own S3 runs.
 
-**Risk is effectively zero.** It is 36 added lines in one test program
-and touches no kernel code.
+**Step 1.3:** Record: On an ASUS ROG STRIX X570-F GAMING (BIOS 5044)
+with a Samsung 9100 PRO on a CPU root port, the root NVMe is lost on
+about 5–10% of S3 resumes. Symptom is `nvme nvme0: Disabling device
+after reset failure: -19` (`-ENODEV`). About 200 ms after resume,
+`readl(CSTS)` is all-ones while config space answers, the link is up,
+the device is in D0, and there are no AER errors. `pci_power_up()` sees
+PMCSR already in D0 and does not wait;
+`pci_bridge_wait_for_secondary_bus()` runs only after D3cold and only
+checks config space. Reproduced on a v7.3.4 kernel: 4 of 39 cycles
+failed unpatched; 0 of 45 failed with the patch (200–400 ms when the
+wait ran).
 
----
+**Step 1.4:** Record: This is an explicit bug fix, not a cleanup. The
+“wait” verb matches a missing timeout on resume.
 
-## Phase 1: Commit message
-- **1.1** Subject: `selftests/bpf`, verb "Test". It adds coverage for
-  out-of-range index bits in `bpf_get_func_arg()`. It is a test, not a
-  code fix.
-- **1.2** Tags: Signed-off-by Woojin Ji (author) and Alexei Starovoitov
-  (BPF maintainer); Acked-by Jiri Olsa; Link to the v2 patch 2/2
-  message. There is no Fixes:, Reported-by: or Cc: stable.
-- **1.3** The body says the helper's inlined form checks only the low 32
-  bits of the index. Without the previous patch, a wide index is shifted
-  as a 64-bit value and the load lands far outside the context. The test
-  sends indices with high bits set. It checks that low-32 in-range
-  values select arguments 0 and 1, and that out-of-range values return
-  -EINVAL without writing to the destination.
-- **1.4** This is not a hidden fix. It only verifies `1c1dda9ba9f3a`.
+## Phase 2: Diff analysis
 
-## Phase 2: The diff
-- **2.1** One file,
-  `tools/testing/selftests/bpf/progs/get_func_args_test.c`, +36/-0. It
-  adds a function-pointer alias `bpf_get_func_arg_wide` and a helper
-  `check_wide_index()`. Two programs now call it: `test2` (fexit) and
-  `tp_test2` (tp_btf).
-- **2.2** Before the change, only indices 0, 1 and 2 were tested. After
-  it, eight more checks run with bit 32 or bit 59 set: four in range and
-  four out of range.
-- **2.3** It is regression coverage for an out-of-bounds read reachable
-  from the verifier.
-- **2.4** It is test-only with no runtime kernel risk. Its only
-  weakness: it could fail in a tree that lacks the fix, and this tree
-  has the fix.
+**Step 2.1:** Record: `drivers/nvme/host/pci.c`, +37/−1. Adds
+`<linux/delay.h>`, `nvme_pci_csts_readable()`, and replaces the one-shot
+CSTS check in `nvme_pci_enable()`. Single-file, surgical.
+
+**Step 2.2:** Record:
+- Before: one `readl(CSTS) == -1` returns `-ENODEV` and the reset path
+  disables the controller.
+- After: that read lives in `nvme_pci_csts_readable()`. A non-all-ones
+  read returns immediately. All-ones with `NVME_CC_SHN_NORMAL` clear
+  (probe and ordinary resets) still fails immediately. All-ones with
+  `NVME_CC_SHN_NORMAL` set polls every 100 ms for up to 10 s while
+  `pci_device_is_present()` is true. The resume path is the one that
+  changes; the fast path is the same read.
+
+**Step 2.3:** Record: Hardware resume timing. After a suspend shutdown,
+MMIO can lag config space. `NVME_CC_SHN_NORMAL` is the same bit
+`nvme_reset_work()` already uses as `was_suspend`. It is set by
+`nvme_disable_ctrl(..., shutdown=true)` and cleared only later when
+`nvme_enable_ctrl()` rewrites `ctrl_config`. If CSTS is `0xffffffff`,
+`nvme_pci_ctrl_is_dead()` treats CFS as set, so the resume reset skips
+`nvme_disable_ctrl(false)` and leaves `NVME_CC_SHN_NORMAL` set for the
+new helper. `-19` is `ENODEV` (`include/uapi/asm-generic/errno-base.h`).
+
+**Step 2.4:** Record: The fix is obvious and minimal. Unaffected
+controllers take the same first-read success path. A controller that
+stays all-ones after a real shutdown now waits up to 10 s under
+`shutdown_lock` before the existing failure path. `msleep` runs from
+`nvme_probe` (process context, and the shutdown bit is clear so it does
+not sleep) or `nvme_reset_work` (workqueue). `nvme_wait_ready()` already
+sleeps in `nvme_dev_disable()` while that mutex is held. No API or
+structure change. Regression risk is a longer failed resume, bounded at
+10 s, and only when the device is still present and was shut down for
+suspend.
 
 ## Phase 3: Git history
-- **3.1** The local file's last change is `c1eee8d1e84fd`. Its blob
-  `1bf47f64d0967` matches the parent of `38dbc3047a2fa` in linux-next
-  exactly.
-- **3.2** The companion's Fixes: target is `f92c1e183604`, first in
-  v5.17-rc1, and it is an ancestor of HEAD.
-- **3.3** The series has two patches: the fix (1/2) and this test (2/2).
-  The fix is already in this tree as `85f8579916b99`, so no other
-  prerequisites are needed.
-- **3.4** The author has an earlier fix-plus-test pair in this tree
-  (`69fdbe63e1691` and `e693da913d2cd`). This series was applied by
-  Alexei Starovoitov, the BPF maintainer.
-- **3.5** The only dependency is the fix, which is present.
+
+**Step 3.1:** Record: On v7.3.10, `if (readl(dev->bar + NVME_REG_CSTS)
+== -1)` is from `7a67cbea653e44` (Christoph Hellwig, 2015-11-20).
+`was_suspend` is from `a98e58e54fbd0c` (Scott Bauer, 2017-02-03). Both
+are in this tree. The debug string was added later by `78723fe309f189`
+and is also present.
+
+**Step 3.2:** Record: No Fixes: tag. The failing check has been in
+`nvme_pci_enable()` since 2015, so there is no newer introducing commit
+to require.
+
+**Step 3.3:** Record: Upstream follow-ups through v7.4 only add
+unrelated quirks (`13af0fe8022a9`, `ddd6548154167`). Nothing else
+touches `nvme_pci_csts_readable()`. Standalone, not a series.
+
+**Step 3.4:** Record: Moritz Hiller has this one NVMe commit. Christoph
+Hellwig reviewed it. Keith Busch applied it to `nvme-7.4` as
+`b2e0423d643818` (committer date 2026-11-30). It is in v7.4
+(`v7.4-rc1-118`).
+
+**Step 3.5:** Record: No prerequisite commit. `pci_device_is_present()`,
+`NVME_CC_SHN_NORMAL`, `ctrl_config`, and the CSTS read all exist on
+v7.3.6. The parent of the change in this checkout still has the one-shot
+`readl(...) == -1` check and the `was_suspend` test. Patch-id of
+upstream and of this tree’s copy match
+(`93626acfb313e0a304f52385f689cce58600226d`).
 
 ## Phase 4: Mailing list
-- **4.1** `b4 dig -a` finds the series `[PATCH bpf v2 0/2]` dated
-  2026-10-18; v2 was applied. It was posted against `bpf`, the fixes
-  tree.
-- **4.2** Recipients included the BPF maintainers and reviewers (ast,
-  daniel, andrii, eddyz87, jolsa, yonghong, martin.lau, song), plus
-  linux-kselftest and LKML.
-- **4.3** There is no bug report. The thread has one reply from the bpf-
-  ci AI bot on patch 1/2. It questions only a changelog statement about
-  the raw_tp bound. It confirms the code is correct and that the shifted
-  value fits in 32 bits.
-- **4.4** There are no NAKs. The patchwork bot confirmed that both
-  patches were applied.
-- **4.5** I found no stable-specific discussion.
 
-## Phase 5: Code analysis
-- **5.1** Functions touched: `check_wide_index()` (new), `test2`,
-  `tp_test2`.
-- **5.2** The results are checked by
-  `prog_tests/get_func_args_test.c:40` (test2) and `:44` (test6).
-- **5.3** Traced functions: `bpf_fentry_test2(int a, u64 b)`, called
-  with 2 and 3 in `net/bpf/test_run.c:705`, and
-  `trace_bpf_testmod_fentry_test2_tp` in `bpf_testmod.c:537`. Both exist
-  locally and match the test's assumptions.
-- **5.4** Both program types are TRACING programs, so both hit the
-  inlined expansion in `bpf_do_misc_fixups()`. The fexit path reads the
-  argument count from `ctx-8`; the raw_tp path uses the BTF argument
-  count minus one.
-- **5.5** Not applicable; this is a test.
+**Step 4.1:** Record: `b4 dig -c b2e0423d643818` found the bug report
+and the patch. Bug report (2026-11-15):
+https://patch.msgid.link/598ee2b4-32aa-4ad3-99c7-db7f9a7e7736@pc-
+heini.de. Patch (2026-11-27):
+https://patch.msgid.link/20261127104637.219891-1-m.hiller@pc-heini.de.
+Hellwig asked that the first CSTS read move into the helper; the
+submitted patch does that. Hellwig: “Looks good,” Reviewed-by. Keith:
+“Thanks, applied to nvme-7.4.” Bjorn Helgaas replied after it was
+merged: the behavior resembles `pci_suspend_retains_context()`, the PCIe
+spec does not require extra MMIO delay after
+`pci_bridge_wait_for_secondary_bus()`, and `PCI_POSSIBLE_ERROR()` would
+be clearer than `!= -1`. That is a style note on top of the existing `==
+-1` pattern. No NAK. No newer unapplied revision. No Cc: stable in the
+thread.
 
-## Phase 6: Local tree
-- **6.1** The tree is v7.3.6. The fixed code is present at
-  `kernel/bpf/fixups.c:2317-2336`.
-- **6.2** It applies cleanly (`git apply --check` passes).
-- **6.3** The fix is already applied as `85f8579916b99`. This test is
-  the missing coverage for it.
+**Step 4.2:** Record: Recipients included Keith Busch, Jens Axboe,
+Christoph Hellwig, Sagi Grimberg, Bjorn Helgaas, Rafael J. Wysocki,
+linux-nvme, linux-pci, and linux-pm.
+
+**Step 4.3:** Record: One reporter, same machine, root NVMe gone on
+resume, captured via netconsole because the root filesystem disappears.
+Automated runs: 4/39 failed unpatched, 0/45 with the patch. The author
+says the same slot misbehaved for about a year, possibly with the
+previous SSD. Severity from the reporter: the machine loses its root
+disk.
+
+**Step 4.4:** Record: One patch, not a multi-patch series. The proof-of-
+concept in the bug report was rewritten into the committed helper.
+
+**Step 4.5:** Record: lore.kernel.org returned 403 to both WebFetch and
+curl, so a stable-list search could not be read. The retrieved thread
+has no stable nomination and no reason to keep it out.
+
+## Phase 5: Code paths
+
+**Step 5.1:** Record: `nvme_pci_csts_readable()` added;
+`nvme_pci_enable()` modified. No semcode tools in this session; callers
+come from git grep.
+
+**Step 5.2:** Record: `nvme_pci_enable()` has two callers, both in
+`drivers/nvme/host/pci.c`: `nvme_reset_work()` (resume, hibernate
+thaw/restore, and other resets) and `nvme_probe()`. Resume reaches it
+from `nvme_resume()` / `nvme_simple_resume()` via
+`nvme_try_sched_reset()`.
+
+**Step 5.3:** Record: The helper uses `readl`, `pci_device_is_present`,
+`msleep`, and `dev_warn`. `nvme_suspend()` calls
+`nvme_disable_prepare_reset(ndev, true)` when the platform does not
+retain context, which sets `NVME_CC_SHN_NORMAL`.
+
+**Step 5.4:** Record: A user-triggered S3 suspend of an NVMe system disk
+reaches this path. Probe does not sleep: `ctrl_config` does not have
+`NVME_CC_SHN_NORMAL` yet, so an all-ones read still returns false
+immediately.
+
+**Step 5.5:** Record: The driver already treats CSTS `== -1` as “device
+not there” in `nvme_pci_enable()`. No sibling copy of this resume wait
+was added elsewhere through v7.4.
+
+## Phase 6: This tree
+
+**Step 6.1:** Record: The buggy one-shot check is in v7.3.6
+(`drivers/nvme/host/pci.c` around line 3220) and in v7.3.10 (line 3224),
+with the same `was_suspend` test. Upstream `b2e0423d643818` is not an
+ancestor of v7.3.10. The all-ones failure path dates from 2015, well
+before 7.3.
+
+**Step 6.2:** Record: Clean apply. The change is the same 37-line diff
+as mainline, and every symbol it uses is already in v7.3.6, including
+`pci_suspend_retains_context()` on the suspend path that forces a full
+shutdown.
+
+**Step 6.3:** Record: No other fix for this CSTS resume failure is in
+v7.3.10 or in this checkout’s pre-change code.
 
 ## Phase 7: Subsystem
-- **7.1** BPF selftests. Coverage for the BPF verifier, which is
-  important for security.
-- **7.2** It is active in stable: 31 commits since v7.3 touch the BPF
-  selftests.
+
+**Step 7.1:** Record: NVMe PCI driver (`drivers/nvme/host/pci.c`).
+Important: it is the driver for the system disk on a large share of
+machines. Criticality: IMPORTANT.
+
+**Step 7.2:** Record: The file is actively maintained (quirks and
+suspend fixes through 7.3 and 7.4). The failing check itself is old.
 
 ## Phase 8: Impact and risk
-- **8.1** It affects only people running the BPF selftests, such as
-  stable CI and distribution testing.
-- **8.2** Not applicable; no runtime trigger.
-- **8.3** The benefit is regression detection for an out-of-bounds
-  kernel read, which is serious if the fix ever regresses in this
-  branch.
-- **8.4** Benefit is moderate and risk is effectively zero.
+
+**Step 8.1:** Record: Driver-specific and platform-specific. Any NVMe
+that was shut down for suspend and whose MMIO returns all-ones while
+config space is already live. Reported on one X570 board and a Samsung
+9100 PRO; the author suspects the slot, not only that SSD. Everyone else
+takes the original single read.
+
+**Step 8.2:** Record: S3 resume, and the same shutdown bit on hibernate
+thaw/restore. About 5–10% of resumes on the reported machine. Not a
+privilege boundary; it is ordinary system suspend. When it hits the root
+disk, userspace is gone.
+
+**Step 8.3:** Record: Controller disabled, namespaces marked dead, root
+filesystem lost. Failure mode is loss of the system disk after resume.
+Severity: HIGH.
+
+**Step 8.4:** Record: Benefit is high for affected machines (resume
+works instead of dropping the root NVMe) and zero on the common path.
+Risk is low: one file, under 100 lines, maintainer-reviewed, hardware-
+tested, and the only new delay is on the path that already failed the
+device.
 
 ## Phase 9: Synthesis
-- **9.1** For: the fix it tests is in this tree, it applies cleanly, the
-  maintainer applied it and Jiri Olsa acked it, the branch already takes
-  this kind of pair, and it has no runtime impact. Against: it fixes
-  nothing on its own. Open question: I did not build or run the test
-  locally.
-- **9.2** Stable rules:
-  1. Correct and tested: PASS (reviewed and acked).
-  2. Real bug: PASS (it covers a real fix that this tree has).
-  3. Important: PASS (it guards a fix for an out-of-bounds read).
-  4. Small: PASS (+36 lines, one file).
-  5. No new features: PASS (test only).
-  6. Applies: PASS (verified).
-- **9.3** It falls under "selftest accompanying a backported fix".
-- **9.4** YES.
 
-## Verification
-- [Phase 1] Read the full commit `38dbc3047a2fa` in `linux-next/master`.
-  Its parent is `1c1dda9ba9f3a`, the fix.
-- [Phase 2] Reviewed the diff: one file, +36 lines, two call sites
-  added.
-- [Phase 3] `git merge-base --is-ancestor f92c1e183604 HEAD`: present,
-  first in v5.17-rc1.
-- [Phase 3] Found the local backport of the fix, `85f8579916b99`, with
-  `[ Upstream commit 1c1dda9ba9f3a... ]`. `git describe --contains`
-  gives `v7.3.6~517`.
-- [Phase 3] `git rev-parse` showed the local test file and the upstream
-  parent have the same blob, `1bf47f64d0967`.
-- [Phase 3] Same author's earlier pair `69fdbe63e1691` + `e693da913d2cd`
-  is present in this tree.
-- [Phase 4] `b4 dig -a` found series v2 0/2 dated 2026-10-18. The saved
-  thread has one bpf-ci bot reply, which questions only the changelog
-  and confirms the code. The patchwork bot reports both patches applied.
-- [Phase 5] Grep confirmed the harness assertions (lines 40 and 44),
-  `bpf_fentry_test2(2, 3)` in `test_run.c`, and the testmod tracepoint.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `fixups.c:2333` already
-  has the 32-bit shift. `git format-patch | git apply --check` passed.
-- [Phase 7] `git log v7.3..HEAD -- tools/testing/selftests/bpf` lists 31
-  commits, including fix-plus-test pairs.
-- UNVERIFIED: I did not build or run the selftest on this tree. The pass
-  expectation rests on the identical test file and the fix being
-  present.
+**Step 9.1:** Record:
+- For: Real, repeated loss of the root NVMe after S3; reproduced on
+  v7.3.4; fix tested across 45 cycles plus normal use; reviewed by
+  Hellwig and applied by Busch; in mainline v7.4; fast path unchanged;
+  code and the shutdown-bit test are in this 7.3 tree; patch matches
+  upstream and applies as-is.
+- Against: One public reporter; a dead controller after shutdown now
+  takes up to 10 s to fail; the wait holds `shutdown_lock`; Bjorn would
+  prefer `PCI_POSSIBLE_ERROR()` and wondered whether PCI core should
+  wait instead. No PCI-core replacement exists. The 10 s bound only runs
+  when the alternative is disabling the device.
+- Unresolved: The stable mailing list could not be fetched (lore 403).
+  Nothing in the nvme/pci/pm thread argues against backporting.
+
+**Step 9.2:** Stable rules in this tree:
+1. Obviously correct and tested? PASS. Maintainer review, and the
+   author’s before/after S3 counts.
+2. Fixes a real bug that affects users? PASS. Root NVMe disabled after
+   resume (`-ENODEV`).
+3. Important (hardware quirk / device lost)? PASS. Severity HIGH. The
+   local rules list a hardware quirk as stable material.
+4. Small and contained? PASS. 37 lines, one file, under the 100-line
+   rule.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS. Same CSTS check and `NVME_CC_SHN_NORMAL`
+   test as v7.3.6 and v7.3.10; identical patch-id to mainline.
+
+**Step 9.3:** Record: This is a hardware resume workaround in an
+existing driver. It is not a new device ID, a new driver, or a userspace
+API.
+
+**Step 9.4:** The 7.3 driver declares a live controller dead when MMIO
+is merely late after S3. The mainline fix waits only in that shutdown
+case, leaves every other enable path alone, and is already proven on a
+v7.3.4 kernel. It should be backported here.
+
+Verification:
+- [Phase 1] Parsed the message: ASUS X570-F + Samsung 9100 PRO,
+  `Disabling device after reset failure: -19`, 4/39 vs 0/45, Reviewed-by
+  Hellwig, Link to the bug report.
+- [Phase 2] Diff is `drivers/nvme/host/pci.c` +37/−1: helper polls CSTS
+  only when `NVME_CC_SHN_NORMAL` is set.
+- [Phase 2] `ENODEV` is 19 in `include/uapi/asm-generic/errno-base.h`.
+  `nvme_disable_ctrl()` sets `NVME_CC_SHN_NORMAL` only for shutdown.
+  `nvme_reset_work()` reads that bit before `nvme_pci_enable()`.
+- [Phase 3] `git blame` on v7.3.10: CSTS `== -1` from `7a67cbea653e44`
+  (2015); `was_suspend` from `a98e58e54fbd0c` (2017).
+- [Phase 3] `git merge-base --is-ancestor b2e0423d643818 v7.4`
+  succeeded; the same check against `v7.3.10` and `v7.4-rc2` did not.
+  `git describe` of that commit is `v7.4-rc1-118-gb2e0423d64381`.
+- [Phase 3] `git log -S nvme_pci_csts_readable b2e0423d643818..v7.4` is
+  empty. Patch-ids of upstream and the local copy match.
+- [Phase 4] `b4 dig -c b2e0423d643818` saved the thread to `/tmp/nvme-
+  mmio.mbox`. Hellwig requested the helper shape, then sent Reviewed-by.
+  Keith applied `b2e0423d643818`. Bjorn’s post-merge note suggests
+  `PCI_POSSIBLE_ERROR()` (`include/linux/pci.h`).
+- [Phase 4] WebFetch and curl to lore.kernel.org returned 403. Stable-
+  list discussion was not readable.
+- [Phase 5] `nvme_pci_enable()` callers are `nvme_reset_work()` and
+  `nvme_probe()` only. Suspend uses `nvme_disable_prepare_reset(ndev,
+  true)` when context is not retained.
+- [Phase 6] `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`.
+  Makefile is 7.3.6. v7.3.6 line 3220 and v7.3.10 line 3224 are the one-
+  shot CSTS failure. The pre-change file in this checkout has that same
+  check.
+- [Phase 8] Reset failure warns `Disabling device after reset failure`
+  and moves the controller to `NVME_CTRL_DEAD`.
+- UNVERIFIED: Whether anyone discussed this on the stable list (lore
+  returned 403). That gap does not change the code or the test results.
 
 **YES**
 
- .../selftests/bpf/progs/get_func_args_test.c  | 36 +++++++++++++++++++
- 1 file changed, 36 insertions(+)
+ drivers/nvme/host/pci.c | 38 +++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 37 insertions(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/bpf/progs/get_func_args_test.c b/tools/testing/selftests/bpf/progs/get_func_args_test.c
-index 1bf47f64d0967..9b0beb58d88d5 100644
---- a/tools/testing/selftests/bpf/progs/get_func_args_test.c
-+++ b/tools/testing/selftests/bpf/progs/get_func_args_test.c
-@@ -6,6 +6,40 @@
+diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
+index d09d1380cefcb..422fa787decc3 100644
+--- a/drivers/nvme/host/pci.c
++++ b/drivers/nvme/host/pci.c
+@@ -9,6 +9,7 @@
+ #include <linux/blkdev.h>
+ #include <linux/blk-mq-dma.h>
+ #include <linux/blk-integrity.h>
++#include <linux/delay.h>
+ #include <linux/dmi.h>
+ #include <linux/init.h>
+ #include <linux/interrupt.h>
+@@ -3210,6 +3211,41 @@ static bool nvme_pci_update_nr_queues(struct nvme_dev *dev)
+ 	return true;
+ }
  
- char _license[] SEC("license") = "GPL";
- 
-+/* Keep the upper index bits: the inlined expansion must truncate them. */
-+static long (*bpf_get_func_arg_wide)(void *ctx, __u64 n, __u64 *value) =
-+	(void *)BPF_FUNC_get_func_arg;
++/*
++ * A controller that was shut down for suspend may have lost power while the
++ * PCI core still treats it as D3hot, so nothing waited for it to come back.
++ * Config space can already answer while MMIO still reads all-ones. Give such
++ * a controller some time instead of declaring it dead on the first read.
++ */
++#define NVME_RESUME_MMIO_TIMEOUT_MS	10000
++#define NVME_RESUME_MMIO_POLL_MS	100
 +
-+/* Both traced functions are called with arguments 2 and 3. */
-+static __always_inline int check_wide_index(void *ctx)
++static bool nvme_pci_csts_readable(struct nvme_dev *dev)
 +{
-+	__u64 a = 0, z = 0xdeadbeefdeadbeefULL;
-+	__s64 err;
-+	int ok = 1;
++	struct pci_dev *pdev = to_pci_dev(dev->dev);
++	unsigned int waited = 0;
 +
-+	/* The index is truncated to u32, so these select arguments 0 and 1. */
-+	err = bpf_get_func_arg_wide(ctx, 1ULL << 32, &a);
-+	ok &= err == 0 && ((int)a == 2);
-+	err = bpf_get_func_arg_wide(ctx, (1ULL << 32) | 1, &a);
-+	ok &= err == 0 && a == 3;
-+	err = bpf_get_func_arg_wide(ctx, 1ULL << 59, &a);
-+	ok &= err == 0 && ((int)a == 2);
-+	err = bpf_get_func_arg_wide(ctx, (1ULL << 59) | 1, &a);
-+	ok &= err == 0 && a == 3;
++	if (readl(dev->bar + NVME_REG_CSTS) != -1)
++		return true;
 +
-+	/* Out of range: -EINVAL and no store into the destination. */
-+	err = bpf_get_func_arg_wide(ctx, (1ULL << 32) | 2, &z);
-+	ok &= err == -EINVAL && z == 0xdeadbeefdeadbeefULL;
-+	err = bpf_get_func_arg_wide(ctx, (1ULL << 32) | 0xffffffffULL, &z);
-+	ok &= err == -EINVAL && z == 0xdeadbeefdeadbeefULL;
-+	err = bpf_get_func_arg_wide(ctx, (1ULL << 59) | 2, &z);
-+	ok &= err == -EINVAL && z == 0xdeadbeefdeadbeefULL;
-+	err = bpf_get_func_arg_wide(ctx, (1ULL << 59) | 0xffffffffULL, &z);
-+	ok &= err == -EINVAL && z == 0xdeadbeefdeadbeefULL;
++	/* Same test nvme_reset_work() uses to detect a resume. */
++	if (!(dev->ctrl.ctrl_config & NVME_CC_SHN_NORMAL))
++		return false;
 +
-+	return ok;
++	while (waited < NVME_RESUME_MMIO_TIMEOUT_MS &&
++	       pci_device_is_present(pdev)) {
++		msleep(NVME_RESUME_MMIO_POLL_MS);
++		waited += NVME_RESUME_MMIO_POLL_MS;
++		if (readl(dev->bar + NVME_REG_CSTS) != -1) {
++			dev_warn(dev->ctrl.device,
++				 "CSTS read all-ones after resume, controller ready after %u ms\n",
++				 waited);
++			return true;
++		}
++	}
++	return false;
 +}
 +
- __u64 test1_result = 0;
- SEC("fentry/bpf_fentry_test1")
- int BPF_PROG(test1)
-@@ -63,6 +97,7 @@ int BPF_PROG(test2)
- 	/* return value */
- 	err = bpf_get_func_ret(ctx, &ret);
- 	test2_result &= err == 0 && ret == 5;
-+	test2_result &= check_wide_index(ctx);
- 	return 0;
- }
+ static int nvme_pci_enable(struct nvme_dev *dev)
+ {
+ 	int result = -ENOMEM;
+@@ -3221,7 +3257,7 @@ static int nvme_pci_enable(struct nvme_dev *dev)
  
-@@ -162,6 +197,7 @@ int BPF_PROG(tp_test2)
- 	/* not valid argument */
- 	err = bpf_get_func_arg(ctx, 2, &z);
- 	test6_result &= err == -EINVAL;
-+	test6_result &= check_wide_index(ctx);
+ 	pci_set_master(pdev);
  
- 	return 0;
- }
+-	if (readl(dev->bar + NVME_REG_CSTS) == -1) {
++	if (!nvme_pci_csts_readable(dev)) {
+ 		dev_dbg(dev->ctrl.device, "reading CSTS register failed\n");
+ 		result = -ENODEV;
+ 		goto disable;
 -- 
 2.53.0
 
