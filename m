@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868851;
-	b=byJSopUYOWkyuySm3CBR+F5lk5W+JRYUbXLSOx0B/sYRxS88roDifqCz0OHHgZIW5lcx
-	 /HPTKAyr0ZNmoBe34IaIDzdDrUm6496fwvXpqFiN18sZCmxsLiZhiZTwDQcstEIJ+oAPo
-	 wMbVvumcmzbc8B6uwE9P4J1H4ZKDnTg7rjA0bwoms7vgzJS7pUfq4S3ilpwbgG3ota0Ax
-	 K8ja9YlIgIQ38GpB2g2y3QhRm4hf9V6WN9NFzRnyFzVmLftq56ZgsB/Q1qJJiDxi3TdLH
-	 lUEnRCIJ6DWdynNVq+8lpFyeaER0+v4UfQD8HhV2FUaEr8lLkyeaqvKJB0X6S3W+6qg==
+	t=1797868854;
+	b=5j1TdZQAWNq5i5kHwo5Ihao45ClwsPLdnV0y3kgKy07K6Vf/MQhAH59PYM9OyIe7BQ3K
+	 EpUzRo0wHkge2Nma0eOglbjQK8K/mpd/nbTZOwRjlwpNe4zmg+iCqIdz7bO4gcxAyd2JJ
+	 X4ExXiASHg1TnA7zx45cX63t5Jf83tI9UoKhsBswDxlchbo1kX4BEtzGPcnwrTz31nwnH
+	 R79bm300aMhF5MRu2SmMDDaN7s0M7I+WMyMdI3clHkNqSZQJCjulwC+4996WIewKQORuH
+	 d5qqVTd1IQ6m9XQ5SX06PdweNTN/KuQ+tmRLtvREMGB9NWBY2XoHFIUaZfe2iqyk1HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868851;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868854;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kMeQOSxTPALa7/gdDAraq6bVk+WkvbW2L1GqoIe/T2I=;
-	b=m7d7BYuO210r8eFdg29bEjgLYgZe196bYb8wY+TptVL6k7RoG7lS3WiYKyzDFIuZZ3lN
-	 WoXjB69BJ8DtcdEOhsexpcEzB4l4cECO1B1/HKzWUUYq/EGoKLlQaD8zlVeZOQVGDSqeM
-	 H+Nxryu5jwcVLry0LD18JnMLulU+FhJ9wbYSFWTZdzHrYNw6Jkyuy0hzItUpt1Qv5/gwV
-	 VtgUTV9qfeEYfOaA8C8nrn1QV2Xsj86gVviFIQ37lJDVpCIV6jaopaAfQTkEfCrIfi+qY
-	 o6Up+bBUudWrnyT4a+UNdhEt+u6Ys+PEBs6KFXVNP8Hpid6OFcu742dwGfpGJsEQ96w==
+	bh=KZu9edoxYnpd/cXCP/PTwJEqHe6peouWAK01mjqS9W8=;
+	b=DOgSnxc4WP8H5zUvpRzFwCeSSUNsZLV6NeqkxZiwP+kep7Y0rBpTdK5e3w5Qo7bicdtC
+	 smc743uVoRWjxcnjIVXFzg/BePADlTEO3acWA91270tSqPH5uPXL+f+S+1P5n06uPAMg1
+	 uq0LhgTYCIxPyDL5NdJFSyuwtIN+mjPhqs4vlhvgkK/4tuCb56yUYAlvkjvlsTaOZIw4i
+	 1KMnx574CpJ8VcB+tTY4ry2BgLknQNxt98bCR5Us81p524LjOzQtzAjmireM3b+vunlER
+	 KU8QdJcTZ/CzVML6QE0mm8EkqtY5eC0MR54roQm9VChIoqpKQi95pmAR5P0vJmjh3Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UzaLOZmv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tilsJOAt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7925C606A31A;
-	Mon, 21 Dec 2026 16:00:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10DD3606A31A;
+	Mon, 21 Dec 2026 16:00:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UzaLOZmv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC1AC1F000D9;
-	Mon, 21 Dec 2026 16:00:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tilsJOAt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EABB1F000D9;
+	Mon, 21 Dec 2026 16:00:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868851;
-	bh=kMeQOSxTPALa7/gdDAraq6bVk+WkvbW2L1GqoIe/T2I=;
+	s=korg; t=1797868853;
+	bh=KZu9edoxYnpd/cXCP/PTwJEqHe6peouWAK01mjqS9W8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UzaLOZmvZzA6gNBComXh2FPmKw56FTYolWdlBmAAPREinrdcx4Bx+ql5DkrZWLdeM
-	 3uZpLIb5aZax4iSuXOiYBU/g0554lAe5zy8PE1hPV2ijjlo9elcjIE6Lt+ZOfXw6fF
-	 1YrUzmij8WxGCiBP7ZipP7cbniW7NWdcxMO1uxpI=
+	b=tilsJOAtOtDOMZMiaa/myLIvvvnV5ybXTbjBxT/skHoAjfny/+d34hfvM8j+2ooSZ
+	 zvtbIpZTsN3CpsRgPou59ApdhiNJ29tqeoPGVWORhv+6eECSZg2ex5MAGmD6WrGo7s
+	 P9rUo8FS/l9jMJVRvMdSS+SRnWmw5xWOR9wj0Bx0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tao Cui <cuitao@kylinos.cn>,
-	Huacai Chen <chenhuacai@loongson.cn>
-Subject: [PATCH 7.3 161/359] LoongArch: Fix return address offset in function graph tracing
-Date: Mon, 21 Dec 2026 16:51:01 +0100
-Message-ID: <20261221155109.816244943@linuxfoundation.org>
+	Rosen Penev <rosenp@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>
+Subject: [PATCH 7.3 126/359] watchdog: booke_wdt: wait for the other CPUs to update the watchdog
+Date: Mon, 21 Dec 2026 16:50:26 +0100
+Message-ID: <20261221155109.002703217@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -67,64 +67,67 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tao Cui <cuitao@kylinos.cn>
+From: Rosen Penev <rosenp@gmail.com>
 
-commit 664d65efc9f52410000ca62ee2394da5f8f8abe2 upstream.
+commit 1e8695a6f621a287927d96c57d7a3d5677c7138b upstream.
 
-Enabling the function graph tracer on LoongArch breaks tracing: the
-recorded call tree does not match what the traced function actually
-calls, and set_graph_function() can't scope the trace to the requested
-function. With set_graph_function() set to vfs_write(), the tracer
-records a bogus vfs_write() frame whose children are the unrelated IRQ
-handlers:
+The driver sets up, pings and stops the watchdog on all CPUs with
+on_each_cpu(), but does not wait for the other CPUs. When the module is
+unloaded, it can be freed while another CPU has yet to run the function
+that stops the watchdog there, and start, stop and timeout changes can
+return before every CPU has them.
 
-  0)               |  vfs_write() {
-  0)               |    irq_enter_rcu() {
-  0) ! 130.380 us  |      irqtime_account_irq();
-  0)               |    handle_cpu_irq() {
-  0)               |          hrtimer_interrupt() { ...
+All callers can sleep, so wait for all CPUs.
 
-Worse, for shallow frames the tracer writes 8 bytes below the thread
-stack, and LoongArch has no VMAP_STACK, so neighbouring kernel memory
-allocations get corrupted.
-
-Now the offset of the saved return address is computed by
-ftrace_get_parent_ra_addr(), which scans the function prologue for the
-"st.d ra, sp, imm" instruction. And is_ra_save_ins() only accepts a non-
-negative imm, so the slot is sp + imm, but the offset is evaluated as
--((1 << 12) - imm), i.e. imm - 4096: the tracer reads the parent address
-from, and stores its return hook 4096 bytes below, the real slot.
-
-Compute the offset directly from the encoded immediate. The graph tracer
-then records the scoped subtree:
-
-  1)               |  vfs_write() {
-  1)               |    rw_verify_area() {
-  1) ! 125.050 us  |      security_file_permission();
-  1)               |    }
-
-This path is reached only through the function graph tracer since plain
-function tracing passes the parent address in registers.
-
+Fixes: f172ddc61ad7 ("[WATCHDOG] Fix booke_wdt.c on MPC85xx SMP system's")
+Fixes: fbdd7144cead ("powerpc/watchdog: Allow the Book-E driver to be compiled as a module")
+Fixes: 6ae98ed186cb ("watchdog: Propagate Book E WDT period changes to all cores")
 Cc: stable@vger.kernel.org
-Fixes: dbe3ba3018ec1fc5 ("LoongArch/ftrace: Add basic support")
-Signed-off-by: Tao Cui <cuitao@kylinos.cn>
-Signed-off-by: Huacai Chen <chenhuacai@loongson.cn>
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Link: https://patch.msgid.link/20261212233710.415874-5-rosenp@gmail.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/loongarch/kernel/ftrace.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/watchdog/booke_wdt.c |    8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
---- a/arch/loongarch/kernel/ftrace.c
-+++ b/arch/loongarch/kernel/ftrace.c
-@@ -36,7 +36,7 @@ static int ftrace_get_parent_ra_addr(uns
- 		limit--;
+--- a/drivers/watchdog/booke_wdt.c
++++ b/drivers/watchdog/booke_wdt.c
+@@ -127,7 +127,7 @@ static void __booke_wdt_set(void *data)
  
- 		if (is_ra_save_ins(insn))
--			*ra_off = -((1 << 12) - insn->reg2i12_format.immediate);
-+			*ra_off = insn->reg2i12_format.immediate;
+ static void booke_wdt_set(void *data)
+ {
+-	on_each_cpu(__booke_wdt_set, data, 0);
++	on_each_cpu(__booke_wdt_set, data, 1);
+ }
  
- 	} while (!is_stack_alloc_ins(insn) && limit);
+ static void __booke_wdt_ping(void *data)
+@@ -137,7 +137,7 @@ static void __booke_wdt_ping(void *data)
  
+ static int booke_wdt_ping(struct watchdog_device *wdog)
+ {
+-	on_each_cpu(__booke_wdt_ping, NULL, 0);
++	on_each_cpu(__booke_wdt_ping, NULL, 1);
+ 
+ 	return 0;
+ }
+@@ -180,7 +180,7 @@ static void __booke_wdt_disable(void *da
+ 
+ static int booke_wdt_start(struct watchdog_device *wdog)
+ {
+-	on_each_cpu(__booke_wdt_enable, wdog, 0);
++	on_each_cpu(__booke_wdt_enable, wdog, 1);
+ 	pr_debug("watchdog enabled (timeout = %u sec)\n", wdog->timeout);
+ 
+ 	return 0;
+@@ -200,7 +200,7 @@ static int booke_wdt_stop(struct watchdo
+ 		return 0;
+ 	}
+ 
+-	on_each_cpu(__booke_wdt_disable, NULL, 0);
++	on_each_cpu(__booke_wdt_disable, NULL, 1);
+ 	pr_debug("watchdog disabled\n");
+ 
+ 	return 0;
 
 
