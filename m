@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874224;
-	b=ss2uSRlwzTVJC/pNudvW5Lx+b4D+s919bFIdv01Ez83i7uFPkGnmQ1dZBe0h6+OZuf41
-	 N0TiL16bI3C3V8g1Kh17nPzMUKdG4L6nYgqHtZC/rZDKgkPBynSC9HTVTJ3U1GU5P/IgE
-	 JCQ9IGEJQrN+laHAK8oJXgUbrVBBjOj2EbdDR7KYsd8Gei7+RqffYqF8A2mJS7QrI1MHZ
-	 rZ1+tWG2k/3Omi6yZ7fvzCryly5XTZzdQDeReaf0bazWEFzzXX6loAHFWrfAn4vQRnylR
-	 VSA8/m9MEjA0MK5MsldMNXBCdZf9miEbb4ib+lTA5xNg72eaaEZmXo+35V4wxbbr0/A==
+	t=1797874226;
+	b=mahfOqM3qxU6zppaArRiPaNvwF8t9gdl/p66qLn0RO2LWZyMH67uH8savO2PU0jmdXgj
+	 O0CoX32YEr3ikKOnCgQuuJ2ZsHyVv9sPRkNiNUyLttpGJ1LAtYEbNLlgNAirCPA6ZlPCk
+	 D1d9YJc9sjVl8FmoVUFqgULXplel+hSZDwFDjK9XfESgM8cwzhXsBHL5YxCQ39kIH555S
+	 Y3CEuNmHinvyIkvntBzu/kC/ICkopjGYncGuAlw9Mn3I1FBhO4UiT34JjkhcMx4YPqEh9
+	 n172RbNF3guFaZBW1iGMq5da6VrO9IegHWUFIVUDDrzoyNk6LQy72ssE2nKVvfXzekA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874224;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874226;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=aAtUGzzt+hj60h/0Oinez1ezp0XPsbvL03y1yCJu8YE=;
-	b=Vh5G3Uo/7m9IsfDWto3M0Ktrroyt5ou96/Gl4c2y2Ni9OtGD0hRlBg9nxio44njncDo3
-	 NzUDseSNzzUpcWRHs6ReiS2MPw/ioBeBUGJdGxypNTyQ6SdAx7PYbYcfuAeiH1xM0Nxex
-	 67Vvz4GonRBOPTIhnxZETwAxVx0bs+cjK6aV2BNOVFtCSvnYbEQXR9HfjAIqivgT6TggX
-	 6hs5YuLnkPzY4uoPJf21QAW/AslAq0GK/JffNyMTr2VhTq/Hq6l8JR8nifxK3AsyWMalc
-	 V8OC+djrJmI1sAXwBb4snhuSFQqYiOVBdywP7hkhaK3AK3jkG0DzGMqo0ulJKGQjCIw==
+	bh=JH+drcvJV+Glj26x+JUqXjfqBnLNtMNn1LZiOG4W4Ec=;
+	b=r+w2AuC1topRKgzWB51FzvEs/tj83VaRsY3wfD+62VamZ8J9n2N6BrEg31ptrpjvBDGd
+	 h6CmjmVH6n/h1kZMDH1p59Uy4sPL/Vemuqie6wAS7tOswyvM9sWwg/5zlm0WTeMAyTPVD
+	 qGOvoTSDEQncUxCkihHvmxEFbZEBaTlQP5Nei9UYVAJ1XS07SjwkngN2jW7aNL7muL8+y
+	 kdW+drkiRGQrITff14J3yi9ldhw9uZUXBozPISuh9alVoMVcxkS1q47/j3V+I8qm1K3+c
+	 TifjvRsbtoskodOu1Unzbn4u5Zi6Bf0oa60kPbFSIDtcOFC6H7tLIdtLzjtqkWOez3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hT3VhMZx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bl2e7HU5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C09460F90D4;
-	Mon, 21 Dec 2026 17:30:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 203656096F4E;
+	Mon, 21 Dec 2026 17:30:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hT3VhMZx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8F9A1F000DD;
-	Mon, 21 Dec 2026 17:30:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bl2e7HU5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1A931F000DD;
+	Mon, 21 Dec 2026 17:30:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874224;
-	bh=aAtUGzzt+hj60h/0Oinez1ezp0XPsbvL03y1yCJu8YE=;
+	s=k20260515; t=1797874226;
+	bh=JH+drcvJV+Glj26x+JUqXjfqBnLNtMNn1LZiOG4W4Ec=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hT3VhMZxnYWGyN0AvpQHt49tmixntdGu2tqpRg/DFh9EM/Gi/kR+0K34QKSfCYrKR
-	 II6BsnzFFJCi/DaNF153u8roXlWqvS/gbuVt1ac2oc7yCuBHihixaZdAHa9apBHz+m
-	 RkpyOJ8PKZSC/T7mTgqerz6py95g1eTA4b8FXBGybMWAcrdql/lfYbI5w2uJ/r/heO
-	 qFqp0t2rdz8IpWTufe3tgII9q7wlj5GUbE7Cw0gx5Ap9rJIaFMyQL8s0OSyz78U03r
-	 Qv+4ZqrgQ54qIiXZ8VkjaC0x9GbhzlsLB/bE9ziaoq32LR3YrzJrACm9uLkZG8hEey
-	 7CFwIl6nLvDIA==
+	b=bl2e7HU5iylWFZmKaDKfZpVBdBy+UOHhooIaOETTQ48e1QRWGiSO4Ereq31eh9mh3
+	 +W+K/g5Yatt9Q1gapd97TvrudwM38JMYuXaz27PRUgo9QikEglgi3+aDfFpJZGoV2m
+	 ToyzHorye/NnDiSjZfnAr1Eh4cw/0zjfDIll2S2Nyznx05FppteaGOHcS50IrMAFCt
+	 r63hhujXjusnt94cHSGiIaFil2S2S/F9hpcFOOmiIPe5Sm0rnwhj1fr5rm0RVFAPQd
+	 RpfUZ6+NN01iiTBOlFwB16YpYKbQj/9cAHuXxW7gGEIg+icqlouid2qFakvuigWT5n
+	 BkngpIlz90apg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Antonio Quartulli <antonio@openvpn.net>,
+Cc: hanzhijian <hanzhijian1991@gmail.com>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	shuah@kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+	hongxing.zhu@nxp.com,
+	l.stach@pengutronix.de,
+	lpieralisi@kernel.org,
+	bhelgaas@google.com,
+	shawnguo@kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] selftests: ovpn: wait for the TCP server key setup before traffic
-Date: Mon, 21 Dec 2026 11:57:43 -0500
-Message-ID: <20261221171316.1184659-548-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] PCI: imx6: Fix pwrctrl device leak on PM runtime setup failure
+Date: Mon, 21 Dec 2026 11:57:44 -0500
+Message-ID: <20261221171316.1184659-549-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,420 +75,332 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Antonio Quartulli <antonio@openvpn.net>
+From: hanzhijian <hanzhijian1991@gmail.com>
 
-[ Upstream commit 03b7050e67e2d5335cfcec428934d9728d968764 ]
+[ Upstream commit 0031f76f73b86f711d0e4e95a967aea1821fb867 ]
 
-In TCP mode ovpn_add_peer() starts the server side from a background
-subshell that first listens for the incoming connections and then
-installs the data key of every peer. The subshell PID is discarded, so
-nothing synchronizes the test against the key installation.
+In imx_pcie_probe(), after pci_pwrctrl_create_devices() creates the
+pwrctrl devices, the error paths for imx_add_pcie_ep() and
+dw_pcie_host_init() both jump to err_pwrctrl_destroy to tear them down.
+However, the error path for devm_pm_runtime_set_active_enabled() returns
+directly, leaking the pwrctrl devices.
 
-The sleep 5 that follows does not cover it: it elapses while "listen" is
-still waiting for connections, and the peers only connect in the
-subsequent ovpn_add_peer() iterations, so the key loop starts well after
-that sleep has expired. Until now the test happened to work because of
-the unrelated delays that ran in between.
+Jump to err_pwrctrl_destroy instead so the pwrctrl devices are cleaned
+up on this error path too.
 
-Record the PID of the background subshell and wait for it once all the
-peers have been registered, which is the earliest point at which
-"listen" can have returned. A peer that was not given a key yet would
-otherwise drop the server-to-client packets and make the first ping
-fail.
-
-Signed-off-by: Antonio Quartulli <antonio@openvpn.net>
+Signed-off-by: hanzhijian <hanzhijian1991@gmail.com>
+Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260822012205.2459806-1-hanzhijian1991@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `03b7050e67e2` to the checked-out v7.3.6 tree.** Both OpenVPN
-TCP selftests can finish network setup while the server is still
-installing peer keys. That makes a ping failure ambiguous: the test can
-report a networking regression when it sent traffic too early. The patch
-applies cleanly, and isolated tests against both local setup functions
-confirmed that it waits for every key and reports which setup command
-failed. The benefit is reliable stable-kernel testing. The principal
-verified drawback is a temporary log left behind on timeout.
+The i.MX6 PCIe probe path in this tree still leaks pwrctrl devices when
+runtime PM setup fails. The one-line cleanup belongs in v7.3.6.
 
-## Phase 1 — Commit message
+This tree is Linux 7.3.6 (`1a0388846138e`). Commit `0031f76f73b8` ("PCI:
+imx6: Fix pwrctrl device leak on PM runtime setup failure") is not an
+ancestor of HEAD. The buggy `return ret` is still in `imx_pcie_probe()`,
+and the patch applies cleanly here (one hunk, 33 lines of offset).
 
-- **1.1 Record:** Subsystem `selftests: ovpn`. Action `wait`. The intent
-  is to finish TCP server key setup before generating test traffic.
-- **1.2 Record:** The sole trailer is `Signed-off-by: Antonio Quartulli
-  <antonio@openvpn.net>`. The commit has no `Fixes`, `Reported-by`,
-  `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`, or stable `Cc`
-  trailer.
-- **1.3 Record:** The server runs `listen` and then the per-peer
-  `new_key` loop in a background shell. The five-second sleep expires
-  before the test starts connecting clients. It therefore cannot certify
-  completion of a key loop that needs those connections first. The
-  author identifies a possible first-ping failure and gives no affected
-  version, failure rate, or crash trace. [Original submission](https://l
-  ore.kernel.org/all/20260930222542.3839327-6-antonio@openvpn.net/)
-- **1.4 Record:** This is an explicit test-ordering fix. It also
-  corrects error reporting: an earlier peer’s key installation can fail
-  even when the final peer’s installation succeeds.
+## Phase 1: Commit message forensics
 
-## Phase 2 — Diff analysis
+**Step 1.1**
+Record: [PCI: imx6] [Fix] [pwrctrl devices leaked when PM runtime setup
+fails in probe]
 
-- **2.1 Record:** `common.sh` changes by +59/−2. `test.sh` and `test-
-  close-socket.sh` each gain two lines. The total is **+63/−2 across
-  three selftest scripts**. The patch modifies `ovpn_add_peer()` and
-  both definitions of `ovpn_prepare_network()`. It adds
-  `ovpn_wait_tcp_keys()` and `ovpn_dump_tcp_keys_log()`.
-- **2.2 Record:** The first `common.sh` hunk saves the background PID
-  and output, attempts every key installation, and retains failure
-  status if any installation fails. The second hunk adds a wait with a
-  default 30-second deadline, collects the child’s status, and prints
-  its saved output on failure. Each test script adds the wait
-  immediately after its registration loop, before configuring peer
-  timeouts or sending traffic. [Final
-  patch](https://lists.openwall.net/netdev/2026/10/12/379)
-- **2.3 Record:** The bug is a race between two userspace test
-  processes. Registering the last client allows the server to finish
-  accepting connections. It does not establish that the server has
-  installed any particular peer’s key.
-- **2.4 Record:** The wait is correctly placed: waiting during server
-  registration would block the same test shell that still has to connect
-  the clients. The normal and key-failure paths remove the log. The
-  timeout path returns before `rm -f`, and killing the subshell targets
-  only that PID. The existing exit cleanup separately targets `ovpn-cli`
-  processes. I confirmed the log leak in the shell test. [Final
-  review](https://lists.openwall.net/netdev/2026/10/13/378)
+**Step 1.2**
+Record: Signed-off-by: hanzhijian \<hanzhijian1991@gmail.com\>; Signed-
+off-by: Manivannan Sadhasivam
+\<manivannan.sadhasivam@oss.qualcomm.com\>; Link: https://patch.msgid.li
+nk/20260822012205.2459806-1-hanzhijian1991@gmail.com. No Fixes:,
+Reported-by:, Tested-by:, Reviewed-by:, Acked-by:, or Cc: stable tag.
+That absence is expected for a commit under manual review.
 
-## Phase 3 — Git history
+**Step 1.3**
+Record: After `pci_pwrctrl_create_devices()` succeeds, failures from
+`imx_add_pcie_ep()` and `dw_pcie_host_init()` jump to
+`err_pwrctrl_destroy`. A failure from
+`devm_pm_runtime_set_active_enabled()` returns immediately, so those
+pwrctrl platform devices stay registered. No stack trace, reproducer, or
+version range is in the message. Root cause is a missed error-path jump.
 
-- **3.1 Record:** Blame and the original diff identify `959bc330a439` as
-  introducing the background `listen`/`new_key` sequence and `sleep 5`.
-  It first appeared in the v6.16 development cycle and is an ancestor of
-  this checkout. `7c29665a3a3c` later renamed helpers and variables
-  while retaining that sequence.
-- **3.2 Record:** There is no `Fixes` target to follow. I verified the
-  introduction independently against the original file and release
-  ancestry.
-- **3.3 Record:** `1be93bb979ab` introduced the TAP command flow used
-  here. `6c9b1dc218fe` serialized notification-listener startup, and
-  `006208026819` added peer-address validation. Neither waits for server
-  keys. The candidate was posted in a series and is independently
-  applicable.
-- **3.4 Record:** The local `MAINTAINERS` entry names Antonio Quartulli
-  as OpenVPN data-channel-offload maintainer and covers this selftest
-  directory. He authored the original tests and earlier fixes to the
-  test CLI’s TCP socket creation and address handling. [Local maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:20522)
-- **3.5 Record:** The preceding series patch, `5a5c645415c2`, moved a
-  0.3-second capture delay out of the TCP path. That commit is absent
-  from v7.3.6. The local delay can mask the race in `test.sh`, but it
-  does not check key readiness. `test-close-socket.sh` has no such
-  capture delay. The candidate uses no facility introduced by
-  `5a5c645415c2`.
+**Step 1.4**
+Record: This is an explicit bug fix, not a cleanup disguised as one.
 
-## Phase 4 — Mailing-list research
+## Phase 2: Diff analysis
 
-- **4.1 Record:** `b4 dig` found the September 30 submission by author
-  and subject after its patch-ID query returned an error. Its revision
-  listing was incomplete. The cover letters establish that the fix first
-  appeared in batch v2. V3 added a deadline and propagated failures from
-  every peer after Sashiko review. V4 added the dedicated log. I
-  verified that the October 12 v4 patch and the commit have identical
-  patch IDs. The final review flagged log cleanup and possible PID
-  reuse. I found no patch-specific NAK or stable nomination in the
-  retrieved threads. [V2
-  submission](https://lists.openwall.net/netdev/2026/09/30/694) · [V3
-  cover letter](https://lists.openwall.net/netdev/2026/10/07/234) · [V4
-  cover letter](https://lists.openwall.net/netdev/2026/10/12/372) ·
-  [Final review](https://lists.openwall.net/netdev/2026/10/13/378)
-- **4.2 Record:** `b4 dig -w` listed netdev, Antonio Quartulli, Sabrina
-  Dubroca, Ralf Lici, Jakub Kicinski, Paolo Abeni, Andrew Lunn, David S.
-  Miller, and Eric Dumazet. The final posting confirms those recipients.
-  The recorded patch-specific feedback was automated review. [Final
-  posting](https://lists.openwall.net/netdev/2026/10/12/379)
-- **4.3 Record:** The commit links no separate bug report. I found no
-  independent failure log or affected-user count in the threads
-  examined. The author’s explanation and the local shell test establish
-  the ordering defect.
-- **4.4 Record:** The final posting was patch 5 of 6. Patch 4 changed
-  TCP socket and capture behavior. The key wait applied and passed the
-  focused checks without patch 4. [Series cover
-  letter](https://lists.openwall.net/netdev/2026/10/12/372)
-- **4.5 Record:** I found no stable-specific discussion in the material
-  retrieved. Direct stable-archive searches returned HTTP errors, so the
-  broader mailing-list history remains unverified.
+**Step 2.1**
+Record: `drivers/pci/controller/dwc/pci-imx6.c`, +1/−1. Function:
+`imx_pcie_probe()`. Scope: single-file, one-line error-path fix.
 
-## Phase 5 — Code semantics
+**Step 2.2**
+Record: In the `IMX_PCIE_FLAG_PM_RUNTIME` block, `if (ret < 0) return
+ret;` becomes `goto err_pwrctrl_destroy`. That label destroys pwrctrl
+devices unless `ret == -EPROBE_DEFER`, then returns `ret`. Affected
+path: i.MX95 host probe, after pwrctrl devices have been created and
+runtime PM setup fails.
 
-- **5.1 Record:** The affected functions are `ovpn_add_peer()`, both
-  scripts’ `ovpn_prepare_network()`, and the two new wait and log
-  helpers.
-- **5.2 Record:** `test-tcp.sh` and `test-symmetric-id-tcp.sh` use
-  `test.sh`. `test-close-socket-tcp.sh` uses `test-close-socket.sh`.
-  Both setup functions call `ovpn_add_peer()` through `ovpn_cmd_ok()`.
-  Its underlying wrapper calls the function in the current shell, so the
-  later wait can collect the saved child’s status. [Command
-  wrapper](/home/sasha/linux-
-  cve/tools/testing/selftests/net/ovpn/common.sh:51)
-- **5.3 Record:** The local CLI’s `CMD_LISTEN` accepts and registers
-  each peers-file entry, receives test data, then daemonizes. Once the
-  foreground CLI returns, the background shell can run `new_key` for
-  each server peer. The new wait polls that shell and retrieves its exit
-  status. [CLI listener](/home/sasha/linux-
-  cve/tools/testing/selftests/net/ovpn/ovpn-cli.c:2012)
-- **5.4 Record:** Both scripts send pings from the server namespace. On
-  transmit, `ovpn_encrypt_one()` returns false if the primary key is
-  missing. Its caller `ovpn_send()` increments the transmit-drop counter
-  and frees the packet. This verifies the packet-loss mechanism
-  described in the commit. [Transmit path](/home/sasha/linux-
-  cve/drivers/net/ovpn/io.c:312)
-- **5.5 Record:** UDP installs server keys synchronously. The other
-  caller in `test-mark.sh` installs its own server keys before
-  registering clients. Neither path needs the TCP wait. [Peer
-  setup](/home/sasha/linux-
-  cve/tools/testing/selftests/net/ovpn/common.sh:224) · [Mark
-  selftest](/home/sasha/linux-cve/tools/testing/selftests/net/ovpn/test-
-  mark.sh:40)
+**Step 2.3**
+Record: [Error-path resource leak] `pci_pwrctrl_create_devices()`
+registers platform devices via `of_platform_device_create()`. The early
+return skips `pci_pwrctrl_destroy_devices()`, so those devices and the
+`OF_POPULATED` flag remain. The same label is already used for the two
+neighboring failures.
 
-## Phase 6 — Local applicability
+**Step 2.4**
+Record: Obviously correct and minimal. `devm` runtime-PM state is
+released by devres on any probe error, including this `goto`. For
+`-EPROBE_DEFER`, the label intentionally keeps the devices, which
+matches the other probe failures and matches
+`pci_pwrctrl_create_device()` being idempotent when the device already
+exists. No API or locking change.
 
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
-  `1a0388846138`. The local TCP branch still backgrounds the key loop
-  and discards its PID. [Local TCP setup](/home/sasha/linux-
-  cve/tools/testing/selftests/net/ovpn/common.sh:264)
-- **6.2 Record:** `git apply --check --verbose` succeeded for all three
-  files. The two `common.sh` hunks applied with a six-line offset. No
-  edits or prerequisite backports were needed.
-- **6.3 Record:** The checked-out code and path-limited history show no
-  equivalent wait. The notification-startup and packet-capture sleeps
-  address different events. [Baseline traffic](/home/sasha/linux-
-  cve/tools/testing/selftests/net/ovpn/test.sh:129) · [Close-socket
-  test](/home/sasha/linux-cve/tools/testing/selftests/net/ovpn/test-
-  close-socket.sh:23)
+## Phase 3: Git history
 
-## Phase 7 — Subsystem context
+**Step 3.1**
+Record: The early `return ret` was added by `c2b9620359b759` ("PCI:
+imx6: Add runtime PM support for i.MX95", Richard Zhu, 2026-07-15).
+`pci_pwrctrl_create_devices()` and `err_pwrctrl_destroy` were added by
+`2c5768344f88b8` (Sherry Sun, 2026-07-13). Both commits are ancestors of
+HEAD. `git blame` still attributes lines 2009–2011 to `c2b9620359b759`.
 
-- **7.1 Record:** **PERIPHERAL in runtime scope.** The change is
-  confined to OpenVPN networking selftests. Its users are people and CI
-  systems validating the driver.
-- **7.2 Record:** The last 20 local commits touching the selftest
-  directory include timeout adjustments, ping-count reductions, listener
-  serialization, and address-validation coverage. The suite is actively
-  maintained.
+**Step 3.2**
+Record: No Fixes: tag. The leak exists only once both of those commits
+are present, which they are in v7.3.6.
 
-## Phase 8 — Impact and risk
+**Step 3.3**
+Record: `5e42da3737b9d` ("PCI: imx6: Fix resource leaks in probe error
+paths") is already in this tree. Its message names this exact early
+return, but its diff only adds `imx_pcie_detach_pd_action()` for power
+domains. Upstream `1e184f38851ff` has parent `0031f76f73b8` and already
+contains `goto err_pwrctrl_destroy`; that line was never part of
+`1e184f`'s own diff, so the 7.3 backport left `return ret` in place.
+Standalone one-line fix, not a multi-patch series.
 
-- **8.1 Record:** The affected population runs the OpenVPN TCP selftests
-  with the driver and network-namespace support available. The local
-  test configuration requests `CONFIG_OVPN=m` and `CONFIG_VETH=y`.
-  [Selftest configuration](/home/sasha/linux-
-  cve/tools/testing/selftests/net/ovpn/config)
-- **8.2 Record:** The trigger is traffic reaching a peer before its
-  server key is installed. The harness creates namespaces and configures
-  interfaces, which requires the corresponding namespace privileges. The
-  defect is reachable through ordinary selftest execution. Its frequency
-  on unmodified v7.3.6 systems is unverified.
-- **8.3 Record:** **MEDIUM for test reliability.** The kernel can drop a
-  packet as designed, while the harness reports a failed networking
-  test. A genuine `new_key` failure can also be misreported later as a
-  ping failure.
-- **8.4 Record:** **Moderate benefit, low backport risk.** Reliable
-  pass/fail results and direct setup diagnostics justify the change for
-  stable validation. The timeout-log leak is verified. PID reuse was
-  raised in review, but I did not observe it. [Review
-  discussion](https://lists.openwall.net/netdev/2026/10/13/378)
+**Step 3.4**
+Record: hanzhijian also authored the power-domain leak fix above.
+Manivannan Sadhasivam, a PCI controller maintainer, committed
+`0031f76f73b8` on 2026-09-01.
 
-## Phase 9 — Synthesis
+**Step 3.5**
+Record: No prerequisite commit is required. `git apply --check` of
+`0031f76f73b8` succeeds at line 2008 (offset 33). It does not depend on
+code that is missing here. The devm power-domain cleanup already in this
+tree runs on every failed probe return, so the `goto` does not
+reintroduce the domain leak the bot asked about.
 
-- **9.1 Record:** In favor are a verified local ordering defect, a
-  confirmed packet-drop path, an independently applicable patch, and
-  focused tests of both callers. Against are the limited impact outside
-  testing and incomplete timeout cleanup. The real-network failure rate
-  and a full v7.3.6 integration run remain unverified.
-- **9.2 Record:** Assessment against the [local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:7):
+## Phase 4: Mailing list
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Correct and tested | PASS | Both setup functions waited for delayed
-  keys and surfaced an injected failure on the first of two peers.
-  Testing used stubbed networking. |
-  | Real user-affecting bug | PASS | Both original setup functions
-  returned while keys were still outstanding in the controlled test. |
-  | Important issue | PASS | A false regression result compromises the
-  TCP selftest’s purpose. Severity is medium and confined to validation.
-  |
-  | Small and contained | PASS | Three scripts, 65 changed lines, 95
-  lines counting standard diff context. |
-  | No new feature or API | PASS | The timeout setting is internal to
-  the selftest. The patch changes no kernel source or UAPI. |
-  | Applies to this tree | PASS | Clean apply check and successful
-  application to temporary copies of the local files. |
+**Step 4.1**
+Record: `b4 dig -c 0031f76f73b8` found https://patch.msgid.link/20260822
+012205.2459806-1-hanzhijian1991@gmail.com (lore: https://lore.kernel.org
+/all/20260822012205.2459806-1-hanzhijian1991@gmail.com/). One revision
+only. Thread is the patch, a sashiko-bot reply, and "Applied, thanks!"
+from Manivannan Sadhasivam on 2026-09-01 (`0031f76f73b8`). No NAK. The
+bot did not object to the `goto`; it pointed at two pre-existing issues
+(power-domain leak, and `imx_add_pcie_ep()` ignoring
+`imx_pcie_host_init()`). The domain leak is what `1e184f38851ff` later
+fixed. No reviewer asked for Cc: stable.
 
-- **9.3 Record:** No device-ID, quirk, device-tree, build, or
-  documentation exception applies.
-- **9.4 Record:** Backport this commit on its own. The test needs a key-
-  completion check with the TCP behavior already present in v7.3.6.
+**Step 4.2**
+Record: Original To/Cc included Richard Zhu, Lucas Stach, Lorenzo
+Pieralisi, Krzysztof Wilczyński, Manivannan Sadhasivam, Bjorn Helgaas,
+Frank Li, Rob Herring, linux-pci, linux-arm-kernel, and imx. The
+maintainer who applied it is the PCI DWC maintainer.
 
-## Verification
+**Step 4.3**
+Record: No user bug report and no syzbot report. The bot reply is a
+review of this patch, not an independent crash report. Severity is from
+code inspection: leaked pwrctrl platform devices on a failed probe.
 
-| Phase | Verification action and result |
-|---|---|
-| 1 | Located the commit by exact subject in path-limited history. `git
-show` matched the supplied message, sole trailer, and six before/after
-blob IDs. |
-| 2 | Inspected all four hunks and counted changes with Git. Read the
-wrapper and exit cleanup. The focused timeout test confirmed failure
-status and the retained log. |
-| 3 | Blamed the TCP branch and both registration loops. Read
-`959bc330a439` and checked ancestry against `HEAD`, v6.15, and
-v6.16-rc1. Examined file history, author history, `MAINTAINERS`, and the
-preceding TCP_NODELAY diff. |
-| 4 | Ran `b4 dig`, `-a`, and `-w`. Read the submission and review
-threads, then compared the final email diff with the commit using `git
-patch-id --stable`. Both yielded
-`0d2aa4424509f695420ffc739e66066a05598ca0`. Direct archive search errors
-limited the negative findings about separate bug reports and stable
-discussion. |
-| 5 | Semcode was unavailable. Traced script callers, the TAP wrapper,
-CLI accept/receive/key operations, and the driver transmit path in local
-source. Checked UDP, the mark test, and existing listener cleanup for
-analogous behavior. |
-| 6 | Verified the Git tag, HEAD, and Makefile version. Checked local
-file history and ran `git apply --check --verbose`. Confirmed the
-reviewed working-tree files were unchanged afterward. |
-| 7 | Read the selftest Makefile, configuration, maintainer entry, and
-last 20 directory commits to verify scope, entry points, and activity. |
-| 8 | Applied the patch to temporary copies and ran `bash -n` on all
-three scripts. With networking stubbed, both original setup functions
-returned before delayed keys. Both patched functions waited and
-propagated a first-peer error even when the second peer succeeded. The
-no-PID and timeout checks also passed. An initial harness suppressed
-Bash `errexit` while collecting status. The reported results are from
-the corrected harness using the scripts’ error behavior. |
-| 9 | Compared the results with the checked-out stable rules.
-**Unverified:** end-to-end TCP traffic on v7.3.6, failure frequency, and
-PID reuse. The host was running a different kernel, the local `ovpn-cli`
-binary was absent, and the test process had no effective capabilities.
-Intermittent sandbox mount failures were retried for the local checks. |
+**Step 4.4**
+Record: Single patch. The later resource-leak commit is a separate
+follow-up whose upstream parent is this fix. This change does not need
+the follow-up in order to be correct.
+
+**Step 4.5**
+Record: A lore stable search for this subject did not turn up a stable-
+list thread about the patch. No recorded reason to keep it out.
+
+## Phase 5: Code semantics
+
+**Step 5.1**
+Record: `imx_pcie_probe()` only.
+
+**Step 5.2**
+Record: Called as `.probe` of `imx_pcie_driver` (`imx6q-pcie`),
+registered from `device_initcall(imx_pcie_init)`. `suppress_bind_attrs =
+true`. Boot-time probe of `fsl,imx95-pcie`, not a syscall hot path.
+
+**Step 5.3**
+Record: On this path the function calls `pci_pwrctrl_create_devices()`,
+`pm_runtime_no_callbacks()`, `devm_pm_runtime_set_active_enabled()`,
+and, after the fix, `pci_pwrctrl_destroy_devices()` via
+`err_pwrctrl_destroy`. `devm_pm_runtime_set_active_enabled()` can fail
+from `__pm_runtime_set_status()` (`-EAGAIN` if runtime PM is already
+enabled, `-EBUSY` if the parent is not runtime-active, or a supplier
+`pm_runtime_get_sync()` error) and from `devm_add_action_or_reset()`
+(`-ENOMEM`). `devm_pm_runtime_enable()` also ends in
+`devm_add_action_or_reset()`.
+
+**Step 5.4**
+Record: Reachable on every i.MX95 root-complex probe.
+`IMX_PCIE_FLAG_PM_RUNTIME` is set only on `IMX95` host mode; the
+endpoint variants, including `IMX95_EP`, do not take this branch. An
+unprivileged user cannot trigger it.
+
+**Step 5.5**
+Record: The two other failures after `pci_pwrctrl_create_devices()`
+already use `err_pwrctrl_destroy`. This is the remaining direct return.
+
+## Phase 6: This tree
+
+**Step 6.1**
+Record: The bug is present at `drivers/pci/controller/dwc/pci-
+imx6.c:2009-2011`. It arrived with the July 2026 i.MX95 runtime-PM
+commit, which is in v7.3.6. `git describe HEAD` is `v7.3.6`.
+
+**Step 6.2**
+Record: Clean apply with a line offset. Context around
+`devm_pm_runtime_set_active_enabled()` matches. `git apply --check`
+reported "Hunk #1 succeeded at 2008 (offset 33 lines)."
+
+**Step 6.3**
+Record: No other commit in this tree changes that `return ret`.
+`0031f76f73b8` is not an ancestor of HEAD (`git merge-base --is-
+ancestor` failed). Upstream, `1e184f38851ff` already sits on top of this
+fix and still has the `goto`.
+
+## Phase 7: Subsystem
+
+**Step 7.1**
+Record: PCI DesignWare i.MX host driver (`CONFIG_PCI_IMX6_HOST`, built-
+in). Criticality: IMPORTANT for i.MX95 PCIe, platform-specific rather
+than core kernel.
+
+**Step 7.2**
+Record: Active through 2026 (runtime PM, pwrctrl move, probe-leak
+fixes). The buggy block is new in this series, and the fix missed v7.3
+while landing in the v7.4 PCI queue (`tags/pci-v7.4-changes`).
+
+## Phase 8: Impact and risk
+
+**Step 8.1**
+Record: Platform-specific. i.MX95 PCIe host with `CONFIG_PCI_IMX6_HOST`,
+and only when runtime PM setup fails after pwrctrl devices were created.
+
+**Step 8.2**
+Record: Trigger is probe failure of
+`devm_pm_runtime_set_active_enabled()`, not the normal success path.
+Deferred probe (`-EPROBE_DEFER`) keeps today's behavior because
+`err_pwrctrl_destroy` skips teardown for that code. Hard failures
+(`-EAGAIN`, `-EBUSY`, supplier resume errors, `-ENOMEM`) leak once per
+failed probe. Not triggerable by an unprivileged user.
+
+**Step 8.3**
+Record: Orphaned pwrctrl platform devices for the rest of the boot.
+`slot_pwrctrl_probe()` grabs regulators and an optional clock but does
+not enable them; `power_on` runs later, which this failure never
+reaches. Failure mode is a device leak, not a panic or stuck rails.
+Severity: MEDIUM.
+
+**Step 8.4**
+Record: Benefit is real for i.MX95 boards that fail this probe:
+registered children and `OF_POPULATED` are cleared, consistent with the
+other error paths. Risk is very low (one line, existing helper, devres
+still tears down runtime PM and power domains). Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1**
+For: real leak of devices created by `pci_pwrctrl_create_devices()`; the
+fix matches the two existing jumps to `err_pwrctrl_destroy`; one line;
+maintainer applied it; it is already the parent of the resource-leak
+commit that v7.3.6 backported without this line; `git apply --check`
+succeeds on this tree.
+Against: i.MX95 host only, error path only, no crash or data corruption,
+no user or syzbot report, no Tested-by.
+Unresolved: none that affect the verdict. No stable-list discussion was
+found.
+
+**Step 9.2**
+1. Obviously correct and tested? PASS. The change is the same cleanup
+   the function already uses; the PCI maintainer applied it. There is no
+   separate Tested-by.
+2. Fixes a real bug that affects users? PASS. Failed i.MX95 probe leaves
+   pwrctrl platform devices registered.
+3. Important issue? PASS as an "oh, that's not good" resource leak
+   (stable-kernel-rules). Severity is MEDIUM, not a crash.
+4. Small and contained? PASS. One line in one function.
+5. No new features or APIs? PASS.
+6. Can apply to this tree? PASS. `git apply --check` succeeded.
+
+**Step 9.3**
+Record: Not a device-ID, quirk, DT, build, or documentation exception.
+It is a straight error-path leak fix.
+
+**Step 9.4**
+v7.3.6 contains the bug and the neighboring cleanup, and it already took
+the follow-up that was committed on top of this fix upstream. The
+missing line is the actual pwrctrl teardown. It should be backported.
+
+Verification:
+- [Phase 1] Parsed the commit message: leak of pwrctrl devices when
+  `devm_pm_runtime_set_active_enabled()` fails; tags are two Signed-off-
+  by lines and one Link.
+- [Phase 2] Diff is one line in `imx_pcie_probe()`: `return ret` to
+  `goto err_pwrctrl_destroy`.
+- [Phase 2] Read `err_pwrctrl_destroy`: destroys devices only when `ret
+  != -EPROBE_DEFER`.
+- [Phase 3] `git blame`: early return from `c2b9620359b759`;
+  create/destroy label from `2c5768344f88b8`. Both are ancestors of
+  HEAD.
+- [Phase 3] `git merge-base --is-ancestor 0031f76f73b8 HEAD` is false.
+  Parent of that commit is `v7.3-rc1`. `name-rev` places it in
+  `tags/pci-v7.4-changes`.
+- [Phase 3] `1e184f38851ff` parent is `0031f76f73b8`. That tree already
+  has the `goto`. Its 7.3 backport `5e42da3737b9d` does not change the
+  `return ret` line. Current file still has `return ret` at lines
+  2009–2011.
+- [Phase 4] `b4 dig -c 0031f76f73b8` matched the Aug 22 patch. Full mbox
+  has three messages; Manivannan Sadhasivam applied it on 2026-09-01.
+  Bot review did not reject the change.
+- [Phase 4] Stable lore search found no thread about this fix.
+- [Phase 5] `imx_pcie_probe` is the platform probe from
+  `device_initcall`. `IMX_PCIE_FLAG_PM_RUNTIME` is only on the IMX95
+  host entry. `devm_pm_runtime_set_active_enabled()` failure returns
+  come from `__pm_runtime_set_status()` and
+  `devm_add_action_or_reset()`.
+- [Phase 5] `pci_pwrctrl_create_device()` uses
+  `of_platform_device_create()`; destroy uses `of_device_unregister()`
+  and clears `OF_POPULATED`. Generic pwrctrl probe does not enable
+  regulators; `power_on` is a later callback.
+- [Phase 6] `git describe HEAD` is `v7.3.6`. `git apply --check` of
+  `0031f76f73b8` succeeded at offset 33.
+- [Phase 8] Failure mode is a one-time device leak on i.MX95 host probe
+  failure, severity MEDIUM. Not reachable from an unprivileged syscall
+  (`suppress_bind_attrs` is set).
 
 **YES**
 
- tools/testing/selftests/net/ovpn/common.sh    | 61 ++++++++++++++++++-
- .../selftests/net/ovpn/test-close-socket.sh   |  2 +
- tools/testing/selftests/net/ovpn/test.sh      |  2 +
- 3 files changed, 63 insertions(+), 2 deletions(-)
+ drivers/pci/controller/dwc/pci-imx6.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/net/ovpn/common.sh b/tools/testing/selftests/net/ovpn/common.sh
-index 5e9c81e885e66..e6977784a189e 100644
---- a/tools/testing/selftests/net/ovpn/common.sh
-+++ b/tools/testing/selftests/net/ovpn/common.sh
-@@ -262,14 +262,19 @@ ovpn_add_peer() {
- 		fi
- 	else
- 		if [ ${1} -eq 0 ]; then
-+			OVPN_TCP_KEYS_LOG=$(mktemp)
- 			(ip netns exec "${server_ns}" ${OVPN_CLI} listen tun0 \
- 				1 ${M_ID} ${OVPN_TCP_PEERS_FILE} && {
-+				rc=0
- 				for p in $(seq 1 ${OVPN_NUM_PEERS}); do
- 					ip netns exec "${server_ns}" \
- 						${OVPN_CLI} new_key tun0 ${p} \
--						1 0 ${OVPN_ALG} 0 data64.key
-+						1 0 ${OVPN_ALG} 0 data64.key \
-+						|| rc=1
- 				done
--			}) &
-+				exit ${rc}
-+			}) >"${OVPN_TCP_KEYS_LOG}" 2>&1 &
-+			OVPN_TCP_KEYS_PID=$!
- 			sleep 5
- 		else
- 			peer_ns="ovpn_peer${1}"
-@@ -287,6 +292,58 @@ ovpn_add_peer() {
- 	fi
- }
+diff --git a/drivers/pci/controller/dwc/pci-imx6.c b/drivers/pci/controller/dwc/pci-imx6.c
+index 59b23eb8e9562..9c8f39420b362 100644
+--- a/drivers/pci/controller/dwc/pci-imx6.c
++++ b/drivers/pci/controller/dwc/pci-imx6.c
+@@ -2008,7 +2008,7 @@ static int imx_pcie_probe(struct platform_device *pdev)
+ 			pm_runtime_no_callbacks(dev);
+ 			ret = devm_pm_runtime_set_active_enabled(dev);
+ 			if (ret < 0)
+-				return ret;
++				goto err_pwrctrl_destroy;
+ 		}
  
-+# In TCP mode the server accepts the peers and installs their data keys from a
-+# background subshell. "listen" returns once a connection has been accepted for
-+# every entry of the peers file, so the key installation runs after the last
-+# ovpn_add_peer() call. Wait for that subshell before generating any traffic,
-+# otherwise the first packets may race the key installation and get dropped for
-+# lack of a key.
-+#
-+# The wait is bounded: both the accept loop and the subsequent receive in
-+# ovpn-cli are unbounded, so a peer that never connects (for instance when
-+# OVPN_NUM_PEERS is smaller than the number of entries in the peers file) would
-+# otherwise hang the whole test instead of failing.
-+OVPN_TCP_KEYS_TIMEOUT=${OVPN_TCP_KEYS_TIMEOUT:-30}
-+
-+ovpn_wait_tcp_keys() {
-+	local deadline rc
-+
-+	[ -n "${OVPN_TCP_KEYS_PID:-}" ] || return 0
-+
-+	deadline=$((SECONDS + OVPN_TCP_KEYS_TIMEOUT))
-+	while kill -0 "${OVPN_TCP_KEYS_PID}" 2>/dev/null; do
-+		if [ "${SECONDS}" -ge "${deadline}" ]; then
-+			printf '%s\n' \
-+				"server-side key setup still running after ${OVPN_TCP_KEYS_TIMEOUT}s"
-+			kill "${OVPN_TCP_KEYS_PID}" 2>/dev/null
-+			wait "${OVPN_TCP_KEYS_PID}" 2>/dev/null
-+			ovpn_dump_tcp_keys_log
-+			return 1
-+		fi
-+		sleep 0.2
-+	done
-+
-+	wait "${OVPN_TCP_KEYS_PID}"
-+	rc=$?
-+
-+	# ovpn_cmd_run() has already removed the temporary file this subshell
-+	# inherited, so without this its output would be lost and a failed
-+	# new_key would only show up later as a ping failure.
-+	if [ "${rc}" -ne 0 ]; then
-+		ovpn_dump_tcp_keys_log
-+	fi
-+	rm -f "${OVPN_TCP_KEYS_LOG}"
-+
-+	return "${rc}"
-+}
-+
-+ovpn_dump_tcp_keys_log() {
-+	[ -s "${OVPN_TCP_KEYS_LOG:-}" ] || return 0
-+
-+	printf '%s\n' "--- server-side key setup output ---"
-+	cat "${OVPN_TCP_KEYS_LOG}"
-+}
-+
- ovpn_compare_ntfs() {
- 	local diff_rc=0
- 	local diff_file
-diff --git a/tools/testing/selftests/net/ovpn/test-close-socket.sh b/tools/testing/selftests/net/ovpn/test-close-socket.sh
-index ec9a51bbf3c92..142dc14e2606c 100755
---- a/tools/testing/selftests/net/ovpn/test-close-socket.sh
-+++ b/tools/testing/selftests/net/ovpn/test-close-socket.sh
-@@ -37,6 +37,8 @@ ovpn_prepare_network() {
- 		ovpn_cmd_ok "register peer${p} in overlay" ovpn_add_peer "${p}"
- 	done
- 
-+	ovpn_cmd_ok "wait for server-side key setup" ovpn_wait_tcp_keys
-+
- 	for p in $(seq 1 ${OVPN_NUM_PEERS}); do
- 		peer_ns="ovpn_peer${p}"
- 		ovpn_cmd_ok "set peer0 timeout for peer ${p}" \
-diff --git a/tools/testing/selftests/net/ovpn/test.sh b/tools/testing/selftests/net/ovpn/test.sh
-index 392109d5e14e2..fad182b98081a 100755
---- a/tools/testing/selftests/net/ovpn/test.sh
-+++ b/tools/testing/selftests/net/ovpn/test.sh
-@@ -45,6 +45,8 @@ ovpn_prepare_network() {
- 		ovpn_cmd_ok "register peer${p} in overlay" ovpn_add_peer "${p}"
- 	done
- 
-+	ovpn_cmd_ok "wait for server-side key setup" ovpn_wait_tcp_keys
-+
- 	for p in $(seq 1 ${OVPN_NUM_PEERS}); do
- 		peer_ns="ovpn_peer${p}"
- 		ovpn_cmd_ok "set peer0 timeout for peer ${p}" \
+ 		if (imx_check_flag(imx_pcie, IMX_PCIE_FLAG_SKIP_L23_READY))
 -- 
 2.53.0
 
