@@ -1,62 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874208;
-	b=VZC1YOc1pdasYkrx54iu58A9jqdW2yxF1SMtRYoV19khVzS9DnWyfbXLPCFl0j+kzqWQ
-	 JOd4ElLuxJLrtlauuzthXWxKq/pX65knILnEv569/494MbF5EzBzK0O5ZfAizlrk1JuSF
-	 MiwykbPELLG5m6tMYMQ4Mb85jM70syCgsmK6gIDa1v72SYgfEepeRLs2iNXJU1yWEqbDq
-	 rzJPeKB8vJeuTok2gqOeVJBhwWz+6mvw9mMk2XEHRELGQ3EzJOxQiOsDvXk9C7iQcwA8B
-	 47OUsgV++JTpECRh5KxaV5mAPTXMwzRk9h3BVyCKDQ0+VUYv9En7qm04tlvtItN3WSQ==
+	t=1797874209;
+	b=SpLu5O5NJGV8s/hJ/NBB+ymdAmE9XjEeFtpK/fExda8Yw2sb1NfIbaVjdaHp6bm/HkSw
+	 Efs1c0zSvafwLtq3MBaEMheK66M/gbQX6TaWx7ruTKBhc6ANrVCY9JhAl1E/P73ocDPSq
+	 tTlpR9QCpj8j+yXztKbakoOAoRnh5FgUb2PEmAxNO6pcyj3R5Wf6li6lLZiN2ssjBhPDm
+	 prAfke62VPdsVotpRZlSTn+Ev/6MS+QR4i9W5KX0bQ89jiPaJzBnlLrGssttdlrZsEIdU
+	 WppT8vUqL4Q8JlIs36l5r+EpCXHWMTjBK+zq25nFEr8tFfslYxesdFH63+FL5PB7FVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874208;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874209;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=HN+ExPcBiT1xLwoqSKgc4mPDoTZzUJPzl8ArUqqOBus=;
-	b=t9qmqhDV/gTfdQ5malTYujNFXWZl4nLfnVDcNhYwScZj4DQjM22fM+65MojX7yXmdwE7
-	 bs/TNriCU59XeY4zG1faA8+IoahxSYNHfEWjrMX71BRLx2rPSypI+66zxGdRAn+lRU+al
-	 aoRXk7HyOEeZxuo0C29liZYb7LyAgq8Ip6zHl6WGN/JNbFm/rR7aqgEQKwqVqw4vy/rDi
-	 VLpplHoIdd2IkSxOetN0f6iPXo7KYvsvn66jqNx5lRNjq5urvp4Zvs9Vh0U1VPjIVoAak
-	 ZeuwCgkEsxmm5Dok5HQgGyyBjvLRxEx4+v3Yo8w+ynz/9cEaI1QXGgPEQhOxKJ4Nqfw==
+	bh=S3t67pTvf7PnVo3RW6561PoIKgVx7MEHGNBTaQ/J4h8=;
+	b=kPERWxG/mEm64oKjYIHGUxtLWqhCIi5WnrDM5446Lgwu2adKVGcM5AKbj5jqEjEtmRVR
+	 ksCmdGyG8rk6ZAxQmm4GpQvGdug7JeWR8hjQLDqH6jSa4jQIm5D6/i0AW4X4ys7lhy+iT
+	 aY9rz6xUvSxfPuF+mDAh4GbWN69gKMftscBJe36gQuv6ZCGD30KA2B/8VclV6RlVoX4lK
+	 ZwiI55wB/Anrb+w4LvyBnTt+KhVBEg5pRc4Hvpqz6gmzabk2lPrMFBlVW4fUSMKtGpghS
+	 CZ/oJ6pZqJsNDmwQ9wDL3WxRXkc5VWmPx3yxBjrbQzPJC7NmDpkMAP5oQGt6Gg6XC2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6UIP48x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FW5Fc/5o";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91F756096467;
-	Mon, 21 Dec 2026 17:30:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A4336096479;
+	Mon, 21 Dec 2026 17:30:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6UIP48x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B11391F000E4;
-	Mon, 21 Dec 2026 17:30:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FW5Fc/5o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F2C61F000E7;
+	Mon, 21 Dec 2026 17:30:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874208;
-	bh=HN+ExPcBiT1xLwoqSKgc4mPDoTZzUJPzl8ArUqqOBus=;
+	s=k20260515; t=1797874209;
+	bh=S3t67pTvf7PnVo3RW6561PoIKgVx7MEHGNBTaQ/J4h8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=n6UIP48xXubb+3DGG2ijC7KpTS+0N30JP2mjysJKyGQKC0ff4AkKsx66Q4uIwP3Zj
-	 8o7/N3blWpn2YqR652Gk4Dk0Ljyh2UtXW/6KqLXvt8pAqHY54bSscMkLK5MfnA7uGt
-	 CJGnaXOJYDQo4np5DmpvcikJbsHB3ffbWlsvtBHkFKEWxRO+QLeiLSQRyItczRAvoQ
-	 jZCnNgtMlrzKq5XbKrhcX21OKdHDCpBIJvtndixXrRmousNYj4f7vMoGMUahdqLAy6
-	 PSJKCWePumWw9n3FLjHnKLCE3j98HmvG4yWk8EXoVfGBYA1f0uYAI4JnIIFQy2Pc97
-	 FyJJ6WfGlTZBg==
+	b=FW5Fc/5oCnsXQE0amcEIy8JuU6Fy8vYWXjdh2pfNlW5fwCXWpGipzvn84XpEZaGdk
+	 gtyLXnP14rJIv10SzB36pV5mzTHa7O9ELWXyfw+LOVj71+WK7CIACWOYHT27oIG5qU
+	 7ZUH8JB37K1X6O1PRjYiMMFcLzMe4acImbXkXIXLrq/VsqgVV5vg+fpNFIm4db4X3M
+	 GST5IA63hBYeIvdyhWqOMT/iZeEJuWWsYV5/l2koO0qT9yUHMO0+HYyVaPRKhPtzY9
+	 nxMV/MicNWeX3DGH3YdMUcZ9cqHqO3LtKPAvBJ7WIOYmt/qIPhJoaKHu6hTE1alCiB
+	 k5A+PP7Pvvwcw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shivansh Dhiman <shivansh.dhiman@amd.com>,
-	Sean Christopherson <seanjc@google.com>,
+Cc: Randy Dunlap <rdunlap@infradead.org>,
+	Jonathan Corbet <corbet@lwn.net>,
 	Sasha Levin <sashal@kernel.org>,
-	pbonzini@redhat.com,
-	tglx@linutronix.de,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	x86@kernel.org,
-	kvm@vger.kernel.org,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] KVM: SVM: Clear VMCB save area instead of entire VMCB on shutdown intercept
-Date: Mon, 21 Dec 2026 11:57:33 -0500
-Message-ID: <20261221171316.1184659-538-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] docs: kernel-parameters: don't mix cmdline options & build options
+Date: Mon, 21 Dec 2026 11:57:34 -0500
+Message-ID: <20261221171316.1184659-539-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,366 +69,214 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shivansh Dhiman <shivansh.dhiman@amd.com>
+From: Randy Dunlap <rdunlap@infradead.org>
 
-[ Upstream commit bdd05706f146a6aa3d6e0847fc3b4c61bf40901e ]
+[ Upstream commit b4f053ce51ee4b9490923dfffc80e9d5d124a01d ]
 
-The AMD APM previously stated that after an intercepted shutdown, the
-entire VMCB state is undefined. In practice, only the save area is
-undefined and most of the control area remains valid. Revision 3.45 of
-the APM now makes this explicit:
+Some kernel command line descriptions mix, mingle, or conflate an
+optional part of the command line with the build options that are
+applicable to those command line options.
 
-  "After an intercepted shutdown, the VMCB control area is valid (with
-   the exception of offsets 60h, 61h, and 68h) and the VMCB state save
-   area is undefined."
+Specifically, a few command line options that use "KMG" to specify
+a memory size mix that string with build options like "X86,EARLY".
+These should be separate fields although they are both enclosed in
+square brackets, so separate the conflated fields.
 
-KVM zeroes the entire VMCB before INITing the vCPU based on the old
-wording, discarding control area state that hardware preserves.
-
-Clear only the save area and the three undefined control area fields
-(int_ctl[15:0] and int_state) in line with the updated APM.
-
-Also explicitly clear EVENTINJ. Hardware clears it on #VMEXIT, but only
-if VMRUN fully entered the guest. Clearing it here should be
-unnecessary, since a shutdown can only happen if the guest actually ran.
-Do so anyway, as there is no reason to carry a stale event across the
-vCPU reset, and the cost is negligible.
-
-Signed-off-by: Shivansh Dhiman <shivansh.dhiman@amd.com>
-Link: https://patch.msgid.link/20261008062643.1183018-1-shivansh.dhiman@amd.com
-Signed-off-by: Sean Christopherson <seanjc@google.com>
+Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+Signed-off-by: Jonathan Corbet <corbet@lwn.net>
+Message-ID: <20261003213508.96424-1-rdunlap@infradead.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `bdd05706f146` to the checked-out Linux v7.3.6 tree.** Its
-SVM shutdown handler erases the guest’s timestamp-counter offset along
-with the rest of the VMCB. On the ordinary non-nested INIT path, KVM
-retains the offset in software but does not write it back to the VMCB.
-If the same vCPU runs again before another offset write, hardware guest
-TSC reads use zero for the offset while KVM still reports the configured
-value. The patch fixes that discrepancy, applies cleanly, and builds on
-this tree. [Shutdown handler](/home/sasha/linux-
-cve/arch/x86/kvm/svm/svm.c:2159) · [SVM offset
-writer](/home/sasha/linux-cve/arch/x86/kvm/svm/svm.c:1009) · [KVM offset
-readback](/home/sasha/linux-cve/arch/x86/kvm/x86.c:3292) · [AMD VMCB
-layout, Table B-1](https://kib.kiev.ua/x86docs/AMD/AMD64/24593_APM_v2-
-r3.45.pdf#page=829)
+I recommend YES, with low priority. This is a 4-line fix that corrects
+wrong documentation in v7.3.6, applies cleanly, and carries no runtime
+risk.
 
-## Phase 1 — Commit message
+## Phase 1: Commit message
 
-- **1.1 Record:** Subsystem `KVM: SVM`. Action `Clear`. The stated
-  intent is to narrow the VMCB clearing performed after an intercepted
-  shutdown.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Shivansh
-  Dhiman <shivansh.dhiman@amd.com>`, `Link:` to the v2 submission, and
-  `Signed-off-by: Sean Christopherson <seanjc@google.com>`. The commit
-  has no reporter, tester, review, acknowledgment, `Fixes`, or stable-
-  copy trailer. [Linked submission](https://patch.msgid.link/20261008062
-  643.1183018-1-shivansh.dhiman@amd.com)
-- **1.3 Record:** The author attributes the full-page clear to older AMD
-  manual wording. Revision 3.45 specifies that the save area is
-  undefined and that only offsets `0x60`, `0x61`, and `0x68` are
-  exceptions to control-area validity. The message identifies loss of
-  valid state. It gives no affected kernel version, field-specific user
-  report, or crash trace. [AMD APM §15.14.3](https://kib.kiev.ua/x86docs
-  /AMD/AMD64/24593_APM_v2-r3.45.pdf#page=609)
-- **1.4 Record:** This is a correctness fix despite the neutral subject
-  verb. A nonzero TSC offset at `0x50` is a concrete example of valid
-  state lost in this checkout.
+- **1.1 Subject.** Subsystem is `docs: kernel-parameters:`. The verb is
+  "don't mix", meaning correct a formatting/semantic mistake. Record:
+  docs, correct, separate the size-suffix field from the build-option
+  field for three boot parameters.
+- **1.2 Tags.** Signed-off-by Randy Dunlap (author) and Jonathan Corbet
+  (docs maintainer); Message-ID
+  `20261003213508.96424-1-rdunlap@infradead.org`. There are no Reported-
+  by, Tested-by, Reviewed-by, Fixes or Cc: stable tags.
+- **1.3 Body.** The problem: for three options, the build/arch tag list
+  (`X86,EARLY`) was placed inside the optional `[KMG]` size-suffix
+  bracket. Record: the docs give the wrong format for three options. A
+  reader can take `EARLY`/`X86` to be valid size suffixes. For
+  `memmap=nn[KMG]!ss`, the real flag field shows `[KNL,X86]` and is
+  missing `EARLY`. No version is mentioned.
+- **1.4 Hidden bug fix?** No hidden code fix. It is an honest correction
+  of wrong documentation.
 
-## Phase 2 — Diff
+## Phase 2: Diff
 
-- **2.1 Record:** One file, `arch/x86/kvm/svm/svm.c`, with 20 additions
-  and 7 removals. The single hunk changes `shutdown_interception()`.
-- **2.2 Record:** Previously, non-SEV-ES shutdown handling called
-  `clear_page(svm->vmcb)` before synthesizing INIT. The replacement
-  zeroes `vmcb->save`, masks off `int_ctl[15:0]`, and zeroes
-  `int_state`, `event_inj`, and `event_inj_err`. The hunk also corrects
-  the architectural comment. The handler still performs SMM exit when
-  applicable, calls `kvm_vcpu_reset(vcpu, true)`, and returns
-  `KVM_EXIT_SHUTDOWN` to userspace.
-- **2.3 Record:** The bug is an overbroad reset. The VMCB contains guest
-  state that needs reinitialization alongside control fields that KVM
-  programs for hardware. Clearing the page destroys both. Explicitly
-  clearing the injection fields also preserves the old handler’s
-  behavior for pending injection.
-- **2.4 Record:** The writes match the local structure layout and the
-  AMD shutdown specification. The important qualification is that INIT
-  still deliberately reprograms some controls, including `int_ctl`. The
-  benefit is preserving valid fields that INIT does **not** reconstruct,
-  such as `tsc_offset`. No locking, allocation, or ABI changes are
-  involved. [Local VMCB layout](/home/sasha/linux-
-  cve/arch/x86/include/asm/svm.h:136) · [Local
-  initializer](/home/sasha/linux-cve/arch/x86/kvm/svm/svm.c:1117)
+- **2.1** One file, `Documentation/admin-guide/kernel-parameters.txt`,
+  +4/−4. It touches the entries `memmap=nn[KMG]!ss`, `mtrr_chunk_size=`
+  and `mtrr_gran_size=`. Scope: single file, documentation only.
+- **2.2**
+  - `memmap=nn[KMG]!ss[KMG,EARLY]` plus `[KNL,X86]` becomes
+    `memmap=nn[KMG]!ss[KMG]` plus `[KNL,X86,EARLY]`.
+  - `mtrr_chunk_size=nn[KMG,X86,EARLY]` becomes `mtrr_chunk_size=nn[KMG]
+    [X86,EARLY]`.
+  - `mtrr_gran_size` gets the same change.
+- **2.3** Category: incorrect documentation, so a docs fix. The
+  corrected flags are accurate. All three are real early params in this
+  tree: `early_param("memmap")` at `arch/x86/kernel/e820.c:1012`, and
+  `mtrr_chunk_size` / `mtrr_gran_size` at
+  `arch/x86/kernel/cpu/mtrr/cleanup.c:421,433`.
+- **2.4** Obviously correct, with zero runtime regression risk. Nothing
+  parses these bracket fields: `scripts/checkpatch.pl` only uses the
+  file to check that a parameter name is documented.
 
-## Phase 3 — Git history
+## Phase 3: Git history
 
-- **3.1 Record:** Blame attributes the current `clear_page()` line to
-  `bc3d7c5570a0`, which moved it inside the SEV-ES guard. The original
-  whole-page wipe was `memset(..., 0, PAGE_SIZE)` in `46fe4ddd9dbb`.
-  That commit is an ancestor of v2.6.20 and local `HEAD`, and is absent
-  from v2.6.19. This dates the clearing behavior.
-- **3.2 Record:** The candidate has no `Fixes:` target. Inspection of
-  `265e43530cb2` independently established when KVM switched from
-  reinitializing the VMCB alone to synthesizing a full INIT. That change
-  retained the whole-page wipe.
-- **3.3 Record:** Related local history includes `a2620f8932fa` for
-  leaving SMM on shutdown and `e27fc915c8f5` for control fields on
-  failed VMRUN. Neither restores the TSC offset erased by this handler.
-  The candidate was submitted as one patch.
-- **3.4 Record:** Dhiman also authored x86 KVM changes for DEBUGCTL,
-  DR6, and nested LBR virtualization. The checkout lists Christopherson
-  and Paolo Bonzini as KVM/x86 maintainers. Christopherson signed the
-  candidate and provided substantive review.
-  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:14387)
-- **3.5 Record:** No prerequisite is needed. The referenced fields,
-  `GENMASK`, reset helper, and SEV-ES guard are available locally.
-  Applying and compiling the isolated patch verified this directly.
+- **3.1 Blame.** The broken lines come from 600716592a3a6 ("doc: Add
+  EARLY flag to early-parsed kernel boot parameters", Paul McKenney).
+  That commit is absent from v6.8 and present in v6.9. Its diff turned
+  `memmap=nn[KMG]!ss[KMG]` into `...[KMG,EARLY]`, and
+  `mtrr_chunk_size=nn[KMG] [X86]` into `nn[KMG,X86,EARLY]`. The mistake
+  has been in every tree since v6.9, including this one.
+- **3.2** There is no Fixes: tag. In effect it fixes 600716592a3a6,
+  which is in this tree.
+- **3.3** Recent churn in the file is unrelated (memblock, amd-pstate,
+  nvme-tcp doc updates). The commit is standalone, not part of a series.
+- **3.4** Randy Dunlap is a long-time kernel-parameters/docs contributor
+  (a41ac48a164a2, b4047e53adef9, eb38cc80b988a, …). The commit went in
+  through the docs maintainer, Corbet.
+- **3.5** No prerequisites.
 
-## Phase 4 — Mailing-list evidence
+## Phase 4: Mailing list
 
-- **4.1 Record:** `b4 dig` matched v2 by patch ID. It found v1 dated
-  August 24 and v2 dated October 8, 2026. An automated v1 review
-  questioned stale event injection. Christopherson explained the
-  distinction between a VM exit after guest entry and an early VMRUN
-  failure, and requested explicit clearing of both injection fields. V2
-  implemented that request. The retrieved threads contain no NAK or
-  stable nomination. [v1
-  review](https://lore.kernel.org/kvm/asSA2uApsOMMCvgI@google.com/) ·
-  [v2 submission](https://patch.msgid.link/20261008062643.1183018-1-
-  shivansh.dhiman@amd.com)
-- **4.2 Record:** `b4 dig -w` confirmed that both KVM/x86 maintainers,
-  the KVM and x86 lists, and AMD developers were recipients.
-  Christopherson’s reply establishes his review. Recipient status alone
-  establishes no review or testing by the others.
-- **4.3 Record:** The commit’s link leads to the patch. Neither revision
-  supplies a user incident, reproducer, sanitizer finding, or affected-
-  user count. The automated v1 comment concerns a proposed revision and
-  supplies no observed crash.
-- **4.4 Record:** The maintainer’s pull request identifies preservation
-  of the Page Modification Logging (PML) index as the principal upstream
-  motivation. This checkout lacks the AMD PML fields and the introducing
-  commit. The local case rests on the independently verified TSC offset.
-  [Maintainer’s pull request](https://kernelthread.org/t/20261119201813.
-  15320-1-seanjc@google.com)
-- **4.5 Record:** The successful exact-subject archive search returned
-  KVM and automated-review messages. Direct stable-list queries returned
-  HTTP 403 or a server error. A separate stable nomination or objection
-  therefore remains unverified.
+- **4.1** `b4 dig -a` finds a single v1,
+  https://patch.msgid.link/20261003213508.96424-1-rdunlap@infradead.org.
+  The only reply is Jonathan Corbet's "Applied, thanks." (2026-10-14).
+  No objections.
+- **4.2** Cc list: Corbet, Shuah Khan, linux-doc, linux-mm, x86. The
+  right people saw it.
+- **4.3** There is no bug report.
+- **4.4** It is a standalone single patch.
+- **4.5** I did not find any stable-specific discussion, and nobody
+  nominated it for stable.
 
-## Phase 5 — Code semantics
+## Phase 5: Semantic analysis
 
-- **5.1 Record:** `shutdown_interception()` is the only modified
-  function.
-- **5.2 Record:** Its local caller is the SVM exit-handler dispatcher,
-  through the `SVM_EXIT_SHUTDOWN` table entry. `init_vmcb()` enables
-  that intercept. [Dispatch table](/home/sasha/linux-
-  cve/arch/x86/kvm/svm/svm.c:3389) · [Dispatcher](/home/sasha/linux-
-  cve/arch/x86/kvm/svm/svm.c:3630)
-- **5.3 Record:** The relevant reset chain is `kvm_vcpu_reset()` →
-  `svm_vcpu_reset()` → `init_vmcb()`. The initializer rebuilds selected
-  controls and marks the VMCB dirty for hardware reload. It omits
-  `tsc_offset`. The generic `kvmclock_reset()` resets paravirtual clock
-  state and also omits the TSC offset. [Generic
-  reset](/home/sasha/linux-cve/arch/x86/kvm/x86.c:9556) · [Clock
-  reset](/home/sasha/linux-cve/arch/x86/kvm/x86.c:1996) · [SVM
-  reset](/home/sasha/linux-cve/arch/x86/kvm/svm/svm.c:1287)
-- **5.4 Record:** A VMM reaches the path through the vCPU `KVM_RUN`
-  ioctl, the x86 guest-run loop, and `svm_handle_exit()`. An intercepted
-  guest shutdown, including a triple fault, reaches the handler. The
-  exit path can report shutdown to userspace regardless of whether
-  userspace elects to run that vCPU again. [KVM_RUN](/home/sasha/linux-
-  cve/virt/kvm/kvm_main.c:4499) · [SVM exit handling](/home/sasha/linux-
-  cve/arch/x86/kvm/svm/svm.c:3709)
-- **5.5 Record:** The SVM directory search found this single
-  `clear_page(svm->vmcb)` site. A sibling nested-SVM error path
-  explicitly clears both event-injection fields, providing a local
-  example of the same field handling. [Nested SVM](/home/sasha/linux-
-  cve/arch/x86/kvm/svm/nested.c:1104)
+- **5.1–5.4** Not applicable, since no code changes. The documented
+  parameters are reachable on the x86 boot command line:
+  `parse_memmap_opt`, `parse_mtrr_chunk_size_opt` and
+  `parse_mtrr_gran_size_opt` exist here.
+- **5.5** The same mistake may exist in other entries, but this commit
+  only fixes these three.
 
-## Phase 6 — Checked-out tree
+## Phase 6: This tree
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
-  `1a0388846138`. The Makefile agrees. The full-page clear is present at
-  [svm.c line 2177](/home/sasha/linux-cve/arch/x86/kvm/svm/svm.c:2177).
-- **6.2 Record:** `git apply --check --verbose` succeeded with a line
-  offset of −50. The unmodified upstream patch then applied to an
-  isolated copy and the patched `svm.o` compiled with `CONFIG_KVM_AMD=y`
-  and `CONFIG_KVM_SMM=y`. No backport adjustment was required.
-- **6.3 Record:** Inspection of the checked-out handler, reset
-  functions, TSC writer, and path-limited history found no equivalent
-  repair. In particular, `KVM_VCPU_TSC_OFFSET` readback still returns
-  the software copy after the hardware copy has been erased. [TSC
-  attribute implementation](/home/sasha/linux-
-  cve/arch/x86/kvm/x86.c:3292)
+- **6.1** The tree is v7.3.6. The three wrong lines are present at 3965,
+  4277 and 4281, and the upstream commit b4f053ce51ee is not an ancestor
+  of HEAD.
+- **6.2** `git apply --check` passes cleanly, with only line offsets
+  (+17 and +38).
+- **6.3** No other fix for this is already here.
 
-## Phase 7 — Subsystem
+## Phase 7: Subsystem
 
-- **7.1 Record:** **IMPORTANT**, specific to x86 KVM’s AMD SVM backend.
-  `CONFIG_KVM_AMD` selects the driver for supported SVM processors.
-  [Kconfig](/home/sasha/linux-cve/arch/x86/kvm/Kconfig:146)
-- **7.2 Record:** The subsystem is active. The most recent 20 local
-  `arch/x86/kvm` commits include November fixes for INIT, nested state,
-  and SVM. The shutdown page clear itself substantially predates those
-  changes.
+Documentation for the admin guide, which every admin who sets x86 boot
+parameters reads. Code criticality is not applicable. The file changes
+often.
 
-## Phase 8 — Impact and risk
+## Phase 8: Impact and risk
 
-- **8.1 Record:** The affected population is VMMs running guests through
-  the SVM backend on the non-SEV-ES shutdown path. The checkout’s
-  existing `.config` disables host KVM, so I enabled it in the isolated
-  verification build.
-- **8.2 Record:** An intercepted shutdown executes the wipe
-  deterministically. The clock discrepancy requires a nonzero offset and
-  reuse of the vCPU before another offset write. The verified host entry
-  point requires access to a KVM vCPU file descriptor. An arbitrary
-  unprivileged guest-process trigger and production frequency are
-  unverified.
-- **8.3 Record:** **MEDIUM severity**, guest timekeeping correctness.
-  AMD specifies that hardware adds the offset at `0x50` for guest
-  timestamp reads. KVM documents the offset as userspace-configurable,
-  including for migration. Losing it can therefore give a resumed guest
-  a different TSC from the one its VMM configured. The evidence
-  establishes the state mismatch without establishing a host crash,
-  security impact, or observed outage. [AMD Table B-
-  1](https://kib.kiev.ua/x86docs/AMD/AMD64/24593_APM_v2-
-  r3.45.pdf#page=829) · [KVM TSC-offset
-  documentation](/home/sasha/linux-
-  cve/Documentation/virt/kvm/devices/vcpu.rst:241)
-- **8.4 Record:** **Moderate benefit, low regression risk.** The fix
-  preserves a documented guest clock setting on an exceptional path. Its
-  field writes are narrow, the undefined state is still cleared, and the
-  existing reset and userspace exit sequence is retained. Hardware
-  runtime coverage is the principal remaining limit.
+- **8.1** Users who read the docs for `memmap=...!`, `mtrr_chunk_size`
+  or `mtrr_gran_size`.
+- **8.2** No runtime trigger. The impact is someone misreading the
+  documented parameter format.
+- **8.3** Severity LOW: the docs are wrong, but no system misbehaves.
+- **8.4** Small benefit (correct docs), essentially zero risk.
 
-## Phase 9 — Stable decision
+## Phase 9: Synthesis
 
-**9.1 Record:** The evidence for backporting is a concrete local state
-mismatch, an architectural specification identifying the valid fields, a
-reviewed single-hunk correction, a clean apply, and successful focused
-testing. The limits are the conditional guest impact, absence of a
-reported incident, and lack of a hardware run. PML support and stable-
-list nomination contribute no weight to the verdict.
+- **For:** it fixes documentation that has been wrong in this tree since
+  v6.9; the change is trivial and obviously correct; it applies cleanly;
+  the docs maintainer applied it; it matches the "documentation fixes"
+  exception with zero runtime risk.
+- **Against:** the value is low and purely cosmetic for the reader. It
+  fixes no runtime bug.
+- **Stable rules checklist:**
+  1. Correct: PASS.
+  2. Real bug: PASS, but only as a documentation correctness bug.
+  3. Important: FAIL on its own merits. It is admitted under the
+     documentation exception.
+  4. Small: PASS (4 lines).
+  5. No new features or APIs: PASS.
+  6. Applies to this tree: PASS.
+- **Exception category:** documentation fix (correcting wrong
+  documentation).
 
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | AMD’s field definitions,
-successful patched-object build, and an executable byte-level test of
-the changed writes. |
-| Fixes a real user-affecting bug | **PASS** | A nonzero configured TSC
-offset survives in KVM software while the current handler erases the
-value used by hardware. |
-| Important issue | **PASS** | A reused vCPU can expose an incorrect
-guest timestamp counter. This is a functional correctness failure of
-medium severity. |
-| Small and contained | **PASS** | One shutdown handler, one hunk, 20
-added and 7 removed lines. |
-| No new features or APIs | **PASS** | The patch changes internal VMCB
-clearing and preserves `KVM_EXIT_SHUTDOWN`. |
-| Applies to this tree | **PASS** | Clean application and successful
-compilation against v7.3.6. |
-
-**9.3 Record:** No exception category is needed. This is a runtime
-correctness fix.
-
-**9.4 Record:** Backport the upstream patch as written to the checked-
-out tree.
+The commit fixes a real documentation error that exists in this v7.3.6
+tree, the change is trivial, and it falls under the documentation-fix
+exception.
 
 ## Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Read the commit body, author, and complete trailers with `git
-show`. Checked AMD APM revision 3.45 §15.14.3 against the author’s
-description. The AMD portal did not expose the PDF text directly, so I
-verified the revision and wording in an archived copy of AMD’s manual. |
-| 2 | Inspected the upstream patch and `--numstat`, the local packed
-structures, and both reset implementations. Confirmed the single hunk,
-exact field writes, and retained shutdown sequence. |
-| 3 | Ran line-range blame, inspected `46fe4ddd9dbb`, `265e43530cb2`,
-and `bc3d7c5570a0`, and checked ancestry against release tags and
-`HEAD`. Ran file- and subsystem-limited history, subject, and author
-searches. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read both revisions’
-mailboxes, the maintainer’s review, and the pull request. Direct web
-access to some lore pages failed, but the original threads were
-recovered. Exact-subject and patch-ID searches succeeded. Direct stable-
-list search remained unavailable. |
-| 5 | Semcode was unavailable. Source searches and function-body
-inspection verified the ioctl, dispatch table, reset chain, TSC readers
-and writers, and sibling injection clearing. Confirmed that the ordinary
-vCPU load path has no unconditional TSC-offset rewrite. |
-| 6 | Checked `git describe HEAD`, the Makefile version, local file
-history, patch applicability, and absence of AMD PML fields. Applied the
-candidate only to a temporary source copy, built the patched object, and
-verified the reviewed checkout files still matched `HEAD`. |
-| 7 | Read `MAINTAINERS`, `arch/x86/kvm/Kconfig`, and the last 20 local
-subsystem commits. |
-| 8 | Cross-checked AMD’s TSC field definition, the KVM userspace
-attribute, and the local INIT code. Compiled the patch’s clearing
-statements against the real local structures and compared all 4,096
-bytes of a seeded page for each of three patterns. All comparisons and
-compile-time offset assertions passed. The first harness build used the
-compiler’s default C dialect and failed; it passed after using Kbuild’s
-GNU C11 dialect and kernel attribute spelling. |
-| 9 | Checked the results against the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8). **Unverified:** end-to-end SVM behavior on hardware
-because `/dev/kvm` was unavailable, production incidence, and a separate
-stable-list discussion. |
+- [Phase 1] Read the commit message: only the two SoBs and a Message-ID;
+  no Fixes, Reported-by or Cc: stable.
+- [Phase 2] `git show b4f053ce51ee`: 1 file, +4/−4, doc-only.
+- [Phase 2] `git grep early_param`: memmap (`e820.c:1012`),
+  mtrr_chunk_size (`cleanup.c:421`) and mtrr_gran_size (`cleanup.c:433`)
+  are all early params here, so the EARLY flag is correct.
+- [Phase 2] `git grep kernel-parameters` in scripts/tools: checkpatch
+  only checks parameter names, so the bracket format has no tooling
+  effect.
+- [Phase 3] `git blame`: the broken lines come from 600716592a3a6. Its
+  diff shows it introduced the mix-up. It is absent from v6.8 and
+  present in v6.9.
+- [Phase 3] `git log --author="Randy Dunlap"`: regular contributor to
+  kernel-parameters.txt.
+- [Phase 4] `b4 dig -a`: single v1 submission. `lei q` on the thread:
+  Corbet's "Applied, thanks.", no other replies or objections.
+- [Phase 6] `git describe HEAD`: v7.3.6. `git merge-base --is-ancestor`
+  shows the upstream commit is not in the tree. The wrong lines are
+  present. `git apply --check` succeeds with offsets.
+- Not verified: I did not search the stable list for earlier discussion
+  of this specific patch.
 
 **YES**
 
- arch/x86/kvm/svm/svm.c | 27 ++++++++++++++++++++-------
- 1 file changed, 20 insertions(+), 7 deletions(-)
+ Documentation/admin-guide/kernel-parameters.txt | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
-index ef1796aff6818..d7cfd4d41db4f 100644
---- a/arch/x86/kvm/svm/svm.c
-+++ b/arch/x86/kvm/svm/svm.c
-@@ -2163,18 +2163,31 @@ static int shutdown_interception(struct kvm_vcpu *vcpu)
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+index 1205d617acd74..cae4e678bcff1 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -3960,8 +3960,8 @@ Kernel parameters
+ 			like Grub2, otherwise '$' and the following number
+ 			will be eaten.
  
+-	memmap=nn[KMG]!ss[KMG,EARLY]
+-			[KNL,X86] Mark specific memory as protected.
++	memmap=nn[KMG]!ss[KMG]
++			[KNL,X86,EARLY] Mark specific memory as protected.
+ 			Region of memory to be used, from ss to ss+nn.
+ 			The memory region may be marked as e820 type 12 (0xc)
+ 			and is NVDIMM or ADR memory.
+@@ -4272,11 +4272,11 @@ Kernel parameters
+ 			Enable printing debug information related to MTRR
+ 			registers at boot time.
  
- 	/*
--	 * VMCB is undefined after a SHUTDOWN intercept.  INIT the vCPU to put
--	 * the VMCB in a known good state.  Unfortuately, KVM doesn't have
--	 * KVM_MP_STATE_SHUTDOWN and can't add it without potentially breaking
--	 * userspace.  At a platform view, INIT is acceptable behavior as
--	 * there exist bare metal platforms that automatically INIT the CPU
--	 * in response to shutdown.
-+	 * The VMCB save area is undefined after a SHUTDOWN intercept, as are
-+	 * control area offsets 60h, 61h, and 68h (int_ctl[15:0] and int_state).
-+	 * INIT the vCPU to put the VMCB in a known good state.  Unfortunately,
-+	 * KVM doesn't have KVM_MP_STATE_SHUTDOWN and can't add it without
-+	 * potentially breaking userspace.  At a platform view, INIT is
-+	 * acceptable behavior as there exist bare metal platforms that
-+	 * automatically INIT the CPU in response to shutdown.
- 	 *
- 	 * The VM save area for SEV-ES guests has already been encrypted so it
- 	 * cannot be reinitialized, i.e. synthesizing INIT is futile.
- 	 */
- 	if (!is_sev_es_guest(vcpu)) {
--		clear_page(svm->vmcb);
-+		struct vmcb_control_area *control = &svm->vmcb->control;
-+
-+		memset(&svm->vmcb->save, 0, sizeof(svm->vmcb->save));
-+		control->int_ctl &= ~GENMASK(15, 0);
-+		control->int_state = 0;
-+
-+		/*
-+		 * EVENTINJ is cleared on #VMEXIT, but only if VMRUN fully
-+		 * entered the guest.  Manually clear the fields even though it
-+		 * should be redundant, as there is no downside to doing so.
-+		 */
-+		control->event_inj = 0;
-+		control->event_inj_err = 0;
- #ifdef CONFIG_KVM_SMM
- 		if (is_smm(vcpu))
- 			kvm_smm_changed(vcpu, false);
+-	mtrr_chunk_size=nn[KMG,X86,EARLY]
++	mtrr_chunk_size=nn[KMG]		[X86,EARLY]
+ 			used for mtrr cleanup. It is largest continuous chunk
+ 			that could hold holes aka. UC entries.
+ 
+-	mtrr_gran_size=nn[KMG,X86,EARLY]
++	mtrr_gran_size=nn[KMG]		[X86,EARLY]
+ 			Used for mtrr cleanup. It is granularity of mtrr block.
+ 			Default is 1.
+ 			Large value could prevent small alignment from
 -- 
 2.53.0
 
