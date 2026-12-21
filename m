@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875308;
-	b=RooncCjLhpQFIkAAbPXTHxV2bjNBXX9JCDiXvIGFLFzNZDpV8LSZZ5ROyNAP0TeCOIUI
-	 AUSpFRAZ/0bruzf9a4jTFKltsT82RlefrpSZmj2xFSVy1NMZT48wDZt3X82mlmy0c75rB
-	 jrGciSHZg75FfNfkjyE30bgxc4E7EgIxPfrjQcAb9tWFRzIGgz7bb5IV2s7Aurcfeo+3S
-	 roh1D+ohg9HuwxMwv8+3NWG2uZtUxQRvS9tvEf+TNEZOO71hQhdUuzA+gnwgAqdynaxWi
-	 E4BbKUBoyQ9W2GfrF/IAS+qdEFVMBHFkOt779OdmCC0jP4avnMdmbXhjrWxmpP8UtHQ==
+	t=1797875309;
+	b=J7S1RWWb35vFN+U+4li6Iwq+qlFomn/0wuh2t0RGsy8WhQHCFEVOIGl9WwYR8M5pwUQu
+	 XBZlcQksB5D4EzHyarHyE5lDlL5ZbwQk2GjWde5dPM1aWm8sJ7vp75GvBL1UijiDmXpIc
+	 PAYBvSd+NCUggjP3tJuxBeE1aRe251m586J7Dn4mbgXiz/cR5f6hveHuXjYx/0lObFPeP
+	 rpQPRZaJknlii50uKEPHKew37nryXlEpBCq+8mMtr+yDfDulLNhrXAcF/42551/6uRNR6
+	 Uqsj8WJWMN23KHHXhsapLAKfUWkatYBZ27LJCmO8XH7GmgWvH1DazJ5+WZFOsyrJx0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875308;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875309;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=qBc4Kj//RN8mXKdXGAW1qB31ZqCHWNgB1MGPXT2j8MY=;
-	b=iLukSCdoq1knPVeOdGDcqPmFL5nfvh1XeCg0zhVZW1vD3vv/1M/PAJQu8+/5G8uiW4Q1
-	 hGVExaKjymyr0uQxKoud10qDY3/f662KgpYleicwFvKmsnHda01ur9Zc9vhu2Cwy2DmP8
-	 JJJ03z1Pe5NuMRUSKGbuF/WqmQfUS1Rg1oO2tJ3okdpU5VWCOcT0Yi8H6X9v15D3j71ml
-	 yJMQEp48qZj2itOyWvaY6daMC6FuAP5rHcWgY7LGp7CP9Nn1qChOnCKueA8f/JlGyF82m
-	 U9Bz8GTzobHLW4jDQVO3z195K2vHWacZL0ZzPXz497bHVYeLavQMNonGIBScXqXsutw==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=I1F4ZGW9xRhYat1o9DfBqjFRpmgC2BUUvXumGIWNGqE=;
+	b=1m/FKZfT3CkLBnGEs6WNjHbZLxgHZWZLtwoa+AXDfCzEOp8iGzUCLMAz5lEOXcnxONZa
+	 kAVjRS6e4174q9NPzdxD/WzjyLjqmXvhC3dBqpC+zUp0mg8/1ORECry++BqS5vsI0d47q
+	 X1qV5RgCGSJ6LX/eu6IAev39YMRfyAIBXpOPC4Z2Zta3nOtL6KrAFIc1LPOBOSKz0TofH
+	 a7aZpYCJNnPfNjmu+BGHIB5anDj4H+RnYuzc7Ch8yvLM35JuHRUD6wY75q1hFbC62OdT/
+	 pCobQGejkrQo7e9SYn/+XD9Nn5fQhYER0QlyPARe9CgAjOvJXyGy95XvA6SMlKjVR0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fErE0FAL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohTJc1T9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00D1F60D51F1;
-	Mon, 21 Dec 2026 17:48:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 467B0619E4B5;
+	Mon, 21 Dec 2026 17:48:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fErE0FAL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70BEC1F000DA;
-	Mon, 21 Dec 2026 17:48:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohTJc1T9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BFE21F000D9;
+	Mon, 21 Dec 2026 17:48:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875307;
-	bh=qBc4Kj//RN8mXKdXGAW1qB31ZqCHWNgB1MGPXT2j8MY=;
+	s=k20260515; t=1797875309;
+	bh=I1F4ZGW9xRhYat1o9DfBqjFRpmgC2BUUvXumGIWNGqE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fErE0FALJ1eDwvQ8zdW19i6Vgw6HWq2O6X7GSpNum0GfnkqfdUTRNZwX2t68aM30X
-	 aP+EsC2WpW6b4J/ZiAlU9dwx+k17G7Gc/XQcw6aJAodwSGeNmzVmFNfx7s97Qi1fZY
-	 vRIYTPkrCKA+YSpKVcN3vZQo6cMGQoWNgkdbKB3dSCcqhqy+Bcll/+E7uhjTjFLAvN
-	 8n4rVqgYymwlOiBolZlgnSO/06V6kJH8K9O9Pr5k89fwHks2uMQl1fnEW7qekmShvu
-	 z5+nF1EeuysNdt28rt0xcq91bWs2CmFdCDd9GqJUOPYy0rPDKiQNylk2/33i4eqhZo
-	 2PvMk0gzvb4UA==
+	b=ohTJc1T9xv4tKbjSDX1Fzhp1v6mPPcQ7cQ/cmMw2h9FX2DZ33FxG842upT5mXRjdE
+	 TCwOYCwGVijUREROCKhBgd+XQYua0zNJdOkF9wkNRWTK2fLtV5bc1wtSSnXHI/mXlH
+	 CBpkv6Wfvev5i8ncBYQNvpMJ3uA2U6zEPtDhx6l25swVZz9ilAuMZN9pxy7OrCKLmr
+	 aceduyjASX6SBBOLIETRO/hC6AtX10ovG3/Yrwx2dXtklQCyhsGnkrrhYVOWxCHpbi
+	 MZJqp2WXhuTQVBjtjTaVC513R28SVa7Xnv9iN8YYExo3f7mnORObQjntJrlFeZI/fo
+	 lofx69t4iQMkw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Linus Torvalds <torvalds@linux-foundation.org>,
+Cc: Haofeng Li <lihaofeng@kylinos.cn>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	christopher.lee@cspi.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	usb-storage@lists.one-eyed-alien.net,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] myri10ge: fix arm64 build error
-Date: Mon, 21 Dec 2026 12:07:43 -0500
-Message-ID: <20261221171316.1184659-1148-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] usb: storage: sddr09: fix OOB access in sddr09_read_map
+Date: Mon, 21 Dec 2026 12:07:44 -0500
+Message-ID: <20261221171316.1184659-1149-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,422 +65,336 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Linus Torvalds <torvalds@linux-foundation.org>
+From: Haofeng Li <lihaofeng@kylinos.cn>
 
-[ Upstream commit 36727e33dc6a7655d52370afb22696a0b418d70c ]
+[ Upstream commit 9165204c17a38f599713e22087404e32faf1aa7c ]
 
-On arm64, I see this
+sddr09_read_map() builds the LBA <-> PBA translation tables while
+servicing READ_CAPACITY.  The logical block address assigned to each
+physical block is decoded from device-controlled redundancy data:
 
-    In function ‘__const_memcpy_toio_aligned64’,
-        inlined from ‘__iowrite64_copy’ at ./arch/arm64/include/asm/io.h:260:3,
-        inlined from ‘myri10ge_dummy_rdma’ at drivers/net/ethernet/myricom/myri10ge/myri10ge.c:535:2:
-    ./arch/arm64/include/asm/io.h:217:17: error: ‘*(const u64 *)(&buf[6])’ is used uninitialized [-Werror=uninitialized]
-      217 |                 asm volatile("str %x0, [%8, #8 * 0]\n"
-          |                 ^~~
-    drivers/net/ethernet/myricom/myri10ge/myri10ge.c: In function ‘myri10ge_dummy_rdma’:
-    drivers/net/ethernet/myricom/myri10ge/myri10ge.c:511:16: note: ‘*(const u64 *)(&buf[6])’ was declared here
-      511 |         __be32 buf[16] __attribute__ ((__aligned__(8)));
-          |                ^~~
+	lba = short_pack(ptr[7], ptr[6]);	/* 16-bit device value */
+	lba = (lba & 0x07FF) >> 1;		/* 0..1023 */
 
-and the fix would appear to just be to use an initializer here and
-move the code that initializes the first six fields up into it.
+	if (lba >= 1000)
+		goto possibly_erase;
 
-This doesn't seem to be arm64-specific, it's just triggered on my arm64
-build by random compiler and/or header differences.
+	lba += 1000*(i/0x400);
 
-[ This driver is orphaned, and I'm spending the day going through random
-  details I want fixed before a 7.4 release. This seems to have been
-  around for a while, and I just haven't done my arm64 builds as
-  religiously as I should have.
+	if (info->lba_to_pba[lba] != UNDEF)	/* heap OOB read */
+		...
+	info->pba_to_lba[i] = lba;
+	info->lba_to_pba[lba] = i;		/* heap OOB write */
 
-  "Bad Linus! Where's my rolled-up newspaper?" ]
+The tables are allocated with numblocks entries each, where numblocks
+is derived from the device-reported NAND chip geometry.  For the
+smallest chip in nand_flash_ids[] (1 MB: chipshift=20, pageshift=8,
+blockshift=4):
 
-Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+	numblocks = (1 << 20) >> (8 + 4) = 256
+
+so info->lba_to_pba[] only has indexes 0..255, while a hostile device
+may report any LBA up to 999 - the "lba >= 1000" check is the only
+limit on the value, and there is no check that lba < numblocks.  On a
+1 MB card indexes 256..999 (744 of them) index the table out of
+bounds, up to ~3 KB (744 * 4 bytes) past the end of the allocation.
+
+Attack chain (malicious USB storage device):
+
+  1. An attacker presents a USB Mass Storage device spoofing a unit
+     matched in sddr09_usb_ids, e.g. 0x04e6:0x0003 (SanDisk
+     ImageMate SDDR09) or 0x0781:0x0200, on the victim USB bus; the
+     device is enumerated as a normal storage device.
+  2. ums-sddr09 binds (sddr09_probe -> us->transport =
+     sddr09_transport) and the SCSI layer issues READ_CAPACITY, which
+     is handled via sddr09_get_cardinfo() (chip geometry from the
+     device ID, choosing numblocks) and sddr09_read_map().
+  3. The device reports a 1 MB chip (numblocks = 256) and fills the
+     per-block redundancy data with LBA values in the 256..999 range,
+     driving info->lba_to_pba[lba] and info->pba_to_lba[i] accesses
+     out of bounds: a heap OOB read used in the map-building
+     conditionals plus a heap OOB write of the loop index i (the
+     physical block number, 0..255) at an offset the attacker controls
+     via the reported LBA, corrupting adjacent heap memory.
+
+The device-controlled inputs, the missing bound check and the OOB
+indexing are confirmed by end-to-end reproduction with a FunctionFS
+based malicious device emulator; the driver logged out-of-bounds
+indexes such as:
+
+	sddr09: LBA 256 seen for PBA -858993460 and 201
+	sddr09: LBA 258 seen for PBA 4513 and 203
+
+Add the missing bounds check: since lba is unsigned it can only be
+too large, so bail out with "lba >= numblocks" and mark the physical
+block UNUSABLE instead of indexing the tables.  This mirrors the
+max_lba bounds checks already applied to the SCSI-address-derived LBA
+in sddr09_read_data()/sddr09_write_data() and in the related sddr55
+and alauda drivers.
+
+Signed-off-by: Haofeng Li <lihaofeng@kylinos.cn>
+Suggested-by: Alan Stern <stern@rowland.harvard.edu>
+Assisted-by: opencode:deepseek-v4-flash-free
+Acked-by: Alan Stern <stern@rowland.harvard.edu>
+Link: https://patch.msgid.link/20260821180116.3490884-1-lihaofeng@kylinos.cn
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The arm64 build break is real on this 7.3.6 tree, and the change fixes
-it without altering the six command words the firmware already used.
-
-## Phase 1: Commit message forensics
-
-**Step 1.1**
-Record: [net/myri10ge] [fix] arm64 `-Werror=uninitialized` build failure
-in `myri10ge_dummy_rdma`.
-
-**Step 1.2**
-Record: No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Acked-by:,
-Link:, or Cc: stable tag. Author Signed-off-by: Linus Torvalds. Upstream
-commit recorded in the message is `36727e33dc6a`. Sasha Levin's Signed-
-off-by is pipeline metadata and is ignored.
-
-**Step 1.3**
-Record: GCC reports `*(const u64 *)(&buf[6])` used uninitialized inside
-`__const_memcpy_toio_aligned64`, inlined from `__iowrite64_copy` at
-`arch/arm64/include/asm/io.h:260`, inlined from `myri10ge_dummy_rdma`.
-The author says the buffer should be initialized at declaration, and
-that the warning showed up on arm64 because of compiler and header
-differences. The driver is orphaned. No stack trace beyond the compiler
-diagnostic. No version range is named.
-
-**Step 1.4**
-Record: This is an explicit build fix, not a disguised cleanup. The
-initializer also stops the 64-byte MMIO copy from reading the
-uninitialized tail of `buf`.
-
-## Phase 2: Diff analysis
-
-**Step 2.1**
-Record: One file, `drivers/net/ethernet/myricom/myri10ge/myri10ge.c`,
-about +10/−13. Only `myri10ge_dummy_rdma` changes. Single-function
-surgical fix.
-
-**Step 2.2**
-Record: Before, `buf[16]` was uninitialized and only `buf[0]`..`buf[5]`
-were assigned, then `myri10ge_pio_copy()` copied all 64 bytes. After,
-`dma_low`/`dma_high` are initialized first and those same six words are
-designated initializers. C zero-fills `buf[6]`..`buf[15]`. The copy, the
-wait loop, and the error message are unchanged. This is the normal
-command-submit path, not an error path.
-
-**Step 2.3**
-Record: Initialization / build-correctness fix. `myri10ge_pio_copy()` is
-`__iowrite64_copy(to, from, size/8)`. `sizeof(buf)` is 64, so the count
-is the constant 8. On arm64 that inlines `__const_memcpy_toio_aligned64`
-case 8, which reads eight `u64`s. `buf[0]`..`buf[5]` are three `u64`s;
-the next `u64` starts at `&buf[6]` and was never written. The six
-command fields keep the same values.
-
-**Step 2.4**
-Record: Obviously correct. `__aligned(8)` is
-`__attribute__((__aligned__(8)))`. No new API, no locking, no extra
-control flow. Regression risk is low: the defined words are unchanged,
-and the tail was previously stack contents. With
-`CONFIG_INIT_STACK_ALL_ZERO` the tail was often already zero; the
-warning still fired.
-
-## Phase 3: Git history
-
-**Step 3.1**
-Record: On `v7.3.6`, `git blame` shows `myri10ge_dummy_rdma` from
-`0da34b6dfe55` (Brice Goglin, 2006-05-23) and the aligned `buf[16]` from
-`f8fd57c11159` (2008-05-13, "myri10ge: properly align scratch buffers").
-Both are ancestors of `v7.3.6`. The warning itself comes from arm64's
-inlined `__iowrite64_copy`, added in `ead79118dae6f` (Jason Gunthorpe,
-2024-04-22, "arm64/io: Provide a WC friendly __iowriteXX_copy()"), also
-an ancestor of `v7.3.6`.
-
-**Step 3.2**
-Record: No Fixes: tag. Not applicable. The alignment commit Mark
-Nicholson later cited, `f8fd57c11159`, is in this tree. It did not
-introduce the missing stores; it only forced 8-byte alignment, which is
-what lets the arm64 `u64` copy inline.
-
-**Step 3.3**
-Record: Recent history on this file includes `fd24173439c03` ("myri10ge:
-avoid uninitialized variable use", Arnd Bergmann, 2026-02-05), which is
-already in `v7.3.6` and fixes a different uninitialized `struct
-myri10ge_cmd` in `myri10ge_send_cmd`. No prerequisite refactor is
-required. This commit is standalone, not "patch X/Y".
-
-**Step 3.4**
-Record: Author is Linus Torvalds. MAINTAINERS lists MYRI10GE as Orphan
-(`netdev@vger.kernel.org`). `git log -S "= {}"` on this file shows
-Arnd's earlier `= {}` form never landed. The uninitialized declaration
-is still in `v7.3.6`.
-
-**Step 3.5**
-Record: The fix uses only symbols already in this file
-(`MYRI10GE_LOWPART_TO_U32`, `htonl`, `MYRI10GE_NO_CONFIRM_DATA`,
-`__aligned`). `git diff v7.3.6 53e9912c9476d --
-drivers/net/ethernet/myricom/myri10ge/myri10ge.c` is exactly this hunk.
-It applies to `v7.3.6` as written.
-
-## Phase 4: Mailing list and external research
-
-**Step 4.1**
-Record: `b4 dig -c 53e9912c9476d` failed: lore returned a server error
-for patch-id, author, and subject searches. WebFetch of lore.kernel.org
-returned 403. Upstream commit `36727e33dc6a` matches this diff (GitHub,
-2026-12-07). No series revisions were available from lore. No NAK was
-found in the sources that could be fetched.
-
-**Step 4.2**
-Record: `b4 dig -w` did not run to completion because the lookup failed.
-The commit has only Linus's Signed-off-by. Two earlier netdev
-submissions describe the same diagnostic: Arnd Bergmann, 2026-02-04,
-"[PATCH 1/2] myri10ge: avoid passing uninitialized data to inline asm"
-(`= {}` on `dummy_rdma` only), and Mark Nicholson, 2026-11-09, "[PATCH]
-myri10ge: correct uninitialized variable use" (`= { 0 }` on both
-`dummy_rdma` and `myri10ge_load_firmware`). Neither form is in `v7.3.6`.
-
-**Step 4.3**
-Record: No syzbot or bugzilla report. The bug report is the compiler
-diagnostic, reproduced independently by Arnd (gcc-16.0.1), Mark
-Nicholson (GCC 16.2.1, aarch64), and Linus. Reproduced here as well
-(Verification).
-
-**Step 4.4**
-Record: Linus's commit is a single patch. Arnd's mail was 1/2, but that
-series is not what landed; `v7.3.6` still has the uninitialized `buf`.
-Mark's patch also zeroed `myri10ge_load_firmware`. A real arm64
-`-Werror` build of the pre-fix `v7.3.6` file emits only the
-`myri10ge_dummy_rdma` error, so the sibling does not need to be part of
-this fix for the build to succeed.
-
-**Step 4.5**
-Record: No stable-list discussion could be retrieved. lore searches
-failed. Absence of a stable tag is expected for this review and is not
-evidence against the fix.
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1**
-Record: Function modified: `myri10ge_dummy_rdma`.
-
-**Step 5.2**
-Record: Callers in this tree, all in the same file:
-- `myri10ge_load_firmware` (lines 749 and 793), itself called from
-  reset, `myri10ge_probe_slices`, and `myri10ge_probe`
-- `myri10ge_suspend` (3306) and `myri10ge_resume` (3331), wired through
-  `myri10ge_pm_ops`
-- `myri10ge_probe` error path (3935)
-- `myri10ge_remove` (3981)
-
-The build failure does not need any of these to run. Compiling the file
-is enough. At runtime the path is PCI probe, suspend/resume, and remove.
-
-**Step 5.3**
-Record: Callees that matter: `MYRI10GE_LOWPART_TO_U32` /
-`HIGHPART_TO_U32`, `htonl`, `myri10ge_pio_copy` → `__iowrite64_copy` →
-`__const_memcpy_toio_aligned64`, then `msleep` and `dev_err`.
-
-**Step 5.4**
-Record: Reachable from driver probe and power management when
-`CONFIG_MYRI10GE` is enabled (`depends on PCI && INET`, not
-`CONFIG_BROKEN`). The failing path is the compile of that object on
-arm64. Unprivileged users cannot hit it unless the driver is loaded and
-the device is present; the stable issue is the build error.
-
-**Step 5.5**
-Record: `myri10ge_load_firmware` has the same `buf[16]` and also copies
-`sizeof(buf)`, but it initializes `buf[0]`..`buf[6]`. A kernel build of
-the pre-fix file with this tree's flags produced one error, only in
-`myri10ge_dummy_rdma`. The post-fix object build was clean. A reduced
-standalone repro warned for both functions; that does not match the real
-kernel compile, so it is not used as evidence that the fix is
-incomplete.
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`. Makefile is
-`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`. `v7.3.6:myri10ge.c` still has
-the uninitialized `buf[16]` and the six later stores.
-`arch/arm64/include/asm/io.h` in `v7.3.6` already has
-`__const_memcpy_toio_aligned64` and the `__iowrite64_copy` inline at the
-lines in the diagnostic. The bug is in this tree. The fix commit is not
-an ancestor of `v7.3.6`.
-
-**Step 6.2**
-Record: Clean apply. The only difference between `v7.3.6` and the fix,
-for this file, is this hunk. `__aligned` exists in
-`include/linux/compiler_attributes.h`.
-
-**Step 6.3**
-Record: No earlier initializer fix is in `v7.3.6`. `fd24173439c03` is a
-different uninitialized-variable fix and is already in the tag.
-
-## Phase 7: Subsystem context
-
-**Step 7.1**
-Record: Ethernet driver, orphaned Myricom Myri-10G. Peripheral hardware,
-but the failure is a build error of an in-tree driver that is not marked
-broken.
-
-**Step 7.2**
-Record: The driver is old and quiet. The arm64 header that makes the old
-code fail the build has been in the tree since 2024 and is part of
-7.3.6. The same class of uninitialized-use fix (`fd24173439c03`) is
-already in this release.
-
-## Phase 8: Impact and risk
-
-**Step 8.1**
-Record: Anyone building `CONFIG_MYRI10GE` for arm64 with warnings-as-
-errors. `CONFIG_WERROR` defaults to `COMPILE_TEST` (`init/Kconfig`) and
-adds `-Werror` via `scripts/Makefile.warn`. The driver is optional (`PCI
-&& INET`). Not a universal runtime bug.
-
-**Step 8.2**
-Record: Trigger is compilation, not a race and not a specific NIC.
-Reproduced with GCC 16.2.0, `ARCH=arm64`, this tree's `defconfig` flags
-including `-O2 -Wall -Werror -ftrivial-auto-var-init=zero`
-(`CONFIG_INIT_STACK_ALL_ZERO=y`). Pre-fix `v7.3.6` source fails. Current
-fixed source produces `myri10ge.o` with exit status 0.
-
-**Step 8.3**
-Record: Failure mode is a hard build error (`-Werror=uninitialized`),
-which `Documentation/process/stable-kernel-rules.rst` lists alongside
-oops, hang, corruption, and security issues. Severity for the build is
-high for that config. Runtime severity is lower: the undefined bytes are
-command padding copied to NIC SRAM. Default arm64 defconfig already
-zero-inits stack locals, and the warning still fires.
-
-**Step 8.4**
-Record: Benefit is high for arm64 builds that enable this driver or
-`COMPILE_TEST`/`WERROR`. Risk is very low: one function, same six
-command words, tail explicitly zero, no API change. The fixed object
-actually compiles here.
-
-## Phase 9: Synthesis
-
-**Step 9.1**
-For: exact diagnostic reproduced on `v7.3.6` sources against this tree's
-arm64 `io.h`; fix makes that object build; small and obvious; same bug
-reported by Arnd, Mark Nicholson, and Linus; stable rules explicitly
-accept build errors for drivers that are not `CONFIG_BROKEN`; the
-triggering arm64 inline has been in this tree since v7.3's history, not
-added after the branch point.
-
-Against: orphaned, uncommon NIC; `CONFIG_WERROR` is not on for every
-config, so some builds only warn; no Cc: stable tag (expected, not used
-as a negative). The sibling buffer in `myri10ge_load_firmware` does not
-fail this compiler.
-
-Unresolved: lore thread for Linus's direct commit could not be read
-(`b4` server error, lore 403). No evidence of a NAK in the openwall
-copies of the earlier patches.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. Field values are unchanged; pre-
-   fix fails and post-fix builds with this tree's arm64 flags.
-2. Fixes a real bug that affects users? PASS. arm64 build error,
-   reproduced.
-3. Important issue? PASS. Stable rules call out a build error. Not a
-   crash.
-4. Small and contained? PASS. One function, well under 100 lines.
-5. No new features or APIs? PASS.
-6. Can apply to the local tree? PASS. The hunk is the entire `v7.3.6`
-   delta for this file.
-
-**Step 9.3**
-Record: Build fix. Not a device ID, quirk, DT, or documentation patch.
-
-**Step 9.4**
-This 7.3.6 tree contains both the uninitialized `myri10ge_dummy_rdma`
-buffer and the arm64 `__iowrite64_copy` inline that turns it into
-`-Werror=uninitialized`. The patch is the upstream fix, applies cleanly,
-and is sufficient for the object to build.
+**Backport `9165204c17a3` to the checked-out Linux v7.3.6 tree.** During
+capacity discovery, the SDDR-09 driver can use a card-supplied logical
+block address beyond the end of its translation table. The nine-line fix
+checks the final index against the allocation size before either the
+read or the conditional write. The patch applies cleanly, the patched
+driver object builds, and a focused test passed for every table size in
+the driver.
 
 ## Verification
 
-- [Phase 1] Commit `53e9912c9476d` body matches the supplied message.
-  Tags: Linus Signed-off-by only, plus the upstream marker
-  `36727e33dc6a`. No Fixes/Reported-by/Cc stable.
-- [Phase 2] Diff is only `myri10ge_dummy_rdma`. `myri10ge_pio_copy` is
-  `#define myri10ge_pio_copy(to,from,size)
-  __iowrite64_copy(to,from,size/8)` at line 355. `buf[16]` is 64 bytes,
-  so the copy count is 8.
-- [Phase 2] `__const_memcpy_toio_aligned64` case 8 reads
-  `from[0]`..`from[7]` (`arch/arm64/include/asm/io.h` lines 216–228).
-  `__aligned` is defined in `include/linux/compiler_attributes.h`.
-- [Phase 3] `git blame v7.3.6 -- myri10ge.c` for the function:
-  `0da34b6dfe55` (2006) and `f8fd57c11159` (2008). `git merge-base --is-
-  ancestor f8fd57c11159d v7.3.6` exit 0. `ead79118dae6f` and
-  `5c40e428aea644` are ancestors of `v7.3.6`.
-- [Phase 3] `fd24173439c03` is an ancestor of `v7.3.6` and fixes
-  `cmd.data0`/`data1`/`data2`, not this buffer. `git log -S "= {}"` on
-  this file is empty.
-- [Phase 3] `git diff v7.3.6 53e9912c9476d --
-  drivers/net/ethernet/myricom/myri10ge/myri10ge.c` is only this change.
-  `git merge-base --is-ancestor 53e9912c9476d v7.3.6` exit 1.
-- [Phase 4] `b4 dig -c 53e9912c9476d` failed with lore server errors.
-  WebFetch of the Nicholson lore URL returned 403.
-- [Phase 4] Web search found upstream `36727e33dc6a` and the same diff.
-  WebFetch of openwall got Arnd's 2026-02-04 patch and Nicholson's
-  2026-11-09 patch; both cite this same diagnostic. Neither patch is in
-  `v7.3.6`.
-- [Phase 5] Call sites confirmed by search: `myri10ge_load_firmware`,
-  suspend, resume, probe error path, remove. `MYRI10GE` in
-  `drivers/net/ethernet/myricom/Kconfig` depends on `PCI && INET`.
-  MAINTAINERS status is Orphan.
-- [Phase 6] `git describe HEAD` → `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
-  `7.3.6`. `v7.3.6` `io.h` contains `__const_memcpy_toio_aligned64` at
-  the lines in the error.
-- [Phase 6] `CONFIG_WERROR` defaults to `COMPILE_TEST` (`init/Kconfig`).
-  `scripts/Makefile.warn` adds `-Werror` when `CONFIG_WERROR` is set.
-  `scripts/Makefile.warn` also always adds `-Wall` and, for GCC, `-Wno-
-  maybe-uninitialized`. This diagnostic is `-Wuninitialized`, not maybe-
-  uninitialized.
-- [Phase 8] arm64 defconfig build in `/tmp/myribuild` with
-  `CONFIG_WERROR=y` and `CONFIG_INIT_STACK_ALL_ZERO=y` (`-ftrivial-auto-
-  var-init=zero`). Fixed `myri10ge.o` built, exit 0.
-- [Phase 8] Same command line on `git show v7.3.6:.../myri10ge.c`, plus
-  `-I` for `myri10ge_mcp.h`: one error, text matches Linus's message
-  exactly (`&buf[6]`, line 511, inlined from line 535). Exit 1.
-- UNVERIFIED: Full lore review thread for Linus's commit (direct commit;
-  lore blocked). No evidence found that the tail bytes are interpreted
-  by firmware; zeroing them matches what Arnd and Nicholson proposed and
-  what stack auto-init already did on arm64 defconfig.
+### Phase 1 — Commit message
+
+| Step | Record: action and finding |
+|---|---|
+| 1.1 | Read the upstream subject. The subsystem is `usb: storage:
+sddr09`, the verb is `fix`, and the stated intent is to prevent an out-
+of-bounds access in `sddr09_read_map()`. |
+| 1.2 | `git log` on `origin/master`, restricted to `sddr09.c`,
+identified commit `9165204c17a38f599713e22087404e32faf1aa7c`. Its
+complete trailers are `Signed-off-by: Haofeng Li
+<lihaofeng@kylinos.cn>`, `Suggested-by: Alan Stern
+<stern@rowland.harvard.edu>`, `Assisted-by: opencode:deepseek-v4-flash-
+free`, `Acked-by: Alan Stern <stern@rowland.harvard.edu>`, `Link:` to
+the v2 submission, and `Signed-off-by: Greg Kroah-Hartman
+<gregkh@linuxfoundation.org>`. There are no `Fixes`, `Reported-by`,
+`Tested-by`, `Reviewed-by`, or stable `Cc` trailers. [Linked v2 submissi
+on](https://patch.msgid.link/20260821180116.3490884-1-
+lihaofeng@kylinos.cn) |
+| 1.3 | The author reports observing invalid table reads during
+`READ_CAPACITY`. The body identifies a supported 1 MiB geometry with 256
+table entries and a format-level check that accepts logical addresses up
+to 999. It gives diagnostic output, without reporting a crash, an
+observed write, or an affected kernel release. |
+| 1.4 | This is an explicit memory-safety fix. The subject, body, and
+diff all identify the missing allocation-bound check. |
+
+### Phase 2 — Diff and correctness
+
+| Step | Record: action and finding |
+|---|---|
+| 2.1 | `git show --numstat` and the diff show **9 additions, 0
+deletions**, in one hunk of `drivers/usb/storage/sddr09.c`. Only
+`sddr09_read_map()` changes. |
+| 2.2 | Before the patch, the driver adjusted the logical address for
+the zone and immediately looked it up. The patch checks `lba >=
+numblocks` after that adjustment. On failure it emits a rate-limited
+warning, marks the current physical block `UNUSABLE`, and continues
+scanning. [Local mapping loop](/home/sasha/linux-
+cve/drivers/usb/storage/sddr09.c:1321) |
+| 2.3 | Both tables have `numblocks` entries. One detail in the commit
+body needs correction. **Only `lba_to_pba[lba]` is indexed out of bounds
+here.** Its duplicate check reads the entry, and the subsequent
+assignment can write it. The reverse lookup uses `pba_to_lba[i]`, where
+the loop guarantees `i < numblocks`. [Allocations and loop
+bound](/home/sasha/linux-cve/drivers/usb/storage/sddr09.c:1233) |
+| 2.4 | The check uses the allocation count, includes equality, and
+precedes the first logical-table access. The driver already uses
+`UNUSABLE` for malformed entries and excludes those blocks when counting
+capacity. Valid mappings follow the existing path. No locking,
+allocation, or interface changes are involved. [Capacity
+accounting](/home/sasha/linux-cve/drivers/usb/storage/sddr09.c:1370) |
+
+### Phase 3 — Git history
+
+| Step | Record: action and finding |
+|---|---|
+| 3.1 | `git blame -L 1333,1351` traces the zone adjustment and
+unchecked accesses to the initial Git import, `1da177e4c3f41`. Its
+source already contains the allocation and lookup, its Makefile
+identifies Linux 2.6.12-rc2, and `git merge-base --is-ancestor` confirms
+it is an ancestor of `HEAD`. The precise pre-Git introduction is
+unverified. |
+| 3.2 | There is no `Fixes:` target to follow. The import and blame
+provide direct evidence of the bug’s age. |
+| 3.3 | The last 20 local commits touching the file include allocation-
+helper conversion `69050f8d6d075` and constification `5dc02c96e4f26`.
+The local source retains the unchecked lookup. The candidate is a
+standalone patch. |
+| 3.4 | Path-limited author history found this candidate as Haofeng Li’s
+only matching commit under `drivers/usb/storage/` on the inspected
+upstream ref. `MAINTAINERS` identifies Alan Stern as USB mass-storage
+maintainer and Greg Kroah-Hartman as USB subsystem maintainer.
+[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:28283) |
+| 3.5 | The function-name history search and diff identified no
+prerequisite. The tree supplies `numblocks`, the sentinel, the USB
+device pointer, and `dev_warn_ratelimited()`. The successful build
+independently verifies those dependencies. |
+
+### Phase 4 — Mailing-list review
+
+| Step | Record: action and finding |
+|---|---|
+| 4.1 | `b4 dig -c 9165204c17a3` matched v2 by patch ID. `b4 dig -a`
+found v1 and v2. I read the four-message thread retrieved by `b4`. Stern
+asked for a shorter comment, device-scoped rate-limited logging, and an
+assistance trailer. V2 addressed those points and received his
+acknowledgment. The retrieved thread contains no NAK or stable
+nomination. [V1 review](https://lore.kernel.org/r/05948dc6-b5f7-4916-
+8923-017f58fde4a2@rowland.harvard.edu) · [V2 acknowledgment](https://lor
+e.kernel.org/r/aac40fcc-9721-491e-8517-3288d34a6c73@rowland.harvard.edu)
+|
+| 4.2 | `b4 dig -w` confirmed that Stern, Kroah-Hartman, `linux-usb`,
+`usb-storage`, and `linux-kernel` were included. Stern’s reply directly
+confirms maintainer review. |
+| 4.3 | The linked submission contains the author’s reproduction report
+and diagnostics. I found no separate reporter or independent hardware
+test in the thread. The number of affected users is unknown. [Original r
+eport](https://patch.msgid.link/20260821180116.3490884-1-
+lihaofeng@kylinos.cn) |
+| 4.4 | The archived subjects and `b4 dig -a` identify two revisions of
+one patch. There are no companion patches in the matched thread. |
+| 4.5 | Direct web retrieval and live stable-list searches failed,
+including an HTTP 403 on retry. A read-only search of the local indexed
+stable mail found no relevant discussion. Wider stable-list coverage is
+**unverified** and carries no weight in the verdict. |
+
+### Phase 5 — Code paths
+
+| Step | Record: action and finding |
+|---|---|
+| 5.1 | Semcode was unavailable. The diff and source searches identified
+one modified function, `sddr09_read_map()`. |
+| 5.2 | Its sole direct caller is the `READ_CAPACITY` branch of
+`sddr09_transport()`. Probe selects that transport directly or selects
+`dpcm_transport()`, which delegates the SmartMedia logical unit to it.
+[Capacity handler](/home/sasha/linux-
+cve/drivers/usb/storage/sddr09.c:1586) |
+| 5.3 | The map builder allocates the tables, calls
+`sddr09_read_control()` to obtain block metadata, validates entries, and
+computes usable capacity. The new branch skips the invalid entry without
+issuing an erase. [Map builder](/home/sasha/linux-
+cve/drivers/usb/storage/sddr09.c:1197) |
+| 5.4 | Traced SCSI disk probe through revalidation and capacity reading
+to `READ_CAPACITY`. USB storage queues the command and invokes the
+selected transport from its control thread. Ordinary disk discovery can
+therefore reach the bug before a filesystem mount or user-issued I/O.
+[SCSI capacity command](/home/sasha/linux-cve/drivers/scsi/sd.c:2812) ·
+[USB storage control thread](/home/sasha/linux-
+cve/drivers/usb/storage/usb.c:380) |
+| 5.5 | The SDDR-09 data read and write paths already check logical
+addresses against a geometry-derived limit. Searches also found
+analogous bounds in SDDR-55 and Alauda. Those checks do not cover
+SDDR-09 map construction. [SDDR-09 read check](/home/sasha/linux-
+cve/drivers/usb/storage/sddr09.c:745) · [SDDR-55 map
+check](/home/sasha/linux-cve/drivers/usb/storage/sddr55.c:744) |
+
+### Phase 6 — Local applicability
+
+| Step | Record: action and finding |
+|---|---|
+| 6.1 | `git describe HEAD` returned **`v7.3.6`**, at `1a0388846138e`.
+The Makefile independently reports 7.3.6. I verified the affected
+geometry, allocations, and unchecked access in this checkout. [Geometry
+table](/home/sasha/linux-cve/drivers/usb/storage/sddr09.c:147) |
+| 6.2 | The entire local driver file and the candidate’s parent have
+identical blob ID `3d45e1b54c668`. `git apply --check --index` passed. I
+compiled the patched driver object against this checkout with SDDR-09
+module support enabled for the build. No backport adjustment was needed.
+|
+| 6.3 | A file-scoped history search found no equivalent fix. Inspection
+of the actual `HEAD` code confirms the final index still goes directly
+into the lookup. The tracked driver file remained untouched during
+verification. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: action and finding |
+|---|---|
+| 7.1 | **PERIPHERAL**, specific to the USB mass-storage SmartMedia
+driver. Kconfig exposes it as `CONFIG_USB_STORAGE_SDDR09`. [Driver
+configuration](/home/sasha/linux-cve/drivers/usb/storage/Kconfig:102) |
+| 7.2 | The last 20 local USB-storage commits show active maintenance,
+including Alauda bounds fix `f83f896d3d78d`. The file-specific history
+shows that the affected SDDR-09 logic is longstanding. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: action and finding |
+|---|---|
+| 8.1 | Exposure is driver- and device-specific. The workspace `.config`
+disables SDDR-09, so that configuration does not expose the path. The
+v7.3.6 source supports builds with the driver enabled. |
+| 8.2 | The trigger is malformed mapping metadata encountered during
+capacity discovery on a supported device. It requires no timing race or
+privileged userspace command. A software-only trigger available to an
+ordinary local user was not established. |
+| 8.3 | **HIGH severity.** The local code establishes a kernel heap out-
+of-bounds read and a possible write. The author’s diagnostics support
+the read. An observed corrupting write, crash, or privilege escalation
+remains unverified. |
+| 8.4 | **High benefit for exposed systems, low regression risk.** I
+tested the patched mapping fragment across every distinct supported
+table size and every zone-local address accepted by the existing format
+check. It preserved 15,768 valid mappings and rejected 1,232 invalid
+ones. AddressSanitizer and UBSan reported no failures. This was an
+isolated logic test, with no physical-device run. [Focused
+test](/tmp/sddr09-review.dvVtQXAE/bounds.c) |
+
+### Phase 9 — Stable decision
+
+| Step | Record: action and finding |
+|---|---|
+| 9.1 | **For inclusion:** a demonstrated invalid read, a code-confirmed
+possible write, automatic discovery-time reachability, maintainer
+acknowledgment, an exact source match, and successful build and bounds
+tests. **Limitations:** exposure is confined to enabled systems using
+this driver, and post-fix hardware behavior was not independently
+tested. |
+| 9.2 | Applied the six requested criteria against the [local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9). **1. Correct and tested — PASS** (source inspection,
+object build, focused test). **2. Real bug — PASS** (reported read and
+verified indexing). **3. Important issue — PASS** (kernel heap memory
+safety). **4. Small and contained — PASS** (nine lines, one function).
+**5. No new feature or API — PASS** (bounds guard only). **6. Applies
+locally — PASS** (identical preimage and clean apply check). |
+| 9.3 | No exception category is needed. This qualifies directly as a
+memory-safety repair. |
+| 9.4 | The checked-out tree contains the defect, and the candidate
+removes the unsafe access without prerequisites or backport changes. |
 
 **YES**
 
- .../net/ethernet/myricom/myri10ge/myri10ge.c  | 23 ++++++++-----------
- 1 file changed, 10 insertions(+), 13 deletions(-)
+ drivers/usb/storage/sddr09.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/drivers/net/ethernet/myricom/myri10ge/myri10ge.c b/drivers/net/ethernet/myricom/myri10ge/myri10ge.c
-index e5e51d021b2c0..932821db24648 100644
---- a/drivers/net/ethernet/myricom/myri10ge/myri10ge.c
-+++ b/drivers/net/ethernet/myricom/myri10ge/myri10ge.c
-@@ -504,12 +504,19 @@ static int myri10ge_read_mac_addr(struct myri10ge_priv *mgp)
-  * Enable or disable periodic RDMAs from the host to make certain
-  * chipsets resend dropped PCIe messages
-  */
--
- static void myri10ge_dummy_rdma(struct myri10ge_priv *mgp, int enable)
- {
- 	char __iomem *submit;
--	__be32 buf[16] __attribute__ ((__aligned__(8)));
--	u32 dma_low, dma_high;
-+	u32 dma_low = MYRI10GE_LOWPART_TO_U32(mgp->cmd_bus);
-+	u32 dma_high = MYRI10GE_HIGHPART_TO_U32(mgp->cmd_bus);
-+	__be32 buf[16] __aligned(8) = {
-+		[0] = htonl(dma_high),			/* confirm addr MSW */
-+		[1] = htonl(dma_low),			/* confirm addr LSW */
-+		[2] = MYRI10GE_NO_CONFIRM_DATA,		/* confirm data */
-+		[3] = htonl(dma_high),			/* dummy addr MSW */
-+		[4] = htonl(dma_low),			/* dummy addr LSW */
-+		[5] = htonl(enable),			/* enable? */
-+	};
- 	int i;
+diff --git a/drivers/usb/storage/sddr09.c b/drivers/usb/storage/sddr09.c
+index 3d45e1b54c668..313313508bde7 100644
+--- a/drivers/usb/storage/sddr09.c
++++ b/drivers/usb/storage/sddr09.c
+@@ -1339,6 +1339,15 @@ sddr09_read_map(struct us_data *us) {
  
- 	/* clear confirmation addr */
-@@ -520,16 +527,6 @@ static void myri10ge_dummy_rdma(struct myri10ge_priv *mgp, int enable)
- 	 * response in the confirmation address.  The firmware should
- 	 * write a -1 there to indicate it is alive and well
- 	 */
--	dma_low = MYRI10GE_LOWPART_TO_U32(mgp->cmd_bus);
--	dma_high = MYRI10GE_HIGHPART_TO_U32(mgp->cmd_bus);
--
--	buf[0] = htonl(dma_high);	/* confirm addr MSW */
--	buf[1] = htonl(dma_low);	/* confirm addr LSW */
--	buf[2] = MYRI10GE_NO_CONFIRM_DATA;	/* confirm data */
--	buf[3] = htonl(dma_high);	/* dummy addr MSW */
--	buf[4] = htonl(dma_low);	/* dummy addr LSW */
--	buf[5] = htonl(enable);	/* enable? */
--
- 	submit = mgp->sram + MXGEFW_BOOT_DUMMY_RDMA;
+ 		lba += 1000*(i/0x400);
  
- 	myri10ge_pio_copy(submit, &buf, sizeof(buf));
++		/* The LBA comes from the card and may exceed the table size */
++		if (lba >= numblocks) {
++			dev_warn_ratelimited(&us->pusb_dev->dev,
++					"sddr09: Bad LBA %d for block %d exceeds the translation table size %d\n",
++					lba, i, numblocks);
++			info->pba_to_lba[i] = UNUSABLE;
++			continue;
++		}
++
+ 		if (info->lba_to_pba[lba] != UNDEF) {
+ 			printk(KERN_WARNING
+ 			       "sddr09: LBA %d seen for PBA %d and %d\n",
 -- 
 2.53.0
 
