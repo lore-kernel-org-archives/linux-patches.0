@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869710;
-	b=qml30NNWMJpF6WwDMYZCPIaD6sNAWGDiPDi5PY9MX0AdAibv5n+QOpZHqbb0NfUnpUvf
-	 JktdSG7J8+UUIgGrEgazdH9JRgyWNR/BSOU0TwHk8WxPf+lIceXgMYfJV5BWCc+zary/D
-	 KixFMGHdSdd2aJhKnFwzV4gkPfVr1NuAdtOoSX5YRjZEi14FKI6NySBs5hUm76PGFgSm/
-	 cKwQBBoV12ktv0WwC76cnI17LhFJQyJIX2W667ao0/HXoXK7YVTnz7Bdwn5jokrDnrYbn
-	 2kSvM0uaoCCuF8LV80uxpG0HZ0nRQVjXvfS4HML1YW9lcRKC+ZzlIhJ/7MccitafZPw==
+	t=1797869713;
+	b=0bh1zeNPBVvGPo+vbst980BmeMucdSADzp6Qyl2nS4renJbRI2VkxEAYL/UTst8lHCMO
+	 dyTKbC6Ktrd86G1urh/Nh+fBZ2S+zcPcT/iaBq/QvU+0pgKpTAiY13ffGxOUw5fcD0BTu
+	 Q9HbMkGGIfcQ/WDY9qRFX7hVN/+Apt1yFbLyOFFpBkvVXkov7F44jkLZKUMMluxMu14D+
+	 4e/SzaOhNpP+bsiFJ2NgAJFF2opIfgDuTuxB0hni+1gsO/hwSRQMwbKb76EM9S7INMXgs
+	 iRmzOqpKMeLrhcs+91s5JDfDtGrxM4hRYS9v3+z69qsvOjFgdsSKO+4ejpq9hB+S0SA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869710;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869713;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CE0WVrLrGfN3HppOyjZGiIVclNV/tQMWl/6YsySIx4U=;
-	b=xWqEjzXIwkurKD0juAksE73UmSd3rqy+Q/qCz1K5nNYVNq4YkoLE3Q9Gzec+6+pL65fy
-	 dHgWBKtUqFant8HAzTtBYmM/c8v9MN3MAFbCqzNmyDH+wkvOKGWm34JUNEK6tyf8xuk4c
-	 9A5P+75JXwbHrpZfWEitHmBy459tHtNyk7sAAww2B7xK05tYMMYOjfNIM9X1TmCVScDfl
-	 e7JaVpgDOSrbhsSx8PM2fZpbyIJ/Zu6tI4EoWiA6dNdYd0AiQpYoeptY/5O3avDn5K2YA
-	 0ptgz4mjwNMLU9lpn+y6rejK7gpV7Lq+u9HZLQV4XvoafUihZgyHm1s8ruLetU7OLbA==
+	bh=y3PG5LGPCdmiZ4WRUyPhseEE2adj+jr4uq3wHPDwJrk=;
+	b=XWEkAMO+tS9fv6tw6jmQp1x2A1VRG2MLUKbxjbbNyDFvJEMVakdcnFrPHThKTIGpgEvm
+	 eh4QQGsXZbBXIIi2lzvpAXRobnmtuWP49MNSV6ZHTGXPyZSb7GVUX3IWt2vJ4SPslQFrG
+	 2KW3XCk5IiyzH3UX8l0tj3NRb/3JVtaF/p9+yX4o0Scl/mVAft/T0kc3YqtResAlxV6VU
+	 MIN4uzTjyCg78ElzKqgbAUKzjr0gKzOXAOdRtuSJLEJ5z99RIY2XsypIJUsRjzattbtne
+	 99dWLtLkmGPvC/vXuVlHMjNKMVZFBRh7K51+I2MrJoZBan54eHAMR8eTT4fJIPgimAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KDy6B4o9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MIGtDCYA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 985A9606A333;
-	Mon, 21 Dec 2026 16:15:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16B3D606A334;
+	Mon, 21 Dec 2026 16:15:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KDy6B4o9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 067731F000D9;
-	Mon, 21 Dec 2026 16:15:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MIGtDCYA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AF641F000D9;
+	Mon, 21 Dec 2026 16:15:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869710;
-	bh=CE0WVrLrGfN3HppOyjZGiIVclNV/tQMWl/6YsySIx4U=;
+	s=korg; t=1797869712;
+	bh=y3PG5LGPCdmiZ4WRUyPhseEE2adj+jr4uq3wHPDwJrk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KDy6B4o98O2dgbm7sfUw/yb4sDmIF9giGJ2fP8v2NlR9nZ1286vMBEMv8BmpzOgWH
-	 g+Vfpcpk5gyRLXcvRm7o+C4UYcxhBIFH4BQwSNdIFRDOJNWrvrAkkBw9B7te/WOE1c
-	 ZveqDbvK6vCFkwpODfco2u4KT/C1SMEpflty98b0=
+	b=MIGtDCYAuZedLIc9NflqZcCBeBmlerP5gSlXDYT1h+XEpNSDeJPb3dZtrlmRpv4rV
+	 5x48c+smgXrz27LWMiw0zBqWTB9Gth9LfL5pQ5uEfxxxpmZMuHyf/iYOVEgY512F+L
+	 wlM002wSij0pf9nqDqBq25gK7epfX5w6AJUl8iT4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Geliang Tang <geliang@kernel.org>,
 	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 6.18 145/336] mptcp: close a subflow reset for a bad mapping
-Date: Mon, 21 Dec 2026 16:51:26 +0100
-Message-ID: <20261221155106.710241285@linuxfoundation.org>
+Subject: [PATCH 6.18 146/336] mptcp: send the infinite map in a single segment
+Date: Mon, 21 Dec 2026 16:51:27 +0100
+Message-ID: <20261221155106.734285664@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -69,71 +67,84 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-commit 41cded202ca5568228236a121af8b3a2e3899565 upstream.
+commit b1be7850ce93c3d67a5e1baa5d4fb6737b77b01e upstream.
 
-An MPTCP socket can stay in the ESTABLISHED state after MPTCP has reset
-its only subflow because of data with no valid mapping, and recv() and
-send() then block with no error.
+After an MP_FAIL with a single subflow, mptcp_sendmsg_frag() puts the
+infinite mapping on the next skb with new data, then falls back to TCP.
+This skb can be bigger than one MSS: it is sized with the size goal
+computed before the fallback, from an MSS reserving the space for the
+DSS option.
+After the fallback, this space is no longer reserved when the MSS is
+computed, but this skb still carries a DSS option, which is copied to
+each of its segments: with the new MSS, they are bigger than the MTU.
 
-If data arrives with no valid mapping and a fallback to TCP is not
-possible, subflow_check_data_avail() resets the subflow: it moves the
-TCP socket to TCP_CLOSE with tcp_set_state() and sends a RST. The MPTCP
-worker then has to close the subflow in __mptcp_close_subflow(), and
-closing the last subflow starts a timer that moves the MPTCP socket to
-TCP_CLOSE. But the worker only calls that function if the bit
-MPTCP_WORK_CLOSE_SUBFLOW is set, and this reset neither sets the bit nor
-schedules the worker.
+The new MSS is used for the next transmissions, e.g. when only a part of
+the skb can be sent at first, or for a retransmission, and it can also
+be used for the first one, when more data is pushed in the same batch.
+The IP layer drops such segments, as DF is set, and sends an ICMP
+"Fragmentation Needed" to the local host, which doesn't change the PMTU:
+the transfer stalls.
 
-The fix used here is to call subflow_sched_work_if_closed() after the
-reset, which sets the bit and schedules the worker. This also covers
-the reset done after a bad checksum, when MP_FAIL cannot be used.
+This issue was causing the "Infinite map" subtest from mptcp_join.sh to
+be flaky, with the client counting these ICMPs as OutOfWindowIcmps, and
+its subflow stuck with unsent data:
 
-This issue has been found with the help of an LLM, and reproduced in a
-VM, with the reproducer shared with the original version of this patch,
-and with a new Packetdrill test: data without DSS while the fallback is
-not possible, here because of out-of-order data at the MPTCP level.
-Without this patch, the subflow was reset, but the MPTCP socket stayed
-established, with no subflow: read() returned EAGAIN and send() timed
-out, for good:
+  copyfd_io_poll: poll timed out (events: POLLIN 1, POLLOUT 0)
+  (...)
+    TcpExtOutOfWindowIcmps          134
+  (...)
+  tcp FIN-WAIT-1 (...) timer:(persist,21sec,7) (...) notsent:98333 (...)
+  (...)
+        infi rx server       [FAIL] got 0 infinite map[s] RX expected 1
 
-  dss_drop_ooo_reset_server.pkt:30: runtime error in read call: Expected errno 107 (Transport endpoint is not connected) but got 11 (Resource temporarily unavailable)
+The root cause has been confirmed with a Packetdrill script, a variant
+of the new dss_infinite_map_mss_server.pkt test from the MPTCP
+Packetdrill tests, with an MP_FAIL received before any data, and a cwnd
+of 1: without this fix, the rest of the infinite mapping, after the
+first MSS, was never sent:
 
-Fixes: 40947e13997a ("mptcp: schedule worker when subflow is closed")
+  IpFragFails                     2                  0.0
+  (...) timer:(persist,305ms,1) (...) cwnd:2 (...) notsent:1564 (...)
+  infinite_map_stall-v4.pkt:27: error handling packet: Timed out waiting for packet
+
+To fix this issue, limit the skb carrying the infinite mapping to one
+MSS, as computed before the fallback. The segments of this skb can still
+be too big if the MSS decreases before it is acked, e.g. after a PMTU
+drop, but this is unlikely right after an MP_FAIL, and this connection
+would then stall as with a PMTU black hole.
+
+A side effect: when the last unsent skb is bigger than one MSS, the
+infinite mapping is now put on a new skb. This unsent skb is then sent
+without DSS after the fallback, as it was already the case for the ones
+before it, and the peer falls back before receiving the infinite
+mapping.
+
+Fixes: 1e39e5a32ad7 ("mptcp: infinite mapping sending")
 Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ Add a Fixes tag. Commit message: how the issue was found, and its
-  symptoms. ]
-Reviewed-by: Geliang Tang <geliang@kernel.org>
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261209-net-mptcp-misc-fixes-7-4-rc8-v1-5-60e7d20d3bb6@kernel.org
+Link: https://patch.msgid.link/20261209-net-mptcp-misc-fixes-7-4-rc8-v1-6-60e7d20d3bb6@kernel.org
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mptcp/subflow.c |    5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ net/mptcp/protocol.c |    6 ++++++
+ 1 file changed, 6 insertions(+)
 
---- a/net/mptcp/subflow.c
-+++ b/net/mptcp/subflow.c
-@@ -1494,8 +1494,8 @@ fallback:
- 		}
+--- a/net/mptcp/protocol.c
++++ b/net/mptcp/protocol.c
+@@ -1290,6 +1290,12 @@ static int mptcp_sendmsg_frag(struct soc
+ 	info->mss_now = tcp_send_mss(ssk, &info->size_goal, info->flags);
+ 	copy = info->size_goal;
  
- 		if (!mptcp_try_fallback(ssk, MPTCP_MIB_DSSFALLBACK)) {
--			/* fatal protocol error, close the socket.
--			 * subflow_error_report() will introduce the appropriate barriers
-+			/* fatal protocol error, reset the subflow and let the
-+			 * worker close it
- 			 */
- 			subflow->reset_transient = 0;
- 			subflow->reset_reason = status == MAPPING_NODSS ?
-@@ -1509,6 +1509,7 @@ reset:
- 				sk_eat_skb(ssk, skb);
- 			mptcp_send_active_reset_reason(ssk);
- 			WRITE_ONCE(subflow->data_avail, false);
-+			subflow_sched_work_if_closed(msk, ssk);
- 			return false;
- 		}
- 	}
++	/* After the fallback, the MSS no longer includes the DSS option of the
++	 * infinite mapping: send it in a single segment.
++	 */
++	if (unlikely(mptcp_subflow_ctx(ssk)->send_infinite_map))
++		copy = info->mss_now;
++
+ 	skb = tcp_write_queue_tail(ssk);
+ 	if (skb && copy > skb->len) {
+ 		/* Limit the write to the size available in the
 
 
