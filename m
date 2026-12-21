@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873237;
-	b=2/GAHthJcm8c6ddxKVdbSg05g6/IJbGEA/9HHV6iZf8QN2eCIicVsqz3BRgmjHivhlXe
-	 fgEjbo3H8xrQqy+bbc0zN4RuFyCcfutDqh79xlrMiLYAzER66i4cEtYUynmRvN//sFSp8
-	 TnmP1WFsXZQczc+WbJYUj47VyWfo0196BKr1tlEGzeNDKV5P8Egn/qxJg66+E/0GX9bwH
-	 Tc1Ah1cTsovRifNsUw9cLUvFU263LjkxB/Q2YYByTT744fpExj8mmyZlj3P1+EaLf4wSt
-	 bmhKmo8PHpl7j+9xR337hqXSkuRz19oN4who5c43dzi6zygP6NuOwLLpbpF0e7dGpKw==
+	t=1797873238;
+	b=CzEIWsFsl+buagSDXTZhlwwxBphZkF14aouMTp5Slzt1seH4mfivMdDoSVo+Kn3a7Fhs
+	 E2Hx982d/xbexCZW54LHgIlEyayB02MeEWaYQhPY0GPrfCs31OLQe5TD0v0faOJvLGVt/
+	 n8rfnwgAnTi5dtAMhOhBSBdDU8BgxInVpqW9KAqSxWehghl617aP+YxNqI5WytU42pOzR
+	 nVhXyPAY0Ew8x0FhLeW4vh65kxLhVBWgYDahgyVlAMqVCo7gXKjtx0EO3OpdjLT/EMfmp
+	 S24ZFC2X7RKqhgeS5ecITMeiLqOYTpHX4buwKpMxv5tgU4UloY7zU2hsolrHJQNMuFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873237;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873238;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=UGUZcK6b1JnHeMVhIHpDlcvFGUepxEGfaLX16YrywsY=;
-	b=Z99G53Ti8vo9C3/+vuxPz6CnlsAfCIsPQojm89ApJy1mtcI1VGsb1IXOXFlwZcl/wN4G
-	 A9V2XjOp8FMweq0K4yhaSuBnYz1lBgjFRiYmtNqR1kBF5jsEZl2EUiTS4DvfzRtFCyUMm
-	 hUlVeTFPV56x1H1PhijSPI708joz483VLqhqQlSO5uTH93MmWsvvqb62Ooej6q3uRgkfm
-	 +33fLQXahjik85At67UDE/poKuzfqafMJ9QOty7SMJO8b6EqYKtzQJUgWPPFyiTplR01y
-	 suPc7RMz4CuglBFGyRajcGGqjGo9hwUQgDjkFWaaYLbimUg2lOmBtFfDQhmNvna4ckw==
+	bh=PfnJWXnRUDVdyYMoDESLalTWKDTOvYOx7J77gXZJr3g=;
+	b=RFaGv+CIiwGWT8AH8Qiz/bI/A2FRzggTCI7AK+krTvsNc2EcV2P3WmTr8bPun3L9tj7y
+	 IADzv7qgEjHUmOr79Gh/17fGDrz12O0Q/eJQNmDyliIaz1BotlDmzIgULDUdOX0kP+aeH
+	 1zvM5yqHkIvgsMuslLBnxUSu9/GHi1gOH0zdOMtjefTFeCwR/kON+RE7nOJwOwaJWbNFK
+	 wmq6jDmZerW5LEsPI0xh4l4xM52ob7/xOz/hAC1DNFzfyBPFQ322fBAp3GAQa2PCKj7Yx
+	 +cLn+6FBXmNXaJwM3iL+DPAbFQG2TJAtus/9eHJSHecZZbaq9ebhAqH50fKtDcUGPyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lczgNs1W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Tt41A/Ku";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 495E160A2602;
-	Mon, 21 Dec 2026 17:13:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDF4C606A699;
+	Mon, 21 Dec 2026 17:13:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lczgNs1W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1EAE1F000D9;
-	Mon, 21 Dec 2026 17:13:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tt41A/Ku
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56F011F000DA;
+	Mon, 21 Dec 2026 17:13:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873236;
-	bh=UGUZcK6b1JnHeMVhIHpDlcvFGUepxEGfaLX16YrywsY=;
+	s=k20260515; t=1797873238;
+	bh=PfnJWXnRUDVdyYMoDESLalTWKDTOvYOx7J77gXZJr3g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lczgNs1WZuCpD1TGTbHfksE4wEd/qcKTNO/qLGsShkoDrODSje3Tu3LC347AzL2y1
-	 xLsdaH3fiW/mxxCoAbVgV0nIME61+PwWnt+j8C8OIQ7BTASQv17yTxrq75ffh5DYS+
-	 5XLYBissxZny3g52xcOh06P4T8GOYNocZNqrofdkjdjMYJTdAgpa2oMeG3qUsEQQwW
-	 NYVC3ah0ba3FhZSrjMhYVFPey35Zlcc8whTBf0X1m19FgrOYYfhaB0AIl5qIi7KIRP
-	 dm/2fJF7TnCJTPwENYT6wfwnC74wiWEMeWlNSbEa3HdzEqSvmQx/qAidb+ql/gnBof
-	 BoIHzx5YMcJHA==
+	b=Tt41A/Kus7hvTEA01MpBwbklRb/r3jfrZ34JFPyN9W6Vr31Vh4vZzClf0gRt4mwaM
+	 tK4FoNxFyEau+NXcN3ZXagt5tKNG0+tVrfpnKJmPHqsGRle23GXtZurWoBAcwKHZP8
+	 9NENWKveLwP98VwY/Ama9aBXVaz3WDYZLee1qRcGNBOtk++1xCiZuKh6jsJvWQoU0i
+	 ZowmipEQBPY+lkuNLDeYrSuJ+/HmfZgVnWDVw5qMX4IwtZNHieCmqj/4YrxKUxjszO
+	 FuJTbBAIDAtA0s14qB5CdcLSH2x5ttXpM+XUTxmFZRBhiGzrmWO0bE8846o4rRb9UZ
+	 WB0pnFpC39KXQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Suyuan Wang <stevewong@hust.edu.cn>,
-	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
-	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Tal Zussman <tz2294@columbia.edu>,
+	Qu Wenruo <wqu@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	richard@nod.at,
-	johannes@sipsolutions.net,
-	linux-um@lists.infradead.org,
+	clm@fb.com,
+	josef@toxicpanda.com,
+	linux-btrfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] um: vector: Don't clean up NAPI that was never set up
-Date: Mon, 21 Dec 2026 11:48:57 -0500
-Message-ID: <20261221171316.1184659-22-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] btrfs: use folios for reading super blocks from the block device
+Date: Mon, 21 Dec 2026 11:48:58 -0500
+Message-ID: <20261221171316.1184659-23-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,363 +72,321 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+From: Tal Zussman <tz2294@columbia.edu>
 
-[ Upstream commit 1d7d3e3129ac959233b7832f9374140752afa551 ]
+[ Upstream commit cf7ded644ed72747748b62dd7eda7e67c2d1b547 ]
 
-vector_net_open() calls vector_net_close() on any failure once
-vp->fds is set, and vector_net_close() then runs napi_disable() and
-netif_napi_del() unconditionally. But the NAPI context is only added
-and enabled after build_transport_data() and the header buffer
-allocations, so a failure in any of those disables a NAPI context that
-was never added. napi_disable() locks n->dev, which is still NULL:
+btrfs_read_disk_super() and the zoned super block log comparison go
+through read_cache_page_gfp() and page_address(), and
+btrfs_release_disk_super() recovers the page with virt_to_page(). Use
+mapping_read_folio_gfp(), folio_address(), and virt_to_folio() instead.
+This removes the last callers of read_cache_page_gfp() and put_page()
+in btrfs.
 
-  ip link set vec0 up   (vec0:transport=gre,...,rx_key=1, no tx_key)
-  Kernel panic - not syncing: Kernel mode fault at addr 0x910
-   napi_disable+0x4e/0x9e
-   vector_net_close+0x2b9/0x87d
-   vector_net_open+0x105d/0x106f
-   __dev_open+0x244/0x334
+Compute the super block address with offset_in_folio() as
+write_dev_supers() does, rather than assuming it is at the start of
+the page.
 
-Record in vp->napi_enabled whether vector_net_open() got as far as
-enabling NAPI, and only disable and delete it in vector_net_close()
-when it did. NAPI is still enabled only after the queues and buffers
-that vector_poll() uses are set up.
-
-Found with a static analysis tool and checked by hand.
-
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-Acked-By: Anton Ivanov <anton.ivanov@cambridgegreys.com>
-Link: https://patch.msgid.link/20261119-uml-vector-napi-v1-1-b3751cf4fa60@gmail.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Assisted-by: Claude:claude-fable-5-1
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Tal Zussman <tz2294@columbia.edu>
+Reviewed-by: David Sterba <dsterba@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The 7.3.6 tree still panics if a UML vector device is brought up and
-`vector_net_open()` fails before NAPI is registered. The fix is a small,
-tested guard around that cleanup and should be backported here.
+I recommend **YES** for 7.3.y, though it's borderline. It is presented
+as a folio conversion, but the `offset_in_folio()` change fixes a latent
+superblock misread for zoned btrfs when PAGE_SIZE > 4K. On 4K-page
+kernels it changes no behaviour, so the risk is close to nil. Nobody has
+reported the bug, and I did not reproduce it on a large-page kernel.
 
-## Phase 1: Commit message forensics
+## Phase 1: Commit message
 
-**Step 1.1:** Record: [um: vector] [Don't] [clean up NAPI that was never
-set up]. The subject is a bug fix: `vector_net_close()` tears down a
-NAPI context `vector_net_open()` never registered.
+- **1.1 Subject:** `btrfs:`, verb "use". The stated aim is to switch the
+  superblock read helpers from page to folio APIs.
+- **1.2 Tags:**
+  - Reviewed-by: Qu Wenruo (btrfs reviewer).
+  - Reviewed-by and Signed-off-by: David Sterba (btrfs maintainer).
+  - Assisted-by: Claude.
+  - No Reported-by, Fixes:, Link: or Cc: stable.
+- **1.3 Body:** it is mostly a conversion. The second paragraph is the
+  one behaviour change: "Compute the super block address with
+  offset_in_folio() as write_dev_supers() does, rather than assuming it
+  is at the start of the page." No symptom is described.
+- **1.4 Hidden fix?** Yes. The read side assumes the superblock starts
+  at the page boundary, while the write side places it with
+  `offset_in_folio()`. When PAGE_SIZE > 4K, those two disagree for any
+  superblock that is not page-aligned.
 
-**Step 1.2:** The committed message carries Co-developed-by and Signed-
-off-by Kaixuan Li, Signed-off-by Suyuan Wang, Acked-by Anton Ivanov,
-Link to the lore thread, and Signed-off-by Johannes Berg. The pipeline
-Signed-off-by was ignored.
+## Phase 2: Diff
 
-The original submission, recovered with `b4`, also had `Fixes:
-b35507a4cfb2 ("um: Migrate vector drivers to NAPI")` and `Cc:
-stable@vger.kernel.org`. Those lines are not in the committed message.
-Below the patch delimiter the author reported a UML test.
-
-**Step 1.3:** Record: Once `vp->fds` is set, any later failure in
-`vector_net_open()` calls `vector_net_close()`. Close always runs
-`napi_disable()` and `netif_napi_del()`, but NAPI is added only after
-`build_transport_data()` and the header-buffer allocations.
-`napi_disable()` then locks `n->dev`, which is still NULL. Symptom: `ip
-link set vec0 up` on a GRE vector device with `rx_key` and no `tx_key`
-panics: `Kernel mode fault at addr 0x910` in `napi_disable`, called from
-`vector_net_close` from `vector_net_open` from `__dev_open`. Root cause
-is cleanup of a NAPI context that was never added.
-
-**Step 1.4:** Record: This is an explicit bug fix, not a disguised
-cleanup. The new flag exists only so close can skip teardown that never
-happened.
-
-## Phase 2: Diff analysis
-
-**Step 2.1:** Record: `arch/um/drivers/vector_kern.c` and
-`arch/um/drivers/vector_kern.h`, +8/−2 in the submitted patch.
-Functions: `vector_net_close()`, `vector_net_open()`, and `struct
-vector_private`. Single-driver surgical fix.
-
-**Step 2.2:** Record:
-- Close used to call `napi_disable()` and `netif_napi_del()` whenever
-  `vp->fds` was non-NULL. It now does that only when `vp->napi_enabled`
-  is set, then clears the flag.
-- Open sets `vp->napi_enabled = true` immediately after `napi_enable()`.
-- The header gains a `bool napi_enabled` next to `opened`.
-
-**Step 2.3:** Record: Logic / memory-safety fix. `napi_disable()` does
-`netdev_lock(n->dev)`, which is `mutex_lock(&dev->lock)`.
-`netif_napi_del()` does the same through `__netif_napi_del()`.
-`napi->dev` is assigned only in `netif_napi_add_weight_locked()`. A NAPI
-struct that was never added still has a NULL `dev`, so both calls fault.
-The flag records that `napi_enable()` ran.
-
-**Step 2.4:** Record: The change is obviously correct and minimal.
-`alloc_netdev_mqs()` uses `kvzalloc_flex()`, and `kvzalloc()` sets
-`__GFP_ZERO`, so the new bool starts false. There is one `napi_enable()`
-site, and it is immediately followed by the flag set, before the IRQ
-requests that can still `goto out_close`. A later successful close
-clears the flag, so a repeated open starts clean. No new API, no locking
-change, no public struct.
+- **2.1 Scope:** `volumes.c` (+7/−9) and `zoned.c` (+6/−6). Functions
+  touched: `btrfs_release_disk_super()`, `btrfs_read_disk_super()` and
+  `sb_write_pointer()`. It is a small fix confined to one subsystem.
+- **2.2 Before and after:**
+  - The read changes from `read_cache_page_gfp()` to
+    `mapping_read_folio_gfp()`.
+  - The address changes from `page_address(page)` to
+    `folio_address(folio) + offset_in_folio(folio, bytenr)`.
+  - The release changes from `put_page(virt_to_page())` to
+    `folio_put(virt_to_folio())`.
+  - In `sb_write_pointer()`, the `page[]` array goes away; the same
+    offset fix applies.
+- **2.3 Mechanism:** this is a logic bug (wrong buffer offset).
+  - In zoned mode, `btrfs_advance_sb_log()` moves the write pointer by
+    `SUPER_INFO_SECTORS` (4K) per commit.
+  - `sb_log_location(READ)` returns `wp - 4K`, and the full/full compare
+    case reads `ALIGN_DOWN(zone_end, 4K) - 4K`. Both are 4K-granular.
+  - With 16K or 64K pages, `page_address()` returns the start of the
+    page, which holds a different log entry. That entry is either an
+    older superblock or unwritten space.
+  - Every log entry stores the same `btrfs_sb_offset(i)` in its bytenr
+    field. So a stale superblock passes both the magic check and the
+    `btrfs_super_bytenr() != bytenr_orig` check.
+- **2.4 Quality:** the change is obviously correct and mirrors
+  `write_dev_supers()`, which already uses `offset_in_folio()` here.
+  - On 4K pages the offset is always 0, so behaviour is identical.
+  - For block devices with large logical blocks (a bdev page cache with
+    larger folios), the old and new code both find the right address.
+  - `bd_mapping` uses `GFP_USER` (`block/bdev.c:512`), so there is no
+    highmem and `folio_address()` is safe.
 
 ## Phase 3: Git history
 
-**Step 3.1:** Record: In v7.3.6, `napi_disable(&vp->napi)` /
-`netif_napi_del(&vp->napi)` come from `b35507a4cfb26` (`um: Migrate
-vector drivers to NAPI`, 2022-03-11, `v5.17-rc6-7`). That commit is an
-ancestor of v7.3.6. The NULL-pointer fault specifically needs
-`413f0271f3966` (`net: protect NAPI enablement with netdev_lock()`,
-2025-01-15, `v6.13-rc6-1128`), which is also an ancestor of v7.3.6.
-v7.3.6's `napi_disable()` is `netdev_lock(n->dev)`.
-
-**Step 3.2:** Record: The committed message has no `Fixes:` tag. The
-mailing-list copy fixes `b35507a4cfb26`, which is in this tree. The
-early `goto out_close` after `vp->fds` is assigned is also in v7.3.6.
-
-**Step 3.3:** Record: Standalone. Recent vector commits after the v7.3.6
-tag touch the same file, including `6d5e2ea6f6384`, which rewrote the
-`netif_napi_add_weight()` call. That rewrite is context only. This fix
-does not depend on it.
-
-**Step 3.4:** Record: Suyuan Wang has this one vector change. Anton
-Ivanov, author of the NAPI migration, Acked it. Johannes Berg committed
-it upstream as `1d7d3e3129ac` on 2026-12-02. That upstream commit is not
-an ancestor of v7.3.6 (tag date 2026-11-23).
-
-**Step 3.5:** Record: No functional prerequisite.
-`napi_enable(&vp->napi)` already exists in v7.3.6, and the bool is
-private to this driver.
+- **3.1 Blame:**
+  - The `zoned.c` read came from 12659251ca5df0 ("implement log-
+    structured superblock", v5.11).
+  - The `volumes.c` read came from 63f32b7b5d5a9 (v6.16). That merge
+    removed the old scan-path `disk_super = p + offset_in_page(bytenr)`
+    and adopted the variant without an offset. So the scan path in 7.3
+    also lost the offset handling.
+- **3.2 Fixes: tag:** none.
+- **3.3 Related commits:** this is patch 7/7 of a folio-conversion
+  series. The other six touch tests and compression and are independent
+  of it. No mainline follow-up fixes reference cf7ded644ed72.
+- **3.4 Author:** an occasional contributor; reviewed by Qu and merged
+  by Sterba.
+- **3.5 Dependencies:** none. `mapping_read_folio_gfp()` exists in 7.3
+  (`include/linux/pagemap.h:999`). `git apply --check` succeeds cleanly
+  on v7.3.6.
 
 ## Phase 4: Mailing list
 
-**Step 4.1:** Record: `b4 dig` found a single v1:
-https://patch.msgid.link/20261119-uml-vector-
-napi-v1-1-b3751cf4fa60@gmail.com (Suyuan Wang, 2026-11-19). Lore HTML
-returned 403; the full thread was read from the `b4` mbox. No NAK and no
-later revision. Anton Ivanov replied the next day with `Acked-By`. The
-author tested UML with `seccomp=on`: a GRE device missing `tx_key`
-panics without the patch and returns `-EINVAL` with it, including a
-repeated attempt. A raw vector device on the host's `lo` still goes up
-and down twice.
+- **4.1 Thread:** `b4 dig` found it at
+  https://patch.msgid.link/20260907-btrfs-folio-
+  conversions-v2-7-b5fe79f7607b@columbia.edu. v1 had 10 patches; v2 has
+  7, and only the dropped v1 space-cache patches changed. Qu pushed it
+  to for-next. The only open request from Sterba concerns a cast in
+  patch 5.
+- **4.2 Reviewers:** Sterba, Chris Mason, Qu and Willy were on the To/Cc
+  lines. No objections were raised.
+- **4.3 Bug report:** none found. A lore search for zoned superblock
+  problems on 64K pages found nothing relevant.
+- **4.4 Series context:** in the 2024 subpage+zoned thread, Qu says he
+  tested on aarch64 with tcmu-runner emulating a zoned HDD. HM-SMR
+  layouts normally put conventional zones at LBA 0, where the primary
+  superblock has a fixed, aligned location. That plausibly explains why
+  this misread was never seen.
+- **4.5 Stable discussion:** none.
 
-**Step 4.2:** Record: To Anton Ivanov, Johannes Berg, and Richard
-Weinberger; Cc `linux-um` and `linux-kernel`. The vector author Acked,
-and the UML maintainer applied it.
+## Phase 5: Code reach
 
-**Step 4.3:** Record: The bug report is the patch itself, with a
-concrete `ip link set` command and a panic trace. One reporter,
-reproduced by the author. Trigger is an administrator configuration
-error, not an unprivileged syscall.
+- **Callers of `btrfs_read_disk_super()`:**
+  - `open_ctree()` (mount).
+  - `super.c:2348` (`drop_cache` check).
+  - `btrfs_get_bdev_and_sb()`.
+  - `btrfs_scan_one_device()`.
+  - `btrfs_scratch_superblock()`.
+- **`sb_write_pointer()`:** reached from device scan and mount through
+  `btrfs_sb_log_location_bdev()`.
+- **Reachability:** both paths run on every mount and device scan.
 
-**Step 4.4:** Record: Single patch, not a series.
+## Phase 6: Local tree (v7.3.6)
 
-**Step 4.5:** Record: A stable-list search returned 403, so a separate
-stable-list thread was not verified. The submission itself is a stable
-nomination via `Cc: stable@vger.kernel.org`.
-
-## Phase 5: Code paths
-
-**Step 5.1:** Record: `vector_net_close`, `vector_net_open`, and `struct
-vector_private`.
-
-**Step 5.2:** Record: `vector_netdev_ops.ndo_open` is `vector_net_open`;
-`ndo_stop` is `vector_net_close`. `__dev_open()` calls `ndo_open`. The
-IFF_UP change path calls `__dev_open()`, which is `ip link set up`. The
-only other caller of close is the `out_close` label in open.
-
-**Step 5.3:** Record: Close calls `napi_disable()` and
-`netif_napi_del()`, both of which take `netdev_lock()` on `napi->dev`.
-Open calls `build_transport_data()`, then queue or header allocation,
-then `netif_napi_add_weight()` and `napi_enable()`.
-
-**Step 5.4:** Record: Reachable from `ip link set vec0 up` as
-root/CAP_NET_ADMIN inside a UML guest built with
-`CONFIG_UML_NET_VECTOR`. `build_gre_transport_data()` returns `-EINVAL`
-when `rx_key` is set and `tx_key` is not, after `vp->fds` is already set
-and before NAPI setup. Header `kmalloc` failure takes the same
-`out_close` path. If `vp->fds` itself is NULL, close returns before the
-NAPI calls, so that particular failure does not panic.
-
-**Step 5.5:** Record: One `napi_enable()` site and one teardown site. No
-sibling copy of this bug in the driver.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: This checkout is Linux 7.3.6 (`git describe HEAD`
-is `v7.3.6-9106-gd1461b6bd0c5b`; Makefile `VERSION/PATCHLEVEL/SUBLEVEL`
-is 7.3.6). v7.3.6's `vector_net_close()` still calls `napi_disable()`
-and `netif_napi_del()` unconditionally after the `vp->fds` check.
-v7.3.6's `vector_net_open()` still `goto out_close` on
-`build_transport_data()` failure and on header-buffer allocation failure
-before `napi_enable()`. The bug is in this tree. Upstream `1d7d3e3129ac`
-is not an ancestor of v7.3.6.
-
-**Step 6.2:** Record: Minor context adjustment. Against the v7.3.6
-files, the close hunk applies at an offset and the header hunk applies.
-The open hunk does not apply as a blob because its context includes the
-`NAPI_POLL_WEIGHT` branch added by `6d5e2ea6f6384`, which is not in
-v7.3.6. The resolution is to set `vp->napi_enabled = true` on the
-existing line after `napi_enable(&vp->napi)`. No other edit is required.
-
-**Step 6.3:** Record: v7.3.6 has no `napi_enabled` field and no other
-guard on this teardown.
+- **6.1** The affected code is present (`volumes.c:1399-1404`,
+  `zoned.c:135-143`), and nothing blocks zoned mode on large pages:
+  `btrfs_check_zoned_mode()` has no PAGE_SIZE or sectorsize restriction.
+  Subpage+zoned has been supported since 2024.
+- **6.2** The patch applies cleanly.
+- **6.3** No alternative fix is present in the tree.
 
 ## Phase 7: Subsystem
 
-**Step 7.1:** Record: `arch/um` vector network driver,
-`CONFIG_UML_NET_VECTOR`. Criticality: PERIPHERAL. It affects UML guests
-that use the vector tap/raw/GRE/L2TPv3 transports, not every Linux
-system.
-
-**Step 7.2:** Record: The driver has been in tree since 2017 and is
-still receiving fixes. The faulty teardown has been there since the 2022
-NAPI conversion; the NULL-lock panic has been there since
-`netdev_lock()` was added in the 6.14 cycle. Both are in 7.3.6.
+- **7.1** btrfs: important filesystem code, though this path only
+  matters for zoned devices.
+- **7.2** The subsystem is actively developed.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1:** Record: Platform-specific and config-specific. UML guests
-with `CONFIG_UML_NET_VECTOR`.
-
-**Step 8.2:** Record: Trigger is bringing the device up when open fails
-after the file descriptors exist and before NAPI is enabled. The
-practical case is GRE with `rx_key` and no `tx_key`. Header allocation
-failure is the same path under memory pressure. An administrator runs
-the command. It is not an unprivileged userspace trigger.
-
-**Step 8.3:** Record: Kernel panic of the UML guest. Severity: CRITICAL
-for that guest. Without the fix, the error path never reaches the later
-`kfree`s; the fault happens first.
-
-**Step 8.4:** Record: Benefit is high for the users who hit it: a one-
-command panic becomes `-EINVAL`, and a normal raw device still opens and
-closes. Risk is very low: two files, a zeroed private bool, and no
-behavior change on the successful open/stop path. The author tested both
-the failing GRE case (including a repeat) and a working raw device
-up/down twice.
+- **8.1 Who is affected:** zoned btrfs users whose superblock log zones
+  are sequential-write-required (for example ZNS NVMe drives, which have
+  no conventional zones) on kernels with pages larger than 4K. That
+  means arm64 16K/64K, ppc64 64K and LoongArch 16K.
+- **8.2 Trigger:** any mount or scan after more than one superblock
+  write in the log zone.
+- **8.3 Failure mode:** either a stale superblock is accepted (lost
+  recent transactions and inconsistent state) or mount fails with
+  -EINVAL. That is high severity, but the population is small.
+- **8.4 Benefit versus risk:** low-to-medium benefit against near-zero
+  risk. There is no change at all on 4K pages, the patch is 13+/15−
+  lines, and it has been in mainline since v7.4-rc1 with no follow-ups.
 
 ## Phase 9: Synthesis
 
-**Step 9.1:** For backporting: reproduced UML panic, code path confirmed
-in 7.3.6, `napi_disable()` and `netif_napi_del()` both lock `napi->dev`,
-that pointer is NULL until `netif_napi_add_weight_locked()`, the private
-struct is zeroed, the fix is eight lines, the vector author Acked it,
-the UML maintainer applied it, and the author nominated it for stable
-against a commit that is in this tree.
+**For backporting:**
+- A concrete read/write offset mismatch that can silently load a stale
+  superblock.
+- Two btrfs maintainers reviewed it.
+- It is tiny, applies cleanly and has no dependencies.
+- No behaviour change for 4K-page users.
 
-Against: UML-only, and the usual trigger is an administrator
-configuration error rather than an unprivileged attack. The open hunk
-needs a one-line context adjustment because of an unrelated NAPI-weight
-change that is not in v7.3.6.
+**Against backporting:**
+- It is framed as a cleanup, and nobody called it a bug fix.
+- There is no user report.
+- The affected configuration is rare.
 
-Unresolved: the stable-list archive search returned 403, and the exact
-fault address `0x910` was not recomputed as an offset of `struct
-net_device`. The NULL `mutex_lock` is verified.
+**Unresolved:** I did not reproduce the misread on a large-page kernel.
+The mechanism comes from reading the code.
 
-**Step 9.2:**
-1. Obviously correct and tested? PASS. Author UML test plus Ack from the
-   driver author. The flag is set only after `napi_enable()` and cleared
-   on teardown.
-2. Fixes a real bug that affects users? PASS. `ip link set vec0 up`
-   panics a UML guest.
-3. Important issue? PASS. Kernel panic. CRITICAL for
-   `CONFIG_UML_NET_VECTOR` guests.
-4. Small and contained? PASS. Two files, one driver, about eight lines.
-5. No new features or APIs? PASS. Internal bool only.
-6. Can apply to this tree? PASS. Close and header hunks apply to v7.3.6.
-   The open hunk is the same one-line assignment after the existing
-   `napi_enable()`.
+**Stable rules checklist:**
 
-**Step 9.3:** Record: Not a device-ID, quirk, DT, build, or
-documentation exception. It qualifies as an ordinary crash fix.
+| Criterion | Result |
+|---|---|
+| 1. Obviously correct and tested | PASS (mirrors `write_dev_supers()`,
+reviewed, in mainline) |
+| 2. Fixes a real bug | PASS (code-verified offset mismatch; runtime
+unverified) |
+| 3. Important issue | PASS (stale superblock or mount failure, on a
+narrow configuration) |
+| 4. Small and contained | PASS (28 lines, 2 files) |
+| 5. No new features or APIs | PASS |
+| 6. Applies to the local tree | PASS |
 
-**Step 9.4:** Backport it to this 7.3.6 tree. The guest panics on a
-normal device-up error path, the repair is local and already tested, and
-it does not need any other commit that is absent here.
+No exception category applies.
 
-Verification:
-- [Phase 1] Commit message and diff match upstream `1d7d3e3129ac`;
-  pipeline tags ignored.
-- [Phase 1] `b4` mbox shows `Fixes: b35507a4cfb2`, `Cc:
-  stable@vger.kernel.org`, and the UML test note.
-- [Phase 2] v7.3.6 close calls `napi_disable`/`netif_napi_del`
-  unconditionally; open `goto out_close` happens before `napi_enable` on
-  transport and header-buffer failure.
-- [Phase 2] `napi_disable()` and `__netif_napi_del()` in v7.3.6 both
-  call `netdev_lock(n->dev)`; `napi->dev` is set in
-  `netif_napi_add_weight_locked()`.
-- [Phase 2] `alloc_netdev_mqs()` uses `kvzalloc_flex()` → `kvzalloc()`
-  with `__GFP_ZERO`.
-- [Phase 3] `git blame v7.3.6`: NAPI teardown from `b35507a4cfb26`
-  (v5.17); `netdev_lock` in `napi_disable` from `413f0271f3966` (v6.14).
-  Both `merge-base --is-ancestor` of v7.3.6.
-- [Phase 3] `git log -S napi_disable -- arch/um/drivers/vector_kern.c`
-  shows only the NAPI migration.
-- [Phase 3] Upstream `1d7d3e3129ac` is not an ancestor of v7.3.6 or of
-  this branch; local cherry-pick is `20d921ac13a8f`.
-- [Phase 4] `b4 dig -c 1d7d3e3129ac` and `-a`/`-w`: v1 only; To Anton
-  Ivanov, Johannes Berg, Richard Weinberger; Cc linux-um. Anton Acked.
-  Lore WebFetch and stable-list curl returned 403.
-- [Phase 5] `ndo_open`/`ndo_stop` wired to these functions; `__dev_open`
-  called from the IFF_UP path. GRE `rx_key` without `tx_key` returns
-  `-EINVAL` from `build_gre_transport_data()`.
-- [Phase 6] `git describe HEAD`: `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
-  7.3.6. `git apply --check` of the commit onto v7.3.6 files: close and
-  header hunks apply; open hunk fails on `NAPI_POLL_WEIGHT` context from
-  `6d5e2ea6f6384`, which `git log v7.3.6..HEAD` shows is not in v7.3.6.
-- [Phase 7] `CONFIG_UML_NET_VECTOR` in `arch/um/drivers/Kconfig`, built
-  from `vector_kern.o`.
-- [Phase 8] Failure mode is a UML kernel fault in `napi_disable` during
-  device open. Exact address `0x910` is the author's report; the NULL
-  lock is verified in this tree.
-- UNVERIFIED: separate stable-list discussion (HTTP 403). UNVERIFIED:
-  numeric fault address `0x910` as `offsetof(struct net_device, lock)`.
+## Verification
+
+- [Phase 1] Read the commit cf7ded644ed72 with `git show`: tags as
+  listed, no Fixes: or Reported-by:. `git describe --contains` places it
+  in the v7.4-rc1 merge window.
+- [Phase 2] Read the local `volumes.c:1358-1420` and `zoned.c:87-160`.
+  The read uses `page_address()` with no offset. `sb_log_location()`
+  gives READ = `wp - BTRFS_SUPER_INFO_SIZE`. `btrfs_advance_sb_log()`
+  moves `wp` by `SUPER_INFO_SECTORS`.
+- [Phase 2] `write_dev_supers()` (`disk-io.c:3920-3946`) uses
+  `offset_in_folio()` and `folio_address() + offset`, which confirms the
+  asymmetry.
+- [Phase 2] `block/bdev.c:512` sets the bdev mapping to `GFP_USER`, so
+  there is no highmem concern.
+- [Phase 3] `git blame`: lines from 63f32b7b5d5a9 (v6.16) and
+  12659251ca5df0 (v5.11). `git show 63f32b7b5d5a9` shows the removed
+  `offset_in_page(bytenr)`.
+- [Phase 3] `git log origin/master --grep=cf7ded644ed7 -- fs/btrfs`
+  found no follow-ups.
+- [Phase 4] `b4 dig -a`: v1 → v2, and the applied version is v2. The
+  mbox shows no objections, Qu pushed it to for-next, and nobody
+  mentions stable.
+- [Phase 4] `lei` searches found no report, plus Qu's 2024 subpage+zoned
+  thread with the tcmu-runner test setup.
+- [Phase 6] `git describe`: v7.3.6. `git apply --check` is clean.
+  `mapping_read_folio_gfp()` is declared at `pagemap.h:999`.
+  `btrfs_check_zoned_mode()` has no page-size restriction.
+- UNVERIFIED: no runtime reproduction on a 16K/64K-page kernel with
+  sequential superblock log zones.
 
 **YES**
 
- arch/um/drivers/vector_kern.c | 9 +++++++--
- arch/um/drivers/vector_kern.h | 1 +
- 2 files changed, 8 insertions(+), 2 deletions(-)
+ fs/btrfs/volumes.c | 16 +++++++---------
+ fs/btrfs/zoned.c   | 12 ++++++------
+ 2 files changed, 13 insertions(+), 15 deletions(-)
 
-diff --git a/arch/um/drivers/vector_kern.c b/arch/um/drivers/vector_kern.c
-index c36858dac417a..b0f452bcfeaa5 100644
---- a/arch/um/drivers/vector_kern.c
-+++ b/arch/um/drivers/vector_kern.c
-@@ -1137,8 +1137,12 @@ static int vector_net_close(struct net_device *dev)
- 		um_free_irq(vp->tx_irq, dev);
- 		vp->tx_irq = 0;
+diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
+index df6c3a1819f8d..d2da626642d00 100644
+--- a/fs/btrfs/volumes.c
++++ b/fs/btrfs/volumes.c
+@@ -1358,16 +1358,14 @@ int btrfs_open_devices(struct btrfs_fs_devices *fs_devices,
+ 
+ void btrfs_release_disk_super(struct btrfs_super_block *super)
+ {
+-	struct page *page = virt_to_page(super);
+-
+-	put_page(page);
++	folio_put(virt_to_folio(super));
+ }
+ 
+ struct btrfs_super_block *btrfs_read_disk_super(struct block_device *bdev,
+ 						int copy_num, bool drop_cache)
+ {
+ 	struct btrfs_super_block *super;
+-	struct page *page;
++	struct folio *folio;
+ 	u64 bytenr, bytenr_orig;
+ 	struct address_space *mapping = bdev->bd_mapping;
+ 	int ret;
+@@ -1388,7 +1386,7 @@ struct btrfs_super_block *btrfs_read_disk_super(struct block_device *bdev,
+ 		ASSERT(copy_num == 0);
+ 
+ 		/*
+-		 * Drop the page of the primary superblock, so later read will
++		 * Drop the folio of the primary superblock, so later read will
+ 		 * always read from the device.
+ 		 */
+ 		invalidate_inode_pages2_range(mapping, bytenr >> PAGE_SHIFT,
+@@ -1396,12 +1394,12 @@ struct btrfs_super_block *btrfs_read_disk_super(struct block_device *bdev,
  	}
--	napi_disable(&vp->napi);
--	netif_napi_del(&vp->napi);
-+	/* vector_net_open() may fail before setting up NAPI */
-+	if (vp->napi_enabled) {
-+		napi_disable(&vp->napi);
-+		netif_napi_del(&vp->napi);
-+		vp->napi_enabled = false;
-+	}
- 	if (vp->fds->rx_fd > 0) {
- 		if (vp->bpf)
- 			uml_vector_detach_bpf(vp->fds->rx_fd, vp->bpf);
-@@ -1256,6 +1260,7 @@ static int vector_net_open(struct net_device *dev)
- 	netif_napi_add_weight(vp->dev, &vp->napi, vector_poll,
- 			      get_depth(vp->parsed));
- 	napi_enable(&vp->napi);
-+	vp->napi_enabled = true;
  
- 	/* READ IRQ */
- 	err = um_request_irq(
-diff --git a/arch/um/drivers/vector_kern.h b/arch/um/drivers/vector_kern.h
-index 417834793658f..bdbaeb86817db 100644
---- a/arch/um/drivers/vector_kern.h
-+++ b/arch/um/drivers/vector_kern.h
-@@ -120,6 +120,7 @@ struct vector_private {
+ 	filemap_invalidate_lock_shared(mapping);
+-	page = read_cache_page_gfp(mapping, bytenr >> PAGE_SHIFT, GFP_NOFS);
++	folio = mapping_read_folio_gfp(mapping, bytenr >> PAGE_SHIFT, GFP_NOFS);
+ 	filemap_invalidate_unlock_shared(mapping);
+-	if (IS_ERR(page))
+-		return ERR_CAST(page);
++	if (IS_ERR(folio))
++		return ERR_CAST(folio);
  
- 	bool rexmit_scheduled;
- 	bool opened;
-+	bool napi_enabled;
- 	bool in_write_poll;
- 	bool in_error;
+-	super = page_address(page);
++	super = folio_address(folio) + offset_in_folio(folio, bytenr);
+ 	if (btrfs_super_magic(super) != BTRFS_MAGIC ||
+ 	    btrfs_super_bytenr(super) != bytenr_orig) {
+ 		btrfs_release_disk_super(super);
+diff --git a/fs/btrfs/zoned.c b/fs/btrfs/zoned.c
+index 6a7ffbf8bf57a..040e26b1d93df 100644
+--- a/fs/btrfs/zoned.c
++++ b/fs/btrfs/zoned.c
+@@ -123,24 +123,24 @@ static int sb_write_pointer(struct block_device *bdev, struct blk_zone *zones,
+ 	} else if (full[0] && full[1]) {
+ 		/* Compare two super blocks */
+ 		struct address_space *mapping = bdev->bd_mapping;
+-		struct page *page[BTRFS_NR_SB_LOG_ZONES];
+ 		struct btrfs_super_block *super[BTRFS_NR_SB_LOG_ZONES];
  
+ 		for (int i = 0; i < BTRFS_NR_SB_LOG_ZONES; i++) {
+ 			u64 zone_end = (zones[i].start + zones[i].capacity) << SECTOR_SHIFT;
+ 			u64 bytenr = ALIGN_DOWN(zone_end, BTRFS_SUPER_INFO_SIZE) -
+ 						BTRFS_SUPER_INFO_SIZE;
++			struct folio *folio;
+ 
+ 			filemap_invalidate_lock_shared(mapping);
+-			page[i] = read_cache_page_gfp(mapping,
+-					bytenr >> PAGE_SHIFT, GFP_NOFS);
++			folio = mapping_read_folio_gfp(mapping, bytenr >> PAGE_SHIFT,
++						       GFP_NOFS);
+ 			filemap_invalidate_unlock_shared(mapping);
+-			if (IS_ERR(page[i])) {
++			if (IS_ERR(folio)) {
+ 				if (i == 1)
+ 					btrfs_release_disk_super(super[0]);
+-				return PTR_ERR(page[i]);
++				return PTR_ERR(folio);
+ 			}
+-			super[i] = page_address(page[i]);
++			super[i] = folio_address(folio) + offset_in_folio(folio, bytenr);
+ 		}
+ 
+ 		if (btrfs_super_generation(super[0]) >
 -- 
 2.53.0
 
