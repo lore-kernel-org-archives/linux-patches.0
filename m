@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868741;
-	b=cdqcp9tzSw+nU6vlvMIbE/QhdcCzJX5eFUF9FodDR2mno8uuD4sQVEOQoAz2p76aoz9j
-	 jJo1kHGlckSeo2uI1iKUxUGFrRbef/byynL14TSscUsuDGomW+cdj6ANUJpYfjGdazVUo
-	 /mtAprtUbGy9tZpduYdw9tjhBiCaQHt5z6aaN91FnFtMiMBuEv0qpAraxj6HbixYHPgUJ
-	 n33u+dKvlPORH/ofy87o7cYXKael1PXpyKpeRzWFI8Q0bt0H2XoAZ0x9ikrnDuCS7tQJw
-	 MnvTiwpauSbIVRpKMbXYj6oUSrltT+Uy/aouOHoNnjHCXD9799RtA/O+uqNrX5mTfiA==
+	t=1797868744;
+	b=xdKJ0l2CjrCmK9YUAdJW4xwar7YBnsF5v7Irg98TnjlKqdydcXdIS2QIWu48z0mxYVk5
+	 9OVTHdiE582pnEPd7ekSbwvI3C42olYt3ZkWZOC54ZV1rcrbWebRQrVhh7sAV+UIH0/86
+	 wK5UJOCSZempfow8f2kPNC6cfVn6KK0IO6dXBG17GL1vF/CPU8X09Rrn5BDKXP78j0nSs
+	 TqtiLVHIeBOeyLfSHP3Yby/RFYmkJzgBgh3eG64rK5gOC0Pulw2McWCeYzLRaQDXxDGHQ
+	 C/MIsPDDP0zvdqmA87l4ZATIscQoAd5VZuP9mL0MY/AhVD+zw9FRQcQHDvsVQ+38MGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868741;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868744;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Q7UKvgZCHHXPzvbQymb3reWIL1auyPRUwk+Atdajxpo=;
-	b=gHnRIBL6FnjWlRnxhBcBgtc0VJpbRtNtM9IY2AuRKXID50MfDKmM7wwCq3VOM+2kfigN
-	 WVXtQqf2bRXNW+m73n3aPsDUUf2T4Is0HduB8jpYyE5eHPia3OlzColVHQdq7GDGFxHUL
-	 HeoTg+QyXyB+K6JpiVo0EiU6EuZMsfA+QKgSRGRQocEFzp+iIUGf8qL49HByYCbJ4srWk
-	 OjSLXrLLo+VlU3QsmMQHzIi01ktYVbj3eKghxYdxoPbkrvjkykvEUZjpAfDOehLM6x6Zd
-	 bhcjwB8QIaySx7nB3FTishROPYyKijyjBjDJGATpBXTha8wUgR5osdXLIOn2Qf2tJxw==
+	bh=9X/7J59KtGJZ4KBHIhFmC5q8VOFIeOtSlkTMQmOAfMg=;
+	b=oqTPTHLhuEUTCCwWTOncXd7vPL3Jo3JA0OeqKK2QF5NQCKEiGubbsiWOs0chNSrIyRzQ
+	 FewWEB/EKIxz8G0Z/UuqLiMq3Qiw22MuiaJ5rG4hmQA57oo5n54eVqnPAEMiG/wc6N+NK
+	 P1zZ1USqcqaOQFIOg4HgnSFdXnX9LCHQ2++0/tIe4Ib+2KiBCkOOxugLMyyxZcgg2srhQ
+	 IhIqUJMdbbdiA7PoG87QUS8s7g2DPCHnIywfYvE0O2njRpZmAO3AgGclD2vh9ne0PRD0w
+	 AnfC5FY56M1fPxMSkGySsghvM9OlnIVavEw3Rxv80eowqQxGkNpZDH6jspc3OKVOgdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aBPp61mT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t3aEHYch;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FB30606A31A;
-	Mon, 21 Dec 2026 15:59:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07B44606A31A;
+	Mon, 21 Dec 2026 15:59:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aBPp61mT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0ACE1F000D9;
-	Mon, 21 Dec 2026 15:59:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t3aEHYch
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 639651F000D9;
+	Mon, 21 Dec 2026 15:59:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868741;
-	bh=Q7UKvgZCHHXPzvbQymb3reWIL1auyPRUwk+Atdajxpo=;
+	s=korg; t=1797868743;
+	bh=9X/7J59KtGJZ4KBHIhFmC5q8VOFIeOtSlkTMQmOAfMg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aBPp61mTIX0WIZewPmwF3QQeOURvvWLpxeeW3mJ7BBWG32bIQeHmt2bcQL0gQTqKv
-	 O5qPq/CCQbmJRsgAr5wX3wFRTVz9py5f9qcniyDjqsbQnyEqGO4iO4D4rlyu93v2Zw
-	 53+MvOolpaYzFBDkZI9YeSD92Saz20EiZdH/8CsE=
+	b=t3aEHYchqJt2+WANT1N9b3DXxkzh9aVCMpxKQdhQZl7DQ2d43YIhxrtwFeL33ZMu5
+	 tMhU0F7AK5BUPCfazqaaTwuAZzbRLrbF8OzMr05djhd9rXaZ53LjvN0b4D639cVrWo
+	 6c+g0sqaZgw5c5oDz824zsjibFfgvoPh3TmaEQbQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ian Rogers <irogers@google.com>,
+	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
 	Andi Shyti <andi.shyti@kernel.org>
-Subject: [PATCH 7.3 116/359] i2c: mlxbf: Avoid out-of-bounds read in mlxbf_i2c_smbus_write_data()
-Date: Mon, 21 Dec 2026 16:50:16 +0100
-Message-ID: <20261221155108.764793272@linuxfoundation.org>
+Subject: [PATCH 7.3 117/359] i2c: mxs: terminate and unmap DMA before releasing bounce buffer
+Date: Mon, 21 Dec 2026 16:50:17 +0100
+Message-ID: <20261221155108.787783170@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -67,65 +68,74 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ian Rogers <irogers@google.com>
+From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 
-commit f874f151d44b4468be3bd7c547535ee71ad055ee upstream.
+commit 64d3fa5a315eb1cf3cfb6d8a6f2980e1dd82a927 upstream.
 
-mlxbf_i2c_smbus_write_data() rounds `length` up to a 4-byte boundary and
-dereferences `*(u32 *)(data + offset)` directly. In
-mlxbf_i2c_smbus_start_transaction(), the read path calls:
+Fix three DMA buffer lifetime issues in mxs_i2c_xfer_msg() and
+mxs_i2c_dma_irq_callback():
 
-    mlxbf_i2c_smbus_write_data(priv, (const u8 *)&addr, 1,
-                               MLXBF_I2C_MASTER_DATA_DESC_ADDR, true);
+1. On transfer timeout, i2c_put_dma_safe_msg_buf() freed dma_buf before
+   the timeout path unmapped sg_io or stopped the DMA channel, causing a
+   use-after-free during DMA teardown/unmap.
+2. mxs_i2c_dma_irq_callback() called complete() before
+   mxs_i2c_dma_finish(), racing dma_unmap_sg() against
+   i2c_put_dma_safe_msg_buf() on SMP and risking a double unmap if the
+   callback raced with wait_for_completion_timeout().
+3. i2c_put_dma_safe_msg_buf() was unconditionally passed xferred = true,
+   overwriting msg->buf on timeout or controller error.
 
-where `addr` is a 1-byte stack variable (`u8 addr`). Dereferencing it as
-a `u32 *` performs a 3-byte out-of-bounds stack read (and an unaligned
-32-bit load) and leaks 3 adjacent stack bytes into the hardware data
-descriptor register.
+Leave only complete() in mxs_i2c_dma_irq_callback(), terminate the DMA
+channel with dmaengine_terminate_sync() on timeout, unmap sg_io in
+mxs_i2c_xfer_msg() before calling i2c_put_dma_safe_msg_buf(), and only
+sync back to msg->buf when the transfer succeeded.
 
-Zero-initialize `data32` and copy `min_t(size_t, sizeof(data32),
-length - offset)` bytes per iteration with memcpy() instead, preserving
-the exact byte layout passed to iowrite32be() on both little-endian and
-big-endian hosts while zero-padding trailing bytes.
-
-Fixes: b5b5b32081cd ("i2c: mlxbf: I2C SMBus driver for Mellanox BlueField SoC")
-Signed-off-by: Ian Rogers <irogers@google.com>
-Cc: <stable@vger.kernel.org> # v5.10+
+Fixes: 62885f59a261 ("MXS: Implement DMA support into mxs-i2c")
+Fixes: 5190417bdf72 ("i2c: mxs: ensure that DMA buffers are safe for DMA")
+Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+Cc: <stable@vger.kernel.org> # v6.3+
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 Signed-off-by: Andi Shyti <andi.shyti@kernel.org>
-Link: https://patch.msgid.link/20261214181236.526590-1-irogers@google.com
+Link: https://patch.msgid.link/20261212004418.25588-3-gianfranco.mariotti94@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/i2c/busses/i2c-mlxbf.c |   11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ drivers/i2c/busses/i2c-mxs.c |    9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
---- a/drivers/i2c/busses/i2c-mlxbf.c
-+++ b/drivers/i2c/busses/i2c-mlxbf.c
-@@ -571,21 +571,20 @@ static void mlxbf_i2c_smbus_write_data(s
- 				       const u8 *data, u8 length, u32 addr,
- 				       bool is_master)
- {
--	u8 offset, aligned_length;
-+	unsigned int offset;
- 	u32 data32;
+--- a/drivers/i2c/busses/i2c-mxs.c
++++ b/drivers/i2c/busses/i2c-mxs.c
+@@ -174,7 +174,6 @@ static void mxs_i2c_dma_irq_callback(voi
+ 	struct mxs_i2c_dev *i2c = param;
  
--	aligned_length = round_up(length, 4);
--
- 	/*
--	 * Copy data bytes from 4-byte aligned source buffer.
- 	 * Data copied to the Master GW Data Descriptor MUST be shifted
- 	 * left so the data starts at the MSB of the descriptor registers
- 	 * as required by the underlying hardware. Enable byte swapping
- 	 * when writing data bytes to the 32 * 32-bit HW Data registers
- 	 * a.k.a Master GW Data Descriptor.
- 	 */
--	for (offset = 0; offset < aligned_length; offset += sizeof(u32)) {
--		data32 = *((u32 *)(data + offset));
-+	for (offset = 0; offset < length; offset += sizeof(u32)) {
-+		data32 = 0;
-+		memcpy(&data32, data + offset,
-+		       min_t(size_t, sizeof(data32), length - offset));
- 		if (is_master)
- 			iowrite32be(data32, priv->mst->io + addr + offset);
- 		else
+ 	complete(&i2c->cmd_complete);
+-	mxs_i2c_dma_finish(i2c);
+ }
+ 
+ static int mxs_i2c_dma_setup_xfer(struct i2c_adapter *adap,
+@@ -609,11 +608,14 @@ static int mxs_i2c_xfer_msg(struct i2c_a
+ 
+ 		time_left = wait_for_completion_timeout(&i2c->cmd_complete,
+ 						msecs_to_jiffies(1000));
+-		i2c_put_dma_safe_msg_buf(dma_buf, msg, true);
+ 		if (!time_left)
+-			goto timeout;
++			dmaengine_terminate_sync(i2c->dmach);
+ 
++		mxs_i2c_dma_finish(i2c);
+ 		ret = i2c->cmd_err;
++		i2c_put_dma_safe_msg_buf(dma_buf, msg, time_left && !ret);
++		if (!time_left)
++			goto timeout;
+ 	}
+ 
+ 	if (ret == -ENXIO) {
+@@ -645,7 +647,6 @@ static int mxs_i2c_xfer_msg(struct i2c_a
+ 
+ timeout:
+ 	dev_dbg(i2c->dev, "Timeout!\n");
+-	mxs_i2c_dma_finish(i2c);
+ 	ret = mxs_i2c_reset(i2c);
+ 	if (ret)
+ 		return ret;
 
 
