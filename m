@@ -1,62 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874365;
-	b=b9HmnlinfcSP6VPVE498rqBC742Rrvg0uHKfvMFMbFLxNMD1JylVoNv7qkWGT0QIEsmX
-	 Xy0ZLxrxCj4AVRWrQiZFDrXOawemr+LuFKCF9jKAsaEGLJsv0ySPw9tgH8E86UFtkH3ID
-	 IewLINHLfB0QOFk57kp5Z3MagkH6YM1hEn5EKSFIfBPmgOLsx4N/1Zav2MPBTUAX7psJb
-	 9R0TWN9faw6YBgavPx7Qy5eCnzs7HnUD9cS8eiRoma07p4YMSVMLB5ewFosrDXij4NyIo
-	 xtjHfYtTWwo+dQ1Bz7ms3iW0tilVzSuIRF9UhBSwbks63Qon7ocTS18dz6ghlYXsCow==
+	t=1797874367;
+	b=BKmMCI24JGbc0SpJRwKppzRidMdmOGMyai7fxC4hWM2RR9G7ozZENF10tNeTFKls0lAR
+	 Vvep2z9jgQzBiohdArCp6dMgOv2/BNRtm082locTmfwg7IVF/PwJEvOHX3TRslG3V5T1K
+	 PZJbj4ojK6jGGLeLDQ/niDvNL/pIr3IXEqvV5nKsi+61HdO9Ki+ELWuqZACdCcNm+xOWs
+	 YJUthrLcNrTQx4gmreDXVxORuPh+ivI6tmUGr/FqPCy5UEZAaQI7aZYB5kPyHL3lmlpMV
+	 sWPS47Lsd1ISDZNx7d6wYS3iq4tetPTtieBWOHbBAXprYV6RRkcv/FmJcmC5CqaAA9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874365;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874367;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=sLRTmUenogJXvT2nCKUdLNeJVRkCb4gvZPUlKiiIJus=;
-	b=OFJbN4PDyzYmOUZgJ7PrKyPTtDNOmnmUULb6iigkxTUtbybX1ycaar5rMWYjyPe4ax5P
-	 fGNZ692OjZOLBiWpbCsdxDAjCNShbGH1r+bruDT4642HMPnGfucHDxAG0XdtPc9sQBN8E
-	 mgQHXt0WD5fhcvSFBYFUCYM6ncMZQjdEZ9Bxe0kBb2y8YaeO8GYpIWtNmPsngBwLbR40O
-	 v+XhnDbk1vu4/iUXCwWweD/JMCQ4QfAysc8eQdYOMRvvI3y75CxzfOeMUlQXdLqvUYfHD
-	 vUwZ79d5Qful55lfhSXcMHAJMpJHFzjHRF3d0Yyhk5/RNaiBpQRvCijcR9oyw3nq6gQ==
+	bh=ZC4+1Nkh8zNBgw2nLesWJKZv+8ptwD0td7yqOM6pZB8=;
+	b=ow/dA8I800JdgxyIfqGF3kLXldtn45T42aOdb+8dMLREBWJ9b2gs21+CjR6TXWp0/k/R
+	 RrBjZjv7SwVwLkoh7Ku8D4lywLl12Yk/IMrXncYAAgrKHV7WPUR7cGUXZ/pSiCPOnu82H
+	 9Hv2pxzZcsfACJlDgv0WyDNL4RPQwYeQXWoeQg1EPYcVCzsquf0FV0ZNjwJx2nSzcTwfP
+	 663+YaLET46a4tIhVkTkRt/QdF4LEtuJk+oBbSuXNJbJx0cpSmmFzSeVxe7UEPyXJZAYp
+	 SLlLzSPnh1aKxcni0SVH8ghDBN8bIlsoLx20CHjHWDllr4aHtF8JerlJ4CZavyupBOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cZI2HsB9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GGmRgpVV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A23C607BAAA;
-	Mon, 21 Dec 2026 17:32:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F061607BAB4;
+	Mon, 21 Dec 2026 17:32:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cZI2HsB9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62FD31F008B3;
-	Mon, 21 Dec 2026 17:32:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GGmRgpVV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3ECD31F000DD;
+	Mon, 21 Dec 2026 17:32:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874364;
-	bh=sLRTmUenogJXvT2nCKUdLNeJVRkCb4gvZPUlKiiIJus=;
+	s=k20260515; t=1797874366;
+	bh=ZC4+1Nkh8zNBgw2nLesWJKZv+8ptwD0td7yqOM6pZB8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cZI2HsB98IaWvQZPhN2MPY0nZM8Hkizta0yfiZCz20M2lbQq90brR1KHhu/u87sGV
-	 7//zm4PM1Nl9vmfQsfTgKqQi/X78m2YBUfc12vPX2MNdij5u80KKhm/TTD5TWjnjhg
-	 +FSQNhhMsU6MqbYXEm9ewQdVlBsmVc6pWQLCyjWpBgqgeZpjLtoNM0/8vsLjI0TUHL
-	 UVsrr9bIl4Lj5oSMbXuuLWRW15mpA2bI5dcwuJHEbu/lgxsbmqqS1mcVFydUDa4k1P
-	 xMurh0GSfEAVVOVdlZvpLYw9Gdd4CBCeU0J23qxuVbpt2hPfT+mRfmYzS1jWy/czjo
-	 Uor5aonPYVbGw==
+	b=GGmRgpVVXIYK9LbeFkSIwruRf07ttYn+PUTzDGd1Tb7H9O2+a66tRUNBUEgSbn95Z
+	 r3e6Ro7Pa2AVrPUwAYyUKJxIU1+ga3otbxE/YeubQTQeMarVLv+R4tF9F+9ITfTpGy
+	 AaDUXMg9wS0NL6A8/iGrpsMv3T3VMQVqV9/SWpv9ivBRSrk0D3lkldKTf8e3UzyDTq
+	 UOiioCFkEfYfsOsxe3DyASQ/f0kQcFVgzWViEhn+MQMjqWEHV8w+PLPnHCsJF2jSdw
+	 E7TnGFfVjDWQJdj7CTv4xV9MV4SAPv5tKV0GfpHwc3IrYdhjvrR4Qc+uuZWrAmLtko
+	 mdz3YLJDxotlA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
-	Florian Westphal <fw@strlen.de>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
+Cc: Aniket Randive <aniket.randive@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Praveen Talari <praveen.talari@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	shuah@kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+	agross@kernel.org,
+	andersson@kernel.org,
+	jirislaby@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-serial@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] selftests: netfilter: nft_queue.sh: only queue icmp echo request/reply
-Date: Mon, 21 Dec 2026 11:58:57 -0500
-Message-ID: <20261221171316.1184659-622-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] serial: qcom-geni: Avoid double-free of PM domain list
+Date: Mon, 21 Dec 2026 11:58:58 -0500
+Message-ID: <20261221171316.1184659-623-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,206 +76,349 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Aniket Randive <aniket.randive@oss.qualcomm.com>
 
-[ Upstream commit 99fa01d7d1feb14389487d72652065861f7640f6 ]
+[ Upstream commit 4a86249c87ec07c0fa89671c39f7b3c1075394fc ]
 
-The bridge test flakes on debug kernels:
+The SA8255P UART variants attach PM domains through
+devm_pm_domain_attach_list(), which registers a devres cleanup action
+to detach and free the PM domain list automatically on probe failure
+or device removal.
 
-  FAIL: Expected 10 packets total, but got 24 packets total
-  hook 3 packets 00000008
-  hook 4 packets 00000010
+Remove the manual dev_pm_domain_detach_list() calls from the probe
+error path and remove callback. These calls can operate on memory
+that has already been freed by the devres-managed cleanup, resulting
+in a potential double-free. Also remove the unused pm_domain.h header.
 
-The surplus are icmp fragment reassembly timeouts.  The udp flood in the
-stress test leaves incomplete datagrams behind in ns2 and ns3, 30 seconds
-later their reassembly queues expire and both namespaces send icmp time
-exceeded to ns1's pre-bridge address.  ns3 is not reconfigured when the
-router is turned into a bridge, so its messages arrive via veth2 and are
-then forwarded out of br0. Such packets are locally originated from the
-bridge point of view and are queued from the bridge output and
-postrouting hooks, which is why only those two counters are off.
-
-Restrict the ipv4 rule to echo request/reply, the icmpv6 rule already
-does this.
-
-We used to see 1 flake a day in NIPA before locally queuing this change,
-zero flakes since (over 9 days)
-
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Reviewed-by: Florian Westphal <fw@strlen.de>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Suggested-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Signed-off-by: Aniket Randive <aniket.randive@oss.qualcomm.com>
+Reviewed-by: Praveen Talari <praveen.talari@oss.qualcomm.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260901-probe_cleanup_uart-v1-1-0bc2b00c970e@oss.qualcomm.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: `99fa01d7d1feb` selftests: netfilter: nft_queue.sh: only
-queue icmp echo request/reply
+**Backport `4a86249c87ec` to the checked-out v7.3.6 tree.** On SA8255P
+UART probe failure and device removal, the driver frees a PM-domain list
+that the driver core still owns. The core subsequently passes the freed
+pointer to the same detach routine. The patch removes both manual calls,
+applies cleanly, and builds for ARM64 with the UART and console enabled.
 
-### Phase 1: Commit message
-- **1.1** Subsystem is netfilter selftests (`nft_queue.sh`). The verb is
-  "only queue", which narrows a match. The stated aim is to stop a flaky
-  bridge-queue test failure.
-- **1.2** Tags:
-  - Author SoB: Jakub Kicinski (net maintainer)
-  - Reviewed-by: Florian Westphal (netfilter maintainer, who wrote the
-    bridge test)
-  - SoB: Pablo Neira Ayuso (netfilter maintainer)
-  - No Fixes:, Reported-by:, Link: or Cc: stable.
-- **1.3** The bridge test fails on debug kernels with "Expected 10
-  packets total, but got 24". The cause is that the earlier UDP stress
-  test leaves incomplete fragmented datagrams in ns2 and ns3. About 30
-  seconds later their reassembly queues expire and they send ICMP time-
-  exceeded. The bridge test does not reconfigure ns3, so those ICMP
-  packets go through br0. They count as locally originated, so the `ip
-  protocol icmp` rule queues them on the bridge output and postrouting
-  hooks. Jakub reports about one NIPA flake a day before the change and
-  none in 9 days after it.
-- **1.4** This is not a hidden kernel fix. It fixes a false failure in
-  the test itself.
+### Phase 1 — Commit message
 
-### Phase 2: Diff
-- **2.1** One file, +1/-1, in the `load_ruleset()` heredoc.
-- **2.2** Before, the nfq chain queued every IPv4 ICMP packet. After, it
-  queues only echo-request and echo-reply, which matches the icmpv6 rule
-  on the next line.
-- **2.3** Logic fix in the test: the match was too broad.
-- **2.4** Obviously correct. The test only checks ping traffic, so
-  restricting to echo types keeps what it measures. No kernel code
-  changes, so there is no runtime regression risk.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `serial: qcom-geni`. The action is **avoid**. The stated
+intent is to prevent duplicate release of the PM-domain list. |
+| 1.2 Tags | `Suggested-by` Konrad Dybcio
+`<konrad.dybcio@oss.qualcomm.com>`. `Signed-off-by` Aniket Randive
+`<aniket.randive@oss.qualcomm.com>` and Greg Kroah-Hartman
+`<gregkh@linuxfoundation.org>`. `Reviewed-by` Praveen Talari
+`<praveen.talari@oss.qualcomm.com>`, Konrad Dybcio
+`<konrad.dybcio@oss.qualcomm.com>`, and Abel Vesa
+`<abel.vesa@oss.qualcomm.com>`. One `Link` points to the [original submi
+ssion](https://patch.msgid.link/20260901-probe_cleanup_uart-v1-1-
+0bc2b00c970e@oss.qualcomm.com). No `Fixes`, `Reported-by`, `Tested-by`,
+`Acked-by`, or stable `Cc` trailer appears. |
+| 1.3 Body | The author identifies duplicate cleanup after managed
+attachment. The message supplies no affected release, crash trace, or
+reproducer. The ordinary ordering verified in this checkout is **manual
+detach first, devres detach second**. |
+| 1.4 Hidden fix | The double-free is the explicit purpose of the
+commit. Removing the unused header follows from deleting its two call
+sites. |
 
-### Phase 3: Git history
-- **3.1** `ip protocol icmp queue bypass` is at line 95 of this tree.
-  The bridge test that exposes the problem, `8a2cfe7951f67` ("selftests:
-  nft_queue.sh: add a bridge queue test", Florian Westphal), is in v7.2
-  and so in this tree. The stress test `dde1a6084c5ca` is in v7.0.
-- **3.2** There is no Fixes: tag. In practice the flake comes from
-  `8a2cfe7951f67` combined with `dde1a6084c5ca`, and both are present
-  here.
-- **3.3** v7.3 to the fix has no other change to `nft_queue.sh`. The fix
-  stands alone.
-- **3.4** Jakub is the net maintainer and runs NIPA. Florian maintains
-  netfilter and wrote the test.
-- **3.5** No prerequisites. `git apply --check` succeeds on v7.3.6.
+### Phase 2 — Diff and ownership
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig -a` finds a single v1, "[PATCH nf-next] …", at
-  `20260918183109.3918131-1-kuba@kernel.org`. The applied version is
-  that v1.
-- **4.2** Florian replied with "Thanks for debugging and fixing this!"
-  and his Reviewed-by. He explained that he had not considered
-  reassembly-timeout ICMP errors when he wrote the test. No objections
-  or NAKs.
-- **4.3** There is no external bug report. The evidence is the NIPA
-  flake rate.
-- **4.4** Standalone, not part of a series.
-- **4.5** Not checked against the stable list (UNVERIFIED). It was sent
-  to nf-next, not nf, so the authors saw it as non-urgent.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/tty/serial/qcom_geni_serial.c`,
+with **0 additions and 4 deletions** across three hunks. The affected
+functions are `qcom_geni_serial_probe()` and
+`qcom_geni_serial_remove()`. |
+| 2.2 Hunk behavior | The first hunk drops `<linux/pm_domain.h>`. The
+second drops the manual detach at the probe `error` label. The third
+drops the manual detach and an adjacent blank line at the end of remove.
+The probe still returns its original error. |
+| 2.3 Mechanism | After successful attachment,
+`devm_pm_domain_attach_list()` registers the **list pointer itself** as
+the cleanup action’s argument. Each manual detach frees `list->pd_devs`
+and `list`. The registered action still holds that pointer. Its next
+detach reads `list->num_pds` from freed memory and can reach a second
+free. [Managed attachment](/home/sasha/linux-
+cve/drivers/base/power/common.c:329) · [Detach
+implementation](/home/sasha/linux-cve/drivers/base/power/common.c:377) |
+| 2.4 Quality | The patch leaves one owner responsible for release
+throughout both lifecycles. Successful SA8255P resource initialization
+requires successful managed attachment. The generic UART variants use a
+different initializer that does not allocate this list. The deletions
+therefore introduce no missing detach in the paths examined. [GENI
+initialization](/home/sasha/linux-cve/drivers/soc/qcom/qcom-geni-
+se.c:1166) |
 
-### Phase 5: Semantic analysis
-- `load_ruleset()` is used for the inet tables (prio 0 and 20) and the
-  bridge tables (prio 10 and 20).
-- In `test_queue_stress`, socat floods UDP from `/dev/zero` to ns2 and
-  ns3. `test_queue_bridge` flushes and readdresses only ns1 and ns2; ns3
-  is left alone. That matches the mechanism in the commit message.
-- The same file already restricts ICMPv6 to echo types, and the VRF test
-  matches on `icmp type echo-request`. The fix makes IPv4 consistent
-  with both.
+### Phase 3 — Git history
 
-### Phase 6: This tree (7.3.6)
-- **6.1** The buggy rule, the bridge test and the stress test are all
-  present.
-- **6.2** Applies cleanly.
-- **6.3** No related fix is in the tree.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Both local detach lines blame to `5a425dcd533b4`, “Use
+common GENI resource initialisation helpers.” Its parent used unmanaged
+`dev_pm_domain_attach_list()`, for which manual detach was appropriate.
+The commit switched both SA8255P variants to the managed helper and
+retained both detaches. Ancestry places the regression in the v7.3
+development cycle, by v7.3-rc1. |
+| 3.2 Introducing commit | There is no `Fixes` trailer to follow.
+Inspection independently identified `5a425dcd533b4` as the ownership
+change and `f1a325d281279` as the introduction of the managed GENI
+helper. Both are ancestors of local `HEAD`. |
+| 3.3 File history | Intervening local changes include runtime-PM, baud-
+rate, and console fixes. Both detach calls survive at `HEAD`. The
+upstream parent also has `37d7703dbd6ab`, a separate port-ID cleanup
+touching nearby code. |
+| 3.4 Author | Path-limited author history identifies Aniket Randive as
+a repeat GENI UART contributor, including fixes for port-ID handling,
+close timeout, and debug-console probing. `MAINTAINERS` lists Greg
+Kroah-Hartman and Jiri Slaby for TTY/serial, and Konrad Dybcio among the
+Qualcomm maintainers. |
+| 3.5 Prerequisites | The managed helper and the UART conversion are
+present. `37d7703dbd6ab` is absent from local ancestry, and the
+candidate applies and compiles without it. No additional prerequisite
+was found. |
 
-### Phase 7: Subsystem
-Kselftest for netfilter nfqueue. It is test code only, but the stable CI
-systems (LKFT, KernelCI, NIPA-style runs) do run net selftests.
+### Phase 4 — Mailing-list evidence
 
-### Phase 8: Impact and risk
-- **8.1** Affects people running `nft_queue.sh` on 7.3.y, mainly CI.
-- **8.2** Triggers on timing, mostly on debug and slow kernels: the
-  30-second reassembly timeout has to fire during the bridge test.
-- **8.3** The result is a false FAIL with no kernel impact. Severity is
-  LOW to MEDIUM: flaky tests in stable CI waste triage time and hide
-  real regressions.
-- **8.4** Small benefit, essentially zero risk. A one-line test change
-  cannot regress kernel behaviour.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the upstream commit by
+patch ID. It found one revision, a standalone v1 dated September 1,
+2026. The five-message thread contains three human review endorsements.
+An automated reply raised pre-existing runtime-PM, port-ID, and wake-IRQ
+concerns. No reviewer objected to removing the two detaches or requested
+stable inclusion in that thread. [Patch and
+replies](https://lore.kernel.org/linux-serial/20260901-
+probe_cleanup_uart-v1-1-0bc2b00c970e@oss.qualcomm.com/T/) |
+| 4.2 Recipients | `b4 dig -w` identified Greg Kroah-Hartman, Jiri
+Slaby, Konrad Dybcio, Praveen Talari, Naresh Maramaina, and the `linux-
+serial`, `linux-arm-msm`, and `linux-kernel` lists. Praveen also
+authored the commit that introduced the ownership mismatch. |
+| 4.3 Bug report | The issue surfaced during review of the port-ID
+patch. Konrad identified the duplicate detach and suggested removing the
+manual calls. This was a code-review finding. I found no field crash,
+sanitizer report, hardware test, or affected-user count in the examined
+threads. [Konrad’s review](https://lore.kernel.org/linux-
+serial/5bb31efb-3855-41e7-b011-1a5a94fee59f@oss.qualcomm.com/) |
+| 4.4 Related patches | Aniket explained that the PM-domain bug already
+existed independently of the port-ID changes. Praveen and Konrad agreed
+to handle it in a separate patch. This agrees with the clean local
+application without the port-ID commit. [Author’s
+explanation](https://lore.kernel.org/linux-
+serial/5be318fd-5413-4d6e-a8c0-f1b1eb35393a@oss.qualcomm.com/) |
+| 4.5 Stable discussion | Subject- and helper-specific stable archive
+searches returned no matching discussion. I found no independent stable
+nomination or technical objection in those searches. |
 
-### Phase 9: Synthesis
-**For backporting:**
-- It removes a confirmed, root-caused flake in a test this tree ships.
-- One line, test-only, reviewed by the test's author, applies cleanly.
-- Stable routinely takes selftest flake fixes when the test is present.
+### Phase 5 — Call paths
 
-**Against:**
-- It fixes no kernel bug.
-- It was sent to nf-next, not the fixes tree.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The patch changes the probe and remove callbacks. Both
+are registered on `qcom_geni_serial_platform_driver`. [Driver
+registration](/home/sasha/linux-
+cve/drivers/tty/serial/qcom_geni_serial.c:2220) |
+| 5.2 Callers | The platform bus invokes the callbacks through
+`platform_probe()` and `platform_remove()`. They run during device
+binding and removal. [Platform callbacks](/home/sasha/linux-
+cve/drivers/base/platform.c:1481) |
+| 5.3 Callees | Probe selects `geni_se_domain_attach()` for the SA8255P
+entries. The helper attaches the `power` and `perf` domains. After a
+later failure, such as `uart_add_one_port()` returning an error, probe
+enters the affected cleanup. Remove calls `uart_remove_one_port()`,
+handles RX DMA cleanup, then reaches the other manual detach.
+[Probe](/home/sasha/linux-
+cve/drivers/tty/serial/qcom_geni_serial.c:1921) ·
+[Remove](/home/sasha/linux-
+cve/drivers/tty/serial/qcom_geni_serial.c:2038) |
+| 5.4 Reachability | A failed driver probe returns to `really_probe()`,
+whose failure path calls `device_unbind_cleanup()` and
+`devres_release_all()`. On ordinary unbind, `__device_release_driver()`
+calls `device_remove()` before `device_unbind_cleanup()`. In both cases
+devres invokes the saved detach action after the driver’s manual
+release. Administrative device unbind is a verified userspace route.
+[Probe failure](/home/sasha/linux-cve/drivers/base/dd.c:707) · [Removal
+order](/home/sasha/linux-cve/drivers/base/dd.c:1357) · [Managed
+cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594) |
+| 5.5 Siblings | The local GENI I²C and SPI drivers also select
+`geni_se_domain_attach()`. Neither driver contains a manual
+`dev_pm_domain_detach_list()` call. [I²C](/home/sasha/linux-
+cve/drivers/i2c/busses/i2c-qcom-geni.c:1334) · [SPI](/home/sasha/linux-
+cve/drivers/spi/spi-geni-qcom.c:1232) |
 
-**Stable rules checklist:**
-1. Obviously correct and tested: PASS (9 days without a flake in NIPA,
-   reviewed by Florian).
-2. Fixes a real bug: PASS, but the bug is in the test, not the kernel.
-3. Important issue: FAIL in the strict sense; selftest fixes are an
-   accepted category.
-4. Small and contained: PASS (+1/-1).
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS.
+### Phase 6 — Local applicability
 
-**Exception category:** a selftest correctness fix, close in spirit to
-build and documentation fixes because it has no runtime risk.
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138e`. The checked-out source contains the managed attachment
+and both manual releases. [Probe-error detach](/home/sasha/linux-
+cve/drivers/tty/serial/qcom_geni_serial.c:2034) · [Remove
+detach](/home/sasha/linux-
+cve/drivers/tty/serial/qcom_geni_serial.c:2059) |
+| 6.2 Backport difficulty | `git apply --check --verbose` succeeded. The
+two function hunks moved by 31 and 30 lines. Applying the patch to an
+isolated copy with zero fuzz produced exactly the four expected
+deletions. The patched ARM64 driver object compiled with GENI UART and
+console support enabled. |
+| 6.3 Equivalent fix | The local file history and current ownership
+paths show no equivalent fix. Both manual calls still coexist with the
+registered cleanup action. |
 
-On balance, the test that flakes is in 7.3.y and the stable CI farms run
-it. A one-line fix with no kernel risk that stops false failures is a
-reasonable pick.
+### Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL**, in the requested classification. The
+defect is in a platform-specific Qualcomm serial driver. The patch
+changes neither serial core nor PM core. |
+| 7.2 Activity | The most recent 20 local serial-subsystem commits
+include active fixes across multiple drivers. The GENI file history also
+shows recent console and runtime-PM changes. Blame identifies the
+specific regression despite that surrounding activity. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Devices matching the SA8255P-compatible GENI UART or
+debug UART, with `CONFIG_SERIAL_QCOM_GENI` enabled. The debug-console
+match additionally requires `CONFIG_SERIAL_QCOM_GENI_CONSOLE`.
+[Kconfig](/home/sasha/linux-cve/drivers/tty/serial/Kconfig:916) ·
+[Device matches](/home/sasha/linux-
+cve/drivers/tty/serial/qcom_geni_serial.c:2197) |
+| 8.2 Trigger | Successful PM-domain attachment followed by a probe
+error reaching the cleanup label, or removal of a successfully bound
+port. The duplicate release requires no timing race. The sysfs unbind
+attribute is owner-write-only (`0200`). I found no ordinary unprivileged
+TTY I/O path to these callbacks. Field frequency is unknown. [Unbind
+permissions](/home/sasha/linux-cve/drivers/base/bus.c:235) |
+| 8.3 Severity | **HIGH.** The second invocation dereferences freed
+kernel memory and can free it again. A particular crash outcome on
+hardware remains unverified. |
+| 8.4 Trade-off | **High benefit for affected devices, low regression
+risk.** Four deletions restore single ownership on two reachable
+teardown paths. The managed action retains everything required to detach
+the domains and free the list. |
+
+### Phase 9 — Synthesis and stable rules
+
+**9.1 Record:** Evidence for backporting includes a verified local
+ownership regression, two reachable cleanup paths, three human reviews,
+clean application, and a successful ARM64 build. The limitation is
+runtime evidence. Neither a hardware teardown test nor failure frequency
+was established. The recommendation rests on the local release sequence.
+
+**9.2 Record:** Applying the requested checklist against the [local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9) gives the following results.
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Ownership and cleanup order
+verified in source. Patched ARM64 object compile-tested, including
+console support. Hardware execution remains unverified. |
+| Fixes a real user-affecting bug | PASS | Removal of a bound affected
+UART reaches duplicate cleanup. A post-attachment probe failure can
+reach it as well. |
+| Important issue | PASS | Kernel use-after-free and potential double-
+free. |
+| Small and contained | PASS | One driver file, four deletions, two
+callbacks. |
+| No new feature or API | PASS | The patch only removes code. |
+| Applies to this checkout | PASS | Direct applicability check, zero-
+fuzz application, and ARM64 compilation succeeded. |
+
+**9.3 Record:** No exception category is needed. This qualifies as a
+driver memory-safety fix.
+
+**9.4 Record:** Backport the upstream patch as written to the checked-
+out tree. It removes both duplicate releases without requiring the
+neighboring port-ID change.
 
 ### Verification
-- [Phase 1] `git show 99fa01d7d1feb`: tags are Jakub's SoB, Florian's
-  Reviewed-by and Pablo's SoB; there is no Fixes, Reported-by or Link.
-- [Phase 2] Diff is +1/-1 in the `load_ruleset()` nfq chain, `ip
-  protocol icmp` → `icmp type { echo-request, echo-reply }`.
-- [Phase 3] `git describe HEAD` gives v7.3.6.
-- [Phase 3] `8a2cfe7951f67` (bridge test) is an ancestor of v7.2 and
-  v7.3.
-- [Phase 3] `dde1a6084c5ca` (stress test) is in v7.0.
-- [Phase 3] The fix is in next-20261021, not in v7.3.
-- [Phase 3] `git log v7.3..99fa01d7d1feb -- nft_queue.sh` lists only
-  this commit.
-- [Phase 3] `git apply --check` on the current HEAD succeeds.
-- [Phase 4] `b4 dig -a` shows a single v1 sent to nf-next. The thread
-  contains Florian's R-b and explanation, with no objections.
-- [Phase 5] Read `test_queue_stress` (UDP floods to ns2 and ns3) and
-  `test_queue_bridge` (only ns1 and ns2 readdressed). This is consistent
-  with the commit's mechanism.
-- [Phase 6] Line 95 of the local file has `ip protocol icmp queue
-  bypass`, so the buggy rule is present.
-- UNVERIFIED: the 30-second reassembly-timeout timing (taken from the
-  commit message, not reproduced).
-- UNVERIFIED: whether stable CI has actually seen this flake on 7.3.y.
-- UNVERIFIED: any stable mailing list discussion.
 
-I couldn't delete `/tmp/nfq-thread` (it holds the downloaded lore
-thread) because it had become the session's working directory and the
-safety check blocked the removal. You can remove it by hand.
+- **Phases 1–2.** Located the exact upstream commit by a path-limited
+  subject search. `git show`, `--numstat`, the pre- and post-image
+  blobs, and `git diff --check` confirmed the message, trailers, three
+  hunks, and four deletions. Read the local attach, action-registration,
+  and detach implementations to establish pointer identity and both
+  frees.
+- **Phase 3.** Ran line-limited blame on both detaches, the header, and
+  the common helper. Inspected the introducing diffs, release-boundary
+  ancestry, local and upstream file histories, path-limited author and
+  helper searches, and `MAINTAINERS`. The helper conversion is in local
+  ancestry. The neighboring port-ID fix is outside it.
+- **Phase 4.** Ran `b4 dig -c 4a86249c87ec` and its `-a`, `-w`, and `-m`
+  modes. Read the complete five-message thread and the earlier port-ID
+  discussion. Direct web and HTTP archive requests failed, including
+  HTTP 403 responses. The `b4` and `liblore` archive paths recovered the
+  original correspondence. Targeted stable queries returned no match.
+- **Phase 5.** Semcode was unavailable. Used source searches and
+  function-body reads to trace driver registration, platform dispatch,
+  managed attachment, both cleanup paths, devres action execution, and
+  administrative unbind. Compared the GENI I²C and SPI call sites.
+- **Phase 6.** Verified the tag, HEAD SHA, Makefile version, working
+  driver against `HEAD`, recent file history, and patch applicability. A
+  temporary build initially hit a filesystem space error. The retry
+  completed in an isolated build directory. `file` identified the result
+  as an AArch64 relocatable object. `nm` found both callbacks and the
+  managed GENI helper reference, with no reference to
+  `dev_pm_domain_detach_list`. A direct line diff confirmed the exact
+  four deletions.
+- **Phases 7–8.** Checked the path-limited serial history, Kconfig,
+  Makefile, device-tree binding, match table, error branches, and unbind
+  permissions. These establish the affected configuration and reachable
+  lifecycle events. Hardware crash behavior, field frequency, and an
+  unprivileged trigger remain unverified.
+- **Phase 9.** Compared those results with the checked-out
+  `Documentation/process/stable-kernel-rules.rst`. The worktree driver
+  remained identical to `HEAD` throughout verification.
 
 **YES**
 
- tools/testing/selftests/net/netfilter/nft_queue.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/tty/serial/qcom_geni_serial.c | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/tools/testing/selftests/net/netfilter/nft_queue.sh b/tools/testing/selftests/net/netfilter/nft_queue.sh
-index 7c857a2e0f349..c8d1f2eb41339 100755
---- a/tools/testing/selftests/net/netfilter/nft_queue.sh
-+++ b/tools/testing/selftests/net/netfilter/nft_queue.sh
-@@ -92,7 +92,7 @@ load_ruleset() {
- ip netns exec "$nsrouter" nft -f /dev/stdin <<EOF
- table $family $name {
- 	chain nfq {
--		ip protocol icmp queue bypass
-+		icmp type { "echo-request", "echo-reply" } queue bypass
- 		icmpv6 type { "echo-request", "echo-reply" } queue num 1 bypass
+diff --git a/drivers/tty/serial/qcom_geni_serial.c b/drivers/tty/serial/qcom_geni_serial.c
+index dbb1bb7160cc1..81a250538df13 100644
+--- a/drivers/tty/serial/qcom_geni_serial.c
++++ b/drivers/tty/serial/qcom_geni_serial.c
+@@ -20,7 +20,6 @@
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/panic_notifier.h>
+-#include <linux/pm_domain.h>
+ #include <linux/pm_opp.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_runtime.h>
+@@ -2031,7 +2030,6 @@ static int qcom_geni_serial_probe(struct platform_device *pdev)
+ 				 DMA_RX_BUF_SIZE, DMA_FROM_DEVICE);
+ 		port->rx_dma_addr = 0;
  	}
- 	chain pre {
+-	dev_pm_domain_detach_list(port->se.pd_list);
+ 	return ret;
+ }
+ 
+@@ -2055,8 +2053,6 @@ static void qcom_geni_serial_remove(struct platform_device *pdev)
+ 				 DMA_RX_BUF_SIZE, DMA_FROM_DEVICE);
+ 		port->rx_dma_addr = 0;
+ 	}
+-
+-	dev_pm_domain_detach_list(port->se.pd_list);
+ }
+ 
+ static int __maybe_unused qcom_geni_serial_runtime_suspend(struct device *dev)
 -- 
 2.53.0
 
