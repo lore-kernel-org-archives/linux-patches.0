@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873789;
-	b=kxCELrlgZkG4w1PFYIrqF256hVEdCfVngG0eracVb6atPG5icDtPB91FhaXHheIApM3V
-	 qdnkicG6zFRPZk1rCfBW2f1BT/B20OGoOLPbmt1upzZMNa5vsLw8DJ8PUTumxpWh6J1i+
-	 jqnhF2Lhd/9J+u1YQ/IPf3Jv94FbGXVuIe/VmCVmPYdYZZs09GMMM7k/uMs9hOKhqpTqQ
-	 T5QfD64p4eUCDU8Qta0Rm7NETmN0bcXKoahff8zH3QWheCFWw0ORvWoVV6HXh4MGSXocG
-	 Tbr4t5rCUKpU+xUFR6rH49hv6iorQNAza2ZS0AMlOSvgCimmEbWK+8rrvWIdVX5ufaw==
+	t=1797873791;
+	b=rvZn0vDaZeJyiNpM3vkmLVJp+EChTNScCI1F44qkN5/TyWAmPQnRwVhLjcN2c1rAQEXK
+	 Tde3vZXwlYrEKk9IZX8V3yEfed9eRZLz9l2UDx5oEJzvp4yWyz0c/aZkbUMRu2QljMFZb
+	 13HT7M9am7HCLdiWiJb5cmVc5ak3+QqmQtZGDy4OPJTxmjQTo+i5KONYpP5FxOdqbzrgh
+	 qg1pULFIbmhcXPcHaKv7A1GtvzEP5tLMRtO4vF8ogJb+bR1X+dZ5EUgR0EWmeb/4klizm
+	 LnoU4DaJWzie5stNNlVJDM4DnTpSRa73exyZdu8DFi9ziE2vEnnYmVcTEIG7cpnAOXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873789;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873791;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=yTkGS4hFrfmVRpTw5LOR1hoJpg9WOKIv+bYvzK+FsIE=;
-	b=sII8QWlTAPE1cWYZbnuPuoExfI2z67lwtVWCf94Lm+5q5f8jHbUB0bLT4CoNDAIAJlkZ
-	 uJ/1oluz3Muvtz/7KcdPo1eUrRAAHLe1Uq3ogDdq+LA1M13GiacofmbGSnOdAKtX/TCYm
-	 9poB9LsH7v87GiktopClAMRfA1hVQTPCibq3bJtvkWPp9+dxzVgdjZSCm3rRGTfBEabE+
-	 khwK8B25U6Sb00uChr3MqcbFAPqSrmw6Z+1eogGVhPRorBNK9QvYUJEd224TrPh2kJ7YN
-	 kLt9z+nXUMledMiq7oenICzKn16YbFkSVO8ri4FJEjqFacybn2eMBlUMCsgoY/3aT+A==
+	bh=7HWKGEOWA5rqZFHMhEcHbNzEZjkURaaSp6TTgZdYA54=;
+	b=D3Oxk1ltS/HgWuVK0z7lpvYpAeCwWgdB4EWaJzPmodbaxRtElBHuGAUXM+q8Wuy8NUk9
+	 eZtPZqmK7wW0PrzelpP/jZocOwW8zu3pCEaIY7YexnbxHqZlkaEuao/Tdpf5/OOZAdwgm
+	 cxzxkztdBFI4LMpmYSpdjbbwCS7H1ICBozYUMJ6CcR51O5Fo+KcUMySkWbOwHhk8hN3Sv
+	 44CT4tzakDN4/4tvKIqobNN7k6nGZs9A955KFEUjmnm05fzfpdj2ThAqghYOptLnle5e/
+	 7f/piIl/cdyxuaIvPmIhF8EajKrlz4QQFmt0agHB6l4dAJiemFO9HxcSv6/DkaHQ1Xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZswoFxVr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VL/LlNbu";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8013960B7165;
-	Mon, 21 Dec 2026 17:23:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF799607204C;
+	Mon, 21 Dec 2026 17:23:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZswoFxVr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6116E1F00AE9;
-	Mon, 21 Dec 2026 17:23:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VL/LlNbu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D9F11F000DA;
+	Mon, 21 Dec 2026 17:23:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873789;
-	bh=yTkGS4hFrfmVRpTw5LOR1hoJpg9WOKIv+bYvzK+FsIE=;
+	s=k20260515; t=1797873791;
+	bh=7HWKGEOWA5rqZFHMhEcHbNzEZjkURaaSp6TTgZdYA54=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZswoFxVrZofNO4GG4Bs/nBZ04rZVkPeK6I/0ZUj3rexSQEXG6sqagVaJbpsUagfgA
-	 hu3VwxhHwCKsU/+3bb5chQKKinjbOghP7182QS3u/B7FRSfFTqDm+6NngFOio9zkmA
-	 YIg/sRbKWbWsu/c5jJSMWpH5MkaGWTQV7kDXt2WetYGExnm3iSemRudRDCDhU0xnVZ
-	 c9ay+0TwVQbn3mu5DsDMTJcXQ8qQk2YrTxmsxZpJKqN6Z+vobcmucZmBb2KtH1GC/s
-	 xTFp7wnN6bHB8VOxcsHHpGdsBlvcNzN2Azj9kygzeXT84/IdmmMyBHkyEB1ABClR8h
-	 UZ5p+7s6kyFXQ==
+	b=VL/LlNbuey/KDMPI+7nxGHoVASDTR+x+Fes1xTYlsqL19nAHj+H5VWEakhbbKRX4K
+	 OZ4cNgaU/3l7fF5GLbAQ1F4YctJQqKcSi6/tAILTyjWbV9cN3Pjf+ORiKVS8pAekDb
+	 XSKy71vPkGtPz1n93FHF730t1LfH2fjMKoUVDO+6yvbM6gQGH/Gvl9ftmRCjzNHLGP
+	 rWQydue0qFIWuxclZPMEGsb6OIQLE0D+N/dpxQflr0oVtEkITKxanXKW4Dn0aifeXF
+	 7gQjP7C8pLknRP8lF4nPm9oRn7kbihGidmUITRmEipsQhjFbHEAFmRTp06a82DMeuU
+	 KXvUD3G99FjqA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Yuan Chen <chenyuan@kylinos.cn>,
-	Alexei Starovoitov <ast@kernel.org>,
+Cc: Heyang Tan <thy15333007817@163.com>,
+	Jeff Chen <jeff.chen_1@nxp.com>,
 	Sasha Levin <sashal@kernel.org>,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	bpf@vger.kernel.org,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] bpf: Fix range_tree_clear inconsistency on kmalloc_nolock failure in arena
-Date: Mon, 21 Dec 2026 11:53:58 -0500
-Message-ID: <20261221171316.1184659-323-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: nxpwifi: bound histogram debugfs output
+Date: Mon, 21 Dec 2026 11:53:59 -0500
+Message-ID: <20261221171316.1184659-324-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,354 +75,379 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Yuan Chen <chenyuan@kylinos.cn>
+From: Heyang Tan <thy15333007817@163.com>
 
-[ Upstream commit 3941710a504a70502f3848145cee200807aae876 ]
+[ Upstream commit 5033daff1534a586536ee6e7f70f6886122464c5 ]
 
-range_tree_clear() pre-allocates the right-half node before modifying
-the tree, so an allocation failure returns -ENOMEM without altering the
-range tree.
+nxpwifi_histogram_read() writes histogram entries to a PAGE_SIZE buffer.
+Each entry is formatted with sprintf(), so enough populated buckets can
+write past the allocation.
 
-Signed-off-by: Yuan Chen <chenyuan@kylinos.cn>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20260923085817.365930-2-chenyuan_fl@163.com
+Use scnprintf() with the remaining buffer space when formatting the
+histogram.
+
+Assisted-by: LLM
+Signed-off-by: Heyang Tan <thy15333007817@163.com>
+Reviewed-by: Jeff Chen <jeff.chen_1@nxp.com>
+Signed-off-by: Jeff Chen <jeff.chen_1@nxp.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `3941710a504a7` to the checked-out v7.3.6 tree.** A failed
-BPF arena allocation can make the requested range **and every free slot
-to its right in the same interval** disappear from the allocator’s
-records. Later allocations can fail and later page faults can deliver
-`SIGBUS`, even after memory becomes available. The patch applies
-unchanged. An isolated test of the patched function verified that both
-tree indexes retain the full interval on failure and produce the correct
-split on a successful retry.
+**Backport `5033daff1534a` to the checked-out Linux v7.3.6 tree.** Its
+histogram reader contains the exact nine unbounded writes the patch
+replaces. A sufficiently large report can overwrite kernel memory before
+the read returns. The patch applies cleanly, and I compiled the patched
+object against this checkout. The functional trade-off is that an
+oversized report ends at `PAGE_SIZE - 1` bytes and can stop partway
+through a line.
 
-### Phase 1 — Commit message
+### Phase 1 · Commit message
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 1.1 Record: Subject | Subsystem `bpf`, action `Fix`. The stated intent
-is to preserve the arena range tree when `kmalloc_nolock()` fails during
-a split. |
-| 1.2 Record: Tags | `Signed-off-by: Yuan Chen <chenyuan@kylinos.cn>`
-and `Signed-off-by: Alexei Starovoitov <ast@kernel.org>`. The only other
-trailer is `Link:
-https://patch.msgid.link/20260923085817.365930-2-chenyuan_fl@163.com`.
-There are no reporter, tester, reviewer, acknowledgement, `Fixes`, or
-stable-copy trailers. |
-| 1.3 Record: Body | The author explains that allocating the right-half
-node first lets `range_tree_clear()` return `-ENOMEM` with the tree
-intact. The message gives no affected version, user report, stack trace,
-or reproduction. The local callers establish the user-visible
-consequences. |
-| 1.4 Record: Hidden fix | This is an explicit error-path fix. Its less
-obvious consequence is that a failed request can consume arena address
-space outside the requested range. |
+| 1.1 Subject | Subsystem `wifi: nxpwifi`. The verb is **bound**. The
+stated intent is to keep histogram output inside its allocated page. |
+| 1.2 Tags | `Assisted-by: LLM` · `Signed-off-by: Heyang Tan
+<thy15333007817@163.com>` · `Reviewed-by: Jeff Chen
+<jeff.chen_1@nxp.com>` · `Signed-off-by: Jeff Chen
+<jeff.chen_1@nxp.com>`. These are all the trailers. |
+| 1.3 Body | The author identifies a one-page allocation followed by
+repeated `sprintf()` calls. Enough populated buckets produce an out-of-
+bounds write. The message gives no affected version, crash trace, or
+observed failure. |
+| 1.4 Hidden fix | The message explicitly describes a memory-safety bug.
+“Bound” refers to enforcing the allocation limit on every append. |
 
-### Phase 2 — Diff
+### Phase 2 · Diff
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 2.1 Record: Inventory | One file, `kernel/bpf/range_tree.c`,
-**+11/−5**. One hunk changes one function, `range_tree_clear()`. |
-| 2.2 Record: Before and after | When a free interval strictly contains
-the requested range, the local code removes the node, shortens it to the
-left half, reinserts it, and then tries to allocate the right-half node.
-On `-ENOMEM`, only the left half remains. The patch allocates and checks
-the new node first. Success produces the same two intervals, with the
-same endpoints. |
-| 2.3 Record: Mechanism | Both the interval index and the size index
-record the shortened node. They agree with each other, but both
-understate the available space. Because the free intervals are disjoint,
-a node strictly containing the request is its only overlap. Returning
-before changing that node therefore preserves the entire tree, even
-though the function uses a loop. |
-| 2.4 Record: Quality and risk | The allocator, flags, NUMA argument,
-locking, return code, and number of allocations on success stay the
-same. Once allocation succeeds, the remaining split operations have no
-failure return. Regression risk is low. [Local split and index
-operations](/home/sasha/linux-cve/kernel/bpf/range_tree.c:114) |
+| 2.1 Inventory | One file,
+`drivers/net/wireless/nxp/nxpwifi/debugfs.c`, with 17 insertions and 12
+deletions in `nxpwifi_histogram_read()`. |
+| 2.2 Before and after | The single hunk converts nine append sites.
+Four print the sample count, rate legend, and either the 11ac legend or
+a newline. Five print the base rates, 11ac rates, SNR, noise floor, and
+signal strength. Each now supplies the remaining page capacity to
+`scnprintf()`. All are on the normal read path. |
+| 2.3 Mechanism | The reader formats the report **before**
+`simple_read_from_buffer()` applies the caller’s byte count. A short
+read therefore offers no protection. A static calculation from the local
+format string and array size gives 6,556 bytes for the signal-strength
+table alone if all its counters are one. The checkout’s configured page
+size is 4,096 bytes. This is a capacity calculation, not a hardware
+observation. |
+| 2.4 Quality | With `r` bytes remaining, the kernel’s `scnprintf()`
+advances the cursor by at most `r - 1`. Once only the terminator fits,
+subsequent calls advance by zero. This bounds both the writes and the
+length passed to the copy helper. Reports that fit retain their
+formatting. [Local reader](/home/sasha/linux-
+cve/drivers/net/wireless/nxp/nxpwifi/debugfs.c:193) · [Formatter
+implementation](/home/sasha/linux-cve/lib/vsprintf.c:3011) |
 
-### Phase 3 — Git history
+### Phase 3 · Git history
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 3.1 Record: Origin | Blame and the original source identify
-`b795379757eb0`, which introduced the BPF range tree. Its original
-allocator was `bpf_mem_alloc()`, and it already ran after the node was
-shortened. Ancestry checks place the introduction in the v6.13
-development cycle and confirm it is in local `HEAD`. |
-| 3.2 Record: `Fixes` target | The commit has no `Fixes:` trailer. I
-checked the introducing commit directly. The review bot later suggested
-`f8c67d8550ee6`, but that commit changed the allocator after the faulty
-ordering already existed. |
-| 3.3 Record: Related history | The local file history contains
-migration-handling changes, `f8c67d8550ee6` switching to
-`kmalloc_nolock()`, and `e66fe1bc6d25d` restoring memcg accounting. All
-retain the faulty ordering. The candidate was patch 1 of 2. |
-| 3.4 Record: Author | Yuan Chen has other BPF fixes in local history,
-including queue/stack index overflow and recycled hash-table elements.
-`MAINTAINERS` lists signatory Alexei Starovoitov as a BPF maintainer.
-[BPF maintainer entry](/home/sasha/linux-cve/MAINTAINERS:4950) |
-| 3.5 Record: Dependencies | The allocator and both tree helpers already
-exist locally. The companion commit `b51b058999e0c` has this candidate
-as its parent and fixes a separate allocation failure in
-`range_tree_set()`. The clear-side fix works independently. |
-
-### Phase 4 — Mailing list and testing evidence
-
-| Step | Record |
-|---|---|
-| 4.1 Record: Submission and revisions | `b4 dig` matched the patch by
-exact patch ID. It found v1 through v7, with v7 matching the commit.
-Alexei asked the author to drop an earlier third patch about free-path
-handling and resubmit the two tree fixes. The v7 bot response to patch 1
-suggested a `Fixes:` tag. I found no outstanding objection to the split
-change in the retrieved thread. [Original patch](https://patch.msgid.lin
-k/20260923085817.365930-2-chenyuan_fl@163.com) · [Maintainer reply](http
-s://lore.kernel.org/bpf/DLMBR82RJV2B.3401V0ZRMT392@gmail.com/) |
-| 4.2 Record: Recipients | `b4 dig -w` confirmed delivery to the BPF and
-Linux kernel lists and to BPF maintainers Alexei Starovoitov, Daniel
-Borkmann, Andrii Nakryiko, Eduard Zingerman, and Kumar Kartikeya
-Dwivedi. Alexei signed the commit. |
-| 4.3 Record: Reports and CI | The linked message is the submission. I
-found no independent incident report or affected-user count. Series CI
-built the kernel and selftests on x86-64, arm64, and s390x. `test_progs`
-passed on x86-64 and arm64. The s390x run reported one failure,
-`cgrp_local_storage/yes_rcu_lock`. The separate automated review
-workflow also reported failure and posted trailer feedback on this
-patch. [Series CI](https://github.com/kernel-
-patches/bpf/actions/runs/35841442704) · [s390x
-annotations](https://api.github.com/repos/kernel-patches/bpf/check-
-runs/107120454463/annotations) · [Automated
-review](https://github.com/kernel-patches/bpf/actions/runs/35841441642)
+| 3.1 Blame | Every original append and the page allocation trace to
+Jeff Chen’s `73b01e57ed3e3`, “wifi: nxp: add nxpwifi driver for IW61x.”
+Ancestry checks place its first mainline release in v7.3. It is present
+in local `HEAD`. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
+Inspection of the blame-identified commit confirms it added the driver
+and reader together. No later commit on the path to local `HEAD` changed
+this file. |
+| 3.3 File history | The local file history contains only the driver
+introduction. On the candidate’s upstream history, the histogram change
+is the next commit touching this file. It was submitted as patch 1 of 2.
 |
-| 4.4 Record: Series | The v7 cover letter distinguishes patch 1, which
-preserves a containing interval on a failed clear, from patch 2, which
-preserves overlapping intervals on a failed set. Applying patch 1 alone
-fixes the direct arena callers below. [Series cover letter](https://lore
-.kernel.org/bpf/20260923085817.365930-1-chenyuan_fl@163.com/) |
-| 4.5 Record: Stable discussion | A stable-list search for both function
-names returned two v7.3.6 release messages containing related code.
-Neither discussed this candidate by subject. I found no candidate-
-specific stable nomination or objection in the records retrieved. |
+| 3.4 Author | The NXP wireless path search found this candidate as
+Heyang Tan’s only commit through the candidate revision and no commits
+by Tan on local `HEAD`. `MAINTAINERS` lists reviewer Jeff Chen as the
+driver maintainer and Francesco Dolcini as a reviewer. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:19769) |
+| 3.5 Prerequisites | The patch needs only the existing reader and
+`scnprintf()`, which the same file already uses. It applies
+independently of patch 2. |
 
-### Phase 5 — Code semantics and reachability
+### Phase 4 · Mailing-list evidence
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 5.1 Record: Modified function | `range_tree_clear()` is the only
+| 4.1 Submission and revisions | `b4 dig` matched the committed diff by
+patch ID to v3 1/2. It found v2 and v3, and the newer-revision check
+found no later submission. On v2, Dolcini requested separate fixes and
+clearer commit messages, and questioned the lack of runtime testing. On
+v3, Chen reviewed the bounded formatter and suggested `seq_file` as a
+longer-term option. I found no v3 objection or stable nomination in the
+thread. [v2 discussion](https://lore.kernel.org/linux-
+wireless/20260918131537.904-1-thy15333007817@163.com/) · [v3
+review](https://lore.kernel.org/linux-
+wireless/arDmCFfgOGThdGxX@nxpwireless-Inspiron-14-Plus-7440/) |
+| 4.2 Recipients | `b4 dig -w` identified Heyang Tan, Jeff Chen,
+Francesco Dolcini, Johannes Berg, `linux-wireless`, and `linux-kernel`.
+Chen supplied the `Reviewed-by`. [Original
+patch](https://lore.kernel.org/linux-
+wireless/20260919040253.590-2-thy15333007817@163.com/) |
+| 4.3 Bug report and testing | There is no linked incident or named
+reporter. The author reported an x86-64 build with `CONFIG_NXPWIFI=m`,
+`CONFIG_CFG80211=m`, and `CONFIG_DEBUG_FS=y`. In v2 the author
+explicitly said they lacked hardware and had no KASAN reproduction. The
+number of affected users is unknown. [Testing
+record](https://lore.kernel.org/linux-
+wireless/20260919040253.590-1-thy15333007817@163.com/) · [Author’s
+runtime-test disclosure](https://lore.kernel.org/linux-
+wireless/20260918131537.904-1-thy15333007817@163.com/) |
+| 4.4 Series | Patch 2 bounds a separate debug-info formatter also used
+for firmware dumps. The histogram reader does not call that helper.
+[Companion patch](https://lore.kernel.org/linux-
+wireless/20260919044439.1042-1-thy15333007817@163.com/) |
+| 4.5 Stable discussion | Searches by subject and reader name yielded no
+matching stable-list discussion. Direct archive access failed, and the
+b4 archive searches returned 404. A separate stable discussion or
+objection remains unverified. |
+
+### Phase 5 · Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `nxpwifi_histogram_read()` is the sole
 function changed. |
-| 5.2 Record: Callers | The checkout has six call sites across five
-functions. `arena_vm_fault()` clears one slot. `arena_adjust_tree()` has
-explicit-address and best-fit allocation calls. `arena_free_range()`
-clears a span during synchronous or deferred free.
-`arena_reserve_pages()` clears an explicit reservation.
-`range_tree_set()` calls clear after an early containment check, which
-excludes this particular split. [Arena callers](/home/sasha/linux-
-cve/kernel/bpf/arena.c:736) · [Set-side containment
-check](/home/sasha/linux-cve/kernel/bpf/range_tree.c:200) |
-| 5.3 Record: Callees | `range_it_iter_first()` finds the overlap.
-`range_it_remove()` and `range_it_insert()` update both indexes.
-`kmalloc_nolock()` supplies the split node and documents `NULL` as
-allocation failure. `kfree_nolock()` is used in the separate whole-node
-removal branch. [Allocator contract](/home/sasha/linux-
-cve/include/linux/slab.h:1062) |
-| 5.4 Record: Reachability | An arena mapping installs
-`arena_vm_fault()` as its fault handler. A later fault on an unbacked
-slot lost from the free tree returns `VM_FAULT_SIGBUS`. Explicit-address
-allocation can return `NULL`, and reservation can reject the lost slot
-as busy. Automatic best-fit allocation starts at a free interval’s first
-slot, so it cannot initiate this interior split, but it can subsequently
-fail to find the lost capacity. The local free path also treats a failed
-split of an already-free span as a completed no-op. [Fault
-checks](/home/sasha/linux-cve/kernel/bpf/arena.c:546) · [Free
-path](/home/sasha/linux-cve/kernel/bpf/arena.c:936) ·
-[Reservation](/home/sasha/linux-cve/kernel/bpf/arena.c:1053) |
-| 5.5 Record: Similar pattern | The nearby `range_tree_set()` has its
-own clear-before-allocation case, addressed by the companion commit. The
-XFS `xbitmap32_clear()` code cited as the BPF implementation’s origin
-also shortens before allocating. The verdict here concerns the BPF
-function. [XFS comparison](/home/sasha/linux-
-cve/fs/xfs/scrub/bitmap.c:373) |
+| 5.2 Callers | `NXPWIFI_DFS_FILE_OPS(histogram)` installs it as the
+file’s `.read` callback. `nxpwifi_add_virtual_intf()` calls
+`nxpwifi_dev_debugfs_init()` after network-device registration to create
+the per-interface file. [File operations and
+registration](/home/sasha/linux-
+cve/drivers/net/wireless/nxp/nxpwifi/debugfs.c:998) · [Interface
+setup](/home/sasha/linux-
+cve/drivers/net/wireless/nxp/nxpwifi/cfg80211.c:2516) |
+| 5.3 Callees | The reader calls `get_zeroed_page()`, reads atomic
+counters, formats them, calls `simple_read_from_buffer()`, and frees the
+page. The copy helper trusts the available length supplied by the
+reader. [Copy helper](/home/sasha/linux-cve/fs/libfs.c:1143) |
+| 5.4 Reachability | Receive processing feeds the counters through
+`nxpwifi_hist_data_add()` and `nxpwifi_hist_data_set()`. A userspace
+read of the accessible histogram file invokes the formatter through VFS
+and debugfs, in the reader’s process context. [Receive
+path](/home/sasha/linux-
+cve/drivers/net/wireless/nxp/nxpwifi/sta_rx.c:149) · [Counter
+updates](/home/sasha/linux-
+cve/drivers/net/wireless/nxp/nxpwifi/util.c:1080) |
+| 5.5 Similar patterns | The same file already uses remaining-capacity
+`scnprintf()` in `nxpwifi_rdeeprom_read()`. The neighboring
+`nxpwifi_debug_read()` uses the separate helper discussed in patch 2.
+[Existing bounded append](/home/sasha/linux-
+cve/drivers/net/wireless/nxp/nxpwifi/debugfs.c:624) |
 
-### Phase 6 — Local applicability
+### Phase 6 · Local applicability
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 6.1 Record: Target and presence | `git describe HEAD` returned
-**v7.3.6** at `1a0388846138`. The Makefile independently reports 7.3.6.
-The checked-out `range_tree.c` hash is `2f28886f3ff75`, identical to the
-candidate’s parent blob. [Local version](/home/sasha/linux-
-cve/Makefile:2) |
-| 6.2 Record: Application | `git apply --check --index --verbose` passed
-for the exact commit diff. No conflict resolution, caller change, or
-prerequisite backport is required. |
-| 6.3 Record: Equivalent fixes | Recent local arena commits
-`a9406fd559128` and `6557d00d3ec22` address free/allocate
-synchronization and faulted-page revalidation. The current source still
-shortens the interval before allocating, so those changes leave this
-failure path intact. |
+| 6.1 Local code | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138e`. The local `debugfs.c` blob is `ccaf0eae37e3d`,
+identical to the upstream patch’s preimage. All nine unbounded sites are
+present. |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check
+--verbose` succeeded. I also compiled the patched `debugfs.o` against
+this checkout’s configured x86-64 headers in a temporary directory. No
+source adjustment was needed. |
+| 6.3 Equivalent fixes | The unchanged preimage, the local file history,
+and inspection of the reader confirm that this checkout has no
+equivalent bound. |
 
-### Phase 7 — Subsystem context
+### Phase 7 · Subsystem
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 7.1 Record: Criticality | **Important, workload-specific.** The
-affected code manages virtual address space in BPF arena maps. The local
-Makefile builds it with `CONFIG_BPF_SYSCALL`, `CONFIG_MMU`, and
-`CONFIG_64BIT`; map creation also checks `bpf_jit_supports_arena()`.
-[Build conditions](/home/sasha/linux-cve/kernel/bpf/Makefile:19) ·
-[Arena creation](/home/sasha/linux-cve/kernel/bpf/arena.c:271) |
-| 7.2 Record: Activity | The most recent 20 local `kernel/bpf/` commits
-include active arena, verifier, map, and lifetime fixes. The narrower
-`range_tree.c` history contains five commits, and the split ordering
-dates to the first. |
+| 7.1 Criticality | **PERIPHERAL** in the requested classification. The
+affected code is a diagnostic read in the NXP IW61x wireless driver. |
+| 7.2 Activity | The last 20 local NXP wireless path commits include
+fixes to SDIO timeouts, beacon parsing, and error handling. The driver
+is actively maintained, while the histogram reader dates unchanged to
+its introduction. |
 
-### Phase 8 — Impact and risk
+### Phase 8 · Impact and risk
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 8.1 Record: Affected users | Workloads using BPF arena maps on
-supported kernels. This checkout’s current `.config` disables
-`CONFIG_BPF_SYSCALL`, so a kernel built with that configuration excludes
-the affected objects. The v7.3.6 source supports configurations that
-build them. |
-| 8.2 Record: Trigger | The clear must fall strictly inside one free
-interval, and allocation of the split node must fail. No concurrent
-modification is required. Arena creation checks
-`bpf_token_capable(token, CAP_BPF)`. Once a process has a permitted
-arena mapping, its ordinary page faults reach the code without a fresh
-capability check. Field frequency is unverified. [Map permission
-check](/home/sasha/linux-cve/kernel/bpf/syscall.c:1523) · [Mapping and
-fault operations](/home/sasha/linux-cve/kernel/bpf/arena.c:619) |
-| 8.3 Record: Severity | **High for an affected arena.** A transient
-metadata allocation failure can cause persistent loss of usable virtual
-address space, including slots outside the failed request. The verified
-downstream consequences are allocation failure and `SIGBUS` on an
-unbacked, formerly free slot. |
-| 8.4 Record: Trade-off | **High benefit for affected workloads, low
-backport risk.** The fix eliminates the persistent effect of a single
-failed allocation. It changes only the order of operations in the one
-branch that needs a second node. |
+| 8.1 Population | Systems using the supported NXP hardware with
+`CONFIG_NXPWIFI` and `CONFIG_DEBUG_FS` can expose the file. The
+checkout’s `.config` enables debugfs and leaves NXPWIFI disabled. The
+verdict covers users who enable this supported driver in the same source
+tree. [Driver Kconfig](/home/sasha/linux-
+cve/drivers/net/wireless/nxp/nxpwifi/Kconfig:2) · [Build
+rule](/home/sasha/linux-
+cve/drivers/net/wireless/nxp/nxpwifi/Makefile:33) |
+| 8.2 Trigger and access | An authorized reader opens the histogram
+after enough counters have accumulated to produce an oversized report.
+The file is `0644`, but the debugfs root defaults to `0700`.
+Unprivileged reachability depends on mount and directory permissions.
+Trigger frequency on hardware is unknown. [Debugfs access
+rules](/home/sasha/linux-cve/Documentation/filesystems/debugfs.rst:25) |
+| 8.3 Severity | **CRITICAL consequence** under the supplied rubric.
+Exceeding the allocation writes into adjacent kernel memory. The
+evidence establishes the write mechanism. No observed panic or privilege
+escalation was verified. |
+| 8.4 Trade-off | **High benefit for affected systems, low backport
+risk.** The fix removes a kernel memory overwrite from a supported
+diagnostic operation. Its cost is truncation of oversized diagnostics,
+potentially mid-line. The diff introduces no locking, allocation, or
+interface change. |
 
-### Phase 9 — Synthesis
+### Phase 9 · Synthesis
 
-**9.1 Record: Evidence and limits.** The local tree contains the exact
-faulty source. The caller behavior makes the impact observable, the
-patch applies unchanged, and the focused test exercises the failure
-condition. The limits are the unknown field incidence, the absence of a
-full local boot test, and the reported s390x CI failure in a different
-named selftest. The recommendation rests on the local code and focused
-test.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence balance | The decisive evidence is the exact local
+preimage, a verifiable capacity mismatch, complete coverage of the
+append sites, maintainer review, and successful application and
+compilation. The limitations are restricted default access, loss of
+trailing diagnostic text, and absence of hardware runtime testing. |
+| 9.2 Stable rules | All six criteria pass as detailed below. [Local
+stable-kernel rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:8) |
+| 9.3 Exceptions | None needed. This qualifies as a kernel memory-
+corruption fix. |
+| 9.4 Decision | Backport the histogram patch independently to this
+checkout. |
 
-**9.2 Record: Stable criteria.** [Local stable-kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | Allocation precedes the
-first mutation. The isolated test checked both indexes after `-ENOMEM`
-and after a successful retry. |
-| Fixes a real user-visible bug | **PASS** | Fault, allocation, and
-reservation paths consult the damaged free-space records. |
-| Important issue | **PASS** | Free arena capacity can become unusable
-beyond the failed request, causing later allocation failures or
-`SIGBUS`. |
-| Small and contained | **PASS** | One hunk, one function, one file,
-+11/−5. |
-| No new feature or API | **PASS** | Existing function signature, caller
-contract, and successful split result are preserved. |
-| Applies to the local tree | **PASS** | Exact parent blob match and
-successful indexed apply check. |
-
-**9.3 Record: Exceptions.** None needed. This qualifies as a user-
-visible allocator correctness fix.
-
-**9.4 Record: Decision.** Backport this commit independently to v7.3.6.
+| Stable criterion | Assessment |
+|---|---|
+| Obviously correct and tested | **PASS.** The formatter’s return
+contract proves the cursor bound. The author reported a build, and the
+patched object compiled locally. Hardware runtime coverage remains
+unverified. |
+| Fixes a real user-facing bug | **PASS.** The registered read callback
+can format more text than its allocation holds. |
+| Fixes an important issue | **PASS.** The failure is an out-of-bounds
+kernel write. |
+| Small and contained | **PASS.** One function, one file, 17 insertions
+and 12 deletions. |
+| No new feature or API | **PASS.** The change bounds existing output. |
+| Applies to the local tree | **PASS.** Exact preimage match, clean
+apply check, successful object build. |
 
 ### Verification
 
-- **Phase 1.** Located the original commit with a file-scoped subject
-  search and read its complete message with `git show`. Verified the
-  three trailers against the original submission.
-- **Phase 2.** Compared the parent and result blobs, checked
-  `--numstat`, read the whole function and both index helpers, and ran
-  `git diff --check`. Confirmed +11/−5 and no whitespace errors.
-- **Phase 3.** Ran line-limited blame, inspected the original function
-  in `b795379757eb0`, checked release and `HEAD` ancestry, and searched
-  file- and author-scoped history. Verified the later allocator changes,
-  the companion’s parent, and candidate ancestry in `origin/master`.
-- **Phase 4.** Ran `b4 dig` in patch-ID, revision, recipient, and mbox
-  modes. Read the cover letter, patch, replies, and companion. Direct
-  lore web access failed, so I used the retrieved mbox, b4 archive
-  search, and the local mail index. Checked Patchwork and GitHub job
-  results. The raw s390x log endpoint returned HTTP 403; the public job
-  annotations identified the failed subtest.
-- **Phase 5.** Semcode was unavailable. Searched the checkout for direct
-  calls and read the callers, allocation and free paths, VMA
-  registration, interval helpers, allocator contract, and comparable XFS
-  branch. The local arena selftest source also confirms the ordinary
-  userspace fault-in path.
-- **Phase 6.** Verified `HEAD`, Makefile version, index and working-file
-  hashes, recent local arena fixes, and clean application against the
-  index. The sandbox initially could not start because `/tmp` had
-  exhausted its inodes. The checks completed through an approved shell.
-  Temporary review files were removed and the tracked source files were
-  unchanged.
-- **Phase 7.** Checked `MAINTAINERS`, the BPF Makefile, arena creation
-  checks, `.config`, and the last 20 path-limited subsystem commits.
-- **Phase 8.** Read the capability check, mmap and fault handlers,
-  caller error returns, and best-fit lookup. Compiled the exact patched
-  `range_tree.c` with the checkout’s userspace rbtree implementation and
-  a controllable allocator. A failed interior split preserved the full
-  range in both indexes. A successful retry left both expected free
-  intervals and excluded the cleared slots.
-- **Phase 9.** Compared the findings with the checked-out stable rules.
-  Production frequency, affected-user count, and full-kernel execution
-  of this particular allocation failure remain unverified.
+- **Phase 1.** Located the exact subject in the path-limited upstream
+  history and read the full commit and trailers. Confirmed
+  `5033daff1534a` is an ancestor of `origin/master`.
+- **Phase 2.** Compared the pre- and post-change blobs, counted nine
+  formatter substitutions, and checked `get_zeroed_page()`,
+  `vscnprintf()`, and `simple_read_from_buffer()`. Calculated the
+  illustrative 6,556-byte output from the local format and array size.
+  Verified `CONFIG_PAGE_SHIFT=12`.
+- **Phase 3.** Ran line-range blame, inspected `73b01e57ed3e3`, and
+  checked release and `HEAD` ancestry. Read the file, function-name,
+  subsystem, and author histories with path limits. Compared the
+  maintainer entry with the review trailer.
+- **Phase 4.** Ran `b4 dig`, `-a`, `-w`, and `-m`. Read the v2 and v3
+  mailboxes and checked for newer revisions. Direct web retrieval failed
+  and direct HTTP queries returned 403. The b4 retrieval succeeded for
+  the review threads. An initial archive API query failed to initialize;
+  the corrected stable-list queries returned 404.
+- **Phase 5.** Semcode was unavailable. Source searches and manual
+  inspection confirmed the file-operation macro expansion, interface
+  registration, VFS/debugfs read dispatch, RX counter updates, and
+  nearby formatting patterns.
+- **Phase 6.** Confirmed `v7.3.6` with `git describe HEAD`, `make
+  kernelversion`, and the Makefile. Compared blob IDs, checked the local
+  file history, and ran the apply and whitespace checks. Kbuild produced
+  an x86-64 `debugfs.o`; `nm` confirmed the histogram reader and
+  `scnprintf` reference. The driver source had no working-tree changes
+  afterward.
+- **Phase 7.** Read the driver Kconfig, Makefile, maintainer entry, and
+  last 20 local NXP wireless commits to establish scope and activity.
+- **Phase 8.** Checked the local configuration, debugfs file and root
+  modes, histogram dimensions, and order of formatting and copying.
+  **Unverified** items are field incidence, hardware runtime behavior,
+  and any crash or exploit outcome.
+- **Phase 9.** Compared those results with the checked-out stable rules.
+  The decision rests on local code, verified formatter semantics, and
+  clean applicability.
 
 **YES**
 
- kernel/bpf/range_tree.c | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ drivers/net/wireless/nxp/nxpwifi/debugfs.c | 29 +++++++++++++---------
+ 1 file changed, 17 insertions(+), 12 deletions(-)
 
-diff --git a/kernel/bpf/range_tree.c b/kernel/bpf/range_tree.c
-index 2f28886f3ff75..15b588377a769 100644
---- a/kernel/bpf/range_tree.c
-+++ b/kernel/bpf/range_tree.c
-@@ -143,16 +143,22 @@ int range_tree_clear(struct range_tree *rt, u32 start, u32 len)
- 		if (rn->rn_start < start && rn->rn_last > last) {
- 			u32 old_last = rn->rn_last;
+diff --git a/drivers/net/wireless/nxp/nxpwifi/debugfs.c b/drivers/net/wireless/nxp/nxpwifi/debugfs.c
+index 1ec4ab17b914c..cd6e73a215f0c 100644
+--- a/drivers/net/wireless/nxp/nxpwifi/debugfs.c
++++ b/drivers/net/wireless/nxp/nxpwifi/debugfs.c
+@@ -211,25 +211,26 @@ nxpwifi_histogram_read(struct file *file, char __user *ubuf,
  
-+			/*
-+			 * Pre-allocate the right-half node before modifying
-+			 * the tree. If allocation fails we return -ENOMEM
-+			 * without altering the range tree.
-+			 */
-+			new_rn = kmalloc_nolock(sizeof(struct range_node),
-+						__GFP_ACCOUNT, NUMA_NO_NODE);
-+			if (!new_rn)
-+				return -ENOMEM;
-+
- 			/* Overlaps with the entire clearing range */
- 			range_it_remove(rn, rt);
- 			rn->rn_last = start - 1;
- 			range_it_insert(rn, rt);
+ 	phist_data = priv->hist_data;
  
--			/* Add a range */
--			new_rn = kmalloc_nolock(sizeof(struct range_node), __GFP_ACCOUNT,
--						NUMA_NO_NODE);
--			if (!new_rn)
--				return -ENOMEM;
-+			/* Add right-half range */
- 			new_rn->rn_start = last + 1;
- 			new_rn->rn_last = old_last;
- 			range_it_insert(new_rn, rt);
+-	p += sprintf(p, "\n"
++	p += scnprintf(p, PAGE_SIZE - (p - (char *)page), "\n"
+ 		     "total samples = %d\n",
+ 		     atomic_read(&phist_data->num_samples));
+ 
+-	p += sprintf(p,
++	p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
+ 		     "rx rates (in Mbps): 0=1M   1=2M 2=5.5M  3=11M   4=6M   5=9M  6=12M\n"
+ 		     "7=18M  8=24M  9=36M  10=48M  11=54M 12-27=MCS0-15(BW20) 28-43=MCS0-15(BW40)\n");
+ 
+ 	if (ISSUPP_11ACENABLED(priv->adapter->fw_cap_info)) {
+-		p += sprintf(p,
++		p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
+ 			     "44-53=MCS0-9(VHT:BW20) 54-63=MCS0-9(VHT:BW40) 64-73=MCS0-9(VHT:BW80)\n\n");
+ 	} else {
+-		p += sprintf(p, "\n");
++		p += scnprintf(p, PAGE_SIZE - (p - (char *)page), "\n");
+ 	}
+ 
+ 	for (i = 0; i < NXPWIFI_MAX_RX_RATES; i++) {
+ 		value = atomic_read(&phist_data->rx_rate[i]);
+ 		if (value)
+-			p += sprintf(p, "rx_rate[%02d] = %d\n", i, value);
++			p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
++				       "rx_rate[%02d] = %d\n", i, value);
+ 	}
+ 
+ 	if (ISSUPP_11ACENABLED(priv->adapter->fw_cap_info)) {
+@@ -237,27 +238,31 @@ nxpwifi_histogram_read(struct file *file, char __user *ubuf,
+ 		     i++) {
+ 			value = atomic_read(&phist_data->rx_rate[i]);
+ 			if (value)
+-				p += sprintf(p, "rx_rate[%02d] = %d\n",
+-					   i, value);
++				p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
++					       "rx_rate[%02d] = %d\n",
++					       i, value);
+ 		}
+ 	}
+ 
+ 	for (i = 0; i < NXPWIFI_MAX_SNR; i++) {
+ 		value =  atomic_read(&phist_data->snr[i]);
+ 		if (value)
+-			p += sprintf(p, "snr[%02ddB] = %d\n", i, value);
++			p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
++				       "snr[%02ddB] = %d\n", i, value);
+ 	}
+ 	for (i = 0; i < NXPWIFI_MAX_NOISE_FLR; i++) {
+ 		value = atomic_read(&phist_data->noise_flr[i]);
+ 		if (value)
+-			p += sprintf(p, "noise_flr[%02ddBm] = %d\n",
+-				     (int)(i - 128), value);
++			p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
++				       "noise_flr[%02ddBm] = %d\n",
++				       (int)(i - 128), value);
+ 	}
+ 	for (i = 0; i < NXPWIFI_MAX_SIG_STRENGTH; i++) {
+ 		value = atomic_read(&phist_data->sig_str[i]);
+ 		if (value)
+-			p += sprintf(p, "sig_strength[-%02ddBm] = %d\n",
+-				i, value);
++			p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
++				       "sig_strength[-%02ddBm] = %d\n",
++				       i, value);
+ 	}
+ 
+ 	ret = simple_read_from_buffer(ubuf, count, ppos, (char *)page,
 -- 
 2.53.0
 
