@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875336;
-	b=Psx9vmmopIcmD1DCN4QGJpfvUqWjXrPDbRJiCKoQxhjL/hScYtIIF1SVmvtcBFijzIjj
-	 bPE+Az1UWRKRyH24lDuhqa3lU4IxU3ewRy9/KrUBgwFrwArYpG9cTUB6IJW3P1PcQUU8j
-	 kXscDYFhwMX6b5teoZ8nUWhnG+zmaIRTz25GIB1CeGdX5jbQxojCo0wEKA60kYOmYn7kb
-	 oQTBepT7/+s6d2CGB/l8izTzjDuNsDOWDTQyCfTkDFtqDy45FI7WWz73Z2FqmYJsMdG3B
-	 g8t4KSSl5AjkCRIHlnsJ2uCyXlybyw5OUYXhrRoEeyqg/xgH/P1ObW1awZJvCNovnnA==
+	t=1797875338;
+	b=AuTnPSd8W8Sk1Ke9fOAEoH1x6DJGl6OiexRswvivzJ+bZw/dL+r+o67lQ4TaAKO1ohJR
+	 pJu+Q23d/ZtvZQARNOav3I4MFpwO6ojEEnCCNDZzAwizn4I/zwomYSHicSr5Lp6eJfzfA
+	 B/p19hTbsAIjHW09yGsuV0KNSZWaro0kJMv7N0HLrM/fviWl9UjJcoEE5v2TCb/ETXkYI
+	 YP72GeCg0ofsBqz3giJzzKMinwLrBF+rZI4Yz8DuM5/HKGPSJxBO9n8coZQ8S5hWLQKXq
+	 +LYfjx1Sn3laFsm3IfnKPecXbvgi2XQIUekbqxERR8J1HEpdrPzILKx2V+1i/KrW6zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875336;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875338;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=6WmzX5OqtNRcpC8Xng3lVJMhP0RF16MSxXyz4FQU620=;
-	b=0ke+M/Rep3JC/nI4zQJjIdBBA31wWe/2MCO1pninKyQwJyud89R2pYw3jr94mSFanD/w
-	 a4N/WHftkAfDJs+d6dkYLSXoD+ijFXF7fGPMGxy1qn/MKDGJjBvYZH9JokSv1iJiz0ei7
-	 KZ1cgy0vpipGa51YfV9p+3pnwAygPfEznl7qctKAGB8tB9OXRSWJ4QXMiRKMSVCqB76OA
-	 lInbYCBF0h2CXZeLPc67Ku0EBwW5NpApkSUmQubCIRXKBFruqplCoCAm8uvJ/x85i2Trp
-	 DsWnARkD/tGsZiuK3Mg3RYyiarpQSh24+NDCc+EVu9CSB7Z6u2/YJA50QzM6eHdEoSg==
+	bh=GREPZteq8zzUIBteG3SIoiMKZHQG/jyKJc/NaYchQ+k=;
+	b=3lzPbRjbWiG7RCPTBTmnIba3HWjogwVbRRK2rGybKiXRMHpnU76t+bWBLkAepzU0R1m0
+	 BqVF/eHgbPIh2UKOIOzHlI4sF0p7a1WkmWmC1NG0SI+HPjulQ112OE/S5ID/Wn5ZinAg6
+	 AQqlLJeZzH/LveCSUljYw7RXWnfIVrnvVAcGMGO0cU3idxHu8uPdUqpS6MRHE0uAvmXpo
+	 sfCBsKq5SdcA6ZHNLJYaZ5UI23Y456kGw+TZXSDBwY1aAVP2vjKjuzXS3PMlgKs+ekb+d
+	 rv6GyVPH3KwiogL+Xb1wya6vl75rPxMqtAmdyeiSkEGFBgLqlo+0saYWFAsS74QXuAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2ccQXKj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IZZMZIfj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE65A61A39EB;
-	Mon, 21 Dec 2026 17:48:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 286B461A39FE;
+	Mon, 21 Dec 2026 17:48:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2ccQXKj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89B231F000DB;
-	Mon, 21 Dec 2026 17:48:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IZZMZIfj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CB431F000D9;
+	Mon, 21 Dec 2026 17:48:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875336;
-	bh=6WmzX5OqtNRcpC8Xng3lVJMhP0RF16MSxXyz4FQU620=;
+	s=k20260515; t=1797875338;
+	bh=GREPZteq8zzUIBteG3SIoiMKZHQG/jyKJc/NaYchQ+k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=a2ccQXKjBs7pMZn3+DVHv9ujBB+JzWjnKeYO246dUbtvqYeewVvYPgqEdMlQWb4Vi
-	 QYmL3m3DOUzybD3f7Xki2f9oDYp1rnAl4pMewtyH/Ohi1+IgqyMHTn805T6FWgtd2G
-	 EnqgXE6huwFWtx/r+Cctm89INE2gcjNVF3QhtT/PlOQ+jWtk0m+qoI7JEg27bUxWLS
-	 OEV1bxuPDNqcevryzCvuiWRUywcRQdQ0mlKNbt6Z68gFcq8KWCScgvvT6mnTE66swl
-	 /K3Z2Z0q/x7N4D9/Y85XMCLx2FuKIhfPmpXBz7IrdXR7Z+ulBaN06uahebsFyRLDYV
-	 i1dIkfnH5729w==
+	b=IZZMZIfjWV+tRo4wXNQmaTvDd92qWTWyd+7/qbLDsF4YZhofKo9o/ZSG021e7o5tJ
+	 TlipU5pTQYZCgrVogApUl96Qao6/11/eVRxYVsqVPJKV07kVdotuMdwq5EvurZcyc0
+	 4wccBTsE9JcH4VYFnQREeq/yzlf8K24xgvWyM2OeZ6evQCTc5yTeEzzaRohSWbcq0C
+	 DxQNO/O2wBmKObUrMmY2TdxgiSXus7wkoY8j64X6L0nU6rUFYkejsH6UVzqqeWH03a
+	 uI3zGjuG8Wm9LeNsQH92gDikShIdZVvfwkEgIMNhxuSPK/yI6I2ZGs1I+YriEyt3cj
+	 QJIiqD/LQlGOw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
+Cc: Derin Eryilmaz <derineryilmaz0@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	agross@kernel.org,
-	linux-arm-msm@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] soc: qcom: ubwc: Add Kalambo UBWC config
-Date: Mon, 21 Dec 2026 12:07:59 -0500
-Message-ID: <20261221171316.1184659-1164-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Enable mic-mute LED on HP OmniBook X 16-bg0xxx
+Date: Mon, 21 Dec 2026 12:08:00 -0500
+Message-ID: <20261221171316.1184659-1165-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,276 +71,315 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+From: Derin Eryilmaz <derineryilmaz0@gmail.com>
 
-[ Upstream commit 1337776a5388a0641c4ad12c30c8da7381971f37 ]
+[ Upstream commit 44a441dbb431a9a15f5ed4e6ed6f6269d66b59b4 ]
 
-Qualcomm Kalambo is a derivative of the Mahua SoC and shares the same
-Universal Bandwidth Compression (UBWC) configuration. Add the Kalambo
-compatible to the UBWC configuration table to enable support.
+The HP OmniBook X Laptop 16-bg0xxx has an ALC245 codec and reports PCI
+SSID 103c:8e60. That SSID is already listed for the HP OmniBook 7
+Laptop 16-bh0xxx. The current entry sets up the speaker mute LED
+through COEF 0x0b, but it does not configure the microphone mute LED.
+There is no micmute entry in /sys/class/leds and the LED never lights.
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Signed-off-by: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260909-b4-kalambo-crd-v7-5-f5685804478a@oss.qualcomm.com
-Signed-off-by: Bjorn Andersson <andersson@kernel.org>
+This fix makes the microphone LED work properly, confirmed on my device.
+The same SSID is shared with the 16-bh0xxx, which I do not have.
+
+Signed-off-by: Derin Eryilmaz <derineryilmaz0@gmail.com>
+Link: https://patch.msgid.link/20261210174324.153032-1-derineryilmaz0@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `1337776a5388` to the checked-out v7.3.6 tree.** The Kalambo
-reference board enables a display controller that this kernel
-recognizes, but its device-tree root has no match in the local UBWC
-table. The display probe propagates that lookup failure. One entry
-selects the same configuration already used for Mahua. I verified the
-lookup before and after the change, and the original commit applies
-cleanly with a three-way merge.
+The mic-mute LED on HP machines with PCI SSID `103c:8e60` stays dark on
+this 7.3.6 tree because the existing quirk only programs the speaker
+mute LED. The one-line switch to the already-present mic-mute fixup is a
+hardware quirk that belongs in this tree.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `soc: qcom: ubwc`, action `Add`. Register Kalambo in the
-Qualcomm Universal Bandwidth Compression configuration table. |
-| 1.2 Tags | `Reviewed-by: Konrad Dybcio
-<konrad.dybcio@oss.qualcomm.com>` and `Reviewed-by: Dmitry Baryshkov
-<dmitry.baryshkov@oss.qualcomm.com>`. `Signed-off-by: Gopikrishna
-Garmidi <gopikrishna.garmidi@oss.qualcomm.com>` and `Signed-off-by:
-Bjorn Andersson <andersson@kernel.org>`. The sole `Link` points to the
-[v7 submission](https://patch.msgid.link/20260909-b4-kalambo-
-crd-v7-5-f5685804478a@oss.qualcomm.com). No other trailers appear. |
-| 1.3 Body | The author identifies Kalambo as a Mahua derivative with
-the same UBWC configuration. The message gives no affected release,
-crash trace, reproducer, or observed user symptom. |
-| 1.4 Hidden fix | The stated purpose is hardware enablement. The
-concrete consequence of the missing ID is visible in the local code: a
-consumer requesting the configuration can fail initialization. |
+**Step 1.1.** Record: [ALSA hda/realtek] [Enable] [mic-mute LED on HP
+OmniBook X 16-bg0xxx (SSID 103c:8e60)].
 
-### Phase 2 — Diff
+**Step 1.2.** Tags on upstream
+`44a441dbb431a9a15f5ed4e6ed6f6269d66b59b4`:
+- Signed-off-by: Derin Eryilmaz <derineryilmaz0@gmail.com>
+- Link: https://patch.msgid.link/20261210174324.153032-1-
+  derineryilmaz0@gmail.com
+- Signed-off-by: Takashi Iwai <tiwai@suse.de> (ALSA maintainer, who
+  applied it)
+- No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Acked-by:, or Cc:
+  stable. Absence of those tags is expected for this review.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `drivers/soc/qcom/ubwc_config.c`, **+1/−0**. The only
-hunk changes the `qcom_ubwc_configs[]` initializer. It modifies no
-function. |
-| 2.2 Before and after | The submitted board advertises `qcom,kalambo-
-crd` and `qcom,kalambo`. Both miss the original table. The added SoC ID
-matches `glymur_data`, the exact object used by `qcom,mahua`. |
-| 2.3 Mechanism | This is a missing Open Firmware device ID on the
-normal initialization path. Once SMEM is available, an unmatched machine
-causes `qcom_ubwc_config_get_data()` to return `ERR_PTR(-EINVAL)`. |
-| 2.4 Quality | The change reuses the existing profile without copying
-hardware settings. I checked all 60 previous compatible-to-profile
-mappings against the patched table. Each retained its original value.
-[Local UBWC table and lookup](/home/sasha/linux-
-cve/drivers/soc/qcom/ubwc_config.c:108) |
+**Step 1.3.** Record: The OmniBook X 16-bg0xxx (ALC245, PCI SSID
+`103c:8e60`) shares the quirk already listed for the OmniBook 7
+16-bh0xxx. That entry programs the speaker mute LED through coefficient
+`0x0b` and does not create a mic-mute LED. Symptom: no `micmute` entry
+under `/sys/class/leds`, and the LED never lights. The author confirmed
+the LED works after the change on their machine, and noted they do not
+have the 16-bh0xxx that shares the SSID. No kernel version range is
+stated.
 
-### Phase 3 — Git history
+**Step 1.4.** Record: This is an explicit hardware-quirk fix, not a
+cleanup disguised as one.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `1924272b9ce1` introduced the provider. `9b21c3bd2480`
-introduced `glymur_data` for v6.19, and `85adc680c60b` added the Mahua
-mapping for v7.1. Both prerequisites are ancestors of local `HEAD`. The
-evidence identifies a previously unsupported ID rather than a commit
-that broke Kalambo support. |
-| 3.2 `Fixes` target | No `Fixes` trailer appears. There is no nominated
-culprit to trace. |
-| 3.3 File history | Local history includes table deduplication, other
-SoC IDs, and `1b445022d1d0`, which reads the highest bank bit from SMEM.
-Upstream also has nearby Hawi and Maili entries. Those entries account
-for the textual patch conflict. |
-| 3.4 Author | Gopikrishna Garmidi also authored the local Mahua UBWC
-entry and a Qualcomm SMEM fix. Local `MAINTAINERS` lists Bjorn Andersson
-and reviewer Konrad Dybcio for ARM/Qualcomm. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:3432) |
-| 3.5 Dependencies | The C change needs only the table and
-`glymur_data`. Both exist locally. A board must supply the Kalambo
-compatible at boot to use the entry. |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing lists
+**Step 2.1.** Record: `sound/hda/codecs/realtek/alc269.c`, one line in
+`alc269_fixup_tbl[]`. Scope: single-file quirk substitution.
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` matched the commit by patch ID
-to **v7 5/5**. It found v1 through v7. Konrad Dybcio and Dmitry
-Baryshkov reviewed the same one-line mapping in v1. I found no objection
-or stable nomination concerning that mapping in the retrieved
-discussion. [Original review
-thread](https://lore.kernel.org/all/20260718-b4-kalambo-
-crd-v1-5-a1069b5a2757@oss.qualcomm.com/) |
-| 4.2 Recipients | `b4 dig -w` confirmed both Qualcomm maintainers and
-the `linux-arm-msm`, `devicetree`, and `linux-kernel` lists were
-included. The two `Reviewed-by` replies independently establish who
-reviewed the change. |
-| 4.3 Bug report | The message links to the submission. A targeted
-archive search found no separate Kalambo UBWC failure report. An
-affected-user count and an on-device test result remain unverified. |
-| 4.4 Series | The other patches covered the binding, SoC DTS, board
-DTS, and QSEECOM. Review raised a bandwidth-monitor question on the SoC
-DTS. The later two-patch revision retained only the device trees and
-omitted UBWC. The author clarified that its v9 label meant v8. [v7 cover
-letter](https://lists.openwall.net/linux-kernel/2026/09/09/591) · [Later
-series](https://lists.openwall.net/linux-kernel/2026/10/16/1313) ·
-[Author’s correction](https://lists.openwall.net/linux-
-kernel/2026/10/16/1377) |
-| 4.5 Stable discussion | Two targeted stable-list searches returned no
-results. I found no stable-specific technical objection or nomination. |
+**Step 2.2.** Record: Before, SSID `103c:8e60` selects
+`ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED`. After, it selects
+`ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED`. The path is codec probe
+on that PCI ID.
 
-### Phase 5 — Code semantics
+**Step 2.3.** Record: Hardware quirk. In this tree both fixups chain to
+`ALC287_FIXUP_CS35L41_I2C_2` (`cs35l41_fixup_i2c_two()`, which only
+binds the two CS35L41 amps). The new function
+`alc245_fixup_cs35l41_mute_micmute()` calls
+`alc245_fixup_hp_mute_led_coefbit()` (same COEF `0x0b` speaker mute LED
+as before) and then `alc245_fixup_hp_gpio_led()`, which sets mic-mute
+polarity and registers a GPIO `0x04` mic-mute LED through
+`alc_fixup_hp_gpio_led(codec, action, 0, 0x04)`. Speaker mute behavior
+is kept; the mic-mute classdev is added. `cs35l41_fixup_i2c_two()` does
+not touch GPIO.
 
-| Step | Record: |
-|---|---|
-| 5.1 Changed functions | None. The direct reader of the modified table
-is `qcom_ubwc_config_get_data()`. |
-| 5.2 Callers | The five local consumers are `msm_mdss_init()`,
-`dpu_kms_hw_init()`, `a5xx_gpu_init()`, `a6xx_gpu_init()`, and
-`iris_probe()`. Each checks the returned error during probe or hardware
-initialization. |
-| 5.3 Callees | The getter takes `cfg_mutex`, checks its cache and SMEM
-availability, then calls `of_machine_get_match_data()`. That helper
-matches the **root** DT node. After a successful match, the existing
-SMEM logic can override the profile’s highest bank bit. [OF root
-matching](/home/sasha/linux-cve/drivers/of/base.c:483) · [UBWC
-getter](/home/sasha/linux-cve/drivers/soc/qcom/ubwc_config.c:180) |
-| 5.4 Reachability | For the reference board, the verified path is
-`mdss_probe()` → `msm_mdss_init()` → UBWC lookup. The board DT enables
-`qcom,glymur-mdss`, which the local driver recognizes. A lookup error
-returns from probe before `of_platform_populate()` creates the display
-children. This is a device-probe trigger with no direct userspace call
-required. [Display probe](/home/sasha/linux-
-cve/drivers/gpu/drm/msm/msm_mdss.c:469) |
-| 5.5 Similar patterns | The local Glymur and Mahua IDs already point to
-`glymur_data`. The candidate follows that exact pattern. [Existing
-mappings](/home/sasha/linux-cve/drivers/soc/qcom/ubwc_config.c:114) |
+**Step 2.4.** Record: The change is one identifier, and the destination
+fixup is already used in this file for HP Envy 16 (`103c:8be5`).
+Regression surface is the shared SSID: GPIO bit `0x04` becomes an output
+and toggles with mic mute on the untested 16-bh0xxx as well. That is the
+usual HP ALC245 mic-mute wiring, and the speaker-mute path is unchanged.
+No new API, no locking, no cross-subsystem edit. After the switch,
+`ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED` has no remaining quirk user in
+this file; leaving that table entry in place is harmless.
 
-### Phase 6 — Applicability to the checkout
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 6.1 Local state | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138`. The provider, profile, and display driver exist. The
-checkout lacks the Kalambo ID and board DTS. Arm64 accepts a DTB
-supplied at boot, so a separately supplied board DT can exercise the
-local driver. [Arm64 boot protocol](/home/sasha/linux-
-cve/Documentation/arch/arm64/booting.rst:165) |
-| 6.2 Apply test | Plain `git apply --check` failed on the surrounding
-Hawi and Maili context. **`git apply --3way --index` succeeded** against
-the exact local file in an isolated repository. The result differed from
-`HEAD` by precisely the requested line. The v1 submission also passed
-plain `git apply --check`. |
-| 6.3 Equivalent fix | The local table contains neither compatible
-advertised by the board. A path-limited history search found no
-alternative Kalambo mapping, and the before-patch lookup confirmed the
-miss. |
+**Step 3.1.** Record: `git blame` on the quirk line names the candidate
+change itself. The buggy assignment was introduced by `73ff3916d803f`
+(Zhang Heng, 2026-03-27, “change quirk for HP OmniBook 7 Laptop
+16-bh0xxx”), which replaced `ALC287_FIXUP_CS35L41_I2C_2` with
+`ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED` so the speaker mute LED would work
+(bugzilla 221214). That commit is an ancestor of tag `v7.3.6`. The SSID
+itself first appeared in `29951021367f3` (Stefan Binding, 2025-03-22) as
+an “HP Trekker” CS35L41 entry, also an ancestor of `v7.3.6`.
 
-### Phase 7 — Subsystem
+**Step 3.2.** Record: No Fixes: tag. The incomplete LED setup comes from
+`73ff3916d803f`, which is in this tree. `git log -S '0x8e60'` on this
+file shows only that change and this mic-mute change afterward. No
+intermediate fix for the mic LED.
 
-| Step | Record: |
-|---|---|
-| 7.1 Scope | **PERIPHERAL**, Qualcomm SoC configuration. The provider
-serves multiple multimedia drivers, but the new match is specific to
-machines advertising `qcom,kalambo`. |
-| 7.2 Activity | The last 20 local `drivers/soc/qcom/` commits show
-active maintenance, including November SMEM and probe fixes. The UBWC
-file history also shows comparable single-SoC additions. |
+**Step 3.3.** Record: `ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED` and
+`alc245_fixup_cs35l41_mute_micmute()` were added by `40ce3ee67f232`
+(2026-11-23, HP ENVY 16 `103c:8be5`). That commit is an ancestor of
+`v7.3.6`, so the fixup this patch points at is already in the 7.3.6
+baseline. Standalone; not a numbered series.
 
-### Phase 8 — Impact and risk
+**Step 3.4.** Record: Derin Eryilmaz has this one change under
+`sound/hda`. Takashi Iwai applied it. Zhang Heng wrote the earlier mute-
+only quirk for the same SSID.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Kalambo systems using a matching DTB, a configured
-UBWC provider, and a consumer such as MSM display. |
-| 8.2 Trigger | With SMEM available, the first configuration lookup
-during display probe deterministically misses on the submitted board DT.
-The root compatible comes from the boot DTB. I found no unprivileged
-operation that selects it. |
-| 8.3 Severity | **MEDIUM** functional impact: the missing configuration
-can prevent display-subsystem probe. The error propagation is verified
-in source. An observed display outage on physical hardware is
-unverified. |
-| 8.4 Trade-off | The benefit is concrete for systems supplying the
-board DTB and limited for users of only the DTBs shipped in v7.3.6.
-Regression risk is very low: one new match selects a reviewed, existing
-profile. |
+**Step 3.5.** Record: No prerequisite commit beyond symbols already in
+`v7.3.6`. Upstream `44a441dbb431` is not an ancestor of `v7.3.6`
+(`merge-base --is-ancestor` exit 1). The `v7.3.6` line is still
+`ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED`.
 
-### Phase 9 — Stable decision
+## Phase 4: Mailing list
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** existing provider and profile, a verified
-board match and display-probe path, two reviews, and a successful three-
-way application. **Against:** the checkout does not ship the board DTB.
-**Unresolved:** physical-board operation and deployed-user count. |
-| 9.2 Stable criteria | **1. Correct and tested — PASS** for the table
-change: two reviews and a before/after lookup test using the published
-board compatibles. **2. Real functional issue — PASS**: those
-compatibles miss and the display probe propagates the error. **3.
-Serious failure — FAIL**: the evidence establishes probe failure, with
-no crash, corruption, or security impact shown. **4. Small and contained
-— PASS**: one line in one table. **5. No new feature or API beyond the
-ID — PASS**. **6. Applies locally — PASS** by verified three-way
-application. |
-| 9.3 Exception | **Device ID addition to an existing driver.** The
-checked-out stable rules expressly allow a device ID addition
-independently of the serious-bug criterion. [Stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:15) |
-| 9.4 Decision | Include the one-line OF match in v7.3.6. It removes a
-verified obstacle to display probe for the published Kalambo DTB and
-requires no additional driver backport. |
+**Step 4.1.** Record: `b4 dig -c 44a441dbb431` found https://patch.msgid
+.link/20261210174324.153032-1-derineryilmaz0@gmail.com. `b4 dig -a`
+lists v2 as the matched series. Lore search also shows v1
+(`20261209162558.858772-1-derineryilmaz0@gmail.com`, subject without
+“16-bg0xxx”). Takashi’s v1 reply (`87qzfp8q5k.wl-tiwai@suse.de`) says
+only that the mailer broke the diff and asks for a resend. The diff text
+is the same one-line quirk swap. v2 was applied (`87wlph6lvu.wl-
+tiwai@suse.de`: “Applied now. Thanks.”). No NAK and no technical
+objection. An automated review note asked whether the now-unused
+`ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED` entry should be deleted; the
+applied patch leaves it.
 
-### Verification
+**Step 4.2.** Record: To Takashi Iwai; Cc Jaroslav Kysela, linux-sound,
+linux-kernel. The subsystem maintainer applied it.
 
-- **Phase 1:** Located the exact subject on `origin/master`, read the
-  full message and trailers, and checked the candidate’s blob IDs
-  against the supplied diff.
-- **Phase 2:** `git show --numstat --patch` confirmed one insertion.
-  Reading the surrounding initializer and getter established the
-  selected profile and missing-match error.
-- **Phase 3:** Ran range-limited blame, file and author logs, path-
-  limited subject searches, commit inspection, and `merge-base --is-
-  ancestor` checks against release tags and `HEAD`. Read the local
-  maintainer entry.
-- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the v1 review
-  replies, v7 mailbox, and follow-up cover letter. Direct web access to
-  lore failed. The archive’s mailbox interface worked and returned
-  explicit empty results for the stable and failure-report queries.
-- **Phase 5:** Searched local caller references, read all five error
-  paths, and traced OF root matching and MDSS probe through child
-  population. Read the provider Kconfig and consumer selections.
-- **Phase 6:** Verified the tag and Makefile version, local file
-  contents, DT inventory, relevant history, and both patch-application
-  methods. A temporary before/after table check changed the board result
-  from no match to `glymur_data` and preserved all 60 existing mappings.
-- **Phase 7:** Inspected the last 20 subsystem commits and the UBWC
-  file’s recent history.
-- **Phase 8:** Applied the published v7 board-source changes to
-  temporary copies of local DTS files and compiled the DTB. The compiler
-  emitted duplicate-unit-address warnings. Reading back the blob
-  confirmed both Kalambo root compatibles and an enabled `qcom,glymur-
-  mdss` node. **Unverified:** a physical-board boot and display output.
-- **Phase 9:** Checked the decision against the local stable rules,
-  including the explicit device-ID exception.
+**Step 4.3.** Record: No separate bug tracker link. The report is the
+author’s device: missing sysfs LED, LED never lights, confirmed fixed on
+that laptop. The earlier speaker-mute bug for the shared SSID is
+bugzilla 221214, fixed by `73ff3916d803f` (that commit carried `Cc:
+stable` and `Tested-by: Artem S. Tashkinov`).
+
+**Step 4.4.** Record: v1 and v2 are the same functional change. No
+companion patches.
+
+**Step 4.5.** Record: A lore.kernel.org/stable search for this subject
+finds no thread. No stable nomination and no recorded rejection.
+
+## Phase 5: Code semantics
+
+**Step 5.1.** Record: No function body is edited. The changed data is
+`alc269_fixup_tbl[]`. The selected callback becomes
+`alc245_fixup_cs35l41_mute_micmute()`.
+
+**Step 5.2.** Record: `alc269_fixup_tbl` is passed to
+`snd_hda_pick_fixup()` from the ALC269 codec probe path in `alc269.c`
+(around the call at line 9733). That runs when the HDA codec is probed,
+which is every boot of a machine with this PCI SSID. It is not a syscall
+hot path.
+
+**Step 5.3.** Record: `alc245_fixup_cs35l41_mute_micmute()` calls
+`alc245_fixup_hp_mute_led_coefbit()` and `alc245_fixup_hp_gpio_led()`.
+The fixup entry chains to `cs35l41_fixup_i2c_two()` →
+`comp_generic_fixup()` for the amps. GPIO setup goes through
+`alc_fixup_hp_gpio_led()` → `alc_setup_gpio()` and
+`snd_hda_gen_add_micmute_led_cdev()`.
+
+**Step 5.4.** Record: Reachable on boot for PCI `103c:8e60`. Users of
+the OmniBook X 16-bg0xxx (and the 16-bh0xxx that shares the ID) hit it.
+An unprivileged user does not trigger it separately from plugging in or
+booting that hardware.
+
+**Step 5.5.** Record: The same
+`ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED` entry is already bound to
+HP Envy 16 `103c:8be5` in `v7.3.6`. No second copy of the `8e60` bug
+remains in this file.
+
+## Phase 6: This tree
+
+Local tree: `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`.
+Makefile is `VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. Tag
+`v7.3.6` is “Linux 7.3.6” (2026-11-23).
+
+**Step 6.1.** Record: The bug is in this tree. At
+`v7.3.6:sound/hda/codecs/realtek/alc269.c:7901` the quirk is still
+`ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED`.
+`alc245_fixup_cs35l41_mute_micmute()` in that tag is the same two-call
+function as HEAD. The mute-only behavior has been in the 7.3 baseline
+since `73ff3916d803f`.
+
+**Step 6.2.** Record: Minor context fuzz against the upstream diff. In
+`v7.3.6` the neighbors are “HP Agusta” for `8e3b` and there is no
+`HDA_CODEC_QUIRK(0x103c, 0x84ee)` immediately above `8e60`. The replaced
+line is byte-for-byte the old side of the patch, and the new fixup name
+exists, so the backport is a one-line substitution.
+
+**Step 6.3.** Record: `git log --grep=8e60 --
+sound/hda/codecs/realtek/alc269.c` shows only `73ff3916d803f` and this
+mic-mute change. No other fix for the missing mic LED is in the 7.3.6
+baseline.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: Sound subsystem, Realtek HDA codec quirks.
+Criticality: PERIPHERAL (one PCI subsystem ID), but it is a user-visible
+hardware defect on shipping HP laptops.
+
+**Step 7.2.** Record: `alc269.c` is actively receiving quirk updates
+(many 2026 HP/ASUS/Lenovo LED and model quirks on this file). The quirk
+mechanism itself is long-standing.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: Driver-specific. Machines whose HDA codec reports
+PCI SSID `103c:8e60`: HP OmniBook X 16-bg0xxx and HP OmniBook 7
+16-bh0xxx.
+
+**Step 8.2.** Record: Every boot/probe of that SSID. Common for owners
+of these laptops, absent for everyone else. Not an unprivileged-user
+security trigger.
+
+**Step 8.3.** Record: Failure mode is a dead microphone mute LED and no
+LED class device. Severity MEDIUM: real, confirmed, user-visible
+hardware bug. It does not oops, corrupt data, or hang.
+`Documentation/process/stable-kernel-rules.rst` in this tree lists a
+hardware quirk as a problem stable accepts.
+
+**Step 8.4.** Record: Benefit is high for owners of this SSID (the LED
+starts working; speaker mute LED programming stays). Risk is low: one
+line, existing fixup, speaker-mute path preserved. Residual risk is GPIO
+`0x04` on the untested 16-bh0xxx that shares the SSID; the maintainer
+applied the patch with that caveat in the message.
+
+## Phase 9: Synthesis
+
+**Step 9.1.** For: confirmed missing mic-mute LED; one-line switch to a
+fixup already in `v7.3.6`; speaker mute COEF setup and CS35L41 amp chain
+preserved; same pattern already used for another HP machine in this
+file; ALSA maintainer applied v2; the bug-introducing quirk is in this
+tree and was itself a stable-tagged LED fix. Against: shared SSID was
+not retested on the 16-bh0xxx; the defect is an LED, not a crash; the
+old fixup enum becomes unused. Unresolved: no stable-list thread; no
+second-machine test of GPIO `0x04`.
+
+**Step 9.2.** Stable rules:
+1. Obviously correct and tested? PASS. Author verified the LED on the
+   OmniBook X; the new callback is a superset of the old one; Takashi
+   Iwai applied it.
+2. Fixes a real bug that affects users? PASS. Mic-mute LED never lights
+   on this SSID.
+3. Important issue? PASS as a hardware quirk (the category named in this
+   tree’s stable rules). Severity of the symptom itself is MEDIUM.
+4. Small and contained? PASS. One line, one table entry.
+5. No new features or APIs? PASS. Reuses an existing fixup id.
+6. Can apply to the local tree? PASS. The old line and the new fixup
+   both exist in `v7.3.6`; only surrounding context differs from the
+   upstream diff.
+
+**Step 9.3.** Record: Audio codec hardware quirk for an existing driver.
+That is an accepted stable exception.
+
+**Step 9.4.** The 7.3.6 baseline has the incomplete quirk, the
+replacement fixup, and the same amp chain. Backporting turns on the mic-
+mute LED without changing speaker mute or amplifier setup.
+
+Verification:
+- [Phase 1] Parsed upstream `44a441dbb431`: author Derin Eryilmaz,
+  applier Takashi Iwai, Link to the v2 msgid; no Fixes/Reported-by/Cc
+  stable.
+- [Phase 2] Diff is one `SND_PCI_QUIRK` line for `103c:8e60`. Read
+  `alc245_fixup_cs35l41_mute_micmute()` (calls coef mute then GPIO mic-
+  mute), both fixup table entries (same `chain_id`
+  `ALC287_FIXUP_CS35L41_I2C_2`), `alc245_fixup_hp_gpio_led()` (mask `0`,
+  micmute `0x04`), and `cs35l41_fixup_i2c_two()` (amp bind only).
+- [Phase 3] `73ff3916d803f` introduced `MUTE_LED` for this SSID and is
+  an ancestor of `v7.3.6`. `40ce3ee67f232` added `MUTE_MICMUTE_LED` and
+  is an ancestor of `v7.3.6`. `29951021367f3` added the SSID and is an
+  ancestor of `v7.3.6`.
+- [Phase 3] `git merge-base --is-ancestor 44a441dbb431 HEAD` exit 1.
+  `v7.3.6` still has `ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED` at line 7901.
+- [Phase 4] `b4 dig -c 44a441dbb431` → v2 lore thread. `b4 dig -a` shows
+  v2. `b4 dig -w`: Iwai, Kysela, linux-sound, linux-kernel. Mbox:
+  Takashi applied v2; v1 reply was a mailer reject only.
+- [Phase 4] Stable search for the subject: no matching thread. WebFetch
+  to lore returned 403; curl and `b4` were used instead.
+- [Phase 5] `snd_hda_pick_fixup(codec, alc269_fixup_models,
+  alc269_fixup_tbl, alc269_fixups)` in the ALC269 probe function.
+- [Phase 6] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`; Makefile
+  7.3.6. `v7.3.6` function body matches HEAD. Neighboring quirk lines
+  differ from the upstream diff context.
+- [Phase 8] Failure mode from the commit message and the code: missing
+  mic-mute LED classdev, LED stays off. Severity MEDIUM, category
+  hardware quirk.
+- UNVERIFIED: Behavior of GPIO `0x04` on the 16-bh0xxx was not tested by
+  the author and cannot be checked from this tree.
 
 **YES**
 
- drivers/soc/qcom/ubwc_config.c | 1 +
- 1 file changed, 1 insertion(+)
+ sound/hda/codecs/realtek/alc269.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/soc/qcom/ubwc_config.c b/drivers/soc/qcom/ubwc_config.c
-index 0090ce2d4a7f4..9444cfc8f6611 100644
---- a/drivers/soc/qcom/ubwc_config.c
-+++ b/drivers/soc/qcom/ubwc_config.c
-@@ -113,6 +113,7 @@ static const struct of_device_id qcom_ubwc_configs[] __maybe_unused = {
- 	{ .compatible = "qcom,eliza", .data = &ubwc_5_0_hbb15 },
- 	{ .compatible = "qcom,glymur", .data = &glymur_data},
- 	{ .compatible = "qcom,kaanapali", .data = &ubwc_6_0_hbb16 },
-+	{ .compatible = "qcom,kalambo", .data = &glymur_data },
- 	{ .compatible = "qcom,mahua", .data = &glymur_data },
- 	{ .compatible = "qcom,milos", .data = &milos_data },
- 	{ .compatible = "qcom,msm8226", .data = &no_ubwc_data },
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 9f42aa1361071..3c691304bc9fe 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -8119,7 +8119,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x103c, 0x8e3b, "HP OmniBook 7", ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8e43, "HP Laptop 15-fd2xxx", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_GPIO),
+ 	HDA_CODEC_QUIRK(0x103c, 0x84ee, "HP Pavilion AiO 24", ALC225_FIXUP_HP_AIO_SPK),
+-	SND_PCI_QUIRK(0x103c, 0x8e60, "HP OmniBook 7 Laptop 16-bh0xxx", ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED),
++	SND_PCI_QUIRK(0x103c, 0x8e60, "HP OmniBook 7 Laptop 16-bh0xxx", ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8e61, "HP Trekker ", ALC287_FIXUP_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x103c, 0x8e62, "HP Trekker ", ALC287_FIXUP_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x103c, 0x8e75, "HP Trekker G7JC", ALC287_FIXUP_CS35L41_I2C_2),
 -- 
 2.53.0
 
