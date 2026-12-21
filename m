@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869420;
-	b=mH9jV9WUn77ZTt4l0gZllg+Deyid01gPH12ALi0lVCBEv1kV5s3x3DHRPl/gGWkDmtoi
-	 ZQqhxQ4F+J5g2QtwPQ8G9Ci2ohpMBJzNWsZbuqoiLRSe5BacRwT0H+dEbH4xzoZaobzUD
-	 GxX6BSIQOegedCXQDvcCjlMvrfEuI3T9UoKduQYrIu8oYHXLb7xXbENzmMgM1FzSyGwt1
-	 3IibpdfjeLDYX43EiWrzUEL7lFSIDC4235mJzJhsiYHQnJIOMoo4bI7g1mMnFBRyHfvqR
-	 KTZOJWf2/d8oK4KzWTAK4bbpARmfZrgFV+aojr+UDnggbXGUaTAfigoc9INk3t5lv2Q==
+	t=1797869422;
+	b=LNADTvMeiec0inoRlq2m9kTkpZDIe2jdj1M1P3cI5NopCr8RDZaho9CDwvYkZORnC5uw
+	 XOCp1AX6m2+qSHZU1UnmsqOJZnJLOd4nhTetwk1lg8RFv0jRp7EzChwxp9Wy8csJ3jtgk
+	 fx5RupKWTi022GkHlpQe9DDhW9w7JPUlHZOuq6izEp8BGRtyKQfFynQWzsNdMvdCX4RIV
+	 Af+zVeA0d/oQXHPI9hd0gBh6Muz9E2HRopIbsrGNLTx14udHOzim6p5vu00EmmHf2Avqj
+	 Z8CoWCR7/Zm/A5DPv8dLS/znswJvHKGIecLQ5VB6stq6sqjXcd/W+au0YLoimrnf0uA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869420;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869422;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=6X2rEfWNRCZgniuFfSD9QKHa7EqBQmdtc33ic+7wgTQ=;
-	b=3l+k+wY2EQNN7K1dr/Q6dAW97mpdJALTXclXW30+kwwjo9GP+ouua0lzGekAF1zMXdXT
-	 LgwNBTP3yUgfC4mhSQYMRpozZzK50PbKP4V1wgHQCae06ddMngFDo3/c1FEXmFutaC7bY
-	 dTOHeDSdgBKjEMVKSD776c0vfeX/tPWN4CKY882yxIixe6gbN+XIWZ/0GiEPA789Gf025
-	 vk++mIMjWFB2ct1Us581LJUBRWAqpjTbAE9bsY4x3FZabtKfrRTUZOloCsV/5fOqf2kDo
-	 HSQXc9zmZFZGlu8zCLdrKCnSEYr3Ij8JoMKmejNl5qltRmuP6pFvKsMhuf0pf07a/pg==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=oq6CVctZ4ifkk/KnQu1cpCpWjxMYXkYucRvCxFm2j44=;
+	b=2qhdyYnNZUVI5dnZwDchDDQf61f+s2CLkN9/Q/e/RdrlwlvCaMoOsLAbv2i/VxozMX9v
+	 IK4LIMT8vfsZtWPxt+21LXgo+Q3NLJ+pHvwT69AlR298WnME8UU0z736QrXvi8MAHZpJR
+	 g2Q71axmq4zS0ZmblSUTtSAfxl2NVwcwtyVLiOJmEHHtjvWrapUnW2qkmlvT+0lIi3OTd
+	 cok2jkCRHGeY9XawmXFy2puw24zuWa6PN8tu2oIWzrXqSGSGQXVa15lhEO4iJFNLYLfFZ
+	 OTqGu5xqQrAPDXrjrPMdBqQeTpONZ7plNpefyymcNFf5SySX4WZiLDoQg/1GPcvSFOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dhU9UOqt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vvNIyKZK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76102606A31A;
-	Mon, 21 Dec 2026 16:10:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C58F7606A31A;
+	Mon, 21 Dec 2026 16:10:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dhU9UOqt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A938D1F000DA;
-	Mon, 21 Dec 2026 16:10:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vvNIyKZK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 321E51F000D9;
+	Mon, 21 Dec 2026 16:10:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869420;
-	bh=6X2rEfWNRCZgniuFfSD9QKHa7EqBQmdtc33ic+7wgTQ=;
+	s=korg; t=1797869422;
+	bh=oq6CVctZ4ifkk/KnQu1cpCpWjxMYXkYucRvCxFm2j44=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dhU9UOqt+2rMGUiL61PfcI4pjneGXkitNzrgbcmMndhiqvqE8FSfy3qEOMMf0iZOs
-	 AWL45RDRDoOlP/POa4XQ1aM3695y1fmvXGIfkIJDEoZozYDzIGOSpRudX+vRrBlY8o
-	 277vJo4eia34CL7TUGwMFJTn1wqxE89ASukIJ954=
+	b=vvNIyKZKLJD6Yu95sqdCQ1S3g01HfwwINkVEsT3DBhc1TonSgTM5jpXhxSLnrfNBe
+	 lBKNbXaAGO0yRAQUSl9imiVefzDOQldkagzIer5jg9gISz14uk8OBNv0kD4tfB0MD/
+	 XZ1qwrviwlVhhr4DVhURZBgxAU+LiNYwT9IXopfY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eric Dumazet <edumazet@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Pedro Falcato <pfalcato@suse.de>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Bjoern Doebel <doebel@amazon.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 005/336] net: get rid of net/core/request_sock.c
-Date: Mon, 21 Dec 2026 16:49:06 +0100
-Message-ID: <20261221155103.439283966@linuxfoundation.org>
+Subject: [PATCH 6.18 006/336] net: skbuff: limit folio refcount when rearranging skb frags
+Date: Mon, 21 Dec 2026 16:49:07 +0100
+Message-ID: <20261221155103.462032051@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -64,67 +64,171 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Eric Dumazet <edumazet@google.com>
+From: David Hildenbrand (Arm) <david@kernel.org>
 
-commit 7d2064eb731716f34677fb2627a4a1b5cd1f14ce upstream.
+commit c4c0e59c6b75b620af0bbfd09417c4b314cf658f upstream.
 
-After DCCP removal, this file was not needed any more.
+Various networking features take additional references to frag pages
+that are still referenced elsewhere when rearranging skb frags, for
+example software GSO segmentation, TCP receive coalescing of clones, SACK
+shifting and MTU probing. This is an effective way for multiplying folio
+references held by an skb, allowing for exceeding folio refcount limits.
 
-Signed-off-by: Eric Dumazet <edumazet@google.com>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20260204055147.1682705-4-edumazet@google.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+This is not specific to large pagecache folios, but with them it is a
+lot easier to reach the refcount limit, as page table mappings can cheaply
+create many references.
+
+Let's use skb_frag_try_ref() and skb_frags_try_ref() in skb_segment(),
+skb_try_coalesce(), skb_shift() and tcp_clone_payload(). All of these can
+already fail, and their callers handle that.
+
+skb_split() can still add one reference when splitting a frag. But each
+split also allocates a new skb that is charged to the socket, reaching
+the refcount limit that way would require a lot of socket memory, and the
+references go away once the data was acked, so it's not that relevant in
+practice. Making skb_split() fail is more involved, so let's leave it alone
+for now.
+
+Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
+Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
+Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
+Cc: stable@vger.kernel.org
+Acked-by: Pedro Falcato <pfalcato@suse.de>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Link: https://patch.msgid.link/20261126-skb_refcount_overflow-v2-2-a6f600a5634a@kernel.org
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+[ Backport to 6.18: adjusted to this older code base. In skb_shift(), the
+  reference is taken before the frag is copied to the target (upstream
+  takes it after), so the check sits before the copy. In skb_try_coalesce(),
+  frags backed by page_pool are still reference-counted through a separate
+  helper here, so the new limit check only covers regular pages and the
+  page_pool path is left as is — the same approach the already-queued
+  patches of this series take. ]
+Signed-off-by: Bjoern Doebel <doebel@amazon.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/Makefile       |  2 +-
- net/core/request_sock.c | 18 ------------------
- 2 files changed, 1 insertion(+), 19 deletions(-)
- delete mode 100644 net/core/request_sock.c
+ net/core/skbuff.c     | 42 ++++++++++++++++++++++++++++++------------
+ net/ipv4/tcp_output.c |  8 +++++---
+ 2 files changed, 35 insertions(+), 15 deletions(-)
 
-diff --git a/net/core/Makefile b/net/core/Makefile
-index 9ef2099c54263..ea1d8f1bdb986 100644
---- a/net/core/Makefile
-+++ b/net/core/Makefile
-@@ -3,7 +3,7 @@
- # Makefile for the Linux networking core.
- #
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index 9dc80646633fc..5b6bf6eee6468 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -4259,7 +4259,8 @@ static int skb_prepare_for_shift(struct sk_buff *skb)
+  * the length of the skb, from skb to tgt. Returns number bytes shifted.
+  * It's up to caller to free skb if everything was shifted.
+  *
+- * If @tgt runs out of frags, the whole operation is aborted.
++ * If @tgt runs out of frags, or we cannot take an additional frag reference,
++ * the whole operation is aborted.
+  *
+  * Skb cannot include anything else but paged data while tgt is allowed
+  * to have non-paged data as well.
+@@ -4338,7 +4339,9 @@ int skb_shift(struct sk_buff *tgt, struct sk_buff *skb, int shiftlen)
+ 			to++;
  
--obj-y := sock.o request_sock.o skbuff.o datagram.o stream.o scm.o \
-+obj-y := sock.o skbuff.o datagram.o stream.o scm.o \
- 	 gen_stats.o gen_estimator.o net_namespace.o secure_seq.o \
- 	 flow_dissector.o
+ 		} else {
+-			__skb_frag_ref(fragfrom);
++			/* Nothing has been committed yet. */
++			if (!skb_frag_try_ref(skb, from))
++				return 0;
+ 			skb_frag_page_copy(fragto, fragfrom);
+ 			skb_frag_off_copy(fragto, fragfrom);
+ 			skb_frag_size_set(fragto, todo);
+@@ -5046,7 +5049,10 @@ struct sk_buff *skb_segment(struct sk_buff *head_skb,
+ 			}
  
-diff --git a/net/core/request_sock.c b/net/core/request_sock.c
-deleted file mode 100644
-index e6c451e549ce4..0000000000000
---- a/net/core/request_sock.c
-+++ /dev/null
-@@ -1,18 +0,0 @@
--// SPDX-License-Identifier: GPL-2.0-or-later
--/*
-- * NET		Generic infrastructure for Network protocols.
-- *
-- * Authors:	Arnaldo Carvalho de Melo <acme@conectiva.com.br>
-- *
-- * 		From code originally in include/net/tcp.h
-- */
+ 			*nskb_frag = (i < 0) ? skb_head_frag_to_page_desc(frag_skb) : *frag;
+-			__skb_frag_ref(nskb_frag);
++			if (!skb_frag_try_ref(nskb, skb_shinfo(nskb)->nr_frags)) {
++				err = -ENOMEM;
++				goto err;
++			}
+ 			size = skb_frag_size(nskb_frag);
+ 
+ 			if (pos < offset) {
+@@ -6182,6 +6188,7 @@ bool skb_try_coalesce(struct sk_buff *to, struct sk_buff *from,
+ {
+ 	struct skb_shared_info *to_shinfo, *from_shinfo;
+ 	int i, delta, len = from->len;
++	bool cloned;
+ 
+ 	*fragstolen = false;
+ 
+@@ -6243,6 +6250,25 @@ bool skb_try_coalesce(struct sk_buff *to, struct sk_buff *from,
+ 
+ 	WARN_ON_ONCE(delta < len);
+ 
++	/*
++	 * A clone keeps referencing its frags, so we need our own references.
++	 * Nothing was added to @to yet: we only steal the head of @from above
++	 * if it is not locked, and the head of a clone is always locked.
++	 */
++	cloned = skb_cloned(from);
++	if (cloned) {
++		if (skb_pp_frag_ref(from)) {
++			for (i = 0; i < from_shinfo->nr_frags; i++) {
++				if (!skb_frag_try_ref(from, i)) {
++					/* Drop the references acquired so far. */
++					while (i--)
++						skb_frag_unref(from, i);
++					return false;
++				}
++			}
++		}
++	}
++
+ 	memcpy(to_shinfo->frags + to_shinfo->nr_frags,
+ 	       from_shinfo->frags,
+ 	       from_shinfo->nr_frags * sizeof(skb_frag_t));
+@@ -6250,17 +6276,9 @@ bool skb_try_coalesce(struct sk_buff *to, struct sk_buff *from,
+ 	if (from_shinfo->nr_frags)
+ 		to_shinfo->flags |= from_shinfo->flags & SKBFL_SHARED_FRAG;
+ 
+-	if (!skb_cloned(from))
++	if (!cloned)
+ 		from_shinfo->nr_frags = 0;
+ 
+-	/* if the skb is not cloned this does nothing
+-	 * since we set nr_frags to 0.
+-	 */
+-	if (skb_pp_frag_ref(from)) {
+-		for (i = 0; i < from_shinfo->nr_frags; i++)
+-			__skb_frag_ref(&from_shinfo->frags[i]);
+-	}
 -
--#include <linux/module.h>
--#include <linux/random.h>
--#include <linux/slab.h>
--#include <linux/string.h>
--#include <linux/tcp.h>
--#include <linux/vmalloc.h>
+ 	to->truesize += delta;
+ 	to->len += len;
+ 	to->data_len += len;
+diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
+index 956ab109d5b16..218b71b33e6f4 100644
+--- a/net/ipv4/tcp_output.c
++++ b/net/ipv4/tcp_output.c
+@@ -2565,10 +2565,12 @@ static int tcp_clone_payload(struct sock *sk, struct sk_buff *to,
+ 	}
+ commit:
+ 	WARN_ON_ONCE(len != probe_size);
+-	for (i = 0; i < nr_frags; i++)
+-		skb_frag_ref(to, i);
 -
--#include <net/request_sock.h>
--
+ 	skb_shinfo(to)->nr_frags = nr_frags;
++	if (!skb_frags_try_ref(to)) {
++		skb_shinfo(to)->nr_frags = 0;
++		return -ENOMEM;
++	}
++
+ 	to->truesize += probe_size;
+ 	to->len += probe_size;
+ 	to->data_len += probe_size;
 -- 
 2.53.0
 
