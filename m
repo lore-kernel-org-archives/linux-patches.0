@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869887;
-	b=VNS7KDmBeGAtbSZ26lEf5cnhthUhZD+i2nhRfX8yn+BrXQ2NC/9jI6EEGF2b1GcuIP88
-	 bHI8o0IU6nHXOooxOiEYG69+jXB5x6IOXVwTAk0mOHA8jZWq+tkMYgCZMKDuUJTBpaj7Y
-	 PU+QZ9NGyIHovyhBdNNRN8NxjrlWfQNZFXhgbQ55mp9G4uuWrqNyi4D372XwWwxSdsoTH
-	 cPVf/xYYUegKXPISTzSjALUnCGbX4u3SFdKuuWsUhJ48qBCXvJze9tluFax8E/Vq27a/a
-	 qi0FH5ztgFNow88lD02vMga1pTzmDuzS/p0LFb08nle/nD/1K1sRqMZvrfEyMNgh9dA==
+	t=1797869889;
+	b=s/twEAKShh50buWYm3SPYdLt1EpKbuGinsdfUKns1j9KTqC3+J3O2U9HFin8JPqjZkXc
+	 jqBP9Ede1xfJEIxoN2Sz4ZfFK/agsExeR5lXfPpWDAZ1Sh4VWJXSvo5i2+lxehzjiT21k
+	 wHhR1TwFJUUJp4AzK6nsF01flwK/wWfiGLU6AtVcQwiNlP00xIGDv2I6ESpR9WnDvzPf0
+	 GY55azNppn4/PYXlL4gA5rli4mvq7OTgYq+R73yVYi6xbmr6RFkhbIJwRTsMxe/rIBDkJ
+	 FdYliQefNhXeLXT7zMQjcjywV7m6zevLPlmUfI3FL15JOwGuhZCtQXiJ+SdEzKzX31A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869887;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869889;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yMAMsATm5L0MTVW8Vr3VvfEWsnMQ8X4xQEnHa2YzKMs=;
-	b=gxGfp25PxU9vkTWZVqqv8qEGBCs/qy0Gf691py1s4YTEK1fcDjs8hB4P/YDwEKVEGu3B
-	 q9jBAYBBhjUVjWSH9EoJRz3Hifl4/ba4K4ARAn3HQSplGvMPNhFwKzuxn5Qmdz3By6DCU
-	 fIAa010djxKwiFg+Wyv/ZzQGqUu9wUZNYjI0Gvg/uCYay6G902ENUTnWRw65FlzaH7iDR
-	 9+cEIaLc6GmOMQXE1ryp1DdDaIH/dLgDsCPE7vGTK9r9bRvCWDuttnFieJe0iqBoDsXKE
-	 DVRF9QatU+SihagYKE0Dyv/5gZICvSMawGObmpp/YJ0z5XELoe5EpruMqHJ3PPm4wUA==
+	bh=1XBWVsWNr2Jza4wCbUyKaCgoX2j97KG1ExBTECAEh58=;
+	b=QMYpd9IRRudTG3cTs+oHOoh8L2dLrrDyTVGS262GQlz5RS9nzkZDq7TjSp21oaX//jen
+	 Nc3mp8xNEVd79HHYd71OD0kpWoI4OtuRX0XkXYP4k6O2NOIT2FwJXs7zsKdzk3Qx2RdP2
+	 nXAmYc//sYux5mcbt8BQwK6EDxsg6ohsJ3C/oTLAOjBYV+43EPtaikW4KB0Tk1Zn1qwDE
+	 6JhuiJu9VOWDZ6d8MHIQleG5QDoZidzRyu0rep+EbCy2xjmcsMX02la2kn0A6UjQb4+pI
+	 F+SPwwkyUkB5C9n/4Mmwxr1JFT1DWDsaQwk1E35JkOVosEb0Y0NVTIVCw5VwOxqG0iA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WV9wmXUj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EJcMHYz8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5992E606A333;
-	Mon, 21 Dec 2026 16:18:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA7F2606A333;
+	Mon, 21 Dec 2026 16:18:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WV9wmXUj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD9C11F000D9;
-	Mon, 21 Dec 2026 16:18:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EJcMHYz8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A3F71F000D9;
+	Mon, 21 Dec 2026 16:18:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869887;
-	bh=yMAMsATm5L0MTVW8Vr3VvfEWsnMQ8X4xQEnHa2YzKMs=;
+	s=korg; t=1797869889;
+	bh=1XBWVsWNr2Jza4wCbUyKaCgoX2j97KG1ExBTECAEh58=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WV9wmXUjwamG7B9wak+SOkJSN0b4SfJreJtxfR9kt425kYnu+X+b06xdodVdRsqK7
-	 BZQJYx2AdT6wPvtvn2L1izPAIm6K7uueadU4zB63zImOu8p/IAiR4I2YI4oOK/o8Mh
-	 f/UYfVBidGbB1A7JxVplYhhrkaoY4kp8D/hFW3qA=
+	b=EJcMHYz8rf/ChwmuHXhVpxThfuaTw1oMbtyUrMXlh2yPbunFYEpgUtkZmEgfcDL3Q
+	 5+sKkF3Kn8x2nyVtaWs8oWb+dM/C7a2RtmjLNuiOvqCQca0vBUGcjY1+NRSQ8kVOru
+	 6GRpRWaTpheLax6pcrKq58GVK3urHICTjagvgOU8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dan Carpenter <dan@pereq.eu>,
-	Marc Zyngier <maz@kernel.org>
-Subject: [PATCH 6.18 214/336] KVM: arm64: nv: Fix AT emulation for TCR2_EL1
-Date: Mon, 21 Dec 2026 16:52:35 +0100
-Message-ID: <20261221155108.350665345@linuxfoundation.org>
+	Qingfang Deng <dqfext@gmail.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Guillaume Nault <gnault@redhat.com>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 6.18 215/336] pppoe: remove kernel-mode relay support
+Date: Mon, 21 Dec 2026 16:52:36 +0100
+Message-ID: <20261221155108.374051637@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -67,198 +69,216 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dan Carpenter <dan@pereq.eu>
+From: Qingfang Deng <dqfext@gmail.com>
 
-commit f888858a9b6a1409ee56ee2fc5c9aaa7023f7755 upstream.
+commit 15c9ed1d8286dc0297f01347dc74f5a8cbc173de upstream.
 
-Arm provides an AT instruction that translates a virtual address the way
-the MMU would and returns the result.  We emulate this instruction by
-setting up the state and calling the actual AT instruction.  There is a
-bug in how the TCR2_EL1 permission bits are handled.
+The kernel-mode PPPoE relay feature and its two associated ioctls
+(PPPOEIOCSFWD and PPPOEIOCDFWD) are not used by any existing userspace
+PPPoE implementations. The most commonly-used package, RP-PPPoE [1],
+handles the relaying entirely in userspace.
 
-The TCR2_EL1 register has bits which turn on permission indirection (PIE)
-and permission overlays (POE).  When these bits are set, the AT
-instruction reads the permissions stored in permission registers PIR_EL1,
-PIRE0_EL1, POR_EL1 and POR_EL0.  If you have the right features and
-permissions then the return value from the AT instruction has bit that is
-0 if the access is allowed or 1 if it would fault.
+This legacy code has remained in the driver since its introduction in
+kernel 2.3.99-pre7 for over two decades, but has served no practical
+purpose.
 
-The bug is that the current code assumes that if the VM doesn't have
-the feature then the host doesn't have it either, and isn't necessarily
-true.  The host can have the features but disable them for a guest.  The
-way the current code is written, if the VM doesn't have the features then
-KVM doesn't bother to load the TCR2_EL1 or the permission registers, but
-uses whatever was left there previously.
+Remove the unused relay code.
 
-The impact of this information leak is very small.  It's hard to imagine
-how knowing someone else's permission bits is useful to an attacker.
-Claude suggests that potentially two guests could set up a secret
-back channel where they communicate by flipping their permissions on and
-off.  :)
+[1] https://dianne.skoll.ca/projects/rp-pppoe/
 
-Fix this by clearing the PIE and POE bits in effective_tcr2() when the
-VM doesn't have those features, and load the result into TCR2_EL1
-whenever the CPU has TCR2, not only when the VM has it.
-
-When the AT runs on the guest hypervisor's own registers, in
-__kvm_at_s1e2() and __kvm_at_s1e01_fast(), use the new load_guest_tcr2()
-function to load the guest's TCR2_EL2 for the AT and restore the
-original value afterwards.  If the VM doesn't have the PIE and POE
-features, those bits of TCR2_EL2 are RES0 because
-kvm_vcpu_apply_reg_masks() clears them.
-
-There is a closely related bug in __kvm_at_s1e01_fast().  Here the issue
-is that KVM is performing an AT command for a guest hypervisor but the
-POR_EL0 isn't loaded, so we use the VMM's.  This bug is triggered when
-the guest hypervisor runs with HCR_EL2.{E2H,TGE} = {1,1}.  Fix this by
-loading the guest's POR_EL0 before the AT and restoring the VMM's value
-afterwards.
-
-Fixes: 477e89cabb14 ("KVM: arm64: nv: Add basic emulation of AT S1E{0,1}{R,W}")
-Fixes: 23e7a34c8397 ("KVM: arm64: Add AT fast-path support for S1PIE")
-Fixes: 846c993df982 ("KVM: arm64: Add POE save/restore for AT emulation fast-path")
-Cc: stable@vger.kernel.org
-Signed-off-by: Dan Carpenter <dan@pereq.eu>
-Link: https://patch.msgid.link/20261202-nv-tcr2-v4_send-v4-1-6baf9cfdae8e@pereq.eu
-[maz: regig the save/restore slightly]
-Signed-off-by: Marc Zyngier <maz@kernel.org>
+Signed-off-by: Qingfang Deng <dqfext@gmail.com>
+Acked-by: Arnd Bergmann <arnd@arndb.de>
+Reviewed-by: Guillaume Nault <gnault@redhat.com>
+Link: https://patch.msgid.link/20260224015053.42472-1-dqfext@gmail.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/arm64/kvm/at.c |   59 ++++++++++++++++++++++++++++++++++++++++++++++------
- 1 file changed, 53 insertions(+), 6 deletions(-)
+ drivers/net/ppp/pppoe.c       |   79 ------------------------------------------
+ drivers/net/ppp/pppox.c       |    3 -
+ include/linux/if_pppox.h      |    6 ---
+ include/uapi/linux/if_pppox.h |   10 -----
+ 4 files changed, 98 deletions(-)
 
---- a/arch/arm64/kvm/at.c
-+++ b/arch/arm64/kvm/at.c
-@@ -90,11 +90,18 @@ static enum trans_regime compute_transla
- static u64 effective_tcr2(struct kvm_vcpu *vcpu, enum trans_regime regime)
- {
- 	if (regime == TR_EL10) {
-+		u64 val;
-+
- 		if (vcpu_has_nv(vcpu) &&
- 		    !(__vcpu_sys_reg(vcpu, HCRX_EL2) & HCRX_EL2_TCR2En))
- 			return 0;
- 
--		return vcpu_read_sys_reg(vcpu, TCR2_EL1);
-+		val = vcpu_read_sys_reg(vcpu, TCR2_EL1);
-+		if (!kvm_has_s1pie(vcpu->kvm))
-+			val &= ~TCR2_EL1_PIE;
-+		if (!kvm_has_s1poe(vcpu->kvm))
-+			val &= ~(TCR2_EL1_POE | TCR2_EL1_E0POE);
-+		return val;
- 	}
- 
- 	return vcpu_read_sys_reg(vcpu, TCR2_EL2);
-@@ -1250,6 +1257,23 @@ compute_par:
+--- a/drivers/net/ppp/pppoe.c
++++ b/drivers/net/ppp/pppoe.c
+@@ -235,25 +235,6 @@ static inline struct pppox_sock *get_ite
+ 	return po;
  }
  
- /*
-+ * Load the guest's TCR2_EL2 and return the original TCR2 so we can restore
-+ * it after running the AT command.
-+ */
-+static u64 load_guest_tcr2(struct kvm_vcpu *vcpu)
-+{
-+	u64 orig = read_sysreg_el1(SYS_TCR2);
-+
-+	/*
-+	 * TCR2 features are not always exposed to the guests.  If they
-+	 * aren't exposed then the bits are RES0.
-+	 */
-+	write_sysreg_el1(vcpu_read_sys_reg(vcpu, TCR2_EL2), SYS_TCR2);
-+
-+	return orig;
-+}
-+
-+/*
-  * Return the PAR_EL1 value as the result of a valid translation.
-  *
-  * If the translation is unsuccessful, the value may only contain
-@@ -1260,9 +1284,9 @@ compute_par:
-  */
- static u64 __kvm_at_s1e01_fast(struct kvm_vcpu *vcpu, u32 op, u64 vaddr)
+-static inline struct pppox_sock *__get_item_by_addr(struct net *net,
+-						    struct sockaddr_pppox *sp)
+-{
+-	struct net_device *dev;
+-	struct pppoe_net *pn;
+-	struct pppox_sock *pppox_sock = NULL;
+-
+-	int ifindex;
+-
+-	dev = dev_get_by_name_rcu(net, sp->sa_addr.pppoe.dev);
+-	if (dev) {
+-		ifindex = dev->ifindex;
+-		pn = pppoe_pernet(net);
+-		pppox_sock = __get_item(pn, sp->sa_addr.pppoe.sid,
+-					sp->sa_addr.pppoe.remote, ifindex);
+-	}
+-	return pppox_sock;
+-}
+-
+ static void delete_item(struct pppoe_net *pn, struct pppox_sock *po)
  {
-+	bool fail, mmu_cs, tcr2_cs, por_el0_cs;
- 	struct mmu_config config;
- 	struct kvm_s2_mmu *mmu;
--	bool fail, mmu_cs;
- 	u64 par;
+ 	spin_lock(&pn->hash_lock);
+@@ -366,7 +347,6 @@ static struct notifier_block pppoe_notif
+ static int pppoe_rcv_core(struct sock *sk, struct sk_buff *skb)
+ {
+ 	struct pppox_sock *po = pppox_sk(sk);
+-	struct pppox_sock *relay_po;
  
- 	par = SYS_PAR_EL1_F;
-@@ -1284,8 +1308,18 @@ static u64 __kvm_at_s1e01_fast(struct kv
- 	 */
- 	mmu_cs = (vcpu_has_nv(vcpu) &&
- 		  !(vcpu_el2_e2h_is_set(vcpu) && vcpu_el2_tge_is_set(vcpu)));
--	if (!mmu_cs)
-+	if (!mmu_cs) {
-+		tcr2_cs = vcpu_has_nv(vcpu) && cpus_have_final_cap(ARM64_HAS_TCR2);
-+		if (tcr2_cs)
-+			config.tcr2 = load_guest_tcr2(vcpu);
-+		por_el0_cs = vcpu_has_nv(vcpu) && kvm_has_s1poe(vcpu->kvm);
-+		if (por_el0_cs) {
-+			config.por_el0 = read_sysreg_s(SYS_POR_EL0);
-+			write_sysreg_s(vcpu_read_sys_reg(vcpu, POR_EL0), SYS_POR_EL0);
-+		}
-+
- 		goto skip_mmu_switch;
-+	}
+ 	/* Backlog receive. Semantics of backlog rcv preclude any code from
+ 	 * executing in lock_sock()/release_sock() bounds; meaning sk->sk_state
+@@ -375,17 +355,6 @@ static int pppoe_rcv_core(struct sock *s
  
- 	/*
- 	 * Obtaining the S2 MMU for a L2 is horribly racy, and we may not
-@@ -1302,8 +1336,9 @@ static u64 __kvm_at_s1e01_fast(struct kv
- 	write_sysreg_el1(vcpu_read_sys_reg(vcpu, TTBR1_EL1),	SYS_TTBR1);
- 	write_sysreg_el1(vcpu_read_sys_reg(vcpu, TCR_EL1),	SYS_TCR);
- 	write_sysreg_el1(vcpu_read_sys_reg(vcpu, MAIR_EL1),	SYS_MAIR);
-+	if (cpus_have_final_cap(ARM64_HAS_TCR2))
-+		write_sysreg_el1(effective_tcr2(vcpu, TR_EL10), SYS_TCR2);
- 	if (kvm_has_tcr2(vcpu->kvm)) {
--		write_sysreg_el1(vcpu_read_sys_reg(vcpu, TCR2_EL1), SYS_TCR2);
- 		if (kvm_has_s1pie(vcpu->kvm)) {
- 			write_sysreg_el1(vcpu_read_sys_reg(vcpu, PIR_EL1), SYS_PIR);
- 			write_sysreg_el1(vcpu_read_sys_reg(vcpu, PIRE0_EL1), SYS_PIRE0);
-@@ -1352,8 +1387,14 @@ skip_mmu_switch:
+ 	if (sk->sk_state & PPPOX_BOUND) {
+ 		ppp_input(&po->chan, skb);
+-	} else if (sk->sk_state & PPPOX_RELAY) {
+-		relay_po = __get_item_by_addr(sock_net(sk),
+-					      &po->pppoe_relay);
+-		if (relay_po == NULL)
+-			goto abort_kfree;
+-
+-		if ((sk_pppox(relay_po)->sk_state & PPPOX_CONNECTED) == 0)
+-			goto abort_kfree;
+-
+-		if (!__pppoe_xmit(sk_pppox(relay_po), skb))
+-			goto abort_kfree;
+ 	} else {
+ 		if (sock_queue_rcv_skb(sk, skb))
+ 			goto abort_kfree;
+@@ -664,7 +633,6 @@ static int pppoe_connect(struct socket *
  
- 	write_sysreg_hcr(HCR_HOST_VHE_FLAGS);
+ 		po->pppoe_ifindex = 0;
+ 		memset(&po->pppoe_pa, 0, sizeof(po->pppoe_pa));
+-		memset(&po->pppoe_relay, 0, sizeof(po->pppoe_relay));
+ 		memset(&po->chan, 0, sizeof(po->chan));
+ 		po->next = NULL;
+ 		po->num = 0;
+@@ -793,53 +761,6 @@ static int pppoe_ioctl(struct socket *so
+ 		err = 0;
+ 		break;
  
--	if (mmu_cs)
-+	if (mmu_cs) {
- 		__mmu_config_restore(&config);
-+	} else {
-+		if (tcr2_cs)
-+			write_sysreg_el1(config.tcr2, SYS_TCR2);
-+		if (por_el0_cs)
-+			write_sysreg_s(config.por_el0, SYS_POR_EL0);
-+	}
- 
- 	return par;
- }
-@@ -1403,7 +1444,7 @@ void __kvm_at_s1e2(struct kvm_vcpu *vcpu
- 	 * switching context behind everybody's back, disable interrupts...
- 	 */
- 	scoped_guard(write_lock_irqsave, &vcpu->kvm->mmu_lock) {
--		u64 val, hcr;
-+		u64 val, hcr, orig_tcr2;
- 		bool fail;
- 
- 		val = hcr = read_sysreg(hcr_el2);
-@@ -1413,6 +1454,9 @@ void __kvm_at_s1e2(struct kvm_vcpu *vcpu
- 		if (!vcpu_el2_e2h_is_set(vcpu))
- 			val |= HCR_NV | HCR_NV1;
- 
-+		if (cpus_have_final_cap(ARM64_HAS_TCR2))
-+			orig_tcr2 = load_guest_tcr2(vcpu);
-+
- 		write_sysreg_hcr(val);
- 		isb();
- 
-@@ -1438,6 +1482,9 @@ void __kvm_at_s1e2(struct kvm_vcpu *vcpu
- 		if (!fail)
- 			par = read_sysreg_par();
- 
-+		if (cpus_have_final_cap(ARM64_HAS_TCR2))
-+			write_sysreg_el1(orig_tcr2, SYS_TCR2);
-+
- 		write_sysreg_hcr(hcr);
- 		isb();
+-	case PPPOEIOCSFWD:
+-	{
+-		struct pppox_sock *relay_po;
+-
+-		err = -EBUSY;
+-		if (sk->sk_state & (PPPOX_BOUND | PPPOX_DEAD))
+-			break;
+-
+-		err = -ENOTCONN;
+-		if (!(sk->sk_state & PPPOX_CONNECTED))
+-			break;
+-
+-		/* PPPoE address from the user specifies an outbound
+-		   PPPoE address which frames are forwarded to */
+-		err = -EFAULT;
+-		if (copy_from_user(&po->pppoe_relay,
+-				   (void __user *)arg,
+-				   sizeof(struct sockaddr_pppox)))
+-			break;
+-
+-		err = -EINVAL;
+-		if (po->pppoe_relay.sa_family != AF_PPPOX ||
+-		    po->pppoe_relay.sa_protocol != PX_PROTO_OE)
+-			break;
+-
+-		/* Check that the socket referenced by the address
+-		   actually exists. */
+-		rcu_read_lock();
+-		relay_po = __get_item_by_addr(sock_net(sk), &po->pppoe_relay);
+-		rcu_read_unlock();
+-		if (!relay_po)
+-			break;
+-
+-		sk->sk_state |= PPPOX_RELAY;
+-		err = 0;
+-		break;
+-	}
+-
+-	case PPPOEIOCDFWD:
+-		err = -EALREADY;
+-		if (!(sk->sk_state & PPPOX_RELAY))
+-			break;
+-
+-		sk->sk_state &= ~PPPOX_RELAY;
+-		err = 0;
+-		break;
+-
+ 	default:
+ 		err = -ENOTTY;
  	}
+--- a/drivers/net/ppp/pppox.c
++++ b/drivers/net/ppp/pppox.c
+@@ -143,9 +143,6 @@ EXPORT_SYMBOL(pppox_ioctl);
+ #ifdef CONFIG_COMPAT
+ int pppox_compat_ioctl(struct socket *sock, unsigned int cmd, unsigned long arg)
+ {
+-	if (cmd == PPPOEIOCSFWD32)
+-		cmd = PPPOEIOCSFWD;
+-
+ 	return pppox_ioctl(sock, cmd, (unsigned long)compat_ptr(arg));
+ }
+ 
+--- a/include/linux/if_pppox.h
++++ b/include/linux/if_pppox.h
+@@ -25,8 +25,6 @@ struct pppoe_opt {
+ 	struct net_device      *dev;	  /* device associated with socket*/
+ 	int			ifindex;  /* ifindex of device associated with socket */
+ 	struct pppoe_addr	pa;	  /* what this socket is bound to*/
+-	struct sockaddr_pppox	relay;	  /* what socket data will be
+-					     relayed to (PPPoE relaying) */
+ 	struct work_struct      padt_work;/* Work item for handling PADT */
+ };
+ 
+@@ -56,7 +54,6 @@ struct pppox_sock {
+ #define pppoe_dev	proto.pppoe.dev
+ #define pppoe_ifindex	proto.pppoe.ifindex
+ #define pppoe_pa	proto.pppoe.pa
+-#define pppoe_relay	proto.pppoe.relay
+ 
+ static inline struct pppox_sock *pppox_sk(struct sock *sk)
+ {
+@@ -84,14 +81,11 @@ void pppox_wait_purge(struct pppox_sock
+ extern int pppox_ioctl(struct socket *sock, unsigned int cmd, unsigned long arg);
+ extern int pppox_compat_ioctl(struct socket *sock, unsigned int cmd, unsigned long arg);
+ 
+-#define PPPOEIOCSFWD32    _IOW(0xB1 ,0, compat_size_t)
+-
+ /* PPPoX socket states */
+ enum {
+     PPPOX_NONE		= 0,  /* initial state */
+     PPPOX_CONNECTED	= 1,  /* connection established ==TCP_ESTABLISHED */
+     PPPOX_BOUND		= 2,  /* bound to ppp device */
+-    PPPOX_RELAY		= 4,  /* forwarding is enabled */
+     PPPOX_DEAD		= 16  /* dead, useless, please clean me up!*/
+ };
+ 
+--- a/include/uapi/linux/if_pppox.h
++++ b/include/uapi/linux/if_pppox.h
+@@ -103,16 +103,6 @@ struct sockaddr_pppol2tpv3in6 {
+ 	struct pppol2tpv3in6_addr pppol2tp;
+ } __packed;
+ 
+-/*********************************************************************
+- *
+- * ioctl interface for defining forwarding of connections
+- *
+- ********************************************************************/
+-
+-#define PPPOEIOCSFWD	_IOW(0xB1 ,0, size_t)
+-#define PPPOEIOCDFWD	_IO(0xB1 ,1)
+-/*#define PPPOEIOCGFWD	_IOWR(0xB1,2, size_t)*/
+-
+ /* Codes to identify message types */
+ #define PADI_CODE	0x09
+ #define PADO_CODE	0x07
 
 
