@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869575;
-	b=BYqN0vbljk/byPY8TMfSrehzCaV97peicM4Nw4kdgYKtUC3pr0fGFCEmqQ4vVn/H85YS
-	 JUZP3s+8SkrKo5QptsxdC+kctSx9LhQ40IMUl7an/14qBvqxGuFa9PhZ3IG8L7ZWezeiv
-	 NVz+kQZiC6YQFYBkiPgMgnQUo8Nn4bw0tEFQ1HNokfdIfvB2ClWqhn+sqHQI1Kap8crmX
-	 +u/A48pDDsBaBEYlPm0BLE6fsPSxQLlK8Yj5Y5CUWS7rgN3oLkgmih7sHbjp8ZA4xm91I
-	 rsh7UNsbif9r+50vEW32WDCGrV5FcdhXjzFwYE6e1qKjUxSq3l+5huRxpqk8JKDihNA==
+	t=1797869578;
+	b=5hMLkjh0yYF7RPk7jPSGLGnlRZhY/onovua7XHF7lpE+GPdQ7aORtFZs+/NVb7ey+Pt9
+	 eCqJdbGIwnouxxlxUlvPL9KcMC3wviVx1MiG5iwooXUXJ5r/KUK6N/XFj+NuidwutCeWu
+	 7/zNGulbSPLazRK2E3kMYyJ0pOoF6Z+ypXuCEA4BaeXt2syzYQUPvEd7Q1LuZltRvAkCS
+	 3JXRCor83PG/NNSh5VY+6F/lLFd6BD80Tn7jr82oWw0pCuLqhQBXQfjuWzXEklGfPuaHO
+	 dsrOTCpaNeVj5MMlaDTFNzUgoW2bR0M2lL/vN4MW8ZDwjT0jqcv0h7Aok4zLdJu8Iwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869575;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869578;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8od9FiP/fxyH72VWR6w3lvk0fHKCSWaGrsI1Rr6W3q0=;
-	b=aab8VBT+k5heUGGXpxXSkowzPwkglM90Kvj2h/EDHuXmXyuqHMM3Te1Rcfv/NH6Bnfzm
-	 oWwtzF7s85+sYkmWjbHiVoJY2rdFj11uExWd/hGdP6wGSsHv7fR1yJ1IBF3mPywfTMTOc
-	 nzACSgqTLdYiSFhIUsohtM3TgvzaLEBoOXo1RPdPdLRBjmzG/EHBbHYE1unHcxDeB5wZU
-	 S8U8myUTsLh1uBbTxfGXTcDzarxDHRCeuAiRr8Q1Y7hJRos8HZ3LBhLkZiQQJ61PcQj6R
-	 R+x2anHVd0s/rMUVnRaZZbPyfm2x5UAiOe6hohYDfiXD349p9xWEwKh6j4aisztoHjg==
+	bh=tz+bwqR13IPHl2g4zw8/Knp4MmEJFNuddS1seyBDABk=;
+	b=DaGqWb1lCX+/zTTg0lF1o06M48ujG1bq7gqUPKNy2rUVbQYLf8m9J3eHZKw2dekwz5Wf
+	 EwHoBAy49vMEPZdF+B1ilA7ScCCBwpfduQOD6SULb2TycM79iXaNBywJP5QmlV+KGnXd1
+	 FVQ+vkXiuKEWCoRf/VS3gm61Ocyr7v9YPkxCVgr9J7HIDtp7q0jgm/SR5rN4tfwMIlxpX
+	 FlQZeW5svLfioNVOVu3proDzXcD+50MuPIlgM6rayGq+pX8t8y0PD22RV0SEbNutkOh/2
+	 aPaMO21C+FXdWzfFAb+pbu+KpV1SxK8OEWjeosiXlhlrqr65g5y1HOa4fqrAjrzdqsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YCOfWlbC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bvo9dlru;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6D64606A31A;
-	Mon, 21 Dec 2026 16:12:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E338606A31A;
+	Mon, 21 Dec 2026 16:12:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YCOfWlbC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 455151F000D9;
-	Mon, 21 Dec 2026 16:12:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bvo9dlru
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEADD1F000D9;
+	Mon, 21 Dec 2026 16:12:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869575;
-	bh=8od9FiP/fxyH72VWR6w3lvk0fHKCSWaGrsI1Rr6W3q0=;
+	s=korg; t=1797869578;
+	bh=tz+bwqR13IPHl2g4zw8/Knp4MmEJFNuddS1seyBDABk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YCOfWlbCHwejfYWnCc4VSy5qyaTlLTyB4+kQ1WksxGmoGNH7UKZAChSzgQvOCDYfd
-	 KBJdIL2bvliUSfPUc+W8Hee/Vp9j3akq+cvX8APVrTarqvnMh4Zrim5/PsFhJYKa0D
-	 Ry+vNSLtCEWhxiGkmCjk+MKDoUy3UpKT3ou8Se64=
+	b=bvo9dlruipDfGlBptqZ2ope7vDINsn+YQiYFOvNWrHeuMx5VE/S6743sxCYtHGdf7
+	 oYVDPGrLxUoQQlNVeoFt+RDaBR3X1ZYYuKMkDpkUq5R51QwNxDmeEFs1IDfhQkX/ZH
+	 FYKkPRALL/sc2v+57H5oPJcH0flWmoJR4C3S2eEI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Hui Peng <benquike@gmail.com>,
 	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 092/336] io_uring: fix free entry check for 32b CQEs on CQE32 rings
-Date: Mon, 21 Dec 2026 16:50:33 +0100
-Message-ID: <20261221155105.471154009@linuxfoundation.org>
+Subject: [PATCH 6.18 093/336] io_uring: zero big_cqe for aux CQEs on CQE32 rings
+Date: Mon, 21 Dec 2026 16:50:34 +0100
+Message-ID: <20261221155105.494118908@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -70,15 +70,14 @@ Content-Transfer-Encoding: 8bit
 
 From: Hui Peng <benquike@gmail.com>
 
-Commit ab5853c068b1d654d7c4a535417ca3eb3e67403b upstream.
+Commit f11a16c8200189a3752b5233092f88503969166d upstream.
 
-On CQE32 rings, len is in units of 32b CQEs when io_cqe_cache_refill()
-checks for free entries, so requiring cqe32 + 1 of them means insisting
-on 2 free CQEs where 1 is enough, and a ring with a single free entry
-needlessly goes to overflow.
+io_fill_cqe_aux() only clears big_cqe if cqe32 is set, which is only the
+case for CQE_MIXED. On a CQE32 ring every CQE is 32b, and the extra 16b
+are left holding whatever was in that slot before.
 
-Check for a free CQE directly in that case, and keep the cqe32 + 1 check
-for CQE_MIXED where the units are 16b.
+Clear it for CQE32 rings as well, like it was before CQE_MIXED support
+was added.
 
 Fixes: e26dca67fde1 ("io_uring: add support for IORING_SETUP_CQE_MIXED")
 Assisted-by: LLM
@@ -88,30 +87,22 @@ Link: https://patch.msgid.link/20260919203516.2581409-1-benquike@gmail.com
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- io_uring/io_uring.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ io_uring/io_uring.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-index 93eaa2e5df159..433826cb048a4 100644
+index 433826cb048a4..56b376cf75d5d 100644
 --- a/io_uring/io_uring.c
 +++ b/io_uring/io_uring.c
-@@ -881,12 +881,13 @@ bool io_cqe_cache_refill(struct io_ring_ctx *ctx, bool overflow, bool cqe32)
- 	free = ctx->cq_entries - io_cqring_queued(ctx);
- 	/* we need a contiguous range, limit based on the current array offset */
- 	len = min(free, ctx->cq_entries - off);
--	if (len < (cqe32 + 1))
--		return false;
--
- 	if (ctx->flags & IORING_SETUP_CQE32) {
-+		if (!len)
-+			return false;
- 		off <<= 1;
- 		len <<= 1;
-+	} else if (len < (cqe32 + 1)) {
-+		return false;
- 	}
+@@ -921,7 +921,7 @@ static bool io_fill_cqe_aux(struct io_ring_ctx *ctx, u64 user_data, s32 res,
+ 		WRITE_ONCE(cqe->res, res);
+ 		WRITE_ONCE(cqe->flags, cflags);
  
- 	ctx->cqe_cached = &rings->cqes[off];
+-		if (cqe32) {
++		if (cqe32 || (ctx->flags & IORING_SETUP_CQE32)) {
+ 			WRITE_ONCE(cqe->big_cqe[0], 0);
+ 			WRITE_ONCE(cqe->big_cqe[1], 0);
+ 		}
 -- 
 2.53.0
 
