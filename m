@@ -1,56 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875169;
-	b=YxW8PBo/QD7MSoX2HwVgyN+kYq3gMVJrYs2Pq1MmF6133ybPX2476CIrOB9tjxii+QVG
-	 VB3BuQzobcb5cxZ6luEIIvCcyzBNJsg7HE69jaAjuKGumFmObXN+G21MyKaPBxGCQ8k+F
-	 YgFVxogzxf1IF+aXOZtr6cYMbDJmBPAiSvNoCnSeh6zsqW0AB3spblfFNta/UhpdrWvIo
-	 1CAsrH7p0CN/XGRqg6+LVEfGClI1+kMht9BnkMlxfv1L6XZ9mXRwrNCcEMLUWCl/p3t7N
-	 m+XI4LdR47zP//ptAD7dA7kSkzqBlX45RZ5QIQOJzYgs1gBd5Ob/W9Rl8aKxyVdHQxg==
+	t=1797875171;
+	b=NAmojbtv+ffaWKnzYqVSscSq9sK2i6IazcVWYUCqPIH/2DnLwjqXM53/EsFlqaZPeNNo
+	 MpfSvEFIIp3cU5+B5M3AYC3Pa+dfBTFi/VsQviPP4+rW4lj4VI4ds33kLrsQ5F8KQ2xTS
+	 S+Wwdd3D/wt3FIRP7IYiHxDxnEI3hqNJYNd686Fle6XoEc26STndcarKWrOivtlwgaIiU
+	 RYvHw9evkp0rVCQgQpEZrsiA2aPqlCzyBnJWCGwrSpNzx8q7emmDW+VLmOuYk8g3zHLzZ
+	 Db0vTA3ePTbfLTv92mAwyU6h7Ra2PvPvRpUc2wM9XWPWTJdqosAtDY1sXQBKPJ68zZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875169;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875171;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=N8Htt1rjlFBy4kCKE34ExI2qUsgCw8q8SYuN2wY+BwE=;
-	b=ebu23Li7vol065pd925TEWpkaKqUUoHX1EHHzR3O6V83oZCRudKflKOuyKJEGqGrUTyt
-	 iFcT0O2hPUxjP7rhvemtV+XNPwGEacl8LZdqMOt5VduCY14e3H+uUjb/hhTRdoPmpZQFt
-	 eapcLUz+c4KWnvdA3c9kYc7rslZaPwB8ewRYJ1Wh3jq8UhalefkalSIOwOr6E01/sbFxH
-	 TYygecIngkdidJSu+TKMrwXTbEtJpmQRmWYJ0x/8zEbY/uQZDuQAR3q3qEg6+kB/Hlc+b
-	 0rcQ6hPma0LmqYrmij/i73hDDXpcLpjHyrEnkliATkJWBo1YtxbO61cG8IWDkmX4nWg==
+	bh=gc5BGuA1nm57GpxaGWsk2NNiz13A53d5/u7d4E19olo=;
+	b=EnCI4Xrmiyuhx8And72+p5D4glDl/NAFv7ldgEe64tXrNB5lfC3LHVTQCt5TcUz8g4gr
+	 g8ldsB7aLdi08iqCVigstEbF64ldzTUj4oAubjowVDZLbjUE4EsEu7WYIQilw+UoaImKx
+	 nGwiGl43V7EBrMj1b/Q2koJ8ba0PT93PtPtJLN4s7jKkEmK+FRJ9lXO2XOSm88rCm1j1p
+	 f2KpCYGVyEia/p88jKMOmRSuuIj9LO/GQ9g584655RupU6dAAdCbwF8RVi9q8U/AnenYH
+	 R4IdveMurZS1d7IO54BUoWberjo9nl8TtowH9qPfKdvFacuDwO0E0nHo1xheQFDOylg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VglZSCsp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UokfQMZn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F79260CF5DC;
-	Mon, 21 Dec 2026 17:46:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1CBE606AB15;
+	Mon, 21 Dec 2026 17:46:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VglZSCsp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E74DA1F000DA;
-	Mon, 21 Dec 2026 17:46:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UokfQMZn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34C111F000D9;
+	Mon, 21 Dec 2026 17:46:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875168;
-	bh=N8Htt1rjlFBy4kCKE34ExI2qUsgCw8q8SYuN2wY+BwE=;
+	s=k20260515; t=1797875170;
+	bh=gc5BGuA1nm57GpxaGWsk2NNiz13A53d5/u7d4E19olo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VglZSCsp6TrGcYIMTv6BkDFdSk7s3V4FvQYTHbZ0F+86TbXm968azMJpiS/bM2hQ5
-	 Nna7Y5oekF9GvHRTNjWxbvVsRDATmW/WqRMFbMW2QuWW7eVhiFXQOQM9p6RW+Gi+Ds
-	 38QvaADL96gFbSO6zdR08EZMr8PDl6fxau4bM5j6At5wWFCP6DczM4/VqS5P7jncEB
-	 Rbp5EU1jArfrBwVoHRWfVfheGsAZm1kHeYOwSysW9lOPpPotMvOaqYUuSiGP6GNUfR
-	 KZGEU0pRsDMFbovt8o75b46hCz3MfdI0lEK/kU0ORYcoXewX+paLG/LAcosq2kigbm
-	 ygwNijVqjVeBg==
+	b=UokfQMZnGtPSplIclpk2l1eRbiNSURAbO5zejnnSZgWFBnayyScBmibOIYkR6vevQ
+	 kCY/lWHgNpIaINdwhc8tCtEtzCuxY8ARgCve1o37n6oM/h0pWxX1OanZaNKVF7FmYg
+	 rsPPZZstwUWJVWpLbOipvhy7lP9qKL1Wrye5DJGM1eciF/wCa1bjQSkG95xGoDegNy
+	 597muwLd35CV1q38G1pEKBXGMnnHFCRDmjemTikyHT7nhWwkVk8886ry7n1d7C6cRo
+	 +q6FUuWu/Vk45j/3fZG1axCGvHYbQLss9sRfb2dlAMTx19Mo9yNrDEzi6Zolhb0jnN
+	 aH3VMNRdaNkhg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Bard Liao <yung-chuan.liao@linux.intel.com>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: Fangzhi Zuo <jerry.zuo@amd.com>,
+	Harry Wentland <harry.wentland@amd.com>,
+	Dan Wheeler <daniel.wheeler@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	alsa-devel@alsa-project.org,
+	sunpeng.li@amd.com,
+	Rodrigo.Siqueira@amd.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] soundwire: dmi-quirks: Disable ghost Realtek on Lenovo Yoga 7 Pro
-Date: Mon, 21 Dec 2026 12:06:34 -0500
-Message-ID: <20261221171316.1184659-1079-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Serialize HDMI FRL status polling against link detect
+Date: Mon, 21 Dec 2026 12:06:35 -0500
+Message-ID: <20261221171316.1184659-1080-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,290 +78,291 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Bard Liao <yung-chuan.liao@linux.intel.com>
+From: Fangzhi Zuo <jerry.zuo@amd.com>
 
-[ Upstream commit 21f4552fbaafa75628ed7bf7693303920da0545c ]
+[ Upstream commit 3e6272b40c8f8bd7ac1dffeefa950787369d5ff9 ]
 
-Another Lenovo module that has a Realtek device in the ACPI that
-doesn't exist in the physical hardware.
+[WHY]
+The HDMI FRL status polling work can run concurrently with link detect
+after an unplug/replug. Both paths access the same link through DDC and may
+perform FRL link training, while the polling path also reads link state
+without holding dc_lock.
 
-Signed-off-by: Bard Liao <yung-chuan.liao@linux.intel.com>
-Link: https://patch.msgid.link/20260928105640.3014318-2-yung-chuan.liao@linux.intel.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+[HOW]
+Use mutex_trylock() to serialize the complete link walk, FRL status
+polling, and retraining sequence with dc_lock. If the lock is busy,
+defer the background poll to the next 200ms cycle instead of blocking
+an active detect, modeset, or flip.
+
+Signed-off-by: Fangzhi Zuo <jerry.zuo@amd.com>
+Reviewed-by: Harry Wentland <harry.wentland@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `21f4552fbaaf` to the checked-out v7.3.6 tree.** On the
-Lenovo Yoga Pro 7 15IPH11 (`83SN`), firmware advertises a nonexistent
-RT722 codec. A user reported that a duplicate sysfs entry then prevents
-the internal sound card from initializing. This tree already has the
-correct RT722 address filter. The candidate adds the missing model
-match, and the seven-line change passed a local build and focused
-enumeration tests. [Hardware report and maintainer
-response](https://lore-kernel.gnuweeb.org/alsa-devel/SJ2PR11MB842439739B
-72707C25A955FFFF9D2@SJ2PR11MB8424.namprd11.prod.outlook.com/)
+**Recommendation: YES.** This should go into 7.3.y. The bug code is in
+this tree since v7.2, and the patch applies cleanly. A follow-up
+(c396c883a9a8e) depends on this one, so the two should travel together.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-| Step | Record: |
+- **1.1 Subject.** `drm/amd/display:`, verb "Serialize". It adds locking
+  to a background worker that races with link detect.
+- **1.2 Tags.** SoB Fangzhi Zuo (AMD display developer), Reviewed-by
+  Harry Wentland (AMD DC maintainer), Tested-by Dan Wheeler (AMD display
+  QA), SoB Alex Deucher (amdgpu maintainer). There is no Reported-by,
+  Link, Fixes or Cc: stable.
+- **1.3 Body.** After an unplug/replug, the HDMI FRL status poll worker
+  runs at the same time as link detect. Both use DDC on the same link
+  and both may run FRL link training. The poll also reads link state
+  without `dc_lock`. The fix covers the whole link walk with
+  `mutex_trylock(&dm->dc_lock)`. If the lock is busy, the poll is
+  skipped until the next 200 ms cycle.
+- **1.4 Hidden fix?** It is an explicit race fix. Phase 2 shows it also
+  fixes a deadlock that the message does not mention.
+
+## Phase 2: Diff analysis
+
+- **2.1 Scope.** One file, `amdgpu_dm_connector.c`, +21/−14, all in
+  `hdmi_frl_status_polling_work()`. Most of the line count is re-
+  indentation.
+- **2.2 Before and after.**
+  - Before: for each HDMI link with a sink and an active FRL rate, the
+    worker calls `dc_link_frl_poll_status_flag()` with no lock. It takes
+    `dc_lock` only around `dc_link_detect(..., DETECT_REASON_RETRAIN)`.
+  - After: the whole loop, both the poll and the retrain, runs under
+    `dc_lock` taken with trylock. A failed retrain now prints
+    `DRM_ERROR`. The worker still requeues itself unconditionally.
+- **2.3 Bug mechanism.** This is a race, plus a deadlock I found in the
+  code.
+  - **What the unlocked poll does.** `hdmi_frl_poll_status_flag()`
+    (`dc/link/protocols/link_hdmi_frl.c:202`) is not read-only. It does
+    SCDC DDC reads and writes, including clearing the `FRL_START` and
+    `FLT_UPDATE` flags. It programs HPO training patterns through
+    `set_hdmi_training_pattern()` and PHY EQ through
+    `prog_eq_setting()`. It can also run
+    `hdmi_frl_perform_link_training_with_retries()` itself, at
+    `link_hdmi_frl.c:~299`. All of this ran with no lock, at the same
+    time as HPD detect, commits and flips, which all hold `dc_lock`.
+  - **Deadlock (my own finding, not in the message).** In this tree,
+    `amdgpu_dm_commit_streams()` takes `dc_lock` at `amdgpu_dm.c:4624`.
+    When no FRL stream remains, it calls
+    `cancel_delayed_work_sync(&dm->hdmi_frl_status_polling_work)` at
+    `amdgpu_dm.c:4644`, still holding the lock. The old worker blocks in
+    `mutex_lock(&dm->dc_lock)` when `link_update` is true. If the commit
+    holds the lock while the worker is waiting for it, the commit waits
+    for the worker and the worker waits for the lock. That is an AB-BA
+    deadlock. With trylock the worker never blocks, so it cannot happen.
+- **2.4 Quality.** The change is small and easy to check.
+  - **No new deadlock.** I checked `__cancel_work_sync()` in
+    `kernel/workqueue.c:4552-4571`. It disables the work during the
+    flush, so the worker's self-requeue after a failed trylock is
+    refused and the cancel finishes.
+  - **Lockdep.** Lockdep adds no dependency edges for trylock, so this
+    should not create a lockdep report.
+  - **Cost.** Commits and flips may now wait behind a poll or retrain.
+    The DDC reads are short, and the retrain was already done under
+    `dc_lock`.
+
+## Phase 3: Git history
+
+- **3.1 Origin.** The polling worker came with 5c9b8b27a8838 ("Tie FRL
+  support into amdgpu_dm", v7.2-rc1). The unlocked poll has been there
+  since then.
+- **3.2 Fixes tag.** None to follow. The bug comes from 5c9b8b27a8838,
+  which is in this tree.
+- **3.3 File history.**
+  - df94112ceebfb (frl_link_rate gate, v7.3-rc1) is in this tree, and
+    the patch context includes it.
+  - Mainline also has 11b7722b8ac69 (KUnit refactor that makes the
+    function non-static). It is not in this tree, but it only changes
+    the signature line, which is outside the patch context.
+  - The follow-up **c396c883a9a8e** ("Skip HDMI FRL status polling while
+    link is down", v7.4-rc1) fixes a DMCUB wedge on FRL hotplug. Its
+    message says "The check runs under dc_lock", so it is built on this
+    candidate.
+- **3.4 Author.** Fangzhi Zuo is the author of the FRL polling code and
+  its related fixes.
+- **3.5 Dependencies.** None. Upstream it is 3e6272b40c8f8, in v7.4-rc1.
+  `git apply --check` succeeds on v7.3.6.
+
+## Phase 4: Mailing list
+
+- **4.1–4.5.** I could not find the thread.
+  - `b4 dig` failed: "Server returned an error" on every lookup.
+  - `lei q` subject searches on lore returned no matching message.
+  - So I found no review discussion, no stable nomination and no NAK.
+    The review and test tags are the only evidence of review.
+
+## Phase 5: Semantic analysis
+
+- **5.1 Function.** Only `hdmi_frl_status_polling_work()` changes.
+- **5.2 Scheduling.** `amdgpu_dm_commit_streams()` queues it every 200
+  ms while an FRL stream is active, and cancels it under `dc_lock`
+  (`amdgpu_dm.c:4639-4645`).
+- **5.3 Callees.** `dc_link_frl_poll_status_flag()` →
+  `hdmi_frl_poll_status_flag()` does DDC I/O, HW programming and link
+  training. `dc_link_detect()` does the retrain.
+- **5.4 Reachability.** Any system with an HDMI 2.1 FRL sink on
+  supported AMD hardware hits this. Plug, unplug and modeset are enough;
+  no special privilege is needed.
+- **5.5 Similar code.** The other `dc_lock` users in `amdgpu_dm.c` (boot
+  detect at line 2557, resume detect at line 2018, HPD) all hold the
+  lock around detect. The poll worker was the outlier.
+
+## Phase 6: Local tree
+
+- **6.1 Code present?** Yes. The local function body
+  (`amdgpu_dm_connector.c:3164-3197`) matches the pre-image exactly.
+- **6.2 Apply.** It applies cleanly. The only difference is `static
+  void` versus `void`, and that line is outside the hunk. `DRM_ERROR` is
+  available here through `amdgpu.h` → `amdgpu_ring.h` → `drm_print.h`.
+- **6.3 Already fixed?** No. Neither this commit nor c396c883 is in
+  v7.3..HEAD.
+
+## Phase 7: Subsystem
+
+- **7.1** amdgpu display (DRM driver). Importance: **IMPORTANT** (a
+  widely used GPU driver).
+- **7.2** Very active. FRL is new in 7.2 and 7.3 and is receiving a
+  stream of fixes.
+
+## Phase 8: Impact and risk
+
+- **8.1 Who is affected.** AMD GPU users with an HDMI FRL (HDMI 2.1)
+  display.
+- **8.2 Trigger.** Hotplug or replug, or a modeset, while the poll is
+  running. It is timing-dependent but happens every 200 ms while FRL is
+  active.
+- **8.3 Severity.** Concurrent link training and PHY programming can
+  break FRL training, leaving a blank display after replug. The deadlock
+  would hang the atomic commit and the display stack. Severity is
+  **MEDIUM-HIGH**.
+- **8.4 Risk versus benefit.** Benefit is moderate to high. Risk is low:
+  one function, trylock with a skip-on-busy fallback, and it was tested
+  by AMD QA.
+
+## Phase 9: Synthesis
+
+- **For backporting:**
+  - It is a real race: unlocked HW programming and link training against
+    detect and modeset.
+  - The trylock also removes an AB-BA deadlock with
+    `cancel_delayed_work_sync()` under `dc_lock`.
+  - It is small, applies cleanly, and has the maintainer's review and QA
+    testing.
+  - It is the prerequisite for the follow-up DMCUB-wedge fix
+    c396c883a9a8e.
+- **Against:** no user report or lore thread was found, and the deadlock
+  is my own code analysis, not a reported failure.
+- **Stable rules:**
+
+| Rule | Result |
 |---|---|
-| 1.1 | **Subsystem:** `soundwire: dmi-quirks`. **Action:** “Disable.”
-The subject identifies the ghost Realtek device and the affected Lenovo
-model. |
-| 1.2 | The complete trailers are `Signed-off-by: Bard Liao <yung-
-chuan.liao@linux.intel.com>`, `Link:` to the September 28 submission,
-and `Signed-off-by: Vinod Koul <vkoul@kernel.org>`. There are no other
-trailers. [Linked
-submission](https://patch.msgid.link/20260928105640.3014318-2-yung-
-chuan.liao@linux.intel.com) |
-| 1.3 | The body identifies the root cause as an ACPI device with no
-physical counterpart. It gives no kernel version, error message, or test
-result. The probe failure is documented separately in the hardware
-report. |
-| 1.4 | This is an explicit firmware workaround. The short message
-understates its impact on sound-card registration. |
+| 1. Obviously correct and tested | PASS (Tested-by, simple trylock
+pattern) |
+| 2. Fixes a real bug | PASS (unlocked training against detect) |
+| 3. Important issue | PASS (blank display, possible deadlock) |
+| 4. Small and contained | PASS (one function, +21/−14) |
+| 5. No new features or APIs | PASS |
+| 6. Applies to this tree | PASS (clean) |
 
-### Phase 2 — Diff
+- **9.3 Exception category.** None applies.
+- **9.4 Decision:** YES. c396c883a9a8e should be queued together with
+  it.
 
-| Step | Record: |
-|---|---|
-| 2.1 | One hunk, one file, **7 additions and 0 deletions** in
-`drivers/soundwire/dmi-quirks.c`. It adds one `adr_remap_quirk_table[]`
-entry and changes no function. |
-| 2.2 | Before the change, `83SN` retains the ACPI address
-`0x000330025d072201`. Afterward, the `LENOVO` vendor and `83SN` product
-match selects `ghost_realtek`, which maps that link-3 RT722 address to
-zero. `find_slave()` then skips the child before registration. [Address
-map](/home/sasha/linux-cve/drivers/soundwire/dmi-quirks.c:105) ·
-[Enumeration check](/home/sasha/linux-cve/drivers/soundwire/slave.c:125)
-|
-| 2.3 | **Hardware-description bug.** Suppressing the phantom codec
-during discovery keeps it out of the peripheral list used to construct
-the sound card. |
-| 2.4 | The fix reuses the same map as neighboring Lenovo entries. Its
-scope is narrow, with one qualification: `DMI_MATCH` uses substring
-matching for both fields. The subsequent codec-address comparison is
-exact. [DMI matching](/home/sasha/linux-
-cve/drivers/firmware/dmi_scan.c:847) · [Address
-comparison](/home/sasha/linux-cve/drivers/soundwire/dmi-quirks.c:251) |
+## Verification
 
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 | Blame identifies `4dab2b904414f` as the addition of
-`ghost_realtek` and the `83QK` and `83SF` entries. Release ancestry
-places that workaround first in v7.2. The firmware defect’s introduction
-date is unknown. |
-| 3.2 | No `Fixes:` target was supplied. The original workaround
-documents that an ACPI-only codec confuses sound-card construction from
-firmware topology. |
-| 3.3 | File history shows other model-specific uses of the same map,
-including `ca02ffd4975ca` and `6d49beec658f6`. The September submission
-is a two-patch series. The candidate stands independently. |
-| 3.4 | `MAINTAINERS` lists both author Bard Liao and signer Vinod Koul
-as SoundWire maintainers. Liao’s local subsystem history includes
-`b7a5d101d7d26`, which added the global ghost-address list.
-[Maintainers](/home/sasha/linux-cve/MAINTAINERS:25714) |
-| 3.5 | The address map, Intel override callback, and zero-address skip
-all exist at `HEAD`. The neighboring upstream `83QM` entry is patch
-context only. |
-
-### Phase 4 — Mailing lists and hardware evidence
-
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the patch ID. `-a` found a September 11
-standalone posting and a September 28 resend as patch 1/2, both labeled
-v1. The latter matches the commit. The retrieved thread contains Koul’s
-acknowledgment of application to his subsystem tree and no objection or
-stable nomination for patch 1. [First
-posting](https://lists.openwall.net/linux-kernel/2026/09/11/102) ·
-[Series response](https://lkml.indiana.edu/hypermail/linux/kernel/2610.0
-/05583.html) |
-| 4.2 | `b4 dig -w` and the message headers show the resend went to
-Vinod Koul and `linux-sound`, with `linux-kernel`, Pierre-Louis Bossart,
-Peter Ujfalusi, and Bard Liao copied. Charles Keepax’s `Reviewed-by`
-reply explicitly names patch **2/2**. |
-| 4.3 | Fabio Lima reported a duplicate sysfs entry during probe and
-failure of internal audio on `LENOVO 83SN`. Liao identified this exact
-commit as the fix. A separate hardware report documents the real RT721,
-phantom RT722, duplicate `SDW3-Playback-SimpleJack` name, and an
-equivalent DMI/address workaround. The total affected population is
-unknown. [Mailing-list report](https://lore-kernel.gnuweeb.org/alsa-deve
-l/SJ2PR11MB842439739B72707C25A955FFFF9D2@SJ2PR11MB8424.namprd11.prod.out
-look.com/) · [Hardware test and
-findings](https://github.com/tpsteiner/yoga-83sn-speaker-fix#the-issue)
-|
-| 4.4 | Patch 2, `e0cb731652a1b`, addresses a different codec, the RT711
-on a Yoga Slim 7. Patch 1 uses none of its changes. [Series response](ht
-tps://lkml.indiana.edu/hypermail/linux/kernel/2610.0/05583.html) |
-| 4.5 | No stable-specific nomination or objection was verified. Direct
-stable-archive queries returned HTTP 403/404, and the indexed search
-found no relevant stable discussion. |
-
-### Phase 5 — Code semantics
-
-| Step | Record: |
-|---|---|
-| 5.1 | The changed object is `adr_remap_quirk_table[]`. Its consumer is
-`sdw_dmi_override_adr()`. |
-| 5.2 | Intel installs that function as `.override_adr`. `find_slave()`
-invokes it during ACPI discovery, including the duplicate-child check.
-[Intel callback](/home/sasha/linux-
-cve/drivers/soundwire/intel_auxdevice.c:289) · [ACPI
-callers](/home/sasha/linux-cve/drivers/soundwire/slave.c:149) |
-| 5.3 | The override calls `dmi_first_match()` and looks up the supplied
-address in the selected map. `sdw_acpi_find_one()` returns before
-`sdw_slave_add()` when `find_slave()` rejects the zero address. [Local
-discovery path](/home/sasha/linux-cve/drivers/soundwire/slave.c:181) |
-| 5.4 | The call path is `intel_link_probe()` → `sdw_bus_master_add()` →
-`sdw_acpi_find_slaves()` → `sdw_acpi_find_one()` → `find_slave()`. Intel
-collects the resulting slaves for SOF machine selection. This happens
-during driver probe without a userspace audio request. [Bus
-registration](/home/sasha/linux-cve/drivers/soundwire/bus.c:130) ·
-[Peripheral collection](/home/sasha/linux-
-cve/drivers/soundwire/intel_init.c:263) · [SOF machine
-selection](/home/sasha/linux-cve/sound/soc/sof/intel/hda.c:1423) |
-| 5.5 | Local Lenovo products `83QK` and `83SF` already use this exact
-RT722 map. The global ghost list covers a different address. [Local
-Lenovo entries](/home/sasha/linux-cve/drivers/soundwire/dmi-
-quirks.c:224) |
-
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138e`.
-The target file, address map, and enumeration path exist. The local
-quirk table lacks `83SN`. |
-| 6.2 | **Use the commit’s standard diff.** `git apply --check` passed
-at a five-line offset. Applying it to a temporary copy inserted `83SN`
-between `83QK` and `83SF`, with exactly seven additions. The supplied
-20-line-context diff failed, and a three-way file merge conflicted
-around the missing `83QM` context. No code adjustment or prerequisite
-backport is needed. |
-| 6.3 | Scoped code and history searches found no equivalent local
-`83SN` fix. The baseline test confirmed that the checkout still accepts
-the phantom address. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL** for this change. The affected object belongs to
-the Intel SoundWire driver and the quirk selects a particular laptop
-model. [Build wiring](/home/sasha/linux-
-cve/drivers/soundwire/Makefile:30) |
-| 7.2 | The latest 20 local SoundWire commits show active work on
-controller drivers, stream validation, and model-specific quirks. The
-Lenovo change follows an established table pattern. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 | Affected users run the Intel SoundWire/ACPI audio path on a
-matching Lenovo `83SN` whose firmware advertises the phantom RT722.
-[Driver configuration](/home/sasha/linux-
-cve/drivers/soundwire/Kconfig:36) |
-| 8.2 | Normal driver probe encounters the bad firmware description.
-Timing and unprivileged user actions are unnecessary. |
-| 8.3 | **HIGH functional severity on the affected laptop.** The
-reported collision prevents the internal sound card from registering.
-This establishes user impact independently of any crash or security
-claim. [Hardware report](https://lore-kernel.gnuweeb.org/alsa-devel/SJ2P
-R11MB842439739B72707C25A955FFFF9D2@SJ2PR11MB8424.namprd11.prod.outlook.c
-om/) |
-| 8.4 | **High benefit for affected users, low regression risk.** The
-fix removes the false device early. Tests preserved the RT721 address,
-an RT722 address on another link, and behavior on control systems. |
-
-### Phase 9 — Synthesis and stable rules
-
-| Step | Record: |
-|---|---|
-| 9.1 | **For:** model-specific failure report, maintainer
-identification of the fix, existing local mechanism, successful build
-and behavior tests. **Against:** limited model coverage, substring
-matching, and a context conflict if using a three-way merge.
-**Unverified:** an on-hardware boot of this exact v7.3.6 build, the
-first affected firmware revision, and stable-list discussion. |
-| 9.2 | **1. Correct and tested — PASS.** Patched object built, focused
-tests passed, and equivalent hardware behavior is documented. **2. Real
-user bug — PASS.** Internal audio probe failure reported on `83SN`. **3.
-Important issue — PASS.** Loss of the internal sound card. **4. Small
-and contained — PASS.** Seven lines in one table. **5. No new feature or
-API — PASS.** Existing address map reused. **6. Applies locally —
-PASS.** Standard diff applied and its result was tested. |
-| 9.3 | **Hardware quirk/workaround.** The local stable rules explicitly
-include hardware quirks that fix real user problems. [Stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8) |
-| 9.4 | The benefit of fixing a documented sound-card registration
-failure outweighs the narrow matching risk in this tree. |
-
-### Verification
-
-- **Phase 1:** Located the non-merge commit on `origin/master` with a
-  path-limited subject search. Read its full message and all three
-  trailers with `git show`.
-- **Phase 2:** Checked `git show --numstat`, the full hunk, the local
-  address map, and the DMI matching implementation. Confirmed one table
-  entry, two DMI conditions, and one exact codec address.
-- **Phase 3:** Ran scoped blame, file history, author history, helper-
-  name searches, and release ancestry checks. Read the original
-  workaround and related commits. Verified the maintainers against the
-  local `MAINTAINERS` file.
-- **Phase 4:** Ran `b4 dig`, `-a`, `-w`, and `-m`. Initial HTTP 503
-  failures for recipient and thread retrieval were recovered on retry.
-  Read the five-message series mailbox, the earlier submission, the
-  independent hardware report, and Liao’s reply. Direct stable-list
-  searches remained inconclusive.
-- **Phase 5:** Traced the callback, both `find_slave()` callers, slave
-  registration, Intel peripheral collection, and SOF machine selection
-  in local source. Compared the sibling Lenovo entries and global map.
-- **Phase 6:** Verified `HEAD` against the Makefile, checked local
-  history and ancestry, tested both patch context widths, and tested a
-  three-way file merge. Inspected the successfully patched temporary
-  copy and confirmed the checkout’s source file was unchanged.
-- **Phase 7:** Read the SoundWire Kconfig, Makefile, subsystem
-  maintainer entry, and latest 20 path-limited subsystem commits.
-- **Phase 8:** Built the patched `dmi-quirks.o` with the local kernel
-  build system. Ran the local DMI matching, address override, and
-  `find_slave()` code with simulated firmware inputs. **8/8 cases passed
-  before and 8/8 after.** Only the target model’s link-3 RT722 changed
-  from accepted to skipped. These were object and logic tests; the
-  hardware evidence comes from the cited reports.
-- **Phase 9:** Checked the six requested criteria against the local
-  stable rules, the verified patch result, and the documented hardware
-  failure.
+- [Phase 1] I read the full message of upstream 3e6272b40c8f8 in linux-
+  next/master. The tags are as listed above.
+- [Phase 2] I read `hdmi_frl_poll_status_flag()`: it does DDC writes,
+  `set_hdmi_training_pattern`, `prog_eq_setting` and
+  `hdmi_frl_perform_link_training_with_retries()`, all with no lock.
+- [Phase 2] `amdgpu_dm.c:4624-4650` calls `cancel_delayed_work_sync()`
+  on the poll work while holding `dc_lock`. The old worker does
+  `mutex_lock(&dm->dc_lock)` (local lines 3187-3190).
+- [Phase 2] `kernel/workqueue.c:4552-4571`: `__cancel_work_sync` uses
+  `WORK_CANCEL_DISABLE` during the flush, so the self-requeue is
+  refused.
+- [Phase 3] `git describe --contains`: 5c9b8b27a8838 is in v7.2-rc1,
+  df94112ceebfb in v7.3-rc1, 3e6272b40c8f8 and c396c883a9a8e in
+  v7.4-rc1.
+- [Phase 3] `git log -L` on the function from v7.3 to the candidate
+  shows only 11b7722b8ac69 (KUnit refactor, signature only) and the
+  candidate.
+- [Phase 3] `git show c396c883a9a8e`: its message relies on the poll
+  running under `dc_lock`.
+- [Phase 4] `b4 dig` failed with "Server returned an error". `lei`
+  subject searches returned no matching message. UNVERIFIED: review
+  discussion.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` of the
+  candidate succeeds.
+- [Phase 6] `DRM_ERROR` is reachable through `amdgpu.h` →
+  `amdgpu_ring.h` (`drm/drm_print.h`).
+- UNVERIFIED: no user or bug report; the deadlock is not observed in the
+  field. I did not build the patch; I only checked that it applies and
+  that its headers resolve.
 
 **YES**
 
- drivers/soundwire/dmi-quirks.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../display/amdgpu_dm/amdgpu_dm_connector.c   | 35 +++++++++++--------
+ 1 file changed, 21 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/soundwire/dmi-quirks.c b/drivers/soundwire/dmi-quirks.c
-index 62a10398a973d..7156261743678 100644
---- a/drivers/soundwire/dmi-quirks.c
-+++ b/drivers/soundwire/dmi-quirks.c
-@@ -249,6 +249,13 @@ static const struct dmi_system_id adr_remap_quirk_table[] = {
- 		},
- 		.driver_data = (void *)ghost_realtek,
- 	},
-+	{
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "83SN"),
-+		},
-+		.driver_data = (void *)ghost_realtek,
-+	},
- 	{
- 		.matches = {
- 			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+index 646be46bae724..3782889d762aa 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+@@ -3183,26 +3183,33 @@ static void hdmi_frl_status_polling_work(struct work_struct *work)
+ 	struct dc *dc = dm->dc;
+ 	struct dc_link *dc_link;
+ 	bool link_update = false;
++	bool link_detected;
+ 
+-	for (int i = 0; i < MAX_LINKS; i++) {
+-		dc_link = dc->links[i];
++	/* Defer to the next cycle rather than block on a busy dc_lock. */
++	if (mutex_trylock(&dm->dc_lock)) {
++		for (int i = 0; i < MAX_LINKS; i++) {
++			dc_link = dc->links[i];
+ 
++			if (!dc_link || !dc_link->local_sink)
++				continue;
+ 
+-		if (!dc_link || !dc_link->local_sink)
+-			continue;
+-
+-		if (!dc_is_hdmi_signal(dc_link->connector_signal))
+-			continue;
++			if (!dc_is_hdmi_signal(dc_link->connector_signal))
++				continue;
+ 
+-		if (dc_link->frl_link_settings.frl_link_rate == 0)
+-			continue;
++			if (dc_link->frl_link_settings.frl_link_rate == 0)
++				continue;
+ 
+-		link_update = dc_link_frl_poll_status_flag(dc_link);
+-		if (link_update) {
+-			mutex_lock(&dm->dc_lock);
+-			dc_link_detect(dc_link, DETECT_REASON_RETRAIN);
+-			mutex_unlock(&dm->dc_lock);
++		link_update =
++			dc_link_frl_poll_status_flag(dc_link);
++			if (link_update) {
++				link_detected =
++					dc_link_detect(
++						dc_link, DETECT_REASON_RETRAIN);
++				if (!link_detected)
++					DRM_ERROR("HDMI FRL retrain failed\n");
++			}
+ 		}
++		mutex_unlock(&dm->dc_lock);
+ 	}
+ 
+ 	queue_delayed_work(dm->hdmi_frl_status_polling_wq,
 -- 
 2.53.0
 
