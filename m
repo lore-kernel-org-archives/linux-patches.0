@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873213;
-	b=wjNV0ZVnT5Kgpx3LbRPgwLWSdLMH9fZ4QyabyD8qp7ll9QoObiGEFrjSDLSrgAGy+mki
-	 wKTTIgFmym9gjW1sEdq91sPZ+WPAK6OH0q8Jm0UFXT1UzzggT8Ou46MWdmGDZp8QO87qd
-	 70qI63y0u46haCc2uY0GcFgiJL9RmtGsbrN2FjzNgM1z588348QFWHEvbVymcrJyQh85m
-	 8GwlbLHKsZ86zudaKSBbBx3K2rhUoNX1dtmDpeLXsEXbNcdjMfKuYppjh6I3VzWiLKrL3
-	 ZyvdFOVkcsiX42hsUNG+C2WvRGI3bh59ZmPZr/7dVcflyiiI9/tIlgbza9EikrX99Cg==
+	t=1797873214;
+	b=1MOHYUfg4FzNzl+dzjQbVIXduRmAUZu9KaqTFQyydwDo4yvldBY4R1mDMaUox3AAhl1Z
+	 mpcmr5fiRZ48qiQ0CbushhE1OgAERFngRaMsvPQG4SJ5tmbKcMNG+buYI2smerH6UmZYJ
+	 E6nFqiCbNjZnaydu390JsSZgrYpkE5T/ODHBbm+VmC3CMBo+ypJ+zRfYAlDf5wjrYcSOI
+	 eMsu3yFst2Ls5Af8qzXyTqhG+5NIN44N9YpRC4CY+/rg7klCVF4IWgvtYAp38jGl3flVb
+	 F8cIcJJffUYhYMrMX4Neoibz8HOU67ndD2OXm24Zgrk30mwaF75o7+6ctMsXDj9JVkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873213;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873214;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=zt8kIcyhHuKAq9rgrJ1qqc0mK+Gr1C+2EqQXyMb4pG0=;
-	b=A0hq6V+5lJkyX4PYzldUxiOZWpm2vmgrNHC4UhekYUSSzc3x9APwmLnpOmqnprzkSbfM
-	 KfjjVP4OvYTyfqYYKjd78Xovr4SRlu5z/XuAL3bAHHPnyyyco/d45b5JaCuyieEtOw1GR
-	 mM1iLki6wuoWJc7/xAZhIY8IPblE4AxzNbVmY2yNgdhN3wHXmUKJ+9YypPqsFVBglNHwb
-	 1C+TBg59iPcklZ3laLn8pqbKgQ5tWfXJll7N6g7gv7M26M9sszdfuLzzBrm8ZxfV8EfWu
-	 qcn0WOXUCF/BP5yiYIj7IbtpQvn2WVapFYp+olZLeUwXIi3rOWBTt6Tg1rJI6E8Hm4Q==
+	bh=h4t1o+uLDGlCl5WMIxzT59SpuhuQgznOMckFmXXTf0A=;
+	b=FINks9w9EWqPMGxnbjzZ+M8KrDmOF9+kymr07TOvKjsBOZvUoUymVifofbvpy3Nq5QQI
+	 NwIVuRWAl625E9xtlSUZibkfEufivJx9BSTtqE3jWG+EEm9pmpZhPK+388wW9aYTXG3pH
+	 HDMb2VLmaTULzOO6Dg89VZw98FVPiZ7+jb308f5FcwNzh8PAg28tUbfcK9vGsV50N4+Ym
+	 RPfalIG/fm29lMl83W5fmO5PM/MTT5/LT6PxZ+tqdKDcr1WHjsP6RQ/LoI8ZtGOs5nqcG
+	 FcJMZ1n/E3MA8qqx08QVNpt6L3sf9Yvge46iOxhlqlCNMRK21FedOwREQPpY1pJ7ABw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i+IR27Rp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGURx4Mf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB1C1606A339;
-	Mon, 21 Dec 2026 17:13:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83686606A689;
+	Mon, 21 Dec 2026 17:13:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i+IR27Rp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AF361F00AE7;
-	Mon, 21 Dec 2026 17:13:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGURx4Mf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 566B21F000DA;
+	Mon, 21 Dec 2026 17:13:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873212;
-	bh=zt8kIcyhHuKAq9rgrJ1qqc0mK+Gr1C+2EqQXyMb4pG0=;
+	s=k20260515; t=1797873214;
+	bh=h4t1o+uLDGlCl5WMIxzT59SpuhuQgznOMckFmXXTf0A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i+IR27RpWGfxiL/v15j9Nu2IBCeIqzXhGVIpNJdY3h4PjxIVFPq4rCHk4yskiIPoG
-	 nGlNG2sAN7Ueo4WxUp+vUsOpDLdNrmH8WzrsxVLOaR9eTPaf0k4z42uJrZUsXdbdI9
-	 VwDlngh/Yy/qZMXi2eYMI9ltmtdN1VVUwXVDy3uw65/VQQUbOJ4JrZOgLmgNxQr529
-	 HrYCl7dwmJpYmjMQEZSM8v5rrq3YCEIa7ICDCcBmvPiIMz9lREsLutA+YlacDKVMYW
-	 j+90qcLD3xfuuxXhVG51ePj5mwH08cw2C9JzqknIcwhh0LELDfDxwWJHDcUnOrJeGI
-	 DkbINLORpJhqg==
+	b=cGURx4MfbLXLR59y3ZF/f/QIz8bsTuMv7crH5RBMvrL8Dp4EkRqCLRryhmPrCGtkw
+	 v11XWhnbEi0X2xVGy5qsOLBWihGs/ymUEFQT1l5vWXlYxsznxtspiRAHv8z0smHNdl
+	 GsdSJDdnW2vLtFxu7sZchP0aqbZRxqavq2xYOLnsha652rm5W3n3232vf4v0dO95pr
+	 yrz4Fgm/Og5l18EdEklOmzXs5eKbx/daJePXiT3PiGp0JdBjfnefIco0RA1E2YvXoA
+	 97Z2Avq7zZ2UPueKmmIosFggKMV7QugkJvmpPR6KCKO6dRaS3lc9FZdV5Ns6vvEA19
+	 FB6pbiECt49vA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Randy Dunlap <rdunlap@infradead.org>,
-	Jonathan Corbet <corbet@lwn.net>,
+Cc: Yilin Chen <1479826151@qq.com>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-doc@vger.kernel.org,
+	ojeda@kernel.org,
+	alex.gaynor@gmail.com,
+	wedsonaf@gmail.com,
+	rust-for-linux@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] docs: kernel-doc: inform that '@' applies to other fields
-Date: Mon, 21 Dec 2026 11:48:45 -0500
-Message-ID: <20261221171316.1184659-10-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] rust: configfs: fix release safety documentation
+Date: Mon, 21 Dec 2026 11:48:46 -0500
+Message-ID: <20261221171316.1184659-11-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,265 +72,292 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Randy Dunlap <rdunlap@infradead.org>
+From: Yilin Chen <1479826151@qq.com>
 
-[ Upstream commit 5fccf2b932d6bfbf5340d9087b533f6821d6d9bc ]
+[ Upstream commit 17ca0bc06bb246d9488556f3f16ad6f37a4fc5ad ]
 
-The '@' sign applies to struct members, union members, and enum
-values as well as function parameters. Document that.
+ItemOperationsVTable<Group<Data>, Data>::release() receives a pointer
+to a config_item, not a config_group.
 
-Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
-Signed-off-by: Jonathan Corbet <corbet@lwn.net>
-Message-ID: <20260911184213.4143776-1-rdunlap@infradead.org>
+The old Safety docs described the pointer as a config_group embedded in
+Group<Parent>. Update them to state that the pointer must be the cg_item
+field of a config_group embedded in a valid Group<Data>.
+
+Assisted-by: Codex:GPT-5
+Signed-off-by: Yilin Chen <1479826151@qq.com>
+Link: https://msgid.link/tencent_9FAFC60382D724C608F0F6BFABFC63BB6707@qq.com
+Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The documentation correction in `5fccf2b932d6` should be backported to
-the checked-out **Linux v7.3.6** tree. Its guide says `@name` denotes a
-function parameter. I ran this tree’s kernel-doc on four examples and
-verified that it also formats struct members, union members, and enum
-values exactly as the patch describes. The patch applies cleanly and
-changes one sentence.
+I recommend backporting `17ca0bc06bb24` to the checked-out **Linux
+v7.3.6** tree. Its safety documentation gives the wrong pointer type and
+names `Group<Parent>` in a callback parameterized by `Data`. The
+correction matches both the C caller and the Rust implementation. The
+upstream commit applies cleanly, and I verified that it changes only the
+two documentation lines. [Local callback](/home/sasha/linux-
+cve/rust/kernel/configfs.rs:469)
 
-### Phase 1 · Commit message
+### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `docs: kernel-doc`. The action verb is
-  “inform.” The stated intent is to document the other meanings of `@`
-  in kernel-doc descriptive text.
-- **1.2 Record:** The complete trailer list is `Signed-off-by: Randy
-  Dunlap <rdunlap@infradead.org>`, `Signed-off-by: Jonathan Corbet
-  <corbet@lwn.net>`, and `Message-ID:
-  <20260911184213.4143776-1-rdunlap@infradead.org>`. There are no other
-  trailers.
-- **1.3 Record:** The author identifies an omission in the guide and
-  names the three missing cases. The message reports no crash, build
-  failure, affected release, or user incident.
-- **1.4 Record:** This is an explicit documentation correction. The diff
-  contains no hidden implementation fix.
+- **1.1 Record:** Subsystem `rust: configfs`. Action `fix`. The subject
+  identifies the release callback’s safety documentation as the target.
+- **1.2 Record:** The four trailers are `Assisted-by: Codex:GPT-5`,
+  `Signed-off-by: Yilin Chen <1479826151@qq.com>`, `Link: https://msgid.
+  link/tencent_9FAFC60382D724C608F0F6BFABFC63BB6707@qq.com`, and
+  `Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>`. There are
+  no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
+  stable `Cc` trailers. [Original submission](https://msgid.link/tencent
+  _9FAFC60382D724C608F0F6BFABFC63BB6707@qq.com)
+- **1.3 Record:** The author identifies two errors in the precondition.
+  The argument points to the `cg_item` field of a C `config_group`, and
+  that group belongs to a Rust `Group<Data>`. The message gives no
+  affected version, crash, reproducer, or runtime symptom.
+- **1.4 Record:** This is an explicit documentation fix. The diff
+  contains no hidden change to pointer arithmetic, ownership, or
+  teardown.
 
-### Phase 2 · Diff
+### Phase 2 — Diff
 
-- **2.1 Record:** One file, `Documentation/doc-guide/kernel-doc.rst`,
-  with two lines added and one removed. One prose hunk changes. No
-  function is modified.
-- **2.2 Record:** The `@parameter` entry formerly named only function
-  parameters. The replacement also names struct members, union members,
-  and enum values. It preserves the explanation that `@` provides
-  formatting without creating a cross-reference. [Local
-  guide](/home/sasha/linux-cve/Documentation/doc-guide/kernel-
-  doc.rst:424)
-- **2.3 Record:** The defect is incomplete reference documentation. A
-  reader looking up inline markup receives an incomplete list of
-  supported uses.
-- **2.4 Record:** The change is minimal and matches the tested formatter
-  output. It edits no parser, build rule, API, or running-kernel path.
+- **2.1 Record:** One file, `rust/kernel/configfs.rs`, one hunk, two
+  lines added and two removed. The only affected declaration is
+  `ItemOperationsVTable<Group<Data>, Data>::release()`.
+- **2.2 Record:** Before, the comment required a pointer to a
+  `config_group` embedded in `Group<Parent>`. After, it requires a
+  pointer to that C group’s `cg_item` field inside a valid
+  `Group<Data>`. The callback body is identical.
+- **2.3 Record:** The defect is an incorrect unsafe-callback contract. C
+  declares `release(struct config_item *)`, and `struct config_group`
+  declares `cg_item` as a `struct config_item`. Rust recovers the C
+  group through `cg_item`, then recovers `Group<Data>` through its
+  embedded group. The new wording describes both operations. [C group
+  layout](/home/sasha/linux-cve/include/linux/configfs.h:77) · [C
+  callback type](/home/sasha/linux-cve/include/linux/configfs.h:213) ·
+  [Rust projections](/home/sasha/linux-cve/rust/kernel/configfs.rs:474)
+- **2.4 Record:** The change is surgical and verifiable from both sides
+  of the interface. Applying it to a copy of the target file preserved
+  every non-rustdoc line. The extracted safety section also rendered
+  correctly with `rustdoc`.
 
-### Phase 3 · Git history
+### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the sentence to Jani Nikula’s
-  `17defc282fe6`, “Documentation: add meta-documentation for Sphinx and
-  kernel-doc.” Ancestry checks place it after v4.7 and in v4.8-rc1,
-  v4.8, and local `HEAD`. The wording dates to v4.8.
-- **3.2 Record:** There is no `Fixes:` target to follow. The origin
-  above was established independently through blame.
-- **3.3 Record:** File history includes `dd3e817e879c8`, which added
-  nearby `%CONST` examples, and `213a1765719d4`, which documented
-  `define` elsewhere in the guide. Neither is a prerequisite. The latter
-  accounts for the **only** file difference between local `HEAD` and the
-  candidate’s parent.
-- **3.4 Record:** Randy Dunlap is a listed documentation reviewer and
-  authored earlier guide corrections, including the `%CONST` examples.
-  Jonathan Corbet, who signed off and committed the change, is the
-  listed documentation maintainer. [MAINTAINERS](/home/sasha/linux-
-  cve/MAINTAINERS:7793)
-- **3.5 Record:** The commit cites no prerequisite. It uses existing
-  markup, and its diff applies independently to the local file.
+- **3.1 Record:** Blame on both local `HEAD` and the candidate’s parent
+  attributes the erroneous lines to `446cafc295bfc`, Andreas Hindborg’s
+  original Rust configfs implementation. Ancestry checks place its first
+  mainline release in v6.16. It is an ancestor of local `HEAD`.
+- **3.2 Record:** There is no `Fixes` trailer to follow. I inspected the
+  introducing commit identified by blame instead.
+- **3.3 Record:** Local file history includes `b91e8d8c2ed97`, which
+  corrected subsystem callback data offsets, and `30b2dd20a4d89`, which
+  added thread-safety bounds. Both address separate implementation
+  issues. The upstream merge `6c1fa55e287a6` likewise distinguishes the
+  safety-comment correction from the two functional fixes.
+- **3.4 Record:** Yilin Chen is a contributor to this code. The path-
+  limited author history includes the configfs thread-safety fix and
+  safety-documentation corrections for Rust miscdevice and DRM.
+  `MAINTAINERS` lists Andreas Hindborg as the Rust configfs maintainer.
+  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:6609)
+- **3.5 Record:** The candidate introduces no symbol or type dependency.
+  The required callback, field, Rust container, and raw `Arc` conversion
+  all exist in this checkout. The clean application test confirms it
+  stands alone.
 
-### Phase 4 · Mailing lists
+### Phase 4 — Mailing list
 
-- **4.1 Record:** `b4 dig` matched the submission by author and subject
-  after its patch-ID query returned a server error. `b4 dig -a` found
-  one revision, v1. The retrieved thread contains the patch and Corbet’s
-  reply, “Applied, thanks.” Neither message raises an objection,
-  requests changes, or nominates it for stable.
-  [Submission](https://lore.kernel.org/linux-
-  doc/20260911184213.4143776-1-rdunlap@infradead.org/) · [Maintainer
-  reply](https://lore.kernel.org/linux-
-  doc/87a4pi9w30.fsf@trenco.lwn.net/)
-- **4.2 Record:** `b4 dig -w` identified Randy Dunlap, Jonathan Corbet,
-  Shuah Khan, Mauro Carvalho Chehab, `linux-doc`, and `linux-kernel`.
-  Corbet’s reply confirms his involvement. The thread contains no
-  independent test report.
-- **4.3 Record:** There is no `Reported-by:` or bug-report link, and the
-  retrieved thread identifies no affected-user count.
-- **4.4 Record:** The submission was a single unnumbered `[PATCH]`. `b4`
-  found no companion patch or later revision.
-- **4.5 Record:** A web search restricted to the stable archive returned
-  no results. Direct archive queries were inaccessible, so separate
-  stable-list discussion remains **unverified** and carries no weight in
-  the decision.
+- **4.1 Record:** `b4 dig` matched the commit to v2 by patch ID. It
+  found v1 on July 7, 2026, and v2 on July 8. Hindborg proposed the
+  exact field-and-container wording during v1 review. Chen adopted it in
+  v2. The six archived messages contain no NAK, outstanding technical
+  objection, or stable nomination. [Maintainer’s
+  review](https://lore.kernel.org/all/87se5ugeuq.fsf@t14s.mail-host-
+  address-is-not-set/) · [v2 thread](https://lore.kernel.org/all/tencent
+  _9FAFC60382D724C608F0F6BFABFC63BB6707@qq.com/T/)
+- **4.2 Record:** `b4 dig -w` listed Yilin Chen, Andreas Hindborg, Breno
+  Leitao, Miguel Ojeda, `rust-for-linux`, and `linux-kernel`. Hindborg
+  provided the substantive review. The recipient list alone establishes
+  no review by the other recipients.
+- **4.3 Record:** The commit’s link leads to the patch submission. The
+  thread documents the contract mismatch. It contains no separate bug
+  report, sanitizer finding, or affected-user count.
+- **4.4 Record:** Both revisions were single-patch submissions. The
+  maintainer’s upstream acknowledgment identifies v2 as `[1/1]` and
+  names `17ca0bc06bb24`. [Upstream acknowledgment](https://lore.kernel.o
+  rg/all/179067728847.2045768.15220224494391872700.b4-ty@b4/)
+- **4.5 Record:** Stable-archive searches for the subject and commit ID
+  found no candidate-specific discussion. A broader search returned
+  release messages without an exact candidate match. This search result
+  carries no weight in the verdict.
 
-### Phase 5 · Code semantics
+### Phase 5 — Code semantics
 
-- **5.1 Record:** No function changes. The relevant existing
-  implementation is `RestFormat`, whose `type_param_ref` rule converts
-  `@name` to reStructuredText strong emphasis. [Formatter
-  rule](/home/sasha/linux-cve/tools/lib/python/kdoc/kdoc_output.py:291)
-- **5.2 Record:** The kernel-doc command selects `RestFormat` for
-  reStructuredText output. The Sphinx `kernel-doc` directive also
-  invokes the documentation libraries to parse and render source
-  comments. [Command](/home/sasha/linux-cve/tools/docs/kernel-doc:325) ·
-  [Sphinx directive](/home/sasha/linux-
-  cve/Documentation/sphinx/kerneldoc.py:223)
-- **5.3 Record:** `output_highlight()` passes descriptive text to
-  `highlight_block()`, which applies the substitutions. The `@name` rule
-  emits `**name**` without a cross-reference target. [Highlighting
-  implementation](/home/sasha/linux-
-  cve/tools/lib/python/kdoc/kdoc_output.py:117)
-- **5.4 Record:** I exercised the userspace command on a function,
-  struct, union, and enum, each with an inline `@name` in its
-  description. All four produced the expected emphasis. The command
-  exited successfully with empty stderr.
-- **5.5 Record:** The same guide already documents `@member:`
-  declaration entries for structs, unions, and enums. It also shows
-  inline member references such as `@bar2` and `@foo.bar2`. The
-  correction makes the highlighting reference consistent with those
-  examples. [Declaration syntax](/home/sasha/linux-
-  cve/Documentation/doc-guide/kernel-doc.rst:178) · [Inline
-  examples](/home/sasha/linux-cve/Documentation/doc-guide/kernel-
-  doc.rst:318)
+- **5.1 Record:** `release()` is the sole function whose documentation
+  changes. No function is added or modified.
+- **5.2 Record:** The Rust group item-operations table installs
+  `Some(Self::release)`. The direct C caller is `config_item_cleanup()`,
+  which passes `item` to `ct_item_ops->release(item)`. The Rust
+  subsystem-root table has `release: None`. [Rust
+  vtables](/home/sasha/linux-cve/rust/kernel/configfs.rs:489) · [C
+  dispatch](/home/sasha/linux-cve/fs/configfs/item.c:117)
+- **5.3 Record:** `release()` uses `container_of!` on `cg_item`, calls
+  `Group::<Data>::container_of`, rebuilds the owning reference with
+  `Arc::from_raw`, and drops it. The corresponding `make_group()` path
+  calls `into_raw()` before returning the embedded C group.
+  [Creation](/home/sasha/linux-cve/rust/kernel/configfs.rs:385) ·
+  [Release](/home/sasha/linux-cve/rust/kernel/configfs.rs:474)
+- **5.4 Record:** A permitted userspace `rmdir()` can reach
+  `configfs_rmdir()`. Teardown puts the item reference. On the final
+  put, `config_item_release()` calls `config_item_cleanup()`, which
+  dispatches to the Rust callback. This establishes reachability of the
+  callback. The documentation error itself has no runtime trigger.
+  [Directory teardown](/home/sasha/linux-cve/fs/configfs/dir.c:1576) ·
+  [Final reference handling](/home/sasha/linux-
+  cve/fs/configfs/item.c:135)
+- **5.5 Record:** The neighboring `drop_item()` documents its child
+  argument as an item within a C group within `Group<Child>` and
+  performs the same two projections. Its `Group<Parent>` wording
+  concerns a separate argument that actually has type `config_group *`.
+  [Sibling callback](/home/sasha/linux-cve/rust/kernel/configfs.rs:401)
 
-### Phase 6 · Local applicability
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The Makefile independently reports `7.3.6`. The
-  incomplete sentence is present at line 425. [Local
-  passage](/home/sasha/linux-cve/Documentation/doc-guide/kernel-
-  doc.rst:425)
-- **6.2 Record:** `git apply --check` passed on the exact commit diff.
-  No backport adjustment is needed.
-- **6.3 Record:** The local file still contains the original wording,
-  and the path-limited local history search found no equivalent subject.
-  The other examples in the guide leave this specific reference entry
-  incomplete.
+- **6.1 Record:** `git describe --exact-match HEAD` returned `v7.3.6`,
+  at `1a0388846138e`. The Makefile agrees. The incorrect contract is
+  present at lines 469–470 of the target file. [Target
+  source](/home/sasha/linux-cve/rust/kernel/configfs.rs:469)
+- **6.2 Record:** The standard upstream diff passed `git apply --check`,
+  with a 29-line offset. The longer hunk pasted in the request failed
+  because its context includes lines changed by the local thread-safety
+  fix. Using the upstream commit’s standard diff requires no manual
+  adjustment.
+- **6.3 Record:** The two related functional fixes are in the checkout.
+  Inspection of `HEAD` confirms that neither corrected these
+  documentation lines.
 
-### Phase 7 · Subsystem
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **PERIPHERAL for runtime criticality.** The affected
-  file is the documentation authoring guide. Its audience is people
-  writing or reviewing kernel-doc comments.
-- **7.2 Record:** The latest 20 local commits under `Documentation/doc-
-  guide/` show ongoing maintenance, including updates to markup, tooling
-  locations, and build guidance. Blame establishes the age of this
-  particular sentence independently of that activity.
+- **7.1 Record:** **IMPORTANT**, with a narrow affected audience. The
+  file implements Rust bindings for configfs. The contract applies to
+  release of Rust-backed groups. [Rust configfs maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:6609)
+- **7.2 Record:** The subsystem is active. The last 20 path-limited
+  commits include changes to C directory handling and Rust callback
+  correctness. Blame shows that the reviewed wording predates those
+  changes.
 
-### Phase 8 · Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is readers of the v7.3.6
-  kernel-doc guide, independent of hardware or kernel configuration.
-- **8.2 Record:** The issue arises when a reader consults the inline
-  highlighting entry for a member or enum value. The formatter test ran
-  as UID 1000. No timing, privilege, or kernel runtime condition is
-  involved. How frequently readers encounter the omission is unverified.
-- **8.3 Record:** **LOW severity.** The demonstrated failure is
-  inaccurate guidance. The existing formatter produces the correct
-  output in all four cases.
-- **8.4 Record:** The benefit is modest and concrete. Readers get an
-  accurate reference for the tool shipped with this tree. Regression
-  risk is very low because the tested change is confined to prose and
-  applies without modification.
+- **8.1 Record:** The direct beneficiaries are developers auditing or
+  maintaining Rust configfs groups on this stable tree. The Rust module
+  is gated on `CONFIG_CONFIGFS_FS`, and the in-tree Rust configfs sample
+  provides a concrete group implementation. [Module
+  gate](/home/sasha/linux-cve/rust/kernel/lib.rs:58) · [Sample
+  group](/home/sasha/linux-cve/samples/rust/rust_configfs.rs:73)
+- **8.2 Record:** A developer encounters the error when reading the
+  unsafe precondition. Ordinary group teardown can invoke the callback
+  subject to filesystem permissions. Neither privileged nor unprivileged
+  execution can trigger a failure attributable to these comment lines.
+- **8.3 Record:** **LOW runtime severity.** The verified consequence is
+  misleading guidance about which object the callback may recover. No
+  crash, corruption, leak, or security impact was established.
+- **8.4 Record:** The benefit is modest and concrete: a reviewer can
+  check both unsafe pointer conversions against the stated precondition.
+  Runtime regression risk is negligible because every executable line is
+  preserved.
 
-### Phase 9 · Stable decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting includes the verified local
-  omission, four passing formatter examples, maintainer acceptance, and
-  a clean standalone patch. The limiting consideration is low severity.
-  Separate stable-list discussion and the number of affected readers
-  remain unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows. The
-  local stable rules exclude trivial edits without user benefit. This
-  correction supplies missing technical information. [Local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:10)
+- **9.1 Record:** Evidence for backporting is the demonstrably incorrect
+  local contract, maintainer-reviewed replacement wording, standalone
+  scope, and clean application. The limiting factor is the narrow
+  developer audience and absence of a runtime repair. Downstream
+  incidents and independent runtime testing remain unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows.
 
   | Criterion | Result | Evidence |
   |---|---|---|
-  | Obviously correct and tested | PASS | All four documented cases
-  produced the claimed markup locally. |
-  | Fixes a real user-facing bug | PASS | The local reference omits
-  three supported uses. |
-  | Important crash, security, corruption, or comparable issue | FAIL |
-  The impact is limited to documentation accuracy. |
-  | Small and contained | PASS | One guide, one hunk, +2/−1. |
-  | No new feature or API | PASS | The formatter already implements the
-  behavior. |
-  | Applies to this tree | PASS | The exact patch passed `git apply
-  --check`. |
+  | Obviously correct and tested | PASS | Checked both C types and Rust
+  projections, applied the patch to a target-file copy, and tested
+  rendering of the corrected section. |
+  | Fixes a real bug affecting users | PASS | Developers reading the
+  local unsafe contract are given the wrong argument and enclosing type.
+  |
+  | Fixes an important runtime issue | FAIL | Documentation severity is
+  low. No runtime failure was established. |
+  | Small and contained | PASS | One file, one hunk, two documentation
+  lines replaced. |
+  | No new feature or API | PASS | All non-rustdoc lines compare
+  identical. |
+  | Applies to this tree | PASS | The standard upstream patch applies
+  directly to v7.3.6. |
 
-- **9.3 Record:** The **documentation-fix exception** specified in the
-  review criteria applies.
-- **9.4 Record:** The verified documentation benefit and very low
-  backport risk justify inclusion in v7.3.6.
+- **9.3 Record:** The **documentation-fix exception** in the requested
+  rubric applies. The checkout’s stable rules exclude trivial edits
+  without user benefit. Correctly identifying the object required by an
+  unsafe callback gives this change a specific technical benefit. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:15)
+- **9.4 Record:** The correction merits inclusion in v7.3.6 on that
+  documentation benefit and its verified applicability.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | `git rev-parse`, `git describe HEAD`, and the Makefile established
-the target. The matching project directory had no memory index. The
-local `master` predates submission, so a path-limited search through
-`v7.4-rc4` located the exact commit. `git show` verified its author,
-body, and trailers. Initial sandbox commands failed at startup because
-`/tmp` was full. The read-only checks succeeded outside it. |
-| 2 | `git show --numstat --patch` verified the sole file, +2/−1 count,
-and complete hunk. `rg` located the original wording in the checkout. |
-| 3 | `git blame -L 424,426`, `git show`, and `git merge-base --is-
-ancestor` established provenance and release boundaries. Path-limited
-file, author, and `@parameter` history searches checked related work.
-`MAINTAINERS` verified the reviewer and maintainer roles. |
-| 4 | `b4 dig -c`, `-a`, `-w`, and `-m` recovered the submission,
-revision, recipients, and two-message thread. Direct web retrieval
-failed, direct HTTP and Atom requests returned 403, and the stable-
-specific web search returned no results. `b4 --help` confirmed the mbox
-option after an unsupported configuration-display option failed. |
-| 5 | Inspected the local CLI, Sphinx directive, formatter, and guide
-examples. Ran `tools/docs/kernel-doc -rst` against four in-memory
-declarations and checked each descriptive output line. All assertions
-passed. |
-| 6 | Compared the relevant working files with `HEAD`, compared the
-guide with the candidate’s parent, searched local file history, and ran
-`git diff --check` and `git apply --check`. The sole parent-file
-divergence is unrelated, and the patch passed both checks. |
-| 7 | Read the `DOCUMENTATION` entry in `MAINTAINERS` and the latest 20
-path-limited `Documentation/doc-guide/` commits. |
-| 8 | Checked the test UID, actual output, and patch scope. These
-establish unprivileged tool use, correct existing rendering, and
-documentation-only impact. Reader frequency remains unverified. |
-| 9 | Compared the evidence with the checked-out stable rules and the
-requested documentation exception. The focused formatter test passed. A
-full Sphinx build was not run. |
+| 1 | Verified the repository root, `HEAD`, tag, and Makefile version. A
+path-limited exact-subject search located the upstream non-merge commit.
+Its body and trailers matched the submission supplied here. |
+| 2 | `git show`, `git diff-tree --numstat`, and inspection of the
+parent and result confirmed the single `+2/−2` rustdoc hunk. `git show
+--check` and `checkpatch.pl` passed. |
+| 3 | Blamed the lines at `HEAD` and the upstream parent, inspected
+`446cafc295bfc`, and tested ancestry against v6.15, v6.16-rc1, v6.16,
+and `HEAD`. Checked file history, author history, related commit
+messages, function-name searches, the upstream merge, and `MAINTAINERS`.
+|
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Direct web
+fetches failed. `b4` and `lei` retrieved the six archived messages,
+including the review and acknowledgment. Separate author, subject, and
+stable-archive searches produced the results recorded above. |
+| 5 | Semcode was unavailable. Used `git grep` and direct source
+inspection to trace item-type construction, the C callback, Rust
+projections, `Arc` ownership, VFS removal, final-reference dispatch, and
+sibling callbacks. |
+| 6 | Compared the working file to `HEAD`, inspected the exact target
+lines, checked candidate ancestry, and searched the target file’s
+history. Tested both standard and expanded diff context. Applied the
+standard diff to an isolated copy and asserted that all non-rustdoc
+lines remained identical. |
+| 7 | Read the configfs maintainer entries and the last 20 commits
+scoped to configfs and its Rust bindings. |
+| 8 | Checked the configuration gate, sample, VFS permission checks, and
+group teardown. The impact assessment is limited to the documented
+mismatch. |
+| 9 | Read the checkout’s stable rules and rendered the extracted,
+patched safety section with `rustdoc`. The output contained `cg_item`
+and `Group<Data>`. No full kernel build or runtime test was performed. |
 
 **YES**
 
- Documentation/doc-guide/kernel-doc.rst | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ rust/kernel/configfs.rs | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/doc-guide/kernel-doc.rst b/Documentation/doc-guide/kernel-doc.rst
-index 8f4042be23104..48f62e59c455f 100644
---- a/Documentation/doc-guide/kernel-doc.rst
-+++ b/Documentation/doc-guide/kernel-doc.rst
-@@ -422,7 +422,8 @@ Domain`_ references.
-   Function reference.
- 
- ``@parameter``
--  Name of a function parameter. (No cross-referencing, just formatting.)
-+  Name of a function parameter, struct member, union member, or
-+  enum value. (No cross-referencing, just formatting.)
- 
- ``%CONST``
-   Name of a constant. (No cross-referencing, just formatting.)
+diff --git a/rust/kernel/configfs.rs b/rust/kernel/configfs.rs
+index ff53b3fb31c2d..0f506d3a3cf54 100644
+--- a/rust/kernel/configfs.rs
++++ b/rust/kernel/configfs.rs
+@@ -466,8 +466,8 @@ where
+ {
+     /// # Safety
+     ///
+-    /// `this` must be a pointer to a `bindings::config_group` embedded in a
+-    /// `Group<Parent>`.
++    /// `this` must be a pointer to the `cg_item` field of a `bindings::config_group` embedded in a
++    /// valid `Group<Data>`.
+     ///
+     /// This function will destroy the pointee of `this`. The pointee of `this`
+     /// must not be accessed after the function returns.
 -- 
 2.53.0
 
