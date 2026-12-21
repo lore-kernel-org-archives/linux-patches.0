@@ -1,60 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875058;
-	b=4XIp18Kq7gZUg/1jY+Y9mualuCa8suhYAekYYzUrauAd56ZIrxIeS9F6vZ1/nRUORDhz
-	 itGvL/qpvIu9Foz91D8yAzfdI5MFJoCWT2zfCMCAUVt/PfvXU9fCvvhy1klhEb1JT9t05
-	 /5sxjPJn1JoPjpJcXlICweU7Txz/LE0xJLdkJp7tq5sxkaOkgUm/eKIpzJ5a58A5LLs4L
-	 L4+jAZOFUKYG/7AQCigVH11dLMLmAKA+E+GsOqlJ0fg71q6fIyurSn/NS1zw726a7bliE
-	 PRqX1EZlp7eDA9ATHblTQ2qLoKkPIfj19/y5L9GHBSLMviWu7GYgepqTNCdYd7Kznag==
+	t=1797875060;
+	b=PpFHMMM919qTW44ybm9QmhzyEY2fb8r8kWzaMCIXdsrT2iQBg+uQ68OmB7I/n7uHTm04
+	 iTYoc5hzfJhhlN7SvcxQ91zIs4EUgc48cSEe9QrG4SUlHOrCsx/USkSxNmK/e4MgGtbfM
+	 dYI+UDlc5K4Gnl3m3Ssp1Y/wJN2/HGeSF6Gn4krHfHKEbjWHbhWSdJX9Cqt16nJyTrnP+
+	 NlwWL19GRTQbE5NViNBkAhXRQMI1XuuB3C60r9wZRL0nZJxa+M+OcRh/mQkqucFjFk3KR
+	 BTyQp7GaGJblIswmSr3tUT+zc19MYqvKHbLSrt2iUNEZANpYyaP89TpheuRHEzZG+Zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875058;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875060;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=gNo6GduUztXaGT0HS1wPmYy0zH41x8KfiSDwtTb7VhA=;
-	b=zANJM/akOwYTsBGY1v3KBD2Q0m7QWLODCTd5mbsbv1MnW4dbiYUf1wIkZFpvdv/LWliA
-	 Q8+yptg1msuJjT8VpUdeNnGmoCr3fTxwAVId1NyJFo3AT4NDQQjVieZwhHeok9FlW453P
-	 vJgvZHiKyKQrdv8+2FuZ1wxGpGwY6Pug9/Zr2hwz3hmcdAFPhmi6dn3F7vqXuMr1zAsVv
-	 0F0e5E5u3DQ7YJba/pmwKldQpmBA5jpqcoA+d/CrPIb2hQVrsm94cHdOcb7XtwmLYDklw
-	 FSDPZ5keI5mcfBqAiuaM/4Zuhi4IAZtHOudgVNnxnI/WNS8kUZo0SzWrm8lcbO5jSMQ==
+	bh=Fbunt3akyoduqX9nNWYLCKsFTWwYMtHhKdnVVPjFOQI=;
+	b=CTlGcPGoKVlJu3/tmYqqs6uL6X6bm/mHG4M4mUWQMO4ZYAWAaOr54KgWuz8wXLIFITjV
+	 UcXGoODHjQsfKB7tf5AhwYQrw8/wIdrYqbYjRBW/wZbeHERCtMP7FdCrfhwUpYYwvvQG/
+	 k//rNikxHlaGpJ/Yb/gK6hOOmkiOAPLcGCoYGataWsdPavXKy4B7LDVjNO8KvSGXNkzV7
+	 6kKvtmztZhg1G/+f3FCnJ97A9SXOJfFWsfc/nfT0lU5O/TGectGI3H5jt+ygmyEbNhvqE
+	 dN/bWkBO7PoIoyh33mW8R9e7ei50BpJGNeZXY/NhhgnAgvdgyBycr856NezIRR4pg3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AtiDoJ3/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mXxMXhwp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABB306175E68;
-	Mon, 21 Dec 2026 17:44:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FFAC6073B55;
+	Mon, 21 Dec 2026 17:44:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AtiDoJ3/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EA081F000DE;
-	Mon, 21 Dec 2026 17:44:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mXxMXhwp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B92121F000D9;
+	Mon, 21 Dec 2026 17:44:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875058;
-	bh=gNo6GduUztXaGT0HS1wPmYy0zH41x8KfiSDwtTb7VhA=;
+	s=k20260515; t=1797875060;
+	bh=Fbunt3akyoduqX9nNWYLCKsFTWwYMtHhKdnVVPjFOQI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AtiDoJ3/zndv9cu3YCKdxBDfBSBriEwFHXIIjpEkyWcflGgXkVGtZwRF/7F/07TEE
-	 sfAbnv5KyMItr6N2eYW56OMyuicYnrJVKUuAvMhXwWEeftFxfI7ZY7cXksnlUR4lls
-	 sG56bxZUE7XKj/pbSYB+VCMz0TGsdsYu/PJ+jDw24P4jDGiDYy92FhxjfmLfTYRAbQ
-	 oDHs5dsNB1QPrsuk5pXRV2xVs3mNoIZRk2GaprJwz/sdFhDM4Qx3FSp4bq4rJvrZQd
-	 OPD1lsoBJKjqsZTIFS2fnhOfy6/9P9SGNSGPqplB7vgW2qYppd/lDiPfVzgz90636s
-	 qtlX3ojxE7mCw==
+	b=mXxMXhwpV68ScP3HC6zkHoWRFo5FeApnsJroVn/5p7QV+iVVtaUiMSkoQmLP7WeCj
+	 7Jz3j+GApJ8mOwzF9GGvFWiLwq1ZP3qrQeBi98dqexajArotxq4VPN8DVQ1hqbnE2/
+	 O/t4X5fgcvNr6JszmJnMgIz1NNYXs6xAEG0WO3sNMWil9IjRBA1pZHRU6usmiDP9DK
+	 GhUgexLVUcK6nE0/vhQJfmv8XJsyrVDKSxGDQ0oeWlf+2Z33yijckcWQgDmqOjJ69Y
+	 OEp8He2d6iPqNfzS84/Px2XVHx8Ejo1ch/fd4BHzTpxeEwyfchfux4Y5TiObhvI8+t
+	 nT28UwahkBRKQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Thierry Reding <treding@nvidia.com>,
+Cc: Junjie Cao <junjie.cao@intel.com>,
+	Li Ming <ming.li@zohomail.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	robh+dt@kernel.org,
-	krzysztof.kozlowski+dt@linaro.org,
-	thierry.reding@gmail.com,
-	jonathanh@nvidia.com,
-	devicetree@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
+	alison.schofield@intel.com,
+	vishal.l.verma@intel.com,
+	ira.weiny@intel.com,
+	bwidawsk@kernel.org,
+	dan.j.williams@intel.com,
+	linux-cxl@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] arm64: tegra: Add missing *-cells properties for I2C controllers
-Date: Mon, 21 Dec 2026 12:05:32 -0500
-Message-ID: <20261221171316.1184659-1017-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] cxl/regs: Reject register blocks in an unassigned BAR
+Date: Mon, 21 Dec 2026 12:05:33 -0500
+Message-ID: <20261221171316.1184659-1018-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,395 +76,361 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Thierry Reding <treding@nvidia.com>
+From: Junjie Cao <junjie.cao@intel.com>
 
-[ Upstream commit b385a7d1fa071363433ddfc3c848de46e0c4e7ce ]
+[ Upstream commit dc96f35358a14c75f1e931b1c2cb743187735f8b ]
 
-The I2C controllers on Tegra264 are missing the #address-cells and
-devices are added below them.
+cxl_decode_regblock() only checks that the Register Locator offset fits
+pci_resource_len().  A BAR the PCI core could not place is reset to zero
+start, end and flags while config space keeps the firmware value, so a
+zero offset passes and the block is mapped at physical address 0.  On
+x86 ioremap() of the reserved low megabyte succeeds, the component
+register header does not match, and a switch port fails with "HDM
+decoder capability not found", pointing at the HDM decoders rather than
+at the BAR.
 
-Signed-off-by: Thierry Reding <treding@nvidia.com>
+Reject a BAR with no length or still unassigned, next to the existing size
+check.  Skip empty Register Locator entries first: they decode as BAR0
+offset 0 and would trip the check, and nothing looks them up.
+
+Seen with edk2-stable202602 (f6489621b8ae, reverted in stable202605),
+which places 64-bit non-prefetchable BARs behind a bridge in the
+prefetchable window.  Linux refuses to claim them and the switch
+upstream and downstream port BAR0s find no room in the 32-bit window.
+QEMU q35 with a CXL switch, Fedora 43 edk2-ovmf-20260213, before:
+
+pci 0000:0d:00.0: BAR 0 [mem size 0x00010000 64bit]: can't assign; no space
+cxl_port port2: HDM decoder capability not found
+
+after:
+
+pcieport 0000:0d:00.0: BAR0: not assigned (type: 1)
+cxl_port port2: No component registers mapped
+cxl_port port2: Failed to map HDM decoder capability
+
+Link: https://github.com/tianocore/edk2/issues/13104
+Signed-off-by: Junjie Cao <junjie.cao@intel.com>
+Reviewed-by: Li Ming <ming.li@zohomail.com>
+Reviewed-by: Dave Jiang <dave.jiang@intel.com>
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260910093858.535969-1-junjie.cao@intel.com
+Signed-off-by: Dave Jiang <dave.jiang@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `b385a7d1fa07` to the checked-out **Linux v7.3.6** tree. All 15
-Tegra264 I²C controllers have the omission. On both local board
-descriptions, adding the Jetson module EEPROM reproduced a device-tree
-compiler warning about its valid four-byte `reg` property. The candidate
-eliminated the warning and passed the same check with warnings promoted
-to errors. The demonstrated benefit is correct validation of populated
-buses. A runtime probe failure was not established.
+Backport `dc96f35358a1` to the checked-out **Linux v7.3.6** tree. A
+failed PCI BAR assignment can make this tree probe 64 KiB at physical
+address zero as CXL component registers. The patch prevents that access
+and identifies the unassigned BAR. The switch still needs a valid BAR to
+operate. The patch applies cleanly, the patched file compiles, and all
+six local decoder checks passed.
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 1.1 Subject | Subsystem `arm64: tegra`, verb `Add`. The stated intent
-is to supply missing I²C controller cell properties. |
-| 1.2 Tags | The sole trailer is `Signed-off-by: Thierry Reding
-<treding@nvidia.com>`. There are no reporter, tester, reviewer,
-acknowledgment, `Fixes`, `Link`, or `Cc` trailers. |
-| 1.3 Body | The commit message is incomplete. The series cover letter
-explains that both properties were omitted and that the omission went
-unnoticed while the buses had no clients. Neither message identifies an
-affected kernel version, crash, or hardware failure. [Series cover lette
-r](https://lore.kernel.org/all/20260918-tegra264-i2c-v1-0-
-3adac7aae717@nvidia.com/) |
-| 1.4 Hidden fix | The subject says “Add,” but the patch corrects how
-existing controllers describe child addresses. The local compiler test
-reproduces the defect independently of the later client patches. |
+| 1.1 | **`cxl/regs` · Reject.** Reject Register Locator entries that
+refer to an unassigned PCI BAR. |
+| 1.2 | **Signed-off-by** Junjie Cao `<junjie.cao@intel.com>` and Dave
+Jiang `<dave.jiang@intel.com>`. **Reviewed-by** Li Ming
+`<ming.li@zohomail.com>`, Dave Jiang `<dave.jiang@intel.com>`, and
+Jonathan Cameron `<jonathan.cameron@oss.qualcomm.com>`. Both **Link**
+trailers are present. There are no `Fixes`, `Reported-by`, `Tested-by`,
+`Acked-by`, or stable `Cc` trailers. [Firmware
+report](https://github.com/tianocore/edk2/issues/13104) · [Patch submiss
+ion](https://patch.msgid.link/20260910093858.535969-1-
+junjie.cao@intel.com) |
+| 1.3 | The author reports that Fedora 43’s February 2026 OVMF placed
+non-prefetchable BARs in a prefetchable bridge window. Linux could not
+reassign the switch BARs. On QEMU q35, the CXL driver then reported a
+missing HDM decoder. After the patch, the first CXL-related diagnostic
+identifies BAR0 as unassigned. The linked report identifies the test
+kernel as `v7.2-rc3` and records successful enumeration with the May
+firmware revert. [Firmware results and kernel
+logs](https://github.com/tianocore/edk2/issues/13104) |
+| 1.4 | This is an explicit resource-validation fix. Its material effect
+is that the driver stops before probing an address PCI did not assign to
+the device. |
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 2.1 Inventory | One file, 30 insertions, zero deletions, zero
-functions modified. [tegra264.dtsi](/home/sasha/linux-
-cve/arch/arm64/boot/dts/nvidia/tegra264.dtsi:3329) |
-| 2.2 Hunks | The three supplied hunks cover controllers `2, 3`; `14,
-15, 16`; and `0, 1, 4, 6, 7, 8, 9, 10, 11, 12`. Each node goes from
-unspecified child-address geometry to `#address-cells = <1>` and `#size-
-cells = <0>`. |
-| 2.3 Mechanism | For missing properties, `dtc` defaults to two address
-cells and one size cell. It consequently diagnoses a normal one-cell I²C
-child `reg` as having invalid length. The candidate supplies the values
-defined by the common I²C binding. [Compiler checks](/home/sasha/linux-
-cve/scripts/dtc/checks.c:762) · [Common I²C
-binding](https://raw.githubusercontent.com/devicetree-org/dt-
-schema/main/dtschema/schemas/i2c/i2c-controller.yaml) |
-| 2.4 Quality | The fix is narrowly scoped. Comparing decompiled board
-DTBs before and after showed exactly 15 additions of each property.
-Controller status, resources, and client addresses were identical. |
+| 2.1 | One file, `drivers/cxl/core/regs.c`, one hunk, **14 insertions
+and zero deletions**. Only `cxl_decode_regblock()` changes. |
+| 2.2 | Previously, the decoder rejected `offset > pci_resource_len()`.
+Zero offset therefore passed for a zero-length BAR. The new hunk first
+skips an empty locator silently, then warns and rejects a nonempty
+locator if the BAR has zero length or carries `IORESOURCE_UNSET`. An
+assigned BAR continues through the existing offset check and address
+calculation. |
+| 2.3 | **PCI resource-validation error.** The local PCI core clears the
+start, end, and flags of a failed ordinary BAR. `pci_resource_len()`
+returns zero when the end is zero. Checking length catches this cleared
+state. Checking `IORESOURCE_UNSET` also catches an unassigned resource
+that retains a size. [PCI resource reset](/home/sasha/linux-
+cve/drivers/pci/setup-bus.c:394) · [PCI length
+definition](/home/sasha/linux-cve/include/linux/pci.h:2337) |
+| 2.4 | The decoder already returns a Boolean, and its caller already
+skips rejected entries. The fix uses that existing path before
+publishing an address. The regression risk is low. One deliberate
+behavior change is that an inaccessible component block can no longer be
+mistaken for a readable block lacking HDM capability, a distinction that
+matters to the single-downstream-port fallback. [Locator
+loop](/home/sasha/linux-cve/drivers/cxl/core/regs.c:331) · [HDM
+fallback](/home/sasha/linux-cve/drivers/cxl/core/hdm.c:1266) |
 
 ### Phase 3 — Git history
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 3.1 Blame | All 15 nodes trace to Kartik Rajput’s `e1899da95f592`
-(“arm64: tegra: Add I2C nodes for Tegra264”). The original diff omits
-both properties. The commit first appeared in the v6.18 release cycle
-and is an ancestor of local `HEAD`. |
-| 3.2 Introduction | There is no `Fixes:` target. Inspecting the blame-
-identified commit and subsequent path-limited history established the
-introduction directly. |
-| 3.3 File history | Recent local changes include PCIe ports, PWM
-controllers, and property ordering. Upstream, the immediately preceding
-file change adds the FUSE block. None supplies the I²C cell properties.
-|
-| 3.4 Author | Thierry Reding is a listed Tegra architecture maintainer.
-His local history includes the Jetson AGX Thor Developer Kit and
-Tegra264 controller descriptions. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:26866) |
-| 3.5 Dependencies | The controller nodes are the only required context.
-The candidate applies independently. The aliases, EEPROMs, and thermal
-sensor follow it in the series. |
+| 3.1 | Blame identifies `6c7f4f1e51c2` as introducing the current
+comparison and address calculation in `cxl_decode_regblock()`, first
+released in v6.2. The underlying assumption is older. `303ebc1b1741`
+introduced a helper that added the locator offset to the BAR start, and
+`2703c16c75ae` used it for switch-port enumeration in v5.18. Ancestry
+checks confirm the switch path and current comparison are in this
+checkout. |
+| 3.2 | No `Fixes` trailer to follow. The attribution above comes from
+blame, the introducing diffs, and release-tag ancestry. |
+| 3.3 | File history shows related changes to the warning’s register
+type (`5c88a9ccd4c4`), instance counting (`448a60e85ae2`), DVSEC
+definitions (`6612bd9ff0b1`), and Type 2 mapping (`2c599da8231f`). The
+candidate is a standalone patch. |
+| 3.4 | The path-limited author search found this candidate as Junjie
+Cao’s only commit under `drivers/cxl/` through the inspected
+`origin/master`. Local `MAINTAINERS` lists Jiang and Cameron as CXL
+maintainers and Li Ming as a designated reviewer. [CXL
+maintainers](/home/sasha/linux-cve/MAINTAINERS:6563) |
+| 3.5 | All prerequisites exist locally, including
+`CXL_REGLOC_RBI_EMPTY`, `pci_resource_len()`, `pci_resource_flags()`,
+and `IORESOURCE_UNSET`. The local file is byte-identical to the upstream
+preimage. No prerequisite cherry-pick or adjustment is needed. |
 
-### Phase 4 — Mailing-list research
+### Phase 4 — Mailing list and external report
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 4.1 Submission | `b4 dig` matched the exact patch ID to v1, patch 1/5,
-posted September 18, 2026. It found one revision. The seven-message
-thread contains no objection, requested change, or stable nomination for
-patch 1. [Original submission](https://lore.kernel.org/all/20260918-
-tegra264-i2c-v1-1-3adac7aae717@nvidia.com/) |
-| 4.2 Review | Recipients included Tegra maintainer Jonathan Hunter, DT
-maintainers Rob Herring, Krzysztof Kozlowski, and Conor Dooley, and the
-`devicetree`, `linux-tegra`, and `linux-kernel` lists. The thread
-records no independent review or test of patch 1. |
-| 4.3 Bug report | The submission links no separate report. The cover
-letter identifies how the omission was discovered. A count of affected
-users is unavailable. |
-| 4.4 Series | Patch 2 adds aliases, patches 3 and 4 add module and
-system EEPROMs, and patch 5 adds a thermal sensor. The only reply
-corrects a typo in patch 5’s subject. [Series discussion](https://lore.k
-ernel.org/all/20260918-tegra264-i2c-v1-0-3adac7aae717@nvidia.com/) |
-| 4.5 Stable history | A stable-list topic search returned release
-announcements and replies. None of the 16 messages mentioned the
-candidate hash or subject. I found no stable-specific technical
-objection or nomination. |
+| 4.1 | `b4 dig` matched the exact patch ID. Its revision search found
+one standalone v1. The six-message thread contains three human reviews
+and no human objection or stable nomination. An automated reviewer
+raised separate, pre-existing concerns about BAR type/index and
+capability bounds. The thread did not establish a crash or corruption
+from this reported incident. [Original
+discussion](https://lore.kernel.org/linux-
+cxl/20260910093858.535969-1-junjie.cao@intel.com/) |
+| 4.2 | `b4 dig -w` confirmed that the CXL maintainers and reviewers,
+`linux-cxl`, and `linux-kernel` were included. The saved replies confirm
+the three `Reviewed-by` trailers. |
+| 4.3 | The firmware reporter held QEMU and the guest kernel constant
+and varied OVMF. The affected firmware left BAR0 unassigned on the
+upstream port and four downstream ports, and no endpoint appeared below
+the switch. The reporter rated the firmware issue low urgency. This
+verifies one CXL report. The separate vGPU report cited there concerns
+firmware allocation and does not establish a second CXL incident.
+[Firmware comparison](https://github.com/tianocore/edk2/issues/13104) |
+| 4.4 | The revision and author/subject searches found the same single-
+patch thread. No companion patch was identified. |
+| 4.5 | No stable-specific nomination or objection was verified. Direct
+stable-archive queries returned HTTP 403, and targeted `b4` stable
+queries returned 404. A stable-list control query succeeded. The verdict
+does not depend on an inference from those search results. |
 
 ### Phase 5 — Code semantics
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 5.1 Functions | The diff modifies only DT nodes. The relevant compiler
-functions are `check_reg_format()` and `check_i2c_bus_bridge()`. |
-| 5.2 Callers | `dtc` invokes `process_checks()` during compilation. The
-I²C bus check skips childless buses, which explains why both stock board
-descriptions compile quietly. [I²C bus check](/home/sasha/linux-
-cve/scripts/dtc/checks.c:1030) |
-| 5.3 Callees | The format check reads the parent’s cell counts and
-checks the length of the child’s `reg`. At runtime, Linux’s
-`of_i2c_get_board_info()` reads the child’s `reg` directly as a `u32`.
-[Format check](/home/sasha/linux-cve/scripts/dtc/checks.c:767) · [I²C
-address parsing](/home/sasha/linux-cve/drivers/i2c/i2c-core-of.c:35) |
-| 5.4 Reachability | A board author reaches the defect by compiling a
-DTS with an addressed child on one of these controllers. The runtime
-path goes from `tegra_i2c_probe()` through adapter registration to
-`of_i2c_register_devices()`. That trace provides no evidence that the
-missing properties prevent ordinary Linux I²C enumeration. [Tegra
-probe](/home/sasha/linux-cve/drivers/i2c/busses/i2c-tegra.c:2358) · [OF
-enumeration](/home/sasha/linux-cve/drivers/i2c/i2c-core-of.c:84) |
-| 5.5 Similar patterns | Tegra234 I²C nodes and the local Tegra
-controller binding example use the same `1, 0` pair. [Tegra234
-DTSI](/home/sasha/linux-
-cve/arch/arm64/boot/dts/nvidia/tegra234.dtsi:2841) · [Tegra
-binding](/home/sasha/linux-
-cve/Documentation/devicetree/bindings/i2c/nvidia,tegra20-i2c.yaml:222) |
+| 5.1 | The only modified function is `cxl_decode_regblock()`. |
+| 5.2 | Its sole direct caller is `__cxl_find_regblock_instance()`, used
+by first-match lookup, indexed lookup, and instance counting. Consumers
+include port component-register discovery, PCI device-register setup,
+and PMU enumeration. The SFC Type 2 driver also uses the PCI component-
+register setup helper. [Locator lookup](/home/sasha/linux-
+cve/drivers/cxl/core/regs.c:302) · [SFC caller](/home/sasha/linux-
+cve/drivers/net/ethernet/sfc/efx_cxl.c:49) |
+| 5.3 | The decoder extracts the locator fields, consults PCI resource
+metadata, and fills `reg_type`, `resource`, and `max_size`. Mapping
+happens later. When no matching entry survives, lookup sets `resource`
+to `CXL_RESOURCE_NONE`, which is distinct from physical zero. [Lookup
+result](/home/sasha/linux-cve/drivers/cxl/core/regs.c:341) · [Sentinel
+definition](/home/sasha/linux-cve/drivers/cxl/cxl.h:250) |
+| 5.4 | `cxl_mem_probe()` starts port enumeration.
+`find_component_registers()` carries the decoded **address alone** into
+switch-port creation. When the first downstream port is added,
+`cxl_setup_comp_regs()` supplies a fresh **64 KiB** size and calls
+register setup, which invokes `ioremap()`. This explains how the driver
+can read a component header even though the original BAR length was
+zero. With the fix, the missing-resource sentinel causes setup to skip
+that mapping. This is a device-enumeration path. No direct unprivileged
+trigger was established. [Address handoff](/home/sasha/linux-
+cve/drivers/cxl/core/port.c:1600) · [Fixed-size
+setup](/home/sasha/linux-cve/drivers/cxl/core/port.c:765) · [First
+downstream port](/home/sasha/linux-cve/drivers/cxl/port.c:242) ·
+[Mapping](/home/sasha/linux-cve/drivers/cxl/core/regs.c:421) |
+| 5.5 | Generic PCI mapping code likewise checks resource validity
+before mapping. `__pci_ioremap_resource()` rejects `IORESOURCE_UNSET`,
+and `pci_iomap_range()` rejects a range whose length does not extend
+past the offset. No inspected CXL lookup requests the empty locator
+type. [PCI BAR mapping](/home/sasha/linux-cve/drivers/pci/pci.c:217) ·
+[PCI range mapping](/home/sasha/linux-cve/drivers/pci/iomap.c:29) |
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 6.1 Local tree | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. In both DTBs listed for Tegra264, all 15 target
-controllers are disabled, childless, and missing both properties. [Board
-build list](/home/sasha/linux-
-cve/arch/arm64/boot/dts/nvidia/Makefile:39) |
-| 6.2 Backport difficulty | `git apply --check --verbose` accepted all
-15 hunks with a 12-line offset. No source adjustment or prerequisite
-patch is needed. |
-| 6.3 Related fixes | The local file history and compiled DTBs confirm
-the omission persists. Neither local board description overrides the
-properties. |
+| 6.1 | `git describe HEAD` returned **`v7.3.6`**. `make -s
+kernelversion` returned **`7.3.6`**. HEAD is `1a0388846138`. The
+vulnerable comparison and address calculation are present. [Checked-out
+decoder](/home/sasha/linux-cve/drivers/cxl/core/regs.c:272) |
+| 6.2 | **Clean apply.** `git apply --check --verbose` succeeded on the
+upstream diff. Both HEAD’s file and the upstream preimage resolve to
+blob `20c2d9fbcfe7d`. The patched translation unit compiled with the
+checkout’s x86-64 kernel headers. |
+| 6.3 | The local file history and source show no equivalent validation.
+The candidate is not an ancestor of HEAD. |
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL** under the requested classification.
-The affected file describes a specific ARM64 SoC. |
-| 7.2 Activity | The latest 20 NVIDIA DTS commits in the checkout
-include Tegra264 board support, PCIe and PWM additions, and DT
-corrections. This is an actively maintained platform description. |
+| 7.1 | **IMPORTANT, hardware-specific.** This is register discovery
+shared by CXL drivers. The demonstrated impact is on a PCI-attached CXL
+switch and the endpoints below it. [CXL
+configuration](/home/sasha/linux-cve/drivers/cxl/Kconfig:2) |
+| 7.2 | The last 20 local `drivers/cxl/` commits show active
+maintenance, including port lifetime, decoder setup, PMU initialization,
+and error-path fixes. The faulty address calculation itself is long-
+standing. |
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 8.1 Population | Tegra264 board authors and users building DTBs with
-I²C children. Both stock local boards compile cleanly as shipped. |
-| 8.2 Trigger | Adding an addressed child is sufficient. The Jetson
-module EEPROM at `0x50` reproduced the issue on both local boards. This
-is deterministic at build time. No syscall or timing condition is
-involved. |
-| 8.3 Severity | **LOW** for the normal build, which emits warnings and
-produces a DTB. With `reg_format` and `i2c_bus_bridge` promoted to
-errors, the populated-board build exits 2 before the fix and succeeds
-afterward. |
-| 8.4 Trade-off | The benefit is specific and reproducible. Regression
-risk is low because the patch supplies the prescribed child-address
-format, and the compiled comparisons isolate its effect to those
-properties. |
+| 8.1 | Affected users are those enumerating PCI CXL register blocks
+backed by an unassigned BAR. The documented configuration is a QEMU CXL
+switch using Fedora’s February 2026 OVMF. |
+| 8.2 | The demonstrated trigger is a nonempty locator at offset zero
+after PCI fails to place the BAR. It occurred during enumeration with
+the reported firmware and topology. It requires no timing race.
+Population frequency and an unprivileged trigger are unverified. |
+| 8.3 | **MEDIUM for the demonstrated kernel failure.** The driver
+probes the wrong physical range and reports a missing decoder. The
+switch remains unusable while its BAR is unassigned. The evidence
+establishes neither a kernel crash nor data corruption. |
+| 8.4 | **Meaningful benefit, low regression risk.** Stable users avoid
+an actual wrong-address probe and get a diagnostic naming the failed
+BAR. The validation is confined to discovery, skips empty entries
+quietly, and preserves the tested assigned-BAR cases. |
 
 ### Phase 9 — Synthesis
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** the defect exists locally, the compiler
-reproduces it, the binding confirms the values, and the patch applies
-independently. **Against:** the two stock DTBs have no affected clients,
-so their normal builds already succeed. **Unresolved:** hardware impact
-and the number of affected downstream boards. |
-| 9.2 Stable criteria | **1. PASS** — binding values and before/after
-builds verify correctness. **2. PASS** — a real Jetson EEPROM
-description exposes the defect. **3. FAIL** — the evidence establishes a
-DT validation issue of low severity. **4. PASS** — one file, 30 added
-property lines. **5. PASS** — no feature or API addition. **6. PASS** —
-clean application and successful local DTB builds. |
-| 9.3 Exception | The requested **device-tree correction for existing
-hardware** applies. The default three-line-context diff has 120 content
-lines because the edit repeats across 15 nodes. The identical change
-with one line of context is 79 lines including headers and also passes
-`git apply --check`. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:13) |
-| 9.4 Decision | The reproduced validation defect and low regression
-risk justify taking the controller correction alone for v7.3.6. |
+**9.1 Record:** The case for backporting rests on the observed failure,
+the verified 64 KiB mapping path in this checkout, the exact preimage
+match, and the narrow fix. The limits are that firmware or PCI
+allocation must still supply a usable BAR, only one CXL incident was
+verified, and I did not independently boot the QEMU configuration. The
+local tests exercised decoder decisions and did not perform MMIO.
+
+**9.2 Record:** The six requested criteria, evaluated against the [local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8), are:
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | Author’s before/after QEMU
+logs, three reviews, local compile, six decoder checks. |
+| Fixes a real user-visible bug | **PASS** | Failed assignment leads to
+a wrong-address probe and a misleading HDM failure. |
+| Important issue | **PASS** | Probing physical memory outside an
+assigned device resource is a concrete driver correctness issue. The
+observed severity is medium. |
+| Small and contained | **PASS** | 14 added lines, one hunk, one
+function. |
+| No new feature or API | **PASS** | The change uses the existing
+rejection and lookup paths. |
+| Applies to this tree | **PASS** | Identical preimage, successful dry
+run, and successful object compilation. |
+
+**9.3 Record:** No exception is needed. This is a resource-validation
+bug fix.
+
+**9.4 Record:** The technical evidence supports backporting the upstream
+patch unchanged to `v7.3.6`.
 
 ### Verification
 
-- **Phase 1.** Matched the subject and blob IDs, read the candidate with
-  `git show`, and compared its complete body and trailer with the
-  original email and cover letter.
-- **Phase 2.** Checked `--numstat`, all 15 hunks, the common binding,
-  and decompiled DTB differences. Each comparison showed exactly 30
-  added properties.
-- **Phase 3.** Ran line-limited blame, inspected the introducing diff,
-  and used ancestry checks against v6.17, v6.18-rc1, v6.18, and `HEAD`.
-  Checked path-limited file and author history, neighboring commits, and
-  `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`, then read
-  all seven messages. Direct web access to lore failed. The `b4` archive
-  lookup recovered the thread. The exact stable-list query returned HTTP
-  404, so I checked the broader stable-list results. An exhaustive
-  absence of other discussion is unverified.
-- **Phase 5.** Traced compiler checks and Tegra/OF adapter registration
-  in local source. Compared sibling controller nodes and the binding
-  example. Semcode was unavailable.
-- **Phase 6.** Verified the release tag, Makefile version, local nodes,
-  board build list, file history, ancestry, and patch applicability. All
-  builds used temporary copies of `HEAD`; the checkout’s Tegra264
-  sources had no changes afterward.
-- **Phase 7.** Read the Tegra and DT maintainer entries and the latest
-  20 commits under `arch/arm64/boot/dts/nvidia`.
-- **Phase 8.** Compiled both boards before and after the fix, stock and
-  with the module EEPROM from `056329beb73e9`, using normal and strict
-  checks. An initial fixture used the wrong parent bus and was
-  discarded. The corrected fixture used the actual `&i2c1` controller. A
-  separate test populated all 15 controllers and produced 15
-  `reg_format` warnings before the patch and zero diagnostics afterward.
-- **Phase 9.** Checked the local stable rules, mainline ancestry,
-  compact-diff size, and compact-diff applicability. Testing covered
-  `dtc` compilation and DTB comparison. Full `dtbs_check` and physical-
-  hardware behavior remain unverified.
+| Phase | Actions and results |
+|---|---|
+| 1 | Identified the worktree and HEAD. The matching project directory
+had no memory index. Path-limited subject searches located the upstream
+commit on `origin/master`. `git show` verified its author, body, and
+trailers. |
+| 2 | Inspected the commit diff, blob diff, and `--numstat`. Read the
+local PCI reset, assignment, length, and flag definitions. Confirmed one
+hunk and both rejected resource states. |
+| 3 | Ran line-scoped blame, inspected the introducing and predecessor
+diffs, and checked ancestry against release tags and HEAD. Reviewed the
+last 20 file commits, path-limited author and function-history searches,
+and `MAINTAINERS`. |
+| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`, then read all six
+saved messages. Read the linked firmware report. Direct lore web access
+failed, including the stable-query retry. After initializing the `b4`
+library, the targeted CXL search recovered the thread. A broader search
+returned 503. Separate stable discussion remains unverified. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
+to trace lookup, port creation, first-downstream-port setup, mapping,
+header reads, and HDM error handling. Verified the x86 zero-size check
+and the switch path’s separate 64 KiB size. Located the generic PCI
+comparison in `drivers/pci/iomap.c` after an initial obsolete-path
+lookup. |
+| 6 | Checked the version with two commands, compared blob IDs, tested
+candidate ancestry, inspected recent local file history, and dry-ran the
+exact diff. Built the patched `regs.o` in a temporary directory and
+verified the x86-64 object and CXL symbols. |
+| 7 | Read CXL Kconfig and maintainership entries and inspected the last
+20 subsystem commits. |
+| 8 | Compared the reported topology and firmware results with the local
+control flow. Ran the patched decoder with local kernel headers,
+synthetic PCI resources, and a counted warning stub. All six cases
+passed: empty entry, cleared BAR, sized-but-unset BAR, assigned BAR at
+offset zero, valid nonzero offset, and excessive offset. |
+| 9 | Checked the six criteria against the local stable rules. The
+verdict uses the verified wrong-address probe, clean applicability, and
+test evidence. Broader deployment frequency, independent local hardware
+reproduction, and security consequences remain unverified. |
 
 **YES**
 
- arch/arm64/boot/dts/nvidia/tegra264.dtsi | 30 ++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
+ drivers/cxl/core/regs.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/nvidia/tegra264.dtsi b/arch/arm64/boot/dts/nvidia/tegra264.dtsi
-index db2ce0aa410e0..3a8fc61949847 100644
---- a/arch/arm64/boot/dts/nvidia/tegra264.dtsi
-+++ b/arch/arm64/boot/dts/nvidia/tegra264.dtsi
-@@ -3331,6 +3331,8 @@ i2c2: i2c@c600000 {
- 			compatible = "nvidia,tegra264-i2c";
- 			reg = <0x0 0x0c600000 0x0 0x10000>;
- 			interrupts = <GIC_SPI 532 IRQ_TYPE_LEVEL_HIGH>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
- 			clock-frequency = <400000>;
- 			clocks = <&bpmp TEGRA264_CLK_AON_I2C>,
- 				 <&bpmp TEGRA264_CLK_PLLAON>;
-@@ -3346,6 +3348,8 @@ i2c3: i2c@c610000 {
- 			compatible = "nvidia,tegra264-i2c";
- 			reg = <0x0 0x0c610000 0x0 0x10000>;
- 			interrupts = <GIC_SPI 533 IRQ_TYPE_LEVEL_HIGH>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
- 			clock-frequency = <400000>;
- 			clocks = <&bpmp TEGRA264_CLK_AON_I2C>,
- 				 <&bpmp TEGRA264_CLK_PLLAON>;
-@@ -3643,6 +3647,8 @@ i2c14: i2c@c410000 {
- 			compatible = "nvidia,tegra264-i2c";
- 			reg = <0x00 0x0c410000 0x0 0x10000>;
- 			interrupts = <GIC_SPI 128 IRQ_TYPE_LEVEL_HIGH>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
- 			clock-frequency = <400000>;
- 			clocks = <&bpmp TEGRA264_CLK_TOP_I2C>,
- 				 <&bpmp TEGRA264_CLK_PLLP_OUT0>;
-@@ -3658,6 +3664,8 @@ i2c15: i2c@c420000 {
- 			compatible = "nvidia,tegra264-i2c";
- 			reg = <0x00 0x0c420000 0x0 0x10000>;
- 			interrupts = <GIC_SPI 129 IRQ_TYPE_LEVEL_HIGH>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
- 			clock-frequency = <400000>;
- 			clocks = <&bpmp TEGRA264_CLK_TOP_I2C>,
- 				 <&bpmp TEGRA264_CLK_PLLP_OUT0>;
-@@ -3673,6 +3681,8 @@ i2c16: i2c@c430000 {
- 			compatible = "nvidia,tegra264-i2c";
- 			reg = <0x00 0x0c430000 0x0 0x10000>;
- 			interrupts = <GIC_SPI 130 IRQ_TYPE_LEVEL_HIGH>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
- 			clock-frequency = <400000>;
- 			clocks = <&bpmp TEGRA264_CLK_TOP_I2C>,
- 				 <&bpmp TEGRA264_CLK_PLLP_OUT0>;
-@@ -3748,6 +3758,8 @@ i2c0: i2c@c630000 {
- 			compatible = "nvidia,tegra264-i2c";
- 			reg = <0x00 0x0c630000 0x0 0x10000>;
- 			interrupts = <GIC_SPI 131 IRQ_TYPE_LEVEL_HIGH>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
- 			clock-frequency = <400000>;
- 			clocks = <&bpmp TEGRA264_CLK_TOP_I2C>,
- 				 <&bpmp TEGRA264_CLK_PLLP_OUT0>;
-@@ -3763,6 +3775,8 @@ i2c1: i2c@c640000 {
- 			compatible = "nvidia,tegra264-i2c";
- 			reg = <0x00 0x0c640000 0x0 0x10000>;
- 			interrupts = <GIC_SPI 132 IRQ_TYPE_LEVEL_HIGH>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
- 			clock-frequency = <400000>;
- 			clocks = <&bpmp TEGRA264_CLK_TOP_I2C>,
- 				 <&bpmp TEGRA264_CLK_PLLP_OUT0>;
-@@ -3778,6 +3792,8 @@ i2c4: i2c@c650000 {
- 			compatible = "nvidia,tegra264-i2c";
- 			reg = <0x00 0x0c650000 0x0 0x10000>;
- 			interrupts = <GIC_SPI 135 IRQ_TYPE_LEVEL_HIGH>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
- 			clock-frequency = <400000>;
- 			clocks = <&bpmp TEGRA264_CLK_TOP_I2C>,
- 				 <&bpmp TEGRA264_CLK_PLLP_OUT0>;
-@@ -3793,6 +3809,8 @@ i2c6: i2c@c670000 {
- 			compatible = "nvidia,tegra264-i2c";
- 			reg = <0x00 0x0c670000 0x0 0x10000>;
- 			interrupts = <GIC_SPI 136 IRQ_TYPE_LEVEL_HIGH>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
- 			clock-frequency = <400000>;
- 			clocks = <&bpmp TEGRA264_CLK_TOP_I2C>,
- 				 <&bpmp TEGRA264_CLK_PLLP_OUT0>;
-@@ -3808,6 +3826,8 @@ i2c7: i2c@c680000 {
- 			compatible = "nvidia,tegra264-i2c";
- 			reg = <0x00 0x0c680000 0x0 0x10000>;
- 			interrupts = <GIC_SPI 126 IRQ_TYPE_LEVEL_HIGH>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
- 			clock-frequency = <400000>;
- 			clocks = <&bpmp TEGRA264_CLK_TOP_I2C>,
- 				 <&bpmp TEGRA264_CLK_PLLP_OUT0>;
-@@ -3823,6 +3843,8 @@ i2c8: i2c@c690000 {
- 			compatible = "nvidia,tegra264-i2c";
- 			reg = <0x00 0x0c690000 0x0 0x10000>;
- 			interrupts = <GIC_SPI 137 IRQ_TYPE_LEVEL_HIGH>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
- 			clock-frequency = <400000>;
- 			clocks = <&bpmp TEGRA264_CLK_TOP_I2C>,
- 				 <&bpmp TEGRA264_CLK_PLLP_OUT0>;
-@@ -3838,6 +3860,8 @@ i2c9: i2c@c6a0000 {
- 			compatible = "nvidia,tegra264-i2c";
- 			reg = <0x00 0x0c6a0000 0x0 0x10000>;
- 			interrupts = <GIC_SPI 127 IRQ_TYPE_LEVEL_HIGH>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
- 			clock-frequency = <400000>;
- 			clocks = <&bpmp TEGRA264_CLK_TOP_I2C>,
- 				 <&bpmp TEGRA264_CLK_PLLP_OUT0>;
-@@ -3853,6 +3877,8 @@ i2c10: i2c@c6b0000 {
- 			compatible = "nvidia,tegra264-i2c";
- 			reg = <0x00 0x0c6b0000 0x0 0x10000>;
- 			interrupts = <GIC_SPI 138 IRQ_TYPE_LEVEL_HIGH>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
- 			clock-frequency = <400000>;
- 			clocks = <&bpmp TEGRA264_CLK_TOP_I2C>,
- 				 <&bpmp TEGRA264_CLK_PLLP_OUT0>;
-@@ -3868,6 +3894,8 @@ i2c11: i2c@c6c0000 {
- 			compatible = "nvidia,tegra264-i2c";
- 			reg = <0x00 0x0c6c0000 0x0 0x10000>;
- 			interrupts = <GIC_SPI 133 IRQ_TYPE_LEVEL_HIGH>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
- 			clock-frequency = <400000>;
- 			clocks = <&bpmp TEGRA264_CLK_TOP_I2C>,
- 				 <&bpmp TEGRA264_CLK_PLLP_OUT0>;
-@@ -3883,6 +3911,8 @@ i2c12: i2c@c6d0000 {
- 			compatible = "nvidia,tegra264-i2c";
- 			reg = <0x00 0x0c6d0000 0x0 0x10000>;
- 			interrupts = <GIC_SPI 134 IRQ_TYPE_LEVEL_HIGH>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
- 			clock-frequency = <400000>;
- 			clocks = <&bpmp TEGRA264_CLK_TOP_I2C>,
- 				 <&bpmp TEGRA264_CLK_PLLP_OUT0>;
+diff --git a/drivers/cxl/core/regs.c b/drivers/cxl/core/regs.c
+index 20c2d9fbcfe7d..41416fa2ce4a4 100644
+--- a/drivers/cxl/core/regs.c
++++ b/drivers/cxl/core/regs.c
+@@ -277,6 +277,20 @@ static bool cxl_decode_regblock(struct pci_dev *pdev, u32 reg_lo, u32 reg_hi,
+ 	u64 offset = ((u64)reg_hi << 32) |
+ 		     (reg_lo & PCI_DVSEC_CXL_REG_LOCATOR_BLOCK_OFF_LOW);
+ 
++	if (reg_type == CXL_REGLOC_RBI_EMPTY)
++		return false;
++
++	/*
++	 * A BAR the PCI core could not place is reset to zero; decoding it
++	 * would map the block at physical address 0.
++	 */
++	if (!pci_resource_len(pdev, bar) ||
++	    (pci_resource_flags(pdev, bar) & IORESOURCE_UNSET)) {
++		dev_warn(&pdev->dev, "BAR%d: not assigned (type: %d)\n", bar,
++			 reg_type);
++		return false;
++	}
++
+ 	if (offset > pci_resource_len(pdev, bar)) {
+ 		dev_warn(&pdev->dev,
+ 			 "BAR%d: %pr: too small (offset: %pa, type: %d)\n", bar,
 -- 
 2.53.0
 
