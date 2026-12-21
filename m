@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869832;
-	b=3lE+56NuOHy9Z+uKEQnfdjDdJoOw/QlvLhvoptx8gl9bSOM0KYVFLRwHJEuZp0jXQILx
-	 WNA7/TVa5b+ZUZEZia+V4i7h8Uh0+5/8CaC72zr4J/vYL2/QvCIlpu6nUZWXBZHjLfJ7T
-	 EVj61w+MUTbxgT5eKVafx9JAxji3q1xcEEd9icqGEAGT7GgHGyS4WdeIcwNVT8itvoBAG
-	 BVFg1M7PRQ6XiWKOvt7YHij7HMRcIj/TZM5wt1gKCECX0TjTjA4EcGKM13ON6LcoeyAtp
-	 p3CjYrqqxtGJu6jjfHfDvTXp+67+2wJI5f99RD8kVmG6xy3uhDH4/q8wPRr6BEr3iUw==
+	t=1797869835;
+	b=pI8yhLmOU2aql75zG/J3GNvAFxd4IbwijaDu888lPoUII9BSPnkyzc/uXu3tvcd0M3uq
+	 Jc1MV9gpztmydEsquz620eT6Zm3e7mBQtolJ8fZXSVCPav1jmatbEfxnTmTW57uwXN7cY
+	 ZEABhD5TYGx73m01IBJ9vvB7E67LbkPH2/u1Qf1wkLTMHtZKHfnCbRnqR/pYeelQjVmAN
+	 VOtc8sFYQJzbuKtuNL1/kf3IAiL5cEpvrYyWHDVw1o4Bl56imMc2eb+2feoC9K7AkEsvK
+	 405hiLUSiH2T5qulaVl7gz/wZjytQs6Pv8Fk5xKbS0gABIvR9rU/Fc6EFFRoKqzLdJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869832;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869835;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=r9SYNN7ilmto9rld8rqg3Sw5B8RJgltSpxUsUEvqPB0=;
-	b=bVtH6GYkbk4VDUGI74ADs+FDuTWrAbwDah+tdZKRvr+0KC2LYLtaoL+d8TH1QJZcLeig
-	 O9nhBbQQAQZIXt5IrTBfTSC2QKAErdRm6scGwUqHue7hTUY4/yEVon4/TIhd51QmFFzc7
-	 HBcjDRZln3z6COSxKJpyN5ImCKIMak1e/LWJvy0ba+K9506PGRfp+q5pMnFaaWduF/+Sn
-	 FVCzVuv1wFilzvLbLoinRB36wAYfjfywQ8HyqEYGx/IybTlCg1msRLdW8LltX9l5oSIr+
-	 KPzj9T8WohJHUQhC0rZ0rkdHYObitVilL5ghih+7EKmqb6uXCx34PsNmyOnMAHAw18g==
+	bh=5KnNLCxX2Al/3/UzupWRK5FWWyIpgQvFti6J33UtaUk=;
+	b=RMccnk4q1sEeKJ++rhrznaJuzH6l2dZdOq1PaD5sAsSDA//+PMJ/Jh8m9BU80siQ2jZH
+	 dYAKRKm1cuXgOnlOKQsfqZjGS937mPdygOlH2DIWUsRiD/D/P/AnHSffvn/DZ+oZ75L3d
+	 9sYBcSTZCaH4qkNAI/6qPprpcp9VzcBFuQu0nwF2C9ea9yIwm6cu1cWiVWfg/Ehb0rToC
+	 haId+ygOjf3yoyHLs0Uf9f5e8CvkQSaS7CVKRAOjXYclgwB6S8/it9keQC9KEmKXWzx9x
+	 fB/UqYSomNrqdxwp0p0nrnR7CnvsvzRMQPDJO5DnlHh3bQaZHeqEr2vT2uzPDKV8O6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="f7/lMCdX";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YorXiv3z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A74DB606A333;
-	Mon, 21 Dec 2026 16:17:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2766B606A333;
+	Mon, 21 Dec 2026 16:17:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f7/lMCdX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15AEF1F000D9;
-	Mon, 21 Dec 2026 16:17:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YorXiv3z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A4531F000D9;
+	Mon, 21 Dec 2026 16:17:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869832;
-	bh=r9SYNN7ilmto9rld8rqg3Sw5B8RJgltSpxUsUEvqPB0=;
+	s=korg; t=1797869835;
+	bh=5KnNLCxX2Al/3/UzupWRK5FWWyIpgQvFti6J33UtaUk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=f7/lMCdXRN66kM3vasSAtk4yIZo8Jz9vEvZ+iS6siwL56ZG4dYBbzbICfeYXTu89D
-	 UOJ1JpZSO/gWqrugEYr5fWVvnImk9cjb411bfmeo0NmKN0MOCVXeYO1490BPP7Oihk
-	 RfAUWnFeikX3muKMC+CajgjrVpv2sG3O5JNKMN9w=
+	b=YorXiv3zSbtko7piVjecBvMG4OY+hSib49ne/CNeY4roTIPOUizP8zj82tmmJsojJ
+	 xAjWBwC42MQiM+WgjHwHV2ehTOsT9b5ZUSV/4IJfddo+4d+ABPS8Rpi4Rw7dvb5RJC
+	 Mej4ix2VNCbsuGFcQ2sEyAUkEFkCge9rd1WRI3Yk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Felix Kuehling <felix.kuehling@amd.com>,
-	Jesse Zhang <Jesse.Zhang@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 6.18 194/336] drm/amdkfd: Report the full SDMA firmware version
-Date: Mon, 21 Dec 2026 16:52:15 +0100
-Message-ID: <20261221155107.878860070@linuxfoundation.org>
+	Markus Klotzbuecher <mk@mkio.de>,
+	Mark Brown <broonie@kernel.org>
+Subject: [PATCH 6.18 195/336] spi: omap2-mcspi: align the K3 DMA transfer limit
+Date: Mon, 21 Dec 2026 16:52:16 +0100
+Message-ID: <20261221155107.902394084@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -68,55 +67,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jesse Zhang <Jesse.Zhang@amd.com>
+From: Markus Klotzbuecher <mk@mkio.de>
 
-commit 0241bc6db2207b2998b1d0b8a17e2f327dace167 upstream.
+commit 2b28314c89e8313efe515babcfa437dc804809bd upstream.
 
-On Navi48, KFD topology truncates the SDMA firmware version from
-0x00798e96 to 0x8e96. Store the full 32-bit value returned by
-amdgpu_amdkfd_get_fw_version(). Use the same width for MEC and MEC2,
-which KFD reads through the same getter.
+On K3 parts the driver limits transfers to SZ_4K - 1 bytes when DMA is
+available. Since commit 8d699ff95534 ("spi: Split transfers larger than
+max size") the SPI core splits longer transfers at that size, and it
+does not round the limit to the word size: with 16 or 32 bit words the
+split falls inside a word, so neither part is a whole number of words.
 
-v3: Also widen the MEC and MEC2 firmware version fields to 32 bits
-v4: Print firmware versions as unsigned in the PCI atomics diagnostic.
+On an AM625, McSPI2 with DMA, a 4096 byte transfer with 16 bit words
+is split into 4095 + 1 bytes and fails with -EIO after one second:
 
-Fixes: 5ade6c9c35a8 ("drm/amdkfd: Report SDMA firmware version in the topology")
-Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
-Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 9bf16f80de2226e6d797c6603fc9fc69e7fb1b05)
+  spidev spi2.1: DMA RX last word empty
+  spidev spi2.1: SPI transfer failed: -5
+
+Round the limit down to a multiple of 4 bytes, a whole number of words
+for every supported word size. With that, the same transfer is split
+into 4092 + 4 bytes and passes, with 16 and with 32 bit words.
+
+Fixes: e4e8276a4f65 ("spi: spi-omap2-mcspi: Handle DMA size restriction on AM65x")
 Cc: stable@vger.kernel.org
+Signed-off-by: Markus Klotzbuecher <mk@mkio.de>
+Link: https://patch.msgid.link/20261214114728.1410496-1-mk@mkio.de
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_device.c |    2 +-
- drivers/gpu/drm/amd/amdkfd/kfd_priv.h   |    6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ drivers/spi/spi-omap2-mcspi.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/amd/amdkfd/kfd_device.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
-@@ -748,7 +748,7 @@ bool kgd2kfd_device_init(struct kfd_dev
- 	    (!kfd->device_info.no_atomic_fw_version ||
- 	     kfd->mec_fw_version < kfd->device_info.no_atomic_fw_version)) {
- 		dev_info(kfd_device,
--			 "skipped device %x:%x, PCI rejects atomics %d<%d\n",
-+			 "skipped device %x:%x, PCI rejects atomics %u<%u\n",
- 			 kfd->adev->pdev->vendor, kfd->adev->pdev->device,
- 			 kfd->mec_fw_version,
- 			 kfd->device_info.no_atomic_fw_version);
---- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-@@ -354,9 +354,9 @@ struct kfd_dev {
- 	bool init_complete;
+--- a/drivers/spi/spi-omap2-mcspi.c
++++ b/drivers/spi/spi-omap2-mcspi.c
+@@ -1549,7 +1549,8 @@ static struct omap2_mcspi_platform_confi
  
- 	/* Firmware versions */
--	uint16_t mec_fw_version;
--	uint16_t mec2_fw_version;
--	uint16_t sdma_fw_version;
-+	uint32_t mec_fw_version;
-+	uint32_t mec2_fw_version;
-+	uint32_t sdma_fw_version;
+ static struct omap2_mcspi_platform_config am654_pdata = {
+ 	.regs_offset = OMAP4_MCSPI_REG_OFFSET,
+-	.max_xfer_len = SZ_4K - 1,
++	/* AM65x PDMA RX takes at most 4K - 1 words; keep whole words of any size */
++	.max_xfer_len = SZ_4K - 4,
+ };
  
- 	/* CWSR */
- 	bool cwsr_enabled;
+ static const struct of_device_id omap_mcspi_of_match[] = {
 
 
