@@ -1,67 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875115;
-	b=0m+giXOpkp4yHhfskT4QeBKLHUINLf4itrvDB53KNNWGa+yQRz2VaT5rauDkAXGrqbVl
-	 kSdEQzLrvLzJ4dC8tHSj3QtI49J5GKXAk5CCVMKSJgPvR6PFoaNokit8070yq4aB7jcku
-	 HOg57JTxPf/MjZnIYOSYqHVenmKKKy+IY6ToCW0RUGLgeDLEr0KWoXI0UDjicryOtmD7L
-	 GBkQ9fd2HmX2nea1pWr8dlbGurKfqG1JBJVHHV4vKbAYnhE7SkqD+L+dMIvSZzGxeVwHc
-	 v8rQ2dbbfOtomVrEjWYkI83yYZpdcSgSh6kWwbwuiV9j2ER5ULZGTtRnTMNdJYOeSqA==
+	t=1797875116;
+	b=wJR/H34g2kf0b9y2iDvJ68HJnRWBRWLK4zZCA8RhI7ySsOEVG/V0kEcm5bBmGYVrLOn9
+	 DnlQ/0yDleaBD6w7mmOJIQz3s8S8RfoYIyocDmQ0GmGT4p07ilBMOOaB0u2+323L7eMHw
+	 F0XG7vrcYuYkIrpRAH2JZaFESRFXohTHSuk6DFHFa3+mcM5aooUT8pRHkDA2TO3Phnc+5
+	 7nfBtwXO3sN/JEezr7paAwisJPYOyhHNhSDvCkYWysRbUl/VzxTQPvUPbgWaY6CCAJVHZ
+	 Z0f8gPyYqugpGQmrbpXfQBuPrwxHO2WIv4M+Rfl8tnyV5+S9nB8bDEiuP5ksP9UoVXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875115;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875116;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=FBYqGOxtYCs9pXO/PnxR0Ym3b1P5YIZ2DFl9aT1sgVo=;
-	b=VTSrKAUe8UJA+0agN1xPv0iV7WbZONgK8iZTA17V8KRAmF+GIVZdybxIeNeknTio4QHf
-	 YL7NCW8qyFtglxo0YrTcDWsdLwTr+zVaG2D6yWjPjgatkEDD/71jfVpaYXnXjRtk29ACY
-	 Fzq9oM0GYl69pT2Wx6eSaJzFBc3GNvt3ncO/f9lAOBk/pItpMdp13Bol2AVa9kun3yc7B
-	 Ff7NZwlFHgY4Hapm/z9TGg9YjMTsh1YRuPcASl4x4rQ4EW4T06TTeMj/iqA0z4/HPfAWm
-	 X5g9yKPsxG/s1FmJUx15feXCGj2difWdTIVAVyoTsy/MAqBSydxlGlyZKlqprG4nV1g==
+	bh=pCu/RjsaqwnO8MSegjXa9hvpYiPPkH3AeTg0S6m7ctA=;
+	b=GWx7PgNLlT9chHSyS+ckEIThe6Nxr8arJ6gYoyeim+MjTtPZeVG2ST4wEQ8E4Ikdb9xC
+	 SYIZRtnwmu5ZnQiXnztw5znEO8br4VJXff7VQjOp3N+LOVVy3PUrYK1Uk2d2sdJwJ9pnj
+	 qVHb5sUpTkKqYhE6EHialS/7VtnxwDF360Xcv93HkNRpIH4uGE7g0ASR5PjRv7EAEX/GQ
+	 eZmNwbOQpb7X1H7OJ2MyafN76HJ3App++N+Eklv2+szn7OT6x/4Yh5Rry9oOcr9NcLgbQ
+	 wOV77QeF4OnhzPozDfEIRnjSel72HK7BdY2VBf4jXDsKK/fWKeB+60sIsVQHBpl+7KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m34B9Eee;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JT3anO7Z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E305760895D1;
-	Mon, 21 Dec 2026 17:45:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DD9660895E5;
+	Mon, 21 Dec 2026 17:45:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m34B9Eee
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 037091F000DB;
-	Mon, 21 Dec 2026 17:45:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JT3anO7Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38EAD1F000DB;
+	Mon, 21 Dec 2026 17:45:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875114;
-	bh=FBYqGOxtYCs9pXO/PnxR0Ym3b1P5YIZ2DFl9aT1sgVo=;
+	s=k20260515; t=1797875115;
+	bh=pCu/RjsaqwnO8MSegjXa9hvpYiPPkH3AeTg0S6m7ctA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m34B9EeezfNKO3MCeJNyaMxxLSFmvk1Ikds4RnkXW64CveFwLXPPV2ohdW8+Yc9sk
-	 7lgShHQ6XPKRZQxA0DxGQq3KCGXp8vQLRt0ROWLQe8dCQEPqvDDZLkdLt3tjmRWRI9
-	 KKoBmpYWLhGJgyTdK3anXKPX8NorhT/S4XFlOP5ezJ2iouG3kPTwLv0tQGXjmfSFVm
-	 Om7Vfi5ytfrHJ24bvAQuqANcPcM7K/aOzNN4nd5I2Ar3hTzU+jVYwpjWbfv5Zt3LKh
-	 GoGolh8kO30qwdRjTZqshWd0mqz0lty6dy23diQpCniIFRrM6zVD6pqDEFf32yxgX0
-	 l5v2NOzwxzYAg==
+	b=JT3anO7Z+FPB5Ujn+FTUIewkL3lBA/TWQRyozBVv5nGclV40y33M5JOIziOUWXI5b
+	 MLWKvhsNLvNfpNJt059+Q6DXlvDJZ/aRNFXHPU05XhDvzQxXP59OGvQlQNGA7dKhzK
+	 S8Eo0tkTanL9FZz0aktTaUFhizWH8YRmJYtpJYGMXNgLaLCRo7IQpaWTN7UVICYyA4
+	 tIVLbKi+eMZAyi1RZRPrJ9MlacnZ5ouz6YD3idFHxMxFblJJ1qCrgPt9zypeMA6N6I
+	 1JHamKc//JzjQqH7OPMFlPUZPLR4APjldM52CxtTmMXrtbEyqCMw5eYDMYaYAQH0BI
+	 5fM2dbiFQMDUw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Austin Zheng <Austin.Zheng@amd.com>,
-	Dillon Varone <dillon.varone@amd.com>,
-	Alex Hung <alex.hung@amd.com>,
-	Dan Wheeler <daniel.wheeler@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Sasha Levin <sashal@kernel.org>,
-	harry.wentland@amd.com,
-	sunpeng.li@amd.com,
-	Rodrigo.Siqueira@amd.com,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+Cc: Sasha Levin <sashal@kernel.org>,
+	Breno Leitao <leitao@debian.org>,
+	Jens Axboe <axboe@kernel.dk>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Fix Order Of Operation In Calculate Flip Schedule
-Date: Mon, 21 Dec 2026 12:06:04 -0500
-Message-ID: <20261221171316.1184659-1049-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] selftests/io_uring: cast optval through uintptr_t in mini_liburing.h
+Date: Mon, 21 Dec 2026 12:06:05 -0500
+Message-ID: <20261221171316.1184659-1050-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -80,384 +68,302 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Austin Zheng <Austin.Zheng@amd.com>
+[ Upstream commit 699e7ba5915c8b2c76e257e157464f2bfe7ab8bb ]
 
-[ Upstream commit fbb1f99de47c948c2b1df36cb240cfd9d69f3a30 ]
+io_uring_prep_cmd() puts the optval pointer into the 64-bit optval field
+of the SQE with a plain cast, which warns on 32-bit architectures:
 
-[WHY/HOW]
-Tno_bw_flip is a time so it should be a part of the denominator in
-the bandwidth calculation.
-Fix order of operation so Tno_bw_flip is properly accounted for
-when calculating the lower bandwidth bound.
+  mini_liburing.h:272:23: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
 
-Reviewed-by: Dillon Varone <dillon.varone@amd.com>
-Signed-off-by: Austin Zheng <Austin.Zheng@amd.com>
-Signed-off-by: Alex Hung <alex.hung@amd.com>
-Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Cast through uintptr_t, and include <stdint.h> for it.
+
+Reviewed-by: Breno Leitao <leitao@debian.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+Link: https://patch.msgid.link/20261104144623.3803717-1-sashal@kernel.org
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The checkout is v7.3.6. The flip-schedule formula in that tree still
-subtracts a time from a bandwidth, and the correction belongs in this
-tree.
+**Backport `699e7ba5915c` to the checked-out v7.3.6 tree.** I reproduced
+the 32-bit GCC warning and verified a second effect in the generated
+submission queue entry (SQE). For the same pointer value `0x80000000`,
+the old helper stored `0xffffffff80000000`. The patched helper stored
+`0x0000000080000000`. The patch applies cleanly and fixes the strict
+build of the network selftest. A separate warning still blocks the
+strict 32-bit GCC build of the BPF socket-option test.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1**
-Record: [drm/amd/display] [Fix] order of operations in the DCN flip-
-schedule bandwidth floor so `Tno_bw_flip` is treated as a time.
+| Step | Record: |
+|---|---|
+| 1.1 | **Subsystem:** `selftests/io_uring`. **Verb:** `cast`. The
+stated intent is to convert `optval` through `uintptr_t` before
+assigning it to the 64-bit SQE field. |
+| 1.2 | The complete trailers are `Reviewed-by: Breno Leitao
+<leitao@debian.org>`, `Signed-off-by: Sasha Levin <sashal@kernel.org>`,
+`Link:` to the v2 submission, and `Signed-off-by: Jens Axboe
+<axboe@kernel.dk>`. There is no `Fixes`, `Reported-by`, `Tested-by`,
+`Acked-by`, or stable `Cc` trailer. The verdict gives no weight to Sasha
+Levin’s sign-off. [Linked submission](https://patch.msgid.link/202611041
+44623.3803717-1-sashal@kernel.org) |
+| 1.3 | The body identifies the direct cast from `const void *` to
+`unsigned long long` and gives GCC’s `-Wpointer-to-int-cast` diagnostic
+at line 272. It specifies 32-bit architectures and gives no kernel
+version, crash trace, or runtime failure report. |
+| 1.4 | The build fix is explicit. The additional effect, verified
+locally, is that 32-bit GCC can set the upper 32 bits of `optval` when
+bit 31 of the pointer is set. |
 
-**Step 1.2**
-Record: Reviewed-by: Dillon Varone <dillon.varone@amd.com>. Signed-off-
-by: Austin Zheng, Alex Hung, Alex Deucher (Sasha Levin ignored). Tested-
-by: Dan Wheeler. No Fixes:, Reported-by:, Cc: stable, or Link: tag.
-Absence of Fixes/Cc stable is expected for this review and is not a
-negative signal.
+### Phase 2 — Diff
 
-**Step 1.3**
-Record: `Tno_bw_flip` is a time and must sit in the denominator of the
-lower-bound bandwidth calculation. The message does not include a stack
-trace, a user report, or a kernel version. Root cause as stated by the
-author: operator grouping, so the time is subtracted from a bandwidth
-instead of from the time budget.
+| Step | Record: |
+|---|---|
+| 2.1 | One file, two insertions, one deletion. The only modified
+function is `io_uring_prep_cmd()`. [Local header]( /home/sasha/linux-
+cve/tools/include/io_uring/mini_liburing.h:259) |
+| 2.2 | The first hunk includes `<stdint.h>` so the header declares its
+own dependency on `uintptr_t`. The second changes the assignment on the
+normal SQE preparation path from a direct pointer cast to `(unsigned
+long long)(uintptr_t)optval`. |
+| 2.3 | This is a type-conversion bug. The intermediate unsigned
+pointer-sized integer preserves the 32-bit address before widening it to
+the SQE’s `__u64` field. [SQE declaration](/home/sasha/linux-
+cve/include/uapi/linux/io_uring.h:113) |
+| 2.4 | The change is surgical. Both tested compilers emitted identical
+before-and-after x86-64 assembly for the helper wrapper. On i386, GCC
+changed the upper-word store from sign extension to zero. The diff
+changes no signature, field layout, locking, or allocation. |
 
-**Step 1.4**
-Record: Not a hidden bug fix. The subject and body both describe a real
-arithmetic correction.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 | `git blame` attributes the helper and cast to Breno Leitao’s
+`ba6e0e5cb5b2`, “selftests/net: Extract uring helpers to be reusable.”
+Ancestry checks place it in v6.7-rc1 and v6.7, outside v6.6, and in the
+local `HEAD`. The first final release containing this header assignment
+was v6.7. |
+| 3.2 | There is no `Fixes:` target. I inspected the blame-identified
+introduction directly. It created the shared header, and the preceding
+network-test source had no `io_uring_prep_cmd()` or `optval` assignment.
+|
+| 3.3 | Local file history shows two later changes, `73061dbeca78` for
+queue initialization parameters and `145e00743925` for `NO_SQARRAY`.
+Neither changed the blamed assignment. |
+| 3.4 | Sasha Levin authored the candidate. The scoped author search
+found only this change in `tools/include/io_uring` over the period
+examined. The local `MAINTAINERS` lists Jens Axboe for io_uring. Breno
+Leitao, who wrote the original helper, reviewed the fix.
+[Maintainers](/home/sasha/linux-cve/MAINTAINERS:13732) |
+| 3.5 | The patch references no prerequisite commit. The local header is
+byte-for-byte identical to the candidate’s parent version, and the patch
+applies standalone. |
 
-**Step 2.1**
-Record: Two files, four changed lines of logic plus the matching debug
-prints.
+### Phase 4 — Mailing lists
 
-- `dml2_core_dcn5_calcs_dchub.c` in `dcn5_calculate_flip_schedule`
-- `dml2_core_dcn6_calcs_dchub.c` in `dcn6_calculate_flip_schedule`
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched v2 by patch ID. It found v1 on November 3 and
+v2 on November 4, 2026. Breno independently reproduced the warning with
+`gcc -m32`, confirmed the cast removed it, and requested the explicit
+`<stdint.h>` include. V2 incorporated that request. Jens acknowledged
+applying v2 upstream. The two threads contained no NAK or request for
+stable. [Reviewer’s reply](https://lore.kernel.org/r/ausFj54fk-
+_oP5i5@gmail.com) · [V2 thread](https://lore.kernel.org/r/20261104144623
+.3803717-1-sashal@kernel.org) |
+| 4.2 | `b4 dig -w` listed Sasha Levin, Jens Axboe, Pavel Begunkov,
+Breno Leitao, Shuah Khan, and the io-uring, linux-kselftest, and linux-
+kernel lists. The reviewer on record is Breno. Jens and Shuah are the
+listed io_uring and kselftest maintainers respectively. |
+| 4.3 | The author reported testing with GCC 16 and Clang 21 and seeing
+the warning in KernelCI’s 32-bit ARM builds. Breno’s reply independently
+confirms GCC. I did not verify the ARM build log or establish a count of
+affected users. [Original report](https://lore.kernel.org/r/202611031639
+26.641431-1-sashal@kernel.org) |
+| 4.4 | This was one patch submitted twice. The v2 changelog identifies
+the include as the revision, and Jens’s reply identifies the patch as
+`1/1`. [Maintainer reply](https://lore.kernel.org/r/179380485099.4021488
+.15926225621505501263.b4-ty@b4) |
+| 4.5 | Stable-archive searches for the exact subject and for the
+function plus diagnostic returned no matches. I found no stable-specific
+technical objection or nomination in the material retrieved. |
 
-Scope: single-subsystem, surgical. No API or structure changes.
+### Phase 5 — Code semantics and reachability
 
-**Step 2.2**
-Before, the VM register-limit candidate is:
+| Step | Record: |
+|---|---|
+| 5.1 | The sole affected function is the userspace inline helper
+`io_uring_prep_cmd()`. |
+| 5.2 | A tree-wide symbol search found one direct caller,
+`uring_sockopt()` in the BPF selftests. The network test
+`io_uring_zerocopy_tx.c` also includes the header. GCC diagnoses the
+inline definition while compiling that file even though it does not call
+the helper. [BPF call site](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/prog_tests/sockopt.c:1032) · [Network
+test include](/home/sasha/linux-
+cve/tools/testing/selftests/net/io_uring_zerocopy_tx.c:39) |
+| 5.3 | The helper calls `memset()` and fills the SQE. Its caller
+obtains the entry, calls the helper, submits the entry, and waits for
+completion. The kernel socket-command handlers read `sqe->optval`
+through `u64_to_user_ptr()`. [Caller](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/prog_tests/sockopt.c:1014) · [Kernel
+consumers](/home/sasha/linux-cve/io_uring/cmd_net.c:25) |
+| 5.4 | For cases marked `io_uring_support`, `test_sockopt()` invokes
+`run_test()` with io_uring enabled. The get/set wrappers reach
+`uring_sockopt()` and the changed assignment. Compiling either including
+source is enough to reach the diagnostic, without running a test or
+issuing a syscall. [Test entry point](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/prog_tests/sockopt.c:1220) |
+| 5.5 | The neighboring `io_uring_prep_send()` converts its buffer
+pointer through `unsigned long`. The direct `optval` cast occurs once in
+this header. [Neighboring helper](/home/sasha/linux-
+cve/tools/include/io_uring/mini_liburing.h:287) |
 
-`hvm_scaled_vm_bytes / (31 * LineTime) - Tno_bw_flip`
+### Phase 6 — Local-tree applicability
 
-That is `(bytes / time) - time`. After, it is:
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138`.
+The top-level Makefile agrees. The affected assignment is present at
+line 272. [Local source](/home/sasha/linux-
+cve/tools/include/io_uring/mini_liburing.h:272) |
+| 6.2 | **Clean apply.** The local header and upstream parent both have
+blob ID `44be4446feda5978e52d52389d49637941da9336`. `git apply --check
+--verbose` succeeded without adjustments. |
+| 6.3 | The local file history and scoped searches found no equivalent
+fix. Compiling the unchanged checkout reproduced the diagnostic. |
 
-`hvm_scaled_vm_bytes / ((31 * LineTime) - Tno_bw_flip)`
+### Phase 7 — Subsystem context
 
-That is `bytes / (time - time)`. The path is the immediate-flip lower
-bound inside mode validation (`use_lb_flip_bw` on DCN5, `GPUVMEnable &&
-flip_enable` on DCN6), not an error path.
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL** for this change. The affected code is shared
+userspace selftest infrastructure for networking and BPF. The patch
+modifies one file under `tools/include`. |
+| 7.2 | The local `io_uring/` history shows active development,
+including polling, cancellation, and networking changes in November
+2026. The shared test header has only three commits in local `HEAD`
+history, with the original cast intact. |
 
-**Step 2.3**
-Record: Logic/correctness bug. `31 * LineTime` is the hardware line
-budget for the VM fetch (the same function rejects `dst_y_per_vm_flip >=
-32` on DCN6). The siblings in the same `math_max3` already subtract
-`Tno_bw_flip` from a time before dividing. The old expression
-underestimates that floor, and if `Tno_bw_flip` is larger than the
-bandwidth number the term goes negative and `math_max3` drops it. The
-corrected term is strictly larger whenever `0 < Tno_bw_flip < 31 *
-LineTime`.
+### Phase 8 — Impact and risk
 
-**Step 2.4**
-Record: Obviously correct and minimal. It matches the other terms in the
-same function. Regression risk is low: the floor can only go up, so a
-mode that was accepted on an underestimated budget can now fail QoS or
-request more bandwidth. That is the safe direction. No new lock, no
-public API. A non-positive denominator is the same class of assumption
-already made by `max_flip_time - Tno_bw_flip` a few lines above.
+| Step | Record: |
+|---|---|
+| 8.1 | The verified build impact is on people compiling these selftests
+for 32-bit x86 with GCC. The local 64-bit GCC and Clang object builds
+passed before and after. |
+| 8.2 | Compiling the network test with GCC 16, `-m32 -Wall` produces
+the warning. Adding `-Werror` makes compilation fail. The patched object
+passes both. No privileges, kernel configuration, or timing condition is
+needed to trigger the compiler diagnostic. |
+| 8.3 | **MEDIUM for selftest builds.** GCC’s strict network-test build
+fails before the patch and passes afterward. The BPF Makefile enables
+`-Werror` by default. Its socket-option object loses the header error
+but still fails on two pointer casts in `ASSERT_NEQ(sqe, NULL, ...)`.
+The SQE value difference was verified in userspace. An end-to-end
+socket-option failure was not established. [BPF build
+flags](/home/sasha/linux-cve/tools/testing/selftests/bpf/Makefile:59) ·
+[Separate assertion](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/prog_tests/sockopt.c:1027) |
+| 8.4 | **Modest benefit, very low regression risk.** The fix restores
+one strict 32-bit selftest build and makes the stored address correct
+for the tested high-bit pointers. Its limited scope and exact source
+match favor backporting. |
 
-## Phase 3: Git history
+### Phase 9 — Synthesis
 
-**Step 3.1**
-Record: `git blame` attributes both DCN5 and DCN6 sites to
-`7f7d7ea1fa5151` ("drm/amd/display: Add new sources for DCN6", Aurabindo
-Pillai, 2026-07-22). The same expression in DCN4 comes from
-`70839da6360500` (2024-04-19). Both are ancestors of HEAD (`git merge-
-base --is-ancestor` exit 0).
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** reproducible diagnostic, strict network-test build
+restored, corrected SQE value, independent reviewer confirmation, clean
+application. **Limits:** the affected code is test infrastructure, and
+the BPF test has a separate build blocker. **Unverified:** an end-to-end
+socket-option failure, the original ARM CI log, and the number of
+affected users. |
+| 9.2 | **1. Correct and tested — PASS.** Local compiler and value
+checks plus independent review. **2. Real bug — PASS.** Reproduced on
+the checked-out source. **3. Important issue — PASS under the build-fix
+criterion.** A strict selftest build fails. **4. Small and contained —
+PASS.** One header, `+2/−1`. **5. No new feature or API — PASS.** Only
+an include and conversion change. **6. Applies locally — PASS.** Exact
+preimage and successful dry run. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9) |
+| 9.3 | **Build-fix exception applies.** The local stable rules
+explicitly recognize build errors, and this one was reproduced. |
+| 9.4 | The verified build and pointer-conversion benefits justify the
+backport to v7.3.6. |
 
-**Step 3.2**
-Record: No Fixes: tag. Not applicable.
+### Verification
 
-**Step 3.3**
-Record: DCN5 history in this tree is the DCN6 import plus a bytes-per-
-pixel fix. DCN6 history adds `84298acf1c8be` (redundant GPUVM checks)
-and `2c1b4d2e2aeb4` (writeback plane index). Neither changes this
-formula. The parenthesized form does not exist anywhere in the tree.
-Standalone: the hunk context matches the current files exactly. The
-later "Unify CalculateFlipSchedule" work is not in this tree and is not
-required.
-
-**Step 3.4**
-Record: Austin Zheng is a regular DML author in
-`drivers/gpu/drm/amd/display/dc/dml2_0/` (bandwidth, flip schedule,
-watermarks). Dillon Varone reviewed it. Alex Deucher signed off.
-
-**Step 3.5**
-Record: No prerequisite commit. `dcn5_calculate_flip_schedule` and
-`dcn6_calculate_flip_schedule` already exist. The patch applies on its
-own. The identical wrong expression remains in the prefetch paths
-(`dml2_core_dcn5_calcs_dchub.c` around lines 2969 and 3228, and the DCN4
-copy). This commit does not claim to fix those.
-
-## Phase 4: Mailing list and external research
-
-**Step 4.1**
-Record: The commit is not in this checkout, so `b4 dig -c <sha>` could
-not be run. lore.kernel.org returned 403. Patchwork amd-gfx search
-returned count 0. Web search places the change in linux-yocto-dev on
-2026-09-02 and in Alex Deucher's amd-drm-next-7.4 pull (10 Sep 2026,
-https://lists.freedesktop.org/archives/amd-
-gfx/2026-September/152797.html). That pull also reverts a different
-patch, "Fix CalculateFlipSchedule Calculation". It does not revert this
-order-of-operations change. Full v1/v2 review thread: UNVERIFIED.
-
-**Step 4.2**
-Record: Recipients from `b4 dig -w`: UNVERIFIED. Commit tags show
-display review (Dillon Varone) and maintainer sign-off (Alex Deucher).
-
-**Step 4.3**
-Record: No bugzilla, syzbot, or Reported-by. No separate user report
-found.
-
-**Step 4.4**
-Record: It sits in the 7.4 amdgpu display series next to other flip-
-schedule patches, including one that was reverted. This change does not
-depend on the reverted unify/fix commits; its pre-image is what v7.3.6
-still has.
-
-**Step 4.5**
-Record: No stable-list discussion retrieved (lore 403).
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1**
-Record: `dcn5_calculate_flip_schedule`, `dcn6_calculate_flip_schedule`.
-
-**Step 5.2**
-Record:
-- DCN5: `dcn5_ms_calculate_flip_schedule` calls it with `use_lb_flip_bw
-  = 1` from `dcn5_ms_validate_prefetch`. `dml2_core_factory.c` selects
-  those funcs only for `dml2_project_dcn5x_utm`.
-  `dml21_dcn_revision_to_dml2_project_id` never returns that id. No
-  `DCN_VERSION_*` in this tree maps to DCN5. The DCN5 hunk is compiled
-  but not selected for any ASIC here.
-- DCN6: `dcn6_ms_calculate_flip_schedule` calls it from
-  `dcn6_ms_validate_prefetch`, which
-  `dml2_core_dcn6_funcs_validate_solution` uses. `DCN_VERSION_6_0`
-  (`AMDGPU_FAMILY_GC_13_0_1` in `dc_resource.c`) maps to
-  `dml2_project_dcn6x_soc_var_a`. That is a live mode-validation path.
-
-**Step 5.3**
-Record: The result is `*final_flip_bw`. On DCN6 it then drives
-`Tvm_flip`, `Tr0_flip`, `dst_y_per_vm_flip`, and
-`ImmediateFlipSupportedForPipe`, and is recomputed from those line
-counts. Callers fold it into urgent bandwidth and
-`bandwidth_upper_bound`, which `dcn6_ms_check_qos_bandwidth_support`
-tests against the SOP table.
-
-**Step 5.4**
-Record: Reachable from userspace mode sets. `dml21_translation_helper.c`
-sets `plane->immediate_flip = true` for every DAL plane. DCN6
-`init_sys_ctx` is `dcn31_init_sys_ctx`, and `dc_setup_system_context`
-sets `dc->dml2_options.gpuvm_enable = true`. The buggy block runs when
-GPUVM is on and flip is enabled, which is the normal DCN6 scanout
-validation path. DCN6 IP defaults are `max_flip_time_us = 80` and
-`max_flip_time_lines = 32` (`dml2_core_dcn6_funcs_initialize.c`).
-
-**Step 5.5**
-Record: The same wrong grouping remains in DCN4 flip schedule and in the
-DCN4/DCN5 prefetch bandwidth floors. This commit only corrects the two
-flip-schedule register-limit sites.
-
-The 31-line term changes `math_max3` only when it is the largest
-candidate. With the 80 µs flip cap, that is when `31 * LineTime` is the
-tighter VM window (short line time: high pixel clock / high refresh), or
-when the other denominators are larger than that window. On ordinary 60
-Hz timings, `31 * LineTime` is several times 80 µs, so the max-flip-time
-terms already dominate and this term does not move the result. When it
-does dominate, the old code keeps the floor too low. On DCN6 a too-small
-floor inflates `dst_y_per_vm_flip`; `>= 32` clears
-`ImmediateFlipSupportedForPipe`, and
-`dcn6_ms_check_immediate_flip_support` then fails the whole mode with
-`DML2_STATUS_VALIDATE_FAIL_MODE_SUPPORT_QOS_BANDWIDTH` because immediate
-flip is required. If the line count still passes, the urgent-bandwidth
-bound used for QoS is still too small, which is the underflow direction.
-
-## Phase 6: Local tree
-
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
-`SUBLEVEL=6`). Both files contain the unfixed expression (DCN5 lines
-4105 and 4108, DCN6 lines 615 and 618). The bug arrived with DCN6
-sources on 2026-07-22, which is in this tree. The 2026-09-02 fix is not.
-
-**Step 6.2**
-Record: Clean apply. The lines to replace are textually identical to the
-patch's pre-image. No surrounding refactor in this tree.
-
-**Step 6.3**
-Record: `git log --grep='flip schedule'` on these files shows only
-`84298acf1c8be`, which does not touch the formula. No earlier fix is
-present.
-
-## Phase 7: Subsystem
-
-**Step 7.1**
-Record: AMD display DML, driver-specific. Criticality: IMPORTANT for DCN
-6.0 (GC 13.0.1) mode validation, peripheral relative to the whole
-kernel. DCN5 project code in this tree is not bound to a shipping ASIC.
-
-**Step 7.2**
-Record: Active. These files were added in July 2026 and have had follow-
-up fixes since.
-
-## Phase 8: Impact and risk
-
-**Step 8.1**
-Record: Driver-specific. DCN 6.0 mode validation. DCN4 users are not
-helped; DCN5 hardware is not selected by this tree's version map.
-
-**Step 8.2**
-Record: Every DCN6 mode validation with GPUVM and immediate flip
-evaluates the expression. The numeric result changes only when the
-31-line VM term is the binding lower bound (short line times, or a flip
-window longer than 31 lines). Not an unprivileged memory-safety trigger.
-It is a display timing/bandwidth calculation, timing-independent once
-the mode is chosen.
-
-**Step 8.3**
-Record: Wrong lower bound. Failure mode is a rejected mode
-(`VALIDATE_FAIL_MODE_SUPPORT_QOS_BANDWIDTH`) or an understated urgent
-bandwidth that QoS can accept. Severity HIGH for the modes where the
-term binds (failed mode set or display underflow). Not a panic, UAF, or
-disk corruption. For 60 Hz timings where the 80 µs cap already wins
-`math_max3`, the user-visible delta is zero.
-
-**Step 8.4**
-Record: Benefit is high on the DCN6 configs where the register limit is
-binding, and zero otherwise. Risk is very low: two parentheses, same
-pattern as the adjacent terms, tested in AMD's display pass (Dan
-Wheeler) and carried in drm-next-7.4 without being reverted. Benefit
-outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1**
-For: unambiguous unit error; the fixed form matches the other
-denominators in the same function; the value feeds DCN6 immediate-flip
-admissibility and the QoS bandwidth bound; DCN6 is a real ASIC in this
-tree (`GC_13_0_1`); immediate flip is forced on in the DML21 translator;
-the patch is four lines and matches this tree; maintainer sign-off;
-included in drm-next for 7.4 and not reverted.
-
-Against: no user report and no stated symptom; the `math_max3` often
-hides the bad term behind the 80 µs cap; the same grouping is still
-present on the prefetch path and on DCN4; the DCN5 half is not wired to
-hardware here.
-
-Unresolved: the original lore thread (403 / no patchwork hit / no local
-SHA for `b4 dig`).
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. Parentheses match the surrounding
-   formulas; Tested-by Dan Wheeler; Reviewed-by Dillon Varone.
-2. Fixes a real bug that affects users? PASS. On DCN6 the bad floor is
-   an input to mode validation and urgent bandwidth.
-3. Important? PASS. Binding cases fail the mode or under-reserve flip
-   bandwidth (underflow). Not a crash, but it is a display-mode failure
-   on hardware this tree supports.
-4. Small and contained? PASS. Two functions, expression-only.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS. Pre-image is present and unchanged.
-
-**Step 9.3**
-Record: No device-id, quirk, DT, build, or documentation exception. It
-qualifies as a normal bug fix.
-
-**Step 9.4**
-The bad expression is in v7.3.6 and is on the DCN6 validation path. The
-correction is the same grouping this function already uses for every
-other flip time budget. It should be backported here.
-
-Verification:
-- [Phase 1] Parsed subject and tags from the provided message: Reviewed-
-  by Dillon Varone, Tested-by Dan Wheeler, SOB Austin Zheng / Alex Hung
-  / Alex Deucher; no Fixes, Reported-by, or Cc stable
-- [Phase 2] Diff is the denominator change in
-  `dcn5_calculate_flip_schedule` and `dcn6_calculate_flip_schedule`;
-  confirmed the current tree still has `hvm_scaled_vm_bytes / (31 *
-  LineTime) - Tno_bw_flip` and that sibling terms already use
-  `(max_flip_time - Tno_bw_flip)`
-- [Phase 3] `git blame`: DCN5/DCN6 lines from `7f7d7ea1fa5151`
-  (2026-07-22); DCN4 copy from `70839da6360500` (2024-04-19); both
-  ancestors of HEAD
-- [Phase 3] No Fixes: tag to follow. `git log` on the two files shows no
-  later edit of this formula. Grep found no parenthesized `/( (31 *
-  LineTime) - Tno_bw_flip )` anywhere
-- [Phase 4] `b4 dig` not run: commit is not in this tree and no SHA was
-  available. lore 403; patchwork count 0. Web search: commit dated
-  2026-09-02 in linux-yocto-dev and listed in amd-drm-next-7.4
-  (lists.freedesktop.org, 10 Sep 2026). That pull reverts a different
-  flip-schedule patch, not this one
-- [Phase 5] Callers: DCN6 `dcn6_ms_calculate_flip_schedule` from
-  `dcn6_ms_validate_prefetch`; DCN5 caller exists but
-  `dml21_translation_helper.c` never selects `dml2_project_dcn5x_utm`.
-  `DCN_VERSION_6_0` is `AMDGPU_FAMILY_GC_13_0_1`. `immediate_flip`
-  forced true at `dml21_translation_helper.c:793`. `gpuvm_enable` set in
-  `dc_setup_system_context`. DCN6 `max_flip_time_us = 80`. Failed
-  immediate flip returns
-  `DML2_STATUS_VALIDATE_FAIL_MODE_SUPPORT_QOS_BANDWIDTH`
-- [Phase 6] `git describe HEAD` = v7.3.6. Buggy lines present. No
-  conflicting local fix
-- [Phase 8] Failure mode when the 31-line term binds: mode rejected or
-  urgent flip bandwidth understated. Often masked by `math_max3` when
-  the 80 µs cap is tighter
-- UNVERIFIED: full mailing-list review thread and any stable@ discussion
+- **Phase 1.** Located `699e7ba5915c` with a date- and path-limited
+  subject search. `git show --format=fuller` confirmed the message,
+  author, committer, and trailers.
+- **Phase 2.** Checked the full diff, numstat, helper body, and UAPI
+  field declaration. Compared optimized wrapper assembly with GCC 16 and
+  Clang 21 on i386 and x86-64. Only GCC i386 changed the upper-word
+  store.
+- **Phase 3.** Ran line-limited blame, inspected the introducing commit
+  and its parent, checked release ancestry with `git merge-base --is-
+  ancestor`, and examined path-limited file, function, and author
+  history. Verified the candidate is in the local `origin/master`
+  history.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, retrieved v1 with
+  `b4 mbox`, and read both threads. Direct web retrieval failed and
+  `lei` timed out. The `b4` archive backend recovered the messages.
+  Stable subject and diagnostic searches returned no matches, and a
+  control search returned messages from the same stable archive.
+- **Phase 5.** Used `git grep` and source inspection because semcode was
+  unavailable. Traced the sole caller, both header consumers, the
+  get/set wrappers, the submission path, the kernel field reads, and the
+  neighboring send helper.
+- **Phase 6.** Checked the tag, Makefile version, `HEAD`, working-file
+  hash, and upstream parent blob. Checked scoped history for an
+  equivalent fix and dry-ran the candidate with `git apply --check`. The
+  checkout’s header remained unmodified.
+- **Phase 7.** Read the io_uring and kselftest `MAINTAINERS` entries and
+  compared the last 20 `io_uring/` commits with the shared header’s
+  history.
+- **Phase 8.** Compiled both real selftest translation units before and
+  after with GCC 16 and Clang 21 using `-m32` and `-m64`. The 32-bit
+  tests used multilib headers staged under `/tmp`. After correcting
+  include order, GCC isolated the header error and the separate BPF
+  assertion errors. Local Clang passed both sources before and after
+  under `-Wall -Werror`. A userspace probe, initially blocked by the
+  sandbox and then run successfully, confirmed the stored values for
+  both a real stack pointer and `0x80000000`. It did not submit an SQE.
+- **Phase 9.** Checked the local stable rules against the diff, clean-
+  apply result, review thread, compiler results, and measured SQE
+  values. The decision does not depend on a full selftest-suite run or
+  an inferred kernel failure.
 
 **YES**
 
- .../dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_dchub.c   | 4 ++--
- .../dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.c   | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ tools/include/io_uring/mini_liburing.h | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_dchub.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_dchub.c
-index 3e074e1e8173b..12a8329f02d69 100644
---- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_dchub.c
-+++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_dchub.c
-@@ -4102,10 +4102,10 @@ void dcn5_calculate_flip_schedule(
- 					DML_LOG_VERBOSE("DML::%s: Tvm_trips_flip_rounded + 2*Tr0_trips_flip_rounded = %f\n", __func__, (Tvm_trips_flip_rounded + 2 * Tr0_trips_flip_rounded));
- 				}
- 				l->lb_flip_bw = math_max3(l->lb_flip_bw,
--						l->hvm_scaled_vm_bytes / (31 * LineTime) - Tno_bw_flip,
-+						l->hvm_scaled_vm_bytes / ((31 * LineTime) - Tno_bw_flip),
- 						(l->dpte_row_bytes * HostVMInefficiencyFactor + meta_row_bytes) / (15 * LineTime));
+diff --git a/tools/include/io_uring/mini_liburing.h b/tools/include/io_uring/mini_liburing.h
+index 44be4446feda5..6afe7efb44978 100644
+--- a/tools/include/io_uring/mini_liburing.h
++++ b/tools/include/io_uring/mini_liburing.h
+@@ -3,6 +3,7 @@
+ #include <linux/io_uring.h>
+ #include <sys/mman.h>
+ #include <sys/syscall.h>
++#include <stdint.h>
+ #include <stdio.h>
+ #include <string.h>
+ #include <unistd.h>
+@@ -269,7 +270,7 @@ static inline void io_uring_prep_cmd(struct io_uring_sqe *sqe, int op,
  
--				DML_LOG_VERBOSE("DML::%s: lb_flip_bw for vm reg limit = %f\n", __func__, l->hvm_scaled_vm_bytes / (31 * LineTime) - Tno_bw_flip);
-+				DML_LOG_VERBOSE("DML::%s: lb_flip_bw for vm reg limit = %f\n", __func__, l->hvm_scaled_vm_bytes / ((31 * LineTime) - Tno_bw_flip));
- 				DML_LOG_VERBOSE("DML::%s: lb_flip_bw for row reg limit = %f\n", __func__, (l->dpte_row_bytes * HostVMInefficiencyFactor + meta_row_bytes) / (15 * LineTime));
- 			}
+ 	sqe->level = level;
+ 	sqe->optname = optname;
+-	sqe->optval = (unsigned long long)optval;
++	sqe->optval = (unsigned long long)(uintptr_t)optval;
+ 	sqe->optlen = optlen;
+ }
  
-diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.c
-index 60e873edf13c3..6c444fcf7de2b 100644
---- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.c
-+++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.c
-@@ -612,10 +612,10 @@ void dcn6_calculate_flip_schedule(
- 				DML_LOG_VERBOSE("DML::%s: Tvm_trips_flip_rounded + 2*Tr0_trips_flip_rounded = %f\n", __func__, (Tvm_trips_flip_rounded + 2 * Tr0_trips_flip_rounded));
- 			}
- 			l->lb_flip_bw = math_max3(l->lb_flip_bw,
--				l->hvm_scaled_vm_bytes / (31 * LineTime) - Tno_bw_flip,
-+				l->hvm_scaled_vm_bytes / ((31 * LineTime) - Tno_bw_flip),
- 				l->dpte_row_bytes * HostVMInefficiencyFactor / (15 * LineTime));
- 
--			DML_LOG_VERBOSE("DML::%s: lb_flip_bw for vm reg limit = %f\n", __func__, l->hvm_scaled_vm_bytes / (31 * LineTime) - Tno_bw_flip);
-+			DML_LOG_VERBOSE("DML::%s: lb_flip_bw for vm reg limit = %f\n", __func__, l->hvm_scaled_vm_bytes / ((31 * LineTime) - Tno_bw_flip));
- 		}
- 
- 		*final_flip_bw = l->lb_flip_bw;
 -- 
 2.53.0
 
