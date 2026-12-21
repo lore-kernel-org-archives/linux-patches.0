@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869365;
-	b=e5f6Sgbo6fV47GFDML7HEhfdSRx6ai80do4Mbo+eCgu5S0pnTfV792jiB1IU++djf8VL
-	 i2wSsuFhzhqGQvN+QpkTvTX8/1C8TcYzOWXDrFBM3aIkzKGz56XiumVOmxX8FGrQUTAOc
-	 sOnMAlJxqNyE7aWX6IqrYohzKe+5S9BPdMJheDr6+lHzLZGMZzgd43GF69YeCE6jN8hQU
-	 onBXNUH/zq7PacnXjpQgOMXYf32aYhoh7170rd+YOV5ITUImSR+AHO1mu5NAPNIHxKboV
-	 QExUbMoCX7U+MeFOhwvw722UApnUxKx2CnCUv6aMLakqjvPZixJdxtwhLaJNhVlyANQ==
+	t=1797869367;
+	b=rP3upSRUtkCv0ByX96RCPTzX7pXPBOItkyId+BcEWy6AC0Ij2c/8LuFsbcD1YDYS5Xrz
+	 +UjCRw5aeTXZCIggkGxE2aqqHCBaEMYZpX40dswuceD8SQdkqbvC+n+tWfrmQNgHbyJl6
+	 /vfUxkdY66ZO6gsDajrONR7qUdl2p2WG2tx+KOObOPOENKQrEDE6sBl1r+Ab2ri1Q7NFg
+	 iwPq+9NZlDvof8cbDL4xAOdzx/3W5gJFnmOZtVcJZn+hfTdEpkabEoxghPreBiwjJ9FkL
+	 /xb9ZzB6jhd4LHRY42WrE2MyipBa9CbcU5ejAEq0cuud7uqV2kbBhCK7vDwwCXC6X7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869365;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869367;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dRV5+tV79OpmexcZOaZvrjimErEX+tWmX8mL49T7kUA=;
-	b=gxx6jqni4zo0LV4yhFsdsUcockSKkDd02QBPJf9WzpQkOpiPjAa4DAsIoxGvav7OLvbq
-	 1NRfYITTh+OP+7pKaO/lZ+0geLtsDOTZ66LP8Jm9hlA4D1OxNY9y5cDNUdWEX0OEjrywF
-	 JzQ3rEFV0gtWD4ZGFHkvxJkAbOyPEx2VjKyq69Lh/CNW4fzw67/I/QJFxMMCeHU3J+9Mm
-	 S6YlnDAlHjZPOufax7Yi3fBdz5KgQUXcUfuHo9bACCfyKnq/TP10UFnyT5Uq9UFe0bNuu
-	 goAZhS8I9E1Eto2gg38mFcmQQa7h9Lna1XYapUJh7TOedaPn4zeHM+2gZq8oIrEOpdA==
+	bh=dHi2gn+OmiZF95l6wiWo99K9WpiuhB06tpj3i+doAB0=;
+	b=4NFcEk5xEbXv6/2z/9KcRR8ivtTtLxTj11gfmgYvGdQb6osVbkQ/0/EX0TTmBSqH7eLe
+	 Cs3V/I0HskVgZpG9KLFOG17VQISDapHj5WNnWXSAjeQHUVLVSpyf4yjn8teoOYVzYk6jF
+	 U3phDwHFGmRxEP9MV+zL8fMgnIhBRKAVvn7cxKmEOpd0yEFSSTREsc0GIgmjRWO4sxsbU
+	 rs7T/3m47E+4tn6oMi6VjqzpOBgD4x6alwZberIU4p53fXVe1OoKa+BmidchpTj7iVTm5
+	 E8LrrgS3CKz6tfKbVzXld7B301vqwesJ1pVo5O0R/NZTTpROWBQo1GmFHqQz2U1nu/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="lB/ILLvV";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0Fzb2aPJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58C5A606A31A;
-	Mon, 21 Dec 2026 16:09:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAB88606A31A;
+	Mon, 21 Dec 2026 16:09:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lB/ILLvV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B94071F000D9;
-	Mon, 21 Dec 2026 16:09:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0Fzb2aPJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A6C41F000D9;
+	Mon, 21 Dec 2026 16:09:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869365;
-	bh=dRV5+tV79OpmexcZOaZvrjimErEX+tWmX8mL49T7kUA=;
+	s=korg; t=1797869367;
+	bh=dHi2gn+OmiZF95l6wiWo99K9WpiuhB06tpj3i+doAB0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lB/ILLvVDYaiItlcCp5kx0lMhsh/Uabz5yXIbWN+8C0h59nGM571pM+yNiDT0kkHu
-	 a2CgyZ3B+eCeC7yQqFKmVQg5IhQx3Msl+y7AYo0pk19j+SVJY2NXxu1I0taXwsxxyD
-	 rGeFXVaR0Y+jKtG/F77XKOCStF+hzcQVn1D+xoPM=
+	b=0Fzb2aPJjtcdrvuKZgtW/eyg5sy5OA7v+nI0oYJjDNbUSG8qsNUv0dMSdbKU2Qlne
+	 UlxQWf/xBtiRUrJsRESQUG/uQZq4V+aoO4kVtCVD7t5+xDlWozJG4+91geMiYD7eNa
+	 nT65qkddLYZ3nb5m635HIEJu9P/gNx51fIRJhc2k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Alexandre Marquet <tb@a-marquet.fr>,
-	Inki Dae <inki.dae@samsung.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 314/359] drm/exynos: dp: Enable pipe clock from encoder enable/disable callbacks
-Date: Mon, 21 Dec 2026 16:53:34 +0100
-Message-ID: <20261221155113.327426649@linuxfoundation.org>
+	Lee Jones <lee@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: [PATCH 6.18 001/336] gpiolib: acpi: Hold gpio_device reference in acpi_dev_gpio_irq_wake_get_by()
+Date: Mon, 21 Dec 2026 16:49:02 +0100
+Message-ID: <20261221155103.344068802@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
-References: <20261221155105.993400613@linuxfoundation.org>
+In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
+References: <20261221155103.306125005@linuxfoundation.org>
 User-Agent: quilt/0.69
 X-stable: review
 X-Patchwork-Hint: ignore
@@ -65,143 +64,85 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-7.3-stable review patch.  If anyone has any objections, please let me know.
+6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Marek Szyprowski <m.szyprowski@samsung.com>
+From: Lee Jones <lee@kernel.org>
 
-[ Upstream commit da9b42f6ff546bef4e49f757b3c48ecc78908baa ]
+commit e0559bc121228b6b7265cbf0a7749589cbe2b6b6 upstream.
 
-The FIMD -> DP video (pipe) clock is switched from the analogix_dp
-runtime PM callbacks through plat_data->power_on()/power_off(). This
-only works if the DP device runtime suspends while the encoder is still
-attached to the CRTC, i.e. synchronously from the bridge disable path,
-and runtime resumes from the bridge enable path. Otherwise power_off()
-bails out with -EPERM because encoder->crtc is already NULL, the FIMD
-driver keeps its cached dp_clk_enabled state set, and after FIMD loses
-power during system suspend the clock is never enabled again. Enabling
-the bridge on resume then fails on Exynos5250 Snow:
+acpi_dev_gpio_irq_wake_get_by() obtains a descriptor from
+__acpi_find_gpio() without holding gpio_devices_srcu or acquiring a
+reference to desc->gdev.  Because acpi_get_gpiod() releases its
+gpio_device reference before returning, a concurrent GPIO controller
+unbind can free gdev and gdev->descs before gpiod_to_irq() and the
+subsequent descriptor configuration helpers run.
 
-  exynos-dp 145b0000.dp-controller: Timeout of slave video streamclk ok
-  exynos-dp 145b0000.dp-controller: unable to config video
-  [drm:analogix_dp_bridge_atomic_enable [analogix_dp]] *ERROR* dp commit error, ret = -110
-  exynos-dp 145b0000.dp-controller: failed to set bridge, retry: 0
-  ...
-  exynos-dp 145b0000.dp-controller: too many times retry set bridge, give it up
+Expose gpio_devices_srcu internally within gpiolib, guard the
+__acpi_find_gpio() lookup with gpio_devices_srcu, and acquire a scoped
+gpio_device reference via gpio_device_get() before leaving the SRCU
+read-side critical section.
 
-This happens whenever the DP device stays runtime active across the
-display disable, for example when runtime PM is blocked by writing "on"
-to its power/control sysfs attribute. Since commit f2b556e3dad6 ("PM:
-runtime: Update last_busy before calling rpm_suspend() in rpm_idle()")
-it also happens by default, because pm_runtime_put_sync() in the bridge
-disable path now only schedules an autosuspend after the 100ms delay and
-the device is runtime suspended only later by
-pm_runtime_force_suspend().
-
-Tie the pipe clock to the display state instead of the DP device power
-state: enable it from the encoder .enable callback and disable it from
-the encoder .disable callback. The atomic helpers call them after the
-CRTC is enabled and before the bridge enable, and after the bridge
-disable and before the CRTC disable, so the FIMD is active, the clock
-is running when the analogix DP configures the video input, and
-encoder->crtc is valid in both cases. This also matches the other Exynos
-DRM drivers, which switch the pipe clock from their enable/disable
-callbacks.
-
-Fixes: 3424e3a4f844 ("drm: bridge: analogix/dp: split exynos dp driver to bridge directory")
-Fixes: 73f613908eb1 ("drm/bridge: analogix_dp: move platform and PHY power handling into runtime PM")
-Closes: https://lore.kernel.org/all/av9AkwQDhB7O4wgl@google.com/
-Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
-Tested-by: Alexandre Marquet <tb@a-marquet.fr>
-Signed-off-by: Inki Dae <inki.dae@samsung.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: e348544f7994 ("gpio: protect the list of GPIO devices with SRCU")
+Closes: https://sashiko.dev/#/bug/linux-97d822c4-1532-47ad-ab8d-717448607bc1
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Link: https://patch.msgid.link/20261213164134.3360665-3-lee@kernel.org
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/exynos/exynos_dp.c | 41 +++++++-----------------------
- 1 file changed, 9 insertions(+), 32 deletions(-)
+ drivers/gpio/gpiolib-acpi-core.c |   15 +++++++++++----
+ drivers/gpio/gpiolib.c           |    2 +-
+ drivers/gpio/gpiolib.h           |    2 ++
+ 3 files changed, 14 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/gpu/drm/exynos/exynos_dp.c b/drivers/gpu/drm/exynos/exynos_dp.c
-index e1c9e2946b8ac..aae19cc992873 100644
---- a/drivers/gpu/drm/exynos/exynos_dp.c
-+++ b/drivers/gpu/drm/exynos/exynos_dp.c
-@@ -33,8 +33,6 @@
+--- a/drivers/gpio/gpiolib-acpi-core.c
++++ b/drivers/gpio/gpiolib-acpi-core.c
+@@ -1016,10 +1016,17 @@ int acpi_dev_gpio_irq_wake_get_by(struct
+ 		struct acpi_gpio_info info = {};
+ 		struct gpio_desc *desc;
  
- #include "exynos_drm_crtc.h"
+-		/* Ignore -EPROBE_DEFER, it only matters if idx matches */
+-		desc = __acpi_find_gpio(fwnode, con_id, i, true, &info);
+-		if (IS_ERR(desc) && PTR_ERR(desc) != -EPROBE_DEFER)
+-			return PTR_ERR(desc);
++		struct gpio_device *gdev __free(gpio_device_put) = NULL;
++		scoped_guard(srcu, &gpio_devices_srcu) {
++			desc = __acpi_find_gpio(fwnode, con_id, i, true, &info);
++			if (IS_ERR(desc)) {
++				/* Ignore -EPROBE_DEFER, it only matters if idx matches */
++				if (PTR_ERR(desc) != -EPROBE_DEFER)
++					return PTR_ERR(desc);
++			} else {
++				gdev = gpio_device_get(desc->gdev);
++			}
++		}
  
--#define to_dp(nm)	container_of(nm, struct exynos_dp_device, nm)
--
- struct exynos_dp_device {
- 	struct drm_encoder         encoder;
- 	struct drm_device          *drm_dev;
-@@ -44,39 +42,20 @@ struct exynos_dp_device {
- 	struct analogix_dp_plat_data plat_data;
- };
+ 		if (info.gpioint && idx++ == index) {
+ 			unsigned long lflags = GPIO_LOOKUP_FLAGS_DEFAULT;
+--- a/drivers/gpio/gpiolib.c
++++ b/drivers/gpio/gpiolib.c
+@@ -100,7 +100,7 @@ static LIST_HEAD(gpio_devices);
+ /* Protects the GPIO device list against concurrent modifications. */
+ static DEFINE_MUTEX(gpio_devices_lock);
+ /* Ensures coherence during read-only accesses to the list of GPIO devices. */
+-DEFINE_STATIC_SRCU(gpio_devices_srcu);
++DEFINE_SRCU(gpio_devices_srcu);
  
--static int exynos_dp_crtc_clock_enable(struct analogix_dp_plat_data *plat_data,
--				bool enable)
--{
--	struct exynos_dp_device *dp = to_dp(plat_data);
--	struct drm_encoder *encoder = &dp->encoder;
--
--	if (!encoder->crtc)
--		return -EPERM;
--
--	exynos_drm_pipe_clk_enable(to_exynos_crtc(encoder->crtc), enable);
--
--	return 0;
--}
--
--static int exynos_dp_poweron(struct analogix_dp_plat_data *plat_data)
--{
--	return exynos_dp_crtc_clock_enable(plat_data, true);
--}
--
--static int exynos_dp_poweroff(struct analogix_dp_plat_data *plat_data)
--{
--	return exynos_dp_crtc_clock_enable(plat_data, false);
--}
--
- static void exynos_dp_mode_set(struct drm_encoder *encoder,
- 			       struct drm_display_mode *mode,
- 			       struct drm_display_mode *adjusted_mode)
- {
+ static DEFINE_MUTEX(gpio_machine_hogs_mutex);
+ static LIST_HEAD(gpio_machine_hogs);
+--- a/drivers/gpio/gpiolib.h
++++ b/drivers/gpio/gpiolib.h
+@@ -283,6 +283,8 @@ static inline int gpiod_hwgpio(const str
+ 	return desc - &desc->gdev->descs[0];
  }
  
--static void exynos_dp_nop(struct drm_encoder *encoder)
-+static void exynos_dp_enable(struct drm_encoder *encoder)
-+{
-+	exynos_drm_pipe_clk_enable(to_exynos_crtc(encoder->crtc), true);
-+}
++extern struct srcu_struct gpio_devices_srcu;
 +
-+static void exynos_dp_disable(struct drm_encoder *encoder)
- {
--	/* do nothing */
-+	exynos_drm_pipe_clk_enable(to_exynos_crtc(encoder->crtc), false);
- }
+ /* With descriptor prefix */
  
- static const struct drm_encoder_funcs exynos_dp_encoder_funcs = {
-@@ -85,8 +64,8 @@ static const struct drm_encoder_funcs exynos_dp_encoder_funcs = {
- 
- static const struct drm_encoder_helper_funcs exynos_dp_encoder_helper_funcs = {
- 	.mode_set = exynos_dp_mode_set,
--	.enable = exynos_dp_nop,
--	.disable = exynos_dp_nop,
-+	.enable = exynos_dp_enable,
-+	.disable = exynos_dp_disable,
- };
- 
- static int exynos_dp_bind(struct device *dev, struct device *master, void *data)
-@@ -185,8 +164,6 @@ static int exynos_dp_probe(struct platform_device *pdev)
- 
- 	/* The remote port can be either a panel or a bridge */
- 	dp->plat_data.dev_type = EXYNOS_DP;
--	dp->plat_data.power_on = exynos_dp_poweron;
--	dp->plat_data.power_off = exynos_dp_poweroff;
- 	dp->plat_data.ops = &exynos_dp_ops;
- 
- out:
--- 
-2.53.0
-
+ #define gpiod_err(desc, fmt, ...) \
 
 
