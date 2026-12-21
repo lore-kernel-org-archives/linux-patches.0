@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875437;
-	b=lQvOLVeCLJuWJfRLpv89cnrg9uI6YgjYNTv17NSt3WCXw6riau/bQzzuGofGiocNLt1W
-	 7o+8/su6BL5QD2Dt2cMoPMx+f48Hdrx4n2f+KgcFl8BdRZJxZ3z0ZrpEk/Tg5N3YsPjN4
-	 C8hiDd+UuiEhh/m1eYnsK1GGQ+T3LKa14+8e215WfrYL7yECpOjo0YfkCSzBcq8yypVmB
-	 BT606RCrsT7zTyNSeiSZMCh99eyh0PHFDHV1pvBwFpz7lfFvJARwjlzVvYul+dkAMjbmH
-	 efRcy6K2h75PIYONL4iUMNW8lbS48bQm7evDnHgW1edXEHnoxZGAYJBIrp0/QWixHWQ==
+	t=1797875420;
+	b=zq+Dsfa9fAtmHUGPXddZA4bB9MlTrPtB/y2V0Shcs46S0gmSOqRMXSSLd8qlGv/2cN4P
+	 CXnB7j5Zv0DvSUzN5sOUl2fG3Nb4iETxRGQwR3+f4/RU0K7PqdKLXo48D5SSgm6/axeY2
+	 2t4biaxxCxa7CEudLEUcMFVPe69u+DRuHxOX1tC+J9kMWR44rhmJfbZJp7sWV+PHhQGk4
+	 lX4CSLbj89p8OKFDy5yCOalAI56/wajyEfrf10dZLQmof1XHBLYuFuukaDsnFuvp65vGL
+	 MnDVW8wHGnBp0PE404ZHb/3ta27cbj6/RbF/nxBZJ1a8bkrazCcLZPBLoYAnTha3W2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875437;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875420;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
 	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=wNaqlQCT7mcNxbMQ8PBxqCEDGorY1hsEmVl3T2NFWuc=;
-	b=oVzohwQ53aCuil9M33IvVL9Kb/VjuTiuRdknEoAh1/hHhslr8GijGRlxunSqSUv8Ip5J
-	 K6QNfLlCi5MB0rf23UVdLGTzP4+YWtrkKbNOzpUBdG2jhdB4DJzzsLodIcZxCQjXfdmGr
-	 /vt/wxHK+a6TGrKAix1xJUi3kOFNu53Lk0gHddVWE3ThEyFqBuwEsdRodmLwV9kxpL9sG
-	 wan2Hbc8aj1I1T60SDNgjTIlmIXgob13LHcTWMTKkcG9ZwGH+n7w+Xt8KSu+bt2VAqj6j
-	 upWUAGN8G77RaacWDJDgfVVAA/ZKqLLGA2cu/zDpIGJsWm4UJ76MoNMGPqWOhhEIhog==
+	bh=TJGPfdZSQl3zxEWZVJOl6w7sm035TJFctzMa1H0ZpZA=;
+	b=nvTKfHYA0t5ZHgDweYzKsKPKSCL+1eoQd857NhfvLcm4fcyj+FSyGDgDoiJPEpcFSUvm
+	 vgJKdOaOny3m3jXXOOxjPGI+PzCvaQZImpR7bcc5mlX4V50B1WqA6QagJQxBe3leumk5E
+	 OVTDcSxD4n4F/HjPulk/Nt2fWe9JOL3nN1rKZW/g1h2eiOXC9DQJJu5U4p6PwBcBz/75E
+	 NltgfYW29oHzOeG93jJBI2K7Y84nj8qeiPAu1nnHcvBrfAteagfJJGwPVlUgbmBLJWWm4
+	 QTWthOuFI2SD7BugLCk3wUwToi+/oP9LjOmRnhESh9ZwClarV9Unp8yJdxWmt8CMIyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Mke/RhiI";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EgS+D0BH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F39960DBC49;
-	Mon, 21 Dec 2026 17:50:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E85B61A813A;
+	Mon, 21 Dec 2026 17:50:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mke/RhiI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 036871F000DD;
-	Mon, 21 Dec 2026 17:50:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EgS+D0BH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC2A51F000D9;
+	Mon, 21 Dec 2026 17:50:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875437;
-	bh=wNaqlQCT7mcNxbMQ8PBxqCEDGorY1hsEmVl3T2NFWuc=;
+	s=k20260515; t=1797875420;
+	bh=TJGPfdZSQl3zxEWZVJOl6w7sm035TJFctzMa1H0ZpZA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Mke/RhiIUJ6XaXk1rnzcawEnBc41RgQq7qv7DRnQtALRtV54GpvSO2MBHR+lQE/5f
-	 udl1dT0J67ByHAdb2FJ4KZxOsuQ87pJoNwj0HFC+zdkEoH9fQXjEYyoaykGRCyxnoR
-	 t0DeU1hg8jJpE59lK/pFlGYtNrwoeEIX9ymgxYXkC0c6F6T1PhUQjJ2qqEyFeyOA0m
-	 lbbDD9eulS8937mUUsmjoS0cAq2PaVCkkqHcKrUa6IV6rqVKR2jWKzq8ATOEHlZ5kx
-	 +rye7kQFXeIrzevWwnWLetNohL3HZHSr72EvGSH//2pIrVXr+bgdIJoxD3kS0CAzXk
-	 kCK4PkJx/FORA==
+	b=EgS+D0BHLpYm/CvSe8ZVqNehTOlnVuxqWpkSLC3joMJ/x4Z2ZgkADNAxhNr/zNzms
+	 jBseY1DHrFRrlArOJDVRVKRRsev1577k2Oy2/jFovKcZFUmDiheaW2+0xOmH6O/TaR
+	 pZKIxtmPRLegYC4R7CGgsATJFc0M+wwuQKxLKrww8gkdKaauNsB0P1DTutI/1JVI59
+	 UCDTzqxS1valGKfENhmsJbUa3l8NivZGnsmuKeu1W2VWNVV60JlSHjddGYx6ODr5NP
+	 /Wh4sK8NizfJC8nMFRmz7/uRXXRcU0rlpRYDUcSvZ0G/I4LoB8PAPmxrF50lcnYNyN
+	 zdo4NWMHl93WQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+Cc: Prike Liang <Prike.Liang@amd.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	paulburton@kernel.org,
-	linux-mips@vger.kernel.org,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] MIPS: generic: Remove undefined image 'ramdisk'
-Date: Mon, 21 Dec 2026 12:08:55 -0500
-Message-ID: <20261221171316.1184659-1220-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] drm/amdgpu/uvd: don't allocate or lock BOs in the direct IB test
+Date: Mon, 21 Dec 2026 12:08:45 -0500
+Message-ID: <20261221171316.1184659-1210-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,352 +74,337 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+From: Prike Liang <Prike.Liang@amd.com>
 
-[ Upstream commit a799df8824dd0cb850b0775a6b8e0177d1c95fc2 ]
+[ Upstream commit f5a0b3130f43c82a12399110044ab3afbc36fcdd ]
 
-As originally reported by Guenter Roeck [1] and subsequently confirmed by
-me [2], a MIPS allmodconfig build can fail with:
+The IB tests run inside GPU recovery, which must not allocate memory with
+reclaim, take BO reservation locks or depend on eviction. The direct IB
+pool and the job allocation use GFP_ATOMIC for this reason.
 
-Error: configuration 'pcb110' references undefined image 'ramdisk' in property 'ramdisk'
-make[3]: *** [../arch/mips/boot/Makefile:173: arch/mips/boot/vmlinux.gz.itb] Error 1
-make[2]: *** [../arch/mips/Makefile:403: vmlinux.gz.itb] Error 2
+amdgpu_uvd_send_msg() still passes the UVD scheduler entity for direct
+submissions, so drm_sched_job_init() allocates a scheduler fence with
+GFP_KERNEL that the direct submission never uses. It also reserves the
+message BO and adds the fence to it, which takes the reservation lock,
+can allocate a fence slot with GFP_KERNEL and falls back to a blocking
+dma_fence_wait().
 
-Or with:
+Only pass the entity for scheduled submissions. The direct message BO is
+only used by the IB test, which waits for each fence itself, so only fence
+the BO for scheduled submissions.
 
-Error: configuration 'pcb105' references undefined image 'ramdisk' in property 'ramdisk'
-make[3]: *** [../arch/mips/boot/Makefile:173: arch/mips/boot/vmlinux.gz.itb] Error 1
-make[2]: *** [../arch/mips/Makefile:403: vmlinux.gz.itb] Error 2
-
-Guenter's original report made the observation that this was triggered by
-an operating system update since he saw the same errors appear on
-previously working kernels after the update.
-
-I prompted an LLM with the information available and it provided the
-following additional information:
-
-This is not a kernel bug — it's a mkimage behavior change in u-boot-tools.
-Your system recently received an upgrade from u-boot-tools 2024.01 =>
-2025.10 (Ubuntu 24.04 noble-security), which included two upstream commits
-from June 2025:
-
-- tools: mkimage: validate image references in FIT configurations (commit 7a8b25a)
-- tools: mkimage: propagate error codes from fit_handle_file() (commit 21705d3)
-
-These commits made mkimage strictly validate that every image name
-referenced in a configurations node actually exists in the images section.
-Previously it silently ignored undefined references, now it errors out.
-
-The offending files in the kernel are arch/mips/generic/board-jaguar2.its.S
-and arch/mips/generic/board-serval.its.S — their configurations reference
-ramdisk = "ramdisk" but no ramdisk image node is ever defined anywhere in the
-FIT source. This was always technically wrong; the new u-boot-tools 2025.10
-just enforces it.
-
-To fix the issue, remove the stale ramdisk references from both ITS files.
-
-Assisted-by: LLM
-Reported-by: Guenter Roeck <linux@roeck-us.net>
-Link: https://lore.kernel.org/all/f817c158-412b-4fd1-9941-9c2ff421b91a@roeck-us.net/ # [1]
-Reported-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
-Link: https://lore.kernel.org/all/7eca1c7f-52d5-43bc-afcb-1f6ac198e391@oss.qualcomm.com/ # [2]
-Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
-Tested-by: Guenter Roeck <linux@roeck-us.net>
-Signed-off-by: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Signed-off-by: Prike Liang <Prike.Liang@amd.com>
+Reviewed-by: Christian König <christian.koenig@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 1473ee6ae24d5b61c3165c444167a9d2069e1ab9)
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `a799df8824dd` to the checked-out **Linux v7.3.6** tree. With
-this tree’s MIPS `allmodconfig` board selections, Ubuntu’s `mkimage
-2025.10` rejected the FIT before the patch and generated it after the
-patch. The test used all ten board device trees compiled from this
-checkout and a stand-in compressed kernel payload. The upstream patch
-applies without adjustment.
+**Backport `1473ee6ae24d` to the checked-out `v7.3.6` tree.** Its UVD
+recovery test can enter memory reclaim, take a buffer-object reservation
+lock, and fall back to an uninterruptible fence wait before it reaches
+its own timeout. The patch removes those operations from direct
+submission. The test already has the hardware fence it needs to order
+its two messages. The patch applies cleanly, the patched object builds,
+and seven focused call-flow tests passed. Hardware recovery testing
+remains unverified.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | `MIPS: generic:` is the subsystem prefix. The verb is
-`Remove`. The stated intent is to remove references to an undefined
-ramdisk image. |
-| 1.2 Tags | `Assisted-by: LLM`. `Reported-by:` Guenter Roeck
-`<linux@roeck-us.net>` and Jeff Johnson
-`<jeff.johnson@oss.qualcomm.com>`. `Tested-by:` Guenter Roeck. `Signed-
-off-by:` Jeff Johnson and Thomas Bogendoerfer
-`<tsbogend@alpha.franken.de>`. The two `Link:` trailers point to
-[Roeck’s report](https://lore.kernel.org/all/f817c158-412b-4fd1-9941-
-9c2ff421b91a@roeck-us.net/) and [Johnson’s
-confirmation](https://lore.kernel.org/all/7eca1c7f-52d5-43bc-
-afcb-1f6ac198e391@oss.qualcomm.com/). There are no `Fixes:`, `Cc:
-stable`, `Reviewed-by:`, or `Acked-by:` trailers. |
-| 1.3 Body | The reported symptom is a failed `vmlinux.gz.itb` build.
-`mkimage` identifies either `pcb110` or `pcb105` as referencing an
-undefined `ramdisk`. Roeck observed the failure after an Ubuntu update
-on previously working kernel sources. The body attributes it to stricter
-host-tool validation. |
-| 1.4 Hidden fix | This is an explicit build fix. Removing a property
-lets the image-packaging command complete, as the before-and-after test
-confirmed. |
+| 1.1 Subject | Subsystem `drm/amdgpu/uvd`. Action “don't allocate or
+lock.” The intent is to keep the direct indirect-buffer (IB) test safe
+during GPU recovery. |
+| 1.2 Tags | `Signed-off-by: Prike Liang <Prike.Liang@amd.com>` ·
+`Reviewed-by: Christian König <christian.koenig@amd.com>` · `Signed-off-
+by: Alex Deucher <alexander.deucher@amd.com>`. These are the complete
+trailers. There is no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`,
+`Link`, or stable `Cc` trailer. |
+| 1.3 Body | The author identifies two causes. Passing the scheduler
+entity allocates an unused scheduler fence with `GFP_KERNEL`. Attaching
+the hardware fence to the message BO requires a reservation lock and can
+lead to another `GFP_KERNEL` allocation or a blocking wait. The message
+supplies no affected version, field report, or crash trace. |
+| 1.4 Hidden fix | This is an explicit recovery correctness fix. The
+failure mode follows from the allocation flags, locking, and wait
+behavior in the local code. |
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | [board-jaguar2.its.S](/home/sasha/linux-
-cve/arch/mips/generic/board-jaguar2.its.S:31) has two deletions. [board-
-serval.its.S](/home/sasha/linux-cve/arch/mips/generic/board-
-serval.its.S:21) has one. There are no additions or modified functions.
-|
-| 2.2 Hunks | The Jaguar2 hunk removes `ramdisk = "ramdisk"` from PCB110
-and PCB111. The Serval hunk removes it from PCB105. Each configuration
-retains its kernel and board-specific device-tree reference. Both hunks
-affect normal image generation. |
-| 2.3 Mechanism | The three properties name `/images/ramdisk`, which
-does not exist. `mkimage` validates the configurations while packaging
-the FIT, so one dangling reference can prevent generation of the entire
-multi-board image. |
-| 2.4 Quality | The deletions match the image contents exactly.
-Inspection of the resulting FIT confirmed that the kernel and device-
-tree references resolve for all three configurations. Regression risk is
-very low. |
+| 2.1 Inventory | One file, `drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c`,
+with 6 insertions and 5 deletions in `amdgpu_uvd_send_msg()`. |
+| 2.2 Both hunks | The first hunk passes `NULL` as the entity for direct
+jobs and `&adev->uvd.entity` for scheduled jobs. The second moves
+reserve, fence attachment, and unreserve into the scheduled branch. Both
+branches still return a fence reference to callers that request one. |
+| 2.3 Mechanism | The direct job can bypass scheduler initialization and
+still emit a hardware fence. Removing direct BO fence attachment also
+removes its reservation lock, conditional fence-list allocation, and
+allocation-failure wait. |
+| 2.4 Quality | The change is confined to the submission mode that
+already manages completion explicitly. Scheduled handle destruction
+still collects dependencies and fences its separately allocated BO. The
+IB commands, error cleanup, and fence-return interface are preserved. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | Gregory Clement introduced the Jaguar2 references in
-`f84778f7d8c3` and the Serval reference in `fe0052018a84`. Both commits
-entered mainline in the v5.11 merge window and are ancestors of local
+| 3.1 Blame and origin | `4ab91cfbb0f4` introduced the common
+`amdgpu_bo_fence()` call in the v4.17 development cycle. `68331d7cf3a9`
+introduced the preallocated test BO and explicit post-submit reserve in
+the v5.16 cycle. `f7d66fb2ea43` began passing the entity at allocation
+time for both modes in the v6.2 cycle. All three are ancestors of local
 `HEAD`. |
-| 3.2 Introducing commits | There is no `Fixes:` target. Inspection of
-the two commits identified by blame confirmed that each added the
-dangling reference with the original board description. |
-| 3.3 File history | The only subsequent change to these files in local
-history was `e607ff630c60`, which renamed FIT nodes to avoid unit
-addresses. It updated the kernel and FDT references and left all three
-ramdisk references in place. |
-| 3.4 Author | Johnson has prior MIPS contributions, including
-`2c716cf17ede` and `f5e9d56199f7`. The local `MAINTAINERS` entry names
-Thomas Bogendoerfer as MIPS maintainer. He signed the commit and
-acknowledged applying it in the thread. |
-| 3.5 Dependencies | The patch is standalone. It only deletes
-properties, and both local files are byte-identical to the upstream
-patch’s preimages. The cited U-Boot commits explain the host behavior.
-They are not kernel backport prerequisites. |
+| 3.2 Fixes target | There is no `Fixes:` target. The introducing diffs
+and release-tag ancestry establish the history independently. |
+| 3.3 Related changes | `0a2267809fc9` made the UVD test wait explicitly
+for the create fence before submitting destroy. `c1aafd6399a3` later
+removed an older pre-submit reservation wait. Both are in this tree. The
+latter left the post-submit fencing path intact. |
+| 3.4 Author | Prike Liang is a recurring AMDGPU recovery contributor.
+Local examples include `eb0953398da6` on stopping schedulers before
+reset preparation and `d89288af0fd3` on finishing recovery callbacks
+before restarting schedulers. `MAINTAINERS` lists reviewer Christian
+König and signatory Alex Deucher as AMDGPU maintainers. |
+| 3.5 Prerequisites | This tree has the persistent BO, both explicit
+waits, the allocator’s null-entity path, and direct hardware-fence
+submission. The UVD change can stand alone. |
 
-### Phase 4 — Mailing lists and external evidence
-
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the exact patch ID. It
-found one revision, v1, dated September 22, 2026. Roeck replied with his
-test result, and Bogendoerfer applied the patch to `mips-next`. The
-retrieved thread contains no objection, change request, or stable
-nomination. [Original thread](https://lore.kernel.org/all/20260922-mips-
-ramdisk-fix-v1-1-959d163c2445@oss.qualcomm.com/) |
-| 4.2 Recipients | `b4 dig -w` identified Johnson, Paul Burton,
-Bogendoerfer, Roeck, `linux-mips`, and `linux-kernel`. Roeck’s reply
-supplies the independent test evidence. [Test reply](https://lore.kernel
-.org/all/7ca39d09-3fda-4a13-b3b6-34a88cd3d8b8@roeck-us.net/) |
-| 4.3 Reports | Roeck logged the PCB110 diagnostic and later said he had
-stopped building MIPS `allmodconfig` because of it. Johnson
-independently confirmed the build failure after an Ubuntu update. These
-establish two affected builders. The exact package transition on their
-machines is unverified. [Original report](https://lore.kernel.org/all/f8
-17c158-412b-4fd1-9941-9c2ff421b91a@roeck-us.net/) ·
-[Confirmation](https://lore.kernel.org/all/7eca1c7f-52d5-43bc-
-afcb-1f6ac198e391@oss.qualcomm.com/) |
-| 4.4 Series | The kernel submission was a single patch. The two cited
-U-Boot diffs independently confirm that `mkimage` gained a lookup of
-referenced image names and that `fit_handle_file()` propagates its
-error. [U-Boot validation change](https://github.com/u-boot/u-
-boot/commit/7a8b25a771f069819eab6134fd1c4df520ebc9ca) · [Error
-propagation change](https://github.com/u-boot/u-
-boot/commit/21705d39144a51a50c0206c74588c6e9e4018e7a) |
-| 4.5 Stable discussion | Focused stable-list searches found the older
-node-renaming discussion. They did not turn up a nomination or technical
-objection for this fix. The archive search was not exhaustive. |
-
-### Phase 5 — Code semantics and reachability
+### Phase 4 — Mailing-list research
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | No function changes. The affected objects are three
-declarative FIT configuration nodes. |
-| 5.2 Callers | The MIPS platform rules select each board fragment
-through `CONFIG_FIT_IMAGE_FDT_JAGUAR2` or `CONFIG_FIT_IMAGE_FDT_SERVAL`.
-The generated local `allmodconfig` enables both. [Platform
-rules](/home/sasha/linux-cve/arch/mips/generic/Platform:16) |
-| 5.3 Callees | The MIPS boot Makefile concatenates the selected
-fragments, preprocesses them, and invokes `scripts/mkuboot.sh`, which
-runs the host `mkimage`. [FIT build rules](/home/sasha/linux-
-cve/arch/mips/boot/Makefile:115) · [Host-tool
-wrapper](/home/sasha/linux-cve/scripts/mkuboot.sh:8) |
-| 5.4 Reachability | The generic MIPS default build requests
-`vmlinux.gz.itb`. A user running that build reaches the failure during
-packaging, before any board boots. [Default target](/home/sasha/linux-
-cve/arch/mips/generic/Platform:16) · [Target
-dispatch](/home/sasha/linux-cve/arch/mips/Makefile:401) |
-| 5.5 Siblings | Searching every generic MIPS `.its.S` file found
-exactly these three `ramdisk` occurrences. Ocelot and Luton already
-describe kernel-and-FDT configurations without that property. |
+| 4.1 Submission and revisions | The October 19 combined UVD/VCE patch
+was 5/10. König asked Liang to split it by engine. UVD appeared
+separately as 4/9 on October 22 and 3/8 on October 23. The October 23
+UVD hunks match the committed edits. König gave his `Reviewed-by` on
+October 26. The UVD reply contains no NAK or stable nomination. These
+are the revisions I could verify. [Original discussion](https://lore-
+kernel.gnuweeb.org/amd-
+gfx/20261019064838.2577746-1-Prike.Liang%40amd.com/T/) · [October 22
+series](https://lore-kernel.gnuweeb.org/amd-
+gfx/20261022083331.3019779-8-Prike.Liang%40amd.com/T/) · [October 23
+series and review](https://lore-kernel.gnuweeb.org/amd-
+gfx/20261023083422.3049246-6-Prike.Liang%40amd.com/T/) |
+| 4.2 Recipients | The submission went to `amd-gfx`. It copied Alex
+Deucher, Christian König, Lijo Lazar, Vitaly Prosyak, and Prike Liang.
+König reviewed the split UVD patch. [Archived submission and
+reply](https://lore-kernel.gnuweeb.org/amd-
+gfx/20261023083422.3049246-6-Prike.Liang%40amd.com/T/) |
+| 4.3 Bug report | Neither the commit nor the identified UVD discussion
+provides a separate incident report, reproducer, or affected-user count.
+|
+| 4.4 Series dependencies | The adjacent 4/8 addresses VCE’s scheduler-
+fence allocation. It changes a different file. The UVD patch builds and
+its direct and scheduled paths work in the isolated call-flow tests
+without that sibling. [Series discussion](https://lore-
+kernel.gnuweeb.org/amd-
+gfx/20261023083422.3049246-6-Prike.Liang%40amd.com/T/) |
+| 4.5 Stable discussion | I could not verify a separate technical
+nomination or objection on the stable list. The direct archive queries
+failed, and fallback searches yielded no independent stable discussion
+that could inform the verdict. |
 
-### Phase 6 — Applicability to the checkout
+### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 6.1 Local defect | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The offending properties are at Jaguar2 lines 31 and 37
-and Serval line 21. All three are present in `HEAD`. |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check
---verbose` accepted both hunks. The local blobs match the candidate’s
-parent, and the exact diff was applied to scratch copies for testing. |
-| 6.3 Equivalent fix | The path-limited history showed no equivalent
-correction. The pre-patch packaging failure independently confirmed that
-the defect remains observable in this checkout. |
+| 5.1 Modified function | `amdgpu_uvd_send_msg()` is the sole modified
+function. |
+| 5.2 Callers | `amdgpu_uvd_get_create_msg()` always requests direct
+submission. `amdgpu_uvd_get_destroy_msg()` requests direct submission
+for the IB test and scheduled submission for DRM file-close cleanup
+through `amdgpu_uvd_free_handles()`. |
+| 5.3 Callees and lifetime | `amdgpu_job_alloc()` skips
+`drm_sched_job_init()` for a null entity. `amdgpu_job_submit_direct()`
+reaches `amdgpu_ib_schedule()`, which emits and returns the hardware
+fence. UVD software initialization allocates and pins the test BO, and
+teardown frees it after ring finalization. The decode test waits after
+create and after destroy. If create times out, it returns before writing
+destroy into the same BO. |
+| 5.4 Reachability | A scheduler job timeout can enter
+`amdgpu_device_gpu_recover()`. The ASIC reset path reaches
+`amdgpu_device_reinit_after_reset()` → `amdgpu_ib_ring_tests()` → the
+UVD `test_ib` callback. This runs while recovery holds the reset-domain
+lock. Delayed initialization and the owner-readable `amdgpu_test_ib`
+debugfs entry also invoke the ring tests. |
+| 5.5 Comparable code | Local JPEG and VCN direct tests already submit
+with a null entity. Local VCE has the analogous scheduler-fence issue.
+UVD 6.0 and 7.0 encode tests also reference `uvd.ib_bo` through separate
+helpers. The common ring-test loop invokes its callbacks sequentially. |
+
+### Phase 6 — Local-tree applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Target | `git describe HEAD` returned `v7.3.6` at `1a0388846138`.
+The Makefile independently reports `7.3.6`. Both affected operations are
+present in the [local submission helper](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c:1107). |
+| 6.2 Application | `git apply --check --verbose` succeeded. The local
+file and the candidate’s parent have the identical blob `cd35ff7ca864`.
+No context adjustment or prerequisite patch is needed. |
+| 6.3 Equivalent fix | Local history contains the earlier timeout and
+wait changes. Inspection of `HEAD` confirms that it still passes the
+entity and still reserves and fences the BO after a direct submission. |
 
 ### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL**, architecture- and configuration-
-specific. The impact extends to anyone building a generic MIPS FIT
-containing either board fragment, including builders without the
-hardware. |
-| 7.2 Activity | The recent `arch/mips` history contains active fixes.
-The two affected descriptions have had no local changes since the 2021
-node rename. |
+| 7.1 Criticality | **IMPORTANT**, driver-specific. The affected
+callback is registered by the AMDGPU UVD 3.1, 4.2, 5.0, 6.0, and 7.0
+implementations. |
+| 7.2 Activity | The last 20 local AMDGPU commits include fixes for
+eviction fencing, reset handling, and multimedia initialization. UVD-
+specific history also shows recent teardown and ring-initialization
+fixes. Blame dates the two operations under review much earlier. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Generic MIPS image builders selecting Jaguar2 or
-Serval, including MIPS `allmodconfig` builders. |
-| 8.2 Trigger | An ordinary user can trigger the failure by packaging
-either fragment with a validating `mkimage`. In the local test it
-occurred with Jaguar2 alone, Serval alone, and both together. |
-| 8.3 Severity | **HIGH for affected builds.** The requested boot-image
-target fails, and one reporter dropped that build from testing. The
-demonstrated failure is at build time. |
-| 8.4 Benefit versus risk | High benefit for affected builders and very
-low regression risk. The strict tool produced the patched image with all
-eight selected board fragments. The older tool also accepted the patched
-Jaguar2 and Serval descriptions. |
+| 8.1 Affected users | Systems running `CONFIG_DRM_AMDGPU` with a ready
+UVD ring that uses this callback. A reset can run the test independently
+of whether the workload that timed out was decoding video. |
+| 8.2 Trigger | Each direct test message enters the scheduler-fence
+allocator and BO reservation path on success. Memory reclaim depends on
+allocation pressure. The uninterruptible wait requires fence-slot
+reservation to fail. A direct unprivileged way to force those conditions
+and their field frequency are unverified. |
+| 8.3 Severity | **HIGH** for GPU availability. On fence-slot allocation
+failure, `amdgpu_bo_fence()` calls `dma_fence_wait(f, false)` with
+`MAX_SCHEDULE_TIMEOUT`. If the test command fails to complete, recovery
+can stall there before the caller reaches `dma_fence_wait_timeout()`.
+The DMA-fence locking rules also expressly prohibit reservation locking
+and `GFP_KERNEL` allocation in paths needed for fence completion. [BO
+fencing](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c:1443) · [Fence
+wait](/home/sasha/linux-cve/include/linux/dma-fence.h:742) · [DMA-fence
+locking rules](/home/sasha/linux-cve/drivers/dma-buf/dma-fence.c:93) |
+| 8.4 Trade-off | **High benefit on affected systems, low regression
+risk.** The fix removes a wait that can defeat recovery’s timeout. The
+hardware fence, pinned test buffer, and scheduled BO fencing account for
+the synchronization and lifetime requirements on both paths. |
 
-### Phase 9 — Synthesis and stable rules
+### Phase 9 — Synthesis
 
-**9.1 Record:** The evidence for backporting is a locally reproduced
-build failure, two reporters, independent testing, a three-line
-correction, and a clean application to v7.3.6. The limiting factor is
-the configuration-specific reach. The local test exercised FIT packaging
-with a stand-in kernel payload. A full kernel build, hardware boot, and
-the reporters’ individual package histories remain unverified.
+**9.1 Record:** The evidence for backporting is the reachable recovery
+path, the explicit DMA-fence locking rules, the unbounded fallback ahead
+of a bounded test, the existing per-message waits, maintainer review,
+and a clean local build. The main limitation is validation on physical
+UVD hardware. Field incidence and exhaustive mailing-list history remain
+unknown.
 
-**9.2 Record:** The checkout’s stable rules explicitly include real
-build errors. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8)
+**9.2 Record:**
 
-| Criterion | Result | Evidence |
+| Stable criterion | Result | Evidence |
 |---|---|---|
-| Correct and tested | PASS | Reporter’s `Tested-by`, local before-and-
-after packaging, and inspection of the resulting FIT. |
-| Real user-affecting bug | PASS | Two builder reports and a matching
-local failure. |
-| Important issue | PASS | The affected build cannot generate its
-requested boot image. |
-| Small and contained | PASS | Three deletions across two board
-descriptions. |
-| No new feature or API | PASS | The diff removes three references to an
-absent image. |
-| Applies to this tree | PASS | Identical preimages and successful `git
-apply --check`. |
+| Obviously correct and tested | **PASS** | Maintainer review,
+successful patched-object build, and seven focused tests of direct and
+scheduled control flow. Hardware reset behavior was not exercised. |
+| Fixes a real bug affecting users | **PASS** | The local recovery
+callback executes the reclaim-capable allocator and reservation path. |
+| Fixes an important issue | **PASS** | The allocation-failure fallback
+can stall GPU recovery before its timeout. |
+| Small and contained | **PASS** | One function, one file, 6 additions
+and 5 deletions. |
+| No new feature or API | **PASS** | The changes are internal to an
+existing submission helper. |
+| Applies to the local tree | **PASS** | Exact preimage, successful
+apply check, and successful compilation. |
 
-**9.3 Record:** The build-fix exception applies.
+**9.3 Record:** No exception is needed. This qualifies as a runtime
+recovery fix.
 
-**9.4 Record:** The exact upstream change restores FIT generation for
-the checked-out tree without prerequisites or backport adjustments.
+**9.4 Record:** The verified recovery hazard and the existing
+synchronization justify taking the UVD patch on its own for `v7.3.6`.
 
 ### Verification
 
-| Phase | Actions and results |
+| Phase | Verification action and result |
 |---|---|
-| 1 | Read the upstream Git object, full message, and trailers. Matched
-the subject, two reports, two links, test attribution, and sign-offs to
-the supplied candidate. |
-| 2 | Inspected `git show`, `--numstat`, both board files, and the
-common FIT template. Counted zero additions and three deletions. `git
-diff --check` passed. |
-| 3 | Blamed all three lines, opened both introducing diffs, and checked
-ancestry against v5.10, v5.11-rc1, v5.11, and `HEAD`. Examined path-
-limited file and author history and the MIPS `MAINTAINERS` entry. |
-| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes. Read the
-patch thread and both linked reports through `b4` and `lei` after direct
-web fetches failed. A broad stable search timed out. Narrower subject
-and diagnostic searches completed. Checked both U-Boot diffs through the
-upstream repository API and Ubuntu publication records through
-Launchpad. |
-| 5 | Traced Kconfig, the platform fragment list, MIPS target dispatch,
-FIT recipes, and the host-tool wrapper. Searched all generic MIPS FIT
-templates for sibling references. |
-| 6 | Checked the release and commit ID, compared both `HEAD` blobs with
-the upstream parent, inspected local history, and dry-ran the exact
-patch. Both files applied cleanly. |
-| 7 | Examined the last 20 path-limited commits for `arch/mips` and
-`arch/mips/generic`, plus the separate history of the two board files. |
-| 8 | The out-of-tree configuration command encountered existing build
-artifacts in the checkout. Running the checkout’s Kconfig frontend in
-scratch with the MIPS Clang assembler flags generated `allmodconfig`
-successfully. Compiled all ten selected DTBs. With all eight board
-fragments, `mkimage 2025.10` exited **1 before** and **0 after**.
-Separate Jaguar2 and Serval runs reproduced PCB110 and PCB105
-respectively. `mkimage 2025.01` accepted the individual and combined
-board cases before and after. `fdtget` confirmed that all three patched
-configurations resolve their kernel and FDT references. |
-| 9 | Compared those results with the local stable rules. The test
-establishes the packaging fix directly. Full-kernel compilation,
-hardware boot, and the reporters’ exact upgrade paths were outside the
-verified result. |
+| 1 | Read the supplied message and `git show -s --format=fuller
+1473ee6ae24d`. Confirmed authorship, intent, and all three trailers. |
+| 2 | Inspected `git show --numstat` and both diff hunks against the
+local function. Confirmed the 6/5 count, branch placement, and common
+fence-return code. |
+| 3 | Ran line-range `git blame`, inspected the introducing and follow-
+up diffs, and checked ancestry with `git merge-base --is-ancestor`
+against release tags and `HEAD`. Checked path-limited file and author
+histories and the AMDGPU entry in `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, retried the lookup, and ran its `-a` and `-w`
+modes. Lore returned server errors. Manual archive and mirror searches
+recovered the three postings, split request, recipients, and final
+review. Direct stable-list searches remained inconclusive. |
+| 5 | Used local symbol searches and read the UVD callers, BO allocation
+and teardown, job allocation and submission, fence implementations,
+reset dispatch, debugfs entry, ring tables, and sibling tests. Confirmed
+the [test’s two waits](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c:1311) and [reset-time
+invocation](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c:5247). |
+| 6 | Checked `HEAD`, Makefile version, file history, blob IDs, and
+patch applicability. Built the exact patched `amdgpu_uvd.o` with Kbuild
+in a temporary x86-64 build with `CONFIG_DRM_AMDGPU=y`. Confirmed the
+expected symbols with `nm` and verified the checkout’s UVD source was
+untouched. |
+| 7 | Checked the AMDGPU Kconfig and Makefile, UVD callback
+registrations, maintainer list, and the last 20 subsystem commits. |
+| 8 | Traced both `GFP_KERNEL` allocations, the TTM reservation lock,
+fence-slot failure, `MAX_SCHEDULE_TIMEOUT`, and the caller’s error
+handling. Ran the original and patched functions with mocked kernel
+dependencies for seven cases each: direct success, create timeout,
+destroy timeout, job allocation failure, direct submission failure,
+scheduled success, and scheduled dependency failure. All checks passed.
+|
+| 9 | Compared the evidence with the [local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8). The environment exposed no `/dev/dri` device, so physical
+GPU recovery, hardware timing, and field incidence remain
+**unverified**. |
 
 **YES**
 
- arch/mips/generic/board-jaguar2.its.S | 2 --
- arch/mips/generic/board-serval.its.S  | 1 -
- 2 files changed, 3 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/arch/mips/generic/board-jaguar2.its.S b/arch/mips/generic/board-jaguar2.its.S
-index c2b8d479b26cd..a91a06f1254fa 100644
---- a/arch/mips/generic/board-jaguar2.its.S
-+++ b/arch/mips/generic/board-jaguar2.its.S
-@@ -28,13 +28,11 @@
- 			description = "Jaguar2 Linux kernel";
- 			kernel = "kernel";
- 			fdt = "fdt-jaguar2_pcb110";
--			ramdisk = "ramdisk";
- 		};
- 		pcb111 {
- 			description = "Jaguar2 Linux kernel";
- 			kernel = "kernel";
- 			fdt = "fdt-jaguar2_pcb111";
--			ramdisk = "ramdisk";
- 		};
- 	};
- };
-diff --git a/arch/mips/generic/board-serval.its.S b/arch/mips/generic/board-serval.its.S
-index dde833efe980a..3b89e208d29aa 100644
---- a/arch/mips/generic/board-serval.its.S
-+++ b/arch/mips/generic/board-serval.its.S
-@@ -18,7 +18,6 @@
- 			description = "Serval Linux kernel";
- 			kernel = "kernel";
- 			fdt = "fdt-serval_pcb105";
--			ramdisk = "ramdisk";
- 		};
- 	};
- };
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c
+index cd35ff7ca8642..d88dde859615d 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c
+@@ -1115,7 +1115,8 @@ static int amdgpu_uvd_send_msg(struct amdgpu_ring *ring, struct amdgpu_bo *bo,
+ 	uint64_t addr;
+ 	int i, r;
+ 
+-	r = amdgpu_job_alloc_with_ib(ring->adev, &adev->uvd.entity,
++	r = amdgpu_job_alloc_with_ib(ring->adev,
++				     direct ? NULL : &adev->uvd.entity,
+ 				     AMDGPU_FENCE_OWNER_UNDEFINED,
+ 				     64, direct ? AMDGPU_IB_POOL_DIRECT :
+ 				     AMDGPU_IB_POOL_DELAYED,
+@@ -1160,11 +1161,11 @@ static int amdgpu_uvd_send_msg(struct amdgpu_ring *ring, struct amdgpu_bo *bo,
+ 			goto err_free;
+ 
+ 		f = amdgpu_job_submit(job);
+-	}
+ 
+-	amdgpu_bo_reserve(bo, true);
+-	amdgpu_bo_fence(bo, f, false);
+-	amdgpu_bo_unreserve(bo);
++		amdgpu_bo_reserve(bo, true);
++		amdgpu_bo_fence(bo, f, false);
++		amdgpu_bo_unreserve(bo);
++	}
+ 
+ 	if (fence)
+ 		*fence = dma_fence_get(f);
 -- 
 2.53.0
 
