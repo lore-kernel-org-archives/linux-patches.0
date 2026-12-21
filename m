@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874355;
-	b=TPqL0D+S1yJRnSFgA5V1lVW+9Hm15bpxRDmjLBht97QfA971aRGYUGgU1B9uMxr1wlzK
-	 EEhlrh47VoY2KeD3iN1f41fsdmucbuO58cSOWilaKZajY0xX30gcWziOA3T/BRIwR/1w7
-	 PcLl1Uu52TSrfKnRMCh7p9XeZhOO3LoLedI80zAjbPLPws4tj/qNX0vLxOksFFc4iFeKM
-	 GofrZlxiZsObnEFMRhiUBZ+bliJpVoAG9u3WwSDm0jJc6hpCMRBiTZ1/4Y8YDT7NGu8c6
-	 612PK2wrCk5wQP/b+xEWn2trWGiN1qYJcIeuhgYGWwpLRoEvKIksPERJ2do9P1zK1WA==
+	t=1797874356;
+	b=1XINe96cHbt0tnPXHL24wm6Li7tN4g5ZdbScfI2l2mtJep7sN7wbldbhpXnejiw24Z5H
+	 JbV4ISvBqGijcW5McJ/yXn2lE+OYGMDZPyrO9PFUiZyjeSQqzH3WUVXS66/tF8Q434e8M
+	 AljyUR5iloiqV8FM6LnX94wmr14RF9ZcfHxn1OLVOg628OrJ1+WvzVDpe4CVK0/5Tor1P
+	 IW6ea1O2NtbnrR2bUtbkIXfPuJhUcgCbZ8JodsX3jL0GAsR1hQMR8BXUhdM760AV0RiE1
+	 X0TLtyuhpGKZLlvtT9Yk8I1whtlg9ZNOqHxn9prvYtiAC2Wvi5hFsFmh3IDVZfr+iVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874355;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874356;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=tNdi9cgbmp1B+CgQRiAJ6fxMMA9bZy8+1aIbU/UM3/s=;
-	b=TES9FWGaIxz8hOCy3gI4P7tdLit9zgop2rHsO+dbfxmTiV4Rglvz7LiYPVXjT5Anvknb
-	 VM4LhcgxzorynW0YLAnNKi43BEmA/LkcOKh+mK/MaLOqB/1vE5FJWYR3ZAbT9JsUiEKjN
-	 W9d/01/skm/dKylg+Wl2jfTN3BwPbqKfYG92t4d8oZsnLkRIhCouzN/szhTGQjKfsVKdv
-	 ojwcQLjKnp/cYJnzgyHh6o7Ed0zdkOa9OchyEvnudQF9lUgj0A4ST211Y1l5UjMQd+nWB
-	 BVNyZEZ38qbu7hhdjG+KlmjrmlKMmIwVz+dV9eamB3R7guM3LvCls1S86ikUP+ud3Pg==
+	bh=fE1cI5JOiB05baGKqEKLYmLAqAVgvo0v9YMv78amU9E=;
+	b=Jq8++dh22aTgezUu89YleMxDJvP/Q+2W6GQKQOcoXf/oL6a90WhQBJVEE1l8K6pZgAHo
+	 pG7JtOpxG2EY0CzwdOhALplI1qZSsHZrD6+UmOC1TmLSvyXa850bxXRQAeox16fER7bO+
+	 RETgZiAL43Wlj2Dkayn+pjAKlbM7qPLcvH/niVRHWu7lwfzSo3+vWzhC3k7GQSXt7tr43
+	 pFlDgawg9GWv/jgFi82/XgPeOGjBifshU7UMn+gfgWGVkXHaksfqMtPZSA9p0vmaI3xpF
+	 nmZlcpj+559y3qHFJJtmLzKBsrURmK5KPvfq/KBa0vjaSiEPdDLLHV409uArYmv0RVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gACtI2ip;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c1C992dj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07959610BD6F;
-	Mon, 21 Dec 2026 17:32:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B624610CD4D;
+	Mon, 21 Dec 2026 17:32:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gACtI2ip
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB9271F000D9;
-	Mon, 21 Dec 2026 17:32:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c1C992dj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48A531F000D9;
+	Mon, 21 Dec 2026 17:32:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874354;
-	bh=tNdi9cgbmp1B+CgQRiAJ6fxMMA9bZy8+1aIbU/UM3/s=;
+	s=k20260515; t=1797874356;
+	bh=fE1cI5JOiB05baGKqEKLYmLAqAVgvo0v9YMv78amU9E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gACtI2ipZIwY4/MHS40cDlfY0z4RPRgsQ6imUTjT86aQ1nTzJC+tgNGuTK1enBb7z
-	 1bm0aLDx8Af1ZGIA1/N/7ZS3/bjR79pDIZ/El8HOdmjlvmcYh6jcsBerqcEbAY9W6v
-	 7fS2qkZhyd0QlSTcnkjF67ssWjWu09KodmJvbcGgP2R0k/hUwlqPKft8TiVrWjABLz
-	 sxXrQzH25KCFcnFWuBAXo5M686EgFUFCYPk4YsLiDTVHeoeF/rZriolOxoBeoU5lsg
-	 9YliGLOgZycrIOQV7vkoXTQ7ZH5xRJdGuec5No0LYaR2YdHvCF4AzmF3wNEueOnbGx
-	 bDZJ5Ce4IyD7g==
+	b=c1C992djfJkduSOkUzOOMwNn+XInlPcomnEUABvKQpNPEw035QYM4mHZiu7MbThTc
+	 FK1CbTCRlK2TOwYye8oGYR4Cu6XHD32eFD4McJZeGsFdegyR1WxSfqANYD69mNePWf
+	 ZhEyn23BW5OwvLfdZLi4FSKkorxbwVNqSaEjIZqE3URCtTuNI034+jkANo1z0RrJsD
+	 SJJ84i/3ILAWFV93rdsHGbx8R8v2QfS5CAw04SPW3Fo3ZblyJ8hbeUn6st6BlIUEK0
+	 0y0468fLK1KhFLXLg/855r07NbwR/pRXynRam4+GuxnTFZQGKy4Tx9uhQdaRv9spiA
+	 PZv0E7LK/OFSA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Muhammad Haris Awan <m.harisawan@icloud.com>,
-	syzbot+9123948aef13fe92d706@syzkaller.appspotmail.com,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
+Cc: Cheng-Yang Chou <yphbchou0911@gmail.com>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	mchehab@kernel.org,
-	linux-media@vger.kernel.org,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] media: cx25840: return -EOPNOTSUPP instead of WARN_ON in cx25840_init
-Date: Mon, 21 Dec 2026 11:58:51 -0500
-Message-ID: <20261221171316.1184659-616-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] selftests/sched_ext: Drop -rdynamic and stop clobbering LDFLAGS
+Date: Mon, 21 Dec 2026 11:58:52 -0500
+Message-ID: <20261221171316.1184659-617-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,349 +70,324 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Muhammad Haris Awan <m.harisawan@icloud.com>
+From: Cheng-Yang Chou <yphbchou0911@gmail.com>
 
-[ Upstream commit 75352cab0e264560da82420aaefdb818140f9cfe ]
+[ Upstream commit 60204f773b3851ab8320c83c84b0bd1f67189f76 ]
 
-cx25840_init() implements generic mode video output configuration only
-for cx2584x chips. For other chips, it triggers a WARN_ON(1) and returns
-0, falsely indicating successful initialization while leaving the chip
-unconfigured and marking generic_mode as true.
+CFLAGS passes the link-time flag -rdynamic to compile steps ($(CC) -c),
+where it is unused. Under -Werror, Clang fails the build:
 
-Using WARN_ON() for unsupported hardware variants is discouraged as it
-triggers kernel warnings and syzbot alerts on faulty or unsupported
-devices.
+    $ make CC=clang-21
+    clang-21: error: argument unused during compilation: '-rdynamic'
+                     [-Werror,-Wunused-command-line-argument]
 
-Return -EOPNOTSUPP early if the chip is not a cx2584x variant so callers
-(such as cxusb_medion_register_analog_subdevs()) can handle the error
-cleanly.
+Nothing needs the exported symbols. Separately, LDFLAGS uses '=' rather than
+'+=', discarding USERLDFLAGS from lib.mk.
 
-Reported-by: syzbot+9123948aef13fe92d706@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=9123948aef13fe92d706
-Tested-by: syzbot+9123948aef13fe92d706@syzkaller.appspotmail.com
-Signed-off-by: Muhammad Haris Awan <m.harisawan@icloud.com>
-Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
-[hverkuil: fixed the mangled patch]
+Drop -rdynamic and append LDFLAGS with '+='. This fixes builds with
+CC=clang-N while preserving USERLDFLAGS.
+
+v2: Drop -rdynamic instead of moving it to LDFLAGS (Tejun Heo).
+
+Signed-off-by: Cheng-Yang Chou <yphbchou0911@gmail.com>
+Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `75352cab0e26` to the checked-out **Linux v7.3.6** tree. During
-Medion USB probe, the decoder can warn, mark generic mode active, and
-report success even though it did not configure the requested video
-output. The bridge already handles an error from this call. The patch
-makes that error path work, applies cleanly, and compiled against
-v7.3.6.
+I recommend backporting `60204f773b385` to the checked-out **v7.3.6**
+tree. Its original Makefile fails to compile `util.o` with Clang 21.1.8.
+With the candidate applied, the full `sched_ext` selftest runner built
+successfully, honored a user-supplied linker flag, and listed the same
+33 tests as a control runner linked with `-rdynamic`.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `media: cx25840`. Action `return`. The patch
-  makes `cx25840_init()` return `-EOPNOTSUPP` when the detected chip
-  cannot provide generic-mode video output.
-- **1.2 Record:** `Reported-by` and `Tested-by` both name
-  `syzbot+9123948aef13fe92d706@syzkaller.appspotmail.com`. `Closes`
-  identifies the syzbot report. The two `Signed-off-by` entries are
-  Muhammad Haris Awan `<m.harisawan@icloud.com>` and Hans Verkuil
-  `<hverkuil+cisco@kernel.org>`. Verkuil also recorded that he repaired
-  the mangled submission. The commit has no `Fixes`, `Reviewed-by`,
-  `Acked-by`, `Link`, or `Cc` trailer. [Syzbot
-  report](https://syzkaller.appspot.com/bug?extid=9123948aef13fe92d706)
-- **1.3 Record:** The author describes an unconditional state change
-  followed by a chip-specific configuration branch. On an unsupported
-  chip, the function warns and falls through to `return 0`. The message
-  gives neither an affected release nor a stack trace. The linked report
-  supplies the trace.
-- **1.4 Record:** The subject explicitly identifies the warning. The
-  additional correctness fix is preventing the caller from continuing
-  initialization on a false success.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `selftests/sched_ext`. The verbs are “Drop”
+and “stop clobbering.” The intent is to remove a link-only option from
+compilation and preserve caller-supplied linker flags. |
+| 1.2 Tags | The complete trailer list is `Signed-off-by: Cheng-Yang
+Chou <yphbchou0911@gmail.com>` and `Signed-off-by: Tejun Heo
+<tj@kernel.org>`. The commit has no `Fixes`, `Reported-by`, `Tested-by`,
+`Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailer. |
+| 1.3 Body | The author reports that `make CC=clang-21` fails because
+`-Werror` makes the unused `-rdynamic` argument fatal during
+compilation. The second defect is silent: the local `LDFLAGS =`
+assignment discards `USERLDFLAGS` accumulated by `lib.mk`. The body
+identifies the compiler version and gives no affected kernel version. |
+| 1.4 Hidden fix | Both defects are explicit. The build failure and the
+lost linker flag were independently observable in this checkout. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-- **2.1 Record:** One file, `drivers/media/i2c/cx25840/cx25840-core.c`,
-  one hunk, one function, **19 additions and 21 deletions**. Most
-  changed lines unindent the supported-chip configuration.
-- **2.2 Record:** Previously, every call set `generic_mode`. Only
-  CX2584x chips received the defaults and caller overrides. Other chips
-  took `WARN_ON(1)` and returned zero. The new guard rejects those chips
-  before either state write. CX2584x chips still receive the same
-  defaults, the same overrides, and a zero return. [Local initialization
-  function](./drivers/media/i2c/cx25840/cx25840-core.c#L2288)
-- **2.3 Record:** This is an initialization-state and error-propagation
-  bug. The flag has consequences beyond this function. Video-standard
-  setup consults `generic_mode` when choosing timing values. [Local
-  timing code](/home/sasha/linux-
-  cve/drivers/media/i2c/cx25840/cx25840-core.c:1132)
-- **2.4 Record:** The guard uses the same chip predicate that already
-  controlled configuration. The diff adds no allocation, locking,
-  register I/O, or API. The material behavior change is that unsupported
-  hardware can now fail probe through the caller’s existing error path.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file,
+`tools/testing/selftests/sched_ext/Makefile`, with two additions and two
+deletions. Two variable assignments change. No function or recipe
+changes. |
+| 2.2 Before and after | At line 56, removing `-rdynamic` from `CFLAGS`
+removes it from both compile-only commands and the final runner link.
+`-Werror` stays enabled. At line 65, changing `LDFLAGS =` to `LDFLAGS
++=` retains the incoming flags and appends the same four libraries in
+the same order. [Local Makefile](/home/sasha/linux-
+cve/tools/testing/selftests/sched_ext/Makefile:56) |
+| 2.3 Mechanism | These are build-system correctness bugs. The compile
+recipe passes a linker option to `clang-21 -c`. Separately, the Makefile
+includes `lib.mk` before overwriting the linker flags it supplies.
+[Compile recipe](/home/sasha/linux-
+cve/tools/testing/selftests/sched_ext/Makefile:214) · [Shared linker
+flags](/home/sasha/linux-cve/tools/testing/selftests/lib.mk:205) |
+| 2.4 Quality and risk | The material risk is losing exported symbols
+that the runner needs. Testcases register through ELF constructors that
+directly call `scx_test_register()`. Relinking the same objects with and
+without `-rdynamic` reduced `.dynsym` from 573 to 164 entries locally
+while preserving the identical list of 33 tests. [Registration
+macro](/home/sasha/linux-
+cve/tools/testing/selftests/sched_ext/scx_test.h:75) |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the flag assignment, `WARN_ON(1)`,
-  and `return 0` to `e81a9076b4d6`, which introduced generic-mode output
-  configuration. Its first mainline release was **v5.3**, verified
-  against the v5.2 and v5.3 tags. It is an ancestor of the local `HEAD`.
-- **3.2 Record:** There is no `Fixes` target to follow. Inspection of
-  the blame-identified introducing commit independently confirms the
-  origin.
-- **3.3 Record:** `10a34367ce09` restyled the branch and preserved its
-  behavior. Later file changes include video-standard corrections
-  (`36200241f5a3`) and entity cleanup (`634be628b5cc`). Neither repairs
-  this initialization path.
-- **3.4 Record:** The author-filtered `drivers/media` history through
-  the candidate returned this commit alone. The local maintainer lookup
-  names Mauro Carvalho Chehab for this file. Hans Verkuil is credited in
-  the driver and signed off the fix.
-- **3.5 Record:** The chip predicate, configuration helper, and bridge
-  error handling are all present locally. The patch has no missing
-  prerequisite. The older search hit `35378ce14307` concerns firmware
-  workqueue allocation in other functions.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Both assignments date to David Vernet’s `a5db7817af780`,
+“sched_ext: Add selftests.” Ancestry places their first mainline release
+in v6.12: the commit is absent from v6.11 and present in v6.12-rc1. It
+is an ancestor of local `HEAD`. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
+Inspecting the blame-identified commit confirmed that it introduced both
+assignments along with the compile and link recipes. Shared
+`USERLDFLAGS` support already existed in `de3ee3f63400a`. |
+| 3.3 File history | Recent changes added test targets, including
+`cc07fae1de5db`. Earlier changes included a `runner.o` build-order fix,
+`9b3c11a867a82`, and a BPF compiler flag change, `01a867c2e090c`.
+Neither corrected the assignments under review. |
+| 3.4 Author | Cheng-Yang Chou is a recurring contributor to these
+selftests. Path-limited history includes the `rt_stall` runner fix
+`6b8d2bc44fbb6` and the `select_cpu_dfl` link-leak fix `e18002d2c7914`.
+Tejun Heo is listed as a sched_ext reviewer and committed this change
+upstream. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:24530) |
+| 3.5 Prerequisites | The companion commit `f6365b34c5777` changes the
+separate `tools/sched_ext/Makefile` for demo schedulers. Applying only
+the candidate and building the local selftests succeeded. |
 
-### Phase 4 — Mailing list and bug report
+### Phase 4 — Mailing-list research
 
-- **4.1 Record:** `b4 dig` recovered the September 4, 2026 standalone
-  submission. Its revision search found **v1**. The recovered patch
-  thread contained the submission alone. The committed note records
-  Verkuil’s formatting repair. I found no technical objection or
-  reviewer stable nomination in the material retrieved. [Original
-  submission on lore](https://lore.kernel.org/linux-media/CACaF87XKQbdLE
-  HTCLFZh=TAt__dZzWf_d1vneKU9Lnx8kAHEiA@mail.gmail.com/) · [Archived
-  copy](https://lists.openwall.net/linux-kernel/2026/09/04/1256)
-- **4.2 Record:** `b4 dig -w` confirmed that Awan addressed Mauro
-  Carvalho Chehab and copied `linux-media`, `linux-kernel`, and syzbot.
-  The maintainer was included. The available record establishes no
-  formal `Reviewed-by`.
-- **4.3 Record:** Syzbot recorded the warning at `cx25840-core.c:2313`
-  on upstream commit `940de590b839`, in the USB hub worker during Medion
-  probe. The dashboard lists reproductions and an **OK** patch test. I
-  compared the tested hunk with the local and committed function bodies.
-  Both sides match after ignoring whitespace. The number of affected
-  physical-device users is unknown. [Syzbot report and patch-test
-  result](https://syzkaller.appspot.com/bug?extid=9123948aef13fe92d706)
-- **4.4 Record:** Both `b4` and the author/subject archive lookup found
-  one unnumbered patch. No companion patch was identified.
-- **4.5 Record:** Stable-list searches by function name and syzbot
-  identifier returned no matching discussion. Archive access was
-  intermittent, so this is a bounded search result.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig` matched v2 by patch ID. Its
+revision search returned v2 alone, but a separate lore search recovered
+v1. Tejun challenged v1’s claim that test registration needed dynamic
+symbol export and asked the author to drop the flag entirely. The author
+tested that change. Tejun acknowledged applying v2 upstream. No later
+revision, outstanding objection, or stable nomination appeared in the
+threads inspected. [v1 review](/) · [Author’s test result](https://lore.
+kernel.org/all/20260909224341.G8973@cchengyang.duckdns.org/) · [v2 threa
+d](https://lore.kernel.org/all/20260909151741.24742-1-
+yphbchou0911@gmail.com/) |
+| 4.2 Recipients | The submission went to `sched-ext@lists.linux.dev`
+and all four listed sched_ext reviewers: Tejun Heo, David Vernet, Andrea
+Righi, and Changwoo Min. Tejun gave substantive feedback. [Review reply]
+(https://lore.kernel.org/all/69b6f95a0a592588389a45c36f47c4c2@kernel.org
+/) |
+| 4.3 Bug report | The submission itself contains the compiler failure.
+No separate reporter or bug tracker is cited. The author also reported
+that all testcases registered and ran after removing the flag. The
+number of affected users is unknown. [Original submission](https://lore.
+kernel.org/all/20260908134722.8671-3-yphbchou0911@gmail.com/) ·
+[Author’s follow-up](https://lore.kernel.org/all/20260909224341.G8973@cc
+hengyang.duckdns.org/) |
+| 4.4 Series | V1 was patch 2/2. Patch 1 addressed the demo schedulers.
+V2 resubmitted the selftest change separately, consistent with the
+independently successful local build. [Series cover letter](https://lore
+.kernel.org/all/20260908134722.8671-1-yphbchou0911@gmail.com/) |
+| 4.5 Stable discussion | Searches of the stable archive for `sched_ext`
+and `rdynamic`, and for `rdynamic` from submission through November 27,
+returned no matches. This records the search result only. |
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-- **5.1 Record:** `cx25840_init()` is the only modified function. The
-  driver installs it as the V4L2 subdevice `core.init` operation.
-  [Operations table](/home/sasha/linux-
-  cve/drivers/media/i2c/cx25840/cx25840-core.c:3682)
-- **5.2 Record:** The verified caller is
-  `cxusb_medion_register_analog_subdevs()`. It calls `core.init` on the
-  `cx25840` subdevice, checks every nonzero return, logs the error, and
-  returns it before attaching the tuner. [Bridge call and error
-  check](/home/sasha/linux-cve/drivers/media/usb/dvb-usb/cxusb-
-  analog.c:1730)
-- **5.3 Record:** `to_state()` retrieves the driver state.
-  `is_cx2584x()` accepts CX25840, CX25841, CX25842, and CX25843.
-  `cx25840_vconfig_add()` merges caller-supplied fields into the stored
-  defaults. The new rejection occurs before that work. [Chip
-  predicate](/home/sasha/linux-
-  cve/drivers/media/i2c/cx25840/cx25840-core.h:118) · [Configuration
-  helper](/home/sasha/linux-
-  cve/drivers/media/i2c/cx25840/cx25840-core.c:2252)
-- **5.4 Record:** USB interface probe → `cxusb_probe()` →
-  `cxusb_medion_register_analog()` →
-  `cxusb_medion_register_analog_subdevs()` → `cx25840_init()`. On error,
-  analog registration releases the V4L2 device before video or radio
-  registration, and `cxusb_probe()` calls `dvb_usb_device_exit()` and
-  returns the error. The syzbot stack independently confirms the
-  incoming path. [Analog registration](/home/sasha/linux-
-  cve/drivers/media/usb/dvb-usb/cxusb-analog.c:1793) · [USB
-  probe](/home/sasha/linux-cve/drivers/media/usb/dvb-usb/cxusb.c:1615)
-- **5.5 Record:** The sibling `cx25840_s_video_routing()` also gates
-  output configuration on `is_cx2584x(state)` and `generic_mode`. A
-  driver-directory search found only the initialization site assigning
-  `generic_mode` and only this literal `WARN_ON(1)`. [Routing
-  code](/home/sasha/linux-
-  cve/drivers/media/i2c/cx25840/cx25840-core.c:2533)
+| Step | Record: |
+|---|---|
+| 5.1 Affected functions | No C function changes. The consumers of the
+changed variables are the host object recipes and the runner link
+recipe. |
+| 5.2 Callers | The top-level selftest Makefile includes `sched_ext`.
+Its default `all` target reaches the runner through `TEST_GEN_PROGS`.
+The runner depends on `runner.o`, `util.o`, libbpf, and the testcase
+objects. [Selftest target](/home/sasha/linux-
+cve/tools/testing/selftests/Makefile:119) · [Runner
+dependencies](/home/sasha/linux-
+cve/tools/testing/selftests/sched_ext/Makefile:217) |
+| 5.3 Callees | Host objects use `$(CC) $(CFLAGS) -c`. The final link
+uses `$(CC) $(CFLAGS) ... $(LDFLAGS)`. BPF objects have a separate
+`$(CLANG) $(BPF_CFLAGS)` recipe. [BPF compile rule](/home/sasha/linux-
+cve/tools/testing/selftests/sched_ext/Makefile:136) · [Host
+rules](/home/sasha/linux-
+cve/tools/testing/selftests/sched_ext/Makefile:201) |
+| 5.4 Reachability | An ordinary user building the selftests with
+`CC=clang-21` and `LLVM` unset reaches the failing compile command. I
+reproduced it as UID 1000. The failure occurs before running a scheduler
+test. |
+| 5.5 Similar patterns | The demo scheduler Makefile also carries
+`-rdynamic` locally. The BPF selftests provide a useful distinction:
+their `test_progs` crash handler calls `backtrace_symbols_fd()`. A
+source search found no corresponding backtrace or dynamic-symbol lookup
+call in the sched_ext tests, their shared sched_ext headers, or libbpf.
+[BPF crash handler](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/test_progs.c:1328) |
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to the local tree
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138`. The checkout contains the original flag assignment,
-  warning, and success return. Its saved `.config` disables media
-  support, so that particular configuration does not exercise the
-  driver.
-- **6.2 Record:** The local driver file and the candidate’s parent have
-  the identical blob `8b7dd43ed208`. `git apply --check --verbose`
-  passed. Applying the patch to a temporary copy produced the upstream
-  result `159231b80daf`. No backport adjustment is needed.
-- **6.3 Record:** The local source and path-limited history show no
-  equivalent fix. With Medion analog support enabled in a temporary
-  v7.3.6 configuration, the baseline decoder and bridge objects
-  compiled, and the patched decoder object compiled.
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138e`. The top-level Makefile agrees. Both faulty assignments
+are present in this checkout. [Kernel version](/home/sasha/linux-
+cve/Makefile:2) |
+| 6.2 Backport difficulty | The exact upstream diff passed `git apply
+--check`. I applied it to a temporary copy of the local Makefile and
+built against the checkout’s sources. No adjustment was required. |
+| 6.3 Equivalent fixes | Local file history and direct inspection found
+no equivalent correction. The existing `LLVM` conditional suppresses the
+diagnostic only when `LLVM` is nonempty. The original Makefile still
+failed the tested `CC=clang-21` build and discarded the supplied map
+flag. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL.** The change is in a Conexant I²C
-  audio/video decoder. The verified affected deployment uses the Medion
-  MD95700 USB bridge’s analog support. [Local
-  Kconfig](/home/sasha/linux-cve/drivers/media/usb/dvb-usb/Kconfig:96)
-- **7.2 Record:** The driver sees occasional maintenance. Its last 20
-  local directory changes span 2019–2026. Blame shows that the faulty
-  control flow survived those changes.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **Peripheral for runtime impact.** The affected
+component builds userspace selftests for the extensible scheduler. The
+diff touches no kernel scheduler source. |
+| 7.2 Activity | The latest 20 local commits touching the selftest
+directory include new dequeue and CPU-mask tests, runner fixes, and
+fixes for flaky tests. The runner remains an actively maintained test
+target. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Exposure is driver- and configuration-specific.
-  `CONFIG_DVB_USB_CXUSB_ANALOG` selects `CONFIG_VIDEO_CX25840` on the
-  verified path.
-- **8.2 Record:** The failure occurs when Medion analog probe requests
-  generic output and the decoder identifies as a variant outside the
-  supported set. Syzbot demonstrated it during enumeration. Physical-
-  device frequency and direct unprivileged userspace reachability are
-  unverified.
-- **8.3 Record:** **MEDIUM** for the observed warning, incorrect driver
-  state, and false success. On systems configured with
-  `panic_on_warn=1`, the same warning can cause a **CRITICAL** system
-  panic. The report establishes the warning. The conditional panic
-  follows directly from the local warning handler. [Kernel warning
-  policy](/home/sasha/linux-cve/Documentation/admin-
-  guide/sysctl/kernel.rst:893) · [Panic check](/home/sasha/linux-
-  cve/kernel/panic.c:528)
-- **8.4 Record:** Benefit is concrete for affected configurations and
-  regression risk is low. The main compatibility consideration is that
-  the entire Medion probe can now fail when its decoder cannot supply
-  the requested mode. The bridge already implements that unwind, and the
-  supported-chip path retains its previous behavior.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Builders of the sched_ext selftests who select Clang
+directly, and builders who supply `USERLDFLAGS`. |
+| 8.2 Trigger | The compile failure reproduced with Clang 21.1.8, `LLVM`
+unset, and the Makefile’s normal `-Werror`. Supplying a linker-map
+option independently demonstrated flag loss. Both triggers are build
+settings and require no special privilege or timing. Their prevalence is
+unverified. |
+| 8.3 Severity | **Medium.** The compiler error blocks production of the
+test runner. The linker defect silently omits a requested option. The
+observed impact is confined to building the selftests. |
+| 8.4 Trade-off | **High benefit for affected builders, low regression
+risk.** The patch restores the build and honors the requested link
+option. The full patched runner linked, produced the requested map, and
+retained every test registration seen in the control. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-- **9.1 Record:** Evidence for backporting includes the reproduced
-  warning, incorrect success return, existing caller cleanup, successful
-  syzbot test, exact preimage match, and local compilation. The trade-
-  off is probe rejection on unsupported hardware. No physical-device
-  runtime test or field incidence count was verified.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:9)
+**9.1 Record:** The evidence for backporting is a reproduced compiler
+failure, independently verified flag loss, a clean application, a
+successful full build, and unchanged test registration. The limitations
+are the selftest-only scope and reduced dynamic symbol exports. The full
+scheduler test suite was not executed locally. The author reported
+running it during review.
+
+**9.2 Record:** The local stable rules explicitly include build errors.
+[Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Existing chip predicate,
-matching syzbot-tested function, successful object build |
-| Fixes a real bug | PASS | Recorded warning and a verified caller that
-accepts the old false success |
-| Important issue | PASS | Hardware probe proceeds with an unconfigured
-decoder, with a conditional panic on warning |
-| Small and contained | PASS | One hunk in one function, +19/−21
-including indentation |
-| No new feature or API | PASS | Existing callback, signature,
-capability test, and caller error path |
-| Applies to this tree | PASS | Exact preimage, clean apply, matching
-result blob, successful compilation |
+| Obviously correct and tested | PASS | Before/after compilation, full
+runner build, linker map, registration comparison, and author testing. |
+| Fixes a real user-visible bug | PASS | Clang rejected `util.o`, and
+the original link dropped the requested map option. |
+| Important issue | PASS | A supported selftest build is blocked. Build
+errors qualify under the local rules. |
+| Small and contained | PASS | Two flag assignments in one Makefile,
+`+2/−2`. |
+| No new feature or API | PASS | Restores the existing `USERLDFLAGS`
+mechanism and corrects compiler flag usage. |
+| Applies to this tree | PASS | Exact patch passed the applicability
+check and built on v7.3.6. |
 
-- **9.3 Record:** No exception is needed. This qualifies as a driver
-  correctness fix.
-- **9.4 Record:** The tested change addresses a reachable v7.3.6 defect
-  with a clean, standalone backport.
+**9.3 Record:** The **build-fix** exception applies.
+
+**9.4 Record:** Backport the candidate as written to the checked-out
+tree.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the subject in path-limited mainline history. `git show`
-verified the message, author, trailers, and maintainer note for
-`75352cab0e26`. |
-| 2 | Inspected the full diff, whitespace-insensitive diff, `--numstat`,
-and local uses of `generic_mode`. Confirmed scope, both return paths,
-and the identical supported-chip settings. |
-| 3 | Ran line-limited blame, inspected the introducing and style
-commits, checked release-tag contents and ancestry, and searched file
-and author history. Confirmed the v5.3 origin and the absence of a
-missing dependency. |
-| 4 | Ran `b4 dig`, `-a`, `-w`, and `-m`. Initial HTTP 503s and direct
-web-fetch failures were recovered through retries, the archived
-submission, and `lei`. Corrected an unsupported `lei` text-output
-invocation and repeated the stable searches in JSON. Read the syzbot
-dashboard and test patch. Its advertised preimage hash did not resolve
-locally, so I compared both hunk bodies directly and verified both
-matches. |
-| 5 | Searched callback registrations and `core.init` calls, then
-inspected the chip predicate, V4L2 dispatch, configuration helper,
-sibling routing operation, and bridge cleanup. Compared the call chain
-with syzbot’s stack. |
-| 6 | Checked `git describe`, Makefile version fields, ancestry, file
-hashes, application, and path history. An initial forced object build
-against the media-disabled configuration failed in existing media-entity
-code. A temporary media-enabled configuration built the baseline
-decoder, both bridge objects, and the patched decoder. A scratch
-`.gitattributes` warning did not affect the verified output hash. |
-| 7 | Checked `MAINTAINERS`, `get_maintainer.pl`, bridge Kconfig, and
-the last 20 driver-directory commits for ownership, hardware scope, and
-maintenance activity. |
-| 8 | Checked the probe conditions, error returns, syzbot trace, and
-`__warn()` panic handling. Physical-hardware behavior after patching and
-unprivileged reachability remain unverified. |
-| 9 | Compared the verified results with the checkout’s stable rules.
-The recommendation rests on the driver behavior, test evidence, and
-local applicability. |
+- **Phase 1.** Located `60204f773b3851ab8320c83c84b0bd1f67189f76` by a
+  path-limited subject search. `git show` verified the author,
+  committer, complete message, and trailers.
+- **Phase 2.** Compared the supplied blob IDs, inspected the commit diff
+  and `--numstat`, and read both Makefiles. Confirmed two replacements
+  and the compile/link flag flow.
+- **Phase 3.** Used line-limited blame, inspected the introducing and
+  companion commits, checked ancestry with `git merge-base --is-
+  ancestor`, and searched file- and author-specific history. Checked
+  reviewer roles against `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig` in default, revision, recipient, and mbox
+  modes. Direct web fetches of lore failed. `b4` and read-only `lei`
+  queries retrieved the original messages, review, author test report,
+  and upstream application reply. Separate stable-archive queries
+  returned zero matches.
+- **Phase 5.** No semcode tools were available. Traced Make
+  prerequisites and recipes directly, inspected the registration
+  constructor and runner list mode, and searched for dynamic lookup and
+  backtrace consumers.
+- **Phase 6.** Verified the tag, `HEAD`, Makefile version, original
+  lines, recent file history, and clean patch application. The first
+  build invocation stopped because its temporary output directory did
+  not exist. After creating it, the original `util.o` target failed on
+  `-rdynamic` and the patched target succeeded. The checkout’s Makefile
+  remained unchanged.
+- **Phase 7.** Inspected the subsystem entry and the latest 20 local
+  commits under `tools/testing/selftests/sched_ext`.
+- **Phase 8.** Built the complete patched target with `CC=clang-21` and
+  default build tools. A second build with `USERLDFLAGS=-Wl,-Map,…`
+  produced the map. The original link rule, tested against the same
+  objects, omitted the option and produced no map. `readelf --dyn-syms`
+  verified the export change, and `runner -l` returned identical lists
+  of 33 unique tests.
+- **Phase 9.** Read the checked-out stable rules and checked each
+  criterion against those results. Local runtime execution of the
+  scheduler tests and the number of affected users remain unverified.
+  Neither is needed to establish the build failure.
 
 **YES**
 
- drivers/media/i2c/cx25840/cx25840-core.c | 40 +++++++++++-------------
- 1 file changed, 19 insertions(+), 21 deletions(-)
+ tools/testing/selftests/sched_ext/Makefile | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/media/i2c/cx25840/cx25840-core.c b/drivers/media/i2c/cx25840/cx25840-core.c
-index 8b7dd43ed208f..159231b80dafb 100644
---- a/drivers/media/i2c/cx25840/cx25840-core.c
-+++ b/drivers/media/i2c/cx25840/cx25840-core.c
-@@ -2289,29 +2289,27 @@ static int cx25840_init(struct v4l2_subdev *sd, u32 val)
- {
- 	struct cx25840_state *state = to_state(sd);
+diff --git a/tools/testing/selftests/sched_ext/Makefile b/tools/testing/selftests/sched_ext/Makefile
+index af919a56a4f4f..11f7d2b616905 100644
+--- a/tools/testing/selftests/sched_ext/Makefile
++++ b/tools/testing/selftests/sched_ext/Makefile
+@@ -53,7 +53,7 @@ ifneq ($(wildcard $(GENHDR)),)
+   GENFLAGS := -DHAVE_GENHDR
+ endif
  
-+	if (!is_cx2584x(state))
-+		return -EOPNOTSUPP;
-+
- 	state->generic_mode = true;
+-CFLAGS += -g -O2 -rdynamic -pthread -Wall -Werror $(GENFLAGS)			\
++CFLAGS += -g -O2 -pthread -Wall -Werror $(GENFLAGS)				\
+ 	  -I$(INCLUDE_DIR) -I$(GENDIR) -I$(LIBDIR)				\
+ 	  -I$(TOOLSINCDIR) -I$(APIDIR) -I$(CURDIR)/include -I$(SCXTOOLSINCDIR)
  
--	if (is_cx2584x(state)) {
--		/* set datasheet video output defaults */
--		state->vid_config = CX25840_VCONFIG_FMT_BT656 |
--				    CX25840_VCONFIG_RES_8BIT |
--				    CX25840_VCONFIG_VBIRAW_DISABLED |
--				    CX25840_VCONFIG_ANCDATA_ENABLED |
--				    CX25840_VCONFIG_TASKBIT_ONE |
--				    CX25840_VCONFIG_ACTIVE_HORIZONTAL |
--				    CX25840_VCONFIG_VALID_NORMAL |
--				    CX25840_VCONFIG_HRESETW_NORMAL |
--				    CX25840_VCONFIG_CLKGATE_NONE |
--				    CX25840_VCONFIG_DCMODE_DWORDS |
--				    CX25840_VCONFIG_IDID0S_NORMAL |
--				    CX25840_VCONFIG_VIPCLAMP_DISABLED;
--
--		/* add additional settings */
--		cx25840_vconfig_add(state, val);
--	} else {
--		/* TODO: generic mode needs to be developed for other chips */
--		WARN_ON(1);
--	}
-+	/* set datasheet video output defaults */
-+	state->vid_config = CX25840_VCONFIG_FMT_BT656 |
-+		CX25840_VCONFIG_RES_8BIT |
-+		CX25840_VCONFIG_VBIRAW_DISABLED |
-+		CX25840_VCONFIG_ANCDATA_ENABLED |
-+		CX25840_VCONFIG_TASKBIT_ONE |
-+		CX25840_VCONFIG_ACTIVE_HORIZONTAL |
-+		CX25840_VCONFIG_VALID_NORMAL |
-+		CX25840_VCONFIG_HRESETW_NORMAL |
-+		CX25840_VCONFIG_CLKGATE_NONE |
-+		CX25840_VCONFIG_DCMODE_DWORDS |
-+		CX25840_VCONFIG_IDID0S_NORMAL |
-+		CX25840_VCONFIG_VIPCLAMP_DISABLED;
-+
-+	/* add additional settings */
-+	cx25840_vconfig_add(state, val);
+@@ -62,7 +62,7 @@ ifneq ($(LLVM),)
+ CFLAGS += -Wno-unused-command-line-argument
+ endif
  
- 	return 0;
- }
+-LDFLAGS = -lelf -lz -lpthread -lzstd
++LDFLAGS += -lelf -lz -lpthread -lzstd
+ 
+ IS_LITTLE_ENDIAN = $(shell $(CC) -dM -E - </dev/null |				\
+ 			grep 'define __BYTE_ORDER__ __ORDER_LITTLE_ENDIAN__')
 -- 
 2.53.0
 
