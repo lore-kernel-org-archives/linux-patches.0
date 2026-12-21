@@ -1,66 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874012;
-	b=jGyrbEc9uE97k/k/KyCeri0uHcQ0+duHcEL9HBBVxiBn+dOrqihRN8fUzgq83QvV71Ns
-	 XJyzGkn4k2V7DB80z+69dLAuFen6I3YpK1lQxd938VIT9ONb9VvZDMz7s7wPRcw0B6mlj
-	 /E4tvLHGks3RhKGV3mp3jJufnVUwqhbfesLB0Ho/Lboi+XoXjcmuAgCu83B+x3q1sgBmL
-	 gGXTIP7rhJmH82ltctol/Aaxn6gvc1z9g3ll73FXMhpDZLZxF+zar+ZPJkoif9mbSasWx
-	 rs1VnG8/2f6AxCW0XMAg+c5EUXssNu0H/rLztk5rIw/1ZIEMmETc6BaA6uMOIBW9qpw==
+	t=1797874014;
+	b=Kfw57dak79LkMyymXMa2epp4uer3tFenKjyrUXfUKHwCeQk+vbvzSlHpDkYHKDqgBHg4
+	 /kriKXWxCdQPdq1FaNOaQEDMB3x5tijJnGNzLT4pDhWW+sxzL7ywrfpPZSWHnBxcb5ktO
+	 OUFcdUKmuq4AagvcoOlezoEAb6wiHxZR4WXcD8vItkEmJ0MN1O4MROX3G2M8fGx28Awj0
+	 rDnD7PECBIuwxicMCUf7p4Dj1cPCHEdr3Y5bCImuRQJuU89B3D09pKCBW8OdRNehjLrZC
+	 smzVkeJ7zYOQIOzC9LaqFmzk8rFOMHe9WI7GvmNQ53+1dXln4PRu5gWC1kZf0phWvgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874012;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874014;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=v4CjM1PcEFKWF/oYgfmHRad895bf3Koa54AwjeEA4vc=;
-	b=2IJfLIyxlgqhNmQClo9V2/2gdalsDPO5ciEKRmP8cKZDxfmvbDExCd+L44RfV+Fe+jKp
-	 B7fBD/sKM5/SWp6pjTniotUC75MWk/C+lprTEhYIxY8gDbidSUY7K16H7Xmt/jJcRFPd7
-	 Ri262qdB7wvOc5zHpCwTNumpoHWuxLTNIhDU9zMcKkrUN9EK/Tph+fDRhf+K6alQvTG7i
-	 jj/0q3x/n1ng99M2BLIc+sYLmoewQrGTNQQmXA3iWy1L22VYh9WDMd0FrKpzfuprvKl5P
-	 icd83ScX0dM9b+nDs4pkeG1alFqoWlXVdF/JEbh1PMYYMZTQ9jdnxlxrIYHR82WVEhw==
+	bh=Oh82og+gnQAWOeyNHuSaeF/khW2aViEMlkPXHpvc5Cg=;
+	b=VbotRowwaSqTtckprX6zJSc1UEa2x7wYd/6lL5JOqFDaXwEog3b/6R8XRHzC7falZM3X
+	 +4EYk9j7V2vBVcUT7GhXTR7VRr6AZRQOicRIbHBLeWNRbN/kQ0N1qjdg8wakZMWqC3SHN
+	 NJ4Ai3faFnWtpvpR/TJUZoc2DpEQ5nQzW48YI54hwzXrgiEeRZfFu9tDimo1H0FwqVYnB
+	 EEqAItAFyEcN7R/QTBj+3GV+j1oCqRBXbM5LLIBlmrZ73zR/KJ3iuajBBFu23i52FjvVr
+	 p91oI/XXEUmBCwmgQlwizJsTPo+MOMZSMjE5IrZZszzqaYXuvRkVEhLxSAHIa/P8j/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q99LIcPL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kl91nT3e;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F65360D70F2;
-	Mon, 21 Dec 2026 17:26:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96E706075AC5;
+	Mon, 21 Dec 2026 17:26:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q99LIcPL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73E3D1F000DB;
-	Mon, 21 Dec 2026 17:26:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kl91nT3e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 037EA1F000E7;
+	Mon, 21 Dec 2026 17:26:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874012;
-	bh=v4CjM1PcEFKWF/oYgfmHRad895bf3Koa54AwjeEA4vc=;
+	s=k20260515; t=1797874014;
+	bh=Oh82og+gnQAWOeyNHuSaeF/khW2aViEMlkPXHpvc5Cg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Q99LIcPLY7aXIPi3FsBuHUoub69LJJ7vSJlOOPXMrLxV3qmuL1lCiIzd3G0jFgrWW
-	 dZf/d0++8jKODcGqmAslg0OfBV6fP9tbcwpK+LNXUgeMLQWf8Wm1Ncre7Nq+UrG4jK
-	 NACh0Dx/qsoNKf/gF4CfswDescH1oVFoAjgyCv5b8rkJGCJ3p9gbyyDG9a2agHYYJN
-	 8FtOg6Oyq8eRs696dk1gByAoMUn1Izt14sAUsDM/p9gh0I3HHyrtm4JH7NRGfcR/6G
-	 PTuSQ436i/4gbrDwvnNwddMZjYX5jBOn62xXX67yRkDsH5TAraVXPXk3d2AZ9UAVNr
-	 Ob1iQJph+onKw==
+	b=kl91nT3ePkr5gmX8oCzPOjIVzL7vor6NDUZVQtx0tGvFgmrFrp37BPpxyzrcfZZ5n
+	 gdefchVSrycaPoKJmAdFW7/f3bXkecMYkrRtqNzgpMX+0evjo7XFDrStBn51AsnCVC
+	 2/nntAofwJkg7n9HenECgvHvFvFCcElddXue5+eFktUFzCX3WNaKGmFdoBK6xCfBI2
+	 a7nEhqzbDUx1uX2QpqAJf4FyIZJBvebot/4lv5EbQsIU4M9iEJzvmKT8iHsLrBLKMy
+	 p1uewhD704bkzqfEc7IBLQz9ui+K67Cv3/EeDwPsqYfBpGhczdJKQa0wStW9bkV8gP
+	 g++hQ7lZEZ8wQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Brian Norris <briannorris@chromium.org>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Niklas Cassel <cassel@kernel.org>,
+	Damien Le Moal <dlemoal@kernel.org>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	amitkarwar@gmail.com,
-	ganapathi017@gmail.com,
-	sharvari.harisangam@nxp.com,
-	huxinming820@gmail.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	jejb@linux.ibm.com,
+	martin.petersen@oracle.com,
+	linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] wifi: mwifiex: Reattach interfaces on suspend failure
-Date: Mon, 21 Dec 2026 11:55:46 -0500
-Message-ID: <20261221171316.1184659-431-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] scsi: scsi_debug: Refuse a zoned device with a non-zero lowest aligned LBA
+Date: Mon, 21 Dec 2026 11:55:47 -0500
+Message-ID: <20261221171316.1184659-432-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -79,189 +72,311 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Brian Norris <briannorris@chromium.org>
+From: Niklas Cassel <cassel@kernel.org>
 
-[ Upstream commit 2cee035644d18a58816c0920b9ade98ea0ec69e2 ]
+[ Upstream commit 45ce384be0cd83116f8440378beef138b9e92a2b ]
 
-If our .suspend() fails, we forget to unwind the early steps -- namely,
-re-attaching our network interfaces. This commonly occurs if, for
-example, we fail to program WoWLAN patterns to the device. Without this,
-the interface won't work again.
+scsi_debug reports the lowest_aligned module parameter in the LOWEST
+ALIGNED LOGICAL BLOCK ADDRESS field, see SBC-6 r02 (T10/BSR INCITS 587),
+5.20.2, but nothing else in the driver acts on it.
 
-Tested on a Rockchip RK3399 Gru/Kevin Chromebook, with Marvell 8997
-PCIe WLAN.
+On a zoned device a non-zero value puts the start of every zone in the
+middle of a physical block. ZBC requires a write to a sequential write
+required zone to end on a physical block boundary, so a host writing in
+units of the reported zone write granularity could never write such a zone
+at all.
 
-Signed-off-by: Brian Norris <briannorris@chromium.org>
-Link: https://patch.msgid.link/20260925172218.1.Ie4146d413a6be79caa11cf34e19b23f514ad3f5e@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Refuse the combination rather than emulate a device that cannot be used.
+
+Assisted-by: LLM
+Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+Signed-off-by: Niklas Cassel <cassel@kernel.org>
+Link: https://patch.msgid.link/20260929082456.857423-16-cassel@kernel.org
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend YES for v7.3.6. The bug is real, the fix is 8 lines and it
-applies cleanly.
+**Backport `45ce384be0cd` to the checked-out v7.3.6 tree.** Its
+`scsi_debug` driver already enforces physical-block boundaries on
+sequential writes, but it measures those boundaries from LBA zero even
+when READ CAPACITY(16) advertises a different alignment. That can make
+the emulator accept a write that violates its reported geometry or
+reject one that satisfies it. The five-line guard closes that gap,
+applies unchanged, and passed a local object build. [Local write
+check](/home/sasha/linux-cve/drivers/scsi/scsi_debug.c:3898) · [Capacity
+response](/home/sasha/linux-cve/drivers/scsi/scsi_debug.c:2318)
 
-**What's broken:** if mwifiex's suspend fails after it has detached the
-network interfaces, nothing re-attaches them, and Wi‑Fi stays dead until
-the driver is reloaded or the machine reboots. The trigger is ordinary:
-WoWLAN is configured and programming the WoWLAN patterns or host-sleep
-settings into the firmware fails. Brian Norris says this "commonly
-occurs" and tested the fix on an RK3399 Chromebook with a Marvell 8997.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
-- **1.1 Record:** `wifi: mwifiex:` / "Reattach" / undo the interface
-  detach when `.suspend()` fails.
-- **1.2 Record:** Author SoB Brian Norris (former mwifiex maintainer,
-  ChromeOS). Committed by Johannes Berg (wireless maintainer). One
-  `Link:` to the patch. No Fixes:, Reported-by:, Tested-by: or Reviewed-
-  by: tags.
-- **1.3 Record:** On failure, `.suspend()` doesn't undo the
-  `netif_device_detach()` it already did. The symptom is a permanently
-  unusable interface. The commit names failed WoWLAN pattern programming
-  as the common trigger.
-- **1.4 Record:** No hiding: the message describes a missing-unwind bug
-  in an error path.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `scsi: scsi_debug`. Action `Refuse`. Reject
+zoned emulation when `lowest_aligned` is nonzero. |
+| 1.2 Tags | `Assisted-by: LLM` · `Reviewed-by: Damien Le Moal
+<dlemoal@kernel.org>` · `Signed-off-by: Niklas Cassel
+<cassel@kernel.org>` · `Link:
+https://patch.msgid.link/20260929082456.857423-16-cassel@kernel.org` ·
+`Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>`. No
+`Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or `Cc` trailer. |
+| 1.3 Body | The author explains that the driver advertises the offset
+but ignores it when laying out zones. A host writing whole physical
+blocks from an empty sequential-write-required zone cannot satisfy the
+advertised end alignment when the zone starts partway through a physical
+block. The message names no affected kernel release and reports no
+crash. |
+| 1.4 Hidden fix | This is an explicit configuration correctness fix.
+The error is observable in the geometry returned to an initiator and in
+the driver's write-validation result. |
 
-## Phase 2: Diff
-- **2.1 Record:** One file, +8/−0, only `mwifiex_cfg80211_suspend()`. A
-  surgical fix.
-- **2.2 Record:** Before: the `done:` label returned `ret` with every
-  netdev still detached. After: when `ret != 0`, it calls
-  `netif_device_attach()` on every priv netdev, the same loop
-  `mwifiex_cfg80211_resume()` uses. The success path doesn't change.
-- **2.3 Record:** Error-path unwind fix. The `goto done` paths that set
-  `ret = 0` don't change. The failure paths are
-  `mwifiex_set_mef_filter()` returning an error, or
-  `mwifiex_set_hs_params()` returning -1 or -ENOMEM (checked at
-  sta_ioctl.c:465–537).
-- **2.4 Record:** Obviously correct: it mirrors the resume code exactly.
-  `netif_device_attach()` is safe on a netdev that isn't running.
-  Regression risk is very low.
+### Phase 2 — Diff
 
-## Phase 3: Git history
-- **3.1 Record:** The detach loop dates from 54f008497b9f ("mwifiex:
-  Empty Tx queue during suspend", v4.6). It became `netif_device_detach`
-  in bd69cddcdf47 (v4.14). The HS-params failure path is from
-  16d25da94f3d (v4.8). The bug has been present since about v4.14 and
-  exists in this tree.
-- **3.2 Record:** No Fixes: tag. Effectively it fixes bd69cddcdf47,
-  which is in this tree.
-- **3.3 Record:** Mainline changes to this file that this tree lacks
-  (b4572cc94830, 3191dfbf0779) don't touch this function. The fix is
-  standalone.
-- **3.4 Record:** The author has a long mwifiex history (for example
-  1b8bb8919ef8 and 1f9482aa8d41).
-- **3.5 Record:** No prerequisites.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `drivers/scsi/scsi_debug.c`, **+5/−0**, one hunk in
+`scsi_debug_init()`. |
+| 2.2 Before and after | Previously, initialization continued after
+selecting a zoned model. The new branch checks `sdeb_zbc_in_use &&
+sdebug_lowest_aligned`, logs the unsupported combination, and returns
+`-EINVAL` before allocating the store or registering the device. |
+| 2.3 Mechanism | Missing validation between two existing parameters.
+For example, with eight logical blocks per physical block and
+`lowest_aligned=1`, advertised boundaries are at LBAs 1, 9, 17, and so
+on. An eight-LBA write starting at LBA 16384 ends immediately before
+16392. The local check accepts that end, although 16392 is off the
+advertised boundary. |
+| 2.4 Quality and risk | The guard uses the resolved zoned model, so it
+covers both `zbc=` and the host-managed `ptype=0x14` route. Its
+compatibility cost is specific: host-aware configurations with a nonzero
+offset also stop loading, although their sequential-write-*preferred*
+zones do not use the strict write-end check. [Model
+selection](/home/sasha/linux-cve/drivers/scsi/scsi_debug.c:8584) · [Zone
+type selection](/home/sasha/linux-cve/drivers/scsi/scsi_debug.c:6520) |
 
-## Phase 4: Mailing list
-- **4.1 Record:** `b4 dig -a` finds a single v1 at the Link: URL above.
-  The saved thread has only the patch itself: no replies, no NAKs, no
-  stable nomination.
-- **4.2 Record:** Sent to linux-wireless, LKML and Francesco Dolcini (an
-  mwifiex maintainer). Johannes applied it.
-- **4.3 Record:** No separate bug report. The author reproduced it on
-  real hardware.
-- **4.4 Record:** It's a standalone single patch.
-- **4.5 Record:** A lore subject search returns stable-release mails
-  (the "Linux 6.12.118" announcement and its reply). I didn't open them,
-  and they play no part in the decision.
+### Phase 3 — Git history
 
-## Phase 5: Semantics
-- **5.1–5.3 Record:** `mwifiex_cfg80211_suspend` is
-  `cfg80211_ops.suspend` (cfg80211.c:4615). It is called from
-  `wiphy_suspend()` (net/wireless/sysfs.c) only when `wowlan_config` is
-  set.
-- **5.4 Record:** A negative return from `rdev_suspend` sends
-  `wiphy_suspend` to `out_unlock_rtnl` and the error comes back. In
-  drivers/base/power/main.c, `is_suspended` is only set when there's no
-  error (~line 2042). `device_resume` skips devices that aren't
-  suspended (line 1126), so `wiphy_resume` and mwifiex's `.resume()`
-  never run. The netdevs stay detached for good. Any system suspend with
-  WoWLAN enabled reaches this path.
-- **5.5 Record:** The resume path already has the identical attach loop.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and origin | `ea61fca58c13` introduced alignment reporting
+in v2.6.31. `f0d1cf9378bd` introduced host-managed zone emulation in
+v5.8, making the inconsistent combination possible. `7da15a0a9d92`
+introduced the zero-origin write-end check present in this checkout. |
+| 3.2 `Fixes` target | No target appears in the candidate. Blame, commit
+contents, and ancestry establish the relevant history independently. |
+| 3.3 Related changes | Recent local history includes physical-block
+enforcement (`7da15a0a9d92`), write-pointer advancement
+(`dd6324c275d9`), and `physblk_exp` validation (`23b4d2211d2c`). The
+first is the direct companion to this guard. |
+| 3.4 Author | Niklas Cassel authored those three local changes and
+other SCSI fixes. `MAINTAINERS` lists him as a libata co-maintainer.
+Damien Le Moal, who reviewed this candidate, maintains the zoned block
+layer. |
+| 3.5 Prerequisites | Both variables and the necessary initialization
+ordering exist locally. The guard is the first patch in its submitted
+series and can be applied independently. |
 
-## Phase 6: Local tree
-- **6.1 Record:** The tree is v7.3.6, and its
-  `mwifiex_cfg80211_suspend()` matches the pre-fix code exactly.
-- **6.2 Record:** `git apply --check` succeeds; the hunk lands at offset
-  −4.
-- **6.3 Record:** No existing fix for this in the tree.
+### Phase 4 — Mailing-list evidence
 
-## Phase 7: Subsystem
-- **7.1 Record:** drivers/net/wireless/marvell/mwifiex, a common driver
-  on Chromebooks, i.MX boards and Surface devices. Importance level
-  IMPORTANT.
-- **7.2 Record:** Moderate maintenance activity, and the code is mature.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` identified a series spanning
+v1–v11. During v3 review, Sashiko identified the missing offset in the
+proposed write-end calculation. Cassel added this guard in v4, and Le
+Moal reviewed it directly. The guard's patch ID stayed identical from v4
+through the committed v11. I found no objection to the guard or newer
+revision in the exact-subject search. [v3 finding](https://lore.kernel.o
+rg/r/20260917130949.1136F1F000FF@smtp.kernel.org) · [v4
+review](https://lore.kernel.org/r/1071f4a1-eb73-45cc-
+ac71-e1f195432b63@kernel.org) |
+| 4.2 Recipients | `b4 dig -w` and the message headers identify SCSI
+maintainers James Bottomley and Martin K. Petersen, `linux-scsi`, Damien
+Le Moal, John Garry, and the author. Le Moal supplied the patch-specific
+review. |
+| 4.3 Report and testing | The v11 submission records four module-load
+tests. Managed and aware devices with `lowest_aligned=8` returned
+`-EINVAL`. Managed with zero and non-zoned with eight loaded
+successfully. The issue search found the review finding but no
+independent end-user incident or affected-user count. [Original
+submission and test notes](https://lore.kernel.org/r/20260929082456.8574
+23-16-cassel@kernel.org) |
+| 4.4 Series | The candidate was **v11 01/13**. The cover letter
+explains that later write-validation patches rely on excluding
+unsupported configurations. Patch 08/13 is the physical-block check
+already in the local code. The choice of upstream integration branch
+addressed a `mk_sense_buffer()` conflict elsewhere in the series.
+[Series cover and discussion](https://kernelthread.org/t/20260929082456.
+857423-15-cassel%40kernel.org) |
+| 4.5 Stable discussion | The exact-subject stable archive query
+returned no results. A broader `scsi_debug lowest_aligned` query
+returned five unrelated messages. I found no stable-specific nomination
+or objection in those results. |
 
-## Phase 8: Impact
-- **8.1 Record:** Users of mwifiex hardware who have WoWLAN enabled.
-- **8.2 Record:** Triggered when a firmware command fails during
-  suspend. The commit says this is common. It isn't a security issue.
-- **8.3 Record:** Wi‑Fi is lost until reload or reboot. Severity HIGH: a
-  functional outage, not a crash.
-- **8.4 Record:** Clear benefit at very low risk.
+### Phase 5 — Code semantics
 
-## Phase 9: Synthesis
-- **9.1 Record:** For: a real, tested, long-standing bug with severe
-  user impact; an 8-line error-path-only fix from an experienced driver
-  author; clean apply. Against: no Reviewed-by and no public review
-  discussion.
-- **9.2 Record:**
-  1. Correct and tested: PASS
-  2. Real bug: PASS
-  3. Important: PASS (Wi‑Fi is dead until reboot)
-  4. Small: PASS (+8)
-  5. No new features: PASS
-  6. Applies: PASS
-- **9.3 Record:** No exception category applies; it's a plain bug fix.
-- **9.4 Record:** YES.
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `scsi_debug_init()` is the only modified
+function. |
+| 5.2 Callers | `device_initcall(scsi_debug_init)` registers it for
+built-in initialization and maps to `module_init` for a module build.
+The new guard runs at initialization, outside the I/O path.
+[Registration](/home/sasha/linux-cve/drivers/scsi/scsi_debug.c:8729) |
+| 5.3 Callees | Initialization parses `zbc=` with
+`sdeb_zbc_model_str()`. The new branch only logs and returns. Store
+allocation, bus registration, and host creation occur later. |
+| 5.4 Reachability | The SCSI command table dispatches disk writes to
+`resp_write_dt0()`, which calls `check_device_access_params()` and then
+`check_zbc_access_params()` for a zoned device. On the host side,
+`read_capacity_16()` decodes the offset, while `sd_zbc_read_zones()`
+sets host-managed zone write granularity to the physical block size.
+[Write dispatch](/home/sasha/linux-cve/drivers/scsi/scsi_debug.c:4959) ·
+[Offset decoding](/home/sasha/linux-cve/drivers/scsi/sd.c:2795) · [Zone
+granularity](/home/sasha/linux-cve/drivers/scsi/sd_zbc.c:606) |
+| 5.5 Similar checks | Initialization already rejects an out-of-range
+physical-block exponent and a `lowest_aligned` value above `0x3fff`.
+Neither check catches an in-range offset of one on a zoned device.
+[Existing checks](/home/sasha/linux-cve/drivers/scsi/scsi_debug.c:8532)
+|
 
-## Verification
-- [Phase 1] `git show 2cee035644d18`: message and tags as quoted. There
-  are no Fixes:, Reported-by: or Tested-by: tags.
-- [Phase 2] Read cfg80211.c:3488–3566: the detach loop at 3506–3510 has
-  no undo on the `done:` path.
-- [Phase 2] sta_ioctl.c: `mwifiex_set_hs_params` returns -1 or -ENOMEM
-  on failure.
-- [Phase 3] `git blame`: the code comes from 54f008497b9f (v4.6),
-  bd69cddcdf47 (v4.14) and 16d25da94f3d (v4.8).
-- [Phase 3] `git log 1a0388846138e..2cee035644d18 -- cfg80211.c`: none
-  of the intervening commits touch the suspend function.
-- [Phase 4] `b4 dig -a`: single v1. `-m`: the thread holds only the
-  patch. `-w`: linux-wireless, LKML and Francesco Dolcini were on it.
-- [Phase 5] net/wireless/sysfs.c `wiphy_suspend`/`wiphy_resume` and
-  drivers/base/power/main.c lines 1126 and ~2042: on a suspend error,
-  `is_suspended` stays false and resume is skipped.
-- [Phase 6] `git describe`: v7.3.6. `git apply --check`: succeeds at
-  offset −4.
-- UNVERIFIED: how often the WoWLAN programming failure happens in the
-  field. That rests on the author's statement.
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Affected tree | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. The relevant reporting, zone layout, and write check are
+present. Initialization accepts the conflicting settings. |
+| 6.2 Backport difficulty | `git apply --check --verbose` succeeded with
+a line offset of −127 and no edit to the patch. I applied it to a
+temporary copy and built `scsi_debug.o` against this checkout. |
+| 6.3 Equivalent fix | Inspection of every local `sdebug_lowest_aligned`
+reference and a path-limited history search found no equivalent guard.
+The existing end-alignment check still ignores the offset. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **Peripheral.** `CONFIG_SCSI_DEBUG` enables a SCSI
+host and device simulator primarily used for testing. The change is
+confined to that driver. [Kconfig](/home/sasha/linux-
+cve/drivers/scsi/Kconfig:1228) |
+| 7.2 Activity | The last 20 local SCSI changes include several
+`scsi_debug` write-validation, write-pointer, and locking fixes. The
+offset mismatch is directly relevant to that recent work. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users testing zoned storage with `scsi_debug` and an
+explicitly configured nonzero `lowest_aligned`. The parameter defaults
+to zero. |
+| 8.2 Trigger | The configuration is selected at boot or module load.
+The module parameters are read-only after loading, and loading a module
+requires `CAP_SYS_MODULE`. Ordinary I/O can encounter the resulting
+geometry once the simulator exists. [Module
+parameters](/home/sasha/linux-cve/drivers/scsi/scsi_debug.c:7363) ·
+[Module-load permission](/home/sasha/linux-
+cve/kernel/module/main.c:3223) |
+| 8.3 Severity | **Medium.** The emulator can give the wrong pass/fail
+result for a sequential write, undermining tests of host behavior. A
+crash, security impact, or physical-media data loss was not established.
+|
+| 8.4 Trade-off | **Moderate benefit, low regression risk.** The
+backport makes the local alignment enforcement consistent with what the
+driver advertises. The cost is loss of an explicitly requested
+simulation configuration, including the host-aware case. The default
+configuration and ordinary non-zoned alignment testing remain available.
+|
+
+### Phase 9 — Stable decision
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** verified local mismatch, directly related
+enforcement already present, published load tests, zoned-maintainer
+review, clean application, and successful object build. **Against:**
+limited test-driver audience and a guard broader than the host-managed
+write rule. **Unresolved:** actual usage frequency and independent end-
+user impact. |
+| 9.2 Stable rules | **1. Correct and tested — PASS** · four published
+load cases and a local build. **2. Real bug — PASS** · advertised and
+enforced boundaries disagree. **3. Important issue — PASS** · incorrect
+I/O validation defeats the purpose of this test configuration and fits
+the local rules’ functional-correctness criterion. **4. Small and
+contained — PASS** · five lines, one initializer. **5. No new feature or
+API — PASS. 6. Applies locally — PASS** · exact upstream diff. [Local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:10) |
+| 9.3 Exception | None needed. This is a functional fix to an existing
+driver. |
+| 9.4 Decision basis | The decisive evidence is `7da15a0a9d92` and the
+code it added to this tree. Rejecting the unsupported geometry restores
+an assumption that v7.3.6 already uses to decide whether a write is
+valid. |
+
+### Verification
+
+- **Phase 1.** Located the commit by a path-limited subject search and
+  read its full message with `git show`. The subject, body, and trailers
+  match the supplied candidate.
+- **Phase 2.** Compared the supplied before/after blobs and the commit
+  diff. Both show one five-line insertion. Read the surrounding
+  initialization and evaluated the eight-LBA example against both
+  alignment origins.
+- **Phase 3.** Ran targeted `git blame`, `git show`, file and author
+  history searches, and `git merge-base --is-ancestor` checks against
+  `HEAD` and historical release tags. These distinguish the original
+  alignment field, the introduction of zoning, and the newer local write
+  check.
+- **Phase 4.** Ran `b4 dig`, `-a`, and `-w`. Initial time-limited
+  lookups and some direct archive requests timed out or returned HTTP
+  403/503. The completed revision and recipient lookups, downloaded lore
+  mboxes, and exact patch-ID comparisons verified the review history.
+  Read the author's test notes and searched both the general and stable
+  archives.
+- **Phase 5.** Semcode was unavailable. Used `git grep`, opcode tables,
+  function bodies, initcall definitions, and the SCSI disk-driver
+  sources to verify initialization, write dispatch, and host
+  interpretation of the geometry.
+- **Phase 6.** Checked `HEAD` and the Makefile version, confirmed the
+  target source matched `HEAD`, dry-ran the patch, and compiled the
+  patched temporary copy. The working-tree driver file remained clean.
+- **Phase 7.** Read `Kconfig`, `MAINTAINERS`, and the last 20 path-
+  limited SCSI commits to verify driver purpose, maintainer roles, and
+  subsystem activity.
+- **Phase 8.** Checked parameter defaults and permissions, zone-type
+  selection, write-end arithmetic, and the module-load capability check.
+  The local `.config` disables `SCSI_DEBUG` and `BLK_DEV_ZONED`. The
+  four runtime results are the author's tests; I did not load a patched
+  v7.3.6 kernel. The T10 download endpoints returned access forms, so
+  the standards wording was not independently verified.
+- **Phase 9.** Compared the verified behavior, patch size, tests, and
+  compatibility cost against the checked-out stable rules. The decision
+  rests on the demonstrated local geometry mismatch.
 
 **YES**
 
- drivers/net/wireless/marvell/mwifiex/cfg80211.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/scsi/scsi_debug.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/net/wireless/marvell/mwifiex/cfg80211.c b/drivers/net/wireless/marvell/mwifiex/cfg80211.c
-index 936939ea9c472..894a9b5bec459 100644
---- a/drivers/net/wireless/marvell/mwifiex/cfg80211.c
-+++ b/drivers/net/wireless/marvell/mwifiex/cfg80211.c
-@@ -3562,6 +3562,14 @@ static int mwifiex_cfg80211_suspend(struct wiphy *wiphy,
- 		mwifiex_dbg(adapter, ERROR, "Failed to set HS params\n");
+diff --git a/drivers/scsi/scsi_debug.c b/drivers/scsi/scsi_debug.c
+index 2b8d83e598cc8..9ddc194660b9b 100644
+--- a/drivers/scsi/scsi_debug.c
++++ b/drivers/scsi/scsi_debug.c
+@@ -8645,6 +8645,11 @@ static int __init scsi_debug_init(void)
+ 			sdebug_dev_size_mb = DEF_ZBC_DEV_SIZE_MB;
+ 	}
  
- done:
-+	if (ret) {
-+		for (i = 0; i < adapter->priv_num; i++) {
-+			priv = adapter->priv[i];
-+			if (priv->netdev)
-+				netif_device_attach(priv->netdev);
-+		}
++	if (sdeb_zbc_in_use && sdebug_lowest_aligned) {
++		pr_err("lowest_aligned is not supported by a zoned device\n");
++		return -EINVAL;
 +	}
 +
- 	sta_priv->scan_aborting = false;
- 	return ret;
- }
+ 	if (sdebug_dev_size_mb == DEF_DEV_SIZE_PRE_INIT)
+ 		sdebug_dev_size_mb = DEF_DEV_SIZE_MB;
+ 	if (sdebug_dev_size_mb < 1)
 -- 
 2.53.0
 
