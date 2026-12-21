@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874834;
-	b=Cpi05ii8ONIt+KhKYYHgTTfljOVLW4JY+1zghAbyxrbGatAr93fMKutj+Sn3iDGK6wx/
-	 0fwH4E455Uj4wtpNVxfWK0yF12yzYlZQCymcMALjWna2LEaVXeFKm3ZOazazz6fZ43zAy
-	 qd++czOLB/Oa1Nwxdlmmqn6TDS8/+4GHOzONGfcXll/M+M+SKFpgnt9GJ0Rxy/cS+G7TY
-	 qp+XPUoOtqsEbA7E83GHz/b1qwgoM4a7W7akG2As8a4Skcn6y+UVNiE5FIe6ZKGOzjtNp
-	 k73RxYJVHyelZNWmyTBf6fr5wNw8b7dfdiNL0cgOmjKkYRlF/ozflQlOs5H63Hxn7OQ==
+	t=1797874835;
+	b=i/y0fGtI2gzPEY5XZyZSFXjaBXBpidgVcEp62JMH5zN84ctn6gNbclMSDd5+kt5KV9Zg
+	 hgpw7Km1jEYs2AjChr7Rg/vvhf2u2+caYH/3odJ9u+lhqIFr93izallPQrAF4J5hZF04A
+	 GIGLy0AEeaBzy/LstwxqHKeGqUG+B2zzwZQQLz+XFto8i6essozLljdfoZyCipL5SO3uM
+	 9d2Q4XAhhjrJzCjTyCG4lEXQFla05wNMewiDRpu07eEP5CyP/r9HnAhJpmntAftLDZB8Q
+	 0iF8XjidyhowJpm2h/dU13LNvy3fPgvp2CaH5JeRZusztXCzmUitpMusd/fbYaDkAcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874834;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874835;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=J3wsTan3iUU+0nTq2iNsB/fiAetl0NVzVdENMld6fgk=;
-	b=4eqcjbB77X+CGx43Cx4686vRmkJyPRiUtBAydZsI4cD9cf2FIPBdyfDBECZEHwy15tgt
-	 /f9DUywj5f8uswAMUKejoAcsfKhzD2eZoZF27z+xSkIX5dGyo+uepvu4u8raIke8zE15A
-	 IM662LUAPN5Y82i2UqxbuaYEpCjK+97cK2qCdlapVLSwWGzwaD0XEj/F1HL8FEeeVMem2
-	 Mom324DvQf2ymf5lL+uk42NMQJuRr8r/+HlYXdRgthK4IwZoxnHmgFbDknVNsNGH6yFWj
-	 zASPgbLp/mG48SIk00PGR27qtYZSm7ObjlNsJ4y6nLy18kKY2z9wOaT3Ld+Vsejf0cQ==
+	bh=inxwmQblQZvjDT3HNIm6HAWj3duP8gBiKKiO+qdLivA=;
+	b=3e8HCYd3MgGzRY9JtdyuFVktaNiI1YW3bHRKhA+HMz42Dyb4qM5QUqS6TiD9Ce1F0BaM
+	 WJh0D+ghiTfFqcFRXy7V5IuBtk/mGe2ckscXhheRSAqsOBljZkLG+UDwrKEqf/2M454HJ
+	 /dtF6lSny7YBxkQha4ypM7PJKxphEwLjsYPqWwoJAOsWzj5nlVpGWxdya49KZ5f70GTXB
+	 sgRzRtGbjHvT+bhKKptnGzo5qewK/EMGqtMUSMoC0QI3KfL9ecV/KGvQ0VjYCmkFdc4ed
+	 KLJmzPp5vrjDQJMOagcvhshPSqYKS7Vp3ttokAUC+ASlOgCPIPqrsf0bECLzipB18Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rm0wSyOF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jHOjKUBy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C9886151E0A;
-	Mon, 21 Dec 2026 17:40:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94F316151E19;
+	Mon, 21 Dec 2026 17:40:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rm0wSyOF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA2181F000D9;
-	Mon, 21 Dec 2026 17:40:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jHOjKUBy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F6031F000DA;
+	Mon, 21 Dec 2026 17:40:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874833;
-	bh=J3wsTan3iUU+0nTq2iNsB/fiAetl0NVzVdENMld6fgk=;
+	s=k20260515; t=1797874835;
+	bh=inxwmQblQZvjDT3HNIm6HAWj3duP8gBiKKiO+qdLivA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Rm0wSyOFscJbbSwCyGn5kjGjyddzNTDf3AC60AasqPSybv5EoMKHWpiPKIzbI39lX
-	 ihy1EgV+stO9xEoekBP9dpmzvZYgOs9CH6RkQe/YAYHvRxsjhoxRjlJlkQzb4xQ2pf
-	 RCLh62NszM9A5IEii3RIY7jwVFpwHxGViUQmmG/j2BJ6kY8Q93huw8smROL/CPwtXR
-	 bTa9CVYePRrUYkoRXwmsLqzQ+U45dlI0SSpG8IjujG/HqAvnMmLQdbgMW3EECkT3yG
-	 OuRC0Pz7zJBV1AgSrhSvmueTnWhD0fnnorF/bLbDBWtTfUHZ4R86cobXqdD0I6MK5v
-	 fLD3P7NW78ZBg==
+	b=jHOjKUByehBkAw9TbA7HziajkAwRGfib8l4bBzA/ZWgLWfqlc5EVviZAr4hn2iJ8m
+	 ioOrj82hv7hyftGu5SDww2V3JDuJ4Itb20cV2n6I/Ted7YILKVeiRh7JY4861UOtov
+	 UKYAqhbDGMfdW4RGkldyAs5Ilv5vJVnzpKFcc2X2Ef5ULds279LaOfT/VYMstGCnsz
+	 L4UuRc/9IuRqejh/f95elpo79ULmjT9Dcl3oZ0TFHAJtMaEP8gyozmDy7eJY3/lT4+
+	 zAuHlIjoraADZk71StZLcRa06txnV7B4zCp36E4dFfL/r1qdHOkZAo+OfBjHvaz8PA
+	 WCxqw/i7mrJUQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Daeho Jeong <daehojeong@google.com>,
-	Chao Yu <chao@kernel.org>,
-	Jaegeuk Kim <jaegeuk@kernel.org>,
+Cc: Donggeun Yoo <donggeunyoo.kernel@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-f2fs-devel@lists.sourceforge.net,
+	andrew@lunn.ch,
+	hkallweit1@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] f2fs: fix livelock in syncing dirty inodes
-Date: Mon, 21 Dec 2026 12:03:22 -0500
-Message-ID: <20261221171316.1184659-887-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] net: phy: dp83867: restore LED configuration after a soft reset
+Date: Mon, 21 Dec 2026 12:03:23 -0500
+Message-ID: <20261221171316.1184659-888-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,351 +74,539 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Daeho Jeong <daehojeong@google.com>
+From: Donggeun Yoo <donggeunyoo.kernel@gmail.com>
 
-[ Upstream commit e398da0b9131583e0f52bca733eaefc3b3aeae95 ]
+[ Upstream commit 043777e948807b5f335f58a0b9f5ed04bba681cf ]
 
-During checkpoint, f2fs_sync_dirty_inodes() and f2fs_sync_inode_meta()
-iterate over dirty inodes in their respective lists. If igrab() fails on
-an inode (e.g. because it is in the freeing state), the loop continues
-without moving the current inode to the tail of the list. As a result,
-subsequent iterations pick the same inode repeatedly, preventing other
-ready dirty inodes in the list from making forward progress and leading
-to a livelock.
+The LED configuration lives in LEDCR1 (the per-LED function nibble) and
+LEDCR2 (per-LED driver enable/value and polarity). The driver programs it
+through the LED class callbacks -- dp83867_led_brightness_set(),
+dp83867_led_hw_control_set() and dp83867_led_polarity_set() -- either once
+from device tree at probe, or at runtime from sysfs and the netdev trigger.
 
-Fix this by moving the current inode to the tail of the list
-(list_move_tail(&fi->{dirty_list,gdirty_list}, head)) before attempting
-igrab() in both f2fs_sync_dirty_inodes() and f2fs_sync_inode_meta().
+dp83867_phy_reset(), the .soft_reset callback, issues a global software
+reset (CTRL SW_RESET), which the datasheet defines as resetting all
+registers, including the extended registers, to their defaults.
+phy_init_hw() runs .soft_reset before .config_init on every attach and
+resume -- phy_attach_direct(), mdio_bus_phy_resume() and MAC drivers -- so
+the LED configuration is wiped from the first attach onward and never
+restored. A device-tree polarity is lost, a manually driven LED goes dark,
+and an LED offloaded to the netdev trigger whose link stays down after a
+resume keeps the reset-default function until the next link event.
 
-Additionally, if igrab() fails, yield the CPU with cond_resched() to
-allow the evicting thread to finish eviction. Remove the redundant
-f2fs_submit_merged_write() call, since .writepages already submits cached
-bios via f2fs_submit_merged_write_cond().
+Shadow what the LED callbacks program, as a value and a written-bits mask
+per register, and replay it from config_init(), which runs right after the
+soft reset. Only bits the driver actually set are restored.
 
-v2:
-- Also apply list_move_tail() to f2fs_sync_dirty_inodes().
-- Remove redundant f2fs_submit_merged_write() calls from both functions,
-  keeping only cond_resched().
-- Update commit title and description.
+The callbacks run under phydev->lock, but config_init() must not take it:
+the cable-test abort path in phy_state_machine() already holds phydev->lock
+when it reaches phy_init_hw(), so config_init() taking it would deadlock.
+Serialize the shadow and its replay with a dedicated lock instead.
 
-Signed-off-by: Daeho Jeong <daehojeong@google.com>
-Reviewed-by: Chao Yu <chao@kernel.org>
-Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
+Signed-off-by: Donggeun Yoo <donggeunyoo.kernel@gmail.com>
+Link: https://patch.msgid.link/20260908235740.120112-1-donggeunyoo.kernel@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `e398da0b9131` to the checked-out **Linux v7.3.6** tree. Both
-F2FS checkpoint walks can repeatedly select an inode undergoing eviction
-while another dirty inode is ready to write. The patch lets that second
-inode make progress. All four hunks apply cleanly, the patched
-checkpoint object compiled, and a focused test of the patched loops
-passed. Mounted-filesystem behavior was not tested. [Upstream
-commit](https://git.kernel.org/jaegeuk/f2fs/c/e398da0b9131)
+**I recommend backporting `043777e94880` to the checked-out v7.3.6
+tree.** The DP83867 driver programs LED settings that its own reset
+subsequently erases. This can reverse a board’s requested LED polarity
+on first attach or discard a user-selected brightness or trigger mode on
+resume. The candidate applies cleanly, builds with `W=1`, and passes
+register-level tests. The two caveats are its size and the absence of a
+physical-device test.
 
 ### Phase 1 — Commit message
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `f2fs`, action `fix`. The stated intent is to
-prevent a livelock while syncing dirty inodes. |
-| 1.2 Tags | `Signed-off-by: Daeho Jeong <daehojeong@google.com>` ·
-`Reviewed-by: Chao Yu <chao@kernel.org>` · `Signed-off-by: Jaegeuk Kim
-<jaegeuk@kernel.org>`. These are all the trailers. |
-| 1.3 Body | The author identifies a failed `igrab()` on the first inode
-as the cause of repeated retries and starvation of later entries. The
-message gives no affected version, crash trace, reproducer, or incident
-count. |
-| 1.4 Hidden fix | The livelock fix is explicit. The separate claim that
-a forced DATA flush is redundant needed verification against this
-checkout’s writeback code. |
+| 1.1 | **Subsystem** `net: phy: dp83867`. **Action** `restore`. The
+stated intent is to preserve previously programmed LED configuration
+across a PHY soft reset. |
+| 1.2 | The commit has three trailers in order. `Signed-off-by: Donggeun
+Yoo <donggeunyoo.kernel@gmail.com>`, `Link: https://patch.msgid.link/202
+60908235740.120112-1-donggeunyoo.kernel@gmail.com`, and `Signed-off-by:
+Jakub Kicinski <kuba@kernel.org>`. It carries no `Fixes`, `Reported-by`,
+`Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailer. The
+posted revision contains additional provenance recorded in Phase 4. |
+| 1.3 | The author describes loss of the LEDCR1 function and LEDCR2
+polarity and manual-drive settings. A manually lit LED can go dark, and
+an offloaded LED can retain its reset-default function until the trigger
+programs it again. The message gives no affected release, crash trace,
+or hardware test result. |
+| 1.4 | This is an explicit correctness fix. The driver accepts an LED
+setting and then loses it during normal hardware initialization. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 2.1 Inventory | `fs/f2fs/checkpoint.c` only, **4 insertions and 5
-deletions**, across `f2fs_sync_dirty_inodes()` and
-`f2fs_sync_inode_meta()`. |
-| 2.2 Four hunks | **①** The data/directory walk moves `dirty_list` to
-the tail before `igrab()`. **②** Its failed-grab branch drops the
-unconditional DATA flush and retains its existing `cond_resched()`.
-**③** The metadata walk moves `gdirty_list` to the tail before
-`igrab()`. **④** Its failed-grab branch gains `cond_resched()`. Only one
-existing flush is deleted by the committed diff. |
-| 2.3 Mechanism | Both walks previously selected the same head until
-another operation moved or removed it. The data walk retries directly.
-The metadata walk has a finite `total--` budget, but can spend that
-entire budget on one inode. `block_operations()` starts another pass
-while dirty metadata remains. [Local checkpoint code](/home/sasha/linux-
-cve/fs/f2fs/checkpoint.c:1431) |
-| 2.4 Quality | Each move holds the lock used for insertion and removal.
-Moving an entry preserves its membership and dirty count. Rescheduling
-occurs after unlocking. The I/O change is supported locally: when
-`f2fs_write_cache_pages()` has submitted pages, it calls
-`f2fs_submit_merged_write_cond()` for the mapping’s inode. It also
-submits any cached in-place-update bio. [List helper](/home/sasha/linux-
-cve/include/linux/list.h:353) · [F2FS writeback](/home/sasha/linux-
-cve/fs/f2fs/data.c:3513) |
+| 2.1 | One file, `drivers/net/phy/dp83867.c`, **98 insertions and 13
+deletions**. Five existing functions change and two private helpers are
+added. |
+| 2.2 | The header and private-structure hunks add a mutex and a
+value/mask pair per register. The probe hunks initialize the mutex
+before LED registration. The new modify helper records each successful
+masked operation, and the restore helper replays LEDCR1 followed by
+LEDCR2 when their masks are nonzero. The `config_init` hunk calls
+restore and warns on failure while allowing PHY initialization to
+succeed. The brightness hunks record manual enable/value. The hardware-
+control hunk records the function and clears both manual enable and
+value. The polarity hunks record the selected polarity bit. |
+| 2.3 | **Device-state loss across reset.** The local reset writes bit
+15 of register `0x1f`. TI specifies that this restores register
+defaults. The local driver has no replay for either LED register. [Local
+reset implementation](/home/sasha/linux-
+cve/drivers/net/phy/dp83867.c:935) · [TI datasheet,
+§7.5.5.3](https://www.ti.com/lit/ds/symlink/dp83867ir.pdf#page=48) |
+| 2.4 | The masks preserve untouched LEDs and fields. A failed write
+does not enter the shadow. If the first write of a two-register
+operation succeeds and the second fails, the shadow reflects that
+partial result. Clearing the manual value when disabling manual drive is
+safe because the PHY uses that value only while drive-enable is set. A
+restore error can still leave an LED misconfigured, but it cannot fail
+network bring-up through this new path. [TI LEDCR2
+definition](https://www.ti.com/lit/ds/symlink/dp83867ir.pdf#page=75) |
 
 ### Phase 3 — Git history
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 3.1 Blame and origin | `127e670abfa7` introduced the directory head-
-and-retry loop in v3.8. `c227f912732f` generalized the walk in v4.5.
-`0f18b462b2e5` introduced the bounded metadata walk in v4.8. All three
-are ancestors of local `HEAD`. Blame also points to `939afa943c52` for
-the later `list_first_entry()` spelling. The original code already
-selected `head->next`. |
-| 3.2 `Fixes:` | No such trailer. The introductions above were verified
-from their source and diffs. |
-| 3.3 Related history | `50c63009f6ab` addressed repeated metadata
-**read I/O errors** in the same call path. `2a63531a612f` changed
-congestion waiting after a **successful** inode grab. Both leave the
-failed-grab list ordering in place. |
-| 3.4 Author | Daeho Jeong is a recurring F2FS contributor. Local
-history includes `d4f7d5aeb091` on inode truncation and `6d9c89d6dd18`
-on xattr recovery. The listed maintainers are Chao Yu and Jaegeuk Kim.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:9942) |
-| 3.5 Prerequisites | No missing prerequisite found. Both list members,
-their locks, the list helper, and conditional writeback exist locally.
-The candidate is a standalone patch. |
+| 3.1 | Line blame and release-tag ancestry place manual brightness
+(`938f65adc420`) and the return to global reset (`a129b41fe0a8`) in
+v6.4. Hardware LED offload (`1a4890878241`) first appeared in v6.7 and
+polarity control (`447b80a9330e`) in v6.9. All four commits are
+ancestors of local `HEAD`. |
+| 3.2 | The candidate has no `Fixes` trailer. The posted v2 identifies
+`938f65adc420`. Its diff confirms that it added a direct LEDCR2
+brightness write with no saved state. The intervening driver history
+adds offload and polarity control without adding reset recovery. |
+| 3.3 | The immediately preceding driver change, `36a45facedd5`, taught
+the polarity setter to accept explicit active-high mode. It is present
+locally and addresses a different failure. The reset fix was submitted
+as a single patch. |
+| 3.4 | Donggeun Yoo is a PHY contributor. The path-limited author
+history includes DP83867 and DP83TD510 polarity work. `MAINTAINERS`
+lists Andrew Lunn and Heiner Kallweit as PHY library maintainers and
+Russell King as reviewer. [PHY maintainers](/home/sasha/linux-
+cve/MAINTAINERS:9760) |
+| 3.5 | All three setters, the register masks, `phy_modify()`, and
+`devm_mutex_init()` exist locally. No prerequisite backport was
+identified. |
 
 ### Phase 4 — Mailing-list research
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 4.1 Submission and revisions | `b4 dig` matched v2 by exact patch ID.
-A broader author/function search found v1 under its earlier title. Chao
-Yu asked whether the directory/data loop needed the same rotation and
-whether `.writepages` already submitted the bio. Daeho Jeong addressed
-both points in v2. Chao then gave `Reviewed-by`. The retrieved threads
-contain no NAK or stable nomination. [v1 discussion](https://lore.kernel
-.org/r/20260904145923.1936598-1-daeho43@gmail.com/) · [v2 review](https:
-//lore.kernel.org/r/f5da23a3-7cd2-41dc-b28e-41118cf113e5@kernel.org/) |
-| 4.2 Recipients | `b4 dig -w` listed the author’s Gmail and Google
-addresses, `linux-kernel@vger.kernel.org`, `linux-f2fs-
-devel@lists.sourceforge.net`, and `kernel-team@android.com`. Maintainer
-participation is independently visible in Chao’s reply and Jaegeuk’s
-sign-off. [v2 submission](https://lore.kernel.org/r/20260909190636.31515
-80-1-daeho43@gmail.com/) |
-| 4.3 Bug report | No `Reported-by` or `Link` trailer. Neither retrieved
-thread supplied a separate incident report, runtime test result, or
-affected-user count. |
-| 4.4 Series | v1 was a single metadata-walk patch. v2 was a single
-replacement covering both walks. The patch ID and maintainer-tree
-notification identify v2 as the committed revision. No later revision
-surfaced in the searches. |
-| 4.5 Stable discussion | Searches by title and by both function names
-found no stable-specific discussion. The scoped archive queries returned
-HTTP 404, so archive coverage is unverified. |
+| 4.1 | `b4 dig` matched v2 by patch ID. Its revision search returned
+v2, whose changelog linked v1 under a different subject. Andrew Lunn
+asked how a polarity-only fix would preserve an LED manually switched on
+or off. The author expanded v2 to cover both registers, added locking,
+and made replay failure nonfatal. The retrieved threads contained no NAK
+or reviewer request for stable. [V1 review](https://lore.kernel.org/netd
+ev/252b331b-0ae8-4248-bcfb-5c63d8c2b7fa@lunn.ch/) · [V2 submission](http
+s://patch.msgid.link/20260908235740.120112-1-
+donggeunyoo.kernel@gmail.com) |
+| 4.2 | `b4 dig -w` confirmed that Lunn, Kallweit, King, Jakub Kicinski,
+other networking maintainers, Alexander Stein, `netdev`, and `linux-
+kernel` were recipients. Lunn’s substantive review is visible on v1.
+There is no formal review or test endorsement on v2. |
+| 4.3 | V1 attributes discovery to automated analysis. The author
+reported a `W=1` compile test on v2 and explicitly stated that they
+lacked affected hardware. The posted v2 also contains `Fixes:
+938f65adc420` and an `Assisted-by` trailer. No independent hardware
+report or affected-user count was established. [V1 submission](https://l
+ore.kernel.org/netdev/20260908114901.74637-1-
+donggeunyoo.kernel@gmail.com/) · [V2 submission](https://patch.msgid.lin
+k/20260908235740.120112-1-donggeunyoo.kernel@gmail.com) |
+| 4.4 | The author’s three-patch active-high series is separate. V2 is
+the latest matching reset-fix revision found, and its diff matches the
+candidate. |
+| 4.5 | Searches of the stable archive for both reset-fix subjects and
+for DP83867/LEDCR2/reset found no matching stable-specific discussion.
+Broader DP83867 control searches returned results. This finding is
+limited to those searches. |
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 5.1 Functions | The two modified functions are
-`f2fs_sync_dirty_inodes()` and `f2fs_sync_inode_meta()`. |
-| 5.2 Callers | `block_operations()` calls the former for `DIR_INODE`
-and the latter for `DIRTY_META`. `f2fs_balance_fs_bg()` also calls the
-former for `FILE_INODE` when `DATA_FLUSH` and `from_bg` are set. These
-are sleepable filesystem paths. [Checkpoint callers](/home/sasha/linux-
-cve/fs/f2fs/checkpoint.c:1543) · [Background caller](/home/sasha/linux-
-cve/fs/f2fs/segment.c:540) |
-| 5.3 Callees | Local `igrab()` can return `NULL` for `I_FREEING` or
-`I_WILL_FREE`. After a successful grab, the data walk calls
-`filemap_fdatawrite()`. The metadata walk calls `sync_inode_metadata()`
-and, if `FI_DIRTY_INODE` persists, `f2fs_update_inode_page()`. Both
-release the reference with `iput()`. [VFS `igrab()`](/home/sasha/linux-
-cve/fs/inode.c:1595) · [F2FS walks](/home/sasha/linux-
-cve/fs/f2fs/checkpoint.c:1398) |
-| 5.4 Reachability | `syncfs(fd)` reaches `sync_filesystem()`, the F2FS
-`.sync_fs` callback, and `f2fs_issue_checkpoint()`. A dirty, checkpoint-
-enabled filesystem can reach `f2fs_write_checkpoint()` and both walks. A
-merged checkpoint request can wait for worker completion.
-[Syscall](/home/sasha/linux-cve/fs/sync.c:148) · [F2FS
-callback](/home/sasha/linux-cve/fs/f2fs/super.c:2123) · [Checkpoint
-request](/home/sasha/linux-cve/fs/f2fs/checkpoint.c:2185) |
-| 5.5 Sibling pattern | F2FS already selects an inode, rotates its list
-entry under the list lock, then calls `igrab()` in both its donation-
-list reader and shrinker. [Donation-list reader](/home/sasha/linux-
-cve/fs/f2fs/sysfs.c:1943) · [Shrinker](/home/sasha/linux-
-cve/fs/f2fs/shrinker.c:178) |
+| 5.1 | Modified functions are `dp83867_probe()`,
+`dp83867_config_init()`, `dp83867_led_brightness_set()`,
+`dp83867_led_hw_control_set()`, and `dp83867_led_polarity_set()`. New
+functions are `__dp83867_led_modify()` and `dp83867_led_restore()`. |
+| 5.2 | `phy_probe()` invokes driver probe, then `of_phy_leds()` reaches
+the polarity setter. LED-class brightness work and the netdev trigger
+reach their respective setters through phylib wrappers. Those two
+runtime wrappers take `phydev->lock`. The DT polarity setter is called
+directly during probe. `phy_init_hw()` invokes driver configuration.
+[Probe and DT registration](/home/sasha/linux-
+cve/drivers/net/phy/phy_device.c:3685) · [Runtime LED
+wrappers](/home/sasha/linux-cve/drivers/net/phy/phy_device.c:3231) |
+| 5.3 | The three setters call the new modify helper under `led_lock`.
+Configuration calls the restore helper, which takes the same lock. Both
+helpers use `phy_modify()`, which acquires the MDIO bus lock and returns
+zero on success, including when the requested bits already match. [MDIO
+implementation](/home/sasha/linux-cve/drivers/net/phy/phy-core.c:584) |
+| 5.4 | On attach, `phy_attach_direct()` calls `phy_init_hw()`, which
+runs the soft reset, PHY fixups, and then `config_init`. MDIO resume
+also calls it when the bus suspended the PHY. MAC-managed PM can bypass
+that path, and FEC has its own resume call. The generic cable-test abort
+path can reach initialization while holding `phydev->lock`, although
+this DP83867 driver supplies no cable-test callbacks. The private mutex
+therefore respects phylib’s calling convention.
+[Initialization](/home/sasha/linux-
+cve/drivers/net/phy/phy_device.c:1341) · [MDIO
+resume](/home/sasha/linux-cve/drivers/net/phy/phy_device.c:378) · [FEC
+resume](/home/sasha/linux-
+cve/drivers/net/ethernet/freescale/fec_main.c:5622) · [State-machine
+locking](/home/sasha/linux-cve/drivers/net/phy/phy.c:1644) |
+| 5.5 | The local Aquantia driver independently caches polarity and
+restores it in `aqr_gen1_config_init()`. The netdev trigger reapplies
+its offload mode on qualifying events. The DP83867 reset path itself
+generates no LED replay. [Aquantia restore](/home/sasha/linux-
+cve/drivers/net/phy/aquantia/aquantia_main.c:816) · [Netdev
+trigger](/home/sasha/linux-cve/drivers/leds/trigger/ledtrig-netdev.c:82)
+|
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to the checkout
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 6.1 Local tree | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The Makefile agrees. Both affected selections remain in
-the checkout. [Data/directory selection](/home/sasha/linux-
-cve/fs/f2fs/checkpoint.c:1398) · [Metadata selection](/home/sasha/linux-
-cve/fs/f2fs/checkpoint.c:1447) |
-| 6.2 Application | `git apply --check --verbose` accepted all four
-hunks with a six-line offset. The unmodified upstream diff also applied
-to a scratch copy of the local source. No backport edits were needed. |
-| 6.3 Equivalent fix | Inspection of both local function bodies and
-path-limited history found no equivalent rotation. The earlier I/O-error
-and scheduling fixes address different conditions. |
+| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138`.
+The global reset and all three direct LED setters are present. |
+| 6.2 | The local driver and the candidate’s parent have the identical
+blob `61a941aa02d9447540b40aacd1a9ffe684a6f664`. `git apply --check`
+passed. The patched driver object compiled against the prepared local
+tree with `W=1`. No source adjustment is needed. |
+| 6.3 | Driver history and source inspection found no equivalent fix.
+The active-high change accepts the requested polarity but still loses it
+on reset. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 7.1 Criticality | **IMPORTANT**, filesystem-specific. The affected
-code drains dirty F2FS inodes during checkpoint processing. |
-| 7.2 Activity | The latest 20 local `fs/f2fs/` commits include fixes
-for quota freeze, inode-record ordering, and checkpoint metadata. The
-affected traversal itself predates those changes. |
+| 7.1 | **PERIPHERAL** in the requested classification. The change is
+confined to the Texas Instruments DP83867 Ethernet PHY driver. Its user-
+visible function is port indication. |
+| 7.2 | The last 20 local `drivers/net/phy` commits show active
+maintenance, including Realtek resume-state restoration and Marvell
+register-state preservation. The DP83867 LED writes predate that recent
+work. |
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 8.1 Population | Writable F2FS mounts running with `CONFIG_F2FS_FS`.
-Directory and metadata checkpointing are affected independently of the
-optional `data_flush` file path. The checkout’s saved `.config` disables
-F2FS, but the stable source supports it. |
-| 8.2 Conditions | Checkpoint processing overlaps eviction while an
-unavailable inode is still linked ahead of ready work. VFS sets
-`I_FREEING` before calling filesystem eviction, and F2FS removes dirty-
-list entries during cleanup. An unprivileged process with a valid
-filesystem descriptor can request `syncfs()`. The frequency of the
-overlap and an ability to force it from userspace are unverified. [VFS
-eviction](/home/sasha/linux-cve/fs/inode.c:2009) · [F2FS eviction
-cleanup](/home/sasha/linux-cve/fs/f2fs/inode.c:927) |
-| 8.3 Severity | **HIGH for filesystem availability.** Later dirty
-inodes can be starved and a caller waiting for the checkpoint can stall.
-The evidence establishes a progress failure. Its duration on a mounted
-filesystem is unmeasured. |
-| 8.4 Benefit and risk | **High benefit, low regression risk.** Ready
-inodes get a turn even while eviction is pending. The main risk is the
-change in DATA bio submission timing. Local writeback code and the
-maintainer’s review support removing the forced flush. If every
-remaining inode is unavailable, completion still depends on eviction. |
+| 8.1 | The affected population is systems using a DP83867 with LEDs
+configured through phylib. The local IOT2050 device tree provides a
+concrete example of LAN and speed LEDs on this PHY. It establishes that
+boards expose these controls, without establishing a field failure on
+that board. [IOT2050 PHY LEDs](/home/sasha/linux-
+cve/arch/arm64/boot/dts/ti/k3-am65-iot2050-common.dtsi:572) |
+| 8.2 | An LED field must have been programmed to a value that differs
+from its reset default, followed by PHY reinitialization. First attach
+suffices for DT polarity. Runtime settings can be lost on a later
+qualifying resume. No race is required. The brightness sysfs attribute
+is owner-writable by default. No unprivileged reset trigger was
+established or is needed for the finding. |
+| 8.3 | **MEDIUM functional severity.** A physical status indicator can
+show the wrong state until reprogrammed. The verified failure concerns
+LED behavior. No crash, packet loss, data corruption, or security impact
+was established. |
+| 8.4 | **Moderate benefit, low technical regression risk.** The fix
+preserves existing board and user settings. With empty masks it performs
+no LED-register I/O. The added lock covers LED operations and replay,
+outside the packet data path. The main residual risks are partial
+restoration after an MDIO error and the lack of a hardware test. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Synthesis and stable rules
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 9.1 Evidence | **For:** both faulty walks are present, userspace can
-wait on the checkpoint, a maintainer reviewed the exact change, the
-patch applies cleanly, and the patched loops passed a focused test.
-**Against:** the patch changes I/O submission timing as well as
-traversal. **Unverified:** mounted-filesystem behavior, production
-frequency, and affected-user count. |
-| 9.2 Stable rules | See the six checks below. |
-| 9.3 Exceptions | None applies. This qualifies as a filesystem progress
-fix under the ordinary stable rules. |
-| 9.4 Decision | Backport the upstream change unchanged to this
-checkout. |
+| 9.1 | **For:** documented reset behavior, reachable loss of existing
+settings, exact source match, bounded writes, review-driven coverage,
+successful build and register tests. **Against:** 111 changed lines, a
+new mutex, and impact confined to indicators. **Unresolved:** physical
+behavior on an affected board, field incidence, and runtime lockdep
+coverage. |
+| 9.2 | The six requested checks are recorded below. |
+| 9.3 | The relevant category is a **hardware-specific reset
+workaround** for functionality already supported by the driver. The
+chip’s reset behavior is documented. The defect is the driver’s failure
+to restore its settings. |
+| 9.4 | Backport the candidate to v7.3.6. I would accept a size
+exception here because all changes serve one verified driver defect, the
+source matches exactly, and register-level tests exercise the cases that
+required the larger revision. |
 
-| Stable criterion | Result and evidence |
-|---|---|
-| 1. Obviously correct and tested | **PASS** — lock-protected rotation
-is directly verifiable. A focused test executed both patched function
-bodies with simulated inode availability and I/O. The patched object
-also compiled. |
-| 2. Real user-affecting bug | **PASS** — the existing walks can skip
-ready work repeatedly while a synchronous checkpoint caller waits. |
-| 3. Important issue | **PASS** — a checkpoint can stall on a writable
-filesystem. |
-| 4. Small and contained | **PASS** — one file, two functions, `+4/−5`.
-|
-| 5. No new features or APIs | **PASS** — the diff changes internal
-queue handling and writeback behavior only. |
-| 6. Applies to this tree | **PASS** — all four hunks applied without
-edits. |
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct and tested | **PASS** | Datasheet and call-chain
+checks, author and local `W=1` builds, and local mock-MDIO execution.
+Physical-device testing remains unverified. |
+| 2. Fixes a real user-visible bug | **PASS** | Normal PHY
+initialization erases settings accepted through existing interfaces. |
+| 3. Important issue | **PASS** | A board’s physical LAN or speed
+indication can persistently misrepresent its configured function.
+Severity is medium. |
+| 4. Small and contained | **FAIL** | Scope is one driver, but 98
+additions and 13 deletions exceed the checkout’s 100-line limit even
+before context. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9) |
+| 5. No new feature or API | **PASS** | The change preserves the
+behavior of existing LED controls through reset. |
+| 6. Applies to the local tree | **PASS** | Identical parent blob,
+successful application check, and successful object build. |
 
 ### Verification
 
-- **Phase 1:** Located the exact candidate by subject and path in
-  `origin/master`. Read its full message, author, and trailers with `git
-  show`.
-- **Phase 2:** Checked the four diff hunks, `--numstat`, and `--check`.
-  Read local list insertion/removal, `list_move_tail()`, the
-  `.writepages` dispatch, conditional merged-bio submission, and cached
-  in-place-write submission.
-- **Phase 3:** Ran narrow `git blame`, inspected the original directory
-  and metadata implementations, resolved their release ancestry, and
-  checked all three introducing commits against `HEAD` with `git merge-
-  base --is-ancestor`. Read the related fixes, path-limited file
-  history, author history, and F2FS maintainer entry.
-- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Direct web access
-  to lore failed, and the first revision lookup encountered HTTP 503. A
-  broader archive search recovered v1 under its original title.
-  Downloaded and read both three-message threads. The stable archive
-  searches yielded no verifiable discussion.
-- **Phase 5:** Used local symbol searches and source reads to trace
-  callers, callees, `syncfs()`, direct and worker checkpointing,
-  eviction, and the two sibling rotation patterns.
-- **Phase 6:** Verified the tag, SHA, Makefile version, local source,
-  patch applicability, and absence of changes to the checkout’s
-  `checkpoint.c`. The scratch object build initially failed on missing
-  compiler settings. With the checkout’s generated configuration and x86
-  compiler flags supplied explicitly, it produced an x86-64
-  `checkpoint.o`.
-- **Phase 7:** Read F2FS Kconfig/Kbuild and the most recent 20 subsystem
-  commits.
-- **Phase 8:** Ran the patched directory, file, and metadata walks in an
-  isolated harness. With the first grab deferred, each walk visited both
-  ready inodes before retrying the first. The metadata walk carried the
-  deferred inode into its next pass. Empty-list and checkpoint-error
-  checks also passed.
-- **Phase 9:** Compared the results with the local stable rules. The
-  harness used mocked VFS and I/O operations. No mounted-F2FS
-  concurrency test, production incident count, or independent runtime
-  test report was verified. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+- **Phase 1.** Checked repository identity, Makefile version, and the
+  commit’s full message and trailers with Git. The initial sandbox
+  startup failed for lack of `/tmp` space. The read-only checks
+  succeeded on retry. The matching project directory had no memory
+  index.
+- **Phase 2.** Inspected the full diff, `--numstat`, hunk boundaries,
+  register masks, successful-write ordering, and failure returns.
+  Checked the reset and drive-value semantics against TI’s register
+  definitions.
+- **Phase 3.** Ran line-limited `git blame`, inspected the introducing
+  diffs, and checked ancestry against release boundaries and local
+  `HEAD`. Searched driver and author history with path limits. Checked
+  the local mutex and PHY interfaces and `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then retrieved the
+  linked v1 thread. Direct archive HTML access failed, and `b4` requires
+  its revision and recipient options in separate invocations. The
+  separate calls and mailbox reads succeeded. Queried the stable archive
+  by subject and terms and checked broader control queries.
+- **Phase 5.** Semcode was unavailable. Traced the actual callback
+  registrations, call sites, locks, PM guards, LED workqueue, netdev
+  notifier, cable-test capability checks, and Aquantia replay in local
+  source. The PHY LED wrappers are in `phy_device.c`.
+- **Phase 6.** Compared Git blob IDs, ran `git apply --check` and `git
+  diff --check`, inspected local driver history, and built the patched
+  `dp83867.o` with `W=1` using a temporary source copy. The tracked
+  driver remained unchanged.
+- **Phase 7.** Checked the PHY Kconfig and maintainer entries and
+  inspected the last 20 subsystem commits.
+- **Phase 8.** Checked board DT nodes, LED registration guards, and
+  brightness permissions. Ran the candidate’s actual setters and replay
+  helpers against mock MDIO registers for all four LED indices. Empty
+  masks, both polarities, manual on/off, trigger handoff, untouched
+  fields, failed writes, partial two-register updates, and restore
+  errors passed.
+- **Phase 9.** Compared the measured diff and test results with the
+  local stable rules. **Unverified:** physical LEDs across
+  suspend/resume, runtime concurrency under lockdep, and the number of
+  affected users. The recommendation rests on the verified reset
+  semantics, local call paths, and register tests.
 
 **YES**
 
- fs/f2fs/checkpoint.c | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ drivers/net/phy/dp83867.c | 111 +++++++++++++++++++++++++++++++++-----
+ 1 file changed, 98 insertions(+), 13 deletions(-)
 
-diff --git a/fs/f2fs/checkpoint.c b/fs/f2fs/checkpoint.c
-index 0692b198d0b08..8e4dd6fc0fce6 100644
---- a/fs/f2fs/checkpoint.c
-+++ b/fs/f2fs/checkpoint.c
-@@ -1396,6 +1396,7 @@ int f2fs_sync_dirty_inodes(struct f2fs_sb_info *sbi, enum inode_type type,
- 		return 0;
+diff --git a/drivers/net/phy/dp83867.c b/drivers/net/phy/dp83867.c
+index 61a941aa02d94..a3cd5cb11ea0a 100644
+--- a/drivers/net/phy/dp83867.c
++++ b/drivers/net/phy/dp83867.c
+@@ -8,6 +8,7 @@
+ #include <linux/kernel.h>
+ #include <linux/mii.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/of.h>
+ #include <linux/phy.h>
+ #include <linux/delay.h>
+@@ -196,6 +197,16 @@ struct dp83867_private {
+ 	bool set_clk_output;
+ 	u32 clk_output_sel;
+ 	bool sgmii_ref_clk_en;
++
++	/* Shadow of the LED registers, replayed after a soft reset. led_lock
++	 * serializes the shadow and its replay against the LED callbacks,
++	 * because dp83867_config_init() does the replay off phydev->lock.
++	 */
++	struct mutex led_lock;
++	u16 ledcr1;
++	u16 ledcr1_mask;
++	u16 ledcr2;
++	u16 ledcr2_mask;
+ };
+ 
+ static int dp83867_ack_interrupt(struct phy_device *phydev)
+@@ -722,6 +733,7 @@ static int dp83867_resume(struct phy_device *phydev)
+ static int dp83867_probe(struct phy_device *phydev)
+ {
+ 	struct dp83867_private *dp83867;
++	int ret;
+ 
+ 	dp83867 = devm_kzalloc(&phydev->mdio.dev, sizeof(*dp83867),
+ 			       GFP_KERNEL);
+@@ -730,9 +742,60 @@ static int dp83867_probe(struct phy_device *phydev)
+ 
+ 	phydev->priv = dp83867;
+ 
++	ret = devm_mutex_init(&phydev->mdio.dev, &dp83867->led_lock);
++	if (ret)
++		return ret;
++
+ 	return dp83867_of_init(phydev);
+ }
+ 
++/* Update an LED register and mirror the change into the shadow, so that
++ * dp83867_config_init() can replay it after a soft reset. Caller must hold
++ * dp83867->led_lock.
++ */
++static int __dp83867_led_modify(struct phy_device *phydev, u32 reg,
++				u16 mask, u16 val)
++{
++	struct dp83867_private *dp83867 = phydev->priv;
++	int ret;
++
++	ret = phy_modify(phydev, reg, mask, val);
++	if (ret)
++		return ret;
++
++	if (reg == DP83867_LEDCR1) {
++		dp83867->ledcr1 = (dp83867->ledcr1 & ~mask) | (val & mask);
++		dp83867->ledcr1_mask |= mask;
++	} else if (reg == DP83867_LEDCR2) {
++		dp83867->ledcr2 = (dp83867->ledcr2 & ~mask) | (val & mask);
++		dp83867->ledcr2_mask |= mask;
++	} else {
++		WARN_ON_ONCE(1);
++	}
++
++	return 0;
++}
++
++/* Restore the LED registers the driver has programmed, cleared by the soft
++ * reset in dp83867_phy_reset().
++ */
++static int dp83867_led_restore(struct phy_device *phydev)
++{
++	struct dp83867_private *dp83867 = phydev->priv;
++	int ret = 0;
++
++	mutex_lock(&dp83867->led_lock);
++	if (dp83867->ledcr1_mask)
++		ret = phy_modify(phydev, DP83867_LEDCR1,
++				 dp83867->ledcr1_mask, dp83867->ledcr1);
++	if (!ret && dp83867->ledcr2_mask)
++		ret = phy_modify(phydev, DP83867_LEDCR2,
++				 dp83867->ledcr2_mask, dp83867->ledcr2);
++	mutex_unlock(&dp83867->led_lock);
++
++	return ret;
++}
++
+ static int dp83867_config_init(struct phy_device *phydev)
+ {
+ 	struct dp83867_private *dp83867 = phydev->priv;
+@@ -896,6 +959,10 @@ static int dp83867_config_init(struct phy_device *phydev)
+ 			       mask, val);
  	}
- 	fi = list_first_entry(head, struct f2fs_inode_info, dirty_list);
-+	list_move_tail(&fi->dirty_list, head);
- 	inode = igrab(&fi->vfs_inode);
- 	spin_unlock(&sbi->inode_lock[type]);
- 	if (inode) {
-@@ -1418,11 +1419,6 @@ int f2fs_sync_dirty_inodes(struct f2fs_sb_info *sbi, enum inode_type type,
- 		else
- 			ino = cur_ino;
- 	} else {
--		/*
--		 * We should submit bio, since it exists several
--		 * writebacking dentry pages in the freeing inode.
--		 */
--		f2fs_submit_merged_write(sbi, DATA);
- 		cond_resched();
- 	}
- 	goto retry;
-@@ -1446,6 +1442,7 @@ static int f2fs_sync_inode_meta(struct f2fs_sb_info *sbi)
- 		}
- 		fi = list_first_entry(head, struct f2fs_inode_info,
- 							gdirty_list);
-+		list_move_tail(&fi->gdirty_list, head);
- 		inode = igrab(&fi->vfs_inode);
- 		spin_unlock(&sbi->inode_lock[DIRTY_META]);
- 		if (inode) {
-@@ -1455,6 +1452,8 @@ static int f2fs_sync_inode_meta(struct f2fs_sb_info *sbi)
- 			if (is_inode_flag_set(inode, FI_DIRTY_INODE))
- 				f2fs_update_inode_page(inode);
- 			iput(inode);
-+		} else {
-+			cond_resched();
- 		}
- 	}
+ 
++	ret = dp83867_led_restore(phydev);
++	if (ret)
++		phydev_warn(phydev, "failed to restore LED config: %d\n", ret);
++
  	return 0;
+ }
+ 
+@@ -1004,7 +1071,9 @@ static int
+ dp83867_led_brightness_set(struct phy_device *phydev,
+ 			   u8 index, enum led_brightness brightness)
+ {
+-	u32 val;
++	struct dp83867_private *dp83867 = phydev->priv;
++	u16 val;
++	int ret;
+ 
+ 	if (index >= DP83867_LED_COUNT)
+ 		return -EINVAL;
+@@ -1015,10 +1084,13 @@ dp83867_led_brightness_set(struct phy_device *phydev,
+ 	if (brightness)
+ 		val |= DP83867_LED_DRV_VAL(index);
+ 
+-	return phy_modify(phydev, DP83867_LEDCR2,
+-			  DP83867_LED_DRV_VAL(index) |
+-			  DP83867_LED_DRV_EN(index),
+-			  val);
++	mutex_lock(&dp83867->led_lock);
++	ret = __dp83867_led_modify(phydev, DP83867_LEDCR2,
++				   DP83867_LED_DRV_VAL(index) |
++				   DP83867_LED_DRV_EN(index), val);
++	mutex_unlock(&dp83867->led_lock);
++
++	return ret;
+ }
+ 
+ static int dp83867_led_mode(u8 index, unsigned long rules)
+@@ -1069,18 +1141,24 @@ static int dp83867_led_hw_is_supported(struct phy_device *phydev, u8 index,
+ static int dp83867_led_hw_control_set(struct phy_device *phydev, u8 index,
+ 				      unsigned long rules)
+ {
++	struct dp83867_private *dp83867 = phydev->priv;
+ 	int mode, ret;
+ 
+ 	mode = dp83867_led_mode(index, rules);
+ 	if (mode < 0)
+ 		return mode;
+ 
+-	ret = phy_modify(phydev, DP83867_LEDCR1, DP83867_LED_FN_MASK(index),
+-			 DP83867_LED_FN(index, mode));
+-	if (ret)
+-		return ret;
+-
+-	return phy_modify(phydev, DP83867_LEDCR2, DP83867_LED_DRV_EN(index), 0);
++	mutex_lock(&dp83867->led_lock);
++	ret = __dp83867_led_modify(phydev, DP83867_LEDCR1,
++				   DP83867_LED_FN_MASK(index),
++				   DP83867_LED_FN(index, mode));
++	if (!ret)
++		ret = __dp83867_led_modify(phydev, DP83867_LEDCR2,
++					   DP83867_LED_DRV_EN(index) |
++					   DP83867_LED_DRV_VAL(index), 0);
++	mutex_unlock(&dp83867->led_lock);
++
++	return ret;
+ }
+ 
+ static int dp83867_led_hw_control_get(struct phy_device *phydev, u8 index,
+@@ -1141,9 +1219,11 @@ static int dp83867_led_hw_control_get(struct phy_device *phydev, u8 index,
+ static int dp83867_led_polarity_set(struct phy_device *phydev, int index,
+ 				    unsigned long modes)
+ {
++	struct dp83867_private *dp83867 = phydev->priv;
+ 	/* Default active high */
+ 	u16 polarity = DP83867_LED_POLARITY(index);
+ 	u32 mode;
++	int ret;
+ 
+ 	for_each_set_bit(mode, &modes, __PHY_LED_MODES_NUM) {
+ 		switch (mode) {
+@@ -1157,8 +1237,13 @@ static int dp83867_led_polarity_set(struct phy_device *phydev, int index,
+ 			return -EINVAL;
+ 		}
+ 	}
+-	return phy_modify(phydev, DP83867_LEDCR2,
+-			  DP83867_LED_POLARITY(index), polarity);
++
++	mutex_lock(&dp83867->led_lock);
++	ret = __dp83867_led_modify(phydev, DP83867_LEDCR2,
++				   DP83867_LED_POLARITY(index), polarity);
++	mutex_unlock(&dp83867->led_lock);
++
++	return ret;
+ }
+ 
+ static unsigned int dp83867_inband_caps(struct phy_device *phydev,
 -- 
 2.53.0
 
