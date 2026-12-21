@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874191;
-	b=xpf5WzrG/33woL1RilzxkfARYk6x0TCHetMYonuVGXyDWF1mE2ls9zYcdcENI8zTMTjc
-	 t4hu2cgWYbml4ROZMf1z5XhtRfyPqeA6eOfFqJPKkdc0c34YHQa7N97Nw/7my0KPvmPwZ
-	 lqLlwcIWTUAz5t0/ujwRV0NAP+5Zbg/6SUubXu/tbvpz0Fx+X94NZhTAQgojJZBNsbxv6
-	 1sNRjHYlnYDuqmjRpF4ZrxogBzBNEW449aC0BdGfMuNv5T2F8+QM5g30xiUtoYg4AtBNP
-	 h2s+Ijs5a60Nqnipw84BNB6p9qPuCYu8gYjDIlkOLoPS+1O6LEvcaRYfT1p5V4zOKFg==
+	t=1797874192;
+	b=Pe7xtJRAjl0RoL1dq9aVGt1iM7I7WES12PK2gaceJWF1/AnwviLVV8bKlefOSLoW2JU+
+	 A9EwoOu+xcNjyH3JWi9EaO/xrP5uafnydPzboaQYUmhtqJ1YeTclE0dm8WIX8XnCsGlJr
+	 8wf+EswSy02HyBJzq7wv6+cOO1mOGzIFYV1K4M/ck7k0x883UDPwhwzyx2chmydG5O2OD
+	 QK6GJEcLlEiO1rc9HQ9KneJbIqyqH7JK9A9JBYc++mmeNEsjHnkaAS4rrbzDzdUkzwnJn
+	 Wg4msmQu5xtcbGJK3t8W0lH5zk+G1fFdD/lc/BHb7Xkrgrb3uZmvy5HzB03+x1m/sdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874191;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874192;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=xRdKJcCKe04KWwsZjoSDhFb3HvS6st6ax1RcCouPMt0=;
-	b=JBawhc2Sc1cAF16/W1p3hq4XhjA3xIvsMZCMIHhc22flQ1v4SjtHVe2Hc8gOUkR8Jcn5
-	 sZptMWDE+Ez8K03fAiPlb7pTggndpo73tE3LwPSWUBZnKVXrc+v1IcnbB7KPTc/2Vxj9Y
-	 v2eGDRCZuoc5g8Auc5ceVXo/je8Rp3HPR9IeWIO7mj58PrUoAtCUTgs+puqsjiE6ub7wr
-	 KDh8FPFn0YtjrnFHLQogucy2c/+KBQ1l4LgOvxCcpLomL9B1yw/99s3pd0eKggfnwfId6
-	 fU8T+8PsPEtoI/WRhHy6h0Egw+5PM5CyXbil7bofFjm74homHLai6BpJ3qKcLbMY2Fw==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=ONBC5+ZcvOqKnCLbIpEeHwz5aVNRcvCbTuv48u6G8IQ=;
+	b=NbQbjfw4Kc8uh/aH3NRfFiOEHQfBWbcCmeUcOjvCdfhmZi4mDhreiPlEu7nh/y9fboUg
+	 Zy6HgRLqkXM47BlaE8t12XnGCy2djGYqqib5aQndnhk+GkAfIKfAsUhb80WcLS9RzJ7Nl
+	 lDchpa21+R9pGTNxECqhuORp2JWS1pBGq8ceQWS0q8Qz31piGiIcfot9HE/Pvt3qibtUi
+	 TOOhZxSHsad3y0cpg24vksuMnC/vbD13qo5sfoLMcdEwT8LPkAyfIZWHj1yWfSYBXAQ4f
+	 6etbkfrWbYTx71/dSAQlzAZUoGEbdkPXisb2+QVtmaUqgpmeRttFkLtYNIXYonrEeHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O/fjVFna";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=huZ0Ft5A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9748606DA78;
-	Mon, 21 Dec 2026 17:29:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81C34607919D;
+	Mon, 21 Dec 2026 17:29:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O/fjVFna
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB24E1F000DA;
-	Mon, 21 Dec 2026 17:29:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=huZ0Ft5A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BD611F000DC;
+	Mon, 21 Dec 2026 17:29:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874190;
-	bh=xRdKJcCKe04KWwsZjoSDhFb3HvS6st6ax1RcCouPMt0=;
+	s=k20260515; t=1797874192;
+	bh=ONBC5+ZcvOqKnCLbIpEeHwz5aVNRcvCbTuv48u6G8IQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=O/fjVFnaUT/SFlO/QDihNYWkQjXYpLqNzbJ3aYImPobv5+eM3n01h0OYogFO9T8xF
-	 ZPOGi49OthPLCF94GH9EbWlrJ3hdf+igi2E0MIC8d79vJI/zoidENgaVmynYmjowZY
-	 vSnk7NBim8A8JHCuhJmM8wJonnGBzRm0ElzYrAfp7d2S9KPqf49nuhvh8ir9/rkZip
-	 H+ZvhmP1LQPXLqjP5/gQN/QAob1wP6xPHDUfrSMvlgV7oyzUQ9E5E0bhmoLV5N5DIF
-	 22+w8mt4wWVpqlUNWRWwXKR3n6jn+4U4Wi+5SKzsBybeN4JaC9QzfyIBehv4YODV05
-	 ZkulzggEMgEsA==
+	b=huZ0Ft5ALREjttIYT4atTqCQXEztfkdjGGqLm/90XrzdMTmDhN9Cubk8IfhlHJaL+
+	 ELozuvvTVSLVnPuoAkdi9F34yUa6xFi+IFcPBlv8Vsfs/w571VE08X72uSRP3pn3Kc
+	 7DTLPOp1r3eo9Rm5WnAtrnHNbNEV03hBCnbBy/MGt4V2Akj7Trsin22r1kHKV6JRdw
+	 abTc/M4ZXdNUb3uIvc+8QJCFtTx42CPF75lxV+osi0G7Gjznky73dEj/WunVNKsZQe
+	 VUKJnXNRBuoU3vpb2cUHG+L/LRGckaCQfzFp7K2xNluYWNPT1vWQtWaVLGt9xI3IQB
+	 Mu7UcbhXmehwg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alexey Subbota <subbota-job@yandex.ru>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+Cc: Christian Brauner <brauner@kernel.org>,
+	kernel test robot <yi1.lai@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	hdegoede@redhat.com,
-	markgross@kernel.org,
-	platform-driver-x86@vger.kernel.org,
+	viro@zeniv.linux.org.uk,
+	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] platform/x86: msi-ec: Add MSI Creator Z16 A11UE EC firmware
-Date: Mon, 21 Dec 2026 11:57:23 -0500
-Message-ID: <20261221171316.1184659-528-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] libfs: hold one mount reference for all pins
+Date: Mon, 21 Dec 2026 11:57:24 -0500
+Message-ID: <20261221171316.1184659-529-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,181 +64,391 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Alexey Subbota <subbota-job@yandex.ru>
+From: Christian Brauner <brauner@kernel.org>
 
-[ Upstream commit 68f1b80d34d3a3d47d4de704485c071a6c29d023 ]
+[ Upstream commit 02a336a831f02a18047bacbd49018a237af8a172 ]
 
-Add EC firmware version 1571EMS1.106 (MSI Creator Z16 A11UE) to the
-list of firmwares handled by CONF14. The EC register layout matches
-CONF14 field for field (verified against the out-of-tree msi-ec
-configuration for this firmware, where it is part of CONF_G2_10).
+simple_pin_fs() takes a reference on the internal mount for every pin
+and simple_release_fs() drops it again. So every debugfs, tracefs,
+securityfs, configfs, apparmorfs, drm and vfio file that is created and
+removed costs a mntget() and a mntput() on that mount.
 
-Tested on a Creator Z16 A11UE with this driver built against
-7.2.9: the module loads, charge_control_start_threshold and
-charge_control_end_threshold read the values set by the EC, and
-writing charge_control_end_threshold is applied and reads back.
+The mount comes from vfs_kern_mount() and not from kern_mount(), so it
+never gets MNT_NS_INTERNAL and mntput_no_expire() can't take the fast
+path for it. Each of those mntput()s ends up in
+mntput_no_expire_slowpath(), takes mount_lock and sums the per-cpu
+counters in mnt_get_count() to find out whether it dropped the last
+reference. It never did for anything but the last pin, that's what the
+pin count is for.
 
-Assisted-by: LLM
-Signed-off-by: Alexey Subbota <subbota-job@yandex.ru>
-Link: https://patch.msgid.link/20261013212228.17349-1-subbota-job@yandex.ru
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+The reference per pin never bought anything. The pin count under
+pin_fs_lock is what keeps the mount alive, nothing looks at the mount's
+refcount to find out how many pins there are and the mount is only torn
+down once the last pin is gone.
+
+Keep the reference vfs_kern_mount() returned as the one reference the
+pins hold. Further pins only bump the count and the last
+simple_release_fs() drops the reference. The refcount of a pinned mount
+now changes when it is first pinned and when the last pin goes away.
+Everything in between is a spinlock and a counter.
+
+Reported-by: kernel test robot <yi1.lai@intel.com>
+Closes: https://lore.kernel.org/oe-lkp/202610130959.d3ca4cfa-lkp@intel.com
+Link: https://patch.msgid.link/20261026-work-libfs-pin_fs-v1-1-99ef52ee10a3@kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.y (verdict YES). It is a one-line
-firmware ID addition to a table that already exists in this tree.
-Without it the driver refuses to load on the MSI Creator Z16 A11UE.
+**Backport `02a336a831f0` to the checked-out Linux v7.3.6 tree.** This
+tree contains the change against which Intel’s kernel test robot
+measured a **28.2% drop in `stress-ng` KVM throughput**, from 2,245 to
+1,612 operations per second. The benchmark repeatedly creates and
+destroys VMs. I traced that workload to the per-file debugfs mount
+releases that this patch eliminates. The patch applies cleanly, builds,
+and passed focused reference-lifetime tests. **The percentage of
+throughput recovered by the patch remains unverified.** [Intel
+regression report](https://lore.kernel.org/oe-lkp/202610130959.d3ca4cfa-
+lkp@intel.com) · [Upstream
+patch](https://patch.msgid.link/20261026-work-libfs-
+pin_fs-v1-1-99ef52ee10a3@kernel.org)
 
-## Phase 1: Commit message
-- **1.1 Subject:** `platform/x86: msi-ec:`. The verb is "Add": it adds
-  firmware `1571EMS1.106` to the list that uses the existing CONF14
-  register layout.
-- **1.2 Tags:**
-  - Signed-off-by: Alexey Subbota (author).
-  - Reviewed-by and Signed-off-by: Ilpo Järvinen, the pdx86 maintainer.
-  - Link: patch.msgid.link/20261013212228.17349-1-subbota-job@yandex.ru.
-  - Assisted-by: LLM.
-  - There is no Reported-by, Fixes or Cc: stable.
-- **1.3 Body:** The author says the EC register layout matches CONF14
-  field for field, checked against the out-of-tree msi-ec config
-  (CONF_G2_10). They tested it on the real laptop with the driver built
-  against 7.2.9: the module loads, the charge thresholds read back, and
-  a written end threshold takes effect.
-- **1.4 Hidden bug fix?** Not a bug fix in the usual sense. It belongs
-  to the device-ID / hardware-enablement exception: without the entry
-  the driver will not load on this machine.
+## Phase 1 — Commit message
 
-## Phase 2: Diff
-- **2.1:** One line added to `ALLOWED_FW_14[]` (a `__initconst` string
-  array) in `drivers/platform/x86/msi-ec.c`. No function changes.
-- **2.2:** `load_configuration()` (`msi-ec.c:1399`) checks the EC
-  firmware string against each `CONFIGS[i]->allowed_fw` with
-  `match_string()`. If nothing matches it returns `-EOPNOTSUPP` and
-  `msi_ec_init()` fails. After the change, this firmware selects CONF14
-  and the module loads.
-- **2.3:** Category (h): a hardware ID table entry.
-- **2.4:** Obviously correct. The only machines affected are ones whose
-  EC reports exactly `1571EMS1.106`. Every other machine behaves as
-  before.
+| Step | Record: |
+|---|---|
+| 1.1 | **Subsystem:** `libfs`. **Verb:** “hold.” The intent is to let
+all outstanding pins on one internal mount share a single mount
+reference. |
+| 1.2 | All four trailers are `Reported-by: kernel test robot
+<yi1.lai@intel.com>`, `Closes:` the Intel report, `Link:` the original
+submission, and `Signed-off-by: Christian Brauner (Amutable)
+<brauner@kernel.org>`. There is one reporter. The commit carries no
+`Fixes`, `Tested-by`, `Reviewed-by`, `Acked-by`, or stable Cc trailer.
+[Closes target](https://lore.kernel.org/oe-lkp/202610130959.d3ca4cfa-
+lkp@intel.com) · [Link target](https://patch.msgid.link/20261026-work-
+libfs-pin_fs-v1-1-99ef52ee10a3@kernel.org) |
+| 1.3 | The author identifies a redundant last-reference check on every
+pin release. These mounts have a null `mnt_ns`, so each non-null
+`mntput()` takes the mount write lock and counts references. The commit
+body gives no affected version, crash trace, or timing. The linked
+report supplies the workload, regression commit, and measurement. |
+| 1.4 | The subject understates the stable relevance. The code change is
+an optimization, but the linked report documents a substantial
+regression on a userspace workload. The evidence supports a performance
+fix. It does not establish a reference leak, premature unmount, or
+lockup. |
 
-## Phase 3: Git history
-- **3.1:** CONF14 and `ALLOWED_FW_14` are present in v7.3.6 (`msi-
-  ec.c:1134` and `:1142`). The Raider A18 entry (27ef0cdcdc208) is
-  already in the list, and that commit is in v7.3.
-- **3.2:** There is no Fixes: tag, so there is no original buggy commit
-  to trace.
-- **3.3:** Recent mainline commits to this file are similar firmware
-  additions (c61adb22fef8a Katana 15 B13VFK to FW_10, 81eb2b361ebf8 GL65
-  to FW_1) plus a71b8f... (charge-threshold fix, already here as
-  df9025ae12811). Each is independent; this commit is standalone.
-- **3.4:** The author is a one-off contributor. The patch went through
-  the subsystem maintainer.
-- **3.5:** No dependencies. `git apply --check` against this tree
-  succeeds, with hunk #1 at offset -2.
+## Phase 2 — Diff and ownership
 
-## Phase 4: Mailing list
-- **4.1:** `b4 dig -a` finds a single version, v1 (2026-10-14). The
-  thread has exactly two messages: the patch and Ilpo's reply (b4-ty
-  "applied" message). No NAKs and no concerns raised.
-- **4.2:** Ilpo, the pdx86 maintainer, reviewed and applied it.
-- **4.3:** There is no separate bug report; the author's own hardware
-  test is the evidence.
-- **4.4:** Not part of a series.
-- **4.5:** The thread contains no mention of stable.
+| Step | Record: |
+|---|---|
+| 2.1 | One file, `fs/libfs.c`, with **7 additions and 5 deletions**
+across `simple_pin_fs()` and `simple_release_fs()`. |
+| 2.2 | **Pin hunk.** Previously every successful pin took
+`mntget(*mount)`, and the first creator dropped its temporary mount
+reference. With the patch, the winning creator publishes the mount and
+transfers its initial reference by clearing the local `mnt`. Later pins
+increment `*count`. A competing creator that finds a published mount
+still drops its own unused mount. **Release hunk.** Previously every
+release dropped a mount reference. Now only the decrement to zero saves
+the mount, clears the shared pointer under `pin_fs_lock`, and drops the
+reference after unlocking. |
+| 2.3 | **Performance regression in reference accounting.** On this tree
+`mnt_get_count()` makes two passes over all possible CPUs under
+`CONFIG_SMP`, separated by `smp_mb()`. An intermediate pin release
+previously paid that cost even though another pin held the mount alive.
+The patched intermediate release passes `NULL` to `mntput()`, which
+returns immediately. [Local count implementation](/home/sasha/linux-
+cve/fs/namespace.c:291) · [Local release slow path](/home/sasha/linux-
+cve/fs/namespace.c:1417) |
+| 2.4 | The ownership argument holds across allocation failure,
+competing first pins, independent mount references, and a new pin
+arriving while the previous mount’s final put is in progress. I
+exercised those cases with the extracted helper bodies. The patch adds
+no lock, changes no signature, and keeps the final `mntput()` outside
+the spinlock. The residual risk is the shared use of these helpers
+across several subsystems. |
 
-## Phase 5: Code semantics
-- **5.1–5.3:** The only consumer is `load_configuration()`, called once
-  from `msi_ec_init()` at module init. The whole array is `__initconst`
-  and is freed after init.
-- **5.4:** It is reached on module load. The module autoloads through
-  `MODULE_DEVICE_TABLE(dmi, msi_dmi_table)` on MSI machines.
-- **5.5:** The pattern is the same as the other `ALLOWED_FW_*`
-  additions.
+## Phase 3 — Git history
 
-## Phase 6: Local tree
-- **6.1:** The tree is v7.3.6 (Makefile 7.3.6). The CONF14 table exists
-  here.
-- **6.2:** It applies cleanly (offset -2 lines).
-- **6.3:** `1571EMS1.106` is not in the tree yet.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame traces the per-pin `mntget()` and per-release `mntput()`
+to `1da177e4c3f41`, the Linux 2.6.12-rc2 Git import. Their earlier
+origin is unverified. The **measured regression** has a more recent
+boundary. Commit `7eb84d54fac5` introduced the two-pass count, first
+appearing in a release candidate at v7.3-rc7. It is an ancestor of local
+`HEAD`. |
+| 3.2 | There is no `Fixes:` target. I followed `7eb84d54fac5` from the
+report and verified that its parent is `bba9960c073d`, Intel’s
+comparison baseline. The change fixed an undercount during synchronous
+unmount. The candidate preserves that correctness fix and reduces how
+often pin releases need the count. |
+| 3.3 | The recent local `fs/libfs.c` history covers writeback, lookup,
+and other helpers. Upstream changes between the local file and the
+candidate’s parent affect other lines. The submitted patch stands alone.
+|
+| 3.4 | `MAINTAINERS` lists Christian Brauner as a VFS maintainer. He
+authored both the two-pass counting change and this candidate. His local
+filesystem history also includes `statmount` and `listmount` fixes. [VFS
+maintainer entry](/home/sasha/linux-cve/MAINTAINERS:10061) |
+| 3.5 | No prerequisite backport is needed. The candidate uses existing
+helpers and locking. Local commit `a291a5cf0023e` removed redundant
+barriers around the count, but the local slow path still takes the lock
+and sums the counters on every non-null release of this mount. |
 
-## Phase 7: Subsystem
-- **7.1:** `drivers/platform/x86` laptop EC driver. Peripheral: it only
-  affects MSI laptops.
-- **7.2:** The file is active, but most changes are table additions.
+## Phase 4 — Mailing lists and benchmark
 
-## Phase 8: Impact and risk
-- **8.1:** Only Creator Z16 A11UE owners with EC firmware
-  `1571EMS1.106`.
-- **8.2:** Triggered on every boot on that laptop.
-- **8.3:** Without the entry, the driver refuses to load. Charge
-  thresholds, fan and shift modes, webcam block, cooler boost and the
-  LEDs are all unavailable. Severity is MEDIUM: missing hardware
-  support, not a crash.
-- **8.4:** Benefit is moderate for affected users. Risk is close to
-  zero: one string in an init-only table. The trade-off clearly favours
-  backporting.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the submission by exact patch ID. Its revision
+search returned one v1 dated October 26, 2026. The retrieved thread
+contained the submission alone. I found no reviewer objection, requested
+revision, stable nomination, or independent test result in it.
+[Submission](https://patch.msgid.link/20261026-work-libfs-
+pin_fs-v1-1-99ef52ee10a3@kernel.org) |
+| 4.2 | The patch went to `linux-fsdevel`, with Alexander Viro, Jan
+Kara, the robot, and Christian Brauner copied. Viro is listed as a VFS
+maintainer and Kara as a reviewer. Neither supplied a review trailer or
+a reply in the retrieved thread. |
+| 4.3 | Intel reported **2,245 → 1,612 operations/s** in a 60-second
+`stress-ng` KVM test at 100% threads on a two-socket, 192-thread Xeon
+system. Its published config enables SMP and debugfs and builds KVM as a
+module. The report compares the regression commit with its parent. It
+contains no run with this candidate applied. One automated reporter and
+one hardware configuration are documented. [Robot
+report](https://lore.kernel.org/oe-lkp/202610130959.d3ca4cfa-
+lkp@intel.com) · [Intel test materials](https://download.01.org/0day-
+ci/archive/20261013/202610130959.d3ca4cfa-lkp@intel.com/) |
+| 4.4 | The submission is a single patch. Searches by subject and report
+identifier located the patch and the original report. The VFS
+maintainer’s merge summary in `0c8bf38058e5a` confirms the per-file
+slow-path explanation. I found no companion patch or published recovery
+measurement. |
+| 4.5 | Stable-list searches by candidate hash, regression hash, report
+identifier, and subject terms returned no matching discussion. This
+search result carries no weight in the technical verdict. |
 
-## Phase 9: Synthesis
-- **9.1 For:** classic hardware-ID table addition; tested on the real
-  hardware; reviewed by the maintainer; one line; applies cleanly;
-  sibling firmware additions to the same file were in v7.3. **Against:**
-  none of substance. **Unresolved:** I have not independently checked
-  the register-layout claim; the author's hardware test supports it.
-- **9.2 Stable rules:**
-  1. Correct and tested: PASS (hardware tested).
-  2. Real user issue: PASS (driver does not load on this laptop).
-  3. Importance: PASS through the device-ID exception.
-  4. Small: PASS (one line).
-  5. No new features or APIs: PASS (existing config).
-  6. Applies here: PASS.
-- **9.3 Exception:** Device ID / quirk table addition to an existing
-  driver.
+## Phase 5 — Callers and reachability
+
+| Step | Record: |
+|---|---|
+| 5.1 | The only modified functions are the exported `simple_pin_fs()`
+and `simple_release_fs()`. [Local implementations](/home/sasha/linux-
+cve/fs/libfs.c:1096) |
+| 5.2 | Direct callers include debugfs and tracefs creation, failure
+cleanup, and recursive removal helpers, securityfs and AppArmor entry
+creation/removal, configfs pin/release wrappers, DRM and AMD KFD inode
+allocation/free, VFIO device and inode lifetime paths, and
+`iomem_init_inode()`. These include normal object creation and
+destruction as well as initialization and failure cleanup. |
+| 5.3 | The relevant callees are `vfs_kern_mount()`, the `pin_fs_lock`
+operations, and `mntget()`/`mntput()`. `vfs_kern_mount()` uses
+`fc_mount()` without setting `MNT_NS_INTERNAL`. For these mounts the
+release proceeds through `mntput_no_expire_slowpath()`,
+`lock_mount_hash()`, and `mnt_get_count()`. [Mount
+creation](/home/sasha/linux-cve/fs/namespace.c:1300) · [Release
+routing](/home/sasha/linux-cve/fs/namespace.c:1467) |
+| 5.4 | The reported stressor repeatedly issues `KVM_CREATE_VM` and
+closes the VM fd. With debugfs initialized, `kvm_create_vm_debugfs()`
+creates entries for VM and vCPU statistics. Final VM teardown calls
+`kvm_destroy_vm_debugfs()`, then `debugfs_remove()`. Its `remove_one()`
+callback releases a pin **for each removed entry**. This connects the
+measured workload to the exact hunk. [Benchmark source at the tested
+revision](https://github.com/ColinIanKing/stress-
+ng/blob/f179fd9c6/stress-kvm.c) · [KVM statistics
+creation](/home/sasha/linux-cve/virt/kvm/kvm_main.c:1008) · [debugfs
+removal](/home/sasha/linux-cve/fs/debugfs/inode.c:758) |
+| 5.5 | Tracefs uses the same temporary pin around recursive removal.
+AppArmor also illustrates why independent references remain valid.
+`aa_mk_null_file()` takes its own `mntget(mount)` for `aa_null.mnt`
+before releasing its pin. The candidate preserves that reference.
+[Tracefs removal](/home/sasha/linux-cve/fs/tracefs/inode.c:758) ·
+[AppArmor caller](/home/sasha/linux-
+cve/security/apparmor/apparmorfs.c:2826) |
+
+## Phase 6 — Applicability to this checkout
+
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **`v7.3.6`**, commit
+`1a0388846138`. Both the per-pin ownership code and the two-pass SMP
+counter are present. |
+| 6.2 | `git apply --check --verbose` succeeded without offsets or
+conflicts. I applied the patch to a temporary copy of the local file and
+built `libfs.o` against this checkout. Both helper symbols were present
+in the resulting x86-64 object. No backport adjustment was required. |
+| 6.3 | Inspection of the local helper bodies, scoped history searches,
+and the namespace barrier follow-up found no equivalent fix. Local
+`simple_release_fs()` still calls `mntput()` on the mount for every
+release. [Local release helper](/home/sasha/linux-cve/fs/libfs.c:1117) |
+
+## Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 | **CORE — VFS infrastructure.** The helper is shared, while the
+demonstrated impact is confined to workloads that exercise its callers.
+|
+| 7.2 | The last 20 local `fs/` changes show active maintenance,
+including `namei`, splice, writeback, and filesystem fixes. Blame
+establishes that the pin ownership pattern itself is long-standing. The
+recent change relevant to this decision is the higher cost of counting
+mount references. |
+
+## Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | The measured population is KVM users repeatedly creating and
+destroying VMs on an SMP system with debugfs active. Other pin-helper
+users execute the same accounting, but their performance impact was not
+measured. |
+| 8.2 | Ordinary VM creation and final release reach the path. No
+unusual error or race is needed. A process permitted to open `/dev/kvm`
+and create a VM can exercise it. Access depends on device permissions.
+The report provides no estimate of how often production workloads create
+VMs at the tested rate. |
+| 8.3 | **MEDIUM severity — substantial throughput regression.** Intel
+measured 28.2% less throughput under the stated conditions. The
+retrieved evidence documents no crash, hang, corruption, or security
+impact. |
+| 8.4 | **High benefit for the demonstrated workload, low implementation
+risk.** In a focused test with 128 overlapping pins, the original
+helpers made 128 explicit `mntget()` calls and 129 non-null `mntput()`
+calls, including the creator’s temporary put. The patched helpers made
+zero explicit gets and one non-null put. Both implementations released
+the mount at the correct time. This verifies the work eliminated without
+assigning a throughput gain to the patch. |
+
+## Phase 9 — Stable decision
+
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** A substantial measured regression, its introducing
+commit in local history, a verified workload-to-helper path, a self-
+contained upstream patch, a clean build, and passing ownership tests.
+**Against:** The change affects shared VFS lifetime code, and the
+performance evidence comes from one synthetic workload. **Unresolved:**
+Throughput on patched v7.3.6, production impact, and independent in-
+kernel runtime validation. |
+| 9.2 | The six requested criteria are assessed below. The local rules
+specifically recognize notable performance regressions and call for
+distribution-user impact evidence for that submission route. Intel used
+an `x86_64-rhel-9.4` configuration. I found no separate distribution-
+user report. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:16) |
+| 9.3 | No device-ID, quirk, device-tree, build, or documentation
+exception applies. |
+| 9.4 | The measured regression exists in this tree’s history, and the
+candidate demonstrably eliminates a repeated global-lock and CPU-scan
+operation on the measured path. That is sufficient technical benefit for
+this small backport. |
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct and tested | **PASS** | Ownership checks,
+isolated build, and focused execution tests passed. End-to-end KVM
+recovery remains unmeasured. |
+| 2. Real bug affecting users | **PASS** | A userspace KVM workload lost
+measurable throughput after a commit present in this checkout. |
+| 3. Important issue | **PASS** | A 28.2% throughput regression on the
+documented workload is material. |
+| 4. Small and contained | **PASS** | Two adjacent helpers in one file,
++7/−5. |
+| 5. No new feature or API | **PASS** | Both signatures and exports are
+preserved. |
+| 6. Applies to this tree | **PASS** | The exact diff applied and the
+patched translation unit compiled. |
 
 ## Verification
-- [Phase 1] Read the commit message from `git show 68f1b80d34d3a`: tags
-  are author SoB, Reviewed-by and SoB from Ilpo Järvinen, and a Link. No
-  Reported-by or Fixes.
-- [Phase 2] Read `load_configuration()` at `msi-ec.c:1399-1430`: an
-  unmatched firmware returns `-EOPNOTSUPP` and `msi_ec_init()` fails.
-- [Phase 3] `git merge-base --is-ancestor`: 27ef0cdcdc208 and
-  0b30e6e583b29 (earlier firmware additions) are in v7.3. df9025ae12811
-  is in v7.3..v7.3.6.
-- [Phase 3] `git log master -- drivers/platform/x86/msi-ec.c`: upstream
-  commit is 68f1b80d34d3a; the sibling commits c61adb22fef8a and
-  81eb2b361ebf8 are independent.
-- [Phase 4] `b4 dig -a`: v1 only. `b4 dig -m`: two messages (patch and
-  Ilpo's reply), no stable mention, no objections.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git format-patch | git
-  apply --check`: applies, hunk at offset -2.
-- UNVERIFIED: that the Z16 A11UE EC layout matches CONF14 exactly. I
-  relied on the author's statement and their test report.
+
+- **Phase 1.** Read the upstream Git object and compared its subject,
+  body, and four trailers with the submitted message and archived patch.
+- **Phase 2.** Inspected both diff hunks, allocation and publication,
+  the null guard in `mntput()`, `mount_lock`, and both SMP counter
+  passes. `checkpatch.pl` reported zero errors and warnings.
+- **Phase 3.** Ran bounded blame on both helpers and the release slow
+  path. Inspected the initial import, regression commit, its parent, and
+  the later barrier change. Used path-limited file and author histories,
+  checked `MAINTAINERS`, and verified ancestry with `git merge-base
+  --is-ancestor`.
+- **Phase 4.** Ran `b4 dig` by commit, revision, recipients, and thread.
+  Read the patch and robot mboxes, Intel’s config and job metadata, and
+  the VFS merge summary. Direct web fetches and some archive queries
+  failed or timed out. Direct mbox downloads and narrower `lei` searches
+  succeeded. The retrieved threads contained no follow-up test.
+- **Phase 5.** Semcode was unavailable. Used `git grep` with function
+  context, inspected the callers’ pin counters, and traced the tested
+  stress-ng revision through KVM creation, final release, and recursive
+  debugfs removal. Checked tracefs and AppArmor as independent caller
+  patterns.
+- **Phase 6.** Verified the tag, commit, and Makefile version. Compared
+  the upstream parent with local code, searched local history for
+  equivalent fixes, checked application, built the patched object in a
+  temporary directory, and inspected its symbols. The reviewed source
+  files showed no working-tree changes.
+- **Phase 7.** Checked the VFS ownership entry and the last 20 local
+  `fs/` commits against the helper-specific blame.
+- **Phase 8.** Compiled and ran the original and patched helper bodies
+  with test doubles for mount and lock operations. Checked allocation
+  failure, overlapping pins, two competing first creators, a separately
+  held mount reference, and a new pin during the previous mount’s final
+  put. All checks passed.
+- **Phase 9.** Compared the findings with the checked-out stable rules.
+  **Unverified:** No patched KVM benchmark or distribution-user impact
+  report was found. This environment has no `/dev/kvm`, and its build
+  config disables KVM. The recommendation relies on the reported
+  regression and the verified removal of slow-path calls, with no
+  assumed recovery percentage.
 
 **YES**
 
- drivers/platform/x86/msi-ec.c | 1 +
- 1 file changed, 1 insertion(+)
+ fs/libfs.c | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/platform/x86/msi-ec.c b/drivers/platform/x86/msi-ec.c
-index 86d4880474ad6..5247c25fcdf69 100644
---- a/drivers/platform/x86/msi-ec.c
-+++ b/drivers/platform/x86/msi-ec.c
-@@ -1134,6 +1134,7 @@ static struct msi_ec_conf CONF13 __initdata = {
- };
+diff --git a/fs/libfs.c b/fs/libfs.c
+index 53b3d12566406..a84c46ffe0755 100644
+--- a/fs/libfs.c
++++ b/fs/libfs.c
+@@ -1074,10 +1074,11 @@ int simple_pin_fs(struct file_system_type *type, struct vfsmount **mount, int *c
+ 		if (IS_ERR(mnt))
+ 			return PTR_ERR(mnt);
+ 		spin_lock(&pin_fs_lock);
+-		if (!*mount)
++		if (!*mount) {
+ 			*mount = mnt;
++			mnt = NULL;
++		}
+ 	}
+-	mntget(*mount);
+ 	++*count;
+ 	spin_unlock(&pin_fs_lock);
+ 	mntput(mnt);
+@@ -1087,11 +1088,12 @@ EXPORT_SYMBOL(simple_pin_fs);
  
- static const char * const ALLOWED_FW_14[] __initconst = {
-+	"1571EMS1.106", // Creator Z16 A11UE
- 	"1824EMS1.108", // Raider 18 HX AI A2XWJG (MS-1824)
- 	"182LIMS1.108", // Vector A18 HX A9WHG
- 	"182LIMS1.111", // MSI Raider A18 HX A9WJG / Vector A18 HX A9WHG
+ void simple_release_fs(struct vfsmount **mount, int *count)
+ {
+-	struct vfsmount *mnt;
++	struct vfsmount *mnt = NULL;
+ 	spin_lock(&pin_fs_lock);
+-	mnt = *mount;
+-	if (!--*count)
++	if (!--*count) {
++		mnt = *mount;
+ 		*mount = NULL;
++	}
+ 	spin_unlock(&pin_fs_lock);
+ 	mntput(mnt);
+ }
 -- 
 2.53.0
 
