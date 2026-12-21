@@ -1,63 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873981;
-	b=4sJSYzotCzNHBG9ue13idzdIcXSqq71EIekUFY4e/e06chZ+9mymetzTOS98r8sIDJC7
-	 Ek+uUbtvS3JZo/1kAR3bZrimpCamb4sCu3H0DZ6h/XoLqcTBCOv2fqqofOq73cdz7Cs5C
-	 opd64S+EJ7+yXWLCyi5VLrhp0lb3imrLIqb4UjP5KRmMLq8BweI2qTyVp7mgln9IBAW/r
-	 TD9EWrJbRHzX+/SHaWyVzuZ56gkPQ5IdNU1CCHq/Dh2jeQfEjjkCpBFdrFtx7o14UDNxK
-	 vfJq/LR7vR2uT49EQJiBeJM2xkg5EJtCsFJc9eGA9iXr4099+h8etpVyHrBXVdj8azg==
+	t=1797873982;
+	b=qHLqV4uTVaQCvMzoi0iECfH9sxohOBkUxW9xovN5wPejaCHxXEkztnBtXUTU9IutY2Wn
+	 wazlsQpTun7kzE7yYJqSgnu1H+zI7+1mTUGfV+wL90wGQ7uxU6MtJRpZHl1BFRyC+Jp65
+	 8v5vXu+9wRCCXxSKxO4vyTKTH2OXh7H1a3vjp8ROBIWbWKuDyAa0iWDoPqMFMXOltGOE5
+	 JfJT5j2aXoMYF2icjkwJPSwG68Ci952/o3TExhA7QL4lc+5PVa6j0jxSM+iEqVlnlQaNr
+	 ZBrPoI+rEitYj6pEzTZZNpE9az+FXzrYFLOKIiVo6w2nFNVj3of7BDgnaxKV0qWKMoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873981;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873982;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Iy2BtRMlcnoTi7f/MqkXW+DyvIcaZcEzzGYKjHaE/9A=;
-	b=Flh8Y8Q+e1OLnEOBI16k/J3RnUru7h21AAcGurS9wDO58b7vhOVAEyJdQXaVLyLF+a4t
-	 Ce1aysPzdyZQG5o/njjpt5YN/KSmYs8xN6Xrh111fcoWaRlVWq19FXFChUmGruJHdP7Pj
-	 WQjFkQ3I5GohWI/o1oZiyTtMyrFwLLBfIBz9i/EYG9XlbL6sEASoHVK5Zif8gw3pUnxR6
-	 A1aDna6MS2nB9fAadWqpWMCkPI/Uifm5DXsPn60rZ7ySbmEATrqHI2UAzdd5C8JyqdSoM
-	 MfZyeXYIObX+gRG9M1BYwGFp/EzmJ/QdUUfrkzJf8kziQO3jENWqINjKlCqGw+HSuIg==
+	bh=uj0GA4gPJAokV8hbLFAY86Dbn8d/q2Fac4BO6FKZHoI=;
+	b=tfpvAzoiEGqh/quZDM+m5xdAwE+efm869eOIPZQ6jHVBdgBRbUh7YUSkiMNW5m64B3nF
+	 I2mwmx3qVOZSphmk715vvIbnXdVrffbamZVo+Ahf3mVcxJgt4TuZEfaT020dbZBz5Flcp
+	 StnvQOcr7DdT416THoI68PY+WTVk0xG813bQH0xyBcK/PrUWeykCmzaqkm+Ma4VqFICG+
+	 UXGAu9VtsGCqgP3ZRqdLO/cYGTWIGAQRM7x5xTMAzWaB2nNfkdVGLoOjYlaZn99aJ5NXV
+	 dT2eOX0UdqSH7HD+MFiG+O8HVq6lZ4QSLs3uOHJOkxqoQ8z7rkritT9tlwox95T08qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UJdfCYv9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RLHuVidC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3431E60D31DE;
-	Mon, 21 Dec 2026 17:26:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B470C606A336;
+	Mon, 21 Dec 2026 17:26:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UJdfCYv9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B33E1F000E7;
-	Mon, 21 Dec 2026 17:26:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RLHuVidC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C85E11F000D9;
+	Mon, 21 Dec 2026 17:26:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873981;
-	bh=Iy2BtRMlcnoTi7f/MqkXW+DyvIcaZcEzzGYKjHaE/9A=;
+	s=k20260515; t=1797873982;
+	bh=uj0GA4gPJAokV8hbLFAY86Dbn8d/q2Fac4BO6FKZHoI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UJdfCYv9azvRhqyRs07CHTn1zKw6tuCFzCD9Gx50R74W2JUjPTVb2iBlyVlKZP/s0
-	 ZIGdjuZISWgkIkMTvBSlC9TO/w6VlANDCkjvB5AflgEuNl/8Xs5MbiAwCBasfR4d6b
-	 nTkkAnLGElraAHb6CQt6ZQ7stGnQQ6F5A4VKN3vggr536CGyQkycLko1ZmA37zi5j0
-	 C5nt0ItcmZBChQSPuwuYVamcGYLARvfJT+Fz/1+4aEl+WYC724QdGmqAjLyA4DhcI5
-	 dBMjXU4pBPOoGFGBjXnf2dKKuacSG2aOJHsCh02uJWlXFpvo8MyyTtX8tG4r0YY9nD
-	 ppThzUcL+nA6A==
+	b=RLHuVidC5R12jOTAbZpYT50G3L/9hTd5bnV1hYrNBtqhKNWil/GeZ0ERjj94GFPlN
+	 /9HmuTaR2hQjBo5c3Ml1AbNPhsnz6hZULa/tVOrycCYDa7IrjtLxJmfwRr0liOr6Gs
+	 npEUuV/wZtj4KQws1nbhoH3wwJ81l0+dL/s24o+hvtrv2QQL/CYJ/eY+h4nI+Q29rr
+	 unjeUi7EDhDiJI4ExybjJyYfSFw/kofNEfTGxlkhcLoSMIdTl1qcpLsiVWaj93ujpf
+	 cHRZfjTIpHLTPcqfHLNUhJgx5d2iY4U77xqWAYm/uTcJ9cPm8X/ZmZXsPWDV4SSxia
+	 M9KA3H/ICte2g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alex Sierra <alex.sierra@amd.com>,
-	Felix Kuehling <felix.kuehling@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Xuewen Wang <wangxuewen@kylinos.cn>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	Felix.Kuehling@amd.com,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	haver@linux.ibm.com,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amdkfd: Use dedicated kernel memory for compute MQDs on GFX12.1
-Date: Mon, 21 Dec 2026 11:55:32 -0500
-Message-ID: <20261221171316.1184659-417-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] misc: genwqe: free DDCB wait queues
+Date: Mon, 21 Dec 2026 11:55:33 -0500
+Message-ID: <20261221171316.1184659-418-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,368 +69,216 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Alex Sierra <alex.sierra@amd.com>
+From: Xuewen Wang <wangxuewen@kylinos.cn>
 
-[ Upstream commit b4e7f41c4b9f6b3f59933d58a8bfd1d74384786c ]
+[ Upstream commit 01c2f21ae42938f3b06e2e8f19e613b55eaf5c27 ]
 
-To avoid allocation failures in high-density queue scenarios, move user
-mode compute MQD allocations for GFX12.1 from GTT sub-allocator to
-dedicated kernel memory via amdgpu_amdkfd_alloc_kernel_mem.
-This ensures that compute queue creation is not bottlenecked by the
-fixed size of the sub-allocator pool.
+free_ddcb_queue() does not release the per-DDCB wait queues,
+which leaks memory whenever the service layer is released.
 
-Signed-off-by: Alex Sierra <alex.sierra@amd.com>
-Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Xuewen Wang <wangxuewen@kylinos.cn>
+Link: https://patch.msgid.link/20260902075405.944687-1-wangxuewen@kylinos.cn
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The GFX12.1 compute MQD path in v7.3.6 fails queue creation once the
-fixed GTT sub-allocator is exhausted. This commit switches those
-allocations to dedicated kernel BOs, and the existing free path already
-handles that.
+**Analysis: should "misc: genwqe: free DDCB wait queues" (upstream
+01c2f21ae429) go to the v7.3.6 tree?**
 
-## Phase 1: Commit message forensics
+## Phase 1: Commit message
+- **1.1** Subsystem `misc: genwqe`. Verb "free", meaning it adds a
+  missing release. The stated intent is to free the per-DDCB wait-queue
+  array in `free_ddcb_queue()`.
+- **1.2** Tags: the author's SoB (Xuewen Wang, kylinos), Greg KH's SoB,
+  and a Link: to the patch.msgid. It has no Reported-by, Tested-by,
+  Reviewed-by, Fixes: or Cc: stable.
+- **1.3** The message says `free_ddcb_queue()` never frees
+  `ddcb_waitqs`, so memory leaks every time the service layer is
+  released. It includes no stack trace and no version information.
+- **1.4** Not hidden. This is an open memory-leak fix.
 
-**Step 1.1:** Record: [drm/amdkfd] [Use] Move GFX12.1 user-mode compute
-MQDs off the GTT sub-allocator onto dedicated kernel memory.
-
-**Step 1.2:** Record: Tags present: `Signed-off-by: Alex Sierra
-<alex.sierra@amd.com>`, `Reviewed-by: Felix Kuehling
-<felix.kuehling@amd.com>` (KFD maintainer), `Signed-off-by: Alex Deucher
-<alexander.deucher@amd.com>` (amdgpu maintainer). No `Fixes:`,
-`Reported-by:`, `Tested-by:`, `Link:`, or `Cc: stable`. Absence of those
-tags is expected for this review and is not a negative signal.
-
-**Step 1.3:** Record: Bug: compute queue creation fails when the fixed-
-size GTT sub-allocator runs out. Symptom: allocation failure in high-
-density queue scenarios, so queue creation is capped by the pool instead
-of the driver’s queue limit. No version range, stack trace, or
-reproducer in the message. Root cause given by the author: user-mode
-compute MQDs for GFX12.1 are taken from that fixed pool.
-
-**Step 1.4:** Record: This is a functional fix written as a capacity
-change. “Use” is not the word “fix”, but the body describes allocation
-failures, which is a real error return, not a speedup.
-
-## Phase 2: Diff analysis
-
-**Step 2.1:** Record: One file,
-`drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c`. About +21/−2 in
-`allocate_mqd()` only. Single-function, single-file change.
-
-**Step 2.2:** Record: Before, every MQD (compute, DIQ, SDMA) came from
-`kfd_gtt_sa_allocate()`. After, when `cwsr_enabled` is set and the queue
-is `KFD_QUEUE_TYPE_COMPUTE`, the driver allocates a zeroed `kfd_mem_obj`
-and a GTT kernel BO via `amdgpu_amdkfd_alloc_kernel_mem(..., false)`.
-Any other queue, and compute queues with CWSR off, still use the sub-
-allocator. Failure of either allocator returns NULL and frees the
-wrapper object if one was allocated. `init_mqd()` is not changed.
-
-**Step 2.3:** Record: Resource-limit / allocation-path bug. GFX12.1
-compute MQDs are far larger than the 768-byte slot the pool was sized
-for, so the pool runs out while the driver still claims it can create
-more queues. The fix uses the same GTT domain and the existing “`mem`
-set means kernel BO” convention. It is not a lock, refcount, UAF, or
-bounds change.
-
-**Step 2.4:** Record: The change matches the GFX9 CWSR pattern already
-in `kfd_mqd_manager_v9.c`, except it passes `false` so
-`AMDGPU_GEM_CREATE_CP_MQD_GFX9` is not set. `kfd_free_mqd_cp()` already
-frees `mqd_mem_obj->mem` with `amdgpu_amdkfd_free_kernel_mem()` and
-otherwise calls `kfd_gtt_sa_free()`. Error paths free the wrapper.
-Regression risk is low: each compute queue becomes its own pinned GTT BO
-instead of a slice of the preallocated pool, so memory use grows with
-queue count, and queue creation still returns NULL on allocation
-failure. No new userspace ABI.
+## Phase 2: Diff
+- **2.1** One file, `drivers/misc/genwqe/card_ddcb.c`, with 3 lines
+  added and none removed. The only function touched is
+  `free_ddcb_queue()`. It is a surgical fix.
+- **2.2** Before the change, `free_ddcb_queue()` freed `ddcb_req` and
+  the coherent DDCB ring but not `ddcb_waitqs`. `setup_ddcb_queue()`
+  allocates that array with `kzalloc_objs(wait_queue_head_t, ddcb_max)`.
+  After the change, `kfree(queue->ddcb_waitqs); queue->ddcb_waitqs =
+  NULL;` runs, mirroring the existing `ddcb_req` handling.
+- **2.3** The bug is a memory leak (category a). The allocation is
+  `GENWQE_DDCB_MAX` (32) × `sizeof(wait_queue_head_t)`, roughly 768
+  bytes without lockdep and more with it.
+- **2.4** The fix is obviously correct. I checked for a new use-after-
+  free and found none:
+  - `genwqe_stop()` runs `genwqe_finish_queue()`, which wakes and drains
+    in-flight DDCBs. It then runs `genwqe_device_remove()`, which kills
+    the processes holding the device open. Only then does it run
+    `genwqe_release_service_layer()`.
+  - `genwqe_release_service_layer()` does `free_irq()` and
+    `kthread_stop(card_thread)` before calling `free_ddcb_queue()`. So
+    no ISR, card thread or user waiter can touch `ddcb_waitqs` after it
+    is freed.
+  - When `genwqe_stop()` runs a second time, the
+    `ddcb_queue_initialized()` checks (`ddcb_vaddr != NULL`) return
+    early. `queue_wake_up_all()` therefore never sees the NULL array,
+    and the double `kfree(NULL)` is harmless.
+  - The regression risk is very low.
 
 ## Phase 3: Git history
-
-**Step 3.1:** Record: `allocate_mqd()` has used the GTT sub-allocator
-since the file was added in `01bbc4a4b9478` (“drm/amdkfd: Add MQD
-manager for GFX 12.1.0”, author date 2025-02-26, committed 2025-12-08).
-That original code already requested `2 * PAGE_SIZE` per compute MQD,
-times `NUM_XCC`. `2bddc36c12191` (2026-01-29) replaced that with
-`AMDGPU_MQD_SIZE_ALIGN()`, which is still two GPU pages for this struct.
-Both commits are ancestors of HEAD.
-
-**Step 3.2:** Record: No `Fixes:` tag. Not applicable.
-
-**Step 3.3:** Record: Recent history of this file is GFX12.1 MQD
-correctness work (restore callbacks, EOP size, CU mask, MQD size
-alignment). None of those commits switch the allocator. The mailed patch
-was numbered 08/15 in an August 2026 GFX12.1 series, but the diff does
-not depend on the neighboring firmware, clockgating, or GC-info patches.
-Standalone.
-
-**Step 3.4:** Record: Author Alex Sierra; review by Felix Kuehling;
-maintained through Alex Deucher. `git log --author` over the whole tree
-was not run (it would walk history without a useful path bound beyond
-what the file log already shows). The maintainer sign-offs are in the
-commit message and were confirmed on the mailing list.
-
-**Step 3.5:** Record: `amdgpu_amdkfd_alloc_kernel_mem()` /
-`amdgpu_amdkfd_free_kernel_mem()` and `kfd_free_mqd_cp()` are already in
-this tree, with the same signature the patch calls (`bool` last
-argument). `kzalloc()` is still valid; this tree also has
-`kzalloc_obj()`, which the patch does not need. No prerequisite commit
-is missing.
+- **3.1** `git blame`: the unfreed allocation came in with
+  eaf4722d4645c6 (Frank Haverkamp, 2013, "kvm-3.14-2~36^2~30", so v3.14
+  era). The free function is unchanged since that commit. The 7.3 tree
+  has had the leak since the driver was added.
+- **3.2** There is no Fixes: tag. Effectively it fixes the original
+  driver commit eaf4722d4645c6, which is in this tree.
+- **3.3** Recent file history in this tree is the kmalloc_obj
+  conversions (69050f8d6d075, bf4afc53b77ae, 32a92f8c89326), all
+  present. Upstream neighbours are d401772a9e18e (an unrelated SGL fix
+  in `card_utils.c`, already AUTOSEL'd) and a017697fe2af5 (comment
+  typos). The patch is standalone, not part of a series.
+- **3.4** The author is not the maintainer. Their other commits are in
+  unrelated areas (ntfs, damon).
+- **3.5** There are no dependencies. `git apply --check` of 01c2f21ae429
+  against v7.3.6 applies cleanly.
 
 ## Phase 4: Mailing list
-
-**Step 4.1:** Record: lore.kernel.org and git.kernel.org are behind
-Anubis and could not be fetched. `b4 dig` was not usable because this
-commit is not in the checkout, so there is no local SHA. The original
-posting was found on mail-archive: [PATCH 08/15] on amd-gfx, 21 Aug
-2026, sent by Alex Deucher, From Alex Sierra, https://www.mail-
-archive.com/amd-gfx@lists.freedesktop.org/msg149454.html. The diff
-matches the candidate. No replies on that message. No NAK, no stable
-nomination, no revision trail beyond this posting. The same subject
-appears in the “drm-next-7.4” pull (10–15 Sep 2026), which is after this
-tree (v7.3.6).
-
-**Step 4.2:** Record: `b4 dig -w` could not be run without a local
-commit. The posted headers show the KFD maintainer had already reviewed
-it before it was sent to amd-gfx.
-
-**Step 4.3:** Record: No bugzilla, syzbot, or `Reported-by` link. The
-failure mode is described only in the commit text.
-
-**Step 4.4:** Record: The other patches in 01/15–15/15 are separate
-GFX12.1 bring-up (firmware, clockgating, GC info, KIQ unmap). This hunk
-does not touch those areas.
-
-**Step 4.5:** Record: No stable-list discussion was found. lore/stable
-could not be fetched (Anubis). Mail-archive search did not show a stable
-nomination.
+- **4.1** `b4 dig -a` finds one revision only: [PATCH v1], 2026-09-02, h
+  ttps://patch.msgid.link/20260902075405.944687-1-wangxuewen@kylinos.cn.
+  The saved thread contains only the patch, with no replies, no NAKs and
+  no stable nomination.
+- **4.2** `b4 dig -w` shows it was sent to haver@linux.ibm.com (the
+  genwqe maintainer), Arnd, Greg and LKML. Greg applied it to char-misc.
+- **4.3** There is no bug report. The leak was found by code inspection.
+- **4.4** It is not part of a series.
+- **4.5** A lore search of the stable list since 2026-09 finds only
+  d401772a9e18e for genwqe. There is nothing for this commit and no
+  record of it being rejected.
 
 ## Phase 5: Code semantics
+- **5.1** The modified function is `free_ddcb_queue()`.
+- **5.2** Its callers are `genwqe_release_service_layer()` and the error
+  path of `genwqe_setup_service_layer()`.
+  `genwqe_release_service_layer()` is called from `genwqe_stop()` and
+  from the error path of `genwqe_start()`.
+- **5.3** `genwqe_stop()` is called from:
+  - `genwqe_remove()` (unbind or hot-unplug)
+  - `genwqe_recover_card()`, via the health thread
+  - `genwqe_platform_recovery()`
+  - `genwqe_reload_bistream()`
+  - `genwqe_err_error_detected()` (AER)
+  - the error path of `genwqe_probe()`
 
-**Step 5.1:** Record: Only `allocate_mqd()` in `kfd_mqd_manager_v12_1.c`
-is modified. It is installed as `mqd->allocate_mqd` for CP, DIQ, and
-SDMA. The new branch runs only for compute queues with CWSR on, so DIQ
-and SDMA stay on the sub-allocator.
+  The recovery paths restart the card with `genwqe_start()`, which
+allocates the array again.
+- **5.4** The leak recurs on every bind/unbind, every error recovery or
+  bitstream reload, and every AER event. Triggering it takes root (sysfs
+  unbind) or a hardware error. Unprivileged users cannot trigger it.
+- **5.5** The analogous `ddcb_req` array was always freed in the same
+  function. Only `ddcb_waitqs` was missed.
 
-**Step 5.2:** Record: Callers of `allocate_mqd`:
-- `create_queue_nocpsch()` drops `dqm` lock, then calls it
-  (`kfd_device_queue_manager.c`).
-- `create_queue_cpsch()` calls it before taking `dqm` lock. That is the
-  HWS path (`dqm->ops.create_queue = create_queue_cpsch`).
-- `kfd_kernel_queue_init()` calls the manager’s `allocate_mqd`. HIQ uses
-  `allocate_hiq_mqd`, not this function. A kernel queue only hits the
-  new branch if its type is compute and CWSR is on.
-
-Both user-queue callers already expect a sleeping allocator
-(`kfd_gtt_sa_allocate()` takes a mutex).
-`amdgpu_amdkfd_alloc_kernel_mem()` sleeps (BO create, pin, kmap) and is
-called outside the dqm lock.
-
-**Step 5.3:** Record: New callees are `kzalloc()`,
-`amdgpu_amdkfd_alloc_kernel_mem()` (GTT, `mqd_gfx9 == false`), and
-`kfree()` on failure. The old callee `kfd_gtt_sa_allocate()` remains for
-the other branch.
-
-**Step 5.4:** Record: Userspace path is `kfd_ioctl_create_queue()` →
-`pqm_create_queue()` → `dev->dqm->ops.create_queue()` →
-`allocate_mqd()`. A process that can open the KFD device and create
-compute queues can hit this. CWSR is on by default (`cwsr_enable = 1`,
-and `kfd_cwsr_init()` sets `kfd->cwsr_enabled` for this GPU).
-
-**Step 5.5:** Record: GFX9 already allocates CWSR compute MQDs with
-`amdgpu_amdkfd_alloc_kernel_mem()` for a hardware-layout reason.
-GFX10/11/12 still use the sub-allocator. GFX12.1 is the one that
-multiplies a 2-page MQD by `NUM_XCC` while the pool is still sized at
-768 bytes per queue. `get_xcc_mqd()` only builds a temporary per-XCC
-view; the queue keeps the original object, whose `mem` pointer is what
-`kfd_free_mqd_cp()` uses.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6`. Makefile is
-`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`. The file and the buggy
-`allocate_mqd()` are present. The candidate commit is not in this tree
-(`git log --grep` on `drivers/gpu/drm/amd/amdkfd/` found no match). The
-bug has been here since GFX12.1 MQD support was added.
-
-**Step 6.2:** Record: The pre-change function body matches the patch
-context (`AMDGPU_MQD_SIZE_ALIGN`, `NUM_XCC` multiply, then
-`kfd_gtt_sa_allocate()`). Expected to apply with at most a line-offset
-adjustment. `kzalloc()` does not need to be rewritten for correctness.
-
-**Step 6.3:** Record: No other commit in this file replaces the sub-
-allocator for compute MQDs. No earlier version of this fix is present.
-
-Verified size mismatch in this tree:
-- Pool MQD budget is `max_num_of_queues_per_device * mqd_size_aligned`.
-  Default queue cap is 4096
-  (`KFD_MAX_NUM_OF_QUEUES_PER_DEVICE_DEFAULT`). `MQD_SIZE_ALIGNED` is
-  768. That is 3,145,728 bytes for MQDs. Extra bytes are added for
-  runlist packets, HIQ/DIQ, and 512KB, and those consumers share the
-  same bitmap.
-- `struct v12_1_compute_mqd` ends at dword offset 1023, so it is 4096
-  bytes. `AMDGPU_MQD_SIZE_ALIGN(x)` is `AMDGPU_GPU_PAGE_ALIGN((x) + 32)`
-  with a 4096-byte GPU page, so one compute MQD is 8192 bytes when
-  `NUM_XCC` is 1, and larger when discovery reports more XCCs.
-- 8192 bytes times the per-process cap of 1024 queues is 8,388,608
-  bytes, which is already larger than the 3,145,728-byte MQD budget.
-  About 384 one-XCC compute MQDs consume that budget. Past that, further
-  MQDs steal the runlist reserve and then `kfd_gtt_sa_allocate()`
-  returns `-ENOMEM`, which queue creation turns into a failed ioctl.
+## Phase 6: Local tree
+- **6.1** The tree is v7.3.6. The allocation is at
+  `drivers/misc/genwqe/card_ddcb.c:1055` and `free_ddcb_queue()` is at
+  `card_ddcb.c:1100`. The bug is present.
+- **6.2** The patch applies cleanly.
+- **6.3** `git merge-base --is-ancestor` confirms 01c2f21ae429 is not in
+  this tree, and no alternative fix is present.
 
 ## Phase 7: Subsystem
-
-**Step 7.1:** Record: AMD KFD (compute queue driver under DRM).
-Important for users of GFX12.1 compute, not core kernel.
-
-**Step 7.2:** Record: The file is actively maintained inside this
-release (MQD size, EOP, restore, CU mask). The allocator bug is original
-to the GFX12.1 manager, not a regression from last week.
+- **7.1** `drivers/misc/genwqe` is the IBM GenWQE PCIe accelerator
+  driver. It is PERIPHERAL.
+- **7.2** The driver gets little activity, mostly treewide changes and
+  small fixes.
 
 ## Phase 8: Impact and risk
-
-**Step 8.1:** Record: Driver-specific and hardware-specific. Only
-GFX12.1 KFD compute queues with CWSR enabled, which is the default.
-
-**Step 8.2:** Record: Trigger is creating on the order of a few hundred
-compute queues (fewer if `NUM_XCC` > 1). That is a normal ROCm/KFD
-workload, not an error-injection path. Reachable from the create-queue
-ioctl by anyone who can use `/dev/kfd`. Not a timing race.
-
-**Step 8.3:** Record: Failure mode is `-ENOMEM` from queue creation. The
-machine does not oops, deadlock, or corrupt data. Severity HIGH for
-affected compute jobs (they cannot use the queue count the driver
-advertises), not CRITICAL in the crash/corruption sense.
-
-**Step 8.4:** Record: Benefit is high for GFX12.1 compute users on this
-stable tree: queue creation is no longer capped by a pool that was sized
-for 768-byte MQDs. Risk is low: one function, same GTT domain, free path
-already present, same failure return if the BO allocation itself fails.
-Benefit outweighs risk.
+- **8.1** Only users with GenWQE hardware are affected.
+- **8.2** It triggers on each teardown cycle: driver unbind/rebind, PCI
+  error recovery, health-thread recovery, or bitstream reload. There is
+  no unprivileged trigger.
+- **8.3** The failure is a small leak (under 1 KB) per cycle, which
+  grows with repeated recovery or rebind. Severity is LOW-MEDIUM.
+- **8.4** The benefit is modest but real. The risk is minimal: 3 lines
+  that mirror the adjacent `ddcb_req` free, and I verified there is no
+  UAF exposure. The ratio favours backporting.
 
 ## Phase 9: Synthesis
+- **For:** it is a real, long-standing leak (present since v3.14) on
+  remove and recovery paths, not a one-time init leak. The fix is
+  trivially correct, applies cleanly, has no dependencies, and was sent
+  to the maintainer and applied by Greg.
+- **Against:** the driver is peripheral, the leak is small per
+  occurrence, nobody reported it, and the patch has no review tags.
+- **Unresolved:** none that affects the decision.
 
-**Step 9.1:** For: real ioctl failure below the documented queue limit;
-code is in v7.3.6; fix is small; free path and allocator API already
-match; reviewed by the KFD maintainer; same pattern already used for
-GFX9. Against: not a crash, leak, or security bug; no external bug
-report; per-queue BOs use more memory than pool slices; it was posted
-inside a 15-patch GFX12.1 series. That series context does not create a
-dependency. Unresolved: exact XCC count of shipping GFX12.1 SKUs (the
-bug exists at 1 XCC; more XCCs make it worse). lore review comments
-beyond the mail-archive copy could not be read.
+Stable rules checklist:
+1. Obviously correct: PASS. It mirrors the existing `ddcb_req` free, and
+   the teardown order rules out a UAF.
+2. Fixes a real bug: PASS. The leak is confirmed in this tree's code.
+3. Important issue: PASS, but marginal. It is a recurring leak on
+   teardown and recovery paths, low severity.
+4. Small and contained: PASS. 3 lines, one function.
+5. No new features or APIs: PASS.
+6. Applies to the local tree: PASS. `git apply --check` succeeds.
 
-**Step 9.2:**
-1. Obviously correct and tested? PASS. Straight if/else, maintainer
-   review, free path already distinguishes kernel BOs. No separate
-   `Tested-by`.
-2. Fixes a real bug that affects users? PASS. Compute queue creation
-   returns failure once the undersized pool is full.
-3. Important issue? PASS as a serious functional failure of the compute
-   driver. It is not a panic, corruption, or deadlock.
-4. Small and contained? PASS. One function, about 23 lines.
-5. No new features or APIs? PASS. Allocation strategy only. The ioctl is
-   unchanged.
-6. Can apply to this tree? PASS. The buggy function and the helpers it
-   calls are in v7.3.6.
+No exception category applies. The decision is YES: a zero-risk,
+obviously correct leak fix in a teardown path that repeats on recovery
+and rebind cycles.
 
-**Step 9.3:** Record: Not a device ID, quirk, DT, build, or
-documentation exception.
-
-**Step 9.4:** Backport it to this tree. GFX12.1 support and the
-undersized sub-allocator are both in v7.3.6. Dedicated kernel BOs are
-what let compute queue creation reach the limit the driver already
-exposes, and the cleanup path for those BOs is already in the tree.
-
-Verification:
-- [Phase 1] Parsed subject and body from the candidate message. Tags:
-  Alex Sierra SOB, Felix Kuehling Reviewed-by, Alex Deucher SOB. No
-  Fixes, Reported-by, Link, or Cc stable.
-- [Phase 2] Diff is only `allocate_mqd()` in `kfd_mqd_manager_v12_1.c`:
-  CWSR compute queues call `amdgpu_amdkfd_alloc_kernel_mem()`; other
-  queues stay on `kfd_gtt_sa_allocate()`.
-- [Phase 2] `kfd_free_mqd_cp()` (`kfd_mqd_manager.c`) frees
-  `mqd_mem_obj->mem` via `amdgpu_amdkfd_free_kernel_mem()` and otherwise
-  uses `kfd_gtt_sa_free()`.
-- [Phase 2] `amdgpu_amdkfd_alloc_kernel_mem()` signature matches the
-  call, including the trailing `bool`; `false` skips
-  `AMDGPU_GEM_CREATE_CP_MQD_GFX9`.
-- [Phase 3] `git blame` on `allocate_mqd()`: sub-allocator path from
-  `01bbc4a4b9478`; size math from `2bddc36c12191`. Both are ancestors of
-  HEAD.
-- [Phase 3] `git show 2bddc36c12191`: previous size was `MQD_SIZE` (`2 *
-  PAGE_SIZE`) times `NUM_XCC`, so the oversized request predates the
-  align change.
-- [Phase 3] `git log --grep='dedicated kernel memory'` on
-  `drivers/gpu/drm/amd/amdkfd/` returned nothing. The fix is not in this
-  tree.
-- [Phase 4] lore and git.kernel.org returned Anubis challenge pages. `b4
-  dig` not run: no local SHA.
-- [Phase 4] mail-archive msg149454: patch 08/15, 21 Aug 2026, same diff,
-  Reviewed-by Felix Kuehling, no thread replies. Also listed in the drm-
-  next-7.4 pull.
-- [Phase 5] Callers: `create_queue_nocpsch`, `create_queue_cpsch`,
-  `kfd_kernel_queue_init`. Ioctl path: `kfd_ioctl_create_queue` →
-  `pqm_create_queue` → `dqm->ops.create_queue`.
-- [Phase 5] CWSR default: `cwsr_enable = 1` in `amdgpu_drv.c`;
-  `kfd_cwsr_init()` sets `cwsr_enabled` for GC 12.1.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile `7.3.6`. Current
-  `allocate_mqd()` still calls `kfd_gtt_sa_allocate()` only.
-- [Phase 6] Pool budget: 4096 * 768 = 3,145,728 (`kfd_device.c`,
-  `MQD_SIZE_ALIGNED`, `KFD_MAX_NUM_OF_QUEUES_PER_DEVICE_DEFAULT`). MQD
-  object is 8192 bytes after `AMDGPU_MQD_SIZE_ALIGN` (`v12_structs.h`
-  offset 1023, `amdgpu_mes.h`, `amdgpu_gart.h`).
-- [Phase 8] Failure is `-ENOMEM` from `kfd_gtt_sa_allocate()` when the
-  bitmap is exhausted, propagated as a failed create-queue ioctl. No
-  oops path in this change.
-- UNVERIFIED: Shipping GFX12.1 XCC count. UNVERIFIED: any lore replies
-  that mail-archive did not index. UNVERIFIED: a named user report
-  beyond the commit text.
+## Verification
+- [Phase 1] Parsed the tags: author SoB, Greg SoB and Link: only. No
+  Reported-by, Tested-by, Reviewed-by or Fixes:.
+- [Phase 2] Read `setup_ddcb_queue()` and `free_ddcb_queue()` in the
+  tree (`card_ddcb.c:1021-1114`). Confirmed `ddcb_waitqs` is allocated
+  at line 1055 and never freed.
+- [Phase 2] Read `genwqe_finish_queue()`,
+  `genwqe_release_service_layer()` and `queue_wake_up_all()`
+  (`card_ddcb.c:1305-1410`), and `genwqe_stop()` (`card_base.c:562`).
+  Confirmed `free_irq`, `kthread_stop` and the device removal all happen
+  before the free, and that the `ddcb_queue_initialized()` guards
+  protect a second call.
+- [Phase 3] `git blame`: the allocation and free logic come from
+  eaf4722d4645c6 (2013), and `git describe --contains` places it in
+  v3.14-era history.
+- [Phase 3] `git log origin/master -- drivers/misc/genwqe/`: upstream
+  commit is 01c2f21ae42938f3b06e2e8f19e613b55eaf5c27, first in
+  next-20261002. It is standalone.
+- [Phase 3] `git apply --check` of the upstream patch on v7.3.6
+  succeeds.
+- [Phase 4] `b4 dig -a`: single v1. `b4 dig -w`: the maintainer
+  haver@linux.ibm.com, Arnd and Greg were on Cc. `b4 dig -m`: the thread
+  has only the patch, no replies.
+- [Phase 4] A lei search of card_ddcb.c patches since 2026-08 shows only
+  this patch and comment-typo patches. A search of the stable list finds
+  no genwqe item other than d401772a9e18e.
+- [Phase 5] grep found the `free_ddcb_queue()` callers and the six
+  `genwqe_stop()` callers in `card_base.c`.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git merge-base --is-
+  ancestor 01c2f21ae429 HEAD` confirms it is not in the tree.
+- [Phase 8] `GENWQE_DDCB_MAX` is 32 (`card_base.h:42`), so the leak is
+  32 wait-queue heads per teardown.
 
 **YES**
 
- .../drm/amd/amdkfd/kfd_mqd_manager_v12_1.c    | 23 +++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+ drivers/misc/genwqe/card_ddcb.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c
-index 864d9963d31c1..b1fd988cbcfc9 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c
-@@ -143,12 +143,31 @@ static struct kfd_mem_obj *allocate_mqd(struct mqd_manager *mm,
- 	u32 mqd_size = AMDGPU_MQD_SIZE_ALIGN(mm->mqd_size);
- 	struct kfd_node *node = mm->dev;
- 	struct kfd_mem_obj *mqd_mem_obj;
-+	int retval;
+diff --git a/drivers/misc/genwqe/card_ddcb.c b/drivers/misc/genwqe/card_ddcb.c
+index 969178573940f..c7261b5883c55 100644
+--- a/drivers/misc/genwqe/card_ddcb.c
++++ b/drivers/misc/genwqe/card_ddcb.c
+@@ -1103,6 +1103,9 @@ static void free_ddcb_queue(struct genwqe_dev *cd, struct ddcb_queue *queue)
  
- 	if (q->type == KFD_QUEUE_TYPE_COMPUTE)
- 		mqd_size *= NUM_XCC(node->xcc_mask);
+ 	queue_size = roundup(queue->ddcb_max * sizeof(struct ddcb), PAGE_SIZE);
  
--	if (kfd_gtt_sa_allocate(node, mqd_size, &mqd_mem_obj))
--		return NULL;
-+	if (node->kfd->cwsr_enabled && (q->type == KFD_QUEUE_TYPE_COMPUTE)) {
-+		mqd_mem_obj = kzalloc(sizeof(struct kfd_mem_obj), GFP_KERNEL);
-+		if (!mqd_mem_obj)
-+			return NULL;
-+		retval = amdgpu_amdkfd_alloc_kernel_mem(node->adev,
-+			mqd_size,
-+			AMDGPU_GEM_DOMAIN_GTT,
-+			&(mqd_mem_obj->mem),
-+			&(mqd_mem_obj->gpu_addr),
-+			(void *)&(mqd_mem_obj->cpu_ptr), false);
++	kfree(queue->ddcb_waitqs);
++	queue->ddcb_waitqs = NULL;
 +
-+		if (retval) {
-+			kfree(mqd_mem_obj);
-+			return NULL;
-+		}
-+	} else {
-+		retval = kfd_gtt_sa_allocate(node, mqd_size, &mqd_mem_obj);
-+		if (retval)
-+			return NULL;
-+	}
+ 	kfree(queue->ddcb_req);
+ 	queue->ddcb_req = NULL;
  
- 	return mqd_mem_obj;
- }
 -- 
 2.53.0
 
