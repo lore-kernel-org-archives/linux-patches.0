@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874963;
-	b=2HjrrSWZlvfnOgcerax+UFVaxhJCVVyiiGCjlyOlnqe4SbFv3bZNM3JFRMuqayHlvXPJ
-	 BURgVrHxleS/yRGZqmanKXZPaskzVdlFv8t0ZidmgJkOl97V9+SHn+DFbnt06C208FKSW
-	 WVTOtP60EWv5p/hC/+lxvpojHJ4casPywdRCWF2GAhWs8BVR14xHakUmFpZVrRUYAtwp3
-	 POjdqEMPu6oGJzhgIdquwPnHW/8L5SMN4Lnq2XFWn3msvnS35wWf5j/2y7DQmYG+iKzSJ
-	 GgmV7IZgl11SoSjG/DdBXZ1mukCw8+W89mdJcWAR4qlfXOcLeF3Gx0rCyODQrDwsJgw==
+	t=1797874965;
+	b=bLZsYzskWS4nMjGermfkjHvK45uBFrZWfjUeBngZncUKqq0RtB+GBD82ZPyG3ivVMET3
+	 0rfTAQfqVy+KexpP6rRA4ANhZal8PscBfm73eSogMMYz4pi5GbVY6fzsD33+vN3uxC2nG
+	 nOk+fjhx6kqkk7xvNRjHe35mNi+52YL1JmT/Y53rOPpvEGbI2Wi2U6BexssNdxIs+SO1g
+	 TMeWFrH/Tn6MMKtLoDy5F9mcrG7xZFcvtZIVL2Do88q63q+nsoheLAvF1HbkDOcPNPIbf
+	 VCqUwBngL083kAQrz0uS6huuQA7mmJjdzjaoiS+5mN8nepqSjMZhHcJxfQyZzDm1GHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874963;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874965;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=O/Ci0CYVLkTJzWvfVEQobD9jHfs1g+HFU5kP4pUp7sA=;
-	b=Aoe5jYsU4Bzj2KM3L2Iz88xfa0iD0NxoaKiFNGel04gFhL0x6m7W5CMo20Nk1K/SJ3F5
-	 25hS7KMxpx2MkhFXjmF9EBRy2+WWh7cc/ySnd0H22C95IgBUawIEQ9tESluIcYrMNYQqX
-	 aopGu66k1XV3TNS8M+/YyHl8VACai/yAAXvJmvOXU5gO5T1qCr/IRAq22wpoK9V76Sjlx
-	 5yK6ENjDVmg+j04whaGYp6Y0HpxJHFx9nJimIQD+BR15toDxrnhJpYY+dDoCIu+pzF5eC
-	 nQkZhIgz4piN89Ce8ERDfJZHDQW4NTCkffl/GXrRZsP0QOHTq/He6G3RNy471g/oe8g==
+	bh=1ER2divek8n83e6H+RHq+MuWdgh2KDo8RXmZ6p7iuVI=;
+	b=tHBaQYcuavLLLtv8Ddc5MQWOUR2LSK2WPiz0+9fkqo4FaWr9tZTilMlPr2y77qYJOSAc
+	 PwYy1IyuOFsOkzFQdEEA9sMSrPSGpNAYylsL7Q1YAsDJxK5ZREVCS2glVSuwlTzP5PwJj
+	 l2vsx6C1ktOBupHTbCDyQJbR3eO7YxkwkOgYJOzOYQJCQcCj4pLQsajVhxiuJsOYr1HCE
+	 uIf80uzX14WeIVsmsERP9bRFv9yq4/iSff3Gf9rghQMfenVAC5iehGugvRKoX/RkNN3Hp
+	 aIUT2yIcAVoGSKBeNeJMBufELVH/yDGsu4eliKmrVxINSui8MC2F+G8fXFLjG6CCSQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HOShB6Fs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsI4F6kZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C066160730EC;
-	Mon, 21 Dec 2026 17:42:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80268616910A;
+	Mon, 21 Dec 2026 17:42:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HOShB6Fs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B75321F000DE;
-	Mon, 21 Dec 2026 17:42:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsI4F6kZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65BDA1F000DD;
+	Mon, 21 Dec 2026 17:42:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874963;
-	bh=O/Ci0CYVLkTJzWvfVEQobD9jHfs1g+HFU5kP4pUp7sA=;
+	s=k20260515; t=1797874965;
+	bh=1ER2divek8n83e6H+RHq+MuWdgh2KDo8RXmZ6p7iuVI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HOShB6FsgSVYCPsbjhSUQN/0/InWmHTxg+gN642kVNZi7MooO2un1zrOphUyj0VII
-	 96R3ThAQdchmmmXSbDzYTWBISYnYobjwdA176g+aKQeh5LMuJNFbNSj2SbNdR9TpnO
-	 D0xiUmqT4UhCmvP5G1wT+JXHRzJnbqlMqWPdimfY46yyeruSoxotXGRLs+i8jHPI6t
-	 mWf17bKoYfytjRujpvtVATYzx8BYxR6Me4+Vw7Pte1IO9Nci5v5VhG8PCYAL7EmY35
-	 Sydy5u+p9KvDLWCGrsA5qMeAt0JklvCUX80ABeRf1PDv+ObseQTUXhJ790rMHEZ+eg
-	 4j3Jz1sEJ5++w==
+	b=hsI4F6kZmeqJi392RmNWPfF90ah7+0Pr3PzfDLWzDKUoZa9WG+dBBDoujIB5hyEfj
+	 mTwXv3wEbzeco0nzB0CBLxl0sIVdw9/DIzWSoYFYkfWmfV9DYOX+ympr25IJj3YncK
+	 X5pMsVlAC77aehRBUPJYRrJz/jVjWle7uPV5jhvJp72SZS4D4c1Fa0fdMLDErwvbx6
+	 4hXzPcBiYdWrybO2y1uAu15t9HBefFpyxThUXhuvY0LRo1AUYrxrPOSYnHHVC8N72t
+	 q1BZUAkK5skDbipYOZ6Er1Ix2CRROeQZAVuYLguOvjFbFdu2UB5ACYd77TKMJoaCDs
+	 jfWy0l5N+MmWg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Takashi Iwai <tiwai@suse.de>,
+Cc: Benjamin Marzinski <bmarzins@redhat.com>,
+	Mikulas Patocka <mpatocka@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	agk@redhat.com,
+	snitzer@kernel.org,
+	dm-devel@redhat.com,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: pcmtest: Use platform_device_register_simple()
-Date: Mon, 21 Dec 2026 12:04:38 -0500
-Message-ID: <20261221171316.1184659-963-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] dm-mpath: check values in hst_status while holding spinlock
+Date: Mon, 21 Dec 2026 12:04:39 -0500
+Message-ID: <20261221171316.1184659-964-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,351 +71,305 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Takashi Iwai <tiwai@suse.de>
+From: Benjamin Marzinski <bmarzins@redhat.com>
 
-[ Upstream commit 7973a5fb95d106369b8e77ac88c38136b2aeb865 ]
+[ Upstream commit 17383c7b81b9fa0736bae1db21fed200eff3c6e3 ]
 
-It's more standard for this kind of device that doesn't need any
-special handling.  This allows us to delete the stub release callback.
+To keep the values of pi->historical_service_time,
+pi->outstanding, and pi->stale_after consistent, get them while
+holding a spin_lock in hst_status(), like all other accesses do.
 
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261007172533.14667-4-tiwai@suse.de
+Signed-off-by: Benjamin Marzinski <bmarzins@redhat.com>
+Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `7973a5fb95d1` to the checked-out v7.3.6 tree, with one
-adjustment: pass platform device ID `0` to preserve `pcmtest.0`.** The
-commit fixes a missing reference drop on failed registration. It also
-moves the device and its release callback out of module-owned storage,
-which matters when final device cleanup runs after module unload. The
-upstream ID `-1` would unnecessarily rename the device in sysfs. [Local
-registration path](/home/sasha/linux-cve/sound/drivers/pcmtest.c:732) ·
-[Platform device naming](/home/sasha/linux-
-cve/drivers/base/platform.c:785)
+Backport `17383c7b81b9` to the checked-out **v7.3.6** tree. An
+administrator querying a busy multipath device can receive a service-
+time estimate, outstanding I/O count, and staleness deadline from
+different moments. The fix takes the same per-path lock that protects
+the writers. I verified that a three-way merge brings across exactly
+three lines and that the resulting selector compiles. Neither earlier
+patch in the series is required.
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `ALSA: pcmtest:` · **Use** · Convert the virtual sound
-card to `platform_device_register_simple()`. |
-| 1.2 Tags | `Signed-off-by: Takashi Iwai <tiwai@suse.de>` and `Link:
-https://patch.msgid.link/20261007172533.14667-4-tiwai@suse.de` are the
-complete trailers. There are no reporter, tester, reviewer,
-acknowledgment, `Fixes`, or stable trailers. |
-| 1.3 Body | Iwai describes standardizing device registration and
-removing an empty release callback. The message gives no symptom,
-affected version, crash trace, or test result. |
-| 1.4 Hidden fix | The conversion changes who owns the device until its
-last reference is dropped. It also selects a registration helper that
-balances the initial reference on failure. Both differences are
-verifiable in v7.3.6. [Old registration contract](/home/sasha/linux-
-cve/drivers/base/platform.c:888) · [New helper’s error
-path](/home/sasha/linux-cve/drivers/base/platform.c:970) |
+- **1.1 Record:** The subsystem is `dm-mpath` and the verb is “check.”
+  The stated intent is to read three related path statistics while
+  holding their spinlock.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Benjamin
+  Marzinski <bmarzins@redhat.com>` and `Signed-off-by: Mikulas Patocka
+  <mpatocka@redhat.com>`. There are no other trailers.
+- **1.3 Record:** The author identifies inconsistent status values and
+  attributes them to an unlocked read. The message gives no affected
+  version, user report, reproducer, sanitizer finding, or crash trace.
+- **1.4 Record:** The cover letter calls the series minor cleanups. This
+  patch fixes a data race: I/O completion updates all three fields
+  inside one critical section, while the existing status reader can
+  observe that update partway through. [Original
+  submission](https://lore.kernel.org/dm-
+  devel/20261008202809.1976567-4-bmarzins@redhat.com/) · [Local
+  completion handler](/home/sasha/linux-cve/drivers/md/dm-ps-historical-
+  service-time.c:492)
 
 ### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `sound/drivers/pcmtest.c`, **10 insertions
-and 13 deletions**. Four hunks cover the release callback, declarations,
-`mod_init()`, and `mod_exit()`. |
-| 2.2 Before and after | **Hunk 1** removes the empty callback. **Hunk
-2** replaces the static device object with a pointer and shares the
-driver-name constant. **Hunk 3** registers a core-allocated device,
-propagates `PTR_ERR()` on failure, and unregisters the returned pointer
-if driver registration fails. **Hunk 4** uses that pointer at module
-exit. |
-| 2.3 Mechanism | The old `platform_device_register()` initializes a
-reference even when adding the device fails. pcmtest then cleans up
-debugfs and its pattern buffers but skips `platform_device_put()`. The
-new helper drops that reference. On successful registration, the
-platform core owns the allocated device, a copy of its name, and its
-release function through final cleanup. [Driver
-unwind](/home/sasha/linux-cve/sound/drivers/pcmtest.c:729) · [Platform
-allocation](/home/sasha/linux-cve/drivers/base/platform.c:630) |
-| 2.4 Quality and risk | The ownership change is contained. The
-compatibility issue is the ID: the old static initializer gives it `0`,
-producing `pcmtest.0`. Upstream passes `-1`, producing `pcmtest`. The
-bus uses that name for its sysfs link. Passing `0` preserves the path
-and both lifetime fixes. [Naming switch](/home/sasha/linux-
-cve/drivers/base/platform.c:785) · [Bus link
-creation](/home/sasha/linux-cve/drivers/base/bus.c:583) |
+- **2.1 Record:** One file, `drivers/md/dm-ps-historical-service-
+  time.c`, gains three lines and loses none. Both hunks are in
+  `hst_status()`.
+- **2.2 Record:** The first hunk declares `unsigned long flags`. The
+  second wraps the existing per-path `STATUSTYPE_INFO` formatting call
+  in `spin_lock_irqsave()` and `spin_unlock_irqrestore()`. The format
+  string and field order stay identical.
+- **2.3 Record:** `hst_start_io()` increments `outstanding` under
+  `pi->lock`. `hst_end_io()` holds that lock while decrementing
+  `outstanding`, updating `historical_service_time`, and deriving
+  `stale_after` from the new estimate. Acquiring `pi->lock` makes the
+  three values a coherent snapshot for that path. [Status
+  reader](/home/sasha/linux-cve/drivers/md/dm-ps-historical-service-
+  time.c:237) · [I/O writers](/home/sasha/linux-cve/drivers/md/dm-ps-
+  historical-service-time.c:461)
+- **2.4 Record:** `multipath_status()` already holds `m->lock` with IRQs
+  disabled. The new inner lock saves and restores that state. Its body
+  performs bounded integer formatting into a kernel buffer. I found no
+  reverse acquisition of `m->lock` under `pi->lock` in the inspected
+  paths. The regression risk is brief contention with I/O accounting on
+  the queried path. [Outer lock](/home/sasha/linux-cve/drivers/md/dm-
+  mpath.c:1802) · [Formatting macro](/home/sasha/linux-
+  cve/include/linux/device-mapper.h:673)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `315a3d57c64c` introduced the static device, empty release
-callback, and registration call with the original driver. It first
-appeared in the v6.5 development cycle and is an ancestor of this
-checkout. |
-| 3.2 Fixes target | The candidate has no `Fixes:` target.
-Independently, `4ff036f95238` identified the same missing put and added
-it. `2724fbc90e5c` reverted that change while the maintainer pursued a
-driver-core solution. The local core still explicitly requires the
-caller to drop the reference. |
-| 3.3 Related history | `d5d5f80416a3` fixed debugfs and pattern-buffer
-unwind. `67285ef93662` fixed a sound-card leak in `pcmtst_probe()`.
-Those fixes cover different resources. |
-| 3.4 Author | `MAINTAINERS` lists Takashi Iwai as a sound subsystem
-maintainer and Ivan Orlov as the pcmtest maintainer. Iwai’s local
-history includes both the pcmtest probe-leak and PCM-pointer fixes.
-[Sound maintainers](/home/sasha/linux-cve/MAINTAINERS:25610) · [pcmtest
-maintainer](/home/sasha/linux-cve/MAINTAINERS:29087) |
-| 3.5 Prerequisites | The helper and error-pointer APIs exist locally.
-All four hunks apply, and the patched driver compiles against this tree
-without importing another series member. |
+- **3.1 Record:** `git blame` attributes the unlocked reads to
+  `2613eab11996`, which introduced the Historical Service Time selector.
+  Ancestry checks place it in v5.8-rc1 and v5.8, outside v5.7, and in
+  the local `HEAD`.
+- **3.2 Record:** There is no `Fixes:` trailer to follow. Inspection of
+  the blamed introduction independently confirmed that the original
+  status reader lacked the lock.
+- **3.3 Record:** Upstream, `fe9d8c26ab25` simplified weight setup and
+  `eba776a4d9e4` changed repeat-count handling immediately before this
+  fix. The second commit changed an adjacent line in the table-status
+  branch, which explains the patch-context mismatch.
+- **3.4 Record:** Both Marzinski and Patocka are listed device-mapper
+  maintainers. The file-limited author history confirms Marzinski wrote
+  the other two patches and has contributed other DM locking fixes.
+  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:7506)
+- **3.5 Record:** The fix has no functional prerequisite. The local tree
+  already has `pi->lock`, its initialization, and both protected
+  writers. Applying the locking change alone preserved the local repeat-
+  count behavior.
 
-### Phase 4 — Mailing lists
+### Phase 4 — Mailing list
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched **v3 3/7** by patch
-ID. The cover letter says patch 3 was added in v2 as a simplification.
-Its v2 and v3 diffs have identical patch IDs. The retrieved replies
-discuss patch 7. I found no objection, test report, or stable nomination
-for patch 3 in those threads. [Submission](https://lore.kernel.org/all/2
-0261007172533.14667-4-tiwai@suse.de/) · [Revision history](https://lore.
-kernel.org/all/20261007172533.14667-1-tiwai@suse.de/) |
-| 4.2 Participants | `b4 dig -w` listed Iwai, `linux-
-sound@vger.kernel.org`, and `linux-kernel@vger.kernel.org`. The
-retrieved discussion establishes no independent review of this patch. |
-| 4.3 Bug report | In April, Guangshuo Li reported the registration
-reference leak from static analysis and manual review. Iwai’s replies
-explain the subsequent revert. I found no runtime incident or affected-
-user count in that thread. [Original report and discussion](https://lore
-.kernel.org/all/20260415193138.3861297-1-lgs201920130244@gmail.com/) |
-| 4.4 Series | Patch 2 fixes the separate `snd_card` probe leak. Its
-reporter and evidence belong to patch 2. The cover letter explicitly
-distinguishes the two changes. [Patch
-2](https://lore.kernel.org/all/20261007172533.14667-3-tiwai@suse.de/) |
-| 4.5 Stable history | The stable archive returned correspondence about
-the earlier missing-put fix. The candidate-subject query returned no
-match. Some archive requests failed, so an exhaustive absence of later
-discussion is unverified. |
+- **4.1 Record:** `b4 dig` matched the submission by patch ID. It was
+  v1, patch 3/3, posted October 8, 2026. The only reply in the recovered
+  thread was Patocka accepting all three patches. It contained no
+  objection, revision request, test result, or stable nomination.
+  [Series thread](https://lore.kernel.org/dm-
+  devel/20261008202809.1976567-1-bmarzins@redhat.com/T/) · [Maintainer
+  reply](https://lore.kernel.org/dm-
+  devel/9ade9725-7a00-3702-6e3e-4afebef9f836@redhat.com/)
+- **4.2 Record:** `b4 dig -w` identified Marzinski, Patocka, Mike
+  Snitzer, Alasdair Kergon, and `dm-devel@lists.linux.dev`. Patocka’s
+  reply establishes his acceptance. The recipient list alone establishes
+  no individual review by the others.
+- **4.3 Record:** Neither the commit nor the recovered thread links a
+  bug report. The number of affected users is unverified.
+- **4.4 Record:** The cover letter and both sibling patches confirm that
+  weight calculation and table repeat-count reporting are separate
+  changes. Neither supplies synchronization used by patch 3.
+- **4.5 Record:** The stable archive mirror returned no matches for the
+  subject phrase or for the combination of `historical_service_time` and
+  `stale_after`. I found no stable-specific nomination or objection in
+  those searches.
 
 ### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | `mod_init()` and `mod_exit()` change.
-`pcmtst_pdev_release()` is removed. No PCM operation or probe function
-body changes. |
-| 5.2 Callers | `module_init()` and `module_exit()` register the
-lifecycle entry points. The device core calls the old callback through
-`dev->release`. [Lifecycle declarations](/home/sasha/linux-
-cve/sound/drivers/pcmtest.c:762) · [Device release](/home/sasha/linux-
-cve/drivers/base/core.c:2616) |
-| 5.3 Callees | `platform_device_register_simple()` delegates to
-`platform_device_register_full()`, which allocates the device and
-handles add failures. `platform_device_unregister()` deletes the device
-and drops its reference. [Helper contract](/home/sasha/linux-
-cve/include/linux/platform_device.h:208) · [Unregister
-implementation](/home/sasha/linux-cve/drivers/base/platform.c:908) |
-| 5.4 Reachability | With `CONFIG_DEBUG_KOBJECT_RELEASE`, the last put
-schedules delayed cleanup using work embedded in the kobject. The module
-unload path can free pcmtest’s data and text after `mod_exit()` returns,
-before that work finishes. The old embedded device and callback
-therefore have a concrete lifetime hazard. Direct module load and unload
-require `CAP_SYS_MODULE`. [Delayed cleanup](/home/sasha/linux-
-cve/lib/kobject.c:701) · [Module unload](/home/sasha/linux-
-cve/kernel/module/main.c:804) · [Module memory
-release](/home/sasha/linux-cve/kernel/module/main.c:1397) |
-| 5.5 Similar patterns | The local ALSA dummy and loopback drivers both
-use `platform_device_register_simple()` with explicit numeric instance
-IDs. [Dummy](/home/sasha/linux-cve/sound/drivers/dummy.c:1181) ·
-[Loopback](/home/sasha/linux-cve/sound/drivers/aloop.c:2052) |
+- **5.1 Record:** `hst_status()` is the sole modified function. It is
+  registered as `hst_ps.status`. [Callback
+  registration](/home/sasha/linux-cve/drivers/md/dm-ps-historical-
+  service-time.c:523)
+- **5.2 Record:** `multipath_status()` calls the selector for the
+  priority group and for each path. The changed branch runs for a non-
+  null path in INFO mode. The competing writers run through both
+  request-based and bio-based multipath mapping and completion.
+  Successful completion can reach the writer without acquiring the
+  status reader’s `m->lock`. [Per-path status call](/home/sasha/linux-
+  cve/drivers/md/dm-mpath.c:1884) · [Request and bio
+  completion](/home/sasha/linux-cve/drivers/md/dm-mpath.c:1646)
+- **5.3 Record:** Inside the new critical section, `DMEMIT` calls
+  `scnprintf()` if buffer space remains. The status ioctl copies the
+  result to userspace later. [Formatting](/home/sasha/linux-
+  cve/include/linux/device-mapper.h:673) · [Userspace
+  copy](/home/sasha/linux-cve/drivers/md/dm-ioctl.c:2233)
+- **5.4 Record:** `DM_TABLE_STATUS` reaches `table_status()` →
+  `retrieve_status()` → `multipath_status()` → `hst_status()`.
+  `DM_DEV_WAIT` can also return target status after an event. The
+  control ioctl requires `CAP_SYS_ADMIN`. [Status
+  dispatch](/home/sasha/linux-cve/drivers/md/dm-ioctl.c:1392) ·
+  [Capability check](/home/sasha/linux-cve/drivers/md/dm-ioctl.c:2179)
+- **5.5 Record:** The closest comparison is in the same driver.
+  `hst_fill_compare()` already takes `pi->lock` to read these exact
+  three fields for path selection. The sibling queue-length and service-
+  time selectors use atomic reads for their live counters. [HST
+  comparison reader](/home/sasha/linux-cve/drivers/md/dm-ps-historical-
+  service-time.c:345)
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138`. The static device, empty callback, and missing put are
-present in this checkout. [Static device](/home/sasha/linux-
-cve/sound/drivers/pcmtest.c:608) |
-| 6.2 Application | `git apply --check --verbose` accepted all four
-hunks with line offsets. I compiled both the upstream form and the ID-
-preserving form as `pcmtest.o` against the local build tree. |
-| 6.3 Equivalent fixes | The local driver still takes the unbalanced
-registration-error path and unregisters a module-owned device. Neither
-the probe fix nor the debugfs module-pin fix resolves those two issues.
-|
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138`. The unlocked status read is present at lines 252–253.
+  The local build configuration disables `CONFIG_DM_MULTIPATH`, so the
+  defect applies to kernels built from this tree with the HST selector
+  enabled. [Local read](/home/sasha/linux-cve/drivers/md/dm-ps-
+  historical-service-time.c:252) · [HST
+  configuration](/home/sasha/linux-cve/drivers/md/Kconfig:496)
+- **6.2 Record:** Default `git apply --check` rejected the second hunk
+  because the local table branch emits `"0 "` where the upstream context
+  prints `pi->repeat_count`. A two-line-context diff passed. A three-way
+  file merge independently produced exactly the intended three
+  additions, and the merged x86-64 selector object compiled against this
+  checkout.
+- **6.3 Record:** The direct source inspection and file-limited history
+  found no equivalent local fix. The status read still lacks the
+  writers’ lock.
 
 ### Phase 7 — Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL.** `CONFIG_SND_PCMTEST` selects a
-virtual ALSA test driver and depends on `DEBUG_FS`. The affected code
-manages that driver’s device. [Kconfig](/home/sasha/linux-
-cve/sound/drivers/Kconfig:112) |
-| 7.2 Activity | The latest 20 commits under `sound/drivers/` include
-pcmtest changes to its enable parameter, fill mode, debugfs file
-ownership, probe cleanup, and PCM pointer handling. The device ownership
-pattern dates to the driver’s introduction. |
+- **7.1 Record:** **IMPORTANT.** This is device-mapper multipath,
+  specifically the optional Historical Service Time path selector. The
+  affected interface reports block-path statistics.
+  [Kconfig](/home/sasha/linux-cve/drivers/md/Kconfig:496)
+- **7.2 Record:** The local DM history includes recent locking, crash,
+  and I/O fixes. The HST file’s most recent local changes were
+  allocation conversions. Blame shows the affected read dates to the
+  selector’s introduction.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Systems that enable pcmtest. The unload hazard
-concerns modular builds. The workspace’s current `.config` disables
-pcmtest, but the checked-out tree supports it as a module. |
-| 8.2 Trigger | The reference leak needs a failed device registration
-during initialization. The demonstrated source-level unload hazard
-involves deferred final cleanup. Ordinary PCM reads and writes do not
-call the changed functions. Trigger frequency in deployed systems is
-unverified. |
-| 8.3 Severity | **HIGH** for possible access to freed module storage
-during deferred cleanup. **LOW** for the isolated failed-initialization
-reference leak. The source establishes the lifetime mismatch. I did not
-observe a crash or verify a security exploit. |
-| 8.4 Trade-off | The affected population is narrow, but the conversion
-removes a memory-lifetime hazard and gives the error path a balanced
-reference. Regression risk is low with ID `0`. The verbatim upstream
-patch carries the additional sysfs rename. |
+- **8.1 Record:** The affected population is administrators and
+  monitoring software reading status for a multipath device configured
+  with `historical-service-time`.
+- **8.2 Record:** A status query must overlap I/O accounting on the same
+  path. This is reachable during normal operation with active I/O. The
+  query requires `CAP_SYS_ADMIN`. No field evidence establishes how
+  often an inconsistent result is observed.
+- **8.3 Record:** **MEDIUM for status correctness.** A query can combine
+  a new outstanding count with an older service-time estimate or
+  deadline. The fields are also `u64`, for which the kernel documents a
+  tearing hazard on 32-bit architectures. I did not observe a torn read.
+  The demonstrated consequence is inaccurate telemetry. Path selection
+  already uses its own locked snapshot. [Field
+  declarations](/home/sasha/linux-cve/drivers/md/dm-ps-historical-
+  service-time.c:54) · [Kernel note on tearing](/home/sasha/linux-
+  cve/include/linux/u64_stats_sync.h:6)
+- **8.4 Record:** **Modest benefit, low regression risk.** The patch
+  fixes the existing status interface during ordinary I/O. Its cost is
+  holding one existing per-path lock while formatting three numbers
+  during a query. That trade-off favors backporting.
 
 ### Phase 9 — Synthesis
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** a previously documented reference leak, a
-separately traceable deferred-release hazard, a small change, existing
-helper support, clean application, and successful object builds.
-**Against:** limited driver exposure and the upstream device rename.
-**Unresolved:** runtime incidence, an in-kernel lifetime test, and
-whether any external consumer relies on `pcmtest.0`. |
-| 9.2 Stable criteria | **1. Correct and tested — PASS** for the ID-
-preserving conversion at source, compile, and mocked control-flow level.
-In-kernel execution remains unverified. **2. Real bug — PASS**,
-confirmed reference imbalance and module/device lifetime mismatch. **3.
-Important issue — PASS**, possible access to freed storage. **4. Small
-and contained — PASS**, one driver, +10/−13. **5. No new feature or API
-— PASS**, existing helper and preserved device name. **6. Applies
-locally — PASS**, dry-run application and object compilation succeeded.
-[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:7) |
-| 9.3 Exceptions | None applies. The justification is device lifetime
-and error-path correctness. |
-| 9.4 Decision | Take the conversion for v7.3.6 with
-`platform_device_register_simple(SND_PCMTEST_DRIVER, 0, NULL, 0)`. |
+- **9.1 Record:** The evidence for inclusion is the verified
+  reader/writer race, the userspace-visible result, and a three-line fix
+  that merges and compiles independently. The limiting factors are
+  diagnostic-only impact and the extra lock hold during formatting.
+  Production incidence, live-kernel stress behavior, and contention cost
+  remain unmeasured.
+- **9.2 Record:**
+
+  | Stable criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Matches the writers’ locking.
+  The object compiled, and a focused callback test passed with
+  instrumented locking. |
+  | Fixes a real user-visible bug | PASS | The status ioctl exposes
+  three values that can be sampled across one completion update. |
+  | Fixes an important issue | PASS | The existing interface can give a
+  misleading account of an active storage path. Severity is limited to
+  reporting correctness. |
+  | Small and contained | PASS | Three additions in one function. |
+  | No new feature or API | PASS | The existing status fields, order,
+  and format are preserved. |
+  | Applies to this checkout | PASS | Verified three-way merge and
+  object build. The default textual diff has one context mismatch. |
+
+- **9.3 Record:** No exception category applies. The ordinary bug-fix
+  criterion covers the change. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7)
+- **9.4 Record:** Backport the locking commit on its own to v7.3.6.
 
 ### Verification
 
-- **Phase 1.** Matched the supplied subject to
-  `7973a5fb95d106369b8e77ac88c38136b2aeb865` and read its complete
-  message and trailers.
-- **Phase 2.** Inspected the Git diff and numstat, then read the
-  platform allocation, naming, registration, rollback, and release
-  implementations. Initial reads hit a sandbox space error and succeeded
-  on retry.
-- **Phase 3.** Ran line-limited blame, path-limited file and author
-  history, and ancestry checks. The introducing commit is absent from
-  v6.4 and present in v6.5-rc1 and `HEAD`. Read the earlier leak fix,
-  its revert, the init-unwind fix, the probe fix, and the maintainer
-  entries.
-- **Phase 4.** Ran `b4 dig` with `-a`, `-w`, and `-m`. Read the v2 and
-  v3 mailboxes and the six-message April thread. Compared patch IDs and
-  queried the stable archive for both subjects. Direct web reads failed
-  and some `b4` requests returned HTTP 503. The retrieved messages
-  support the discussion findings above, while exhaustive archive
-  coverage remains unverified.
-- **Phase 5.** Semcode was unavailable. Traced the callers and callees
-  directly through pcmtest, platform and device core, kobject release,
-  module unload, and async synchronization. Checked sibling drivers, PCM
-  operation tables, and sysfs link construction.
-- **Phase 6.** Verified the tag, SHA, Makefile version, local source,
-  and clean patch application. Built both temporary variants and checked
-  their object references to platform registration and unregistration.
-  The two variants differed only in the device ID.
-- **Phase 7.** Checked Kconfig, the driver Makefile, `MAINTAINERS`, the
-  pcmtest documentation and selftest, and the latest 20 subsystem
-  commits.
-- **Phase 8.** Checked the local `.config`, privilege checks, deferred-
-  work implementation, and module memory release. The host ran a
-  different kernel and the checkout lacked a bootable v7.3.6 image.
-  Runtime failure, deployment frequency, and external sysfs consumers
-  remain **unverified**.
-- **Phase 9.** Compared the result with the local stable rules. A
-  temporary harness exercised the actual patched `mod_init()` and
-  `mod_exit()` bodies with mocked helpers. Both variants passed six
-  cases covering disabled initialization, buffer failure, debugfs
-  failure, device-registration failure, driver-registration failure, and
-  successful initialization followed by teardown. These tests verify
-  control flow and error propagation. Kernel-managed deferred release
-  was assessed from source.
+| Phase | Actions and results |
+|---|---|
+| 1 | Identified the checkout using `git describe HEAD`, `git rev-parse
+HEAD`, and the Makefile. Located the candidate with a file-limited
+upstream search after local `master` returned no match. `git show`
+verified the message and trailers. Initial sandbox starts failed because
+`/tmp` had exhausted its inodes. The checkout checks succeeded on retry.
+|
+| 2 | Compared the candidate blobs and inspected the commit diff,
+`DMEMIT`, numeric `scnprintf()` path, and lock scopes. Confirmed three
+additions and one affected status branch. |
+| 3 | Ran line-limited blame, inspected the introducing commit and both
+series predecessors, checked release and `HEAD` ancestry, searched file
+and author histories, and consulted `MAINTAINERS`. |
+| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m` and read all five
+recovered messages. Direct lore web fetches failed. The archive mirror
+independently found the dm-devel submission and returned no stable
+matches for the two searches. |
+| 5 | Semcode was unavailable. `git grep`, `rg`, and direct source reads
+verified callback registration, ioctl dispatch and privilege, both I/O
+modes, formatter behavior, and sibling selectors. |
+| 6 | Ran default and reduced-context apply checks, merged the three
+file versions in a temporary directory, compared the result with `HEAD`,
+and built the merged selector object with Kbuild. The tracked file
+remained untouched. |
+| 7 | Checked HST’s Kconfig and Makefile entries, the local `.config`,
+and the 20 most recent path-limited DM changes. |
+| 8 | Ran the merged `hst_status()` in a userspace harness with an
+instrumented mutex standing in for the spinlock. A reader overlapping a
+held writer lock returned the complete updated tuple. Bounded INFO
+output, TABLE, IMA, no-path output, and lock-state restoration checks
+passed. Live kernel, lockdep, and 32-bit runtime behavior remain
+unverified. |
+| 9 | Checked the six requested criteria against the local stable rules
+and the evidence above. The decision relies on the verified status race
+and tested backport, without assuming a crash, data loss, or security
+impact. |
 
 **YES**
 
- sound/drivers/pcmtest.c | 23 ++++++++++-------------
- 1 file changed, 10 insertions(+), 13 deletions(-)
+ drivers/md/dm-ps-historical-service-time.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/sound/drivers/pcmtest.c b/sound/drivers/pcmtest.c
-index a42d9d818e4ad..66bee8a2ce343 100644
---- a/sound/drivers/pcmtest.c
-+++ b/sound/drivers/pcmtest.c
-@@ -465,10 +465,6 @@ static snd_pcm_uframes_t snd_pcmtst_pcm_pointer(struct snd_pcm_substream *substr
- 	return bytes_to_frames(substream->runtime, v_iter->buf_pos);
- }
- 
--static void pcmtst_pdev_release(struct device *dev)
--{
--}
--
- static int snd_pcmtst_pcm_prepare(struct snd_pcm_substream *substream)
+diff --git a/drivers/md/dm-ps-historical-service-time.c b/drivers/md/dm-ps-historical-service-time.c
+index c4755112287a7..8dc832cef8da9 100644
+--- a/drivers/md/dm-ps-historical-service-time.c
++++ b/drivers/md/dm-ps-historical-service-time.c
+@@ -239,6 +239,7 @@ static int hst_status(struct path_selector *ps, struct dm_path *path,
  {
- 	struct snd_pcm_runtime *runtime = substream->runtime;
-@@ -605,15 +601,14 @@ static int pcmtst_probe(struct platform_device *pdev)
- 	return 0;
- }
+ 	unsigned int sz = 0;
+ 	struct path_info *pi;
++	unsigned long flags;
  
--static struct platform_device pcmtst_pdev = {
--	.name =		"pcmtest",
--	.dev.release =	pcmtst_pdev_release,
--};
-+#define SND_PCMTEST_DRIVER	"pcmtest"
-+
-+static struct platform_device *pcmtst_pdev;
+ 	if (!path) {
+ 		struct selector *s = ps->context;
+@@ -249,8 +250,10 @@ static int hst_status(struct path_selector *ps, struct dm_path *path,
  
- static struct platform_driver pcmtst_pdrv = {
- 	.probe =	pcmtst_probe,
- 	.driver =	{
--		.name = "pcmtest",
-+		.name = SND_PCMTEST_DRIVER,
- 	},
- };
- 
-@@ -729,12 +724,14 @@ static int __init mod_init(void)
- 	err = init_debug_files(buf_allocated);
- 	if (err)
- 		goto err_free_patterns;
--	err = platform_device_register(&pcmtst_pdev);
--	if (err)
-+	pcmtst_pdev = platform_device_register_simple(SND_PCMTEST_DRIVER, -1, NULL, 0);
-+	if (IS_ERR(pcmtst_pdev)) {
-+		err = PTR_ERR(pcmtst_pdev);
- 		goto err_clear_debug;
-+	}
- 	err = platform_driver_register(&pcmtst_pdrv);
- 	if (err) {
--		platform_device_unregister(&pcmtst_pdev);
-+		platform_device_unregister(pcmtst_pdev);
- 		goto err_clear_debug;
- 	}
- 
-@@ -753,7 +750,7 @@ static void __exit mod_exit(void)
- 	free_pattern_buffers();
- 
- 	platform_driver_unregister(&pcmtst_pdrv);
--	platform_device_unregister(&pcmtst_pdev);
-+	platform_device_unregister(pcmtst_pdev);
- }
- 
- MODULE_DESCRIPTION("Virtual ALSA driver for PCM testing/fuzzing");
+ 		switch (type) {
+ 		case STATUSTYPE_INFO:
++			spin_lock_irqsave(&pi->lock, flags);
+ 			DMEMIT("%llu %llu %llu ", pi->historical_service_time,
+ 			       pi->outstanding, pi->stale_after);
++			spin_unlock_irqrestore(&pi->lock, flags);
+ 			break;
+ 		case STATUSTYPE_TABLE:
+ 			DMEMIT("0 ");
 -- 
 2.53.0
 
