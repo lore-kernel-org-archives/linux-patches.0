@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870145;
-	b=GoLVuVjyL2fDY/AmgUtOv8AoVT+K5vvYVOT8nN/oeDnk+Pn7xZWdHtlGsP4ZH1xTbRHW
-	 7rwWJbRwlmUuUdA+kHhmsZgeGru8vxi5yLs5yux7SaiZn3xseCCZiR1BxroChdeNpRaLl
-	 dYoLGvIwvJFO6MHdW//MhkJxDI3ms3nVXYFnIfzUKm3LqRIsov4TeIea6VyPt2ohL9fdd
-	 +9bW0EvldQltvGfRxO4kws5AFWMt6Qj0QLEzaL7CVwQYXJn51X3KnzIaoxEMNxAbwrebS
-	 7YnMutkVGG9CehfvB/Uqvna4Kg5ynA4EHRwRr6pca9yWugE4qxSHsEaklV6muM45vgA==
+	t=1797870147;
+	b=AQ1g53dD3ts3/T2w1gl2ZU/OqhIZiN1nXzRKd4dhSxt2uDRWG5vFoThw2+adCdsvYghG
+	 Ry4+ow2G4bM5qnaPTSa/kek1DX8qm3sdVZ178f1ej4vhFMlo6Rq78HrtTMP83c8fD+NKn
+	 6ciBb9K/SZn0h9Fz/7TKaNAmI9IQnlxOL3ZPtqJNVlpm4243MpWmG6WppGDuhrxK+QwrC
+	 NhKpGPNdGGi8z8+o4OTLLcq7S/x+QjWeCMJS3QbX+sBD8gkU2nLn95R8O+j5lt0V0aiPw
+	 UBnaaOKK3YTJe1mn4y+xF50pmSHTa6sX4InuDEGef0nFypo3fHXkxcShnfRPqcStxTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870145;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870147;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nYcV9sC3WpWQy9z6MRxAM5aHkDX2+u4DE1hsxzVGwhM=;
-	b=thrcnBozaNHYA42z+dQPawGZcV5u+HRmWrZwuKzcR6KWYJ/11FB9N0qw+rHLSYISgt4C
-	 lkeDNN9P4o7XHsZL5Up9Do1gk79DEJPWm4+MdgAzq0Hdk0aP6nOr3yuMg9y6ooye0RDUc
-	 aENouE0uH44ehdlDyDVHLkJDzbHWCHIqz3IoO8BSFM8RFgKgjncKuNp5t6WnbtseFMbT8
-	 oqqTGAUPSJekpTF+b5MjogUAMG/tWvoOzLW+NRzM++awRtVFGB216h0vkbABqGhXY5Cbe
-	 n2G0MTwMx+RQaVwtuzMuls/P/u1wvhW8I1oemV6BC02HnUJGP0C5/Bn6WMLwlxaPYqw==
+	bh=iXvYOCeFeaXlTInkvr8YdbQS+GWWACsFsvwq71ZuTr0=;
+	b=mgxaZAcyARgEKr55tizOyEaxx0iecHtAXURr2oHTbRtdG0lVFe1dHz0Np2i8kvaTIurk
+	 zMmdGFxNweXJ+KpgNpx6mnE9ZBw0OkExGP/SHML3EqFuVmOwVmE/6qQ4dJ1ciJtzGw/D5
+	 JuK/KSJ4IthgvNKOQwtsjgKVqZUiyp/qtTIUd9fxXL1LkiZZCi6ame1NfrrLrxoJ+WTqi
+	 dbJcATZ/jHgrLFjaU99GFItShK6gHPity2+c4bJBdZ1/3fd0t3O0+z7pLBWKOfE93RVuU
+	 kpkaOMdEp+yqizNUYfXTesLvCGEuesCw00waTyDNao9SMyGfxoM6Re9hKONCBZuMAWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QeE5dV7y;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cS9KYSE8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EDCB606A31A;
-	Mon, 21 Dec 2026 16:22:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B35BA606A31A;
+	Mon, 21 Dec 2026 16:22:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QeE5dV7y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 879D51F000D9;
-	Mon, 21 Dec 2026 16:22:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cS9KYSE8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BDAC1F000D9;
+	Mon, 21 Dec 2026 16:22:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870145;
-	bh=nYcV9sC3WpWQy9z6MRxAM5aHkDX2+u4DE1hsxzVGwhM=;
+	s=korg; t=1797870147;
+	bh=iXvYOCeFeaXlTInkvr8YdbQS+GWWACsFsvwq71ZuTr0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QeE5dV7yQC7PyaOZ1M1coMoIUT/z4Oq42urpYICRZ4g3QHydWzsnZW6DwpMVI+dEg
-	 G5dZ4p5Xl8eQdvv9Grkxr/KU+wnVNqJHxl1EA9eS4J2I3mKwOQjS6Hb2Wj+DOfKB3M
-	 G1clzsEVwXDdoVWK+K1Y6UoQ3puqdL7OAx6raWn8=
+	b=cS9KYSE8Ty9r9ZpwxNyXryIBTnHS+sBkjtGURVwltrjZKkOdXon1NxZ2e/Bf15PWl
+	 seYYFgZOK/mb0r5GJ89YitOC8tJjHqEXdY8PVNqoOy3BdEfvchCKOrGG4fFIvdzAgl
+	 tznwWgsD0ma9KECeHtV8WL1hDoJMqMmqHztSECq4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Simon Schippers <simon.schippers@tu-dortmund.de>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
 	Willem de Bruijn <willemb@google.com>,
+	Kyuwon Cho <kyuwon.cho@skku.edu>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 274/336] veth: order rx_notify_masked store in the veth_poll() re-arm path
-Date: Mon, 21 Dec 2026 16:53:35 +0100
-Message-ID: <20261221155109.748246999@linuxfoundation.org>
+Subject: [PATCH 6.18 275/336] net/packet: reject MSG_SPLICE_PAGES in tpacket_snd()
+Date: Mon, 21 Dec 2026 16:53:36 +0100
+Message-ID: <20261221155109.771808494@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -69,113 +68,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jesper Dangaard Brouer <hawk@kernel.org>
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
 
-[ Upstream commit d8dc2869c0cbddfbe77fe28487601a769fe7f1cc ]
+[ Upstream commit a219d9ce3b857f5ee15fd9c410213d24e78a56e4 ]
 
-The re-arm path at the end of veth_poll() has the same store sequence
-as __veth_xdp_flush(), without the barrier added in the previous patch.
+With a TX ring, packet_sendmsg() hands the message to tpacket_snd(),
+which sends the frames queued in the ring instead of msg->msg_iter and
+returns the number of ring bytes it sent. That can be more than
+msg_data_left(msg).
 
-Normally this is safe. The next poll runs in the same NAPI kthread, or
-in softirq on the same CPU, so program order keeps the two stores in
-order. Busy polling breaks this. veth GRO sets the NAPI ID on the skb,
-so a socket can busy-poll the veth NAPI from another CPU. When the busy
-poll loop ends, busy_poll_stop() calls veth_poll() on the busy-polling
-CPU, and the re-arm hands NAPI to the kthread on another CPU:
+splice() to such a socket goes through splice_to_socket(), which passes
+pipe pages to sock_sendmsg() with MSG_SPLICE_PAGES and then releases
+pipe buffers for as many bytes as sendmsg() reports. Splicing one byte
+to a socket with two 64-byte frames queued in its ring returns 128, and
+the loop releases an empty pipe buffer past the one it handed over:
 
-  busy-poll CPU                   NAPI kthread
-  -------------                   ------------
-  busy_poll_stop()
-    veth_poll()
-      napi_schedule_prep()
-      WRITE_ONCE(masked, true)
-      set_bit(SCHED_THREADED)
-                                  test_bit(SCHED_THREADED)
-                                  veth_poll()
-                                    napi_complete_done()
-                                    smp_store_mb(masked, false)
-  store masked = true lands, overwrites false
+  KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
+  RIP: 0010:splice_to_socket (fs/splice.c:827)
+  Call Trace:
+   do_splice (fs/splice.c:863 fs/splice.c:1304)
+   __do_splice (fs/splice.c:1386)
+   __x64_sys_splice (fs/splice.c:1583 fs/splice.c:1565)
 
-The race needs all three: threaded NAPI, busy polling on the same
-queue, and an awake kthread. A kthread that sleeps is woken by
-wake_up_process(), which orders the stores. The result is the same
-latch as in the previous patch. We found this by code review, not in
-production. herd7 confirms it: with the barrier only in
-__veth_xdp_flush(), the veth-busypoll-rearm litmus tests still reach
-the latch. With the helper, they do not. The tests are here:
+MSG_SPLICE_PAGES is in MSG_INTERNAL_SENDMSG_FLAGS, so only in-kernel
+callers such as splice_to_socket() can set it, and the ring path never
+uses the pages they pass. Reject it with -EOPNOTSUPP. The non-ring
+packet_snd() path is unchanged.
 
-  https://github.com/netoptimizer/veth-backpressure-performance-testing/tree/main/memory-model
-
-Move the schedule sequence into a helper, veth_napi_schedule(), and use
-it in both places. Both callers schedule NAPI the same way, so the
-ordering rule now lives in one place.
-
-No functional change for __veth_xdp_flush().
-
-Fixes: 68468d8c4cd4 ("veth: fix races around rq->rx_notify_masked")
-Reviewed-by: Simon Schippers <simon.schippers@tu-dortmund.de>
-Signed-off-by: Jesper Dangaard Brouer <hawk@kernel.org>
-Link: https://patch.msgid.link/20261209135831.191149-3-hawk@kernel.org
+Fixes: 2dc334f1a63a ("splice, net: Use sendmsg(MSG_SPLICE_PAGES) rather than ->sendpage()")
+Suggested-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Link: https://patch.msgid.link/179703552431.3535708.10498891985402384778@skku.edu
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/veth.c | 32 +++++++++++++++++---------------
- 1 file changed, 17 insertions(+), 15 deletions(-)
+ net/packet/af_packet.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-index e79f87d58f1d0..5da631449dbde 100644
---- a/drivers/net/veth.c
-+++ b/drivers/net/veth.c
-@@ -298,19 +298,25 @@ static void veth_ptr_free(void *ptr)
- 		kfree_skb(ptr);
- }
+diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
+index 186f35f9006c1..02bd93fc4f9d8 100644
+--- a/net/packet/af_packet.c
++++ b/net/packet/af_packet.c
+@@ -2792,6 +2792,9 @@ static int tpacket_snd(struct packet_sock *po, struct msghdr *msg)
+ 	int hard_header_len, hlen, tlen, copylen = 0;
+ 	long timeo;
  
-+static void veth_napi_schedule(struct veth_rq *rq)
-+{
-+	if (!napi_schedule_prep(&rq->xdp_napi))
-+		return;
++	if (msg->msg_flags & MSG_SPLICE_PAGES)
++		return -EOPNOTSUPP;
 +
-+	WRITE_ONCE(rq->rx_notify_masked, true);
-+	/* Order rx_notify_masked before NAPI_STATE_SCHED_THREADED.
-+	 * Pairs with try_cmpxchg() in napi_complete_done().
-+	 */
-+	smp_wmb();
-+	__napi_schedule(&rq->xdp_napi);
-+}
-+
- static void __veth_xdp_flush(struct veth_rq *rq)
- {
- 	/* Write ptr_ring before reading rx_notify_masked */
- 	smp_mb();
--	if (!READ_ONCE(rq->rx_notify_masked) &&
--	    napi_schedule_prep(&rq->xdp_napi)) {
--		WRITE_ONCE(rq->rx_notify_masked, true);
--		/* Order rx_notify_masked before NAPI_STATE_SCHED_THREADED.
--		 * Pairs with try_cmpxchg() in napi_complete_done().
--		 */
--		smp_wmb();
--		__napi_schedule(&rq->xdp_napi);
--	}
-+	if (!READ_ONCE(rq->rx_notify_masked))
-+		veth_napi_schedule(rq);
- }
+ 	mutex_lock(&po->pg_vec_lock);
  
- static int veth_xdp_rx(struct veth_rq *rq, struct sk_buff *skb)
-@@ -1002,12 +1008,8 @@ static int veth_poll(struct napi_struct *napi, int budget)
- 	if (done < budget && napi_complete_done(napi, done)) {
- 		/* Write rx_notify_masked before reading ptr_ring */
- 		smp_store_mb(rq->rx_notify_masked, false);
--		if (unlikely(!__ptr_ring_empty(&rq->xdp_ring))) {
--			if (napi_schedule_prep(&rq->xdp_napi)) {
--				WRITE_ONCE(rq->rx_notify_masked, true);
--				__napi_schedule(&rq->xdp_napi);
--			}
--		}
-+		if (unlikely(!__ptr_ring_empty(&rq->xdp_ring)))
-+			veth_napi_schedule(rq);
- 	}
- 
- 	/* Release backpressure per NAPI poll */
+ 	/* packet_sendmsg() check on tx_ring.pg_vec was lockless,
 -- 
 2.53.0
 
