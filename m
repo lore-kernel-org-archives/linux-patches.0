@@ -1,57 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873640;
-	b=Df+T7fH6ajP6kdA+oMEw+dG9TSxKTNSwBO+5QDkjpz/lHFQKUIHoR3qrBD76ZgvVzWpu
-	 7kpq1mcDlOznH9huO5UHupB+RtOVbnyQqsVo9jwyVjpEVti8LKdtyxSxXbzXZPkXcxWRL
-	 RnsMj6NYvhgd4w4Dk6L6oocd6vo1B+kXvfnG2GBW3sw90E/kMMnw70D5Jf8Lwg1D4Hh4k
-	 NieTg+fIm7p0+A0miPDE2QbcgFIcdPYL7yKYMMXRETQ5fSEIMai1BzvFGDCahvQAjDgCI
-	 sgJUypJT+6fwWhlSUixtYdoWQAXURlMOItT0o02qa3zuysrycNiiT/bCeZVG5TFTYIg==
+	t=1797873642;
+	b=k3HKHFhYPcwx15R+WkV39DcrYNFAFDktQoUBbotTNHXshfZyW4A93S/2TJSYxRChZ2bd
+	 mJ+sJTuBHljPeLQ4Xg8mw7n88GXDhuRE4XUBF2cwpSVGbup9uHj3mrvZ+I9DZTj1O7Vpu
+	 Hw4cQBkrQ/MO8iqRlSjEeXXN2yO3VhG5wArJ7TAuGHNskrSk0UIMsOyxUkFO3PI9rrEHr
+	 c1UzmtfwygAgXiHxsjrxvxclPliKLlemvMXGrPHXzWhxrvq9fPRi+PFrOV1ikPjAc0bYd
+	 95JGPQklV6UnHtbzn36aOPwTM3loEf2skKLM+dzRvvBUvzQheEqrFoI1PgiEYIhzZUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873640;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873642;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=L77loDlRFGVgSNjARhZ7kMnzYPnAJdtsq7KOVSnHFec=;
-	b=geG+LsqRmod9QkWKN/HnHytlojPa4+dCKXM+xT9vIPIm5w85iV7AXcot3rpbU0h0Yy8K
-	 BTLqOVGgv39YX8nQN6ZsTPP9Jd23idqIVcCof/yuuJUxMvqZTR4uV4tT7/ahe1rmax2No
-	 V2uKD7BhTXW0z/MQWVamK358nyWy/k1HFDuKoHZrMXYMuSIf1SAji9fhsLV8g7YdE98AY
-	 /LnH159sG6dybrF8PW5E+wPDoGrDIRKJbQTtnj3SaafXbEKh0QY2n3lB4AsSHNnG7H/K9
-	 Tl2GTuZEyedGuK/XxAuc886eosw8b06p+3eVK8rDYLhH56lDkToa+qJzsg4mK0O0W6w==
+	bh=cKsB/FzwYr/bCXnawIw5hDmm676WrEFbQrhwamndI/4=;
+	b=fVPKOMB2bQlvmm/8sJuRz2MIfoJac50iiZ+r+I4h+F0m2kVLtYtVt3qq7J05mSHQvF5l
+	 R/+m7/Ljj2S1WeXLoMbcwlKIETJ+54fHXuATpNBsjPdvFL9pM/Py/nivkeg2QOh7mVz84
+	 1id6fKYOVz5Dtbv5LAvBGSNElaZivFLyZ7agFLZ8IumiZYfvoTFsGjXA4HDgCtxMGNU7T
+	 pUT0chLNWYBiYpzBll9McPGxrDStQ+thOqCVqG1TusDBgHC2W6hl06OcNJlLjF4//6ArK
+	 Xkq7MNE/fXemVDaqcPCVLMbMHJ5/jc6n0hcEM7/c/M2vmFuqeJ2cpGpub+fUTGKrKXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="atQ/LVPd";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcivAp05;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ADBD609BFF2;
-	Mon, 21 Dec 2026 17:20:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C478C607B8C1;
+	Mon, 21 Dec 2026 17:20:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=atQ/LVPd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99B121F00AEC;
-	Mon, 21 Dec 2026 17:20:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcivAp05
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CA301F00AEA;
+	Mon, 21 Dec 2026 17:20:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873640;
-	bh=L77loDlRFGVgSNjARhZ7kMnzYPnAJdtsq7KOVSnHFec=;
+	s=k20260515; t=1797873642;
+	bh=cKsB/FzwYr/bCXnawIw5hDmm676WrEFbQrhwamndI/4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=atQ/LVPdodQJKIFyxxNRDVHvbyzl/Ji7g758Pdw2f98gtmr9k5N0JCVke0hLzyjg7
-	 ovQMLaoWX+V/LGr6NNN5hTWrOLAKDkIiYBH5OGr2Tn1tD7HymHY2fOMsXdoUFUkSAu
-	 ukGbeweyYpfM/Mw1hy7slNc6z8YYc6nNUfv5dXKVYh9yBLhTD/YGrrnICmVBoWZd6M
-	 C3oB6+sig6OwlFUz/Um6eW56Ml35yZYX2GAHarSQEEkuYWuPf+QpRcBNXeCht4oGlg
-	 F4q/5zRplLbvo0Ujo2p6+awW8ssVa23O23tjFx+0dtMUYLG4AnWXrgJuvMrCQDPMPB
-	 krhyA3Mfrr5XA==
+	b=EcivAp05yZyp6XTRuy7zjMlx4Ig44mGuwJ9eP4QtFy+ogO+vThNisD1on58Khnclm
+	 4o+Gbf4kQD/RnGvrGjqDNm2f/q6ZAwHpHe0vf5Gz30Mu61vV5rlvoTar5x5bEt0G/n
+	 HuI3krbNH2AiPDCxLQsiVyemQN5aNVd/QiYJqa2WPTYk8S7OlqvXAn5/V8gU3ZUyxA
+	 OhuXmQpbkRH3piWa+L5cp8ALiYsDRYcfahpr6XNaPadleBOtDNZ3579hgoas2DUJoU
+	 UIPCZEzTR3aNnu5PT3YuBO38VyijB7MUBJ/YciA9rsO7E74+FMB+mobloao4uDcHNY
+	 7JUwrz34dQSvQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Andrew Gaylard <ag@ffroot.co.za>,
-	Ulf Hansson <ulfh@kernel.org>,
+Cc: Eric Dumazet <edumazet@google.com>,
+	Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>,
+	Subash Abhinov Kasiviswanathan <subash.a.kasiviswanathan@oss.qualcomm.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	ulf.hansson@linaro.org,
-	linux-mmc@vger.kernel.org,
+	quic_subashab@quicinc.com,
+	quic_stranche@quicinc.com,
+	davem@davemloft.net,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] mmc: sunplus: initialise rd_crc_dly=1 for DDR modes
-Date: Mon, 21 Dec 2026 11:52:36 -0500
-Message-ID: <20261221171316.1184659-241-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] net: rmnet: annotate data-races around mux_id
+Date: Mon, 21 Dec 2026 11:52:37 -0500
+Message-ID: <20261221171316.1184659-242-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,275 +75,400 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Andrew Gaylard <ag@ffroot.co.za>
+From: Eric Dumazet <edumazet@google.com>
 
-[ Upstream commit e16268a118e75cde4eda6bc5a95d8e959aec582c ]
+[ Upstream commit 0067187dbe15ca963f671fc009801a80939d6c41 ]
 
-After spmmc_controller_init() resets the controller, all timing
-fields are zero.  The hs_en path initialises the write timing
-delays (wr_cmd_dly, wr_dat_dly) but leaves the read side at zero.
+priv->mux_id is written under RTNL from rmnet_vnd_newlink() and
+rmnet_changelink(), but rmnet_egress_handler() reads it from the
+transmit path without any lock.
 
-In DDR52 mode, rd_crc_dly=0 causes the first write to fail with
-CRC_TOKEN_CHECK_ERROR, triggering the auto-tuning retry loop and
-causing a multi-second delay on the first cold-boot write.
+Likewise ep->mux_id is written under RTNL from rmnet_changelink(),
+while rmnet_get_endpoint() reads it from the receive path under
+RCU only.
 
-Set rd_crc_dly=1 when enabling DDR mode to avoid this.
+Add the missing READ_ONCE()/WRITE_ONCE() annotations.
 
-Tested on a LTPP3G2, booting via eMMC in DDR52 mode,
-on linux-next-20260915.
+While at it, publish ep->mux_id before inserting the endpoint in
+its new bucket in rmnet_changelink(). Otherwise a concurrent
+rmnet_get_endpoint() walking the new bucket could find the
+endpoint still carrying its old mux_id, and drop the packet.
 
-Signed-off-by: Andrew Gaylard <ag@ffroot.co.za>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
+Signed-off-by: Eric Dumazet <edumazet@google.com>
+Cc: Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>
+Reviewed-by: Subash Abhinov Kasiviswanathan <subash.a.kasiviswanathan@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260916132231.1780091-3-edumazet@google.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Recommendation: backport to 7.3.y (YES). It's a small, low-risk hardware
-timing fix for one SoC. The bug costs a multi-second stall on the first
-eMMC write after a cold boot in DDR52 mode, but the auto-tuning retry
-recovers and no data is lost.
+**Backport `0067187dbe15c` to the checked-out Linux v7.3.6 tree.**
+During a live mux-ID change, RMNET can put an endpoint in its new
+receive bucket while it still carries its old ID. A packet for the new
+ID can then reach the right bucket, fail the ID comparison, and be
+freed. The patch corrects that ordering. It applies cleanly, builds
+against v7.3.6, and passed a focused check that looked up the endpoint
+at the moment of publication. [Local bucket update](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c:333) · [Local
+receive failure path](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c:79)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject.** Subsystem `mmc: sunplus:`. The verb is "initialise",
-  which is a hidden-fix verb. The stated intent is to program the read
-  CRC delay to 1 when DDR mode is enabled.
-- **1.2 Tags.**
-  - Author SoB: Andrew Gaylard. Committer SoB: Ulf Hansson, the MMC
-    maintainer.
-  - There are no Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Link:
-    or Cc: stable tags.
-  - The body has an in-text "Tested on a LTPP3G2, booting via eMMC in
-    DDR52 mode".
-- **1.3 Body.**
-  - After the controller reset every timing field is zero. The `hs_en`
-    path sets the write delays but not the read delays.
-  - In DDR52, `rd_crc_dly=0` makes the first write fail with
-    CRC_TOKEN_CHECK_ERROR. That enters the auto-tuning retry loop and
-    stalls the first cold-boot write for several seconds.
-  - The author tested on real hardware (a Tibbo LTPP3G2 board, which
-    uses the SP7021).
-- **1.4 Hidden fix?** Yes. The patch sets a hardware timing register
-  that was left at a value that does not work for DDR52 on the tested
-  board.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `net: rmnet`. The verb is “annotate.” The
+stated intent is to mark concurrent accesses to the transmit and receive
+mux IDs. |
+| 1.2 Tags | `Signed-off-by: Eric Dumazet <edumazet@google.com>` · `Cc:
+Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>` · `Reviewed-by:
+Subash Abhinov Kasiviswanathan
+<subash.a.kasiviswanathan@oss.qualcomm.com>` · `Signed-off-by: Jakub
+Kicinski <kuba@kernel.org>`. The sole `Link:` points to the [original su
+bmission](https://patch.msgid.link/20260916132231.1780091-3-
+edumazet@google.com). There are no `Fixes:`, `Reported-by:`, `Tested-
+by:`, `Acked-by:`, or stable Cc trailers. |
+| 1.3 Body | RTNL serializes the configuration writers. Transmit reads
+`priv->mux_id` without RTNL, and receive reads `ep->mux_id` under RCU.
+The author identifies a dropped receive packet as the consequence of
+publishing the endpoint before updating its ID. The message gives no
+affected version, crash trace, reproducer, or measured loss rate. |
+| 1.4 Hidden fix | The last paragraph describes the functional fix. Even
+if every byte access happened exactly once, a reader could still run
+between bucket insertion and the following ID store. Moving the store
+closes that window. |
 
-Record: hardware timing fix for DDR modes; the symptom is CRC errors
-plus a multi-second I/O stall on cold boot.
+### Phase 2 — Diff
 
-## Phase 2: Diff
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `rmnet_config.c` +3/−3, `rmnet_handlers.c` +1/−1,
+`rmnet_vnd.c` +1/−1. Four functions, four hunks, five lines added and
+five removed, all within one driver. |
+| 2.2 Hunk behavior | **`rmnet_changelink()`** moves the endpoint ID
+store ahead of insertion into the new bucket and marks both ID writes
+with `WRITE_ONCE()`. **`rmnet_get_endpoint()`** uses `READ_ONCE()` for
+the endpoint comparison. **`rmnet_egress_handler()`** uses `READ_ONCE()`
+for the private ID used to build the outgoing MAP header.
+**`rmnet_vnd_newlink()`** uses `WRITE_ONCE()` for the initial private ID
+after successful device registration. These affect live configuration,
+lookup, transmit, and creation respectively. |
+| 2.3 Mechanism | This is a synchronization and publication-order bug.
+`hlist_add_head_rcu()` publishes the node through
+`rcu_assign_pointer()`. Putting the ID store before that release
+publication makes it visible to an RCU reader that obtains the node from
+the new bucket during this move. The access annotations cover the
+concurrently read and written fields. [RCU insertion](/home/sasha/linux-
+cve/include/linux/rculist.h:672) · [RCU traversal](/home/sasha/linux-
+cve/include/linux/rculist.h:792) · [Release store](/home/sasha/linux-
+cve/include/linux/rcupdate.h:567) |
+| 2.4 Quality | The change uses the driver's existing RCU mechanism. It
+adds no lock, allocation, error path, structure change, or API. Its
+guarantee is narrow: it removes the stale-ID rejection **after
+publication**. A lookup before insertion can still miss. |
 
-- **2.1 Inventory.** One file, `drivers/mmc/host/sunplus-mmc.c`, +5/-0,
-  in `spmmc_set_bus_timing()` inside the `if (ddr_enabled)` branch. It
-  is a surgical, single-function change.
-- **2.2 Before and after.** Before, DDR mode set only
-  `SPMMC_SD_DDR_MODE` and `SPMMC_SD_READ_CRC_DELAY` (bits 22:20 of
-  TIMING_CONFIG0) stayed at its reset value of 0. After, the patch does
-  a read-modify-write that sets that field to 1. Non-DDR paths are
-  unchanged.
-- **2.3 Mechanism.** Hardware timing workaround (category h). I verified
-  the auto-tuning path in `spmmc_check_error()` (lines 516-602 here):
-  - A CRC_TOKEN_CHECK_ERROR whose token is not 0x5 does `rd_crc_dly++`.
-  - On the first error, if tuning is enabled, it sets `cmd->retries =
-    SPMMC_MAX_RETRIES` (64).
-  - It soft-resets the controller and writes the incremented delays
-    back.
-  - So 0 turns into 1 only after a failed transfer and a retry. That is
-    the stall the commit describes.
-- **2.4 Quality.** The change uses the same read-modify-write pattern as
-  the neighbouring `hs_en` hunk and `spmmc_execute_tuning()`, and
-  `SPMMC_SD_READ_CRC_DELAY` already exists (line 137).
-  - Side effect: `set_ios` in DDR mode now resets `rd_crc_dly` to 1 and
-    drops any value tuning had learned. The `hs_en` path already does
-    the same to the write delays, and the auto-tuning still adjusts
-    afterwards.
-  - Worst case for a board that really needs 0: `rd_crc_dly` is a 3-bit
-    bitfield (line 152), so it wraps 7→0, and tuning reaches 0 within
-    the 64 retries. That gives that board the same kind of recoverable
-    delay this board has today, not a hard failure.
+### Phase 3 — Git history
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Current blame attributes the update block to
+`2abb5792387e` from 2020. Its parent already has the same insertion-
+before-store order. Blaming that parent and reading `23790ef12082` shows
+that the original `rmnet_changelink()` introduced the order. That commit
+is an ancestor of `v4.16-rc1` and local `HEAD`, and is absent from
+`v4.15`. The lookup comparison itself traces to `3352e6c45760`, the TX
+read to `56470c927f1b`, and the initial private-ID write to
+`032ee46828e7`. |
+| 3.2 `Fixes:` target | The candidate has no `Fixes:` trailer. The
+introducing commit above was verified independently from its diff and
+ancestry. |
+| 3.3 File history | Local `4fa0619d039f` added a lockdep condition to
+express that endpoint lookup can run under RTNL. It retained the plain
+ID comparison and the publication order. Other recent changes include
+ingress frame-length validation and endpoint lifetime handling during
+deletion. |
+| 3.4 Author | `MAINTAINERS` lists Eric Dumazet and Jakub Kicinski as
+general networking maintainers. Subash Abhinov Kasiviswanathan and Sean
+Tranchetti maintain RMNET. Dumazet also authored the adjacent
+`data_format` and `rmnet_fill_info()` patches. [Networking
+maintainers](/home/sasha/linux-cve/MAINTAINERS:19014) · [RMNET
+maintainers](/home/sasha/linux-cve/MAINTAINERS:22618) |
+| 3.5 Dependencies | The upstream parent, `c863bf6a7d7d`, changes
+`port->data_format`. The following commit, `d7c9ba103b06`, converts
+`rmnet_fill_info()` to RCU and uses the annotations. Applying and
+compiling the mux-ID patch alone on v7.3.6 verified that neither
+companion is required here. |
 
-- **3.1 Blame.** All 50 lines of `spmmc_set_bus_timing()` come from
-  4e268fed8b186 ("mmc: Add mmc driver for Sunplus SP7021"), which
-  entered in the v6.2 merge window. The bug has existed since the driver
-  was added.
-- **3.2 Fixes: tag.** None to follow. The implicit origin is
-  4e268fed8b186, which is in this tree.
-- **3.3 File history.** The only later changes are cleanups and probe
-  fixes (117d73b184416, cf3f15b8c6601, dce6d8f985fa1, renames). No
-  earlier fix touched these timing fields. The patch is standalone.
-- **3.4 Author.** No other commits by Andrew Gaylard under drivers/mmc.
-  He is a board user, not the driver maintainer. Ulf Hansson applied the
-  patch.
-- **3.5 Dependencies.** None. It uses only existing macros and the
-  existing register.
+### Phase 4 — Mailing-list evidence
 
-## Phase 4: Mailing list
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
+net-next patch 2/3, submitted September 16, 2026. `b4 dig -a` found v1
+only. Subash reviewed the series and raised no concern. An automated
+reviewer identified the packet drop and suggested a `Fixes:` trailer for
+stable discovery. Its suggested 2020 commit is where current blame
+stops; the parent diff establishes the earlier origin. No human NAK or
+explicit human stable nomination appeared in the retrieved thread. [Subm
+ission](https://patch.msgid.link/20260916132231.1780091-3-
+edumazet@google.com) · [Automated review](https://lore.kernel.org/netdev
+/178965135397.22033.7805558701631671967@kernel.org/) |
+| 4.2 Recipients | `b4 dig -w` confirmed that both RMNET maintainers,
+the networking maintainers, and `netdev@vger.kernel.org` received the
+patch. Subash supplied the series-wide `Reviewed-by`. |
+| 4.3 Bug report | The commit link leads to the patch submission. The
+archive search returned the eight-message series thread. I found no
+independent user report, sanitizer result, affected-user count, or
+traffic measurement. |
+| 4.4 Series | The cover letter explains the division: patch 1 makes
+packet-format reads consistent, patch 2 fixes mux-ID access and
+publication, and patch 3 removes the RTNL dependency from
+`rmnet_fill_info()`. Patch 2 has an independently verifiable receive-
+path benefit. [Series cover letter](https://lore.kernel.org/netdev/20260
+916132231.1780091-1-edumazet@google.com/) |
+| 4.5 Stable discussion | Stable-archive queries for the exact subject
+and for the bucket issue returned no matches. A control query found the
+v7.3.6 release correspondence. The stable-related suggestion I could
+verify was the automated reply on netdev. |
 
-- **4.1** `b4 dig` found a single v1 at
-  https://patch.msgid.link/20260917104959.662433-1-ag@ffroot.co.za. The
-  thread has two messages: the patch, and Ulf's reply on 2026-09-29,
-  "Applied for next, thanks!". There were no review comments, NAKs or
-  stable nomination. He applied it to the next branch, not the fixes
-  branch.
-- **4.2** Recipients were linux-mmc, Ulf, and the original SP7021 driver
-  authors (tonyhuang.sunplus, lhjeff911). Neither driver author replied.
-- **4.3** No separate bug report. The author is the reporter.
-- **4.4** It is a standalone single patch, not part of a series.
-- **4.5** A `lei` search of 2026 postings that touch the file found only
-  this thread. I found no stable discussion.
+### Phase 5 — Code semantics and reachability
 
-## Phase 5: Code semantics
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The four changed functions are `rmnet_changelink()`,
+`rmnet_get_endpoint()`, `rmnet_egress_handler()`, and
+`rmnet_vnd_newlink()`. |
+| 5.2 Callers | Rtnetlink dispatches `rmnet_changelink()` through
+`.changelink`. `rmnet_newlink()` calls `rmnet_vnd_newlink()`. The
+driver's `.ndo_start_xmit` callback calls `rmnet_egress_handler()`.
+Endpoint lookup is used by receive data processing, receive flow-control
+processing, link creation, link deletion, and twice during a mux-ID
+change. |
+| 5.3 Callees | The configuration writer checks the current and
+requested IDs, unlinks the endpoint, and inserts it into the new bucket.
+The lookup walks that bucket and compares IDs. The transmit handler
+passes its sampled ID to `rmnet_map_egress_handler()`, which puts it in
+the MAP header. The creation helper checks for a duplicate and registers
+the virtual device. |
+| 5.4 Reachability | An existing-device `RTM_NEWLINK` request reaches
+`.changelink` under RTNL. The receive core independently invokes the
+registered `rmnet_rx_handler()` under RCU. In virtual-device mode it
+calls `rmnet_map_ingress_handler()` and then
+`__rmnet_map_ingress_handler()`. A failed lookup there reaches
+`kfree_skb()`. The MAP flow-control handler also frees its packet on a
+lookup miss. [RTNL dispatch](/home/sasha/linux-
+cve/net/core/rtnetlink.c:4223) · [RX dispatch](/home/sasha/linux-
+cve/net/core/dev.c:6200) · [Data lookup](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c:79) · [Flow-
+control lookup](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c:28) |
+| 5.5 Similar patterns | Link creation already initializes `ep->mux_id`
+before `rmnet_newlink()` publishes the endpoint. The patch brings live
+moves into line with that ordering. The driver also already pairs
+`READ_ONCE()` and `WRITE_ONCE()` for the TX aggregation count.
+[Creation-time initialization](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c:330) · [Initial
+publication](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c:168) |
 
-- **5.1** The changed function is `spmmc_set_bus_timing()`.
-- **5.2** Its only caller is `spmmc_set_ios()` (line 777). The MMC core
-  calls that on card init, timing switches (`mmc_select_hs_ddr`), power
-  cycles and resume.
-- **5.3** It only does register reads and writes. There are no locks or
-  allocations.
-- **5.4** The path is reached on every boot of an SP7021 board with eMMC
-  in DDR52 (or SD in UHS DDR50). The first write after init triggers the
-  error and retry. It needs no userspace action, so it hits every such
-  boot.
-- **5.5** The `hs_en` branch already initialises the write delays the
-  same way. The new code is the missing read-side counterpart.
+### Phase 6 — Local applicability
 
-## Phase 6: This tree
+| Step | Record: |
+|---|---|
+| 6.1 Tree and bug presence | `git describe HEAD` returned **v7.3.6**,
+commit `1a0388846138e`. The Makefile agrees. Local `rmnet_changelink()`
+inserts at line 334 and updates `ep->mux_id` at line 337. The receive
+comparison and both private-ID accesses are present. [Local
+update](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c:334) |
+| 6.2 Backport difficulty | `git apply --check --verbose` accepted all
+four hunks with line offsets only. I applied the upstream diff to a
+temporary copy of the driver from `HEAD` and built the combined x86-64
+`rmnet.o` against the checkout with `CONFIG_RMNET=m`. All four changed
+functions were present in the object. |
+| 6.3 Equivalent fixes | Local history and source inspection found no
+equivalent fix. In particular, the earlier lockdep annotation documents
+the lookup's valid locking contexts and leaves the stale-ID window
+intact. |
 
-- **6.1** The tree is v7.3.6 (Makefile 7.3.6). The buggy code is
-  identical to the pre-patch upstream code, and the driver has been here
-  since v6.2.
-- **6.2** `git apply --check` of the upstream patch applies cleanly.
-- **6.3** No related fix is present. The commit is in v7.4-rc1, and I
-  found no upstream follow-ups or reverts (checked origin/master and
-  linux-next).
+### Phase 7 — Subsystem context
 
-## Phase 7: Subsystem
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT, driver-specific.** Qualcomm RMNET uses
+the MAP mux ID to deliver incoming packets to the logical device for the
+corresponding data network. [RMNET documentation](/home/sasha/linux-cve/
+Documentation/networking/device_drivers/cellular/qualcomm/rmnet.rst:9) |
+| 7.2 Activity | The path-limited local history shows active maintenance
+in 2026, including fixes for endpoint lifetime, frame validation,
+lockdep coverage, and deaggregated receive frames. The live-move
+publication order predates these changes. |
 
-- **7.1** MMC host driver for a single ARM SoC (Sunplus SP7021). This is
-  peripheral.
-  - The in-tree `sunplus-sp7021.dtsi` has eMMC pinmux but no MMC
-    controller node, so users rely on vendor or out-of-tree DTs such as
-    the LTPP3G2's.
-- **7.2** The driver gets low, maintenance-only activity.
+### Phase 8 — Impact and risk
 
-## Phase 8: Impact and risk
+| Step | Record: |
+|---|---|
+| 8.1 Affected population | Systems using `CONFIG_RMNET` and an active
+RMNET virtual data link. The checkout's saved build configuration
+disables RMNET, so the validation build explicitly enabled the driver as
+a module target. |
+| 8.2 Trigger | A change to an unused mux ID overlaps receive traffic
+for that new ID. The writer requires `CAP_NET_ADMIN` over the netlink
+socket's network namespace. An unprivileged application can experience
+the loss during an authorized reconfiguration. Deployment frequency is
+unverified. [Capability check](/home/sasha/linux-
+cve/net/core/rtnetlink.c:7068) |
+| 8.3 Severity | **MEDIUM.** The code establishes loss of an otherwise
+deliverable packet during reconfiguration. The evidence supports that
+specific networking failure; there is no demonstrated crash, persistent
+outage, or security impact. |
+| 8.4 Risk versus benefit | **Moderate benefit, low regression risk.**
+The patch closes a specific packet-loss window with five replacement
+lines. The control path keeps its duplicate-ID rejection, and the data
+path acquires no new lock. |
 
-- **8.1 Who is affected.** SP7021 users running eMMC in DDR52 (or SD in
-  DDR50).
-- **8.2 Trigger.** Every cold boot, on the first write. It needs no
-  privileges.
-- **8.3 Severity.** MEDIUM. Each cold boot logs CRC errors and stalls
-  I/O for several seconds. Per the author, the tuning loop then
-  recovers, so the write does complete. There is no crash and no
-  corruption.
-- **8.4 Benefit and risk.** The benefit is moderate for the affected
-  boards. The risk is very low: 5 lines, confined to the DDR branch of
-  one driver for one SoC, and the worst case is recoverable by the
-  existing tuning.
+### Phase 9 — Stable decision
 
-## Phase 9: Synthesis
+| Step | Record: |
+|---|---|
+| 9.1 Evidence balance | **For:** the bug exists locally, the drop path
+is explicit, publication ordering addresses it, the RMNET maintainer
+reviewed it, and the standalone patch applies, builds, and passes a
+focused check. **Against:** the window requires live reconfiguration,
+and there is no independent field report or measured incidence.
+**Unresolved:** behavior on live modem hardware under concurrent traffic
+was not tested. |
+| 9.2 Stable rules | The six criterion results are below. Packet loss
+during normal, authorized link reconfiguration qualifies under the local
+rules' user-visible problem criterion. [Stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:10) |
+| 9.3 Exception | No exception is needed. This is a runtime networking
+correctness fix. |
+| 9.4 Decision | Backport the mux-ID commit on its own to this checkout.
+|
 
-**For:**
-- Real, hardware-tested fix for a problem users see on every cold boot.
-- The bug dates back to driver introduction (v6.2), so it is present
-  here.
-- Tiny and self-contained, with no dependencies, and it applies cleanly.
-- Accepted by the MMC maintainer and in mainline since v7.4-rc1 with no
-  follow-ups.
-
-**Against:**
-- Not crash, corruption or security class; it is latency plus logged
-  errors.
-- The maintainer routed it via next rather than fixes.
-- Niche hardware.
-- Tested on one board only.
-
-**Unresolved:**
-- Whether `rd_crc_dly=1` suits every SP7021 board and eMMC combination.
-  Tuning makes a mismatch recoverable.
-- The exact block-layer recovery path behind the "multi-second" stall.
-
-**Stable rules:**
-
-| # | Criterion | Result |
+| Stable criterion | Result | Evidence |
 |---|---|---|
-| 1 | Correct and tested | PASS (tested on LTPP3G2, obvious read-modify-
-write) |
-| 2 | Real bug | PASS (CRC error on every cold boot in DDR52) |
-| 3 | Important | PASS, weak: hardware timing workaround for a user-
-visible boot stall, not a crash |
-| 4 | Small | PASS (+5 lines) |
-| 5 | No new features | PASS |
-| 6 | Applies to this tree | PASS (clean apply on v7.3.6) |
+| 1. Obviously correct and tested | **PASS** | The ID store precedes RCU
+publication. The driver compiled, and a focused test checked lookup at
+publication across all 255 valid destination IDs. |
+| 2. Fixes a real user-visible bug | **PASS** | A new-bucket lookup can
+reject the endpoint and cause a valid inbound packet to be freed. |
+| 3. Important issue | **PASS** | Preventable receive packet loss on an
+active link, assessed as medium severity. |
+| 4. Small and contained | **PASS** | +5/−5 across four functions in one
+driver. |
+| 5. No new features or APIs | **PASS** | Only internal access
+annotations and store placement change. |
+| 6. Applies to the local tree | **PASS** | All four hunks apply
+directly to v7.3.6 and the resulting driver object builds. |
 
-**Exception category:** hardware timing workaround for existing
-hardware.
+### Verification
 
-**Decision:** the fix misconfigures nothing new, cannot fail worse than
-the current behaviour on any board, and removes a stall plus CRC errors
-on every cold boot for DDR52 eMMC users. On this tree the tiny, well-
-contained risk outweighs the modest severity, so it should be
-backported.
-
-## Verification
-- [Phase 1] `git show e16268a118e75`: author Andrew Gaylard, committer
-  Ulf Hansson, no Fixes/Reported-by/Cc stable tags, tested on LTPP3G2 in
-  DDR52.
-- [Phase 2] Read `spmmc_set_bus_timing()` (lines 251-298): DDR branch
-  sets only `SPMMC_SD_DDR_MODE`; DDR timings keep `hs_en=1` from the
-  initializer, so write delays are set and read delays are not.
-- [Phase 2] Read `spmmc_check_error()`: CRC_TOKEN_CHECK_ERROR (token not
-  0x5) does `rd_crc_dly++`, sets `cmd->retries=64`, soft-resets and
-  writes the delays back.
-- [Phase 2] `rd_crc_dly` is `u32 :3` (line 152), so increments wrap 7→0.
-- [Phase 3] `git blame -L 251,300`: all 50 lines from 4e268fed8b186;
-  `git describe --contains` gives `block-6.2-2022-12-19~24^2~29` (v6.2
-  merge window).
-- [Phase 3] `git log -- drivers/mmc/host/sunplus-mmc.c`: no prior change
-  to these timing fields.
-- [Phase 4] `b4 dig -c`, `-a` and `-w`: single v1, recipients linux-mmc,
-  Ulf and the two driver authors. Thread mbox has 2 messages; Ulf
-  replied "Applied for next, thanks!" with no review comments.
-- [Phase 4] `lei q` on the file for 2026: only this thread, no stable
-  discussion.
-- [Phase 5] Only caller is `spmmc_set_ios()` (line 777);
-  `spmmc_controller_init()` runs from probe (line 923) and resets the
-  controller.
-- [Phase 6] Makefile shows 7.3.6 / `git describe` gives v7.3.6; `git
-  apply --check` succeeds; the commit is in v7.4-rc1 and rc2; no later
-  commits to the file in origin/master or linux-next.
-- [Phase 7] `git grep` of arch/arm/boot/dts/sunplus: eMMC pinmux only,
-  no in-tree `sp7021-mmc` node.
-- UNVERIFIED: the exact source of the multi-second delay (block-layer
-  recovery versus retries), and whether the writes always complete in
-  the end. This relies on the author's description.
-- UNVERIFIED: whether `rd_crc_dly=1` is a controller-wide DDR
-  requirement (for example, set in the vendor BSP) or specific to this
-  board.
+- **Phase 1.** Located the exact subject in path-limited upstream
+  history and read the Git commit message, author, and trailers. The
+  candidate matches `0067187dbe15c`.
+- **Phase 2.** Read the commit diff and `--numstat`, both `u8` field
+  declarations, the access macros, and the RCU insertion and traversal
+  definitions. These establish the change counts and the ordering
+  argument.
+- **Phase 3.** Ran targeted blame on all changed areas, inspected the
+  2020 commit and its parent, followed the assignment history to the
+  original `rmnet_changelink()`, and checked release and `HEAD` ancestry
+  with `git merge-base --is-ancestor`. Inspected recent file, author,
+  and function history, adjacent series commits, and `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c 0067187dbe15c`, `-a`, `-w`, and `-m`. Read
+  the eight-message mbox, including the maintainer and automated
+  replies. Direct HTML fetches failed with access errors, but `b4`
+  retrieved the thread. Public-inbox searches checked for a separate
+  report and stable discussion, with a successful stable-list control
+  query.
+- **Phase 5.** Semcode was unavailable. Searched local call sites and
+  read the driver callbacks, netlink dispatch and capability check,
+  networking-core receive and transmit paths, RX failure branches, MAP
+  header write, and sibling initialization and aggregation code.
+- **Phase 6.** Verified the tag, commit, Makefile version, exact local
+  source, and clean patch application. Built the patched combined driver
+  object in `/tmp` and checked its symbols. A final path-limited Git
+  diff confirmed the checkout's driver sources were untouched.
+- **Phase 7.** Read the RMNET Kconfig, driver documentation, maintainer
+  entry, and last 20 path-limited driver commits to establish scope and
+  activity.
+- **Phase 8.** Checked the RTNL lock, namespace capability gate, RCU
+  reader, and packet-free branch. The focused userspace test exercised
+  the patched mux-change branch and lookup with an instrumented
+  publication hook. All 255 publication-time lookups passed, as did the
+  same-ID and occupied-ID cases. This was a deterministic ordering
+  check; live hardware behavior and field frequency remain
+  **unverified**.
+- **Phase 9.** Compared the verified failure, test scope, patch size,
+  and local applicability against the checkout's stable rules. The
+  decision rests on the local packet-drop path and the effect of the
+  patch.
 
 **YES**
 
- drivers/mmc/host/sunplus-mmc.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c   | 6 +++---
+ drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c | 2 +-
+ drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c      | 2 +-
+ 3 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/mmc/host/sunplus-mmc.c b/drivers/mmc/host/sunplus-mmc.c
-index 63279760239cd..e947c84eef943 100644
---- a/drivers/mmc/host/sunplus-mmc.c
-+++ b/drivers/mmc/host/sunplus-mmc.c
-@@ -294,6 +294,11 @@ static void spmmc_set_bus_timing(struct spmmc_host *host, unsigned int timing)
- 		value = readl(host->base + SPMMC_SD_CONFIG0_REG);
- 		value |= SPMMC_SD_DDR_MODE;
- 		writel(value, host->base + SPMMC_SD_CONFIG0_REG);
-+		/* DDR mode needs rd_crc_dly=1 */
-+		value = readl(host->base + SPMMC_SD_TIMING_CONFIG0_REG);
-+		value &= ~SPMMC_SD_READ_CRC_DELAY;
-+		value |= FIELD_PREP(SPMMC_SD_READ_CRC_DELAY, 1);
-+		writel(value, host->base + SPMMC_SD_TIMING_CONFIG0_REG);
- 	} else {
- 		value = readl(host->base + SPMMC_SD_CONFIG0_REG);
- 		value &= ~SPMMC_SD_DDR_MODE;
+diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
+index 0316888d964fb..e7b3e4f927317 100644
+--- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
++++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
+@@ -337,11 +337,11 @@ static int rmnet_changelink(struct net_device *dev, struct nlattr *tb[],
+ 			}
+ 
+ 			hlist_del_init_rcu(&ep->hlnode);
++			WRITE_ONCE(ep->mux_id, mux_id);
+ 			hlist_add_head_rcu(&ep->hlnode,
+ 					   &port->muxed_ep[mux_id]);
+ 
+-			ep->mux_id = mux_id;
+-			priv->mux_id = mux_id;
++			WRITE_ONCE(priv->mux_id, mux_id);
+ 		}
+ 	}
+ 
+@@ -433,7 +433,7 @@ struct rmnet_endpoint *rmnet_get_endpoint(struct rmnet_port *port, u8 mux_id)
+ 
+ 	hlist_for_each_entry_rcu(ep, &port->muxed_ep[mux_id], hlnode,
+ 				 lockdep_rtnl_is_held()) {
+-		if (ep->mux_id == mux_id)
++		if (READ_ONCE(ep->mux_id) == mux_id)
+ 			return ep;
+ 	}
+ 
+diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
+index d4fec2fff227c..aa5523f4618eb 100644
+--- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
++++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
+@@ -261,7 +261,7 @@ void rmnet_egress_handler(struct sk_buff *skb)
+ 	orig_dev = skb->dev;
+ 	priv = netdev_priv(orig_dev);
+ 	skb->dev = priv->real_dev;
+-	mux_id = priv->mux_id;
++	mux_id = READ_ONCE(priv->mux_id);
+ 
+ 	port = rmnet_get_port_rcu(skb->dev);
+ 	if (!port)
+diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c
+index 53802b485a813..5f921cddf82b4 100644
+--- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c
++++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c
+@@ -341,7 +341,7 @@ int rmnet_vnd_newlink(u8 id, struct net_device *rmnet_dev,
+ 
+ 		rmnet_dev->rtnl_link_ops = &rmnet_link_ops;
+ 
+-		priv->mux_id = id;
++		WRITE_ONCE(priv->mux_id, id);
+ 
+ 		netdev_dbg(rmnet_dev, "rmnet dev created\n");
+ 	}
 -- 
 2.53.0
 
