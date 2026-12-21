@@ -1,59 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875112;
-	b=CcOy40S6rWhoC7UM1/1LkOyOQonWFFLczMoDGfIIoKQYbABjZSC55aujejf9iyrsD0v2
-	 ZxXKvw3S9ytZ3Adqdkel4uXEh5bvZoHwU3+ugs3Bopy/ctp7K/tV5otpAPSuSAbsyMRTP
-	 7fDa1Wz1wdEwFtLawDRuLoX7+juMjY3evpGPfGLg4WBpPBWt5jw9JK4DDXw3ROlu+DDoL
-	 SWV+jO+TsrgWHfSNRL4dFd0y75rEbc88Y/iA874c0jIvRhnXfsLjRSEfQw+Kjq6PYTG7H
-	 LDorfyI41m27LfN00LxvhfHj/rWZFWqsGlTDMn5APNWpIq/VY+zGroIi96rtpkrAPcQ==
+	t=1797875115;
+	b=0m+giXOpkp4yHhfskT4QeBKLHUINLf4itrvDB53KNNWGa+yQRz2VaT5rauDkAXGrqbVl
+	 kSdEQzLrvLzJ4dC8tHSj3QtI49J5GKXAk5CCVMKSJgPvR6PFoaNokit8070yq4aB7jcku
+	 HOg57JTxPf/MjZnIYOSYqHVenmKKKy+IY6ToCW0RUGLgeDLEr0KWoXI0UDjicryOtmD7L
+	 GBkQ9fd2HmX2nea1pWr8dlbGurKfqG1JBJVHHV4vKbAYnhE7SkqD+L+dMIvSZzGxeVwHc
+	 v8rQ2dbbfOtomVrEjWYkI83yYZpdcSgSh6kWwbwuiV9j2ER5ULZGTtRnTMNdJYOeSqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875112;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875115;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ama4NqCgmVpkfxiVgolVYfoRn1f1MlxemV5JxtqFQY4=;
-	b=DrhxertwMkR1xPsc1vaWko7KLmCvJ/h6ywH1+llU6LNQ6KeBwvDNNK18gJ0lNYH6pXhk
-	 hbcaZxGbEYW3std8/tE08grnCr4sFjbperbiQsFpZmHa3ltPBhr+XArzS8doJUHQnV3b5
-	 vhI6ZvMJ27RXacdDXHSIchpguTaUr3xnKQjcNBd8XH1O1dHGeaD8rVwQp52XkRkBmLzjV
-	 r+ajWs0Mrbweuiamr/2T2kwzhiGIOZrf4FkV355zr9qxvOQ0cnYGPelKrDI6peffJ+zpQ
-	 9EbQMNs1Lp2r6g8p9E1As96vEHXCG/ZMCA9apGSL19AV1/eykHVFXrq1272HNxY81Ug==
+	bh=FBYqGOxtYCs9pXO/PnxR0Ym3b1P5YIZ2DFl9aT1sgVo=;
+	b=VTSrKAUe8UJA+0agN1xPv0iV7WbZONgK8iZTA17V8KRAmF+GIVZdybxIeNeknTio4QHf
+	 YL7NCW8qyFtglxo0YrTcDWsdLwTr+zVaG2D6yWjPjgatkEDD/71jfVpaYXnXjRtk29ACY
+	 Fzq9oM0GYl69pT2Wx6eSaJzFBc3GNvt3ncO/f9lAOBk/pItpMdp13Bol2AVa9kun3yc7B
+	 Ff7NZwlFHgY4Hapm/z9TGg9YjMTsh1YRuPcASl4x4rQ4EW4T06TTeMj/iqA0z4/HPfAWm
+	 X5g9yKPsxG/s1FmJUx15feXCGj2difWdTIVAVyoTsy/MAqBSydxlGlyZKlqprG4nV1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NnNBrLP9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m34B9Eee;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C920D617E577;
-	Mon, 21 Dec 2026 17:45:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E305760895D1;
+	Mon, 21 Dec 2026 17:45:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NnNBrLP9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FC5B1F000DD;
-	Mon, 21 Dec 2026 17:45:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m34B9Eee
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 037091F000DB;
+	Mon, 21 Dec 2026 17:45:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875112;
-	bh=ama4NqCgmVpkfxiVgolVYfoRn1f1MlxemV5JxtqFQY4=;
+	s=k20260515; t=1797875114;
+	bh=FBYqGOxtYCs9pXO/PnxR0Ym3b1P5YIZ2DFl9aT1sgVo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NnNBrLP9RsaSYl734QpBgJOHrOtahRPnT6uB0XvmWex1UqwMa7NX0svDWf1xl0t70
-	 ITRHJKIKw/o0s7WIjIucqkiN7ep2x9MfLslumB+lZjNqCbW0isjbKHZM2/9jSjyAVQ
-	 AMI9qATrQMtYpQJPfAwB4NDEh94Gpw5kowfLj8Hsk2tSUsHWKdJR5KV9s8SVQEMHKd
-	 UMyxq0gkwV9IeDuW7kqtlU3Ah3gRTv6WdrKHZmCYEosaV7+6nkAwnPa1fwqwC4dbRW
-	 YXI8O50cT8XTQfxSjwrVtQxZQX1Ypgeack7KLZlq5Q6DfYeIYCS0d/f6763c48vBc/
-	 JHl547JY6Zdsg==
+	b=m34B9EeezfNKO3MCeJNyaMxxLSFmvk1Ikds4RnkXW64CveFwLXPPV2ohdW8+Yc9sk
+	 7lgShHQ6XPKRZQxA0DxGQq3KCGXp8vQLRt0ROWLQe8dCQEPqvDDZLkdLt3tjmRWRI9
+	 KKoBmpYWLhGJgyTdK3anXKPX8NorhT/S4XFlOP5ezJ2iouG3kPTwLv0tQGXjmfSFVm
+	 Om7Vfi5ytfrHJ24bvAQuqANcPcM7K/aOzNN4nd5I2Ar3hTzU+jVYwpjWbfv5Zt3LKh
+	 GoGolh8kO30qwdRjTZqshWd0mqz0lty6dy23diQpCniIFRrM6zVD6pqDEFf32yxgX0
+	 l5v2NOzwxzYAg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Peter Zijlstra <peterz@infradead.org>,
-	dangyuyan0427@gmail.com,
-	vineash <vineash30640@gmail.com>,
+Cc: Austin Zheng <Austin.Zheng@amd.com>,
+	Dillon Varone <dillon.varone@amd.com>,
+	Alex Hung <alex.hung@amd.com>,
+	Dan Wheeler <daniel.wheeler@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	mingo@redhat.com,
-	acme@kernel.org,
-	linux-perf-users@vger.kernel.org,
+	harry.wentland@amd.com,
+	sunpeng.li@amd.com,
+	Rodrigo.Siqueira@amd.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] perf: Fix refcount_t underflow / UAF in detach_task_ctx_data()
-Date: Mon, 21 Dec 2026 12:06:03 -0500
-Message-ID: <20261221171316.1184659-1048-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Fix Order Of Operation In Calculate Flip Schedule
+Date: Mon, 21 Dec 2026 12:06:04 -0500
+Message-ID: <20261221171316.1184659-1049-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,399 +80,384 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Peter Zijlstra <peterz@infradead.org>
+From: Austin Zheng <Austin.Zheng@amd.com>
 
-[ Upstream commit 4ce5a917c2c09bdf0891365634514a9461629045 ]
+[ Upstream commit fbb1f99de47c948c2b1df36cb240cfd9d69f3a30 ]
 
-Both Yuyan and Vineash found a refcount underflow race between
-__detach_global_ctx_data() and perf_event_exit_task(); both can observe
-cd->global and cause a double decrement.
+[WHY/HOW]
+Tno_bw_flip is a time so it should be a part of the denominator in
+the bandwidth calculation.
+Fix order of operation so Tno_bw_flip is properly accounted for
+when calculating the lower bandwidth bound.
 
-  CPU0                               CPU1 (task T exiting)
-  __detach_global_ctx_data()
-    cd->global = 0;
-    detach_task_ctx_data(T)
-      refcount_dec_and_test() == true
-                                     perf_event_exit_task(T)
-                                       detach_task_ctx_data(T)
-                                         cd = T->perf_ctx_data;
-                                         // still set: underflow
-                                         refcount_dec_and_test()
-      try_cmpxchg(&T->perf_ctx_data,
-                  &cd, NULL)
-
-The observation is that since the task is exiting the refcount is immaterial,
-the ctx data needs to get freed unconditionally. So ignore the refcount and
-simply free the data on the exit path.
-
-Reported-by: dangyuyan0427@gmail.com
-Reported-by: vineash <vineash30640@gmail.com>
-Tested-by: vineash <vineash30640@gmail.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Link: https://patch.msgid.link/20261208093645.GT2668564@noisy.programming.kicks-ass.net
+Reviewed-by: Dillon Varone <dillon.varone@amd.com>
+Signed-off-by: Austin Zheng <Austin.Zheng@amd.com>
+Signed-off-by: Alex Hung <alex.hung@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This commit should be backported to this 7.3.6 tree. It closes a
-syzkaller-reproducible `refcount_t` underflow in perf that becomes a
-kernel BUG when data-corruption checks are enabled, and the vulnerable
-code is present here unchanged.
+The checkout is v7.3.6. The flip-schedule formula in that tree still
+subtracts a time from a bandwidth, and the correction belongs in this
+tree.
 
 ## Phase 1: Commit message forensics
 
 **Step 1.1**
-Record: [perf] [Fix] refcount underflow / use-after-free in
-`detach_task_ctx_data()`.
+Record: [drm/amd/display] [Fix] order of operations in the DCN flip-
+schedule bandwidth floor so `Tno_bw_flip` is treated as a time.
 
 **Step 1.2**
-Record: Reported-by: dangyuyan0427@gmail.com; Reported-by: vineash
-<vineash30640@gmail.com>; Tested-by: vineash; Signed-off-by: Peter
-Zijlstra (Intel); Link: https://patch.msgid.link/20261208093645.GT266856
-4@noisy.programming.kicks-ass.net. No Fixes: tag and no Cc: stable
-(expected for this review). Two reporters, one independent tester,
-author is the perf maintainer.
+Record: Reviewed-by: Dillon Varone <dillon.varone@amd.com>. Signed-off-
+by: Austin Zheng, Alex Hung, Alex Deucher (Sasha Levin ignored). Tested-
+by: Dan Wheeler. No Fixes:, Reported-by:, Cc: stable, or Link: tag.
+Absence of Fixes/Cc stable is expected for this review and is not a
+negative signal.
 
 **Step 1.3**
-Record: `__detach_global_ctx_data()` and `perf_event_exit_task()` can
-both see `cd->global` and each call `refcount_dec_and_test()` on the
-same `perf_ctx_data`. The second decrement underflows. On task exit the
-refcount no longer matters, so the exit path frees the object directly.
-The public report (yy d, 8 Dec 2026) is a syzkaller crash on v7.4-rc6:
-`refcount_t: underflow; use-after-free` and `kernel BUG at
-lib/refcount.c:37`, reproducible in about two seconds from
-`perf_event_open`. The stack is `__free_event` →
-`detach_global_ctx_data` → `__detach_global_ctx_data` →
-`detach_task_ctx_data`, racing with task exit. The reporter stated that
-this `kernel/events/core.c` logic was still unfixed in linux-next
-(next-20261204).
+Record: `Tno_bw_flip` is a time and must sit in the denominator of the
+lower-bound bandwidth calculation. The message does not include a stack
+trace, a user report, or a kernel version. Root cause as stated by the
+author: operator grouping, so the time is subtracted from a bandwidth
+instead of from the time budget.
 
 **Step 1.4**
-Record: This is an explicit bug fix, not a cleanup disguised as one.
+Record: Not a hidden bug fix. The subject and body both describe a real
+arithmetic correction.
 
 ## Phase 2: Diff analysis
 
 **Step 2.1**
-Record: `kernel/events/core.c` only. Upstream diff is +11/−1 in
-`detach_task_ctx_data()`. Single-function change.
+Record: Two files, four changed lines of logic plus the matching debug
+prints.
+
+- `dml2_core_dcn5_calcs_dchub.c` in `dcn5_calculate_flip_schedule`
+- `dml2_core_dcn6_calcs_dchub.c` in `dcn6_calculate_flip_schedule`
+
+Scope: single-subsystem, surgical. No API or structure changes.
 
 **Step 2.2**
-Record: Before, any caller that observed a non-NULL `perf_ctx_data`
-dropped the refcount and freed only when it hit zero. After, a missing
-`cd` still returns. If `p == current` and `PF_EXITING` is set, the
-function leaves the RCU section without touching the refcount and still
-publishes NULL with `try_cmpxchg` before `perf_free_ctx_data_rcu()`.
-Every other caller keeps `refcount_dec_and_test()`.
+Before, the VM register-limit candidate is:
+
+`hvm_scaled_vm_bytes / (31 * LineTime) - Tno_bw_flip`
+
+That is `(bytes / time) - time`. After, it is:
+
+`hvm_scaled_vm_bytes / ((31 * LineTime) - Tno_bw_flip)`
+
+That is `bytes / (time - time)`. The path is the immediate-flip lower
+bound inside mode validation (`use_lb_flip_bw` on DCN5, `GPUVMEnable &&
+flip_enable` on DCN6), not an error path.
 
 **Step 2.3**
-Record: Reference-counting / use-after-free race. Two paths dropped the
-single global reference. `refcount_dec_and_test()` on a count that is
-already 0 takes the `REFCOUNT_SUB_UAF` path in `lib/refcount.c`
-(`"underflow; use-after-free"`). `try_cmpxchg` still allows only one
-caller to schedule the RCU free. Peter’s explanation on the list: per-
-task users sit in `cd->refcount`, CPU-wide users sit in
-`global_ctx_data_ref` and add one counted reference marked `cd->global`.
-On task exit the task is going away, so that per-task buffer can be
-freed unconditionally.
+Record: Logic/correctness bug. `31 * LineTime` is the hardware line
+budget for the VM fetch (the same function rejects `dst_y_per_vm_flip >=
+32` on DCN6). The siblings in the same `math_max3` already subtract
+`Tno_bw_flip` from a time before dividing. The old expression
+underestimates that floor, and if `Tno_bw_flip` is larger than the
+bandwidth number the term goes negative and `math_max3` drops it. The
+corrected term is strictly larger whenever `0 < Tno_bw_flip < 31 *
+LineTime`.
 
 **Step 2.4**
-Record: The condition matches the real exit caller.
-`perf_event_exit_task()` does `WARN_ON_ONCE(task != current)`, and
-`do_exit()` calls `exit_signals()` (which sets `PF_EXITING` in
-`kernel/signal.c`) before `perf_event_exit_task()`. Operator precedence
-makes `p == current && p->flags & PF_EXITING` mean `(p == current) &&
-(p->flags & PF_EXITING)`. The setuid `exec` path also calls
-`perf_event_exit_task()` (`fs/exec.c`) but does not set `PF_EXITING`, so
-that path still balances the refcount. Regression risk is low: the free
-stays behind the existing `try_cmpxchg`, and the object is released with
-`call_rcu` while the global walk holds RCU.
+Record: Obviously correct and minimal. It matches the other terms in the
+same function. Regression risk is low: the floor can only go up, so a
+mode that was accepted on an underestimated budget can now fail QoS or
+request more bandwidth. That is the safe direction. No new lock, no
+public API. A non-positive denominator is the same class of assumption
+already made by `max_flip_time - Tno_bw_flip` a few lines above.
 
 ## Phase 3: Git history
 
 **Step 3.1**
-Record: `detach_task_ctx_data()` was introduced by `506e64e710ff95`
-(“perf: attach/detach PMU specific data”, Kan Liang, 14 Mar 2025,
-committed by Peter Zijlstra). `git describe` on that commit is `perf-
-urgent-2025-03-07-52-g506e64e710ff9`. It is an ancestor of `v7.3.6`.
+Record: `git blame` attributes both DCN5 and DCN6 sites to
+`7f7d7ea1fa5151` ("drm/amd/display: Add new sources for DCN6", Aurabindo
+Pillai, 2026-07-22). The same expression in DCN4 comes from
+`70839da6360500` (2024-04-19). Both are ancestors of HEAD (`git merge-
+base --is-ancestor` exit 0).
 
 **Step 3.2**
-Record: No Fixes: tag. The race depends on both the exit call and
-`__detach_global_ctx_data()` clearing `cd->global` and then calling
-`detach_task_ctx_data()`. That shape was already present before Namhyung
-Kim’s `da45c8d5f05143` (11 Feb 2026, “perf/core: Simplify
-__detach_global_ctx_data()”), which only moved the detach inside the RCU
-walk. `da45c8d5f05143` is an ancestor of `v7.3.6`.
+Record: No Fixes: tag. Not applicable.
 
 **Step 3.3**
-Record: Related history on this file includes `b455bcb135026` (“perf:
-Fix UAF in attach_task_ctx_data()”) and `cca4980630b3c` (“perf/core: Fix
-a refcount leak in attach_perf_ctx_data()”), both ancestors of `v7.3.6`.
-This patch is a single change, not part of a numbered series. Between
-the fix (`4ce5a917c2c09`, committed 10 Dec 2026) and `v7.4` there is no
-later change to this function. `4ce5a917c2c09` is an ancestor of `v7.4`
-(`v7.4-rc5-297-g4ce5a917c2c09`) and is not an ancestor of `v7.3.6` or
-`v7.3.10`.
+Record: DCN5 history in this tree is the DCN6 import plus a bytes-per-
+pixel fix. DCN6 history adds `84298acf1c8be` (redundant GPUVM checks)
+and `2c1b4d2e2aeb4` (writeback plane index). Neither changes this
+formula. The parenthesized form does not exist anywhere in the tree.
+Standalone: the hunk context matches the current files exactly. The
+later "Unify CalculateFlipSchedule" work is not in this tree and is not
+required.
 
 **Step 3.4**
-Record: Peter Zijlstra maintains this code (he committed the original
-attach/detach work and this fix into `perf/urgent`).
+Record: Austin Zheng is a regular DML author in
+`drivers/gpu/drm/amd/display/dc/dml2_0/` (bandwidth, flip schedule,
+watermarks). Dillon Varone reviewed it. Alex Deucher signed off.
 
 **Step 3.5**
-Record: No prerequisite commit is missing. `git diff --stat v7.3.6
-4ce5a917c2c09^ -- kernel/events/core.c` is 352 insertions and 122
-deletions elsewhere in the file, but `detach_task_ctx_data()`,
-`__detach_global_ctx_data()`, and the exit-path call in `v7.3.6` match
-the pre-fix code the patch edits. The patch uses only `PF_EXITING`,
-`current`, `scoped_guard(rcu)`, and `refcount_dec_and_test()`, all
-already present.
+Record: No prerequisite commit. `dcn5_calculate_flip_schedule` and
+`dcn6_calculate_flip_schedule` already exist. The patch applies on its
+own. The identical wrong expression remains in the prefetch paths
+(`dml2_core_dcn5_calcs_dchub.c` around lines 2969 and 3228, and the DCN4
+copy). This commit does not claim to fix those.
 
-## Phase 4: Mailing list
+## Phase 4: Mailing list and external research
 
 **Step 4.1**
-Record: `b4 dig -c 4ce5a917c2c09` found the tip commit notice and the
-original reply. Bug report: https://lore.kernel.org/all/CADCevRa+3A-
-b9_Ws1qzaXBpzpC5+o_ZbJ4MxUcK5GJ=3w8XYhg@mail.gmail.com/ (“[BUG]
-perf/core: refcount_t underflow / UAF in detach_task_ctx_data()”, yy d,
-8 Dec 2026). Fix: https://lore.kernel.org/all/20261208093645.GT2668564@n
-oisy.programming.kicks-ass.net/ (Peter’s reply the same day). Merged as
-`[tip: perf/urgent]` on 10 Dec 2026. One revision; the reply diff is the
-committed diff. No NAK in the saved thread. No Cc: stable in the
-discussion.
+Record: The commit is not in this checkout, so `b4 dig -c <sha>` could
+not be run. lore.kernel.org returned 403. Patchwork amd-gfx search
+returned count 0. Web search places the change in linux-yocto-dev on
+2026-09-02 and in Alex Deucher's amd-drm-next-7.4 pull (10 Sep 2026,
+https://lists.freedesktop.org/archives/amd-
+gfx/2026-September/152797.html). That pull also reverts a different
+patch, "Fix CalculateFlipSchedule Calculation". It does not revert this
+order-of-operations change. Full v1/v2 review thread: UNVERIFIED.
 
 **Step 4.2**
-Record: The reply was sent to yy d and Cc’d Ingo Molnar, Arnaldo
-Carvalho de Melo, Namhyung Kim, Mark Rutland, Alexander Shishkin, Jiri
-Olsa, Ian Rogers, Adrian Hunter, James Clark, linux-perf-users, and
-linux-kernel. The tip-bot commit notice lists the two reporters, Peter,
-x86@kernel.org, and linux-kernel.
+Record: Recipients from `b4 dig -w`: UNVERIFIED. Commit tags show
+display review (Dillon Varone) and maintainer sign-off (Alex Deucher).
 
 **Step 4.3**
-Record: Syzkaller on v7.4-rc6, UID 0, `syz.2.4259`, QEMU i440FX. Crash
-is an invalid-opcode oops in `refcount_warn_saturate` via
-`perf_event_open`. The reporter also described a separate window where
-`attach_global_ctx_data()` sets `cd->global = 1` before
-`refcount_inc_not_zero()` succeeds. Peter’s committed fix addresses the
-exit-versus-global double drop, which is the crash he answered. Nothing
-in `4ce5a917c2c09..v7.4` for this file revisits
-`detach_task_ctx_data()`.
+Record: No bugzilla, syzbot, or Reported-by. No separate user report
+found.
 
 **Step 4.4**
-Record: Standalone fix, not a multi-patch series.
+Record: It sits in the 7.4 amdgpu display series next to other flip-
+schedule patches, including one that was reverted. This change does not
+depend on the reverted unify/fix commits; its pre-image is what v7.3.6
+still has.
 
 **Step 4.5**
-Record: A lore stable search URL returned HTTP 404, so no stable-list
-thread was retrieved. The perf-users thread does not discuss stable.
+Record: No stable-list discussion retrieved (lore 403).
 
-## Phase 5: Code paths
+## Phase 5: Code semantic analysis
 
 **Step 5.1**
-Record: `detach_task_ctx_data()` is the only function modified.
+Record: `dcn5_calculate_flip_schedule`, `dcn6_calculate_flip_schedule`.
 
 **Step 5.2**
-Record: Callers in this tree are `__detach_global_ctx_data()` (last CPU-
-wide event teardown), `detach_perf_ctx_data()` for per-task events, and
-`perf_event_exit_task()`. The syzkaller stack reaches the global walk
-from `__free_event()` during a failed `perf_event_alloc()` inside
-`__do_sys_perf_event_open()`. `perf_event_exit_task()` is called from
-`do_exit()` and from setuid `setup_new_exec()`.
+Record:
+- DCN5: `dcn5_ms_calculate_flip_schedule` calls it with `use_lb_flip_bw
+  = 1` from `dcn5_ms_validate_prefetch`. `dml2_core_factory.c` selects
+  those funcs only for `dml2_project_dcn5x_utm`.
+  `dml21_dcn_revision_to_dml2_project_id` never returns that id. No
+  `DCN_VERSION_*` in this tree maps to DCN5. The DCN5 hunk is compiled
+  but not selected for any ASIC here.
+- DCN6: `dcn6_ms_calculate_flip_schedule` calls it from
+  `dcn6_ms_validate_prefetch`, which
+  `dml2_core_dcn6_funcs_validate_solution` uses. `DCN_VERSION_6_0`
+  (`AMDGPU_FAMILY_GC_13_0_1` in `dc_resource.c`) maps to
+  `dml2_project_dcn6x_soc_var_a`. That is a live mode-validation path.
 
 **Step 5.3**
-Record: The function RCU-reads `task->perf_ctx_data`, optionally drops
-`cd->refcount`, swaps the pointer to NULL, and `call_rcu`s
-`free_perf_ctx_data()` (cache free of `cd->data`, then `kfree`). Intel
-LBR call-stack save/restore reads the same pointer in
-`intel_pmu_lbr_sched_task()` under RCU (`arch/x86/events/intel/lbr.c`).
+Record: The result is `*final_flip_bw`. On DCN6 it then drives
+`Tvm_flip`, `Tr0_flip`, `dst_y_per_vm_flip`, and
+`ImmediateFlipSupportedForPipe`, and is recomputed from those line
+counts. Callers fold it into urgent bandwidth and
+`bandwidth_upper_bound`, which `dcn6_ms_check_qos_bandwidth_support`
+tests against the SOP table.
 
 **Step 5.4**
-Record: Reachable from the `perf_event_open` syscall on the failure
-unwind, concurrently with task exit. That is the published reproducer.
-The buffer itself is only allocated when a PMU has `task_ctx_cache` (LBR
-call stack), but the crashing decrement is in generic perf core.
+Record: Reachable from userspace mode sets. `dml21_translation_helper.c`
+sets `plane->immediate_flip = true` for every DAL plane. DCN6
+`init_sys_ctx` is `dcn31_init_sys_ctx`, and `dc_setup_system_context`
+sets `dc->dml2_options.gpuvm_enable = true`. The buggy block runs when
+GPUVM is on and flip is enabled, which is the normal DCN6 scanout
+validation path. DCN6 IP defaults are `max_flip_time_us = 80` and
+`max_flip_time_lines = 32` (`dml2_core_dcn6_funcs_initialize.c`).
 
 **Step 5.5**
-Record: The same double-drop pattern is specific to this global-plus-
-exit pair. Earlier fixes in this file (`b455bcb135026`, `cca4980630b3c`)
-cover different attach-path bugs and are already in `v7.3.6`.
+Record: The same wrong grouping remains in DCN4 flip schedule and in the
+DCN4/DCN5 prefetch bandwidth floors. This commit only corrects the two
+flip-schedule register-limit sites.
 
-## Phase 6: This tree
+The 31-line term changes `math_max3` only when it is the largest
+candidate. With the 80 µs flip cap, that is when `31 * LineTime` is the
+tighter VM window (short line time: high pixel clock / high refresh), or
+when the other denominators are larger than that window. On ordinary 60
+Hz timings, `31 * LineTime` is several times 80 µs, so the max-flip-time
+terms already dominate and this term does not move the result. When it
+does dominate, the old code keeps the floor too low. On DCN6 a too-small
+floor inflates `dst_y_per_vm_flip`; `>= 32` clears
+`ImmediateFlipSupportedForPipe`, and
+`dcn6_ms_check_immediate_flip_support` then fails the whole mode with
+`DML2_STATUS_VALIDATE_FAIL_MODE_SUPPORT_QOS_BANDWIDTH` because immediate
+flip is required. If the line count still passes, the urgent-bandwidth
+bound used for QoS is still too small, which is the underflow direction.
+
+## Phase 6: Local tree
 
 **Step 6.1**
-Record: `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`. Makefile is
-`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`. `make kernelversion` is
-`7.3.6`. `v7.3.6:kernel/events/core.c` still has `if (!cd ||
-!refcount_dec_and_test(&cd->refcount))` in `detach_task_ctx_data()`, and
-`perf_event_exit_task()` still calls it without `global_ctx_data_rwsem`.
-The same line is at `v7.3.10:kernel/events/core.c:5613`. `v7.3.10` (19
-Dec 2026) does not contain `4ce5a917c2c09`. The bug dates from the March
-2025 introduction and is in this tree.
+Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
+`SUBLEVEL=6`). Both files contain the unfixed expression (DCN5 lines
+4105 and 4108, DCN6 lines 615 and 618). The bug arrived with DCN6
+sources on 2026-07-22, which is in this tree. The 2026-09-02 fix is not.
 
 **Step 6.2**
-Record: Clean apply. The hunk context is present at `v7.3.6` with a line
-offset only (function starts at line 5557 there, versus about 5610
-upstream).
+Record: Clean apply. The lines to replace are textually identical to the
+patch's pre-image. No surrounding refactor in this tree.
 
 **Step 6.3**
-Record: No other commit in `v7.3.6` or `v7.3.10` adds the `PF_EXITING`
-bypass. `git grep immaterial v7.3.10 -- kernel/events/core.c` does not
-find this fix’s comment.
+Record: `git log --grep='flip schedule'` on these files shows only
+`84298acf1c8be`, which does not touch the formula. No earlier fix is
+present.
 
 ## Phase 7: Subsystem
 
 **Step 7.1**
-Record: Performance events core (`kernel/events/core.c`). Important: it
-is a syscall-reachable core subsystem, and the crash requires a PMU that
-uses `perf_ctx_data` (Intel LBR call stack / system-wide
-`task_ctx_cache`), not every perf user.
+Record: AMD display DML, driver-specific. Criticality: IMPORTANT for DCN
+6.0 (GC 13.0.1) mode validation, peripheral relative to the whole
+kernel. DCN5 project code in this tree is not bound to a shipping ASIC.
 
 **Step 7.2**
-Record: Actively maintained. The mechanism has been in the tree since
-2025 and is unchanged in the 7.3 stable series through 7.3.10.
+Record: Active. These files were added in July 2026 and have had follow-
+up fixes since.
 
 ## Phase 8: Impact and risk
 
 **Step 8.1**
-Record: Users of system-wide perf events that attach `perf_ctx_data`, on
-kernels with `CONFIG_PERF_EVENTS`. The published crash is from
-`perf_event_open` as root. Whether an unprivileged user can open the
-same events depends on `perf_event_paranoid`; that was not re-tested
-here. The oops itself was demonstrated for a privileged syscall.
+Record: Driver-specific. DCN 6.0 mode validation. DCN4 users are not
+helped; DCN5 hardware is not selected by this tree's version map.
 
 **Step 8.2**
-Record: Task exit concurrent with teardown of the last global ctx-data
-event, including the `perf_event_open` error path. Syzkaller hit it in
-about two seconds. Timing-dependent, but the window is wide enough to be
-reliable under fuzzing.
+Record: Every DCN6 mode validation with GPUVM and immediate flip
+evaluates the expression. The numeric result changes only when the
+31-line VM term is the binding lower bound (short line times, or a flip
+window longer than 31 lines). Not an unprivileged memory-safety trigger.
+It is a display timing/bandwidth calculation, timing-independent once
+the mode is chosen.
 
 **Step 8.3**
-Record: `REFCOUNT_SUB_UAF`. With `CONFIG_BUG_ON_DATA_CORRUPTION`
-(default N in `security/Kconfig.hardening`) `lib/refcount.c` calls
-`BUG()` and the report is an oops. Without that option the same site is
-`WARN_ONCE`. The refcount saturates instead of wrapping, and the second
-`refcount_dec_and_test()` returns false, so this particular double drop
-does not by itself double-`call_rcu`. Severity is high: a reproducible
-refcount use-after-free warning, and a kernel BUG on hardened configs,
-on a syscall path.
+Record: Wrong lower bound. Failure mode is a rejected mode
+(`VALIDATE_FAIL_MODE_SUPPORT_QOS_BANDWIDTH`) or an understated urgent
+bandwidth that QoS can accept. Severity HIGH for the modes where the
+term binds (failed mode set or display underflow). Not a panic, UAF, or
+disk corruption. For 60 Hz timings where the 80 µs cap already wins
+`math_max3`, the user-visible delta is zero.
 
 **Step 8.4**
-Record: Benefit is high for anyone who can hit system-wide ctx-data
-events (stable users running perf, and hardened kernels that turn this
-into an oops). Risk is low: about a dozen lines, one function, free
-still serialized by `try_cmpxchg` and RCU, maintainer-authored, tester-
-acked, and already in v7.4 with no follow-up revert.
+Record: Benefit is high on the DCN6 configs where the register limit is
+binding, and zero otherwise. Risk is very low: two parentheses, same
+pattern as the adjacent terms, tested in AMD's display pass (Dan
+Wheeler) and carried in drm-next-7.4 without being reverted. Benefit
+outweighs risk.
 
 ## Phase 9: Synthesis
 
 **Step 9.1**
-For: real syzkaller crash with an oops trace; two reporters; tested;
-maintainer fix merged to `perf/urgent` and v7.4; identical vulnerable
-sequence in this 7.3.6 tree and in 7.3.10; small and local; exit-path
-free matches `PF_EXITING` being set before `perf_event_exit_task()`.
+For: unambiguous unit error; the fixed form matches the other
+denominators in the same function; the value feeds DCN6 immediate-flip
+admissibility and the QoS bandwidth bound; DCN6 is a real ASIC in this
+tree (`GC_13_0_1`); immediate flip is forced on in the DML21 translator;
+the patch is four lines and matches this tree; maintainer sign-off;
+included in drm-next for 7.4 and not reverted.
 
-Against: limited to perf ctx-data users; `CONFIG_BUG_ON_DATA_CORRUPTION`
-is off by default, so many kernels warn rather than BUG; the reporter’s
-second note (setting `cd->global` before `refcount_inc_not_zero()`) is
-not what this patch changes.
+Against: no user report and no stated symptom; the `math_max3` often
+hides the bad term behind the 80 µs cap; the same grouping is still
+present on the prefetch path and on DCN4; the DCN5 half is not wired to
+hardware here.
 
-Unresolved: vineash’s original mail was not fetched separately (the
-commit records Reported-by and Tested-by). The stable-list search URL
-404’d.
+Unresolved: the original lore thread (403 / no patchwork hit / no local
+SHA for `b4 dig`).
 
 **Step 9.2**
-1. Obviously correct and tested? PASS. The bypass matches the documented
-   exit caller; vineash tested it; it landed in v7.4 unchanged.
-2. Fixes a real bug that affects users? PASS. Syzkaller oops via
-   `perf_event_open`, and the same code is in this tree.
-3. Important? PASS. Refcount use-after-free; kernel BUG when corruption
-   checks are on, otherwise a warning on a syscall path.
-4. Small and contained? PASS. One function, +11/−1.
+1. Obviously correct and tested? PASS. Parentheses match the surrounding
+   formulas; Tested-by Dan Wheeler; Reviewed-by Dillon Varone.
+2. Fixes a real bug that affects users? PASS. On DCN6 the bad floor is
+   an input to mode validation and urgent bandwidth.
+3. Important? PASS. Binding cases fail the mode or under-reserve flip
+   bandwidth (underflow). Not a crash, but it is a display-mode failure
+   on hardware this tree supports.
+4. Small and contained? PASS. Two functions, expression-only.
 5. No new features or APIs? PASS.
-6. Applies to this tree? PASS. Context is present in v7.3.6.
+6. Applies to this tree? PASS. Pre-image is present and unchanged.
 
 **Step 9.3**
 Record: No device-id, quirk, DT, build, or documentation exception. It
-qualifies as an ordinary memory-safety fix.
+qualifies as a normal bug fix.
 
 **Step 9.4**
-This 7.3 tree still double-drops `perf_ctx_data` when task exit races
-with global detach. The fix is the one that went upstream for that
-crash, and it applies as written.
+The bad expression is in v7.3.6 and is on the DCN6 validation path. The
+correction is the same grouping this function already uses for every
+other flip time budget. It should be backported here.
 
 Verification:
-- [Phase 1] Parsed subject and tags from the commit message; two
-  Reported-by, one Tested-by, Peter’s Signed-off-by, msgid link. No
-  Fixes: and no Cc: stable.
-- [Phase 1] Curl of https://lore.kernel.org/all/20261208093645.GT2668564
-  @noisy.programming.kicks-ass.net/raw quotes yy d’s syzkaller BUG on
-  v7.4-rc6 and the stack through `perf_event_open`.
-- [Phase 2] Local `detach_task_ctx_data()` (`kernel/events/core.c`
-  around 5566) skips `refcount_dec_and_test` only for `p == current &&
-  PF_EXITING`, then `try_cmpxchg` + `perf_free_ctx_data_rcu`. Parent of
-  the local commit still has `if (!cd ||
-  !refcount_dec_and_test(&cd->refcount))`.
-- [Phase 2] `include/linux/refcount.h` `__refcount_sub_and_test` warns
-  with `REFCOUNT_SUB_UAF` when `old <= 0` and returns false.
-  `lib/refcount.c` turns that into `BUG()` only if
-  `CONFIG_BUG_ON_DATA_CORRUPTION`.
-- [Phase 3] `git blame` on the function: introduced by `506e64e710ff95`;
-  `PF_EXITING` lines attributed to the Dec 2026 fix. `506e64e710ff95`
-  and `da45c8d5f05143` are ancestors of `v7.3.6`.
-- [Phase 3] `git merge-base --is-ancestor 4ce5a917c2c09 v7.4` succeeded;
-  the same check failed for `v7.3.6`, `v7.3.10`, and HEAD. `git log
-  4ce5a917c2c09..v7.4 -- kernel/events/core.c` has no follow-up to this
-  function.
-- [Phase 3] `git diff --stat v7.3.6 4ce5a917c2c09^ --
-  kernel/events/core.c` shows other drift in the file; the detach and
-  exit snippets at `v7.3.6` match the pre-fix body.
-- [Phase 4] `b4 dig -c 4ce5a917c2c09` and `-a`/`-w` found one applied
-  version and the tip-bot recipient list. Curl retrieved the bug mail
-  and Peter’s reply. WebFetch to lore returned 403. Stable-list search
-  URL returned 404.
-- [Phase 5] Grep: callers are `__detach_global_ctx_data`,
-  `detach_perf_ctx_data`, and `perf_event_exit_task`. `do_exit` calls
-  `perf_event_exit_task` after `exit_signals()`. `kernel/signal.c`
-  `exit_signals()` sets `PF_EXITING`. `fs/exec.c` calls
-  `perf_event_exit_task` on non-owner-dumpable exec. LBR sched-task
-  reads `task->perf_ctx_data` under RCU.
-- [Phase 6] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`; Makefile
-  and `make kernelversion` are 7.3.6. `v7.3.6` and `v7.3.10` both still
-  contain the single `refcount_dec_and_test(&cd->refcount)` check.
-  `v7.3.10` does not contain the fix.
-- [Phase 8] Failure mode taken from the fetched syzkaller oops and from
-  `lib/refcount.c` / `security/Kconfig.hardening`
-  (`BUG_ON_DATA_CORRUPTION` default N).
-- UNVERIFIED: vineash’s separate report mail was not fetched; only the
-  commit trailer and Peter’s reply were read. Unprivileged
-  `perf_event_open` reachability was not executed on this tree.
+- [Phase 1] Parsed subject and tags from the provided message: Reviewed-
+  by Dillon Varone, Tested-by Dan Wheeler, SOB Austin Zheng / Alex Hung
+  / Alex Deucher; no Fixes, Reported-by, or Cc stable
+- [Phase 2] Diff is the denominator change in
+  `dcn5_calculate_flip_schedule` and `dcn6_calculate_flip_schedule`;
+  confirmed the current tree still has `hvm_scaled_vm_bytes / (31 *
+  LineTime) - Tno_bw_flip` and that sibling terms already use
+  `(max_flip_time - Tno_bw_flip)`
+- [Phase 3] `git blame`: DCN5/DCN6 lines from `7f7d7ea1fa5151`
+  (2026-07-22); DCN4 copy from `70839da6360500` (2024-04-19); both
+  ancestors of HEAD
+- [Phase 3] No Fixes: tag to follow. `git log` on the two files shows no
+  later edit of this formula. Grep found no parenthesized `/( (31 *
+  LineTime) - Tno_bw_flip )` anywhere
+- [Phase 4] `b4 dig` not run: commit is not in this tree and no SHA was
+  available. lore 403; patchwork count 0. Web search: commit dated
+  2026-09-02 in linux-yocto-dev and listed in amd-drm-next-7.4
+  (lists.freedesktop.org, 10 Sep 2026). That pull reverts a different
+  flip-schedule patch, not this one
+- [Phase 5] Callers: DCN6 `dcn6_ms_calculate_flip_schedule` from
+  `dcn6_ms_validate_prefetch`; DCN5 caller exists but
+  `dml21_translation_helper.c` never selects `dml2_project_dcn5x_utm`.
+  `DCN_VERSION_6_0` is `AMDGPU_FAMILY_GC_13_0_1`. `immediate_flip`
+  forced true at `dml21_translation_helper.c:793`. `gpuvm_enable` set in
+  `dc_setup_system_context`. DCN6 `max_flip_time_us = 80`. Failed
+  immediate flip returns
+  `DML2_STATUS_VALIDATE_FAIL_MODE_SUPPORT_QOS_BANDWIDTH`
+- [Phase 6] `git describe HEAD` = v7.3.6. Buggy lines present. No
+  conflicting local fix
+- [Phase 8] Failure mode when the 31-line term binds: mode rejected or
+  urgent flip bandwidth understated. Often masked by `math_max3` when
+  the 80 µs cap is tighter
+- UNVERIFIED: full mailing-list review thread and any stable@ discussion
 
 **YES**
 
- kernel/events/core.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ .../dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_dchub.c   | 4 ++--
+ .../dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.c   | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 6f83fe43085a1..d683a66813e28 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -5610,7 +5610,17 @@ detach_task_ctx_data(struct task_struct *p)
+diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_dchub.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_dchub.c
+index 3e074e1e8173b..12a8329f02d69 100644
+--- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_dchub.c
++++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_dchub.c
+@@ -4102,10 +4102,10 @@ void dcn5_calculate_flip_schedule(
+ 					DML_LOG_VERBOSE("DML::%s: Tvm_trips_flip_rounded + 2*Tr0_trips_flip_rounded = %f\n", __func__, (Tvm_trips_flip_rounded + 2 * Tr0_trips_flip_rounded));
+ 				}
+ 				l->lb_flip_bw = math_max3(l->lb_flip_bw,
+-						l->hvm_scaled_vm_bytes / (31 * LineTime) - Tno_bw_flip,
++						l->hvm_scaled_vm_bytes / ((31 * LineTime) - Tno_bw_flip),
+ 						(l->dpte_row_bytes * HostVMInefficiencyFactor + meta_row_bytes) / (15 * LineTime));
  
- 	scoped_guard (rcu) {
- 		cd = rcu_dereference(p->perf_ctx_data);
--		if (!cd || !refcount_dec_and_test(&cd->refcount))
-+		if (!cd)
-+			return;
-+
-+		/*
-+		 * When called from perf_event_exit_task(); the refcount is
-+		 * immaterial; simply free the cd.
-+		 */
-+		if (p == current && p->flags & PF_EXITING)
-+			break;
-+
-+		if (!refcount_dec_and_test(&cd->refcount))
- 			return;
- 	}
+-				DML_LOG_VERBOSE("DML::%s: lb_flip_bw for vm reg limit = %f\n", __func__, l->hvm_scaled_vm_bytes / (31 * LineTime) - Tno_bw_flip);
++				DML_LOG_VERBOSE("DML::%s: lb_flip_bw for vm reg limit = %f\n", __func__, l->hvm_scaled_vm_bytes / ((31 * LineTime) - Tno_bw_flip));
+ 				DML_LOG_VERBOSE("DML::%s: lb_flip_bw for row reg limit = %f\n", __func__, (l->dpte_row_bytes * HostVMInefficiencyFactor + meta_row_bytes) / (15 * LineTime));
+ 			}
  
+diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.c
+index 60e873edf13c3..6c444fcf7de2b 100644
+--- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.c
++++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.c
+@@ -612,10 +612,10 @@ void dcn6_calculate_flip_schedule(
+ 				DML_LOG_VERBOSE("DML::%s: Tvm_trips_flip_rounded + 2*Tr0_trips_flip_rounded = %f\n", __func__, (Tvm_trips_flip_rounded + 2 * Tr0_trips_flip_rounded));
+ 			}
+ 			l->lb_flip_bw = math_max3(l->lb_flip_bw,
+-				l->hvm_scaled_vm_bytes / (31 * LineTime) - Tno_bw_flip,
++				l->hvm_scaled_vm_bytes / ((31 * LineTime) - Tno_bw_flip),
+ 				l->dpte_row_bytes * HostVMInefficiencyFactor / (15 * LineTime));
+ 
+-			DML_LOG_VERBOSE("DML::%s: lb_flip_bw for vm reg limit = %f\n", __func__, l->hvm_scaled_vm_bytes / (31 * LineTime) - Tno_bw_flip);
++			DML_LOG_VERBOSE("DML::%s: lb_flip_bw for vm reg limit = %f\n", __func__, l->hvm_scaled_vm_bytes / ((31 * LineTime) - Tno_bw_flip));
+ 		}
+ 
+ 		*final_flip_bw = l->lb_flip_bw;
 -- 
 2.53.0
 
