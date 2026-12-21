@@ -1,59 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873609;
-	b=k9iCFE7AMUqxeidgTbsmmNmX6Q8Mb3BRWLgzIT8MyTLIl0Bz5Z77E2gXAiUeVCSnAuGx
-	 SBqDw03VsmaNUUxvFS0knvW1VPeM2Boe3TgOUNudb0yaDdlOza9qjT1fDH3Mj+YT/oVNf
-	 HzzAEewdY3soGVFtPzFJYuzKxO0RIur0VlauyBn+MuB6JR1LtjXshnBjqRZ1DtDVPnwUP
-	 iBt2Uk3KSPgVNGIM+0Idauo4UGeAMcvbwETxnuuu8RfWdKuUJfsOKCHa/aiyuixBuipjh
-	 8aN/kJIIhbSs5/IjkZt94vHgRuncEMw/02w3uBzajztA9LUf1vm0lYXFai1g6pfPLug==
+	t=1797873611;
+	b=bTOEZcgxtS6xM9Jaog+qendKP0/yBNB+IruQv86w3xWiRsapbUPhS+8Qen6vH09ahpzT
+	 a64sipiXSapFbK2JHw2oyq5kRfQnxR6iR3lifIybg4Wlh1/eGb0pntO5z7joNYsNg95hh
+	 yGClrsfk8QcdI+X4rYAIaA/D1bMblVXkAT0MQ62Lt0Du8PM5k++Wi9Vfy4ylSXvQdRugg
+	 LsVIGKwPhDVA8VioPMeGP9TiJZC+GLYugZlZ3ltxwhGDHL9biTRh/0UqClJ1QiQTMqyYU
+	 A0hQz7sr2nbieSd2Jf6cxC3wxZv+mkSeMd2dK6nbWh3aBkmuQW1gtXsJNgh5bdNGCbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873609;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873611;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=To6iibx9hPvPbHKUZGb8qXIhVjECHf3UF4sKsde97eE=;
-	b=wNxDWW8WmPLWVNi0jsVLeQ0Vy12WVAe2ShYQnFBohzbYzrFGt6jWb42JxQj5Gv907Ght
-	 4escFd+tnbPKtq89uOWGjuEjjhXRBZqx+vCP2yh00iSXuqO6Usx6DYJgB4Yg7ZCDi3ztg
-	 IV2F7SnHLQ5tsGx+9PQHj3joy33oWVzk2gtsRbT7T+BcwvVQ2faEjvjiQT+pXSHBaawoe
-	 yHSdDOYgUv7esqr/igW+CRMxkXuS6BXiGAo2uq5T81dztT7XqtYS2G+wg7iTIoyAIwtuV
-	 XpfIfJN7j+MJhRw02H9lFgMI8FFB+iQDnkGkfclFcMZ5xoykMXk4OH/v9OHb4TXFupg==
+	bh=FZZBV3KyrcUVBoLHZxhD3ZJpLxz/X5dW9WMGybL3pkc=;
+	b=WGNlzUGcA27Hy147jnr+Ex1An8a9yh1Hn0Cql5WiVXYFuEuNUAHULcPtPmTOceV+CiUL
+	 roOnQKd3UG+quo3hL8b1ssueZ5TY7QsRx+gvMyabCK15bzY6NM1aTBz5nhU4nEx9Cx9GA
+	 sYKIi1PVIYSIN7IFwJw5tdwQnVW0+qy5XoGKEor6j7Rx5GNxrPGptChIZBBs0MgnZbeuK
+	 2SVmKL29SBm6NLtjCBQCb5BgusVOqgfitQNbKuskPRH8ruIQF7R+NmLRqIqI+ozMm52d1
+	 BihR4PFIYGTOz13gu90TjkkQgFVFQZgm+IlmnZoo99A6Pux4QsHIDRwCsTnmsCRITlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hIEfT/9c";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ns6X8Slm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB4E060987C1;
-	Mon, 21 Dec 2026 17:20:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D418607962F;
+	Mon, 21 Dec 2026 17:20:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hIEfT/9c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 430E61F000D9;
-	Mon, 21 Dec 2026 17:20:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ns6X8Slm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5CC21F000D9;
+	Mon, 21 Dec 2026 17:20:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873609;
-	bh=To6iibx9hPvPbHKUZGb8qXIhVjECHf3UF4sKsde97eE=;
+	s=k20260515; t=1797873611;
+	bh=FZZBV3KyrcUVBoLHZxhD3ZJpLxz/X5dW9WMGybL3pkc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hIEfT/9ciHBRI9JKJIByQDR+3yG1erAxstXyIS2NU5mmnxX6GI271ELWoGjicv4G1
-	 lnLVAsOXmH5XNHAlGTrvVc1BG1d9dtbHTj1Je32rI1zfow2ddnH6+OtQ4LDaSiVGY2
-	 Vne1APQ14F7kj6PSl4BUHM9ayTmlNZ2jkR9recjtNJWq1JuneP/QV+WeQEAJhP7Qbu
-	 yfM77shkjh7M0L9o8ajEfNoxEKaUrau5C/qAAWteXeIsa8nZBi3psiqnpT/vnC/1rE
-	 SOGBdtgfRIBZsr8l39mpYb5WsS6q6fZQkZF/f9R2VMrEACqmpZ3SWeFLCH2opPBusK
-	 Z/2tqUiLIZ24A==
+	b=Ns6X8SlmuXwNP4ZuQnZFQU1ET0Et5+26pU6DynU2kCA4aPE4J1Gr/xbdn6/7HvqVh
+	 pKx1VWnULFwSPDBAa4NNwv2r0cn9CZUZwdAdZqKY14/JiL/ulx5AVaQ3Sujgywu9Ut
+	 TXGMQUeIkEQyiIXTr81N2dQqTLW4XO241k9SE6I03sAFfmgwiZTLqRFHwKdVdiY+wD
+	 rPnoSg6UKhFx2JJ6gA0QlPBjNf92bdZEtiaZZ/cFixzStDuXKFvKM/lptedZD8AWfM
+	 7IzxFFT1WvLovgKEulDecFfhS16ThWqH9/H+0nY7ODqIO6cE2AiBAhYYsOtaCYkPcV
+	 szC0JQtsDmdZw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
-	Mika Westerberg <mika.westerberg@linux.intel.com>,
+Cc: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
+	Liam Girdwood <liam.r.girdwood@intel.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	andreas.noever@gmail.com,
-	michael.jamet@intel.com,
-	YehezkelShB@gmail.com,
-	linux-usb@vger.kernel.org,
+	vkoul@kernel.org,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] thunderbolt: Require complete DROM entry headers
-Date: Mon, 21 Dec 2026 11:52:18 -0500
-Message-ID: <20261221171316.1184659-223-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] ASoC: soc-compress: Stop running dpcm on free
+Date: Mon, 21 Dec 2026 11:52:19 -0500
+Message-ID: <20261221171316.1184659-224-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,433 +74,334 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Pengpeng Hou <pengpeng@iscas.ac.cn>
+From: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
 
-[ Upstream commit b946f490be576691c4c47998cf1d4e41d637fbfb ]
+[ Upstream commit fc6b7cfdbcf01f5355ae0f870af78bbc72a73c82 ]
 
-tb_drom_parse_entries() checks for one byte remaining before reading a
-DROM entry header, but the header occupies two bytes. It also accepts a
-declared length of one byte.
+If the last trigger that the compr device received is a DRAIN then the
+DPCM is left in running state (no stop trigger is sent).
+Before we execute the free we need to send a STOP trigger to make sure that
+both BE and FE is in expected state and prepared for closing.
 
-A one-byte tail consequently makes the parser read entry->len outside
-the DROM. A one-byte generic string entry reaches the subtype parser and
-underflows its payload-length calculation.
-
-Require a complete entry header before reading it and require the
-declared entry length to cover that header. Use subtraction-based bounds
-checks so the firmware-provided length cannot overflow the DROM extent
-calculation.
-
-While at it, use the actual const type instead of void * to make it
-clear we only read these.
-
-Assisted-by: Codex:gpt-5
-Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
-Signed-off-by: Mika Westerberg <mika.westerberg@linux.intel.com>
+Signed-off-by: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
+Reviewed-by: Liam Girdwood <liam.r.girdwood@intel.com>
+Link: https://patch.msgid.link/20261007084955.1256-8-peter.ujfalusi@linux.intel.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The local tree is Linux 7.3.6, and its Thunderbolt DROM parser still
-accepts a one-byte entry length. That length underflows the
-vendor/device name copy and reads past the DROM buffer when a device is
-enumerated.
+Backport `fc6b7cfdbcf0` to the checked-out **Linux 7.3.6** tree. After a
+completed full drain, ALSA can close the compressed stream while Dynamic
+PCM (DPCM) still counts its frontend as running. On a shared backend,
+that stale count can cause DPCM to skip the hardware STOP even when the
+last active frontend stops. I reproduced both state transitions using
+the local kernel functions with mocked hardware callbacks. The patch
+corrected both and applied without modification.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1:** [thunderbolt] [Require] complete DROM entry headers before
-the parser reads or trusts them.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `ASoC: soc-compress`; action verb `Stop`. The intent is
+to stop a running DPCM stream before freeing its compressed frontend. |
+| 1.2 Tags | `Signed-off-by: Peter Ujfalusi
+<peter.ujfalusi@linux.intel.com>`; `Reviewed-by: Liam Girdwood
+<liam.r.girdwood@intel.com>`; `Signed-off-by: Mark Brown
+<broonie@kernel.org>`. The fourth trailer is the [patch submission link]
+(https://patch.msgid.link/20261007084955.1256-8-
+peter.ujfalusi@linux.intel.com). |
+| 1.3 Body | The author identifies a missing STOP between DRAIN and
+free. The local code narrows the trigger to a **completed full drain**.
+Release already sends STOP while ALSA is still `DRAINING`. The message
+gives no affected version, crash trace, or user report. |
+| 1.4 Hidden fix | This is an explicit teardown fix. The less obvious
+consequence, verified below, is that a missing STOP also leaves the
+backend’s active-start count unbalanced. |
 
-**Step 1.2:** Tags present:
-- Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn> (author)
-- Signed-off-by: Mika Westerberg <mika.westerberg@linux.intel.com>
-  (Thunderbolt maintainer)
-- Assisted-by: Codex:gpt-5
-- No Reported-by, Tested-by, Reviewed-by, Acked-by, Link, Fixes, or Cc:
-  stable in the commit text that was supplied
+### Phase 2 — Diff
 
-The submitted v3 patch did carry `Fixes: cd22e73bdf5e ("thunderbolt:
-Read port configuration from eeprom.")`. Mika Westerberg dropped that
-tag when applying it, and wrote that he considered the change an
-improvement.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One hunk in `sound/soc/soc-compress.c`, **10
+additions, 0 removals**, all in `soc_compr_free_fe()`. Two lines are
+executable. |
+| 2.2 Before and after | Previously, free took the card mutex and
+proceeded to deactivate the frontend and free the backend. The patch
+first invokes the stream’s existing STOP callback if the frontend DPCM
+state is `START`. This changes the normal release path. |
+| 2.3 Mechanism | Full-drain notification sets the ALSA runtime to
+`SETUP`. The DPCM drain handler returns after triggering the component,
+leaving the frontend in `START`. Core release skips STOP in `SETUP`. The
+added call supplies the missing transition. [Drain
+notification](/home/sasha/linux-cve/include/sound/compress_driver.h:241)
+· [Core release](/home/sasha/linux-
+cve/sound/core/compress_offload.c:145) · [DPCM
+trigger](/home/sasha/linux-cve/sound/soc/soc-compress.c:276) |
+| 2.4 Quality and risk | The callback takes the card mutex itself, so
+its placement before the free path acquires that mutex matters. An
+ordinary successful STOP changes the frontend state to `STOP`,
+suppressing a duplicate. The new call ignores a trigger error and
+continues teardown, as core release already does. |
 
-**Step 1.3:** The message describes two failures in
-`tb_drom_parse_entries()`:
-- The walker treats one leftover byte as enough to read a header, but
-  `struct tb_drom_entry_header` is two bytes, so a one-byte tail is
-  claimed to read `entry->len` past the DROM.
-- A generic string entry whose declared length is one byte reaches
-  `tb_drom_parse_entry_generic()`, and `header->len - sizeof(*header)`
-  underflows.
-- The replacement check refuses to read a header unless two bytes
-  remain, refuses a declared length shorter than the header, and
-  compares lengths by subtraction.
+### Phase 3 — Git history
 
-No kernel version, crash log, or reproducer is in the message.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `2a99ef0fdb35` introduced compressed DPCM, including the
+drain bypass and free path. Its original source already had the
+mismatch. Ancestry places it first in **v3.14**, and it is an ancestor
+of local `HEAD`. The current backend start-count decrement came later in
+`848aedfdc6ba`. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer. I followed
+blame to `2a99ef0fdb35` and checked the historical drain notification
+and release behavior directly. |
+| 3.3 Related history | In the submission series, `c6cf521a0db3`
+supplies a PCM runtime to compressed frontends and `39f013967e15`
+changes frontend/backend trigger ordering. The local file history also
+contains DPCM locking work, including `9a8b202f8cb7`. |
+| 3.4 Author and review | Peter Ujfalusi is listed as a Sound Open
+Firmware maintainer and has other local ASoC fixes. Liam Girdwood, who
+reviewed the patch and authored the original compressed-DPCM
+implementation, and Mark Brown are listed as ASoC maintainers.
+[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:25662) |
+| 3.5 Prerequisites | The local tree lacks the two adjacent ASoC
+commits, but its existing callback already triggers the frontend DAI,
+components, and backend. The separate `84aede82dd4e` fixes drain-
+notification timing. The candidate works on a successfully completed
+drain with the local callback and ordering. |
 
-**Step 1.4:** This is a bounds fix, not a cleanup disguised as one. The
-`const` parameter changes do not alter behavior.
+### Phase 4 — Mailing-list evidence
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4` matched the patch by patch ID. I
+recovered v1 through v5 and compared their diffs. All five have the
+committed patch ID, `3054aa2314432715d3095de59bf7f6678398c282`. The
+committed version was **v5 07/28**, the latest version located. None of
+the five retrieved threads has a direct reply to this individual patch.
+[Original submission](https://lore.kernel.org/linux-
+sound/20261007084955.1256-8-peter.ujfalusi@linux.intel.com/) |
+| 4.2 Review | `b4 dig -w` confirmed that recipients included Girdwood,
+Brown, Vinod Koul, Takashi Iwai, Srinivas Kandagatla, Daniel Baluta, and
+`linux-sound`. Girdwood supplied the recorded review. |
+| 4.3 Reports and testing | The `Link:` points to the patch submission.
+There is no separate bug report or affected-user count. The cover letter
+reports Arrow Lake IPC4 playback testing on speakers and headphones with
+MP3, AAC, and Vorbis. It explicitly says NXP’s IPC3 testing did **not**
+exercise STOP after DRAIN. [Series cover
+letter](https://lore.kernel.org/linux-
+sound/20261007084955.1256-1-peter.ujfalusi@linux.intel.com/) |
+| 4.4 Series context | The series adds SOF IPC4 compressed playback. The
+author specifically sought Qualcomm and NXP review because this patch
+changes existing compressed-DPCM behavior. In v2 he also explained that
+IPC4 motivated the combined submission. I found no patch-specific NAK or
+Qualcomm hardware result in the retrieved threads. [Author’s series
+discussion](https://lore.kernel.org/linux-
+sound/3a0e5da9-0971-4136-af9c-45e1bca48861@linux.intel.com/) |
+| 4.5 Stable discussion | I found no explicit stable nomination or
+objection in the recovered discussion. Direct stable-archive searches
+returned access or service errors, so a separate stable-list discussion
+remains **unverified** and carries no weight in the verdict. |
 
-**Step 2.1:** One file, `drivers/thunderbolt/eeprom.c`. The behavioral
-edit is inside `tb_drom_parse_entries()`.
-`tb_drom_parse_entry_generic()` and `tb_drom_parse_entry_port()` only
-gain `const` on the header pointer and on the port-entry cast. Scope is
-a single-function bounds change plus type qualifiers.
+### Phase 5 — Code semantics
 
-**Step 2.2:**
-- Before, the loop forms the header pointer, then rejects the entry only
-  when `pos + 1 == drom_size`, `pos + entry->len > drom_size`, or
-  `entry->len == 0`.
-- After, it returns `-EIO` if fewer than `sizeof(struct
-  tb_drom_entry_header)` bytes remain, and only then reads the header.
-  It also returns `-EIO` when `entry->len < sizeof(*entry)` or
-  `entry->len > drom_size - pos`.
-- Affected path: every DROM entry during router enumeration. Error path
-  stays `-EIO` plus the existing `"DROM buffer overrun"` warning.
+| Step | Record: |
+|---|---|
+| 5.1 Changed function | Only `soc_compr_free_fe()` changes. [Local
+implementation](/home/sasha/linux-cve/sound/soc/soc-compress.c:203) |
+| 5.2 Callers | `snd_soc_new_compress()` assigns `soc_compr_dyn_ops` to
+a dynamic link. Its `.free` callback is `soc_compr_free_fe()` and its
+`.trigger` callback is `soc_compr_trigger_fe()`. ALSA file release
+invokes `.free` in process context. [Operations
+table](/home/sasha/linux-cve/sound/soc/soc-compress.c:522) · [File
+operations](/home/sasha/linux-cve/sound/core/compress_offload.c:1418) |
+| 5.3 Callees | On successful STOP, the local trigger path reaches
+`dpcm_be_dai_trigger()`. It decrements `be_start` and checks the
+remaining active and paused users before issuing a hardware trigger.
+`dpcm_be_dai_hw_free()` skips a backend in `START`. Last-user shutdown
+can nevertheless free and close it, so the demonstrated defect is the
+missed STOP and count imbalance. [Backend STOP](/home/sasha/linux-
+cve/sound/soc/soc-pcm.c:2397) · [Hardware free](/home/sasha/linux-
+cve/sound/soc/soc-pcm.c:2135) · [Shutdown](/home/sasha/linux-
+cve/sound/soc/soc-pcm.c:1787) |
+| 5.4 Reachability | A process with access to a compressed playback
+device can start playback, issue `SNDRV_COMPRESS_DRAIN`, receive
+completion, and close the file. Qualcomm Q6ASM provides a concrete local
+implementation. Its end-of-stream callback calls
+`snd_compr_drain_notify()`, and the DB845c device tree declares a
+compressed frontend. [Q6ASM completion](/home/sasha/linux-
+cve/sound/soc/qcom/qdsp6/q6asm-dai.c:544) · [DB845c
+frontend](/home/sasha/linux-
+cve/arch/arm64/boot/dts/qcom/sdm845-db845c.dts:772) |
+| 5.5 Similar paths | `dpcm_run_update_shutdown()` already orders
+backend STOP before hardware free and shutdown. Core compressed release
+also sends STOP for `RUNNING`, `DRAINING`, and `PAUSED`. [DPCM route
+shutdown](/home/sasha/linux-cve/sound/soc/soc-pcm.c:2672) |
 
-**Step 2.3:** Memory-safety / bounds fix.
+### Phase 6 — Applicability to the checkout
 
-The header in this tree is packed and two bytes:
+| Step | Record: |
+|---|---|
+| 6.1 Local tree | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The Makefile agrees. The checked-out source contains the
+drain bypass and the unguarded frontend free path. The workspace’s build
+configuration disables ASoC, but this kernel tree supports
+configurations and boards that enable it. |
+| 6.2 Backport difficulty | `git apply --check` succeeded against both
+the working tree and index at a **−104-line offset**. I applied the hunk
+to a temporary copy and compiled the patched `soc-compress.o` against
+the local kernel headers with compressed ASoC enabled for that object.
+No source adjustment was required. |
+| 6.3 Equivalent fix | Local file history and direct inspection found no
+equivalent STOP before free. The unpatched control-flow test confirmed
+the omission. |
 
-```245:250:drivers/thunderbolt/eeprom.c
-struct tb_drom_entry_header {
-        u8 len;
-        u8 index:6;
-        bool port_disabled:1; /* only valid if type is
-TB_DROM_ENTRY_PORT */
-        enum tb_drom_entry_type type:1;
-} __packed;
-```
+### Phase 7 — Subsystem context
 
-`len` is a `u8`. A length of 0 was already rejected. A length of 1 was
-not. For vendor and device name entries the parser does:
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT, configuration-specific.** This is
+shared ASoC compressed-DPCM infrastructure. The affected callback is
+selected for dynamic compressed links. [ASoC build
+rule](/home/sasha/linux-cve/sound/soc/Makefile:4) |
+| 7.2 Activity | The last 20 local `sound/soc/` commits include SOF,
+codec, power-management, and PCM fixes. The most recent local change to
+`soc-compress.c`, `07c774dd64ba`, changed symmetric-parameter cleanup. |
 
-```333:336:drivers/thunderbolt/eeprom.c
-        case 1:
-                /* Length includes 2 bytes header so remove it before
-copy */
-                sw->vendor_name = kstrndup(entry->data,
-                        header->len - sizeof(*header), GFP_KERNEL);
-```
+### Phase 8 — Impact and risk
 
-`sizeof(*header)` is 2. With `len == 1`, usual arithmetic conversions
-turn that subtraction into `size_t` arithmetic. A standalone model of
-this packed struct produced `len - sizeof == 18446744073709551615`
-(`SIZE_MAX`). `kstrndup()` then calls `strnlen(s, max)` (`mm/util.c`),
-so the copy walks until a NUL, starting at `entry->data` (two bytes past
-the entry start). That is outside a one-byte entry and, when the entry
-sits at the end of the allocated DROM, past the allocation.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of ASoC compressed offload on a dynamic
+frontend whose driver supports full drain. The DB845c/Q6ASM path
+establishes applicability independently of the new IPC4 feature. |
+| 8.2 Trigger | Ordinary playback followed by full-drain completion and
+close while DPCM still records `START`. The ioctl path has no capability
+check for DRAIN. Device-node access is required. This sequence needs no
+timing race. |
+| 8.3 Severity | **MEDIUM functional teardown defect.** With one
+frontend, the unpatched test reached hardware free with zero STOP
+callbacks and `be_start == 1`. With two active frontends sharing a
+backend, the stale count also suppressed the backend STOP when the
+remaining user stopped. A field-observed audio symptom, crash, or data
+loss was not established. |
+| 8.4 Risk–benefit | **Meaningful benefit, low regression risk.** The
+patched single-user path issued one backend STOP and reached count zero.
+In the shared case it kept the backend running for the other frontend,
+then issued one STOP when that user stopped. The main uncertainty is
+driver-specific handling of the extra frontend STOP after drain. For
+example, local Q6ASM maps STOP to a firmware end-of-stream command.
+[Q6ASM trigger](/home/sasha/linux-cve/sound/soc/qcom/qdsp6/q6asm-
+dai.c:1018) |
 
-The one-byte-tail claim in the message does not match the C `||` rules.
-`pos + 1 == drom_size` is already true when one byte remains, so
-`entry->len` is not evaluated. A model of that condition rejected the
-one-byte tail and accepted `len == 1` when two bytes remained. The new
-pre-check makes the tail case explicit; the new `len < sizeof(*entry)`
-check is what stops the underflow.
+### Phase 9 — Stable decision
 
-`entry->len` cannot wrap `pos + entry->len` here. `data_len` is a 12-bit
-field, `TB_DROM_DATA_START` is 13, and `len` is a `u8`, so the sum stays
-far below 16 bits. The subtraction form is equivalent for those values.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** a reachable local defect, an independently
+demonstrated shared-backend consequence, maintainer review, clean
+application, successful compilation, and before/after control-flow
+tests. **Against:** the hardware evidence is series-level, the local
+trigger ordering differs from the series, and STOP errors are ignored
+during close. **Unresolved:** physical Qualcomm behavior after the
+additional STOP and the number of affected users. |
+| 9.2 Stable rules | See the six checks below. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9) |
+| 9.3 Exception | No device-ID, quirk, device-tree, build, or
+documentation exception applies. This qualifies as a functional fix. |
+| 9.4 Decision | Backport the individual commit to **7.3.6**. The local
+test demonstrates why the change matters even without the IPC4 series. |
 
-**Step 2.4:** The new checks match the two-byte header and the comment
-that length includes that header. They do not change the success path
-for a spec-sized entry. Parse failure already returns `-EIO`. No new
-API, lock, or data structure. Regression risk is limited to DROMs that
-contain a declared length of 1, which cannot be a valid header.
+| Stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS.** The state transitions, lock
+placement, object build, and focused callback tests agree. Hardware
+testing coverage is limited as recorded above. |
+| Fixes a real bug affecting users | **PASS.** A supported playback
+operation reaches teardown with an unmatched backend start. |
+| Important issue | **PASS.** A stale count can suppress the last active
+user’s backend STOP. This is a functional hardware-control failure of
+medium severity. |
+| Small and contained | **PASS.** One function, one hunk, two executable
+lines. |
+| No new feature or API | **PASS.** The change reuses the existing STOP
+operation. |
+| Applies to this tree | **PASS.** Clean apply and successful object
+compilation. |
 
-## Phase 3: Git history
+### Verification
 
-**Step 3.1:** `git blame` puts the weak check at `cd22e73bdf5e` (Andreas
-Noever, 2014-06-19, “thunderbolt: Read port configuration from
-eeprom.”). The underflowing `kstrndup()` was added in `72ee33907b629`
-(Mika Westerberg, 2017-06-09, “thunderbolt: Read vendor and device name
-from DROM”). Both are ancestors of HEAD.
-
-**Step 3.2:** No Fixes tag remains on the applied commit. The original
-v3 submission used `cd22e73bdf5e`. That commit is in this tree. It
-introduced the one-byte check; the string underflow arrived later, with
-the name parser.
-
-**Step 3.3:** Recent history of `drivers/thunderbolt/eeprom.c` includes
-`d6764992f17b2` (“thunderbolt: Bound the DROM dual link port number
-before indexing sw->ports”, 2026-07-27), which is already in this tree.
-That patch is a different DROM bounds bug, marked `Fixes:` and `Cc:
-stable`, for a malicious or malformed device. No commit in this file has
-the subject “Require complete DROM entry headers”. This change is
-standalone. It was patch 1/2 of “thunderbolt: validate DROM entry
-extents”; patch 2/2 (USB4 product-descriptor size) is not part of this
-diff. The maintainer later dropped patch 2 after it failed on his
-hardware because `sizeof` the descriptor was larger than the on-wire
-entry.
-
-**Step 3.4:** Pengpeng Hou has no thunderbolt commits in this tree. Mika
-Westerberg is a listed maintainer and signed off.
-
-**Step 3.5:** The patch uses only types and helpers already in this file
-(`tb_drom_entry_header`, `tb_sw_warn`). It does not depend on patch 2/2.
-It applies to the current function body as written.
-
-## Phase 4: Mailing list
-
-**Step 4.1:** The commit is not an object in this checkout, so `b4 dig
--c <sha>` cannot be run. Lore search found the submission:
-
-- Series: `[PATCH v3 0/2] thunderbolt: validate DROM entry extents` (13
-  Aug 2026), message `<20260813152206.28059-1-pengpeng@iscas.ac.cn>`
-- This patch: `[PATCH v3 1/2] thunderbolt: require complete DROM entry
-  headers`, `<20260813152357.32379-1-pengpeng@iscas.ac.cn>`
-- Earlier revision: `[PATCH] thunderbolt: validate DROM entry lengths`
-  (6 Jul 2026)
-
-The cover letter says the series was reviewed statically and was not
-tested with a malformed DROM. Mika applied both patches to
-`thunderbolt.git/next` on 31 Aug 2026, dropped the Fixes tag (“more like
-improvements”), and added the `const` qualifiers that are in the commit
-under review. The same day he tested on hardware, reverted only patch 2,
-and kept this one. It was then included in the USB/Thunderbolt pull for
-7.4-rc1. No NAK of this patch showed up in the retrieved discussion.
-
-**Step 4.2:** v3 was sent to Mika Westerberg, Andreas Noever, Yehezkel
-Bernat, Greg Kroah-Hartman, and linux-usb. Those are the MAINTAINERS
-entries for the Thunderbolt driver.
-
-**Step 4.3:** No Reported-by, syzbot, or bugzilla link. The failure mode
-is from inspection of the parser, not a published crash report.
-
-**Step 4.4:** Patch 2/2 is not required for this fix and was reverted
-upstream because it broke a real device. This commit is the patch that
-remained.
-
-**Step 4.5:** No stable-list discussion of this subject was in the lore
-hits. The maintainer removed `Fixes:` rather than nominating it.
-
-## Phase 5: Code paths
-
-**Step 5.1:** Functions touched: `tb_drom_parse_entries`,
-`tb_drom_parse_entry_generic`, `tb_drom_parse_entry_port`.
-
-**Step 5.2:** `tb_drom_parse_entries()` is called from
-`tb_drom_parse_v1()` and `usb4_drom_parse()`, both from
-`tb_drom_parse()`, from `tb_drom_host_read()` / `tb_drom_device_read()`,
-from `tb_drom_read()`. `tb_drom_read()` runs in `tb_switch_add()` during
-domain setup and device scan (`tb_scan_port()` in `tb.c`, and the ICM
-equivalents). That is device discovery, before the switch is registered
-with the driver core. A CRC32 mismatch only logs and continues
-(`tb_drom_parse_v1()` / `usb4_drom_parse()`), so a bad checksum does not
-stop the walk.
-
-**Step 5.3:** The name path calls `kstrndup()` → `strnlen()`. Names are
-later emitted by `vendor_name_show()` and `device_name_show()`.
-
-**Step 5.4:** A connected Thunderbolt or USB4 router supplies the DROM
-(bit-bang EEPROM or USB4 DROM read). Enumeration calls the parser
-without a separate userspace request. `DEVICE_ATTR_RO` is mode `0444`
-(`include/linux/device.h`), so a copied name is world-readable. An
-unprivileged process cannot inject the DROM by a normal syscall; a
-device on the bus can.
-
-**Step 5.5:** The same file already bounds `header->index` and, after
-`d6764992f17b2`, `dual_link_port_nr`, before indexing `sw->ports[]`. The
-generic index-9 product descriptor is still copied without a full-
-structure length check. That was patch 2/2, which was reverted upstream,
-and this commit does not change it.
-
-## Phase 6: This tree
-
-**Step 6.1:** `git describe HEAD` is `v7.3.6` (`VERSION = 7`,
-`PATCHLEVEL = 3`, `SUBLEVEL = 6`). `tb_drom_parse_entries()` still has
-the pre-patch check (`pos + 1 == drom_size || pos + entry->len >
-drom_size || !entry->len`). The bug is in this tree. The length check
-dates from 2014; the underflowing name copy from 2017.
-
-**Step 6.2:** The hunk context matches this file, including the `const`
-edits against the current non-const signatures. Expected apply result:
-clean.
-
-**Step 6.3:** `git log --grep="Require complete DROM" --
-drivers/thunderbolt/eeprom.c` is empty. The dual-link bounds fix is a
-different check and is already present. Nothing else in this file
-rejects `len < 2`.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** Thunderbolt driver (`drivers/thunderbolt/`). Important: it
-enumerates routers and publishes their identity, on a bus that accepts
-external devices. Not core mm/vfs, and not a staging driver.
-
-**Step 7.2:** The file is still actively maintained (bounds fix in July
-2026, USB4 DROM work earlier). The weak check itself has been stable
-since v3.17-era code.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Users with a Thunderbolt or USB4 host, when a router DROM
-is parsed (host router at setup, device router on connect). Config-
-specific to `CONFIG_USB4` / the thunderbolt driver.
-
-**Step 8.2:** Trigger is a DROM entry with `len == 1`, type generic, and
-index 1 or 2, while at least two bytes remain in the buffer. A device
-can present that image; checksum failure does not skip parsing. Ordinary
-spec-compliant entries use a length that includes the two-byte header
-and never hit the new rejection. Not a timing race.
-
-**Step 8.3:** `strnlen()` with a `SIZE_MAX` cap reads past the DROM
-allocation until a NUL. That is an out-of-bounds read. If a NUL exists
-in the following heap, the bytes are stored in `vendor_name` or
-`device_name` and exposed through mode-0444 sysfs. If the read leaves
-mapped memory, the scan path faults. Severity: HIGH.
-
-**Step 8.4:** Benefit is stopping that over-read on device enumeration.
-Risk is low: the added conditions are a few lines, maintainer-tested on
-real hardware, and a rejected entry takes the existing `-EIO` path.
-`tb_switch_add()` already warns and continues if `tb_drom_read()` fails,
-which is the same outcome as today’s overrun return. Benefit outweighs
-risk.
-
-## Phase 9: Synthesis
-
-**For:** Verified `len == 1` underflow to `SIZE_MAX` and an unbounded
-`strnlen` into a world-readable sysfs string; reachable from router
-enumeration of device-supplied DROM; CRC mismatch does not block
-parsing; same threat class as the DROM OOB fix already in this tree;
-small; no new ABI; maintainer kept it after a hardware test and it
-shipped toward 7.4; the buggy code is in 7.3.6 and the patch matches it.
-
-**Against:** No fuzzer or user report. The maintainer called it an
-improvement and removed `Fixes:`. The one-byte tail does not actually
-dereference `entry->len`, because `||` short-circuits. `pos + len`
-cannot wrap given a 12-bit `data_len` and a `u8` length. The author did
-not test a crafted DROM. Patch 2 of the same series was reverted after
-breaking hardware; this commit does not contain that check.
-
-**Unresolved:** No public crash report confirming a field oops. `b4 dig`
-was not possible without a local commit object. Lore was retrieved
-through mirrors after lore.kernel.org returned 403.
-
-Stable-rule checklist:
-1. Obviously correct and tested: PASS. The length check is direct; the
-   maintainer ran it on hardware. Malformed-DROM testing was static
-   only.
-2. Fixes a real bug that affects users: PASS. A one-byte generic string
-   entry over-reads on enumeration.
-3. Important: PASS. Out-of-bounds read, heap disclosure or fault, from
-   device-supplied firmware data. Severity HIGH.
-4. Small and contained: PASS. One function’s bounds check, plus `const`.
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS. Pre-image matches 7.3.6.
-
-Exception category: none. This is a parser bounds fix, not a device ID,
-quirk, DT, build, or documentation change.
-
-The commit should be backported to this 7.3.6 tree. It closes a real
-DROM over-read that is still present, it is small, and the part of the
-series that broke hardware is not in this patch.
-
-Verification:
-- [Phase 1] Commit text parsed: no stable/Fixes/Reported-by in the
-  applied message; Assisted-by Codex; SOB from author and Mika
-  Westerberg
-- [Phase 2] Local `tb_drom_parse_entries()` still uses `pos + 1 ==
-  drom_size || pos + entry->len > drom_size || !entry->len`; header
-  struct is packed and `len` is `u8`
-- [Phase 2] `kstrndup()` in `mm/util.c` calls `strnlen(s, max)`; name
-  entries subtract `sizeof(*header)` from `header->len`
-- [Phase 2] Compiled a packed-header model: `sizeof == 2`, `len == 1`
-  yields `SIZE_MAX`; one-byte tail matches the old reject clause; `len
-  == 1` with two bytes left is accepted
-- [Phase 3] `git blame`: weak check from `cd22e73bdf5e` (2014), name
-  copy from `72ee33907b629` (2017); both `git merge-base --is-ancestor`
-  HEAD
-- [Phase 3] `git log --oneline -20` and `--grep="Require complete DROM"`
-  on `drivers/thunderbolt/eeprom.c`: fix absent; `d6764992f17b2` is a
-  different, already-applied DROM bounds fix with `Cc: stable`
-- [Phase 3] `4796efdd16a80` message confirms USB4 DROM CRC mismatch
-  warns and continues parsing
-- [Phase 4] Lore/patchew: v3 1/2 is this change; maintainer applied it,
-  dropped `Fixes:`, kept it after hardware testing, and reverted only
-  patch 2; listed in the 7.4-rc1 USB/Thunderbolt pull
-- [Phase 4] `b4 dig` not run: the commit object is not in this checkout.
-  lore.kernel.org fetch returned 403; thread content came from the
-  search index and patchew
-- [Phase 5] Call chain: `tb_scan_port` / domain init → `tb_switch_add` →
-  `tb_drom_read` → `tb_drom_parse_entries`; names shown from `switch.c`
-  `vendor_name_show` / `device_name_show`
-- [Phase 5] `__DEVICE_ATTR_RO` is mode `0444`
-- [Phase 6] `git describe HEAD` = `v7.3.6`; Makefile `7.3.6`; buggy
-  lines present; patch context matches
-- [Phase 7] MAINTAINERS Thunderbolt driver: Mika Westerberg, Andreas
-  Noever, Yehezkel Bernat, linux-usb
-- [Phase 8] Failure mode: `strnlen` past the DROM allocation on router
-  scan; HIGH
-- UNVERIFIED: no field crash report; malformed DROM was not executed on
-  this machine
+| Phase | Verification action and result |
+|---|---|
+| 1 | Matched the subject and supplied blob IDs to
+`fc6b7cfdbcf01f5355ae0f870af78bbc72a73c82`. Read the full commit
+message, author, committer, and all four trailers. |
+| 2 | Inspected the complete diff, line counts, release switch, drain
+notification, frontend state transitions, and card-mutex acquisition.
+These establish the completed-drain distinction and the placement of
+STOP. |
+| 3 | Ran line-limited blame, inspected the introducing source and
+adjacent commits, checked ancestry, and searched path-limited file and
+author history. Confirmed the introducing commit is absent from v3.13,
+present in v3.14, and present at `HEAD`. Read the relevant maintainer
+entries. |
+| 4 | The initial `b4 dig` matched the patch ID but timed out amid
+archive errors. `b4 dig -w` recovered the submission and recipients.
+After `-a` timed out, `b4 mbox` recovered all five revision threads.
+Compared their patch IDs, checked direct replies, and read the cover
+letter, review discussion, and maintainer response. Direct web and
+stable-list lookups were incomplete. |
+| 5 | Traced the ioctl, completion, file-release, operations-table,
+frontend trigger, backend counter, hardware-free, and shutdown paths in
+the checkout. Cross-checked Q6ASM registration and drain handling
+against the DB845c device tree. |
+| 6 | Verified `HEAD`, Makefile version, local configuration, file
+history, and clean patch application. Built a temporary patched object
+with compressed ASoC enabled. The reviewed source files have no working-
+tree changes. |
+| 7 | Checked `MAINTAINERS`, Kconfig, the ASoC Makefile, the last 20
+subsystem commits, and the local history of the affected file. |
+| 8 | Compiled and ran a temporary harness using the local drain-notify,
+core-release, frontend-trigger, frontend-free, and backend-trigger
+functions. Compared original and patched behavior for completed full
+drain, drain in progress, completed partial drain, running close,
+explicit STOP, never-started close, and shared-backend close. All
+assertions passed, including the remaining shared user’s final STOP.
+Hardware callbacks and surrounding kernel services were mocked. |
+| 9 | Compared the results with the checkout’s stable rules.
+**Unverified:** physical-device behavior on patched 7.3.6, field
+incidence, and any separate stable-list discussion. The verdict rests on
+the verified local state and callback behavior. |
 
 **YES**
 
- drivers/thunderbolt/eeprom.c | 23 ++++++++++++++++-------
- 1 file changed, 16 insertions(+), 7 deletions(-)
+ sound/soc/soc-compress.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/drivers/thunderbolt/eeprom.c b/drivers/thunderbolt/eeprom.c
-index 2a13fa6888ba1..2acfe83928b6d 100644
---- a/drivers/thunderbolt/eeprom.c
-+++ b/drivers/thunderbolt/eeprom.c
-@@ -324,7 +324,7 @@ int tb_drom_read_uid_only(struct tb_switch *sw, u64 *uid)
- }
+diff --git a/sound/soc/soc-compress.c b/sound/soc/soc-compress.c
+index b8402802ae784..e827c41b104e2 100644
+--- a/sound/soc/soc-compress.c
++++ b/sound/soc/soc-compress.c
+@@ -207,6 +207,16 @@ static int soc_compr_free_fe(struct snd_compr_stream *cstream)
+ 	struct snd_soc_dpcm *dpcm;
+ 	int stream = cstream->direction; /* SND_COMPRESS_xxx is same as SNDRV_PCM_STREAM_xxx */
  
- static int tb_drom_parse_entry_generic(struct tb_switch *sw,
--		struct tb_drom_entry_header *header)
-+		const struct tb_drom_entry_header *header)
- {
- 	const struct tb_drom_entry_generic *entry =
- 		(const struct tb_drom_entry_generic *)header;
-@@ -360,7 +360,7 @@ static int tb_drom_parse_entry_generic(struct tb_switch *sw,
- }
- 
- static int tb_drom_parse_entry_port(struct tb_switch *sw,
--				    struct tb_drom_entry_header *header)
-+				    const struct tb_drom_entry_header *header)
- {
- 	struct tb_port *port;
- 	int res;
-@@ -386,11 +386,13 @@ static int tb_drom_parse_entry_port(struct tb_switch *sw,
- 	type &= 0xffffff;
- 
- 	if (type == TB_TYPE_PORT) {
--		struct tb_drom_entry_port *entry = (void *) header;
-+		const struct tb_drom_entry_port *entry =
-+			(const struct tb_drom_entry_port *)header;
++	/*
++	 * The core will not send a STOP trigger on free if the device is in
++	 * DRAIN state, but we need to stop BE and FE before we can proceed to
++	 * free the stream.
++	 * Run the STOP trigger if the DPCM state is START (DRAIN is not
++	 * changing the DPCM state).
++	 */
++	if (fe->dpcm[stream].state == SND_SOC_DPCM_STATE_START)
++		cstream->ops->trigger(cstream, SNDRV_PCM_TRIGGER_STOP);
 +
- 		if (header->len != sizeof(*entry)) {
- 			tb_sw_warn(sw,
- 				"port entry has size %#x (expected %#zx)\n",
--				header->len, sizeof(struct tb_drom_entry_port));
-+				header->len, sizeof(*entry));
- 			return -EIO;
- 		}
- 		port->link_nr = entry->link_nr;
-@@ -421,9 +423,16 @@ static int tb_drom_parse_entries(struct tb_switch *sw, size_t header_size)
- 	int res;
+ 	snd_soc_card_mutex_lock(fe->card);
  
- 	while (pos < drom_size) {
--		struct tb_drom_entry_header *entry = (void *) (sw->drom + pos);
--		if (pos + 1 == drom_size || pos + entry->len > drom_size
--				|| !entry->len) {
-+		const struct tb_drom_entry_header *entry;
-+
-+		if (drom_size - pos < sizeof(*entry)) {
-+			tb_sw_warn(sw, "DROM buffer overrun\n");
-+			return -EIO;
-+		}
-+
-+		entry = (const struct tb_drom_entry_header *)(sw->drom + pos);
-+		if (entry->len < sizeof(*entry) ||
-+		    entry->len > drom_size - pos) {
- 			tb_sw_warn(sw, "DROM buffer overrun\n");
- 			return -EIO;
- 		}
+ 	snd_soc_dpcm_mutex_lock(fe);
 -- 
 2.53.0
 
