@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868673;
-	b=fcDtEBHsgyZTUmqgzo7CLjp8F6tF64iH7HPfru0oRpOdKkl/xsPy41ahO6mGhI5oDSfm
-	 PKNMGaTp6FOOsJINb7anDMcg3Z9An4YL8xCYU/vVKO0KAwulmtdSjt+rnbWQ/18/Gtw4m
-	 JxarpN5ilr2A7TOh4jBQRZFQUtqKl/mk/yMkUyPMFBDeEI0jVr9hea8177EiwK0/gJYLT
-	 v6tG7CANGskE5asFBVjAdz+sfikmptuYdGSjjWS7M46BE0qInZ4JfIE6UJeZm8inL6Lqk
-	 2mI8C9qfNt+EBo9Nmlua0luKV+cZOucZkkBDARPzeApc2z5tw6Oj+6uZXMXuDC7tLAQ==
+	t=1797868676;
+	b=08DSCpCjmq41pUJhFI6i8Q20Rlr8k4Ca+MHbTR58dQF1NCqxHnmTiJiIRkEKJGyF6+Wx
+	 DbRqykM2NgCxXUOCOzvmmCFGHoiGyyyt/iYr71cODe6dov8vZaOo5iuYCaOVXTSUejB8k
+	 so9RMbdQ0CWfAWuY5cDT9LKJq34fNOM0jBsgPedoXhTuawHR6tJqRyOb5qLQJhzoKhkNH
+	 ZDXLv/1uBvRe9VN8pf+7BhDXPB4syM5ncJamstrQzU5wImRWqCjjyjNvFacZKVoL53Ql+
+	 f/uA3M4gwZVT9BMMkPnduqMqwKMDbU5k/YUr/fYKA+335LSkN7GhVmNo9n/D6Uspt2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868673;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868676;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=fETykVN4EgJfYphlFbb0y+wJpZ1Hp8edRKYAl9A+FGg=;
-	b=4FSe4SE1LRx4f8oVSrRg5bcUaP7iNRBXl6HfJZWUiDr0NfCLeF7LP+vjlMkRzUV39GDj
-	 vbwTe1CsOLeUxP8EYy00oIfxnOdJtBn0qfpTGOQsN3qSsi7bmDiz+7z1P95cpUn5maY/V
-	 Rq1/XLyphqL0Dmc8fVf+CiOtoyF80EefsRbE47m9KsGLj2/1XpIvEhR0OK2v9VftjR0Z7
-	 mMTmrngE5NLp4czl4Knot881xMlztjsvwi3URcfozFPilp3/8pnrrhKZDZt+9lLjwqmMm
-	 dYkJDCkLnk+bXV2XMc0XFymJ0pJSP0h2i87UJcnan5q+nA+Guqk2fivjjL3BGLZd+Pg==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=DSEZC2bkqYX4x39JVxLSPdZhzspPe15/lf6DERJLI4Y=;
+	b=lmqNoBt2aaCP2Iorv2wSriGOZ1bbDUlyXK3vNZ11sJ4W4J3Ift5H9qDtvbCkpT1XsSIc
+	 kctMu3XrQd+d/FiDocubFvMDVov/t2Wr50+3JWwenSfW2pdtt+PT2lqRjiv7DjfIIn7He
+	 drXA9b1Y1j0U3RjxwsQA/fNEgv9rHBvVz7ITUbYjp92YzSgB2E6qndqeiFsMjPxRRtsnn
+	 6NMjCUfKz8gUGX1CBh9sEcyT135UgfJJgmyEruJXqmfcPe7R/fVOJwrFOUkWfcF3KOAS+
+	 QXW94eReRWOdW7G+834O7zo8PQy0e24jdYs2mA2/2LKXyMEVFP5Bmyt0z/6kOygH0ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rNiNUvIW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wNfIjyU8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4B70606A31A;
-	Mon, 21 Dec 2026 15:57:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AD9D606A31A;
+	Mon, 21 Dec 2026 15:57:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rNiNUvIW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 412DD1F000D9;
-	Mon, 21 Dec 2026 15:57:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wNfIjyU8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD1141F000D9;
+	Mon, 21 Dec 2026 15:57:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868673;
-	bh=fETykVN4EgJfYphlFbb0y+wJpZ1Hp8edRKYAl9A+FGg=;
+	s=korg; t=1797868676;
+	bh=DSEZC2bkqYX4x39JVxLSPdZhzspPe15/lf6DERJLI4Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rNiNUvIW8FqVmQfPUK2AvNI2xfd6njo0KchaAOGMliqeWNNNVrpPIJB2zi+D2vlB1
-	 iICssobcRecV6yoFsrHl1LgYnpAV/zhvfxJIvsDjz/ycRhnM5ZhI7eqonQyR7p4h9X
-	 2siyg4gqM1LWOXq6UaBinCVL6SZ93KSOD8M06CP0=
+	b=wNfIjyU8/jt2uQ0ngJ702sX7xJ3NCThzeLlv5vY1ke0clJwxs46BQEZLBrp8TXFfJ
+	 ppyC91JClhHWHZ9J0njh3q4hlmvGP9LkY1MzraiPn3xCPWrzafofY/cL9WwFw1LRgA
+	 EV4PyhiPSvsTDQMtI11RC2JeJDELGg8nxT1ESyOs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@kernel.org,
-	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
-	Anandu Krishnan E <anandu.e@oss.qualcomm.com>,
-	=?UTF-8?q?Ren=C3=AA=20de=20Souza=20Pinto?= <rene@renesp.com.br>,
+	James Hilliard <james.hilliard1@gmail.com>,
 	Srinivas Kandagatla <srini@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 092/359] misc: fastrpc: fix context leak and hang on signal-interrupted invoke
-Date: Mon, 21 Dec 2026 16:49:52 +0100
-Message-ID: <20261221155108.191611037@linuxfoundation.org>
+Subject: [PATCH 7.3 093/359] nvmem: retain the provider node until device release
+Date: Mon, 21 Dec 2026 16:49:53 +0100
+Message-ID: <20261221155108.215668256@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -65,501 +62,57 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Anandu Krishnan E <anandu.e@oss.qualcomm.com>
+From: James Hilliard <james.hilliard1@gmail.com>
 
-[ Upstream commit 28b1f55cba430c0a73e57bcff71cf1dabd511332 ]
+[ Upstream commit 9ac1ad9f9554c88ddfddb29f268387a4314575f9 ]
 
-fastrpc invokes work by sending an RPC message to the DSP and blocking
-in wait_for_completion_interruptible() until the DSP responds. If a
-signal arrives during this wait, the syscall returns -ERESTARTSYS and
-the invoke context, which holds the in-flight DMA buffers and
-completion state, is left stranded in fl->pending.
+An NVMEM device can outlive its provider after unregister. Take a
+reference to the configured OF node, or reuse the provider device's node
+when none is specified. Drop the reference in the device release path
+so the node remains valid for the lifetime of the NVMEM device.
 
-On the next syscall attempt (either auto-restarted by the kernel via
-SA_RESTART or manually retried by user-space after EINTR), a fresh
-context is allocated and the RPC message is re-sent to the DSP. This
-has two consequences:
-
- - The original context leaks in fl->pending until the file is closed.
- - The DSP receives a duplicate invocation. If the DSP was mid-way
-   through processing the first request and had issued a reverse RPC
-   call back to the host, the retry sends a new forward request
-   instead of the expected reverse-RPC response. The DSP thread
-   waiting for that response is never woken, causing a hang.
-
-Fix this by saving the interrupted context to a new fl->interrupted
-list on -ERESTARTSYS, instead of freeing it or leaving it on
-fl->pending. The context keeps the same reference it already held;
-only list membership changes, so the refcount stays symmetric no
-matter how many times a context is interrupted and retried. When the
-same thread retries with a matching handle and sc, the context is
-pulled back onto fl->pending and the call jumps straight to the wait,
-skipping context allocation and message re-send. A mismatched
-handle/sc falls through to a normal fresh allocation, so a thread
-that issues a different call after an interrupted one is never
-wedged.
-
-A context on fl->interrupted can be matched and reclaimed by
-fastrpc_context_restore_interrupted() on a retry while a concurrent
-kref_put() from an unrelated drain (SSR, fd close, or a delayed DSP
-response) has already dropped its refcount to zero and is waiting on
-fl->lock to unlink it in fastrpc_context_free(). Without a check, the
-retry can win that lock race, hand back a context already committed
-to being freed, and use it after the other side frees it.
-kref_get_unless_zero() closes the window: it fails if the refcount is
-already zero, so the retry falls through to a fresh allocation
-instead of resurrecting a dying context.
-
-Distinguish an interruption of the send itself (rpmsg_send() returning
--ERESTARTSYS before the message ever reaches the DSP) from an
-interruption of the wait that follows a successful send: only the
-latter is safe to park and resume without resending, since nothing is
-actually in flight in the former case. Rather than track this with an
-extra flag, give the two failure sites their own cleanup instead of
-funnelling both into the same bail: label.
-
-ctx->args is now owned by the context (copied at alloc time) and
-freed exactly once by fastrpc_context_free(), rather than aliasing the
-caller's array, which could otherwise be freed or reused by the time
-a parked context is eventually drained.
-
-A context parked on fl->interrupted is reachable from a resumed retry,
-process exit and SSR all at once. fastrpc_context_free() now removes
-it from whichever list it is on before releasing its resources, using
-list_del_init() (plain list_del() poisons the node, which would
-otherwise break this same check if the context is freed via a race
-with one of the other drains). Because the DSP response worker
-(fastrpc_rpmsg_callback()) and the exit/SSR/fd-close paths can all end
-up scheduling the same ctx->put_work for a parked context, a
-put_work_scheduled flag checked and set under fl->lock ensures only
-one of them actually queues it.
-
-fastrpc_device_release() now also drains fl->interrupted, completing
-any parked context with -EPIPE and dropping the invoker's reference,
-so a context stuck there at fd close cannot leak it. It cannot drop
-the worker reference unconditionally, though: the DSP may still be
-using that context's buffers if it hasn't answered yet, and freeing
-them under it would be unsafe. fastrpc_release_current_dsp_process(),
-already called at the top of fastrpc_device_release(), tells the DSP
-to tear down the whole process; if that succeeds, the DSP is known to
-be done with everything for this process, so the worker reference is
-dropped too. If it doesn't succeed, the context is left exactly where
-a real response or a future SSR would still find it: still linked on
-fl->interrupted, and fl is left on cctx->users (the unlink moves from
-fastrpc_device_release() into fastrpc_user_free(), which only runs
-once fl truly has no references left) so fastrpc_notify_users() can
-still walk down to it later.
-
-The same unreachable-orphan problem exists for a timed-out kernel
-invoke (-ETIMEDOUT, only possible when kernel=true): the bail: path
-used to unconditionally unlink the context from fl->pending before
-dropping its reference, even though the DSP may still answer later.
-Leave it linked on fl->pending in that case instead, so
-fastrpc_notify_users() can still find and release it if the channel
-is torn down before that answer arrives.
-
-Remove the obsolete invoke_interrupted_mmaps mechanism from
-fastrpc_channel_ctx; context resources are now kept alive through the
-context refcount rather than by migrating mmaps to a channel-level
-list.
-
-Fixes: 387f625585d1 ("misc: fastrpc: handle interrupted contexts")
-Cc: stable@kernel.org
-Co-developed-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Signed-off-by: Anandu Krishnan E <anandu.e@oss.qualcomm.com>
-Tested-by: Renê de Souza Pinto <rene@renesp.com.br>
+Fixes: 1333a6779501 ("nvmem: core: allow specifying of_node")
+Cc: stable@vger.kernel.org
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
-Link: https://patch.msgid.link/20261127104354.8452-6-srini@kernel.org
+Link: https://patch.msgid.link/20261201232657.537736-4-srini@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+[ sashal: Adjusted context for the original location of nvmem_release() without SRCU or NVMEM cell cleanup. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/misc/fastrpc.c | 188 ++++++++++++++++++++++++++++++++---------
- 1 file changed, 146 insertions(+), 42 deletions(-)
+ drivers/nvmem/core.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index 05e089213e82d..1552239fa5f64 100644
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -265,6 +265,7 @@ struct fastrpc_invoke_ctx {
- 	int pid;
- 	int client_id;
- 	u32 sc;
-+	u32 handle;
- 	u64 *fdlist;
- 	u32 *crc;
- 	/* Poll memory that DSP updates */
-@@ -275,6 +276,8 @@ struct fastrpc_invoke_ctx {
- 	bool is_work_done;
- 	/* process updates poll memory instead of glink response */
- 	bool is_polled;
-+	/* set once put_work has been scheduled for this ctx, guarded by fl->lock */
-+	bool put_work_scheduled;
- 	struct kref refcount;
- 	struct list_head node; /* list of ctxs */
- 	struct completion work;
-@@ -324,7 +327,6 @@ struct fastrpc_channel_ctx {
- 	u32 dsp_attributes[FASTRPC_MAX_DSP_ATTRIBUTES];
- 	struct fastrpc_device *secure_fdevice;
- 	struct fastrpc_device *fdevice;
--	struct list_head invoke_interrupted_mmaps;
- 	bool secure;
- 	bool unsigned_support;
- 	bool poll_mode_supported;
-@@ -344,6 +346,7 @@ struct fastrpc_user {
- 	struct list_head user;
- 	struct list_head maps;
- 	struct list_head pending;
-+	struct list_head interrupted;
- 	struct list_head mmaps;
- 
- 	struct fastrpc_channel_ctx *cctx;
-@@ -563,8 +566,15 @@ static void fastrpc_context_put(struct fastrpc_invoke_ctx *ctx);
- static void fastrpc_user_free(struct kref *ref)
- {
- 	struct fastrpc_user *fl = container_of(ref, struct fastrpc_user, refcount);
-+	struct fastrpc_channel_ctx *cctx = fl->cctx;
- 	struct fastrpc_map *map, *m;
- 	struct fastrpc_buf *buf, *b;
-+	unsigned long flags;
-+
-+	/* fl stays on cctx->users until this point, so an SSR before fd close can still find it. */
-+	spin_lock_irqsave(&cctx->lock, flags);
-+	list_del(&fl->user);
-+	spin_unlock_irqrestore(&cctx->lock, flags);
- 
- 	fastrpc_buf_free(fl->init_mem);
- 
-@@ -576,7 +586,7 @@ static void fastrpc_user_free(struct kref *ref)
- 		fastrpc_buf_free(buf);
- 	}
- 
--	fastrpc_channel_ctx_put(fl->cctx);
-+	fastrpc_channel_ctx_put(cctx);
- 	mutex_destroy(&fl->mutex);
- 	kfree(fl);
- }
-@@ -603,6 +613,12 @@ static void fastrpc_context_free(struct kref *ref)
- 	cctx = ctx->cctx;
- 	fl = ctx->fl;
- 
-+	/* list_del_init(), not list_del(): a concurrent drain may still check list_empty(). */
-+	spin_lock(&fl->lock);
-+	if (!list_empty(&ctx->node))
-+		list_del_init(&ctx->node);
-+	spin_unlock(&fl->lock);
-+
- 	for (i = 0; i < ctx->nbufs; i++)
- 		fastrpc_map_put(ctx->maps[i]);
- 
-@@ -614,6 +630,7 @@ static void fastrpc_context_free(struct kref *ref)
- 
- 	kfree(ctx->maps);
- 	kfree(ctx->olaps);
-+	kfree(ctx->args);
- 	kfree(ctx);
- 
- 	/* Release the reference taken in fastrpc_context_alloc() */
-@@ -639,6 +656,54 @@ static void fastrpc_context_put_wq(struct work_struct *work)
- 	fastrpc_context_put(ctx);
+diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
+index c9592f6989e33..489dd3947cf56 100644
+--- a/drivers/nvmem/core.c
++++ b/drivers/nvmem/core.c
+@@ -542,6 +542,7 @@ static void nvmem_release(struct device *dev)
+ 	ida_free(&nvmem_ida, nvmem->id);
+ 	gpiod_put(nvmem->wp_gpio);
+ 	kfree(nvmem->ops);
++	of_node_put(nvmem->dev.of_node);
+ 	kfree(nvmem);
  }
  
-+/* Schedules put_work at most once per ctx; racing callers may both try. */
-+static void fastrpc_context_schedule_put_work(struct fastrpc_invoke_ctx *ctx)
-+{
-+	bool do_schedule;
-+
-+	spin_lock(&ctx->fl->lock);
-+	do_schedule = !ctx->put_work_scheduled;
-+	ctx->put_work_scheduled = true;
-+	spin_unlock(&ctx->fl->lock);
-+
-+	if (do_schedule)
-+		schedule_work(&ctx->put_work);
-+}
-+
-+/* References held by ctx are left intact; only list membership changes. */
-+static void fastrpc_context_save_interrupted(struct fastrpc_invoke_ctx *ctx)
-+{
-+	spin_lock(&ctx->fl->lock);
-+	list_move_tail(&ctx->node, &ctx->fl->interrupted);
-+	spin_unlock(&ctx->fl->lock);
-+}
-+
-+/* Matches on handle+sc, not sc alone, to avoid resuming an unrelated call. */
-+static struct fastrpc_invoke_ctx *fastrpc_context_restore_interrupted(struct fastrpc_user *fl,
-+								      u32 handle, u32 sc)
-+{
-+	struct fastrpc_invoke_ctx *ctx = NULL, *ictx;
-+
-+	spin_lock(&fl->lock);
-+	list_for_each_entry(ictx, &fl->interrupted, node) {
-+		if (ictx->pid == current->pid && ictx->handle == handle &&
-+		    ictx->sc == sc) {
-+			/* May already be mid-teardown; don't resurrect it. */
-+			if (kref_get_unless_zero(&ictx->refcount)) {
-+				ctx = ictx;
-+				list_move_tail(&ctx->node, &fl->pending);
-+			}
-+			break;
-+		}
-+	}
-+	spin_unlock(&fl->lock);
-+
-+	if (ctx)
-+		fastrpc_context_put(ctx);
-+
-+	return ctx;
-+}
-+
- #define CMP(aa, bb) ((aa) == (bb) ? 0 : (aa) < (bb) ? -1 : 1)
- static int olaps_cmp(const void *a, const void *b)
- {
-@@ -689,7 +754,7 @@ static void fastrpc_get_buff_overlaps(struct fastrpc_invoke_ctx *ctx)
- }
+@@ -952,9 +953,9 @@ struct nvmem_device *nvmem_register(const struct nvmem_config *config)
+ 	nvmem->keepout = config->keepout;
+ 	nvmem->nkeepout = config->nkeepout;
+ 	if (config->of_node)
+-		nvmem->dev.of_node = config->of_node;
++		nvmem->dev.of_node = of_node_get(config->of_node);
+ 	else
+-		nvmem->dev.of_node = config->dev->of_node;
++		device_set_of_node_from_dev(&nvmem->dev, config->dev);
  
- static struct fastrpc_invoke_ctx *fastrpc_context_alloc(
--			struct fastrpc_user *user, u32 kernel, u32 sc,
-+			struct fastrpc_user *user, u32 kernel, u32 handle, u32 sc,
- 			struct fastrpc_invoke_args *args)
- {
- 	struct fastrpc_channel_ctx *cctx = user->cctx;
-@@ -719,7 +784,15 @@ static struct fastrpc_invoke_ctx *fastrpc_context_alloc(
- 			kfree(ctx);
- 			return ERR_PTR(-ENOMEM);
- 		}
--		ctx->args = args;
-+		/* Own copy: ctx may outlive the caller's args if parked on fl->interrupted. */
-+		ctx->args = kzalloc_objs(*ctx->args, ctx->nscalars);
-+		if (!ctx->args) {
-+			kfree(ctx->olaps);
-+			kfree(ctx->maps);
-+			kfree(ctx);
-+			return ERR_PTR(-ENOMEM);
-+		}
-+		memcpy(ctx->args, args, ctx->nscalars * sizeof(*args));
- 		fastrpc_get_buff_overlaps(ctx);
- 	}
- 
-@@ -729,6 +802,7 @@ static struct fastrpc_invoke_ctx *fastrpc_context_alloc(
- 	fastrpc_user_get(user);
- 
- 	ctx->sc = sc;
-+	ctx->handle = handle;
- 	ctx->retval = -1;
- 	ctx->pid = current->pid;
- 	ctx->client_id = user->client_id;
-@@ -763,6 +837,7 @@ static struct fastrpc_invoke_ctx *fastrpc_context_alloc(
- 	fastrpc_channel_ctx_put(cctx);
- 	kfree(ctx->maps);
- 	kfree(ctx->olaps);
-+	kfree(ctx->args);
- 	kfree(ctx);
- 
- 	return ERR_PTR(ret);
-@@ -1375,8 +1450,6 @@ static int fastrpc_internal_invoke(struct fastrpc_user *fl,  u32 kernel,
- 				   struct fastrpc_invoke_args *args)
- {
- 	struct fastrpc_invoke_ctx *ctx = NULL;
--	struct fastrpc_buf *buf, *b;
--
- 	int err = 0;
- 
- 	if (!fl->sctx)
-@@ -1390,7 +1463,13 @@ static int fastrpc_internal_invoke(struct fastrpc_user *fl,  u32 kernel,
- 		return -EPERM;
- 	}
- 
--	ctx = fastrpc_context_alloc(fl, kernel, sc, args);
-+	/* Resume an interrupted invoke instead of resending to the DSP. */
-+	if (!kernel)
-+		ctx = fastrpc_context_restore_interrupted(fl, handle, sc);
-+	if (ctx)
-+		goto wait;
-+
-+	ctx = fastrpc_context_alloc(fl, kernel, handle, sc, args);
- 	if (IS_ERR(ctx))
- 		return PTR_ERR(ctx);
- 
-@@ -1402,8 +1481,15 @@ static int fastrpc_internal_invoke(struct fastrpc_user *fl,  u32 kernel,
- 	dma_wmb();
- 	/* Send invoke buffer to remote dsp */
- 	err = fastrpc_invoke_send(fl->sctx, ctx, kernel, handle);
--	if (err)
--		goto bail;
-+	if (err) {
-+		/* Never sent, so not safe to park and resume like bail: does. */
-+		spin_lock(&fl->lock);
-+		list_del_init(&ctx->node);
-+		spin_unlock(&fl->lock);
-+		fastrpc_context_put(ctx);
-+		dev_dbg(fl->sctx->dev, "Error: Invoke Failed %d\n", err);
-+		return err;
-+	}
- 
- 	/*
- 	 * Set message context as polled if the call is for a user PD
-@@ -1412,7 +1498,16 @@ static int fastrpc_internal_invoke(struct fastrpc_user *fl,  u32 kernel,
- 	if (handle > FASTRPC_MAX_STATIC_HANDLE && fl->pd == USER_PD && fl->poll_mode)
- 		ctx->is_polled = true;
- 
-+wait:
- 	err = fastrpc_wait_for_completion(ctx, kernel);
-+	if (err == -ETIMEDOUT)
-+		dev_warn(fl->sctx->dev,
-+			 "fastrpc_invoke: TIMEOUT ctxid=0x%llx handle=0x%x nscalars=%d\n",
-+			 ctx->ctxid, handle, ctx->nscalars);
-+	else if (err == -ERESTARTSYS)
-+		dev_dbg(fl->sctx->dev,
-+			"fastrpc_invoke: INTERRUPTED ctxid=0x%llx handle=0x%x nscalars=%d\n",
-+			ctx->ctxid, handle, ctx->nscalars);
- 	if (err)
- 		goto bail;
- 
-@@ -1429,21 +1524,16 @@ static int fastrpc_internal_invoke(struct fastrpc_user *fl,  u32 kernel,
- 		goto bail;
- 
- bail:
--	if (err != -ERESTARTSYS && err != -ETIMEDOUT) {
--		/* We are done with this compute context */
--		spin_lock(&fl->lock);
--		list_del(&ctx->node);
--		spin_unlock(&fl->lock);
--		fastrpc_context_put(ctx);
--	}
--
- 	if (err == -ERESTARTSYS) {
-+		fastrpc_context_save_interrupted(ctx);
-+	} else if (err == -ETIMEDOUT) {
-+		/* Leave linked: a late DSP answer or notify_users() still needs to reach it. */
-+		fastrpc_context_put(ctx);
-+	} else {
- 		spin_lock(&fl->lock);
--		list_for_each_entry_safe(buf, b, &fl->mmaps, node) {
--			list_del(&buf->node);
--			list_add_tail(&buf->node, &fl->cctx->invoke_interrupted_mmaps);
--		}
-+		list_del_init(&ctx->node);
- 		spin_unlock(&fl->lock);
-+		fastrpc_context_put(ctx);
- 	}
- 
- 	if (err)
-@@ -1745,13 +1835,28 @@ static int fastrpc_device_release(struct inode *inode, struct file *file)
- {
- 	struct fastrpc_user *fl = (struct fastrpc_user *)file->private_data;
- 	struct fastrpc_channel_ctx *cctx = fl->cctx;
--	unsigned long flags;
-+	struct fastrpc_invoke_ctx *ctx, *n;
-+	int release_err;
- 
--	fastrpc_release_current_dsp_process(fl);
-+	release_err = fastrpc_release_current_dsp_process(fl);
- 
--	spin_lock_irqsave(&cctx->lock, flags);
--	list_del(&fl->user);
--	spin_unlock_irqrestore(&cctx->lock, flags);
-+	/*
-+	 * Drop the invoker ref unconditionally: no retry can arrive once the
-+	 * fd is closed. Drop the worker ref only if the DSP confirmed it is
-+	 * done with the process; otherwise leave ctx linked so a real answer
-+	 * or a later SSR can still release it.
-+	 */
-+	spin_lock(&fl->lock);
-+	list_for_each_entry_safe(ctx, n, &fl->interrupted, node) {
-+		ctx->retval = -EPIPE;
-+		complete(&ctx->work);
-+		spin_unlock(&fl->lock);
-+		if (!release_err)
-+			fastrpc_context_schedule_put_work(ctx);
-+		fastrpc_context_put(ctx);
-+		spin_lock(&fl->lock);
-+	}
-+	spin_unlock(&fl->lock);
- 
- 	fastrpc_session_free(cctx, fl->sctx);
- 	file->private_data = NULL;
-@@ -1782,6 +1887,7 @@ static int fastrpc_device_open(struct inode *inode, struct file *filp)
- 	spin_lock_init(&fl->lock);
- 	mutex_init(&fl->mutex);
- 	INIT_LIST_HEAD(&fl->pending);
-+	INIT_LIST_HEAD(&fl->interrupted);
- 	INIT_LIST_HEAD(&fl->maps);
- 	INIT_LIST_HEAD(&fl->mmaps);
- 	INIT_LIST_HEAD(&fl->user);
-@@ -2570,13 +2676,16 @@ static void fastrpc_notify_users(struct fastrpc_user *user)
- 	list_for_each_entry(ctx, &user->pending, node) {
- 		ctx->retval = -EPIPE;
- 		complete(&ctx->work);
--		/*
--		 * fastrpc_invoke_send() took a second reference for the
--		 * DSP response that will now never arrive since the
--		 * channel is gone; schedule the matching put the same
--		 * way a real response would via fastrpc_rpmsg_callback().
--		 */
--		schedule_work(&ctx->put_work);
-+		fastrpc_context_schedule_put_work(ctx);
-+	}
-+	/*
-+	 * Invoker ref for a parked context is released by fastrpc_user_free()
-+	 * or fastrpc_device_release(); this only drops the worker ref.
-+	 */
-+	list_for_each_entry(ctx, &user->interrupted, node) {
-+		ctx->retval = -EPIPE;
-+		complete(&ctx->work);
-+		fastrpc_context_schedule_put_work(ctx);
- 	}
- 	spin_unlock(&user->lock);
- }
-@@ -2646,7 +2755,6 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- 	rdev->dma_mask = &data->dma_mask;
- 	dma_set_mask_and_coherent(rdev, DMA_BIT_MASK(32));
- 	INIT_LIST_HEAD(&data->users);
--	INIT_LIST_HEAD(&data->invoke_interrupted_mmaps);
- 	spin_lock_init(&data->lock);
- 	idr_init(&data->ctx_idr);
- 	data->domain_id = domain_id;
-@@ -2716,7 +2824,6 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- static void fastrpc_rpmsg_remove(struct rpmsg_device *rpdev)
- {
- 	struct fastrpc_channel_ctx *cctx = dev_get_drvdata(&rpdev->dev);
--	struct fastrpc_buf *buf, *b;
- 	struct fastrpc_user *user;
- 	unsigned long flags;
- 
-@@ -2733,9 +2840,6 @@ static void fastrpc_rpmsg_remove(struct rpmsg_device *rpdev)
- 		fastrpc_notify_users(user);
- 	spin_unlock_irqrestore(&cctx->lock, flags);
- 
--	list_for_each_entry_safe(buf, b, &cctx->invoke_interrupted_mmaps, node)
--		list_del(&buf->node);
--
- 	if (cctx->remote_heap_size && cctx->vmcount) {
- 		u64 src_perms = 0;
- 		int err, i;
-@@ -2817,11 +2921,11 @@ static int fastrpc_rpmsg_callback(struct rpmsg_device *rpdev, void *data,
- 	complete(&ctx->work);
- 
- 	/*
--	 * The DMA buffer associated with the context cannot be freed in
--	 * interrupt context so schedule it through a worker thread to
--	 * avoid a kernel BUG.
-+	 * Can't free the DMA buffer in interrupt context; defer to a
-+	 * worker. Guarded: notify_users()/device_release() may also be
-+	 * racing to schedule this for the same ctx.
- 	 */
--	schedule_work(&ctx->put_work);
-+	fastrpc_context_schedule_put_work(ctx);
- 
- 	return 0;
- }
+ 	switch (config->id) {
+ 	case NVMEM_DEVID_NONE:
 -- 
 2.53.0
 
