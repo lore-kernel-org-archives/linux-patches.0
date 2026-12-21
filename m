@@ -1,51 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869917;
-	b=0IIC/l+DYbtx7nGM1rG2e50k+JhnJ+IlZj6Vfs+v1occj2KmHFFrXaiQ39Bx9Y9gPSsb
-	 4kcT8P9gYgk1+84nHOLHO26X2hZ/vAMIgdhRtGsh7jnJytykvmsK7lhBqpWhCsTlaTHQS
-	 j4xYUoq9ObRZ5+ZJIJnGP045pGelxnz4Fh+ncvC3oGryrx1iM4IhKzyxtwTXIm38+Lj+h
-	 Gv7QkOrKnmxt9j0SWcnvsEU662HlI5xyU3hbwl7afjMBmVgamhCk1Gs2JARlfPKMyOy2F
-	 c9NA40jaFKW9OmCpSgnk076igC7l8hUNwAgHZX1W/TPLgWp3jmyFwmalAmhawwWK6+Q==
+	t=1797869919;
+	b=yLUZP7ksvZonsfzi9UaMAUdgeqbuKIWGadivPDr51VDqMo2QezjGxzPTaJRzw4nGvvnO
+	 sAsNyqpHXq8SrYd/koGoutKQk1v9CneweUlnNE0fDROLD1PjHjqalIbG1HCjZ1R3ICasI
+	 btrWvX/Y+Gp7RphF6o7ptb3ezCd8CKGvUMquit8QUNkRwt3jNi/v9ttdzVa01l43nDCZT
+	 6YWxHrhljEGEo0SrvUbg8ge1u9nM35RIR5bZtXKNzCeNP0u19zSXqTcmG1zUSmEixuEur
+	 HyeTvFRPzBdUM/ByVHvXfY9J6fJJX9CwjMyuMvK0UPJrQCVn6u2WcxLkaPKJdo1XYyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869917;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869919;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8lVVDSPaywiMa6DgSfYG6sldpVHD88QueAHcpCda1Us=;
-	b=vXvSK2j9/14XcotfpJCkntKCcu6+J/QZgnqt8If0MLRR/0Sb7xIvKdo8SVNWSRlAsMH8
-	 HCcmvfmfK9YZp2BLF+3GpzbwVq8bi79x6wdE78JPpsaHvup6t3nQj1HascujPX11l3X0n
-	 SeDL43l88iWB6Cf+Xmu5vuLRQYCwhaSW9gUkd4x9/7DInbR4sxcV4ZXE9neFC516I8GF+
-	 gG+u245++yNP4ywNZLXdOe0e/8VqN7PufItiKu7mCCYMpvGk4577Ne9WPtFjNN/8ndykp
-	 sGf432Mjwv9HOXHfudFYa8r3U7bMUDD6CexHJ4rJ0TJGKKIN9fJiB4IRNZnD+1g3m+w==
+	bh=pug+VxXtA1BRAKQwIu/UchfYobdnS+0ciAbMMnOD4i8=;
+	b=48WiaiKv5++mlSsyRHVXrSJ54JnHvy6HsRyYF7OpfJ/i3V+L3+7QFuNP2CSppWSEvTYk
+	 +YA4IY+XhJ6I6BkDP0iomsnRZWvQqf10Z8gXQ8VA06b3MlqI4iWbwVAu277DZ+i/26LOf
+	 imOJcUntQr5rRaljUk3ZfZI5YomB2UK2uMgg+b8rUyDTAyKxfbmmp5o3g8LCoX0gJZnon
+	 h8dtwAaqsxP0TEX37vJ94EKuWblb58QJOweWwmD2zDJFRxojbsgtlgqh+fJuCiF4vYAgs
+	 6gEda8KjvRqJjM8lZc4453pD5A4E+wmdd7rPTj2KoY0ETxdmFXaSF8JvDsXqcnJm0zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tz3wYTa5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G3RUzdaE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30E2F606A333;
-	Mon, 21 Dec 2026 16:18:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF5A3606A31A;
+	Mon, 21 Dec 2026 16:18:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tz3wYTa5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91A9D1F000D9;
-	Mon, 21 Dec 2026 16:18:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G3RUzdaE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C27F1F000D9;
+	Mon, 21 Dec 2026 16:18:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869917;
-	bh=8lVVDSPaywiMa6DgSfYG6sldpVHD88QueAHcpCda1Us=;
+	s=korg; t=1797869919;
+	bh=pug+VxXtA1BRAKQwIu/UchfYobdnS+0ciAbMMnOD4i8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Tz3wYTa5/OI0FBrWAInovOg/TTrcFLCDDJhcprMxTRjW61ncsf46da1b1d86vRY7U
-	 seoF7QBIrH3oUXmZim5O8wmZ9cyCi6I+s5wJQT35JH56QtGtN1FbjPpqblS8uVmJTD
-	 Wu6yDYzR0nQEPCCZp8SwzkfcOYF3d4k/GSVTk4R8=
+	b=G3RUzdaEQYQmzYMzZl0c6moHK5RAGoD1mcfghe+gHpdDybPJoSeMqsyCtzjSAf0cE
+	 5zGytEKAYZziS/WfjpguTZSEvJ7rpgbaS1ye5QUoNrp+4TtHcESa46etkc6Wwy3rU2
+	 4TxSRhJI4dqF8jfVsTJvo+f++tHHxoj/kOByZSy4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tao Cui <cuitao@kylinos.cn>,
-	Huacai Chen <chenhuacai@loongson.cn>
-Subject: [PATCH 6.18 172/336] LoongArch: Use larch_insn_read() for the step target instruction
-Date: Mon, 21 Dec 2026 16:51:53 +0100
-Message-ID: <20261221155107.333968025@linuxfoundation.org>
+	Madhu Chittim <madhu.chittim@intel.com>,
+	Emil Tantilov <emil.s.tantilov@intel.com>,
+	Konstantin Ilichev <konstantin.ilichev@intel.com>,
+	Naman Gulati <namangulati@google.com>,
+	Samuel Salin <Samuel.salin@intel.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 222/336] idpf: release PTP before freeing vports on the init task error path
+Date: Mon, 21 Dec 2026 16:52:43 +0100
+Message-ID: <20261221155108.536033047@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -67,63 +72,75 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tao Cui <cuitao@kylinos.cn>
+From: Emil Tantilov <emil.s.tantilov@intel.com>
 
-commit f5cfd92dbad894c16ca72c71e53da5029304e4a3 upstream.
+[ Upstream commit 2d63b57b3d829555ae8f91c97364069d4a5d067a ]
 
-Stepping to an address whose instruction page is not readable kills
-the whole debugging session on LoongArch: the kernel faults on the
-read, the fault re-enters the debugger, and the re-entry guard kills
-all breakpoints and panics with "Recursive entry to debugger":
+Release PTP, which cancels the aux worker, before the unwind frees the
+vports, matching the idpf_vc_core_deinit() order. Previously it was
+possible for idpf_ptp_update_cached_phctime() which runs via the PTP
+auxiliary worker to read a non-NULL but already freed slot, pass its NULL
+check, and dereference the freed vport. This can happen on driver load,
+where any vport past the first fails to initialize:
 
-  KGDB: re-enter exception: ALL breakpoints killed
-  CPU: 1 UID: 0 PID: 72 Comm: mount Not tainted 7.4.0-rc5-next-20261204
-  Call Trace:
-   [<90000000003dab14>] kgdb_reenter_check+0x138/0x144
-   [<90000000003dabb8>] kgdb_handle_exception+0x98/0x104
-   [<9000000000249a20>] kgdb_loongarch_notify+0x7c/0xf4
+  BUG: KASAN: slab-use-after-free in idpf_ptp_update_cached_phctime+0x4ad/0x4d0 [idpf]
+  Read of size 8 at addr ff11002129215050 by task ptp3/10120
+  ...
+  idpf_ptp_update_cached_phctime+0x4ad/0x4d0 [idpf]
+  idpf_ptp_do_aux_work+0x37/0x50 [idpf]
+  ptp_aux_kworker+0x64/0xd0
+  kthread_worker_fn+0x289/0xa20
+  ...
+  Allocated by task 8820 on cpu 32 at 2113.761375s:
+  idpf_init_task+0x321/0x21c0 [idpf]a
+  process_one_work+0x917/0x1940
+  worker_thread+0x5a5/0xfe0
+  ...
+  Freed by task 8820 on cpu 32 at 2113.809014s:
+  idpf_vport_dealloc+0x8cf/0x16b0 [idpf]
+  idpf_init_task+0x245/0x21c0 [idpf]
+  process_one_work+0x917/0x1940
+  worker_thread+0x5a5/0xfe0
 
-get_step_address() decodes the instruction at the step target by
-dereferencing the instruction pointer directly, so an unreadable
-target faults inside the debugger itself. Read the instruction with
-the fault-tolerant larch_insn_read() instead and reject unreadable
-targets: the same step is then answered with an error reply and the
-session survives.
+The aux worker is armed in idpf_vc_core_init() before idpf_init_task() is
+queued, so it is live throughout a failing init, leading to the scenario
+above.
 
-Tested on qemu-system-loongarch64 -M virt (TCG) with kgdboc=ttyS0:
-breakpoints and single steps work normally, a step to an unmapped
-address gets an error reply.
-
-Cc: stable@vger.kernel.org
-Fixes: e14dd076964e ("LoongArch: Add basic KGDB & KDB support")
-Signed-off-by: Tao Cui <cuitao@kylinos.cn>
-Signed-off-by: Huacai Chen <chenhuacai@loongson.cn>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: 1a49cf814fe1 ("idpf: add Tx timestamp flows")
+Reviewed-by: Madhu Chittim <madhu.chittim@intel.com>
+Signed-off-by: Emil Tantilov <emil.s.tantilov@intel.com>
+Reported-by: Konstantin Ilichev <konstantin.ilichev@intel.com>
+Reviewed-by: Naman Gulati <namangulati@google.com>
+Tested-by: Samuel Salin <Samuel.salin@intel.com>
+Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/loongarch/kernel/kgdb.c |    7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/intel/idpf/idpf_lib.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/arch/loongarch/kernel/kgdb.c
-+++ b/arch/loongarch/kernel/kgdb.c
-@@ -298,13 +298,18 @@ static int get_step_address(struct pt_re
- 	char cj_val;
- 	unsigned int si, si_l, si_h, rd, rj, cj;
- 	unsigned long pc = instruction_pointer(regs);
--	union loongarch_instruction *ip = (union loongarch_instruction *)pc;
-+	union loongarch_instruction insn, *ip = &insn;
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_lib.c b/drivers/net/ethernet/intel/idpf/idpf_lib.c
+index fd41d4bba8e7a..9adaaaef6a66d 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_lib.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_lib.c
+@@ -1744,6 +1744,8 @@ void idpf_init_task(struct work_struct *work)
+ 	return;
  
- 	if (pc & 3) {
- 		pr_warn("%s: invalid pc 0x%lx\n", __func__, pc);
- 		return -EINVAL;
- 	}
- 
-+	if (larch_insn_read((void *)pc, &insn.word)) {
-+		pr_warn_ratelimited("%s: failed to read pc 0x%lx\n", __func__, pc);
-+		return -EINVAL;
-+	}
+ unwind_vports:
++	idpf_ptp_release(adapter);
 +
- 	*next_addr = pc + LOONGARCH_INSN_SIZE;
+ 	if (default_vport) {
+ 		for (index = 0; index < adapter->max_vports; index++) {
+ 			if (adapter->vports[index])
+@@ -1757,7 +1759,6 @@ void idpf_init_task(struct work_struct *work)
+ 		cancel_delayed_work_sync(&adapter->serv_task);
+ 		cancel_delayed_work_sync(&adapter->mbx_task);
+ 	}
+-	idpf_ptp_release(adapter);
  
- 	si_h = ip->reg0i26_format.immediate_h;
+ 	clear_bit(IDPF_HR_RESET_IN_PROG, adapter->flags);
+ }
+-- 
+2.53.0
+
 
 
