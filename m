@@ -1,64 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874122;
-	b=4d8uF9h/HPPE5lBn5HivfJ95uDdIRYcRZOPn13m/bFyf6fKSk9w36+YDoPvUv57FKYHH
-	 /QgmE2rtyy2+VbIMQO4ZKjwHx1Sp30eljrcZhinHRWsF81fdNIZufmKdQSzZo6HM0ISAp
-	 BTdRtvj0tD/+Xl9rhEr9hvjUNB5Xui8SGFySb+prskO/gCIZKcSTyNcXYMsqQAxp0NHpD
-	 unWF0yWTOOAuGA/3ANw5MoJJWllRN4V2i+9BDNAZc53j7RPt/8J8m40aZqITTJLPuaPmq
-	 rbKBpzFYrid6jvtbeYoPi0PGJ0WlexLPhIWxluR8II/wynYdssJYGWsqOXLF0t7XfgQ==
+	t=1797874125;
+	b=L1UcXkNT3ezPYb+K/njQNDBXbq4k7CqGDt+W8aAsnkuFvSqve0LvK6AOqISoT3paug6M
+	 4TW+SUVet+nmoC51L8H0WF7N6qZZixcVdhA57EUEshlzhKKn3aymxD3FqKmBY7GYrUEAG
+	 pVVeFoakQWGcfFgN2otQXyZ9R2XzKlCXmrbmuTfNtO6ZJJ+3g5GOR7VbYiFQTIz9EcNRT
+	 njnIkFaI8Z/9z+ImWpU/o1xPfboeNNmZ76QLAuP6NZOYVcn3FtIkteo/zrFfPF7Hj3uzW
+	 4l35Ozseo22ANa86C5MxHN81POVmOazPrgp6zC8ogBCC+um7yc9ukvgWg43Uo+IcDFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874122;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874125;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=gBS2CPBGMaeHZkKEboOnRCRQlrkqfTNzt97MiEuBt6I=;
-	b=wyWUQWVMfilQjxUdfjDMNs/qB5WeGGL3m7YOq90F+L8/2dhBRfC2Wp8evntXBpZInMPC
-	 Tm0yHRorONqslX1+M83CwCHDqxtdvZaF7v2T52El8X3lP1b8Yv4CHSAev4XizbVWssdlb
-	 8jqCGVNWjOWh3QSUvM8/JZ2lN/g8P4lhv5sQ6VaG4xBor02kQh9abghEUSH3rdnwlUhvp
-	 SmTDYln6JEstR8eLwscRlmdEDy41+IUU5TRgxlFsnuUBKOYNFs1ikdf7KwNI5vWK9dO6z
-	 dHD4vts+l1BbXZmuzkLQ6rKEljNV5DazV7NrpXINM66Gyfwz0bJb0FWSliYG1ZMnYmQ==
+	bh=KifoKo9unq7BT0NBVYXoRmpc9epSzzrPD6cMF6LDvhg=;
+	b=AySM3y79ktD7omcxhSQuf1xLDisbTAUZQfNnpGrdoBsCfD58bm9OdltdnOzQ7Qa3oWvv
+	 MlvWSIkiK23ucngoSeVVIIT8YB/DOFUelOYADTYLVkbT9tiljYTKRZiEdcUdhoDtkpQ0C
+	 Kb1BJQIMP0oIz5e1TcP7eVEJ66zOUKWvCNaU//5lUVSmMuP6qyz/9g7SN3nu7iYXTQErM
+	 ZfQRtIqmpi5UAZswd9Wy4lCnQjRPbgFbU5A7Z645JN2dtP0PdzyCVdyYQZ1CRCT1D3H9O
+	 9JbfvCVVmY/EQY7dz7MnJk2K79E6pE15NwD3BZJRYWsGmeFpFIR2d/wyGerkUzaKKaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cxt7xh6j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ByHI6T3h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5FCF60E8D05;
-	Mon, 21 Dec 2026 17:28:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BDBD60E8D2B;
+	Mon, 21 Dec 2026 17:28:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cxt7xh6j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D1411F000DB;
-	Mon, 21 Dec 2026 17:28:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ByHI6T3h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66B1B1F000E8;
+	Mon, 21 Dec 2026 17:28:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874122;
-	bh=gBS2CPBGMaeHZkKEboOnRCRQlrkqfTNzt97MiEuBt6I=;
+	s=k20260515; t=1797874124;
+	bh=KifoKo9unq7BT0NBVYXoRmpc9epSzzrPD6cMF6LDvhg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cxt7xh6jbo/OWUvyu5ZpIXugzlsdBvMzj5oJ3F7VuhnD2obM3ph4NqaDLUBcAtO2M
-	 +LVDn0+ITaHVh85/JgeqX9pgNt0wLLwYN5KfyG60B+0eUZS6d7MRTA7nCp2By0lRaV
-	 T50oLkFrDOFbejy1LX1Qm6ckRzevhpqaHHaLVUEx8iNj6AIig930o9zrzhIZidnKDI
-	 9Y5gpZX3CCZvkV1g5Ne0w0faDKRXRm8hpAy+0sTyAVUeXdHPkgNRH0brtTt6yl8Ooe
-	 yJ/usHMqUr7+iTDt4lvcU8HJ76aWLUqSeNdx0D5RgKwlY3xiqA89QK42jaTtN7eDEb
-	 5hURkwRRHAA3Q==
+	b=ByHI6T3hy3MgDSx57w+FjXl3naJXXsWd8bM9IJWob0N59VfK+uu8LI1p20wbmdsfP
+	 G+MwDbh9TstmstdSINxpA49OqBASYq/lkac+i5oAZg85PNsMxs55ous/4eFN5HECbv
+	 IsZr6INC5eYDAT9ie3I3IbRhzYIKnzcsXHauT2Vvh/yXMhsnm+0Q29O0J9iO6ZmLH6
+	 YIMB8S45p+Bcw2zPJ6xJaIPt2YLXontBVw5Aj5yZRMwVq6kMTGp52dkFNEyvkbZioS
+	 tG0MRaQYfg6hLMNpQ39gxnPZdWPUgzhvbp3qcz/xMuQnbLigekSdmdaB12I8wx3yJO
+	 393qxdJWE+OLQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
-	Connor Abbott <cwabbott0@gmail.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+Cc: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>,
+	Felix Kuehling <Felix.Kuehling@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	robdclark@gmail.com,
-	quic_abhinavk@quicinc.com,
-	dmitry.baryshkov@linaro.org,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
 	airlied@gmail.com,
 	daniel@ffwll.ch,
-	linux-arm-msm@vger.kernel.org,
+	amd-gfx@lists.freedesktop.org,
 	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/msm/dpu: Fix GAMMA LUT for sm8750 related DPUs
-Date: Mon, 21 Dec 2026 11:56:47 -0500
-Message-ID: <20261221171316.1184659-492-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] drm/amdkfd: Don't use DEVICE_COHERENT on GFX12.1
+Date: Mon, 21 Dec 2026 11:56:48 -0500
+Message-ID: <20261221171316.1184659-493-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,197 +75,339 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Rob Clark <robin.clark@oss.qualcomm.com>
+From: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>
 
-[ Upstream commit 3389406e6a032b92c4770380c4aeec8dbf38cfae ]
+[ Upstream commit da352ff193187e6e09a9bd98b61307486fc20a88 ]
 
-Add missing GC block.  Fixes GAMMA LUT on glymur/knp/etc.
+NICs attached to remote GPUs are unable to access VRAM coherently.
+Hence, use DEVICE_PRIVATE for GFX12.1
 
-Reported-by: Connor Abbott <cwabbott0@gmail.com>
-Suggested-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Patchwork: https://patchwork.freedesktop.org/patch/757345/
-Link: https://lore.kernel.org/r/20260930152645.22194-1-robin.clark@oss.qualcomm.com
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+v2: Squash in Fix migrate_vma DEVICE_COHERENT setting
+
+Signed-off-by: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>
+Reviewed-by: Felix Kuehling <Felix.Kuehling@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: drm/msm/dpu: Fix GAMMA LUT for sm8750 related DPUs
-(mainline 3389406e6a032, v7.4-rc1)
+The checkout is v7.3.6, and this GFX12.1 change is a small hardware
+workaround that belongs in it. VRAM on that GPU is registered as
+coherent memory even though NICs on remote GPUs cannot access it
+coherently, so those transfers see the wrong data.
 
-The patch adds two missing lines of hardware description. They let the
-gamma LUT, which already works on every other DSPP-capable DPU since
-v7.0, work on the four SoCs that share `sm8750_dspp_sblk`. In this tree
-the bug is real: those SoCs never expose `GAMMA_LUT`. The fix is data
-only and touches nothing outside those SoCs. My verdict is a borderline
-YES.
+## Phase 1: Commit message forensics
 
-### Phase 1: Commit message
-- **1.1** Subsystem `drm/msm/dpu`. Verb "Fix". It adds the missing GC
-  (gamma correction) sub-block to `sm8750_dspp_sblk`.
-- **1.2** Tags:
-  - Reported-by: Connor Abbott
-  - Suggested-by and Reviewed-by: Dmitry Baryshkov, the DPU maintainer,
-    who also committed it
-  - Author: Rob Clark (msm maintainer)
-  - Patchwork and Link present
-  - No Fixes:, no Cc: stable, no syzbot
-- **1.3** "Add missing GC block. Fixes GAMMA LUT on glymur/knp/etc." No
-  trace. The symptom is that gamma LUT does not work on these DPUs.
-- **1.4** Not a hidden fix: it is labelled a fix outright. It is an
-  omission in the hardware catalog.
+**Step 1.1.** Record: [drm/amdkfd] [Don't use] [DEVICE_COHERENT on
+GFX12.1]. The subject is a hardware restriction, not a feature.
 
-### Phase 2: Diff
-- **2.1** One file, `dpu_hw_catalog.c`, +2 lines, inside the static
-  const `sm8750_dspp_sblk`. A surgical data change.
-- **2.2** Before: `sm8750_dspp_sblk` has only PCC, so `gc.base == 0`.
-  After: GC at 0x17c0, len 0x40, version 0x10008. These values are
-  identical to `sdm845_dspp_sblk`.
-- **2.3** It is a hardware-description bug. In this tree:
-  - `dpu_crtc_init()` (`dpu_crtc.c:1918`) attaches `GAMMA_LUT` and sets
-    the gamma size only when `dspp[0].sblk->gc.base` is non-zero.
-  - `dpu_hw_dspp.c:147` installs `setup_gc` only when `gc.base` is set.
-  - So on SM8750, Glymur (Snapdragon X2 Elite laptops), Kaanapali and
-    Eliza, `GAMMA_LUT` is never exposed. Night light and colour
-    calibration do not work there.
-- **2.4** Obviously correct as data: same offset and version as the
-  sdm845 GC block, and a Qualcomm developer wrote it at the maintainer's
-  suggestion. The only regression risk is a wrong offset on DPU 12/13.
-  Both the author and the maintainer come from Qualcomm, which makes
-  that unlikely.
+**Step 1.2.** Tags present:
+- Signed-off-by: Harish Kasiviswanathan (author)
+- Reviewed-by: Felix Kuehling (amdkfd maintainer)
+- Signed-off-by: Alex Deucher (amdgpu maintainer)
+- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. That
+  absence is expected for this review.
+- Changelog line: `v2: Squash in Fix migrate_vma DEVICE_COHERENT
+  setting`. The migration-flag change was found necessary and folded
+  into the same commit.
 
-### Phase 3: Git history
-- **3.1** `sm8750_dspp_sblk` came in with c2577fc1740d3, "Add support
-  for SM8750", in drm-next-2025-07-30. At that point no DSPP sblk had a
-  GC entry.
-- **3.2** The real origin is 39a750ff5fc9c, "Add DSPP GC driver to
-  provide GAMMA_LUT DRM property" (drm-next-2026-02-11, v7.0). It added
-  `.gc` to `msm8998_dspp_sblk` and `sdm845_dspp_sblk` but missed
-  `sm8750_dspp_sblk`. Both commits are in v7.3.6.
-- **3.3** The other users of `sm8750_dspp_sblk` arrived with
-  e2aeb8deddae7 (Glymur), 83fe2cd56b1dd (Kaanapali) and 0eb707bbc7fc0
-  (Eliza). All are in this tree. The fix is a standalone single patch,
-  not part of a series.
-- **3.4** The author is the msm DRM maintainer, and the DPU maintainer
-  suggested and applied it.
-- **3.5** No prerequisites. The GC driver, the `DPU_DSPP_GC` flush in
-  `dpu_hw_ctl.c:403` and `DPU_GAMMA_LUT_SIZE` are all already in 7.3.6.
+**Step 1.3.** Record: On GFX12.1, NICs attached to remote GPUs cannot
+access VRAM coherently. The driver still classifies that VRAM as
+`MEMORY_DEVICE_COHERENT` whenever `xgmi.connected_to_cpu` is set, so
+those NIC accesses are wrong. The fix registers GFX12.1 VRAM as
+`MEMORY_DEVICE_PRIVATE` and makes VRAM-to-RAM migration select pages by
+the type that was actually registered. No kernel version, stack trace,
+or reproducer is in the message.
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig` could not resolve the msgid; I used `lei` instead.
-  The thread has three messages: the v1 patch (30 Sep 2026), Dmitry's
-  Reviewed-by, and Dmitry's "Applied" reply. No NAKs, no other
-  revisions, no discussion of stable.
-- **4.2** The DPU maintainer reviewed it.
-- **4.3** A `lei` search for Connor Abbott's original report found
-  nothing, so the reporter's own context is unverified.
-- **4.4** Standalone, `[PATCH]` with no numbering.
-- **4.5** No stable discussion found.
+**Step 1.4.** Record: This is a bug fix stated as a restriction. The v2
+line is the matching migration-flag fix; without it, migration would
+look for coherent pages after the zone was registered as private.
 
-### Phase 5: Code semantics
-- **5.1** Only static catalog data changes. The behaviour it affects
-  lives in `dpu_crtc_init()`, `dpu_hw_dspp_create()` and
-  `_dpu_crtc_setup_cp_blocks()`.
-- **5.2–5.4** The CRTC is set up at probe time. GC registers are written
-  only from the atomic commit path, and only when userspace sets
-  `GAMMA_LUT` or CTM. Userspace reaches it through compositors
-  (GNOME/KDE night light) and the legacy SETGAMMA ioctl.
-- **5.5** `sm8750_dspp_sblk` is the only DSPP sblk without GC. msm8998
-  and sdm845 both have it.
+## Phase 2: Diff analysis
 
-### Phase 6: Local tree
-- **6.1** The tree is v7.3.6. Line 428 lacks `.gc`. All four affected
-  SoCs are in the `dpu_kms.c` match table (lines 1483–1515).
-- **6.2** `git apply --check` on the mainline patch passes cleanly.
-- **6.3** No equivalent fix is in v7.3..v7.3.6. The DPU backports there
-  are unrelated. No follow-ups or reverts in mainline through v7.4-rc4.
+**Step 2.1.** Record: One file,
+`drivers/gpu/drm/amd/amdkfd/kfd_migrate.c`. The posted diff is 3
+insertions and 2 deletions. Functions: `svm_migrate_vma_to_ram` and
+`kgd2kfd_init_zone_device`. Scope: single-file, surgical.
 
-### Phase 7: Subsystem
-- **7.1** msm display driver: IMPORTANT for Snapdragon phones and the
-  new X2 Elite (Glymur) laptops, PERIPHERAL otherwise.
-- **7.2** The subsystem is under active development.
+**Step 2.2.**
+- `kgd2kfd_init_zone_device`: before, any `connected_to_cpu` GPU maps
+  the real HBM aperture and sets `pgmap->type = MEMORY_DEVICE_COHERENT`.
+  After, that path is taken only when the GC IP is not `IP_VERSION(12,
+  1, 0)`. GFX12.1 falls through to `devm_request_free_mem_region()` and
+  `MEMORY_DEVICE_PRIVATE`, which is the existing discrete-GPU path. This
+  runs at device init.
+- `svm_migrate_vma_to_ram`: before, `MIGRATE_VMA_SELECT_DEVICE_COHERENT`
+  vs `MIGRATE_VMA_SELECT_DEVICE_PRIVATE` follows `connected_to_cpu`.
+  After, it follows `adev->kfd.pgmap.type == MEMORY_DEVICE_COHERENT`.
+  This is the runtime migration path.
 
-### Phase 8: Impact and risk
-- **8.1** Affects users of SM8750, Glymur, Kaanapali and Eliza only.
-- **8.2** Any compositor that uses `GAMMA_LUT` (night light, ICC
-  calibration) runs into it.
-- **8.3** Failure mode: no gamma or night light, since the property is
-  missing. No crash or corruption. Severity is LOW–MEDIUM: a functional
-  gap on real hardware.
-- **8.4** Benefit is moderate: a hardware feature that works on every
-  other DPU since v7.0 starts working here. Risk is very low: 2 lines of
-  static data, effective only on 4 SoCs, and only when userspace sets
-  gamma.
+**Step 2.3.** Record: Hardware workaround plus a logic fix.
+`mm/migrate_device.c` skips a zone-device page unless the migrate flag
+matches its pgmap type (`MIGRATE_VMA_SELECT_DEVICE_PRIVATE` around the
+private-page check, `MIGRATE_VMA_SELECT_DEVICE_COHERENT` around the
+coherent-page check). Registering GFX12.1 as private while still
+selecting coherent pages would collect nothing. For every other ASIC,
+`pgmap.type` is still set from `connected_to_cpu`, so the flag change
+does not change their behavior.
 
-### Phase 9: Synthesis
-- **For:**
-  - It is a real hardware-description omission, user-reported.
-  - Two maintainers, the author and the reviewer, called it a fix.
-  - It is tiny, applies cleanly, and needs nothing else.
-  - The GC infrastructure is fully present in 7.3.
-  - It is the same kind of change as a DT hardware-description fix.
-- **Against:**
-  - The effect is enabling gamma rather than fixing a crash.
-  - Exposing `GAMMA_LUT` makes compositors allocate DSPPs. That is the
-    same behaviour other DPUs have had since v7.0.
-- **Stable rules:**
-  1. Correct and tested: PASS (in mainline since v7.4-rc1, values match
-     the sdm845 GC block, reviewed by the maintainer).
-  2. Real bug: PASS (reported).
-  3. Important: borderline. It is a functional gap, not a crash.
-  4. Small: PASS (+2 lines).
-  5. No new APIs: PASS (it uses the existing `GAMMA_LUT` property).
-  6. Applies: PASS.
-- **Exception category:** hardware description fix for existing
-  hardware.
+**Step 2.4.** Record: The fix is small and matches the types it
+registers. `adev->kfd.pgmap` is `struct dev_pagemap` (`struct
+amdgpu_kfd_dev` in `amdgpu_amdkfd.h`), and `type` is `enum memory_type`.
+Regression surface is GFX12.1 with `connected_to_cpu` set: CPU access to
+that VRAM goes through HMM migration instead of a coherent mapping of
+the HBM aperture. That is the intended workaround. If
+`devm_request_free_mem_region()` fails, zone init returns an error and
+SVM stays off (`pgmap.type` remains 0). The caller in `amdgpu_device.c`
+already ignores that return.
 
-### Verification
-- [Phase 1] Read the commit message and tags. Reported-by is Connor
-  Abbott; Reviewed-by and Suggested-by are Dmitry Baryshkov.
-- [Phase 2] Read the diff: +2 lines adding `.gc` to `sm8750_dspp_sblk`,
-  identical to `sdm845_dspp_sblk`.
-- [Phase 2] Read the code paths: `dpu_crtc.c:1918` gates `GAMMA_LUT` on
-  `gc.base`, and `dpu_hw_dspp.c:147` gates `setup_gc`.
-- [Phase 3] `git log -S sm8750_dspp_sblk` shows the struct and its users
-  came from c2577fc1740d3, e2aeb8deddae7, 83fe2cd56b1dd and
-  0eb707bbc7fc0.
-- [Phase 3] `git show 39a750ff5fc9c` confirms the GC driver added `.gc`
-  to msm8998/sdm845 only. That commit is in v7.0 and in this tree.
-- [Phase 3] `git describe --contains` and `merge-base`: the candidate is
-  in v7.4-rc1. There are no later GC or DSPP fixes through v7.4-rc4.
-- [Phase 4] `b4 dig` failed to resolve. `lei q` on the msgid found the
-  3-message thread (patch, Reviewed-by, applied); no NAKs, no stable
-  comments.
-- [Phase 4] The search for Connor's report returned 0 hits. UNVERIFIED:
-  the original report's details.
-- [Phase 5] `dpu_hw_ctl.c:403` handles `DPU_DSPP_GC` flushes, so the
-  infrastructure is present in 7.3.6.
-- [Phase 6] `git describe` gives v7.3.6. `dpu_kms.c` matches all four
-  SoCs. `git apply --check` applies cleanly.
-- UNVERIFIED: hardware documentation for the GC offset on DPU 12.x/13.x.
-  I relied on the Qualcomm author and the maintainer.
+## Phase 3: Git history
+
+**Step 3.1.** Record: `git blame` attributes both sites to
+`c83dee9b639469` ("drm/amdkfd: add SPM support for SVM", Alex Sierra,
+2022-07-17). That commit registers xGMI-to-CPU VRAM as
+`MEMORY_DEVICE_COHERENT` and selects the coherent migrate flag. It is an
+ancestor of HEAD. GFX12.1 support arrived later, in `ad5f1ee0a9b03`
+("drm/amdgpu: Add initial support for gfx v12_1", 2025-12-08), also an
+ancestor. GFX12.1 inherited the 2022 heuristic.
+
+**Step 3.2.** Record: No Fixes: tag. The introducing commit is
+`c83dee9b639469`, and it is in this tree. The bug becomes reachable once
+GFX12.1 sets `connected_to_cpu`, which `gmc_v12_0_early_init` does via
+`smuio.funcs->is_host_gpu_xgmi_supported`. SMUIO 15.0.8, used with this
+generation, implements that callback.
+
+**Step 3.3.** Record: Recent `kfd_migrate.c` history is unrelated SVM,
+GART, and TTM work. Nothing in this tree already special-cases GFX12.1
+in these two functions. The only `MEMORY_DEVICE_COHERENT` /
+`MIGRATE_VMA_SELECT_DEVICE_COHERENT` sites under amdgpu/amdkfd are these
+two.
+
+**Step 3.4.** Record: Harish Kasiviswanathan has a run of GFX12.1 fixes
+already in this tree (MTYPE, XNACK limits, DMA mask, SDMA debugfs).
+Felix Kuehling reviewed the patch. Alex Deucher sent it.
+
+**Step 3.5.** Record: No prerequisite commit. `amdgpu_ip_version()`,
+`IP_VERSION(12, 1, 0)`, `adev->kfd.pgmap.type`, and both memory-type
+enums already exist here. The patch stands alone.
+
+## Phase 4: Mailing list
+
+**Step 4.1.** Record: The commit is not in this checkout, so `b4 dig -c
+<sha>` had no hash to resolve. Lore search found the submission:
+https://lore.kernel.org/amd-
+gfx/20260821160541.752029-3-alexander.deucher@amd.com/ (21 Aug 2026),
+subject `[PATCH 3/7] drm/amdkfd: Don't use DEVICE_COHERENT on GFX12.1`.
+The mailed diff is the v2 text, including both hunks. The thread
+contains the seven patches and no review replies, NAKs, or stable
+nomination. It was pulled for 7.4 in https://lore.kernel.org/amd-
+gfx/20260910213040.826425-1-alexander.deucher@amd.com/ (10 Sep 2026),
+listed under Harish Kasiviswanathan.
+
+**Step 4.2.** Record: To: amd-gfx. Cc: Harish Kasiviswanathan, Felix
+Kuehling, Alex Deucher. Felix's Reviewed-by is on the patch.
+
+**Step 4.3.** Record: No Reported-by, bugzilla, or syzbot link. The
+failure mode is the author's hardware statement, corroborated by the
+code path below. No separate user report was found.
+
+**Step 4.4.** Record: Numbered 3/7, but the siblings are independent
+GFX12.1 partition / XCC / XGMI fixes (`GFX_IMU_PARTITION_SWITCH`,
+compute-partition validation, shadow register, skip xgmi ops,
+`master_xcc_ids[]`). They do not touch `kfd_migrate.c` and are not
+required for this diff.
+
+**Step 4.5.** Record: No stable-list discussion found. Lore's stable
+archive query returned 404.
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1.** Record: `kgd2kfd_init_zone_device`,
+`svm_migrate_vma_to_ram`.
+
+**Step 5.2.** Record:
+- `kgd2kfd_init_zone_device` is called from `amdgpu_device_init`
+  (`amdgpu_device.c`) during probe, and from `amdgpu_reset.c` after
+  reset. Then `kfd_update_svm_support_properties` publishes
+  `HSA_CAP_SVMAPI_SUPPORTED` only if `kfd.pgmap.type != 0`.
+- `svm_migrate_vma_to_ram` is called only from
+  `svm_migrate_vram_to_ram`. Callers of that are the CPU-fault callback
+  `svm_migrate_to_ram` (`svm_migrate_pgmap_ops.migrate_to_ram`), GPU-
+  fault handling in `kfd_svm.c`, and `svm_migrate_vram_to_vram`.
+
+**Step 5.3.** Record: Init calls `devm_memremap_pages` on either the
+real aperture (coherent) or a `DEVICE_PRIVATE` hole. Migration calls
+`migrate_vma_setup`, which filters by the select flag, then
+`svm_migrate_copy_to_ram`.
+
+**Step 5.4.** Record: Reachable from KFD SVM users (ROCm page faults,
+prefetch, GPU-to-GPU migration) and from CPU faults on those VMAs.
+`MEMORY_DEVICE_COHERENT` pages sit at the real HBM physical addresses
+(`aper_base`/`aper_size`, which `gmc_v12_0_mc_init` sets from the
+framebuffer offset when `connected_to_cpu` is set). A remote NIC that
+DMAs to that aperture does not get coherent data on GFX12.1.
+`MEMORY_DEVICE_PRIVATE` pages are not CPU-addressable; access migrates
+them to system RAM first. GUP already refuses to long-term pin coherent
+device folios and migrates them (`mm/gup.c`,
+`migrate_device_coherent_folio`).
+
+**Step 5.5.** Record: No second copy of this check in the AMD driver.
+`include/linux/memremap.h` documents `MEMORY_DEVICE_COHERENT` as cache-
+coherent from both CPU and device. Using it on hardware that is not
+coherent for remote NICs is the bug.
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: `git describe HEAD` is `v7.3.6`; `make
+kernelversion` is `7.3.6`. Both buggy sites are present and match the
+pre-patch code (`kfd_migrate.c` lines 732–735 and 1066–1069). GFX12.1
+support is in this tree. The fix itself is not (`git log --grep` on this
+file finds only the 2022 introduction).
+
+**Step 6.2.** Record: Clean apply. The surrounding lines,
+`adev->kfd.pgmap`, `amdgpu_ip_version()`, and `IP_VERSION(12, 1, 0)` all
+match what the patch edits. No backport edit is required.
+
+**Step 6.3.** Record: No other fix for this condition is in the file.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: `drivers/gpu/drm/amd/amdkfd`, AMD KFD SVM/HMM
+migration. Criticality: IMPORTANT for users of that GPU and ROCm SVM,
+peripheral for everyone else.
+
+**Step 7.2.** Record: The file and the GFX12.1 driver are actively
+changing in this tree. The bad heuristic is old (2022); the hardware it
+mis-handles has been supported here since December 2025.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: Driver-specific and config-specific. Affected
+machines are GFX12.1 GPUs with host xGMI (`connected_to_cpu`) using KFD
+SVM, particularly when a NIC on a remote GPU DMAs to that VRAM. Other
+GPUs keep the previous type and migrate flag.
+
+**Step 8.2.** Record: Trigger is using VRAM that was registered
+coherent, then accessing it from a NIC on a remote GPU. KFD device
+access is required. It is not a timing race.
+
+**Step 8.3.** Record: Incoherent NIC reads/writes of VRAM: wrong data on
+the wire. Severity HIGH (data corruption on that path). Leaving the
+migrate flag tied to `connected_to_cpu` after the type change would also
+make VRAM-to-RAM migration collect zero pages, so CPU faults and SVM
+migration would not move the data.
+
+**Step 8.4.** Record: Benefit is high for GFX12.1 xGMI systems this tree
+already drives. Risk is low: five lines, one file, IP-gated, reviewed by
+the KFD maintainer. The behavior change on that ASIC (migration instead
+of a coherent HBM mapping) is the workaround.
+
+## Phase 9: Synthesis
+
+**Step 9.1.** For: real coherence bug on hardware this tree supports;
+data corruption for remote-NIC access; migration flag kept consistent
+with the registered type; tiny diff; clean apply; maintainer review; no
+dependency on the rest of the 7-patch posting. Against: no public bug
+report beyond the commit text; the population is one ASIC with xGMI-to-
+CPU; GFX12.1 SVM init can fail the private-memory reservation the same
+way discrete GPUs already can, which disables SVM rather than crashing.
+Unresolved: no stable-list thread, and no separate test report beyond
+Felix's Reviewed-by.
+
+**Step 9.2.**
+1. Obviously correct and tested? PASS. The type check and the migrate
+   flag describe the same condition; Felix Kuehling reviewed it; it
+   shipped toward 7.4.
+2. Fixes a real bug that affects users? PASS. GFX12.1 with
+   `connected_to_cpu` is mis-labeled coherent, and this tree exposes
+   that path.
+3. Important? PASS. Incoherent NIC access to VRAM is data corruption,
+   and the flag mismatch would break migration.
+4. Small and contained? PASS. One file, about five lines, two functions.
+5. No new features or APIs? PASS. It selects an existing zone-device
+   type.
+6. Applies to this tree? PASS. Pre-image matches v7.3.6.
+
+**Step 9.3.** Record: Hardware workaround for GFX12.1. It also corrects
+the migrate-flag logic so it follows the type that was registered.
+
+**Step 9.4.** Backport it. v7.3.6 has the GFX12.1 driver and the wrong
+`connected_to_cpu` → `DEVICE_COHERENT` path. The patch stops advertising
+coherent VRAM on hardware whose remote NICs cannot use it that way, and
+it keeps page migration selecting the type that was actually registered.
+
+Verification:
+- [Phase 1] Parsed subject and tags from the supplied message: Harish
+  author, Felix Reviewed-by, Alex Deucher SOB, v2 squash note; no
+  Fixes/Reported-by/Cc stable.
+- [Phase 2] Diff is two hunks in `kfd_migrate.c`: IP check in
+  `kgd2kfd_init_zone_device`, `pgmap.type` check in
+  `svm_migrate_vma_to_ram`.
+- [Phase 2] `mm/migrate_device.c` skips private pages unless
+  `MIGRATE_VMA_SELECT_DEVICE_PRIVATE`, and coherent pages unless
+  `MIGRATE_VMA_SELECT_DEVICE_COHERENT`.
+- [Phase 2] `struct amdgpu_kfd_dev` contains `struct dev_pagemap pgmap`;
+  `MEMORY_DEVICE_COHERENT` is in `include/linux/memremap.h`.
+- [Phase 3] `git blame`: both sites from `c83dee9b639469` (2022-07-17).
+  `git merge-base --is-ancestor` of that commit and of `ad5f1ee0a9b03`
+  against HEAD both succeeded.
+- [Phase 3] `git log --oneline -30 --
+  drivers/gpu/drm/amd/amdkfd/kfd_migrate.c`: this subject is not
+  present. `git log --grep=DEVICE_COHERENT --` that file shows only the
+  2022 commit.
+- [Phase 3] `git log --author=Harish` shows prior GFX12.1 fixes in this
+  tree.
+- [Phase 4] Lore: patch 3/7 at https://lore.kernel.org/amd-
+  gfx/20260821160541.752029-3-alexander.deucher@amd.com/ ; thread is
+  seven independent patches, no replies. Listed in the 7.4 pull
+  https://lore.kernel.org/amd-
+  gfx/20260910213040.826425-1-alexander.deucher@amd.com/.
+- [Phase 4] `b4 dig -c` not run against this commit: it is not in the
+  checkout and no SHA was available. Stable-list query returned 404.
+- [Phase 5] Callers: `amdgpu_device.c:4178`, `amdgpu_reset.c`,
+  `svm_migrate_vram_to_ram`, `kfd_svm.c` GPU-fault path,
+  `svm_migrate_to_ram`.
+- [Phase 5] `gmc_v12_0_early_init` sets `connected_to_cpu` from
+  `is_host_gpu_xgmi_supported`; `smuio_v15_0_8` provides that and is
+  selected for SMUIO 15.0.8.
+- [Phase 6] `git describe HEAD` = v7.3.6; `make kernelversion` = 7.3.6.
+  Current lines 732–735 and 1066–1069 match the pre-patch text.
+- [Phase 8] Failure mode taken from the commit text plus the coherent-
+  vs-private pgmap placement in `kgd2kfd_init_zone_device` and the GUP
+  coherent-folio migration in `mm/gup.c`. No separate user report was
+  found.
+- UNVERIFIED: No independent test log or bugzilla beyond the maintainer
+  Reviewed-by.
 
 **YES**
 
- drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/gpu/drm/amd/amdkfd/kfd_migrate.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.c
-index 9a993cdfab856..107150a8553fe 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.c
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.c
-@@ -428,6 +428,8 @@ static const struct dpu_dspp_sub_blks sdm845_dspp_sblk = {
- static const struct dpu_dspp_sub_blks sm8750_dspp_sblk = {
- 	.pcc = {.name = "pcc", .base = 0x1700,
- 		.len = 0x90, .version = 0x60000},
-+	.gc = {.name = "gc", .base = 0x17c0,
-+		.len = 0x40, .version = 0x10008},
- };
- 
- /*************************************************************
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c b/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
+index 44c5ab87bc243..090ca315fd137 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
+@@ -749,7 +749,7 @@ svm_migrate_vma_to_ram(struct kfd_node *node, struct svm_range *prange,
+ 	migrate.start = start;
+ 	migrate.end = end;
+ 	migrate.pgmap_owner = SVM_ADEV_PGMAP_OWNER(adev);
+-	if (adev->gmc.xgmi.connected_to_cpu)
++	if (adev->kfd.pgmap.type == MEMORY_DEVICE_COHERENT)
+ 		migrate.flags = MIGRATE_VMA_SELECT_DEVICE_COHERENT;
+ 	else
+ 		migrate.flags = MIGRATE_VMA_SELECT_DEVICE_PRIVATE;
+@@ -1084,7 +1084,8 @@ int kgd2kfd_init_zone_device(struct amdgpu_device *adev)
+ 	 * should remove reserved size
+ 	 */
+ 	size = ALIGN(adev->gmc.real_vram_size, 2ULL << 20);
+-	if (adev->gmc.xgmi.connected_to_cpu) {
++	if (adev->gmc.xgmi.connected_to_cpu &&
++	    amdgpu_ip_version(adev, GC_HWIP, 0) != IP_VERSION(12, 1, 0)) {
+ 		pgmap->range.start = adev->gmc.aper_base;
+ 		pgmap->range.end = adev->gmc.aper_base + adev->gmc.aper_size - 1;
+ 		pgmap->type = MEMORY_DEVICE_COHERENT;
 -- 
 2.53.0
 
