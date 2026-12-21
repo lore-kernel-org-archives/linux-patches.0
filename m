@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870012;
-	b=JQ3V2f9Cg7qyoVdN0g3uCuwKlbKhjyu0fEk9BwIeEwNvByNc0AQJ3C17ZdiAWtEADqXB
-	 VqLeqAmyrqvvaCUN+0FN+/WoMiR3l9bgEHnR58mCkDD0sf04sQsoZHv0o8fNT/RZmDQeW
-	 JuQe2tYPUW5Pwdlj/TflPyqQyYOq1ML2MjsnQQ/AYVJGIVxD2KjZwoRmhLW23T1KT1eJG
-	 kyEbwltaJYFzMuXSTgMWlqXYEnV93AILeE7YoHq8ncWWATCqModCI+Z2NIp1sao8y7Kw/
-	 yXnE0V/dcQXW+OBE9YySi7rpWk1aVtlnv73vOoy56SRu8rHex1k2D71g9ynPuxqp8Hg==
+	t=1797870015;
+	b=bRjwloRQ2hQ0bPKs0gbAJztNRSw6lqkSBhod3a9hQRll0J6kSIVetMHfUnS/FyisBbyS
+	 fU54MiYWEcayQWeLM8O2Bzb2JXS6fS7gHPFyiKR9gaKc69QCLQM7NeQfzvywXI+eYDu5I
+	 vqMw+p9VTTt9dtvJb26Qz0qQsPTNmIbqmJnBe+4vS0pjewpXXuoBuNAYerR/tG17+2b3I
+	 P5kWgq0ro/8ip02Rwo/KIy9DbOCqPfMYwV8q6RlZ3FlWXoh4vGBh7D28ry8ZItmKZgyVV
+	 wwvoh3RhfL7hH/bJF9t90DC2CSagulx5+Y/hQ6F5cuev/Stlm+A3shI5yk8OCKvPctA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870012;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870015;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LImAJBCRzqjwe3LRK7rtL703wH+sgTVosZVAOsDF5hU=;
-	b=wSCfa9r5v97luhuppyTI+K6qLQhGdeJD1wcxOfaxK52hBJ3+FOfXLEunM/GtgTDTj28G
-	 udlH7kPBeitdJqxTyfubFCZ3huj1NJy/z3a+W0uHEroOzHNRJREHW6mfdf9c3IQ/Egx/c
-	 CcbqHWNB1NDqaQRr+iavuPFY/Co/vObs/kmveqYGDeBCHz0HWbl75nfI7C1uH29560HbB
-	 cRXA6KHaIl7wednab1BaIZdktFjDidZCj9oWkicqvdInLxmD7NwCuXm0M9yTF35a9q7lo
-	 Os6mGflVSmBsiLEJNgqigQjIxutMYoo/5qZ/t6c1Mga1ylmCgSjoBvUgehylYOSokxw==
+	bh=T0MkWMjcgmUzJDsyk3Wb5md4RbZI/zbQkjWDWuSL2sk=;
+	b=QwUT+KS0EU2HYCcEXmcaSGRRJSh/+PgXItXg6VE8z1AYsNliFd9ugMCtdCPekYPYRVij
+	 lXyh6leJb2fTKXDBTX/aTbto+fvlIpO4Kb0oBDtLiZZ9ouPX81FiBAFGlKl8wVmeBXB15
+	 8ATAxfF77vJ6Ial0neeApoLJ5U3C075ezldLya8MEP9xSVgPb2z8vX95ORTYx4vJJDhJs
+	 9zrEIgrnkuIx1KUR007hEvzQ+PcgQOyyUyKWegiy4ZpyjMkfayL1mPT9AybEnQiAfU3D/
+	 Bwc45PWQT+tSBSxSlDVZunYFYfNB5BnolVyKQz9ZO/M0zpVOtt4caOuTx5iPcTIMOAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YUzD2nmy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y5Z1yCLz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B51F606A31A;
-	Mon, 21 Dec 2026 16:20:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F37D7606A31A;
+	Mon, 21 Dec 2026 16:20:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YUzD2nmy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE4DC1F000D9;
-	Mon, 21 Dec 2026 16:20:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y5Z1yCLz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61E641F000D9;
+	Mon, 21 Dec 2026 16:20:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870012;
-	bh=LImAJBCRzqjwe3LRK7rtL703wH+sgTVosZVAOsDF5hU=;
+	s=korg; t=1797870014;
+	bh=T0MkWMjcgmUzJDsyk3Wb5md4RbZI/zbQkjWDWuSL2sk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YUzD2nmyWnXOqbzF0o5hn3G5OIrT9PZkAkv3ZHZYvb3sMd0C7kjA46ERrPBE1GNdM
-	 Nd8nV8lkYPLyTySubGNX1wSb6tqmJLJKHk3W4Hf01va0EgRDKCLn4DF0z6nmmnG/ik
-	 hqiHfjcYPZxpR1F2OdXOtIYYtudBlODkXID4VR3s=
+	b=Y5Z1yCLzwIPVqZlhVZ5j8dgt/Lv5DqhTsusPKtJMFzjEAFiadtiRs5pJXSVzjHBof
+	 oM+8r+L3qH3eLRek/lkEIchkgoTIj5duU9zNXnkgrtxXVHZEe76em5Or5nNHFGrgPh
+	 B/WMrjHhhI8ZNysN4GOXBAcYNLy+A4auuBhx4jGA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyuwon Cho <kyuwon.cho@skku.edu>,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
+	Christian Brauner <brauner@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Tejun Heo <tj@kernel.org>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 264/336] tracing: Fix double free of event probe data on registration failure
-Date: Mon, 21 Dec 2026 16:53:25 +0100
-Message-ID: <20261221155109.511763575@linuxfoundation.org>
+Subject: [PATCH 6.18 265/336] kernfs: fix a race on the count of mmapped files
+Date: Mon, 21 Dec 2026 16:53:26 +0100
+Message-ID: <20261221155109.536521455@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -69,57 +71,111 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
+From: Andrew Morton <akpm@linux-foundation.org>
 
-[ Upstream commit db29e94eb11396e6981f442777241dc66f65bfe2 ]
+[ Upstream commit 98ef9df1c031b231e7ac141de8385af59f448d59 ]
 
-event_enable_func() hands a newly allocated event_probe_data to
-register_ftrace_function_probe(), and event_enable_init() takes a
-reference on it for each function it maps. If the update of the probe's
-filter hash then fails, register_ftrace_function_probe() calls the free
-callback for those functions. Dropping the last reference in
-free_probe_data() removes the soft mode, puts the event reference and
-frees the data, and the error path of event_enable_func() then does all
-three a second time.
+kernfs can leave a file mapped after the file has been removed.  A
+process which has mmapped a sysfs binary attribute keeps access to the
+memory behind it after the driver has removed the attribute, where it
+should get SIGBUS.  The same race can also fire the WARN_ON_ONCE() at
+the end of kernfs_drain_open_files().
 
-Let event_enable_func() hold its own reference on the data while the
-probe is registered and drop it once the registration succeeds. A failed
-registration can then no longer release the data, and the error path
-releases it once.
+It is unlikely to be hit: two processes have to mmap or close the same
+file at the same moment, and the window is a few instructions wide.  I
+know of no report from the field.  KCSAN reports the race.  With a delay
+added in the window, the mapping stayed readable after removal in 20
+attempts out of 20, and the other ordering fired the WARN_ON_ONCE().
+With this patch the same tests get SIGBUS and no warning.
 
-Link: https://patch.msgid.link/179703903735.1977124.4627732198425535429@skku.edu
-Fixes: 8d70725e452c ("ftrace: If the hash for a probe fails to update then free what was initialized")
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
-Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+The cause: kernfs_open_node->nr_mmapped counts the mmapped open files of
+a node, and kernfs_should_drain_open_files() uses it to decide whether a
+node which is being removed has anything to unmap.  kernfs_fop_mmap()
+increments it holding only that file's of->mutex, while close and drain
+decrement it under the hashed open file mutex.  These are plain
+increments and decrements under different locks, so an update can be
+lost.  A lost increment leaves the count at zero with a file still
+mapped, and removal skips the unmap.  A lost decrement leaves it above
+zero forever, and the drain finds nothing to do and warns.
+
+Make the count atomic.  Taking the open file mutex in kernfs_fop_mmap()
+would also do, but that nests it inside of->mutex and mmap_lock, which
+nothing does today.
+
+Fixes: bdb2fd7fc56e ("kernfs: Skip kernfs_drain_open_files() more aggressively")
+Cc: Christian Brauner <brauner@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Tejun Heo <tj@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Link: https://patch.msgid.link/5b475a8cf2754be4ac84cff41030c097.1@linux-foundation.org
+Acked-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Acked-by: Tejun Heo <tj@kernel.org>
+Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
+Reviewed-by: Shakeel Butt <shakeel.butt@linux.dev>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/trace_events.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ fs/kernfs/file.c | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
-index 3b85273dc40c1..a342e24f35d73 100644
---- a/kernel/trace/trace_events.c
-+++ b/kernel/trace/trace_events.c
-@@ -4233,6 +4233,7 @@ event_enable_func(struct trace_array *tr, struct ftrace_hash *hash,
- 	data->enable = enable;
- 	data->count = count;
- 	data->file = file;
-+	data->ref = 1;
+diff --git a/fs/kernfs/file.c b/fs/kernfs/file.c
+index 5007c5626b455..88341ee6184e5 100644
+--- a/fs/kernfs/file.c
++++ b/fs/kernfs/file.c
+@@ -23,7 +23,8 @@ struct kernfs_open_node {
+ 	atomic_t		event;
+ 	wait_queue_head_t	poll;
+ 	struct list_head	files; /* goes through kernfs_open_file.list */
+-	unsigned int		nr_mmapped;
++	/* incremented by mmap, which does not hold the open file mutex */
++	atomic_t		nr_mmapped;
+ 	unsigned int		nr_to_release;
+ };
  
- 	ret = register_ftrace_function_probe(glob, tr, ops, data);
- 	/*
-@@ -4242,8 +4243,10 @@ event_enable_func(struct trace_array *tr, struct ftrace_hash *hash,
- 	 */
+@@ -509,7 +510,7 @@ static int kernfs_fop_mmap(struct file *file, struct vm_area_struct *vma)
+ 	rc = 0;
+ 	if (!of->mmapped) {
+ 		of->mmapped = true;
+-		of_on(of)->nr_mmapped++;
++		atomic_inc(&of_on(of)->nr_mmapped);
+ 		of->vm_ops = vma->vm_ops;
+ 	}
+ 	vma->vm_ops = &kernfs_vm_ops;
+@@ -601,7 +602,7 @@ static void kernfs_unlink_open_file(struct kernfs_node *kn,
+ 				on->nr_to_release--;
+ 		}
+ 		if (of->mmapped)
+-			on->nr_mmapped--;
++			atomic_dec(&on->nr_mmapped);
+ 		list_del(&of->list);
+ 	}
  
- 	/* Just return zero, not the number of enabled functions */
--	if (ret > 0)
-+	if (ret > 0) {
-+		data->ref--;
- 		return 0;
-+	}
+@@ -808,7 +809,7 @@ bool kernfs_should_drain_open_files(struct kernfs_node *kn)
  
- 	kfree(data);
+ 	rcu_read_lock();
+ 	on = rcu_dereference(kn->attr.open);
+-	ret = on && (on->nr_mmapped || on->nr_to_release);
++	ret = on && (atomic_read(&on->nr_mmapped) || on->nr_to_release);
+ 	rcu_read_unlock();
+ 
+ 	return ret;
+@@ -833,14 +834,14 @@ void kernfs_drain_open_files(struct kernfs_node *kn)
+ 		if (of->mmapped) {
+ 			unmap_mapping_range(inode->i_mapping, 0, 0, 1);
+ 			of->mmapped = false;
+-			on->nr_mmapped--;
++			atomic_dec(&on->nr_mmapped);
+ 		}
+ 
+ 		if (kn->flags & KERNFS_HAS_RELEASE)
+ 			kernfs_release_file(kn, of);
+ 	}
+ 
+-	WARN_ON_ONCE(on->nr_mmapped || on->nr_to_release);
++	WARN_ON_ONCE(atomic_read(&on->nr_mmapped) || on->nr_to_release);
+ 	mutex_unlock(mutex);
+ }
  
 -- 
 2.53.0
