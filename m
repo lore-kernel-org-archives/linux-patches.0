@@ -1,59 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873299;
-	b=FauOY1sov81nhNHVB8kW5ViwX9tFGdzFlFVRoxlQmCpPo2/29cRrHqZaUdhaf/L5WQkQ
-	 defGrpaZonQ5usvIwSmth9BR2OkadXLVpxCDU5eH2oFWtvHCuSnVyX0ZLPMzDYAt7NRGR
-	 FC868sT+LlP5I0GdafZ9Jo0EuYBNERPtzsHhE/pnolovmwoq36UgnSDuiy1t8pMLm7xM+
-	 XPnYbFYQJWu5CnA1gAi5/kNDidK+rJoDabWGWVM6NutS3ShUDiLRCKR77G372BsUK3hkY
-	 QMqEPstIY0VY3IQpXzsxCXEQIzjzljR9wsU0HCinkFm4pmATFlWKc5PWqOH1OoheRfg==
+	t=1797873301;
+	b=WVgdIJnK4DZ6pvIz1227/rO9qmLk1L+YwD7omQx2Wok9zqyuT531ldxPZHvHbseizhWe
+	 0Loqw2JXfZ4W0I3j0Yvy1GZ98c5d+cnkzXAhBRg4FNi+Iab66+831eVDs0Ac7HC47VrZx
+	 6CnsnF+6Xk8Jc41EGQXLiZxcc7TI8JKOxkqZTeYcq8sa14m/zRZ1sik2iEA84VvPzT5Ao
+	 pHvl97ul+LKR5Iv0FTrkfZGR02NPyYYeYFcC7xGbVs+LIHyzU/Q4HkiTXPevS0OVobJ2S
+	 oX6dh+RDVmAckhAJCgF2S7zsvQMqiszHNNSqcxBX4rH+tEoAmNOUYdaVq5w9fES3sLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873299;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873301;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
 	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=J+rvpLhpKYuMQydSKk9RD9xdfleOTY+olUIuDQHqt6U=;
-	b=Zuh8aTmzTfp8YBEFWzsM5d2BoSkfv7YJmQckiGw30e25LpL60/OqRjPNl5NO0zLPTIt3
-	 4ixm8urAKQ2HkKI/AyVAJCLg8FKfMcSB2PDJJ+AXEaejoxt5Cv5yAXhquowu8CJq9m/kG
-	 5ERaHRttMwjLyhw82uDs+ElshalMOTETH+DjBmOwAWmPIJBEehz458/kfSy61tfRu4/Qg
-	 wGaoM0VZ/fFh9GZeRrAZo1/3E7p/PAAISm+/4R99YBRcoAg9tc7tBltR29Cf4gTmeiWmG
-	 kq1g03ONemyMKptVhxMe9SsyYAXQl8VQ+mECgnhNW3lA97NN2zpgWBpniCaIexYxGlQ==
+	bh=rHUiU80OS9hIAgNs9C+B3z8lqIbo3rwUk/7YlVRDHzU=;
+	b=k8osVuzuIW0Mo8u+4UIhso01o82yhD0b/UCJYxc/IY0i+eWphf2r2nC1orawTjAknMNF
+	 oSVULzxU0rkGhaWUUa8VtUZNTMQLuP6XHV7q+YnnCYzqmffpUzIVmpoa06QBseugT/hoZ
+	 SIRE3pfp1FdQYJO28ZT+DJ/rqlWJNz1wZQB92mf+3RBI5YC4tinraoujIQWOVghQuntwa
+	 sfHMleJsoiazDS+pwh+TWhhWsDZL9dZe6PuvNI5fhAXdj29lpuO4ZROYLZol7WSBN/rgc
+	 Vs0r17mC2VSFRbqgRZoTk85Jw5Jm9mha5kM+MLrdVKA0uhP62ddlpQHIimK/8e218HQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXh0vA1V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZKeOcB+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C52A60A3807;
-	Mon, 21 Dec 2026 17:14:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2311A60A5BC2;
+	Mon, 21 Dec 2026 17:15:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXh0vA1V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA48C1F000D9;
-	Mon, 21 Dec 2026 17:14:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZKeOcB+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B52A1F000DD;
+	Mon, 21 Dec 2026 17:14:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873298;
-	bh=J+rvpLhpKYuMQydSKk9RD9xdfleOTY+olUIuDQHqt6U=;
+	s=k20260515; t=1797873301;
+	bh=rHUiU80OS9hIAgNs9C+B3z8lqIbo3rwUk/7YlVRDHzU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cXh0vA1V+J9fqFB6ePLUbU+ahNbeLRcNR1D13GPfKkFy7ya5EVkns3N4HE3lwypC+
-	 RVeMrwC/zHkhmmw37sgLl3IMsZsMm1buA5T7YBw6zo/TnpURnI2CLc39yD0NZjP1UX
-	 HfKuKXc1fgtm8WzNtUy+4de0nhjjgE/NXu/pZ1rMQAhVD0edgae9abwSvBl6/EfjLt
-	 bYrtO1JFxjgshzUlaDq48LmGwU2OcwBZqNdDFY8x3VvJyww2aq8teaAH+FUi9KmvvS
-	 1Jn2y/+fDiBKlJjpCaF45a5TywE1MM/QtIYLcViPtcN090UU/6l/9rWNa1k2+iIBn+
-	 rgRZcglDQpKug==
+	b=bZKeOcB+AGQV8u0F9bKN/P9naClknpSLZq5uxw5xPMm8jTbg5TrWrMrSvrjTzw8OL
+	 /Cme7DtTE7muQibnn9wUcHLanyJ7vc9NGSCDmA0uho7b31UoW1kY54+EWaQeX7YcKB
+	 7FtBSsK/6mu6+FnfmIGmNEL+7SpoapfXIzFq+fKyD0CFLjD+P/vj8wolLOEEJgUmul
+	 63dKptj9eLz2zl8TtPxh4EljB5TdIhm2Yj39YDWk5bnuupoCMseOoWapTz5ezmeZMF
+	 udQDvUYJEn/4yqsFIgjwgsOPQ4jDjmRG9OygNTi0mZZRnuHUvCfSYnSIJC/UBmK3zr
+	 trN6oQaPnopXw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+Cc: Richard Cheng <icheng@nvidia.com>,
+	Chen Yu <yu.c.chen@intel.com>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>,
+	Reinette Chatre <reinette.chatre@intel.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	hdegoede@redhat.com,
-	markgross@kernel.org,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] platform/x86: x86-android-tablets: Use acpi_bus_get_primary_device()
-Date: Mon, 21 Dec 2026 11:49:30 -0500
-Message-ID: <20261221171316.1184659-55-sashal@kernel.org>
+	fenghua.yu@intel.com,
+	shuah@kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.12] selftests/resctrl: Skip L3_CAT when no exclusive cache portion exists
+Date: Mon, 21 Dec 2026 11:49:31 -0500
+Message-ID: <20261221171316.1184659-56-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,338 +74,355 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+From: Richard Cheng <icheng@nvidia.com>
 
-[ Upstream commit 2058cd0f59caf475c8efad843b900a3119eb3a5c ]
+[ Upstream commit 9793a67915f2191eb00d04d23d496d278c43ca02 ]
 
-Replace acpi_get_first_physical_node() that is slated for removal
-with acpi_bus_get_primary_device() that takes a reference to the
-device it is about to return.
+L3_CAT requires an exclusive cache portion to test cache allocation.
+This means that the cache portion used by the test can't overlap with
+cache portions into which other agents may allocate.
 
-This addresses a potential use-after-free that may occur if the
-device returned by acpi_get_first_physical_node() is removed right
-after dropping its ACPI companion's physical_node_lock in that
-function.
+Some platforms legitimately report every cache portion as shareable,
+leaving no exclusive cache portion for the test and causing L3_CAT to
+fail.
 
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Skip the L3_CAT when the platform has no exclusive cache portion that
+the test can use.
+
+Link: https://lore.kernel.org/r/20260821003908.12977-1-icheng@nvidia.com
+Tested-by: Chen Yu <yu.c.chen@intel.com>
 Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-Link: https://patch.msgid.link/3912360.MHq7AAxBmi@rafael.j.wysocki
+Signed-off-by: Richard Cheng <icheng@nvidia.com>
+Reviewed-by: Reinette Chatre <reinette.chatre@intel.com>
+Signed-off-by: Shuah Khan <skhan@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `2058cd0f59ca` to the checked-out **Linux
-v7.3.6** tree. The tablet probe dereferences a physical device before it
-owns a reference to it. The patch acquires that reference under the same
-mutex that protects device removal. It applies unchanged, and the
-patched driver object builds with `CONFIG_X86_ANDROID_TABLETS=m`. I
-verified the lifetime error in source. A crash on affected hardware
-remains unverified.
+Backport `9793a67915f2` to the checked-out **v7.3.6** tree. Its Arm MPAM
+driver can legitimately report every L3 cache bit as shareable. On that
+configuration, `L3_CAT` returns a failure before it measures cache
+allocation. The patch gives the correct kselftest result, `SKIP`. It
+applies cleanly, and an independent tester reported one skip and zero
+failures. [Local MPAM implementation](/home/sasha/linux-
+cve/drivers/resctrl/mpam_resctrl.c:1226) · [Tester’s results](https://lo
+re.kernel.org/r/c9bee1ad-10f8-4e69-8d90-609cdd72580e@intel.com)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `platform/x86: x86-android-tablets`. The verb is “Use.”
-The stated intent is to switch the tablet GPIO lookup to
-`acpi_bus_get_primary_device()`. |
-| 1.2 Tags | `Signed-off-by: Rafael J. Wysocki
-<rafael.j.wysocki@intel.com>`. `Reviewed-by: Ilpo Järvinen
-<ilpo.jarvinen@linux.intel.com>`. `Reviewed-by: Hans de Goede
-<johannes.goede@oss.qualcomm.com>`. The fourth and final trailer is the
-[Link to the submission](https://patch.msgid.link/3912360.MHq7AAxBmi@raf
-ael.j.wysocki). |
-| 1.3 Body | The author identifies a potential use-after-free if the
-physical device is removed after the old helper drops
-`physical_node_lock`. The message gives no affected version, crash
-trace, reproducer, or observed user symptom. |
-| 1.4 Hidden fix | The subject reads like an API migration. The body and
-diff establish an independent bug fix: the caller needs a live physical
-device between lookup and first use. |
+- **1.1 Record:** Subsystem `selftests/resctrl`, action `Skip`. The
+  claimed intent is to skip `L3_CAT` when the platform provides no
+  exclusive cache portion for testing.
+- **1.2 Record:** The commit has six trailers, in order: `Link:` [v5 sub
+  mission](https://lore.kernel.org/r/20260821003908.12977-1-
+  icheng@nvidia.com), `Tested-by: Chen Yu <yu.c.chen@intel.com>`,
+  `Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>`, `Signed-
+  off-by: Richard Cheng <icheng@nvidia.com>`, `Reviewed-by: Reinette
+  Chatre <reinette.chatre@intel.com>`, and `Signed-off-by: Shuah Khan
+  <skhan@linuxfoundation.org>`. There are no `Fixes:`, `Reported-by:`,
+  `Acked-by:`, or stable `Cc:` trailers.
+- **1.3 Record:** The test requires cache capacity into which other
+  agents cannot allocate. The author describes a false test failure on
+  platforms that expose no such capacity. The message gives no affected
+  release, crash trace, or separate bug-report link. [Submission](https:
+  //lore.kernel.org/r/20260821003908.12977-1-icheng@nvidia.com)
+- **1.4 Record:** This is an explicit test-result bug. The word “Skip”
+  describes the correction to an observable failure.
 
-### Phase 2 — Diff and ownership
+### Phase 2 — Diff analysis
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/platform/x86/x86-android-
-tablets/core.c`, with two insertions and two deletions. Only
-`gpio_secondary_fwnode_init()` changes. |
-| 2.2 Before and after | The first edit removes the function-scope
-`phys_dev` declaration. The second makes `phys_dev` local to each loop
-iteration, initializes it with the reference-taking helper, and attaches
-`__free(put_device)`. This is the normal GPIO setup path. A missing
-physical device still returns `-ENODEV`. |
-| 2.3 Mechanism | Both helpers select the same first entry under
-`physical_node_lock`. The old helper returns its pointer without a
-reference. The caller then runs `set_secondary_fwnode()`, which
-dereferences `dev`, **before** its existing `get_device()` for teardown.
-The new helper takes a reference while it still holds the mutex. |
-| 2.4 Quality | The two references have distinct owners. The lookup
-reference lasts through the iteration, including early return. The
-existing reference passed to devres lasts until `gpio_secondary_unset()`
-clears the fwnode and calls `put_device()`. If action registration
-fails, `devm_add_action_or_reset()` invokes that cleanup immediately.
-Both paths balance. |
+- **2.1 Record:** One file,
+  `tools/testing/selftests/resctrl/cat_test.c`, with **22 insertions and
+  one deletion**. The single hunk adds `cat_feature_check()` and changes
+  the `l3_cat_test.feature_check` initializer.
+- **2.2 Record:** Previously, L3 resource presence admitted the test.
+  `cat_run_test()` then returned the mask helper’s error, which the
+  runner counted as a failure. The new callback retains the resource
+  check and tests for an exclusive mask before admitting `L3_CAT`. A
+  false callback result takes the runner’s existing skip-and-cleanup
+  path. [Original test](/home/sasha/linux-
+  cve/tools/testing/selftests/resctrl/cat_test.c:224) ·
+  [Runner](/home/sasha/linux-
+  cve/tools/testing/selftests/resctrl/resctrl_tests.c:152)
+- **2.3 Record:** The bug is a missing eligibility check.
+  `get_mask_no_shareable()` computes the longest contiguous run in
+  `full_mask & ~shareable_mask`. When that expression is zero, the
+  helper returns `-1`. The old failure therefore occurs before the
+  allocation measurement. [Mask calculation](/home/sasha/linux-
+  cve/tools/testing/selftests/resctrl/resctrlfs.c:499)
+- **2.4 Record:** The fix is narrow and correct for an all-shareable
+  mask. There is one diagnostic drawback: the helper also returns `-1`
+  for mask-file errors. The patch can therefore classify a missing or
+  malformed file as a skip and print that all bits are shareable. I
+  confirmed both cases. Eligible runs also read the masks again inside
+  `cat_run_test()`. [Mask reader](/home/sasha/linux-
+  cve/tools/testing/selftests/resctrl/resctrlfs.c:341)
 
-### Phase 3 — Git history and prerequisites
+### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `git blame` identifies `dd519eb8f66e` as introducing the
-borrowed physical-device lookup. It corrected an earlier bug where the
-driver set the fwnode on the ACPI companion. Ancestry checks place it
-after `v7.3-rc2`, in `v7.3-rc3`, and in local `HEAD`. |
-| 3.2 `Fixes` target | The candidate has no `Fixes:` trailer. I
-inspected the introducing commit from blame and checked its path history
-through `HEAD`. There were no subsequent commits to this file in that
-range. |
-| 3.3 Related changes | `144113b0a70f` added the reference held for
-teardown. `aab060ec969c` parameterized the node group, and
-`7872c625cd83` added Crystal Cove support. The teardown reference is
-acquired too late to protect the initial dereference introduced by
-`dd519eb8f66e`. |
-| 3.4 Author | `MAINTAINERS` lists Rafael J. Wysocki as ACPI maintainer.
-His nearby platform/x86 commits include conversions of the Yoga Book
-driver (`574799253d15`) and serdev helpers (`790b502a4b01`). Both
-reviewers are listed x86 platform maintainers. |
-| 3.5 Dependencies | `72530e1f72b0`, which introduced and exported
-`acpi_bus_get_primary_device()`, is an ancestor of `HEAD`. The tablet
-driver also already uses `__free(put_device)`. No prerequisite backport
-is needed. |
+- **3.1 Record:** Blame and the introducing diff identify
+  `b6dfac9486867`, “Exclude shareable bits from schemata in CAT test,”
+  as the origin of the empty-mask failure path. Ancestry checks place it
+  in **v6.9-rc1**, outside v6.8, and in local `HEAD`. `c603ff5bb830b`
+  subsequently introduced the generic feature callback used here.
+- **3.2 Record:** There is no `Fixes:` target to follow. I checked the
+  blame-identified introducing commit directly.
+- **3.3 Record:** Local file history includes `5339792bd64bd`, which
+  named `L3_CAT`, and `08d592641ed06`, which reduced L2 interference
+  during measurement. The latter is also the preceding change to this
+  file in the candidate’s history. Neither corrects empty-mask
+  classification.
+- **3.4 Record:** The path-limited author search found this candidate as
+  Richard Cheng’s only matching resctrl selftest commit on
+  `origin/master`. The local `MAINTAINERS` lists reviewer Reinette
+  Chatre for resctrl and committer Shuah Khan for kselftest. Reviewer
+  Ilpo Järvinen authored the mask helper. [Resctrl
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:22916) · [Kselftest
+  maintainer](/home/sasha/linux-cve/MAINTAINERS:14225)
+- **3.5 Record:** The resource check, mask helper, and runner skip path
+  all exist at `HEAD`. The patch introduces no dependency on another
+  commit in the submission series.
 
 ### Phase 4 — Mailing-list investigation
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
-**v1 08/17**, submitted September 21, 2026. Its revision search returned
-only v1. The two direct review replies endorsed the patch. Neither
-requested changes, raised an objection, or nominated it for stable.
-[Original thread](https://lore.kernel.org/all/3912360.MHq7AAxBmi@rafael.
-j.wysocki/) |
-| 4.2 Reviewers | `b4 dig -w` confirmed that both platform maintainers,
-`platform-driver-x86`, `linux-acpi`, and LKML were included. Ilpo
-Järvinen and Hans de Goede each sent a `Reviewed-by`. [Ilpo’s review](ht
-tps://lore.kernel.org/all/b5e7637d-e189-6ac7-6e47-
-9f4a21aab2ca@linux.intel.com/) · [Hans’s review](https://lore.kernel.org
-/all/e6d30881-c590-43db-8912-dbf03c459032@kernel.org/) |
-| 4.3 Bug report | The commit link leads to the patch submission. The
-retrieved correspondence provided no separate tablet crash report,
-sanitizer finding, reproducer, or affected-user count. |
-| 4.4 Series context | Patch 01/17 makes the ACPI bus header available
-with `CONFIG_ACPI` disabled. That commit is absent locally, but this
-driver explicitly depends on `ACPI`, and the local ACPI-enabled header
-already exposes the helper. The isolated build confirmed that 08/17
-works alone. The sibling conversions and final removal of the old API
-are unnecessary for this backport. [Series cover letter](https://lore.ke
-rnel.org/all/7995179.EvYhyI6sBW@rafael.j.wysocki/) |
-| 4.5 Stable discussion | I found no stable-specific discussion in the
-retrieved thread or indexed search results. Direct stable-archive
-searches returned HTTP 403/404, so the existence of a separate stable
-discussion remains unverified and carries no weight in the verdict. |
+- **4.1 Record:** `b4 dig` matched the committed diff to **v5** by patch
+  ID and found v1 through v5. Ilpo reviewed v2. Reinette requested
+  platform-neutral wording and a standalone submission, reviewed v5, and
+  asked Shuah to take it into kselftest’s `next` tree. I found no NAK or
+  stable nomination in the retrieved review threads. [v2 review](https:/
+  /lore.kernel.org/r/caa75960-6f21-3ae8-cb29-
+  d5b08d89e74b@linux.intel.com) · [v4 feedback](https://lore.kernel.org/
+  r/1eb20140-66e6-4e2e-b6e9-5172cfa29bbc@intel.com) · [v5
+  discussion](https://lore-
+  kernel.gnuweeb.org/lkml/20260821003908.12977-1-icheng%40nvidia.com/T/)
+- **4.2 Record:** `b4 dig -w` confirmed that recipients included Tony
+  Luck, Reinette Chatre, the x86 maintainers, Shuah Khan, Chen Yu, Ilpo
+  Järvinen, `linux-kernel`, and `linux-kselftest`. The two recorded
+  reviewers were Ilpo and Reinette. [Original
+  recipients](https://lists.openwall.net/linux-kernel/2026/08/21/27)
+- **4.3 Record:** Richard reported the failure on arm64 MPAM. Chen
+  independently confirmed observing the issue and posted `resctrl_tests
+  -t L3_CAT` output with **one skip and zero failures** after the
+  change. The total affected population is unknown. [Author’s report](ht
+  tps://lore.kernel.org/r/20260526024251.7895-1-icheng@nvidia.com) ·
+  [Independent test](https://lore.kernel.org/r/c9bee1ad-10f8-4e69-8d90-
+  609cdd72580e@intel.com)
+- **4.4 Record:** In v2–v4 this was patch 1 of 3. Its siblings addressed
+  arm64 cache flushing and `L3_NONCONT_CAT` vendor detection. The author
+  split this fix out in v5 at Reinette’s request. The local build
+  confirms it stands alone. [Series](https://lore.kernel.org/r/202607220
+  35943.32337-1-icheng@nvidia.com) · [v5 changelog](https://lkml.indiana
+  .edu/hypermail/linux/kernel/2608.2/09169.html)
+- **4.5 Record:** Direct stable-archive searches returned HTTP 403/404,
+  and the fallback search produced no separate stable discussion I could
+  verify. Broader stable-list history remains **unverified** and carries
+  no weight in the decision.
 
-### Phase 5 — Code paths
+### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Changed function | `gpio_secondary_fwnode_init()` is the sole
-modified function. |
-| 5.2 Callers | `x86_android_tablet_probe()` has both call sites. One
-handles the selected SoC GPIO group. The other handles Crystal Cove when
-the board data requests it. |
-| 5.3 Callees | `acpi_bus_find_device_by_name()` references the **ACPI
-companion**. The subsequent physical lookup returns a distinct `struct
-device`. `set_secondary_fwnode()` accesses that physical device, and
-`gpio_secondary_unset()` later clears its secondary node and releases
-the devres-held reference. |
-| 5.4 Reachability | Module initialization creates the platform bundle
-and invokes the probe. A DMI match and a configured GPIO group lead to
-the lookup. On the removal side, ACPI platform removal can unregister
-the physical device. `device_del()` reaches
-`acpi_device_notify_remove()` and `acpi_unbind_one()`, which unlinks the
-physical node under the same mutex and drops its binding reference.
-Device unregistration can then release the object when its last
-reference is dropped. I verified both paths in source. A direct
-unprivileged trigger was not established. |
-| 5.5 Similar patterns | Local `drivers/acpi/scan.c` already pairs
-`acpi_bus_get_primary_device()` with `__free(put_device)`. The local
-serdev helper has a separate borrowed lookup addressed by another series
-patch. Object inspection confirmed that the changed GPIO function itself
-calls the new helper. |
+- **5.1 Record:** `cat_feature_check()` is the only new function. The
+  only changed caller binding is `l3_cat_test.feature_check`.
+- **5.2 Record:** `main()` dispatches enabled tests to
+  `run_single_test()`, which calls the feature callback after
+  `test_prepare()` mounts resctrlfs. This runs in the userspace selftest
+  process. [Dispatch](/home/sasha/linux-
+  cve/tools/testing/selftests/resctrl/resctrl_tests.c:355) ·
+  [Preparation and callback](/home/sasha/linux-
+  cve/tools/testing/selftests/resctrl/resctrl_tests.c:96)
+- **5.3 Record:** The new callback calls
+  `test_resource_feature_check()`, `get_mask_no_shareable()`, and
+  `ksft_print_msg()`. The first checks resource presence. The second
+  reads `cbm_mask` and `shareable_bits` and computes the exclusive
+  portion. [Resource check](/home/sasha/linux-
+  cve/tools/testing/selftests/resctrl/resctrlfs.c:901) · [Mask
+  helper](/home/sasha/linux-
+  cve/tools/testing/selftests/resctrl/resctrlfs.c:499)
+- **5.4 Record:** A root invocation of `resctrl_tests -t L3_CAT`, or a
+  suite run including it, reaches this path when the setup checks pass.
+  The executable skips before dispatch for non-root users.
+  [Selection](/home/sasha/linux-
+  cve/tools/testing/selftests/resctrl/resctrl_tests.c:280) · [Effective-
+  UID check](/home/sasha/linux-
+  cve/tools/testing/selftests/resctrl/resctrl_tests.c:344)
+- **5.5 Record:** CMT and MBA already combine resource presence with
+  test-specific eligibility checks. The L2 and L3 non-contiguous CAT
+  tests have their own `sparse_masks` check. Only `L3_CAT` uses the
+  exclusive-mask helper in the local selftests. [CMT](/home/sasha/linux-
+  cve/tools/testing/selftests/resctrl/cmt_test.c:206) ·
+  [MBA](/home/sasha/linux-
+  cve/tools/testing/selftests/resctrl/mba_test.c:212) · [Non-contiguous
+  CAT](/home/sasha/linux-
+  cve/tools/testing/selftests/resctrl/cat_test.c:352)
 
 ### Phase 6 — Local-tree applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The borrowed lookup is at line 421, the fwnode
-dereference at line 427, and the later teardown reference at line 429.
-[Local probe code](/home/sasha/linux-
-cve/drivers/platform/x86/x86-android-tablets/core.c:421) |
-| 6.2 Backport difficulty | **Clean apply.** The local `core.c` blob
-matches the candidate’s parent exactly. `git apply --check --index`
-passed. In a temporary source tree, I applied the patch, verified that
-the resulting file matched the upstream postimage, and built the
-composite `x86-android-tablets.o` with the driver enabled as a module. |
-| 6.3 Alternative fix | File history, the current code, and a focused
-history search found the earlier teardown-reference fix. The local code
-still lacks a reference across lookup and first use. |
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
+  `1a0388846138`. The unchecked callback and failing run path are
+  present. The local MPAM driver explicitly sets `shareable_bits` to the
+  full default mask for L3, and resctrlfs exports those values. This
+  verifies the triggering configuration from the target tree itself.
+  [MPAM assignment](/home/sasha/linux-
+  cve/drivers/resctrl/mpam_resctrl.c:1226) · [Default
+  bitmap](/home/sasha/linux-cve/include/linux/resctrl.h:405) · [Mask
+  export](/home/sasha/linux-cve/fs/resctrl/rdtgroup.c:1015)
+- **6.2 Record:** **Clean apply.** The local file and candidate preimage
+  have the identical blob ID `371a2f26dc47b`. `git apply --check
+  --index` passed. Applying the patch to a temporary copy produced the
+  upstream postimage `0a417267dd744`, and the selftest built
+  successfully.
+- **6.3 Record:** The local file history and current callback show no
+  equivalent fix. In a controlled test of the unpatched callbacks, equal
+  masks still made `cat_run_test()` return `-1`.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** by affected population. The changed
-code belongs to the DMI-matched x86 Android tablet platform driver. The
-patch changes one consumer of the ACPI API. |
-| 7.2 Activity | The latest 20 commits under `x86-android-tablets`
-include recent GPIO fwnode matching, Crystal Cove support, teardown
-ownership, and the physical-device correction. This particular lookup
-dates to the v7.3 release cycle. |
+- **7.1 Record:** **PERIPHERAL** for runtime criticality. The changed
+  file belongs to the userspace resctrl validation suite. The kernel’s
+  cache-allocation implementation and ABI are outside the diff.
+- **7.2 Record:** The local subsystem history shows active maintenance,
+  including CAT measurement changes in May 2026 and Hygon fixes in
+  January 2026. The exclusive-mask failure path predates both groups of
+  changes.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Systems using `CONFIG_X86_ANDROID_TABLETS` with a
-matching board and a Bay Trail, Cherryview, or optional Crystal Cove
-GPIO node group. The local DMI and board tables identify Lenovo Yoga
-Tablet 2 models as concrete examples. |
-| 8.2 Trigger | Physical-device removal must overlap the brief interval
-during tablet probe before the caller has a physical-device reference.
-The code establishes the interval and removal path. Its frequency on
-deployed tablets and unprivileged reachability are unverified. |
-| 8.3 Severity | **HIGH, conditional on removal dropping the last
-reference.** The probe can then access freed kernel memory while
-assigning the secondary fwnode. No observed panic, exploitation, or data
-loss was verified. |
-| 8.4 Trade-off | The benefit is preventing that use-after-free on
-affected systems. Regression risk is low: the patch selects the same
-device, preserves the missing-device error, and balances the additional
-reference without extending the mutex across fwnode setup. |
+- **8.1 Record:** Affected users are people validating kernels on
+  systems with L3 allocation support and no exclusive L3 portion. Arm
+  MPAM supplies a concrete example in this checkout.
+- **8.2 Record:** Once the test reaches the mask check, equal full and
+  shareable masks deterministically trigger the false failure. Timing
+  and load are irrelevant. An ordinary unprivileged invocation exits at
+  the root check.
+- **8.3 Record:** **MEDIUM for kernel validation.** A valid platform
+  receives a failed TAP result, and a failure affects the suite’s exit
+  status. The demonstrated impact is to testing. [Result
+  handling](/home/sasha/linux-
+  cve/tools/testing/selftests/resctrl/resctrl_tests.c:157) · [Suite exit
+  accounting](/home/sasha/linux-
+  cve/tools/testing/selftests/kselftest.h:399)
+- **8.4 Record:** **Moderate benefit, low regression risk.** The fix
+  removes an independently observed false failure and preserves test
+  admission when an exclusive portion exists. The main cost is reduced
+  visibility of genuine mask-file errors in the TAP result, although the
+  reader still prints its error.
 
-### Phase 9 — Synthesis and stable rules
+### Phase 9 — Synthesis
 
-**9.1 Record:** The evidence for backporting is the local lifetime
-error, a removal path that can release the object, a two-line
-replacement, an available helper, two maintainer reviews, and a
-successful apply and build. The limiting evidence is the narrow probe-
-time overlap and the absence of verified hardware incidence or runtime
-testing. The source-level ownership error is sufficient to recommend the
-fix.
+- **9.1 Record:** Evidence for backporting includes a local driver that
+  produces the triggering masks, independent test output, subsystem
+  review, an exact preimage match, and successful local builds and
+  callback checks. Evidence against is confined to the overbroad skip on
+  mask-read errors and the test-only impact. A local hardware run and
+  exhaustive stable-list history remain unverified.
+- **9.2 Record:**
 
-**9.2 Record:**
+  | Stable criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Equal masks leave no usable
+  portion. Independent TAP output and local callback checks confirm the
+  skip. |
+  | Fixes a real user-visible bug | PASS | Two correspondents observed
+  the false failure. |
+  | Important issue | PASS | A valid hardware configuration fails kernel
+  validation. Severity is medium under the local rule covering real bugs
+  that bother users. |
+  | Small and contained | PASS | One selftest file, 22 insertions and
+  one deletion. |
+  | No new feature or API | PASS | Uses the existing eligibility
+  callback and skip mechanism. |
+  | Applies to this tree | PASS | Exact preimage, clean apply check,
+  matching postimage, successful build. |
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | Lock and reference ownership
-verified on success and failure, two maintainer reviews, patched driver
-compiled and linked into its composite object. Testing here was build-
-only. |
-| Fixes a real bug affecting users | **PASS** | A DMI-reachable probe
-uses a physical-device pointer after lookup protection ends and before
-taking a reference. |
-| Important issue | **PASS** | Potential kernel use-after-free with a
-concrete removal path. |
-| Small and contained | **PASS** | Two insertions and two deletions in
-one function. |
-| No new feature or API | **PASS** | Uses a helper already exported by
-v7.3.6. |
-| Applies to the local tree | **PASS** | Exact preimage, clean apply,
-and successful x86-64 driver-object build. |
-
-**9.3 Record:** No exception category is needed. This is a device-
-lifetime fix.
-
-**9.4 Record:** Backport `2058cd0f59ca` unchanged to this checkout.
+- **9.3 Record:** No special exception is needed. This qualifies as a
+  demonstrated correctness fix under the [local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:9).
+- **9.4 Record:** The concrete improvement to v7.3.6 validation
+  outweighs the bounded diagnostic drawback. The upstream patch can be
+  used unchanged.
 
 ### Verification
 
-- **Phase 1.** A file-limited subject search located the upstream
-  commit. `git show` verified its author, subject, complete body, and
-  four trailers.
-- **Phase 2.** `git show --numstat`, the full diff, and `git diff
-  --check` verified the scope. I read both lookup implementations,
-  `get_device()`, `put_device()`, the scoped cleanup definition, the
-  fwnode setter, and the devres failure path. [ACPI lookup
-  implementations](/home/sasha/linux-cve/drivers/acpi/bus.c:778) ·
-  [Fwnode setter](/home/sasha/linux-cve/drivers/base/core.c:5273) ·
-  [Devres failure handling](/home/sasha/linux-
-  cve/include/linux/device/devres.h:169)
-- **Phase 3.** Line-limited blame, `git show`, path-limited file and
-  author histories, and `git merge-base --is-ancestor` established the
-  introducing commit, release-candidate boundary, helper prerequisite,
-  and related changes. I checked the author and reviewer roles against
-  the local maintainer entries. [ACPI maintainership](/home/sasha/linux-
-  cve/MAINTAINERS:278) · [x86 platform
-  maintainership](/home/sasha/linux-cve/MAINTAINERS:29629)
-- **Phase 4.** I ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes,
-  downloaded the 38-message lore mbox, and read the cover letter,
-  submission, and direct replies. Some individual lookups returned 503,
-  but the target messages were recovered. Broader stable-list searches
-  remained inconclusive. [Archived series](https://lore.kernel.org/all/7
-  995179.EvYhyI6sBW@rafael.j.wysocki/)
-- **Phase 5.** Semcode was unavailable. `git grep`, `rg`, and source
-  inspection established the callers, initialization path, device-
-  removal path, and sibling uses. [Probe and both call
-  sites](/home/sasha/linux-cve/drivers/platform/x86/x86-android-
-  tablets/core.c:470) · [ACPI platform removal](/home/sasha/linux-
-  cve/drivers/acpi/acpi_platform.c:46) · [ACPI unlink and reference
-  drop](/home/sasha/linux-cve/drivers/acpi/glue.c:324)
-- **Phase 6.** `git describe`, the Makefile version, blob comparison,
-  ancestry checks, and the indexed apply check verified the target. An
-  isolated Kbuild run produced both `core.o` and `x86-android-
-  tablets.o`. `objdump -dr` confirmed the new call inside
-  `gpio_secondary_fwnode_init()`.
-- **Phase 7.** I checked the driver Kconfig and Makefile, the DMI and
-  board tables, and the latest 20 directory commits. [Driver
-  dependencies](/home/sasha/linux-cve/drivers/platform/x86/x86-android-
-  tablets/Kconfig:6) · [Example DMI entries](/home/sasha/linux-
-  cve/drivers/platform/x86/x86-android-tablets/dmi.c:118) · [Board GPIO
-  selection](/home/sasha/linux-cve/drivers/platform/x86/x86-android-
-  tablets/lenovo.c:447)
-- **Phase 8.** I checked lookup, unlink, unregister, final release, and
-  the first dereference against the local source. These support the
-  conditional severity. Hardware incidence, trigger frequency, an
-  unprivileged trigger, and a runtime result remain **unverified**.
-  [Platform-device release](/home/sasha/linux-
-  cve/drivers/base/platform.c:597) · [Device
-  unregistration](/home/sasha/linux-cve/drivers/base/core.c:4005)
-- **Phase 9.** I read the local stable rules and checked the candidate’s
-  mainline ancestry, size, ownership semantics, build result, and
-  applicability against them. [Local stable-kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:7)
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the commit with a path-limited subject search on
+`origin/master`. `git show` confirmed the SHA, subject, body, author,
+committer, and six trailers. |
+| 2 | Inspected the patch, `--numstat`, test body, mask readers, and
+runner. Confirmed one hunk, its exact scope, both result paths, and the
+shared error return. |
+| 3 | Ran bounded `git blame`, inspected `b6dfac9486867`, checked
+ancestry against release tags and `HEAD`, and searched the file and
+author histories by path. Verified the introducing release, callback
+origin, neighboring commits, and existing prerequisites. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Retrieved all five revision
+threads and read the relevant reports and replies. The direct web view
+failed, but the downloaded mailboxes supplied the discussion. Stable-
+specific searches were inconclusive. |
+| 5 | Used `git grep` and source inspection to trace selection,
+privilege and mount checks, callback dispatch, helper calls, sibling
+callbacks, and TAP accounting. |
+| 6 | Checked the version with `git describe` and the Makefile. Compared
+Git blobs, ran the indexed apply check, applied the candidate in `/tmp`,
+and built the original and patched executables. Both listed `L3_CAT`.
+The reviewed checkout was unchanged. |
+| 7 | Read the relevant `MAINTAINERS` entries and the last 20 path-
+limited subsystem commits. Confirmed ownership, activity, and userspace
+scope. |
+| 8 | Exercised the real before-and-after callbacks with controlled
+resource presence and mask reads. Equal masks changed from `-1` during
+execution to skip during admission. A usable exclusive mask passed
+admission in both builds. Missing and malformed mask data also changed
+from failure to skip. A normal local invocation exited at the non-root
+check, so the local run did not exercise physical CAT hardware. |
+| 9 | Checked the evidence against `Documentation/process/stable-kernel-
+rules.rst`. The decision relies on verified local applicability,
+callback behavior, and the independent tester’s report. |
 
 **YES**
 
- drivers/platform/x86/x86-android-tablets/core.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ tools/testing/selftests/resctrl/cat_test.c | 23 +++++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/platform/x86/x86-android-tablets/core.c b/drivers/platform/x86/x86-android-tablets/core.c
-index cfff7f5eac5d7..2c262f117235b 100644
---- a/drivers/platform/x86/x86-android-tablets/core.c
-+++ b/drivers/platform/x86/x86-android-tablets/core.c
-@@ -390,7 +390,6 @@ static int gpio_secondary_fwnode_init(struct device *parent,
- {
- 	const struct software_node *const *swnode;
- 	struct fwnode_handle *fwnode;
--	struct device *phys_dev;
- 	int ret;
+diff --git a/tools/testing/selftests/resctrl/cat_test.c b/tools/testing/selftests/resctrl/cat_test.c
+index 371a2f26dc47b..0a417267dd744 100644
+--- a/tools/testing/selftests/resctrl/cat_test.c
++++ b/tools/testing/selftests/resctrl/cat_test.c
+@@ -357,11 +357,32 @@ static bool noncont_cat_feature_check(const struct resctrl_test *test)
+ 	return resource_info_file_exists(test->resource, "sparse_masks");
+ }
  
- 	if (!node_group)
-@@ -418,7 +417,8 @@ static int gpio_secondary_fwnode_init(struct device *parent,
- 		if (WARN_ON(!fwnode))
- 			return -ENOENT;
- 
--		phys_dev = acpi_get_first_physical_node(to_acpi_device(dev));
-+		struct device *phys_dev __free(put_device) =
-+				acpi_bus_get_primary_device(to_acpi_device(dev));
- 		if (!phys_dev)
- 			return dev_err_probe(parent, -ENODEV,
- 					     "No physical device for ACPI GPIO dev: %pfwP\n",
++static bool cat_feature_check(const struct resctrl_test *test)
++{
++	unsigned long mask;
++
++	if (!test_resource_feature_check(test))
++		return false;
++
++	/*
++	 * Test requires an exclusive cache portion. Some platforms may
++	 * legitimately report all bits as shareable, skip the test if that
++	 * is the case.
++	 */
++	if (get_mask_no_shareable(test->resource, &mask)) {
++		ksft_print_msg("All %s bits are shareable, test requires an exclusive cache portion\n",
++			       test->resource);
++		return false;
++	}
++
++	return true;
++}
++
+ struct resctrl_test l3_cat_test = {
+ 	.name = "L3_CAT",
+ 	.group = "CAT",
+ 	.resource = "L3",
+-	.feature_check = test_resource_feature_check,
++	.feature_check = cat_feature_check,
+ 	.run_test = cat_run_test,
+ 	.cleanup = cat_test_cleanup,
+ };
 -- 
 2.53.0
 
