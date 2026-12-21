@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873586;
-	b=OiWvBzUCaoRZj8+MAugnWOupwtjKH0qWVdhQ6+FVbwv6/Z1RrvNBNSkuTlIDoWqjhpSa
-	 2vyEeTOn/M75lM3cRq09W03R456ods1EO4YgYOTm/DoVLwOOCzpu0fqGiggeVzw9I59X7
-	 mJQOZ0cX0x+JJLw+z8GrsdYwYFxPY2MO9sRNSr0OlnBKHlAlTPTZziSWx23hPzmGhthOl
-	 C0cjLJdKgWgERTgDO+MFKva3c2buD4LqFrT9C5PgBPgsQ7S0eS1v4s8hsV04C1iytcov6
-	 uXkiJCMwFbTZaa9hP4vmkPDLXRgGMbQqaHnDl/jbzvaOIu0ZwlfBkIWaKFSgfVEqvFQ==
+	t=1797873589;
+	b=qWpnozLT3IjHbdilEmGAn80KvcFTCwRIxfL9IuwvmW6oxFFvNfuhK9UALvKGbGlO784a
+	 KLOy7NtW7IzMk1idvreeeT6DViTYZns53Ch9NU3/UuiwnlGSQW6K9AZzu+El05REB12yx
+	 3NfeUl9TZYaPNilIzbeo1nYncuB8tGTR2DxI45Wj3j8FJZDf8pCMlKD4GYzBQUslZvnBm
+	 8WuunyrB90Glet7N4SbYQEiuU5V4jvJ8PWxWjFi2Yp2b/FRokkFv+0CFNYrSOgKK9nuA7
+	 KBSRkIUMjD2tVxJgXByl9FJrjmbFToRXdH/objGtQVpwPCGJRIJzs+k1mxMoZnsSCrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873586;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873589;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=dcR1qrhj1mDbO4ffvi0EHL2GaSZjkyZVReZZkSxHoFI=;
-	b=QfqqL2h1OIlWw9C1UfuBOsUKJfW6Tiyko3PaWr9uDj0ZxGvRafXbQRPXz08bWwsa9g5E
-	 m3htqdn6GGDWfviyhTRNhPvmZbOZ99QziavH3Lm4cVqESI+GgyPQVqYQT5PkXsCkZdwFr
-	 jqE+n9DoSAUAX8Uh7utuvtIJdaMDYYdXnWgHj7E+axutWx/0tVt8zg9upjhcRxKn7ntmP
-	 mQL3Un8JLGs+eY1ZYX3znlxRxzgm1UuN6hPkxFnjTqtDB2vIhuQYmhUnH/ceINtJjEwdx
-	 C14jy2p1C7WYHyFXVfU0x2ZeWTvRjf853aIO3gMBP/tK2xquZFylPQvMlmKeFEL6Oaw==
+	bh=6CazUrSMVb+tRYDzF60Z+DyDsrQ6We5HqA5Q3TxJpIk=;
+	b=QglIAevWr/bNzQi5vMt1AeA3yjIkmPTWBvLQbdR6mF2n2nGgBbMymTfjASoq3sQ3yOoP
+	 YXvqk194xO0jbtSXWfsYLTIyIG217BlmsGP72QmGD1rsyFnJDRv5t+hOsyYnTshd6OOqg
+	 WcQN4l3wkU7428s9s2PQ7ezCk+zHPmBH0I045hKSYw9mDre2T96qZgVFauYz0q4tzTlMt
+	 WKcBOtu/tZ2BpYA0YCmV9NgyQcNgxkRoDiMhgruu6+s5njOtK/FxsOG6uINKZhN7kLO5v
+	 ODNhB+lREz3lBPLJtkMJuTcjz3l5MdEY7cnyWXPce6R/OjVKN3YyNyKrX+JSnh/7syQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MtjZ4VLX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RFI4o7k9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72E566078432;
-	Mon, 21 Dec 2026 17:19:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41B67609317B;
+	Mon, 21 Dec 2026 17:19:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MtjZ4VLX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DCA31F000DC;
-	Mon, 21 Dec 2026 17:19:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RFI4o7k9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2363C1F000E8;
+	Mon, 21 Dec 2026 17:19:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873586;
-	bh=dcR1qrhj1mDbO4ffvi0EHL2GaSZjkyZVReZZkSxHoFI=;
+	s=k20260515; t=1797873588;
+	bh=6CazUrSMVb+tRYDzF60Z+DyDsrQ6We5HqA5Q3TxJpIk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MtjZ4VLX1VNAF7PMbjelaSApXSeoJw9wguVJjvki0CpWJv6pfvIm0tIw0lAh+TZfA
-	 cQMAOmpPHB9JPIutFeeEXTEMzwNysbABqX8tvIVXx4uFpniab2DYmK4gE7cZw4fgtC
-	 egyLNunKjpDYqMgT3zo54MOdI2HyUZqiEhIoN6EDD7tBNXX+UC0jV8wpaWnFSKU2ge
-	 LI5YNEXFW4196oKvo5HOEIZYfv5Ms2L6u0S9Ss9o9HqLDbn6YyNtikZsqtd4sax28s
-	 zrJhqij1cKVEjzkRo2egmYS3/DNUUsohNYYpdITudBba0t/Gtb4YxUu+WbSQvFECi4
-	 W6zPnuQmJsQmg==
+	b=RFI4o7k9+uSNEkXmFuO03B5+g75bVknus6QaYpK8SUHfvuEIO9vhlMeAtu9D5Gvp4
+	 586JqetGWYe7qnJYaDFC24t9pyloIgHu37/msoxJRN79sC+Hxm6nUv7HEqX6ktWAm8
+	 e6UIXsT7ZtK0xQ2hbKpOSA2sV7smM9PGdyYRalCNFXNISdLyr/0OVD9TuzP27LoSFw
+	 KvRhlqx4aXKLCvOjCWzHoqIb6KMN8G5wa1fYoNUnSt/vzZhL3D0gjzaRK5Gak18s81
+	 d+0heXj1FV+iTFnQ4rsl4vqAILWSYABKeJix+TQhDcDlUY5J46MYgvvl9ot58kPfUP
+	 O/9tuX1YtiI4A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>,
+	Narcisa Vasile <narcisav.kernel@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	richard@nod.at,
-	anton.ivanov@cambridgegreys.com,
-	johannes@sipsolutions.net,
-	linux-um@lists.infradead.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	shuah@kernel.org,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] um: vector: reject too many interface arguments
-Date: Mon, 21 Dec 2026 11:52:04 -0500
-Message-ID: <20261221171316.1184659-209-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] selftests: net: big_tcp_tunnels: Fix the IPv6 route change
+Date: Mon, 21 Dec 2026 11:52:05 -0500
+Message-ID: <20261221171316.1184659-210-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,299 +75,312 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Pengpeng Hou <pengpeng@iscas.ac.cn>
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
 
-[ Upstream commit 9756ecdbffe61797fe1c81bc62ca48eaa27d4055 ]
+[ Upstream commit 4077df74d71697ddb59ee2fc4c78d89bf8374702 ]
 
-uml_parse_vector_ifspec() stores parsed key/value pairs in the fixed
-struct arglist token and value arrays, which are both sized to MAXVARGS.
-The parser increments numargs as it discovers pairs, but it never checks
-whether another slot is still available before writing into the arrays.
+On slow machines, do_test() raises initcwnd on the route into the tunnel
+with "ip route change". For IPv6 traffic this fails with:
 
-Reject interface specifications that exceed MAXVARGS instead of writing
-past the end of the fixed argument arrays.
+  RTNETLINK answers: No such file or directory
 
-Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
-Link: https://patch.msgid.link/20260424070106.1-uml-vector-v2-pengpeng@iscas.ac.cn
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+The IPv6 prefix route of the tunnel address has metric 256, while
+"ip -6 route change" without a metric looks for a route with the default
+metric 1024, so nothing is changed. The test still passes, but without
+the larger initcwnd it is meant to use.
+
+Pass the metric of the prefix route.
+
+Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+Reviewed-by: Narcisa Vasile <narcisav.kernel@gmail.com>
+Link: https://patch.msgid.link/20261007014731.1277055-1-yanhaishuang@cmss.chinamobile.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `9756ecdbffe61` to the checked-out Linux `v7.3.6` tree.** Its
-UML vector interface parser can write beyond a heap-allocated argument
-list. The upstream patch applies cleanly, preserves all 20 valid
-argument slots, and rejects excess input through an error path both
-callers already handle. I verified those boundaries on the patched
-parser.
+Backport `4077df74d716` to the checked-out **v7.3.6** tree. Its BIG TCP
+tunnel selftest can report a pass after failing to set the IPv6 initial
+congestion window. I reproduced the route failure on both VXLAN and
+Geneve. In both cases, adding `metric 256` installed `initcwnd 100` on
+the intended route. The patch applies cleanly and changes one selftest
+command.
 
-### Phase 1 — Commit message forensics
+### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `um: vector`. Action verb `reject`. The
-  intent is to reject interface specifications that exceed the parser’s
-  fixed capacity.
-- **1.2 Record:** The committed message has three trailers, in order:
-  `Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>`, `Link:` to the
-  v2 submission, and `Signed-off-by: Johannes Berg
-  <johannes.berg@intel.com>`. It has no `Fixes`, `Reported-by`, `Tested-
-  by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailer. The posted
-  version does identify the introducing commit. [Linked v2
-  submission](https://patch.msgid.link/20260424070106.1-uml-
-  vector-v2-pengpeng@iscas.ac.cn)
-- **1.3 Record:** The author describes an unchecked count used to index
-  two fixed arrays. The stated failure is an out-of-bounds write. The
-  message gives no affected kernel version, observed crash, or sanitizer
-  trace.
-- **1.4 Record:** This is an explicit memory-safety fix. The subject
-  describes the input policy and the body explains the unsafe write it
-  prevents.
+| Step | Record: |
+|---|---|
+| 1.1 | Subsystem `selftests: net: big_tcp_tunnels`. Action `Fix`. The
+stated intent is to make the IPv6 route change succeed during slow-
+machine test setup. |
+| 1.2 | The committed trailers are `Signed-off-by: Haishuang Yan
+<yanhaishuang@cmss.chinamobile.com>`, `Reviewed-by: Narcisa Vasile
+<narcisav.kernel@gmail.com>`, `Signed-off-by: Jakub Kicinski
+<kuba@kernel.org>`, and the `Link` to the submission. The commit has no
+`Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc` trailer.
+The mailing-list submission and replies provide additional evidence
+below. [Commit’s Link trailer](https://patch.msgid.link/20261007014731.1
+277055-1-yanhaishuang@cmss.chinamobile.com) |
+| 1.3 | The author reports `RTNETLINK answers: No such file or
+directory`. The tunnel’s connected IPv6 prefix has metric 256. With the
+metric omitted, the change requests metric 1024 and misses that route.
+The script can still pass its packet-count checks. The message names no
+affected release. |
+| 1.4 | This is an explicit correctness fix. The observable defect is
+that the test proceeds without a setting it announced and attempted to
+install. |
 
 ### Phase 2 — Diff analysis
 
-- **2.1 Record:** One file, `arch/um/drivers/vector_user.c`, changes by
-  **+3/−0**, including one blank line. The only modified function is
-  `uml_parse_vector_ifspec()`.
-- **2.2 Record:** Previously, the parser stored a token or value pointer
-  whenever a new field started. The single hunk checks `numargs >=
-  MAXVARGS` before either store. At capacity it enters `cleanup`, logs
-  the parse failure, frees the argument list, and returns `NULL`.
-  [Parser and existing cleanup]( /home/sasha/linux-
-  cve/arch/um/drivers/vector_user.c:81)
-- **2.3 Record:** This is a heap out-of-bounds write. `MAXVARGS` is 20,
-  both arrays have 20 elements, and `values` is the final member of
-  `struct arglist`. An excess value store therefore extends beyond the
-  allocated structure. [Array declarations]( /home/sasha/linux-
-  cve/arch/um/drivers/vector_user.h:52)
-- **2.4 Record:** The guard is correctly placed. The twentieth pair uses
-  index 19, and the count advances only after its value is stored. A
-  sanitizer-enabled test of the patched function verified all accepted
-  keys and values and confirmed cleanup on overflow. Regression risk is
-  very low.
+| Step | Record: |
+|---|---|
+| 2.1 | One file and one hunk in `do_test()`, with two lines added and
+one removed. [Affected command]( /home/sasha/linux-
+cve/tools/testing/selftests/net/big_tcp_tunnels.sh:148) |
+| 2.2 | Before the patch, the IPv6 branch requested `initcwnd 100` on
+`2001:db8::2:0/112 dev tun0` with an implicit metric. The patch supplies
+`metric 256` to the same command. This is test setup before traffic
+generation. |
+| 2.3 | The bug is a route-selection error. Local address configuration
+assigns the prefix metric 256. The IPv6 netlink route handler defaults
+an unspecified metric to 1024. The routing table compares metrics when
+replacing a route and returns `ENOENT` when it finds no match for a
+change-only request. [Metric definitions](/home/sasha/linux-
+cve/include/uapi/linux/ipv6_route.h:61) · [Prefix
+creation](/home/sasha/linux-cve/net/ipv6/addrconf.c:2498) · [Netlink
+default](/home/sasha/linux-cve/net/ipv6/route.c:5710) · [Failed
+replacement](/home/sasha/linux-cve/net/ipv6/ip6_fib.c:1299) |
+| 2.4 | The explicit metric matches the route that this script creates
+in its client namespace. The change is confined to that route, and the
+before-and-after runtime check confirmed the intended result on both
+tunnel types. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the parser, both unchecked stores,
-  and both array declarations to Anton Ivanov’s `49da7e64f33e8`, “High
-  Performance UML Vector Network Driver.” Release-tag ancestry
-  establishes **v4.17** as the first final release containing it. The
-  commit is an ancestor of local `HEAD`.
-- **3.2 Record:** The committed message has no `Fixes` trailer to
-  follow. Both mailing-list revisions name `49da7e64f33e` in a `Fixes`
-  trailer, independently matching blame. Inspection of that commit
-  confirmed the unchecked parser was present from the driver’s
-  introduction.
-- **3.3 Record:** Subsequent file history includes VDE support, string-
-  copy changes, and transport error handling. None corrected the
-  argument count. The candidate is a standalone patch.
-- **3.4 Record:** Pengpeng Hou also contributed UML fixes for bounded
-  mconsole version formatting (`5bde583d13efe`) and argument-separator
-  accounting (`2f897199494f8`). The UML maintainer list names Johannes
-  Berg, Richard Weinberger, and Anton Ivanov. Berg committed this patch.
-  [UML maintainer entry](/home/sasha/linux-cve/MAINTAINERS:28498)
-- **3.5 Record:** No prerequisite backport is needed. The constant,
-  count, and cleanup label all exist locally. The entire local target
-  file matches the upstream patch’s preimage byte for byte.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame on both `HEAD` and the candidate’s parent attributes the
+faulty command to Alice Mikityanska’s `1d62b83fb751`, “selftests: net:
+Fix slow configurations in big_tcp_tunnels.sh.” Ancestry places its
+introduction in the v7.3 development cycle, by v7.3-rc1. It is an
+ancestor of this checkout. |
+| 3.2 | The original email explicitly identifies `1d62b83fb751` in a
+`Fixes` trailer. Its diff introduced the slow-machine branch and both
+route commands. Its message explains that slow configurations could
+produce zero BIG TCP packets, motivating the larger window. The file
+history from that commit through local `HEAD` contains no intervening
+change. [Introducing patch](https://patch.msgid.link/20260822120308.1165
+200-5-alice.kernel@fastmail.im) |
+| 3.3 | Earlier file history includes test creation (`5cb53743e1ff`),
+waiting for `netserver` (`dc170da3347e`), and two threshold adjustments
+(`bb42c16f489f`, `f7d0400bd345`). The candidate directly follows the
+slow-machine change in the file history. |
+| 3.4 | Haishuang Yan has prior IPv6 tunnel contributions, including
+`01f5bffad555` in `ip6_tunnel`. The local `MAINTAINERS` entry identifies
+Jakub Kicinski as a networking maintainer. Narcisa Vasile supplied the
+recorded review. |
+| 3.5 | The slow-machine setup is present. The candidate needs no
+companion patch, new helper, or interface change. The local script and
+the candidate’s parent have identical Git blobs. |
 
-### Phase 4 — Mailing-list research
+### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` matched v2 by patch ID. Its revision listing
-  displayed v2, and the retrieved three-message thread contained v1,
-  Berg’s reply, and v2. Berg requested removal of a blank line between
-  trailers. Both revisions have the same code diff. The thread contains
-  no technical objection, NAK, or stable nomination. [v1 and review
-  thread](https://lore.kernel.org/linux-
-  um/20260417073704.1817-1-pengpeng@iscas.ac.cn/) · [Berg’s reply](https
-  ://patch.msgid.link/453f5e190ee7bc03c5e9c6326982559e40bed0ab.camel@sip
-  solutions.net)
-- **4.2 Record:** `b4 dig -w` identified all three UML maintainers,
-  `linux-um`, and `linux-kernel` among the recipients. Berg replied and
-  signed off. Receipt alone provides no review or testing evidence from
-  the other recipients.
-- **4.3 Record:** The commit links to the patch submission. The thread
-  contains no separate incident report, crash trace, or count of
-  affected users. An archive search found no independent crash report
-  that I could verify.
-- **4.4 Record:** V1 and v2 are revisions of one patch. The thread
-  identifies no companion patch or dependency. [v2
-  submission](https://patch.msgid.link/20260424070106.1-uml-
-  vector-v2-pengpeng@iscas.ac.cn)
-- **4.5 Record:** The stable archive search surfaced an earlier
-  `vector_config()` memory-leak fix. I found no stable-specific
-  nomination, objection, or technical discussion about this bounds check
-  in the records retrieved.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the exact patch ID and found one revision, v1,
+posted October 7, 2026. Narcisa Vasile reviewed it. Alice Mikityanska
+subsequently supplied `Tested-by: Alice Mikityanska
+<alice.kernel@fastmail.im>`. The four-message thread contains no
+objection, requested revision, or stable nomination. [Original thread](h
+ttps://lore.kernel.org/netdev/20261007014731.1277055-1-
+yanhaishuang@cmss.chinamobile.com/) · [Tested-by reply](https://lore.ker
+nel.org/netdev/a300a06d-89d0-4977-95aa-a0b3d375a8b4@app.fastmail.com/) |
+| 4.2 | Original recipients included networking maintainers David
+Miller, Eric Dumazet, Jakub Kicinski, and Paolo Abeni, selftest
+maintainer Shuah Khan, Alice Mikityanska, Matthieu Baerts, Simon Horman,
+and the `netdev`, `linux-kselftest`, and `linux-kernel` lists. |
+| 4.3 | The submission itself reports the IPv6 error and the passing
+test. The earlier slow-machine series also links a CI run that recorded
+zero BIG TCP RX and TX packets with inner IPv6 and checksum offload
+disabled. That log documents why the setup matters. It predates the
+faulty route command. The number of affected users is unverified. [CI
+log](https://netdev-ctrl.bots.linux.dev/logs/vmksft/net-
+dbg/results/751124/21-big-tcp-tunnels-sh/stdout) |
+| 4.4 | This was a standalone `[PATCH net]`. The author’s nearby bareudp
+coverage work was a separate series. |
+| 4.5 | A targeted stable-list archive search returned no matches. On
+the *earlier* slow-machine series, Paolo Abeni preferred `net-next` for
+selftest stability improvements. Matthieu Baerts cited the CI benefit
+and considered stable backporting optional. Those comments establish the
+limited urgency of this class of change. [Predecessor discussion](https:
+//lore.kernel.org/netdev/90a3231f-663b-4d24-b08a-
+28ea87a2c148@kernel.org/) |
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** `uml_parse_vector_ifspec()` is the only changed
-  function.
-- **5.2 Record:** There are two direct callers. `vector_init()`
-  configures interfaces during late boot and skips an interface when
-  parsing returns `NULL`. `vector_config()` handles runtime
-  configuration, frees its copied input on parse failure, and returns
-  `-EINVAL`. [Boot caller](/home/sasha/linux-
-  cve/arch/um/drivers/vector_kern.c:1679) · [Runtime
-  caller](/home/sasha/linux-cve/arch/um/drivers/vector_kern.c:733)
-- **5.3 Record:** The parser uses `uml_kmalloc()` to allocate the fixed-
-  size object, `strlen()` to traverse the input, and `printk()` and
-  `kfree()` on failure. `uml_kmalloc()` delegates to `kmalloc()`.
-  [Allocator](/home/sasha/linux-cve/arch/um/kernel/mem.c:108)
-- **5.4 Record:** At boot, `vector_setup()` saves the interface
-  specification for `vector_init()`. At runtime, the UML management
-  console dispatches configuration to the registered `vector_config()`
-  callback. Both paths take operator-supplied configuration. Packet
-  reception is outside these call chains. [Boot and callback
-  registration](/home/sasha/linux-
-  cve/arch/um/drivers/vector_kern.c:1700) · [Console
-  dispatch](/home/sasha/linux-cve/arch/um/drivers/mconsole_kern.c:473)
-- **5.5 Record:** A scoped search found the parser is the only UML code
-  writing these arrays. `uml_vector_fetch_arg()` subsequently reads them
-  using `numargs` as its bound. Enforcing capacity at the writer also
-  protects that reader’s assumption. [Reader](/home/sasha/linux-
-  cve/arch/um/drivers/vector_user.c:69)
+| Step | Record: |
+|---|---|
+| 5.1 | `do_test()` is the sole modified function. |
+| 5.2 | Its sole caller in this script is the top-level test loop,
+immediately after `setup_tunnel()`. The networking selftests Makefile
+registers the script in `TEST_PROGS`. [Caller](/home/sasha/linux-
+cve/tools/testing/selftests/net/big_tcp_tunnels.sh:213) ·
+[Registration](/home/sasha/linux-
+cve/tools/testing/selftests/net/Makefile:16) |
+| 5.3 | `setup_tunnel()` assigns `2001:db8::2:2/112` to `tun0` without
+an explicit metric. `do_test()` sets the TSO sysctl, changes the route,
+runs `netperf`, then evaluates BIG TCP and SACK packet counts. Those
+assertions do not inspect `initcwnd`. [Address setup](/home/sasha/linux-
+cve/tools/testing/selftests/net/big_tcp_tunnels.sh:76) ·
+[Assertions](/home/sasha/linux-
+cve/tools/testing/selftests/net/big_tcp_tunnels.sh:180) |
+| 5.4 | The path is reachable by invoking the userspace selftest with
+its namespace and networking prerequisites. Route modification requires
+`CAP_NET_ADMIN` in the target network namespace. [Permission
+check](/home/sasha/linux-cve/net/core/rtnetlink.c:7068) |
+| 5.5 | A scoped search of `tools/testing/selftests/net` found only the
+paired IPv4 and IPv6 `route change … initcwnd` commands in this script.
+|
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to the checkout
 
-- **6.1 Record:** `HEAD` is `1a0388846138e`, tagged exactly `v7.3.6`.
-  The Makefile independently reports `7.3.6`. The unchecked stores are
-  present in this checkout. [Local parser](/home/sasha/linux-
-  cve/arch/um/drivers/vector_user.c:95)
-- **6.2 Record:** **Clean application.** `git apply --check --verbose`
-  succeeded on the upstream diff. Local `HEAD` and the upstream parent
-  both identify the target file as blob `2ea67e6fd067d`.
-- **6.3 Record:** No equivalent guard exists locally. The earlier fix
-  `8f88c73afe481` added `kfree(params)` to the runtime caller’s failure
-  path. It complements this change by releasing the caller’s allocation
-  when parsing fails. [Caller cleanup](/home/sasha/linux-
-  cve/arch/um/drivers/vector_kern.c:754)
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned `v7.3.6`, at `1a0388846138`. The
+local script still omits the metric at line 148. |
+| 6.2 | `git apply --check --verbose` accepted the upstream diff. The
+local file and upstream preimage both have blob ID
+`cc0875e52fb967e624018a370cd83ad5caa434a0`. No backport adjustment is
+needed. |
+| 6.3 | Local file history and direct source inspection found no
+equivalent correction. The current command retains the failure verified
+in the focused runtime check. |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL** in kernel-wide scope. The affected code
-  belongs to the architecture-specific User-Mode Linux vector network
-  driver, built with `CONFIG_UML_NET_VECTOR`. [Driver
-  Kconfig](/home/sasha/linux-cve/arch/um/drivers/Kconfig:127)
-- **7.2 Record:** The UML drivers directory remains active. Its recent
-  local history includes a vector receive-path use-after-free fix
-  (`af421e9aed392`) and other driver changes. Blame shows the argument
-  stores themselves date to the original implementation.
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL** to production runtime. The affected component is
+the userspace networking regression suite. Its results matter to
+developers and CI operators validating stable kernels. |
+| 7.2 | The latest 20 commits touching `tools/testing/selftests/net`
+show active maintenance, including corrections to packet filtering, test
+return values, and packet-count validation. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is operators of UML instances
-  with vector networking enabled. The runtime management-console path
-  additionally requires `CONFIG_MCONSOLE`. [Build
-  rules](/home/sasha/linux-cve/arch/um/drivers/Makefile:30) · [Console
-  configuration](/home/sasha/linux-cve/arch/um/Kconfig:195)
-- **8.2 Record:** The trigger is an over-capacity interface
-  specification during configuration. It is deterministic and requires
-  no race. UML can run under an unprivileged host account, so an
-  operator can reach the boot path in their own instance. Reachability
-  from an ordinary guest account was not established. [UML execution
-  model](/home/sasha/linux-
-  cve/Documentation/virt/uml/user_mode_linux_howto_v2.rst:36)
-- **8.3 Record:** **CRITICAL for the affected UML instance under the
-  requested memory-corruption rubric.** The source establishes a write
-  outside a UML kernel heap object. A specific crash, privilege
-  escalation, or host impact remains unverified and carries no weight in
-  the verdict.
-- **8.4 Record:** **High benefit for affected users, very low regression
-  risk.** One comparison protects both writes. The maximum valid
-  configuration still parses correctly, and both callers already handle
-  rejection.
+| Step | Record: |
+|---|---|
+| 8.1 | The affected population is operators running this BIG TCP tunnel
+selftest in slow-machine mode. |
+| 8.2 | The exact conditions are `KSFT_MACHINE_SLOW=yes`, inner IPv6
+traffic, and transmit checksum offload disabled. Four of the script’s 16
+tunnel combinations meet them. The metric mismatch reproduced
+deterministically in the focused VXLAN and Geneve checks. |
+| 8.3 | **MEDIUM for test validity, LOW for production impact.** The
+route update fails, yet packet counters can satisfy the pass criteria. A
+passing result therefore cannot establish that the requested initial
+window was used. |
+| 8.4 | The benefit is reliable setup for a known slow-machine test
+condition. Regression risk is very low because the patch supplies one
+verified route attribute inside the test namespace. |
 
-### Phase 9 — Final synthesis
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting is the verified out-of-bounds
-  write, two reachable configuration paths, exact preimage match, clean
-  application, and successful boundary test. The limiting factors are
-  the UML-specific scope and need for an over-capacity configuration.
-  Outstanding uncertainties are incident frequency and full-system
-  runtime testing.
-- **9.2 Record:** The requested stable criteria evaluate as follows.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:6)
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** the defect exists locally, the failure and correction
+reproduced on both tunnel types, the original setup author tested the
+patch, and the diff applies unchanged. **Against:** the benefit is
+confined to selftest runs under specific conditions. **Unverified:** the
+affected-user count and a full traffic run on the checked-out kernel. |
+| 9.2 | The six stable-rule checks are recorded below. [Local stable-
+kernel rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8) |
+| 9.3 | No device-ID, hardware-quirk, device-tree, build, or
+documentation exception applies. |
+| 9.4 | Backporting is warranted on technical merit. It restores a test
+condition this tree already intends to enforce, with a verified and
+tightly scoped correction. |
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | **PASS** | Guard precedes both
-  stores. The isolated patched-parser test passed under ASan and UBSan.
-  |
-  | Fixes a real user-affecting bug | **PASS** | Both configuration
-  callers reach the unchecked parser in this tree. |
-  | Fixes an important issue | **PASS** | Prevents a write outside an
-  allocated kernel object. |
-  | Small and contained | **PASS** | Three inserted lines, one function,
-  one file. |
-  | No new feature or API | **PASS** | Enforces the existing array
-  capacity through the existing error path. |
-  | Applies to the local tree | **PASS** | Identical preimage and
-  successful `git apply --check`. |
-
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  direct memory-safety fix.
-- **9.4 Record:** Backport the upstream change as written to the
-  checked-out tree.
+| Stable criterion | Assessment |
+|---|---|
+| 1. Obviously correct and tested | **PASS** — local source establishes
+the metric, both tunnel checks confirmed the result, and the thread
+records independent testing. |
+| 2. Fixes a real user-affecting bug | **PASS** — the selftest emits a
+route error and can report success with incomplete setup. |
+| 3. Important issue | **PASS for regression-test validity** — a passing
+result can conceal failure to install a setting specifically introduced
+for slow machines. Production severity is low. |
+| 4. Small and contained | **PASS** — one command, one hunk, one script,
+`+2/−1`. |
+| 5. No new features or APIs | **PASS** — the change supplies an
+existing `ip route` argument. |
+| 6. Applies to this tree | **PASS** — exact preimage match and
+successful dry run. |
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Read the upstream commit object and compared its subject, body,
-author, committer, and three trailers with the supplied candidate. The
-exact-subject lookup found `9756ecdbffe61` on `origin/master`. |
-| 2 | Inspected `git show --stat --patch`, the local parser, the
-structure definition, and the cleanup label. Confirmed one hunk, +3/−0,
-20 slots per array, and the guard before both writes. |
-| 3 | Ran line-range blame, inspected the introducing commit, checked
-ancestry against `HEAD` and release tags, and reviewed path-limited file
-and author histories. The introduction is absent from `v4.16` and
-present in `v4.17-rc1` and `v4.17`. Checked the UML entry in
-`MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and retrieved both revision threads
-with `b4 mbox`. Compared diffs, trailers, recipients, and Berg’s reply.
-Direct web access failed, but `b4` retrieved the messages. Exact stable-
-subject and crash-report queries returned HTTP 404. A broader stable
-parser query succeeded and identified the distinct caller leak fix. |
-| 5 | Used `git grep` and source inspection to locate both callers, the
-array reader and writers, the allocator, boot registration, mconsole
-dispatch, and both callers’ failure handling. |
-| 6 | Checked the exact tag, Makefile version, file blobs, target-file
-diff, guard-related history, and ancestry. Ran `git apply --check
---verbose` successfully. Inspected the separate caller cleanup with
-blame. |
-| 7 | Read UML Kconfig, Makefile, and the last 20 path-limited UML
-driver history entries to establish build scope and subsystem activity.
-|
-| 8 | Checked UML’s documented host privilege model. Compiled the exact
-fixed parser with the local header and host allocation/logging stubs
-under ASan and UBSan. Tests with 0, 1, 19, and 20 pairs verified every
-returned field. The 21-pair test verified `NULL` and exactly one cleanup
-free. No full UML boot or mconsole integration test was run. |
-| 9 | Compared the findings with the checkout’s stable rules and
-verified mainline ancestry. Initial sandbox startup failed because
-`/tmp` had exhausted its inodes. The repository checks and isolated test
-completed on retry. |
+| 1 | Checked the repository root, Makefile version, and `git describe
+HEAD`. Located the upstream object by path-limited subject search. Read
+the commit and parsed its four trailers with `git interpret-trailers`. |
+| 2 | Inspected the patch, numstat, and parent script. Confirmed one
+changed command in the inner-IPv6 slow-machine branch. |
+| 3 | Blamed lines 140–149 in the checkout and upstream parent. An
+initial blame range was malformed, then the numeric range succeeded.
+Read the introducing diff, checked release and `HEAD` ancestry with `git
+merge-base --is-ancestor`, and searched path-limited file, function, and
+author history. |
+| 4 | Ran `b4 dig` by commit with the default, `-a`, `-w`, and `-m`
+modes. Read the candidate and predecessor mailboxes. Direct web views
+were unavailable and archive GET searches returned HTTP 403. The mailbox
+POST searches succeeded for the general and netdev archives and returned
+“No results found” for the targeted stable query. Read the raw
+predecessor CI log. |
+| 5 | With no semcode tool available, inspected the Makefile, script,
+and sibling tests using scoped searches. Read the IPv6 prefix creation,
+route default, FIB replacement, networking permission check, and TCP
+initial-window lookup. |
+| 6 | Compared the Git blobs, checked the working file against `HEAD`,
+searched local history for related fixes, ran `git apply --check`, and
+ran `bash -n` on the patched script. All applicability and syntax checks
+passed. |
+| 7 | Checked the networking and kselftest `MAINTAINERS` entries and the
+last 20 commits under the networking selftests directory. |
+| 8 | On the running `7.3.4+deb14-amd64` host, tested the route in
+disposable namespaces on loopback, VXLAN, and Geneve. Each original
+command returned `ENOENT`. Each corrected route showed `metric 256
+initcwnd 100`. The tunnel and archive checks completed on retry after a
+sandbox startup space error. The full selftest returned kselftest skip
+code 4 because `netperf` was unavailable. |
+| 9 | Compared the documented stable rules with the observed failure,
+independent testing, local applicability, and test-only scope. The
+verdict does not depend on a full traffic run or an estimate of affected
+users. |
 
 **YES**
 
- arch/um/drivers/vector_user.c | 3 +++
- 1 file changed, 3 insertions(+)
+ tools/testing/selftests/net/big_tcp_tunnels.sh | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/arch/um/drivers/vector_user.c b/arch/um/drivers/vector_user.c
-index 2ea67e6fd067d..3bee634f21027 100644
---- a/arch/um/drivers/vector_user.c
-+++ b/arch/um/drivers/vector_user.c
-@@ -93,6 +93,9 @@ struct arglist *uml_parse_vector_ifspec(char *arg)
- 	len = strlen(arg);
- 	for (pos = 0; pos < len; pos++) {
- 		if (next_starts) {
-+			if (result->numargs >= MAXVARGS)
-+				goto cleanup;
-+
- 			if (parsing_token) {
- 				result->tokens[result->numargs] = arg + pos;
- 			} else {
+diff --git a/tools/testing/selftests/net/big_tcp_tunnels.sh b/tools/testing/selftests/net/big_tcp_tunnels.sh
+index cc0875e52fb96..fb43fed824e31 100755
+--- a/tools/testing/selftests/net/big_tcp_tunnels.sh
++++ b/tools/testing/selftests/net/big_tcp_tunnels.sh
+@@ -145,7 +145,8 @@ do_test() {
+ 			    route change 192.168.2.0/24 dev tun0 initcwnd 100
+ 		else
+ 			ip -netns "$CLIENT_NS" -6 \
+-			    route change 2001:db8::2:0/112 dev tun0 initcwnd 100
++			    route change 2001:db8::2:0/112 dev tun0 initcwnd 100 \
++			    metric 256
+ 		fi
+ 	else
+ 		ip netns exec "$CLIENT_NS" \
 -- 
 2.53.0
 
