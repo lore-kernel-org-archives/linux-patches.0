@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875037;
-	b=3djTCsyMECnedkrKD5cTMdmrp+ohhUese/iQ+HCWZTCDYbzZ2oY7q322xOpmwEaFCn45
-	 EOUSglP4Z5V7o7wv59pabQqSZFIhWz4DyS0peD3zeXkWGFjOL3ti9zGCtwzszwdFqW+Fb
-	 Fucfv2PYzXjEFJ/QMWZoBqj+3FctK1NBhHX/WFWL5zWugyyBFN44qTmb7TMcOzmxMa8yJ
-	 3xmIhEAaUxcK/BODijE8AAOyagaobSO21vrJzmAUYUVa2+2VOLEH5iHankezw3EBcX/GW
-	 S7SwFwqpO6i8XYppQWButdJC8+pyaNlUQ4oY54wlFxRbzC7tQXNTuwqi8dLyLWjO4KA==
+	t=1797875039;
+	b=fZ8/WH2CCKWb+K+9QhroUWEiKmfGkxKbQ9YWBjA2PkPejXGHfBAXyoJCy6Gf+JTewk0p
+	 YNELZqyIHEJDxcdQambGRQKu1zLyPHwuvqxnwui+mkzQjZB1HrmsgxwkvJwqIHQFrq9Ff
+	 Zhq6d86QdWfsHg/2i2XZ8diorpvXaDf+CBWJfliR6fZ98e0ctadzmKRTh3HaeLxC2l0mi
+	 cOr+1sYDoWPNeUOuxFwLDn6tha5S3gywALEBzpreLnsk2N2RiHNTpsqOzKtLaOtfyZQK5
+	 te3jvP4XEU1DGkeH3Wya8PhbxYu9ly1zeIFxXG3S4vzHpsTeo2lTnonKxbCBuk8U6wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875037;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875039;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=NUaf2fJSdrKBexyDSHqk4tUxStxD9MR8vlAEGLK2b2A=;
-	b=eDo6qOrMKVdQmEHtGcsCE8MpsxmIOoABPZdOSn2nR6CYoihtrnvU6JsWA8H6OVEDFN3L
-	 c8J3PYTcc1HB4mbpA6pTMftSeFbrdr7ieaMerCC+ydpoRuV25rJVsq2XODSPAO5X4QFD4
-	 Rle8tCe1sg/8HNexj5wqJOo3vee62HQlWXU2EXd3Xh/NkZr07e9SCQ1IpyLFSsnUFavNw
-	 xU1pWqYliXvGjmtM3h2kRkuS2M7IHU+8o0uPOvhLH4WGLkFVpmdmu3FaEUMVxvA8gh1BO
-	 jhAv6lFHzU7q+paUtMij7Catacui16xyqwvmqzPTdl1wP7WRB3USnL/OWBScUAxitlg==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=i//h8LkvAgpsZAvgLp2hsaZUeZ31NatEO+2drmCxmv8=;
+	b=D1aV9uDUiyV9HPiqOyG1msAPAkqrTj+s8HQA3J/yOvDPROsMq2ZPLASLnvIbOD0CLSs8
+	 B7DEHL4WSNpI7wmvg2swBWQgh24yCi87+8dEt/EEBi+wGV8o5D9ELtQVNXAXnEnSCSXpd
+	 nGtRfoGl1lPefQn8TE25hhjRLrASVX9NhejyKhAdKPCnd/ne3kIywivzY2T3gHNmCEmad
+	 8QdgJJbfup66OeLXJDOJB74xO4yhk/v5Xb9JJ9RCnbW3EEMTti6Fy0YFeOEaQsudfz7Hu
+	 L5/syAGQRJMcSv2fibRGtlJaJ+6k2G8K2HxZ+qkC86S0JQaLRn5vNjsUD9lkgeSRLdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hnn6zFkS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="T1ury//Q";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DC0D60C8562;
-	Mon, 21 Dec 2026 17:43:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6803B6087939;
+	Mon, 21 Dec 2026 17:43:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hnn6zFkS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0565A1F00AC4;
-	Mon, 21 Dec 2026 17:43:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1ury//Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 940891F00AEA;
+	Mon, 21 Dec 2026 17:43:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875037;
-	bh=NUaf2fJSdrKBexyDSHqk4tUxStxD9MR8vlAEGLK2b2A=;
+	s=k20260515; t=1797875039;
+	bh=i//h8LkvAgpsZAvgLp2hsaZUeZ31NatEO+2drmCxmv8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Hnn6zFkSX18g565uoAEVOn7XxxcNdP8VOPraPmFMinBuny8JZFi4TFk0h0RMW75IQ
-	 vH33br+qlH+EnFeUGbSg0pJR94EOvtvfFQ0EoC/yGGIPp0SjjbQMEi2j8xxKJTHeSQ
-	 Oxi53KVAExdgyUeQXTZFFTYwd/w7zW7BSJv08qbQiAcg3RqpnRsDbvtnNFUfrWdRCZ
-	 CR5Rlia6MsEMk4HN9+4DSYpbGRZU6tNG09YiSWQXui3IodlH67FjkouUKUx8NOjwWA
-	 tgYRpzUMfdhmhaUqZoHR+scMXGuArU1iOgSieLDfRUJUZw+i12X+e+0xPaGkoVJP+O
-	 kk+KNcRtMlfuw==
+	b=T1ury//Q0Xpc6Kxoa0DHDRiYkP1OFHd0Z6XRMYGzcfnC2F21u3tqvTrdF/kP4FmC/
+	 GuHxheq9muwwwxQYRRlxQNmQ9K4ReLzVIJZbZhMj9FN0QlLEsOLtmcltI6UCCBhhgE
+	 S8PPmqapUhgmSNwY6/V6q78MM834Xu1x7N2b1yVWqgMWWBodxvIdt0I2DGaOZHqXMu
+	 ilHF8PUNeKw1s/ynnMRLjLLn0Drb9MwgMbYMcvVRkm3thT5dksgLZClzYTYxbGUS6t
+	 BrujEmpCVeTmHN4pEZ01eilCE8Gd+MCHq54yAgzMzSLSYM6wef9k7Y8e49MPehRuK9
+	 MEcug0hjebXbQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zhang Heng <zhangheng@kylinos.cn>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Linus Walleij <linusw@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	ulli.kroll@googlemail.com,
+	linus.walleij@linaro.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	linux-arm-kernel@lists.infradead.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ALSA: hda: cs35l41: Add support for HP OmniBook 7 14-hg0xxx
-Date: Mon, 21 Dec 2026 12:05:20 -0500
-Message-ID: <20261221171316.1184659-1005-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] net: ethernet: cortina: Bound RX descriptor processing
+Date: Mon, 21 Dec 2026 12:05:21 -0500
+Message-ID: <20261221171316.1184659-1006-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,248 +72,469 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Zhang Heng <zhangheng@kylinos.cn>
+From: Linus Walleij <linusw@kernel.org>
 
-[ Upstream commit 85ef6509bfc1eb41743ea333bf6854b2eed2f9be ]
+[ Upstream commit c5faf1d4df8f5be608267dfa87cc819dde0bef97 ]
 
-The HP OmniBook 7 14-hg0xxx (SSID 103C8F07) uses two CS35L41
-amplifiers connected via I2C. The left speaker works, but the right
-speaker is silent because the cs35l41-hda driver fails to probe with
--EINVAL:
+NAPI budgets received packets, so gmac_rx() only consumes budget when an
+EOF descriptor completes a frame. A malformed descriptor stream without
+EOF can consequently make one poll consume the entire snapshotted RX ring,
+which may contain up to 32768 descriptors. The error paths can also flood
+the kernel log while doing so.
 
-  cs35l41-hda i2c-CSC3551:00-cs35l41-hda.0: Failed property cirrus,dev-index: -22
-  cs35l41-hda i2c-CSC3551:00-cs35l41-hda.0: error -EINVAL: Platform not supported
-  cs35l41-hda i2c-CSC3551:00-cs35l41-hda.0: probe with driver cs35l41-hda failed with error -22
+Keep the packet budget EOF-based, but impose a separate descriptor limit
+which allows MAX_SKB_FRAGS descriptors for every packet in the budget. If
+the limit is reached with descriptors still pending, return the full NAPI
+budget to retain ownership and continue in another poll. Ratelimit errors
+reported from malformed descriptor paths.
 
-Add the missing SSID entry to the CS35L41 configuration and property
-tables, using the generic DSD configuration and the same parameters as
-other HP laptops (e.g. 103C8CDE). This allows both amplifiers to probe
-and restores the right speaker.
-
-Tested on HP OmniBook 7 14-hg0xxx (SSID 103C8F07).
-
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222124
-Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
-Link: https://patch.msgid.link/20261016130219.690074-1-zhangheng@kylinos.cn
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Linus Walleij <linusw@kernel.org>
+Link: https://patch.msgid.link/20260914-b4-gemini-ethernet-fixes-2-v2-2-5ab39a047b90@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Verdict for 7.3.6: YES
+**Backport `c5faf1d4df8f` to the checked-out v7.3.6 tree.** Its Gemini
+RX loop can process every pending descriptor in a large ring without
+charging any NAPI packet budget when end-of-frame markers are missing.
+The patch gives the networking core a chance to service other work
+between polls and limits four repetitive diagnostics. It applies without
+modification, and the patched driver builds for ARM with
+`gemini_defconfig`. The evidence establishes excessive poll work and
+logging. A hardware lockup or an unprivileged trigger remains
+unverified.
 
-This adds a quirk-table entry so a specific laptop's second speaker
-amplifier can probe. That falls under the stable exception for hardware
-quirks and IDs. Two cautions for the backport: it does not apply cleanly
-here, and a later upstream commit corrects one value in the line it
-adds.
+### Phase 1 — Commit message
 
-### Phase 1: Commit message
-- **1.1 Subject.** Subsystem "ALSA: hda: cs35l41". Verb "Add support".
-  It enables a machine whose firmware lookup data (SSID) is missing from
-  the driver's tables. **Record:** quirk/ID addition for HP OmniBook 7
-  14-hg0xxx (SSID 103C8F07).
-- **1.2 Tags.**
-  - Closes: bugzilla.kernel.org #222124
-  - Signed-off-by: Zhang Heng (author) and Takashi Iwai (sound
-    maintainer)
-  - Link: patch.msgid.link/20261016130219.690074-1-zhangheng@kylinos.cn
-  - None of Fixes:, Reported-by:, Tested-by: tags, Reviewed-by: or Cc:
-    stable. The body does say "Tested on HP OmniBook 7 14-hg0xxx".
-  - **Record:** a user-filed bugzilla, author-tested on the real
-    hardware, applied by the maintainer.
-- **1.3 Body.** The right speaker is silent because cs35l41-hda fails to
-  probe. The log shows "Failed property cirrus,dev-index: -22", then
-  "Platform not supported", then "probe ... failed with error -22". The
-  fix adds the SSID to the config table and the property table using
-  `generic_dsd_config`, with the same parameters as 103C8CDE.
-  **Record:** the laptop's ACPI `_DSD` lacks usable CS35L41 properties,
-  so without an override entry one amplifier never probes and half the
-  speakers produce no sound.
-- **1.4 Hidden fix?** Not hidden. This is an explicit hardware-
-  enablement quirk for broken firmware. **Record:** hardware quirk /
-  workaround category.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `net: ethernet: cortina:` is the subsystem prefix.
+“Bound” is the action. The stated intent is to limit RX descriptor work
+per NAPI poll. |
+| 1.2 Tags | The commit has three trailers, in order. `Signed-off-by:
+Linus Walleij <linusw@kernel.org>`, `Link:` to the v2 submission, and
+`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. It has no `Fixes`,
+`Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc`
+trailer. The posted v2 additionally carried `Fixes: 4d5ae32f5e1e` and
+`Assisted-by: LLM`. [Commit’s Link
+trailer](https://patch.msgid.link/20260914-b4-gemini-ethernet-
+fixes-2-v2-2-5ab39a047b90@kernel.org) · [Posted
+v2](https://lists.openwall.net/netdev/2026/09/14/430) |
+| 1.3 Body | The author describes a mismatch between the unit of work
+performed, one descriptor, and the unit charged, one frame ending at
+EOF. A missing EOF lets the poll drain its snapshot, with repeated
+logging on malformed descriptors. The message gives a maximum ring size
+of 32,768 slots. It supplies no affected release, crash trace,
+reproducer, or timing measurement. |
+| 1.4 Hidden fix | This is an explicit correctness fix. The packet
+budget remains meaningful for valid traffic, while a second limit covers
+work that can otherwise go uncharged. |
 
-### Phase 2: Diff
-- **2.1 Scope.** One file, +2 lines: one row in `cs35l41_config_table[]`
-  and one in `cs35l41_prop_model_table[]`. No code change. **Record:**
-  single-file data-only change.
-- **2.2 Flow.**
-  - Before: for SSID 103C8F07, `cs35l41_add_dsd_properties()` finds no
-    row and returns -ENOENT. The driver then falls back to
-    `cs35l41_hda_parse_acpi()`, which fails at "cirrus,dev-index"
-    (cs35l41_hda.c:1814/1906/1938).
-  - After: the lookup finds the row, `generic_dsd_config()` fills
-    `hw_cfg` from the table, and probe succeeds.
-  - The new row is only used when the SSID matches.
-  - **Record:** affects only probe on this one SSID.
-- **2.3 Mechanism.** **Record:** category h (hardware workaround / quirk
-  table entry).
-- **2.4 Quality.** The parameters are identical to existing HP 2-amp
-  INTERNAL-boost entries. No other machine can be affected because
-  matching is an exact `strcasecmp` on the SSID. **Record:** obviously
-  correct, essentially zero regression risk.
-  - One caveat: Cirrus later corrected this row's boost peak from 3900
-    to 4000 mA (mainline 2aa774d278af7, see 3.3).
+### Phase 2 — Diff
 
-### Phase 3: Git history
-- **3.1 Blame.** The `generic_dsd_config` / override infrastructure is
-  long established and present in this tree. The Realtek codec quirk for
-  this machine, `SND_PCI_QUIRK(0x103c, 0x8f07, "HP Agusta G7KX",
-  ALC287_FIXUP_CS35L41_I2C_2)` at
-  `sound/hda/codecs/realtek/alc269.c:7926`, came from 8dbbd39d0605b9
-  (2026-03-30) and is in 7.3.6. **Record:** 7.3.6 already routes this
-  laptop to cs35l41 but lacks the property override, so the bug is live
-  here.
-- **3.2 Fixes: tag.** Not applicable: there is none.
-- **3.3 Related history.** In mainline, before this commit, the file got
-  7cd9f9f4e1f5f, 12455e2b8c3ae and e72cc359a603d (which adds 103C8E60).
-  After it came fd86c06ad6147, e0f6c0c60adc7, and 2aa774d278af7
-  ("Correct Boost values for several laptops with overridden ACPI").
-  That last one changes 103C8F07's peak from 3900 to 4000 and also
-  touches 103C8CDD/8CDE/8E60. None of these are in 7.3.6. **Record:**
-  standalone; there is one follow-up correction worth noting.
-- **3.4 Author.** Zhang Heng (Kylin) is an occasional HDA quirk
-  contributor. The patch was applied by the subsystem maintainer.
-- **3.5 Dependencies.** Nothing is needed functionally. The diff context
-  includes the 103C8E60 line, which does not exist in 7.3.6. **Record:**
-  no functional prerequisites; context conflict only.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/net/ethernet/cortina/gemini.c`,
+with **21 additions and 11 deletions**. The changes touch an include and
+three private functions: `gmac_get_queue_page()`, `gmac_rx()`, and
+`gmac_napi_poll()`. |
+| 2.2 Hunk behavior | The include supplies `net_ratelimit()`. The page
+lookup helper rate-limits its missing-page-list error. `gmac_rx()` gains
+a reschedule output, computes the descriptor allowance once from the
+incoming packet budget, and checks `consumed` on each iteration. It
+rate-limits the zero-DMA-address, missing-mapping, and zero-length
+messages. At exit it records whether both packet budget and pending
+descriptors remain. `gmac_napi_poll()` uses that result to skip the exit
+statistic and NAPI completion, keep the RX interrupt masked, and return
+the original budget when another poll is needed. |
+| 2.3 Mechanism | Every descriptor increments `consumed`. Only EOF
+decrements `budget`, including on the drop path. The old `MAX_SKB_FRAGS`
+check limits fragments attached to one skb, but dropping that skb still
+advances to the next descriptor. The new loop condition bounds the
+entire poll. [Local RX loop]( /home/sasha/linux-
+cve/drivers/net/ethernet/cortina/gemini.c:1478) |
+| 2.4 Quality | The driver saves the partial skb, fragment index, drop
+state, and read pointer before returning. Free-queue refill uses the
+actual descriptor count. A drained snapshot completes normally when
+packet budget remains. A zero budget consumes no RX descriptor and skips
+completion. The principal regression-sensitive point is the transition
+between NAPI ownership and IRQ re-enable. [Local NAPI
+contract](/home/sasha/linux-cve/Documentation/networking/napi.rst:83) |
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig -a`: one revision only (v1, 2026-10-16). Takashi Iwai
-  replied "Applied to for-next branch now." There were no objections,
-  NAKs or stable discussion.
-- **4.2** The patch went to linux-sound and was applied by the
-  maintainer.
-- **4.3** I did not fetch the bugzilla page; its contents are
-  UNVERIFIED. A lore search for 103C8F07 found linux-firmware 20260410
-  update mails that mention the SSID, so DSP firmware for this machine
-  appears to be distributed. Only the subject matched; I did not open
-  those mails.
-- **4.4** The boost-correction thread: Stefan Binding (Cirrus) posted it
-  and Takashi applied it, with no stable tag.
-- **4.5** No stable-list discussion found.
+### Phase 3 — Git history
 
-### Phase 5: Code semantics
-- **5.1** No functions change; two static tables are extended.
-- **5.2** Lookup happens in `cs35l41_add_dsd_properties()`, called from
-  the cs35l41 HDA probe path (cs35l41_hda.c:1938). It runs once per
-  amplifier at device probe.
-- **5.3** `generic_dsd_config()` matches the SSID, checks the ACPI
-  companion, adds GPIO mappings if `_DSD` is absent, and fills `hw_cfg`.
-- **5.4** Reached at boot or module load on this laptop. No userspace
-  trigger is needed: it is always hit on this machine.
-- **5.5** Dozens of identical HP and ASUS rows exist. This is the
-  standard pattern, and such rows have routinely gone to stable.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `4d5ae32f5e1e` introduced the snapshot walk and EOF-
+dependent budget consumption in the original Gemini driver. The file is
+absent at v4.15 and present with that loop at v4.16-rc1, making
+**v4.16** the first mainline release affected. |
+| 3.2 Introducing commit | The `Fixes` target from the posted patch is
+an ancestor of local `HEAD`. Its original loop charged successfully
+delivered EOFs. Later, `b856c552f556` made dropped frames count at EOF
+too. That fixed accounting for bad *completed* frames while leaving the
+missing-EOF case reachable. |
+| 3.3 Related history | `a0de06d0da78` corrected the work count,
+`baa26841cb9a` moved RX updates before NAPI completion, `6520198c430c`
+counted drops once per frame, and `e89e88ad41d9` counted descriptors for
+refill. All are local ancestors. |
+| 3.4 Author | Linus Walleij is a listed Gemini co-maintainer and
+authored the related RX fixes. Jakub Kicinski is a listed networking-
+driver maintainer and signed the commit. [Gemini
+maintainers](/home/sasha/linux-cve/MAINTAINERS:2876) · [Networking
+maintainers](/home/sasha/linux-cve/MAINTAINERS:18896) |
+| 3.5 Dependencies | The candidate uses the existing descriptor counter
+and the per-port state needed to resume a partial frame. Both exist
+locally. Its series companion, `1dd85662fee6`, changes an interrupt-
+status acknowledgement in `gmac_irq()`. It is independent of the
+descriptor limit and is also present locally. |
 
-### Phase 6: This tree (v7.3.6)
-- **6.1** The file and infrastructure exist. 103C8F07 is absent from
-  both tables, and the Realtek-side quirk is present, so the bug is
-  present here.
-- **6.2** `git apply --check` fails on context. `patch -F3` succeeds but
-  drops the rows at arbitrary positions (after 104312AF and after
-  10431EE2). That works, because lookup is a linear search over the
-  whole table, but it is sloppy. **Record:** trivial manual backport:
-  insert both rows directly after 103C8CDE.
-- **6.3** No earlier fix for this SSID exists in the tree.
+### Phase 4 — Mailing-list evidence
 
-### Phase 7: Subsystem
-- **7.1** HDA side-codec driver for CS35L41 amplifiers on specific
-  laptops. **Record:** PERIPHERAL, limited to one hardware model.
-- **7.2** The tables are very actively extended, with frequent SSID
-  additions.
+| Step | Record: |
+|---|---|
+| 4.1 Revisions and review | The archive contains v1 on September 9 and
+v2 on September 14, 2026. Simon Horman reported that v1 failed to apply
+in CI and asked for a repost. Walleij’s v2 cover letter identifies the
+missing merge-base prerequisites. Patchwork records the same patch hash
+for both revisions and maps v2 to `c5faf1d4df8f`. The retrieved
+discussion contains no technical NAK of the descriptor limit. [v1 review
+exchange](https://patchwork.kernel.org/api/1.3/covers/14148772/comments/
+) · [v2 cover letter](https://lists.openwall.net/netdev/2026/09/14/428)
+· [v2 commit
+match](https://patchwork.kernel.org/api/1.3/patches/14815481/) |
+| 4.2 Recipients and tests | The submission went to Hans Ulli Kroll,
+Andrew Lunn, David Miller, Eric Dumazet, Jakub Kicinski, Paolo Abeni,
+and Michał Mirosław, with `netdev` copied. There was no formal review or
+hardware-test trailer. Patchwork recorded successful 32-bit, Clang, and
+allmodconfig build checks. It also recorded a missing ARM-list Cc
+warning and warnings on aggregate CI runs. [Submission
+headers](https://lists.openwall.net/netdev/2026/09/14/430) · [CI
+checks](https://patchwork.kernel.org/api/1.3/patches/14815481/checks/) |
+| 4.3 Bug report | The commit links to the patch submission. I found no
+separate user report, syzbot report, measured poll delay, or affected-
+user count for this condition. |
+| 4.4 Series | This was patch 2/2. Patch 1 acknowledges an RX FIFO
+overrun using the correct status bit. The local source and apply check
+establish that the descriptor fix can be taken independently. [Series
+cover](https://lists.openwall.net/netdev/2026/09/14/428) |
+| 4.5 Stable discussion | The stable-list subject search returned no
+matches for this candidate. A broader Cortina/EOF/descriptor query found
+the earlier drop-accounting patch. I found no stable-specific
+nomination, objection, or reason to exclude this fix. |
 
-### Phase 8: Impact and risk
-- **8.1** Affects owners of the HP OmniBook 7 14-hg0xxx only.
-- **8.2** Triggers on every boot on that machine.
-- **8.3** Failure mode: one internal speaker is permanently silent.
-  **Record:** MEDIUM; a functional hardware defect, not a crash.
-- **8.4** Benefit: restores audio on a shipping laptop. Risk: about
-  zero, since it is a data-only row matched by an exact SSID.
-  **Record:** favourable.
-  - The boost peak this patch sets (3900 mA) is lower than the 4000 mA
-    Cirrus later declared correct. I have not verified what practical
-    effect a 100 mA lower peak limit has.
+### Phase 5 — Code semantics and reachability
 
-### Phase 9: Synthesis
-- **For:**
-  - Standard hardware-quirk exception.
-  - Tested on the real hardware and applied by the maintainer.
-  - 2 data lines, and the bug is live in 7.3.6.
-- **Against:**
-  - Needs a trivial context adjustment.
-  - The boost value was later revised by 2aa774d278af7. If 2aa774d278af7
-    is also considered, its 103C8F07 hunk would need adapting for 7.3.y
-    (it also changes 103C8E60, which is absent here).
-- **Stable rules:**
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `gmac_get_queue_page()` looks up a DMA buffer page.
+`gmac_rx()` consumes descriptors and assembles frames.
+`gmac_napi_poll()` controls completion, refill, and the work count
+reported to NAPI. |
+| 5.2 Callers | `gmac_napi_poll()` is the sole caller of `gmac_rx()` and
+is registered by `gemini_ethernet_port_probe()`. Both `gmac_rx()` and
+`gmac_cleanup_rxq()` call the page lookup helper. The latter runs during
+interface shutdown and open-error cleanup. [Callback
+registration](/home/sasha/linux-
+cve/drivers/net/ethernet/cortina/gemini.c:2562) · [Cleanup
+caller](/home/sasha/linux-cve/drivers/net/ethernet/cortina/gemini.c:790)
+|
+| 5.3 Callees | The lookup scans `freeq_pages`. RX reads the hardware
+queue pointers, handles skb fragments, calls `napi_gro_frags()` on
+delivery, releases pages on drops, and writes back the read pointer. The
+poll callback calls `geth_fill_freeq()`, `napi_complete_done()`, and
+`gmac_enable_rx_irq()` as appropriate. |
+| 5.4 Reachability | Opening the port registers `gmac_irq()` and enables
+NAPI and DMA. An RX queue interrupt masks RX interrupts and schedules
+NAPI directly or through the coalescing timer. The networking core then
+calls the registered poll function. Ordinary reception reaches this
+code. I found no evidence that ordinary packets or an unprivileged
+application can force the hardware to omit EOF. [RX interrupt
+path](/home/sasha/linux-cve/drivers/net/ethernet/cortina/gemini.c:1779)
+· [Port open](/home/sasha/linux-
+cve/drivers/net/ethernet/cortina/gemini.c:1844) |
+| 5.5 Similar patterns | The Cortina directory contains one RX NAPI poll
+loop. The nearby cleanup loop also walks a ring snapshot, but its
+purpose is to release the queue during teardown. Its separate missing-
+page diagnostic is outside the poll path. |
 
-| # | Criterion | Result |
+### Phase 6 — Applicability to the checkout
+
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138`. The local loop still tests `budget && w != r` and
+decrements budget only under `EOF_BIT`. [Loop
+condition](/home/sasha/linux-
+cve/drivers/net/ethernet/cortina/gemini.c:1478) · [Budget
+charge](/home/sasha/linux-
+cve/drivers/net/ethernet/cortina/gemini.c:1571) |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check --index`
+passed. The only `gemini.c` difference between the candidate’s parent
+and local `HEAD` is the unrelated overrun-acknowledgement line. I
+applied the patch to a temporary copy of local `HEAD` and compiled
+`gemini.o` with `ARCH=arm LLVM=1` and `gemini_defconfig`. |
+| 6.3 Equivalent fixes | The related local fixes count completed frames
+and consumed buffers. Neither places `consumed` in the loop condition or
+requests another poll on descriptor exhaustion. The candidate itself is
+not an ancestor of `HEAD`. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** in system-wide scope. This is the
+Ethernet datapath for Cortina/StorLink Gemini hardware, gated by
+`CONFIG_GEMINI_ETHERNET`. [Driver Kconfig](/home/sasha/linux-
+cve/drivers/net/ethernet/cortina/Kconfig:14) |
+| 7.2 Activity | The path-limited 20-commit history shows active RX
+maintenance in May and September 2026, including fragment carry-over,
+budget accounting, refill, and interrupt handling. The underlying loop
+predates that work. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users running the Gemini Ethernet driver on an active
+port. |
+| 8.2 Trigger | The descriptor cap matters when a ring snapshot contains
+more descriptor work than the allowance and too few EOFs to exhaust the
+packet budget first. The default ring has **512 slots**. With the
+registered NAPI weight of 64 and `gemini_defconfig` fragment limit of
+17, the cap is **1,088 descriptors**. At those defaults, rate-limiting
+is the immediate benefit. The cap matters for larger configured rings,
+advertised up to **32,768 slots**, or smaller poll budgets. Trigger
+frequency on hardware is unknown. [Ring defaults](/home/sasha/linux-
+cve/drivers/net/ethernet/cortina/gemini.c:69) · [Ring
+maximum](/home/sasha/linux-
+cve/drivers/net/ethernet/cortina/gemini.c:2205) · [NAPI
+weight](/home/sasha/linux-cve/include/linux/netdevice.h:2899) |
+| 8.3 Severity | **MEDIUM.** A poll can perform a long sequence of
+descriptor operations and repeated error prints before the networking
+core gets to check its softirq time limit. This can delay other receive
+work on that CPU. The snapshot bounds the old walk for valid ring
+indices. I found no measured stall, panic, corruption, or security
+impact. [Core time-budget check](/home/sasha/linux-
+cve/net/core/dev.c:8091) |
+| 8.4 Balance | **Moderate benefit, low regression risk.** The patch
+bounds a specific source of receive latency and log flooding. It
+preserves actual frame and descriptor accounting. The trade-offs are an
+additional poll when the cap is reached and suppression of repeated
+diagnostics. |
+
+### Phase 9 — Synthesis
+
+**9.1 Record:** The evidence for backporting is the local EOF-only loop,
+the size of the configurable ring, the core’s between-poll time check,
+the clean application, and successful ARM compilation and callback
+tests. The limits on the benefit are the smaller default ring, hardware-
+specific scope, and lack of a measured field incident. Hardware
+frequency and worst-case latency remain unresolved.
+
+**9.2 Record:** I applied the requested criteria against the checkout’s
+[stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:7).
+
+| Criterion | Result | Evidence |
 |---|---|---|
-| 1 | Obviously correct and tested | PASS (tested on the hardware) |
-| 2 | Real bug | PASS (bugzilla #222124, right speaker dead) |
-| 3 | Important | PASS (falls under the quirk exception: hardware non-
-functional) |
-| 4 | Small | PASS (+2 lines) |
-| 5 | No new features or APIs | PASS |
-| 6 | Applies to this tree | PASS with a trivial context fix |
+| Obviously correct and tested | **PASS** | The loop and completion
+conditions agree with the NAPI contract. The ARM driver built, and seven
+isolated callback cases passed. Hardware behavior was not tested. |
+| Fixes a real bug | **PASS** | A pending descriptor advances the ring
+even when it consumes no packet budget. Several error paths can print
+once per descriptor. |
+| Important issue | **PASS** | Bounding receive work and repeated
+logging addresses a concrete availability and latency issue of medium
+severity. |
+| Small and contained | **PASS** | One driver, three private functions,
+32 changed lines. The standard three-line-context rendering has 104
+hunk-body lines. The identical change with two context lines is 97 lines
+including headers and also passes the apply check. |
+| No new features or APIs | **PASS** | The interface change is private
+to `gmac_rx()` and its sole caller. |
+| Applies to the local tree | **PASS** | Verified against the index and
+by compiling the patched local source without adjustment. |
 
-- **Exception category:** hardware quirk / workaround.
+**9.3 Record:** No exception category is needed. This is a receive-path
+correctness fix.
+
+**9.4 Record:** Recommend inclusion in v7.3.6 on the demonstrated work
+bound and clean local fit. The decision does not depend on an assumed
+crash, exploit, or stable nomination.
 
 ### Verification
-- [Phase 6] `git describe HEAD` gives v7.3.6; Makefile is 7.3.6.
-- [Phase 6] `grep` found no 103C8F07 and no 103C8E60 in the local file;
-  103C8CDE is at lines 87 and 513.
-- [Phase 3] `git blame` on `alc269.c:7926`: the 0x8f07 CS35L41_I2C_2
-  quirk is from 8dbbd39d0605b9, an ancestor of HEAD.
-- [Phase 3] `git merge-base --is-ancestor`: none of 7cd9f9f4e1f5f,
-  12455e2b8c3ae, e72cc359a603d, fd86c06ad6147, e0f6c0c60adc7 or
-  2aa774d278af7 is in the tree.
-- [Phase 3] `git show 2aa774d278af7`: changes 103C8F07 from 3900 to 4000
-  mA. No stable tag. It is in next-20261119.
-- [Phase 3] Upstream commit 85ef6509bfc1e, first in next-20261019.
-- [Phase 2/5] Read `cs35l41_add_dsd_properties()` and
-  `generic_dsd_config()`: exact SSID `strcasecmp` match with a linear
-  scan, and the fallback to `cs35l41_hda_parse_acpi()` that gives the
-  "cirrus,dev-index" error.
-- [Phase 6] `git apply --check` fails at line 86. `patch -F3` dry run on
-  a copy succeeds, but the rows land in wrong positions.
-- [Phase 4] `b4 dig -a`: single v1. The thread mbox has only Takashi's
-  "Applied to for-next" reply.
-- [Phase 4] `b4 dig` on 2aa774d278af7: Cirrus author, applied by
-  Takashi, no stable discussion.
-- [Phase 4] `lei` search for 103C8F07: only these patches plus linux-
-  firmware 20260410 mails (subject match only, not opened).
-- UNVERIFIED: the bugzilla #222124 contents; the practical audio effect
-  of a 3900 vs 4000 mA boost peak.
+
+| Phase | Checks performed and results |
+|---|---|
+| 1 | Checked the repository root, `HEAD`, `git describe`, and Makefile
+version. Path-limited subject searches located the upstream commit. Read
+its full message and compared its trailers with the posted v2. |
+| 2 | Compared the supplied preimage and postimage with `git diff-tree`,
+`git diff`, and `--numstat`. Read the local RX loop, error branches,
+state writeback, and callback. Verified the rate-limiter declarations
+and implementations. |
+| 3 | Ran line-limited `git blame`, inspected the introducing driver and
+later EOF-accounting diff, and checked release-tag file contents. Ran
+path-limited file, function, and author histories. Used `git merge-base
+--is-ancestor` to verify the named prerequisites and checked maintainer
+roles. |
+| 4 | `b4 dig -c` and `-w` encountered HTTP 503, including on retry.
+`-a` recovered partial revision information. Direct archive fetches also
+failed. `lei` retrieved both complete threads, and Patchwork supplied
+the revision hashes, comments, commit match, and CI results. Initial
+quoted stable searches timed out. The successful subject and mechanism
+searches gave the results in 4.5. |
+| 5 | Semcode was unavailable. `git grep`, `rg`, and source inspection
+traced registration, IRQ and timer scheduling, the poll callback, page
+lookup, cleanup, and the NAPI core’s repoll path. Searched the Cortina
+directory for sibling poll loops. |
+| 6 | Compared the candidate parent’s file with `HEAD`, searched related
+local fixes, and ran both apply checks. Two preliminary scratch builds
+lacked unrelated kernel build inputs. After including them, the target
+produced a 32-bit ARM EABI5 `gemini.o` with `CONFIG_GEMINI_ETHERNET=y`.
+The checkout’s driver file remained unchanged. |
+| 7 | Read the driver Kconfig, Makefile, `MAINTAINERS`, and last 20
+directory commits to verify hardware scope and maintenance activity. |
+| 8 | Checked the ring allocation, default order, ethtool maximum, NAPI
+registration weight, fragment configuration, and core time-limit check.
+These establish the work bounds. Field frequency, elapsed latency, and
+unprivileged control of EOF are **unverified**. |
+| 9 | Read the local stable rules and counted both diff renderings.
+Tested the actual patched `gmac_napi_poll()` body with mocked RX results
+and core helpers. All seven cases passed, covering zero budget, empty
+ring, under-budget completion, declined completion, full packet budget,
+and descriptor exhaustion with zero or some completed frames. These are
+callback tests. On-device DMA and IRQ behavior remain **unverified**. |
 
 **YES**
 
- sound/hda/codecs/side-codecs/cs35l41_hda_property.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/net/ethernet/cortina/gemini.c | 32 ++++++++++++++++++---------
+ 1 file changed, 21 insertions(+), 11 deletions(-)
 
-diff --git a/sound/hda/codecs/side-codecs/cs35l41_hda_property.c b/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
-index 5c390ffbe74c9..c50c7e6895336 100644
---- a/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
-+++ b/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
-@@ -86,6 +86,7 @@ static const struct cs35l41_config cs35l41_config_table[] = {
- 	{ "103C8CDD", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4100, 24 },
- 	{ "103C8CDE", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 3900, 24 },
- 	{ "103C8E60", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4500, 24 },
-+	{ "103C8F07", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 3900, 24 },
- 	{ "104312AF", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 1, 2, 0, 1000, 4500, 24 },
- 	{ "10431433", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4500, 24 },
- 	{ "10431463", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4500, 24 },
-@@ -543,6 +544,7 @@ static const struct cs35l41_prop_model cs35l41_prop_model_table[] = {
- 	{ "CSC3551", "103C8CDD", generic_dsd_config },
- 	{ "CSC3551", "103C8CDE", generic_dsd_config },
- 	{ "CSC3551", "103C8E60", generic_dsd_config },
-+	{ "CSC3551", "103C8F07", generic_dsd_config },
- 	{ "CSC3551", "104312AF", generic_dsd_config },
- 	{ "CSC3551", "10431433", generic_dsd_config },
- 	{ "CSC3551", "10431463", generic_dsd_config },
+diff --git a/drivers/net/ethernet/cortina/gemini.c b/drivers/net/ethernet/cortina/gemini.c
+index 2dd2fa801829c..2fe7fd0202d26 100644
+--- a/drivers/net/ethernet/cortina/gemini.c
++++ b/drivers/net/ethernet/cortina/gemini.c
+@@ -16,6 +16,7 @@
+ #include <linux/kernel.h>
+ #include <linux/init.h>
+ #include <linux/module.h>
++#include <linux/net.h>
+ #include <linux/platform_device.h>
+ #include <linux/spinlock.h>
+ #include <linux/slab.h>
+@@ -736,7 +737,8 @@ gmac_get_queue_page(struct gemini_ethernet *geth,
+ 	mapping = addr & PAGE_MASK;
+ 
+ 	if (!geth->freeq_pages) {
+-		dev_err(geth->dev, "try to get page with no page list\n");
++		dev_err_ratelimited(geth->dev,
++				    "try to get page with no page list\n");
+ 		return NULL;
+ 	}
+ 
+@@ -1441,7 +1443,7 @@ static struct sk_buff *gmac_skb_if_good_frame(struct gemini_ethernet_port *port,
+ }
+ 
+ static unsigned int gmac_rx(struct net_device *netdev, unsigned int budget,
+-			    unsigned int *freeq_consumed)
++			    unsigned int *freeq_consumed, bool *reschedule)
+ {
+ 	struct gemini_ethernet_port *port = netdev_priv(netdev);
+ 	unsigned short m = (1 << port->rxq_order) - 1;
+@@ -1449,6 +1451,8 @@ static unsigned int gmac_rx(struct net_device *netdev, unsigned int budget,
+ 	void __iomem *ptr_reg = port->rxq_rwptr;
+ 	unsigned int frag_nr = port->rx_frag_nr;
+ 	struct sk_buff *skb = port->rx_skb;
++	/* Bound malformed chains while allowing maximum fragments per frame. */
++	unsigned int desc_limit = budget * MAX_SKB_FRAGS;
+ 	unsigned int consumed = 0;
+ 	unsigned int frame_len, frag_len;
+ 	struct gmac_rxdesc *rx = NULL;
+@@ -1475,7 +1479,7 @@ static unsigned int gmac_rx(struct net_device *netdev, unsigned int budget,
+ 	r = rw.bits.rptr;
+ 	w = rw.bits.wptr;
+ 
+-	while (budget && w != r) {
++	while (budget && consumed < desc_limit && w != r) {
+ 		page = NULL;
+ 		rx = port->rxq_ring + r;
+ 		word0 = rx->word0;
+@@ -1502,15 +1506,18 @@ static unsigned int gmac_rx(struct net_device *netdev, unsigned int budget,
+ 		}
+ 
+ 		if (!mapping) {
+-			netdev_err(netdev,
+-				   "rxq[%u]: HW BUG: zero DMA desc\n", r);
++			if (net_ratelimit())
++				netdev_err(netdev,
++					   "rxq[%u]: HW BUG: zero DMA desc\n",
++					   r);
+ 			goto err_drop;
+ 		}
+ 
+ 		/* Freeq pointers are one page off */
+ 		gpage = gmac_get_queue_page(geth, port, mapping + PAGE_SIZE);
+ 		if (!gpage) {
+-			dev_err(geth->dev, "could not find mapping\n");
++			dev_err_ratelimited(geth->dev,
++					    "could not find mapping\n");
+ 			goto err_drop;
+ 		}
+ 		page = gpage->page;
+@@ -1535,7 +1542,7 @@ static unsigned int gmac_rx(struct net_device *netdev, unsigned int budget,
+ 		if (frag_nr == MAX_SKB_FRAGS)
+ 			goto err_drop;
+ 
+-		if (frag_len == 0)
++		if (frag_len == 0 && net_ratelimit())
+ 			netdev_err(netdev, "Received fragment with len = 0\n");
+ 
+ 		skb_fill_page_desc(skb, frag_nr, page, page_offs, frag_len);
+@@ -1579,6 +1586,7 @@ static unsigned int gmac_rx(struct net_device *netdev, unsigned int budget,
+ 	port->rx_frag_nr = frag_nr;
+ 	port->rx_dropping = dropping;
+ 	*freeq_consumed = consumed;
++	*reschedule = budget && w != r;
+ 	writew(r, ptr_reg);
+ 	return received;
+ }
+@@ -1590,12 +1598,13 @@ static int gmac_napi_poll(struct napi_struct *napi, int budget)
+ 	unsigned int freeq_threshold;
+ 	unsigned int freeq_consumed;
+ 	unsigned int received;
++	bool reschedule;
+ 
+ 	freeq_threshold = 1 << (geth->freeq_order - 1);
+ 	u64_stats_update_begin(&port->rx_stats_syncp);
+ 
+-	received = gmac_rx(napi->dev, budget, &freeq_consumed);
+-	if (received < budget)
++	received = gmac_rx(napi->dev, budget, &freeq_consumed, &reschedule);
++	if (!reschedule && received < budget)
+ 		++port->rx_napi_exits;
+ 
+ 	u64_stats_update_end(&port->rx_stats_syncp);
+@@ -1606,10 +1615,11 @@ static int gmac_napi_poll(struct napi_struct *napi, int budget)
+ 		geth_fill_freeq(geth, true);
+ 	}
+ 
+-	if (received < budget && napi_complete_done(napi, received))
++	if (!reschedule && received < budget &&
++	    napi_complete_done(napi, received))
+ 		gmac_enable_rx_irq(napi->dev, 1);
+ 
+-	return received;
++	return reschedule ? budget : received;
+ }
+ 
+ static void gmac_dump_dma_state(struct net_device *netdev)
 -- 
 2.53.0
 
