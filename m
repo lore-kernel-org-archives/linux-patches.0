@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874097;
-	b=jTWSqN3xJ67zICnj8jQUsLy8iIet2DL7/vReBc3QlylOLfg2qbix5zWux3TF6iHRTATh
-	 orUjNccpdcQx1QKb+uAtIAUF/Va+veayYdO7w/DlbwrUyIXlalbVdajT2KWgxKQWMWOCA
-	 iFMdFZCCFRNnIqpdNKuUua31IpYSVmbSXuCrxewT+FwIX6jfeWoehHze/OiazF3o2oB0A
-	 aPVsB6HEe7oTcmx0AQ9l2iuaQrY/vzATjQnUnlvKKu0hEfRQLqfOVy4Zu0aX2ZXpw0xL2
-	 HsCFVh5ZqVz70ZPD+pxJlJhgkxREpP95zLQZ5oXaGwlTPXY7vJPGGmCKWw0nc9yFUXA==
+	t=1797874098;
+	b=Ge2ZMr3zRh3Qto1hOFFQA6IC5H6TNHemMy0rGny0fdxGL2U3v33i6gwtsDILy6hjhB/W
+	 0M6MpH4IwFrtmyUjDrWgpei1mi2jPo+AIW2SFPR3PXueOs7nq1VCNjTEDdh3URRKsmbfN
+	 cebEKuDodfspRUlpQg9aqjzo2IhRY9jRS3appM5K3AUNfRtf4tr/M5iOzEzrVwbhTj+3J
+	 LGb/cj96o0T8xYO1wCMltPd0ZopCq+Pkx8xVrhpjNYcfBUz6LKBseP5zebDjEuArbbQY2
+	 vuOHczFKTQJtBrEMI3kVKb6drniT9uyhSS91t7S8U3xsupKPRaAhxk3RgYvqstMTgrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874097;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874098;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=XNm7yoIbz8WEfce/B+ap744iw3qxaYUDRbqFzB7rsdg=;
-	b=MpfFBAOWbjGGUzkoVqFWZtJo/iR1zNpd+OsFgJPdA86o0H5WAEvT6FSQGytC+YTwG02z
-	 yUa0D7wFZ2EYyVqX6BA/qAssCEn04BU0a2tM5d2AvGq/oRdfOdMc/rrjClFtPCSrQFcPD
-	 RdixEcaIjeJRxaSQH3LRS70h5kSMyWyL1tmNtg3yCeWRDdXMQKgyWCYne0sUUMu5jyuGF
-	 q/0pJUgSp5oNS7ZoC4pa10MnrLf2SS70XMW822A068oWyqm6Lg9V5X5lj/iTObb6tMsgu
-	 MRZpryWSCmAjHB4zKIAPnyqD7rjxwAwD1cFR53tkD+U3tEVtLbzMWskNi/q/1d4o7Lw==
+	bh=nrzuIFZuOnkcUM7OcPoBkDleAcQFoO/zAC2M3Z/Pxa4=;
+	b=CcSqfCVcu7UVNlwQh8LLedOnhPcW1jyAAJfIP97xHBgCGpcvhZK1RVncjUcYyLqbkw6J
+	 BZ9PnOJDB6Ul1PWXGYUt7MUdEqDFYW+m9Mblb0CzAOaoDsmLaCKVUyoSA0tCrP53YbtwO
+	 FoV/ZFDG5ycadT35+OG/35hiwH0R1EGvCTNX2pfn8PMwqXL1gfvIweWID/rAbWeDNH7El
+	 pfKjedNtBoh61lQFsuefVwNoh3xiu6Wy2bpD/nPUu+wRQMKjmI2im64g5U9yGgyCCz6bP
+	 I/LKTCCT4lDP8KNaDeQUsYSwV/WCIuQm1i0el/kJzaxQXUw/MX9XiKrSSLHZ4XSDaog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2F26iyG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WbdXbbMI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01744606C89E;
-	Mon, 21 Dec 2026 17:28:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F0416090868;
+	Mon, 21 Dec 2026 17:28:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2F26iyG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E89E1F000DD;
-	Mon, 21 Dec 2026 17:28:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WbdXbbMI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 094C01F000DB;
+	Mon, 21 Dec 2026 17:28:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874096;
-	bh=XNm7yoIbz8WEfce/B+ap744iw3qxaYUDRbqFzB7rsdg=;
+	s=k20260515; t=1797874098;
+	bh=nrzuIFZuOnkcUM7OcPoBkDleAcQFoO/zAC2M3Z/Pxa4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=a2F26iyGYnWU+aARU6+y98NFtHgvhVUdLC5y4tHRlrLQ/Gi5xMTQWGKSog1lwEunC
-	 J3feez2Lk/rssAQasZMZqhR6bxHDgnD9PsHQEjXcOeFuweEeE4PaIRDH1XYKF3DOcV
-	 VSNQrmBRqXTKLHvZqOu1wPljBOKeja+ElM8HRMax5No/N+Ih6KMDxGbUBiLV3lqMKZ
-	 /xrWBQCZTNFFfxhCw3x7jSl/L5jCc5Df4Ocdg/0hJsVIAdcjSYdnhggFonPri/evXl
-	 8+JGFYn3cLNqamoFH+jgufq6chxYCbhh1LHMYtaF6rSVZVuSOp+1vsGY7yCvSMMvrD
-	 Dwv01Sp3g32dQ==
+	b=WbdXbbMIbMtpH5XOQf97aDvY4VN/3eGNnpcCcIEa6Ww0WJ9+mpAwzFaJMNkKeOFn4
+	 L8Gl1wnvIU+VDBHuuWDCZkZwXTYpmpF6yIxPw1hyukF18eScWv20YAJETl94HK6XSF
+	 hrMPEbEku/qivHcepM3sF8HOiiO/rIj84vGNLGcf2kGN7NsHpXp8X/ZmL+GWFpODPE
+	 3cAxS7n3+eD0a0fI3RdWlA/CzBQxdS37isXbZs1c+en6qI/JnC+vr0VRSwXXymDBge
+	 MFyBuaKKskZaAaLX7QrIgvcN+YvlKKzaXq+RpeFHnV5szISnVrtaRYTXIkoNpwlFqD
+	 TokzILcdnO8Rw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: sandrees2007-ctrl <sandrees2007@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Stefano Radaelli <stefano.r@variscite.com>,
+	Alexander Herfurtner <alexander.h@variscite.com>,
+	Charles Keepax <ckeepax@opensource.cirrus.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
+	patches@opensource.cirrus.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: hda/realtek: Add quirk for Infinix BL51A7H
-Date: Mon, 21 Dec 2026 11:56:33 -0500
-Message-ID: <20261221171316.1184659-478-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: wm8904: Enable FLL when switching an active SYSCLK to FLL
+Date: Mon, 21 Dec 2026 11:56:34 -0500
+Message-ID: <20261221171316.1184659-479-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,264 +75,303 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: sandrees2007-ctrl <sandrees2007@gmail.com>
+From: Stefano Radaelli <stefano.r@variscite.com>
 
-[ Upstream commit 4e3cca6e4c445a4a3fac73100386754a58e67543 ]
+[ Upstream commit b3f452ff17788e4b4acfdbb11c55f3dbafd3602e ]
 
-The Infinix BL51A7H (Realtek ALC233, SSID 2782:a24a) has its internal
-speakers wired to pin 0x1b, but the BIOS pin configuration reports the
-speaker on 0x14 and leaves 0x1b disabled.  As a result the analog
-output is silent.
+When switching SYSCLK from MCLK to FLL, DAPM may keep SYSCLK powered
+and skip the PRE_PMU event that normally enables the FLL. This leaves
+SYSCLK sourced from a disabled FLL and can cause playback to fail.
 
-Apply the existing ALC233_FIXUP_MEDION_MTL_SPK quirk, which maps pin
-0x1b as an internal speaker.  The same quirk is already used for the
-related Colorful L1 Plus (2782:a248) and Medion E15443 (2782:4900).
+Enable FLL_OSC_ENA and FLL_ENA before selecting FLL as the SYSCLK
+source when WM8904_CLK_SYS_ENA is already set.
 
-Tested on the Infinix BL51A7H: the internal speakers work after the
-quirk.
+On VAR-SOM-MX8X, playing audio at 48 kHz followed immediately by
+8 kHz reproduced an I/O error when switching from MCLK to FLL.
+With this change, playback succeeds.
 
-Signed-off-by: sandrees2007-ctrl <sandrees2007@gmail.com>
-Link: https://patch.msgid.link/20261124132641.79890-1-sandrees2007@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Co-developed-by: Alexander Herfurtner <alexander.h@variscite.com>
+Signed-off-by: Alexander Herfurtner <alexander.h@variscite.com>
+Signed-off-by: Stefano Radaelli <stefano.r@variscite.com>
+Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
+Link: https://patch.msgid.link/20261104155832.57738-1-stefano.r@variscite.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `4e3cca6e4c44` to the checked-out **Linux v7.3.6** tree. The
-author verified that the quirk restores the Infinix BL51A7H’s internal
-speakers. This tree already has the required pin fixup. The only
-backport adjustment is to insert the upstream line after the Lunnen
-Ground 14 entry, because the neighboring Colorful entry is absent. I
-verified that the adjusted patch applies cleanly. [Patch for
-v7.3.6](/tmp/infinix-bl51a7h.l2MMKe1C/infinix-bl51a7h-v7.3.6.patch)
+**Backport `b3f452ff1778` to the checked-out Linux 7.3.6 tree.** The
+local WM8904 driver can switch a powered SYSCLK to a disabled frequency-
+locked loop (FLL). On VAR-SOM-MX8X, the author reproduced a playback I/O
+error by following 48 kHz audio immediately with 8 kHz audio and
+verified that the patch restored playback. The patch applies unchanged,
+and the patched codec object compiles against the local tree. [Original
+submission and hardware test](https://patch.msgid.link/20261104155832.57
+738-1-stefano.r@variscite.com)
+
+## Verification
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `ALSA: hda/realtek`. Action `Add`. Select an
-existing speaker-pin quirk for the Infinix BL51A7H. |
-| 1.2 Tags | `Signed-off-by: sandrees2007-ctrl <sandrees2007@gmail.com>`
-· `Link:
-https://patch.msgid.link/20261124132641.79890-1-sandrees2007@gmail.com`
-· `Signed-off-by: Takashi Iwai <tiwai@suse.de>`. These are all the
-trailers. The hardware test is recorded in the body. |
-| 1.3 Failure | The author reports that the BIOS identifies `0x14` as
-the speaker and disables `0x1b`, where the speakers are wired. The
-speakers were silent before the change and worked afterward. The report
-gives no affected kernel version or crash trace. |
-| 1.4 Fix behind the wording | “Add quirk” fixes a demonstrated loss of
-playback on hardware the driver already recognizes. |
+- **1.1 Record:** The subject prefix is `ASoC: wm8904` and the action is
+  `Enable`. The intended change is to start the FLL before switching a
+  running codec system clock to it.
+- **1.2 Record:** A file-scoped `git log` search located the exact
+  subject on `origin/master`. The commit has six trailers, in order:
+  `Co-developed-by: Alexander Herfurtner <alexander.h@variscite.com>`,
+  `Signed-off-by: Alexander Herfurtner <alexander.h@variscite.com>`,
+  `Signed-off-by: Stefano Radaelli <stefano.r@variscite.com>`,
+  `Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>`, the
+  `Link` below, and `Signed-off-by: Mark Brown <broonie@kernel.org>`.
+  There are no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or
+  stable `Cc` trailers. The hardware test is documented in the body.
+  [Commit’s Link trailer](https://patch.msgid.link/20261104155832.57738-
+  1-stefano.r@variscite.com)
+- **1.3 Record:** The author explains that Dynamic Audio Power
+  Management (DAPM) can keep SYSCLK powered between streams. Without a
+  new power-up event, the driver misses the event that normally starts
+  the FLL. The body identifies the board, rate sequence, I/O error, and
+  successful retest. It gives no tested kernel version or stack trace.
+  [Original submission](https://patch.msgid.link/20261104155832.57738-1-
+  stefano.r@variscite.com)
+- **1.4 Record:** This is an explicit functional fix despite the subject
+  verb. The same playback operation failed before the change and
+  succeeded afterward on the reported hardware.
 
-### Phase 2 — Diff
+### Phase 2 — Diff and fix quality
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `sound/hda/codecs/realtek/alc269.c`, **+1/−0**. One
-initializer in `alc269_fixup_tbl[]`. No function changes. |
-| 2.2 Before and after | During normal codec probe, the table previously
-had no entry for `2782:a24a`. The new entry selects
-`ALC233_FIXUP_MEDION_MTL_SPK` for that subsystem ID. |
-| 2.3 Mechanism | Hardware workaround. The existing `HDA_FIXUP_PINS`
-entry supplies exactly one override, `{ 0x1b, 0x90170110 }`, identifying
-a fixed internal speaker. It makes no change to `0x14`. |
-| 2.4 Quality | The override agrees with the reported wiring and
-hardware test. The match checks the vendor and all 16 subsystem-device
-bits. The one-line change introduces no new control flow. |
+- **2.1 Record:** `git show --numstat` and the diff show one hunk in
+  `wm8904_configure_clocking()`, with **14 insertions and zero
+  deletions** in `sound/soc/codecs/wm8904.c`. [Local clock configuration
+  function](/home/sasha/linux-cve/sound/soc/codecs/wm8904.c:314)
+- **2.2 Record:** The MCLK branch clears both FLL enable bits. The old
+  FLL branch sets the source-selection bit without starting the FLL. The
+  new branch checks the saved `WM8904_CLK_SYS_ENA` bit, then sets
+  `WM8904_FLL_OSC_ENA` followed by `WM8904_FLL_ENA` before the final
+  source-register update. An inactive SYSCLK still gets its FLL startup
+  from DAPM. [Local source-selection logic](/home/sasha/linux-
+  cve/sound/soc/codecs/wm8904.c:325)
+- **2.3 Record:** This is a hardware clock-sequencing defect on the
+  normal stream-configuration path. DAPM returns early when a supply’s
+  power state is unchanged, so the missing startup follows directly from
+  the local code. [DAPM power-state check](/home/sasha/linux-
+  cve/sound/soc/soc-dapm.c:2205)
+- **2.4 Record:** The two masked updates use the same registers, masks,
+  and order as the codec’s existing `PRE_PMU` handler. The guard also
+  runs when reconfiguring an already active FLL source. In that case it
+  requests the same enabled bit values. The patch adds no lock, delay,
+  allocation, or interface. Like the existing handler, it does not
+  propagate errors from these register updates. [Existing FLL startup
+  sequence](/home/sasha/linux-cve/sound/soc/codecs/wm8904.c:660)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and origin | Blame leads through the Realtek driver split
-`aeeb85f26c3b`. The original Medion fixup was introduced by
-`31917b7bd892`, first present in mainline v6.13. That dates the reusable
-fixup. The evidence does not establish a kernel commit or release that
-introduced the Infinix firmware mismatch. |
-| 3.2 `Fixes:` target | No `Fixes:` trailer. The relevant history check
-was whether the existing fixup reached this tree. `31917b7bd892` is an
-ancestor of local `HEAD`. |
-| 3.3 Related changes | Upstream `ecefaa2dc097` reused the same fixup
-for the Colorful L1 Plus. Local history also contains `4d7046b68b9c`, a
-separate Acer speaker quirk. Neither supplies code needed by the Infinix
-entry. |
-| 3.4 Author | The scoped Realtek author search found this submission
-only. The SOUND maintainers listed in this checkout are Jaroslav Kysela
-and Takashi Iwai. Iwai signed and committed the change. |
-| 3.5 Prerequisites | The fixup enum, implementation, lookup table, and
-probe path all exist locally. The Colorful entry is adjacent upstream
-diff context only. |
+- **3.1 Record:** `git blame` on the source-selection and DAPM lines,
+  followed by inspection of the original file, traces the sequence to
+  `a91eb199e4dc`, *ASoC: Initial WM8904 CODEC driver*. Ancestry checks
+  place it after v2.6.33 and in v2.6.34-rc1, v2.6.34, and local `HEAD`.
+  **v2.6.34** was the first final release containing the logic.
+- **3.2 Record:** The candidate has no `Fixes` target to follow. The
+  introduction above was established independently from blame, original
+  source, and tag ancestry.
+- **3.3 Record:** The 20-entry local file history and the candidate-
+  parent comparison showed no prerequisite series. The parent differs
+  from the local driver in DAI format advertisement and a DRC allocation
+  expression. Neither difference touches the clock function.
+- **3.4 Record:** An author-filtered `sound/soc` history search found
+  Stefano Radaelli’s earlier `d075cef4af63`, a simple-card SYSCLK
+  ordering change. This establishes prior work on ASoC clock
+  configuration. Local `MAINTAINERS` lists Liam Girdwood and Mark Brown
+  for ASoC. [ASoC maintainers](/home/sasha/linux-cve/MAINTAINERS:25662)
+- **3.5 Record:** A file-scoped FLL/SYSCLK history search found
+  `13409d27cb39`, which added automatic clock selection, and
+  `2a0bda276c64`, which handles a zero-frequency request. Both are in
+  the local history. Neither supplies the missing active-FLL enable
+  sequence. All identifiers used by the candidate already exist locally.
+  [Local clock and register definitions](/home/sasha/linux-
+  cve/sound/soc/codecs/wm8904.h:13)
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing list and review
 
-| Step | Record: |
-|---|---|
-| 4.1 Original discussion | `b4 dig` matched the patch by patch ID and
-found one revision, v1, submitted November 24, 2026. Iwai replied the
-next day confirming application. The two-message thread contains no
-objection, change request, or stable nomination. [Submission](https://pa
-tch.msgid.link/20261124132641.79890-1-sandrees2007@gmail.com) ·
-[Maintainer reply](https://lore.kernel.org/linux-sound/87wlq16n6i.wl-
-tiwai@suse.de/) |
-| 4.2 Recipients | The author sent the patch to Iwai and copied Kysela
-and `linux-sound@vger.kernel.org`. Iwai replied. There is no independent
-`Reviewed-by` or `Tested-by` trailer. |
-| 4.3 Bug report | The submission itself documents the before-and-after
-test on the named laptop. The model search found no separate user
-report. One hardware test is documented. |
-| 4.4 Series | A standalone, unnumbered patch. The revision search and
-author/subject archive search found no companion patch. |
-| 4.5 Stable discussion | A stable-archive search for `BL51A7H` or
-`2782:a24a` returned zero messages. |
+- **4.1 Record:** `b4 dig -c b3f452ff1778` matched the submission by
+  exact patch ID. `-a` found **v1, 1/1**. `-m` retrieved three messages:
+  the submission, Charles Keepax’s review, and Mark Brown’s upstream
+  application notice. The thread contains no objection, requested
+  revision, or stable nomination. Direct web and HTML fetches failed,
+  but the complete thread was readable through `b4`. [Submission](https:
+  //patch.msgid.link/20261104155832.57738-1-stefano.r@variscite.com) · [
+  Review](https://patch.msgid.link/autcy3Wqks3Q2WXv@opensource.cirrus.co
+  m)
+- **4.2 Record:** `b4 dig -w` confirmed that both ASoC maintainers,
+  Charles Keepax, `linux-sound`, `linux-kernel`, and the Cirrus patches
+  list were included. Keepax personally supplied the `Reviewed-by`.
+- **4.3 Record:** A lore query for the codec, board, and playback
+  symptom returned the submission and its quoted review. The evidence
+  establishes one tested board. The review adds no independent hardware
+  test or affected-user count.
+- **4.4 Record:** The revision listing, original subject, and maintainer
+  reply all identify a single-patch submission. Author searches also
+  found separate WM8904 board-support work. The clock fix has no series
+  companion.
+- **4.5 Record:** Stable-list public-inbox searches for the exact
+  subject and for `wm8904` with `VAR-SOM-MX8X` returned “No results
+  found.” A broader `wm8904` query returned other stable messages,
+  confirming the archive was responding. I found no stable-specific
+  technical objection or nomination in those searches.
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-| Step | Record: |
-|---|---|
-| 5.1 Changed functions | None. The changed object is the static
-`alc269_fixup_tbl[]` array. |
-| 5.2 Caller | `hda_codec_driver_probe()` invokes the registered codec
-probe. This driver registers `alc269_probe()`, covers ALC233, and passes
-the table to `snd_hda_pick_fixup()`. [HDA binding](/home/sasha/linux-
-cve/sound/hda/common/bind.c:124) · [Realtek probe](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:9458) |
-| 5.3 Callees | `snd_hda_apply_fixup()` processes `HDA_FIXUP_PINS` at
-`HDA_FIXUP_ACT_PRE_PROBE`. `snd_hda_apply_pincfgs()` calls
-`snd_hda_codec_set_pincfg()` to store the driver override. [Fixup
-dispatch](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:797) ·
-[Pin override](/home/sasha/linux-cve/sound/hda/common/codec.c:516) |
-| 5.4 Reachability | Probe applies the override before
-`alc269_parse_auto_config()`. The pin parser reads the effective
-configuration, skips disconnected pins, and records speaker pins. Users
-experience the result during ordinary playback. [Probe
-ordering](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:9481)
-· [Pin parser](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:207)
-|
-| 5.5 Similar cases | Local Medion E15443 `2782:4900` and Medion NM14LNL
-`1e39:ca14` select this exact fixup. The Colorful `2782:a248` example is
-verified in upstream history. [Local quirk table](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:8536) |
+- **5.1 Record:** Semcode was unavailable. Diff inspection identified
+  one modified function, `wm8904_configure_clocking()`.
+- **5.2 Record:** `git grep` found two direct callers,
+  `wm8904_hw_params()` and `wm8904_set_sysclk()`. Both are registered
+  codec DAI callbacks. [Hardware-parameters caller](/home/sasha/linux-
+  cve/sound/soc/codecs/wm8904.c:1399) · [Clock-selection
+  caller](/home/sasha/linux-cve/sound/soc/codecs/wm8904.c:1913) · [DAI
+  operations](/home/sasha/linux-cve/sound/soc/codecs/wm8904.c:2029)
+- **5.3 Record:** The function reads `WM8904_CLOCK_RATES_2`, updates
+  masked clock-control bits, and records the resulting rate. In
+  automatic mode, `wm8904_set_sysclk()` selects the FLL when the
+  requested clock differs from MCLK. `wm8904_set_fll()` programs the FLL
+  and restores its *previous* enable state, which can be off after MCLK
+  use. [FLL state restoration and automatic
+  selection](/home/sasha/linux-cve/sound/soc/codecs/wm8904.c:1854)
+- **5.4 Record:** The PCM `HW_PARAMS` ioctl reaches the ASoC hardware-
+  parameters handler, which dispatches to the codec DAI and then
+  `wm8904_hw_params()`. The simple-card link callback can also set the
+  codec SYSCLK from the requested sample rate. These are ordinary PCM
+  operations available to a process with access to the playback device.
+  [PCM ioctl](/home/sasha/linux-cve/sound/core/pcm_native.c:3444) ·
+  [ASoC dispatch](/home/sasha/linux-cve/sound/soc/soc-pcm.c:1243) ·
+  [Simple-card clock selection](/home/sasha/linux-
+  cve/sound/soc/generic/simple-card-utils.c:499)
+- **5.5 Record:** Searching the local driver for both enable bits found
+  the analogous oscillator-first sequence in `sysclk_event()` and the
+  saved-state restoration in `wm8904_set_fll()`. The former establishes
+  the expected startup order. The latter explains why programming a
+  frequency alone does not repair this transition.
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to the local tree
 
-| Step | Record: |
-|---|---|
-| 6.1 Local code | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The ALC233 driver and pin override are present. A search
-of `sound/` found no BL51A7H or matching subsystem-ID entry. [Existing
-fixup](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:7099) |
-| 6.2 Application | `git apply --check` rejected the original hunk. I
-retained its added line byte-for-byte and placed it after `2782:a212`,
-before `7017:2014`. The resulting patch passed `git apply --check
---whitespace=error` and `checkpatch.pl`. [Local insertion
-point](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8563) |
-| 6.3 Equivalent fix | The local table, sound-tree ID search, and path-
-limited model-history search found no equivalent Infinix fix. The
-existing Medion entry matches a different subsystem device. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, `make -s
+  kernelversion` returned `7.3.6`, and `HEAD` was `1a0388846138`. The
+  checked-out FLL branch selects the clock without enabling it.
+  [Affected line in this checkout](/home/sasha/linux-
+  cve/sound/soc/codecs/wm8904.c:341)
+- **6.2 Record:** The exact upstream diff passed `git apply --check
+  --index --verbose`. I applied it to a temporary copy of the local
+  driver and compiled `wm8904.o` against the checkout’s prepared x86-64
+  build tree. The compile succeeded without a backport adjustment.
+- **6.3 Record:** The local source, recent file history, and targeted
+  clock-fix search showed no equivalent fix. I also tested the original
+  and patched local function with mocked register I/O. With SYSCLK
+  active, the original selected FLL with both enable bits clear. The
+  patched function issued the two enables in order and had both bits set
+  at selection. With SYSCLK inactive, both versions deferred startup.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. It concerns a board-
-specific mapping in the ALSA Realtek HDA codec driver. |
-| 7.2 Activity | The last 20 local Realtek commits include recent
-speaker, microphone, and LED fixes. Examples include the ASUS ExpertBook
-speaker fix `99ccb7bc18e8` and Acer Aspire speaker fix `4d7046b68b9c`. |
+- **7.1 Record:** **PERIPHERAL**, specific to the ASoC WM8904-family I²C
+  codec driver. Kconfig and the codec Makefile gate it on
+  `CONFIG_SND_SOC_WM8904`. [Kconfig](/home/sasha/linux-
+  cve/sound/soc/codecs/Kconfig:2659) · [Build rule](/home/sasha/linux-
+  cve/sound/soc/codecs/Makefile:853)
+- **7.2 Record:** The last 20 local `sound/soc/codecs` commits showed
+  active maintenance, including October clock-gating and power-down
+  fixes. The WM8904 sequence itself is longstanding, as established by
+  blame.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Users of the matching BL51A7H audio hardware with
-the ALC269-family driver enabled through `CONFIG_SND_HDA_CODEC_ALC269`.
-|
-| 8.2 Trigger | Normal codec probe on the affected firmware establishes
-the routing. An unprivileged user with PCM playback access can encounter
-the silence during ordinary use. The quirk lookup runs at probe time. |
-| 8.3 Severity | **MEDIUM** overall. The documented failure is complete
-loss of built-in speaker playback on the affected laptop. |
-| 8.4 Trade-off | **High benefit on the affected hardware, very low
-regression risk.** The author observed restored sound, the subsystem
-match is exact, and the selected fixup changes one pin. |
+- **8.1 Record:** The affected population is users of this codec driver
+  on systems that switch from MCLK to FLL while SYSCLK remains powered.
+  The hardware report confirms VAR-SOM-MX8X.
+- **8.2 Record:** The observed trigger was immediate 48 kHz → 8 kHz
+  playback. The driver opts into delayed playback power-down, and ASoC
+  can queue that power-down, consistent with SYSCLK remaining active
+  between streams. The trigger requires ordinary PCM device access. Its
+  frequency across installations is unknown. [Codec power-down
+  setting](/home/sasha/linux-cve/sound/soc/codecs/wm8904.c:2255) · [ASoC
+  delayed playback stop](/home/sasha/linux-cve/sound/soc/soc-
+  dapm.c:4681)
+- **8.3 Record:** **MEDIUM severity.** The affected playback operation
+  fails with an I/O error. The report establishes loss of audio for that
+  operation and successful playback after the change. [Hardware report](
+  https://patch.msgid.link/20261104155832.57738-1-
+  stefano.r@variscite.com)
+- **8.4 Record:** **High benefit for affected systems, low regression
+  risk.** The patch restores a demonstrated playback operation using the
+  driver’s established power-up order. The active-clock guard, clean
+  application, successful object build, and register-order test support
+  that assessment.
 
 ### Phase 9 — Stable decision
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence balance | Hardware test, maintainer acceptance, exact ID
-match, existing implementation, and verified local application favor
-inclusion. The only integration issue was the missing context line. The
-first affected kernel, wider user count, and an independent v7.3.6
-hardware retest remain unverified. |
-| 9.2 Stable criteria | **1 PASS** — code matches the wiring correction
-and the author tested the hardware. **2 PASS** — silent speakers are a
-demonstrated user-visible bug. **3 PASS** — loss of a hardware function
-qualifies under the explicit hardware-quirk rule. **4 PASS** — one line
-in one table. **5 PASS** — no feature or API addition. **6 PASS** — the
-context-adjusted patch applies to this checkout. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) |
-| 9.3 Exception | Hardware-specific quirk in an existing driver,
-implemented by adding one subsystem ID. |
-| 9.4 Decision basis | Restoring a tested hardware function justifies
-the narrow change. The local backport needs only the Infinix entry. |
+- **9.1 Record:** Evidence for backporting includes the reproduced
+  hardware failure and recovery, matching local defect, independent code
+  review, clean application, and successful local checks. The regression
+  consideration is an additional pair of masked updates on active FLL
+  configurations. **Unverified:** the reporter’s exact kernel build,
+  prevalence beyond the reported board, and physical playback on local
+  7.3.6 hardware. The local checks covered compilation and register
+  sequencing.
+- **9.2 Record:** The candidate is an ancestor of the local
+  `origin/master` mainline ref. I checked the six requested criteria
+  against the checkout’s stable rules. [Local stable-kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:8)
 
-### Verification
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Existing startup order, author’s
+hardware retest, local register-order test |
+| Fixes a real user bug | PASS | Reproduced playback I/O error |
+| Important issue | PASS | An ordinary playback request fails completely
+on affected hardware |
+| Small and contained | PASS | 14 added lines, one function, one driver
+|
+| No new features or APIs | PASS | Uses existing clock bits and register
+API |
+| Applies to the local tree | PASS | Exact diff passed the index and
+working-tree check, and the patched object compiled |
 
-- **Phase 1.** Located the exact subject on `origin/master`. `git show
-  -s --format=fuller` verified the commit, author, committer, message,
-  test statement, and trailers.
-- **Phase 2.** `git show --numstat --patch` confirmed one insertion and
-  identified the table. Read the full local fixup, the quirk macro, the
-  ID matcher, and the HDA pin definitions to verify the pin value and
-  match scope.
-- **Phase 3.** Blamed the local fixup and both versions of the insertion
-  area. Inspected the Medion, driver-split, and Colorful commits. Used
-  `git merge-base --is-ancestor` for local membership and release
-  boundaries. Reviewed path-limited file, author, and related-subject
-  histories and the SOUND entry in `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants.
-  Read both messages from the retrieved mbox. Direct web retrieval
-  failed, but `b4` recovered the discussion and live `lei q --no-save`
-  queries verified the model, author, and stable-list search results.
-- **Phase 5.** Semcode was unavailable. Source searches and reads
-  verified codec registration, the probe callback, SSID selection, fixup
-  dispatch, pin-cache precedence, parser behavior, and sibling quirk
-  entries.
-- **Phase 6.** Checked the Makefile version, `git describe HEAD`,
-  relevant source against `HEAD`, sound-tree identifiers, and file
-  history. Dry-ran both patch forms and compared their added lines. The
-  raw diff alone drew a missing-description warning from
-  `checkpatch.pl`; the complete adjusted patch passed.
-- **Phase 7.** Read the driver Kconfig and Makefile and the latest 20
-  local commits under `sound/hda/codecs/realtek/` to verify
-  configuration, subsystem scope, and activity.
-- **Phase 8.** Checked ALSA PCM playback registration and the codec
-  probe path. The severity and risk ratings are judgments based on those
-  paths, the exact-match macro, and the author’s hardware result.
-- **Phase 9.** Checked the decision against the local stable rules.
-  Local verification covered source semantics and patch application. I
-  did not build the kernel or rerun the hardware test.
+- **9.3 Record:** No exception is needed. This corrects the existing
+  driver’s clock sequencing and qualifies as an ordinary user-visible
+  bug fix.
+- **9.4 Record:** Backport the upstream change unchanged to this
+  checkout.
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 1 +
- 1 file changed, 1 insertion(+)
+ sound/soc/codecs/wm8904.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 1765e05ad5a77..fd728ff58075d 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -8808,6 +8808,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x2782, 0xa128, "Positivo N15RPE-S", ALC269_FIXUP_LIMIT_INT_MIC_BOOST),
- 	SND_PCI_QUIRK(0x2782, 0xa212, "Lunnen Ground 14", ALC269VC_FIXUP_LUNNEN_GROUND_14),
- 	SND_PCI_QUIRK(0x2782, 0xa248, "COLORFUL L1 Plus", ALC233_FIXUP_MEDION_MTL_SPK),
-+	SND_PCI_QUIRK(0x2782, 0xa24a, "Infinix BL51A7H", ALC233_FIXUP_MEDION_MTL_SPK),
- 	SND_PCI_QUIRK(0x7017, 0x2014, "Star Labs StarFighter", ALC233_FIXUP_STARLABS_STARFIGHTER),
- 	SND_PCI_QUIRK(0x8086, 0x2073, "Intel NUC 8 Hades Canyon",
- 		      ALC700_FIXUP_INTEL_HADES_CANYON),
+diff --git a/sound/soc/codecs/wm8904.c b/sound/soc/codecs/wm8904.c
+index 9e5782e50f475..c2b3da5cf249e 100644
+--- a/sound/soc/codecs/wm8904.c
++++ b/sound/soc/codecs/wm8904.c
+@@ -338,6 +338,20 @@ static int wm8904_configure_clocking(struct snd_soc_component *component)
+ 		dev_dbg(component->dev, "Using %dHz FLL clock\n",
+ 			wm8904->fll_fout);
+ 
++		/* The SYSCLK may already be on; if source changes to FLL, ensure
++		 * FLL is enabled before selecting it as SYSCLK source.
++		 */
++		if (clock2 & WM8904_CLK_SYS_ENA) {
++			snd_soc_component_update_bits(component,
++						      WM8904_FLL_CONTROL_1,
++						      WM8904_FLL_OSC_ENA,
++						      WM8904_FLL_OSC_ENA);
++			snd_soc_component_update_bits(component,
++						      WM8904_FLL_CONTROL_1,
++						      WM8904_FLL_ENA,
++						      WM8904_FLL_ENA);
++		}
++
+ 		clock2 |= WM8904_SYSCLK_SRC;
+ 		rate = wm8904->fll_fout;
+ 		break;
 -- 
 2.53.0
 
