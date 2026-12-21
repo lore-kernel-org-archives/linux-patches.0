@@ -1,57 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873695;
-	b=bQmdNDOm0VcBKI5m9m0QNbM2X4k5jHD9ULl2zEm8a2UuuPb9ZKA0njNVOlsSDO+70XID
-	 ma9SP/zMrMP11lnlNCJK6Px/JZvycgXq3YxIb8NWMhcXV4l+2zXVWKhxMqFTkIIm2uO6A
-	 KE1SswVrmkdw7uP3EdWhizfq5VW8d36zn1UqFm5mmoN0SgCEVog2KDKkRmB1Nb/FEGq6i
-	 I3M4TJYp5guMqL1vFTwW+Eh+WIjHhAjLI4n3pQZF5IWh2pMYpAHb/au2zcJdgUt9Tr8lg
-	 eWu052mqp+eyxhoGcrgJqLrdzSr3tqVJQbuAAa0U2q62OOe2pgj82s/XAr5Jkb6DfAA==
+	t=1797873697;
+	b=nSI5NlwVh4zam1b+qz0YhF0lx0dLB8rYNBoyVNitTT/ifH2JqXB76TRS6jWW8RtUImmK
+	 jcLGfpZh+dn0+CmQgtwdhmQ1MAP6Ch1o5HzzIUR48fjz/M+MxCe1b+Vo749zZMfxgJrRL
+	 QRndCAwKDPI2icJKmbA75Q3fe6reIu2hU2keS658a8C8X9iDaMfUUVWZpMjWXeKPFmkaW
+	 hu8ghOUtMLyarAeBzUUJIvNwHRWgprhBCcdi/wTa23NeaGjB49OCSgDWlcYhor7xcy8Mz
+	 tSpKJDLYwWoxV+A8uz0DvXX22vMdWabQZy86Wie91Pn4I1tvtY5YIICAOClLkJ1repg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873695;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873697;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=GlswkERKD11/gP860i2nNFuo+aA5iSLy2GS6y1swE4U=;
-	b=bsqwNh94icQ8PsJ9HOFtQAojPqTj4VfKq1fBzyocSNhRsyhPMXGWssvOt4bU5k7Trit/
-	 UVyPsgAas0qYsuyEt9kWgFW8jaA3PyJsTnkvZVMrMoLWsz9bsZcwW7KidbCsuJfyhn8vg
-	 QumGPnb0PUL9HMrGYCmZdqwM9udRyqdvUZtuAJv/7vWZlKi+xayT4LcmIO2vSx4CaGL9E
-	 ct9qRieiRPKGJ8Q8cZz59GXoBQwSkhxV0GDitQNiOGMB3UAEW5Lg6EwUhbxk02UXzIOFe
-	 3nSAFQPbdZBBDsA1xcHSTQDoWe1dNR4VhR0x2h0alZHXDjxX3pHA44WPPVa/ZEuE5rQ==
+	bh=WknFbDyjQ9NeQ4hgpLwRH3gFCseIs6BZSkRkTpO9QOQ=;
+	b=ATjj2Fof5OZc5iS+Dqh4J31JdFnkqbPnGdWEGNSooM0qeoQkdV56MQJbW31rVb6Tv2HT
+	 LDpx8DZGEJjgmMZz9B2ZqHgICAfp2CO0UmtL0zReTKkljSAjsFqIXfwK+aSvOaJpbMKhv
+	 PruXGUyA3cGYcNxaZZnuu/VZxtVoHE3xaEW5Rn5TT4352Hl7ztoM/L5NoQJZqLxue+zuc
+	 kpx5L7y3TSoK3febpXm43s+QhIDMwR/IRBZ9ksFa17PxKezHCBCpGNZ1MpGb01OF8SLGJ
+	 KY+vgzyTsJ8BS6L/Q2pmAIlRy22Hw9/+zxTG/TWjBI2996NSARnCnGXv+Q6jqibO3bA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OSmkAi1j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eIKhAmgT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E235F60A86D8;
-	Mon, 21 Dec 2026 17:21:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15AF6606EB3F;
+	Mon, 21 Dec 2026 17:21:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OSmkAi1j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7D401F000D9;
-	Mon, 21 Dec 2026 17:21:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eIKhAmgT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 921581F000E4;
+	Mon, 21 Dec 2026 17:21:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873694;
-	bh=GlswkERKD11/gP860i2nNFuo+aA5iSLy2GS6y1swE4U=;
+	s=k20260515; t=1797873696;
+	bh=WknFbDyjQ9NeQ4hgpLwRH3gFCseIs6BZSkRkTpO9QOQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OSmkAi1jy+eMXNb7WxnvtlbW8jFcPI/jv2H80HU59ahHQbp45HYX8wYPVbuCXwRAA
-	 mKGh2pvI8uu4UVK/qbjZQyKUKrxrQb00S17pkSBzKxrrXtrKaxUHhNonN7Qc4ySBiW
-	 4QaBB2qUteiyMVt3s5DHP8/D55kZyNY7UnGHfis++F3vVnFfP6y+EKS7BP4qWbGd2b
-	 oguwduKMeupqARrJbsjPxAV1k8irzjW2GPL9d9OtbCsJC72FXV9kh3YDCkJVpe9bHS
-	 GMNIzAyFYWvSUcoP56EI5yliURPJk0QP17QAF6GbEYeIWcVdgiiehWYZbIeD0R0dk+
-	 S1797SJ2canlA==
+	b=eIKhAmgTKZWPhQr2i2nvw2/aA18uaWbht4c4v4OewiMUIhujo7FtEeWjeHNMD0Rfz
+	 ESLrDS0e0M5qXJIOCqCkGNGe6j26eOHSCSfA6dikgy/6RVoTK55Hou4PiFXUEjriKh
+	 EqtKfpBWRo69uPuUDQ4zt00O8exNnATKyXpOTjM+nI1WeAD23Ww1jhw3ZaDFR6mAmz
+	 qqhJdH1oWNsQOCS/JoKfRPWSDPdMqfuw6uNjJK4Xs5fXpKk1oReQJXsOfa1/zdm0pe
+	 smEdpQgtaUABv2FN+99d4TSY8bQw2hVRR15YFcrC4XRFPEcvF0UhB7io9rOjuK+VAT
+	 15Y+tqdu/uB+g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Karl Mehltretter <kmehltretter@gmail.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
+Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	jasowang@redhat.com,
-	virtualization@lists.linux-foundation.org,
+	andrew@lunn.ch,
+	f.fainelli@gmail.com,
+	olteanv@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] virtio_vdpa: implement synchronize_cbs()
-Date: Mon, 21 Dec 2026 11:53:05 -0500
-Message-ID: <20261221171316.1184659-270-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] net: dsa: mxl-gsw1xx: force internal PHYs into a known reset state
+Date: Mon, 21 Dec 2026 11:53:06 -0500
+Message-ID: <20261221171316.1184659-271-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,460 +75,443 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Karl Mehltretter <kmehltretter@gmail.com>
+From: Alexander Sverdlin <alexander.sverdlin@siemens.com>
 
-[ Upstream commit dd886653d2038a510a21bff476fa1be0422a4fb9 ]
+[ Upstream commit 82e2c7db0830d67d335ed4d1174fb2a9a2becb34 ]
 
-virtio_vdpa relies on the core's synchronize_rcu() fallback for callback
-synchronization. That covers IRQ handlers and sections with interrupts,
-preemption or bottom halves disabled. virtio_vdpa does not enforce any
-of those contexts when a vDPA driver invokes a callback.
+When bootstrapped with PS_NOWAIT = 0 the internal PHYs stay held in
+reset, so the driver only worked with PS_NOWAIT = 1 where they are
+released automatically.
 
-Add an SRCU domain per device and enter it around the virtqueue and
-config callbacks. Implement synchronize_cbs() with synchronize_srcu()
-so it covers the callbacks regardless of the calling context.
+Add a ->setup() hook, run before the MDIO bus is registered so PHY IDs
+are readable during the bus scan, that programs the RST_REQ PHY reset
+lines: release the PHYs of used ports and hold all other internal PHYs
+in reset. Driving both directions yields the same state regardless of
+the PS_NOWAIT bootstrap and keeps unused PHYs from staying powered.
 
-SRCU uses per-CPU reader accounting, avoiding a single callback lock
-shared by all queues. Cover the config callback too, as virtio-pci
-does for its config vector.
+A single 300ms settle delay is applied only when at least one PHY is
+released.
 
-Assisted-by: LLM
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20260908053817.26065-7-kmehltretter@gmail.com>
+Signed-off-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+Link: https://patch.msgid.link/20260929125143.2890583-1-alexander.sverdlin@siemens.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The checked-out tree is Linux 7.3.6. `virtio_vdpa` still has no
-`synchronize_cbs()` hook, so reset and shutdown fall back to
-`synchronize_rcu()` while vDPA parents invoke those callbacks from
-ordinary process context. This patch closes that hole and should be
-backported here.
+**Backport `82e2c7db0830` to the checked-out v7.3.6 tree.** Its GSW1xx
+driver registers the MDIO bus while the internal PHYs can still be held
+in reset. On a board strapped with `PS_NOWAIT=0`, that prevents
+discovery of the PHYs used by its Ethernet ports. The patch supplies the
+reset sequence the hardware requires, applies cleanly, and builds
+against this checkout. The main cost is a 300 ms wait during switch
+setup on working `PS_NOWAIT=1` boards that use an internal PHY. [Local
+switch setup](/home/sasha/linux-
+cve/drivers/net/dsa/lantiq/lantiq_gswip_common.c:690) · [MaxLinear
+GSW141 datasheet, boot
+procedure](https://www.maxlinear.com/ds/617911_gsw141_ds_rev1.13.pdf)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1:** Record: [virtio_vdpa] [implement] [per-device SRCU around
-virtqueue and config callbacks, and a `synchronize_cbs()` op that calls
-`synchronize_srcu()`].
+- **1.1 Record:** Subsystem `net: dsa: mxl-gsw1xx`. The verb is *force*.
+  The intent is to establish the required internal-PHY reset state
+  before MDIO discovery.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Alexander
+  Sverdlin <alexander.sverdlin@siemens.com>`, `Link: https://patch.msgid
+  .link/20260929125143.2890583-1-alexander.sverdlin@siemens.com`, and
+  `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. There are no
+  reporter, tester, reviewer, acknowledgment, `Fixes`, or stable
+  trailers. [Original submission](https://patch.msgid.link/2026092912514
+  3.2890583-1-alexander.sverdlin@siemens.com)
+- **1.3 Record:** The author describes two bootstrap settings. With
+  `PS_NOWAIT=1`, the hardware releases the PHYs automatically. With
+  `PS_NOWAIT=0`, the host must release them. The existing driver omits
+  that step, leaving PHY IDs unreadable during discovery. The message
+  gives no affected kernel version, crash trace, or measured power
+  saving. [Author’s submission](https://lkml.iu.edu/2609.3/12579.html)
+- **1.4 Record:** This is an explicit hardware-initialization fix.
+  Holding unused PHYs in reset is a secondary benefit. Restoring the
+  used ports is the reason to backport it.
 
-**Step 1.2:** Record: No `Fixes:`, `Reported-by:`, `Tested-by:`,
-`Reviewed-by:`, `Acked-by:`, `Link:`, or `Cc: stable`. Present tags:
-`Assisted-by: LLM`; `Signed-off-by: Karl Mehltretter
-<kmehltretter@gmail.com>`; `Signed-off-by: Michael S. Tsirkin
-<mst@redhat.com>` (virtio maintainer); `Message-ID:
-<20260908053817.26065-7-kmehltretter@gmail.com>`. That id is patch 6/6
-of `[PATCH v3 0/6] virtio: fix and add callback synchronization hooks`
-(cover letter is `-1`, this patch is `-7`).
+### Phase 2 — Diff
 
-**Step 1.3:** Record: Bug: `virtio_vdpa` never implements
-`synchronize_cbs()`, so `virtio_synchronize_cbs()` uses
-`synchronize_rcu()`. That grace period waits for RCU readers and for
-sections with preemption, interrupts, or bottom halves disabled
-(`include/linux/rcupdate.h`). vDPA parents are not required to call the
-callback in any of those contexts. Symptom: after reset or shutdown, the
-core treats callbacks as finished while one is still running, and the
-driver tears down virtqueue state underneath it. The author roots this
-in the transport, and points at virtio-pci, which already synchronizes
-its config vector the same way.
+- **2.1 Record:** Four files under `drivers/net/dsa/lantiq/`, **49
+  insertions and zero deletions**. `lantiq_gswip.h` gains 2 lines,
+  `lantiq_gswip_common.c` gains 10, `mxl-gsw1xx.c` gains 35, and `mxl-
+  gsw1xx.h` gains 2. The executable changes are in `gswip_setup()` and
+  the new `gsw1xx_setup()`.
+- **2.2 Record:** The eight hunks add an optional private callback,
+  invoke it after disabling MDIO auto-polling and before registering the
+  bus, implement the callback, install it in four variant descriptors,
+  and define the per-port reset bit. A register-access error returns
+  from setup before discovery proceeds. [Upstream commit and
+  diff](https://git.kernel.org/netdev/net-next/c/82e2c7db0830)
+- **2.3 Record:** This fixes an initialization-order bug. `phy_mask`
+  selects the internal-port reset bits. Within that mask, `~active_mask`
+  clears reset for used ports and asserts it for unused ports. The
+  variant capability functions stop the loop before the first external
+  port. The SGMII shell reset at bit 5 is outside both resulting masks.
+  [Local capability functions](/home/sasha/linux-
+  cve/drivers/net/dsa/lantiq/mxl-gsw1xx.c:530) · [Regmap mask
+  semantics](/home/sasha/linux-cve/drivers/base/regmap/regmap.c:3270)
+- **2.4 Record:** The change is contained to switch setup. One timing
+  detail matters for stable: after a successful register update, the
+  code sleeps whenever `active_mask` is nonzero, even if the selected
+  PHYs were already out of reset. I also checked the two-PHY GSW120/125
+  variants. With their physically absent ports 2 and 3 unused, the patch
+  sets both corresponding bits to one, as both datasheets require.
+  [GSW120 reset
+  register](https://www.maxlinear.com/ds/617931_gsw120_ds_rev1.8.pdf) ·
+  [GSW125 reset
+  register](https://www.maxlinear.com/ds/620247_gsw125_ds_rev1.3.pdf)
 
-**Step 1.4:** Record: This is a direct bug fix. "Implement" here fills
-in an existing optional op whose absence makes the core's post-reset
-flush a no-op for this transport.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+- **3.1 Record:** Blame and the original source trace the omission to
+  `22335939ec90`, which introduced the GSW1xx driver. Its shell-reset
+  operations addressed SGMII only. Ancestry checks place the driver in
+  v6.19-rc1 and v6.19, and outside v6.18. It is an ancestor of this
+  checkout.
+- **3.2 Record:** There is no `Fixes:` target to follow. I inspected the
+  driver-introduction commit directly and verified its membership in
+  `HEAD`.
+- **3.3 Record:** Relevant local history includes `322a1e6f3d68` for the
+  common/MMIO split, `6d6228402249` for the capability switch
+  statements, and `afe813fd89ec` for GSW150 support. All the structures
+  used by the patch exist locally. The submission is a single patch.
+- **3.4 Record:** Sverdlin previously implemented this driver’s R(G)MII
+  slew-rate configuration in `dbf24ab58fec` and tested the original
+  driver. That earlier test applies to the driver introduction. Hauke
+  Mehrtens is the listed driver maintainer. [Local MAINTAINERS
+  entry](/home/sasha/linux-cve/MAINTAINERS:14725)
+- **3.5 Record:** The patch has no missing prerequisite. The exact
+  upstream diff applied to v7.3.6, and the resulting driver objects
+  compiled.
 
-**Step 2.1:** Record: One file, `drivers/virtio/virtio_vdpa.c`. The v3
-submission is 34 insertions and 3 deletions. Functions touched:
-`virtio_vdpa_config_cb`, `virtio_vdpa_virtqueue_cb`, new
-`virtio_vdpa_synchronize_cbs`, `virtio_vdpa_config_ops`,
-`virtio_vdpa_release_dev`, `virtio_vdpa_probe`. Scope: single-file
-surgical fix. The blob of the file in this tree is `6bcf4567a9292…`,
-which is the patch's `index` line, so the preimage matches this
-checkout.
+### Phase 4 — Mailing-list investigation
 
-**Step 2.2:** Record:
-- Config callback: calls `virtio_config_changed()` with no reader
-  section → same call inside `srcu_read_lock()` / `srcu_read_unlock()`.
-- Virtqueue callback: `return vring_interrupt(0, vq)` → look up the
-  device, enter SRCU, call `vring_interrupt()`, leave SRCU, return its
-  result.
-- New `virtio_vdpa_synchronize_cbs()` → `synchronize_srcu()`. Wired into
-  `.synchronize_cbs`.
-- `release_dev`: `kfree` → `cleanup_srcu_struct()` then `kfree`.
-- `probe`: after `kzalloc_obj`, `init_srcu_struct()`; failure frees the
-  device and returns `-ENOMEM`. The `register_virtio_device()` failure
-  path still uses `put_device()` (release cleans SRCU). The path that
-  never registers cleans SRCU and frees directly.
+- **4.1 Record:** `b4 dig` matched v5 by patch ID. `-a` found v3–v5
+  under the final subject, and the changelog and downloaded threads
+  supplied v1 and v2. Andrew Lunn commented on v1. Daniel Golle
+  requested consistent reset state across strap settings, identified
+  unused ports missed by v3, and conditionally reviewed v4. V5 corrected
+  variant detection and included used DSA cascade ports. Sverdlin
+  explicitly omitted Golle’s v4 `Reviewed-by` after changing the loop.
+  V5 was the latest revision found. [V5
+  changelog](https://lkml.iu.edu/2609.3/12579.html) · [V4 discussion](ht
+  tps://lore.kernel.org/netdev/20260922104124.311334-1-
+  alexander.sverdlin@siemens.com/T/)
+- **4.2 Record:** `b4 dig -w` confirmed that Golle, Mehrtens, DSA
+  maintainers Lunn and Vladimir Oltean, networking maintainers including
+  Kicinski, Russell King, `netdev`, and `linux-kernel` received the
+  patch. The v5 thread contains the submission and application
+  notification. It supplies no independent hardware-test result.
+- **4.3 Record:** The commit links to the patch discussion. Sverdlin
+  reported the limitation himself and believed he was the only person
+  affected. An earlier message from Rasmus Villemoes independently
+  documents observing `PS_NOWAIT=0` hardware, but concerns SerDes
+  polarity. I found no second report of this specific PHY-discovery
+  failure. [Sverdlin’s
+  account](https://lists.openwall.net/netdev/2026/09/25/170) ·
+  [Villemoes’s
+  observation](https://lore.kernel.org/netdev/878qfivctr.fsf@prevas.dk/)
+- **4.4 Record:** V1–v5 are revisions of one patch. No companion patch
+  is required.
+- **4.5 Record:** **The author deliberately targeted net-next.** He said
+  the released driver worked on tested `PS_NOWAIT=1` hardware and viewed
+  `PS_NOWAIT=0` as extending board support. An automated v3 review also
+  raised the effect on working configurations. I found no stable-list
+  nomination or maintainer veto. The author’s objection is the strongest
+  evidence against backporting. [Author’s stable-suitability
+  explanation](https://lists.openwall.net/netdev/2026/09/25/170)
 
-**Step 2.3:** Record: Synchronization fix. In-flight callbacks become
-SRCU readers, so `virtio_reset_device()` and `virtio_device_shutdown()`
-wait for them in any context. Normal (not fast) `srcu_read_lock()`
-includes the memory barrier the op's contract requires: writes before
-`synchronize_cbs()` are visible to a later `vring_interrupt()`.
+### Phase 5 — Code semantics
 
-**Step 2.4:** Record: The change is small and locally correct. Init
-failure, the unregistered error path, and `put_device()` → `release` do
-not double-clean the SRCU domain. `synchronize_srcu()` sleeps; callers
-already sleep because the fallback is `synchronize_rcu()`. Reader cost
-is a per-CPU counter, which is why the author dropped a per-device
-rwlock between revisions. A callback that itself called
-`synchronize_srcu()` on this domain would deadlock; the virtio config-
-ops comment already forbids reset from a virtqueue or config callback.
+- **5.1 Record:** The modified function is `gswip_setup()`. The added
+  function is `gsw1xx_setup()`. The existing capability functions supply
+  the variant-specific port layout.
+- **5.2 Record:** The MDIO driver’s `gsw1xx_probe()` calls
+  `gswip_probe_common()`, which registers the DSA switch. DSA parses the
+  available firmware ports and assigns port roles before calling
+  `ds->ops->setup()`. Consequently, the new callback can distinguish a
+  used port from an absent or disabled one at this point. [Driver
+  probe](/home/sasha/linux-cve/drivers/net/dsa/lantiq/mxl-gsw1xx.c:778)
+  · [DSA probe ordering](/home/sasha/linux-cve/net/dsa/dsa.c:1534)
+- **5.3 Record:** The callback queries `phylink_get_caps()`, checks
+  `dsa_is_unused_port()`, calls `regmap_update_bits()` once, and
+  conditionally calls `msleep(300)`. The shared capability function
+  marks indices 0–3 internal. The GSW150 function marks 0–4 internal.
+  [Port capabilities](/home/sasha/linux-cve/drivers/net/dsa/lantiq/mxl-
+  gsw1xx.c:539) · [DSA unused-port test](/home/sasha/linux-
+  cve/include/net/dsa.h:557)
+- **5.4 Record:** For a DT-described Clause 22 PHY without a supplied
+  ID, `gswip_mdio()` registers the bus, firmware-node PHY registration
+  calls `get_phy_device()`, and `get_phy_c22_id()` reads
+  `MII_PHYSID1/2`. The MDIO parser can report a missing PHY and
+  continue. The dependent user port can then fail PHY attachment before
+  its netdevice is registered. The verified impact is loss of the
+  affected ports. [MDIO setup](/home/sasha/linux-
+  cve/drivers/net/dsa/lantiq/lantiq_gswip_common.c:187) · [PHY ID
+  reads](/home/sasha/linux-cve/drivers/net/phy/phy_device.c:1002) ·
+  [User-port setup](/home/sasha/linux-cve/net/dsa/user.c:2821)
+- **5.5 Record:** The sibling Lantiq GPHY firmware path already waits
+  300 ms before MDIO communication and documents reports of failed PHY
+  detection without a delay. The existing GSW1xx shell-reset writers
+  target the separate SGMII bit. [Sibling driver
+  delay](/home/sasha/linux-
+  cve/drivers/net/dsa/lantiq/lantiq_gswip.c:296)
 
-## Phase 3: Git history
+### Phase 6 — Local applicability
 
-**Step 3.1:** Record: Callbacks and the missing hook come from
-`c043b4a8cf3b1` ("virtio: introduce a vDPA based transport",
-2020-04-01), which is an ancestor of HEAD. `synchronize_cbs` itself
-arrived in `48b69959a8559` (2022-05-31); pci, mmio, and ccw implemented
-it in the same series. `virtio_vdpa` did not. The bug is present in this
-tree.
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
+  `1a0388846138`. The Makefile agrees. The checkout goes directly from
+  disabling auto-polling to configuring the MDIO clock and registering
+  the bus. [Local setup sequence](/home/sasha/linux-
+  cve/drivers/net/dsa/lantiq/lantiq_gswip_common.c:690)
+- **6.2 Record:** `git apply --check --verbose` succeeded for all four
+  files. Five hunks in `mxl-gsw1xx.c` had a one-line offset. No edits
+  were needed. In a temporary patched copy, Kbuild compiled the
+  MaxLinear driver, shared GSWIP code, and sibling Lantiq driver.
+- **6.3 Record:** The candidate is outside `HEAD` ancestry. Path-limited
+  history and direct inspection found no equivalent internal-PHY reset
+  fix in the checkout.
 
-**Step 3.2:** Record: No `Fixes:` tag. The related core commit that is
-in this tree is `098ef0ee55ebf` ("virtio: synchronize callbacks after
-device reset", upstream `dd75508e6fe7`). It adds
-`virtio_synchronize_cbs()` after `reset()` and states that only
-transports which implement the hook actually flush an in-flight
-callback. `f49e6cf91942`, the linux-next commit the series was rebased
-onto, is a commit object but is not an ancestor of HEAD. The behavior it
-provided is the `098ef0ee55ebf` change, which is in this tree.
+### Phase 7 — Subsystem
 
-**Step 3.3:** Record: Recent `virtio_vdpa.c` history is map ops,
-allocation helpers, and affinity fixes. None adds callback
-synchronization. Same-series patches already in this tree:
-`395c923d3946d` and `707cb4908186c` (virtio-ccw `synchronize_cbs` fixes,
-Message-IDs `…26065-2` and `…26065-3`). Remoteproc, UML, and tmfifo
-pieces of that series are not in this tree. This patch does not depend
-on them; it only uses `virtio_config_ops.synchronize_cbs` and the SRCU
-API, both present.
+- **7.1 Record:** **PERIPHERAL** in scope. This is a hardware-specific
+  Ethernet switch driver under `drivers/net/dsa/lantiq/`. Only the four
+  GSW1xx variant descriptors install the callback.
+- **7.2 Record:** The local subsystem history shows ongoing maintenance,
+  including GSW150 support, chip-ID validation, SerDes fixes, and an
+  MDIO flow-control register correction. The missing PHY reset dates to
+  the original driver.
 
-**Step 3.4:** Record: Karl Mehltretter already has virtio fixes in this
-tree (`3f9a0fceb730f` unregister UAF, `d7808b37da0a6` virtio_input
-callback ordering) and is `Reported-by` / `Tested-by` on the core reset-
-sync commit. Michael Tsirkin is listed under VIRTIO CORE in
-`MAINTAINERS` and signed off.
+### Phase 8 — Impact and risk
 
-**Step 3.5:** Record: No prerequisite commit. `TREE_SRCU` defaults on
-when `TINY_RCU` is off, and `TINY_SRCU` defaults on when `TINY_RCU` is
-on, so SRCU is built for every config. The patch applies on its own.
+- **8.1 Record:** The affected population is boards using
+  `CONFIG_NET_DSA_MXL_GSW1XX` with used internal PHYs. The local
+  binding’s GSW125 example describes two LAN ports that depend on those
+  PHYs. [Driver configuration](/home/sasha/linux-
+  cve/drivers/net/dsa/lantiq/Kconfig:14) · [GSW125 binding
+  example](/home/sasha/linux-
+  cve/Documentation/devicetree/bindings/net/dsa/lantiq,gswip.yaml:300)
+- **8.2 Record:** The trigger is switch initialization with
+  `PS_NOWAIT=0` and PHY reset still asserted. It is determined by
+  hardware state at probe. I found no ordinary unprivileged packet or
+  syscall trigger. Deployment frequency is unknown.
+- **8.3 Record:** **HIGH for the affected board.** Its configured
+  internal Ethernet ports can be unusable. The evidence establishes a
+  connectivity failure, with no reported system crash, corruption, or
+  security impact.
+- **8.4 Record:** **High benefit on affected boards, low regression
+  risk.** The register update has a bounded mask, and the code runs at
+  setup. The measurable trade-off is the requested 300 ms sleep on each
+  successful setup that uses an internal PHY, including already-working
+  boards. Physical timing and power savings were not measured here.
 
-## Phase 4: Mailing list
+### Phase 9 — Stable decision
 
-**Step 4.1:** Record: `b4 mbox` of
-`20260908053817.26065-7-kmehltretter@gmail.com` saved a 17-message
-thread. Latest revision is v3; `b4` reported no newer revision. v3
-switched virtio_vdpa from a per-device rwlock to SRCU and extended
-coverage to the config callback. Michael Tsirkin replied to the cover
-letter: "Thanks I applied since this looks like a net improvement," and
-asked the author to say which patches were tested. No NAK on this patch.
-An automated review flagged a pre-existing use-after-free if
-`find_vqs()` fails midway; Tsirkin called that a false positive because
-IRQs are not allocated yet. No reviewer added `Cc: stable` on this
-patch.
+- **9.1 Record:** Evidence for backporting includes the vendor-
+  documented reset requirement, the missing operation in v7.3.6, loss of
+  usable ports, clean applicability, and successful build and logic
+  tests. Evidence against includes the author’s narrow assessment of
+  demand, the added delay on working boards, and the lack of a v5
+  hardware-test report. The number of affected deployments remains
+  unknown.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:6)
 
-**Step 4.2:** Record: The thread went to the virtio maintainer. Tsirkin
-applied the series. Jason Wang and Eugenio Pérez are the other VIRTIO
-CORE maintainers; the saved thread does not show a separate review from
-them on this patch.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Reset polarity and ordering
+match the datasheet. The objects compiled and 34,816 simulated setup
+cases passed. Physical-switch validation remains unverified. |
+| Fixes a real user-visible bug | PASS | The existing MDIO path needs a
+responding PHY to discover the device and attach the port. |
+| Important issue | PASS | Affected boards lose the use of their
+internal Ethernet ports. |
+| Small and contained | PASS | 49 added lines across four related driver
+files, 97 lines counting ordinary diff context. |
+| No new feature or public API | PASS | An optional driver-private
+callback programs an existing register on already-matched switch models.
+|
+| Applies to this tree | PASS | Exact upstream patch applied and
+compiled against v7.3.6. |
 
-**Step 4.3:** Record: No syzbot, bugzilla, or stack trace. The concrete
-failure mode is the one already documented by `098ef0ee55ebf`: a
-callback still running while the driver tears down the queues. That
-commit is already in 7.3.6.
+- **9.3 Record:** The applicable category is hardware-specific
+  initialization for an existing driver.
+- **9.4 Record:** I give the documented loss of Ethernet service more
+  weight than the uncertain deployment count. The author identified a
+  real limitation, the hardware manual assigns the missing operation to
+  the host, and this checkout contains the code that omits it.
 
-**Step 4.4:** Record: Standalone relative to the other five patches.
-Cover letter: UML and tmfifo callbacks already run in contexts
-`synchronize_rcu()` covers; remoteproc callbacks can sleep; virtio_vdpa
-is the transport whose callback context is unconstrained. The two ccw
-patches from this series are already in this tree because they carried
-`Fixes:` tags. This one did not, which is why it is under manual review.
+### Verification
 
-**Step 4.5:** Record: No stable-list discussion of this specific patch
-turned up in the lore thread. The core hook it implements was backported
-here as `098ef0ee55ebf`.
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1:** Record: `virtio_vdpa_config_cb`,
-`virtio_vdpa_virtqueue_cb`, `virtio_vdpa_synchronize_cbs`,
-`virtio_vdpa_probe`, `virtio_vdpa_release_dev`.
-
-**Step 5.2:** Record: The two callbacks are registered with
-`ops->set_vq_cb()` and `ops->set_config_cb()` and invoked by the vDPA
-parent. `virtio_synchronize_cbs()` (`include/linux/virtio_config.h`)
-calls `.synchronize_cbs` when it is set. Call sites in this tree:
-`virtio_reset_device()` (after reset, unconditional; also before reset
-when notification hardening is on), `virtio_device_shutdown()`, and
-`virtio_device_ready()` under `CONFIG_VIRTIO_HARDEN_NOTIFICATION`.
-Drivers such as virtio_net, virtio_blk, virtio_scsi, and virtio_fs call
-`virtio_reset_device()` on remove.
-
-**Step 5.3:** Record: Callbacks call `virtio_config_changed()` and
-`vring_interrupt()`. The new op calls `synchronize_srcu()`. Probe calls
-`init_srcu_struct()`; release calls `cleanup_srcu_struct()`.
-
-**Step 5.4:** Record: Reachable on device remove, reset, and shutdown of
-a virtio device bound through vDPA. Parents that call the callback
-outside an RCU-covered section, verified in this tree:
-- `mlx5_cvq_kick_handler()` is a work item on
-  `create_singlethread_workqueue("mlx5_vdpa_wq")` and calls
-  `vringh_notify()` → `mlx5_cvq_notify()` → the virtqueue callback with
-  no `local_bh_disable()` and no interrupt disable.
-- `update_carrier()` is on that same workqueue and calls the config
-  callback the same way.
-- `pds_vdpa_notify_handler()` runs from `blocking_notifier_call_chain()`
-  (`BLOCKING_NOTIFIER_HEAD(pds_notify_chain)`) and calls the config
-  callback from process context.
-
-IRQ parents (ifcvf, vp_vdpa, eni, octep, solidrun, pds ISR, mlx5
-`mlx5_vdpa_int_handler`) and BH-disabled parents (vduse `spin_lock_bh`,
-vdpa_sim `local_bh_disable` around `vringh_notify`) are already covered
-by `synchronize_rcu()`. The workqueue and blocking-notifier paths are
-not.
-
-**Step 5.5:** Record: pci uses `synchronize_irq()` via
-`vp_synchronize_vectors()`; mmio uses `synchronize_irq()`; ccw takes the
-handler lock. virtio_vdpa is the transport in this tree that still has a
-NULL hook. No second copy of this bug in `virtio_vdpa.c`.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (`VERSION = 7`,
-`PATCHLEVEL = 3`, `SUBLEVEL = 6`). `drivers/virtio/virtio_vdpa.c` has
-the unguarded callbacks and no `.synchronize_cbs`. The bug is in this
-tree, from the 2020 driver plus the 2022 core fallback.
-
-**Step 6.2:** Record: Clean apply. Current probe, callbacks, ops table,
-and release match the patch context, and the file blob id matches.
-
-**Step 6.3:** Record: `git log --grep='synchronize_cbs' --
-drivers/virtio` shows the core flush and the pci/mmio/ccw
-implementations. Nothing in `virtio_vdpa.c` implements the hook. No
-earlier version of this fix is present.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** Record: virtio transport, `drivers/virtio/virtio_vdpa.c`.
-Criticality IMPORTANT: virtio_net, virtio_blk, and similar drivers bound
-to vDPA devices (mlx5 offload, IFC, vduse, vdpa_sim, AMD PDS).
-
-**Step 7.2:** Record: The file is still changing (map ops, allocation
-helpers, affinity). The missing hook dates from 2022, not from a commit
-that landed after 7.3 branched.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: Driver-specific. Hosts using virtio drivers on top
-of a vDPA device. mlx5_vdpa and PDS are production paths; vduse and
-vdpa_sim are software devices.
-
-**Step 8.2:** Record: Trigger is reset, remove, or shutdown while a
-parent invokes a callback from process context. Interface teardown,
-driver reload, and reboot do this. Not a typical unprivileged syscall.
-The window is real on mlx5's control-queue and link-update workqueue and
-on PDS's blocking notifier; it is timing-dependent.
-
-**Step 8.3:** Record: Failure mode is a virtqueue or config callback
-still executing after `virtio_reset_device()` has returned, while the
-virtio driver frees the queues. That is a use-after-free. Severity HIGH.
-`virtio_config_changed()` holds `config_lock` with IRQs disabled for the
-driver callback itself, so the config path is partly covered by the RCU
-fallback once that lock is taken. `vring_interrupt()` does not disable
-preemption around the driver callback, so the virtqueue path is not.
-
-**Step 8.4:** Record: Benefit is high for vDPA users because this tree
-already calls `virtio_synchronize_cbs()` after every reset and relies on
-the transport to make that wait real. Risk is low: one file, about 30
-lines, standard SRCU, no new API, clean apply. Reset waits a grace
-period, which is the point of the hook.
-
-## Phase 9: Synthesis
-
-**Step 9.1:** Record:
-- For: real use-after-free window on reset/shutdown; core fix already in
-  7.3.6 only works when the transport implements the hook; process-
-  context callers verified in mlx5 and PDS; same pattern as
-  pci/mmio/ccw; maintainer applied it; small; clean apply; SRCU always
-  built; sibling ccw fixes from the same series already in this tree.
-- Against: no crash report or `Tested-by` on this patch; maintainer
-  asked which patches were tested and the thread does not answer that;
-  some parents also flush their own work or share a lock with reset, so
-  those particular paths are already serialized inside `reset()`; hot-
-  path SRCU reader cost.
-- Unresolved: no stable@ discussion of this patch specifically; no
-  statement in the thread of which patches the author ran.
-
-The parent-side flush does not cover `virtio_device_shutdown()`, which
-synchronizes before `reset()`, and it is not a property the virtio core
-can rely on. The hook is how the core waits.
-
-**Step 9.2:**
-1. Obviously correct and tested? PASS for correctness (SRCU readers
-   around both callbacks, cleanup on every free path, maintainer
-   applied). Testing is only the author's general virtio work and the
-   core commit's `Tested-by`, not a separate tag on this patch.
-2. Fixes a real bug that affects users? PASS. Process-context callbacks
-   are in this tree, and reset already claims they are finished.
-3. Important issue? PASS. Use-after-free on device
-   reset/remove/shutdown. Severity HIGH.
-4. Small and contained? PASS. One file, 34 insertions, 3 deletions.
-5. No new features or APIs? PASS. Fills an optional op added in 2022.
-6. Can apply to the local tree? PASS. Preimage blob matches HEAD.
-
-**Step 9.3:** Record: Not a device-id, quirk, devicetree, build, or
-documentation exception. It qualifies as a normal bug fix.
-
-**Step 9.4:** Backport it. 7.3.6 already flushes callbacks after reset
-and already contains the rest of the virtio-ccw half of this series.
-`virtio_vdpa` is the transport where that flush is still
-`synchronize_rcu()`, and parents in this tree invoke the callback from
-workqueues and a blocking notifier. The patch makes that flush wait for
-those callbacks, applies as written, and does not add an API.
-
-Verification:
-- [Phase 1] Parsed the message: no Fixes/Reported-by/syzbot; SOB Michael
-  Tsirkin; Message-ID `20260908053817.26065-7-kmehltretter@gmail.com`.
-- [Phase 2] Diff is `drivers/virtio/virtio_vdpa.c` only; SRCU around
-  both callbacks; `synchronize_srcu()`; init/cleanup on probe, release,
-  and the unregistered error path. v3 mail says 34 insertions, 3
-  deletions.
-- [Phase 3] `git blame` callbacks: `c043b4a8cf3b1` (2020), ancestor of
-  HEAD. `synchronize_cbs` op: `48b69959a8559`, ancestor. Core post-reset
-  flush: `098ef0ee55ebf`, ancestor. `f49e6cf91942` exists and is not an
-  ancestor.
-- [Phase 3] `git rev-parse HEAD:drivers/virtio/virtio_vdpa.c` starts
-  with `6bcf4567a9292`, the patch index.
-- [Phase 3] Author commits in-tree: `3f9a0fceb730f`, `d7808b37da0a6`.
-  Same-series ccw commits in-tree: `395c923d3946d`, `707cb4908186c`. No
-  `vq_srcu` / tmfifo / uml synchronize symbols in the tree.
-- [Phase 4] `b4 mbox` retrieved 17 messages. Tsirkin: "I applied since
-  this looks like a net improvement." v3 is the latest revision.
-  Automated UAF note dismissed by Tsirkin as a false positive.
-- [Phase 5] `virtio_synchronize_cbs()` callers: `virtio_reset_device`,
-  `virtio_device_shutdown`, `virtio_device_ready`. mlx5
-  `mlx5_cvq_kick_handler` / `update_carrier` run on a singlethread
-  workqueue and call callbacks with no BH/IRQ disable. PDS uses
-  `BLOCKING_NOTIFIER_HEAD` and calls the config callback from
-  `pds_vdpa_notify_handler`. `rcupdate.h` documents that
-  `synchronize_rcu()` waits for preempt-disabled, irq-disabled, and bh-
-  disabled regions.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. `synchronize_cbs` is absent
-  from `drivers/virtio/virtio_vdpa.c`.
-- [Phase 7] `MAINTAINERS` VIRTIO CORE: Michael S. Tsirkin.
-  `kernel/rcu/Kconfig`: `TINY_SRCU` / `TREE_SRCU` default y, so SRCU is
-  always built.
-- [Phase 8] Failure mode: callback still running after reset returns,
-  driver frees the virtqueue. Severity HIGH.
-- UNVERIFIED: No runtime test of the race in this checkout. No stable@
-  thread specifically about this patch. The thread does not say whether
-  the author booted virtio_vdpa with the patch.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked repository root, `git describe HEAD`, Makefile version,
+and commit trailers. Located the exact candidate by a path-limited
+subject search. The matching project-memory directory had no memory
+index. |
+| 2 | Read the complete upstream diff, counted files, hunks and lines,
+inspected regmap’s mask operation, and checked the GSW120/125 register
+specifications. `git diff --check` passed. |
+| 3 | Ran bounded blame on all four affected files, inspected the
+original driver and GSW150 commits, checked release and `HEAD` ancestry,
+and searched file, author, and function history with path limits. |
+| 4 | Ran `b4 dig`, `-a`, `-w`, and `-m`. Retrieved and read all five
+revision threads. Direct Lore HTML requests failed with HTTP 403, and an
+auxiliary search returned 503. The `b4` mailboxes recovered the
+discussion. A stable-list-filtered archive query found no match, and a
+control query returned known stable-list mail. |
+| 5 | Semcode was unavailable. Traced callers and callees in the local
+DSA, OF-MDIO, PHY, regmap, and driver sources. Checked port-role
+initialization, PHY-ID discovery, and the sibling delay. |
+| 6 | Ran a clean-apply check, applied the patch in a temporary copy,
+built all three driver objects, and verified the MaxLinear object
+contains `gsw1xx_setup`. The checkout’s driver files remained clean. |
+| 7 | Checked Kconfig, hardware match tables, `MAINTAINERS`, and the
+last 20 path-limited subsystem commits. |
+| 8 | Ran the actual setup and capability function bodies with simulated
+port state, register I/O, errors, and sleep. All 34,816 cases passed,
+including reset already released, all internal ports unused,
+preservation of other bits, and register failure. No GSW1xx device was
+available for a physical test. |
+| 9 | Compared the verified behavior, author’s objection, and test
+limits against the local stable rules. Hardware timing, power
+consumption, and deployment count remain unverified. |
 
 **YES**
 
- drivers/virtio/virtio_vdpa.c | 34 +++++++++++++++++++++++++++++++---
- 1 file changed, 31 insertions(+), 3 deletions(-)
+ drivers/net/dsa/lantiq/lantiq_gswip.h        |  2 ++
+ drivers/net/dsa/lantiq/lantiq_gswip_common.c | 10 ++++++
+ drivers/net/dsa/lantiq/mxl-gsw1xx.c          | 35 ++++++++++++++++++++
+ drivers/net/dsa/lantiq/mxl-gsw1xx.h          |  2 ++
+ 4 files changed, 49 insertions(+)
 
-diff --git a/drivers/virtio/virtio_vdpa.c b/drivers/virtio/virtio_vdpa.c
-index 6bcf4567a9292..f9559b6b2e0b6 100644
---- a/drivers/virtio/virtio_vdpa.c
-+++ b/drivers/virtio/virtio_vdpa.c
-@@ -12,6 +12,7 @@
- #include <linux/device.h>
- #include <linux/kernel.h>
- #include <linux/slab.h>
-+#include <linux/srcu.h>
- #include <linux/uuid.h>
- #include <linux/group_cpus.h>
- #include <linux/virtio.h>
-@@ -27,6 +28,7 @@
- struct virtio_vdpa_device {
- 	struct virtio_device vdev;
- 	struct vdpa_device *vdpa;
-+	struct srcu_struct cb_srcu;
- 	u64 features;
- };
+diff --git a/drivers/net/dsa/lantiq/lantiq_gswip.h b/drivers/net/dsa/lantiq/lantiq_gswip.h
+index 0b75be14dc109..4f95877c59d1d 100644
+--- a/drivers/net/dsa/lantiq/lantiq_gswip.h
++++ b/drivers/net/dsa/lantiq/lantiq_gswip.h
+@@ -261,6 +261,8 @@ struct gswip_hw_info {
+ 	const struct gswip_pce_microcode (*pce_microcode)[];
+ 	size_t pce_microcode_size;
+ 	enum dsa_tag_protocol tag_protocol;
++
++	int (*setup)(struct dsa_switch *ds);
+ 	void (*phylink_get_caps)(struct dsa_switch *ds, int port,
+ 				 struct phylink_config *config);
+ 	struct phylink_pcs *(*mac_select_pcs)(struct phylink_config *config,
+diff --git a/drivers/net/dsa/lantiq/lantiq_gswip_common.c b/drivers/net/dsa/lantiq/lantiq_gswip_common.c
+index 0e8eedf64d3a3..61624f251aeb3 100644
+--- a/drivers/net/dsa/lantiq/lantiq_gswip_common.c
++++ b/drivers/net/dsa/lantiq/lantiq_gswip_common.c
+@@ -689,6 +689,16 @@ static int gswip_setup(struct dsa_switch *ds)
+ 	 */
+ 	regmap_write(priv->mdio, GSWIP_MDIO_MDC_CFG0, 0x0);
  
-@@ -114,8 +116,11 @@ static bool virtio_vdpa_notify_with_data(struct virtqueue *vq)
- static irqreturn_t virtio_vdpa_config_cb(void *private)
- {
- 	struct virtio_vdpa_device *vd_dev = private;
-+	int idx;
++	/* GSW1xx will wake up the PHYs here, so it makes sense that it happens
++	 * after the auto-polling deactivation above, but before the MDIO bus
++	 * registration below
++	 */
++	if (priv->hw_info->setup) {
++		err = priv->hw_info->setup(ds);
++		if (err)
++			return err;
++	}
++
+ 	/* Configure the MDIO Clock 2.5 MHz */
+ 	regmap_write_bits(priv->mdio, GSWIP_MDIO_MDC_CFG1, 0xff, 0x09);
  
-+	idx = srcu_read_lock(&vd_dev->cb_srcu);
- 	virtio_config_changed(&vd_dev->vdev);
-+	srcu_read_unlock(&vd_dev->cb_srcu, idx);
- 
- 	return IRQ_HANDLED;
+diff --git a/drivers/net/dsa/lantiq/mxl-gsw1xx.c b/drivers/net/dsa/lantiq/mxl-gsw1xx.c
+index a1104b2f92a92..13fc0b3ec76da 100644
+--- a/drivers/net/dsa/lantiq/mxl-gsw1xx.c
++++ b/drivers/net/dsa/lantiq/mxl-gsw1xx.c
+@@ -588,6 +588,37 @@ static void gsw150_phylink_get_caps(struct dsa_switch *ds, int port,
+ 	gsw1xx_phylink_get_lpi_caps(config);
  }
-@@ -123,8 +128,22 @@ static irqreturn_t virtio_vdpa_config_cb(void *private)
- static irqreturn_t virtio_vdpa_virtqueue_cb(void *private)
- {
- 	struct virtqueue *vq = private;
-+	struct virtio_vdpa_device *vd_dev = to_virtio_vdpa_device(vq->vdev);
-+	irqreturn_t ret;
-+	int idx;
+ 
++static int gsw1xx_setup(struct dsa_switch *ds)
++{
++	struct gsw1xx_priv *priv = container_of(ds->priv, struct gsw1xx_priv, gswip);
++	struct gswip_priv *gswip_priv = ds->priv;
++	u32 active_mask = 0;
++	u32 phy_mask = 0;
++	int port, ret;
 +
-+	idx = srcu_read_lock(&vd_dev->cb_srcu);
-+	ret = vring_interrupt(0, vq);
-+	srcu_read_unlock(&vd_dev->cb_srcu, idx);
++	for (port = 0; port < gswip_priv->hw_info->max_ports; port++) {
++		struct phylink_config cfg = {};
 +
-+	return ret;
++		gswip_priv->hw_info->phylink_get_caps(ds, port, &cfg);
++		if (!test_bit(PHY_INTERFACE_MODE_INTERNAL, cfg.supported_interfaces))
++			break;
++
++		phy_mask |= GSW1XX_RST_REQ_PHY(port);
++
++		if (!dsa_is_unused_port(ds, port))
++			active_mask |= GSW1XX_RST_REQ_PHY(port);
++	}
++
++	ret = regmap_update_bits(priv->shell, GSW1XX_SHELL_RST_REQ, phy_mask, ~active_mask);
++	if (ret)
++		return ret;
++
++	if (active_mask)
++		msleep(300);
++
++	return 0;
 +}
 +
-+static void virtio_vdpa_synchronize_cbs(struct virtio_device *vdev)
-+{
-+	struct virtio_vdpa_device *vd_dev = to_virtio_vdpa_device(vdev);
- 
--	return vring_interrupt(0, vq);
-+	synchronize_srcu(&vd_dev->cb_srcu);
- }
- 
- static struct virtqueue *
-@@ -440,6 +459,7 @@ static const struct virtio_config_ops virtio_vdpa_config_ops = {
- 	.reset		= virtio_vdpa_reset,
- 	.find_vqs	= virtio_vdpa_find_vqs,
- 	.del_vqs	= virtio_vdpa_del_vqs,
-+	.synchronize_cbs = virtio_vdpa_synchronize_cbs,
- 	.get_features	= virtio_vdpa_get_features,
- 	.finalize_features = virtio_vdpa_finalize_features,
- 	.bus_name	= virtio_vdpa_bus_name,
-@@ -454,6 +474,7 @@ static void virtio_vdpa_release_dev(struct device *_d)
- 	struct virtio_vdpa_device *vd_dev =
- 	       container_of(vdev, struct virtio_vdpa_device, vdev);
- 
-+	cleanup_srcu_struct(&vd_dev->cb_srcu);
- 	kfree(vd_dev);
- }
- 
-@@ -467,6 +488,11 @@ static int virtio_vdpa_probe(struct vdpa_device *vdpa)
- 	if (!vd_dev)
- 		return -ENOMEM;
- 
-+	if (init_srcu_struct(&vd_dev->cb_srcu)) {
-+		kfree(vd_dev);
-+		return -ENOMEM;
-+	}
-+
- 	vd_dev->vdev.dev.parent = vdpa->map ? &vdpa->dev :
- 				  vdpa_get_map(vdpa).dma_dev;
- 	vd_dev->vdev.dev.release = virtio_vdpa_release_dev;
-@@ -489,10 +515,12 @@ static int virtio_vdpa_probe(struct vdpa_device *vdpa)
- 	return 0;
- 
- err:
--	if (reg_dev)
-+	if (reg_dev) {
- 		put_device(&vd_dev->vdev.dev);
--	else
-+	} else {
-+		cleanup_srcu_struct(&vd_dev->cb_srcu);
- 		kfree(vd_dev);
-+	}
- 	return ret;
- }
- 
+ static struct phylink_pcs *gsw1xx_phylink_mac_select_pcs(struct phylink_config *config,
+ 							 phy_interface_t interface)
+ {
+@@ -829,6 +860,7 @@ static const struct gswip_hw_info gsw12x_data = {
+ 		[GSW1XX_MII_PORT] = GSWIP_MII_PCDU0,
+ 		[GSW1XX_MII_PORT + 1 ... GSWIP_MAX_PORTS - 1] = -1,
+ 	},
++	.setup			= gsw1xx_setup,
+ 	.mac_select_pcs		= gsw1xx_phylink_mac_select_pcs,
+ 	.phylink_get_caps	= &gsw1xx_phylink_get_caps,
+ 	.supports_2500m		= true,
+@@ -851,6 +883,7 @@ static const struct gswip_hw_info gsw140_data = {
+ 		[GSW1XX_MII_PORT] = GSWIP_MII_PCDU0,
+ 		[GSW1XX_MII_PORT + 1 ... GSWIP_MAX_PORTS - 1] = -1,
+ 	},
++	.setup			= gsw1xx_setup,
+ 	.mac_select_pcs		= gsw1xx_phylink_mac_select_pcs,
+ 	.phylink_get_caps	= &gsw1xx_phylink_get_caps,
+ 	.supports_2500m		= true,
+@@ -873,6 +906,7 @@ static const struct gswip_hw_info gsw141_data = {
+ 		[GSW1XX_MII_PORT] = GSWIP_MII_PCDU0,
+ 		[GSW1XX_MII_PORT + 1 ... GSWIP_MAX_PORTS - 1] = -1,
+ 	},
++	.setup			= gsw1xx_setup,
+ 	.mac_select_pcs		= gsw1xx_phylink_mac_select_pcs,
+ 	.phylink_get_caps	= gsw1xx_phylink_get_caps,
+ 	.port_setup		= gsw1xx_port_setup,
+@@ -894,6 +928,7 @@ static const struct gswip_hw_info gsw150_data = {
+ 		[5] = 1,
+ 		[6] = 11,
+ 	},
++	.setup			= gsw1xx_setup,
+ 	.phylink_get_caps	= gsw150_phylink_get_caps,
+ 	/* There is only a single RGMII_SLEW_CFG register in GSW150 and it is
+ 	 * unknown if RGMII slew configuration affects both RGMII ports
+diff --git a/drivers/net/dsa/lantiq/mxl-gsw1xx.h b/drivers/net/dsa/lantiq/mxl-gsw1xx.h
+index caa8f1008587a..81bc00eabbfb3 100644
+--- a/drivers/net/dsa/lantiq/mxl-gsw1xx.h
++++ b/drivers/net/dsa/lantiq/mxl-gsw1xx.h
+@@ -110,6 +110,8 @@
+ #define GSW1XX_SHELL_BASE			0xfa00
+ #define  GSW1XX_SHELL_RST_REQ			0x01
+ #define   GSW1XX_RST_REQ_SGMII_SHELL		BIT(5)
++/* Valid only for internal-PHY ports (vary per switch type) */
++#define   GSW1XX_RST_REQ_PHY(p)			BIT(p)
+ #define  GSW1XX_SHELL_MANU_ID			0x10
+ #define   GSW1XX_SHELL_MANU_ID_PNUML		GENMASK(15, 12)
+ #define   GSW1XX_SHELL_MANU_ID_MANID		GENMASK(11, 1)
 -- 
 2.53.0
 
