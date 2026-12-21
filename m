@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874893;
-	b=B9tFw0zrs9IzQgqvYLrTuCSbLJUgK2LuWY6xWtC05OMT/hpKVnOp1prOJK/9dYzPzlcU
-	 JX5d4VQ5hypvfSTOH0+qZ7dMmBcPw5jVeaQjcMd/4C/AvdJwoU3GfKRobHMueHsehWnRx
-	 aJkGpxGdA0yZbKVajNd+k0WHsGjVLl/tN0dvdA012/qknEAM73fGJmA5SdwmKBy98/adW
-	 vZJDSnNEs26iZbtd/ucDBEZJLZ97Ht2PsWc40s8POACMQqtC6klDHbdT+it1rJaWcxO+1
-	 FdDeDQVV0op6I8Z6kfa5ywcUJxhrj2a1rhobqVQ/OMyKwU8OV3MbSZOY4EI/k+QlBxw==
+	t=1797874894;
+	b=cmOVDDthqrqVJeT72MSPbnlOKFp0lx0vwZvWL7Qx+kflTCjk2UWs9kwwMF8vbSi/65hC
+	 ncK+hb3qvdjPgUh7tpXYUa0YQQ2SKsJ6R4ufRZI/InmNOM3uyLk9vR2LvzdbTxUhyZSw4
+	 Zl/YnfN0I1iJLy/Xa+ThTKjFeLBKUbnqJ5VqIg5yl1KyR4BKjUP7XQsbSipTYCWA5k5LJ
+	 +AhmP3CmOdK7YNjRrPFD5y06b/xLkGBpf41dKWniRyODIQfJDsgKkV59zaIoj+42KpyL9
+	 lGs6GLHyKUBkQGTq+TVSqxqnj6FWvK4zYz0w9QDNpq3wXg+VPg9mWj5UUu3S5fyhKxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874893;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874894;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=m7y6+wSxn5TF2RenSDj7sk4pEsu6PU0EHq/Ytlg3n3g=;
-	b=bhc/jzdEGnZ+1TMbFDgy9N6PWSlnD+j6gZUitWtClUML69scMXg3D0uoQK2q9K1lJk9w
-	 544nymrgxHN+y/ZED31CwcVhzRkusVbR/sRYjPe9hHA4nCQmQM9nqsJZMuB9HpnAonej8
-	 8qGiwIkLNBB8BbGGXZpvwl9T9MRjxoXNjjj0nKjiUN19GHa2sm21xK25MDABAmJAG8fXu
-	 TfpsfPnJMFIf0g7Gw4bOKfwt7JJO+qMHydh6dYIriYXO2VDgvAOdZ0lE6NTTOVP4bEE31
-	 sdW1/1pwUsTSzooSguuJUInOLMohG9/y0Fhvke1hv0g/yKvJVaw4VjR15jSEQ0MWB+w==
+	bh=buAwnLw7QwLP/YW5QdT8VpDBkvUL1oWHi4LviVCpW8o=;
+	b=dz7OSc3V5cBDjPCfgnlm0z9dFfCgV4rYXYgxKTeNnXiFyP2kWv4VY7KP4/ptlPbJGOcx
+	 O8nAEcYVl18+snAk8vYfPS22i6Gddw46qVXRoFv9wLWaqx5KsDTqFackZGHEam6c50yRT
+	 JIgtWZreMHaYKS+T7P2zrPc6oWVkXdF+o5K6LRNvyfYBoBk1fU+dVjEsyVcLrcMDQeEjQ
+	 Hia5/wxzw/5hQ9sMM2q1CT1I/Jo8+ApMRDVhVEYS3EibHBAWhxWajMEpm29v4QYPY56v3
+	 qAC8qIaeZAbUbw3rNIOtVheLQhPzUdcI6gwV5FgAhYOT9/iRkp7mqNi14PoPFSBy4RA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nFhDJ28Q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i75xTb3o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BBDB60C07BB;
-	Mon, 21 Dec 2026 17:41:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDB35615D007;
+	Mon, 21 Dec 2026 17:41:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nFhDJ28Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3CAE1F008B4;
-	Mon, 21 Dec 2026 17:41:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i75xTb3o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A38FA1F000DD;
+	Mon, 21 Dec 2026 17:41:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874893;
-	bh=m7y6+wSxn5TF2RenSDj7sk4pEsu6PU0EHq/Ytlg3n3g=;
+	s=k20260515; t=1797874894;
+	bh=buAwnLw7QwLP/YW5QdT8VpDBkvUL1oWHi4LviVCpW8o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nFhDJ28QTxhlnQWJwpDCLmpj+hFhDkN5piRmNnLAT6oGM0/EH4ZI26S2hQZkgm6ur
-	 9oHSuX79W/Mv2qraGXNl13mrlEIZa1F+snjiDiEUxJrxy2m8x9eAPuWOYSZ6amuZUv
-	 3XQ1YQrApFV9twpbDw6IX6fj9bt9dnapcTdIq0X2nTjUFEQKAkCMwDVvT1o7r7oKul
-	 GvfW9JMaVYZ16AuCrjYJXsaiJsNnYB4qMWLZ0kmtTCGNtG0W54+eIGDQxnLc+FCtXl
-	 bf0GsoXdBpeBeVMj6anGqumCI0BrIeFOBxqbQH9uJG4+jmjL7yO5jhSplbIKbdRTNb
-	 V2FOv6TcPCL2g==
+	b=i75xTb3oBt4zrjkcewqptoGuMwaG8BRPXn91ARDn14WMatYCkIQsPgm8peRRdVMzP
+	 7xpgRDzA+sSktNFrXRmurIdunqnpfKoup2IVCgCq766POsfo1AM3VZIy2yQvxa0uyZ
+	 KNoij/5E+25bShPWNqYbbDU5gHCBPxMEBS+Z0P4WqG1VXuKF/ib0jD/ybt+htXka1Z
+	 NHBLaLUPXUUd1HQkKQZK/v0qCOIicelPrwhGwPFLReEhPMnB4/D9+uTnf4/xlOhoYW
+	 JaFircmt5cZhiYIT2kOWzTlBObBN8xNm2v3i4/0+Oy5PFkZh3nNvyQ1Iewadte0NbX
+	 m1Plh6w6Z+8EQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Guopeng Zhang <zhangguopeng@kylinos.cn>,
-	Ridong Chen <ridong.chen@linux.dev>,
-	Waiman Long <longman@redhat.com>,
-	Tejun Heo <tj@kernel.org>,
+Cc: Jonathan Seth Mainguy <jon@soh.re>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	lizefan.x@bytedance.com,
-	hannes@cmpxchg.org,
-	corbet@lwn.net,
-	cgroups@vger.kernel.org,
-	linux-doc@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] docs: cgroup-v2: Describe boot-isolated CPUs in cpuset.cpus.isolated
-Date: Mon, 21 Dec 2026 12:03:57 -0500
-Message-ID: <20261221171316.1184659-922-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: usb-audio: set Roland Capture rate during stream preparation
+Date: Mon, 21 Dec 2026 12:03:58 -0500
+Message-ID: <20261221171316.1184659-923-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,311 +71,512 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Guopeng Zhang <zhangguopeng@kylinos.cn>
+From: Jonathan Seth Mainguy <jon@soh.re>
 
-[ Upstream commit 7abedcd2ab797d9e4ae739402250c2d8a88a95e7 ]
+[ Upstream commit bdeed0642157667bd14912241c83ffd50f9fec22 ]
 
-cpuset.cpus.isolated is documented as empty when no isolated partition
-exists. This is not true when CPUs are isolated at boot with
-isolcpus=domain. cpuset_init() adds those CPUs to the isolated mask,
-and isolcpus=<cpu-list> uses domain isolation by default. They remain
-listed after a partition using them is released.
+Roland OCTA-CAPTURE and QUAD-CAPTURE select their hardware clock with
+a vendor control request. Streaming fails when the hardware clock differs
+from the rate selected for the USB endpoint.
 
-Document the boot-isolated CPUs as well.
+During stream preparation, read the hardware rate and send the rate
+request only when it differs from the selected endpoint rate. The control
+transfer can complete before the device reports the new clock rate, so
+poll readback every 25 ms and continue as soon as it matches. Forty
+attempts avoid hammering the control endpoint while bounding an
+unresponsive transition to one second.
 
-Suggested-by: Ridong Chen <ridong.chen@linux.dev>
-Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
-Signed-off-by: Guopeng Zhang <zhangguopeng@kylinos.cn>
-Reviewed-by: Waiman Long <longman@redhat.com>
-Signed-off-by: Tejun Heo <tj@kernel.org>
+Run the transaction from the existing format-setup quirk, after ALSA has
+selected the endpoint rate and before data URBs are submitted. Hold the
+USB-audio device mutex so playback and capture preparation cannot issue
+overlapping clock changes.
+
+Apply the quirk to:
+
+  0582:0120  Roland OCTA-CAPTURE
+  0582:012f  Roland QUAD-CAPTURE
+
+Tested on physical OCTA-CAPTURE and QUAD-CAPTURE units. Rate changes
+followed by full-duplex streaming succeeded at 44.1, 48, 96 and 192 kHz
+on both. External digital clocking on the OCTA-CAPTURE was tested at all
+supported rates: 44.1, 48 and 96 kHz. The OCTA-CAPTURE disables its
+digital input and output at 192 kHz, so external clocking is unavailable
+at that rate.
+
+Signed-off-by: Jonathan Seth Mainguy <jon@soh.re>
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20260829005001.534571-5-jon@soh.re
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `7abedcd2ab797` to the checked-out **v7.3.6** tree. Its guide
-says `cpuset.cpus.isolated` will be empty when no isolated partition
-exists. On this kernel, a CPU isolated at boot with `isolcpus=domain,15`
-can appear in that file before any partition is created and remain there
-after a partition releases it. Both behaviors are implemented in this
-checkout. The patch corrects one paragraph and applies unchanged. [Local
-guide](/home/sasha/linux-cve/Documentation/admin-
-guide/cgroup-v2.rst:2656) · [Boot initialization](/home/sasha/linux-
-cve/kernel/cgroup/cpuset.c:4055) · [Release guard](/home/sasha/linux-
-cve/kernel/cgroup/cpuset.c:1299)
+This commit should be backported to the checked-out 7.3.y tree. It is a
+self-contained hardware-clock quirk for two Roland USB interfaces that
+are already supported here, and streaming fails on those devices when
+the hardware clock does not match the endpoint rate.
 
-### Phase 1 — Commit message
+The local tree is Linux 7.3.6 (`stable/linux-7.3.y`,
+`VERSION`/`PATCHLEVEL`/`SUBLEVEL` = 7.3.6). The commit is
+`bdeed06421576` on mainline and is not in this tree. `git apply --check`
+succeeds with a 32-line offset.
 
-| Step | Record: finding |
-|---|---|
-| 1.1 Subject | `docs: cgroup-v2`. The verb is **Describe**. The intent
-is to explain why the root cpuset file can list boot-isolated CPUs. |
-| 1.2 Tags | `Suggested-by: Ridong Chen <ridong.chen@linux.dev>` ·
-`Reviewed-by: Ridong Chen <ridong.chen@linux.dev>` · `Signed-off-by:
-Guopeng Zhang <zhangguopeng@kylinos.cn>` · `Reviewed-by: Waiman Long
-<longman@redhat.com>` · `Signed-off-by: Tejun Heo <tj@kernel.org>`. No
-`Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, `Link`, or stable Cc
-trailer appears. |
-| 1.3 Body | The author identifies `cpuset_init()` as the source of the
-boot-time entries, explains that `isolcpus=<cpu-list>` defaults to
-domain isolation, and describes the observable result after partition
-release. The message gives no affected version, crash trace, or user
-count. |
-| 1.4 Hidden fix | This is an explicit documentation correction. It
-fixes a verifiably false prediction about what a user will read. |
+## Phase 1: Commit message forensics
 
-### Phase 2 — Diff
+**Step 1.1:** Record: [ALSA: usb-audio] [set] [program the Roland OCTA-
+CAPTURE / QUAD-CAPTURE hardware clock during stream preparation so it
+matches the USB endpoint rate].
 
-| Step | Record: finding |
-|---|---|
-| 2.1 Inventory | `Documentation/admin-guide/cgroup-v2.rst`, **+3/−2**,
-one hunk under *Cpuset Interface Files*. No function changes. |
-| 2.2 Before and after | The old paragraph promises an empty file in the
-absence of isolated partitions. The replacement includes CPUs isolated
-by the boot-time `domain` flag and explains their persistence after
-release. |
-| 2.3 Mechanism | The guide accounts for only one of the two sources of
-CPUs in the mask. The kernel read handler prints the mask directly. |
-| 2.4 Quality | The change is confined to the inaccurate sentences. The
-`domain` qualification matters because `isolcpus` also accepts `nohz`
-and `managed_irq`, which individually select different flags. Both the
-original and revised RST entries parsed successfully. [Boot-option
-parser](/home/sasha/linux-cve/kernel/sched/isolation.c:328) |
+**Step 1.2:** Record: Tags present:
+- `Signed-off-by: Jonathan Seth Mainguy <jon@soh.re>` (author)
+- `Signed-off-by: Takashi Iwai <tiwai@suse.de>` (ALSA maintainer,
+  applied the series)
+- `Link: https://patch.msgid.link/20260829005001.534571-5-jon@soh.re`
+  (patch 4/4 of the series; message id ends in `-5` because of the cover
+  letter)
+- No `Fixes:`, no `Reported-by:` on this commit, no `Cc: stable`, no
+  `Tested-by:` from a third party. The cover letter and patch 1 carry
+  `Reported-by: Niklas Aldervall` for the related white-noise bug, which
+  this commit does not fix.
+- Absence of `Fixes:` and `Cc: stable` is expected for this review and
+  is not a negative signal.
 
-### Phase 3 — Git history
+**Step 1.3:** Record: [The devices pick their hardware clock with a
+vendor control request. Streaming fails when that clock differs from the
+rate ALSA selected for the endpoint.] [Failure mode: the stream does not
+run, not an oops.] [No version range named. Tested on physical OCTA-
+CAPTURE (`0582:0120`) and QUAD-CAPTURE (`0582:012f`) at 44.1, 48, 96 and
+192 kHz, plus external digital clock on the OCTA-CAPTURE at 44.1, 48 and
+96 kHz.] [Root cause: nothing in the existing driver issues that vendor
+request, so a mismatched device clock is left in place. The control
+write can complete before the device reports the new rate, so the fix
+polls readback.]
 
-| Step | Record: finding |
-|---|---|
-| 3.1 Blame and introduction | `877c737db935` introduced the public file
-and the original wording in the v6.8 development cycle. The wording
-became stale in the v6.12 cycle when `c188f33c864e` added boot-isolated
-CPUs to the reported mask. `0f4dfdc17b3c` later converted that
-initialization to `HK_TYPE_DOMAIN_BOOT`. |
-| 3.2 `Fixes` target | The candidate has no `Fixes` trailer. Blame and
-the historical diffs independently identify when the documentation
-diverged from the implementation. |
-| 3.3 Related changes | `6c37d7e074a4` fixed partition release clearing
-a boot-isolated CPU. It entered mainline between v7.3-rc1 and v7.3-rc2.
-This is the prerequisite for the proposed paragraph’s last sentence. |
-| 3.4 Author | Guopeng Zhang also authored `6c37d7e074a4`, its
-regression test `87d347a8c854`, and other cpuset fixes. `MAINTAINERS`
-lists Waiman Long as cpuset maintainer and Ridong Chen as reviewer.
-[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:6674) |
-| 3.5 Dependencies | Ancestry checks place the interface, boot
-accounting, mask conversion, and release fix in local `HEAD`. The
-documentation patch therefore stands alone here. |
+**Step 1.4:** Record: [Not a disguised cleanup. The subject and body
+describe a device-specific clock quirk. It is patch 4/4 of “support
+Roland Capture sample rates”; the other three patches add alternate
+settings and MIDI cables. This patch itself only synchronizes the
+clock.]
 
-### Phase 4 — Mailing list research
+## Phase 2: Diff analysis
 
-| Step | Record: finding |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
-**v3 1/2**. It found v1, v2, and v3. Ridong suggested clearer wording in
-v1. The author retained the `domain` qualification in v2, and patch 1
-was unchanged in v3. An automated review questioned persistence on
-release. The author identified the older code behind that objection and
-pointed to `6c37d7e074a4`. I found no outstanding NAK or stable
-nomination in those threads. [v3 patch](https://lore.kernel.org/all/2026
-0922092034.68840-2-guopeng.zhang@linux.dev/) · [Author’s response](https
-://lore.kernel.org/all/ac00f803-bc13-40f7-8493-1d7b24010c75@linux.dev/)
-|
-| 4.2 Review | `b4 dig -w` confirmed that the cpuset and cgroup
-maintainers and the `cgroups`, `linux-doc`, and `linux-kernel` lists
-received the patch. Ridong reviewed the wording, Waiman reviewed the
-series, and Tejun signed the commit. [Ridong’s review](https://lore.kern
-el.org/all/ae7daed1-8fc6-408f-8201-756efc8c5c7d@linux.dev/) · [Waiman’s
-review](https://lore.kernel.org/all/9fadb6a1-df92-4c8f-96f3-
-f5fdf43e68d4@redhat.com/) |
-| 4.3 Bug report | No separate reporter or linked incident appears in
-the documentation commit. The earlier runtime submission gives a
-concrete CPU 15 example and describes the old release behavior. The
-number of affected users is unknown. [Runtime fix discussion](https://lo
-re.kernel.org/all/20260824020140.21130-3-guopeng.zhang@linux.dev/) |
-| 4.4 Series | Patch 2 documents `cpuset.cpus.effective` for partition
-roots. It changes a different entry and supplies no prerequisite for
-patch 1. [Series cover letter](https://lore.kernel.org/all/2026092209203
-4.68840-1-guopeng.zhang@linux.dev/) |
-| 4.5 Stable history | The stable archive search found discussion of the
-underlying runtime fix. I found no stable-specific request or objection
-for this documentation change in the returned results. [Runtime fix on
-the stable list](https://lore.kernel.org/stable/20260917151351.560072032
-@linuxfoundation.org/) |
+**Step 2.1:** Record: [`sound/usb/quirks.c`, +74/−0.] Functions added:
+`roland_capture_read_rate()`, `roland_capture_set_rate()`. Function
+modified: `snd_usb_set_format_quirk()` (two new `USB_ID` cases). Single-
+file, device-specific quirk. Mainline stat is the same 74 insertions.
 
-### Phase 5 — Code semantics
+**Step 2.2:** Record:
+- New read: vendor IN request 3, value `0x0001`, 4 bytes. First three
+  bytes are a 24-bit little-endian rate via `combine_triple()`; the
+  fourth byte is a transition status and is ignored.
+- New set: under `chip->mutex`, read the current rate and return if it
+  already equals `subs->data_endpoint->cur_rate`. Otherwise vendor OUT
+  request 3, value `0x0008`, payload `0x40` plus the 24-bit rate. On a
+  short or failed write, warn and return. Otherwise poll up to 40 times,
+  25 ms apart (about one second), and warn if the readback never
+  matches.
+- `snd_usb_set_format_quirk()` calls this only for `0582:0120` and
+  `0582:012f`.
+- Path: PCM prepare, after `snd_usb_endpoint_prepare()` returns > 0 (the
+  endpoint configuration changed), which is before data URBs are
+  started.
 
-| Step | Record: finding |
-|---|---|
-| 5.1 Functions | The patch modifies no functions. The relevant
-implementation is `housekeeping_isolcpus_setup()`, `cpuset_init()`,
-`isolated_cpu_update()`, and `cpuset_common_seq_show()`. |
-| 5.2 Callers | Boot initialization calls `cpuset_init()`. A write of
-`member` reaches `update_prstate()` through `cpuset_partition_write()`.
-Removing a valid partition also reaches `update_prstate(...,
-PRS_MEMBER)` through `cpuset_css_killed()`. [Boot
-call](/home/sasha/linux-cve/init/main.c:1179) · [Partition
-write](/home/sasha/linux-cve/kernel/cgroup/cpuset.c:3679) ·
-[Removal](/home/sasha/linux-cve/kernel/cgroup/cpuset.c:3868) |
-| 5.3 Callees and mask operations | `cpuset_init()` seeds
-`isolated_cpus` with possible CPUs outside the boot-domain housekeeping
-mask. On release, `isolated_cpus_update()` calls `isolated_cpu_update()`
-for each affected CPU. The latter returns before clearing a CPU outside
-that housekeeping mask. [Initialization](/home/sasha/linux-
-cve/kernel/cgroup/cpuset.c:4055) · [Per-CPU update](/home/sasha/linux-
-cve/kernel/cgroup/cpuset.c:1287) |
-| 5.4 User reachability | The root-only `cpus.isolated` entry selects
-`FILE_ISOLATED_CPULIST`. Its read handler prints `isolated_cpus` without
-filtering by current partitions. Reading the root file is sufficient to
-observe the discrepancy. [File registration](/home/sasha/linux-
-cve/kernel/cgroup/cpuset.c:3775) · [Read handler](/home/sasha/linux-
-cve/kernel/cgroup/cpuset.c:3637) |
-| 5.5 Corroboration | The boot-parameter guide identifies `domain` as
-the default. The in-tree `test_boot_isolated()` puts a boot-isolated CPU
-in an isolated partition, switches it back to `member`, and checks the
-reported mask against the boot baseline. [Parameter
-guide](/home/sasha/linux-cve/Documentation/admin-guide/kernel-
-parameters.txt:2785) · [Regression test](/home/sasha/linux-
-cve/tools/testing/selftests/cgroup/test_cpuset_prs.sh:1224) |
+**Step 2.3:** Record: [Hardware workaround / logic correctness.] The
+driver never programmed these devices’ vendor clock. The quirk writes it
+only when it differs from the endpoint rate and waits until the device
+reports the new rate, because the control transfer completes before the
+clock has switched. Playback and capture prepare share `chip->mutex`, so
+the two directions cannot issue overlapping clock changes.
 
-### Phase 6 — Local applicability
+**Step 2.4:** Record: [The protocol matches the comment and was tested
+on both units, including the already-supported 44.1 kHz rate. Scope is
+two USB IDs and one existing quirk hook. Failure to program the clock
+warns and continues; prepare is not failed.] Regression risk is low and
+limited to these two devices. The mutex is `struct mutex`
+(`sound/usb/usbaudio.h`), so `msleep()` under it is legal.
+`snd_usb_endpoint_prepare()` takes `chip->mutex` with a function-scoped
+`guard()` and drops it before return; the quirk runs after that return,
+so it does not nest the same mutex. `snd_usb_pcm_prepare()` holds the
+shutdown/autoresume ref (`CLASS(snd_usb_lock)`), not `chip->mutex`, and
+takes that ref first. A failed read still attempts the write; on
+hardware where the request works, a matching rate returns immediately
+and does not write. Worst case when the clock will not move (external
+clock the device will not leave) is a warning plus about one second of
+delay, then streaming proceeds as it does today.
 
-| Step | Record: finding |
-|---|---|
-| 6.1 Local defect | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138`. The old empty-file promise is present at line 2660
-alongside both runtime behaviors described by the patch. [Local
-paragraph](/home/sasha/linux-cve/Documentation/admin-
-guide/cgroup-v2.rst:2660) |
-| 6.2 Application | The exact upstream diff passed `git apply --check
---whitespace=error`. No context adjustment or companion patch is
-required. |
-| 6.3 Equivalent fix | Local file history and the current text confirm
-that the guide still needs the correction. The related runtime fixes
-already supply the documented behavior. |
+## Phase 3: Git history
 
-### Phase 7 — Subsystem context
+**Step 3.1:** Record: [No single “buggy line”. The devices were added by
+`b7f33917bcd99` (2013-06-16, “ALSA: usb-audio: add quirks for Roland
+QUAD/OCTO-CAPTURE”) with the comment “only 44.1 kHz works at the moment”
+and a fixed 44100 `S32_LE` format. `snd_usb_set_format_quirk()` has
+existed since `e5779998bf8b70` (2010).] That quirk table is unchanged in
+this tree: both IDs are still 44100-only.
 
-| Step | Record: finding |
-|---|---|
-| 7.1 Criticality | **IMPORTANT**, cgroup v2 cpuset administration. The
-affected interface is specific to users inspecting CPU isolation. |
-| 7.2 Activity | The last 20 local `kernel/cgroup` commits include
-several changes to partition invalidation and isolated-CPU accounting,
-including `439b2fa8a24b` and `7784be974273`. The read and release paths
-above were checked against local `HEAD`. |
+**Step 3.2:** Record: [No `Fixes:` tag. The missing vendor clock program
+dates from the 2013 quirk, which is in this tree. Not applicable as a
+SHA lookup.]
 
-### Phase 8 — Impact and risk
+**Step 3.3:** Record: [This is patch 4/4. The other mainline commits,
+none of which are ancestors of `HEAD`, are:
+- `a13515c7f1d52` OCTA-CAPTURE multirate altsettings, and `S32_LE` →
+  `S24_3LE` (the white-noise bug)
+- `a334881bcb592` OCTA-CAPTURE control MIDI cables
+- `b4801a387ca39` QUAD-CAPTURE multirate altsettings
 
-| Step | Record: finding |
-|---|---|
-| 8.1 Population | Readers of the cgroup v2 root cpuset interface on SMP
-systems with `CONFIG_CPUSETS` and boot-time domain isolation.
-[Configuration](/home/sasha/linux-cve/init/Kconfig:1314) |
-| 8.2 Trigger | Boot with a valid domain-isolated CPU, including through
-the default `isolcpus=<cpu-list>` form, and inspect the root file before
-creating a partition or after releasing it. The result is deterministic.
-An unprivileged reader with access to the mounted file can observe it.
-[File permissions](/home/sasha/linux-cve/kernel/cgroup/cgroup.c:1597) |
-| 8.3 Severity | **LOW.** The guide gives an administrator the wrong
-expectation about a visible CPU list. The candidate changes no runtime
-behavior. |
-| 8.4 Trade-off | The benefit is an accurate interpretation of a
-nonempty mask after teardown. Regression risk is very low: the complete
-diff is five changed lines of prose, and the replacement agrees with the
-local implementation. |
+Recent `sound/usb/quirks.c` history in this tree is other device quirks
+(Behringer, Presonus, Logitech, and so on). None of them touch these
+Roland IDs. This commit does not reference symbols those three commits
+add.]
 
-### Phase 9 — Synthesis
+**Step 3.4:** Record: [Jonathan Seth Mainguy’s only `sound/usb` commits
+on `origin/master` are this four-patch series. Takashi Iwai, the ALSA
+maintainer, committed it (`CommitDate: 2026-08-31`) and replied on the
+list “Applied to for-next branch.”]
 
-**9.1 Record:** The evidence for backporting is the direct contradiction
-in the local guide, the presence of both runtime prerequisites,
-subsystem review, regression-test coverage, and clean application. The
-limiting factor is severity. I did not boot this checkout to rerun the
-cpuset selftest, and the number of users who encountered the misleading
-wording is unverified.
+**Step 3.5:** Record: [No missing dependency. It uses `combine_triple()`
+(`sound/usb/usbaudio.h`), `snd_usb_ctl_msg()`,
+`subs->data_endpoint->cur_rate` (set in `snd_usb_endpoint_open()` from
+`params_rate()`), `chip->mutex`, `guard(mutex)`, and `usb_audio_warn()`.
+`linux/cleanup.h` is already included; the patch adds `linux/delay.h`.
+`msleep()` is already used later in this file. Standalone.]
 
-**9.2 Record:** The six requested stable criteria evaluate as follows.
-The local rules exclude trivial edits without user benefit. This change
-corrects the meaning of a user-visible value. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9)
+## Phase 4: Mailing list
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Both claims match the local
-source. The revised RST parsed successfully, and the tree contains a
-regression test for release persistence. |
-| Fixes a real user-facing bug | PASS | The old guide predicts an empty
-file in a configuration where the read handler returns boot-isolated
-CPUs. |
-| Important runtime issue | FAIL | Low-severity documentation defect. No
-crash, corruption, deadlock, or security failure is claimed. |
-| Small and contained | PASS | One paragraph, +3/−2. |
-| No new feature or API | PASS | The file, its permissions, and its
-behavior already exist. |
-| Applies to this tree | PASS | Exact patch passed the local apply
-check. |
+**Step 4.1:** Record: [b4 dig matched `bdeed06421576` to
+https://patch.msgid.link/20260829005001.534571-5-jon@soh.re. One
+revision only (v1, 2026-08-28). Cover letter: “[PATCH 0/4] ALSA: usb-
+audio: support Roland Capture sample rates”. Takashi Iwai’s only reply
+was “Applied to for-next branch. Thanks.” No NAK, no requested changes,
+no `Cc: stable` suggestion. Direct lore fetches returned an anti-bot
+page; the thread was read from the b4 mbox.]
 
-**9.3 Record:** The requested documentation-fix exception applies. The
-incorrect statement concerns observable behavior.
+**Step 4.2:** Record: [Recipients from `b4 dig -w`: `linux-
+sound@vger.kernel.org`, `linux-kernel@vger.kernel.org`, Jaroslav Kysela
+(`perex@perex.cz`), Takashi Iwai (`tiwai@suse.com`), and the white-noise
+reporter `niklas@aldervall.se`. The subsystem maintainer applied it.]
 
-**9.4 Record:** Backport the paragraph unchanged to this checkout.
+**Step 4.3:** Record: [This commit has no `Reported-by`. The series
+closes the Aldervall white-noise report, which patch 1 fixes by
+switching OCTA-CAPTURE to `S24_3LE`. That report is not the bug this
+commit fixes. Severity of this commit’s bug, from the author’s hardware
+tests: full-duplex streaming fails until the vendor clock matches the
+endpoint rate.]
 
-### Verification
+**Step 4.4:** Record: [The other three patches are not required to build
+or run this one. They are required to advertise 48/96/192 kHz. On this
+tree those rates stay unavailable, and `cur_rate` for these IDs stays
+44100. This quirk then forces the hardware clock to 44100 when it is
+something else, which is the failure the commit describes for the only
+rate this tree exposes.]
 
-- **Phase 1:** Matched the subject in path-limited history and read the
-  original commit with `git show`. Its author, message, and five
-  trailers match the supplied candidate.
-- **Phase 2:** Inspected the complete patch and `--numstat`. Docutils
-  parsed both revisions as the same `cpuset.cpus.isolated` definition-
-  list entry with the intended change in text.
-- **Phase 3:** Blamed the guide, initializer, and release guard.
-  Inspected the introducing commits, recent file history, author
-  history, and `MAINTAINERS`. `git merge-base --is-ancestor` verified
-  the release boundaries and all four relevant implementation/interface
-  commits against `HEAD`.
-- **Phase 4:** Ran `b4 dig`, `-a`, `-w`, and `-m`. Read the three
-  revision threads and searched the stable archive by subject and
-  interface name. Direct web and Atom fetches failed, but the mailing-
-  list messages were retrieved through `b4`, lore mboxes, and `lei`. A
-  temporary-space error saving the separate regression-test thread was
-  recovered by reading it as a stream.
-- **Phase 5:** Used scoped Git and source searches to trace boot
-  parsing, partition writes and removal, mask updates, root-file
-  registration, and reads. Cross-checked the parameter guide and the
-  selftest’s expected boot mask.
-- **Phase 6:** Verified the tag, Makefile version, unchanged local
-  source files, and stale paragraph. The exact upstream patch passed the
-  apply and whitespace checks. Temporary sandbox-space failures on
-  source and history reads were retried successfully.
-- **Phase 7:** Read the cgroup and cpuset maintainer entries and the
-  latest 20 local `kernel/cgroup` commits.
-- **Phase 8:** Checked Kconfig, cgroup file-mode generation, and the
-  isolation parser. Severity and risk are assessments based on the
-  observed interface discrepancy and the prose-only diff.
-- **Phase 9:** Compared the findings with the checkout’s stable rules
-  and the requested documentation exception. No live-boot test result or
-  affected-user count is assumed.
+**Step 4.5:** Record: [The saved thread has no stable discussion. A
+separate stable-list search could not be fetched because lore returned
+an anti-bot page. Nothing in the thread says the patch was rejected for
+stable.]
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1:** Record: [`roland_capture_read_rate` (new),
+`roland_capture_set_rate` (new), `snd_usb_set_format_quirk` (modified).]
+
+**Step 5.2:** Record: [`snd_usb_set_format_quirk()` has one caller:
+`snd_usb_pcm_prepare()` in `sound/usb/pcm.c`, and only when
+`snd_usb_endpoint_prepare()` returns > 0. That is the PCM prepare
+callback (process context, after `hw_params`), not an interrupt handler.
+`need_prepare` is set when the endpoint is first opened
+(`snd_usb_endpoint_open`) and cleared at the end of a successful
+prepare. The quirk therefore runs when the endpoint is (re)configured,
+which is when `cur_rate` is already stored.]
+
+**Step 5.3:** Record: [Callees: `snd_usb_ctl_msg()` →
+`usb_control_msg()` (sleeps; copies the buffer with `GFP_KERNEL`),
+`msleep()`, `usb_audio_warn()`, `guard(mutex)(&chip->mutex)`.
+`snd_usb_ctl_msg_quirk()` returns immediately unless the request is
+`USB_TYPE_CLASS`. These requests are `USB_TYPE_VENDOR`, so that quirk
+does not add another delay or take `chip->mutex`.]
+
+**Step 5.4:** Record: [Userspace `SNDRV_PCM_IOCTL_PREPARE` / ALSA start
+→ `snd_usb_pcm_prepare` → endpoint prepare → format quirk → vendor
+control transfer. Reachable by any process that can open the PCM device.
+Not a privileged-only or init-only path. On this tree the selected rate
+is always 44100, so the write happens only when the device clock is not
+already 44100.]
+
+**Step 5.5:** Record: [Same hook already programs sample rate for
+Pioneer DJM, Digidesign Mbox 3, and RME Digiface. Mbox 3 does the same
+read-compare-write-readback pattern without the mutex or the poll loop.
+No second copy of the Roland request exists in this tree.]
+
+## Phase 6: This tree
+
+**Step 6.1:** Record: [The buggy devices are present. `sound/usb/quirks-
+table.h` still has `USB_DEVICE(0x0582, 0x0120)` and `USB_DEVICE(0x0582,
+0x012f)` fixed at 44100, comment “only 44.1 kHz works at the moment”.
+`snd_usb_set_format_quirk()` has no Roland case. The limitation has been
+in tree since 2013, long before 7.3 branched (`v7.3` is 2026-10-18; this
+commit is not an ancestor of `v7.3` or of `HEAD`). It went to the sound
+`for-next` branch on 2026-08-31, after 7.3-rc1, and is only on later
+mainline.]
+
+**Step 6.2:** Record: [Clean apply with offset. `git apply --check` of
+`bdeed06421576`: hunks succeed at lines 1888 and 1987, offset 32,
+because later quirk cases were added above the insertion point. The
+switch context (RME Digiface, then the closing brace) matches. No
+rework.]
+
+**Step 6.3:** Record: [`git log --grep="Roland Capture rate" --
+sound/usb` on this tree is empty. No earlier clock quirk for these IDs.]
+
+## Phase 7: Subsystem
+
+**Step 7.1:** Record: [ALSA USB audio, `sound/usb/`. IMPORTANT for users
+of these interfaces, PERIPHERAL for everyone else. Two specific USB
+device IDs.]
+
+**Step 7.2:** Record: [The USB-audio quirk file is actively maintained
+(many quirk commits on this branch). The Roland entries themselves have
+been stable since 2013 apart from the 2024 `QUIRK_DRIVER_INFO` macro
+conversion (`d79e13f8e8abb5`).]
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Record: [Driver-specific. Only Roland OCTA-CAPTURE and
+QUAD-CAPTURE. Other USB audio devices do not enter the new switch
+cases.]
+
+**Step 8.2:** Record: [Trigger: PCM prepare when the endpoint needs
+setup and the hardware clock readback is not the endpoint rate. On this
+tree that rate is 44100, so the write runs when the front panel, a
+previous host, or an external clock left the device at another rate.
+Opening the device at an already matching 44100 clock only does one
+vendor read. A process that can open the PCM device can trigger it. Not
+a timing race in the scheduler sense; the poll exists because the device
+updates its reported clock after the control write returns.]
+
+**Step 8.3:** Record: [Failure mode: streaming does not work when the
+clocks differ. Not a panic, deadlock, or memory-safety bug. For these
+devices that is a functional failure of the only mode the driver claims
+to support. Severity: HIGH for owners of these interfaces, LOW for
+everyone else.]
+
+**Step 8.4:** Record: [Benefit: those devices keep working when the
+hardware clock is not already 44100, which is the case the 2013 quirk
+never handled. Risk: low. About 74 lines, two IDs, no API change,
+maintainer-applied, hardware-tested, applies cleanly. The up-to-one-
+second poll holds `chip->mutex` only while a rate change is in progress.
+Benefit outweighs risk.]
+
+The 48/96/192 kHz results in the commit message need the other series
+patches, which this tree does not have. Backporting this commit does not
+enable those rates. It also does not fix the OCTA-CAPTURE white noise
+(`S32_LE` vs packed `S24_3LE`); that is `a13515c7f1d52`. Neither gap
+makes this patch incorrect on the 44100-only descriptions that are
+actually in 7.3.y.
+
+## Phase 9: Synthesis
+
+**Step 9.1:** Record:
+
+For:
+- Real, hardware-tested streaming failure when the vendor clock does not
+  match the endpoint rate.
+- Devices and the format-quirk hook are in this tree and have been since
+  2013/2010.
+- Same class of fix as the existing Pioneer, Mbox 3, and RME format
+  quirks.
+- Small, USB-ID-scoped, no new userspace API, no new driver.
+- Uses only facilities present in 7.3.6. `git apply --check` succeeds.
+- ALSA maintainer applied it. No review objections.
+- Locking matches existing USB-audio order and does not nest
+  `chip->mutex` with `snd_usb_endpoint_prepare()`.
+
+Against:
+- Patch 4/4 of a feature series. Multi-rate playback is a different
+  commit and is not delivered by this backport.
+- Not a crash, CVE, or data-corruption fix. Impact is “this audio
+  interface does not stream”.
+- A failed clock read still issues a write. That is limited to these two
+  IDs and was tested, including at 44.1 kHz.
+- Holds `chip->mutex` for up to about a second if the device never
+  reports the new rate.
+
+Unresolved:
+- The Aldervall bug-report page was not fetched separately. The series
+  text already attributes white noise to patch 1, not to this commit.
+- lore’s stable archive was blocked by an anti-bot page. The patch
+  thread itself contains no stable nomination and no rejection.
+
+**Step 9.2:** Stable-rules checklist:
+1. Obviously correct and tested? PASS. Straight vendor
+   read/compare/write/poll; both units tested; maintainer applied it;
+   the same pattern already exists for Mbox 3.
+2. Fixes a real bug that affects users? PASS. Streaming fails when the
+   hardware clock and the endpoint rate differ. Those devices are
+   supported in this tree.
+3. Important issue? PASS as a hardware quirk. Severity is a non-working
+   audio device, not a system crash.
+4. Small and contained? PASS. One file, 74 lines, two USB IDs.
+5. No new features or APIs? PASS for this commit. It does not advertise
+   new rates or add a control/sysfs interface. New rates are the other
+   patches.
+6. Can apply to the local tree? PASS. `git apply --check` succeeds with
+   a context offset.
+
+**Step 9.3:** Record: [Hardware quirk / workaround for two devices the
+driver already binds. Not a new device ID, not a DT update, not a build
+fix.]
+
+**Step 9.4:** The clock mismatch is a real functional bug on hardware
+this tree already supports. The fix is small, tested, maintainer-acked,
+and does not need the rest of the series to be correct at the only rate
+7.3.y exposes.
+
+Verification:
+- [Phase 1] Parsed subject and body from the commit shown as
+  `bdeed06421576`. Tags: two Signed-off-by lines and the msgid Link. No
+  Fixes, Reported-by, Cc stable, or Tested-by on this commit.
+- [Phase 2] Diff is `sound/usb/quirks.c` +74. New helpers read/write
+  vendor request 3 and `snd_usb_set_format_quirk` gains `0582:0120` and
+  `0582:012f`.
+- [Phase 2] `snd_usb_endpoint_prepare()` (`sound/usb/endpoint.c`) holds
+  `chip->mutex` only until it returns. `snd_usb_pcm_prepare()` calls the
+  quirk after that return. `chip->mutex` is `struct mutex` in
+  `sound/usb/usbaudio.h`.
+- [Phase 2] `snd_usb_ctl_msg()` in `sound/usb/helper.c` uses
+  `usb_control_msg()` and does not take `chip->mutex`.
+  `snd_usb_ctl_msg_quirk()` ignores non-class requests.
+- [Phase 3] `git blame` on `quirks-table.h`: Roland entries from
+  `b7f33917bcd99` (2013), still 44100-only. Format quirk from
+  `e5779998bf8b70` (2010).
+- [Phase 3] `git merge-base --is-ancestor`: `bdeed06421576`,
+  `a13515c7f1d52`, `a334881bcb592`, and `b4801a387ca39` are not in
+  `HEAD`. Series base `548e7bcd0c54` is an ancestor.
+- [Phase 3] `git log --author=Mainguy -- sound/usb` on `origin/master`:
+  only these four commits.
+- [Phase 4] `b4 dig -c bdeed06421576` found the v1 thread. `b4 dig -a`:
+  single revision. `b4 dig -w`: linux-sound, Iwai, Kysela, Aldervall.
+  Mbox saved; Takashi’s reply is “Applied to for-next branch.”
+- [Phase 4] UNVERIFIED as a separate fetch: lore stable search and the
+  Aldervall bug URL (anti-bot page). The mbox already shows no stable
+  tag and places the white-noise report on patch 1.
+- [Phase 5] `git grep snd_usb_set_format_quirk`: definition in
+  `quirks.c`, only caller `sound/usb/pcm.c:699`. `cur_rate` assigned in
+  `snd_usb_endpoint_open()`. `need_prepare` set there and cleared at the
+  end of endpoint prepare. `combine_triple()` is in `usbaudio.h`, which
+  `quirks.c` includes.
+- [Phase 6] `git describe HEAD` / Makefile: v7.3.6. `git apply --check`
+  of `bdeed06421576` succeeds, offset 32. No existing Roland rate quirk
+  in this tree’s `quirks.c` log.
+- [Phase 8] Failure mode taken from the commit text and the 44100-only
+  quirk table still present in this checkout: stream does not run when
+  the device clock is not 44100. Not a NULL dereference on the prepare
+  path (`snd_BUG_ON(!subs->data_endpoint)` runs first).
 
 **YES**
 
- Documentation/admin-guide/cgroup-v2.rst | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ sound/usb/quirks.c | 74 ++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 74 insertions(+)
 
-diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
-index f8bc721ec408f..4afca41193adc 100644
---- a/Documentation/admin-guide/cgroup-v2.rst
-+++ b/Documentation/admin-guide/cgroup-v2.rst
-@@ -2657,8 +2657,9 @@ Cpuset Interface Files
- 	A read-only and root cgroup only multiple values file.
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index 902843af119b2..0bfcc9a8b0800 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -3,6 +3,7 @@
+  */
  
- 	This file shows the set of all isolated CPUs used in existing
--	isolated partitions. It will be empty if no isolated partition
--	is created.
-+	isolated partitions or isolated at boot time via the "domain"
-+	flag of "isolcpus". The latter remain listed even after any
-+	partition using them is released.
+ #include <linux/cleanup.h>
++#include <linux/delay.h>
+ #include <linux/err.h>
+ #include <linux/init.h>
+ #include <linux/slab.h>
+@@ -1887,6 +1888,75 @@ static int rme_digiface_set_format_quirk(struct snd_usb_substream *subs)
+ 	return 0;
+ }
  
-   cpuset.cpus.partition
- 	A read-write single value file which exists on non-root
++#define ROLAND_CAPTURE_RATE_REQUEST		3
++#define ROLAND_CAPTURE_RATE_READ_VALUE		0x0001
++#define ROLAND_CAPTURE_RATE_WRITE_VALUE		0x0008
++#define ROLAND_CAPTURE_RATE_WRITE_PREFIX	0x40
++#define ROLAND_CAPTURE_RATE_RETRIES		40
++#define ROLAND_CAPTURE_RATE_POLL_MS		25
++
++/*
++ * OCTA-CAPTURE and QUAD-CAPTURE use the same vendor request for their
++ * hardware clock.  A read returns the 24-bit little-endian rate followed by
++ * a transition-status byte.  A write carries 0x40 followed by the rate.
++ */
++static int roland_capture_read_rate(struct usb_device *dev, u32 *rate)
++{
++	u8 data[4];
++	int err;
++
++	err = snd_usb_ctl_msg(dev, usb_rcvctrlpipe(dev, 0),
++			      ROLAND_CAPTURE_RATE_REQUEST,
++			      USB_DIR_IN | USB_TYPE_VENDOR | USB_RECIP_DEVICE,
++			      ROLAND_CAPTURE_RATE_READ_VALUE, 0,
++			      data, sizeof(data));
++	if (err != sizeof(data))
++		return err < 0 ? err : -EIO;
++
++	*rate = combine_triple(data);
++	return 0;
++}
++
++static void roland_capture_set_rate(struct snd_usb_substream *subs)
++{
++	struct snd_usb_audio *chip = subs->stream->chip;
++	struct usb_device *dev = chip->dev;
++	u32 rate = subs->data_endpoint->cur_rate;
++	u32 current_rate;
++	u8 data[4];
++	int err;
++	int i;
++
++	/* Serialize playback and capture endpoint starts during a clock change. */
++	guard(mutex)(&chip->mutex);
++	err = roland_capture_read_rate(dev, &current_rate);
++	if (!err && current_rate == rate)
++		return;
++
++	data[0] = ROLAND_CAPTURE_RATE_WRITE_PREFIX;
++	data[1] = rate;
++	data[2] = rate >> 8;
++	data[3] = rate >> 16;
++	err = snd_usb_ctl_msg(dev, usb_sndctrlpipe(dev, 0),
++			      ROLAND_CAPTURE_RATE_REQUEST,
++			      USB_DIR_OUT | USB_TYPE_VENDOR | USB_RECIP_DEVICE,
++			      ROLAND_CAPTURE_RATE_WRITE_VALUE, 0,
++			      data, sizeof(data));
++	if (err != sizeof(data)) {
++		usb_audio_warn(chip, "cannot set Roland sample rate to %u Hz: %d\n",
++			       rate, err < 0 ? err : -EIO);
++		return;
++	}
++
++	for (i = 0; i < ROLAND_CAPTURE_RATE_RETRIES; i++) {
++		err = roland_capture_read_rate(dev, &current_rate);
++		if (!err && current_rate == rate)
++			return;
++		msleep(ROLAND_CAPTURE_RATE_POLL_MS);
++	}
++	usb_audio_warn(chip, "Roland sample rate did not reach %u Hz\n", rate);
++}
++
+ void snd_usb_set_format_quirk(struct snd_usb_substream *subs,
+ 			      const struct audioformat *fmt)
+ {
+@@ -1917,6 +1987,10 @@ void snd_usb_set_format_quirk(struct snd_usb_substream *subs,
+ 	case USB_ID(0x2a39, 0x3fa0): /* RME Digiface USB (alternate) */
+ 		rme_digiface_set_format_quirk(subs);
+ 		break;
++	case USB_ID(0x0582, 0x0120): /* Roland OCTA-CAPTURE */
++	case USB_ID(0x0582, 0x012f): /* Roland QUAD-CAPTURE */
++		roland_capture_set_rate(subs);
++		break;
+ 	}
+ }
+ 
 -- 
 2.53.0
 
