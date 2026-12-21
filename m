@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875111;
-	b=tmLVcYoD9MJ2zZ0PoklE90BM8CihgUilAUz69GZpVnYtXkjDDz3E4TRnpMqkr65JbFaN
-	 zVfiidrccYkEW1tCX43T1e8yVsc4PIz4+xpJtU2g7jPky3qQzbCtIdWPHQ3bguLcWX9bu
-	 KYaUDyhHCwV5R210WVwiHLQyOXkilSfJooaHUYRuJJoBQaitWQ54XgKXwTy8JcGOdGZke
-	 0/ruwFTxeRnaF7Qf3l4A6bU4IUcYp30bR4aSaBGsdzy5QXlAJy4III/mJz3frJbvCro9V
-	 biETyKsUr1ln16LUiO2a35LzHQ+eojsUTKb+9mWtO+opRSrMKSizXa3sPCBoCOVxmhQ==
+	t=1797875112;
+	b=CcOy40S6rWhoC7UM1/1LkOyOQonWFFLczMoDGfIIoKQYbABjZSC55aujejf9iyrsD0v2
+	 ZxXKvw3S9ytZ3Adqdkel4uXEh5bvZoHwU3+ugs3Bopy/ctp7K/tV5otpAPSuSAbsyMRTP
+	 7fDa1Wz1wdEwFtLawDRuLoX7+juMjY3evpGPfGLg4WBpPBWt5jw9JK4DDXw3ROlu+DDoL
+	 SWV+jO+TsrgWHfSNRL4dFd0y75rEbc88Y/iA874c0jIvRhnXfsLjRSEfQw+Kjq6PYTG7H
+	 LDorfyI41m27LfN00LxvhfHj/rWZFWqsGlTDMn5APNWpIq/VY+zGroIi96rtpkrAPcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875111;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875112;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=0GMm3n36U/Dfc+XK7KOTjVE5WEVwx0+cdKQa0M4nvmE=;
-	b=WT69Fo213iLoLaZdaklvmldCw9PgHoM66/BGqY270ox5NNKZC8PVFM8ZacYeu99mwk/F
-	 BftiKFWun0C5w20eiiNIxTeJFVBcJbuaSJ0dVXWWnZ+UjZtACbstnPf8y6XuYjPH4BIw8
-	 gqXEuYxbo7gJyQOc4iTENgJX5b4X0vEQKveN7oVTFjepdHbUNfLjtRSZpCA/SHo44ES+4
-	 1ctQzKLtAW0IjH0515KoFODwE/JcGkKQLbHkptax9/l3dTzNstuADB18s9SCLzmgy77lN
-	 Q/y5b1o1vfU/kE2Ir9Wm8e1tKF2BqmK+LJLTZfd0ETZsQRCYQQMC6DatLSMD4pbITBw==
+	bh=ama4NqCgmVpkfxiVgolVYfoRn1f1MlxemV5JxtqFQY4=;
+	b=DrhxertwMkR1xPsc1vaWko7KLmCvJ/h6ywH1+llU6LNQ6KeBwvDNNK18gJ0lNYH6pXhk
+	 hbcaZxGbEYW3std8/tE08grnCr4sFjbperbiQsFpZmHa3ltPBhr+XArzS8doJUHQnV3b5
+	 vhI6ZvMJ27RXacdDXHSIchpguTaUr3xnKQjcNBd8XH1O1dHGeaD8rVwQp52XkRkBmLzjV
+	 r+ajWs0Mrbweuiamr/2T2kwzhiGIOZrf4FkV355zr9qxvOQ0cnYGPelKrDI6peffJ+zpQ
+	 9EbQMNs1Lp2r6g8p9E1As96vEHXCG/ZMCA9apGSL19AV1/eykHVFXrq1272HNxY81Ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iV2Hzq/t";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NnNBrLP9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66CBC617E564;
-	Mon, 21 Dec 2026 17:45:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C920D617E577;
+	Mon, 21 Dec 2026 17:45:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iV2Hzq/t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C8F61F000D9;
-	Mon, 21 Dec 2026 17:45:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NnNBrLP9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FC5B1F000DD;
+	Mon, 21 Dec 2026 17:45:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875111;
-	bh=0GMm3n36U/Dfc+XK7KOTjVE5WEVwx0+cdKQa0M4nvmE=;
+	s=k20260515; t=1797875112;
+	bh=ama4NqCgmVpkfxiVgolVYfoRn1f1MlxemV5JxtqFQY4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iV2Hzq/tNawJn1ZiG7oNupc1LGnZt/Ct68J2exledeeKClZCW97ztIbYQa0MyxYIO
-	 yiLD4G+GtEM3u30gxh8PEqjn5bEeUnGIZFKiIofCu7JLaOCYvoi4fBYZYiVsSwZshA
-	 /Iic5buwVAmxBt4qAo7HH/NKHceQM+cVj5qGdxS3d5NtHM5pXSL4hzLMPC1uYPZcEU
-	 shh2EJSfRB1GOL361UW69t3I7KGb+/1ulKA0BaHPzdbrq0Kv4LIwSZt88PWaMdfuMl
-	 E0zt3Rzi5SHeZSXHUT44G3w7evp8QmcLO65VFbc+Dx5xtVRdGLX9Xp8zIVIwW7wvgf
-	 l+XjVSzGHyJxg==
+	b=NnNBrLP9RsaSYl734QpBgJOHrOtahRPnT6uB0XvmWex1UqwMa7NX0svDWf1xl0t70
+	 ITRHJKIKw/o0s7WIjIucqkiN7ep2x9MfLslumB+lZjNqCbW0isjbKHZM2/9jSjyAVQ
+	 AMI9qATrQMtYpQJPfAwB4NDEh94Gpw5kowfLj8Hsk2tSUsHWKdJR5KV9s8SVQEMHKd
+	 UMyxq0gkwV9IeDuW7kqtlU3Ah3gRTv6WdrKHZmCYEosaV7+6nkAwnPa1fwqwC4dbRW
+	 YXI8O50cT8XTQfxSjwrVtQxZQX1Ypgeack7KLZlq5Q6DfYeIYCS0d/f6763c48vBc/
+	 JHl547JY6Zdsg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Namjae Jeon <linkinjeon@kernel.org>,
-	Petr Vorel <pvorel@suse.cz>,
+Cc: Peter Zijlstra <peterz@infradead.org>,
+	dangyuyan0427@gmail.com,
+	vineash <vineash30640@gmail.com>,
 	Sasha Levin <sashal@kernel.org>,
-	sj1557.seo@samsung.com,
-	linux-fsdevel@vger.kernel.org,
+	mingo@redhat.com,
+	acme@kernel.org,
+	linux-perf-users@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] exfat: map allocated extents for swap activation
-Date: Mon, 21 Dec 2026 12:06:02 -0500
-Message-ID: <20261221171316.1184659-1047-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] perf: Fix refcount_t underflow / UAF in detach_task_ctx_data()
+Date: Mon, 21 Dec 2026 12:06:03 -0500
+Message-ID: <20261221171316.1184659-1048-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,285 +72,399 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Namjae Jeon <linkinjeon@kernel.org>
+From: Peter Zijlstra <peterz@infradead.org>
 
-[ Upstream commit 4483ab85d1e0d934dfc827a828c8b265e82cdb4f ]
+[ Upstream commit 4ce5a917c2c09bdf0891365634514a9461629045 ]
 
-exFAT reports allocated ranges beyond valid_size as IOMAP_HOLE when
-IOMAP_REPORT is set. iomap_swapfile_activate() also uses IOMAP_REPORT
-while collecting physical extents for a swap file, so it treats the
-preallocated tail as unallocated and rejects the file with -EINVAL.
+Both Yuyan and Vineash found a refcount underflow race between
+__detach_global_ctx_data() and perf_event_exit_task(); both can observe
+cd->global and cause a double decrement.
 
-Use swap-specific iomap operations that suppress IOMAP_REPORT before
-mapping the file. This reports physically allocated ranges as
-IOMAP_UNWRITTEN during swap activation without changing the
-byte-accurate SEEK_HOLE and SEEK_DATA behavior of the regular iomap
-operations.
+  CPU0                               CPU1 (task T exiting)
+  __detach_global_ctx_data()
+    cd->global = 0;
+    detach_task_ctx_data(T)
+      refcount_dec_and_test() == true
+                                     perf_event_exit_task(T)
+                                       detach_task_ctx_data(T)
+                                         cd = T->perf_ctx_data;
+                                         // still set: underflow
+                                         refcount_dec_and_test()
+      try_cmpxchg(&T->perf_ctx_data,
+                  &cd, NULL)
 
-Tested-by: Petr Vorel <pvorel@suse.cz>
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+The observation is that since the task is exiting the refcount is immaterial,
+the ctx data needs to get freed unconditionally. So ignore the refcount and
+simply free the data on the exit path.
+
+Reported-by: dangyuyan0427@gmail.com
+Reported-by: vineash <vineash30640@gmail.com>
+Tested-by: vineash <vineash30640@gmail.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Link: https://patch.msgid.link/20261208093645.GT2668564@noisy.programming.kicks-ass.net
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: exfat: map allocated extents for swap activation (upstream
-4483ab85d1e0d)
+This commit should be backported to this 7.3.6 tree. It closes a
+syzkaller-reproducible `refcount_t` underflow in perf that becomes a
+kernel BUG when data-corruption checks are enabled, and the vulnerable
+code is present here unchanged.
 
-### Phase 1: Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Subject.** Subsystem `exfat:`. The verb is "map", which
-  describes a fix. The commit makes swap activation see the physically
-  allocated extents.
-  Record: [exfat] [map] Stop rejecting preallocated swapfiles in
-  `swapon`.
-- **1.2 Tags.**
-  - `Tested-by: Petr Vorel <pvorel@suse.cz>`, an LTP maintainer.
-  - `Signed-off-by: Namjae Jeon`, the exFAT maintainer (confirmed in
-    MAINTAINERS).
-  - The committed version has no Fixes:, Reported-by:, Link: or Cc:
-    stable. The version posted on the LTP list did carry `Fixes:
-    03a43677ca91 ("exfat: add swap_activate support")`; it was dropped
-    when the patch was applied.
-- **1.3 Body.** On exFAT, allocated space beyond valid_size (VDL) is
-  reported as `IOMAP_HOLE` when `IOMAP_REPORT` is set.
-  `iomap_swapfile_activate()` iterates with `IOMAP_REPORT`, so it sees
-  the preallocated tail as a hole and fails with -EINVAL ("has
-  unallocated extents"). The visible symptom is that `swapon` fails on
-  any exFAT swapfile created with `fallocate`.
-- **1.4 Hidden fix?** No. This is a plain functional bug fix, and the
-  LTP thread shows it is a regression.
+**Step 1.1**
+Record: [perf] [Fix] refcount underflow / use-after-free in
+`detach_task_ctx_data()`.
 
-### Phase 2: Diff
+**Step 1.2**
+Record: Reported-by: dangyuyan0427@gmail.com; Reported-by: vineash
+<vineash30640@gmail.com>; Tested-by: vineash; Signed-off-by: Peter
+Zijlstra (Intel); Link: https://patch.msgid.link/20261208093645.GT266856
+4@noisy.programming.kicks-ass.net. No Fixes: tag and no Cc: stable
+(expected for this review). Two reporters, one independent tester,
+author is the perf maintainer.
 
-- **2.1 Scope.** One file, `fs/exfat/iomap.c`, +27/−1. It adds
-  `exfat_swap_iomap_begin()`, `exfat_swap_iomap_next` and
-  `exfat_swap_iomap_ops`, all under `CONFIG_SWAP`, and changes
-  `exfat_iomap_swap_activate()` to use them. This is a surgical change.
-- **2.2 Behaviour.**
-  - Before: swap activation went through `exfat_iomap_ops` with
-    `IOMAP_REPORT`. Ranges at or beyond valid_size came back as
-    `IOMAP_HOLE`, so activation was rejected.
-  - After: swap activation clears `IOMAP_REPORT`.
-    `__exfat_iomap_begin()` then returns `IOMAP_UNWRITTEN` for those
-    ranges, and the straddling extent is rounded up to the block
-    boundary. `iomap_swapfile_iter()` accepts both `IOMAP_MAPPED` and
-    `IOMAP_UNWRITTEN` (verified at `fs/iomap/swapfile.c:97-106`).
-  - Regular `exfat_iomap_ops`, used by SEEK_HOLE/SEEK_DATA and reads, is
-    unchanged.
-- **2.3 Category.** Logic/correctness. The iomap mapping type was wrong
-  for the swap consumer.
-- **2.4 Quality.** The change is obviously correct. It reuses the
-  existing non-REPORT branch of `__exfat_iomap_begin()`, the same path
-  the normal read code already takes. Leaving the swap tail unwritten
-  matches what ext4 and XFS do: swap only reads pages it has written
-  itself. The `#ifdef CONFIG_SWAP` exists because 0-day reported an
-  unused-variable warning; `iomap_swapfile_activate` is a macro that
-  returns -EIO when !SWAP (`include/linux/iomap.h:767`). Regression risk
-  is very low because only `swapon` on exFAT is affected.
+**Step 1.3**
+Record: `__detach_global_ctx_data()` and `perf_event_exit_task()` can
+both see `cd->global` and each call `refcount_dec_and_test()` on the
+same `perf_ctx_data`. The second decrement underflows. On task exit the
+refcount no longer matters, so the exit path frees the object directly.
+The public report (yy d, 8 Dec 2026) is a syzkaller crash on v7.4-rc6:
+`refcount_t: underflow; use-after-free` and `kernel BUG at
+lib/refcount.c:37`, reproducible in about two seconds from
+`perf_event_open`. The stack is `__free_event` →
+`detach_global_ctx_data` → `__detach_global_ctx_data` →
+`detach_task_ctx_data`, racing with task exit. The reporter stated that
+this `kernel/events/core.c` logic was still unfixed in linux-next
+(next-20261204).
 
-### Phase 3: Git history
+**Step 1.4**
+Record: This is an explicit bug fix, not a cleanup disguised as one.
 
-- **3.1 Blame.** The line `iomap_swapfile_activate(...,
-  &exfat_iomap_ops)` comes from 03a43677ca91e, "exfat: add swap_activate
-  support", which landed in v7.2-rc1. The IOMAP_REPORT→HOLE logic comes
-  from b4b7fe2c7cbf5 (SEEK_HOLE/SEEK_DATA, v7.2-rc1). The iomap
-  conversion itself is 82a81a7352bcf (v7.2-rc1). All three are in this
-  tree.
-- **3.2 Fixes: target.** The posted Fixes: target, 03a43677ca91e, is in
-  this tree.
-- **3.3 Related history.** exFAT got many valid_size-related fixes in
-  7.4-rc1, several of which are already backported here (v7.3..HEAD).
-  The candidate is standalone and has no prerequisites.
-- **3.4 Author.** Namjae Jeon is the exFAT maintainer.
-- **3.5 Dependencies.** It needs `DEFINE_IOMAP_ITER_NEXT` and
-  `.iomap_next` in `struct iomap_ops`. Both exist in this tree;
-  `exfat_iomap_ops` already uses them. The later mainline API change
-  9e8fc16dc6b47 ("pass iomap_iter_next_fn directly") comes after the
-  candidate, so it is not needed.
+## Phase 2: Diff analysis
 
-### Phase 4: Mailing list
+**Step 2.1**
+Record: `kernel/events/core.c` only. Upstream diff is +11/−1 in
+`detach_task_ctx_data()`. Single-function change.
 
-- b4 dig could not match anything because lore returned errors. A lei
-  search on the body found the thread.
-- **LTP thread, "[LTP] [PATCH v1 1/1] swap: Add exfat to filesystems
-  requiring tst_fill_file" (2026-08-25/26):**
-  - Petr Vorel: "before v7.2 swap worked on exfat, now even with
-    82a81a7352bc ... and your fix 03a43677ca91 ... is not working."
-  - Cyril Hrubis: pre-filling the fallocated file shouldn't be needed
-    now that swap_activate was added.
-  - Namjae posted the fix inline with the Fixes: tag. Petr replied
-    "LGTM. Tested-by".
-- **0-day (2026-08-28).** The first version warned "exfat_swap_iomap_ops
-  defined but not used" when !SWAP. Namjae said he would fix it, and the
-  committed version has the `#ifdef`. This is the final version.
-- No NAKs or objections. No explicit stable request was found.
+**Step 2.2**
+Record: Before, any caller that observed a non-NULL `perf_ctx_data`
+dropped the refcount and freed only when it hit zero. After, a missing
+`cd` still returns. If `p == current` and `PF_EXITING` is set, the
+function leaves the RCU section without touching the refcount and still
+publishes NULL with `try_cmpxchg` before `perf_free_ctx_data_rcu()`.
+Every other caller keeps `refcount_dec_and_test()`.
 
-### Phase 5: Code semantics
+**Step 2.3**
+Record: Reference-counting / use-after-free race. Two paths dropped the
+single global reference. `refcount_dec_and_test()` on a count that is
+already 0 takes the `REFCOUNT_SUB_UAF` path in `lib/refcount.c`
+(`"underflow; use-after-free"`). `try_cmpxchg` still allows only one
+caller to schedule the RCU free. Peter’s explanation on the list: per-
+task users sit in `cd->refcount`, CPU-wide users sit in
+`global_ctx_data_ref` and add one counted reference marked `cd->global`.
+On task exit the task is going away, so that per-task buffer can be
+freed unconditionally.
 
-- **Function involved.** `exfat_iomap_swap_activate()`, the
-  `.swap_activate` hook in `exfat_aops` (`fs/exfat/inode.c:313`).
-- **Call path.** `swapon(2)` → `setup_swap_extents` →
-  `a_ops->swap_activate`. Only privileged users (CAP_SYS_ADMIN) can call
-  `swapon`.
-- **How the bad state arises.** `exfat_fallocate()` calls
-  `exfat_cont_expand()`, which allocates clusters but never advances
-  valid_size (verified). `mkswap` then writes only the header. As a
-  result, almost the whole swapfile sits beyond VDL.
-- I found no other iomap_swapfile users with this pattern; this is
-  specific to exFAT's VDL design.
+**Step 2.4**
+Record: The condition matches the real exit caller.
+`perf_event_exit_task()` does `WARN_ON_ONCE(task != current)`, and
+`do_exit()` calls `exit_signals()` (which sets `PF_EXITING` in
+`kernel/signal.c`) before `perf_event_exit_task()`. Operator precedence
+makes `p == current && p->flags & PF_EXITING` mean `(p == current) &&
+(p->flags & PF_EXITING)`. The setuid `exec` path also calls
+`perf_event_exit_task()` (`fs/exec.c`) but does not set `PF_EXITING`, so
+that path still balances the refcount. Regression risk is low: the free
+stays behind the existing `try_cmpxchg`, and the object is released with
+`call_rcu` while the global walk holds RCU.
 
-### Phase 6: This tree
+## Phase 3: Git history
 
-- **6.1** The tree is v7.3.6. The buggy code is present, and the
-  regression dates from v7.2.
-- **6.2** `git apply --check` applies cleanly, with offsets of 32 and 29
-  lines. I applied it in a scratch worktree and built `fs/exfat/iomap.o`
-  with W=1:
-  - CONFIG_SWAP=y: clean.
-  - CONFIG_SWAP=n: clean, no warnings, and `inode.o` also built.
-- **6.3** No equivalent fix is in this tree, and there are no follow-up
-  fixes for 4483ab85d1e0d upstream.
+**Step 3.1**
+Record: `detach_task_ctx_data()` was introduced by `506e64e710ff95`
+(“perf: attach/detach PMU specific data”, Kan Liang, 14 Mar 2025,
+committed by Peter Zijlstra). `git describe` on that commit is `perf-
+urgent-2025-03-07-52-g506e64e710ff9`. It is an ancestor of `v7.3.6`.
 
-### Phase 7: Subsystem
+**Step 3.2**
+Record: No Fixes: tag. The race depends on both the exit call and
+`__detach_global_ctx_data()` clearing `cd->global` and then calling
+`detach_task_ctx_data()`. That shape was already present before Namhyung
+Kim’s `da45c8d5f05143` (11 Feb 2026, “perf/core: Simplify
+__detach_global_ctx_data()”), which only moved the detach inside the RCU
+walk. `da45c8d5f05143` is an ancestor of `v7.3.6`.
 
-The change is in fs/exfat, an IMPORTANT filesystem used on removable
-media, SD cards and Android/embedded systems. The subsystem is very
-active, with the iomap rewrite in 7.2 and many follow-up fixes.
+**Step 3.3**
+Record: Related history on this file includes `b455bcb135026` (“perf:
+Fix UAF in attach_task_ctx_data()”) and `cca4980630b3c` (“perf/core: Fix
+a refcount leak in attach_perf_ctx_data()”), both ancestors of `v7.3.6`.
+This patch is a single change, not part of a numbered series. Between
+the fix (`4ce5a917c2c09`, committed 10 Dec 2026) and `v7.4` there is no
+later change to this function. `4ce5a917c2c09` is an ancestor of `v7.4`
+(`v7.4-rc5-297-g4ce5a917c2c09`) and is not an ancestor of `v7.3.6` or
+`v7.3.10`.
 
-### Phase 8: Impact and risk
+**Step 3.4**
+Record: Peter Zijlstra maintains this code (he committed the original
+attach/detach work and this fix into `perf/urgent`).
 
-- **Who is affected:** exFAT users who put a swapfile on exFAT.
-- **Trigger:** the standard swapfile recipe (`fallocate` + `mkswap` +
-  `swapon`) always fails. Files created with dd still work. LTP swap
-  tests fail on exFAT.
-- **Severity:** MEDIUM. This is a userspace-visible functional
-  regression (swapon -EINVAL) relative to v7.1. It does not crash
-  anything or corrupt data.
-- **Benefit vs. risk:** the benefit is restoring v7.1 behaviour. The
-  risk is very low: about 27 lines, limited to the swap-activation path,
-  maintainer-authored, tested in LTP, and compile-tested here. The
-  trade-off is favourable.
+**Step 3.5**
+Record: No prerequisite commit is missing. `git diff --stat v7.3.6
+4ce5a917c2c09^ -- kernel/events/core.c` is 352 insertions and 122
+deletions elsewhere in the file, but `detach_task_ctx_data()`,
+`__detach_global_ctx_data()`, and the exit-path call in `v7.3.6` match
+the pre-fix code the patch edits. The patch uses only `PF_EXITING`,
+`current`, `scoped_guard(rcu)`, and `refcount_dec_and_test()`, all
+already present.
 
-### Phase 9: Synthesis
+## Phase 4: Mailing list
 
-**For backporting:**
-- It is a real regression introduced in v7.2, which this tree has.
-- The fix is small and self-contained, from the maintainer, and tested
-  by an LTP maintainer.
-- It applies cleanly and builds in both SWAP configurations.
-- The posted version had a Fixes: tag pointing at a commit in this tree.
+**Step 4.1**
+Record: `b4 dig -c 4ce5a917c2c09` found the tip commit notice and the
+original reply. Bug report: https://lore.kernel.org/all/CADCevRa+3A-
+b9_Ws1qzaXBpzpC5+o_ZbJ4MxUcK5GJ=3w8XYhg@mail.gmail.com/ (“[BUG]
+perf/core: refcount_t underflow / UAF in detach_task_ctx_data()”, yy d,
+8 Dec 2026). Fix: https://lore.kernel.org/all/20261208093645.GT2668564@n
+oisy.programming.kicks-ass.net/ (Peter’s reply the same day). Merged as
+`[tip: perf/urgent]` on 10 Dec 2026. One revision; the reply diff is the
+committed diff. No NAK in the saved thread. No Cc: stable in the
+discussion.
 
-**Against:** this is a functional failure, not a crash, and swap on
-exFAT is a niche setup.
+**Step 4.2**
+Record: The reply was sent to yy d and Cc’d Ingo Molnar, Arnaldo
+Carvalho de Melo, Namhyung Kim, Mark Rutland, Alexander Shishkin, Jiri
+Olsa, Ian Rogers, Adrian Hunter, James Clark, linux-perf-users, and
+linux-kernel. The tip-bot commit notice lists the two reporters, Peter,
+x86@kernel.org, and linux-kernel.
 
-**Unresolved:** I did not run swapon on exFAT myself; I am relying on
-Petr Vorel's Tested-by.
+**Step 4.3**
+Record: Syzkaller on v7.4-rc6, UID 0, `syz.2.4259`, QEMU i440FX. Crash
+is an invalid-opcode oops in `refcount_warn_saturate` via
+`perf_event_open`. The reporter also described a separate window where
+`attach_global_ctx_data()` sets `cd->global = 1` before
+`refcount_inc_not_zero()` succeeds. Peter’s committed fix addresses the
+exit-versus-global double drop, which is the crash he answered. Nothing
+in `4ce5a917c2c09..v7.4` for this file revisits
+`detach_task_ctx_data()`.
 
-**Stable rules:**
+**Step 4.4**
+Record: Standalone fix, not a multi-patch series.
 
-| # | Criterion | Result |
-|---|-----------|--------|
-| 1 | Obviously correct and tested | PASS (Tested-by; compile-tested
-here) |
-| 2 | Fixes a real bug | PASS (LTP failure, swapon EINVAL) |
-| 3 | Important issue | PASS, borderline. It is a regression of basic
-functionality, though not a crash. |
-| 4 | Small and contained | PASS (+27/−1, one file) |
-| 5 | No new features or APIs | PASS (internal ops only) |
-| 6 | Applies to this tree | PASS (clean apply with offsets) |
+**Step 4.5**
+Record: A lore stable search URL returned HTTP 404, so no stable-list
+thread was retrieved. The perf-users thread does not discuss stable.
 
-No exception category applies. It is a regression fix restoring pre-v7.2
-behaviour.
+## Phase 5: Code paths
 
-### Verification
+**Step 5.1**
+Record: `detach_task_ctx_data()` is the only function modified.
 
-- [Phase 1] `git show 4483ab85d1e0d`: tags are Tested-by Petr Vorel and
-  SoB Namjae Jeon. No Fixes: in the committed version.
-- [Phase 2] Read `__exfat_iomap_begin()` in this tree. Without
-  `IOMAP_REPORT`, ranges at or beyond valid_size become
-  `IOMAP_UNWRITTEN`. With it, they become `IOMAP_HOLE`.
-- [Phase 2] `fs/iomap/swapfile.c:149` sets `.flags = IOMAP_REPORT`.
-  Lines 97-106 accept only MAPPED/UNWRITTEN and fail other types with
-  "has unallocated extents".
-- [Phase 3] `git describe --contains` puts 03a43677ca91e and
-  b4b7fe2c7cbf5 in the 7.2-rc1 window. `git blame` shows line 307 comes
-  from 03a43677ca91e.
-- [Phase 3] `git merge-base --is-ancestor 4483ab85d1e0d HEAD`: the
-  candidate is not in the tree. Upstream it is part of the exfat-
-  for-7.4-rc1 merge, whose message describes it.
-- [Phase 3] MAINTAINERS: Namjae Jeon is the exFAT maintainer.
-- [Phase 4] lei on lore: found the LTP thread containing Petr's "before
-  v7.2 swap worked on exfat" statement, the posted patch with its Fixes:
-  tag, and the Tested-by. Also found the 0-day unused-variable warnings
-  and Namjae's "I will fix it".
-- [Phase 4] b4 dig: failed because lore returned server errors.
-- [Phase 5] `exfat_fallocate()` → `exfat_cont_expand()` never touches
-  valid_size, verified with grep and awk.
-- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check` is clean
-  (offsets 32/29).
-- [Phase 6] Scratch worktree build of `fs/exfat/iomap.o`, W=1: clean
-  with CONFIG_SWAP=y and with CONFIG_SWAP=n. The scratch worktree and
-  build directories have been removed.
-- [Phase 6] `git log 4483ab85d1e0d..linus-next -- fs/exfat fs/iomap`: no
-  follow-up fixes found.
-- UNVERIFIED: I did not run swapon at runtime on this tree; I rely on
-  Petr Vorel's test.
+**Step 5.2**
+Record: Callers in this tree are `__detach_global_ctx_data()` (last CPU-
+wide event teardown), `detach_perf_ctx_data()` for per-task events, and
+`perf_event_exit_task()`. The syzkaller stack reaches the global walk
+from `__free_event()` during a failed `perf_event_alloc()` inside
+`__do_sys_perf_event_open()`. `perf_event_exit_task()` is called from
+`do_exit()` and from setuid `setup_new_exec()`.
 
-Conclusion: the patch fixes a v7.2 regression in which `swapon` fails
-with EINVAL on fallocate-created swapfiles on exFAT, and this 7.3.y tree
-has that regression. It is a small, maintainer-authored, tested change
-limited to swap activation that applies and builds cleanly here.
+**Step 5.3**
+Record: The function RCU-reads `task->perf_ctx_data`, optionally drops
+`cd->refcount`, swaps the pointer to NULL, and `call_rcu`s
+`free_perf_ctx_data()` (cache free of `cd->data`, then `kfree`). Intel
+LBR call-stack save/restore reads the same pointer in
+`intel_pmu_lbr_sched_task()` under RCU (`arch/x86/events/intel/lbr.c`).
+
+**Step 5.4**
+Record: Reachable from the `perf_event_open` syscall on the failure
+unwind, concurrently with task exit. That is the published reproducer.
+The buffer itself is only allocated when a PMU has `task_ctx_cache` (LBR
+call stack), but the crashing decrement is in generic perf core.
+
+**Step 5.5**
+Record: The same double-drop pattern is specific to this global-plus-
+exit pair. Earlier fixes in this file (`b455bcb135026`, `cca4980630b3c`)
+cover different attach-path bugs and are already in `v7.3.6`.
+
+## Phase 6: This tree
+
+**Step 6.1**
+Record: `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`. Makefile is
+`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`. `make kernelversion` is
+`7.3.6`. `v7.3.6:kernel/events/core.c` still has `if (!cd ||
+!refcount_dec_and_test(&cd->refcount))` in `detach_task_ctx_data()`, and
+`perf_event_exit_task()` still calls it without `global_ctx_data_rwsem`.
+The same line is at `v7.3.10:kernel/events/core.c:5613`. `v7.3.10` (19
+Dec 2026) does not contain `4ce5a917c2c09`. The bug dates from the March
+2025 introduction and is in this tree.
+
+**Step 6.2**
+Record: Clean apply. The hunk context is present at `v7.3.6` with a line
+offset only (function starts at line 5557 there, versus about 5610
+upstream).
+
+**Step 6.3**
+Record: No other commit in `v7.3.6` or `v7.3.10` adds the `PF_EXITING`
+bypass. `git grep immaterial v7.3.10 -- kernel/events/core.c` does not
+find this fix’s comment.
+
+## Phase 7: Subsystem
+
+**Step 7.1**
+Record: Performance events core (`kernel/events/core.c`). Important: it
+is a syscall-reachable core subsystem, and the crash requires a PMU that
+uses `perf_ctx_data` (Intel LBR call stack / system-wide
+`task_ctx_cache`), not every perf user.
+
+**Step 7.2**
+Record: Actively maintained. The mechanism has been in the tree since
+2025 and is unchanged in the 7.3 stable series through 7.3.10.
+
+## Phase 8: Impact and risk
+
+**Step 8.1**
+Record: Users of system-wide perf events that attach `perf_ctx_data`, on
+kernels with `CONFIG_PERF_EVENTS`. The published crash is from
+`perf_event_open` as root. Whether an unprivileged user can open the
+same events depends on `perf_event_paranoid`; that was not re-tested
+here. The oops itself was demonstrated for a privileged syscall.
+
+**Step 8.2**
+Record: Task exit concurrent with teardown of the last global ctx-data
+event, including the `perf_event_open` error path. Syzkaller hit it in
+about two seconds. Timing-dependent, but the window is wide enough to be
+reliable under fuzzing.
+
+**Step 8.3**
+Record: `REFCOUNT_SUB_UAF`. With `CONFIG_BUG_ON_DATA_CORRUPTION`
+(default N in `security/Kconfig.hardening`) `lib/refcount.c` calls
+`BUG()` and the report is an oops. Without that option the same site is
+`WARN_ONCE`. The refcount saturates instead of wrapping, and the second
+`refcount_dec_and_test()` returns false, so this particular double drop
+does not by itself double-`call_rcu`. Severity is high: a reproducible
+refcount use-after-free warning, and a kernel BUG on hardened configs,
+on a syscall path.
+
+**Step 8.4**
+Record: Benefit is high for anyone who can hit system-wide ctx-data
+events (stable users running perf, and hardened kernels that turn this
+into an oops). Risk is low: about a dozen lines, one function, free
+still serialized by `try_cmpxchg` and RCU, maintainer-authored, tester-
+acked, and already in v7.4 with no follow-up revert.
+
+## Phase 9: Synthesis
+
+**Step 9.1**
+For: real syzkaller crash with an oops trace; two reporters; tested;
+maintainer fix merged to `perf/urgent` and v7.4; identical vulnerable
+sequence in this 7.3.6 tree and in 7.3.10; small and local; exit-path
+free matches `PF_EXITING` being set before `perf_event_exit_task()`.
+
+Against: limited to perf ctx-data users; `CONFIG_BUG_ON_DATA_CORRUPTION`
+is off by default, so many kernels warn rather than BUG; the reporter’s
+second note (setting `cd->global` before `refcount_inc_not_zero()`) is
+not what this patch changes.
+
+Unresolved: vineash’s original mail was not fetched separately (the
+commit records Reported-by and Tested-by). The stable-list search URL
+404’d.
+
+**Step 9.2**
+1. Obviously correct and tested? PASS. The bypass matches the documented
+   exit caller; vineash tested it; it landed in v7.4 unchanged.
+2. Fixes a real bug that affects users? PASS. Syzkaller oops via
+   `perf_event_open`, and the same code is in this tree.
+3. Important? PASS. Refcount use-after-free; kernel BUG when corruption
+   checks are on, otherwise a warning on a syscall path.
+4. Small and contained? PASS. One function, +11/−1.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS. Context is present in v7.3.6.
+
+**Step 9.3**
+Record: No device-id, quirk, DT, build, or documentation exception. It
+qualifies as an ordinary memory-safety fix.
+
+**Step 9.4**
+This 7.3 tree still double-drops `perf_ctx_data` when task exit races
+with global detach. The fix is the one that went upstream for that
+crash, and it applies as written.
+
+Verification:
+- [Phase 1] Parsed subject and tags from the commit message; two
+  Reported-by, one Tested-by, Peter’s Signed-off-by, msgid link. No
+  Fixes: and no Cc: stable.
+- [Phase 1] Curl of https://lore.kernel.org/all/20261208093645.GT2668564
+  @noisy.programming.kicks-ass.net/raw quotes yy d’s syzkaller BUG on
+  v7.4-rc6 and the stack through `perf_event_open`.
+- [Phase 2] Local `detach_task_ctx_data()` (`kernel/events/core.c`
+  around 5566) skips `refcount_dec_and_test` only for `p == current &&
+  PF_EXITING`, then `try_cmpxchg` + `perf_free_ctx_data_rcu`. Parent of
+  the local commit still has `if (!cd ||
+  !refcount_dec_and_test(&cd->refcount))`.
+- [Phase 2] `include/linux/refcount.h` `__refcount_sub_and_test` warns
+  with `REFCOUNT_SUB_UAF` when `old <= 0` and returns false.
+  `lib/refcount.c` turns that into `BUG()` only if
+  `CONFIG_BUG_ON_DATA_CORRUPTION`.
+- [Phase 3] `git blame` on the function: introduced by `506e64e710ff95`;
+  `PF_EXITING` lines attributed to the Dec 2026 fix. `506e64e710ff95`
+  and `da45c8d5f05143` are ancestors of `v7.3.6`.
+- [Phase 3] `git merge-base --is-ancestor 4ce5a917c2c09 v7.4` succeeded;
+  the same check failed for `v7.3.6`, `v7.3.10`, and HEAD. `git log
+  4ce5a917c2c09..v7.4 -- kernel/events/core.c` has no follow-up to this
+  function.
+- [Phase 3] `git diff --stat v7.3.6 4ce5a917c2c09^ --
+  kernel/events/core.c` shows other drift in the file; the detach and
+  exit snippets at `v7.3.6` match the pre-fix body.
+- [Phase 4] `b4 dig -c 4ce5a917c2c09` and `-a`/`-w` found one applied
+  version and the tip-bot recipient list. Curl retrieved the bug mail
+  and Peter’s reply. WebFetch to lore returned 403. Stable-list search
+  URL returned 404.
+- [Phase 5] Grep: callers are `__detach_global_ctx_data`,
+  `detach_perf_ctx_data`, and `perf_event_exit_task`. `do_exit` calls
+  `perf_event_exit_task` after `exit_signals()`. `kernel/signal.c`
+  `exit_signals()` sets `PF_EXITING`. `fs/exec.c` calls
+  `perf_event_exit_task` on non-owner-dumpable exec. LBR sched-task
+  reads `task->perf_ctx_data` under RCU.
+- [Phase 6] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`; Makefile
+  and `make kernelversion` are 7.3.6. `v7.3.6` and `v7.3.10` both still
+  contain the single `refcount_dec_and_test(&cd->refcount)` check.
+  `v7.3.10` does not contain the fix.
+- [Phase 8] Failure mode taken from the fetched syzkaller oops and from
+  `lib/refcount.c` / `security/Kconfig.hardening`
+  (`BUG_ON_DATA_CORRUPTION` default N).
+- UNVERIFIED: vineash’s separate report mail was not fetched; only the
+  commit trailer and Peter’s reply were read. Unprivileged
+  `perf_event_open` reachability was not executed on this tree.
 
 **YES**
 
- fs/exfat/iomap.c | 28 +++++++++++++++++++++++++++-
- 1 file changed, 27 insertions(+), 1 deletion(-)
+ kernel/events/core.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/fs/exfat/iomap.c b/fs/exfat/iomap.c
-index f734d13d3fce5..e50ecbfbfbe0f 100644
---- a/fs/exfat/iomap.c
-+++ b/fs/exfat/iomap.c
-@@ -189,6 +189,27 @@ const struct iomap_ops exfat_iomap_ops = {
- 	.iomap_next = exfat_iomap_next,
- };
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 6f83fe43085a1..d683a66813e28 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -5610,7 +5610,17 @@ detach_task_ctx_data(struct task_struct *p)
  
-+#ifdef CONFIG_SWAP
-+static int exfat_swap_iomap_begin(struct inode *inode, loff_t offset,
-+		loff_t length, unsigned int flags, struct iomap *iomap,
-+		struct iomap *srcmap)
-+{
-+	/*
-+	 * Swap activation needs the physical mappings of preallocated
-+	 * ranges. Do not report the VDL tail as a hole.
-+	 */
-+	return __exfat_iomap_begin(inode, offset, length,
-+			flags & ~IOMAP_REPORT, iomap, false);
-+}
+ 	scoped_guard (rcu) {
+ 		cd = rcu_dereference(p->perf_ctx_data);
+-		if (!cd || !refcount_dec_and_test(&cd->refcount))
++		if (!cd)
++			return;
 +
-+static DEFINE_IOMAP_ITER_NEXT(exfat_swap_iomap_next,
-+		exfat_swap_iomap_begin);
++		/*
++		 * When called from perf_event_exit_task(); the refcount is
++		 * immaterial; simply free the cd.
++		 */
++		if (p == current && p->flags & PF_EXITING)
++			break;
 +
-+static const struct iomap_ops exfat_swap_iomap_ops = {
-+	.iomap_next = exfat_swap_iomap_next,
-+};
-+#endif
-+
- /*
-  * exfat_write_iomap_end - Update the state after write
-  *
-@@ -304,5 +325,10 @@ const struct iomap_read_ops exfat_iomap_bio_read_ops = {
- int exfat_iomap_swap_activate(struct swap_info_struct *sis,
- 			       struct file *file, sector_t *span)
- {
--	return iomap_swapfile_activate(sis, file, span, &exfat_iomap_ops);
-+#ifdef CONFIG_SWAP
-+	return iomap_swapfile_activate(sis, file, span,
-+				       &exfat_swap_iomap_ops);
-+#else
-+	return -EIO;
-+#endif
- }
++		if (!refcount_dec_and_test(&cd->refcount))
+ 			return;
+ 	}
+ 
 -- 
 2.53.0
 
