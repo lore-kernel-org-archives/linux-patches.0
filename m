@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869104;
-	b=itTEVQ0qnRslKA5mgKxaisFThsCtzct14o8z2IOOLG+x9KLjXPUalOQiH5BILhwrI6WC
-	 vHrXFMOVv4QZ67pxVUc+mvhFHXGjW6tTpeL+WlL+ksGuaCSoP/NkmzEH2mdC+JtxOBJ6x
-	 gNqp6N25EYDr9DbAVRhclxbOCI1opJLe8nFD2Mn+f1y1mpBJ5Oxcq8eiUWiQtUJ6ubFdu
-	 UlV+/FDRFQpel2DqGy9StsRt1Dx0mw2wQPrZmKL8wii8bejcV4MdxE0RL+pTr5ta8Go9C
-	 PSmtS0Bm3XwgnWPyuJEbqiQzW6rgrJJTqXSyJttIjmtdRgHWwDAIPd0tQUdEhqRbG4Q==
+	t=1797869106;
+	b=sj3rZW3QfupXHfuj7MItZyESUPNlfKey14qgLxrq/Xq33NWW8k06wrvFtZlQIHVw8rcd
+	 1c3XnalA7k3/UEmoxMg42c1B/utQzdRzmBG3brw/A+EAg7SfKLsyV/+eCeIhj1muptqAa
+	 HvSRcScMLyjPCz86MTz1LC/2tiPcV6eToxwqXZJsStE2T8DEOkQXyBMffiXtblOy4Jdag
+	 MZGyOAO/thn8sGKhcHtXj/FknHDJE5MRZJPWOLtAElbfLQE9MyZVIxE1VANG0JFXQdkP1
+	 TyN2mkm7Mu+nomDzNQh/vam3ElANX/k/u4VJiqG268SEv1hGhFqIMrJ1p0iSUjQCeNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869104;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869106;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BGlqbZv+Ric9dTAMPDAVhD/zcYoHuGVDxZBFcPZf3Yk=;
-	b=Gz/q9A4xxjmhXVnBVCJlmqYcqRKdkJuM92DNQOhN2z2yQ+aI6mMDvc32AZ/s2r0CvSu/
-	 dLahBacojnPY4WuQ6bfuBfWSu7F0P84fceeWcOjW+pBa3YSDYICkgV7VQrDz1WtTd259L
-	 yimXoHCXYFcoZVxqtTmJ3NYBre2kgrq6w026nACXv+qQRajaxioj7Ye9YAHCYegIePjeG
-	 R9rPzvBf5n9181cTGp4wTcW9Nw/suk61qI0Y0fxWnnJkZJr2fgBiiC6IXRKTuqFwMUFDC
-	 0V0ccD4ZM6uZDkjjefG2rC6i83eoveoueCMoG2XkvpbPpvQQRqXXOwYZiRwndO+QEOA==
+	bh=Z/P1G86AsLtqRH/aPFGuIdTDoS/Mut6yIHiZ37htRu0=;
+	b=0J3VAWiqJ35Qu5TFtE2fuGUK1kgjAY6ZW4VPPR+vmAElxGFc8dXRxKnTr8IIa1bSNi1Y
+	 sJRBwrMoEoG8dBZwe8EjnLbvgG1w18qUAmQmjzVLN8v5OFFY/xeEknEVkx4irRIGylUGP
+	 3yyiwyfKZtkWz0QmP03RAD5dF5cfx7GTZsmwL7ujPtxgSqQV5lwdNl9ruIc4IK1To86ry
+	 oWqofYevx2b6ARRROawqoMO3VCXoLELfF0Vc/Gt5J+V58eCe70TnRfz65s1fX+dWg2hs+
+	 yBwJTmvR8Dz2lojjUFdCHKG7Y59PmrqMLxyE83Avw8GWqnjHIZZGbzrwGhnCHmRiQ4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DgDWkitq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DnrvYf6L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3232C606A339;
-	Mon, 21 Dec 2026 16:05:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC3D7606A683;
+	Mon, 21 Dec 2026 16:05:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DgDWkitq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B6C61F000D9;
-	Mon, 21 Dec 2026 16:05:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DnrvYf6L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA8031F000E4;
+	Mon, 21 Dec 2026 16:05:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869103;
-	bh=BGlqbZv+Ric9dTAMPDAVhD/zcYoHuGVDxZBFcPZf3Yk=;
+	s=korg; t=1797869106;
+	bh=Z/P1G86AsLtqRH/aPFGuIdTDoS/Mut6yIHiZ37htRu0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DgDWkitqOvS7Md8bLyoW7xgD+llMncdcjY2S9aGhZ7mkE0DmAVZRpIUZj4EgmEBM2
-	 e/3rkMWQMswrE/1mFKUnfglPrp0T4VuKkycDDtTJqntndZMntw1dyvZL/CATCZbaeK
-	 hQjXTGgvrftMp+dyZjenZKbR0UnPNVtPz3qA5M6M=
+	b=DnrvYf6L7ChB9dmsPit8BwYcfLwsl55J64iXMUW5mIFsHJkFp5JcH6J+2b/Y6DAxv
+	 O/C08dJw7Hznj6amT00DrpIcbnen6pXjuKOiT4b8MO1F7d+ra5FrE946OOnBco4bCk
+	 56b+WcGEQFovFudRuF7pUTh8mUp7w6mhdd5O8Olk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shradha Gupta <shradhagupta@microsoft.com>,
-	Naman Jain <namjain@linux.microsoft.com>,
-	Hamza Mahfooz <hamza@kernel.org>,
+	Zhendong Liu <yzddmr6@gmail.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 261/359] tools: hv: Zero unused bytes in KVP pool records
-Date: Mon, 21 Dec 2026 16:52:41 +0100
-Message-ID: <20261221155112.112429141@linuxfoundation.org>
+Subject: [PATCH 7.3 262/359] pinctrl: qcom: sm8750: add the I2C strong pull-up bit
+Date: Mon, 21 Dec 2026 16:52:42 +0100
+Message-ID: <20261221155112.134170915@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -69,89 +69,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shradha Gupta <shradhagupta@microsoft.com>
+From: Zhendong Liu <yzddmr6@gmail.com>
 
-[ Upstream commit 897c1d85422e9c96f3d8ac8ebe11426101911eb5 ]
+[ Upstream commit 88518457ca9a2d306ecc71135b1789833b02e0aa ]
 
-KVP pool files store fixed-size key and value arrays. New records copy only
-the supplied key and value lengths into uninitialized storage, but the
-daemon writes each record in full. This can persist uninitialized heap
-bytes in the unused array tails. Shorter value replacements and
-string-based deletion compaction can also leave stale data in those tails.
+The SM8750 TLMM has the I2C strong pull-up control in bit 13 of the pin
+config register, like SM8550, SM8650, X1E80100, Milos and Kaanapali,
+but the driver does not describe it, so "bias-pull-up = <2200>" silently
+falls back to the normal pull-up. sm8750-mtp.dts already asks for it on
+the QUP1 SE3 pins (gpio44/45).
 
-Zero new records before populating them, clear values before replacement,
-and copy complete records when compacting a pool after deletion.
+The downstream SM8750 kernel writes the same bit for its "qcom,i2c_pull"
+pin property, and sets it on the SDA/SCL pins of the I2C-capable serial
+engines, gpio44/45 included.
 
-Also clear unused tails when loading existing records so GET and
-enumeration do not return legacy residual bytes. These sanitized records
-reach disk on the next successful update to that pool; loading alone does
-not rewrite the file.
+With the bit described, a plain "bias-pull-up" also clears bit 13
+instead of leaving it as the boot firmware set it, as on the SoCs above.
 
-The record layout and logical key/value strings are unchanged.
+Tested on a Xiaomi Pad 8 Pro with "bias-pull-up = <2200>" on gpio0/1
+(QUP2 SE0): pinconf-groups reads back "input bias pull up (2200 ohms)",
+so the bit is implemented and holds its value, and the devices on that
+bus and on two other buses set up the same way work. The electrical
+effect of the bit was not measured.
 
-Fixes: db425334e5bb ("Tools: hv: Fully support the new KVP verbs in the user level daemon")
-Signed-off-by: Shradha Gupta <shradhagupta@microsoft.com>
-Reviewed-by: Naman Jain <namjain@linux.microsoft.com>
-Signed-off-by: Hamza Mahfooz <hamza@kernel.org>
+The missing field was found with the help of an AI coding assistant.
+
+Fixes: afe9803e3b82 ("pinctrl: qcom: Add sm8750 pinctrl driver")
+Signed-off-by: Zhendong Liu <yzddmr6@gmail.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261205-upstream3-pinctrl-sm8750-i2c-pull-v1-1-38077e9a2d42@gmail.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/hv/hv_kvp_daemon.c | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ drivers/pinctrl/qcom/pinctrl-sm8750.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/tools/hv/hv_kvp_daemon.c b/tools/hv/hv_kvp_daemon.c
-index 1f64c680be13e..d57729f60de3f 100644
---- a/tools/hv/hv_kvp_daemon.c
-+++ b/tools/hv/hv_kvp_daemon.c
-@@ -203,6 +203,7 @@ static void kvp_update_mem_state(int pool)
- {
- 	FILE *filep;
- 	size_t records_read = 0;
-+	size_t i, len;
- 	struct kvp_record *record = kvp_file_info[pool].records;
- 	struct kvp_record *readp;
- 	int num_blocks = kvp_file_info[pool].num_blocks;
-@@ -248,6 +249,15 @@ static void kvp_update_mem_state(int pool)
- 		break;
- 	}
- 
-+	/* Discard stale bytes after strings in existing pool records. */
-+	for (i = 0; i < records_read; i++) {
-+		len = strnlen(record[i].key, sizeof(record[i].key));
-+		memset(record[i].key + len, 0, sizeof(record[i].key) - len);
-+		len = strnlen(record[i].value, sizeof(record[i].value));
-+		memset(record[i].value + len, 0,
-+		       sizeof(record[i].value) - len);
-+	}
-+
- 	kvp_file_info[pool].num_blocks = num_blocks;
- 	kvp_file_info[pool].records = record;
- 	kvp_file_info[pool].num_records = records_read;
-@@ -327,8 +337,7 @@ static int kvp_key_delete(int pool, const __u8 *key, int key_size)
- 		j = i;
- 		k = j + 1;
- 		for (; k < num_records; k++) {
--			strcpy(record[j].key, record[k].key);
--			strcpy(record[j].value, record[k].value);
-+			memcpy(&record[j], &record[k], sizeof(record[j]));
- 			j++;
- 		}
- 
-@@ -383,6 +392,7 @@ static int kvp_key_add_or_modify(int pool, const __u8 *key, int key_size,
- 		 * Found a match; just update the value -
- 		 * this is the modify case.
- 		 */
-+		memset(record[i].value, 0, sizeof(record[i].value));
- 		memcpy(record[i].value, value, value_size);
- 		kvp_update_file(pool);
- 		if (debug)
-@@ -406,6 +416,7 @@ static int kvp_key_add_or_modify(int pool, const __u8 *key, int key_size,
- 		kvp_file_info[pool].num_blocks++;
- 
- 	}
-+	memset(&record[i], 0, sizeof(record[i]));
- 	memcpy(record[i].value, value, value_size);
- 	memcpy(record[i].key, key, key_size);
- 	kvp_file_info[pool].records = record;
+diff --git a/drivers/pinctrl/qcom/pinctrl-sm8750.c b/drivers/pinctrl/qcom/pinctrl-sm8750.c
+index f27e55c088d51..129a32a408d89 100644
+--- a/drivers/pinctrl/qcom/pinctrl-sm8750.c
++++ b/drivers/pinctrl/qcom/pinctrl-sm8750.c
+@@ -38,6 +38,7 @@
+ 		.mux_bit = 2,                                         \
+ 		.pull_bit = 0,                                        \
+ 		.drv_bit = 6,                                         \
++		.i2c_pull_bit = 13,                                   \
+ 		.egpio_enable = 12,                                   \
+ 		.egpio_present = 11,                                  \
+ 		.oe_bit = 9,                                          \
 -- 
 2.53.0
 
