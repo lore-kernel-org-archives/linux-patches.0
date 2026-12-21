@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875079;
-	b=2tPNZEonchMCuS4n9E1+soVSjE0FR7l7awg6mTtBoiMnSkhNvJmT4vrqZ0DQQiDter6E
-	 04Z9ZB5ggNGlSmcb6s1sCz6hQdQmBiUtiGVeGLoszfZ2yaWGIDs91shFH5TNCVV7YEkY1
-	 27Iea99ZJqTK16ddsTv27nHiyrYR0MiXsNCU81AZM60XwoORJjADVJA5dDqZM17AAE7wU
-	 BT5Ck915C9mu75/44+akR2cVd97HvgGPA75lkIdPCYlyLkjQJpYVlEE2gWFK36jq6MHqt
-	 eKgI4OvsKG+QCqF9J3dVBON2fYRS0WFofPNxriJ4WX6MOlMlPtnGtLx514SdeLRu29g==
+	t=1797875081;
+	b=U76XVHeIiHMB/09B0KurqW+KOFbMfqiIkOIAQel9nRz3xQQ7F5cFYp3gS2LJKnuxjNOO
+	 17KjIZ/DZMVFuuMopBAlxHS+s1Wo8iRpZNRtNC0r9tSm/g8KndI8slNQF4HKeY3pZH2xa
+	 n+aVMZZ5kcGj1WpTDPZE5xdlFwHdrfpmTkh33CWelsztLsf2TeN4QlTtCsCITg5CV1m4I
+	 li4oYF5DNOlWeNWjVJ6ScRez109yare92BGawGKh27X6WwmQkKZjDIs97MA2ByXUjz2r4
+	 WuEi1/iWw+y6nLXNX+it1giFzojldBWiPboEai93Vv4ycbEOiGWNlnaFy/OXuzE41vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875079;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875081;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=T2Fco/+wIkLYpn777s1Tc8PPe8nE7i1bLljSb2XLnpU=;
-	b=cS3/J5uF5BJNyrAGxDgQMXeaBSlgXUIPK5n8bBoqwSWSL8/o8UyrRNH0MWXqRrFwiYqi
-	 qzXINtG9XgCJ0OIAMCV1OJKOA5WMAux0b4xtm6b+vtW82U84OkZ6R5aCILlwT/GPPRUyf
-	 1hMig8tELtLZ6Jzh2+z6lL3YEhn5Fs6aF1/JHG18k5izRNByBKOEDaIZ1qdvDjlNuE6P1
-	 UStUynEoYaq9w8wa4uXb/bsuxYmtEjirBbzavKYipodVHkjhwEnHwFACdgFN3SIUajoSM
-	 yGgz4ZRD2OVFNB8k7qtPokenOFRnnePTsSH86uaG2cOa/GbR9Pyu5c12bedPWHeiyDg==
+	bh=hP9lplZPqUyFrvrhaC8dzSmhv3hmcetEKsJcTgG1RPA=;
+	b=db1gPPCWwKIOOTXXPkw+Czytk4le65Nkl1JAVWqgIYPzFFQ6JwreAW1wvvSewkKiupFr
+	 GDIY7JsC2yB+t9NJ24dWEs1szXepAIC/oVE8Og/qaQbYKeTScJTof04+OLbMbssZw+KdK
+	 VQzv87rPGdQptUSpRr/j+y3FAZlMNKk3jqonxVuVzx+YNGVvRWfuaKROFep9lhwGh47bJ
+	 62AhGeb7L51YOmV9IJLf2/OsysCPwwZjIPa5unsi9fkuxOby7YVXkKEYEEP7rNMeH+maV
+	 htocX9svenV2DfD+JRqyv11BiwU1NdKHw8tkyS0NnTz/Ii2oAKOKATHuKZUANOuDR+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nSfHyd9P;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f1tru8QO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CF4B6073B69;
-	Mon, 21 Dec 2026 17:44:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F35B76073534;
+	Mon, 21 Dec 2026 17:44:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nSfHyd9P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EFE51F000D9;
-	Mon, 21 Dec 2026 17:44:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f1tru8QO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD7B11F000D9;
+	Mon, 21 Dec 2026 17:44:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875079;
-	bh=T2Fco/+wIkLYpn777s1Tc8PPe8nE7i1bLljSb2XLnpU=;
+	s=k20260515; t=1797875080;
+	bh=hP9lplZPqUyFrvrhaC8dzSmhv3hmcetEKsJcTgG1RPA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nSfHyd9Pn9SS/tsucUUMxaziRKhxQAiTWpEPzJ6zEGeGu5LmvvcHffrAH/V1064ro
-	 WwTIFojnt3O57BDW9f9VU1uKEuWUct5simK6BKty73X4XWrUN/TtVFlGJV+PwCM9Oi
-	 clYvxk+k/2/BLzMryh5FtSqeXvfQl7aDjcrEWpOC7jhdy+0QZ1zqg/kzM4MwSt6GMV
-	 F1dijE+qS98Ir7ZWvWzoMvu5lgMi4FuJiFMC/UNOKTtUmQxKgCFVsT/5SSmL804fw3
-	 xkzGuDGkUkUNuoE9G/XeAeqdzPH6qF05kjACp5HuwMNwAc/5I5xYTivz/bGMJzW7lN
-	 qEgQx/BVq/eHA==
+	b=f1tru8QO6Qjst5dUYh0mCKCm+Uw4+PYo6dDEINLa4rUhAuOdT/zaTi0YR/Ii+93ih
+	 4TU1s0/iCySE39y+G2YGF6zswCSIic+SVef3C1mxEyqXfLfUYy01xku46XdRumE02R
+	 TZYb7DBRzMsnV8x9uLj7tkcC+51mPh3T0yiDVc97Z+RnD/BgkQ9gjkJlc/41iKcoIX
+	 Nq1CW3XiPTaev0EisxJASGXUOJRRFcnXraN9d4NpUXVN8UxwQklco+Mji4laO2QHyp
+	 KKNkrUugujSL0OLoohe3V+4kF00xN+gIIU3ta4ZrNmYXRPGT7cAIIJ03QuxZGaKnSN
+	 88IkVQ8MiXbrg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alex Sierra <alex.sierra@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Vlatko Kosturjak <vlatko.kosturjak@gmail.com>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	rafael@kernel.org,
+	linux-acpi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: fix master_xcc_ids[] indexing for non-zero xcc_id
-Date: Mon, 21 Dec 2026 12:05:44 -0500
-Message-ID: <20261221171316.1184659-1029-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ACPI: OSL: Use vsnprintf() in acpi_os_vprintf()
+Date: Mon, 21 Dec 2026 12:05:45 -0500
+Message-ID: <20261221171316.1184659-1030-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,415 +70,336 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Alex Sierra <alex.sierra@amd.com>
+From: Vlatko Kosturjak <vlatko.kosturjak@gmail.com>
 
-[ Upstream commit 2d9a33154adc52cecff780ec515559a9a53d1fe6 ]
+[ Upstream commit 412746bb6652ddc6fa435bc11a9b1253d63bf8a6 ]
 
-add_hw_queue, remove_hw_queue, set_hw_resources_1 and inv_tlbs_pasid
-read master_xcc_ids[MES_PIPE_INST(xcc_id, SCHED)]. That only worked
-for xcc_id == 0; with a non-zero target (e.g. partition-1 master in
-DPX) it read an uninitialised slot. Index by xcc_id consistently, and
-fix the related shared_cmd_buf_gpu_addr[] index in
-set_hw_resources_1() to use MES_PIPE_INST(master_xcc_id, pipe).
-All indexing stays in logical XCC space, so this remains correct with
-harvested XCCs; the existing ip_map / GET_INST() translation handles
-the logical-to-physical conversion at the HW register boundary.
+acpi_os_vprintf() formats every ACPICA diagnostic into a 512-byte static
+buffer with an unbounded vsprintf():
 
-Signed-off-by: Alex Sierra <alex.sierra@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+    static char buffer[512];
+
+    vsprintf(buffer, fmt, args);
+
+ACPICA interpolates table-derived namespace paths into its messages, so the
+length is driven by table content. A malformed ACPI table can therefore
+produce a diagnostic longer than the buffer and overwrite whatever follows
+it.
+
+From the System.map of an x86_64_defconfig build, acpi_ioremap_lock sits 624
+bytes into that buffer - 112 bytes past its end - so bytes 624..631 of an
+over-long message land on the mutex's owner field, which __mutex_lock() then
+dereferences.
+
+The overwritten bytes are attacker-influenced but not attacker-controlled:
+they are printable ASCII from a NUL-terminated string, so the resulting
+pointer is always non-canonical and always faults. This is a reliable denial
+of service, not a demonstrated pointer-control primitive.
+
+Because acpi_tb_load_namespace() parses the DSDT and every SSDT during
+acpi_init(), a table supplied by firmware triggers this in PID 1 inside
+do_one_initcall(), panicking the kernel before userspace exists.
+
+Bound the write with vsnprintf(). Truncating a diagnostic is strictly better
+than corrupting adjacent kernel objects.
+
+Tested on pristine Linux 7.2.2 - tag: v7.2.2., Stock x86_64_defconfig
+(no KASAN, no debug options), table supplied by firmware via
+"qemu -acpitable":
+[    0.022259] ACPI: SSDT 0x000000003FFE1C52 000640 (v01 _ASUS_
+Notebook 00000005 MSFT 0100000D)
+[    0.353684] Oops: general protection fault, probably for
+non-canonical address
+               0x41435f2e345f2e64: 0000 [#1] SMP NOPTI
+[    0.353727] RIP: 0010:__mutex_lock.constprop.0+0xbd/0xa40
+[    0.353727] RAX: 41435f2e345f2e30 RBX: 00000000fed00000
+[    0.353727] R15: ffffffff8c248530
+[    0.353727] Call Trace:
+[    0.353727]  acpi_os_map_iomem
+[    0.353727]  acpi_ex_system_memory_space_handler
+[    0.353727]  acpi_ev_address_space_dispatch
+[    0.353727]  acpi_ex_access_region
+[    0.353727]  acpi_ex_read_data_from_field
+[    0.353727]  acpi_ex_resolve_node_to_value
+[    0.353727]  acpi_ds_evaluate_name_path
+[    0.353727]  acpi_ps_parse_loop
+[    0.353727]  acpi_ps_execute_method
+[    0.354729] Kernel panic - not syncing: Attempted to kill init!
+exitcode=0x00000009
+
+RAX is the corrupted owner; the faulting address is RAX + 0x34.
+R15 matches acpi_ioremap_lock. On a KASAN build the overflow is
+reported directly as:
+BUG: KASAN: global-out-of-bounds in string.
+
+Signed-off-by: Vlatko Kosturjak <vlatko.kosturjak@gmail.com>
+[ rjw: Subject tweak ]
+Link: https://patch.msgid.link/CAPAw8HEMdsNN6WhizHkv2Orp2pkQ2-g009XCGFnKnhXoRhcKZQ@mail.gmail.com
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The local tree is v7.3.6, and it still has the broken `master_xcc_ids[]`
-lookup. This patch should be backported here: on GFX 12.1 with more than
-one XCC, DPX/QPX cooperative MES reads the wrong master and programs the
-wrong shared command buffer.
+Backport `412746bb6652` to this checkout, **Linux v7.3.6**. Its ACPI
+logger writes into a 512-byte array without passing the array’s size to
+the formatter. The patch applies cleanly, builds with the local x86-64
+configuration, and passed a boundary test using the patched logging
+function and this tree’s kernel `vsnprintf()`.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Record: [drm/amdgpu] [fix] [index `master_xcc_ids[]` by
-logical `xcc_id` instead of `MES_PIPE_INST()` when cooperative MES
-targets a non-zero XCC].
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `ACPI: OSL`. Action verb `Use`. The stated
+intent is to bound diagnostic formatting in `acpi_os_vprintf()`. |
+| 1.2 Tags | `Signed-off-by: Vlatko Kosturjak
+<vlatko.kosturjak@gmail.com>` and `Signed-off-by: Rafael J. Wysocki
+<rafael.j.wysocki@intel.com>`. The `[ rjw: Subject tweak ]` annotation
+records a title edit. There are no `Fixes`, `Reported-by`, `Tested-by`,
+`Reviewed-by`, `Acked-by`, or stable `Cc` trailers. The sole `Link`
+identifies the [original submission](https://patch.msgid.link/CAPAw8HEMd
+sNN6WhizHkv2Orp2pkQ2-g009XCGFnKnhXoRhcKZQ@mail.gmail.com). |
+| 1.3 Body | The author reports that a firmware-derived namespace path
+produced an overlong diagnostic. On the reported v7.2.2 x86-64 build,
+adjacent memory corruption led to a mutex fault and a panic before
+userspace started. The author also reports a KASAN global-out-of-bounds
+finding. The exact adjacent object and crash sequence are specific to
+the reported build. |
+| 1.4 Hidden fix | The neutral subject understates the impact. The body
+explicitly describes a memory-safety fix, and the local source confirms
+the missing destination bound. |
 
-**Step 1.2.** Tags present:
-- `Signed-off-by: Alex Sierra <alex.sierra@amd.com>` (author)
-- `Signed-off-by: Alex Deucher <alexander.deucher@amd.com>` (amdgpu
-  maintainer)
+### Phase 2 — Diff and correctness
 
-No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`,
-`Link:`, or `Cc: stable`. Absence of `Fixes:` and `Cc: stable` is
-expected for this review and is not a negative signal.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/acpi/osl.c`, one insertion and one
+deletion. The sole hunk changes `acpi_os_vprintf()`. |
+| 2.2 Code flow | The old call uses `vsprintf(buffer, fmt, args)`. In
+this kernel, `vsprintf()` delegates to `vsnprintf()` with `INT_MAX`. The
+patch passes `sizeof(buffer)` instead. Formatting occurs before debugger
+or kernel-log routing, so the bound covers both routes. |
+| 2.3 Mechanism | A formatted result of 512 characters already exceeds
+the array once its terminator is included. With the patch, the formatter
+stores at most 511 characters and a terminating NUL. [Local OSL
+call](/home/sasha/linux-cve/drivers/acpi/osl.c:162) · [Kernel
+formatter](/home/sasha/linux-cve/lib/vsprintf.c:2978) |
+| 2.4 Quality | The bound comes directly from the array declaration. The
+caller discards the formatter’s return value, so truncation cannot
+supply an oversized length to a downstream consumer. The observable
+trade-off is the loss of the tail of an oversized diagnostic. |
 
-**Step 1.3.** Record: `add_hw_queue`, `remove_hw_queue`,
-`set_hw_resources_1`, and `inv_tlbs_pasid` read
-`master_xcc_ids[MES_PIPE_INST(xcc_id, SCHED)]`. That index matches the
-writer only for `xcc_id == 0`. A non-zero target (the example given is
-the partition-1 master in DPX) reads a slot
-`mes_v12_1_setup_coop_mode()` never wrote. `set_hw_resources_1()` also
-uses `shared_cmd_buf_gpu_addr[master_xcc_id + pipe]` instead of
-`MES_PIPE_INST(master_xcc_id, pipe)`. Symptom is wrong MES instance and
-wrong shared command-buffer GPU address. No stack trace, crash log, or
-version range in the message. Root cause as stated: pipe-instance index
-versus logical XCC index. Harvested XCCs stay in logical space;
-`GET_INST()` converts at the register boundary.
+### Phase 3 — Git history
 
-**Step 1.4.** Record: This is an explicit bug fix, not a disguised
-cleanup. The subject verb is "fix" and the body describes a wrong array
-index with a concrete wrong result.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Both the array and the unbounded call trace to
+`1da177e4c3f41`, the initial Git import tagged `v2.6.12-rc2`, which is
+an ancestor of local `HEAD`. This establishes the earliest Git evidence.
+The original pre-Git introduction is unknown. |
+| 3.2 Fixes target | No `Fixes` trailer identifies a target. Blame and
+direct inspection establish local applicability. |
+| 3.3 File history | `83f5ad58daf15` added the format-checking
+attribute. `abc4b9a53ea81` changed log-level handling. Neither bounded
+the write. The candidate is a standalone change. |
+| 3.4 Author | The path-limited author search through the candidate
+found this submission and no earlier `drivers/acpi/` commit by Vlatko
+Kosturjak. `MAINTAINERS` lists Rafael J. Wysocki, the committer and
+second signatory, as ACPI maintainer. [ACPI
+maintainership](/home/sasha/linux-cve/MAINTAINERS:278) |
+| 3.5 Prerequisites | The local tree provides the required `vsnprintf()`
+declaration and implementation. The candidate’s parent and local `HEAD`
+have the identical `osl.c` blob, `ed2162a97bd2`. No prerequisite or
+adaptation is needed. |
 
-## Phase 2: Diff analysis
+### Phase 4 — Mailing list and report
 
-**Step 2.1.** Record: One file,
-`drivers/gpu/drm/amd/amdgpu/mes_v12_1.c`. About 8 lines added and 10
-removed in the submitted patch (`18 ++++++++----------`). Functions
-changed: `mes_v12_1_add_hw_queue`, `mes_v12_1_remove_hw_queue`,
-`mes_v12_1_set_hw_resources_1`, `mes_v12_1_inv_tlbs_pasid`. Scope:
-single-file surgical fix.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion | `b4 dig` recovered one v1 submission and one reply.
+Rafael acknowledged applying it upstream. The thread contains no
+objection, requested revision, or stable nomination. The submitted and
+committed diffs have the same patch ID after rejoining a mail-wrapped
+hunk header. [Maintainer reply](https://lore.kernel.org/linux-
+acpi/CAJZ5v0iOvjTz5viMUwAovjiMi80eaS-
+YxU8Uu5yL+2a4oggDWA@mail.gmail.com/) |
+| 4.2 Recipients | `b4 dig -w` listed Vlatko Kosturjak, `linux-
+acpi@vger.kernel.org`, Rafael J. Wysocki, and Len Brown. Local
+`MAINTAINERS` identifies Brown as an ACPI reviewer. The thread records a
+reply from Wysocki. |
+| 4.3 Bug report | The submission itself contains the boot panic trace
+and KASAN report. It documents one author’s testing. I found no
+independent reproduction in the thread or separate linked bug ticket.
+[Original report](https://patch.msgid.link/CAPAw8HEMdsNN6WhizHkv2Orp2pkQ
+2-g009XCGFnKnhXoRhcKZQ@mail.gmail.com) |
+| 4.4 Series | `b4 dig -a` identified one unnumbered patch at v1. No
+companion patch or later revision surfaced. |
+| 4.5 Stable discussion | The stable archive returned HTTP 403, and
+targeted indexed searches yielded no matching discussion. Stable-list
+history remains unverified and carries no weight in the verdict. |
 
-**Step 2.2.** Before and after, all four sites gated by
-`mes->enable_coop_mode` (and, for `set_hw_resources_1`, also sched pipe
-or KIQ firmware `>= 0x74`):
+### Phase 5 — Callers and reachability
 
-- `add_hw_queue` / `remove_hw_queue` / `inv_tlbs_pasid`: `inst =
-  MES_PIPE_INST(xcc_id, AMDGPU_MES_SCHED_PIPE)` then
-  `master_xcc_ids[inst]` becomes `master_xcc_ids[xcc_id]`. The resulting
-  id is passed to `mes_v12_1_submit_pkt_and_poll_completion()`.
-- `set_hw_resources_1`: `master_xcc_ids[MES_PIPE_INST(xcc_id, pipe)]`
-  becomes `master_xcc_ids[xcc_id]`, and
-  `shared_cmd_buf_gpu_addr[master_xcc_id + pipe]` becomes
-  `shared_cmd_buf_gpu_addr[MES_PIPE_INST(master_xcc_id, pipe)]`.
+| Step | Record: |
+|---|---|
+| 5.1 Function | `acpi_os_vprintf()` is the sole modified function. |
+| 5.2 Callers | Direct kernel callers are `acpi_os_printf()` in `osl.c`,
+the two debug-print functions in `utdebug.c`, the three predefined-
+object diagnostic functions in `uterror.c`, and the seven error,
+exception, warning, information, and BIOS diagnostic functions in
+`utxferror.c`. |
+| 5.3 Callees | The function formats first. Depending on the build and
+output route, it then uses `kdb_printf()`, `acpi_debugger_write_log()`,
+or `printk_get_level()` and `printk()`. |
+| 5.4 Reachability | The local boot path is `acpi_init()` →
+`acpi_bus_init()` → `acpi_load_tables()` → `acpi_tb_load_namespace()` →
+namespace table loading and parsing. ACPICA’s namespace-error code
+builds a pathname and passes it through `acpi_os_printf()` to the
+affected formatter. This establishes a firmware-driven path before
+userspace. An unprivileged userspace trigger was not established. [Boot
+initialization](/home/sasha/linux-cve/drivers/acpi/bus.c:1366) · [Table
+loading](/home/sasha/linux-cve/drivers/acpi/acpica/tbxfload.c:158) ·
+[Pathname diagnostic](/home/sasha/linux-
+cve/drivers/acpi/acpica/uterror.c:207) |
+| 5.5 Similar patterns | The ACPI subtree search found this as the sole
+literal `vsprintf()` call under `drivers/acpi/`. The application-only
+`vprintf()` in ACPICA’s `utprint.c` provides a nearby example of passing
+the static print buffer’s size. |
 
-`MES_PIPE_INST(xcc_id, pipe_id)` is `xcc_id * AMDGPU_MAX_MES_PIPES +
-pipe_id` with `AMDGPU_MAX_MES_PIPES == 2` and sched pipe `== 0`, so the
-old lookup is `master_xcc_ids[xcc_id * 2]`. The writer in
-`mes_v12_1_setup_coop_mode()` stores by `xcc_id`:
+### Phase 6 — Local applicability
 
-```1860:1872:drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
-        case AMDGPU_SPX_PARTITION_MODE:
-                adev->mes.enable_coop_mode = 1;
-                adev->mes.master_xcc_ids[xcc_id] = 0;
-                break;
-        case AMDGPU_DPX_PARTITION_MODE:
-                adev->mes.enable_coop_mode = 1;
-                adev->mes.master_xcc_ids[xcc_id] =
-                        (xcc_id/num_xcc_per_xcp) * (num_xcc / 2);
-                break;
-        case AMDGPU_QPX_PARTITION_MODE:
-                adev->mes.enable_coop_mode = 1;
-                adev->mes.master_xcc_ids[xcc_id] =
-                        (xcc_id/num_xcc_per_xcp) * (num_xcc / 4);
-```
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. Both committed and working-tree source contain the
+unbounded call at `drivers/acpi/osl.c:162`. |
+| 6.2 Backport difficulty | `git apply --check --verbose` succeeded. The
+patched `osl.o` also compiled against this checkout’s configured kernel
+headers. |
+| 6.3 Equivalent fixes | The local source still passes no object-size
+bound. File history and searches for formatter and overflow fixes found
+no equivalent repair. |
 
-The shared buffer is allocated and freed at `MES_PIPE_INST(xcc_id,
-pipe)` (`mes_v12_1_allocate_shared_cmd_buf`, `mes_v12_1_sw_fini`). The
-new lookup matches that. The old `master + pipe` matches only when the
-master id is 0 (`MES_PIPE_INST(0, pipe) == pipe`).
+### Phase 7 — Subsystem context
 
-**Step 2.3.** Record: [logic / correctness] [readers used a pipe-slot
-index into an array filled by logical XCC id, so non-zero XCCs saw a
-zero slot (`adev` comes from `kzalloc` in `__devm_drm_dev_alloc`) or
-another XCC's master. Queue add/remove and PASID TLB invalidation were
-submitted on the wrong MES ring. `set_hw_resources_1` programmed another
-partition's shared command-buffer address into hardware.]
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT.** The ACPI OS Services Layer is shared
+by ACPICA diagnostics. Kbuild includes `osl.o` with `CONFIG_ACPI`, which
+is enabled in the local x86-64 configuration. |
+| 7.2 Activity | The latest 20 local `drivers/acpi/` history entries
+include parser, table-loading, lifetime, and driver fixes. The subsystem
+is active, while blame shows this particular write has persisted since
+the initial import. |
 
-`submit_pkt` indexes `mes->ring[MES_PIPE_INST(xcc_id, pipe)]` with no
-bounds check. With zero-fill, a missed slot yields 0, which is in range
-(`AMDGPU_MAX_MES_INST_PIPES` is `2 * AMDGPU_MAX_GC_INSTANCES` = 16).
-This is wrong-target behavior, not a kernel out-of-bounds read of
-`master_xcc_ids` itself. The fixed indexes stay in range: logical
-`xcc_id < num_xcc <= 8`, and `MES_PIPE_INST(master, pipe)` is at most
-15.
+### Phase 8 — Impact and risk
 
-**Step 2.4.** Record: The fix matches the writer and the allocator.
-`xcc_id == 0` is unchanged (`MES_PIPE_INST(0, 0) == 0`). SPX writes 0
-into every `master_xcc_ids[xcc_id]`, so SPX results stay 0 and
-`MES_PIPE_INST(0, pipe) == pipe`. Only DPX/QPX non-zero masters change,
-which is the broken path. No new API, no lock, no data-structure change.
-Regression risk is low. The new comment in `inv_tlbs_pasid` points at
-`add_hw_queue` for a rationale that is only in the commit message; that
-does not affect behavior.
+| Step | Record: |
+|---|---|
+| 8.1 Population | ACPI-enabled systems that process firmware tables
+capable of producing an oversized diagnostic. |
+| 8.2 Trigger | The relevant condition is one formatted diagnostic
+exceeding 511 characters. The reported firmware path runs during boot
+and requires no userspace process. Field frequency and unprivileged
+control of the triggering input are unverified. |
+| 8.3 Severity | **CRITICAL.** The local code permits an out-of-bounds
+kernel write. The submitter observed a boot-blocking panic. The
+assessment does not depend on which object follows the array in a
+particular build. |
+| 8.4 Trade-off | **High benefit, very low regression risk.** Supplying
+the correct size prevents the overwrite. The boundary test preserved
+complete messages through 511 characters and confirmed safe truncation
+above that limit. |
 
-## Phase 3: Git history
+### Phase 9 — Decision
 
-**Step 3.1.** Record: The bad reads were introduced in `75053887d6d8f5`
-("drm/amdgpu/mes12_1: add cooperative dispatch support", Jack Xiao,
-2025-03-10), which both wrote `master_xcc_ids[xcc_id] = 0` and read
-`master_xcc_ids[MES_PIPE_INST(...)]`. That mismatch was harmless in SPX
-because every master is 0. It became user-visible when `aa0f09f93dfb3b`
-(Mukul Joshi, 2025-08-07, "Rework MES initialization on GFX 12.1")
-stored non-zero DPX/QPX masters at `[xcc_id]` and left the readers
-unchanged. `shared_cmd_buf_gpu_addr[master_xcc_id + pipe]` comes from
-`6a42895ac1b71` (Shaoyun Liu, 2026-03-04). All three commits are
-ancestors of HEAD.
+**9.1 Record:** The local defect, documented panic, exact source match,
+clean application, successful object build, and passing boundary test
+support backporting. The cost is truncated diagnostic text. A full
+patched-kernel boot with the reporter’s firmware was not verified, nor
+was the exact crash layout on this checkout.
 
-**Step 3.2.** No `Fixes:` tag. The introducing commits above are in this
-tree. Not applicable beyond that.
+**9.2 Record:** The candidate meets the requested stable criteria. I
+also verified that the commit is an ancestor of an upstream release
+candidate, as required by the [local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:10).
 
-**Step 3.3.** Record: Recent history of `mes_v12_1.c` is GFX 12.1 MES
-work (coop mode, per-XCC TLB invalidate, unified MES init). `git log
---grep=master_xcc -- mes_v12_1.c amdgpu_mes.h` found no earlier indexing
-fix. The patch is standalone. The "7/7" numbering is Alex Deucher's
-2026-08-21 amd-gfx batch, not a dependency chain. The other six patches
-touch `imu_v12_1.c`, `kfd_migrate.c`, and `soc_v1_0.c`.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Actual array size supplied.
+Patched object built, and eight formatter cases passed. |
+| Fixes a real user-affecting bug | PASS | Unbounded local write and a
+documented boot failure. |
+| Fixes an important issue | PASS | Kernel memory corruption with a
+reported pre-userspace panic. |
+| Small and contained | PASS | One line replaced in one function. |
+| No new feature or API | PASS | Existing kernel formatter and existing
+logging interface. |
+| Applies to the local tree | PASS | Identical source blob and
+successful `git apply --check`. |
 
-**Step 3.4.** Record: Alex Sierra is an AMD MES/KFD developer (Reviewed-
-by on `aa0f09f93dfb3b`). Alex Deucher is the amdgpu maintainer and
-applied the patch in the drm-next-7.4 pull.
+**9.3 Record:** No exception is needed. This qualifies under the
+ordinary memory-corruption and oops criteria.
 
-**Step 3.5.** Record: No prerequisite commit. `master_xcc_ids`,
-`MES_PIPE_INST`, `enable_coop_mode`, `shared_cmd_buf_gpu_addr`, and the
-`kiq_version >= 0x74` condition are already in this file. The patch can
-apply on its own.
+**9.4 Record:** The technical evidence supports backporting the
+candidate as written to `v7.3.6`.
 
-## Phase 4: Mailing list
+### Verification
 
-**Step 4.1.** `b4 dig` cannot be used: the commit is not in this
-checkout, and lore.kernel.org returned an Anubis challenge. The original
-mail is in the amd-gfx archive for August 2026:
-
-- Subject: `[PATCH 7/7] drm/amdgpu: fix master_xcc_ids[] indexing for
-  non-zero xcc_id`
-- Message-ID: `20260821160541.752029-7-alexander.deucher@amd.com`
-- Date: Fri, 21 Aug 2026
-- https://lists.freedesktop.org/archives/amd-gfx/2026-August.txt.gz
-
-The diff in that mail matches the candidate. No v2/v3 of this patch
-showed up in the July–September archives. No replies, NAKs, or `Cc:
-stable` suggestions were attached to that message-id. It was later
-listed in Alex Deucher's drm-next-7.4 pull (10 Sep 2026,
-https://lists.freedesktop.org/archives/amd-
-gfx/2026-September/152797.html).
-
-**Step 4.2.** Record: Sent by the maintainer on amd-gfx as part of an
-already-signed-off batch. No separate public Reviewed-by on this patch.
-No NAK.
-
-**Step 4.3.** No `Link:` or `Reported-by`. No separate bug report found.
-The failure mode is described by the author and matches the code.
-
-**Step 4.4.** Record: Patch 7/7 does not depend on patches 1–6. Those
-change IMU partition registers, KFD migration memory type, and which
-partition modes `soc_v1_0` accepts.
-
-**Step 4.5.** Record: No stable-list discussion found in the amd-gfx
-thread. A dedicated search of stable@ was not completed (lore blocked).
-UNVERIFIED whether anyone later asked stable@ to take it. That absence
-is not a reason to reject.
-
-## Phase 5: Call paths
-
-**Step 5.1.** Record: `mes_v12_1_add_hw_queue`,
-`mes_v12_1_remove_hw_queue`, `mes_v12_1_set_hw_resources_1`,
-`mes_v12_1_inv_tlbs_pasid`.
-
-**Step 5.2.** Callers in this tree:
-- `add_hw_queue` / `remove_hw_queue` are `amdgpu_mes_funcs` methods. KFD
-  `add_queue_mes` / remove paths call them with `xcc_id =
-  ffs(dqm->dev->xcc_mask) - 1`, which is non-zero when a partition's
-  lowest XCC is not 0. User-queue map (`mes_userqueue.c`) leaves
-  `xcc_id` at 0 after `memset`, so that path does not hit the bug.
-- `set_hw_resources_1` is called from `mes_v12_1_kiq_hw_init` and
-  `mes_v12_1_xcc_hw_init` for every `xcc_id` when `adev->enable_uni_mes`
-  is set.
-- `inv_tlbs_pasid` is `gmc_v12_1_flush_gpu_tlb_pasid`, hooked as
-  `gmc_v12_1_gmc_funcs.flush_gpu_tlb_pasid`. It sets `input.xcc_id =
-  inst` and returns early unless `amdgpu_gfx_is_master_xcc()` (`xcc_id %
-  num_xcc_per_xcp == 0`). Compute VM flushes
-  (`amdgpu_vm_flush_compute_tlb`, used by `kfd_flush_tlb`) walk
-  `pdd->dev->xcc_mask` and pass each XCC, including non-zero partition
-  masters.
-
-**Step 5.3.** The changed functions build an MES packet and call
-`mes_v12_1_submit_pkt_and_poll_completion`, which writes the packet to
-`mes->ring[MES_PIPE_INST(xcc_id, pipe)]`. `set_hw_resources_1` also
-stores `coop_sch_shared_mc_addr` in that packet.
-
-**Step 5.4.** Record: Reachable from driver init on every multi-XCC GFX
-12.1 device with unified MES, and from KFD compute VM TLB flushes and
-queue map/unmap on a non-zero partition. `amdgpu_uni_mes` defaults to 1
-(`amdgpu_drv.c`). Coop mode is enabled only when `num_xcc > 1` and the
-mode is SPX, DPX, or QPX. CPX forces `enable_coop_mode = 0`. GFX 12.1 is
-`IP_VERSION(12, 1, 0)` in `amdgpu_discovery_set_mes_ip_blocks`;
-`soc_v1_0_init_soc_config` groups XCCs 4 per AID. Single-XCC and gfx12.0
-(`mes_v12_0`) do not use this file's coop path.
-
-**Step 5.5.** The same wrong index is repeated in the four functions
-this patch changes. `mes_v12_0.c` does not use `master_xcc_ids`. No
-sibling copy of this bug was found outside `mes_v12_1.c`.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: `git describe HEAD` is `v7.3.6` (`VERSION = 7`,
-`PATCHLEVEL = 3`, `SUBLEVEL = 6`). The buggy reads are still at
-`mes_v12_1.c` lines 294–297, 355–358, 666–683, and 948–952. The bug has
-been in this tree since the GFX 12.1 coop-mode commits above, which are
-ancestors of HEAD.
-
-**Step 6.2.** Record: Clean apply expected. The pre-change lines in this
-checkout match the patch context (same expressions, same surrounding
-calls). No conflicting local edit.
-
-**Step 6.3.** Record: No other fix for this index is in the file
-history.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: [DRM amdgpu MES, GFX 12.1] [IMPORTANT for users of
-that GPU, PERIPHERAL relative to the whole kernel]. It is not core
-mm/sched/VFS. It is on the init and GPU VM/TLB path of a multi-XCC
-compute GPU.
-
-**Step 7.2.** Record: `mes_v12_1.c` is actively changing (dozens of
-commits through 2026). The bug is in that new multi-XCC support, not in
-a long-stable single-XCC path.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: Driver-specific and config-specific. Affected: GFX
-12.1, `num_xcc > 1`, `amdgpu_uni_mes` (default 1), partition mode DPX or
-QPX. SPX keeps working because every stored master is 0. CPX disables
-coop mode. Other GPUs do not link this IP block.
-
-**Step 8.2.** Trigger: every MES hardware init of a non-zero XCC
-(`set_hw_resources_1`), plus KFD queue add/remove and compute PASID TLB
-flush when the XCC id is a non-zero partition master. Not an
-unprivileged CPU-memory attack. A process that can use the GPU's compute
-partition can cause the wrong TLB invalidate. The init mis-programming
-happens with no userspace action.
-
-**Step 8.3.** Record: [wrong MES ring and wrong shared command-buffer
-GPU address programmed into the scheduler; TLB invalidation for a non-
-zero partition master goes to XCC 0, so that partition keeps stale GPU
-translations] [HIGH for the affected GPU]. With `kzalloc`, the unread
-slot is 0, so this is not a host out-of-bounds crash. It is a GPU
-correctness failure: cooperative dispatch uses another partition's
-buffer, and PASID invalidation does not run on the partition that owns
-the mappings. That is GPU faults, hangs, or stale translations on that
-partition. `amdgpu_gfx_is_master_xcc` is true for every `xcc_id`
-divisible by `num_xcc_per_xcp`, so partition masters other than 0 do
-take the TLB path.
-
-**Step 8.4.** Record: [Benefit: high for GFX 12.1 DPX/QPX; those modes
-were added specifically so non-SPX init would work, and this path is
-still wrong] [Risk: very low, index-only, SPX and xcc 0 unchanged, in-
-bounds] [Favor backport].
-
-## Phase 9: Synthesis
-
-Evidence for backporting:
-- Real index bug, confirmed against the writer in
-  `mes_v12_1_setup_coop_mode` and the allocator index `MES_PIPE_INST`.
-- Present and unfixed in v7.3.6. Introducing commits are in this tree.
-- Breaks supported DPX/QPX cooperative MES on the default unified-MES
-  path, including boot-time resource programming and compute TLB
-  flushes.
-- Small, obvious, no new ABI, no dependency on the rest of the 7-patch
-  mail batch.
-- Maintainer signed-off and took it into drm-next-7.4. No NAK.
-
-Evidence against:
-- Narrow hardware and mode (not SPX, not CPX, not single-XCC, not
-  gfx12.0).
-- Zero-filled missed slots, so this is not a host KASAN bug.
-- No public `Tested-by` or stable nomination on the thread.
-
-Unresolved:
-- Could not run `b4 dig` or open lore (Anubis). The amd-gfx mbox copy is
-  the original submission.
-- Did not confirm a later stable@ request.
-
-Stable checklist:
-1. Obviously correct and tested? PASS on inspection (index matches
-   writer and allocator). Public `Tested-by` was not found; maintainer
-   applied it to drm-next.
-2. Fixes a real bug that affects users? PASS. DPX/QPX multi-XCC GFX 12.1
-   with unified MES.
-3. Important? PASS. Wrong scheduler target and missed PASID TLB
-   invalidation on a partition (HIGH, GPU faults/hangs/stale
-   translations), not a host oops.
-4. Small and contained? PASS. One file, index changes only.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS. The pre-change code is here and matches
-   the patch.
-
-Exception category: none. It qualifies as a normal bug fix.
+- **Phase 1.** Read the candidate’s Git subject, full body, author,
+  committer, and trailers. Matched the report against the original
+  mailing-list submission.
+- **Phase 2.** Inspected the full hunk, file inventory, `--numstat`,
+  formatter declaration, `vsprintf()` delegation, and `vsnprintf()`
+  termination logic.
+- **Phase 3.** Ran line-limited blame, checked the import tag and
+  ancestry, searched path-limited file and author histories, read
+  `MAINTAINERS`, and compared Git blob IDs.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms. The
+  initial patch-ID lookup returned a server error, but the
+  author/subject fallback recovered the two-message thread. Compared its
+  diff with the commit and verified the normalized patch ID. Direct web
+  access and stable-archive searches did not establish stable-list
+  history.
+- **Phase 5.** Used `git grep` and source inspection for direct callers,
+  output routing, boot initialization, table parsing, pathname
+  diagnostics, and sibling formatter calls. Semcode was unavailable.
+- **Phase 6.** Checked `HEAD`, the version Makefile, source hashes,
+  candidate ancestry, recent file history, clean application, and an
+  isolated Kbuild of the patched object. The checkout’s `osl.c` was
+  unchanged.
+- **Phase 7.** Checked ACPI Kconfig, Kbuild, local `.config`,
+  maintainership, and the latest 20 path-limited subsystem commits.
+- **Phase 8.** Ran the compiled patched OSL function with this tree’s
+  compiled `vsnprintf()` in an isolated harness with a captured log
+  sink. Inputs of 0, 19, 510, 511, 512, 513, 1024, and then 1 character
+  all produced the expected contents and terminating NUL. Guard bytes on
+  both sides of the actual 512-byte array stayed intact. This tested
+  formatting directly. The boot panic and KASAN observation are
+  attributed to the submitter.
+- **Phase 9.** Read the checkout’s stable rules, confirmed upstream
+  ancestry with `git merge-base --is-ancestor`, and evaluated the six
+  criteria against the local results.
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/mes_v12_1.c | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+ drivers/acpi/osl.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c b/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
-index 8ecd9cc85cd9e..6e8a1c8587921 100644
---- a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
-+++ b/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
-@@ -291,10 +291,9 @@ static int mes_v12_1_add_hw_queue(struct amdgpu_mes *mes,
+diff --git a/drivers/acpi/osl.c b/drivers/acpi/osl.c
+index ed2162a97bd2a..5b7aefb48eeb0 100644
+--- a/drivers/acpi/osl.c
++++ b/drivers/acpi/osl.c
+@@ -159,7 +159,7 @@ void __printf(1, 0) acpi_os_vprintf(const char *fmt, va_list args)
  {
- 	union MESAPI__ADD_QUEUE mes_add_queue_pkt;
- 	int xcc_id = input->xcc_id;
--	int inst = MES_PIPE_INST(xcc_id, AMDGPU_MES_SCHED_PIPE);
+ 	static char buffer[512];
  
- 	if (mes->enable_coop_mode)
--		xcc_id = mes->master_xcc_ids[inst];
-+		xcc_id = mes->master_xcc_ids[xcc_id];
+-	vsprintf(buffer, fmt, args);
++	vsnprintf(buffer, sizeof(buffer), fmt, args);
  
- 	memset(&mes_add_queue_pkt, 0, sizeof(mes_add_queue_pkt));
- 
-@@ -352,10 +351,9 @@ static int mes_v12_1_remove_hw_queue(struct amdgpu_mes *mes,
- {
- 	union MESAPI__REMOVE_QUEUE mes_remove_queue_pkt;
- 	int xcc_id = input->xcc_id;
--	int inst = MES_PIPE_INST(xcc_id, AMDGPU_MES_SCHED_PIPE);
- 
- 	if (mes->enable_coop_mode)
--		xcc_id = mes->master_xcc_ids[inst];
-+		xcc_id = mes->master_xcc_ids[xcc_id];
- 
- 	memset(&mes_remove_queue_pkt, 0, sizeof(mes_remove_queue_pkt));
- 
-@@ -657,7 +655,7 @@ static int mes_v12_1_set_hw_resources_1(struct amdgpu_mes *mes,
- 					  int pipe, int xcc_id)
- {
- 	union MESAPI_SET_HW_RESOURCES_1 mes_set_hw_res_1_pkt;
--	int master_xcc_id, inst = MES_PIPE_INST(xcc_id, pipe);
-+	int master_xcc_id;
- 
- 	memset(&mes_set_hw_res_1_pkt, 0, sizeof(mes_set_hw_res_1_pkt));
- 
-@@ -667,14 +665,14 @@ static int mes_v12_1_set_hw_resources_1(struct amdgpu_mes *mes,
- 	mes_set_hw_res_1_pkt.mes_kiq_unmap_timeout = 100;
- 
- 	/* From version 0x74 above, pipe1 support use shared command buffer
--	   to distribute some tasks on individual XCCs*/
-+ 	   to distribute some tasks on individual XCCs*/
- 	if (mes->enable_coop_mode &&
- 	    ((pipe == AMDGPU_MES_SCHED_PIPE) ||
- 	    ((mes->kiq_version & AMDGPU_MES_VERSION_MASK) >= 0x74))) {
--		master_xcc_id = mes->master_xcc_ids[inst];
-+		master_xcc_id = mes->master_xcc_ids[xcc_id];
- 		mes_set_hw_res_1_pkt.mes_coop_mode = 1;
- 		mes_set_hw_res_1_pkt.coop_sch_shared_mc_addr =
--			mes->shared_cmd_buf_gpu_addr[master_xcc_id + pipe];
-+			mes->shared_cmd_buf_gpu_addr[MES_PIPE_INST(master_xcc_id, pipe)];
- 	}
- 
- 	return mes_v12_1_submit_pkt_and_poll_completion(mes, xcc_id, pipe,
-@@ -941,11 +939,11 @@ static int mes_v12_1_inv_tlbs_pasid(struct amdgpu_mes *mes,
- {
- 	union MESAPI__INV_TLBS mes_inv_tlbs;
- 	int xcc_id = input->xcc_id;
--	int inst = MES_PIPE_INST(xcc_id, AMDGPU_MES_SCHED_PIPE);
- 	int ret;
- 
-+	/* See mes_v12_1_add_hw_queue() for the indexing rationale. */
- 	if (mes->enable_coop_mode)
--		xcc_id = mes->master_xcc_ids[inst];
-+		xcc_id = mes->master_xcc_ids[xcc_id];
- 
- 	memset(&mes_inv_tlbs, 0, sizeof(mes_inv_tlbs));
- 
+ #ifdef ENABLE_DEBUGGER
+ 	if (acpi_in_debugger) {
 -- 
 2.53.0
 
