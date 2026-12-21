@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874700;
-	b=KSFB+/EGXx2Bpdrr93XtUAjtlY5pX7VvyIFADj4zuQ/GGAWuDAqpiQEg6ZCoYY30VBjU
-	 mCae8CLmELeQ+0/NBTNlUQqKnh7cr5IGzslM+8VuJUxbUi+t7+yXb5z+p5Z4+fGExqfj2
-	 6cYo5myjXdqAza0Z7tmYA7uA3B8sknzO4uCp5/R/SJcQ9XuS2hrEwsrjW5pwE3n5RNZi7
-	 dfbSLj5SvFYF4d+XK1HDb+20f8kLhOECc84WN9HqpVToUelOnhqTcCFDhw6v4v8ZvJKfO
-	 i+Zc5tEsPQ+f3kX9DcTIMhqmFi7i0fCx+OT9gcf1X/XnVNtjRjA70YAaChi01NeQNGw==
+	t=1797874702;
+	b=idsJNEtuuFpCVh+GmsLMVRUONXxbuu5gZKAKJqNRxauFa3HTgusbH2vkkdfJCp8hcaxw
+	 j8hR1mDhCclMNB8WJbdQn3YQuNsq5W1N99TiD5mysEIoPYWWBfuvFzFWrJelzjz7R612I
+	 Vodqf27+3MnJS4wCYIHmljlYJGXvX6Wp726SimTqiSdRgvIR9hzVfbZgBNWqyupgbZwnf
+	 s+McTzQcznW4BUhtXtf3EPds0ai/hxpXKdwVxf8lS+uANaHj6/jSrcX6CvXphee3AmspA
+	 XTOP2QURolJf7dgeIoM6QSPKsdfjVXx4FswlQVhHsuUUxGIwK+iiApY6SqXtyD7oVpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874700;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874702;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=2SauabusGU1d94BeTpakeSkhbig6VwciKK4SaeYQ7iY=;
-	b=yjcX3NFNiuEexC4T/j6mUBTpvttKAqqXt8TwELojKtHMON6dVAIc2KTr8RU8HKo629UF
-	 gUHllLBav3msWsWzomaKn2dA+ymxwvy4x5uL9Sea4TLbvaKLN2czoPkdpVb/JlUvd5SnJ
-	 mKc4fBN2rUlf7UDLLNfZPzEDJfqigxfbZ0Rl5D1yNQJGJ7cWAzmCgG6MPoGK2uhPTPjgO
-	 m30JI8E0Nad8RcuoNjKRyeESkhZAa2cdAq+FgESA9fTbvbA+xzrr1NADeCPrOrcYLl/2e
-	 XBdoIT4YVRRkZxKnxJYafpHQwwGbrrhas5ySHZwDKe2QD2eIectI+LrFdjFnVd9Ovtg==
+	bh=FqDAkV227BfiJsIIc5a+guYDgZQT3IqLT+Rdwwwk4pY=;
+	b=3a3CNT5369+7TUjOieJ8jPEDXf7Qy4pGS/kpgbeiPhvcoQjlX50mMUl0WfH6X66YKHG/
+	 kfabVnIZpnha0Ud/fyRC9Z1MhdORt8StLUw8IKW6VFAT9/nxbmUQ3E0u1p7PLT3leWxE6
+	 RTQWbKlN+3NjiyNYzXJbabJYveIohCXUkmMeGb/Mpxh/GUibjODGvnqKC34ZFhkFOyY/M
+	 AvLt4ajhgzAstSOEZOvQAzZ+8nOV7llcalREJA2BUnET6sVSNroUxySnjjMpPQDa/4dpI
+	 RZRaHQmxCQnWuZyYKgZRo9V/+t6BNAS5RwRpBXuc5TU+hiCTtUgEuTz+w/xYzv1xZMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=orEfzOyh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eIdTPrA1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8F9C60B6204;
-	Mon, 21 Dec 2026 17:38:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 897A8606B984;
+	Mon, 21 Dec 2026 17:38:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=orEfzOyh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 825541F008B4;
-	Mon, 21 Dec 2026 17:38:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eIdTPrA1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 268A91F00AEA;
+	Mon, 21 Dec 2026 17:38:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874700;
-	bh=2SauabusGU1d94BeTpakeSkhbig6VwciKK4SaeYQ7iY=;
+	s=k20260515; t=1797874702;
+	bh=FqDAkV227BfiJsIIc5a+guYDgZQT3IqLT+Rdwwwk4pY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=orEfzOyhsKcudQuPTAKgP1TyPqZDr5binyZYFxoc+Durf00my/YHrjpeBc03kKz7a
-	 gP7NCnmdr5HVpyUCJ3YADZXAMaUsky0ENw23LaDlbx5aQ/C5o7bIGZlGelUwxniFHy
-	 6FpI61nOdnaNtmz96M7CCqs2hzjHmWXP288l1VCUfvpYkE2nSw1yfaL0FDQQ71bgvi
-	 nE1saFMlRPJ2UeIAKdwvvDSgjXxuh7Zrz9d68ghCsp5uxdH0hAZdQ4XaCTDxvfHxyY
-	 imlvZ1IEIzRKQxPj6r23KsR7JFN7QRTsT4cQr2shjZbmKTqv/NIsP4BF7+IoEoON1Z
-	 6JX+XJ5lFEq9g==
+	b=eIdTPrA14jLkgJPHAJDBbPK/QYRJyjrCd2QYZ9ceun+iRdZY/gYZHWyuQzzxO3dzk
+	 ulYXYZwmD+2ka4oBvjKfTj6u6wjfAL808u3QnIR8Ivqz6JbFvOClyZQqt3mmFYlmSL
+	 qxIREeNzg/1SwxgzQ9Z2KtuzfXoZX8vxWVcYO61TTxtK1NETWpmZGvc/3mJjOdiWHw
+	 0OnEMUl55UIAe0gCA98x1Nvm+XSKJBh7mCE3iE5lL1QqMUjDomJoUFKvoVnECjB3bs
+	 /iS6wEU1XWxTtoO/+eGbMtkYDb0jqLjP9qsz9qxxmAOzFc5THGx41fPN4bqu1Ix1Mz
+	 sGOOQalDSFIeA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Deepanshu Kartikey <kartikey406@gmail.com>,
-	syzbot+344c09c64fcd8d3d2782@syzkaller.appspotmail.com,
-	Dominique Martinet <asmadeus@codewreck.org>,
+Cc: Alexei Starovoitov <ast@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
 	Sasha Levin <sashal@kernel.org>,
-	ericvh@gmail.com,
-	lucho@ionkov.net,
-	v9fs-developer@lists.sourceforge.net,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	bpf@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] 9p: don't WARN_ONCE on racy symlink fid lookup failure
-Date: Mon, 21 Dec 2026 12:02:08 -0500
-Message-ID: <20261221171316.1184659-813-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] bpf: Fix infinite loop in check_max_stack_depth()
+Date: Mon, 21 Dec 2026 12:02:09 -0500
+Message-ID: <20261221171316.1184659-814-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,332 +71,305 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Deepanshu Kartikey <kartikey406@gmail.com>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 64f350a594f97afd590a278f4c4d9c1e99092f14 ]
+[ Upstream commit f2c33a159190c7186bd5f2aac0812663130d20b2 ]
 
-v9fs_init_request() WARN_ONCE()s when v9fs_fid_lookup() fails for a
-symlink read via the page cache. This is a benign TOCTOU race: a
-concurrent unlink()/rename() can remove the target between the walk
-finding the dentry and p9_client_walk() completing, so the lookup
-legitimately fails with -ENOENT (observed: dentry=/file0, err=-2).
+sort_subprogs_topo() rejects recursion via direct calls, but allows cycles
+that go through ld_imm64 BPF_PSEUDO_FUNC, since the address could be taken
+for an async callback. The main verifier pass limits the number of frames,
+but it doesn't follow calls into global functions.
+So the following program passes both:
 
-With panic_on_warn=1, this WARN escalates to a full kernel panic --
-an unprivileged local DoS reachable by racing mount() against a
-concurrent unlink/rename.
+  static int cb(u32 i, void *ctx) { return foo(i); }
+  static int foo(int x)           { return bar(x); }
+  int bar(int x)                  { bpf_loop(1, cb, NULL, 0); return 0; }
 
-Return the error directly instead of WARN_ONCE().
+  SEC("socket") int prog(void *ctx) { return cb(0, NULL); }
 
-Reported-by: syzbot+344c09c64fcd8d3d2782@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=344c09c64fcd8d3d2782
-Signed-off-by: Deepanshu Kartikey <kartikey406@gmail.com>
-Message-ID: <20260725014448.18711-1-kartikey406@gmail.com>
-Signed-off-by: Dominique Martinet <asmadeus@codewreck.org>
+cb -> foo -> bar -> bpf_loop -> cb is unbounded recursion.
+check_max_stack_depth_subprog() walks this cycle too. None of
+the functions use stack and the frame counter is reset by every global
+function, so neither stack size nor frame limit is hit and bpf_prog_load()
+spins forever.
+
+Reject a call into a subprog that is already in the chain of callers.
+Async callbacks are skipped earlier and are not affected.
+
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Acked-by: Eduard Zingerman <eddyz87@gmail.com>
+Link: https://patch.msgid.link/20260924031042.1690890-2-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `64f350a594f97` to the checked-out **v7.3.6** tree. It contains
-the exact error path syzbot observed. A 9p symlink lookup returned
-`-ENOENT`, but the kernel issued `WARN_ONCE` and substituted `-EINVAL`.
-With `panic_on_warn=1`, that warning can panic the kernel. The candidate
-preserves the lookup error, applies cleanly, and matches the patch that
-passed syzbot’s test. [Local error path](/home/sasha/linux-
-cve/fs/9p/vfs_addr.c:168) · [Diagnostic
-report](https://syzkaller.appspot.com/x/report.txt?x=147a5fde580000) ·
-[Syzbot test
-results](https://syzkaller.appspot.com/bug?extid=344c09c64fcd8d3d2782)
-
-## Phase 1 — Commit message
-
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `9p`. Action “don't WARN_ONCE.” The stated
-intent is to return an error when lookup of a symlink’s 9p file
-identifier (fid) fails. |
-| 1.2 Trailers | `Reported-by:
-syzbot+344c09c64fcd8d3d2782@syzkaller.appspotmail.com` · `Closes:
-https://syzkaller.appspot.com/bug?extid=344c09c64fcd8d3d2782` · `Signed-
-off-by: Deepanshu Kartikey <kartikey406@gmail.com>` · `Message-ID:
-<20260725014448.18711-1-kartikey406@gmail.com>` · `Signed-off-by:
-Dominique Martinet <asmadeus@codewreck.org>`. These are all five commit
-trailers. The test confirmation appears separately in the bug thread. |
-| 1.3 Body | The author attributes the failure to a pathname
-disappearing during lookup and reports `err=-2`. The message describes a
-conditional panic and claims unprivileged local denial of service. It
-identifies no affected kernel version. The diagnostic report verifies
-the failed walk and errno. The privilege claim is assessed in step 8.2.
-|
-| 1.4 Hidden fix | The defect is explicit. The diff also corrects a
-second observable consequence on systems that continue after the
-warning: callers receive the original lookup errno. |
-
-## Phase 2 — Diff
-
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `fs/9p/vfs_addr.c`, one function,
-`v9fs_init_request()`, **+4/−1**. Three additions are a comment. |
-| 2.2 Before and after | In the file-less symlink branch, the code calls
-`v9fs_fid_lookup()` and drops the dentry reference with `dput()`.
-Previously, `IS_ERR(fid)` jumped to `no_fid`, warned, and returned
-`-EINVAL`. The replacement immediately returns `PTR_ERR(fid)`. |
-| 2.3 Mechanism | A fid lookup is fallible even after a dentry reference
-has been obtained. The shared error label treated that ordinary lookup
-failure as a violated kernel invariant. The patch corrects the error
-handling without changing synchronization. |
-| 2.4 Quality | The return comes after `dput()` and before any
-dereference of `fid`. Netfs already frees the request when this callback
-returns a negative errno. The behavioral change covers every error
-pointer from this lookup, including errors other than `-ENOENT`. The
-separate missing-alias and missing-open-fid checks retain their warning.
-|
-
-## Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `712da38d134b6` (“9p: Enable symlink caching in page
-cache”) introduced the symlink branch and its jump to `no_fid`. The
-commit is absent from v7.1, present in v7.2-rc1, and an ancestor of
-local `HEAD`. The shared `-EINVAL` error path predates that change. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
-Inspection of the blame-identified commit confirms that it added exactly
-the affected lookup and jump. |
-| 3.3 File history | The subsequent substantive local change to this
-file, `c60ae98c5aa64`, concerns write-size accounting in
-`v9fs_issue_write()`. The symlink error branch still matches its
-upstream pre-fix form. |
-| 3.4 Author | The path-limited author search found this candidate alone
-through the candidate commit and no matching commits through local
-`HEAD`. `MAINTAINERS` lists signatory Dominique Martinet as a 9p
-maintainer. It does not list author Deepanshu Kartikey in that role. |
-| 3.5 Prerequisites | The symlink-caching implementation is present. The
-candidate introduces no helper, type, or interface. Its parent’s entire
-`vfs_addr.c` blob matches the local file, so it can stand alone here. |
-
-## Phase 4 — Mailing list and bug report
-
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the submitted patch by
-patch ID. The thread contains two author reminders and Martinet’s
-upstream acceptance. `b4 dig -a` found the unnumbered v1 and diagnostic
-forwards. No later revision, objection, requested change, or stable
-nomination appeared in the retrieved thread.
-[Submission](https://lkml.iu.edu/2607.3/02222.html) · [Maintainer
-reply](https://lkml.iu.edu/2609.1/13509.html) |
-| 4.2 Recipients | `b4 dig -w` identified all three listed 9p
-maintainers, reviewer Christian Schoenebeck, the v9fs and linux-kernel
-lists, and syzbot. Martinet replied. The other recipients’ inclusion
-does not establish that they reviewed the code. |
-| 4.3 Bug and test | The dashboard lists three crash entries on
-`1590cf032971` (v7.2-rc4) and a C reproducer. An instrumented run
-identified `-ENOENT` from the single-component 9p walk. On July 25,
-syzbot reported that the proposed patch passed. Its patch ID matches the
-candidate exactly. The later October warnings were on a revision with
-the original file blob. The number of affected production users is
-unknown. [Bug and test
-history](https://syzkaller.appspot.com/bug?extid=344c09c64fcd8d3d2782) ·
-[Diagnostic
-result](https://syzkaller.appspot.com/x/report.txt?x=147a5fde580000) ·
-[Tested
-patch](https://syzkaller.appspot.com/text?tag=Patch&x=12e02232580000) |
-| 4.4 Series | The two diagnostic patches distinguished the warning
-sites and traced the source of `-ENOENT`. Neither supplies code needed
-by the submitted fix. [First diagnostic
-submission](https://lkml.iu.edu/2607.3/00848.html) · [Second diagnostic
-submission](https://lists.openwall.net/linux-kernel/2026/07/24/2391) |
-| 4.5 Stable discussion | The stable-list subject and bug-ID searches
-found no matching discussion. Direct archive requests returned HTTP 403,
-and the list-filtered lore query returned no match. Archive coverage is
-therefore unverified. |
-
-## Phase 5 — Code semantics
-
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `v9fs_init_request()` is the only modified
-function. |
-| 5.2 Caller | 9p registers it as `v9fs_req_ops.init_request`.
-`netfs_alloc_request()` calls it during request initialization. The
-reported invocation ran in task context during pathname resolution. [9p
-registration](/home/sasha/linux-cve/fs/9p/vfs_addr.c:210) · [Netfs
-caller](/home/sasha/linux-cve/fs/netfs/objects.c:84) |
-| 5.3 Callees | `d_find_any_alias()` takes a dentry reference.
-`v9fs_fid_lookup()` can obtain a fid via `p9_client_walk()`. The walk
-propagates RPC errors and can itself return `-ENOENT` for an incomplete
-walk. The lookup also explicitly handles a dentry becoming unhashed.
-[Dentry reference](/home/sasha/linux-cve/fs/dcache.c:1183) · [Fid
-lookup](/home/sasha/linux-cve/fs/9p/fid.c:189) · [9p
-walk](/home/sasha/linux-cve/net/9p/client.c:1033) |
-| 5.4 Reachability | The recorded userspace stack passes through
-pathname resolution, `v9fs_vfs_get_link_dotl()`, `page_get_link()`,
-`netfs_read_folio()`, and `netfs_alloc_request()`. Local code confirms
-that reading the symlink folio supplies a null `struct file *`,
-selecting the modified branch. [Syzkaller
-stack](https://syzkaller.appspot.com/bug?extid=344c09c64fcd8d3d2782) ·
-[Local page-cache read](/home/sasha/linux-cve/fs/namei.c:6475) |
-| 5.5 Sibling behavior | The uncached 9P2000.L symlink implementation
-already propagates a failed `v9fs_fid_lookup()` with `ERR_CAST(fid)`.
-The candidate gives cached reads the same error semantics. [Uncached
-symlink lookup](/home/sasha/linux-cve/fs/9p/vfs_inode_dotl.c:902) |
-
-## Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138e`. The checked-out source still takes `goto no_fid` on the
-symlink lookup error. [Local branch](/home/sasha/linux-
-cve/fs/9p/vfs_addr.c:172) |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check
---verbose` passed on the candidate diff. The working file, `HEAD` blob,
-and upstream parent blob all hash to
-`13cf87a5f90cb75783b57a6beabd91d034a26f5f`. No adjustment is needed. |
-| 6.3 Equivalent fix | The scoped history search found no equivalent
-fix, and direct inspection confirms both the warning and the `-EINVAL`
-return are reachable from the affected branch. |
-
-## Phase 7 — Subsystem
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT, filesystem-specific.** The change is
-confined to the 9p filesystem client. Netfs and VFS are callers, but the
-patch changes neither. |
-| 7.2 Activity | The latest 20 commits touching `fs/9p` include recent
-fixes to link counts, cache reporting, and session lifetime. The symlink
-branch has a separately identifiable introduction in `712da38d134b6`. |
-
-## Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Systems using `CONFIG_9P_FS` and a 9P2000.L mount
-with `CACHE_META` or `CACHE_LOOSE` set, including `cache=loose`. This is
-the condition under which the symlink operation uses `page_get_link()`.
-[Cache dispatch](/home/sasha/linux-cve/fs/9p/vfs_inode_dotl.c:927) ·
-[Cache modes](/home/sasha/linux-cve/fs/9p/v9fs.h:66) |
-| 8.2 Trigger | A symlink needs a page-cache read and its fid lookup
-fails. The report verifies userspace reachability and the failed walk.
-Its sample task shows UID 0. An independently demonstrated unprivileged
-trigger on v7.3.6 and the production trigger frequency are both
-unverified. Neither is needed for the verdict. |
-| 8.3 Severity | **CRITICAL when `panic_on_warn=1`** because the warning
-path calls `panic()`. With the default setting, the observed failure
-produces a warning and the caller receives the wrong errno. The
-diagnostic run directly establishes the warning. The conditional panic
-follows from local kernel code. [Panic
-implementation](/home/sasha/linux-cve/kernel/panic.c:528) · [Sysctl
-documentation](/home/sasha/linux-cve/Documentation/admin-
-guide/sysctl/kernel.rst:893) |
-| 8.4 Trade-off | **High benefit for affected configurations, low
-regression risk.** One executable-line replacement removes the panic
-condition and restores the real errno. The caller already handles
-negative errors, and the dentry reference has been released. |
-
-## Phase 9 — Stable rules and decision
-
-**9.1 Record:** The observed walk failure, matching successful patch
-test, conditional kernel panic, and exact local source match favor
-backporting. The main behavioral consideration is that *all* fid lookup
-errors on this branch now propagate. The helper’s error contract and the
-uncached sibling support that choice. Local runtime behavior was not
-independently tested.
-
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | Correct error-pointer
-handling after `dput()`. Syzbot tested the identical patch ID. |
-| Fixes a real user-reachable bug | **PASS** | The reported stack and
-instrumented `-ENOENT` identify the affected path. |
-| Fixes an important issue | **PASS** | A legitimate filesystem lookup
-error can cause a kernel panic under the documented setting. |
-| Small and contained | **PASS** | One function, +4/−1, one executable-
-line replacement. |
-| No new feature or API | **PASS** | Uses the existing lookup and netfs
-error contracts. |
-| Applies to the local tree | **PASS** | Matching preimage and
-successful dry run on v7.3.6. |
-
-**9.3 Record:** No exception category is needed. This qualifies as an
-ordinary runtime bug fix.
-
-**9.4 Record:** The verified warning-to-panic path and the tested,
-cleanly applicable correction justify backporting this commit to v7.3.6.
+Backport `f2c33a159190` to the checked-out **Linux v7.3.6**
+(`1a0388846138e`). This tree contains the verifier bug that can hang a
+BPF program load. The fix rejects a recursive call before it overwrites
+an active caller link. The upstream patch applies cleanly, and the later
+`callx` changes are unnecessary.
 
 ## Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject on `origin/master` with a file-limited
-history search. Read the commit body and extracted its trailers with
-`git show`. |
-| 2 | Checked the full unified diff, `--numstat`, `--shortstat`, and
-`--check`. Read the local function through its error label. Confirmed
-+4/−1, one function, and the old `-EINVAL`. |
-| 3 | Blamed lines 163–196, inspected `712da38d134b6`, and checked
-ancestry against v7.1, v7.2-rc1, v7.2, and `HEAD`. Read the file
-history, searched the function and author within the relevant paths, and
-checked `MAINTAINERS`. |
-| 4 | Ran `b4 dig`, `-a`, `-w`, and `-m`. Read the four-message
-submission thread and the bot’s test reply. Checked the dashboard,
-diagnostic report, tested diff, and October retest revisions. `git
-patch-id --stable` returned `e662ffb9cf2484c8e6a89949b3fde24ebdeb829c`
-for both tested and committed patches. Direct lore web requests failed,
-but `b4` recovered the submission and review. Stable-list searches
-yielded no match. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
-to trace the registered callback, VFS and netfs read path, fid walk,
-dentry release, unlink and rename handling, and uncached sibling. Cross-
-checked the read path against the syzbot stack. |
-| 6 | Checked `git describe HEAD`, the Makefile version, file status,
-ancestry, local history, and blob hashes. Ran `git apply --check
---verbose` successfully. The tracked file remained unmodified. |
-| 7 | Read the 9p `MAINTAINERS` entry, Kconfig, and the latest 20 path-
-limited subsystem commits. |
-| 8 | Read the protocol and cache dispatch, cache-mode definitions,
-netfs error cleanup, `check_panic_on_warn()`, and the sysctl
-documentation. The sample report establishes userspace reachability.
-Unprivileged reproduction on this checkout and production incidence
-remain unverified. |
-| 9 | Compared the results with the local stable rules and verified the
-candidate is in `origin/master`. Runtime test evidence comes from
-syzbot. No local kernel build or runtime test was performed. [Local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8) |
+### Phase 1 — Commit message
+
+- **1.1 Record:** `git show` identified the subsystem as `bpf`, the
+  action as **Fix**, and the intent as preventing an infinite loop
+  during maximum-stack-depth verification.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Alexei
+  Starovoitov <ast@kernel.org>`, `Acked-by: Eduard Zingerman
+  <eddyz87@gmail.com>`, and the submission `Link:` below. There is no
+  `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, or stable `Cc`
+  trailer. [Original submission](https://patch.msgid.link/20260924031042
+  .1690890-2-alexei.starovoitov@gmail.com)
+- **1.3 Record:** The author describes a program load that spins in the
+  verifier. An earlier pass allows a function-address reference on an
+  active path because it could represent an asynchronous callback.
+  Global functions are verified separately. During the subsequent stack
+  walk, entering a global function resets the frame counter, and a zero-
+  stack path can leave the byte counter unchanged. The message gives a
+  concrete example and names no affected release.
+- **1.4 Record:** This is an explicit termination fix. The diff adds a
+  check that can end a previously unbounded walk with `-EINVAL`.
+
+### Phase 2 — Diff and fix quality
+
+- **2.1 Record:** `git show --numstat --patch` showed one hunk, **21
+  additions and zero deletions**, entirely in
+  `check_max_stack_depth_subprog()` in `kernel/bpf/verifier.c`.
+  [Upstream commit](https://git.kernel.org/bpf/bpf-next/c/f2c33a159190)
+- **2.2 Record:** The local walker resolves the callee, handles the
+  asynchronous-callback exception, saves the return state, and writes
+  `dinfo[sidx].caller = idx`. The patch checks the current subprogram
+  and its ancestors immediately before those writes. A match emits a
+  diagnostic and returns `-EINVAL`. [Local descent
+  logic](/home/sasha/linux-cve/kernel/bpf/verifier.c:5494)
+- **2.3 Record:** This is a call-graph traversal bug. Each subprogram
+  has one caller slot. Re-entering an active subprogram can overwrite a
+  link needed to unwind the walk. The new guard preserves the caller
+  chain, whose root is initialized to `-1`. [Root
+  initialization](/home/sasha/linux-cve/kernel/bpf/verifier.c:5383)
+- **2.4 Record:** Checking only active ancestors lets separate branches
+  share a callee. The cost is one walk up the current chain per descent
+  during verification. I compiled the exact added guard with diagnostic
+  calls stubbed out and checked 1,625 synthetic cases. All 1,305 on-
+  chain targets returned `-EINVAL`, and all 320 off-chain targets
+  passed.
+
+### Phase 3 — Git history
+
+- **3.1 Record:** Line-scoped `git blame` and `git show` traced the
+  caller-slot bookkeeping and global frame reset to `ad95d3c758d8`,
+  *bpf: Only enforce 8 frame call stack limit for all-static stacks*.
+  The more recent blame on the reset line, `33dfc521c20d`, only renamed
+  the helper. `e6898ec751e4` introduced the topological-sort exception.
+  Ancestry checks placed both relevant behavioral changes in v7.1-rc1,
+  after v7.0, and confirmed both are ancestors of this checkout.
+- **3.2 Record:** There is no `Fixes:` trailer to follow. I inspected
+  the introducing diff directly. It replaced an unconditional frame
+  increment with a reset on entry to a global subprogram.
+- **3.3 Record:** The last 20 local verifier changes and path-limited
+  function-history searches showed related tail-call accounting work,
+  including `3513ea9dab6c` and `54c27ea6dadb`. Neither supplies the
+  active-chain guard. Upstream, the immediate child of the candidate is
+  its regression test, `6cec7366b5ce`.
+- **3.4 Record:** `MAINTAINERS` lists both Starovoitov and Zingerman as
+  BPF maintainers. Author-scoped history also shows Starovoitov’s
+  earlier frame-limit change, `2148794eeaf2`. [BPF
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:4950)
+- **3.5 Record:** The caller array, scratch index, name lookup, and
+  diagnostic helper all exist locally. The candidate is patch 1 of its
+  series. The companion test and later indirect-call implementation are
+  downstream of it. I found no missing implementation prerequisite.
+
+### Phase 4 — Mailing list and test evidence
+
+- **4.1 Record:** `b4 dig -c` matched the committed patch by patch ID.
+  `b4 dig -a` found v1 on September 22 and v2 on September 24. Comparing
+  the submissions confirmed that both had the ancestry guard. V2 added
+  the structured diagnostic suggested during v1 review. The author
+  declined a bot’s proposed attribution to the older async-callback
+  change. I found no objection to the guard itself in either retrieved
+  thread. [V1 review](https://lore.kernel.org/bpf/58bd021020f98b1ae36acb
+  f611049344613d50ea0c768de4430c6923d3544e2f@mail.kernel.org/) ·
+  [Author’s reply](https://lore.kernel.org/bpf/DLLI9W7O2V5G.1PNFXWYX854F
+  U@gmail.com/)
+- **4.2 Record:** `b4 dig -w` confirmed that the BPF list and
+  maintainers Daniel Borkmann, Andrii Nakryiko, Eduard Zingerman, and
+  Kumar Kartikeya Dwivedi were included. Zingerman explicitly
+  acknowledged the fix. [Acknowledgment](https://lore.kernel.org/bpf/c90
+  dc97e7ce0362564468a3604acae7b942e4623.camel@gmail.com/)
+- **4.3 Record:** In the cover letter, the author says he encountered
+  the load hang in a program without `callx`. I found no independent
+  user count or syzbot report. [Series cover letter](https://lore.kernel
+  .org/bpf/20260924031042.1690890-1-alexei.starovoitov@gmail.com/)
+- **4.4 Record:** Patch 2 adds a selftest expecting verifier rejection
+  with the recursion diagnostic. Patchwork and GitHub report that the
+  series’ x86-64 `test_progs` job passed. The series also drew a GCC
+  build complaint about later `callx` test files. The individual
+  regression-test log was inaccessible, so the verified CI result is at
+  suite level. [Regression test](https://git.kernel.org/bpf/bpf-
+  next/c/6cec7366b5ce) · [CI job](https://github.com/kernel-
+  patches/bpf/actions/runs/35951148694/job/107481643120) · [Build discus
+  sion](https://lore.kernel.org/bpf/cd0ce2d0-8c56-4382-a384-
+  24c8a52d6494@linux.dev/)
+- **4.5 Record:** Stable-archive searches by subject, function, and
+  commit ID found no technical nomination or objection specific to this
+  fix. The v7.3.6 release-mail match mentioned the function in a
+  different change. Direct web fetches failed, b4 encountered
+  intermittent HTTP 503 responses, and the first `lei` queries exhausted
+  `/tmp` inodes. I recovered both review threads through b4 and
+  completed the archive searches with workspace temporary storage.
+
+### Phase 5 — Code semantics and reachability
+
+- **5.1 Record:** The sole modified function is
+  `check_max_stack_depth_subprog()`. Semcode was unavailable, so I used
+  the hunk, `git grep`, and the local function bodies.
+- **5.2 Record:** Its sole direct caller is `check_max_stack_depth()`,
+  which starts walks for the main program and asynchronous callback
+  roots. `bpf_check()` invokes it after the main and global-subprogram
+  verification passes. [Direct caller](/home/sasha/linux-
+  cve/kernel/bpf/verifier.c:5604) · [Verifier pass
+  order](/home/sasha/linux-cve/kernel/bpf/verifier.c:21637)
+- **5.3 Record:** The existing walker uses `bpf_find_subprog()`,
+  `round_up_stack_depth()`, and `bpf_subprog_is_global()`. The added
+  code reads the existing caller links and uses existing diagnostic
+  helpers on rejection. It adds no allocation or lock.
+- **5.4 Record:** I traced the userspace path from `bpf()` through
+  `BPF_PROG_LOAD`, `bpf_prog_load()`, and `bpf_check()` to the stack-
+  depth walk. The affected operation is program loading. [Syscall
+  dispatch](/home/sasha/linux-cve/kernel/bpf/syscall.c:6409) · [Verifier
+  entry from program load](/home/sasha/linux-
+  cve/kernel/bpf/syscall.c:3156)
+- **5.5 Record:** `sort_subprogs_topo()` already rejects a direct call
+  back to an active subprogram and explicitly skips a function-address
+  reference in that case. Other loops in the stack walker already use
+  the same `dinfo[tmp].caller` traversal. [Topological
+  check](/home/sasha/linux-cve/kernel/bpf/verifier.c:3185) · [Existing
+  ancestor walk](/home/sasha/linux-cve/kernel/bpf/verifier.c:5390)
+
+### Phase 6 — Local applicability
+
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, corroborated
+  by the Makefile. The checked-out verifier has the unchecked caller
+  assignment and the global frame reset. [Caller
+  assignment](/home/sasha/linux-cve/kernel/bpf/verifier.c:5508) · [Frame
+  reset](/home/sasha/linux-cve/kernel/bpf/verifier.c:5520)
+- **6.2 Record:** `git apply --check --verbose` passed against the
+  worktree with 20 lines of context. The index-only check also passed.
+  Both reported a nine-line offset. No backport edits were needed, and
+  the verifier file remained clean.
+- **6.3 Record:** Ancestry, path-limited history, and direct inspection
+  found no equivalent guard in this checkout. In particular, the earlier
+  topological check leaves the relevant reference case open.
+
+### Phase 7 — Subsystem context
+
+- **7.1 Record:** **IMPORTANT**, the BPF verifier. The local Makefile
+  builds the verifier and syscall implementation under
+  `CONFIG_BPF_SYSCALL`. [BPF build rules](/home/sasha/linux-
+  cve/kernel/bpf/Makefile:9)
+- **7.2 Record:** `git log -20 -- kernel/bpf` showed active maintenance,
+  including recent fixes to verifier stack arguments, callback lifetime,
+  and object references. The introducing diff and ancestry establish the
+  age of this particular bug.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** Affected users are BPF program loaders on kernels with
+  the BPF syscall enabled. `add_subprogs()` rejects the required
+  subprogram operations when the loader lacks BPF capability. The local
+  capability check accounts for `CAP_BPF`, the `CAP_SYS_ADMIN` fallback,
+  and the applicable token namespace. [Verifier capability
+  gate](/home/sasha/linux-cve/kernel/bpf/verifier.c:2982) · [Token
+  capability check](/home/sasha/linux-cve/kernel/bpf/token.c:12)
+- **8.2 Record:** A qualifying recursive call graph can reach the stack
+  walk during verification. The failure follows from the graph and
+  accounting rules without a timing race. Its frequency in deployed
+  workloads is unverified.
+- **8.3 Record:** **High severity.** The reported failure is a program-
+  load syscall spinning indefinitely in kernel verification. The
+  author’s report and local control flow support that consequence. A
+  whole-machine lockup or panic was not established.
+- **8.4 Record:** **High benefit, low regression risk.** The patch
+  restores termination for the affected load. Its cost on valid programs
+  is proportional to active caller depth per traversed edge and confined
+  to verification. The guard’s placement preserves the existing
+  asynchronous-reference skip.
+
+### Phase 9 — Stable decision
+
+- **9.1 Record:** The evidence for backporting is the locally present
+  bug, the author-observed hang, the bounded fix, clean application,
+  maintainer acknowledgment, and regression coverage. The trade-off is
+  extra verification work on deep call paths. I did not boot a patched
+  v7.3.6 kernel or verify an individual CI subtest log. The isolated
+  guard test and upstream suite result are the testing evidence used
+  here.
+- **9.2 Record:** I checked the six requested criteria against the local
+  stable rules. [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Guard precedes the caller-link
+write. All 1,625 isolated cases passed, and upstream `test_progs`
+passed. |
+| Fixes a real user-affecting bug | PASS | The author encountered a hung
+load, and v7.3.6 contains the implicated code. |
+| Important issue | PASS | A program-load syscall can spin indefinitely.
+|
+| Small and contained | PASS | One verifier function, 21 added lines,
+one hunk. |
+| No new feature or API | PASS | Uses existing verifier state,
+diagnostics, and error handling. |
+| Applies to the local tree | PASS | Both worktree and index
+applicability checks succeeded. |
+
+- **9.3 Record:** No exception category is needed. The ordinary stable
+  rule for a hang applies.
+- **9.4 Record:** The fix has standalone value on v7.3.6 and can be
+  taken as written.
 
 **YES**
 
- fs/9p/vfs_addr.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ kernel/bpf/verifier.c | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-diff --git a/fs/9p/vfs_addr.c b/fs/9p/vfs_addr.c
-index a48cc34b9a23a..0a0564ecaeb4c 100644
---- a/fs/9p/vfs_addr.c
-+++ b/fs/9p/vfs_addr.c
-@@ -169,13 +169,16 @@ static int v9fs_init_request(struct netfs_io_request *rreq, struct file *file)
- 			goto no_fid;
- 		p9_fid_get(fid);
- 	} else if (S_ISLNK(rreq->inode->i_mode)) {
-+		/* racing unlink/rename can make this fail with -ENOENT;
-+		 * that's expected, not a kernel bug, so don't WARN
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index ec3e02ae6b98a..8af8d02332a41 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -5501,6 +5501,27 @@ static int check_max_stack_depth_subprog(struct bpf_verifier_env *env, int idx,
+ 			}
+ 		}
+ 
++		/*
++		 * sort_subprogs_topo() tolerates cycles in the call graph that
++		 * go through the address of a function being taken, since it
++		 * doesn't know what it is taken for. Such cycle is a recursion
++		 * unless it's an async callback, which are skipped above.
++		 * The main verification pass limits the depth of the recursion,
++		 * but it doesn't follow calls of global functions.
 +		 */
- 		dentry = d_find_any_alias(rreq->inode);
- 		if (!dentry)
- 			goto no_fid;
- 		fid = v9fs_fid_lookup(dentry);
- 		dput(dentry);
- 		if (IS_ERR(fid))
--			goto no_fid;
-+			return PTR_ERR(fid);
- 	} else {
- 		fid = v9fs_fid_find_inode(rreq->inode, writing, INVALID_UID, true);
- 		if (!fid)
++		for (tmp = idx; tmp >= 0; tmp = dinfo[tmp].caller) {
++			if (tmp != sidx)
++				continue;
++			verbose(env, "recursive call from %s() to %s()\n",
++				bpf_subprog_name(env, idx), bpf_subprog_name(env, sidx));
++			bpf_diag_program_structure(
++				env, i, "recursive subprogram call",
++				"Rewrite the recursion as an explicit bounded loop, or split the logic so subprogram calls do not form a cycle.",
++				"This call or callback would make the subprogram call graph recursive. "
++				"The verifier requires a finite, acyclic call graph so it can bound stack depth and analysis.");
++			return -EINVAL;
++		}
++
+ 		/* store caller info for after we return from callee */
+ 		dinfo[idx].frame = frame;
+ 		dinfo[idx].ret_insn = i + 1;
 -- 
 2.53.0
 
