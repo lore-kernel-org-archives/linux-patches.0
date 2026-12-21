@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869785;
-	b=AJD8NLvfmCqhfDFCkJQkocIfPxf4GS6v4WmsaOrW3WqVEdpxOXD8129LCOWb34MXV/Pz
-	 g9x2nK0/FoDyYxjby1lrXYXCyWpmIZJm3FB8vo/Ojr/ytC6lEPvzdBB/yeyT8cRbCBZks
-	 DObdL0Mgxso0cdj1Fiki4FaAzxmtE9Sf4baY0y3XD3NSNzc/WpDTFbtXrpZYHJMURvsOb
-	 HmSnkf6gdM+osH2MwJSz/XK9JD6WDah1ii+T8HQG5SHTcgLlTUVYP67+uATBBjQNmxcMX
-	 VX4hodQsr9O0sIVLrCvpnK9gLc/FpfXzt6ipvL1EhYVCfcH6NPpxMwnFrmd3P04ZOYA==
+	t=1797869788;
+	b=VCl99v09MiYl/eGn0AsOoBo3Nv2hnQk3hDSZHbBV9JboIQu7uC2ANn1AA79xlZxXwh1h
+	 1trWjAJzVzI52Asl+gtJJ92ZJSfV8g/wk9N53Ncw1BRUP8t0IKwaqYGUKghcUOhlvwjrB
+	 qYkCqxmfheHnWzDHPfivw6kQS/vJNw3j74rFS5SCFX1XIrPxnDmSNbFzprYgWx5ehTKAh
+	 69GN42uoeNn3uVAATE3GmP9D7/e9GmSphFl/VFjm9bChmQBb+UE6TJuU89JdNxXKnxVn4
+	 1oFOWPhBp71ZgUePy+vRSBjsCzbAS4kO8rI22V5RdiF+h9qJl+MB5zLP0PnsbetAIDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869785;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869788;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OSVZF5b2SumfMotV91KcKpca6SFVyzsrDLf9anstjzw=;
-	b=jPfRF6nCZC09kPcRVCtCjsy0NCFNOaI4cSplZidZz6A/nRS7jd31AQpLAEY4ZMziJvHd
-	 xtKXZ3UP6PGcZPyT95DSOPuD8Rx2dg3TMoNAPOMIn38LoxXgf5fNQ92uD23A/I7QHO6xj
-	 ftNK2GqcgRMt90BZCxruC37/mzzdmvXAG+w0MK2TN3U6kx3EtH+qEpc8YwDY90l5ntruS
-	 XM3d614qSowUsZyTAJzNHg0241tTo6OGzbRhyxEQu8H1BgVmHMwEOJbs3Y3I2WSpBN1kN
-	 zjzNky/+M4O4vXvpKvQcYFWBPOP8yPWoyhoGODIa5uGpZ8OHG+bDdvFWzGw1Tl/vK6w==
+	bh=Em9J5fY1Q/90oFqPxs/Ax72UCPzsJ9OR+RssY7TrC5o=;
+	b=Ic0BZ+8Qx0gJP6Y5QjzJ5AZel/pgynKLI31P/dLZa33PiIBEuzoT2WNMl4ao2i3SmFKX
+	 smEHOz2gLiacY8MvdOkyJ0u+GgMZ6K49vpsRMRR4xfAMGNyDJprVLAC651DtiK0ktZGLP
+	 uugfKvWnDPjiVRCFbdAQ2bQQKNLMYIz9h+tUdZ2sKNSw4XB3B7mY7OXBhUU6mU/rRJh+M
+	 YXpC8chKi63WeUMHE2BqiK+e2Buu7jNQSsiPO6jgHM7o9uXvn0ZbxwC05rrZwH7JjfF8q
+	 VqBxRybgaD7HcEwVhdh4MEYf4g/VeoIs4CZqeayhd72EbynGjFp6Xw4mH/Wu+/n9ivw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jrN4Wr49;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NedheqXG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91B73606A31A;
-	Mon, 21 Dec 2026 16:16:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15C5E606A31A;
+	Mon, 21 Dec 2026 16:16:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jrN4Wr49
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F282E1F000D9;
-	Mon, 21 Dec 2026 16:16:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NedheqXG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77C261F000D9;
+	Mon, 21 Dec 2026 16:16:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869785;
-	bh=OSVZF5b2SumfMotV91KcKpca6SFVyzsrDLf9anstjzw=;
+	s=korg; t=1797869787;
+	bh=Em9J5fY1Q/90oFqPxs/Ax72UCPzsJ9OR+RssY7TrC5o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jrN4Wr49xm2628omUmk5vbRWSqRNBKaH+L7DAQ2qwYaPOzrm/zmOtRzX8dSFW1O9m
-	 2usCgbaDceLF6X8LKAtRrUgDXxbWWuoMZ89F0CjWMtGZxe4ho+jK/qtYzsGLX7Xyqj
-	 ovi+iyLUGq1knlHCGGSt4wP2LU9PS6ScpRmQk10s=
+	b=NedheqXGjKmczLm16Av0jscABAu1VywnMW7zLji3aO47JdYGLxBIRHhPjgPWK6Ps+
+	 hhdKt4wIBoo8yH1Z9qjkLWpzAY+Yb3wi8zUV9N5BhPJ/bwyJ92bhJz7oQX7vJNdxXE
+	 b1HYYq72kkvvrtsyWgWxeOI/rC8+BEG9zvKRrp3A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 130/336] tun/tap: clear the socket file pointer under sk_callback_lock
-Date: Mon, 21 Dec 2026 16:51:11 +0100
-Message-ID: <20261221155106.359117568@linuxfoundation.org>
+Subject: [PATCH 6.18 131/336] nvmem: core: put the child node when the cell name allocation fails
+Date: Mon, 21 Dec 2026 16:51:12 +0100
+Message-ID: <20261221155106.383013144@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -67,55 +67,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-Commits 14eed1b19c66 ("tun: clear the socket file pointer on release to
-fix a struct file UAF") and 602cf8a57e5b ("tap: clear the socket file
-pointer on release to fix a struct file UAF") were backported as they
-are in mainline. Both say that trees before v7.1 need the clear to be
-done under sk_callback_lock, which the netfilter readers still take
-there.
+The backport of commit 93d898d682dd ("nvmem: core: validate DT cell bits
+before allocating the name") added a -ENOMEM return to the loop in
+nvmem_add_cells_from_dt(). Upstream walks the child nodes with
+for_each_child_of_node_scoped() there, which drops the child node on
+that return.
 
-In this tree those readers, nfqnl_put_sk_uidgid() for one, test
-sk->sk_socket->file and then load it again to use it, all under
-read_lock_bh(&sk->sk_callback_lock). A release that clears the pointer
-between the two loads makes them dereference NULL.
+This tree still uses for_each_child_of_node(), so the new return leaks
+the reference to the child node. The other error returns of the loop
+put it.
 
-Take sk_callback_lock for writing around the clear in tun_chr_close()
-and tap_release().
+Call of_node_put(child) before returning.
 
-Fixes: 2857c57c0c3c ("tun: clear the socket file pointer on release to fix a struct file UAF")
-Fixes: 6f76b5a97628 ("tap: clear the socket file pointer on release to fix a struct file UAF")
+Fixes: 7472e69563d1 ("nvmem: core: validate DT cell bits before allocating the name")
 Reported-by: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
-Closes: https://lore.kernel.org/stable/819a1cda-e7bb-4c40-be7a-91858e0922f8@oracle.com/
-Closes: https://lore.kernel.org/stable/800f9967-9fdf-471b-b394-51b5aa4b7101@oracle.com/
+Closes: https://lore.kernel.org/stable/f7b85d8f-ee5c-4cd5-84c2-f0e784a14866@oracle.com/
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/tap.c |    2 ++
- drivers/net/tun.c |    2 ++
- 2 files changed, 4 insertions(+)
+ drivers/nvmem/core.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/drivers/net/tap.c
-+++ b/drivers/net/tap.c
-@@ -518,7 +518,9 @@ static int tap_release(struct inode *ino
- {
- 	struct tap_queue *q = file->private_data;
+diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
+index 0106b6feb9cd1..4fae6531b85d5 100644
+--- a/drivers/nvmem/core.c
++++ b/drivers/nvmem/core.c
+@@ -829,8 +829,10 @@ int nvmem_add_cells_from_dt(struct nvmem_device *nvmem, struct device_node *np)
+ 		}
  
-+	write_lock_bh(&q->sk.sk_callback_lock);
- 	WRITE_ONCE(q->sock.file, NULL);
-+	write_unlock_bh(&q->sk.sk_callback_lock);
- 	tap_put_queue(q);
- 	return 0;
- }
---- a/drivers/net/tun.c
-+++ b/drivers/net/tun.c
-@@ -3540,7 +3540,9 @@ static int tun_chr_close(struct inode *i
- {
- 	struct tun_file *tfile = file->private_data;
+ 		info.name = kasprintf(GFP_KERNEL, "%pOFn", child);
+-		if (!info.name)
++		if (!info.name) {
++			of_node_put(child);
+ 			return -ENOMEM;
++		}
+ 		info.np = of_node_get(child);
  
-+	write_lock_bh(&tfile->sk.sk_callback_lock);
- 	WRITE_ONCE(tfile->socket.file, NULL);
-+	write_unlock_bh(&tfile->sk.sk_callback_lock);
- 	tun_detach(tfile, true);
- 
- 	return 0;
+ 		if (nvmem->fixup_dt_cell_info)
+-- 
+2.53.0
+
 
 
