@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874832;
-	b=3PxILEpMTc/XENh0YJETlp+3tCBL32xYD3AshlgeB1SoI/cOgLou0TDoNqR3Fo5fivCZ
-	 eVWcU/HaWD+KHNOnas6dj6zkY29FwebXXa8NdfG3ue5/4DHWB4aUXe3KWsOr/95pLfHFX
-	 SjTG5JFLz7r6pfANgSv5zyzP1zipUf+nj2skjj2Q056Ky08TuujM3ZlYbJzVD8GbmljTv
-	 HXuKm7Z850xrw2k0bYoj9aUSrTjTzD8OObJntOFoHwnUXIHxJBlfQlL8/GqBt1DiKZnt2
-	 92sM2pJFMhiUdWR9Xf5dGA6APtPrJXnbaICM4BPAvrWlVahKgfsPx40+WM3gnVbQjQw==
+	t=1797874834;
+	b=Cpi05ii8ONIt+KhKYYHgTTfljOVLW4JY+1zghAbyxrbGatAr93fMKutj+Sn3iDGK6wx/
+	 0fwH4E455Uj4wtpNVxfWK0yF12yzYlZQCymcMALjWna2LEaVXeFKm3ZOazazz6fZ43zAy
+	 qd++czOLB/Oa1Nwxdlmmqn6TDS8/+4GHOzONGfcXll/M+M+SKFpgnt9GJ0Rxy/cS+G7TY
+	 qp+XPUoOtqsEbA7E83GHz/b1qwgoM4a7W7akG2As8a4Skcn6y+UVNiE5FIe6ZKGOzjtNp
+	 k73RxYJVHyelZNWmyTBf6fr5wNw8b7dfdiNL0cgOmjKkYRlF/ozflQlOs5H63Hxn7OQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874832;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874834;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Ep5+R8DS/Rqt+KNgtAfoARM2YNcBEt6iCtGAu5sdPNU=;
-	b=2vpoT9jVBPFoY0VC2EJKGiDirOxJ1OoNKBO8M08hfz9nEcNA1ixpnZ6G8oiAO/JspTaI
-	 jURZIaG4YUmg7kQQXzLA578vHBfASr1rYw/qRRMtyQFNTHCEcMXdLfZWrMALHaJQfNjLt
-	 xdXPQ8ddPpdx5taM+Bzs41ze2Td1IiLl/UJWYLIVm0X/1DVyRhtRdDCyFvTXNxipSMZhL
-	 1RNS55JEgL0eMJzHWITETofhO+1hbkrnBUPRx+Y5D6Fhr8oHAZGLR63MK8yCU+eSlnhKl
-	 EhFaUEq/LF/HNln4uLeF6h9bbUKR7iK5dFHKKHkLc1Rp/GZFOyx3q6kj1aK+rBwzE8w==
+	bh=J3wsTan3iUU+0nTq2iNsB/fiAetl0NVzVdENMld6fgk=;
+	b=4eqcjbB77X+CGx43Cx4686vRmkJyPRiUtBAydZsI4cD9cf2FIPBdyfDBECZEHwy15tgt
+	 /f9DUywj5f8uswAMUKejoAcsfKhzD2eZoZF27z+xSkIX5dGyo+uepvu4u8raIke8zE15A
+	 IM662LUAPN5Y82i2UqxbuaYEpCjK+97cK2qCdlapVLSwWGzwaD0XEj/F1HL8FEeeVMem2
+	 Mom324DvQf2ymf5lL+uk42NMQJuRr8r/+HlYXdRgthK4IwZoxnHmgFbDknVNsNGH6yFWj
+	 zASPgbLp/mG48SIk00PGR27qtYZSm7ObjlNsJ4y6nLy18kKY2z9wOaT3Ld+Vsejf0cQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fFkOfUjM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rm0wSyOF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C178060BD4C4;
-	Mon, 21 Dec 2026 17:40:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C9886151E0A;
+	Mon, 21 Dec 2026 17:40:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fFkOfUjM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A92D1F000DB;
-	Mon, 21 Dec 2026 17:40:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rm0wSyOF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA2181F000D9;
+	Mon, 21 Dec 2026 17:40:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874832;
-	bh=Ep5+R8DS/Rqt+KNgtAfoARM2YNcBEt6iCtGAu5sdPNU=;
+	s=k20260515; t=1797874833;
+	bh=J3wsTan3iUU+0nTq2iNsB/fiAetl0NVzVdENMld6fgk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fFkOfUjMvihZRb/TAEprBwbYuPvHYhMC4IUGjIIPtWukZd4Cem2mxmr6/D8A7445s
-	 pgYkOqxXzMB36dlGOxMpq8Do+rqoDt1qJqnt5jv3sMv/X1eqBu4hw0gQ2hkrbYKHlK
-	 iBKS1q388Y7tY0sxvwjpt5n2LWFb0SVWAygnqqVgDvlH771NEjyN9/G8FkJbRyGfBp
-	 wiMAiGGO450PaK9YeHjMfaSEx0v8BZYKw1lDS1VK6+v/K2fjkzVb7AREUGSbqs9peN
-	 c6O/ji4R7DXooLivO2u1jPKu9xQui9PNABLFzdd5fOf9sMKO9RF1YgvS7iR78a8BB9
-	 ht9DUr9jO6nxw==
+	b=Rm0wSyOFscJbbSwCyGn5kjGjyddzNTDf3AC60AasqPSybv5EoMKHWpiPKIzbI39lX
+	 ihy1EgV+stO9xEoekBP9dpmzvZYgOs9CH6RkQe/YAYHvRxsjhoxRjlJlkQzb4xQ2pf
+	 RCLh62NszM9A5IEii3RIY7jwVFpwHxGViUQmmG/j2BJ6kY8Q93huw8smROL/CPwtXR
+	 bTa9CVYePRrUYkoRXwmsLqzQ+U45dlI0SSpG8IjujG/HqAvnMmLQdbgMW3EECkT3yG
+	 OuRC0Pz7zJBV1AgSrhSvmueTnWhD0fnnorF/bLbDBWtTfUHZ4R86cobXqdD0I6MK5v
+	 fLD3P7NW78ZBg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Randy Dunlap <rdunlap@infradead.org>,
-	Michal Simek <michal.simek@amd.com>,
-	Jonathan Corbet <corbet@lwn.net>,
+Cc: Daeho Jeong <daehojeong@google.com>,
+	Chao Yu <chao@kernel.org>,
+	Jaegeuk Kim <jaegeuk@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	michal.simek@xilinx.com,
-	linux-arm-kernel@lists.infradead.org,
+	linux-f2fs-devel@lists.sourceforge.net,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] docs: ABI: TMR manager: use literal blocks for console I/O
-Date: Mon, 21 Dec 2026 12:03:21 -0500
-Message-ID: <20261221171316.1184659-886-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] f2fs: fix livelock in syncing dirty inodes
+Date: Mon, 21 Dec 2026 12:03:22 -0500
+Message-ID: <20261221171316.1184659-887-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,291 +70,351 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Randy Dunlap <rdunlap@infradead.org>
+From: Daeho Jeong <daehojeong@google.com>
 
-[ Upstream commit cfb2e42aed6e71fcf05bb42e6d2639f4d8dac909 ]
+[ Upstream commit e398da0b9131583e0f52bca733eaefc3b3aeae95 ]
 
-Use literal blocks so that the console commands and their output
-are not joined together on one line.
+During checkpoint, f2fs_sync_dirty_inodes() and f2fs_sync_inode_meta()
+iterate over dirty inodes in their respective lists. If igrab() fails on
+an inode (e.g. because it is in the freeing state), the loop continues
+without moving the current inode to the tail of the list. As a result,
+subsequent iterations pick the same inode repeatedly, preventing other
+ready dirty inodes in the list from making forward progress and leading
+to a livelock.
 
-Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
-Reviewed-by: Michal Simek <michal.simek@amd.com>
-Signed-off-by: Jonathan Corbet <corbet@lwn.net>
-Message-ID: <20260921044912.97843-1-rdunlap@infradead.org>
+Fix this by moving the current inode to the tail of the list
+(list_move_tail(&fi->{dirty_list,gdirty_list}, head)) before attempting
+igrab() in both f2fs_sync_dirty_inodes() and f2fs_sync_inode_meta().
+
+Additionally, if igrab() fails, yield the CPU with cond_resched() to
+allow the evicting thread to finish eviction. Remove the redundant
+f2fs_submit_merged_write() call, since .writepages already submits cached
+bios via f2fs_submit_merged_write_cond().
+
+v2:
+- Also apply list_move_tail() to f2fs_sync_dirty_inodes().
+- Remove redundant f2fs_submit_merged_write() calls from both functions,
+  keeping only cond_resched().
+- Update commit title and description.
+
+Signed-off-by: Daeho Jeong <daehojeong@google.com>
+Reviewed-by: Chao Yu <chao@kernel.org>
+Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-For the checked-out **Linux v7.3.6** tree, this qualifies for the
-documentation-fix exception. I reproduced the defect in the generated
-ABI guide. It displays `cat …/errcnt 1` on one line, which makes the
-returned count look like a second argument to `cat`. With the patch, `1`
-appears on its own output line. The patch applies cleanly and changes
-one documentation file.
+Backport `e398da0b9131` to the checked-out **Linux v7.3.6** tree. Both
+F2FS checkpoint walks can repeatedly select an inode undergoing eviction
+while another dirty inode is ready to write. The patch lets that second
+inode make progress. All four hunks apply cleanly, the patched
+checkpoint object compiled, and a focused test of the patched loops
+passed. Mounted-filesystem behavior was not tested. [Upstream
+commit](https://git.kernel.org/jaegeuk/f2fs/c/e398da0b9131)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 1.1 Subject | `docs: ABI: TMR manager` is the subsystem prefix. The
-action is “use literal blocks” to preserve console input and output. The
-upstream commit is `cfb2e42aed6e`. |
-| 1.2 Tags | `Signed-off-by: Randy Dunlap <rdunlap@infradead.org>` ·
-`Reviewed-by: Michal Simek <michal.simek@amd.com>` · `Signed-off-by:
-Jonathan Corbet <corbet@lwn.net>` · `Message-ID:
-<20260921044912.97843-1-rdunlap@infradead.org>`. These are all the
-trailers. |
-| 1.3 Body | The author identifies the visible symptom directly.
-Ordinary paragraph rendering joins the console command and its output.
-The message gives no affected version, crash report, or runtime symptom.
-|
-| 1.4 Hidden fix | The documentation defect is explicit. The diff
-contains no driver change. |
+| 1.1 Subject | Subsystem `f2fs`, action `fix`. The stated intent is to
+prevent a livelock while syncing dirty inodes. |
+| 1.2 Tags | `Signed-off-by: Daeho Jeong <daehojeong@google.com>` ·
+`Reviewed-by: Chao Yu <chao@kernel.org>` · `Signed-off-by: Jaegeuk Kim
+<jaegeuk@kernel.org>`. These are all the trailers. |
+| 1.3 Body | The author identifies a failed `igrab()` on the first inode
+as the cause of repeated retries and starvation of later entries. The
+message gives no affected version, crash trace, reproducer, or incident
+count. |
+| 1.4 Hidden fix | The livelock fix is explicit. The separate claim that
+a forced DATA flush is redundant needed verification against this
+checkout’s writeback code. |
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 2.1 Inventory | One file, [sysfs-driver-xilinx-tmr-
-manager](/home/sasha/linux-cve/Documentation/ABI/testing/sysfs-driver-
-xilinx-tmr-manager), with 8 insertions and 6 deletions in one hunk. No
-functions changed. |
-| 2.2 Before and after | For `errcnt`, the patch puts the `cat` command
-and its sample output in a literal block. For `dis_block_break`, it puts
-the `echo` command in its own block and corrects a comma splice in the
-preceding sentence. |
-| 2.3 Mechanism | Both examples used `Example:` followed immediately by
-text at the same indentation. `Example::`, a blank line, and additional
-indentation cause the renderer to preserve the console layout. |
-| 2.4 Quality | A targeted before-and-after HTML build passed with
-warnings treated as errors. The resulting page preserves both examples
-as intended. The diff changes neither command text nor sysfs
-implementation. |
+| 2.1 Inventory | `fs/f2fs/checkpoint.c` only, **4 insertions and 5
+deletions**, across `f2fs_sync_dirty_inodes()` and
+`f2fs_sync_inode_meta()`. |
+| 2.2 Four hunks | **①** The data/directory walk moves `dirty_list` to
+the tail before `igrab()`. **②** Its failed-grab branch drops the
+unconditional DATA flush and retains its existing `cond_resched()`.
+**③** The metadata walk moves `gdirty_list` to the tail before
+`igrab()`. **④** Its failed-grab branch gains `cond_resched()`. Only one
+existing flush is deleted by the committed diff. |
+| 2.3 Mechanism | Both walks previously selected the same head until
+another operation moved or removed it. The data walk retries directly.
+The metadata walk has a finite `total--` budget, but can spend that
+entire budget on one inode. `block_operations()` starts another pass
+while dirty metadata remains. [Local checkpoint code](/home/sasha/linux-
+cve/fs/f2fs/checkpoint.c:1431) |
+| 2.4 Quality | Each move holds the lock used for insertion and removal.
+Moving an entry preserves its membership and dirty count. Rescheduling
+occurs after unlocking. The I/O change is supported locally: when
+`f2fs_write_cache_pages()` has submitted pages, it calls
+`f2fs_submit_merged_write_cond()` for the mapping’s inode. It also
+submits any cached in-place-update bio. [List helper](/home/sasha/linux-
+cve/include/linux/list.h:353) · [F2FS writeback](/home/sasha/linux-
+cve/fs/f2fs/data.c:3513) |
 
 ### Phase 3 — Git history
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 3.1 Blame | All 16 original lines trace to `f5ec7f54fdba7`, “drivers:
-misc: Add Support for TMR Manager.” Ancestry checks place its first
-mainline release in v6.3 and confirm it is an ancestor of this checkout.
-|
-| 3.2 Fixes target | No `Fixes:` trailer. Blame independently identified
-the originating commit. |
-| 3.3 File history | The local file history contains only the
-introducing commit. Its upstream history through the candidate contains
-the introduction and this correction. |
-| 3.4 Author | `MAINTAINERS` lists Randy Dunlap as a documentation
-reviewer. His nearby ABI commits include equivalent literal-block
-corrections for PCI (`c6a6c48034b99`) and IFS (`d03ceacf648c1`). |
-| 3.5 Prerequisites | The patch references no prerequisite, changes no
-function, and uses markup already present in local ABI documentation. It
-applies standalone. |
+| 3.1 Blame and origin | `127e670abfa7` introduced the directory head-
+and-retry loop in v3.8. `c227f912732f` generalized the walk in v4.5.
+`0f18b462b2e5` introduced the bounded metadata walk in v4.8. All three
+are ancestors of local `HEAD`. Blame also points to `939afa943c52` for
+the later `list_first_entry()` spelling. The original code already
+selected `head->next`. |
+| 3.2 `Fixes:` | No such trailer. The introductions above were verified
+from their source and diffs. |
+| 3.3 Related history | `50c63009f6ab` addressed repeated metadata
+**read I/O errors** in the same call path. `2a63531a612f` changed
+congestion waiting after a **successful** inode grab. Both leave the
+failed-grab list ordering in place. |
+| 3.4 Author | Daeho Jeong is a recurring F2FS contributor. Local
+history includes `d4f7d5aeb091` on inode truncation and `6d9c89d6dd18`
+on xattr recovery. The listed maintainers are Chao Yu and Jaegeuk Kim.
+[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:9942) |
+| 3.5 Prerequisites | No missing prerequisite found. Both list members,
+their locks, the list helper, and conditional writeback exist locally.
+The candidate is a standalone patch. |
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing-list research
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 4.1 Submission and revisions | `b4 dig` recovered the submission by
-author and subject after its patch-ID lookup returned a server error.
-The Message-ID matches the commit. `b4 dig -a` found one revision, v1.
-The three-message thread contains Simek’s review and Corbet’s
-acceptance, with no objection, change request, or stable nomination.
-[Original submission](https://lore.kernel.org/all/20260921044912.97843-
-1-rdunlap@infradead.org/) |
-| 4.2 Recipients and review | Original recipients included TMR Manager
-maintainer Appana Durga Kedareswara rao, MicroBlaze maintainer Michal
-Simek, documentation maintainer Jonathan Corbet, Shuah Khan, Greg Kroah-
-Hartman, and the kernel, ARM, and documentation lists. Simek supplied
-the review. [Review reply](https://lore.kernel.org/all/cf2ecbdb-0816-
-441b-bccd-152ffe800aee@amd.com/) |
-| 4.3 Bug report | The commit has no `Reported-by:` or `Link:` trailer.
-The thread documents the author’s observation. An affected-reader count
-is unverified. |
-| 4.4 Series | The submission was a standalone `[PATCH]`. The mailing-
-list search found separate PCI and IFS submissions for similar markup.
-Neither is needed here. |
-| 4.5 Stable discussion | Targeted stable-list searches found no
-relevant discussion, nomination, or objection. This search result
-carries no weight in the verdict. |
+| 4.1 Submission and revisions | `b4 dig` matched v2 by exact patch ID.
+A broader author/function search found v1 under its earlier title. Chao
+Yu asked whether the directory/data loop needed the same rotation and
+whether `.writepages` already submitted the bio. Daeho Jeong addressed
+both points in v2. Chao then gave `Reviewed-by`. The retrieved threads
+contain no NAK or stable nomination. [v1 discussion](https://lore.kernel
+.org/r/20260904145923.1936598-1-daeho43@gmail.com/) · [v2 review](https:
+//lore.kernel.org/r/f5da23a3-7cd2-41dc-b28e-41118cf113e5@kernel.org/) |
+| 4.2 Recipients | `b4 dig -w` listed the author’s Gmail and Google
+addresses, `linux-kernel@vger.kernel.org`, `linux-f2fs-
+devel@lists.sourceforge.net`, and `kernel-team@android.com`. Maintainer
+participation is independently visible in Chao’s reply and Jaegeuk’s
+sign-off. [v2 submission](https://lore.kernel.org/r/20260909190636.31515
+80-1-daeho43@gmail.com/) |
+| 4.3 Bug report | No `Reported-by` or `Link` trailer. Neither retrieved
+thread supplied a separate incident report, runtime test result, or
+affected-user count. |
+| 4.4 Series | v1 was a single metadata-walk patch. v2 was a single
+replacement covering both walks. The patch ID and maintainer-tree
+notification identify v2 as the committed revision. No later revision
+surfaced in the searches. |
+| 4.5 Stable discussion | Searches by title and by both function names
+found no stable-specific discussion. The scoped archive queries returned
+HTTP 404, so archive coverage is unverified. |
 
 ### Phase 5 — Code semantics
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 5.1 Functions | No function was added or modified. The two documented
-attributes are `errcnt` and `dis_block_break`. |
-| 5.2 Callers | A runtime caller analysis is inapplicable. The consumer
-of the changed text is the `kernel-abi` directive in the [ABI testing
-guide](/home/sasha/linux-cve/Documentation/admin-guide/abi-
-testing.rst:21). |
-| 5.3 Callees | The directive uses `AbiParser` and passes its generated
-reStructuredText to Sphinx for parsing. In the driver, `errcnt_show()`
-emits a newline-terminated count, and `dis_block_break_store()` handles
-the write-only attribute. [Renderer](/home/sasha/linux-
-cve/Documentation/sphinx/kernel_abi.py) · [Driver](/home/sasha/linux-
-cve/drivers/misc/xilinx_tmr_manager.c:83) |
-| 5.4 Reachability | Building and viewing the ABI guide exercises the
-defect. The targeted build reproduced it without TMR hardware, device
-access, or elevated privileges. |
-| 5.5 Similar pattern | The local `/sys/dev` ABI entry already uses
-`Example::` and indentation to distinguish a `readlink` command from its
-output. [Sibling example](/home/sasha/linux-
-cve/Documentation/ABI/testing/sysfs-dev:12) |
+| 5.1 Functions | The two modified functions are
+`f2fs_sync_dirty_inodes()` and `f2fs_sync_inode_meta()`. |
+| 5.2 Callers | `block_operations()` calls the former for `DIR_INODE`
+and the latter for `DIRTY_META`. `f2fs_balance_fs_bg()` also calls the
+former for `FILE_INODE` when `DATA_FLUSH` and `from_bg` are set. These
+are sleepable filesystem paths. [Checkpoint callers](/home/sasha/linux-
+cve/fs/f2fs/checkpoint.c:1543) · [Background caller](/home/sasha/linux-
+cve/fs/f2fs/segment.c:540) |
+| 5.3 Callees | Local `igrab()` can return `NULL` for `I_FREEING` or
+`I_WILL_FREE`. After a successful grab, the data walk calls
+`filemap_fdatawrite()`. The metadata walk calls `sync_inode_metadata()`
+and, if `FI_DIRTY_INODE` persists, `f2fs_update_inode_page()`. Both
+release the reference with `iput()`. [VFS `igrab()`](/home/sasha/linux-
+cve/fs/inode.c:1595) · [F2FS walks](/home/sasha/linux-
+cve/fs/f2fs/checkpoint.c:1398) |
+| 5.4 Reachability | `syncfs(fd)` reaches `sync_filesystem()`, the F2FS
+`.sync_fs` callback, and `f2fs_issue_checkpoint()`. A dirty, checkpoint-
+enabled filesystem can reach `f2fs_write_checkpoint()` and both walks. A
+merged checkpoint request can wait for worker completion.
+[Syscall](/home/sasha/linux-cve/fs/sync.c:148) · [F2FS
+callback](/home/sasha/linux-cve/fs/f2fs/super.c:2123) · [Checkpoint
+request](/home/sasha/linux-cve/fs/f2fs/checkpoint.c:2185) |
+| 5.5 Sibling pattern | F2FS already selects an inode, rotates its list
+entry under the list lock, then calls `igrab()` in both its donation-
+list reader and shrinker. [Donation-list reader](/home/sasha/linux-
+cve/fs/f2fs/sysfs.c:1943) · [Shrinker](/home/sasha/linux-
+cve/fs/f2fs/shrinker.c:178) |
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 6.1 Defect present | `git describe HEAD` returned `v7.3.6`, confirmed
-by the Makefile. Both original examples are present at lines 6–8 and
-15–16. [Local ABI entry](/home/sasha/linux-
-cve/Documentation/ABI/testing/sysfs-driver-xilinx-tmr-manager:6) |
-| 6.2 Backport difficulty | The working file, `HEAD` blob, and upstream
-parent blob all match `57b9b68a73ee9`. `git apply --check --verbose`
-passed without adjustment. |
-| 6.3 Equivalent fix | File history and a path-limited subject search
-found no intervening correction. Rendering the local file confirmed that
-the defect persists. |
+| 6.1 Local tree | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. The Makefile agrees. Both affected selections remain in
+the checkout. [Data/directory selection](/home/sasha/linux-
+cve/fs/f2fs/checkpoint.c:1398) · [Metadata selection](/home/sasha/linux-
+cve/fs/f2fs/checkpoint.c:1447) |
+| 6.2 Application | `git apply --check --verbose` accepted all four
+hunks with a six-line offset. The unmodified upstream diff also applied
+to a scratch copy of the local source. No backport edits were needed. |
+| 6.3 Equivalent fix | Inspection of both local function bodies and
+path-limited history found no equivalent rotation. The earlier I/O-error
+and scheduling fixes address different conditions. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 7.1 Scope | **PERIPHERAL.** This is the ABI reference for the
-MicroBlaze TMR Manager. Its driver uses `CONFIG_TMR_MANAGER`, which
-depends on `MICROBLAZE && MB_MANAGER`. Reading the documentation has no
-such dependency. [Kconfig](/home/sasha/linux-
-cve/drivers/misc/Kconfig:478) |
-| 7.2 Activity | The local `Documentation/ABI/testing` history shows
-ongoing maintenance, including corrections to the MP2629 and TrackPoint
-ABI descriptions. The specific TMR document has had no local edit since
-introduction. |
+| 7.1 Criticality | **IMPORTANT**, filesystem-specific. The affected
+code drains dirty F2FS inodes during checkpoint processing. |
+| 7.2 Activity | The latest 20 local `fs/f2fs/` commits include fixes
+for quota freeze, inode-record ordering, and checkpoint metadata. The
+affected traversal itself predates those changes. |
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 8.1 Affected population | Readers consulting the rendered TMR Manager
-ABI examples, particularly the fault-count read example. |
-| 8.2 Trigger | Ordinary rendering of the existing page consistently
-folds the output into the command paragraph. There is no timing or
-privilege condition. |
-| 8.3 Severity | **LOW.** The displayed command is ambiguous. The
-observed failure is confined to documentation. |
-| 8.4 Trade-off | The benefit is modest and verified. The regression
-risk is very low because the change is confined to two examples and
-punctuation, applies against an identical source file, and passes the
-targeted render test. |
+| 8.1 Population | Writable F2FS mounts running with `CONFIG_F2FS_FS`.
+Directory and metadata checkpointing are affected independently of the
+optional `data_flush` file path. The checkout’s saved `.config` disables
+F2FS, but the stable source supports it. |
+| 8.2 Conditions | Checkpoint processing overlaps eviction while an
+unavailable inode is still linked ahead of ready work. VFS sets
+`I_FREEING` before calling filesystem eviction, and F2FS removes dirty-
+list entries during cleanup. An unprivileged process with a valid
+filesystem descriptor can request `syncfs()`. The frequency of the
+overlap and an ability to force it from userspace are unverified. [VFS
+eviction](/home/sasha/linux-cve/fs/inode.c:2009) · [F2FS eviction
+cleanup](/home/sasha/linux-cve/fs/f2fs/inode.c:927) |
+| 8.3 Severity | **HIGH for filesystem availability.** Later dirty
+inodes can be starved and a caller waiting for the checkpoint can stall.
+The evidence establishes a progress failure. Its duration on a mounted
+filesystem is unmeasured. |
+| 8.4 Benefit and risk | **High benefit, low regression risk.** Ready
+inodes get a turn even while eviction is pending. The main risk is the
+change in DATA bio submission timing. Local writeback code and the
+maintainer’s review support removing the forced flush. If every
+remaining inode is unavailable, completion still depends on eviction. |
 
 ### Phase 9 — Synthesis
 
-**9.1 Record:** The evidence for backporting is the reproduced
-ambiguity, verified corrected output, clean applicability, and
-independent review. The case against is limited impact and low severity.
-The number of affected readers is unknown and is not needed to establish
-the defect.
+| Step | Record: finding |
+|---|---|
+| 9.1 Evidence | **For:** both faulty walks are present, userspace can
+wait on the checkpoint, a maintainer reviewed the exact change, the
+patch applies cleanly, and the patched loops passed a focused test.
+**Against:** the patch changes I/O submission timing as well as
+traversal. **Unverified:** mounted-filesystem behavior, production
+frequency, and affected-user count. |
+| 9.2 Stable rules | See the six checks below. |
+| 9.3 Exceptions | None applies. This qualifies as a filesystem progress
+fix under the ordinary stable rules. |
+| 9.4 Decision | Backport the upstream change unchanged to this
+checkout. |
 
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Both targeted Sphinx builds
-passed. Inspection of the rendered pages confirmed the intended change.
+| Stable criterion | Result and evidence |
+|---|---|
+| 1. Obviously correct and tested | **PASS** — lock-protected rotation
+is directly verifiable. A focused test executed both patched function
+bodies with simulated inode availability and I/O. The patched object
+also compiled. |
+| 2. Real user-affecting bug | **PASS** — the existing walks can skip
+ready work repeatedly while a synchronous checkpoint caller waits. |
+| 3. Important issue | **PASS** — a checkpoint can stall on a writable
+filesystem. |
+| 4. Small and contained | **PASS** — one file, two functions, `+4/−5`.
 |
-| Fixes a real issue affecting users | PASS | The local guide displays
-the returned count as apparent command input. |
-| Fixes an important crash, security, corruption, or comparable issue |
-FAIL | The verified impact is low-severity documentation ambiguity. |
-| Small and contained | PASS | One documentation file, 8 insertions and
-6 deletions. |
-| No new feature or API | PASS | The two documented attributes and their
-implementations are unaffected. |
-| Applies to this tree | PASS | Identical preimage and successful `git
-apply --check`. |
-
-**9.3 Record:** The requested documentation-fix exception applies. The
-local stable rules exclude trivial edits *without user benefit*.
-Separating a command from its returned value supplies a concrete reader
-benefit. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15)
-
-**9.4 Record:** Backport `cfb2e42aed6e` to the checked-out v7.3.6 tree
-as written.
+| 5. No new features or APIs | **PASS** — the diff changes internal
+queue handling and writeback behavior only. |
+| 6. Applies to this tree | **PASS** — all four hunks applied without
+edits. |
 
 ### Verification
 
-- **Phase 1.** Located the candidate with a file-limited subject search
-  and read the full Git commit message. Its subject, body, four
-  trailers, author, and committer match the supplied candidate.
-- **Phase 2.** `git show --numstat --patch` established the file count,
-  line count, and exact edits. `git diff --check` passed.
-- **Phase 3.** Ran line-limited blame, inspected the introducing commit,
-  and checked ancestry against `HEAD` and release tags. It is absent
-  from v6.2 and present in v6.3-rc1 and v6.3. File-limited local and
-  upstream logs, author-limited ABI logs, and `MAINTAINERS` established
-  the document history, related work, and contributor roles.
-- **Phase 4.** Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m` and read all
-  three messages in the downloaded thread. Direct web access failed, but
-  the mbox verified the submission, recipients, review, and maintainer
-  reply. Unsaved `lei` queries found the related standalone submissions
-  and no relevant stable-list discussion. [Maintainer
-  reply](https://lore.kernel.org/all/87y0co2f53.fsf@trenco.lwn.net/)
-- **Phase 5.** Semcode was unavailable. Inspected the driver attribute
-  handlers, guide directive, Sphinx extension, ABI parser, and sibling
-  `sysfs-dev` example directly. A broader Kconfig search resolved the
-  symbol as `TMR_MANAGER`.
-- **Phase 6.** Checked the checkout root, `git describe HEAD`, Makefile
-  version, file contents, blob identities, path-limited history, and
-  working-file diff. The forward application check passed.
-- **Phase 7.** Read the MicroBlaze, TMR Manager, and documentation
-  `MAINTAINERS` entries, driver Kconfig and Makefile, and the latest 20
-  local ABI-testing history entries.
-- **Phase 8.** Built the local and patched entries in isolation with
-  Sphinx 9.2.0, the checkout’s `kernel-abi` extension, and warnings
-  treated as errors. Inspected the HTML and rendered both pages with
-  Lynx. Before the patch, Lynx displayed `…/errcnt 1` on one line.
-  Afterward, it displayed the command and `1` on separate lines and the
-  `echo` command separately from its prose.
-- **Phase 9.** Compared the verified scope, rendering result, and
-  applicability with the local stable rules and the requested
-  documentation exception. The test covered the affected ABI pages. A
-  full documentation-tree build and an affected-reader count remain
-  unverified.
+- **Phase 1:** Located the exact candidate by subject and path in
+  `origin/master`. Read its full message, author, and trailers with `git
+  show`.
+- **Phase 2:** Checked the four diff hunks, `--numstat`, and `--check`.
+  Read local list insertion/removal, `list_move_tail()`, the
+  `.writepages` dispatch, conditional merged-bio submission, and cached
+  in-place-write submission.
+- **Phase 3:** Ran narrow `git blame`, inspected the original directory
+  and metadata implementations, resolved their release ancestry, and
+  checked all three introducing commits against `HEAD` with `git merge-
+  base --is-ancestor`. Read the related fixes, path-limited file
+  history, author history, and F2FS maintainer entry.
+- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Direct web access
+  to lore failed, and the first revision lookup encountered HTTP 503. A
+  broader archive search recovered v1 under its original title.
+  Downloaded and read both three-message threads. The stable archive
+  searches yielded no verifiable discussion.
+- **Phase 5:** Used local symbol searches and source reads to trace
+  callers, callees, `syncfs()`, direct and worker checkpointing,
+  eviction, and the two sibling rotation patterns.
+- **Phase 6:** Verified the tag, SHA, Makefile version, local source,
+  patch applicability, and absence of changes to the checkout’s
+  `checkpoint.c`. The scratch object build initially failed on missing
+  compiler settings. With the checkout’s generated configuration and x86
+  compiler flags supplied explicitly, it produced an x86-64
+  `checkpoint.o`.
+- **Phase 7:** Read F2FS Kconfig/Kbuild and the most recent 20 subsystem
+  commits.
+- **Phase 8:** Ran the patched directory, file, and metadata walks in an
+  isolated harness. With the first grab deferred, each walk visited both
+  ready inodes before retrying the first. The metadata walk carried the
+  deferred inode into its next pass. Empty-list and checkpoint-error
+  checks also passed.
+- **Phase 9:** Compared the results with the local stable rules. The
+  harness used mocked VFS and I/O operations. No mounted-F2FS
+  concurrency test, production incident count, or independent runtime
+  test report was verified. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
 **YES**
 
- .../ABI/testing/sysfs-driver-xilinx-tmr-manager    | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ fs/f2fs/checkpoint.c | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/Documentation/ABI/testing/sysfs-driver-xilinx-tmr-manager b/Documentation/ABI/testing/sysfs-driver-xilinx-tmr-manager
-index 57b9b68a73ee9..8d07c982d125f 100644
---- a/Documentation/ABI/testing/sysfs-driver-xilinx-tmr-manager
-+++ b/Documentation/ABI/testing/sysfs-driver-xilinx-tmr-manager
-@@ -3,14 +3,16 @@ Date:          Nov 2022
- Contact:       appana.durga.kedareswara.rao@amd.com
- Description:   This control file provides the fault detection count.
-                This file cannot be written.
--               Example:
--               # cat /sys/devices/platform/amba_pl/44a10000.tmr_manager/errcnt
--               1
-+               Example::
-+
-+                 # cat /sys/devices/platform/amba_pl/44a10000.tmr_manager/errcnt
-+                 1
- 
- What:          /sys/devices/platform/amba_pl/<dev>/dis_block_break
- Date:          Nov 2022
- Contact:       appana.durga.kedareswara.rao@amd.com
--Description:   Write any value to it, This control file enables the break signal.
-+Description:   Write any value to it. This control file enables the break signal.
-                This file is write only.
--               Example:
--               # echo <any value> > /sys/devices/platform/amba_pl/44a10000.tmr_manager/dis_block_break
-+               Example::
-+
-+                 # echo <any value> > /sys/devices/platform/amba_pl/44a10000.tmr_manager/dis_block_break
+diff --git a/fs/f2fs/checkpoint.c b/fs/f2fs/checkpoint.c
+index 0692b198d0b08..8e4dd6fc0fce6 100644
+--- a/fs/f2fs/checkpoint.c
++++ b/fs/f2fs/checkpoint.c
+@@ -1396,6 +1396,7 @@ int f2fs_sync_dirty_inodes(struct f2fs_sb_info *sbi, enum inode_type type,
+ 		return 0;
+ 	}
+ 	fi = list_first_entry(head, struct f2fs_inode_info, dirty_list);
++	list_move_tail(&fi->dirty_list, head);
+ 	inode = igrab(&fi->vfs_inode);
+ 	spin_unlock(&sbi->inode_lock[type]);
+ 	if (inode) {
+@@ -1418,11 +1419,6 @@ int f2fs_sync_dirty_inodes(struct f2fs_sb_info *sbi, enum inode_type type,
+ 		else
+ 			ino = cur_ino;
+ 	} else {
+-		/*
+-		 * We should submit bio, since it exists several
+-		 * writebacking dentry pages in the freeing inode.
+-		 */
+-		f2fs_submit_merged_write(sbi, DATA);
+ 		cond_resched();
+ 	}
+ 	goto retry;
+@@ -1446,6 +1442,7 @@ static int f2fs_sync_inode_meta(struct f2fs_sb_info *sbi)
+ 		}
+ 		fi = list_first_entry(head, struct f2fs_inode_info,
+ 							gdirty_list);
++		list_move_tail(&fi->gdirty_list, head);
+ 		inode = igrab(&fi->vfs_inode);
+ 		spin_unlock(&sbi->inode_lock[DIRTY_META]);
+ 		if (inode) {
+@@ -1455,6 +1452,8 @@ static int f2fs_sync_inode_meta(struct f2fs_sb_info *sbi)
+ 			if (is_inode_flag_set(inode, FI_DIRTY_INODE))
+ 				f2fs_update_inode_page(inode);
+ 			iput(inode);
++		} else {
++			cond_resched();
+ 		}
+ 	}
+ 	return 0;
 -- 
 2.53.0
 
