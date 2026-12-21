@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869262;
-	b=O/9g09bH2dmi122TjUBg0C14yLlsSMYVM1eJlsvbz01Q5mzhy3tPb0N/JXlaV/Ikfdgv
-	 NABWBCU66soL0sUYl42j9nXtmuixSF1kkbHBe3G8Ua/jL0RsKUE7s28dVRt2GLH9ENytW
-	 TwPj+oSyDO5gEDUme5AuX4frrrZFL453wfmVkkxEF4VozzzaD65/rfEc/8symIdAzXTJj
-	 J3BdGFaDlS4sUbwEL5uBxCfNBX+vwbHx6OI6J2icp2PeAgk1/BrvJPtoV17N/3RLLr0o0
-	 nr3lR4OowZg51A7yM6K8zjOXQ8sHuoY7z5vpLQsCWHi6GEGnZEbFI5X35GsFdu7L/Fw==
+	t=1797869264;
+	b=IfMvuO+SPA7Mc9UEXVouv53UX7RcGVLyZLeD4hNf/rgu9nKmjfpfyTChWP4lN56kjGCz
+	 krpfcI+jjzx0TD8R4A74Nq48FzsWbPn3V1HqfPuG8gu1JcGfYiEggeOz3LakmXM6zdUCw
+	 TtBYsYUSAn9P8wTAp9VAYraoeQP5S57YgONN/IS+FpTIg/Z9gfrDYEKCM9WsSpNHGFKwn
+	 7tRUlvNgcAwUTvCXEnY1/CMnPGdZq3RjGyAMcNZ8YRJ3796LcU2LYnzc2NS5uaNJPZu9w
+	 JmVKL7c60/nVKnojZ2CgpTrKwGQ90nErWveu6fTVjnkmqKnPSj7mk//GAi817yJZ4aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869262;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869264;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qsRspwo7LLDOcIpJlvAbeT5J1OjnBMTIY3g00iq2Tlg=;
-	b=2au/dWHTMTc3+g+u8CvD1rR4CyOMczd1lUguPvKPQp/7X2JX68ksUmJykD1eHMUrRXrp
-	 GRywH+8TdXwPTflnPuO8EtysjZLyTqnW4OtxYBXXdCZNoijZsAffRNi6RdfBInEiax75J
-	 moaPNzTMlNXeaKZUDz7Cj8zwi+rrNWF9r7OpS85jwnX98BvxN8zichrpx9k4nu/BHARsv
-	 OoZCRB+qv5P55zuD2VPqdo2k3jXeO8qS7g7V3fX1JFanvXQgwtKGLHXtWqEhMyayMUuK5
-	 0XN4YVrgnU+K1z4GC5RnygOunuosgJBolrt3M1s8YkmE0BMgCAIT3OAZEm0ttvOo+xw==
+	bh=f2w6TTvK/k6ZDcAQQqS1aP1WjhqRkwu2phuhsmr0VYs=;
+	b=uMxUX7TcfIQGrz5Dz7/X1taRTkTzz865dowHHGwAccLtmH6CKnShePePbQ8c+FIgqbQJ
+	 TCATj3YHwsScCFIZLmNM9uSS0d2txy9X+7QXE5H5rdOWxLPAeBeZwNG/nhYHm/i72hqA1
+	 OHg1cUJOhY0PmXYx0oBQ+1orfmeSN5b7ny3Pgwgx6uIU4yDakRBJnxeLBpCCB6REXZQKX
+	 fOa5wAKYmtURYK1AWaClbG9eLkG2uddkzrCTPmDEXb9gG5xdWeVgmU75vXFiszMdINxRw
+	 gZo/IvjBJ5FK8GEPhYouSeiEf8J3nzCHLa0zJ3oNM10/yVR1XTHX3jVECnG70iThmpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yaUZqU+6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v6Jejcmp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45F8F606A31A;
-	Mon, 21 Dec 2026 16:07:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9EFE606A31A;
+	Mon, 21 Dec 2026 16:07:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yaUZqU+6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A86BC1F000D9;
-	Mon, 21 Dec 2026 16:07:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v6Jejcmp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2895A1F000D9;
+	Mon, 21 Dec 2026 16:07:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869262;
-	bh=qsRspwo7LLDOcIpJlvAbeT5J1OjnBMTIY3g00iq2Tlg=;
+	s=korg; t=1797869264;
+	bh=f2w6TTvK/k6ZDcAQQqS1aP1WjhqRkwu2phuhsmr0VYs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yaUZqU+6eX6cI3RYXt4na57ol4kX/O4V/5R5bOhE7v02EpaLHi3FOnsRcUasnRFDd
-	 ///nU/WOhCEEUlk7HzJiXnmnhhemzvoqeNLJ3G0gA8UcRk3cGHpuV5phRtgaEueSpy
-	 6RW3HQ19xVK9L5RqnMU4wSplMJ+CKxc35cvL7y80=
+	b=v6JejcmpDsWYvLHY4LZ9cMchlmHns0GiQw2kDVHMMjRIraABeNgWvMl+ulHiC/qxV
+	 GzmRvkgI1CfYrLWfnKbYvimTEJ8a4SjKBJzB2zJd8X8bmXy3xOA9AyhcDuu67Y2G6t
+	 2RzAaVCs6IZvr6UsqkKvwuYLs+vM5qbzA24/0rek=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dickson Wu <dickson.wu@certik.com>,
+	Anh Nguyen Hoang <anhnh.4work@gmail.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 327/359] net/sched: protect indev name lookup with RCU
-Date: Mon, 21 Dec 2026 16:53:47 +0100
-Message-ID: <20261221155113.626634664@linuxfoundation.org>
+Subject: [PATCH 7.3 328/359] vlan: Inherit rx_uses_md_dst in the MACsec offload ops
+Date: Mon, 21 Dec 2026 16:53:48 +0100
+Message-ID: <20261221155113.649902358@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,111 +68,99 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dickson Wu <dickson.wu@certik.com>
+From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
 
-[ Upstream commit 8781069abd894082f13ec5e17aafd776347b52f2 ]
+[ Upstream commit 11c49aab69561fecbf7640c5e0bd6c5d74f5fa84 ]
 
-Flower filter changes can run without RTNL. tcf_change_indev() calls
-__dev_get_by_name(), which walks the netdevice name hash without RCU.
-Concurrent alternate-name removal can free a hash node while the lookup
-still follows it. An unprivileged user can trigger this from a user and
-network namespace and crash the kernel with a general protection fault.
+For an offloaded MACsec device on top of a VLAN, handle_not_macsec()
+reads rx_uses_md_dst from the VLAN's macsec_ops, which forward to the
+real device but leave the flag unset. Frames the hardware did not
+decrypt are then not skipped and reach the MACsec device through the
+destination address, multicast and promiscuous fallback, although the
+real device marks decrypted frames with a MACsec metadata dst.
 
-Flower chain template notifications can also run without RTNL. Their
-dump path calls fl_dump_key(), which uses __dev_get_by_index() and then
-copies the device name without RCU protection. Concurrent device
-unregistration can free a device while that path walks the index hash
-or copies its name. A concurrent rename can also change dev->name in
-place while the dump copies it, even when RCU keeps the device alive.
+Add a second set of VLAN ops with the flag set and use it when the real
+device's ops have it set. The flag cannot be set for all VLANs:
+octeontx2 also offloads MACsec on VLANs and does not use a metadata
+dst, so its frames must keep using the fallback.
 
-Look up the input device under RCU and copy its ifindex before leaving
-the read-side critical section. The fw and u32 callers can also use
-the RCU-protected lookup while they hold RTNL. In fl_dump_key(), look
-up the device by index under RCU, snapshot its name with
-netdev_copy_name() under the rename seqlock, and put that copy into the
-netlink message before leaving the read-side critical section. Export
-netdev_copy_name() so cls_flower also links when built as a module.
+The issue was confirmed by reading the code. It was not triggered, as
+that needs an mlx5 NIC with MACsec offload and a MACsec device on a
+VLAN. The fix was compile-tested only, not runtime tested and not
+tested on hardware.
 
-A reproducer is available on request.
+Found by a static analysis tool.
 
-Fixes: 92149190067d ("net: sched: flower: set unlocked flag for flower proto ops")
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
-Link: https://patch.msgid.link/20261210-sched-flower-indev-v2c-v2-1-8ca0f8d95d1d@certik.com
+Fixes: 475747a19316 ("macsec: Enable devices to advertise whether they update sk_buff md_dst during offloads")
+Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Link: https://patch.msgid.link/20261210-kbug-l1985-v1-1-b68ee72a9b00@gmail.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/pkt_cls.h  | 10 +++++++---
- net/core/dev.c         |  1 +
- net/sched/cls_flower.c | 12 ++++++++++--
- 3 files changed, 18 insertions(+), 5 deletions(-)
+ net/8021q/vlan_dev.c | 36 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
 
-diff --git a/include/net/pkt_cls.h b/include/net/pkt_cls.h
-index 5f5cb36439fe2..28535a7e6fd83 100644
---- a/include/net/pkt_cls.h
-+++ b/include/net/pkt_cls.h
-@@ -570,19 +570,23 @@ tcf_change_indev(struct net *net, struct nlattr *indev_tlv,
+diff --git a/net/8021q/vlan_dev.c b/net/8021q/vlan_dev.c
+index 979c2d4d19c28..b49fc1e674302 100644
+--- a/net/8021q/vlan_dev.c
++++ b/net/8021q/vlan_dev.c
+@@ -545,6 +545,9 @@ static const struct device_type vlan_type = {
+ };
+ 
+ static const struct net_device_ops vlan_netdev_ops;
++#if IS_ENABLED(CONFIG_MACSEC)
++static const struct macsec_ops macsec_offload_md_dst_ops;
++#endif
+ 
+ static int vlan_dev_init(struct net_device *dev)
  {
- 	char indev[IFNAMSIZ];
- 	struct net_device *dev;
-+	int ifindex;
+@@ -572,6 +575,11 @@ static int vlan_dev_init(struct net_device *dev)
+ 	if (real_dev->vlan_features & NETIF_F_HW_MACSEC)
+ 		dev->hw_features |= NETIF_F_HW_MACSEC;
  
- 	if (nla_strscpy(indev, indev_tlv, IFNAMSIZ) < 0) {
- 		NL_SET_ERR_MSG_ATTR(extack, indev_tlv,
- 				    "Interface name too long");
- 		return -EINVAL;
- 	}
--	dev = __dev_get_by_name(net, indev);
--	if (!dev) {
-+	rcu_read_lock();
-+	dev = dev_get_by_name_rcu(net, indev);
-+	ifindex = dev ? dev->ifindex : -ENODEV;
-+	rcu_read_unlock();
-+	if (ifindex < 0) {
- 		NL_SET_ERR_MSG_ATTR(extack, indev_tlv,
- 				    "Network device not found");
- 		return -ENODEV;
- 	}
--	return dev->ifindex;
-+	return ifindex;
- }
++#if IS_ENABLED(CONFIG_MACSEC)
++	if (real_dev->macsec_ops && real_dev->macsec_ops->rx_uses_md_dst)
++		dev->macsec_ops = &macsec_offload_md_dst_ops;
++#endif
++
+ 	dev->features |= dev->hw_features;
+ 	dev->lltx = true;
+ 	dev->fcoe_mtu = true;
+@@ -1035,6 +1043,34 @@ static const struct macsec_ops macsec_offload_ops = {
+ 	.mdo_get_rx_sa_stats = vlan_macsec_get_rx_sa_stats,
+ };
  
- static inline bool
-diff --git a/net/core/dev.c b/net/core/dev.c
-index e47aa25354bba..7760c6e8d0ace 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -1208,6 +1208,7 @@ void netdev_copy_name(struct net_device *dev, char *name)
- 		strscpy(name, dev->name, IFNAMSIZ);
- 	} while (read_seqretry(&netdev_rename_lock, seq));
- }
-+EXPORT_SYMBOL_GPL(netdev_copy_name);
++static const struct macsec_ops macsec_offload_md_dst_ops = {
++	/* Device wide */
++	.mdo_dev_open = vlan_macsec_dev_open,
++	.mdo_dev_stop = vlan_macsec_dev_stop,
++	/* SecY */
++	.mdo_add_secy = vlan_macsec_add_secy,
++	.mdo_upd_secy = vlan_macsec_upd_secy,
++	.mdo_del_secy = vlan_macsec_del_secy,
++	/* Security channels */
++	.mdo_add_rxsc = vlan_macsec_add_rxsc,
++	.mdo_upd_rxsc = vlan_macsec_upd_rxsc,
++	.mdo_del_rxsc = vlan_macsec_del_rxsc,
++	/* Security associations */
++	.mdo_add_rxsa = vlan_macsec_add_rxsa,
++	.mdo_upd_rxsa = vlan_macsec_upd_rxsa,
++	.mdo_del_rxsa = vlan_macsec_del_rxsa,
++	.mdo_add_txsa = vlan_macsec_add_txsa,
++	.mdo_upd_txsa = vlan_macsec_upd_txsa,
++	.mdo_del_txsa = vlan_macsec_del_txsa,
++	/* Statistics */
++	.mdo_get_dev_stats = vlan_macsec_get_dev_stats,
++	.mdo_get_tx_sc_stats = vlan_macsec_get_tx_sc_stats,
++	.mdo_get_tx_sa_stats = vlan_macsec_get_tx_sa_stats,
++	.mdo_get_rx_sc_stats = vlan_macsec_get_rx_sc_stats,
++	.mdo_get_rx_sa_stats = vlan_macsec_get_rx_sa_stats,
++	.rx_uses_md_dst = true,
++};
++
+ #endif
  
- /**
-  *	netdev_get_name - get a netdevice name, knowing its ifindex.
-diff --git a/net/sched/cls_flower.c b/net/sched/cls_flower.c
-index 92a7f2d6efc02..f8173538e5def 100644
---- a/net/sched/cls_flower.c
-+++ b/net/sched/cls_flower.c
-@@ -3448,9 +3448,17 @@ static int fl_dump_key(struct sk_buff *skb, struct net *net,
- {
- 	if (mask->meta.ingress_ifindex) {
- 		struct net_device *dev;
-+		char name[IFNAMSIZ];
-+		int err = 0;
- 
--		dev = __dev_get_by_index(net, key->meta.ingress_ifindex);
--		if (dev && nla_put_string(skb, TCA_FLOWER_INDEV, dev->name))
-+		rcu_read_lock();
-+		dev = dev_get_by_index_rcu(net, key->meta.ingress_ifindex);
-+		if (dev) {
-+			netdev_copy_name(dev, name);
-+			err = nla_put_string(skb, TCA_FLOWER_INDEV, name);
-+		}
-+		rcu_read_unlock();
-+		if (err)
- 			goto nla_put_failure;
- 	}
- 
+ static const struct ethtool_ops vlan_ethtool_ops = {
 -- 
 2.53.0
 
