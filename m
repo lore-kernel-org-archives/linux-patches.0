@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868908;
-	b=H0t/w7doCUSr0Ob8DQ2Ear33bhE3mhsq3rQZ9cCKn3Wg8dqYT0TK8XLLOBjkITuk9wrM
-	 OUFCh0w+fXtWi0bev1KX00eTr5O1sIgENsfJNUQNcQofhdl11VvTSG4Zr6DQC1TGNveOj
-	 I3tKS7goxANBA6B5b+YzBhc59fZDybv2CIc18ObKpdcYua2BgVKXru1ejImdvBRk5UWcq
-	 x3oBXzptemX09Kuf5QMHbhSkmsXl86JJvlzOfmcwUBIaT3E7QkuvBRfiU12JyXd8vbOy2
-	 xXbvgyvXKLnOoeelvMcltGJWqYxoGDYPrASoWcvkKn7T2qebomGACFNsSXL/JIFiaKA==
+	t=1797868911;
+	b=xq3uJ9YIR77jocs04NU2LifDTMmLng+qm3xvBowoMPL7tkj5lj3oxzJHVfTwKkRfk/vm
+	 pM+0vU+/l1sJTbcgGYh4jQf8gdfAytARD2JJP3YKbou+9TlZqb91pZL4EDctPmDRDdmOF
+	 0O8+V9Dm4y3GDwB2/XakMteykQ7XxoXRmEyCEMH8vvZDo3RMn/v02/Mi/XaR56MMNdGlp
+	 sWeVcde2uQ7HSmodybASA6hGBP2uq/Bg2U+XGS0zcuePjaT9nA/TBQUWxFHH+bdWVzgBx
+	 Ld17ngvT7claCH8aXX4SIb6WHiBAOpswWbD4Z8dC8Dgd++kyGUYp2x2+9ec8VMVRawA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868908;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868911;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gIEH86ctnj6T0+FO2EF+TdbITDxjmEddMrbkBKbSL64=;
-	b=FY/oVWUSnHEwfyN56v8rIOcFdI9QhGdT6t3R/6pHdLGYLdy/uns04XBi+tJoppaaV7Eb
-	 qtJdCPT5OkWH79A9yq766irJrfr/E0GpDqPwTxSo/u6iqdgZbV3PWoaRW4ThIhzPEUx+/
-	 RtP76vuEKlASX3miJjhSfpDWA67gXacWlrvDx3ATPEV8w6WfQSSd2q2fJYKDaR4envIZ7
-	 6C4bkbmOD3rINcyBtgLHtxn9FysllhIpkSPD+4h9IIbOCtGGGfY+k/5YEQgaDq/jdxjNu
-	 sRL9wV0d7rOhZmgu9jcLLDvzzx+U9zmdytjDfILsAOnBnbFKAfOakpkzkO5v9Ifvesg==
+	bh=WUeACaLMUzpcnIxLzp0iZtKqDh5uWm3asOwoqI0MHiU=;
+	b=tFsFdXmfitiizGjlgd2Y5Zhk5uI9N8VkBv3Eoq+Cz0H5u81Lym8YZZX1kN+fPyDVbxqY
+	 VAhhqmbQ4MKplAlLOibjmazbUncK/ABK3kREeHuDDD9QxKaP5YEP88/KwFqdy2TNoCuNh
+	 YaqXHlheJrQoD17MpEYPCmhvh4DXtMLrLkcU/kOYesip8VOcJiMvYtChY31gFv6cshKzy
+	 JMvCEh1EmmzHNQYRMhLrWHg5lVm56T47A+d/iw3SAd46NETAsHboeIL/W+sC5p98MVt41
+	 6EbzPgCsKIQuvoicWKjnjHF8C1se782o9ViZTa+qYD6Uj3eXTNrVzQimE8rrTOUKUDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W6tpanZx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Py4n47Bo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1A45606A31A;
-	Mon, 21 Dec 2026 16:01:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E667606A31A;
+	Mon, 21 Dec 2026 16:01:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W6tpanZx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 187721F000D9;
-	Mon, 21 Dec 2026 16:01:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Py4n47Bo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88B971F000D9;
+	Mon, 21 Dec 2026 16:01:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868908;
-	bh=gIEH86ctnj6T0+FO2EF+TdbITDxjmEddMrbkBKbSL64=;
+	s=korg; t=1797868911;
+	bh=WUeACaLMUzpcnIxLzp0iZtKqDh5uWm3asOwoqI0MHiU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=W6tpanZxPgHjtB7oNgM0CcTtp035pAEUPqlGMs8vNeYab9EUqG/XdUE9NNkNAXnpx
-	 AXeBIJ4tcFIHxyKNjL8wQbPwFj8ODTpTIJUqIF1cpabHKiP1vGeVFoLLsqPnySrb22
-	 n0KnYafjiSJ209ieZhLgK8Qm34dOE6sgiyPZm+gc=
+	b=Py4n47BonQWpkT8ousJjdKxPG5VMMXFPzNASAfBxlKatn6hC9G/Pl5wAARJ71O6Uh
+	 2XF2Tjl2sII5Bb9z42FOfU2NGegJGuiJFXdO5KMJxc/UU85iTgBVV1sV6dt9vOA+BH
+	 0QS4e9SJdKOuJhr18GVCDny1mecUkwtDo+N4yj0w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -47,9 +47,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Dan Wheeler <daniel.wheeler@amd.com>,
 	Alex Hung <alex.hung@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 7.3 186/359] drm/amd/display: Offset the DSC fairness vars by link in the MST loops
-Date: Mon, 21 Dec 2026 16:51:26 +0100
-Message-ID: <20261221155110.396564699@linuxfoundation.org>
+Subject: [PATCH 7.3 187/359] drm/amd/display: Take the bandwidth as u32 in kbps_to_peak_pbn
+Date: Mon, 21 Dec 2026 16:51:27 +0100
+Message-ID: <20261221155110.419510119@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -73,136 +73,49 @@ Content-Transfer-Encoding: 8bit
 
 From: Tom Chung <chiahsuan.chung@amd.com>
 
-commit ba46ec1a74acdaea693b210c768660558f7fc1e2 upstream.
+commit 3973e2e772fec362f42615b21cf1b6a208780393 upstream.
 
 [why]
-compute_mst_dsc_configs_for_link() shares one vars array across MST
-links, with each link's streams starting at index k. increase_dsc_bpp()
-and try_disable_dsc() read vars[i + k] but update the picked stream
-through vars[next_index], without the offset. For any link after the
-first, the loops change the PBN, bpp and DSC state of the first link's
-streams, which then get payloads computed for another link.
+kbps_to_peak_pbn() takes an int, but every caller passes a uint32_t
+field of dc_dsc_bw_range. A value above INT_MAX would turn negative and
+sign-extend into a huge u64 before the multiplications.
 
 [how]
-Index the picked stream as vars[next_index + k], as the rest of both
-functions already does.
+Take uint32_t, and multiply in one expression. The product is then
+bounded by the types (U32_MAX * 1006 * U16_MAX < 2^64), and the result
+is unchanged for every value up to INT_MAX.
 
-Found by CodeQL (CERT-C INT32-C and INT31-C).
+Found by CodeQL (CERT-C INT30-C).
 
-Fixes: a550bb165b3f ("drm/amd/display: dsc engine not disabled after unplug dsc mst hub")
 Cc: Ray Wu <ray.wu@amd.com>
 Signed-off-by: Tom Chung <chiahsuan.chung@amd.com>
 Signed-off-by: Ivan Lipski <ivan.lipski@amd.com>
 Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
 Reviewed-by: Alex Hung <alex.hung@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 4d3b5bdaf0a02bd15e9bf7064fed45e217ee2e77)
+(cherry picked from commit 1ff105bd7731490bab8ebc73d1d5f400e589f1f9)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c |   40 ++++++------
- 1 file changed, 22 insertions(+), 18 deletions(-)
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c |    6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
 --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
 +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
-@@ -1093,44 +1093,47 @@ static int increase_dsc_bpp(struct drm_a
- 			remaining_to_increase * dfixed_trunc(mst_state->pbn_div);
+@@ -946,12 +946,10 @@ static uint16_t get_fec_overhead_multipl
+ 	return fec_overhead_multiplier_x1000;
+ }
  
- 		if (initial_slack[next_index] > fair_pbn_alloc) {
--			vars[next_index].pbn += fair_pbn_alloc;
-+			vars[next_index + k].pbn += fair_pbn_alloc;
- 			ret = drm_dp_atomic_find_time_slots(state,
- 							    params[next_index].port->mgr,
- 							    params[next_index].port,
--							    vars[next_index].pbn);
-+							    vars[next_index + k].pbn);
- 			if (ret < 0)
- 				return ret;
+-static int kbps_to_peak_pbn(int kbps, uint16_t fec_overhead_multiplier_x1000)
++static int kbps_to_peak_pbn(uint32_t kbps, uint16_t fec_overhead_multiplier_x1000)
+ {
+-	u64 peak_kbps = kbps;
++	u64 peak_kbps = (u64)kbps * 1006 * fec_overhead_multiplier_x1000;
  
- 			ret = drm_dp_mst_atomic_check(state);
- 			if (ret == 0) {
--				vars[next_index].bpp_x16 = bpp_x16_from_pbn(params[next_index], vars[next_index].pbn);
-+				vars[next_index + k].bpp_x16 =
-+					bpp_x16_from_pbn(params[next_index],
-+							 vars[next_index + k].pbn);
- 			} else {
--				vars[next_index].pbn -= fair_pbn_alloc;
-+				vars[next_index + k].pbn -= fair_pbn_alloc;
- 				ret = drm_dp_atomic_find_time_slots(state,
- 								    params[next_index].port->mgr,
- 								    params[next_index].port,
--								    vars[next_index].pbn);
-+								    vars[next_index + k].pbn);
- 				if (ret < 0)
- 					return ret;
- 			}
- 		} else {
--			vars[next_index].pbn += initial_slack[next_index];
-+			vars[next_index + k].pbn += initial_slack[next_index];
- 			ret = drm_dp_atomic_find_time_slots(state,
- 							    params[next_index].port->mgr,
- 							    params[next_index].port,
--							    vars[next_index].pbn);
-+							    vars[next_index + k].pbn);
- 			if (ret < 0)
- 				return ret;
- 
- 			ret = drm_dp_mst_atomic_check(state);
- 			if (ret == 0) {
--				vars[next_index].bpp_x16 = params[next_index].bw_range.max_target_bpp_x16;
-+				vars[next_index + k].bpp_x16 =
-+					params[next_index].bw_range.max_target_bpp_x16;
- 			} else {
--				vars[next_index].pbn -= initial_slack[next_index];
-+				vars[next_index + k].pbn -= initial_slack[next_index];
- 				ret = drm_dp_atomic_find_time_slots(state,
- 								    params[next_index].port->mgr,
- 								    params[next_index].port,
--								    vars[next_index].pbn);
-+								    vars[next_index + k].pbn);
- 				if (ret < 0)
- 					return ret;
- 			}
-@@ -1188,31 +1191,32 @@ static int try_disable_dsc(struct drm_at
- 			break;
- 
- 		DRM_DEBUG_DRIVER("MST_DSC index #%d, try no compression\n", next_index);
--		var_pbn = vars[next_index].pbn;
--		vars[next_index].pbn = kbps_to_peak_pbn(params[next_index].bw_range.stream_kbps, fec_overhead_multiplier_x1000);
-+		var_pbn = vars[next_index + k].pbn;
-+		vars[next_index + k].pbn = kbps_to_peak_pbn(params[next_index].bw_range.stream_kbps,
-+							    fec_overhead_multiplier_x1000);
- 		ret = drm_dp_atomic_find_time_slots(state,
- 						    params[next_index].port->mgr,
- 						    params[next_index].port,
--						    vars[next_index].pbn);
-+						    vars[next_index + k].pbn);
- 		if (ret < 0) {
- 			DRM_DEBUG_DRIVER("%s:%d MST_DSC index #%d, failed to set pbn to the state, %d\n",
- 						__func__, __LINE__, next_index, ret);
--			vars[next_index].pbn = var_pbn;
-+			vars[next_index + k].pbn = var_pbn;
- 			return ret;
- 		}
- 
- 		ret = drm_dp_mst_atomic_check(state);
- 		if (ret == 0) {
- 			DRM_DEBUG_DRIVER("MST_DSC index #%d, greedily disable dsc\n", next_index);
--			vars[next_index].dsc_enabled = false;
--			vars[next_index].bpp_x16 = 0;
-+			vars[next_index + k].dsc_enabled = false;
-+			vars[next_index + k].bpp_x16 = 0;
- 		} else {
- 			DRM_DEBUG_DRIVER("MST_DSC index #%d, restore optimized pbn value\n", next_index);
--			vars[next_index].pbn = var_pbn;
-+			vars[next_index + k].pbn = var_pbn;
- 			ret = drm_dp_atomic_find_time_slots(state,
- 							    params[next_index].port->mgr,
- 							    params[next_index].port,
--							    vars[next_index].pbn);
-+							    vars[next_index + k].pbn);
- 			if (ret < 0) {
- 				DRM_DEBUG_DRIVER("%s:%d MST_DSC index #%d, failed to set pbn to the state, %d\n",
- 							__func__, __LINE__, next_index, ret);
+-	peak_kbps *= 1006;
+-	peak_kbps *= fec_overhead_multiplier_x1000;
+ 	peak_kbps = div_u64(peak_kbps, 1000 * 1000);
+ 	return (int) DIV64_U64_ROUND_UP(peak_kbps * 64, (54 * 8 * 1000));
+ }
 
 
