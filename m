@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869812;
-	b=LesRf3+BulwocG70hmJcanti3guGvVafsT3ZyUShG0N6uAdkAYW+jrEsb95X0HjcgpGQ
-	 T+3et0wjb3VAdwsbIbvqTnsbWQzCW1Mvnl38gbENNjBuVUSBmU0XPgx+dgLMCHV52b6QJ
-	 tbrQm0drJfOArTFt0ktkhP9vsS7oYY3YNaZE8IMzWiqMPRcEnV1j7s+JTOSmn5j/WAezD
-	 Z8Tnsubm/LiHEQASqk/P3xtzVixEMSf1cOhCzTZukCXzhx4/pcrBtSY9MT/aISmG0Ihln
-	 GgoxtHo/hZlJcNNkGU87XSzLs4816adebJ5wrYQEz0Pwj1nzwwa/VpdV6kkWsyMS1nw==
+	t=1797869815;
+	b=l50xiiD9Ev4ljTaEJkN2fEF6TcTMWXtwjqGZQvRERb/2ZwQKZtIT70htD0pXt/1fDz+L
+	 sn2Et6BiC0mvPSTMB39cxxBlhS6tSMtK1sIlLlqp7Ey1rqZofOa1SbGB4orWtk0QXaeV3
+	 cE/aEqzCQeDnSQCTlpdIwBx5L/Ajh95QU9Or4ediBlvCfMbRcpbnNV9uVnDKHz+giVXmV
+	 HySoDkGv1Z5ljlBs7Vimb9zodYq1b2CpIc0XnS5gLO8M3gLlDWY/rftuGxf8AxemIUYxX
+	 jn4Szf8e6dil4zRXe/UihtjOB27zxg0bUvLkCHPOEM9k3jan3ThfoO8GCr15cxWobyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869812;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869815;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=/pyjonuq13Y4JQxIUI5YUKhHkZuPeV5H+P/Bu2Cu0mI=;
-	b=RE+pb0JDjCndh9QZFEGwpgPVHrSliFvDG/yKKXRIg+KDnH4cDf3iYICMKC6e8QBUnLMj
-	 b8FiF0IjJ3AE8dP92TWONUvZ84RSScjsVAZrJXtz6TCi1NNxoNUGRS1A5DKK4zxg5B5hP
-	 nC8esF4+Hmwuf2jKTQfWpxiqu5/bI8GClqKJaejzVzv1eI20dVH37i0bQRqPsP6dEwa+I
-	 ZqIMjtqk53hqWpDACfFQgtVUrvNDUyTvus66Rzf6LvSJzejM1r5pkj1hPd/pkvqO5ucdS
-	 l1c5dd8gQQo/Wa3x+Nfg5RHoMf+T+VjDvgBCD966pSq9HZ8DWm5bj0uuDB9q5cuukUA==
+	bh=Ds+YoAIzYRPAwyhoHBYx+VBUgThOXLJ4gXWvJpJlwMg=;
+	b=UNMNbEpa2bQ5CaSv2/EhNzJpdVxZQdixwGru0uxOP5fC+yw5kSWP+4DPQx1sCdlIho2a
+	 vfIRvhdDzMM64ykbhs2/M8bDnPPROEQkNU/CWpDseOHRQOo7CnIUcOZeNm32xINSuRt+c
+	 ZNVSWRi0UgOvc6+JjXxtKukteXLCzCxEGyY5klXk7ugNoBvKeoVaGHrZSVIY0CKE82kxP
+	 BXtlkwj6bzqVl56d1PIKuSPazpJi+TYsSeUeH2JPNUVWHbZiwkQfExSTuTEqyeinBUNIy
+	 WQNutaUJ9mgX4MIptZdvKrtdcLRIjRjqEelO1qF/KTRYXWsL86yLx2HP89/BuBGFqQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xovdMCtt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jkAWvnxZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8BBC606A31A;
-	Mon, 21 Dec 2026 16:16:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A2CF606A31A;
+	Mon, 21 Dec 2026 16:16:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xovdMCtt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 272C61F000D9;
-	Mon, 21 Dec 2026 16:16:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jkAWvnxZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C7391F000D9;
+	Mon, 21 Dec 2026 16:16:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869812;
-	bh=/pyjonuq13Y4JQxIUI5YUKhHkZuPeV5H+P/Bu2Cu0mI=;
+	s=korg; t=1797869815;
+	bh=Ds+YoAIzYRPAwyhoHBYx+VBUgThOXLJ4gXWvJpJlwMg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xovdMCttSMDLWEGvf4T07M31NGWLF6y5+fUcAf7AhInMWrToR09TGKkFGekJ8WL0h
-	 5uHSwa+i6AsbwHHRLg5wYXS8gWOzPfvapQbHM65tzNRP+H4PQpkz/cbiw+b/o34Xkp
-	 FOCm5jAn8j6yLi0zLRSGs2NA2TCvwVgruidvNvWQ=
+	b=jkAWvnxZb5kZbb9yLiFZ2jmz3ejZU4+G0A/cex2z59S85ams1mtRfIxbGJdCnLDSX
+	 vI55uuEVm7GpsPsbp/1Kxz1eV4Tdf6wJmRWx2A22vg5appP4ckunDd5uZ+gmjsTYAL
+	 CRd3ny5ceFk0D1JPaW5ZMTyoxTko0yTqjJW1gdnw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko-bot <sashiko-bot@kernel.org>,
-	Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>,
+	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
 	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 6.18 187/336] drm/amdgpu: always clear stable_pstate_ctx in amdgpu_ctx_fini
-Date: Mon, 21 Dec 2026 16:52:08 +0100
-Message-ID: <20261221155107.681734724@linuxfoundation.org>
+Subject: [PATCH 6.18 188/336] drm/amdgpu: Check correct field in amdgpu_ttm_tt_is_userptr()
+Date: Mon, 21 Dec 2026 16:52:09 +0100
+Message-ID: <20261221155107.705185634@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -70,49 +69,34 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>
+From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 
-commit a4ceaff47cc753d1cba5ec6be2d870e312fc8142 upstream.
+commit e46a0316bf401cc4258aa989876cbfc4df9d1e0d upstream.
 
-Even if the hardware is not available we should clear the pointer when
-the owning context is destroyed, otherwise nobody will be able to
-use this feature again.
+Presence of a task is a better indicator whether something is a userptr
+than the address of an userspace VMA.
 
-Reported-by: Sashiko-bot <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/patchset/20261029152000.22001-1-pierre-eric.pelloux-prayer@amd.com?part=5
-Signed-off-by: Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>
+Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+Suggested-by: Christian König <christian.koenig@amd.com>
 Reviewed-by: Christian König <christian.koenig@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 352c67a3ef800509c437b9a4ecec704c005bbddf)
+(cherry picked from commit 1bcf9a681dc19bc41eab4cb36aa23fb802ac10f1)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c |   12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
-@@ -431,15 +431,15 @@ static void amdgpu_ctx_fini(struct kref
- 		}
- 	}
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+@@ -1361,7 +1361,7 @@ bool amdgpu_ttm_tt_is_userptr(struct ttm
+ {
+ 	struct amdgpu_ttm_tt *gtt = ttm_to_amdgpu_ttm_tt(ttm);
  
--	if (drm_dev_enter(adev_to_drm(adev), &idx)) {
--		mutex_lock(&adev->pm.stable_pstate_ctx_lock);
--		if (adev->pm.stable_pstate_ctx == ctx) {
-+	mutex_lock(&adev->pm.stable_pstate_ctx_lock);
-+	if (adev->pm.stable_pstate_ctx == ctx) {
-+		if (drm_dev_enter(adev_to_drm(adev), &idx)) {
- 			__amdgpu_ctx_set_stable_pstate(ctx, ctx->stable_pstate);
--			adev->pm.stable_pstate_ctx = NULL;
-+			drm_dev_exit(idx);
- 		}
--		mutex_unlock(&adev->pm.stable_pstate_ctx_lock);
--		drm_dev_exit(idx);
-+		adev->pm.stable_pstate_ctx = NULL;
- 	}
-+	mutex_unlock(&adev->pm.stable_pstate_ctx_lock);
+-	if (gtt == NULL || !gtt->userptr)
++	if (gtt == NULL || !gtt->usertask)
+ 		return false;
  
- 	kfree(ctx);
- }
+ 	return true;
 
 
