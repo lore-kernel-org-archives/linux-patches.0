@@ -1,61 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875045;
-	b=QeoCOR7lXqIkzeM4rCxSHTFPgH7WXxyh5r6YOrifHd2MfxUP426Ukpw+YDQi/fZ/Duck
-	 RDSlcy48Ebdhpeg+qYHviEkeAxoPd/zXXZMKkPElhrBub6yC1Dk5RlId7tQZhoj2vTwjG
-	 ZMioHxxJjMkLSyY6S6zPwGAgRO/P7pubQ3ibM/BZRqWgw0PPNkEMBAR9W84bjLErqxY2k
-	 aQz4uXkXcW4HFtKxJPozDuNmMO5hv5+EGfi6pG7ZLo5DXULkS2b5rMcS2goxiDdiY5gG5
-	 7PXHp5anfADNxyfVGsr3/DnWSxsoyi4PP56qGlK2goSRpqI5651ipCPqI92WeYBE3qQ==
+	t=1797875046;
+	b=iyS3/w1CRtAkS6N0T7/kzg+hUkQipDV5LiKUOJchYQ1acVOJaJs8U/Uaog1zoDZmcnYm
+	 KShBAvOlVsyI/3gypfosaakhsv556pK9tGpjfl7VikjJM6gq0mUDKEM9hrYBu1RMypf5G
+	 5twOHHMD9I0EyPmViRJtAss2MFdiw1Qvv5PzqEnI1JBjcGbuuWuSxnRloSvoLIrgSfk5V
+	 R7718Sikhjpfo4NqYH/5k19K9w/ayrkKduSw8tOwA+9U56CmZtXJB2/lNpv4Wwb+NUrLb
+	 8VvfNIlDwcPa7HwGPQor2XahVsIrE709xG0wfbL2Lt01x1ij3Sr4TS+XsGllzYU6lAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875045;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875046;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=7J7lUVDOlGRC9HFCW8uqgwKKjLplhGLigvGqgJn6mjw=;
-	b=mq/jKynw9Dmu1vXY31vpCw4aHb0dwDDRt5CjlM8jKkne/Urc1cGmuNtsODNaIns6Tspp
-	 baIAE2vhjqMpl6v0vX7775+A0gCkCMZ8/WwfClPujFfdlUzc/HoxTA65LVjP+UUsmQuwz
-	 eaa4z/XSZax5gtwa+TVGboGiIO29ezRreDxhiirZtaLDNa2oQ6HemCMDAnI/+F2MfcPCb
-	 KiROtT+tD4+IMJQ09gDNmtLQXpH3EWdDe51s7HGNswfrqi7VMlla9VOPwrhyjRTg5Lk77
-	 ybVrNxjHUDwRpLFSxSro0erp0cGKpcuHguHof2I/OdqIIAgs5Y8xtSodqNhrQqMbLgw==
+	bh=t0NtURXv2ZGqW9fMVBKPVVDjNuV/YSZEEbHnqgGCd4w=;
+	b=jBnnOf1SLXK0xrzgqyafVYwEJEo7kMsT6C2ke3vwQM8iUGlJTwKOZjOaeoAOD4bMPQS1
+	 v35uZ76VOh/ahQeQp860Mi8XqifHBqCx+7vku1gIWwW0cDcbAnGLUKD4vhhZoLMAyKp6q
+	 2zSCk984MO99omyHN8v0dw8TopAnq2rFTvkhJ8Wg1yWE26XBXW8HOSgJspzw6DQDnLfPu
+	 zgZ3gH/GQFtzj/IoxF85s9UwrQHP2YyBVsngTvvjet5CX6z+MNNDiXazpQpMoV8Jd9ayf
+	 oo9FhnJNd/6UGRoQvktsMKhrP3DN6ljWhpaHvdlAYmkBtSUsrcwt+0CiGQLH6pigb+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mf4juVXE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mDzi6hEr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC4060C9801;
-	Mon, 21 Dec 2026 17:44:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD2FD60C9808;
+	Mon, 21 Dec 2026 17:44:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mf4juVXE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E07681F000DA;
-	Mon, 21 Dec 2026 17:44:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mDzi6hEr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2D371F000DB;
+	Mon, 21 Dec 2026 17:44:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875045;
-	bh=7J7lUVDOlGRC9HFCW8uqgwKKjLplhGLigvGqgJn6mjw=;
+	s=k20260515; t=1797875046;
+	bh=t0NtURXv2ZGqW9fMVBKPVVDjNuV/YSZEEbHnqgGCd4w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Mf4juVXEcAneA2MEKWZhR7wtKxWnpwPRyubsl9oZ+rUwTNpb3iEZaZdCF80d+4+Os
-	 hQtHDevqN2IXmDCWMmXyU6r9NJx/IeCd00nMbnOhsUm3xUJXA8dBiw27+/6uw63Kxj
-	 izwHotIb2WLinyIWf7GfCxK5M04DzhXeCO0ZPFmD2o3/6T/0bfjBPh0pivK8U/0scB
-	 QO6AsyJVJzXQk31dQQlJhxs9o9sCdCLxsU0lCW/v5WsDMR0fxH2zRojWNzcMTjlq8c
-	 yugucdF6dSYyP4ex1dtz9j/SD4yVX0C54a0dfkwC1a67P/Lvl9nlE+gl3pbnEteIpa
-	 THSqm+NgW80DA==
+	b=mDzi6hErtQHZLDs2XD0YSMPVlEYoB9wal8RIjIWnFzycnzoYvhV9XWolAHMGpiAsX
+	 /uL6SVwhbQwJu0LY1j0t00Jp5l1ZssmnJBYkRvVZ1hG+UlNIb2CTiJqbb4jIyT5c90
+	 NGex2KqcVYFZwNcF8bHyrLbXnQszJtFgw2nxII6A2F6XVHLe+nKYPP/90VGUoDO7Br
+	 v4ouGgoKycR267hwH6jPyIfmgGPLaKXl5H9JnSZ8dGOASVZknHQ27QBYPYWU/ZEgup
+	 B2J5SAENrPTp1LFsZyqKmNp5lw+BNX3nHgVzoypoNRa0U9ZDcRmyZXPwqHxVwMSR3E
+	 kMtFjFv1HaRHg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johannes Berg <johannes.berg@intel.com>,
+Cc: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	ntfs3@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] wifi: mac80211: fix TDLS setup frame length check
-Date: Mon, 21 Dec 2026 12:05:24 -0500
-Message-ID: <20261221171316.1184659-1009-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] fs/ntfs3: do not force allocation for IOMAP_ZERO on a partial cluster
+Date: Mon, 21 Dec 2026 12:05:25 -0500
+Message-ID: <20261221171316.1184659-1010-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,304 +68,273 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 
-[ Upstream commit 2f4bb025e9475e0f9f0b5c29127eccade418b141 ]
+[ Upstream commit 751e1ae6d28fde9bb54c42a1c0cd17951511948d ]
 
-If TDLS setup packets are created by AF_PACKET or so, then
-the payload may not be present. Since we only care about
-those mac80211 generated (which are linear), just replace
-the skb->len check with a skb_headlen() check to avoid any
-out-of-bounds accesses.
+ntfs_iomap_begin() set 'rw' for IOMAP_ZERO whenever the end of the
+range fell inside a cluster, forcing the sparse path to allocate
+clusters in order to zero them.
 
-Assisted-by: LLM
-Link: https://patch.msgid.link/20261005224950.c3cf023d5191.Id537db8aca13e6df999938a3bc4cc6ce2a28f733@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Drop the IOMAP_ZERO case and only clamp clen_max when 'rw' is already
+set.
+
+Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `2f4bb025e947` to the checked-out v7.3.6 tree.** Its TDLS
-classifier reads `skb->data[14]` after checking total packet length. A
-fragmented packet can pass that check with only the 14-byte Ethernet
-header in its linear head. The one-line fix checks the storage used by
-the read. It applies without edits, the patched transmit file compiles,
-and all six focused classifier tests passed. [Local
-classifier](/home/sasha/linux-cve/net/mac80211/tx.c:2601) · [Socket-
-buffer length definition](/home/sasha/linux-
-cve/include/linux/skbuff.h:2515)
+## Backport analysis: fs/ntfs3: do not force allocation for IOMAP_ZERO
+on a partial cluster (mainline 751e1ae6d28fd, v7.4-rc1) for the local
+v7.3.6 tree
 
-### Phase 1 — Commit message
+The bug is a regression from v7.0, and this tree has it. When the end of
+a zero range falls inside a cluster, `ntfs_iomap_begin()` forces
+allocation in holes of sparse files. The upstream fix is 3 lines of
+logic plus a comment, and it applies cleanly here.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `wifi: mac80211`. Action `fix`. The stated
-intent is to correct the TDLS setup-frame length check. |
-| 1.2 Tags | `Assisted-by: LLM` · `Signed-off-by: Johannes Berg
-<johannes.berg@intel.com>` · `Link:` [original submission](https://patch
-.msgid.link/20261005224950.c3cf023d5191.Id537db8aca13e6df999938a3bc4cc6c
-e2a28f733@changeid). These are the complete trailers. |
-| 1.3 Body | The author identifies AF_PACKET as a possible source of
-frames whose payload is outside the linear head. mac80211 generates its
-own setup frames linearly. The stated failure is an out-of-bounds
-access. The message gives no affected version, crash trace, or observed
-user symptom. |
-| 1.4 Hidden fix | The subject and body explicitly identify a bounds-
-check bug. |
+### Phase 1: Commit message
+- **1.1 Record:** subsystem `fs/ntfs3`; the verb is "do not force
+  allocation". The stated intent is to stop IOMAP_ZERO from allocating
+  clusters in holes.
+- **1.2 Record:** the only tag is Konstantin Komarov's Signed-off-by. He
+  is the NTFS3 maintainer (MAINTAINERS, "S: Supported"). There are no
+  Reported-by, Tested-by, Reviewed-by or Link tags.
+- **1.3 Record:** the message says `rw` was set for IOMAP_ZERO whenever
+  the range end fell inside a cluster, "forcing the sparse path to
+  allocate clusters in order to zero them". It names no user-visible
+  symptom and no kernel versions.
+- **1.4 Record:** this is a real behaviour fix: zeroing a hole should
+  not allocate disk space. The cover letter groups patch 05 with 02, 07
+  and 08 as fixes to "cluster allocation and sparse file size handling".
 
-### Phase 2 — Diff
+### Phase 2: Diff analysis
+- **2.1 Record:** one file, `fs/ntfs3/inode.c`, +7/−5, all in
+  `ntfs_iomap_begin()`. The change is surgical.
+- **2.2 Record:**
+  - Hunk 1: `if (IOMAP_ZERO == flags && (endbyte & cluster_mask)) rw =
+    true; else if (rw) clen_max = …` becomes `if (rw) clen_max = …`.
+  - Hunk 2 fixes the indentation of a comment closer.
+  - Hunk 3 adds a comment and braces around `if (!clen) return
+    -EINVAL;`, with no behaviour change.
+- **2.3 Record:** this is a logic fix in the allocation decision.
+  - Before the fix, forcing `rw` passed `&new_clst` to
+    `attr_data_get_block()`. For a SPARSE_LCN vcn in a sparse or
+    compressed attribute, that allocates real clusters.
+  - `zero` is false, so the allocation uses `ALLOCATE_ONE_FR`, not
+    `ALLOCATE_ZERO` (attrib.c:1239): the new clusters are not zeroed on
+    disk.
+  - The extent then becomes IOMAP_MAPPED and iomap writes zeros through
+    the page cache.
+  - Without the forced `rw`, a hole maps to IOMAP_HOLE, which
+    `iomap_zero_range()` skips with `iomap_iter_advance_full()`.
+- **2.4 Record:** the fix is obviously correct. It restores the
+  behaviour before v7.0: in the pre-delalloc code, `clen_max = rw ? … :
+  1` and `rw` came only from IOMAP_WRITE. Regression risk is very low.
+  - Holes have no dirty page-cache data to zero. Without delalloc,
+    buffered writes to holes allocate at write time. With delalloc,
+    dirty ranges map to DELALLOC_LCN, not SPARSE_LCN, so they are still
+    zeroed.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One hunk in `net/mac80211/tx.c`, one insertion and one
-deletion. The only modified function is `ieee80211_is_tdls_setup()`. |
-| 2.2 Before and after | The old predicate accepts `skb->len > 14` as
-permission to inspect byte 14. The new predicate requires
-`skb_headlen(skb) > 14`. C short-circuit evaluation skips the read when
-the head ends at the Ethernet header. This runs during transmit
-classification. |
-| 2.3 Mechanism | A buffer-bounds error. `skb_headlen()` is `skb->len -
-skb->data_len`. Bytes in fragments count toward `skb->len`, but direct
-indexing through `skb->data` addresses the linear head. |
-| 2.4 Quality | The comparison is exact for zero-based offset 14. A
-fragmented frame still qualifies if its marker is in the head. The patch
-adds no copy, allocation, lock, or API. mac80211’s own encapsulated TDLS
-constructor appends the marker linearly. [TDLS frame
-construction](/home/sasha/linux-cve/net/mac80211/tdls.c:803) |
+### Phase 3: Git history
+- **3.1 Record:** `git blame` puts lines 972–975 in 10d7c95af043b
+  ("fs/ntfs3: add delayed-allocation (delalloc) support"). That commit
+  is an ancestor of v7.0, v7.1, v7.2 and v7.3.
+- **3.2 Record:** there is no Fixes: tag, but the culprit is clearly
+  10d7c95af043b. Its diff shows the IOMAP_ZERO→`rw = true` branch being
+  added. It is in this tree.
+- **3.3 Record:** this is patch 05/11 of the "Bugfix and refactoring"
+  series. It does not depend on the others. Patch 02 touches `attrib.c`
+  for compressed frames, and patch 04 ("minor code cleanups") does not
+  touch these lines.
+- **3.4 Record:** the author is the subsystem maintainer.
+- **3.5 Record:** `git apply --check` of 751e1ae6d28fd on v7.3.6
+  succeeds; all hunks apply with a one-line offset. No prerequisites are
+  needed.
 
-### Phase 3 — Git history
+### Phase 4: Mailing list
+- **4.1 Record:** `b4 dig` failed with lore server errors. `lei` found
+  the posting: `<20261009171704.11379-6-almaz.alexandrovich@paragon-
+  software.com>`, `[PATCH 05/11]`, 2026-10-09, sent To:
+  ntfs3@lists.linux.dev.
+  - The full thread is 12 messages: the cover letter and 11 patches,
+    with no replies, reviews or NAKs.
+  - The committed diff matches the posted v1.
+- **4.2 Record:** only the ntfs3 list was addressed, and the maintainer
+  authored it. There was no external review.
+- **4.3 Record:** there is no bug report or Link: tag.
+- **4.4 Record:** the cover letter explicitly lists 05 among the
+  allocation fixes. It is standalone.
+- **4.5 Record:** I ran no stable-list search. No stable discussion was
+  found in the thread.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Blame assigns the current helper to `97ffe75791b3e`, which
-factored it out for v4.1. Following the expression through that refactor
-and `9deba04d0f0b4` identifies the actual origin as `941c93cd03985`,
-*mac80211: data path modification for TDLS peers*. It introduced both
-the total-length check and the byte-14 read. Ancestry places it in
-v3.2-rc1 and v3.2, after v3.1, and confirms it is in local `HEAD`. |
-| 3.2 Fixes target | The candidate has no `Fixes:` trailer. The
-introducing commit above was verified from its diff and ancestry. |
-| 3.3 File history | The recent local `tx.c` history includes radiotap
-validation and encapsulation-offload fixes. The adjacent upstream patch,
-`a5f361bc57aed`, changes monitor injection in a different function. |
-| 3.4 Author | `MAINTAINERS` names Johannes Berg as mac80211 maintainer.
-The author-filtered history also shows his nearby transmit fixes,
-including radiotap validation and injected-rate bounds. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:15661) |
-| 3.5 Prerequisites | The candidate references no prerequisite. The
-existing local helper and `skb_headlen()` are sufficient. Applying and
-compiling this patch in isolation verified that conclusion. |
+### Phase 5: Semantic analysis
+- **5.1 Record:** the only function changed is `ntfs_iomap_begin()`.
+- **5.2 Record:** an exact `flags == IOMAP_ZERO` comes from
+  `iomap_zero_range()` (buffered-io.c sets `.flags = IOMAP_ZERO`). ntfs3
+  calls it from:
+  - `ntfs_extend_initialized_size()`, reached from
+    `ntfs_file_write_iter()` when `vbo > i_valid` (file.c:1301) and from
+    the mmap path (file.c:446);
+  - fallocate PUNCH_HOLE, to zero the unaligned head and tail
+    (file.c:559, 577).
+- **5.3 Record:** `attr_data_get_block()` →
+  `attr_data_get_block_locked()` → `attr_allocate_clusters()`.
+  Allocation only happens for `is_attr_ext()` attributes (sparse or
+  compressed) and goes through `run_da` when the delalloc option is on.
+  Delalloc is opt-in: it is not in the defaults in
+  `ntfs_init_fs_context`.
+- **5.4 Record:** `iomap_iter_next()` calls `begin(iter->inode,
+  iter->pos, iter->len, …)`, so `endbyte` is the end of the whole
+  remaining range on every iteration. The IOMAP_ZERO MAPPED case caps
+  each extent at one page.
+  - Result: a write from userspace at an unaligned offset past `i_valid`
+    in a sparse file allocates every hole cluster in the gap, without
+    zeroing them on disk, and zero-fills them page by page. Unprivileged
+    users can trigger this on any sparse file they can write.
+  - Punching a hole with an unaligned end can also allocate a cluster
+    inside the hole.
+- **5.5 Record:** the commented-out IOMAP_ZERO code around line 1051 is
+  dead. I found no sibling instances.
 
-### Phase 4 — Mailing-list research
+### Phase 6: Local tree
+- **6.1 Record:** the tree is v7.3.6, and the buggy code is present at
+  inode.c:972–976 (introduced in v7.0).
+- **6.2 Record:** the patch applies cleanly.
+- **6.3 Record:** no equivalent fix is in the tree. linux-next has
+  nothing after the commit that fixes or reverts it, and still carries
+  `if (rw) {`.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the commit by patch ID
-to `[PATCH 10/10]` on October 5, 2026. `b4 dig -a` found v1 only. The
-downloaded thread contained the cover letter and ten patches, with no
-review reply, objection, or stable nomination for this patch. [Original
-submission](https://patch.msgid.link/20261005224950.c3cf023d5191.Id537db
-8aca13e6df999938a3bc4cc6ce2a28f733@changeid) |
-| 4.2 Recipients | `b4 dig -w` identified `linux-
-wireless@vger.kernel.org` and Johannes Berg at his submission and sign-
-off addresses. There is no independent `Reviewed-by:` or `Tested-by:`
-trailer. |
-| 4.3 Bug report | The cover letter says the series arose from private
-Sashiko reports. The public thread gives the mechanism but no user count
-or crash report. A wireless-archive search found the same series. [Cover
-letter](https://lore.kernel.org/linux-
-wireless/20261005204950.2303430-12-johannes@sipsolutions.net/) |
-| 4.4 Series | The other nine submissions address separate issues,
-including monitor injection, beacon allocation, and mesh accounting.
-Patch 10 applies independently. [Archived series](https://lore-
-kernel.gnuweeb.org/linux-wireless/20261005224950.3fdb8d0ff377.I851e79ac6
-25c4926e211642ee7a7e458728b0ad3%40changeid/T/) |
-| 4.5 Stable discussion | A stable-list search for the helper and
-replacement returned release threads. The exact-subject query returned
-HTTP 404. I could not verify a separate stable-specific technical
-discussion and gave this search no weight in the verdict. |
+### Phase 7: Subsystem
+- **7.1 Record:** `fs/ntfs3`, a filesystem. IMPORTANT tier: it is used
+  for Windows and dual-boot volumes and external drives.
+- **7.2 Record:** very active, with large delalloc and iomap reworks in
+  7.0–7.4. The regression came from that churn.
 
-### Phase 5 — Code semantics
+### Phase 8: Impact and risk
+- **8.1 Record:** affects ntfs3 users with sparse files. Those come from
+  the `sparse` mount option or are created by Windows; compressed files
+  are partly affected too.
+- **8.2 Record:** the trigger is common for sparse files: seek past the
+  initialized size and write at a non-cluster-aligned offset, or punch a
+  hole with an unaligned end. Unprivileged users can trigger it.
+- **8.3 Record:**
+  - The file silently loses its sparseness: the whole gap gets real
+    clusters, unzeroed on disk, and is zero-filled.
+  - That costs large I/O and latency, and can cause ENOSPC on large
+    seeks.
+  - Punch-hole allocates space instead of freeing it.
+  - Severity: MEDIUM-HIGH (functional regression and space consumption).
+  - Possible stale disk contents in clusters larger than a page is
+    plausible but not verified.
+- **8.4 Record:** the benefit is medium-high: it reverts a v7.0
+  regression. The risk is very low: 3 logic lines that restore long-
+  standing pre-7.0 behaviour. The ratio favours backporting.
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `ieee80211_is_tdls_setup()` is the sole
-modified function. |
-| 5.2 Callers | Its sole direct caller is `ieee80211_lookup_ra_sta()`.
-The lookup has five call sites in local `tx.c` covering ordinary
-transmit, 802.3 offload transmit, data-template construction, pending
-offload transmit, and control-port transmit. The lookup invokes the
-classifier only on its TDLS station branch. [Direct
-caller](/home/sasha/linux-cve/net/mac80211/tx.c:2661) |
-| 5.3 Callees and result | The new predicate calls only the inline
-length accessor. If classification fails for a TDLS peer awaiting
-authorization, the lookup returns `-EINVAL`. The ordinary transmit
-caller then takes its frame-disposal path. [Transmit
-lookup](/home/sasha/linux-cve/net/mac80211/tx.c:4530) |
-| 5.4 Reachability | Source inspection connects packet-socket transmit
-through netdevice dispatch to `ieee80211_subif_start_xmit()`, its
-internal transmit function, and station lookup. The packet-socket path
-can keep the link header linear and account for the remainder as
-fragments. Creating that socket requires `CAP_NET_RAW` in the user
-namespace governing the network namespace. [Packet
-transmit](/home/sasha/linux-cve/net/packet/af_packet.c:274) ·
-[Capability check](/home/sasha/linux-cve/net/packet/af_packet.c:3412) ·
-[mac80211 netdevice dispatch](/home/sasha/linux-
-cve/net/mac80211/iface.c:974) |
-| 5.5 Similar patterns | Nearby radiotap parsing already uses
-`skb_headlen()` before direct header reads. A search of `tx.c` found one
-`skb->data[14]` access, in this classifier. [Nearby head-length
-checks](/home/sasha/linux-cve/net/mac80211/tx.c:2468) |
+### Phase 9: Synthesis
+- **9.1 Evidence:**
+  - For: a real regression whose culprit (10d7c95af043b) is in this
+    tree; maintainer-authored; tiny; restores the old behaviour; applies
+    cleanly; about 6 weeks in mainline with no follow-up fixes.
+  - Against: no reporter, tester or reviewer; the commit message gives
+    no user-visible symptom.
+  - Unresolved: no runtime reproduction; the stale-data angle is
+    unverified.
+- **9.2 Stable rules:**
 
-### Phase 6 — Local applicability
+  | # | Criterion | Result |
+  |---|---|---|
+  | 1 | Obviously correct and tested | PASS. Correct by inspection and
+  restores pre-7.0 logic; testing is only the mainline soak. |
+  | 2 | Fixes a real bug | PASS |
+  | 3 | Important issue | PASS (moderate): sparse files fill up, space
+  and I/O blow-up, ENOSPC. |
+  | 4 | Small and contained | PASS: +7/−5 lines, one function. |
+  | 5 | No new features or APIs | PASS |
+  | 6 | Applies to the local tree | PASS: clean apply. |
 
-| Step | Record: |
-|---|---|
-| 6.1 Target and bug presence | `HEAD` is `1a0388846138e`, exactly
-tagged `v7.3.6`. The Makefile agrees. The checked-out source still has
-`skb->len > 14` immediately before the direct read.
-[Makefile](/home/sasha/linux-cve/Makefile:2) · [Affected
-line](/home/sasha/linux-cve/net/mac80211/tx.c:2606) |
-| 6.2 Backport difficulty | `git apply --check --verbose` succeeded with
-a three-line offset. The same diff applied to an isolated copy of the
-`HEAD` file, and the complete patched `tx.c` compiled against the
-checkout’s configured headers. No backport adjustment was needed. |
-| 6.3 Equivalent fix | The local predicate retains the faulty condition.
-Recent file history and a path-limited TDLS history search found no
-equivalent protection for this read. |
-
-### Phase 7 — Subsystem
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** mac80211 provides the shared software
-802.11 networking stack. This particular branch serves TDLS-capable
-station interfaces. [Kconfig](/home/sasha/linux-
-cve/net/mac80211/Kconfig:2) |
-| 7.2 Activity | The latest 20 local mac80211 commits include transmit,
-encryption, beacon, and mesh fixes. The subsystem is active, while blame
-establishes that this particular comparison is longstanding. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of mac80211 station interfaces with TDLS
-support. The local configuration enables both mac80211 and packet
-sockets. |
-| 8.2 Trigger | The lookup must find a TDLS peer awaiting authorization,
-and the classifier must see a TDLS EtherType with the marker outside the
-linear head. This is a packet-layout condition. The inspected AF_PACKET
-entry requires the capability described in Phase 5. Field frequency is
-unverified. |
-| 8.3 Failure and severity | **HIGH for memory safety.** The predicate
-can use a byte beyond the valid linear packet data to decide whether a
-frame qualifies for the setup exception. The evidence establishes the
-invalid read. It does not establish a kernel crash, disclosure, or
-privilege escalation. |
-| 8.4 Trade-off | **High benefit for the affected path, low regression
-risk.** The fix removes an invalid kernel read. The behavior change is
-confined to frames whose marker cannot be read directly. Source
-inspection and boundary tests confirm that an accessible marker is still
-recognized. |
-
-### Phase 9 — Synthesis
-
-**9.1 Record:** The evidence for backporting is the faulty guard in this
-exact tree, a verified transmit path, a one-line correction, clean
-application, successful compilation, and six passing classifier tests.
-The limits are narrow exposure, no independent test trailer, and no
-verified field incident or hardware test. None affects the demonstrated
-mismatch between the guard and the read.
-
-**9.2 Record:** The six requested stable criteria give the following
-results. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The guard now measures the
-indexed storage. The patched file compiled and six isolated classifier
-cases passed. |
-| Fixes a real user-reachable bug | PASS | Packet-socket transmit can
-supply a fragmented buffer to the affected classifier. |
-| Important issue | PASS | Prevents a kernel read outside valid linear
-packet data. |
-| Small and contained | PASS | One expression in one function, +1/−1. |
-| No new feature or API | PASS | Uses an existing inline accessor and
-preserves the function signature. |
-| Applies to this checkout | PASS | Exact upstream diff applied and
-compiled on v7.3.6. |
-
-**9.3 Record:** No exception category is needed. This qualifies as a
-direct memory-safety fix.
-
-**9.4 Record:** The technical evidence supports backporting the upstream
-change as written to this checkout.
+- **9.3:** no exception category applies.
+- **9.4:** YES.
 
 ### Verification
-
-| Phase | Verification actions and results |
-|---|---|
-| 1 | Resolved the exact subject in path-limited Git history. `git show`
-verified author, message, all three trailers, and the supplied diff’s
-blob IDs. |
-| 2 | `git show --numstat` and the full hunk verified +1/−1. Read
-`skb_headlen()`, the classifier, and the TDLS constructor to verify the
-bounds and the generated-frame behavior. |
-| 3 | Ran line-limited blame on the current helper and its earlier
-inline forms. Inspected the introducing and refactoring diffs, checked
-release and `HEAD` ancestry, reviewed file and author history, and
-checked `MAINTAINERS`. The candidate is also an ancestor of the local
-upstream `origin/master` ref. |
-| 4 | Ran `b4 dig` in match, revision, recipient, and mbox modes. Read
-the cover letter and series. Direct web access to lore failed, while
-`b4`, a public archive mirror, and a public-inbox wireless query
-supplied the thread. The stable-list query limitations are recorded in
-4.5. A syzbot search hit contained the SHA in a Git log and supplied no
-incident evidence for this fix. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
-to enumerate the classifier and lookup callers, trace transmit dispatch,
-verify packet-fragment accounting and socket permissions, and compare
-nearby guards. |
-| 6 | Checked the exact tag, commit, Makefile, source against `HEAD`,
-local history, and dry-run application. Applied the diff to a temporary
-copy and compiled the full patched file. An initial temporary-file
-attempt failed because `/tmp` had exhausted its inodes. Workspace
-temporary storage succeeded, and the final scoped status check was
-clean. |
-| 7 | Checked the mac80211 Kconfig and maintainer entry and inspected
-the latest 20 path-limited subsystem commits. |
-| 8 | Verified interface, peer-state, EtherType, and capability
-conditions in source. Ran the patched predicate with local kernel
-headers across six cases covering a header-only frame, a marker outside
-the head, a fully linear marker, a marker in the head of a fragmented
-frame, a different EtherType, and a different marker. All passed after
-correcting a compiler annotation in the temporary test harness. |
-| 9 | Compared the findings with the checkout’s stable rules. Full-
-kernel runtime behavior on hardware, field incidence, and consequences
-beyond the invalid read remain unverified and did not drive the
-decision. |
+- [Phase 1] Read the commit message from 751e1ae6d28fd: only the
+  author's Signed-off-by. MAINTAINERS lists him as NTFS3 maintainer.
+- [Phase 2] Read `ntfs_iomap_begin()` in this tree (inode.c:939–1135)
+  and `attr_data_get_block()` / `attr_data_get_block_locked()`
+  (attrib.c:953–1330). Confirmed `zero ? ALLOCATE_ZERO :
+  ALLOCATE_ONE_FR` and that `ALLOCATE_ONE_FR` does not zero.
+- [Phase 2] Read `iomap_zero_range()` in fs/iomap/buffered-io.c: HOLE
+  and UNWRITTEN extents are skipped with `iomap_iter_advance_full()`.
+- [Phase 3] `git blame`: lines 972–975 come from 10d7c95af043b, which is
+  an ancestor of v7.0 through v7.3. `git show 10d7c95af043b` confirms it
+  added the IOMAP_ZERO branch; the old code tied `rw` only to
+  IOMAP_WRITE.
+- [Phase 3] `git log v7.3..751e1ae6d28fd~1 -- fs/ntfs3/inode.c`: the
+  intervening commits do not touch these lines. `git apply --check`:
+  clean.
+- [Phase 4] `b4 dig`: lore server error. `lei q` found `[PATCH 05/11]`
+  with message-id `<20261009171704.11379-6-…>`. The 12-message thread
+  has no replies. Read the cover letter, which lists 05 as an allocation
+  fix, and patch 02, which is independent.
+- [Phase 5] `include/linux/iomap.h:382`: begin is called with
+  `iter->pos, iter->len`. The callers of `iomap_zero_range` in file.c
+  are at 320, 559 and 577; `ntfs_extend_initialized_size` is reached
+  from `ntfs_file_write_iter` (1301).
+- [Phase 5] Delalloc is not in the default mount options in
+  `ntfs_init_fs_context`; only the `delalloc` option sets it.
+- [Phase 6] `git describe`: v7.3.6. linux-next still has `if (rw) {`,
+  and nothing references 751e1ae6d28f after it.
+- UNVERIFIED: no runtime reproduction. I chose not to mount ntfs3 on the
+  host or build a test kernel. The gap-allocation behaviour is derived
+  from reading the code.
+- UNVERIFIED: whether unzeroed forced clusters can expose stale disk
+  data when clusters are larger than a page. This did not drive the
+  decision.
 
 **YES**
 
- net/mac80211/tx.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/ntfs3/inode.c | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
-index 0b04e66122ece..672fc264705df 100644
---- a/net/mac80211/tx.c
-+++ b/net/mac80211/tx.c
-@@ -2619,7 +2619,7 @@ static inline bool ieee80211_is_tdls_setup(struct sk_buff *skb)
- 	u16 ethertype = (skb->data[12] << 8) | skb->data[13];
+diff --git a/fs/ntfs3/inode.c b/fs/ntfs3/inode.c
+index 6a1db7d57cc8b..834dc5ac0c4b4 100644
+--- a/fs/ntfs3/inode.c
++++ b/fs/ntfs3/inode.c
+@@ -969,9 +969,7 @@ static int ntfs_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
+ 		}
+ 	}
  
- 	return ethertype == ETH_P_TDLS &&
--	       skb->len > 14 &&
-+	       skb_headlen(skb) > 14 &&
- 	       skb->data[14] == WLAN_TDLS_SNAP_RFTYPE;
- }
+-	if (IOMAP_ZERO == flags && (endbyte & sbi->cluster_mask)) {
+-		rw = true;
+-	} else if (rw) {
++	if (rw) {
+ 		clen_max = bytes_to_cluster(sbi, endbyte) - vcn;
+ 	}
  
+@@ -979,7 +977,7 @@ static int ntfs_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
+ 	 * Force to allocate clusters if directIO(write) or writeback_range.
+ 	 * NOTE: attr_data_get_block allocates clusters only for sparse file.
+ 	 * Normal file allocates clusters in attr_set_size.
+-	*/
++	 */
+ 	no_da = flags == (IOMAP_DIRECT | IOMAP_WRITE) || srcmap == WB_NO_DA;
+ 
+ 	err = attr_data_get_block(ni, vcn, clen_max, &lcn, &clen,
+@@ -988,8 +986,12 @@ static int ntfs_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
+ 	if (err) {
+ 		return err;
+ 	}
+-	if (!clen)
++	if (!clen) {
++		/* Looks like file is broken.
++		 * It is marked as bad via _ntfs_bad_inode 
++		 */
+ 		return -EINVAL;
++	}
+ 
+ 	if (lcn == EOF_LCN) {
+ 		/* request out of file. */
 -- 
 2.53.0
 
