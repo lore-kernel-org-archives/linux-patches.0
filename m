@@ -1,58 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874882;
-	b=YSHNcCLnd9yNGAEh3vGmT/rFdQiVF/ti2kyERZuBeMUzWVsYNMugIfDPJaHRzqdlCUaR
-	 IhaUHUAROQkHJ9wyGSunWtE1FJBU0b44N3y4Q77nFj6K01dvqCbFBmlzELEIaY6ooS2hh
-	 FAh/qYelZL2/DCipakJ5Odnf3g67XxmLL8mviRFAP1NpDwHrZweGfSIBC9vW6p7rwfijT
-	 u7bYZ1GzsAUpUHvs+OrnVd2Nk0/dpgUcewrVcxUqz2Lq1A1qbOvX6lCdvLSEpoeok0AbB
-	 gs1JvM2qS/JXwmQ1yj3lKRWca7hFsBwl7C3nco0lHL0J82yb5HSWM6qbcgRNrUQ7JKQ==
+	t=1797874885;
+	b=vKWxOhIUTr/FfVGzTSsauc/3RBvqTFllg/oxNPKn5L17/mQVDvsP0zefh7VZedGN3Ova
+	 penyCym86bM8hPXxIW2I+xX2CpDgHSSCs0OwLi/ixbBeTJnST4u0bES05Cv63UUGWm1rT
+	 tMlqd75lIsAR1k73O1X1IvfU3F0rlOvx02jXgRtArqv3es+4eqnsFxRpM1elZk923SFga
+	 y2DTEh4o5w7YdQIMxknnM8RUj21sSxSDc7XW/aTrXqEP1jZ5MUeb25s5WI8RZiDyPcZpq
+	 n2hWcg3Yrndbtn9Nte0AFduSnSF1PU9PecwIP+MkOgHfj95x4WeQGMTtjId/Z5CvEkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874882;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874885;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=Mgg1QxDQk52hCqD3xAG9+OIYWJNMD+4P6qgD6+Isjf4=;
-	b=t+ZwIK20CyJ2J9rkODg88infdog4gPxg8plyIUcBWPx+3Bdb3kYiO/Rj2IHCTU0UsHzq
-	 curgPYykVfwYKzvDoUrdJAnZ4bhgcBT82lrnFbWPgHY7qTTU3o/GQ7pgYponx+tqzG7bc
-	 mLvBj1JqC0+Pkj+KPTs4agJ6UyErEhmsmVvLCP8e4OZjcp7qtwCVk0KHDD/a4Pbu9i9sZ
-	 ugjePau9q3jBG7yh2I4UYvrDGtouLu91nilKf27THZDQtSTobBckbfMedvo4e71SpQ94M
-	 wpP7k2vQRiI/gu4KJaRNm8FDWNrZ4yPq7wwemzosPuK6yjjgiyKv1LG2cydHGZ1eoLw==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=n6qdzVZi+JP6NZYjCp1JvFiqQpnuPtg0NprdJpUoHW0=;
+	b=xvawgwy5K5T+EUFoPsXqdiFG+qKsaeif1tPULth+EN/6UsoU4ZsrxI99q2WRcrc5FeTo
+	 OR2NiWF84OsYi+lPH1ifqiQqOAi8gGqz8R6MmPwzOYBkptjv+1+JwNjIOEXsgd2hJK0Wj
+	 UZi2nwJbR00rDHwENka8jC4O++qXkFSMjJ4fkZuNCSr67Zo67/B+RfAYascxZWepEsaos
+	 DU2vi3R/5t/2wfXVDPa9AT0GmNo2A4dPdaLuPDqiH1L0nH4R1EszXRKK3r6i+vEuD3DXO
+	 kDUF1XmkpETTbHhjNUMwYjIXs488y98XJ+KS79P+fZnfde3YWAB5SBD7wtpTc0SALpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ogz/rFxz";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gFSJ+Jw5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A1F46084F35;
-	Mon, 21 Dec 2026 17:41:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 178F360C0449;
+	Mon, 21 Dec 2026 17:41:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ogz/rFxz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63E8E1F000E8;
-	Mon, 21 Dec 2026 17:41:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gFSJ+Jw5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C89EA1F000DA;
+	Mon, 21 Dec 2026 17:41:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874882;
-	bh=Mgg1QxDQk52hCqD3xAG9+OIYWJNMD+4P6qgD6+Isjf4=;
+	s=k20260515; t=1797874884;
+	bh=n6qdzVZi+JP6NZYjCp1JvFiqQpnuPtg0NprdJpUoHW0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ogz/rFxzgk1zKxQp3lwNjodG2420dDs24mGyWBNBNtAj0CEIUJ7XDaMvZzoVfmwMz
-	 9yQBLvtyuz468K/54hNmLycpj+73FHUFVz22tyqWNIYfg083Mi6bCmavczYXVjXaC4
-	 TkgwqyXSYSTO2h6TiRYUscew0VohZIYbTVTNmLhwXAtycz+4wNtnVnHXUrycd2c7Zz
-	 a8bbBKbo7F2zReKUb/ZolzUPIcurs/STHXMEery4vhcWy2PqKHWtrnTwND+cNUOVIW
-	 l1Ce+avmzMfsiWhzqGiKt+XJ0TQSqfoA+5vdiyZQztgIFlYTwbov0cDtS+bq1tBe6X
-	 ek7FY4YNXMNxw==
+	b=gFSJ+Jw5as8p8IhTtPFeWd1Gr8XPWbIrG29PF7IaNYTFOi6PtSaahf+Jmleih2n8+
+	 lbGP2ToQcfxLuskOnx5nhHfMjsRp0mgJ4O8xpHKDNCAZS4nNGT8im/UmJFeHt0tDbv
+	 7HhTrvCPK5PufFyNcWOIgV8Zw5u+u2AqtoCHjzV82YHs2SwQtGANUYk41OJIBsjLZt
+	 qjqE9I1bXM6thGcFw9XGBTLNsNTW0LQGxb21mD+dm2YL4lSl0qPkAvuDxcVowyiRES
+	 aAmdJsVuD4mDIdHmhA8gn38IhIWEGv2Sa5+wGPpnfLMDEv0q5S6INn5L9UhnCf+6a8
+	 CGW1nG9RGGpCA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jurica Vukadin <jura@vukad.in>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Gabe Teeger <gabe.teeger@amd.com>,
+	Matthew Stewart <matthew.stewart2@amd.com>,
+	Chenyu Chen <chen-yu.chen@amd.com>,
+	Daniel Wheeler <daniel.wheeler@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	harry.wentland@amd.com,
+	sunpeng.li@amd.com,
+	Rodrigo.Siqueira@amd.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: usb-audio: Add mic volume quirk for Logitech Brio 100
-Date: Mon, 21 Dec 2026 12:03:51 -0500
-Message-ID: <20261221171316.1184659-916-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Bound DSC power gating loop by num_dsc
+Date: Mon, 21 Dec 2026 12:03:52 -0500
+Message-ID: <20261221171316.1184659-917-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,179 +77,310 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jurica Vukadin <jura@vukad.in>
+From: Gabe Teeger <gabe.teeger@amd.com>
 
-[ Upstream commit a46d9d8ed0e85e348075ab84bddd2388c28c5057 ]
+[ Upstream commit ad726d863900eb0de0f03fae5b9cabd214263343 ]
 
-Like several other Logitech webcams, Brio 100 reports a 6144 step
-volume resolution:
+pg_cntl42_dsc_pg_status(i) should be bounded by the number of dsc,
+which is different from the number of DPP on dcn42b.
 
-usb 5-3: new high-speed USB device number 4 using xhci_hcd
-usb 5-3: New USB device found, idVendor=046d, idProduct=094c, bcdDevice=99.14
-usb 5-3: New USB device strings: Mfr=0, Product=2, SerialNumber=1
-usb 5-3: Product: Brio 100
-usb 5-3: SerialNumber: 2349LZ51Y668
-usb 5-3: Warning! Unlikely big volume step count (=6144), linear volume or wrong cval->res?
-usb 5-3: [5] FU [Mic Capture Volume] ch = 1, val = 1536/7680/1
-
-Signed-off-by: Jurica Vukadin <jura@vukad.in>
-Link: https://patch.msgid.link/20261015201820.10278-1-jura@vukad.in
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Reviewed-by: Matthew Stewart <matthew.stewart2@amd.com>
+Signed-off-by: Gabe Teeger <gabe.teeger@amd.com>
+Signed-off-by: Chenyu Chen <chen-yu.chen@amd.com>
+Tested-by: Daniel Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This should go to 7.3.y. It adds two lines to an existing hardware quirk
-table for a Logitech webcam, using a flag that the tree already has and
-that eight sibling Logitech webcams already carry.
+**Backport `ad726d863900` to the checked-out v7.3.6 tree.** DCN42B has
+four display pipes and three Display Stream Compression (DSC) engines.
+During hardware initialization and D0 resume, the local driver queries
+DSC instance 3. Its register-table entry is zero, so the normal
+register-read path reads GPU register offset zero and records the result
+as the power state of a nonexistent engine. The four-line fix removes
+that access and applies cleanly. [DCN42B resource
+counts](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/resource/dc
+n42b/dcn42b_resource.c:745) · [Register table](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/pg/dcn42/dcn42_pg_cntl.h:41) · [DSC
+status reader](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/pg/dcn42/dcn42_pg_cntl.c:79)
 
-## Phase 1: Commit message forensics
-- **1.1** Subsystem is `ALSA: usb-audio`. The verb is "Add" and the
-  intent is to give the Brio 100 (046d:094c) the same mic-volume
-  resolution quirk as other Logitech webcams.
-- **1.2** Tags: author's Signed-off-by (Jurica Vukadin), Link to
-  patch.msgid.link/20261015201820.10278-1-jura@vukad.in, and Signed-off-
-  by from the maintainer, Takashi Iwai. There is no Reported-by, Tested-
-  by or Fixes tag.
-- **1.3** The bug: the device reports Mic Capture Volume as range
-  1536..7680 with a resolution of 1. That is 6144 steps, so probe prints
-  "Warning! Unlikely big volume step count (=6144)" and users get an
-  unusably fine mic volume control. The dmesg in the message comes from
-  real hardware.
-- **1.4** This is a hardware quirk in an exception category, not a
-  hidden fix.
+### Phase 1 — Commit message
 
-## Phase 2: Diff analysis
-- **2.1** `sound/usb/quirks.c`, +2/-0. It adds one `DEVICE_FLG` entry to
-  `quirk_flags_table[]`. Single-file and surgical.
-- **2.2** Before: 046d:094c only matches the Logitech `VENDOR_FLG` entry
-  (`QUIRK_FLAG_CTL_MSG_DELAY_1M`). After: it matches the device entry,
-  which sets `CTL_MSG_DELAY_1M | MIC_RES_384`.
-- **2.3** Hardware workaround. `snd_usb_init_quirk_flags_table()`
-  returns on the first match, so a device entry hides the vendor entry.
-  The new entry therefore repeats `CTL_MSG_DELAY_1M` and loses nothing.
-  `volume_control_quirks()` in `mixer.c` then sets `cval->res = 384` for
-  the "Mic Capture Volume" control only.
-- **2.4** Obviously correct, and identical to the neighbouring entries
-  (C200, C500, C600, C210, C270, C310, C510, C525, Quickcam Fusion). It
-  cannot affect any other device.
+- **1.1 Record:** Subsystem `drm/amd/display`. Action verb `Bound`. The
+  stated intent is to limit DSC power-status queries to the number of
+  DSC engines.
+- **1.2 Record:** All five trailers, in order, are `Reviewed-by: Matthew
+  Stewart <matthew.stewart2@amd.com>`, `Signed-off-by: Gabe Teeger
+  <gabe.teeger@amd.com>`, `Signed-off-by: Chenyu Chen <chen-
+  yu.chen@amd.com>`, `Tested-by: Daniel Wheeler
+  <daniel.wheeler@amd.com>`, and `Signed-off-by: Alex Deucher
+  <alexander.deucher@amd.com>`.
+- **1.3 Record:** The author identifies the root cause as the different
+  DSC and DPP counts on DCN42B. The message gives no kernel version,
+  user-visible symptom, crash trace, or reproducer.
+- **1.4 Record:** “Bound” describes a hardware-access correctness fix.
+  The local capability and register tables independently confirm the
+  error.
 
-## Phase 3: Git history
-- **3.1** The quirk table and `QUIRK_FLAG_MIC_RES_384` exist in this
-  tree: `usbaudio.h:325`, `mixer.c:1097`. The flag is older than this
-  tree (exact version not checked), so this is pure device enablement.
-- **3.2** No Fixes tag.
-- **3.3** It is standalone. A sibling commit, 658109ba39303 "Add mic
-  resolution quirk for Logitech Webcam C200" (upstream 874323b68c93c,
-  Cc: stable), is already in 7.3.y and fixes the same 1536/7680/1
-  symptom.
-- **3.4** The author is an outside contributor; the commit went through
-  the ALSA maintainer.
-- **3.5** No dependencies. `git apply --check` of upstream a46d9d8ed0e85
-  succeeds on v7.3.6.
+### Phase 2 — Diff
 
-## Phase 4: Mailing list
-- **4.1** `b4 dig -a` finds one revision only (v1, 2026-10-15). Takashi
-  replied "Applied to for-next branch. Thanks." There were no
-  objections.
-- **4.2** Sent to Takashi Iwai with linux-sound@vger.kernel.org on Cc.
-- **4.3** There is no separate bug report; the dmesg in the commit is
-  the reporter's own.
-- **4.4** Single patch, not part of a series.
-- **4.5** My `lei` query of the stable list was badly scoped and
-  returned unrelated x86 threads, so stable-list discussion is
+- **2.1 Record:** One file,
+  `drivers/gpu/drm/amd/display/dc/pg/dcn42/dcn42_pg_cntl.c`, with **4
+  additions and 0 deletions**. `pg_cntl42_init_pg_status()` is the only
+  function changed.
+- **2.2 Record:** The first hunk includes `resource.h`, which defines
+  `struct resource_caps`. The second ends the HUBP/DPP loop after its
+  per-pipe work and gives the DSC status read and cache update their own
+  `num_dsc` loop. This changes normal initialization.
+- **2.3 Record:** The fourth iteration selects the explicit `case 3` for
+  `DOMAIN19_PG_STATUS`. DCN42B omits that register from its static
+  table. Index 3 fits the six-element software array, so the
+  demonstrated fault is the wrong register read and the resulting state
+  recorded for DSC3. [Status switch](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/pg/dcn42/dcn42_pg_cntl.c:83) ·
+  [Cache declaration](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/inc/hw/pg_cntl.h:35)
+- **2.4 Record:** Regression risk is low. The new bound matches DSC
+  object construction. On plain DCN42, pipe fuses can reduce
+  `pipe_count` while the driver still constructs DSCs up to `num_dsc`.
+  The separate loop follows the resource model in that case too. [DCN42
+  pipe fuses](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/resou
+  rce/dcn42/dcn42_resource.c:1997) · [DSC
+  construction](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/res
+  ource/dcn42/dcn42_resource.c:2334)
+
+### Phase 3 — Git history
+
+- **3.1 Record:** Blame attributes the shared loop to `bd096a56da7c`,
+  first released in v7.1. `a3d3758b2ee1` introduced the four-pipe,
+  three-DSC resource table, and `0a5e0416e191` wired DCN42B into Display
+  Core. Both first appeared in v7.2 and are ancestors of local `HEAD`.
+- **3.2 Record:** The candidate has no `Fixes:` target. Blame and
+  release-tag ancestry establish the history above.
+- **3.3 Record:** Local file history includes changes to DSC clock
+  handling (`7874b9d6c59d`) and power-gating skip logic
+  (`19e01bbaa1e5`). The original initialization loop survives both. The
+  candidate was posted as patch 43 of 66.
+- **3.4 Record:** Gabe Teeger is a recurring AMD display contributor
+  whose local history includes DCN42B clock and power-management
+  changes. Reviewer Matthew Stewart authored the DCN42B resource-table
+  commit. Alex Deucher is listed as an AMDGPU maintainer.
+- **3.5 Record:** The immediately preceding upstream commit,
+  `b788a0cfb256`, enables power gating by default on DCN42B. It is
+  absent from local `HEAD` and **is not a prerequisite**. The local
+  `ignore_pg` setting guards power transitions. The hardware
+  initialization path calls `init_pg_status` whenever the controller and
+  callback exist. [Initialization call](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/hwss/dcn42/dcn42_hwseq.c:300)
+
+### Phase 4 — Mailing list
+
+- **4.1 Record:** `b4 dig`, including `-a` and `-w`, returned server
+  errors. The archive mirror yielded the September 8 submission. Its raw
+  email and the Git commit have the same patch ID,
+  `81f2baa3d329e3ea9c5fcba306f02c430caa858c`. The exact-subject archive
+  search returned one posting, and the thread shows zero direct replies
+  to patch 43. I found no later revision, objection, or requested
+  change. [Original patch email](https://lore-kernel.gnuweeb.org/amd-
+  gfx/20260908113338.2433445-44-chen-yu.chen@amd.com/)
+- **4.2 Record:** The patch went to `amd-gfx`, with both listed Display
+  Core maintainers, Harry Wentland and Leo Li, copied. Matthew Stewart
+  supplied the review. Daniel Wheeler reported testing the series on two
+  APU and two discrete-GPU systems, including DSC display configurations
+  and suspend/resume. The report does not identify a DCN42B test
+  machine. [Patch recipients](https://lore-kernel.gnuweeb.org/amd-
+  gfx/20260908113338.2433445-44-chen-yu.chen@amd.com/) · [Test
+  report](https://mail-archive.com/amd-
+  gfx%40lists.freedesktop.org/msg151294.html)
+- **4.3 Record:** No `Reported-by:` or bug-report link appears in the
+  commit. I found no separate report establishing a visible display
+  failure or an affected-user count.
+- **4.4 Record:** Patch 42 changes power-gating defaults. Patch 43
+  corrects status enumeration. The local call path and clean-apply check
+  establish that patch 43 stands alone. [Series cover
+  letter](https://mail-archive.com/amd-
+  gfx%40lists.freedesktop.org/msg150888.html)
+- **4.5 Record:** Stable-archive searches for the subject and
+  `pg_cntl42_dsc_pg_status` returned no matches. I found no stable-
+  specific nomination or objection.
+
+### Phase 5 — Code semantics
+
+- **5.1 Record:** The changed function is `pg_cntl42_init_pg_status()`.
+  Its DSC status helper is unchanged.
+- **5.2 Record:** `pg_cntl42_create()` installs the initializer in the
+  controller function table. DCN42B inherits `dcn42_init_hw()`, which
+  invokes that callback. [DCN42B sequencer setup](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/hwss/dcn42b/dcn42b_init.c:12)
+- **5.3 Record:** The initializer queries HPO, I/O clocks, DIO, memory,
+  HUBP/DPP, DSC, and plane/OTG status. The affected call goes through
+  `pg_cntl42_dsc_pg_status()` → `REG_GET` → `generic_reg_get()` →
+  `dm_read_reg_func()`. With the optional address-zero diagnostic
+  disabled by default, the read proceeds to `cgs_read_register()`.
+  [Register helper](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/dc_helper.c:128) · [Register
+  accessor](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:6676)
+- **5.4 Record:** At bring-up, `dm_hw_init()` → `amdgpu_dm_init()` →
+  `dc_hardware_init()` reaches `dcn42_init_hw()`. On resume,
+  `dm_resume()` → `dc_set_power_state(D0)` reaches the same initializer.
+  Neither path requires an active DSC stream. [Bring-up
+  call](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:692) · [D0
+  call](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/core/dc.c:6514)
+- **5.5 Record:** DCN42 DSC power-up and power-down loops already use
+  `num_dsc`, as does DCN42B DSC creation. DCN35 has a similar combined
+  initialization loop. I did not establish a count mismatch there.
+  [Power-down loop](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/hwss/dcn42/dcn42_hwseq.c:887) ·
+  [DCN42B DSC creation](/home/sasha/linux-cve/drivers/gpu/drm/amd/displa
+  y/dc/resource/dcn42b/dcn42b_resource.c:2310)
+
+### Phase 6 — Local applicability
+
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138`. The checked-out file contains the original
+  `pipe_count` loop, and the DCN42B constructor sets four pipes and
+  three DSCs.
+- **6.2 Record:** `HEAD` and the candidate’s parent have the identical
+  affected-file blob, `2c87e33e909ee`. `git apply --check --verbose`
+  passed. The patched translation unit also compiled against the local
+  headers in an isolated single-object check.
+- **6.3 Record:** The local file history and source show no equivalent
+  correction. The existing DCN42B register-table fixes leave the
+  erroneous fourth query reachable.
+
+### Phase 7 — Subsystem
+
+- **7.1 Record:** **IMPORTANT, hardware-specific.** The affected code
+  belongs to AMDGPU Display Core. The DCN42 power-controller object is
+  built under `CONFIG_DRM_AMD_DC_FP`. [Build rule](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/pg/Makefile:26)
+- **7.2 Record:** The local subsystem is active. Its most recent 20
+  commits include DCN42 bandwidth, register-access, resume, and display
+  sequencing fixes.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** The verified affected population is systems using the
+  DCN42B display path. The assessment applies to configurations that
+  build and use that driver.
+- **8.2 Record:** Hardware initialization or D0 resume suffices. The
+  fourth iteration follows deterministically from the local counts. No
+  timing race is required, and I verified no direct unprivileged syscall
+  trigger.
+- **8.3 Record:** **MEDIUM.** The concrete failure is a read at the
+  wrong GPU register offset and a cached power status for an absent
+  engine. A panic, hang, corruption, or visible display outage remains
   unverified.
+- **8.4 Record:** The benefit outweighs the low regression risk. The fix
+  eliminates a repeatable invalid hardware query while preserving all
+  four HUBP/DPP queries. A callback test using both initializer bodies
+  confirmed the exact indices visited.
 
-## Phase 5: Semantic analysis
-- `snd_usb_init_quirk_flags_table()` runs once per device at USB audio
-  probe. `volume_control_quirks()` runs when mixer controls are built,
-  and only changes the control named "Mic Capture Volume".
-- The trigger is plugging in a Brio 100, which any user can do. Eight
-  sibling Logitech entries with the same flags are visible in the table.
+### Phase 9 — Synthesis
 
-## Phase 6: Local tree
-- **6.1** The tree is v7.3.6. Without this entry the Brio 100 gets res=1
-  and 6144 steps here.
-- **6.2** The patch applies cleanly; only the line offset differs
-  (around line 2281 locally, 2509 upstream).
-- **6.3** 0x094c does not appear anywhere in `quirks.c` or `mixer.c`, so
-  the device is not covered another way.
+- **9.1 Record:** Evidence for backporting includes a reachable local
+  defect, the missing register entry, an exact preimage match, the
+  successful object build, focused callback testing, and upstream review
+  and series testing. The limits are the hardware-specific scope and the
+  lack of a documented end-user symptom or identified DCN42B hardware
+  test.
+- **9.2 Record:** The six stable criteria evaluate as follows.
 
-## Phase 7: Subsystem
-USB audio. The impact is peripheral but on popular consumer hardware,
-and the quirk table is updated often and is routinely backported.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | The bound matches resource
+  construction. The callback test verifies coverage, and AMD tested the
+  series. |
+  | Fixes a real bug | PASS | The existing fourth iteration requests
+  status from an absent DSC register. |
+  | Important issue | PASS | A routine hardware-initialization path
+  reads the wrong GPU register. Severity is medium. |
+  | Small and contained | PASS | Four added lines, one file, one
+  function’s behavior. |
+  | No new feature or API | PASS | The change uses an existing
+  capability field and preserves the callback interface. |
+  | Applies to this tree | PASS | Identical preimage, successful apply
+  check, successful object compilation. |
 
-## Phase 8: Impact and risk
-- **8.1** Only owners of the Logitech Brio 100.
-- **8.2** Every time the device is probed.
-- **8.3** No crash or data loss. The probe warning appears and the mic
-  gain control is nearly useless (6144 tiny steps). Severity is LOW to
-  MEDIUM, a usability problem with real hardware.
-- **8.4** Risk is near zero: a table entry that matches one VID:PID,
-  with flags already proven on eight siblings. The benefit is a correct
-  mic control for a current-model webcam.
+- **9.3 Record:** This is a hardware-specific correctness fix in an
+  existing driver. It qualifies under the ordinary real-bug criterion
+  without an exception.
+- **9.4 Record:** Backport the candidate alone to v7.3.6.
 
-## Phase 9: Synthesis
-- **For:** a quirk for a real device with real dmesg evidence, two
-  lines, applies cleanly, uses existing infrastructure. The C200 quirk
-  for the same symptom was explicitly marked for stable and is already
-  in 7.3.y.
-- **Against:** no crash or corruption, and the maintainer put it in for-
-  next rather than for-linus.
-- **Stable rules:**
-  1. Obviously correct: PASS.
-  2. Fixes a real bug: PASS (dmesg from the reporter's hardware).
-  3. Important: PASS through the hardware-quirk exception.
-  4. Small: PASS (+2).
-  5. No new features or APIs: PASS.
-  6. Applies here: PASS.
-- **Exception category:** hardware quirk for a device whose driver
-  already exists.
+### Verification
 
-## Verification
-- [Phase 1] Read upstream a46d9d8ed0e85 in origin/master: tags as
-  listed; first contained in next-20261016.
-- [Phase 2] Confirmed `snd_usb_init_quirk_flags_table()` returns on the
-  first match and that `VENDOR_FLG(0x046d)` carries only
-  `CTL_MSG_DELAY_1M`, so the new entry keeps it.
-- [Phase 2] Confirmed `volume_control_quirks()` in `mixer.c` sets
-  `cval->res = 384` only for "Mic Capture Volume".
-- [Phase 3] `git log -- sound/usb/quirks.c`: sibling 658109ba39303 (C200
-  quirk, upstream Cc: stable) is in v7.3.6.
-- [Phase 3] `git apply --check` of the upstream patch on v7.3.6
-  succeeds.
-- [Phase 4] `b4 dig -a`: v1 only. Thread mbox: Takashi's "Applied to
-  for-next branch", no objections.
-- [Phase 6] `git describe HEAD` = v7.3.6; `QUIRK_FLAG_MIC_RES_384` is
-  defined and used; 0x094c is absent.
-- UNVERIFIED: stable-list discussion (`lei` query mis-scoped). Impact on
-  PipeWire/PulseAudio is taken from the commit message and similar
-  commits, not tested.
-
-The lore download is still in `/tmp/brio100`: a safety check blocked my
-`rm -r` on it, so you can delete it yourself.
+- **Phase 1:** `git show --format=fuller` verified the subject, author,
+  body, and complete trailer list.
+- **Phase 2:** Git blob diff, `--numstat`, and source inspection
+  verified both hunks, the register switch, `MAX_PIPES`, both capability
+  tables, and DSC construction.
+- **Phase 3:** Line-limited `git blame`, path-limited file and author
+  logs, `git show`, release-tag ancestry checks, and `MAINTAINERS`
+  verified the origin, related commits, contributor roles, and
+  independent applicability.
+- **Phase 4:** Retried `b4` against lore and the mirror. Manual
+  retrieval recovered the raw patch, recipients, thread, and test reply.
+  `git patch-id --stable` matched email to commit. Subject, function,
+  and stable-list searches established the archive findings above.
+- **Phase 5:** `git grep`, `rg`, and source reads traced the
+  constructor, callback assignments, bring-up and resume callers,
+  register accessor, and sibling loops. Semcode was unavailable.
+- **Phase 6:** Checked the Makefile version, `git describe`, `rev-
+  parse`, file hashes, file history, `git diff --check`, and `git apply
+  --check`. The patched file compiled to an x86-64 object containing
+  `pg_cntl42_init_pg_status`. The checkout’s `.config` disables AMDGPU,
+  so the isolated compilation explicitly enabled the Display Core flags.
+- **Phase 7:** Inspected the display and power-controller Makefiles,
+  `MAINTAINERS`, and the last 20 path-limited display commits.
+- **Phase 8:** Compiled and ran the original and patched initializer
+  bodies with instrumented status callbacks. For four pipes and three
+  DSCs, DSC calls fell from four to three while HUBP/DPP calls stayed at
+  four. Four pipes and four DSCs produced four calls in both versions.
+  With three pipes and four DSCs, the patched version queried all four
+  DSCs. These were callback tests without physical hardware.
+- **Phase 9:** Checked the findings against the [local stable kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:8). The decision rests on the verified invalid register
+  access. Hardware-specific test coverage, downstream symptoms, and
+  affected-user counts remain unverified.
 
 **YES**
 
- sound/usb/quirks.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/gpu/drm/amd/display/dc/pg/dcn42/dcn42_pg_cntl.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index 7f5e2cd9c1786..c7ab7284ae5dd 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -2447,6 +2447,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
- 		   QUIRK_FLAG_GET_SAMPLE_RATE | QUIRK_FLAG_CTL_MSG_DELAY_1M),
- 	DEVICE_FLG(0x046d, 0x08ca, /* Logitech Quickcam Fusion */
- 		   QUIRK_FLAG_CTL_MSG_DELAY_1M | QUIRK_FLAG_MIC_RES_384),
-+	DEVICE_FLG(0x046d, 0x094c, /* Logitech Brio 100 */
-+		   QUIRK_FLAG_CTL_MSG_DELAY_1M | QUIRK_FLAG_MIC_RES_384),
- 	DEVICE_FLG(0x046d, 0x0991, /* Logitech QuickCam Pro */
- 		   QUIRK_FLAG_CTL_MSG_DELAY_1M | QUIRK_FLAG_IGNORE_CTL_ERROR |
- 		   QUIRK_FLAG_MIC_RES_384),
+diff --git a/drivers/gpu/drm/amd/display/dc/pg/dcn42/dcn42_pg_cntl.c b/drivers/gpu/drm/amd/display/dc/pg/dcn42/dcn42_pg_cntl.c
+index 2c87e33e909ee..79f1b79eacc24 100644
+--- a/drivers/gpu/drm/amd/display/dc/pg/dcn42/dcn42_pg_cntl.c
++++ b/drivers/gpu/drm/amd/display/dc/pg/dcn42/dcn42_pg_cntl.c
+@@ -6,6 +6,7 @@
+ #include "core_types.h"
+ #include "dcn42_pg_cntl.h"
+ #include "dccg.h"
++#include "resource.h"
+ 
+ #define TO_DCN_PG_CNTL(pg_cntl)\
+ 	container_of(pg_cntl, struct dcn_pg_cntl, base)
+@@ -582,7 +583,10 @@ void pg_cntl42_init_pg_status(struct pg_cntl *pg_cntl)
+ 		block_enabled = pg_cntl42_hubp_dpp_pg_status(pg_cntl, i);
+ 		pg_cntl->pg_pipe_res_enable[PG_HUBP][i] = block_enabled;
+ 		pg_cntl->pg_pipe_res_enable[PG_DPP][i] = block_enabled;
++	}
+ 
++	/* DSC count can be lower than pipe count (e.g. DCN42B has 4 pipes, 3 DSCs) */
++	for (i = 0; i < (unsigned int)pg_cntl->ctx->dc->res_pool->res_cap->num_dsc; i++) {
+ 		block_enabled = pg_cntl42_dsc_pg_status(pg_cntl, i);
+ 		pg_cntl->pg_pipe_res_enable[PG_DSC][i] = block_enabled;
+ 	}
 -- 
 2.53.0
 
