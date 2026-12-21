@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874798;
-	b=ywQ5Kghc1o5jrr0zLCj+8bTkYq/PEiv0ujT1FuF9+nq+iZs1xDlFIBaA8dVdKqfxc/7o
-	 IphbOQRbdilkduaO+bn8AEB3565daWeaQOONJb7k/JIQnL+mW8bJi/Z9kXB5foi5jwGz4
-	 HZR/+M/UipcycDxN/0gKP0VKK41431z3O5OUkEm+gnGQUnPAekUUjPMykndGZlVwl76Ty
-	 t6GdcYHt5NLxJgz08wHbB7SlYsjncdyWRZNjeYMieb1158x6RoYethtneiNaWXxx27HF3
-	 /6qJhM4+qUHYjlR0j5jA64Ynq6EMIfvB8J1h5DZYz0AVJFeSXh/pgVm3p5/Pb8mFvaA==
+	t=1797874800;
+	b=LX+u2EFbNBfpRN0ztCrCRPPQp+gC+Sz1N0c7kXRcHctqiGFySa/ooP11eREsEZ+C/y1v
+	 F0XkDJfRIFToAb3wLCtjHyq1DaXU3Cr80xpyL+owihxPikT8krxfpvFCP9ulxb4EkNyRi
+	 VUPlF1vfrLU2vnJil0XofuKFPnWSdaSAiJQk19j+9ngHT+yH/ljLMhX4IZIAsLSNhBDaM
+	 H9lqIwZsGAJYSeHXzBE+aanC+6jBKf6LsPndRUG0ANrAhHXo56YiVwJl48opIap8PERQK
+	 BAxUmmPyYE3usjlEIJZRhCxWfjpyPY3UqJoE4Y8IxQ1B1UkS4swJHcuAddjj1FDFqqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874798;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874800;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=/CiPTOa4Fl5E3OfMXR2+wnZmN2K4u+Jwxwr6I8MYk9I=;
-	b=X5bF+4fwr5VOXvkyPaY+9LhzYYYmISaqe5dnI588N9o0Al27RV7QOWRqIlqhWzmSwkUn
-	 4SgCFzcftbrUc5nL8ZhCz/zQ/uvqLSz4g32cKvtefClBU98G2eYwB3Zw2VMV2OaJV6E74
-	 eFQMROEo5mHbyr6uFNiauAcMUQQ/9ZbDEjcED7TX36GBlxGnupFk7wU8fsRntr01HHA9M
-	 gI4B6r2AB/ejeiKnVSIYmwvSRPMqWsf4cRCQm+nBapgCNXWrOiPkG/JfcawQPh9AauTyz
-	 v0NcfWtCb++rzdbrWBABRK8SVEx0zSVOhKghpIy7WY6vIofkOzv9VkAjFZsy0x5UIiw==
+	bh=Jc8YMOJ8AgiCNoCJqcdLKby12pjw8/laGpF7oiyE43E=;
+	b=DqL0VgrT0OryCDkDZmVDmbMqcCuQZ+/vsTVVr9hoza6wqiv/jeusq4ZOvU7ZCNhsce9B
+	 TzHyCMW2RL1cE5s4ADttvtJhfUEVsxzCXTrgSCCAbAYmtVBM81awzLCrPTmNrWRZo9qEc
+	 wnhkwv52C/wRhSeyBOSaU3zw4b6Fqt/VG5o4Acv+FiqGRt4Yf8BHwAu8cn1277aFfRFcp
+	 CRt82a/Sry0e3VZwY11r0PX1SOWdHrwhlflqxETNkdC88/KYMKkVSwiqfUL3Hh6aTQZvg
+	 rJPh8pfEOw7a4FuQ4cgI1FZDCYucoNqpro4mSmP5cJ6k4iUI9IzcmsdQDjBeRrcNo2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PORBi7k/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dl64kKuB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B076A614B294;
-	Mon, 21 Dec 2026 17:39:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDFA760BAC15;
+	Mon, 21 Dec 2026 17:40:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PORBi7k/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5124B1F000E7;
-	Mon, 21 Dec 2026 17:39:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dl64kKuB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C3DB1F000E7;
+	Mon, 21 Dec 2026 17:39:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874798;
-	bh=/CiPTOa4Fl5E3OfMXR2+wnZmN2K4u+Jwxwr6I8MYk9I=;
+	s=k20260515; t=1797874800;
+	bh=Jc8YMOJ8AgiCNoCJqcdLKby12pjw8/laGpF7oiyE43E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PORBi7k/z14l1QQgdAivqJL3z3lvQu8H5QkR3z853yvo4n8OiWMFWW8CSaQxGl+/P
-	 TNWRh8UI7KHjZNUFT92y6l/q1UfMwy3d/d+9+l2ElFCCO7Gf9KpryLbiatuBVNEu0a
-	 7ePIOpDA/dYrc6BVdxp4iaFz4yKpLsX1SaopoGOMrEVhX3XZH3GZSsKcq7tB7quspm
-	 obawJnBxoDuwB3NPj2I0tTvAM1Wd9cQGA6K9ikABEqaDSUh+SkWschcNp02xvg6yAg
-	 COwf2jmzJB2El9IZIEmBixgEvHpdXKAHC7HQVNrH+dCpo9XD3zHmCy60cRIWYi5HHK
-	 Tj+zVV4gDp5CA==
+	b=Dl64kKuBz02iXdJaOUeWnmvW9e8yOxJm5iV31aGNIRK7VVApDMMyTlNqt2gJzobGc
+	 BJv10azm9+3mXx4V+yfF1GLM7vpjGgt0HsqWuRFOmFxp0682tPw4mPRwqjQXDUGFB+
+	 JATNgtvIVogPK0+o3DvEkqBzdH09MJTjFTmyWydnXJMFHhTXUn2R2qQLcjZDKyrRgQ
+	 4dWTfuXnQm3C4j349ugCciBAByWCpiKC1yN8iDPgoJ2rg4mkjIoyzNyU6pS4HoYJ0X
+	 ZuTGQIt99+Jx5taiR1GeZoiifKL+0jvX69M5qOuS+snE7DizbjNj0omZheM2kTALWe
+	 hxDczASsmAjcA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Omar Ramadan <omar@blockcast.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	ap420073@gmail.com,
+	johannes@sipsolutions.net,
 	davem@davemloft.net,
 	edumazet@google.com,
+	kuba@kernel.org,
 	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] amt: mark relay data as a UDP tunnel packet before sending it
-Date: Mon, 21 Dec 2026 12:03:01 -0500
-Message-ID: <20261221171316.1184659-866-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: mac80211: don't read runt headers in injection
+Date: Mon, 21 Dec 2026 12:03:02 -0500
+Message-ID: <20261221171316.1184659-867-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,362 +74,320 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Omar Ramadan <omar@blockcast.net>
+From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit 47bb8dfbe1d214d6031fdd7b9215e381d9675f73 ]
+[ Upstream commit a5f361bc57aed2beb44580474fbe05c610df32a5 ]
 
-amt_send_multicast_data() encapsulates the multicast packet in
-AMT + UDP + IP headers, but unlike other UDP tunnels it never calls
-udp_tunnel_handle_offloads().
+For injection we only check the header is in the skb
+head, but e.g. ACK/CTS are really short, and we then
+try to use A2 anyway. Require A1 (no S1G extension
+frames) and use A2 only when present.
 
-If tx checksum offload is enabled on the amt device (off by default),
-GSO packets (e.g. from a UDP_SEGMENT sender) reach amt_dev_xmit()
-unsegmented. They are then sent with neither skb->encapsulation nor
-SKB_GSO_UDP_TUNNEL_CSUM set, and the lower device drops them:
-__udp_gso_segment() fails because csum_start does not match the
-(outer) transport header.
-
-Call udp_tunnel_handle_offloads(skb, true), as other UDP tunnels do.
-udp_csum is true because udp_tunnel_xmit_skb() is called with
-nocheck == false.
-
-Also reset the mac header of the copy before recording the inner
-headers. amt_dev_xmit() pulled the Ethernet header without moving
-mac_header, so inner_mac_header would point 14 bytes before the
-inner IP header. That makes tnl_hlen negative in
-__skb_udp_tunnel_segment().
-
-Suggested-by: Eric Dumazet <edumazet@kernel.org>
-Signed-off-by: Omar Ramadan <omar@blockcast.net>
-Link: https://patch.msgid.link/20261004161200.27196-2-omar@blockcast.net
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Assisted-by: LLM
+Link: https://patch.msgid.link/20261005224950.0f3c3e88abde.I03477f2444a9f2cb2888d00320ac7c4504f150a3@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `47bb8dfbe1d2` to the checked-out v7.3.6 tree.** An AMT relay
-with transmit checksum offload enabled can drop an entire multicast UDP
-burst. The author measured **0 of 900 datagrams delivered before the fix
-and 900 of 900 afterward** for both IPv4 and IPv6 inner traffic. The
-affected code is present in v7.3.6. The ten-line patch applies cleanly,
-and I compiled the patched driver object against this checkout. The
-delivery measurements are the author’s, not a local runtime result.
-[Original test results](https://lore.kernel.org/netdev/20261004161200.27
-196-2-omar@blockcast.net/)
+**Backport `a5f361bc57ae` to the checked-out Linux v7.3.6 tree**
+(`1a0388846138`). Its monitor transmit path can compare a six-byte
+transmitter address that an ACK or CTS frame does not contain. The patch
+preserves those frames, skips the invalid comparison, and requires
+enough linear data for the first address. Both hunks apply cleanly. The
+patched source compiled, and an isolated test of the two guards passed
+8,060,928 cases.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `amt`, action *mark*. The intent is to
-  identify outgoing relay multicast data as a checksummed UDP tunnel
-  packet before segmentation.
-- **1.2 Record:** The committed trailers are `Suggested-by: Eric Dumazet
-  <edumazet@kernel.org>`, `Signed-off-by: Omar Ramadan
-  <omar@blockcast.net>`, `Link:
-  https://patch.msgid.link/20261004161200.27196-2-omar@blockcast.net`,
-  and `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. There are no
-  `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
-  stable `Cc` trailers. [Upstream
-  commit](https://git.kernel.org/netdev/net-next/c/47bb8dfbe1d2)
-- **1.3 Record:** The author describes two errors. The relay omits the
-  tunnel offload metadata, so ordinary UDP segmentation compares the
-  inner checksum start with the outer transport header and rejects the
-  packet. Also, stripping Ethernet leaves the saved MAC header 14 bytes
-  behind the inner IP header. The message names the failing functions
-  and the non-default trigger. It gives no affected release number or
-  crash trace.
-- **1.4 Record:** This is an explicit packet-delivery fix despite the
-  subject verb *mark*. The body identifies where packets are dropped,
-  and the submission supplies receiver counts.
+- **1.1 Record:** `wifi: mac80211`; action “don't read”; intent is to
+  prevent address reads beyond short injected headers.
+- **1.2 Record:** The complete trailers are `Assisted-by: LLM`, `Signed-
+  off-by: Johannes Berg <johannes.berg@intel.com>`, and the `Link:` to
+  the [original submission](https://patch.msgid.link/20261005224950.0f3c
+  3e88abde.I03477f2444a9f2cb2888d00320ac7c4504f150a3@changeid). There
+  are no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`,
+  or stable `Cc` trailers.
+- **1.3 Record:** The author identifies a mismatch between checking the
+  frame’s computed header length and subsequently assuming a second
+  address exists. ACK and CTS are the stated examples. The message gives
+  no affected release, crash trace, or observed user symptom.
+- **1.4 Record:** This is an explicit bounds fix. The invalid read is
+  identifiable directly from the comparison and the header layout.
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file, one function, one hunk. `drivers/net/amt.c`,
-  `amt_send_multicast_data()`, **+10/−0**, including the comment and
-  blank line. [Local transmit function](/home/sasha/linux-
-  cve/drivers/net/amt.c:1062)
-- **2.2 Record:** Previously the relay copied the packet, saved its
-  existing header offsets, and proceeded to route lookup. The patch
-  resets the copy’s MAC header to the start of the inner IP packet,
-  saves the inner headers, then calls `udp_tunnel_handle_offloads(skb,
-  true)`. On error it frees that copy and returns before acquiring a
-  route. The caller retains ownership of the original packet.
-- **2.3 Record:** This is a transmit-metadata correctness bug. For GSO,
-  the helper sets encapsulation and adds `SKB_GSO_UDP_TUNNEL_CSUM`. That
-  matches AMT’s existing `nocheck=false`. The MAC reset is independently
-  necessary. The tunnel segmenter measures from outer UDP to inner MAC.
-  UDP plus the AMT data header spans 10 bytes. Retaining the stripped
-  14-byte Ethernet offset gives **−4** where the segmenter needs **10**.
-  [Offload helper](/home/sasha/linux-cve/include/net/udp_tunnel.h:202) ·
-  [Tunnel-length calculation](/home/sasha/linux-
-  cve/net/ipv4/udp_offload.c:172)
-- **2.4 Record:** Both changes address a specific failure. In the
-  author’s two runs with only the MAC reset omitted, packets still
-  dropped and the debug kernel warned. The main residual risk is that a
-  non-GSO `CHECKSUM_PARTIAL` packet also gains the encapsulation flag,
-  which affects the lower device’s checksum-offload decision. The author
-  tested this path with software egress checksumming. [Test notes](https
-  ://lore.kernel.org/netdev/20261004161200.27196-2-omar@blockcast.net/)
+- **2.1 Record:** One file, `net/mac80211/tx.c`, with 5 insertions and 2
+  deletions in `ieee80211_monitor_start_xmit()`. Both hunks affect
+  monitor transmission. [Local function](/home/sasha/linux-
+  cve/net/mac80211/tx.c:2427)
+- **2.2 Record:** The first hunk changes the minimum linear data after
+  radiotap from `hdrlen` to `max(hdrlen, end of addr1)`. A shortfall
+  takes the existing skb drop path. The second hunk permits the
+  interface-address comparison only when `hdrlen` reaches the end of
+  `addr2`.
+- **2.3 Record:** A1 ends at byte 10 and A2 at byte 16.
+  `ieee80211_hdrlen()` returns 10 for ACK/CTS and 4 for extension
+  frames. The old comparison reads six bytes beyond an ACK/CTS header.
+  The new A2 guard uses the header length, so trailing bytes cannot be
+  mistaken for a transmitter address. [Header layout](/home/sasha/linux-
+  cve/include/linux/ieee80211.h:297) · [Header-length
+  calculation](/home/sasha/linux-cve/net/wireless/util.c:506) · [Address
+  comparison](/home/sasha/linux-cve/include/linux/etherdevice.h:381)
+- **2.4 Record:** The two checks address different requirements. A1
+  needs accessible linear bytes, while the A2 lookup needs a field that
+  belongs to the header. A complete ACK/CTS passes the first check and
+  skips the lookup. The patch adds no lock, allocation, or API. One
+  scope detail matters: it imposes a 10-byte linear minimum on extension
+  frames, without categorically rejecting every extension frame.
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the copy and immediate
-  `skb_reset_inner_headers()` to `cbc21dc1cfe9`, *amt: add data plane of
-  amt interface*. That commit also contains the Ethernet pull and the
-  offload feature declarations. Ancestry places it in v5.16-rc1 and
-  v5.16, outside v5.15, and in local `HEAD`. The omission dates to the
-  original data path. [Introducing
-  commit](https://git.kernel.org/linus/cbc21dc1cfe9)
-- **3.2 Record:** There is no `Fixes` trailer to follow. I independently
-  checked the introducing commit identified by blame.
-- **3.3 Record:** Recent local changes include `9cb035a90aa4` in
-  receive-side parsing, `afae89de73dd` in General Query delivery, and
-  `65c6e06d5aba` in socket storage. The multicast sender still contains
-  the original sequence. The candidate was patch 1 of 2. Patch 2 was a
-  userspace selftest.
-- **3.4 Record:** Omar Ramadan also authored the local receive-parser
-  and General Query changes. `MAINTAINERS` lists Taehee Yoo for AMT and
-  Eric Dumazet and Jakub Kicinski for general networking. [AMT
-  entry](/home/sasha/linux-cve/MAINTAINERS:1457) · [Networking
-  entry](/home/sasha/linux-cve/MAINTAINERS:19014)
-- **3.5 Record:** No prerequisite commit was identified. The local tree
-  provides both helpers, already includes the UDP tunnel header in
-  `amt.c`, and selects UDP tunnel support when AMT is enabled. The
-  companion selftest supplies no driver code. [AMT
-  Kconfig](/home/sasha/linux-cve/drivers/net/Kconfig:302)
+- **3.1 Record:** Blame through the function move traced the unguarded
+  A2 comparison to `25d834e16294`, first released in v2.6.28.
+  `5d9cf4a5d7d4` moved it into the current callback, and `b203ca39126b`
+  changed the comparison helper. The four-byte extension-header case
+  came from `1d47f1198d58`, first released in v5.10. Both lines of
+  history are present in this checkout.
+- **3.2 Record:** There is no `Fixes:` target to follow. The introducing
+  changes above were verified from their diffs and release ancestry.
+- **3.3 Record:** Local commit `6f63e919fe1e` changed the validation
+  from total skb length to linear head length. It still accepts a
+  complete 10-byte ACK/CTS before the unconditional A2 comparison.
+  Nearby changes `a9da56f46b23` and `4755b3876cba` address radiotap
+  iterator initialization and injected rates.
+- **3.4 Record:** Johannes Berg is the listed mac80211 maintainer. His
+  nearby commits include the iterator and rate fixes. The candidate
+  carries his sign-off. [MAINTAINERS](/home/sasha/linux-
+  cve/MAINTAINERS:15662)
+- **3.5 Record:** The candidate has no missing prerequisite here. A
+  later upstream change, `339564c7ac50`, rechecks the header *after*
+  radiotap FCS removal. That addresses a separate point at which the skb
+  can become shorter. Its additional check is absent locally and does
+  not protect the earlier A2 comparison.
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing list
 
-- **4.1 Record:** `b4 dig` matched v3 by patch ID and found v1 through
-  v3. Eric Dumazet suggested using the tunnel helper and targeting `net-
-  next` because TX checksum offload is disabled by default. The driver
-  logic stayed the same through review. The author revised the
-  explanation and comment for v2 and strengthened the selftest for v3. I
-  found no maintainer objection to the final driver change or explicit
-  stable nomination in those threads. [Eric’s suggestion](https://lore.k
-  ernel.org/netdev/CAL4Wiiqw_7Mxa5W1EQgw2=KpJNNxG=cBLXsHvpio29GvD1UKZg@m
-  ail.gmail.com/) · [Revision history](https://lore.kernel.org/netdev/20
-  261004161200.27196-1-omar@blockcast.net/)
-- **4.2 Record:** `b4 dig -w` confirmed that Taehee Yoo, Eric Dumazet,
-  Jakub Kicinski, David Miller, Paolo Abeni, Andrew Lunn, Simon Horman,
-  and Shuah Khan were included, along with `netdev`, `linux-kselftest`,
-  and `linux-kernel`. The record attributes the proposed approach to
-  Eric and the maintainer sign-off to Jakub.
-- **4.3 Record:** The author found the issue in code review, then
-  reproduced it in x86-64 KVM. The v3 selftest gave the expected results
-  in 20 of 20 runs per kernel. On the affected traffic the unpatched
-  relay’s egress drop counter rose by 100 per 900 datagrams. With the
-  fix, all 900 arrived with no reported gateway checksum errors. TX-off
-  and plain-datagram controls passed before and after. I found no
-  independent production incident or affected-user count. [Driver test n
-  otes](https://lore.kernel.org/netdev/20261004161200.27196-2-
-  omar@blockcast.net/) · [Selftest results](https://lore.kernel.org/netd
-  ev/20261004161200.27196-3-omar@blockcast.net/)
-- **4.4 Record:** Jakub declined the companion selftest as excessive.
-  His reply was specifically to patch 2. Review also identified a pre-
-  existing `SKB_GSO_FRAGLIST` rejection in `skb_copy_expand()`, before
-  the lines changed here. That separate case does not account for the
-  measured UDP segmentation failure. [Jakub’s reply](https://lore.kernel
-  .org/netdev/20261007190832.51d8e16a@kernel.org/) · [Local copy
-  guard](/home/sasha/linux-cve/net/core/skbuff.c:2519)
-- **4.5 Record:** Targeted stable-list searches for the subject and for
-  AMT with `UDP_SEGMENT` returned no matches. I could verify neither a
-  stable-specific nomination nor a stable-specific objection. The
-  explicit `net-next` preference is relevant evidence about the
-  trigger’s limited scope. [Author’s explanation of the target](https://
-  lore.kernel.org/netdev/20261004140123.94341-1-omar@blockcast.net/)
+- **4.1 Record:** `b4 dig` matched the exact patch ID to **09/10**,
+  posted October 5, 2026. Its revision search found v1 only. The
+  recovered thread contained the cover letter and ten patches, with no
+  review reply, objection, or stable nomination. [Patch
+  thread](https://lore.kernel.org/linux-wireless/20261005224950.0f3c3e88
+  abde.I03477f2444a9f2cb2888d00320ac7c4504f150a3@changeid/T/)
+- **4.2 Record:** `b4 dig -w` listed `linux-wireless@vger.kernel.org`
+  and Berg’s posting and Intel addresses. The appropriate list received
+  the patch. The thread supplies no independent review or test
+  endorsement.
+- **4.3 Record:** The cover letter attributes the series to private
+  Sashiko reports. The candidate links to its submission. I found no
+  public candidate-specific crash report, sanitizer result, or affected-
+  user count in the recovered material. [Series cover
+  letter](https://lore.kernel.org/linux-
+  wireless/20261005204950.2303430-12-johannes@sipsolutions.net/)
+- **4.4 Record:** The series covers several independent defects,
+  including radiotap parsing, rate validation, and beacon allocation.
+  Applying and compiling 09/10 alone on the local source verified its
+  standalone applicability.
+- **4.5 Record:** The archive search for the candidate wording surfaced
+  the wireless series and upstream pull traffic. Direct stable-archive
+  access returned HTTP 403, and the exact stable-list query through b4
+  returned HTTP 404. Stable-specific nomination or objection outside the
+  recovered thread remains unverified.
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** `amt_send_multicast_data()` is the only modified
+- **5.1 Record:** `ieee80211_monitor_start_xmit()` is the only modified
   function.
-- **5.2 Record:** Its sole direct caller is `amt_dev_xmit()`, AMT’s
-  `ndo_start_xmit`. It calls the sender in relay mode for multicast data
-  when a tunnel’s group matches the packet destination. [Relay branch
-  and call](/home/sasha/linux-cve/drivers/net/amt.c:1258)
-- **5.3 Record:** The sender obtains the tunnel socket under RCU, copies
-  the packet with `GFP_ATOMIC`, resolves the IPv4 outer route, pushes
-  the AMT header, records the inner IP protocol, and calls
-  `udp_tunnel_xmit_skb()`. That function resets the outer transport
-  header and sets the UDP checksum. [UDP tunnel
-  transmit](/home/sasha/linux-cve/net/ipv4/udp_tunnel_core.c:168)
-- **5.4 Record:** A UDP socket using `UDP_SEGMENT` can produce an
-  `SKB_GSO_UDP_L4` packet. With the relay configured for TX checksum
-  offload, it can reach AMT unsegmented. On software egress, the missing
-  tunnel metadata sends it through `__udp_gso_segment()`, whose
-  checksum-offset check returns `-EINVAL`. Transmit validation then
-  frees the packet and increments the device drop counter. This connects
-  the receiver’s missing packets to a specific local error path. [UDP
-  sender](/home/sasha/linux-cve/net/ipv4/udp.c:1156) · [Segmentation
-  dispatch](/home/sasha/linux-cve/net/ipv4/udp_offload.c:642) · [Offset
-  check](/home/sasha/linux-cve/net/ipv4/udp_offload.c:498) · [Transmit
-  validation](/home/sasha/linux-cve/net/core/dev.c:4115)
-- **5.5 Record:** BareUDP and Geneve both call
-  `udp_tunnel_handle_offloads()` before pushing the tunnel headers.
-  Geneve also resets the MAC header before recording its encapsulation
-  metadata. [BareUDP](/home/sasha/linux-cve/drivers/net/bareudp.c:355) ·
-  [Geneve](/home/sasha/linux-cve/drivers/net/geneve.c:1336)
+- **5.2 Record:** Its registered caller is the network-device transmit
+  operation. mac80211 installs `ieee80211_monitorif_ops` for
+  `NL80211_IFTYPE_MONITOR`. This is a transmit callback on a running
+  monitor interface. [Callback registration](/home/sasha/linux-
+  cve/net/mac80211/iface.c:1008) · [Interface setup](/home/sasha/linux-
+  cve/net/mac80211/iface.c:1986)
+- **5.3 Record:** The callback validates radiotap, computes the 802.11
+  header length, and uses `ether_addr_equal()` to select a local
+  interface. It subsequently performs channel checks, parses radiotap,
+  and calls `ieee80211_xmit()`. Transmit preparation uses A1 for station
+  and multicast handling. [Interface lookup](/home/sasha/linux-
+  cve/net/mac80211/tx.c:2502) · [Downstream A1 use](/home/sasha/linux-
+  cve/net/mac80211/tx.c:1292)
+- **5.4 Record:** Monitor injection is a documented userspace operation.
+  The packet-socket send path reaches device transmission and its
+  `ndo_start_xmit` callback. Creating that socket requires `CAP_NET_RAW`
+  in the user namespace governing the network namespace. [Injection
+  documentation](/home/sasha/linux-
+  cve/Documentation/networking/mac80211-injection.rst:7) · [Packet-
+  socket capability check](/home/sasha/linux-
+  cve/net/packet/af_packet.c:3404)
+- **5.5 Record:** `ieee80211_tx()` and `ieee80211_get_hdrlen_from_skb()`
+  already enforce a 10-byte total-length minimum elsewhere. The monitor
+  queue selector also checks the computed header length, but does not
+  perform this A2 interface lookup. None supplies the missing guard at
+  the comparison. [TX minimum](/home/sasha/linux-
+  cve/net/mac80211/tx.c:2013) · [Wireless helper](/home/sasha/linux-
+  cve/net/wireless/util.c:552) · [Monitor queue
+  selector](/home/sasha/linux-cve/net/mac80211/iface.c:980)
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The Makefile agrees. The affected function is present
-  at line 1062, and the uncorrected inner-header reset is at line 1083.
-  The workspace `.config` has AMT disabled, but the release source
-  supports it as a selectable driver. [Local source](/home/sasha/linux-
-  cve/drivers/net/amt.c:1083)
-- **6.2 Record:** `git apply --check --verbose` passed with a two-line
-  offset and no edits required. I also applied the exact patch to a
-  temporary copy of the local file and compiled `amt.o` with Kbuild
-  against the prepared v7.3.6 headers, enabling the AMT and UDP-tunnel
-  module defines for that object check. I did not boot or runtime-test a
-  patched v7.3.6 kernel.
-- **6.3 Record:** The local file history and source show no equivalent
-  correction. Comparing the author’s v3 test base with `HEAD` also
-  showed identical `udp_offload.c`, `ip_tunnel_core.c`, and
-  `udp_tunnel.h`, with no change inside `amt_send_multicast_data()`.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, consistent with
+  the Makefile. The reviewed source matches `HEAD`. It contains both the
+  header-length-only check and the unconditional A2 comparison. [Length
+  check](/home/sasha/linux-cve/net/mac80211/tx.c:2474) ·
+  [Comparison](/home/sasha/linux-cve/net/mac80211/tx.c:2508)
+- **6.2 Record:** Both working-tree and index `git apply --check`
+  passed. An isolated copy accepted the patch with zero fuzz and
+  compiled to `tx.o` against the checkout’s configured headers. No
+  backport adjustment was needed.
+- **6.3 Record:** The related linear-head and radiotap fixes are
+  present. Inspection of the callback and path-limited history found no
+  equivalent guard. The later post-FCS recheck is also absent.
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **PERIPHERAL** in kernel-wide reach. AMT is an
-  optional virtual network driver. This function implements multicast
-  data delivery from a relay to subscribed gateways. [Driver
-  description](/home/sasha/linux-cve/drivers/net/Kconfig:302)
-- **7.2 Record:** The subsystem is active. The twenty most recent
-  `drivers/net` entries include multiple November fixes, and the AMT-
-  specific history includes receive parsing, query delivery, and
-  lifetime fixes. Blame establishes that this particular omission is
-  longstanding.
+- **7.1 Record:** **IMPORTANT.** mac80211 is the hardware-independent
+  802.11 stack. The affected operation is specific to monitor
+  transmission. This checkout’s configuration enables mac80211,
+  cfg80211, and packet sockets. [mac80211 Kconfig](/home/sasha/linux-
+  cve/net/mac80211/Kconfig:2)
+- **7.2 Record:** The latest 20 local mac80211 commits show active
+  maintenance across injection, encryption, beacon handling, and TX
+  scheduling. The blame history independently establishes the age of
+  this particular defect.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Affected users are operators and listeners of an AMT
-  relay carrying GSO multicast traffic with TX checksum offload enabled.
-  The tests verified loss for both IPv4 and IPv6 inner traffic.
-- **8.2 Record:** The trigger requires a configured relay, a matching
-  subscribed tunnel, TX checksum offload enabled on the AMT device, and
-  a packet that reaches the relay as GSO. Changing the feature requires
-  `CAP_NET_ADMIN` in the relevant namespace. Once configured, an
-  ordinary UDP sender can exercise the path without that capability.
-  Deployment prevalence is unverified. [AMT features](/home/sasha/linux-
-  cve/drivers/net/amt.c:3144) · [Feature-setting
-  permission](/home/sasha/linux-cve/net/ethtool/netlink.c:1255) · [UDP
-  socket option](/home/sasha/linux-cve/net/ipv4/udp.c:3008)
-- **8.3 Record:** **HIGH functional severity for the affected flow.**
-  Every datagram in the tested burst was lost. The demonstrated
-  consequence is a multicast delivery outage. There is no evidence here
-  of a system crash, memory corruption, or privilege escalation.
-- **8.4 Record:** **High benefit for affected relays, low backport
-  risk.** The change restores delivery using the existing tunnel helper
-  and touches only the per-tunnel transmit copy. The principal coverage
-  gaps are hardware tunnel segmentation, hardware checksum offload for
-  non-GSO partial-checksum packets, and forwarded GRO traffic. [Author’s
-  coverage limits](https://lore.kernel.org/netdev/20261004161200.27196-
-  2-omar@blockcast.net/)
+- **8.1 Record:** The affected population is users of mac80211 monitor
+  injection. The A2 comparison is reached when the interface scan
+  encounters a running interface other than monitor or AP-VLAN.
+- **8.2 Record:** A valid short control header suffices for the field
+  mismatch. Timing is immaterial. The verified userspace route requires
+  access to a packet socket; creating one is capability-gated. How often
+  users encounter the defect in practice is unknown.
+- **8.3 Record:** **HIGH for the kernel bounds violation.** The
+  established failure is a kernel read outside the declared frame
+  header, potentially beyond the linear packet data, during interface
+  selection. Allocation-boundary crossing, panic, disclosure, and
+  privilege escalation were not demonstrated.
+- **8.4 Record:** **High benefit for affected users, low regression
+  risk.** The patch removes a concrete invalid read while retaining
+  valid one-address control frames. Headers containing both addresses
+  retain their interface lookup. The change uses the existing drop path,
+  and its boundary behavior passed isolated testing.
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting is repeatable total packet
-  loss, passing controls, a verified local failure path, a clean apply,
-  and a successful object build. Evidence weighing against it is the
-  non-default trigger, Eric’s `net-next` preference, and limited
-  hardware coverage. Local runtime behavior and production prevalence
-  remain unverified.
-- **9.2 Record:** The six requested criteria are assessed against the
-  checkout’s stable rules. [Stable kernel rules](/home/sasha/linux-
+- **9.1 Record:** Evidence for backporting includes the verified local
+  read, documented reachability, long history, clean application,
+  successful compile, and boundary tests. The limits are restricted
+  exposure, no independent runtime report, and no live-radio test. The
+  separate FCS issue limits what this candidate fixes. None of those
+  limitations undermines the demonstrated A2 defect.
+- **9.2 Record:** The six requested criteria are assessed below. The
+  candidate is also an ancestor of the locally available upstream
+  mainline ref. [Local stable rules](/home/sasha/linux-
   cve/Documentation/process/stable-kernel-rules.rst:7)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Header geometry and checksum
-mode match the code. Author tested both IP families and omission of the
-MAC reset. |
-| Real user-visible bug | PASS | Receiver delivery changed from 0/900 to
-900/900. |
-| Important issue | PASS | Complete loss of the affected multicast
-traffic. |
-| Small and contained | PASS | One function, one hunk, ten added lines.
-|
-| No new feature or API | PASS | Corrects metadata for an existing relay
-transmit mode. |
-| Applies to the local tree | PASS | Clean apply and successful patched-
-object compilation. |
+| Obviously correct and tested | PASS | The guards match the verified
+field offsets. The patched object compiled and the isolated predicate
+tests passed. |
+| Fixes a real user-reachable bug | PASS | The documented monitor TX
+path compares an absent A2 on short control headers. |
+| Important issue | PASS | Kernel packet-bounds violation in a reachable
+transmit operation. |
+| Small and contained | PASS | One function, one file, +5/−2. |
+| No new feature or API | PASS | Two validation conditions using
+existing primitives. |
+| Applies to this tree | PASS | Both apply checks and the isolated
+patched build succeeded. |
 
-- **9.3 Record:** No exception category is needed. This qualifies as an
-  ordinary functional bug fix.
-- **9.4 Record:** Backport the driver change to v7.3.6. The verified
-  delivery failure and narrow correction outweigh the limited exposure.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  direct bug fix.
+- **9.4 Record:** Backport the candidate on its own technical merits to
+  v7.3.6.
 
 ### Verification
 
-| Phase | Verification action and result |
+| Phase | Actions and results |
 |---|---|
-| 1 | Checked repository root, `HEAD`, `git describe`, and Makefile
-version. Path-limited subject search identified `47bb8dfbe1d2` on
-`origin/master`. `git show` verified the author, body, and full
-committed trailer list. The matching project directory had no `memory/`
-index. |
-| 2 | Checked `git show --numstat --patch`, the local sender, both
-header-reset helpers, the Ethernet, UDP, and AMT header definitions, and
-the tunnel-length calculation. These establish the +10/−0 scope,
-ownership, checksum choice, and −4 versus 10 byte offsets. |
-| 3 | Ran scoped blame, inspected `cbc21dc1cfe9`, checked release and
-`HEAD` ancestry, and searched file, function, and author history.
-Compared results with `MAINTAINERS` and Kconfig. Verified that the
-candidate is upstream. |
-| 4 | Ran `b4 dig` by commit, with `-a`, `-w`, and `-m`. Read the
-original withdrawn proposal, all three revision threads, test notes, and
-maintainer replies. Direct browser fetches failed, but the lore mboxes
-downloaded successfully. Direct stable searches encountered HTTP 403,
-targeted archive queries returned no matches, and broader control
-searches timed out. Stable-list coverage is incomplete. |
-| 5 | Semcode was unavailable. Used `git grep` and source inspection to
-trace the sole caller, relay group match, UDP sender, header copy,
-checksum helper, segmentation dispatch, and drop accounting. Compared
-BareUDP and Geneve. |
-| 6 | Compared the candidate parent and author’s test base with local
-`HEAD`. Ran the apply check and isolated Kbuild object build. `file`
-confirmed an x86-64 relocatable object, and `nm` confirmed references to
-the offload helper and UDP tunnel transmitter. The tracked driver source
-remained unchanged. |
-| 7 | Read AMT’s Kconfig and maintainer entries and the twenty most
-recent commits for both the driver file and `drivers/net`. |
-| 8 | Checked AMT feature defaults, networking-core UDP GSO feature
-filtering, ethtool capability enforcement, and UDP socket option
-handling. Cross-checked the author’s affected and control cases.
-Hardware behavior, local runtime delivery, and the number of production
-users affected remain unverified. |
-| 9 | Read `Documentation/process/stable-kernel-rules.rst` and applied
-the six requested criteria to the verified local source, build, and
-published tests. |
+| 1 | Resolved the exact subject in path-limited upstream history and
+read the commit object. The subject, body, trailers, and author match
+the supplied candidate. Local `master` did not contain the match;
+`origin/master` and `v7.4-rc1` resolved the same object. |
+| 2 | Inspected `git show --numstat -p`, both hunks, the complete
+callback, `struct ieee80211_hdr`, `ETH_ALEN`, `offsetofend`,
+`skb_headlen()`, `ieee80211_hdrlen()`, and `ether_addr_equal()`.
+Verified the change count, offsets, length values, six-byte comparison,
+and drop behavior. |
+| 3 | Ran narrow blames in `tx.c` and `util.c`, followed the comparison
+through its move and helper conversion, and inspected the original diff.
+Release-tag and `HEAD` ancestry checks established the introduction
+dates and local presence. Path-limited file, function-name, and author
+history identified the iterator, rate, queue, and post-FCS changes.
+Checked Berg’s role in `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants. Read the
+recovered mbox and cover letter. Direct web reads failed, but b4
+recovered the original thread. A supplementary b4 query initially lacked
+configuration; the initialized search returned the series and pull
+traffic. The exact stable-list lookup remained inconclusive. |
+| 5 | Semantic-index tools were unavailable. Used `git grep`, `rg`, and
+source reads to verify callback registration, packet-socket transmission
+and capability checks, downstream A1 uses, queue selection, and sibling
+length guards. Also checked the monitor-injection documentation. |
+| 6 | Verified `HEAD`, Makefile version, reviewed-source identity,
+working-tree and index applicability, zero-fuzz application, and
+compilation in a temporary directory. An isolated harness exercised the
+patched predicates with the local header-length function and kernel
+field definitions. Its first build lacked the kernel’s anonymous-
+structure compiler option. With the configured option, all 65,536 frame-
+control values × 41 linear lengths × 3 radiotap lengths passed. The
+checkout’s `tx.c` still matched `HEAD` afterward. Initial sandbox
+launches failed from `/tmp` inode exhaustion; the repository checks were
+rerun successfully. |
+| 7 | Read Kconfig, `.config`, the subsystem maintainer entry, and the
+latest 20 path-limited subsystem commits to establish scope, enabled
+configuration, and activity. |
+| 8 | Checked the loop filters, packet-socket permission gate, short-
+header cases, and interface assignment against the local code. These
+establish conditional reachability and the invalid read. Live failure
+frequency and consequences beyond that read remain unverified. |
+| 9 | Read this checkout’s stable rules, verified upstream ancestry, and
+assessed the six criteria against the local source, apply checks,
+compile, and predicate tests. |
 
 **YES**
 
- drivers/net/amt.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ net/mac80211/tx.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/amt.c b/drivers/net/amt.c
-index 89c4b61fbc3bd..b145ed3ca6ede 100644
---- a/drivers/net/amt.c
-+++ b/drivers/net/amt.c
-@@ -1197,7 +1197,17 @@ static void amt_send_multicast_data(struct amt_dev *amt,
- 	if (!skb)
- 		return;
+diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
+index 65b4cb501ebce..0b04e66122ece 100644
+--- a/net/mac80211/tx.c
++++ b/net/mac80211/tx.c
+@@ -2478,7 +2478,9 @@ netdev_tx_t ieee80211_monitor_start_xmit(struct sk_buff *skb,
+ 	hdr = (struct ieee80211_hdr *)(skb->data + len_rthdr);
+ 	hdrlen = ieee80211_hdrlen(hdr->frame_control);
  
-+	/* amt_dev_xmit() pulled the Ethernet header without moving the mac
-+	 * header. The tunnelled payload has no link-layer header, so the
-+	 * inner mac header must coincide with the inner IP header.
-+	 */
-+	skb_reset_mac_header(skb);
- 	skb_reset_inner_headers(skb);
-+	if (udp_tunnel_handle_offloads(skb, true)) {
-+		kfree_skb(skb);
-+		return;
-+	}
-+
- 	memset(&fl4, 0, sizeof(struct flowi4));
- 	fl4.flowi4_oif         = amt->stream_dev->ifindex;
- 	fl4.daddr              = tunnel->ip4;
+-	if (skb_headlen(skb) < len_rthdr + hdrlen)
++	if (skb_headlen(skb) < len_rthdr +
++			       max_t(int, hdrlen,
++				     offsetofend(struct ieee80211_hdr, addr1)))
+ 		goto fail;
+ 
+ 	/*
+@@ -2512,7 +2514,8 @@ netdev_tx_t ieee80211_monitor_start_xmit(struct sk_buff *skb,
+ 		if (tmp_sdata->vif.type == NL80211_IFTYPE_MONITOR ||
+ 		    tmp_sdata->vif.type == NL80211_IFTYPE_AP_VLAN)
+ 			continue;
+-		if (ether_addr_equal(tmp_sdata->vif.addr, hdr->addr2)) {
++		if (hdrlen >= offsetofend(struct ieee80211_hdr, addr2) &&
++		    ether_addr_equal(tmp_sdata->vif.addr, hdr->addr2)) {
+ 			sdata = tmp_sdata;
+ 			break;
+ 		}
 -- 
 2.53.0
 
