@@ -1,82 +1,130 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797837512;
-	b=vUBxEANiL1ZWYfF+Z2P+4rnhEvDgtHagZN166f8ITCaadx3U40/BPkFp2G6qjYEt4Ap7
-	 6QWWU+6wOuwHS7FhlMiOmfStzBUhhuEy1FjAcBWpdJ9j7Vpe1spAnQkCdbny/D4Nu7ZIk
-	 dE169rwoefnxjGWRowciTWsAcR+2ikbMZLf96TAtY79l7A62sNLKItKjdb9l6MRtBDvPG
-	 696w5amwQjVBasO0qe4jlMAJ2ronGvW7Is8ALIN0BgwUBftx7d3zs0Hdzc71SOToPaJuo
-	 fO0MF3iM5pu2koIti8s00UroPraHYkKoi1cOH8BJCAp7C1tJGGOM2Zr28QukehNcFQQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797837512;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=AsHfB8/Nz4qu5CGUC+SWSGQbJpfnEV0ljzCYNmER9sc=;
-	b=2UaIreMkeTRoQXeLzqPHGGsBznDhvVZtlvdgbNCZwTSUq12QH9+nU8GC1mIuryMmRC5g
-	 yi1F96gnpz1+RB9IkEmznsO0IxF5d9XsREPHD0N08NTQsZzEapCBN5mGTqnmRl2Q1pHag
-	 4fdEak7mUamOXq9xnNktQTyq/dcljxaE4tpAS7AIj6BnYqLIuozp4l1YrMPIeBhjRt/Rf
-	 SRrQmjrpGbtR4TpWQTekm/HNlAKowPle4rzDTmU/hjtVLIcN80jX+CBv5oBC83jSjVT0x
-	 9RJf0AdFxyCkqqMtw2yBammRxBg39UwvUUdBHKFofwvQVe7RH2am0KclS7I+ir30YeQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=bCAxIYRC;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.8
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797866273;
+	b=CISbZOTs1Uo94qOK2NzjbAK5znv4pi+WD4Ws24xEso4lGVVQFs+h1/X8xAARW0MNe/Y5
+	 lKJ5hmUraEgLm/I/ldjA8I16uGTUOMH9h0OP+YFhuHIZoQvNzgWqDf1Y+TX7OuZcUJEGB
+	 tl0t2MOVpl2rxvlzAu1zLUMuHypbkXto0qI84eDzVwWtS7cYZbV6e8QlOYZqjHwrbx0yH
+	 d6tknKr7B5pZL61lkrroyrf9oHx4fdjsbwfPTqPZ44Y5YRz1D5jk5/1IznjNIi9XFVFcc
+	 ocUDKfWWMDPrIURoK2+ai0weYmAd+vy4+lirvwEMnWGMQJ9jm/jA0HaKLQ31WpPzzBA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797866273;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Gt6sWl9FvhiHB3UlpbHCsNTb4/RD+Ua0c7gzY8+39l8=;
+	b=am5bpudmgRtIwI6SU49FiTi/Nis9x3lIOfPKwXzkMjcdHMKDN1ALihCPG7HGJ27bEEeW
+	 Vaeo9NXzR1KXu4lVPCOxGl86NIXlXZnmwD6NROff+BQpzJ4m3xiJju7E7UIZf7IxtqOI+
+	 8L7eMajsk0AqAfySwQSk4pKy8RMnhDSHQoBIR4PJmWV37wjfWVrASH+fpcIYXoj/4TrwA
+	 u0oiX9jpaTXEvPYtCY0Fd0HJIO/CMunP11kXmXWXDQ2hqViUTPgP7OB2zrRzkUxVa6nLH
+	 sg3xiKfgawTi7f1DnmujZsauLg/4enfiYsbYiyW6j8TogOtBTbaY/I2Wz7cM+qg3JuQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PwjVnFjQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.8
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010008.outbound.protection.outlook.com [52.101.201.8])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 873D3606A31A;
-	Mon, 21 Dec 2026 07:18:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 873D3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55E8E606A333;
+	Mon, 21 Dec 2026 15:17:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55E8E606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=bCAxIYRC
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL50DxC508928;
-	Mon, 21 Dec 2026 07:17:55 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=AsHfB8
-	/Nz4qu5CGUC+SWSGQbJpfnEV0ljzCYNmER9sc=; b=bCAxIYRC3hDk+Wex2+dv2U
-	p0hybo4rQrlnBYMjut7ZHGhsDLbFemaOt/uHpFs15CVWMxnj9cMVfomoraihc1xZ
-	A2VuIFRrcU2aMwYx+FldKgOHm7STAwOsx6exvzuWwYasWQcZJntXK8bJR6FQDiwB
-	GU7IEa5YR+CLBUCEPMvs/5q3Q5PCInfOv8tSPyP13Hmb13iH1zjnKPaBXbVFFYGL
-	QUxvBVpJzKl+mgP6qr/seQ8sSV6C9SX7rDLXe9wqplc5NrcaPfKx3f3yBFoe6Qfo
-	EtWlqEQuU4N0eTgLtXU+P2xhk2ZDMnQiZBfz++2Sb8P8evIgyS8a9G0+dtlbI/4g
-	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkusqg1n-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 07:17:54 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL4aUBm1774443;
-	Mon, 21 Dec 2026 07:17:53 GMT
-Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp6ffun5e-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 07:17:53 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BL7Hq3I21365466
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 21 Dec 2026 07:17:52 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 44CF958054;
-	Mon, 21 Dec 2026 07:17:52 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id CCD495805C;
-	Mon, 21 Dec 2026 07:17:41 +0000 (GMT)
-Received: from [9.111.40.169] (unknown [9.111.40.169])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 21 Dec 2026 07:17:41 +0000 (GMT)
-Message-ID: <786914c9-1d5c-499a-91c5-7f77aa97f958@linux.ibm.com>
-Date: Mon, 21 Dec 2026 08:17:40 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PwjVnFjQ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=WBqLOOFelSc124KefYeSJ1JdqNqmlb9cttJdnLSmjlpG1PN4qQOWD4+Jzw+V9Nh+KNe9OoZnZvqlBJcbonX6UwJe9Od97OPivvp+SrtO36dHzoOfD5izjhh79/mG9z2lPsCmyDV/jRCyKYi0JfZQRzDeAv2b3ADeR7FBPi1lmDKrlUvIYZcOT6wkhi6KhLG0DnAGsy0r7OFfS3ZtWOhFt4AtW6u9PFxvBXvILSDslWXKh9uUIiBu1YMFiYywVqpCzI6dWXqN4MRaz1IhM6he7HNOxhSa2vXoFNJlqQJGy8HsA9QZrXpXvLc7WuqZAb6aKKrqZkkZEIQ2T4VgGDwhvw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Gt6sWl9FvhiHB3UlpbHCsNTb4/RD+Ua0c7gzY8+39l8=;
+ b=ILMDwBQC39UxU7EhKfXL7GvXgMKhIOmBgDAJgbXycu14dRpVkhu84lOGPfyhJVqqOJRpWXXjF9bYFCGF67K2aSxUGun5b5DBuNraG7E+7uHS3OE0hYrZ1tjU0H8rvNwY9ztpqCBpXtUe5rsjZQ1HgQGOf2LyRQgR33HYoLQQwbdfa7zpIALm0hGNp+EQ3sJwFItW1reZ+M2T7Mo9WEgF2Auso5MOFugl4S1pwDWZxeRtpH+8RZPiqu84RA7KNvaFzn2eHSgpGIXbL2uofA8z9hhuxsGGyORGOwOEtbEuXQnFWNkb4tvCzvB1U3a75jB8h7fTxDqVVDlwCj86pWRUAQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Gt6sWl9FvhiHB3UlpbHCsNTb4/RD+Ua0c7gzY8+39l8=;
+ b=PwjVnFjQL0LJF+OqV8UzMAie49Be2GLf/JHLxDLsWltEURH934VSH3Ukx3V/9F1FHFRA0OM/Mdm83vNPrlpZ29ZNfHs0aHTUb5+Vb7WXaQiBvNuOsXnckDWvGMRuPiLaBxzfNBs/D5S26Dqq5om7FJGuqDD3CIvVn6xphDQMsxkTCB+aLY/82cNs6CJNoAc1HhSB6cn8VnUytmGW+rBcLq7Qj5dS7qZzlJfXmmmCPdm0lQQNjG/GSltE93062m2JOU4NTHb1vk+d+CIX6+/MAX37OaNe2jC89Rmw7+gXvfHBguXUFEqMQUdvzWd8PKrOpxxaTKO8PCxAv+/Hx7in9w==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by CYYPR12MB8962.namprd12.prod.outlook.com
+ (2603:10b6:930:c4::13) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 15:17:45 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 15:17:45 +0000
+Date: Mon, 21 Dec 2026 11:17:44 -0400
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: Alexey Kardashevskiy <aik@amd.com>
+Cc: Dave Hansen <dave.hansen@intel.com>, Borislav Petkov <bp@alien8.de>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+	Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+Message-ID: <20261221151744.GD130723@nvidia.com>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+ <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
+ <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
+ <bb45d726-52d9-47c9-ac91-9083bd88bdfe@amd.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <bb45d726-52d9-47c9-ac91-9083bd88bdfe@amd.com>
+X-ClientProxiedBy: YT4PR01CA0439.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:10d::12) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -86,123 +134,79 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v12 04/37] s390/mm: Clear memory before making it shared
-To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
-        linux-coco@lists.linux.dev, Alexander Gordeev <agordeev@linux.ibm.com>,
-        Vasily Gorbik <gor@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
-        Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
-        Marc Zyngier <maz@kernel.org>,
-        Marek Szyprowski <m.szyprowski@samsung.com>,
-        Robin Murphy <robin.murphy@arm.com>,
-        Steven Price <steven.price@arm.com>,
-        Sumit Semwal <sumit.semwal@linaro.org>,
-        Suzuki K Poulose <suzuki.poulose@arm.com>,
-        Will Deacon <will@kernel.org>, "T.J. Mercier" <tjmercier@google.com>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Dave Hansen <dave.hansen@linux.intel.com>,
-        Kiryl Shutsemau <kas@kernel.org>,
-        Rick Edgecombe <rick.p.edgecombe@intel.com>,
-        Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
-        Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
-        Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
-        Dexuan Cui <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>,
-        Peter Zijlstra <peterz@infradead.org>,
-        Gerald Schaefer <gerald.schaefer@linux.ibm.com>, x86@kernel.org,
-        dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-        linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
-        linux-media@vger.kernel.org, linux-mm@kvack.org,
-        kvmarm@lists.linux.dev, patches@lists.linux.dev
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-5-aneesh.kumar@kernel.org>
-Content-Language: en-US
-From: Christian Borntraeger <borntraeger@linux.ibm.com>
-In-Reply-To: <20261216053807.127524-5-aneesh.kumar@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAxOSBTYWx0ZWRfX3rDygdsBX8Lf
- h3uSWhVeJ50EVpCXYsOq7boA5KtMIVFg7o/4Cf41pzBVZFuHVrHGAAn8QbXVA2UQDCjykz1X2/L
- NELTivOZrWugKH5y+RXzXr8STnTeshyK5cFIjJXFPBF+4FMWkjiNlWOnXxG/Exrdzt7rL7nF3xX
- uJgPN25+SsbE5iAloDaaKDuvIPZmrBfdMaWsOClUF4wlbpDGKgSYcwlAaibix6TXQdEpKuG3TkU
- HbxoVWihLp9tLLSJvIz9szcFYN5JSvxiZaAPY5/7lfjOvRh2oXoe+DWKbqNT5SBq2oVcF2cnFLS
- FTb2JDn/JLUbwvzk/Sz0+Qzo2aOfj424f1/+tBZZPMMhajU1SGueH+O+GCuaIQ2K02KLAyto1x1
- Yyd7mTXewKsoIEbLqze2E4pl607W2Nn0yJRo1rOEbhfqzXhgQxfIPeWMaWrxYDB96ye3kqCeckw
- 4cLIhdDmvDPCvxnwkpA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAxOSBTYWx0ZWRfXx5RQP9jKd1ti
- EkhHcLhTljlsYUqCzetAr8/C+YbdGAUH1EWOeE8QZl5YORjeIGy/YIZLB1eMGICWjLNMOdkEiVr
- hdVgYngmcFeHLIh7c5EQyz3li210GeE=
-X-Authority-Analysis: v=2.4 cv=U6oHnuru c=1 sm=1 tr=0 ts=6b28d2a3 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=-MS5rGDHTTvJO9OTOZQA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: iQdwN68UTl-dMj8fWcxLdw1BTyg5ifmd
-X-Proofpoint-GUID: U3BXwdVUyLQSgca6TqiKEzVTyqYK1MYN
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_02,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 bulkscore=0 clxscore=1015 phishscore=0 adultscore=0
- malwarescore=0 spamscore=0 suspectscore=0 impostorscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210019
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|CYYPR12MB8962:EE_
+X-MS-Office365-Filtering-Correlation-Id: d561d89b-09d1-4cb8-6ae7-08df5f7590d6
+X-LD-Processed: 43083d15-7273-40c1-b7db-39efd9ccc17a,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|18002099003|22082099003|261026140227099003|10067099003|261022105027099003|261022075727099003|261021121427099003|261102123227099003|261026121527099003|261028144727099003|56012099006|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	Qb8cyMAxzimRKjj4ASRPmF2ZhnmWhU6/Qk0E0Ce0Zp3ROIyuOM5+1UnGhMYRTIGec715done2i57eix8xTuvDd0wKDq0ugFjbTZgezq9f2nxk3YwPuDV0pjFWdJ5IHfDHCVe8CDJBxZVl1O5LZbXGnQQzt2ucNyQqLIHewiRwjbjkgSaWaGa2LGEMHxtIBSnZciqLPl8QmadUfFqqpX+BNUvYIusj0RVKyHVNX8h/0vTVoicjsWXrdcrijBYFd/ZjgAt40tGwPbUX77W3Q17/fsulS78BnG25JYB0mebnxamimN2KR+K1lbX7k1yPIPP2ydwGWGEAYN+ZDrr7/V6awI18GBp+GkEbypzI9GMPvdB2+8qOCsZdus5Q05dEI6PkdYvoHXVV0O9AgJSu3UousNx/4wB7nNqd+7nr7b104F9gqQVrohhFgOOVq1Qmls209jmlHRochoImLEqr1YKV0b1+cZvIeCJeCx1nrU3SSMCc5qgeVYkhHhLsCo8Oja/RleydWQk3yASS/XSTRHsZs+PArXySpQZINEPjKWcKE+yngOQiPj0QN8+O6OeSLj7TG2JuOb9SgNRm4et+A3jRVIc31HFyTj5dsTJ6PgKS/kRcrAaLzWxFlFcenzXANa6yv+1ExlJ4ZRJR0mCnK9nhCGEYLJKabzq9qJtACFJS+A=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(18002099003)(22082099003)(261026140227099003)(10067099003)(261022105027099003)(261022075727099003)(261021121427099003)(261102123227099003)(261026121527099003)(261028144727099003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?UVY2jIx/vnJzp2OrLsXqgQ3836tWJ2ImWEc9JuXUU2yFKRzHdLE0f4Y1vhUM?=
+ =?us-ascii?Q?66oWS20/r8Ge3wvhyk0yHqml32YlmmX0Ge4pDikq9WFc5e/DDzFO1uJM32QO?=
+ =?us-ascii?Q?EzKUqN21JnQPrVe1VdqFouin5sPVj51ZRdfB7IAjj83CI2UN07atqHh0dHsY?=
+ =?us-ascii?Q?BFK/+7gC9lp8vjWFXsdHW0PNPTODok8fVhmQqopR3U4PcA+/G660CXUUobVP?=
+ =?us-ascii?Q?GSrVO53p54eBrkwnj7A9zmOlh79S094gzd9AtM5N8WDV753SupORWMVqVDXr?=
+ =?us-ascii?Q?K4QSFmG7rs73YMOw2Jj9sIZZz+0lNalvfjw7T0SxtxXP7ttSwbT+Ghbch5nP?=
+ =?us-ascii?Q?3KWJu53Gd0vdSoqOSmWSL9srxG5em2KYWLTISjTKF0BZaPElu4GlER7RXTwb?=
+ =?us-ascii?Q?BTq7hRNSOAeP1V/tjTFvPihgvon0TqOVm1ABYVW6GTMredC5eAb4Y5+OHhxr?=
+ =?us-ascii?Q?pdP6RBmR81hFqkVgirNk7RNs84d9aWiQ/VGE42Di3/nLUMo36GPmSfnqkRaJ?=
+ =?us-ascii?Q?8fjZphv0fKPxYl+IBE1GRbLJoPUGTDl0gZeSfdJ2JgonY2RxEVXe/CWwwKPc?=
+ =?us-ascii?Q?asAtMulGpT+5Ama4ikKaT25c4DzTZ78VjU2HPStu9DBkh9NYSiFckfsgwDkx?=
+ =?us-ascii?Q?TIES2kimSOfuRl52APKEpMMZOTNowa3E2U5NPfJ7zRKWKL+I5EBRfEeNqdmO?=
+ =?us-ascii?Q?UPkDZES0d34j+H6+RTzjvD0mWbLHkcaJdi5R6Qtl20lcp1y+/G2VYTFdykZe?=
+ =?us-ascii?Q?jU0iNMCYw9fYw/QoX5bcpM1fZpOBDr9F6CzrBt+gc6YdTtWCNTWR+nlk3TSz?=
+ =?us-ascii?Q?tBxhrZdYnFIRHRQKTcA77+o6GXUoHPOz+3FqdS0in4BZNGWnQlfxv/iTSsYf?=
+ =?us-ascii?Q?1B7CsDSi9UW8mtAV5jXCqXirCz7hDPxOxpZqI/X59izv7UqLYDIY8EVB2tNa?=
+ =?us-ascii?Q?+DztiJL3d7u/Ou1FEKocSXQIQ/uL1uR/WQ2XSW7IApbmGnxQDV0aD3wMLgEf?=
+ =?us-ascii?Q?zsXhGKiMnq9s1LOuxZuu5lA6dmDAMUObwp1O81ec50XY/qaQ6RDk3kIxGUaF?=
+ =?us-ascii?Q?6yDtxSkuSUZDuXdjY7E8eMZ57vfWTa0i2e1I79LnIlqjjr7oEdof6AWCfxh+?=
+ =?us-ascii?Q?9zsmUBSKIl4XQQ7kBC+CrSoosz7Bqx+h32uYrrMfwQJAYT0+f6bVRHfikvey?=
+ =?us-ascii?Q?kspdrEcllrAG8Dc6b+2cZ3GVl4L7au+pKLuqjSndqRSkLa08ALCUtjNFst8W?=
+ =?us-ascii?Q?eO1dUifR5Ve0rhxyJlGzG3Gggs3skuYRVih8dOAaOZRKmOH7/pLw/OOuYeop?=
+ =?us-ascii?Q?P0Y8dutNTRuGjpXXnL3fnO6bMQEUoklHvC19eIFWxzf+0rG8lX44/ZQt5gGM?=
+ =?us-ascii?Q?muZpu8sUVqn6/5tG6vhpTZmyG9n+Qi8vizo0PCTPGvV0DXBkQzA44ftT/oN7?=
+ =?us-ascii?Q?Zc/GIJDZq7tlFxmu0DpFs0Nq0y47QuEWTX5dbBrBdwDdeLWLENksUXs14+UP?=
+ =?us-ascii?Q?S3VXRzv80fLGaFt45+Y/fxsWMVYNQIOm/bqx+g/uiP/0ccb6gnimC51kP3AF?=
+ =?us-ascii?Q?ux5OV6zWBA7C3wIE6ODsVOCk+OyDy1konrYCiGV/EeLgD0GD3I1tm9GVKxbc?=
+ =?us-ascii?Q?abC0K/c4H/3Yul8WrZgs+UBxzSQzZ3BgZ2W1uOLMD53gslRY+XPul41JH0NX?=
+ =?us-ascii?Q?DLkLORlwQlxUcs7M28/W/oepLDn/WxPkKxYrvZOySnFf/Mfc?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d561d89b-09d1-4cb8-6ae7-08df5f7590d6
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 15:17:45.6864
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: v7thSSuuLaiu3y9ZoK+XgJNHGfE5hLLgqGH0L6n9HjQvCcoOvue0ssEocuKGon1o
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CYYPR12MB8962
 
-Alexander, Heiko, Vasily,
+On Mon, Dec 21, 2026 at 05:27:28PM +1100, Alexey Kardashevskiy wrote:
+> I'd add that there are two distinct cases for zeroing 1) hiding
+> secrets or 2) getting guaranteed zeroed memory. And 2) did not
+> really work but everyone knows to not trust __GFP_ZERO so we have
+> memset(0) right after conversions all over the place.
 
-can you take this via the s390 tree standalone?
-Catalin is right that we should memset before sharing.
-Can you add
+What? That's not true at all. GFP_ZERO works in the kernel.
 
-Fixes: 64e1f0c531d1 ("s390/mm: force swiotlb for protected virtualization")
-Cc: stable@vger.kernel.org
+When we have an proper allocator API For shared memory places will use
+it with GFP_ZERO and it better return 0'd memory back. We can hide any
+arch optimizations here about how many zeroings are required inside
+the allocation. For now we should zero during allocation and zero
+after set_memory_decrypted in common code. Does TDX require zeroing
+after set_memory_encrypted too? Or is it safe to read from that kind
+of memory?
 
-Am 16.12.26 um 06:37 schrieb Aneesh Kumar K.V (Arm):
-> The comment in share() warns that sharing operates on whole pages and
-> can expose unintended data to the hypervisor. Memory whose previous
-> contents must remain private therefore needs to be cleared before
-> uv_set_shared() makes it accessible to the host.
-> 
-> The common CoCo allocator masks __GFP_ZERO because a private-to-shared
-> transition may modify memory contents, and currently clears the
-> allocation after sharing. On s390, that ordering could expose previous
-> contents before the clear.
-> 
-> Clear the range in set_memory_decrypted() before calling
-> uv_set_shared(). This also establishes the zeroing guarantee that
-> subsequent patches will use to remove redundant caller-side clears.
-> 
-> Cc: Alexander Gordeev <agordeev@linux.ibm.com>
-> Cc: Gerald Schaefer <gerald.schaefer@linux.ibm.com>
-> Cc: Heiko Carstens <hca@linux.ibm.com>
-> Cc: Vasily Gorbik <gor@linux.ibm.com>
-> Acked-by: Christian Borntraeger <borntraeger@linux.ibm.com>
-> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
-> ---
->   arch/s390/mm/init.c | 7 +++++++
->   1 file changed, 7 insertions(+)
-> 
-> diff --git a/arch/s390/mm/init.c b/arch/s390/mm/init.c
-> index be7e009e7b59..fdacd9380286 100644
-> --- a/arch/s390/mm/init.c
-> +++ b/arch/s390/mm/init.c
-> @@ -129,6 +129,13 @@ int set_memory_encrypted(unsigned long vaddr, int numpages)
->   int set_memory_decrypted(unsigned long vaddr, int numpages)
->   {
->   	int i;
-> +
-> +	/*
-> +	 * uv_set_shared() exposes existing contents to the host; see the data
-> +	 * leakage warning in share() in asm/uv.h. Clear private data first.
-> +	 */
-> +	memset((void *)vaddr, 0, (size_t)numpages << PAGE_SHIFT);
-> +
->   	/* make specified pages shared (swiotlb, dma_alloca) */
->   	for (i = 0; i < numpages; ++i) {
->   		uv_set_shared(virt_to_phys((void *)vaddr));
+DMA API as well, I didn't look at what Catalin was pointing at, but
+the end result better be that GFP_ZERO to the DMA API gives back
+zero'd memory too.
 
+Jason
