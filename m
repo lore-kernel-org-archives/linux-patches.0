@@ -1,62 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873642;
-	b=k3HKHFhYPcwx15R+WkV39DcrYNFAFDktQoUBbotTNHXshfZyW4A93S/2TJSYxRChZ2bd
-	 mJ+sJTuBHljPeLQ4Xg8mw7n88GXDhuRE4XUBF2cwpSVGbup9uHj3mrvZ+I9DZTj1O7Vpu
-	 Hw4cQBkrQ/MO8iqRlSjEeXXN2yO3VhG5wArJ7TAuGHNskrSk0UIMsOyxUkFO3PI9rrEHr
-	 c1UzmtfwygAgXiHxsjrxvxclPliKLlemvMXGrPHXzWhxrvq9fPRi+PFrOV1ikPjAc0bYd
-	 95JGPQklV6UnHtbzn36aOPwTM3loEf2skKLM+dzRvvBUvzQheEqrFoI1PgiEYIhzZUA==
+	t=1797873644;
+	b=GJOGuUkk3Gh2WDw6kipjXSjFa127eNQJETc8S0cN4bmBjczqsbrdeqCgNEttu1VWXlly
+	 luM8lmp0Z4daWu06icOWtJ+2iCuGC5MmkDcNeDbIrq73EuMVTdlgAOpSer+tA3enfkNl3
+	 3Kjc+XZ8dXaUewzokJf0unF7/Xmj8G4c9Uo5dl2uts7tYcL22d0M8HJ81Wny/akZKouzu
+	 GfqsEwdcw83oCJvqDF12h75lt/ifzTwHOxKaJ9UYjs8gCNEt54SwZzkBv9jFZ6TFM6mX2
+	 2EwJtZcMslms25sTY9YfreP/a+2TaqEaDr42SF5lZzVXIfJRacg+Xz22WBVBdA+DAEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873642;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873644;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=cKsB/FzwYr/bCXnawIw5hDmm676WrEFbQrhwamndI/4=;
-	b=fVPKOMB2bQlvmm/8sJuRz2MIfoJac50iiZ+r+I4h+F0m2kVLtYtVt3qq7J05mSHQvF5l
-	 R/+m7/Ljj2S1WeXLoMbcwlKIETJ+54fHXuATpNBsjPdvFL9pM/Py/nivkeg2QOh7mVz84
-	 1id6fKYOVz5Dtbv5LAvBGSNElaZivFLyZ7agFLZ8IumiZYfvoTFsGjXA4HDgCtxMGNU7T
-	 pUT0chLNWYBiYpzBll9McPGxrDStQ+thOqCVqG1TusDBgHC2W6hl06OcNJlLjF4//6ArK
-	 Xkq7MNE/fXemVDaqcPCVLMbMHJ5/jc6n0hcEM7/c/M2vmFuqeJ2cpGpub+fUTGKrKXA==
+	bh=pXleMslUq0Y5V87Bg+FTWQGy9kbIKlpyDLhSn/xQv3o=;
+	b=IAtbfYWTrlmzB8HWgnS7N50Co7HrBHUhPkDCG414P2bPj1+63UrvbICifnf3FHy5EG/p
+	 Wy7rk1flaVvNXjowdjdnuczGtCg+DfFFjCeTUTzI26BaTtp10BhmEm5nmPJ7QVkvKl+rA
+	 PKSBcCPqdNSHdSIOCEP6dP7NSxbKfW+IKpuKxLLS7xfint5H200ggL7hSe9dyx3IKMgut
+	 6ETwUxLoSHROSFDXdb4i5gz8OyE58tIQnvrintTI8lc8tZZ7luGUqJy9O/JPiYQTonDAC
+	 FnCGXd317KctiPUd0v4ilAbGBPc5/flK6EWUyFI8OfFMemhvIfRlJdmAiB+4yIYM3jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcivAp05;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=krDSvZgo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C478C607B8C1;
-	Mon, 21 Dec 2026 17:20:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 570B9606E13C;
+	Mon, 21 Dec 2026 17:20:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcivAp05
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CA301F00AEA;
-	Mon, 21 Dec 2026 17:20:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=krDSvZgo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 427D81F00AE8;
+	Mon, 21 Dec 2026 17:20:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873642;
-	bh=cKsB/FzwYr/bCXnawIw5hDmm676WrEFbQrhwamndI/4=;
+	s=k20260515; t=1797873644;
+	bh=pXleMslUq0Y5V87Bg+FTWQGy9kbIKlpyDLhSn/xQv3o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EcivAp05yZyp6XTRuy7zjMlx4Ig44mGuwJ9eP4QtFy+ogO+vThNisD1on58Khnclm
-	 4o+Gbf4kQD/RnGvrGjqDNm2f/q6ZAwHpHe0vf5Gz30Mu61vV5rlvoTar5x5bEt0G/n
-	 HuI3krbNH2AiPDCxLQsiVyemQN5aNVd/QiYJqa2WPTYk8S7OlqvXAn5/V8gU3ZUyxA
-	 OhuXmQpbkRH3piWa+L5cp8ALiYsDRYcfahpr6XNaPadleBOtDNZ3579hgoas2DUJoU
-	 UIPCZEzTR3aNnu5PT3YuBO38VyijB7MUBJ/YciA9rsO7E74+FMB+mobloao4uDcHNY
-	 7JUwrz34dQSvQ==
+	b=krDSvZgoT+wUjUuqXhFC7Z5mNPV+lxunyErFv1NwMbUkdXfhAEndQ7U2D1YUrl9hq
+	 sxnOC7RrSZKoGZVrKB1MN0ziTFQKLIIdUg7C1daGXqTrFB5fNng78Vi6frfRgvv5Zn
+	 ihCUgIkwrBtCjz8fL6PVf6utz32I+Vn4+czfdyQ+E/UkP8/uOewuG3ziE5lx/eIuqF
+	 3GadRmdKYmhV/P/4ZHeSzRV3vEK/Tep/yAN3V/xdLDo6gl2qzg4ap8RUn74s/89Uge
+	 xF2aCLWszPGGIhw6bnEOBMa+EXcmRosPVOroqiB4L12gvdAJY/xQgx0OlakTCMG4el
+	 7bF0n5tf7+AsA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Eric Dumazet <edumazet@google.com>,
-	Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>,
-	Subash Abhinov Kasiviswanathan <subash.a.kasiviswanathan@oss.qualcomm.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Heiko Carstens <hca@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	quic_subashab@quicinc.com,
-	quic_stranche@quicinc.com,
-	davem@davemloft.net,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
+	gor@linux.ibm.com,
+	agordeev@linux.ibm.com,
+	linux-s390@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] net: rmnet: annotate data-races around mux_id
-Date: Mon, 21 Dec 2026 11:52:37 -0500
-Message-ID: <20261221171316.1184659-242-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] s390/probes: Add missing fixup for bctgr and bic
+Date: Mon, 21 Dec 2026 11:52:38 -0500
+Message-ID: <20261221171316.1184659-243-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,400 +70,253 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Eric Dumazet <edumazet@google.com>
+From: Heiko Carstens <hca@linux.ibm.com>
 
-[ Upstream commit 0067187dbe15ca963f671fc009801a80939d6c41 ]
+[ Upstream commit ebac476520afb06028c5e539f47badb2415cd85f ]
 
-priv->mux_id is written under RTNL from rmnet_vnd_newlink() and
-rmnet_changelink(), but rmnet_egress_handler() reads it from the
-transmit path without any lock.
+For the bctgr and bic instructions the probes fixup is missing.
+For both instructions the instruction address must only be fixed up
+if the branch is not taken. If the branch is taken the instruction
+address is already correct.
 
-Likewise ep->mux_id is written under RTNL from rmnet_changelink(),
-while rmnet_get_endpoint() reads it from the receive path under
-RCU only.
+Return FIXUP_BRANCH_NOT_TAKEN instead of the default FIXUP_PSW_NORMAL
+to reflect that.
 
-Add the missing READ_ONCE()/WRITE_ONCE() annotations.
-
-While at it, publish ep->mux_id before inserting the endpoint in
-its new bucket in rmnet_changelink(). Otherwise a concurrent
-rmnet_get_endpoint() walking the new bucket could find the
-endpoint still carrying its old mux_id, and drop the packet.
-
-Signed-off-by: Eric Dumazet <edumazet@google.com>
-Cc: Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>
-Reviewed-by: Subash Abhinov Kasiviswanathan <subash.a.kasiviswanathan@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260916132231.1780091-3-edumazet@google.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `0067187dbe15c` to the checked-out Linux v7.3.6 tree.**
-During a live mux-ID change, RMNET can put an endpoint in its new
-receive bucket while it still carries its old ID. A packet for the new
-ID can then reach the right bucket, fail the ID comparison, and be
-freed. The patch corrects that ordering. It applies cleanly, builds
-against v7.3.6, and passed a focused check that looked up the endpoint
-at the moment of publication. [Local bucket update](/home/sasha/linux-
-cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c:333) · [Local
-receive failure path](/home/sasha/linux-
-cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c:79)
+My recommendation for 7.3.6 is **YES**. The fix is 12 lines, applies
+cleanly, and stops a wild jump (a kernel crash for kprobes, a broken
+process for uprobes) when a probe sits on one of these two branch
+instructions and the branch is taken.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `net: rmnet`. The verb is “annotate.” The
-stated intent is to mark concurrent accesses to the transmit and receive
-mux IDs. |
-| 1.2 Tags | `Signed-off-by: Eric Dumazet <edumazet@google.com>` · `Cc:
-Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>` · `Reviewed-by:
-Subash Abhinov Kasiviswanathan
-<subash.a.kasiviswanathan@oss.qualcomm.com>` · `Signed-off-by: Jakub
-Kicinski <kuba@kernel.org>`. The sole `Link:` points to the [original su
-bmission](https://patch.msgid.link/20260916132231.1780091-3-
-edumazet@google.com). There are no `Fixes:`, `Reported-by:`, `Tested-
-by:`, `Acked-by:`, or stable Cc trailers. |
-| 1.3 Body | RTNL serializes the configuration writers. Transmit reads
-`priv->mux_id` without RTNL, and receive reads `ep->mux_id` under RCU.
-The author identifies a dropped receive packet as the consequence of
-publishing the endpoint before updating its ID. The message gives no
-affected version, crash trace, reproducer, or measured loss rate. |
-| 1.4 Hidden fix | The last paragraph describes the functional fix. Even
-if every byte access happened exactly once, a reader could still run
-between bucket insertion and the following ID store. Moving the store
-closes that window. |
+- **1.1 Subject.** Subsystem `s390/probes`. Verb "add missing fixup". It
+  claims that `probe_get_fixup_type()` gives the wrong answer for
+  `bctgr` and `bic`.
+- **1.2 Tags.** Only `Signed-off-by: Heiko Carstens` (an S390
+  ARCHITECTURE maintainer per MAINTAINERS). There are no Fixes:,
+  Reported-by:, Tested-by:, Link: or Cc: stable tags. Its sibling, patch
+  1/3 (cgrb opcode fix), was sent with `Fixes: 6b169ac9b434` and `Cc:
+  stable`; this one was not.
+- **1.3 Body.** Both instructions branch to an absolute address. If the
+  branch is taken, the PSW address after single-stepping is already
+  correct. Only the not-taken case needs relocating. The code fell
+  through to the default `FIXUP_PSW_NORMAL`, which relocates in both
+  cases.
+- **1.4 Hidden fix?** It's an explicit bug fix with no symptom
+  described. The symptom is a wrong PSW after the probe, so execution
+  continues at the wrong address.
 
-### Phase 2 — Diff
+## Phase 2: The diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `rmnet_config.c` +3/−3, `rmnet_handlers.c` +1/−1,
-`rmnet_vnd.c` +1/−1. Four functions, four hunks, five lines added and
-five removed, all within one driver. |
-| 2.2 Hunk behavior | **`rmnet_changelink()`** moves the endpoint ID
-store ahead of insertion into the new bucket and marks both ID writes
-with `WRITE_ONCE()`. **`rmnet_get_endpoint()`** uses `READ_ONCE()` for
-the endpoint comparison. **`rmnet_egress_handler()`** uses `READ_ONCE()`
-for the private ID used to build the outgoing MAP header.
-**`rmnet_vnd_newlink()`** uses `WRITE_ONCE()` for the initial private ID
-after successful device registration. These affect live configuration,
-lookup, transmit, and creation respectively. |
-| 2.3 Mechanism | This is a synchronization and publication-order bug.
-`hlist_add_head_rcu()` publishes the node through
-`rcu_assign_pointer()`. Putting the ID store before that release
-publication makes it visible to an RCU reader that obtains the node from
-the new bucket during this move. The access annotations cover the
-concurrently read and written fields. [RCU insertion](/home/sasha/linux-
-cve/include/linux/rculist.h:672) · [RCU traversal](/home/sasha/linux-
-cve/include/linux/rculist.h:792) · [Release store](/home/sasha/linux-
-cve/include/linux/rcupdate.h:567) |
-| 2.4 Quality | The change uses the driver's existing RCU mechanism. It
-adds no lock, allocation, error path, structure change, or API. Its
-guarantee is narrow: it removes the stale-ID rejection **after
-publication**. A lookup before insertion can still miss. |
+- **2.1 Scope.** One file, `arch/s390/lib/probes.c`: +12/-4, all in
+  `probe_get_fixup_type()`. Surgical.
+- **2.2 Before → after.**
+  - A new `case 0xb9` with sub-opcode `0x46` (`bctgr`, RRE `b946`)
+    returns `FIXUP_BRANCH_NOT_TAKEN`.
+  - The old `case 0xe3` (bctg only) becomes a nested switch on `insn[2]
+    & 0xff`: `0x46` bctg (unchanged) and `0x47` bic (new). The case
+    moves above `0xeb`, which changes nothing.
+- **2.3 Mechanism (logic bug).** `resume_execution()` in kprobes.c and
+  `arch_uprobe_post_xol()` in uprobes.c handle `FIXUP_PSW_NORMAL` by
+  adding `(original addr - out-of-line copy addr)` to the PSW. For a
+  taken `bctgr` (target in R2) or `bic` (target loaded from memory), the
+  PSW already holds the real target. Adding the delta sends execution to
+  `target + delta`. `FIXUP_BRANCH_NOT_TAKEN` only relocates when `psw -
+  copy == ilen`, which is the not-taken case. That is how `bcr`, `bctr`,
+  `bct`, `bctg`, `bxhg` and the rest are already handled.
+- **2.4 Quality.** Obviously correct. Both opcodes match
+  `arch/s390/tools/opcodes.txt` (`b946 bctgr RRE_RR`, `e347 bic
+  RXY_URRD`, next to `e346 bctg`). Regression risk is close to zero:
+  only probes on these two instructions change, and they are broken
+  today.
 
-### Phase 3 — Git history
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Current blame attributes the update block to
-`2abb5792387e` from 2020. Its parent already has the same insertion-
-before-store order. Blaming that parent and reading `23790ef12082` shows
-that the original `rmnet_changelink()` introduced the order. That commit
-is an ancestor of `v4.16-rc1` and local `HEAD`, and is absent from
-`v4.15`. The lookup comparison itself traces to `3352e6c45760`, the TX
-read to `56470c927f1b`, and the initial private-ID write to
-`032ee46828e7`. |
-| 3.2 `Fixes:` target | The candidate has no `Fixes:` trailer. The
-introducing commit above was verified independently from its diff and
-ancestry. |
-| 3.3 File history | Local `4fa0619d039f` added a lockdep condition to
-express that endpoint lookup can run under RTNL. It retained the plain
-ID comparison and the publication order. Other recent changes include
-ingress frame-length validation and endpoint lifetime handling during
-deletion. |
-| 3.4 Author | `MAINTAINERS` lists Eric Dumazet and Jakub Kicinski as
-general networking maintainers. Subash Abhinov Kasiviswanathan and Sean
-Tranchetti maintain RMNET. Dumazet also authored the adjacent
-`data_format` and `rmnet_fill_info()` patches. [Networking
-maintainers](/home/sasha/linux-cve/MAINTAINERS:19014) · [RMNET
-maintainers](/home/sasha/linux-cve/MAINTAINERS:22618) |
-| 3.5 Dependencies | The upstream parent, `c863bf6a7d7d`, changes
-`port->data_format`. The following commit, `d7c9ba103b06`, converts
-`rmnet_fill_info()` to RCU and uses the annotations. Applying and
-compiling the mux-ID patch alone on v7.3.6 verified that neither
-companion is required here. |
+- **3.1 Blame.** The `case 0xe3` block comes from 975fab17399a2
+  ("s390/uprobes: common library for kprobes and uprobes", 2014, v3.18).
+  The missing cases have been missing since then.
+- **3.2 Fixes: target.** None tagged. The omission dates to the 2014
+  code, which is in this tree.
+- **3.3 Series.** This is patch 2/3 of "s390/probes: Various fixes". 1/3
+  (d7ccab11a1347, cgrb) is already in this tree as e3d89fe356174. 3/3
+  (450c172f0e59c) only fixes a comment. This patch stands alone.
+- **3.4 Author.** Heiko Carstens, s390 maintainer, who also wrote the
+  related kprobes/uprobes fixes in this cycle (2ba01cf7b2598,
+  fc9bb0ecd310b, both already backported here).
+- **3.5 Prerequisites.** None. The blob of `probes.c` in HEAD
+  (049300b68ddd7) is exactly the upstream parent's blob.
 
-### Phase 4 — Mailing-list evidence
+## Phase 4: Mailing list
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
-net-next patch 2/3, submitted September 16, 2026. `b4 dig -a` found v1
-only. Subash reviewed the series and raised no concern. An automated
-reviewer identified the packet drop and suggested a `Fixes:` trailer for
-stable discovery. Its suggested 2020 commit is where current blame
-stops; the parent diff establishes the earlier origin. No human NAK or
-explicit human stable nomination appeared in the retrieved thread. [Subm
-ission](https://patch.msgid.link/20260916132231.1780091-3-
-edumazet@google.com) · [Automated review](https://lore.kernel.org/netdev
-/178965135397.22033.7805558701631671967@kernel.org/) |
-| 4.2 Recipients | `b4 dig -w` confirmed that both RMNET maintainers,
-the networking maintainers, and `netdev@vger.kernel.org` received the
-patch. Subash supplied the series-wide `Reviewed-by`. |
-| 4.3 Bug report | The commit link leads to the patch submission. The
-archive search returned the eight-message series thread. I found no
-independent user report, sanitizer result, affected-user count, or
-traffic measurement. |
-| 4.4 Series | The cover letter explains the division: patch 1 makes
-packet-format reads consistent, patch 2 fixes mux-ID access and
-publication, and patch 3 removes the RTNL dependency from
-`rmnet_fill_info()`. Patch 2 has an independently verifiable receive-
-path benefit. [Series cover letter](https://lore.kernel.org/netdev/20260
-916132231.1780091-1-edumazet@google.com/) |
-| 4.5 Stable discussion | Stable-archive queries for the exact subject
-and for the bucket issue returned no matches. A control query found the
-v7.3.6 release correspondence. The stable-related suggestion I could
-verify was the automated reply on netdev. |
+- **4.1 Thread.** `b4 dig` finds
+  `20261012083629.2109206-3-hca@linux.ibm.com` (v1, the only revision).
+  The cover letter lists the change as "Handling for bctgr and bic
+  instructions is missing" under "Fix various bugs in uprobes/kprobes
+  instruction fixup handling".
+- **4.2 Review.** The only reply is from sashiko-bot: "found no issues".
+  There was no human review in the thread, and the author committed it
+  himself.
+- **4.3 Bug report.** None; it was found by code inspection.
+- **4.4 Merge.** It went into mainline through the `s390-7.4-1` merge
+  (375d5d57545f5).
+- **4.5 Stable discussion.** A lei search of lore turned up nothing
+  stable-related, and no NAKs.
 
-### Phase 5 — Code semantics and reachability
+## Phase 5: Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The four changed functions are `rmnet_changelink()`,
-`rmnet_get_endpoint()`, `rmnet_egress_handler()`, and
-`rmnet_vnd_newlink()`. |
-| 5.2 Callers | Rtnetlink dispatches `rmnet_changelink()` through
-`.changelink`. `rmnet_newlink()` calls `rmnet_vnd_newlink()`. The
-driver's `.ndo_start_xmit` callback calls `rmnet_egress_handler()`.
-Endpoint lookup is used by receive data processing, receive flow-control
-processing, link creation, link deletion, and twice during a mux-ID
-change. |
-| 5.3 Callees | The configuration writer checks the current and
-requested IDs, unlinks the endpoint, and inserts it into the new bucket.
-The lookup walks that bucket and compares IDs. The transmit handler
-passes its sampled ID to `rmnet_map_egress_handler()`, which puts it in
-the MAP header. The creation helper checks for a duplicate and registers
-the virtual device. |
-| 5.4 Reachability | An existing-device `RTM_NEWLINK` request reaches
-`.changelink` under RTNL. The receive core independently invokes the
-registered `rmnet_rx_handler()` under RCU. In virtual-device mode it
-calls `rmnet_map_ingress_handler()` and then
-`__rmnet_map_ingress_handler()`. A failed lookup there reaches
-`kfree_skb()`. The MAP flow-control handler also frees its packet on a
-lookup miss. [RTNL dispatch](/home/sasha/linux-
-cve/net/core/rtnetlink.c:4223) · [RX dispatch](/home/sasha/linux-
-cve/net/core/dev.c:6200) · [Data lookup](/home/sasha/linux-
-cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c:79) · [Flow-
-control lookup](/home/sasha/linux-
-cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c:28) |
-| 5.5 Similar patterns | Link creation already initializes `ep->mux_id`
-before `rmnet_newlink()` publishes the endpoint. The patch brings live
-moves into line with that ordering. The driver also already pairs
-`READ_ONCE()` and `WRITE_ONCE()` for the TX aggregation count.
-[Creation-time initialization](/home/sasha/linux-
-cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c:330) · [Initial
-publication](/home/sasha/linux-
-cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c:168) |
+- **5.1 Function.** `probe_get_fixup_type()`.
+- **5.2 Callers.** `resume_execution()` (kprobes.c:352, the kprobe post-
+  single-step path) and `arch_uprobe_post_xol()` (uprobes.c:78).
+- **5.3 Callees.** None; it's a pure opcode decoder.
+- **5.4 Reachability.**
+  - **kprobes:** a kprobe on a `bctgr`/`bic` in kernel text, where the
+    branch is taken, jumps to a bad kernel address and crashes.
+  - **uprobes:** a uprobe on such an instruction in a user binary leaves
+    the task at a bad address, so it gets SIGSEGV or runs the wrong
+    code.
+  - Placing either kind of probe needs privilege.
+    `probe_is_prohibited_opcode()` does not reject either instruction,
+    so probes on them are accepted.
+- **5.5 Similar patterns.** The rest of the branch family is already
+  handled the same way. This closes the remaining gaps.
 
-### Phase 6 — Local applicability
+## Phase 6: This tree
 
-| Step | Record: |
-|---|---|
-| 6.1 Tree and bug presence | `git describe HEAD` returned **v7.3.6**,
-commit `1a0388846138e`. The Makefile agrees. Local `rmnet_changelink()`
-inserts at line 334 and updates `ep->mux_id` at line 337. The receive
-comparison and both private-ID accesses are present. [Local
-update](/home/sasha/linux-
-cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c:334) |
-| 6.2 Backport difficulty | `git apply --check --verbose` accepted all
-four hunks with line offsets only. I applied the upstream diff to a
-temporary copy of the driver from `HEAD` and built the combined x86-64
-`rmnet.o` against the checkout with `CONFIG_RMNET=m`. All four changed
-functions were present in the object. |
-| 6.3 Equivalent fixes | Local history and source inspection found no
-equivalent fix. In particular, the earlier lockdep annotation documents
-the lookup's valid locking contexts and leaves the stale-ID window
-intact. |
+- **6.1** The tree is v7.3.6. The buggy code is present (lines 96–99
+  still have only the bctg case).
+- **6.2** `git apply --check` succeeds and the blob is identical, so it
+  applies cleanly.
+- **6.3** No other fix for these instructions is here. The sibling cgrb
+  fix already is.
 
-### Phase 7 — Subsystem context
+## Phase 7: Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT, driver-specific.** Qualcomm RMNET uses
-the MAP mux ID to deliver incoming packets to the logical device for the
-corresponding data network. [RMNET documentation](/home/sasha/linux-cve/
-Documentation/networking/device_drivers/cellular/qualcomm/rmnet.rst:9) |
-| 7.2 Activity | The path-limited local history shows active maintenance
-in 2026, including fixes for endpoint lifetime, frame validation,
-lockdep coverage, and deaggregated receive frames. The live-move
-publication order predates these changes. |
+- **7.1** arch/s390 probe infrastructure (kprobes/uprobes). Platform-
+  specific (PERIPHERAL), but it is the tracing core on s390.
+- **7.2** The area is active: several probes correctness fixes landed in
+  7.4-rc1, and the others are already backported.
 
-### Phase 8 — Impact and risk
+## Phase 8: Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected population | Systems using `CONFIG_RMNET` and an active
-RMNET virtual data link. The checkout's saved build configuration
-disables RMNET, so the validation build explicitly enabled the driver as
-a module target. |
-| 8.2 Trigger | A change to an unused mux ID overlaps receive traffic
-for that new ID. The writer requires `CAP_NET_ADMIN` over the netlink
-socket's network namespace. An unprivileged application can experience
-the loss during an authorized reconfiguration. Deployment frequency is
-unverified. [Capability check](/home/sasha/linux-
-cve/net/core/rtnetlink.c:7068) |
-| 8.3 Severity | **MEDIUM.** The code establishes loss of an otherwise
-deliverable packet during reconfiguration. The evidence supports that
-specific networking failure; there is no demonstrated crash, persistent
-outage, or security impact. |
-| 8.4 Risk versus benefit | **Moderate benefit, low regression risk.**
-The patch closes a specific packet-loss window with five replacement
-lines. The control path keeps its duplicate-ID rejection, and the data
-path acquires no new lock. |
+- **8.1 Who is affected.** s390 users of kprobes, uprobes, perf probe or
+  bpftrace.
+- **8.2 Trigger.** A privileged user probes a `bctgr` or `bic` and the
+  branch is taken. That is rare but deterministic.
+  - **Unverified:** how often compilers emit `bctgr` or `bic` in kernel
+    or user code.
+- **8.3 Severity.** Kernel oops or panic from a wild branch (kprobes),
+  or a corrupted user task (uprobes): HIGH when hit.
+- **8.4 Benefit vs. risk.** Moderate benefit, very low risk. Favorable.
 
-### Phase 9 — Stable decision
+## Phase 9: Synthesis
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence balance | **For:** the bug exists locally, the drop path
-is explicit, publication ordering addresses it, the RMNET maintainer
-reviewed it, and the standalone patch applies, builds, and passes a
-focused check. **Against:** the window requires live reconfiguration,
-and there is no independent field report or measured incidence.
-**Unresolved:** behavior on live modem hardware under concurrent traffic
-was not tested. |
-| 9.2 Stable rules | The six criterion results are below. Packet loss
-during normal, authorized link reconfiguration qualifies under the local
-rules' user-visible problem criterion. [Stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:10) |
-| 9.3 Exception | No exception is needed. This is a runtime networking
-correctness fix. |
-| 9.4 Decision | Backport the mux-ID commit on its own to this checkout.
-|
+**For backporting:**
+- It's a real correctness bug that crashes on a taken branch.
+- The fix is 12 lines, written by the maintainer, and matches existing
+  handling for the rest of the branch family.
+- It applies cleanly with no dependencies.
+- The sibling fixes from the same series are already in this tree.
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | **PASS** | The ID store precedes RCU
-publication. The driver compiled, and a focused test checked lookup at
-publication across all 255 valid destination IDs. |
-| 2. Fixes a real user-visible bug | **PASS** | A new-bucket lookup can
-reject the endpoint and cause a valid inbound packet to be freed. |
-| 3. Important issue | **PASS** | Preventable receive packet loss on an
-active link, assessed as medium severity. |
-| 4. Small and contained | **PASS** | +5/−5 across four functions in one
-driver. |
-| 5. No new features or APIs | **PASS** | Only internal access
-annotations and store placement change. |
-| 6. Applies to the local tree | **PASS** | All four hunks apply
-directly to v7.3.6 and the resulting driver object builds. |
+**Against:**
+- The maintainer put Cc: stable on 1/3 but not on this patch.
+- The trigger is rare and needs privilege.
+- There was no human review on the list.
 
-### Verification
+**Stable rules checklist:**
 
-- **Phase 1.** Located the exact subject in path-limited upstream
-  history and read the Git commit message, author, and trailers. The
-  candidate matches `0067187dbe15c`.
-- **Phase 2.** Read the commit diff and `--numstat`, both `u8` field
-  declarations, the access macros, and the RCU insertion and traversal
-  definitions. These establish the change counts and the ordering
-  argument.
-- **Phase 3.** Ran targeted blame on all changed areas, inspected the
-  2020 commit and its parent, followed the assignment history to the
-  original `rmnet_changelink()`, and checked release and `HEAD` ancestry
-  with `git merge-base --is-ancestor`. Inspected recent file, author,
-  and function history, adjacent series commits, and `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig -c 0067187dbe15c`, `-a`, `-w`, and `-m`. Read
-  the eight-message mbox, including the maintainer and automated
-  replies. Direct HTML fetches failed with access errors, but `b4`
-  retrieved the thread. Public-inbox searches checked for a separate
-  report and stable discussion, with a successful stable-list control
-  query.
-- **Phase 5.** Semcode was unavailable. Searched local call sites and
-  read the driver callbacks, netlink dispatch and capability check,
-  networking-core receive and transmit paths, RX failure branches, MAP
-  header write, and sibling initialization and aggregation code.
-- **Phase 6.** Verified the tag, commit, Makefile version, exact local
-  source, and clean patch application. Built the patched combined driver
-  object in `/tmp` and checked its symbols. A final path-limited Git
-  diff confirmed the checkout's driver sources were untouched.
-- **Phase 7.** Read the RMNET Kconfig, driver documentation, maintainer
-  entry, and last 20 path-limited driver commits to establish scope and
-  activity.
-- **Phase 8.** Checked the RTNL lock, namespace capability gate, RCU
-  reader, and packet-free branch. The focused userspace test exercised
-  the patched mux-change branch and lookup with an instrumented
-  publication hook. All 255 publication-time lookups passed, as did the
-  same-ID and occupied-ID cases. This was a deterministic ordering
-  check; live hardware behavior and field frequency remain
-  **unverified**.
-- **Phase 9.** Compared the verified failure, test scope, patch size,
-  and local applicability against the checkout's stable rules. The
-  decision rests on the local packet-drop path and the effect of the
-  patch.
+| # | Rule | Result |
+|---|------|--------|
+| 1 | Obviously correct | PASS (opcodes checked against opcodes.txt) |
+| 2 | Real bug | PASS |
+| 3 | Important | PASS (crash when hit) |
+| 4 | Small | PASS (+12/-4) |
+| 5 | No new features or APIs | PASS |
+| 6 | Applies | PASS (clean) |
+
+**Exception category:** none applies.
+
+## Verification
+
+- [Phase 1] `git show ebac476520afb`: only the author's SoB; committed
+  by Heiko Carstens on 2026-10-14.
+- [Phase 2] Compared the diff with `arch/s390/lib/probes.c` in HEAD;
+  opcodes confirmed in `arch/s390/tools/opcodes.txt` (lines 536, 783,
+  784).
+- [Phase 2] Read the consumers: `resume_execution()` (kprobes.c:349-370)
+  and `arch_uprobe_post_xol()` (uprobes.c:76-107), including how they
+  apply `FIXUP_PSW_NORMAL` and `FIXUP_BRANCH_NOT_TAKEN`.
+- [Phase 3] `git blame`: the `case 0xe3` block comes from 975fab17399a2
+  (2014).
+- [Phase 3] Upstream `git log v7.3..origin/master` on the probes files:
+  siblings d7ccab11a1347 (already here as e3d89fe356174), 450c172f0e59c
+  (comment only), 2ba01cf7b2598 and fc9bb0ecd310b (both backported
+  here).
+- [Phase 3] `git rev-parse`: the HEAD blob equals the upstream parent
+  blob (049300b68ddd7).
+- [Phase 4] `b4 dig -c`, `-a` and `-m`: v1 3-patch series, cover letter
+  read, only sashiko-bot replied ("no issues"). Cc: stable appears only
+  on 1/3.
+- [Phase 4] lei lore search: only the s390 7.4 pull request and pr-
+  tracker hits; no stable discussion.
+- [Phase 5] `grep`: two callers of `probe_get_fixup_type()`;
+  `probe_is_prohibited_opcode()` does not reject `b946`/`e347`.
+- [Phase 6] `git describe`: v7.3.6; `git apply --check`: clean.
+- UNVERIFIED: how often GCC or clang emit `bctgr`/`bic` in s390 kernel
+  text or common userspace binaries. This affects how often the bug is
+  hit, not whether the fix is correct.
 
 **YES**
 
- drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c   | 6 +++---
- drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c | 2 +-
- drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c      | 2 +-
- 3 files changed, 5 insertions(+), 5 deletions(-)
+ arch/s390/lib/probes.c | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
-index 0316888d964fb..e7b3e4f927317 100644
---- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
-+++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
-@@ -337,11 +337,11 @@ static int rmnet_changelink(struct net_device *dev, struct nlattr *tb[],
- 			}
- 
- 			hlist_del_init_rcu(&ep->hlnode);
-+			WRITE_ONCE(ep->mux_id, mux_id);
- 			hlist_add_head_rcu(&ep->hlnode,
- 					   &port->muxed_ep[mux_id]);
- 
--			ep->mux_id = mux_id;
--			priv->mux_id = mux_id;
-+			WRITE_ONCE(priv->mux_id, mux_id);
+diff --git a/arch/s390/lib/probes.c b/arch/s390/lib/probes.c
+index 049300b68ddd7..3e7654223b05a 100644
+--- a/arch/s390/lib/probes.c
++++ b/arch/s390/lib/probes.c
+@@ -77,6 +77,10 @@ int probe_get_fixup_type(u16 *insn)
+ 		if ((insn[0] & 0xff) == 0xb2)
+ 			fixup = FIXUP_NOT_REQUIRED;
+ 		break;
++	case 0xb9:	/* bctgr */
++		if ((insn[0] & 0xff) == 0x46)
++			fixup = FIXUP_BRANCH_NOT_TAKEN;
++		break;
+ 	case 0xa7:	/* bras	*/
+ 		if ((insn[0] & 0x0f) == 0x05)
+ 			fixup |= FIXUP_RETURN_REGISTER;
+@@ -85,6 +89,14 @@ int probe_get_fixup_type(u16 *insn)
+ 		if ((insn[0] & 0x0f) == 0x05)	/* brasl */
+ 			fixup |= FIXUP_RETURN_REGISTER;
+ 		break;
++	case 0xe3:
++		switch (insn[2] & 0xff) {
++		case 0x46: /* bctg */
++		case 0x47: /* bic  */
++			fixup = FIXUP_BRANCH_NOT_TAKEN;
++			break;
++		}
++		break;
+ 	case 0xeb:
+ 		switch (insn[2] & 0xff) {
+ 		case 0x44: /* bxhg  */
+@@ -93,10 +105,6 @@ int probe_get_fixup_type(u16 *insn)
+ 			break;
  		}
- 	}
- 
-@@ -433,7 +433,7 @@ struct rmnet_endpoint *rmnet_get_endpoint(struct rmnet_port *port, u8 mux_id)
- 
- 	hlist_for_each_entry_rcu(ep, &port->muxed_ep[mux_id], hlnode,
- 				 lockdep_rtnl_is_held()) {
--		if (ep->mux_id == mux_id)
-+		if (READ_ONCE(ep->mux_id) == mux_id)
- 			return ep;
- 	}
- 
-diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
-index d4fec2fff227c..aa5523f4618eb 100644
---- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
-+++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
-@@ -261,7 +261,7 @@ void rmnet_egress_handler(struct sk_buff *skb)
- 	orig_dev = skb->dev;
- 	priv = netdev_priv(orig_dev);
- 	skb->dev = priv->real_dev;
--	mux_id = priv->mux_id;
-+	mux_id = READ_ONCE(priv->mux_id);
- 
- 	port = rmnet_get_port_rcu(skb->dev);
- 	if (!port)
-diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c
-index 53802b485a813..5f921cddf82b4 100644
---- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c
-+++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c
-@@ -341,7 +341,7 @@ int rmnet_vnd_newlink(u8 id, struct net_device *rmnet_dev,
- 
- 		rmnet_dev->rtnl_link_ops = &rmnet_link_ops;
- 
--		priv->mux_id = id;
-+		WRITE_ONCE(priv->mux_id, id);
- 
- 		netdev_dbg(rmnet_dev, "rmnet dev created\n");
- 	}
+ 		break;
+-	case 0xe3:	/* bctg	*/
+-		if ((insn[2] & 0xff) == 0x46)
+-			fixup = FIXUP_BRANCH_NOT_TAKEN;
+-		break;
+ 	case 0xec:
+ 		switch (insn[2] & 0xff) {
+ 		case 0xe4: /* cgrb  */
 -- 
 2.53.0
 
