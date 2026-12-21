@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874480;
-	b=ebJYC7jXlqCDk2FjTLuSu37lNr1oxfpqyNYACcS1kEOyuaFOqvHIqTrHg/gpy1DcFeuK
-	 jF2Ms95CU6l20/j4bfjynMD7UfgcCjkRWnJINSlP3T1VzkcGsMQTnbV/skTDdCnqXPi00
-	 CHJRB0SA6SVkuDH29+FDdUS+7jGDDeXopioh0WF31lEq/ADXrqbyzGp791N2Z/xrQieYQ
-	 uUa07yZqYDXm93CsXv10VScta/eEOcSnPp5Wds5v/k9UAzpwci3+zGVjFgz85obYmTNzN
-	 ZEGAcipK1HQzGqeJIL7ZLgoxf9eZ45KVIy7jfLXGE9sGSmtonZ/RYsgeL/0kSmpKkvw==
+	t=1797874482;
+	b=mL7iGpHNyEPccM3IqZKz8LOJFhSfKuf2wYVWi3oQcQ6A9cvDDFdxNuSRkO8oVqYZOk0c
+	 ZjMPsFLjyths+2jOxWZQa8O+Me0Us4iIZZNmPHWiWH6bri9wVm7JVAwBZv3Fi7ByfshQr
+	 +UWPjG7VYj47A3bln7onajjmtr6qfHMM9/HQkhKSsN5J6aVwp60gKmy6macr8hfKLMDAj
+	 Wsdrju0FOGaclMWxuapidRApY4ZKGP1zdJzGZYmblZUfj9kMzP6HQP4QnJXDPU8WmZaoG
+	 LLo2HuWd/pqy5dHN73UtiWc1BEszxcEDFYax/VznAYTyRJt20Uzzpz1wwh8QqXc2gCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874480;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874482;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=lNrTxMiyuK60cks82OBZchtPp+nIUkydjCb19RSFv2k=;
-	b=uSu9NqvBdIa/lwo1MKOv9GM09vAzrI6W7EEFZHoJyfgoglnDEL1GzW5UpS2ICOdURi0F
-	 lfsukHTydK84lh1A1bGqSuQz666eXtxUJ+ljWVSwvxUNQNa9wj9/cWhSqiS/MZib4dLZT
-	 6KqwaFI33E5G1cUcI6F025TegGY+Jzcxrf/v7P8EuOyCI2Pllg35NWArzfatYNrXqXTaY
-	 jYyFEwGMUFlNbK9posNbtJASysKQq4v5pfQLkRGvRr7e2hfU/TA+Az/uwYpRrNRjbDPGw
-	 AqojtHsyd6JoEsC9bOATO61CLAaMMTITDze/QLc+evy+6W0CgCreI4KvOcMhyaBqaiA==
+	bh=6sRJAUQ/x9Pgxqd8fV41rVLEA8w+v+KrUdWXQGzAhLU=;
+	b=dkVZ6qlQp07vDNL2sjTUl5/yWeCA1t0SXpDCmPNtQ0SLg/vYD4D6GNVxyTFcS/3Jti2y
+	 4PxWMmDF5j+SJoVIJ9YWZF88iPP2jsFy+KJS51yTY/GwPhnBWT5RDnG3Sb5Gic6RfWsvj
+	 Eivdg7WK3VvA8NZEeLz+WCgomxwBctZpl570XTo6d/nlLQsRhQPV3lPF6lxxy9KdYlcIz
+	 DL1NTvsFM4sB79y8qiXFHFK7hpK93kOWKw6quKsHU+T+pc4Sm1fRsHGDo1QwGACt4DQTY
+	 sozHqej2wKve6ZY5ytqMt1xXF6r0pNeP07BcNIkooD4s4IaKhbJSfBssi8ndGdmN5tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GkLcKJ14;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i5fP9ThK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C14560A92C9;
-	Mon, 21 Dec 2026 17:34:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C01860A92D3;
+	Mon, 21 Dec 2026 17:34:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GkLcKJ14
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A34C1F000D9;
-	Mon, 21 Dec 2026 17:34:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i5fP9ThK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD3711F000D9;
+	Mon, 21 Dec 2026 17:34:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874480;
-	bh=lNrTxMiyuK60cks82OBZchtPp+nIUkydjCb19RSFv2k=;
+	s=k20260515; t=1797874482;
+	bh=6sRJAUQ/x9Pgxqd8fV41rVLEA8w+v+KrUdWXQGzAhLU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GkLcKJ14rlvH92nf3kPAdDMaFabj4wC8GSZJZNEwKFtFAsq1tmUV9BWo8AQvM+fiK
-	 5C+QVj8Ij4vViGoCVY//l+DusvLHCtgKYHCQnA6X6fdEiUZMYtlMDxJUhzqpUuG+W/
-	 a109+0F2oHhjnvccwweY3Ec5GWRca54glfJRVaTLdprNmfHLavxbt5qKOhgYoSOEgW
-	 eS7BaAQlxdefn/kbbrKFXDNt4rmaY9uJdLiCgx8WEfQVnH7MIONUiUwIZalT7/0WHX
-	 713MYxzl86yk49FfeNiphCpjU20JjGuOQ/IIlq/JA4fDmuMwdET5lfrQF9s2QYew6G
-	 audiG7PTgrNNA==
+	b=i5fP9ThK6UDilLm/uko5uleT3oMKkmRNk+1DXJPajZ4Z+OT/rsrMhX1FK4IQ/peQB
+	 spFy7vwco4tOPKIJBKwHSPJ/3QEb8qmtgtl+Kpht3p0FdFx8E35wjB8IZd5PPZyF8+
+	 n7nt140McYv0Xd5cuDZzhaCbJooV+RTs+OGdYKPJDhvyEzedV7MTpqRTyzzYGZvCkX
+	 1upfPNOkg7cHmHkIMnwTC2v86v7n9p925oAunW9Wi+RQh9Tf+++1RGLgax3Xt/qiYs
+	 sddv6sQ1EexxBn/P9zPe86+Z2VKKDG1lN+nFTF/qV2TmFaCx9OoBrWoRUgowDhCxeB
+	 hNla+0dXLyzqw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
-	Paolo Abeni <pabeni@redhat.com>,
+Cc: David Belanger <david.belanger@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	corbet@lwn.net,
-	linux-doc@vger.kernel.org,
+	Felix.Kuehling@amd.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] netlink: specs: tcp_metrics: drop the RTT shift instructions
-Date: Mon, 21 Dec 2026 12:00:05 -0500
-Message-ID: <20261221171316.1184659-690-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] drm/amdkfd: Disable gfxoff for CU occupancy
+Date: Mon, 21 Dec 2026 12:00:06 -0500
+Message-ID: <20261221171316.1184659-691-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,337 +75,318 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: David Belanger <david.belanger@amd.com>
 
-[ Upstream commit 1a523f29fe4f663594926005714a3c10b9c04539 ]
+[ Upstream commit 2753320ced79623135c0cc37accbf68fc7cdad28 ]
 
-All four RTT attributes tell the reader to left-shift, which inflates the
-value by 16 to 64 times, and the two usec ones say the result is in msecs.
-The attributes carry srtt_us and mdev_us, which hold 3 and 2 fractional
-bits. The shift to get the integer part would be a right shift.
+Disable gfxoff while collecting CU occupancy data.
 
-Drop the instructions instead of turning them around. The number of
-fractional bits is the part worth documenting, whether to shift, divide or
-convert to a double is up to the caller.
-
-While at it fix the acronym on the two variance attributes.
-
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Link: https://patch.msgid.link/20260912234337.308298-2-kuba@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Reported-by: Alex Deucher <alexander.deucher@amd.com>
+Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: David Belanger <david.belanger@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `1a523f29fe4f` to the checked-out **Linux v7.3.6** tree. Its
-TCP metrics specification gives readers a calculation that can overstate
-RTT by a factor of 64. The patch corrects all four affected
-descriptions, applies independently, and passes the local schema and
-documentation-rendering checks.
+**Backport `2753320ced79` to the checked-out v7.3.6 tree.** Its KFD
+occupancy reader accesses live graphics registers without holding the
+graphics engine out of GFXOFF. A process can own a queue while the GPU
+has no waves in flight, so the existing queue-count check does not
+establish that the engine is awake. The AMDGPU maintainer identified
+this issue specifically for GFX11 and GFX12, both of which have
+occupancy callbacks in this checkout. The two-line fix applies and
+builds independently. [Local occupancy reader](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdkfd/kfd_process.c:281) · [Maintainer
+discussion](https://lore.kernel.org/amd-
+gfx/58a506b4-291d-4e69-9ddb-931e51ecb4ba@amd.com/)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** The subsystem is `netlink: specs: tcp_metrics`. The
-  action is “drop.” The author removes incorrect decoding instructions
-  from four RTT attributes.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Jakub
-  Kicinski <kuba@kernel.org>`, `Reviewed-by: Hangbin Liu
-  <liuhangbin@kylinos.cn>`, `Link:
-  https://patch.msgid.link/20260912234337.308298-2-kuba@kernel.org`, and
-  `Signed-off-by: Paolo Abeni <pabeni@redhat.com>`. There are no
-  `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
-  trailers. [Original submission](https://patch.msgid.link/2026091223433
-  7.308298-2-kuba@kernel.org)
-- **1.3 Record:** The author identifies two errors. All four
-  descriptions tell readers to left-shift a fixed-point value. The two
-  microsecond descriptions also label the result as milliseconds. The
-  proposed correction specifies each unit and fractional-bit count,
-  leaving readers free to preserve fractional precision. The message
-  gives no affected version, crash trace, or application incident.
-- **1.4 Record:** This is an explicit documentation bug with a
-  measurable consequence. The acronym correction is secondary to the
-  decoding error.
+- **1.1 Record:** Subsystem `drm/amdkfd`. Action `Disable`. Hold the
+  graphics engine out of GFXOFF while collecting compute-unit occupancy.
+- **1.2 Record:** `Reported-by: Alex Deucher
+  <alexander.deucher@amd.com>`, `Reviewed-by: Alex Deucher
+  <alexander.deucher@amd.com>`, `Signed-off-by: David Belanger
+  <david.belanger@amd.com>`, `Signed-off-by: Alex Deucher
+  <alexander.deucher@amd.com>`. One person reported and reviewed the
+  issue. The commit has no `Fixes`, `Tested-by`, `Acked-by`, `Link`, or
+  `Cc` trailer.
+- **1.3 Record:** The body describes the power-management change in one
+  sentence. It gives no observed output, crash trace, reproducer,
+  affected version, or hardware test result. The earlier review supplies
+  the missing rationale about register access.
+- **1.4 Record:** This is a hardware-access correctness fix. The
+  existing sysfs operation needs a power-management request while it
+  samples the device. [Original submission and
+  review](https://lore.kernel.org/amd-
+  gfx/20260821142526.276153-2-david.belanger@amd.com/)
 
-### Phase 2 — Diff and arithmetic
+### Phase 2 — Diff
 
-- **2.1 Record:** The diff changes one file,
-  `Documentation/netlink/specs/tcp_metrics.yaml`, with **4 additions and
-  8 deletions** across two standard-context hunks. All edits are inside
-  `doc` strings. No function changes.
-- **2.2 Record:** The first hunk removes the left shifts from `rtt` and
-  `rttvar` and corrects the variance acronym. The second removes the
-  left shifts and incorrect millisecond-result wording from `rtt-us` and
-  `rttvar-us`. It also identifies `rttvar-us` as variance. The affected
-  path is documentation consumed by readers of normal metric replies.
-  [Local specification](/home/sasha/linux-
-  cve/Documentation/netlink/specs/tcp_metrics.yaml:93)
-- **2.3 Record:** A raw value of `80` demonstrates each error. The “old
-  instruction” column shows the numerical result before the additional
-  unit-label error on the microsecond attributes.
-
-  | Attribute | Correct decoding | Old instruction | Overstatement |
-  |---|---:|---:|---:|
-  | `rtt` | 80 / 8 = 10 ms | 80 << 3 = 640 | 64× |
-  | `rttvar` | 80 / 4 = 20 ms | 80 << 2 = 320 | 16× |
-  | `rtt-us` | 80 / 8 = 10 µs | 80 << 3 = 640 | 64× |
-  | `rttvar-us` | 80 / 4 = 20 µs | 80 << 3 = 640 | 32× |
-
-- **2.4 Record:** The new descriptions agree with the local TCP field
-  definitions and Netlink encoder. Both the original and patched local
-  YAML passed schema validation. The documentation generator rendered
-  all four corrections, and a parsed comparison found every other field
-  identical. Runtime regression risk is negligible. [TCP field
-  definitions](/home/sasha/linux-cve/include/linux/tcp.h:277) · [Netlink
-  encoder](/home/sasha/linux-cve/net/ipv4/tcp_metrics.c:693)
+- **2.1 Record:** One file, `drivers/gpu/drm/amd/amdkfd/kfd_process.c`,
+  with **2 additions and 0 deletions**. One hunk changes one function,
+  `kfd_get_cu_occupancy()`.
+- **2.2 Record:** Previously the function called `get_cu_occupancy`
+  directly. The patch calls `amdgpu_gfx_off_ctrl(adev, false)`
+  immediately before the callback and `amdgpu_gfx_off_ctrl(adev, true)`
+  immediately afterward. The missing-callback, zero-queue, and
+  allocation-failure exits all precede the pair. Queue matching and
+  arithmetic follow it.
+- **2.3 Record:** The bug is an unguarded hardware register transaction.
+  The callback selects queues and shader engines and reads live wave
+  counters. Its register-selection mutexes serialize access among
+  callers. The separate GFXOFF request controls whether firmware may
+  power down the engine during that access. [GFX11
+  callback](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gfx_v11.c:905) · [GFXOFF
+  documentation](/home/sasha/linux-
+  cve/Documentation/gpu/amdgpu/thermal.rst:115)
+- **2.4 Record:** The request and release are balanced, with no
+  intervening return. The helper checks `PP_GFXOFF_MASK`, protects its
+  request count with a mutex, and permits GFXOFF again only after the
+  last request is released. Its mutex is released before the occupancy
+  callback acquires the register locks. [Power-control
+  implementation](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c:926)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes all four original instructions to
-  Jakub Kicinski’s `85674625e0bc`, which introduced the YAML spec on
-  June 27, 2024. Ancestry checks place it in `v6.11-rc1` and `v6.11`,
-  outside `v6.10`, and in local `HEAD`. The documentation error first
-  shipped in v6.11.
-- **3.2 Record:** There is no `Fixes` target. Inspection of the
-  introducing commit identified by blame confirms that it added these
-  descriptions when exposing `tcp_metrics` through YNL.
-- **3.3 Record:** Local file history contains the original spec and two
-  subsequent formatting changes, `ce6bd277e1f7` and `880d43ca9aa4`. The
-  candidate is patch 2/2. Its companion, `4358a3e8e7cc`, changes IPv6
-  address and Fast Open cookie length checks in different attributes.
-- **3.4 Record:** Kicinski authored the original spec, the companion
-  patch, and this correction. The local `MAINTAINERS` file lists him as
-  a YAML Netlink maintainer. [YAML Netlink
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:30079)
-- **3.5 Record:** The companion commit is outside local `HEAD` ancestry.
-  The candidate nevertheless applies cleanly on its own, and the
-  resulting local spec validates and renders. There is no backport
-  prerequisite.
+- **3.1 Record:** `f2fa07b39faf` introduced the sysfs reader and its
+  unguarded callback. `43a4bc828c5b` supplied the GFX9 register
+  collector. The reader first appeared in the v5.10 development cycle.
+  Blame attributes the current call arguments to later occupancy
+  changes, `6ae9e1aba97e` and `e45b011d2c41`.
+- **3.2 Record:** There is no `Fixes:` target. Inspection of
+  `f2fa07b39faf` independently establishes the origin of the call, and
+  ancestry confirms it is in this checkout.
+- **3.3 Record:** Related changes updated occupancy calculations,
+  corrected GFX9.4.3 accounting, and moved the sample array to dynamic
+  allocation (`922f0e00017b`). The candidate was submitted as patch 2/2.
+  Patch 1 added GFX10/10.3 callbacks in separate files.
+- **3.4 Record:** David Belanger is a regular KFD contributor. His local
+  history includes the GFX12 KFD interface and queue-manager support.
+  `MAINTAINERS` lists Felix Kuehling for KFD and Alex Deucher as an
+  AMDGPU maintainer. [KFD entry](/home/sasha/linux-cve/MAINTAINERS:1217)
+  · [AMDGPU entry](/home/sasha/linux-cve/MAINTAINERS:22684)
+- **3.5 Record:** Patch 1, `940850827f70`, is absent from local `HEAD`.
+  Patch 2 uses only the existing common callback and an existing helper
+  already called elsewhere in `kfd_process.c`. Its standalone
+  application and build succeeded.
 
-### Phase 4 — Mailing-list investigation
+### Phase 4 — Mailing lists
 
-- **4.1 Record:** `b4 dig` matched the commit by exact patch ID. Its
-  revision search found one v1 series, submitted September 12, 2026.
-  Hangbin Liu replied with `Reviewed-by`. The retrieved thread contained
-  no objection, revision request, or stable nomination. [Submission](htt
-  ps://patch.msgid.link/20260912234337.308298-2-kuba@kernel.org) ·
-  [Review
-  reply](https://lore.kernel.org/netdev/aqeY_G3XtQ3zSE0k@fedora/)
-- **4.2 Record:** `b4 dig -w` identified David Miller, the netdev list,
-  Eric Dumazet, Paolo Abeni, Andrew Lunn, Simon Horman, Donald Hunter,
-  and Jakub Kicinski. Both listed YNL maintainers were included. Liu
-  supplied the review, and Abeni signed off. [Original recipients](https
-  ://patch.msgid.link/20260912234337.308298-2-kuba@kernel.org)
-- **4.3 Record:** The commit link leads to the patch submission. The
-  retrieved thread documents the arithmetic error but identifies no
-  affected application, user count, or separate bug report.
-- **4.4 Record:** The two-patch series pairs the RTT documentation
-  correction with the independent attribute-length correction. The
-  companion diff and the standalone application test establish their
-  independence. [Companion submission](https://patch.msgid.link/20260912
-  234337.308298-1-kuba@kernel.org)
-- **4.5 Record:** Stable-specific discussion outside the retrieved
-  thread is **unverified**. Direct lore searches returned HTTP 403, and
-  stable-scoped archive queries returned HTTP 404. The successful
-  aggregate archive search returned the netdev thread. This limitation
-  does not affect the technical decision.
+- **4.1 Record:** `b4 dig` matched the exact patch ID. It found one
+  revision, v1. Alex Deucher reviewed the series. The three-message
+  submission thread contains no objection, requested revision, test
+  result, or stable nomination. [Submission
+  thread](https://lore.kernel.org/amd-
+  gfx/20260821142526.276153-2-david.belanger@amd.com/)
+- **4.2 Record:** The patch went to `amd-gfx@lists.freedesktop.org`,
+  with David Belanger and Alex Deucher copied. Deucher replied with his
+  review. Felix Kuehling was not individually listed among the original
+  recipients.
+- **4.3 Record:** In the earlier GFX11 review, Deucher identified the
+  need to disallow GFXOFF during MMIO and explicitly extended the
+  concern to GFX12. Belanger proposed protecting the common caller,
+  including GFX9. A GFX12 reviewer observed that active waves already
+  prevent GFXOFF. This was a code-review finding. I found no measured
+  bad sample, field failure, or count of affected users. [GFX11
+  discussion](https://lore.kernel.org/amd-
+  gfx/58a506b4-291d-4e69-9ddb-931e51ecb4ba@amd.com/) · [GFX12 reviewer
+  reply](https://lore.kernel.org/amd-gfx/MN6PR12MB859093D27307262B599885
+  93FBA62@MN6PR12MB8590.namprd12.prod.outlook.com/)
+- **4.4 Record:** Patch 1 ports occupancy support to GFX10/10.3. The
+  earlier discussion establishes a reason for patch 2 on the already-
+  supported backends, independently of that enablement. [Patch
+  1](https://lore.kernel.org/amd-
+  gfx/20260821142526.276153-1-david.belanger@amd.com/)
+- **4.5 Record:** Searches of the stable archive for occupancy and
+  GFXOFF returned no matching discussion. I found no stable-specific
+  objection or nomination.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-- **5.1 Record:** No functions are modified. The relevant unchanged
-  functions are `tcp_update_metrics()`, which updates the cache, and
-  `tcp_metrics_fill_info()`, which encodes it. [Cache
-  update](/home/sasha/linux-cve/net/ipv4/tcp_metrics.c:381) · [Reply
-  encoder](/home/sasha/linux-cve/net/ipv4/tcp_metrics.c:654)
-- **5.2 Record:** `tcp_metrics_nl_cmd_get()` calls the encoder for an
-  individual lookup. `tcp_metrics_nl_dump()` reaches it through
-  `tcp_metrics_dump_info()` for a dump. [Individual
-  lookup](/home/sasha/linux-cve/net/ipv4/tcp_metrics.c:889) · [Dump
-  path](/home/sasha/linux-cve/net/ipv4/tcp_metrics.c:766)
-- **5.3 Record:** The encoder reads each nonzero cached value with
-  `tcp_metric_get()`. For RTT and variance it emits the raw microsecond
-  value with `nla_put_u32()`, then emits the legacy millisecond
-  attribute using `max(val / 1000, 1U)`. This preserves the respective
-  fixed-point scales, subject to rounding and the minimum on the legacy
-  attributes. [Encoding loop](/home/sasha/linux-
-  cve/net/ipv4/tcp_metrics.c:693)
-- **5.4 Record:** Userspace can reach both paths through
-  `TCP_METRICS_CMD_GET`. The operation registers both `.doit` and
-  `.dumpit` without an administrative permission flag. The affected
-  decision happens when a consumer interprets the reply. [Operation
-  registration](/home/sasha/linux-cve/net/ipv4/tcp_metrics.c:982) ·
-  [Generic Netlink permission checks](/home/sasha/linux-
-  cve/net/netlink/genetlink.c:1182)
-- **5.5 Record:** Searching the local Netlink specs for left-shift
-  instructions found these four instances. The local TCP estimator
-  provides an independent cross-check: it uses `srtt >> 3` and `mdev_us
-  >> 2` when deriving unscaled quantities. [TCP
-  estimator](/home/sasha/linux-cve/net/ipv4/tcp_input.c:1093)
+- **5.1 Record:** `kfd_get_cu_occupancy()` is the only modified
+  function.
+- **5.2 Record:** Its sole direct caller is `kfd_procfs_stats_show()`,
+  the sysfs statistics read handler. The affected operation runs in the
+  reader’s process context. [Read dispatch](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_process.c:437)
+- **5.3 Record:** The helper allocates a sample array, invokes the
+  hardware callback, matches sampled doorbells to the process’s queues,
+  converts waves to occupied CUs, and frees the array. This tree
+  registers GFX9-family, GFX11, GFX12, and GFX12.1 implementations. They
+  select hardware registers and read `SPI_CSQ_WF_ACTIVE_STATUS` and per-
+  queue wave counts.
+- **5.4 Record:** Reading
+  `/sys/class/kfd/kfd/proc/<pid>/stats_<gpuid>/cu_occupancy` reaches the
+  callback when the device supplies it, the process has a queue, and
+  allocation succeeds. KFD creates the attribute with mode `0444`, so an
+  unprivileged reader with access to the sysfs path can invoke it.
+  [Attribute creation](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_process.c:577) · [File
+  mode](/home/sasha/linux-cve/drivers/gpu/drm/amd/amdkfd/kfd_priv.h:55)
+- **5.5 Record:** The local GFX11 register-dump path already uses the
+  same GFXOFF pair around compute-queue register accesses, including
+  `CP_HQD_PQ_DOORBELL_CONTROL`, which the occupancy backend also reads.
+  KFD uses the pair around address-watch programming as well. [GFX11
+  register dump](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c:6978) · [KFD address-watch
+  code](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_debug.c:448)
 
-### Phase 6 — Applicability to this checkout
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, the Makefile
-  reports `7.3.6`, and `HEAD` is `1a0388846138`. All four erroneous
-  instructions are present in this checkout. [Local
-  Makefile](/home/sasha/linux-cve/Makefile:2) · [Local
-  spec](/home/sasha/linux-
-  cve/Documentation/netlink/specs/tcp_metrics.yaml:93)
-- **6.2 Record:** The upstream diff passed `git apply --check` against
-  the worktree and index. It also applied with zero fuzz to a disposable
-  copy of the file taken directly from `HEAD`. No adjustment is needed.
-- **6.3 Record:** File history, a path-limited subject search, and
-  inspection of the current text found no equivalent correction. The
-  local spec still instructs readers to left-shift all four values.
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. The Makefile agrees. The unguarded call is present at
+  [kfd_process.c:321](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_process.c:321).
+- **6.2 Record:** **Clean apply.** `git apply --check` passed against
+  the checkout. In a temporary checkout of the exact same `HEAD`, the
+  unchanged patch compiled to `kfd_process.o` with `CONFIG_DRM_AMDGPU=y`
+  and `CONFIG_HSA_AMD=y`.
+- **6.3 Record:** The local history includes GFX11 and GFX12 occupancy
+  support (`290e0be2abb7`, `fb1e65a80dd9`). Neither the common reader
+  nor those callbacks supplies an equivalent guard. There are device-
+  specific compute-idle workarounds, including one for older GFX11 MES
+  firmware, but they do not cover GFX12 or all GFX11 firmware. [Compute-
+  idle handling](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c:751)
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **IMPORTANT** under the requested classification. This
-  is userspace-facing documentation for the TCP metrics Generic Netlink
-  family. Its impact is specific to consumers of that interface. [Family
-  registration](/home/sasha/linux-cve/net/ipv4/tcp_metrics.c:998)
-- **7.2 Record:** The latest 20 commits under
-  `Documentation/netlink/specs` show active maintenance, including
-  Devlink and conntrack corrections. The individual `tcp_metrics.yaml`
-  file has only three commits in local history, and blame shows the
-  decoding text survived both intervening edits.
+- **7.1 Record:** **IMPORTANT, driver-specific.** This affects the AMD
+  KFD compute driver and its userspace monitoring interface.
+  `CONFIG_HSA_AMD` depends on `DRM_AMDGPU`. [Kconfig](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/Kconfig:6)
+- **7.2 Record:** The subsystem is actively maintained. The latest 20
+  local AMDKFD commits include November fixes for queue handling,
+  process teardown, and GPU reset.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is developers and users of
-  consumers that interpret TCP metric replies using this spec. The local
-  build includes `tcp_metrics.o` in the IPv4 networking code selected by
-  `CONFIG_INET`. [Network build selection](/home/sasha/linux-
-  cve/net/Makefile:17) · [IPv4 objects](/home/sasha/linux-
-  cve/net/ipv4/Makefile:11)
-- **8.2 Record:** The trigger is deterministic: a consumer reads a
-  nonzero RTT attribute and follows its documented shift. An
-  unprivileged GET or dump can supply the value. How often applications
-  follow the erroneous instruction is unverified.
-- **8.3 Record:** **MEDIUM** for metric interpretation. The demonstrated
-  error is large enough to give a materially wrong latency or variance
-  reading. The diff and thread establish no kernel crash, corruption, or
-  security failure.
-- **8.4 Record:** The benefit is correcting a demonstrably wrong
-  calculation for interface consumers. The cost is a clean, four-
-  description edit with negligible runtime risk and verified
-  documentation output. That trade-off favors backporting.
+- **8.1 Record:** The affected population is users reading per-process
+  occupancy on KFD devices with an occupancy callback and enabled
+  GFXOFF.
+- **8.2 Record:** The relevant condition is an existing queue and a
+  graphics engine eligible for power-down during sampling. KFD
+  increments `qpd->queue_count` when it adds a queue, independently of
+  the queue’s `is_active` flag. Thus the reader passes its early check
+  even for an idle queue. Trigger frequency is unmeasured. [Queue
+  accounting](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c:2307)
+- **8.3 Record:** **MEDIUM** for monitoring correctness. The verified
+  defect is that the reader samples live registers without establishing
+  the required power state. The resulting occupancy value cannot be
+  relied upon across that transition. The exact hardware response,
+  including any hang or reset, is unverified.
+- **8.4 Record:** **Moderate benefit, low regression risk.** The patch
+  covers every existing backend at one call site and respects other
+  callers’ power requests. The trade-off is that polling the statistic
+  can wake the graphics engine and delay its return to GFXOFF. The
+  ordinary re-enable delay in this tree is 100 ms. [Delay
+  definition](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c:42)
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence in favor includes the incorrect instructions
-  in local `HEAD`, agreement between the corrected text and the encoder,
-  independent review, clean application, and successful rendering. The
-  limitation is the absence of a verified downstream incident. Wider
-  stable-list discussion remains unresolved.
-- **9.2 Record:** The six requested criteria evaluate as follows. The
-  local stable rules require user benefit and exclude trivial spelling-
-  only changes. The decoding error provides that benefit. [Local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:10)
+- **9.1 Record:** Evidence for backporting includes the maintainer’s
+  identification of the MMIO requirement, a reachable unguarded path in
+  this tree, an established local pattern for the same register, and
+  successful standalone application, compilation, and control-flow
+  testing. The costs are the power impact of polling and the absence of
+  hardware validation. Field incidence and the exact hardware symptom
+  remain unresolved.
+- **9.2 Record:** The six requested criteria are assessed below against
+  the [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7).
 
-  | Criterion | Result | Basis |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Field scales and encoder
-  checked. Local schema validation and rendering passed. |
-  | Fixes a real user-facing bug | PASS | The published instruction
-  gives demonstrably wrong numerical results. |
-  | Important runtime issue | FAIL | No crash, security failure,
-  corruption, or deadlock is established. |
-  | Small and contained | PASS | One spec, four descriptions, +4/−8
-  lines. |
-  | No new feature or API | PASS | All parsed fields outside the four
-  descriptions compare equal. |
-  | Applies to this tree | PASS | Worktree, index, and standalone zero-
-  fuzz checks passed. |
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Balanced request, maintainer
+review, object build, and five mocked control-flow cases. Hardware
+behavior was not tested. |
+| Fixes a real user-facing bug | PASS | An existing readable sysfs
+statistic accesses live registers without the power guard identified in
+review. |
+| Important issue | PASS | Hardware-access correctness in a userspace
+monitoring interface, assessed at medium severity. |
+| Small and contained | PASS | Two added lines, one function, one file.
+|
+| No new feature or API | PASS | Uses an existing helper around an
+existing operation. |
+| Applies to the local tree | PASS | Exact upstream diff applies and
+compiles on v7.3.6. |
 
-- **9.3 Record:** The **incorrect-documentation exception** applies. The
-  fixed-point decoding error independently qualifies the change under
-  the requested rubric.
-- **9.4 Record:** Backport the standalone commit to v7.3.6. The
-  companion length-check change is unnecessary for this correction.
+- **9.3 Record:** No special exception is needed. This corrects power
+  sequencing for an existing hardware operation.
+- **9.4 Record:** Backport the two-line common-caller fix on its own.
+  The GFX10/10.3 enablement is unnecessary for this tree to benefit.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Read the Git commit object and matched its subject, body, author,
-committer, and trailers to the submission. |
-| 2 | Inspected the full diff and `--numstat`. Applied it to a copy of
-the local spec, validated both YAML documents against the local
-`genetlink-legacy` schema, rendered the patched document with
-`ynl_gen_rst.py`, compared parsed fields, and checked all four numerical
-examples. |
-| 3 | Ran line-range blame, inspected the introducing and companion
-commits, checked release and `HEAD` ancestry, and searched file and
-author history with path limits. Cross-checked the author’s role in
-`MAINTAINERS`. |
-| 4 | Ran `b4 dig` with the commit hash and its `-a`, `-w`, and `-m`
-modes. Read the matched thread and Liu’s review reply. Aggregate archive
-searches recovered the series. Dedicated stable searches failed as
-recorded in 4.5. |
-| 5 | Semcode was unavailable. Searched and read the local TCP fields,
-estimator, cache update, reply encoder, both caller chains, operation
-registration, and Generic Netlink permission checks. Searched sibling
-specs for the same instruction. |
-| 6 | Checked `git describe HEAD`, `HEAD`, Makefile version, current
-file content, file history, worktree/index equality, and patch
-applicability. Confirmed the reviewed file still matches `HEAD` after
-testing. |
-| 7 | Read the networking and YNL maintainer entries and compared the
-latest 20 spec-directory commits with the complete local history of this
-file. |
-| 8 | Checked build selection, GET flags, encoder behavior, and
-arithmetic. Downstream application incidence and affected-user counts
-remain **unverified**. |
-| 9 | Read the checkout’s stable rules and applied the requested
-documentation exception. Temporary inode exhaustion interrupted initial
-shell, mailbox, and test attempts. The local checks and mailbox
-retrieval succeeded on retry. |
+| 1 | A path-limited subject search located
+`2753320ced79623135c0cc37accbf68fc7cdad28`. `git show` confirmed its
+author, message, four trailers, and the supplied diff’s blob IDs. |
+| 2 | Examined the full hunk, its `--numstat`, the surrounding returns,
+and both sides of `amdgpu_gfx_do_off_ctrl()`. Confirmed one balanced
+pair around the hardware call. |
+| 3 | Ran line-limited blame, inspected the introducing commit, checked
+release ancestry, and inspected the GFX9 callback at v5.10-rc1. Path-
+limited file and author histories, the two series commits, and
+`MAINTAINERS` established provenance and roles. |
+| 4 | Ran `b4 dig` by commit, then with `-a`, `-w`, and `-m`. Read the
+three-message mbox and searched the earlier GFX11/GFX12 discussion.
+Direct archive page fetches failed, but the archive’s mbox interface
+returned the messages. Both the stable archive query and a stable-list-
+filtered search returned no matches. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source
+inspection for sysfs registration, permissions, callers, all four
+callback implementations, hardware register accesses, and sibling power
+guards. |
+| 6 | Checked `git describe`, Makefile version fields, ancestry, local
+file history, and the clean target file. `git apply --check` passed. The
+first isolated build lacked a SELinux host-tool header in the sparse
+checkout. After including the header, the build passed. `file`, `nm`,
+and `objdump` confirmed an x86-64 object with the disable and release
+calls surrounding the indirect callback. The original checkout’s target
+file has no diff. |
+| 7 | Read the KFD Kconfig dependencies and maintainer entries and
+inspected the latest 20 path-limited AMDKFD commits. |
+| 8 | Checked queue-count updates against `is_active`, the GFXOFF
+documentation, firmware-specific compute-idle handling, and the delay
+constant. A harness using the exact patched function passed five cases:
+absent callback, zero queues, allocation failure, a queued process with
+zero waves, and mixed waves with existing power requests. |
+| 9 | Compared the results with `Documentation/process/stable-kernel-
+rules.rst`. **Unverified:** hardware reproduction, actual erroneous
+values, field frequency, hangs, and resets. The decision rests on the
+verified register-access requirement. |
 
 **YES**
 
- Documentation/netlink/specs/tcp_metrics.yaml | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_process.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/Documentation/netlink/specs/tcp_metrics.yaml b/Documentation/netlink/specs/tcp_metrics.yaml
-index 13144aeed31a5..d42e8571efe00 100644
---- a/Documentation/netlink/specs/tcp_metrics.yaml
-+++ b/Documentation/netlink/specs/tcp_metrics.yaml
-@@ -93,14 +93,12 @@ attribute-sets:
-         name: rtt
-         type: u32
-         doc: |
--          Round Trip Time (RTT), in msecs with 3 bits fractional
--          (left-shift by 3 to get the msec value).
-+          Round Trip Time (RTT), in msecs with 3 bits fractional.
-       -
-         name: rttvar
-         type: u32
-         doc: |
--          Round Trip Time VARiance (RTT), in msecs with 2 bits fractional
--          (left-shift by 2 to get the msec value).
-+          Round Trip Time VARiance (RTTVAR), in msecs with 2 bits fractional.
-       -
-         name: ssthresh
-         type: u32
-@@ -117,14 +115,12 @@ attribute-sets:
-         name: rtt-us
-         type: u32
-         doc: |
--          Round Trip Time (RTT), in usecs, with 3 bits fractional
--          (left-shift by 3 to get the msec value).
-+          Round Trip Time (RTT), in usecs, with 3 bits fractional.
-       -
-         name: rttvar-us
-         type: u32
-         doc: |
--          Round Trip Time (RTT), in usecs, with 2 bits fractional
--          (left-shift by 3 to get the msec value).
-+          Round Trip Time VARiance (RTTVAR), in usecs, with 2 bits fractional.
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+index 9ab990b0a91d1..7620ca3446c24 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+@@ -318,8 +318,10 @@ static int kfd_get_cu_occupancy(struct attribute *attr, char *buffer)
+ 	 * XCCs in the partition.
+ 	 * For PM4 queues, there is no cooperative dispatch so wave_cnt stay as it is.
+ 	 */
++	amdgpu_gfx_off_ctrl(dev->adev, false);
+ 	dev->kfd2kgd->get_cu_occupancy(dev->adev, cu_occupancy,
+ 			&max_waves_per_cu, ffs(dev->xcc_mask) - 1);
++	amdgpu_gfx_off_ctrl(dev->adev, true);
  
- operations:
-   list:
+ 	for (i = 0; i < AMDGPU_MAX_QUEUES; i++) {
+ 		if (cu_occupancy[i].wave_cnt != 0 &&
 -- 
 2.53.0
 
