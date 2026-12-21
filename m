@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873782;
-	b=XlvVCoZrrN3Kl7qPsqB9I7WJkKEirx6N9jvJDj6iOhAHCwkR3+yJGb7fopNnQ5CrTBfN
-	 8pqNpyS84B7j1K2yNIhS01BWdfrviyXm/MCr0NMHSbyPvgVEzGTQD9V3AXn0j2YpmAPZ9
-	 MrSb8hifsD7Hd4sORunuiCabG2nPdTuOg5ZfUnBtmwZ1LvhV7GzcXXXAki+UzEKF9kFOh
-	 nNbJwDpmsjIvoMjG7T+ooJEKxjQeKaGYmmyT+EUlMIumK9bR7FRcuCvfTM//h3BD88JSN
-	 b3zX52CS2G1kpWfPNJd0Te8xX2Xm6L82CdFTy6CHp3Uuo3squK5zR94tz4j/EbGcMXw==
+	t=1797873784;
+	b=ezbQSdmnWBSrKsmrX29V44k7xViKcO32E7/6iaq7X3sazDLxqf22GSM7hcfBo2YhAnhF
+	 rQuZhgliK0I/XkfsrLZCE2UqR1G8gL4WmgenzREk2rRKMC5t3dLujHVJknrR4d+kcucOZ
+	 NSSkzA0SzV3P3aZyVDQDs3yiNnm3Cswy1vZ/noOeJA7xTxyumVfbiBuLEZ6X5AVTmH+rJ
+	 99x6YizHEfN9x9Ww/NxKu0/6f9ggdNN9/Wm1z3d/S5Vy3B+rj2GKN+1ukQV3vnOnPDtus
+	 lYsYmiv2phy/BbHK4RP6xXiK37osUWXz6cPpBa9U2mZigw29iAyf7DgJaYoo56r+28g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873782;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873784;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=75dfa+C+wdZa7DV/GffVbSRubbIfHHOomTOLwdHA2hU=;
-	b=3QGL+UHuTnbrwYuDvWuQoxLQ06XHEGr5h3AxP5BhQngoIsUSEZ9E/3nmyNMPz7cgSO45
-	 yAL92cEmFQgaACYZlhn9JVN4nkjkJ5t8WOH96fCztzi//QSWjyCwLikZ0TokTEQX62CQA
-	 2ZJoBS6Rbw4I4Qiw6W+PIIgJuTNxRsmSmzi09ID5BB27q7IO2uD3p643BlwxvwD9c4yKm
-	 IyH0/j8NAO3uinOcjdp9yqLxu+/1yq6E3v4OhfXz4WjfkK2NvKs4mDEZlq19JHIhcDrvB
-	 T5RRnb4YujnuU0HooiEbcqRJIn1BdXHV6SJOlw/sAezqBs8xCwojhUpKg+sNhMlUPDg==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=ss4hji17TLlUWSN6JDNmhETaoWo15+ooG5PuuN28Jq0=;
+	b=A0CI0tfJkGr+Sm6S95whXiM1Z/EF4yP+goRg4oVdqfsXMUfK/nVAWEP+FAPStFQbXvOV
+	 DHIrpyagWabsX4/T0sHt9P+/g9QUzje/FvULqNtjjmxXgvBKfUqSjA8HyCWSQRDqUMx/3
+	 2rtJaJ6DLVq2zGNVyT4tbMcwg9jTojzfyIyX1Fi7ZFWxqgQAfyzQ6CgiMXFrDng8qct24
+	 1z8PShzU3Ckpl0h4aLuKOkePFYrU+NjToBAY/tDF94PojXM3k6rCARcoQ8c2b8bPPzVCG
+	 sdo0+ekN3Xn0Vah+rIppzmZvpjr+0unzwMJjJj4OR/HuVURyD321g2QLJP3xBvPgjhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQQY2Mz7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYwIvX45;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A80D96071CB3;
-	Mon, 21 Dec 2026 17:23:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 006226081B9B;
+	Mon, 21 Dec 2026 17:23:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQQY2Mz7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 352F11F000DD;
-	Mon, 21 Dec 2026 17:23:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYwIvX45
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED0EB1F000DA;
+	Mon, 21 Dec 2026 17:23:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873782;
-	bh=75dfa+C+wdZa7DV/GffVbSRubbIfHHOomTOLwdHA2hU=;
+	s=k20260515; t=1797873783;
+	bh=ss4hji17TLlUWSN6JDNmhETaoWo15+ooG5PuuN28Jq0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WQQY2Mz7vPJmY0/qbKpcQ60oEZakOr+2M/GQt5moE4q/x4XFYuTnw6M0dVgm3PTQV
-	 AUCOfOsOwqzRRxxVvzG+tHGJTMmQx3/eX/sQdJpKF0U9UM+ahs6e1eWHa3AvRtf6Qq
-	 +sqk5NIwHPuzJqweIhVjmFzqw4rVT1Kci6otW9VQAGunu4ln++ri6Ktnd3wrgSqXf1
-	 HzvMUmzutu8+RO7OL0Eextmig77N7eyVzBjrNczmUy7XQyosdnkRbDtpgaS5FJdpZV
-	 lPTjUhyWoyCXuoZ3DGVL8Dl1QUVyyrard8vl+MMC1ZY++dZYdTZg7kJhjJfCEziGHU
-	 mKCOYnqPj8GAw==
+	b=fYwIvX45NrgoMbjmYBBORbZaCuZvm1V9rXdtcpzd1q1KTkPtmu4LQiAoUkuVjodsq
+	 I9JUv/CE8aMsbHut5wURvT0voiDT6FzPHZKAIViymdxcY6JxAahhuguC1pB5zZIQKt
+	 w+uGblXVstOgeAO3SEa0CEeN8Wfld2yrVw/fttIlYBJaBidvmQiGDD5dWnY8gJ2+PZ
+	 o6B7mA1pBoh+wF34AbogBA9LmnxoyU0IVCaeke2k8YIaMyXTJERf8X1dllPmipZ6SF
+	 81K4b7HDsQQlNJNZUq+dtMVVFD53Qlhygf5L9yfKuaigUu94n8nfomp5+Xa0EQl4gi
+	 jEE52KQyuNM8w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Haofeng Li <lihaofeng@kylinos.cn>,
-	Alexander Aring <aahringo@redhat.com>,
-	David Teigland <teigland@redhat.com>,
+Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	ccaulfie@redhat.com,
-	cluster-devel@redhat.com,
+	kishon@kernel.org,
+	linux-phy@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] dlm: gate dlm_plock device on CAP_SYS_ADMIN
-Date: Mon, 21 Dec 2026 11:53:54 -0500
-Message-ID: <20261221171316.1184659-319-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] phy: starfive: jh7110-dphy: fail init when the PLL does not lock
+Date: Mon, 21 Dec 2026 11:53:55 -0500
+Message-ID: <20261221171316.1184659-320-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,465 +64,338 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Haofeng Li <lihaofeng@kylinos.cn>
+From: Pengpeng Hou <pengpeng@iscas.ac.cn>
 
-[ Upstream commit f53374bd432b51d7c7f0a879f0229c7c56e1dd7c ]
+[ Upstream commit 516764ad1b553bb54555a3c38a3a90ae12085991 ]
 
-fs/dlm/plock.c registers /dev/dlm_plock via a miscdevice whose
-file_operations has no .open callback and whose .mode field is unset.
-The kernel therefore performs no capability check on open, and any
-process that can open the node becomes an unprivileged plock daemon
-with full read+write access to the pending-plock queue.
+stf_dphy_hw_reset() polls the DPHY PLL unlock bit when bringing the PHY
+out of reset, but only logs a timeout. stf_dphy_init() then continues
+and returns success even though the PHY lock condition was not observed.
 
-Attack chain (when the device node is reachable by an unprivileged
-opener — see mitigation note below):
+Return the poll error from the reset helper and propagate it from the PHY
+init path. Also make the timeout message describe the failed lock
+condition.
 
-  1. attacker open("/dev/dlm_plock") succeeds with no cap check
-  2. dev_read() drains pending plock requests straight to user
-     space, leaking dlm_plock_info fields: fsid, number (resource
-     id / inode), start, end, owner, pid, ex, wait
-  3. dev_write() matches an attacker-supplied dlm_plock_info
-     against a pending op on recv_list (matched on fsid+number+
-     owner+pid+start+end+ex+wait) and memcpy()'s it into the
-     in-kernel op, including a forged .rv == 0
-  4. when a matched op exists, the forged result is then applied:
-     for async ops (op->data != NULL), dlm_plock_callback() runs
-     posix_lock_file(); for sync ops, the requester wakes and
-     proceeds as if the cluster had granted the lock.  Either way
-     the requester ends up holding a POSIX lock without a real DLM
-     grant, or sees attacker-chosen rv that breaks lock correctness.
-     With no pending op on recv_list, dev_write() still returns
-     sizeof(info) but does nothing beyond a pr_debug ("dlm dev_write
-     no op ...") — so a syntactically accepted write does not by
-     itself prove an applied grant.
-
-Mitigation: on a stock kernel, devtmpfs creates /dev/dlm_plock as
-0600 root:root, so steps 1-4 are only reachable where the node is
-exposed to a less privileged principal — e.g. udev MODE=0666,
-container bind-mount of the node, or an fd passed via SCM_RIGHTS.
-The in-kernel capability gap is real regardless of node mode.
-
-Reproduction (kernel 7.2.0-rc3, dlm loaded):
-
-  # ./exploit_h2   # as root
-  [*] node /dev/dlm_plock mode=0600 uid=0 gid=0
-  [!!!] AUTH BYPASS: opened with no capability check (fd=3)
-  [!!!] FORGE ACCEPTED: kernel accepted forged plock result (rv=0);
-       pending ops are grant-forgeable
-  [VULNERABLE] open + read-leak + grant-forge demonstrated
-
-  The "FORGE ACCEPTED" line means dev_write() returned sizeof(info),
-  i.e. the write path is reachable and the version check passed; it
-  does not by itself mean a grant was applied.  Demonstrating an
-  actual forged grant requires a concurrent plock op on recv_list to
-  match against.
-
-  $ setpriv --reuid 65534 --regid 65534 ./exploit_h2
-  [OK ] open denied: Permission denied   # devtmpfs 0600,
-                                         not a kernel cap check
-
-Fix: add a .open callback that requires CAP_SYS_ADMIN, and set
-.mode = 0600 on the miscdevice so the explicit expectation matches
-the devtmpfs default and survives future defaults.
-
-Acked-by: Alexander Aring <aahringo@redhat.com>
-Signed-off-by: Haofeng Li <lihaofeng@kylinos.cn>
-Signed-off-by: Alexander Aring <aahringo@redhat.com>
-Signed-off-by: David Teigland <teigland@redhat.com>
+Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
+Link: https://patch.msgid.link/20260624143911.58472-1-pengpeng@iscas.ac.cn
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The checked-out tree is Linux 7.3.6. `/dev/dlm_plock` is still
-registered with no `.open` callback and no device mode, so this
-capability fix is not present. It should be backported here.
+Backport `516764ad1b55` to the checked-out **v7.3.6** tree
+(`1a0388846138`). With the PLL unlock bit held high in a mocked-register
+test, the local driver returned success, enabled the escape clock, and
+deasserted the system reset. The patched driver returned `-ETIMEDOUT`
+before either operation. The patch applies cleanly and the driver
+compiles for RISC-V. The remaining uncertainty is how physical hardware
+behaves on a retry after timeout.
 
-## Phase 1: Commit message forensics
+## Phase 1 — Commit message
 
-**Step 1.1**
-Record: [dlm] [gate] Require `CAP_SYS_ADMIN` to open the
-`/dev/dlm_plock` misc device, and set its mode to 0600.
+- **1.1 Record:** The subsystem is `phy: starfive: jh7110-dphy`. The
+  action is “fail init” when the driver cannot confirm PLL lock.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Pengpeng Hou
+  <pengpeng@iscas.ac.cn>`, `Link:` to the original submission, and
+  `Signed-off-by: Vinod Koul <vkoul@kernel.org>`. There are no reporter,
+  tester, reviewer, acknowledgement, `Fixes`, or stable trailers.
+  [Original submission](https://patch.msgid.link/20260624143911.58472-1-
+  pengpeng@iscas.ac.cn)
+- **1.3 Record:** The author identifies a discarded poll result. After a
+  timeout, initialization can still return zero if the later clock and
+  reset operations succeed. The message gives no affected version, board
+  report, crash trace, or reproducer.
+- **1.4 Record:** This is an explicit error-propagation fix. The
+  corrected diagnostic is secondary to changing the initialization
+  result.
 
-**Step 1.2**
-Record: Tags present:
-- Acked-by: Alexander Aring `<aahringo@redhat.com>` (DLM maintainer)
-- Signed-off-by: Haofeng Li `<lihaofeng@kylinos.cn>` (author)
-- Signed-off-by: Alexander Aring `<aahringo@redhat.com>`
-- Signed-off-by: David Teigland `<teigland@redhat.com>` (DLM maintainer)
-- No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Link:, or Cc:
-  stable. Absence of Fixes: and Cc: stable is expected for this review.
+## Phase 2 — Diff analysis
 
-**Step 1.3**
-Record: `/dev/dlm_plock` has no capability check on open. Anyone who can
-open the node can read pending plock requests (`fsid`, resource id,
-range, owner, pid, exclusive/wait flags) and write a `dlm_plock_info`
-that is copied onto a matching in-kernel op, including `rv`. A matched
-result wakes the requester or runs `dlm_plock_callback()`, which applies
-a local POSIX lock when `rv == 0`. A write with no matching op still
-returns success and only logs a debug line. devtmpfs creates the node as
-0600 root:root, so a stock node is not world-accessible. The author
-reproduced open and a version-accepted write on 7.2.0-rc3 as root, and
-showed that uid 65534 is denied by the file mode.
+- **2.1 Record:** One file changes, with 12 insertions and 4 deletions
+  across three private functions. [StarFive D-PHY TX
+  driver](/home/sasha/linux-cve/drivers/phy/starfive/phy-jh7110-dphy-
+  tx.c:212)
+- **2.2 Record:** `stf_dphy_hw_reset()` gains an integer return value.
+  When releasing reset, it returns the existing poll result and logs a
+  lock failure on timeout. When asserting reset, it returns zero without
+  polling. `stf_dphy_init()` now stops on error before two further
+  register writes, escape-clock enable, and system-reset deassertion.
+  `stf_dphy_exit()` checks the helper result, although its argument of
+  zero always takes the successful branch.
+- **2.3 Record:** The bug is false success after a hardware-readiness
+  check fails. The poll waits for `STF_DPHY_RGS_CDTX_PLL_UNLOCK` to
+  clear, with a 200 µs delay and a 5,000 µs timeout budget. The polling
+  API returns `-ETIMEDOUT` on expiry. [Driver
+  constants](/home/sasha/linux-cve/drivers/phy/starfive/phy-jh7110-dphy-
+  tx.c:81) · [Atomic polling implementation](/home/sasha/linux-
+  cve/include/linux/iopoll.h:85)
+- **2.4 Record:** The fix preserves successful initialization and avoids
+  acquiring the escape clock on the new error path. One hardware write
+  precedes the timeout: the driver sets `RESETB` to one and leaves it
+  there. The exit-side check is redundant but harmless with the present
+  helper.
 
-**Step 1.4**
-Record: This is an explicit access-control fix, not a disguised cleanup.
-The `.mode = 0600` assignment records the existing devtmpfs default.
+## Phase 3 — Git history
 
-## Phase 2: Diff analysis
+- **3.1 Record:** Blame attributes the helper, ignored timeout, and both
+  callers to `d3ab795533084` (“phy: starfive: Add mipi dphy tx
+  support”). The first release containing it was v6.11. Ancestry checks
+  place it in v6.11-rc1 and local `HEAD`, and outside v6.10.
+- **3.2 Record:** There is no `Fixes:` target. Inspection of the
+  introducing commit and the local file history independently
+  establishes the origin.
+- **3.3 Record:** The two subsequent local changes were `8d2a3539517db`,
+  in bitrate configuration, and `f40b0241f3a38`, in probe-time runtime-
+  PM cleanup. Neither changed the PLL timeout path.
+- **3.4 Record:** Pengpeng Hou has contributed other PHY fixes,
+  including GS101 lock-error propagation. The local maintainer entries
+  name Keith Zhao for this driver and Vinod Koul for the generic PHY
+  framework. [Driver maintainer](/home/sasha/linux-
+  cve/MAINTAINERS:26103) · [PHY framework maintainer](/home/sasha/linux-
+  cve/MAINTAINERS:10996)
+- **3.5 Record:** No prerequisite was identified. The helper, poll, and
+  error-returning PHY callbacks already exist locally. The local driver
+  file matches the candidate’s parent blob byte for byte.
 
-**Step 2.1**
-Record: One file, `fs/dlm/plock.c`, +13/−1. Functions touched: new
-static `dev_open()`; `dev_fops` and `plock_dev_misc` gain `.open` and
-`.mode`. Single-file, surgical.
+## Phase 4 — Mailing list
 
-**Step 2.2**
-Record:
-- Include hunk: adds `#include <linux/capability.h>`.
-- New `dev_open()`: `capable(CAP_SYS_ADMIN)` or return `-EPERM`. This
-  runs from `misc_open()` on the open syscall.
-- `dev_fops.open = dev_open`. Before, `misc_open()` skipped any driver
-  open callback.
-- `plock_dev_misc.mode = 0600`. Before, `mode` was zero, and devtmpfs
-  substituted 0600 itself.
+- **4.1 Record:** `b4 dig` matched the submission by patch ID and found
+  only v1. Sashiko’s automated review asked whether a retry needs a
+  fresh reset edge. The code confirms that the timeout path leaves reset
+  released. The thread contains no hardware evidence that a retry fails.
+  Vinod Koul acknowledged application upstream. There was no NAK or
+  stable nomination in the retrieved thread. [Review concern](https://lo
+  re.kernel.org/all/20260624144835.23B2F1F000E9@smtp.kernel.org/) ·
+  [Maintainer reply](https://lore.kernel.org/all/178929701777.215437.153
+  62163764964323086.b4-ty@kernel.org/)
+- **4.2 Record:** `b4 dig -w` listed Pengpeng Hou, Keith Zhao, Vinod
+  Koul, Neil Armstrong, `linux-phy`, and `linux-kernel`. The driver and
+  framework maintainers were included. The thread contains no
+  independent test result.
+- **4.3 Record:** The commit link identifies the patch submission. A
+  search for the helper and timeout found the candidate discussion and
+  original driver development, with no separate field report or
+  affected-user count.
+- **4.4 Record:** The submission was a single patch, identified as
+  `[1/1]` in the maintainer reply. The revision and author searches
+  found no companion patch.
+- **4.5 Record:** No stable-specific rationale was verified. The stable
+  archive searches returned HTTP 404 or 503, so the broader stable-list
+  history is inconclusive.
 
-**Step 2.3**
-Record: Missing authorization on a privileged control device.
-`dev_read()` (`fs/dlm/plock.c` around lines 490–515) moves an op from
-`send_list` to `recv_list` and `copy_to_user()`s `struct
-dlm_plock_info`. `dev_write()` (lines 544–583) finds an op, `memcpy()`s
-the user buffer over `op->info`, and either calls `dlm_plock_callback()`
-or sets `op->done` and wakes `recv_wq`. On `rv == 0`, `dlm_posix_lock()`
-calls `locks_lock_file_wait()` (lines 222–228) and the async path calls
-`posix_lock_file()` (lines 260–262). For `wait == 0` the match is only
-“first non-waiting op with the same `fsid`” (lines 548–554), so a forged
-result is easier to land than the commit’s full field list, which
-matches `plock_lookup_waiter()` for waiting ops (lines 51–59).
+## Phase 5 — Code semantics and reachability
 
-**Step 2.4**
-Record: The check matches the existing `CAP_SYS_ADMIN` gates on DLM
-lockspace create/remove (`fs/dlm/user.c` lines 411 and 441) and configfs
-stores (`fs/dlm/config.c` lines 166 and 190). `capable()` is valid in
-the open syscall. Setting `.mode = 0600` does not change today’s
-devtmpfs node. Regression risk is low: the userspace plock daemon
-already has to be privileged to run the rest of DLM. No API or structure
-change.
+- **5.1 Record:** The affected functions are `stf_dphy_hw_reset()`,
+  `stf_dphy_init()`, and `stf_dphy_exit()`.
+- **5.2 Record:** Init and exit are the helper’s only callers. They are
+  registered as `phy_ops` callbacks. The PHY core calls init with
+  `init_count == 0` and exit with `init_count == 1`, under the PHY
+  mutex. [Driver callbacks](/home/sasha/linux-
+  cve/drivers/phy/starfive/phy-jh7110-dphy-tx.c:381) · [PHY
+  core](/home/sasha/linux-cve/drivers/phy/phy-core.c:225)
+- **5.3 Record:** The helper writes the reset register and conditionally
+  polls status. Init then programs registers, enables `txesc_clk`, and
+  deasserts `sys_rst`. Exit asserts `sys_rst`, disables the clock, and
+  asserts hardware reset. [Init and exit](/home/sasha/linux-
+  cve/drivers/phy/starfive/phy-jh7110-dphy-tx.c:311)
+- **5.4 Record:** The verified chain is consumer `phy_init()` → provider
+  `.init` → reset helper → PLL poll. The practical effect is in the
+  core: a provider timeout now skips `++phy->init_count` and returns the
+  error to the consumer. I found no TX-compatible node in the checked-in
+  RISC-V board descriptions, so a board-specific userspace trigger
+  remains unverified. The generic Cadence DSI driver also ignores its
+  own `phy_init()` result. Its use with this particular provider was not
+  established. [PHY core error path](/home/sasha/linux-
+  cve/drivers/phy/phy-core.c:241) · [Cadence DSI call
+  site](/home/sasha/linux-cve/drivers/gpu/drm/bridge/cadence/cdns-dsi-
+  core.c:649)
+- **5.5 Record:** A search of `drivers/phy/starfive/` found no sibling
+  polling the same unlock bit. Local commit `176faa35b76a9` separately
+  propagates a lock failure in the Samsung GS101 PHY driver.
 
-## Phase 3: Git history
+## Phase 6 — Local applicability
 
-**Step 3.1**
-Record: `dev_fops` and `misc_register()` come from `869d81df53ad28`
-(David Teigland, 2006-01-17, `[GFS2] An update of the GFS2 lock
-modules`). That commit is an ancestor of HEAD. The device has never had
-an open capability check in this tree. `dev_read`’s copy-out and
-`dev_write`’s memcpy-and-wake path are the same long-standing code, with
-later maintenance (list move, tracepoints) that does not add an open
-check.
+- **6.1 Record:** Both `git describe HEAD` and the Makefile identify
+  v7.3.6. The faulty void helper and unchecked init call are present.
+  [Local helper](/home/sasha/linux-cve/drivers/phy/starfive/phy-
+  jh7110-dphy-tx.c:212)
+- **6.2 Record:** `HEAD`, the working file, and the candidate parent all
+  have blob `181491a938079`. `git apply --check` passed. The patched
+  file in the isolated build matched the upstream result,
+  `e9ffd0f811d2b`. No adjustment is needed.
+- **6.3 Record:** The local history and current function bodies show no
+  equivalent fix. The earlier runtime-PM fix affects probe cleanup.
 
-**Step 3.2**
-Record: No Fixes: tag. Not applicable. The behavior dates from the
-original 2006 device registration, which is in this tree.
+## Phase 7 — Subsystem context
 
-**Step 3.3**
-Record: Recent `fs/dlm/plock.c` history is lock-API adaptation and
-earlier plock correctness fixes (`57e2c2f2d94cf` result mismatch,
-`7c53e847ff5e9` multi-lockspace lookup, `c78a87d0a1fc8` UAF). None adds
-an open check. The mailing-list series is two independent patches; this
-one only edits `plock.c`. The sibling, “dlm: require CAP_SYS_ADMIN for
-dlm-monitor device”, is not a prerequisite. `monitor_device_open()` in
-this tree still only bumps a refcount.
+- **7.1 Record:** **PERIPHERAL.** This is the StarFive JH7110 MIPI D-PHY
+  transmitter used for DSI data. The change is confined to its provider
+  driver. [Device binding](/home/sasha/linux-
+  cve/Documentation/devicetree/bindings/phy/starfive,jh7110-dphy-
+  tx.yaml:13)
+- **7.2 Record:** The StarFive PHY directory has 13 commits in local
+  path history and the TX file has three. The broader PHY subsystem has
+  recent activity, while these particular functions still trace to the
+  driver’s introduction.
 
-**Step 3.4**
-Record: Haofeng Li has no commits under `fs/dlm/` in this tree.
-Alexander Aring and David Teigland are the active DLM maintainers here
-(many recent `fs/dlm/` commits) and both signed this off after Aring
-acked it on the list.
+## Phase 8 — Impact and risk
 
-**Step 3.5**
-Record: No prerequisite commit. `capable()`, `struct miscdevice.mode`,
-and `linux/capability.h` all exist. The patch’s base, `a13c140cc289`
-(Linux 7.2-rc3, 2026-07-12), is an ancestor of HEAD. `git apply --check`
-succeeds against this tree.
+- **8.1 Record:** The affected population is systems using the
+  `starfive,jh7110-dphy-tx` provider with
+  `CONFIG_PHY_STARFIVE_JH7110_DPHY_TX` enabled.
+  [Kconfig](/home/sasha/linux-cve/drivers/phy/starfive/Kconfig:18) ·
+  [Driver match table](/home/sasha/linux-cve/drivers/phy/starfive/phy-
+  jh7110-dphy-tx.c:443)
+- **8.2 Record:** The trigger is an initialization attempt during which
+  the unlock bit stays set through the poll deadline. Its frequency on
+  physical hardware and reachability by an unprivileged user remain
+  unverified.
+- **8.3 Record:** **MEDIUM.** The verified failure is that the driver
+  and PHY core can record successful hardware initialization after the
+  readiness check failed. No crash, data loss, or observed display
+  outage was established.
+- **8.4 Record:** **Moderate benefit, low regression risk.** Consumers
+  can receive the real error, and the core keeps the PHY eligible for
+  another init attempt. Immediate and delayed lock both passed the
+  mocked test. Physical recovery after a timeout remains the material
+  uncertainty.
 
-## Phase 4: Mailing list and external research
+## Phase 9 — Synthesis
 
-**Step 4.1**
-Record: Submitted as `[PATCH 1/2]` on 2026-07-16, message id
-`20260716072152.326803-2-lihaofeng@kylinos.cn`, cover letter
-`20260716072152.326803-1-lihaofeng@kylinos.cn`. Archive copies:
-https://lkml.iu.edu/2607.2/00259.html and
-https://lists.openwall.net/linux-kernel/2026/07/16/505. One public
-reply: Alexander Aring, Acked-by, no changes requested
-(https://lkml.iu.edu/2607.2/01719.html). No NAK. No v2. David Teigland
-included the unchanged patch in the dlm-7.4 pull, merged as tag
-`dlm-7.4` in `72a16bcff25e`. lore.kernel.org returned 403, so the thread
-was read from those archives. `b4 dig` was not run: the commit is not in
-this checkout, so there is no local SHA.
+- **9.1 Record:** Evidence for backporting includes the demonstrated
+  false success, incorrect core initialization count, exact local
+  applicability, bounded scope, and passing build and control-flow
+  tests. Evidence limiting confidence is the missing board-level test,
+  the unresolved reset-edge question, and the absence of a verified end-
+  to-end display symptom.
+- **9.2 Record:** The six requested checks are below.
 
-**Step 4.2**
-Record: To: Alexander Aring and David Teigland. Cc:
-`gfs2@lists.linux.dev`, `linux-kernel@vger.kernel.org`. Both DLM
-maintainers subsequently signed off.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | RISC-V object build and
+before/after mocked tests of immediate lock, delayed lock, timeout, and
+normal exit. Hardware retry remains untested. |
+| Fixes a real bug | PASS | Holding the unlock bit high produced `0`
+locally and `-ETIMEDOUT` with the patch. |
+| Important issue | PASS | A failed hardware-readiness check was
+recorded as successful PHY initialization. Severity is medium. |
+| Small and contained | PASS | One driver, three private functions, 12
+insertions and 4 deletions. |
+| No new features or APIs | PASS | The existing PHY callback returns the
+existing poll error. |
+| Applies to this tree | PASS | Exact parent blob, clean apply check,
+and successful target-architecture compilation. |
 
-**Step 4.3**
-Record: No external bug tracker or syzbot report. The author reproduced
-on 7.2.0-rc3, which is this tree’s ancestor `v7.2-rc3`. The root run
-shows that open and `dev_write()` are reachable with no capability
-check. The nobody run shows devtmpfs 0600 denies a non-owner. The commit
-itself says a successful write does not prove a grant was applied.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  driver correctness fix.
+- **9.4 Record:** The verified error at the PHY API boundary justifies
+  backporting to v7.3.6. That judgment requires neither an assumed
+  display outage nor an assumption about hardware retry behavior.
 
-**Step 4.4**
-Record: Series of two independent device checks. This patch stands
-alone. The 7.4 pull also contains unrelated DLM fixes; none is required
-for this change.
+## Verification
 
-**Step 4.5**
-Record: No stable-list discussion found. Teigland’s pull describes the
-7.4 DLM batch as fixes for invalid input found by review, fuzzing, and
-static analysis, and says they are unlikely in normal usage. That
-sentence covers the whole pull, not a rejection of this patch.
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1**
-Record: `dev_open` (added), `dev_fops`, `plock_dev_misc`. The vulnerable
-operations are the existing `dev_read` and `dev_write`.
-
-**Step 5.2**
-Record: `misc_open()` calls `f_op->open` only when it is set
-(`drivers/char/misc.c` lines 162–163). `dlm_plock_init()` registers the
-misc device from `init_dlm()` (`fs/dlm/main.c` line 51) whenever DLM
-loads. Pending ops are queued by `dlm_posix_lock()`,
-`dlm_posix_unlock()`, `dlm_posix_get()`, and `dlm_posix_cancel()`.
-Callers:
-- GFS2 `fcntl`: `gfs2_lock()` via `.lock` (`fs/gfs2/file.c` lines
-  1465–1473 and 1601) calls `dlm_posix_lock()` when
-  `CONFIG_GFS2_FS_LOCKING_DLM` is on.
-- OCFS2 userspace stack: `user_plock()` (`fs/ocfs2/stack_user.c` lines
-  718–739) demuxes to the same helpers and documents that a userspace
-  daemon reads and writes the misc device.
-
-**Step 5.3**
-Record: `dev_open` calls `capable()`. `dev_read` / `dev_write` use
-`ops_lock`, `copy_to_user` / `copy_from_user`, `dlm_plock_callback()`,
-and `wake_up(&recv_wq)`. The callback calls `posix_lock_file()`. The
-sync path calls `locks_lock_file_wait()` when `rv == 0`.
-
-**Step 5.4**
-Record: A local `fcntl` on a GFS2 or OCFS2-user-stack file queues a
-plock and waits for the daemon. The bug is reached by opening
-`/dev/dlm_plock`, which any task that passes the inode mode check can do
-today. `capable()` tests `CAP_SYS_ADMIN` in `init_user_ns`
-(`kernel/capability.c` lines 413–416), so a user-namespace root does not
-pass.
-
-**Step 5.5**
-Record: The same subsystem already requires `CAP_SYS_ADMIN` for
-lockspace create/remove and configfs updates. `dlm-monitor` still has
-the sibling hole; that is a separate patch and does not share this
-function.
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
-`SUBLEVEL=6`). `fs/dlm/plock.c` has the unguarded `dev_fops` and
-`plock_dev_misc`. The bug has been in the tree since 2006.
-
-**Step 6.2**
-Record: Clean apply. `git apply --check` of the submitted hunks against
-this file succeeded. Context (`dev_read` comment, `dev_fops`,
-`plock_dev_misc`) matches.
-
-**Step 6.3**
-Record: No existing capability gate or `.mode` on this device. `git log
---grep=plock -- fs/dlm/plock.c` shows older functional fixes only.
-
-## Phase 7: Subsystem
-
-**Step 7.1**
-Record: DLM, `fs/dlm/`. Cluster locking for GFS2 and OCFS2. Criticality:
-IMPORTANT for cluster nodes, not universal. `CONFIG_DLM` is a tristate
-that depends on `INET`, `SYSFS`, and `CONFIGFS_FS`. The device appears
-when the module loads.
-
-**Step 7.2**
-Record: Actively maintained through 7.3 (Aring and Teigland commits on
-`fs/dlm/`). The plock device itself is old and stable.
-
-## Phase 8: Impact and risk
-
-**Step 8.1**
-Record: Config-specific and deployment-specific. Affected systems are
-those that load DLM (typical GFS2/OCFS2 clusters). On a stock devtmpfs
-node the opener must pass mode 0600 root:root. That still includes euid
-0 with `CAP_SYS_ADMIN` dropped, a udev mode wider than 0600, or a bind-
-mounted node whose DAC check succeeds for a task that is not admin in
-the initial user namespace.
-
-**Step 8.2**
-Record: Trigger is open plus read/write of `/dev/dlm_plock` while a
-plock op is queued. Queued ops are normal `fcntl` traffic on a clustered
-filesystem. The author’s nobody test confirms a stock 0600 node blocks
-non-root. An opener who lacks `CAP_SYS_ADMIN` but passes DAC is the case
-this closes. An fd already opened by a capable task and passed with
-`SCM_RIGHTS` is not rechecked; the new `.open` hook does not close that
-path.
-
-**Step 8.3**
-Record: When an unauthorized opener hits a queued op, they can drain
-`send_list` so the real daemon never sees the request, and they can
-install an attacker-chosen `rv`. `rv == 0` takes the local POSIX lock
-without a cluster grant. That is clustered lock corruption, plus a leak
-of lock metadata. Severity HIGH for anyone who can open the node. It is
-not a default-config world-reachable bug.
-
-**Step 8.4**
-Record: Benefit is high on DLM clusters where the node is reachable
-without `CAP_SYS_ADMIN`: it closes a control channel that forges POSIX
-lock results. Risk is low: about 13 lines, the same check DLM already
-uses elsewhere, maintainer-acked, and `.mode = 0600` matches the current
-devtmpfs fallback (`drivers/base/devtmpfs.c` lines 194–195;
-`misc_devnode()` only overrides when `mode` is non-zero). The supported
-daemon already needs `CAP_SYS_ADMIN` for lockspace and configfs
-operations in this tree.
-
-## Phase 9: Synthesis
-
-**Step 9.1**
-For: real missing privilege check; read leak and forged `rv` are present
-in this file; forged `rv == 0` takes a local POSIX lock; both DLM
-maintainers acked and merged it; patch applies cleanly; same pattern as
-existing DLM checks; bug present since 2006 and still in 7.3.6.
-Against: stock devtmpfs 0600 already stops non-root; the published repro
-does not show a forged grant, only a successful write; `SCM_RIGHTS` of
-an already-open fd is unchanged; Teigland described the 7.4 batch as
-unlikely in normal use.
-Unresolved: no CVE or stable-list thread was found; the userspace unit
-file for `dlm_controld` was not in this tree. Kernel-side, the daemon’s
-other control paths already require `CAP_SYS_ADMIN`.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. Straight `capable()` check,
-   maintainer ack, author repro of the open path, applies cleanly.
-2. Fixes a real bug that affects users? PASS. Open of the plock device
-   is the authorization for consuming and completing cluster POSIX
-   locks. DAC on the node is not that check.
-3. Important issue? PASS. Unauthorized completion of plock ops corrupts
-   clustered file-lock results. Exposure on a default node is limited to
-   principals who already pass mode 0600, which is still a capability-
-   boundary hole.
-4. Small and contained? PASS. One file, +13/−1.
-5. No new features or APIs? PASS. Restricts an existing device.
-6. Applies to this tree? PASS. `git apply --check` succeeded;
-   dependencies exist.
-
-**Step 9.3**
-Record: Not a device-id, quirk, DT, build, or documentation exception.
-It qualifies as a security bugfix.
-
-**Step 9.4**
-This tree has the unguarded device. The fix is the same `CAP_SYS_ADMIN`
-policy the rest of DLM already enforces, it is tiny, and both
-maintainers took it. Default 0600 limits who can hit the bug; it does
-not remove the bug for a cap-dropped root, a loosened node, or a bind
-mount that still passes DAC. That is enough for 7.3.6.
-
-Verification:
-- [Phase 1] Parsed the supplied message: Acked-by Aring; SOBs Li, Aring,
-  Teigland; no Fixes/Reported-by/Cc stable.
-- [Phase 2] Read `fs/dlm/plock.c`
-  `dev_read`/`dev_write`/`dlm_posix_lock`/`dlm_plock_callback` and
-  `include/uapi/linux/dlm_plock.h`. Confirmed leak fields, memcpy of
-  user `rv`, and `locks_lock_file_wait`/`posix_lock_file` on `rv == 0`.
-  Non-wait match is fsid-only.
-- [Phase 2] `misc_open()` calls `f_op->open` only if set
-  (`drivers/char/misc.c`). `capable()` checks `init_user_ns`
-  (`kernel/capability.c`). devtmpfs uses 0600 when mode is 0
-  (`drivers/base/devtmpfs.c`).
-- [Phase 3] `git blame` of the fops: introduced by `869d81df53ad28`
-  (2006-01-17), ancestor of HEAD. No `.open` or `.mode` in the current
-  file.
-- [Phase 3] `git merge-base --is-ancestor a13c140cc289 HEAD` succeeded;
-  that commit is `v7.2-rc3`. `git apply --check` of the patch returned
-  success.
-- [Phase 4] Cover letter and patch read from openwall and lkml.iu.edu.
-  Aring’s reply is Acked-by only. Pull request lists this patch in
-  dlm-7.4, merge `72a16bcff25e`. lore fetch returned 403. `b4 dig` not
-  run (no local SHA).
-- [Phase 4] Stable-list search returned no discussion of this patch.
-- [Phase 5] Callers: `gfs2_lock` via `.lock`, `user_plock` in
-  `fs/ocfs2/stack_user.c`. Registration from `init_dlm()`.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Buggy device code present.
-  No prior fix in `git log --grep=plock -- fs/dlm/plock.c`.
-- [Phase 7] `fs/dlm/Kconfig`: DLM tristate, not built-in by default.
-  `user.c` and `config.c` already call `capable(CAP_SYS_ADMIN)`.
-- [Phase 8] Failure mode verified in code: stolen plock op and attacker-
-  chosen `rv` applied as the cluster result. Default 0600 mitigation
-  verified in devtmpfs and in the author’s nobody repro, which was not
-  re-executed here.
-- UNVERIFIED: userspace `dlm_controld` service capability set is not in
-  this tree. UNVERIFIED: no CVE id was found. UNVERIFIED: an actual
-  forged grant was not executed; the commit states the published write
-  did not demonstrate one.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located `516764ad1b55` by path-limited subject search and read the
+complete commit object. Its subject, body, and trailers match the
+supplied candidate. |
+| 2 | Inspected `git show`, `--numstat`, driver constants, and
+`iopoll.h`. Confirmed the three functions, line counts, poll polarity,
+timeout errno, and order of register, clock, and reset operations. `git
+diff --check` passed. |
+| 3 | Ran range-limited blame, inspected the introducing and intervening
+commits, checked ancestry at the release boundary and `HEAD`, and
+searched path-limited file, function, and author history. Checked
+maintainer roles against `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the three-message
+thread and searched the archive for related submissions and bug reports.
+Direct web and Atom fetches failed, but `b4` recovered the original
+discussion. Stable-specific searches remained inconclusive. |
+| 5 | Semcode was unavailable. Source searches and function-body
+inspection verified helper callers, callback registration, core
+accounting, provider matching, and the sibling comparison. Searches of
+RISC-V DT sources found no matching TX node. |
+| 6 | Checked `HEAD`, Makefile version, file history, blob identities,
+and clean patch application. Built the patched driver as a 64-bit RISC-V
+object with `CONFIG_ARCH_STARFIVE=y` and
+`CONFIG_PHY_STARFIVE_JH7110_DPHY_TX=y`. Initial build staging hit
+temporary-filesystem and missing-input errors. The completed isolated
+build passed, and the reviewed working file was unchanged. |
+| 7 | Read the driver binding, Kconfig, match table, and path-limited
+histories for the file, StarFive directory, and wider PHY subsystem. |
+| 8 | Compiled the original and patched function bodies with the local
+atomic polling macros and mocked MMIO, clocks, and reset controls. On
+timeout, the original made three register writes and enabled the clock.
+The patch made one write, skipped clock enable and system-reset
+deassertion, and returned `-110`. Both left `RESETB` high at init
+return. Successful init and normal exit checks passed. |
+| 9 | Compared those results with the [local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8). Physical retry behavior, field incidence, and an end-to-
+end userspace symptom remain unverified and were excluded from the
+decision. |
 
 **YES**
 
- fs/dlm/plock.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ drivers/phy/starfive/phy-jh7110-dphy-tx.c | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/fs/dlm/plock.c b/fs/dlm/plock.c
-index e9598b3fe5d09..711e8bc3a46a6 100644
---- a/fs/dlm/plock.c
-+++ b/fs/dlm/plock.c
-@@ -4,6 +4,7 @@
-  */
- 
- #include <linux/fs.h>
-+#include <linux/capability.h>
- #include <linux/filelock.h>
- #include <linux/miscdevice.h>
- #include <linux/poll.h>
-@@ -477,6 +478,15 @@ int dlm_posix_get(dlm_lockspace_t *lockspace, u64 number, struct file *file,
+diff --git a/drivers/phy/starfive/phy-jh7110-dphy-tx.c b/drivers/phy/starfive/phy-jh7110-dphy-tx.c
+index 181491a938079..e9ffd0f811d2b 100644
+--- a/drivers/phy/starfive/phy-jh7110-dphy-tx.c
++++ b/drivers/phy/starfive/phy-jh7110-dphy-tx.c
+@@ -209,7 +209,7 @@ static u32 stf_dphy_get_config_index(u32 bitrate)
+ 	return 0;
  }
- EXPORT_SYMBOL_GPL(dlm_posix_get);
  
-+static int dev_open(struct inode *inode, struct file *file)
-+{
-+	/* Userspace plock daemon is a privileged cluster component. */
-+	if (!capable(CAP_SYS_ADMIN))
-+		return -EPERM;
+-static void stf_dphy_hw_reset(struct stf_dphy *dphy, int assert)
++static int stf_dphy_hw_reset(struct stf_dphy *dphy, int assert)
+ {
+ 	int rc;
+ 	u32 status = 0;
+@@ -224,8 +224,12 @@ static void stf_dphy_hw_reset(struct stf_dphy *dphy, int assert)
+ 					       !(FIELD_GET(STF_DPHY_RGS_CDTX_PLL_UNLOCK, status)),
+ 					       STF_DPHY_HW_DELAY_US, STF_DPHY_HW_TIMEOUT_US);
+ 		if (rc)
+-			dev_err(dphy->dev, "MIPI dphy-tx # PLL Locked\n");
++			dev_err(dphy->dev, "MIPI dphy-tx PLL failed to lock\n");
++
++		return rc;
+ 	}
 +
 +	return 0;
-+}
-+
- /* a read copies out one plock request from the send list */
- static ssize_t dev_read(struct file *file, char __user *u, size_t count,
- 			loff_t *ppos)
-@@ -598,6 +608,7 @@ static __poll_t dev_poll(struct file *file, poll_table *wait)
  }
  
- static const struct file_operations dev_fops = {
-+	.open    = dev_open,
- 	.read    = dev_read,
- 	.write   = dev_write,
- 	.poll    = dev_poll,
-@@ -608,7 +619,8 @@ static const struct file_operations dev_fops = {
- static struct miscdevice plock_dev_misc = {
- 	.minor = MISC_DYNAMIC_MINOR,
- 	.name = DLM_PLOCK_MISC_NAME,
--	.fops = &dev_fops
-+	.fops = &dev_fops,
-+	.mode = 0600,
- };
+ static int stf_dphy_configure(struct phy *phy, union phy_configure_opts *opts)
+@@ -313,7 +317,9 @@ static int stf_dphy_init(struct phy *phy)
+ 	struct stf_dphy *dphy = phy_get_drvdata(phy);
+ 	int ret;
  
- int dlm_plock_init(void)
+-	stf_dphy_hw_reset(dphy, 1);
++	ret = stf_dphy_hw_reset(dphy, 1);
++	if (ret)
++		return ret;
+ 
+ 	writel(FIELD_PREP(STF_DPHY_SCFG_PPI_C_READY_SEL, 0) |
+ 	       FIELD_PREP(STF_DPHY_SCFG_DSI_TXREADY_ESC_SEL, 0),
+@@ -350,7 +356,9 @@ static int stf_dphy_exit(struct phy *phy)
+ 
+ 	clk_disable_unprepare(dphy->txesc_clk);
+ 
+-	stf_dphy_hw_reset(dphy, 0);
++	ret = stf_dphy_hw_reset(dphy, 0);
++	if (ret)
++		return ret;
+ 
+ 	return 0;
+ }
 -- 
 2.53.0
 
