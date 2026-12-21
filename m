@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874016;
-	b=gU1tCpbQqt2NkW9Tx6xOc6r4lOddD45PsqpLd3ir5Cq5hKtsXw5zGIS+YFnLc1/htSLn
-	 agMeefRaU21VOC1N+k4VQVcKZECLxGb0dg47BJZhVcv14rM9g1WNx63grWTIjrwDINv32
-	 NT0aNUiO52KG+ISk+4l3V7TXHVp8ggUocw9kXJ+hIXQSAmvZRASyWhb6+Rx/duNlygX7g
-	 EcYal94zQbaC5yTsfcsTRjSfnrQ9ZJ66vrdBUGMp9NpXJyL6Iz470d9sWyvkp2DVVumlr
-	 sRuyWlwxCN2Hiya2l72LxY/F1h9TcC0FVM6Y1P36rGc9qvZP8fT0hsXBWG1XaECWZyQ==
+	t=1797874017;
+	b=Le+J3JhtNLte3aK00IOJCEVf9AfP1YgI+eFpxjsq5rZXAtEhB8DNjPITk2mVSX3Jgmua
+	 Wvs+ksJ4VCTZ5wWE7uH0ZUrV9/l+On5It1Zbk6thRtKwKI4d6oq6+EUA3SYJN5x0Qab/W
+	 ZA3H4Pz9O3ZKRVbx6XufUzhVh1wrHuJv/oRnLkpBdxz7NZIiwdKB6IXmcMgh6bOs7R45H
+	 1uk+Htq/JZWFvX9L4YLmsG7Iz212811pi8jnBYQBXAewbfMk91r7/umwtkwfr73ratPKO
+	 AzBiuewud/gK7cguldIi/KMbpzLNccQPp8NGDZ66pmLXeu8x08Db8LE2v/sMdMef1Yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874016;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874017;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=UXfoCQ7DyMRYJkWRux0nXSwZGaiMdCicxGuxKaatCWc=;
-	b=Xgu8Z9vv7pcPZUupunuittvwcpGyRwVmDuSC5g9/EgN0SgjoS+UvumkChND/cSBNm3+Y
-	 Ssxys2YAgft3QJQVlLR5Z0a6p3uonDKMVtP8/1+9nmLgLktVuqhnRmByghdWbLtkaSEGJ
-	 2zNJTz1JCLowcfp6jllUXsUOGoiwSxKe68wxRdG8aiiOu0Zkg9x3aJr8L/D+FBZwE/++l
-	 FkazkvskNX228+qDJ5DE61GCbnC0Pwu6o0FuaXzVBDgrP3mxxuHABB76KMv6JHs3KeSY1
-	 Cs7cOf6XupM5gU5d7CuYlDfO710wUmCiUZfNksHnYLbq4sQndyCmGKyTFXfooOjn89A==
+	bh=vf1rNnCSIwl59437kiKNjr+iw8wm1u5GzBmL19/kVhc=;
+	b=hZAbDP1dzr2lsrEUOe8kOUAC6TKeYbVcaDjTcPToNnT3OaWyCNcOCzu6OzM1xX3xT6As
+	 0B0fR7AyolZYbFOHFwrRKQHBXEWmRAVUvfLYjpRJiVZeg6PpWwyzHpnkP/zyJsXoSPAfM
+	 zShJOC38qqjHOnkiZ/D5z4fix1suwRO/WN+h3V4mvFE7c0QNrfA80Mvh2jPf8GPzNrLR1
+	 vVgeI3mSx6buyAD+Rh29h9FBDuxyHxSonbSMABD/KGfBSk4PK3hwdLvQeevV5qHf/MZ+0
+	 JQ5vwcy9YCEsh3nxDrqz/GPgIwALn7WAbhypj4vxsapetv2zMXD/5WNSDkm6z+dYjgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MkDOfh8k;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7dIPOco;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3994E6075AD2;
-	Mon, 21 Dec 2026 17:26:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA08B6075420;
+	Mon, 21 Dec 2026 17:26:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MkDOfh8k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C5E71F000E8;
-	Mon, 21 Dec 2026 17:26:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7dIPOco
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2AF31F000DC;
+	Mon, 21 Dec 2026 17:26:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874016;
-	bh=UXfoCQ7DyMRYJkWRux0nXSwZGaiMdCicxGuxKaatCWc=;
+	s=k20260515; t=1797874017;
+	bh=vf1rNnCSIwl59437kiKNjr+iw8wm1u5GzBmL19/kVhc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MkDOfh8knlx1KDkXyJf/2D1lQjRqCvBxV4sYKZ154uGKh3HO0T9MzjXHUR7ZGXe6A
-	 DTDszvjuFZfccztFsXK3vl0BT27TRBO8yO1skM1i7WN9r0fw4WaXA58oB9biizpBpO
-	 a6dghlMqJEb3RemMCPuGu2JcmMNh/7FaCA5cArNnNT8ziGTgldQMVdhn/ODv0o7Bn3
-	 yLD4EqvHr6nFYUI+lQ0iJmHhTjhxdiv8ZvbqKh68yW9ShOqdPhM5Wcdk79orxGdb2Q
-	 broJlf+YeJ60Hxgn+5KygHdNJOmexIKN5AUkQbQBQswgrjYVLpSy4Ha1GoFe9loZ53
-	 MQMexBxqRqEog==
+	b=O7dIPOcoioPqk9QkMPSfBB8RbFJSJSNOPy5/8R21pY0KraDJ6PEMfxUZFLLTehxV6
+	 eOCZI/EG9MzVZqaBgJEDJpt8mIWKGrHgdMb1BeiNWDi1VJO4Ik3xE+J2HKAOPu+7Mv
+	 6taBEWCoJ/zzICkRD2ex0ChZZeMMLHUzMVivUG8EEg3Ru6AuFVjYJV3LXzj04zod2M
+	 TgmwlWmEckybfax+0awNbUgRhBtUwMsDvIyoTBuiHmDxWimpdlAx/1L1DR06kef5xW
+	 jvVhYQJL7lFb9lTyohp1Hh3BgSTvM0JHdPFXI67BNgqhVCsvtHNOKnYc9kJKkpfmhH
+	 U5RUB3Mo+4Y/g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+Cc: Jisheng Zhang <jszhang@kernel.org>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	rafael@kernel.org,
-	daniel.lezcano@linaro.org,
-	linux-pm@vger.kernel.org,
+	lgirdwood@gmail.com,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] thermal: intel: intel_tcc_cooling: Add rugged Panther Lake support
-Date: Mon, 21 Dec 2026 11:55:48 -0500
-Message-ID: <20261221171316.1184659-433-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] regulator: mp886x: add MP8864 support
+Date: Mon, 21 Dec 2026 11:55:49 -0500
+Message-ID: <20261221171316.1184659-434-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,276 +69,378 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+From: Jisheng Zhang <jszhang@kernel.org>
 
-[ Upstream commit efa25d2a661e111d8dbaa924e39fdd7c4da8b581 ]
+[ Upstream commit 6c45fd3e18548ebb30a7a4bc5b2bfc1f875f4614 ]
 
-Add TCC cooling support to rugged Panther Lake.
+The MP8864 is a 4 A, 21 V synchronous step-down converter.  Its
+register layout and voltage transition handling are compatible with the
+MP8867, but its selectable switching frequencies are 600 kHz, 850 kHz,
+1.1 MHz and 1.6 MHz.
 
-Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Link: https://patch.msgid.link/20260819174122.1184364-1-sathyanarayanan.kuppuswamy@linux.intel.com
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Add the compatible and chip-specific switching-frequency table.
+
+Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
+Assisted-by: Codex:gpt-5
+Link: https://patch.msgid.link/20260901043123.5401-4-jszhang@kernel.org
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This is a one-line CPU match for an existing driver. On this 7.3.6 tree
-the rugged Panther Lake model is already defined, and the TCC cooling
-table simply does not list it yet.
+The MP8864 change is new chip enablement on the existing `mp886x`
+driver. On this 7.3.6 tree it applies cleanly, leaves MP8867 and MP8869
+behavior alone, and matches the device-ID exception in the stable rules.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1:** Record: [thermal: intel: intel_tcc_cooling] [Add] [TCC
-cooling support for rugged Panther Lake (CPU model
-`INTEL_PANTHERLAKE_R`)].
+**Step 1.1.** Subject: `regulator: mp886x: add MP8864 support`.
+Subsystem is the regulator framework, driver `mp886x`. The verb is
+**add**. The claim is support for a new MPS buck (MP8864) on the
+existing driver.
 
-**Step 1.2:** Tags present:
-- `Signed-off-by: Srinivas Pandruvada
-  <srinivas.pandruvada@linux.intel.com>` (author)
-- `Link: https://patch.msgid.link/20260819174122.1184364-1-
-  sathyanarayanan.kuppuswamy@linux.intel.com`
-- `Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>`
-  (thermal maintainer, applied the patch)
-- No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-
-  by:`, or `Cc: stable`. Absence of `Fixes:` and `Cc: stable` is
-  expected for this review.
+**Step 1.2.** Tags present:
 
-The mailing-list copy is `[PATCH v1]` from Kuppuswamy Sathyanarayanan,
-with `From: Srinivas Pandruvada`. Single patch, not `N/M`.
+- `Signed-off-by: Jisheng Zhang <jszhang@kernel.org>` (author; also the
+  original driver author)
+- `Assisted-by: Codex:gpt-5`
+- `Link:
+  https://patch.msgid.link/20260901043123.5401-4-jszhang@kernel.org`
+- `Signed-off-by: Mark Brown <broonie@kernel.org>` (regulator
+  maintainer)
 
-**Step 1.3:** Record: The body only says the driver should support
-rugged Panther Lake. No crash, oops, or reproducer. The user-visible gap
-is that `intel_tcc_cooling` returns `-ENODEV` on that CPU, so the "TCC
-Offset" cooling device is never registered. No version range is stated.
+No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`,
+or `Cc: stable`. The message-id suffix `-4` is patch 3/3 of the series
+(cover is `-1`).
 
-**Step 1.4:** Record: This is hardware enablement of an existing driver,
-the CPU-model equivalent of a device ID, rather than a hidden leak or
-race fix.
+**Step 1.3.** The body describes a new part, not a failure of existing
+parts. The MP8864 is a 4 A, 21 V synchronous buck. Register layout and
+voltage-transition handling match the MP8867. Selectable switching
+frequencies differ: 600 kHz, 850 kHz, 1.1 MHz, 1.6 MHz. The change adds
+the compatible and a frequency table. No oops, hang, leak, or version
+range is described.
+
+**Step 1.4.** This is not a hidden bugfix. It is new hardware support.
+The real bug in the same series is patch 1/3, `regulator: mp886x: fix
+vsel_mask`, which is a different commit.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1:** Record: `drivers/thermal/intel/intel_tcc_cooling.c`, +1
-line. Function touched: the `tcc_ids[]` table only (init uses it via
-`x86_match_cpu()`). Scope: single-file, one-line.
+**Step 2.1.** Two files, about +21/−2:
 
-**Step 2.2:** Record: Before, `tcc_ids[]` lists `INTEL_PANTHERLAKE_L`
-and not `INTEL_PANTHERLAKE_R`. After, rugged Panther Lake (`IFM(6,
-0xE5)`) matches the same `NULL` driver data as every other model. Init
-still requires `MSR_PLATFORM_INFO` bit `TCC_PROGRAMMABLE` and an
-unlocked `MSR_IA32_TEMPERATURE_TARGET` before
-`thermal_cooling_device_register("TCC Offset", ...)`. Other CPU models
-are unchanged.
+- `drivers/regulator/Kconfig`: prompt string only (`MPS MP8869 regulator
+  driver` becomes `MPS MP8864/MP8867/MP8869 regulator driver`). The help
+  text still says the driver supports the MP8869. No new Kconfig symbol.
+- `drivers/regulator/mp886x.c`: new `mp8864_ci` config, one OF
+  compatible, one I2C id. No function bodies change.
 
-**Step 2.3:** Record: [Hardware ID enablement] The match table is the
-only gate. `intel_tcc_get_offset_mask()` is model-specific inside
-`intel_tcc.c`, and Panther Lake L, Arrow Lake, Wildcat Lake, and Nova
-Lake are already on this cooling list while absent from
-`intel_tcc_cpu_ids`. They use the library default (`tcc_offset = 0x7f`).
-Rugged Panther Lake is the same Cougar Cove / Darkmont comment as
-Panther Lake L, so it follows that existing path.
+Scope: single-driver data and ID-table addition.
 
-**Step 2.4:** Record: Obviously correct and minimal. Regression risk is
-limited to model `0xE5`, and only when the offset is programmable and
-unlocked. No API, lock, or structure change.
+**Step 2.2.** Before, probe matches only `mps,mp8867` / `mp8867` and
+`mps,mp8869` / `mp8869`. After, `mps,mp8864` and I2C name `mp8864`
+select `mp8864_ci`. That block reuses `mp8867_regulator_ops` and the
+MP8867 slew table (64000 down to 500), with `switch_freq` `{600000,
+850000, 1100000, 1600000}`, `fs_reg = MP886X_SYSCNTLREG1`, `fs_shift =
+1`. Existing entries are unchanged. The new path runs only when that
+compatible or I2C id matches, inside `mp886x_i2c_probe` via
+`i2c_get_match_data()`.
+
+**Step 2.3.** Category: hardware enablement / device ID. `switch_freq[]`
+is already `const int switch_freq[4]`, and `mp886x_set_switch_freq()`
+walks it with `ARRAY_SIZE`. Four new frequencies fit. This is not a
+leak, race, UAF, or bounds fix.
+
+**Step 2.4.** The addition follows the existing `mp8867_ci` pattern. It
+does not change locking, the regulator ops, or the register map for
+current chips. Regression risk for MP8867/MP8869 is the Kconfig prompt
+text only. Datasheet frequencies were not re-checked against a PDF; they
+come from the author of this driver and were applied by the maintainer.
 
 ## Phase 3: Git history
 
-**Step 3.1:** Record: `tcc_ids[]` has existed since `2eb87d75f980b`
-(2021, driver introduction). `INTEL_PANTHERLAKE_L` was added by
-`169934ba2b73f` (2025-12-23). `INTEL_PANTHERLAKE_R` was added to
-`arch/x86/include/asm/intel-family.h` by `dedcf8e104414` (2026-05-21,
-Tony Luck): "Derivative of Panther Lake with P-cores and low power
-E-cores intended for use in harsh environments." That commit is an
-ancestor of HEAD.
+**Step 3.1.** The ID tables and probe path come from `97be82880b617f`
+(`regulator: add support for MP8869 regulator`, 2020-03-16). OF `.data`
+pointers were filled in by `9e38482cb562f0` (2023). I2C ids use named
+initializers from `8e74b2db58671c` (2026-06-30), which is the style this
+patch uses.
 
-**Step 3.2:** No `Fixes:` tag. The missing entry dates from the CPU
-model commit, which did not update this driver.
+**Step 3.2.** No `Fixes:` tag on this commit. The series’ bugfix is
+separate and already in this tree: `9b27c91d5df3c` sets `vsel_mask` from
+`0x3f` to `0x7f`. The MP8864 patch’s parent blob `a10f3a20d413` is that
+post-fix file. `git merge-base --is-ancestor 9b27c91d5df3c HEAD`
+succeeds.
 
-**Step 3.3:** Recent history of this file is the same kind of one-line
-model additions: Arrow Lake (`f2f2ebd675c55`, 2026-06-08), then Panther
-Lake L / Wildcat Lake / Nova Lake (`169934ba2b73f`). This patch is
-standalone.
+**Step 3.3.** Recent history on `drivers/regulator/mp886x.c` in this
+tree is the vsel fix plus `b4d053eb3cc7f` (check `get_voltage_sel()`
+return) and `fc396e1824b06` (reject a zero feedback divider). Those two
+are the follow-ups to the review bot notes on this series, and they are
+already applied here. This commit is patch 3/3. Patch 2/3 is the DT
+binding only. The driver patch does not need that yaml to compile or
+probe.
 
-**Step 3.4:** Srinivas Pandruvada wrote those earlier model-list updates
-and is the Intel thermal contributor who owns this table. Rafael J.
-Wysocki applied this one.
+**Step 3.4.** Jisheng Zhang wrote the driver in 2020 and the later
+mp886x fixes. Mark Brown maintains the regulator tree and applied the
+series.
 
-**Step 3.5:** Record: The only dependency is `INTEL_PANTHERLAKE_R` and
-`X86_MATCH_VFM()`, both present. The local blob of `intel_tcc_cooling.c`
-is `52ea4f7fc9f91`, the exact preimage in the patch index. It applies
-unchanged.
+**Step 3.5.** Standalone on this tree. `git apply --check` of the
+submitted diff succeeded. `i2c_get_match_data()`, `mp886x_cfg_info`, and
+the named `i2c_device_id` initializers are already present.
 
 ## Phase 4: Mailing list
 
-**Step 4.1:** Lore: https://lore.kernel.org/linux-
-pm/20260819174122.1184364-1-sathyanarayanan.kuppuswamy@linux.intel.com/
-(2026-08-19). Only revision is v1. Rafael replied on 2026-09-04
-(https://lore.kernel.org/linux-pm/CAJZ5v0gdO41izSghgyCY_-kfMPWz0MyZxzA-
-Y_F8DMypBc26qQ@mail.gmail.com/): "Applied as 7.4 material, thanks!" No
-NAK, no requested changes, no `Cc: stable` in review. "7.4 material"
-means it missed the 7.3 merge window (`v7.3-rc1` was 2026-09-01; 7.3
-final is 2026-10-18) and was queued for the next release. That is the
-normal path for a late device-ID patch.
+**Step 4.1.** Lore thread:
+https://lore.kernel.org/all/20260901043123.5401-1-jszhang@kernel.org/
 
-**Step 4.2:** To: Daniel Lezcano, Rafael J. Wysocki. Cc: Lukasz Luba,
-Srinivas Pandruvada, Zhang Rui, `linux-pm`, `linux-kernel`. The thermal
-maintainer applied it.
+Series (2026-09-01), one revision:
 
-**Step 4.3:** No bug report, syzbot, or `Reported-by`.
+1. `regulator: mp886x: fix vsel_mask` (already in this tree)
+2. `regulator: dt-bindings: mp886x: support mp8864` (not in this tree;
+   adds `mps,mp8864` and the 600/850/1100/1600 kHz frequency enum)
+3. this driver patch
 
-**Step 4.4:** Not a multi-patch series.
+Mark Brown applied it on 2026-09-04 to `for-7.4`: upstream driver commit
+cited in that mail is `6c45fd3e1854`. Conor Dooley acked the binding
+(`Acked-by: Conor Dooley <conor.dooley@microchip.com>`). No human NAK. A
+sashiko bot mail flagged two pre-existing issues (scaled voltage above
+the linear map, and a zero divider). Those were fixed by the two commits
+already in this tree, not by changing the MP8864 table. A lore search
+for `mp8864` shows no later revert.
 
-**Step 4.5:** `lore.kernel.org/stable/?q=tcc_cooling+rugged` returned no
-hits.
+**Step 4.2.** Recipients: Liam Girdwood, Mark Brown, Rob Herring,
+Krzysztof Kozlowski, Conor Dooley, Saravanan Sekar; lists `linux-kernel`
+and `devicetree`. The regulator maintainer applied it; the DT binding
+maintainer acked the binding patch.
 
-## Phase 5: Call paths
+**Step 4.3.** No bug report, syzbot link, or `Reported-by`.
 
-**Step 5.1:** Modified symbol: `tcc_ids[]`. Behavior change is in
-`tcc_cooling_init()`.
+**Step 4.4.** The binding patch is the documentation companion. It is
+not a code prerequisite. No in-tree `.dts` / `.dtsi` uses `mps,mp8864`
+or the older MP886x compatibles.
 
-**Step 5.2:** `tcc_cooling_init()` is `module_init` only. No other
-callers. It runs when `CONFIG_INTEL_TCC_COOLING` (`tristate`, `depends
-on X86`, `select INTEL_TCC`) is built in or modprobed.
+**Step 4.5.** No stable nomination for this patch showed up in the
+`mp8864` lore search. The same author’s bugfixes from this driver were
+sent through stable (including the 7.3 queue) and are in this tree. That
+is separate from this device-ID patch.
 
-**Step 5.3:** Callees: `x86_match_cpu()`, `rdmsrq_safe()` on
-`MSR_PLATFORM_INFO` and `MSR_IA32_TEMPERATURE_TARGET`, then
-`thermal_cooling_device_register()`. Later get/set use
-`intel_tcc_get_offset_mask()`, `intel_tcc_get_offset(-1)`,
-`intel_tcc_set_offset(-1, state)`.
+## Phase 5: Code paths
 
-**Step 5.4:** Reachable on boot or module load on a matching CPU.
-Unprivileged users do not call this directly; a thermal zone policy can
-later set the cooling state. On rugged Panther Lake today the match
-fails and init returns `-ENODEV`, so that cooling device does not exist.
-Hardware TCC at Tjmax still exists; what is missing is the OS-
-programmable offset.
+**Step 5.1.** No functions added or edited. New data: `mp8864_ci`.
+Tables touched: `mp886x_dt_ids`, `mp886x_id`.
 
-**Step 5.5:** `INTEL_PANTHERLAKE_R` appears only in `intel-family.h` in
-this tree. Sibling models in this same table were enabled the same way,
-with `driver_data` NULL and the default TCC offset mask.
+**Step 5.2.** `mp886x_i2c_probe` is the I2C probe callback
+(`module_i2c_driver`). `i2c_get_match_data()` returns `&mp8864_ci` only
+for the new id. `mp886x_set_switch_freq()` uses `ci->switch_freq` when
+`mps,switch-frequency-hz` is present. `mp886x_regulator_register()` uses
+`ci->rops` and `ci->slew_rates`.
+
+**Step 5.3.** Probe still does the same allocation, GPIO, regmap, and
+`devm_regulator_register()` work. The new config only changes which ops
+pointer, slew table, and frequency list are installed.
+
+**Step 5.4.** Reachable when an I2C client is instantiated as `mp8864`
+or a DT node has `compatible = "mps,mp8864"`. Not a syscall path. No in-
+tree board describes that part, so only out-of-tree or later DTS hits
+it.
+
+**Step 5.5.** Same pattern as `mp8867_ci` and `mp8869_ci`. The zero-
+divider guard (`di->r[1] == 0` returns `-EINVAL` before
+`mp8869_scale()`) is already in this file, so the bot’s divider note
+does not apply to this tree.
 
 ## Phase 6: This tree
 
-**Step 6.1:** `git describe HEAD` is `v7.3.6` (`VERSION = 7`,
-`PATCHLEVEL = 3`, `SUBLEVEL = 6`, 2026-11-23). The driver, the match
-table, and `#define INTEL_PANTHERLAKE_R IFM(6, 0xE5)` are all present.
-The rugged ID is not in `tcc_ids[]`.
+**Step 6.1.** `git describe HEAD` is `v7.3.6`. Makefile is `VERSION =
+7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. `drivers/regulator/mp886x.c` and
+`Documentation/devicetree/bindings/regulator/mps,mp886x.yaml` exist.
+Compatibles present are `mps,mp8867` and `mps,mp8869` only. The driver
+the patch extends has been here since 2020. The MP8864 id is absent,
+which is why the patch is a candidate.
 
-**Step 6.2:** Clean apply. Context lines around `INTEL_PANTHERLAKE_L`
-match the patch.
+**Step 6.2.** `git apply --check` succeeded. Expected result: clean
+apply. The binding yaml in this tree still lists only MP8867/MP8869 and
+the old frequency enum. That does not block the driver patch.
 
-**Step 6.3:** No other commit on this file adds rugged Panther Lake.
-`git log --grep` was not needed; the file history and a tree-wide search
-show the ID is unused outside the family header.
+**Step 6.3.** Nothing in this tree already adds `mp8864`. The related
+bugfixes (vsel mask, `get_voltage_sel()` check, divider check) are
+already present and are not substitutes for this id.
 
 ## Phase 7: Subsystem
 
-**Step 7.1:** Record: Intel thermal cooling driver. Criticality:
-IMPORTANT for users of that platform, peripheral for everyone else.
+**Step 7.1.** `drivers/regulator/` — voltage regulators. Criticality:
+IMPORTANT for boards that use this chip, PERIPHERAL relative to the
+whole kernel. Maintainers: Liam Girdwood and Mark Brown.
 
-**Step 7.2:** The file is still actively extended with new CPU models
-(Arrow Lake in June 2026, Panther Lake L in December 2025). The
-subsystem is mature; this is the usual model-list update.
+**Step 7.2.** The file is old and lightly changed. Recent commits are
+small correctness fixes, not a rewrite.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1:** Platform-specific and config-specific: rugged Panther Lake
-with `CONFIG_INTEL_TCC_COOLING`.
+**Step 8.1.** Driver-specific and platform-specific.
+`CONFIG_REGULATOR_MP886X` already exists (`depends on I2C && OF`). No
+new config option. Users who do not have an MP8864 see no behavior
+change.
 
-**Step 8.2:** Trigger is boot or module load on model `0xE5`. Every such
-machine misses the cooling device. Not an unprivileged crash primitive.
+**Step 8.2.** Trigger is probe of that I2C device. Not available to an
+unprivileged user without the corresponding hardware and firmware
+description.
 
-**Step 8.3:** Failure mode is a missing thermal cooling device, so the
-OS cannot lower the TCC activation temperature through this driver.
-Severity: MEDIUM for that hardware (thermal policy gap on a harsh-
-environment SKU). Hardware still throttles at Tjmax.
+**Step 8.3.** Without the patch, an MP8864 simply does not bind. That is
+missing hardware support, not an oops or corruption on existing parts.
+With a wrong frequency table, only MP8864 boards would program the wrong
+switching frequency. Severity for current 7.3.6 users of MP8867/MP8869:
+none. Severity for MP8864 boards: the regulator stays unmanaged until
+the id exists.
 
-**Step 8.4:** Benefit is real for those systems and matches the device-
-ID exception. Risk is very low: one line, no effect on other models,
-same MSR checks as every existing entry.
+**Step 8.4.** Benefit is real for those boards and zero for everyone
+else. Risk is low: data-only, under 25 lines, no new ops, no API, no
+change to existing match entries. The stable rules allow a device ID on
+a driver that is already present.
 
 ## Phase 9: Synthesis
 
-For backporting: the driver and the CPU macro are already in 7.3.6; the
-change is the standard one-line model ID; the thermal maintainer applied
-it unchanged; it cannot affect other CPUs.
+For backporting: the driver is already in 7.3.6; the patch only adds an
+OF compatible, an I2C id, and the frequency table that id needs;
+existing chips are untouched; it applies cleanly; the maintainer applied
+it; the binding maintainer acked the companion schema; the earlier
+bugfixes this series depended on are already in this tree.
 
-Against: it does not fix a crash, leak, or corruption, and nobody
-nominated it for stable. Rafael queued it for 7.4 because the 7.3 window
-had closed, which does not argue against a later stable pickup.
+Against: it does not fix a crash or corruption; there is no `Tested-by`
+and no in-tree board; the yaml binding is a separate commit still
+missing here; the Kconfig help sentence is still MP8869-only. Those
+limit who benefits. They do not make the driver change unsafe.
 
-Stable rules:
-1. Obviously correct and tested? **PASS** — one table entry, applied by
-   the maintainer; runtime still gated by the programmable and lock
-   bits.
-2. Fixes a real bug that affects users? **PASS** — rugged Panther Lake
-   does not get the existing TCC Offset cooling device.
-3. Important issue? **PASS** under the device-ID exception (thermal
-   control on that SKU). It is not a crash or security fix.
-4. Small and contained? **PASS** — 1 line, 1 file.
-5. No new features or APIs? **PASS** — existing driver, existing macro,
-   no new userspace API.
-6. Applies to this tree? **PASS** — preimage blob matches, macro exists.
+Stable-rules checklist:
 
-Exception category: new CPU model ID on an existing driver.
+1. Obviously correct and tested: **PASS** by inspection against the
+   existing MP8867 config, maintainer applied, no revert found. No
+   separate `Tested-by`.
+2. Real bug or device ID: **PASS** as a device ID on an existing driver
+   (not a bugfix).
+3. Important (crash, security, corruption, deadlock) or the device-ID
+   exception: **PASS** under the device-ID exception. It is not a crash
+   fix.
+4. Small and contained: **PASS** (~21 lines, two files, no logic
+   change).
+5. No new features or APIs: **PASS**. Same regulator ops and the same
+   Kconfig symbol. New id and its frequency table only.
+6. Applies to this tree: **PASS**. `git apply --check` succeeded on
+   v7.3.6.
 
-## Verification
+Exception category: I2C id and OF compatible for a chip variant of an
+existing driver.
 
-- [Phase 1] Parsed subject and tags from the given commit; only
-  Pandruvada and Wysocki sign-offs and the msgid link.
-- [Phase 1] Lore raw patch confirms `[PATCH v1]`, author Srinivas
-  Pandruvada, sent by Kuppuswamy, +1 line.
-- [Phase 2] Read `drivers/thermal/intel/intel_tcc_cooling.c`:
-  `tcc_ids[]` has `INTEL_PANTHERLAKE_L` and not `_R`; init returns
-  `-ENODEV` on no match, then checks `TCC_PROGRAMMABLE` and
-  `TCC_LOCKED`.
-- [Phase 2] Read `intel_tcc.c`: default mask `tcc_offset = 0x7f` for
-  CPUs not in `intel_tcc_cpu_ids`; Panther Lake L is already in that
-  situation.
-- [Phase 3] `git blame` on the table; `git show 169934ba2b73f` and
-  `f2f2ebd675c55` are the same class of model additions.
-- [Phase 3] `git merge-base --is-ancestor dedcf8e104414 HEAD` succeeded.
-  `INTEL_PANTHERLAKE_R` is `IFM(6, 0xE5)`.
-- [Phase 3] `git rev-parse
-  HEAD:drivers/thermal/intel/intel_tcc_cooling.c` is
-  `52ea4f7fc9f9174abebcf93b3184422188e0e222`, the patch preimage.
-- [Phase 4] Fetched the linux-pm message and Rafael's reply: "Applied as
-  7.4 material, thanks!" No v2, no NAK.
-- [Phase 4] Stable-list search `tcc_cooling rugged` had no messages.
-- [Phase 5] `module_init(tcc_cooling_init)`; Kconfig `INTEL_TCC_COOLING`
-  depends on `X86` and selects `INTEL_TCC`. Tree-wide search shows
-  `INTEL_PANTHERLAKE_R` only in `intel-family.h`.
-- [Phase 6] `git describe HEAD` is `v7.3.6`; Makefile `7.3.6`; Linux 7.3
-  tagged 2026-10-18; this ID is missing from the cooling table.
-- [Phase 8] Failure mode taken from `tcc_cooling_init()`: no cooling
-  device on an unmatched CPU. No crash path in the diff.
-- UNVERIFIED: No hardware test log in the thread. Behavior on real
-  rugged Panther Lake silicon is not independently confirmed here; the
-  patch relies on the same checks used for Panther Lake L.
+This should be backported to this 7.3.6 tree. It enables MP8864 boards
+on the driver they already ship, and it does not change MP8867 or MP8869
+behavior.
 
-Rugged Panther Lake is already a known model in 7.3.6, and this patch
-only lets the existing TCC cooling driver attach to it. That is the
-usual stable device-ID backport: tiny, contained, and a no-op on every
-other CPU.
+Verification:
+
+- [Phase 1] Parsed subject and tags from the provided commit and from
+  the lore raw patch. No `Fixes:`, `Reported-by`, or `Cc: stable`.
+  Series is 3/3, message-id `20260901043123.5401-4`.
+- [Phase 2] Diff is the Kconfig prompt, `mp8864_ci` (MP8867 ops and slew
+  rates, frequencies 600/850/1100/1600 kHz, `fs_reg`/`fs_shift` same as
+  MP8867), plus OF and I2C ids. Confirmed `switch_freq[4]` and
+  `ARRAY_SIZE` in `drivers/regulator/mp886x.c`.
+- [Phase 3] `git blame` on the id tables: driver introduced by
+  `97be82880b617f` (2020-03-16). `9b27c91d5df3c` is in HEAD and is the
+  vsel fix this patch was written on top of. `git apply --check` of the
+  lore diff: APPLY_OK.
+- [Phase 3] Later fixes `b4d053eb3cc7f` and `fc396e1824b06` are in HEAD.
+  Divider guard is `if (di->r[1] == 0) return -EINVAL` at line 320.
+- [Phase 4] Fetched cover, patches 1–3, Conor’s ack, Mark Brown’s apply
+  mail (`for-7.4`, driver commit `6c45fd3e1854`), and the sashiko bot
+  note. Follow-up series `20260909143957.9284-1` is the two fixes
+  already in this tree.
+- [Phase 4] `git grep` found no `.dts`/`.dtsi` using `mp8864`. Binding
+  yaml in this tree lists only `mps,mp8867` and `mps,mp8869`.
+- [Phase 4] Lore search for `mp8864` returned the original series, the
+  ack, the bot mail, the apply mail, and the v7.4 pull. No revert.
+- [Phase 5] Probe uses `i2c_get_match_data()` at line 327; new id is
+  consulted only on match. No function bodies change.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile `7.3.6`. MP8864
+  string absent from the driver.
+- [Phase 7] `MAINTAINERS` “VOLTAGE AND CURRENT REGULATOR FRAMEWORK”:
+  Liam Girdwood, Mark Brown.
+- [Phase 8] Failure mode if omitted: MP8864 does not bind. Existing ids
+  are not modified.
+- UNVERIFIED: MP8864 electrical values were not checked against a
+  datasheet PDF. No `Tested-by` on the patch. The binding commit
+  `c75d4f104f81` was not applied here; it is not required for this
+  driver patch to build or probe.
 
 **YES**
 
- drivers/thermal/intel/intel_tcc_cooling.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/regulator/Kconfig  |  2 +-
+ drivers/regulator/mp886x.c | 21 ++++++++++++++++++++-
+ 2 files changed, 21 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/thermal/intel/intel_tcc_cooling.c b/drivers/thermal/intel/intel_tcc_cooling.c
-index 52ea4f7fc9f91..75f6fbec25302 100644
---- a/drivers/thermal/intel/intel_tcc_cooling.c
-+++ b/drivers/thermal/intel/intel_tcc_cooling.c
-@@ -69,6 +69,7 @@ static const struct x86_cpu_id tcc_ids[] __initconst = {
- 	X86_MATCH_VFM(INTEL_ARROWLAKE_U, NULL),
- 	X86_MATCH_VFM(INTEL_ARROWLAKE_H, NULL),
- 	X86_MATCH_VFM(INTEL_PANTHERLAKE_L, NULL),
-+	X86_MATCH_VFM(INTEL_PANTHERLAKE_R, NULL),
- 	X86_MATCH_VFM(INTEL_WILDCATLAKE_L, NULL),
- 	X86_MATCH_VFM(INTEL_NOVALAKE, NULL),
- 	X86_MATCH_VFM(INTEL_NOVALAKE_L, NULL),
+diff --git a/drivers/regulator/Kconfig b/drivers/regulator/Kconfig
+index 9e4d3b859ed1b..c7d1bbc35f290 100644
+--- a/drivers/regulator/Kconfig
++++ b/drivers/regulator/Kconfig
+@@ -864,7 +864,7 @@ config REGULATOR_MP8859
+ 	  module. The module will be named "mp8859".
+ 
+ config REGULATOR_MP886X
+-	tristate "MPS MP8869 regulator driver"
++	tristate "MPS MP8864/MP8867/MP8869 regulator driver"
+ 	depends on I2C && OF
+ 	select REGMAP_I2C
+ 	help
+diff --git a/drivers/regulator/mp886x.c b/drivers/regulator/mp886x.c
+index 537c1a1158ec3..e483e9d7dcf22 100644
+--- a/drivers/regulator/mp886x.c
++++ b/drivers/regulator/mp886x.c
+@@ -1,6 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0
+ //
+-// MP8867/MP8869 regulator driver
++// MP8864/MP8867/MP8869 regulator driver
+ //
+ // Copyright (C) 2020 Synaptics Incorporated
+ //
+@@ -229,6 +229,23 @@ static const struct regulator_ops mp8867_regulator_ops = {
+ 	.set_ramp_delay = regulator_set_ramp_delay_regmap,
+ };
+ 
++static const struct mp886x_cfg_info mp8864_ci = {
++	.rops = &mp8867_regulator_ops,
++	.slew_rates = {
++		64000,
++		32000,
++		16000,
++		8000,
++		4000,
++		2000,
++		1000,
++		500,
++	},
++	.switch_freq = { 600000, 850000, 1100000, 1600000 },
++	.fs_reg = MP886X_SYSCNTLREG1,
++	.fs_shift = 1,
++};
++
+ static const struct mp886x_cfg_info mp8867_ci = {
+ 	.rops = &mp8867_regulator_ops,
+ 	.slew_rates = {
+@@ -350,6 +367,7 @@ static int mp886x_i2c_probe(struct i2c_client *client)
+ }
+ 
+ static const struct of_device_id mp886x_dt_ids[] = {
++	{ .compatible = "mps,mp8864", .data = &mp8864_ci },
+ 	{ .compatible = "mps,mp8867", .data = &mp8867_ci },
+ 	{ .compatible = "mps,mp8869", .data = &mp8869_ci },
+ 	{ }
+@@ -357,6 +375,7 @@ static const struct of_device_id mp886x_dt_ids[] = {
+ MODULE_DEVICE_TABLE(of, mp886x_dt_ids);
+ 
+ static const struct i2c_device_id mp886x_id[] = {
++	{ .name = "mp8864", .driver_data = (kernel_ulong_t)&mp8864_ci },
+ 	{ .name = "mp8867", .driver_data = (kernel_ulong_t)&mp8867_ci },
+ 	{ .name = "mp8869", .driver_data = (kernel_ulong_t)&mp8869_ci },
+ 	{ }
 -- 
 2.53.0
 
