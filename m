@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873279;
-	b=yhxlaQHEWiMowXU50HLBTBLESKysBBhPMybYYot+ouj4qFfNByAC/ANUDaqSTwE7KuMZ
-	 AY0QILYCO1nz+o55QxAYu8xcpQo6C5GgS04eoUvHO0pUslVARCmJZSeqvot2DJfglBR6S
-	 G8kck6EeQ9m0Mu2hDvrEtD+WD1CI+M/4OOUnH9bjEcg28SbBtqoq5FySFiFLH3Fm3FRby
-	 eFOYSOIa7tPKRNfd+sqw8KtZ586oJHjVcuIOXQxFvsw8WJ24+t7Ievf14WQ4g1tOs+S+A
-	 PNB66w8HEJ89dgvZKc2i9q35cHwK0XaUavGZyeB4CSW6OpOeuK/zR9cHA6r/FTDVgaA==
+	t=1797873281;
+	b=tIPpSnH4FktK13+c1SIeo7L2fvQC8QmtftHpAKSC6LpiMZRzhyx5Ba/Dr9SMtbHEEhXF
+	 itDkhufCZuze4kjPewImOmHdNfD8FR0Vq0lI+b2B/YQK42rnDKtCHmB39+irB3fLUHM6S
+	 x4En2IBIREd1McAO/IlprzD38UuIjZEI7Kpkdoq/9gvtGMGyD6pWmrMlYWqh0a4AzpR2W
+	 YfRqatI3M3XuecYIAdaCojnniPAS8AmWEOocMJSKD/yg1zI0XZJFTDbLgLXwNXKAOqaPp
+	 Vb/4sY2G1xSjm4sTDsQ8vTY5kswMbDD8h0xKpugKA6oiufA4uFmVvw2FHa1KGKr9wyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873279;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873281;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=a/1eUeAZ+oz8y2mrh2y24jojGJJ4b+aFsY+2MzKj58M=;
-	b=RRZvmvIUP+y5AwaPjNZi+TFtlG1bl+qcvMFO4bnu7vNxmy3xaq2rlZiW55In/ZUne8Ih
-	 +f5ZeirD8yRL2XNgIH/b8g1n63pLv7zcDLZz16tyzELgts/jYNhqkIQWzIG6TSVFKJSeI
-	 WrlbiL6F6QELt6h0ca5GFLWPrx5bYniTwkMTmgwPF+Afe5+t5qx0msCOw4UqwUzD7GSJ7
-	 yuGvE4IJ1BKtDrrXJ9jpP3mr6vfAb2LsD4kWEaQ7VV31liv7jWQkz8Qjvf8DVJkfwTLha
-	 WSmrmf3774mfNPtx0KldMkJnSpQbOtCR17mkQ3z2xBOinDVsX+CFR2AjpyZpFGht05Q==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=ljzCWLl2aqufVpT0KgfdOgvsXf1vDFbDx5m0HJ2BCWU=;
+	b=RmFkIMK9LOZME8H8EDnhJYzZRC14oWJgZVs90e0LRTj/XTxSin5S9o8KUi1IjCuO9QG+
+	 X8X2+/IJC8Znr8h5incd5DKLL1G2bl9Jsmd0c2EJZVH91ypiUoKRqgkbVHJKclzDCtsJ4
+	 4X3ObT8a/NQ2mcQJv9h/VaklX0e2jmdxcG592d8VeXMjJhHVa/hQgdYAX7qivqiVeBkfx
+	 Pcg/zSsUBgZ7ye+UBYUOTKFkh9C4OqnOHeWI4CmB0EIriOLGPWdvTAxVvbGafyptnWYNc
+	 AgLgvksuxP1Hv3QNvicKGC3UMZLEnEqG9sKs102/U2SgN++smZdP3WmBYChd0vPDuEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=agXgJdgY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m6w8ac1G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB8F1606A6BA;
-	Mon, 21 Dec 2026 17:14:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 911BB60A261C;
+	Mon, 21 Dec 2026 17:14:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=agXgJdgY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9297E1F000E8;
-	Mon, 21 Dec 2026 17:14:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m6w8ac1G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F8501F008B3;
+	Mon, 21 Dec 2026 17:14:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873279;
-	bh=a/1eUeAZ+oz8y2mrh2y24jojGJJ4b+aFsY+2MzKj58M=;
+	s=k20260515; t=1797873281;
+	bh=ljzCWLl2aqufVpT0KgfdOgvsXf1vDFbDx5m0HJ2BCWU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=agXgJdgYlhmJHG9yxA4vT88ovEzemZMH9tLp3wrRKMbwlWyXTdba/pRGXS3CiHzq3
-	 nlOl8/H+0DJJvnmEMoywNrVlbrm5p2bBBzW6+uirCPCUAepl4lY9DpH2K0Wq3ERa64
-	 L2pcMaA2OB/UmkZWozVlchZO+Snt4/FoaQpoOUY+ShxTiYhiKg+a+wyiOq1AUQDkCK
-	 vVKX37O7IbFW8Q4vzrkPjDEck+orCC3PX69k/Uf3gfTN+J0BElmK7eU1ZAWyqpYiSO
-	 P5MDjsl5BPX4o6/OxDrP4EfFOeWANP0IW+aIyYHzC58HlOoQzuiAdZaJD8R8sg9onz
-	 927ZgzalmWDyQ==
+	b=m6w8ac1GXBgSr5O7dvxtOt+4QkCMWGN36Kw/XgbjAUfZSTdjb3FlizEreX0iQ1aut
+	 CL7hY9YS88eTcKwZuzkN5mlzEi/XjvDotgtSRvzEu6jy2NiszeY/IKEZKzb2qjBQ6K
+	 Mrm6/toK8l6NtNtF2bUfot6K9NNhTcEpSw24AT4OqcpAYgc/SUM51qFIMjL7AB0Bci
+	 ALGEzTYT4zjckFPeRYDpp+FW4sGg7YQmILN7PUJGA9X4oagPiMmh1NcOrUkREK+/9W
+	 y7BwBChyYap9NDwfL6OnUou8hcod1e+Lj6hFff+FlXzLtUzP4KHk2IpMZiRs0T16tE
+	 kWu83v5R05Vzg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Prasad Koya <prasad@arista.com>,
-	Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>,
+Cc: Kaixuan Li <kaixuanli0131@gmail.com>,
+	Jan Kara <jack@suse.cz>,
+	Theodore Ts'o <tytso@mit.edu>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
+	adilger.kernel@dilger.ca,
+	linux-ext4@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] macvlan: fix allmulti reference counting in passthru mode
-Date: Mon, 21 Dec 2026 11:49:19 -0500
-Message-ID: <20261221171316.1184659-44-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ext4: stop verify_reserved_gdb() one entry short of the block
+Date: Mon, 21 Dec 2026 11:49:20 -0500
+Message-ID: <20261221171316.1184659-45-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,360 +65,323 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Prasad Koya <prasad@arista.com>
+From: Kaixuan Li <kaixuanli0131@gmail.com>
 
-[ Upstream commit d8a4f4c59da52b7c31ae337243b8473a19a3f819 ]
+[ Upstream commit eb63eca72747d85cc0ac3e7d8044bba77080a3f1 ]
 
-Enabling allmulticast on a down passthru macvlan, bringing it up,
-then toggling allmulticast off and on can underflow the lower device's
-allmulti reference count.
+verify_reserved_gdb() walks the backup group list, reading one __le32 from
+the reserved GDT block per iteration, and bounds the walk after the read:
 
-macvlan_change_rx_flags() only propagates IFF_ALLMULTI changes while
-the macvlan is up. However, the passthru path in macvlan_open() skips
-taking an allmulti reference when IFF_ALLMULTI is already set.
-Clearing allmulticast after opening the device therefore decrements
-a reference that was never taken. With no other allmulti users, the
-unsigned counter wraps from zero to UINT_MAX. The next increment
-fails with -EOVERFLOW and reports "allmulti touches roof".
+	if (le32_to_cpu(*p++) !=
+	    grp * EXT4_BLOCKS_PER_GROUP(sb) + blk){
+		...
+		return -EINVAL;
+	}
+	if (++gdbackups > EXT4_ADDR_PER_BLOCK(sb))
+		return -EFBIG;
 
-The issue was observed during development testing with 5.10 and 6.12
-kernels. It was reproduced on Linux 6.12.68 by enabling allmulticast
-on a down passthru macvlan, bringing it up, and toggling allmulticast
-off and on. This triggered the “allmulti touches roof” warning.
+The block holds exactly EXT4_ADDR_PER_BLOCK(sb) entries, so when gdbackups
+reaches that value the test is false, the loop runs once more, and *p++
+reads one entry past the block before -EFBIG is returned. The same value is
+also the largest gdbackups the function can return, and
+reserve_backup_gdb() then uses it as an index into a block of exactly that
+many entries:
 
-Signed-off-by: Prasad Koya <prasad@arista.com>
-Signed-off-by: Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>
+	data = (__le32 *)primary[i]->b_data;
+	data[gdbackups] = cpu_to_le32(blk + primary[i]->b_blocknr);
+
+which writes one entry past. Comparing with >= stops the walk before the
+read and caps the return value one lower, which closes both.
+
+The walk enumerates the groups ext4_list_backups() produces -- the powers
+of 3, 5 and 7 below the group being added -- so EXT4_ADDR_PER_BLOCK of
+them, 256 at a 1K block size and 1024 at 4K, cannot occur within a 32-bit
+group number. The entry the old bound went on to read was therefore never a
+real backup.
+
+Signed-off-by: Kaixuan Li <kaixuanli0131@gmail.com>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Link: https://patch.msgid.link/20260919113940.1823559-1-kaixuanli0131@gmail.com
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `d8a4f4c59da52` to the checked-out Linux v7.3.6 tree.** A
-passthru macvlan can release an allmulti reference it never acquired.
-That can leave the lower device’s multicast receive-mode count at
-`UINT_MAX`, where the next increment fails. The ten-line fix restores
-balanced accounting, applies to an exact source match, and passed a
-targeted build and callback tests. [Local macvlan
-code](/home/sasha/linux-cve/drivers/net/macvlan.c:634) · [Upstream
-commit](https://git.kernel.org/netdev/net/c/d8a4f4c59da5)
+Backport `eb63eca72747` to the checked-out **Linux v7.3.6** tree. The
+original submission reports a KASAN-detected out-of-bounds write during
+an ext4 resize that returned success. The patch rejected that resize
+with `-EFBIG`, also prevented a separately observed out-of-bounds read,
+and passed an ordinary resize control. The three relevant functions in
+this checkout are byte-identical to the versions in the author’s tested
+kernel. The one-line fix applies cleanly and compiles locally. [Original
+submission and test results](https://patch.msgid.link/20260919113940.182
+3559-1-kaixuanli0131@gmail.com)
 
-### Phase 1 — Commit message
+## Verification
 
-| Step | Record |
-|---|---|
-| 1.1 | **Record:** Subsystem `macvlan`, verb `fix`. The stated intent
-is to balance the lower device’s allmulti reference across passthru open
-and stop. |
-| 1.2 | **Record:** The complete commit trailers are `Signed-off-by:
-Prasad Koya <prasad@arista.com>` and `Signed-off-by: Dave Miller
-<davem@davem-thinkpadp1gen8.ibmlond.csb>`. The mailing-list follow-up
-supplies additional history below. |
-| 1.3 | **Record:** The author observed the issue during development
-testing on 5.10 and 6.12 and specifically reproduced the `allmulti
-touches roof` warning on 6.12.68. The stated cause is the combination of
-an open path that skips acquisition and a live flag-change path that
-performs the release. [Author’s testing
-report](https://lists.openwall.net/netdev/2026/10/27/71) |
-| 1.4 | **Record:** This is an explicit reference-accounting fix. The
-reference controls multicast reception on the lower network device. |
+### Phase 1 — Commit message forensics
+
+- **1.1 Record:** `git show` identified the subsystem as `ext4`, the
+  action as *stop*, and the intent as keeping reserved group descriptor
+  table (GDT) verification within one block.
+- **1.2 Record:** The complete commit trailers, in order, are `Signed-
+  off-by: Kaixuan Li <kaixuanli0131@gmail.com>`, `Reviewed-by: Jan Kara
+  <jack@suse.cz>`, `Link: https://patch.msgid.link/20260919113940.182355
+  9-1-kaixuanli0131@gmail.com`, and `Signed-off-by: Theodore Ts'o
+  <tytso@mit.edu>`. There are no `Fixes`, `Reported-by`, `Tested-by`,
+  `Acked-by`, or stable `Cc` trailers. The author’s test results appear
+  in the submission below the commit-message separator. [Upstream commit
+  ](https://linux.googlesource.com/linux/kernel/git/torvalds/linux/+/eb6
+  3eca72747d85cc0ac3e7d8044bba77080a3f1)
+- **1.3 Record:** The body describes two consequences of accepting a
+  full block. The verifier can read one more entry, and its caller can
+  use the full count as an array index. The body gives no affected
+  release or crash trace. Its powers-of-3/5/7 argument covers the sparse
+  layout. The local iterator also has a branch that returns every
+  consecutive group. [Backup-group iterator](/home/sasha/linux-
+  cve/fs/ext4/resize.c:732)
+- **1.4 Record:** This is an explicit memory-safety fix. The commit
+  identifies both the invalid read and the subsequent use of the count
+  for a write.
 
 ### Phase 2 — Diff analysis
 
-| Step | Record |
-|---|---|
-| 2.1 | **Record:** One file, `drivers/net/macvlan.c`, with 10 additions
-and zero deletions. Eight lines change `macvlan_open()` and two change
-`macvlan_stop()`. |
-| 2.2 | **Record:** **Open** formerly jumped to `hash_add` after
-optional promiscuity setup. The patch first acquires an allmulti
-reference if `IFF_ALLMULTI` is set. If acquisition fails, it undoes any
-promiscuity reference taken by this open and returns the error before
-hash insertion. **Stop** formerly jumped past the allmulti release. It
-now drops the reference if `IFF_ALLMULTI` is still set.
-[Patch](https://git.kernel.org/netdev/net/c/d8a4f4c59da5) |
-| 2.3 | **Record:** `macvlan_change_rx_flags()` propagates allmulti
-changes only while the upper device is up. On the unpatched tree, a
-later decrement can therefore take the lower count from zero to
-`UINT_MAX`. If another consumer holds the only reference, that same
-decrement takes its count from one to zero and clears the lower device’s
-`IFF_ALLMULTI`. Both outcomes follow from the local counter
-implementation. [Flag callback](/home/sasha/linux-
-cve/drivers/net/macvlan.c:795) · [Counter and flag
-updates](/home/sasha/linux-cve/net/core/dev.c:9791) |
-| 2.4 | **Record:** The open, live-change, and stop paths agree on
-ownership after the patch. The rollback condition matches the earlier
-acquisition condition, including `MACVLAN_FLAG_NOPROMISC`. The diff adds
-no lock, allocation, or public interface. |
+- **2.1 Record:** `git show --numstat --patch` found one hunk, one
+  insertion, and one deletion, all in `verify_reserved_gdb()` in
+  `fs/ext4/resize.c`. The only edit is `>` to `>=`. [Local
+  comparison](/home/sasha/linux-cve/fs/ext4/resize.c:799)
+- **2.2 Record:** Let `N` be `EXT4_ADDR_PER_BLOCK(sb)`, the block size
+  divided by four. After validating entry `N - 1`, the old code
+  increments the count to `N` and continues. If iteration ends there, it
+  returns `N`. If another group follows, it first reads entry `N`. The
+  patch returns `-EFBIG` immediately after validating entry `N - 1`.
+  Every successful return is therefore a valid append index. [Capacity
+  definition](/home/sasha/linux-cve/fs/ext4/ext4.h:343) · [Verification
+  loop](/home/sasha/linux-cve/fs/ext4/resize.c:788)
+- **2.3 Record:** `reserve_backup_gdb()` propagates a negative result
+  before requesting journal write access. On success, it writes one
+  `__le32` at `data[gdbackups]`. That connects the old equality case
+  directly to a four-byte write past the block. [Error
+  handling](/home/sasha/linux-cve/fs/ext4/resize.c:1066) · [Append
+  operation](/home/sasha/linux-cve/fs/ext4/resize.c:1094)
+- **2.4 Record:** The fix is surgical and introduces no API, allocation,
+  locking, or disk-format change. Its behavioral cost is precise. Both
+  callers now reject a completely full list, including `add_new_gdb()`,
+  which uses the count for accounting. The author’s ordinary resize
+  control succeeded with the same resulting size before and after the
+  change. [Second caller](/home/sasha/linux-cve/fs/ext4/resize.c:843) ·
+  [Test results](https://patch.msgid.link/20260919113940.1823559-1-
+  kaixuanli0131@gmail.com)
 
 ### Phase 3 — Git history
 
-| Step | Record |
-|---|---|
-| 3.1 | **Record:** Blame traces the passthru jumps to `eb06acdc8558`,
-first released in v2.6.38. The change responsible for the reported down-
-then-open behavior is `bbeb0eadcf9f`, which restricted flag propagation
-to interfaces that are up. It first appeared in mainline v3.15. Both
-commits are ancestors of local `HEAD`. |
-| 3.2 | **Record:** The committed message has no `Fixes:` trailer. In
-reply to Simon Horman, Koya identified `bbeb0eadcf9f`. Its diff confirms
-that it added the `IFF_UP` guard. A later fix, `c3891fa2543c`, corrected
-rollback in the ordinary open path, which the passthru jump bypasses.
-[Author’s follow-up](https://lists.openwall.net/netdev/2026/10/30/336) |
-| 3.3 | **Record:** The closest recent local change is `62f5a53cc643`,
-which guards promiscuity adjustments in `macvlan_changelink()` while the
-interface is down. It addresses a different counter and leaves both
-allmulti lifecycle paths exposed. |
-| 3.4 | **Record:** The author-scoped networking-driver history also
-found Koya’s `9ac3fc2f42e5`, an `igc` fix. The local networking-driver
-maintainer entry lists Dave Miller and the other netdev maintainers.
-Koya is the reporting developer and patch author. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:18896) |
-| 3.5 | **Record:** The candidate uses helpers and flags already used in
-this file. The file history, matching preimage, and successful build
-establish that it can stand alone here. |
+- **3.1 Record:** Range-limited `git blame` attributed the current
+  comparison to `617ba13b31fb`, the 2006 ext4 symbol rename. Inspecting
+  `ac27a0ec112a`, the initial ext3-to-ext4 copy, found both the same `>`
+  comparison and the indexed write. `fs/ext4` is absent from `v2.6.18`,
+  and both lines are present in `v2.6.19`. The initial ext4 commit is an
+  ancestor of local `HEAD`.
+- **3.2 Record:** No `Fixes` trailer was present to follow. The blame
+  and historical file checks independently established the origin in
+  ext4.
+- **3.3 Record:** The path-limited file history identified
+  `c72df9f928efd`, which passed the group limit into the verifier, and
+  `b1489186cc839`, which rejects online resize with `sparse_super2`.
+  Both changes are reflected in the local source. Neither corrects the
+  full-block comparison. The candidate is a standalone patch.
+- **3.4 Record:** Author-filtered `fs/ext4` history identified another
+  resize-related contribution by Kaixuan Li, `46b2ccfab37b4`, concerning
+  the `GROUP_ADD` userspace structure. `MAINTAINERS` lists Theodore Ts’o
+  as ext4 maintainer and Jan Kara as an ext4 reviewer. [Maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:9852)
+- **3.5 Record:** Comparing the candidate’s parent with local `HEAD`
+  found differences elsewhere in `resize.c`. Hashing the complete bodies
+  of `ext4_list_backups()`, `verify_reserved_gdb()`, and
+  `reserve_backup_gdb()` found all three identical across local `HEAD`,
+  the candidate’s parent, and the author’s tested `v7.2.4` source. No
+  prerequisite is needed.
 
-### Phase 4 — Mailing-list research
+### Phase 4 — Mailing list and external evidence
 
-| Step | Record |
-|---|---|
-| 4.1 | **Record:** `b4 dig` matched the exact patch ID. Its revision
-search found one submission, v1. The bot asked how the bug was found,
-and Horman asked for the introducing commit. Koya answered both. The
-retrieved six-message thread contains no technical objection or request
-to change the code. [Original thread](https://lore.kernel.org/netdev/202
-61027024635.366900-1-prasad@arista.com/) |
-| 4.2 | **Record:** `b4 dig -w` identified netdev, linux-kernel, stable,
-and all five listed networking-driver maintainers: Andrew Lunn, David
-Miller, Eric Dumazet, Jakub Kicinski, and Paolo Abeni. Horman’s reply
-addressed the missing trailer. The commit carries no formal `Reviewed-
-by` or `Tested-by`. [Original submission and
-recipients](https://lists.openwall.net/netdev/2026/10/27/58) |
-| 4.3 | **Record:** The original submission includes the author’s link-
-configuration test. His follow-up identifies the kernel on which he
-observed the warning. The search found one reporting developer.
-Production incidence and the number of affected deployments are
-unverified. [Testing
-report](https://lists.openwall.net/netdev/2026/10/27/71) |
-| 4.4 | **Record:** The patch was submitted individually as `[PATCH
-net]`. The revision and author searches found no companion patch needed
-for this change. |
-| 4.5 | **Record:** The stable-list subject search returned the same six
-messages. Stable was copied on the original email. No separate reviewer
-nomination or stable-specific objection appeared in those results. |
+- **4.1 Record:** `b4 dig -c eb63eca72747` recovered the original thread
+  by author and subject after its patch-ID lookup returned a server
+  error. `b4 dig -a` found one revision, v1. Applying the posted and
+  committed patches separately to copies of the local file produced
+  byte-identical results. Jan Kara gave his review on October 21. The
+  five-message thread contained no NAK, requested code change, or
+  explicit stable nomination. [Original
+  thread](https://lore.kernel.org/linux-
+  ext4/20260919113940.1823559-1-kaixuanli0131@gmail.com/T/) · [Jan
+  Kara’s review](https://lore.kernel.org/linux-
+  ext4/mlx7il3nok35qeppdkafrqgztvazj3fc44xrp2umziye5ox24m@xwg43blfi3jn/)
+- **4.2 Record:** `b4 dig -w` and the original mail headers confirmed
+  that Theodore Ts’o and Andreas Dilger were addressed. Jan Kara, Baokun
+  Li, Ojaswin Mujoo, Ritesh Harjani, Zhang Yi, `linux-ext4`, and `linux-
+  kernel` were copied.
+- **4.3 Record:** Reading the mbox from `b4 dig -m` verified the
+  author’s stock-versus-patched results. The stock kernel reported a
+  KASAN fault on the write while returning resize success. A separate
+  test reported a KASAN fault on the read. The patched kernel returned
+  `-EFBIG` in both cases, and the ordinary control resize succeeded. The
+  report came from the author. Separately, Syzbot CI recorded successful
+  patched build, boot, and fuzz checks. The number of affected
+  production users is unknown. [Author’s
+  report](https://lists.openwall.net/linux-ext4/2026/09/19/1) · [CI resu
+  lts](https://ci.syzbot.org/series/043bbdcc-18aa-452f-a389-
+  f14aa2d58ca5)
+- **4.4 Record:** The submission and maintainer reply identify a single
+  patch. The November follow-up was a reminder referring to the existing
+  reviewed change. No companion patch was requested. [Author follow-
+  up](https://lists.openwall.net/linux-kernel/2026/11/16/917)
+- **4.5 Record:** Direct stable-archive requests returned HTTP 403,
+  including on retry. The archive mirror returned “No results found” for
+  the subject and for the verifier name over the submission-to-review
+  period. A control search on the mirror found the five ext4 messages.
+  No separate stable discussion was verified.
 
 ### Phase 5 — Code semantics and reachability
 
-| Step | Record |
-|---|---|
-| 5.1 | **Record:** `macvlan_open()` and `macvlan_stop()` are the two
-modified functions. The existing `macvlan_change_rx_flags()` callback
-explains why both changes are needed. |
-| 5.2 | **Record:** `macvlan_netdev_ops` registers all three callbacks.
-The networking core calls `ndo_open` in `__dev_open()` and `ndo_stop` in
-`__dev_close_many()`. These are interface lifecycle operations. [Driver
-registrations](/home/sasha/linux-cve/drivers/net/macvlan.c:1193) ·
-[Open](/home/sasha/linux-cve/net/core/dev.c:1689) ·
-[Close](/home/sasha/linux-cve/net/core/dev.c:1758) |
-| 5.3 | **Record:** The relevant callees are `dev_set_allmulti()`,
-`dev_set_promiscuity()`, and the macvlan hash helpers.
-`dev_set_allmulti()` calls `netif_set_allmulti()`, which stores the
-unsigned count, changes `IFF_ALLMULTI` at the zero boundary, and rejects
-a positive increment that would wrap to zero.
-[Wrapper](/home/sasha/linux-cve/net/core/dev_api.c:310) · [Counter
-implementation](/home/sasha/linux-cve/net/core/dev.c:9791) |
-| 5.4 | **Record:** The administrative path is `rtnl_setlink()` →
-`do_setlink()` → `netif_change_flags()` → `__dev_change_flags()`. It
-reaches both lifecycle operations and receive-flag changes. The macvlan
-flag callback returns `void`, so the lower helper’s `-EOVERFLOW` on a
-live toggle is logged and does not propagate through that callback to
-userspace. [Rtnetlink handler](/home/sasha/linux-
-cve/net/core/rtnetlink.c:3565) · [Core flag handling](/home/sasha/linux-
-cve/net/core/dev.c:9858) |
-| 5.5 | **Record:** The ordinary macvlan open and stop paths already
-pair conditional allmulti acquisition and release. The 802.1Q and ipvlan
-callbacks also forward allmulti transitions to a lower device, but use
-different flag-change logic. The direct comparison for this fix is the
-ordinary macvlan path. [Existing acquisition](/home/sasha/linux-
-cve/drivers/net/macvlan.c:670) · [Existing release](/home/sasha/linux-
-cve/drivers/net/macvlan.c:721) |
+- **5.1 Record:** The diff modifies only `verify_reserved_gdb()`.
+  Semcode was unavailable, so I used scoped `git grep` and read the
+  function bodies.
+- **5.2 Record:** The helper has two direct callers. `add_new_gdb()`
+  verifies a reserved block before consuming it as a descriptor block.
+  `reserve_backup_gdb()` verifies reserved blocks before appending
+  backup addresses. Both run during online group addition. [Descriptor-
+  block caller](/home/sasha/linux-cve/fs/ext4/resize.c:843) · [Append
+  caller](/home/sasha/linux-cve/fs/ext4/resize.c:1066)
+- **5.3 Record:** The verifier calls `ext4_list_backups()`, reads and
+  endian-converts each stored address, and calls `ext4_warning()` on
+  mismatch. Its error results distinguish an address mismatch
+  (`-EINVAL`) from exhausting capacity (`-EFBIG`). [Verifier
+  body](/home/sasha/linux-cve/fs/ext4/resize.c:776)
+- **5.4 Record:** Tracing the resize and group-add ioctls showed that
+  both routes reach `ext4_flex_group_add()` and `ext4_add_new_descs()`,
+  which selects the appropriate caller. Both ioctl routes require a
+  writable mount and pass through `ext4_resize_begin()`, which enforces
+  `CAP_SYS_RESOURCE`. This is a privileged userspace operation. [Ioctl
+  entry](/home/sasha/linux-cve/fs/ext4/ioctl.c:1736) · [Capability
+  check](/home/sasha/linux-cve/fs/ext4/resize.c:46) · [Caller
+  selection](/home/sasha/linux-cve/fs/ext4/resize.c:1252)
+- **5.5 Record:** A scoped search found one `data[gdbackups]` append in
+  `resize.c`. The nearby double-indirect pointer walk already wraps on
+  `++data >= end`. That check bounds a different pointer and does not
+  protect the append. [Adjacent boundary check](/home/sasha/linux-
+  cve/fs/ext4/resize.c:1072)
 
-### Phase 6 — Applicability to this checkout
+### Phase 6 — Applicability to the local tree
 
-| Step | Record |
-|---|---|
-| 6.1 | **Record:** `git describe HEAD`, the Makefile, and the release
-tag identify **v7.3.6**, `1a0388846138e`. The passthru jumps and the
-`IFF_UP` guard are present. The local scratch `.config` disables
-`CONFIG_MACVLAN`. Builds of this source that enable the driver contain
-the affected path. |
-| 6.2 | **Record:** The local file and the candidate’s parent both hash
-to `a48c9e662fe9f`. `git apply --check` passed. Applying the diff to a
-temporary copy produced `4f8416bb5169b`, exactly the upstream result.
-The patched driver object built against the local x86-64 kernel build
-tree. No backport adjustment is required. |
-| 6.3 | **Record:** The file contents and path-limited history show no
-equivalent allmulti fix. The nearby promiscuity fix and earlier rollback
-fix leave the two passthru jumps intact. |
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
+  `1a0388846138`. The Makefile independently identifies version 7.3.6.
+  The checked-out source contains both the old comparison and the
+  append. [Kernel version](/home/sasha/linux-cve/Makefile:2) · [Local
+  comparison](/home/sasha/linux-cve/fs/ext4/resize.c:799)
+- **6.2 Record:** `git apply --check --verbose` succeeded with a one-
+  line offset and no edits required. I also applied the actual diff to a
+  temporary copy of the local file and compiled it with this checkout’s
+  Kbuild configuration. It produced an x86-64 `resize.o`. I did not boot
+  or runtime-test the patched v7.3.6 kernel.
+- **6.3 Record:** Scoped history searches and source inspection found no
+  equivalent fix. The related `b55c3cd102a6` check rejects reserved GDT
+  blocks when the resize-inode feature is missing. It does not bound the
+  count returned by the verifier. [Existing guard](/home/sasha/linux-
+  cve/fs/ext4/resize.c:54)
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem and maintainer context
 
-| Step | Record |
-|---|---|
-| 7.1 | **Record:** **IMPORTANT** — the macvlan virtual network driver.
-The exposure is limited to users of passthru mode. Macvtap also uses
-`macvlan_common_setup()` and shares these network-device operations.
-[Driver configuration](/home/sasha/linux-cve/drivers/net/Kconfig:165) ·
-[Macvtap setup](/home/sasha/linux-cve/drivers/net/macvtap.c:130) |
-| 7.2 | **Record:** The last 20 local `drivers/net` changes show active
-networking-driver maintenance. The macvlan history includes recent
-fixes, while blame dates these specific accounting paths to much earlier
-releases. |
+- **7.1 Record:** **IMPORTANT, filesystem-specific.** The affected code
+  is ext4 online resize. The ext4 Makefile includes `resize.o`, and the
+  local configuration enables `CONFIG_EXT4_FS=y`. [Build
+  definition](/home/sasha/linux-cve/fs/ext4/Makefile:6)
+- **7.2 Record:** The last 20 local `fs/ext4` commits show active
+  maintenance, including bounds, locking, and mount fixes. The narrower
+  `resize.c` history and blame establish that this particular comparison
+  dates to ext4’s introduction.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record |
-|---|---|
-| 8.1 | **Record:** Affected users are those running a macvlan-enabled
-kernel with a passthru interface that uses all-multicast reception. The
-corrupted count belongs to the lower device and is shared with its other
-allmulti consumers. |
-| 8.2 | **Record:** The reported trigger requires allmulti to be
-requested while the passthru interface is down, followed by an interface
-state change and a live flag change. It is deterministic and requires no
-race. The verified rtnetlink configuration path requires `CAP_NET_ADMIN`
-in the relevant network namespace. Its frequency in production is
-unknown. [Capability check](/home/sasha/linux-
-cve/net/core/rtnetlink.c:7068) |
-| 8.3 | **Record:** **MEDIUM.** The demonstrated symptom is a warning
-with failed lower-device accounting. The functional consequence is that
-the lower receive mode can disagree with its consumers. The count itself
-is also exposed through rtnetlink’s `IFLA_ALLMULTI`. The report
-establishes neither a crash nor observed packet loss. [Netlink
-reporting](/home/sasha/linux-cve/net/core/rtnetlink.c:2164) |
-| 8.4 | **Record:** **Benefit is meaningful for affected configurations.
-Regression risk is low.** The patch repairs a shared device setting with
-ten lines in two configuration callbacks. Conditional rollback preserves
-other consumers’ references, and the local tests covered both settings
-of `NOPROMISC`. |
+- **8.1 Record:** Exposure is limited to privileged online growth of an
+  ext4 filesystem using reserved GDT blocks. The author demonstrated the
+  fault with a specially prepared non-sparse layout. The `mke2fs` source
+  rejects enabling the resize inode without sparse superblocks, which
+  explains why an ordinary newly formatted filesystem is unlikely to
+  encounter it. [Formatter check](https://github.com/tytso/e2fsprogs/blo
+  b/master/misc/mke2fs.c#L2775-L2781)
+- **8.2 Record:** The trigger is a full backup-address list during
+  growth. The local non-sparse iterator enumerates consecutive groups,
+  so the commit body’s sparse-layout argument cannot establish
+  unreachability. The author observed the fault through privileged
+  resize. No timing race is required. [Iterator](/home/sasha/linux-
+  cve/fs/ext4/resize.c:750) · [Author’s
+  report](https://lists.openwall.net/linux-ext4/2026/09/19/1)
+- **8.3 Record:** **High severity.** The evidence establishes an invalid
+  kernel-memory read and write. The write case matters particularly
+  because the operation reported success. Production data loss and
+  privilege escalation are unverified and do not factor into the
+  recommendation.
+- **8.4 Record:** The benefit is preventing demonstrated kernel-memory
+  corruption in a narrow administrative path. Regression risk is low.
+  The change affects the full-block boundary, both callers already
+  propagate the error, and the ordinary resize control passed.
 
-### Phase 9 — Stable decision
+### Phase 9 — Stable rules and decision
 
-**9.1 Record:** In favor are the author’s observed failure, the verified
-introducing commit, the faulty paths in v7.3.6, the exact source match,
-and successful targeted tests. The limiting factors are the
-configuration-specific trigger and the absence of a booted, patched
-v7.3.6 integration test. Production frequency and packet-level impact
-remain unverified.
+- **9.1 Record:** Evidence for backporting includes the author’s KASAN
+  results, identical relevant code in this checkout, subsystem review,
+  clean application, and successful local compilation. The limiting
+  factors are the unusual filesystem layout and the lack of a local
+  runtime test. Production incidence remains unknown.
+- **9.2 Record:** Applying the requested criteria against the [local
+  stable-kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:6):
 
-**9.2 Record:** Applied the criteria against the [local stable-kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:6).
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | The bound preserves a valid
+  append index. The author tested both failures and a successful
+  control. |
+  | Fixes a real bug affecting users | PASS | A privileged userspace
+  resize completed after an invalid kernel write. |
+  | Fixes an important issue | PASS | KASAN independently identified the
+  read and write cases in the author’s tests. |
+  | Small and contained | PASS | One comparison in one private helper,
+  `+1/-1`. |
+  | No new feature or API | PASS | The existing error return handles the
+  full-block case. |
+  | Applies to this tree | PASS | Clean dry run and successful build of
+  the patched local translation unit. |
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | Balanced acquisition and
-release by inspection. Patched object compiled. Isolated tests exercised
-the actual patched callbacks with mocked lower-device helpers, including
-error rollback. |
-| Fixes a real user-affecting bug | **PASS** | Author reproduced the
-warning. The local code implements the same failing accounting. |
-| Important enough for stable | **PASS** | A valid administrative
-operation corrupts a shared receive-mode count and can make subsequent
-legitimate requests fail. |
-| Small and contained | **PASS** | Ten added lines, one driver, two
-functions. |
-| No new feature or API | **PASS** | Uses the existing flag, counter,
-and helper interfaces. |
-| Applies to the local tree | **PASS** | Exact preimage and postimage,
-clean application, successful object build. |
-
-**9.3 Record:** No exception is needed. This qualifies as a runtime
-correctness fix.
-
-**9.4 Record:** The verified receive-mode failure and low backport risk
-justify taking the patch for v7.3.6.
-
-### Verification
-
-- **Phase 1:** Used `git show -s --format=fuller` to verify identity,
-  message, version claims, and every trailer against upstream
-  `d8a4f4c59da52`.
-- **Phase 2:** Used `git show --numstat`, the two-hunk diff, and the
-  local driver and counter implementations to verify scope, control
-  flow, arithmetic, and error handling.
-- **Phase 3:** Used range-limited blame, `git show`, path-limited author
-  and subject logs, and `git merge-base --is-ancestor` against release
-  tags and `HEAD`. These distinguished the original passthru jumps, the
-  later down-state guard, and the separate promiscuity and rollback
-  fixes.
-- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read the six-
-  message mailbox. Direct web retrieval of lore failed, and direct
-  archive queries returned HTTP 403. The b4 archive search succeeded
-  after initializing its configuration and returned the thread for the
-  stable-list, author, and warning-text queries. Indexed copies
-  corroborated the author’s report and the history supplied during
-  review.
-- **Phase 5:** Traced driver registration, netdev open and close,
-  rtnetlink flag changes, and the allmulti helper using source searches
-  and function-body reads. Compared the ordinary macvlan, 802.1Q, and
-  ipvlan paths.
-- **Phase 6:** Checked the release tag, Makefile, `.config`, file
-  history, Git blob IDs, and `git apply --check`. Applied the patch only
-  to a temporary copy and compiled `macvlan.o` with MACVLAN enabled for
-  that build. The tracked driver source matched `HEAD` afterward.
-- **Phase 7:** Read `MAINTAINERS`, Kconfig, the driver Makefile, and
-  macvtap setup. Checked the 20 most recent local networking-driver
-  commits.
-- **Phase 8:** Verified the namespace capability check, unsigned counter
-  boundary, flag update, warning, and netlink count reporting. Ran the
-  patched callbacks across eight combinations of initial allmulti,
-  `NOPROMISC`, and an existing lower-device reference. All 24 open/stop
-  cycles and the injected failure checks passed. This was an isolated
-  callback test with mocked helpers. [Test harness](/tmp/macvlan-
-  review.XUN5uRuy/lifecycle.c)
-- **Phase 9:** Compared those results with the checked-out stable rules.
-  A booted patched-kernel test, production prevalence, and packet loss
-  remain unverified and were not used to justify the decision.
+- **9.3 Record:** No exception category is needed. The patch qualifies
+  as a tested memory-safety correction.
+- **9.4 Record:** The demonstrated write past the block, including a
+  successful return to userspace, warrants the one-line correction in
+  v7.3.6.
 
 **YES**
 
- drivers/net/macvlan.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ fs/ext4/resize.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/macvlan.c b/drivers/net/macvlan.c
-index a48c9e662fe9f..4f8416bb5169b 100644
---- a/drivers/net/macvlan.c
-+++ b/drivers/net/macvlan.c
-@@ -643,6 +643,14 @@ static int macvlan_open(struct net_device *dev)
- 			if (err < 0)
- 				goto out;
+diff --git a/fs/ext4/resize.c b/fs/ext4/resize.c
+index 2c5b851c552a6..229623eb6092a 100644
+--- a/fs/ext4/resize.c
++++ b/fs/ext4/resize.c
+@@ -796,7 +796,7 @@ static int verify_reserved_gdb(struct super_block *sb,
+ 				     blk);
+ 			return -EINVAL;
  		}
-+		if (dev->flags & IFF_ALLMULTI) {
-+			err = dev_set_allmulti(lowerdev, 1);
-+			if (err < 0) {
-+				if (!(vlan->flags & MACVLAN_FLAG_NOPROMISC))
-+					dev_set_promiscuity(lowerdev, -1);
-+				goto out;
-+			}
-+		}
- 		goto hash_add;
+-		if (++gdbackups > EXT4_ADDR_PER_BLOCK(sb))
++		if (++gdbackups >= EXT4_ADDR_PER_BLOCK(sb))
+ 			return -EFBIG;
  	}
  
-@@ -713,6 +721,8 @@ static int macvlan_stop(struct net_device *dev)
- 	dev_mc_unsync(lowerdev, dev);
- 
- 	if (macvlan_passthru(vlan->port)) {
-+		if (dev->flags & IFF_ALLMULTI)
-+			dev_set_allmulti(lowerdev, -1);
- 		if (!(vlan->flags & MACVLAN_FLAG_NOPROMISC))
- 			dev_set_promiscuity(lowerdev, -1);
- 		goto hash_del;
 -- 
 2.53.0
 
