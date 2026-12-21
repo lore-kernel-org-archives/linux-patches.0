@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875177;
-	b=g2woxA9mCOVAEXGSHEcCjQ92HAmi5tWBOyXH6FiAjtMC15m2IzhniT5B9mXu5lspNwK4
-	 qZzY/qltlpjF7OAdckruI+Qd7lDd2RlmcaD3NmZ1uqwlWodjS0MWCkZ6NxNAKY7IIxYiy
-	 9EVONESM56VBE01X7dDDd8i5W86KWPboXfPvZ2aDBmcpPRH5TX7m9V7wb3fPW+b3HwoG4
-	 inf6F3T2SgdqTkonaXQFQwmDBR//VHKAAs3rToNglUCDhaxIYmfeT53fcHIfBRjvIPjqc
-	 VFWZPl0867CunhMU0axxvOA/x1a6ZMT2Qm497llsf2cxIenwvnMfKRydK89oHmZY8Mg==
+	t=1797875179;
+	b=XCbNcUl5flLBmjmiE5cfu/xvfysJAIVHzWqVG1cA4TzzWLk/GB4rOTlROJXZWBNjhZov
+	 uWMfqv+0xNaJkRqrNFs2TzxbZi7CTujwsauepHag7wkHTumtLDIUUKxw2Yift4vq3Vjt5
+	 pAnrsbXRJ2wr60Mw4yMEcRz6meZiKycB1iDgEYGiDtcoWR0HkyjoE094oqMKqjCG8iWvU
+	 gzNbDDzadLDalR0Nonn586V3JOSuLMy79UmicxCafLMTP8RTz1JYtKaTUIdoAVdyZPTr+
+	 J5ENR93XcXyYv7I6Mrct55SXJqfJOG0LvVVcy2QvkJg3xOVPXA7BGQekdf09NER/LWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875177;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875179;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=OdC1nGXVh9Bfd7hRL6+BQxLJ/26FlSMfEkd9z5h6JRw=;
-	b=mG2y60srCBB9VoJYpF43scf/dHTVLRtdS3Mjc1R/hQ1Cy3dELivWF0RHr0wz3rYmyPVp
-	 GGnw/Mw7ajtUUexqJlJBnbR+9F2zp3UsVSEcLSTWN9zkXh36AhgVmz+hdoG4SQRQP+7ew
-	 dAyJCnTYCrY6BJcM87tpMQEWfYMaukhPcK/iXTnvrDSBsMxKZf3FPIwxCcb0IRZlo41qp
-	 vnBhPLN+exXUJoPW5MzHYowCnhrvnXgE6+OmIXQ7BFT0/zC0Bow2xc4PwlbXcP7/MEv/q
-	 rJ/jZd70xa5nZrvZYKojgYkxuoRUVqBOueolk4CjLCH+cCj8t5+uND8gR1IunfAzsRw==
+	bh=aMM2rujUDtWazByD+caU3IqVGE3ZACymGu/4NcjgRBY=;
+	b=B9o9Aen4s0ETFA+9DUf8+1c8lyvOy9WK72rzYnSl+0PML7YUyYAFpst+A4ASYc3n52yp
+	 3THm4hXlaY8f007Z29uuNFzWa+T+ftE1zRp1Hrf/Z2VQdSHk3RZifRZyNtxK7RWkl+q7+
+	 T3uq6MPiyS/ZeQ1tetut7aN36Ngc5XEKckogjA5KCXRjjKg5w7xUCFQRwSGElnRlRC/mp
+	 7sN5sWmSbQjqINCDzsqW6Zdbfs84Wdw1NLaXT8rDdfCn1GPAGUwqLU33L7+5kOwPXgL0k
+	 bYIRTM74FouTpFPue8VraZEYD2TcBN1VjEQhqyuG3N57tyCx0Sotbb+6nJu0oKi4i7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J6U+QTG2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Su+b7EYM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D005860CF2EF;
-	Mon, 21 Dec 2026 17:46:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89057606AB1B;
+	Mon, 21 Dec 2026 17:46:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J6U+QTG2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79DE01F000D9;
-	Mon, 21 Dec 2026 17:46:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Su+b7EYM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 682B31F000DA;
+	Mon, 21 Dec 2026 17:46:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875177;
-	bh=OdC1nGXVh9Bfd7hRL6+BQxLJ/26FlSMfEkd9z5h6JRw=;
+	s=k20260515; t=1797875179;
+	bh=aMM2rujUDtWazByD+caU3IqVGE3ZACymGu/4NcjgRBY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J6U+QTG24pIg3fCs0Lha0NXcLQRmZcF04fQR7CJWF5+j00FGPKnqQ/0Zka4lKxy/l
-	 a3yy7rb0/SZwHRT6yDqA44X0RMDbeTYVVylNMPUsun0cmLhMJWJvwVRgZ3M/qunXNQ
-	 Ix58+ZeOl0XMAoj+TNbSVIMqC4jkAfMSNVLZilqqDWqyLePO1GRUaEUk1BKbib7JG2
-	 j4I8iC7mZRNOhdvAAzYOLxBAyfinrwLef5i9HwmpGbh4zkuZ0xzOKigwNcSFqDJNyY
-	 VP3Ih28BHpWEPdXI8ezgIHR4cPvz51FYoGvLQ/9USqVHQkdmieieRiVKPzF4cWjTUw
-	 G68ls04tP05NQ==
+	b=Su+b7EYMqBHITpN37+TjsUAMU1CNONjGpntVN45wHn/F71YlysTMp3AYHMSGjusQ9
+	 +T+VTUGo4/hxobVKPtfy6uw92FoU1DQlGWlFgVMMs1M/bhYa4Zp2SBSeQPx8Ee6kVQ
+	 ccWXQo2/QP7uVGRlcc0AJ7zULWpI8RoG1faDMuD0zDs/YSCd0Fpos5zeB5VueNkV5d
+	 tUf8jUuJz2R/33jqB9cDPCxPODA8YyFlfTXlOiPv5hxxS6WnpMSESMLAdVRhvYlg7g
+	 JTiz+k3cm+1pvoUOWomEc/iv0/03fSER+xSSrttVhWt7BYDK1IzeO1mfB53mPw97fd
+	 v1c3DtXwQc0zQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>,
-	kernel test robot <lkp@intel.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
+Cc: Ming Lei <tom.leiming@gmail.com>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>,
-	clabbe@baylibre.com,
-	davem@davemloft.net,
-	linux-crypto@vger.kernel.org,
-	linux-amlogic@lists.infradead.org,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] crypto: amlogic - Use devm APIs for clock management
-Date: Mon, 21 Dec 2026 12:06:39 -0500
-Message-ID: <20261221171316.1184659-1084-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] selftests: ublk: stop a batch thread when PREP_IO_CMDS fails
+Date: Mon, 21 Dec 2026 12:06:40 -0500
+Message-ID: <20261221171316.1184659-1085-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,383 +71,301 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>
+From: Ming Lei <tom.leiming@gmail.com>
 
-[ Upstream commit e273759a0e29395a6e35e5f17ce03b2690476b2c ]
+[ Upstream commit 9703575564aa7c74d6746e4ed2d3f8a99af7590c ]
 
-The driver currently gets the core clock and manually enables it using
-clk_prepare_enable(). This requires matching calls to
-clk_disable_unprepare() in the error paths and remove function.
+Since STOP_DEV turns the server away until it closes /dev/ublkcN,
+UBLK_U_IO_PREP_IO_CMDS can complete with UBLK_IO_RES_ABORT when it
+races STOP_DEV. kublk asserts that PREP succeeds, so the daemon aborts
+before it reports to `kublk add`, which then waits for the start event
+forever.
 
-Switch to devm_clk_get_enabled() instead. This lets the kernel handle
-enabling and disabling the clock automatically, which allow us to drop
-the manual cleanup code and keeps the probe function simple.
+Stop the thread like a failed FETCH_IO_CMDS does. The daemon's
+START_DEV then fails, and `kublk add` gets the error.
 
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/202608310329.QgxCCMs1-lkp@intel.com/
-Signed-off-by: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>
-Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Reported-by: Josef Bacik <josef@toxicpanda.com>
+Closes: https://lore.kernel.org/linux-block/63d8149c093169706e7478e779116b61.josef@toxicpanda.com/
+Signed-off-by: Ming Lei <tom.leiming@gmail.com>
+Link: https://patch.msgid.link/20261011063555.1142277-11-tom.leiming@gmail.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `e273759a0e29` to the checked-out **v7.3.6** tree. Its main
-benefit is the IRQ ordering change. The local driver registers an
-interrupt handler before initializing the channel completions that the
-handler uses. During teardown, it can free those completions while the
-handler is still registered. The patch closes both windows, applies
-cleanly, and cross-builds for arm64. I found no report of a crash on
-hardware, and the recommendation rests on the verified resource
-lifetimes.
+The commit should go to 7.3.y. It keeps the `kublk` batch server in the
+selftests working with a kernel change that 7.3.6 already has, and the
+patch applies cleanly here.
 
-### Phase 1 · Commit message
+The kernel change is upstream c8b349f9daf6d ("ublk: let STOP_DEV cancel
+the server's commands before its release"), carried in this tree as
+301e34ccf9a63. With it, a `UBLK_U_IO_PREP_IO_CMDS` that races STOP_DEV
+completes with `UBLK_IO_RES_ABORT`. The batch server in this tree still
+asserts that PREP succeeds, so the daemon aborts and `kublk add -b`
+waits forever.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `crypto: amlogic`. The verb is “Use.” The
-stated intent is to move clock management to `devm_clk_get_enabled()`. |
-| 1.2 Tags | `Reported-by: kernel test robot <lkp@intel.com>`, `Signed-
-off-by: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>`, and `Signed-
-off-by: Herbert Xu <herbert@gondor.apana.org.au>`. The fourth trailer is
-the [Closes report](https://lore.kernel.org/oe-kbuild-
-all/202608310329.QgxCCMs1-lkp@intel.com/). There are no `Fixes`,
-`Tested-by`, `Reviewed-by`, `Acked-by`, `Link`, or stable `Cc` trailers.
-|
-| 1.3 Body | The author describes the need to pair clock enable and
-disable calls. The body gives no missing disable, runtime symptom, crash
-trace, or affected version. |
-| 1.4 Hidden fix | The diff also moves channel initialization ahead of
-IRQ registration. The author explicitly identifies the NULL-dereference
-and use-after-free risks in the [v3
-submission](https://lore.kernel.org/linux-
-crypto/20260916154941.7254-1-raizudeen.kerneldev@gmail.com/). |
+## Phase 1: Commit message
 
-### Phase 2 · Diff analysis
+**Step 1.1.** Subsystem: `selftests: ublk:`. Verb: "stop". It makes a
+batch I/O thread stop cleanly when PREP_IO_CMDS fails, instead of
+asserting.
+Record: [selftests/ublk] [stop] [handle a PREP_IO_CMDS abort without
+killing the daemon]
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/crypto/amlogic/amlogic-gxl-core.c`,
-with 12 insertions and 19 deletions across `meson_crypto_probe()` and
-`meson_crypto_remove()`. |
-| 2.2 Hunk behavior | **Probe:** Previously the driver obtained the
-clock, requested both IRQs, enabled the clock, then allocated channels.
-The patch enables the clock and initializes both channels before
-requesting either IRQ. **Probe unwind:** IRQ lookup and request failures
-now preserve the error and release the channel engines and DMA buffers.
-Algorithm registration failure still unregisters algorithms first.
-**Remove:** The explicit clock disable moves to managed teardown. |
-| 2.3 Mechanism | On a matching IRQ with nonzero device status, the
-handler writes `chanlist[flow].status` and calls `complete()` on that
-entry. In v7.3.6 the handler can run before allocation. On detach or
-failed probe after allocation, reverse-order managed cleanup can free
-the array before releasing the IRQs. The patch makes the initialized
-array and enabled clock outlive both handlers. [IRQ
-handler](/home/sasha/linux-cve/drivers/crypto/amlogic/amlogic-gxl-
-core.c:25) · [Managed release order](/home/sasha/linux-
-cve/drivers/base/devres.c:540) |
-| 2.4 Quality | The original clock enable and disable calls were
-balanced. The ordering change has independent value.
-`meson_free_chanlist()` releases engines and DMA buffers, while the
-array containing the completions is device-managed. The handler uses
-neither the engines nor the buffers. Under the new order, `free_irq()`
-waits for executing handlers before managed cleanup frees the array.
-[Channel cleanup](/home/sasha/linux-cve/drivers/crypto/amlogic/amlogic-
-gxl-core.c:140) · [IRQ synchronization](/home/sasha/linux-
-cve/kernel/irq/manage.c:1949) |
+**Step 1.2.** Tags:
+- Reported-by: Josef Bacik
+- Closes: lore link to Josef's test report on v1 of the series
+- Signed-off-by: Ming Lei (author, listed as a ublk maintainer at
+  `MAINTAINERS:27950`) and Jens Axboe (block maintainer)
+- Link: patch.msgid.link/20261011063555.1142277-11, which is patch 10/12
+  of v3
+- No Fixes:, no Cc: stable, no Tested-by on this patch
 
-### Phase 3 · Git history
+Record: one real reporter; maintainer author; merged through the block
+tree.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `48fe583fe541` introduced the driver, the handler’s
-channel access, and the IRQ-before-allocation order. Ancestry checks
-place its first mainline release in v5.5. It is an ancestor of this
-checkout. |
-| 3.2 Fixes target | The candidate has no `Fixes` trailer. I verified
-the introducing commit directly from blame and its original source. |
-| 3.3 File history | `24775ac2fe68` corrected the channel cleanup index.
-`6d827ade51a2` fixed double cleanup on allocation failure.
-`66a509b34f4f` corrected IRQ return values and logging. All three are in
-the local history and leave the lifetime ordering intact. |
-| 3.4 Author | Mohamad Raizudeen also authored the local IRQ-return and
-cipher DMA-leak fixes. `MAINTAINERS` lists Corentin Labbe for the driver
-and Herbert Xu as a Crypto API maintainer. [Driver
-entry](/home/sasha/linux-cve/MAINTAINERS:2562) · [Crypto API
-entry](/home/sasha/linux-cve/MAINTAINERS:6961) |
-| 3.5 Prerequisites | `7ef9651e9792` supplied the managed clock helper
-and is an ancestor of HEAD. The final patch works standalone with this
-tree’s channel helpers and IRQ handler. [Clock
-helper](/home/sasha/linux-cve/drivers/clk/clk-devres.c:75) |
+**Step 1.3.** STOP_DEV now turns the server away until it closes
+`/dev/ublkcN`. A PREP that races it gets ABORT. kublk asserts PREP
+success, so the daemon dies before signalling `kublk add`, which then
+blocks forever. The fix stops the thread the way a failed FETCH_IO_CMDS
+already does. START_DEV then fails and `kublk add` reports the error.
+Record: [the test server can't handle new kernel behaviour] [the `kublk
+add` parent hangs forever] [no versions named] [cause: an assert on
+`cqe->res == 0`]
 
-### Phase 4 · Mailing-list investigation
+**Step 1.4.** Not a hidden fix. The message says plainly what it fixes.
+Record: an explicit fix for a hang in the test tool.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched v4 by patch ID. Its
-revision search found v2–v4, and v2 linked to v1. In v2 review, Sashiko
-flagged the IRQ lifetime and Herbert Xu asked the author to examine it.
-V3 moved IRQ registration. V4 corrected a misspelled helper and added
-cleanup on IRQ failure. Xu confirmed upstream application. I found no
-later candidate revision, formal NAK, or stable nomination in those
-threads. [V2 discussion](https://lore.kernel.org/linux-
-crypto/20260901024302.5407-1-raizudeen.kerneldev@gmail.com/) · [V3
-discussion](https://lore.kernel.org/linux-
-crypto/20260916154941.7254-1-raizudeen.kerneldev@gmail.com/) · [V4
-discussion](https://lore.kernel.org/linux-
-crypto/20260916174227.5581-1-raizudeen.kerneldev@gmail.com/) |
-| 4.2 Recipients | `b4 dig -w` confirmed that Corentin Labbe, Herbert
-Xu, David Miller, linux-crypto, linux-amlogic, and LKML received the
-patch. Xu signed off. |
-| 4.3 Robot report | The robot found an undeclared
-`devm_crypto_engine_alloc_init()` in an m68k build of v1. V2 dropped
-that change. The report documents a draft build failure and supplies no
-runtime evidence or affected-user count. [Original
-report](https://lore.kernel.org/oe-kbuild-
-all/202608310329.QgxCCMs1-lkp@intel.com/) |
-| 4.4 Series | V1 was patch 2/2. Its companion addressed IRQ return
-values. V4 was submitted individually, and the local return-value fix is
-compatible with it. [Original submission](https://lore.kernel.org/linux-
-crypto/20260821151303.8150-1-raizudeen.kerneldev@gmail.com/) · [Separate
-IRQ patch](https://lore.kernel.org/linux-
-crypto/20260908160120.4805-1-raizudeen.kerneldev@gmail.com/) |
-| 4.5 Stable discussion | The exact-subject archive search found nine
-messages, none addressed to stable. The separate IRQ-return patch
-carried its own stable nomination. Direct archive access failed and
-broader searches timed out, so wider stable-list discussion remains
-unverified. |
+## Phase 2: Diff analysis
 
-### Phase 5 · Code semantics
+**Step 2.1.** One file, `tools/testing/selftests/ublk/batch.c`, +10/−3,
+one function: `ublk_batch_compl_commit_cmd()`.
+Record: a small fix in one file, selftests only.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The patch modifies only `meson_crypto_probe()` and
-`meson_crypto_remove()`. The unchanged `meson_irq_handler()` establishes
-the lifetime requirement. |
-| 5.2 Callers | The platform driver registers probe and remove as
-callbacks. The platform bus invokes them on bind and detach. The IRQ
-core dispatches the handler registered by probe. [Driver
-callbacks](/home/sasha/linux-cve/drivers/crypto/amlogic/amlogic-gxl-
-core.c:320) · [Platform dispatch](/home/sasha/linux-
-cve/drivers/base/platform.c:1481) |
-| 5.3 Callees | Channel allocation initializes each completion, starts
-its crypto engine, and allocates DMA descriptors. IRQ registration
-enables handler dispatch. On failure or detach, the driver core releases
-managed resources, and managed IRQ release calls `free_irq()`. [Channel
-allocation](/home/sasha/linux-cve/drivers/crypto/amlogic/amlogic-gxl-
-core.c:155) · [IRQ registration contract](/home/sasha/linux-
-cve/kernel/irq/manage.c:2111) · [Managed IRQ release](/home/sasha/linux-
-cve/kernel/irq/devres.c:19) |
-| 5.4 Reachability | A matching platform device reaches probe during
-binding. A device interrupt can invoke the handler from IRQ registration
-onward. Driver unbind also reaches removal through an owner-write-only
-sysfs attribute. I did not verify a direct unprivileged trigger. [Bind
-and unbind attributes](/home/sasha/linux-cve/drivers/base/bus.c:235) |
-| 5.5 Similar pattern | The Allwinner sun8i-ce crypto driver initializes
-channel completions and allocates its channels before registering its
-IRQ. [Sibling driver](/home/sasha/linux-
-cve/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c:969) |
+**Step 2.2.**
+- Before: a PREP CQE ran `ublk_assert(cqe->res == 0)`. Any negative
+  result called `assert()`, which aborts the daemon.
+- After: a negative result logs a debug line and sets
+  `UBLKS_T_STOPPING`. Otherwise the same assert runs.
+- The COMMIT branch and the `else` branch are unchanged.
+  `ublk_free_commit_buf()` still runs on every path.
 
-### Phase 6 · Local applicability
+Record: an assert-abort becomes a graceful thread stop on the error
+path.
 
-| Step | Record: |
-|---|---|
-| 6.1 Code present | `git describe HEAD` returned `v7.3.6`, matching the
-Makefile. Its probe requests IRQs at line 259 and allocates channels at
-line 271. [Local probe](/home/sasha/linux-
-cve/drivers/crypto/amlogic/amlogic-gxl-core.c:254) |
-| 6.2 Application | `git apply --check --verbose` accepted all three
-hunks with a one-line offset. I applied the patch to an isolated copy
-and cross-built the driver object for arm64 with `W=1`, both before and
-after the change. |
-| 6.3 Equivalent fix | Comparing the candidate’s parent file with HEAD
-showed only the IRQ return-value and logging changes. The patched copy
-preserved the local handler verbatim. |
+**Step 2.3.** Category (g), logic/error handling: the test server didn't
+handle an error result that the kernel can now return.
 
-### Phase 7 · Subsystem
+**Step 2.4.** The fix is obviously correct. It copies the existing FETCH
+failure handling (`t->state |= UBLKS_T_STOPPING` in
+`ublk_batch_compl_cmd()`). `ublk_thread_is_done()` (`kublk.c:889`) then
+ends the loop once nothing is in flight. It changes no kernel code, so
+stable kernel users carry no regression risk.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **Peripheral.** The change is confined to the
-Amlogic GXL hardware AES offloader, which implements CBC and ECB.
-[Driver Kconfig](/home/sasha/linux-cve/drivers/crypto/amlogic/Kconfig:1)
-|
-| 7.2 Activity | The last 20 local commits under
-`drivers/crypto/amlogic/` span 2020–2026 and include recent IRQ, DMA,
-and probe fixes. The ordering under review dates to the original driver.
-|
+## Phase 3: Git history
 
-### Phase 8 · Impact and risk
+**Step 3.1.** Blame: the assert came with d468930a019df ("selftests:
+ublk: handle UBLK_U_IO_PREP_IO_CMDS"), merged for v7.0, so it is in this
+tree. The assert was harmless until the kernel started returning ABORT
+for PREP.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Systems binding `CONFIG_CRYPTO_DEV_AMLOGIC_GXL` to
-compatible hardware. The local GXL device tree enables the device and
-describes two IRQs and the `blkmv` clock. [GXL device
-tree](/home/sasha/linux-cve/arch/arm64/boot/dts/amlogic/meson-
-gxl.dtsi:68) |
-| 8.2 Trigger | A matching interrupt with nonzero device status must
-coincide with probe or teardown while the channel state is unavailable.
-The code establishes the timing window. Field frequency is unknown. |
-| 8.3 Severity | **High.** The conditional failures are a kernel NULL
-dereference before initialization and a write or completion through
-freed channel storage during teardown. I found no hardware crash trace
-or demonstrated security impact. |
-| 8.4 Trade-off | **High benefit for affected systems, low backport
-risk.** The patch fixes the handler lifetime without changing the cipher
-request path or any public interface. It does start engines and allocate
-buffers earlier, so an IRQ setup failure now requires explicit cleanup.
-Both IRQ failure branches reach that cleanup. |
+**Step 3.2.** No Fixes: tag. The real trigger is c8b349f9daf6d (patch
+7/12, Cc: stable). It is in this tree as 301e34ccf9a63 and adds
+`UB_STATE_STOPPING`:
+- `__ublk_fetch()` returns `UBLK_IO_RES_ABORT` while it is set
+  (`ublk_drv.c:3356`).
+- Batch PREP goes through `__ublk_fetch()` via `ublk_batch_prep_io()`
+  (`ublk_drv.c:3813`).
+- START_DEV returns -EBUSY while it is set (`ublk_drv.c:4657`).
 
-### Phase 9 · Stable decision
+**Step 3.3.** Of the 12-patch series, 7.3.y already has patches 1–7 and
+12. Patches 8 (refuse to go live), 9 (move control helpers to ctrl.c),
+10 (this one) and 11 (the new race test) are missing. Patch 10 does not
+depend on patch 9: `git apply --check` succeeds on this tree.
 
-**9.1 Record:** The local code, IRQ API contract, managed release order,
-and revision history agree on the defect. The patch applies and builds.
-The limitations are timing-dependent exposure, unknown field incidence,
-and no hardware runtime test.
+**Step 3.4.** Ming Lei maintains ublk and wrote both this fix and the
+kernel change.
 
-**9.2 Record:** Assessment against the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8).
+**Step 3.5.** It needs no other commit. Everything it uses exists here:
+`UBLKS_T_STOPPING` (`kublk.h:250`), `ublk_dbg`, `UBLK_DBG_IO_CMD`
+(`utils.h:87`). It can be applied on its own.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | Verified acquisition and
-release order, checked both IRQ error branches, and cross-built with
-`W=1`. Testing was limited to build and structural checks. |
-| Fixes a real bug | **PASS** | The registered handler can outlive or
-precede the channel storage it accesses. |
-| Important issue | **PASS** | Conditional kernel NULL dereference and
-use-after-free. |
-| Small and contained | **PASS** | One driver file, two callbacks, 12
-additions and 19 deletions. |
-| No new features or APIs | **PASS** | Uses an existing clock helper and
-preserves the registered algorithms. |
-| Applies to this tree | **PASS** | Clean application and successful
-arm64 driver-object build on v7.3.6. |
+## Phase 4: Mailing list
 
-**9.3 Record:** No exception category is needed. The stable
-justification is the IRQ lifetime fix. The robot’s earlier-draft build
-failure does not qualify this as a build fix for v7.3.6.
+**Step 4.1.**
+- `b4 dig` found v1 (Josef's 4-patch set), v2 (11 patches) and v3 (12
+  patches). The applied version is v3 10/12.
+- Jens applied all 12 on 2026-10-15.
+- Changelog for v2: "kublk: stop a batch thread when PREP_IO_CMDS is
+  aborted, instead of asserting and leaving `kublk add` waiting forever
+  (Josef)".
+- No NAKs. No stable nomination for this patch specifically.
 
-**9.4 Record:** Backport the complete candidate. Taking only the
-managed-clock substitution would omit the channel ordering that protects
-the handler.
+**Step 4.2.** Posted to linux-block and handled by Jens. Reviewed in
+practice by Josef.
 
-### Verification
+**Step 4.3.** Josef's report (2026-10-05, the Closes: link) ran the
+series with KASAN and lockdep. His point 1: with the STOPPING check, a
+batch PREP racing STOP_DEV completes with -ENODEV. kublk asserts, the
+daemon aborts before writing the start eventfd, and the parent of `kublk
+add` hangs in `eventfd_read()` forever. His ADD vs STOP_DEV/DEL_DEV race
+script "hangs on the first or second iteration with -b". He gave his
+Tested-by "with kublk fixed for 1". So the reporter made the kublk fix a
+condition of testing the kernel change.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked `git describe`, Makefile version fields, and the full
-commit message. A path-limited `origin/master` search identified
-`e273759a0e29` and confirmed the supplied trailers. |
-| 2 | Compared the candidate diff, parent source, and local file. `git
-show --numstat` confirmed the line counts. Read the clock helper,
-channel allocator, cleanup helper, and IRQ handler. |
-| 3 | Ran range-limited blame, inspected the introducing and intervening
-commits, checked ancestry against v5.4, v5.5-rc1 and HEAD, and searched
-path-limited file and author histories. Checked maintainer roles against
-`MAINTAINERS`. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants. Read the
-archived v1–v4 messages, robot report, and companion IRQ thread. Direct
-web fetches failed, including an HTTP 403 on retry. `b4` recovered the
-primary messages. Its configured archive search recovered the exact-
-subject results after an initial configuration error. Broader stable
-searches remained inconclusive. |
-| 5 | Semcode was unavailable. Local source searches and function reads
-traced platform dispatch, IRQ registration and synchronization, reverse
-devres release, sysfs permissions, and the sibling driver’s ordering. |
-| 6 | Compared HEAD with the candidate parent, ran `git apply --check`,
-and built both arm64 driver objects. Initial isolated-build attempts
-lacked build-support files. After restoring them from the checkout, both
-builds passed. `nm` confirmed the patched object references
-`devm_clk_get_enabled`. The working tree’s driver file remained
-unchanged. |
-| 7 | Read driver Kconfig, Makefile, maintainer entries, and the last 20
-path-limited subsystem commits. |
-| 8 | Checked the device-tree IRQs, handler’s nonzero-status branch,
-completion storage, and `free_irq()` synchronization. **Unverified:**
-hardware reproduction, field frequency, affected-user count, and direct
-unprivileged reachability. |
-| 9 | Checked the local stable rules and asserted the patched
-acquisition order, both IRQ-failure branches, shared cleanup, and
-preservation of the local IRQ handler. All structural checks passed. |
+**Step 4.4.** This is one patch of the series. The parts of the series
+it depends on (patch 7) are already in this tree.
+
+**Step 4.5.** A lore search found only v2, v3 and the 7.4 pull. Nothing
+on the stable list.
+
+## Phase 5: Code semantics
+
+**Steps 5.1–5.3.**
+- Call chain: `ublk_batch_compl_commit_cmd()` ← `ublk_batch_compl_cmd()`
+  ← CQE reaping in each kublk I/O thread, during batch-mode setup and
+  I/O.
+- The thread posts `ready` before PREP (`kublk.c:1081`). The main thread
+  then calls START_DEV.
+- With the fix, START_DEV gets -EBUSY, the code goes to `fail_start`,
+  and the parent receives the error.
+
+**Step 5.4.** You reach it by running `kublk add -b` while a
+STOP_DEV/`kublk del` is issued at the same moment. The test suite itself
+is the only user.
+
+**Step 5.5.** It matches the existing FETCH failure handling in the same
+file.
+
+## Phase 6: This tree (v7.3.6)
+
+**Step 6.1.**
+- `git describe` gives v7.3.6.
+- The buggy assert is present.
+- The kernel behaviour that triggers it is present via 301e34ccf9a63.
+- So this tree has the mismatch.
+
+**Step 6.2.** It applies cleanly (`git apply --check` passes).
+
+**Step 6.3.** No other fix for this is in the tree.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Selftests for ublk (block). This is peripheral; it only
+matters to people running the ublk selftests or kublk.
+
+**Step 7.2.** Very active: 13 ublk commits in 7.3.y since v7.3.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Affects people running the ublk selftests or kublk in
+batch mode on 7.3.y.
+
+**Step 8.2.** Trigger: STOP_DEV racing a batch-mode `kublk add`. It is
+timing-dependent, but Josef hit it in one or two iterations. No test in
+7.3.y does this race explicitly (patch 11, which adds that test mode,
+isn't here). It needs privileges for ublk control.
+
+**Step 8.3.**
+- Failure: the test daemon aborts and the controlling `kublk add` hangs
+  forever, which also leaves the test harness stuck.
+- Severity: MEDIUM. It is a test-infrastructure hang, not a kernel
+  crash.
+
+**Step 8.4.** The benefit is small but real: it keeps the selftest tool
+in this tree matching the kernel behaviour this tree ships. The risk is
+essentially zero, because no kernel code changes and the patch is 10
+lines in a selftest. The ratio is favourable.
+
+## Phase 9: Decision
+
+**Step 9.1.**
+- For:
+  - It fixes a hang in kublk that only exists because a Cc: stable
+    kernel fix (c8b349f9daf6d) was backported to this tree.
+  - The reporter required it alongside that kernel fix.
+  - It is tiny, copies an existing pattern, applies cleanly and needs
+    nothing else.
+  - It touches no kernel code.
+- Against:
+  - Test-only.
+  - Needs a deliberate STOP_DEV-vs-add race; no in-tree 7.3.y test does
+    that race.
+- Unresolved: I did not run the selftests on 7.3.6.
+
+**Step 9.2.**
+1. Obviously correct: PASS. It is the same pattern as the FETCH failure
+   path.
+2. Real bug: PASS. Josef reproduced the hang.
+3. Important: PASS as a selftest fix. It is a permanent hang of the test
+   tool after a stable kernel change; it is not a kernel crash.
+4. Small: PASS (+10/−3, one file).
+5. No new features: PASS.
+6. Applies to this tree: PASS.
+
+**Step 9.3.** It is in the selftest-fix category: it keeps the in-tree
+selftests in step with kernel behaviour backported to this tree.
+
+**Step 9.4.** YES.
+
+## Verification
+- [Phase 1] Read the full commit (9703575564aa7 in origin/master,
+  v7.4-rc5) and its tags.
+- [Phase 2] Diff touches only `ublk_batch_compl_commit_cmd()`. Confirmed
+  `ublk_assert` calls `assert()` (`utils.h:125`), and FETCH failures
+  already set `UBLKS_T_STOPPING`.
+- [Phase 3] Blame on the assert gives d468930a019df (for-7.0 merge).
+  `git log v7.3..HEAD` shows 301e34ccf9a63 = upstream c8b349f9daf6d is
+  in 7.3.y. Commits 7bf71ecab1c22, cdf6e5de86a91 and bcab0b98566b8 are
+  not in it.
+- [Phase 3] Kernel side in this tree: `__ublk_fetch()` returns ABORT on
+  STOPPING (`ublk_drv.c:3356`), batch PREP calls it (`ublk_drv.c:3813`),
+  START_DEV returns -EBUSY on STOPPING (`ublk_drv.c:4657`).
+- [Phase 4] `b4 dig -a`: v1/v2/v3 found. Saved and read the v3 thread:
+  cover letter, patch 10, and Jens's "Applied" mail listing all 12 SHAs.
+- [Phase 4] `lei q` fetched Josef's Closes: message, describing the
+  assert, the abort and `kublk add` stuck in `eventfd_read()`. His
+  Tested-by was conditional on the kublk fix.
+- [Phase 4] `lei q` on the subject found only v2, v3 and the 7.4 pull.
+  No stable-list discussion.
+- [Phase 5] Read `__ublk_io_handler_fn()`, `ublk_thread_is_done()` and
+  the START_DEV failure path in `kublk.c` to confirm the clean-stop
+  flow.
+- [Phase 6] `git apply --check` of the upstream diff on v7.3.6 succeeds.
+- [Phase 6] grep of the 7.3.y test scripts: no test races STOP_DEV
+  against `add -b`.
+- UNVERIFIED: did not build or run the ublk selftests on this tree.
 
 **YES**
 
- drivers/crypto/amlogic/amlogic-gxl-core.c | 31 +++++++++--------------
- 1 file changed, 12 insertions(+), 19 deletions(-)
+ tools/testing/selftests/ublk/batch.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/crypto/amlogic/amlogic-gxl-core.c b/drivers/crypto/amlogic/amlogic-gxl-core.c
-index 09d3ccd92b80d..d5d84524c1104 100644
---- a/drivers/crypto/amlogic/amlogic-gxl-core.c
-+++ b/drivers/crypto/amlogic/amlogic-gxl-core.c
-@@ -244,34 +244,30 @@ static int meson_crypto_probe(struct platform_device *pdev)
- 	if (IS_ERR(mc->base))
- 		return PTR_ERR(mc->base);
+diff --git a/tools/testing/selftests/ublk/batch.c b/tools/testing/selftests/ublk/batch.c
+index 00957d55c4494..625a9c32a80b1 100644
+--- a/tools/testing/selftests/ublk/batch.c
++++ b/tools/testing/selftests/ublk/batch.c
+@@ -410,9 +410,16 @@ static void ublk_batch_compl_commit_cmd(struct ublk_thread *t,
+ {
+ 	unsigned short buf_idx = user_data_to_tag(cqe->user_data);
  
--	mc->busclk = devm_clk_get(&pdev->dev, "blkmv");
-+	mc->busclk = devm_clk_get_enabled(&pdev->dev, "blkmv");
- 	if (IS_ERR(mc->busclk)) {
- 		err = PTR_ERR(mc->busclk);
--		dev_err(&pdev->dev, "Cannot get core clock err=%d\n", err);
-+		dev_err(&pdev->dev, "Cannot get/enable core clock err=%d\n", err);
- 		return err;
- 	}
- 
-+	err = meson_allocate_chanlist(mc);
-+	if (err)
-+		return err;
-+
- 	for (i = 0; i < MAXFLOW; i++) {
- 		mc->irqs[i] = platform_get_irq(pdev, i);
--		if (mc->irqs[i] < 0)
--			return mc->irqs[i];
-+		if (mc->irqs[i] < 0) {
-+			err = mc->irqs[i];
-+			goto error_chanlist;
+-	if (op == _IOC_NR(UBLK_U_IO_PREP_IO_CMDS))
+-		ublk_assert(cqe->res == 0);
+-	else if (op == _IOC_NR(UBLK_U_IO_COMMIT_IO_CMDS)) {
++	if (op == _IOC_NR(UBLK_U_IO_PREP_IO_CMDS)) {
++		/* e.g. UBLK_IO_RES_ABORT after STOP_DEV: stop like a FETCH */
++		if (cqe->res < 0) {
++			ublk_dbg(UBLK_DBG_IO_CMD, "%s: prep failed %d\n",
++				 __func__, cqe->res);
++			t->state |= UBLKS_T_STOPPING;
++		} else {
++			ublk_assert(cqe->res == 0);
 +		}
++	} else if (op == _IOC_NR(UBLK_U_IO_COMMIT_IO_CMDS)) {
+ 		int nr_elem = user_data_to_tgt_data(cqe->user_data);
  
- 		err = devm_request_irq(&pdev->dev, mc->irqs[i], meson_irq_handler, 0,
- 				       "gxl-crypto", mc);
- 		if (err < 0)
--			return err;
--	}
--
--	err = clk_prepare_enable(mc->busclk);
--	if (err != 0) {
--		dev_err(&pdev->dev, "Cannot prepare_enable busclk\n");
--		return err;
-+			goto error_chanlist;
- 	}
- 
--	err = meson_allocate_chanlist(mc);
--	if (err)
--		goto error_flow;
--
- 	err = meson_register_algs(mc);
- 	if (err)
- 		goto error_alg;
-@@ -290,9 +286,8 @@ static int meson_crypto_probe(struct platform_device *pdev)
- 	return 0;
- error_alg:
- 	meson_unregister_algs(mc);
-+error_chanlist:
- 	meson_free_chanlist(mc, MAXFLOW - 1);
--error_flow:
--	clk_disable_unprepare(mc->busclk);
- 	return err;
- }
- 
-@@ -307,8 +302,6 @@ static void meson_crypto_remove(struct platform_device *pdev)
- 	meson_unregister_algs(mc);
- 
- 	meson_free_chanlist(mc, MAXFLOW - 1);
--
--	clk_disable_unprepare(mc->busclk);
- }
- 
- static const struct of_device_id meson_crypto_of_match_table[] = {
+ 		ublk_assert(cqe->res == t->commit_buf_elem_size * nr_elem);
 -- 
 2.53.0
 
