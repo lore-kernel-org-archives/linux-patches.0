@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870112;
-	b=qk3aF1J0rEZTT2+s7brrxJQfw0dFQjw9Pb/HZ94todlqjfXjlFwXNM+E+05S0XrHULV1
-	 HDFZWDY6Lni0rYVSNl+U0rn+YU2MWccFWW6OesQjOI/XEJc9uQECAoDbi/l50pZX3XHfo
-	 hwbNqpiRVZtmwrGe65K2GMEJPB96lftfNT4qjifjbwKoKnfwzPdw0FlUHt3GL4VsWRCmr
-	 S7ErC3idgzwnJR6NKiQfKWcdUy4ggaTSG8jI+QRcvF7wDZcYVg/jUWRpDoHa/H3h1iSy7
-	 pQaiTCuQRM0lO27VBicOo41JGTrcc00DV52c5M+U69HBaJrZJap3Nbmg1QGGeMJSZUQ==
+	t=1797870115;
+	b=TqfPpFXYogtDqcvDtSwSkfGnxLLbzblGkcNDwG/A45ohH7julbPMUCs5wr6BbtlbkeCr
+	 7Cu3vuJCOA3ZMKBoRvrEYYidUlnI/bRHY0+nk/mW3Y6/l1RguyA0mNFe/pRpSCii8tT+n
+	 YCiexdE2EzWZou9ZdXcSPJrcHrMrtoQlm0/TqrLNOr9WbZ96CsKgIOXI1uZNqje17GbDH
+	 yt42O2Yn1YsLmhK3RlU0bjPp21BOBFvJstsbJo5bJYZTEmN+KaK8//YvEpkdhlySo3xrM
+	 AXUXd2XuwivwNaVYT47hWGzhrB7vxEcJGYU8zUNohMHSpUdpu8sk1P288bCDtGHrKjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870112;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870115;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Gu56GMWyq2w8Y5wQ2CTDlVQSs9rHrCbWpiH5BrCEyT8=;
-	b=3mGvS2j4SmZ2gHqYyXsc1Y6opd3dY1HukOfLWnI0NIeb3aVmO6mQ6c9VtLf3QOvHOlwl
-	 hSXtnSWwsdCYPCaqg0DFy/05FBBtRcemZ6G+uucDmKLjEs7Tm8yDJZkEp7K/w59jzfU3g
-	 D9zKiBDSxltsiJB+El8o5KBqQDUodQ5y+ZVym5PJJCghHwklWmO1uBP7bDHCfB6n97Rc6
-	 XajiTcXeWhBX7UhYaYLfC5SjoVqL8v3qGKG5CVGV/PfCMvVWHU/6fbYAx142wvZFgGBWj
-	 QxmOBXwBJ120gQ6OsFC/jN+AyKUVy8yQa+kd9CUyfFrj/YJ7sW+g3T1Vl32NV+14w1w==
+	bh=c2KqbpJoG7awR8JSAz/tCIjPoiRJp/99BxHCoFVPKmg=;
+	b=IB4tCqaJXvOSKPdKG7fn0BPTaRtF6jIKgH+dVKaVATzoW7yUKo76EVJnEgApY58JZ9Ue
+	 Fa4wSVjDo6Ma3flGEeIHyjpK0axpmbT3ysat4OWNak5WWZVT7edOHt/zw/UOLqgub3Inn
+	 bo0dXLCZmkL1FnFnB6s6n3981cWQI1EgVbWFH9d/2XW4FcGAx6FR8dGeXBWWQG0UUs3ZO
+	 VrOSA4jQVo9uauhLDRoIFyGZGAqdQnCrc1E0NbgwyAjLD0HUwEMsZTTHX4DKLUkRgQlwq
+	 bR/XYS1dTK16yWO5QbZnMISjrKTeInCBM2xzsGocfg/yyloxE3gVptwlCx6iazkthtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iMjw9EB5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fVIhagz3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A663E606A684;
-	Mon, 21 Dec 2026 16:21:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31435606A334;
+	Mon, 21 Dec 2026 16:21:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iMjw9EB5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 140A01F000D9;
-	Mon, 21 Dec 2026 16:21:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fVIhagz3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9093D1F000D9;
+	Mon, 21 Dec 2026 16:21:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870112;
-	bh=Gu56GMWyq2w8Y5wQ2CTDlVQSs9rHrCbWpiH5BrCEyT8=;
+	s=korg; t=1797870115;
+	bh=c2KqbpJoG7awR8JSAz/tCIjPoiRJp/99BxHCoFVPKmg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iMjw9EB5cjwQ4YI7lJL9wgQ5nN8kowaXJh+eU/l7vM2t5Y8hra1jqYpdHbyB8cE6+
-	 c82JE7+hoNPuzegHqYLK7W3hyg+TqxqR5mQ9E2zp7+x9fLzrbD2VZKpReREqfAhG/s
-	 DOHYfk5bJW6zfUwjbjR2v/6pYgP0LdEw9ZPK8hjk=
+	b=fVIhagz3Zk69RruOb9OyXKv4GFKh4Glb/dtfuidXe2t6pYEyHJH6FZXeV/YnmPzE3
+	 PbrkcaAUwx9SQlwWDBBz8WJMdktQyoHVUBMXb/sbNKLatyKDqe06VdfKPnIgeBx36V
+	 UKIYLiWLwABqv1do+n0f6YEnuYp/kZ05PsS+ZzDE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yige Jiang <yigejiang86@gmail.com>,
-	Harald Freudenberger <freude@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Tian Xun Ng <tianxun.ng@bytedance.com>,
+	Emil Tantilov <emil.s.tantilov@intel.com>,
+	Samuel Salin <Samuel.salin@intel.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 305/336] s390/zcrypt: Put the opened zcdn device in zcrypt_release()
-Date: Mon, 21 Dec 2026 16:54:06 +0100
-Message-ID: <20261221155110.465603465@linuxfoundation.org>
+Subject: [PATCH 6.18 306/336] idpf: ignore Tx timestamp replies once removal has started
+Date: Mon, 21 Dec 2026 16:54:07 +0100
+Message-ID: <20261221155110.489384419@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -69,62 +70,75 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yige Jiang <yigejiang86@gmail.com>
+From: Tian Xun Ng <tianxun.ng@bytedance.com>
 
-[ Upstream commit 1624c4127d3a9e846cd1fbf5afcfc48b90453461 ]
+[ Upstream commit e2f982de55b0eeeb8df05412f39158c169ea99e2 ]
 
-zcrypt_open() keeps the device reference returned by
-find_zcdndev_by_devt() and stores a pointer to that device's permissions
-in filp->private_data. zcrypt_release() instead looks the device up
-again by its devt and drops two references on the result.
+On remove, idpf_vc_core_deinit() keeps the virtchnl transaction manager
+up until the vports have been torn down, so mbx_task keeps processing
+replies while idpf_ptp_release() frees the Tx timestamp trackers. An
+async VIRTCHNL2_OP_PTP_GET_VPORT_TX_TSTAMP reply handled in that window
+reaches idpf_ptp_get_tx_tstamp_async_handler(), which reads
+vport->tx_tstamp_caps and takes its lock after
+idpf_ptp_release_vport_tstamp() may already have freed it.
 
-If the original zcdn device is destroyed while the file is open, the
-lookup can find no device or a new device using the same minor. The
-original reference then leaks. In the latter case the replacement
-device also loses a reference it never handed out, which can cause
-use-after-free when it is subsequently destroyed.
+Once IDPF_REMOVE_IN_PROG is set, wait for a mailbox task that may be
+running a callback before releasing anything, and make the Tx timestamp
+callback return when the bit is set. Matched replies to synchronous
+transactions are not affected, so the vport teardown still receives
+them; mbx_task is requeued straight away for that.
 
-Recover the originally opened device from filp->private_data and put
-only that device. The global ap_perms pointer identifies files for
-which zcrypt_open() took no zcdn reference.
+The last patch of this series sets IDPF_REMOVE_IN_PROG on shutdown too,
+which would otherwise expose shutdown to the same window.
 
-Fixes: 00fab2350e6b ("s390/zcrypt: multiple zcrypt device nodes support")
+Fixes: 1a49cf814fe1 ("idpf: add Tx timestamp flows")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
-Reviewed-by: Harald Freudenberger <freude@linux.ibm.com>
-Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
+Signed-off-by: Tian Xun Ng <tianxun.ng@bytedance.com>
+Reviewed-by: Emil Tantilov <emil.s.tantilov@intel.com>
+Tested-by: Samuel Salin <Samuel.salin@intel.com>
+Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
+[ sashal: Adapted the changes to IDPF's pre-libie control queue API with its int-returning timestamp callback. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/s390/crypto/zcrypt_api.c |   17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+ drivers/net/ethernet/intel/idpf/idpf_virtchnl.c     |   12 +++++++++++-
+ drivers/net/ethernet/intel/idpf/idpf_virtchnl_ptp.c |    4 ++++
+ 2 files changed, 15 insertions(+), 1 deletion(-)
 
---- a/drivers/s390/crypto/zcrypt_api.c
-+++ b/drivers/s390/crypto/zcrypt_api.c
-@@ -530,17 +530,14 @@ static int zcrypt_open(struct inode *ino
-  */
- static int zcrypt_release(struct inode *inode, struct file *filp)
- {
--	if (filp->f_inode->i_cdev == &zcrypt_cdev) {
--		struct zcdn_device *zcdndev;
-+	struct ap_perms *perms = filp->private_data;
+--- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
+@@ -3609,8 +3609,18 @@ void idpf_vc_core_deinit(struct idpf_ada
  
--		mutex_lock(&ap_attr_mutex);
--		zcdndev = find_zcdndev_by_devt(filp->f_inode->i_rdev);
--		mutex_unlock(&ap_attr_mutex);
--		if (zcdndev) {
--			/* 2 puts here: one for find, one for open */
--			put_device(&zcdndev->device);
--			put_device(&zcdndev->device);
--		}
-+	/* put the reference zcrypt_open() took on this zcdn device */
-+	if (perms != &ap_perms) {
-+		struct zcdn_device *zcdndev =
-+			container_of(perms, struct zcdn_device, perms);
+ 	/* Avoid transaction timeouts when called during reset */
+ 	remove_in_prog = test_bit(IDPF_REMOVE_IN_PROG, adapter->flags);
+-	if (!remove_in_prog)
++	if (!remove_in_prog) {
+ 		idpf_vc_xn_shutdown(adapter->vcxn_mngr);
++	} else {
++		/* The transaction manager stays up for the teardown below, so
++		 * async replies can still arrive. Wait for a mailbox task that
++		 * may be running an async callback; callbacks that run later
++		 * see IDPF_REMOVE_IN_PROG and leave the state released below
++		 * alone.
++		 */
++		cancel_delayed_work_sync(&adapter->mbx_task);
++		queue_delayed_work(adapter->mbx_wq, &adapter->mbx_task, 0);
++	}
+ 
+ 	idpf_ptp_release(adapter);
+ 	idpf_deinit_task(adapter);
+--- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl_ptp.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl_ptp.c
+@@ -556,6 +556,10 @@ idpf_ptp_get_tx_tstamp_async_handler(str
+ 	u32 vport_id;
+ 	int err = 0;
+ 
++	/* The Tx timestamp trackers are released on remove and shutdown */
++	if (test_bit(IDPF_REMOVE_IN_PROG, adapter->flags))
++		return 0;
 +
-+		put_device(&zcdndev->device);
- 	}
+ 	recv_tx_tstamp_msg = ctlq_msg->ctx.indirect.payload->va;
+ 	vport_id = le32_to_cpu(recv_tx_tstamp_msg->vport_id);
  
- 	atomic_dec(&zcrypt_open_count);
 
 
