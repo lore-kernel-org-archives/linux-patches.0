@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868586;
-	b=UJZVVBy0vkFgUfzzUO72CCG9S+UafTJkIAWHXdG2eZ+lreUFB5aFE9M1sUjKWVnLzPgc
-	 WNmoVqt3/ZAf5mbalByMCtrBHnDVlp5+GZKbjDEbXHK6RZyyWGLA/uzQ4f1ha4CLl1Cdg
-	 bVGuXwnDnh9PNHMiOW/K0Q51tN/HhhmaXLkpNu4sWzvHA8Z11sRtPlU6PjTjVKLfBkV9c
-	 C86uUOsvOGD/3VkTxgDe//h4nH0ktN8wh/gORNIiorLabI68FtqbaUZYWeTDqZYlCyqNE
-	 NvzN4hg352AxXCHrO425krLu5iPSKQff8sjcxtr6SljRO6x365BWqiXpRcYbPdy+C3Q==
+	t=1797868589;
+	b=nEA1pXzlCBTc5ZYaz2pIIkRqxb5MhiZoRLpC2/eDuGqMlpls7MXaKfc6vPp8icTD2vbE
+	 Kq52U/OOnhivSEP+6nSD/RQvDV/82Vh7I7rFX+fU5rCfO0gIAX+yt/VBs0uFEKNnpx1al
+	 jFWXeUpFAR4oGdoEpteW57RgxuauWjYh6H9CPJ2mR6MYhahwEjsbVdxUrKs35ZuzIGtGJ
+	 3IejxLMiCG+0wbrQF8vm1BpMQ8crjyJAp13CmhJnasLSwQ+tPPW1cexdU23cFM1hE51yg
+	 UrSvHmfg6m0H4LIGcUCF+mesY3zAP5Hqhi4YIwqdQ+T7bXU/XPt/aMZS34QemezU/FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868586;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868589;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=zazxMDT1nyclR7Sb1KokVOxUrPcjTkn/M8D5kSbGLZY=;
-	b=EueOL+Tpl3EAWSP5mn8HEvwMwzlkU/6giLB0U1xlNhzUOfY4nKPueajOruI7lGA38NMq
-	 5ACzdB5Fj1P8EGKpxz+DQEgRIrXK7JB8uF/K2XHrzTaowv1X2h+Nfczdf/bbrRqUtwo9p
-	 H/QDZhSXHfdNtkFtZGN7QCvITnKXc/yT2dFZx65dP/0G1gGezZPVlto+7nBXny4zFKrDi
-	 saRn0U3iBPZ6Gz4ZHwxbbb/aRzi01vdi7u3A9PEwhWNxqOS+LapBl5boEDb5axSm94aA/
-	 3nRZhBnO6Bzm++1xv+mmdJrnFYgdzG36OeHrDNOlVOQpf1RkeLekea2D6HilSwsrySQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=QnYt4c7lF1Oc0/uLfdmJ/80L4Bjo2/icHXHCtXAuck8=;
+	b=alUb1cMiUcp8DQbsZvQEMZT1Ukj4xB6x+F3Z45l9F6v4wy8T898e6sj87KUKbfejRm5T
+	 GoAab1esIYv+2LqPJaLlJKs65Eqm77NYypKYBu78rvmycxm8GA8KKh2c7Mne1jgSBSKkT
+	 uVfTIwmy8HKwEP3jEZ+qYoqAPhcvDXNivja9BjC2aKzx5bkFSrcrFK3jrgYsud9DQvISm
+	 qpY0Vm7H7TG4jsmbjq1vWWkZIFXNSA8D+k+CGpHqyzT3JGdymsNVkiyR4JKuliKhpgC0v
+	 4wywnXWfSUCtyZxmuBRPl94a0Q+eZCZnQthydivIzVIreXAoIeKc2JuMSTtSoR2Vj6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="XEdhO/oq";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=thPg3xq3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0403606A31A;
-	Mon, 21 Dec 2026 15:56:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 080D7606A31A;
+	Mon, 21 Dec 2026 15:56:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XEdhO/oq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0AF61F000D9;
-	Mon, 21 Dec 2026 15:56:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=thPg3xq3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A19A1F000D9;
+	Mon, 21 Dec 2026 15:56:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868586;
-	bh=zazxMDT1nyclR7Sb1KokVOxUrPcjTkn/M8D5kSbGLZY=;
+	s=korg; t=1797868588;
+	bh=QnYt4c7lF1Oc0/uLfdmJ/80L4Bjo2/icHXHCtXAuck8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XEdhO/oq0U6f9EDrLGB14QHjOfNE8U/6j9ftB5Cv8DnM19WrISggPnS5fSIsi++sg
-	 pF/Wj2YrK49GYKl5Fh0/36ifMHeUVN/q2L/mG3VQdYYeeJWIt5w7pl0P43BI++FFZN
-	 bzmaAHKEJbepbfzHGbFYVLE8dFrMiCj7KxY/cmY8=
+	b=thPg3xq3RySGuCkucM6heG55kCN5Etq3qiPzMu/pow2BWbkZ3Srvalo0tDlP/ti7x
+	 Wkkc45Mq/wx+MsIBNwd2uAyFbEEKlm6zniPULA0DRIgOovUcV4IJvgAwqiNAUxc3Uy
+	 5vgRwnhDxSME2W5YXbsyjgD2yzc0jTX3ccgQaMQM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 7.3 029/359] Revert "gpiolib: remove redundant callback check"
-Date: Mon, 21 Dec 2026 16:48:49 +0100
-Message-ID: <20261221155106.689749115@linuxfoundation.org>
+	=?UTF-8?q?=C3=96zg=C3=BCn=20K=C3=BCltekin?= <ozgunkultekin@gmail.com>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 7.3 056/359] ipmr: Fix use-after-free when resolving queued packets
+Date: Mon, 21 Dec 2026 16:49:16 +0100
+Message-ID: <20261221155107.313184027@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -62,50 +63,90 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+From: Ido Schimmel <idosch@nvidia.com>
 
-commit e57842b1326c864a0d91c6bc8531496e8b70d948 upstream.
+commit 091fd658d7b2db6de0536e994f9ad76f1dc40731 upstream.
 
-This reverts commit 471e998c0e31206ff0eac7202b2659698cf9b46e.
+UDP early demux attaches the socket's cached dst to the skb without
+taking a reference. Such a dst is only valid in the current RCU
+read-side critical section.
 
-It's become apparent that we cannot reliably provide the
-.get_direction() callback for all GPIO providers and external users of
-gpiod_get_direction() trigger kernel splats due to the WARN_ON() in
-gpiochip_get_directon().
+When a multicast packet does not match an MFC entry, ip_mr_input()
+queues it (or a clone of it) on the unresolved queue of the (S, G) until
+user space installs a matching entry or the unresolved entry expires. If
+the socket is closed in the meantime, the dst is freed and when the
+entry is later resolved the queued packets are forwarded with a dangling
+dst, resulting in a use-after-free [1].
 
-Restore the non-warning check in gpiod_get_direction(). Return -EOPNOTSUPP
-instead of the -ENOTSUPP used before, as the latter is a kernel-internal
-error code and can reach user-space via gpio-virtuser or gpio-shared-proxy.
+Unlike in ip6mr, the dst cannot simply be dropped before queueing the
+packet as ip_mr_forward() uses it to identify looped back packets.
 
+Fix by taking a reference on the dst before queueing the packet and drop
+the packet if this fails. Do it before taking the unresolved queue lock
+since it is a global lock and we want to avoid doing unnecessary work
+while holding it. This also avoids creating an unresolved entry and
+notifying user space about a packet that is going to be dropped.
+
+[1]
+BUG: KASAN: slab-use-after-free in skb_dst_force.isra.0 (include/linux/rcuref.h:87 include/net/dst.h:311 include/net/dst.h:327)
+Write of size 4 at addr ffff88800b852080 by task d5-ipmr-noref/328
+
+Call Trace:
+<TASK>
+[...]
+skb_dst_force.isra.0 (include/linux/rcuref.h:87 include/net/dst.h:311 include/net/dst.h:327)
+__sock_queue_rcv_skb (net/core/sock.c:512)
+sock_queue_rcv_skb_reason (net/core/sock.c:535 net/core/sock.c:526)
+ipmr_cache_report (include/net/sock.h:2553 net/ipv4/ipmr.c:1154)
+ipmr_prepare_xmit (net/ipv4/ipmr.c:1949)
+ipmr_queue_fwd_xmit.isra.0 (net/ipv4/ipmr.c:2016)
+ip_mr_forward (net/ipv4/ipmr.c:2182)
+ipmr_cache_resolve (net/ipv4/ipmr.c:1063)
+ipmr_mfc_add (net/ipv4/ipmr.c:1341)
+ip_mroute_setsockopt (net/ipv4/ipmr.c:1550)
+[...]
+
+Freed by task 0:
+[...]
+kmem_cache_free (include/linux/kasan.h:239 mm/slub.c:2780 mm/slub.c:6637 mm/slub.c:6764)
+dst_destroy (net/core/dst.c:122)
+rcu_do_batch (kernel/rcu/tree.c:2650)
+rcu_core (kernel/rcu/tree.c:2919)
+handle_softirqs (kernel/softirq.c:669)
+[...]
+
+Fixes: d24406c85d12 ("udp: call dst_hold_safe() in udp_sk_rx_set_dst()")
 Cc: stable@vger.kernel.org
-Fixes: 471e998c0e31 ("gpiolib: remove redundant callback check")
-Reported-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-Closes: https://lore.kernel.org/all/20261205165253.4264-1-25031212351@stu.xidian.edu.cn/
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Link: https://patch.msgid.link/20261211-gpio-get-dir-no-warn-v2-2-6da3cbf3896f@oss.qualcomm.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Reported-by: Özgün Kültekin <ozgunkultekin@gmail.com>
+Signed-off-by: Ido Schimmel <idosch@nvidia.com>
+Reviewed-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Link: https://patch.msgid.link/20261208070600.821420-1-idosch@nvidia.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpio/gpiolib.c |    3 +++
- 1 file changed, 3 insertions(+)
+ net/ipv4/ipmr.c |    5 +++++
+ 1 file changed, 5 insertions(+)
 
---- a/drivers/gpio/gpiolib.c
-+++ b/drivers/gpio/gpiolib.c
-@@ -479,6 +479,9 @@ int gpiod_get_direction(struct gpio_desc
- 	    test_bit(GPIOD_FLAG_IS_OUT, &flags))
- 		return 0;
+--- a/net/ipv4/ipmr.c
++++ b/net/ipv4/ipmr.c
+@@ -1167,6 +1167,11 @@ static int ipmr_cache_unresolved(struct
+ 	bool found = false;
+ 	int err;
  
-+	if (!guard.gc->get_direction)
-+		return -EOPNOTSUPP;
++	if (!skb_dst_force(skb)) {
++		kfree_skb(skb);
++		return -EINVAL;
++	}
 +
- 	ret = gpiochip_get_direction(guard.gc, offset);
- 	if (ret < 0)
- 		return ret;
+ 	spin_lock_bh(&mfc_unres_lock);
+ 
+ 	if (!check_net(net)) {
 
 
