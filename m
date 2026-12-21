@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873603;
-	b=xt6Rm8JDbOn/n6vJxiENRL7/StpMy4XMra9VhSVdojYfOFkSX18nJrCLDgd/+aAEfH5H
-	 p36cOv6sjFq4u/ZUuzbrVFJAKq0WCxY8+tnc9BBFN79tYVPbkZKgC0/mXBctSyo+Q6rCo
-	 k41F6xV2jnNY8I0Q7X94Fq5wNOLBcrRdtdawxBMJyYaX1bfvSrOb89sUY7iy2H2tJbSzx
-	 4lJGl/vZ/AhlhQbQkUCZFbuB1bs+Z0O5CRKa+udTqEK8tOQdyNjwSKbnok5MqlR4HrsS1
-	 VnvRny9nnJH3yKKApibEA7rG/fluxEoaXhMtYnl8AJzaOV0m+sDmJEgSmlzFUi/+08Q==
+	t=1797873605;
+	b=32Mk2i1oPYIJ1zwejiiHXO2SJL9UjZ2ET4H1CX4ewIaGFhxXHbuPxv0dH24Ym8cd4l9O
+	 OJQJb8tQG2phnxg0nGsfWIT+UDKHki8WQcELqy48AkMIt77HEnzgNOyBCDzz/vFIyDnZn
+	 5UUHwrW6PqlOCROzH7nSjU02Hs/64kHu17ZbXGf8C3Yag76jQKGr8tvFjVgzlwYXQFlfD
+	 7qs56po9odaIRr2PB+8PFuShzOPJ6Gfn52weSsGCGvrk1oWE0u00vI9D7x+bFqji/eotJ
+	 7Brakg0PIJMfjOlATItqhca6FQzgY09ezDKF9fqhif+3Xg6KEvBQleqn1uau+kMA5tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873603;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873605;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=gv/oJYQXDFATA241BUiXVrZoswUED1xEb8bsjgAuc/g=;
-	b=m++pWWJe5nigrSF2iC1dts2JwPffJtw0mKXgwQGc1CS2wSKPaMA3dm00F72EpFgEiJ4Y
-	 HNPM8f0AwoqgquafM9evnuWkJccvKSsC0XE7AsfOYShMCPJDuWgp4ABrRaaCXMN3coBWH
-	 ztobOiYt1MNUHRtck0quOn7Ve5Vx7L7+15rDhQ8f4sblFm88x0JF5ja9z9BdEOsbELyFA
-	 qaJC4E089ojRrMQhdGAMIcUtNqWTsRWHBoEBJNOMFSm+wK5DYaOuzfyF8+0RYiU/Q+X0w
-	 8MkZxweP7nU7oOojoZXXfdeTnTvoJno4XCEp9mLv01V3KROmC+wYDvyUPhV/m7D17IA==
+	bh=AgC884eTCqkSNeLAyADgW4xNUbQNV77iDbwmncqi7L8=;
+	b=OreYN/Fr0ff9tDeefJ+PTcyEXHnzSKLJMm7qNeRitL3sPqPKGv2zO65NkTpK+opa1hDV
+	 ydkME0oF1f3ZM+XViLkG1lVJQLbnoZQxu9AQag77MGHOggTt3rIuX0HUfzS5x6C9cEKgb
+	 vmCJW3tEyfK5rbUpO8kn10Yzp7l8f4rtpzvemKxq8qYFvZPRxamjny9Q2JfZiZ4ehmetN
+	 bJGL/t18CSAlzp4U+dsgLCHpX2d3Dkne+0uWw18vAhpk4zSnIedvjslwZvLwVPOLtmCMX
+	 xdTP/feU++luLRuQ0CZcHoFbYOj55ckMK+PJulG0KH9zmSrvjqN5HwwQeA1E8VK1fag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EbUAVYiT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N03wdi6J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F64C6079600;
-	Mon, 21 Dec 2026 17:20:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E449606A33D;
+	Mon, 21 Dec 2026 17:20:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EbUAVYiT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5F501F000E8;
-	Mon, 21 Dec 2026 17:20:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N03wdi6J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46EA51F000DE;
+	Mon, 21 Dec 2026 17:20:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873602;
-	bh=gv/oJYQXDFATA241BUiXVrZoswUED1xEb8bsjgAuc/g=;
+	s=k20260515; t=1797873604;
+	bh=AgC884eTCqkSNeLAyADgW4xNUbQNV77iDbwmncqi7L8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EbUAVYiTRBU/pjpH/IIDa84a/DdbC41nVgu8lRFq4O9ewG5LeCuENSXBlehFhofas
-	 1APDB3iTg71fDuHOzl05Mmq2kGqwx7NnrFCGyIxk1WHmtxY4jsBSXTmzxzT/JOFfFo
-	 P+Q6THVCNX3d19I68yC1cmEsgHWk3VDw5+UifPiQvs4FoIAh+ffXSOe3u4DAz2+yxn
-	 0SU8bWPfUM9TlQ1e5ArM4Z8E36BNhHYbBEeMq1oMmd6iySmd9JXzJscyjZmx6LboRW
-	 ttePFLpZGfnEVTYy4xmSPa0ukQ0vJifXfGMEeXg5/8WWblEF8HHmD1fcieYMw/thaR
-	 qNeBZATIWob2Q==
+	b=N03wdi6J14i0FWMcUQ22APzgsB/qScPyF6ECIOYRR1RWwEYteaD1uPsHT7LrLsNbS
+	 wh+b+DRf6NTIo/iwCH3VVIwpax8EOod63+rDLFW0GJUhDLZUPgaLka1CY9eWxf4dus
+	 nX550rKpucM0HcjhTmEZg88Ricc7IJzyB4gDzVUPoCS3j4j2GCh4FD0FtBCcjc54mm
+	 pCgha9V4McyO0mjenUqJWjnKPweoqk3l2Gksy1P1PYxQn4YEF4HMu7YbzGPHXKTx0r
+	 eQr9BJVpXrAMgViqVVj7biY1vwP7vGrlem2Yy8gDOMPAlDeP32LU1M/WWuyuscUVHL
+	 ZxQ6NDN0Vustg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Michal Pecio <michal.pecio@gmail.com>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: Yongzhao Chen <yongzhao.derek@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	mathias.nyman@intel.com,
-	linux-usb@vger.kernel.org,
+	f.fainelli@gmail.com,
+	olteanv@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] usb: xhci: Guarantee URB giveback on Ring Underrun/Overrun
-Date: Mon, 21 Dec 2026 11:52:14 -0500
-Message-ID: <20261221171316.1184659-219-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] net: dsa: qca8k: do not clear MASTER_EN after a failed page select
+Date: Mon, 21 Dec 2026 11:52:15 -0500
+Message-ID: <20261221171316.1184659-220-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,311 +75,369 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Michal Pecio <michal.pecio@gmail.com>
+From: Yongzhao Chen <yongzhao.derek@gmail.com>
 
-[ Upstream commit 535faefca4029de000a4f76b7025e683e918f413 ]
+[ Upstream commit 2fc23f832e30a7918ca3e97e03845ea2f863af45 ]
 
-In this case we know that the xHC has released ownership of all missed
-TDs, we only don't know which were missed and which were queued later.
+qca8k_mdio_write() and qca8k_mdio_read() take the common exit path when
+selecting the page of QCA8K_MDIO_MASTER_CTRL fails. That path clears
+MASTER_CTRL[31:16] with a raw write to phy 0x10, reg 0x1f, which only
+addresses MASTER_CTRL while page 0 is selected. After a failed page
+select that did not reach the switch, the previous page remains selected.
+The write can then clear the upper half of an unrelated register at
+page * 0x200 + 0x3c.
 
-URBs are queued atomically, so we can safely give back all TDs of the
-currently executing URB. Unlike the previous policy, this does actually
-ensure that the class driver will learn about the error and won't see
-all of its URBs still in progress when all TDs are missed on xHCI 1.0.
+No MDIO master transaction has been started at that point, so there is
+nothing to clean up. Unlock and return the error directly.
 
-Signed-off-by: Michal Pecio <michal.pecio@gmail.com>
-Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
-Link: https://patch.msgid.link/20261009151624.618967-7-mathias.nyman@linux.intel.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+qca8k_set_page() also keeps the old cached page when the page write
+fails. If the write did reach the switch, a later access to the cached
+page skips the page select and reaches the wrong register. Invalidate
+the cache on failure so that the next access selects the page again.
+
+The Sashiko review of v1 identified the stray cleanup write. A userspace
+model of the driver's functions reproduces both problems by injecting
+page-select failures with and without a hardware page change; these cases
+pass after this change.
+
+The cleanup write comes from commit 759bafb8a322 ("net: dsa: qca8k: add
+support for internal phy and internal mdio"), and the stale page cache
+from commit ba5707ec58cf ("net: dsa: qca8k: handle qca8k_set_page
+errors").
+
+Signed-off-by: Yongzhao Chen <yongzhao.derek@gmail.com>
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Link: https://patch.msgid.link/20261003172405.342-3-yongzhao.derek@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Backport analysis: "usb: xhci: Guarantee URB giveback on Ring
-Underrun/Overrun" for the 7.3.6 tree
-
-**Short answer:** backport it. The fix is small, applies cleanly here,
-and closes a hole where an isochronous stream (audio, webcam) on an xHCI
-1.0 host can stall for good. One counterpoint: the xHCI maintainer
-called the series "non-urgent" and sent it to usb-next without a stable
-tag. I did not build it.
-
-## Phase 1: Commit message
-
-**1.1 Subject.** Record: subsystem `usb: xhci:`; verb "Guarantee", which
-signals a fix. The claimed intent is to always give back the URB on Ring
-Underrun/Overrun ("xrun").
-
-**1.2 Tags.** Record:
-- `Signed-off-by`: Michal Pecio (author), Mathias Nyman (xHCI
-  maintainer), Greg Kroah-Hartman.
-- `Link`: 20261009151624.618967-7-mathias.nyman@linux.intel.com.
-- There are no Reported-by, Tested-by, Fixes or Cc: stable tags.
-
-**1.3 Body.** Record: when skipping is deferred, the host is xHCI 1.0,
-whose Missed Service Error events can have a zero TRB pointer. The xHC
-has released every missed TD, but the driver can't tell which TDs were
-missed and which were queued after the xrun. The old policy gave back
-one TD per xrun. Because URBs are queued atomically, all TDs of the
-first pending URB can safely be given back. Without that, the class
-driver "will see all of its URBs still in progress when all TDs are
-missed on xHCI 1.0". The symptom is an isoc stream that stops for good.
-
-**1.4 Hidden fix?** Record: yes. The cover letter of the original series
-says: "The first two patches fix bugs, because I found another obscure
-one." This is patch 2.
-
-## Phase 2: Diff
-
-**2.1 Scope.** Record: one file, `drivers/usb/host/xhci-ring.c`,
-+19/−13. Only `handle_tx_event()` changes, inside the isoc TD-skip
-branch. It is a single-function surgical fix.
-
-**2.2 Before and after.**
-- **Before:** in the skip branch, the code dequeued the first TD. If the
-  list was not empty and this was an xrun event, it returned. So exactly
-  one TD was skipped per xrun.
-- **After:** on an xrun, the first TD's URB is recorded in `missed_urb`.
-  TDs keep being dequeued while they belong to that URB, and the code
-  returns at the first TD of a different URB.
-- **Unchanged:** non-xrun skip paths still dequeue and continue, and
-  still clear `skip` when the list empties.
-
-**2.3 Bug mechanism.** Record: a logic/liveness bug.
-- `xhci_td_cleanup()` gives back the URB only when `num_tds_done ==
-  num_tds` (checked at `xhci-ring.c:908`).
-- An isoc URB with N packets therefore needs N xrun events before it
-  completes.
-- An xrun means the ring is empty. When all of the driver's URBs were
-  missed, it never resubmits, so no new doorbell rings and no further
-  xrun comes.
-- The URBs then stay "in flight" forever.
-
-**2.4 Quality.** Record: the safety argument holds.
-- `giveback_first_trb()` publishes a whole URB at once.
-- The first TD is still always dequeued (`missed_urb` starts as NULL),
-  so the new code does a superset of what the old code did.
-- xHCI uses `HCD_BH` (`xhci.c:5610`), so completions run deferred and
-  the same URB can't be resubmitted inside this loop.
-- Regression risk is low and limited to xHCI 1.0 isoc xrun-with-skip
-  events.
-
-## Phase 3: Git history
-
-**3.1 Blame.** Record: the one-TD policy comes from fe1ccba52a8d9 "usb:
-xhci: Skip only one TD on Ring Underrun/Overrun" (v6.15 merge window).
-It is present here. Its own message assumes "one more TD is queued
-before any subsequent doorbell ring", which is not true when every URB
-was missed.
-
-**3.2 Fixes tag.** Record: none. The behaviour being fixed is from
-fe1ccba52a8d9, which is in this tree.
-
-**3.3 File history.** Record:
-- In mainline it is one of a 5-patch series:
-  - patch 1: 3d9eeb336131b "Handle bogus TRB pointers in Missed Service
-    Error events"
-  - patch 2: this commit
-  - patches 3–5: 6814c2152d5dd, f7845f604ea11, 0c6d9901ea97b (refactors)
-- Patch 1 is already in this tree. Patches 3–5 build on this one, not
-  the other way round.
-- It is standalone.
-
-**3.4 Author.** Record: Michal Pecio is the main recent contributor to
-the xHCI isoc/TD-skip logic, and also wrote fe1ccba52a8d9. The patch
-went through the maintainer, Mathias Nyman.
-
-**3.5 Dependencies.** Record: it uses only `xhci_dequeue_td`,
-`ring_xrun_event` and `td->urb`, all of which exist here. `git apply
---check` succeeds (both hunks, offset −11).
-
-## Phase 4: Mailing list
-
-**4.1 Thread.** Record: `b4 dig -a` found the original "[PATCH 2/5]" in
-"xhci: Sort out the TD skipping business" (2026-08-04), then v2 "[PATCH
-v2 06/11] xhci features and fixes for usb-next" (2026-10-09). The patch
-is unchanged between the two.
-
-Review history:
-- Mathias took patch 1 to 7.3 as a fix and called patch 4 "much needed
-  refactoring".
-- The patch 5 discussion did not touch this patch.
-- Sashiko AI review: "found no issues".
-- There were no NAKs.
-
-**4.2 Reviewers.** Record: the maintainer applied it. Mathias's v2 cover
-letter says "xhci improvements and non-urgent fixes for usb-next". Two
-other patches in the same pull carry Cc: stable; this one does not.
-
-**4.3 Bug report.** Record: none for this patch. Michal found it
-himself. The reporter in the thread (Bart Nagel) tested patch 1, not
-this one.
-
-**4.4 Series.** Record: patch 1 is already here. Patches 3–5 are not
-needed.
-
-**4.5 Stable list.** Record: a lore search found no stable discussion.
-There are no follow-up fixes (`--grep=535faefca402` found nothing).
-
-## Phase 5: Semantics
-
-**5.1–5.3 Functions and calls.** Record: only `handle_tx_event()`,
-called from the transfer-event handler in IRQ context. The relevant
-callees are `xhci_dequeue_td` → `xhci_td_cleanup` →
-`xhci_giveback_urb_in_irq`.
-
-**5.4 Reachability.** Record: any isoc device (USB audio, UVC webcam) on
-an xHCI 1.0 controller whose queued TDs are all missed, for example
-under system latency. It is not something an unprivileged user can
-trigger on purpose.
-
-**5.5 Similar patterns.** Record: none relevant.
-
-## Phase 6: This tree
-
-**6.1 Code present?** Record: the tree is v7.3.6. The "Skipped one TD"
-code at lines 2866–2876 matches the pre-image exactly. The bug has been
-here since v6.15.
-
-**6.2 Backport difficulty.** Record: clean apply.
-
-**6.3 Related fixes present?** Record: 3d9eeb336131b (patch 1) and
-e95ace4abebd5 (the bounce buffer fix from the same pull) are present.
-Nothing else addresses this.
-
-## Phase 7: Subsystem
-
-**7.1 Criticality.** Record: USB host (xHCI), important; it drives the
-USB ports on nearly every x86 machine.
-
-**7.2 Activity.** Record: active, with ongoing TD-skip rework.
-
-## Phase 8: Impact and risk
-
-**8.1 Who is affected.** Record: users of xHCI 1.0 controllers with isoc
-devices.
-
-**8.2 Trigger.** Record: every queued isoc TD is missed, then an xrun
-event arrives with the skip flag still set. That is uncommon but
-realistic under load.
-
-**8.3 Severity.** Record: MEDIUM-HIGH. An audio or video stream stops
-for good, and only closing and reopening the device recovers it.
-
-**8.4 Benefit vs. risk.** Record: medium benefit, low risk. The change
-is small, the path is narrow, and it is a strict superset of the old
-giveback.
-
-## Phase 9: Synthesis
-
-**9.1 Evidence.**
-- **For:** a real liveness bug that the author identifies as a bug fix;
-  small and self-contained; clean apply; the policy it fixes is in this
-  tree; sound safety argument; no follow-up fixes in mainline.
-- **Against:** the maintainer called it "non-urgent" and sent it to
-  -next without a stable tag; no user report; the TD-skip logic has had
-  regressions before.
-
-**9.2 Stable rules.**
-1. Obviously correct and tested: PASS (sound reasoning, author-tested
-   series, in mainline since 7.4-rc1).
-2. Fixes a real bug: PASS.
-3. Important issue: PASS (a device-level hang of isoc streams).
-4. Small and contained: PASS (32 lines, one function).
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS.
-
-**9.3 Exception category.** Record: none.
-
-**9.4 Decision.** Record: YES. The fix closes a permanent isoc stall
-that the one-TD policy from v6.15 left open, at low risk.
+Backport `2fc23f832e30` to the checked-out **Linux v7.3.6** tree. Both
+defects are present. A failed MDIO page selection can direct a cleanup
+write to an unrelated switch register, and the cached page can misdirect
+a later access. The upstream diff needs a small adjustment for this
+tree. I verified that the adjusted patch applies, builds for arm64 with
+`W=1`, and passes six local mock-bus checks. [Verified v7.3.6
+backport](/tmp/qca8k-v736-review.7X5Xy8yV/qca8k-v7.3.6.patch)
 
 ## Verification
 
-- [Phase 1] Read commit 535faefca4029 in `origin/master` (v7.4-rc5).
-  Tags as listed above.
-- [Phase 2] Read `xhci_td_cleanup`. Giveback happens only when
-  `num_tds_done == num_tds`. Confirmed `HCD_BH` in `xhci.c:5610`.
-- [Phase 3] `git blame`: the one-TD code is from fe1ccba52a8d9 (v6.15),
-  and I read that commit. Confirmed patch 1 (3d9eeb336131b) is in HEAD.
-  `git apply --check` is clean.
-- [Phase 3] Sibling tags: only the bounce-buffer and sideband patches
-  have Cc: stable.
-- [Phase 4] `b4 dig -a` and `lei` fetched the v1 thread (15 messages)
-  and the v2 thread (26 messages). Read the cover letters, Mathias's
-  replies and the Sashiko verdict.
-- [Phase 4] A lore subject search found no stable discussion. Mainline
-  `--grep` for the SHA found no follow-up fixes.
-- [Phase 6] `git describe` reports v7.3.6. The local pre-image matches
-  the diff.
-- UNVERIFIED: no compile test was done. The patch applies to byte-
-  identical context and uses only existing identifiers.
-- UNVERIFIED: no real-world user report of the stall was found. The
-  impact is based on the author's analysis and the code mechanism above.
+### Phase 1 — Commit message
+
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `git show` identified `net: dsa: qca8k` as the subsystem
+and “do not clear” as the action. The intent is to skip MDIO master
+cleanup when page selection fails before the transaction begins. |
+| 1.2 Tags | The commit has four trailers. `Signed-off-by: Yongzhao Chen
+<yongzhao.derek@gmail.com>`, `Reviewed-by: Andrew Lunn
+<andrew@lunn.ch>`, `Link:
+https://patch.msgid.link/20261003172405.342-3-yongzhao.derek@gmail.com`,
+and `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The mailed
+submission additionally carried `Assisted-by: LLM`. [Original submission
+](https://patch.msgid.link/20261003172405.342-3-
+yongzhao.derek@gmail.com) |
+| 1.3 Body | The author describes two possible hardware outcomes after
+the page write returns an error. If the switch retained its previous
+page, the immediate cleanup can write to the wrong register. If the
+switch changed pages, the old cache can make a later access skip a
+necessary page selection. The body reports model tests and identifies
+two historical commits. It gives no affected release or field incident.
+|
+| 1.4 Hidden fix | The cache defect is a second correctness fix beyond
+the subject. Skipping the immediate cleanup alone leaves later accesses
+exposed to a stale cache hit. |
+
+### Phase 2 — Diff and control flow
+
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `git show --numstat` reports **6 insertions and 2
+deletions** in `drivers/net/dsa/qca/qca8k-8xxx.c`. The three modified
+functions are `qca8k_set_page()`, `qca8k_mdio_write()`, and
+`qca8k_mdio_read()`. |
+| 2.2 Hunks | The first hunk invalidates `*cached_page` on a failed
+selector write. In each MDIO function, one hunk redirects the page-
+selection error to `unlock`, and a second places that label after the
+cleanup write. Once page selection succeeds, the existing transaction
+and cleanup paths still run. |
+| 2.3 Mechanism | `QCA8K_MDIO_MASTER_CTRL` is `0x3c`.
+`qca8k_split_addr()` maps its upper half to PHY `0x10`, register `0x1f`,
+on page zero. The cleanup writes zero there without selecting a page. On
+another page it instead addresses the upper half of `page * 0x200 +
+0x3c`. This is switch-register corruption on an I/O error. [Address
+split and write helper](/home/sasha/linux-
+cve/drivers/net/dsa/qca/qca8k-8xxx.c:28) · [Register
+definition](/home/sasha/linux-cve/drivers/net/dsa/qca/qca8k.h:76) |
+| 2.4 Quality | The page field is ten bits, so no valid page equals
+`0xffff`. The driver already initializes the cache to that value at
+probe. Both changed branches run under the existing bus mutex, release
+it once, and preserve the selector error in the low-level helper. [Page
+cache](/home/sasha/linux-cve/drivers/net/dsa/qca/qca8k-8xxx.c:142) ·
+[Probe initialization](/home/sasha/linux-
+cve/drivers/net/dsa/qca/qca8k-8xxx.c:2096) |
+
+### Phase 3 — Git history and dependencies
+
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Range-limited `git blame` and the historical diffs confirm
+that `ba5707ec58cf` retained the previous cached page on error.
+`759bafb8a322` changed cleanup to a raw write on the selected page.
+Later, `a4165830ca23` narrowed that write to the upper half. Ancestry
+checks place both original defects in the v5.14 development cycle and in
+local `HEAD`. |
+| 3.2 Introducing commits | The candidate has no `Fixes:` trailer. I
+followed both SHAs named in its body. `git show` confirms the changes
+above, and `git merge-base --is-ancestor` succeeds for both against
+v7.3.6. |
+| 3.3 File history | The path-limited local history includes lock
+nesting, MDIO registration, and phylink changes. The upstream candidate
+immediately follows `d11306ac2689`, which propagates MDIO errors and
+changes the surrounding cleanup code. |
+| 3.4 Author | The path-limited author search found Yongzhao Chen’s
+three related qca8k commits upstream. Local `MAINTAINERS` lists
+Christian Marangi for qca8k and Andrew Lunn and Vladimir Oltean for DSA.
+Lunn reviewed this patch. [qca8k maintainership](/home/sasha/linux-
+cve/MAINTAINERS:22337) · [DSA maintainership](/home/sasha/linux-
+cve/MAINTAINERS:18963) |
+| 3.5 Prerequisites | `d11306ac2689` is absent from local `HEAD`. It
+explains the textual conflict. The standalone backport built and passed
+the checks below using v7.3.6’s existing helpers. Patch 3,
+`fe0811dd1a33`, changes management-Ethernet polling and is independent
+of this fix. |
+
+### Phase 4 — Mailing-list evidence
+
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig -c 2fc23f832e30` matched **v3
+2/3** by patch ID. `-a` found v2 and v3. Reading the v1 thread confirmed
+that Sashiko identified the stray cleanup while reviewing an earlier
+patch. This candidate first appeared separately in v2. Lunn questioned
+field impact during v2 review and requested `net-next` routing in the
+absence of reports. He gave the v3 candidate his `Reviewed-by`. I found
+no later revision or technical objection to v3 in the retrieved threads.
+[v1 discussion](https://lore.kernel.org/netdev/20260928220858.1982-1-
+yongzhao.derek@gmail.com/) · [v2 feedback](https://lore.kernel.org/netde
+v/12875133-1659-4507-a007-c3cfa425ec76@lunn.ch/) · [v3 review](https://l
+ore.kernel.org/netdev/6c5a59a0-a75e-4d0b-8231-9a126ed9fa9a@lunn.ch/) |
+| 4.2 Recipients | `b4 dig -w` confirmed that Marangi, Lunn, Oltean,
+Jakub Kicinski, other networking maintainers, `netdev`, and `linux-
+kernel` received the patch. Lunn’s reply verifies his review
+independently of the recipient list. |
+| 4.3 Report and tests | Chen explicitly said he knew of no real MDIO
+failure reports. His model exercised both possible page-selection
+outcomes. He also reported normal connectivity checks on a QCA8337
+board, but that board used the SoC MDIO bus and did not exercise the
+internal-master failure path. The number of affected users is unknown.
+[Author’s reply](https://lore.kernel.org/netdev/20260930212323.1031-1-
+yongzhao.derek@gmail.com/) · [Test coverage](https://lore.kernel.org/net
+dev/20261003172405.342-1-yongzhao.derek@gmail.com/) |
+| 4.4 Series | The retrieved cover letter and commits identify three
+changes in order: MDIO error propagation, this page-selection fix, and
+management-Ethernet busy-wait handling. The local build and mock checks
+isolate the middle fix. [Series cover letter](https://lore.kernel.org/ne
+tdev/20261003172405.342-1-yongzhao.derek@gmail.com/) |
+| 4.5 Stable discussion | I found no explicit stable nomination or
+stable-specific rejection in the retrieved review. Direct archive
+fetches failed, but `b4` retrieved the review threads. Separate stable-
+archive queries returned HTTP 404 and the web search returned no hits.
+**Unverified:** whether a separate stable-list discussion exists. |
+
+### Phase 5 — Callers, callees, and reachability
+
+| Step | Record: |
+|---|---|
+| 5.1 Functions | Diff headers and local source confirm three existing
+functions changed and no function added. |
+| 5.2 Callers | `qca8k_set_page()` has five local callers: the two MDIO
+master functions, `qca8k_read_mii()`, `qca8k_write_mii()`, and
+`qca8k_regmap_update_bits_mii()`. The internal MDIO bus callbacks invoke
+the master functions when management Ethernet is unavailable or fails.
+The legacy callbacks delegate to the internal ones. [Register-access
+callers](/home/sasha/linux-cve/drivers/net/dsa/qca/qca8k-8xxx.c:429) ·
+[PHY callbacks and registration](/home/sasha/linux-
+cve/drivers/net/dsa/qca/qca8k-8xxx.c:898) |
+| 5.3 Callees | The selector calls `bus->write()`. After selection, the
+master functions issue the command and poll for completion. The read
+path then reads the low half. Both use `qca8k_mii_write_hi()` for
+cleanup. On this checkout, the outer internal-read callback maps a
+negative low-level result to `0xffff`. The backport preserves that
+existing callback behavior. [Local MDIO
+implementation](/home/sasha/linux-
+cve/drivers/net/dsa/qca/qca8k-8xxx.c:816) |
+| 5.4 Reachability | On a DSA port with a PHY on this bus, a Clause 22
+MII register ioctl passes through the DSA and phylink handlers to
+`mdiobus_read()` or `mdiobus_write()`, then to the registered driver
+callback. The ioctl route requires `CAP_NET_ADMIN` in the relevant user
+namespace. I found no evidence that an unprivileged user can force the
+underlying bus error. [DSA ioctl](/home/sasha/linux-
+cve/net/dsa/user.c:579) · [Phylink dispatch](/home/sasha/linux-
+cve/drivers/net/phy/phylink.c:3541) · [Permission
+checks](/home/sasha/linux-cve/net/core/dev_ioctl.c:757) |
+| 5.5 Sibling paths | The three ordinary MII register helpers already
+jump directly to unlock on a selector error. All three benefit from
+invalidating the shared page cache. A source search found the raw high-
+half zero cleanup at the two master paths identified by the candidate. |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Tree and defects | `git describe --exact-match HEAD` returned
+`v7.3.6`, commit `1a0388846138`. The Makefile independently gives
+`7.3.6`. Direct inspection confirmed the stale-cache return and both
+jumps to raw cleanup. [Selector error](/home/sasha/linux-
+cve/drivers/net/dsa/qca/qca8k-8xxx.c:151) · [Write
+path](/home/sasha/linux-cve/drivers/net/dsa/qca/qca8k-8xxx.c:835) ·
+[Read path](/home/sasha/linux-cve/drivers/net/dsa/qca/qca8k-8xxx.c:872)
+|
+| 6.2 Backport adjustment | `git apply --check` rejected the upstream
+diff at the write path. The local version uses a `void` write helper and
+has one fewer branch to cleanup. I redirected both selector failures to
+unlock, invalidated the cache, and removed the write path’s now-unused
+`exit` label. The result is **+6/−3**. It passed `git apply --check
+--whitespace=error` and built as `qca8k.o` with `ARCH=arm64`,
+`CONFIG_NET_DSA_QCA8K=m`, and `W=1` in an isolated source and build
+directory. [Adjusted
+patch](/tmp/qca8k-v736-review.7X5Xy8yV/qca8k-v7.3.6.patch) |
+| 6.3 Equivalent fixes | The path-limited history search found the
+earlier cache relocation and master cleanup changes. Reading `HEAD`
+confirmed neither corrects these failure paths. The tracked checkout was
+clean after verification. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT, driver-specific.** Kconfig and the
+device match table identify the QCA8327, QCA8328, QCA8334, and QCA8337
+switch driver. The affected code controls switch register and PHY
+access. [Driver configuration](/home/sasha/linux-
+cve/drivers/net/dsa/qca/Kconfig:11) · [Device table](/home/sasha/linux-
+cve/drivers/net/dsa/qca/qca8k-8xxx.c:2214) |
+| 7.2 Activity | The latest 20 path-limited commits under
+`drivers/net/dsa/qca` include LED, fixed-link, phylink, locking, and
+bridge changes. The introducing-commit ancestry establishes that this
+particular defect predates those changes. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | QCA8K users whose switch registers are accessed over
+paged MDIO are exposed to the stale cache. The immediate stray cleanup
+specifically affects the internal PHY master’s MDIO path. |
+| 8.2 Trigger | The driver must need a page change and the selector
+write must return an error. The subsequent effect depends on whether the
+switch accepted that write. The code and reported model tests establish
+the mechanism. Its frequency on deployed hardware is unverified. |
+| 8.3 Severity | **HIGH for switch-register integrity.** An operation
+that already returned an error can also overwrite an unrelated register,
+or leave later accesses targeting the wrong page. The evidence
+establishes the register-level failure. A particular outage, kernel
+crash, or security impact remains unverified. |
+| 8.4 Benefit and risk | The benefit is preventing a second, unintended
+hardware operation during error handling. Regression risk is **low**. I
+compiled the adapted functions against a mock bus and ran six cases
+covering read and write, each with selector failure, busy timeout, and
+success. All passed. The checks verified unlock and error return, no
+transaction or cleanup after selector failure, reselection of the
+formerly cached page, and retained cleanup after a transaction starts. |
+
+### Phase 9 — Synthesis and stable criteria
+
+**9.1 Record:** The strongest evidence for inclusion is the pair of
+demonstrable register-addressing errors in local code, the narrow
+correction, and the standalone build and test results. The strongest
+evidence against inclusion is the absence of a known field incident, the
+reviewer’s explicit concern about real-world impact, and the lack of
+hardware fault-path coverage. The decision rests on the verified wrong-
+register operation. It does not require assuming a particular outage or
+trigger frequency.
+
+**9.2 Record:** I checked the six requested criteria against the local
+stable rules. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Correct and tested | PASS | Control-flow inspection, author’s fault
+model, local arm64 build, and six passing mock-bus cases. |
+| Real bug affecting users of the driver | PASS | The registered access
+paths can use the wrong hardware register after a selector error. Field
+incidence is unknown. |
+| Important issue | PASS | Unintended modification of switch-register
+state and misdirection of subsequent accesses. |
+| Small and contained | PASS | Three internal functions in one file. The
+adjusted diff is 49 lines including context. |
+| No new feature or API | PASS | The changes are confined to error
+branches and the existing cache field. |
+| Applies to this tree | PASS | The linked v7.3.6 adjustment applies
+cleanly and builds independently of the surrounding series. |
+
+**9.3 Record:** No exception category is needed. This is a driver
+correctness fix.
+
+**9.4 Record:** Use the verified standalone backport for v7.3.6. It
+fixes both failure modes while preserving cleanup whenever the local
+driver has attempted a transaction.
 
 **YES**
 
- drivers/usb/host/xhci-ring.c | 32 +++++++++++++++++++-------------
- 1 file changed, 19 insertions(+), 13 deletions(-)
+ drivers/net/dsa/qca/qca8k-8xxx.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
-index af2190d671a17..43afaf0eaef9c 100644
---- a/drivers/usb/host/xhci-ring.c
-+++ b/drivers/usb/host/xhci-ring.c
-@@ -2689,6 +2689,7 @@ static int handle_tx_event(struct xhci_hcd *xhci,
- 	unsigned int slot_id;
- 	int ep_index;
- 	struct xhci_td *td = NULL;
-+	struct urb *missed_urb = NULL;
- 	dma_addr_t ep_trb_dma;
- 	union xhci_trb *ep_trb;
- 	int status = -EINPROGRESS;
-@@ -2909,26 +2910,31 @@ static int handle_tx_event(struct xhci_hcd *xhci,
- 					return 0;
+diff --git a/drivers/net/dsa/qca/qca8k-8xxx.c b/drivers/net/dsa/qca/qca8k-8xxx.c
+index 27c0f527bed90..c3170db8e662f 100644
+--- a/drivers/net/dsa/qca/qca8k-8xxx.c
++++ b/drivers/net/dsa/qca/qca8k-8xxx.c
+@@ -153,6 +153,8 @@ qca8k_set_page(struct qca8k_priv *priv, u16 page)
  
- 				/*
--				 * TD was missed, skip it. Core already initialized frame->status
--				 * to -EXDEV and frame->actual_length to 0, nothing more to do.
-+				 * If skip flag is still set at xrun, we are on xHCI 1.0 and our TRB
-+				 * pointer is zero again. All missed TDs can be given back, but we
-+				 * don't know which were missed and which were queued after the xrun
-+				 * occurred. We can safely give back the first pending URB.
- 				 */
--				xhci_dequeue_td(xhci, td, ep_ring, 0);
-+				if (ring_xrun_event) {
-+					if (!missed_urb)
-+						missed_urb = td->urb;
+ 	ret = bus->write(bus, 0x18, 0, page);
+ 	if (ret < 0) {
++		/* The switch may or may not have switched pages. */
++		*cached_page = 0xffff;
+ 		dev_err_ratelimited(&bus->dev,
+ 				    "failed to set qca8k page\n");
+ 		return ret;
+@@ -839,7 +841,7 @@ qca8k_mdio_write(struct qca8k_priv *priv, int phy, int regnum, u16 data)
  
--				if (!list_empty(&ep_ring->td_list)) {
--					if (ring_xrun_event) {
--						/*
--						 * If we are here, we are on xHCI 1.0 host with no
--						 * idea how many TDs were missed or where the xrun
--						 * occurred. New TDs may have been added after the
--						 * xrun, so skip only one TD to be safe.
--						 */
--						xhci_dbg(xhci, "Skipped one TD for slot %u ep %u",
-+					if (td->urb != missed_urb) {
-+						xhci_dbg(xhci, "Skipped one URB for slot %u ep %u",
- 								slot_id, ep_index);
- 						return 0;
- 					}
--					continue;
- 				}
+ 	ret = qca8k_set_page(priv, page);
+ 	if (ret)
+-		goto exit;
++		goto unlock;
  
-+				/*
-+				 * TD was missed, skip it. Core already initialized frame->status
-+				 * to -EXDEV and frame->actual_length to 0, nothing more to do.
-+				 */
-+				xhci_dequeue_td(xhci, td, ep_ring, 0);
-+
-+				if (!list_empty(&ep_ring->td_list))
-+					continue;
-+
- 				xhci_dbg(xhci, "All TDs skipped for slot %u ep %u. Clear skip flag.\n",
- 					 slot_id, ep_index);
- 				ep->skip = false;
+ 	ret = qca8k_mii_write32(bus, 0x10 | r2, r1, val);
+ 	if (ret < 0)
+@@ -854,6 +856,7 @@ qca8k_mdio_write(struct qca8k_priv *priv, int phy, int regnum, u16 data)
+ 	if (!ret)
+ 		ret = ret1;
+ 
++unlock:
+ 	mutex_unlock(&bus->mdio_lock);
+ 
+ 	return ret;
+@@ -880,7 +883,7 @@ qca8k_mdio_read(struct qca8k_priv *priv, int phy, int regnum)
+ 
+ 	ret = qca8k_set_page(priv, page);
+ 	if (ret)
+-		goto exit;
++		goto unlock;
+ 
+ 	ret = qca8k_mii_write_hi(bus, 0x10 | r2, r1 + 1, val);
+ 	if (ret < 0)
+@@ -899,6 +902,7 @@ qca8k_mdio_read(struct qca8k_priv *priv, int phy, int regnum)
+ 	if (!ret)
+ 		ret = ret1;
+ 
++unlock:
+ 	mutex_unlock(&bus->mdio_lock);
+ 
+ 	if (ret >= 0)
 -- 
 2.53.0
 
