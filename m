@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875127;
-	b=VAYuEV16OjgGQAc84Ib6pJ2QtlfT4tMy8Vlkk77MVnMav2LIC+cGLC+8/cqQoV/n7OQk
-	 vg1f6hl3r2bAlUaEEyNplwposCb+YmdyQjDpbQPYQgvuVXbP/DZ1wFoneXLf5fncqyCfo
-	 fjoE2nawW3c0q+HhnK7cWkGCFZdUWnjyTyNexT+lizyPKIc6Be5Nsem7ABhAnfwVP8aQu
-	 ksFYboTX2JboiaHSDlqW4xuIGaNAUoqPET68qiJL1cNpjyezoku9WF+CRftgkob1JvEHe
-	 Io8ZJqLM1nNXMFjMtA2nOaUiMdo3cRP2heaaswSRyiNfQ17zrypdsvCygSh6GVky6iw==
+	t=1797875129;
+	b=M0PD4TxtZ/SnygrV5q3Y1BbmtLwnC0p4muljWOK7rk+NjzfyBxf8/WyElJZMPcTGQ1Qt
+	 Egwo81NXiTK7u5Eu33cFbQhBVX4nwnk7auzko/niu8ct7Q8BzsMNfSGS4jIPPaYa0uu1z
+	 GpaMgf1TrzOgKiO687kuPakZBZBB8MIdH8mbJNEdsCiA3sIGPRSWCmbc6jSlg6sCYTPXn
+	 0h5ZOK36PGLykXc9AJG0YhUQWqGsK7hewWtqqr2D7XGI6z+rCWRpQfz94RGjjXc+4qoa0
+	 yYqFPAjYv++IgWPTWfLmCzM7r0HCkfEy6dtyOvKqLx+B0TfmaM4fgERbK2mQulxcfFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875127;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875129;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
 	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=VhM8GU73Knv60+z8jCIROu2T0m3kbooSm6yMPW8Ns1Q=;
-	b=EpRX6s+8VHV8Un2f/V1xsN25ZdqmW9vaHx5OWS7D3r0vjmydOjmeb6z5bdkI4hDiXAjK
-	 qOIZEWUjFua/fDruPIpHPXXqqHksc0eccbAuPmsKow2B2oVMz7Vv2ffxL/EPRF5NVks9a
-	 9sHaKPDK557iP+1tMV2W5AhBtU0p/T5YaDuwc0+MGDu+rBla6Nx3OLOA0Pv5UlQ1F7L/q
-	 WQjsNk4N+ZZB0jkbv5WQo7Zc8b6pZGkeXquHyu+sIRFKEWk2v2rpQSNc72dqsemN80QTl
-	 OoLVEovmCaZPZ6d0UEwH1GPYolaOGgcYBOUURXM2bYd/z1RvwMREveUwSfZP5z7z3Zw==
+	bh=7nYtNMFdMJGE84RloveJRAQSx43IuElWDTi+rOHv/5g=;
+	b=bD0t5LZfwugOB31i6fd8cJYahQXmUs0BINRaTQVo842dtZPDu+q8o5+3agwNVWOKLkNX
+	 LD/8yHA43EzA08HW4mBlfJ65dc2sdigKEyek6FLUC+69Ir1d8uo+iMjgJd7+keBpRLLKp
+	 MeabagM1at5JhZLQr4vzCMG8dwne6VGRBbpHlBfh0MHZ5O10AaVMtyoXLL56pF2qrdhJY
+	 C4K/4DL3Kc/CtC6s2ELMy1lzEMGj6RQyRuRxCPItcw5it6sip9XqRVTryraGHKF57Tw9v
+	 +n1vg2sO9zU95poznlSCpn3lGd3MMXSRgOc3g43TGEKAdRoY1rKscp/k4l+ZeaWMZ5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OFalatmE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vb8e4bXl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AABC66180664;
-	Mon, 21 Dec 2026 17:45:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BAA160CD9C8;
+	Mon, 21 Dec 2026 17:45:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OFalatmE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60EEC1F000DA;
-	Mon, 21 Dec 2026 17:45:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vb8e4bXl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB37E1F000DA;
+	Mon, 21 Dec 2026 17:45:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875127;
-	bh=VhM8GU73Knv60+z8jCIROu2T0m3kbooSm6yMPW8Ns1Q=;
+	s=k20260515; t=1797875128;
+	bh=7nYtNMFdMJGE84RloveJRAQSx43IuElWDTi+rOHv/5g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OFalatmEjp4p/Vp4MGX6Zx0LNU9OzaNsPBCi6FWxZi7Ai+ekvERW0GFXh8rp2/ept
-	 9t4woMw01rtA1cNzqix+Zeu0a/iAYNGjf42QDzxereVbfNQ8iIkGn2zhGalc/M/Pg6
-	 4t5/M38xwLXXeWfDXozopdRUFeNKy2+QOF22ZRq/mBjrkNGIV7c2KuPWB/LJqp9k5N
-	 xoo3LW/gn1KOkXqJPLEz3656GyRG0ezoPepdOqxbHlUgwV6YIvxbU3XncZxLdHnPlN
-	 dTNxpPmMtnWerDpM+ZrgfdwGSlhQ3wNE3VZWPSOjwWbet7sHeYvhMQrdCGPyjn+Ha3
-	 //J19PKAdciAg==
+	b=Vb8e4bXlm7xKAXo+rWsiZV5nDBW/bLBB91mgIVaXaoshZ+988YTSWlQ7R/GKw6v0Z
+	 7lMFvXI96dvJPwtMfNU713CSjxmMBzI5VTv201hkX39e3d7EAyNrN6cyvgV+o0OvzS
+	 3AeimTJ10ebszPRCewolhcOrWLK6Zm88FEPBC4ToKnzth3iOt7qoeC5LutR4BlHmik
+	 ZGL1+aPT1jYiasERkgL1vZ0AuajXBG4Aiq/UhfNdaWt7DEEWX39bK8YrxsI/qj2E1S
+	 3UU/4Po9I3SsqL1Xf09VdxLUIvxaqyWjbSMnovO6vTN65gjurIJRDO5Vt0q91D5xWZ
+	 QhqaSBbj1pwUA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Murat Bayraktar <bob65536@proton.me>,
+Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Hans de Goede <johannes.goede@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
 	hdegoede@redhat.com,
 	markgross@kernel.org,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] platform/x86/amd/pmc: Add HP Laptop 14-fq1xxx to s2idle quirk list
-Date: Mon, 21 Dec 2026 12:06:12 -0500
-Message-ID: <20261221171316.1184659-1057-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] platform/x86: serdev_helpers: Switch to use acpi_bus_get_primary_device()
+Date: Mon, 21 Dec 2026 12:06:13 -0500
+Message-ID: <20261221171316.1184659-1058-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,241 +72,314 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Murat Bayraktar <bob65536@proton.me>
+From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 
-[ Upstream commit 4981fb7fe9eb1af526236384e8e0505d8c18928e ]
+[ Upstream commit 790b502a4b019a71f1c3e1d7904c7426ac2f2e11 ]
 
-The HP Laptop 14-fq1xxx (board 887C, BIOS F.38) takes about 10.2
-seconds in noirq device resume from s2idle. Its firmware uses the NVMe
-SMI path already handled by amd_pmc_skip_nvme_smi_handler().
+Replace acpi_get_first_physical_node() that is slated for removal
+with acpi_bus_get_primary_device() that takes a reference to the
+device it is about to return.
 
-Add the system to fwbug_list with the combined Cezanne quirk so the
-existing spurious 8042 workaround remains enabled. This reduced noirq
-device resume from 10195/10242 ms to 27 ms in testing.
+This addresses a potential use-after-free that may occur if the
+device returned by acpi_get_first_physical_node() is removed right
+after dropping its ACPI companion's physical_node_lock in that
+function.
 
-Signed-off-by: Murat Bayraktar <bob65536@proton.me>
-Link: https://patch.msgid.link/20260906-hp-887c-s2idle-quirk-v1-1-e470e36fb01d@proton.me
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Link: https://patch.msgid.link/2720286.Lt9SDvczpP@rafael.j.wysocki
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should "Add HP Laptop 14-fq1xxx to s2idle quirk list" go into 7.3.6?
+**Backport `790b502a4b019` to the checked-out Linux v7.3.6 tree.** The
+current code finds the serial controller’s physical parent under
+`physical_node_lock`, releases the lock, and only then takes a device
+reference. Teardown can drop the last reference in that gap. The
+replacement helper already exists in v7.3.6 and takes the reference
+while holding the same lock. The patch applies cleanly, and all three
+affected callers compiled with it.
 
-This is a DMI quirk entry for an AMD laptop. It fixes a 10-second resume
-stall from s2idle and applies cleanly to this tree, so it should be
-backported.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
+| Step | Record: |
+|---|---|
+| 1.1 | **Subsystem** `platform/x86: serdev_helpers`. **Verb** “Switch.”
+The stated intent is to obtain a referenced physical device during ACPI
+lookup. |
+| 1.2 | **Signed-off-by** Rafael J. Wysocki
+`<rafael.j.wysocki@intel.com>`. **Reviewed-by** Ilpo Järvinen
+`<ilpo.jarvinen@linux.intel.com>` and Hans de Goede
+`<johannes.goede@oss.qualcomm.com>`. **Link** [original submission](http
+s://patch.msgid.link/2720286.Lt9SDvczpP@rafael.j.wysocki). These are all
+the trailers. There is no `Fixes`, `Reported-by`, `Tested-by`, `Acked-
+by`, or stable `Cc` trailer. |
+| 1.3 | The author describes a potential use-after-free if the physical
+device is removed after the old getter unlocks. The message gives no
+affected version, observed crash, stack trace, or reproducer. |
+| 1.4 | The subject reads like API migration, but the body explicitly
+identifies a lifetime bug. The diff changes when the device reference is
+acquired. |
 
-- **1.1:** Subsystem `platform/x86/amd/pmc`. The verb is "Add": a
-  hardware quirk entry that works around a firmware bug.
-- **1.2 Tags:** Signed-off-by Murat Bayraktar (author). Link to the
-  patch.msgid of the v1 posting. Reviewed-by and Signed-off-by Ilpo
-  Järvinen, the pdx86 maintainer. There are no Reported-by, Tested-by,
-  Fixes or Cc: stable tags.
-- **1.3 What the message says:**
-  - The HP Laptop 14-fq1xxx (board 887C, BIOS F.38) spends about 10.2 s
-    in noirq device resume after s2idle.
-  - The cause is the firmware's NVMe SMI handler, which
-    `amd_pmc_skip_nvme_smi_handler()` already works around on other
-    machines.
-  - With the quirk, resume time dropped from 10195/10242 ms to 27 ms on
-    the author's hardware.
-- **1.4:** This is a real-hardware workaround for broken firmware: a
-  quirk, not a feature.
+### Phase 2 — Diff and correctness
 
-## Phase 2: Diff
+| Step | Record: |
+|---|---|
+| 2.1 | One file, one hunk, one function.
+`drivers/platform/x86/serdev_helpers.h` has **1 insertion and 2
+deletions** in `get_serdev_controller()`. |
+| 2.2 | Previously, the helper called
+`get_device(acpi_get_first_physical_node(adev))`. The patch removes that
+expression and its weak-reference comment, replacing them with
+`acpi_bus_get_primary_device(adev)`. This affects normal controller
+discovery. The missing-parent path still returns `-ENODEV`. |
+| 2.3 | **Reference-acquisition race.** The old getter returns a
+borrowed pointer after unlocking. `acpi_unbind_one()` can unlink the
+device under that mutex and drop the binding’s reference. Holding a
+reference to `adev` protects the ACPI companion, while the physical
+device has its own lifetime. [ACPI getters](/home/sasha/linux-
+cve/drivers/acpi/bus.c:778) · [Unbind path](/home/sasha/linux-
+cve/drivers/acpi/glue.c:324) |
+| 2.4 | Both getters select the same first physical node. The
+replacement takes exactly one reference before unlocking. The existing
+child walk drops the parent reference after looking up the first child,
+including when that lookup fails. The change introduces no new lock
+order or cleanup obligation. [Controller walk](/home/sasha/linux-
+cve/drivers/platform/x86/serdev_helpers.h:33) |
 
-- **2.1:** One file, `pmc-quirks.c`, +9/-0. Only the `fwbug_list[]`
-  table changes; no function is touched.
-- **2.2 Effect of the change:**
-  - Before: the machine matches nothing in `fwbug_list`, so
-    `dev->quirks` is NULL and no SMI skip happens on restore.
-  - After: `dmi_first_match()` matches the new entry, so `dev->quirks`
-    points to `quirk_s2idle_spurious_8042`.
-  - As a result, `amd_pmc_process_restore_quirks()` clears bit 0 of
-    FCH_PM_SCRATCH, which skips the NVMe SMI on resume.
-  - `disable_8042_wakeup` stays true. Without that, a DMI match on a
-    Cezanne CPU would overwrite the default from
-    `amd_pmc_quirks_init()`.
-- **2.3:** Hardware workaround in category (h): a DMI quirk table entry.
-- **2.4:** The fix is obviously correct.
-  - The match uses SYS_VENDOR, PRODUCT_NAME and BOARD_NAME, so it is
-    tight.
-  - "HP Laptop 15s-eq2xxx" is not a substring of "HP Laptop 14-fq1xxx",
-    so the existing HP entry cannot shadow it or be shadowed by it.
-  - The quirk struct it points to already serves about 20 other
-    machines.
-  - The only risk is to this one laptop model, where the author tested
-    it.
+### Phase 3 — Git history
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 3.1 | Blame attributes the current line to `a6593c5c50455`, which
+split the helper. Reading the original diff traces the weak lookup
+followed by `get_device()` back to `dc5afd720f84d`. Release ancestry
+places its first appearance in **v6.8**. |
+| 3.2 | There is no `Fixes` trailer to follow. An independent ancestry
+check confirmed that both the introducing commit and the later helper
+split are in local `HEAD`. |
+| 3.3 | The header’s local history consists of its introduction,
+`478b00a623d6c` adjusting the NULL-UID diagnostic, and `a6593c5c50455`
+extracting the child walk. Both later changes retained the vulnerable
+lookup. |
+| 3.4 | Rafael J. Wysocki is the listed ACPI maintainer and authored
+`72530e1f72b05`, which introduced the reference-taking getter. His
+related commits include `574799253d159`, converting the separate Yoga
+Book driver. Both reviewers are listed x86 platform-driver maintainers.
+[ACPI maintainership](/home/sasha/linux-cve/MAINTAINERS:278) ·
+[Platform/x86 maintainership](/home/sasha/linux-cve/MAINTAINERS:29629) |
+| 3.5 | The functional prerequisite is `72530e1f72b05`. It is an
+ancestor of local `HEAD`. The local tree declares, implements, and GPL-
+exports `acpi_bus_get_primary_device()`.
+[Declaration](/home/sasha/linux-cve/include/acpi/acpi_bus.h:651) ·
+[Implementation and export](/home/sasha/linux-
+cve/drivers/acpi/bus.c:801) |
 
-- **3.1 Blame:** The neighbouring table entries come from f945afe01c676
-  (Legion Go 2) and d194803325150 (HP 15s-eq2xxx). The SMI-skip
-  mechanism came from e8ef8dd28c4c4 and d194803325150, both in platform-
-  drivers-x86-v6.5-2. It is long-standing code.
-- **3.2:** No Fixes: tag. This is a new quirk entry, not a regression
-  fix.
-- **3.3 File history:** The file is a stream of similar quirk additions:
-  e25fb2258bddb (T14 Gen2 20XL), 1a9452c428a6b (L14 Gen3), f945afe01c676
-  (Legion Go 2), 4ff3aeb664f7d (Yoga 6). This commit stands alone.
-- **3.4 Author:** A one-off contributor. The pdx86 maintainer reviewed
-  and applied the patch.
-- **3.5 Dependencies:** None. `quirk_s2idle_spurious_8042`,
-  `DMI_BOARD_NAME` matching and the restore hook all exist in this tree.
+### Phase 4 — Mailing-list evidence
 
-## Phase 4: Mailing list
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the exact patch ID to **v1 06/17**, submitted
+September 21, 2026. `b4 dig -a` found v1 only. The two direct replies
+approved the patch. Neither requested a change or nominated it for
+stable. [Submission](https://lkml.iu.edu/2609.2/14866.html) · [Ilpo’s
+review](https://lkml.iu.edu/2609.2/17235.html) · [Hans’s
+review](https://lkml.iu.edu/2609.2/17911.html) |
+| 4.2 | `b4 dig -w` and the saved message headers confirm that both
+reviewers, `linux-acpi`, `platform-driver-x86`, and `linux-kernel` were
+included. |
+| 4.3 | The commit link points to the patch. A lore search for
+`serdev_helpers` with use-after-free or KASAN terms returned the
+submission and its two reviews. It yielded no independent incident
+report or affected-user count. |
+| 4.4 | The cover letter calls out patch 01/17, `e7280ab196ba4`, which
+exposes the ACPI bus header when `CONFIG_ACPI` is disabled. All three
+consumers here require `CONFIG_ACPI`, and the local ACPI-enabled header
+already exposes the declaration. All three compiled with **06/17
+alone**. The series’ final removal of the old API is also unnecessary
+for this backport. [Series cover letter](https://lore.kernel.org/all/799
+5179.EvYhyI6sBW@rafael.j.wysocki/) |
+| 4.5 | Stable-list searches for the subject and the underlying lookup
+found no matching discussion. A control search for the local release
+returned messages from the same archive. No stable-specific objection or
+nomination was verified. |
 
-- **4.1–4.2:** b4 dig found only v1, which matches the applied version.
-  - Recipients: Shyam Sundar S K (AMD), Hans de Goede, Ilpo Järvinen,
-    platform-driver-x86 and LKML.
-  - The thread has just two messages: the patch and Ilpo's b4 "applied"
-    notice (2026-09-18).
-  - There were no objections and no stable discussion.
-- **4.3:** No external bug report is linked. The evidence is the
-  author's own measurements.
-- **4.4:** Single patch, not part of a series.
-- **4.5:** I did not search lore/stable separately. Precedent in the
-  stable branches is strong:
-  - The sibling quirk commits (Yoga 6 13ALC6, Legion Go 2, L14 Gen3) are
-    in `stable/linux-6.12.y` and `stable/linux-6.18.y`.
-  - None of those carried Cc: stable either.
+### Phase 5 — Callers and reachability
 
-## Phase 5: Code reach
+| Step | Record: |
+|---|---|
+| 5.1 | `get_serdev_controller()` is the sole modified function. |
+| 5.2 | There are three direct callers. `dell_uart_bl_pdev_probe()`
+handles Dell UART backlight probe. `yt2_1380_fc_pdev_probe()` handles
+Lenovo Yoga Tablet 2 fast-charger probe. `x86_instantiate_serdev()`
+handles the ACPI branch of x86 Android tablet serial-device setup.
+[Dell](/home/sasha/linux-cve/drivers/platform/x86/dell/dell-uart-
+backlight.c:348) · [Lenovo](/home/sasha/linux-
+cve/drivers/platform/x86/lenovo/yoga-tab2-pro-1380-fastcharger.c:249) ·
+[Android tablets](/home/sasha/linux-
+cve/drivers/platform/x86/x86-android-tablets/core.c:295) |
+| 5.3 | The helper looks up the ACPI companion, obtains the physical
+parent, drops the companion reference, then walks the UART controller,
+port, and serdev controller. `device_find_child_by_name()` returns a
+referenced child on success. Each step drops the previous device. [Child
+lookup](/home/sasha/linux-cve/include/linux/device.h:1185) · [Reference
+acquisition](/home/sasha/linux-cve/drivers/base/core.c:4195) |
+| 5.4 | The verified entry points are platform probe and module
+initialization. On the removal side, ACPI platform-device removal
+unregisters the device and drops its lookup reference. Device deletion
+reaches `acpi_device_notify_remove()` and `acpi_unbind_one()`. An
+unprivileged trigger on affected hardware remains unverified. [Platform
+removal](/home/sasha/linux-cve/drivers/acpi/acpi_platform.c:45) · [ACPI
+removal callback](/home/sasha/linux-cve/drivers/acpi/glue.c:389) |
+| 5.5 | The local Yoga Book driver contains the same nested lookup at
+two sites. ACPI video-bus creation already uses the reference-taking
+getter with a matching `put_device`. These are independent callers.
+[Yoga Book](/home/sasha/linux-
+cve/drivers/platform/x86/lenovo/yogabook.c:356) · [ACPI video
+bus](/home/sasha/linux-cve/drivers/acpi/scan.c:2213) |
 
-- **5.1:** No function is modified; the change is table data only.
-- **5.2 Callers:**
-  - `amd_pmc_quirks_init()` runs from probe, gated by `CONFIG_SUSPEND`
-    and `!disable_workarounds` (`pmc.c:925`).
-  - `amd_pmc_process_restore_quirks()` runs from
-    `amd_pmc_s2idle_restore()`, the LPS0 `.restore` hook (`pmc.c:836`).
-  - `disable_8042_wakeup` is used in `amd_pmc_suspend_handler()`
-    (`pmc.c:854`).
-- **5.3 What the quirk does on restore:** `request_mem_region_muxed`,
-  `ioremap`, then clearing bit 0 of FCH_PM_SCRATCH.
-- **5.4 Reach:** Every s2idle resume on this laptop goes through this
-  path. That is ordinary laptop use: lid close and suspend.
-- **5.5:** Same pattern as the about 20 other `quirk_s2idle_*` entries.
+### Phase 6 — Applicability to this checkout
 
-## Phase 6: This tree
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **`v7.3.6`** at `1a0388846138`. The
+vulnerable expression is present at [serdev_helpers.h line
+78](/home/sasha/linux-cve/drivers/platform/x86/serdev_helpers.h:78). |
+| 6.2 | **Clean apply.** The local header and the candidate’s parent
+have the identical Git blob `57eac75805e22`. `git apply --check --index`
+succeeded. No source adjustment is needed. |
+| 6.3 | Local header history and direct inspection show no equivalent
+fix at this call site. The earlier ACPI-core commit supplies the safe
+getter, but this caller still invokes the weak one. |
 
-- **6.1:** The tree is v7.3.6. The file, the quirk struct, the handler
-  and the exact context lines are all present.
-- **6.2:** `git apply --check` of upstream 4981fb7fe9eb1 succeeds
-  cleanly.
-- **6.3:** No HP 14-fq1xxx entry exists yet. The upstream commit is in
-  origin/master (next-20261016) and not in this tree.
+### Phase 7 — Subsystem context
 
-## Phase 7: Subsystem
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL** in reach. The changed header serves specific x86
+platform drivers for ACPI-described UART hardware. |
+| 7.2 | Platform/x86 is active. Its latest 20 local commits include
+probe, teardown, and bounds fixes. This particular header has only the
+three local changes identified in step 3.3. |
 
-- **7.1:** AMD PMC platform driver. Peripheral but widely used: it runs
-  on every AMD laptop that suspends to idle.
-- **7.2:** The file is active, with frequent quirk additions that
-  routinely go to stable.
+### Phase 8 — Impact and risk
 
-## Phase 8: Impact and risk
+| Step | Record: |
+|---|---|
+| 8.1 | Exposure is platform- and configuration-specific:
+`CONFIG_DELL_UART_BACKLIGHT`, `CONFIG_YT2_1380`, or
+`CONFIG_X86_ANDROID_TABLETS` on matching hardware. The tablet driver’s
+PCI-parent branch bypasses this helper. |
+| 8.2 | Controller discovery must overlap physical-parent removal, and
+the remaining references must be dropped before the old caller acquires
+its own. The code establishes those lifetime conditions. Field frequency
+is unknown. |
+| 8.3 | **HIGH** severity if triggered. `get_device()` accesses the
+device’s embedded kobject, so a stale pointer can cause a kernel use-
+after-free. An actual crash, privilege escalation, or sanitizer finding
+for these callers remains unverified. [Device reference
+implementation](/home/sasha/linux-cve/drivers/base/core.c:3872) |
+| 8.4 | **Favorable benefit-to-risk ratio.** The benefit is preventing a
+memory-safety failure on the affected platforms. Regression risk is low
+because device selection, reference count on success, and error behavior
+are preserved. The lock now covers the operation that makes the pointer
+safe to return. |
 
-- **8.1 Who is affected:** Owners of the HP Laptop 14-fq1xxx (board
-  887C) only.
-- **8.2 Trigger:** Every s2idle resume. A user can trigger it without
-  privileges, but it is not a security issue.
-- **8.3 Severity:** A 10 s stall on every resume is a severe, user-
-  visible usability problem: MEDIUM-HIGH.
-- **8.4 Benefit vs. risk:** High benefit for affected users. Risk is
-  very low: 9 lines of data, scoped to one board, using a quirk proven
-  since v6.5.
+### Phase 9 — Synthesis and stable rules
 
-## Phase 9: Synthesis
+**9.1 — Record:** The local lifetime gap, existing prerequisite, clean
+application, two maintainer reviews, and successful targeted tests favor
+backporting. The limiting evidence is narrow hardware exposure and the
+absence of a verified field incident or hardware concurrency test.
 
-**For backporting:**
-- Hardware quirk exception.
-- Measured 10.2 s to 27 ms improvement.
-- Reviewed by the maintainer.
-- Applies cleanly.
-- Identical sibling quirks are already backported to the 6.12.y and
-  6.18.y stable branches.
+**9.2 — Record:**
 
-**Against backporting:** Nothing substantive. The only gap is that there
-is no independent Tested-by.
-
-**Stable rules checklist:**
-
-| Rule | Result | Basis |
+| Stable criterion | Result | Evidence |
 |---|---|---|
-| 1. Obviously correct and tested | PASS | Trivial table entry; the
-author measured the result on the hardware |
-| 2. Fixes a real bug | PASS | 10 s resume stall |
-| 3. Important issue | PASS | Falls under the hardware quirk exception |
-| 4. Small and contained | PASS | 9 lines |
-| 5. No new features or APIs | PASS | |
-| 6. Applies to this tree | PASS | Clean apply |
+| Obviously correct and tested | **PASS** | Compiled all three callers
+and ACPI `bus.o`. Disassembly confirms lock → `get_device()` → unlock.
+Six mocked success and error cases passed. |
+| Fixes a real bug affecting users | **PASS** | Three shipping driver
+paths acquire a reference after the old getter has released lifetime
+protection. The corresponding removal and release paths exist locally. |
+| Important issue | **PASS** | Potential kernel use-after-free during
+device discovery. |
+| Small and contained | **PASS** | One function in one header, `+1/−2`.
+|
+| No new feature or API | **PASS** | Uses an existing exported function.
+|
+| Applies to the local tree | **PASS** | Identical preimage, successful
+apply check, and successful compilation with the candidate alone. |
 
-**Exception category:** Hardware quirk / DMI workaround for broken
-firmware.
+**9.3 — Record:** No exception category is needed. This is a reference-
+lifetime fix.
 
-## Verification
+**9.4 — Record:** Backport the candidate as written to v7.3.6.
 
-- [Phase 1] Read the commit message of 4981fb7fe9eb1. Tags are as listed
-  above; no Reported-by or Tested-by.
-- [Phase 2] Read `pmc-quirks.c` in this tree:
-  - `quirk_s2idle_spurious_8042` sets `s2idle_bug_mmio` and
-    `spurious_8042`.
-  - `amd_pmc_quirks_init()` overwrites `disable_8042_wakeup` from the
-    quirk on a DMI match.
-  - This confirms the commit's reasoning about keeping the 8042
-    workaround.
-- [Phase 2] Checked the DMI entries: the only other HP entry is "HP
-  Laptop 15s-eq2xxx", so there is no overlap.
-- [Phase 3] `git blame`: the quirk mechanism came from e8ef8dd28c4c4 and
-  d194803325150 (platform-drivers-x86-v6.5-2).
-- [Phase 3] `git log` on the file: a sequence of standalone quirk
-  additions; no prerequisites.
-- [Phase 4] `b4 dig -a`: only v1 exists. `b4 dig -w`: the AMD and pdx86
-  maintainers were included. Thread mbox: the only reply is Ilpo's
-  "applied" notice; no NAKs.
-- [Phase 4] `git log stable/linux-6.12.y` and `stable/linux-6.18.y`: the
-  Yoga 6, Legion Go 2 and L14 Gen3 quirks are present there.
-- [Phase 5] grep in `pmc.c`: `amd_pmc_quirks_init` is called at probe
-  (`pmc.c:925`); `amd_pmc_process_restore_quirks` in the s2idle restore
-  hook (`pmc.c:836`); `disable_8042_wakeup` is used in the suspend
-  handler (`pmc.c:854`).
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` of the
-  upstream patch succeeded. The upstream commit is in origin/master
-  (next-20261016), not in this tree.
-- UNVERIFIED: the SoC in this laptop (Cezanne or Lucienne); the commit
-  says Cezanne. Either way, the quirk sets `spurious_8042` explicitly,
-  so behaviour on the machine is as tested.
-- UNVERIFIED: no lore or stable-list search was run beyond b4 dig.
+### Verification
+
+- **Phase 1.** Read the upstream commit with `git show -s` and checked
+  its subject, body, author, and complete trailer list against the
+  supplied candidate.
+- **Phase 2.** Checked `git show --numstat --patch` and `git diff
+  --check`. Read both getters, ACPI bind/unbind, and the child walk to
+  verify lock scope, device identity, and reference ownership.
+- **Phase 3.** Used line-limited blame, path-limited history and author
+  searches, original diffs, `MAINTAINERS`, and `git merge-base --is-
+  ancestor`. These distinguished the original v6.8 pattern from the
+  later helper split and confirmed the prerequisite in `HEAD`.
+- **Phase 4.** Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Read the
+  38-message series mailbox, including the cover letter, preparatory
+  patch, and both direct reviews. Direct lore web requests and some `b4`
+  lookups returned access or server errors. The saved mailbox, indexed
+  review copies, and lore’s mailbox-search endpoint supplied the cited
+  evidence. Only v1 was found.
+- **Phase 5.** Used `git grep` and `rg` because semcode was unavailable.
+  Read all three callers, their entry points, device-core reference
+  handling, ACPI removal, and comparable callers. An initial search used
+  an obsolete LPSS pathname. The local implementation was located in
+  [drivers/acpi/x86/lpss.c](/home/sasha/linux-
+  cve/drivers/acpi/x86/lpss.c:367).
+- **Phase 6.** Checked the release tag, Makefile version, local header
+  history, preimage blob, and indexed apply check. Applied the patch in
+  a temporary source view and confirmed the result matched the upstream
+  postimage.
+- **Phase 7.** Read the driver Kconfig dependencies and reviewed the
+  latest 20 commits limited to `drivers/platform/x86`.
+- **Phase 8.** Traced discovery, removal, and final reference release.
+  No hardware reproduction, unprivileged trigger, field frequency, or
+  affected-user count was verified.
+- **Phase 9.** Checked the [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:10). Built the three
+  affected caller objects and ACPI `bus.o` with all three drivers
+  enabled in an isolated configuration. `nm` confirmed each caller
+  references the replacement symbol. A host-side test using the patched
+  header and mocked device services verified balanced references for a
+  missing companion, a missing parent, each of three missing children,
+  and a successful lookup. These were compile and ownership tests;
+  hardware behavior was not runtime-tested.
 
 **YES**
 
- drivers/platform/x86/amd/pmc/pmc-quirks.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/platform/x86/serdev_helpers.h | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/drivers/platform/x86/amd/pmc/pmc-quirks.c b/drivers/platform/x86/amd/pmc/pmc-quirks.c
-index 09a30f3337596..e662b123ecee5 100644
---- a/drivers/platform/x86/amd/pmc/pmc-quirks.c
-+++ b/drivers/platform/x86/amd/pmc/pmc-quirks.c
-@@ -280,6 +280,15 @@ static const struct dmi_system_id fwbug_list[] = {
- 			DMI_MATCH(DMI_PRODUCT_NAME, "83N1"),
- 		}
- 	},
-+	{
-+		.ident = "HP Laptop 14-fq1xxx",
-+		.driver_data = &quirk_s2idle_spurious_8042,
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "HP"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "HP Laptop 14-fq1xxx"),
-+			DMI_MATCH(DMI_BOARD_NAME, "887C"),
-+		}
-+	},
- 	/* https://gitlab.freedesktop.org/drm/amd/-/issues/2684 */
- 	{
- 		.ident = "HP Laptop 15s-eq2xxx",
+diff --git a/drivers/platform/x86/serdev_helpers.h b/drivers/platform/x86/serdev_helpers.h
+index 57eac75805e22..20267e1941f16 100644
+--- a/drivers/platform/x86/serdev_helpers.h
++++ b/drivers/platform/x86/serdev_helpers.h
+@@ -74,8 +74,7 @@ get_serdev_controller(const char *serial_ctrl_hid,
+ 		return ERR_PTR(-ENODEV);
+ 	}
+ 
+-	/* get_first_physical_node() returns a weak ref */
+-	parent = get_device(acpi_get_first_physical_node(adev));
++	parent = acpi_bus_get_primary_device(adev);
+ 	acpi_dev_put(adev);
+ 	if (!parent) {
+ 		pr_err("error could not get %s/%s serial-ctrl physical node\n",
 -- 
 2.53.0
 
