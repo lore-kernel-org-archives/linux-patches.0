@@ -1,59 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874802;
-	b=ssb25nOMMThlTovceqbafpnpLmbntzXBy9QzVrVt1Zz1mAkt1YhCNClAhA7wARGz5/AJ
-	 MnEMvEb1FYBPFH09WngXNnDvg+GVJltnVHgoyU15T9jkWvyPqgPYROsbI52Oz6kCeiZIu
-	 aAdu3rPyYiYiWFJvcCDq7j0sOI+ak2DgP6ZEJLKQCg+5OqNSC/rVLRsyHSN0fiyhpmKj4
-	 X7v83yM44hjnrz8P43bMymbdfP8+cGG3/RzgVuuw+nKlettvh7sE71PnSW4iPT7PeXDHf
-	 YKFe5VsW756vpSHh2uEmSjlXJy/9lCxBtPA1eCj9JMnarUiBC/b2/LSy/cRIlnI6cCw==
+	t=1797874804;
+	b=F++Jg1WHokaQzh4rczWZxaq+yIAPiFuE63ty/x/Yu+yM0bE9P//C/MFhy7ilhpjtRKrA
+	 oCg6u6wMmI7vMDixz0qPjseyFevzO4r+TcCURtByocNRnm9EdNattZW5Ngan2lyx17sPD
+	 3L4T/9/M3TP6vsGl3C2az/Be7UmSsYOAP3ypJqUoPnQ968WRNWWFo9L6R/OVF5nu1QbOb
+	 ZEqijK4MJ/XoneEnnWCAqzn8t5OiVDFVLtUhcOs4Ss7TImip0VwXsZA59YyR21y8XIPGu
+	 l3R90czjPIqo1xTZrr+iYtArcDcjbwf5sPV3quc87IzQG+dWCUZE2pFq2W9Nwa9vWnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874802;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874804;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=9uTxTQN0/jqjpiAiZZzpp2JDQdcokpiJj75WABgajGQ=;
-	b=BzaWkYZ5LDn10LaMixJPq+UveFn+XhcI8EDtdwnWuZgJ8VXWzWgORyYUf+b0xRFfWVhK
-	 QqHD7aYEdny2faXGC/AH/rpEVFvfdH7BlvXXhdL0cgZxAmuvpPj4t3/txyYRLPrHVP2UB
-	 YO5JtW2eESNmp/C/blM5wMBTpqkDfw7OQB2Qh9FN4MPj7iAm4Qx4/ds2/A7603GJky7XT
-	 aKT+0oyM46FTzktyJFKcEXi+oFMQNYcY6n2PXkK1ONyl/JLU3LURRZB/+N5KIQAjlDrF0
-	 yuOT5FlVJqAV4/ayybDqojOqTb/46A+K3CoOiJPkiS19BNdHHxjEWfLP82ur9GU+V3w==
+	bh=Ccsy2GUVPvfHpQtWmpAneL6v4nk4TM2s26sdB/KTShw=;
+	b=JBfjcHxfLPGFwMUNIva+RikvK0OVmGqOjmIPtLqF8s/3YjoMejTK2BcJSG7Zj5LYxVkb
+	 C1jvKfGpVbpgOtf8ndz0UjXdOnghu+DLYRgti+CJOYnIpV2q7ZLMt4i1tAY2fWd9tdRAG
+	 OTIZLU3BnNQ0mr3ygtpeiQsn9wPZyurzTNaf6vs9ab3K4KQzzghCbBWiLNvvZOoL9O080
+	 crLw1wL8a4QzjxaWbjVEg9KYdQ0U11++Ne87zWLDOwmhQj9so7fpGpobhCYiDA/t5VYtU
+	 9TQ8nt4snDEzUwAm3fxpzmayLDzqqr3697lCLCQRISmTmMt471+3yJQ/mitWtFKoghw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvdTjee9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ifJgB8OS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 355B260BBC14;
-	Mon, 21 Dec 2026 17:40:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3864C607254D;
+	Mon, 21 Dec 2026 17:40:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvdTjee9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 055B51F000DB;
-	Mon, 21 Dec 2026 17:40:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ifJgB8OS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9261B1F000DE;
+	Mon, 21 Dec 2026 17:40:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874802;
-	bh=9uTxTQN0/jqjpiAiZZzpp2JDQdcokpiJj75WABgajGQ=;
+	s=k20260515; t=1797874803;
+	bh=Ccsy2GUVPvfHpQtWmpAneL6v4nk4TM2s26sdB/KTShw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UvdTjee9pzelstO2B4NITRVf0jg7HBVt1t3cGmbjhXqxy04UCQNxx88z47BJaqp5u
-	 HaA62u8FngMBcP+yN2cHhLc2FmTpRmEPG2zlNadXVIsbzzv8N6rJGR2wJu1F6ZRYJx
-	 rFqcvE+rcoHiHTlxOzhysur7eue+qC+9TEUk6yWkvLRi0v4dYoO//1yMWdLW7cf365
-	 84HDgbQ30rF96rSq1ch8H+ghsluFnTBigps+G5GoyCaOw70bU2h18i5GXkb5T0SG5+
-	 mQpCeQsxAwD1FVRPO+ROJ41AB0djLeoWCPr2VJ+5ElD5JVapmdBaOEzYAI+eqsUMYK
-	 LXBc4SiB0S0LA==
+	b=ifJgB8OSC/qM9MCCy1l96CsjvIgArTkzFPC6yTj1h2cdhGSvOQtSvgkTjTrClBcAw
+	 py6bkd0jJ2ZClhpwyCmQJVbsZtp/ZzEYFXvCQp2GLwxIl2H03l0GxeoLv8UWN/TT8e
+	 0GVp21kqSLzK3rxbIC4IV2pmP+UwFaHXCOZoCRwjeCWmSemEkvYNji3XSjokK+GcEq
+	 zmpWaCC/UuFeKCiYtdzifIpegMo32Hwu+wKJW4+tMrgiOFcaqWqD40srxs34SEsENB
+	 mumXADbDJpkd4TdSJ7tyqJ9lz/vMbG7hwsKhcXN/u3CopNsfD7fIkXAynem8xCiDwx
+	 dK0Pz9wZwmCgQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Karl Mehltretter <kmehltretter@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	hkallweit1@gmail.com,
+	johannes@sipsolutions.net,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] net: phy: Fix device_set_wakeup_enable() reference in kernel-doc
-Date: Mon, 21 Dec 2026 12:03:03 -0500
-Message-ID: <20261221171316.1184659-868-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] wifi: nl80211: fix BSS reference leak
+Date: Mon, 21 Dec 2026 12:03:04 -0500
+Message-ID: <20261221171316.1184659-869-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,284 +74,194 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Karl Mehltretter <kmehltretter@gmail.com>
+From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit d4f90143b9ffdac1fae765354b72366ad6c5ce65 ]
+[ Upstream commit 2a0abc320a806ce982b24b7e4610285ab4d6461a ]
 
-The phy_may_wakeup() documentation refers to
-device_set_wakeup_enabled(), but the function is named
-device_set_wakeup_enable(). Correct the reference.
+In case nl80211_process_links() returns an error during
+a multi-link reconfiguration request, BSS entries might
+leak (if it already has one but fails on a further link).
+Fix it by jumping to the out label that handles this.
 
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
-Link: https://patch.msgid.link/20260917063051.52727-1-kmehltretter@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Link: https://patch.msgid.link/20261010143543.184032-2-johannes@sipsolutions.net
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `d4f90143b9ff` to the checked-out **Linux v7.3.6** tree. Its
-`phy_may_wakeup()` documentation names a nonexistent helper. I verified
-that the patch applies cleanly and that regenerating the documentation
-changes exactly that name to `device_set_wakeup_enable()`, the helper
-this tree declares and implements. [Incorrect
-reference](/home/sasha/linux-cve/include/linux/phy.h:1700) · [Helper
-implementation](/home/sasha/linux-cve/drivers/base/power/wakeup.c:495)
+I recommend backporting this to 7.3.y. It's a one-line, obviously
+correct fix for a real reference leak, the buggy code is in this tree,
+and the patch applies cleanly.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
+- **1.1** Subsystem is `wifi: nl80211`. The verb is "fix". The claimed
+  intent is to fix a BSS reference leak when the multi-link
+  reconfiguration request fails partway.
+- **1.2** Tags: `Link:` to patch.msgid
+  (20261010143543.184032-2-johannes@sipsolutions.net) and the SoB of
+  Johannes Berg, who is the wireless maintainer. There is no Reported-
+  by, Tested-by, Reviewed-by, Fixes or Cc: stable.
+- **1.3** The body says that if `nl80211_process_links()` fails after it
+  has already looked up a BSS for an earlier link, that BSS reference
+  leaks. The fix jumps to the existing `out:` cleanup label.
+- **1.4** This is not a hidden fix. It is an explicit refcount leak fix.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `net: phy:` · `Fix` · Correct the wakeup setter named in
-the kernel-doc for `phy_may_wakeup()`. |
-| 1.2 Tags | `Signed-off-by: Karl Mehltretter
-<kmehltretter@gmail.com>`<br>`Reviewed-by: Andrew Lunn
-<andrew@lunn.ch>`<br>`Reviewed-by: Florian Fainelli
-<florian.fainelli@broadcom.com>`<br>`Link:` [September 17 submission](ht
-tps://patch.msgid.link/20260917063051.52727-1-
-kmehltretter@gmail.com)<br>`Signed-off-by: Jakub Kicinski
-<kuba@kernel.org>` |
-| 1.3 Body | The author identifies the extra trailing `d` in
-`device_set_wakeup_enabled()`. The symptom is an incorrect API name in
-the documentation. The message gives no affected version, crash report,
-or build failure. |
-| 1.4 Hidden fix | The subject accurately describes the entire change.
-The diff contains no executable fix. |
+## Phase 2: Diff
+- **2.1** One file, +1/-1, in `nl80211_assoc_ml_reconf()`. Surgical.
+- **2.2** Before: when `nl80211_process_links()` failed, the function
+  did `return err` directly, so any `req.add_links[i].bss` already taken
+  stayed referenced. After: it does `goto out`, which calls
+  `cfg80211_put_bss()` on every `req.add_links[]` entry.
+- **2.3** Category is a refcount leak.
+  - `nl80211_process_links()` (nl80211.c:13123) loops over links. Each
+    `nl80211_assoc_bss()` → `__cfg80211_get_bss()` takes a reference.
+  - Later iterations can fail with `return -EINVAL` or `PTR_ERR`: a
+    missing link ID, a duplicate link ID, a failed BSS lookup,
+    fragmented elements or non-inheritance elements. They return without
+    dropping the references taken by earlier iterations.
+  - The sibling caller `nl80211_associate()` already does `goto free` on
+    the same error (nl80211.c:13353-13355). Only the reconf caller was
+    wrong.
+- **2.4** The fix is obviously correct:
+  - `req` is zero-initialised (`= {}`).
+  - `cfg80211_put_bss()` returns early on NULL (scan.c:3418).
+  - The `out:` label is already used by the `-EINVAL` validation path
+    just below.
+  - Regression risk is essentially nil.
 
-### Phase 2 — Diff analysis
+## Phase 3: Git history
+- **3.1** git blame shows the early `return err` came from
+  65c1c041798484 ("Add support for dynamic addition/removal of links",
+  Ilan Peer). Its describe is acpi-6.14-rc1-2~…, which places it in the
+  v6.14 cycle.
+- **3.2** There is no Fixes: tag. The effective culprit is
+  65c1c041798484, which is present in this tree.
+- **3.3** The upstream commit is 2a0abc320a806, found in all-next and
+  first in next-20261014. It is not yet in the local master ref. It is a
+  standalone single patch, not part of a series.
+- **3.4** The author is the wireless subsystem maintainer.
+- **3.5** No prerequisites. `git apply --check` against this tree
+  succeeds; the only hunk applies at offset -538.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `include/linux/phy.h`, with one line removed
-and one added. The hunk edits the comment above `phy_may_wakeup()`. |
-| 2.2 Before and after | The return-value description changes
-`device_set_wakeup_enabled()` to `device_set_wakeup_enable()`. The
-declaration and both descriptions of wakeup behavior stay identical. |
-| 2.3 Mechanism | Documentation correctness. The misspelled identifier
-occurs only in this comment in the local C sources and headers. The
-corrected identifier matches the [PM header](/home/sasha/linux-
-cve/include/linux/pm_wakeup.h:118). |
-| 2.4 Quality | The change removes one character. A before-and-after
-kernel-doc extraction confirmed that this was the only difference in the
-generated entry. Runtime regression risk is negligible. |
+## Phase 4: Mailing list
+- **4.1** `b4 dig -a` found one revision, v1 "[PATCH wireless-next]
+  wifi: nl80211: fix BSS reference leak", dated 2026-10-10.
+- **4.2** It was sent to linux-wireless and applied by the maintainer
+  himself.
+- **4.3** No bug report is linked. The fix came from code inspection.
+- **4.4** The `b4 mbox` thread has one message: no replies, no NAKs, no
+  stable discussion.
+- **4.5** The lei search of lore for stable-list discussion timed out.
+  **UNVERIFIED.**
 
-### Phase 3 — Git history
+## Phase 5: Code semantics
+- **5.1** Modified function: `nl80211_assoc_ml_reconf()`.
+- **5.2** Its only caller is the genl op `NL80211_CMD_ASSOC_MLO_RECONF`,
+  with `GENL_UNS_ADMIN_PERM` and `NEED_NETDEV_UP`.
+- **5.3** The callees involved are `__cfg80211_get_bss` → `bss_ref_get`
+  (refcount++), and `cfg80211_put_bss` → `bss_ref_put` (frees the entry
+  when the count hits 0).
+- **5.4** Reachability:
+  - The path is reachable from userspace over nl80211 by a netns-admin
+    process.
+  - It needs a station or P2P-client interface that has `valid_links`
+    (an MLO connection).
+  - It needs a request whose second-or-later link fails, for example
+    because that link's BSS has expired from the scan cache (`-ENOENT`).
+  - wpa_supplicant's link reconfiguration could plausibly hit this
+    naturally. That is my inference, not verified.
+- **5.5** The sibling `nl80211_associate()` already handles this
+  correctly with `goto free`.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `b344bfacf1de` (`net: phy: add phy_may_wakeup()`)
-introduced the comment and typo together. The typo first shipped in
-v6.19. It was absent at v6.18 and present at v6.19-rc1 and v6.19. |
-| 3.2 Introducing commit | The committed message has no `Fixes:`
-trailer. The posted v2 identifies `b344bfacf1de`, which I independently
-verified by inspecting its diff and confirming it is an ancestor of
-local `HEAD`. [Posted v2](https://lists.openwall.net/linux-
-kernel/2026/09/17/572) |
-| 3.3 File history | Later header changes include Clause 45 helpers and
-EEE support. Local blame still attributes the incorrect line to its
-introducing commit. |
-| 3.4 Author | The path-limited author history through the candidate
-returned this patch alone. Karl Mehltretter is the contributor. Reviewer
-Andrew Lunn is a listed Ethernet PHY Library maintainer. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:9760) |
-| 3.5 Prerequisites | The documented function and the correctly named
-setter both exist locally. The patch needs no prerequisite commit. |
+## Phase 6: This tree
+- **6.1** The tree is v7.3.6. Lines 19395-19396 of nl80211.c have
+  exactly the buggy `return err`.
+- **6.2** The patch applies cleanly.
+- **6.3** There is no other fix for this in v7.3..HEAD.
 
-### Phase 4 — Mailing-list research
+## Phase 7: Subsystem
+- **7.1** The code is in net/wireless (cfg80211), an important
+  subsystem. The leaking path is MLO-specific.
+- **7.2** The file is actively developed.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the September 11 v1 by
-patch ID. Its `-a` output listed only v1, but the commit link and
-retrieved mailboxes establish a September 17 v2. Andrew Lunn requested
-targeting `net` and identifying the introducing commit, explaining the
-value to developers working on stable kernels. V2 made those submission
-changes with the same source diff. The newer-revision check found no
-later posting. [Lunn’s review](https://lists.openwall.net/linux-
-kernel/2026/09/14/1881) · [V2 and
-changelog](https://lkml.iu.edu/2609.2/03498.html) |
-| 4.2 Reviewers and recipients | `b4 dig -w` identified Andrew Lunn,
-Heiner Kallweit, Russell King, Jakub Kicinski, Florian Fainelli, Maxime
-Chevallier, `netdev`, and `linux-kernel` among the recipients. Lunn and
-Fainelli each replied to v2 with `Reviewed-by`. |
-| 4.3 Bug report | The commit link leads to the patch submission.
-Neither retrieved thread contains a separate incident report, an
-affected-user count, or a runtime failure. |
-| 4.4 Series | V1 and v2 are revisions of one standalone patch. The
-thread contains no companion patch or technical objection to the
-correction. |
-| 4.5 Stable discussion | Lunn explicitly described the benefit for
-stable-tree developers in the netdev review. A separate `linux-stable`
-discussion remains **unverified** because direct archive access and
-list-filtered searches failed. [Stable
-rationale](https://lists.openwall.net/linux-kernel/2026/09/14/1881) |
+## Phase 8: Impact and risk
+- **8.1** Affected users are those on MLO-capable Wi-Fi 7 hardware
+  (station or P2P-client).
+- **8.2** Triggering takes a failed multi-link reconfiguration request
+  and needs netns admin. Each failure leaks one reference.
+- **8.3** Each leaked reference keeps a `cfg80211_internal_bss` and its
+  IEs allocated forever. `bss_free` only runs when the refcount reaches
+  0, and the `cfg80211_dev_free` flush only drops the list reference.
+  Repeated failures give unbounded kernel memory growth. Severity is
+  MEDIUM.
+- **8.4** Benefit is moderate. Risk is minimal: one line, reusing an
+  existing cleanup label.
 
-### Phase 5 — Code semantics
+## Phase 9: Synthesis
+- **9.1**
+  - For: a real refcount leak; an obvious one-line fix by the
+    maintainer; the bug has been present since 6.14, so this tree has
+    it; applies cleanly; the sibling caller already uses the same
+    pattern.
+  - Against: no user report; the trigger needs MLO hardware and a failed
+    reconf request.
+  - Unresolved: stable-list history.
+- **9.2**
+  1. Obviously correct and tested: PASS. Correct by inspection and in
+     linux-next.
+  2. Fixes a real bug: PASS.
+  3. Important issue: PASS, at moderate severity (a memory leak
+     reachable from userspace).
+  4. Small and contained: PASS (+1/-1).
+  5. No new features or APIs: PASS.
+  6. Applies to this tree: PASS.
+- **9.3** No exception category applies.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions changed | None. `phy_may_wakeup()` is the documented
-function. |
-| 5.2 Callers | The three local direct callers are
-`mdio_bus_phy_may_suspend()`, `phy_suspend()`, and
-`phylink_phy_pm_speed_ctrl()`. They consult wakeup state during PHY
-power management. [MDIO suspend check](/home/sasha/linux-
-cve/drivers/net/phy/phy_device.c:313) · [PHY suspend](/home/sasha/linux-
-cve/drivers/net/phy/phy_device.c:1998) · [phylink speed
-control](/home/sasha/linux-cve/drivers/net/phy/phylink.c:2607) |
-| 5.3 Callees | `phy_may_wakeup()` tests `phy_can_wakeup()`, then reads
-`device_may_wakeup()` for a driver-model wakeup-capable PHY, otherwise
-`phy_drv_wol_enabled()`. The setter named in the comment describes how
-the state is configured. [Function body](/home/sasha/linux-
-cve/drivers/net/phy/phy_device.c:252) |
-| 5.4 Reachability | The runtime path includes `phylink_suspend()` →
-`phylink_phy_pm_speed_ctrl()` → `phy_may_wakeup()`. The defect reaches
-readers through the header and its kernel-doc output. There is no
-userspace runtime trigger for a comment typo. [Networking documentation
-input](/home/sasha/linux-cve/Documentation/networking/kapi.rst:125) |
-| 5.5 Similar patterns | The neighboring `phy_can_wakeup()`
-documentation correctly names `device_set_wakeup_capable()`. The tree-
-wide C-source and header search found no second instance of the
-misspelled call. |
-
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The incorrect reference is present at
-[include/linux/phy.h:1700](/home/sasha/linux-
-cve/include/linux/phy.h:1700). |
-| 6.2 Application | `git apply --check --verbose` succeeded with an
-18-line offset. The patch needs no editing. |
-| 6.3 Equivalent fix | The checked-out header and its generated
-documentation both contain the typo. The intervening path history showed
-no effective correction. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Subsystem | **IMPORTANT** — Ethernet PHY Library, a shared
-networking subsystem. The affected audience for this particular defect
-is its API documentation readers. |
-| 7.2 Activity | The latest 20 local commits under `drivers/net/phy/`
-show active maintenance, including Marvell Wake-on-LAN interrupt
-handling and Realtek resume corrections. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Developers consulting the PHY API in this stable
-tree, including driver authors looking up the wakeup setter. |
-| 8.2 Trigger | Reading the header or extracting the `phy_may_wakeup()`
-entry exposes the wrong name. I reproduced the latter locally. No
-particular hardware, timing, or privileges are involved. |
-| 8.3 Severity | **LOW.** The documented identifier is wrong. No runtime
-malfunction or documentation-build failure was demonstrated. |
-| 8.4 Trade-off | The benefit is modest and verified: readers get the
-name of an existing API. The change applies cleanly, and its entire
-observable effect in the tested documentation entry is the corrected
-name. |
-
-### Phase 9 — Final synthesis
-
-**9.1 Record:** The local defect, exact API match, successful
-documentation test, clean application, and maintainer’s stable-specific
-rationale favor backporting. The limiting factor is low severity. The
-unverified separate stable-list history does not affect the technical
-decision.
-
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The spelling matches the
-implementation, and kernel-doc generated the expected correction. |
-| Fixes a real bug affecting users | PASS | The networking API
-documentation gives developers a nonexistent helper name. |
-| Important runtime issue | FAIL | Severity is low. The defect affects
-documentation accuracy. |
-| Small and contained | PASS | One character in one comment in one
-header. |
-| No new feature or API | PASS | All declarations and executable code
-are identical. |
-| Applies to the local tree | PASS | Dry-run application succeeded
-without adjustment. |
-
-**9.3 Record:** The requested documentation-fix exception applies. The
-local stable rules exclude trivial spelling changes *without user
-benefit*. Here the spelling determines which kernel API a reader looks
-up, and the PHY maintainer identified that benefit for stable-tree
-developers. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:30) · [Maintainer
-rationale](https://lists.openwall.net/linux-kernel/2026/09/14/1881)
-
-**9.4 Record:** The technical evidence supports backporting the patch as
-written to v7.3.6.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Identified the repository and `HEAD` with `git rev-parse`, `git
-describe HEAD`, and the Makefile version fields. A path-limited subject
-search identified `d4f90143b9ff`. `git show` verified its author, body,
-and complete trailer list. The matching project directory had no memory
-index. |
-| 2 | Compared the supplied blob IDs and Git diff, checked `--numstat`
-and full-commit `--stat`, and inspected the PM declaration and
-implementation. Confirmed `+1/−1` in one header and the exact API
-spelling. |
-| 3 | Ran line-limited `git blame`, inspected the introducing diff,
-checked ancestry, and searched release snapshots. Reviewed file, author,
-and function-name histories with path limits. Checked maintainer roles
-against `MAINTAINERS`. |
-| 4 | Ran `b4 dig`, `-a`, and `-w`. Retrieved both threads with `b4
-mbox`, including a newer-revision check on v2. Read the two v1 messages
-and four v2 messages and cross-checked the archived posts. Direct Lore
-web requests failed. After initializing the `b4` search configuration,
-the title search returned the six netdev messages, while stable-list-
-filtered queries returned server errors. A separate stable-list thread
-remains unverified. |
-| 5 | Used `git grep`, `rg`, and function-body inspection because
-semcode was unavailable. Verified all three direct callers, the suspend
-call chain, both wakeup-query branches, the neighboring comment, and the
-networking kernel-doc directive. |
-| 6 | Confirmed the working header matched `HEAD`, inspected intervening
-header history, and ran `git apply --check --verbose`. Applied the patch
-to a temporary copy of the local header and ran `tools/docs/kernel-doc`
-before and after. Both runs completed without diagnostics, and the
-output comparison passed. |
-| 7 | Read the Ethernet PHY Library entry in `MAINTAINERS` and the
-latest 20 path-limited commits under `drivers/net/phy/`. |
-| 8 | Compared the source and generated entry. Those checks establish
-the reader-facing defect and bound the impact to documentation. |
-| 9 | Read the checked-out stable rules and evaluated the six requested
-criteria against the diff, local application test, generated
-documentation, and review discussion. |
+## Verification
+- [Phase 1] Read the message and tags with `git show 2a0abc320a806`:
+  only Link: and SoB.
+- [Phase 2] Read `nl80211_process_links()` (nl80211.c:13123-13190):
+  early returns after taking BSS references on earlier links are
+  confirmed.
+- [Phase 2] `nl80211_associate()` (13353-13355) uses `goto free` on the
+  same error.
+- [Phase 2] `cfg80211_put_bss()` is NULL-safe (scan.c:3418).
+- [Phase 3] git blame at 19388-19397 points to 65c1c041798484, and `git
+  describe --contains` places it in the v6.14 cycle.
+- [Phase 3] The upstream commit 2a0abc320a806 is in all-next, first
+  reached via next-20261014.
+- [Phase 3] `git apply --check` on HEAD succeeded, with offset -538.
+- [Phase 4] `b4 dig -a` showed a single v1. `b4 mbox` showed one message
+  with no replies.
+- [Phase 4] The lei stable search timed out. **UNVERIFIED.**
+- [Phase 5] The genl op table (around line 20672) shows
+  `GENL_UNS_ADMIN_PERM` and `NEED_NETDEV_UP`.
+- [Phase 5] `bss_ref_get` and `bss_ref_put` in scan.c show the refcount
+  semantics.
+- [Phase 6] `git describe HEAD` gives v7.3.6, and the buggy `return err`
+  is present at 19395-19396.
+- UNVERIFIED: that wpa_supplicant hits this failure path in real-world
+  use.
 
 **YES**
 
- include/linux/phy.h | 2 +-
+ net/wireless/nl80211.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/include/linux/phy.h b/include/linux/phy.h
-index 5f8d65868e0ff..da2febc6425ed 100644
---- a/include/linux/phy.h
-+++ b/include/linux/phy.h
-@@ -1697,7 +1697,7 @@ static inline bool phy_can_wakeup(struct phy_device *phydev)
-  * phy_may_wakeup() - indicate whether PHY has wakeup enabled
-  * @phydev: The phy_device struct
-  *
-- * Returns: true/false depending on the PHY driver's device_set_wakeup_enabled()
-+ * Returns: true/false depending on the PHY driver's device_set_wakeup_enable()
-  * setting if using the driver model, otherwise the legacy determination.
-  */
- bool phy_may_wakeup(struct phy_device *phydev);
+diff --git a/net/wireless/nl80211.c b/net/wireless/nl80211.c
+index 258580298a283..803f62247b254 100644
+--- a/net/wireless/nl80211.c
++++ b/net/wireless/nl80211.c
+@@ -19415,7 +19415,7 @@ static int nl80211_assoc_ml_reconf(struct sk_buff *skb, struct genl_info *info)
+ 					    IEEE80211_MLD_MAX_NUM_LINKS,
+ 					    NULL, 0, info);
+ 		if (err)
+-			return err;
++			goto out;
+ 
+ 		for (link_id = 0; link_id < IEEE80211_MLD_MAX_NUM_LINKS;
+ 		     link_id++) {
 -- 
 2.53.0
 
