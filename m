@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869402;
-	b=Y+1XJfco+DP6URjsbUQQKeWGOslDWGC8uMtoycEVR0ZIUojmu4rPx2H2KL7mB8aQgWee
-	 zp7ow6PXNVzFScneWOlncDR71QDt+L802FdMUieqCI64zMEVEg8yWMrIWAhSV1Vo9B0W4
-	 RqN4LFje0wOLJS6ZTn6z2c4DCO1Vz/8RKvV3N4kVC9MhAAnNRrJ9GAtdOv3vs0W4zQMXU
-	 5uU8xkCSR+GhZCz2ODSlHy9M4OtreBSAcc5AqlMa5P+NYI2G/Jigu3l9Qi0R8ibm+Ethq
-	 PiWi7XE0NaoSfNF3UwogMQcO11P+g0VxfF170ix2e0JxqEdw840tSPPP8M17VRZ99AQ==
+	t=1797869405;
+	b=IlduMQZRX7eq3wNyIoBDayGPK+/ELTqEkv3sOOTRCG0rJksxMQDz8fYr6G+WKZEzGe7i
+	 r3tsWsd9zObfQJQNLjviA+QYl2cb3DyxvN+xR8ueGRJaVRHigRXfGqzp1kGbtgoJ4NQsr
+	 9cWF0S+mNTmO5Vi1pqpTkicriIC+J8mN1txS4tTbUXkX6RQXGtoXHiOKpv6+cnQZQcuJ6
+	 jzfMYNFy3SHj57aA8dG7u6CQhuPAvx4Xnty1/hPFHbLhHJi1IafcYst7OindPgot77mtg
+	 zPrhkfW5B7z4ohz8IUZg1M1BPHf4F52XILM/JjnC7Zy4xyugdCNgW/waEXaGAnSMQHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869405;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Lq4hrt+VrkxXYqSi40nn51r3KhbetWoMatQNZKFrQrU=;
-	b=JgjLIRsZ5fBEtfUsmV4e2cSk7en9YGcesFooP3wckCswQCHyxob5s1LSFjoIl/49wAYP
-	 3E5IUcMlCREyzNs5LuphU+EcfPOUCnkH2jjokaBMN0e8g4f3/mar8gObhbTua3AX49uB+
-	 Br/6FAO5yiMn0pGAK/mrqqpCPo+eZKSQXGCABwKdZiKqx9Mc1VhXVOJuVc311iOWAAwd/
-	 mxed8zth39ZedqmYPzAoxOEWaowWKDnVcwjXCzzKdx6zFO+ZO2KRDfDId/8TGbMGxs/O5
-	 A+gXSZPRDEZgt9g7nzxus2H9tGE37aPhwh24eEdyYJo1ES+G5rUWxsOd4rlD9W4V9Yg==
+	bh=gbf33dc3t/2vKKl/B9ZwRDzHOGpzbFsxQz+AjVOc8wE=;
+	b=0JdjSKwEtDfF8hXmLzvTrQHAN3j9T4r5iRmvOgeBf9q7vODkQSOj3Boh9vrz5D327ADY
+	 cPyVvP/9aLJwgx/lBiAYKJfTT6qt6ZauoE1hhcSC/cfzbmlYPuJ9wlnyTajP13TQytNVj
+	 psbN1px/zEA24mqsPgvXJzSyPPLAnSJ3QqQXxm2M48wIeqMI53r/jxEZjIFw4mTlGOBxk
+	 PADNwGqazbs/uVtCkDQFnQglqWs0Vj1M5s19cfwDIe8u/SZAe66ln4oYuqeEVm+2ZdWR0
+	 YBVQhccVsul9qEDFTgwcQZ/wtggdlqFUnl7CLpZGML1oUKErL2zde176XxUf9qv/ivA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aU7owPFI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w5Xb12O6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9E79606A31A;
-	Mon, 21 Dec 2026 16:10:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A1F6606A31A;
+	Mon, 21 Dec 2026 16:10:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aU7owPFI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C7DB1F000DA;
-	Mon, 21 Dec 2026 16:10:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w5Xb12O6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACE831F000D9;
+	Mon, 21 Dec 2026 16:10:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869402;
-	bh=Lq4hrt+VrkxXYqSi40nn51r3KhbetWoMatQNZKFrQrU=;
+	s=korg; t=1797869405;
+	bh=gbf33dc3t/2vKKl/B9ZwRDzHOGpzbFsxQz+AjVOc8wE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aU7owPFIm/XuTsBLj7qgD1fnPk6AGntPAq7/1wKgbXahAeiS5Z9Ihe0HMA0dx8Jhv
-	 1KGw4nCbpUmPKZSh2tcjLpezwADe9Q1K50YViVwVV3uoKpNezzUGaylABOtCHe5dEO
-	 wY1gVCCEbXby42IoVUa8v5Eh1TP6UnEGJ7WmvKIA=
+	b=w5Xb12O6x3cKqoYR+WNEUtiwlz9AaBLe8xdPDnomQudoK0OYzjGerGIFYib5oYssy
+	 j656juRB6AIBn8GNiMzB1jhdjM4oe2ODRqeaAs9zmqd64hGVFlWY81gn/cJCp+3Ryg
+	 3ITxuU/UY7k+yb8TMMn46iYopAQHzL2ke/qdXpfU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Pavee Zheng <pavee.zheng@gmail.com>,
-	Tejun Heo <tj@kernel.org>,
+	Amir Goldstein <amir73il@gmail.com>,
 	"Christian Brauner (Amutable)" <brauner@kernel.org>
-Subject: [PATCH 6.18 022/336] writeback: pin bdi in inode_switch_wbs_work_fn() for root wb
-Date: Mon, 21 Dec 2026 16:49:23 +0100
-Message-ID: <20261221155103.837292576@linuxfoundation.org>
+Subject: [PATCH 6.18 023/336] ovl: do not report atomic write limits in statx
+Date: Mon, 21 Dec 2026 16:49:24 +0100
+Message-ID: <20261221155103.860418948@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -68,91 +67,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Pavee Zheng <pavee.zheng@gmail.com>
+From: Amir Goldstein <amir73il@gmail.com>
 
-commit 24f91aae050e10d3744a75bb3c93d357dd54f44e upstream.
+commit 1968af98d3f027aa84a3df72bff6d8cbf62aa679 upstream.
 
-Commit 31c1d19ead2c ("writeback: use a per-sb counter to drain inode wb
-switches at umount") replaced flush_workqueue(isw_wq) in
-cgroup_writeback_umount() with a per-sb counter drained via
-cgroup_writeback_unpin(sb).  However, process_inode_switch_wbs() calls
-cgroup_writeback_unpin(sb) before calling wb_put(new_wb), and
-inode_switch_wbs_work_fn() subsequently calls wb_put(new_wb).
+ovl_getattr() returns the statx of the real file, including the atomic
+write limits and STATX_ATTR_WRITE_ATOMIC.  But overlayfs files do not
+set FMODE_CAN_ATOMIC_WRITE, so a write with RWF_ATOMIC to an overlayfs
+file fails with EOPNOTSUPP.
 
-For non-root cgwbs, inode_switch_wbs_work_fn() grabs a percpu_ref on
-new_wb via wb_get(new_wb), which pins new_wb->bdi until
-cgwb_release_workfn() drops it.  For the root writeback (&bdi->wb),
-wb->refcnt is unused, so wb_get() and wb_put() do not keep bdi alive
-(while wb_put() still dereferences wb->bdi).  Once
-cgroup_writeback_unpin(sb) wakes umount, generic_shutdown_super() can
-unregister and free bdi via bdi_put(sb->s_bdi) -> release_bdi() ->
-kfree(bdi) before process_inode_switch_wbs() and
-inode_switch_wbs_work_fn() finish accessing &bdi->wb:
+fsx enables atomic writes when statx reports atomic write limits, so
+generic/091, generic/263 and generic/760 fail on overlayfs over xfs
+with "dowrite: write: Operation not supported".
 
-  BUG: KASAN: slab-use-after-free in inode_switch_wbs_work_fn+0xf9c/0x1330
-  Read of size 8 at addr ffff00000c632068 by task kworker/0:2/67
-  Workqueue: inode_switch_wbs inode_switch_wbs_work_fn
-  Call trace:
-   __asan_load8
-   inode_switch_wbs_work_fn
-   process_one_work
-  Freed by task 93:
-   kfree
-   release_bdi
-   bdi_put
-   generic_shutdown_super
-   kill_anon_super
-   btrfs_kill_super
+Keep STATX_WRITE_ATOMIC in the result mask, but clear
+STATX_ATTR_WRITE_ATOMIC and the limits, which tells the caller that
+atomic writes are not supported.
 
-In inode_switch_wbs_work_fn(), while list is non-empty every queued
-isw still holds cgroup_writeback_pin(sb) and pinned inodes referencing
-a non-root old_wb, keeping bdi alive. So pin bdi with bdi_get() next to
-wb_get() there and drop it with bdi_put() after wb_put() once all items
-are processed. That keeps the root wb alive as well.
-
-Fixes: e1b849cfa6b6 ("writeback: Avoid contention on wb->list_lock when switching inodes")
+Fixes: 0f9ca80fa4f9 ("fs: Add initial atomic write support info to statx")
 Cc: stable@vger.kernel.org
-Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
-Link: https://patch.msgid.link/20261212-writeback-pin-bdi-root-wb-v1-1-7d677ac2f421@gmail.com
-Acked-by: Tejun Heo <tj@kernel.org>
-[brauner: pin the bdi unconditionally as Jan suggested]
+Signed-off-by: Amir Goldstein <amir73il@gmail.com>
+Link: https://patch.msgid.link/20261214125400.2751010-1-amir73il@gmail.com
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/fs-writeback.c |    7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ fs/overlayfs/inode.c |   12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
---- a/fs/fs-writeback.c
-+++ b/fs/fs-writeback.c
-@@ -579,6 +579,7 @@ void inode_switch_wbs_work_fn(struct wor
- 	struct bdi_writeback *new_wb = container_of(work, struct bdi_writeback,
- 						    switch_work);
- 	struct inode_switch_wbs_context *isw, *next_isw;
-+	struct backing_dev_info *bdi = new_wb->bdi;
- 	struct llist_node *list;
- 
- 	list = llist_del_all(&new_wb->switch_wbs_ctxs);
-@@ -591,9 +592,12 @@ void inode_switch_wbs_work_fn(struct wor
+--- a/fs/overlayfs/inode.c
++++ b/fs/overlayfs/inode.c
+@@ -178,6 +178,18 @@ int ovl_getattr(struct mnt_idmap *idmap,
+ 	generic_fill_statx_attr(inode, stat);
  
  	/*
- 	 * Grab our reference to wb so that it cannot get freed under us
--	 * after we process all the isw items.
-+	 * after we process all the isw items. wb_get() is a no-op for the
-+	 * root wb, so also grab a reference to the bdi. That keeps the root
-+	 * wb alive as well.
- 	 */
- 	wb_get(new_wb);
-+	bdi_get(bdi);
- 	/*
- 	 * In addition to synchronizing among switchers, I_WB_SWITCH
- 	 * tells the RCU protected stat update paths to grab the i_page
-@@ -606,6 +610,7 @@ void inode_switch_wbs_work_fn(struct wor
- 	llist_for_each_entry_safe(isw, next_isw, list, list)
- 		process_inode_switch_wbs(new_wb, isw);
- 	wb_put(new_wb);
-+	bdi_put(bdi);
- }
- 
- static bool inode_prepare_wbs_switch(struct inode *inode,
++	 * Overlayfs files do not support RWF_ATOMIC, so do not report the
++	 * atomic write limits of the real file.
++	 */
++	if (stat->result_mask & STATX_WRITE_ATOMIC) {
++		stat->attributes &= ~STATX_ATTR_WRITE_ATOMIC;
++		stat->atomic_write_unit_min = 0;
++		stat->atomic_write_unit_max = 0;
++		stat->atomic_write_unit_max_opt = 0;
++		stat->atomic_write_segments_max = 0;
++	}
++
++	/*
+ 	 * For non-dir or same fs, we use st_ino of the copy up origin.
+ 	 * This guaranties constant st_dev/st_ino across copy up.
+ 	 * With xino feature and non-samefs, we use st_ino of the copy up
 
 
