@@ -1,57 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875344;
-	b=l8RuHahM1Mk86+2RYLvJbkktO4v8koHtsSUd3F01YQGqoXaw+fkjOIDjf+5bcxL0nnPy
-	 sek9UrafI400tEakodSyGuw9gUueiMr4Qyxssx1i4orsrYZTNup9M7GyMVovGBJVFxm6p
-	 W4LFTF0aHKoO59ojG7HQ+rxGsdNQ5i6EXKfrjT2pwccMzPQLOa4WpsDeAVN31mIsMOa+J
-	 TRbGwp+I00wuJiN30U4KCR4QVO9OBH0AnzHVqAwyV8xLXLjtRt5IG+WyB6oK+ndXriUxL
-	 dPfkmh+zoIhjlBygjM+O5xW5e/pp9CrQSUGkwrfsXcH4F6VkPkPPqmpc2I0PO8wcaqg==
+	t=1797875346;
+	b=Lju8F5EZuOv0BFf7wlC/voqsPINfkNYYZfvgCzDR8pA91n5f7VUrMNwrRl825vHlfcji
+	 1QovtRnRQNNKB0kO+hDzSV8AnUFZipob/Gvs/urRpivfcAGdpuzzYkTwG0lPrybxba5te
+	 Houd/6taJEgmauGvpbO0OC1BB/1mALGaGnRZ/9fcjNozWVnI9Hl83+94cW1VK4ag3SK9h
+	 oNyP7Trhxgc7noVaPy3j5GIoUfrmL58RuZ8xyBdk23bqyP/tTCygUQlE+8ILm0lZDTN8S
+	 1BCt/Dk08R9kelmov8ohIlFeuMtaj4+evOMg6K45OsALzZl070IoOo6N2NBaB0w3Zhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875344;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875346;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=fdyhcRCHiUIYEqaF8T8fYNU6trvRYL3rtevACIg7Kio=;
-	b=EbIPGL6I1P+4bhYImZf2ZLa0I9xaWk1VBzKUCaFptlSQ3L6epN943TQ5QYXwwjpMvYiz
-	 x0Bpe1HCl+MPk7nUTNnGiPsn5jGo7LFL13fa0Yn2e1jTZwFipMNArMjLCTfmPOGciOLeO
-	 HN8mkQMi7xrVmDd1//nhKLGEoI5jG2nicjymcAneED7Gx4uAGbpaL2oPNWasXERrqIJ6o
-	 1PajDOPofzQq8RYYRIAW6dJu8+JKZjvubi+w53O8U9/W9qMjNdsMorTzzsMzvISuoaP6b
-	 im0xhGOOYkZqkoMVDu7+flm0/VXOyugjRfU2oHjJCW9oCXmI8xTYklqtynI3eRoSLmg==
+	bh=RZc9f9YDsoRTdrRdXcavcs9jLxMSm6qU5WVSHZtIzA8=;
+	b=cyC7wJ9xl//HG7rL0yDrGUmnoxh6WnICc23bPXuTnvRC0ZAZ40lc3WCVAlmOi35TMVnW
+	 7Yv4vn0TwjMMU7vxvWyRHK88sVDgtW0bAfKnEWfxYTZXTcALfNI200MU2hSkcSxUPG1TS
+	 mMIMC32q52lpq/2OV3lIIBXLwD3WM328eHHoqlRz4WJxd3AdTC64F//fDp3YExTEWODYR
+	 Xb8RZj9BQUxiPPFeavSwSDLgV0EMol5eiyDFQe04Tq0vGNhiSw5AiAaBwlixBq3IPi7mR
+	 obgjGniWFRm5WogUOYpEzfY3xNO7rHeodI+wKAyE6htLEWGLCpdPGgotB37lFJPp12Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQylwAoN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfF9lRuB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 787E761A5DA3;
-	Mon, 21 Dec 2026 17:49:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B7EA606BA67;
+	Mon, 21 Dec 2026 17:49:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQylwAoN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 764961F000DB;
-	Mon, 21 Dec 2026 17:49:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfF9lRuB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE8421F008B4;
+	Mon, 21 Dec 2026 17:49:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875344;
-	bh=fdyhcRCHiUIYEqaF8T8fYNU6trvRYL3rtevACIg7Kio=;
+	s=k20260515; t=1797875346;
+	bh=RZc9f9YDsoRTdrRdXcavcs9jLxMSm6qU5WVSHZtIzA8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WQylwAoNd2ZmaR7Wr+Leot5X/IN8IovMb4Ta4lrUk0FstPU112rJhpQkMlFC1gSKl
-	 62FbCDXb6JrTszEcM0MMjxQ3wkzgD7zJe0jwdt90iRTCcBkiyMd6BjJ9xUURCrw7pF
-	 2nj5oRLJoIKp0x6bxYFyk4wIa81wvryEMqgems7YQ0V5Gq8EcMd1/rLAqHcF5gIjKn
-	 f+zWF05ggs4tmYDKxGNntgcZN1BsoTk27Hp7Arl85+6l+I3GWb89eA1AVqGTq+XtDQ
-	 Pgu25ZvS55I2OBpGB/4gybIy+9MZ/Zyo9nhQUwXsP9lzG+7yUhceGoQ71nZq684g6g
-	 VVDyR4fMm4blw==
+	b=hfF9lRuBRQb09CLl7ySHw6WaWVe0+u3XzRzIRW1KNqvYOzmuiLYPUeyrfe7v7e6ZW
+	 1BfwsJ/3yeOyJhvdqoPsGgoY13limWdhDLPs9tuNMTONbkSIcAOXgj+yo86TgEa+Ab
+	 F3PSSV5bXhAvX6rVNdd9ccPSr/nNWvirwMtheTb5ypa407lga9YKcnZgFtUfTLb2G1
+	 aWhSSyJLTaWq01KHNf9ex/W4/Ij6uWcdL81/qulSUH8Q9G//ddBQzQNsEHChlwrh3X
+	 jg1Eb6PIcMMp3cu2z/CnHnYpvUimi94MGE8On3iwMcVwZHmZZUQsr6oLBXNyBbKWRw
+	 ZpLdz91H2sqrg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
-	Ivan Vecera <ivecera@redhat.com>,
+Cc: Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	corbet@lwn.net,
-	linux-doc@vger.kernel.org,
+	gregory.greenman@intel.com,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] netlink: specs: dpll: drop the reference to DPLL_MODE_DETACHED
-Date: Mon, 21 Dec 2026 12:08:04 -0500
-Message-ID: <20261221171316.1184659-1169-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] wifi: iwlwifi: trans: don't memset trans::conf when it is still needed
+Date: Mon, 21 Dec 2026 12:08:05 -0500
+Message-ID: <20261221171316.1184659-1170-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,299 +76,336 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 
-[ Upstream commit 863da457b407f84beb8d60f8d13384e2b13e2b13 ]
+[ Upstream commit bd212a6f298841dbc7e74c7726ca5f0e648f322e ]
 
-The lock-status doc tells userspace that DPLL_LOCK_STATUS_UNLOCKED
-can be forced by setting DPLL_A_MODE to DPLL_MODE_DETACHED.
-But no such value has been defined so far. enum dpll_mode has only
-MANUAL and AUTOMATIC. Let's make sure the doc reflects current
-reality.
+Currently, trans::conf is cleared in opmode_leave(), which means that
+in the rest of the remove() it will be zeroed.
 
-Reviewed-by: Ivan Vecera <ivecera@redhat.com>
-Link: https://patch.msgid.link/20260924231211.568213-4-kuba@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+But some of the freeing code still needs some data from it, for example
+the cmd_queue id.
+
+For older devices that their cmd_queue id is not 0, it can cause us to
+free queue 0 as it was a command queue.
+
+A command queue is different from a regular queue, the first has its cmd as
+regular kmalloc'ed memory while a regular queue has it from a
+kmem_cache, so the two should be freed differently.
+
+To avoid that, don't clear the trans::conf, there won't be a new opmode
+anyway in the device's lifecycle.
+
+Reviewed-by: Johannes Berg <johannes.berg@intel.com>
+Link: https://patch.msgid.link/20260930122439.5ea1111fca04.I2214b2bee4d2051f3597d7ab8c7746f521d48cc4@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `863da457b407` to the checked-out **Linux v7.3.6** tree. Its
-DPLL Netlink specification and exported header both tell userspace to
-select `DPLL_MODE_DETACHED`, a constant the header does not define. A C
-compiler confirmed the documented name is undeclared. The patch applies
-independently, and regenerating the header from the corrected
-specification reproduced the patched header byte for byte.
+I recommend backporting `bd212a6f29884` to the checked-out **Linux
+v7.3.6** tree. Its DVM driver uses command queue **4 or 9**, but device
+removal clears that ID to **0** before freeing the transmit queues.
+Teardown then skips the real command queue’s buffers and can pass data-
+queue pointers to the wrong cleanup routine. The one-line deletion
+applies cleanly, and the resulting file exactly matches the version
+posted for review. [DVM queue IDs](/home/sasha/linux-
+cve/drivers/net/wireless/intel/iwlwifi/dvm/commands.h:149) · [Premature
+clear](/home/sasha/linux-cve/drivers/net/wireless/intel/iwlwifi/iwl-
+trans.c:424) · [Queue cleanup](/home/sasha/linux-
+cve/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c:451)
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `netlink: specs: dpll`. Action `drop`. The
-stated intent is to remove an invalid mode reference from the lock-
-status documentation. |
-| 1.2 Trailers | `Reviewed-by: Ivan Vecera <ivecera@redhat.com>` ·
-`Signed-off-by: Jakub Kicinski <kuba@kernel.org>` · `Link:` [original su
-bmission](https://patch.msgid.link/20260924231211.568213-4-
-kuba@kernel.org). These are the complete trailers. |
-| 1.3 Body | The author identifies a contradiction. The description of
-`DPLL_LOCK_STATUS_UNLOCKED` says userspace can force that status by
-setting `DPLL_A_MODE` to `DPLL_MODE_DETACHED`. The mode enum defines
-only `MANUAL` and `AUTOMATIC`. The message gives no affected version,
-crash trace, or user incident. |
-| 1.4 Hidden fix | The documentation bug is explicit. Both diff hunks
-correct that same instruction. |
+| 1.1 Subject | Subsystem `wifi: iwlwifi: trans`. The action is “don't
+memset.” The stated intent is to preserve transport configuration until
+its last consumer finishes. |
+| 1.2 Tags | The committed message has `Reviewed-by: Johannes Berg
+<johannes.berg@intel.com>`, `Signed-off-by: Miri Korenblit
+<miriam.rachel.korenblit@intel.com>`, and the `Link:` below. It has no
+`Fixes:`, `Reported-by:`, `Tested-by:`, `Acked-by:`, or stable `Cc:`.
+The posted version has a `Fixes:` tag examined in step 3.2. [Commit’s
+Link trailer](https://patch.msgid.link/20260930122439.5ea1111fca04.I2214
+b2bee4d2051f3597d7ab8c7746f521d48cc4@changeid) |
+| 1.3 Body | The author describes queue 0 being freed as the command
+queue on older hardware. Command and data queues allocate their command
+buffers differently. The message gives no affected release, crash trace,
+or observed user symptom. |
+| 1.4 Hidden fix | The deletion fixes an allocation-lifetime bug.
+Clearing the queue ID changes which buffers teardown frees. |
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | `Documentation/netlink/specs/dpll.yaml` **+1/−2** and
-`include/uapi/linux/dpll.h` **+1/−2**. Total **+2/−4**. Two
-documentation hunks, zero functions modified. |
-| 2.2 Before and after | The YAML hunk removes the purported way to
-force `unlocked` and retains the description that the DPLL has not yet
-locked to a valid input. The header hunk makes the corresponding edit to
-the kernel-doc comment. The `unlocked` value remains `1`. |
-| 2.3 Mechanism | Incorrect userspace API documentation. The instruction
-names a nonexistent enumerator. Compiling a declaration that uses that
-name against the local header produces an undeclared-identifier error. |
-| 2.4 Quality | The correction is limited to the inaccurate clause in
-both published forms. Parsed YAML differs in one `doc` field.
-Preprocessed headers, including macros, are identical before and after.
-|
+| 2.1 Inventory | One file, `drivers/net/wireless/intel/iwlwifi/iwl-
+trans.c`. One function, `iwl_trans_op_mode_leave()`. Zero additions and
+one deletion. |
+| 2.2 Before and after | Previously, leave canceled restart work,
+cleared the op-mode pointer, zeroed `trans->conf`, and set
+`IWL_TRANS_NO_FW`. The patch removes only the zeroing. Later queue
+destruction can therefore read the configured ID. |
+| 2.3 Mechanism | `iwl_pcie_txq_alloc()` preallocates `entries[i].cmd`
+with `kmalloc_obj()` for the command queue. Ordinary TX commands come
+from `dev_cmd_pool`. At destruction, `iwl_pcie_txq_free()` uses the
+queue ID to select the `kfree_sensitive()` loop. With an ID of 0, it
+skips that loop for queue 4 or 9, then frees the entries array. It also
+runs the loop on queue 0, where a previously used entry can retain a
+data-command pointer. [Command allocation](/home/sasha/linux-
+cve/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c:749) · [Data-
+command pool](/home/sasha/linux-
+cve/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/internal.h:895) ·
+[Data entry assignment](/home/sasha/linux-
+cve/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c:2185) |
+| 2.4 Quality and risk | The deletion restores agreement between
+allocation and destruction without changing locking or an interface. It
+preserves the entire configuration. That matters when assessing op-mode
+restart or reload separately from terminal PCI removal. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | Both incorrect passages trace to `3badff3a25d81`, “dpll:
-spec: Add Netlink spec in YAML,” dated September 13, 2023. It added both
-files with the mismatch already present. Ancestry checks place its first
-mainline release at **v6.7** and confirm it is in this checkout. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer to follow. Blame
-independently identified the introducing commit, whose original header
-already lists the two valid modes. |
-| 3.3 File history | Subsequent changes include `e3f6c65192fe4`, which
-added a device operation to set the working mode. The incorrect
-instruction survived that change. The candidate was submitted as patch 3
-of 3. |
-| 3.4 Author | Jakub Kicinski is listed as a YAML Netlink and general
-networking maintainer. His local history includes DPLL work such as
-`d798162eb364d`, which checks reference-sync pin membership. [YAML
-Netlink maintainers](/home/sasha/linux-cve/MAINTAINERS:30079) |
-| 3.5 Prerequisites | The other series members address pin-frequency
-validation and padding in nested attributes. Neither supplies anything
-this text edit needs. Applying patch 3 alone and regenerating its header
-succeeded. |
+| 3.1 Blame | Both local and upstream-parent blame identify
+`08e77d5edf706` (“wifi: iwlwifi: rework transport configuration”) as
+adding the exact `memset`. Ancestry checks place its first mainline
+release at v6.16 and confirm it is in local `HEAD`. |
+| 3.2 `Fixes:` investigation | The original email names `432a41232ca9`.
+That commit is in this checkout, but its entire change restores
+`n_no_reclaim_cmds` in DVM startup. Its own `Fixes:` points to
+`08e77d5edf706`. The latter commit introduced the premature clear. The
+report attached to `432a41232ca9` concerns firmware-notification
+warnings. [Original submission](https://lore.kernel.org/linux-wireless/2
+0260930122439.5ea1111fca04.I2214b2bee4d2051f3597d7ab8c7746f521d48cc4@cha
+ngeid/) |
+| 3.3 File history | Upstream commit `5567873198b2e` changed the nearby
+transport callback dispatch. The local tree calls the PCIe routines
+directly. Both implementations reach the same configuration clear after
+the callback. |
+| 3.4 Author | Local `MAINTAINERS` names Miri Korenblit as the iwlwifi
+maintainer. Her path-limited history includes transport changes and
+teardown work, including `c99bc4d4e0ba6`, which cancels MLD work before
+freeing the wiphy. [Maintainer entry](/home/sasha/linux-
+cve/MAINTAINERS:13558) |
+| 3.5 Prerequisites | The fix needs no companion patch. `5567873198b2e`
+is absent from local `HEAD`, and the standard upstream diff applies
+successfully with the local dispatch intact. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing list and reports
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID. It
-found one revision, v1, submitted September 24, 2026. Ivan Vecera
-replied with `Reviewed-by`. The retrieved thread contains no objection,
-requested revision, or stable nomination for this patch. [Submission](ht
-tps://patch.msgid.link/20260924231211.568213-4-kuba@kernel.org) · [Revie
-w](https://lore.kernel.org/netdev/c8628f3c-03d6-47df-8f37-
-3dda11123460@redhat.com/) |
-| 4.2 Recipients | `b4 dig -w` confirmed that netdev, DPLL maintainers
-Vadim Fedorenko, Arkadiusz Kubalewski and Jiri Pirko, listed DPLL
-reviewer Ivan Vecera, and YNL maintainer Donald Hunter were included.
-Vecera supplied the recorded review. [DPLL maintainers and
-reviewer](/home/sasha/linux-cve/MAINTAINERS:7914) |
-| 4.3 Bug report | The cover letter attributes discovery to an LLM scan
-of the specification. The commit link leads to the patch submission. The
-archive subject search located the submission and review. A separate
-user incident and the number of affected users remain unverified. [Cover
-letter](https://lore.kernel.org/netdev/20260924231211.568213-1-
-kuba@kernel.org/) |
-| 4.4 Series | Patch 1 widens a pin-frequency check. Patch 2 declares
-padding in nested attributes. Patch 3 corrects the lock-status prose.
-The local standalone application confirms their independence for this
-backport. [Series](https://lore.kernel.org/netdev/20260924231211.568213-
-1-kuba@kernel.org/) |
-| 4.5 Stable discussion | Searches of the stable archive for
-`DPLL_MODE_DETACHED` in the subject and as a general term returned no
-hits. No stable-specific rationale entered the decision. |
+| 4.1 Submission and revisions | `b4 dig` matched the patch by patch ID
+as **2/5**, posted September 30, 2026. `b4 dig -a` returned v1 only. The
+nine-message thread has no reply to patch 2. All four replies concern
+patch 3. No objection, later revision, or reviewer stable nomination for
+patch 2 was identified. [Archived thread](https://lore-
+kernel.gnuweeb.org/linux-wireless/20260930122439.5ea1111fca04.I2214b2bee
+4d2051f3597d7ab8c7746f521d48cc4@changeid/) |
+| 4.2 Review | `b4 dig -w` and the original headers identify Miri
+Korenblit, `linux-wireless@vger.kernel.org`, and Johannes Berg. Berg
+supplied the review and is listed locally as a mac80211 maintainer.
+[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:15661) |
+| 4.3 Bug report | The commit link leads to the submission. I found no
+separate report, affected-user count, or hardware test result for this
+issue. Syzbot CI lists the series as **skipped**. [CI
+record](https://ci.syzbot.org/series/027f82dc-
+fe73-4ded-b695-d30136cec581) |
+| 4.4 Series | The siblings address an RSS debugfs divisor, a 320 MHz
+regulatory flag, a firmware command, and VHT reporting. None supplies
+code required by the deletion. [Series overview](https://lore-
+kernel.gnuweeb.org/linux-wireless/20260930122439.f8a1ea3af242.I282fab02a
+b2f183633df0f070229fb5a2d5c9ec3@changeid/T/) |
+| 4.5 Stable discussion | Indexed searches found no stable-specific
+discussion of this defect. Direct stable-archive queries returned HTTP
+403 or were inaccessible, so the broader archive result is inconclusive.
+|
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | Neither hunk modifies a function. The header hunk sits
-in the comment introducing `enum dpll_lock_status`. |
-| 5.2 Callers | Inapplicable. The changed text has no kernel callers. |
-| 5.3 Callees | Inapplicable. Neither edited passage executes or calls
-anything. |
-| 5.4 Reachability | The relevant path is specification → generated UAPI
-header → userspace developer. Regeneration verified the first link. A
-compiler check against the exported header demonstrated the consequence
-of following the instruction. |
-| 5.5 Similar references | A scoped search of documentation, headers,
-DPLL drivers, and YNL tools found the invalid name only in the two
-edited passages. The DPLL driver guide describes manual and automatic
-operation. [Driver guide](/home/sasha/linux-cve/Documentation/driver-
-api/dpll.rst:78) |
+| 5.1 Function | `iwl_trans_op_mode_leave()` is the only modified
+function. |
+| 5.2 Callers | There are seven direct call sites. DVM and MLD each call
+it from startup error handling and normal stop. MVM calls it from
+startup error handling, deferred MEI startup failure, and normal stop. |
+| 5.3 Callees | The local function calls `might_sleep()`, selects the
+generation-specific PCIe leave routine, then synchronously cancels
+delayed restart work. The legacy PCIe leave routine disables interrupts
+and synchronizes IRQs. Queue storage survives until transport teardown.
+[PCIe leave](/home/sasha/linux-
+cve/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/trans.c:1845) |
+| 5.4 Reachability | `iwl_pci_remove()` calls
+`iwl_pcie_gen1_2_remove()`, which calls **`iwl_drv_stop()` before
+`iwl_trans_pcie_free()`**. DVM stop invokes the affected leave function.
+Transport free subsequently calls `iwl_pcie_tx_free()`, which iterates
+the allocated queues. Administrative PCI unbind reaches this ordinary
+removal path. [Removal ordering](/home/sasha/linux-
+cve/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/trans.c:4385) · [DVM
+stop](/home/sasha/linux-
+cve/drivers/net/wireless/intel/iwlwifi/dvm/main.c:1551) · [Queue
+iteration](/home/sasha/linux-
+cve/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c:647) |
+| 5.5 Similar patterns | Gen2 teardown also compares the queue ID
+against `trans->conf.cmd_queue`. MVM configures command queue 0, so
+clearing that particular field does not change MVM’s queue number. DVM
+explicitly configures 4 or 9. The driver-wide search found one whole-
+configuration clear. [Gen2 teardown](/home/sasha/linux-
+cve/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx-gen2.c:903) · [MVM
+queue constant](/home/sasha/linux-
+cve/drivers/net/wireless/intel/iwlwifi/fw/api/txq.h:35) |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Local defect | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The Makefile agrees. Both files at this revision contain
-the incorrect instruction. [Specification](/home/sasha/linux-
-cve/Documentation/netlink/specs/dpll.yaml:32) · [Exported
-header](/home/sasha/linux-cve/include/uapi/linux/dpll.h:32) |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check
---verbose` accepted both hunks. The exact patch also applied to
-temporary copies of the two files from `HEAD`. No adjustments were
-needed. |
-| 6.3 Equivalent fixes | A path-limited literal history search found
-only the introduction of `DPLL_MODE_DETACHED` in these files. Direct
-inspection confirms the defect persists in both. |
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138e`. The premature clear is present at line 424. |
+| 6.2 Application | `git apply --check` passed for the upstream commit’s
+normal diff, with an 11-line offset. The supplied 20-line-context
+rendering fails on surrounding callback differences. Applying the normal
+diff to a temporary copy produced blob `486752d4da75`, exactly the
+posted patch’s result. No source adjustment is needed. |
+| 6.3 Equivalent fixes | The local file still clears the configuration,
+and the later free still reads the cleared field. Path-limited history
+and direct inspection found no intervening fix for this teardown. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. It affects readers
-of the DPLL Generic Netlink interface documentation. The common Netlink
-implementation is outside the diff. |
-| 7.2 Activity | The latest 20 path-limited DPLL commits include
-reference-sync validation and several `zl3073x` driver fixes. The
-subsystem is active, while blame dates this particular wording to the
-original specification. |
+| 7.1 Criticality | **IMPORTANT**, scoped to the Intel PCIe wireless
+driver. The demonstrated nonzero-queue case is DVM-specific. |
+| 7.2 Activity | The latest 20 local iwlwifi commits include ongoing
+maintenance. Examples are `13107a8c842e9` in MLD and `a94f50d95ba33` in
+MVM, both dated November 23, 2026. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Affected population | Userspace developers and other readers
-consulting the DPLL specification or generated header for the meaning of
-`UNLOCKED`. |
-| 8.2 Trigger | A reader follows the documented instruction and uses the
-named constant. The compiler failure is deterministic and requires
-neither hardware nor kernel privileges. How often anyone encounters it
-in practice is unverified. |
-| 8.3 Severity | **LOW.** The verified consequence is incorrect
-programming guidance and an undeclared identifier in code that follows
-it. The patch changes no executable kernel path. |
-| 8.4 Risk and benefit | **Modest benefit, very low regression risk.**
-The change removes an impossible instruction from both sources users
-consult. The generated-header and preprocessing comparisons verify that
-the correction preserves the C interface. |
+| 8.1 Population | Users of DVM hardware with `CONFIG_IWLWIFI` and
+`CONFIG_IWLDVM` enabled. The workspace’s current build configuration
+disables iwlwifi, but the release tree supports it. [Driver
+configuration](/home/sasha/linux-
+cve/drivers/net/wireless/intel/iwlwifi/Kconfig:66) |
+| 8.2 Trigger | Removal after TX queues have been allocated. The queue-
+ID mismatch follows from teardown order and requires no race. A wrong
+free on queue 0 additionally depends on its entries containing pointers.
+The verified sysfs unbind control is owner-write-only (`0200`). I found
+no evidence of an unprivileged trigger. [Unbind
+implementation](/home/sasha/linux-cve/drivers/base/bus.c:235) |
+| 8.3 Severity | **HIGH**. Teardown loses the real command queue’s
+preallocated buffers and can incorrectly free a data-command pointer. A
+field crash, panic, or security exploit was not verified. |
+| 8.4 Trade-off | **High benefit on affected devices, low backport
+risk.** The exact posted result builds and passes an isolated leave-
+state test. The remaining test gap is hardware teardown and op-mode
+reload. The local core supports startup retries and re-registration, so
+the author’s lifecycle rationale is strongest for terminal PCI removal.
+DVM startup explicitly sets its queue ID before entering the transport.
+[Retry logic](/home/sasha/linux-
+cve/drivers/net/wireless/intel/iwlwifi/iwl-drv.c:1580) · [Re-
+registration](/home/sasha/linux-
+cve/drivers/net/wireless/intel/iwlwifi/iwl-drv.c:2063) · [DVM
+setup](/home/sasha/linux-
+cve/drivers/net/wireless/intel/iwlwifi/dvm/main.c:1352) |
 
 ### Phase 9 — Synthesis
 
-**9.1 Record:** The local defect, compiler diagnostic, subsystem review,
-clean standalone application, and exact header regeneration favor
-backporting. The limiting factor is severity. The observed failure
-concerns source code written to follow incorrect documentation. User
-incidence is unknown.
+**9.1 Record:** The case for backporting rests on the verified
+allocation/free mismatch, the ordering of ordinary device removal, the
+independent review, and a clean one-line application. The main concern
+is that the deletion retains every configuration field across other
+leave paths. Hardware behavior across reload, field incidence, and any
+separate stable-list discussion remain unverified.
 
-**9.2 Record:** The six requested criteria evaluate as follows. The
-local stable rules distinguish trivial edits without user benefit from
-corrections with a concrete benefit. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8)
+**9.2 Record:** Assessment against the requested stable criteria and the
+[local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:8).
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| 1. Obviously correct and tested | **PASS** | The enum contradicts the
-removed instruction. Local compiler, parsed-YAML, and header-generation
-checks passed. |
-| 2. Fixes a real user-facing bug | **PASS** | The exported
-documentation directs readers to use an identifier the exported header
-cannot resolve. |
-| 3. Fixes a serious runtime issue | **FAIL** | Low-severity
-documentation defect. |
-| 4. Small and contained | **PASS** | Two hunks, +2/−4, covering one
-description and its generated copy. |
-| 5. No new features or APIs | **PASS** | The sole parsed YAML
-difference is prose. The preprocessed C interface is identical. |
-| 6. Applies to the local tree | **PASS** | Both hunks apply cleanly to
-`v7.3.6` without the sibling patches. |
+| 1. Obviously correct and tested | PASS | The allocation and
+destruction predicates agree after the change. The patched translation
+unit compiled, and six isolated state checks passed with PCIe and
+workqueue calls stubbed. |
+| 2. Fixes a real user-affecting bug | PASS | Normal removal of an
+initialized DVM device reaches the incorrect free decision. |
+| 3. Important issue | PASS | Lost command buffers and a possible
+invalid free during kernel driver teardown. |
+| 4. Small and contained | PASS | One deletion in one driver function. |
+| 5. No new feature or API | PASS | The diff removes one `memset`. |
+| 6. Applies to this tree | PASS | Clean application produced the
+reviewed postimage. |
 
-**9.3 Record:** The requested **incorrect-documentation exception**
-applies. The benefit is concrete because the removed text specifies an
-operation userspace cannot express with the documented constant.
+**9.3 Record:** No exception category is needed. This is a driver
+memory-management fix.
 
-**9.4 Record:** Backport the standalone correction to `v7.3.6`.
+**9.4 Record:** The verified teardown defect and the small, directly
+applicable correction justify backporting to v7.3.6.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the candidate by path-limited subject search. Read its
-complete commit message and trailers with `git log` and `git show`. |
-| 2 | Inspected `git show --numstat --patch` and both local enum
-definitions. Confirmed the two hunk counts, the retained numeric value,
-and the absence of function changes. |
-| 3 | Blamed both passages, inspected the introducing commit and its
-original header, and ran `git merge-base --is-ancestor` against release
-tags and `HEAD`. Examined path-limited file, author, and subject
-histories, sibling commit stats, and `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the eight-message
-thread and checked the review reply. Direct browser access failed and
-raw HTTP returned 403. `b4` retrieved the thread, and `lei`
-independently found the submission and review. Exact-term stable archive
-searches returned no matches. |
-| 5 | Inspected hunk boundaries, the header’s generation notice, YNL
-generation code, and the driver guide. Scoped `git grep` and `rg`
-searches found the two incorrect references. |
-| 6 | Checked `git describe HEAD`, the Makefile, both files at `HEAD`,
-path-limited literal history, and `git apply --check`. Applied the patch
-to temporary copies. A final diff confirmed both checkout files remained
-untouched. |
-| 7 | Read the DPLL and YNL ownership entries and the most recent 20
-commits scoped to the DPLL subsystem and specification. |
-| 8 | Compiled a reference to `DPLL_MODE_DETACHED` and confirmed the
-undeclared-identifier diagnostic. Compared parsed YAML and preprocessed
-headers including macros. Ran the checkout’s YNL generator against the
-patched spec and compared its output byte for byte with the patched
-header. |
-| 9 | Read the checkout’s stable rules, verified mainline ancestry, and
-applied the requested documentation exception. Real-world incident
-frequency and the existence of discussion under unrelated search terms
-remain unverified and did not determine the verdict. |
+- **Phase 1.** Checked the repository root, project-memory location,
+  Makefile, exact tag, and `HEAD`. The matching project had no memory
+  directory. Located the candidate by a file-scoped subject search and
+  read its complete Git message and trailers.
+- **Phase 2.** Used `git show --numstat --patch`, the parent source, and
+  `git show --check` to verify the single deletion. Read the local
+  allocation, TX entry assignment, reclaim, pool-release, and queue-
+  destruction code.
+- **Phase 3.** Blamed the changed lines in both trees, inspected
+  `08e77d5edf706`, `432a41232ca9`, and `5567873198b2e`, and checked
+  ancestry against `HEAD` and release tags. Examined path-limited file,
+  function, and author histories and both maintainer entries.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. The `-m` fetch
+  returned HTTP 503. A direct download of the canonical Lore mbox
+  succeeded, allowing inspection of all nine messages. Cross-checked the
+  public mirror and CI record. Stable-list searches were inconclusive.
+  An optional vendor-history page also could not be fetched.
+- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
+  source reads to enumerate the seven call sites, trace PCI removal
+  through DVM stop and TX destruction, compare generation-specific free
+  routines, and verify queue constants.
+- **Phase 6.** Checked the local file and scoped history for an
+  equivalent fix. Tested both diff context sizes, applied the normal
+  diff in a temporary copy, and verified the before/after blob IDs
+  against the posting. The checkout’s driver source was unchanged.
+- **Phase 7.** Inspected the driver’s Kconfig, Makefile, maintainer
+  entry, and latest 20 path-limited subsystem commits.
+- **Phase 8.** Traced driver-core unbind permissions and PCI callback
+  dispatch. Built the patched `iwl-trans.o` separately against the
+  checkout and confirmed it contains `iwl_trans_op_mode_leave`. An
+  isolated test of the patched function preserved IDs 0, 4, and 9 across
+  both dispatch branches and verified op-mode detachment, work
+  cancellation, and the no-firmware state. No hardware test was run.
+- **Phase 9.** Compared the verified defect, test scope, diff size,
+  upstream history, and local applicability with
+  `Documentation/process/stable-kernel-rules.rst`. The recommendation
+  does not depend on an assumed crash or an unverified nomination.
 
 **YES**
 
- Documentation/netlink/specs/dpll.yaml | 3 +--
- include/uapi/linux/dpll.h             | 3 +--
- 2 files changed, 2 insertions(+), 4 deletions(-)
+ drivers/net/wireless/intel/iwlwifi/iwl-trans.c | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/Documentation/netlink/specs/dpll.yaml b/Documentation/netlink/specs/dpll.yaml
-index 64a45088c0273..16cf8a7561cf7 100644
---- a/Documentation/netlink/specs/dpll.yaml
-+++ b/Documentation/netlink/specs/dpll.yaml
-@@ -31,8 +31,7 @@ definitions:
-       -
-         name: unlocked
-         doc: |
--          dpll was not yet locked to any valid input (or forced by setting
--          DPLL_A_MODE to DPLL_MODE_DETACHED)
-+          dpll was not yet locked to any valid input
-         value: 1
-       -
-         name: locked
-diff --git a/include/uapi/linux/dpll.h b/include/uapi/linux/dpll.h
-index 85b898b1db5ee..8c71fc3f98634 100644
---- a/include/uapi/linux/dpll.h
-+++ b/include/uapi/linux/dpll.h
-@@ -29,8 +29,7 @@ enum dpll_mode {
- /**
-  * enum dpll_lock_status - provides information of dpll device lock status,
-  *   valid values for DPLL_A_LOCK_STATUS attribute
-- * @DPLL_LOCK_STATUS_UNLOCKED: dpll was not yet locked to any valid input (or
-- *   forced by setting DPLL_A_MODE to DPLL_MODE_DETACHED)
-+ * @DPLL_LOCK_STATUS_UNLOCKED: dpll was not yet locked to any valid input
-  * @DPLL_LOCK_STATUS_LOCKED: dpll is locked to a valid signal, but no holdover
-  *   available
-  * @DPLL_LOCK_STATUS_LOCKED_HO_ACQ: dpll is locked and holdover acquired
+diff --git a/drivers/net/wireless/intel/iwlwifi/iwl-trans.c b/drivers/net/wireless/intel/iwlwifi/iwl-trans.c
+index 73aae11250421..486752d4da75c 100644
+--- a/drivers/net/wireless/intel/iwlwifi/iwl-trans.c
++++ b/drivers/net/wireless/intel/iwlwifi/iwl-trans.c
+@@ -421,7 +421,6 @@ void iwl_trans_op_mode_leave(struct iwl_trans *trans)
+ 	cancel_delayed_work_sync(&trans->restart.wk);
+ 
+ 	trans->op_mode = NULL;
+-	memset(&trans->conf, 0, sizeof(trans->conf));
+ 
+ 	trans->state = IWL_TRANS_NO_FW;
+ }
 -- 
 2.53.0
 
