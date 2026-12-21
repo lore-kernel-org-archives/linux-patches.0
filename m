@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875320;
-	b=b23tghyISJ2nzriP3IaiWapT1gM1yKZfpUgYzoa0ZCHZ+LUvpCkViHOkBXEJXoQ7PPrC
-	 AFwiughViUd9/BEgFeeXd4NI8bmeAqxKNwxD4BVXY6AJOVag10LXil9fZCquOVulr9+iO
-	 sdrqkDWkvr2/WVUcs4k/lfgIOU8Cp7xzhNCovNXAyP/BKjg9G+6XrxViiFh/YAJJ1m4o1
-	 X3oYAuhSmE33PmEjL/2X1SNYGR8eG8XhKKS4QOsoptjRRawZOvZpXiMLZhWsBr4eTQbWw
-	 K1iHFKtPEkA/vhlqdxTCZm6PKPdUYiNG6rSrIwOBn5uOWMJg/WsSHxbceZXw8cUXiLQ==
+	t=1797875322;
+	b=gQLHISCKjzT9jA2Q4K5qJSNasoDt4P2RV8YpLCjdRilLFFuealJBm2G3XuiqOdLLNFua
+	 WBS+WnyEBlM5l9rfmHFC3CENaodm9nHXGY4LsMxDYOnEjOFiApnJ1Se1GUQ8/ETR8N5R6
+	 fzLUAhxA3rk9ZHCcoBiHBDGMWAKPPzt7vmD4CuocmOkyEbbR+M0nOTJN4PpQV0TWq/9gm
+	 lu5AnCO/5c9MrlKadHdVZhZXa+TAtaf6wgZChCAplkD2Rkf7ZQynUrTJHiN/XSIaow6oD
+	 ejxFABdAUz+b/0Z4TJAYLte4z4YwMLx0E66DhfzSg6F0i61yeJaBlZpDK8C/DUiEIIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875320;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875322;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=3DuvlI1wRU8YtyekL3lHrTY6oYiIH00kREqDboogigc=;
-	b=jdJAIWFX6xIYB0PAyxAJmCeM0+LQIXu33sy82X3jZawKETBYUeUYrXlAmA52Ji3ijQZY
-	 o1tHdKQHaTiC3JNHKz5ewosaU+65SK4yulOXapPulOo5SLTh07O58TAd6M0zNqEuGSfMx
-	 5CfoxHksg2ku3f649KRCu6GYDbDTYdXTuGyJJpXXY/XeCTkDj3Ii3EnEUUXcWQIux10Zg
-	 RNydcf55kTOGMoM80ryMQfEFoY7BpQelHcLnVRveC/nvdbNj9kwadQIKo0HX+7yRiizsB
-	 1oULlvUU3i3Emw9bmWZ7Xg/j7+Yxlmiw8oJ1WXu2pDhUk2v4hKiJe5KIsG4s2QqFicQ==
+	bh=o3G2FSMhn3GvZ85p94Tb3/U6BDIFKPvoUwguKbWz3rc=;
+	b=ZBpARMrJ+ObZNR1FJO2asIOiIKUKt6xDAliMSD6b14PyS/qZNP2m58GkJkhZgCuLMydZ
+	 PqNCauKMkIRC1UUClZyfKgQ7v1xQglw3JP593P0IbjV8McDY3cB8qQ5h+JnG8cnxIXpd4
+	 JZMTECZCBUa7iF3xvrM9o1k9pnysXIg2cDdZZvSPfy/32eyl9MlghHiyGtuC0Vdbd9KjC
+	 bajImPXjqN/dCwPwcsW73TD8Szk8F2RkH68FQXQNnfiS4XWL0lA+IhFdFk71NZYe8MBGb
+	 6hF2dtUK8o6nH4/GvkdleEqMwMmaEhW91Wf1q6ai4iNwT4JWekbtx2JUy0lz6fDW/lQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V7anxuhS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DYLqM0Kx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 992A86074FBE;
-	Mon, 21 Dec 2026 17:48:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B416761A1ACC;
+	Mon, 21 Dec 2026 17:48:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V7anxuhS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 804621F000DB;
-	Mon, 21 Dec 2026 17:48:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DYLqM0Kx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 264B41F000DA;
+	Mon, 21 Dec 2026 17:48:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875320;
-	bh=3DuvlI1wRU8YtyekL3lHrTY6oYiIH00kREqDboogigc=;
+	s=k20260515; t=1797875322;
+	bh=o3G2FSMhn3GvZ85p94Tb3/U6BDIFKPvoUwguKbWz3rc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=V7anxuhSQde8ivYw8zqGMyK4K5iJvGmmITjfbUZYx5heM6Q5pT+NY0zbnoLy4bz+F
-	 AXWg40ZD8ydh6Cp9rlifvMOqkGpoDo3wl95bkjYttvaX3n/jIpmTtZsymJ/HBCegxk
-	 7rOo/+3FvM8fBM1+s21uUPFVAiloI3j8TCFt109VagkNNJ0ztWnPFCivJp8XIv7rOA
-	 xB3ee9yce9hMvBHM22/9Sl41P14jf1dwUfGW7pm68MXJP2aMNKWFCOhpVvZtdZMhp8
-	 ljCDgquAVe2Y+2Zyq+ybFx63vKxSC0DjDZscJpbBABvKhLNJRUxye2OS0xSYEz9DqM
-	 otXYYbOhHyI3Q==
+	b=DYLqM0Kx3Ahfme3924u7CaewgrDStHSd3ZXWc+SNJYCbmJ+EcAh0wGB3NTETtPYlf
+	 RAdOnk3h4o37XYfh1J5NBHBAkB/1EPHocYgGF/IVSjKYY8lVarwLLkE1qQ5IdvMdc9
+	 KB9ouGD9gjzr9oqUJOcdwQeljeOO4XJvnbcg+bakLUosE3qSB/JvU6Os2gsxAoDQF/
+	 YZKLid5gVxtiWg1FwAaLohWgixRwhNns+wSk+/NLns0T6fvMn+R4jx26qDxOvxNWTM
+	 c+Ak/sWCvGiK3YAi0Zfr4veeTpCGJaCMzB4OiQhSGFLfnsvb3Bhxw1IgBm6Ss2YwaP
+	 pQEdGNZZ3GOJA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Cen Zhang <zzzccc427@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Shaojie Sun <sunshaojie@kylinos.cn>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	lizefan.x@bytedance.com,
+	hannes@cmpxchg.org,
+	shuah@kernel.org,
+	cgroups@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: opl3: Clear voice channels before freeing their sets
-Date: Mon, 21 Dec 2026 12:07:50 -0500
-Message-ID: <20261221171316.1184659-1155-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] selftests/cgroup: don't crash on a truncated mount entry in cg_find_root()
+Date: Mon, 21 Dec 2026 12:07:51 -0500
+Message-ID: <20261221171316.1184659-1156-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,318 +73,300 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Cen Zhang <zzzccc427@gmail.com>
+From: Shaojie Sun <sunshaojie@kylinos.cn>
 
-[ Upstream commit 02b1d5127f37683448ef35798b3a6310d1d38761 ]
+[ Upstream commit 94e32742e8199f650e9456c4a92dfe5cefb59ba5 ]
 
-The card-owned OPL3 voice array survives sequencer-driver unbind, but
-its chan pointers refer to the native or OSS port's channel set. Neither
-port's private_free callback clears those pointers before freeing its set.
+cg_find_root() parses /proc/self/mounts with strtok() and assumes that
+every field group it walks over is a complete "device mountpoint type
+options freq passno" tuple.  That only holds while the buffer is big
+enough for the whole file: if the buffer is too small, the last tuple is
+cut short, strtok() returns NULL for the missing fields, and the
+strcmp(type, ...) and strstr(options, ...) calls that follow dereference
+it.
 
-A direct NOTEON in the initial SYNTH mode can leave a voice allocated
-without a subscription. Even with fix_dur zero and no timer, unbind and
-rebind followed by direct PITCHBEND can read the old channel:
+The current buffer is 10 * BUF_SIZE, so reaching this needs a mount table
+over 40K, but the crash is easy to hit in a sandbox: with BUF_SIZE
+overridden to 6, which leaves a 60-byte buffer, cg_find_unified_root()
+segfaults instead of failing.
 
-  Sequencer driver unbind/rebind      Direct PITCHBEND
-  -----------------------------      ----------------
-  snd_seq_delete_kernel_client()
-    port_free()
-      free channel set
-  snd_opl3_seq_probe()
-    allocate new channel set
-                                     snd_opl3_pitch_ctrl()
-                                       snd_opl3_update_pitch()
-                                         old voice->chan is non-NULL
-                                         snd_opl3_calc_pitch()
-                                           read freed channel
+Stop parsing as soon as a field is missing.  Nothing follows a truncated
+entry, so there is nothing to parse after it either.
 
-Clearing only note_off_check or the voice state does not protect this
-path: snd_opl3_update_pitch() tests the channel pointer itself.
-
-Key off active voices before clearing their channel pointers, delayed-
-note flags and state under voice_lock. Direct events need no
-subscription, so port deletion need not call synth_unuse() to reset the
-hardware. Merely marking a keyed-on voice off would retain hardware
-KEYON and cause a later note to miss the key-on transition. Reuse
-snd_opl3_kill_voice() before either channel set is freed.
-
-Visit higher-numbered voices first. In initial SYNTH mode, direct
-NOTEON events map channels to fixed voices without reserving them through
-the allocator: a 4-op primary can coexist with an independently keyed-on
-2-op partner at voice + 3. Killing the primary clears that partner's
-software state without keying off its register. Ascending cleanup would
-then skip the partner. Retiring the partner first guarantees its key-off
-before the primary can change its state, on both register banks.
-
-The lock also excludes a timer or pitch update already using a voice.
-Both private_free callbacks must do the cleanup because an in-flight OSS
-event can refill the shared voice array after the native port has been
-drained and freed. That event can only reference its own still-live set;
-the OSS callback's final cleanup retires that reference before freeing
-its set as well.
-
-Assisted-by: LLM
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/pm-pmb-4552c4e605507d8d9b16-v9-70247b8436e10e26d324-2@gmail.com
+Signed-off-by: Shaojie Sun <sunshaojie@kylinos.cn>
+Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Recommendation: **YES** for v7.3.6. This is a real, long-standing use-
-after-free with an 18-line fix that applies cleanly and only runs when
-the sequencer client is torn down.
+**Backport `94e32742e8199` to the checked-out v7.3.6 tree.** Its cgroup
+selftests contain the unchecked mount parser. The patch applies cleanly
+and prevents a userspace test process from segfaulting during root
+discovery. I tested the guard with v7.3.6’s own `read_text()`
+implementation, including valid cgroup v1 and v2 entries and reads that
+ended partway through an entry. [Local parser](/home/sasha/linux-
+cve/tools/testing/selftests/cgroup/lib/cgroup_util.c:262) · [Original su
+bmission](https://lore.kernel.org/all/20260921131556.444661-3-
+sunshaojie@kylinos.cn/)
 
-## Phase 1: Commit message
-- **1.1** Subsystem is `ALSA: opl3`, the verb is "Clear". The intent is
-  to stop OPL3 voices from keeping pointers into a MIDI channel set
-  after that set has been freed.
-- **1.2** Tags:
-  - `Assisted-by: LLM`
-  - `Signed-off-by:` Cen Zhang (author) and Takashi Iwai (ALSA
-    maintainer)
-  - `Link:` to patch.msgid (v4, patch 2/3)
-  - No Reported-by, Tested-by, Fixes or Cc: stable.
-- **1.3** The bug: `opl3->voices[]` belongs to the card, but
-  `voices[].chan` points into the native or OSS port's channel set. The
-  two `private_free` callbacks free those sets without clearing the
-  pointers. After a sequencer-driver unbind and rebind, a direct
-  PITCHBEND goes `snd_opl3_pitch_ctrl()` → `snd_opl3_update_pitch()`,
-  which passes the `vp->chan == NULL` check and then
-  `snd_opl3_calc_pitch()` reads the freed channel. The delayed note-off
-  timer also passes the stale `vp->chan` to
-  `snd_opl3_note_off_unsafe()`.
-- **1.4** It is an explicit UAF fix, not hidden behind cleanup wording.
+### Phase 1 — Commit message
 
-## Phase 2: Diff
-- **2.1** 18 lines added, nothing removed, across 4 files:
-  - new `snd_opl3_clear_voices()` in `opl3_midi.c`
-  - one call each in `snd_opl3_synth_free_port()` and
-    `snd_opl3_oss_free_port()`
-  - a prototype in `opl3_voice.h`
-- **2.2** Before: the channel set was freed while `voices[].chan` still
-  pointed into it. After: under `voice_lock`, every active voice is
-  keyed off in hardware through the existing `snd_opl3_kill_voice()`,
-  and then `chan`, `note_off_check` and `state` are cleared, all before
-  the set is freed.
-- **2.3** Category is memory safety (UAF read). In SYNTH mode the timer
-  path takes a garbage `chan->number` from freed memory and uses it to
-  index `snd_opl3_oss_map[]`. The only bound is `< MAX_OPL3_VOICES` on a
-  signed int, so a negative value is possible. That corruption path is
-  theoretical; I did not demonstrate it.
-- **2.4** The fix looks correct.
-  - It walks voices in descending order. That ordering was a v4 change
-    in response to the Sashiko finding that ascending order could leave
-    a 4-op partner keyed on.
-  - The lock nesting `voice_lock` → `opl3->command` is the same as the
-    existing note-off path.
-  - Regression risk is very low. The new code only runs at port free,
-    which happens only when the sequencer client is deleted. The OSS
-    port is created at probe time and is not deleted on OSS close
-    (checked in `opl3_oss.c`), so normal playback is unaffected.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `selftests/cgroup`. The action is “don't
+crash” when `cg_find_root()` encounters a truncated mount entry. |
+| 1.2 Tags | `Signed-off-by: Shaojie Sun <sunshaojie@kylinos.cn>` and
+`Signed-off-by: Tejun Heo <tj@kernel.org>`. These are the only trailers.
+|
+| 1.3 Body | The author reports that `cg_find_unified_root()` segfaulted
+with `BUF_SIZE=6`, which leaves a 60-byte buffer. The parser assumes
+each entry supplies the pointers it passes to `strcmp()` and `strstr()`.
+The message identifies no affected release. |
+| 1.4 Hidden fix | The fix is explicit. The subject names the crash, and
+the body identifies both the missing fields and the operations that
+consume them. |
 
-## Phase 3: Git history
-- **3.1** `git blame`: both `free_port` callbacks and the `vp->chan ==
-  NULL` check come from `^1da177e4c3f41` (2.6.12) or `5b1646a8eceff0`
-  (2005). The bug has existed since the start of git history.
-- **3.2** There is no Fixes: tag to follow.
-- **3.3** This is patch 2/3 of a v4 series in mainline:
-  - `a71cef6f64115`: initialize the timer before publishing a port
-  - this patch: `02b1d5127f376`
-  - `9194d8dd4196f`: `timer_shutdown_sync()` in `seq_remove`
+### Phase 2 — Diff
 
-  Each one fixes a separate lifetime bug. This patch needs neither of
-the others: `git apply --check` succeeds on v7.3.6 without patch 1.
-Patch 3 also applies cleanly here.
-- **3.4** The author is an outside contributor. The maintainer applied
-  all three patches.
-- **3.5** No prerequisites. `guard(spinlock_irqsave)` is already used in
-  this file, `snd_opl3_kill_voice()` is defined above the new function,
-  and the call sites and new function all build into `snd-opl3-synth`
-  (checked the Makefile), so no export is needed.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file,
+`tools/testing/selftests/cgroup/lib/cgroup_util.c`. One hunk in
+`cg_find_root()`, 10 insertions and 0 deletions. Two added lines
+implement the guard. |
+| 2.2 Flow | Previously, after extracting tokens, the loop immediately
+compared `type`. It now breaks if `mount`, `type`, or `options` is
+missing and reaches the existing `return -1`. Earlier matching entries
+still return success. |
+| 2.3 Mechanism | A missing `type` reaches `strcmp()`. Missing `options`
+can reach `strstr()` during v1 controller matching or the v2
+`nsdelegate` check. The guard precedes both uses. |
+| 2.4 Quality | The fix is narrowly correct. It checks the pointers the
+parser consumes. A nonempty but shortened options token can still be
+accepted, as can an entry missing only the unused numeric fields. I
+verified both limits. |
 
-## Phase 4: Mailing list
-- **4.1** `b4 dig`: the series went through v1 (a single patch), v2, v3
-  and v4. The applied version is the latest (v4, 2026-10-25).
-  - Takashi's reply to v1 pointed the author to the Sashiko findings.
-  - Sashiko's review of v3 found the 4-op partner key-off problem, which
-    v4 fixed.
-  - Takashi on v4: "Applied all three patches now."
-- **4.2** Sent to perex, tiwai, linux-sound and LKML.
-- **4.3** No bug report or reproducer. The bug was found by LLM-assisted
-  code analysis.
-- **4.4** Series context as in 3.3.
-- **4.5** A lore search for opl3 threads since 2026-10-01 turned up only
-  this series and its v1. I saw no stable-specific discussion and no
-  NAKs.
+### Phase 3 — Git history
 
-## Phase 5: Code semantics
-- **5.1** New function `snd_opl3_clear_voices()`, called from the two
-  `private_free` callbacks.
-- **5.2** Those callbacks run only from `port_free()` in `seq_ports.c`,
-  after `snd_use_lock_sync()` and after unsubscribe. That context can
-  sleep and holds no lock that conflicts with `voice_lock`.
-- **5.3** It calls `snd_opl3_kill_voice()`, which writes the hardware
-  KEYON register.
-- **5.4** Reachability:
-  - Setting up the bad state needs a privileged unbind/rebind of the
-    snd_seq driver, or `rmmod`/`modprobe` of `snd-opl3-synth`.
-  - After that, any user with `/dev/snd/seq` access can send a direct
-    PITCHBEND that reads the freed set.
-  - A pending fixed-duration note timer reaches the same stale pointer.
-- **5.5** I did not search other drivers for the same pattern. Within
-  opl3, the same stale pointer is reached from both the pitch path and
-  the timer path.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `84092dbcf9017` introduced the unchecked token parsing in
+the v4.18 development cycle. The original comparison was conditional on
+the device name. `b59b1baab789e` later removed that condition.
+`4793cb599b1bd` added the options lookup, and `38e1dd578142b` introduced
+the shared controller-aware helper present here. |
+| 3.2 Fixes target | The commit has no `Fixes:` trailer. Blame, the
+introducing diff, and ancestry checks independently establish the
+history. |
+| 3.3 File history | The local history includes the move into `lib/`,
+the controller helper, and the `PAGE_SIZE` to `BUF_SIZE` rename.
+Upstream, the candidate immediately follows `47f4cdbc14247`, which
+changed `read_text()` to perform multiple reads. |
+| 3.4 Author | Shaojie Sun is a prior contributor to the cgroup
+selftests. The local history includes three earlier changes by Sun
+involving cgroup core, cpuset, and CPU tests. Tejun Heo is a listed
+cgroup maintainer and the candidate’s committer. |
+| 3.5 Prerequisites | `47f4cdbc14247` is absent from local `HEAD`. It
+changes a separate function. Clean application and tests with the local
+single-read implementation establish that the guard works independently.
+|
 
-## Phase 6: Local tree
-- **6.1** The tree is v7.3.6 and the buggy code is present unchanged.
-- **6.2** The patch applies cleanly (`git apply --check` returns 0).
-- **6.3** No equivalent fix is already in this tree.
+### Phase 4 — Mailing-list research
 
-## Phase 7: Subsystem
-The affected area is the ALSA OPL3 FM synth: a peripheral, mature
-driver. It is used by legacy ISA cards and several PCI cards (cmipci,
-ymfpci, als4000 and others), and by emulated AdLib/SB16 in VMs.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion | `b4 dig` matched the exact patch ID. `-a` found one
+revision, v1. The four-message thread contains the cover letter, both
+patches, and Tejun Heo’s reply accepting the series upstream. It
+contains no objection, requested revision, or stable nomination.
+[Maintainer reply](https://lore.kernel.org/all/150a0e69f95d9271881d840ad
+309f944@kernel.org/) |
+| 4.2 Recipients | `b4 dig -w` confirmed inclusion of cgroup maintainers
+Tejun Heo, Johannes Weiner, and Michal Koutný, selftest maintainer Shuah
+Khan, and the cgroups, linux-kselftest, and linux-kernel lists. The
+record establishes inclusion and Tejun’s reply. [Original
+submission](https://lists.openwall.net/linux-kernel/2026/09/21/1810) |
+| 4.3 Bug report | There is no separate reporter or bug link. The cover
+letter records the author’s before-and-after result with the reduced
+buffer: the old helper segfaulted and the patched helper returned `-1`.
+The number of affected users is unknown. [Author’s test
+results](https://lists.openwall.net/linux-kernel/2026/09/21/1837) |
+| 4.4 Series | This is patch 2/2. Patch 1 addresses false skips when a
+single read ends before the cgroup mount. Patch 2 addresses a missing
+field in the bytes actually returned. The report that `test_kill`
+started running again belongs to the series and is not evidence for that
+outcome from patch 2 alone. [Patch 1](https://lists.openwall.net/linux-
+kernel/2026/09/21/1749) |
+| 4.5 Stable history | Targeted stable-archive searches for the subject,
+function, and truncation wording returned no matches. A release-subject
+control query succeeded on the same archive. I found no stable-specific
+rationale in either direction. |
 
-## Phase 8: Impact and risk
-- **Who is affected:** systems with an OPL3 device and the sequencer
-  driver loaded.
-- **Trigger:** needs root to rebind the driver or reload the module,
-  then an ordinary sequencer user sends an event.
-- **Failure mode:** a UAF read of freed slab memory, which KASAN would
-  flag. There is a theoretical out-of-bounds index into the voice array.
-  Severity: medium to high.
-- **Risk:** very low. 18 lines, teardown-only, and it reuses an existing
-  helper.
+### Phase 5 — Code semantics
 
-## Phase 9: Synthesis
-**For:**
-- Real UAF present since 2.6.12.
-- Tiny, self-contained fix that applies cleanly.
-- Four review rounds, a design issue caught and fixed before merge,
-  applied by the maintainer.
-- Only touches the teardown path.
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `cg_find_root()` is the only changed function.
+|
+| 5.2 Callers | Its two direct callers are `cg_find_unified_root()` and
+`cg_find_controller_root()`. Ten cgroup test programs use the unified
+wrapper. KVM’s `access_tracking_perf_test` uses the controller wrapper
+to find the memory controller when its `lru_gen` path is active. |
+| 5.3 Callees | `read_text()` opens and reads `/proc/self/mounts`. The
+parser tokenizes it, compares the type and options, optionally checks
+`cgroup.controllers`, and copies a matching mountpoint into `root`.
+[Helper implementation](/home/sasha/linux-
+cve/tools/testing/selftests/cgroup/lib/cgroup_util.c:262) |
+| 5.4 Reachability | `test_kill` calls the unified wrapper from `main()`
+before setting its test plan. A lookup failure reaches
+`ksft_exit_skip()`. `test_core` instead attempts its named-v1 fallback.
+The guard lets each caller handle lookup failure as designed.
+[test_kill](/home/sasha/linux-
+cve/tools/testing/selftests/cgroup/test_kill.c:330) ·
+[test_core](/home/sasha/linux-
+cve/tools/testing/selftests/cgroup/test_core.c:922) |
+| 5.5 Similar code | The nearby `proc_mount_contains()` searches a
+terminated buffer directly. `cg_read_lc()` checks each token in its loop
+condition. Neither repeats the unchecked mount-tuple pattern. |
 
-**Against:**
-- Setting up the trigger needs root.
-- Legacy hardware.
-- No reported crash.
+### Phase 6 — Local applicability
 
-**Stable rules:**
-1. Obviously correct: PASS (reviewed, simple logic under an existing
-   lock).
-2. Real bug: PASS (code-verified UAF).
-3. Important: PASS (memory safety).
-4. Small: PASS (+18 lines).
-5. No new features: PASS (internal helper only).
-6. Applies: PASS.
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. Its parser passes `type` directly to `strcmp()` after
+tokenization. [Unchecked comparison](/home/sasha/linux-
+cve/tools/testing/selftests/cgroup/lib/cgroup_util.c:282) |
+| 6.2 Application | `git apply --check --verbose` succeeded at line 279
+with a 23-line offset. The exact patch then applied to a temporary copy
+of the local source and compiled without adjustment. |
+| 6.3 Equivalent fixes | Inspection of `HEAD` and path-limited history
+found no equivalent guard. The local reader makes one `read()` of at
+most `max_len - 1` bytes and NUL-terminates the result. [Local
+reader](/home/sasha/linux-
+cve/tools/testing/selftests/cgroup/lib/cgroup_util.c:25) |
 
-No exception category applies. Patches 1/3 and 3/3 are worth considering
-on their own merits, but this one does not depend on them.
+### Phase 7 — Subsystem
 
-## Verification
-- [Phase 1] Read the full message of mainline commit `02b1d5127f376` in
-  origin/master. Tags as listed; no Fixes, Cc: stable or Reported-by.
-- [Phase 2] Read `snd_opl3_kill_voice`, `snd_opl3_update_pitch`,
-  `snd_opl3_pitch_ctrl`, `snd_opl3_timer_func`, `snd_opl3_calc_pitch`
-  and both `free_port` callbacks in v7.3.6. Confirmed that the stale
-  `vp->chan` is dereferenced and that `snd_midi_channel_free_set()` does
-  a `kfree`.
-- [Phase 2] Confirmed the OSS port is created only at probe time
-  (`snd_opl3_init_seq_oss`) and not deleted on OSS close.
-- [Phase 3] `git blame` attributes the code to `1da177e4c3f41` and
-  `5b1646a8eceff0` (2005).
-- [Phase 3] `git show` on `a71cef6f64115` and `9194d8dd4196f`: separate
-  fixes, no dependency from this patch on them.
-- [Phase 3] `git apply --check` on v7.3.6 succeeds for this patch and
-  for patch 3/3.
-- [Phase 3] `merge-base --is-ancestor`: the commit is in v7.4-rc1.
-- [Phase 4] `b4 dig -a`: v2, v3 and v4 found. `b4 dig -m`: read
-  Takashi's "Applied all three patches now."
-- [Phase 4] Pulled the replies with `lei`: Sashiko's v3 finding (fixed
-  by the descending loop in v4) and Takashi's v1 reply.
-- [Phase 5] `seq_ports.c` `port_free()`: `private_free` runs after
-  `use_lock` is drained and subscribers are cleared, with no conflicting
-  locks held.
-- [Phase 5] Makefile: the new function and both callers are all in `snd-
-  opl3-synth`.
-- [Phase 6] `git describe`: v7.3.6.
-- Not verified: no runtime reproduction or KASAN run, and no compile
-  test. Whether the theoretical out-of-bounds index can actually happen
-  was not tested. Neither affects the verdict, which rests on the UAF
-  read confirmed from the code.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL to kernel runtime.** The changed code
+is a userspace selftest library shared by cgroup and KVM tests. Its
+failure affects test execution. |
+| 7.2 Activity | The latest 20 path-limited commits show active
+maintenance, including cpuset, zswap, and cgroup test-harness fixes. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users running the affected selftests, including
+stable-kernel test infrastructure. |
+| 8.2 Trigger | Root discovery must reach a final entry missing a
+required token before finding a match. A large mount table alone is
+insufficient. On this host, the default-size single read ended on a
+complete entry. The lookup itself ran as UID 1000. Field frequency with
+default builds is unverified. |
+| 8.3 Severity | **MEDIUM.** The documented failure is `SIGSEGV` in a
+test executable during setup. It aborts that executable’s test run. The
+traced path provides no evidence of a kernel oops or data loss. |
+| 8.4 Trade-off | The benefit is a reliable lookup result on a
+demonstrated crash path used by multiple tests. Regression risk is low:
+one local guard, an existing failure return, and successful checks of
+both valid and incomplete input. |
+
+### Phase 9 — Synthesis
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** the faulty code exists locally, the author
+demonstrated the crash, the exact patch applies, and local tests
+verified the guard without patch 1. **Limiting factors:** impact is
+confined to selftests, default-build incidence is unknown, and a mount
+beyond the read boundary can still be missed. |
+| 9.2 Stable criteria | **1 PASS** — code inspection, author testing,
+and local regression checks. **2 PASS** — demonstrated userspace crash.
+**3 PASS** — aborting an entire test executable during setup is a
+material failure under the local stable rules. **4 PASS** — one
+function, +10/−0. **5 PASS** — no feature or API addition. **6 PASS** —
+clean application and compilation against v7.3.6. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9) |
+| 9.3 Exceptions | No exception is needed. This is a directly tested bug
+fix. |
+| 9.4 Decision basis | The verified standalone fix prevents a selftest
+crash at low regression risk. Its value does not depend on crediting it
+with patch 1’s improvement in mount discovery. |
+
+### Verification
+
+- **Phase 1.** Checked the repository root, release, Makefile, and
+  `HEAD`. The matching project directory had no memory index. A path-
+  limited `origin/master` search located the exact commit, and `git
+  show` confirmed its subject, body, author, committer, and trailers.
+- **Phase 2.** Compared the supplied blob IDs, upstream diff,
+  `--numstat`, and local function body. Confirmed the single hunk, its
+  two executable lines, and the existing failure return.
+- **Phase 3.** Used line-limited `git blame`, path-limited file and
+  author histories, `git show`, `MAINTAINERS`, and `git merge-base --is-
+  ancestor`. Verified the original parser is absent from v4.17, present
+  in v4.18-rc1 and local `HEAD`, and that the companion reader change is
+  absent locally.
+- **Phase 4.** The initial `b4` lookup returned HTTP 503. A retry
+  matched by patch ID. Read the mailbox saved by `b4 dig -m`, checked
+  revisions with `-a` and recipients with `-w`, and cross-checked the
+  archived submission and cover letter. Direct web access to lore
+  failed. The archive’s mailbox search subsequently returned no matching
+  stable discussion and answered the control query.
+- **Phase 5.** No semcode tool was available. `git grep`, the cgroup
+  selftests Makefile, and inspection of the wrapper, caller, and sibling
+  function bodies confirmed the call paths and failure handling.
+- **Phase 6.** Verified the tracked source matched `HEAD` and ran the
+  clean-apply check. Built the patched local helper in a temporary
+  directory at both buffer sizes. An intermediate probe build lacked a
+  header for `useconds_t`; adding `<unistd.h>` to the temporary probe
+  resolved it. The checkout remained unchanged.
+- **Phase 7.** Checked subsystem ownership in `MAINTAINERS`, library
+  linkage in the selftests build files, and the latest 20 commits under
+  `tools/testing/selftests/cgroup`.
+- **Phase 8.** Ran the patched lookup unprivileged against live
+  `/proc/self/mounts`. The default build found `/sys/fs/cgroup`; the
+  reduced-buffer build returned `-1`. Thirteen fixture checks passed
+  across missing fields, valid v1/v2 matches, earlier matches, both read
+  boundaries, and the limits of the guard. The unpatched crash is
+  author-verified. Its frequency on default deployments remains
+  unverified.
+- **Phase 9.** Checked the local stable rules against the diff, clean
+  application, verified call paths, and test results. The verdict uses
+  only the checked-out v7.3.6 tree.
 
 **YES**
 
- sound/drivers/opl3/opl3_midi.c  | 15 +++++++++++++++
- sound/drivers/opl3/opl3_oss.c   |  1 +
- sound/drivers/opl3/opl3_seq.c   |  1 +
- sound/drivers/opl3/opl3_voice.h |  1 +
- 4 files changed, 18 insertions(+)
+ tools/testing/selftests/cgroup/lib/cgroup_util.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/sound/drivers/opl3/opl3_midi.c b/sound/drivers/opl3/opl3_midi.c
-index 6d3c5b5a35ffc..de611214cdac3 100644
---- a/sound/drivers/opl3/opl3_midi.c
-+++ b/sound/drivers/opl3/opl3_midi.c
-@@ -632,6 +632,21 @@ static void snd_opl3_kill_voice(struct snd_opl3 *opl3, int voice)
- 
- }
- 
-+void snd_opl3_clear_voices(struct snd_opl3 *opl3)
-+{
-+	int i;
+diff --git a/tools/testing/selftests/cgroup/lib/cgroup_util.c b/tools/testing/selftests/cgroup/lib/cgroup_util.c
+index 65cd85c467bb5..cd73471e13d78 100644
+--- a/tools/testing/selftests/cgroup/lib/cgroup_util.c
++++ b/tools/testing/selftests/cgroup/lib/cgroup_util.c
+@@ -302,6 +302,16 @@ static int cg_find_root(char *root, size_t len, const char *controller,
+ 		options = strtok(NULL, delim);
+ 		strtok(NULL, delim);
+ 		strtok(NULL, delim);
 +
-+	guard(spinlock_irqsave)(&opl3->voice_lock);
-+	/* A 4-op primary clears its higher-numbered partner's state. */
-+	for (i = MAX_OPL3_VOICES - 1; i >= 0; i--) {
-+		if (opl3->voices[i].state > 0)
-+			snd_opl3_kill_voice(opl3, i);
-+		opl3->voices[i].chan = NULL;
-+		opl3->voices[i].note_off_check = 0;
-+		opl3->voices[i].state = SNDRV_OPL3_ST_OFF;
-+	}
-+}
++		/*
++		 * A mount entry is "device mountpoint type options freq
++		 * passno".  A field can only be missing if the last entry was
++		 * cut short by the buffer being too small for the file, and
++		 * there is no complete entry left to look at.
++		 */
++		if (!mount || !type || !options)
++			break;
 +
- /*
-  * Release a note in response to a midi note off.
-  */
-diff --git a/sound/drivers/opl3/opl3_oss.c b/sound/drivers/opl3/opl3_oss.c
-index 6d39b2b77b80c..1f01d27955fe9 100644
---- a/sound/drivers/opl3/opl3_oss.c
-+++ b/sound/drivers/opl3/opl3_oss.c
-@@ -41,6 +41,7 @@ static void snd_opl3_oss_free_port(void *private_data)
- {
- 	struct snd_opl3 *opl3 = private_data;
- 
-+	snd_opl3_clear_voices(opl3);
- 	snd_midi_channel_free_set(opl3->oss_chset);
- }
- 
-diff --git a/sound/drivers/opl3/opl3_seq.c b/sound/drivers/opl3/opl3_seq.c
-index 99d53dd1a36ea..1004a7df1b8cf 100644
---- a/sound/drivers/opl3/opl3_seq.c
-+++ b/sound/drivers/opl3/opl3_seq.c
-@@ -152,6 +152,7 @@ static void snd_opl3_synth_free_port(void *private_data)
- {
- 	struct snd_opl3 *opl3 = private_data;
- 
-+	snd_opl3_clear_voices(opl3);
- 	snd_midi_channel_free_set(opl3->chset);
- }
- 
-diff --git a/sound/drivers/opl3/opl3_voice.h b/sound/drivers/opl3/opl3_voice.h
-index be9ccca2d9523..aa81512d23c9a 100644
---- a/sound/drivers/opl3/opl3_voice.h
-+++ b/sound/drivers/opl3/opl3_voice.h
-@@ -13,6 +13,7 @@ int snd_opl3_synth_use_inc(struct snd_opl3 * opl3);
- void snd_opl3_synth_use_dec(struct snd_opl3 * opl3);
- int snd_opl3_synth_setup(struct snd_opl3 * opl3);
- void snd_opl3_synth_cleanup(struct snd_opl3 * opl3);
-+void snd_opl3_clear_voices(struct snd_opl3 *opl3);
- 
- /* Prototypes for opl3_midi.c */
- void snd_opl3_note_on(void *p, int note, int vel, struct snd_midi_channel *chan);
+ 		if (strcmp(type, "cgroup") == 0) {
+ 			if (!controller || !strstr(options, controller))
+ 				continue;
 -- 
 2.53.0
 
