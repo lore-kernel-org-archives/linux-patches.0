@@ -1,60 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874677;
-	b=3uBd+1TPQa0udec+Uc89RTjFskwCOV8hbQ2+5dKVGUUctXZL+pFEOoQ0AGD2qF2S1vAc
-	 igwafHPqiPwlQ+jspEch4RSg2xfo9GtM1MGA2Y80Z0jJ4IrRjKJZgoQpWMfSDIpmweOIY
-	 vEzQr8CrVef5gengG4SjX3zs8bqEYtxI/D2GxEnLPcRsHB1HbIBS91Xo4SvcaF6cuLJBn
-	 Suvm/Y9BYw7KO1bHuI9OSMTZbwWYCzGlaT7WtFr5yVhGyyLpsW8OF2mmo/FCKIKuaJRCt
-	 XMNkBQSJGM3Dv+bRHJ0Cpei74vQ+z1EZQpMdps8fsJ0T7f34bIDC6GIZQlztNuBZpQg==
+	t=1797874679;
+	b=KEBeb7zD+3/WF44SlcRsQZ8k8J4loYc3NvgY5C1zQ3G2edX9aInISPJdEQy8uapI1lhu
+	 EnmTtKOMj0HubTSDNbvm4i3WgsYXLg3Y30TrHMhUZ+9e9EugYys00xKJPTwzSCOnceKMK
+	 C+NLWGxJYQrXEgvitVavcRtk2naHfZpinxAjwmtLelZX4Y1TIPJySscWm2ga1MkSXIhHb
+	 wvcq/52wBKjanUtM8WuGIJzh7JRCwPDwPYJBYhV1ZiW3IhPl1/xnMnoEZhETpi2L5asDM
+	 3SozATrNM/WT9fv8jnV0swE8LrP2GVIHfIu5C2W4xNIRUNL841D/mTFNGpzScqSAAnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874677;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874679;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=L8jlvBlAnGwHSnmIou5dn6e4khzclADlyg0kXnhYPwE=;
-	b=f0Na9CUacXkc5IHHBTpX2xSBMtpC1zW91pU4Jdx/aangWrBNxS7cqQnGvcrOLU9z6VMt
-	 lLBqHKxPnfZUsFHu87oLRxHINiaFOXKRB2Wth8HVqZ8elO9ZqFMa8tnMVXfWI6+63OUGt
-	 3WbR8UffFDEypbUKfMsBb6k2FWN3pEoR9KwvAE72s7BVfCxc/lHcD2XXH0dDej80u8UWF
-	 zTJ+/PAuJdS9cmRYextvetxe7vipIPCKQHpGDyK8RrP0tOqZWV1mb/HerS/Fehk+5eP4j
-	 SYYhZAaq+svvKUc1ieri2Tt+E5RXdnn7IiqIytM1EJvyHzflj+mZpXNn+XE8rBPhNTA==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=QjlsykFXo6GTONCNhbLPwyoVOone9a93XbTceb2aeVw=;
+	b=3ESx3UpcyY2rLEGO/vQgJ4jICK0/4GU+xtMLDxr20E22wcvJg81ztgOxhzKddOGW0CWp
+	 hw4wzWalWjI7gMy0UErNVEkUMsNiZee6U+16jbqJto2roFXwF37oZtXpyfb0bt3chXPkN
+	 5MKnZLI37vk67+MOrGYlOzEwiSuPTw9isUcPtN8UFf0YtWcjsfiGexUN/i9XQENN4yu3t
+	 a09qeiCrrdoG7PEe1ZCNeSPm+zlyhrXwwqqoI8bkBsg0rySSoTMxWkGS5Sm+/hR/d1yxb
+	 Amnme/ZslOyzRlcDPjO1RhlCGv33HCjAzI8hfhTUqgL3fKBYXmFmzrGo4Z0KP/e/YEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UBfCwPFK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EqisCK0E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47D0D60B5049;
-	Mon, 21 Dec 2026 17:37:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F90260B5052;
+	Mon, 21 Dec 2026 17:37:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UBfCwPFK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC7501F00AEB;
-	Mon, 21 Dec 2026 17:37:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EqisCK0E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E60D71F000D9;
+	Mon, 21 Dec 2026 17:37:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874676;
-	bh=L8jlvBlAnGwHSnmIou5dn6e4khzclADlyg0kXnhYPwE=;
+	s=k20260515; t=1797874679;
+	bh=QjlsykFXo6GTONCNhbLPwyoVOone9a93XbTceb2aeVw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UBfCwPFKIvtLRVPSOzaIq+eYOtvnjuVYLrjUtlluu1AbsAnUfIRzHJX1QfeuHBuAZ
-	 vNce7R+0US6HmgW+faLLqUeiRo46Ckk3ZsICP7Ht6GJgg/ydo7OrVn4pFcDsQuwYfQ
-	 WkboVOknR2yGipWo/CIAgByw9Xj3k85A4x/L7966tZlgCT7ANChttqWVz7/VrPKDgo
-	 b/sSXaBAVvl/DZfkviSBw4mUQ5InIz7JoYCwdyIoESnKKdDaGmLiDEANjDIO+p2+bj
-	 wiHOm8Gc45g1z9dThuiazO8f9KjwRD1EYpika3G25WT66DvgFMxWPNcjzYQ9eW9MIC
-	 NZw1wZwLSaF9w==
+	b=EqisCK0EKsd/1SkVnv5hoEaO3FoWREY6j4oAhOVT3XqHNorisTgu7YoF0qXHpVfaA
+	 bW1nB4kpAFuoUZLOGAIesL/ju/dM9K09xPxHrIK6EQYxcTxljyyCebWLmgvz1FnJio
+	 vEvOCuPFjTlKF/ZdY5mpKjG1JOvE9SG41NCG90WmHiaJl1YUhcL3qRTm3lPTgG5rYv
+	 k/scjC4ffDVrfkr9iYp7qO24zfwiAvKMPZEsRH22v7/LY4NOzpsDD/rWGuupvhWaJf
+	 VK4gbqYu03tb4AtELtuswqno7fYuKS4FyrpImdiAkg4hMR47z5fGxqnUyfeZv2qZJQ
+	 qlgGaohx3gpkA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Onkarnath <onkarnath.1@samsung.com>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Maninder Singh <maninder1.s@samsung.com>,
-	Russell King <rmk+kernel@armlinux.org.uk>,
+Cc: Nicolai Buchwitz <nb@tipi-net.de>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	linux@armlinux.org.uk,
-	linux-arm-kernel@lists.infradead.org,
+	f.fainelli@gmail.com,
+	andrew@lunn.ch,
+	hkallweit1@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ARM: 9490/1: backtrace-clang: fix wrong sp usage for unwinding
-Date: Mon, 21 Dec 2026 12:01:56 -0500
-Message-ID: <20261221171316.1184659-801-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] net: phy: broadcom: enable jumbo frames on BCM54xx
+Date: Mon, 21 Dec 2026 12:01:57 -0500
+Message-ID: <20261221171316.1184659-802-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,281 +73,347 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Onkarnath <onkarnath.1@samsung.com>
+From: Nicolai Buchwitz <nb@tipi-net.de>
 
-[ Upstream commit 358515f9f951e3140adda3795d0d0441db3f7436 ]
+[ Upstream commit 3c8abdbe345be37aedadddf931df214d706bb973 ]
 
-show_stack() can be called for any task, but c_backtrace is always
-unwinding frames based on "sp" register.
+Jumbo packets need two bits that default to off, extended packet length in
+the auxiliary control register and PCS transmit FIFO elasticity in the
+extended control register. The latter raises the transmit limit from 4.5
+KB to 9 KB at the cost of 16 ns of 1000BASE-T transmit latency, and the
+two together take copper mode to 10 KB.
 
-Which leads to printing backtrace of current task instead of
-required task.
+Without them such frames are lost on a 100M link while the same frames
+pass at 1G. On a Raspberry Pi CM5, which uses a BCM54210PE, 9142 byte
+frames at 100M are lost 20 out of 20 with the MAC counting every one
+as transmitted. The same frames over the same path at 1G arrive intact.
 
-Try with normal TC:
-==================
-       for_each_process(p){
-               sched_show_task(p);
-       }
+Set both, which bcm_phy_enable_jumbo() already does for bcm7xxx. The
+frames then arrive and the payloads check out byte for byte.
 
-[7.433271] task:kthreadd        state:S stack:0     pid:2     tgid:2     ppid:0      task_flags:0x208040 flags:0x00000000
-[7.433633] Call trace:
-[7.433640] [<80113418>] (dump_backtrace) from [<80113510>] (show_stack+0x14/0x18)
-..
-[7.433676] [<8016749c>] (sched_show_task) from [<803cb324>] (meminfo_proc_show+0x6c/0x930)
-[7.434019]  r5:8158e300 r4:8b4882d0
-[7.434024] [<803cb324>] (meminfo_proc_show) from [<80365788>] (seq_read_iter+0x148/0x4bc)
-[7.434045] [<80365788>] (seq_read_iter) from [<803c044c>] (proc_reg_read_iter+0xb8/0xc4)
-[7.434060] [<803c044c>] (proc_reg_read_iter) from [<80377104>] (copy_splice_read+0x228/0x308)
-
-It should unwind frame based on passed "fp".
-(CONFIG_UNWINDER_FRAME_POINTER=y)
-
-Extra sp manipulation is needed only when c_backtrace()
-is called from dump_backtrace() with "frame == fp" i.e.
-NULL regs and not current task. (Suggested by Ard Biesheuvel)
-
-Otherwise passed "fp" should be used to unwind backtraces.
-
-With fix:
-=========
-[13.933732] task:kthreadd        state:S stack:0     pid:2     tgid:2     ppid:0      task_flags:0x208040 flags:0x00000000
-[13.934165] Call trace:
-[13.934604] [<80afa1a8>] (schedule) from [<8015426c>] (kthreadd+0x124/0x208)
-[13.934654]  r10:8100bbf0 r4:8116f440
-[13.934664] [<8015426c>] (kthreadd) from [<8010010c>] (ret_from_fork+0x14/0x28)
-[13.934691] Exception stack(0xf081df9c to 0xf081dfe4)
-
-Suggested-by:  Ard Biesheuvel <ardb@kernel.org>
-Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
-Signed-off-by: Onkarnath <onkarnath.1@samsung.com>
-Signed-off-by: Maninder Singh <maninder1.s@samsung.com>
-Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
+Signed-off-by: Nicolai Buchwitz <nb@tipi-net.de>
+Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
+Link: https://patch.msgid.link/20260914094703.1093504-1-nb@tipi-net.de
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Verdict: YES.** It's a 3-line fix that makes the clang ARM32 frame-
-pointer unwinder walk the frame it was given. On this tree, a backtrace
-requested for any other task currently prints the caller's own stack
-instead.
+I recommend backporting `3c8abdbe345b` to the checked-out **Linux
+v7.3.6** tree. On a Raspberry Pi CM5, the MAC counted all 20 test frames
+as transmitted at 100 Mb/s, yet none of the 9,142-byte frames arrived.
+Enabling the two PHY settings restored delivery with byte-for-byte
+payload verification. The local driver has the same omission, the patch
+applies cleanly, and the patched driver compiles. The main risk is that
+the change reaches 17 PHY driver entries, while the hardware test covers
+one model. [Original hardware
+report](https://patch.msgid.link/20260914094703.1093504-1-nb@tipi-
+net.de)
 
-## Phase 1: Commit message forensics
-- **1.1** Record: the subsystem is `ARM: backtrace-clang`. The verb is
-  "fix". The claim: `c_backtrace` ignores the frame pointer it is passed
-  and always unwinds from `sp`.
-- **1.2** Record: tags are `Suggested-by: Ard Biesheuvel`, `Reviewed-by:
-  Nick Desaulniers` (who co-authored the clang unwinder work), author
-  SoBs from Onkarnath and Maninder Singh (Samsung), and the `Signed-off-
-  by` of Russell King, the ARM maintainer, as RMK patch 9490/1. There is
-  no Reported-by, no Fixes: and no Cc: stable, which is expected for
-  this review.
-- **1.3** Record: `show_stack()` can be called for any task, but the
-  clang `c_backtrace` replaces the passed `fp` with `sp+24`.
-  `sched_show_task(p)` for kthreadd therefore printed the *caller's*
-  stack (`meminfo_proc_show`/`seq_read_iter`) instead of kthreadd's
-  (`schedule` from `kthreadd`). The message includes before and after
-  traces, so the author tested it.
-- **1.4** Record: this is an explicit bug fix and not disguised as
-  anything else.
+### Phase 1 — Commit message
 
-## Phase 2: Diff analysis
-- **2.1** Record: one file, `arch/arm/lib/backtrace-clang.S`, +3/-1 (one
-  of the added lines is a comment). Only `c_backtrace` changes. It is a
-  single-file surgical fix.
-- **2.2** Record: before, the code ran `add frame, sp, #24`
-  unconditionally, so the r0 argument was discarded. After, it runs `cmp
-  frame, fp; addeq frame, sp, #24`. The fake frame is used only when the
-  passed frame equals the live `fp` register, which happens only for
-  `dump_backtrace(NULL regs, current)`. In the regs case and the other-
-  task case, the walk now starts at the passed frame.
-- **2.3** Record: a logic error, the wrong input was used for unwinding.
-  The GCC sibling `backtrace.S` uses `frame` directly, so only the clang
-  variant is broken.
-- **2.4** Record: the fix is obviously correct. Inside `c_backtrace`,
-  `fp` (r11) is still the frame pointer of `dump_backtrace`, which is
-  the value it passed for `tsk == current, regs == NULL`. A thread-saved
-  fp from another task, or `regs->ARM_fp`, cannot equal it.
-  `moveq`/`movne` already appear in the same file, so the conditional
-  form adds no assembler risk. Regression risk is very low. The only
-  behaviour change is in diagnostic output.
+- **1.1 Record:** Subsystem `net: phy: broadcom`. Action `enable`. The
+  stated intent is to configure BCM54xx PHYs to pass jumbo frames.
+- **1.2 Record:** The four trailers are `Signed-off-by: Nicolai Buchwitz
+  <nb@tipi-net.de>`, `Reviewed-by: Florian Fainelli
+  <florian.fainelli@broadcom.com>`, `Link:
+  https://patch.msgid.link/20260914094703.1093504-1-nb@tipi-net.de`, and
+  `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. There are no
+  `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or `Cc` trailers. The
+  author describes his hardware test in the body.
+  [Commit](https://git.kernel.org/netdev/net-next/c/3c8abdbe345b)
+- **1.3 Record:** On the CM5’s BCM54210PE, the same frames traversed the
+  same path at 1 Gb/s and were lost at 100 Mb/s. The author attributes
+  the loss to two settings that default off, extended packet length and
+  transmit FIFO elasticity. The report gives no test kernel version.
+  [Original
+  submission](https://patch.msgid.link/20260914094703.1093504-1-nb@tipi-
+  net.de)
+- **1.4 Record:** The subject reads like hardware enablement, but the
+  controlled link-speed comparison and successful payload check
+  establish a packet-delivery bug on an existing driver. [Original
+  submission](https://patch.msgid.link/20260914094703.1093504-1-nb@tipi-
+  net.de)
 
-## Phase 3: Git history
-- **3.1** Record: `git blame` shows `add frame, sp, #24` came from
-  6dc5fd93b2f1ef, "ARM: 8900/1: UNWINDER_FRAME_POINTER implementation
-  for Clang" (2019, v5.4 era). The bug has existed since the clang
-  unwinder was added.
-- **3.2** Record: there is no Fixes: tag. The effective origin,
-  6dc5fd93b2f1ef, is an ancestor of HEAD.
-- **3.3** Record: the file's history is short (8900/1, the loglvl
-  addition, the printk index, "avoid crash on bogus frame pointer", IRQ
-  stacks). In mainline, 358515f9f951e is the only commit after
-  `d4664b6c987f8`. The fix is standalone, not part of a series, and has
-  no mainline follow-ups or reverts.
-- **3.4** Record: the authors are Samsung contributors, not ARM
-  maintainers. The fix was vetted by Ard and Nick and applied by RMK.
-- **3.5** Record: no dependencies. `git apply --check` applies cleanly
-  to v7.3.6.
+### Phase 2 — Diff
 
-## Phase 4: Mailing list
-- **4.1** Record: `b4 dig -a` shows v1 (2026-06-24, removed the `add`
-  entirely) and v2 (2026-08-05, conditional `add` as Ard suggested). The
-  applied version is v2. On v1, Ard wrote: "The existing code does seem
-  to be broken, as the provided frame pointer value is ignored
-  entirely", and noted that dropping the fake frame outright would lose
-  `dump_backtrace` in the `regs == NULL` case. The author retested with
-  Ard's version and showed that the current-task trace keeps
-  `dump_backtrace`. Nick reviewed v2. There were no NAKs and no stable
-  nomination.
-- **4.2** Record: the patch went to Ard, Nick, Russell King, Nathan,
-  linux-arm-kernel and llvm. The right people saw it.
-- **4.3** Record: no external bug report. The author found it with a
-  `for_each_process(sched_show_task)` test.
-- **4.4** Record: single patch, no series.
-- **4.5** Record: a `lei` subject search for "backtrace-clang" on
-  lore/all since 2026-06 returned only the 9 patch-discussion mails,
-  none on the stable list. A direct stable-list query timed out (lei) or
-  was refused by lore (curl 403).
+- **2.1 Record:** One file, `drivers/net/phy/broadcom.c`, one hunk, **7
+  additions and 0 deletions**. Only `bcm54xx_config_init()` changes.
+- **2.2 Record:** Previously, initialization proceeded from PTP setup
+  directly to reading wake-on-LAN interrupt status. The patch calls
+  `bcm_phy_enable_jumbo()` between them. Success continues to the
+  existing status read. A negative helper return exits initialization
+  with that error. [Local initialization path](/home/sasha/linux-
+  cve/drivers/net/phy/broadcom.c:538)
+- **2.3 Record:** This corrects hardware configuration. The helper reads
+  the auxiliary-control shadow and sets `EXT_PKT_LEN` while retaining
+  the value read. It then sets `FIFOE` in the extended-control register.
+  The author distinguishes the FIFO bit’s 9 KB transmit limit from the
+  10 KB copper-mode limit with both settings enabled. [Local
+  helper](/home/sasha/linux-cve/drivers/net/phy/bcm-phy-lib.c:627) ·
+  [Author’s register explanation](https://lore.kernel.org/netdev/073f278
+  30fa5e448448cb9cf9de132d3@tipi-net.de/)
+- **2.4 Record:** The fix reuses an existing helper and follows the
+  initializer’s error-handling convention. Its material costs are the
+  reported extra **16 ns of 1000BASE-T transmit latency**, unconditional
+  programming across the shared initializer, and a new way for a
+  reported MDIO error to fail initialization. [Local
+  helper](/home/sasha/linux-cve/drivers/net/phy/bcm-phy-lib.c:627) ·
+  [Review discussion](https://lore.kernel.org/netdev/073f27830fa5e448448
+  cb9cf9de132d3@tipi-net.de/)
 
-## Phase 5: Semantic analysis
-- **5.1** Record: modified function `c_backtrace` (asm).
-- **5.2** Record: there are two callers.
-  - `dump_backtrace()` in `traps.c`, used by `show_stack()` (so
-    `sched_show_task`, sysrq-t/w, the hung-task detector and RCU-stall
-    task dumps), by `show_regs()` (soft lockup, NMI/IPI CPU backtrace)
-    and by `__die()` (oops).
-  - The `CONFIG_DEBUG_USER` bad-syscall path at `traps.c:677`.
-- **5.3** Record: `c_backtrace` calls `dump_backtrace_entry` and
-  `dump_backtrace_stm`. Its loads are covered by `__ex_table` fixups.
-- **5.4** Record: any `show_stack(other_task)` call hits the bug, and an
-  unprivileged user can't reach it directly. The hung-task detector and
-  sysrq-t print the wrong stack every time. For the `regs` paths (oops,
-  `show_regs`), the trace now starts at the interrupted context instead
-  of the dumping code's own frames.
-- **5.5** Record: the GCC `backtrace.S` already uses the passed frame.
-  This fix makes the clang variant consistent with it.
+### Phase 3 — Git history
 
-## Phase 6: Local tree (v7.3.6)
-- **6.1** Record: the buggy line is present at `arch/arm/lib/backtrace-
-  clang.S:111`. The bug has been there since v5.4.
-- **6.2** Record: applies cleanly, verified with `git apply --check`.
-- **6.3** Record: no other fix for this is in the tree.
+- **3.1 Record:** Blame traces the shared initializer to `c4b41c9f0773`,
+  first released in v2.6.20. More specifically, `0fc9ae107669` attached
+  BCM54210E to that initializer in v4.11 without configuring jumbo
+  frames. That dates the driver omission for this model. The first
+  kernel on which anyone observed the CM5 failure is unknown.
+- **3.2 Record:** No `Fixes` target was supplied. I inspected the
+  BCM54210E introduction directly and verified it is an ancestor of
+  local `HEAD`.
+- **3.3 Record:** Recent local file history includes PHY counter
+  preservation on suspend (`32cd651d14fc`) and autonomous EEE handling
+  (`bcb3e89fc0ec`). The relevant earlier jumbo change is `ab41ca3455a2`,
+  which added the helper and its BCM7xxx caller in v5.7. It is an
+  ancestor of this checkout.
+- **3.4 Record:** Buchwitz previously implemented BCM54xx autonomous EEE
+  handling. Local `MAINTAINERS` lists him for Broadcom GENET and lists
+  reviewer Florian Fainelli as the Broadcom Ethernet PHY maintainer.
+  [Maintainer entries](/home/sasha/linux-cve/MAINTAINERS:5445)
+- **3.5 Record:** The helper is declared and GPL-exported locally.
+  `CONFIG_BROADCOM_PHY` selects `BCM_NET_PHYLIB`, and the Makefile
+  builds the helper under that symbol. The candidate is standalone on
+  this tree. [Kconfig](/home/sasha/linux-
+  cve/drivers/net/phy/Kconfig:168) · [Makefile](/home/sasha/linux-
+  cve/drivers/net/phy/Makefile:51)
 
-## Phase 7: Subsystem
-- **7.1** Record: ARM32 arch debug/unwind code. PERIPHERAL to IMPORTANT.
-- **7.2** Record: the file changes rarely. It is mature code with a
-  long-standing bug.
+### Phase 4 — Mailing-list investigation
 
-## Phase 8: Impact and risk
-- **8.1** Record: affects clang-built ARM32 kernels with
-  `CONFIG_UNWINDER_FRAME_POINTER=y`. `UNWINDER_ARM` is the AEABI default
-  and no in-tree defconfig sets the frame-pointer unwinder, so this is
-  config-specific.
-- **8.2** Record: triggers on every backtrace of another task and on
-  every regs-based dump.
-- **8.3** Record: wrong, misleading kernel diagnostics. Hung-task and
-  sysrq-t reports show the reporter's stack, which defeats deadlock and
-  hang debugging. There is no crash or corruption. Severity is MEDIUM-
-  LOW.
-- **8.4** Record: moderate benefit for the users it affects; very low
-  risk (a 2-instruction asm change that only alters which frame a print-
-  only routine starts from). The ratio is favourable.
+- **4.1 Record:** `b4 dig` matched the exact patch ID. It found one
+  revision, a standalone `[PATCH net-next]` dated September 14, 2026. An
+  automated reviewer asked about PTP timestamp bias and gating the
+  change on MTU. Buchwitz explained that the FIFO precedes egress
+  timestamp capture at the MDI and that phylib has no MTU-change hook
+  here. Fainelli gave `Reviewed-by`. The five-message thread contains no
+  NAK or stable nomination. The PTP explanation was not accompanied by a
+  timing measurement. [Original
+  patch](https://patch.msgid.link/20260914094703.1093504-1-nb@tipi-
+  net.de) · [Author’s reply](https://lore.kernel.org/netdev/073f27830fa5
+  e448448cb9cf9de132d3@tipi-net.de/) · [Maintainer
+  review](https://lists.openwall.net/netdev/2026/09/16/607)
+- **4.2 Record:** `b4 dig -w` confirmed that Fainelli, the Broadcom
+  review list, PHY and networking maintainers, `netdev`, and `linux-
+  kernel` received the patch. Fainelli supplied the recorded review.
+  [Review and
+  recipients](https://lists.openwall.net/netdev/2026/09/16/607)
+- **4.3 Record:** The author’s submission is the hardware report. The
+  archive search for `BCM54210PE` and `9142` returned that thread. I
+  found one tested setup and no independent reproduction. Raspberry Pi
+  confirms that the CM5 integrates this PHY. [Hardware
+  report](https://patch.msgid.link/20260914094703.1093504-1-nb@tipi-
+  net.de) · [CM5 datasheet,
+  §2.2](https://pip.raspberrypi.com/categories/944-raspberry-pi-compute-
+  module-5/documents/RP-008180-DS/cm5-datasheet.pdf?disposition=inline)
+- **4.4 Record:** The revision and author searches found no companion
+  patch. Buchwitz offered a separate clarification to the existing
+  helper comment. The register writes are already implemented. [Author’s
+  reply](https://lore.kernel.org/netdev/073f27830fa5e448448cb9cf9de132d3
+  @tipi-net.de/)
+- **4.5 Record:** The stable-list query returned no match through b4’s
+  archive interface. Direct lore web searches returned HTTP 403. I found
+  no stable-specific request or objection and assign that absence no
+  weight.
 
-## Phase 9: Synthesis
-**For:**
-- It's a real, demonstrated bug, with before and after output in the
-  commit message.
-- Ard confirmed the code "is broken", and the fix is his design.
-- It was reviewed by the clang unwinder's reviewer and applied by the
-  ARM maintainer.
-- It has been in mainline since v7.4-rc1 with no follow-ups.
-- The bug has been present since v5.4, and the patch applies cleanly
-  here.
+### Phase 5 — Code semantics
 
-**Against:**
-- The failure is diagnostic output only, not a crash.
-- It only matters for a non-default config.
-- Oops traces on these builds change shape: the faulting function
-  appears via the PC line of the register dump rather than as a "from"
-  line, which matches what upstream intended.
+- **5.1 Record:** `bcm54xx_config_init()` is the sole modified function.
+  `bcm_phy_enable_jumbo()` is the existing callee.
+- **5.2 Record:** Seventeen local `broadcom_drivers[]` entries register
+  the initializer, including BCM54210E. `bcm54xx_resume()` also calls it
+  directly, and the BCM54210E entry registers that resume callback.
+  [Driver table](/home/sasha/linux-cve/drivers/net/phy/broadcom.c:1492)
+  · [Resume call](/home/sasha/linux-cve/drivers/net/phy/broadcom.c:658)
+- **5.3 Record:** The new helper call uses `bcm54xx_auxctl_read()`,
+  `bcm54xx_auxctl_write()`, and `phy_set_bits()`. These are PHY register
+  operations during setup. The patch adds no work to the per-packet
+  transmit path. [Helper implementation](/home/sasha/linux-
+  cve/drivers/net/phy/bcm-phy-lib.c:627)
+- **5.4 Record:** The attach path is `phy_attach_direct()` →
+  `phy_init_hw()` → `drv->config_init()` → `bcm54xx_config_init()`. A
+  negative callback result propagates through hardware initialization to
+  the attach error path. Ordinary network traffic encounters the
+  resulting PHY configuration after attachment. [Attach
+  path](/home/sasha/linux-cve/drivers/net/phy/phy_device.c:1875) ·
+  [Callback dispatch](/home/sasha/linux-
+  cve/drivers/net/phy/phy_device.c:1366)
+- **5.5 Record:** `bcm7xxx_28nm_config_init()` already calls the same
+  helper unconditionally after revision-specific setup. The separate
+  `tg3` driver also programs FIFO elasticity, guarded by its device
+  jumbo-capability flag. [BCM7xxx precedent](/home/sasha/linux-
+  cve/drivers/net/phy/bcm7xxx.c:190) · [tg3
+  comparison](/home/sasha/linux-
+  cve/drivers/net/ethernet/broadcom/tg3.c:2751)
 
-**Unresolved:**
-- I did not build-test the patched object.
-- No stable-list discussion could be confirmed beyond the lei result.
+### Phase 6 — Local applicability
 
-**Stable rules:**
-1. Obviously correct and tested: PASS. Before and after traces are in
-   the commit, and Ard's version was retested by the author.
-2. Real bug: PASS. Backtraces print the wrong task's stack.
-3. Important: PASS, marginally. The hung-task, sysrq-t and soft-lockup
-   diagnostics are unusable on these configs.
-4. Small: PASS (+3/-1).
-5. No new features: PASS.
-6. Applies to this tree: PASS (clean).
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
+  `1a0388846138`. The Makefile independently reports 7.3.6. The
+  BCM54210E entry and helper exist, and the shared initializer omits the
+  helper call. [Local initializer](/home/sasha/linux-
+  cve/drivers/net/phy/broadcom.c:458)
+- **6.2 Record:** Local `HEAD` and the candidate’s parent have the
+  **identical `broadcom.c` blob**, `d1a4edb34ad2`. `git apply --check`
+  passed. I also applied the patch with zero fuzz to a temporary copy
+  and compiled the patched `broadcom.o` and local `bcm-phy-lib.o`
+  against the prepared v7.3.6 x86-64 headers. No backport adjustment is
+  needed.
+- **6.3 Record:** The local initializer, register-symbol search, and
+  path-limited jumbo history showed no equivalent fix for this driver.
+  The existing BCM7xxx call serves a different initializer.
 
-No exception category applies.
+### Phase 7 — Subsystem
 
-**Decision:** stable regularly takes fixes for wrong-task stack
-unwinding, because broken hang and lockup reports block diagnosis of the
-serious bugs stable users hit. This one is tiny, maintainer-vetted,
-self-contained and applies cleanly. The benefit outweighs the very low
-risk.
+- **7.1 Record:** **PERIPHERAL**, Broadcom Ethernet PHY drivers. The
+  affected code is shared across several driver entries but runs only
+  for matching hardware. [Driver registrations](/home/sasha/linux-
+  cve/drivers/net/phy/broadcom.c:1475)
+- **7.2 Record:** The PHY subsystem is active. The latest 20 local
+  commits under `drivers/net/phy/` include November 23 fixes for
+  Marvell, Realtek, QCA83xx, and Qualcomm PHYs. The Broadcom initializer
+  and helper predate that activity by years.
 
-## Verification
-- [Phase 1] Read the full commit message of 358515f9f951e on
-  origin/master. Tags as listed. No Reported-by, Fixes: or Cc: stable.
-- [Phase 2] Read the diff: `add` becomes `cmp`+`addeq`, one comment line
-  added. Read `dump_backtrace()` in `traps.c`: it passes the live `fp`
-  only for NULL regs and `tsk == current`.
-- [Phase 2] Compared with GCC `backtrace.S`: it uses `frame` from r0
-  directly, with no `sp` substitution.
-- [Phase 3] `git blame` attributes line 111 to 6dc5fd93b2f1ef, which
-  `git merge-base --is-ancestor` confirms is in HEAD (for-
-  linus-2019-09-27, the v5.4 cycle).
-- [Phase 3] `git log origin/master -- backtrace-clang.S`: no commits
-  after the fix. `--grep=358515f9f951`: no follow-ups.
-- [Phase 3] The fix is contained in v7.4-rc1, rc2 and rc5.
-- [Phase 4] `b4 dig -a`: v1 (2026-06-24) and v2 (2026-08-05). Read both
-  threads (b4 and lei): Ard's analysis and suggestion, the author's
-  retest, Nick's Reviewed-by, and the upload as RMK 9490/1.
-- [Phase 4] A lei search for subject "backtrace-clang" since 2026-06
-  returned 9 mails, all patch discussion and none on stable.
-- [Phase 5] Callers checked with grep: `dump_backtrace` (show_stack,
-  show_regs in `process.c:203`, `__die` in `traps.c:296`) and the
-  `CONFIG_DEBUG_USER` path at `traps.c:677`. `__ex_table` fixups are
-  present for the loads.
-- [Phase 6] `git describe`: v7.3.6. `git apply --check` of the upstream
-  patch: clean.
-- [Phase 8] Kconfig: `UNWINDER_FRAME_POINTER` is opt-in (default
-  `UNWINDER_ARM` with AEABI, AEABI default y). `backtrace-clang.o` is
-  built only with `CC_IS_CLANG`. No defconfig sets
-  `UNWINDER_FRAME_POINTER=y`.
-- UNVERIFIED: build test of the patched object; whether any stable-list
-  request exists (the lore stable query timed out or returned 403).
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** The population is driver- and configuration-specific.
+  Packet loss was demonstrated on the CM5’s BCM54210PE. The
+  unconditional register change has wider reach across the 17 entries
+  using the initializer. [Hardware
+  report](https://patch.msgid.link/20260914094703.1093504-1-nb@tipi-
+  net.de) · [Driver table](/home/sasha/linux-
+  cve/drivers/net/phy/broadcom.c:1475)
+- **8.2 Record:** The verified trigger is 9,142-byte frames on a 100
+  Mb/s link. It happened on every reported trial. Once a suitable MTU is
+  configured, ordinary unprivileged UDP traffic can use the interface.
+  Changing its MTU through rtnetlink requires `CAP_NET_ADMIN`. The
+  report does not identify the test program’s privileges. [UDP socket
+  registration](/home/sasha/linux-cve/net/ipv4/af_inet.c:1174) ·
+  [Rtnetlink permission check](/home/sasha/linux-
+  cve/net/core/rtnetlink.c:7068)
+- **8.3 Record:** **HIGH for the demonstrated workload.** All tested
+  jumbo frames disappeared despite successful MAC transmit accounting.
+  That is a complete delivery failure for that traffic. The report
+  documents neither a system crash nor payload corruption. [Hardware
+  report](https://patch.msgid.link/20260914094703.1093504-1-nb@tipi-
+  net.de)
+- **8.4 Record:** **High benefit on affected links, low-to-moderate
+  regression risk.** The existing helper and exact file match keep
+  integration risk low. The shared callback, the fixed gigabit latency
+  cost, and hardware coverage limited to one model account for the
+  residual risk. [Helper](/home/sasha/linux-cve/drivers/net/phy/bcm-phy-
+  lib.c:627) · [Technical review](https://lore.kernel.org/netdev/073f278
+  30fa5e448448cb9cf9de132d3@tipi-net.de/)
+
+### Phase 9 — Synthesis
+
+- **9.1 Record:** The evidence for backporting is reproducible packet
+  loss, a same-path speed control, verified payload delivery after the
+  fix, maintainer review, an established helper, and a successful local
+  apply and compile. The evidence weighing against it is the
+  unconditional latency cost and the wider hardware scope. Other models’
+  behavior and PTP accuracy were not independently measured.
+- **9.2 Record:** The six requested criteria are assessed below against
+  the [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8).
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Register operations match the
+diagnosis. The author verified delivery and payload contents on
+hardware. |
+| Fixes a real user-visible bug | PASS | The receiving end lost 20 of 20
+frames while the sending MAC counted them. |
+| Important issue | PASS | Complete, silent loss of the tested traffic
+at 100 Mb/s. |
+| Small and contained | PASS | Seven added lines in one driver
+initializer. |
+| No new feature or API | PASS | Uses an existing helper to restore
+packet delivery. No userspace interface changes. |
+| Applies to the local tree | PASS | Identical preimage, clean
+application, and successful object builds. |
+
+- **9.3 Record:** The applicable stable exception is a **hardware-
+  specific configuration workaround** for an existing supported PHY. The
+  hardware test also satisfies the ordinary real-bug criterion.
+- **9.4 Record:** Backport the commit as written to `v7.3.6`. The
+  demonstrated delivery failure outweighs the documented latency cost
+  and limited cross-model test coverage.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact commit by a path-limited subject search. `git
+show` verified its author, body, four trailers, and the reported
+measurements. |
+| 2 | `git show --numstat --patch` verified the single `+7/−0` hunk.
+Read the initializer, helper, register definitions, and error returns. |
+| 3 | Ran bounded line-range blames, inspected the introduction commits,
+and used ancestry checks against `HEAD` and adjacent release tags. Path-
+and author-limited logs, `MAINTAINERS`, Kconfig, and the Makefile
+established history, roles, and dependencies. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read all five matched
+messages. Direct web access to lore failed, but b4 retrieved the thread.
+Its first standalone search attempt required configuration
+initialization. The retry found the original report and no stable-list
+match. Checked the CM5 datasheet for the PHY identity. |
+| 5 | Semcode was unavailable. `git grep`, targeted source reads, and a
+count of callback registrations verified the attach/resume paths, 17
+entries, helper operations, and sibling precedents. |
+| 6 | Checked `git describe`, Makefile version, working-file equality
+with `HEAD`, Git blob identity, `git apply --check`, and local file
+history. The sandbox and first temporary patch attempt encountered
+`/tmp` inode exhaustion. A workspace-temporary retry succeeded. `nm`
+confirmed that the patched driver references the symbol defined by the
+compiled helper. |
+| 7 | Read the Broadcom maintainer entry and latest 20 local PHY-
+subsystem commits to establish scope and activity. |
+| 8 | Checked socket registration and rtnetlink permissions. Used the
+author’s before/after hardware results for severity and the helper and
+review exchange for the latency assessment. |
+| 9 | Read the checkout’s stable rules and compared them with the
+observed failure, exact diff, review, and local build. **Unverified:**
+independent CM5 reproduction, runtime results on the other PHYs,
+measured PTP accuracy, and the vendor register datasheet itself. The
+hardware results and timing explanation are attributed to the author. |
 
 **YES**
 
- arch/arm/lib/backtrace-clang.S | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/net/phy/broadcom.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/arch/arm/lib/backtrace-clang.S b/arch/arm/lib/backtrace-clang.S
-index 290c52a60fc65..9a10828992af0 100644
---- a/arch/arm/lib/backtrace-clang.S
-+++ b/arch/arm/lib/backtrace-clang.S
-@@ -107,8 +107,10 @@ ENDPROC(c_backtrace)
+diff --git a/drivers/net/phy/broadcom.c b/drivers/net/phy/broadcom.c
+index d1a4edb34ad2e..b515e38755041 100644
+--- a/drivers/net/phy/broadcom.c
++++ b/drivers/net/phy/broadcom.c
+@@ -537,6 +537,13 @@ static int bcm54xx_config_init(struct phy_device *phydev)
  
- /*
-  * Switches the current frame to be the frame for dump_stack.
-+ * (Only in case of current task using current registers)
-  */
--		add	frame, sp, #24		@ switch to false frame
-+		cmp	frame, fp
-+		addeq	frame, sp, #24		@ switch to false frame
- for_each_frame:	tst	frame, mask		@ Check for address exceptions
- 		bne	no_frame
+ 	bcm54xx_ptp_config_init(phydev);
  
++	/* Transmit is limited to 4.5 KB without it, see the BCM54210PE
++	 * datasheet section 5.4.12.14.
++	 */
++	err = bcm_phy_enable_jumbo(phydev);
++	if (err < 0)
++		return err;
++
+ 	/* Acknowledge any left over interrupt and charge the device for
+ 	 * wake-up.
+ 	 */
 -- 
 2.53.0
 
