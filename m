@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874017;
-	b=Le+J3JhtNLte3aK00IOJCEVf9AfP1YgI+eFpxjsq5rZXAtEhB8DNjPITk2mVSX3Jgmua
-	 Wvs+ksJ4VCTZ5wWE7uH0ZUrV9/l+On5It1Zbk6thRtKwKI4d6oq6+EUA3SYJN5x0Qab/W
-	 ZA3H4Pz9O3ZKRVbx6XufUzhVh1wrHuJv/oRnLkpBdxz7NZIiwdKB6IXmcMgh6bOs7R45H
-	 1uk+Htq/JZWFvX9L4YLmsG7Iz212811pi8jnBYQBXAewbfMk91r7/umwtkwfr73ratPKO
-	 AzBiuewud/gK7cguldIi/KMbpzLNccQPp8NGDZ66pmLXeu8x08Db8LE2v/sMdMef1Yg==
+	t=1797874019;
+	b=wxoImbzje3HKhKLjT+OrjVS0q6v2PMHtrVQbtlKsSgfDmZbmLPgbiPu9YTViiT23kUHh
+	 1O3kH9V6zW3NzOFqXyYDlqLJexLjkHZT5X0V2ivODr5rU3nLqhe5GtjTvY2iKHFi87n/e
+	 nXPbYxHqvpWfCl44ltMWqUlhFVE4Yp/6U2GljX4dk0lQoN/PW/G0b4oOVOCp2yX7YJ1hd
+	 sbbJ7A4bSyoGmag3ltjYmwyEMNoNphJZvMYsCE/fXCCEjz6hK3iOCNuw/a2mfrxgg1lYV
+	 HWlimtBMKwi9Ieq1Xds5cHIx8nwDUML4IhVkaDFb2H8Ib2dwpk9vj6tqeTkr5eASsyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874017;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874019;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=vf1rNnCSIwl59437kiKNjr+iw8wm1u5GzBmL19/kVhc=;
-	b=hZAbDP1dzr2lsrEUOe8kOUAC6TKeYbVcaDjTcPToNnT3OaWyCNcOCzu6OzM1xX3xT6As
-	 0B0fR7AyolZYbFOHFwrRKQHBXEWmRAVUvfLYjpRJiVZeg6PpWwyzHpnkP/zyJsXoSPAfM
-	 zShJOC38qqjHOnkiZ/D5z4fix1suwRO/WN+h3V4mvFE7c0QNrfA80Mvh2jPf8GPzNrLR1
-	 vVgeI3mSx6buyAD+Rh29h9FBDuxyHxSonbSMABD/KGfBSk4PK3hwdLvQeevV5qHf/MZ+0
-	 JQ5vwcy9YCEsh3nxDrqz/GPgIwALn7WAbhypj4vxsapetv2zMXD/5WNSDkm6z+dYjgg==
+	bh=jQd357KEgM1n+aVBdHAOe0SkfP0uvmvXU1t6S48smMo=;
+	b=ZXdbiopUQYcim7u75ZFgrNRUgkVf043pJynBijWniL/6IQVGjzGkHmQId1DaztF+EvFX
+	 QW0ET5We1C4C+EBBiuFvpUI6n0dtgaxeZ0LhgBZeTlcc+TNrQWAL+9O7179BaaTi7ElOu
+	 9P4oGV5aD4fVX7masXweDt77UiWabhpMG5nwnYH3fo/Cspny9xGakf5NS1cJf+HghYOTn
+	 VAQEvUxJaAPXGqv5w+fZOSYRfdrrM6g7GXS3YCkTpGTA8LuJectQp4Da9HJtzkePOtP0H
+	 8AbxOoPE6f0umlVNh/N68/dgKFWEWvXpAQcjuSCs1QU7E4Jpobv3Y23/0+Dcb/ZZOuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7dIPOco;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="h2dWu/qd";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA08B6075420;
-	Mon, 21 Dec 2026 17:26:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87B746075AF0;
+	Mon, 21 Dec 2026 17:26:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7dIPOco
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2AF31F000DC;
-	Mon, 21 Dec 2026 17:26:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h2dWu/qd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 618621F000E4;
+	Mon, 21 Dec 2026 17:26:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874017;
-	bh=vf1rNnCSIwl59437kiKNjr+iw8wm1u5GzBmL19/kVhc=;
+	s=k20260515; t=1797874019;
+	bh=jQd357KEgM1n+aVBdHAOe0SkfP0uvmvXU1t6S48smMo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=O7dIPOcoioPqk9QkMPSfBB8RbFJSJSNOPy5/8R21pY0KraDJ6PEMfxUZFLLTehxV6
-	 eOCZI/EG9MzVZqaBgJEDJpt8mIWKGrHgdMb1BeiNWDi1VJO4Ik3xE+J2HKAOPu+7Mv
-	 6taBEWCoJ/zzICkRD2ex0ChZZeMMLHUzMVivUG8EEg3Ru6AuFVjYJV3LXzj04zod2M
-	 TgmwlWmEckybfax+0awNbUgRhBtUwMsDvIyoTBuiHmDxWimpdlAx/1L1DR06kef5xW
-	 jvVhYQJL7lFb9lTyohp1Hh3BgSTvM0JHdPFXI67BNgqhVCsvtHNOKnYc9kJKkpfmhH
-	 U5RUB3Mo+4Y/g==
+	b=h2dWu/qdFxHTi8krU9zbCbMa5gIiJ0M7e+7yUgUKZjvsbANL9E3yhMrlmWGf+lxVb
+	 u4mTpZC1fAROasAE4XK5C+qKhfWihfGPKpe/7ZzW7qT3Z1TBruMTZsh/i6u4Sr+ns6
+	 KC3xo2yJGUScqbGao8b5dpl+Lirajb4WTEaewg9ytd+YFLT9vsIX3A0aW9koi7CqjG
+	 pvvJCglAJe6MQTCv+yXKwmInvuBv2B2IkKq2FI/3kI0jxInsPaOaJq+EpUyp8h6Rgy
+	 STJoO1BNrUqUybhN0DCag/zSkJyIxPcALvKSdudHKnrmLsUSWvz0PmfqWQSvY+rwza
+	 gegwLc4+O8/sA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jisheng Zhang <jszhang@kernel.org>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Sascha Hauer <s.hauer@pengutronix.de>,
+	Dmitry Osipenko <dmitry.osipenko@collabora.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
+	mchehab@kernel.org,
+	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] regulator: mp886x: add MP8864 support
-Date: Mon, 21 Dec 2026 11:55:49 -0500
-Message-ID: <20261221171316.1184659-434-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] media: synopsys: hdmirx: stop logging a missing signal at error level
+Date: Mon, 21 Dec 2026 11:55:50 -0500
+Message-ID: <20261221171316.1184659-435-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,378 +71,332 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jisheng Zhang <jszhang@kernel.org>
+From: Sascha Hauer <s.hauer@pengutronix.de>
 
-[ Upstream commit 6c45fd3e18548ebb30a7a4bc5b2bfc1f875f4614 ]
+[ Upstream commit 760e3b055c501ba3b99626846851339d88558b6a ]
 
-The MP8864 is a 4 A, 21 V synchronous step-down converter.  Its
-register layout and voltage transition handling are compatible with the
-MP8867, but its selectable switching frequencies are 600 kHz, 850 kHz,
-1.1 MHz and 1.6 MHz.
+hdmirx_query_dv_timings() refuses with -ENOLINK while the source is not
+driving the connector's +5V line and with -ENOLCK while the receiver has
+not locked, and prints both at v4l2_err level. Neither is a driver error.
+They are the two states a receiver sits in whenever nothing is plugged
+in, and the way userspace waits for a source is to poll until they clear,
+so an application doing the expected thing fills the kernel log.
 
-Add the compatible and chip-specific switching-frequency table.
+Both states are now reported through VIDIOC_ENUMINPUT as
+V4L2_IN_ST_NO_POWER and V4L2_IN_ST_NO_SIGNAL, from the same two helpers,
+so the prints no longer carry anything userspace cannot ask for. Drop
+them to v4l2_dbg level 1, where the other non-error outcome of this
+function, timings out of range, already is.
 
-Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
-Assisted-by: Codex:gpt-5
-Link: https://patch.msgid.link/20260901043123.5401-4-jszhang@kernel.org
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Assisted-by: Claude:claude-opus-5
+Signed-off-by: Sascha Hauer <s.hauer@pengutronix.de>
+Reviewed-by: Dmitry Osipenko <dmitry.osipenko@collabora.com>
+Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The MP8864 change is new chip enablement on the existing `mp886x`
-driver. On this 7.3.6 tree it applies cleanly, leaves MP8867 and MP8869
-behavior alone, and matches the device-ID exception in the stable rules.
+Backport `760e3b055c50` to the checked-out **Linux v7.3.6** tree. An
+application waiting for HDMI input can generate one kernel error per
+timing query while the cable is absent or the receiver is acquiring
+lock. The two-line change suppresses those routine messages by default,
+retains them at debug level 1, and preserves both documented ioctl
+results. It applies cleanly without the adjacent input-status patch.
+[Local timing-query handler](/home/sasha/linux-
+cve/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c:496) · [V4L2
+ioctl contract](/home/sasha/linux-cve/Documentation/userspace-
+api/media/v4l/vidioc-query-dv-timings.rst:57)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Subject: `regulator: mp886x: add MP8864 support`.
-Subsystem is the regulator framework, driver `mp886x`. The verb is
-**add**. The claim is support for a new MPS buck (MP8864) on the
-existing driver.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `media: synopsys: hdmirx`. Action `stop
+logging`. The intent is to lower the severity of two expected receiver
+states. |
+| 1.2 Tags | `Assisted-by: Claude:claude-opus-5` · `Signed-off-by:
+Sascha Hauer <s.hauer@pengutronix.de>` · `Reviewed-by: Dmitry Osipenko
+<dmitry.osipenko@collabora.com>` · `Signed-off-by: Hans Verkuil
+<hverkuil+cisco@kernel.org>`. These are all four trailers. |
+| 1.3 Body | The author describes repeated timing queries filling the
+kernel log while userspace waits for a source. The driver correctly
+returns `-ENOLINK` for absent source power and `-ENOLCK` for lack of
+lock. The unconditional error print on each return causes the problem.
+The message gives no affected version or crash trace. |
+| 1.4 Hidden fix | The operational effect is explicit. Repeated queries
+produce repeated error records during normal use. |
 
-**Step 1.2.** Tags present:
+### Phase 2 — Diff
 
-- `Signed-off-by: Jisheng Zhang <jszhang@kernel.org>` (author; also the
-  original driver author)
-- `Assisted-by: Codex:gpt-5`
-- `Link:
-  https://patch.msgid.link/20260901043123.5401-4-jszhang@kernel.org`
-- `Signed-off-by: Mark Brown <broonie@kernel.org>` (regulator
-  maintainer)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file,
+`drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c`, with two
+insertions and two deletions in `hdmirx_query_dv_timings()`. |
+| 2.2 Behavior | In the single hunk, the no-link branch changes its
+print to `v4l2_dbg(1, debug, …)` and returns `-ENOLINK`. The no-lock
+branch makes the same change and returns `-ENOLCK`. |
+| 2.3 Mechanism | `v4l2_err` emits `KERN_ERR` on every call.
+`v4l2_dbg(1, …)` emits `KERN_DEBUG` when `debug >= 1`. The driver's
+`debug` parameter defaults to zero. [Logging macros](/home/sasha/linux-
+cve/include/media/v4l2-common.h:57) · [Driver
+parameter](/home/sasha/linux-
+cve/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c:53) |
+| 2.4 Quality | The edit is confined to the two logging calls. The
+diagnostic trade-off is that operators must enable driver debugging to
+see these messages in the log. Applications still receive the precise
+reason on every query. |
 
-No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`,
-or `Cc: stable`. The message-id suffix `-4` is patch 3/3 of the series
-(cover is `-1`).
+### Phase 3 — Git history
 
-**Step 1.3.** The body describes a new part, not a failure of existing
-parts. The MP8864 is a 4 A, 21 V synchronous buck. Register layout and
-voltage-transition handling match the MP8867. Selectable switching
-frequencies differ: 600 kHz, 850 kHz, 1.1 MHz, 1.6 MHz. The change adds
-the compatible and a frequency table. No oops, hang, leak, or version
-range is described.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Both prints came from `7b59b132ad439`, which introduced
+the HDMI input driver. Ancestry checks place it outside v6.14, in
+v6.15-rc1 and v6.15, and in local `HEAD`. Its first mainline release was
+v6.15. |
+| 3.2 Fixes target | The candidate has no `Fixes:` trailer. Inspection
+of the introducing commit independently confirmed both original print-
+and-return pairs. |
+| 3.3 File history | Recent local changes include `d054be8f78605` for
+pixel-clock calculation and `ecb28e53fe854` for the 5 V detection IRQ.
+Both error prints survive those changes. Upstream, `d029dfa8170b5`
+immediately precedes the candidate and adds `VIDIOC_ENUMINPUT` status
+reporting. |
+| 3.4 Author | The path-limited author search found this candidate by
+Sascha Hauer in upstream Synopsys driver history. Hauer also signed off
+the companion status patch. `MAINTAINERS` lists reviewer Dmitry Osipenko
+as the HDMI RX driver maintainer. [Maintainer entry](/home/sasha/linux-
+cve/MAINTAINERS:26545) |
+| 3.5 Dependencies | `d029dfa8170b5` supplies the status flags mentioned
+in the commit message. Its changes are confined to
+`hdmirx_enum_input()`. The candidate uses the existing debug parameter
+and macros, and its two return codes already convey both states on
+v7.3.6. |
 
-**Step 1.4.** This is not a hidden bugfix. It is new hardware support.
-The real bug in the same series is patch 1/3, `regulator: mp886x: fix
-vsel_mask`, which is a different commit.
+### Phase 4 — Mailing-list evidence
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the exact patch ID to v1,
+patch 3/3, posted September 21, 2026. The revision search found only v1.
+Osipenko replied with `Reviewed-by` on September 22. The retrieved
+thread contains no objection or requested revision to patch 3.
+[Submission](https://lore.kernel.org/linux-media/20260921-hdmirx-
+fixes-v1-3-495be0beaf93@pengutronix.de/) ·
+[Review](https://lore.kernel.org/linux-
+media/b636eebe-552c-404d-8cea-3ae2d29ce4b8@collabora.com/) |
+| 4.2 Recipients | The submission went to Dmitry Osipenko, Mauro
+Carvalho Chehab, Shreeya Patel, Hans Verkuil, and Dingxian Wen. Copies
+went to `linux-media`, `kernel@collabora.com`, `linux-kernel`, and
+Sascha Hauer. |
+| 4.3 Report | The cover letter says the problems were found during
+RK3588 board bring-up and specifically describes polling filling the
+log. The thread gives no affected-user count or independent hardware
+test result for patch 3. [Cover letter](https://lore.kernel.org/linux-
+media/20260921-hdmirx-fixes-v1-0-495be0beaf93@pengutronix.de/) |
+| 4.4 Series | Patch 1 fixes pixel-clock calculation. Patch 2 exposes
+cable and lock status through `VIDIOC_ENUMINPUT`. The author grouped
+patches 2 and 3 together. The standalone application and callback tests
+below establish that patch 3 delivers its logging fix on this tree
+independently. |
+| 4.5 Stable discussion | The retrieved thread explicitly nominates
+patch 1 for stable. It contains no such request or objection for patch
+3. A separate stable-list discussion remains unverified because the
+archive searches returned HTTP errors. |
 
-**Step 2.1.** Two files, about +21/−2:
+### Phase 5 — Code semantics
 
-- `drivers/regulator/Kconfig`: prompt string only (`MPS MP8869 regulator
-  driver` becomes `MPS MP8864/MP8867/MP8869 regulator driver`). The help
-  text still says the driver supports the MP8869. No new Kconfig symbol.
-- `drivers/regulator/mp886x.c`: new `mp8864_ci` config, one OF
-  compatible, one I2C id. No function bodies change.
+| Step | Record: |
+|---|---|
+| 5.1 Changed function | `hdmirx_query_dv_timings()` is the sole
+modified function. |
+| 5.2 Caller | The driver registers it as `.vidioc_query_dv_timings`.
+The V4L2 ioctl table dispatches `VIDIOC_QUERY_DV_TIMINGS` to that
+callback in the calling process. [Driver
+registration](/home/sasha/linux-
+cve/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c:1695) · [Core
+dispatch](/home/sasha/linux-
+cve/drivers/media/v4l2-core/v4l2-ioctl.c:2996) |
+| 5.3 Callees | `port_no_link()` checks the source’s 5 V GPIO through
+`tx_5v_power_present()`. If power is present, `signal_not_lock()` reads
+the hardware lock indicators. Either early return precedes
+`hdmirx_get_detected_timings()` and timing validation. [Power and lock
+checks](/home/sasha/linux-
+cve/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c:226) |
+| 5.4 Reachability | A process with access to the registered video node
+can issue the ioctl through `video_ioctl2()`, `video_usercopy()`, the
+core dispatcher, and the driver callback. This query has no driver-
+specific capability check or streaming prerequisite. Polling here means
+issuing the timing query repeatedly. [File
+operations](/home/sasha/linux-
+cve/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c:1719) · [Core
+ioctl entry](/home/sasha/linux-
+cve/drivers/media/v4l2-core/v4l2-ioctl.c:3531) |
+| 5.5 Similar handling | The same handler already uses debug level 1 for
+out-of-range timings. The ADV7604 and ADV7842 receiver drivers also use
+level 1 for missing-signal diagnostics. [ADV7604](/home/sasha/linux-
+cve/drivers/media/i2c/adv7604.c:1577) · [ADV7842](/home/sasha/linux-
+cve/drivers/media/i2c/adv7842.c:1543) |
 
-Scope: single-driver data and ID-table addition.
+### Phase 6 — Local applicability
 
-**Step 2.2.** Before, probe matches only `mps,mp8867` / `mp8867` and
-`mps,mp8869` / `mp8869`. After, `mps,mp8864` and I2C name `mp8864`
-select `mp8864_ci`. That block reuses `mp8867_regulator_ops` and the
-MP8867 slew table (64000 down to 500), with `switch_freq` `{600000,
-850000, 1100000, 1600000}`, `fs_reg = MP886X_SYSCNTLREG1`, `fs_shift =
-1`. Existing entries are unchanged. The new path runs only when that
-compatible or I2C id matches, inside `mp886x_i2c_probe` via
-`i2c_get_match_data()`.
+| Step | Record: |
+|---|---|
+| 6.1 Affected code | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The affected calls are at local lines 505 and 510.
+[Affected branches](/home/sasha/linux-
+cve/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c:504) |
+| 6.2 Application | `git apply --check --verbose` succeeded with a nine-
+line offset. Applying the unmodified diff to a temporary copy of the
+`HEAD` file also succeeded. The patched driver source compiled to an
+x86-64 kernel object with the local build setup. |
+| 6.3 Related fixes | The local pixel-clock fix addresses a different
+path. The local `hdmirx_enum_input()` omits both status flags. The
+timing-query errno values and both unconditional error prints are
+present, establishing that the logging issue persists here. [Local input
+enumeration](/home/sasha/linux-
+cve/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c:1199) |
 
-**Step 2.3.** Category: hardware enablement / device ID. `switch_freq[]`
-is already `const int switch_freq[4]`, and `mp886x_set_switch_freq()`
-walks it with `ARRAY_SIZE`. Four new frequencies fit. This is not a
-leak, race, UAF, or bounds fix.
+### Phase 7 — Subsystem
 
-**Step 2.4.** The addition follows the existing `mp8867_ci` pattern. It
-does not change locking, the regulator ops, or the register map for
-current chips. Regression risk for MP8867/MP8869 is the Kconfig prompt
-text only. Datasheet frequencies were not re-checked against a PDF; they
-come from the author of this driver and were applied by the maintainer.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL.** This is the Synopsys DesignWare HDMI
+capture driver. Its local device-tree match is `rockchip,rk3588-hdmirx-
+ctrler`. [Device match](/home/sasha/linux-
+cve/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c:2809) |
+| 7.2 Activity | The path history shows ongoing maintenance, including
+hot-plug timing, GPIO handling, IRQ handling, and pixel-clock fixes.
+Blame traces these particular prints back to the original driver. |
 
-## Phase 3: Git history
+### Phase 8 — Impact and risk
 
-**Step 3.1.** The ID tables and probe path come from `97be82880b617f`
-(`regulator: add support for MP8869 regulator`, 2020-03-16). OF `.data`
-pointers were filled in by `9e38482cb562f0` (2023). I2C ids use named
-initializers from `8e74b2db58671c` (2026-06-30), which is the style this
-patch uses.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of systems with `CONFIG_VIDEO_SYNOPSYS_HDMIRX`
+and the receiver exposed as a video device. [Driver
+Kconfig](/home/sasha/linux-
+cve/drivers/media/platform/synopsys/hdmirx/Kconfig:3) |
+| 8.2 Trigger | Each timing query that reaches either branch generates
+one error record. A disconnected port alone does not issue queries. A
+process permitted to open the device can encounter this during ordinary
+use. |
+| 8.3 Severity | **LOW per query.** Repetition creates the operational
+problem observed during board bring-up. In an isolated test, 100 queries
+in either state produced 100 error records before the patch. At default
+debug level, the patched callback produced zero and returned the
+expected errno on all 100 calls. |
+| 8.4 Benefit and risk | **Moderate benefit for affected users, very low
+regression risk.** The fix removes a sustained source of misleading
+errors. With debug level 1, the same test retained one debug record per
+query for troubleshooting. |
 
-**Step 3.2.** No `Fixes:` tag on this commit. The series’ bugfix is
-separate and already in this tree: `9b27c91d5df3c` sets `vsel_mask` from
-`0x3f` to `0x7f`. The MP8864 patch’s parent blob `a10f3a20d413` is that
-post-fix file. `git merge-base --is-ancestor 9b27c91d5df3c HEAD`
-succeeds.
+### Phase 9 — Stable decision
 
-**Step 3.3.** Recent history on `drivers/regulator/mp886x.c` in this
-tree is the vsel fix plus `b4d053eb3cc7f` (check `get_voltage_sel()`
-return) and `fc396e1824b06` (reject a zero feedback divider). Those two
-are the follow-ups to the review bot notes on this series, and they are
-already applied here. This commit is patch 3/3. Patch 2/3 is the DT
-binding only. The driver patch does not need that yaml to compile or
-probe.
+**9.1 Record:** The case for inclusion is the board bring-up report, the
+verified userspace path, the maintainer’s review, and the measured
+change in logging with both errno values preserved. The considerations
+against inclusion are the narrow hardware scope, low per-event severity,
+and reduced default log visibility. Physical-board validation of the
+backport, deployment frequency, and separate stable-list discussion
+remain unverified.
 
-**Step 3.4.** Jisheng Zhang wrote the driver in 2020 and the later
-mp886x fixes. Mark Brown maintains the regulator tree and applied the
-series.
+**9.2 Record:** I applied the checked-out tree’s stable rules, including
+its criterion for a concrete problem that bothers users. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9)
 
-**Step 3.5.** Standalone on this tree. `git apply --check` of the
-submitted diff succeeded. `i2c_get_match_data()`, `mp886x_cfg_info`, and
-the named `i2c_device_id` initializers are already present.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Driver-maintainer review, local
+object compilation, and before/after tests of both affected branches at
+debug levels 0 and 1. |
+| Real user-visible bug | PASS | The board bring-up report and the local
+callback test independently establish the repeated logging behavior. |
+| Important enough for stable | PASS | An application waiting for input
+can continuously fill the kernel log with false errors. The operational
+impact comes from repetition. |
+| Small and contained | PASS | Two logging calls in one function,
+`+2/−2`. |
+| No new feature or API | PASS | Existing debug control and ioctl
+results suffice. |
+| Applies to this tree | PASS | The upstream hunk applied directly to
+v7.3.6. |
 
-## Phase 4: Mailing list
+**9.3 Record:** No exception category applies. This qualifies as a user-
+visible bug fix.
 
-**Step 4.1.** Lore thread:
-https://lore.kernel.org/all/20260901043123.5401-1-jszhang@kernel.org/
+**9.4 Record:** Backport the two logging changes to v7.3.6. The existing
+timing-query interface gives userspace both reasons even without the
+companion `VIDIOC_ENUMINPUT` change.
 
-Series (2026-09-01), one revision:
+### Verification
 
-1. `regulator: mp886x: fix vsel_mask` (already in this tree)
-2. `regulator: dt-bindings: mp886x: support mp8864` (not in this tree;
-   adds `mps,mp8864` and the 600/850/1100/1600 kHz frequency enum)
-3. this driver patch
-
-Mark Brown applied it on 2026-09-04 to `for-7.4`: upstream driver commit
-cited in that mail is `6c45fd3e1854`. Conor Dooley acked the binding
-(`Acked-by: Conor Dooley <conor.dooley@microchip.com>`). No human NAK. A
-sashiko bot mail flagged two pre-existing issues (scaled voltage above
-the linear map, and a zero divider). Those were fixed by the two commits
-already in this tree, not by changing the MP8864 table. A lore search
-for `mp8864` shows no later revert.
-
-**Step 4.2.** Recipients: Liam Girdwood, Mark Brown, Rob Herring,
-Krzysztof Kozlowski, Conor Dooley, Saravanan Sekar; lists `linux-kernel`
-and `devicetree`. The regulator maintainer applied it; the DT binding
-maintainer acked the binding patch.
-
-**Step 4.3.** No bug report, syzbot link, or `Reported-by`.
-
-**Step 4.4.** The binding patch is the documentation companion. It is
-not a code prerequisite. No in-tree `.dts` / `.dtsi` uses `mps,mp8864`
-or the older MP886x compatibles.
-
-**Step 4.5.** No stable nomination for this patch showed up in the
-`mp8864` lore search. The same author’s bugfixes from this driver were
-sent through stable (including the 7.3 queue) and are in this tree. That
-is separate from this device-ID patch.
-
-## Phase 5: Code paths
-
-**Step 5.1.** No functions added or edited. New data: `mp8864_ci`.
-Tables touched: `mp886x_dt_ids`, `mp886x_id`.
-
-**Step 5.2.** `mp886x_i2c_probe` is the I2C probe callback
-(`module_i2c_driver`). `i2c_get_match_data()` returns `&mp8864_ci` only
-for the new id. `mp886x_set_switch_freq()` uses `ci->switch_freq` when
-`mps,switch-frequency-hz` is present. `mp886x_regulator_register()` uses
-`ci->rops` and `ci->slew_rates`.
-
-**Step 5.3.** Probe still does the same allocation, GPIO, regmap, and
-`devm_regulator_register()` work. The new config only changes which ops
-pointer, slew table, and frequency list are installed.
-
-**Step 5.4.** Reachable when an I2C client is instantiated as `mp8864`
-or a DT node has `compatible = "mps,mp8864"`. Not a syscall path. No in-
-tree board describes that part, so only out-of-tree or later DTS hits
-it.
-
-**Step 5.5.** Same pattern as `mp8867_ci` and `mp8869_ci`. The zero-
-divider guard (`di->r[1] == 0` returns `-EINVAL` before
-`mp8869_scale()`) is already in this file, so the bot’s divider note
-does not apply to this tree.
-
-## Phase 6: This tree
-
-**Step 6.1.** `git describe HEAD` is `v7.3.6`. Makefile is `VERSION =
-7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. `drivers/regulator/mp886x.c` and
-`Documentation/devicetree/bindings/regulator/mps,mp886x.yaml` exist.
-Compatibles present are `mps,mp8867` and `mps,mp8869` only. The driver
-the patch extends has been here since 2020. The MP8864 id is absent,
-which is why the patch is a candidate.
-
-**Step 6.2.** `git apply --check` succeeded. Expected result: clean
-apply. The binding yaml in this tree still lists only MP8867/MP8869 and
-the old frequency enum. That does not block the driver patch.
-
-**Step 6.3.** Nothing in this tree already adds `mp8864`. The related
-bugfixes (vsel mask, `get_voltage_sel()` check, divider check) are
-already present and are not substitutes for this id.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** `drivers/regulator/` — voltage regulators. Criticality:
-IMPORTANT for boards that use this chip, PERIPHERAL relative to the
-whole kernel. Maintainers: Liam Girdwood and Mark Brown.
-
-**Step 7.2.** The file is old and lightly changed. Recent commits are
-small correctness fixes, not a rewrite.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Driver-specific and platform-specific.
-`CONFIG_REGULATOR_MP886X` already exists (`depends on I2C && OF`). No
-new config option. Users who do not have an MP8864 see no behavior
-change.
-
-**Step 8.2.** Trigger is probe of that I2C device. Not available to an
-unprivileged user without the corresponding hardware and firmware
-description.
-
-**Step 8.3.** Without the patch, an MP8864 simply does not bind. That is
-missing hardware support, not an oops or corruption on existing parts.
-With a wrong frequency table, only MP8864 boards would program the wrong
-switching frequency. Severity for current 7.3.6 users of MP8867/MP8869:
-none. Severity for MP8864 boards: the regulator stays unmanaged until
-the id exists.
-
-**Step 8.4.** Benefit is real for those boards and zero for everyone
-else. Risk is low: data-only, under 25 lines, no new ops, no API, no
-change to existing match entries. The stable rules allow a device ID on
-a driver that is already present.
-
-## Phase 9: Synthesis
-
-For backporting: the driver is already in 7.3.6; the patch only adds an
-OF compatible, an I2C id, and the frequency table that id needs;
-existing chips are untouched; it applies cleanly; the maintainer applied
-it; the binding maintainer acked the companion schema; the earlier
-bugfixes this series depended on are already in this tree.
-
-Against: it does not fix a crash or corruption; there is no `Tested-by`
-and no in-tree board; the yaml binding is a separate commit still
-missing here; the Kconfig help sentence is still MP8869-only. Those
-limit who benefits. They do not make the driver change unsafe.
-
-Stable-rules checklist:
-
-1. Obviously correct and tested: **PASS** by inspection against the
-   existing MP8867 config, maintainer applied, no revert found. No
-   separate `Tested-by`.
-2. Real bug or device ID: **PASS** as a device ID on an existing driver
-   (not a bugfix).
-3. Important (crash, security, corruption, deadlock) or the device-ID
-   exception: **PASS** under the device-ID exception. It is not a crash
-   fix.
-4. Small and contained: **PASS** (~21 lines, two files, no logic
-   change).
-5. No new features or APIs: **PASS**. Same regulator ops and the same
-   Kconfig symbol. New id and its frequency table only.
-6. Applies to this tree: **PASS**. `git apply --check` succeeded on
-   v7.3.6.
-
-Exception category: I2C id and OF compatible for a chip variant of an
-existing driver.
-
-This should be backported to this 7.3.6 tree. It enables MP8864 boards
-on the driver they already ship, and it does not change MP8867 or MP8869
-behavior.
-
-Verification:
-
-- [Phase 1] Parsed subject and tags from the provided commit and from
-  the lore raw patch. No `Fixes:`, `Reported-by`, or `Cc: stable`.
-  Series is 3/3, message-id `20260901043123.5401-4`.
-- [Phase 2] Diff is the Kconfig prompt, `mp8864_ci` (MP8867 ops and slew
-  rates, frequencies 600/850/1100/1600 kHz, `fs_reg`/`fs_shift` same as
-  MP8867), plus OF and I2C ids. Confirmed `switch_freq[4]` and
-  `ARRAY_SIZE` in `drivers/regulator/mp886x.c`.
-- [Phase 3] `git blame` on the id tables: driver introduced by
-  `97be82880b617f` (2020-03-16). `9b27c91d5df3c` is in HEAD and is the
-  vsel fix this patch was written on top of. `git apply --check` of the
-  lore diff: APPLY_OK.
-- [Phase 3] Later fixes `b4d053eb3cc7f` and `fc396e1824b06` are in HEAD.
-  Divider guard is `if (di->r[1] == 0) return -EINVAL` at line 320.
-- [Phase 4] Fetched cover, patches 1–3, Conor’s ack, Mark Brown’s apply
-  mail (`for-7.4`, driver commit `6c45fd3e1854`), and the sashiko bot
-  note. Follow-up series `20260909143957.9284-1` is the two fixes
-  already in this tree.
-- [Phase 4] `git grep` found no `.dts`/`.dtsi` using `mp8864`. Binding
-  yaml in this tree lists only `mps,mp8867` and `mps,mp8869`.
-- [Phase 4] Lore search for `mp8864` returned the original series, the
-  ack, the bot mail, the apply mail, and the v7.4 pull. No revert.
-- [Phase 5] Probe uses `i2c_get_match_data()` at line 327; new id is
-  consulted only on match. No function bodies change.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile `7.3.6`. MP8864
-  string absent from the driver.
-- [Phase 7] `MAINTAINERS` “VOLTAGE AND CURRENT REGULATOR FRAMEWORK”:
-  Liam Girdwood, Mark Brown.
-- [Phase 8] Failure mode if omitted: MP8864 does not bind. Existing ids
-  are not modified.
-- UNVERIFIED: MP8864 electrical values were not checked against a
-  datasheet PDF. No `Tested-by` on the patch. The binding commit
-  `c75d4f104f81` was not applied here; it is not required for this
-  driver patch to build or probe.
+- **Phase 1.** A path-limited subject search located
+  `760e3b055c501ba3b99626846851339d88558b6a`. `git show` verified its
+  subject, body, four trailers, author, and committer.
+- **Phase 2.** `git show --numstat`, the full hunk, `git diff --check`,
+  and the local macro definitions verified the scope, log levels, debug
+  threshold, and return values.
+- **Phase 3.** Range-limited blame on `HEAD` and the candidate’s parent
+  identified `7b59b132ad439`. `git show` and `git merge-base --is-
+  ancestor` verified its contents and release ancestry. Path-limited
+  file, author, and subject histories, inspection of `d029dfa8170b5`,
+  and `MAINTAINERS` established the series relationship and reviewer
+  role.
+- **Phase 4.** `b4 dig -c`, `-a`, `-w`, and `-m` matched the submission,
+  identified v1 and the recipients, and retrieved the seven-message
+  thread. I read the cover letter, three patches, and three reviews.
+  Direct web retrieval failed, but the b4 mailbox supplied the original
+  discussion. Separate stable-archive requests returned HTTP 403/404,
+  leaving that search inconclusive.
+- **Phase 5.** Source searches and reads traced video-node registration,
+  open, ioctl dispatch, the driver callback, GPIO and register checks,
+  and sibling receiver behavior. The initial ADV76xx filename lookup
+  missed; the implementation was verified in `adv7604.c`. The local V4L2
+  documentation confirmed both errno meanings.
+- **Phase 6.** The Makefile and `git describe HEAD` agreed on v7.3.6. I
+  inspected both local handlers, checked ancestry and path history, dry-
+  ran the patch, applied it to a temporary copy, and compiled the
+  patched source. The reviewed driver directory remained clean.
+- **Phase 7.** The driver’s Kconfig, device-match table, maintainer
+  entry, and path-limited history verified its hardware scope and
+  maintenance activity.
+- **Phase 8.** A compiled harness exercised the actual before/after
+  callback bodies and local V4L2 logging macros with simulated hardware
+  states and a captured `printk`. All eight combinations of revision,
+  receiver state, and debug level passed, with 100 calls per
+  combination. This was a callback test, not an RK3588 hardware run.
+- **Phase 9.** I checked the six criteria against the local stable
+  rules. The recommendation rests on the verified logging behavior,
+  direct applicability, and board bring-up report.
 
 **YES**
 
- drivers/regulator/Kconfig  |  2 +-
- drivers/regulator/mp886x.c | 21 ++++++++++++++++++++-
- 2 files changed, 21 insertions(+), 2 deletions(-)
+ drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/regulator/Kconfig b/drivers/regulator/Kconfig
-index 9e4d3b859ed1b..c7d1bbc35f290 100644
---- a/drivers/regulator/Kconfig
-+++ b/drivers/regulator/Kconfig
-@@ -864,7 +864,7 @@ config REGULATOR_MP8859
- 	  module. The module will be named "mp8859".
+diff --git a/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c b/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c
+index 3b9d78e69aac3..628b5d8eee0b0 100644
+--- a/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c
++++ b/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c
+@@ -502,12 +502,12 @@ static int hdmirx_query_dv_timings(struct file *file, void *priv,
+ 	int ret;
  
- config REGULATOR_MP886X
--	tristate "MPS MP8869 regulator driver"
-+	tristate "MPS MP8864/MP8867/MP8869 regulator driver"
- 	depends on I2C && OF
- 	select REGMAP_I2C
- 	help
-diff --git a/drivers/regulator/mp886x.c b/drivers/regulator/mp886x.c
-index 537c1a1158ec3..e483e9d7dcf22 100644
---- a/drivers/regulator/mp886x.c
-+++ b/drivers/regulator/mp886x.c
-@@ -1,6 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0
- //
--// MP8867/MP8869 regulator driver
-+// MP8864/MP8867/MP8869 regulator driver
- //
- // Copyright (C) 2020 Synaptics Incorporated
- //
-@@ -229,6 +229,23 @@ static const struct regulator_ops mp8867_regulator_ops = {
- 	.set_ramp_delay = regulator_set_ramp_delay_regmap,
- };
+ 	if (port_no_link(hdmirx_dev)) {
+-		v4l2_err(v4l2_dev, "%s: port has no link\n", __func__);
++		v4l2_dbg(1, debug, v4l2_dev, "%s: port has no link\n", __func__);
+ 		return -ENOLINK;
+ 	}
  
-+static const struct mp886x_cfg_info mp8864_ci = {
-+	.rops = &mp8867_regulator_ops,
-+	.slew_rates = {
-+		64000,
-+		32000,
-+		16000,
-+		8000,
-+		4000,
-+		2000,
-+		1000,
-+		500,
-+	},
-+	.switch_freq = { 600000, 850000, 1100000, 1600000 },
-+	.fs_reg = MP886X_SYSCNTLREG1,
-+	.fs_shift = 1,
-+};
-+
- static const struct mp886x_cfg_info mp8867_ci = {
- 	.rops = &mp8867_regulator_ops,
- 	.slew_rates = {
-@@ -350,6 +367,7 @@ static int mp886x_i2c_probe(struct i2c_client *client)
- }
+ 	if (signal_not_lock(hdmirx_dev)) {
+-		v4l2_err(v4l2_dev, "%s: signal is not locked\n", __func__);
++		v4l2_dbg(1, debug, v4l2_dev, "%s: signal is not locked\n", __func__);
+ 		return -ENOLCK;
+ 	}
  
- static const struct of_device_id mp886x_dt_ids[] = {
-+	{ .compatible = "mps,mp8864", .data = &mp8864_ci },
- 	{ .compatible = "mps,mp8867", .data = &mp8867_ci },
- 	{ .compatible = "mps,mp8869", .data = &mp8869_ci },
- 	{ }
-@@ -357,6 +375,7 @@ static const struct of_device_id mp886x_dt_ids[] = {
- MODULE_DEVICE_TABLE(of, mp886x_dt_ids);
- 
- static const struct i2c_device_id mp886x_id[] = {
-+	{ .name = "mp8864", .driver_data = (kernel_ulong_t)&mp8864_ci },
- 	{ .name = "mp8867", .driver_data = (kernel_ulong_t)&mp8867_ci },
- 	{ .name = "mp8869", .driver_data = (kernel_ulong_t)&mp8869_ci },
- 	{ }
 -- 
 2.53.0
 
