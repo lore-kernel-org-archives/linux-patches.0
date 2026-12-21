@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874167;
-	b=w0Qtoj9RzYhlgErcAe4T1z8CorDaf8a2CJ2U1h0a/5sH5Q/hRDUNtZoAd4nphXybsDh2
-	 AMj3MBytgxkRrrd1TJDjHqvGdP8Lp5Niis3U1BclvLU2MWCFEQPJTmvQjln9LTMNYlFAQ
-	 kWDp5Ta7MjDzKLTNEzJ8TyNAC+cKjhdA8IpLmBM7Teri2p7r/al2dfJYIw0fALebeRKay
-	 7dt3vkqgWl9zoIxskuUWE7Yc6tbXPkxD9QrL7LSElCpjbbqohz6yCB2xjmLVJWCJ3zKI7
-	 9UepxJMcZF6ma3KvZiRLSCve0+IkQjHpL0Z3+Zodqfh1yo74J9TQhZcngm0Sc0FUCPw==
+	t=1797874168;
+	b=iLvYGhiRPIkhA23NYg69nhKWWO15K546QxxIc/T8pyCdvLHHXtS0863b7xyNxO1sPbj9
+	 xvpBndnAlKinAdTWtAdv7vQpCio4miiM0c3IhL1rVEX5m+s2tdUAHPPBEd1KpkV5/Fv35
+	 owWhvP9bLBfPChxwcvKrBqbQ4kSDXesPV7po2BrOMXpJcE7rnT3FfD8jp14hheVH+sIKe
+	 atYBrZssVJ3EyLObXGcw9DDQWJddPJILnPwA+8yXSQ6MoHtJtCaScncC+t8Fpy6k1uZ4U
+	 dVGaxWDUQSNIGbGHs3rCVZh6b5C8b2brs02jcoxvIhd8ZMfdX3t3Y0EHbD/UbkxUEVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874167;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874168;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=UjqH9Ouf9EkmJrHOAF5Oxe5QI4hN9EEon1aMVtJvXPU=;
-	b=mf93/tpasI54xoXyT2l2kQOYBS58quED4dKTSOrMrHtJgxi2eoxt+36a9rVOCAK+KlDi
-	 8sJT3pAyqPJOwS/Fg8ihIuDiT/RWbiATRKqYqmb+17Ji+PrR9/F+c1x/AV1PgMrPGgXJ6
-	 vlNvxcEp+onn6CKgdtok4XCGbPWcOmVd0wd270OlTy4E1yyjnatj/fhwINRegiwuNPERz
-	 7i2vvJA73VtvEx0FncP4rFEsncHlSghOwLpQaDnoPSvSfBAoSpJ+KY660DAmw7q0lqKiX
-	 IwIK+tG+A3AykMO7GkFBTVRwyfigPtVoAuoREdx1NXL1fHqReOEC4YuUqsyW/5gfJcw==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=MlW9f3KMOUTTAxU7bsheNmqZVwX7pdEhHBh1ATtay1Q=;
+	b=ojzfF1jeKxGILPyM3kMf2rD1VtquecJRaIDKM7AvTrabbn5elzgESkmNMTVpaHqljczd
+	 xdBC+b4RiXRqB9ubGRClBNQxc3PkruLeiH19vRMMBeA++8lSGbUQJtu6wffjcF/7MGflo
+	 E327V4WusK3B8cPlbRB+5/nDq3RTtOPOt2Z0H6dS7jaUjHI44yCZAzfHrGsNYgOo0qdad
+	 0k821s/+Susu9YZ67fWOF8XcMpDotuR92Ani+JCR+4WaNoDn3g2JgHH3IuAUUzzCzMgTG
+	 AJk/dVFU2/q5FY8bkGXFwDi19ZFMZ5AM+VMnbFqPi4AfG2eiq83nmxdoW7BtZWriqyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lA/6osnf";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ru8ePan4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61EC460EE572;
-	Mon, 21 Dec 2026 17:29:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A14E4607842B;
+	Mon, 21 Dec 2026 17:29:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lA/6osnf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 469A11F000E7;
-	Mon, 21 Dec 2026 17:29:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ru8ePan4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C14921F000DC;
+	Mon, 21 Dec 2026 17:29:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874167;
-	bh=UjqH9Ouf9EkmJrHOAF5Oxe5QI4hN9EEon1aMVtJvXPU=;
+	s=k20260515; t=1797874168;
+	bh=MlW9f3KMOUTTAxU7bsheNmqZVwX7pdEhHBh1ATtay1Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lA/6osnfJnixIPxeUXXdLZZRSCzfE08O+XsjfMWbXeBirhQcShwPEK9+fVAr1s2IW
-	 SuAfSm24hnPy+QgqByqiPEOIFLVQKrjsght7B1fUGNvJ/WbsvISK33u7+pJXweVBvD
-	 /ZDTDuW5lfoz5bpE1Nb3beprR3InTjj3UGi2kzrY/6Q6Jkdeg9sF1S8nYzW2y3czFO
-	 pP+lEAwG6mX32MVOsK6cV0/WiHc4E+k2TtvNuT0uDg2sKA/RToxgFxK/zel5LdEFKD
-	 8oI78MLi/ydILnVZJUAUXcC11U9f7FVrPzYJQPgJmJqcbjGrUVrI9+6CdC6lHZNpLP
-	 Lfl58XEeoVlew==
+	b=Ru8ePan4V5M/PI3MZpInH97JL0DqfW7ZqxD6751j9GWroFreko6CH/IoabuHwwNyi
+	 aZGb4y1DAdUtyEFWe15/Nb6rkUgLtgBb0/1EFY5fVIw8v4Ahsc9dVh5AIZPX055amI
+	 OT0pFYR8sm53OTcWKZr4gmxYhNy1+Oppqcb5du1HMorr7f+2gfiK1IIj57bMMeUj8l
+	 o2+DqxWHC8EW/QTa2Lu/8cmTpG8rlEXK6cDRQ0GrXGDGSnKTQdkJj4X9h9bu35ouFv
+	 2fluSBqrXIyQXzMsRkXZNZBhHs2iXDc1gyY3jv07xH6QScvmAwz3oHdz8QAaAtd2DP
+	 iXaaUnSiN1wRg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: wangdicheng <wangdicheng@kylinos.cn>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	ntfs3@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Limit Line In boost and ADC gain on DECENTA MATX03
-Date: Mon, 21 Dec 2026 11:57:10 -0500
-Message-ID: <20261221171316.1184659-515-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] fs/ntfs3: convert to non-resident when the new size exceeds the record size
+Date: Mon, 21 Dec 2026 11:57:11 -0500
+Message-ID: <20261221171316.1184659-516-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,352 +65,389 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: wangdicheng <wangdicheng@kylinos.cn>
+From: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 
-[ Upstream commit 159294c01a0d7761a0530ede29b2c069251cf33e ]
+[ Upstream commit cd31336c23f6e40826675880396b45b32ef33fcb ]
 
-The DECENTA MATX03 (ALC897, SSID 1e0b:1297) exposes a high gain
-range on both the Line In pin boost and the ADC input amp. Pin 0x1a
-reports nsteps=0x03 with stepsize=0x27, that is 0, 9.75, 19.5 and
-29.25 dB. ADC 0x08 reports nsteps=0x3f with stepsize=0x02, that is
-0 to 31.5 dB in 0.5 dB steps, and defaults to 0x3f (maximum). The
-combined 60.75 dB analogue cascade overloads the front-end when the
-source level is high, producing audible noise during Line In
-monitoring.
+attr_set_size_res() only checked whether the attribute still fits when
+the attribute was growing (dsize > 0), and only against
+sbi->max_bytes_per_attr. A resident attribute could therefore be
+resized to a value larger than a single MFT record can hold.
 
-Add a new fixup alc897_fixup_limit_linein_boost that overrides the
-amp capabilities of pin 0x1a to nsteps=1 (max ~11.75 dB) and ADC
-0x08 to nsteps=1 (max ~0.5 dB). The total gain drops from 60.75 dB
-to ~12.25 dB, eliminating the clipping.
+Move the check ahead of the memmove() paths and also reject a new size
+larger than sbi->record_size, falling back to attr_make_nonresident()
+in both cases.
 
-Signed-off-by: wangdicheng <wangdicheng@kylinos.cn>
-Link: https://patch.msgid.link/20261015021210.106392-1-wangdich9700@163.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# ALSA: hda/realtek: Limit Line In boost and ADC gain on DECENTA MATX03:
-backport analysis for v7.3.6
-
-**Upstream commit:** 159294c01a0d7. **Local tree:** v7.3.6.
+The resident-size check in this 7.3.6 tree still misses a file size at
+the top of the legal range and then copies with a wrapped length. That
+is a kernel memory corruption, and the patch stops it before the copy.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1, subject.** Record: [ALSA: hda/realtek] [verb "Limit"] It
-caps excessive analogue gain on one board's Line In path. "Limit" here
-means a hardware workaround, not a feature.
+**Step 1.1**
+Record: [fs/ntfs3] [convert] Move a resident attribute to non-resident
+when the new size cannot fit in one MFT record.
 
-**Step 1.2, tags.** Record:
-- Signed-off-by: wangdicheng (Kylin, the author)
-- Signed-off-by: Takashi Iwai, the HDA/ALSA maintainer
-- Link: patch.msgid.link/20261015021210.106392-1-wangdich9700@163.com
-- No Reported-by, Tested-by, Reviewed-by, Fixes: or Cc: stable. The
-  missing Fixes: and Cc: tags are expected.
+**Step 1.2**
+Record: The message has only `Signed-off-by: Konstantin Komarov
+<almaz.alexandrovich@paragon-software.com>`. There is no `Fixes:`,
+`Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Link:`, or `Cc: stable`.
+He is the NTFS3 maintainer listed in `MAINTAINERS`. Absence of a stable
+tag is expected for this review and is not a reason to reject the patch.
 
-**Step 1.3, body.** Record: On the DECENTA MATX03 (ALC897, SSID
-1e0b:1297):
-- Line In pin 0x1a has 3 boost steps.
-- ADC 0x08 has 0x3f gain steps and defaults to the maximum.
-- The stacked gain is about 60 dB. It overloads the analogue front end
-  and causes audible noise or clipping during Line In monitoring.
+**Step 1.3**
+Record: `attr_set_size_res()` grows a resident attribute in place. It
+only checks that the attribute still fits when the aligned size is
+growing (`dsize > 0`), and only against `sbi->max_bytes_per_attr`. The
+author says a resident attribute can therefore be given a size larger
+than one MFT record. The fix runs that check before either `memmove()`
+and also treats `new_size > sbi->record_size` as “must become non-
+resident.” No stack trace, version range, or reproducer is given.
 
-Failure mode: corrupted or noisy audio capture on one machine. No kernel
-versions are mentioned.
-
-**Step 1.4, hidden fix?** Record: This is an explicit hardware
-workaround (a quirk), not a disguised fix. It fixes a real audio defect
-on shipping hardware.
+**Step 1.4**
+Record: This is an explicit correctness fix, not a cleanup disguised as
+one. The claim that every size above the record bypasses the old check
+is stronger than the code supports; the real hole is narrower and is
+described in Phase 2.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1, inventory.** Record: One file,
-`sound/hda/codecs/realtek/alc662.c`, +24/-0 lines.
-- New function `alc897_fixup_limit_linein_boost()`
-- New enum value `ALC897_FIXUP_LIMIT_LINEIN_BOOST`
-- New entry in the `alc662_fixups[]` table
-- One `SND_PCI_QUIRK(0x1e0b, 0x1297, ...)` line
+**Step 2.1**
+Record: One file, `fs/ntfs3/attrib.c`. About six lines added and four
+removed, all inside static `attr_set_size_res()`. Single-function,
+single-file change.
 
-Scope: a single-file, single-board quirk.
+**Step 2.2**
+Record: Before, a negative `dsize` immediately `memmove()`s the tail of
+the record, and a positive `dsize` converts to non-resident only when
+`used + dsize > sbi->max_bytes_per_attr`. After that, the function still
+zeroes from the old data size through `new_size` and stores `new_size`
+with `cpu_to_le32()`. After the patch, either `new_size >
+sbi->record_size` or the old growth check returns
+`attr_make_nonresident()` before either copy. The in-place grow and
+shrink paths are otherwise unchanged.
 
-**Step 2.2, flow.** Record: Before the patch, the board used the default
-auto-parsed amp capabilities, so the full boost and ADC ranges were
-exposed. After it, at `HDA_FIXUP_ACT_PROBE` and only when the PCI SSID
-matches 1e0b:1297:
-- `snd_hda_override_amp_caps()` limits pin 0x1a input to 2 steps.
-- It limits ADC 0x08 input to 2 steps.
+**Step 2.3**
+Record: Memory-safety / logic fix. `dsize` is an `s64` computed as
+`ALIGN(new_size, 8) - ALIGN(rsize, 8)` from a `u64` size. For every size
+that still fits in a positive `s64` delta, `mi_enum_attr()` has already
+required `data_size <= asize - data_off` and `used <= record_size`, so
+`new_size > record_size` implies `dsize > 0` and `used + dsize >
+max_bytes_per_attr`. The old check already converts those attributes.
+The check stops working when `new_size` is at the top of the signed
+64-bit range: `ALIGN(LLONG_MAX, 8)` is `2^63`, so `dsize` becomes
+negative or `used + dsize` overflows `s64` and the comparison fails.
+Execution then falls into `memmove(next + dsize, …)` and `memset(…,
+new_size - rsize)` with a length near `2^63`. `max_bytes_per_attr` is a
+`u16` and is always below `record_size` (maximum MFT record is 4096). It
+is not the hole.
 
-Every other machine takes exactly the same path as before.
-
-**Step 2.3, mechanism.** Record: Category (h), a hardware workaround in
-a quirk table. It overrides amp capabilities to cap gain.
-
-**Step 2.4, quality.** Record: The change is simple and confined to one
-SSID. Three points are worth noting:
-- **Pin step size.** The pin override uses step size 0x2f, while the
-  hardware reports 0x27. The kernel's dB reporting computes
-  `(step+1)*0.25 dB` (`get_ctl_amp_tlv()`,
-  `sound/hda/common/codec.c:1566-1567`). ALSA will therefore report
-  about 12 dB for boost step 1, while the hardware actually applies
-  about 10 dB. This only affects the reported dB value.
-- **ADC override differs from v1.** v2 hard-codes ofs=0 and mute=0 on
-  ADC 0x08. v1 kept the original offset and mute bit and changed only
-  nsteps. Dropping the mute capability makes `parse_capvol_in_path()`
-  (`generic.c:3516`) look further along the path for a mute amp, so the
-  "Capture Switch" may move to another widget or disappear on this
-  board.
-- **Testing.** v1 carried a "Tested on the affected machine" paragraph;
-  v2 dropped it.
-
-All of these effects are limited to this one board.
+**Step 2.4**
+Record: The new condition is a superset of the old one and is obviously
+safe for normal sizes: a resident value larger than the whole record
+cannot be stored in the record, and `attr_make_nonresident()` copies the
+existing resident bytes (`rsize`), not `new_size` (that argument is
+unused). No API, locking, or structure-layout change. Regression risk on
+ordinary truncate/write is none, because those sizes already take the
+same `attr_make_nonresident()` call.
 
 ## Phase 3: Git history
 
-**Step 3.1, blame.** Record: The surrounding code (the ALC897 fixups and
-the quirk table) is in v7.3. The file was created by aeeb85f26c3bb
-("ALSA: hda: Split Realtek HD-audio codec driver"). This is a missing
-quirk rather than a regression.
+**Step 3.1**
+Record: `git blame` attributes the whole helper, including the `dsize >
+0` check, to `be71b5cba2e648` (“fs/ntfs3: Add attrib operations”,
+2021-08-13). `git merge-base --is-ancestor` confirms that commit is in
+this tree. The bug has been in the driver since it was merged.
 
-**Step 3.2, Fixes: tag.** Record: N/A, because there is no Fixes: tag.
-The gain behaviour comes from the hardware itself.
+**Step 3.2**
+Record: No `Fixes:` tag. Not applicable. The introducing commit is the
+original NTFS3 attribute code, and it is present here.
 
-**Step 3.3, file history.** Record: Upstream, the commit sits on top of
-2ce1d17dcbb38 (Beelink SER6), which is already in v7.3. That is why the
-enum and table context match. A later upstream commit, 81c4b0e354580
-(ASUS PRIME B650M-K pop noise), is independent. The commit is standalone
-and not part of a series.
+**Step 3.3**
+Record: Recent `fs/ntfs3/attrib.c` history is other memory-safety fixes
+(`reject an oversized resident attribute on the inline iomap path`,
+slab-out-of-bounds in `attr_insert_range()`, and similar). None of them
+touch `attr_set_size_res()`. This change is standalone, not “patch X/Y”.
 
-**Step 3.4, author.** Record: wangdicheng (Kylin) is an occasional
-contributor of HDA quirks, not a maintainer. The patch went in through
-Takashi Iwai.
+**Step 3.4**
+Record: Konstantin Komarov is the NTFS3 maintainer (`MAINTAINERS` NTFS3
+FILESYSTEM). His recent commits in `fs/ntfs3/` are driver fixes,
+including bounds checks.
 
-**Step 3.5, dependencies.** Record: It uses only
-`snd_hda_override_amp_caps()` (declared in
-`sound/hda/common/hda_local.h:517` and already used in `alc662.c:47`)
-and the `AC_AMPCAP_*` macros. All of these exist locally, so it can
-apply standalone.
+**Step 3.5**
+Record: No prerequisite commit. `attr_make_nonresident()`,
+`sbi->record_size`, and `sbi->max_bytes_per_attr` are all in this tree.
+The hunk context matches the current function byte for byte. A later
+upstream cleanup drops the unused `new_size` argument of
+`attr_make_nonresident()`; this patch still passes it, which matches the
+prototype in this tree.
 
 ## Phase 4: Mailing list
 
-**Step 4.1, discussion.** Record: `b4 dig -a` found two revisions:
-- v1 (2026-10-13) used a generic loop over the Line In and external Mic
-  pins plus all ADCs, and added a model string.
-- Takashi asked for hard-coded `snd_hda_override_amp_caps()` NIDs,
-  correct sorting, and no model string.
-- v2 (2026-10-15) did all of that. Takashi replied "Applied to for-next
-  branch."
+**Step 4.1**
+Record: The commit is not in this repository, so `b4 dig -c` had no hash
+to resolve. The original submission is https://lore.kernel.org/ntfs3/202
+60903182931.4871-1-almaz.alexandrovich@paragon-software.com/ (3 Sep
+2026, `ntfs3@lists.linux.dev`, `linux-fsdevel`, `linux-kernel`). The
+archived thread shows a single version and no replies. The diff index
+`b1c315206ffa` is the pre-image of this file’s resident-size helper. A 9
+Oct 2026 series still contains the new check and only removes the unused
+`new_size` parameter, so the change was applied upstream and kept.
 
-The applied version is the latest. There were no NAKs and no stable
-nomination. It went to for-next rather than for-linus, so the maintainer
-did not treat it as urgent.
+**Step 4.2**
+Record: Sent by the maintainer to the NTFS3 list. No separate reviewer
+is visible in the thread.
 
-**Step 4.2, reviewers.** Record: Takashi Iwai (maintainer), Jaroslav
-Kysela, linux-sound and LKML were all on Cc.
+**Step 4.3**
+Record: No `Reported-by:` or bug-tracker link. No syzbot report was
+found for this subject.
 
-**Step 4.3, bug report.** Record: There is no external report. The
-author is apparently the vendor or distro engineer who hit it on the
-machine.
+**Step 4.4**
+Record: Submitted as one patch, not a series. The October series is a
+later refactor on top of it and is not required to apply this fix.
 
-**Step 4.4, series.** Record: Single patch.
+**Step 4.5**
+Record: No stable-list discussion of this subject turned up. The commit
+message does not nominate stable.
 
-**Step 4.5, stable list.** Record: A lore search for "DECENTA" returns
-only the four linux-sound messages. There has been no stable discussion.
+## Phase 5: Call chain
 
-## Phase 5: Code semantics
+**Step 5.1**
+Record: Only `attr_set_size_res()` is modified. It calls
+`attr_make_nonresident()` on the new bailout.
 
-**Step 5.1.** Record: `alc897_fixup_limit_linein_boost()` (new).
+**Step 5.2**
+Record: `attr_set_size_res()` is static and has one caller,
+`attr_set_size_ex()`, when the attribute is still resident. That is
+reached from `ntfs_set_size()` (`fs/ntfs3/inode.c`), which is used by
+`ntfs_setattr()` (truncate/`ftruncate`) and `ntfs_file_write_iter()`
+(extending `write`). `fallocate` also calls `ntfs_set_size()`. New files
+are always created resident (`new_file_resident = 1` in
+`ntfs_create_inode()`).
 
-**Step 5.2, callers.** Record: The HDA fixup machinery calls it at the
-PROBE action, and only when `alc662_fixup_tbl` matches SSID 1e0b:1297.
+**Step 5.3**
+Record: The failing path uses `memmove()`, `memset()`, and then stores
+`rec->used`, `attr->size`, and `attr->res.data_size`. The fixed path
+uses `attr_make_nonresident()`, which duplicates the current attribute,
+writes out the existing resident bytes, and inserts a non-resident
+attribute. The following loop in `attr_set_size_ex()` then sets the non-
+resident size. For a sparse file that is one run entry of a hole, not a
+multi-exabyte allocation.
 
-**Step 5.3, callees.** Record: `snd_hda_override_amp_caps()`, which
-replaces the cached amp capabilities. The generic parser then builds the
-mixer controls from them.
+**Step 5.4**
+Record: Reachable from `truncate`/`ftruncate` and extending writes by
+anyone who can write the file. `mi_enum_attr()` rejects a resident
+`data_size` that does not fit in the attribute, so a crafted on-disk
+`data_size` above the record never gets here. The overflowing `new_size`
+is the userspace size, not the on-disk one.
 
-**Step 5.4, reachability.** Record: It runs on codec probe on that
-machine only. The user hits the bug whenever they monitor or record Line
-In with a strong source.
+**Step 5.5**
+Record: The same `record_size` / `max_bytes_per_attr` limits exist in
+`ni_insert_resident()` and `mi_enum_attr()`. This is the resize path
+that was missing the top-end check. No sibling driver has this helper.
 
-**Step 5.5, similar patterns.** Record: There is a well-established
-family of "Limit mic boost" quirks, for example 786fb6b3f5139,
-253010acfc8ad, 186d4adbb4013 and 7740c6cedb259. The 7.3.y stable series
-regularly takes realtek audio-quality quirks, for example fad38a414337e
-("Fix hiss/crackle on Lenovo Xiaoxin 14 GT"), which is in v7.3..HEAD.
+## Phase 6: This tree
 
-## Phase 6: Local tree
+**Step 6.1**
+Record: `git describe HEAD` is `v7.3.6` (`VERSION 7`, `PATCHLEVEL 3`,
+`SUBLEVEL 6`). `attr_set_size_res()` is present and still has the pre-
+patch check only. The bug is in this tree.
 
-**Step 6.1.** Record: `sound/hda/codecs/realtek/alc662.c` is present.
-The context lines match exactly: `alc897_fixup_lenovo_headset_mode` at
-line 190, `ALC897_FIXUP_BEELINK_SER6_AMP` at 328, and the quirk entries
-at 859-861. The board is affected in this tree.
+**Step 6.2**
+Record: The hunk context matches the current function. Expected to apply
+cleanly. The iomap resident-size reject (`69945942b1221`) edits
+`attr_data_get_block_locked()` later in the same file and does not
+conflict with this hunk.
 
-**Step 6.2.** Record: `git show 159294c01a0d7 | git apply --check`
-succeeds, so it applies cleanly.
-
-**Step 6.3.** Record: No commits touch `alc662.c` in v7.3..HEAD. There
-is no existing quirk for 1e0b:1297.
+**Step 6.3**
+Record: No other commit in this tree changes this check. `git log
+--grep` on `fs/ntfs3/attrib.c` does not contain this subject.
 
 ## Phase 7: Subsystem
 
-**Step 7.1.** Record: ALSA HDA Realtek codec quirks. PERIPHERAL
-criticality: one board.
+**Step 7.1**
+Record: NTFS3 filesystem (`fs/ntfs3/`). Important for anyone who mounts
+NTFS, not core VFS/mm. Memory corruption in a write/truncate path is
+still a kernel bug, not a per-file data glitch.
 
-**Step 7.2.** Record: Very active subsystem, with a constant flow of
-quirks into stable.
+**Step 7.2**
+Record: Actively fixed. The recent history of `attrib.c` is a series of
+bounds and overflow fixes, several already carrying stable tags in this
+tree.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1.** Record: Only owners of the DECENTA MATX03 are affected.
+**Step 8.1**
+Record: Users of NTFS3 built with `CONFIG_NTFS3_64BIT_CLUSTER`. That
+option is not the default (`Kconfig` says “recommended to say N”) but it
+is enabled in `arch/loongarch/configs/loongson64_defconfig`, and it is
+what allows 4K clusters on volumes larger than 16TB. With it,
+`sb->s_maxbytes` and `sbi->maxbytes_sparse` are `MAX_LFS_FILESIZE`
+(`LLONG_MAX`). Without it, `s_maxbytes` is `0xFFFFFFFFull <<
+cluster_bits` (at most about `2^53` for a 2MB cluster) and the wrapped
+comparison cannot be reached.
 
-**Step 8.2.** Record: It triggers on every Line In capture or monitor
-session with a high-level source. Triggering it needs no privileges.
+**Step 8.2**
+Record: `ftruncate()` or an extending write to a size within roughly the
+top 80 bytes of `LLONG_MAX`, while the `$DATA` attribute is still
+resident. New files start resident. `is_sparsed()` / `is_compressed()`
+consult `std_fa`, and `ntfs_set_size()` then allows `maxbytes_sparse`.
+The file owner can set `system.ntfs_attrib` (the VFS does not restrict
+`system.*`, and this handler does not check a capability), or the volume
+can be mounted with `-o sparse`, which creates new files sparse. A non-
+sparse file on a normal volume is capped by the volume size and never
+gets here. Unprivileged for a user who can write a file on such a mount.
+Not a default-config bug.
 
-**Step 8.3.** Record: Audible noise or clipping on audio input, which is
-functionally broken Line In. Severity is MEDIUM: no crash and no
-security impact.
+**Step 8.3**
+Record: Failure mode is an unbounded `memmove` / `memset` over the MFT
+record buffer. Severity CRITICAL when the config allows that size. A
+simulation of the exact C types, for every record size 512..4096 and
+every resident `rsize` that can fit, showed the old check catches
+`record_size+1`, 1MB, 4GB, `2^44`, and `2^53-1`. It misses `LLONG_MAX`
+(`9223372036854775807`): with `rsize == 0`, `dsize` is `S64_MIN` and the
+shrink `memmove` runs; with `rsize > 0`, `dsize` stays positive but
+`used + dsize` wraps and the comparison fails, then `memset` uses a
+~`2^63` length.
 
-**Step 8.4.** Record:
-- Benefit: low to medium, but real for that hardware.
-- Risk: very low, because the code only runs on an SSID match. The worst
-  case is the capture-control or dB-reporting oddities on that same
-  board.
-- Overall: favourable.
+**Step 8.4**
+Record: Benefit is high for that configuration (stops a wild copy;
+sparse extend then records a hole instead). Risk is very low everywhere
+else: same call, same arguments, for every size the old check already
+rejects. Benefit outweighs risk.
 
 ## Phase 9: Synthesis
 
-**Evidence for:**
-- It is a classic hardware quirk for one SSID.
-- It fixes a real, audible defect on shipping hardware.
-- It is 24 lines, has no dependencies and applies cleanly to v7.3.6.
-- The maintainer shaped and accepted it.
-- It matches the many boost-limit quirks that already go to stable.
+**Step 9.1**
+For: maintainer-authored, six-line, behavior-preserving except where the
+old arithmetic wraps; that wrap is `ftruncate`/`write` to `LLONG_MAX` on
+a resident file when 64-bit clusters are compiled in and the file is
+sparse or compressed; result is a wild copy; the code has been wrong
+since NTFS3 landed and is unchanged in 7.3.6; the patch applies as
+written.
+Against: the commit text overstates the bug. Sizes merely larger than
+one MFT record already convert to non-resident. The hole needs a non-
+default config and a size at the top of `loff_t`. No reporter and no
+review thread.
+Unresolved: the upstream git SHA is not in this clone. No stable
+discussion was found.
 
-**Evidence against:**
-- The impact is cosmetic or quality-only.
-- The maintainer applied it to for-next rather than for-linus.
-- v2 drops the ADC mute capability and offset and has no stated test
-  result.
-- The pin step size override misreports dB.
+**Step 9.2**
+1. Obviously correct and tested? PASS for the code. The added predicate
+   cannot keep a value resident when it does not fit, and it does not
+   change the in-range path. No `Tested-by:` tag.
+2. Fixes a real bug that affects users? PASS, limited to
+   `CONFIG_NTFS3_64BIT_CLUSTER` plus a resident sparse/compressed file
+   sized at `LLONG_MAX`.
+3. Important? PASS. Unbounded `memmove`/`memset` in the truncate/write
+   path. CRITICAL on that config, not reachable on the default config.
+4. Small and contained? PASS. One helper, net two lines.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS. The pre-patch function body is what this
+   tree has.
 
-**Unresolved:** Without a codec dump I can't confirm whether removing
-the mute capability on ADC 0x08 loses the Capture Switch on this board.
+**Step 9.3**
+Record: Not a device-id, quirk, DT, build, or documentation exception.
+It stands or falls as a memory-safety fix.
 
-**Stable rules:**
-1. Obviously correct: PASS. It is trivially scoped. v1 was tested; v2
-   was not stated as tested.
-2. Real bug: PASS (Line In clipping on real hardware).
-3. Important: PASS under the quirk exception. On its own merits this is
-   a minor audio-quality defect.
-4. Small: PASS (+24 lines, one file).
-5. No new features or APIs: PASS. It is a quirk only.
-6. Applies to the local tree: PASS (clean).
+**Step 9.4**
+The patch should be backported to this 7.3.6 tree. Ordinary growth past
+an MFT record is already handled. What this tree still does is treat a
+legal `LLONG_MAX` size as a tiny or negative delta and then copy that
+many bytes. The new `record_size` check returns before that copy, and
+for every smaller size it takes the path the driver already takes.
 
-**Exception category:** Hardware quirk or workaround (an HDA codec quirk
-table entry plus its fixup).
-
-**Decision:** This is a standard, SSID-scoped Realtek quirk of the kind
-stable routinely takes. It fixes a real problem for the board's users
-and cannot affect any other system. Its rough edges, the mute-capability
-drop and the dB reporting, are confined to the same board the quirk is
-for.
-
-## Verification
-- [Phase 1] Read the upstream commit 159294c01a0d7 message. Tags are
-  only two SoBs and Link:. Found it with `git log origin/master --
-  alc662.c`.
-- [Phase 2] Diff: +24 lines in one file. Read `get_ctl_amp_tlv()`
-  (`codec.c:1555-1577`): dB step = (stepsize+1)*0.25 dB, which confirms
-  the 12 dB vs 10 dB mismatch. Read `parse_capvol_in_path()`
-  (`generic.c:3516-3550`), which confirms how capture mute is located.
-- [Phase 3] `git merge-base --is-ancestor 2ce1d17dcbb38 HEAD`: the
-  Beelink context commit is in this tree. `git log v7.3..HEAD --
-  alc662.c` shows no stable changes.
-- [Phase 3] `snd_hda_override_amp_caps` is declared at `hda_local.h:517`
-  and already used in `alc662.c:47`.
-- [Phase 4] `b4 dig -a` found v1 (2026-10-13) and v2 (2026-10-15). I
-  read both threads: Takashi's v1 review asked for hard-coded NIDs,
-  sorting and no model string. His v2 reply was "Applied to for-next
-  branch."
-- [Phase 4] Compared the v1 and v2 fixup bodies. v1 kept the ADC offset
-  and mute bit; v2 hard-codes ofs=0 and mute=0. v1 had a test statement;
-  v2 does not.
-- [Phase 4] `lei q 's:DECENTA'`: only the linux-sound postings. No
-  stable-list discussion.
-- [Phase 5] Precedent: 786fb6b3f5139, 253010acfc8ad and 186d4adbb4013
-  ("Limit ... boost") exist. fad38a414337e (a hiss/crackle quirk) went
-  into v7.3.y stable.
-- [Phase 6] `git describe HEAD` = v7.3.6. Context lines at
-  `alc662.c:190/328/859-861` match. `git apply --check` is clean.
-- UNVERIFIED: the board's real ADC 0x08 offset and mute capabilities,
-  and whether the Capture Switch survives the v2 override. There is no
-  codec dump available, so this does not drive the verdict.
-- UNVERIFIED: that v2 itself was tested on hardware. Only v1 states
-  testing.
+Verification:
+- [Phase 1] Parsed the message: only the maintainer’s `Signed-off-by`;
+  no `Fixes:`, `Reported-by:`, `Link:`, or stable tag.
+- [Phase 2] Read `attr_set_size_res()` at `fs/ntfs3/attrib.c:382-419`.
+  Old check is only inside `dsize > 0` and compares `used + dsize` with
+  `sbi->max_bytes_per_attr`.
+- [Phase 2] `ntfs_fs.h`: `record_size` is `u32`, `max_bytes_per_attr` is
+  `u16`. `MAXIMUM_BYTES_PER_MFT` is 4096. `super.c` computes
+  `max_bytes_per_attr` as `record_size` minus the record header, so it
+  is always smaller than the record.
+- [Phase 2] `mi_enum_attr()` (`record.c`) rejects resident `data_size >
+  asize - data_off` and `used > total`. A loaded resident value cannot
+  already be larger than the record.
+- [Phase 2] Compiled the same `ALIGN` / `s64 dsize` / `used + dsize >
+  u16` expression. Misses are only `new_size` near `2^63` and `U64_MAX`.
+  `LLONG_MAX` misses for both `rsize == 0` (`dsize == S64_MIN`) and
+  `rsize > 0` (addition wraps). `2^53-1` and below are caught.
+- [Phase 2] `attr_make_nonresident()` reads `attr->res.data_size` and
+  never uses its `new_size` argument.
+- [Phase 3] `git blame -L 382,419 fs/ntfs3/attrib.c`: helper introduced
+  by `be71b5cba2e648`. `git merge-base --is-ancestor` exit 0.
+- [Phase 3] `git log --oneline -30 -- fs/ntfs3/attrib.c`: no earlier
+  version of this check. Subject search returned no commit.
+- [Phase 3] `MAINTAINERS`: Konstantin Komarov is the NTFS3 maintainer.
+- [Phase 4] Web search found the 3 Sep 2026 posting; the gnuweeb mirror
+  shows one version and no replies. lore.kernel.org returned 403. `b4
+  dig` was not run: the commit object is not in this clone.
+- [Phase 4] A 9 Oct 2026 patch still contains `new_size >
+  sbi->record_size` and only drops the unused argument. That follow-up
+  is not required here.
+- [Phase 5] Callers: `attr_set_size_ex()` → `ntfs_set_size()` →
+  `ntfs_setattr()` and `ntfs_file_write_iter()`. `new_file_resident` is
+  hardcoded to 1.
+- [Phase 5] `fs/xattr.c`: no VFS restriction on `system.*`.
+  `ntfs_setxattr()` sets `std_fa` from `system.ntfs_attrib` with no
+  capability check. `is_sparsed()` tests `std_fa`, and `ntfs_set_size()`
+  then uses `maxbytes_sparse`.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. The pre-patch `if (dsize <
+  0)` / `else if (dsize > 0)` body is still in the file.
+- [Phase 6] `69945942b1221` edits `attr_data_get_block_locked()`, not
+  this helper.
+- [Phase 7] `fs/ntfs3/Kconfig`: `NTFS3_64BIT_CLUSTER` depends on
+  `64BIT`, help text recommends N. `loongson64_defconfig` sets it to
+  `y`. It is the only in-tree defconfig that does.
+- [Phase 8] With that option, `super.c` sets `s_maxbytes` and
+  `maxbytes_sparse` to `MAX_LFS_FILESIZE`, and `include/linux/fs.h`
+  defines that as `LLONG_MAX` on 64-bit. Without it, both caps stay far
+  below `2^63`.
+- UNVERIFIED: upstream commit SHA (not in this tree) and whether any
+  distro config besides `loongson64_defconfig` enables
+  `NTFS3_64BIT_CLUSTER`. Neither changes the result: the vulnerable
+  source is in this tree, and the patch matches it.
 
 **YES**
 
- sound/hda/codecs/realtek/alc662.c | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ fs/ntfs3/attrib.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/sound/hda/codecs/realtek/alc662.c b/sound/hda/codecs/realtek/alc662.c
-index eff7c83b9c592..c1c7277b6754a 100644
---- a/sound/hda/codecs/realtek/alc662.c
-+++ b/sound/hda/codecs/realtek/alc662.c
-@@ -198,6 +198,24 @@ static void alc897_fixup_lenovo_headset_mode(struct hda_codec *codec,
+diff --git a/fs/ntfs3/attrib.c b/fs/ntfs3/attrib.c
+index bc923c33013fc..6ef84a290a3b1 100644
+--- a/fs/ntfs3/attrib.c
++++ b/fs/ntfs3/attrib.c
+@@ -394,13 +394,15 @@ static int attr_set_size_res(struct ntfs_inode *ni, struct ATTRIB *attr,
+ 	char *next = Add2Ptr(attr, asize);
+ 	s64 dsize = ALIGN(new_size, 8) - ALIGN(rsize, 8);
+ 
++	if (new_size > sbi->record_size ||
++	    (dsize > 0 && used + dsize > sbi->max_bytes_per_attr)) {
++		return attr_make_nonresident(ni, attr, le, mi, new_size, run,
++					     ins_attr, NULL);
++	}
++
+ 	if (dsize < 0) {
+ 		memmove(next + dsize, next, tail);
+ 	} else if (dsize > 0) {
+-		if (used + dsize > sbi->max_bytes_per_attr)
+-			return attr_make_nonresident(ni, attr, le, mi, new_size,
+-						     run, ins_attr, NULL);
+-
+ 		memmove(next + dsize, next, tail);
+ 		memset(next, 0, dsize);
  	}
- }
- 
-+static void alc897_fixup_limit_linein_boost(struct hda_codec *codec,
-+					    const struct hda_fixup *fix, int action)
-+{
-+	if (action != HDA_FIXUP_ACT_PROBE)
-+		return;
-+
-+	snd_hda_override_amp_caps(codec, 0x1a, HDA_INPUT,
-+				  (0x00 << AC_AMPCAP_OFFSET_SHIFT) |
-+				  (0x01 << AC_AMPCAP_NUM_STEPS_SHIFT) |
-+				  (0x2f << AC_AMPCAP_STEP_SIZE_SHIFT) |
-+				  (0 << AC_AMPCAP_MUTE_SHIFT));
-+	snd_hda_override_amp_caps(codec, 0x08, HDA_INPUT,
-+				  (0x00 << AC_AMPCAP_OFFSET_SHIFT) |
-+				  (0x01 << AC_AMPCAP_NUM_STEPS_SHIFT) |
-+				  (0x02 << AC_AMPCAP_STEP_SIZE_SHIFT) |
-+				  (0 << AC_AMPCAP_MUTE_SHIFT));
-+}
-+
- static const struct coef_fw alc668_coefs[] = {
- 	WRITE_COEF(0x01, 0xbebe), WRITE_COEF(0x02, 0xaaaa), WRITE_COEF(0x03,    0x0),
- 	WRITE_COEF(0x04, 0x0180), WRITE_COEF(0x06,    0x0), WRITE_COEF(0x07, 0x0f80),
-@@ -326,6 +344,7 @@ enum {
- 	ALC897_FIXUP_HEADSET_MIC_PIN3,
- 	ALC662_FIXUP_CSL_GPIO,
- 	ALC897_FIXUP_BEELINK_SER6_AMP,
-+	ALC897_FIXUP_LIMIT_LINEIN_BOOST,
- };
- 
- static const struct hda_fixup alc662_fixups[] = {
-@@ -787,6 +806,10 @@ static const struct hda_fixup alc662_fixups[] = {
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = alc_fixup_gpio4,
- 	},
-+	[ALC897_FIXUP_LIMIT_LINEIN_BOOST] = {
-+		.type = HDA_FIXUP_FUNC,
-+		.v.func = alc897_fixup_limit_linein_boost,
-+	},
- };
- 
- static const struct hda_quirk alc662_fixup_tbl[] = {
-@@ -857,6 +880,7 @@ static const struct hda_quirk alc662_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x1b35, 0x1234, "CZC ET26", ALC662_FIXUP_CZC_ET26),
- 	SND_PCI_QUIRK(0x1b35, 0x2206, "CZC P10T", ALC662_FIXUP_CZC_P10T),
- 	SND_PCI_QUIRK(0x1c6c, 0x1239, "Compaq N14JP6-V2", ALC897_FIXUP_HP_HSMIC_VERB),
-+	SND_PCI_QUIRK(0x1e0b, 0x1297, "DECENTA MATX03", ALC897_FIXUP_LIMIT_LINEIN_BOOST),
- 	SND_PCI_QUIRK(0x1e63, 0x6d9a, "F+ FLAPTOP r", ALC897_FIXUP_HP_HSMIC_VERB),
- 	SND_PCI_QUIRK(0x1f66, 0x0202, "Beelink SER6 Max 6900", ALC897_FIXUP_BEELINK_SER6_AMP),
- 
 -- 
 2.53.0
 
