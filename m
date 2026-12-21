@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874435;
-	b=T5qToiDShOifmShbxhOt66eUUY0pnDzfOHKKUSQQ4qtS1OFZpt5O4stynZ7AEWg1W5SB
-	 bqCiSr/P4Y+ufFn9m4+pF/XZ1rth981dngOmnRwzASIHCqg41fD2wkZkQjAw6/nC0ic92
-	 DjgegRFpBJh2jbb012qvwdYdFtOL97PdjxDeW9yedli9AfZ6rXIEOjanrjMXfWB6rrIcX
-	 RT9PRSsmH76NysMrdzcqZxg5JsSN13pe2EJAl/bsWI/9gEYELH+IXU5uWZ8r+cHH5kSmv
-	 4e/I8lm0zdn3bV5V3iIIVzcPq5f+/wnwkf83sKiINVV9Q3cAx1ovNP/nRQSUlfiNizw==
+	t=1797874436;
+	b=mv3SEsdiU17JyILc/p/hxRIIgIy2mpxYqr134gH3eWA+U6Fg6sNbTA1xYTDJQJB7HryZ
+	 jSWnhIGp1GLCDRe73E7t3O7F6IWNZW2M6MwzlT9OLHyy5xlclloufXfD+ep6NJVEBqul3
+	 o2KfNkTIg4MZCwQqEB2cMwgHA+g0Z5cTEysJnVt/p6VQ5I7W7dr6ro4gSKXTfVSlW2Jdz
+	 Csjes2SMYTMPLxqtio2/3c7A2qpudVPBHgOBwo2FuCj6PK/16nmW9KnWUDzsYtqAxc0lw
+	 BGO1lnpxti9d+NLfferbZCxPgaEUgprVNJrn691ulq21ERJ/r5FEBbX/iBdre1xnR7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874435;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874436;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=XJZtzJc3t9E4nf3opBGBSvxrcvFc6JMZQZxBk0xRHZU=;
-	b=tVNG2VYxl6s2Frq2Y1vNdCqVlZ1doe67VV1J7fPvzx/dsNJrD3a+tdpw18IEIDfRsugh
-	 eOTIYs2kWvEghkmUEJVD2vfRJpfEEgGTt46tIDRM0xCu7hX+X9h95wSEpZBFHunhdFlBP
-	 WNOfPUhtwFF7hLPixMa1xxxmSC8X/NwuOwaCdL4BYDIiJlobx7cf/3/qX2ZE6QOVCvUry
-	 Y6wKA/w5whAYfLN3pqdCfXKPcrSlxvpdP+TtqsmG1BB7YvtYDeknxrlxVxkxqCDn5lOug
-	 M0OgGz9lX55sqOTIq6/x5a8ADMzEnkL2MjVc19pLZKtHVQlskleeRZatT+ELM3UuQjA==
+	bh=JSDT+mUYe62DvS9y/N4rgFdoGyd6iqhoA4PThtdeao4=;
+	b=b01haEDiS0xejq/zMpqQxGw78Mouzj0m7c/2G7bfRK6073fNVOsJh80WujTPcrZDvX84
+	 pHt7zo9kf6X8AzuN8KSTx0Wdj5fKKTmNRt9R08Ba2vComiQV/0wW04aGAfcMEMlcE6ONo
+	 8qLJe8rwBbPEvcGEycus/7/bM0M4TGQqGfbbzWpc8hBnotNmyhStxt8QftwRwdDpnceE7
+	 TNNy7bB8DVN7TwF4PXKoZoYfkbvx3faRSeO3Ehoedl/F8VlkO7Qa5eG69fP4lmEBSJr8N
+	 vNIrEU1qmQEHQrJJlf0SCwLYaFBwFvURjcWTROHSI4Jos/08/RiPSdtlwJLlXJVRzdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hdYxCcEn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+rLxOJN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DD4C606EB11;
-	Mon, 21 Dec 2026 17:33:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB8FA60A2BFB;
+	Mon, 21 Dec 2026 17:33:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hdYxCcEn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CC8B1F000DC;
-	Mon, 21 Dec 2026 17:33:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+rLxOJN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E4E91F000DC;
+	Mon, 21 Dec 2026 17:33:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874435;
-	bh=XJZtzJc3t9E4nf3opBGBSvxrcvFc6JMZQZxBk0xRHZU=;
+	s=k20260515; t=1797874436;
+	bh=JSDT+mUYe62DvS9y/N4rgFdoGyd6iqhoA4PThtdeao4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hdYxCcEnSAEiG1dpB6ZUrCFY4G5NAbM4MO50TyiaVckmT0zWiatwyjqFyXbsgHlZP
-	 1Eh5pP2TPtK2oyVsZElBruuYalSW8sDgA4z0PbUttXA2b3Pk3+q2nOuVSITfJhhVVS
-	 +Vn3EuOWdLRB9r4ukS12wgRPh1RPh3L/ROOTZwRzHiYTPPsh4MfPe/ak/ctmcqPD2u
-	 5ZnceqhdO/8tyNjaceBP/rf7e5+2GXPqQqiK8XyQG3i5IrbAgafQhw/RzJOyPBZJgp
-	 frShatokLf5ervtUSwQXfyf7Vh7WjwBbzKbZomEJvZA1p9bcav9+ElkxBQlz7fa4aN
-	 /fUNnhUePrkPw==
+	b=M+rLxOJNxSBcyNpMiIp1t7bjWQ4AxjPZwvo0MNLXX7We0i5QaPC3PMuGxWlIgCeqY
+	 IH/pI+50Kis04ajx8Pn+2RPrB3e+NJH0qGYFvEV5uravroEg6tyQtbF01bEIZkYetq
+	 Ig6yYu9am7wX7Fzn/7QCszg2kltjZeLTPMEIxTCVQHIHWLh6lqSIZXppuH+DbJEFnk
+	 5EtzVegJjVMKAcU/TjOMq15o8ewvgyQHvjbnFo2J11zlUZD7aQbrwTchPOqZrGGZpq
+	 U26GZj93GbID7GFINNUDa/jOQN8gXWIN9QMlti+/CkErsWIqjRydlxdUkZA9g5dnlb
+	 3s16KBqnAbMSQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Stian Halseth <stian@itx.no>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+Cc: Qu Wenruo <wqu@suse.com>,
+	Filipe Manana <fdmanana@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	viro@zeniv.linux.org.uk,
-	linux-fsdevel@vger.kernel.org,
+	clm@fb.com,
+	josef@toxicpanda.com,
+	linux-btrfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] fs: fix llseek() result for files with unsigned offsets
-Date: Mon, 21 Dec 2026 11:59:35 -0500
-Message-ID: <20261221171316.1184659-660-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] btrfs: cleanup qgroup swapped blocks at root release
+Date: Mon, 21 Dec 2026 11:59:36 -0500
+Message-ID: <20261221171316.1184659-661-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,297 +72,299 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Stian Halseth <stian@itx.no>
+From: Qu Wenruo <wqu@suse.com>
 
-[ Upstream commit 829f27a9805bd28028dc73df836e966629700adc ]
+[ Upstream commit 27f3c7c53e6d87ccb327dc439a604d14f8a04aef ]
 
-sys_llseek() treats a negative result from vfs_llseek() as an error and
-returns it truncated to int instead of storing it in *result.  For a
-file with FOP_UNSIGNED_OFFSET a valid offset can have the top bit set,
-so the seek succeeds but userspace gets a bogus return value and an
-untouched result buffer.  ksys_lseek() has no such check and returns
-the offset as is.
+Normally btrfs_qgroup_clean_swapped_blocks() is called when switching
+the commit root of a subvolume tree.
 
-Store the offset when the file has unsigned offsets too, still treating
-a value in the errno range as an error so a real failure from
-->llseek() is reported.
+However if a transaction is aborted before all dirty subvolumes are
+linked to switch_commits, those left-over dirty subvolumes won't get
+their qgroup swapped blocks cleaned up.
 
-On sparc64, where userspace is mapped above 2^63 and glibc's lseek()
-uses _llseek, this makes lseek() on /proc/PID/mem return the offset it
-seeked to instead of its low 32 bits.
+And since a transaction is already aborted, no new transaction is
+allowed to be started, thus no way to cleanup the qgroup swapped blocks
+for those subvolume trees.
 
-Signed-off-by: Stian Halseth <stian@itx.no>
-Link: https://patch.msgid.link/20260917151614.376867-2-stian@itx.no
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Fix the problem by calling btrfs_qgroup_clean_swapped_blocks() inside
+btrfs_put_root() when the last ref is dropped, so that at unmount time
+those left-over qgroup swapped blocks are properly released.
+
+This fix is inspired by the recent Sashiko reports about similar cases
+on cowonly roots.
+
+Reviewed-by: Filipe Manana <fdmanana@suse.com>
+Signed-off-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# 829f27a9805bd "fs: fix llseek() result for files with unsigned
-offsets": backport review for v7.3.6
+Backport `27f3c7c53e6d` to the checked-out **v7.3.6** tree. If a Btrfs
+transaction aborts before a dirty subvolume reaches `switch_commits`,
+its separately allocated qgroup records can survive unmount. The patch
+frees those records when the root loses its last reference. The one-line
+change applies cleanly, both relevant objects compiled, and focused
+tests passed.
 
-The tree checked out here is **v7.3.6** (Makefile 7.3.6). Upstream this
-is commit 829f27a9805bd, which went into v7.4-rc1
-(`v7.4-rc1~26^2~40^2~1`).
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
+- **1.1 Record:** Subsystem `btrfs`. Action `cleanup`. The stated intent
+  is to release qgroup swapped-block records at final root release.
+- **1.2 Record:** The complete trailers are `Reviewed-by: Filipe Manana
+  <fdmanana@suse.com>`, `Signed-off-by: Qu Wenruo <wqu@suse.com>`, and
+  `Signed-off-by: David Sterba <dsterba@suse.com>`. The commit has no
+  `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, `Link`, or `Cc`
+  trailer.
+- **1.3 Record:** The author describes an abort that prevents some dirty
+  subvolumes from reaching commit-root cleanup. Once the filesystem
+  enters its error state, it rejects new transactions, so a later commit
+  cannot drain the records. The message gives no affected version, crash
+  trace, or measured leak size.
+- **1.4 Record:** “Cleanup” fixes a memory leak. The records have their
+  own allocations, and freeing the enclosing root loses the pointers
+  needed to release them. [Record allocation](/home/sasha/linux-
+  cve/fs/btrfs/qgroup.c:4761) · [Local root
+  destructor](/home/sasha/linux-cve/fs/btrfs/disk-io.c:1837)
 
-**1.1 Subject.** The subsystem is `fs:` (the VFS syscall layer). The
-verb is "fix". The commit claims to make `_llseek()` give the right
-result for files whose offsets are unsigned.
+### Phase 2 — Diff and correctness
 
-**1.2 Tags.**
-- Signed-off-by: Stian Halseth (the author).
-- Link: patch.msgid.link/20260917151614.376867-2-stian@itx.no.
-- Signed-off-by: Christian Brauner, the VFS maintainer.
-- There is no Reported-by, Tested-by, Reviewed-by, Fixes: or Cc: stable
-  tag. The missing Fixes: and Cc: stable tags are expected for a commit
-  in this review.
+- **2.1 Record:** One file, `fs/btrfs/disk-io.c`, with **1 insertion and
+  0 deletions**. The sole changed function is `btrfs_put_root()`.
+- **2.2 Record:** Previously, the last-reference branch released the
+  root extent buffers and eventually called `kfree(root)`. The patch
+  inserts `btrfs_qgroup_clean_swapped_blocks(root)` between those
+  operations. A non-final reference drop never enters that branch.
+- **2.3 Record:** The helper takes the root’s swapped-block lock, frees
+  every remaining record across the per-level red-black trees, resets
+  the trees, and clears `swapped`. An already-clean root exits after the
+  flag check. [Cleanup implementation](/home/sasha/linux-
+  cve/fs/btrfs/qgroup.c:4704)
+- **2.4 Record:** The placement is correct. Root allocation initializes
+  the lock and trees, and the helper needs neither released extent
+  buffer. The incremental cost for an empty root is one lock, flag
+  check, and unlock on final release. [Root
+  initialization](/home/sasha/linux-cve/fs/btrfs/disk-io.c:696)
 
-**1.3 Body.**
-- `sys_llseek()` treats any negative `vfs_llseek()` result as an error.
-  It returns `(int)offset` and never writes `*result`.
-- For a file with FOP_UNSIGNED_OFFSET, a valid offset can have the top
-  bit set. The seek then succeeds, but userspace gets a bogus return
-  value and an untouched result buffer.
-- The user-visible symptom is on sparc64. User memory there is mapped
-  above 2^63, and glibc's `lseek()` is built on `_llseek`. As a result,
-  `lseek()` on `/proc/PID/mem` returns only the low 32 bits of the
-  offset.
+### Phase 3 — Git history
 
-**1.4 Hidden fix?** No. This is an explicit fix for a wrong return value
-from a syscall.
+- **3.1 Record:** `370a11b8114b` introduced both the relocation-side
+  allocation and commit-root cleanup. It first appeared in **v5.1**, as
+  verified against release-tag ancestry. `8c38938c7bb0` later
+  consolidated final destruction in `btrfs_put_root()`. Both the
+  allocation and the cleanup gap exist in v7.3.6.
+- **3.2 Record:** There is no `Fixes:` target. Blame, the introducing
+  diff, and ancestry independently establish the origin.
+- **3.3 Record:** This was patch 2 of 3. Its neighbors, `7d69a15748fe`
+  and `6ad5b356020d`, change `dirty_cowonly_roots` list management. The
+  local file history also contains zoned-metadata abort cleanup, which
+  handles different objects.
+- **3.4 Record:** Qu Wenruo authored the original swapped-block
+  infrastructure and multiple subsequent qgroup changes. The local
+  `MAINTAINERS` lists David Sterba as Btrfs maintainer. Sterba signed
+  this commit, and Filipe Manana reviewed it. [Maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:5675)
+- **3.5 Record:** The helper, declaration, initialization, and final-
+  reference branch are all present locally. This patch can be applied
+  independently of its series neighbors.
 
-## Phase 2: Diff
+### Phase 4 — Mailing-list evidence
 
-**2.1 Size.** One line changes in `fs/read_write.c`, inside
-`SYSCALL_DEFINE5(llseek)`. It is a single-file, surgical change.
+- **4.1 Record:** `b4 dig` matched the committed diff by patch ID to v2
+  patch 2/3. The v1 series had two patches. The v2 cover letter
+  identifies final-root cleanup as a newly added fix for a rare leak.
+  The matching thread contains Manana’s review without an objection or
+  request for changes to this patch. The Btrfs archive search found no
+  later revision. [Original patch](https://patch.msgid.link/cad321ec8150
+  8ed69b1739cd91ff5c5408b5f1fa.1791869895.git.wqu@suse.com) · [v2 cover
+  letter](https://lore.kernel.org/linux-
+  btrfs/cover.1791869895.git.wqu@suse.com/)
+- **4.2 Record:** `b4 dig -w` listed Qu Wenruo and `linux-
+  btrfs@vger.kernel.org`. Manana replied on-list with his `Reviewed-by`.
+  [Review reply](https://lore.kernel.org/linux-
+  btrfs/CAL3q7H6Lr6-aEawbkw7yesxQZ4h_otkdp9O-tU=NrBuNs-
+  yBjQ@mail.gmail.com/)
+- **4.3 Record:** The Sashiko reference concerns related cow-only roots.
+  The submission supplies no direct user report, sanitizer finding, or
+  affected-user count for this subvolume leak. [Series
+  explanation](https://lore.kernel.org/linux-
+  btrfs/cover.1791869895.git.wqu@suse.com/)
+- **4.4 Record:** Patch 1 makes quota-root unlinking safe for the list
+  walk introduced by patch 3. Patch 2 releases records owned by a
+  subvolume root and uses neither change. [Series cover
+  letter](https://lore.kernel.org/linux-
+  btrfs/cover.1791869895.git.wqu@suse.com/)
+- **4.5 Record:** The stable archive returned no match for the candidate
+  subject or abbreviated SHA. A broader subject search found the
+  separate after-COW flag fix. I found no stable-specific nomination or
+  objection for this change.
 
-**2.2 Behaviour.**
-- **Before:** the result was copied out only when `offset >= 0`.
-- **After:** it is also copied out when the file has unsigned offsets
-  and `offset < -MAX_ERRNO`.
-- Values in [-4095, -1] are still returned as errors. Behaviour for
-  files without FOP_UNSIGNED_OFFSET does not change.
+### Phase 5 — Code semantics and reachability
 
-**2.3 Bug class.** A logic error. The syscall return path ignores the
-FOP_UNSIGNED_OFFSET contract that `vfs_setpos_cookie()`,
-`default_llseek()` and `rw_verify_area()` in this tree already honour
-(`fs/read_write.c:60`, `:376`).
+- **5.1 Record:** `btrfs_put_root()` is the only modified function.
+  `btrfs_qgroup_clean_swapped_blocks()` is an existing callee.
+- **5.2 Record:** The local source has 121 direct calls to
+  `btrfs_put_root()` in 66 functions across 21 Btrfs files, including
+  tests. The relevant unmount callers are `btrfs_free_fs_roots()` and
+  `btrfs_drop_and_free_fs_root()`. The last-reference check limits which
+  calls execute the added cleanup. [Complete caller and line-number
+  inventory](/tmp/btrfs-qgroup-review.DWBKCMgy/callers.txt)
+- **5.3 Record:** The destructor checks the reference count, releases
+  root-owned resources, and frees the root. The added helper uses the
+  embedded lock, tree traversal, and `kfree()`; it performs no I/O and
+  starts no transaction. [Destructor](/home/sasha/linux-
+  cve/fs/btrfs/disk-io.c:1837) · [Helper](/home/sasha/linux-
+  cve/fs/btrfs/qgroup.c:4704)
+- **5.4 Record:** A balance can reach relocation-tree merging, then
+  `replace_path()`, which records the swap. During commit,
+  `commit_fs_roots()` can return on a relocation-root update error
+  before adding the current root to `switch_commits`. On unmount,
+  `btrfs_put_super()` calls `close_ctree()`, which releases filesystem
+  roots. This establishes both the allocation path and the path that
+  loses pending records. [Relocation](/home/sasha/linux-
+  cve/fs/btrfs/relocation.c:1241) · [Commit ordering](/home/sasha/linux-
+  cve/fs/btrfs/transaction.c:1538) · [Unmount
+  cleanup](/home/sasha/linux-cve/fs/btrfs/disk-io.c:4589)
+- **5.5 Record:** Copy-on-write can consume an individual record.
+  Successful commit drains outstanding records through
+  `switch_commit_roots()`. In the local tree, that is the only caller of
+  the bulk cleanup helper. [COW removal](/home/sasha/linux-
+  cve/fs/btrfs/qgroup.c:4885) · [Commit cleanup](/home/sasha/linux-
+  cve/fs/btrfs/transaction.c:198)
 
-**2.4 Quality.** The fix is obviously correct.
-- A real `->llseek()` error is always in [-MAX_ERRNO, -1], so error
-  reporting is preserved.
-- The only behaviour that changes is the case that used to return
-  garbage: either a truncated int, or 0 with `*result` never written.
-- Regression risk is essentially nil.
+### Phase 6 — Applicability to this checkout
 
-## Phase 3: Git history
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138e`. The Makefile agrees. The destructor in this checkout
+  reaches `kfree(root)` without draining the records. [Local
+  destructor](/home/sasha/linux-cve/fs/btrfs/disk-io.c:1850)
+- **6.2 Record:** `git apply --check --verbose` accepted the upstream
+  patch without adjustment. I applied it to a temporary copy of the
+  local source and compiled `disk-io.o` and `qgroup.o`. The checkout’s
+  saved `.config` disables Btrfs, so these were targeted object builds.
+- **6.3 Record:** Local commit `fbf5826ca9cc` corrects the `swapped`
+  flag after COW removes an individual record. It leaves the final-
+  release gap intact. [Local flag update](/home/sasha/linux-
+  cve/fs/btrfs/qgroup.c:4887)
 
-**3.1 Blame.** The `if (offset >= 0)` check dates from the initial git
-import (`^1da177e4c3f41`, 2005). Unsigned-offset files arrived with
-4a3956c790290 ("vfs: introduce FMODE_UNSIGNED_OFFSET…", v2.6.37-rc1).
-The bug has therefore existed since v2.6.37 and is present in this tree.
+### Phase 7 — Subsystem context
 
-**3.2 Fixes: tag.** There is none to follow. The functional origin is
-4a3956c790290, which is in this tree.
+- **7.1 Record:** **IMPORTANT**, filesystem-specific. The affected code
+  belongs to Btrfs quota accounting and subvolume teardown.
+- **7.2 Record:** The latest 20 local Btrfs history entries include
+  qgroup, inode, extent-map, defrag, and RAID changes. The subsystem is
+  active, while blame dates this ownership gap to the original swapped-
+  block implementation.
 
-**3.3 File history.** The commit is patch 1/2 of a series. Patch 2/2 is
-697f252a941cf ("fs: allow positional I/O on files with unsigned
-offsets") and touches different functions. Patch 1 stands alone. The
-later upstream changes 7a5783cfac71b and 1284ecd57375f are unrelated
-`default_llseek()` changes, and nothing upstream fixes this commit.
+### Phase 8 — Impact and risk
 
-**3.4 Author.** An outside contributor who found the bug while fixing
-pldd(1) on sparc64. The patch was applied by the VFS maintainer.
+- **8.1 Record:** Affected builds enable Btrfs, and affected filesystems
+  use **full qgroup accounting**. The allocator exits before allocating
+  in disabled or simple quota mode. [Quota-mode
+  selection](/home/sasha/linux-cve/fs/btrfs/qgroup.c:33) · [Allocation
+  gate](/home/sasha/linux-cve/fs/btrfs/qgroup.c:4775)
+- **8.2 Record:** A relocation record must remain pending when a
+  transaction aborts before cleanup. The author describes this
+  combination as rare. The verified balance ioctl requires
+  `CAP_SYS_ADMIN`; I did not establish an unprivileged trigger. [Balance
+  permission check](/home/sasha/linux-cve/fs/btrfs/ioctl.c:3444)
+- **8.3 Record:** **MEDIUM severity.** Each pending record is a kernel
+  allocation that remains unreclaimed after its root is freed. The
+  evidence establishes a memory leak. Its field frequency, aggregate
+  size, and any resulting OOM, crash, or data loss are unverified.
+- **8.4 Record:** **Moderate benefit, low regression risk.** The fix
+  recovers every outstanding record at the point its owner disappears.
+  The ordinary empty-root case is cheap, and the previously drained case
+  passed a focused test.
 
-**3.5 Dependencies.** `unsigned_offsets()` (`fs/read_write.c:39`) and
-`MAX_ERRNO` both exist in this tree. There are no prerequisites.
+### Phase 9 — Stable decision
 
-## Phase 4: Mailing list
+- **9.1 Record:** The evidence for backporting is the verified
+  allocation and missing release, the initialized and reusable cleanup
+  helper, independent review, clean application, and focused tests. The
+  limiting factors are the rare abort path and the absence of an end-to-
+  end kernel test or field measurements.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:7)
 
-**4.1 Thread.** `b4 dig` matched v1 [PATCH 1/2], and it is the only
-revision.
-- The cover letter says the series was tested on an UltraSPARC T4:
-  `lseek()` and `pread()` on `/proc/PID/mem` above 2^63 returned the
-  correct offset and data, and the error cases on regular files and
-  pipes behaved as before.
-- A later ping says the series had run for a month as the production
-  kernel on a T4-1 (7.2.y) and a T7-1 (7.3-rc5).
-- Florian Weimer (glibc) asked whether the top 4095 offsets are
-  ambiguous with error codes. The author explained that this window
-  stays unchanged and is unreachable in practice. There was no NAK.
-- Brauner applied the series to **vfs.fixes**, the fixes branch rather
-  than the feature branch.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Ownership and ordering verified.
+Patched objects compiled. An isolated lifetime test passed. |
+| Fixes a real bug affecting users | PASS | Outstanding kernel
+allocations become unreachable at root destruction. |
+| Important issue | PASS | A filesystem error can leave kernel memory
+allocated beyond unmount. |
+| Small and contained | PASS | One added call in one function. |
+| No new feature or API | PASS | Reuses an existing internal cleanup
+helper. |
+| Applies to this tree | PASS | The upstream diff applies to v7.3.6
+without adjustment. |
 
-**4.2 Recipients.** The patch went to linux-fsdevel and sparclinux, and
-the VFS maintainer applied it.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  resource-leak fix.
+- **9.4 Record:** Backport the single commit to this checkout. Its
+  series neighbors are unnecessary for this fix.
 
-**4.3 Bug report.** The cover letter refers to glibc BZ 34641 and gdb PR
-30525. I could not fetch the gdb PR because of bot protection.
+### Verification
 
-**4.4 Series.** Patch 2/2 changes the pread64/pwrite64/preadv/pwritev
-wrappers. It is independent of this patch and is not needed for this fix
-to work.
-
-**4.5 Stable list.** A lore search turned up no stable-list discussion.
-
-## Phase 5: Code semantics
-
-**5.1 Function.** Only `sys_llseek` (`_llseek`) changes.
-
-**5.2 Callers.** It is reached directly from syscalls:
-- 32-bit userspace, including compat on 64-bit kernels.
-- Native sparc64 (syscall 236) and ppc64 (syscall 140), where glibc uses
-  `_llseek` for `lseek`.
-
-**5.3 Callees.** `vfs_llseek()` → `->llseek()`.
-- `mem_lseek()` (`fs/proc/base.c:949`) sets `f_pos` to any value and
-  returns it.
-- `memory_lseek()` (`drivers/char/mem.c:577`) does the same but rejects
-  values in the errno range.
-
-Both return negative values on success for top-bit offsets, which is
-exactly the case the old check misread.
-
-**5.4 Reachability.** Unprivileged users can reach it. For example, gdb
-or pldd seeking in `/proc/PID/mem` on sparc64 hits it whenever the
-target address has the top bit set.
-
-**5.5 Similar patterns.** `ksys_lseek()` already returns the offset
-unchanged, so after this fix `_llseek` behaves the same way.
-
-## Phase 6: This tree
-
-**6.1** The buggy code is present, matching upstream exactly
-(`fs/read_write.c:443-447`).
-
-**6.2** `git apply --check` of the upstream patch succeeds: it applies
-cleanly.
-
-**6.3** No other fix for this bug is in this tree.
-
-## Phase 7: Subsystem
-
-The change is in the core VFS syscall path, but it only has an effect
-for FOP_UNSIGNED_OFFSET files: `/proc/PID/mem`, `/dev/mem`, sparc ADI,
-and the DRM/accel device files. The code is mature, and the bug has
-existed since 2010.
-
-## Phase 8: Impact and risk
-
-**8.1 Who is affected.** In practice, users on sparc64 (debuggers, pldd
-and other tools reading `/proc/PID/mem`). 32-bit or compat programs
-seeking to top-bit offsets in these files are affected in principle as
-well.
-
-**8.2 Trigger.** Any `_llseek` to an offset ≥ 2^63 on such a file. On
-sparc64 this is the normal case for memory mapped above the VA hole.
-
-**8.3 Severity.** LOW to MEDIUM.
-- The syscall returns the wrong value and leaves the result buffer
-  unwritten. A program that checks `lseek() == addr` fails.
-- If the low 32 bits happen to fall in the errno range, the seek is
-  reported as an error.
-- There is no crash or memory corruption.
-
-**8.4 Risk versus benefit.** The benefit is a real, user-visible syscall
-fix that was tested on hardware. The risk is very low: one line, and
-only the previously broken case changes. The ratio is favourable.
-
-## Phase 9: Synthesis
-
-**For backporting:**
-- A real bug that has been in the tree since v2.6.37.
-- The fix is one line, obviously correct and tested on real SPARC
-  hardware.
-- It went upstream through the VFS fixes branch.
-- No dependencies, and it applies cleanly here.
-- Files without FOP_UNSIGNED_OFFSET are unaffected.
-
-**Against backporting:**
-- The practical impact is mostly on sparc64, which is a niche platform.
-- The failure is a wrong return value, not a crash or corruption.
-- Nobody nominated it for stable.
-
-**Unresolved:** I could not see what the gdb PR 30525 workaround does.
-
-**Stable rules checklist:**
-1. Obviously correct and tested: PASS (tested on a T4 and a T7, ran in
-   production).
-2. Fixes a real bug: PASS (`lseek` on `/proc/PID/mem` returns a
-   truncated value).
-3. Important issue: borderline PASS. It is functional breakage of a
-   syscall for debuggers on sparc64, not a crash.
-4. Small and contained: PASS (one line).
-5. No new features or APIs: PASS. It makes `_llseek` agree with `lseek`
-   and the existing FOP_UNSIGNED_OFFSET contract.
-6. Applies to this tree: PASS (clean).
-
-**Exception category:** none applies.
-
-**Decision.** The fix is a minimal, essentially risk-free correction to
-a syscall that returns wrong results for a documented class of files. It
-is tested on the affected hardware and applies cleanly to 7.3.y. The
-severity is modest, but the risk is close to zero, so including it is
-reasonable.
-
-## Verification
-- [Phase 1] Read the upstream commit 829f27a9805bd: the tags are author
-  SoB, Link and Brauner SoB only. `git describe --contains` gives
-  v7.4-rc1~26^2~40^2~1.
-- [Phase 2] Read the diff: one condition changes in
-  `SYSCALL_DEFINE5(llseek)`.
-- [Phase 2] Checked `MAX_ERRNO` = 4095 in `include/linux/err.h`.
-- [Phase 3] `git blame` on lines 443-447: the check comes from
-  `^1da177e4c3f41` (2005).
-- [Phase 3] Read 4a3956c790290: it introduced unsigned offsets in
-  v2.6.37-rc1.
-- [Phase 3] Read 697f252a941cf (patch 2/2): it touches other functions,
-  so this patch is standalone.
-- [Phase 3] Searched origin/master for commits referencing 829f27a9805b
-  or 34e5caa86b12: none.
-- [Phase 3] Read 7a5783cfac71b and 1284ecd57375f: both are unrelated
-  `default_llseek()` changes.
-- [Phase 4] Ran `b4 dig -a`: v1 is the only revision.
-- [Phase 4] Read the thread mbox:
-  - The cover letter gives the T4 test results.
-  - Florian Weimer's question was answered, and there was no NAK.
-  - The ping mentions production use on a T4-1 and a T7-1.
-  - Brauner applied the series to vfs.fixes.
-- [Phase 4] lei search on lore: only the patch postings; no stable
-  discussion.
-- [Phase 5] syscall.tbl: sparc 236 and powerpc 140 map `_llseek` to
-  `sys_llseek`. Read `mem_lseek` (`fs/proc/base.c:949`) and
-  `memory_lseek` (`drivers/char/mem.c:577`).
-- [Phase 5] `git grep FOP_UNSIGNED_OFFSET`: used by `/proc/PID/mem`,
-  `/dev/mem`, adi and DRM/accel.
-- [Phase 6] `git describe HEAD` gives v7.3.6.
-- [Phase 6] The code in `fs/read_write.c` matches the pre-image, and
-  `git apply --check` succeeds.
-- [Phase 6] `unsigned_offsets()` is present at `fs/read_write.c:39`.
-- UNVERIFIED: the content of gdb PR 30525 (sourceware bot wall) and how
-  many sparc64 users hit this in practice.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the non-merge commit by exact subject in path-limited
+history. Read its full message and ran `git interpret-trailers --parse`.
+The subject, body, and three trailers match the candidate. |
+| 2 | Checked the full-index diff, blob IDs, and `--numstat`. Read the
+local allocation, initialization, destructor, and cleanup bodies.
+Confirmed one added call and separately allocated records. |
+| 3 | Blamed the destructor, transaction cleanup, and relocation call.
+Inspected `370a11b8114b` and `8c38938c7bb0`. Ancestry checks placed the
+original infrastructure after v5.0 and in v5.1-rc1, v5.1, and local
+`HEAD`. Checked file history, author history, sibling diffs, maintainer
+records, and function-name history. |
+| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes. Read the
+eight-message v2 thread and the v1 submission. Direct lore HTML requests
+failed, but `b4` retrieved the mail and lore’s mailbox search returned
+results for the revision and stable-list checks. |
+| 5 | Used `git grep` and source inspection to enumerate callers and
+trace allocation, commit, abort, COW, and unmount. Verified that
+transaction start rejects a filesystem in error and that local abort
+cleanup does not drain these records. |
+| 6 | Verified the tag, SHA, Makefile version, saved configuration,
+clean patch application, and the diff of `fbf5826ca9cc`. Built the two
+objects from temporary sources and checked that `disk-io.o` references
+the helper defined by `qgroup.o`. |
+| 7 | Read Btrfs `MAINTAINERS`, Kconfig, and the latest 20 subsystem
+history entries to establish scope and activity. |
+| 8 | Checked the full-accounting and capability gates. Ran the patched
+destructor and cleanup bodies in an AddressSanitizer-enabled userspace
+harness with kernel-service stubs. Null root, empty root, non-final put,
+final put with 24 records across eight levels, and previously drained
+root all passed. |
+| 9 | Compared the results with the checkout’s stable rules.
+**Unverified:** live-kernel abort/unmount behavior, field incidence, and
+total leaked memory per incident. The decision rests on the local
+ownership path and the tested cleanup behavior. |
 
 **YES**
 
- fs/read_write.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/btrfs/disk-io.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/fs/read_write.c b/fs/read_write.c
-index de8b8fafd61a5..ce33c59aed0f6 100644
---- a/fs/read_write.c
-+++ b/fs/read_write.c
-@@ -443,7 +443,7 @@ SYSCALL_DEFINE5(llseek, unsigned int, fd, unsigned long, offset_high,
- 			whence);
- 
- 	retval = (int)offset;
--	if (offset >= 0) {
-+	if (offset >= 0 || (unsigned_offsets(fd_file(f)) && offset < -MAX_ERRNO)) {
- 		retval = -EFAULT;
- 		if (!copy_to_user(result, &offset, sizeof(offset)))
- 			retval = 0;
+diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
+index 951b07cb7d047..a7210ba6de26a 100644
+--- a/fs/btrfs/disk-io.c
++++ b/fs/btrfs/disk-io.c
+@@ -1861,6 +1861,7 @@ void btrfs_put_root(struct btrfs_root *root)
+ 		if (root->anon_dev)
+ 			free_anon_bdev(root->anon_dev);
+ 		free_root_extent_buffers(root);
++		btrfs_qgroup_clean_swapped_blocks(root);
+ #ifdef CONFIG_BTRFS_DEBUG
+ 		spin_lock(&root->fs_info->fs_roots_radix_lock);
+ 		list_del_init(&root->leak_list);
 -- 
 2.53.0
 
