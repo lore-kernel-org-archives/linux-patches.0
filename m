@@ -1,57 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874753;
-	b=vQUZS8XjowAJAd1Q8i7BfvHFfHgoDv1DloJjOz/JcSKfCD0cAvWxKUJhHqq/C6QjFxzt
-	 cXzFJCoCtzaG+zsd7xsGtSxfZ1Jrm3FwajFmphiRBvQwtQeGMCOW5DeX1BfGJAk28Aa+3
-	 JbT2YOZTphy27CjsdU8BU3U/Yci5e0woiSZMe3YsTxvqOf03ztTZldGCJurlRudsRf/Xc
-	 Nww7T+pecl7pEseYZVO1xDv2jbQhQFFTnQdUK1MuVEvlt8A7xQilJn7SxXKpw1prJux2k
-	 I91ZPNWTDsOeSdDB776JxOJMDhhepVdYmGAIf0ghghxrBbFAP5xcjPxdpyOseiqSsRg==
+	t=1797874755;
+	b=vws0arWAiSFko/DJRECjPacKxf4lwFEM2eOn29UvokMcHj4vP2UQkDk8X3xhsxXNvM6x
+	 Mtdwq05+cwUSJ+jl2ktAYhd3LUTIiKB6pRsggdS5PA3eYNM4M43FMhTwB6U5zKGiUrdhU
+	 snJmeuQxjkK8L3SoZE2xwLppZyUa+uat8EaOF0KsQ+QDN9xeaEFmk7TW4lnrnkUxePQoW
+	 WmVgYwBm1MKdWvhen4Z3evCAaMwarZ+n0JJJFDxuKFfFj73/WTToBdpZAd542q9lauizn
+	 zr4WmHkoH96HGmo+WVCrEtMgYk99yo7Vd0mLo6CwqjxWeAcB44iw22HeBDd+JGGZcYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874753;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874755;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=LZ8yEmb6QiMw2X8uvUrebZkCm1Q/xxdQ6AwBCg3SKxw=;
-	b=CaUh1v5MY1fisMYmfrVeYzALaqBQJ9wTFBFPdCnHi8L706ICIdX2ar9SWi44x8twClPJ
-	 gLRcwQTJ5Boc1Z7jMCV5MZOW2H9D37828cvU7hen93yO3FJPac4uYsfOzXCxCUyhURYRl
-	 Wk/tv85cm6pJiheZgnO71xuIpc619tCdaXNzuu8Gn9J4/ByQh4jvaYwCQkIQqdrnVaa+m
-	 3wsKqUR/cRrRsIEwaOwEPjdyx2k+9pZwlV0e7wEllnYff4hu0CF/OPGsM5ziw46x8tusw
-	 Laz+8/k68GPv4pR63DXcTSmRNyOIUUTvrAdLOdNxQ0ArOTiJfCKzVu/G7u494DTOibw==
+	bh=T1X+Pfd4i8gD5Oh83++IiyodPwnQXRmSCbJoCBqjrRs=;
+	b=aoDMYmQCh22KZ+SDrEWrWFRp5IwlapzyHSq5eOBs0UHP3SiNsTUw69Kx8Cx9lHfiNUvc
+	 O3vOP9cyHwLUHJeo8W4odLlNX+//GYbEWa53N+rOZX/oMe73BwbNr/T1OvyvAM6OMbZts
+	 yxmZW4TqwKkwht8wtgtlg4KRwb2fn3+GjVZ39NHrMz55lqG0G8O8lRT4+haurML+D+jFD
+	 ex+U7sKIA8ri/EW5D1UpJArWN20kiQdyPRIkrNBKKokButlB1mDD/ABfCXgm0lz3Y9Yy8
+	 Q+QDChvVKGWmYHZDgddGzW5tGYuqsBUdHMzI6w2zM7B3uZ28HG1Bl9Hyb5EORZMIRWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YvQuvYQ5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jloWQNvV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED05460B8330;
-	Mon, 21 Dec 2026 17:39:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8307060B8337;
+	Mon, 21 Dec 2026 17:39:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YvQuvYQ5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A33991F000D9;
-	Mon, 21 Dec 2026 17:39:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jloWQNvV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B9A01F000E7;
+	Mon, 21 Dec 2026 17:39:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874752;
-	bh=LZ8yEmb6QiMw2X8uvUrebZkCm1Q/xxdQ6AwBCg3SKxw=;
+	s=k20260515; t=1797874755;
+	bh=T1X+Pfd4i8gD5Oh83++IiyodPwnQXRmSCbJoCBqjrRs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YvQuvYQ5F2I50rtsv+pL3f/GWmmIxSlw2bBX8VCReqANUBSBxYBT2blo9gn2sWBqH
-	 lDH4FSUb6sqfHGFRJoGcjTPTXhXnGLUlnc/Trs1GN5zMuh5dYwuRFTLH7pq/NKAOAk
-	 crD6/nKZESAWeBGUH9nyqF4VMVQpDMZH5ocWz71nLJju5Knnt7vzjrPOBPnXQEyLTf
-	 tCzxHsuvExpg24qB9Rh7DGiL0fkBAcepNGe7xqNfXkB6hVYm2uRUVWpMcipvZrw9P/
-	 B0MY9pbjl1s7EPGWmbDz9MspkhKlII9Vw1ERQdo00IfrgVffhgo36l9FsXiSSPA0IM
-	 pwL+wj9BNYwpQ==
+	b=jloWQNvVr1qzOMzZirpl3v/JwSrjRy0SnY7L7KPPqmVgOBt0d0YqnMle+C8YMyNnb
+	 5ZeEMHrAmLT5pNhnMpBJLixL7WQxZXwJq8dYtHGV4bdTmWJZ0UQAluxoWipoiRtDoO
+	 4XrddcaDOlQFjQfVG72Gjca7RCyeIcUbvumn9YPMPhPYdR98wOo+VZhmw0fNxvUlap
+	 jARPYh9Yuzx+lubgTRyxVV33wedjcLcBbndVgTvPPGdEYK91SQVp1I6nu6sXetf5V3
+	 9Mu8ILuRiCzy/jB5Lcq2v0hm0G4c/zFwbMmEH9cWhw/EOEsj8pJlXdjyYEhxyKbBSo
+	 jNtdzsqirQSFw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Kaushlendra Kumar <kaushlendra.kumar@intel.com>,
-	Len Brown <len.brown@intel.com>,
+Cc: Nevenko Stupar <Nevenko.Stupar@amd.com>,
+	Sridevi Arvindekar <sridevi.arvindekar@amd.com>,
+	Dillon Varone <dillon.varone@amd.com>,
+	Ray Wu <ray.wu@amd.com>,
+	Dan Wheeler <daniel.wheeler@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	lenb@kernel.org,
-	linux-pm@vger.kernel.org,
+	harry.wentland@amd.com,
+	sunpeng.li@amd.com,
+	Rodrigo.Siqueira@amd.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] tools/power turbostat: Fix undefined behavior in pmt_gen_value_mask()
-Date: Mon, 21 Dec 2026 12:02:36 -0500
-Message-ID: <20261221171316.1184659-841-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] drm/amd/display: Fix DC Hub reference frequency assert range
+Date: Mon, 21 Dec 2026 12:02:37 -0500
+Message-ID: <20261221171316.1184659-842-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,286 +81,331 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Kaushlendra Kumar <kaushlendra.kumar@intel.com>
+From: Nevenko Stupar <Nevenko.Stupar@amd.com>
 
-[ Upstream commit 3d6fc92be1feb6436932979e4652174467e7a42a ]
+[ Upstream commit ab796810df23c4c0b68db0b462b6609977b024fe ]
 
-The function uses plain int literal '1' for bit shifting, which causes
-undefined behavior when msb >= 31. This is because shifting a 32-bit int
-by 32 or more bits is undefined behavior in C. Fix by using 1ULL
-(unsigned long long) instead of 1 to ensure 64-bit arithmetic on all
-platforms.
+[Why & How]
+The DC Hub reference frequency valid range was asserted incorrectly.
+Correct the range to 20 to 50 MHz and update the comment accordingly.
 
-Signed-off-by: Kaushlendra Kumar <kaushlendra.kumar@intel.com>
-Signed-off-by: Len Brown <len.brown@intel.com>
+Reviewed-by: Sridevi Arvindekar <sridevi.arvindekar@amd.com>
+Reviewed-by: Dillon Varone <dillon.varone@amd.com>
+Signed-off-by: Nevenko Stupar <Nevenko.Stupar@amd.com>
+Signed-off-by: Ray Wu <ray.wu@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `3d6fc92be1fe` to the checked-out v7.3.6 tree.** Its
-turbostat can silently report zero for a nonzero PMT counter. I
-reproduced this using the bit range Intel specifies for Meteor Lake’s
-`VPU_MEMORY_BW`. With file-backed telemetry containing `0x9abcdef0` in
-that field, the local code read `0` and the patched code read
-`0x9abcdef0`. The patch applies cleanly, and the patched 64-bit build
-produced the correct mask for all 2,080 valid bit ranges. [Intel’s
-counter definition](https://github.com/intel/Intel-PMT/blob/6359a3503e67
-d30947745b0349805a5e0602ef7e/xml/MTL/0/mtl_aggregator.xml#L17-L27)
+**Backport `ab796810df23` to the checked-out v7.3.6 tree.** The AMD
+display driver can issue a kernel warning during hardware initialization
+or resume for a valid DC Hub reference frequency from 20 MHz up to, but
+excluding, 40 MHz. It also misses invalid frequencies above 50 MHz
+through 60 MHz. The patch corrects both comparisons, applies cleanly,
+and matches the limits already used by two sibling implementations. I
+verified the warning path and tested the boundaries with simulated
+register values. I found no field report attributable specifically to
+this range check.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `tools/power turbostat`, action `Fix`. The
-  stated intent is to eliminate undefined behavior in
-  `pmt_gen_value_mask()`. [Upstream commit](https://kernel.googlesource.
-  com/pub/scm/linux/kernel/git/wbg/counter/+/3d6fc92be1feb6436932979e465
-  2174467e7a42a)
-- **1.2 Record:** The complete trailer list is `Signed-off-by:
-  Kaushlendra Kumar <kaushlendra.kumar@intel.com>` and `Signed-off-by:
-  Len Brown <len.brown@intel.com>`. There are no `Fixes`, `Reported-by`,
-  `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailers.
-- **1.3 Record:** The author identifies the 32-bit signed left operand
-  as the cause and proposes `1ULL` for both shifts. The message supplies
-  no observed counter value, crash trace, reproducer, or affected
-  release. Local testing established the incorrect reading.
-- **1.4 Record:** This is an explicit arithmetic bug fix. Testing also
-  identified a boundary the message omits: with `msb == 30`, UBSan
-  diagnoses `1 << 31` and signed overflow in the subsequent subtraction.
+- **1.1 Record:** `drm/amd/display` is the subsystem, `Fix` is the
+  action, and the stated intent is to correct the DC Hub reference-
+  frequency assertion.
+- **1.2 Record:** The commit has six trailers, in order.
+
+  | Trailer | Value |
+  |---|---|
+  | `Reviewed-by` | Sridevi Arvindekar `<sridevi.arvindekar@amd.com>` |
+  | `Reviewed-by` | Dillon Varone `<dillon.varone@amd.com>` |
+  | `Signed-off-by` | Nevenko Stupar `<Nevenko.Stupar@amd.com>` |
+  | `Signed-off-by` | Ray Wu `<ray.wu@amd.com>` |
+  | `Tested-by` | Dan Wheeler `<daniel.wheeler@amd.com>` |
+  | `Signed-off-by` | Alex Deucher `<alexander.deucher@amd.com>` |
+
+  There is no `Fixes`, `Reported-by`, `Acked-by`, `Link`, or `Cc`
+  trailer.
+- **1.3 Record:** The author identifies the incorrect limits and gives
+  the valid range as 20–50 MHz. The message supplies no affected board,
+  kernel version, trace, or reproduction procedure. The warning behavior
+  is established by the local code. [Original
+  submission](https://www.mail-archive.com/amd-
+  gfx%40lists.freedesktop.org/msg150505.html)
+- **1.4 Record:** This is an explicit logic fix. The comment edit
+  accompanies a change to the condition that invokes
+  `ASSERT_CRITICAL(false)`.
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file, one hunk, one function, `+2/−2`. Both edited
-  lines are in `pmt_gen_value_mask()`. [Local helper and
-  reader](/home/sasha/linux-
-  cve/tools/power/x86/turbostat/turbostat.c:5186)
-- **2.2 Record:** On the normal sampling path, the first expression
-  constructs a mask through `msb` and the second clears bits below
-  `lsb`. Both now shift `1ULL`. The existing `msb == 63` branch supplies
-  an all-ones mask and avoids shifting by 64.
-- **2.3 Record:** This is an integer-width correctness bug. For example,
-  a field ending at bit 31 makes the old upper-mask expression shift a
-  32-bit `int` by 32. A field starting at bit 32 independently triggers
-  the same problem in the lower-mask expression.
-- **2.4 Record:** Registration enforces `lsb <= msb < 64`, so every
-  shift the patch evaluates is within the width of its unsigned operand.
-  Regression risk is very low. One pre-existing limitation remains
-  relevant: the mask, return type, and sampled word use `unsigned long`,
-  so a 32-bit `unsigned long` still cannot carry a full 64-bit field.
-  [Registration checks](/home/sasha/linux-
-  cve/tools/power/x86/turbostat/turbostat.c:10370)
+- **2.1 Record:** One file, one function, one hunk, **+2/−3**. The only
+  modified function is `hubbub2_get_dchub_ref_freq()`. [Local
+  function](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/hubbub/dcn20/dcn20_hubbub.c:560)
+- **2.2 Record:** With the global timer enabled, the function computes
+  the hub frequency from the DCCG reference and halves it when `ref_div
+  == 2`. It then checks the computed value. The hunk changes the
+  accepted interval from **40,000–60,000 kHz** to **20,000–50,000 kHz**,
+  inclusive. Both versions return the same computed frequency. The
+  timer-disabled branch has its own assertion.
+- **2.3 Record:** The bug is incorrect range validation. For example,
+  the old check warns at 24,000 kHz and accepts 55,000 kHz. The
+  corrected check accepts 24,000 kHz and warns at 55,000 kHz. Both
+  accept exactly 50,000 kHz.
+- **2.4 Record:** The patch changes two constants and their comment. It
+  adds no register write, locking, allocation, or interface change. The
+  material regression consideration is the newly emitted warning for
+  values above 50 MHz through 60 MHz. AMD’s stated upper limit and the
+  local sibling implementations support that behavior.
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Patryk Wlazlyn introduced both signed shifts in
-  `f0e4ed752fda` (“Add early support for PMT counters”). Blame
-  attributes the current spelling to `866d2d36b81d`, which only changed
-  spacing on those lines. Ancestry checks place the introduction after
-  v6.10 and by v6.11-rc1. The introducing commit is an ancestor of local
-  `HEAD`.
-- **3.2 Record:** There is no `Fixes` target to follow. Inspection of
-  the original helper independently established the origin.
-- **3.3 Record:** Nearby history includes an unmapped-domain fix
-  (`34537ddd208d`), a PMT file-descriptor fix (`11741cc90f91`), and a
-  CWF counter-index fix (`5e940dd96bef`). The candidate works with the
-  helper already in this checkout.
-- **3.4 Record:** Kumar is a repeat turbostat contributor, including the
-  PMT telemetry sorting fix `cafb47be3f38`. The listed turbostat
-  maintainer is Len Brown, who committed and signed this change.
-  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:27879)
-- **3.5 Record:** No prerequisite was identified. Kumar’s adjacent
-  `cfdb43387f3e` changes PMT mapping and offset validation. The
-  candidate is its parent, and the mask fix built and passed its tests
-  independently.
+- **3.1 Record:** Blame traces the old comparison and its comment to
+  `bbeb64d0eb78` (“drm/amd/display: Add DCN2 HUBP and HUBBUB”). Ancestry
+  checks place its first mainline release at **v5.3** and confirm it is
+  in the local `HEAD`.
+- **3.2 Record:** There is no `Fixes` trailer to follow. I inspected the
+  blame-identified introducing commit directly and confirmed that it
+  contained the 40,000–60,000 comparison.
+- **3.3 Record:** The current-path history includes the HUBBUB directory
+  move `f9c7818c9d653`, VA page-table work `4002a6c55e990`, return
+  validation `673f816b9e1e9`, and narrowing-warning work
+  `f4cdbb5d54057`. The original comparison survived these changes. The
+  candidate was submitted in a batch and applies independently.
+- **3.4 Record:** Nevenko Stupar is a recurring AMD Display Core
+  contributor. The path-limited author log includes DML work
+  `6a45e909c65a8` and a DCN401 fix `5dd63a0bfce52`. The local
+  `MAINTAINERS` file lists Harry Wentland and Leo Li for AMD Display
+  Core and Alex Deucher among the AMDGPU maintainers. [Display Core
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:1112) · [AMDGPU
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:22684)
+- **3.5 Record:** No prerequisite was identified. The candidate is in
+  the local Torvalds `origin/master` history, and the entire target file
+  at v7.3.6 is byte-identical to the candidate’s parent version.
 
-### Phase 4 — Mailing-list research
+### Phase 4 — Mailing list
 
-- **4.1 Record:** `b4 dig` could not retrieve the original submission.
-  The accessible archive contains Brown’s October 31 pull request, which
-  lists the mask fix, followed by a tracker-bot reply. Individual
-  revisions, review feedback, and objections remain unverified.
-  [Archived pull thread](https://yhbt.net/lore/linux-pm/CAJvTdKk8oCKTDyz
-  yyaruaTRQoNLeKnZJofiN6va3=fm9VRmGNQ@mail.gmail.com/T/)
-- **4.2 Record:** `b4 dig -w` could not verify the original recipients.
-  The pull request went to Linus Torvalds and copied `linux-pm` and
-  `linux-kernel`. Brown’s maintainer sign-off is verified separately in
-  Git.
-- **4.3 Record:** The commit identifies no reporter or linked bug. I
-  could not verify an independent hardware report or a count of affected
-  users.
-- **4.4 Record:** The pull request lists the mask and mapping fixes
-  separately. `b4 dig -a` could not establish a submission series or
-  revision count. The standalone build and tests establish technical
-  independence.
-- **4.5 Record:** The stable archive mirror returned no results for
-  `pmt_gen_value_mask`. I found no verified stable-specific nomination,
-  objection, or rationale. This did not drive the verdict.
+- **4.1 Record:** The default `b4 dig` lookups encountered server
+  errors. I recovered the original message from a public-inbox mirror
+  and verified that its Git patch ID matches the commit. The subject
+  search returned one revision. The 42-message series thread contains no
+  direct reply to patch 24, no objection to it, and no stable nomination
+  for it. [Original message and thread](https://lore-
+  kernel.gnuweeb.org/amd-gfx/20260902050411.3473916-25-ray.wu@amd.com/)
+- **4.2 Record:** The raw message was addressed to `amd-gfx` and copied
+  both Display Core maintainers, both named reviewers, and Dan Wheeler.
+  Wheeler reported testing the series on **two discrete-GPU and two APU
+  systems**, including suspend/resume and IGT. The report gives no
+  measured hub clock or boundary-specific hardware result. [Original
+  recipients](https://lore-kernel.gnuweeb.org/amd-
+  gfx/20260902050411.3473916-25-ray.wu@amd.com/raw) · [Test
+  report](https://mail-archive.com/amd-
+  gfx%40lists.freedesktop.org/msg151054.html)
+- **4.3 Record:** A published resume report names this function, but its
+  trace points to **line 587**. I checked the reporter’s kernel tag.
+  Line 587 is the **timer-disabled assertion**. The range assertion is
+  at line 580. The report therefore supplies no evidence of a display
+  failure caused by these limits. The number of users who have
+  encountered the range warning is unknown. [Resume
+  report](https://lkml.iu.edu/hypermail/linux/kernel/2602.3/08323.html)
+- **4.4 Record:** This was patch **24/40** in the September 7 Display
+  Core batch. Patches 23 and 25 concern DCN6 firmware locality and
+  clock-register dumping. The exact preimage match and standalone apply
+  check establish that neither is required. [Series cover
+  letter](https://www.mail-archive.com/amd-
+  gfx%40lists.freedesktop.org/msg150486.html)
+- **4.5 Record:** Searches of the mirrored stable archive for the
+  frequency-range wording and function name returned no results. I found
+  no stable-specific nomination, objection, or technical reason to
+  withhold the fix.
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** `pmt_gen_value_mask()` is the sole modified function.
-- **5.2 Record:** Its sole direct caller is `pmt_read_counter()`.
-  `get_counters()` calls that reader for thread, core, and package PMT
-  counters during userspace sampling. [Sampling code](/home/sasha/linux-
-  cve/tools/power/x86/turbostat/turbostat.c:5284)
-- **5.3 Record:** The mask helper calls no functions. Its caller reads
-  the mapped word and returns `(value & value_mask) >> lsb`. An
-  incorrect mask therefore changes the counter value before formatting.
-  [Counter reader](/home/sasha/linux-
-  cve/tools/power/x86/turbostat/turbostat.c:5200)
-- **5.4 Record:** The documented `--add pmt` option accepts `lsb` and
-  `msb`. Its parser registers the field through `pmt_add_counter()`.
-  Periodic sampling reaches the reader through `turbostat_loop()` →
-  `for_all_cpus(get_counters, …)` → `pmt_read_counter()`. Raw PMT output
-  prints the sampled value. [Option documentation](/home/sasha/linux-
-  cve/tools/power/x86/turbostat/turbostat.8:62) · [Sampling
-  loop](/home/sasha/linux-
-  cve/tools/power/x86/turbostat/turbostat.c:6882) · [Raw
-  output](/home/sasha/linux-
-  cve/tools/power/x86/turbostat/turbostat.c:3544)
-- **5.5 Record:** A scoped search found these two signed mask
-  expressions only in this helper. The two built-in PMT definitions,
-  `Die%c6` and `CPU%c1e`, both use `[63:0]`, which already produced the
-  correct full-width mask on the tested build. Custom fields expose the
-  bug. [Built-in definitions](/home/sasha/linux-
-  cve/tools/power/x86/turbostat/turbostat.c:1915)
+- **5.1 Record:** `hubbub2_get_dchub_ref_freq()` is the sole changed
+  function. Semcode was unavailable, so I traced definitions, callback
+  tables, and call sites in the checked-out source.
+- **5.2 Record:** Eight HUBBUB tables select this implementation:
+  `dcn20`, `dcn201`, `dcn21`, `dcn30`, `dcn301`, `dcn32`, `dcn401`, and
+  `dcn60`. The `get_dchub_ref_freq` callback is invoked by the hardware-
+  init routines in `dcn10`, `dcn201`, `dcn30`, `dcn31`, `dcn32`,
+  `dcn35`, `dcn401`, `dcn42`, `dcn50`, and `dcn60`. The installed HUBBUB
+  table determines which implementation runs. [DCN32 callback
+  table](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/hubbub/dcn32/dcn32_hubbub.c:1025)
+- **5.3 Record:** `REG_GET_2` calls `generic_reg_get2()`, which reads
+  one register and extracts the divider and enable fields.
+  `ASSERT_CRITICAL(false)` invokes `WARN_ON`. `CONFIG_DEBUG_KERNEL_DC`
+  controls the additional KGDB breakpoint. The warning itself is outside
+  that configuration guard. [Register helper](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/dc_helper.c:136) · [Assertion
+  definition](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/os_types.h:75)
+- **5.4 Record:** On DCN32, I traced `dm_hw_init()` → `amdgpu_dm_init()`
+  → `dc_hardware_init()` → `dcn32_init_hw()` → HUBBUB callback. Resume
+  also reaches hardware initialization through `dm_resume()` →
+  `dc_set_power_state(D0)`. With valid firmware clock information and a
+  HUBBUB instance, DCN32 passes the derived DCCG frequency to this
+  helper. I found no direct unprivileged interface for supplying this
+  frequency. [Driver initialization](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:692) · [D0
+  transition](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/core/dc.c:6506) · [DCN32
+  dispatch](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/hwss/dcn32/dcn32_hwseq.c:826)
+- **5.5 Record:** The DCN31 and DCN35 helpers both document a 20–50 MHz
+  range and enforce the exact proposed comparisons. Each uses a 24,000
+  kHz reference internally. That corroborates the range while leaving
+  the actual clock on a particular board using the shared helper
+  unverified. [DCN31 check](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/hubbub/dcn31/dcn31_hubbub.c:950) ·
+  [DCN35 check](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/hubbub/dcn35/dcn35_hubbub.c:266)
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. Both defective expressions are present at local lines
-  5193 and 5195. [Local source](/home/sasha/linux-
-  cve/tools/power/x86/turbostat/turbostat.c:5193)
-- **6.2 Record:** The upstream patch passed both working-tree and index
-  application checks. Its single hunk matched with a four-line offset
-  and required no edits.
-- **6.3 Record:** Local source inspection, scoped history, and the
-  failing unpatched test establish that this checkout has no effective
-  equivalent fix.
+- **6.1 Record:** `HEAD` is exactly **v7.3.6**, commit `1a0388846138`.
+  The checked-out file contains the original comparison at line 579.
+  [Local comparison](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/hubbub/dcn20/dcn20_hubbub.c:579)
+- **6.2 Record:** **Clean apply.** `git apply --check --index --verbose`
+  succeeded against the local index and working tree. No adaptation is
+  needed.
+- **6.3 Record:** The local tree also contains `8783a18409b48`, which
+  removed an extra clock query during resource-pool creation. Its diff
+  addresses a separate call site. The hardware-init call and the old
+  limits are both present in v7.3.6.
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **PERIPHERAL** in kernel-wide scope. The change is
-  confined to the x86 turbostat userspace utility. Its affected function
-  decodes Intel Platform Monitoring Technology telemetry.
-- **7.2 Record:** The latest 20 local turbostat commits show active
-  maintenance, including PMT parsing, error handling, and counter-index
-  fixes. Blame establishes that these particular shifts survived from
-  the original implementation.
+- **7.1 Record:** **IMPORTANT**, driver-specific. This is AMDGPU Display
+  Core hardware initialization shared across multiple DCN
+  implementations.
+- **7.2 Record:** The local 20-commit display log shows active
+  maintenance, including watermark, writeback, display-link, and tracing
+  fixes. The narrower file history and blame show that this particular
+  comparison dates to the original DCN2 implementation.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is users sampling PMT fields
-  with susceptible bit ranges. Intel specifies `[31:0]` for Meteor
-  Lake’s `VPU_MEMORY_BW`, providing a concrete hardware-defined field.
-- **8.2 Record:** Sampling such a field is sufficient. The failure
-  reproduced without a race. Live use requires access to a PMT telemetry
-  mapping. The driver creates the binary attribute with mode `0440`, so
-  access by an arbitrary unprivileged user cannot be assumed. [PMT
-  attribute permissions](/home/sasha/linux-
-  cve/drivers/platform/x86/intel/pmt/class.c:418)
-- **8.3 Record:** **MEDIUM** severity. The observed failure is silent
-  loss of measurement accuracy. On the tested build, both a nonzero
-  `[31:0]` field and a nonzero `[47:32]` field read as zero. The
-  evidence establishes a userspace reporting defect.
-- **8.4 Record:** Benefit is high for affected measurements. Regression
-  risk is very low given the two literal substitutions, existing range
-  checks, exhaustive mask test, and clean build.
+- **8.1 Record:** The affected population is AMDGPU Display Core users
+  whose hardware selects the shared helper and whose derived frequency
+  falls in one of the changed intervals. [Display Core
+  configuration](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/Kconfig:7)
+- **8.2 Record:** Initialization or D0 resume reaches the check. The
+  timer must be enabled, and the computed frequency determines the
+  outcome. The trigger is deterministic. Its prevalence on deployed
+  boards is unverified.
+- **8.3 Record:** **MEDIUM** for a false kernel warning under the
+  default warning policy. With `panic_on_warn=1`, the warning path calls
+  `panic()`, making the consequence **CRITICAL** on a system meeting the
+  trigger conditions. This is a verified policy consequence. I found no
+  report of an actual panic, corruption, or display loss caused by the
+  range check. [Kernel warning policy](/home/sasha/linux-
+  cve/Documentation/admin-guide/sysctl/kernel.rst:893)
+- **8.4 Record:** **Moderate benefit, low regression risk.** The fix
+  removes a false warning on valid clocks and restores the warning for
+  invalid high clocks. The tighter upper bound can expose a previously
+  silent hardware configuration, including on panic-on-warning systems.
+  The matching sibling checks, AMD review, and four-system series test
+  support the new limit.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable criteria and decision
 
-- **9.1 Record:** Evidence for backporting includes a reproduced wrong
-  reading for a hardware-defined field, UBSan diagnostics at both edited
-  expressions, correct patched results across every valid range, and
-  clean application. The main limits are the narrower affected
-  population and the pre-existing 32-bit storage limitation. Physical-
-  hardware confirmation and individual patch-review history remain
-  unverified.
-- **9.2 Record:** The six stable criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:7)
+- **9.1 Record:** Evidence for backporting includes the reachable
+  incorrect warning, two corroborating sibling checks, independent
+  review and testing, and an exact clean apply. The counterweight is
+  that field incidence is unknown and the new upper limit intentionally
+  enables additional warnings. No prerequisite or conflicting local fix
+  surfaced.
+- **9.2 Record:**
 
-  | Criterion | Result | Evidence |
+  | Stable criterion | Result | Evidence |
   |---|---|---|
-  | Obviously correct and tested | PASS | Both full builds succeeded.
-  All 2,080 patched masks and sample extractions matched the reference,
-  including under UBSan. |
-  | Real user-visible bug | PASS | The documented counter path returned
-  zero for a nonzero field. |
-  | Important issue | PASS | Silent wrong readings defeat the monitoring
-  function for affected counters. |
-  | Small and contained | PASS | Two lines replaced in one userspace
-  helper. |
-  | No new feature or API | PASS | The existing field definition and
-  function signature are preserved. |
-  | Applies to the local tree | PASS | The upstream hunk applies
-  directly to v7.3.6. |
+  | Obviously correct and tested | PASS | Matches both sibling checks.
+  AMD tested the series. Local boundary tests passed. |
+  | Fixes a real bug affecting users | PASS | A valid clock can enter
+  `WARN_ON` during display hardware initialization. |
+  | Important issue | PASS | False kernel warning by default, with a
+  verified conditional panic under `panic_on_warn=1`. |
+  | Small and contained | PASS | One comparison and its comment, +2/−3
+  in one function. |
+  | No new feature or API | PASS | The existing diagnostic uses
+  corrected limits. |
+  | Applies to the local tree | PASS | Exact preimage match and
+  successful indexed apply check. |
 
-- **9.3 Record:** No exception category is needed. This qualifies as an
-  ordinary user-visible correctness fix.
-- **9.4 Record:** The demonstrated measurement error and verified
-  correction justify backporting this commit to v7.3.6 as written.
+- **9.3 Record:** No exception is needed. This qualifies as a runtime
+  correctness fix.
+- **9.4 Record:** The verified diagnostic benefit and limited change
+  justify backporting this commit to v7.3.6.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Located the exact subject on `origin/master`, verified it is in
-upstream ancestry, and read the full commit body, identity fields, and
-trailers. |
-| 2 | Checked `git show --numstat --patch`, the local helper, its
-caller, and registration bounds. A freestanding `gcc -m32` compile of
-the patched helper confirmed truncation of the existing all-ones
-assignment when `unsigned long` is 32 bits. |
-| 3 | Ran line-limited blame, inspected the introducing and formatting
-commits, checked release and local ancestry with `git merge-base --is-
-ancestor`, and searched path-limited file, function, and author history.
-Inspected the adjacent mapping fix and the maintainer entry. |
-| 4 | Ran `b4 dig -c`, retried the lookup, and ran `-a` and `-w`. Direct
-lore requests returned HTTP 403. Searched the archive mirror, Patchwork,
-and the web. Retrieved the pull message and thread from the mirror.
-Patchwork returned no matching patch. Original submission and revision
-history remain **unverified**. |
-| 5 | Used scoped `git grep` and source reads to trace parsing,
-registration, sampling, and formatting, check the two built-in ranges,
-and search for duplicate mask expressions. |
-| 6 | Checked the Makefile version, `HEAD`, local diff and status, path-
-limited history, and `git apply --check` against both worktree and
-index. Applied the patch to a temporary copy for testing. |
-| 7 | Read the turbostat Makefile and `MAINTAINERS` entry and inspected
-the latest 20 commits under `tools/power/x86/turbostat`. |
-| 8 | Verified Intel’s XML field definition and the local driver’s
-access mode. Built both full turbostat binaries with GCC 16.2 on x86-64.
-Exercised the actual PMT option parser, mapping, mask helper, and reader
-against file-backed telemetry. For the sample `0x123456789abcdef0`, the
-unpatched build produced 1,583 incorrect masks and 1,487 incorrect
-extractions across 2,080 ranges. The patched build produced zero of
-either. UBSan diagnosed both original shift sites and emitted no
-diagnostics in the patched sweep. `/sys/class/intel_pmt` was absent, so
-live hardware readings remain **unverified**. |
-| 9 | Compared the verified scope, user-visible result, tests, and
-applicability against the checked-out stable rules. |
+| 1 | Checked the repository root, Makefile version, `HEAD` tag, and
+matching project-memory location. No project memory index existed. A
+path-limited search on local `master` missed the candidate. A targeted
+ref search found `ab796810df23`, and `git show` confirmed its author,
+body, and trailers. |
+| 2 | Inspected the full diff, numstat, local function, and assertion
+macro. Confirmed one hunk, +2/−3, the two inclusive intervals, and the
+separate disabled-timer branch. |
+| 3 | Ran line-limited blame, inspected the introducing source, checked
+ancestry against v5.2, v5.3-rc1, v5.3, and `HEAD`, and searched path-
+limited file, function, and author histories. Checked `MAINTAINERS` and
+verified candidate ancestry in Torvalds `origin/master`. |
+| 4 | Ran `b4 dig` in normal, revision, and recipient modes. Direct lore
+returned errors, and a mirror-configured `b4` retry encountered a
+response-format error. Read the mirrored raw message and full thread
+directly. The mailed and committed patches share patch ID
+`4704f83574b20d2fb9c2a4ea7e24c863a4b25746`. Checked recipients, revision
+search, test reply, stable archive, related warning reports, and the
+reporter’s tagged source line. |
+| 5 | Searched callback assignments and call sites, traced a complete
+DCN32 init and resume path, read the register and warning helpers, and
+compared the DCN31 and DCN35 checks. |
+| 6 | Compared the entire local file with the candidate’s parent, ran
+the indexed apply check, and examined `8783a18409b48`. The preimages
+match, the patch applies, and the earlier fix removed a different call.
+|
+| 7 | Read the local Display Core Kconfig, maintainer entries, and the
+last 20 path-limited display commits. |
+| 8 | Compiled the actual function from `HEAD` and from the candidate
+with a stubbed register read and warning counter. **All 120 cases per
+version passed**, covering frequency boundaries, four divider encodings,
+and both timer states. Checked the kernel warning policy in
+documentation and `kernel/panic.c`. |
+| 9 | Compared the findings with the [local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8). **Unverified:** board-level incidence, direct hardware
+coverage of the changed intervals, and any field panic due to this
+comparison. I did not boot a patched kernel locally. |
 
 **YES**
 
- tools/power/x86/turbostat/turbostat.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/amd/display/dc/hubbub/dcn20/dcn20_hubbub.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/tools/power/x86/turbostat/turbostat.c b/tools/power/x86/turbostat/turbostat.c
-index 7e6e84d3d9c63..54a3ea5abe5fe 100644
---- a/tools/power/x86/turbostat/turbostat.c
-+++ b/tools/power/x86/turbostat/turbostat.c
-@@ -5190,9 +5190,9 @@ unsigned long pmt_gen_value_mask(unsigned int lsb, unsigned int msb)
- 	if (msb == 63)
- 		mask = 0xffffffffffffffff;
- 	else
--		mask = ((1 << (msb + 1)) - 1);
-+		mask = ((1ULL << (msb + 1)) - 1);
+diff --git a/drivers/gpu/drm/amd/display/dc/hubbub/dcn20/dcn20_hubbub.c b/drivers/gpu/drm/amd/display/dc/hubbub/dcn20/dcn20_hubbub.c
+index 032ab274cd781..e4b5fbc35df63 100644
+--- a/drivers/gpu/drm/amd/display/dc/hubbub/dcn20/dcn20_hubbub.c
++++ b/drivers/gpu/drm/amd/display/dc/hubbub/dcn20/dcn20_hubbub.c
+@@ -575,9 +575,8 @@ void hubbub2_get_dchub_ref_freq(struct hubbub *hubbub,
+ 		else
+ 			*dchub_ref_freq_inKhz = dccg_ref_freq_inKhz;
  
--	mask -= (1 << lsb) - 1;
-+	mask -= (1ULL << lsb) - 1;
+-		// DC hub reference frequency must be around 50Mhz, otherwise there may be
+-		// overflow/underflow issues when doing HUBBUB programming
+-		if (*dchub_ref_freq_inKhz < 40000 || *dchub_ref_freq_inKhz > 60000)
++		// DC Hub reference frequency valid range is 20 to 50 MHz
++		if (*dchub_ref_freq_inKhz < 20000 || *dchub_ref_freq_inKhz > 50000)
+ 			ASSERT_CRITICAL(false);
  
- 	return mask;
- }
+ 		return;
 -- 
 2.53.0
 
