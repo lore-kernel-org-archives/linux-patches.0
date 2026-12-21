@@ -1,63 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875060;
-	b=PpFHMMM919qTW44ybm9QmhzyEY2fb8r8kWzaMCIXdsrT2iQBg+uQ68OmB7I/n7uHTm04
-	 iTYoc5hzfJhhlN7SvcxQ91zIs4EUgc48cSEe9QrG4SUlHOrCsx/USkSxNmK/e4MgGtbfM
-	 dYI+UDlc5K4Gnl3m3Ssp1Y/wJN2/HGeSF6Gn4krHfHKEbjWHbhWSdJX9Cqt16nJyTrnP+
-	 NlwWL19GRTQbE5NViNBkAhXRQMI1XuuB3C60r9wZRL0nZJxa+M+OcRh/mQkqucFjFk3KR
-	 BTyQp7GaGJblIswmSr3tUT+zc19MYqvKHbLSrt2iUNEZANpYyaP89TpheuRHEzZG+Zg==
+	t=1797875061;
+	b=W7JXvaeQ1r14nRgq7PuENJfpI8eUhMIH50i+gsfy0FXD7OPFhSHTXegvd6o44JlrO4HF
+	 DRgUlwUqXGnyteos7Kml1i/Ehz1xjWQ3hXd9ylzIvXI9sovZACBsL9gUZxy9if55kLygy
+	 lgr5NDTfK+Slj2DNiV8herDyW/O8CvfiiKk170gD+EFmnS3SeO8AZWg6L+nsAv0UrNTTr
+	 mhbBvb1I2E962Y84MZDCPKA7IDIUw1X2vbIAc1M+yHMljL4x5dgwu/CgHal0EcM4XDgP7
+	 W4v5mpICB16kP3BHAYzW1syqFrhkPjR3zVM77joFhu3QyY1ow70m9c6MlvI9S6iKQaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875060;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875061;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Fbunt3akyoduqX9nNWYLCKsFTWwYMtHhKdnVVPjFOQI=;
-	b=CTlGcPGoKVlJu3/tmYqqs6uL6X6bm/mHG4M4mUWQMO4ZYAWAaOr54KgWuz8wXLIFITjV
-	 UcXGoODHjQsfKB7tf5AhwYQrw8/wIdrYqbYjRBW/wZbeHERCtMP7FdCrfhwUpYYwvvQG/
-	 k//rNikxHlaGpJ/Yb/gK6hOOmkiOAPLcGCoYGataWsdPavXKy4B7LDVjNO8KvSGXNkzV7
-	 6kKvtmztZhg1G/+f3FCnJ97A9SXOJfFWsfc/nfT0lU5O/TGectGI3H5jt+ygmyEbNhvqE
-	 dN/bWkBO7PoIoyh33mW8R9e7ei50BpJGNeZXY/NhhgnAgvdgyBycr856NezIRR4pg3A==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=AhF3dkU1GzZmoD3Ar2lzOdgmlcYiFTO2IkUDaL8M/T4=;
+	b=fmjRQXe2s+yfvgM80pQh2LtbKvJVIDLnHCXdll4nLGqm07w7TQIJ25x62cW6YeMssRSi
+	 AN8Fx/44MZbvH16Uwwwfe1fj4zsQ2QUctno3LyTpp4r2cLIA8mcYyBdQy3FNlX8Mmy1M2
+	 Jipk1CO2PZZ+o5ZzAEWljrkQ6Bq2bRU6wcrBZVO2unRBiSmL0vXK7ek4Un8oAYgbZHGN3
+	 r9J8PkLej2HgXSApJ1HMGHyxYteroFuu56JQD9WCacNmhdy4CS0daB1G/PMDrRNYhEfsU
+	 zVFuQ6Fom4QWQ2wJLHz5H9tNfrymjy9ilWwQ1AuGJusSQLPiLy5ueAZvIQm7IH8qSYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mXxMXhwp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ryhi1EvR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FFAC6073B55;
-	Mon, 21 Dec 2026 17:44:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D0D96073B52;
+	Mon, 21 Dec 2026 17:44:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mXxMXhwp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B92121F000D9;
-	Mon, 21 Dec 2026 17:44:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ryhi1EvR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 972D81F00AEC;
+	Mon, 21 Dec 2026 17:44:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875060;
-	bh=Fbunt3akyoduqX9nNWYLCKsFTWwYMtHhKdnVVPjFOQI=;
+	s=k20260515; t=1797875061;
+	bh=AhF3dkU1GzZmoD3Ar2lzOdgmlcYiFTO2IkUDaL8M/T4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mXxMXhwpV68ScP3HC6zkHoWRFo5FeApnsJroVn/5p7QV+iVVtaUiMSkoQmLP7WeCj
-	 7Jz3j+GApJ8mOwzF9GGvFWiLwq1ZP3qrQeBi98dqexajArotxq4VPN8DVQ1hqbnE2/
-	 O/t4X5fgcvNr6JszmJnMgIz1NNYXs6xAEG0WO3sNMWil9IjRBA1pZHRU6usmiDP9DK
-	 GhUgexLVUcK6nE0/vhQJfmv8XJsyrVDKSxGDQ0oeWlf+2Z33yijckcWQgDmqOjJ69Y
-	 OEp8He2d6iPqNfzS84/Px2XVHx8Ejo1ch/fd4BHzTpxeEwyfchfux4Y5TiObhvI8+t
-	 nT28UwahkBRKQ==
+	b=Ryhi1EvRN7LoCF2Nyn9XOxQbWWtcsivr1j+IdkkgEfzrkuC/1q/mvgfSIKUyeyjyo
+	 efG2zkOF3rj4CigO+/pFreAUvYVtAcN7ZASt6ZwD66TIGM+l7J2EPlBpGDHoNRiUKW
+	 4BGKnxvCKh8xAh2HBzjrK+Q5y02ENopsYwRZf51NMvHlZGcZSFsbmpxxoUo9bH/rw+
+	 eAMpA47QNW4QwYx5F9L69dU43sz4OadNF8Syq9pAblQSTgaEtx0W7EV3q/UF+1TdPj
+	 s3NdUYUCAmnB6Jalvbz91O23vdHFt1pWQ5ZxsHNR1EtH+w+Ldjk+4lM9wOnTQfSlbF
+	 aVs8Noyl9YszQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Junjie Cao <junjie.cao@intel.com>,
-	Li Ming <ming.li@zohomail.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+Cc: Hans Verkuil <hverkuil+cisco@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	alison.schofield@intel.com,
-	vishal.l.verma@intel.com,
-	ira.weiny@intel.com,
-	bwidawsk@kernel.org,
-	dan.j.williams@intel.com,
-	linux-cxl@vger.kernel.org,
+	hverkuil@xs4all.nl,
+	mchehab@kernel.org,
+	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] cxl/regs: Reject register blocks in an unassigned BAR
-Date: Mon, 21 Dec 2026 12:05:33 -0500
-Message-ID: <20261221171316.1184659-1018-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] media: vivid: drop unused 'j' variable
+Date: Mon, 21 Dec 2026 12:05:34 -0500
+Message-ID: <20261221171316.1184659-1019-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,367 +64,331 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Junjie Cao <junjie.cao@intel.com>
+From: Hans Verkuil <hverkuil+cisco@kernel.org>
 
-[ Upstream commit dc96f35358a14c75f1e931b1c2cb743187735f8b ]
+[ Upstream commit 2dcdfb625c3b8fe87454e19dfbc54b3e3f0ad70e ]
 
-cxl_decode_regblock() only checks that the Register Locator offset fits
-pci_resource_len().  A BAR the PCI core could not place is reset to zero
-start, end and flags while config space keeps the firmware value, so a
-zero offset passes and the block is mapped at physical address 0.  On
-x86 ioremap() of the reserved low megabyte succeeds, the component
-register header does not match, and a switch port fails with "HDM
-decoder capability not found", pointing at the HDM decoders rather than
-at the BAR.
+In two places the 'j' index variable was set but never used.
+Drop it.
 
-Reject a BAR with no length or still unassigned, next to the existing size
-check.  Skip empty Register Locator entries first: they decode as BAR0
-offset 0 and would trip the check, and nothing looks them up.
+This fixes two compiler warnings:
 
-Seen with edk2-stable202602 (f6489621b8ae, reverted in stable202605),
-which places 64-bit non-prefetchable BARs behind a bridge in the
-prefetchable window.  Linux refuses to claim them and the switch
-upstream and downstream port BAR0s find no room in the 32-bit window.
-QEMU q35 with a CXL switch, Fedora 43 edk2-ovmf-20260213, before:
+drivers/media/test-drivers/vivid/vivid-cec.c: In function ‘find_dest_adap’:
+drivers/media/test-drivers/vivid/vivid-cec.c:26:25: warning: variable ‘j’ set but not used [-Wunused-but-set-variable=]
+   26 |         unsigned int i, j;
+      |                         ^
+drivers/media/test-drivers/vivid/vivid-cec.c: In function ‘vivid_cec_bus_thread’:
+drivers/media/test-drivers/vivid/vivid-cec.c:116:25: warning: variable ‘j’ set but not used [-Wunused-but-set-variable=]
+  116 |         unsigned int i, j;
+      |                         ^
 
-pci 0000:0d:00.0: BAR 0 [mem size 0x00010000 64bit]: can't assign; no space
-cxl_port port2: HDM decoder capability not found
-
-after:
-
-pcieport 0000:0d:00.0: BAR0: not assigned (type: 1)
-cxl_port port2: No component registers mapped
-cxl_port port2: Failed to map HDM decoder capability
-
-Link: https://github.com/tianocore/edk2/issues/13104
-Signed-off-by: Junjie Cao <junjie.cao@intel.com>
-Reviewed-by: Li Ming <ming.li@zohomail.com>
-Reviewed-by: Dave Jiang <dave.jiang@intel.com>
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260910093858.535969-1-junjie.cao@intel.com
-Signed-off-by: Dave Jiang <dave.jiang@intel.com>
+Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `dc96f35358a1` to the checked-out **Linux v7.3.6** tree. A
-failed PCI BAR assignment can make this tree probe 64 KiB at physical
-address zero as CXL component registers. The patch prevents that access
-and identifies the unassigned BAR. The switch still needs a valid BAR to
-operate. The patch applies cleanly, the patched file compiles, and all
-six local decoder checks passed.
+Backport `2dcdfb625c3b` to the checked-out **Linux v7.3.6** tree. With
+vivid CEC enabled, GCC 16.2 compiled the original object at the default
+warning level, but `W=1` with `CONFIG_WERROR=y` stopped the build at
+both lines named in the commit. Applying only this patch made the entire
+vivid driver directory compile under the same strict settings. The
+default-build `.text` was byte-for-byte identical before and after.
 
 ### Phase 1 — Commit message
 
-| Step | Record: finding |
-|---|---|
-| 1.1 | **`cxl/regs` · Reject.** Reject Register Locator entries that
-refer to an unassigned PCI BAR. |
-| 1.2 | **Signed-off-by** Junjie Cao `<junjie.cao@intel.com>` and Dave
-Jiang `<dave.jiang@intel.com>`. **Reviewed-by** Li Ming
-`<ming.li@zohomail.com>`, Dave Jiang `<dave.jiang@intel.com>`, and
-Jonathan Cameron `<jonathan.cameron@oss.qualcomm.com>`. Both **Link**
-trailers are present. There are no `Fixes`, `Reported-by`, `Tested-by`,
-`Acked-by`, or stable `Cc` trailers. [Firmware
-report](https://github.com/tianocore/edk2/issues/13104) · [Patch submiss
-ion](https://patch.msgid.link/20260910093858.535969-1-
-junjie.cao@intel.com) |
-| 1.3 | The author reports that Fedora 43’s February 2026 OVMF placed
-non-prefetchable BARs in a prefetchable bridge window. Linux could not
-reassign the switch BARs. On QEMU q35, the CXL driver then reported a
-missing HDM decoder. After the patch, the first CXL-related diagnostic
-identifies BAR0 as unassigned. The linked report identifies the test
-kernel as `v7.2-rc3` and records successful enumeration with the May
-firmware revert. [Firmware results and kernel
-logs](https://github.com/tianocore/edk2/issues/13104) |
-| 1.4 | This is an explicit resource-validation fix. Its material effect
-is that the driver stops before probing an address PCI did not assign to
-the device. |
+- **1.1 Record:** Subsystem `media: vivid`, action `drop`. The patch
+  removes two unused local counters from vivid’s HDMI CEC emulation.
+- **1.2 Record:** The sole trailer is `Signed-off-by: Hans Verkuil
+  <hverkuil+cisco@kernel.org>`. The commit has no reporter, tester,
+  reviewer, acknowledgment, `Fixes`, `Link`, or stable trailer.
+- **1.3 Record:** The author reports `-Wunused-but-set-variable` in
+  `find_dest_adap()` at line 26 and `vivid_cec_bus_thread()` at line
+  116. Both variables are initialized and incremented without their
+  values being consumed. The message gives compiler diagnostics and
+  identifies no affected release or runtime symptom.
+- **1.4 Record:** The build issue is explicit. The additional
+  consequence verified locally is that the warnings become fatal under
+  strict Kbuild settings.
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-| Step | Record: finding |
-|---|---|
-| 2.1 | One file, `drivers/cxl/core/regs.c`, one hunk, **14 insertions
-and zero deletions**. Only `cxl_decode_regblock()` changes. |
-| 2.2 | Previously, the decoder rejected `offset > pci_resource_len()`.
-Zero offset therefore passed for a zero-length BAR. The new hunk first
-skips an empty locator silently, then warns and rejects a nonempty
-locator if the BAR has zero length or carries `IORESOURCE_UNSET`. An
-assigned BAR continues through the existing offset check and address
-calculation. |
-| 2.3 | **PCI resource-validation error.** The local PCI core clears the
-start, end, and flags of a failed ordinary BAR. `pci_resource_len()`
-returns zero when the end is zero. Checking length catches this cleared
-state. Checking `IORESOURCE_UNSET` also catches an unassigned resource
-that retains a size. [PCI resource reset](/home/sasha/linux-
-cve/drivers/pci/setup-bus.c:394) · [PCI length
-definition](/home/sasha/linux-cve/include/linux/pci.h:2337) |
-| 2.4 | The decoder already returns a Boolean, and its caller already
-skips rejected entries. The fix uses that existing path before
-publishing an address. The regression risk is low. One deliberate
-behavior change is that an inaccessible component block can no longer be
-mistaken for a readable block lacking HDM capability, a distinction that
-matters to the single-downstream-port fallback. [Locator
-loop](/home/sasha/linux-cve/drivers/cxl/core/regs.c:331) · [HDM
-fallback](/home/sasha/linux-cve/drivers/cxl/core/hdm.c:1266) |
+- **2.1 Record:** One file, `drivers/media/test-drivers/vivid/vivid-
+  cec.c`, changes by **+4/−6** across two functions. This is a single-
+  driver fix.
+- **2.2 Record:** The first supplied hunk removes the declaration,
+  initialization, and increment of `j` from destination lookup. The
+  second removes the bus thread’s declaration of `j`. The third removes
+  its initialization and increment from the successful-transmission
+  delivery loop. Both loops still advance `i` and use the existing
+  connection mapping to select adapters.
+- **2.3 Record:** This is a compiler-diagnostic fix. Neither counter
+  supplies an array index, branch condition, function argument, or
+  return value. The adapter index comes from
+  `output_to_iface_index[output]`. [Destination
+  lookup](/home/sasha/linux-cve/drivers/media/test-drivers/vivid/vivid-
+  cec.c:36) · [Message delivery](/home/sasha/linux-
+  cve/drivers/media/test-drivers/vivid/vivid-cec.c:213)
+- **2.4 Record:** Regression risk is very low. The diff removes only
+  operations on local unsigned counters. As a cross-check, both default-
+  build objects contained the same 3,525 bytes of `.text`.
 
 ### Phase 3 — Git history
 
-| Step | Record: finding |
-|---|---|
-| 3.1 | Blame identifies `6c7f4f1e51c2` as introducing the current
-comparison and address calculation in `cxl_decode_regblock()`, first
-released in v6.2. The underlying assumption is older. `303ebc1b1741`
-introduced a helper that added the locator offset to the BAR start, and
-`2703c16c75ae` used it for switch-port enumeration in v5.18. Ancestry
-checks confirm the switch path and current comparison are in this
-checkout. |
-| 3.2 | No `Fixes` trailer to follow. The attribution above comes from
-blame, the introducing diffs, and release-tag ancestry. |
-| 3.3 | File history shows related changes to the warning’s register
-type (`5c88a9ccd4c4`), instance counting (`448a60e85ae2`), DVSEC
-definitions (`6612bd9ff0b1`), and Type 2 mapping (`2c599da8231f`). The
-candidate is a standalone patch. |
-| 3.4 | The path-limited author search found this candidate as Junjie
-Cao’s only commit under `drivers/cxl/` through the inspected
-`origin/master`. Local `MAINTAINERS` lists Jiang and Cameron as CXL
-maintainers and Li Ming as a designated reviewer. [CXL
-maintainers](/home/sasha/linux-cve/MAINTAINERS:6563) |
-| 3.5 | All prerequisites exist locally, including
-`CXL_REGLOC_RBI_EMPTY`, `pci_resource_len()`, `pci_resource_flags()`,
-and `IORESOURCE_UNSET`. The local file is byte-identical to the upstream
-preimage. No prerequisite cherry-pick or adjustment is needed. |
+- **3.1 Record:** Blame and the introducing diff identify
+  `4c4dacb052d4`, “media: vivid: loopback based on 'Connected To'
+  controls.” It introduced both counters already unused. Ancestry checks
+  place it after v6.10, in v6.11-rc1, and in the checked-out HEAD. Its
+  first mainline release was v6.11.
+- **3.2 Record:** There is no `Fixes` trailer to follow. Inspecting
+  `4c4dacb052d4` directly confirmed that it added both HDMI loops and
+  their `j++` statements.
+- **3.3 Record:** Two subsequent commits touched this file on the path
+  to HEAD. `812765cd6954` added vendor-command support and
+  `4bd8a6147645` corrected its handling. Both changed
+  `vivid_received()`. Neither changed the two counters.
+- **3.4 Record:** `MAINTAINERS` lists Hans Verkuil as the vivid
+  maintainer. His path-limited author history includes the vendor-
+  command correction and other vivid fixes. [Vivid maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:29136)
+- **3.5 Record:** The candidate references no prerequisite and
+  introduces no symbol. A path-limited history search for the affected
+  function names found no additional dependency. The candidate’s parent
+  and local HEAD have identical blobs for this file.
 
-### Phase 4 — Mailing list and external report
+### Phase 4 — Mailing list
 
-| Step | Record: finding |
-|---|---|
-| 4.1 | `b4 dig` matched the exact patch ID. Its revision search found
-one standalone v1. The six-message thread contains three human reviews
-and no human objection or stable nomination. An automated reviewer
-raised separate, pre-existing concerns about BAR type/index and
-capability bounds. The thread did not establish a crash or corruption
-from this reported incident. [Original
-discussion](https://lore.kernel.org/linux-
-cxl/20260910093858.535969-1-junjie.cao@intel.com/) |
-| 4.2 | `b4 dig -w` confirmed that the CXL maintainers and reviewers,
-`linux-cxl`, and `linux-kernel` were included. The saved replies confirm
-the three `Reviewed-by` trailers. |
-| 4.3 | The firmware reporter held QEMU and the guest kernel constant
-and varied OVMF. The affected firmware left BAR0 unassigned on the
-upstream port and four downstream ports, and no endpoint appeared below
-the switch. The reporter rated the firmware issue low urgency. This
-verifies one CXL report. The separate vGPU report cited there concerns
-firmware allocation and does not establish a second CXL incident.
-[Firmware comparison](https://github.com/tianocore/edk2/issues/13104) |
-| 4.4 | The revision and author/subject searches found the same single-
-patch thread. No companion patch was identified. |
-| 4.5 | No stable-specific nomination or objection was verified. Direct
-stable-archive queries returned HTTP 403, and targeted `b4` stable
-queries returned 404. A stable-list control query succeeded. The verdict
-does not depend on an inference from those search results. |
+- **4.1 Record:** `b4 dig` found Hans Verkuil’s September 23, 2026
+  submission by author and subject. `-a` found one revision, v1. The
+  retrieved thread contains one message, with no review objection,
+  change request, or stable nomination. Applying the archived patch
+  produced the exact committed file. [Original
+  submission](https://lore.kernel.org/linux-
+  media/41320fe2-0b49-49b9-bbe0-d7107f6f73cd@kernel.org/)
+- **4.2 Record:** `b4 dig -w` identified Hans Verkuil and `linux-
+  media@vger.kernel.org`. The archived headers confirm that the vivid
+  maintainer sent the patch to the media list. No independent reviewer
+  appears in the thread.
+- **4.3 Record:** There is no linked or attributed external bug report.
+  The submission supplies the two compiler diagnostics. The number of
+  affected builders is unknown.
+- **4.4 Record:** The submission is a single `[PATCH]`. The archive
+  search found no later revision or companion patch.
+- **4.5 Record:** Searches of the stable archive for the subject and for
+  `vivid-cec.c` together with `unused-but-set-variable` both returned
+  “No results found.” No stable-specific rationale surfaced in those
+  searches.
 
 ### Phase 5 — Code semantics
 
-| Step | Record: finding |
-|---|---|
-| 5.1 | The only modified function is `cxl_decode_regblock()`. |
-| 5.2 | Its sole direct caller is `__cxl_find_regblock_instance()`, used
-by first-match lookup, indexed lookup, and instance counting. Consumers
-include port component-register discovery, PCI device-register setup,
-and PMU enumeration. The SFC Type 2 driver also uses the PCI component-
-register setup helper. [Locator lookup](/home/sasha/linux-
-cve/drivers/cxl/core/regs.c:302) · [SFC caller](/home/sasha/linux-
-cve/drivers/net/ethernet/sfc/efx_cxl.c:49) |
-| 5.3 | The decoder extracts the locator fields, consults PCI resource
-metadata, and fills `reg_type`, `resource`, and `max_size`. Mapping
-happens later. When no matching entry survives, lookup sets `resource`
-to `CXL_RESOURCE_NONE`, which is distinct from physical zero. [Lookup
-result](/home/sasha/linux-cve/drivers/cxl/core/regs.c:341) · [Sentinel
-definition](/home/sasha/linux-cve/drivers/cxl/cxl.h:250) |
-| 5.4 | `cxl_mem_probe()` starts port enumeration.
-`find_component_registers()` carries the decoded **address alone** into
-switch-port creation. When the first downstream port is added,
-`cxl_setup_comp_regs()` supplies a fresh **64 KiB** size and calls
-register setup, which invokes `ioremap()`. This explains how the driver
-can read a component header even though the original BAR length was
-zero. With the fix, the missing-resource sentinel causes setup to skip
-that mapping. This is a device-enumeration path. No direct unprivileged
-trigger was established. [Address handoff](/home/sasha/linux-
-cve/drivers/cxl/core/port.c:1600) · [Fixed-size
-setup](/home/sasha/linux-cve/drivers/cxl/core/port.c:765) · [First
-downstream port](/home/sasha/linux-cve/drivers/cxl/port.c:242) ·
-[Mapping](/home/sasha/linux-cve/drivers/cxl/core/regs.c:421) |
-| 5.5 | Generic PCI mapping code likewise checks resource validity
-before mapping. `__pci_ioremap_resource()` rejects `IORESOURCE_UNSET`,
-and `pci_iomap_range()` rejects a range whose length does not extend
-past the offset. No inspected CXL lookup requests the empty locator
-type. [PCI BAR mapping](/home/sasha/linux-cve/drivers/pci/pci.c:217) ·
-[PCI range mapping](/home/sasha/linux-cve/drivers/pci/iomap.c:29) |
+- **5.1 Record:** The affected functions are `find_dest_adap()` and
+  `vivid_cec_bus_thread()`.
+- **5.2 Record:** The bus thread is the only caller of
+  `find_dest_adap()`, which it calls for non-broadcast destinations.
+  `vivid_create_instance()` starts the thread with `kthread_run()` when
+  a CEC receive adapter or HDMI outputs are present. [Lookup
+  call](/home/sasha/linux-cve/drivers/media/test-drivers/vivid/vivid-
+  cec.c:170) · [Thread creation](/home/sasha/linux-
+  cve/drivers/media/test-drivers/vivid/vivid-core.c:2017)
+- **5.3 Record:** Lookup uses `cec_has_log_addr()`. The bus thread
+  checks queued transfers with `xfer_ready()`, adjusts timing with
+  `adjust_sfts()`, reports completion through
+  `cec_transmit_attempt_done()`, and delivers messages through
+  `cec_received_msg()`. None consumes `j`.
+- **5.4 Record:** A permitted `CEC_TRANSMIT` ioctl can queue a message
+  through `cec_transmit_msg_fh()`. The CEC core thread invokes vivid’s
+  transmit callback, which wakes the vivid bus thread. This establishes
+  runtime reachability. The build failure itself occurs before any ioctl
+  or device operation. [Ioctl dispatch](/home/sasha/linux-
+  cve/drivers/media/cec/core/cec-api.c:532) · [Core
+  callback](/home/sasha/linux-cve/drivers/media/cec/core/cec-adap.c:598)
+  · [Vivid wakeup](/home/sasha/linux-cve/drivers/media/test-
+  drivers/vivid/vivid-cec.c:309)
+- **5.5 Record:** Nearby HDMI loops have legitimate uses for `j`.
+  `vivid_update_power_present()` uses it as a bit position, and
+  `vivid_update_connected_outputs()` passes it to
+  `v4l2_phys_addr_for_input()`. The patch correctly leaves those
+  counters in place. [Power-present mask](/home/sasha/linux-
+  cve/drivers/media/test-drivers/vivid/vivid-ctrls.c:484) · [Physical-
+  address calculation](/home/sasha/linux-cve/drivers/media/test-
+  drivers/vivid/vivid-vid-cap.c:1598)
 
 ### Phase 6 — Local applicability
 
-| Step | Record: finding |
-|---|---|
-| 6.1 | `git describe HEAD` returned **`v7.3.6`**. `make -s
-kernelversion` returned **`7.3.6`**. HEAD is `1a0388846138`. The
-vulnerable comparison and address calculation are present. [Checked-out
-decoder](/home/sasha/linux-cve/drivers/cxl/core/regs.c:272) |
-| 6.2 | **Clean apply.** `git apply --check --verbose` succeeded on the
-upstream diff. Both HEAD’s file and the upstream preimage resolve to
-blob `20c2d9fbcfe7d`. The patched translation unit compiled with the
-checkout’s x86-64 kernel headers. |
-| 6.3 | The local file history and source show no equivalent validation.
-The candidate is not an ancestor of HEAD. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138`. Both declarations and both increments are present. The
+  local file matches the candidate preimage `2d15fdd5d999e` byte for
+  byte.
+- **6.2 Record:** `git apply --check` succeeded. Applying the diff in a
+  temporary build tree produced the expected postimage `8d301578e2eb9`.
+  No adjustment is needed.
+- **6.3 Record:** The path-limited history search found no equivalent
+  warning fix. Compiling the local preimage reproduced both diagnostics.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: finding |
-|---|---|
-| 7.1 | **IMPORTANT, hardware-specific.** This is register discovery
-shared by CXL drivers. The demonstrated impact is on a PCI-attached CXL
-switch and the endpoints below it. [CXL
-configuration](/home/sasha/linux-cve/drivers/cxl/Kconfig:2) |
-| 7.2 | The last 20 local `drivers/cxl/` commits show active
-maintenance, including port lifetime, decoder setup, PMU initialization,
-and error-path fixes. The faulty address calculation itself is long-
-standing. |
+- **7.1 Record:** **PERIPHERAL.** Vivid is a virtual media test driver.
+  Its Makefile includes `vivid-cec.o` when `CONFIG_VIDEO_VIVID_CEC=y`,
+  which depends on `CONFIG_VIDEO_VIVID`. [Kconfig](/home/sasha/linux-
+  cve/drivers/media/test-drivers/vivid/Kconfig:25) ·
+  [Makefile](/home/sasha/linux-cve/drivers/media/test-
+  drivers/vivid/Makefile:9)
+- **7.2 Record:** The driver is actively maintained. The latest 20 path-
+  limited commits include release cleanup, format handling, and
+  streaming fixes. The narrower CEC-file history shows that the two
+  counters persisted since their introduction.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: finding |
-|---|---|
-| 8.1 | Affected users are those enumerating PCI CXL register blocks
-backed by an unassigned BAR. The documented configuration is a QEMU CXL
-switch using Fedora’s February 2026 OVMF. |
-| 8.2 | The demonstrated trigger is a nonempty locator at offset zero
-after PCI fails to place the BAR. It occurred during enumeration with
-the reported firmware and topology. It requires no timing race.
-Population frequency and an unprivileged trigger are unverified. |
-| 8.3 | **MEDIUM for the demonstrated kernel failure.** The driver
-probes the wrong physical range and reports a missing decoder. The
-switch remains unusable while its BAR is unassigned. The evidence
-establishes neither a kernel crash nor data corruption. |
-| 8.4 | **Meaningful benefit, low regression risk.** Stable users avoid
-an actual wrong-address probe and get a diagnostic naming the failed
-BAR. The validation is confined to discovery, skips empty entries
-quietly, and preserves the tested assigned-BAR cases. |
+- **8.1 Record:** The affected population is builders who enable vivid
+  CEC and this warning. The test used an isolated x86-64 configuration
+  with `CONFIG_VIDEO_VIVID=y`, `CONFIG_VIDEO_VIVID_CEC=y`, and
+  `CONFIG_WERROR=y`.
+- **8.2 Record:** At the default warning level, Kbuild explicitly
+  suppresses `-Wunused-but-set-variable`. `W=1` removes that
+  suppression. With GCC 16.2 and warnings treated as errors, compiling
+  `vivid-cec.o` then failed at lines 26 and 116. The trigger is a build
+  configuration and requires no runtime user action. [Warning
+  selection](/home/sasha/linux-cve/scripts/Makefile.warn:111) ·
+  [Warnings-as-errors handling](/home/sasha/linux-
+  cve/scripts/Makefile.warn:201)
+- **8.3 Record:** **MEDIUM for affected builders.** The strict build
+  stops. The default-warning build succeeds, and neither counter affects
+  CEC behavior.
+- **8.4 Record:** The benefit is concrete and limited to affected
+  builds. The risk is very low given the exact preimage match, the
+  successful strict rebuild, and the identical default-build machine
+  code.
 
 ### Phase 9 — Synthesis
 
-**9.1 Record:** The case for backporting rests on the observed failure,
-the verified 64 KiB mapping path in this checkout, the exact preimage
-match, and the narrow fix. The limits are that firmware or PCI
-allocation must still supply a usable BAR, only one CXL incident was
-verified, and I did not independently boot the QEMU configuration. The
-local tests exercised decoder decisions and did not perform MMIO.
-
-**9.2 Record:** The six requested criteria, evaluated against the [local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8), are:
+- **9.1 Record:** **For backporting:** a reproduced build failure, clean
+  application, successful strict rebuild of the whole driver directory,
+  and identical default-build `.text`. **Against:** the driver is
+  optional and the default warning level suppresses the diagnostic.
+  **Unverified:** prevalence among downstream builders and behavior on
+  untested toolchains. Neither is needed to establish the observed
+  failure.
+- **9.2 Record:** The local stable rules explicitly recognize build
+  errors. [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | **PASS** | Author’s before/after QEMU
-logs, three reviews, local compile, six decoder checks. |
-| Fixes a real user-visible bug | **PASS** | Failed assignment leads to
-a wrong-address probe and a misleading HDM failure. |
-| Important issue | **PASS** | Probing physical memory outside an
-assigned device resource is a concrete driver correctness issue. The
-observed severity is medium. |
-| Small and contained | **PASS** | 14 added lines, one hunk, one
-function. |
-| No new feature or API | **PASS** | The change uses the existing
-rejection and lookup paths. |
-| Applies to this tree | **PASS** | Identical preimage, successful dry
-run, and successful object compilation. |
+| Obviously correct and tested | PASS | Both counters are unused. The
+patched strict build passed. |
+| Fixes a real bug affecting users | PASS | The original CEC object
+failed to compile in the tested configuration. |
+| Important issue | PASS | A reproducible build stop qualifies under the
+build-error rule. |
+| Small and contained | PASS | One file, two functions, +4/−6. |
+| No new features or APIs | PASS | Only local counter operations are
+removed. |
+| Applies to this tree | PASS | Exact preimage, clean apply, expected
+postimage. |
 
-**9.3 Record:** No exception is needed. This is a resource-validation
-bug fix.
-
-**9.4 Record:** The technical evidence supports backporting the upstream
-patch unchanged to `v7.3.6`.
+- **9.3 Record:** The **build-fix exception** applies.
+- **9.4 Record:** The verified build benefit and very low regression
+  risk justify backporting this commit to v7.3.6.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Identified the worktree and HEAD. The matching project directory
-had no memory index. Path-limited subject searches located the upstream
-commit on `origin/master`. `git show` verified its author, body, and
-trailers. |
-| 2 | Inspected the commit diff, blob diff, and `--numstat`. Read the
-local PCI reset, assignment, length, and flag definitions. Confirmed one
-hunk and both rejected resource states. |
-| 3 | Ran line-scoped blame, inspected the introducing and predecessor
-diffs, and checked ancestry against release tags and HEAD. Reviewed the
-last 20 file commits, path-limited author and function-history searches,
-and `MAINTAINERS`. |
-| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`, then read all six
-saved messages. Read the linked firmware report. Direct lore web access
-failed, including the stable-query retry. After initializing the `b4`
-library, the targeted CXL search recovered the thread. A broader search
-returned 503. Separate stable discussion remains unverified. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
-to trace lookup, port creation, first-downstream-port setup, mapping,
-header reads, and HDM error handling. Verified the x86 zero-size check
-and the switch path’s separate 64 KiB size. Located the generic PCI
-comparison in `drivers/pci/iomap.c` after an initial obsolete-path
-lookup. |
-| 6 | Checked the version with two commands, compared blob IDs, tested
-candidate ancestry, inspected recent local file history, and dry-ran the
-exact diff. Built the patched `regs.o` in a temporary directory and
-verified the x86-64 object and CXL symbols. |
-| 7 | Read CXL Kconfig and maintainership entries and inspected the last
-20 subsystem commits. |
-| 8 | Compared the reported topology and firmware results with the local
-control flow. Ran the patched decoder with local kernel headers,
-synthetic PCI resources, and a counted warning stub. All six cases
-passed: empty entry, cleared BAR, sized-but-unset BAR, assigned BAR at
-offset zero, valid nonzero offset, and excessive offset. |
-| 9 | Checked the six criteria against the local stable rules. The
-verdict uses the verified wrong-address probe, clean applicability, and
-test evidence. Broader deployment frequency, independent local hardware
-reproduction, and security consequences remain unverified. |
+| 1 | Located the candidate by a path-limited subject search. `git show`
+confirmed its author, subject, diagnostics, and sole trailer. |
+| 2 | Inspected the full diff, `--numstat`, both function bodies, and
+every occurrence of `j` in the file. Compared the default-build `.text`
+sections with `objcopy`. |
+| 3 | Ran line-limited blame, inspected the introducing and intervening
+diffs, checked ancestry against release tags and HEAD, and searched file
+and author history. Checked the author against `MAINTAINERS`. |
+| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. The exact patch-ID
+lookup failed, and direct HTML access was unavailable. The
+author/subject lookup and compressed lore thread succeeded. Restoring
+stripped blank context markers reproduced the Git patch ID, and applying
+the archived mail reproduced the committed blob. Both stable-inbox
+queries returned zero matches. |
+| 5 | Used `git grep` and source inspection to trace callers, adapter
+operations, queueing, wakeup, and sibling loops. Semcode was
+unavailable. |
+| 6 | Checked `git describe`, the Makefile version, blob IDs, file
+history, and `git apply --check`. Verified the postimage in a temporary
+tree and confirmed the checkout’s driver file was untouched. |
+| 7 | Read vivid Kconfig, Kbuild, and `MAINTAINERS`, and inspected the
+latest 20 vivid history entries. |
+| 8 | Verified GCC 16.2 and the generated configuration. The original
+default-warning object passed. The original `W=1` build exited 2 with
+both reported errors. The patched `W=1` object and driver directory
+passed. The driver archive contained `vivid-cec.o`. [Prepatch compiler
+output](/tmp/vivid-cec-review.AoxABvSz/before-strict.log) |
+| 9 | Checked the findings against the checkout’s stable rules. Testing
+covered the affected object and driver directory. A full kernel link,
+boot, and CEC runtime test were outside the verification performed. |
 
 **YES**
 
- drivers/cxl/core/regs.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ drivers/media/test-drivers/vivid/vivid-cec.c | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/cxl/core/regs.c b/drivers/cxl/core/regs.c
-index 20c2d9fbcfe7d..41416fa2ce4a4 100644
---- a/drivers/cxl/core/regs.c
-+++ b/drivers/cxl/core/regs.c
-@@ -277,6 +277,20 @@ static bool cxl_decode_regblock(struct pci_dev *pdev, u32 reg_lo, u32 reg_hi,
- 	u64 offset = ((u64)reg_hi << 32) |
- 		     (reg_lo & PCI_DVSEC_CXL_REG_LOCATOR_BLOCK_OFF_LOW);
+diff --git a/drivers/media/test-drivers/vivid/vivid-cec.c b/drivers/media/test-drivers/vivid/vivid-cec.c
+index 2d15fdd5d999e..8d301578e2eb9 100644
+--- a/drivers/media/test-drivers/vivid/vivid-cec.c
++++ b/drivers/media/test-drivers/vivid/vivid-cec.c
+@@ -23,7 +23,7 @@ struct xfer_on_bus {
+ static bool find_dest_adap(struct vivid_dev *dev,
+ 			   struct cec_adapter *adap, u8 dest)
+ {
+-	unsigned int i, j;
++	unsigned int i;
  
-+	if (reg_type == CXL_REGLOC_RBI_EMPTY)
-+		return false;
-+
-+	/*
-+	 * A BAR the PCI core could not place is reset to zero; decoding it
-+	 * would map the block at physical address 0.
-+	 */
-+	if (!pci_resource_len(pdev, bar) ||
-+	    (pci_resource_flags(pdev, bar) & IORESOURCE_UNSET)) {
-+		dev_warn(&pdev->dev, "BAR%d: not assigned (type: %d)\n", bar,
-+			 reg_type);
-+		return false;
-+	}
-+
- 	if (offset > pci_resource_len(pdev, bar)) {
- 		dev_warn(&pdev->dev,
- 			 "BAR%d: %pr: too small (offset: %pa, type: %d)\n", bar,
+ 	if (dest >= 0xf)
+ 		return false;
+@@ -33,13 +33,12 @@ static bool find_dest_adap(struct vivid_dev *dev,
+ 	    cec_has_log_addr(dev->cec_rx_adap, dest))
+ 		return true;
+ 
+-	for (i = 0, j = 0; i < dev->num_inputs; i++) {
++	for (i = 0; i < dev->num_inputs; i++) {
+ 		unsigned int menu_idx =
+ 			dev->input_is_connected_to_output[i];
+ 
+ 		if (dev->input_type[i] != HDMI)
+ 			continue;
+-		j++;
+ 		if (menu_idx < FIXED_MENU_ITEMS)
+ 			continue;
+ 
+@@ -113,7 +112,7 @@ static void adjust_sfts(struct vivid_dev *dev)
+ int vivid_cec_bus_thread(void *_dev)
+ {
+ 	u32 last_sft;
+-	unsigned int i, j;
++	unsigned int i;
+ 	unsigned int dest;
+ 	ktime_t start, end;
+ 	s64 delta_us, retry_us;
+@@ -210,13 +209,12 @@ int vivid_cec_bus_thread(void *_dev)
+ 		if (first_status == CEC_TX_STATUS_OK) {
+ 			if (xfers_on_bus[first_idx].adap != dev->cec_rx_adap)
+ 				cec_received_msg(dev->cec_rx_adap, &first_msg);
+-			for (i = 0, j = 0; i < dev->num_inputs; i++) {
++			for (i = 0; i < dev->num_inputs; i++) {
+ 				unsigned int menu_idx =
+ 					dev->input_is_connected_to_output[i];
+ 
+ 				if (dev->input_type[i] != HDMI)
+ 					continue;
+-				j++;
+ 				if (menu_idx < FIXED_MENU_ITEMS)
+ 					continue;
+ 
 -- 
 2.53.0
 
