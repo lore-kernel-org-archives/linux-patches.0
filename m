@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873371;
-	b=kbDUDy20k7EK3jGt1yZTdMGVDJ2ZTm8z15cITV6WUEdMJfvXmaiNWl4zNVj8MSHLN6kk
-	 pPSiIWfcpvqMJAYIeh3gTP6aHSz04cpf1QDu0qf0+lc+oqEu783rsqnzjrfOHCrBTIVkS
-	 S3DMMyH2l1LHo3J2NCvWm8ZEDA14y9X41K7FmpMesCgglEcnMxOpFJWSvZw+w5jDYhmht
-	 vVfYPnKkZXplMgCx+SGq/S1cYSZDyzoLO/ccK1JZACyU56uBrnKrKz79Ytoe8ZM8UwrK1
-	 bYtKzhS73KytXODKB2c3IZqQiE4cLSvgnZeQrW+/sSwN4ofdVMQZZrU2TAtYooc1g2w==
+	t=1797873373;
+	b=sJui7dUJ3XmKKRLUVeUJW3KY6yHFrAiK+YDaXyeHPJL84WbNNaLbTPS+/JTjvzfgN5ix
+	 34yZABKDkc/5Kr1FR9vdWREmIZZ/E0/5fx+5k+SHW8+q8skh6q5h/0xfX5Y+Bqj6u3dLG
+	 ixDnRuheis5cl34IyjQPslIBBYwl2h5GuQCI/OCDnmbVcsKfZ9VA3Jd7WlwH7LlikybVv
+	 3SRZ7Twf3nidvdRc0V6DCjajs3XB9FGDDMyumWe//Orj0qKQqPU3TtFvUauNP2mJLYrD3
+	 yBeaDVomu7YQcvCmuxFQdK9ylxCobQn/+fzk/iFC3CVyILZtt/1JSfSIcgwaZw6jr+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873371;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873373;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=bd32lggLI+U2kdi475r5P/Ewfq9Po71BajfaAIMBpIg=;
-	b=AmSpxPRTESHhdLH9pWcqfvRd+/K5+wlyNHQxkDfRrDZ7m473rleZOwlbP1pmJN1Vl0/j
-	 lEtYFQxatgErOya5htS40rmtnRDTHCs4TxXpPXWup2KaubZhkklXab7SwsCXvQYkoh409
-	 sQibWggCHcsqGjkrdTfQ8v1zaFbXvWCsJSC9kpws5g9ufWZEL+c6BwTmGPh8+KPYeDAsw
-	 jp/ufEOomMoYJORax/g0YVxkFS+wCu9dgHdsCVJTZ2oE2GmfwD1htz88b/+tfAYBLOW58
-	 +t8kKLTpx4lnYOfJdn/j46Q08scQpzwVsRhRy/rIR3qz7LyJg3aE18NqDfW5a21gXcQ==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=VuVtBhdqVt+K5WEXsDL2kyEtfW0Ku4ngaWkU52nBWmU=;
+	b=tGXehRCE0Q7L6W5XksaHqqEcSyELHZx5iMAvGDK6/N7oVupWXNPYlZTRNdMJHdqQRAgI
+	 uSebbGYzN+XkAGLnTlEimUBQSDGqB4GuQfu8owXTWGAg+em3jzJb8MBmG/L122Toj5Dgj
+	 rmvYStaSCmXaeepiETwP/+Fmj0NWsqB2rumISHD1wUWBJBwtEA9HFXj1ZAZsy+/TvHPWy
+	 ODwVAPUgcGwamAwrVNu92z5VakoQ8EffhXDeDf88Lo8BWn6Bg3IqY6YcAUnQBcBvCXv4Q
+	 tAhxjH5mTNkhZjwUv8EdPPh+rJ8tzVlaBSPBur/gDV9fitqmVwoItPQ67XZN2MKvVSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TOfwGsUV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZD1ybroa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F9CD606A6B3;
-	Mon, 21 Dec 2026 17:16:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 297C1606CB91;
+	Mon, 21 Dec 2026 17:16:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TOfwGsUV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F63F1F000DB;
-	Mon, 21 Dec 2026 17:16:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZD1ybroa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F06611F000D9;
+	Mon, 21 Dec 2026 17:16:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873371;
-	bh=bd32lggLI+U2kdi475r5P/Ewfq9Po71BajfaAIMBpIg=;
+	s=k20260515; t=1797873372;
+	bh=VuVtBhdqVt+K5WEXsDL2kyEtfW0Ku4ngaWkU52nBWmU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TOfwGsUVz4o5GKfcUI2ca4k01nDFoLEpNoQ1qCi75JH1gM++GlOKhEdbCXEwG9b4t
-	 YSV5w1S+R6glXiyE30Z7U4Ju8ecvY1owHVrZNbzfaTDd6PiUFtx7qWO3MgwxZwVxx0
-	 0fDFtwP0uw5P+OLGspfXqE55LLurAnVF869SqfBMf98hcXOPHeaYrsIrHJ+tQ/Wppe
-	 CIFfCak6xtPbUhAaezh6iWpTVF6McwMdhHEXpFYZ7IZPcsQiUXmyz4CgaiyG+zkLQJ
-	 ADe/XzLe3nfEP9lPFbeFRMGCE10nMqB5rVF53ZhnEf2+SY8i9+D1SiUtDXTXt/bz2K
-	 zh/n3kfMiPdaQ==
+	b=ZD1ybroaCXIwMhGXjLZr+PI5Q1yuofSTyfTtxo1F6HkGzTKatar0u/h32/VYt3kS6
+	 dnvF7lRZuCmgmSpVwf1jXEBT8KhXvwLXnxaqNnSaMtmUd7ETMOU6+ar0tfM02rlpGE
+	 EisQy76gMkJWIz/Av2dmHeVgnHHZ7WjT3F2z4ffVeg+r/SYsDc+tLFrhpNxzKAcG5f
+	 8U9/JT1MWQq3wvwXCz6S79dwuX0ix3dZpnwMQdMOuVbxPqIJl5dVuqiTMa3hBvyhAm
+	 ZtLpNT1+YyhLooIzzPqi8gzQHMn0Moi6Pu0IYzdqvxZs9alK3GbgJA2v/RDZ3n6gGy
+	 zE4UVDUVDIcsQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: =?UTF-8?q?Iv=C3=A1n=20Ezequiel=20Rodriguez?= <ivanrwcm25@gmail.com>,
-	Jonathan Corbet <corbet@lwn.net>,
+Cc: Logan Gunthorpe <logang@deltatee.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-doc@vger.kernel.org,
+	dmaengine@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] docs: vduse: align documentation with current uapi and driver
-Date: Mon, 21 Dec 2026 11:50:10 -0500
-Message-ID: <20261221171316.1184659-95-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] dmaengine: switchtec-dma: fix use-after-free of swdma_dev in remove()
+Date: Mon, 21 Dec 2026 11:50:11 -0500
+Message-ID: <20261221171316.1184659-96-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -63,358 +65,310 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
+From: Logan Gunthorpe <logang@deltatee.com>
 
-[ Upstream commit 61b8aea52f539ca5e6a9e20c226c5bdfa53df4b1 ]
+[ Upstream commit 9f744689c49defa61238836829202d1473da2ea5 ]
 
-Update supported device IDs (block, net, fs), all six read/write message
-types, the VDUSE_VQ_INJECT_IRQ ioctl name, and VQ_SETUP group vs asid
-usage per include/uapi/linux/vduse.h.
+dma_async_device_unregister() can drop the last reference on dma_dev
+and free swdma_dev synchronously via switchtec_dma_release(), but
+switchtec_dma_remove() then uses swdma_dev->bar for iounmap().
 
-Signed-off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
-Signed-off-by: Jonathan Corbet <corbet@lwn.net>
-Message-ID: <20260831143125.151360-6-ivanrwcm25@gmail.com>
+Cache bar in a local variable before the unregister call.
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://lore.kernel.org/dmaengine/20260717223431.625EE1F000E9@smtp.kernel.org
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: Logan Gunthorpe <logang@deltatee.com>
+Link: https://patch.msgid.link/20260902062153.31048-8-logang@deltatee.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `61b8aea52f53` to the checked-out **Linux v7.3.6** tree. Its
-VDUSE guide names an ioctl and a structure member that both fail to
-compile against this tree’s UAPI. The replacements compile, the driver
-implements all six documented requests, and the patch applies cleanly
-without prerequisites or code changes.
+**Backport `9f744689c49de` to the checked-out Linux v7.3.6 tree.** When
+unregister drops the last DMA-device reference, the release callback
+frees `swdma_dev` before `switchtec_dma_remove()` reads its BAR pointer.
+Saving that pointer while the object is still alive fixes the invalid
+read and preserves the PCI cleanup order. The patch applies cleanly, the
+patched driver object builds, and a focused callback test passed. [Local
+removal path](/home/sasha/linux-cve/drivers/dma/switchtec_dma.c:1368) ·
+[Local release callback](/home/sasha/linux-
+cve/drivers/dma/switchtec_dma.c:1228)
 
-### Phase 1 — Commit message
+### Phase 1 · Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `docs: vduse`. Action verb `align`. The stated intent
-is to bring the userspace guide into agreement with the VDUSE UAPI and
-driver. |
-| 1.2 | The complete trailers are `Signed-off-by: Iván Ezequiel
-Rodriguez <ivanrwcm25@gmail.com>`, `Signed-off-by: Jonathan Corbet
-<corbet@lwn.net>`, and `Message-ID:
-<20260831143125.151360-6-ivanrwcm25@gmail.com>`. There are no reporter,
-tester, reviewer, acknowledgment, `Fixes`, `Link`, or stable Cc
-trailers. |
-| 1.3 | The body identifies four discrepancies: supported device types,
-the message list, the interrupt ioctl, and the queue-setup field. It
-describes documentation drift and gives no crash, user incident, or
-affected version. The series cover letter says the author found the
-discrepancies while checking v7.3-rc1. [Cover letter](https://lore.kerne
-l.org/all/20260831143125.151360-1-ivanrwcm25@gmail.com/) |
-| 1.4 | The neutral verb understates a concrete defect. C code following
-either of two explicit instructions in the existing guide fails to
-compile. |
+- **1.1 Record:** Subsystem `dmaengine: switchtec-dma`. Action `fix`.
+  The stated intent is to prevent a use-after-free during PCI driver
+  removal.
+- **1.2 Record:** The complete trailers, in order, are `Reported-by:
+  Sashiko <sashiko-bot@kernel.org>`, the report `Link`, `Reviewed-by:
+  Frank Li <Frank.Li@nxp.com>`, `Signed-off-by: Logan Gunthorpe
+  <logang@deltatee.com>`, the submission `Link`, and `Signed-off-by:
+  Vinod Koul <vkoul@kernel.org>`. There is no `Fixes`, `Tested-by`,
+  `Acked-by`, or stable `Cc` trailer. [Report link](https://lore.kernel.
+  org/dmaengine/20260717223431.625EE1F000E9@smtp.kernel.org) ·
+  [Submission link](https://patch.msgid.link/20260902062153.31048-8-
+  logang@deltatee.com)
+- **1.3 Record:** The message identifies both the last-reference release
+  and the subsequent read of `swdma_dev->bar` for `iounmap()`. It gives
+  no affected version, crash trace, or observed user symptom.
+- **1.4 Record:** The fix is explicit. Its significance is that
+  evaluating the argument to `iounmap()` already reads freed memory,
+  even if the old pointer value happens to survive.
 
-### Phase 2 — Diff analysis
+### Phase 2 · Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `Documentation/userspace-api/vduse.rst`, with 21
-insertions and 12 deletions. No function changes. |
-| 2.2 | The five Git hunks (1) expand the supported-device list from
-block to block, network, and filesystem, (2) replace the three-message
-count with a description of requests delivered by `read(2)`, (3) add
-group-ASID, queue-ready, and suspend requests with their conditions, (4)
-correct `VDUSE_INJECT_VQ_IRQ` to `VDUSE_VQ_INJECT_IRQ`, and (5) document
-`vduse_vq_config.group` for queue setup and the separate request that
-assigns an ASID to a group. |
-| 2.3 | This is a userspace documentation correctness bug. The old text
-gives an undefined ioctl, identifies a nonexistent setup member, and
-omits requests a backend can receive. |
-| 2.4 | The technical corrections agree with the local header and
-driver. Both revisions of the page parsed without Docutils diagnostics.
-The remaining concern is the clarity of the device-security paragraph,
-which Corbet raised in review. [Review
-reply](https://lore.kernel.org/all/87ik4670u4.fsf@trenco.lwn.net/) |
+- **2.1 Record:** One file, `drivers/dma/switchtec_dma.c`, two
+  insertions and one deletion. Both hunks modify
+  `switchtec_dma_remove()`.
+- **2.2 Record:** The first hunk saves `swdma_dev->bar` at function
+  entry. The second passes that saved value to `iounmap()` after
+  unregister. Both affect normal removal of a bound device.
+- **2.3 Record:** This is an object-lifetime bug. The DMA device is
+  embedded in `swdma_dev`. Its release callback frees that allocation.
+  The BAR mapping was obtained separately with `ioremap()`, and the
+  release callback does not unmap it. [Object layout](/home/sasha/linux-
+  cve/drivers/dma/switchtec_dma.c:173) · [Release and mapping
+  setup](/home/sasha/linux-cve/drivers/dma/switchtec_dma.c:1228)
+- **2.4 Record:** The driver assigns the BAR field once. Capturing it
+  earlier preserves the mapping address and leaves channel shutdown, IRQ
+  cleanup, unmapping, region release, and PCI disable in their original
+  order. Regression risk is very low.
 
-### Phase 3 — Git history
+### Phase 3 · Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame traces the reversed ioctl name to `7bc7f61897b66`, the
-original v5.15 guide. The correct macro already existed then. The block-
-only statement became stale when network support landed in v6.10
-(`894452180d732`), followed by filesystem support in v6.15
-(`fc80842a2799f`). The erroneous `.asid` instruction came from
-`7a9dc249e7509` in v7.0. Group-ASID messaging also landed in v7.0, and
-queue-ready and suspend messaging landed in v7.3. |
-| 3.2 | No `Fixes` trailer to follow. Blame and release-tag ancestry
-independently establish the origins above. |
-| 3.3 | The local guide has three commits in its history: its
-introduction, an underline-warning fix, and the ASID section. The
-candidate was submitted as patch 5/7. The other six patches touch
-different files. |
-| 3.4 | Rodriguez’s path-limited history includes UAPI documentation
-corrections for ntsync, futex2, and DMA-BUF heaps. `MAINTAINERS`
-identifies Corbet as documentation maintainer and Jason Wang as a
-virtio-core maintainer. |
-| 3.5 | The implementation commits for group ASIDs (`079212f6877e5`),
-queue-ready (`4c318d91cc60a`), and suspend (`b282418bc3661`) are all
-ancestors of local `HEAD`. The documentation change stands alone here. |
+- **3.1 Record:** `git blame` attributes both the unregister-then-read
+  sequence and `kfree(swdma_dev)` to Kelvin Cao’s `d9587042b50f6`, which
+  introduced the driver skeleton. Ancestry checks place it after v7.0
+  and in v7.1-rc1. **v7.1 was the first release with the bug.**
+- **3.2 Record:** There is no `Fixes` trailer to follow. Inspection of
+  `d9587042b50f6` independently confirmed that it installed the release
+  callback and introduced the faulty ordering. That commit is an
+  ancestor of local `HEAD`.
+- **3.3 Record:** Local file history includes fixes for descriptor
+  double-free, channel-resource leakage, and registration-failure
+  cleanup (`8cba9a0fb1627`, `40c59812a3193`, `01b4ef445a756`). The
+  removal callback still reads the field after unregister.
+- **3.4 Record:** Logan Gunthorpe is a listed Switchtec DMA maintainer
+  alongside Kelvin Cao. His path-limited history includes the related
+  Switchtec fixes and DMA work on PLX and IOAT. [Switchtec
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:26432)
+- **3.5 Record:** The patch is independently applicable. For example,
+  the local `switchtec_dma_chans_release()` still returns `int`, while
+  an earlier series patch makes it `void`. The candidate does not use
+  that return value, and it applies and compiles without that change.
 
-### Phase 4 — Mailing-list investigation
+### Phase 4 · Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched patch 5/7 by exact patch ID. Its revision
-search found v1 only. Corbet said the revised security paragraph was
-harder to understand and asked what “security implications” meant. His
-reply raised no objection to the UAPI corrections and made no stable
-nomination. [Original patch](https://lore.kernel.org/all/20260831143125.
-151360-6-ivanrwcm25@gmail.com/) · [Corbet’s
-reply](https://lore.kernel.org/all/87ik4670u4.fsf@trenco.lwn.net/) |
-| 4.2 | `b4 dig -w` identified Rodriguez, Corbet, Wang, Bartosz
-Golaszewski, Mickaël Salaün, Sumit Semwal, and the linux-doc, linux-
-kernel, and linux-gpio lists. Corbet replied directly. The recovered
-thread contains no VDUSE review or test endorsement from Wang. |
-| 4.3 | There is no linked bug report or `Reported-by` trailer. The
-cover letter attributes the finding to a source comparison. The number
-of affected users is unknown. |
-| 4.4 | The series covers futex2, Landlock, GPIO, DMA-BUF heaps, VDUSE,
-and the ioctl registry. The GPIO behavior change is independent of
-VDUSE. [Series cover letter](https://lore.kernel.org/all/20260831143125.
-151360-1-ivanrwcm25@gmail.com/) |
-| 4.5 | No stable-specific discussion appeared in the recovered thread.
-A wider stable-list search was inconclusive because direct archive
-requests returned HTTP 403 and fallback searches yielded no verifiable
-discussion. |
+- **4.1 Record:** `b4 dig` matched the patch ID to **v6 07/10**. The
+  archived submissions show this particular fix first appeared in v2.
+  Its three changed lines are identical in v2 through v6. Frank Li
+  reviewed v3. The v6 cover letter identifies two *other* patches
+  dropped after review. I found no objection to caching the BAR or later
+  revision of this fix. [Frank Li’s
+  review](https://lore.kernel.org/dmaengine/amfMSVyuqhV4KKgv@lizhi-
+  Precision-Tower-5810/) · [v6 cover letter](https://lore.kernel.org/dma
+  engine/20260902062153.31048-1-logang@deltatee.com/)
+- **4.2 Record:** `b4 dig -w` confirmed the recipients included Vinod
+  Koul, Frank Li, Kelvin Cao, and the DMAengine, PCI, and Linux kernel
+  lists. Local `MAINTAINERS` identifies Koul as the DMAengine maintainer
+  and Li as a reviewer. [DMAengine maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:7700)
+- **4.3 Record:** The original July 17 message was a Sashiko automated
+  code review. It rated the pre-existing teardown issue **High** and
+  identified the synchronous free and subsequent BAR access. It supplied
+  no sanitizer trace or hardware failure report. The affected-user count
+  is unknown. [Original report](https://lore.kernel.org/dmaengine/202607
+  17223431.625EE1F000E9@smtp.kernel.org)
+- **4.4 Record:** The ten-patch v6 series also addressed descriptor
+  handling, registration failures, and other drivers. The v6 reply to
+  this patch raised separate pre-existing concerns. None of the reviewed
+  messages identified a prerequisite for the BAR fix. [Series and review
+  discussion](https://lore-kernel.gnuweeb.org/linux-
+  pci/20260902062833.A931C1F000E9%40smtp.kernel.org/T/)
+- **4.5 Record:** Searching the stable archive for `swdma_dev` found no
+  candidate-specific technical objection or reviewer nomination in the
+  returned material.
 
-### Phase 5 — Code semantics
+### Phase 5 · Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 | The patch modifies no functions. The relevant implementation is
-the VDUSE ioctl handler, vDPA callbacks, and per-device read/write
-handlers. |
-| 5.2 | The control-device ioctl dispatches `VDUSE_CREATE_DEV` through
-`vduse_validate_config()`, which checks the device allowlist. The per-
-device file operations dispatch queue setup and interrupt injection to
-`vduse_dev_ioctl()`. The vDPA operation tables register the group-ASID
-and queue-ready callbacks. The driver selects the suspend-capable table
-when `VDUSE_F_SUSPEND` is enabled. [VDUSE driver](/home/sasha/linux-
-cve/drivers/vdpa/vdpa_user/vduse_dev.c:2566) |
-| 5.3 | `VDUSE_VQ_SETUP` validates and stores `config.group`.
-`vduse_set_group_asid()` sends the group and ASID together and updates
-the mapping after a successful response. The queue-ready callback tests
-`VDUSE_F_QUEUE_READY` before sending its request. [Queue
-setup](/home/sasha/linux-cve/drivers/vdpa/vdpa_user/vduse_dev.c:1574) ·
-[Group-ASID callback](/home/sasha/linux-
-cve/drivers/vdpa/vdpa_user/vduse_dev.c:736) |
-| 5.4 | All six request types have driver producers. They use
-`vduse_dev_msg_sync()` to queue a request. The backend reads it through
-`vduse_dev_read_iter()` and writes a response matched by request ID
-through `vduse_dev_write_iter()`. These are userspace-facing operations
-on the per-device file. [Request enum](/home/sasha/linux-
-cve/include/uapi/linux/vduse.h:335) · [Message
-handling](/home/sasha/linux-cve/drivers/vdpa/vdpa_user/vduse_dev.c:258)
-|
-| 5.5 | A scoped search found the reversed IRQ spelling only in the
-guide. The UAPI definition and driver ioctl case agree on
-`VDUSE_VQ_INJECT_IRQ`. The nearby `VDUSE_IOTLB_GET_FD2` example
-legitimately uses `.asid` on a *different structure*, which explains why
-the field distinction matters. [Ioctl definition](/home/sasha/linux-
-cve/include/uapi/linux/vduse.h:245) · [IOTLB example](/home/sasha/linux-
-cve/Documentation/userspace-api/vduse.rst:258) |
+- **5.1 Record:** `switchtec_dma_remove()` is the only modified
+  function.
+- **5.2 Record:** It is the `.remove` callback of
+  `switchtec_dma_pci_driver`. The PCI core invokes it through
+  `pci_device_remove()` during detach. [Driver
+  registration](/home/sasha/linux-cve/drivers/dma/switchtec_dma.c:1457)
+  · [PCI callback dispatch](/home/sasha/linux-cve/drivers/pci/pci-
+  driver.c:521)
+- **5.3 Record:** `dma_async_device_unregister()` calls
+  `dma_device_put()`. Its `kref_put()` calls `dma_device_release()`
+  synchronously when the count reaches zero. The core then invokes
+  `switchtec_dma_release()`, which frees `swdma_dev`. The next driver
+  statement reads the freed object. This sequence requires no competing
+  thread. [DMA unregister](/home/sasha/linux-
+  cve/drivers/dma/dmaengine.c:1320) · [DMA release and
+  put](/home/sasha/linux-cve/drivers/dma/dmaengine.c:425) · [Last-
+  reference callback](/home/sasha/linux-cve/include/linux/kref.h:62)
+- **5.4 Record:** Both PCI device removal and administrative driver
+  unbind reach the callback. The sysfs `unbind` attribute is root-owned
+  and mode `0200` by default. I verified no ordinary unprivileged
+  trigger. [PCI device stop](/home/sasha/linux-
+  cve/drivers/pci/remove.c:20) · [Driver unbind](/home/sasha/linux-
+  cve/drivers/base/bus.c:235)
+- **5.5 Record:** The other `iounmap(swdma_dev->bar)` in this driver is
+  in creation-error cleanup and precedes `kfree(swdma_dev)`. The
+  neighboring PLX DMA removal path uses only `pdev` after DMA
+  unregister. [Switchtec error cleanup](/home/sasha/linux-
+  cve/drivers/dma/switchtec_dma.c:1326) · [PLX
+  teardown](/home/sasha/linux-cve/drivers/dma/plx_dma.c:609)
 
-### Phase 6 — Local applicability
+### Phase 6 · Applicability to this checkout
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` reports `v7.3.6` at `1a0388846138`. The
-guide’s blob is `81479d47c8b91`, exactly the candidate’s preimage. All
-four discrepancies are present. |
-| 6.2 | `git apply --check --verbose` succeeded on the checkout. No
-context adjustment or prerequisite backport is needed. |
-| 6.3 | The local file history, exact blob match, and direct inspection
-confirm that no equivalent correction has reached this guide. |
+- **6.1 Record:** `git describe --exact-match HEAD` returned `v7.3.6`,
+  commit `1a0388846138e`. The Makefile independently reports 7.3.6. The
+  faulty read is present at line 1383. [Local source](/home/sasha/linux-
+  cve/drivers/dma/switchtec_dma.c:1381)
+- **6.2 Record:** `git apply --check --verbose` accepted both upstream
+  hunks at a 12-line offset. I applied the patch without edits to a
+  temporary copy of the file from `HEAD` and compiled `switchtec_dma.o`
+  against the checkout’s prepared x86-64 build. The checkout’s `.config`
+  has this optional driver disabled, so I built the object explicitly.
+- **6.3 Record:** File history and the current removal body show no
+  equivalent fix. The related channel-cleanup changes still leave the
+  BAR load after the potentially final put.
 
-### Phase 7 — Subsystem context
+### Phase 7 · Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 | **IMPORTANT, subsystem-specific.** This is the userspace API
-guide for VDUSE backends. Runtime use of the driver is gated by
-`CONFIG_VDPA_USER`. [Kconfig](/home/sasha/linux-
-cve/drivers/vdpa/Kconfig:35) |
-| 7.2 | The last 20 local VDUSE driver commits include feature
-negotiation, queue-ready, suspend, alignment validation, and compat
-ioctl changes. The guide’s most recent local update covers ASIDs and
-predates the two newest message types. |
+- **7.1 Record:** **PERIPHERAL** under the requested classification.
+  This is the driver for DMA functions on supported Switchtec PCIe
+  switches. The patch changes no generic DMAengine code. [Driver
+  Kconfig](/home/sasha/linux-cve/drivers/dma/Kconfig:590)
+- **7.2 Record:** The local `drivers/dma/` history shows active
+  maintenance. Its latest 20 entries include teardown, validation, and
+  error-handling fixes. The Switchtec-specific history independently
+  dates this bug to driver introduction.
 
-### Phase 8 — Impact and risk
+### Phase 8 · Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 | The affected population is developers implementing VDUSE
-userspace backends, particularly those using queue groups or negotiating
-queue-ready or suspend support. |
-| 8.2 | Following either incorrect identifier in C triggers a
-deterministic compiler error. This requires no privilege, running VDUSE
-device, or timing condition. Receiving the optional messages at runtime
-requires the corresponding API version or feature. |
-| 8.3 | **LOW kernel severity, concrete userspace build impact.** The
-compiler rejected both `VDUSE_INJECT_VQ_IRQ` and `.asid` on `struct
-vduse_vq_config`. No kernel crash, corruption, security incident, or
-deployed backend failure was established. |
-| 8.4 | **Moderate benefit for affected developers, very low backport
-risk.** The change supplies usable names and a complete request list for
-this checkout. Its only identified drawback is the unclear security
-wording. |
+- **8.1 Record:** The affected population is systems with
+  `CONFIG_SWITCHTEC_DMA` built in or loaded and a matching PCI function
+  bound to the driver.
+- **8.2 Record:** The trigger is device teardown when unregister drops
+  the last reference. An idle bound device can meet that condition.
+  Registration initializes the reference count to one, and this driver
+  sets `DMA_PRIVATE`, so registration skips automatic public-channel
+  references. Frequency in deployed systems is unknown. [DMA
+  registration](/home/sasha/linux-cve/drivers/dma/dmaengine.c:1245)
+- **8.3 Record:** **HIGH** severity. The verified failure is a kernel
+  heap use-after-free while obtaining the address to unmap. A particular
+  crash, incorrect unmap, or security outcome was not established.
+- **8.4 Record:** **High benefit for affected systems, very low
+  regression risk.** The patch removes a reachable invalid read with one
+  local pointer and preserves teardown order. A test of the patched
+  callback confirmed that `iounmap()` received the original address both
+  when mock unregister retained the BAR field and when it cleared it.
 
-### Phase 9 — Synthesis
+### Phase 9 · Stable decision
 
-| Step | Record: |
-|---|---|
-| 9.1 | **For:** two reproduced compilation errors, three omitted
-request types, verified device support, exact preimage, and a clean
-apply. **Against:** limited audience, low severity, and Corbet’s wording
-concern. **Unresolved:** independent stable-list discussion, field
-incidence, and end-to-end backend testing. None is needed to establish
-the two identifier errors. |
-| 9.2 | **1. Correct and tested — PASS.** UAPI compiler probes, driver
-inspection, and RST parsing verified the changes. **2. Real user-facing
-bug — PASS.** Two documented instructions fail against the shipped
-header. **3. Serious runtime issue — FAIL.** No crash, security failure,
-corruption, or deadlock was established. **4. Small and contained —
-PASS.** One RST file, +21/−12. **5. No new feature or API — PASS.** All
-documented interfaces exist locally. **6. Applies locally — PASS.**
-Direct apply check succeeded. |
-| 9.3 | The documentation-fix exception applies. The local stable rules
-exclude trivial edits without user benefit. Correcting two unusable
-programming instructions has a demonstrated benefit. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:10) |
-| 9.4 | The technical corrections are accurate for v7.3.6 and
-independently useful. The wording concern does not undermine the device
-IDs, message conditions, ioctl name, or queue-group semantics. |
+- **9.1 Record:** Evidence for backporting includes the verified last-
+  reference path, the bug’s presence in v7.3.6, subsystem review, clean
+  application, successful compilation, and passing callback test. The
+  scope of impact is limited to matching hardware during teardown.
+  Physical-device behavior and field incidence remain unverified.
+- **9.2 Record:** Applying the requested criteria to this checkout
+  yields the following results. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The BAR is captured while its
+owner is live. The object build and both mock callback cases passed.
+Hardware teardown was not tested. |
+| Fixes a real bug | PASS | The local final-reference callback frees the
+object before its field is read. |
+| Important issue | PASS | Reachable kernel heap use-after-free during
+device removal. |
+| Small and contained | PASS | Two insertions, one deletion, one
+function. |
+| No new feature or API | PASS | Adds one local variable. |
+| Applies to this tree | PASS | Both upstream hunks applied without
+edits and the patched object compiled. |
+
+- **9.3 Record:** No exception category is needed. This is a driver
+  memory-safety fix.
+- **9.4 Record:** Backport the upstream change as written to this tree.
 
 ### Verification
 
-- **Phase 1.** Located the candidate by a path-limited subject search.
-  `git show -s` verified the author, committer, body, and complete
-  trailers.
-- **Phase 2.** `git show --numstat` and the full diff verified the file
-  count, line counts, and five hunks. `git diff --check` passed.
-  Docutils parsed both Git blobs without diagnostics.
-- **Phase 3.** Range-limited `git blame`, path-limited file and author
-  logs, historical header inspection, and `git merge-base --is-ancestor`
-  against release tags and `HEAD` verified the origins, release
-  boundaries, and local prerequisites.
-- **Phase 4.** `b4 dig -c`, `-a`, `-w`, and `-m` identified the exact
-  patch, revision, recipients, and discussion. I read the recovered
-  12-message thread, including Corbet’s patch-specific reply. Direct web
-  access failed, mirror requests failed, and the `lei` retries timed out
-  or returned no messages. An independent stable-list discussion remains
-  **unverified**.
-- **Phase 5.** Semcode was unavailable. Scoped `git grep`, `rg`, and
-  direct reads verified the six request producers, feature checks,
-  callback tables, file operations, group storage, response matching,
-  and IRQ dispatch. I also checked the separate management-device class
-  table: it advertises block and net, while the actual VDUSE creation
-  allowlist accepts block, net, and filesystem.
-- **Phase 6.** `git describe HEAD`, the Makefile version, the guide’s
-  blob ID, a targeted worktree comparison, file history, and `git apply
-  --check --verbose` verified the exact target and clean applicability.
-- **Phase 7.** `MAINTAINERS`, VDUSE Kconfig, and path-limited driver and
-  guide histories verified ownership, configuration, and subsystem
-  activity.
-- **Phase 8.** Separate `cc -fsyntax-only` probes against the checkout’s
-  header rejected the old macro and old member. A probe using the
-  corrected ioctl, `.group`, all six request types, both feature bits,
-  and the group-ASID payload passed. No runtime backend or full kernel
-  documentation build was run.
-- **Phase 9.** Read the checkout’s stable rules and compared them with
-  the verified scope, compiler results, review concern, and apply
-  result. The initial shell sandbox failed because `/tmp` had exhausted
-  its inodes. The repository checks were rerun successfully, and all
-  verification commands finished.
+| Phase | Actions and results |
+|---|---|
+| 1 | Read the full commit with `git show -s`. Verified subject, body,
+author, and all trailers against the supplied candidate. |
+| 2 | Checked `git show --numstat`, both diff hunks, the embedded DMA
+device, BAR assignment, release callback, and unmap sites. Confirmed the
+sole behavioral change is when the address is read. |
+| 3 | Used line-limited `git blame`, inspected `d9587042b50f6`, checked
+ancestry against release tags and `HEAD`, and read file- and author-
+limited history. The older local `master` search returned no match. The
+path-limited `origin/master` history identified the upstream commit. |
+| 4 | Ran `b4 dig`, `-a`, and `-w`. The first lookup printed the
+matching URL before timeout. The `-a` attempts timed out, and direct
+archive pages returned access or fetch errors. `-w` completed. Recovered
+the v6 thread as an mbox and used archive queries to verify the original
+report, individual v2–v6 diffs, Frank Li’s review, and the stable-list
+search. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
+to trace PCI detach, DMA reference handling, synchronous release, and
+both drivers’ teardown paths. Checked default sysfs ownership and
+permissions. |
+| 6 | Checked the exact release tag, Makefile, local file history, and
+current source. Ran the apply check, applied the candidate to a
+temporary copy of `HEAD`, and built an x86-64 ELF driver object.
+Verified the tracked driver file remained identical to `HEAD`. |
+| 7 | Read both relevant `MAINTAINERS` entries, driver Kconfig and
+Makefile selection, PCI registration, and the latest 20 path-limited DMA
+subsystem commits. |
+| 8 | Checked initial reference ownership and `DMA_PRIVATE` handling.
+Ran the extracted patched callback against two mock unregister
+behaviors. Both assertions on BAR identity and cleanup order passed. |
+| 9 | Compared the verified findings with the checked-out stable rules.
+**Unverified:** physical-device teardown, field failure rate, and any
+observed crash or exploit. The decision rests on the local lifetime
+violation. |
 
 **YES**
 
- Documentation/userspace-api/vduse.rst | 33 +++++++++++++++++----------
- 1 file changed, 21 insertions(+), 12 deletions(-)
+ drivers/dma/switchtec_dma.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/userspace-api/vduse.rst b/Documentation/userspace-api/vduse.rst
-index 81479d47c8b91..d316857ca5bde 100644
---- a/Documentation/userspace-api/vduse.rst
-+++ b/Documentation/userspace-api/vduse.rst
-@@ -11,11 +11,10 @@ to make the device emulation more secure, the emulated vDPA device's
- control path is handled in the kernel and only the data path is
- implemented in the userspace.
+diff --git a/drivers/dma/switchtec_dma.c b/drivers/dma/switchtec_dma.c
+index fecbc6cee7c49..f037a4f59670e 100644
+--- a/drivers/dma/switchtec_dma.c
++++ b/drivers/dma/switchtec_dma.c
+@@ -1370,6 +1370,7 @@ static int switchtec_dma_probe(struct pci_dev *pdev,
+ static void switchtec_dma_remove(struct pci_dev *pdev)
+ {
+ 	struct switchtec_dma_dev *swdma_dev = pci_get_drvdata(pdev);
++	void __iomem *bar = swdma_dev->bar;
  
--Note that only virtio block device is supported by VDUSE framework now,
--which can reduce security risks when the userspace process that implements
--the data path is run by an unprivileged user. The support for other device
--types can be added after the security issue of corresponding device driver
--is clarified or fixed in the future.
-+Note that virtio block, network, and filesystem device types are supported
-+by the VDUSE framework. Other device types may be added after the security
-+implications of the corresponding device driver are clarified or fixed in
-+the future.
+ 	switchtec_dma_chans_release(pdev, swdma_dev);
  
- Create/Destroy VDUSE devices
- ----------------------------
-@@ -135,7 +134,8 @@ module as follows:
- 		return 0;
- 	}
+@@ -1382,7 +1383,7 @@ static void switchtec_dma_remove(struct pci_dev *pdev)
  
--There are now three types of messages introduced by VDUSE framework:
-+The following control message types may be delivered via read(2) on
-+/dev/vduse/$NAME:
+ 	dma_async_device_unregister(&swdma_dev->dma_dev);
  
- - VDUSE_GET_VQ_STATE: Get the state for virtqueue, userspace should return
-   avail index for split virtqueue or the device/driver ring wrap counters and
-@@ -151,6 +151,15 @@ There are now three types of messages introduced by VDUSE framework:
-   IOVA range, userspace should firstly remove the old mapping, then setup the new
-   mapping via the VDUSE_IOTLB_GET_FD ioctl.
- 
-+- VDUSE_SET_VQ_GROUP_ASID: Notify userspace to change the address space of a
-+  virtqueue group (API version 1).
-+
-+- VDUSE_SET_VQ_READY: Notify userspace that a virtqueue should become ready or
-+  not ready (when VDUSE_F_QUEUE_READY is negotiated).
-+
-+- VDUSE_SUSPEND: Notify userspace that the device is being suspended (when
-+  VDUSE_F_SUSPEND is negotiated).
-+
- After DRIVER_OK status bit is set via the VDUSE_SET_STATUS message, userspace is
- able to start the dataplane processing as follows:
- 
-@@ -227,7 +236,7 @@ able to start the dataplane processing as follows:
-    described by the descriptors in the descriptor table should be also mapped into
-    userspace via the VDUSE_IOTLB_GET_FD ioctl before accessing.
- 
--5. Inject an interrupt for specific virtqueue with the VDUSE_INJECT_VQ_IRQ ioctl
-+5. Inject an interrupt for specific virtqueue with the VDUSE_VQ_INJECT_IRQ ioctl
-    after the used ring is filled.
- 
- Enabling ASID (API version 1)
-@@ -238,11 +247,11 @@ version 1. Set it up with ioctl(VDUSE_SET_API_VERSION) on `/dev/vduse/control`
- and pass `VDUSE_API_VERSION_1` before creating a new VDUSE instance with
- ioctl(VDUSE_CREATE_DEV).
- 
--Afterwards, you can use the member asid of ioctl(VDUSE_VQ_SETUP) argument to
--select the address space of the IOTLB you are querying.  The driver could
--change the address space of any virtqueue group by using the
--VDUSE_SET_VQ_GROUP_ASID VDUSE message type, and the VDUSE instance needs to
--reply with VDUSE_REQ_RESULT_OK if it was possible to change it.
-+Afterwards, ioctl(VDUSE_VQ_SETUP) takes a virtqueue group index in
-+struct vduse_vq_config::group.  The driver can change the address space
-+of any virtqueue group by using the VDUSE_SET_VQ_GROUP_ASID message type,
-+and the VDUSE instance needs to reply with VDUSE_REQ_RESULT_OK if it was
-+possible to change it.
- 
- Similarly, you can use ioctl(VDUSE_IOTLB_GET_FD2) to obtain the file descriptor
- describing an IOVA region of a specific ASID. Example usage:
+-	iounmap(swdma_dev->bar);
++	iounmap(bar);
+ 	pci_release_mem_regions(pdev);
+ 	pci_disable_device(pdev);
+ }
 -- 
 2.53.0
 
