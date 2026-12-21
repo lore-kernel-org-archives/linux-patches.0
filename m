@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875318;
-	b=Z10mt9IwvFiyJI/fy8b4FV+fE2fw2uJs2eujHktcd7P+Hbzp3q9OzmaS8ZdqLm49/7U0
-	 s7BtG12STc3fES6GOb4VqKEbPrq+0Xl/0nTJrVtmdPcTHdVwRQEnitztl6GCvYnehUKTY
-	 myaSmyK7Os2dOIJLC3338xcrtprnwa718Nz4xqHb8Os87H5sU2GB5kD0k52u4HVa4JJ9c
-	 OtsQ1H8+N0VoQ+1JkQpqzo6hJThlQt7gKJ1tDCPYzgL9gKJMHefMzCPPkUm37X3BEsxZ5
-	 CNdpWzd7RBo2LqVN2fXEa01BzG+Mx7s9rBNGNTmkMQxyeG4U6L4fr/eci02z2GJRf+g==
+	t=1797875320;
+	b=b23tghyISJ2nzriP3IaiWapT1gM1yKZfpUgYzoa0ZCHZ+LUvpCkViHOkBXEJXoQ7PPrC
+	 AFwiughViUd9/BEgFeeXd4NI8bmeAqxKNwxD4BVXY6AJOVag10LXil9fZCquOVulr9+iO
+	 sdrqkDWkvr2/WVUcs4k/lfgIOU8Cp7xzhNCovNXAyP/BKjg9G+6XrxViiFh/YAJJ1m4o1
+	 X3oYAuhSmE33PmEjL/2X1SNYGR8eG8XhKKS4QOsoptjRRawZOvZpXiMLZhWsBr4eTQbWw
+	 K1iHFKtPEkA/vhlqdxTCZm6PKPdUYiNG6rSrIwOBn5uOWMJg/WsSHxbceZXw8cUXiLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875318;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875320;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=O6Uw6nLgADUv/d8+t9UnAoj+AKFRzKpp8FYyzmsFbfg=;
-	b=TDisjYJaH4+Dl671EWM2DGpm+qE/aNO2PGbwjcio83/IFnb0jGKWs3iRVpcxLqVBf4yE
-	 ej8bl9OZcpbp0NQEf4Qo2KX6FYCFaq3c9zYZzGwNFtkgmE48PwJ85pb0ofBnon/dNJ3im
-	 SN23rq0MS+7qH+nioZSL7gZOOqI9RO7ymPcY3Qtxa7lOiby5GMzey2eB5NF9uKrNFKXOE
-	 nZM44JPntzUHsbuNzfGMVMefAuApnRjRGO8bsj4e5Um15edJtzo8klD1C3l+lIUx8pHVn
-	 87/f0CxDcUmUs0gJbCQE/mh/7bNFuSWzPiHR1NlYUko0oXF3tiAsmTZpN2fRwWK6Onw==
+	bh=3DuvlI1wRU8YtyekL3lHrTY6oYiIH00kREqDboogigc=;
+	b=jdJAIWFX6xIYB0PAyxAJmCeM0+LQIXu33sy82X3jZawKETBYUeUYrXlAmA52Ji3ijQZY
+	 o1tHdKQHaTiC3JNHKz5ewosaU+65SK4yulOXapPulOo5SLTh07O58TAd6M0zNqEuGSfMx
+	 5CfoxHksg2ku3f649KRCu6GYDbDTYdXTuGyJJpXXY/XeCTkDj3Ii3EnEUUXcWQIux10Zg
+	 RNydcf55kTOGMoM80ryMQfEFoY7BpQelHcLnVRveC/nvdbNj9kwadQIKo0HX+7yRiizsB
+	 1oULlvUU3i3Emw9bmWZ7Xg/j7+Yxlmiw8oJ1WXu2pDhUk2v4hKiJe5KIsG4s2QqFicQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsnOIHgg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V7anxuhS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB5BB608D3D0;
-	Mon, 21 Dec 2026 17:48:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 992A86074FBE;
+	Mon, 21 Dec 2026 17:48:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsnOIHgg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 313F51F000DE;
-	Mon, 21 Dec 2026 17:48:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V7anxuhS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 804621F000DB;
+	Mon, 21 Dec 2026 17:48:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875318;
-	bh=O6Uw6nLgADUv/d8+t9UnAoj+AKFRzKpp8FYyzmsFbfg=;
+	s=k20260515; t=1797875320;
+	bh=3DuvlI1wRU8YtyekL3lHrTY6oYiIH00kREqDboogigc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GsnOIHggjgPUcaZ/s/P66QqGrwkLZCSVoJP6t9LZznYXLHdnEspA9xGwhHcvD9+xY
-	 Uml3QoahEV3oaVZ9HHoNAIBMDD6q+lgqCjubo+YBuAhvpIxfpB7yW+9EKpAwpKh5uJ
-	 v3J93zTue9z804dUoL6z7pXyI7fxVKcaM/ls0e42y3VHfGPjHxjYALLpEDBLgeN/lu
-	 HfmqE8oWADATim8i2krRbZ7ZYnW9DQO+p3bHedol9LOkhXAP5mEb9+PUx4DZzlztO8
-	 GUdVTMXKt6h1AUyrZDNGnMW3qz1GKLo7PQdF3CWIuRNrNmwNbgEHa5G1/x3blL9Buc
-	 kBM9mEKJf4YBg==
+	b=V7anxuhSQde8ivYw8zqGMyK4K5iJvGmmITjfbUZYx5heM6Q5pT+NY0zbnoLy4bz+F
+	 AXWg40ZD8ydh6Cp9rlifvMOqkGpoDo3wl95bkjYttvaX3n/jIpmTtZsymJ/HBCegxk
+	 7rOo/+3FvM8fBM1+s21uUPFVAiloI3j8TCFt109VagkNNJ0ztWnPFCivJp8XIv7rOA
+	 xB3ee9yce9hMvBHM22/9Sl41P14jf1dwUfGW7pm68MXJP2aMNKWFCOhpVvZtdZMhp8
+	 ljCDgquAVe2Y+2Zyq+ybFx63vKxSC0DjDZscJpbBABvKhLNJRUxye2OS0xSYEz9DqM
+	 otXYYbOhHyI3Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Cen Zhang <zzzccc427@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	oder_chiou@realtek.com,
-	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ASoC: codecs: rt5677-spi: Free the DSP context on component remove
-Date: Mon, 21 Dec 2026 12:07:49 -0500
-Message-ID: <20261221171316.1184659-1154-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: opl3: Clear voice channels before freeing their sets
+Date: Mon, 21 Dec 2026 12:07:50 -0500
+Message-ID: <20261221171316.1184659-1155-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,361 +71,318 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Cen Zhang <zzzccc427@gmail.com>
 
-[ Upstream commit 57d1e55c7b5a66a8642e3c944d46e3d3bafb28c8 ]
+[ Upstream commit 02b1d5127f37683448ef35798b3a6310d1d38761 ]
 
-component->dev is the underlying SPI bus device, whose devres lifetime
-follows the physical devices probe/remove rather than the ASoC cards
-bind/unbind. The rt5677_dsp context allocated in the component probe with
-devm_kzalloc(component->dev, ...) therefore leaks on every card
-bind/unbind cycle, and the delayed work initialised there is never
-cancelled on unbind.
+The card-owned OPL3 voice array survives sequencer-driver unbind, but
+its chan pointers refer to the native or OSS port's channel set. Neither
+port's private_free callback clears those pointers before freeing its set.
 
-Allocate the context with kzalloc() and add a component .remove callback
-that cancels the copy work, destroys the mutex and frees the context.
+A direct NOTEON in the initial SYNTH mode can leave a voice allocated
+without a subscription. Even with fix_dur zero and no timer, unbind and
+rebind followed by direct PITCHBEND can read the old channel:
 
-The exported rt5677_spi_hotword_detected(), called from the rt5677 codec
-interrupt path, fetches the context via dev_get_drvdata(&g_spi->dev) and
-dereferences it. Freeing the context on remove would let that callback
-run concurrently and touch freed memory. Add a dsp_lock that serializes
-the fetch/use in rt5677_spi_hotword_detected() against clearing the
-drvdata in the remove callback, so once remove has cleared the pointer
-the callback either observes NULL and bails out or has already finished.
+  Sequencer driver unbind/rebind      Direct PITCHBEND
+  -----------------------------      ----------------
+  snd_seq_delete_kernel_client()
+    port_free()
+      free channel set
+  snd_opl3_seq_probe()
+    allocate new channel set
+                                     snd_opl3_pitch_ctrl()
+                                       snd_opl3_update_pitch()
+                                         old voice->chan is non-NULL
+                                         snd_opl3_calc_pitch()
+                                           read freed channel
 
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Link: https://patch.msgid.link/20260923061305.4041197-19-chancel.liu@oss.nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Clearing only note_off_check or the voice state does not protect this
+path: snd_opl3_update_pitch() tests the channel pointer itself.
+
+Key off active voices before clearing their channel pointers, delayed-
+note flags and state under voice_lock. Direct events need no
+subscription, so port deletion need not call synth_unuse() to reset the
+hardware. Merely marking a keyed-on voice off would retain hardware
+KEYON and cause a later note to miss the key-on transition. Reuse
+snd_opl3_kill_voice() before either channel set is freed.
+
+Visit higher-numbered voices first. In initial SYNTH mode, direct
+NOTEON events map channels to fixed voices without reserving them through
+the allocator: a 4-op primary can coexist with an independently keyed-on
+2-op partner at voice + 3. Killing the primary clears that partner's
+software state without keying off its register. Ascending cleanup would
+then skip the partner. Retiring the partner first guarantees its key-off
+before the primary can change its state, on both register banks.
+
+The lock also excludes a timer or pitch update already using a voice.
+Both private_free callbacks must do the cleanup because an in-flight OSS
+event can refill the shared voice array after the native port has been
+drained and freed. That event can only reference its own still-live set;
+the OSS callback's final cleanup retires that reference before freeing
+its set as well.
+
+Assisted-by: LLM
+Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/pm-pmb-4552c4e605507d8d9b16-v9-70247b8436e10e26d324-2@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `57d1e55c7b5a` to the checked-out **v7.3.6** tree. Each
-successful RT5677 component probe allocates a DSP context that survives
-card unbind until the SPI driver detaches. The patch frees that context
-at the matching component removal and closes the hotword callback’s
-opportunity to queue work during teardown. It applies unchanged and
-builds. The main limitation is that neither the author nor this review
-verified it on RT5677 hardware.
+Recommendation: **YES** for v7.3.6. This is a real, long-standing use-
+after-free with an 18-line fix that applies cleanly and only runs when
+the sequencer client is torn down.
 
-### Phase 1. Commit message
+## Phase 1: Commit message
+- **1.1** Subsystem is `ALSA: opl3`, the verb is "Clear". The intent is
+  to stop OPL3 voices from keeping pointers into a MIDI channel set
+  after that set has been freed.
+- **1.2** Tags:
+  - `Assisted-by: LLM`
+  - `Signed-off-by:` Cen Zhang (author) and Takashi Iwai (ALSA
+    maintainer)
+  - `Link:` to patch.msgid (v4, patch 2/3)
+  - No Reported-by, Tested-by, Fixes or Cc: stable.
+- **1.3** The bug: `opl3->voices[]` belongs to the card, but
+  `voices[].chan` points into the native or OSS port's channel set. The
+  two `private_free` callbacks free those sets without clearing the
+  pointers. After a sequencer-driver unbind and rebind, a direct
+  PITCHBEND goes `snd_opl3_pitch_ctrl()` → `snd_opl3_update_pitch()`,
+  which passes the `vp->chan == NULL` check and then
+  `snd_opl3_calc_pitch()` reads the freed channel. The delayed note-off
+  timer also passes the stale `vp->chan` to
+  `snd_opl3_note_off_unsafe()`.
+- **1.4** It is an explicit UAF fix, not hidden behind cleanup wording.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `ASoC: codecs: rt5677-spi`. Action `Free`. The
-stated intent is to release the DSP context when ASoC removes the
-component. |
-| 1.2 Tags | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>`,
-`Signed-off-by: Mark Brown <broonie@kernel.org>`, and one `Link:` to the
-[v2 submission](https://patch.msgid.link/20260923061305.4041197-19-
-chancel.liu@oss.nxp.com). These are the complete trailers. |
-| 1.3 Body | The author identifies two different lifetimes. Card bind
-allocates the context, but SPI device teardown releases its devres. Card
-unbind also lacks a driver callback that drains the context’s delayed
-work. The body gives no affected version, crash trace, or RT5677 field
-report. |
-| 1.4 Hidden fix | This is an explicit resource-leak fix. The
-synchronization also addresses a hazard that freeing the context would
-otherwise introduce. The message does not establish an existing crash on
-ordinary card unbind. |
+## Phase 2: Diff
+- **2.1** 18 lines added, nothing removed, across 4 files:
+  - new `snd_opl3_clear_voices()` in `opl3_midi.c`
+  - one call each in `snd_opl3_synth_free_port()` and
+    `snd_opl3_oss_free_port()`
+  - a prototype in `opl3_voice.h`
+- **2.2** Before: the channel set was freed while `voices[].chan` still
+  pointed into it. After: under `voice_lock`, every active voice is
+  keyed off in hardware through the existing `snd_opl3_kill_voice()`,
+  and then `chan`, `note_off_check` and `state` are cleared, all before
+  the set is freed.
+- **2.3** Category is memory safety (UAF read). In SYNTH mode the timer
+  path takes a garbage `chan->number` from freed memory and uses it to
+  index `snd_opl3_oss_map[]`. The only bound is `< MAX_OPL3_VOICES` on a
+  signed int, so a negative value is possible. That corruption path is
+  theoretical; I did not demonstrate it.
+- **2.4** The fix looks correct.
+  - It walks voices in descending order. That ordering was a v4 change
+    in response to the Sashiko finding that ascending order could leave
+    a 4-op partner keyed on.
+  - The lock nesting `voice_lock` → `opl3->command` is the same as the
+    existing note-off path.
+  - Regression risk is very low. The new code only runs at port free,
+    which happens only when the sequencer client is deleted. The OSS
+    port is created at probe time and is not deleted on OSS close
+    (checked in `opl3_oss.c`), so normal playback is unaffected.
 
-### Phase 2. Diff
+## Phase 3: Git history
+- **3.1** `git blame`: both `free_port` callbacks and the `vp->chan ==
+  NULL` check come from `^1da177e4c3f41` (2.6.12) or `5b1646a8eceff0`
+  (2005). The bug has existed since the start of git history.
+- **3.2** There is no Fixes: tag to follow.
+- **3.3** This is patch 2/3 of a v4 series in mainline:
+  - `a71cef6f64115`: initialize the timer before publishing a port
+  - this patch: `02b1d5127f376`
+  - `9194d8dd4196f`: `timer_shutdown_sync()` in `seq_remove`
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `sound/soc/codecs/rt5677-spi.c`, with **19
-additions and 2 deletions**. Two functions change, one remove function
-is added, and the component driver gains its `.remove` entry. |
-| 2.2 Hunk behavior | **1.** Adds a dedicated `dsp_lock`. **2.** Probe
-switches from SPI-device-managed allocation to `kzalloc_obj()`,
-preserving zero initialization and `-ENOMEM`. **3.** The new remove
-callback clears drvdata under `dsp_lock`, releases that lock,
-synchronously cancels work, destroys `dma_lock`, and frees the context.
-**4.** The hotword callback holds `dsp_lock` from before its drvdata
-lookup through its final work enqueue. |
-| 2.3 Mechanism | The allocation now has a matching release. If a
-hotword callback obtained the old context, its enqueue finishes before
-remove can clear the pointer. If remove clears it first, the callback
-takes the existing NULL return. This makes synchronous cancellation
-effective against both previously queued work and the worker’s own
-requeue. |
-| 2.4 Quality | The lock covers the enqueue itself. Protecting only the
-pointer lookup would leave a gap. Remove waits for work **after
-releasing** `dsp_lock` and without holding the worker’s `dma_lock`. The
-codec invokes the callback from sleepable contexts. I found no new
-reverse lock acquisition in the changed paths. |
+  Each one fixes a separate lifetime bug. This patch needs neither of
+the others: `git apply --check` succeeds on v7.3.6 without patch 1.
+Patch 3 also applies cleanly here.
+- **3.4** The author is an outside contributor. The maintainer applied
+  all three patches.
+- **3.5** No prerequisites. `guard(spinlock_irqsave)` is already used in
+  this file, `snd_opl3_kill_voice()` is defined above the new function,
+  and the call sites and new function all build into `snd-opl3-synth`
+  (checked the Makefile), so no export is needed.
 
-### Phase 3. Git history
+## Phase 4: Mailing list
+- **4.1** `b4 dig`: the series went through v1 (a single patch), v2, v3
+  and v4. The applied version is the latest (v4, 2026-10-25).
+  - Takashi's reply to v1 pointed the author to the Sashiko findings.
+  - Sashiko's review of v3 found the 4-op partner key-off problem, which
+    v4 fixed.
+  - Takashi on v4: "Applied all three patches now."
+- **4.2** Sent to perex, tiwai, linux-sound and LKML.
+- **4.3** No bug report or reproducer. The bug was found by LLM-assisted
+  code analysis.
+- **4.4** Series context as in 3.3.
+- **4.5** A lore search for opl3 threads since 2026-10-01 turned up only
+  this series and its v1. I saw no stable-specific discussion and no
+  NAKs.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `a0e0d135427c`, “ASoC: rt5677: Add a PCM device for
-streaming hotword via SPI,” introduced the managed allocation, work
-initialization, and hotword enqueue in 2019. It is an ancestor of local
-`HEAD`, absent from `v5.4`, and present by `v5.5-rc1`. |
-| 3.2 Fixes trailer | None to follow. Blame and the introducing diff
-independently identify the origin. |
-| 3.3 File history | `f8a60435703b` added the allocation-failure check.
-`9558ad215509` made component registration managed. `be03bd5c4c34`
-converted existing mutex operations to guards. The local file retains
-the original allocation lifetime through all three changes. |
-| 3.4 Author | Chancel Liu has prior codec work in this checkout,
-including `3ca507bf9961` on WM8962. The submission history shows related
-lifetime fixes for several codecs. Mark Brown, the committer and second
-signatory, is a listed ASoC maintainer. |
-| 3.5 Prerequisites | The allocation helper, mutex guards, workqueue
-API, and component remove hook all exist locally. No companion patch is
-needed to apply or compile this change. |
+## Phase 5: Code semantics
+- **5.1** New function `snd_opl3_clear_voices()`, called from the two
+  `private_free` callbacks.
+- **5.2** Those callbacks run only from `port_free()` in `seq_ports.c`,
+  after `snd_use_lock_sync()` and after unsubscribe. That context can
+  sleep and holds no lock that conflicts with `voice_lock`.
+- **5.3** It calls `snd_opl3_kill_voice()`, which writes the hardware
+  KEYON register.
+- **5.4** Reachability:
+  - Setting up the bad state needs a privileged unbind/rebind of the
+    snd_seq driver, or `rmmod`/`modprobe` of `snd-opl3-synth`.
+  - After that, any user with `/dev/snd/seq` access can send a direct
+    PITCHBEND that reads the freed set.
+  - A pending fixed-duration note timer reaches the same stale pointer.
+- **5.5** I did not search other drivers for the same pattern. Within
+  opl3, the same stale pointer is reached from both the pitch path and
+  the timer path.
 
-### Phase 4. Mailing-list evidence
+## Phase 6: Local tree
+- **6.1** The tree is v7.3.6 and the buggy code is present unchanged.
+- **6.2** The patch applies cleanly (`git apply --check` returns 0).
+- **6.3** No equivalent fix is already in this tree.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched **v2 18/21** by patch
-ID. The archived v1 cleared drvdata and freed the context without
-serializing the hotword callback. The v2 cover credits Sashiko with
-identifying that risk. The committed patch matches v2, the latest
-revision found. No outstanding objection to 18/21 appeared in the
-retrieved thread. [v1 patch](https://lore.kernel.org/linux-
-sound/20260921104640.1941554-19-chancel.liu@oss.nxp.com/) · [v2 cover
-and changelog](https://lore.kernel.org/linux-
-sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) |
-| 4.2 Review | Original recipients included ASoC maintainers Mark Brown
-and Liam Girdwood, Realtek’s Oder Chiou, and the `linux-sound` and
-`linux-kernel` lists. Brown acknowledged applying the series upstream.
-The RT5677 patch carries no individual `Reviewed-by` or `Tested-by`
-endorsement. [Maintainer reply](https://lore.kernel.org/linux-
-sound/179016644123.322763.10859857651424691180.b4-ty@b4/) |
-| 4.3 Bug report | The author explicitly says the series came from code
-inspection after confirming the lifetime pattern on **WM8962**. The
-author lacked hardware to test the individual fixes. I found no
-RT5677-specific reproduction, affected-user count, or measured memory
-growth. [Author’s testing statement](https://lore.kernel.org/linux-
-sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) |
-| 4.4 Series | The 21 patches address separate codec resources. Patch 21
-handles the similar RT5514 SPI context. Patch 18 changes only RT5677 and
-builds independently. [Series index](https://lore.kernel.org/linux-
-sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) |
-| 4.5 Stable discussion | Stable-archive searches using the subject and
-the probe/hotword terms returned no matches. I found no stable-specific
-nomination or technical objection in the retrieved material. |
+## Phase 7: Subsystem
+The affected area is the ALSA OPL3 FM synth: a peripheral, mature
+driver. It is used by legacy ISA cards and several PCI cards (cmipci,
+ymfpci, als4000 and others), and by emulated AdLib/SB16 in VMs.
 
-### Phase 5. Code semantics
+## Phase 8: Impact and risk
+- **Who is affected:** systems with an OPL3 device and the sequencer
+  driver loaded.
+- **Trigger:** needs root to rebind the driver or reload the module,
+  then an ordinary sequencer user sends an event.
+- **Failure mode:** a UAF read of freed slab memory, which KASAN would
+  flag. There is a theoretical out-of-bounds index into the voice array.
+  Severity: medium to high.
+- **Risk:** very low. 18 lines, teardown-only, and it reuses an existing
+  helper.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | Modified `rt5677_spi_pcm_probe()` and
-`rt5677_spi_hotword_detected()`. Added `rt5677_spi_pcm_remove()`. |
-| 5.2 Callers | ASoC dispatches the component `.probe` and `.remove`
-during card setup and cleanup. The direct caller of the exported hotword
-function is `rt5677_check_hotword()`, reached from `rt5677_irq()`. That
-handler runs as a threaded IRQ and is also called by resume work. |
-| 5.3 Callees | Probe initializes the context, mutex, and delayed work
-before storing drvdata. The hotword callback reads the same SPI drvdata,
-sets `new_hotword` under `dma_lock`, then queues the work. Remove clears
-that pointer and drains the work before freeing its containing object. |
-| 5.4 Reachability | The Broadwell RT5677 machine driver registers a
-card with a wake-on-voice link to the SPI component. Machine-driver
-unbind can unregister that card while the SPI device stays bound. ASoC
-calls `snd_card_disconnect_sync()` before component removal, waiting for
-open ALSA files to close. Its generic delayed-work flush handles
-`rtd->delayed_work`, a different object from the driver’s `copy_work`. |
-| 5.5 Similar patterns | Local RT5514 SPI code also allocates a DSP
-context with `devm_kzalloc(component->dev, ...)` and initializes private
-delayed work. Its separate series patch corroborates the pattern. |
+## Phase 9: Synthesis
+**For:**
+- Real UAF present since 2.6.12.
+- Tiny, self-contained fix that applies cleanly.
+- Four review rounds, a design issue caught and fixed before merge,
+  applied by the maintainer.
+- Only touches the teardown path.
 
-### Phase 6. Local applicability
+**Against:**
+- Setting up the trigger needs root.
+- Legacy hardware.
+- No reported crash.
 
-| Step | Record: |
-|---|---|
-| 6.1 Affected checkout | `git describe HEAD` returned **`v7.3.6`**, at
-`1a0388846138`. Its driver still allocates at component probe and has no
-component `.remove`. [Local probe and callback table](/home/sasha/linux-
-cve/sound/soc/codecs/rt5677-spi.c:379) |
-| 6.2 Backport difficulty | **Clean apply.** The local driver blob
-matches the upstream preimage `ebc527115ea5`. `git apply --check`
-passed. Applying the patch to an isolated copy produced the expected
-`0b2166082437` postimage, and Kbuild compiled `rt5677-spi.o` with
-`CONFIG_SND_SOC_RT5677_SPI=y`. |
-| 6.3 Equivalent fixes | No equivalent component cleanup was present.
-PCM `.close` already cancels work for a closing stream, but it cannot
-release a context allocated at card bind, including a bind where no
-stream ever opens. [Local PCM close](/home/sasha/linux-
-cve/sound/soc/codecs/rt5677-spi.c:112) |
+**Stable rules:**
+1. Obviously correct: PASS (reviewed, simple logic under an existing
+   lock).
+2. Real bug: PASS (code-verified UAF).
+3. Important: PASS (memory safety).
+4. Small: PASS (+18 lines).
+5. No new features: PASS (internal helper only).
+6. Applies: PASS.
 
-### Phase 7. Subsystem
+No exception category applies. Patches 1/3 and 3/3 are worth considering
+on their own merits, but this one does not depend on them.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. Its runtime scope is
-the Realtek RT5677 SPI audio component. |
-| 7.2 Activity | The latest 20 local `sound/soc/codecs` commits include
-power-down, unbind, clock, and control fixes. Blame establishes that
-this particular allocation predates that recent activity. |
-
-### Phase 8. Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Hardware- and configuration-specific. The local
-Broadwell RT5677 machine configuration selects `SND_SOC_RT5677_SPI` and
-uses the affected component. |
-| 8.2 Trigger | A successful component probe followed by card unbind
-while the SPI driver remains attached leaves one context retained.
-Rebinding repeats the allocation. Ordinary PCM open/close does not drive
-that cycle. The verified manual driver bind/unbind interfaces have mode
-`0200`. No unprivileged rebind path or field frequency was established.
-|
-| 8.3 Severity | **MEDIUM.** Retained kernel memory grows with
-successful bind/unbind cycles, and component teardown lacks a guarantee
-that private work has drained. The evidence does not establish an RT5677
-panic, OOM, or security incident. |
-| 8.4 Balance | **Moderate benefit, low regression risk.** The fix
-reclaims a repeatable leak and establishes a teardown guarantee for the
-affected hardware. The added lock is private to the driver and covers
-the hotword path and pointer withdrawal. Hardware timing remains the
-principal validation gap. |
-
-### Phase 9. Synthesis
-
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For backport:** confirmed local lifetime mismatch, a
-self-requeueing worker, correct ordering against its external producer,
-exact source match, successful build, and a passing callback smoke test.
-**Against:** narrow hardware population and a trigger tied to card
-lifecycle. **Unresolved:** physical RT5677 behavior, field frequency,
-and a concurrent in-kernel stress test. |
-| 9.2 Stable criteria | **1. Correct and tested — PASS** at source,
-build, and mocked callback level. Hardware validation remains open. **2.
-Real bug — PASS** because each completed cycle retains a context. **3.
-Important issue — PASS** for the repeatable kernel-resource leak and
-missing work teardown. **4. Small and contained — PASS**, one driver,
-+19/−2. **5. No new feature or API — PASS. 6. Applies locally — PASS**,
-exact preimage and successful compilation. |
-| 9.3 Exceptions | None needed. This is an ordinary driver resource-
-lifetime fix. |
-| 9.4 Decision | The verified leak and teardown ordering justify taking
-the upstream patch unchanged for this checkout. |
-
-### Verification
-
-- **Phase 1.** Read the full upstream commit with `git log` and `git
-  show`, checking its subject, body, author, committer, and all
-  trailers.
-- **Phase 2.** Inspected `git show --numstat --patch` and the complete
-  local probe, PCM close, worker, and hotword functions. Checked the
-  self-requeue contract against [workqueue
-  cancellation](/home/sasha/linux-cve/kernel/workqueue.c:4586).
-- **Phase 3.** Ran range-limited `git blame`, read the introducing diff,
-  and checked ancestry with `git merge-base --is-ancestor`. Examined
-  path-limited file, author, and function history and the [ASoC
-  maintainer entry](/home/sasha/linux-cve/MAINTAINERS:25662).
-- **Phase 4.** Ran `b4 dig -c`, `-a`, and `-w`. Read the v1 and v2
-  archive mailboxes, including the 28-message v2 thread. Some web
-  requests returned access errors and some `b4` searches returned HTTP
-  503. Direct mailbox downloads recovered both revisions. The successful
-  public-inbox subject search returned v1 and v2, and both targeted
-  stable searches returned “No results found.” The older WM8962 report
-  could not be fetched separately, so its testing evidence is attributed
-  to the v2 author.
-- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
-  direct source reads to trace [IRQ and resume
-  handling](/home/sasha/linux-cve/sound/soc/codecs/rt5677.c:5297), [card
-  cleanup](/home/sasha/linux-cve/sound/soc/soc-core.c:1944), [ALSA file
-  draining](/home/sasha/linux-cve/sound/core/init.c:590), [drvdata
-  accessors](/home/sasha/linux-cve/include/sound/soc-component.h:362),
-  and the [RT5514 sibling](/home/sasha/linux-
-  cve/sound/soc/codecs/rt5514-spi.c:255).
-- **Phase 6.** Confirmed the tag and Makefile version, compared blob
-  IDs, checked patch applicability, and searched local history for an
-  equivalent fix. Initial isolated-build attempts lacked host-tool and
-  scheduler inputs. After restoring those inputs from `HEAD`, Kbuild
-  succeeded and `nm` confirmed the new remove function in the object.
-  The working driver file stayed unchanged.
-- **Phase 7.** Read the latest 20 path-limited codec commits, the [codec
-  configuration](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:1898),
-  and the [Broadwell machine-driver selection](/home/sasha/linux-
-  cve/sound/soc/intel/boards/Kconfig:81).
-- **Phase 8.** Cross-checked [SPI component
-  registration](/home/sasha/linux-
-  cve/sound/soc/codecs/rt5677-spi.c:597), the [machine driver’s DSP
-  link](/home/sasha/linux-cve/sound/soc/intel/boards/bdw-rt5677.c:315),
-  [driver unbind permissions](/home/sasha/linux-
-  cve/drivers/base/bus.c:235), and [device-resource
-  release](/home/sasha/linux-cve/drivers/base/dd.c:594). No RT5677
-  device was available locally.
-- **Phase 9.** Read the [local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7). A host test
-  executed the three patched callback bodies with mocked allocation,
-  locking, drvdata, and workqueue services. It passed allocation failure
-  and 64 bind/remove cycles, including 32 bound hotword notifications,
-  64 post-remove notifications, and zero live contexts at completion.
-  This was a sequential lifecycle test. Hardware IRQ timing and
-  concurrent kernel execution remain unverified.
+## Verification
+- [Phase 1] Read the full message of mainline commit `02b1d5127f376` in
+  origin/master. Tags as listed; no Fixes, Cc: stable or Reported-by.
+- [Phase 2] Read `snd_opl3_kill_voice`, `snd_opl3_update_pitch`,
+  `snd_opl3_pitch_ctrl`, `snd_opl3_timer_func`, `snd_opl3_calc_pitch`
+  and both `free_port` callbacks in v7.3.6. Confirmed that the stale
+  `vp->chan` is dereferenced and that `snd_midi_channel_free_set()` does
+  a `kfree`.
+- [Phase 2] Confirmed the OSS port is created only at probe time
+  (`snd_opl3_init_seq_oss`) and not deleted on OSS close.
+- [Phase 3] `git blame` attributes the code to `1da177e4c3f41` and
+  `5b1646a8eceff0` (2005).
+- [Phase 3] `git show` on `a71cef6f64115` and `9194d8dd4196f`: separate
+  fixes, no dependency from this patch on them.
+- [Phase 3] `git apply --check` on v7.3.6 succeeds for this patch and
+  for patch 3/3.
+- [Phase 3] `merge-base --is-ancestor`: the commit is in v7.4-rc1.
+- [Phase 4] `b4 dig -a`: v2, v3 and v4 found. `b4 dig -m`: read
+  Takashi's "Applied all three patches now."
+- [Phase 4] Pulled the replies with `lei`: Sashiko's v3 finding (fixed
+  by the descending loop in v4) and Takashi's v1 reply.
+- [Phase 5] `seq_ports.c` `port_free()`: `private_free` runs after
+  `use_lock` is drained and subscribers are cleared, with no conflicting
+  locks held.
+- [Phase 5] Makefile: the new function and both callers are all in `snd-
+  opl3-synth`.
+- [Phase 6] `git describe`: v7.3.6.
+- Not verified: no runtime reproduction or KASAN run, and no compile
+  test. Whether the theoretical out-of-bounds index can actually happen
+  was not tested. Neither affects the verdict, which rests on the UAF
+  read confirmed from the code.
 
 **YES**
 
- sound/soc/codecs/rt5677-spi.c | 21 +++++++++++++++++++--
- 1 file changed, 19 insertions(+), 2 deletions(-)
+ sound/drivers/opl3/opl3_midi.c  | 15 +++++++++++++++
+ sound/drivers/opl3/opl3_oss.c   |  1 +
+ sound/drivers/opl3/opl3_seq.c   |  1 +
+ sound/drivers/opl3/opl3_voice.h |  1 +
+ 4 files changed, 18 insertions(+)
 
-diff --git a/sound/soc/codecs/rt5677-spi.c b/sound/soc/codecs/rt5677-spi.c
-index ebc527115ea50..0b2166082437d 100644
---- a/sound/soc/codecs/rt5677-spi.c
-+++ b/sound/soc/codecs/rt5677-spi.c
-@@ -58,6 +58,8 @@
+diff --git a/sound/drivers/opl3/opl3_midi.c b/sound/drivers/opl3/opl3_midi.c
+index 6d3c5b5a35ffc..de611214cdac3 100644
+--- a/sound/drivers/opl3/opl3_midi.c
++++ b/sound/drivers/opl3/opl3_midi.c
+@@ -632,6 +632,21 @@ static void snd_opl3_kill_voice(struct snd_opl3 *opl3, int voice)
  
- static struct spi_device *g_spi;
- static DEFINE_MUTEX(spi_mutex);
-+/* Serializes access to the DSP context against the exported hotword callback */
-+static DEFINE_MUTEX(dsp_lock);
- 
- struct rt5677_dsp {
- 	struct device *dev;
-@@ -380,8 +382,7 @@ static int rt5677_spi_pcm_probe(struct snd_soc_component *component)
- {
- 	struct rt5677_dsp *rt5677_dsp;
- 
--	rt5677_dsp = devm_kzalloc(component->dev, sizeof(*rt5677_dsp),
--			GFP_KERNEL);
-+	rt5677_dsp = kzalloc_obj(*rt5677_dsp);
- 	if (!rt5677_dsp)
- 		return -ENOMEM;
- 	rt5677_dsp->dev = &g_spi->dev;
-@@ -392,9 +393,23 @@ static int rt5677_spi_pcm_probe(struct snd_soc_component *component)
- 	return 0;
  }
  
-+static void rt5677_spi_pcm_remove(struct snd_soc_component *component)
++void snd_opl3_clear_voices(struct snd_opl3 *opl3)
 +{
-+	struct rt5677_dsp *rt5677_dsp =
-+			snd_soc_component_get_drvdata(component);
++	int i;
 +
-+	scoped_guard(mutex, &dsp_lock)
-+		snd_soc_component_set_drvdata(component, NULL);
-+
-+	cancel_delayed_work_sync(&rt5677_dsp->copy_work);
-+	mutex_destroy(&rt5677_dsp->dma_lock);
-+	kfree(rt5677_dsp);
++	guard(spinlock_irqsave)(&opl3->voice_lock);
++	/* A 4-op primary clears its higher-numbered partner's state. */
++	for (i = MAX_OPL3_VOICES - 1; i >= 0; i--) {
++		if (opl3->voices[i].state > 0)
++			snd_opl3_kill_voice(opl3, i);
++		opl3->voices[i].chan = NULL;
++		opl3->voices[i].note_off_check = 0;
++		opl3->voices[i].state = SNDRV_OPL3_ST_OFF;
++	}
 +}
 +
- static const struct snd_soc_component_driver rt5677_spi_dai_component = {
- 	.name			= DRV_NAME,
- 	.probe			= rt5677_spi_pcm_probe,
-+	.remove			= rt5677_spi_pcm_remove,
- 	.open			= rt5677_spi_pcm_open,
- 	.close			= rt5677_spi_pcm_close,
- 	.hw_params		= rt5677_spi_hw_params,
-@@ -579,6 +594,8 @@ void rt5677_spi_hotword_detected(void)
- 	if (!g_spi)
- 		return;
+ /*
+  * Release a note in response to a midi note off.
+  */
+diff --git a/sound/drivers/opl3/opl3_oss.c b/sound/drivers/opl3/opl3_oss.c
+index 6d39b2b77b80c..1f01d27955fe9 100644
+--- a/sound/drivers/opl3/opl3_oss.c
++++ b/sound/drivers/opl3/opl3_oss.c
+@@ -41,6 +41,7 @@ static void snd_opl3_oss_free_port(void *private_data)
+ {
+ 	struct snd_opl3 *opl3 = private_data;
  
-+	guard(mutex)(&dsp_lock);
-+
- 	rt5677_dsp = dev_get_drvdata(&g_spi->dev);
- 	if (!rt5677_dsp) {
- 		dev_err(&g_spi->dev, "Can't get rt5677_dsp\n");
++	snd_opl3_clear_voices(opl3);
+ 	snd_midi_channel_free_set(opl3->oss_chset);
+ }
+ 
+diff --git a/sound/drivers/opl3/opl3_seq.c b/sound/drivers/opl3/opl3_seq.c
+index 99d53dd1a36ea..1004a7df1b8cf 100644
+--- a/sound/drivers/opl3/opl3_seq.c
++++ b/sound/drivers/opl3/opl3_seq.c
+@@ -152,6 +152,7 @@ static void snd_opl3_synth_free_port(void *private_data)
+ {
+ 	struct snd_opl3 *opl3 = private_data;
+ 
++	snd_opl3_clear_voices(opl3);
+ 	snd_midi_channel_free_set(opl3->chset);
+ }
+ 
+diff --git a/sound/drivers/opl3/opl3_voice.h b/sound/drivers/opl3/opl3_voice.h
+index be9ccca2d9523..aa81512d23c9a 100644
+--- a/sound/drivers/opl3/opl3_voice.h
++++ b/sound/drivers/opl3/opl3_voice.h
+@@ -13,6 +13,7 @@ int snd_opl3_synth_use_inc(struct snd_opl3 * opl3);
+ void snd_opl3_synth_use_dec(struct snd_opl3 * opl3);
+ int snd_opl3_synth_setup(struct snd_opl3 * opl3);
+ void snd_opl3_synth_cleanup(struct snd_opl3 * opl3);
++void snd_opl3_clear_voices(struct snd_opl3 *opl3);
+ 
+ /* Prototypes for opl3_midi.c */
+ void snd_opl3_note_on(void *p, int note, int vel, struct snd_midi_channel *chan);
 -- 
 2.53.0
 
