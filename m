@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869109;
-	b=QaVf+dLE/JLItnP5v2soiTqib1ZzCF4jIcIg07MCSQwvJz8uYaF5Zcsxl8CliRke+v+A
-	 hfLkZ0PngEwHtznwt6NWxI8dNxghJdd6WZWGOPxtwej6DfwkeT3t2nHy1Aidaopn9UsvY
-	 /I4cuK/Yk6Ve5bi6ptcoMXYlkrAFcfuk5JUNX6MBzX2j2JNth6qp9I/EbDZoet1YIGD6l
-	 j/3vOnQKMVqf8OFB4sumUJdbcM3UVp/Q4uTd1KjlQV0GPUN/NDfW3HICRiVNaInm/Xhfr
-	 n6TrogBmK5Z+/Vf1sXeLcVcSLhn+w4pPXy9IQH+ttlILomLgL7LdfVUsNpb+YOeDbQg==
+	t=1797869111;
+	b=NC/Jq2aW/p2PpGqB/abE/HkE2RDRBlSojLXh5dboWYTfhYLsrIlh3sdFYrvckhANsELE
+	 1I+sF8ryb/B8sgzhXO837atBqORnd0eYMgcD/C1rdMnQMDwky0ZRl7P5/kWYUj3boSuTk
+	 xfeu7x+rz18LHOlRFa04H/4JwdbH6I+w2QgVqMAD4RktcOGV9urs7K9VqXQZJWEpcoHCo
+	 IUBU6IOnjipA5H9vtOw+IUA16ndOhpU5jZJ2h+dOFcx10W06XlZJLERCn2vaYbfF671/j
+	 OE7kQG/Sb8a0PcVizMAL+xVXGs4w0OOR0K33ZBCdVLR2WSFzQqcKh9sMYMDizWd5XIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869109;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869111;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=f+C9SwAs7V5Vd6JTzDY1P0yMRSEqP9NG7aZr8oJfnDk=;
-	b=Z+sz1evqaetXHpvLha0fsAxS1dgAzfbUFVOQ7aW5DxTisHGoQhSn9IrBeqEwNHGYN50x
-	 +vEVCsQKdY6r/L/zacgoyKVbI0V1RqXe3iwH0vTdnqLNGAgnBCSA0TzBDl0dcl1cF4pwT
-	 gPUp+WXr2LZWZmIT3fm4ALj20nRejCxjI0twsruqlocqnckkBRgYPZbaeJlhwxV5kDWyi
-	 KIqVp2yeac+nWu7WL5e8xio3KOW3WHe+uyAk/yl6wBGhtx2cxHs/C5o/Q2nSI0EYe/b9o
-	 28z+9cloUrH5RyQ1NTiUmaZZetbnCMAhywEItoiyi6RhPae4uRgi9POXp8/xNaSOkDQ==
+	bh=LLvx4TCPNF7hOK0RSHBRAhZkSdZlsqvM9oXFYKD0Kns=;
+	b=BFA+ACSXHDXXCHPNeI+5fS/SveW3QMyX+qJGP3IWNaAA7YKMMcQ/pQrcJJ42/gNusEdL
+	 HCf5+S53qOT8RJVby5yw4PmL0CZdNKCRE16jr1zTEYueUO3Vr1vE1OA/u/QCbRmVZDkyI
+	 kbvykoqqZf3bCs7c4PATV6RYV62F0xSqLS4ZMfKoMWmIQCaoV5p61AeIlGiPUaAjO+yps
+	 hUlrbma2p/mFGZixdqVnGOruuqWIRJgQlv2ae8SsXnOvVM9hkGBIhEcPdglo8kjJLRDuJ
+	 iKUvOtg0GnMBeLLC3XICTaG8d7ergig2I+sOyN8bPAUiMlklDtBsq3GkCOn2MxCCnMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T+iDgK10;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dqYo1lQd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1414F606A684;
-	Mon, 21 Dec 2026 16:05:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86A3E606A31A;
+	Mon, 21 Dec 2026 16:05:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T+iDgK10
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75D591F000DE;
-	Mon, 21 Dec 2026 16:05:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dqYo1lQd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA7821F000D9;
+	Mon, 21 Dec 2026 16:05:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869108;
-	bh=f+C9SwAs7V5Vd6JTzDY1P0yMRSEqP9NG7aZr8oJfnDk=;
+	s=korg; t=1797869111;
+	bh=LLvx4TCPNF7hOK0RSHBRAhZkSdZlsqvM9oXFYKD0Kns=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=T+iDgK10tpmVVYPoemrwon0gUMprHBREKq8sRbObfQe5TFdmeFrImCF+GS/wDit9T
-	 dmR99JQj4GXOxVIAWKvCk1iEMvpu8BSJGptI+h6X9dcwa3ztkfROxSZJ+nPrEHilhM
-	 OIR94HRCBFGAxfVOD71EZgpUQWBFrSsv0gtgqngA=
+	b=dqYo1lQdsEeAvutglMmni0qEf0gpG97+JlV1NXbwv2UFE3A3iDQFy1aGnZmd9tyBz
+	 85Y8QZkTmXv1AR2R6OoORtTUWbLuBWETZSfcaT3ZU1dCiJFk9Lv2RZgLHoTKv5IN+3
+	 +t3RD6f4OP1BWtfykn+ewQqTvBZi7njUhYtWrnn0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yuho Choi <oss.patchbox@gmail.com>,
-	Eric Farman <farman@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Andrey Derkach <gabin278@gmail.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 263/359] vfio/ccw: Flush notoper_work before returning from reset
-Date: Mon, 21 Dec 2026 16:52:43 +0100
-Message-ID: <20261221155112.157239080@linuxfoundation.org>
+Subject: [PATCH 7.3 264/359] pinctrl: qcom: lpass-lpi: Dont touch reserved pins
+Date: Mon, 21 Dec 2026 16:52:44 +0100
+Message-ID: <20261221155112.180429027@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -69,60 +68,162 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yuho Choi <oss.patchbox@gmail.com>
+From: Andrey Derkach <gabin278@gmail.com>
 
-[ Upstream commit 4f4cc34b3d23f1c1c92ac062de6a0a6ee919d63c ]
+[ Upstream commit c871c47ef4a324764275fe36e05b5cc92e73588d ]
 
-vfio_ccw_dma_unmap() is the DMA invalidation callback, which must unpin
-the pages covering the range before it returns.  It calls
-vfio_ccw_mdev_reset(), which raises a CLOSE event.
+Since commit a22d2598a563 ("dt-bindings: qcom: lpass-lpi-common: add
+reserved GPIOs property") an LPI pin controller can have
+gpio-reserved-ranges. On SDM670 phones such as the Pixel 3a these are
+the sensor pins, which the firmware protects: reading their registers
+hangs the bus and freezes the SoC. gpiolib leaves reserved lines alone,
+but the LPI driver still reads them from the GPIO debugfs dump and from
+the pinconf-groups debugfs file, and pinmux does not refuse to mux
+them.
 
-On the normal path fsm_close() calls cp_free() itself, so the pages are
-unpinned synchronously.  But if the subchannel cannot be disabled or
-quiesced, fsm_close() falls through to a NOT_OPER event.  Since commit
-0c11f61a876e ("s390/vfio_ccw: Move cp cleanup out of not operational"),
-fsm_notoper() only queues notoper_work, which is where cp_free() then
-runs.  That commit flushes the work in vfio_ccw_mdev_close_device() and
-vfio_ccw_mdev_release_dev(), but nothing waits for it on the reset
-path, so the callback returns with the pages still pinned.
+Do what pinctrl-msm does since commit 691bf5d5a7bf ("pinctrl: qcom:
+Don't allow protected pins to be requested") and
+commit 27030ff78772 ("pinctrl: qcom: fail to retrieve configuration
+from invalid pin groups"): refuse pinmux requests for reserved pins,
+fail pinconf reads of them and leave them out of the GPIO debugfs dump.
 
-Because notoper_work runs asynchronously, vfio_dma_do_unmap() can exhaust
-its 10 retries before cp_free() completes, hitting BUG_ON(++retries > 10)
-and taking the host down.  A further CLOSE cannot help either, as both
-CLOSE and OPEN are fsm_nop in the NOT_OPER state.
+Unlike pinctrl-msm, keep the reserved pins in a bitmap of the driver's
+own, filled from gpio-reserved-ranges before the pin controller is
+registered. The pin controller is registered before the GPIO chip is
+added and unregistered after it is removed. Before the GPIO chip is
+added, gpiochip_line_is_valid() treats every pin as valid, and after it
+is removed it uses the freed GPIO device.
 
-Flush notoper_work after the CLOSE event, as vfio_ccw_mdev_close_device()
-already does.  The flush returns immediately when the work was never
-queued, so the normal path is unaffected.
+Tested on the Xiaomi Mi 9 SE (SDM712), which reserves <0 18>, <26 6>:
+without this change reading /sys/kernel/debug/gpio freezes the SoC;
+with it the dump lists only GPIOs 18-25, and pinconf-groups shows the
+reserved groups without configs.
 
-Fixes: 0c11f61a876e ("s390/vfio_ccw: Move cp cleanup out of not operational")
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
-Reviewed-by: Eric Farman <farman@linux.ibm.com>
-Signed-off-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+Signed-off-by: Andrey Derkach <gabin278@gmail.com>
+Fixes: 6e261d1090d6 ("pinctrl: qcom: Add sm8250 lpass lpi pinctrl driver")
+Link: https://patch.msgid.link/20261205140200.1120850-1-gabin278@gmail.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/s390/cio/vfio_ccw_ops.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/pinctrl/qcom/pinctrl-lpass-lpi.c | 58 ++++++++++++++++++++++++
+ 1 file changed, 58 insertions(+)
 
-diff --git a/drivers/s390/cio/vfio_ccw_ops.c b/drivers/s390/cio/vfio_ccw_ops.c
-index 5ce91285c7d52..8e0a2edbd34ab 100644
---- a/drivers/s390/cio/vfio_ccw_ops.c
-+++ b/drivers/s390/cio/vfio_ccw_ops.c
-@@ -25,6 +25,14 @@ static int vfio_ccw_mdev_reset(struct vfio_ccw_private *private)
- 	 * and re-opening the mdev, return an error.
- 	 */
- 	vfio_ccw_fsm_event(private, VFIO_CCW_EVENT_CLOSE);
+diff --git a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c b/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
+index 5fd4a4eba654d..32a7c91326db3 100644
+--- a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
++++ b/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
+@@ -10,6 +10,7 @@
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
++#include <linux/property.h>
+ #include <linux/seq_file.h>
+ #include <linux/cleanup.h>
+ 
+@@ -36,6 +37,8 @@ struct lpi_pinctrl {
+ 	/* Protects from concurrent register updates */
+ 	struct mutex lock;
+ 	DECLARE_BITMAP(ever_gpio, MAX_NR_GPIO);
++	/* Pins in gpio-reserved-ranges, possibly protected by the firmware */
++	DECLARE_BITMAP(reserved, MAX_NR_GPIO);
+ 	const struct lpi_pinctrl_variant_data *data;
+ };
+ 
+@@ -167,7 +170,15 @@ static int lpi_gpio_set_mux(struct pinctrl_dev *pctldev, unsigned int function,
+ 	return pm_runtime_put_autosuspend(pctrl->dev);
+ }
+ 
++static int lpi_gpio_request(struct pinctrl_dev *pctldev, unsigned int offset)
++{
++	struct lpi_pinctrl *pctrl = pinctrl_dev_get_drvdata(pctldev);
 +
-+	/*
-+	 * A failed CLOSE leaves the FSM Not Operational and defers cp_free()
-+	 * to notoper_work. Wait for it, so the channel program pages are
-+	 * unpinned before this returns.
-+	 */
-+	flush_work(&private->notoper_work);
++	return test_bit(offset, pctrl->reserved) ? -EINVAL : 0;
++}
 +
- 	vfio_ccw_fsm_event(private, VFIO_CCW_EVENT_OPEN);
- 	if (private->state == VFIO_CCW_STATE_NOT_OPER)
- 		return -EINVAL;
+ static const struct pinmux_ops lpi_gpio_pinmux_ops = {
++	.request		= lpi_gpio_request,
+ 	.get_functions_count	= lpi_gpio_get_functions_count,
+ 	.get_function_name	= lpi_gpio_get_function_name,
+ 	.get_function_groups	= lpi_gpio_get_function_groups,
+@@ -185,6 +196,10 @@ static int lpi_config_get(struct pinctrl_dev *pctldev,
+ 	int pull;
+ 	int ret;
+ 
++	/* Reserved pins may be protected, reading them can hang the bus */
++	if (test_bit(pin, state->reserved))
++		return -EINVAL;
++
+ 	ret = lpi_gpio_read(state, pin, LPI_GPIO_CFG_REG, &ctl_reg);
+ 	if (ret)
+ 		return ret;
+@@ -450,10 +465,14 @@ static void lpi_gpio_dbg_show_one(struct seq_file *s,
+ 
+ static void lpi_gpio_dbg_show(struct seq_file *s, struct gpio_chip *chip)
+ {
++	struct lpi_pinctrl *pctrl = gpiochip_get_data(chip);
+ 	unsigned int gpio = chip->base;
+ 	unsigned int i;
+ 
+ 	for (i = 0; i < chip->ngpio; i++, gpio++) {
++		if (test_bit(i, pctrl->reserved))
++			continue;
++
+ 		lpi_gpio_dbg_show_one(s, NULL, chip, i, gpio);
+ 		seq_puts(s, "\n");
+ 	}
+@@ -474,6 +493,41 @@ static const struct gpio_chip lpi_gpio_template = {
+ 	.dbg_show		= lpi_gpio_dbg_show,
+ };
+ 
++/*
++ * gpiolib applies gpio-reserved-ranges to the GPIO chip's valid mask, but
++ * the GPIO chip is added after the pin controller is registered and
++ * removed before it is unregistered, so keep a copy for the pin controller.
++ */
++static int lpi_init_reserved_pins(struct lpi_pinctrl *pctrl)
++{
++	unsigned int npins = pctrl->data->npins;
++	int count, i, ret;
++
++	count = device_property_count_u32(pctrl->dev, "gpio-reserved-ranges");
++	if (count <= 0 || count % 2)
++		return 0;
++
++	u32 *ranges __free(kfree) = kcalloc(count, sizeof(*ranges), GFP_KERNEL);
++	if (!ranges)
++		return -ENOMEM;
++
++	ret = device_property_read_u32_array(pctrl->dev, "gpio-reserved-ranges",
++					     ranges, count);
++	if (ret)
++		return ret;
++
++	for (i = 0; i < count; i += 2) {
++		u32 start = ranges[i], len = ranges[i + 1];
++
++		if (start >= npins || len > npins - start)
++			continue;
++
++		bitmap_set(pctrl->reserved, start, len);
++	}
++
++	return 0;
++}
++
+ static int lpi_build_pin_desc_groups(struct lpi_pinctrl *pctrl)
+ {
+ 	int i, ret;
+@@ -519,6 +573,10 @@ int lpi_pinctrl_probe(struct platform_device *pdev)
+ 	pctrl->data = data;
+ 	pctrl->dev = &pdev->dev;
+ 
++	ret = lpi_init_reserved_pins(pctrl);
++	if (ret)
++		return ret;
++
+ 	pctrl->tlmm_base = devm_platform_ioremap_resource(pdev, 0);
+ 	if (IS_ERR(pctrl->tlmm_base))
+ 		return dev_err_probe(dev, PTR_ERR(pctrl->tlmm_base),
 -- 
 2.53.0
 
