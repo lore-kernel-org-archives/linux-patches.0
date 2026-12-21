@@ -1,62 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873843;
-	b=CvEzbmSxQc1xUm3BXCvZoSMVRt/Zm+HoV87iecOEyVxy0NNlVJ9dBiJqkgKQnJ3xRDw6
-	 dvPLg3MUqufcaTjZLhvq/AVM00Re43N+SrrC9TEUzpPtGSQWvJXjdFFQuciAVL4ycJX89
-	 zZeglL45/LbyKAoq/vzMDfdozvgZy5ssG/0J1MdQmisYmMoOwSc2BkvI7ErrloZhINr9p
-	 HBn75Rtax/6yidsq8WbcXxLcbZxX7LxPD2m9s9DmjiMngxRjPcHPkLQ8jOoFDgbV/unL3
-	 a39CiSa9t+c2dOli2OzSfFTVfwzvAwOy9R7QxW7AE4WMC9Mq6ZRcSmlPsOfOMSIR0hQ==
+	t=1797873845;
+	b=EwvWiYC/rYG8zVdZDnuuzLjoYlYlX0aXIUqGI6jJ3oxRfTmSw4p6GhnwIwbEgYrBElZc
+	 QZqJ5RB07d1oIEDHXO9Bl8hWmWs6SDaMNdGgfmupnRBk9UWBlKmhhuD3a/9N7WCNG25Ae
+	 X5LN/+mLcCCakyHAt8bFTu/qMDyP6p6606BQ6D9c61UqimWwZg9QftdGmOD05nnBjLR6L
+	 GYD1EDRDMDnuZH8vK2kI751qCJZZ+TZmby4G65vzmux4bO45O5LMRudDsZIZU+R3iB1rZ
+	 Z69ZvnV6WH0UVQnYrVyQfpOAwtOZYHuLWme9QHvYOITNocvQ9ysKTcdVA60EXi+SHJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873843;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873845;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=mvlUZznCoC1tRvDiE4FprKMFruxQGPg0LlWj2BcQP1g=;
-	b=U6YsdiEiopWipWthbci46DwcMcvfr1Y0TJ6l6pEkje3Yu4Dn+0s0MOU9heyfQLT04H2z
-	 xHCT0Czob8itJHZTyg47hUBvqL4bYD9N+Pswz6K9PkwjmbD+f7qtjI8Ru6QxzxUfCCRNr
-	 anicstRnXg5Cs8XQKAxJgUgFlhTFd9Tc+0mbh10401lzbSejqvukwM099sA/wKA7hrTA/
-	 dWjhEBVSXLRCQ/+tSo9EFI7xu/rskUxqiD561taFaFPoZqMCqPERKT179+l4pcLSNlDE1
-	 TjyudWhQphhgS93j0TgTEt7LmpA0hlH7woM93+M50rEZROpp1pbeuHy/wuJYS8afCAg==
+	bh=/+Um7TuujB529AnkZwDZBB87c+vqxGZrl+Fa0LfligU=;
+	b=hxkt+HyABEaalhiM1hh/v2DSakwu0tiOjj0fAozhQZL9PTQBkNgH/hw4H6CMDjXz7UKi
+	 P9lO18C84xp7f1CR3eeWqC26Wete6AOTHC1WQN7kL/Rnj3Ot/uIwKuVTOGE9haYIt7+fI
+	 pirhFgQrd1aCyoj7Q3tsUy1RsX4Qtvqopq5fAXHx8RIFfJT9Mv3slz3DbxxQYngU9T9QM
+	 aTbbnjheEac7T7c9mdrs5HOrHeK4lZFLWRjA8BJLo4QUDNi0VyJPqddF/RrwNj8w7rkkD
+	 n7wCqd2Snvp3AXeHuHEiymDSB8NGXswQLlgxBC0u8aNPjywbC3WQITtdd6UsXPseCvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G9yG0QXW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TYeaw4ws;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8883D60C0450;
-	Mon, 21 Dec 2026 17:24:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AB6E60C0472;
+	Mon, 21 Dec 2026 17:24:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G9yG0QXW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED1741F000DA;
-	Mon, 21 Dec 2026 17:24:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TYeaw4ws
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1582C1F000E7;
+	Mon, 21 Dec 2026 17:24:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873843;
-	bh=mvlUZznCoC1tRvDiE4FprKMFruxQGPg0LlWj2BcQP1g=;
+	s=k20260515; t=1797873845;
+	bh=/+Um7TuujB529AnkZwDZBB87c+vqxGZrl+Fa0LfligU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=G9yG0QXWcj5hb2JiV2I8KIYYXyVc5FED7bvingn6GbrkhNQMqayP6zuOteZpgmgUf
-	 vs0NtKNoc/1S3wMiz6eBFthVbcj2Ehv/+t0XotwJ8Q2joSmmr8GCwX4oi5QlMS6Je5
-	 N+Efucs09qYrq6+bqQCVNg5YFk6B8XKh4UzvqtCaLKXdC8jXIpHYO38FWarxCVWyQx
-	 Cmc0o7kW4VN3OUaY7Bhu/ChvzQHRIP/TqWVD4uEQDEwi01olpw/fGdB5wRlFR+jxzT
-	 o1MM3I7kTK0zBgR5d2s3drYglrUvRTL8ZCGynIk4DpHyj+NWm8YZfd+gXE9jRgJGCY
-	 oB2aizxLfNcbA==
+	b=TYeaw4wsaiEnQh9SlelQE132UwU9NBkAB9Z2/6Rg/DC3u6jG45fTixD7wZwwvtT3A
+	 KGov56mOn40oVs5JYlnT/4NCDEo/6tz7jnZ70Em7rpYUvMvIzi7HsOH0Dgt+MFwnhP
+	 yGUFvyJiRJpJLkIzmTLkVqsEV3i56NcOrr0+yuN9vllp4PSva3nb/Gy61VadfMArMg
+	 BUS/HmNKODOi444JCHQrXGyHsHdJmd+Z1PcESFellL6Ruw+YNmGAn1J6KEg4s5MrXM
+	 7te+CKG9t/TtJHJm1ktJpD0cKV0RVAR52p7Vc7wEW3PZJm6cyzM7zshc2ATA//0rYl
+	 WPf2iiebRd/FA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Yongzhao Chen <yongzhao.derek@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	f.fainelli@gmail.com,
-	olteanv@gmail.com,
+	johannes@sipsolutions.net,
 	davem@davemloft.net,
 	edumazet@google.com,
+	kuba@kernel.org,
 	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] net: dsa: qca8k: propagate MDIO errors
-Date: Mon, 21 Dec 2026 11:54:28 -0500
-Message-ID: <20261221171316.1184659-353-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] wifi: mac80211: mesh: fix path table generation counters
+Date: Mon, 21 Dec 2026 11:54:29 -0500
+Message-ID: <20261221171316.1184659-354-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,490 +74,404 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Yongzhao Chen <yongzhao.derek@gmail.com>
+From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit d11306ac26896ade50a0d706f781999eb2e37c5c ]
+[ Upstream commit ede3a3e0dadbf20c85bba9dca168cbdea8d7e6e7 ]
 
-qca8k_mii_write32() ignores errors from both 16-bit half-word writes.
-Its callers (register writes and read-modify-write helpers) then return
-the earlier successful page selection or read result, incorrectly
-reporting success even when writing the switch register failed.
+The mesh and MPP path generation counters (for netlink)
+are updated wrongly and sometimes unlocked. Fix those
+issues.
 
-Propagate write errors from both the low and high half-words through the
-regmap paths and internal MDIO master transactions. Attempt to clear
-MASTER_EN even if a transaction fails, preserving the initial error, and
-report a cleanup failure if the transaction itself succeeded. Preserve
-the existing Ethernet-to-MDIO fallback order.
-
-Propagate read errors through the internal and legacy MDIO bus callbacks
-instead of masking them as 0xffff. Returning 0xffff causes PHY
-read-modify-write callers to treat the failed read as valid register
-data, which can corrupt unrelated bits on writeback.
-
-Stop polling when reading the MDIO busy status fails, and return the
-error immediately. Because the read helper clears its output on failure,
-checking only the BUSY bit mistakes an unsuccessful read for transaction
-completion.
-
-Code inspection found these problems. Fault injection into a userspace
-model of the driver's functions reproduces them; the corresponding cases
-pass after this change.
-
-qca8k_mii_write32() has not returned write errors since its introduction
-in commit 6b93fb46480a ("net-next: dsa: add new driver for qca8xxx
-family").
-
-Signed-off-by: Yongzhao Chen <yongzhao.derek@gmail.com>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Link: https://patch.msgid.link/20261003172405.342-2-yongzhao.derek@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Assisted-by: LLM
+Link: https://patch.msgid.link/20261005224950.373dd5c1e46a.I29b95bc3f62b846084700599a261a203a6e459b4@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `d11306ac2689` to the checked-out **Linux
-v7.3.6** tree. A failed PHY read can become a successful write of
-incorrect register data. In a fault test using this checkout’s driver
-and phylib functions, clearing one bit after an injected `-EIO` changed
-a simulated register from `0x1234` to `0xffdf`. With the candidate
-applied, phylib returned `-EIO` and issued no write. The patch applies
-cleanly.
+Backport `ede3a3e0dadb` to the checked-out **v7.3.6** tree. Its mesh
+path dumps can give userspace the same generation number across a real
+deletion, so an incomplete dump can appear consistent. A failed deletion
+can also advance the generation and prompt an unnecessary retry. The
+patch applies cleanly. Six counter checks failed against the local code
+and passed with the patch.
 
-### Phase 1 — Commit message forensics
+## Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | `net: dsa: qca8k:` is the subsystem prefix. The verb is
-*propagate*. The stated intent is to deliver MDIO transaction failures
-to callers. |
-| 1.2 Tags | `Signed-off-by: Yongzhao Chen <yongzhao.derek@gmail.com>` ·
-`Reviewed-by: Andrew Lunn <andrew@lunn.ch>` · `Link:
-https://patch.msgid.link/20261003172405.342-2-yongzhao.derek@gmail.com`
-· `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. These are all four
+| 1.1 | **Subsystem** `wifi: mac80211: mesh`. **Action** `fix`. The
+stated intent is to correct the mesh and mesh proxy path generation
+counters exported through netlink. |
+| 1.2 | The complete trailers are `Assisted-by: LLM`, `Signed-off-by:
+Johannes Berg <johannes.berg@intel.com>`, and the [Link trailer to the
+original submission](https://patch.msgid.link/20261005224950.373dd5c1e46
+a.I29b95bc3f62b846084700599a261a203a6e459b4@changeid). There are no
+`Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc`
 trailers. |
-| 1.3 Body | The author identifies three false-success paths: dropped
-half-word write errors, failed PHY reads returned as `0xffff`, and
-failed BUSY reads interpreted as completion. The evidence cited is code
-inspection and userspace fault injection. The body names the original
-driver commit `6b93fb46480a` and gives no affected release number, field
-report, or crash trace. |
-| 1.4 Hidden fix | The fix is explicit. The important consequence behind
-“propagate” is that a caller can act on fabricated register data and
-overwrite unrelated bits. |
+| 1.3 | The author says the counters receive incorrect updates and some
+updates occur without locking. The message gives no affected version,
+reproducer, trace, or observed application failure. The specific user-
+visible consequence follows from the code and the documented netlink
+contract. |
+| 1.4 | This is an explicit bug fix. Moving the increments changes which
+operations userspace observes as table changes. |
 
-### Phase 2 — Diff analysis
+## Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `drivers/net/dsa/qca/qca8k-8xxx.c`, **29
-insertions and 24 deletions** across seven existing functions. |
-| 2.2 Before and after | `qca8k_mii_write32()` changes from `void` to
-`int`, returning the low-half error immediately or the high-half result.
-`qca8k_write_mii()` and `qca8k_regmap_update_bits_mii()` return that
-result. `qca8k_mdio_busy_wait()` stops on a failed status read and
-returns its errno. `qca8k_mdio_write()` and `qca8k_mdio_read()` check
-the command write before polling, attempt cleanup, and return a cleanup
-error only when the transaction succeeded. `qca8k_internal_mdio_read()`
-returns the fallback read result directly. The legacy callback delegates
-to it. |
-| 2.3 Mechanism | These are I/O error-handling bugs. The high-half read
-helper zeroes its output on error, which satisfies the old BUSY-clear
-test. Separately, `0xffff` is valid 16-bit data. Phylib treats it as a
-successful read and computes the next register value from it. |
-| 2.4 Quality and risk | The patch preserves lock scope, access order,
-and Ethernet-first fallback. A genuine `0xffff` read still succeeds. A
-failed high-half write can leave the low half written, so the guarantee
-is accurate failure reporting. One pre-existing hazard remains when page
-selection itself fails, discussed in Phase 4. |
+| 2.1 | One file, `net/mac80211/mesh_pathtbl.c`, with **12 insertions
+and 11 deletions** across four functions. |
+| 2.2 | **`mesh_path_add()`** previously incremented after unlocking,
+including when the hash lookup returned an existing path. It now
+increments under `walk_lock` only on insertion. **`mpp_path_add()`**
+previously incremented after any hash insertion attempt, including
+`-EEXIST` and other insertion errors. It now increments only on success,
+under the proxy table’s lock. **`__mesh_path_del()`** previously removed
+an entry without updating either generation. It now increments the
+generation of the table it removed the entry from. **`mesh_path_del()`**
+previously incremented the mesh generation even when `table_path_del()`
+returned `-ENXIO`. It now returns that result directly. Proxy entries
+flushed first are accounted for individually by the common deletion
+helper. |
+| 2.3 | There are two defects. First, the generation can change without
+a membership change or stay constant across one. Second, plain integer
+increments after unlocking allow concurrent writers to lose an
+increment. The deterministic accounting errors alone establish the bug.
+|
+| 2.4 | The new insertion conditions match the documented return values
+of both rhashtable helpers. All five callers of the common deletion
+helper hold the corresponding table’s `walk_lock`. The patch adds no
+lock acquisition or lock-order dependency. One limitation remains: the
+netlink reporting functions still read the counters under RCU without
+taking `walk_lock`. The verified improvement is correct, serialized
+writer accounting. [Insertion helper contracts](/home/sasha/linux-
+cve/include/linux/rhashtable.h:957) · [Deletion
+callers](/home/sasha/linux-cve/net/mac80211/mesh_pathtbl.c:854) ·
+[Reporting code](/home/sasha/linux-cve/net/mac80211/cfg.c:2991) |
 
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame and origin | The original driver, `6b93fb46480a`, logged
-write errors through a `void` helper. It first appeared in the v4.9
-development cycle. Blame traces the current split helper to
-`cfbd6de588ef`, the high-half poll to `a4165830ca23`, and the explicit
-`0xffff` conversion to `6cfc03b60220`. |
-| 3.2 Introducing commit | The candidate has no `Fixes:` trailer. I
-followed the body’s reference and verified that `6b93fb46480a` is an
-ancestor of local `HEAD`. An important intervening change,
-`6cfc03b60220`, deliberately restored `0xffff` for consistency between
-the internal and legacy callbacks. That explains the existing behavior.
-The local phylib consumer demonstrates its drawback. |
-| 3.3 File history | Recent local changes include fixed-link support and
-phylink updates. The candidate is the first of three upstream MDIO
-patches. The next two address separate failures. |
-| 3.4 Author | Yongzhao Chen authored all three MDIO patches. The scoped
-author search found no earlier commit by Chen under `drivers/net/dsa/`
-in local `HEAD`. `MAINTAINERS` lists Christian Marangi for QCA8K and
-reviewer Andrew Lunn for DSA. |
-| 3.5 Prerequisites | All required helpers and callback signatures exist
-locally. The upstream parent differs from the local driver only by a
-trailing comma in the device-match table. Neither later series patch is
-a prerequisite for this one. |
-
-### Phase 4 — Mailing list and external research
+## Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and review | `b4 dig` matched v3 patch 1/3 by patch ID.
-Its revision search returned v2 and v3. The retrieved correspondence
-also identified v1. V2 added two companion fixes after review. V3
-reordered declarations and targeted `net-next` after Andrew Lunn asked
-whether anyone had reported actual MDIO failures. The author knew of
-none. Lunn reviewed v3. I found no later revision or stable nomination
-in the retrieved threads. [V3 submission](https://lore.kernel.org/netdev
-/20261003172405.342-2-yongzhao.derek@gmail.com/) · [Lunn’s routing feedb
-ack](https://lore.kernel.org/netdev/12875133-1659-4507-a007-
-c3cfa425ec76@lunn.ch/) |
-| 4.2 Recipients | `b4 dig -w` confirmed that Christian Marangi, Andrew
-Lunn, Vladimir Oltean, Jakub Kicinski, other networking maintainers,
-original driver author John Crispin, `netdev`, and `linux-kernel` were
-included. Lunn supplied the review trailer. [Review reply](https://lore.
-kernel.org/netdev/314592e3-8c67-44e0-a4ce-08f5cb47fe50@lunn.ch/) |
-| 4.3 Reports and testing | The `Link:` leads to the submission. The
-author reported arm64 `W=1` builds and a fault model in which patch 1
-reduced failing cases from 15 to 10. A Redmi AX5400 with a QCA8337
-passed normal connectivity checks on v2. Its topology exercised normal
-paged register access. The internal MDIO master and management-Ethernet
-fault paths had model coverage only. Field incidence is unknown. [Series
-cover letter](https://lore.kernel.org/netdev/20261003172405.342-1-
-yongzhao.derek@gmail.com/) |
-| 4.4 Series context | `2fc23f832e30` prevents cleanup from writing to
-an unrelated register after failed page selection and invalidates the
-uncertain page cache. `fe0811dd1a33` fixes management-Ethernet polling
-so an error or timeout can reach fallback. Both problems predate this
-candidate. Patch 1 independently fixes failures once the MDIO path is in
-use. [Page-selection fix](https://lore.kernel.org/netdev/20261003172405.
-342-3-yongzhao.derek@gmail.com/) · [Ethernet polling fix](https://lore.k
-ernel.org/netdev/20261003172405.342-4-yongzhao.derek@gmail.com/) |
-| 4.5 Stable discussion | Targeted stable-list searches returned no
-matching discussion. The relevant reservation I could verify was Lunn’s
-question about field impact on `netdev`. His `Reviewed-by` establishes
-code review, not a stable endorsement. |
+| 3.1 | The defects have distinct origins. `f5ea9120be2e5` introduced
+the mesh generation and incremented it on a failed deletion in
+**v2.6.32**. `a2db2ed3fb7d3` introduced the proxy counter with a post-
+unlock increment in **v3.19**. `2bdaf386f99c` moved the counters into
+per-interface state. `60854fd94573` put the duplicate mesh insertion and
+failed proxy insertion on paths that advance their counters, and routed
+expiry through the uncounted common deletion helper, in **v4.7**. These
+commits are ancestors of local `HEAD`. |
+| 3.2 | There is no `Fixes` trailer to follow. The provenance above
+comes from line blame, historical diffs, and release-tag ancestry
+checks. |
+| 3.3 | Recent local changes cover RCU list insertion (`b143cc08a3a3d`),
+expiry (`97d85f1e43648`), and mesh path quotas (`a5f35d4b112af`,
+`7325a44474f20`). The relevant RCU insertion change is present locally.
+The candidate was submitted as patch 7 of 10. |
+| 3.4 | `MAINTAINERS` lists author Johannes Berg as the mac80211
+maintainer. His local subsystem history includes the RCU mesh insertion
+change and other mac80211 fixes. [Maintainer entry](/home/sasha/linux-
+cve/MAINTAINERS:15661) |
+| 3.5 | No missing prerequisite was found. The entire local file has the
+same Git blob ID as the candidate’s parent. No later change to this file
+appeared between the candidate and the inspected `origin/master`. |
 
-### Phase 5 — Code semantics and reachability
+## Phase 4 — Mailing list and testing
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | The seven modified functions are identified
-individually in step 2.2. `qca8k_legacy_mdio_read()` inherits the change
-through delegation. |
-| 5.2 Callers | `qca8k_bulk_gather_write()` calls `qca8k_write_mii()`.
-The regmap update callback calls `qca8k_regmap_update_bits_mii()`. Both
-use `qca8k_mii_write32()`, as does `qca8k_mdio_write()`. The internal
-PHY read/write callbacks call `qca8k_mdio_read()` and
-`qca8k_mdio_write()` on Ethernet failure. Both MDIO transactions use
-`qca8k_mdio_busy_wait()`. Driver setup registers either the internal or
-legacy bus callbacks. |
-| 5.3 Callees | The half-word helpers call the parent bus’s `read` and
-`write` methods. The busy wait uses `read_poll_timeout()`. The
-transaction helpers hold `bus->mdio_lock` across page selection,
-command, poll, and cleanup. The MDIO core documents these operations as
-sleepable. |
-| 5.4 Reachability | An administrator’s bridge VLAN change reaches DSA’s
-`port_vlan_add`, then `qca8k_port_vlan_add()`, switch register writes,
-and the MDIO fallback. On the PHY side, generic autonegotiation uses
-`phy_modify_changed()`, which reaches `__mdiobus_modify_changed()`. That
-function aborts on a negative read and can write back a value derived
-from any nonnegative read. [QCA8K VLAN callback](/home/sasha/linux-
-cve/drivers/net/dsa/qca/qca8k-common.c:1011) · [Phylib read-modify-
-write](/home/sasha/linux-cve/drivers/net/phy/mdio_bus.c:164) |
-| 5.5 Similar patterns | The driver’s ordinary register-read path
-already propagates MDIO errors. Its management-Ethernet busy poll has a
-related error test, addressed separately by `fe0811dd1a33`. |
+| 4.1 | `b4 dig` matched the patch by patch ID. `b4 dig -a` found v1
+only. The retrieved thread contains the cover letter and ten patches,
+with no review reply, objection, or stable nomination for patch 7.
+[Original submission](https://patch.msgid.link/20261005224950.373dd5c1e4
+6a.I29b95bc3f62b846084700599a261a203a6e459b4@changeid) |
+| 4.2 | `b4 dig -w` identified `linux-wireless@vger.kernel.org` and
+Johannes Berg’s submission and Intel addresses. The subsystem maintainer
+authored the patch. The thread provides no independent reviewer
+endorsement. |
+| 4.3 | The cover letter attributes the series to private Sashiko
+reports. The patch link leads to the submission. I found no public bug
+report giving an affected-user count, field severity, or reproducer.
+Separately, Syzbot CI records successful KASAN build, boot, and fuzz
+tests of the patched series with `CONFIG_MAC80211_MESH=y`. It does not
+identify a counter-specific test. [Cover letter](https://lore-
+kernel.gnuweeb.org/linux-
+wireless/20261005204950.2303430-12-johannes@sipsolutions.net/) · [CI res
+ults](https://ci.syzbot.org/series/5dd721f7-a757-4f1b-b23d-c244d79a4ec7)
+· [CI configuration](https://ci.syzbot.org/builds/d885a172-aeca-4183-
+8b0d-c5d7869905cb/config) |
+| 4.4 | Patch 2 of the series changed mesh list insertion to
+`hlist_add_head_rcu()`. The local tree contains that change as
+`b143cc08a3a3d`. Patch 7 can be taken independently here. |
+| 4.5 | A stable-archive mirror search for the subject from October 1
+through November 29, 2026 returned no results. A search for both counter
+names found older discussions about embedding the tables. I found no
+stable-specific technical objection or nomination for this fix. |
 
-### Phase 6 — Applicability to the checked-out tree
-
-| Step | Record: |
-|---|---|
-| 6.1 Local presence | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The local file contains the `void` write helper,
-unchecked command writes, BUSY-only test, and `0xffff` conversion.
-[Write helper](/home/sasha/linux-
-cve/drivers/net/dsa/qca/qca8k-8xxx.c:133) · [Busy
-wait](/home/sasha/linux-cve/drivers/net/dsa/qca/qca8k-8xxx.c:794) ·
-[Read callback](/home/sasha/linux-
-cve/drivers/net/dsa/qca/qca8k-8xxx.c:912) |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check` passed
-against the checkout. I also applied the upstream diff to a temporary
-copy of the local file and tested that result. No backport edits were
-necessary. |
-| 6.3 Equivalent fixes | A path-limited history search and direct
-inspection found no equivalent repair in local `HEAD`. The earlier
-`0xffff` compatibility change is present. |
-
-### Phase 7 — Subsystem context
+## Phase 5 — Code semantics and reachability
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL, hardware-specific.** The code manages
-Qualcomm Atheros DSA switches. The local match table covers QCA8327,
-QCA8328, QCA8334, and QCA8337. |
-| 7.2 Activity | The local QCA directory history shows ongoing fixed-
-link, LED, phylink, and locking work. The specific error-handling code
-has substantially older provenance, established by blame. |
+| 5.1 | The four modified functions are `mesh_path_add`, `mpp_path_add`,
+`__mesh_path_del`, and `mesh_path_del`. |
+| 5.2 | `mesh_path_add()` has five call sites in four functions:
+`ieee80211_add_mpath`, `hwmp_route_info_get` (twice),
+`hwmp_rann_frame_process`, and `mesh_nexthop_resolve`. `mpp_path_add()`
+is called by `ieee80211_rx_mesh_data`. `mesh_path_del()` is called by
+`ieee80211_del_mpath` and `ieee80211_build_hdr`. The five direct callers
+of `__mesh_path_del()` are `mesh_path_flush_by_nexthop`,
+`mpp_flush_by_proxy`, `table_flush_by_iface`, `table_path_del`, and
+`mesh_path_tbl_expire`. |
+| 5.3 | The add functions allocate a path, attempt hash insertion, and
+link a newly inserted entry into the list used for dumps. The common
+deletion helper unlinks from the list and hash, marks the path deleted,
+flushes the applicable fast-TX cache entry, and calls
+`mesh_path_free_rcu()`. These are the points where table membership
+actually changes. |
+| 5.4 | There are independent management and traffic paths.
+`NL80211_CMD_NEW_MPATH` reaches `ieee80211_add_mpath()` through
+cfg80211, while unicast mesh TX can reach the same writer through
+`mesh_nexthop_resolve()`. Mesh RX can learn proxy entries, and
+housekeeping expires entries from both tables. For observation,
+`GET_MPATH` and `GET_MPP` dumps look up entries by index and emit
+`pinfo->generation` as `NL80211_ATTR_GENERATION`. Removing an earlier
+entry between dump chunks can shift a later entry past the saved index.
+Without a generation change, userspace can miss that omission. [Indexed
+lookup](/home/sasha/linux-cve/net/mac80211/mesh_pathtbl.c:281) · [Dump
+and netlink encoding](/home/sasha/linux-cve/net/wireless/nl80211.c:9776)
+· [Userspace contract](/home/sasha/linux-
+cve/include/uapi/linux/nl80211.h:2043) |
+| 5.5 | A nearby example follows the same principle: cfg80211 BSS expiry
+holds `bss_lock` and advances `bss_generation` only when an entry was
+unlinked. [BSS expiry](/home/sasha/linux-cve/net/wireless/scan.c:470) |
 
-### Phase 8 — Impact and risk
+## Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Systems using `CONFIG_NET_DSA_QCA8K` and matching
-hardware. Switch-register operations and internal PHY operations are
-distinct exposure paths. The latter depends on the board’s PHY wiring. |
-| 8.2 Trigger | An MDIO access must fail while the driver is using that
-transport. PHY register corruption additionally requires a read-modify-
-write that proceeds to a successful write. The verified VLAN
-configuration path requires `CAP_NET_ADMIN`. I found no evidence
-establishing an unprivileged fault trigger or the frequency of hardware
-failures. |
-| 8.3 Severity | **HIGH for configuration integrity when triggered.**
-The test demonstrated an incorrect PHY register write and false success.
-It established neither a kernel crash nor a field outage. |
-| 8.4 Trade-off | The benefit is concrete on a failing bus. Regression
-risk is low but observable: callers that historically saw `0xffff` can
-now receive an error. For example, a Clause 22 scan can stop on certain
-bus errors. That behavior follows the documented MDIO interface. Normal
-reads, genuine all-ones data, Ethernet success, fallback success, and
-BUSY timeout retained their expected results in the local model. |
+| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. The
+local file contains the post-unlock increments at lines 728 and 774, the
+unconditional deletion increment at line 953, and the common deletion
+helper with no generation update. [Local path-table
+code](/home/sasha/linux-cve/net/mac80211/mesh_pathtbl.c:687) |
+| 6.2 | **Clean apply.** The local file and upstream parent both resolve
+to blob `0485a979b3c223d8bb10a21dc3d84d7cacb05ec4`. `git apply --check
+--verbose` succeeded. I compiled both versions of the translation unit
+with mesh enabled. |
+| 6.3 | The local file history and counter-write search show no
+equivalent repair. The checkout’s current `.config` disables mesh, so
+this configuration does not exercise the bug. The source tree supports
+mesh-enabled builds through `CONFIG_MAC80211_MESH`. [Build
+rule](/home/sasha/linux-cve/net/mac80211/Makefile:47) |
 
-### Phase 9 — Synthesis and stable rules
+## Phase 7 — Subsystem context
 
-**9.1 Record:** The strongest evidence for inclusion is the incorrect
-writeback demonstrated using local code, together with a clean
-application and independently useful error propagation. The strongest
-reasons for caution are the intentional historical sentinel, the
-maintainer’s field-impact question, and the limits of the hardware
-testing. The frequency of real MDIO faults and the number of affected
-users remain unverified.
+| Step | Record: |
+|---|---|
+| 7.1 | **IMPORTANT.** The change affects the mac80211 802.11s path
+tables and their cfg80211 reporting callbacks. Its scope is interfaces
+operating as mesh points. |
+| 7.2 | The subsystem is actively maintained. The most recent 20 local
+`net/mac80211` commits include mesh expiry, insertion, traffic handling,
+and other wireless fixes. Blame establishes that the counter defects
+predate this recent work. |
+
+## Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | The affected population is administrators and management
+software querying path tables on mac80211 mesh interfaces in mesh-
+enabled kernels. |
+| 8.2 | A missing-destination delete or a duplicate mesh add can produce
+a false generation change without any timing dependency. Expiry and
+flushes can cause missed changes. The snapshot consequence arises when
+membership changes during an indexed dump. Direct path-management and
+query commands require `CAP_NET_ADMIN` in the relevant network
+namespace. Normal mesh traffic and housekeeping can change the tables
+independently of those commands. Field frequency is unknown. [nl80211
+operation flags](/home/sasha/linux-cve/net/wireless/nl80211.c:19942) ·
+[Capability enforcement](/home/sasha/linux-
+cve/net/netlink/genetlink.c:1182) |
+| 8.3 | **MEDIUM.** The verified failure is incorrect management data. A
+consumer can accept an incomplete snapshot or retry a valid one. I found
+no evidence of a crash, packet loss, privilege escalation, or
+forwarding-table corruption caused by these counters. |
+| 8.4 | **Moderate benefit for affected users, low backport risk.** The
+fix restores a documented consistency signal during ordinary mesh
+operations. The implementation adds an integer increment inside existing
+writer critical sections and preserves the operation return values. |
+
+## Phase 9 — Synthesis
+
+**9.1 Record:** The strongest evidence for backporting is the
+deterministic failure against the exact local source, the documented
+userspace consequence, and the clean application of a single-file fix.
+The limits are the mesh-specific scope, the lockless reader side, and
+the absence of a live local radio test or measured field incidence.
 
 **9.2 Record:**
 
 | Stable criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | **PASS** | Source inspection, DSA
-maintainer review, author-reported builds and fault tests, and
-independent before/after tests against local source. |
-| Fixes a real user-affecting bug | **PASS** | The local phylib consumer
-wrote incorrect register data after a simulated transport error. The
-driver also lost errors on switch configuration writes. |
-| Important issue | **PASS** | Silent PHY configuration corruption and
-falsely acknowledged switch programming. |
-| Small and contained | **PASS** | 53 edited lines in one driver. The
-default three-line-context diff has 131 changed-plus-context lines,
-above the documented 100-line guideline. With one context line the same
-edit has 85 changed-plus-context lines and also passes `git apply
---check`. |
-| No new feature or API | **PASS** | The signature change is confined to
-a static helper. Existing callbacks use their documented errno
-convention. |
-| Applies to this tree | **PASS** | The upstream diff applied to the
-v7.3.6 source without modification. |
+| Obviously correct and tested | PASS | Insertion return values and
+deletion lock coverage match the new accounting. All nine focused checks
+passed after the fix. The mesh-enabled translation unit compiled, and
+upstream series CI passed. |
+| Fixes a real user-visible bug | PASS | The local code miscounts failed
+operations and misses actual removals. nl80211 exports that counter to
+userspace. |
+| Important issue | PASS | An incomplete path-table dump can pass the
+documented consistency check. This is a medium-severity correctness
+issue under the local stable rules. [Stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15) |
+| Small and contained | PASS | One file, four functions, 12 additions
+and 11 deletions. The ordinary three-context-line Git diff is 76 lines
+including headers. |
+| No new feature or API | PASS | The patch corrects the value of an
+existing netlink attribute. |
+| Applies to the local tree | PASS | Exact input blob match, successful
+apply check, and successful mesh-enabled compilation. |
 
-**9.3 Record:** No exception category is needed. This is a driver
-correctness fix.
+**9.3 Record:** No exception category applies. This qualifies as a
+runtime correctness fix.
 
-**9.4 Record:** The demonstrated writeback gives this patch standalone
-value for v7.3.6. The two later series members explain the remaining
-limits of MDIO error handling, but neither is needed to prevent the
-incorrect write demonstrated here.
+**9.4 Record:** Take the upstream change as written for v7.3.6. No
+prerequisite or backport adjustment is needed.
 
-### Verification
+## Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Matched the subject in path-limited upstream history. `git show`
-verified the full message, author, four trailers, and candidate
-identity. |
-| 2 | Inspected the upstream diff, `--numstat`, local half-word helpers,
-polling macro, and cleanup paths. Confirmed seven functions, one file,
-and `+29/−24`. |
-| 3 | Ran line-limited `git blame`, inspected the original and
-intervening commits, checked ancestry with `git merge-base --is-
-ancestor`, and searched file and author history with path restrictions.
-Release-tag checks place the original write bug after v4.8 and by
-v4.9-rc1. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. The first three identified
-the patch, revisions, and recipients. Direct web access failed, and `b4
--m` returned HTTP 503. `lei q --no-save` recovered eight v3 messages and
-18 messages across the revision threads. I read the cover letters,
-reviewer feedback, author replies, and follow-up patches. Two targeted
-stable-list searches returned zero messages. |
-| 5 | Semcode was unavailable. Traced callers directly through bridge,
-switchdev, DSA, QCA8K, regmap callbacks, and phylib. Checked the MDIO
-return contract, Clause 22 error handling, and the neighboring Ethernet
-poll. |
-| 6 | Checked `git describe HEAD`, the Makefile version, candidate
-ancestry, local file history, and the diff against the upstream parent.
-Verified clean application with both a dry run and a temporary copy. The
-checkout’s driver file remained unmodified. |
-| 7 | Read QCA Kconfig, Makefile, device-match table, and `MAINTAINERS`.
-Inspected the 20 most recent local QCA directory changes. |
-| 8 | Compiled the local and patched driver functions with the local
-polling macro and phylib modify helper against a scripted bus. **25
-expected observations passed on each version**, including the differing
-writeback result, cleanup-error precedence, and successful controls.
-These were userspace tests. Local kernel execution, on-device error
-injection, and field incidence remain unverified. [Test
-harness](/tmp/qca8k-stable-7.3.6-2rzE4oi4/model.py) |
-| 9 | Checked the local stable rules, verified mainline ancestry,
-counted changed and context lines, and weighed the demonstrated failure
-against the review and testing limits. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) |
+| 1 | Identified the checkout with `git describe HEAD`, `git rev-parse
+HEAD`, and the Makefile version fields. Matched the supplied subject
+using a file-scoped upstream search and read the complete commit and
+trailers with `git show`. The initial sandbox launch failed because
+`/tmp` had exhausted its inodes. The checkout checks succeeded on retry.
+|
+| 2 | Inspected `git show --numstat`, the full diff, both hash insertion
+helper contracts, and the lock scope at every deletion call site.
+Confirmed the four functions and the before/after behavior recorded
+above. |
+| 3 | Ran line-range `git blame`, file-scoped history and counter
+searches, historical `git show`, release-boundary and local `git merge-
+base --is-ancestor` checks, and author-scoped subsystem history. Read
+the mac80211 `MAINTAINERS` entry and checked subsequent upstream file
+history. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`; read the matched mail
+thread, cover letter, and archive search results. Direct lore web access
+failed, and one mirror query returned a bot challenge. The retrieved
+`b4` mailbox and alternate mirror queries supplied the thread and dated
+stable search. Read the Syzbot CI result and confirmed mesh was enabled
+in its patched configuration. |
+| 5 | With no semcode tool available, searched local definitions and
+callers and read the cfg80211 operations, traffic paths, housekeeping,
+all five deletion contexts, indexed dump loop, UAPI documentation, and
+BSS expiry comparison. |
+| 6 | Compared Git blob IDs, ran `git apply --check --verbose`, searched
+local file history for equivalent repairs, and compiled the base and
+patched translation units in temporary storage with mesh enabled. The
+target source file remained clean. |
+| 7 | Checked the mac80211 build rule, mesh callback registration,
+interface-type checks, maintainer entry, and latest 20 path-limited
+subsystem commits. |
+| 8 | Checked Generic Netlink permissions and ran a temporary userspace
+harness using the actual add and delete function bodies with mocked
+kernel helpers. The base passed **3/9**. It failed duplicate mesh add,
+duplicate proxy add, proxy insertion error, missing mesh delete,
+internal proxy delete, and internal mesh delete. The patched code passed
+**9/9**. This tested accounting branches; it did not exercise concurrent
+CPUs or live netlink traffic. |
+| 9 | Compared the implementation, scope, tests, and applicability with
+the local stable rules. Live mesh behavior, field incidence, and the
+frequency of concurrent lost increments remain unverified. The
+deterministic accounting failures and the documented dump contract
+support the decision independently. |
 
 **YES**
 
- drivers/net/dsa/qca/qca8k-8xxx.c | 53 +++++++++++++++++---------------
- 1 file changed, 29 insertions(+), 24 deletions(-)
+ net/mac80211/mesh_pathtbl.c | 23 ++++++++++++-----------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/net/dsa/qca/qca8k-8xxx.c b/drivers/net/dsa/qca/qca8k-8xxx.c
-index 4c928983b8623..43cc0396c0066 100644
---- a/drivers/net/dsa/qca/qca8k-8xxx.c
-+++ b/drivers/net/dsa/qca/qca8k-8xxx.c
-@@ -129,13 +129,16 @@ qca8k_mii_read32(struct mii_bus *bus, int phy_id, u32 regnum, u32 *val)
+diff --git a/net/mac80211/mesh_pathtbl.c b/net/mac80211/mesh_pathtbl.c
+index 0485a979b3c22..dcb0a58e0fa9c 100644
+--- a/net/mac80211/mesh_pathtbl.c
++++ b/net/mac80211/mesh_pathtbl.c
+@@ -711,8 +711,10 @@ struct mesh_path *mesh_path_add(struct ieee80211_sub_if_data *sdata,
+ 	mpath = rhashtable_lookup_get_insert_fast(&tbl->rhead,
+ 						  &new_mpath->rhash,
+ 						  mesh_rht_params);
+-	if (!mpath)
++	if (!mpath) {
+ 		hlist_add_head_rcu(&new_mpath->walk_list, &tbl->walk_head);
++		sdata->u.mesh.mesh_paths_generation++;
++	}
+ 	spin_unlock_bh(&tbl->walk_lock);
+ 
+ 	if (mpath) {
+@@ -725,7 +727,6 @@ struct mesh_path *mesh_path_add(struct ieee80211_sub_if_data *sdata,
+ 		new_mpath = mpath;
+ 	}
+ 
+-	sdata->u.mesh.mesh_paths_generation++;
+ 	return new_mpath;
+ }
+ 
+@@ -760,8 +761,10 @@ int mpp_path_add(struct ieee80211_sub_if_data *sdata,
+ 	ret = rhashtable_lookup_insert_fast(&tbl->rhead,
+ 					    &new_mpath->rhash,
+ 					    mesh_rht_params);
+-	if (!ret)
++	if (!ret) {
+ 		hlist_add_head_rcu(&new_mpath->walk_list, &tbl->walk_head);
++		sdata->u.mesh.mpp_paths_generation++;
++	}
+ 	spin_unlock_bh(&tbl->walk_lock);
+ 
+ 	if (ret) {
+@@ -771,7 +774,6 @@ int mpp_path_add(struct ieee80211_sub_if_data *sdata,
+ 		mesh_fast_tx_flush_addr(sdata, dst);
+ 	}
+ 
+-	sdata->u.mesh.mpp_paths_generation++;
  	return ret;
  }
  
--static void
-+static int
- qca8k_mii_write32(struct mii_bus *bus, int phy_id, u32 regnum, u32 val)
- {
--	if (qca8k_mii_write_lo(bus, phy_id, regnum, val) < 0)
--		return;
-+	int ret;
-+
-+	ret = qca8k_mii_write_lo(bus, phy_id, regnum, val);
-+	if (ret < 0)
-+		return ret;
- 
--	qca8k_mii_write_hi(bus, phy_id, regnum + 1, val);
-+	return qca8k_mii_write_hi(bus, phy_id, regnum + 1, val);
+@@ -833,10 +835,13 @@ static void __mesh_path_del(struct mesh_table *tbl, struct mesh_path *mpath)
+ 	spin_lock_bh(&mpath->state_lock);
+ 	WRITE_ONCE(mpath->flags, mpath->flags | MESH_PATH_DELETED);
+ 	spin_unlock_bh(&mpath->state_lock);
+-	if (tbl == &mpath->sdata->u.mesh.mpp_paths)
++	if (tbl == &mpath->sdata->u.mesh.mpp_paths) {
++		mpath->sdata->u.mesh.mpp_paths_generation++;
+ 		mesh_fast_tx_flush_addr(mpath->sdata, mpath->dst);
+-	else
++	} else {
++		mpath->sdata->u.mesh.mesh_paths_generation++;
+ 		mesh_fast_tx_flush_mpath(mpath);
++	}
+ 	mesh_path_free_rcu(tbl, mpath);
  }
  
- static int
-@@ -462,7 +465,7 @@ qca8k_write_mii(struct qca8k_priv *priv, uint32_t reg, uint32_t val)
- 	if (ret < 0)
- 		goto exit;
- 
--	qca8k_mii_write32(bus, 0x10 | r2, r1, val);
-+	ret = qca8k_mii_write32(bus, 0x10 | r2, r1, val);
- 
- exit:
- 	mutex_unlock(&bus->mdio_lock);
-@@ -492,7 +495,7 @@ qca8k_regmap_update_bits_mii(struct qca8k_priv *priv, uint32_t reg,
- 
- 	val &= ~mask;
- 	val |= write_val;
--	qca8k_mii_write32(bus, 0x10 | r2, r1, val);
-+	ret = qca8k_mii_write32(bus, 0x10 | r2, r1, val);
- 
- exit:
- 	mutex_unlock(&bus->mdio_lock);
-@@ -794,19 +797,18 @@ static int
- qca8k_mdio_busy_wait(struct mii_bus *bus, u32 reg, u32 mask)
+@@ -944,14 +949,10 @@ static int table_path_del(struct mesh_table *tbl,
+  */
+ int mesh_path_del(struct ieee80211_sub_if_data *sdata, const u8 *addr)
  {
- 	u16 r1, r2, page;
--	u32 val;
- 	int ret, ret1;
-+	u32 val;
- 
- 	qca8k_split_addr(reg, &r1, &r2, &page);
- 
--	ret = read_poll_timeout(qca8k_mii_read_hi, ret1, !(val & mask), 0,
-+	ret = read_poll_timeout(qca8k_mii_read_hi, ret1,
-+				ret1 < 0 || !(val & mask), 0,
- 				QCA8K_BUSY_WAIT_TIMEOUT * USEC_PER_MSEC, false,
- 				bus, 0x10 | r2, r1 + 1, &val);
- 
--	/* Check if qca8k_read has failed for a different reason
--	 * before returnting -ETIMEDOUT
--	 */
--	if (ret < 0 && ret1 < 0)
-+	/* Preserve an MDIO read error instead of treating it as ready. */
-+	if (ret1 < 0)
- 		return ret1;
- 
- 	return ret;
-@@ -817,8 +819,8 @@ qca8k_mdio_write(struct qca8k_priv *priv, int phy, int regnum, u16 data)
- {
- 	struct mii_bus *bus = priv->bus;
- 	u16 r1, r2, page;
-+	int ret, ret1;
- 	u32 val;
--	int ret;
- 
- 	if (regnum >= QCA8K_MDIO_MASTER_MAX_REG)
- 		return -EINVAL;
-@@ -836,14 +838,18 @@ qca8k_mdio_write(struct qca8k_priv *priv, int phy, int regnum, u16 data)
- 	if (ret)
- 		goto exit;
- 
--	qca8k_mii_write32(bus, 0x10 | r2, r1, val);
-+	ret = qca8k_mii_write32(bus, 0x10 | r2, r1, val);
-+	if (ret < 0)
-+		goto exit;
- 
- 	ret = qca8k_mdio_busy_wait(bus, QCA8K_MDIO_MASTER_CTRL,
- 				   QCA8K_MDIO_MASTER_BUSY);
- 
- exit:
- 	/* even if the busy_wait timeouts try to clear the MASTER_EN */
--	qca8k_mii_write_hi(bus, 0x10 | r2, r1 + 1, 0);
-+	ret1 = qca8k_mii_write_hi(bus, 0x10 | r2, r1 + 1, 0);
-+	if (!ret)
-+		ret = ret1;
- 
- 	mutex_unlock(&bus->mdio_lock);
- 
-@@ -855,8 +861,8 @@ qca8k_mdio_read(struct qca8k_priv *priv, int phy, int regnum)
- {
- 	struct mii_bus *bus = priv->bus;
- 	u16 r1, r2, page;
-+	int ret, ret1;
- 	u32 val;
--	int ret;
- 
- 	if (regnum >= QCA8K_MDIO_MASTER_MAX_REG)
- 		return -EINVAL;
-@@ -873,7 +879,9 @@ qca8k_mdio_read(struct qca8k_priv *priv, int phy, int regnum)
- 	if (ret)
- 		goto exit;
- 
--	qca8k_mii_write_hi(bus, 0x10 | r2, r1 + 1, val);
-+	ret = qca8k_mii_write_hi(bus, 0x10 | r2, r1 + 1, val);
-+	if (ret < 0)
-+		goto exit;
- 
- 	ret = qca8k_mdio_busy_wait(bus, QCA8K_MDIO_MASTER_CTRL,
- 				   QCA8K_MDIO_MASTER_BUSY);
-@@ -884,7 +892,9 @@ qca8k_mdio_read(struct qca8k_priv *priv, int phy, int regnum)
- 
- exit:
- 	/* even if the busy_wait timeouts try to clear the MASTER_EN */
--	qca8k_mii_write_hi(bus, 0x10 | r2, r1 + 1, 0);
-+	ret1 = qca8k_mii_write_hi(bus, 0x10 | r2, r1 + 1, 0);
-+	if (!ret)
-+		ret = ret1;
- 
- 	mutex_unlock(&bus->mdio_lock);
- 
-@@ -919,12 +929,7 @@ qca8k_internal_mdio_read(struct mii_bus *slave_bus, int phy, int regnum)
- 	if (ret >= 0)
- 		return ret;
- 
--	ret = qca8k_mdio_read(priv, phy, regnum);
+-	int err;
 -
--	if (ret < 0)
--		return 0xffff;
--
--	return ret;
-+	return qca8k_mdio_read(priv, phy, regnum);
+ 	/* flush relevant mpp entries first */
+ 	mpp_flush_by_proxy(sdata, addr);
+ 
+-	err = table_path_del(&sdata->u.mesh.mesh_paths, sdata, addr);
+-	sdata->u.mesh.mesh_paths_generation++;
+-	return err;
++	return table_path_del(&sdata->u.mesh.mesh_paths, sdata, addr);
  }
  
- static int
+ /**
 -- 
 2.53.0
 
