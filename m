@@ -1,63 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874389;
-	b=1T9YLEHARpT0I9jE9XyinNJ6OQnhkR5Y8qxmYR1/GLdCyNXXldjJpIqwi36XAblkG+gs
-	 Si2Lzwfd60pI+/UfvKWryN2isA/mviaTvg9FnRERL7BliKJ4r4zhpIJ23eaEpf6ovetvg
-	 RGk2PIvCKEvRgvvO+dxi7POavuWHJp2wGuY3HyNv8tmvmlLbeO7LX+TocTiBtEBibQ/S0
-	 lnnmEaTaIv8KAiEVD0EAcA+a8ZeBuUxQJYjv/K1wqMsP8BMH8O9roYNRKWvxhhSANAFBc
-	 zFfUr6RZjSfZHN8kybZV1CgEY6J8lTgB3UKl90KESHYn/nr6tRz/AFErb9puXaPQnXg==
+	t=1797874391;
+	b=M9u3a4ihZ95El6Tfx9Y+6nyHux2dQ4fuG2mHYsdoNqxrG/2l+vjf1ucyNmV+uKQ/uEhu
+	 z6dHUlQh7jH6uMHIp7esJyMb0RUrCECeYLk6IchE2wK/EWn03tZ6TrLs7aIgS9u7XNPdf
+	 BtmYMoPS+dM3yKfaU3kmcnSlL1BopUUXuz3QCgUtEiC3/qwuw84gzSk5PEsE8aX9Jxmu/
+	 lwEpipp9jda1nhYuRHqiRwueIu8IjNhV33ltwtr4/ddsvd9F5eh2hOkrX46nsw4Y2Tx+4
+	 LBV2WEuseDFwhESFtrLYswr25f35q7r16IeWrJtbmK01CLjXBlEJxNmDe+OUHNyKzwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874389;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874391;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=LOVB75rM+SI2EYCUW/Vt/5sQfTFYY+lHj6gg7+Vqfcw=;
-	b=VDPsSQBjI/bL06ezxRA939k/hJivcwSo9JnXg/pQkcoDOXTJu39Epe0dWRBZAVEwS9kk
-	 gyBWFyOncQx071L+u2Tb7viYpcwPMvRM4fa6Akxtq7VcRUBUK9kiCrCWnYInKFkinvSMK
-	 bcWKTF2J0dOKqUU2z+9kPsLJ+uAOQqYL4xQNl9N3I4I8ucgv0k5oUhH8Cf6dv+89/8w41
-	 db+4QC6TpIRO3m/MQtsjv0/Tfk7j7/becJqRYrNmkKYJeeqR1ElaLMbulo2rEPWOb1rTW
-	 SZVVIQodBmpZbO8rghMn2HJij2q6CER/bBksGW/wnAnHq+ZfqvSoo8hGUUZfPss9Zpg==
+	bh=/QM9CgWZ4+mdDPdaZU3vL5KZiHd/E2ejK1xDrFGgk30=;
+	b=BUGlTH80CKLi0YyWBxQ19Z693TIKkEAraK7rHUoxgjXAGIHmJDexAAImEbx5nEOXS116
+	 zi+dougF8cHV2X3XQvILAnCTuUo6SMv4Vs8mCFLQHnKQh/9OaGc6Sarq2kClZVTpNjxmp
+	 DqtLXZzEslCdY9zuAA5C20vjhFMW/Twz7tii4D7+jdwVVCgLVJ/4dBlMK01zrVE/WDJVO
+	 pcVL7b9yX2sxnzW7Y74u0slXmw91e8PeS0NoZcYtv2g3Y3OZnROaHthgNmVwpQcf/RQhK
+	 0EQPAOI71YL9CZZMF0Bz13jsRv+q4l0wCtLF7R7Mbu6BNLShiTjf5VL1J2BqqyehBsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oUPTSrWi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PsvtdZ+U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4DA1607B8F7;
-	Mon, 21 Dec 2026 17:33:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2A0A609DFB2;
+	Mon, 21 Dec 2026 17:33:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oUPTSrWi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C43F1F000DB;
-	Mon, 21 Dec 2026 17:33:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PsvtdZ+U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 734A31F000DA;
+	Mon, 21 Dec 2026 17:33:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874388;
-	bh=LOVB75rM+SI2EYCUW/Vt/5sQfTFYY+lHj6gg7+Vqfcw=;
+	s=k20260515; t=1797874390;
+	bh=/QM9CgWZ4+mdDPdaZU3vL5KZiHd/E2ejK1xDrFGgk30=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oUPTSrWinxpyp6SpPmpw20E8alsUgy/2OHkLzKQ1xkQaU1P7dCP9ws47hxI0RhCZZ
-	 I5k91vZN0NpJqkvzOueUx1V6FjqdaxrPE4W6fu2HdXfhJfiElFb5M05WandlQqyhHN
-	 U6tWtEQNDpR8pl184Ag6pfY5n105jTtocroLDxHkM4JND6Pu3tMSmv/HHiCx5S4TZ8
-	 3zfHW/yIRq6NLLXZPXfQaFaklWIy+6trUyNk5Do7sai6NxTwKd67wpcGiWRjOj66Qc
-	 PYXrOmTgxXP1P7WF72DQkrNvnPHUSawQRVS4CDvqXhcWFHOED1kB5Ebt1ANHuOi+OC
-	 Xm8Txw0G/j7hg==
+	b=PsvtdZ+UwS7raaeZ3aaX8P1KnCwKmvgbOH+2PejV71GDsNeJbZWs2C2ZoLIGMRaxv
+	 vrR9HBgnvXilXKZDafsia+2dgMznR9day1csAKTJZ8utClpV/xPDbBX6h84iliZX9r
+	 h/IuvHsW7i0DDIsKzZ9i3dAu9am12lF2ZCsQiaZhrC6mQqCDa5M87yYBf+MEXst/Ss
+	 PKIMqGPtl9sFoxFKQXs1roC6p6gZ/yyCSfTa1TMhRHkPr2fjON+NEGyuMvMtx68vTe
+	 3L+IOFsVQfse3g3CSKMf2+cs62oCyJFMnazKfMi8R1xRvI7AbliaqmwnVWtTi1Ajv8
+	 JZcD6LN2TUzEw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Linus Torvalds <torvalds@linux-foundation.org>,
-	Mani Tofigh <mt4022@columbia.edu>,
-	Oleg Nesterov <oleg@redhat.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
+Cc: Shaoyun Liu <shaoyun.liu@amd.com>,
+	Hawking Zhang <Hawking.Zhang@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	viro@zeniv.linux.org.uk,
-	linux-fsdevel@vger.kernel.org,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] eventpoll: don't claim real exclusivity for EPOLLEXCLUSIVE
-Date: Mon, 21 Dec 2026 11:59:10 -0500
-Message-ID: <20261221171316.1184659-635-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: move tlb invalidation to mes sched pipe
+Date: Mon, 21 Dec 2026 11:59:11 -0500
+Message-ID: <20261221171316.1184659-636-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,320 +75,303 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Linus Torvalds <torvalds@linux-foundation.org>
+From: Shaoyun Liu <shaoyun.liu@amd.com>
 
-[ Upstream commit ad692c9e3ea3a72659ae8e695bfb52cc104c5631 ]
+[ Upstream commit 485a873e7a971b516c78fcdea17a6b0990fdcd7e ]
 
-An EPOLLEXCLUSIVE entry that wakes an epoll_wait()er returns 1, and
-because it was queued as an exclusive waiter that stops the wakeup walk.
+The heavy weight shootdown need special handling in MES sched pipe
 
-But nothing makes the epoll user consume the event: it may be killed,
-time out, pick another ready fd, or just not read.  Anything queued
-behind the entry - a blocked pipe reader, an accept()er, a recv()er -
-then sleeps with the event pending.
-
-Queue it with WQ_FLAG_POLL_EXCLUSIVE instead: still only one epoll
-instance is woken per wakeup, but real waiters are not skipped.
-
-Reported-by: Mani Tofigh <mt4022@columbia.edu>
-Reviewed-by: Oleg Nesterov <oleg@redhat.com>
-Cc: Christian Brauner <brauner@kernel.org>
-Cc: Ingo Molnar <mingo@redhat.com>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: Juri Lelli <juri.lelli@redhat.com>
-Cc: Vincent Guittot <vincent.guittot@linaro.org>
-Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Shaoyun Liu <shaoyun.liu@amd.com>
+Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This is a lost-wakeup fix for `EPOLLEXCLUSIVE` on the 7.3.6 tree. It
-belongs in this tree: the bug is present in v7.3.6, and the wait-queue
-flag it uses is already in this checkout.
+The buggy pipe selection is still in this 7.3.6 tree, and the change is
+a small routing fix for GFX 12.1 TLB shootdown. It should be backported
+here.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1:** Record: [fs/eventpoll] [don't claim] EPOLLEXCLUSIVE must
-not take a real exclusive wakeup slot.
+**Step 1.1.** Record: [drm/amdgpu] [move] TLB invalidation from the MES
+KIQ pipe to the MES scheduler pipe on GFX 12.1.
 
-**Step 1.2:** Record: Reported-by: Mani Tofigh <mt4022@columbia.edu>.
-Reviewed-by: Oleg Nesterov <oleg@redhat.com>. Cc: Christian Brauner,
-Ingo Molnar, Peter Zijlstra, Juri Lelli, Vincent Guittot. Signed-off-by:
-Linus Torvalds. No Fixes: tag (expected for this review). The original
-posting also Cc'd stable@vger.kernel.org and was sent as patch 3/7.
+**Step 1.2.** Tags present:
+- Signed-off-by: Shaoyun Liu (author)
+- Reviewed-by: Hawking Zhang
+- Signed-off-by: Alex Deucher (amdgpu maintainer)
 
-**Step 1.3:** Record: An `EPOLLEXCLUSIVE` wait entry returns 1 from its
-wake function and, queued with `WQ_FLAG_EXCLUSIVE`, stops the exclusive
-wakeup walk. Userspace is not required to consume the event (kill,
-timeout, another ready fd, or no read). A later exclusive waiter — pipe
-reader, `accept()`, `recv()` — then sleeps with the event still pending.
-The fix queues the epoll entry with `WQ_FLAG_POLL_EXCLUSIVE` so only one
-epoll instance is woken, without skipping real waiters. No kernel
-version range is stated.
+No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. That absence
+is expected for this review and is not a negative signal. Sasha Levin’s
+sign-off is ignored.
 
-**Step 1.4:** Record: Not a disguised cleanup. The subject and body
-describe a lost wakeup.
+**Step 1.3.** Record: Heavyweight GPU TLB shootdown on GFX 12.1 must be
+handled by the MES scheduler pipe. The message does not include a stack
+trace, oops, or version range. The inline comment says
+`MES_MISC_OP_WRM_REG_WR_WAIT` is the TLB-invalidation op and must use
+the scheduler pipe on gfx_12_1.
+
+**Step 1.4.** Record: This is a hidden correctness fix. “Need special
+handling” means the current pipe is the wrong firmware queue for that
+operation.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1:** Record: `fs/eventpoll.c`, +2/−3, function
-`ep_ptable_queue_proc` only. Single-file surgical change.
+**Step 2.1.** Record: `drivers/gpu/drm/amd/amdgpu/mes_v12_1.c` only.
+About +3/−2. Functions: `mes_v12_1_misc_op`, `mes_v12_1_inv_tlbs_pasid`.
+Single-file surgical change.
 
-**Step 2.2:** Record: Before, `EPOLLEXCLUSIVE` called
-`add_wait_queue_exclusive()` (sets `WQ_FLAG_EXCLUSIVE`, tail insert);
-otherwise `add_wait_queue()`. After, the exclusive case only sets
-`WQ_FLAG_POLL_EXCLUSIVE`, and both cases call `add_wait_queue()`.
-`add_wait_queue()` clears `WQ_FLAG_EXCLUSIVE` and does not clear
-`WQ_FLAG_POLL_EXCLUSIVE`. This is the `EPOLL_CTL_ADD` registration path,
-not an error path.
+**Step 2.2.**
+- `mes_v12_1_misc_op`: with unified MES, every misc op was sent to
+  `AMDGPU_MES_KIQ_PIPE`. After the change, `MES_MISC_OP_WRM_REG_WR_WAIT`
+  stays on `AMDGPU_MES_SCHED_PIPE`. Other ops still use KIQ.
+  `MES_MISC_OP_SET_SHADER_DEBUGGER` already forces the scheduler pipe
+  later in the switch.
+- `mes_v12_1_inv_tlbs_pasid`: the `MES_SCH_API_INV_TLBS` packet was
+  submitted on `AMDGPU_MES_KIQ_PIPE`. It is now submitted on
+  `AMDGPU_MES_SCHED_PIPE`. The coop-mode master-XCC lookup already
+  indexed `MES_PIPE_INST(xcc_id, AMDGPU_MES_SCHED_PIPE)`, so the submit
+  pipe now matches that index.
 
-**Step 2.3:** Record: Logic / lost-wakeup fix. `ep_poll_callback()`
-returns 1 for a matching `EPOLLEXCLUSIVE` event while `ep->wq` is
-active. `__wake_up_common()` treats a positive return from a
-`WQ_FLAG_EXCLUSIVE` entry as “this waiter consumed the event” and stops
-after `nr_exclusive` such successes. Normal `wake_up()` /
-`__wake_up_sync_key()` use `nr_exclusive == 1`. The epoll entry was
-consuming that slot without consuming the data. `WQ_FLAG_POLL_EXCLUSIVE`
-still wakes only the first accepting poll waiter (`poll_woken`) but does
-not decrement `nr_exclusive` and does not stop the walk, so one real
-exclusive waiter still runs. `nr_exclusive == 0` (wake-all, including
-`POLLFREE`) still calls every entry.
+**Step 2.3.** Record: Logic/hardware-routing fix. GFX 12.1 TLB
+invalidation (register write-wait shootdown and the PASID `INV_TLBS`
+API) was queued to the KIQ pipe. Firmware requires the scheduler pipe
+for heavyweight shootdown (`flush_type` 2 in `struct INV_TLBS`).
 
-**Step 2.4:** Record: The change matches the wake-walk added for this
-flag. It keeps one-epoll wakeup and stops epoll from eating the real
-slot. Regression risk is low: extra wakeups are the blocked consumer
-that was previously skipped. No API, lock, or data-structure change.
-Author said he did not runtime-test the epoll path; Oleg reviewed this
-exact diff.
+**Step 2.4.** Record: The change is minimal and matches an existing
+exception in the same function. It does not change the packet contents,
+only the destination ring. Regression risk is low: the scheduler pipe
+already executes these ops when unified MES is off, and this file is
+only installed for GC 12.1.0. Side effect: `amdgpu_mes_hdp_flush()` also
+uses `WRM_REG_WR_WAIT`, so HDP flush moves to the scheduler pipe as
+well. That matches the readiness check in `amdgpu_kiq_hdp_flush()`,
+which already tests `mes.ring[0]` (scheduler pipe).
 
 ## Phase 3: Git history
 
-**Step 3.1:** Record: Buggy `add_wait_queue_exclusive()` path is in
-v7.3.6 at `fs/eventpoll.c`. `EPOLLEXCLUSIVE` was added by
-`df0108c5da561` (2016-01-20), which is an ancestor of v7.3.6.
-`ep_poll_callback()` in v7.3.6 already returns `ewake = 1` for a
-matching exclusive event.
+**Step 3.1.** Record: `git blame` shows the misc-op KIQ choice comes
+from `e220edf2d6fd6d` (“drm/amdgpu/mes_v12_1: initial support”,
+committed 2025-12-08). The `INV_TLBS` KIQ submit comes from
+`d0c989a0aad3f` (“Use the MES INV_TLBS API for tlb invalidation on
+gfx12_1”, committed 2026-01-05). Both are ancestors of HEAD.
 
-**Step 3.2:** Record: No Fixes: tag. Not applicable.
+**Step 3.2.** No Fixes: tag. The introducing commits are in this tree
+(`git merge-base --is-ancestor` succeeded for both).
 
-**Step 3.3:** Record: This is patch 3/7. The required predecessor is
-`367ca6b6606c5` (“sched/wait: add WQ_FLAG_POLL_EXCLUSIVE for user space
-waiters”, upstream `0694c8f58a54`), which is the parent of this change
-in this checkout. It defines `WQ_FLAG_POLL_EXCLUSIVE` (0x20) and teaches
-`__wake_up_common()`. Later series patches (io_uring conversion, always-
-queue-at-tail, helper removal) are not in this checkout and are not
-required for this hunk. No follow-up commit after this one touches
-`fs/eventpoll.c` or `kernel/sched/wait.c` on this branch.
+**Step 3.3.** Recent history on this file includes `6a42895ac1b71`,
+which intentionally used KIQ (pipe 1) to distribute invalidations across
+XCCs. This commit moves the heavyweight path back to the scheduler pipe.
+It does not depend on that distribution change; it only replaces the
+pipe argument. Standalone, not “patch X/Y” in the subject. A same-day
+mail batch also contained an unrelated writeback-slot fix and a KFD
+teardown fix; neither is a prerequisite.
 
-**Step 3.4:** Record: Author is Linus Torvalds. Reviewer Oleg Nesterov
-is the wait-queue reviewer on the thread. Same reporter and reviewer on
-the flag commit.
+**Step 3.4.** Shaoyun Liu wrote the GFX 12.1 `INV_TLBS` support and the
+XCC distribution change. Hawking Zhang reviewed the original MES 12.1
+bring-up and this patch. Alex Deucher committed it.
 
-**Step 3.5:** Record: Standalone against vanilla v7.3.6 it does not
-build: v7.3.6 `include/linux/wait.h` has no `WQ_FLAG_POLL_EXCLUSIVE`. In
-this checkout the flag and the wake-walk are present via the parent
-commit, and `add_wait_queue()` preserves that flag. The eventpoll
-context in v7.3.6 matches the diff, so the hunk itself applies once the
-flag exists.
+**Step 3.5.** No referenced prerequisite. `MES_MISC_OP_WRM_REG_WR_WAIT`,
+`AMDGPU_MES_SCHED_PIPE`, and
+`mes_v12_1_submit_pkt_and_poll_completion()` all exist here. The patch
+is standalone.
 
 ## Phase 4: Mailing list
 
-**Step 4.1:** Record: https://lore.kernel.org/all/CAHk-=wgFnKO_O0fR_-
-O+i5yUGaDcz8_HwpM5QiLM4jPFYZb41Q@mail.gmail.com/ — `[PATCH 3/7]`,
-2026-11-24, in Linus’s wait-queue series. Cover note: https://lore.kerne
-l.org/all/CAHk-
-=wgYc9vFEmyV0Ch_e49j6GOhUCMQMnMV4f1FLLvumZOmRw@mail.gmail.com/. Linus
-called the epoll and io_uring changes real bugfixes and said he would
-rather backport the series than leave the lost wakeups. He wrote that he
-had not tested the epoll or io_uring sides. Oleg’s reply
-(https://lore.kernel.org/all/awbMwBDP9TsJBmzV@redhat.com/) noted gmail
-line-wrap made `git am` fail, and gave `Reviewed-by:` on this diff. No
-NAK. The committed diff matches the reviewed one. stable@vger.kernel.org
-was on the Cc list.
+**Step 4.1.** `b4 dig` against the related in-tree commit failed (lore
+returned an error). Lore search via fetch returned 403. A web mirror of
+the 2026-08-21 submission by Alex Deucher shows the same diff, the same
+Reviewed-by, and no replies, NAKs, or later revisions. The committed
+text is the submitted text.
 
-**Step 4.2:** Record: To Oleg Nesterov. Cc included Jens Axboe, Peter
-Zijlstra, Ingo Molnar, Christian Brauner, linux-fsdevel, linux-kernel,
-and stable@vger.kernel.org.
+**Step 4.2.** Recipients could not be retrieved (`b4 dig -w` needs the
+commit object; this commit is not in the tree). The sign-off chain is
+author, Hawking Zhang, Alex Deucher.
 
-**Step 4.3:** Record: Reported by Mani Tofigh. The failure mode in the
-message is a blocked pipe reader, `accept()`, or `recv()` left asleep.
-Those are exclusive waiters in this tree:
-`wait_event_interruptible_exclusive()` in `fs/pipe.c`,
-`prepare_to_wait_exclusive()` in `inet_csk_wait_for_connect()`, and
-`prepare_to_wait_exclusive()` in `__skb_wait_for_more_packets()`.
+**Step 4.3.** No bug-report Link or Reported-by. No syzbot report.
 
-**Step 4.4:** Record: Series order is sctp write-space wakeup, add
-`WQ_FLAG_POLL_EXCLUSIVE`, this eventpoll patch, the same change for
-io_uring, then tail-queue cleanups. Only the flag commit is a
-prerequisite. io_uring in this tree still calls
-`add_wait_queue_exclusive()`; that sibling bug is unchanged by this
-patch.
+**Step 4.4.** The mirror grouped this with two unrelated patches sent
+the same day. This change does not depend on them.
 
-**Step 4.5:** Record: Linus’s cover letter argues for backporting the
-series. No later stable rejection was found.
+**Step 4.5.** No stable-list discussion found. Lore stable search was
+not possible (lore fetch failed).
 
-## Phase 5: Code paths
+## Phase 5: Call paths
 
-**Step 5.1:** Record: `ep_ptable_queue_proc` modified. Behavior depends
-on `ep_poll_callback` and `__wake_up_common`.
+**Step 5.1.** Functions changed: `mes_v12_1_misc_op`,
+`mes_v12_1_inv_tlbs_pasid`.
 
-**Step 5.2:** Record: `ep_ptable_queue_proc` is installed from
-`ep_insert()` via `init_poll_funcptr()` and reached from
-`epoll_ctl(EPOLL_CTL_ADD)` when `EPOLLEXCLUSIVE` is set. `EPOLL_CTL_MOD`
-of that flag is rejected. Wakeups come from the target file (`wake_up` /
-`wake_up_interruptible_sync_poll`, both `nr_exclusive == 1`).
+**Step 5.2.** `misc_op` is `mes_v12_1_funcs.misc_op`.
+`MES_MISC_OP_WRM_REG_WR_WAIT` is issued by
+`amdgpu_mes_reg_write_reg_wait()`, used by:
+- `amdgpu_gmc_fw_reg_write_reg_wait()` → `gmc_v12_1_flush_gpu_tlb()`
+  (VMID TLB flush, invalidate engine 17)
+- `amdgpu_mes_hdp_flush()` → `amdgpu_kiq_hdp_flush()`
 
-**Step 5.3:** Record: Allocates a poll-wait entry, sets
-`ep_poll_callback`, and queues it. The callback returns 1 only when the
-epoll wait queue is active and the event matches, which is what used to
-stop the exclusive walk.
+`invalidate_tlbs_pasid` is called from `gmc_v12_1_flush_gpu_tlb_pasid()`
+when unified MES is on, `mes.ring[0]` is ready, and scheduler firmware
+is at least 0x6f. That GMC hook is `amdgpu_gmc_flush_gpu_tlb_pasid()`,
+used by `amdgpu_vm_flush_compute_tlb()` and `amdgpu_tlb_fence_work()`.
 
-**Step 5.4:** Record: Reachable from userspace `epoll_ctl` plus any
-exclusive blocking reader on the same file (pipes, accept, datagram
-recv). Not a theoretical helper.
+**Step 5.3.** Both paths end in
+`mes_v12_1_submit_pkt_and_poll_completion()`, which waits up to 2100 ms
+and logs `MES(%d, %d) failed to respond` on timeout.
+`gmc_v12_1_flush_gpu_tlb_pasid()` ignores the return value.
 
-**Step 5.5:** Record: `io_uring/poll.c` still uses
-`add_wait_queue_exclusive()` for `EPOLLEXCLUSIVE`. Same class of bug,
-separate patch, not introduced or fixed here.
+**Step 5.4.** Reachable from GPU VM use. `amdgpu_tlb_fence_work()`
+passes `flush_type` 2. `struct INV_TLBS` documents that as heavyweight.
+`amdgpu_uni_mes` defaults to 1, and GC 12.1.0 sets `enable_uni_mes` from
+that, so the KIQ route is the default. Any process that can submit GPU
+work can hit a TLB flush. Not an unprivileged host-kernel privilege
+escalation; it is the normal GPU map/unmap path.
+
+**Step 5.5.** `mes_v12_0_inv_tlbs_pasid()` still submits to KIQ. The
+comment limits the requirement to gfx_12_1, and this file is only bound
+for `IP_VERSION(12, 1, 0)`. No sibling change is required for this tree.
 
 ## Phase 6: This tree
 
-**Step 6.1:** Record: Tree is v7.3.6 (`Makefile` 7.3.6; `git describe`
-is `v7.3.6-9106-gd1461b6bd0c5b`). v7.3.6 still has
-`add_wait_queue_exclusive()` for `EPOLLEXCLUSIVE` and the `ewake = 1`
-return. The bug dates from the 2016 `EPOLLEXCLUSIVE` addition and is in
-this series.
+**Step 6.1.** Record: `git describe HEAD` is `v7.3.6` (Makefile 7.3.6,
+tagged 2026-11-23). `mes_v12_1.c` is present. Lines 577–580 still send
+every unified-MES misc op to KIQ. Line 969 still submits `INV_TLBS` to
+KIQ. The bug is in this tree. It arrived with MES 12.1 (December 2025)
+and the `INV_TLBS` API (January 2026), both before 7.3.
 
-**Step 6.2:** Record: Eventpoll hunk matches v7.3.6. It builds in this
-checkout because `367ca6b6606c5` is the parent and adds the flag and the
-wake-walk. It does not build on v7.3.6 alone.
+**Step 6.2.** The pre-change lines match the patch. Expected to apply
+cleanly, possibly with a small line-number offset. No conflicting local
+edit.
 
-**Step 6.3:** Record: No other fix for this epoll lost wakeup is in the
-v7.3.6 history. Nothing after this commit on this branch reverts or
-replaces it.
+**Step 6.3.** `git log --grep` on this file found no earlier “move tlb
+invalidation to mes sched pipe”. The bug is still unfixed here.
 
 ## Phase 7: Subsystem
 
-**Step 7.1:** Record: `fs/eventpoll.c`, epoll. Important: widely used
-userspace API, not core mm/scheduler, not peripheral.
+**Step 7.1.** Record: DRM amdgpu, GFX 12.1 MES / GPU VM. Important for
+users of that GPU, peripheral relative to the whole kernel.
 
-**Step 7.2:** Record: The file is long-lived. The exclusive-queue
-behavior has been stable since 2016; this is not a fix for code that
-appeared after 7.3 branched.
+**Step 7.2.** The file is actively changing (MES 12.1 is new and still
+being corrected). The bug is in code that already shipped in 7.3, not in
+a subsystem this tree lacks.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1:** Record: Users of `EPOLLEXCLUSIVE` who also have an
-exclusive blocker on the same file (pipe read, `accept`, `recv`).
-Config-independent.
+**Step 8.1.** Record: Driver-specific. GC 12.1.0 with unified MES, which
+is the default (`amdgpu_uni_mes = 1`).
 
-**Step 8.2:** Record: Trigger is a normal exclusive wakeup
-(`nr_exclusive == 1`) while an `EPOLLEXCLUSIVE` epoll waiter is queued
-ahead of the real consumer and `ep_poll_callback()` returns 1. An
-unprivileged process can arrange that on its own pipes or sockets. Not
-every epoll user hits it; the hang is permanent until another wakeup if
-the event is not consumed.
+**Step 8.2.** Trigger: GPU VM TLB flush, including heavyweight
+`flush_type` 2 from the TLB fence worker, and the register shootdown in
+`gmc_v12_1_flush_gpu_tlb()`. Common for GFX 12.1 clients. A local user
+with access to the render node can hit it.
 
-**Step 8.3:** Record: Lost wakeup. The reader/accept/recv sleeps with
-data or a connection pending. Severity HIGH (indefinite sleep of the
-consumer). Not a memory-safety bug.
+**Step 8.3.** Record: If the KIQ pipe does not complete the shootdown,
+the submit helper times out after 2.1 s and the PASID caller drops the
+error, so the flush does not happen. A skipped heavyweight TLB
+invalidation leaves stale GPU translations (GPU faults or wrong GPU
+memory access). The commit text does not include a captured oops; the
+severity follows from the path, not from a filed crash. Severity: HIGH.
 
-**Step 8.4:** Record: Benefit is high for that hang. Risk is low: five
-lines, reviewed, flag semantics already implemented in this tree.
-Benefit outweighs risk.
+**Step 8.4.** Benefit is high for GFX 12.1 users on this tree: default
+configuration, VM flush path, wrong firmware queue. Risk is low: two
+call sites, no new API, no lock or data-structure change, scheduler pipe
+already implements these packets. Benefit outweighs risk.
 
 ## Phase 9: Synthesis
 
-**Step 9.1:** For: real lost wakeup of pipe readers, `accept()`, and
-`recv()`; bug present since 2016 and in v7.3.6; fix is five lines; Oleg
-reviewed it; Linus asked for the series to be backported; stable was
-Cc’d; prerequisite flag support is in this checkout; one-epoll behavior
-is preserved. Against: author did not runtime-test epoll; patch 3/7 does
-not compile without the flag commit; io_uring still has the old pattern.
-The missing io_uring patch does not make this hunk wrong. Unresolved: no
-public runtime reproducer beyond the reported mechanism and the code
-path traced above.
+For backporting: the wrong pipe is on the default GFX 12.1 TLB flush
+path; heavyweight flush type 2 is a real caller; failure is a timed-out
+or skipped shootdown; the fix is three lines, maintainer-reviewed, and
+matches code already in 7.3.6.
 
-**Step 9.2:**
-1. Obviously correct and tested? PASS — wake-walk and callback return
-   match the commit; Oleg reviewed the diff. Epoll-specific runtime
-   testing was not claimed.
-2. Fixes a real bug that affects users? PASS — exclusive consumers sleep
-   with the event pending.
-3. Important issue? PASS — lost wakeup / hung reader, accept, or recv.
-   Severity HIGH.
-4. Small and contained? PASS — one function, net −1 line.
-5. No new features or APIs? PASS — no new syscall or userspace flag.
-6. Can apply to the local tree? PASS — with `367ca6b6606c5`, which is
-   already in this checkout. FAIL if applied to v7.3.6 with that commit
-   absent.
+Against: no public crash report; the exact firmware failure string is
+not in the message; HDP flush moves with the same opcode; scheduler-pipe
+latency can increase versus the old KIQ shortcut. None of that makes the
+current routing correct.
 
-**Step 9.3:** Record: No device-id, quirk, DT, build, or documentation
-exception. It is a straight bugfix.
+Stable checklist:
+1. Obviously correct and tested: PASS. Pipe-only change, reviewed by
+   Hawking Zhang, applied by Alex Deucher. The firmware constraint
+   itself is the vendor statement, not something re-derived here.
+2. Fixes a real bug that affects users: PASS. Default unified MES on GC
+   12.1.0 queues heavyweight shootdown to KIQ.
+3. Important: PASS. Failed TLB invalidation on a GPU VM path (HIGH).
+4. Small and contained: PASS. One file, two sites.
+5. No new features or APIs: PASS.
+6. Applies to this tree: PASS. Pre-image matches.
 
-**Step 9.4:** The hang is user-visible, the patch is small, and this
-tree already has the flag it depends on. It should be backported here.
+Exception category: hardware/firmware routing workaround in an existing
+driver, not a new device ID or DT change. It still qualifies as a bugfix
+under the normal rules.
 
-Verification:
-- [Phase 1] Commit message tags recorded from the supplied message and
-  from `git log -1` of `4de5e460889931` / upstream `ad692c9e3ea3`.
-- [Phase 2] Diff is the five-line `ep_ptable_queue_proc` change.
-  `add_wait_queue()` only clears `WQ_FLAG_EXCLUSIVE`.
-  `__wake_up_common()` skips further `WQ_FLAG_POLL_EXCLUSIVE` entries
-  after one accepts, and does not stop the walk for that flag.
-- [Phase 2] v7.3.6 and current `ep_poll_callback()` return 1 for a
-  matching exclusive event when `ep->wq` is active.
-- [Phase 3] `git blame` attributes the new lines to `4de5e460889931`.
-  `df0108c5da561` (2016) is an ancestor of v7.3.6. v7.3.6 still calls
-  `add_wait_queue_exclusive()`.
-- [Phase 3] `git merge-base --is-ancestor 367ca6b6606c5 HEAD` succeeds.
-  That commit adds the flag. `git grep WQ_FLAG_POLL_EXCLUSIVE v7.3.6`
-  finds nothing.
-- [Phase 3] `git log 4de5e460889931..HEAD -- fs/eventpoll.c
-  kernel/sched/wait.c` is empty.
-- [Phase 4] `b4 dig -c ad692c9e3ea3 -a` placed the patch in Linus’s
-  7-patch series. Lore: patch 3/7 and Oleg’s Reviewed-by at the URLs
-  above. Oleg’s only objection in that reply was mail line-wrap.
-- [Phase 4] Cover letter: Linus preferred backporting the series and
-  said the epoll path was not separately tested.
-- [Phase 5] `ep_insert()` calls `init_poll_funcptr(...,
-  ep_ptable_queue_proc)` then `ep_item_poll()`. `wake_up()` and
-  `__wake_up_sync_key()` pass `nr_exclusive == 1`.
-- [Phase 5] Pipe readers use `wait_event_interruptible_exclusive()`.
-  `inet_csk_wait_for_connect()` and `__skb_wait_for_more_packets()` use
-  `prepare_to_wait_exclusive()`.
-- [Phase 5] `io_uring/poll.c` still calls `add_wait_queue_exclusive()`
-  for `EPOLLEXCLUSIVE`. No matching io_uring commit on this branch.
-- [Phase 6] `Makefile` is 7.3.6. `git describe HEAD` is
-  `v7.3.6-9106-gd1461b6bd0c5b`. Upstream `ad692c9e3ea3` is not an
-  ancestor of HEAD; the backport commit `4de5e460889931` is.
-- [Phase 8] Failure mode verified as an exclusive walk stop on return
-  value 1, not inferred from the subject line alone.
-- UNVERIFIED: No independent runtime reproducer was executed here. Linus
-  stated the epoll side was not tested by him.
+## Verification
+
+- [Phase 1] Subject and body parsed from the candidate. Tags: Liu,
+  Hawking Zhang, Alex Deucher. No Fixes, Reported-by, or stable Cc.
+- [Phase 2] Diff is the `enable_uni_mes` condition in
+  `mes_v12_1_misc_op` plus `AMDGPU_MES_KIQ_PIPE` →
+  `AMDGPU_MES_SCHED_PIPE` in `mes_v12_1_inv_tlbs_pasid`. Current file
+  still has the old lines at 577–580 and 969.
+- [Phase 2] `MES_MISC_OP_SET_SHADER_DEBUGGER` already overrides `pipe`
+  to the scheduler pipe at line 631.
+- [Phase 3] Blame: misc-op pipe from `e220edf2d6fd6d`; `INV_TLBS` KIQ
+  submit from `d0c989a0aad3f`. Both are ancestors of HEAD.
+- [Phase 3] `git log --oneline` on `mes_v12_1.c` shows no prior copy of
+  this fix. `6a42895ac1b71` is the earlier “use KIQ to distribute
+  inv_tlbs” change and is already in the tree.
+- [Phase 4] `b4 dig -c d0c989a0aad3f` failed: lore server error. Lore
+  URL fetch returned 403. Web mirror of the 2026-08-21 posting shows
+  this diff, Reviewed-by Hawking Zhang, and no discussion. UNVERIFIED:
+  full lore recipient list and any stable-list thread.
+- [Phase 5] `amdgpu_uni_mes` defaults to 1 (`amdgpu_drv.c`). GC 12.1.0
+  sets `enable_uni_mes` in `amdgpu_discovery_set_mes_ip_blocks()`.
+- [Phase 5] `amdgpu_tlb_fence_work()` calls
+  `amdgpu_gmc_flush_gpu_tlb_pasid(..., flush_type=2, ...)`.
+  `mes_v12_api_def.h` defines flush type 2 as heavyweight.
+- [Phase 5] `gmc_v12_1_flush_gpu_tlb_pasid()` calls
+  `invalidate_tlbs_pasid` only when unified MES is on and `mes.ring[0]`
+  is ready, but the implementation submits to KIQ (`AMDGPU_MES_PIPE_1`).
+  `AMDGPU_MES_SCHED_PIPE` is pipe 0.
+- [Phase 5] Timeout path in `mes_v12_1_submit_pkt_and_poll_completion()`
+  is 2100 ms, then `-ETIMEDOUT`. The PASID caller ignores the return.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Blob of `mes_v12_1.c` is
+  `f1098118d5c05d…`, not the patch’s pre-image, but the changed
+  statements match. Bug present; fix absent.
+- [Phase 8] Affected population is GC 12.1.0 with unified MES. Exact
+  oops text from a user report: UNVERIFIED. That did not decide the
+  verdict; the mis-routed heavyweight shootdown on the default path did.
+
+The patch corrects GFX 12.1 TLB shootdown routing on the default
+unified-MES path, is limited to code this tree already has, and is small
+enough to take.
 
 **YES**
 
- fs/eventpoll.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/mes_v12_1.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/fs/eventpoll.c b/fs/eventpoll.c
-index c6e1d683e247f..ac0a280431719 100644
---- a/fs/eventpoll.c
-+++ b/fs/eventpoll.c
-@@ -1626,9 +1626,8 @@ static void ep_ptable_queue_proc(struct file *file, wait_queue_head_t *whead,
- 	pwq->whead = whead;
- 	pwq->base = epi;
- 	if (epi->event.events & EPOLLEXCLUSIVE)
--		add_wait_queue_exclusive(whead, &pwq->wait);
--	else
--		add_wait_queue(whead, &pwq->wait);
-+		pwq->wait.flags |= WQ_FLAG_POLL_EXCLUSIVE;
-+	add_wait_queue(whead, &pwq->wait);
- 	pwq->next = epi->pwqlist;
- 	epi->pwqlist = pwq;
- }
+diff --git a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c b/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
+index 6e8a1c8587921..86faa64a7c6a1 100644
+--- a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
++++ b/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
+@@ -566,7 +566,8 @@ static int mes_v12_1_misc_op(struct amdgpu_mes *mes,
+ 	union MESAPI__MISC misc_pkt;
+ 	int pipe;
+ 
+-	if (mes->adev->enable_uni_mes)
++	/*OP_WRM_REG_WR_WAIT is used to do tlb invalidation which need to be handled in sched pipe for gfx_12_1.*/
++	if (mes->adev->enable_uni_mes && input->op != MES_MISC_OP_WRM_REG_WR_WAIT)
+ 		pipe = AMDGPU_MES_KIQ_PIPE;
+ 	else
+ 		pipe = AMDGPU_MES_SCHED_PIPE;
+@@ -960,7 +961,7 @@ static int mes_v12_1_inv_tlbs_pasid(struct amdgpu_mes *mes,
+ 	if (ret < 0)
+ 		return -EINVAL;
+ 	mes_inv_tlbs.invalidate_tlbs.hub_id = ret;
+-	return mes_v12_1_submit_pkt_and_poll_completion(mes, xcc_id, AMDGPU_MES_KIQ_PIPE,
++	return mes_v12_1_submit_pkt_and_poll_completion(mes, xcc_id, AMDGPU_MES_SCHED_PIPE,
+ 			&mes_inv_tlbs, sizeof(mes_inv_tlbs),
+ 			offsetof(union MESAPI__INV_TLBS, api_status));
+ 
 -- 
 2.53.0
 
