@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873379;
-	b=t0Dc/LwBkUiFC6Ic+CGpKmCGSI7Z3CffgiPFzzCfq4BQjxHImJGNRq0+WEO5x7OJCdrZ
-	 3TJYI5BM+m2FUsAmY310e+WzOXCbTan61wmWFLlZLpBjw6XRpLQS70RiKtYm3+miAQOsW
-	 z9ctkHrepmjTUlBRgRn+pBUHJXciwYY9bKZqmULS7DHF48698KM/K++hi6UhoqjVIkV7j
-	 onuT/fivs5aDbs4AyleSWMic7Oc3MRAp6+ckby90U8Qghq4xlTHTUis3qtafCa0B7RMD4
-	 o9r3YbkSfLU6H0aeMUWAnl+qJu9fVJzg9pnnIaTE7y13CNlDq0FQZ2Q7ztlwqXtJq9w==
+	t=1797873380;
+	b=4DLu14J9vsKOqnMS1nSIGqQ/zC3PvnQCUjMgU+XoV7Z5DFrHULORo8sD45H6zmmIOe5L
+	 Sx8lDVYJD5Qa8AVl67pCRhx3tZHh4W8ILM+FMYvHuWWtrXHbSSF52PYBRDoJFWBWwhVF/
+	 G0O3ueKpNWGTmAK7UbRLqy58Uf/F68Q+62PUDP0YiGWoZSh6CDzSwm9OrQXQkLICNGQOf
+	 pR5taDWfg6UXDX9Z8EzKfz1GZofOj7eZfMUfaMNYkNflzZPgDAhsKHjVhko1esdVHkjji
+	 jlOaEenICU2Bhiw7mI1hoXUblBpX+BcKGv6OlNeFsw9yFb6VIJOHR4C6Famwov1rIJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873379;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873380;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=SyN2kRUQvY1BxRJCvhzX+D8AOV80vf+dbc+7OMtDWLc=;
-	b=Ikm7wXp5CLiXCZ90+ohPgUp0dl3a0czI1H6UaX69LaO3wa+VsEMy/qAcWm3YXXW9zwJ2
-	 g7ALXzxf309cf0Cd9m55PkONOBNEHqPukUy/C9zJpmt17lI05Lhggei+kh9gWJ49HcjIl
-	 ACqpous6neo5NbNmt0MuhN0ZWDB31sp6K+6LZ+WPTU28PzvoOwA/ADriBLlUtqYUEO+7k
-	 osrgMP0PSCbkKONUaxoxw6oypyvpwiOx6hplbGP/eTho9OUEXV+UqW8EVKVkNpnsTxCc4
-	 dv0lvYOqwe9HFnRu152t13U5sXHt4Z3zKyd2yDpH7dgJycN8X7PwQUVJIzcBdbd3JGg==
+	bh=yl2vW6RVgQAM0D7/9HjS5MTGK+uaA1kF8TbBhn053ic=;
+	b=qr6bmF0l29ffj9OGB4OJE7OZtuixLl3bEdcwLGPPmfjUyTuFSEzwBMaQ5yu0JsTxYRPV
+	 pmLx+9sGu40ndbdflMAL7Bijaf0DvdrkStv+yfE7Bk0KDQsJURVdh9+M+Tb+BjgbBWWp6
+	 bWHkDY2HeKcyDh2M0v+aXBe+PGeFDhUbewDhZekSrM19/SSla5uMjU5M9OMymN3QnN8BL
+	 p3OjnVM3PUlxP+lC46Edwq/cLA1/J2cACB2qQlBHy3WEgWSJjoq6xz3f8uZBls5zah1YH
+	 EEphHuwBLv2ksRntAknLvaf9UN9wbQ9Kpp8h8Vyaz8QtKgBek77zAjt9J+ngZiaQGbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZDt6lle8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K+6WoRkz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2955260777A5;
-	Mon, 21 Dec 2026 17:16:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAC97606CBB1;
+	Mon, 21 Dec 2026 17:16:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZDt6lle8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0D2E1F000E4;
-	Mon, 21 Dec 2026 17:16:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K+6WoRkz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6650C1F000D9;
+	Mon, 21 Dec 2026 17:16:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873378;
-	bh=SyN2kRUQvY1BxRJCvhzX+D8AOV80vf+dbc+7OMtDWLc=;
+	s=k20260515; t=1797873380;
+	bh=yl2vW6RVgQAM0D7/9HjS5MTGK+uaA1kF8TbBhn053ic=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZDt6lle8toPqu3yT8sVJBdz3PES7a5TyEdJYixbciCd4XnhhEsGR4bRa3253FZ5sZ
-	 HLn7d8Sc1vNyqErdjsYodDciZXp4lc7iPd+WmpEOCxwfI77184RRbOp4IcBEPd2xlf
-	 RtzaNFU113K9F2/ORfrpeFx5oLQSi8qdV1bpr6CdKFYsuP5V6hFhJu+Oj3LE2p4gpd
-	 uGRzN8v0oIJ/T0kHm2kBpRtZFkjrOQ559h2u9hEZFBhIb6np5tw2iJcZ76L4NOO5Jh
-	 wszcdSfuPAeuazpg78W4EIN0Zx+cf+oYKsgiT/cwWsj9uY0xQ0OwpK1XtsdggTidM/
-	 N5Ecx1CTT754Q==
+	b=K+6WoRkz79MNKFqYhRiI693fBVwfeZMq2mMt9Q7n+JSpA71+Km0lOYU+RVsBMiCBN
+	 4QY5YG36UyNfXognnD1bcP4sQ0cRAp3TL4nbVUhHPCECrN9mIQJtoS1MA1iNKWmdzk
+	 EaLO/PrPBn0CVphPnEzCUxmdzmtfeqoH4ok9dcrSzoW64UVsuppOwi1ShPwYEIMhHu
+	 an6Qvboc0G9nOjM0w+OvWY5eb/kRkJVV+x5WFvNSovTREyOz5FGrfcSYctt4rrsT0S
+	 WKuHTCW0e0sLPpPtsBxGLo4VlTB27aYOthdQtTyQSbnKRqnoKbt9pZzWB56lWmpHMB
+	 O2C6XspwMHlog==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Vladislav Leonov <vlad@zlab.su>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	vkoul@kernel.org,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	jic23@kernel.org,
+	heiko@sntech.de,
+	linux-iio@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: compress: Set the draining state before the drain trigger
-Date: Mon, 21 Dec 2026 11:50:14 -0500
-Message-ID: <20261221171316.1184659-99-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] iio: adc: rockchip_saradc: Add support for RV1106
+Date: Mon, 21 Dec 2026 11:50:15 -0500
+Message-ID: <20261221171316.1184659-100-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,384 +73,423 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
+From: Vladislav Leonov <vlad@zlab.su>
 
-[ Upstream commit 84aede82dd4e628d863d5eb597f3b164f1c1f2d9 ]
+[ Upstream commit 1c03ac89d78954799438935ccc3382e83ed9d34c ]
 
-The state of the stream is set to SNDRV_PCM_STATE_DRAINING only after the
-drain trigger has been sent to the driver.
+The Successive Approximation ADC (SARADC) in RV1106 uses the v2
+controller and supports:
+- 10-bit resolution
+- Up to 1MS/s sampling rate
+- 2 single-ended input channels
 
-Drivers can not block in the trigger callback and the drain is completed
-asynchronously: snd_compr_drain_notify() can be called either from the
-trigger callback itself or from a different context as soon as the
-trigger returns. If that happens before the core updates the state then
-the notification is lost: the state is overwritten with DRAINING right
-after it and the wait for the drain to complete will not be woken up.
+"dt-bindings: iio: adc: rockchip-saradc: Add RV1106 compatible"
+documents "rockchip,rv1106-saradc" as falling back to
+"rockchip,rk3588-saradc" (see Link below). The two IP blocks are not
+equivalent, though: per the RV1106 TRM v0.3, chapter 20 (SAR-ADC),
+RV1106 only has 2 channels at 10-bit resolution, versus 8 channels
+at 12-bit on RK3588. Without a dedicated match entry, the driver
+binds via the fallback compatible and uses the RK3588 channel table,
+which reports 8 channels instead of 2, and an in_voltage_scale that
+is off by exactly 4x (4096 vs 1024 full-scale).
 
-Set the state before the trigger is issued and restore it if the trigger
-fails. The partial_drain flag is cleared on the error path as well as it
-would otherwise be left set for the next drain.
+Add a dedicated compatible/data pair for RV1106 with the correct
+2-channel, 10-bit layout.
 
-Signed-off-by: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
-Link: https://patch.msgid.link/20261007084955.1256-5-peter.ujfalusi@linux.intel.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Tested on a custom RV1106-based board, with:
+
+  &saradc {
+	vref-supply = <&vcc_saradc>; /* 1.8V fixed regulator */
+	status = "okay";
+  };
+
+Before this patch:
+  # ls /sys/bus/iio/devices/iio:device0/in_voltage*_raw | wc -l
+  8
+  # cat /sys/bus/iio/devices/iio:device0/in_voltage_scale
+  0.439453125
+
+After this patch:
+  # ls /sys/bus/iio/devices/iio:device0/in_voltage*_raw | wc -l
+  2
+  # cat /sys/bus/iio/devices/iio:device0/in_voltage_scale
+  1.757812500
+
+Link: https://lore.kernel.org/all/20260714131631.v2.1.0b846080833e4b836793c43fc26d1c6d817cf9b4@changeid/
+Signed-off-by: Vladislav Leonov <vlad@zlab.su>
+Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `84aede82dd4e` to the checked-out **Linux v7.3.6** tree. A
-driver can complete a drain before the ALSA core starts waiting. The
-core then overwrites the completed state with `DRAINING`, leaving the
-application waiting for a notification the driver already delivered. I
-verified an asynchronous completion path in this tree, applied the patch
-to a temporary copy, compiled the patched source, and tested both drain
-operations. [Local wait helper](/home/sasha/linux-
-cve/sound/core/compress_offload.c:931) · [Completion
-callback](/home/sasha/linux-cve/include/sound/compress_driver.h:241)
+The 7.3.6 tree already documents `rockchip,rv1106-saradc`, but the
+SARADC driver still has no match entry for it. This patch supplies that
+entry so RV1106 boards stop inheriting the RK3588 channel table.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** Subsystem `ALSA: compress`, action `Set`. The stated
-  intent is to enter `DRAINING` before asking the driver to drain.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Peter
-  Ujfalusi <peter.ujfalusi@linux.intel.com>`, `Link: https://patch.msgid
-  .link/20261007084955.1256-5-peter.ujfalusi@linux.intel.com`, and
-  `Signed-off-by: Mark Brown <broonie@kernel.org>`. There are no
-  `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
-  `Cc` trailers. [Original submission](https://patch.msgid.link/20261007
-  084955.1256-5-peter.ujfalusi@linux.intel.com)
-- **1.3 Record:** The author describes two failures. Early completion
-  can leave a drain ioctl blocked. A rejected partial drain can leave
-  `partial_drain` set for the next operation. The message gives the
-  ordering that causes the hang, with no affected-version claim, crash
-  trace, or field report.
-- **1.4 Record:** The fix is explicit. Although the subject uses “Set,”
-  the body identifies the lost completion and the missing error
-  rollback.
+**Step 1.1.** Subject: `iio: adc: rockchip_saradc`. Action verb:
+**Add**. Claimed intent: give the RV1106 SARADC its own compatible and
+channel table.
 
-### Phase 2 — Diff analysis
+**Step 1.2.** Tags present:
+- `Link:` https://lore.kernel.org/all/20260714131631.v2.1.0b846080833e4b
+  836793c43fc26d1c6d817cf9b4@changeid/ (Simon Glass’s binding patch, not
+  a bug tracker)
+- `Signed-off-by: Vladislav Leonov <vlad@zlab.su>` (author)
+- `Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>`
+  (IIO maintainer, applied the patch)
+- No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-
+  by:`, or `Cc: stable`. Absence of stable tags is expected for this
+  review and is not treated as a negative signal.
 
-- **2.1 Record:** One file, `sound/core/compress_offload.c`, changes by
-  **+23/−1** across five ordinary diff hunks. The three affected
-  functions are `snd_compress_wait_for_drain()`, `snd_compr_drain()`,
-  and `snd_compr_partial_drain()`.
-- **2.2 Record:** Hunk 1 removes the state write from the wait helper
-  and documents the caller’s responsibility. Hunks 2–3 save the prior
-  state in the full-drain handler, set `DRAINING` before the trigger,
-  and restore the saved state on error. Hunks 4–5 do the same for
-  partial drain and clear `partial_drain` on error. A rejected partial
-  drain preserves `next_track`, so it can be retried. [Full
-  drain](/home/sasha/linux-cve/sound/core/compress_offload.c:966) ·
-  [Partial drain](/home/sasha/linux-
-  cve/sound/core/compress_offload.c:1018)
-- **2.3 Record:** This is a completion-ordering bug. The notifier sets
-  `SETUP` for full drain or `RUNNING` for partial drain, then wakes the
-  queue. The old code can overwrite either result. The patched code
-  preserves it, so the wait predicate succeeds even if the wake happened
-  before the caller reached the wait. A stale `partial_drain` flag would
-  also make a later full-drain notification choose `RUNNING`.
-  [Notifier](/home/sasha/linux-cve/include/sound/compress_driver.h:241)
-  · [Wait predicate](/home/sasha/linux-
-  cve/sound/core/compress_offload.c:952)
-- **2.4 Record:** Regression risk is low. The driver sees the intended
-  in-progress state earlier. Both error paths restore the saved state,
-  and the patch adds no lock, allocation, interface, or change to the
-  wait predicate.
+**Step 1.3.** The binding that this tree already merged
+(`bdba14f6122cb`) documents `rockchip,rv1106-saradc` as falling back to
+`rockchip,rk3588-saradc`. The RV1106 TRM (v0.3, chapter 20) describes 2
+single-ended channels at 10-bit, 1 MS/s. RK3588 in this driver is 8
+channels at 12-bit. With only the fallback, sysfs shows 8
+`in_voltage*_raw` files and `in_voltage_scale` of `0.439453125` (1.8 V /
+4096). After the patch the same board shows 2 channels and `1.757812500`
+(1.8 V / 1024). The author reproduced that on a custom RV1106 board with
+a 1.8 V `vref-supply`.
 
-### Phase 3 — Git history
+**Step 1.4.** The subject says “Add support,” but the body is a
+hardware-correctness fix: the existing fallback binds the wrong
+`rockchip_saradc_data`. It is a device-ID addition to a driver that
+already implements the v2 controller.
 
-- **3.1 Record:** Blame attributes the helper’s late state write to
-  `917f4b5cba78`. That version initially waited on a separate completion
-  flag. **`f44f2a5417b2` introduced the specific lost-completion hang**
-  by making both notification and waiting depend on `runtime->state`.
-  Both commits first appeared in v3.13. The separate stale-flag issue
-  dates to `f79a732a8325`, first present in v5.8. All three are
-  ancestors of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` target. I inspected the
-  originating diffs and checked release-tag ancestry directly.
-- **3.3 Record:** Recent changes in the local file address task restart,
-  metadata, gapless buffer geometry, and failed parameter setup. The
-  three upstream commits immediately preceding the candidate address
-  module lifetime, open-file registration, and disconnect handling.
-  Their diffs do not supply any part of the drain fix.
-- **3.4 Record:** Peter Ujfalusi is a listed Intel ASoC and SOF
-  maintainer and a recurring contributor to the local compressed-audio
-  core. His local commits include `eadf0118ab29` on gapless buffer
-  geometry and `612109762a80` on failed parameter setup. Vinod Koul is
-  the listed compressed-audio maintainer. [Compressed
-  audio](/home/sasha/linux-cve/MAINTAINERS:25631) · [Intel
-  ASoC](/home/sasha/linux-cve/MAINTAINERS:12988) ·
-  [SOF](/home/sasha/linux-cve/MAINTAINERS:25691)
-- **3.5 Record:** The fix stands alone. Local handlers, state type,
-  flags, notifier, and wait queue provide everything it uses. Applying
-  and compiling patch 04 by itself confirmed that conclusion.
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list evidence
+**Step 2.1.** One file, `drivers/iio/adc/rockchip_saradc.c`, about +16
+lines. New symbols: `rockchip_rv1106_saradc_iio_channels[]`,
+`rv1106_saradc_data`, and one `of_device_id` row. Scope: single-file
+data-table addition.
 
-- **4.1 Record:** `b4 dig` matched the commit by patch ID to **v5
-  04/28**. It found series revisions v1 through v5. This individual fix
-  was new in v5. During v4 review, Mark Brown identified the interval in
-  which the DSP could finish first. Ujfalusi agreed and proposed saving
-  and restoring the state on trigger failure. Brown subsequently
-  acknowledged applying the v5 series upstream. The retrieved v5 thread
-  contains no objection or stable nomination for patch 04. [Brown’s
-  review](https://lore.kernel.org/r/asTBaMNMC2UlWaKC@sirena.co.uk) ·
-  [Ujfalusi’s reply](https://lore.kernel.org/r/9724b0b1-80dc-4e73-a02c-
-  363354de0035@linux.intel.com) · [Maintainer response](https://lore.ker
-  nel.org/r/179137184235.2423942.7003058373537926327.b4-ty@b4)
-- **4.2 Record:** `b4 dig -w` confirmed recipients included Vinod Koul,
-  Jaroslav Kysela, Takashi Iwai, Liam Girdwood, Mark Brown, and `linux-
-  sound`. Brown’s review comment is directly documented. The recipient
-  list alone establishes no review endorsement from the others.
-- **4.3 Record:** The `Link` points to the patch. The evidence for
-  discovery is Brown’s review. I found no separate user or sanitizer
-  report and could not establish an affected-user count.
-- **4.4 Record:** The larger series adds SOF IPC4 compressed audio. Its
-  cover letter reports Arrow Lake IPC4 playback testing with MP3, AAC,
-  and Vorbis, plus NXP IPC3 testing with no drain coverage. The cover
-  letter does not claim that hardware testing exercised early
-  completion. Patch 04 independently fixes the existing core. [Series
-  cover letter](https://lore.kernel.org/r/20261007084955.1256-1-
-  peter.ujfalusi@linux.intel.com)
-- **4.5 Record:** The local stable-mail search returned no matching
-  discussion. Remote stable archive queries encountered HTTP errors or
-  timed out. A separate stable nomination or objection remains
-  **unverified** and carries no weight in the decision.
+**Step 2.2.** Before: a DT compatible list of `rockchip,rv1106-saradc`,
+`rockchip,rk3588-saradc` matches `rk3588_saradc_data` (8×12-bit, v2
+start/read, 1 MHz). A DT that lists only `rockchip,rv1106-saradc`
+matches nothing, and `rockchip_saradc_probe()` returns `-ENODEV` from
+`of_device_get_match_data()`. After: the rv1106 row is selected first
+and publishes 2×10-bit channels, still using `rockchip_saradc_start_v2`
+/ `rockchip_saradc_read_v2` at 1 MHz. Other compatibles are unchanged.
 
-### Phase 5 — Code semantics and reachability
+**Step 2.3.** Category: hardware ID / wrong platform data (logic
+correctness). `rockchip_saradc_read_raw()` reports scale as
+`IIO_VAL_FRACTIONAL_LOG2` with `*val2 = chan->scan_type.realbits`. For a
+1.8 V reference, `uv_vref/1000 = 1800`, so 12-bit is `1800/4096 =
+0.439453125` and 10-bit is `1800/1024 = 1.7578125`. Those are the
+numbers in the commit message. No locks, refcounts, or allocations
+change.
 
-- **5.1 Record:** The two drain handlers and their shared wait helper
-  are the complete set of changed functions.
-- **5.2 Record:** `snd_compr_ioctl()` calls each handler from its
-  corresponding ioctl case while holding `stream->device->lock`. Both
-  handlers call the wait helper after a successful trigger. The compat
-  ioctl forwards to the same dispatcher. [Ioctl
-  dispatch](/home/sasha/linux-cve/sound/core/compress_offload.c:1397) ·
-  [File operations](/home/sasha/linux-
-  cve/sound/core/compress_offload.c:1408)
-- **5.3 Record:** The handlers call `stream->ops->trigger()`. The helper
-  drops the device mutex and waits interruptibly for `state !=
-  DRAINING`. The notifier changes that state and wakes the queue without
-  acquiring the device mutex. The wait checks its condition before
-  sleeping. [Wait helper](/home/sasha/linux-
-  cve/sound/core/compress_offload.c:943) · [Wait
-  implementation](/home/sasha/linux-cve/include/linux/wait.h:501)
-- **5.4 Record:** Intel SST provides a concrete local path. Its
-  compressed trigger submits a DSP drain request without waiting for
-  completion. The threaded IRQ path processes the firmware’s drain
-  message and invokes the registered callback, which reaches
-  `snd_compr_drain_notify()`. That path can run before the ioctl thread
-  executes its next state write. This establishes reachability
-  independently of the new SOF driver. [SST trigger](/home/sasha/linux-
-  cve/sound/soc/intel/atom/sst-mfld-platform-compress.c:184) · [Drain
-  request](/home/sasha/linux-
-  cve/sound/soc/intel/atom/sst/sst_stream.c:409) · [Firmware
-  notification](/home/sasha/linux-
-  cve/sound/soc/intel/atom/sst/sst_ipc.c:281)
-- **5.5 Record:** Qualcomm Q6ASM and Q6APM also notify from end-of-
-  stream event handlers. The core STOP path supplies a related state-
-  handling precedent: it clears `partial_drain` before notifying.
-  [Q6ASM](/home/sasha/linux-cve/sound/soc/qcom/qdsp6/q6asm-dai.c:542) ·
-  [Q6APM](/home/sasha/linux-cve/sound/soc/qcom/qdsp6/q6apm-dai.c:169) ·
-  [Core STOP](/home/sasha/linux-cve/sound/core/compress_offload.c:879)
+**Step 2.4.** The new table follows the existing per-SoC pattern
+(`rk3528` is the closest: v2, 10-bit, 1 MHz, but 4 channels, so it
+cannot be reused). Regression risk is limited to boards that declare
+`rockchip,rv1106-saradc`. Every other match entry is untouched.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138`. Local lines 982 and 1043 issue the triggers before
-  line 943 assigns `DRAINING`. The reviewed source and notifier match
-  `HEAD`. [Late assignment](/home/sasha/linux-
-  cve/sound/core/compress_offload.c:943)
-- **6.2 Record:** `git apply --check --verbose` accepted all five hunks
-  with an eight-line offset and no conflicts. I applied the unmodified
-  patch to a temporary copy of the local source and compiled
-  `compress_offload.o` against the checkout’s configured kernel headers.
-- **6.3 Record:** Local history contains partial-drain completion-state
-  and pause-during-drain fixes. Inspection of their changes and the
-  current source confirms that the late write and missing partial-error
-  cleanup both persist.
+**Step 3.1.** `rk3588_saradc_data` and its 8×12-bit table came from
+`757953f8ec6916` (Simon Xue, 2023-06-04). `rockchip_saradc_start_v2` /
+`read_v2` are the same commit. That code is in this tree. The wrong
+binding of RV1106 onto that table came later, from the compatible
+addition below.
 
-### Phase 7 — Subsystem context
+**Step 3.2.** This commit has no `Fixes:` tag. The related binding fix
+does: `da7c937e0abc8` fixes `bdba14f6122cb` (“dt-bindings: iio: adc:
+rockchip-saradc: Add RV1106 compatible”). Both are ancestors of HEAD.
+`bdba14f6122cb` (committed 2026-07-20) put `rockchip,rv1106-saradc` in
+the RK3588 fallback enum. `da7c937e0abc8` (committed 2026-09-01, merged
+in v7.3-rc6 via `iio-fixes-for-7.3a`) moved it to a standalone
+compatible and says that matches “the dedicated match table entry added
+by the driver patch.” That driver entry is not in this tree.
 
-- **7.1 Record:** **IMPORTANT** — ALSA compressed-audio core. The
-  affected population is users of compressed-offload devices.
-  `CONFIG_SND_COMPRESS_OFFLOAD` controls the object build. [Core
-  Makefile](/home/sasha/linux-cve/sound/core/Makefile:57)
-- **7.2 Record:** The local `sound/core/` history is active, including
-  November fixes to compressed audio, PCM, and device lifetime. Blame
-  independently establishes the age of this particular bug.
+**Step 3.3.** Recent driver history is other SoC tables and unrelated
+IIO cleanups (`rk3528` in `8a9aa0bbd615c`, `rk3562` in `1e30116da036b`).
+None add RV1106. The patch is not labeled `X/Y`. The binding half is
+already applied; this commit is the missing driver half and does not
+need further prerequisites.
 
-### Phase 8 — Impact and risk
+**Step 3.4.** Vladislav Leonov’s only commits reachable from HEAD are
+the binding fix and `df82be40ae086` (schema enum regrouping). Jonathan
+Cameron is the IIO maintainer and applied this patch. Heiko Stuebner
+acked the original (incorrect) fallback binding.
 
-- **8.1 Record:** Applications using a driver that supports compressed
-  drain are affected. Partial drain additionally requires playback and a
-  previously signalled next track. [Partial-drain
-  checks](/home/sasha/linux-cve/sound/core/compress_offload.c:1034)
-- **8.2 Record:** The trigger is completion before the old helper writes
-  `DRAINING`. It is timing-dependent on the verified SST path. An
-  application with access to the device can issue the ioctl without a
-  capability check in the drain path. Field frequency is unknown.
-- **8.3 Record:** **HIGH** for the affected application. Its drain can
-  wait indefinitely after the device has finished. The wait is
-  interruptible, and a successful STOP can release it. The demonstrated
-  impact is a stalled audio operation. [Interruptible
-  wait](/home/sasha/linux-cve/sound/core/compress_offload.c:952) · [STOP
-  recovery](/home/sasha/linux-cve/sound/core/compress_offload.c:879)
-- **8.4 Record:** **High benefit for affected users, low backport
-  risk.** The change preserves completed drains and corrects error
-  recovery. Its scope is three internal functions, and both success and
-  rollback paths passed focused tests.
+**Step 3.5.** The patch uses `SARADC_CHANNEL()`,
+`rockchip_saradc_start_v2`, `rockchip_saradc_read_v2`, and the existing
+`of_device_id` array. All of those are in this file. It applies on its
+own. `git merge-base --is-ancestor` confirms the driver change itself is
+not an ancestor of HEAD.
 
-### Phase 9 — Synthesis
+## Phase 4: Mailing list
 
-- **9.1 Record:** Evidence for backporting includes the local driver
-  completion path, the user-visible hang, independent identification
-  during review, clean application, successful compilation, and passing
-  state-transition tests. The residual risk is the earlier state
-  becoming visible to driver callbacks. Hardware timing on this
-  checkout, field incidence, and separate stable-list discussion remain
-  unverified.
-- **9.2 Record:** The six requested stable criteria evaluate as follows.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8)
+**Step 4.1.** `b4` retrieved the thread for
+`20260714131631.v2.1.0b846080833e4b836793c43fc26d1c6d817cf9b4@changeid`
+(8 messages). Simon Glass’s v2 binding claimed RV1106 is compatible with
+RK3588. Krzysztof Kozlowski acked it, Heiko Stuebner reviewed it, and
+Jonathan Cameron applied it on 2026-07-20. On 2026-08-10 Vladislav
+replied on that thread with this driver patch
+(`20260810090826.146758-1-vlad@zlab.su`). Jonathan’s 2026-08-15 reply:
+the DT binding should not claim the fallback, and “looks good to me.” No
+NAK. No newer revision of the driver diff; the committed text matches
+that submission. Jonathan later asked for the binding change and the
+driver change to be resent as one series. The binding fix went out as
+`20260816113636.33635-1-vlad@zlab.su` and is what landed as
+`da7c937e0abc8`.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | The wait observes early
-  completion. Mock-driver tests covered immediate completion, deferred
-  completion, and trigger rejection for both handlers. |
-  | Fixes a real user-visible bug | PASS | The local firmware callback
-  can finish while the ioctl thread still has a pending write of
-  `DRAINING`. |
-  | Important issue | PASS | A completed audio operation can leave its
-  caller blocked indefinitely. |
-  | Small and contained | PASS | One file, +23/−1, five hunks. |
-  | No new feature or API | PASS | The diff changes internal state
-  ordering and error rollback. |
-  | Applies to this tree | PASS | All hunks applied as supplied, and the
-  patched translation unit compiled. |
+**Step 4.2.** Original binding recipients included Jonathan Cameron,
+Heiko Stuebner, the Rockchip, IIO, and devicetree lists, Krzysztof
+Kozlowski, Rob Herring, and Conor Dooley. The driver patch was reviewed
+by the IIO maintainer. The binding fix was reviewed by Joshua Crofts;
+the committed binding also carries `Acked-by: Conor Dooley` and
+`Suggested-by: Jonathan Cameron`.
 
-- **9.3 Record:** No exception category is needed. This qualifies as an
-  ordinary user-visible hang fix.
-- **9.4 Record:** Backport the individual commit to v7.3.6 as written.
-  It needs no companion patch or local adjustment.
+**Step 4.3.** No syzbot, bugzilla, or multi-reporter thread. The bug
+report is the author’s before/after sysfs capture on one RV1106 board,
+and it matches the scale formula in `rockchip_saradc_read_raw()`.
 
-### Verification
+**Step 4.4.** Two related patches: this driver change, and the binding
+fix already in 7.3.6. No third patch is required for the driver change
+to work. `of_match_device()` selects the first DT compatible that
+appears in `rockchip_saradc_match[]`, so a node that still lists the
+RK3588 fallback binds to the new 2×10-bit table once this entry exists.
 
-| Phase | Verification actions and results |
-|---|---|
-| 1 | Checked the repository root, Makefile version, and `git describe
-HEAD`. A bounded subject search on local `master` found no match. The
-same path-limited search on `origin/master` located `84aede82dd4e`. Read
-its full message and trailers. |
-| 2 | Compared `git show` and `--numstat` with the supplied diff. Read
-the local handlers, notifier, and wait predicate. Confirmed the five
-hunks, +23/−1 scope, completion states, and error behavior. |
-| 3 | Ran line-range blame, inspected the historical diffs, and used
-`merge-base --is-ancestor` against `HEAD` and adjacent release tags.
-Checked bounded file, function, and author histories, the three
-preceding upstream diffs, and `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Matched patch ID
-`4e6cf2af0590`, read the 30-message v5 mailbox and both v4 review
-replies. Direct web fetches and some archive lookups failed. Retried
-through `b4` and `lei` after correcting local invocation errors. The
-patch discussion was recovered. A comprehensive stable-list result was
-unavailable. |
-| 5 | Semcode was unavailable. Used `git grep` and source inspection to
-trace native and compat dispatch, ASoC trigger forwarding, SST request
-and IRQ completion, Qualcomm notifications, and STOP recovery. |
-| 6 | Confirmed the affected sources match `HEAD`. Checked recent file
-history and drain-related changes. Ran the clean-apply check, applied
-the patch in a temporary directory, built the x86-64 object, and
-verified it contained the wait helper and ioctl handler. |
-| 7 | Checked the Kconfig and Makefile entries, subsystem ownership, and
-the latest 20 `sound/core/` commits. |
-| 8 | Inspected device access, partial-drain gates, wait interruption,
-and STOP. Tested the patched functions and real notifier with a mock
-driver and wait primitive. Immediate and deferred completion, both error
-rollbacks, and full drain after rejected partial drain passed. An
-initial test-source extraction failed before compilation and was
-corrected. There was no local `/dev/snd` for a hardware test. |
-| 9 | Checked the local stable rules and candidate ancestry in mainline.
-Weighed the verified local failure and test results independently of
-stable-selection metadata. |
+**Step 4.5.** A direct stable-list search returned HTTP 403. In the
+retrieved development thread nobody asked for `Cc: stable` and nobody
+objected to the driver change. The binding fix, which has an explicit
+`Fixes:` tag, was merged to v7.3-rc6 inside `iio-fixes-for-7.3a`. That
+pull does not touch `rockchip_saradc.c`. The runtime fix is what is
+missing from this tree.
+
+## Phase 5: Code semantics
+
+**Step 5.1.** No new functions. New data is consumed by existing
+`rockchip_saradc_probe()` and `rockchip_saradc_read_raw()`.
+
+**Step 5.2.** `rockchip_saradc_probe` is the platform `probe` and runs
+when `of_match_table` hits. `read_raw` is registered as
+`rockchip_saradc_iio_info.read_raw`, so it serves sysfs
+`in_voltage*_raw` / `in_voltage_scale` and in-kernel IIO consumers
+(`#io-channel-cells = <1>`). Not an interrupt handler and not a core hot
+path. `CONFIG_ROCKCHIP_SARADC` is `m` in `arch/arm64/configs/defconfig`
+and `arch/arm/configs/multi_v7_defconfig`, and depends on `ARCH_ROCKCHIP
+|| COMPILE_TEST`.
+
+**Step 5.3.** Probe calls `of_device_get_match_data()`, then programs
+`indio_dev->channels` and `num_channels` from the matched table and sets
+the converter clock to `clk_rate`. Scale uses `scan_type.realbits` from
+that same table. v2 reads `SARADC2_DATA_BASE + channel * 4` (`0x120 +
+ch*4`). Channel 7 is offset `0x13c`. RK3588 maps a 64 KiB window
+(`rk3588-base.dtsi`), so that offset is inside an RK3588 mapping. There
+is no RV1106 dts in this tree, so an out-of-window MMIO fault on a
+smaller RV1106 `reg` is not established.
+
+**Step 5.4.** Reachable when a board DT enables the SARADC node and the
+module is loaded or built in. Userspace can read the resulting IIO sysfs
+files. There is no in-tree RV1106 `.dts` / `.dtsi`; the users are out-
+of-tree boards. The author did hit the path on real hardware.
+
+**Step 5.5.** The same per-SoC table pattern is how RK3528, RK3562,
+RK3568, and RK3588 are described. No second RV1106-shaped gap showed up
+in this file. `rockchip,rk3576-saradc` remains a documented fallback to
+RK3588 and has no private driver row; that is outside this patch.
+
+## Phase 6: This tree
+
+**Step 6.1.** HEAD is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
+`SUBLEVEL=6`, commit `1a0388846138e`, 2026-11-23). `v7.3` is 2026-10-18.
+The driver file has the RK3588 table and no `rv1106` string. The binding
+file lists `rockchip,rv1106-saradc` as its own enum entry (the rc6 fix).
+From v7.3-rc1 through v7.3-rc5 the binding still had the RK3588
+fallback. So both behaviors this patch corrects are relevant here:
+fallback DTs still bind to 8×12-bit data, and standalone DTs that follow
+the current binding do not bind at all.
+
+**Step 6.2.** The insertion context (`rk3588_saradc_data` and the end of
+`rockchip_saradc_match[]`) matches the patch hunks exactly. Expected
+result: clean apply.
+
+**Step 6.3.** `git log --grep=RV1106 --
+drivers/iio/adc/rockchip_saradc.c` is empty. No earlier driver fix for
+this compatible is present. The binding-only fix does not change which
+`of_device_id` the driver selects.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** IIO ADC driver under `drivers/iio/adc/`. Criticality:
+peripheral, one vendor SARADC. Wrong readings matter on boards that use
+those channels for voltage sensing (in-tree RK3588 boards already
+consume SARADC channels).
+
+**Step 7.2.** The file is actively extended (several SoC tables in 2025,
+plus buffer and clock fixes). The v2 ops this patch reuses have been in
+the tree since 2023.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Affected users: RV1106 boards with this SARADC described
+in DT, when `CONFIG_ROCKCHIP_SARADC` is built. Not a universal kernel
+path. No in-tree board DTS turns the node on.
+
+**Step 8.2.** Trigger is device probe plus any read of the IIO channel.
+The author’s board did this at boot with the node `status = "okay"`. An
+unprivileged process that can open the IIO sysfs files sees the wrong
+scale and the extra channels. It is not a timing race.
+
+**Step 8.3.** Failure mode is wrong voltage data: 4× low scale, and six
+channels the hardware does not have. `SARADC_TIMEOUT` is 100 ms, so a
+conversion that never completes returns `-ETIMEDOUT` rather than hanging
+the system; that timeout-on-a-missing-channel outcome was not reproduced
+here and is not the basis of the decision. The demonstrated failure is
+the channel count and the scale. Severity: **HIGH** for those boards
+(systematic measurement error), not a kernel oops.
+
+**Step 8.4.** Benefit: RV1106 readings match the 2×10-bit converter, and
+the compatible that v7.3.6 already documents actually probes. Risk: very
+low. Sixteen lines of constant data, same callbacks the driver already
+uses for other v2 parts, no change to other SoCs, no new userspace API,
+no locking. The maintainer accepted the patch and the author tested it
+on hardware.
+
+## Phase 9: Synthesis
+
+**For backporting**
+- Real, hardware-tested bug in this tree: fallback match uses the RK3588
+  8×12-bit table, so scale is off by 4× and six phantom channels are
+  advertised.
+- v7.3-rc6 already dropped that fallback in the binding and points at a
+  driver match entry that was never merged here. Standalone
+  `rockchip,rv1106-saradc` nodes currently fail probe with `-ENODEV`.
+- Existing driver, new OF id plus the smallest table that makes that id
+  correct. That is the device-ID exception, not a new driver.
+- Obvious, contained, and the surrounding code matches, so it applies
+  cleanly. v2 helpers it calls are already present.
+
+**Against backporting**
+- The subject is “Add support,” and there is no in-tree RV1106 board
+  DTS. Only boards that carry this compatible are affected.
+- The 7.3 fixes pull took the binding change and not this driver hunk.
+  That is a routing fact, not evidence that the measurements are correct
+  today.
+- No crash, deadlock, or security impact was shown.
+
+**Unresolved**
+- The RV1106 TRM text was not checked independently. The sysfs numbers
+  follow from `realbits` and were measured by the author; they were not
+  re-run here.
+- Stable-list search was blocked (HTTP 403). The development thread
+  contains no stable nomination and no objection.
+
+**Stable-rules checklist**
+1. Obviously correct and tested: **PASS**. Same pattern as the other v2
+   tables; maintainer applied it; author measured before/after on
+   hardware; scale arithmetic matches `read_raw`.
+2. Fixes a real bug that affects users: **PASS**. Wrong channel count
+   and 4× scale on RV1106, and no probe at all for the compatible this
+   tree’s binding now requires.
+3. Important issue: **PASS**. Persistent wrong ADC data on that SoC, and
+   a documented compatible that does not bind. Not a crash.
+4. Small and contained: **PASS**. One file, about 16 added lines, no
+   other SoC behavior changes.
+5. No new features or APIs: **PASS**. New compatible and static channel
+   data for hardware the binding already describes. No new syscall,
+   attribute, or module parameter.
+6. Applies to this tree: **PASS**. Context matches; v2 ops and the match
+   table are present.
+
+**Exception category:** OF device-ID addition to an existing driver,
+required because the fallback id selects the wrong converter geometry.
+
+This should be backported to the checked-out 7.3.6 tree. The binding
+half of the fix is already in v7.3-rc6; without this driver entry,
+RV1106 SARADC nodes either report RK3588’s 8×12-bit results or do not
+bind.
+
+Verification:
+- [Phase 1] Parsed subject and tags from the given message. Tags: Link
+  to the Glass binding msgid, SOB Leonov, SOB Jonathan Cameron. No
+  Fixes/Reported-by/Cc stable.
+- [Phase 1] Scale numbers checked against `rockchip_saradc_read_raw()`:
+  1800/4096 = 0.439453125, 1800/1024 = 1.7578125.
+- [Phase 2] Diff is +16 lines in `drivers/iio/adc/rockchip_saradc.c`:
+  2×10-bit `SARADC_CHANNEL` table, `rv1106_saradc_data` using v2 ops at
+  1 MHz, one `of_device_id`.
+- [Phase 2] Current `rk3588` table is 8 channels at 12-bit (lines
+  332–349). No existing 2×10-bit v2 table (`rk3528` is 4×10-bit).
+- [Phase 3] `git blame`: RK3588 data from `757953f8ec6916`. Binding add
+  `bdba14f6122cb` and binding fix `da7c937e0abc8` are ancestors of HEAD.
+  Driver file has no rv1106 commit.
+- [Phase 3] `git merge-base --is-ancestor da7c937e0abc8 v7.3-rc6` is
+  true; it is not an ancestor of v7.3-rc5. Entered via merge
+  `049094c887806` (`iio-fixes-for-7.3a`). That pull’s saradc paths are
+  only the two binding commits.
+- [Phase 3] `git log --author='Vladislav Leonov'` shows only the two
+  binding commits. `git log --grep=RV1106 --
+  drivers/iio/adc/rockchip_saradc.c` is empty.
+- [Phase 4] `b4 mbox` on `20260714131631.v2.1.0b846080833e4b836793c43fc2
+  6d1c6d817cf9b4@changeid`: 8-message thread; driver patch is the
+  2026-08-10 reply; Jonathan wrote “looks good to me” and asked for a
+  binding fix. No NAK.
+- [Phase 4] `b4 mbox` on `20260816113636.33635-1-vlad@zlab.su`: binding-
+  fix thread, Joshua Crofts reviewed it. Direct lore stable search
+  returned HTTP 403.
+- [Phase 5] `of_match_table = rockchip_saradc_match` and `probe =
+  rockchip_saradc_probe`. Probe returns `-ENODEV` when match data is
+  NULL (lines 474–476). `read_raw` uses `realbits` for scale (lines
+  187–190).
+- [Phase 5] `CONFIG_ROCKCHIP_SARADC` present in arm64 and multi_v7
+  defconfigs as `=m`. No `rv1106` string under `arch/**/*.dts*`.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile
+  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. Python check: patch context is
+  present and `rv1106` is absent from the driver.
+- [Phase 6] RK3588 `reg` size in `rk3588-base.dtsi` is `0x10000`.
+  Channel-7 data offset `0x13c` sits inside that window. No RV1106 reg
+  size is in-tree.
+- [Phase 8] `SARADC_TIMEOUT` is `msecs_to_jiffies(100)` at line 38.
+  Timeout-on-missing-channel behavior was not executed.
+- UNVERIFIED: RV1106 TRM chapter 20 was not opened. Stable mailing-list
+  archive search failed with HTTP 403. No claim that a missing channel
+  oopses or times out is used in the verdict.
 
 **YES**
 
- sound/core/compress_offload.c | 24 +++++++++++++++++++++++-
- 1 file changed, 23 insertions(+), 1 deletion(-)
+ drivers/iio/adc/rockchip_saradc.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/sound/core/compress_offload.c b/sound/core/compress_offload.c
-index 54f143f9496ea..b35cdb1ca90c3 100644
---- a/sound/core/compress_offload.c
-+++ b/sound/core/compress_offload.c
-@@ -947,8 +947,10 @@ static int snd_compress_wait_for_drain(struct snd_compr_stream *stream)
- 	 * It is expected that driver will notify the drain completion and then
- 	 * stream will be moved to SETUP state, even if draining resulted in an
- 	 * error. We can trigger next track after this.
-+	 *
-+	 * The state has been set to SNDRV_PCM_STATE_DRAINING by the caller,
-+	 * before the drain trigger was issued.
- 	 */
--	stream->runtime->state = SNDRV_PCM_STATE_DRAINING;
- 	mutex_unlock(&stream->device->lock);
+diff --git a/drivers/iio/adc/rockchip_saradc.c b/drivers/iio/adc/rockchip_saradc.c
+index 0f0bf2906af03..5c45fae118901 100644
+--- a/drivers/iio/adc/rockchip_saradc.c
++++ b/drivers/iio/adc/rockchip_saradc.c
+@@ -348,6 +348,19 @@ static const struct rockchip_saradc_data rk3588_saradc_data = {
+ 	.read = rockchip_saradc_read_v2,
+ };
  
- 	/* we wait for drain to complete here, drain can return when
-@@ -973,6 +975,7 @@ static int snd_compress_wait_for_drain(struct snd_compr_stream *stream)
- 
- static int snd_compr_drain(struct snd_compr_stream *stream)
- {
-+	snd_pcm_state_t state;
- 	int retval;
- 
- 	switch (stream->runtime->state) {
-@@ -987,9 +990,20 @@ static int snd_compr_drain(struct snd_compr_stream *stream)
- 		break;
- 	}
- 
-+	/*
-+	 * The state must be set to draining before the trigger is issued as the
-+	 * drain can be completed by the driver either from the trigger callback
-+	 * itself or from a different context as soon as the trigger is called.
-+	 * A snd_compr_drain_notify() arriving before the state is updated would
-+	 * be lost and the wait for the drain to finish would never be woken up.
-+	 */
-+	state = stream->runtime->state;
-+	stream->runtime->state = SNDRV_PCM_STATE_DRAINING;
++static const struct iio_chan_spec rockchip_rv1106_saradc_iio_channels[] = {
++	SARADC_CHANNEL(0, "adc0", 10),
++	SARADC_CHANNEL(1, "adc1", 10),
++};
 +
- 	retval = stream->ops->trigger(stream, SND_COMPR_TRIGGER_DRAIN);
- 	if (retval) {
- 		pr_debug("SND_COMPR_TRIGGER_DRAIN failed %d\n", retval);
-+		stream->runtime->state = state;
- 		wake_up(&stream->runtime->sleep);
- 		return retval;
- 	}
-@@ -1025,6 +1039,7 @@ static int snd_compr_next_track(struct snd_compr_stream *stream)
- 
- static int snd_compr_partial_drain(struct snd_compr_stream *stream)
- {
-+	snd_pcm_state_t state;
- 	int retval;
- 
- 	switch (stream->runtime->state) {
-@@ -1048,9 +1063,16 @@ static int snd_compr_partial_drain(struct snd_compr_stream *stream)
- 		return -EPERM;
- 
- 	stream->partial_drain = true;
++static const struct rockchip_saradc_data rv1106_saradc_data = {
++	.channels = rockchip_rv1106_saradc_iio_channels,
++	.num_channels = ARRAY_SIZE(rockchip_rv1106_saradc_iio_channels),
++	.clk_rate = 1000000,
++	.start = rockchip_saradc_start_v2,
++	.read = rockchip_saradc_read_v2,
++};
 +
-+	/* See the comment in snd_compr_drain() on the state handling */
-+	state = stream->runtime->state;
-+	stream->runtime->state = SNDRV_PCM_STATE_DRAINING;
-+
- 	retval = stream->ops->trigger(stream, SND_COMPR_TRIGGER_PARTIAL_DRAIN);
- 	if (retval) {
- 		pr_debug("Partial drain returned failure\n");
-+		stream->partial_drain = false;
-+		stream->runtime->state = state;
- 		wake_up(&stream->runtime->sleep);
- 		return retval;
- 	}
+ static const struct of_device_id rockchip_saradc_match[] = {
+ 	{
+ 		.compatible = "rockchip,saradc",
+@@ -370,6 +383,9 @@ static const struct of_device_id rockchip_saradc_match[] = {
+ 	}, {
+ 		.compatible = "rockchip,rk3588-saradc",
+ 		.data = &rk3588_saradc_data,
++	}, {
++		.compatible = "rockchip,rv1106-saradc",
++		.data = &rv1106_saradc_data,
+ 	},
+ 	{ }
+ };
 -- 
 2.53.0
 
