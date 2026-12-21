@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873425;
-	b=LT2nIglIgYeH4mKQ5nb8Dqzo1umBRtuRKgJoPDua0p9ilepW+V1tYruu3TdXzCNM2HnY
-	 3G8H2RZeCxl446WJuEdnD2dAMJRkRETSWY89s/6I81LhAUnONJ0XPuY8GQ2ext81oPHcJ
-	 VY6XR9++a9vovzaqhxLuy/TWFoE44htr4A9oUWMql5nBdTlbxSJ6UTSOOwqw1Xo9UKz0A
-	 jO6CEj+cjXjpWcxzBv8SNXVBp6wUoeygy9yEijjJZQHRTmC9BjUKC+lpqkIflXPziPXOd
-	 WUMx3df8VwFZzQQpF1GAwcB6c14Lnb1MpdW9NYx/VwvHtPSNQIwwtHbu528soIEfJtw==
+	t=1797873427;
+	b=KRDOLfdiVEvJSOSTanfePYmYkpi5abfrjwNlY0lg34MkaK0+4Hnyw4pV3001Bpxh1U2F
+	 UhG4zoD6FCo86nrDBO4hfEavIelgKYlJWflKaTCxzOTTCtXkMPMSC8+xAX5YwN8i2CV3E
+	 l8XC0VuUQudbNq82OdeZvUM06/IyXu/oPbKVBCMG8eQboVdUan9qsDcQ4jao71SL7awZI
+	 U3+95u4n+RXWApArIg+/AXiUZYvouH9Y14qiqZIqQEHF4taB4xT7/E0lXNpzoH8YL7U8L
+	 5SBCxgShvd38pQXf6ZW5/2smakQ1nXnZyZ3WxyC1Oi8XVkFkpDgnqb3vTYysCzd3v/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873425;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873427;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=2dt8jdvvc4IudE7rudz6THaHx2bbRpcDNQcnmnBW9DU=;
-	b=PL/Yl10V9/kJpvt6yBwb6mdIzDvSVG71cHnHbyOkvSY42dUnmH+omFlTz7h1O9S4HsFR
-	 h1BHXi7rmggrYDh0J/ELUuF1OJzovjhonWnWnA7zeBqf6RzwnOjhKbja8APWifE7of+k6
-	 DbZc85iC/qsBpldBBAkr7ykn+I42sxCeX7VJQDpaBcD8HXw3thMFk4N0cdrP+4GJGM3kE
-	 cTnu43yBBAd40rQ8RLQEicA3eslwh0hWIjSAvO1xrnLFJEYO8sBxegkFtCrH/7YrrDXQv
-	 jsnnWbJuzNnTf+2WxKpFS/hsTt88IumSxvBqYg82qaSWwuZ0HDBkor5mkibGrebqtZQ==
+	bh=uAE+KGgpmwFk1mvrrUkuE1V9e0m8Kz88RR0EiJYsfYY=;
+	b=XDNM3tO4/PTLp9F2aMDK8HKAFbWSPkOus7LGTlhNXB9U8IgaGq77WNa7vxkdHtvfavv3
+	 4/p5IzQ/GvsqiJpuKIUDyRiMdffkJ/IfHXqqAynulMIcU3mZ5wRbB25gd6Z+tOS11hrTt
+	 jFRWklzHOBO5c30jEN7RWxIKKOrupeKHKROTqPlOrip/5Sd4I5NhPiFBOlNVVXkqQXX/o
+	 FeKqdi2q6M8b6ThrafllxHKDyxJgAa0sQ6Qz8K/5mHzWn+cWxHi2AQymSY4dTPnJ9tBkR
+	 c9wgyiSxSZDYCiTdDmWAbl7gERK+O+HyG2yBbbdgihIfjieHk6sbvfNknww+ZagnUbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1VHRdGi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lAKn55ep;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19E00606EB27;
-	Mon, 21 Dec 2026 17:17:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3938F606F399;
+	Mon, 21 Dec 2026 17:17:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1VHRdGi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9942D1F00AC4;
-	Mon, 21 Dec 2026 17:17:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lAKn55ep
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D3B31F00AC4;
+	Mon, 21 Dec 2026 17:17:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873424;
-	bh=2dt8jdvvc4IudE7rudz6THaHx2bbRpcDNQcnmnBW9DU=;
+	s=k20260515; t=1797873427;
+	bh=uAE+KGgpmwFk1mvrrUkuE1V9e0m8Kz88RR0EiJYsfYY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=o1VHRdGiQ6k/IL1vAhv6JbdNT6PVu8TNJCxOPVHt56opGboVaY3WYinKrMa9/j9T6
-	 xKntLZNxP276k8+jmaVvjWKPIw8Rt0LxJ5O7l975V2gMhHO85vHz5zvTRJnJyrQGxb
-	 reRJWKOWx88K/Whir6B6NYEwmJ91A8Y2D9dzl6hz2Qv4bJjz9Iu8rbDvMSGc99LeaF
-	 nXUgC9pcRGRfGOZxK098xHgISmAKjSEqX/NtPJVE55fH2UcyKY9tgGENL0FPiu5NF6
-	 9XpVKLMfJ3pb98Mm/vyw9Lanp5p97rgbDXMRQvavy9dvE5yGk4n3zEXGdoibGOI99M
-	 ZF4/80KGYrYKQ==
+	b=lAKn55epoe7S0YqjNsA6L/9ByeKXcpaollXjF/b9hNi4/g9N8kFwWao7+0/m+bToL
+	 lY/uqLpHxP4XG703FWXvAu7ZkbWPhSs/poIUycvu/MXioyrzHQOQ9r5AraF5/o3L9x
+	 yLLNZaRoSyQWMPxLnj84+c41D5c/oA3bjuzFW/wtRtXeLgQuP/+EiW9kzQCyz6bdro
+	 x3/1rYPwY9Gj2I9KGKOZ6NGhGjP4k2dSoD/MwnhkPJw/KdIaFL/ZZDVMpZ3lWX4Ol3
+	 0g0f7t3V+tgsgoj4j2BMTF6VHIC4AbQqsLXxdplpcfDoDp8a1eR0QCro3jzjFmugX9
+	 qCO1wjQdaC+xA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Dmitry Bogdanov <d.bogdanov@yadro.com>,
-	Laurence Oberman <loberman@redhat.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+Cc: Prike Liang <Prike.Liang@amd.com>,
+	Leo Liu <leo.liu@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	martin.petersen@oracle.com,
-	linux-scsi@vger.kernel.org,
-	target-devel@vger.kernel.org,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] scsi: Revert "scsi: target: iscsi: Fix hang for aborted WRITE_PENDING commands"
-Date: Mon, 21 Dec 2026 11:50:36 -0500
-Message-ID: <20261221171316.1184659-121-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] drm/amdgpu/vce: don't allocate a scheduler fence in the direct IB test
+Date: Mon, 21 Dec 2026 11:50:37 -0500
+Message-ID: <20261221171316.1184659-122-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,317 +75,350 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Dmitry Bogdanov <d.bogdanov@yadro.com>
+From: Prike Liang <Prike.Liang@amd.com>
 
-[ Upstream commit 94196cd3413fba6cf6d1f71d6de401e56caaf29b ]
+[ Upstream commit e23621a91bb59d22c2e7a0a1b680f3d4acbbdce1 ]
 
-This reverts commit d5869dae5080e976d4b03cc33eb7ceb527f242bf as it
-introduces double completion of the command and other issues.
+The IB tests run inside GPU recovery, which must not allocate memory with
+reclaim. The direct IB pool and the job allocation use GFP_ATOMIC for
+this reason.
 
-Signed-off-by: Dmitry Bogdanov <d.bogdanov@yadro.com>
-Reviewed-by: Laurence Oberman <loberman@redhat.com>
-Tested-by: Laurence Oberman <loberman@redhat.com>
-Link: https://patch.msgid.link/20261027180123.13163-2-d.bogdanov@yadro.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+amdgpu_vce_get_create_msg() and amdgpu_vce_get_destroy_msg() still pass
+the VCE scheduler entity for direct submissions, so drm_sched_job_init()
+allocates a scheduler fence with GFP_KERNEL that the direct submission
+never uses.
+
+The create message is always submitted directly, so don't pass the entity
+there. The destroy message also goes through the scheduler when the
+handles of a closed file are freed, so only pass the entity for those
+scheduled submissions.
+
+Signed-off-by: Prike Liang <Prike.Liang@amd.com>
+Cc: Leo Liu <leo.liu@amd.com>
+Reviewed-by: Leo Liu <leo.liu@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 995905389d93b19e9b77cf11cae16454458bf8dd)
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `94196cd3413f` to the checked-out v7.3.6 tree together with
-its immediate follow-up, `cae8db99f395`, in that order.** This tree
-contains both paths that can complete the same aborted iSCSI WRITE. The
-revert removes the extra completion from Data-Out processing. The
-follow-up fixes the original LUN reset hang that the revert alone would
-restore. Both patches apply cleanly, and the reviewer reported 3,000
-successful reset cycles with the pair. [Series test
-report](https://lore.kernel.org/linux-
-scsi/7e08a1f08defd24b42722ce0ad52326ff59236cd.camel@redhat.com/)
+**Backport `995905389d93` to the checked-out Linux v7.3.6 tree.** Its
+VCE ring test makes two unnecessary `GFP_KERNEL` scheduler-fence
+allocations during GPU recovery, before the driver restarts the
+scheduler workqueues. Either allocation can enter direct reclaim or fail
+the ring test. The patch removes both allocations and preserves
+scheduled destruction of handles left open at file close. It applies
+cleanly, the patched VCE object builds, and all three submission cases
+passed a focused routing test.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | `scsi:` is the prefix, `Revert` is the action, and the
-affected subsystem is the iSCSI target. The stated intent is to remove a
-command double completion introduced by `d5869dae5080`. |
-| 1.2 Tags | `Signed-off-by: Dmitry Bogdanov <d.bogdanov@yadro.com>` ·
-`Reviewed-by: Laurence Oberman <loberman@redhat.com>` · `Tested-by:
-Laurence Oberman <loberman@redhat.com>` · `Signed-off-by: Martin K.
-Petersen (Oracle) <mkp@kernel.org>`. The remaining trailer is `Link:` to
-the [original submission](https://patch.msgid.link/20261027180123.13163-
-2-d.bogdanov@yadro.com). |
-| 1.3 Body | The author names `d5869dae5080e976d4b03cc33eb7ceb527f242bf`
-and identifies double completion. The body gives no affected version,
-trace, or details for the additional issues it mentions. |
-| 1.4 Hidden fix | This is an explicit correctness fix. The history
-explains why the code being removed also served a purpose: it unblocked
-a reset waiting for an aborted WRITE. |
+| 1.1 Subject | Subsystem `drm/amdgpu/vce`. Action “don't allocate.” The
+stated intent is to avoid allocating a scheduler fence for a directly
+submitted indirect buffer (IB). |
+| 1.2 Tags | `Signed-off-by: Prike Liang <Prike.Liang@amd.com>` · `Cc:
+Leo Liu <leo.liu@amd.com>` · `Reviewed-by: Leo Liu <leo.liu@amd.com>` ·
+`Signed-off-by: Alex Deucher <alexander.deucher@amd.com>`. There is no
+`Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, `Link`, or stable Cc
+trailer. The supplied provenance identifies `995905389d93`. |
+| 1.3 Body | The author identifies a mismatch between allocation and
+submission. Passing the VCE entity initializes a scheduler job even
+though the test submits directly to hardware. The body explains the
+reclaim hazard and the separate file-close case. It gives no affected
+version, crash trace, reproducer, or observed hang. |
+| 1.4 Hidden fix | This is an explicit recovery-correctness fix. The
+significant change is removing a reclaim-capable allocation from work
+that must complete for GPU recovery to progress. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff and correctness
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One hunk, one function, one file, **+1/−3**. The only
-function changed is `__iscsit_check_dataout_hdr()` in
-[iscsi_target.c](/home/sasha/linux-
-cve/drivers/target/iscsi/iscsi_target.c:1534). |
-| 2.2 Before → after | On solicited Data-Out for an aborted WRITE, a
-final PDU decrements `outstanding_r2ts`. When the count falls below one,
-the current tree stops the timer and calls `target_complete_cmd()`. The
-revert leaves the timer stop and payload discard in place and removes
-the completion call. |
-| 2.3 Mechanism | This is a command-lifetime bug. For an aborted
-command, target core queues abort work and returns before setting
-`TRANSPORT_COMPLETE` or `CMD_T_COMPLETE`. Connection teardown can
-consequently find that same command still `TRANSPORT_WRITE_PENDING` and
-call completion again. [Target-core abort handling](/home/sasha/linux-
-cve/drivers/target/target_core_transport.c:885) · [Connection
-teardown](/home/sasha/linux-
-cve/drivers/target/iscsi/iscsi_target.c:4198) |
-| 2.4 Quality and risk | The diff is the exact inverse of the
-introducing change. It removes one source of duplicate completion
-without changing locking or interfaces. Its standalone risk is concrete:
-discarding the final payload can again leave the reset waiting for
-command release. |
+| 2.1 Inventory | One file, `drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c`,
+with 3 insertions and 2 deletions across two static helpers. |
+| 2.2 Both hunks | `amdgpu_vce_get_create_msg()` changes its allocation
+argument from the VCE entity to `NULL`. It always submits directly.
+`amdgpu_vce_get_destroy_msg()` changes the same argument to `direct ?
+NULL : &ring->adev->vce.entity`, matching its existing submission
+branch. |
+| 2.3 Mechanism | `amdgpu_job_alloc()` returns before
+`drm_sched_job_init()` when the entity is `NULL`. With an entity,
+scheduler initialization calls `drm_sched_fence_alloc()`, whose slab
+allocation explicitly uses `GFP_KERNEL`. This bypasses the `GFP_ATOMIC`
+choice already used for the direct pool and job. |
+| 2.4 Quality and risk | Direct submission emits and returns a hardware
+fence. The IB code handles an absent scheduler fence, and job cleanup
+checks whether one exists. Scheduled destruction still arms the
+scheduler job and uses its finished fence. The patch changes two
+allocator arguments without changing fence waits, command contents,
+locking, or APIs. Regression risk is low. |
+
+The distinction between the two fences matters here. The ring test waits
+for the hardware fence returned by direct destruction. Removing the
+scheduler-fence allocation preserves that completion check. [VCE ring
+test](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c:1187) · [Direct and
+scheduled submission](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c:358) · [Hardware fence
+returned to the caller](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_ib.c:326)
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | Blame assigns the completion call at line 1538 to Maurizio
-Lombardi’s `d5869dae5080`. Ancestry checks place its first mainline
-release candidate at **v7.3-rc2**. It is an ancestor of local `HEAD`. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer. I followed the
-explicit revert target. Its message and diff identify a worker blocked
-in `target_put_cmd_and_wait()` after the target discarded the remaining
-Data-Out. The path-limited history from that commit to `HEAD` contains
-no intervening change to this file. |
-| 3.3 Related history | `ea87981a0ee8` added the connection-close
-completion and is present locally. Upstream, `cae8db99f395` immediately
-follows the candidate and removes the early exits that strand aborted
-WRITEs. |
-| 3.4 Author | Dmitry Bogdanov is a repeat target contributor and
-authored `ea87981a0ee8`, the change on the other side of this
-interaction. The local maintainer entry names Martin K. Petersen, who
-signed the candidate. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:24617) |
-| 3.5 Dependencies | The revert has its required preimage in v7.3.6 and
-applies independently. The companion is needed to preserve progress on
-the original reset path. It is a direct child of the revert and also
-applies here. |
+| 3.1 Blame | Both unconditional entity arguments trace to
+`f7d66fb2ea43`, “drm/amdgpu: cleanup scheduler job initialization v2.”
+Its diff moved scheduler initialization from scheduled submission into
+job allocation and supplied the entity at both VCE call sites. Its first
+mainline release was v6.2. It is an ancestor of local `HEAD`. |
+| 3.2 Fixes target | No `Fixes:` trailer to follow. Inspecting the
+blame-identified commit independently established the origin. |
+| 3.3 File history | `cb9038aa8a4e` had already moved the extra VCE test
+message into the direct IB pool. Later changes include allocator
+argument reordering in `ba4af3ca26b1` and failed-probe entity teardown
+in `4a7b3618f6b9`. Neither removes the two fence allocations. |
+| 3.4 Author | Prike Liang is a recurring AMDGPU contributor. Local
+history includes `eb0953398da6` and `d89288af0fd3` on stopping and
+restarting schedulers around GPU reset. `MAINTAINERS` lists Alex Deucher
+and Christian König for AMDGPU. |
+| 3.5 Prerequisites | The local allocator already supports a `NULL`
+entity. The direct pool flags and their propagation into job allocation
+are present through `fa99528ce50c` and `60bbdfb959ca`. The VCE change
+stands alone. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing-list investigation
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and review | `b4 dig` matched the patch ID to **v1,
-patch 1/2**, dated October 27. Oberman initially questioned whether
-target core should prevent repeated abort work. Bogdanov acknowledged a
-pre-existing race and explained why the added fabric completion
-increased exposure. After testing, Oberman endorsed the pair. Lombardi,
-author of the reverted commit, also endorsed it. `b4` found no later
-revision of Bogdanov’s series. [Review thread](https://lore-
-kernel.gnuweeb.org/linux-scsi/DMPRS0MF3KC3.1H1C97P5ES18@arkamax.eu/T/) |
-| 4.2 Recipients | `b4 dig -w` identified Petersen, Lombardi, Oberman,
-Mike Christie, Bogdanov, `target-devel`, `linux-scsi`, and
-`linux@yadro.com`. The target maintainer and both lists named in
-`MAINTAINERS` were included. |
-| 4.3 Field evidence | Oberman reported customer vmcore evidence and
-described an Oracle RAC deployment using two iSCSI sessions. Reset
-stalls on that deployment led to hung-task panics. He later reported
-**3,000 reset loops passed** with Bogdanov’s series. The evidence
-identifies one customer environment. [Field
-report](https://lists.openwall.net/linux-kernel/2026/10/27/1484) · [Test
-result](https://lore.kernel.org/linux-
-scsi/7e08a1f08defd24b42722ce0ad52326ff59236cd.camel@redhat.com/) |
-| 4.4 Series | Patch 2/2, `cae8db99f395`, allows the remaining data to
-be processed and the aborted WRITE to reach target core. The reported
-test covered these two patches together. [Companion patch](https://patch
-.msgid.link/20261027180123.13163-3-d.bogdanov@yadro.com) |
-| 4.5 Stable discussion | The stable-archive search found discussion of
-the original hang fix. Searches by candidate hash and series subjects
-found no explicit stable nomination or objection for this revert.
-Oberman’s alternative proposal mentioned stable separately. [Alternative
-proposal](https://lists.openwall.net/linux-kernel/2026/10/27/1484) |
+| 4.1 Submission and revisions | The October 19 submission combined UVD
+and VCE. Christian König identified it as a longstanding issue and
+requested separate patches. The standalone VCE submissions on October 22
+(5/9), October 23 (4/8), and October 30 (2/3) all have the candidate’s
+exact patch ID, `2a86aea0c2c68cf22d85afa10ef7f50eaf626e54`. The October
+30 version is the latest VCE diff I found. [Split
+request](https://lists.freedesktop.org/archives/amd-
+gfx/2026-October/155258.html) · [Final
+submission](https://lists.freedesktop.org/archives/amd-
+gfx/2026-October/156214.html) |
+| 4.2 Review | The final mail went to `amd-gfx`, with Alex Deucher,
+Christian König, Lijo Lazar, Vitaly Prosyak, Prike Liang, and Leo Liu
+copied. Leo replied with his `Reviewed-by` on November 2. I found no
+outstanding objection to the VCE change. [Thread and
+recipients](https://lore-kernel.gnuweeb.org/amd-
+gfx/20261030024747.3083509-2-Prike.Liang@amd.com/T/) · [Leo Liu’s
+review](https://lists.freedesktop.org/archives/amd-
+gfx/2026-November/156356.html) |
+| 4.3 Bug report | Neither the commit nor the VCE discussion provided a
+separate incident report, affected-user count, or hardware reproduction.
+Christian’s reply corroborates the underlying issue. |
+| 4.4 Series | The final series also addressed VKMS state and JPEG/VCN
+idle work. Neither supplies code used by these VCE hunks. The separate
+UVD fix, `1473ee6ae24d`, changes `amdgpu_uvd.c`. [Series
+thread](https://lore-kernel.gnuweeb.org/amd-
+gfx/20261030024747.3083509-2-Prike.Liang@amd.com/T/) |
+| 4.5 Stable discussion | Searches of two stable-list mirrors returned
+no matching discussion. I found neither a reviewer nomination nor a
+technical objection specific to stable. |
 
-### Phase 5 — Code semantics
+### Phase 5 — Call paths
 
 | Step | Record: |
 |---|---|
-| 5.1 Modified function | `__iscsit_check_dataout_hdr()` is the sole
-modified function. |
-| 5.2 Callers | Its direct callers are `iscsit_check_dataout_hdr()` and
-`cxgbit_handle_iscsi_dataout()`. The wrapper has callers in the software
-iSCSI, Chelsio offload, and iSER receive paths. A shared call site alone
-does not establish a failure on every transport. |
-| 5.3 Callees | In the affected branch, the relevant calls are
-`iscsit_stop_dataout_timer()`, `target_complete_cmd()`, and
-`iscsit_dump_data_payload()`. The middle call reaches
-`target_cmd_interrupted()` through `target_complete_cmd_with_sense()`.
-The aborted branch initializes and queues `target_abort_work`.
-[Completion path](/home/sasha/linux-
-cve/drivers/target/target_core_transport.c:953) |
-| 5.4 Reachability | On software iSCSI, the RX thread dispatches a Data-
-Out PDU to `iscsit_handle_data_out()`, then the wrapper and the modified
-helper. LUN reset marks affected commands aborted and waits for their
-release. This is reachable through an established initiator session. [RX
-dispatch](/home/sasha/linux-
-cve/drivers/target/iscsi/iscsi_target.c:3939) · [Reset
-drain](/home/sasha/linux-cve/drivers/target/target_core_tmr.c:350) |
-| 5.5 Similar paths | The other explicit iSCSI completion is in
-`iscsit_release_commands_from_conn()`. The normal completed-payload path
-instead hands the command to `target_execute_cmd()`, which checks for an
-abort before backend execution. That is the path the companion allows
-completed data to reach. [Payload handling](/home/sasha/linux-
-cve/drivers/target/iscsi/iscsi_target.c:1674) · [Target
-execution](/home/sasha/linux-
-cve/drivers/target/target_core_transport.c:2327) |
+| 5.1 Modified functions | `amdgpu_vce_get_create_msg()` and
+`amdgpu_vce_get_destroy_msg()`. |
+| 5.2 Callers | `amdgpu_vce_ring_test_ib()` calls create and then
+destroy with `direct=true`. It skips VCE rings other than ring 0. The
+only other destroy caller is `amdgpu_vce_free_handles()`, which passes
+`false` for handles owned by the closing DRM file. |
+| 5.3 Callees | Both helpers allocate a job and IB. Create also obtains
+a direct-pool message buffer. Direct submission calls
+`amdgpu_ib_schedule()` and returns the emitted hardware fence. Scheduled
+submission calls `drm_sched_job_arm()` and
+`drm_sched_entity_push_job()`. |
+| 5.4 Reachability | A scheduler timeout can enter
+`amdgpu_job_timedout()` and `amdgpu_device_gpu_recover()`. The generic
+ASIC reset path calls `amdgpu_device_reinit_after_reset()`, then
+`amdgpu_ib_ring_tests()`, which dispatches to the VCE callback. Delayed
+initialization and the owner-readable `amdgpu_test_ib` debugfs file also
+reach the ring tests. DRM post-close reaches scheduled destruction. An
+unprivileged procedure for forcing the recovery failure is unverified. |
+| 5.5 Similar code | Local JPEG and VCN direct tests already allocate
+jobs with `NULL` entities. Local UVD has the analogous unconditional
+entity argument and was addressed separately upstream. |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Local tree | `git describe HEAD` reports **v7.3.6**, commit
-`1a0388846138`. The Makefile agrees. The local `iscsi_target.c` blob
-exactly matches the candidate’s preimage, including the completion at
-line 1538. |
-| 6.2 Apply check | `git apply --check` passed for the candidate. I then
-applied both commits in order to temporary copies of the two files from
-`HEAD`. Both applied cleanly, and both resulting file hashes exactly
-matched upstream after `cae8db99f395`. No backport adjustment is needed.
-|
-| 6.3 Equivalent fixes | Local ancestry, path history, and the actual
-function bodies confirm the extra completion and the early returns are
-present. I found no equivalent local fix. |
+| 6.1 Bug present | `git describe HEAD` reports `v7.3.6`, at
+`1a0388846138`. Both unconditional entity arguments are present at local
+lines 474 and 565. [Create allocation](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c:474) · [Destroy
+allocation](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c:565) |
+| 6.2 Backport difficulty | Clean application. The entire local VCE
+source file has the same Git blob as the candidate’s parent,
+`3952af9ae115`. `git apply --check` passed. Applying the patch to an
+isolated copy produced the exact candidate postimage, `dec3c6d9b6ba`. |
+| 6.3 Equivalent local fix | File history and direct inspection found no
+equivalent fix. The local `drm_sched_fence_alloc()` still uses
+`GFP_KERNEL`. [Scheduler-fence allocation](/home/sasha/linux-
+cve/drivers/gpu/drm/scheduler/sched_fence.c:208) |
 
 ### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **IMPORTANT** — the SCSI target’s iSCSI fabric
-serves storage to initiators. The relevant configuration is
-`CONFIG_ISCSI_TARGET` under `CONFIG_TARGET_CORE`. [Target
-Kconfig](/home/sasha/linux-cve/drivers/target/Kconfig:3) · [iSCSI
-Kconfig](/home/sasha/linux-cve/drivers/target/iscsi/Kconfig:2) |
-| 7.2 Activity | The last 20 local `drivers/target/` commits include
-recent fixes to iSCSI login, authentication, and target-core locking.
-The narrower file history identifies `d5869dae5080` as the latest local
-change to `iscsi_target.c`. |
+| 7.1 Criticality | **PERIPHERAL** by affected population. This is
+AMDGPU’s Video Codec Engine path. The local VCE 1.0, 2.0, 3.0, and 4.0
+ring tables register the affected test callback. |
+| 7.2 Activity | AMDGPU is active. The last 20 local driver commits
+include scheduler, fence, reset, and hardware-specific changes. Blame
+establishes that these two call sites predate that recent activity. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Configured iSCSI storage targets processing initiator
-WRITEs. The documented deployment used two sessions against the target.
-|
-| 8.2 Conditions | The relevant conditions are a pending WRITE, an abort
-during reset, and overlapping command cleanup. Ordinary initiator
-traffic reaches the receive path. Frequency across deployments and
-access by an arbitrary unprivileged user are unverified. |
-| 8.3 Severity | **HIGH** for duplicate command completion. The
-associated recovery failure is **CRITICAL** where a stalled reset
-triggers a hung-task panic, as reported in the customer deployment. The
-field report attributes list corruption and refcount underflow to an
-earlier attempted fix, so those outcomes cannot be assigned specifically
-to this call from that report. [Field
-diagnosis](https://lists.openwall.net/linux-kernel/2026/10/27/1484) |
-| 8.4 Trade-off | **High benefit, low integration risk for the tested
-pair.** The local files match upstream exactly after application. The
-material risk of taking only the revert is restoring the original hang.
-The residual core race raised during review limits any broader claim
-about all abort paths. |
+| 8.1 Affected users | Systems built with `CONFIG_DRM_AMDGPU` that have
+a ready VCE ring 0. The vulnerable allocation occurs during the IB test.
+Ordinary file-close cleanup needs its scheduler entity. |
+| 8.2 Trigger | Each completed VCE ring-0 test reaches the allocation
+twice. The reclaim risk arises if allocation enters direct reclaim
+during recovery. The source establishes reachability, but the field
+frequency is unknown. |
+| 8.3 Severity | **HIGH** for the potential recovery stall. Fence-
+signalling rules allow shrinkers to wait for fences, so recovery
+entering reclaim can wait on work that needs recovery to finish. There
+is also a concrete error path: a failed fence allocation returns
+`-ENOMEM`, the failed IB test marks the ring unready, and generic post-
+reset reinitialization requests a retry. An observed deadlock is
+unverified. [DMA-fence reclaim rule](/home/sasha/linux-cve/drivers/dma-
+buf/dma-fence.c:98) · [Ring-test failure handling](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_ib.c:515) · [Reset
+retry](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c:5247) |
+| 8.4 Trade-off | High benefit on affected recovery paths and low
+regression risk. The change eliminates an avoidable reclaim and
+allocation-failure point while retaining both the hardware completion
+fence and scheduled file-close behavior. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-**9.1 Record:** In favor are the verified local regression, the second
-completion site, customer evidence, independent testing, and clean
-application. Against shipping the revert alone is the documented reset
-hang. The open limits are runtime validation on this exact build, wider
-incidence, and the extent of the residual core race.
+**9.1 Record:** Evidence for backporting includes the verified recovery
+path, the documented fence/reclaim constraint, a clean application,
+maintainer and reviewer feedback, a successful object build, and a
+passing routing test. The limits are hardware-specific scope, unknown
+incident frequency, and no VCE hardware recovery test. The verified
+allocation and error paths support the decision independently of a
+reported hang.
 
-**9.2 Record:** Assessment against the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:7).
+**9.2 Record:**
 
-| Criterion | Result | Evidence |
+| Stable criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Exact reversal of the extra
-completion. Independent testing covered the intended two-patch backport.
-|
-| Fixes a real user bug | PASS | Local code confirms the duplicate path.
-The reviewer reported customer vmcore evidence. |
-| Important issue | PASS | Command double completion and a documented
-storage-reset hang with hung-task panics. |
-| Small and contained | PASS | One hunk, one function, +1/−3. |
-| No new feature or API | PASS | Removes a call and its braces. |
-| Applies to this tree | PASS | Clean apply for the candidate and
-companion, with matching upstream result hashes. |
+| 1. Obviously correct and tested | PASS | The patched x86-64 VCE object
+compiled with AMDGPU enabled. A host test using the two actual helper
+bodies and stubbed allocation and submission checked all three routes.
+Hardware recovery remains untested. |
+| 2. Fixes a real bug affecting users | PASS | Local recovery reaches
+the reclaim-capable allocation. Its failure propagates to ring-test
+failure. |
+| 3. Important issue | PASS | Forward progress during GPU recovery
+depends on avoiding reclaim that can wait for fences. |
+| 4. Small and contained | PASS | One file, two functions, 3 insertions
+and 2 deletions. |
+| 5. No new features or APIs | PASS | Only the existing entity argument
+changes. |
+| 6. Applies to this tree | PASS | Exact preimage and postimage
+verified, with a clean dry run and successful patched-object build. |
 
-**9.3 Record:** No exception category is needed. This is a runtime
-regression fix.
+**9.3 Record:** No exception is needed. This is a driver correctness
+fix.
 
-**9.4 Record:** Include `94196cd3413f` followed by `cae8db99f395` in the
-same v7.3.y update.
+**9.4 Record:** The checked-out tree contains the bug and supports the
+fix without adaptation or companion patches.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Used `git describe HEAD`, read the Makefile, located the candidate
-by path-limited subject search, and read its full Git message and
-trailers. The subject search matched on `origin/master`. |
-| 2 | Read `git show --numstat --patch` and the surrounding function at
-`HEAD`. Confirmed +1/−3, the final-PDU condition, timer handling,
-completion, and payload discard. |
-| 3 | Ran line-limited blame, inspected the original and companion diffs
-and parentage, checked ancestry against `HEAD` and release tags, and
-searched path-limited file, function, and author history. These
-established the introducing commit, first release candidate, teardown
-history, and patch order. |
-| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes. Read the
-saved discussion, mirrored thread, and linked field report. Direct web
-access to lore failed, but `b4` retrieved the thread. Scoped stable-
-archive queries found the original fix and returned no matching
-candidate discussion. |
-| 5 | Used `git grep` and source reads in the iSCSI, Chelsio, iSER,
-target transport, and task-management code. Traced receive, abort-work,
-reset-wait, and connection-release paths. |
-| 6 | Compared Git blobs, checked local history and ancestry, dry-ran
-the revert, applied the pair to temporary `HEAD` files, and compared
-both output hashes. The checked-out source files were unchanged. |
-| 7 | Read `MAINTAINERS`, the target and iSCSI Kconfig files, the iSCSI
-Makefile, and the last 20 target-subsystem commits. |
-| 8 | Cross-checked trigger and severity against local control flow,
-Oberman’s customer diagnosis, and his series test result.
-**Unverified:** runtime behavior on this exact v7.3.6 build, population-
-wide frequency, and arbitrary unprivileged reachability. |
-| 9 | Read `Documentation/process/stable-kernel-rules.rst` and evaluated
-the six requested criteria using the local apply results and the
-published series test. |
+- **Phase 1.** Read the commit object with `git show` and compared its
+  subject, body, author, trailers, and provenance with the supplied
+  candidate.
+- **Phase 2.** Checked `git show --numstat`, both complete hunks, and
+  `git diff --check`. Read the local job allocator, scheduler
+  initializer, fence allocator, direct and scheduled submission, and
+  cleanup paths.
+- **Phase 3.** Used line-limited `git blame`, inspected `f7d66fb2ea43`,
+  and checked ancestry against local `HEAD` and release tags. The origin
+  is absent from v6.1 and present by v6.2-rc1. File-limited history,
+  function-name searches, author history, and `MAINTAINERS` established
+  the related changes and contributor roles.
+- **Phase 4.** `b4 dig -c`, `-a`, and `-w` could not retrieve results
+  from Lore. Direct Lore access returned HTTP 403. I recovered the
+  messages through the freedesktop archive and a Lore mirror, read the
+  thread and recipient headers, and compared the three standalone diffs
+  with `git patch-id --stable`. A broader mirror query timed out once. A
+  narrower query returned the postings and reviews. Both stable-list
+  mirror searches returned no results.
+- **Phase 5.** Used scoped `git grep` and source reads to trace both
+  helpers, all their direct callers, the VCE callback registrations,
+  timeout recovery, debugfs, and DRM post-close. Checked the JPEG, VCN,
+  and UVD allocation sites.
+- **Phase 6.** Verified the release with `git describe HEAD` and the
+  Makefile. Compared source blobs, checked the patch without modifying
+  the checkout, and applied it in a temporary build tree. After
+  supplying the build inputs omitted from the initial temporary export,
+  Kbuild produced `amdgpu_vce.o` with `CONFIG_DRM_AMDGPU=y`.
+- **Phase 7.** Checked the AMDGPU Kconfig and Makefile, VCE ring-
+  operation tables, maintainer entries, and the last 20 path-limited
+  AMDGPU commits.
+- **Phase 8.** Checked the `GFP_KERNEL` and `GFP_ATOMIC` definitions,
+  direct-pool flags, DMA-fence reclaim documentation, scheduler
+  stop/restart ordering, allocation-error propagation, ring disablement,
+  and reset retry.
+- **Phase 9.** Read the checkout’s stable rules and verified that the
+  equivalent mainline commit `e23621a91bb5` has the same patch ID. The
+  routing test detected both incorrect direct entity arguments before
+  the patch. After the patch, direct create and direct destroy used
+  `NULL` and returned the stubbed hardware fence. Scheduled destroy
+  retained the VCE entity and returned the stubbed scheduler fence.
+- **Unverified.** No hardware recovery run, observed reclaim deadlock,
+  affected-user count, or unprivileged failure trigger was established.
+  The verdict rests on the local code paths, patch applicability, and
+  targeted tests.
 
 **YES**
 
- drivers/target/iscsi/iscsi_target.c | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/iscsi_target.c
-index 181d8b12b6c9b..26e53d69b77ab 100644
---- a/drivers/target/iscsi/iscsi_target.c
-+++ b/drivers/target/iscsi/iscsi_target.c
-@@ -1533,10 +1533,8 @@ __iscsit_check_dataout_hdr(struct iscsit_conn *conn, void *buf,
- 		 */
- 		if (se_cmd->transport_state & CMD_T_ABORTED) {
- 			if (hdr->flags & ISCSI_FLAG_CMD_FINAL &&
--			    --cmd->outstanding_r2ts < 1) {
-+			    --cmd->outstanding_r2ts < 1)
- 				iscsit_stop_dataout_timer(cmd);
--				target_complete_cmd(se_cmd, SAM_STAT_TASK_ABORTED);
--			}
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c
+index b3161ad574c5c..11f8fe98aac46 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c
+@@ -471,7 +471,7 @@ static int amdgpu_vce_get_create_msg(struct amdgpu_ring *ring, uint32_t handle,
+ 	uint64_t addr;
+ 	int i, r;
  
- 			return iscsit_dump_data_payload(conn, payload_length, 1);
- 		}
+-	r = amdgpu_job_alloc_with_ib(ring->adev, &ring->adev->vce.entity,
++	r = amdgpu_job_alloc_with_ib(ring->adev, NULL,
+ 				     AMDGPU_FENCE_OWNER_UNDEFINED,
+ 				     ib_size_dw * 4, AMDGPU_IB_POOL_DIRECT,
+ 				     AMDGPU_KERNEL_JOB_ID_VCN_RING_TEST,
+@@ -562,7 +562,8 @@ static int amdgpu_vce_get_destroy_msg(struct amdgpu_ring *ring, uint32_t handle,
+ 	struct dma_fence *f = NULL;
+ 	int i, r;
+ 
+-	r = amdgpu_job_alloc_with_ib(ring->adev, &ring->adev->vce.entity,
++	r = amdgpu_job_alloc_with_ib(ring->adev,
++				     direct ? NULL : &ring->adev->vce.entity,
+ 				     AMDGPU_FENCE_OWNER_UNDEFINED,
+ 				     ib_size_dw * 4,
+ 				     direct ? AMDGPU_IB_POOL_DIRECT :
 -- 
 2.53.0
 
