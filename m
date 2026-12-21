@@ -1,64 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873247;
-	b=POj9LssR473sqwcb2ZjGbznqcVvYxKxOjt6mSSjGQcvze9VB1nzWc7kLPBd+tt+yDZH3
-	 rhPpLuFnA1fxtmoMh5wjA+j7xKP/8AEN6AxMU98+GvTL5fQGB8D5oNoKvV3FjJoTtP5yX
-	 FFJ9IWu+awTs6PyuFbjvddjVDhcZ76XjfMnsybbaQZ9iRU+Zu6nW9U1dE2KxA6Ik1p2eH
-	 U+pGSOGnfaWGVHyr+WBslkaVe6vO1j0394pNmFM7vNo6UV7dR0bS3ghoQ12QG+iW8ROHS
-	 yZvbT1aCuPi1zqOUJYBTMh7QSp1IxOX4TlXdnJeraPLJT4OoBJzDfsXmXNO+EfbggXQ==
+	t=1797873250;
+	b=pO1yv7CvvGnrjxgQnAY6rxVEj0wmI25ZLbXllBiUnGQkgP3gxNgKcMIcRXQW/6sxrbuE
+	 itO16I9nv2r7ECGbjgCVUFDTrn/rZ8zyKR0F7pUny0jm87+d0WDni56UWzDKrc1XMM5cx
+	 UkLi1DVjSfLu5dg8exnW1TknRMvt+S+ej2Vp0jIrxaH1oMJduCeF+kFRba6k62GGpNeT+
+	 8u+f2Hv2QPjhLRhD/G93aGuGLKRUkBl7BPaogLT3mZqhW3tWddWhawvW/gjKQpUE8K1C4
+	 2l0DSGdMBRFhK0/lurso5UvM+sFpqv6XG90dw5JrumVJAGY1T2LAeqkLAUmvTf4i8rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873247;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873250;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=OytuyvgZMTveiWNHPPBg29uvHhR8dI4K8RgkOSvgmzg=;
-	b=CkgWw+VxoN9c9hVEQUZWQf4QpbHdgwkiaXeLd2OjnJHHTAUbD7N5USBKgK61a1Ctp98A
-	 6WTNhBsWKXlliVryyUrCiP8TpqvLfr5BjXloLxHzCQjNNIga+26npN/Xd3fnSfGiabxxR
-	 WdKP1grVWU/nuw5NOwYx2htmswRyb+9re/2b8T8YHLyFOtj2/aT7aArffVNPkizyN+Z5i
-	 c21RQWTBy9a/VHLkp0Sv0WI83eGZZNfRGFLK6T45KF/+KmK0+qqvt7xnk9iSHqrxL2WzL
-	 65We3KSm88mVLuqBB8EiWe6kZhNG/dWbh4osRsFi1aGedQtikCfI2LvZ06zdJMOwekw==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=H/QCZeTDmwBfIxrjbGUp4Y5SwUO8/u9P48JFG2/aH68=;
+	b=Mg02rcqxTB+BADwqHShO+73LD7+kQ4n7GJmjmSzwEy5/YTH0mrnMXM8ZDNQvL7SUan+3
+	 IzbdmnF4HY2MH6jDyme/mDM3UwiWSvhasthn5gOVqNUGGfaZCsSWeEENKdG7679w4n3Rh
+	 rhoJELoxNjzKworBqqUFeEx58D+UFcfJ8k3wQWbVCfQdkraOtufXdCKIELVLVGlhumsTq
+	 dwliltr5xfElFOV+LV4v6fCYVYq7Dh/QbYTx7arwBaYOaVehHfSkNbEtpSq4hTUPlhjxa
+	 E0qUAkGZOTR0DYPaUORATkio++9Hpurhb5hPi261giryazqcH+jGTfcOk2TWOdJLNZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jZPFn/Yr";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EDRG5mpT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D60D9606A6A9;
-	Mon, 21 Dec 2026 17:14:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 537CB60A2615;
+	Mon, 21 Dec 2026 17:14:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jZPFn/Yr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29F6C1F008B4;
-	Mon, 21 Dec 2026 17:14:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EDRG5mpT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81AB11F000E4;
+	Mon, 21 Dec 2026 17:14:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873247;
-	bh=OytuyvgZMTveiWNHPPBg29uvHhR8dI4K8RgkOSvgmzg=;
+	s=k20260515; t=1797873249;
+	bh=H/QCZeTDmwBfIxrjbGUp4Y5SwUO8/u9P48JFG2/aH68=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jZPFn/YrxZyRZRMWkpBz3NPLMTYSBiYa3rFm/En+LnfHXbLG1ESAJRS9n073sefC3
-	 8QuK5peR+eBzPxsFOLj7402rEYMlqZUzTEKrHbnj8hK6VKakREezuyzpPxQ0yxacOB
-	 hQR4hDxKlkqWSdU/pZ+E65MRl9EENrJuAsc3vn21CjbMOKlldq4nu0XdquqjQ7d5dF
-	 AsG8lnTT4Rxxh+3CZP3DCS+sMBQGQ78lwEsNqU635TishL5zyHtkXqvY5rti1zZo0Z
-	 vkn9x7aLLOxT2Esifp/AOJEgz48hgx5gLv6kgIUPlWYNK1/nxZhRWzQJOa73CYlip6
-	 upKMocjdn6qJQ==
+	b=EDRG5mpTUsdZTeAS0got5xoCwn5VOW9Qbmtjyg/RlxxTB7KZ8r5eayurP4aVQ1vTD
+	 YzcKxtkdeaB7ekr0KjXLrwW0TW9J8bIRdRYqeFaHWZrbHjTfCwOujeHgDzRZ8bPKrS
+	 dMsN3BKIBL7RvMIr+CyY5dTjIo0mK0PcgWOFK/FJLmXUQ48VWMRUD+4G62gXSLJNpC
+	 8AbNvVVxsB4c6YJEXObIiONghTlYEpW4pHhf7NbLly1b0Eyql5pBJNIMC1+E1YWr2I
+	 S7PxAwK7rSOfHRIU4QtfEQPzkHh9b6uNdYNxK7TpZCwNqmBC69BgnGZcERh6NVXCUm
+	 pC+5tx7Yd0/Ww==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Karl Mehltretter <kmehltretter@gmail.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Igor Velkov <iav@iav.lv>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
 	Sasha Levin <sashal@kernel.org>,
-	jk@codeconstruct.com.au,
-	matt@codeconstruct.com.au,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	corbet@lwn.net,
-	netdev@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] docs: mctp: Fix the struct net_device name
-Date: Mon, 21 Dec 2026 11:49:03 -0500
-Message-ID: <20261221171316.1184659-28-sashal@kernel.org>
+	tglx@linutronix.de,
+	maz@kernel.org,
+	khilman@baylibre.com,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org
+Subject: [PATCH AUTOSEL 7.3-6.1] irqchip/meson-gpio: Allow the GPIO interrupts to wake the system
+Date: Mon, 21 Dec 2026 11:49:04 -0500
+Message-ID: <20261221171316.1184659-29-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,261 +71,338 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Karl Mehltretter <kmehltretter@gmail.com>
+From: Igor Velkov <iav@iav.lv>
 
-[ Upstream commit a07a9480298f666f92577fbe8c63d28bb9ed5e46 ]
+[ Upstream commit 5b6e2a46b80ddbc93e72eb4f01519b0c8c3e0ef0 ]
 
-struct netdevice does not exist; the type is struct net_device.
+meson_gpio_irq_chip has neither .irq_set_wake nor IRQCHIP_SKIP_SET_WAKE,
+so enable_irq_wake() fails with -ENXIO for every interrupt routed through
+it, and such an interrupt never gets IRQD_WAKEUP_STATE.
 
-Use it.
+That matters for suspend-to-idle. suspend_device_irqs() keeps only the
+wakeup interrupts enabled; the rest are suspended and masked by the flow
+handler when they first fire. A GPIO interrupt that fires during s2idle
+therefore brings a CPU out of idle once, gets masked, and the system
+sleeps on. For mem the firmware chooses the wakeup sources, and this
+flag changes nothing there.
 
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-Reviewed-by: Randy Dunlap <rdunlap@infradead.org>
-Link: https://patch.msgid.link/20260905095116.42147-1-kmehltretter@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Set IRQCHIP_SKIP_SET_WAKE, like the other hierarchical irqchips with a
+GIC parent. The GIC sets the same flag, so irq_chip_set_wake_parent()
+would end there anyway.
+
+Tested on ODROID-HC4 with the PCF8563 alarm interrupt routed through this
+controller: with the flag the alarm wakes the board from s2idle 4/4, and
+/sys/power/pm_wakeup_irq names it; without the flag the board stayed in
+s2idle past the alarm until a power cycle (0/5).
+
+Signed-off-by: Igor Velkov <iav@iav.lv>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Assisted-by: LLM
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+Link: https://patch.msgid.link/20261010-meson-gpio-wake-v2-1-790ecc6df792@iav.lv
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `a07a9480298f` to the checked-out v7.3.6 tree.** Its MCTP
-guide names the interface type `struct netdevice`. The local kernel
-defines `struct net_device`, and MCTP stores a pointer to that exact
-type. The patch corrects the identifier a reader needs to find in the
-source. It applies cleanly and changes one line of documentation. [MCTP
-guide](/home/sasha/linux-cve/Documentation/networking/mctp.rst:22) ·
-[MCTP device member](/home/sasha/linux-cve/include/net/mctpdevice.h:20)
-· [Type definition](/home/sasha/linux-
-cve/include/linux/netdevice.h:2163)
+I recommend backporting this to 7.3.6. It's a one-line flag change that
+lets Amlogic GPIO interrupts wake the board from suspend-to-idle, and it
+applies cleanly. I couldn't delete my scratch directory `/tmp/meson-
+wake-lei` (two small lore mbox files); a safety check blocked the `rm
+-r`, so you can remove it yourself.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-- **1.1 Record:** Subsystem `docs: mctp`. Action `Fix`. The subject
-  identifies an incorrect structure name in the MCTP guide.
-- **1.2 Record:** The complete commit trailers are `Signed-off-by: Karl
-  Mehltretter <kmehltretter@gmail.com>`, `Reviewed-by: Randy Dunlap
-  <rdunlap@infradead.org>`, `Link:` to the original submission, and
-  `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. [Original submissio
-  n](https://patch.msgid.link/20260905095116.42147-1-
-  kmehltretter@gmail.com)
-- **1.3 Record:** The body identifies the missing underscore and gives
-  the correct C name. It cites no affected version, runtime symptom, or
-  user report.
-- **1.4 Record:** The fix is explicit. The diff contains no hidden
-  change to kernel behavior.
+**Step 1.1:** Subsystem `irqchip/meson-gpio`. Verb: "Allow". It reads
+like a feature, but the body describes a broken behaviour: wakeup does
+not work.
+Record: [irqchip/meson-gpio] [allow] [let interrupts behind the Amlogic
+GPIO interrupt controller work as wakeup sources]
 
-### Phase 2 — Diff
+**Step 1.2:** Tags:
+- Signed-off-by: Igor Velkov (author), Thomas Gleixner (irqchip
+  maintainer, through tip `irq/drivers`)
+- Reviewed-by: Neil Armstrong (Amlogic platform maintainer)
+- Assisted-by: LLM
+- Link: the v2 posting on patch.msgid.link
+- No Fixes:, Cc: stable, Reported-by: or Tested-by: in the commit itself
+  (expected for this review).
+- On lore there is also a Tested-by from Shigeaki Asai on a second
+  board, posted after the commit was applied.
 
-- **2.1 Record:** `Documentation/networking/mctp.rst` is the sole
-  changed file, with one insertion and one deletion. No function
-  changes.
-- **2.2 Record:** The only hunk replaces `struct netdevice` with `struct
-  net_device` in the paragraph defining an MCTP interface. Both versions
-  render the name as an inline literal.
-- **2.3 Record:** This is a documentation correctness bug. The old
-  spelling fails to identify the C type used by `struct mctp_dev`.
-- **2.4 Record:** The one-character change agrees with both the type
-  definition and the MCTP member declaration. The rendered paragraph
-  check passed, and the diff touches no executable code. [Type
-  definition](/home/sasha/linux-cve/include/linux/netdevice.h:2163) ·
-  [Member declaration](/home/sasha/linux-
-  cve/include/net/mctpdevice.h:19)
+Record: maintainer sign-off plus platform-maintainer review. A second
+tester exists on the list.
 
-### Phase 3 — Git history
+**Step 1.3:** The chip has neither `.irq_set_wake` nor
+`IRQCHIP_SKIP_SET_WAKE`. So `enable_irq_wake()` returns -ENXIO for every
+interrupt routed through it, and `IRQD_WAKEUP_STATE` is never set.
+- During s2idle, `suspend_device_irqs()` therefore suspends these
+  interrupts.
+- When one fires, the flow handler masks it and the system stays asleep.
+- Test result: without the patch the board stayed in s2idle until a
+  power cycle (0/5). With it, the board woke 4/4.
+- The commit states mem suspend is unaffected, because the firmware
+  picks the wakeup sources there.
 
-- **3.1 Record:** Blame attributes line 22 to Jeremy Kerr’s
-  `6a2d98b18900`, “mctp: Add MCTP overview document.” Ancestry checks
-  place its first mainline release at v5.15 and confirm it is an
-  ancestor of this checkout.
-- **3.2 Record:** The committed message has no `Fixes:` trailer. The
-  original submission did cite `6a2d98b18900`, and inspecting that
-  commit confirmed it added the incorrect line. The intervening local
-  file history leaves the line intact. [Original submission](https://pat
-  ch.msgid.link/20260905095116.42147-1-kmehltretter@gmail.com)
-- **3.3 Record:** Local guide changes covered kernel internals, socket
-  address types, and tag-control ioctls. A neighboring upstream patch,
-  `0b799884350f7`, corrects `struct mctp_sk_key` in a separate packet-
-  flow example around line 299. The two edits are independent.
-- **3.4 Record:** Karl Mehltretter authored both MCTP documentation
-  corrections and a contemporaneous Phonet documentation fix,
-  `413999d2e588a`. The local maintainers file lists Jeremy Kerr and Matt
-  Johnston for MCTP. [MCTP maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:15712)
-- **3.5 Record:** No prerequisite is needed. The local guide is byte-
-  identical to the candidate’s parent version, and the corrected type
-  already exists here.
+Record: the bug is that wakeup-enabled interrupts cannot wake the system
+from s2idle, so the device needs a power cycle. The root cause is a
+missing flag on the irq_chip, present since the driver was added.
 
-### Phase 4 — Mailing list
+**Step 1.4:** This is a bug fix dressed as "Allow". `enable_irq_wake()`
+always failing, and drivers' wakeup-source setup silently doing nothing,
+is broken behaviour, not a missing feature.
+Record: a hidden bug fix (broken wakeup / missing chip capability flag).
 
-- **4.1 Record:** `b4 dig` matched the submission by patch ID and found
-  one revision, v1. The three-message thread contains the submission,
-  Randy Dunlap’s review, and a Patchwork notification. It contains no
-  objection, revision request, or stable nomination. The posted patch
-  also carried `Assisted-by: LLM` and the `Fixes:` trailer noted above.
-  [Patch thread](https://lore.kernel.org/netdev/20260905095116.42147-1-
-  kmehltretter@gmail.com/T/)
-- **4.2 Record:** The author addressed both MCTP maintainers and copied
-  `netdev`, `linux-doc`, Jonathan Corbet, Shuah Khan, and Randy Dunlap.
-  Dunlap, a listed documentation reviewer, supplied the review. Jakub
-  Kicinski, a listed networking maintainer, signed off. [Review reply](h
-  ttps://lore.kernel.org/netdev/f63c002a-39ce-490f-9a7b-
-  4f6baa8147b6@infradead.org/) · [Documentation
-  reviewers](/home/sasha/linux-cve/MAINTAINERS:7793) · [Networking
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:19014)
-- **4.3 Record:** The commit link leads to the patch submission. The
-  thread contains no separate incident report, reporter count, or
-  observed runtime failure.
-- **4.4 Record:** This was a standalone submission. The same author
-  posted the `mctp_sk_key` correction under a separate message ID.
-  [Sibling submission](https://lore.kernel.org/netdev/20260905095150.421
-  80-1-kmehltretter@gmail.com/)
-- **4.5 Record:** Stable-list searches by exact subject and by MCTP plus
-  the erroneous spelling returned no matches. Discussion under unrelated
-  wording remains unverified.
+## Phase 2: Diff analysis
 
-### Phase 5 — Code semantics
+**Step 2.1:** One file, `drivers/irqchip/irq-meson-gpio.c`, +1/-1. Only
+the `meson_gpio_irq_chip` static initializer changes.
+Record: a one-line, single-file surgical change.
 
-- **5.1 Record:** The diff modifies no function.
-- **5.2 Record:** Caller analysis is inapplicable to the changed prose.
-- **5.3 Record:** There are no changed callees. The implementation
-  confirms the wording independently. `mctp_add_dev()` accepts `struct
-  net_device *dev` and assigns it to `mdev->dev`. [Function and
-  assignment](/home/sasha/linux-cve/net/mctp/device.c:333)
-- **5.4 Record:** There is no syscall, interrupt, or device-operation
-  trigger. The networking documentation index includes the affected
-  guide. [Documentation index](/home/sasha/linux-
-  cve/Documentation/networking/index.rst:73)
-- **5.5 Record:** A scoped search found the erroneous spelling only in
-  the guide among the MCTP core, MCTP device header, and main netdevice
-  header examined. The MCTP registration declarations use `struct
-  net_device`. [Registration declarations](/home/sasha/linux-
-  cve/include/net/mctpdevice.h:47)
+**Step 2.2:** Before the change, `.flags = IRQCHIP_SET_TYPE_MASKED`.
+After it, `IRQCHIP_SET_TYPE_MASKED | IRQCHIP_SKIP_SET_WAKE`. The only
+effect is in `set_irq_wake_real()` (`kernel/irq/manage.c:838-850`): it
+now returns 0 early instead of -ENXIO.
+Record: `enable_irq_wake()`/`disable_irq_wake()` on these interrupts now
+succeed and set or clear `IRQD_WAKEUP_STATE`.
 
-### Phase 6 — Local applicability
+**Step 2.3:** This is a hardware-support/logic fix: a missing irqchip
+capability flag.
+- I checked `suspend_device_irq()` in `kernel/irq/pm.c`. When
+  `irqd_is_wakeup_set()` it sets `IRQD_WAKEUP_ARMED` and leaves the
+  interrupt enabled.
+- Otherwise it marks it `IRQS_SUSPENDED` and calls `__disable_irq()`.
+- So without the flag, no meson GPIO interrupt can ever be armed for
+  wakeup.
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The committed guide and working copy both contain the
-  erroneous line.
-- **6.2 Record:** The candidate’s actual diff passed `git apply --check`
-  against the working tree and `git apply --check --index`. No backport
-  adjustment is needed.
-- **6.3 Record:** The local file history, content, and comparison with
-  the candidate’s parent confirm that no equivalent correction is
-  present.
+A related symptom: `irq_set_irq_wake(..., 0)` WARNs ("Unbalanced IRQ %d
+wake disable") when `wake_depth == 0`. Any driver that ignores the
+failed enable and then calls disable on resume would hit that WARN. I
+inferred this from the code and did not see it reported.
+Record: [missing chip flag] [wakeup arming impossible, so s2idle wake
+fails]
 
-### Phase 7 — Subsystem
+**Step 2.4:** The fix is obviously correct.
+- About 40 irqchips in this tree set `IRQCHIP_SKIP_SET_WAKE`. That
+  includes hierarchical GIC children such as `irq-ls-extirq.c`, with
+  exactly `IRQCHIP_SET_TYPE_MASKED | IRQCHIP_SKIP_SET_WAKE`, and `irq-
+  mtk-sysirq.c`.
+- The GIC parent sets the same flag (`irq-gic.c:892/909`, `irq-
+  gic-v3.c:1521/1540`).
+- Regression risk is very low. The only behaviour change is that
+  interrupts the drivers or DT deliberately marked as wakeup now
+  actually stay armed, which is the documented intent.
 
-- **7.1 Record:** **PERIPHERAL** for this change. Its scope is the MCTP
-  networking guide.
-- **7.2 Record:** MCTP itself is active. The local 20-commit subsystem
-  history includes 2026 changes to reassembly, device initialization,
-  and routing. The affected documentation line still dates to the
-  original overview.
+Record: minimal and matches the established pattern. Very low regression
+risk.
 
-### Phase 8 — Impact and risk
+## Phase 3: Git history
 
-- **8.1 Record:** The affected population is readers using the MCTP
-  guide to identify the kernel interface type.
-- **8.2 Record:** The error is visible whenever someone reads that
-  paragraph. Privileges, configuration, hardware, and timing play no
-  role. Actual readership is unverified.
-- **8.3 Record:** **LOW** severity. The guide gives readers an incorrect
-  source identifier. The patch changes no kernel execution path.
-- **8.4 Record:** The benefit is modest and concrete. A reader can use
-  the documented name to locate the declaration. Regression risk is very
-  low given the single literal replacement and successful rendering
-  check.
+**Step 3.1:** `git blame` shows the whole `meson_gpio_irq_chip`
+initializer comes from 215f4cc0fb2086 (Jerome Brunet, 2017-09, the
+original driver, around v4.15). The missing flag has been there since
+the driver was added.
+Record: the bug dates from the driver's introduction (around v4.15) and
+is present in this tree.
 
-### Phase 9 — Decision
+**Step 3.2:** No Fixes: tag. The effective origin is 215f4cc0fb2086,
+which is in this tree.
 
-- **9.1 Record:** Evidence for backporting includes the demonstrably
-  wrong local identifier, agreement between the correction and the
-  implementation, independent documentation review, clean application,
-  and verified rendering. The limiting factor is low severity. The
-  number of readers affected and any stable discussion under different
-  wording are unknown.
-- **9.2 Record:** The six requested criteria evaluate as follows.
+**Step 3.3:** Recent file history is SoC additions (A9, S6/S7, A4/A5,
+C3, T7), one register fix (e8d3dcdf9f576) and treewide conversions. None
+of them touch the flags line.
+Record: standalone, no prerequisites.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Local declaration, MCTP use, and
-focused rendering check agree. |
-| Fixes a real user-facing bug | PASS | The published guide gives the
-wrong identifier for the type it describes. |
-| Fixes an important runtime issue | FAIL | The consequence is confined
-to documentation. |
-| Small and contained | PASS | One character in one line of one file. |
-| No new feature or API | PASS | Only an existing type’s spelling
-changes. |
-| Applies to this tree | PASS | Both patch application checks succeeded.
-|
+**Step 3.4:** The author has no other commits in this area in the local
+tree. The patch was reviewed by the Amlogic maintainer (Neil Armstrong)
+and applied by the irqchip maintainer (Thomas Gleixner).
 
-- **9.3 Record:** The requested documentation-fix exception applies. The
-  local stable rules exclude trivial spelling changes *without user
-  benefit*. Here the underscore determines whether the documented
-  identifier matches the source declaration. [Local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:30)
-- **9.4 Record:** The exact identifier is worth correcting in v7.3.6.
-  The patch delivers that benefit directly and requires no dependency or
-  adaptation.
+**Step 3.5:** No dependencies. `IRQCHIP_SKIP_SET_WAKE` has existed for
+many years.
 
-### Verification
+## Phase 4: Mailing list
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject in path-limited `origin/master` history.
-Read the commit body, author, committer, and all trailers with `git
-show`. |
-| 2 | Inspected `git show --numstat --patch`, the type definition, and
-the MCTP member declaration. Compared the old and new guide text and
-parsed both affected paragraphs with Docutils. All assertions passed. |
-| 3 | Ran line-limited `git blame`, inspected the introducing commit,
-and checked ancestry against v5.14, v5.15-rc1, v5.15, and `HEAD`.
-Examined path-limited file and author histories, the sibling diff, and
-`MAINTAINERS`. |
-| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes. Read
-all three messages. Direct web access failed, but b4 retrieved the
-thread. After correcting a b4 library initialization error, archive
-queries found the separate sibling submission. Stable-list queries
-returned the archive’s no-match response. |
-| 5 | Read the hunk, searched the relevant headers and MCTP
-implementation, checked the pointer assignment, and located the guide in
-the networking index. |
-| 6 | Checked `git describe`, the Makefile version, HEAD, the file blob,
-and local history. Compared the guide with the candidate’s parent and
-ran both dry-run application checks. The guide’s final `git status
---short` was clean. |
-| 7 | Read the MCTP maintainer entry and the latest 20 local commits
-under `net/mctp/`. |
-| 8 | Checked the scope of the entire diff and the rendered paragraph
-against the local declaration. These establish the reader-facing error
-and its limited severity. No reader count was available. |
-| 9 | Compared the verified scope, application, and rendering results
-with the six requested criteria and the checkout’s stable rules. A full
-documentation build was not run. |
+**Step 4.1:** `b4 dig -a` found v1 (2026-10-08) and v2 (2026-10-10, the
+applied version, picked up by tip-bot2 into `irq/drivers` on
+2026-10-15). I read both threads through lei.
+- **v1 review:** Neil Armstrong said the code "sound[s] valid". He
+  questioned the test claim, because BL301 firmware picks the wake GPIOs
+  for mem suspend.
+- **Author's reply:** the test was s2idle, not mem. He explained the
+  genirq mechanism (interrupt suspended, then masked by the flow handler
+  on first fire, `pm_system_irq_wakeup()` never called). v2 reworded the
+  message accordingly and repeated the negative test 0/5.
+- **v2:** Neil gave Reviewed-by.
+- **Shigeaki Asai, 2026-10-19:** Tested-by on an ODROID-GO Ultra
+  (S922X). The RK818 RTC alarm woke the board from s2idle 4/4 and the
+  RK817 power key 3/3; neither woke it without the patch.
+- **sashiko-bot on v1:** suggested also adding
+  `IRQCHIP_MASK_ON_SUSPEND`. That concerns the existing handling of non-
+  wakeup interrupts, which this patch does not change. Nobody NAKed the
+  patch.
+
+Record: two revisions, the applied one is the latest. Maintainer review,
+two independent hardware tests on different boards, no objections.
+
+**Step 4.2:** Neil Armstrong (Amlogic) reviewed it and tglx applied it,
+so the right maintainers were involved.
+
+**Step 4.3:** No separate bug report. The reproduction is in the commit
+(HC4 0/5 vs 4/4) and in the GO Ultra test.
+
+**Step 4.4:** A single patch, not part of a series.
+
+**Step 4.5:** A lei search of the stable list by subject only returned
+unrelated release and review mails. There is no stable-specific
+discussion.
+
+## Phase 5: Code semantics
+
+**Step 5.1:** No function bodies change, only the `meson_gpio_irq_chip`
+flags.
+
+**Step 5.2:** The chip is used for every interrupt whose DT `interrupt-
+parent` is `&gpio_intc`. 36 Amlogic DT files do this (PHYs, PMICs, RTCs,
+keys, Wi-Fi and so on). Callers of `enable_irq_wake()` include
+`device_init_wakeup()`/`dev_pm_set_wake_irq()` users, gpio-keys, RTC
+drivers and PMIC drivers.
+
+**Step 5.3:** `set_irq_wake_real()` is the only consumer of the flag on
+this path.
+
+**Step 5.4:** The path is reachable from userspace: `echo freeze >
+/sys/power/state` (s2idle) with a device wakeup-enabled through sysfs or
+DT. The bug triggers on any s2idle attempt with such a device.
+
+**Step 5.5:** The same flag is used by many sibling GIC-child irqchips;
+meson-gpio was an outlier.
+
+## Phase 6: Local tree (v7.3.6)
+
+**Step 6.1:** `git describe` gives v7.3.6. The local file blob is
+`91a9c337fe6d9`, exactly the patch's pre-image index, and the buggy
+initializer is there unchanged.
+
+**Step 6.2:** `git apply --check` passes. It applies cleanly.
+
+**Step 6.3:** The flag is not set locally and no alternative fix exists.
+Upstream there are no follow-ups or reverts between 5b6e2a46b80dd and
+v7.4-rc5.
+
+## Phase 7: Subsystem
+
+**Step 7.1:** `drivers/irqchip`, the Amlogic GPIO interrupt controller.
+It is platform-specific but used by many Amlogic SBCs, TV boxes and
+handhelds (ODROID C4/HC4/N2/GO Ultra, Khadas, and others).
+
+**Step 7.2:** The driver is moderately active (new SoC IDs). The
+irq_chip definition itself has not changed since 2017.
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Users of Amlogic arm64/arm boards that use s2idle with a
+GPIO-routed wakeup source.
+
+**Step 8.2:** Triggered by entering s2idle with a wakeup-enabled device
+behind gpio_intc. It is deterministic, not a race. Root is needed to
+start the suspend.
+
+**Step 8.3:** The board does not wake from s2idle (RTC alarm, power key
+and the like are ignored) and needs a power cycle, according to the
+commit and the tester. That is effectively a hang, so HIGH severity for
+affected users. A possible "Unbalanced IRQ wake disable" WARN is a
+secondary, unverified effect.
+
+**Step 8.4:**
+- **Benefit:** medium to high for affected boards. Wake from s2idle
+  works only with this patch.
+- **Risk:** very low. One flag, the same as the GIC parent and dozens of
+  sibling chips. It only affects interrupts that are explicitly wakeup-
+  enabled, and it changes nothing for mem suspend.
+
+## Phase 9: Synthesis
+
+**Step 9.1:**
+- **For:** a real, reproducible bug (a board stuck in s2idle until power
+  cycle), verified on two different boards by two people. One line,
+  obviously correct, follows the established pattern, reviewed by the
+  platform maintainer and applied by the irqchip maintainer. The bug has
+  existed since about v4.15 and is present here, and the patch applies
+  cleanly.
+- **Against:** it can be read as enabling a capability, and it is
+  limited to one platform.
+- **Unresolved:** whether any in-tree driver hits the unbalanced wake-
+  disable WARN today. This does not affect the decision.
+
+**Step 9.2:**
+1. Obviously correct and tested: PASS (one flag; tested 4/4 vs 0/5 on
+   HC4, plus GO Ultra Tested-by)
+2. Fixes a real bug: PASS (s2idle wakeup silently broken)
+3. Important issue: PASS (system does not wake, needs power cycle; a
+   hang-equivalent for the user)
+4. Small and contained: PASS (+1/-1)
+5. No new features or APIs: PASS (no new API; it makes the existing
+   wakeup API work on this chip)
+6. Applies to the local tree: PASS (pre-image blob identical, `git apply
+   --check` clean)
+
+**Step 9.3:** Close to the hardware workaround/quirk category: a missing
+irqchip capability flag for existing hardware.
+
+**Step 9.4:** Backport it to 7.3.y.
+
+## Verification
+- [Phase 1] Read the commit through `git show 5b6e2a46b80dd` (upstream,
+  `git describe --contains` gives pm-7.4-rc1-2~10^2~15, so in 7.4-rc1).
+  Tags as listed above.
+- [Phase 2] Diff: one-line `.flags` change in `meson_gpio_irq_chip`.
+  `kernel/irq/manage.c:838-850` confirms the -ENXIO without the flag.
+  `irq_set_irq_wake()` read: WARN on unbalanced disable.
+- [Phase 2] `kernel/irq/pm.c` `suspend_device_irq()` read: only
+  `irqd_is_wakeup_set()` interrupts stay armed.
+- [Phase 2] grep: GIC (`irq-gic.c`, `irq-gic-v3.c`) and about 40
+  irqchips set `IRQCHIP_SKIP_SET_WAKE`; `irq-ls-extirq.c` uses the
+  identical flag combination.
+- [Phase 3] `git blame`: the initializer comes from 215f4cc0fb2086
+  (2017-09, original driver).
+- [Phase 3] `git log -- drivers/irqchip/irq-meson-gpio.c`: no
+  prerequisites, no conflicting changes. `git log
+  5b6e2a46b80dd..origin/master` on the file: no follow-ups or reverts up
+  to v7.4-rc5.
+- [Phase 4] `b4 dig -c 5b6e2a46b80dd -a`: v1 (2026-10-08), v2 applied
+  via tip `irq/drivers`.
+- [Phase 4] lei fetch of both threads: Neil's v1 concern answered, Neil
+  R-b on v2, Shigeaki Asai Tested-by on S922X, sashiko-bot's
+  MASK_ON_SUSPEND suggestion (concerns existing behaviour), no NAKs.
+- [Phase 4] lei search of the stable list by subject: only unrelated
+  release and review mails, no discussion of this patch.
+- [Phase 5] 36 Amlogic DT files use `interrupt-parent = <&gpio_intc>`.
+  The HC4 DT has the pcf8563 with `wakeup-source`.
+- [Phase 6] `git describe HEAD` = v7.3.6. Local blob `91a9c337fe6d9`
+  matches the patch pre-image. `git apply --check` is clean.
+- UNVERIFIED: whether a current in-tree driver on meson hits the
+  "Unbalanced IRQ wake disable" WARN; not used for the decision.
 
 **YES**
 
- Documentation/networking/mctp.rst | 2 +-
+ drivers/irqchip/irq-meson-gpio.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/Documentation/networking/mctp.rst b/Documentation/networking/mctp.rst
-index c628cb5406d2d..3bff00c11702e 100644
---- a/Documentation/networking/mctp.rst
-+++ b/Documentation/networking/mctp.rst
-@@ -19,7 +19,7 @@ networks.
+diff --git a/drivers/irqchip/irq-meson-gpio.c b/drivers/irqchip/irq-meson-gpio.c
+index 91a9c337fe6d9..e0329ef5e4a21 100644
+--- a/drivers/irqchip/irq-meson-gpio.c
++++ b/drivers/irqchip/irq-meson-gpio.c
+@@ -538,7 +538,7 @@ static struct irq_chip meson_gpio_irq_chip = {
+ #ifdef CONFIG_SMP
+ 	.irq_set_affinity	= irq_chip_set_affinity_parent,
+ #endif
+-	.flags			= IRQCHIP_SET_TYPE_MASKED,
++	.flags			= IRQCHIP_SET_TYPE_MASKED | IRQCHIP_SKIP_SET_WAKE,
+ };
  
- An interface (or "link") is an instance of an MCTP physical transport binding
- (as defined by DSP0236, section 3.2.47), likely connected to a specific hardware
--device. This is represented as a ``struct netdevice``.
-+device. This is represented as a ``struct net_device``.
- 
- A network defines a unique address space for MCTP endpoints by endpoint-ID
- (described by DSP0236, section 3.2.31). A network has a user-visible identifier
+ static int meson_gpio_irq_domain_translate(struct irq_domain *domain,
 -- 
 2.53.0
 
