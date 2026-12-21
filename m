@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868734;
-	b=PMsHV16rQvdRA5aHaOqqu/y1aqtvyYQIGfOKmZJR6VKLPJ31HqanV4Qvxy+uN06ThWp3
-	 A8CwL6Wtfgx9zVxXCu2OAD4UpDEAVD6SQ84mF+nLf4761P5rPuC8xOYqM5Xu4Imdo0nCB
-	 /bVczSd/zqpybrpshc9lSVRLv06tSjP+Ne/AFERxkaJu+EKHyhp2kfrHBMpIB/1/OYFoV
-	 7O8+byf4ltId/KP1tjZi80ZDx6Bo0VqPXKppxP9Gn5iFWhjBWJXe3sZEYHTqeKh8aq4VO
-	 mX2/fKvAjMxS2/tKCG9ftPDX4+FihJchT+8VyE2GpWZKVYvulKZYdfyS1OgTCZk1Opw==
+	t=1797868736;
+	b=Gb7P5vYiKzcZThox6hfBilEvWEe7O6567PfN9053md0ZQ1nClhSOMF9Ka9S9CtXgpL5Q
+	 4FzOlL/rPeHU/H24dGmfDU95Mw49Bpvc9kJhyZlG2gpQ2Kr18PW1WobPShlWWv9CWamj0
+	 S3828ZNU1CXGv0ttlMjUDELh83r5WxIVk5uBubYOwC+HIJK7/5fq+bhoBckttbj8IqX4R
+	 G2za6dnGwffkeekFLR9g9jiPsgt02lfuZRtuUHaZsynm7h7BKDXXaymLAr6Vgq2saoPor
+	 OZ8Uk1pXo2y83eCx8s/7pdoRjK0Ki5uvpJgRQVWPthGU/yGG4UE7svL1Z8GE2dWHXWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868734;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868736;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2e9m29HQCZlD4RdHuCEbbRvGMocqqkWnw6YV5Vyqcw4=;
-	b=dAaQtSQ82AcFIb0dgGgVIldx2znW/Su8coDkQZS2pFj/aaCEpi8dQL00ogaC10iVcnZp
-	 r9Pk313QN7YUDMkWTZmDhwMHURKIpGbljCeVUkQrPfbeHD9tFgRRN6OKq2BcM6E96km+u
-	 RXyFwRedu9JZYUpjKrsorvbF2TZprF90+wrEE5oS9JcKtXiZuv1WspCv0CskeY1sSyYaf
-	 7UaQoAj/58OVxL8+L6FHFGbPdKVY6PpndvoJABkWZU4Yg7GpBibBc0ln3Q7+Y5vGVDhML
-	 HDD3i7vMQQjFcuOvmGuiTeM35v3AsY0b7ZRuZ/YftrqnsGNHVbkMn23ONRHR/ZKnmRw==
+	bh=5Ox3CngTolvnDHm526RPDib+kIIH1VBjDb2cW8/INus=;
+	b=ZMUi7dMgT7gZ5Kh7la8kfRQOv8OTRgCOsvXG8BZau/t+3UdfyLmzh+5FwHfv1X5IlZAW
+	 nD8mMLkHqzv7jW3cxe3DE5vl/36VhOZLAOTyCoRGm7rDTsBA/kyHlhTJxpsMUoYx2J0gQ
+	 D5diGUvaFYBAaGjKW1oqDc8J34hek99zAfRQqheAnteur8LiyyL5C+jLRI/56SkTni4ul
+	 iKQlCVRhYMyHElC6syB8eEX2IQroOHreaEOMkXDRsb3nT/z9ctakDngUGMjwH7EMAf+6J
+	 otle3XFOS3YMZ01PhnltqQy5UEeq2QssY7wN0Dy5B98SjXQytfvsOBQ+vSenGtGoaLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wiHaZNg3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=inKC7Yeo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7084606A31A;
-	Mon, 21 Dec 2026 15:58:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CF8E606A31A;
+	Mon, 21 Dec 2026 15:58:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wiHaZNg3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53C8B1F000D9;
-	Mon, 21 Dec 2026 15:58:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=inKC7Yeo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE6891F000D9;
+	Mon, 21 Dec 2026 15:58:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868733;
-	bh=2e9m29HQCZlD4RdHuCEbbRvGMocqqkWnw6YV5Vyqcw4=;
+	s=korg; t=1797868736;
+	bh=5Ox3CngTolvnDHm526RPDib+kIIH1VBjDb2cW8/INus=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wiHaZNg3JIPQA4mvzKDVQEK1l517GK8Z6WU+eZDq4UaXctapVcLVNlI+vj4c4rdHI
-	 rqFjZlNAZqghlWK366S7GFVyDwQcCynGyGoWcijGR3CpwnX0SSz8LqblNTrepIZ81e
-	 9jPVDk5+sWcl1YDWh+54NZDaznmZhBR+WBDpGhH0=
+	b=inKC7YeoztpEzhurOt5Dwhz1pY4iU/MTfsx6hxKrebDfDuFM4B6/AMFOF9awI9AqJ
+	 pf4moxRRsjMo8FFqa7olsu0smTt6n7tkCbYObQ3h5g5ytZFOchHFR/Kp50LBtj/Nov
+	 ACWBcASGmQ9N+egrxm2//lrJhW+XUN+lSzEhs4GI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexei Starovoitov <ast@kernel.org>,
-	Paul Moses <p@1g4.org>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 7.3 078/359] tcp: reset congestion-control state when the route selects a new CA
-Date: Mon, 21 Dec 2026 16:49:38 +0100
-Message-ID: <20261221155107.854670372@linuxfoundation.org>
+	Mehmet Fide <mehmet.fide@screeningeagle.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Andi Shyti <andi.shyti@kernel.org>
+Subject: [PATCH 7.3 114/359] i2c: imx: do not carry the interrupt status over to the next transfer
+Date: Mon, 21 Dec 2026 16:50:14 +0100
+Message-ID: <20261221155108.717677713@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,51 +68,37 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Paul Moses <p@1g4.org>
+From: Mehmet Fide <mehmet.fide@screeningeagle.com>
 
-commit 3935b9d12fdc64bc09b683e6fc8a81f8f3efe717 upstream.
+commit ddee1e5c8c392d6672604b098ab12f8a7f44316c upstream.
 
-tcp_ca_dst_init() drops the reference to the old CA and installs the
-route's CA without calling the old release callback or clearing
-icsk_ca_priv. If icsk_ca_initialized is set, tcp_init_transfer()
-skips initialization of the new CA. When the route selects CDG,
-tcp_cdg_release() can then free a pointer CDG never allocated.
+A failed DMA transfer, such as a DMA write whose address is not
+acknowledged, leaves its status in i2c_imx->i2csr. The next DMA read
+then finds IIF set, returns before the address byte is sent and reads
+0xff for every byte without an error. Clear the status when a transfer
+starts.
 
-Run tcp_cleanup_congestion_control() and clear icsk_ca_priv before
-installing different ops. If the route selects the current ops, drop
-only the extra reference and keep the socket's state.
-
-Fixes: 81164413ad09 ("net: tcp: add per route congestion control")
-Reported-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://lore.kernel.org/netdev/DNASOXUN4KAE.1IJL3LGF4E1DO@gmail.com/
-Cc: stable@vger.kernel.org
-Signed-off-by: Paul Moses <p@1g4.org>
-Link: https://patch.msgid.link/c583fcda07822f6e409c30747cda78289ac48ea0.1796812457.git.p@1g4.org
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: ce1a78840ff7 ("i2c: imx: add DMA support for freescale i2c driver")
+Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
+Cc: <stable@vger.kernel.org> # v3.19+
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: Andi Shyti <andi.shyti@kernel.org>
+Link: https://patch.msgid.link/20261208181036.1795541-2-mehmet.fide@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv4/tcp_output.c |   10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ drivers/i2c/busses/i2c-imx.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/net/ipv4/tcp_output.c
-+++ b/net/ipv4/tcp_output.c
-@@ -4095,9 +4095,15 @@ static void tcp_ca_dst_init(struct sock
- 	rcu_read_lock();
- 	ca = tcp_ca_find_key(ca_key);
- 	if (likely(ca && bpf_try_module_get(ca, ca->owner))) {
--		bpf_module_put(icsk->icsk_ca_ops, icsk->icsk_ca_ops->owner);
-+		if (ca == icsk->icsk_ca_ops) {
-+			bpf_module_put(ca, ca->owner);
-+		} else {
-+			tcp_cleanup_congestion_control(sk);
-+			memset(icsk->icsk_ca_priv, 0,
-+			       sizeof(icsk->icsk_ca_priv));
-+			WRITE_ONCE(icsk->icsk_ca_ops, ca);
-+		}
- 		icsk->icsk_ca_dst_locked = tcp_ca_dst_locked(dst);
--		WRITE_ONCE(icsk->icsk_ca_ops, ca);
- 	}
- 	rcu_read_unlock();
- }
+--- a/drivers/i2c/busses/i2c-imx.c
++++ b/drivers/i2c/busses/i2c-imx.c
+@@ -1583,6 +1583,8 @@ static int i2c_imx_xfer_common(struct i2
+ 	struct imx_i2c_struct *i2c_imx = i2c_get_adapdata(adapter);
+ 	int use_dma = 0;
+ 
++	i2c_imx->i2csr = 0;
++
+ 	/* Start I2C transfer */
+ 	result = i2c_imx_start(i2c_imx, atomic);
+ 	if (result) {
 
 
