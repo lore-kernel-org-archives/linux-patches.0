@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873704;
-	b=2MvSUg4HOXkwFeuDDhIukisEg2gyR8n6/r4ADRkyX8aOjhfRCEh+8/zldPRNnB0OqNA0
-	 xJXEE3VKd4RbyWS0vXpF6YZnD/jaY5bHM2EdKrXw3R35SJsfZg6xJEc4mHNdyLt6N1six
-	 aHpIiOIOe9A9OPuRv/RenL/1AZP7uHSqIekoqmXMsmE8nOjiTYLM8mGle3WpS2T/CznTd
-	 tYC38wVJQ5g+Q0bxE74GaVCzDFOiu0E7x0ArE7TNGBC9dvLuG8TKij6GJ2aDTAp7eIP/j
-	 Nc/JRNI64ZfnEwttbKFqaqpWqOEYsaZmlBkHzvnlhpMf93bOSJEU8SBvSwTXxzTp5rw==
+	t=1797873706;
+	b=W8iWvrLyw8HaWQ3H5fInLGSUwpfmuuXHWpe9MgCCNI4xHHcJ4/pUbeJ+9dcCUVXQcCcC
+	 dPEXvBncTAs4TjtEo+ULwzvnEMtxzk7yPvKgcgpD/pYE1+VIdh5VzHdV7fkpDJhBUiALz
+	 7JagNpFUIKjbIr/eo+eGF1O9YTr6yni6tRwk3VK7UsgTWrd0A2PM3TX+NXiA0QjEHD0ww
+	 Lq5wjzci4L3N5ng1HB2z82VkgumDD7/q6pM3yQ7CbgrDOkm9aLnaM5Y3+HMT2IphM+jTm
+	 4xh9EU/1moG+nZjIN8wXEtp6f1+25ehMObLnKEHqImWWQx4FfsVOYIlfruaRbu6VJQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873704;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873706;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=rJyEOf3/P6vDSE9oI0Ik0uBAi7HwwXaPeUvB9JuCgY8=;
-	b=Q3Apb3fOgUBudsRh5PtXYZ4ZDiMIpVDmeFAqmZ55PqRWKFXwJgdrs7FREDblmu3IeG2h
-	 C1OOFLKpYQlxFB8H3nwXXWtyLluEuQQIgXCl4Sdp4Vt+lHYqhnpMTdkB3QbKBzSRPV5wy
-	 HS2KPKT7fOjvU/xM0VduaZfOPCL9I5By/QPydzu1GF/tAXOixRIM2ajTe2Z8rRrJHqw4v
-	 cGrGklwIzwXSZSFsvvP145ZJQ+vPrfMqtnxmiN5HNGr8+MawtQT105jVrVmHFe4ql5Fdf
-	 4o920Unm6Enmq9f52e6dzH3VloTH/tIk2dKTrA4KNyn60HBlzZfeGoYNru5VkmwSeqw==
+	bh=8Oh4E9S6lA7//9Qzi+qTdg6KcWwjV2tpprxr8zvF8QY=;
+	b=uw7kUyhha6iTWZy3IvbUOa6LcRvB3YqAgtpy7MYq+RKxSesX5XlyFTdZAxyF1gDDuekh
+	 zR9Svw7Is5XreYsFVa8ixbZ5dcVpyjsLKPv/7bZSOwf1h7JuN52h6yNcytCUw1kDzIZ9y
+	 sKlxfpoyxUW/0NGt9HoHaOMpZXziZl3aISIeAj00C/u/xg4qYnxlRi/i34qYFwb3Q0oBt
+	 CGjXrhRNbOf8P9a9B8gAbi7Ui9GZ8bJAwEATLlmhtdKGUvMkHI0S5GC/OtKIGrevdAlpT
+	 gjUhvP7k2ynUFDp6rp5g0+A0du14rSj3LBbMbt1NTFJwEu46owp/ylH8D3uZWPsL1Rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XSLKqu8N;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a4CLQZWu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9299606EB3F;
-	Mon, 21 Dec 2026 17:21:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F054607EB04;
+	Mon, 21 Dec 2026 17:21:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XSLKqu8N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FBB81F00ACA;
-	Mon, 21 Dec 2026 17:21:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a4CLQZWu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 086F01F000DD;
+	Mon, 21 Dec 2026 17:21:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873704;
-	bh=rJyEOf3/P6vDSE9oI0Ik0uBAi7HwwXaPeUvB9JuCgY8=;
+	s=k20260515; t=1797873706;
+	bh=8Oh4E9S6lA7//9Qzi+qTdg6KcWwjV2tpprxr8zvF8QY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XSLKqu8NDoFK1esooaVg4VAHHUuc1lHo8kpnZo2NnuVz22UUoQbVww1RLMo21IhSO
-	 DM5rUeTxkVVaSZzERG9iAw1kYD2fnUgxI712KW+7uHmXBKsub9Evqylgk7OVl80E+o
-	 E1+J7wfeUBjO+1JEvFzg2a19vhvmREH66UcYihKMePVPOavirRQ3tEf+e4/v7UWE43
-	 4/v9aP6NReXJB/Umys4/5boRHTZoy7XicOV/gcsoyTAz4GduVnitBnnQG4YeNcF5UC
-	 J2h6wwee10D84J2T+N06P1ZVoFXX+ER4ysZFGqD+fEkjFEmJsC4m+Kl7DRhM1D4Gas
-	 WlKFcu4e+fLZg==
+	b=a4CLQZWuffac361Ak5wzCu8hGavfZgc3b5uAt6znbHKah9iBON3RkMc7wNy54cczt
+	 40abpNWRYleUjrvW9R/0PT0ivaxwQu+AOdJOQ5/T6Tke5tecvALmfaSeg6o7FTPhB6
+	 N+BNteseazief+70ViiYBP4GwieT7sxzNKUoEjwnuNtoexcA8sM2f++c9ysba8IQKt
+	 gJYNoNhmSEH93pj4QBM6c6iJbqyWmFOhgZxtahPJNzDUnZfZG32NNqBrGRuobMmvIp
+	 EsfcT/eImrU9XQuyQq0xmgfEGYVSxHzxnTZQ8E3RIQuHGkQgQVhZc+KM/7HWVD8fHe
+	 i+gNn3IRD4zwQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Dirga Yuza <dirgayuza123@gmail.com>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+Cc: Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	rafael@kernel.org,
-	linux-acpi@vger.kernel.org,
+	johannes@sipsolutions.net,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ACPI: video: add backlight=native DMI quirk on Acer Nitro AN515-58
-Date: Mon, 21 Dec 2026 11:53:10 -0500
-Message-ID: <20261221171316.1184659-275-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: cfg80211: fix potential requested_regd leak
+Date: Mon, 21 Dec 2026 11:53:11 -0500
+Message-ID: <20261221171316.1184659-276-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,309 +74,209 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Dirga Yuza <dirgayuza123@gmail.com>
+From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit efed63bc78ede446f8bdc3b7b1730882016d332d ]
+[ Upstream commit a4190accbf7e05496754004bb701fb3e7d04e57f ]
 
-The Acer Nitro AN515-58 requires the same quirk entry as AN515-46, since
-its firmware also advertises the NVIDIA WMI EC backlight GUID. However,
-on this hybrid graphics setup, the internal display is wired to the
-Integrated GPU (Intel Iris Xe Graphics).
+If a custom regdomain is registered by a driver by
+calling regulatory_set_wiphy_regd() (the async one)
+before the wiphy is registered, and then registration
+fails or it's unregistered before the worker ran, we
+leak the regdomain. Free it on wiphy free.
 
-As a result, the nvidia_wmi_ec_backlight driver fails to probe, leaving
-no backlight device registered and rendering the brightness keys and
-desktop brightness slider non-functional.
-
-Setting acpi_backlight=native allows intel_backlight to register its
-backlight interface and restoring brightness control. Add a DMI
-quirk entry so this model uses the native backlight by default.
-
-Signed-off-by: Dirga Yuza <dirgayuza123@gmail.com>
-Link: https://patch.msgid.link/20260911143306.49015-1-dirgayuza123@gmail.com
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Link: https://patch.msgid.link/20261013151817.9c197c4779d4.I983cf65a625fbc99e13b0a2710167157c34b6cd9@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `efed63bc78ede` to the checked-out v7.3.6 tree.** On the
-reported Acer Nitro AN515-58, the default backlight selection leaves the
-user unable to adjust panel brightness. The author reports that
-`acpi_backlight=native` restores it. This eight-line quirk selects that
-same setting automatically for the matching laptop. The patch applies
-cleanly, and the patched source compiles against the local kernel
-configuration. [Original hardware report](https://lore-
-kernel.gnuweeb.org/linux-
-acpi/20260911143306.49015-1-dirgayuza123@gmail.com/T/)
+I recommend **YES** for v7.3.6. It's a one-line fix for a small memory
+leak that has existed since v4.0, it applies cleanly, and it carries
+essentially no regression risk. The benefit is low, though: the leak
+only happens on a failed registration or in a narrow teardown race.
 
-### Phase 1 — Commit message forensics
+## Phase 1: Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `ACPI: video`. Action `add`. The stated intent
-is to select native backlight control by default on the Acer Nitro
-AN515-58. |
-| 1.2 Tags | `Signed-off-by: Dirga Yuza <dirgayuza123@gmail.com>` ·
-`Link:
-https://patch.msgid.link/20260911143306.49015-1-dirgayuza123@gmail.com`
-· `Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>`. These
-are the complete commit trailers. |
-| 1.3 Body | The author reports an Intel Iris Xe–wired internal panel,
-an unsuccessful NVIDIA WMI EC backlight probe, and no registered
-backlight device. Both the brightness keys and desktop slider stop
-working. Forcing native control restores `intel_backlight` and
-brightness adjustment. The message gives no affected kernel version,
-probe error code, or firmware trace. |
-| 1.4 Hidden fix | The subject says “add,” but the body documents a
-failure and a working override on existing hardware. The addition makes
-that workaround the default. |
+- **1.1 Subject:** `wifi: cfg80211:`, verb "fix". It frees a pending
+  driver regdomain request that would otherwise leak.
+- **1.2 Tags:** one Link: (patch.msgid.link) and the author's Signed-
+  off-by (Johannes Berg, the wireless maintainer). There is no Reported-
+  by, Tested-by, Reviewed-by, Fixes: or Cc: stable.
+- **1.3 Body:** a driver calls the async `regulatory_set_wiphy_regd()`
+  before the wiphy is registered. If registration then fails, or the
+  wiphy is unregistered before the regulatory worker runs, the copied
+  regdomain stays in `rdev->requested_regd` and leaks. The symptom is a
+  memory leak; no version is mentioned.
+- **1.4 Hidden fix?** No. It is an explicit leak fix.
 
-### Phase 2 — Diff analysis
+## Phase 2: Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/acpi/video_detect.c`, with 8
-additions and 0 deletions. One hunk adds an initializer to
-`video_detect_dmi_table[]`. No function body changes. |
-| 2.2 Before and after | Previously the AN515-58 had no entry in this
-table and proceeded to autodetection by default. The new entry invokes
-`video_detect_force_native()` when both vendor and product match. During
-normal initialization, the selector then returns `acpi_backlight_native`
-ahead of the NVIDIA EC choice. An explicit command-line choice still has
-higher priority. |
-| 2.3 Mechanism | This is a firmware-selection quirk. The local detector
-queries the NVIDIA WMI brightness **source** and recognizes EC ownership
-only when the query succeeds and returns `WMI_BRIGHTNESS_SOURCE_EC`. The
-report establishes the failed probe and working override. It does not
-provide the raw source-query result from the laptop. |
-| 2.4 Quality | The callback sets the same backlight type as the working
-boot option. The entry follows the neighboring Acer quirk and changes no
-shared algorithm. The scope caveat is that `DMI_MATCH` uses substrings,
-so product-name suffix variants also match. [Selection
-order](/home/sasha/linux-cve/drivers/acpi/video_detect.c:1037) · [DMI
-matching](/home/sasha/linux-cve/drivers/firmware/dmi_scan.c:847) |
+- **2.1** One file, `net/wireless/core.c`, +1/-0, in
+  `cfg80211_dev_free()`. A surgical change.
+- **2.2** Before, `cfg80211_dev_free()` freed `wiphy.regd` and `rdev`
+  but not `rdev->requested_regd`. After, it also does
+  `kfree(rdev->requested_regd)`.
+- **2.3** Bug category: a resource leak on the error and teardown path.
+  - `__regulatory_set_wiphy_regd()` (`reg.c:4087-4093`) stores a
+    `reg_copy_regd()` copy in `rdev->requested_regd`.
+  - Only `reg_process_self_managed_hint()` (`reg.c:3203-3206`) consumes
+    it. It runs for rdevs on `cfg80211_rdev_list` (reg_todo, or
+    `wiphy_regulatory_register()` at `reg.c:4151`).
+  - An rdev that is never registered, or was removed from the list
+    first, never has the pointer consumed.
+- **2.4 Quality:** obviously correct, and `kfree(NULL)` is safe.
+  - There is no double-free path. The pointer is only ever replaced (the
+    old value is freed) or set to NULL when consumed, both under
+    `reg_requests_lock`.
+  - There is no concurrency issue either. `wiphy_unregister()` does
+    `list_del_rcu()` plus `synchronize_rcu()` under RTNL (`core.c`
+    around 1376-1378). `reg_todo` walks the list under RTNL, so nothing
+    can reach the rdev when `cfg80211_dev_free()` runs.
 
-### Phase 3 — Git history
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `fe7aebb40d42b` introduced NVIDIA EC detection. Ancestry
-places it after v6.0 and in v6.1-rc1. `3bd6bce36975f` introduced the
-native callback, and `525ba51157ac6` added the neighboring AN515-46
-entry. All three are ancestors of local `HEAD`. This dates the selection
-mechanism. The first release affected on the AN515-58 itself is
-unverified. |
-| 3.2 Fixes target | No `Fixes:` trailer to follow. |
-| 3.3 File history | The local history includes analogous Acer, HP and
-Dell native-backlight quirks. The more recent `3d7ed9b8ef47b` fixes PCI
-reference handling in the same file. The candidate changes only the
-table entry. |
-| 3.4 Author | A path-limited author search through the candidate found
-only this commit by Dirga Yuza under `drivers/acpi`. Local `MAINTAINERS`
-lists Rafael J. Wysocki as ACPI maintainer and Len Brown as reviewer.
-Wysocki signed off the commit. [ACPI maintainers](/home/sasha/linux-
-cve/MAINTAINERS:278) |
-| 3.5 Prerequisites | The DMI table, callback, native enum value,
-selection logic, and neighboring context all exist locally. No
-prerequisite patch or adaptation is needed. |
+- **3.1 Blame:** the producer code comes from b0d7aa59592b ("cfg80211:
+  allow wiphy specific regdomain management", Dec 2014, v4.0). The
+  consumer was reshaped in a05829a7222e (2021). The leak has existed
+  since v4.0.
+- **3.2** No Fixes: tag. b0d7aa59592b is the real origin and it is in
+  this tree.
+- **3.3** Recent `core.c` churn is unrelated (NAN, netns, RTNL
+  reduction). This is a standalone patch, not part of a series.
+- **3.4** The author is the cfg80211/mac80211 maintainer.
+- **3.5** No prerequisites. It only uses an existing field.
 
-### Phase 4 — Mailing-list investigation
+## Phase 4: Mailing list
 
-| Step | Record: |
-|---|---|
-| 4.1 Original discussion | `b4 dig` matched the patch ID. Its revision
-search found one v1 dated September 11, 2026. The retrieved mailbox and
-archive mirror contain the submission with zero replies. There was no
-NAK, requested revision, or reviewer stable nomination in that thread.
-[Original thread](https://lore-kernel.gnuweeb.org/linux-
-acpi/20260911143306.49015-1-dirgayuza123@gmail.com/T/) |
-| 4.2 Recipients | `b4 dig -w` and the mail headers identify Rafael J.
-Wysocki and Len Brown as direct recipients. The author copied `linux-
-acpi` and `linux-kernel`. The commit has the maintainer’s sign-off and
-no independent `Reviewed-by` or `Tested-by` trailer. |
-| 4.3 Bug report | The submission itself records the symptoms and
-successful boot-option workaround. It links no separate bug tracker or
-sanitizer report. The number of affected users is unknown. |
-| 4.4 Series | The archive and `b4` identify a standalone `[PATCH]`. An
-author-and-subject search found one matching ACPI submission. |
-| 4.5 Stable discussion | A stable-list message about the AN515-46
-mentions the AN515-58 as a sibling with the same failure mode. The
-search found no separate nomination or objection specific to this
-candidate. [Stable-list message](https://lore-
-kernel.gnuweeb.org/stable/20261019135441.1420968-190-sashal@kernel.org/)
-|
+- **4.1** `b4 dig -a` finds a single v1, "[PATCH wireless-next] …",
+  dated 2026-10-13. The saved mbox holds just the patch, with no
+  replies, NAKs or stable nominations.
+- **4.2** `b4 dig -w`: sent to linux-wireless only, by the maintainer,
+  and applied by himself.
+- **4.3** No bug report and no Reported-by.
+- **4.4** It went through wireless-next into net-next. The "Networking
+  for 7.4" pull lists it. `git describe --contains` gives
+  v7.4-rc1~136^2~117^2.
+- **4.5** A `lei` search for "requested_regd" finds only that pull and
+  the pr-tracker reply. There is no stable discussion.
 
-### Phase 5 — Code semantics and reachability
+## Phase 5: Semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Changed functions | None. The existing functions that give the new
-table entry its effect are `video_detect_force_native()` and
-`__acpi_video_get_backlight_type()`. |
-| 5.2 Callers | On the first backlight-type query, the selector calls
-`dmi_check_system(video_detect_dmi_table)`. The DMI walker invokes the
-callback on a match. Both Intel backlight registration and NVIDIA WMI
-probe consult this selector. [Detector
-initialization](/home/sasha/linux-cve/drivers/acpi/video_detect.c:1013)
-|
-| 5.3 Callees | The quirk callback assigns `acpi_backlight_native` and
-returns zero. The Intel driver checks
-`acpi_video_backlight_use_native()` before calling
-`backlight_device_register()`. The NVIDIA probe checks the selected type
-and can return on a brightness-level query error before registering its
-device. [Intel registration](/home/sasha/linux-
-cve/drivers/gpu/drm/i915/display/intel_backlight.c:946) · [NVIDIA
-probe](/home/sasha/linux-cve/drivers/platform/x86/nvidia-wmi-ec-
-backlight.c:90) |
-| 5.4 Reachability | Intel connector registration calls
-`intel_panel_register()`, which calls
-`intel_backlight_device_register()`. Provider selection happens during
-device registration. An ordinary desktop user encounters the consequence
-afterward when trying to adjust brightness. [Connector
-registration](/home/sasha/linux-
-cve/drivers/gpu/drm/i915/display/intel_connector.c:154) · [Panel
-registration](/home/sasha/linux-
-cve/drivers/gpu/drm/i915/display/intel_panel.c:607) |
-| 5.5 Similar patterns | The local table already groups native overrides
-for machines with unsuitable NVIDIA EC backlight selection, including
-the Dell G15 5515, HP OMEN 16-n0xxx, and Acer Nitro AN515-46. [Existing
-quirk group](/home/sasha/linux-cve/drivers/acpi/video_detect.c:887) |
+- **5.1** Modified function: `cfg80211_dev_free()`. It is called from
+  the wiphy device release path (`wiphy_free()` → `put_device()`).
+- **5.2 Producers of the leaked object:** async
+  `regulatory_set_wiphy_regd()` callers are ath11k, ath12k, iwlwifi
+  mvm/mld (chub MCC update notifications), mt7921/mt7925 and qtnfmac.
+  - qtnfmac calls it right after `wiphy_register()`, so a teardown
+    before reg_work runs hits the leak window.
+  - iwlwifi mld handles firmware notifications during op-mode start,
+    before `iwl_mld_register_hw()`, so the pre-registration window is
+    plausible there. I did not confirm that a chub notification actually
+    arrives then.
+- **5.3/5.4** The trigger is a driver probe failure after an async regd
+  set, or unregister racing the reg_work. It is not reachable on demand
+  by an unprivileged user.
+- **5.5** It mirrors the existing
+  `kfree(rcu_dereference_raw(rdev->wiphy.regd))` cleanup just above it.
 
-### Phase 6 — Applicability to the checkout
+## Phase 6: This tree
 
-| Step | Record: |
-|---|---|
-| 6.1 Local code | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138e`. Its ACPI video detector contains the relevant selection
-path and has no AN515-58 entry. |
-| 6.2 Application | The local file and the candidate’s parent have the
-identical Git blob `e3b69f876d247`. `git apply --check --index` passed.
-A temporary copy of the patched file compiled to an x86-64
-`video_detect.o` against the local configuration, and the object
-contains the new model string. |
-| 6.3 Equivalent fix | The model-specific ACPI video history search
-found none. There is an AN515-58 entry in `acer-wmi.c`, but its data
-sets `predator_v4` and `pwm`. It does not select the ACPI backlight
-provider. [Existing Acer platform quirk](/home/sasha/linux-
-cve/drivers/platform/x86/acer-wmi.c:458) |
+- **6.1** `git describe` gives v7.3.6. The buggy code is present:
+  `requested_regd` at `core.h:62`, and `cfg80211_dev_free()` lacks the
+  free.
+- **6.2** `git apply --check` succeeds, hunk at offset -16. The context
+  is identical.
+- **6.3** The commit is not in this tree and there is no other fix for
+  this leak.
 
-### Phase 7 — Subsystem context
+## Phase 7: Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** ACPI video selects the system’s
-backlight provider. This change affects that decision only for matching
-DMI strings. |
-| 7.2 Activity | The latest 20 local `drivers/acpi` commits include
-active fixes to video, platform profiles, PCI, and ACPICA. The video
-detector’s own history shows repeated use of this model-specific quirk
-mechanism. |
+- **7.1** `net/wireless` (cfg80211) is IMPORTANT: it is used by every
+  Wi-Fi device.
+- **7.2** The subsystem is very active, but this code has been unchanged
+  since 2014.
 
-### Phase 8 — Impact and risk
+## Phase 8: Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of matching Acer Nitro AN515-58 systems with
-the reported Intel-driven panel and ACPI video/backlight support. |
-| 8.2 Trigger | Normal device initialization with default provider
-selection is sufficient on the reported configuration. No privileged
-user action or timing race is required. Frequency across firmware and
-hardware variants is unverified. |
-| 8.3 Severity | **MEDIUM.** The reported failure removes both ordinary
-ways to adjust internal panel brightness. The author demonstrated the
-functional impact and recovery with the native override. |
-| 8.4 Benefit and risk | **High benefit for affected users, low
-regression risk.** The quirk restores a routine laptop function without
-a boot parameter. The main residual uncertainty is coverage of variants
-sharing the product-name substring. An explicit boot override remains
-available. |
+- **8.1** Affects users of drivers with self-managed regulatory (Intel,
+  Qualcomm ath11k/12k, MediaTek mt792x, Quantenna).
+- **8.2** Triggers only on a registration failure or a teardown race. It
+  is uncommon and not attacker-controllable.
+- **8.3** The failure mode is a leak of one regdomain struct (tens to a
+  few hundred bytes) per occurrence. Severity is LOW.
+- **8.4** Benefit is low and risk is close to zero (one `kfree` on a
+  teardown path, ownership verified). Net positive.
 
-### Phase 9 — Stable decision
+## Phase 9: Synthesis
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** a concrete hardware failure, a reported
-working override, matching local code, an established callback, a clean
-application, and a successful object build. **Residual risk:** hardware
-coverage beyond the reported configuration is unknown. I did not boot
-the patched kernel on an AN515-58. |
-| 9.2 Stable checklist | **1. Correct and tested — PASS.** The quirk
-selects the author-tested setting, and the patched object builds. **2.
-Real user bug — PASS.** Keys and slider lose brightness control. **3.
-Important issue — PASS.** Complete loss of panel brightness adjustment
-qualifies as a hardware quirk under the local rules. **4. Small and
-contained — PASS.** Eight added lines in one table. **5. No new feature
-or API — PASS.** The existing provider and callback are reused. **6.
-Applies locally — PASS.** Identical preimage and successful apply check.
-[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:9) |
-| 9.3 Exception | Model-specific hardware workaround for an existing
-driver. The local stable rules explicitly include hardware quirks. |
-| 9.4 Decision | Include the commit unchanged in the checked-out v7.3.6
-tree. |
+- **For:** a real leak since v4.0 in core cfg80211, fixed with a one-
+  line, obviously correct change by the subsystem maintainer. It is in
+  mainline v7.4-rc1 and applies cleanly here.
+- **Against:** low severity, a rare trigger, no reported user hit, and
+  the maintainer queued it for -next rather than the fixes tree.
+- **Stable rules:**
+  1. Obviously correct: PASS.
+  2. Real bug: PASS.
+  3. Important: weak PASS (a memory leak on probe failure or teardown).
+  4. Small: PASS (+1).
+  5. No new features: PASS.
+  6. Applies: PASS.
+- **Exception category:** none applies.
+- **Decision:** the fix cannot hurt anything and closes a real leak that
+  kmemleak would flag on probe failure. That passes the "keep real fixes
+  that are net positive" bar.
 
-### Verification
+## Verification
 
-- **Phase 1:** Established the checkout from `git describe`, `HEAD`, and
-  the Makefile. Located the candidate by its exact subject in
-  `drivers/acpi/video_detect.c` and read its full commit message and
-  trailers.
-- **Phase 2:** Inspected the complete diff, `--numstat`, the parent’s
-  table and callback, the selector precedence, and the DMI matcher.
-  Confirmed one initializer, two substring matches, and no function
-  changes.
-- **Phase 3:** Ran line-limited blame, inspected the originating and
-  neighboring commits, checked ancestry with `git merge-base --is-
-  ancestor`, and searched path-limited file, function, and author
-  history. Checked the ACPI maintainer listing.
-- **Phase 4:** The initial `b4 dig` request returned HTTP 503. The retry
-  and `-a`, `-w`, and mailbox retrieval succeeded. Direct lore web
-  requests were blocked; the archive mirror independently confirmed the
-  message, recipient list, zero replies, and stable-list cross-
-  reference.
-- **Phase 5:** Semcode was unavailable. Used source searches and
-  function bodies to trace DMI dispatch, Intel connector-to-backlight
-  registration, NVIDIA probe exits, and the existing userspace
-  brightness attribute.
-- **Phase 6:** Compared Git blob IDs, checked the patch against the
-  index, searched for an equivalent model fix, compiled the candidate
-  source with local Kbuild, and inspected the resulting object.
-- **Phase 7:** Read `MAINTAINERS` and the latest 20 path-limited
-  subsystem and file commits to verify ownership, activity, and
-  comparable quirks.
-- **Phase 8:** Cross-checked the author’s hardware report against
-  Kconfig, the registration paths, and DMI matching semantics. The
-  laptop’s raw WMI response, exact probe error, and behavior across all
-  matching variants remain unverified.
-- **Phase 9:** Read the checkout’s stable rules and confirmed the
-  candidate is in mainline history. Hardware validation rests on the
-  author’s reported native-override result. Local validation covered
-  application and compilation.
+- [Phase 1] `git show a4190accbf7e0`: tags are a Link: and the author's
+  Signed-off-by only.
+- [Phase 2] Diff is one added `kfree(rdev->requested_regd)` in
+  `cfg80211_dev_free()`.
+- [Phase 2] Read `reg.c:3192-3228` (consumer) and `reg.c:4061-4095`
+  (producer). Grep confirms the field is written and freed only there.
+- [Phase 2] Read `wiphy_unregister()`: `list_del_rcu()` plus
+  `synchronize_rcu()` under RTNL, and no flush of reg_work. So the
+  "unregistered before worker ran" leak is real and the new `kfree`
+  cannot race.
+- [Phase 2] Read `wiphy_register()`: many early `return -EINVAL` paths
+  come before `wiphy_regulatory_register()`, which is the only
+  synchronous consumer on registration.
+- [Phase 3] `git blame` traces the producer to b0d7aa59592b (2014). `git
+  log -S requested_regd -- net/wireless/core.h` shows the same origin.
+- [Phase 3] `git log -- net/wireless/core.c`: no prerequisite found.
+- [Phase 4] `b4 dig -a`: single v1, to wireless-next. `b4 dig -m`: the
+  thread has no replies. `b4 dig -w`: linux-wireless only.
+- [Phase 4] `lei q` for requested_regd: only the "Networking for 7.4"
+  pull mentions it.
+- [Phase 4] `git describe --contains`: v7.4-rc1~136^2~117^2.
+- [Phase 5] `git grep regulatory_set_wiphy_regd`: 6 drivers. Read the
+  qtnfmac (async set right after `wiphy_register()`), ath11k (after
+  `ieee80211_register_hw`) and iwlwifi mld (op-mode start before
+  `register_hw`) call sites.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check`
+  applies cleanly at offset -16.
+- UNVERIFIED: whether any driver actually hits the pre-registration
+  async path in practice. I did not confirm that iwlwifi mld gets chub
+  MCC notifications during start. No user report exists.
 
 **YES**
 
- drivers/acpi/video_detect.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ net/wireless/core.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/acpi/video_detect.c b/drivers/acpi/video_detect.c
-index e3b69f876d247..3037fd18d4206 100644
---- a/drivers/acpi/video_detect.c
-+++ b/drivers/acpi/video_detect.c
-@@ -929,6 +929,14 @@ static const struct dmi_system_id video_detect_dmi_table[] = {
- 		DMI_MATCH(DMI_PRODUCT_NAME, "Nitro AN515-46"),
- 		},
- 	},
-+	{
-+	 .callback = video_detect_force_native,
-+	 /* Acer Nitro AN515-58 */
-+	 .matches = {
-+		DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
-+		DMI_MATCH(DMI_PRODUCT_NAME, "Nitro AN515-58"),
-+		},
-+	},
+diff --git a/net/wireless/core.c b/net/wireless/core.c
+index 625cb2c2a05a5..ecfcfa7e8697c 100644
+--- a/net/wireless/core.c
++++ b/net/wireless/core.c
+@@ -1445,6 +1445,7 @@ void cfg80211_dev_free(struct cfg80211_registered_device *rdev)
+ 	 * can just free it here.
+ 	 */
+ 	kfree(rcu_dereference_raw(rdev->wiphy.regd));
++	kfree(rdev->requested_regd);
  
- 	/*
- 	 * x86 android tablets which directly control the backlight through
+ 	kfree(rdev);
+ }
 -- 
 2.53.0
 
