@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873942;
-	b=0Ow10/ClCzTfgAubj0Jho5F9gIpDmtD8GNamonGMj63M2ZvdzLgyTc1+SeSW46hE9iIU
-	 xrD/RjVjdjTCdRyqM/SvH4hG5+n5KG7oxT/ePalpZzNS+hPE8etdmZzxaKYLrzaP9AcGa
-	 y42Udqo8thrUVs7O3Yl7I+Pj/+gOvad6+O4RtYkPAwnsThPsHtRh+JvAGEjNecAFWooTf
-	 fFw2WkZ+U+NhKxZSSDxXNB2tmbJc6sT29enlCDY3WPI30mCvIkLNI8mi/qvd/J8W62Ehw
-	 EDuaNDr+LyPy6FecpllPgDvHCpCTfknXwm+pOfzUa4P09iBYqICo/qpdims8QicQ10Q==
+	t=1797873945;
+	b=3Lso1ZfgCafKya6VuNsy4XBi3vfuXPR7zQbFWqBf+3kErnm5AvW+LlBZoC7nYf1W5tJP
+	 u1tyISLxqLVgF3gjDgxSV5bDVtaiJG4OqWkncOQwNZuxZmzl5vkYnP5yqOo77jMO6Ehzu
+	 y0lCLkgXjONRRjESIVMG2D8d5b0zepS2yYoy1dZc0DDjZoHW91EPzgTm8PMneS+XdIlIw
+	 HdYxLG73VSAI0RMgLYas9LqGjrJMPZYEjxgTtahy7C44nZe+TDmLWK9fYFiOGIpXwz1PC
+	 pxF4U8UXakVr153NvyN7ngcDj2KtZZTUBIAsnHqVJWebrpOAbBlLC8BWcMwgqIbKYWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873942;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873945;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=pUH/mXcpPPqC1VCgWITxLI0U1c4P1ob42e+Y7Yxehwk=;
-	b=lhs5SHjzRKM6et/Ft8+CWB23jlpZF4sLTl9uXQxH+zmfw/0Co0vmIuivjzaro2lort6D
-	 oHSDBFWo+FK3tW8shxQciqO/KcIIl/1QDKtN40k5XUB77+buN3JEQyjMi98rgZcVYsq9Y
-	 fwX6cMul+MP/AoKTsTqxggde1zLZsDC1qq5JVdh8+58xDW8HANQydx8a4dphkNdChT3a/
-	 uqxyMGjzVuz8rWLxOBe/VnXa/tbyHDj0OOnalr94I6vsKMj1EqNWjUKuzb41sNs9GC9C4
-	 P68C3UvXekYc2T+qp057IXEfrUqiz9Dz7XtntAaJ0f5/wtXbyGr6nzv9JSZlw8GxrCA==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=S6cxCJ2qHK/P9FChBXdp3V0iFeJV/416mM2qfL9AL4U=;
+	b=o0Ke0Sxx5R+lOWpJWSFTZdin3nALvRoBhBxULj3r7ji8vQ/b4cpv7WiNC3U8ha8CMafG
+	 eR1d+Dvm202sAifKW0iOBuafO98U+UaonPIMtvNpIEQtCuWQa4nDXbvP46vBaRaEPsStg
+	 wJD7hJZLIk52H0cYKoK/ZRUPDP5N+egBJ8wXYu9hkNEDSHjqCMCLN/Nd4Kkk5h4c9wuk1
+	 fEHrcWb4qPK1V5Bj5ZnjIlWCqy61yO8PM3W4Bp7U/M8YzE2Y9XiHjmYypxigrMuEH/y/9
+	 kPojFzs+jgZFEQe46ftSxkCoHhnDfRnuGX8ugOJFVtiRx64vp0JMtEOgfnl3NI5/4yA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HhL/2fPh";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lCCS8dJ4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4C9A60CF2D3;
-	Mon, 21 Dec 2026 17:25:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65A1C606AB18;
+	Mon, 21 Dec 2026 17:25:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HhL/2fPh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 901981F000D9;
-	Mon, 21 Dec 2026 17:25:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lCCS8dJ4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C16171F000DC;
+	Mon, 21 Dec 2026 17:25:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873942;
-	bh=pUH/mXcpPPqC1VCgWITxLI0U1c4P1ob42e+Y7Yxehwk=;
+	s=k20260515; t=1797873945;
+	bh=S6cxCJ2qHK/P9FChBXdp3V0iFeJV/416mM2qfL9AL4U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HhL/2fPhUS2PmzQMn40Ea9e64+FWaR/1K/er4+ehItUJ5ZU47bD8Il+GRvZR4BFVR
-	 qqk7Gj6yfghiBDd4mXty0XmigMnFX5s2AoEf0j1tR4mGyw87OrN4a98kYhRkNUk/Wi
-	 35E+2EX0jDaotCcXn8e/8spEZiwjXuLdX8uBZfy38NwZHzvQDWcqXpZsxXD3pMRWU1
-	 gIIu0v48DEn23IOWdSh09tybMeXNxv/eYFvi36cFSvBb6iktWIq4nd33rszZJPo3G9
-	 hYrtYnQq1VpawLawStiQ/alxJPJuoEE5e6AZJhwf2YimOLxo1k5S07jwowX60xGZZP
-	 7PU8BL6yIpEEA==
+	b=lCCS8dJ4ZxQkFmt8Ry3KbNggTr6ksg3fSJ7JuRRXQjH8a43OCzxrJYCS6O3w+z731
+	 OSJHZWHCRXtGn9sbp9iKKXCXGWbjdqCZXBIc55LlnkxdGq7QItlsZgtGgg+VgMacwA
+	 kc/LnafmwkkOFSEOTORkcsi0P3Uz5A0uYr9RT9qWZiIN0MDwMRhfzHsilWCSWdSdsH
+	 pTO38/WqFDQaqsDT3HFbfnaslV7XdtWK28lwRYzz7kWYsuFk+KAJiBNoaFgBUE2Rfv
+	 5HCUO+Vmi17IeAhZWu3D0oRrT7Ik388js53xr4ACIFW5IgbeoYIjnhXuE29U+a2jlh
+	 a/QfiqIjIT6DA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Aditya Sharma <adi.sharma@zohomail.in>,
-	Alexei Starovoitov <ast@kernel.org>,
+Cc: Zhixing Chen <running910@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	andrii@kernel.org,
+	ast@kernel.org,
 	daniel@iogearbox.net,
 	shuah@kernel.org,
 	bpf@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] selftests/bpf: Test bpf_send_signal_task() from kernel thread context
-Date: Mon, 21 Dec 2026 11:55:15 -0500
-Message-ID: <20261221171316.1184659-400-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] selftests/bpf: Guard link cleanup in fexit_bpf2bpf
+Date: Mon, 21 Dec 2026 11:55:16 -0500
+Message-ID: <20261221171316.1184659-401-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,380 +70,297 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Aditya Sharma <adi.sharma@zohomail.in>
+From: Zhixing Chen <running910@gmail.com>
 
-[ Upstream commit 2c79610f72bb880cbb42adacec5a4b1b335040bf ]
+[ Upstream commit 80ed1435d97d1d77d706078f2f25c3d8673aac0a ]
 
-The existing send_signal tests, including the _remote variants that
-exercise bpf_send_signal_task() with a caller-supplied target, all
-gate on
+test_fexit_bpf2bpf_common() can jump to the common cleanup path before
+the link array is allocated, for example if bpf_prog_get_info_by_fd()
+fails. The cleanup loop still indexes link[i] unconditionally, which can
+dereference a NULL pointer and hide the original failure.
 
-  if ((bpf_get_current_pid_tgid() >> 32) == pid)
+Guard the loop so the test reports the original failure instead.
 
-so the BPF program only ever runs while current is the test process.
-The caller-context dimension is therefore untested, which is how
-bpf_send_signal_task() failing from kernel thread context went
-unnoticed.
-
-Add a program attached to tp_btf/workqueue_execute_start, where
-current is always a kworker. It cannot filter on current, so it is
-driven by target_pid and gated on a kworker_test flag that only this
-test sets, and the test asserts the child receives the signal.
-Setting pid to 0 leaves the pre-existing programs in the skeleton
-inert. Workqueues run on their own, so nothing has to be triggered
-from userspace.
-
-Without removing the nmi_uaccess_okay() check, this test fails on x86.
-
-Signed-off-by: Aditya Sharma <adi.sharma@zohomail.in>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261001072449.1377267-3-adi.sharma@zohomail.in
+Signed-off-by: Zhixing Chen <running910@gmail.com>
+Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
+Link: https://lore.kernel.org/bpf/20260917093928.48495-1-running910@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should 2c79610f72bb8 ("selftests/bpf: Test bpf_send_signal_task() from
-kernel thread context") go into 7.3.y?
+**Backport `80ed1435d97d` to the checked-out Linux v7.3.6 tree.** Two
+error paths reach cleanup with `link == NULL`, and all seven local
+callers pass a positive `prog_cnt`. Cleanup can therefore crash the
+userspace `test_progs` runner while it is handling an earlier failure.
+The patch applies cleanly, and a focused test verified that the guard
+handles a missing array while still destroying links after partial
+setup. [Local selftest](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c:82)
 
-Yes. This is the selftest half of a two-patch series. The kernel fix
-from patch 1 is already in this tree, and the test applies cleanly.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `selftests/bpf`. Action `Guard`. The stated
+intent is to protect link cleanup in `fexit_bpf2bpf`. |
+| 1.2 Tags | `Signed-off-by: Zhixing Chen <running910@gmail.com>` and
+`Signed-off-by: Andrii Nakryiko <andrii@kernel.org>`. The sole `Link:`
+points to the [original submission](https://lore.kernel.org/bpf/20260917
+093928.48495-1-running910@gmail.com/). There are no `Fixes`, `Reported-
+by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc` trailers. |
+| 1.3 Body | The author identifies a failed `bpf_prog_get_info_by_fd()`
+call as one route to cleanup before allocation. The resulting NULL
+dereference can obscure the original test failure. The message gives no
+affected version, crash trace, or observed incident count. |
+| 1.4 Hidden fix | The bug is explicit. The message identifies both the
+invalid access and its consequence for the test runner. |
 
-- **1.1 Subject:** `selftests/bpf:`, verb "Test". It adds a regression
-  test showing that `bpf_send_signal_task()` fails when called from
-  kernel thread context.
-- **1.2 Tags:** the author's SoB (Aditya Sharma) and Alexei
-  Starovoitov's SoB as BPF maintainer. Link points to msgid
-  `20261001072449.1377267-3`. There is no Fixes:, Reported-by:, Tested-
-  by: or Cc: stable tag.
-- **1.3 Body:** every existing send_signal program filters on
-  `current`'s pid. So nothing ever called the kfunc from a kworker, and
-  the `nmi_uaccess_okay()` bug went unnoticed. The commit says the test
-  "fails on x86" without the `nmi_uaccess_okay()` removal.
-- **1.4 Hidden fix?** No. It is purely a test, a regression test for a
-  specific kernel fix.
+### Phase 2 — Diff
 
-## Phase 2: Diff
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file,
+`tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c`, one function,
+`test_fexit_bpf2bpf_common()`, and one hunk. Four lines added and two
+removed. |
+| 2.2 Before and after | Previously every exit through `close_prog`
+evaluated `link[i]` for each expected program. The patch checks `link`
+before entering that loop. Both object closes and both `free()` calls
+still execute. |
+| 2.3 Mechanism | This is a NULL **array-base** dereference.
+`bpf_link__destroy()` accepts a NULL element, but C evaluates `link[i]`
+before calling it. A failed info query leaves the base NULL. A failed
+`calloc()` for `link` reaches the same label. [Allocation and error
+paths](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c:83) · [libbpf
+destructor](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:11439) |
+| 2.4 Quality | The guard tests exactly the condition needed to index
+the array. Once allocation succeeds, `calloc()` supplies NULL entries
+for unfilled slots and the loop visits every slot, including links
+attached before a later failure. Regression risk is very low. |
 
-- **2.1 Scope:** two files, about +134/-0, selftests only, no kernel
-  code.
-  - `prog_tests/send_signal.c` gains `test_send_signal_kworker()` and a
-    new `send_signal_kworker` subtest.
-  - `progs/test_send_signal_kern.c` gains a `kworker_test` global and a
-    `SEC("tp_btf/workqueue_execute_start")` program.
-- **2.2 Behaviour:** the new BPF program runs in kworker context and
-  calls `bpf_task_from_pid()` and then `bpf_send_signal_task(target,
-  sig, PIDTYPE_TGID, 8)`. It sets `status = 1` on success. A forked
-  child waits for SIGUSR1 with `si_value` 8. Setting `pid = 0` keeps the
-  older programs in the skeleton inactive.
-- **2.3 Category:** test coverage for a logic fix. It does not fix a bug
-  itself.
-- **2.4 Quality:** small and self-contained.
-  - Error paths close every pipe, and the child is killed and reaped.
-  - The program only acts once: the `status != 0` gate stops it after
-    the first successful send.
-  - The parent waits at most 10 seconds.
-  - It adds no kernel runtime risk.
+### Phase 3 — Git history
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 3.1 Origin | `8f9081c92523` replaced a fixed array with a heap
+allocation and indexed it during allocation-failure cleanup. Its
+original per-element check already evaluated `link[i]`. Tag ancestry
+places this change first in v5.5. `463c2149ede7`, present by v5.13-rc1,
+added the pre-allocation info-query exit. Both are ancestors of local
+`HEAD`. |
+| 3.2 `Fixes` target | No trailer to follow. Inspection of the
+introducing diff independently established the origin. |
+| 3.3 File history | `bad2e478af3b` simplified per-element destruction.
+`c5a237a4db21` switched to the typed info-query API. Neither addressed
+the missing array check. The more recent upstream file change
+`0b9fc795f83f` added a separate subtest outside this helper. |
+| 3.4 Author | A path-limited author search found this candidate as
+Zhixing Chen’s only BPF-selftest commit through the candidate revision,
+and no matches at local `HEAD`. The local maintainer entry names Andrii
+Nakryiko and Eduard Zingerman as selftest maintainers.
+[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:5085) |
+| 3.5 Prerequisites | The patch uses the local `link` variable and
+existing destructor. It adds no dependency. Comparing the local file
+with the upstream preimage and checking the actual patch confirmed it
+can stand alone. |
 
-- **3.1 Blame:** the code under test is `bpf_send_signal_common()`. The
-  `nmi_uaccess_okay()` check came from 8b401f9ed244, and testing the
-  supplied task instead of `current` came from 6280cf718db0.
-- **3.2 Fixes target:** this commit has no Fixes: tag. Its companion,
-  upstream 93bd472336ac, has `Fixes: 6280cf718db0`.
-- **3.3 File history:** the base commit c13339039891d ("Fix failure
-  paths in send_signal test") is already in this tree. On origin/master
-  the selftest sits directly on top of it.
-- **3.4 Author:** a contributor, not a maintainer. Only these two
-  commits, both in this series.
-- **3.5 Dependencies:** the test needs the kernel fix to pass on x86.
-  That fix is in this tree as 8d418195f5f9d (`git describe --contains`
-  gives v7.3.6~270). The helpers the test uses (`read_with_timeout`,
-  `sigusr1_siginfo_handler`, `sigusr1_received`) and the tracepoint
-  (`workqueue_execute_start`) exist here.
+### Phase 4 — Mailing-list and CI evidence
 
-## Phase 4: Mailing list
+| Step | Record: |
+|---|---|
+| 4.1 Discussion | `b4 dig` matched the patch ID. `-a` found one
+revision, v1. The thread contains the submission, an automated review,
+and a maintainer-tree application notice. The review bot recognized the
+NULL dereference but suggested `cd241b77f5b7` as its origin. That object
+could not be resolved locally, and the original `8f9081c92523` diff
+establishes where the faulty allocation cleanup entered this history.
+The thread contains no NAK or stable nomination. [Review thread](https:/
+/lore.kernel.org/bpf/20260917093928.48495-1-running910@gmail.com/) |
+| 4.2 Recipients | `b4 dig -w` and the original headers identify
+`bpf@vger.kernel.org`, Andrii Nakryiko, Eduard Zingerman, Ihor Solodrai,
+and the author. Nakryiko signed and committed the patch. |
+| 4.3 Report and testing | The linked message is the patch submission.
+No separate user or syzbot incident was verified. The CI commit contains
+the exact candidate hunk. Its BPF CI run passed `test_progs` jobs on
+x86-64, arm64, and s390x. The separate AI review workflow recorded a
+failure and raised the `Fixes` attribution question. [BPF CI
+run](https://github.com/kernel-patches/bpf/actions/runs/35207994234) ·
+[Automated review run](https://github.com/kernel-
+patches/bpf/actions/runs/35207993886) |
+| 4.4 Series | The patch-ID match, revision listing, and author/subject
+search identified a single standalone submission. |
+| 4.5 Stable discussion | No stable-specific discussion was verified.
+Direct archive requests returned HTTP 403 or 404, and the indexed search
+returned no results. This finding carries no weight in the verdict. |
 
-- **4.1:** `b4 dig -a` finds a single series, "[PATCH bpf-next v2 0/2]
-  bpf: Fix bpf_send_signal_task() from kernel thread context". This
-  commit is patch 2/2, the applied v2.
-- **4.2:** the thread was Cc'd to the bpf maintainers, the trace
-  maintainers (Steven Rostedt, Masami Hiramatsu), linux-kselftest and
-  Shuah Khan. Andrii Nakryiko wrote on 2026-10-23 that it "looks good to
-  me". The patchwork bot then reported it as applied.
-- **4.3:** there is no external bug report. The author found the problem
-  by code analysis.
-- **4.4:** patch 1/2 is the kernel fix, already in this tree. This patch
-  is its test.
-- **4.5:** the thread has no NAKs and no stable discussion.
+### Phase 5 — Code semantics
 
-## Phase 5: Code reach
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | Only `test_fexit_bpf2bpf_common()` changes. |
+| 5.2 Callers | Seven local functions call it: `test_target_no_callees`,
+`test_target_yes_callees`, `test_func_replace`,
+`test_func_replace_verify`, `test_func_replace_multi`,
+`test_func_replace_void`, and `test_func_replace_global_func`. Each
+passes `ARRAY_SIZE()` of a nonempty array. |
+| 5.3 Callees | The helper loads a target, fetches program information,
+allocates the link and program arrays, and attaches tracing programs.
+Cleanup calls `bpf_link__destroy()`, `bpf_object__close()`, and
+`free()`. The libbpf destructor and object-close functions both accept
+NULL arguments. [Helper](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c:57) · [Object
+close](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:9644) |
+| 5.4 Reachability | `test_progs` dispatches `run_one_test()` to
+`serial_test_fexit_bpf2bpf()`, which invokes the selected subtest and
+then the shared helper. The invalid access occurs in the userspace
+runner during that invocation. [Runner dispatch](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/test_progs.c:1436) · [Subtest
+registration](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c:635) |
+| 5.5 Similar patterns | `bpf_obj_id.c` and `cgroup_link.c` also destroy
+indexed links during cleanup. Both declare their link arrays as local
+arrays, so their array storage exists when cleanup runs. |
 
-- **5.1:** the diff adds `test_send_signal_kworker()` and
-  `send_signal_kworker()`.
-- **5.2 / 5.3:** both kfuncs the program needs are available to tracing
-  programs in this tree. `bpf_task_from_pid` and `bpf_send_signal_task`
-  are in `generic_btf_ids` (`kernel/bpf/helpers.c:4892`, `:4896`). That
-  set is registered for `BPF_PROG_TYPE_TRACING` (`:5038`).
-- **5.4:** this is userspace test code, reachable only by running
-  test_progs.
-- **5.5:** the existing `_remote` subtests use the same pattern but
-  always gate on `current`.
+### Phase 6 — Applicability to the checkout
 
-## Phase 6: This tree (v7.3.6)
+| Step | Record: |
+|---|---|
+| 6.1 Local code | `git describe HEAD` reports `v7.3.6` at
+`1a0388846138`. The Makefile agrees. The checked-out file matches its
+`HEAD` blob and still contains the unguarded loop at line 167. [Local
+cleanup](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c:166) |
+| 6.2 Backport difficulty | `git apply --check --verbose` passed. The
+local file differs from the candidate’s upstream preimage only in later
+subtest code. The patch also applied to a temporary copy of the local
+file without adjustment. |
+| 6.3 Equivalent fixes | The local history search found related API and
+cleanup changes. Direct inspection confirms that both NULL-base paths
+remain reachable in this checkout. |
 
-- **6.1:** the fix is present. `bpf_send_signal_common()`
-  (`kernel/trace/bpf_trace.c:850`) no longer has the
-  `nmi_uaccess_okay()` check, so the test is expected to pass.
-- **6.2:** `git apply --check` on the upstream patch succeeds: it
-  applies cleanly.
-- **6.3:** the selftest is not in the tree yet (`merge-base --is-
-  ancestor` fails).
+### Phase 7 — Subsystem context
 
-## Phase 7: Subsystem
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for runtime impact. The affected
+component is the userspace BPF selftest runner. The patch changes one
+test source file. |
+| 7.2 Activity | The latest 20 local commits touching
+`tools/testing/selftests/bpf/` include fixes to test timing, cleanup,
+and reporting. The subsystem is actively maintained. |
 
-- **7.1:** BPF selftests (tools/testing). They are not part of the
-  kernel at runtime.
-- **7.2:** the area is very active. 31 `selftests/bpf` commits have
-  already gone into v7.3..v7.3.6, including companion tests such as
-  "Test freeing a struct_ops map under a running prog".
+### Phase 8 — Impact and risk
 
-## Phase 8: Impact and risk
+| Step | Record: |
+|---|---|
+| 8.1 Population | People and CI systems running the affected BPF
+selftests against the stable kernel. |
+| 8.2 Trigger | Target program load must first succeed. Then either the
+info query fails or the link-array allocation fails. A failed initial
+target load returns directly. The target program types have capability
+checks at load time. No ordinary unprivileged workload trigger or real-
+world failure frequency was established. [Target
+loader](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/testing_helpers.c:288) · [Kernel
+capability checks](/home/sasha/linux-cve/kernel/bpf/syscall.c:3006) |
+| 8.3 Severity | **MEDIUM overall.** A secondary userspace crash can
+interrupt the serial test run and obscure which assertion originally
+failed. The demonstrated impact is confined to test execution and
+diagnostics. |
+| 8.4 Risk versus benefit | The benefit is preserving the original
+failure and allowing the runner to continue. The regression risk is very
+low because the guard skips iteration only when no link array exists.
+Four focused cleanup cases passed, including partial attachment. |
 
-- **8.1 Who benefits:** anyone running BPF selftests on 7.3.y.
-- **8.2 What it guards:** a regression of the `bpf_send_signal_task()`
-  fix in later 7.3.y releases.
-- **8.3 Failure mode it addresses:** a test-coverage gap, not a kernel
-  failure, so severity is low.
-- **8.4 Risk:** essentially none, since no kernel code changes. The only
-  risk is a flaky test, which the 10 s timeout and the status gate
-  limit. Benefit is low to medium: it is regression coverage for a fix
-  that has already shipped.
+### Phase 9 — Stable decision
 
-## Phase 9: Decision
+| Step | Record: |
+|---|---|
+| 9.1 Evidence balance | **For:** confirmed local defect, seven
+reachable callers, clean application, passing upstream CI, and focused
+cleanup tests. **Against:** the impact is limited to selftests and
+requires an earlier error. **Unresolved:** field frequency, stable-list
+discussion outside the retrieved thread, and whether upstream CI
+exercised either early error. |
+| 9.2 Stable criteria | **1 PASS** — the condition is directly justified
+and the cleanup cases were tested. **2 PASS** — the local code can
+access a NULL array. **3 PASS** — a test-runner crash can interrupt
+stable validation. **4 PASS** — one hunk, +4/−2. **5 PASS** — no feature
+or API addition. **6 PASS** — the upstream hunk applies cleanly. The
+candidate is also an ancestor of the Torvalds `origin/master` ref.
+[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:9) |
+| 9.3 Exceptions | No exception is needed. The patch qualifies as a
+direct fix for a userspace selftest crash. |
+| 9.4 Decision | Backport the upstream hunk unchanged to the local
+v7.3.6 tree. |
 
-- **9.1 Evidence:**
-  - For: companion test of a fix already backported here; applies
-    cleanly; zero runtime risk; the maintainer accepted it; the tree
-    routinely takes BPF selftests.
-  - Against: it does not fix a kernel bug by itself.
-- **9.2 Stable rules checklist:**
-  1. Correct and tested: PASS (maintainer-applied, reviewed by Andrii).
-  2. Real bug: PASS, as the test for one.
-  3. Important: PASS in the companion sense only. The underlying fix was
-     important enough to be backported.
-  4. Small: PASS.
-  5. No new feature: PASS (tests only).
-  6. Applies: PASS.
-- **9.3 Exception category:** selftest accompanying a backported fix.
-- **9.4 Verdict:** YES.
+### Verification
 
-## Verification
-
-- [Phase 1] Tags: only SoBs and a Link:. The commit is the `-3` message
-  of a series whose `-2` is the kernel fix.
-- [Phase 2] Read the full diff: two selftest files, about 134 added
-  lines, no kernel code.
-- [Phase 3] `git describe HEAD` gives v7.3.6.
-- [Phase 3] `git show 8d418195f5f9d`: the backport of upstream
-  93bd472336ac, in v7.3.6. The local `bpf_send_signal_common()` has no
-  `nmi_uaccess_okay()` check.
-- [Phase 3] `git log origin/master`: upstream commit is 2c79610f72bb8,
-  directly on top of c13339039891d. c13339039891d is in HEAD;
-  2c79610f72bb8 is not.
-- [Phase 3] grep: `read_with_timeout`, `sigusr1_siginfo_handler`,
-  `sigusr1_received` and `TRACE_EVENT(workqueue_execute_start` all exist
-  locally.
-- [Phase 4] `b4 dig -a`: one series, v2 0/2. Read the thread mbox:
-  Andrii says "looks good to me", patchwork reports it applied, no NAK,
-  no stable discussion.
-- [Phase 5] grep of `kernel/bpf/helpers.c`: both kfuncs are in
-  `generic_btf_ids`, which is registered for TRACING.
-- [Phase 6] `git apply --check` on the format-patch: applies cleanly.
-- [Phase 7] `git log v7.3..HEAD -- tools/testing/selftests/bpf/`: 31
-  commits.
-- UNVERIFIED: I did not build or run the BPF selftests on this tree.
+- **Phase 1:** Matched the supplied subject, body, trailers, and blob
+  IDs to `git show 80ed1435d97d`. Initial subject searches at `HEAD` and
+  the local `master` found no match. A path-limited upstream-ref search
+  recovered the commit.
+- **Phase 2:** Compared both supplied blobs and the upstream commit
+  diff. Read the complete local helper, its assertions, and both libbpf
+  cleanup implementations.
+- **Phase 3:** Used line-limited `git blame`, inspected the introducing
+  and follow-up diffs, checked ancestry against release tags and `HEAD`,
+  and searched the affected file and author history. These checks
+  distinguish the original allocation bug from the later info-query
+  path.
+- **Phase 4:** Ran `b4 dig` in default, revision, recipient, and mbox
+  modes. Read all three messages. Direct web and stable-archive searches
+  were unavailable or returned no matches. A Patchwork lookup timed out.
+  The GitHub API independently verified the exact CI hunk and the
+  separate build/test and automated-review results.
+- **Phase 5:** Semcode was unavailable. Used `git grep`, `rg`, and
+  source inspection to enumerate all seven callers, verify their
+  positive counts, trace serial dispatch, and compare sibling cleanup
+  loops.
+- **Phase 6:** Checked the release tag, Makefile version, local blob,
+  upstream preimage, file history, and patch applicability. Applied the
+  candidate only to a temporary copy. The repository file remained
+  clean.
+- **Phase 7:** Read the BPF selftests maintainer entry and the latest 20
+  path-limited subsystem commits.
+- **Phase 8:** Checked the target programs, loader, capability gates,
+  runner dispatch, and crash handler. Compiled the exact patched cleanup
+  block with UBSan and instrumented cleanup calls. Missing array,
+  allocated empty array, one live link, and three live links all passed.
+  An initial indentation warning in the harness was corrected before the
+  successful run. The full local `test_progs` binary was not run.
+- **Phase 9:** Compared the findings with the checked-out stable rules
+  and confirmed mainline ancestry. The recommendation rests on the local
+  failure paths, clean applicability, and verified cleanup behavior.
 
 **YES**
 
- .../selftests/bpf/prog_tests/send_signal.c    | 106 ++++++++++++++++++
- .../bpf/progs/test_send_signal_kern.c         |  29 +++++
- 2 files changed, 135 insertions(+)
+ tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/send_signal.c b/tools/testing/selftests/bpf/prog_tests/send_signal.c
-index 7ac4d5a488aa5..ecec2ee8b19a9 100644
---- a/tools/testing/selftests/bpf/prog_tests/send_signal.c
-+++ b/tools/testing/selftests/bpf/prog_tests/send_signal.c
-@@ -261,6 +261,110 @@ static void test_send_signal_nmi(bool signal_thread, bool remote)
- 	test_send_signal_common(&attr, signal_thread, remote);
- }
+diff --git a/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c b/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c
+index 2523c07a16c65..99a81bbe66934 100644
+--- a/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c
++++ b/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c
+@@ -164,8 +164,10 @@ static void test_fexit_bpf2bpf_common(const char *obj_file,
+ 		goto close_prog;
  
-+static void test_send_signal_kworker(void)
-+{
-+	struct test_send_signal_kern *skel;
-+	int pipe_c2p[2], pipe_p2c[2];
-+	struct sigaction sa = {};
-+	char buf[256];
-+	int err = -1;
-+	pid_t pid;
-+
-+	if (!ASSERT_OK(pipe(pipe_c2p), "pipe_c2p"))
-+		return;
-+
-+	if (!ASSERT_OK(pipe(pipe_p2c), "pipe_p2c")) {
-+		close(pipe_c2p[0]);
-+		close(pipe_c2p[1]);
-+		return;
+ close_prog:
+-	for (i = 0; i < prog_cnt; i++)
+-		bpf_link__destroy(link[i]);
++	if (link) {
++		for (i = 0; i < prog_cnt; i++)
++			bpf_link__destroy(link[i]);
 +	}
-+
-+	pid = fork();
-+	if (!ASSERT_GE(pid, 0, "fork")) {
-+		close(pipe_c2p[0]);
-+		close(pipe_c2p[1]);
-+		close(pipe_p2c[0]);
-+		close(pipe_p2c[1]);
-+		return;
-+	}
-+
-+	if (pid == 0) {
-+		/* install signal handler and notify parent */
-+		sa.sa_sigaction = sigusr1_siginfo_handler;
-+		sa.sa_flags = SA_RESTART | SA_SIGINFO;
-+		ASSERT_NEQ(sigaction(SIGUSR1, &sa, NULL), -1, "sigaction");
-+
-+		close(pipe_c2p[0]); /* close read */
-+		close(pipe_p2c[1]); /* close write */
-+
-+		/* notify parent signal handler is installed */
-+		ASSERT_EQ(write(pipe_c2p[1], buf, 1), 1, "pipe_write");
-+
-+		/* make sure parent enabled bpf program to send_signal */
-+		ASSERT_EQ(read(pipe_p2c[0], buf, 1), 1, "pipe_read");
-+
-+		/*
-+		 * The signal is sent from workqueue context, so nothing has
-+		 * to be triggered from here.
-+		 */
-+		while (!sigusr1_received)
-+			sleep(1);
-+
-+		buf[0] = sigusr1_received;
-+
-+		ASSERT_EQ(sigusr1_received, 8, "sigusr1_received");
-+		ASSERT_EQ(write(pipe_c2p[1], buf, 1), 1, "pipe_write");
-+
-+		close(pipe_c2p[1]);
-+		close(pipe_p2c[0]);
-+		exit(0);
-+	}
-+
-+	close(pipe_c2p[1]); /* close write */
-+	close(pipe_p2c[0]); /* close read */
-+
-+	skel = test_send_signal_kern__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "skel_open_and_load"))
-+		goto skel_open_load_failure;
-+
-+	/* wait until child signal handler installed */
-+	ASSERT_EQ(read(pipe_c2p[0], buf, 1), 1, "pipe_read");
-+
-+	/* pid == 0 keeps the other programs of this skeleton inactive */
-+	skel->bss->kworker_test = 1;
-+	skel->bss->pid = 0;
-+	skel->bss->sig = SIGUSR1;
-+	skel->bss->target_pid = pid;
-+
-+	err = test_send_signal_kern__attach(skel);
-+	if (!ASSERT_OK(err, "skel_attach")) {
-+		err = -1;
-+		goto destroy_skel;
-+	}
-+
-+	/* notify child that bpf program can send_signal now */
-+	ASSERT_EQ(write(pipe_p2c[1], buf, 1), 1, "pipe_write");
-+
-+	/* wait for result, workqueues run on their own */
-+	err = read_with_timeout(pipe_c2p[0], buf, 1, 10 * 1000 * 1000);
-+	if (!ASSERT_GT(err, 0, "reading pipe"))
-+		goto destroy_skel;
-+
-+	ASSERT_EQ(buf[0], 8, "incorrect result");
-+
-+destroy_skel:
-+	test_send_signal_kern__destroy(skel);
-+skel_open_load_failure:
-+	close(pipe_c2p[0]);
-+	close(pipe_p2c[1]);
-+	/*
-+	 * Child is either about to exit cleanly or stuck in case of errors.
-+	 * Nudge it to exit.
-+	 */
-+	kill(pid, SIGKILL);
-+	wait(NULL);
-+}
-+
- void test_send_signal(void)
- {
- 	if (test__start_subtest("send_signal_tracepoint"))
-@@ -289,4 +393,6 @@ void test_send_signal(void)
- 		test_send_signal_perf(true, true);
- 	if (test__start_subtest("send_signal_nmi_thread_remote"))
- 		test_send_signal_nmi(true, true);
-+	if (test__start_subtest("send_signal_kworker"))
-+		test_send_signal_kworker();
- }
-diff --git a/tools/testing/selftests/bpf/progs/test_send_signal_kern.c b/tools/testing/selftests/bpf/progs/test_send_signal_kern.c
-index 176a355e30624..f9c4496d9fe11 100644
---- a/tools/testing/selftests/bpf/progs/test_send_signal_kern.c
-+++ b/tools/testing/selftests/bpf/progs/test_send_signal_kern.c
-@@ -9,6 +9,7 @@ void bpf_task_release(struct task_struct *p) __ksym;
- int bpf_send_signal_task(struct task_struct *task, int sig, enum pid_type type, u64 value) __ksym;
- 
- __u32 sig = 0, pid = 0, status = 0, signal_thread = 0, target_pid = 0;
-+__u32 kworker_test = 0;
- 
- static __always_inline int bpf_send_signal_test(void *ctx)
- {
-@@ -60,6 +61,34 @@ int send_signal_tp_sched(void *ctx)
- 	return bpf_send_signal_test(ctx);
- }
- 
-+/*
-+ * Send a signal to a task other than current, from a context where current
-+ * is a kernel thread. No filtering on current is possible here, so this is
-+ * driven by target_pid, and gated on kworker_test so that it stays inactive
-+ * in the other tests.
-+ */
-+SEC("tp_btf/workqueue_execute_start")
-+int send_signal_kworker(void *ctx)
-+{
-+	struct task_struct *target_task;
-+	int ret;
-+
-+	if (status != 0 || !kworker_test || target_pid == 0)
-+		return 0;
-+
-+	target_task = bpf_task_from_pid(target_pid);
-+	if (!target_task)
-+		return 0;
-+
-+	ret = bpf_send_signal_task(target_task, sig, PIDTYPE_TGID, 8);
-+	bpf_task_release(target_task);
-+
-+	if (ret == 0)
-+		status = 1;
-+
-+	return 0;
-+}
-+
- SEC("perf_event")
- int send_signal_perf(void *ctx)
- {
+ 	bpf_object__close(obj);
+ 	bpf_object__close(tgt_obj);
+ 	free(link);
 -- 
 2.53.0
 
