@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869191;
-	b=XbXCECV/rqeYibXbgjHOvhd8ENeRt0H1ytmj8aiMqp3jhUBYe0C4SUT1W8h65k1QpMNI
-	 CF3PPNHHHQNcUqRuxCPMl97DVHmYNztEzTlpqPqRqLmf6Jf48e7ldndEJs77NCoy+NC/H
-	 6s25keAxZerKEvNhY1ld1Ibz7MSaGna+waYQwVbtsQsbelbMFMRDRMUIcIXp6+d0dpbP1
-	 mgY9VUTmAm/wnI0JeUsWEY0HTuBB6ZwKbQLbNmokaMiJuUxT/2Mjy1KvQgqcgGmJNTMkJ
-	 MDCgnEiPxrUPE2S4D+v/evCUygbnA6y/gg/Iu42UzXTBviLaPwjWcjQIjHpyqD6YFVg==
+	t=1797869193;
+	b=otg3jD9jqarl6Ps+qj97eoUcd1/VdFlf6YBjjkaapV9Ri/1SVy1QNZ1wjhUrobLbTUu1
+	 wuHY9ngVeZCqe9j1POP56sc6BCkmTG1dqw3pNszn6HxVgSPkjiO7xzXVAjdYk9er25GMo
+	 tXUISyV0xhA3+cEXo1ETPVzeEyGIcsdyRTDw0qs4caq9P2hn0pW57aVOzdPMsbpeeaGH4
+	 u2Z3kmaVg6VhRKp6qdCgnoqQKOR08o2pbLG1sM1I4z+AeYXwwWSty5CExnWeTAuRoLG49
+	 zWHq+z57iWsavDqvB1hmhARWozPXcQyE43plqPyugDwWyYNmA0coBMX/eLshklbBAhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869191;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869193;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=I0NuSu4LFUKYSz6ryMiL8nuMZaN0UBRTtcTc4WQOsu8=;
-	b=O6PB3M2S8KXGm4wn9dg2XK4jlQre34OjkgYj/B5m1vYCwo6Z3M+E8uZAjeMDOUIzZlax
-	 8Y17cCAJi1+in4F5D1b7xKH1DsG4ddpiN+udc0U7tkFugIzl9ZiUODr+F6OuTVKm3Txxi
-	 gU5rRCDXEl4GB+gTK0VVaf3wqAPP7AGQwJpvOIUPeBa8QL3LZfpZ0GZZQI81ERS+8oVIW
-	 rvBWV/Anuld0CJiaK4XoCEPQEcu3d+4HX1Nz0yc0iabEwlgUiaQvSCmPzZGMv0Z7FQwJy
-	 LxjHDURUi4QSn05E3/+qj2aVA3KPg5WFE/ZBXhy8isMsStatkdRSjsvg1n8EFvj/PAw==
+	bh=OOXdVKAA3vvOxhrFID23h1sZcmhI6HumIUhBwFvD6no=;
+	b=vHcX5qe1cEBm4bbEFtPSksAcrmcVCaveXqQpyAy+qN/ODfVmhQiG6G7BungP0zvLwck3
+	 ChvN/YRgcRJNjkbVIQsJ4yFNd/kn/uSmH7XXThKj1dvABjaXokcdYzKNvBK450pgypy+X
+	 dwY8psjkW633Z2P6/bKiPHFcBPdIERtV/QyMTx5y/u8gPLCpYO8ks/lrIC0mWRNtSpwob
+	 HVXrEQ+WW/QLSdy6PTIT9p2BfYeZeKeK1Dp9Z+HQak5zCGMJ8SsYpJiRbY3zVSEaXV/Pa
+	 +Pblkxkv/ShnIW08tQMJsOl+sFG0KJnMQ86KtwUDatNTTOy/UIK2/J9WTJD9lIlkrNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bFh6Z7Ft;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=l2HWvvBe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 281F3606A31A;
-	Mon, 21 Dec 2026 16:06:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98DB3606A334;
+	Mon, 21 Dec 2026 16:06:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bFh6Z7Ft
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A3C41F000D9;
-	Mon, 21 Dec 2026 16:06:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=l2HWvvBe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C2611F000D9;
+	Mon, 21 Dec 2026 16:06:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869191;
-	bh=I0NuSu4LFUKYSz6ryMiL8nuMZaN0UBRTtcTc4WQOsu8=;
+	s=korg; t=1797869193;
+	bh=OOXdVKAA3vvOxhrFID23h1sZcmhI6HumIUhBwFvD6no=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bFh6Z7FtjiieuOZTIs/x3oKZNLWC4+r3ip+ZtS4XmGkFCgcTXgyonYm8j0Wd+Tm69
-	 ZcyFPG3kpj1QzxomZGC/Q4q4cMqZYsFazJiRtT/fm8sGsAFULz3CjWR+1wzYdNfZbv
-	 gH6tHMCpFkLJ2h5aMWoadceZjf61vIC3mxhVOwco=
+	b=l2HWvvBeK3S0z8sGSjhGVFDZzR9zxo61v21ADKV/h5ILr/oC3MYRJEB14ea3kvNK2
+	 OfYbBNBwixCQ/3QxWssdAQeEdXJkDJBJK58Q/R4QkPvkVVnYd9A/0JCP0p5WnqWqLX
+	 sfn6V7Ay1TKd8oU6HR6XA0JPqr+INtiQrodJdGS4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Josef Bacik <josef@bacik.io>,
-	Tejun Heo <tj@kernel.org>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
+	syzbot+5c0ed4f2974a8b100ed4@syzkaller.appspotmail.com,
+	Christian Aurich Zanettini Martins <christian.aurichzm@gmail.com>,
+	Shuai Liu <847807867@qq.com>,
+	Ernest Borowski <ernest.borowski.git@proton.me>,
 	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 297/359] kernfs: dont take a failed id allocation for a wrap
-Date: Mon, 21 Dec 2026 16:53:17 +0100
-Message-ID: <20261221155112.941333779@linuxfoundation.org>
+Subject: [PATCH 7.3 298/359] fs/ntfs3: fix double ni_unlock() in ntfs_readdir()
+Date: Mon, 21 Dec 2026 16:53:18 +0100
+Message-ID: <20261221155112.964904378@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -70,61 +71,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@bacik.io>
+From: Christian Aurich Zanettini Martins <christian.aurichzm@gmail.com>
 
-[ Upstream commit fd2bb2e50a0684df2df39ae0c151d60383c415b1 ]
+[ Upstream commit 3bbf289036b5960070e4d82d0a2685291df14e8a ]
 
-After one failed id allocation every new node of that kernfs root gets an
-inode number above 32 bits on a 64 bit kernel, and the 32 bit stat() and
-getdents() fail on it with EOVERFLOW until the root goes away.
+ntfs_readdir() drops ni_lock before each ntfs_read_hdr() call and jumps
+to out if the call returns non-zero. As posted, the patch that became
+commit 7a5aa6c45072 ("ntfs3: release ni_lock before dir_emit in
+ntfs_readdir to fix deadlocks") used out as the label after ni_unlock().
+It was applied on top of commit fb058ccff579 ("fs/ntfs3: take ni_lock()
+once in ntfs_readdir()"), which renamed out_unlock to out, so these
+jumps now unlock a lock that is no longer held.
 
-__kernfs_new_node() stores the result of idr_alloc_cyclic() in the u32
-last_id_lowbits even when it is an errno. The next id is below that
-value, so id_highbits is incremented as if the low bits had wrapped.
+This also happens when getdents64() fills the supplied buffer,
+triggering a lockdep "bad unlock balance" warning.
 
-Reproduced with failslab on radix_tree_node while making cgroups, the
-inode number of the first cgroup made after the ENOMEM:
+Jump to out_free instead to avoid unlocking an already released lock.
 
-    before: 0x1000002c0
-    after:  0x2c0
-
-Getting the last id once more is a wrap as well, and the stored errno
-covered for that after an ENOSPC.
-
-Fix by only recording ids that were allocated, and by counting an id
-equal to the last one as a wrap.
-
-Fixes: e23f568aa63f ("kernfs: fix ino wrap-around detection")
-Signed-off-by: Josef Bacik <josef@bacik.io>
-Link: https://patch.msgid.link/20261202-b4-kernfs-id-wrap-v1-1-99d9a77c1300@bacik.io
-Acked-by: Tejun Heo <tj@kernel.org>
-Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
+Fixes: 7a5aa6c45072 ("ntfs3: release ni_lock before dir_emit in ntfs_readdir to fix deadlocks")
+Reported-by: syzbot+5c0ed4f2974a8b100ed4@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=5c0ed4f2974a8b100ed4
+Link: https://lore.kernel.org/all/20261023223533.686085-1-christian.aurichzm@gmail.com/ # v1
+Link: https://lore.kernel.org/all/20261029052102.1585462-1-christian.aurichzm@gmail.com/ # v2
+Signed-off-by: Christian Aurich Zanettini Martins <christian.aurichzm@gmail.com>
+Signed-off-by: Shuai Liu <847807867@qq.com>
+Link: https://patch.msgid.link/tencent_DEBEA5691557400C67C2D73D54FA91054305@qq.com
+Tested-by: Ernest Borowski <ernest.borowski.git@proton.me>
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/kernfs/dir.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ fs/ntfs3/dir.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
-index 2dbd09888f81b..c4ee80717cca5 100644
---- a/fs/kernfs/dir.c
-+++ b/fs/kernfs/dir.c
-@@ -672,10 +672,12 @@ static struct kernfs_node *__kernfs_new_node(struct kernfs_root *root,
- 	idr_preload(GFP_KERNEL);
- 	spin_lock(&root->kernfs_idr_lock);
- 	ret = idr_alloc_cyclic(&root->ino_idr, kn, 1, 0, GFP_ATOMIC);
--	if (ret >= 0 && ret < root->last_id_lowbits)
--		root->id_highbits++;
-+	if (ret >= 0) {
-+		if (ret <= root->last_id_lowbits)
-+			root->id_highbits++;
-+		root->last_id_lowbits = ret;
-+	}
- 	id_highbits = root->id_highbits;
--	root->last_id_lowbits = ret;
- 	spin_unlock(&root->kernfs_idr_lock);
- 	idr_preload_end();
- 	if (ret < 0)
+diff --git a/fs/ntfs3/dir.c b/fs/ntfs3/dir.c
+index c82f3222bf350..5600d31c0f54d 100644
+--- a/fs/ntfs3/dir.c
++++ b/fs/ntfs3/dir.c
+@@ -566,7 +566,7 @@ static int ntfs_readdir(struct file *file, struct dir_context *ctx)
+ 		 */
+ 		err = ntfs_read_hdr(sbi, ni, &root->ihdr, 0, pos, name, ctx);
+ 		if (err)
+-			goto out;
++			goto out_free;
+ 
+ 		ni_lock(ni);
+ 		bit = 0;
+@@ -610,7 +610,7 @@ static int ntfs_readdir(struct file *file, struct dir_context *ctx)
+ 				    ((u64)bit << index_bits) + sbi->record_size,
+ 				    pos, name, ctx);
+ 		if (err)
+-			goto out;
++			goto out_free;
+ 
+ 		ni_lock(ni);
+ 	}
+@@ -618,6 +618,7 @@ static int ntfs_readdir(struct file *file, struct dir_context *ctx)
+ out:
+ 	ni_unlock(ni);
+ 
++out_free:
+ 	kfree(name);
+ 	put_indx_node(node);
+ 
 -- 
 2.53.0
 
