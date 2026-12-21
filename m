@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870102;
-	b=DBXq1B/d+CWftIrtBBlIHPyM6kr4D8YzTKJb7zTPu18ywb/9bp8CV9jVvIeiRCmIifRI
-	 1tjw+ssRUS+x3cmwe2273gpjHGkO3QJQS5fZ/ynwEKMa+0rJvskYCkYvd4jNaVzKSmx84
-	 ewYWgNaqKzFkOJpsh86SmxEey1406CYPOG7IOVQsZET0TQXGDhUeBbw19G8Xuxe+w8nqA
-	 JDVE17BQ4cdcv4goTF5DXbOI7BffDC7Uwn8k6/D2nGHPPyoQAfE5J5S2D88mQqMRPSeVu
-	 cHMaLieDJ6BmL3fAGjA1MhjoxA7+NQOgKAg4uL6EuG86DOVHeAkR9a4Y/RU8qTiD8wQ==
+	t=1797870105;
+	b=IKt1rfksajn7aSBSX27e1uiZFZaoHVfnRWpVB54Cx/yVKEnSzAI8XB2Xo4GtZorxNFcH
+	 w5NPj/6RH1XQlRNQcjJ4L3mqE3ZVgQuTnnWpXk17+BrSd1yKwSHHjayoUave90+8/NC0u
+	 Uib5Yx44Qb4BQkN/IAvj+j2ZzhyK5kimoc16kATUKKYvsFMe6Av2Tqrs9WEYjLWNISNo/
+	 c0L6omWTS9yfOhQg6uxqDbg4AWeA+Dt+9wpzToyO6XP0ygAc2VD8YRQAQAyp8q5S2nWI0
+	 aPu4xIoBK222Ph5IinY6QhPuwh/+Z9EywNNxrFNd1VIHE+tp5HRWzlUdJc6H97w/pjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870102;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870105;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ub84IwiHJbpAfpCUZneKL/ok9rRSFmLpa8VonFY/7ts=;
-	b=HoXSPRzBTn3PJSVrByLoJZ9Wh12B14WT3dAnTSmbj67XZ7D5FqMg7iCT1psaCtL60FFQ
-	 KpBt4T0yJIoc8LWfPmK3dhbXBZVRX7HPrEp6kEUNiO6EpISTLhmDBKISn4fXSG/YGTOnl
-	 gvkybiW7DGA82wvtpRFQ7QVzzaYx48HgVaQgL3MXzYA1EjywgG0izlRMxJZqM8x4tk0v8
-	 UXu1VKZIqgvz/GtMNG0aqDKgR450irlSabbxwilhaCIkJuBqjHsBI6z7Ip50yh+0S2s8e
-	 gsffu1MiPCS09m35am7defOxGoOCl7/iJNaeTmLaUGfZwlGDvMgb5l1xpNrjr4X9CEw==
+	bh=ga2hdUhuWKB2b3FtwOGKZdxusKklDwobEXeDEshHr9A=;
+	b=gC7itAEmHFq/TpQEQjELqTOqHw41q195KunZSttPpB7K33GK88XfV3pZEyVhRvTMkYuN
+	 TK76hnVnBt3FkmTHHMdXMF05AQdDCguVh/5i7jICLY+SH7RIQ46s7Lgi9x6PFyhFJlVzV
+	 ZAgw4H5YXjZtc4f5lvd4OrnwjrCZuwo0Jwrsm3IQtEm2bE1cDmQHgwpsViKKJIh1a00oq
+	 J5PweqHajmcGpnCTSVtorttEDTrFSmQH3tWqjWJuVWgK5sEJ4HC/VqljeTBDXsmYz+SN2
+	 /YUwTFq9CEXe7za/sRwThkp6jV7loiOKz7yvSjYUgV9HWH9IFohcrvYOa6NwldYGl7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KoUXwGi5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SKDORwGb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE921606A31A;
-	Mon, 21 Dec 2026 16:21:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EE2F606A31A;
+	Mon, 21 Dec 2026 16:21:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KoUXwGi5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 305421F000D9;
-	Mon, 21 Dec 2026 16:21:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SKDORwGb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 908B31F000D9;
+	Mon, 21 Dec 2026 16:21:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870102;
-	bh=ub84IwiHJbpAfpCUZneKL/ok9rRSFmLpa8VonFY/7ts=;
+	s=korg; t=1797870105;
+	bh=ga2hdUhuWKB2b3FtwOGKZdxusKklDwobEXeDEshHr9A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KoUXwGi5Ji8UfszRLrUWXeiinwtqJIK+KivyEeeCQCzm3RJU86SrUjsAmAyeSiDPM
-	 WG9GqNpNDeTM18VijDB5nmLh8VzI+MnbcyadEEHNX7N3M6drU0MSDzhtMIaTEnpSbT
-	 AJrl9gIncgpDcihQx38r/MFkoDIPLN225cYraMrI=
+	b=SKDORwGbuUHNUUmsDd49aS8bSrydMOho9cEISNlE2dN9nAVuDjPzgASkNze/NeD87
+	 tBYM6+I7QA2frCP/WcqADUsPstaO3lxnKExeYX+/GXnfzQk+lwK1QISQSUHyg8IIOD
+	 xdVpyCzCeXzzk6KtAvJTStmF5Wy5tW2nc0ysr1o4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,14 +44,16 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Namjae Jeon <linkinjeon@kernel.org>,
 	Paulo Alcantara <pc@manguebit.org>,
 	Tom Talpey <tom@talpey.com>,
+	Tatyana Nikolova <tatyana.e.nikolova@intel.com>,
+	Jacob Moroni <jmoroni@google.com>,
 	linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org,
-	syzbot+a989758ffc6f93223eb6@syzkaller.appspotmail.com,
+	linux-rdma@vger.kernel.org,
 	Stefan Metzmacher <metze@samba.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 301/336] smb: smbdirect: dont warn about a status changed by a concurrent teardown
-Date: Mon, 21 Dec 2026 16:54:02 +0100
-Message-ID: <20261221155110.368058484@linuxfoundation.org>
+Subject: [PATCH 6.18 302/336] smb: smbdirect: dont expose DMA addresses as iova of our MRs
+Date: Mon, 21 Dec 2026 16:54:03 +0100
+Message-ID: <20261221155110.392409113@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -75,177 +77,101 @@ Content-Transfer-Encoding: 8bit
 
 From: Stefan Metzmacher <metze@samba.org>
 
-[ Upstream commit c6173c363f6cf1d61a2182593d7d02aeac5968bf ]
+[ Upstream commit bb1a167d17eba1a77efe02e128424500bd956081 ]
 
-syzbot reported this warning:
+ib_map_mr_sg() uses the DMA address of the first page as iova of the
+MR and smbdirect sends that iova to the peer as offset of the buffer
+descriptor, so the peer learns our DMA addresses, without an IOMMU
+these are the physical addresses of the buffers.
 
-  expected[RESOLVE_ADDR_RUNNING] != DISCONNECTED first_error=-ERESTARTSYS local=127.0.0.1:51036 remote=127.0.0.1:445
-  WARNING: fs/smb/smbdirect/connect.c:307 at smbdirect_connect_rdma_event_handler+0x1e02/0x2820 fs/smb/smbdirect/connect.c:307, CPU#1: kworker/u8:7/198
-  Workqueue: rdma_cm cma_work_handler
-  Call Trace:
-   cma_cm_event_handler+0xac/0x2c0 drivers/infiniband/core/cma.c:2181
-   cma_work_handler+0x265/0x520 drivers/infiniband/core/cma.c:3040
+The peer just uses the offset as base address of its RDMA READs and
+WRITEs, so the value is up to us, the hardware only needs the offset
+within the first page in the low bits of the iova. So keep these bits,
+leave the rest of the low 24 bits zero (more for a page size above
+16 MiB), so that the addresses the peer uses show the position within
+the MR in traces, and put random bits above them up to bit 55, which
+also makes it harder to reuse an old offset with a token whose key
+wrapped around.
 
-The waiter in smbdirect_connection_wait_for_connected() was interrupted
-by a signal, so it called smbdirect_socket_schedule_cleanup(), which
-sets first_error and changes the status, without the handler lock of
-the rdma cm id, while smbdirect_connect_rdma_event_handler() was
-running.
+The top byte is always 0, so iova + length stays far below 2^64 even
+for a length of U32_MAX. This also avoids a problem with irdma: with
+an IOMMU that allocates IOVAs top-down, the first 64-bit IOVA range of
+a device ends exactly at 2^64. If that is the buffer of an MR,
+iova + length is 0 and irdma rejects the RDMA READ of the peer with
+IRDMA_AE_AMP_TO_WRAP (ae_id 0x10a), even if the last byte of the MR is
+at 2^64 - 1, so the connection is torn down.
 
-SMBDIRECT_CHECK_STATUS_{WARN,DISCONNECT}() check first_error before
-the status, but there was nothing that made sure the first_error
-written before the status is also seen before it, the compiler could
-even reuse the value of the first_error check at the start of the
-event handler. So the handler saw first_error == 0 and the status
-changed by the teardown, which is not unexpected.
-
-Now __smbdirect_socket_schedule_cleanup() and, if it sets first_error
-itself, smbdirect_socket_cleanup_work() write first_error with
-WRITE_ONCE() and order it before the status changes with smp_wmb() and
-__SMBDIRECT_CHECK_STATUS_FAILED() reads both with READ_ONCE() and
-checks first_error again, after smp_rmb(), if the status is not the
-expected one, so such a status change is handled like an error
-without a warning.
-
-Fixes: 1adb2dab9727 ("smb: smbdirect: introduce SMBDIRECT_CHECK_STATUS_{WARN,DISCONNECT}()")
-Fixes: d1f187656797 ("smb: smbdirect: introduce smbdirect_connect[_sync]()")
+Fixes: c7398583340a ("CIFS: SMBD: Implement RDMA memory registration")
 Cc: stable@vger.kernel.org
 Cc: Namjae Jeon <linkinjeon@kernel.org>
 Cc: Paulo Alcantara <pc@manguebit.org>
 Cc: Tom Talpey <tom@talpey.com>
+Cc: Tatyana Nikolova <tatyana.e.nikolova@intel.com>
+Cc: Jacob Moroni <jmoroni@google.com>
 Cc: linux-cifs@vger.kernel.org
 Cc: samba-technical@lists.samba.org
-Reported-by: syzbot+a989758ffc6f93223eb6@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=a989758ffc6f93223eb6
+Cc: linux-rdma@vger.kernel.org
 Reviewed-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Stefan Metzmacher <metze@samba.org>
 Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
-[ sashal: Adapted shared SMB Direct teardown to separate client and server routines using READ_ONCE() for error checks because the cleanup lock is absent. ]
+[ sashal: Applied the changes to the client's smbd_register_mr() because the shared SMB Direct implementation is absent. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/client/smbdirect.c                  |   14 ++++++++++----
- fs/smb/common/smbdirect/smbdirect_socket.h |   16 +++++++++++++---
- fs/smb/server/transport_rdma.c             |   14 ++++++++++----
- 3 files changed, 33 insertions(+), 11 deletions(-)
+ fs/smb/client/smbdirect.c |   29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
 --- a/fs/smb/client/smbdirect.c
 +++ b/fs/smb/client/smbdirect.c
-@@ -206,8 +206,8 @@ static void smbd_disconnect_rdma_work(st
- 	struct smbdirect_socket *sc =
- 		container_of(work, struct smbdirect_socket, disconnect_work);
+@@ -7,6 +7,7 @@
+ #include <linux/module.h>
+ #include <linux/highmem.h>
+ #include <linux/folio_queue.h>
++#include <linux/random.h>
+ #define __SMBDIRECT_SOCKET_DISCONNECT(__sc) smbd_disconnect_rdma_connection(__sc)
+ #include "../common/smbdirect/smbdirect_pdu.h"
+ #include "smbdirect.h"
+@@ -2904,6 +2905,8 @@ struct smbdirect_mr_io *smbd_register_mr
+ 	struct smbdirect_mr_io *mr;
+ 	int rc, num_pages, num_mapped;
+ 	struct ib_reg_wr *reg_wr;
++	u64 random_bits, page_offset;
++	unsigned int shift;
  
--	if (sc->first_error == 0)
--		sc->first_error = -ECONNABORTED;
-+	if (READ_ONCE(sc->first_error) == 0)
-+		WRITE_ONCE(sc->first_error, -ECONNABORTED);
+ 	num_pages = iov_iter_npages(iter, sp->max_frmr_depth + 1);
+ 	if (num_pages > sp->max_frmr_depth) {
+@@ -2948,6 +2951,32 @@ struct smbdirect_mr_io *smbd_register_mr
+ 		goto map_mr_error;
+ 	}
  
- 	/*
- 	 * make sure this and other work is not queued again
-@@ -220,6 +220,9 @@ static void smbd_disconnect_rdma_work(st
- 	disable_work(&sc->idle.immediate_work);
- 	disable_delayed_work(&sc->idle.timer_work);
- 
-+	/* Pairs with smp_rmb() in __SMBDIRECT_CHECK_STATUS_FAILED(). */
-+	smp_wmb();
++	/*
++	 * ib_map_mr_sg() uses the DMA address of the first page as
++	 * iova, which goes to the peer as offset of the buffer
++	 * descriptor. Don't expose DMA addresses (without an IOMMU
++	 * physical addresses) to the peer, the hardware only needs
++	 * the offset within the first page in the low bits, all
++	 * other bits are up to us.
++	 *
++	 * The low 24 bits (or more for a page size above 16 MiB) are
++	 * only that page offset, so in traces they show the position
++	 * within the MR plus that offset (an SMB3 READ/WRITE is at
++	 * most 16 MiB). The bits above up to bit 55 are random, which
++	 * makes it harder to reuse an old offset with a token whose
++	 * key wrapped around.
++	 *
++	 * The top byte is always 0, so iova + length stays far below
++	 * 2^64 even for a length of U32_MAX. irdma rejects the access
++	 * to an MR ending exactly at 2^64 with IRDMA_AE_AMP_TO_WRAP,
++	 * which happened with an IOMMU that allocates the first
++	 * 64-bit IOVA range at the very top.
++	 */
++	shift = max_t(unsigned int, 24, ilog2(mr->mr->page_size));
++	random_bits = ((u64)get_random_u32() << shift) & GENMASK_ULL(55, 24);
++	page_offset = mr->mr->iova & (mr->mr->page_size - 1);
++	mr->mr->iova = random_bits | page_offset;
 +
- 	switch (sc->status) {
- 	case SMBDIRECT_SOCKET_NEGOTIATE_NEEDED:
- 	case SMBDIRECT_SOCKET_NEGOTIATE_RUNNING:
-@@ -262,8 +265,8 @@ static void smbd_disconnect_rdma_work(st
- 
- static void smbd_disconnect_rdma_connection(struct smbdirect_socket *sc)
- {
--	if (sc->first_error == 0)
--		sc->first_error = -ECONNABORTED;
-+	if (READ_ONCE(sc->first_error) == 0)
-+		WRITE_ONCE(sc->first_error, -ECONNABORTED);
- 
- 	/*
- 	 * make sure other work (than disconnect_work) is
-@@ -275,6 +278,9 @@ static void smbd_disconnect_rdma_connect
- 	disable_work(&sc->idle.immediate_work);
- 	disable_delayed_work(&sc->idle.timer_work);
- 
-+	/* Pairs with smp_rmb() in __SMBDIRECT_CHECK_STATUS_FAILED(). */
-+	smp_wmb();
-+
- 	switch (sc->status) {
- 	case SMBDIRECT_SOCKET_RESOLVE_ADDR_FAILED:
- 	case SMBDIRECT_SOCKET_RESOLVE_ROUTE_FAILED:
---- a/fs/smb/common/smbdirect/smbdirect_socket.h
-+++ b/fs/smb/common/smbdirect/smbdirect_socket.h
-@@ -410,14 +410,24 @@ static __always_inline void smbdirect_so
- 	init_waitqueue_head(&sc->mr_io.cleanup.wait_queue);
- }
- 
-+/*
-+ * A concurrent disconnect sets first_error before changing the status.
-+ * If the status is unexpected, check first_error again after smp_rmb()
-+ * so we don't warn about a status change caused by teardown.
-+ */
- #define __SMBDIRECT_CHECK_STATUS_FAILED(__sc, __expected_status, __error_cmd, __unexpected_cmd) ({ \
- 	bool __failed = false; \
--	if (unlikely((__sc)->first_error)) { \
-+	if (unlikely(READ_ONCE((__sc)->first_error))) { \
- 		__failed = true; \
- 		__error_cmd \
--	} else if (unlikely((__sc)->status != (__expected_status))) { \
-+	} else if (unlikely(READ_ONCE((__sc)->status) != (__expected_status))) { \
- 		__failed = true; \
--		__unexpected_cmd \
-+		smp_rmb(); /* pairs with smp_wmb() in the cleanup functions */ \
-+		if (READ_ONCE((__sc)->first_error)) { \
-+			__error_cmd \
-+		} else { \
-+			__unexpected_cmd \
-+		} \
- 	} \
- 	__failed; \
- })
---- a/fs/smb/server/transport_rdma.c
-+++ b/fs/smb/server/transport_rdma.c
-@@ -234,8 +234,8 @@ static void smb_direct_disconnect_rdma_w
- 	struct smbdirect_socket *sc =
- 		container_of(work, struct smbdirect_socket, disconnect_work);
- 
--	if (sc->first_error == 0)
--		sc->first_error = -ECONNABORTED;
-+	if (READ_ONCE(sc->first_error) == 0)
-+		WRITE_ONCE(sc->first_error, -ECONNABORTED);
- 
- 	/*
- 	 * make sure this and other work is not queued again
-@@ -247,6 +247,9 @@ static void smb_direct_disconnect_rdma_w
- 	disable_delayed_work(&sc->idle.timer_work);
- 	disable_work(&sc->idle.immediate_work);
- 
-+	/* Pairs with smp_rmb() in __SMBDIRECT_CHECK_STATUS_FAILED(). */
-+	smp_wmb();
-+
- 	switch (sc->status) {
- 	case SMBDIRECT_SOCKET_NEGOTIATE_NEEDED:
- 	case SMBDIRECT_SOCKET_NEGOTIATE_RUNNING:
-@@ -290,8 +293,8 @@ static void smb_direct_disconnect_rdma_w
- static void
- smb_direct_disconnect_rdma_connection(struct smbdirect_socket *sc)
- {
--	if (sc->first_error == 0)
--		sc->first_error = -ECONNABORTED;
-+	if (READ_ONCE(sc->first_error) == 0)
-+		WRITE_ONCE(sc->first_error, -ECONNABORTED);
- 
- 	/*
- 	 * make sure other work (than disconnect_work) is
-@@ -302,6 +305,9 @@ smb_direct_disconnect_rdma_connection(st
- 	disable_work(&sc->idle.immediate_work);
- 	disable_delayed_work(&sc->idle.timer_work);
- 
-+	/* Pairs with smp_rmb() in __SMBDIRECT_CHECK_STATUS_FAILED(). */
-+	smp_wmb();
-+
- 	switch (sc->status) {
- 	case SMBDIRECT_SOCKET_RESOLVE_ADDR_FAILED:
- 	case SMBDIRECT_SOCKET_RESOLVE_ROUTE_FAILED:
+ 	ib_update_fast_reg_key(mr->mr, ib_inc_rkey(mr->mr->rkey));
+ 	reg_wr = &mr->wr;
+ 	reg_wr->wr.opcode = IB_WR_REG_MR;
 
 
