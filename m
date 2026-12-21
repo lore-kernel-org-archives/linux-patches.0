@@ -1,63 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875017;
-	b=PRVa4UnMDlWm9cULIxG4BEyGBGmIeEqHdObGj7lROJvuoy6OejRxAtokQJbYzlAHGsX+
-	 9tI7VS1WzoIgrGWFCTz+yE3y/hF1h37FJ+G11DkipvBZkJPWgGUOZvSsaBXPTIAUajMp2
-	 7idI34wacOdJmaF9SJsr3UuJDJuWbrFrN8lroXKkgcZZcZx21LuGAn9dGVH9AmhUpcaJS
-	 MM1TMLcZTRCS+kSVJodga8Wsvq289e2NO60VCxoX+lvHLC/Lo1LkgGPusTbGNFV2jHkt1
-	 Bi8JnAA5JL1SeJ3ULKeieYVTm4ryYYNeKzmtgkbI4nkrAJmBeGgA+VjCHJ6A9RvZwCg==
+	t=1797875019;
+	b=Pr2jnjRBvygKncafn0j2vP2Xz6DvPC/BBba09H4ppQXZ80vul7BD+q/OvK23joI9Jfd0
+	 uLdf3xuTIKiB4nwSAmmm3m+yIPZE08mF2Z9NO/KSVF9F6jFnZwFCBeqBewSmW79bhe6BS
+	 ELYj5r75Si820TsRMIkH8OrwVvJSi+vssRVLbgtDi17FvrpBRnkXHf1MZ+f2H4plmLnKl
+	 YiRlHn/cfDlj9Vf83Kpb2Y2aNslye7INRoTdqPruPHZaix6U2+640K0NxiXYVkAxU7sgW
+	 4fJjpuo7gPtv1mTptCm5fxVV8MB/1010JKvGJ3t+SvuIluzLYEUsY8UZeZfC2ZN1r1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875017;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875019;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=0E/aWgJzJth7EP5idpUhFbFpfvumx6KVe9uNYxvbLVQ=;
-	b=Drw2pxDlysLsd/zzjpPFvVumy8rceZgXgFiE0Tk76/0oCun/3iGWQseiobyRRjDacqhU
-	 o0fViKuq03xY3m2FP1m3H7iuBcA6ROED6cEYtVQg3YlDFC6Y/Mw/BQkOUbEA1BIN+LqDF
-	 duVkdEeniMWhwH4F4TyNETykpgHkO1rAg8rOXo6ejWKsfoYm5QJaFtA5XGVasMpQW3dYh
-	 MQrM0L2VUSyrVdrN3jjGV9yZYbZlM8dRGGea8ftZDAWUO2H7W8eSrOxcqR9MfMa8xAKD2
-	 gBEEq2zV3wEJYtDRXa0T+70/Br+RZx3bl7VzQQpiDcS6c+AN9cBkeYLo+wNMVZIjLRQ==
+	bh=eJ1Y2byClWdTe3eX+3DxVv2ujLmpYPoLc9Og0hmigzI=;
+	b=PC0pklx9exJXTXJTFyl+YUhGLklR8GS30FUpcVpYlTDsNNg6F+KPDThKF1GHmjBfcK8/
+	 FfTi02ZgoA4GFok6VPhRvnOj4GPn6XlPYajHm+dEAxOSkidSeAcBJ+HpVBLcX2O3QmgNC
+	 BQxdkg7w3Y5re1KhkxlTJiENTUyDKqFKhwSkAsZUsfAUqmmU3mLfIy8Fs+C7Hl0xQEJhA
+	 6pcW8S7cUDX1SKp5xkJiPLXsdiBgfSsORiWzKTO23MkaUm1j7BZDCKcRnEDyMBHqpEoU7
+	 R91mfzRyA0yhv21ELc5AR7T86r2+EHZ722j1Yq/iD3mB4W5UcgE6HHU6jJ/2gfWsxoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RbSS/upB";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVA+wY+G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B83F6086CF4;
-	Mon, 21 Dec 2026 17:43:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF5C060C7BAC;
+	Mon, 21 Dec 2026 17:43:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RbSS/upB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1683A1F000E7;
-	Mon, 21 Dec 2026 17:43:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVA+wY+G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD37E1F000DC;
+	Mon, 21 Dec 2026 17:43:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875016;
-	bh=0E/aWgJzJth7EP5idpUhFbFpfvumx6KVe9uNYxvbLVQ=;
+	s=k20260515; t=1797875018;
+	bh=eJ1Y2byClWdTe3eX+3DxVv2ujLmpYPoLc9Og0hmigzI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RbSS/upBWHjfr7arDOtC8aBm2SxOZuzpl1TPkv4BDSCxW3sCJE4poPpvdP8M7gXo9
-	 ul+3I90FCow5GJuQaeD0ccJ3OGnVYu4P0FNWhwdA0F15ISvdR1u+NjTWrJjWU3r5qh
-	 DV44AGRnXGGKV7jvYleIMgOj4rlFNRAWeuIbg8VsSKFAm4acceKfe2DTSIMvIdelOK
-	 afOG5fX3r6AfI3MNMh5sNLJRXgxX1gUy2fRTLKHZuAYCvb8RXV3MAHpT5gXq/JtCvC
-	 AFhv4T708jJ6esuWk+yKihOHrFBXCRA53RLyB4L9C/nfVamnyIAalRXIN8dFdgkOeY
-	 LhPj3XZqvruCg==
+	b=gVA+wY+GPTBOBDZnH3YZDOGRsfip3JQO1muNl0XszAz5Se+gXpBk+xzEMQ71IZ5Sv
+	 G+b4N/0obzKe49NUEHvubTvqZV1kg4k55hf17khskC8es6ONqH6FcXR2GHgvj9W8Jk
+	 9FrGOtLXlbj/iAsfOzeuTtJQIdRGEXjzXskNzcJxCNQSlwJvFZmtS+EdugvoVMBfF7
+	 8RVt+Sy6qq0SfdmAazD6UYNFCZm8ieqvXizEQLxOTYpT3D6iudYo6BX4hNmTot3qCI
+	 yjpOESQfsSynJ6K9VPZzI+udi5N2Z8ZTTuUTVWS7mOqsk2VigTUcjohkEvfjBTt/x/
+	 GtEsAz0ncNkYw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
-	Liviu Dudau <liviu.dudau@arm.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Wake Liu <wakel@google.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	matthias.bgg@gmail.com,
-	alsa-devel@alsa-project.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
+	a.zummo@towertech.it,
+	shuah@kernel.org,
+	linux-rtc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: mediatek: mt8173: Use devm_of_reserved_mem_device_init()
-Date: Mon, 21 Dec 2026 12:05:09 -0500
-Message-ID: <20261221171316.1184659-994-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] selftests: rtc: fix flaky date_read_loop test
+Date: Mon, 21 Dec 2026 12:05:10 -0500
+Message-ID: <20261221171316.1184659-995-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,293 +72,279 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+From: Wake Liu <wakel@google.com>
 
-[ Upstream commit f33929d53089f03b1c879466b451bd0e21778de2 ]
+[ Upstream commit 82e7babfb39fc5a4f58f2fe725876363810f35bb ]
 
-Use the devres-managed devm_of_reserved_mem_device_init() to ensure
-the reserved memory region is released on device removal, fixing a
-missing cleanup in the original code.
+The test case rtc.date_read_loop in rtctest.c fails intermittently because
+it checks that the RTC time does not advance by more than 1 second per loop
+iteration. However, the loop sleeps for 11ms via nanosleep(), and if the
+test thread is descheduled by the OS scheduler (e.g., under heavy system
+load in a VM), more than 1 second can elapse between consecutive RTC reads.
+This causes the next RTC time read to be 2 or more seconds ahead of the
+previous read, triggering a test assertion failure.
 
-Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
-Link: https://patch.msgid.link/20260902194712.2003414-7-mukesh.ojha@oss.qualcomm.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+To make the test more resilient against OS scheduling delays, measure the
+real elapsed time between iterations using a monotonic clock
+(clock_gettime(CLOCK_MONOTONIC)), and compute the actual number of seconds
+elapsed (delta_s) between consecutive RTC reads. Then dynamically adjust
+the assertion to:
+ASSERT_GE(prev_rtc_read + delta_s + 1, rtc_read);
+
+Signed-off-by: Wake Liu <wakel@google.com>
+Link: https://patch.msgid.link/20260929152212.2092062-1-wakel@google.com
+Signed-off-by: Alexandre Belloni <alexandre.belloni@bootlin.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `f33929d53089` to the checked-out v7.3.6 tree.** MT8173 probe
-attaches the device to its reserved DMA pool, but removal and later
-probe failures leave that assignment in place. On a subsequent probe of
-the same device, the coherent DMA allocator returns `-EBUSY`, and the
-audio driver incorrectly selects its buffer-preallocation fallback. The
-one-line fix applies cleanly, uses a helper already present in v7.3.6,
-and passed a targeted ARM64 cross-build.
+# Should this be backported to 7.3.y? `selftests: rtc: fix flaky
+date_read_loop test` (upstream 82e7babfb39fc)
+
+**Recommendation: yes.** The patch only changes a selftest, so it can't
+cause a kernel regression. It stops false failures that Android VTS sees
+in up to 15–18% of runs, the RTC maintainer acked it, and it applies
+cleanly to this tree.
+
+The local tree is **v7.3.6**. Upstream commit 82e7babfb39fc is in
+`origin/master` and next-20261020 but not in this tree.
+
+## Phase 1: Commit message
+
+- **1.1 Subject.** Subsystem `selftests: rtc:`, verb "fix". It fixes a
+  test that fails intermittently on a false 1-second bound.
+- **1.2 Tags.**
+  - Author SoB: Wake Liu (Google).
+  - Maintainer SoB: Alexandre Belloni (RTC maintainer), with `Link:` to
+    `20260929152212.2092062-1-wakel@google.com`.
+  - There are no Fixes:, Reported-by: or Cc: stable tags.
+  - The posted RESEND carried `Acked-by: Alexandre Belloni`. The applied
+    commit doesn't show it, because Alexandre applied it himself and
+    only his SoB was added.
+- **1.3 Body.** `date_read_loop` asserts that the RTC moves forward by
+  at most 1 s per iteration. If the thread is descheduled for more than
+  1 s (for example a loaded VM), the RTC legitimately moves 2 s or more
+  and the assertion fails. The fix measures the real elapsed time with
+  CLOCK_MONOTONIC and allows `delta_s + 1`.
+  - Record: the symptom is a spurious kselftest failure. No kernel bug
+    is involved.
+- **1.4 Hidden fix?** No. It is an explicit test-correctness fix.
+
+## Phase 2: Diff
+
+- **2.1 Inventory.** One file, `tools/testing/selftests/rtc/rtctest.c`,
+  +9/−2, all inside `TEST_F_TIMEOUT(rtc, date_read_loop, …)`. Surgical.
+- **2.2 Flow change.** A monotonic timestamp is taken after each
+  `RTC_RD_TIME`. `delta_s` is the difference in whole seconds between
+  consecutive timestamps. The upper-bound assertion goes from `prev + 1`
+  to `prev + delta_s + 1`.
+- **2.3 Bug class.** A logic error in the test: the assertion assumes
+  the loop never stalls for more than 1 s.
+- **2.4 Fix quality.**
+  - CLOCK_MONOTONIC never goes backwards, so `delta_s >= 0`. The new
+    bound is therefore always at least as loose as the old one. It
+    cannot create a failure the old test didn't have.
+  - Sashiko raised two points during review:
+    - **Suspend:** CLOCK_MONOTONIC does not count time spent suspended.
+    - **Preemption window:** the thread can be preempted between the
+      ioctl and `clock_gettime`.
+  - Neither makes things worse than before. A suspend or preemption that
+    leaves a more-than-1 s gap failed the old test too. These cases are
+    only partly fixed.
+  - Record: obviously correct and only loosens the check. No kernel-side
+    risk.
+
+## Phase 3: Git history
+
+- **3.1 Blame.** Every line in the loop comes from 2aaa36e95ea58
+  ("selftests/rtc: continuously read RTC in a loop for 30s"). That
+  commit landed in the 2022-05 kselftest pull (v5.19 cycle) and is in
+  this tree.
+- **3.2 Fixes: target.** There is no Fixes: tag. The buggy assertion
+  comes from 2aaa36e95ea58, which is present here.
+- **3.3 File history.** The later local changes (0cd73ab4df45e,
+  2a027d6bb6600, 1ad999870a86d, e6fbd1759c9ec) don't touch this test.
+  Upstream after this commit there are three rtctest changes
+  (ec55c6e9c5cfb, 7980352c78f5a, bd55831c0bfc0), all about skip
+  handling. They aren't follow-ups to this fix, and it doesn't need
+  them. Standalone.
+- **3.4 Author.** Wake Liu is a regular kselftest contributor (futex
+  harness migration, timers, mm and net selftest fixes), apparently
+  doing Android VTS hygiene.
+- **3.5 Dependencies.** None. `<time.h>` is already included, and
+  `clock_gettime` is in libc.
+
+## Phase 4: Mailing list
+
+- **4.1 Thread.** `b4 dig` found v1 on 2026-04-30
+  (`20260430120313.4078185-1-wakel@google.com`). It was pinged on 06-15,
+  08-13 and 08-28, and resent on 09-29. The code never changed between
+  postings.
+  - Alexandre Belloni acked it on 2026-06-15 and applied it on
+    2026-10-19 (`b4-ty`).
+  - There were no NAKs. The only critique was Sashiko's two "Medium"
+    notes. Nobody acted on them, and as shown in 2.4 they aren't
+    regressions.
+- **4.2 Reviewers.** The RTC maintainer (Alexandre) and the kselftest
+  maintainer (Shuah) were addressed. The maintainer acked and applied
+  it.
+- **4.3 Bug report.** The RESEND cover note says: "We are still seeing
+  this test fail intermittently in Android VTS (about 15-18% of runs on
+  some devices)."
+- **4.4 Series.** Single patch.
+- **4.5 Stable list.** A lei search of lore/stable for `date_read_loop`
+  returned 0 matches. No prior stable discussion.
+
+## Phase 5: Code semantics
+
+- **5.1 Functions changed.** Only the `date_read_loop` test body.
+- **5.2 Callers.** Only the kselftest harness runs it. No kernel code is
+  involved.
+- **5.3 Callees.** `ioctl(RTC_RD_TIME)`, `clock_gettime`,
+  `nanosleep_with_retries`.
+- **5.4 Reachability.** It runs whenever someone runs `rtctest`: CI,
+  Android VTS, LKFT and KernelCI-style kselftest runs against stable
+  kernels.
+- **5.5 Similar patterns.** There is no other CLOCK_MONOTONIC or
+  `clock_gettime` use in `selftests/rtc`. No sibling instances.
+
+## Phase 6: This tree
+
+- **6.1 Code present?** Yes. Lines 114–153 of `rtctest.c` match the
+  patch's pre-image exactly.
+- **6.2 Apply.** `git apply --check` of the upstream patch succeeds
+  cleanly.
+- **6.3 Related fixes.** None present.
+
+## Phase 7: Subsystem
+
+- **7.1** kselftest for RTC. Peripheral, and test-only.
+- **7.2** Low churn. The file is mature.
+
+## Phase 8: Impact and risk
+
+- **8.1 Who is affected.** Anyone running rtc kselftests on 7.3.y,
+  including Android VTS and LKFT-type CI.
+- **8.2 Trigger.** A scheduling stall of more than 1 s during a 30 s
+  loop. That is common on loaded VMs and devices (15–18% of runs on some
+  devices).
+- **8.3 Severity.** Low for the kernel itself, since no runtime
+  behaviour changes. Medium for testing, because false failures hide
+  real regressions and waste triage time.
+- **8.4 Risk/benefit.** Kernel risk is zero (userspace test only). Test
+  risk is negligible: the bound only loosens, by at most `delta_s`. The
+  benefit is real CI noise reduction.
+
+## Phase 9: Synthesis
+
+**For:**
+- Fixes a false failure that is documented and widespread.
+- Acked and applied by the maintainer.
+- 11 lines, applies cleanly, and the code exists here unchanged since
+  2022.
+- No kernel risk.
+- Stable trees routinely take selftest fixes like this, since kselftests
+  are run against stable.
+
+**Against:**
+- It doesn't fix a kernel bug.
+- It only partly fixes the flakiness (the suspend and preemption-window
+  cases remain), but it is never worse than the current code.
+
+**Stable rules:**
+
+| # | Criterion | Result |
+|---|---|---|
+| 1 | Obviously correct and tested | PASS: the assertion can only
+loosen; it runs in Android VTS |
+| 2 | Fixes a real bug | PASS: a real test bug causing false failures |
+| 3 | Important issue | FAIL in the strict sense (no crash or
+corruption); test-infrastructure category |
+| 4 | Small and contained | PASS: +9/−2 in one test function |
+| 5 | No new features or APIs | PASS |
+| 6 | Applies to this tree | PASS: clean apply verified |
+
+**Exception category:** effectively a test fix, comparable to a build or
+doc fix, with zero runtime risk.
 
 ## Verification
 
-### Phase 1 — Commit message
-
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `ASoC: mediatek: mt8173`. The verb is **Use**. The
-stated intent is to give device-managed resources responsibility for
-releasing the reserved-memory assignment. |
-| 1.2 Tags | `git show` found `Signed-off-by: Mukesh Ojha
-<mukesh.ojha@oss.qualcomm.com>`, `Reviewed-by: Liviu Dudau
-<liviu.dudau@arm.com>`, the `Link` below, and `Signed-off-by: Mark Brown
-<broonie@kernel.org>`. There is no `Fixes`, `Reported-by`, `Tested-by`,
-`Acked-by`, or stable `Cc` trailer. [Commit’s message link](https://patc
-h.msgid.link/20260902194712.2003414-7-mukesh.ojha@oss.qualcomm.com) |
-| 1.3 Body | The author identifies missing cleanup on removal. The
-message gives no affected version, user report, crash trace, or test
-result. Local code inspection also establishes the probe-failure case. |
-| 1.4 Hidden fix | The subject reads like an API conversion. The body
-and diff identify a concrete lifetime bug: successful acquisition has no
-matching release in the original driver. |
-
-### Phase 2 — Diff and fix quality
-
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `git show --numstat` and the blob diff confirmed one
-file, one hunk, **+1/−1**, entirely within `mt8173_afe_pcm_dev_probe()`.
-[MT8173 probe](​/home/sasha/linux-
-cve/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c:1075) |
-| 2.2 Before and after | Both helpers initialize reserved-memory index
-zero. The new helper also registers a devres callback on success. If
-initialization fails, probe still sets `afe->preallocate_buffers` and
-continues. [OF helper implementation](/home/sasha/linux-
-cve/drivers/of/of_reserved_mem.c:804) |
-| 2.3 Mechanism | Successful pool attachment allocates an
-`rmem_assigned_device` and links it into the OF assignment list. The
-missing release leaves that record and the coherent pool’s
-`dev->dma_mem` pointer in place. Release removes and frees the record
-and invokes the pool callback, which clears the pointer. The 1 MiB
-device-tree reservation itself persists by design. [OF assignment and
-release](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:730) ·
-[Coherent pool release](/home/sasha/linux-cve/kernel/dma/coherent.c:358)
-|
-| 2.4 Quality and risk | Devres unwinds in reverse registration order.
-The driver registers the memory action before its managed audio
-component and IRQ, so those later resources unwind first. The additional
-devres allocation can fail with `-ENOMEM` before attachment, which takes
-the driver’s existing fallback. [Devres release
-order](/home/sasha/linux-cve/drivers/base/devres.c:540) |
-
-### Phase 3 — Git history and prerequisites
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `git blame` attributes the current spelling to
-`b2c090c9f6aa`, a local `dev` pointer conversion. Inspecting the
-preceding change identifies **`ec4a10ca4a68`** as the commit that added
-the unmanaged acquisition. Ancestry checks placed it after v6.16, in
-v6.17-rc1 and v6.17, and in local `HEAD`. |
-| 3.2 Introducing commit | The candidate has no `Fixes` trailer. `git
-show ec4a10ca4a68` independently confirmed that it added reserved-memory
-initialization and the fallback without adding teardown. Its report of
-playback failures concerned the earlier buffer-allocation problem and
-supplies no field report for this cleanup bug. |
-| 3.3 File history | The path-limited history from the introduction to
-local `HEAD` contains the pointer conversion and a debugfs-prefix
-change. Neither supplies cleanup. The upstream submission was part of a
-series of driver conversions. |
-| 3.4 Author | Author-filtered ASoC history shows Mukesh Ojha submitted
-corresponding MT8183, MT8186, MT8188, and MT8195 changes. `MAINTAINERS`
-lists Liam Girdwood and Mark Brown for ASoC. Brown is the candidate’s
-committer. [ASoC maintainers](/home/sasha/linux-cve/MAINTAINERS:25662) |
-| 3.5 Dependencies | Blame and `git merge-base --is-ancestor` confirmed
-that **`b71ace1a003e`**, which introduced and exported the managed
-helper, is in local `HEAD`. Its declaration and disabled-configuration
-stub are present. No sibling conversion is required. [Helper declaration
-and stub](/home/sasha/linux-cve/include/linux/of_reserved_mem.h:43) |
-
-### Phase 4 — Mailing-list investigation
-
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig -c f33929d53089` matched **v2
-6/12**. `-a` found the July v1 and September v2. The v2 cover letter
-records a rebase and carried review credit. The posted hunk matches the
-commit. I found no later MT8173 revision or objection to this hunk in
-the retrieved discussion. [Posted
-patch](https://lists.infradead.org/pipermail/linux-
-mediatek/2026-September/112569.html) · [v2 cover
-letter](https://lists.infradead.org/pipermail/linux-
-mediatek/2026-September/112563.html) |
-| 4.2 Review | `b4 dig -w` and the saved message headers confirmed that
-both ASoC maintainers, both MediaTek SoC maintainers, and the sound and
-MediaTek lists received the patch. **Dudau’s public review explicitly
-covered the HDLCD, Komeda, and Mali-DP drivers.** I could not verify a
-separate MT8173 review from him, so his commit trailer carries no
-independent weight in this decision. [Reviewer’s original
-reply](https://lists.infradead.org/pipermail/linux-
-mediatek/2026-July/109417.html) |
-| 4.3 Bug report | The commit link leads to the patch submission.
-Neither the submission nor the retrieved thread supplies an MT8173
-teardown incident, reporter count, or hardware test. |
-| 4.4 Series | The cover letter and `b4 dig -m` thread show independent
-conversions in separate drivers. Brown’s requests about an error message
-and subject wording concerned other patches. His series reply identifies
-patch 6 by its upstream hash. [Maintainer’s
-reply](https://lists.openwall.net/linux-kernel/2026/09/18/3129) |
-| 4.5 Stable discussion | The stable-list mirror returned no results for
-`mt8173 devm_of_reserved_mem_device_init`. Direct lore searches returned
-HTTP 403, some `b4` requests returned 503, and another mirror timed out.
-A separate stable nomination or objection remains unverified. |
-
-### Phase 5 — Code semantics and reachability
-
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | The hunk changes only
-`mt8173_afe_pcm_dev_probe()`. Semcode was unavailable, so I used the
-diff, `git grep`, and the local function bodies. |
-| 5.2 Callers | `git grep` found one callback registration:
-`mt8173_afe_pcm_driver.probe`. The platform bus invokes it during driver
-binding. [Callback registration](/home/sasha/linux-
-cve/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c:1196) · [Platform probe
-dispatch](/home/sasha/linux-cve/drivers/base/platform.c:1481) |
-| 5.3 Callees | The managed helper allocates devres bookkeeping, calls
-`of_reserved_mem_device_init_by_idx()`, and registers the release
-callback after success. Later IRQ lookup, MMIO mapping, clock
-initialization, and component registration can each fail after
-attachment. [Managed helper](/home/sasha/linux-
-cve/drivers/of/of_reserved_mem.c:804) · [Probe error
-paths](/home/sasha/linux-cve/sound/soc/mediatek/mt8173/mt8173-afe-
-pcm.c:1081) |
-| 5.4 Call chain | `really_probe()` dispatches to platform probe. Both
-failed-probe unwind and driver detach reach `device_unbind_cleanup()`
-and `devres_release_all()`. Administrative sysfs unbind also reaches
-detach. The bind and unbind attributes have mode `0200`. I found no
-direct unprivileged PCM operation that invokes this path. [Driver-core
-cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594) · [Sysfs bind and
-unbind](/home/sasha/linux-cve/drivers/base/bus.c:235) |
-| 5.5 Sibling pattern | Local MT8183 code already pairs successful
-reserved-memory initialization with `devm_add_action_or_reset()` and a
-release callback. This independently confirms the intended lifetime in a
-sibling AFE driver. [MT8183 probe](/home/sasha/linux-
-cve/sound/soc/mediatek/mt8183/mt8183-afe-pcm.c:798) |
-
-### Phase 6 — Applicability to the checkout
-
-| Step | Record: |
-|---|---|
-| 6.1 Local tree | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138`. The Makefile agrees. The local probe still uses the
-unmanaged helper, and its remove callback only unregisters components
-and handles runtime PM. [Probe](/home/sasha/linux-
-cve/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c:1075) ·
-[Remove](/home/sasha/linux-cve/sound/soc/mediatek/mt8173/mt8173-afe-
-pcm.c:1174) |
-| 6.2 Application and build | `git apply --check --verbose` passed
-against the checkout. I applied the exact hunk to an isolated copy of
-`HEAD` and cross-compiled the MT8173, OF reserved-memory, and coherent
-DMA objects with the relevant ARM64 config options enabled. `nm`
-confirmed the driver references the symbol defined by the OF object.
-Initial scratch builds omitted build-support files. The completed build
-included them and passed. Hardware runtime behavior was not tested. |
-| 6.3 Equivalent fixes | Path-limited history searches and inspection of
-the MT8173 remove, probe-unwind, and platform DMA cleanup paths found no
-equivalent release. [Platform DMA cleanup](/home/sasha/linux-
-cve/drivers/base/platform.c:1564) |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL**, specific to the MediaTek MT8173 ASoC
-audio front end. Kconfig gates the driver on `ARCH_MEDIATEK`, and its
-Makefile builds it under `CONFIG_SND_SOC_MT8173`.
-[Kconfig](/home/sasha/linux-cve/sound/soc/mediatek/Kconfig:89) |
-| 7.2 Activity | The last 20 path-limited MediaTek ASoC commits include
-multiple clock, probe, and stream error-handling fixes. The MT8173
-file’s own history shows only two subsequent local changes after
-reserved-memory support arrived. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | MT8173 systems whose AFE successfully attaches a
-reserved pool. The local SoC device tree explicitly defines a 1 MiB
-`shared-dma-pool` with `no-map` and points the audio controller’s
-`memory-region` at it. [Pool definition](/home/sasha/linux-
-cve/arch/arm64/boot/dts/mediatek/mt8173.dtsi:322) · [AFE pool
-reference](/home/sasha/linux-
-cve/arch/arm64/boot/dts/mediatek/mt8173.dtsi:898) |
-| 8.2 Trigger | Successful pool attachment followed by driver detach or
-a later probe error. Reprobing the same device exposes the stale
-pointer. This follows directly from the bind lifecycle and requires no
-timing race. Field frequency is unverified. |
-| 8.3 Severity | **MEDIUM.** The OF bookkeeping entry survives teardown.
-`dma_assign_coherent_memory()` then returns `-EBUSY` if the device still
-has `dma_mem` set. MT8173 treats that failure as an unavailable pool and
-requests buffer preallocation. A crash, loss of playback, or fresh 1 MiB
-leak per rebind was not established. [Busy check](/home/sasha/linux-
-cve/kernel/dma/coherent.c:88) · [PCM fallback
-consumer](/home/sasha/linux-cve/sound/soc/mediatek/common/mtk-afe-
-platform-driver.c:145) |
-| 8.4 Risk and benefit | **Moderate benefit for affected systems, low
-regression risk.** One call restores a valid assignment on reprobe and
-covers both removal and probe failure. The added allocation and its
-fallback are the identifiable behavior change under memory pressure. |
-
-### Phase 9 — Stable decision
-
-**9.1 Record:** The evidence for backporting is the reachable cleanup
-omission, the stale state’s concrete effect on reprobe, the existing
-local helper, the clean application, and the ARM64 build. The limits are
-the platform-specific trigger, the extra devres allocation, and the
-absence of a hardware test or field report.
-
-**9.2 Record:** I checked the six requested criteria against the [local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9).
-
-| Criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS** — acquisition and release
-match in the inspected code. The patched objects passed an ARM64 compile
-test. Runtime testing remains unverified. |
-| Fixes a real bug | **PASS** — the old path retains both an OF record
-and a device pool pointer across teardown. |
-| Important issue | **PASS** — a repeatable driver-lifecycle error
-changes buffer policy on reprobe. Severity is medium. |
-| Small and contained | **PASS** — one replacement in one driver
-function. |
-| No new feature or API | **PASS** — the driver consumes an existing
-exported helper. |
-| Applies to this tree | **PASS** — the exact patch applies and compiles
-without adjustment. |
-
-**9.3 Record:** No exception category is needed. This qualifies as a
-resource-lifetime fix.
-
-**9.4 Record:** The technical benefit justifies the one-line change on
-v7.3.6.
+- [Phase 1] Read the commit message and tags. Found the author SoB, the
+  maintainer SoB and `Link:`. No Fixes:, Reported-by: or Cc: stable.
+- [Phase 2] Diff: +9/−2 in one test function. I checked that `delta_s >=
+  0` makes the new assertion no stricter than the old one.
+- [Phase 3] `git blame`: the loop lines come from 2aaa36e95ea58. `git
+  describe --contains` places it in the 2022-05 kselftest pull, and it
+  is in this tree.
+- [Phase 3] `git log 82e7babfb39fc..origin/master --
+  tools/testing/selftests/rtc/`: three later skip-handling commits, none
+  of them a follow-up.
+- [Phase 3] `git merge-base --is-ancestor 82e7babfb39fc HEAD`: not in
+  the tree. It is in `origin/master` (next-20261020).
+- [Phase 4] `b4 dig -c 82e7babfb39fc` and a lei fetch of all 8 thread
+  messages: v1 on 04-30, pings, the Alexandre ack on 06-15, the RESEND
+  on 09-29, Sashiko's two notes, and "Applied" on 10-19. The Android VTS
+  failure rate (15–18%) comes from the author's RESEND note.
+- [Phase 4] lei search of lore/stable for `date_read_loop`: 0 matches.
+- [Phase 5] `git grep` for `clock_gettime`/`CLOCK_MONOTONIC` in
+  `selftests/rtc`: none in this tree.
+- [Phase 6] `git describe HEAD` gives v7.3.6. The local code matches the
+  pre-image, `git apply --check` succeeds, and `<time.h>` is already
+  included.
+- UNVERIFIED: I did not build or run the modified test on this tree.
 
 **YES**
 
- sound/soc/mediatek/mt8173/mt8173-afe-pcm.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ tools/testing/selftests/rtc/rtctest.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c b/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c
-index b4c6ef6f0845a..cd09e2909024a 100644
---- a/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c
-+++ b/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c
-@@ -1072,7 +1072,7 @@ static int mt8173_afe_pcm_dev_probe(struct platform_device *pdev)
+diff --git a/tools/testing/selftests/rtc/rtctest.c b/tools/testing/selftests/rtc/rtctest.c
+index edc97bbd6a1a7..3588dacf41ffd 100644
+--- a/tools/testing/selftests/rtc/rtctest.c
++++ b/tools/testing/selftests/rtc/rtctest.c
+@@ -116,6 +116,7 @@ TEST_F_TIMEOUT(rtc, date_read_loop, READ_LOOP_DURATION_SEC + 2) {
+ 	long iter_count = 0;
+ 	struct rtc_time rtc_tm;
+ 	time_t start_rtc_read, prev_rtc_read;
++	struct timespec prev_mono, cur_mono;
  
- 	afe->dev = dev;
+ 	if (self->fd == -1 && errno == ENOENT)
+ 		SKIP(return, "Skipping test since %s does not exist", rtc_file);
+@@ -126,25 +127,31 @@ TEST_F_TIMEOUT(rtc, date_read_loop, READ_LOOP_DURATION_SEC + 2) {
  
--	ret = of_reserved_mem_device_init(dev);
-+	ret = devm_of_reserved_mem_device_init(dev);
- 	if (ret) {
- 		dev_info(dev, "no reserved memory found, pre-allocating buffers instead\n");
- 		afe->preallocate_buffers = true;
+ 	rc = ioctl(self->fd, RTC_RD_TIME, &rtc_tm);
+ 	ASSERT_NE(-1, rc);
++	clock_gettime(CLOCK_MONOTONIC, &prev_mono);
+ 	start_rtc_read = rtc_time_to_timestamp(&rtc_tm);
+ 	prev_rtc_read = start_rtc_read;
+ 
+ 	do  {
+ 		time_t rtc_read;
++		time_t delta_s = 0;
+ 
+ 		rc = ioctl(self->fd, RTC_RD_TIME, &rtc_tm);
+ 		ASSERT_NE(-1, rc);
++		clock_gettime(CLOCK_MONOTONIC, &cur_mono);
+ 
+ 		rtc_read = rtc_time_to_timestamp(&rtc_tm);
++		delta_s = cur_mono.tv_sec - prev_mono.tv_sec;
++
+ 		/* Time should not go backwards */
+ 		ASSERT_LE(prev_rtc_read, rtc_read);
+-		/* Time should not increase more then 1s at a time */
+-		ASSERT_GE(prev_rtc_read + 1, rtc_read);
++		/* Time should not increase more then elapsed time + 1s */
++		ASSERT_GE(prev_rtc_read + delta_s + 1, rtc_read);
+ 
+ 		/* Sleep 11ms to avoid killing / overheating the RTC */
+ 		nanosleep_with_retries(READ_LOOP_SLEEP_MS * 1000000);
+ 
+ 		prev_rtc_read = rtc_read;
++		prev_mono = cur_mono;
+ 		iter_count++;
+ 	} while (prev_rtc_read <= start_rtc_read + READ_LOOP_DURATION_SEC);
+ 
 -- 
 2.53.0
 
