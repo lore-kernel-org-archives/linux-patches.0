@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873317;
-	b=Q3yQRp9H5Sxfm4W1dK88pyqgaAtGoNaYV9gb3hw0zilObKTssH0/tHO36SYJRXDmb8qW
-	 W6j//a2k31xk9q3uL/iCAvMiGYM3JnhRJcAXWk33k1VAM/ZgYJEmoJVSrORHW1VZ0F8fq
-	 AaiNofvkpgHbXs1dAAcJ0PN2dK7dMeRXS8cmaEJbJ1UbjRuxDMDgpAECJFUQH35M7S1PN
-	 XkxoNPZmbHMqXO4cpCh1v9uGrQrl67B4ypoBqSrU3IClEgbLTFEBm+2YENxMgDJ2VXGCj
-	 O+k4q09RsyHH/Y5TjiM1Db/FDLFxokuvL/aB7dfn0WAzTpQzYj/fozCkHapiAxqVNdA==
+	t=1797873319;
+	b=birO9niLgZ+wP7zawiePKhzpP7QECOtOgi7P7FowZafDrJzsAdTTLQt5pHCiw3s3izw2
+	 baJoqe+wMnHCxF+Pq2AD7lJKb8x3/AdW0XhzG9rsCeP32Jz6G3tkCrLPg3vfkP1tCCLOL
+	 UVAmhCLo7v/8ULZg4OVRk/ZYgizRHLPrdxi26mYoYJWQw++qmtSdRpwrV5jvjf0OStjoT
+	 STtmXHpPad2cmq4mkYTJ0J9+n6CiLqCaWfF9cmOBhTY+O0+3isvg+BESPAsBjqVpDSDtL
+	 jTubtCjk0kEbgbYShPOSc8aHHggj8fZScDG4KBnGMPGjI4iqH9fCUdZG4TdiFB1A4jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873317;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873319;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=JfKLeX4SlkOonVRiOXOKLri7LLkxW/V4ggEe7p6kb/o=;
-	b=qDDlKv1FSuxAHku3SMTvV7uEZKS1kd/sQj3pJx8406jZmAp2koYVI0wJQlp0hEt+H9VJ
-	 42YKpZ+/j/dMGxvGoON76R2PdCNKH9i9guHNtJv47zsrhTdO5YAJa3lARiKBTXCKwrmfg
-	 LLGyPqamdDFcTXKZYDJFY6ILwLXyGz/Ph95Ztfb3FnoPrr/EC9tEaSfKSBsNrqJ6E8DRr
-	 +NlbF4oCCktBkbkyHBBN8ofxY7uUgMw5p5zGHBCVAN8zWCy5n1rkqVXiosrgit4hIdD75
-	 hGLKgsYRrSII7lNxfotOycLKzp0pLrVNFN7qgZP06vPlj/07tuAjkInuupU13EwtYFg==
+	bh=IrxRTqgdmmzz7bZksoQyHVih4sG6z+SUfV7YDtlll0o=;
+	b=Mtq/0MWM3f5MVScY8Io4xCVH+b+OH/4g9nwQAZ8iNW+QnfinfgnF6IHJ1CnBpzxwpOKz
+	 usXY/vz8AihEEGv9qw2A3S0lpZJAHBWvjPILOyo4mQNZGGmaS1/d91RZesoyGnWL4wGSR
+	 YHOsoJHKBq3T58cbAnHp5EdMXoTLlQ4H+XncE61aUo+iH1Bm7tCEDQErwIhhKkoKfuuu4
+	 xOovzktCWPbT2auDfV5PgoKZQQvSauKYtAR/oe6cUHrY3uSyMkSwiQfWMpIMmnppV0jjl
+	 oP8iCT0xWS08pH2uwRVNpFof54qbZxT9oqzZnIN4PskiEf4dvaU4qJ0sEAfT3ueqwtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IweEUeXJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gLfP9KKa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAA7A60A260B;
-	Mon, 21 Dec 2026 17:15:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 197A460A6F50;
+	Mon, 21 Dec 2026 17:15:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IweEUeXJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91CD91F000DA;
-	Mon, 21 Dec 2026 17:15:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gLfP9KKa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21A861F000D9;
+	Mon, 21 Dec 2026 17:15:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873317;
-	bh=JfKLeX4SlkOonVRiOXOKLri7LLkxW/V4ggEe7p6kb/o=;
+	s=k20260515; t=1797873319;
+	bh=IrxRTqgdmmzz7bZksoQyHVih4sG6z+SUfV7YDtlll0o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IweEUeXJAhwVmsA3yJE1Xe4HkO6geN3V2Znr7XcAGJdpwHWxkkGA3WikRMpBY3WHf
-	 dbHkezZYsBqPJJXt/ZOXWDUbcJb410CWm04g34QDBaiRWUnW+J4BYgZg0TmVlQfapt
-	 lYscY5a4Ty78zE2k17bb7wOH0iesXClsdyNqJQigk+D/M+UeYzcz28bBQcOjscYxxx
-	 Q3ZbNN4x3TW3JdvdigbUs/dsoflOJfVI/HiYbAI/jFIC9M/s0SzL2J8CdKH1mMEITS
-	 dfhtycL6BoJOKhoBQZmcj6I8pPZFP8iKsrdnjxD1hhfVhy2MW4wER7xW/2bbyoqrXi
-	 X3k05opPjCjZw==
+	b=gLfP9KKaJ5HECEf+a7sl4Kwi2UUk6zex5NIU1BCVj0uI08KupLSvtjLWZZveSyiwC
+	 Q4kDfXe0vE6973Fq5Hwe/kFkJ1oCqCUGHkr08Ic6Mc4SpfcptOsWxsWt9VQGbsyR17
+	 0cGgbu/loJNhKXAgvi8AWvpM6i3QrUigtW5KE4e2k10BoIU3aOXWGZUsvZs6rvlFR/
+	 XxeB4VFIq3asFX0y9IP79QbKXrtt64esu6UCxe+hb7bxMAOF7e7z8VAouS538622Ry
+	 QhwORxrv7k0Zy4Uz6b/QCHo/VDeKWjo1oFjz5g1zKaD2Fyp82UkUe7r/ecT8U5akcm
+	 oqJwezAYnXIMw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Takashi Iwai <tiwai@suse.de>,
+Cc: Orgad Shaneh <orgads@gmail.com>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	linux-mips@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] ALSA: rawmidi: Add a proper disconnect handling
-Date: Mon, 21 Dec 2026 11:49:40 -0500
-Message-ID: <20261221171316.1184659-65-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] MIPS: OCTEON: require the Core-14449 workaround only on CN63XX pass 1
+Date: Mon, 21 Dec 2026 11:49:41 -0500
+Message-ID: <20261221171316.1184659-66-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,461 +69,331 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Takashi Iwai <tiwai@suse.de>
+From: Orgad Shaneh <orgads@gmail.com>
 
-[ Upstream commit 4c4e4be4edd5dbf5f7f6a3ef4fc0c243f2d01b3c ]
+[ Upstream commit 7b4b139612f8aa1bf85176740612baeea0b6c867 ]
 
-The rawmidi core detaches only exposed devices at disconnection, but
-it doesn't deal with the pending bytes or gate the further unexpected
-accesses, leaving naively to each driver dealing with such situations.
+prom_free_prom_memory() probes the hint field of a compiler-emitted
+PREF and panics when it is not 28, which is what -Wa,-mfix-cn63xxp1
+(CONFIG_CAVIUM_CN63XXP1) rewrites every prefetch in the kernel to. The
+test is gated on OCTEON_IS_MODEL(OCTEON_CN6XXX), so it fires on every
+OCTEON II part, including the pass 2 chips that do not need the
+workaround:
 
-Let's try to restrict it in the core side for more safety: introduce
-the disconnected flag to each substream, set it at disconnection call,
-then trigger down & cancel the pending event work.
+  Kernel panic - not syncing: OCTEON II DCache prefetch workaround not
+  in place (cfa00004).
+  Please build kernel with proper options (CONFIG_CAVIUM_CN63XXP1).
 
-Link: https://patch.msgid.link/20260903150816.1917831-1-tiwai@suse.de
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+on a CN6335-AAP pass 2.2.
+
+Core-14449 is a CN63XX pass 1.x erratum, and the vendor's own runtime
+check says so: it errors out only for OCTEON_CN63XX_PASS1_X without the
+fix, and otherwise merely warns about lost performance when fixed code
+runs on a part that is not a CN63XX. Narrow the check to CN63XX pass
+1.x to match.
+
+The alternative - enabling CONFIG_CAVIUM_CN63XXP1 to satisfy the check -
+is not free: the assembler flag rewrites every prefetch in the kernel
+(77 of them in this build) to pref 0x1c, which is worth avoiding on an
+in-order core whose receive path is dominated by memcpy.
+
+uasm_i_pref() keeps its OCTEON_CN6XXX condition: it only touches the
+handful of runtime-generated TLB handlers, where the cost does not
+matter.
+
+Assisted-by: Claude:claude-opus-5
+Signed-off-by: Orgad Shaneh <orgads@gmail.com>
+Signed-off-by: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The rawmidi disconnect change belongs in this tree. v7.3.6 still has the
-old disconnect path, and the patch stops an open MIDI stream before the
-driver tears the device down.
+**Backport `7b4b139612f8a` to the checked-out v7.3.6 tree.** This tree
+can panic during boot on a CN6335-AAP pass 2.2 because it requires a
+prefetch workaround documented for CN63XX pass 1.x. The reported
+instruction decodes to exactly the hint that the local kernel rejects.
+The one-line change applies cleanly, and a test using this tree’s model
+matcher confirmed that all three named pass-1 revisions still enter the
+protective check. [Local boot check](/home/sasha/linux-
+cve/arch/mips/cavium-octeon/setup.c:1110) · [Hardware report](https://lo
+re.kernel.org/all/20260915071306.15006-5-orgads@gmail.com/) · [OCTEON
+SDK release notes](https://github.com/HighW4y2H3ll/OCTEON-
+im8724-SDK/blob/master/release-notes.txt#L808-L811)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Record: [ALSA rawmidi] [Add] [core disconnect handling: a
-per-substream `disconnected` flag, trigger-down, and cancellation of
-pending input event work].
+- **1.1 Record:** Subsystem `MIPS: OCTEON`. Action verb `require`. The
+  commit limits mandatory Core-14449 workaround verification to CN63XX
+  pass 1.x.
+- **1.2 Record:** The complete trailers are `Assisted-by: Claude:claude-
+  opus-5`, `Signed-off-by: Orgad Shaneh <orgads@gmail.com>`, and
+  `Signed-off-by: Thomas Bogendoerfer <tsbogend@alpha.franken.de>`.
+  There are no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`,
+  `Acked-by`, `Link`, or `Cc` trailers. The hardware report is in the
+  body.
+- **1.3 Record:** Shaneh reports a boot panic on a CN6335-AAP pass 2.2
+  with instruction `0xcfa00004`. Its opcode is `0x33` (`PREF`) and its
+  hint is `0`. It therefore passes the local opcode check and reaches
+  the panic requiring hint `28`. The report identifies the silicon
+  revision but gives no kernel release. The count of 77 rewritten
+  instructions applies to the author’s build. [Original submission](http
+  s://lkml.iu.edu/hypermail/linux/kernel/2609.1/18012.html)
+- **1.4 Record:** This is an explicit boot-failure fix. The performance
+  cost of enabling the workaround is secondary to the observed panic.
 
-**Step 1.2.** Tags present:
-- `Link:
-  https://patch.msgid.link/20260903150816.1917831-1-tiwai@suse.de`
-- `Signed-off-by: Takashi Iwai <tiwai@suse.de>` (author; ALSA
-  maintainer)
+### Phase 2 — Diff
 
-No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`,
-or `Cc: stable`. Absence of those tags is expected for this review.
+- **2.1 Record:** One file, `arch/mips/cavium-octeon/setup.c`, one
+  insertion and one deletion. The sole modified function is
+  `prom_free_prom_memory()`.
+- **2.2 Record:** The single hunk replaces `OCTEON_CN6XXX` with
+  `OCTEON_CN63XX_PASS1_X` in the outer condition. Previously, CN63XX
+  pass 2.2 entered the instruction probe. With the patch it skips the
+  probe. Pass 1.x still executes both the opcode and hint checks.
+- **2.3 Record:** The bug is an overly broad hardware-revision match on
+  the normal boot path. The local header also distinguishes CNF71XX from
+  `OCTEON_CN6XXX`, so the precise old scope is CN6XXX, narrower than the
+  submission’s phrase “every OCTEON II part.” [Model definitions and
+  matcher](/home/sasha/linux-cve/arch/mips/include/asm/octeon/octeon-
+  model.h:275)
+- **2.4 Record:** Regression risk is low. The patch changes which CPUs
+  enter the probe. The probe instructions, assembler option, and runtime
+  instruction generator retain their existing behavior. The SDK release
+  notes identify CN63XX pass 1.x as the target of the prefetch
+  workaround. [SDK release
+  notes](https://github.com/HighW4y2H3ll/OCTEON-
+  im8724-SDK/blob/master/release-notes.txt#L808-L811)
 
-**Step 1.3.** Record: On card disconnect the core only detaches the
-device node and wakes sleepers. It does not stop an active trigger, does
-not drop pending input work, and does not block later trigger, receive,
-or drain calls. Each driver is left to survive that window on its own.
-Symptom is post-unplug access to a stream that is still logically
-running, including close-time drain and active-sensing output. No kernel
-version or stack trace is named. Root cause, as stated by the author, is
-that disconnect handling lives only in drivers.
+### Phase 3 — Git history
 
-**Step 1.4.** Record: This is a bug fix written as a safety change.
-"Gate further unexpected accesses" and "trigger down and cancel the
-pending event work" are missing shutdown steps on a path that already
-runs for every sound-card removal.
+- **3.1 Record:** `c9941158fd8a` introduced the probe with the
+  **pass-1.x** guard in the v2.6.37 development cycle. `e3d0ead59f6c`
+  broadened it to CN6XXX, first present in v4.0. Blame attributes
+  today’s spelling to `8e7291d603a3`, which replaced the intermediate
+  macro with its equivalent model test in 2020. All three commits are
+  ancestors of local `HEAD`.
+- **3.2 Record:** There is no `Fixes` target. Following blame identified
+  `e3d0ead59f6c` as the behavioral regression. Its diff explicitly
+  defined `CAVIUM_OCTEON_DCACHE_PREFETCH_WAR` as
+  `OCTEON_IS_MODEL(OCTEON_CN6XXX)` and used it in the boot check.
+  [Original broadening
+  patch](https://lore.kernel.org/all/1421327487-28679-10-git-send-email-
+  aleksey.makarov@auriga.com/)
+- **3.3 Record:** The last 20 local file changes include the 2020 macro
+  removal and unrelated work on memory setup, configuration, and
+  comments. The candidate was submitted as patch 5/5. The preceding
+  change to the same file, `7d22c1e6d1fe6`, concerns L2 fuse detection
+  in `prom_init()`.
+- **3.4 Record:** Shaneh has other OCTEON contributions, including
+  `126f16e0a1b35` on USB device-tree fixups and `8bd336b7495cc` on
+  SWIOTLB sizing. Thomas Bogendoerfer is the listed MIPS maintainer and
+  the candidate’s committer. [MAINTAINERS](/home/sasha/linux-
+  cve/MAINTAINERS:18207)
+- **3.5 Record:** The fix stands alone. The replacement macro already
+  exists and is used in this same local file. None of patches 1–4
+  supplies a symbol or code path needed by this hunk. [Existing pass-1.x
+  use](/home/sasha/linux-cve/arch/mips/cavium-octeon/setup.c:603)
 
-## Phase 2: Diff analysis
+### Phase 4 — Mailing lists and external evidence
 
-**Step 2.1.** Record: `include/sound/rawmidi.h` (+1),
-`sound/core/rawmidi.c` (+12/−6 in the submitted diff). Functions
-touched: `snd_rawmidi_output_trigger`, `snd_rawmidi_input_trigger`,
-`snd_rawmidi_drain_output`, `close_substream`, `snd_rawmidi_receive`,
-`snd_rawmidi_dev_disconnect`. Scope: single-subsystem, surgical.
+- **4.1 Record:** `b4 dig` matched the exact patch ID. Its revision
+  search found v1, submitted September 15, 2026. Bogendoerfer replied
+  that he had applied it to `mips-next`. The retrieved thread contains
+  no objection, requested revision, or reviewer nomination for stable. [
+  Submission](https://lore.kernel.org/all/20260915071306.15006-5-
+  orgads@gmail.com/) · [Maintainer
+  reply](https://lore.kernel.org/all/areR7bJxN9YBgrn_@alpha.franken.de/)
+- **4.2 Record:** Shaneh addressed the patch to Bogendoerfer and copied
+  `linux-mips@vger.kernel.org` and `linux-kernel@vger.kernel.org`. The
+  maintainer reply establishes acceptance. It contains no hardware test
+  result.
+- **4.3 Record:** A lore search for the board and prefetch symptom
+  returned the submission and its reply. That establishes one reported
+  board failure. The number of additional affected users is unknown.
+- **4.4 Record:** Patches 1–4 address L2 register selection, CN66XX
+  cache geometry, L2 fuse detection, and packet-I/O arbitration. Each
+  addresses a different operation from the instruction probe. [Series th
+  read](https://lore.kernel.org/all/20260915071306.15006-1-
+  orgads@gmail.com/)
+- **4.5 Record:** Stable-list searches by erratum number, subject, board
+  name, and panic text returned no matches. No stable-specific technical
+  objection surfaced.
 
-**Step 2.2.** Before → after:
-- Output and input trigger return immediately when `disconnected` is
-  set, so they no longer call `ops->trigger`.
-- `snd_rawmidi_drain_output` returns `-EINVAL` if the substream is
-  already disconnected, before taking a buffer reference or sleeping.
-- `close_substream` skips trigger-down, active-sensing
-  `snd_rawmidi_kernel_write()`, and drain when `disconnected` is set. It
-  still clears `opened`, calls `ops->close`, and frees the runtime.
-- `snd_rawmidi_receive` returns `-EBADFD` once disconnected, under
-  `substream->lock`, so it cannot enqueue `event_work` after the flag is
-  visible.
-- `snd_rawmidi_dev_disconnect` sets `disconnected` under the substream
-  lock, then, if a runtime exists, calls `ops->trigger(substream, 0)`
-  directly, `cancel_work_sync()` on `event_work`, and wakes
-  `runtime->sleep`. The direct `ops->trigger` call is required because
-  the helpers would now return without touching the driver.
+### Phase 5 — Code semantics
 
-**Step 2.3.** Record: Logic and lifecycle fix on the card-disconnect
-path. The flag is the gate. Trigger-down runs while the driver is still
-inside `snd_card_disconnect()` and has not freed its URBs or chip data.
-Cancelling `event_work` drops a sequencer callback
-(`snd_midi_input_event`) that would otherwise run after the port is
-dead. Receive is the only site that schedules that work, and it does so
-under the same lock that publishes the flag.
+- **5.1 Record:** `prom_free_prom_memory()` is the only modified
+  function. Semcode was unavailable, so I traced the local source with
+  `git grep` and `rg`.
+- **5.2 Record:** MIPS `free_initmem()` calls `prom_free_prom_memory()`
+  directly. The OCTEON platform links `setup.o`, providing the platform
+  implementation of the weak MIPS hook. [MIPS caller](/home/sasha/linux-
+  cve/arch/mips/mm/init.c:483) · [OCTEON Makefile](/home/sasha/linux-
+  cve/arch/mips/cavium-octeon/Makefile:12)
+- **5.3 Record:** The hook reads the processor ID through
+  `OCTEON_IS_MODEL()`, emits `prefetch(foo)`, reads back the instruction
+  word, and calls `panic()` on an unexpected opcode or hint. The guard
+  is the only decision the patch changes. [Probe
+  implementation](/home/sasha/linux-cve/arch/mips/cavium-
+  octeon/setup.c:1110)
+- **5.4 Record:** The call chain is `kernel_init()` → `free_initmem()` →
+  OCTEON `prom_free_prom_memory()`. It runs before the kernel launches
+  the userspace init program. Booting the affected image reaches the
+  check without a syscall or timing race. [Kernel init
+  sequence](/home/sasha/linux-cve/init/main.c:1554)
+- **5.5 Record:** The separate `uasm_i_pref()` path still rewrites hints
+  0–4 and 6–24 to 28 on CN6XXX. One correction to the submission matters
+  here: local callers include the generated page-clear and page-copy
+  routines, so its “only TLB handlers” description is inaccurate. This
+  patch does not touch those callers. [Instruction
+  generator](/home/sasha/linux-cve/arch/mips/mm/uasm.c:395) · [Page-
+  operation callers](/home/sasha/linux-cve/arch/mips/mm/page.c:236)
 
-**Step 2.4.** Record: The change is small and matches the existing
-close-time trigger-down. `trigger(0)` and `cancel_work_sync()` under
-`open_mutex` are already what `close_substream()` does. `runtime` cannot
-be freed concurrently because both disconnect and close hold
-`rmidi->open_mutex`, and `opened` and `runtime` stay paired under that
-mutex. The new `bool` is kernel-internal (`include/sound/rawmidi.h`),
-not a userspace ABI. Residual risk: an in-flight `ops->trigger(1)` can
-still overlap `ops->trigger(0)`; drivers that already race there still
-need their own lock. `ops->close` still runs at file release, which may
-be after the driver has freed hardware.
+### Phase 6 — Local applicability
 
-## Phase 3: Git history
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
+  `1a0388846138`. The Makefile agrees. The overbroad CN6XXX guard is
+  present at [setup.c:1112](/home/sasha/linux-cve/arch/mips/cavium-
+  octeon/setup.c:1112).
+- **6.2 Record:** `git apply --check --verbose` accepted the upstream
+  diff with an 18-line offset. The index check also passed. No backport
+  adjustment is required.
+- **6.3 Record:** Source inspection and path-limited history found no
+  equivalent local correction. The reported instruction still reaches
+  the hint-mismatch panic on this tree.
 
-**Step 3.1.** Record: `snd_rawmidi_dev_disconnect` has only woken
-`runtime->sleep` since `0914f7961bab` (Takashi Iwai, 2012-10-16). The
-`opened` checks in the trigger helpers date to `219df32faec9` (2008).
-`event_work` cancellation on input trigger-down dates to `b3c705aa9e91`
-(2011). The gap is long-standing and is present in this checkout.
+### Phase 7 — Subsystem context
 
-**Step 3.2.** No `Fixes:` tag. Not applicable.
+- **7.1 Record:** **PERIPHERAL** by reach: MIPS Cavium OCTEON platform
+  initialization. Failure of this hook prevents the affected machine
+  from completing boot.
+- **7.2 Record:** The last 20 local OCTEON platform commits show ongoing
+  maintenance, including USB and SWIOTLB fixes in September 2026. The
+  specific family-wide probe behavior dates to v4.0.
 
-**Step 3.3.** Record: Recent history on these files in this tree
-includes `b8824d0fb9e51` ("ALSA: rawmidi: Drain input work before
-freeing the runtime"), which adds a second `cancel_work_sync()` in
-`close_substream()` after `opened` is cleared. That commit is already
-applied here. It fixes a different race (receive re-queues work during
-close and the work then uses a freed runtime). It does not set a
-disconnect flag or stop the stream at `dev_disconnect`. This patch is
-standalone. v1→v2 on the list only added the `snd_rawmidi_receive()`
-check.
+### Phase 8 — Impact and risk
 
-**Step 3.4.** Record: Takashi Iwai is the rawmidi and ALSA maintainer.
-Nearby commits of his in this tree are the lockdep workarounds
-`9c04742e73b32` and `58c1c30074a8d`, plus the state checks in
-`463a20fd3481d`.
+- **8.1 Record:** Exposure is platform- and build-specific. The local
+  Kconfig defaults `CONFIG_CAVIUM_CN63XXP1` to `n` and recommends that
+  setting on hardware that does not need it. The shipped
+  `cavium_octeon_defconfig` explicitly selects `y`.
+  [Kconfig](/home/sasha/linux-cve/arch/mips/cavium-octeon/Kconfig:4) ·
+  [Defconfig](/home/sasha/linux-
+  cve/arch/mips/configs/cavium_octeon_defconfig:13)
+- **8.2 Record:** On the reported pass-2.2 board, a kernel whose probe
+  contains the reported hint `0` hits the panic each time it reaches
+  that check. The trigger depends on the CPU revision and kernel image.
+  There is no unprivileged runtime trigger in the traced path.
+- **8.3 Record:** **CRITICAL for the affected machine.** The explicit
+  `panic()` prevents startup of userspace init. The report supplies both
+  the board revision and the instruction word.
+- **8.4 Record:** **High benefit, low regression risk.** The change
+  removes a boot blocker and retains enforcement on all three locally
+  named CN63XX pass-1 revisions. Enabling the assembler workaround
+  globally is a possible operational workaround, but it also rewrites
+  eligible prefetch instructions elsewhere in the image. [MIPS build
+  flag](/home/sasha/linux-cve/arch/mips/Makefile:176) · [GNU assembler
+  specification](https://sourceware.org/binutils/docs/as/MIPS-
+  Options.html)
 
-**Step 3.5.** Record: No prerequisite commit. The helpers,
-`guard()`/`scoped_guard()` locking, and `event_work` all exist here. The
-patch applies as a unit.
+### Phase 9 — Synthesis
 
-## Phase 4: Mailing list
+- **9.1 Record:** Evidence for backporting includes the hardware report,
+  exact instruction decode, original pass-specific implementation, SDK
+  documentation, tested model matching, and clean application. The main
+  caution is that the 2015 change deliberately broadened the guard, and
+  a later SDK kernel also used that broader guard. The 2015 submission
+  gives no silicon-specific reason for broadening it. I did not
+  independently verify the particular vendor runtime warning cited by
+  the author, a patched hardware boot, or the claimed performance cost.
+  The decision rests on the boot failure and verified model scope. [2015
+  submission](https://lore.kernel.org/all/1421327487-28679-10-git-send-
+  email-aleksey.makarov@auriga.com/) · [SDK kernel
+  guard](https://github.com/HighW4y2H3ll/OCTEON-
+  im8724-SDK/blob/master/linux/kernel/linux/arch/mips/include/asm/mach-
+  cavium-octeon/war.h#L25-L26)
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:7)
 
-**Step 4.1.** Record: Lore thread is
-https://lore.kernel.org/all/20260903150816.1917831-1-tiwai@suse.de/ (v2,
-3 Sep 2026). v1 is https://lore.kernel.org/linux-
-sound/20260903103728.1807281-1-tiwai@suse.de/. The only revision note is
-"v1→v2: cover the forgotten `snd_rawmidi_receive()`, too". No replies,
-NAKs, or stable nomination on the thread. The 7.4 sound pull
-(https://lore.kernel.org/linux-sound/87ecdgc246.wl-tiwai@suse.de/, 23
-Oct 2026) lists "ALSA: rawmidi: Add a proper disconnect handling" and
-summarizes it as "RawMIDI: proper disconnect handling". v7.3 was
-released 18 Oct 2026, so this missed 7.3 and went into 7.4.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The changed predicate passed an
+11-chip-ID test using the local header, including pass 2.2 and all named
+CN63XX pass-1 revisions. Hardware boot testing remains unverified. |
+| Fixes a real user-visible bug | PASS | Reported board panic and
+instruction match the local failure path. |
+| Fixes an important issue | PASS | The kernel cannot complete boot with
+the affected image. |
+| Small and contained | PASS | One condition in one platform boot
+function, `+1/−1`. |
+| No new feature or API | PASS | Uses an existing model constant and
+boot hook. |
+| Applies to this tree | PASS | Working-tree and index apply checks
+succeeded. |
 
-**Step 4.2.** Record: Sent to `linux-sound@vger.kernel.org` and `linux-
-kernel@vger.kernel.org`. Author is the subsystem maintainer. No separate
-reviewer Ack is on the thread.
+- **9.3 Record:** Hardware erratum workaround scope correction. The
+  reported panic also satisfies the ordinary stable bug-fix criterion.
+- **9.4 Record:** Recommend backporting this commit independently to
+  v7.3.6.
 
-**Step 4.3.** Record: No `Reported-by` and no syzbot link on this patch.
-The concrete failure mode is the disconnect ordering in drivers such as
-`bcd2000_disconnect()`: `snd_card_disconnect()` then
-`bcd2000_free_usb_related_resources()` then
-`snd_card_free_when_closed()`. File release still runs
-`close_substream()` after the URBs are freed. With `active_sensing` set
-by the params ioctl, that close issues `snd_rawmidi_kernel_write()` of
-`0xfe` (which triggers output up) and `snd_rawmidi_drain_output()` (up
-to 10 seconds, then `ops->drain`). A related driver-local race, "ALSA:
-bcd2000: Fix race between rawmidi and disconnect", was assigned
-CVE-2026-98316. That CVE fix is separate and does not add this core
-gate.
+### Verification
 
-**Step 4.4.** Record: Single patch, not a series. Later rawmidi commits
-in the 7.4 pull ("give up draining output when the device stops
-draining", "Drain input work before freeing the runtime") are
-independent. The drain-work UAF fix is already in this tree. Nothing in
-the later discussion reverts or amends the disconnect patch.
-
-**Step 4.5.** Record: No stable-list objection turned up for this
-subject. It was not in 7.3.6.
-
-## Phase 5: Code paths
-
-**Step 5.1.** Record: `snd_rawmidi_output_trigger`,
-`snd_rawmidi_input_trigger`, `snd_rawmidi_drain_output`,
-`close_substream`, `snd_rawmidi_receive`, `snd_rawmidi_dev_disconnect`.
-The new field is `snd_rawmidi_substream.disconnected`.
-
-**Step 5.2.** Record:
-- `snd_rawmidi_dev_disconnect` is the `dev_disconnect` callback invoked
-  from `snd_device_disconnect_all()` inside `snd_card_disconnect()`.
-- `snd_rawmidi_receive` is called from USB MIDI completions and from
-  many PCI, ISA, and Firewire MIDI drivers, often in completion or
-  interrupt context.
-- Trigger helpers are internal. Callers include `close_substream`,
-  `snd_rawmidi_drop_output`, `snd_rawmidi_drain_output`,
-  `snd_rawmidi_kernel_read` (which forces input trigger up), and the
-  read/write file operations.
-- `close_substream` runs from `snd_rawmidi_release` and from
-  `snd_rawmidi_kernel_release_nested` (sequencer unsubscribe). After
-  `snd_card_disconnect()` swaps `file->f_op` to `snd_shutdown_f_ops`,
-  release still reaches `close_substream`.
-- `event_work` runs `snd_rawmidi_input_event_work` → `runtime->event`,
-  which the sequencer sets to `snd_midi_input_event`.
-
-**Step 5.3.** Record: Disconnect's new callees are
-`ops->trigger(substream, 0)` and
-`cancel_work_sync(&runtime->event_work)`. The work callback calls
-`snd_rawmidi_kernel_read` → `snd_rawmidi_input_trigger(substream, 1)`
-and `snd_seq_kernel_client_dispatch`. `snd_rawmidi_kernel_read` does not
-take `open_mutex` or rawmidi's `register_mutex`. Once `disconnected` is
-set, that trigger-up returns before `ops->trigger`. `register_mutex` in
-`sound/core/rawmidi.c` is only taken by lookup, register, and
-disconnect.
-
-**Step 5.4.** Record: Reachable from userspace by opening
-`/dev/snd/midi*` (or the OSS MIDI node), and from the sequencer via
-`midisynth_subscribe` / `midisynth_use`. The failing window is card
-removal while that open is still held: USB unplug, or any other
-`snd_card_disconnect()`. `snd_card_file_add()` fails new opens once
-`card->shutdown` is set. Existing opens still release afterwards.
-Sequencer devices are disconnected before rawmidi (`SNDRV_DEV_SEQUENCER`
-is higher than `SNDRV_DEV_RAWMIDI`, and disconnect walks the device list
-in reverse), so a sequencer subscription is closed while the driver is
-still alive. A direct rawmidi fd is not.
-
-**Step 5.5.** Record: PCM already forces `SNDRV_PCM_STATE_DISCONNECTED`
-in `snd_pcm_dev_disconnect`. USB MIDI (`sound/usb/midi.c`) has its own
-`umidi->disconnected` checks in the output trigger and drain. Drivers
-without that check rely on the core. `snd_rawmidi_transmit` is
-intentionally left ungated; it only moves bytes in the ring buffer. The
-hardware stop is `ops->trigger(0)`.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: This checkout is v7.3.6 (`VERSION = 7`,
-`PATCHLEVEL = 3`, `SUBLEVEL = 6`, `git describe HEAD` → `v7.3.6`).
-`sound/core/rawmidi.c` `snd_rawmidi_dev_disconnect()` only calls
-`wake_up(&s->runtime->sleep)`. There is no `disconnected` field in
-`include/sound/rawmidi.h`. The bug is present.
-
-**Step 6.2.** Record: `git apply --check` of the v2 diff exits 0. The
-receive and disconnect hunks land 3 lines lower because `b8824d0fb9e51`
-added a `cancel_work_sync()` in `close_substream()`. The `if (cleanup)`
-hunk matches the current function. Clean apply. The extra close-time
-cancel stays in place and still runs when cleanup is skipped, so a work
-item queued before the flag was set is still drained before `ops->close`
-and `snd_rawmidi_runtime_free()`.
-
-**Step 6.3.** Record: No `disconnected` flag and no other rawmidi
-disconnect rewrite in this tree. `b8824d0fb9e51` is a close-path UAF
-fix, not this disconnect fix.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: ALSA core rawmidi (`sound/core/rawmidi.c`).
-Criticality: IMPORTANT. It sits under every kernel MIDI driver (USB
-audio, bcd2000, mpu401, Firewire, PCI, ISA).
-
-**Step 7.2.** Record: The file is still actively fixed (drain UAF,
-lockdep, params error return all landed in this series). The disconnect
-gap itself dates from 2012.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: Users who have a rawmidi port open across card
-removal. The common case is unplugging a USB MIDI device, or hot-
-removing any card that registered a rawmidi device. Config:
-`CONFIG_SND_RAWMIDI`, which USB-audio MIDI and the sequencer MIDI port
-use.
-
-**Step 8.2.** Record: Trigger is device removal while the substream is
-open (`runtime != NULL`). Not every boot. Unprivileged users who can
-open the MIDI device node can hold that fd. The window is ordinary
-unplug-while-open, not a tight theoretical race only.
-
-**Step 8.3.** Record: After `snd_card_disconnect()` returns, drivers
-free URBs and chip state, then file release runs `close_substream()`.
-That close still triggers the stream, writes an active-sensing byte when
-params enabled it, and drains output for up to 10 seconds, calling
-`ops->drain` / `ops->trigger` on hardware that is already gone. Failure
-mode is a hang in close and a use-after-free in the driver trigger or
-URB submit. Severity: HIGH (UAF or multi-second blocked close on
-unplug). Input `event_work` can also still be queued from
-`snd_rawmidi_receive()` and run `snd_midi_input_event` after the port is
-dead.
-
-**Step 8.4.** Record: Benefit is high for that unplug path: the stream
-is stopped while driver resources still exist, pending input work is
-cancelled, and the later close does not drain or trigger the dead
-device. Risk is low: about 19 lines, no userspace API, same lock context
-close already uses, and the patch has been in mainline since the 7.4
-merge with no revert on the list. It does not replace driver-level
-locking for a trigger callback that is already running.
-
-## Phase 9: Synthesis
-
-**Step 9.1.** For: real unplug UAF/hang in a core ALSA path; maintainer-
-written; v2 fixed a hole the author found (receive); merged for 7.4;
-tiny; the buggy disconnect code is in this tree; applies cleanly on top
-of the close-path work cancel that 7.3.6 already has. Against: no
-dedicated bug report on this patch, `ops->close` can still run after the
-driver frees hardware, and an in-flight trigger callback can still race
-the new trigger-down. Those limits are the same class of gap PCM's
-disconnect state does not fully close either, and they do not erase the
-window this patch does close.
-
-**Step 9.2.** Stable rules:
-1. Obviously correct and tested? PASS. The flag, trigger-down, and work
-   cancel follow the existing close path. v2 added the missing receive
-   gate. In mainline since the 7.4 pull. No separate `Tested-by`.
-2. Fixes a real bug that affects users? PASS. Open MIDI across
-   `snd_card_disconnect()` still drains and triggers after the driver
-   has freed its resources.
-3. Important issue? PASS. Use-after-free or a blocked close on device
-   unplug. Severity HIGH.
-4. Small and contained? PASS. Two files, one internal `bool`, the
-   disconnect and the gates that make it effective.
-5. No new features or APIs? PASS. Internal structure field only.
-6. Can apply to the local tree? PASS. `git apply --check` succeeded,
-   with a 3-line offset from the already-backported close-path cancel.
-
-**Step 9.3.** Record: Not a device-ID, quirk, DT, build, or
-documentation exception. It qualifies as a normal bug fix.
-
-**Step 9.4.** Backport it to this 7.3.6 tree. The core leaves a running
-rawmidi stream up across card disconnect, and the following close still
-talks to hardware the driver is freeing. The fix is the same shape as
-PCM's disconnect state, it is small, and it applies here.
-
-Verification:
-- [Phase 1] Parsed the supplied message: only Link and Iwai's Signed-
-  off-by. No Fixes, Reported-by, Cc stable, or syzbot tag.
-- [Phase 1] Body describes missing trigger-down, pending work
-  cancellation, and access gating at disconnect.
-- [Phase 2] Diff inventory matches the lore v2 patch: +1 field,
-  trigger/drain/close/receive gates, disconnect sets the flag then
-  `ops->trigger(0)`, `cancel_work_sync`, `wake_up`.
-- [Phase 2] Read `close_substream`, `snd_rawmidi_receive`,
-  `snd_rawmidi_drain_output`, and `snd_rawmidi_input_event_work` in this
-  tree. Receive schedules `event_work` only while holding
-  `substream->lock`.
-- [Phase 3] `git blame` on `snd_rawmidi_dev_disconnect`: wake-only loop
-  is `0914f7961bab` (2012). Trigger `opened` checks are `219df32faec9`
-  (2008).
-- [Phase 3] `git log --oneline -30 -- sound/core/rawmidi.c
-  include/sound/rawmidi.h`: no disconnect-flag commit. `b8824d0fb9e51`
-  is the separate close-path UAF fix and is already applied.
-- [Phase 3] `git log -1 --format=%B 463a20fd3481d`: opened and runtime
-  are paired under `substream->lock`.
-- [Phase 4] Fetched v2 from lore
-  (`20260903150816.1917831-1-tiwai@suse.de`). v1 note is the added
-  receive check. Thread has no replies.
-- [Phase 4] 7.4 pull `87ecdgc246.wl-tiwai@suse.de` lists this commit.
-  `git log -1 --format='%ci' v7.3` is 2026-10-18, before that pull
-  (2026-10-23).
-- [Phase 4] Read `bcd2000_disconnect`: `snd_card_disconnect` then free
-  USB resources then `snd_card_free_when_closed`. CVE-2026-98316 mail is
-  the separate bcd2000 locking fix.
-- [Phase 4] "give up draining output" (2026-09-20) is an independent
-  syzbot drain-timeout fix, not a fixup of this patch.
-- [Phase 5] `snd_card_disconnect` calls `snd_device_disconnect_all`
-  after swapping file ops. `snd_device_disconnect_all` walks devices in
-  reverse. `SNDRV_DEV_SEQUENCER` is disconnected before
-  `SNDRV_DEV_RAWMIDI`.
-- [Phase 5] `snd_midi_input_event` calls `snd_rawmidi_kernel_read`,
-  which calls `snd_rawmidi_input_trigger(1)` and does not take
-  `open_mutex`. `register_mutex` in `rawmidi.c` is only used by
-  lookup/register/disconnect.
-- [Phase 5] `active_sensing` is cleared in `open_substream` and set in
-  `snd_rawmidi_output_params` when `no_active_sensing` is clear. Close
-  then writes `0xfe` through `snd_rawmidi_kernel_write`.
-- [Phase 5] `snd_card_file_add` returns `-ENODEV` when `card->shutdown`
-  is set. Read and write loops also bail out on `card->shutdown`.
-- [Phase 6] `git describe HEAD` → `v7.3.6`. Makefile `SUBLEVEL = 6`.
-  Grep found no `disconnected` in `rawmidi.c` or `rawmidi.h`.
-- [Phase 6] `git apply --check` on the v2 diff: exit 0. Hunks for
-  receive and disconnect applied at offset 3.
-- [Phase 8] Failure mode verified from `close_substream` plus
-  `bcd2000_disconnect` ordering: drain/trigger/active sensing run at
-  release after URBs are freed. UNVERIFIED: no public stack trace
-  attached to this specific core patch; the UAF is inferred from that
-  ordering and from the driver-level CVE, not from a KASAN report naming
-  `snd_rawmidi_dev_disconnect`.
-- [Phase 8] UNVERIFIED: did not trace every sequencer subscriber
-  callback that `snd_seq_kernel_client_dispatch` can invoke while
-  `cancel_work_sync` runs under `open_mutex`. The direct event-work
-  callees do not take that mutex, and close already cancels this work
-  under the same mutex.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the commit by path-limited subject search. `git show`
+confirmed the author, committer, message, trailers, and reported
+instruction. |
+| 2 | Inspected the upstream diff, full local function, model header,
+Kconfig, and assembler documentation. Confirmed one changed condition,
+both panic checks, and the documented hint-rewrite ranges. |
+| 3 | Ran line-limited blame, inspected the three historical diffs, and
+checked release and `HEAD` ancestry with `git merge-base --is-ancestor`.
+Path-limited file, function, and author histories identified the
+broadening, its later equivalent spelling, and the independent L2 work.
+|
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the matched series and
+replies, the 2015 submission, the SDK release notes, and SDK source.
+Direct lore web and Atom requests failed, but the lore mailbox endpoint
+returned the thread and search results. The stable queries returned “No
+results found.” |
+| 5 | Traced the platform build, weak hook, direct caller, init
+sequence, CPU-ID read, prefetch probe, and `uasm_i_pref()` callers.
+Confirmed the page-operation callers in local code. |
+| 6 | Checked `git describe`, the Makefile, local source against `HEAD`,
+related history, and both apply checks. Confirmed v7.3.6, the live buggy
+condition, and clean application. |
+| 7 | Read the MIPS `MAINTAINERS` entry and the last 20 commits under
+`arch/mips/cavium-octeon/`. Confirmed maintainer identity and platform
+activity. |
+| 8 | Compiled and ran the old and new guard expressions against the
+checkout’s header with supplied CPU IDs. CN63XX 1.0–1.2 entered both
+guards. CN63XX 2.0–2.2 and the sampled CN61XX, CN66XX, and CN68XX
+entered only the old guard. The CNF71XX and CN58XX controls entered
+neither. Independently decoded `0xcfa00004` as opcode `0x33`, hint `0`.
+|
+| 9 | Checked the conclusions against the local stable rules. No full
+kernel build, physical-board boot, or performance measurement was
+performed. |
 
 **YES**
 
- include/sound/rawmidi.h |  1 +
- sound/core/rawmidi.c    | 18 ++++++++++++------
- 2 files changed, 13 insertions(+), 6 deletions(-)
+ arch/mips/cavium-octeon/setup.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/include/sound/rawmidi.h b/include/sound/rawmidi.h
-index 4154035af4142..d812f70725bdd 100644
---- a/include/sound/rawmidi.h
-+++ b/include/sound/rawmidi.h
-@@ -86,6 +86,7 @@ struct snd_rawmidi_substream {
- 	bool opened;			/* open flag */
- 	bool append;			/* append flag (merge more streams) */
- 	bool active_sensing;		/* send active sensing when close */
-+	bool disconnected;		/* already disconnected */
- 	unsigned int framing;		/* whether to frame input data */
- 	unsigned int clock_type;	/* clock source to use for input framing */
- 	int use_count;			/* use counter (for output) */
-diff --git a/sound/core/rawmidi.c b/sound/core/rawmidi.c
-index 9ef2c0e95b673..3124a272abf06 100644
---- a/sound/core/rawmidi.c
-+++ b/sound/core/rawmidi.c
-@@ -208,14 +208,14 @@ static int snd_rawmidi_runtime_free(struct snd_rawmidi_substream *substream)
+diff --git a/arch/mips/cavium-octeon/setup.c b/arch/mips/cavium-octeon/setup.c
+index 1ad2602a0383e..9fde0d37932d6 100644
+--- a/arch/mips/cavium-octeon/setup.c
++++ b/arch/mips/cavium-octeon/setup.c
+@@ -1109,7 +1109,7 @@ EXPORT_SYMBOL(prom_putchar);
  
- static inline void snd_rawmidi_output_trigger(struct snd_rawmidi_substream *substream, int up)
+ void __init prom_free_prom_memory(void)
  {
--	if (!substream->opened)
-+	if (!substream->opened || substream->disconnected)
- 		return;
- 	substream->ops->trigger(substream, up);
- }
- 
- static void snd_rawmidi_input_trigger(struct snd_rawmidi_substream *substream, int up)
- {
--	if (!substream->opened)
-+	if (!substream->opened || substream->disconnected)
- 		return;
- 	substream->ops->trigger(substream, up);
- 	if (!up)
-@@ -254,7 +254,8 @@ int snd_rawmidi_drain_output(struct snd_rawmidi_substream *substream)
- 
- 	scoped_guard(spinlock_irq, &substream->lock) {
- 		runtime = substream->runtime;
--		if (!substream->opened || !runtime || !runtime->buffer)
-+		if (!substream->opened || !runtime || !runtime->buffer ||
-+		    substream->disconnected)
- 			return -EINVAL;
- 		snd_rawmidi_buffer_ref(runtime);
- 		runtime->drain = 1;
-@@ -537,7 +538,7 @@ static void close_substream(struct snd_rawmidi *rmidi,
- 	if (--substream->use_count)
- 		return;
- 
--	if (cleanup) {
-+	if (cleanup && !substream->disconnected) {
- 		if (substream->stream == SNDRV_RAWMIDI_STREAM_INPUT)
- 			snd_rawmidi_input_trigger(substream, 0);
- 		else {
-@@ -1154,7 +1155,7 @@ int snd_rawmidi_receive(struct snd_rawmidi_substream *substream,
- 	struct snd_rawmidi_runtime *runtime;
- 
- 	guard(spinlock_irqsave)(&substream->lock);
--	if (!substream->opened)
-+	if (!substream->opened || substream->disconnected)
- 		return -EBADFD;
- 	runtime = substream->runtime;
- 	if (!runtime || !runtime->buffer) {
-@@ -2066,8 +2067,13 @@ static int snd_rawmidi_dev_disconnect(struct snd_device *device)
- 		struct snd_rawmidi_substream *s;
- 
- 		list_for_each_entry(s, &rmidi->streams[dir].substreams, list) {
--			if (s->runtime)
-+			scoped_guard(spinlock_irq, &s->lock)
-+				s->disconnected = true;
-+			if (s->runtime) {
-+				s->ops->trigger(s, 0);
-+				cancel_work_sync(&s->runtime->event_work);
- 				wake_up(&s->runtime->sleep);
-+			}
- 		}
- 	}
- 
+-	if (OCTEON_IS_MODEL(OCTEON_CN6XXX)) {
++	if (OCTEON_IS_MODEL(OCTEON_CN63XX_PASS1_X)) {
+ 		/* Check for presence of Core-14449 fix.  */
+ 		u32 insn;
+ 		u32 *foo;
 -- 
 2.53.0
 
