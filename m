@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870172;
-	b=OQgEKW9O3Jn4MBPJUTVD2vTXUpVZ62hkwPgL7TLS4t+f/gr0x8T9RqNGkxY/eWjL0oEt
-	 nJYhBLsqxRYB7ysQPkIhKnX0jiOIFhGX1+G5N/hdl4Vo4HQuyJacVB0s8xO0jbI7+j+v0
-	 0C2p+UtyQpb0APKjjx1gL/S2LYXZ87SG6vaAuD99T+HHfmqZvsuyXG5Zzwq+Jfyc0fTuY
-	 jT0Dd7o3K6s3WIGr8q0u8+6mxHVeaAf7v+s3rwjemewGiBpHAiZy6yzAr0RBp+0+d3FDt
-	 EQSMlBNnWz8sbGUe/Q+JIzvmsJ0hHEmed7pKoHPHIgO/JrIaN+xc7GiwPpQ7ZJZswwA==
+	t=1797870175;
+	b=5Vsgf1UoOCEjLoQOSEM6vWzVoKRhjR6WBKOfIraNCwdEo2PQRgqryFt9M3wvBBWLdI4L
+	 o2P7SleZNsuC5vFGjYh00VskrMq19x+JlmWbiovKy6XwC+Tpq89IOaIqVOQpDRoSEvwGj
+	 me80XLxD5xTiyKtl5f8GILO5ej8dCrU+V0tsUOXBn/JIk6gEDGvO/8GGAs9Y2b+MEGuD9
+	 oPOUGTsiDLjo//0zgMrYwC2JDqG2stuIfteJv3ZX4zGeLGvUEGBcV0lCIgCsfPeyg4MwR
+	 KnUffEngl/Z/iTk6MtuiONIUFk0iS2j5hHW3pGIc2Eq+usOoL7U19NmYBggP/oAR8yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870172;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870175;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+6vENHnPib6HCtgOQ0dd9VC8iAWkBCM2im33Ly4KOWA=;
-	b=GoZx3N6N4IuuoQYVHUZBvMpj8wG3TgYErWEC2RDnRlSlvE25hJmtggCVt9GqblJs2wEh
-	 9sAnbIgwD2I+Z1+8uuTrZUrJNEGBKnjL5H9PMtBP/SUM6Nbrz/q0twzd00psfcNRUFXgt
-	 4JT4aj8uImGLb2cEui4p6bM0V4ICx2XkyX2rfKb+e4X25dB61cL6BnqDpvMtgax7u6b5n
-	 83niQ1p+jZIHu1jcMD//FhANjqN0p49+1Ri8Qkm5MC9yPdeyUoRT6zTXjHatXKxVOkEnu
-	 WxQqgr22WdhreRtIgggtLkvq37FnANrLrR+ug8HLRUhBKCytulwXYNRF4qgHOPl5y9g==
+	bh=cXtMJMAs3TBp01y+TdO42cLnyvF9Xikt63SZRl9ja5Q=;
+	b=CAiLLKmmmYwYBNNOQWanesB8OXf6rau/iEteEjCdefLsprWvjJ6+au4nWP1IGJ8FM+Bf
+	 /LAs48JMRu3YSTjnn+A1+fALgPJGoao0yme8l5lJFcI07CZVP7xKD2mlLqMoPlDTEiaQU
+	 FeeM+4a+MC2aKaDo/nH+oNv+w/E3WeHy48aetghzM8qs4uW2NahYbfiSQLMxU7rqiuI4c
+	 9lI+I8R/noekZURuuRlLVhFEaf3l70ZJnplCZc23xeP5uDncUBfsvtNL0DLvn/o8Lbu77
+	 BREDkiIoXlB2DeOadXgq/sQHxapoW7STBfqOLy3bAgm1x6/x4Fk3pcIHcuNObym+vRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0t3UEjfS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tAJtxMh4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0330606A31A;
-	Mon, 21 Dec 2026 16:22:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6504606A31A;
+	Mon, 21 Dec 2026 16:22:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0t3UEjfS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C8791F000D9;
-	Mon, 21 Dec 2026 16:22:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tAJtxMh4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9D701F000D9;
+	Mon, 21 Dec 2026 16:22:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870172;
-	bh=+6vENHnPib6HCtgOQ0dd9VC8iAWkBCM2im33Ly4KOWA=;
+	s=korg; t=1797870175;
+	bh=cXtMJMAs3TBp01y+TdO42cLnyvF9Xikt63SZRl9ja5Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0t3UEjfSbxFv3RGpZpD15rPD+KAym14oJWw+0YzsjvHQzk434Z9Dj4DccYlkC7xSu
-	 Ul3/Q1QueC6HoCpm1xnfzqd/EXc6loB+8vGqyNpQdEmWghWLNE+SSUK3oK+U3qTnK/
-	 GoCSu1aKiNdb9ErK5knwSPqYidlM5yFthcv9523o=
+	b=tAJtxMh41m9ziGR+TBM0oUHQmgmJHKgf3tHtr8UzeEhH4Aa/lZsYvbnXOOBmLBmwD
+	 odpRRnD/vI0ZJA0Ngt7qOGzgv08fiwDQERy1kOXbAdj0Xx1p5st/mUJPlN6eSo61gQ
+	 kcItL7g6T46zF7mzefgr5zxAOZwC+s8UJu/GkfYE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Abel Vesa <abel.vesa@linaro.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Peng Fan <peng.fan@nxp.com>,
-	Shengjiu Wang <shengjiu.wang@gmail.com>,
-	Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Subject: [PATCH 6.18 331/336] clk: imx: imx8mp-audiomix: use devm_auxiliary_device_create() to simple code
-Date: Mon, 21 Dec 2026 16:54:32 +0100
-Message-ID: <20261221155111.083421589@linuxfoundation.org>
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Marc Zyngier <maz@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 332/336] KVM: arm64: Fix THP block mapping when the PMD level is folded
+Date: Mon, 21 Dec 2026 16:54:33 +0100
+Message-ID: <20261221155111.105569983@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -70,81 +68,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Peng Fan <peng.fan@nxp.com>
+From: Fuad Tabba <fuad.tabba@linux.dev>
 
-commit 9d97a2fe48ae77976baff441edd5b30ea4e179c0 upstream.
+[ Upstream commit fb92b5981ae3c0c2ecea37c234c73d821cfff005 ]
 
-Use helper function devm_auxiliary_device_create() to remove some
-boilerplate code.
+When a THP backs guest memory, transparent_hugepage_adjust() rounds the
+faulting gfn and pfn down to the THP's first page, and KVM maps the
+whole THP with a PMD_SIZE block. However, the rounding uses a mask of
+PTRS_PER_PMD - 1, and PTRS_PER_PMD is 1 when the PMD level is folded
+(64K pages with a 42-bit VA, or 16K pages with a 36-bit VA). KVM then
+maps PMD_SIZE worth of pages starting at the faulting page, and the
+guest gets the host memory that follows the THP. With pKVM, the
+hypervisor rejects the unaligned block, so the guest doesn't get that
+memory.
 
-Reviewed-by: Abel Vesa <abel.vesa@linaro.org>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Signed-off-by: Peng Fan <peng.fan@nxp.com>
-Reviewed-by: Shengjiu Wang <shengjiu.wang@gmail.com>
-Link: https://lore.kernel.org/r/20251024-auxiliary-v2-1-a353dc9e6b1a@nxp.com
-Signed-off-by: Abel Vesa <abel.vesa@linaro.org>
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Before the conversion to the generic page-table API, the unrounded pfn
+went into a block descriptor, where the address bits below the block
+size aren't part of the output address, so only the THP was mapped.
+
+Round to PMD_SIZE >> PAGE_SHIFT pages instead.
+
+Fixes: 6f745f1bb5bf2 ("KVM: arm64: Convert user_mem_abort() to generic page-table API")
+Cc: stable@vger.kernel.org
+Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
+Link: https://patch.msgid.link/20261123103505.1006067-2-fuad.tabba@linux.dev
+Signed-off-by: Marc Zyngier <maz@kernel.org>
+[ sashal: Omitted the GFN alignment change because the guest address is already aligned with PMD_MASK. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/clk/imx/clk-imx8mp-audiomix.c |   39 +++-------------------------------
- 1 file changed, 4 insertions(+), 35 deletions(-)
+ arch/arm64/kvm/mmu.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/clk/imx/clk-imx8mp-audiomix.c
-+++ b/drivers/clk/imx/clk-imx8mp-audiomix.c
-@@ -230,50 +230,19 @@ struct clk_imx8mp_audiomix_priv {
+--- a/arch/arm64/kvm/mmu.c
++++ b/arch/arm64/kvm/mmu.c
+@@ -1396,7 +1396,7 @@ transparent_hugepage_adjust(struct kvm *
+ 			return PAGE_SIZE;
  
- #if IS_ENABLED(CONFIG_RESET_CONTROLLER)
+ 		*ipap &= PMD_MASK;
+-		pfn &= ~(PTRS_PER_PMD - 1);
++		pfn = ALIGN_DOWN(pfn, PMD_SIZE >> PAGE_SHIFT);
+ 		*pfnp = pfn;
  
--static void clk_imx8mp_audiomix_reset_unregister_adev(void *_adev)
--{
--	struct auxiliary_device *adev = _adev;
--
--	auxiliary_device_delete(adev);
--	auxiliary_device_uninit(adev);
--}
--
--static void clk_imx8mp_audiomix_reset_adev_release(struct device *dev)
--{
--	struct auxiliary_device *adev = to_auxiliary_dev(dev);
--
--	kfree(adev);
--}
--
- static int clk_imx8mp_audiomix_reset_controller_register(struct device *dev,
- 							 struct clk_imx8mp_audiomix_priv *priv)
- {
--	struct auxiliary_device *adev __free(kfree) = NULL;
--	int ret;
-+	struct auxiliary_device *adev;
- 
- 	if (!of_property_present(dev->of_node, "#reset-cells"))
- 		return 0;
- 
--	adev = kzalloc(sizeof(*adev), GFP_KERNEL);
-+	adev = devm_auxiliary_device_create(dev, "reset", NULL);
- 	if (!adev)
--		return -ENOMEM;
--
--	adev->name = "reset";
--	adev->dev.parent = dev;
--	adev->dev.release = clk_imx8mp_audiomix_reset_adev_release;
--
--	ret = auxiliary_device_init(adev);
--	if (ret)
--		return ret;
--
--	ret = auxiliary_device_add(adev);
--	if (ret) {
--		auxiliary_device_uninit(adev);
--		return ret;
--	}
-+		return -ENODEV;
- 
--	return devm_add_action_or_reset(dev, clk_imx8mp_audiomix_reset_unregister_adev,
--					no_free_ptr(adev));
-+	return 0;
- }
- 
- #else /* !CONFIG_RESET_CONTROLLER */
+ 		return PMD_SIZE;
 
 
