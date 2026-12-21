@@ -1,60 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875141;
-	b=yf+hjsknR5jY7JHTG3Brh/J95WThW4ihIZhuBGwCVFYOAJ7pOPw10aUOxTEoqStZEA1J
-	 wH9iyxQQvSSmC9NS+mNVbyU7QIJfUyvzPr6JARKcupB/7gJqTjzVNb33gysObTwLZMY0f
-	 Fbr8g3+z/lTwYmn2099/s3TIz+angUBkxktEgPcNOyxvYw60CCrg78XeuntFLccjiNGiV
-	 G/adcJ1hZ/Wlv2h0b4flNPiA+hpVH/WFKv0ax8eAHZ6LnWesb48NH7MPHpAAdZHBnBwlz
-	 nhq6etPnSdzccpL8U1a1eCR/it4Nqf41b6TKcMZHSFVXavTXoCXRvPKuVq1KuHoa+bQ==
+	t=1797875143;
+	b=xPxtE80LDggevgoF+X/MszRcq4ldrA0fa20Nxo87uMlqyCI+S422+FhRpm4NUO7RDy3S
+	 pUwPvjH8aFG6yoe7V7+dHFGRDwDyL5CvhQ5bd65Up1YnnyvhqtCM1W4ynhAZsoTDTsrzA
+	 oo5fFLCl5g5T3jQi4NWUgF40uvWq9Sd4ey9Y38/L4OV+B4+jPIi7OYwLNzXpvxzD9gQza
+	 FHE7FoRP7kmv+sP1XkYSGMp54O1I8jwobZ3HLMvFaNzQzX9c4IJrvWeem+PVA4mTplyBr
+	 R4zR1Tk/iYJvKSnACgwJLalaKA0R+rcSGT64DInTYeRUUmhlYAMZd9gJ6OxVj+trCKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875141;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875143;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=YHg41wCNoCSkwgTKTmd1f4sxAfYc8HT1PGeej75zj/Y=;
-	b=MdJqNqiYWOLcd4RJuEufclpIhndT7aGLI1RYcC72a9wJCclTl7X2S6wQx4OdD4dkzhZK
-	 49NCnuUWenzKntlvH7vca6m0xViUuyzYmAuytKtRxMDpULeu+2GTfw+K6XNAe1oyyAZgH
-	 DK+yl8uzbHrOTVlDzHTlHSleYvwdyVdP9hEybJoTSvfn6kGNMSD/RUQPEVq5msqmnQ5W3
-	 P4IuCWH/EGZtGWO8U6Q8G0qEWye7uhNHvglvW2M83AEQtUWEEoWax0m7WsyWeAhqISgSQ
-	 IQvTxS5t9AtW6J5s44AWGCmJOopbopwOVL4YkOVwgEOY7LQxwrx+4V/dc4BMJbUImHg==
+	bh=zznYzddD03STWJm0x/4P3TU0DUggr0Q1Y3z35wWInSM=;
+	b=Zfzr0dBqYEpML09qfvioyuZ3DCU+DFQH5y05kVayZ+mKHKe4JHirCl10xr1GcpfxwjpG
+	 13uzRWMhyX8EUAFqo9JUOES2SJkl7TzEU1V5nAErmg2LsL3HOoh0hSaR+Hh5r4JTnaJ0R
+	 l9ZZkrXgqIwVAVuJ3KEib1P3RW4pRDh1SlQ8/DMOpF5fonjrdbwKXQpLwgCJyD4K4DKHL
+	 EvBlaMAy4hMozTnVL4fTs9NNbi2vLvV7KpoW0tHxSyhB84otEMno+siFXTj9PTHlCqEQZ
+	 K210lGkD3ir4XkX/Gga3KkIlogbHjy4ObzHuyrpPF447pxdMLl5+tJv5f387vSKsnlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EErafI3Y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZaCyQDn6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 728E5608A243;
-	Mon, 21 Dec 2026 17:45:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1ABA608A206;
+	Mon, 21 Dec 2026 17:45:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EErafI3Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 175471F00AC4;
-	Mon, 21 Dec 2026 17:45:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZaCyQDn6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EB1E1F000DA;
+	Mon, 21 Dec 2026 17:45:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875141;
-	bh=YHg41wCNoCSkwgTKTmd1f4sxAfYc8HT1PGeej75zj/Y=;
+	s=k20260515; t=1797875142;
+	bh=zznYzddD03STWJm0x/4P3TU0DUggr0Q1Y3z35wWInSM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EErafI3YB9m8JepJ0baplD1JZk4f8GraMsnZAfaIBYvX6rRHw1Q7p33UIY7nYABdB
-	 H4Mg5bNhIa1NFNcxY5ln903ukmFD1lDrUQoknxibc19gKPHP2KwVxiptp/spAooleT
-	 Obi77/KaEt7FAxFa/5JBk1NMSj4f/429eKzeRTdQuaA6DPkaOweYD+HXxpnrpEK9+k
-	 LZ8plqs8ZAwybNBcbx7D2MfDQDcmx4EFtP4xVqz8V0fpE7MZWlgURTyw3QM1lpg8C4
-	 c4/q0Cg6ll8X36W9nELuS2GSJEXULY+0aiJw9OaYNpC8dQNULJmOVkIouBu+a4CuPg
-	 +a62yAsaVThHg==
+	b=ZaCyQDn6LX4KliPm99+bwnXHP6FLx81DBhbl/dpcnk3liKb4ibjwsq1xhyvV9SuTh
+	 9k5UUAz2q9mk5uPMzMC7GPQfBI4s2m9DW1uldps8+frVse3dHgR2UBsW4snqMD0ev4
+	 kb2aq3byLvDD12D2Uhpn9V3LarkzFn/wykL7EBrPDc8WTWcyPSo1nOyNUdznVnhjHG
+	 giZOscVBAo0u2w74Xosg77GjCpxe6TTkrqP237S9+nbX187CNs3MHIFOLsuKIKU5PW
+	 AMAcJT/I08Di7esoafK9NkIBJUbELgcStOgW8u87QO6NKovUJrg7Fs+WdDhAp1iT/N
+	 v4mLDLmWiedzA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Dmitry Antipov <dmantipov@yandex.ru>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
+Cc: Chunfa Zhang <zcf1810@163.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	erazor_de@users.sourceforge.net,
-	jikos@kernel.org,
-	benjamin.tissoires@redhat.com,
-	linux-input@vger.kernel.org,
+	linux-spi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] HID: roccat: fix device access in roccat_release()
-Date: Mon, 21 Dec 2026 12:06:19 -0500
-Message-ID: <20261221171316.1184659-1064-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] spi: fix zero-length scatterlist entries for vmalloc buffers
+Date: Mon, 21 Dec 2026 12:06:20 -0500
+Message-ID: <20261221171316.1184659-1065-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,287 +69,345 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Dmitry Antipov <dmantipov@yandex.ru>
+From: Chunfa Zhang <zcf1810@163.com>
 
-[ Upstream commit b0a42af46363b65d6e5018d971189c4882d689c3 ]
+[ Upstream commit daa9bdb942a6d90f6560f94f4a4804c66430b1dc ]
 
-In roccat_release(), access the device using file-specific
-reader data rather than global array, thus preventing the
-case when original device was disconnected and a new device
-has connected using the same slot indexed by minor number.
+spi_map_buf_attrs() sizes the sg table with
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/patchset/20260902094551.200587-1-dmantipov@yandex.ru?part=2
-Signed-off-by: Dmitry Antipov <dmantipov@yandex.ru>
-Signed-off-by: Benjamin Tissoires <bentiss@kernel.org>
+	DIV_ROUND_UP(len + offset_in_page(buf), desc_len)
+
+but fills the entries with
+
+	min(desc_len, min(len, PAGE_SIZE - offset_in_page(buf)))
+
+Those two expressions only agree when a page boundary coincides with a
+chunk boundary.  On 64K pages with a controller whose max_seg_size is
+smaller than PAGE_SIZE, a buffer that is not page aligned produces a
+table that is one or more entries too large, and the trailing entries are
+filled with length 0.
+
+dma_map_sgtable() maps every entry up to sgt->orig_nents, so such an
+entry reaches dma_direct_map_sg() -> dma_direct_map_page(size = 0).
+dma_capable() computes end = addr + size - 1, i.e. addr - 1 for a zero
+sized mapping, which is false for any buffer above the device DMA mask,
+and swiotlb_map() then calls swiotlb_tbl_map_single(size = 0) ->
+swiotlb_do_find_slots(), where
+
+	BUG_ON(!nslots);
+
+fires because nr_slots(0) is 0.  On 4K pages desc_len always equals
+PAGE_SIZE and the page boundary absorbs the offset, which is why this has
+only been observed after switching to 64K pages.
+
+Fix the entry count to match the way the loop consumes the buffer.
+
+Signed-off-by: Chunfa Zhang <zcf1810@163.com>
+Link: https://patch.msgid.link/179334613930.227576.16591083055909656623@163.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I found enough to decide: the fix applies cleanly here, the HID
-maintainer took it on its own, and the author has already sent it to
-stable for older trees. Writing up the analysis.
+**Backport `daa9bdb942a6` to the checked-out `v7.3.6` tree.** Its SPI
+mapper contains the faulty scatterlist count, and the patch applies
+without modification. The change prevents a reported kernel `BUG()` by
+making the allocation agree with the loop that fills it. The corrected
+count passed independent arithmetic tests. Hardware validation of the
+fix remains unverified.
 
-## Phase 1: Commit message forensics
+## Phase 1 — Commit message
 
-**Step 1.1:** Subsystem is `HID: roccat:`. The verb is "fix". The
-claimed intent: `roccat_release()` should find the device through the
-file's reader rather than through the global `devices[]` array.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `spi` is the subsystem and `fix` is the action. The
+stated intent is to eliminate zero-length scatterlist entries when
+mapping vmalloc buffers. |
+| 1.2 Tags | `Signed-off-by: Chunfa Zhang <zcf1810@163.com>` and
+`Signed-off-by: Mark Brown <broonie@kernel.org>`. The `Link` trailer
+points to the [v2 submission](https://patch.msgid.link/179334613930.2275
+76.16591083055909656623@163.com). These are the complete trailers. |
+| 1.3 Body | The author describes a crash observed after switching to 64
+KiB pages. The allocator counts the initial page offset as transfer
+data, while the fill loop consumes only actual bytes and restarts
+segmentation at each page boundary. An overcount can therefore send a
+zero-length entry to DMA mapping. The body identifies the SWIOTLB
+assertion but gives no kernel release or stack trace. |
+| 1.4 Hidden fix | This is an explicit correctness fix. Its scope also
+includes the `CONFIG_HIGHMEM` kmap case because that case shares the
+vmalloc counting branch. |
 
-**Step 1.2:** Tags:
-- Reported-by: Sashiko (sashiko-bot, an AI review bot)
-- Link: the sashiko.dev review of the v1 series, part 2
-- Signed-off-by: Dmitry Antipov (author) and Benjamin Tissoires (HID
-  maintainer)
-- No Fixes:, Cc: stable, Tested-by or Reviewed-by.
+## Phase 2 — Diff and correctness
 
-**Step 1.3:** The bug: when a device is unplugged while its file is open
-and a new device takes the same minor slot, `release()` works on the new
-device. The commit text does not mention that, without slot reuse,
-`devices[minor]` is NULL after a disconnect. Release then takes the
-`-ENODEV` path, which leaks the reader and the whole `roccat_device` and
-prints a `pr_emerg`. I confirmed that from the code (Phase 2).
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One hunk in `drivers/spi/spi.c`, 18 insertions and 2
+deletions, all in `spi_map_buf_attrs()`. |
+| 2.2 Before and after | The old code rounds up `(len + offset) /
+desc_len` once. The replacement counts the bytes in the first page, the
+chunks needed for each subsequent full page, and the chunks in the final
+partial page. This models the existing fill loop, which stops at either
+the segment limit or the page boundary. [Local count and fill
+loop](/home/sasha/linux-cve/drivers/spi/spi.c:1342) |
+| 2.3 Mechanism | This is a scatterlist sizing error on the normal DMA
+preparation path. An overcount can leave entries after all bytes have
+been consumed. Independent arithmetic tests also found undercounts when
+the segment size does not divide the page size. In that case the local
+loop can exhaust its entry count with bytes left over. |
+| 2.4 Quality | The fix changes only the count for page-backed buffers.
+The revised calculation matched the fill loop in 113,712 exhaustive
+reduced-page cases, 384 comparisons using 4 KiB and 64 KiB pages, and
+30,000 compiled C comparisons. The C checks included zero lengths and
+used the count and fill expressions extracted from the candidate. |
 
-**Step 1.4:** It is labelled as a fix. In practice it also fixes a
-memory leak that happens every time a device is unplugged while open.
+## Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | `65598c13fd66` introduced the offset
+formula in v4.3, when `desc_len` equalled `PAGE_SIZE`. `df88e91bbfd1`
+first allowed a smaller device segment size in v4.6 while retaining that
+formula. `ce99319a182f` supplied the present page-aware fill calculation
+in v4.17. All three are ancestors of local `HEAD`. |
+| 3.2 Fixes target | The candidate has no `Fixes:` trailer. Blame, the
+historical diffs, and release-tag ancestry establish the sequence above
+independently. |
+| 3.3 Related history | Recent local changes address partial-map
+rollback, DMA-device bookkeeping, and KUnit coverage. They leave the
+count intact. The candidate was submitted as a standalone patch. |
+| 3.4 Author | A path-limited author search found this candidate as
+Chunfa Zhang’s only `drivers/spi/` commit in the inspected
+`origin/master` history. Mark Brown is the listed SPI maintainer and
+signed the commit. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:25838) |
+| 3.5 Prerequisites | The patch uses existing local variables and
+arithmetic helpers. The complete local `spi_map_buf_attrs()` body
+matches the candidate’s parent. No prerequisite backport was identified.
+|
 
-**Step 2.1:** One file, `drivers/hid/hid-roccat.c`, +4/−9, all in
-`roccat_release()`. A small, surgical change.
+## Phase 4 — Mailing-list evidence
 
-**Step 2.2:** Before the fix, release took `devices_lock` and looked up
-`devices[iminor]`:
-- If the slot was NULL: `pr_emerg`, return `-ENODEV`. The reader was not
-  removed or freed, and `open` was never decremented.
-- Otherwise it used whatever device was in the slot.
+| Step | Record: |
+|---|---|
+| 4.1 Revisions and review | `b4 dig` matched v2 by patch ID. It found
+v1 on October 21 and v2 on October 30, 2026. The additional v1 posting
+was a sign-off spelling resend. Brown objected to v1 returning success
+for a wholly zero-length transfer because callers and KUnit rely on an
+error. V2 dropped that early return. It was the latest revision found.
+[Maintainer review](https://lore.kernel.org/r/179304133837.199157.673055
+0891265304113.b4-review@b4) · [v2 submission](https://patch.msgid.link/1
+79334613930.227576.16591083055909656623@163.com) |
+| 4.2 Recipients | `b4 dig -w` identified Chunfa Zhang, Mark Brown,
+`linux-spi@vger.kernel.org`, and `linux-kernel@vger.kernel.org`. Brown
+reviewed v1 and acknowledged applying v2 to his SPI tree. [Maintainer re
+ply](https://lore.kernel.org/r/179357789840.1716893.13299052372879866631
+.b4-ty@b4) |
+| 4.3 Bug report and testing | The v2 submission says a reporter hit the
+`BUG()` on an arm64 board running 6.1.158 with 64 KiB pages. The author
+reported 20,000 randomized comparisons against the fill loop and
+explicitly said the fix had not been boot-tested on hardware. The number
+of affected systems is unknown. [Author’s test notes](https://patch.msgi
+d.link/179334613930.227576.16591083055909656623@163.com) |
+| 4.4 Series | The maintainer identified the patch as `[1/1]`. The
+review change concerned zero-length error handling. The sizing change
+carried forward from v1. |
+| 4.5 Stable discussion | Searches of the stable archive by exact
+subject and by `spi_map_buf_attrs` plus `nslots` returned no matches.
+Neither retrieved review thread contained a stable nomination or an
+objection to backporting. |
 
-After the fix:
-- It uses `reader->device`, which `roccat_open()` always sets.
-- It does `list_del` under `readers_lock` and frees the reader.
-- It then takes `devices_lock` to decrement `open`, and either does
-  `hid_hw_close` or calls `roccat_free_device()`.
+## Phase 5 — Call paths and impact surface
 
-**Step 2.3:** This is a logic and lifetime bug, with a resource leak as
-a side effect. Since 2010, `roccat_disconnect()` has set `devices[minor]
-= NULL` (commit e6fa47af5542d only moved that line). So the `else
-roccat_free_device()` branch in release could never run, and every
-"unplug while open, then close" leaked the device and the reader. If the
-slot is reused, the closing file instead decrements the **new** device's
-`open` count, unlinks its reader while holding the new device's lock,
-and can call `hid_hw_close` on the new device while it is still open. A
-reachable sequence follows from the code:
+| Step | Record: |
+|---|---|
+| 5.1 Function | `spi_map_buf_attrs()` is the sole modified function. |
+| 5.2 Callers | `__spi_map_msg()` calls it for TX and RX buffers on
+transfers accepted by the controller’s `can_dma()` callback. The other
+direct caller is `spi_map_buf()`, used by the SPI-memory DMA helper.
+[Message mapping](/home/sasha/linux-cve/drivers/spi/spi.c:1449) · [SPI-
+memory mapping](/home/sasha/linux-cve/drivers/spi/spi-mem.c:39) |
+| 5.3 Callees | The mapper allocates the table with `sg_alloc_table()`,
+resolves each page with `vmalloc_to_page()` or `kmap_to_page()`, fills
+entries with `sg_set_page()`, and calls `dma_map_sgtable()`. The DMA
+layer passes `sgt->orig_nents` to the backend. [SPI
+mapper](/home/sasha/linux-cve/drivers/spi/spi.c:1352) · [DMA
+mapping](/home/sasha/linux-cve/kernel/dma/mapping.c:331) |
+| 5.4 Reachability | The synchronous transfer path and SPI worker both
+reach the message pump, which invokes `spi_map_msg()`. Userspace
+`spidev` operations can reach the pump, but `spidev` allocates its
+transfer buffers with `kmalloc()`. That trace establishes ordinary SPI
+I/O reachability only. An unprivileged trigger for the affected buffer
+branch was not verified. [Message pump](/home/sasha/linux-
+cve/drivers/spi/spi.c:1990) · [spidev buffers](/home/sasha/linux-
+cve/drivers/spi/spidev.c:589) |
+| 5.5 Similar patterns | A search under `drivers/spi/` found the faulty
+offset-plus-length expression only in this mapper. TX, RX, and the SPI-
+memory wrapper share the correction. |
 
-1. A is open, then unplugged.
-2. B plugs in at the same minor, and B is opened (`open = 1`).
-3. A's file is closed, which drops B's `open` to 0.
-4. B is unplugged. Disconnect sees `open == 0` and frees B while B's
-   file is still open.
-5. Any read or poll on B's file is then a use-after-free.
+## Phase 6 — Local applicability
 
-**Step 2.4:** The fix is obviously correct:
-- `reader->device` is always valid while the file is open, because
-  `open` is at least 1 for this reader, so neither disconnect nor
-  another release can free the device.
-- There is no new lock nesting: `readers_lock` is taken and dropped
-  before `devices_lock`.
-- `exist` and `open` are still read and changed under `devices_lock`,
-  the same lock `disconnect` uses.
-- The free path now runs only for a device that is no longer in
-  `devices[]`, so open, ioctl and report_event cannot reach it.
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The old count and page-limited fill loop are both
+present. [Local source](/home/sasha/linux-cve/drivers/spi/spi.c:1344) |
+| 6.2 Apply check | `git apply --check --index --verbose` succeeded. The
+sole hunk matched with a nine-line offset and required no edits. |
+| 6.3 Other fixes | Local history includes fixes for element size,
+integer types, and zero-length dummy transfers. None corrects this
+count. Comparing the function with the candidate parent also ruled out
+an equivalent local fix. |
 
-Regression risk is very low.
+## Phase 7 — Subsystem context
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT**. This is shared SPI core code used by
+DMA-capable controllers. Exposure depends on the transfer buffer and DMA
+device. |
+| 7.2 Activity | The latest 20 local `drivers/spi/` commits include DMA
+setup and mapping-error fixes in OMAP and Meson drivers. The core file
+also has recent DMA error-handling work. |
 
-**Step 3.1:** Blame shows the lookup in `roccat_release()` comes from
-206f5f2fcb5ff (2010, the original driver). The `devices[minor] = NULL`
-in disconnect came with e6fa47af5542d (v2.6.39). The bug is present in
-every tree.
+## Phase 8 — Impact and risk
 
-**Step 3.2:** There is no Fixes: tag. In effect it fixes 206f5f2fcb5f,
-which is in this tree.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Exposed systems use SPI DMA with a vmalloc or
+qualifying highmem kmap buffer and a device segment limit smaller than
+the page. The workspace’s current `.config` disables SPI. That
+configuration cannot exercise the path, but the checked-out tree
+supports affected configurations. |
+| 8.2 Conditions | The mismatch depends on the page offset, length, and
+segment limit. It is deterministic. The 64 KiB observation is credible,
+but page size alone does not determine exposure. The local DMA helper
+accepts a device-specific segment limit and defaults to 64 KiB.
+Frequency and unprivileged reachability remain unverified. [DMA segment
+limit](/home/sasha/linux-cve/include/linux/dma-mapping.h:667) |
+| 8.3 Severity | **CRITICAL when the assertion fires.** The local
+direct-mapping backend passes each entry’s length to
+`dma_direct_map_phys()`. If an empty entry takes the bounce path and the
+resulting allocation size is zero, this tree reaches `BUG_ON(!nslots)`
+in `swiotlb_search_pool_area()`. These are the local function names
+corresponding to the reporter’s stack description. [Direct DMA
+mapping](/home/sasha/linux-cve/kernel/dma/direct.c:608) · [SWIOTLB
+sizing](/home/sasha/linux-cve/kernel/dma/swiotlb.c:1586) ·
+[Assertion](/home/sasha/linux-cve/kernel/dma/swiotlb.c:1174) |
+| 8.4 Trade-off | **High benefit for exposed systems, low regression
+risk.** The change prevents malformed DMA tables and a reported crash.
+Its scope is one calculation, its arithmetic was independently checked,
+and v2 addresses the maintainer’s error-handling concern. The main
+residual uncertainty is hardware validation. |
 
-**Step 3.3:** Related commits:
-- d76994443eed0 (locking in connect/disconnect) and bbff0ccbff360 (free
-  buffered reports) are already in this tree.
-- Mainline later added 6569d814fa493 (atomic `exist`), be90794d15c6b
-  (kref) and 8343dd786b472 (poll locking). None of them has a Fixes: tag
-  pointing at this commit.
+## Phase 9 — Synthesis
 
-**Step 3.4:** Dmitry Antipov wrote the whole roccat hardening series.
-Benjamin Tissoires, the HID maintainer, applied this patch.
+**9.1 Record:** The case for backporting rests on the reported hardware
+failure, the matching local defect and assertion, the tested correction,
+maintainer review, and a clean apply. The limits are the configuration-
+specific exposure, unknown incidence, and lack of a verified post-fix
+hardware run.
 
-**Step 3.5:** No prerequisites. `git apply --check` on v7.3.6 succeeds,
-and the surrounding code is the same as in mainline.
+**9.2 Record:** The candidate meets the requested stable criteria.
+[Local stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:10)
 
-## Phase 4: Mailing list
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The count models the existing
+loop page by page. Both the author’s tests and independent comparisons
+passed. |
+| Fixes a real user-affecting bug | PASS | Reported arm64 board failure
+and independently verified local counting error. |
+| Important issue | PASS | A malformed DMA entry can reach a kernel
+`BUG()`. |
+| Small and contained | PASS | One function, one hunk, 18 additions and
+2 deletions. |
+| No new feature or API | PASS | Internal arithmetic change. |
+| Applies to the local tree | PASS | Index-aware dry run succeeded
+without adjustment. |
 
-**Step 4.1:** `b4 dig -a` shows v1 to v6 of the series. The applied
-version is v5 2/3 (20260929065743.134635-3). Benjamin applied only 2/3
-("I took this one") and dropped 1/3 because of Sashiko concerns about
-that patch. Applying this one by itself shows the maintainer considers
-it standalone.
+**9.3 Record:** No exception category is needed. This qualifies as a
+runtime crash fix.
 
-**Step 4.2:** The Sashiko review of v1 2/2 flagged "[Critical] Pre-
-existing logic flaw: `roccat_release()` incorrectly looks up the device
-via the global `devices` array … can corrupt the readers list and
-incorrectly alter the open count of the new device". Jiri Kosina
-replied: "I believe the issues that Sashiko pointed out with 2/2 are
-real". Sashiko's review of this patch (v2 2/4) found only pre-existing
-issues and nothing new.
-
-**Step 4.3:** The syzbot reports (d632e93ffcd1452bc61e,
-c492a9e154f81127551f) are KASAN use-after-frees in `roccat_open` and
-`roccat_disconnect`. All their crashes were on kernels without
-d76994443eed0, and the linux-next retest on 2026-10-04 showed no crash.
-So they are not attributable to this commit, and this tree already has
-d769.
-
-**Step 4.4:** It is part of a series, but it stands alone. The later
-kref and atomic patches are separate hardening.
-
-**Step 4.5:** The author posted "[PATCH 5.10/6.1/6.12 1/4] HID: roccat:
-fix device access in roccat_release()" to stable on 2026-11-24, as the
-first patch of their stable series.
-
-## Phase 5: Semantic analysis
-
-- `roccat_release()` is the `.release` file operation for
-  `/dev/roccat*`. It runs on every close.
-- Ten roccat sub-drivers use `roccat_connect()` and
-  `roccat_disconnect()`; disconnect runs from each driver's remove on
-  unplug.
-- Triggers: unplug while open (common for roccat-tools' event daemon, or
-  USB reset), or replug at the same minor. uhid can also create these
-  devices.
-- The same lookup-by-minor pattern is still in `roccat_ioctl`, but there
-  it is harmless because it does not change any state.
-
-## Phase 6: Local tree
-
-- The tree is v7.3.6.
-- The buggy code is present, with exactly the pre-image of the patch.
-- The patch applies cleanly.
-- The fix is not in this tree. It first appears in mainline in v7.4-rc1,
-  so newer trees have it.
-
-## Phase 7: Subsystem
-
-HID driver for Roccat peripherals. Peripheral criticality, but the
-hardware is widely used consumer gear. The subsystem has been actively
-hardened recently.
-
-## Phase 8: Impact and risk
-
-**Who is affected:** users of Roccat devices.
-
-**Trigger:** unplugging the device while its char device is open, a
-common action, with or without replug.
-
-**Failure modes:**
-- A memory leak of `roccat_device` (up to 16 buffered reports) plus a
-  KERN_EMERG console message on each such unplug.
-- When the slot is reused: corrupted open counts, unbalanced
-  `hid_hw_close`, and a possible use-after-free of the second device.
-
-Severity is medium to high.
-
-**Risk:** 11 changed lines and obviously correct. Very low risk with
-clear benefit.
-
-## Phase 9: Synthesis
-
-**For backporting:**
-- Fixes a real lifetime bug that has existed since 2010: a leak, plus
-  wrong-device state changes that can lead to a use-after-free.
-- Tiny.
-- Applied by the maintainer as a standalone patch.
-- Another HID maintainer (Jiri Kosina) agreed the issue is real.
-- The author has already sent it to stable for older trees.
-- Applies cleanly here.
-
-**Against:** the report came from an AI review rather than a user crash
-report, and there is no Tested-by.
-
-**Stable rules:**
-1. Obviously correct: PASS.
-2. Fixes a real bug: PASS.
-3. Important: PASS (leak on a common path, potential use-after-free).
-4. Small: PASS (+4/−9).
-5. No new features: PASS.
-6. Applies to this tree: PASS.
-
-**Exception categories:** none apply.
+**9.4 Record:** Backport the reviewed v2 commit unchanged to `v7.3.6`.
 
 ## Verification
-- [Phase 1] Read the commit message and tags with `git log -1
-  b0a42af46363b`. Reported-by is Sashiko; there is no Fixes: tag.
-- [Phase 2] Read `drivers/hid/hid-roccat.c` in v7.3.6. Disconnect sets
-  `devices[minor] = NULL`, so the release lookup returns NULL (leak and
-  `pr_emerg`) or a reused slot.
-- [Phase 3] `git blame`: the release code dates from 206f5f2fcb5ff
-  (2010) and the NULL assignment from e6fa47af5542d (v2.6.39).
-- [Phase 3] `git merge-base --is-ancestor`: d76994443eed0 and
-  bbff0ccbff360 are in this tree; b0a42af46363b is not. b0a42af46363b is
-  first in v7.4-rc1.
-- [Phase 3] There are no Fixes: references to b0a42af in `origin/master`
-  under `drivers/hid/`.
-- [Phase 4] `b4 dig -a`: series v1 to v6. The v5 thread shows Benjamin
-  applying only 2/3.
-- [Phase 4] v1 thread: Sashiko's "Critical pre-existing" finding and
-  Jiri Kosina's "issues … are real".
-- [Phase 4] syzbot pages: the crash kernels 93f51579e7df and
-  f6e7b42bf05b lack d769.
-- [Phase 4] lei: found the author's posting "[PATCH 5.10/6.1/6.12 1/4]"
-  of this fix to stable@ (2026-11-24).
-- [Phase 6] `git apply --check` on v7.3.6: applies cleanly.
-- UNVERIFIED: I did not compile or runtime-test the patch on this tree.
-  The change uses only existing symbols.
 
-The fix is small and obviously correct. It closes a leak that has
-existed since 2010, plus wrong-device refcounting on slot reuse, in code
-present in this tree, and it applies cleanly.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, `HEAD`, Makefile version, and `git
+describe`. Scoped subject searches located the upstream object on
+`origin/master`. Read its full message and trailers. |
+| 2 | Read the patch, `--numstat`, and the local fill loop. Compared old
+and revised counts against loop consumption. All 113,712 reduced-page
+cases and 384 page-size checks passed for the revision. Compiled the
+extracted C expressions with undefined-behavior instrumentation and
+passed 30,000 further comparisons across 4, 16, and 64 KiB pages. |
+| 3 | Ran bounded line blame, inspected the introducing and intermediate
+diffs, checked ancestry against release tags and `HEAD`, and searched
+file and author history. Verified the count’s origin, the introduction
+of sub-page segment limits, the later fill-loop fix, and the SPI
+maintainer entry. |
+| 4 | Ran `b4 dig` in patch-ID, revision, recipient, and mbox modes.
+Read both review threads and the v1 resend. Direct web fetches failed,
+and one `lei` query timed out. `b4` and its archive client recovered the
+messages. Two scoped stable-archive searches returned the archive’s no-
+match response. |
+| 5 | With semcode unavailable, searched the source for direct callers,
+wrapper callers, sibling expressions, and `spidev` buffer allocation.
+Read the SPI pump, scatterlist allocator, DMA dispatch, direct mapper,
+and SWIOTLB allocation path. |
+| 6 | Compared the full local mapper with the candidate parent, searched
+local history for equivalent fixes, and ran the index-aware apply check.
+The function bodies matched, the patch applied, and the tracked worktree
+had no changes. |
+| 7 | Read `MAINTAINERS` and the latest 20 path-limited subsystem
+commits to verify ownership and activity. |
+| 8 | Checked `.config`, DMA segment defaults, bounce-buffer size and
+alignment handling, and the zero-slot assertion. **Unverified:** post-
+fix hardware behavior, incidence, and an unprivileged trigger. Kernel
+KUnit tests were inspected but not run. |
+| 9 | Compared the verified results with the checked-out stable rules.
+The technical decision requires neither a stable nomination nor an
+assumption about deployment prevalence. |
 
 **YES**
 
- drivers/hid/hid-roccat.c | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+ drivers/spi/spi.c | 20 ++++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/hid/hid-roccat.c b/drivers/hid/hid-roccat.c
-index 5deb6da8d4f74..b3e69c79c4b43 100644
---- a/drivers/hid/hid-roccat.c
-+++ b/drivers/hid/hid-roccat.c
-@@ -211,24 +211,19 @@ static int roccat_open(struct inode *inode, struct file *file)
+diff --git a/drivers/spi/spi.c b/drivers/spi/spi.c
+index 17bf07182358f..bd4d7cdd0634b 100644
+--- a/drivers/spi/spi.c
++++ b/drivers/spi/spi.c
+@@ -1340,8 +1340,24 @@ static int spi_map_buf_attrs(struct spi_controller *ctlr, struct device *dev,
+ 	int i, ret;
  
- static int roccat_release(struct inode *inode, struct file *file)
- {
--	unsigned int minor = iminor(inode);
- 	struct roccat_reader *reader = file->private_data;
--	struct roccat_device *device;
--
--	mutex_lock(&devices_lock);
-+	struct roccat_device *device = reader->device;
- 
--	device = devices[minor];
--	if (!device) {
--		mutex_unlock(&devices_lock);
--		pr_emerg("roccat device with minor %d doesn't exist\n", minor);
-+	if (WARN_ON(!device))
- 		return -ENODEV;
--	}
- 
- 	mutex_lock(&device->readers_lock);
- 	list_del(&reader->node);
- 	mutex_unlock(&device->readers_lock);
- 	kfree(reader);
- 
-+	mutex_lock(&devices_lock);
+ 	if (vmalloced_buf || kmap_buf) {
+-		desc_len = min_t(unsigned long, max_seg_size, PAGE_SIZE);
+-		sgs = DIV_ROUND_UP(len + offset_in_page(buf), desc_len);
++		size_t off = offset_in_page(buf);
++		size_t first = min_t(size_t, len, PAGE_SIZE - off);
++		size_t rest;
 +
- 	if (!--device->open) {
- 		/* removing last reader */
- 		if (device->exist) {
++		desc_len = min_t(size_t, max_seg_size, PAGE_SIZE);
++		/*
++		 * The buffer is first split at page boundaries, then every
++		 * piece is split into desc_len chunks.  Sizing the table with
++		 * DIV_ROUND_UP(len + off, desc_len) does not model that and
++		 * leaves zero-length entries whenever a page boundary does
++		 * not coincide with a chunk boundary (which trips
++		 * BUG_ON(!nslots) in swiotlb on 64K pages).
++		 */
++		sgs = DIV_ROUND_UP(first, desc_len);
++		rest = len - first;
++		sgs += (rest / PAGE_SIZE) * DIV_ROUND_UP(PAGE_SIZE, desc_len);
++		if (rest % PAGE_SIZE)
++			sgs += DIV_ROUND_UP(rest % PAGE_SIZE, desc_len);
+ 	} else if (virt_addr_valid(buf)) {
+ 		desc_len = min_t(size_t, max_seg_size, ctlr->max_dma_len);
+ 		sgs = DIV_ROUND_UP(len, desc_len);
 -- 
 2.53.0
 
