@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874709;
-	b=qjTfTlepxkuZK+cjOXTKCiE3xz10hqI3G6YwUA/HD9XDFAaavHzW+tvn2GtH70alyr4z
-	 cc4oi1Br7U3CecV8Nh0xghaNWhU6qx4IOvYaGIlGx7sbGsCHW+jAiVPdtN0MF1x93t79t
-	 b3Z7unBJ0ksDn/J3smNTrIXEKGWgEKOXtvdnmDG5dImXk4X7LCRX8O/q8+sOn/gNvLgui
-	 2Y7mT3D/wZzfQT9Yb6IEQZdUaTO/qMWHzF4HPgcDfONL+SVKvlmPkzdUJeCX1jy0DeDRh
-	 dkXvws28bcUU/tjHgSZDZd4L0nj1OvalHkOAU05GSpIkiOWELjBSe8ytbW9KdjThJ6Q==
+	t=1797874710;
+	b=mwtKMozJFhVIkT7qBqGqicXnl+If2fWVl/a5Nuv5c5k+xKRfbPh7EE3zsfIYZ/KZ7cv1
+	 HK+zUKf+1SKvyMqJvcEyHVgsmTMXuEMN5/YXdhNUSx0QPhDo2ksLt5bUheZTedFBiSsj5
+	 8BNGATqoplVS5poBs/Yr33WfgMY3Oiv8c7BMJWSrjOvrNxLw9JzBLO6D9yJu4o+78TFh+
+	 s8yNy8cNFnWZyCQHZhsDnTrrSarPqXn3la6Y6YAmny7FmLv87ZzNu8t6kHbYsSTPmDfMS
+	 7rZq4+9PHlCIdUfSr7H94K659V0lIPKWa9ycYlM90p5stXShWmaIBfzbzsgfhMJzHAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874709;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874710;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=hwTUsJ2TfOD25AOKcFwhfDsJNq2837w3aSAkULNk3HQ=;
-	b=qcPd+OeJO41nwWp9DGR6TZf5XAKtUiOdNkydhlX1WonAUL0EWgd9lO1Qozu2TsLYv75z
-	 d6iTuZYbvEhH6NP3uvTG194mlwDg6tggxIXwi0yQqMjlK9qM94U3Bc+ehKqNU5zqzu1Ui
-	 /LfiS7/GZCsXSXZ18VWm9yayXQX97Fek18OcRHhSa08/m2HTZsbXL1cEJjo0kxXaBdQ1J
-	 BpRdNmAue+eUtMdlmTXur1WDyUTNZ1tK+adHayylY4yEeLDbWJAZdGcLg8HtFKwHS74bo
-	 scJ1ldGOVm8pmW7iHDLwz5S46WCCvkeTh20PUDXqLDtXguz5JWJLp9FkWU13hOEzEKQ==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=v7ZRp2pHotd/AF+pvOh4FSua7i4HQBrFMrfBL99CPcs=;
+	b=EnHWRCdhBHAlLtdfPwdz6FSDaFsdhkX4duQmCWz69khsFbU06etE+gClAc7zWgGrGq2r
+	 LOnaU/XR+fOgyTdU7LyBG707wWa8Fbaw6eogHLcFTipNFOipE9+ec/lxCCunNriZp2Hq8
+	 YFlnx6PY9zDl1YiUjAFGd52M+ig4WogKKayDgFpdC+UyMhXevI+eY7wQCt5h3vuE911zc
+	 UzYEV0txoeUs/zSROhl1EJYs+n4qCgrCXAyTHA14iTf0sx75zn4Ql+22LNXMuvFBPEKKM
+	 84PmNLggWnxHGYs993T5ret2DRDYIVWxt4JrNtpZX2TKXq/f+jXeg+E1O8+EqlYHzRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VO3fNuCd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KckcMZne;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5BD260B6233;
-	Mon, 21 Dec 2026 17:38:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BE27613D2EA;
+	Mon, 21 Dec 2026 17:38:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VO3fNuCd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C74841F000D9;
-	Mon, 21 Dec 2026 17:38:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KckcMZne
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 938B71F000E8;
+	Mon, 21 Dec 2026 17:38:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874708;
-	bh=hwTUsJ2TfOD25AOKcFwhfDsJNq2837w3aSAkULNk3HQ=;
+	s=k20260515; t=1797874710;
+	bh=v7ZRp2pHotd/AF+pvOh4FSua7i4HQBrFMrfBL99CPcs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VO3fNuCd3HvFKIU/fMG5zWvNVP2v4ytMarlLs4ksP5YoCkW6G3lNXVvS16zedVCDc
-	 k3rtCU6KuZool2we3GkTbqyBlZ6W2epEVPo53nSsRVDeP3uJyUflVAhgfqpVJkXJYk
-	 oE5Pox9Dxp+PLv3Ic2ROis3w8ZD6pF8perVut7kU4y9QiEaaEGnES5s4YbHNA0XOww
-	 QRl28RgwD65YF+aFzvRrK/Pdekr4d4uk7ZconuBpHzDnK7kx0QfnhQ2EegTCZE+fRG
-	 U3ZiEKBrA4+2G/SKa6BMofUyHLbORJ98o7VjKeLaLa1MYbS/Rhep7UGRxwRB2H+Swx
-	 iNpod2svvpHAA==
+	b=KckcMZne8mh0ExtlFgW/daP3Qi/VAz2iOEuLW4sO5WEwEMdL1I2uqVqeR/Z6fXN1I
+	 A8dkPfZyZTf+0C4jEj3I8V1lIaz9TT6+9N3u2VW5PF8T0lDesgj6WhXFPIKY3YJu34
+	 V8uVF+jXrP+jVc6nrs7oMMKnyK7jfa1Pvp4ulALisvTdVcTQ1MmQ2tWGsYxdWtkTYh
+	 MztjbqbLuo+N5RSAkbF8I1VHQ2r8Tn+Wqeg51F+YLlEygQV/Ck4F3LrqA8pZTziGe4
+	 5D9SYggjCu6FF+jh/2oGZh9iWePSDPa+VJ0jlsckV+VEvuJH20PbxWUA9ziSaonk0+
+	 tBN49j0dWhUag==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Marco Scardovi <scardracs@disroot.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+Cc: Jonas Jelonek <jonas@jonasjelonek.de>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	hdegoede@redhat.com,
-	markgross@kernel.org,
-	platform-driver-x86@vger.kernel.org,
+	linux-spi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] platform/x86: asus-armoury: Add power limits quirk for GA401IHR
-Date: Mon, 21 Dec 2026 12:02:12 -0500
-Message-ID: <20261221171316.1184659-817-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] spi: realtek-rtl: add support for second CS
+Date: Mon, 21 Dec 2026 12:02:13 -0500
+Message-ID: <20261221171316.1184659-818-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,311 +63,398 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Marco Scardovi <scardracs@disroot.org>
+From: Jonas Jelonek <jonas@jonasjelonek.de>
 
-[ Upstream commit f03ec815842c4593f0d743ae21b11bb399137668 ]
+[ Upstream commit 1f82e6956faacc6e0c1b402838ba188e19af5a3c ]
 
-Add power limits quirk entry for ASUS ROG GA401IHR laptop.
-The limits are extracted from the device's ThrottleGear XML
-configuration file.
+The initial driver assumed that the controller's second chip select was
+vestigial because none of the devices examined at the time used it. This
+does not hold for all hardware: there are devices with a peripheral
+connected to CS1. Since the controller only advertises one chip select
+and keeps CS1 permanently deasserted, those peripherals cannot be used.
 
-Signed-off-by: Marco Scardovi <scardracs@disroot.org>
-Link: https://patch.msgid.link/20260811065703.6626-1-scardracs@disroot.org
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Advertise both native chip selects and select the appropriate CSBx bit in
+->set_cs(). Build the initial SFCSR control value from zero. The
+datasheet specifies CHIP_SEL for MMIO mode only, so keep it clear for
+this PIO driver and set only the two active-low CSB bits to leave both
+lines deasserted.
+
+Rename the callback argument from "active" to "level" while touching this
+code. ->set_cs() receives the physical line level, not a logical assertion
+state: after applying SPI_CS_HIGH, the core passes false to drive the line
+low and true to drive it high. The CSBx bits directly encode that level,
+and the native outputs are active-low, so clear the selected bit for a
+low/asserted line and set it for a high/deasserted line.
+
+Signed-off-by: Jonas Jelonek <jonas@jonasjelonek.de>
+Link: https://patch.msgid.link/20260921213145.671282-1-jonas@jonasjelonek.de
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `f03ec815842c` to the checked-out v7.3.6 tree.** On the ASUS
-GA401IHR, the local `asus-armoury` driver can expose the two CPU power
-controls but returns `-ENODEV` when users try to read or write their
-values. The patch supplies the missing AC limits. A GA401IHR owner’s
-screenshots independently confirm 15–80 W for both controls. The patch
-applies cleanly, the driver compiles, and a test using the kernel’s DMI
-matcher preserved the first match for all 80 existing table entries.
-[Owner’s hardware evidence](https://github.com/OpenGamingCollective/asus
-ctl/issues/124#issuecomment-4827505877)
+**Backport `1f82e6956faac` to the checked-out Linux v7.3.6 tree.** This
+driver rejects a peripheral on native chip select 1 and programs the
+wrong idle state at probe. OpenWrt documents a concrete affected board:
+the Zyxel XGS2220-30HP has a secondary boot flash at `reg = <1>` on this
+controller. The patch applies cleanly, cross-compiles for big-endian
+MIPS, and passed targeted register tests. [Board device tree](https://gi
+thub.com/openwrt/openwrt/blob/70247ad1c4f6cbf3b06f5d39a530ce0de95709f8/t
+arget/linux/realtek/dts/rtl9311_zyxel_xgs2220-30hp.dts#L256) ·
+[Controller compatible](https://github.com/openwrt/openwrt/blob/70247ad1
+c4f6cbf3b06f5d39a530ce0de95709f8/target/linux/realtek/dts/rtl931x.dtsi#L
+101)
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `platform/x86: asus-armoury`. Action `Add`.
-The stated intent is to supply model-specific power limits for the
-GA401IHR. |
-| 1.2 Trailers | `Signed-off-by` Marco Scardovi
-`<scardracs@disroot.org>`; `Reviewed-by` and `Signed-off-by` Ilpo
-Järvinen `<ilpo.jarvinen@linux.intel.com>`. The only other trailer is
-`Link`. There is no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or
-stable `Cc` trailer. [Submitted patch](https://patch.msgid.link/20260811
-065703.6626-1-scardracs@disroot.org) |
-| 1.3 Body | The author attributes the limits to this device’s
-ThrottleGear XML. The message gives no affected version, Linux error,
-crash trace, or reproduction steps. The `-ENODEV` consequence comes from
-the local driver code. |
-| 1.4 Hidden fix | The subject accurately describes a hardware quirk.
-Its functional significance is that this driver requires a matching
-board profile to service power-value reads and writes. |
+| 1.1 Subject | Subsystem `spi: realtek-rtl`. Action `add`. The stated
+intent is to make the controller’s second native chip select usable. |
+| 1.2 Tags | `Signed-off-by: Jonas Jelonek <jonas@jonasjelonek.de>` ·
+`Link:
+https://patch.msgid.link/20260921213145.671282-1-jonas@jonasjelonek.de`
+· `Signed-off-by: Mark Brown <broonie@kernel.org>`. These are the
+complete trailers. |
+| 1.3 Body | The author reports that peripherals wired to CS1 cannot be
+used because the driver advertises one select and only controls CS0. The
+submission gives no affected version, crash trace, or named board. One
+detail needs correction: it describes CS1 as permanently *deasserted*,
+whereas the local initialization actually writes its active-low bit
+*clear*. |
+| 1.4 Hidden fix | The `add support` subject understates the change.
+Alongside enabling CS1, the patch fixes a register mask that discards
+the idle state the driver just programmed. |
 
 ### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One hunk in `drivers/platform/x86/asus-armoury.h`,
-**14 additions, 0 deletions**. It adds one initializer to
-`power_limits[]`. No function changes. |
-| 2.2 Before and after | Previously, `GA401IHR` matched no entry. The
-new entry sets AC `ppt_pl1_spl` and `ppt_pl2_sppt` to 15–80 W and sets
-`requires_fan_curve = true`. It supplies no DC profile. Initialization
-caches 80 as the initial value for both controls. Programming the
-firmware requires a subsequent write. |
-| 2.3 Mechanism | Missing hardware-specific data. With no match,
-`init_rog_tunables()` warns and returns success without installing
-tunables. A firmware-advertised attribute group can still be created,
-but its value handlers return `-ENODEV`. [Initialization](
-/home/sasha/linux-cve/drivers/platform/x86/asus-armoury.c:1031) · [Group
-creation](/home/sasha/linux-cve/drivers/platform/x86/asus-armoury.c:968)
-· [Value handlers](/home/sasha/linux-cve/drivers/platform/x86/asus-
-armoury.h:254) |
-| 2.4 Quality and risk | The entry uses existing range checks and the
-existing fan-curve guard. `DMI_MATCH` uses a substring comparison. The
-compiled lookup test confirmed the intended board matches and all 80
-existing table entries keep their previous first match. On the newly
-matched board, other power groups with an unspecified maximum are
-filtered out. |
+| 2.1 Inventory | One file, `drivers/spi/spi-realtek-rtl.c`, **24
+insertions and 12 deletions**. Four upstream hunks cover a register
+definition and three functions: `rt_set_cs()`, `init_hw()`, and
+`realtek_rtl_spi_probe()`. |
+| 2.2 Before and after | **Definition:** removes `RTL_SPI_SFCSR_CS`, bit
+24. **Callback:** replaces unconditional CSB0 updates with a CSB0 or
+CSB1 mask selected by `spi_get_chipselect(spi, 0)`. An invalid index
+returns before register I/O. **Initialization:** replaces the
+read/OR/AND sequence with a write of `BIT(31) \| BIT(30)`. **Probe:**
+sets `num_chipselect = 2` before registering the controller. |
+| 2.3 Mechanism | The old expression is effectively `(old \| BIT(30)) &
+BIT(24)`. Both active-low CSB bits therefore end up zero, regardless of
+the previous register value. Subsequent CS0 callbacks only modify bit
+31. The fix starts both outputs inactive and changes only the addressed
+bit on each callback. |
+| 2.4 Quality | The CS0 transfer polarity is preserved. The
+initialization write affects every matched controller, which is the main
+regression surface. V2 explicitly initializes the other control fields,
+addressing the maintainer’s concern about retaining arbitrary firmware
+values. The transfer and error-handling code are untouched. [Local
+driver](/home/sasha/linux-cve/drivers/spi/spi-realtek-rtl.c:132) ·
+[Maintainer review](https://lore.kernel.org/linux-
+spi/aq68SNTdUKzIm0K5@sirena.org.uk/) |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | `39ae6c50e599a` introduced the tuning table, the no-match
-path, and the neighboring `GA401Q` entry. Ancestry places the original
-table in v6.19-rc1 and outside v6.18, making v6.19 its first final
-release. This dates the missing coverage. There is no GA401IHR line to
-blame. |
-| 3.2 `Fixes` target | Inapplicable. The candidate names no introducing
-commit. |
-| 3.3 File history | Local history includes comparable entries for
-`FA608WV` (`9e917ab411eab`), `FA401KM` (`c036e9e5643d2`), and `GA402NJ`
-(`0b38a42bf59fc`). The GA401IHR submission is standalone. |
-| 3.4 Author | Marco Scardovi contributed the FA608WV and FA401KM quirks
-and a G614PR limits update. `MAINTAINERS` lists reviewer Ilpo Järvinen
-as an x86 platform maintainer. [Maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:29629) |
-| 3.5 Prerequisites | Both the original table and `7bc99dff4d975`, which
-enforces the active-fan-curve requirement on PPT writes, are ancestors
-of local `HEAD`. No prerequisite backport is needed. |
+| 3.1 Blame | Both the CS0-only logic and the erroneous initialization
+mask trace to Bert Vermeulen’s original driver, `a8af5cc2ff1e8`. It
+first appeared in the v5.12 development cycle and is an ancestor of this
+checkout. The original message explicitly says the second select was
+omitted because the author had not seen hardware using it. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
+Inspection of the original commit and subsequent file history
+independently established the origin. None of the four intervening
+changes corrected the select logic. |
+| 3.3 File history | The intervening changes covered managed host
+allocation, a duplicate OF-node assignment, headers, and raw register
+access. The most recent, `4bc5a274edab3`, supplies the `__raw_readl()`
+and `__raw_writel()` context present locally. |
+| 3.4 Author | The path-limited author search found this candidate as
+Jelonek’s only `drivers/spi/` commit in the examined mainline history.
+Local `MAINTAINERS` lists Mark Brown as SPI maintainer. Brown reviewed
+v1 and signed off the resulting commit. |
+| 3.5 Prerequisites | The chip-select accessor, controller count field,
+raw accessors, and both CSB definitions exist locally. The patch is
+standalone. |
 
 ### Phase 4 — Mailing list and hardware evidence
 
 | Step | Record: |
 |---|---|
-| 4.1 Discussion | `b4 dig` found one v1 submission dated August 11,
-2026. The retrieved thread contains the patch and Ilpo’s reply
-identifying it as `[1/1]`. Neither message raises an objection, requests
-a change, reports a hardware test, or nominates it for stable. [Original
-submission](https://lists.openwall.net/linux-kernel/2026/08/11/581) ·
-[Maintainer reply](https://lists.openwall.net/linux-
-kernel/2026/09/15/3224) |
-| 4.2 Recipients | `b4 dig -w` identified Ilpo Järvinen, Hans de Goede,
-Corentin Chary, Denis Benato, Luke Jones, Marco Scardovi, `platform-
-driver-x86`, and `linux-kernel`. Ilpo is the recorded reviewer. |
-| 4.3 Hardware report | One GA401IHR owner posted AC screenshots showing
-**both** SPL and SPPT at 15 W at the bottom of their sliders and 80 W at
-the top. The owner also supplied a model-labelled XML file. Its payload
-is encrypted. The screenshots independently verify the endpoints. I
-found no owner report of running the patched Linux driver. [Screenshots]
-(https://github.com/OpenGamingCollective/asusctl/issues/124#issuecomment
--4827505877) · [Owner’s XML](https://github.com/OpenGamingCollective/asu
-sctl/issues/124#issuecomment-5237149764) · [Author’s extracted values](h
-ttps://github.com/OpenGamingCollective/asusctl/issues/124#issuecomment-
-5237890886) |
-| 4.4 Series | `b4 dig -a` listed only v1. The single-patch thread and
-the clean local build support treating the entry independently. |
-| 4.5 Stable discussion | The stable-list mirror returned no results for
-`GA401IHR`. Direct lore searches were inaccessible, so a broader absence
-of stable discussion is unverified. [Stable archive
-search](https://lore-kernel.gnuweeb.org/stable/?q=GA401IHR) |
+| 4.1 Discussion | `b4 dig` matched the exact patch ID to v2. It found
+v1 on September 18 and v2 on September 21, 2026. Brown questioned v1’s
+preservation of unspecified register values. Jelonek agreed that the
+length and I/O mode fields needed known zero values. V2 implements that
+change. Brown accepted v2. No NAK or stable nomination appeared in
+either retrieved thread. [V1 discussion](https://lore.kernel.org/linux-
+spi/20260918214740.3963349-1-jonas@jonasjelonek.de/) · [V2 submission](h
+ttps://patch.msgid.link/20260921213145.671282-1-jonas@jonasjelonek.de) |
+| 4.2 Recipients | `b4 dig -w` identified Jonas Jelonek, Mark Brown,
+`linux-spi@vger.kernel.org`, and `linux-kernel@vger.kernel.org`. Brown’s
+review is documented in his reply. There is no formal `Reviewed-by:` or
+`Tested-by:` trailer. |
+| 4.3 Report and impact | The submission links to the patch itself.
+Separate board evidence identifies two SPI NOR chips on the Zyxel
+XGS2220-30HP. Its DT describes CS1 as secondary boot flash exposed for
+raw backups. I found no separate failure log or count of affected users.
+[Board support commit](https://github.com/openwrt/openwrt/commit/a516fe3
+151abf787a4b1e428d692700a86626d3f) |
+| 4.4 Series | V1 and v2 are revisions of one patch. The maintainer’s
+reply identifies it as `[1/1]`. No companion patch is required by this
+driver change. [Maintainer reply](https://lore.kernel.org/linux-
+spi/179007403654.322763.9451673825610613813.b4-ty@b4/) |
+| 4.5 Stable discussion | Stable-list searches by subject and by driver
+filename plus `CS1` returned zero matches. I found no stable-specific
+objection or nomination in those searches. |
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 Changed functions | None. The changed object is the static DMI
-table. |
-| 5.2 Callers | At module initialization, `asus_fw_init()` calls
-`init_rog_tunables()` and then `asus_fw_attr_add()`. The former selects
-the profile. The latter checks WMI presence before creating attribute
-groups. [Initialization sequence](/home/sasha/linux-
-cve/drivers/platform/x86/asus-armoury.c:1145) |
-| 5.3 Callees | `dmi_first_match()` selects the first matching entry.
-`get_current_tunables()` selects AC or DC. `armoury_attr_uint_store()`
-rejects out-of-range values with `-EINVAL`. For these PPT controls,
-`armoury_set_devstate()` returns `-EBUSY` without an active custom fan
-curve, before calling `asus_wmi_set_devstate()`. [AC/DC
-selection](/home/sasha/linux-cve/drivers/platform/x86/asus-
-armoury.c:777) · [Range check](/home/sasha/linux-
-cve/drivers/platform/x86/asus-armoury.c:296) · [Fan-curve
-guard](/home/sasha/linux-cve/drivers/platform/x86/asus-armoury.c:222) |
-| 5.4 Reachability | Userspace reaches the handlers through the two
-firmware attributes’ `current_value` files when firmware advertises the
-corresponding WMI methods. Mode `0644` permits an ordinary user to
-observe the read failure. Writes require owner permission under default
-sysfs ownership. Battery operation still selects a null DC profile.
-[Attribute permissions](/home/sasha/linux-cve/drivers/platform/x86/asus-
-armoury.h:72) · [PPT attribute definitions](/home/sasha/linux-
-cve/drivers/platform/x86/asus-armoury.c:801) |
-| 5.5 Similar patterns | The neighboring `GA401Q` profile supplies the
-same two AC ranges and no DC data. It has a different board match and
-does not set the fan-curve flag. [Neighboring entry](/home/sasha/linux-
-cve/drivers/platform/x86/asus-armoury.h:1061) |
+| 5.1 Functions | `realtek_rtl_spi_probe()`, `init_hw()`, and
+`rt_set_cs()`. |
+| 5.2 Callers | The platform driver installs `realtek_rtl_spi_probe()`
+as `.probe`. Probe calls `init_hw()` and installs `rt_set_cs()` as
+`ctrl->set_cs`. The SPI core invokes the callback during device setup
+and normal message processing. |
+| 5.3 Callees | Probe allocates the host, maps its registers,
+initializes the hardware, and registers the controller. `init_hw()`
+programs SFCR and SFCSR. `rt_set_cs()` reads and writes SFCSR. The
+existing SPI core applies `SPI_CS_HIGH` polarity and passes `!enable` to
+the native callback, which explains the `active` to `level` rename. [SPI
+core polarity handling](/home/sasha/linux-cve/drivers/spi/spi.c:1286) |
+| 5.4 Reachability | Controller registration enumerates DT children.
+`of_spi_parse_dt()` reads `reg`; `spi_add_device()` reaches
+`__spi_add_device()`. For `reg = <1>` and the old controller count of
+one, the core returns `-EINVAL` at `cs >= ctlr->num_chipselect`, before
+the peripheral driver can bind. For a registered device,
+`spi_transfer_one_message()` drives the select through `spi_set_cs()`.
+[Registration bounds check](/home/sasha/linux-cve/drivers/spi/spi.c:879)
+· [Transfer path](/home/sasha/linux-cve/drivers/spi/spi.c:1803) |
+| 5.5 Similar patterns | `spi-ath79.c` likewise derives a per-device
+select mask and updates one output bit. A search for the Realtek CSB
+symbols found the offending mask sequence confined to this driver. |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Local tree | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138`. The Makefile independently reports 7.3.6. The checked-
-out driver has the table and all required fields. Its matcher found no
-profile for `GA401IHR`. [Kernel version](/home/sasha/linux-
-cve/Makefile:2) |
-| 6.2 Backport difficulty | **Clean apply.** The local header and the
-candidate parent’s header share blob `0e301d663d0c2`. `git apply
---check` passed. A temporary copy of the local driver compiled with the
-patched header into an x86-64 object. |
-| 6.3 Equivalent fix | File-scoped subject and content-history searches
-found no earlier GA401IHR entry in this checkout. Running the original
-table through the matcher also ruled out coverage by a shorter board-
-name match. |
+| 6.1 Local tree | `git describe HEAD` returned **`v7.3.6`**, at
+`1a0388846138e`. The checked-out driver contains the original mask and
+CS0-only callback. Its entire file blob matches the candidate’s parent,
+`e1c40ff2e49d3`. |
+| 6.2 Backport difficulty | `git apply --check --verbose` succeeded on
+the upstream diff. No adaptation was necessary. The patched driver
+object also built against this tree with `CONFIG_MACH_REALTEK_RTL=y`,
+`CONFIG_SPI=y`, and big-endian MIPS32r2. |
+| 6.3 Equivalent fixes | Local file history and source inspection found
+no equivalent fix. The local Realtek DTS search found a CS0 flash
+example and no CS1 child on this controller. The named Zyxel hardware
+example comes from OpenWrt’s board DT. |
 
 ### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 Scope | **PERIPHERAL** under the requested classification. This is
-an x86 ASUS laptop firmware driver. `CONFIG_ASUS_ARMOURY` depends on
-`ASUS_WMI`. [Kconfig](/home/sasha/linux-
-cve/drivers/platform/x86/Kconfig:256) |
-| 7.2 Activity | Active. The latest 20 local x86-platform commits
-include ASUS fan-curve validation and an Armoury dGPU fix. The header
-history separately shows repeated additions of model-specific limits. |
+| 7.1 Criticality | **PERIPHERAL**, a platform-specific SPI controller
+driver. The affected peripheral can be boot flash. The patch changes
+only the Realtek driver. |
+| 7.2 Activity | The latest 20 local `drivers/spi/` commits show active
+maintenance across controllers. This particular driver has only five
+commits in the local file history, including its introduction. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | GA401IHR users running `asus-armoury` whose firmware
-advertises the corresponding PPT methods. |
-| 8.2 Trigger | Reading or writing a power value through this driver
-encounters the missing profile. The failure is deterministic under those
-conditions. An ordinary user can trigger it by reading. The proposed
-limits apply on AC. |
-| 8.3 Severity | **MEDIUM functional impact** for affected users. Both
-CPU power controls are unusable through this interface. The evidence
-establishes no crash, corruption, or security consequence. |
-| 8.4 Trade-off | **High benefit for the affected model, low regression
-risk.** The patch makes two existing controls usable with owner-
-corroborated bounds. The remaining uncertainty is actual firmware
-behavior during a Linux write with a custom fan curve active. |
+| 8.1 Population | Users of a controller matched by `spi-realtek-rtl`
+with a peripheral wired to native CS1. The corrected probe-time idle
+state also applies to CS0-only boards using the driver. |
+| 8.2 Trigger | Deterministic on enumeration of a native CS1 child. No
+race, unusual load, or unprivileged action is required. The optional
+`CONFIG_SPI_DYNAMIC` creation path also checks the controller count and
+exposes an owner-write-only `new_device` attribute. |
+| 8.3 Severity | **HIGH for the affected peripheral:** its registration
+fails completely. On the documented board that prevents access to the
+secondary flash through this driver. I found no evidence of a failed
+boot, flash corruption, or security impact. |
+| 8.4 Trade-off | High benefit on affected boards and low regression
+risk. The change fixes the registration limit and the idle-state error
+together. The remaining uncertainty is physical behavior across
+controller variants. The build and register tests do not measure signals
+on hardware. |
 
-### Phase 9 — Decision
+### Phase 9 — Synthesis
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** verified missing match, user-visible error
-path, owner-confirmed endpoints, maintainer review, existing
-prerequisites, clean application, successful compilation and DMI tests.
-**Limitations:** one model, AC only, and no verified on-device Linux
-write. |
-| 9.2 Stable criteria | **1. PASS** — the data matches the owner’s
-screenshots, and the build and lookup tests passed. **2. PASS** — the
-missing profile makes existing value handlers return `-ENODEV`. **3.
-PASS** — loss of both controls qualifies under the documented hardware-
-quirk criterion. **4. PASS** — one file, +14/−0. **5. PASS** — existing
-attributes and WMI methods are reused. **6. PASS** — clean application
-and compilation on the local source. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) |
-| 9.3 Exception | Model-specific hardware quirk in an existing driver. |
-| 9.4 Decision | Include this commit in the local v7.3.6 tree. |
+**9.1 Record:** The case for backporting is the reproducible
+registration failure in this exact tree, the independently documented
+CS1 flash, the incorrect probe write, and a small patch that applies
+without prerequisites. The evidence against is limited to the scope of
+the initialization change and the lack of a physical test on this
+checkout. Neither a claim of data corruption nor an assumption about how
+many boards are affected is needed for the decision.
+
+**9.2 Record:** I applied the six requested criteria against the local
+[stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:8).
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Verified the core polarity
+contract, cross-compiled the driver, and exercised the old and new
+register logic. Physical testing remains unverified. |
+| Fixes a real user-visible bug | PASS | The local core rejects CS1, and
+a documented board has flash there. |
+| Important issue | PASS | An entire hardware peripheral is
+inaccessible. |
+| Small and contained | PASS | One driver, +24/−12, 73 lines in the
+standard diff including headers and context. |
+| No new feature or API | PASS | It corrects how an existing controller
+exposes and drives its native hardware through the existing SPI and DT
+interfaces. |
+| Applies to the local tree | PASS | Identical preimage, clean apply
+check, successful target-architecture object build. |
+
+**9.3 Record:** This is an existing-driver hardware correctness fix. It
+qualifies on the demonstrated failure without invoking an automatic
+device-ID, quirk-table, DT, build, or documentation exception.
+
+**9.4 Record:** The full patch is justified for v7.3.6. Changing only
+the advertised count would leave transfers toggling CS0 for either
+device. Changing only the callback would leave CS1 rejected before that
+callback could run.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the upstream commit by a path-limited subject search. Read
-the complete Git message and compared its trailers with the submission.
-Verified upstream ancestry against `origin/master`. |
-| 2 | Inspected `git show --numstat` and the complete hunk. Confirmed
-one initializer, four numeric assignments, the fan-curve flag, and
-omitted DC data. |
-| 3 | Blamed the insertion site and the no-match path. Read the
-introducing and fan-guard commits. Checked release and local ancestry
-with `git merge-base --is-ancestor`. Inspected the 20-entry file
-history, author history, function-related history and `MAINTAINERS`. |
-| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Exact patch-ID
-lookup returned a server error, but the author/subject fallback
-recovered the thread, and the maintainer reply names the exact SHA. Read
-both messages, the owner’s comments, the XML header and both CPU
-screenshots. Direct lore queries returned access errors. The stable
-mirror explicitly reported no results. |
-| 5 | Semcode was unavailable. Traced the local DMI, initialization,
-attribute creation, AC/DC selection, read/write, range-check and fan-
-curve code directly. Checked the sysfs modes and the neighboring
-profile. |
-| 6 | Verified `HEAD` by tag and Makefile, compared header blob IDs,
-searched scoped history for an equivalent fix, ran `git apply --check`,
-and compiled the patched driver object in an isolated directory. The
-initial sandbox launcher exhausted `/tmp` inodes. The checkout checks
-and build succeeded on retry. |
-| 7 | Inspected Kconfig, Kbuild and the latest 20 path-limited
-x86-platform commits. |
-| 8 | Compiled and ran the kernel’s DMI matching functions against both
-tables with supplied board names. Verified the new match, every power-
-limit field, the null DC pointer, the fan flag, and preservation of all
-80 prior first matches. Physical WMI writes and fan response on a
-GA401IHR remain unverified. |
-| 9 | Compared the verified scope, user impact and test results with the
-checked-out stable rules, which explicitly include hardware quirks. |
+- **Phase 1:** Located the exact subject on `origin/master`, read `git
+  show`, and parsed the trailers with `git interpret-trailers`. The
+  commit message and trailers matched the supplied candidate.
+- **Phase 2:** Read the complete diff, `--numstat`, local register
+  definitions, and all SFCSR writes. A compiled harness exercised the
+  actual `init_hw()` and `rt_set_cs()` bodies with mocked register I/O.
+  All **56 cases per revision** passed, confirming the old behavior and
+  checking the patched idle state, both line levels, preservation of
+  unrelated bits, and invalid-index handling.
+- **Phase 3:** Blamed the callback and probe lines, inspected the
+  introducing commit, and checked ancestry against v5.11, v5.12-rc1, and
+  `HEAD`. Ran file-limited history, author, and subject searches,
+  checked the accessor definition, and read `MAINTAINERS`.
+- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read both
+  revisions and their replies. Direct web fetches of the mail failed, so
+  I retrieved the messages with `b4` and `lei`. Initial `lei` output and
+  limit options were rejected; corrected queries completed. Checked the
+  board-support commit, board DTS, and parent controller DTS from
+  OpenWrt source after the web viewer missed those pages.
+- **Phase 5:** No semcode tool was available. Traced platform probe, DT
+  enumeration, registration, setup, polarity handling, and message
+  transfer in local source. Checked the corresponding select-mask
+  pattern in the ath79 driver.
+- **Phase 6:** Verified the tag, Makefile version, blob identity, and
+  clean apply. Built the patched object in isolation and confirmed it
+  was a 32-bit big-endian MIPS32r2 ELF object. Its source hash matched
+  the candidate. The reviewed checkout files had no tracked
+  modifications.
+- **Phase 7:** Read the driver build rule, MIPS Kconfig, SPI maintainer
+  entry, binding, OF match table, and the latest 20 path-limited SPI
+  subsystem commits.
+- **Phase 8:** Checked the controller allocator’s default of one, both
+  registration bounds checks, the sysfs attribute permissions, and the
+  board’s CS1 flash description. These establish the trigger and loss of
+  access.
+- **Phase 9:** Read the checked-out stable rules, measured the
+  contextual diff, and checked the candidate’s mainline ancestry.
+  **Unverified:** electrical behavior on a physical switch running this
+  checkout, the number of affected users, and independent datasheet
+  confirmation of the author’s MMIO-only `CHIP_SEL` statement. The
+  verdict rests on the verified registration and register-state defects.
 
 **YES**
 
- drivers/platform/x86/asus-armoury.h | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ drivers/spi/spi-realtek-rtl.c | 36 +++++++++++++++++++++++------------
+ 1 file changed, 24 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/platform/x86/asus-armoury.h b/drivers/platform/x86/asus-armoury.h
-index 0e301d663d0c2..6dfe5ddfe4ac4 100644
---- a/drivers/platform/x86/asus-armoury.h
-+++ b/drivers/platform/x86/asus-armoury.h
-@@ -1056,6 +1056,20 @@ static const struct dmi_system_id power_limits[] = {
- 			.requires_fan_curve = true,
- 		},
- 	},
-+	{
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_NAME, "GA401IHR"),
-+		},
-+		.driver_data = &(struct power_data) {
-+			.ac_data = &(struct power_limits) {
-+				.ppt_pl1_spl_max = 80,
-+				.ppt_pl1_spl_min = 15,
-+				.ppt_pl2_sppt_max = 80,
-+				.ppt_pl2_sppt_min = 15,
-+			},
-+			.requires_fan_curve = true,
-+		},
-+	},
- 	{
- 		.matches = {
- 			DMI_MATCH(DMI_BOARD_NAME, "GA401Q"),
+diff --git a/drivers/spi/spi-realtek-rtl.c b/drivers/spi/spi-realtek-rtl.c
+index e1c40ff2e49d3..7b250b447abfd 100644
+--- a/drivers/spi/spi-realtek-rtl.c
++++ b/drivers/spi/spi-realtek-rtl.c
+@@ -18,7 +18,6 @@ struct rtspi {
+ #define RTL_SPI_SFCSR_CSB0		BIT(31)
+ #define RTL_SPI_SFCSR_CSB1		BIT(30)
+ #define RTL_SPI_SFCSR_RDY		BIT(27)
+-#define RTL_SPI_SFCSR_CS		BIT(24)
+ #define RTL_SPI_SFCSR_LEN_MASK		~(0x03 << 28)
+ #define RTL_SPI_SFCSR_LEN1		(0x00 << 28)
+ #define RTL_SPI_SFCSR_LEN4		(0x03 << 28)
+@@ -29,17 +28,31 @@ struct rtspi {
+ #define REG(x)		(rtspi->base + x)
+ 
+ 
+-static void rt_set_cs(struct spi_device *spi, bool active)
++static void rt_set_cs(struct spi_device *spi, bool level)
+ {
+ 	struct rtspi *rtspi = spi_controller_get_devdata(spi->controller);
+-	u32 value;
++	unsigned int cs = spi_get_chipselect(spi, 0);
++	u32 cs_mask, value;
++
++	switch (cs) {
++	case 0:
++		cs_mask = RTL_SPI_SFCSR_CSB0;
++		break;
++	case 1:
++		cs_mask = RTL_SPI_SFCSR_CSB1;
++		break;
++	default:
++		return;
++	}
+ 
+-	/* CS0 bit is active low */
+ 	value = __raw_readl(REG(RTL_SPI_SFCSR));
+-	if (active)
+-		value |= RTL_SPI_SFCSR_CSB0;
++
++	/* CSBx is active low */
++	if (level)
++		value |= cs_mask;
+ 	else
+-		value &= ~RTL_SPI_SFCSR_CSB0;
++		value &= ~cs_mask;
++
+ 	__raw_writel(value, REG(RTL_SPI_SFCSR));
+ }
+ 
+@@ -138,11 +151,9 @@ static void init_hw(struct rtspi *rtspi)
+ 	value |= RTL_SPI_SFCR_RBO | RTL_SPI_SFCR_WBO;
+ 	__raw_writel(value, REG(RTL_SPI_SFCR));
+ 
+-	value = __raw_readl(REG(RTL_SPI_SFCSR));
+-	/* Permanently disable CS1, since it's never used */
+-	value |= RTL_SPI_SFCSR_CSB1;
+-	/* Select CS0 for use */
+-	value &= RTL_SPI_SFCSR_CS;
++	/* CHIP_SEL is only used in MMIO mode; CSB0/CSB1 are active low. */
++	value = 0;
++	value |= RTL_SPI_SFCSR_CSB0 | RTL_SPI_SFCSR_CSB1;
+ 	__raw_writel(value, REG(RTL_SPI_SFCSR));
+ }
+ 
+@@ -171,6 +182,7 @@ static int realtek_rtl_spi_probe(struct platform_device *pdev)
+ 	ctrl->flags = SPI_CONTROLLER_HALF_DUPLEX;
+ 	ctrl->set_cs = rt_set_cs;
+ 	ctrl->transfer_one = transfer_one;
++	ctrl->num_chipselect = 2;
+ 
+ 	err = devm_spi_register_controller(&pdev->dev, ctrl);
+ 	if (err) {
 -- 
 2.53.0
 
