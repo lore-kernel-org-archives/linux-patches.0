@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870095;
-	b=xICM2G0azkMxQLG6Ee186W8QU4VktYbl/PtSKVUpq+KrXGFSxNjL3MOF1IJOQF3KSORg
-	 Ul3J5B2vZI1thLJ3gpeFPaJixIeCUdo4oS+jsEEuORbl/OH9F1WCrnc/gebcDqJMW117o
-	 AIaDkL1zpWXFMZCWCCRr4wGqFWntbkIGZETMgs6o8dsHQ6NQ4gtwaDrje0QLMcxK6Shz9
-	 ngOCCs6uCjkeMMK389tZ+5CWQ8prR5GqQGITHwI5vippB/rPI8mRjpjmwzNbOZUDZ+k5q
-	 iZ1yMAjAQa25BbozFXhARMkn6C9cttkBHiCBPitY4LgC5KPg/bPc0gpWFzfJ3YmU6qQ==
+	t=1797870097;
+	b=tX9X/poywuTUDCRYgYmr3N37wOvBnvPbSYH+Pk2zWQ7sGWhxAXsezDv+ocSR0wATZm5k
+	 9UtGwC3YlMmtJwEdaDHwhObcOC6cDu5dGc1EzYROkyj+q069YmeYN7sWgHegG57u9GLq4
+	 pdrcj6MjsFZpOI7fmwheAMslEvj5UMQDLC9V7Wl7ik1glQngt0VR5A8ZEjZQ3wXy6ORw4
+	 mN1ICXpuD32w3lg+/enOvzefoiOwDfBSvGUdZAfd0AZ/e9e1yEkYkIotioLny2Ut68DFG
+	 o7yD6qCyeR/8nZLfpsdSqYkKhXS1v3EFWBVRcNVng7Es+C5cm5a5rxzjKzUNoCqn3Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870095;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870097;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=H2TNmcrakf5PPNYmCpFU5YNCmiy688vOGBKseN7grMg=;
-	b=F8aFIfxIDIAiuSFB49AdIwSVISOQfNYW0ZNzDde1Zq2/URAWTpLoi48lKPZL2/GIo0hA
-	 vesPj0oZ8VWA6YQphKEXIUplb5t/KGxETYq8t+FV4I7gzs1JPN0UcQa3hnuzwpiqbLFzG
-	 ppCnug7etrLxL/4KolXppAyLWQyyQkxeu3m4uuLJ3kxHikcu8jW0l7JHUgyUswweuJAXP
-	 MvRJfhtifuhU/Zy7C9U9KW0uKFae/X/1GQ3DIA5d6yneNelM51yQg4m55X9ODu2GhmfdT
-	 Xf1nL3B1C4ojhY7Y8+NJju/dE2YJTs7Y//ocRCgexZJaiE41/1L4wqlpv2g2XylRWzg==
+	bh=zmuFpsbyecdg3XfVJyESonptrDNl5H+M20KPHbqXrKQ=;
+	b=EvZmCXtyHkavNzIHbcY05nu4H5rrbCSr0gr9YhR6Vc0g8q3e2jepC25ibUauB09kOAUK
+	 3L5wUOm+a2+NRw4mJYFHy71jFR/Zx6pA3UN+Qqd24hYZ1YntsiCgZYTHoLbfTOgZ+Q3rj
+	 dLStHxR6/AHfRyABTgGczR7kCaqDUlXl/IgDwYGrzoW7cV3z/Raec4iDLfjHPzp0IUU8J
+	 Ns7OMbvB2DG+TGHEJnQF0MDkhDAOAud1EF+096PyqW1pd6cd0hLEz1Zi85UyByzrA+4nT
+	 aswsT+uR8M6jzHwUyY2oHskrc9lI5MZkfvLD+mCsU9qXUAsgIGFIwBN/VmgIqzmJ54w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gcWhCmzi;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ldeeL9G5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40258606A333;
-	Mon, 21 Dec 2026 16:21:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC9C5606A31A;
+	Mon, 21 Dec 2026 16:21:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gcWhCmzi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A11271F000D9;
-	Mon, 21 Dec 2026 16:21:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ldeeL9G5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28F7F1F000D9;
+	Mon, 21 Dec 2026 16:21:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870095;
-	bh=H2TNmcrakf5PPNYmCpFU5YNCmiy688vOGBKseN7grMg=;
+	s=korg; t=1797870097;
+	bh=zmuFpsbyecdg3XfVJyESonptrDNl5H+M20KPHbqXrKQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gcWhCmziHtfMiY60TaQg73OP/EzGv9Qrjh5EvwISlFIKjIEHEtrXvekM0eccm5r+u
-	 3qgpmBz8FFk1CGuewU6Z4ibSPlBWoN/2mPrl4jqkPiSFUoW0z56Pa/KiGGwCz6q1cp
-	 X/K0nnmLN6Czqez0tm3vU0sP7XHmWhLJ3GYFfWqQ=
+	b=ldeeL9G5sY+fDFh+iWfEbXpjKTmIpsSRMyfbL/EhT62S5WYY+INMO3i3HJl0Gib5k
+	 GDzsWRM6FL84idkq9Ki22lCLVWny0w7qwufGKq40fYhHFTNogf6aMyzVG2TtulRH3I
+	 6CZr+K228ehVLe9Cct+VOG1Ydr17PSXbaldDU1OI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Krystian Kaniewski <krystianmkaniewski@gmail.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 272/336] net/sched: taprio: fix race between taprio_change() and advance_sched()
-Date: Mon, 21 Dec 2026 16:53:33 +0100
-Message-ID: <20261221155109.702498782@linuxfoundation.org>
+	Nikolai Dokutovich <ndokutovich@gmail.com>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Subject: [PATCH 6.18 299/336] uprobes: Fix 32-bit aliasing in valid_ref_ctr_vma()
+Date: Mon, 21 Dec 2026 16:54:00 +0100
+Message-ID: <20261221155110.321543757@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -68,66 +67,82 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+From: Nikolai Dokutovich <ndokutovich@gmail.com>
 
-[ Upstream commit 1bb44bc0dbf27e547fef6f82834ec8d56df5073f ]
+commit 0fbc0605e0fd10c7b867a21713d5335f66871235 upstream.
 
-advance_sched() picks the next entry under q->current_entry_lock, but
-writes the new expiry with hrtimer_set_expires() only after it has
-dropped the lock. taprio_change() calls taprio_start_sched() under the
-same lock, so on another CPU it can run before the callback takes the
-lock or after the callback drops it, until the expiry is written.
-taprio_start_sched() then reads the expiry that has just fired and
-queues the timer with it, in the past.
+valid_ref_ctr_vma() uses offset_to_vaddr().  offset_to_vaddr()
+evaluates the address in 64-bit loff_t, but returns unsigned long, so on
+32-bit kernels the result is truncated modulo 4 GiB.  A private writable
+VMA mapping the same inode at a file offset 4 GiB away from
+ref_ctr_offset can therefore alias into the VMA address range:
+valid_ref_ctr_vma() returns true for the wrong VMA, and update_ref_ctr()
+or delayed_ref_ctr_inc() updates an unrelated short in the wrong mapping
+instead of accounting the real reference-counter VMA.
 
-If hrtimer_start() comes first, advance_sched() changes the expiry of a
-queued timer from the old one to the end of the new entry. The timer
-keeps the place that the old expiry gave it, at the head of the queue
-of its clock base, so timers queued behind it with an earlier expiry
-wait until it expires. If the clock base also keeps the old expiry as
-its first one, every hrtimer interrupt on that CPU until then ends in
-the hang path of hrtimer_interrupt(). Otherwise hrtimer_start()
-replaces the new expiry with the old one, the callback runs again at
-once and the entry it has just started gets no time.
+Compare the page offset of ref_ctr_offset against the VMA page-offset
+range instead of forming a byte address.  Shifting vma_start_pgoff() into
+loff_t can overflow on 64-bit: a high-pgoff VMA can be created with
+mmap(), grown with mremap() and split with munmap() so that vm_pgoff
+reaches 2^51, wrapping the shift to LLONG_MIN.  Reject non-positive
+ref_ctr_offset values and compare u64 page offsets, which avoids both the
+32-bit truncation and the 64-bit overflow.
 
-Cancel the timer in taprio_change() before the schedule is changed.
-hrtimer_cancel() waits for a running callback, and only taprio_change(),
-which runs under RTNL, and the callback itself arm this timer. So
-taprio_start_sched() reads the expiry of the last callback, and the
-callback never writes the expiry of a queued timer. advance_sched()
-takes only current_entry_lock, which is not held at this point, and
-taprio_reset() already cancels this timer with qdisc_lock() held.
+Reproduced on a 32-bit i386 kernel with CONFIG_UPROBE_EVENTS=y: a uprobe
+at file offset 0 with ref_ctr_offset 0x100, and a file mapped privately
+executable at offset 0 and privately writable at pgoff 0x100000 (4 GiB).
+Before the fix, enabling the event increments the short at offset 0x100 in
+the high mapping from 0x1234 to 0x1235.  After the fix the value stays
+0x1234.
 
-Fixes: a3d43c0d56f1 ("taprio: Add support adding an admin schedule")
-Signed-off-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
-Link: https://patch.msgid.link/20261211120117.1091586-1-krystianmkaniewski@gmail.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Also tested on x86-64 with CONFIG_UPROBE_EVENTS=y: a private writable VMA
+moved to pgoff 2^51 via mmap(), mremap() and munmap() is not matched and
+enabling the event succeeds.
+
+Link: https://lore.kernel.org/all/20261215234716.26-1-ndokutovich@gmail.com/
+
+Fixes: 1cc33161a83d ("uprobes: Support SDT markers having reference count (semaphore)")
+Cc: stable@vger.kernel.org
+Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+[ 6.18.y keeps vma_start_pgoff() local to mm/interval_tree.c; use
+  vma->vm_pgoff directly; the page-offset check is otherwise identical. ]
+Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/sched/sch_taprio.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ kernel/events/uprobes.c |   21 ++++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
 
-diff --git a/net/sched/sch_taprio.c b/net/sched/sch_taprio.c
-index 289b3d66cef03..69ad0daee26bd 100644
---- a/net/sched/sch_taprio.c
-+++ b/net/sched/sch_taprio.c
-@@ -1976,6 +1976,14 @@ static int taprio_change(struct Qdisc *sch, struct nlattr *opt,
- 		if (admin)
- 			call_rcu(&admin->rcu, taprio_free_sched_cb);
- 	} else {
-+		/* advance_sched() sets the next expiry after it drops
-+		 * current_entry_lock. Stop the timer and wait for a running
-+		 * callback, so that taprio_start_sched() reads the latest
-+		 * expiry and no callback rewrites the expiry of a queued
-+		 * timer.
-+		 */
-+		hrtimer_cancel(&q->advance_timer);
-+
- 		setup_first_end_time(q, new_admin, start);
+--- a/kernel/events/uprobes.c
++++ b/kernel/events/uprobes.c
+@@ -279,14 +279,21 @@ static void delayed_uprobe_remove(struct
+ static bool valid_ref_ctr_vma(struct uprobe *uprobe,
+ 			      struct vm_area_struct *vma)
+ {
+-	unsigned long vaddr = offset_to_vaddr(vma, uprobe->ref_ctr_offset);
++	u64 ref_pgoff, pgoff;
  
- 		/* Protects against advance_sched() */
--- 
-2.53.0
-
+-	return uprobe->ref_ctr_offset &&
+-		vma->vm_file &&
+-		file_inode(vma->vm_file) == uprobe->inode &&
+-		(vma->vm_flags & (VM_WRITE|VM_SHARED)) == VM_WRITE &&
+-		vma->vm_start <= vaddr &&
+-		vma->vm_end > vaddr;
++	if (uprobe->ref_ctr_offset <= 0 || !vma->vm_file ||
++	    file_inode(vma->vm_file) != uprobe->inode ||
++	    (vma->vm_flags & (VM_WRITE | VM_SHARED)) != VM_WRITE)
++		return false;
++
++	/*
++	 * Compare page offsets instead of shifting vm_pgoff into a loff_t:
++	 * on 64-bit vm_pgoff can be large enough to overflow the shift.
++	 */
++	ref_pgoff = (u64)uprobe->ref_ctr_offset >> PAGE_SHIFT;
++	pgoff = vma->vm_pgoff;
++	return ref_pgoff >= pgoff &&
++	       ref_pgoff - pgoff < vma_pages(vma);
+ }
+ 
+ static struct vm_area_struct *
 
 
