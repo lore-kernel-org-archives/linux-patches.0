@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874928;
-	b=ARiZLnS1eYGCY4t2HtwzYWUye3sBY+un//IYjzUkow7EiSnW/gROgL6WG/YtbVWrjEu3
-	 cLlfYofG/T3384SAq50Qxcu8W+8drpf16GxmQTrPUXyIBasJ0HofrkcI0a37+3T9cSsok
-	 iEiHLj8fesQhOLFTE5lpMfhLtZGdVBRPAVHF8gAO/rWFJeC+cwuvNSWKiuZNyjqrtUX2E
-	 jDJGLqEVCFNU+ZPdoOdhyF+/5pvwlEwXBptJVy3ATLClamonDXMRYn2AthyNH5HgXjuZU
-	 GRsktDdUq340vf0u2CXaL1utRxYNOn1lFuYLdnePASRPJwugD9WnrivwULWyQpQ1J6w==
+	t=1797874930;
+	b=Ugm/cr5HhcIMOVhIPlwKNfiZcuILFgWjDR2OyWwpCkWDNEZ+BW1Iv4HxKv8m/+1e56pG
+	 UDAAmaCIut8udKXDOQUETnN/Nqeh5619oJGTo+uxjsxrgjYTUtpePDvz+RR1uAn4l2LCY
+	 VGTTP8aqF5GQDxVXxLWD2Hf2eti3TVsiCoQVwQCPt/YLIBcP2XGzA5M7IeLYLq9IgJJGi
+	 sHHBlSf9m2F2yTNfML6B2bnauRG1ywVJsy7nyAzDUs6Iwz5dEzvh+jgqi61RPkXe5Lw26
+	 kXOt83VZKbr1Kleaofk6bcLa2kL/o2IdW0xjC37FfPRYJXswjKva8so7SeHemBOiQng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874928;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874930;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=zc1NdvY0OTZAxhTo6NQ1UV6UkaUu+iODkuyfI7vMLRg=;
-	b=RYUL2AivYUgtC/hqt8AroP5YGaw2zM2xq4kTKe1JEX63/KDk/VdeFVAKvtV9IkR/QoSd
-	 C6mY9T+w+NS+Pa+NhFdZVAJHyQsxbCtJCBAW3wWprybRN+fLqrEADyNi8Snlp/iOhAftM
-	 r2mdDReX2O71afqSo68SAezR8w5RyMzQSj0sfoq6qBRraBCQFKTJFHYLBoPGC8+zSsltg
-	 vNXEzowXm0eFPuSL96dNN3eIivQQIdh7eephhYvi0HxexTsY3WTYH/7Vf30/Q/ZNRDx0G
-	 xbAl47EMhVXzRj8lNFq88RrkdtPk7oypsLqu1r4vXWNlOfy0m+O9Sa58Kvhbge9bPbQ==
+	bh=Ykrc+wQ1Afs8w6Y2M49bHdQ4sA06pXrkcbtcrEcCyzg=;
+	b=aecY/SZG7MDFCSj3XRP3cM5zXGc7Bp2gM+VBOYH50Mqi8HHTf3kXoHDjq0Ryo1HEZ1JB
+	 Ynx6eQ1x/8/hKnMkTaA11J87Bvxg8SutCtBqvwZI+2ie2KmCygQSTn9FoL/dUtp4aDt7C
+	 WSr052CHWDTkcFAg1p85CIz/vCPg7YSBXOBNj+jDniMZPSd6PUk0uOtukufJHn9SI+O6w
+	 P5LHnyu/HZ1NcjEa4IRzGhuCt+9LUxrlwlU9vI5mQwn38AUQ5ePQoFd/iZXK+YLMM1WKN
+	 FAWSQT61gOCXtgFPYSsRkTcSxqFkeQx+o7R3wMmzX88KT4i1yRTBUl3WOe6cKOn7hyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kcl81QNN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nljFUen9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1EB460C218C;
-	Mon, 21 Dec 2026 17:42:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEE1F60730CA;
+	Mon, 21 Dec 2026 17:42:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kcl81QNN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57B371F000DA;
-	Mon, 21 Dec 2026 17:42:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nljFUen9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 056D21F000DA;
+	Mon, 21 Dec 2026 17:42:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874928;
-	bh=zc1NdvY0OTZAxhTo6NQ1UV6UkaUu+iODkuyfI7vMLRg=;
+	s=k20260515; t=1797874930;
+	bh=Ykrc+wQ1Afs8w6Y2M49bHdQ4sA06pXrkcbtcrEcCyzg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kcl81QNNYjWr/lr422OBarg+zF9gy8eR0IUylsiihbTJpydBl5ZvVevoxgRLY9V5N
-	 l0N0RPt8q1frhYG39juPV/tHg4WKfa9VFZuHTislCRwxhCkMfEXUh/udBdfVxQY97/
-	 62Oo0/VBhqdrqdPpUFOX8hYKfKfhhhn4c2rPEUpp7+rMWR+gKWCI3f0AaeEvXCQrB0
-	 a0dD3ME3klFMEsHIkeLD4sgXZGGRrrRMHUZzrFPTtaKFjyTK146hAM2hFR+ve3WFNX
-	 VZur+5C3WeR7BtIOYGeJMECNxECZPWM1WHwRULCoeT0UffNRHuFRz/evqgo7zIZf2B
-	 JWuuT6S5qUZ0g==
+	b=nljFUen9ZTXmw/dviPM2AZvG3Ta4hMR1FJQol+v9hY/bRu7sLAKMdLbCskm4Qjbg6
+	 pONh/OOBmXEYBfcjac0/dbS71WxX1eZic7v3wu3EGBFNnI9rIX8Wt3l/2zSOBvHAF9
+	 zxXWZiHy83YVugy7dix0VekxbCsl8pmsq2p1GEYv5TEPW9Fq97Dolrv3cYvykozCcE
+	 SZUGu0jN/Z6ZKWBXrdo+esPsiEm5uxG3WbemdXr3OmNv2giR2a6ORAe1UbQb0U/AL3
+	 Ulk6hJAeMPyfVZmAK0W7XGd0C99YtJQTcxrx+T9rucyocMqmxYeS1b/eXWVTbLBOwn
+	 61AxPbXCkY88A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Breno Leitao <leitao@debian.org>,
-	Oleg Nesterov <oleg@redhat.com>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+Cc: luyuantao <luyuantao@kylinos.cn>,
+	Javier Martinez Canillas <javierm@redhat.com>,
+	Jocelyn Falempe <jfalempe@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	viro@zeniv.linux.org.uk,
-	linux-fsdevel@vger.kernel.org,
+	maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	tzimmermann@suse.de,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] splice: pass a poll key when waking pipe readers and writers
-Date: Mon, 21 Dec 2026 12:04:18 -0500
-Message-ID: <20261221171316.1184659-943-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] drm/panic: Fix the loop that causes kmsg to not display correctly
+Date: Mon, 21 Dec 2026 12:04:19 -0500
+Message-ID: <20261221171316.1184659-944-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,322 +75,257 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Breno Leitao <leitao@debian.org>
+From: luyuantao <luyuantao@kylinos.cn>
 
-[ Upstream commit 5045900e1bc444192835838a4d1522288a755818 ]
+[ Upstream commit b537d87d2632c9a72afa08755b2de89a5b3ab70f ]
 
-wakeup_pipe_readers() and wakeup_pipe_writers() wake the pipe wait queues
-with a NULL key.  ep_poll_callback() and pollwake() only filter on the
-registered event mask when a key is supplied, so every epoll, poll() and
-select() waiter on the pipe is woken, whether or not it asked for the
-event that occurred.
+When kmsg_buf completes drawing the screen and yoffset is less than 0,
+kmsg_dump_get_buffer continues to obtain the buffer. This potential loop
+may cause panic_flush not to be executed immediately or even not to be
+executed at all, resulting in a garbled screen display instead of normal
+logs
 
-anon_pipe_read() and anon_pipe_write() already pass EPOLLIN | EPOLLRDNORM
-and EPOLLOUT | EPOLLWRNORM when waking the same wait queues.  Do the same
-here.
+So, the loop should be exited immediately after drawing kmsg_buf
 
-This is not visible in common pipe use: ordinary pipelines move data with
-read()/write(), which already passes the key.
-
-While here, both helpers open-code wq_has_sleeper(); use it instead.
-
-Signed-off-by: Breno Leitao <leitao@debian.org>
-Link: https://patch.msgid.link/20260916-b4-splice-poll-key-v2-1-da9ff83469c3@debian.org
-Acked-by: Oleg Nesterov <oleg@redhat.com>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Signed-off-by: luyuantao <luyuantao@kylinos.cn>
+Acked-by: Javier Martinez Canillas <javierm@redhat.com>
+Reviewed-by: Jocelyn Falempe <jfalempe@redhat.com>
+Link: https://patch.msgid.link/20260126100732.365-1-luyuantao01@163.com
+Signed-off-by: Jocelyn Falempe <jfalempe@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `5045900e1bc4` to the checked-out Linux v7.3.6 tree
-(`1a0388846138`).** A splice wakeup can be consumed by an
-`EPOLLEXCLUSIVE` waiter that cannot use the event. The waiter that
-actually requested readiness can then time out while the pipe remains
-ready. I observed this for both readers and writers. The patch applies
-cleanly and supplies the event masks that let the kernel wake the
-interested waiter.
+I'm recommending YES for 7.3.6. The commit is upstream as b537d87d2632c
+(in v7.4-rc). It is a one-line, risk-free fix: once the kmsg panic
+screen is full, the kernel keeps walking the rest of the log buffer for
+nothing, and that walk delays the screen flush. A later fix to the same
+loop is already in this tree, and this one applies cleanly.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-- **1.1 Record:** Subsystem `splice`, action `pass`. The stated intent
-  is to identify read and write readiness when waking a pipe wait queue.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Breno Leitao
-  <leitao@debian.org>`, `Link:
-  https://patch.msgid.link/20260916-b4-splice-poll-
-  key-v2-1-da9ff83469c3@debian.org`, `Acked-by: Oleg Nesterov
-  <oleg@redhat.com>`, and `Signed-off-by: Christian Brauner (Amutable)
-  <brauner@kernel.org>`. There are no reporter, tester, `Fixes:`, or
-  stable trailers. [Original
-  submission](https://patch.msgid.link/20260916-b4-splice-poll-
-  key-v2-1-da9ff83469c3@debian.org)
-- **1.3 Record:** The author describes unnecessary wakeups. A `NULL` key
-  bypasses event-mask filtering in epoll, poll, and select. Ordinary
-  pipe reads and writes already supply the direction. The message gives
-  no affected release, reproducer, or measured impact.
-- **1.4 Record:** There is a correctness fix behind that description.
-  With exclusive epoll waiters, waking the wrong waiter can exhaust the
-  queue’s single wakeup before the matching waiter is visited. This
-  finding comes from the local code and the runtime test below. [Epoll
-  callback](/home/sasha/linux-cve/fs/eventpoll.c:1545) · [Wait-queue
-  stopping condition](/home/sasha/linux-cve/kernel/sched/wait.c:112)
+**Step 1.1. Record:** The subsystem is `drm/panic`. The verb is "Fix".
+The claimed intent is to stop the kmsg panic-screen loop once the screen
+is full, so the panic flush runs promptly.
 
-### Phase 2 — Diff
+**Step 1.2. Record:**
+- Acked-by: Javier Martinez Canillas (Red Hat, DRM developer).
+- Reviewed-by: Jocelyn Falempe (author of drm_panic).
+- Link: patch.msgid.link/20260126100732.365-1-luyuantao01@163.com.
+- Signed-off-by: the author, then Jocelyn Falempe, who committed it.
+- There is no Fixes:, Reported-by:, Tested-by: or Cc: stable tag.
 
-- **2.1 Record:** One file, `fs/splice.c`, with 6 insertions and 6
-  deletions across two static helpers.
-- **2.2 Record:** `wakeup_pipe_readers()` changes its `NULL` key to
-  `EPOLLIN | EPOLLRDNORM`. `wakeup_pipe_writers()` changes its key to
-  `EPOLLOUT | EPOLLWRNORM`. Both changes are on normal data-transfer
-  paths. [Reader helper](/home/sasha/linux-cve/fs/splice.c:178) ·
-  [Writer helper](/home/sasha/linux-cve/fs/splice.c:414)
-- **2.3 Record:** The bug is wakeup selection. With a `NULL` key and a
-  sleeping exclusive epoll instance, `ep_poll_callback()` can return `1`
-  even for a nonmatching registration. The wait-queue walker then stops.
-  With a directional key, the nonmatching exclusive callback returns
-  `0`, allowing the walk to reach the matching registration. [Mask
-  filter](/home/sasha/linux-cve/fs/eventpoll.c:1519) · [Zero-key
-  case](/home/sasha/linux-cve/fs/eventpoll.c:1556)
-- **2.4 Record:** Regression risk is low. Both wake macros request one
-  exclusive wakeup in `TASK_INTERRUPTIBLE`. The local `wq_has_sleeper()`
-  performs the same `smp_mb()` and `waitqueue_active()` check as the
-  open-coded sequence. The isolated helper test also verified the queue,
-  wake count, and `SIGIO` arguments in both directions. [Wait helpers
-  and macros](/home/sasha/linux-cve/include/linux/wait.h:151)
+**Step 1.3. Record:** Once `yoffset < 0` (screen full), the outer loop
+keeps calling `kmsg_dump_get_buffer()`. The commit says this can stop
+`panic_flush` from running promptly, or at all, which leaves a garbled
+screen instead of the log. No stack trace and no version information are
+given.
 
-### Phase 3 — Git history
+**Step 1.4. Record:** This is an explicit fix, not one disguised as a
+cleanup. The bug is an unbounded amount of useless work in the panic
+path.
 
-- **3.1 Record:** Blame attributes the current split-queue wake calls to
-  `0ddad21d3e99`, first present in v5.6. The unkeyed behavior goes back
-  to the original splice implementation, `5274f052e7b3`, in v2.6.17. The
-  exclusive-waiter consequence became possible with `df0108c5da56` in
-  v4.5. That release had both the unkeyed splice helpers and the
-  exclusive callback’s zero-key path.
-- **3.2 Record:** There is no `Fixes:` target. I checked the introducing
-  commits and release boundaries directly.
-- **3.3 Record:** Recent local changes to `fs/splice.c` include
-  `f84674a6ddb5` for a `tee()` retry and `9802608232a6` for file-
-  position handling. Neither changes these helpers. The candidate was
-  submitted as a single patch.
-- **3.4 Record:** Breno Leitao is a prior pipe contributor. Local
-  history includes `f7f4665dc520` on per-pipe page pools and
-  `212ed884a1ae` on `anon_pipe_write()`. Christian Brauner is a listed
-  VFS maintainer. [VFS maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:10061)
-- **3.5 Record:** No prerequisite was identified. Both target queues,
-  the keyed wake macro, the mask definitions, and `wq_has_sleeper()` are
-  available in this checkout. The patched translation unit compiled
-  against its headers.
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing lists
+**Step 2.1. Record:** One file, `drivers/gpu/drm/drm_panic.c`, changes
+by +2/-1, all in `draw_panic_screen_kmsg()`. It is a surgical change.
 
-- **4.1 Record:** `b4 dig` matched the commit to v2 by patch ID and
-  found v1 and v2. Oleg Nesterov acknowledged v1 and suggested
-  `wq_has_sleeper()`. Breno incorporated that suggestion in v2.
-  Christian Brauner recorded the upstream VFS application. Neither
-  retrieved thread contains an objection or stable nomination. [Oleg’s
-  review](https://lore.kernel.org/all/aqp2CcOnuVEeRV8L@redhat.com/) ·
-  [V2 thread](https://lore.kernel.org/all/20260916-b4-splice-poll-
-  key-v2-1-da9ff83469c3@debian.org/)
-- **4.2 Record:** `b4 dig -w` identified Alexander Viro, Christian
-  Brauner, Jan Kara, Mateusz Guzik’s `mjguzik@gmail.com` address, Oleg
-  Nesterov, `linux-fsdevel`, `linux-kernel`, and Meta’s kernel team
-  among the recipients. Oleg supplied the recorded acknowledgment.
-- **4.3 Record:** The `Link:` points to the patch. Neither revision
-  contains an independent user report or deployment count. The
-  exclusive-waiter result below is from this review.
-- **4.4 Record:** Breno separately submitted `b76721a82cbe`, which keys
-  the writer wakeup after `pipe_resize_ring()`. That change affects
-  `fs/pipe.c` and is independent of the splice helpers. [Resize
-  submission](https://patch.msgid.link/20260916-pipe-resize-poll-
-  key-v1-1-0f8f04f7dd5e@debian.org)
-- **4.5 Record:** The stable-list search found an unrelated cachefiles
-  patch using similar wording. I found no stable-specific discussion of
-  this splice change. Direct archive-page requests failed, so this is a
-  search result, not a claim of exhaustive coverage.
+**Step 2.2. Record:**
+- **Before:** the outer `while (kmsg_dump_get_buffer(...))` runs until
+  the whole log buffer has been read, back to `clear_seq`. Once `yoffset
+  < 0`, the inner loop (`while (start > kmsg_buf && yoffset >= 0)`)
+  draws nothing, so every later iteration is wasted.
+- **After:** the outer loop checks `yoffset >= 0` before fetching the
+  next chunk. Drawing output is identical; only the wasted fetches are
+  skipped.
 
-### Phase 5 — Code semantics
+**Step 2.3. Record:** This is a logic/termination bug that costs a lot
+of time. `kmsg_dump_get_buffer()` calls `find_first_fitting_seq()`
+(kernel/printk/printk.c:1539). That function walks every record from
+`cur_seq` to `next_seq` twice on each call, and each call moves back by
+only about one buffer's worth of records. Reading the whole buffer is
+therefore O(n²/k), where n is the number of log records and k the
+records per buffer. It runs on every kmsg panic screen once the log is
+longer than one screen, which is almost always the case after a panic.
+With a large `log_buf_len` this becomes a very long stall in panic
+context, before the flush and before the reboot timer starts.
 
-- **5.1 Record:** The modified functions are `wakeup_pipe_readers()` and
-  `wakeup_pipe_writers()`.
-- **5.2 Record:** The reader helper has four direct callers:
-  `splice_file_to_pipe()`, `vmsplice_to_pipe()`,
-  `splice_pipe_to_pipe()`, and `link_pipe()`. The writer helper also has
-  four: `splice_from_pipe_next()`, `splice_from_pipe_end()`,
-  `splice_to_socket()`, and `splice_pipe_to_pipe()`.
-  `splice_to_socket()` calls it at two sites. [Transfer
-  paths](/home/sasha/linux-cve/fs/splice.c:1280)
-- **5.3 Record:** The helpers check for sleepers, invoke the
-  interruptible wakeup, and call `kill_fasync()`. Ordinary blocking pipe
-  reads and writes use a default wake function that ignores the poll
-  key. Poll and epoll callbacks inspect it. [Default wake
-  function](/home/sasha/linux-cve/kernel/sched/core.c:7628) · [Poll
-  callback](/home/sasha/linux-cve/fs/select.c:208)
-- **5.4 Record:** The tested path is `splice()` → `__do_splice()` →
-  `do_splice()` → `splice_pipe_to_pipe()`. A successful transfer wakes
-  readers of the destination. Consuming a source buffer can also wake
-  writers of the source. `pipe_poll()` registers wait queues by file
-  access mode, so a hangup-only registration can be on the same queue as
-  a readiness registration. [Pipe-to-pipe wakeups](/home/sasha/linux-
-  cve/fs/splice.c:1839) · [Pipe poll registration](/home/sasha/linux-
-  cve/fs/pipe.c:734)
-- **5.5 Record:** `anon_pipe_read()` and `anon_pipe_write()` already use
-  the proposed masks. Last-endpoint close has a separate wake-all path
-  for hangup and error transitions. [Ordinary read](/home/sasha/linux-
-  cve/fs/pipe.c:475) · [Ordinary write](/home/sasha/linux-
-  cve/fs/pipe.c:670) · [Pipe release](/home/sasha/linux-
-  cve/fs/pipe.c:808)
+**Step 2.4. Record:** The fix is obviously correct. When `yoffset < 0`,
+the inner loop is already a no-op, so skipping the fetch cannot change
+what is drawn. I see no regression risk.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-- **6.1 Record:** `git describe --exact-match HEAD` returned `v7.3.6`.
-  Both unkeyed calls are present in the checked-out source.
-- **6.2 Record:** `git apply --check --verbose` passed. The original
-  diff also applied without adjustment to a temporary copy of
-  `HEAD:fs/splice.c`. Both original and patched source compiled.
-- **6.3 Record:** Local file history and direct inspection found no
-  equivalent fix. The earlier splice wait rework, `472e5b056f00`,
-  addressed a different wait race. Both helpers still pass `NULL` at
-  this HEAD.
+**Step 3.1. Record:** `git blame` puts the loop in 54034bebb22fd4
+("drm/panic: Add a kmsg panic screen"), merged for v6.11. That code is
+in this tree.
 
-### Phase 7 — Subsystem
+**Step 3.2. Record:** The commit has no Fixes: tag. The effective origin
+is 54034bebb22f, which is present here.
 
-- **7.1 Record:** **CORE** — VFS pipe and splice infrastructure. Splice
-  is built into the filesystem core. The exclusive epoll case requires
-  `CONFIG_EPOLL`, which is enabled in the local configuration.
-  [Filesystem build rules](/home/sasha/linux-cve/fs/Makefile:15) ·
-  [Epoll configuration](/home/sasha/linux-cve/init/Kconfig:1912)
-- **7.2 Record:** The last 20 local `fs/` commits show active
-  maintenance, including the `tee()` retry. Blame dates the affected
-  wake calls to 2019.
+**Step 3.3. Record:**
+- The commit is standalone.
+- Upstream order is b537d87d2632c ("Fix the loop…") followed by
+  1ba6405638439 ("Fix kmsg screen hang on a long log line", Cc: stable).
+- This tree already carries 1ba64… as 5a9230cfe7b5d. That fix enlarged
+  `kmsg_buf` to a static 2048 bytes and added `if (!kmsg_len) break;`.
+- So 7.3.6 has the later fix to this loop but not the earlier one.
 
-### Phase 8 — Impact and risk
+**Step 3.4. Record:** The author has no other drm commits; this is a
+one-off contribution. It was reviewed and committed by Jocelyn Falempe,
+who wrote drm_panic.
 
-- **8.1 Record:** The affected population is applications that combine
-  splice-family pipe transfers with event waiters. The demonstrated loss
-  requires competing exclusive registrations.
-- **8.2 Record:** I ran the test as UID 1000 with no effective
-  capabilities on the running `7.3.4+deb14-amd64` host. Two epoll
-  instances watched the same pipe endpoint. The first requested hangup
-  and the second requested the relevant readiness event, both with
-  `EPOLLEXCLUSIVE`. Both threads were confirmed asleep in
-  `do_epoll_wait` before each transfer. Linux documents this flag
-  combination. [epoll_ctl(2)](https://man7.org/linux/man-
-  pages/man2/epoll_ctl.2.html)
-- **8.3 Record:** **HIGH for the affected application.** The matching
-  waiter can miss the only notification and remain asleep while it could
-  make progress. The observed failure was a 280 ms timeout. An
-  independent zero-timeout `poll()` confirmed readiness after every
-  splice trial.
+**Step 3.5. Record:** It has no dependencies. `git apply --check`
+against HEAD succeeds ("Hunk #1 succeeded at 573 (offset 3 lines)").
 
-| Pipe transition | Splice trials delivering the matching event |
-Ordinary read/write controls delivering it |
-|---|---:|---:|
-| Empty pipe received one byte → readable | 0 of 3 | 3 of 3 |
-| Full pipe released one page → writable | 0 of 3 | 3 of 3 |
+## Phase 4: Mailing list
 
-- **8.4 Record:** Benefit is high for the affected waiters and
-  regression risk is low. The change fixes both demonstrated directions
-  with established masks. Deployment frequency is unknown.
+**Step 4.1. Record:** `b4 dig -a` found two revisions on 2026-01-26:
+- In v1 the author fixed the loop differently. Jocelyn agreed: "You're
+  right, the loop should stop when the screen is filled". She asked for
+  the `while (yoffset >= 0 && kmsg_dump_get_buffer(...))` form.
+- v2 uses that form and is what was committed.
+- No NAKs. Jocelyn said she would push it to drm-misc-next, so it was
+  routed as a normal change rather than as a fix.
 
-### Phase 9 — Synthesis
+**Step 4.2. Record:** It was reviewed by the drm_panic author (Reviewed-
+by) and acked by Javier Martinez Canillas. It went to dri-devel.
 
-- **9.1 Record:** Evidence for backporting includes a reproducible
-  missed event, the exact stopping condition in the target kernel, a
-  clean application, and successful tests of both patched helpers. The
-  limiting evidence is that the end-to-end test ran on the host kernel.
-  The exact v7.3.6 source was compiled and tested in isolation with
-  wakeup and `SIGIO` test doubles. A full patched v7.3.6 boot remains
-  unverified.
-- **9.2 Record:** The six requested stable criteria are assessed below.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:5)
+**Step 4.3. Record:** There is no separate bug report and no reporter.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Established masks, local
-callback trace, compiled before/after helper tests, and runtime controls
-|
-| Fixes a real user-visible bug | PASS | The matching waiter timed out
-with independently confirmed readiness |
-| Important issue | PASS | A missed notification can stall an
-application waiting for pipe I/O |
-| Small and contained | PASS | Two static helpers in one file, +6/−6 |
-| No new feature or API | PASS | Uses the existing poll-key wakeup
-interface |
-| Applies to this tree | PASS | Original diff applied cleanly and
-patched source compiled |
+**Step 4.4. Record:** It is a single patch, not part of a series.
 
-- **9.3 Record:** No exception category is needed. The change qualifies
-  as a functional bug fix.
-- **9.4 Record:** Backport the upstream diff unchanged to this checkout.
+**Step 4.5. Record:** A `lei` search of mail addressed to stable for
+this subject found nothing.
 
-### Verification
+## Phase 5: Code semantics
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the subject in path-limited upstream history and read the
-full commit body and trailers with `git show`. |
-| 2 | Inspected both hunks, `--numstat`, the wait macros, the barrier
-implementation, and the exclusive wake-loop return condition. |
-| 3 | Ran line-limited blame, inspected introducing commits, checked
-release ancestry with `git merge-base --is-ancestor`, and searched file
-and author history with path limits. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read both revision threads
-and searched for sibling patches and stable discussion. Direct web
-fetches and the initial `lei` query were inconclusive. The `b4`
-mailboxes supplied the review evidence. |
-| 5 | Traced callers, callees, syscall entry points, wait registration,
-readiness rechecks, and sibling wakeups in source. No semcode tool was
-available. |
-| 6 | Verified the exact tag, clean patch application, and absence of an
-equivalent target change. Compiled both forms of `fs/splice.c`. The
-isolated tests checked both queues, empty and active, including key,
-task mode, exclusive count, and `SIGIO`. Both forms passed their
-expected results and rejected the opposite key expectations. |
-| 7 | Checked `MAINTAINERS`, `fs/Makefile`, Kconfig, the local
-`.config`, and the last 20 local `fs/` commits. |
-| 8 | Ran 12 bounded trials, checked both threads’ wait channels before
-transfer, recorded the epoll results, and independently polled the pipe
-afterward. |
-| 9 | Compared those results with the checked-out stable rules.
-Production incidence and end-to-end behavior on a booted patched v7.3.6
-kernel remain unverified. |
+**Step 5.1. Record:** The only function modified is
+`draw_panic_screen_kmsg()`.
+
+**Step 5.2. Record:** It is called only from the panic-screen dispatch
+(`drm_panic.c:892`) when `panic_screen` is `kmsg`. That dispatch runs
+from the drm_panic kmsg dumper during `panic()`.
+
+**Step 5.3. Record:** The key callees are `kmsg_dump_get_buffer()` and
+`find_first_fitting_seq()`, both O(n) per call over the remaining
+records, plus `draw_line_with_wrap()`.
+
+**Step 5.4. Record:** The path is reached on any panic or oops-to-panic
+when the kmsg screen is selected. That screen is opt-in: the Kconfig
+default is "user", and it can be changed with `drm.panic_screen=kmsg` or
+through sysfs.
+
+**Step 5.5. Record:** The inner loop already has the same `yoffset >= 0`
+guard; the fix applies it to the outer loop as well.
+
+## Phase 6: This tree (v7.3.6)
+
+**Step 6.1. Record:** The buggy loop exists in this tree at
+`drivers/gpu/drm/drm_panic.c:576` and has been there since v6.11.
+
+**Step 6.2. Record:** The patch applies cleanly with a 3-line offset.
+
+**Step 6.3. Record:** b537d87d2632c is not an ancestor of HEAD. The
+related long-log-line fix (5a9230cfe7b5d) is present, does not conflict,
+and stays correct with this change.
+
+## Phase 7: Subsystem
+
+**Step 7.1. Record:** The code is the DRM panic handler, the graphical
+panic output. Its criticality is IMPORTANT for users who enable the kmsg
+screen.
+
+**Step 7.2. Record:** The subsystem is actively developed and has had a
+steady stream of fixes in 7.3.y.
+
+## Phase 8: Impact and risk
+
+**Step 8.1. Record:** Users affected are those with `DRM_PANIC` and the
+kmsg panic screen enabled.
+
+**Step 8.2. Record:** The trigger is every kmsg panic screen once the
+log is longer than one screen, which is essentially always. The cost
+grows quadratically with log buffer size. Users cannot trigger it
+without first causing a panic.
+
+**Step 8.3. Record:** The failure mode is a long stall in panic context
+with IRQs off. That delays or stops the flush (the screen stays garbled
+or blank) and delays later dumpers and the reboot. Severity is MEDIUM-
+HIGH for panic-path reliability.
+
+**Step 8.4. Record:** The benefit is moderate. The risk is close to
+zero: one condition, with drawing output unchanged.
+
+## Phase 9: Synthesis
+
+**For backporting:**
+- It is a real defect, confirmed by reading printk's O(n) per-call cost.
+- It affects every kmsg panic screen.
+- It is a trivially correct one-liner, reviewed by the subsystem author.
+- It applies cleanly.
+- The sibling fix to the same loop (1ba64…) is already in this tree.
+
+**Against backporting:**
+- The kmsg screen is opt-in.
+- There is no reported user crash.
+- The maintainer routed it to drm-misc-next rather than to fixes.
+
+**Unresolved:** I did not measure the real-world stall time.
+
+**Stable rules checklist:**
+
+1. Obviously correct: PASS.
+2. Fixes a real bug: PASS.
+3. Important: PASS (panic output may never be flushed).
+4. Small: PASS (+2/-1).
+5. No new feature: PASS.
+6. Applies: PASS.
+
+**Exception categories:** none apply.
+
+## Verification
+- [Phase 1] Read the full upstream commit b537d87d2632c and its tags
+  (Acked-by Javier, Reviewed-by Jocelyn, no Fixes:).
+- [Phase 2] Read `kmsg_dump_get_buffer()` and `find_first_fitting_seq()`
+  in kernel/printk/printk.c. Each call walks all remaining records
+  twice, which confirms the quadratic waste after the screen fills.
+- [Phase 3] `git blame`: the loop comes from 54034bebb22fd4, which `git
+  describe --contains` places in the drm-next-2024-07-18 merge (v6.11).
+- [Phase 3] `git show 5a9230cfe7b5d`: the long-log-line fix is already
+  in 7.3.6, and upstream it comes after b537.
+- [Phase 3] `git merge-base --is-ancestor`: b537 is not in HEAD. `git
+  describe --contains` gives next-20261020, so it went into v7.4-rc.
+- [Phase 4] `b4 dig -a` found v1 and v2. The thread mbox shows Jocelyn
+  asking for the v2 form, her Reviewed-by, and her plan to apply it to
+  drm-misc-next. No NAKs.
+- [Phase 4] `lei` search of mail addressed to stable found no prior
+  discussion.
+- [Phase 5] Kconfig default for `DRM_PANIC_SCREEN` is "user", so the
+  kmsg screen is opt-in. The only caller is `drm_panic.c:892`.
+- [Phase 6] `git apply --check` succeeds on 7.3.6 (offset 3 lines).
+- UNVERIFIED: how long the stall actually is on real systems with large
+  `log_buf_len`.
 
 **YES**
 
- fs/splice.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/drm_panic.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/fs/splice.c b/fs/splice.c
-index facf72ca9c5eb..a4de1c28b5f77 100644
---- a/fs/splice.c
-+++ b/fs/splice.c
-@@ -177,9 +177,9 @@ static const struct pipe_buf_operations user_page_pipe_buf_ops = {
+diff --git a/drivers/gpu/drm/drm_panic.c b/drivers/gpu/drm/drm_panic.c
+index 1dca0b05e9240..d8afb63c2eeab 100644
+--- a/drivers/gpu/drm/drm_panic.c
++++ b/drivers/gpu/drm/drm_panic.c
+@@ -573,7 +573,8 @@ static void draw_panic_screen_kmsg(struct drm_scanout_buffer *sb)
+ 	drm_panic_fill(sb, &r_screen, bg_color);
  
- static void wakeup_pipe_readers(struct pipe_inode_info *pipe)
- {
--	smp_mb();
--	if (waitqueue_active(&pipe->rd_wait))
--		wake_up_interruptible(&pipe->rd_wait);
-+	if (wq_has_sleeper(&pipe->rd_wait))
-+		wake_up_interruptible_poll(&pipe->rd_wait,
-+					   EPOLLIN | EPOLLRDNORM);
- 	kill_fasync(&pipe->fasync_readers, SIGIO, POLL_IN);
- }
- 
-@@ -413,9 +413,9 @@ EXPORT_SYMBOL(nosteal_pipe_buf_ops);
- 
- static void wakeup_pipe_writers(struct pipe_inode_info *pipe)
- {
--	smp_mb();
--	if (waitqueue_active(&pipe->wr_wait))
--		wake_up_interruptible(&pipe->wr_wait);
-+	if (wq_has_sleeper(&pipe->wr_wait))
-+		wake_up_interruptible_poll(&pipe->wr_wait,
-+					   EPOLLOUT | EPOLLWRNORM);
- 	kill_fasync(&pipe->fasync_writers, SIGIO, POLL_OUT);
- }
+ 	kmsg_dump_rewind(&iter);
+-	while (kmsg_dump_get_buffer(&iter, false, kmsg_buf, sizeof(kmsg_buf), &kmsg_len)) {
++	while (yoffset >= 0 && kmsg_dump_get_buffer(&iter, false, kmsg_buf,
++	       sizeof(kmsg_buf), &kmsg_len)) {
+ 		char *start;
+ 		char *end;
  
 -- 
 2.53.0
