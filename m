@@ -1,60 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874571;
-	b=g5D65ookW+GEjvXcNMC8PtiH2qo7MH7OiOAb2QxrZtC11hG/6f8q2SF3ZXlRAIshOfhI
-	 5OFDosdIeXyDVLJtgaIVrJqqmR/rnabLsLHzDqfBw0pjaZyhlM5tr+OcFUEV8FC7ej6m7
-	 VmikvLU6yDKqvkDBjlJUxdIbZM3bcnnPaRkAtrPjmLZgfCG5I8CVPmGbQ1tm8B6htYHMf
-	 V8z7yD7cCAzQtISNU1IgklBkyfJa+U6uIxbEvlfCICn+cB7yNAlXqh1RnQjMFPXkMJzyJ
-	 ybJ4qjudKTuDgpXtQhsXX+2M6qY9aqFR9mks9t6pKNlcMOkPdCLZZIu9iFbvLYHpjYQ==
+	t=1797874573;
+	b=jHrQNDyq/f7lb8bhzpUF7OwERMHqIl5YTIl+7e7zTSjmYZVt0Nkul+e/kj3HqT1AfXpo
+	 oWnLVoJyQ0yuFXOX2Oq09+puJ1IvJY1anoADC9rFF3JF06O38dJdejIk2z5Q28dbk5FGm
+	 PkpFCVxFbaZm1QQMQYJp6behaaJ5nNUoofFa+XnWkPiJ/mJSm+qEvhFj10BpYO2JJEPY8
+	 2aq0uLXmpojlmdP8CI1/GjZZo2VUXQUsejfR9tyzmNo2Rf8U0zfBwZwjZa9kxGHJztK4w
+	 So659sZe5ZNUki5RGnt8/YoCAU18OLnc1ZjhGIGvKbnlQWUR4YyGmsJ3LTBsf90hFmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874571;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874573;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=JEFCK3EURNqAM9u97SphSHqWjmgX74MNAURkUKs5rd8=;
-	b=fntOHNBYTup3HasjBLLYB/S63UPgxgPsUB1M24b0xm4TWsJ0pvp8arlfuiQPnDhDZgkj
-	 K6PhzmCrbwwIM6r1pK98ML4n8lHG8lR2AHq52NAy5BaQhWqWPiSQHV+u2Qs3Pz6oeQAGh
-	 2M4BgOSjNSlo7B9NDIzlC9Nwc0hxUm/NxwrpWTRqEAJyx/zrJFy4HyVf+EUnaANzjh3jL
-	 T07cmIEGpqbIDSVHItPqtHGqm3HPRL+vgfVXWSIAGIiGIfFUbE24ailAffQZo0gD8fFnD
-	 hFb3OWW1+/qrNWmgzuze9PxVs5PnQDE4zaak/Qg/PfyzkihB8LcTmeSDV3vbDC4c2Og==
+	bh=SSCNQ3zSWdL4kfS7B/Svju9hPf60BWCS/LCynhvp2s0=;
+	b=1bj4Gp0VPFenPj+JKqW/zSioku76lLU6YkxHOU+PuvSF7B3viu0qM1UVZlGwvisKn2dw
+	 iyKOrUSeAhE9YiBHSwd2SLjDey6b4/yh2+HA5Dm4MeHr70Evl0FfoCawfqDu+GzW5I+CO
+	 Rnl0Mp5Iednwdpkuxlbx0ona8w74FlQyACI16jKYJ24LkrrgtDO/wigyxRcJTX8iHp/7Q
+	 eYW3I0CAju68cLt4KIZ2gaGEgPNWBFOTO9obPWqdhdqLsW18jJZY+XyYvI1eI1oVA7Kd8
+	 NzfUxBtUwAObqW3XUVcUNPbOX9VmipXpUCrpZJUvwJDYGZGtYfdDIcFeFnL/QVaQWxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQ5IcvVx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CTLtmoPQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A297612BBB9;
-	Mon, 21 Dec 2026 17:36:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0579612CC59;
+	Mon, 21 Dec 2026 17:36:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQ5IcvVx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D4651F000DA;
-	Mon, 21 Dec 2026 17:36:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CTLtmoPQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD37E1F000D9;
+	Mon, 21 Dec 2026 17:36:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874571;
-	bh=JEFCK3EURNqAM9u97SphSHqWjmgX74MNAURkUKs5rd8=;
+	s=k20260515; t=1797874573;
+	bh=SSCNQ3zSWdL4kfS7B/Svju9hPf60BWCS/LCynhvp2s0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gQ5IcvVxLUClSU4rdURlL0l0w+SVFKmkJ7rWLYfANTe4uX9KSSRWlxDtYg15bthlS
-	 QKwWCTzhzFg+e0Qe8yy/5fAYA5X2NTfKLn2WboX8XZFnOHaUuv8KiiF0jMEX0bsLH6
-	 MAaPEOB9VXNrcl4OfAyJfse6IHl+wCshT0MSyK3Pp60n/5i1jJtl7bWJ4gA9PLRmYm
-	 nodPJvuYZWCLvdFRLaCaXIb6UULPbJFADJUPcZlJ0D7Vk7iiSFm7c5hWrgJGG6q9s5
-	 1hUG7g8n/dXBD/oslKOTXmA/l83cLK8sViqdHqr093f+jQXFI4r7j4KytA8SSdQWHc
-	 mZ+iR9E2SeaVQ==
+	b=CTLtmoPQPBzl/iyYGbFWnYqPD5Z+OGkXeH+YI9kDqb2o1qeur/JKELmnPrrJsXD9r
+	 gEVlG98dJiL1qqjvDSiIn90nAfbNI/Tjs3awPiDSI89AFxdMAhiyz8/5JnEwY1qBoT
+	 BMBY4fDoXdV5k9mONcIMlxCTzbGQuZoki+IdRz/cKAYsMDGdDGPlweESeG4kkD1U2j
+	 rZLRfQ2s6eXW+YnOGnCfi4+kESViHteH87SFQumxjXxVVWl6VaX5nqzNo9hvOv4Hti
+	 vaJEWqhEjRC82IEpPTCRWL2Fk9QmLxrtCY3R72rlYLFwK1Zt6fgP7BMF2e0qrQTCXz
+	 wucjd4nxREEbA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alvin Sun <alvin.sun@linux.dev>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
+Cc: Pengpeng Hou <hppiscas@163.com>,
+	Arend van Spriel <arend.vanspriel@broadcom.com>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	ojeda@kernel.org,
-	alex.gaynor@gmail.com,
-	wedsonaf@gmail.com,
-	rust-for-linux@vger.kernel.org,
+	aspriel@gmail.com,
+	franky.lin@broadcom.com,
+	hante.meuleman@broadcom.com,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	brcm80211-dev-list.pdl@broadcom.com,
+	SHA-cyfmac-dev-list@infineon.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] rust: block: gen_disk: set fops.owner from driver module pointer
-Date: Mon, 21 Dec 2026 12:00:57 -0500
-Message-ID: <20261221171316.1184659-742-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: brcmfmac: bound NVRAM comment parsing
+Date: Mon, 21 Dec 2026 12:00:58 -0500
+Message-ID: <20261221171316.1184659-743-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,312 +81,332 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Alvin Sun <alvin.sun@linux.dev>
+From: Pengpeng Hou <hppiscas@163.com>
 
-[ Upstream commit 67a11f2e076016f054dc4a4a637d9b37530b7908 ]
+[ Upstream commit 3ffb0de666c6dc3831a16ad33f9c9fd8a9310dcb ]
 
-Set `fops.owner` from the driver module pointer via
-`this_module::<T::OwnerModule>().as_ptr()` instead of defaulting to
-null, so the module cannot be unloaded while a block device is still
-in use.
+The NVRAM comment handler searches for a newline with strchr() even
+though its input is a firmware buffer with an explicit length. A comment
+at the end of an unterminated buffer can make the search read past that
+input.
 
-Signed-off-by: Alvin Sun <alvin.sun@linux.dev>
-Link: https://msgid.link/20260811-fix-gendisk-owner-v1-1-c0fe4a449ecb@linux.dev
-Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
-Link: https://patch.msgid.link/20260929-rust-block-for-v7-4-rc1-b4-v1-5-642a4c1aebd7@kernel.org
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Keep the input extent in the parser and use bounded searches for newline
+and NUL. Preserve the full input length: the capped size used to
+allocate the output is not a bound on the input, which may contain more
+than 64KiB of comments. Leave the outer parsing limit unchanged.
+
+The issue was found by our static-analysis tool.
+
+Assisted-by: gpt 5
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
+Link: https://patch.msgid.link/20260920034414.16948-1-hppiscas@163.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# rust: block: gen_disk: set fops.owner from driver module pointer —
-backport review for 7.3.6
+The checked-out tree is **Linux v7.3.6** at `1a0388846138`. Its brcmfmac
+driver passes a firmware buffer and its byte count to the NVRAM parser,
+but the comment handler searches beyond that count when it cannot find a
+terminator. Commit `3ffb0de666c6` fixes the read, applies cleanly, and
+preserves settings that follow long comments. The patched object
+compiled, and five focused parser tests passed.
 
-**Recommendation: YES for this tree (v7.3.6).** Rust block drivers leave
-`block_device_operations.owner` as NULL. Root can then unload such a
-driver while one of its block devices is still open, and the later close
-reads the fops table from freed module memory and oopses. The fix is 10
-lines added and 24 removed, applies cleanly, and builds here. The
-earlier patches from the same series, which fixed miscdevice, DRM,
-configfs and binder, are already in v7.3. This patch fixes the one
-abstraction that series missed.
+### Phase 1 — Commit message
 
-The case for YES is modest. The only in-tree user is rnull, which is
-marked "(Experimental)". Triggering the bug takes root and a deliberate
-`rmmod` while a device is open. Nobody has reported hitting it.
+| Step | Record: |
+|---|---|
+| 1.1 | Subsystem `wifi: brcmfmac`. Action verb `bound`. The patch
+limits comment parsing to the bytes supplied by the firmware loader. |
+| 1.2 | The commit contains `Assisted-by: gpt 5`, `Signed-off-by:
+Pengpeng Hou <hppiscas@163.com>`, `Acked-by: Arend van Spriel
+<arend.vanspriel@broadcom.com>`, `Link:
+https://patch.msgid.link/20260920034414.16948-1-hppiscas@163.com`, and
+`Signed-off-by: Johannes Berg <johannes.berg@intel.com>`. It contains no
+`Reported-by`, `Tested-by`, `Reviewed-by`, `Fixes`, or stable `Cc`
+trailer. The submitted email has two additional trailers, verified in
+Phase 4. |
+| 1.3 | The author reports a static-analysis finding. A trailing comment
+can lack both newline and NUL within the supplied extent. `strchr()` has
+no length argument, so the search can read past the input. The message
+gives no affected release, crash trace, or field report. |
+| 1.4 | This is an explicit memory-safety fix. The distinction between
+input length and output allocation size also matters for compatibility
+with existing NVRAM files. |
 
-## Phase 1: Commit message
-- **1.1 Record:** Subsystem is `rust: block: gen_disk`. The verb is
-  "set". The intent is to fill in `fops.owner` so the module cannot be
-  unloaded while a block device is in use.
-- **1.2 Record:** Tags:
-  - Signed-off-by: Alvin Sun (author), Andreas Hindborg (Rust block
-    maintainer), Jens Axboe (block maintainer).
-  - Two Link: tags: the v1 posting, and Andreas's pull for 7.4.
-  - No Reported-by, Tested-by, Reviewed-by, Fixes or Cc: stable.
-- **1.3 Record:**
-  - **Bug:** `owner` is NULL, so `try_module_get(NULL)` in `bdev_open()`
-    pins nothing.
-  - **Symptom:** the module can be unloaded while a block device is in
-    use.
-  - **Version information:** none given.
-  - **Thread context:** the v1 posting says the earlier "fops.owner fix
-    series" (v9/v10) "covered DRM, miscdevice, configfs and binder, but
-    missed the block layer's `GenDisk` abstraction".
-- **1.4 Record:** This is a module-lifetime bug fix, not a cleanup. It
-  also removes the `// TODO: Set to THIS_MODULE` marker.
+### Phase 2 — Diff
 
-## Phase 2: Diff analysis
-- **2.1 Record:** One file, `rust/kernel/block/mq/gen_disk.rs`, 10 lines
-  added and 24 removed. It touches `GenDiskBuilder::build()` and adds an
-  associated const `GenDisk<T>::VTABLE`. It is a surgical, single-file
-  change.
-- **2.2 Record:**
-  - **Before:** a function-local `const TABLE` listed every field
-    explicitly with `owner: null_mut()`.
-  - **After:** a per-`T` `VTABLE` sets `owner:
-    this_module::<T::OwnerModule>().as_ptr()` and fills the rest with
-    `..pin_init::zeroed()`. Every function pointer was None and `pr_ops`
-    was null before, so those values do not change.
-- **2.3 Record:** Reference counting / module lifetime.
-  - `block/bdev.c:994` calls `try_module_get(disk->fops->owner)`, and
-    lines 1040 and 1192 call `module_put(disk->fops->owner)`.
-  - With `owner` NULL these do nothing. After `rmmod`, `disk->fops`
-    points into the freed module's rodata.
-  - On the final close, `blkdev_put_whole()` (bdev.c:765) reads
-    `fops->release`, `bdev_release` calls
-    `module_put(disk->fops->owner)`, and `disk_release` reads
-    `fops->free_disk` (genhd.c:1318). Each of these reads freed module
-    memory.
-- **2.4 Record:** The fix is obviously correct and matches the pattern
-  already in this tree at `rust/kernel/miscdevice.rs:434-435`. The only
-  behaviour change is the intended one: `rmmod` now fails with EBUSY
-  while a disk is open, as it does for C block drivers. Regression risk
-  is very low.
+| Step | Record: |
+|---|---|
+| 2.1 | One file,
+`drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c`, with **9
+additions and 4 deletions**. The patch changes the private
+`nvram_parser` structure, `brcmf_init_nvram_parser()`, and
+`brcmf_nvram_handle_comment()`. |
+| 2.2 | Hunks 1 and 2 document and add `size_t data_len`. Hunk 3 makes
+the input pointers const and replaces the two `strchr()` calls with
+`strnchr()` for newline and `memchr()` for NUL, both limited to
+`data_len - pos`. Hunk 4 saves the original input length during
+initialization, before the output allocation is capped. |
+| 2.3 | The bug is an out-of-bounds **read**. The outer loop checks `pos
+< data_len` before dispatch. That validates the starting byte but cannot
+bound a `strchr()` scan starting there. The same loop guard makes the
+new remaining-length subtraction valid. |
+| 2.4 | The delimiter behavior is preserved. `strnchr()` stops at an
+earlier NUL, so a later newline cannot cause the parser to skip the next
+entry. If neither delimiter is in range, the handler returns `END`.
+Output allocation, the outer loop, and the public interface are
+unchanged. [Local handler](/home/sasha/linux-
+cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c:172) ·
+[Parser loop](/home/sasha/linux-
+cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c:411) ·
+[Kernel `strnchr()`](/home/sasha/linux-cve/lib/string.c:384) |
 
-## Phase 3: Git history
-- **3.1 Record:** The NULL-owner `TABLE` dates from 3253aba3408aa
-  ("rust: block: introduce `kernel::block::mq` module"), first released
-  in v6.11. It is present in this tree.
-- **3.2 Record:** There is no Fixes: tag. The effective origin is
-  3253aba3408aa, which is in this tree.
-- **3.3 Record:**
-  - The upstream commit is 67a11f2e07601, part of
-    `for-7.4/block-20261021`.
-  - There is no later follow-up that references it.
-  - Two upstream changes between 7.3 and this commit only touch import
-    style (020185c5f4a55, 06e75dbe894f2). The `Send` bound fix
-    e502b667ee70a is already here as acb67dcaf7c5a.
-- **3.4 Record:** Alvin Sun wrote the whole fops.owner series that went
-  into v7.3: 54f846db7b350, 98f256e272626, 7d3e99e93382f, 3ef975893041b
-  (DRM), f9a2e4f3d762d (miscdevice), 003c01b2f0bad (configfs),
-  d1ea160c4fbb4 (binder) and cdb7c5e018868. The block maintainer Andreas
-  Hindborg applied this patch.
-- **3.5 Record:** The prerequisites are `ModuleMetadata::THIS_MODULE`
-  and `this_module()` (54f846db7b350), and the automatic `OwnerModule`
-  in `#[vtable]` (7d3e99e93382f). Both are ancestors of HEAD and both
-  are in v7.3. `Operations` is already `#[macros::vtable]`
-  (`operations.rs:29`). The patch stands alone.
+### Phase 3 — Git history
 
-## Phase 4: Mailing list
-- **4.1 Record:** `b4 dig -a` found two postings:
-  - v1, 2026-08-11 (msgid `20260811-fix-gendisk-owner-v1-1`).
-  - The same patch as part of Andreas's 7.4 pull set, 2026-09-29.
-- **4.1 Record (thread):** Miguel Ojeda asked Andreas for an Acked-by.
-  Alvin explained that the block piece was overlooked when the series
-  was posted, and that Andreas had suggested sending it standalone.
-  There were no objections and no NAKs.
-- **4.2 Record:** It went through the Rust block maintainer (Andreas)
-  and the block maintainer (Jens). Miguel looked at it.
-- **4.3 Record:** There is no bug report. The bug was found by code
-  inspection while completing the series.
-- **4.4 Record:** It is the block-layer companion to the fops.owner
-  series, whose other parts are in v7.3.
-- **4.5 Record:** A lei search of the stable list for this subject found
-  nothing.
+| Step | Record: |
+|---|---|
+| 3.1 | `3e99b08ab53c` introduced the unbounded newline search in the
+v3.16 development cycle. Blame on the current lines points to
+`279b4cb7bc14`, which retained that search and added the NUL fallback in
+the v4.2 cycle. Both commits are ancestors of local `HEAD`. |
+| 3.2 | The commit has no `Fixes` trailer. The mailing-list submission
+names `3e99b08ab53c` (“brcmfmac: enhance nvram processing”). Its diff
+confirms the origin. The later NUL-handling change accommodated another
+delimiter while leaving both searches unbounded. |
+| 3.3 | Recent file history includes optional-firmware warning handling
+(`368f5098ed0b`) and NVRAM load-path cleanup (`b662bc503d95`). The
+candidate and local tree have identical pre-change file contents. No
+intervening refactor is needed. |
+| 3.4 | Pengpeng Hou also authored `304950a467d8`, a separate brcmfmac
+bounds check. `MAINTAINERS` lists Arend van Spriel, who acknowledged
+this patch, as the Broadcom brcm80211 maintainer. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:5369) |
+| 3.5 | The local kernel declares and exports both replacement helpers.
+The submitted fix is a standalone patch, and the application and
+compilation checks found no missing prerequisite. |
 
-## Phase 5: Semantic analysis
-- **5.1 Record:** Touches `GenDiskBuilder::build()` and the new
-  `GenDisk::<T>::VTABLE`.
-- **5.2 Record:** The only in-tree caller is rnull
-  (`drivers/block/rnull/rnull.rs` and `configfs.rs`). Disks are created
-  by writing `power=1` in configfs.
-- **5.3 Record:** In `build()`, `__blk_mq_alloc_disk` is followed by
-  setting `fops`, then `device_add_disk`. The block core then uses
-  `fops->owner` and `fops->release` on every open and close.
-- **5.4 Record:** It is reachable by root:
-  1. Write `power=1` to create the disk.
-  2. Open `/dev/rnullbN` and keep it open.
-  3. Write `power=0`, which drops `GenDisk` and calls `del_gendisk`.
-  4. `rmdir` the configfs item, which releases the configfs module pin
-     (`fs/configfs/dir.c:1582-1583`).
-  5. `rmmod rnull_mod` succeeds.
-  6. Close the fd, which reads fops from the unloaded module.
-- **5.5 Record:** The same bug class was fixed for miscdevice, DRM,
-  configfs and binder in v7.3. GenDisk is the only one left.
+### Phase 4 — Mailing-list review
 
-## Phase 6: This tree
-- **6.1 Record:** The tree is v7.3.6 (`git describe HEAD` and the
-  Makefile agree). The buggy `TABLE` is at `gen_disk.rs:128-151`. The
-  bug has been present since v6.11.
-- **6.2 Record:** `git apply --check` applies cleanly, with only a -12
-  line offset caused by import-style churn.
-- **6.3 Record:** No other fix for this is present here.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched v2 by patch ID. Its `-a` output listed v2
+alone, but the v2 changelog linked v1, and I retrieved both threads.
+Arend identified a concrete regression in v1: using the 64,000-byte
+output cap as the input limit would discard settings after long
+comments. He requested the original input length and a stable Cc. V2
+addressed the concern and received his ack. The subject search found no
+later revision or outstanding objection. [v1 review]‌(https://lore.kerne
+l.org/all/20260914200336.1742565-1-arend.vanspriel@broadcom.com/) · [v2
+acknowledgment](https://lore.kernel.org/all/20261004094545.1324258-1-
+arend.vanspriel@broadcom.com/) |
+| 4.2 | `b4 dig -w` confirmed that v2 went to Arend, linux-wireless,
+both Broadcom lists, linux-kernel, and stable. Arend’s reply verifies
+that the driver maintainer reviewed the change. |
+| 4.3 | The linked submission attributes discovery to static analysis.
+The retrieved discussions contained no separate incident report,
+sanitizer trace, hardware test result, or affected-user count. [Original
+v2 submission](https://lore.kernel.org/all/20260920034414.16948-1-
+hppiscas@163.com/) |
+| 4.4 | V1 and v2 are revisions of one patch. V2 uses `size_t`,
+preserves the full input extent and outer loop, and respects an embedded
+NUL when searching for newline. No companion patch was identified. |
+| 4.5 | The stable archive search returned the maintainer’s request to
+copy stable, the v2 submission, and the acknowledgment. The v2 email
+carries `Fixes: 3e99b08ab53c` and `Cc: stable@vger.kernel.org`. The
+technical basis for backporting is independently present in this
+checkout. |
 
-## Phase 7: Subsystem
-- **7.1 Record:** Rust block abstraction. This is peripheral: one
-  experimental in-tree user, plus any Rust block drivers built on it.
-- **7.2 Record:** The area is actively developed (several fixes in 7.3
-  and 7.4).
+### Phase 5 — Code semantics and reachability
 
-## Phase 8: Impact and risk
-- **8.1 Record:** Affects users with `CONFIG_RUST` and a Rust block
-  driver; in-tree that means `BLK_DEV_RUST_NULL`.
-- **8.2 Record:** Triggering requires `CAP_SYS_MODULE` (root) and
-  unloading the module while a device is open. It is deterministic, not
-  a race.
-- **8.3 Record:** The failure is reading freed module memory on close,
-  which oopses. Severity is HIGH as a failure mode, limited by the
-  narrow trigger.
-- **8.4 Record:** Benefit is moderate: it closes a real oops and
-  finishes a series already in this tree. Risk is very low: a tiny
-  change, a pattern already used here, and it compiles. Overall
-  favourable.
+| Step | Record: |
+|---|---|
+| 5.1 | The two modified functions are `brcmf_init_nvram_parser()` and
+`brcmf_nvram_handle_comment()`. |
+| 5.2 | `brcmf_fw_nvram_strip()` calls the initializer directly and
+invokes the comment handler through `nv_parser_states[COMMENT]`. Its
+caller is `brcmf_fw_request_nvram_done()`. This runs during firmware
+processing, including the firmware-loader workqueue callback. |
+| 5.3 | The initializer clears parser state and allocates output with
+`kzalloc(..., GFP_KERNEL)`. The changed handler searches the input and
+updates parser position and line state. It adds no allocation, locking,
+or I/O. |
+| 5.4 | PCIe and SDIO probe paths create `BRCMF_FW_TYPE_NVRAM` requests.
+Firmware completion dispatches those requests to
+`brcmf_fw_request_nvram_done()`, which passes `fw->data` and `fw->size`
+to the parser. The direct file loader reads the file’s byte count
+without guaranteeing a trailing NUL. This establishes device-probe
+reachability. Direct unprivileged control was not established. [PCIe
+request](/home/sasha/linux-
+cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:2256) ·
+[SDIO request](/home/sasha/linux-
+cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:4442) ·
+[Firmware handoff](/home/sasha/linux-
+cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c:553) ·
+[File allocation](/home/sasha/linux-cve/fs/kernel_read_file.c:80) |
+| 5.5 | A driver-directory search found the two `strchr()` calls in this
+handler. The nearby EFI country-code searches already pass `data_len` to
+`strnstr()`. |
 
-## Phase 9: Synthesis
-- **9.1 Record:**
-  - **For:**
-    - Real module-lifetime bug (freed fops read on close).
-    - Tiny and obviously correct.
-    - Applies cleanly with all prerequisites in v7.3; build-tested here.
-    - Completes a fix series whose other parts are in v7.3.
-    - Went through both maintainers.
-  - **Against:**
-    - Only one experimental in-tree user.
-    - Root-only trigger.
-    - No user reports.
-  - **Unresolved:** runtime behaviour was not exercised; only a build
-    test was done.
-- **9.2 Record:** Stable rules checklist:
-  1. Obviously correct and tested: **PASS**. Same pattern as miscdevice
-     here; compiled; in mainline since the 7.4 merge.
-  2. Fixes a real bug: **PASS**. NULL owner leaves the module unpinned.
-  3. Important issue: **PASS (moderate)**. Oops / use-after-free of
-     module memory, root-triggered.
-  4. Small and contained: **PASS**. One file, 10 lines added and 24
-     removed.
-  5. No new features or APIs: **PASS**. `VTABLE` is a private associated
-     const.
-  6. Applies to this tree: **PASS**. `git apply --check` is clean.
-- **9.3 Record:** No exception category applies. It is the Rust
-  equivalent of the "missing `.owner = THIS_MODULE`" fixes that are
-  routinely taken for C drivers.
-- **9.4 Record:** YES.
+### Phase 6 — Applicability to the checkout
 
-## Verification
-- [Phase 1] Read the full message of upstream 67a11f2e07601 with `git
-  show`: only SoB and Link tags.
-- [Phase 2] Diff: `TABLE` with NULL owner replaced by
-  `GenDisk::<T>::VTABLE` with `owner = this_module::<T::OwnerModule>()`;
-  other fields are zero, the same as before.
-- [Phase 2] `grep` in `block/bdev.c` and `block/genhd.c`:
-  `try_module_get(disk->fops->owner)` at 994, `module_put` at 1040 and
-  1192, `fops->release` at 765, `fops->free_disk` at 1318.
-- [Phase 3] `git blame`: the `TABLE` comes from 3253aba3408aa, which
-  `git describe --contains` places in the `for-6.11/block` merge.
-- [Phase 3] `git merge-base --is-ancestor` for 7d3e99e93382f and
-  54f846db7b350 against HEAD: both present, and both are in v7.3 (`--is-
-  ancestor v7.3`).
-- [Phase 3] `git log v7.2..v7.3 --author="Alvin Sun"`: the sibling
-  fops.owner commits (DRM, miscdevice, configfs, binder) are in v7.3,
-  and none carries a Fixes or stable tag.
-- [Phase 3] `git log 67a11f2e07601..origin/master` on
-  `rust/kernel/block` and `drivers/block/rnull`: no follow-up fix.
-- [Phase 4] `b4 dig -a`: v1 on 2026-08-11, then included in the
-  2026-09-29 7.4 pull set.
-- [Phase 4] Read the v1 thread via `lei`: Miguel asked for Andreas's
-  ack; Alvin explained the gap; no objections.
-- [Phase 4] `lei` search of the stable list: no matches.
-- [Phase 5] `git grep GenDiskBuilder`: only rnull uses it. Read the
-  rnull configfs power-store path and `fs/configfs/dir.c`
-  module_get/put.
-- [Phase 6] `git describe`: v7.3.6. `git apply --check`: applies cleanly
-  with a -12 line offset.
-- [Phase 6] Confirmed `rust/kernel/miscdevice.rs:434-435` already uses
-  the same `owner: this_module::<T::OwnerModule>().as_ptr(),
-  ..pin_init::zeroed()` pattern, `pin_init::zeroed` is a `const fn`, and
-  bindgen derives `MaybeZeroable`.
-- [Phase 6] Build test in a detached scratch worktree under `~/build`:
-  - Config: tinyconfig plus `RUST=y`, `MODULES`, `CONFIGFS_FS`,
-    `BLK_DEV_RUST_NULL=m`, `LLVM=1`, rustc 1.100.0.
-  - `make vmlinux drivers/block/rnull/` exited with rc=0, no errors or
-    warnings.
-  - `rnull_mod.o` has a `.rela.rodata` relocation to `__this_module` at
-    offset 0x78, which is the offset of `owner` in `struct
-    block_device_operations`.
-  - The scratch worktree and output were removed afterwards.
-- [Phase 8] Trigger path (power=1, open, power=0, rmdir, rmmod, close)
-  worked out from the code. **UNVERIFIED** at runtime: no VM
-  reproduction was run.
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` gives `v7.3.6`, confirmed by the Makefile.
+The unbounded searches are present at lines 177 and 179 of local
+`firmware.c`. |
+| 6.2 | Local `HEAD` and the candidate’s parent both have file blob
+`22ff326f1924a32043e6765c39d8bae24066035a`. `git apply --check --index`
+passed. The patched `firmware.o` compiled against the local v7.3.6 build
+tree without backport adjustments. |
+| 6.3 | Local source inspection rules out an equivalent fix. The path-
+limited history search found the earlier NUL fallback, which still uses
+`strchr()`. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 | **IMPORTANT, driver-specific.** This is firmware initialization
+for the Broadcom FullMAC WLAN driver. Exposure depends on the driver and
+relevant bus support. [Driver Kconfig](/home/sasha/linux-
+cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/Kconfig:1) |
+| 7.2 | The last 20 local brcmfmac commits show active maintenance,
+including DMA, P2P teardown, and SDIO fixes. The comment search itself
+dates to v3.16. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | The verified population is systems loading NVRAM through
+brcmfmac’s PCIe or SDIO paths. The supplied checkout’s `.config` has
+`CONFIG_BRCMFMAC` disabled, so that particular configuration does not
+execute the driver. The source tree supports affected configurations. |
+| 8.2 | The handler must process a comment with no newline or NUL left
+inside the supplied extent. Trigger frequency and unprivileged
+reachability are unverified. |
+| 8.3 | **HIGH for memory safety.** The code establishes a kernel read
+beyond the firmware input. The evidence does not establish a field
+crash, data disclosure, or privilege escalation. |
+| 8.4 | **Benefit outweighs low regression risk.** The fix removes the
+invalid read from a verified device-initialization path. Focused testing
+confirmed newline and NUL handling, termination at the input boundary,
+and retention of a setting after a 70,000-byte comment. |
+
+### Phase 9 — Stable decision
+
+| Step | Record: |
+|---|---|
+| 9.1 | **For backporting:** a longstanding, source-confirmed over-read,
+an exact preimage match, maintainer review, a successful object build,
+and passing parser tests. **Limitations:** exposure is driver-specific,
+hardware validation was not performed, and field impact is unquantified.
+|
+| 9.2 | **1. Correct and tested — PASS.** Code inspection, object
+compilation, and five host-side tests of the patched parser. **2. Real
+bug — PASS.** The loader supplies a byte extent that the old handler
+fails to honor. **3. Important issue — PASS.** Kernel out-of-bounds
+read. **4. Small and contained — PASS.** One driver file, +9/−4. **5. No
+new feature or API — PASS.** Private parser state only. **6. Applies
+locally — PASS.** Exact preimage and successful application check.
+[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:10) |
+| 9.3 | No exception category is needed. This qualifies as a direct
+memory-safety correction. |
+| 9.4 | Backport `3ffb0de666c6` to this v7.3.6 tree as written. |
+
+### Verification
+
+- **Phase 1.** Read the upstream commit object and compared its subject,
+  body, author, link, and trailers with the supplied candidate.
+- **Phase 2.** Checked `git show --numstat` and all four diff hunks.
+  Read the local parser loop, allocation calculation, and kernel
+  implementations of `strchr()`, `strnchr()`, and `memchr()`.
+- **Phase 3.** Ran line-limited blame, inspected both historical diffs,
+  and used `git merge-base --is-ancestor` against the bracketing release
+  tags and local `HEAD`. Checked path-limited file, function, and author
+  histories, helper declarations and exports, and `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
+  the v2 mailbox and the linked v1 mailbox. Direct web access failed and
+  direct Atom requests returned HTTP 403. Configured archive searches
+  through `liblore` succeeded for both the general and stable archives
+  and confirmed the review findings.
+- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
+  source inspection to trace the state table, callers, bus request
+  types, firmware-worker callback, direct file read, and nearby string
+  searches.
+- **Phase 6.** Checked the Git tag, Makefile version, file blob IDs,
+  clean application against the index, and local history for an
+  equivalent fix. Kbuild produced the patched x86-64 `firmware.o` in a
+  temporary directory. The checked-out driver source was unchanged.
+- **Phase 7.** Read driver Kconfig, `.config`, the maintainer entry, and
+  the last 20 path-limited driver commits.
+- **Phase 8.** Ran the patched parser state machine and local bounded-
+  search implementations in a host harness with AddressSanitizer and
+  UndefinedBehaviorSanitizer. All five cases passed: empty input,
+  newline, embedded NUL before a later newline, a bounded input ending
+  within a comment, and a valid setting after a long comment. These
+  tests covered parser behavior; no hardware or full-kernel runtime test
+  was performed.
+- **Phase 9.** Compared the source, application check, test results, and
+  review evidence with the checkout’s stable rules. The decision does
+  not depend on an assumed crash, exploit, or number of affected users.
 
 **YES**
 
- rust/kernel/block/mq/gen_disk.rs | 34 ++++++++++----------------------
- 1 file changed, 10 insertions(+), 24 deletions(-)
+ .../wireless/broadcom/brcm80211/brcmfmac/firmware.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/rust/kernel/block/mq/gen_disk.rs b/rust/kernel/block/mq/gen_disk.rs
-index 4d49f33c6fab9..e7d4704719953 100644
---- a/rust/kernel/block/mq/gen_disk.rs
-+++ b/rust/kernel/block/mq/gen_disk.rs
-@@ -125,30 +125,9 @@ impl GenDiskBuilder {
-             )
-         })?;
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c
+index 22ff326f1924a..a2ee7b43aa210 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c
+@@ -37,6 +37,7 @@ enum nvram_parser_state {
+  *
+  * @state: current parser state.
+  * @data: input buffer being parsed.
++ * @data_len: size of the input buffer, including comments.
+  * @nvram: output buffer with parse result.
+  * @nvram_len: length of parse result.
+  * @line: current line.
+@@ -51,6 +52,7 @@ enum nvram_parser_state {
+ struct nvram_parser {
+ 	enum nvram_parser_state state;
+ 	const u8 *data;
++	size_t data_len;
+ 	u8 *nvram;
+ 	u32 nvram_len;
+ 	u32 line;
+@@ -171,12 +173,14 @@ brcmf_nvram_handle_value(struct nvram_parser *nvp)
+ static enum nvram_parser_state
+ brcmf_nvram_handle_comment(struct nvram_parser *nvp)
+ {
+-	char *eoc, *sol;
++	const char *eoc, *sol;
++	size_t remaining;
  
--        const TABLE: bindings::block_device_operations = bindings::block_device_operations {
--            submit_bio: None,
--            open: None,
--            release: None,
--            ioctl: None,
--            compat_ioctl: None,
--            check_events: None,
--            unlock_native_capacity: None,
--            getgeo: None,
--            set_read_only: None,
--            swap_slot_free_notify: None,
--            report_zones: None,
--            devnode: None,
--            alternative_gpt_sector: None,
--            get_unique_id: None,
--            // TODO: Set to `THIS_MODULE`.
--            owner: core::ptr::null_mut(),
--            pr_ops: core::ptr::null_mut(),
--            free_disk: None,
--            poll_bio: None,
--        };
--
--        // SAFETY: `gendisk` is a valid pointer as we initialized it above
--        unsafe { (*gendisk).fops = &TABLE };
-+        // SAFETY: `gendisk` is a valid pointer. We have exclusive access,
-+        // since the disk is not added to the VFS yet.
-+        unsafe { (*gendisk).fops = &GenDisk::<T>::VTABLE };
+-	sol = (char *)&nvp->data[nvp->pos];
+-	eoc = strchr(sol, '\n');
++	sol = (const char *)&nvp->data[nvp->pos];
++	remaining = nvp->data_len - nvp->pos;
++	eoc = strnchr(sol, remaining, '\n');
+ 	if (!eoc) {
+-		eoc = strchr(sol, '\0');
++		eoc = memchr(sol, '\0', remaining);
+ 		if (!eoc)
+ 			return END;
+ 	}
+@@ -210,6 +214,7 @@ static int brcmf_init_nvram_parser(struct nvram_parser *nvp,
  
-         let cleanup_failure = ScopeGuard::new_with_data((gendisk, data), |(gendisk, data)| {
-             // SAFETY: `gendisk` came from `__blk_mq_alloc_disk()` above and
-@@ -211,6 +190,13 @@ pub struct GenDisk<T: Operations> {
-     gendisk: *mut bindings::gendisk,
- }
- 
-+impl<T: Operations> GenDisk<T> {
-+    const VTABLE: bindings::block_device_operations = bindings::block_device_operations {
-+        owner: crate::module::this_module::<T::OwnerModule>().as_ptr(),
-+        ..pin_init::zeroed()
-+    };
-+}
-+
- // SAFETY: `GenDisk` is an owned pointer to a `struct gendisk` and an `Arc` to a
- // `TagSet`. It is safe to send this to other threads as long as these two are `Send`.
- unsafe impl<T> Send for GenDisk<T>
+ 	memset(nvp, 0, sizeof(*nvp));
+ 	nvp->data = data;
++	nvp->data_len = data_len;
+ 	/* Limit size to MAX_NVRAM_SIZE, some files contain lot of comment */
+ 	if (data_len > BRCMF_FW_MAX_NVRAM_SIZE)
+ 		size = BRCMF_FW_MAX_NVRAM_SIZE;
 -- 
 2.53.0
 
