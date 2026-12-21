@@ -1,65 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874406;
-	b=SraWJn39yherdTRtFnNZedHEj5bQ8rl9Wx6pSSDXBfvyw8cFnyqehfvUXKG4456CdObB
-	 4LHsW7szOuROtyS3bNasugQpfoNr2YV37uCcVvbksvuqug+EnpWasL2ukw6YsH4OQp7G+
-	 o66nzJNOKlRSAekZbJ8X88p7jRAgvl0d0P+nUIx+ZywCECyBKSx9a/atNCcXOFvou3Z3p
-	 lKzXEYrgVDPhWljggpdzVQWmu3xF3iWnf6m/OB4UEzzqYeVb0WdN/cmXhG9+4ADQki7KK
-	 M0tAPPT1gywIUH7/nIJ+PJPVkQugaPFsBkpEIxvFHuDMbjufgKlyPBIo4trumbkKpsw==
+	t=1797874408;
+	b=Atnyg34ASwtnyWGuoItqZkb3e0h16q0432uzmb9MeihoadtdXF6+HYyLuTO/mDqdlzg8
+	 qZwAFaw8xd5uncFT2dtaLKTAaw5buDnicNDIx4YSPwttWxh9A3hxJ+HMhO0WXDnZtTue/
+	 fgDVMN2o8TubddTyyqugqO782nJOIlaLhTUPQVG43qvug527VrLH9PAyzc3zpH75W4xpL
+	 XqE0CFIiSHqtSdj+IjTIPOQEaJJdcaGipWM1jDM2JsoEzNKWw4GfRTCf5/UzTqtDY+baA
+	 x3+WdR3edxcZioNZAUEx1b8a1C85IarPjp1nL3dqRoXgr/SPN0suG0WvNNoTWJZ6Y8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874406;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874408;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=HZK/uRDVtVD281dO9UAAvYTngnXsyP0c+NZNGeigNr8=;
-	b=rnDoZsuhINCFD5sPIzs+Pha74t6CtkhjYtNGvdc/7v6c/6zcvipa/M8/0zubmo/JzPxH
-	 wiD0SpJvvsP4L6NnN65M8Okat4AOjRMzIZCF0RbKjQqCtHfCbTkCAEaHQ/dmMLanG0/D/
-	 gfAU3gI92kkGtBnNqkch6/MuSkQVRpqJsiH1YP68Pl3C02dVhZahRQOwRtyNrbb329G68
-	 v1wccw+SE2+PDEaXDAH1gBNxbk0ETYRWaWM3zgg2hBug7vIHxURVVqcbicJdalaCTVlqa
-	 gwAO599iv4bFjFuWaH/Pe3o8mFzxttaBSwdN+k9dqhc5wKWMuEyH3GRSuYmQ0UrSJ7w==
+	bh=6E+hkbV0HhVr1KjtoIoSOT/3sgbzGULAhxsNXLET0/c=;
+	b=sZtgkd2i9hh1mbeO9y2Y9zCPrbqOXQfZ/begILAhjpB0tAL35o96POnevjj39nem1jpM
+	 V0ayH4yPkpm/iFFt7NHydRLswDXrEWKx/ZpmaD2b322YfPeY9Uf7nCewk8LDzJGKWEOKy
+	 A/WCGVA2n3M+r+3kul5UxVxOYejJjlEqcPMXhf/AbzXADsWdLlDF8UeGBSUpIUWhn4GBy
+	 XOF+puvVKbkqvKsF68fMe4G9voP6wfzRfcObHD0g5a/50FIUILAiNwTBR147Phj34lO26
+	 AM2s9iZoxVG1HuD15FUtGhGnoP7gkyVKvP3fS8xzHF3qZbgtSCExXr7Y+4RWWtwDfkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mdDFv3pw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L/3RHuQU";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43571607C6B6;
-	Mon, 21 Dec 2026 17:33:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BEA260A5BE0;
+	Mon, 21 Dec 2026 17:33:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mdDFv3pw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A4FD1F000D9;
-	Mon, 21 Dec 2026 17:33:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L/3RHuQU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DE0D1F000D9;
+	Mon, 21 Dec 2026 17:33:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874405;
-	bh=HZK/uRDVtVD281dO9UAAvYTngnXsyP0c+NZNGeigNr8=;
+	s=k20260515; t=1797874407;
+	bh=6E+hkbV0HhVr1KjtoIoSOT/3sgbzGULAhxsNXLET0/c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mdDFv3pwTqlAoM5rRbN7DF24K42EsyYsx0EKIn8ccKUosMGXOezglLsaSiD1jJLf6
-	 Yc8uME1e2YOpt9kkvZLO2RIeqDkgyC0He7nPMIrdJ0U13vhG2o1GmPw3De2mG8ZBTw
-	 eWMo9XoBkXjbu3d75lW96qJ/NB1K7GmgX0InnVQYoQUuufV3jB7aWEBjiYX/HiDT9W
-	 xsdfyD8MJ5DarQKdHuM3no3NOPcvhoL1AT1Fnig37jH1BrQoPexImtLUc270J33pAd
-	 MzXEAAg1s10DKhdJx0289dttAKEFUFLqwVpmcu0vSvRFhfif1wS8c0om/LcRPJktOU
-	 xqrBkB1Y4/+ww==
+	b=L/3RHuQUj/MalAOUL3LdwqSlIAU+hoFgpadHeU6ygGuzw1g9yKjc2PLfyEg9ogE9f
+	 g3CB3OF6SbMB+Q79Ywqfnjaxsn7kYEMzfZun8yX7C6OLMcv13x61dhnClwSxwzkznk
+	 75Mc62PGZdS7SFPbzcFWtrz4pKut5Y+B+im9yoUh9AocWsi6QN2LTCu8bLrO9HSTuP
+	 ePX3WVf6K/oXLPm9MNY8QR1TWRDXYGndF2MI9EnbXZP/nHBzJb9p5sRuUhTih8m0xZ
+	 ZTbsyFJaW+Bz7JgyDTJsSR1WOeeET8kWvcHNAWJM0XbO+ntAGvXPd3y+8Z3wgyEs5x
+	 B1VP1R1cLOn8w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ranjan Kumar <ranjan.kumar@broadcom.com>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Chandrakanth Patil <chandrakanth.patil@broadcom.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+Cc: Li Youhong <liyouhong@kylinos.cn>,
+	Frank Li <Frank.Li@nxp.com>,
+	Martin Kaiser <martin@kaiser.cx>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
 	Sasha Levin <sashal@kernel.org>,
-	sathya.prakash@broadcom.com,
-	kashyap.desai@broadcom.com,
-	sumit.saxena@broadcom.com,
-	sreekanth.reddy@broadcom.com,
-	jejb@linux.ibm.com,
-	martin.petersen@oracle.com,
-	mpi3mr-linuxdrv.pdl@broadcom.com,
-	linux-scsi@vger.kernel.org,
+	olivia@selenic.com,
+	shawnguo@kernel.org,
+	linux-crypto@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] scsi: mpi3mr: Fix firmware event reference leak during cleanup
-Date: Mon, 21 Dec 2026 11:59:18 -0500
-Message-ID: <20261221171316.1184659-643-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] hwrng: imx-rngc - check clk_prepare_enable() return value
+Date: Mon, 21 Dec 2026 11:59:19 -0500
+Message-ID: <20261221171316.1184659-644-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -78,717 +74,314 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ranjan Kumar <ranjan.kumar@broadcom.com>
+From: Li Youhong <liyouhong@kylinos.cn>
 
-[ Upstream commit 59f8c361872df3df9c47ad612a4562cd08441cc5 ]
+[ Upstream commit 8ba2b068e1b3607289ba5778e4c27c167fdbfee6 ]
 
-During firmware event cleanup, when an event is currently executing or
-pending at the SCSI mid-layer, the driver sets a discard flag and exits the
-cleanup routine early. This early exit skips the normal cancel path,
-resulting in the firmware event reference count not being decremented,
-leading to a reference leak.
+The driver ignored clk_prepare_enable() failures during probe and
+resume.  If enabling the RNG clock fails, subsequent register accesses
+or resume after system sleep may not work while the driver still reports
+success.
 
-Additionally, resolve the following concurrency issues in the firmware
-event handling paths:
-
- 1. mpi3mr_cleanup_fwevt_list() read current_event locklessly. It is now
-    acquired under fwevt_lock.
-
- 2. mpi3mr_dequeue_fwevt() dropped the reference before returning it,
-    risking a use-after-free. The drop is now moved into
-    mpi3mr_cancel_work().
-
- 3. mpi3mr_fwevt_bh() dropped fwevt_lock mid-move, racing with unload.  The
-    move is now inlined under one continuous lock hold.
-
- 4. pending_at_sml was read/written without a lock, risking an ABBA
-    deadlock. It is now protected by fwevt_lock throughout.
-
- 5. mpi3mr_suspend() could unmap PCI resources before the event worker
-    finished. It now flushes the workqueue first.
-
- 6. mpi3mr_report_tgtdev_to_host() and mpi3mr_remove_tgtdev_from_host()
-    could still set pending_at_sml and block in the SCSI mid-layer after a
-    stop or reset had already begun, deadlocking against the thread waiting
-    on that flag. Both now bail out beforehand once stop_drv_processing or
-    reset_in_progress is set.
-
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/patchset/20260626114109.43685-1-ranjan.kumar@broadcom.com?part=7
-Closes: https://sashiko.dev/#/patchset/20260708183305.244485-1-ranjan.kumar@broadcom.com?part=7
-Closes: https://sashiko.dev/#/patchset/20260724102505.115136-1-ranjan.kumar@broadcom.com?part=7
-Co-developed-by: Chandrakanth Patil <chandrakanth.patil@broadcom.com>
-Signed-off-by: Chandrakanth Patil <chandrakanth.patil@broadcom.com>
-Signed-off-by: Ranjan Kumar <ranjan.kumar@broadcom.com>
-Link: https://patch.msgid.link/20260916082705.44712-8-ranjan.kumar@broadcom.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Reviewed-by: Martin Kaiser <martin@kaiser.cx>
+Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `59f8c361872d` to the checked-out **Linux v7.3.6** tree. The
-decisive finding is a use-after-free risk in firmware-event cleanup.
-Cleanup can pass an event to `cancel_work_sync()` after surrendering its
-reference, while the worker can release the remaining references. The
-patch keeps the event alive through cancellation. It applies cleanly,
-and the patched driver compiled and linked into `mpi3mr.o`. [Local
-dequeue path](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_os.c:320)
-· [Local worker](/home/sasha/linux-
-cve/drivers/scsi/mpi3mr/mpi3mr_os.c:2304)
+**Backport `8ba2b068e1b36` to the checked-out v7.3.6 tree.** Its probe
+and resume paths both discard clock errors. With an injected clock
+failure, I verified that the local probe reached its first register read
+and resume returned success. With the patch, probe stopped before that
+read and both callbacks returned the original error. The patch applies
+cleanly and the patched driver builds for ARM i.MX.
 
-## Phase 1 — Commit message
+### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `scsi: mpi3mr`, action **Fix**. The stated
-intent is to correct firmware-event reference handling during cleanup. |
-| 1.2 Tags | `Reported-by` Sashiko `<sashiko-bot@kernel.org>`. Three
-`Closes` entries identify the [v1 report](https://sashiko.dev/#/patchset
-/20260626114109.43685-1-ranjan.kumar@broadcom.com?part=7), [v2 report](h
-ttps://sashiko.dev/#/patchset/20260708183305.244485-1-
-ranjan.kumar@broadcom.com?part=7), and [v3 report](https://sashiko.dev/#
-/patchset/20260724102505.115136-1-ranjan.kumar@broadcom.com?part=7).
-`Co-developed-by` and first `Signed-off-by` Chandrakanth Patil
-`<chandrakanth.patil@broadcom.com>`. Further `Signed-off-by` entries are
-Ranjan Kumar `<ranjan.kumar@broadcom.com>` and Martin K. Petersen
-(Oracle) `<mkp@kernel.org>`. No `Fixes`, `Tested-by`, `Reviewed-by`,
-`Acked-by`, or `Cc: stable` trailer. The `Link` identifies the [v5 submi
-ssion](https://patch.msgid.link/20260916082705.44712-8-
-ranjan.kumar@broadcom.com). |
-| 1.3 Body | The author describes a leak on discard, unsafe event lookup
-and dequeue, a gap between list removal and publication of the running
-event, a reset/worker deadlock, and suspend proceeding before the worker
-finishes. The message supplies no affected release, crash trace,
-reproducer, or hardware test result. |
-| 1.4 Underlying fix | The original discard branch takes no cleanup-
-owned reference. The worker still releases the allocation and workqueue
-references when it finishes. I could verify the lifetime race, but could
-not establish a leak from that early return alone. In the patched
-branch, the new `put` balances the **new** cleanup `get`. This
-distinction also came up in the [v1 review](https://lore.kernel.org/r/20
-260626120304.EC29F1F000E9@smtp.kernel.org). |
+| 1.1 | **Subsystem** `hwrng: imx-rngc`. **Action** `check`. The stated
+intent is to handle the result of `clk_prepare_enable()` during probe
+and resume. |
+| 1.2 | `Signed-off-by: Li Youhong <liyouhong@kylinos.cn>` · `Reviewed-
+by: Frank Li <Frank.Li@nxp.com>` · `Reviewed-by: Martin Kaiser
+<martin@kaiser.cx>` · `Signed-off-by: Herbert Xu
+<herbert@gondor.apana.org.au>`. These are all four trailers. |
+| 1.3 | The author describes register access after a failed clock enable
+and a resume callback that can report success despite that failure. The
+message gives no affected version, hardware incident, reproducer, or
+crash trace. |
+| 1.4 | This is an explicit error-handling fix. The unchecked return
+determines whether the driver may proceed to hardware access. |
 
-## Phase 2 — Diff and ownership
-
-**2.1 Record:** `mpi3mr_os.c` changes by +93/−46 and
-`mpi3mr_transport.c` by +16/−4, totaling **+109/−50 across 18 hunks**.
-The change stays within one driver. It removes one helper and changes
-eight functions.
-
-| 2.2 Record: affected function | Before → after |
-|---|---|
-| `mpi3mr_fwevt_del_from_list`, `mpi3mr_fwevt_bh` | The worker removed
-the event under the lock and published `current_event` afterward. It now
-performs both operations under one lock hold. On exit it clears
-`current_event` under that lock before dropping the allocation
-reference. |
-| `mpi3mr_dequeue_fwevt`, `mpi3mr_cancel_work` | Dequeue used to drop
-the list reference before returning the pointer. It now transfers that
-reference to cancellation. Cancellation drops the caller’s reference
-after `cancel_work_sync()` returns. If it canceled pending work, it also
-releases the two references the worker would have consumed. |
-| `mpi3mr_cleanup_fwevt_list` | Cleanup now checks the list and running-
-event state under `fwevt_lock`, takes a reference while looking up
-`current_event`, and reads `pending_at_sml` under the lock. The discard
-and cancellation exits both release the acquired reference. |
-| `mpi3mr_remove_tgtdev_from_host`, `mpi3mr_report_tgtdev_to_host` | The
-direct SCSI paths now check stop/reset before marking the event pending.
-They protect the pending-state transitions and release the lock before
-calling `scsi_remove_target()` or `scsi_scan_target()`. The report path
-rolls back `host_exposed` if it backs out. |
-| `mpi3mr_sas_port_add`, `mpi3mr_sas_port_remove` | Both protect the
-pending-state updates and snapshot `discard` under the event lock. SAS
-operations and diagnostic printing run outside it. Patch 7 adds no
-stop/reset guard before `sas_rphy_add()`. |
-| `mpi3mr_suspend` | After event cleanup, suspend now flushes the event
-workqueue before controller and PCI resource teardown. |
-
-**2.3 Record:** The verified defect is a reference-ownership race.
-Allocation starts with one reference, list insertion adds one, and
-queueing adds one. In v7.3.6, dequeue can give up the list reference
-while cleanup still needs the embedded `work_struct`. The worker can
-finish and drop the other two. The candidate maintains one cleanup-owned
-reference across that interval. [Allocation and
-queueing](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_os.c:210) ·
-[Cancellation semantics](/home/sasha/linux-cve/kernel/workqueue.c:4552)
-
-**2.4 Record:** The reference accounting checks out for pending,
-running, and discarded events. The lock covers the handoff without
-spanning synchronous cancellation or SCSI calls. Residual concerns are
-the breadth of the change, a `discard` write still outside `fwevt_lock`,
-and incomplete SAS reset coverage in this commit alone. I found no
-evidence that those residual issues invalidate the ownership correction.
-
-## Phase 3 — Git history
+### Phase 2 — Diff and correctness
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | `13ef29ea4aa0` introduced the dequeue-time `put` in the
-v5.14 development cycle. `2f9c4d520aa6` introduced the suspend cleanup
-sequence in that cycle. `580e6742205e` introduced the present
-pending/discard handling in the v5.18 cycle. `42fc9fee116f` introduced
-the SAS port pending-state accesses in the v6.1 cycle. All four are
-ancestors of this checkout. |
-| 3.2 Introducing fix | There is no `Fixes` trailer to follow. Blame
-independently identified `580e6742205e`, whose author reported an
-**observed deadlock** between controller reset and SCSI device
-addition/removal. That is evidence for the underlying failure class.
-[Original deadlock report](https://lore.kernel.org/r/20220210095817.2282
-8-2-sreekanth.reddy@broadcom.com) |
-| 3.3 File history | Local `ea349c98f520` protects the workqueue pointer
-during enqueue. `139f57343b3d6` protects a SCSI target during refresh,
-and `419d129f970a` fixes a target-device reference in SAS port addition.
-Each addresses a different object or reference. |
-| 3.4 Author | Ranjan Kumar is a recurring mpi3mr contributor. The
-scoped author log includes controller-reset, queue, and firmware
-changes. Local `MAINTAINERS` lists other Broadcom developers as driver
-maintainers and names final signatory Martin K. Petersen as a SCSI
-maintainer. [Driver maintainers](/home/sasha/linux-cve/MAINTAINERS:5515)
-· [SCSI maintainers](/home/sasha/linux-cve/MAINTAINERS:24586) |
-| 3.5 Dependencies | The lock, kref helpers, pending flag, and ordered
-workqueue exist locally. The candidate applies and builds independently
-of the preceding six series patches. The following commit,
-`29e3f0856e85`, adds the complementary stop/reset guard on SAS port
-registration. |
+| 2.1 | One file, `drivers/char/hw_random/imx-rngc.c`, with **4
+insertions and 4 deletions** across `imx_rngc_probe()` and
+`imx_rngc_resume()`. |
+| 2.2 | **Probe:** the local driver calls `readl(RNGC_VER_ID)`
+immediately after attempting clock enable. The patch first checks `ret`
+and returns it through `dev_err_probe()` on failure. **Resume:** the
+local callback discards the result and returns zero. The patch returns
+the clock helper’s result directly. |
+| 2.3 | The bug is lost error propagation. At probe it permits MMIO
+after a prerequisite failed. At runtime resume, returning zero tells the
+PM core to mark the device active. A callback error instead takes the
+`RPM_SUSPENDED` branch. |
+| 2.4 | The early return has the correct cleanup semantics.
+`clk_prepare_enable()` returns immediately on prepare failure and calls
+`clk_unprepare()` if enable fails after preparation. An additional
+driver-side disable on this branch would be incorrect. The successful
+path retains its original operations. [Clock helper](/home/sasha/linux-
+cve/include/linux/clk.h:1188) · [Runtime PM status
+handling](/home/sasha/linux-cve/drivers/base/power/runtime.c:940) |
 
-## Phase 4 — Mailing-list evidence
+### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and revisions | `b4 dig -c 59f8c361872d` matched v5
-07/10 by exact patch ID. `b4 dig -a` also grouped unrelated older series
-under the generic cover title. Exact-subject archive results and the
-cover letter verified the actual progression from v1 through v5. V5 was
-the latest matching revision found.
-[Patch](https://lore.kernel.org/linux-
-scsi/20260916082705.44712-8-ranjan.kumar@broadcom.com/) · [Revision
-history](https://lore.kernel.org/linux-
-scsi/20260916082705.44712-1-ranjan.kumar@broadcom.com/) |
-| 4.2 Recipients | `b4 dig -w` listed linux-scsi, Martin Petersen,
-driver maintainer Sathya Prakash, Chandrakanth Patil, Ranjan Kumar,
-`vishakhavc@google.com`, `ipylypiv@google.com`, and Sashiko. The v5
-thread yielded no independent test report, formal review, NAK, or stable
-nomination. |
-| 4.3 Reports | Sashiko flagged the unbalanced extra `put` in v1,
-incomplete worker-side locking and unsafe dequeue in v2, and the reset
-and suspend hazards in v3. These were automated code-review findings. I
-found no sanitizer trace or affected-user count for this candidate. [v1
-review](https://lore.kernel.org/r/20260626120304.EC29F1F000E9@smtp.kerne
-l.org) · [v2 review](https://lore.kernel.org/r/20260708195940.792641F000
-E9@smtp.kernel.org) · [v3 review](https://lore.kernel.org/r/202607241102
-25.E344D1F01830@smtp.kernel.org) |
-| 4.4 Series context | The v4 discussion distinguishes a separate leak
-when enqueue finds no workqueue and identifies the SAS deadlock concern.
-Inspection of final patch 8 confirms the additional guard in
-`mpi3mr_sas_port_add()`. Its final diff does not add a corresponding
-removal guard. Patch 7 provides the event-lifetime fix on its own.
-[Author’s reply](https://lore.kernel.org/r/CAMFBP8MS97afjKPdmGOGECnMsXww
-yAWvbyawyFrzxyQqk8ZSfQ@mail.gmail.com) · [Final patch 8](https://patch.m
-sgid.link/20260916082705.44712-9-ranjan.kumar@broadcom.com) |
-| 4.5 Stable discussion | The stable-list search recovered discussion of
-the earlier cancellation-deadlock fix. I could not verify a candidate-
-specific nomination or objection. Neither is a basis for the verdict.
-[Earlier stable-list posting](https://lore.kernel.org/stable/20220412062
-953.265790600@linuxfoundation.org/) |
-
-## Phase 5 — Call paths
-
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The nine affected function names, including the
-removed helper, are recorded in Phase 2. No public API is added. |
-| 5.2 Callers | `mpi3mr_cleanup_fwevt_list()` uses both dequeue and
-cancel. Its callers are PCI remove, shutdown, suspend, and
-`mpi3mr_soft_reset_handler()`. The ordered worker calls
-`mpi3mr_fwevt_bh()`, formerly the caller of the deleted helper. Target
-reporting runs from the event dispatcher, target refresh, and device-
-status/info handlers. Removal also runs from SAS/PCIe topology handling,
-SAS-address removal, and driver teardown. SAS port helpers serve target
-and expander management. PCI PM registers the suspend callback. |
-| 5.3 Callees | The relevant operations are kref get/put and final
-`kfree`, `cancel_work_sync()`, SCSI scan/removal, SAS
-registration/removal, `flush_workqueue()`, and PCI cleanup. The latter
-unmaps `sysif_regs`. [PCI cleanup](/home/sasha/linux-
-cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:4221) |
-| 5.4 Reachability | Firmware notification → `mpi3mr_handle_events()` →
-`mpi3mr_os_handle_events()` → queued work → `mpi3mr_fwevt_worker()` →
-bottom half. Independently, the registered SCSI error-handler host reset
-calls `mpi3mr_soft_reset_handler()`, which invokes cleanup. System
-suspend and driver unbind also reach cleanup through registered
-callbacks. [Host reset](/home/sasha/linux-
-cve/drivers/scsi/mpi3mr/mpi3mr_os.c:4439) · [Reset
-cleanup](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:5696) ·
-[PCI callbacks](/home/sasha/linux-
-cve/drivers/scsi/mpi3mr/mpi3mr_os.c:6165) |
-| 5.5 Similar patterns | The direct SCSI and SAS paths both manipulate
-`pending_at_sml`. The sibling `mpt3sas` driver also has list removal,
-current-event tracking, and synchronous cancellation. That comparison
-establishes a similar pattern only. [Sibling dequeue](/home/sasha/linux-
-cve/drivers/scsi/mpt3sas/mpt3sas_scsih.c:3768) |
-
-## Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Local code | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The Makefile agrees. The checkout contains the dequeue-
-time `put`, unpinned `current_event` lookup, split worker handoff, and
-suspend cleanup without the flush. [Local cleanup](/home/sasha/linux-
-cve/drivers/scsi/mpi3mr/mpi3mr_os.c:380) · [Local
-suspend](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_os.c:5874) |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check
---verbose` accepted every hunk with line offsets only. I applied the
-patch to a disposable copy and built the complete x86-64 `mpi3mr.o`
-against the checkout’s generated headers. The local `.config` disables
-mpi3mr, so the isolated Kbuild invocation explicitly selected it as a
-module. |
-| 6.3 Equivalent fix | The candidate is outside `HEAD` ancestry. More
-importantly, direct source inspection confirms that the unsafe ownership
-sequence persists despite the related workqueue-pointer fix. |
-
-## Phase 7 — Subsystem
-
-**7.1 Record:** **IMPORTANT, driver-specific.** `CONFIG_SCSI_MPI3MR`
-controls the Broadcom MPI3 Storage and RAID controller driver and
-depends on PCI and SCSI. [Driver Kconfig](/home/sasha/linux-
-cve/drivers/scsi/mpi3mr/Kconfig:3)
-
-**7.2 Record:** The latest 20 driver commits show active maintenance,
-including fixes for PCI recovery, firmware-event enqueue, topology
-handling, and target references. Blame establishes that the ownership
-issue predates this recent activity.
-
-## Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Systems using a supported controller with mpi3mr
-enabled. The suspend change additionally concerns systems using that PM
-path. |
-| 8.2 Trigger | Event processing must overlap cleanup during reset,
-removal, shutdown, or suspend. Error recovery supplies a kernel-driven
-path, and suspend or unbind supplies an administrative path. Trigger
-frequency and a direct unprivileged trigger are unverified. |
-| 8.3 Severity | **HIGH** for the event use-after-free. A reset/worker
-deadlock can also prevent controller recovery. The earlier commit
-records an observed deadlock. No crash or hang was reproduced on v7.3.6
-during this review. |
-| 8.4 Balance | **High benefit, medium regression risk.** The patch
-closes a concrete lifetime hole in storage recovery and teardown. Its
-locking changes span both transport paths, and suspend gains a
-synchronous wait. The clean application, successful build, and balanced
-references on each exit favor inclusion. |
-
-## Phase 9 — Stable criteria and decision
-
-**9.1 Record:** The strongest evidence for inclusion is the local
-unowned event pointer, its independently executing worker, and a fix
-that keeps the object alive through cancellation. The main reservations
-are the patch size, lack of hardware runtime verification, and remaining
-SAS and `discard` synchronization concerns. The claimed original
-discard-path leak is unnecessary to the decision.
-
-| 9.2 Record: stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **FAIL** on the full criterion.
-Reference accounting was verified and compilation passed. Runtime
-testing of the concurrency and suspend changes remains unverified. |
-| Fixes a real bug affecting users | **PASS.** Registered storage-
-recovery and teardown paths use an event whose lifetime cleanup does not
-own. |
-| Important issue | **PASS.** The verified defect is kernel use-after-
-free risk on a storage controller. |
-| Small and contained | **FAIL** on size. The change is confined to one
-driver, but +109/−50 exceeds the local rule of 100 lines including
-context. [Stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8) |
-| No new features or APIs | **PASS.** The changes govern existing event
-ownership, synchronization, and teardown. |
-| Applies to this tree | **PASS.** Clean application and successful
-driver-object build on v7.3.6. |
-
-**9.3 Record:** No device-ID, quirk, device-tree, build-fix, or
-documentation exception applies.
-
-**9.4 Record:** The verified memory-lifetime defect warrants backporting
-this commit to v7.3.6. Its ownership fix stands independently of the
-separate SAS registration guard.
-
-## Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the exact subject on the named upstream ref. Read `git
-show` for the author, body, and every trailer. The matching project
-directory had no memory index. |
-| 2 | Read the full diff, `--numstat`, all 18 hunks, and the local
-allocation, enqueue, dequeue, cancellation, bottom-half, and worker
-bodies. Traced references through completion, cancellation, and discard.
+| 3.1 | Blame and release-tag ancestry give two origins. The original
+driver, `1d5449445bd0af`, first released in **v4.14**, checked probe but
+ignored resume errors. `7a96a64e8689f`, first released in **v6.15**,
+introduced the current unchecked probe call when it replaced managed
+clock enablement to support runtime PM. Both commits are ancestors of
+local `HEAD`. |
+| 3.2 | There is no `Fixes:` trailer to follow. The origins above were
+established from the actual driver revisions. |
+| 3.3 | `6a2bc448423ce` previously used `devm_clk_get_enabled()` with an
+error check. The later `188bb9ad86c3b` fixes clock cleanup when hwrng
+registration fails, downstream of the first register read. It leaves
+both candidate sites exposed. |
+| 3.4 | The path-limited author search found this candidate as Li
+Youhong’s only matching hwrng commit on `origin/master`, and none on
+local `HEAD`. Herbert Xu is a listed hwrng maintainer. Reviewer Martin
+Kaiser authored both the original driver and its runtime-PM conversion.
 |
-| 3 | Ran targeted blame on both files, inspected the introducing and
-related commits, checked release boundaries with `merge-base --is-
-ancestor`, and read path-limited file, author, and function-name
-history. |
-| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Read the v5 thread, cover letter,
-earlier review replies, and final patch 8. Direct archive requests
-returned HTTP 403 on several searches, Sashiko rate-limited follow-up
-API reads, and initial b4 library queries failed during initialization.
-The initialized b4 client recovered the revision and review evidence.
-Candidate-specific stable-list discussion remains unverified. |
-| 5 | Used `git grep`, `rg`, and function bodies because semcode was
-unavailable. Checked the worker, reset, SCSI, SAS, PM and unbind paths,
-the sibling driver, and `cancel_work_sync()` semantics. |
-| 6 | Verified the tag, SHA, Makefile version, ancestry, original
-source, and clean patch application. `/tmp` inode exhaustion initially
-blocked the sandbox and first scratch build. Retried in a workspace
-temporary directory, built the patched driver object, and confirmed the
-tracked driver files matched `HEAD` afterward. |
-| 7–8 | Checked Kconfig, `MAINTAINERS`, 20 path-limited driver commits,
-PCI callback registration, the SCSI host-reset callback, suspend
-ordering, and PCI unmapping. Hardware behavior, field incidence, and
-unprivileged triggering were not verified. |
-| 9 | Compared the verified behavior and patch size with the checkout’s
-stable rules. The decision rests on the locally demonstrated ownership
-error and independently applicable fix. |
+| 3.5 | The candidate references no prerequisite. The existing driver
+already has the `ret` variable, clock helper, `dev_err_probe()`, and
+both PM callbacks. It applies standalone. |
+
+### Phase 4 — Mailing-list evidence
+
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the submission by exact patch ID. `-a` found
+one revision, **v1**, dated August 28, 2026. The four-message thread
+contains the submission, reviews from Frank Li and Martin Kaiser, and
+Herbert Xu’s application reply. It contains no objection, requested
+revision, hardware test result, or stable nomination. [Original review t
+hread](https://lore.kernel.org/all/20260828025423.2149304-1-
+dayou5941@163.com/) |
+| 4.2 | `b4 dig -w` and the original headers confirm that both listed
+hwrng maintainers, Olivia Mackall and Herbert Xu, were addressed. The
+`linux-crypto` and `imx` lists were copied. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:11496) |
+| 4.3 | There is no `Reported-by:` or `Link:` trailer. A lore search for
+the clock-failure wording returned the patch thread. An independent
+hardware report and affected-user count remain unverified. |
+| 4.4 | The author/subject search also returned only that thread. The
+submission is a single patch, with no companion patch identified. |
+| 4.5 | The exact stable-list subject search returned no match. A
+broader driver-and-clock search found postings of the separate
+registration-failure fix. I found no stable-specific objection or
+nomination for this change. [Related registration-failure posting](https
+://lore.kernel.org/stable/20260912065647.631256770@linuxfoundation.org/)
+|
+
+### Phase 5 — Call paths and reachability
+
+| Step | Record: |
+|---|---|
+| 5.1 | The two modified functions are `imx_rngc_probe()` and
+`imx_rngc_resume()`. |
+| 5.2 | `module_platform_driver_probe()` supplies the probe callback to
+the platform bus for synchronous binding. Resume is registered as the
+runtime-PM callback. System sleep uses `pm_runtime_force_resume()`,
+which invokes the runtime callback when the device requires resumption.
+Neither modified function is the IRQ handler. [Driver
+registration](/home/sasha/linux-cve/drivers/char/hw_random/imx-
+rngc.c:346) · [System resume](/home/sasha/linux-
+cve/drivers/base/power/runtime.c:2076) |
+| 5.3 | Probe obtains the mapping, clock handle and IRQ before enabling
+the clock. The next hardware operation is the version-register read.
+Resume retrieves driver data and enables the clock. `dev_err_probe()`
+returns the errno supplied by the caller. [Probe](/home/sasha/linux-
+cve/drivers/char/hw_random/imx-rngc.c:245) · [Error
+helper](/home/sasha/linux-cve/drivers/base/core.c:5151) |
+| 5.4 | A permitted `/dev/hwrng` read can reach `rng_dev_read()` →
+`rng_get_data()` → `imx_rngc_read()` when this RNG is selected and more
+data is needed. The driver calls `pm_runtime_resume_and_get()` before
+reading status or FIFO registers and exits on error. The hwrng fill
+thread also uses `rng_get_data()`. Propagating the resume error makes
+the driver’s existing guard effective. [Character-device
+read](/home/sasha/linux-cve/drivers/char/hw_random/core.c:238) · [Driver
+read](/home/sasha/linux-cve/drivers/char/hw_random/imx-rngc.c:124) |
+| 5.5 | The local StarFive hwrng driver checks clock errors in both
+probe and resume. Commit `c88fe2dd8c288` provides a direct sibling
+example of the same correction. |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. Both
+unchecked calls are present. [Probe call](/home/sasha/linux-
+cve/drivers/char/hw_random/imx-rngc.c:269) · [Resume
+call](/home/sasha/linux-cve/drivers/char/hw_random/imx-rngc.c:341) |
+| 6.2 | The entire local driver blob, `7693328f10564`, matches the
+candidate’s preimage. `git apply --check --index` passed. **No backport
+adjustment is needed.** |
+| 6.3 | File history and a clock-specific history search found the
+registration-failure cleanup. Direct inspection confirms that it handles
+a different failure and leaves both unchecked returns in place. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 | **Peripheral, platform-specific.** The change is confined to the
+Freescale i.MX RNGB/RNGC driver under `CONFIG_HW_RANDOM_IMX_RNGC`.
+[Kconfig](/home/sasha/linux-cve/drivers/char/hw_random/Kconfig:270) |
+| 7.2 | The latest 20 local hwrng commits show ongoing maintenance,
+including clock-error, resume, and runtime-PM fixes. The i.MX file
+history identifies the specific changes responsible here. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | Exposure is limited to systems using this driver. The i.MX25
+device tree supplies the `rngb_ipg` gate. The matching i.MX6SL, i.MX6SLL
+and i.MX6ULL nodes specify dummy clocks, which limits the practical
+exposure suggested by counting compatible devices alone. [i.MX25 clock
+provider](/home/sasha/linux-cve/drivers/clk/imx/clk-imx25.c:190) ·
+[Example i.MX6ULL node](/home/sasha/linux-
+cve/arch/arm/boot/dts/nxp/imx/imx6ull.dtsi:73) |
+| 8.2 | The trigger is a clock-prepare or clock-enable error during
+binding or a required resume. A user with read access can exercise the
+runtime path. I found no evidence that an unprivileged reader can cause
+the underlying clock failure. Its field frequency is unknown. |
+| 8.3 | **Medium severity, device-level correctness.** The verified
+failures are an attempted register read after a clock error and a false
+successful resume that permits further RNG accesses. A board-level hang,
+data corruption, or security impact was not demonstrated. |
+| 8.4 | **Moderate benefit, low regression risk.** Affected systems gain
+accurate PM status and avoid MMIO on a known clock failure. The change
+is confined to two error paths, preserves success behavior in the
+control-flow test, and requires no new interface or locking. |
+
+### Phase 9 — Stable decision
+
+**9.1 Record:** Evidence for backporting includes both defects in the
+exact local source, the PM core’s reliance on the callback result,
+direct failure-path tests, a successful ARM object build, two reviews,
+and a clean apply. The limiting evidence is the narrow hardware scope
+and lack of a verified field incident. Actual board behavior and failure
+frequency remain unresolved.
+
+**9.2 Record:** I applied the requested criteria against the [local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:7).
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Clock unwind verified in source.
+Injected prepare and enable errors behaved correctly. Patched ARM object
+compiled. |
+| Fixes a real user-relevant bug | PASS | The local callbacks
+demonstrably lose errors on paths used to initialize and read the RNG. |
+| Important issue | PASS | Accessing peripheral registers after a
+required clock operation failed, and marking the device active after
+failed resume, are functional hardware errors. Severity is medium. |
+| Small and contained | PASS | One driver, two functions, +4/−4. |
+| No new features or APIs | PASS | Uses existing error and clock
+interfaces. |
+| Applies to the local tree | PASS | Exact preimage match and successful
+indexed apply check. |
+
+**9.3 Record:** No exception category is needed. This is an ordinary
+driver error-handling fix.
+
+**9.4 Record:** The verified control-flow defect and low-risk correction
+justify backporting to v7.3.6.
+
+### Verification
+
+- **Phase 1:** Located `8ba2b068e1b36` by a path-limited subject search
+  on `origin/master`. `git show` confirmed the author, message and four
+  trailers. The local `master` search had no match.
+- **Phase 2:** Checked candidate numstat and both hunks against the
+  driver, clock helper and `dev_err_probe()` implementation. The diff
+  has 26 lines including headers and context.
+- **Phase 3:** Ran line-limited blame, inspected the original driver and
+  the managed-clock, runtime-PM and registration-cleanup changes, and
+  ran path-limited file, function and author histories. `git merge-base
+  --is-ancestor` verified local ancestry and the release boundaries for
+  both origins.
+- **Phase 4:** Ran `b4 dig` in match, revision, recipient and mbox
+  modes. Read all four messages and searched lore by author, failure
+  wording and stable-list subject. The web viewer could not open lore,
+  and direct HTTP GET returned 403 even on retry. The b4/liblore archive
+  interface supplied the thread and search results.
+- **Phase 5:** No semcode tool was available. Traced the platform bus,
+  PM core, driver callbacks, hwrng character device and fill thread in
+  local source. Checked neighboring hwrng drivers and the StarFive fix.
+- **Phase 6:** Compared the Makefile version, `git describe`, the `HEAD`
+  blob and the candidate preimage. Checked application against the index
+  and confirmed the tracked driver remained unchanged.
+- **Phase 7:** Read `MAINTAINERS`, Kconfig, the driver Makefile, and the
+  20-entry subsystem history.
+- **Phase 8:** Checked the DT nodes and clock providers under
+  `arch/arm/boot/dts/nxp/imx`. A host harness exercised the source
+  through probe’s first MMIO and the complete resume callback, using the
+  actual `clk_prepare_enable()` helper with mocked clock operations.
+  With `-EIO` at prepare or `-ETIMEDOUT` at enable, local probe reached
+  MMIO and resume returned zero. Patched probe skipped MMIO and both
+  callbacks returned the injected errno. The success case reached the
+  register read and resumed successfully in both versions.
+- **Phase 9:** Built the patched driver object with the local x86
+  compile-test configuration and with ARM `imx_v6_v7_defconfig` in a
+  temporary build directory. The ARM configuration enabled this driver,
+  common clocks and system PM. `file` and `llvm-nm` confirmed an ARM
+  object containing both callbacks and references to the clock
+  operations. **Physical i.MX execution remains unverified.**
 
 **YES**
 
- drivers/scsi/mpi3mr/mpi3mr_os.c        | 139 +++++++++++++++++--------
- drivers/scsi/mpi3mr/mpi3mr_transport.c |  20 +++-
- 2 files changed, 109 insertions(+), 50 deletions(-)
+ drivers/char/hw_random/imx-rngc.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/scsi/mpi3mr/mpi3mr_os.c b/drivers/scsi/mpi3mr/mpi3mr_os.c
-index bdb11f4b45f97..36102e12489ac 100644
---- a/drivers/scsi/mpi3mr/mpi3mr_os.c
-+++ b/drivers/scsi/mpi3mr/mpi3mr_os.c
-@@ -283,32 +283,6 @@ void mpi3mr_hdb_trigger_data_event(struct mpi3mr_ioc *mrioc,
- 	mpi3mr_fwevt_add_to_list(mrioc, fwevt);
- }
+diff --git a/drivers/char/hw_random/imx-rngc.c b/drivers/char/hw_random/imx-rngc.c
+index 7693328f10564..0545a18701467 100644
+--- a/drivers/char/hw_random/imx-rngc.c
++++ b/drivers/char/hw_random/imx-rngc.c
+@@ -266,7 +266,9 @@ static int __init imx_rngc_probe(struct platform_device *pdev)
+ 	if (irq < 0)
+ 		return irq;
  
--/**
-- * mpi3mr_fwevt_del_from_list - Delete firmware event from list
-- * @mrioc: Adapter instance reference
-- * @fwevt: Firmware event reference
-- *
-- * Delete the given firmware event from the firmware event list.
-- *
-- * Return: Nothing.
-- */
--static void mpi3mr_fwevt_del_from_list(struct mpi3mr_ioc *mrioc,
--	struct mpi3mr_fwevt *fwevt)
--{
--	unsigned long flags;
+-	clk_prepare_enable(rngc->clk);
++	ret = clk_prepare_enable(rngc->clk);
++	if (ret)
++		return dev_err_probe(&pdev->dev, ret, "Cannot enable rng_clk\n");
+ 
+ 	ver_id = readl(rngc->base + RNGC_VER_ID);
+ 	rng_type = FIELD_GET(RNG_TYPE, ver_id);
+@@ -338,9 +340,7 @@ static int imx_rngc_resume(struct device *dev)
+ {
+ 	struct imx_rngc *rngc = dev_get_drvdata(dev);
+ 
+-	clk_prepare_enable(rngc->clk);
 -
--	spin_lock_irqsave(&mrioc->fwevt_lock, flags);
--	if (!list_empty(&fwevt->list)) {
--		list_del_init(&fwevt->list);
--		/*
--		 * Put fwevt reference count after
--		 * removing it from fwevt_list
--		 */
--		mpi3mr_fwevt_put(fwevt);
--	}
--	spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
--}
--
- /**
-  * mpi3mr_dequeue_fwevt - Dequeue firmware event from the list
-  * @mrioc: Adapter instance reference
-@@ -328,11 +302,7 @@ static struct mpi3mr_fwevt *mpi3mr_dequeue_fwevt(
- 		fwevt = list_first_entry(&mrioc->fwevt_list,
- 		    struct mpi3mr_fwevt, list);
- 		list_del_init(&fwevt->list);
--		/*
--		 * Put fwevt reference count after
--		 * removing it from fwevt_list
--		 */
--		mpi3mr_fwevt_put(fwevt);
-+
- 	}
- 	spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
- 
-@@ -366,6 +336,11 @@ static void mpi3mr_cancel_work(struct mpi3mr_fwevt *fwevt)
- 		 */
- 		mpi3mr_fwevt_put(fwevt);
- 	}
-+
-+	/*
-+	 * Drop the reference count that was acquired by the caller.
-+	 */
-+	mpi3mr_fwevt_put(fwevt);
+-	return 0;
++	return clk_prepare_enable(rngc->clk);
  }
  
- /**
-@@ -380,17 +355,44 @@ static void mpi3mr_cancel_work(struct mpi3mr_fwevt *fwevt)
- void mpi3mr_cleanup_fwevt_list(struct mpi3mr_ioc *mrioc)
- {
- 	struct mpi3mr_fwevt *fwevt = NULL;
-+	unsigned long flags;
- 
-+	/*
-+	 * Safely read current_event under lock to prevent TOCTOU race
-+	 * with the firmware event worker thread.
-+	 */
-+	spin_lock_irqsave(&mrioc->fwevt_lock, flags);
- 	if ((list_empty(&mrioc->fwevt_list) && !mrioc->current_event) ||
--	    !mrioc->fwevt_worker_thread)
-+	    !mrioc->fwevt_worker_thread) {
-+		spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
- 		return;
-+	}
-+	spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
- 
- 	while ((fwevt = mpi3mr_dequeue_fwevt(mrioc)))
- 		mpi3mr_cancel_work(fwevt);
- 
--	if (mrioc->current_event) {
--		fwevt = mrioc->current_event;
-+	/*
-+	 * Safely read current_event under lock to prevent TOCTOU race
-+	 * with the firmware event worker thread.
-+	 */
-+	spin_lock_irqsave(&mrioc->fwevt_lock, flags);
-+	fwevt = mrioc->current_event;
-+	if (fwevt) {
-+		/*
-+		 * Take a reference to ensure the event is not freed by the
-+		 * worker thread while we are evaluating or cancelling it.
-+		 */
-+		mpi3mr_fwevt_get(fwevt);
-+	}
-+	spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
-+
-+	if (fwevt) {
-+		bool pending_at_sml;
-+
- 		/*
-+		 * Read pending_at_sml under lock to avoid a stale value.
-+		 *
- 		 * Don't call cancel_work_sync() API for the
- 		 * fwevt work if the controller reset is
- 		 * get called as part of processing the
-@@ -398,8 +400,13 @@ void mpi3mr_cleanup_fwevt_list(struct mpi3mr_ioc *mrioc)
- 		 * waiting for device add/remove APIs to complete.
- 		 * Otherwise we will see deadlock.
- 		 */
--		if (current_work() == &fwevt->work || fwevt->pending_at_sml) {
-+		spin_lock_irqsave(&mrioc->fwevt_lock, flags);
-+		pending_at_sml = fwevt->pending_at_sml;
-+		spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
-+
-+		if (current_work() == &fwevt->work || pending_at_sml) {
- 			fwevt->discard = 1;
-+			mpi3mr_fwevt_put(fwevt);
- 			return;
- 		}
- 
-@@ -913,6 +920,8 @@ void mpi3mr_remove_tgtdev_from_host(struct mpi3mr_ioc *mrioc,
- 	struct mpi3mr_tgt_dev *tgtdev)
- {
- 	struct mpi3mr_stgt_priv_data *tgt_priv;
-+	unsigned long flags;
-+	bool discard = false;
- 
- 	ioc_info(mrioc, "%s :Removing handle(0x%04x), wwid(0x%016llx)\n",
- 	    __func__, tgtdev->dev_handle, (unsigned long long)tgtdev->wwid);
-@@ -925,17 +934,27 @@ void mpi3mr_remove_tgtdev_from_host(struct mpi3mr_ioc *mrioc,
- 	if (!mrioc->sas_transport_enabled || (tgtdev->dev_type !=
- 	    MPI3_DEVICE_DEVFORM_SAS_SATA) || tgtdev->non_stl) {
- 		if (tgtdev->starget) {
-+			spin_lock_irqsave(&mrioc->fwevt_lock, flags);
-+			if (mrioc->stop_drv_processing ||
-+			    mrioc->reset_in_progress) {
-+				spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
-+				return;
-+			}
- 			if (mrioc->current_event)
- 				mrioc->current_event->pending_at_sml = 1;
-+			spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
- 			scsi_remove_target(&tgtdev->starget->dev);
- 			tgtdev->host_exposed = 0;
-+			spin_lock_irqsave(&mrioc->fwevt_lock, flags);
- 			if (mrioc->current_event) {
- 				mrioc->current_event->pending_at_sml = 0;
--				if (mrioc->current_event->discard) {
--					mpi3mr_print_device_event_notice(mrioc,
--					    false);
--					return;
--				}
-+				discard = mrioc->current_event->discard;
-+			}
-+			spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
-+			if (discard) {
-+				mpi3mr_print_device_event_notice(mrioc,
-+				    false);
-+				return;
- 			}
- 		}
- 	} else
-@@ -963,6 +982,8 @@ static int mpi3mr_report_tgtdev_to_host(struct mpi3mr_ioc *mrioc,
- {
- 	int retval = 0;
- 	struct mpi3mr_tgt_dev *tgtdev;
-+	unsigned long flags;
-+	bool discard = false;
- 
- 	if (mrioc->reset_in_progress || mrioc->pci_err_recovery)
- 		return -1;
-@@ -979,19 +1000,29 @@ static int mpi3mr_report_tgtdev_to_host(struct mpi3mr_ioc *mrioc,
- 	if (!mrioc->sas_transport_enabled || (tgtdev->dev_type !=
- 	    MPI3_DEVICE_DEVFORM_SAS_SATA) || tgtdev->non_stl){
- 		tgtdev->host_exposed = 1;
-+		spin_lock_irqsave(&mrioc->fwevt_lock, flags);
-+		if (mrioc->stop_drv_processing || mrioc->reset_in_progress) {
-+			spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
-+			tgtdev->host_exposed = 0;
-+			goto out;
-+		}
- 		if (mrioc->current_event)
- 			mrioc->current_event->pending_at_sml = 1;
-+		spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
- 		scsi_scan_target(&mrioc->shost->shost_gendev,
- 		    mrioc->scsi_device_channel, tgtdev->perst_id,
- 		    SCAN_WILD_CARD, SCSI_SCAN_INITIAL);
- 		if (!tgtdev->starget)
- 			tgtdev->host_exposed = 0;
-+		spin_lock_irqsave(&mrioc->fwevt_lock, flags);
- 		if (mrioc->current_event) {
- 			mrioc->current_event->pending_at_sml = 0;
--			if (mrioc->current_event->discard) {
--				mpi3mr_print_device_event_notice(mrioc, true);
--				goto out;
--			}
-+			discard = mrioc->current_event->discard;
-+		}
-+		spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
-+		if (discard) {
-+			mpi3mr_print_device_event_notice(mrioc, true);
-+			goto out;
- 		}
- 		dprint_event_bh(mrioc,
- 		    "exposed target device with handle(0x%04x), perst_id(%d)\n",
-@@ -2159,9 +2190,19 @@ static void mpi3mr_fwevt_bh(struct mpi3mr_ioc *mrioc,
- 	u16 perst_id, handle, dev_info;
- 	struct mpi3_device0_sas_sata_format *sasinf = NULL;
- 	unsigned int timeout;
-+	unsigned long flags;
- 
--	mpi3mr_fwevt_del_from_list(mrioc, fwevt);
-+	spin_lock_irqsave(&mrioc->fwevt_lock, flags);
-+	if (!list_empty(&fwevt->list)) {
-+		list_del_init(&fwevt->list);
-+		/*
-+		 * Put fwevt reference count after
-+		 * removing it from fwevt_list
-+		 */
-+		mpi3mr_fwevt_put(fwevt);
-+	}
- 	mrioc->current_event = fwevt;
-+	spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
- 
- 	if (mrioc->stop_drv_processing || mrioc->pci_err_recovery) {
- 		dprint_event_bh(mrioc,
-@@ -2296,9 +2337,12 @@ static void mpi3mr_fwevt_bh(struct mpi3mr_ioc *mrioc,
- 		mpi3mr_process_event_ack(mrioc, fwevt->event_id,
- 		    fwevt->evt_ctx);
- out:
-+	spin_lock_irqsave(&mrioc->fwevt_lock, flags);
-+	mrioc->current_event = NULL;
-+	spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
-+
- 	/* Put fwevt reference count to neutralize kref_init increment */
- 	mpi3mr_fwevt_put(fwevt);
--	mrioc->current_event = NULL;
- }
- 
- /**
-@@ -5895,6 +5939,9 @@ mpi3mr_suspend(struct device *dev)
- 		ssleep(1);
- 	mrioc->stop_drv_processing = 1;
- 	mpi3mr_cleanup_fwevt_list(mrioc);
-+	/* Flush any pending discarded event before unmapping PCI resources below. */
-+	if (mrioc->fwevt_worker_thread)
-+		flush_workqueue(mrioc->fwevt_worker_thread);
- 	scsi_block_requests(shost);
- 	mpi3mr_stop_watchdog(mrioc);
- 	mpi3mr_cleanup_ioc(mrioc);
-diff --git a/drivers/scsi/mpi3mr/mpi3mr_transport.c b/drivers/scsi/mpi3mr/mpi3mr_transport.c
-index 29013d0fea547..e8d4fcb458bf9 100644
---- a/drivers/scsi/mpi3mr/mpi3mr_transport.c
-+++ b/drivers/scsi/mpi3mr/mpi3mr_transport.c
-@@ -1337,6 +1337,7 @@ static struct mpi3mr_sas_port *mpi3mr_sas_port_add(struct mpi3mr_ioc *mrioc,
- 	struct mpi3mr_sas_phy *mr_sas_phy, *next;
- 	struct mpi3mr_sas_port *mr_sas_port;
- 	unsigned long flags;
-+	bool discard = false;
- 	struct mpi3mr_sas_node *mr_sas_node;
- 	struct sas_rphy *rphy;
- 	struct mpi3mr_tgt_dev *tgtdev = NULL;
-@@ -1470,8 +1471,10 @@ static struct mpi3mr_sas_port *mpi3mr_sas_port_add(struct mpi3mr_ioc *mrioc,
- 	}
- 	rphy->identify = mr_sas_port->remote_identify;
- 
-+	spin_lock_irqsave(&mrioc->fwevt_lock, flags);
- 	if (mrioc->current_event)
- 		mrioc->current_event->pending_at_sml = 1;
-+	spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
- 
- 	if ((sas_rphy_add(rphy))) {
- 		ioc_err(mrioc, "failure at %s:%d/%s()!\n",
-@@ -1493,11 +1496,14 @@ static struct mpi3mr_sas_port *mpi3mr_sas_port_add(struct mpi3mr_ioc *mrioc,
- 	list_add_tail(&mr_sas_port->port_list, &mr_sas_node->sas_port_list);
- 	spin_unlock_irqrestore(&mrioc->sas_node_lock, flags);
- 
-+	spin_lock_irqsave(&mrioc->fwevt_lock, flags);
- 	if (mrioc->current_event) {
- 		mrioc->current_event->pending_at_sml = 0;
--		if (mrioc->current_event->discard)
--			mpi3mr_print_device_event_notice(mrioc, true);
-+		discard = mrioc->current_event->discard;
- 	}
-+	spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
-+	if (discard)
-+		mpi3mr_print_device_event_notice(mrioc, true);
- 
- 	/* fill in report manufacture */
- 	if (mr_sas_port->remote_identify.device_type ==
-@@ -1537,6 +1543,7 @@ static void mpi3mr_sas_port_remove(struct mpi3mr_ioc *mrioc, u64 sas_address,
- {
- 	int i;
- 	unsigned long flags;
-+	bool discard = false;
- 	struct mpi3mr_sas_port *mr_sas_port, *next;
- 	struct mpi3mr_sas_node *mr_sas_node;
- 	u8 found = 0;
-@@ -1593,8 +1600,10 @@ static void mpi3mr_sas_port_remove(struct mpi3mr_ioc *mrioc, u64 sas_address,
- 
- 	spin_unlock_irqrestore(&mrioc->sas_node_lock, flags);
- 
-+	spin_lock_irqsave(&mrioc->fwevt_lock, flags);
- 	if (mrioc->current_event)
- 		mrioc->current_event->pending_at_sml = 1;
-+	spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
- 
- 	list_for_each_entry_safe(mr_sas_phy, next_phy,
- 	    &mr_sas_port->phy_list, port_siblings) {
-@@ -1616,11 +1625,14 @@ static void mpi3mr_sas_port_remove(struct mpi3mr_ioc *mrioc, u64 sas_address,
- 	ioc_info(mrioc, "%s: removed sas_address(0x%016llx)\n",
- 	    __func__, (unsigned long long)sas_address);
- 
-+	spin_lock_irqsave(&mrioc->fwevt_lock, flags);
- 	if (mrioc->current_event) {
- 		mrioc->current_event->pending_at_sml = 0;
--		if (mrioc->current_event->discard)
--			mpi3mr_print_device_event_notice(mrioc, false);
-+		discard = mrioc->current_event->discard;
- 	}
-+	spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
-+	if (discard)
-+		mpi3mr_print_device_event_notice(mrioc, false);
- 
- 	kfree(mr_sas_port);
- }
+ static const struct dev_pm_ops imx_rngc_pm_ops = {
 -- 
 2.53.0
 
