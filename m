@@ -1,59 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873259;
-	b=yrvBnh5krDqtZR7l1KB17Zz0htLVtwjw/qc0E0q7EmYgJF4C0S7vFDyl5amKzthZ/4VN
-	 DEXqUPbcKL8zYlAafLiqa5G4x9Gqu1ZUksLy+vFmOjHvYxvwH2swFspyFxPTuGhqOqmiY
-	 kF0M9HQhVneL40CUwMSDVX0/4PToyMGzOWKY/9Tb1qzNAkGat82TtSPFuBn+hA8UXwq3X
-	 5tvxmrJ6ACQZJRwAAIwC0y2ySgrqmUIURGAblcgRFGHJQ7L0Jmj9Muskr8SCq7XiknPvw
-	 XKR1bPfWWH0Eydb3cX0+jdXWkb14Zfq5fGe2WNceytZEWikAl0Rg8X6YfyEYhP402JA==
+	t=1797873261;
+	b=SaLBrdjNJ3LoebrCGca+2hSlVTP0XL3Lu48KMuz08m55b/1KWb+pOX0mi+taZTf3OZo6
+	 +zP4TtaDVK7LjkSFn2CZaW/gDms++zSI3rKrzzq3TCdfYUGyIz9FGbmI3MgoK/vFXpfvW
+	 mCg0o4D5A/b/qw4aam9MCVfACZ6E/wTwR6zYAMlRLnYkG6v+8ssCzCwEkUq/t2Si1CwZp
+	 Svpd6kKIc620gozyG7ox5O3lbcszoRTMG7tL/vw8Z/03QzPACgDtMLv506V+BbcAl9aW1
+	 RaUUjeEM/H8zjG7jxvMAL4TvmOd7k26DoSN5j+ppatBvmsT2hQeIDbWcx3HvSFhSdMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873259;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873261;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=zeIKjSBNEgpgrvowwDC2tS9Sde0Am7GKM0WXLlRqF54=;
-	b=WE7CHqE1KeyGDY09jv9wUa5U8Vrj1zWS1u5hqsxDbCZHqccGpg4gDpe8oj7WcIt7nmXI
-	 CtnzScBmUZJFStdxLhMHQp91RyHxJoItMX1eqIZZ0v4BtQ1NFOyc1YOPpnAx4iV3xMFUZ
-	 srMO7gSpqpvysbWSZNc6YIOJam3WHVxEhDc4nZQC28nMLgrFznJqvweN+FxGjN+RjuooF
-	 NysGJ5patqtUPnN7zfIoTlU2a69VONHs2H7oGQjeGrn6/D2/mE8BwbZ9wrlPPKkiqXeMq
-	 RYPxsiFRqT+1Uv/12SZ+VtiEkMxlOo0ISEdn9p8/2oCUDZgN15sJjOqwAm+l8uwtv+A==
+	bh=9MeMOTar+ckqO2B7uyYuaX12tMYoVzLsoJ38og6xdus=;
+	b=pACFGrqJYo6bts2tNc4VfZwT55JmEGSzyMcpI+OhMi6YXyPfyAVrwpTiv7gbQnn15d7c
+	 l/agIbejwhLydKh5SADuGN+3Sw8ppge7VJejJN/6WOiuaD8C4aysUgo3Hea8Yv71NggaO
+	 4hutDKr3+R2aOdGK46/Iq92Wx1PVlueIEzkxiubGml9g3LICQ2cGHceeoUF7DGUc+npuD
+	 +uw5XCJkkPEvWeF0gjjVbrkuQ6hiS8B9xWgR/AAsOENtiNCUwC9SouqJmv3FO1onCLxNR
+	 heLn8JywN5RxHOWnh5zvsjKyYWeBX/YqVSgI83Yv69KYhHH58EbcynIPXzywZ0F9rmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwkJouE9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIxvI92h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DB0860A261A;
-	Mon, 21 Dec 2026 17:14:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F92860A2625;
+	Mon, 21 Dec 2026 17:14:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwkJouE9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 162B71F000D9;
-	Mon, 21 Dec 2026 17:14:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIxvI92h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADA971F000DC;
+	Mon, 21 Dec 2026 17:14:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873259;
-	bh=zeIKjSBNEgpgrvowwDC2tS9Sde0Am7GKM0WXLlRqF54=;
+	s=k20260515; t=1797873261;
+	bh=9MeMOTar+ckqO2B7uyYuaX12tMYoVzLsoJ38og6xdus=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dwkJouE9GZG0nKaiSTD0C4+AyLKqWn3eAybc0ibE88PrrrqVED8IOFiz0QU4tpJ0a
-	 6vUW0xLznZVewRjL+t9W/vFB5guz7nD8bQNjefEtz36CTXAFksFBBYkZXlyAvfI41V
-	 +FXBWl66rxqoyOIA6zy5DSdcXVFjRgIzcwfxsVxQxQbXWqrwllvWZddN0bXYyru4nA
-	 3b4qtiycg00y4t1ydaTLcjd/JtfVV51J8VXl4W3/Q6EwKIfwbR50TSFymIt0ihcksB
-	 qxvrlAD4I2K4TTmY2B06pIeOMKjaGCrobC0ZveImUtMX9A4RDwJ8cVVtQ71G1GSvxe
-	 Jp7iiZrJmcWWw==
+	b=RIxvI92hNv7gMw8CvcESpAT6EfKd8i0oKjg7gU35wA3JhYcL1B9+0fUa9Qb7UJMG4
+	 za1pWvTcmZP9fPbdjA6cGl/bAWSTYWxiF3nM487gM/tGRAMYoSmgUf3MploN8mz6qw
+	 EEFJ1q6XarbgfG7Hu/fe+zfDG8ulKvnzAUcpDyG7ZYpLrHQEngfriv1U8FLjmz34rJ
+	 zZrLJMb51I/C16tqAuFyBjEJgFH8dVX7sWQbn/MSZbkgoIVyPIZZfk46LA4xWCvz+1
+	 FWBVK45zKR4+nYZuHQQPUj6q00AwSRgQJUbh7jGI9DkZvr3vqrbYgGZl+EIzZHcZIl
+	 dhOCwAKYdOqwQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
-	Daniel Zahka <daniel.zahka@gmail.com>,
+Cc: "Bastien Curutchet (Schneider Electric)" <bastien.curutchet@bootlin.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	woojung.huh@microchip.com,
+	UNGLinuxDriver@microchip.com,
+	andrew@lunn.ch,
+	f.fainelli@gmail.com,
+	olteanv@gmail.com,
 	davem@davemloft.net,
 	edumazet@google.com,
 	pabeni@redhat.com,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] psp: notify about a disassociation once it has happened
-Date: Mon, 21 Dec 2026 11:49:08 -0500
-Message-ID: <20261221171316.1184659-33-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] net: dsa: microchip: fully save the periodic output request
+Date: Mon, 21 Dec 2026 11:49:09 -0500
+Message-ID: <20261221171316.1184659-34-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,451 +77,382 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: "Bastien Curutchet (Schneider Electric)" <bastien.curutchet@bootlin.com>
 
-[ Upstream commit fb3ddbe2b5774f97a428bfb26711d68b966fcd0a ]
+[ Upstream commit 1fadd469b628e5857ff2e7a42c4c5aa394cd3229 ]
 
-The dev-change-ntf generated by dev-disassoc was built before the
-association was unlinked, so the assoc-list it carried still contained
-the device which was going away, and nothing corrected it afterwards.
-We don't really expect associations to change during a lifetime of
-a netns but this is still wrong. Netlink listeners need to be able
-to tell the current "state of the world" based on notifications.
+When a periodic output is initialized, its period and start time are
+stored to initialize it back in case of restart. These information
+aren't enough if the request contains flags or targets a pin that isn't
+the first output of the switch. At restarts, these two arguments are
+always set to 0.
 
-The notification had to be sent early because psp_nl_multicast_per_ns()
-derives the set of namespaces to notify from the association list, so
-a namespace losing its last associated device becomes unreachable once
-the entry is gone. In that case - get the netns from the netdev itself,
-and send that namespace a dev-del-ntf. If the netns had multiple
-associated netdevs and only one disassoc'd we'll still send a change
-notification, just with a correct list.
+The 'flag issue' isn't concrete so far because the driver doesn't
+advertise any .supported_perout_flags so any flag request gets rejected
+by the upper layer.
+I don't know if other switches use non-zero indexes but the KSZ8463 has
+twelve periodic outputs, so this index has to also be saved from now on.
 
-Reviewed-by: Daniel Zahka <daniel.zahka@gmail.com>
-Link: https://patch.msgid.link/20260912200426.121025-5-kuba@kernel.org
+Save the full request when a periodic output is successfully started.
+Use the saved request when the periodic output is restarted.
+
+Signed-off-by: Bastien Curutchet (Schneider Electric) <bastien.curutchet@bootlin.com>
+Link: https://patch.msgid.link/20260925-ksz-perout-v4-1-d675bd21ce49@bootlin.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `fb3ddbe2b577` to the checked-out Linux v7.3.6 tree.** Both
-disassociation paths in this tree tell Netlink listeners that a removed
-device is still associated. A listener that receives the event cannot
-reconstruct the new state from it. The patch corrects both paths,
-applies without source changes, and passed a focused before-and-after
-test. The impact is confined to PSP management notifications.
+## Verdict: YES, with one strong counter-signal
 
-### Phase 1 — Commit message
+The local tree is v7.3.6. The upstream commit is 1fadd469b628e ("net:
+dsa: microchip: fully save the periodic output request"), patch 01/11 of
+the v4 KSZ8463 periodic-output series in net-next. It is not in this
+tree.
 
-| Step | Record: |
+The fix is small and real, and it applies cleanly. The counter-signal is
+that Jakub Kicinski deliberately moved an earlier version of this fix
+from `net` to `net-next` and asked for the Fixes: tag to be dropped
+(details in Phase 4).
+
+## Phase 1: Commit message
+
+- **1.1 Subject:** `net: dsa: microchip:`, verb "fully save". It reads
+  like an improvement but it is a hidden fix: the restart path loses the
+  perout channel index and flags.
+- **1.2 Tags:**
+  - Author SoB: Bastien Curutchet (Bootlin).
+  - Link: patch.msgid.link/20260925-ksz-perout-v4-1-….
+  - Jakub Kicinski SoB.
+  - No Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc: stable.
+- **1.3 Body:** after a restart (settime/adjtime), the saved state holds
+  only the start time and period, and the restart always sends `index =
+  0, flags = 0`. The author says the flags part is not concrete today,
+  because the PTP core rejects flags the driver does not advertise. He
+  gives the index part as the motivation for the KSZ8463, which has 12
+  outputs.
+- **1.4 Hidden fix?** Yes. In this tree the index bug is reachable on
+  existing switches. The fix also closes a divide-error oops that the
+  commit message never mentions (Phase 4 and Phase 8).
+
+## Phase 2: Diff
+
+- **2.1 Scope:** `ksz_ptp.c` (+19/−17) and `ksz_ptp.h` (two timespec
+  fields replaced by `struct ptp_perout_request perout_request`). It
+  touches `ksz_ptp_enable_perout()` and `ksz_ptp_restart_perout()`. One
+  driver, surgical.
+- **2.2 Flow change:**
+  - **Before:** `ksz_ptp_enable_perout()` stored start and period before
+    any validation. A later `-EINVAL` from the cycle-width or pulse
+    check left a rejected request stored.
+  - **After:** the full request is copied with memcpy only after
+    `ksz_ptp_tou_start()` succeeds.
+  - **Restart:** it now copies the saved request and replaces only the
+    start time, so the index and flags survive. Before, they were forced
+    to 0.
+- **2.3 Bug class:** logic/state bug. Wrong channel on restart, plus
+  validated-after-store, which leads to a truncated u32 divisor in
+  `div_u64()`.
+- **2.4 Quality:** obviously correct, and the restart arithmetic is
+  unchanged. In this tree `request.flags` can only be 0, because
+  `supported_perout_flags` is unset and the core rejects every flag. So
+  copying the flags changes no behaviour, and the restart request is now
+  fully initialised (before, `on`/`rsv` were stack garbage, though
+  unused). Regression risk is very low.
+
+## Phase 3: Git history
+
+- **3.1 Blame:** the restart path, the `index = 0` line and
+  `caps.n_per_out = 3` all come from 1f12ae5b67608 ("net: dsa:
+  microchip: ptp: add periodic output signal"), merged for v6.3. Pin
+  programming came in 343d3bd87a283, same release.
+- **3.2 Fixes target:** none in the commit. The `net` v2 posting had
+  `Fixes: 1f12ae5b6760`, which is in this tree.
+- **3.3 Related commits:** 1fadd469b628e is the first commit of the
+  series. The other ten (1599393bf3fff … 64854d9aab3a6) are refactors
+  plus the KSZ8463 feature, and none is needed by this patch. `git diff
+  1fadd469b628e~1 HEAD` on both files is empty, so this tree matches the
+  parent exactly.
+- **3.4 Author:** Bastien Curutchet, who has a run of microchip KSZ8463
+  work (PTP, tail tag, port offsets).
+- **3.5 Dependencies:** none. `git apply --check` passes cleanly.
+
+## Phase 4: Mailing list
+
+- **4.1 Revisions (`b4 dig -a`):** the series went v1 to v4, and this
+  patch was first added as 01/11 in v4. It started as a standalone
+  `[PATCH net v2]` on 2026-09-17 with Cc: stable and Fixes:
+  1f12ae5b6760.
+- **Paolo Abeni** pointed to a review finding: storing the request
+  before validation lets a period of 0x100000000 ns reach `div_u64()`,
+  whose divisor is u32, so it truncates to 0 and causes a divide error
+  with `ptp_data->lock` held. He called it "bad". The author agreed and
+  moved the save to after success "so both issues get fixed at once".
+- **Jakub Kicinski** then wrote "- net / - Fixes / + net-next / + better
+  commit msg". The author agreed, which is how it became v4 01/11.
+- **v4 review (Sashiko bot):** it argued the index bug is user-visible
+  on the KSZ9477 family today, because `n_per_out = 3`, and asked for
+  Fixes: so stable could pick it up. The author pointed back to the
+  agreement with Jakub. No NAKs; applied by Jakub on 2026-10-01.
+- **4.2 Reviewers:** netdev maintainers Paolo and Jakub were involved;
+  no formal Reviewed-by.
+- **4.3 Bug report:** the author says he hit the reset problem on v6.12
+  (the flags variant, from before d9f3e9ecc456 added the core flag
+  check).
+- **4.4 Series:** this patch stands alone; the rest is the KSZ8463
+  feature.
+- **4.5 Stable list:** a lei search of stable@vger for this patch found
+  nothing.
+
+## Phase 5: Code semantics
+
+- **Callers:** `ksz_ptp_restart_perout()` is called from
+  `ksz_ptp_settime()` and `ksz_ptp_adjtime()` when `tou_mode ==
+  KSZ_PTP_TOU_PEROUT`. `ksz_ptp_enable_perout()` is called from
+  `ksz_ptp_enable()`, which is reached through the `PTP_PEROUT_REQUEST`
+  ioctl.
+- **Index reachability:** `ptp_perout_request()` in `ptp_chardev.c` only
+  rejects `index >= n_per_out`, which is 3, so indexes 1 and 2 reach the
+  driver.
+- **With perout on channel 1 or 2,** a clock step (clock_settime or
+  ADJ_SETOFFSET, for example from ptp4l/phc2sys) goes one of two ways:
+  - If no pin is mapped to channel 0, `ptp_find_pin(…, 0)` fails,
+    settime/adjtime return `-EINVAL`, the `clock_time` cache update is
+    skipped, and the real channel is never re-armed.
+  - If a pin is mapped to channel 0, TOU0 is re-armed on that pin with
+    the other channel's period.
+- **Crash path** (needs ioctl access to `/dev/ptpN`; every value checked
+  in this tree):
+  1. Enable a valid perout.
+  2. Issue a second request with period 4.294967296 s and a start in the
+     past. The core does no range check, so the driver stores the values
+     and then returns `-EINVAL`; `tou_mode` stays PEROUT.
+  3. Step the clock. `div_u64(now - first, (u32)0)` raises a divide
+     error, an oops with the mutex held.
+- **Related, also fixed:** a rejected request (for example a pulse width
+  not aligned to 4) poisons the saved state, so every later step fails
+  with `-EINVAL`.
+- **Not fixed** (pre-existing, outside scope): a period of `{-1 s, 1e9
+  ns}` converts to 0 ns and passes validation. Only one active output is
+  tracked.
+- **Chips affected:** the KSZ9477/KSZ9563/KSZ8563, LAN937x and KSZ8463
+  drivers all call `ksz_ptp_clock_register()`.
+
+## Phase 6: Local tree
+
+- **6.1** The buggy code has been present since v6.3 and is in this
+  tree.
+- **6.2** The patch applies cleanly; the files are byte-identical to the
+  upstream parent.
+- **6.3** No other fix for this is in the tree, and there are no
+  upstream `Fixes: 1fadd469b628` follow-ups.
+
+## Phase 7: Subsystem
+
+- `drivers/net/dsa/microchip` PTP is a peripheral driver used on
+  industrial and embedded switches. It is actively developed.
+
+## Phase 8: Impact and risk
+
+- **Who is affected:** users of Microchip KSZ/LAN937x switches with
+  `NET_DSA_MICROCHIP_KSZ_PTP` enabled and a periodic output configured.
+- **Trigger:**
+  - Index bug: a non-zero perout channel plus any clock step. Niche but
+    realistic for a board with two outputs.
+  - Crash: a privileged user sending an invalid period after a valid
+    one.
+- **Severity:**
+  - Index bug: medium. The PPS/perout output loses alignment after a
+    step and settime/adjtime return errors.
+  - Crash: high, but root-only (a divide-error oops with a mutex held).
+- **Risk:** very low. About 36 lines, local state handling, no API
+  change, and flags are always 0 in this tree.
+
+## Phase 9: Synthesis
+
+**For:**
+- It fixes a real index bug reachable on existing hardware in this tree.
+- It incidentally fixes a privileged-user divide-error oops and the
+  "poisoned state" failure of later steps.
+- It is tiny, applies cleanly and needs no other commits.
+- The author first posted it as a stable fix after hitting the problem
+  in the field, and the review bot argued it was stable-worthy.
+
+**Against:**
+- Jakub explicitly asked to drop Fixes: and route it via net-next.
+- The commit message calls the flags issue not concrete and frames the
+  patch as preparation for KSZ8463.
+- The configuration that hits the bug is niche.
+
+**Stable rules checklist:**
+
+| Rule | Result |
 |---|---|
-| 1.1 | `psp` is the subsystem and `notify` is the action. The stated
-intent is to publish the result of disassociation after it happens. |
-| 1.2 | The complete trailers are `Reviewed-by: Daniel Zahka
-<daniel.zahka@gmail.com>`, `Link:
-https://patch.msgid.link/20260912200426.121025-5-kuba@kernel.org`, and
-`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. There is no reporter,
-tester, acknowledgement, `Fixes`, or stable trailer. [Original submissio
-n](https://patch.msgid.link/20260912200426.121025-5-kuba@kernel.org) |
-| 1.3 | The author explains that the association list serves two
-purposes. It determines the notification payload and which namespaces
-receive it. Sending before removal preserves the recipient but describes
-the old state. Simply moving the send later would omit the namespace
-losing its last association. The message names no affected version or
-crash. |
-| 1.4 | This is an explicit correctness fix despite the neutral subject.
-The observable defect is a successfully delivered management event
-containing the wrong association list. |
+| 1. Obviously correct | PASS |
+| 2. Real bug | PASS (index loss on restart; divide error) |
+| 3. Important | PASS, borderline (root-triggerable oops; broken perout
+after a step) |
+| 4. Small | PASS (19+/17−, one driver) |
+| 5. No new features | PASS |
+| 6. Applies to the local tree | PASS |
 
-### Phase 2 — Diff
+**Exception category:** none applies.
 
-| Step | Record: |
-|---|---|
-| 2.1 | `net/psp/psp.h` changes by +1/−0, `psp_main.c` by +11/−5, and
-`psp_nl.c` by +37/−7. Total **+49/−12**, within one subsystem. The
-header declares one private helper. |
-| 2.2 | `psp_dev_disassoc_one()` now returns whether it removed an
-entry. `psp_netdev_event()` removes the entry first and reports a change
-only after a real removal from a registered PSP device. The new
-`psp_nl_notify_disassoc()` sends updated change events to namespaces
-retaining visibility and a delete event to a live namespace losing
-visibility. `psp_nl_dev_disassoc_doit()` keeps its namespace reference
-through removal and notification, then releases it before replying. |
-| 2.3 | The defect is notification ordering and recipient selection on
-normal control paths. The kernel removes the association correctly. The
-old event misrepresents that change to userspace. |
-| 2.4 | Both callers hold `psd->lock`. The helper uses the existing
-visibility check, so removing the last associated netdevice **in the
-main namespace** still produces a change there. The extra delete goes
-only to a namespace that lost visibility and for which `maybe_get_net()`
-succeeds. Its reference is balanced even if message construction fails.
-|
+Jakub's objection was about routing (the flags issue being masked in
+mainline), and it came before the divide-error analysis was settled. On
+technical merit, the cheap, low-risk fix of a reachable oops plus a
+broken restart path outweighs that.
 
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 | Line blame identifies two introductions by Wei Wang.
-`06c2dce2d0f69` added notify-before-unlink to the explicit command.
-`0ddb69e2406eb` added it to unregister. Both first appear in the v7.2
-release cycle and are ancestors of local `HEAD`. |
-| 3.2 | There is no `Fixes` target to follow. Inspection of the two
-blame-identified commits independently confirms the origins of both
-paths. |
-| 3.3 | Local history includes `fc9c7ca5fcbf7`, which protects
-notification handling during namespace teardown, and `97a1e65df7eef`,
-which changes the pointer handling in association setup. Both early
-sends remain in v7.3.6. The candidate was posted as patch 4 of 6. |
-| 3.4 | `MAINTAINERS` lists both author Jakub Kicinski and reviewer
-Daniel Zahka as PSP maintainers. Kicinski’s local PSP history includes
-device-unregister checks, receive-header validation, and notification
-work. [PSP maintainer entry](/home/sasha/linux-cve/MAINTAINERS:21932) |
-| 3.5 | The production fix stands alone. Earlier series commit
-`cf3302111b1a5` changes which namespaces receive the main device’s
-`ifindex`. It matters to one companion-test assertion, but neither event
-ordering nor the visibility decision depends on it. |
-
-### Phase 4 — Mailing list and testing
-
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the exact patch ID. It found one revision, v1.
-Zahka reviewed patch 4. An automated reviewer asked about sending an add
-event on first association and suggested origin tags. Kicinski explained
-the existing Netlink convention for new/change events. I found no NAK or
-explicit stable nomination in the thread. [Review](https://lore.kernel.o
-rg/netdev/DLF1QA7MC6T9.3ETM9IGKE51JA@gmail.com/) · [Author’s reply](http
-s://lore.kernel.org/netdev/20260915091811.4a0a15a6@kernel.org/) |
-| 4.2 | The original recipients included PSP maintainers Zahka and
-Willem de Bruijn, networking maintainers, `netdev`, and `linux-
-kselftest`. Zahka supplied the recorded review. [Submission](https://pat
-ch.msgid.link/20260912200426.121025-5-kuba@kernel.org) |
-| 4.3 | The cover letter attributes discovery to a review of the YAML
-specification and calls the issues minor. The linked discussion and
-targeted archive search yielded no independent field report or affected-
-user count. [Cover letter](https://lore.kernel.org/netdev/20260912200426
-.121025-1-kuba@kernel.org/) |
-| 4.4 | Patches 1 and 5 are test maintenance. Patches 2 and 3 address
-`ifindex`. Patch 6, `4d3c1d963c6fd`, checks explicit disassociation,
-automatic removal, and removal of one of two associations. Its guest-
-delete assertion also expects patch 2’s `ifindex` behavior. The
-available upstream TAP logs passed 28 PSP cases but did not list the new
-cross-namespace cases. [Companion selftest](https://patch.msgid.link/202
-60912200426.121025-7-kuba@kernel.org) · [CI test output](https://netdev-
-ctrl.bots.linux.dev/logs/vmksft/net-drv/results/820782/8-psp-py/stdout)
-|
-| 4.5 | Targeted stable-list searches for the subject and for `dev-
-disassoc` with `dev-del-ntf` returned no matches. I found no stable-
-specific objection. |
-
-### Phase 5 — Code semantics and reachability
-
-| Step | Record: |
-|---|---|
-| 5.1 | Four functions carry the change: `psp_dev_disassoc_one()`,
-`psp_netdev_event()`, `psp_nl_notify_disassoc()`, and
-`psp_nl_dev_disassoc_doit()`. |
-| 5.2 | The Generic Netlink operations table calls
-`psp_nl_dev_disassoc_doit()`. The registered netdevice notifier calls
-`psp_netdev_event()`, which calls `psp_dev_disassoc_one()`. The two
-removal paths are the new helper’s callers. [Netlink
-dispatch](/home/sasha/linux-cve/net/psp/psp-nl-gen.c:146) · [Notifier
-registration](/home/sasha/linux-cve/net/psp/psp_main.c:450) |
-| 5.3 | `psp_nl_multicast_per_ns()` enumerates the main and associated
-namespaces. `psp_nl_dev_fill()` serializes the association list for each
-recipient. `psp_dev_check_access(psd, net, false)` tests whether the
-recipient is the main namespace or still has an association. This is why
-the post-removal list gives the correct payload and identifies when a
-separate delete is needed. [Multicast](/home/sasha/linux-
-cve/net/psp/psp_nl.c:54) · [Payload](/home/sasha/linux-
-cve/net/psp/psp_nl.c:285) · [Visibility](/home/sasha/linux-
-cve/net/psp/psp_main.c:38) |
-| 5.4 | Userspace can reach the defect through `PSP_CMD_DEV_DISASSOC`.
-Its `GENL_ADMIN_PERM` flag requires `CAP_NET_ADMIN` in the initial user
-namespace. Netdevice removal independently reaches it through
-`NETDEV_UNREGISTER`. A subscriber observes the result through the PSP
-`mgmt` group. [Capability check](/home/sasha/linux-
-cve/net/netlink/genetlink.c:1182) · [Unregister
-dispatch](/home/sasha/linux-cve/net/core/dev.c:12605) |
-| 5.5 | The sibling association path already inserts the entry before
-sending its change event. Whole-PSP-device unregister sends a delete
-while its recipients are still enumerable. The candidate corrects the
-distinct case where one association disappears. |
-
-### Phase 6 — Applicability to this checkout
-
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. Both
-old sends are present immediately before removal. [Explicit
-command](/home/sasha/linux-cve/net/psp/psp_nl.c:625) · [Unregister
-path](/home/sasha/linux-cve/net/psp/psp_main.c:439) |
-| 6.2 | `git apply --check --verbose` passed for all three files using
-the supplied 20-line context. The C hunks had only three-line offsets.
-Both patched C files compiled to objects against the checkout’s
-generated headers with PSP and its required options enabled for the
-isolated compile. |
-| 6.3 | The local source and path-limited history show no equivalent
-fix. Local `psp_nl_dev_fill()` still emits the main `ifindex` to guests.
-Consequently, the full upstream selftest’s `ifindex` assertion would
-require the separate patch even though the notification fix itself
-applies cleanly. |
-
-### Phase 7 — Subsystem
-
-| Step | Record: |
-|---|---|
-| 7.1 | **IMPORTANT**, scoped to the PSP networking control plane. The
-affected interface is the Generic Netlink management group for
-`CONFIG_INET_PSP`. [Kconfig](/home/sasha/linux-cve/net/psp/Kconfig:5) ·
-[Notification specification](/home/sasha/linux-
-cve/Documentation/netlink/specs/psp.yaml:220) |
-| 7.2 | The latest 20 local `net/psp` history entries show active
-maintenance, including namespace lifetime, device association, and
-socket handling. The two faulty call sites remain traceable to the
-original association support. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 | Affected users are PSP management listeners tracking devices
-with associated netdevices. A listener in the main namespace can retain
-a stale list entry. A guest losing its last association can retain a PSP
-device that is no longer visible to a fresh query. |
-| 8.2 | The trigger is successful explicit disassociation or unregister
-of an associated netdevice. The wrong payload follows from execution
-order and requires no timing race. The explicit request is privileged.
-Deployment frequency is unverified. |
-| 8.3 | **MEDIUM.** The event stream gives userspace incorrect device
-state, and neither removal path sends a subsequent correction for that
-operation. The evidence establishes a management-interface defect. It
-provides no basis for claiming a crash, security failure, or packet
-corruption. |
-| 8.4 | **Moderate benefit, low regression risk.** An event-driven
-listener can now discard exactly the association or device it lost. The
-implementation uses existing commands, the existing visibility rule, and
-the existing mutex. The principal compatibility consideration is that
-the last guest removal now delivers the documented delete event. |
-
-### Phase 9 — Synthesis and stable rules
-
-**9.1 Record:** The evidence for backporting is the deterministic
-failure in both local paths, the documented delete semantics, maintainer
-review, clean application, successful object builds, and focused
-behavioral checks. The limiting factors are the narrow user population,
-unknown field frequency, and lack of an end-to-end run of the patched
-v7.3.6 kernel. The separate `ifindex` issue affects how the upstream
-test can be reused here.
-
-**9.2 Record:**
-
-| Stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS.** Source tracing and five
-before-and-after cases verified the changed decisions. The local
-behavioral test used simulated Netlink transport and kernel primitives.
-|
-| Fixes a real user-visible bug | **PASS.** The delivered list includes
-an association that the successful operation removes. |
-| Important issue | **PASS.** A consumer relying on management
-notifications cannot determine that the association or its last visible
-PSP device disappeared. Severity is medium. |
-| Small and contained | **PASS** on technical scope. There are 61
-added/deleted lines in three PSP-private files. The local rules specify
-100 lines with context. The standard three-line-context rendering has
-105 hunk lines. The identical change with two lines of context has 91
-and also applies cleanly. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9) |
-| No new feature or public API | **PASS.** Both notification commands
-and the multicast group already exist in this checkout. |
-| Applies to the local tree | **PASS.** Clean dry run and successful
-isolated compilation of both changed translation units. |
-
-**9.3 Record:** No device-ID, hardware-quirk, device-tree, build, or
-documentation exception applies.
-
-**9.4 Record:** The ordinary bug-fix criteria support backporting this
-commit on its own. The deciding fact is that even a listener receiving
-every event gets the wrong answer after a successful removal.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the supplied subject in path-limited upstream history,
-read the commit body and all trailers, and confirmed `fb3ddbe2b577` is
-an ancestor of `origin/master`. |
-| 2 | Used `git show --numstat` and the full diff. Read both local
-removal paths, the message builder, namespace selection, access checks,
-and reference handling. |
-| 3 | Blamed all three changed regions, inspected the introducing
-commits, checked ancestry against release tags and `HEAD`, and searched
-file, author, and function history. Both introductions are absent from
-v7.1 and present in v7.2-rc1 and `HEAD`. Checked author and reviewer
-roles in `MAINTAINERS`. |
-| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes. Read
-the cover, review, author responses, and companion test. Direct web
-requests failed and one `lei` search timed out. The public-inbox mbox
-endpoint subsequently returned the original discussion and explicit “No
-results found” responses for both stable queries. Checked Patchwork
-build results and upstream TAP output. One listed CI log returned HTTP
-404. [Patchwork
-checks](https://patchwork.kernel.org/api/1.2/patches/14810854/checks/) |
-| 5 | Used `git grep`, `rg`, and source reads for callers, callees,
-Generic Netlink and rtnetlink privileges, notifier dispatch, namespace
-references, and sibling operations. No semcode tool was available. |
-| 6 | Verified the tree by tag, SHA, and Makefile. Compared `HEAD` with
-the candidate parent, checked the `ifindex` and teardown commits, dry-
-ran the patch, and compiled temporary patched copies of `psp_main.c` and
-`psp_nl.c`. The initial sandbox and temporary-file attempts hit an
-exhausted `/tmp` inode pool. Retrying with project-local temporary space
-succeeded. |
-| 7 | Read PSP Kconfig, the Netlink YAML specification, the maintainer
-entry, and 20 path-limited subsystem history entries. |
-| 8 | Ran five cases against the original and patched function bodies:
-last guest association, one of two guest associations, unregister of the
-last guest device, an association in the main namespace, and unregister
-with no matching list entry. All five reproduced the expected baseline
-behavior and all five passed the patched expectations. Netlink
-transport, locking, and references were simulated. **Unverified:** end-
-to-end execution on patched v7.3.6 and production incidence. The running
-host kernel has PSP disabled. |
-| 9 | Checked the local stable rules, counted the patch with two and
-three context lines, and verified both renderings apply. The tests used
-temporary copies. The checkout’s PSP source files remained unchanged. |
+## Verification
+- [Phase 1] Read the full commit (1fadd469b628e): no Fixes:, Reported-
+  by: or Cc: stable.
+- [Phase 2] Read `ksz_ptp_enable_perout()` and
+  `ksz_ptp_restart_perout()` in the local tree: start and period are
+  stored before the cycle-width check, and the restart forces `index =
+  0, flags = 0`.
+- [Phase 3] `git blame`: the restart code and `n_per_out = 3` come from
+  1f12ae5b67608 (`git describe --contains` puts it in the 6.3 merge
+  window).
+- [Phase 3] `git log 1fadd469b628e..origin/master` on both files: only
+  the rest of the series; a grep for Fixes: 1fadd469b628 found nothing.
+- [Phase 4] `b4 dig -a`: v1 to v3 were 10 patches; this patch appears as
+  01/11 in v4.
+- [Phase 4] lei fetch of the v4 thread: the Sashiko review asked for
+  Fixes:/stable; the author pointed to the agreement with the
+  maintainer; the patchwork bot reported it applied to net-next.
+- [Phase 4] lei fetch of the `[PATCH net v2]` thread: Paolo's divide-
+  error concern, the author's agreement to save only after success, and
+  Jakub's "- net, - Fixes, + net-next".
+- [Phase 4] lei search of stable@vger: 0 matches.
+- [Phase 5] `ptp_chardev.c` `ptp_perout_request()`: only an index-bound
+  check and a `supported_perout_flags` check, no period range check.
+  `div_u64()` takes a u32 divisor (`include/linux/math64.h:145`).
+  `TRIG_CYCLE_WIDTH_M` is `GENMASK(31, 0)`.
+- [Phase 5] Callers of `ksz_ptp_clock_register()`: `ksz8.c`,
+  `ksz9477.c`, `lan937x_main.c`.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git merge-base --is-
+  ancestor` shows the commit is not in this tree. `git diff
+  1fadd469b628e~1 HEAD` on both files is empty, and `git apply --check`
+  passes.
+- UNVERIFIED: how the KSZ TOU hardware phase behaves after a step when
+  it is not re-armed. That analysis relies on the driver's own reason
+  for having a restart path.
+- UNVERIFIED: the divide error was not reproduced on hardware; it is
+  derived from code reading. It was also raised by Paolo in the upstream
+  review, and the author agreed.
 
 **YES**
 
- net/psp/psp.h      |  1 +
- net/psp/psp_main.c | 16 +++++++++++-----
- net/psp/psp_nl.c   | 44 +++++++++++++++++++++++++++++++++++++-------
- 3 files changed, 49 insertions(+), 12 deletions(-)
+ drivers/net/dsa/microchip/ksz_ptp.c | 33 ++++++++++++++++-------------
+ drivers/net/dsa/microchip/ksz_ptp.h |  3 +--
+ 2 files changed, 19 insertions(+), 17 deletions(-)
 
-diff --git a/net/psp/psp.h b/net/psp/psp.h
-index 86eeba823ced1..bc98da6504f8d 100644
---- a/net/psp/psp.h
-+++ b/net/psp/psp.h
-@@ -19,6 +19,7 @@ bool psp_has_assoc_dev_in_ns(struct psp_dev *psd, struct net *net);
- int psp_attach_netdev_notifier(void);
- 
- void psp_nl_notify_dev(struct psp_dev *psd, u32 cmd);
-+void psp_nl_notify_disassoc(struct psp_dev *psd, struct net *net);
- 
- struct psp_assoc *psp_assoc_create(struct psp_dev *psd);
- struct psp_dev *psp_dev_get_for_sock(struct sock *sk);
-diff --git a/net/psp/psp_main.c b/net/psp/psp_main.c
-index 419ad20c2c00b..3b425452ab296 100644
---- a/net/psp/psp_main.c
-+++ b/net/psp/psp_main.c
-@@ -422,7 +422,7 @@ int psp_dev_rcv(struct sk_buff *skb, u16 dev_id, u8 generation, bool strip_icv)
- }
- EXPORT_SYMBOL(psp_dev_rcv);
- 
--static void psp_dev_disassoc_one(struct psp_dev *psd, struct net_device *dev)
-+static bool psp_dev_disassoc_one(struct psp_dev *psd, struct net_device *dev)
+diff --git a/drivers/net/dsa/microchip/ksz_ptp.c b/drivers/net/dsa/microchip/ksz_ptp.c
+index 39cc70d65900b..47cf397481d5e 100644
+--- a/drivers/net/dsa/microchip/ksz_ptp.c
++++ b/drivers/net/dsa/microchip/ksz_ptp.c
+@@ -189,6 +189,7 @@ static int ksz_ptp_enable_perout(struct ksz_device *dev,
  {
- 	struct psp_assoc_dev *entry;
- 
-@@ -433,9 +433,11 @@ static void psp_dev_disassoc_one(struct psp_dev *psd, struct net_device *dev)
- 			rcu_assign_pointer(entry->assoc_dev->psp_dev, NULL);
- 			netdev_put(entry->assoc_dev, &entry->dev_tracker);
- 			kfree(entry);
--			return;
-+			return true;
- 		}
- 	}
-+
-+	return false;
- }
- 
- static int psp_netdev_event(struct notifier_block *nb, unsigned long event,
-@@ -452,9 +454,13 @@ static int psp_netdev_event(struct notifier_block *nb, unsigned long event,
- 	if (psd && psp_dev_tryget(psd)) {
- 		rcu_read_unlock();
- 		mutex_lock(&psd->lock);
--		if (psp_dev_is_registered(psd))
--			psp_nl_notify_dev(psd, PSP_CMD_DEV_CHANGE_NTF);
--		psp_dev_disassoc_one(psd, dev);
-+		/* Nothing to report if the device was never on the list,
-+		 * dev-assoc may have failed after publishing dev->psp_dev,
-+		 * and this is also the main netdevice's path.
-+		 */
-+		if (psp_dev_disassoc_one(psd, dev) &&
-+		    psp_dev_is_registered(psd))
-+			psp_nl_notify_disassoc(psd, dev_net(dev));
- 		mutex_unlock(&psd->lock);
- 		psp_dev_put(psd);
- 	} else {
-diff --git a/net/psp/psp_nl.c b/net/psp/psp_nl.c
-index f91665748dde0..98a8981365eda 100644
---- a/net/psp/psp_nl.c
-+++ b/net/psp/psp_nl.c
-@@ -353,6 +353,40 @@ void psp_nl_notify_dev(struct psp_dev *psd, u32 cmd)
- 				psp_nl_build_dev_ntf, &cmd);
- }
- 
-+/**
-+ * psp_nl_notify_disassoc() - notify about a device losing an association
-+ * @psd: PSP device (must be locked)
-+ * @net: netns of the netdevice which got disassociated
-+ *
-+ * Must be called once @psd no longer has the association, so that the
-+ * notifications carry the state after the change.
-+ */
-+void psp_nl_notify_disassoc(struct psp_dev *psd, struct net *net)
-+{
-+	struct sk_buff *ntf;
-+	bool still_visible;
-+	u32 cmd;
-+
-+	lockdep_assert_held(&psd->lock);
-+
-+	psp_nl_notify_dev(psd, PSP_CMD_DEV_CHANGE_NTF);
-+
-+	/* psp_nl_notify_dev() reaches the main netdevice's netns and every
-+	 * netns which still has an associated device. If @net is neither,
-+	 * the device is gone from @net and we should send a delete ntf.
-+	 */
-+	still_visible = !psp_dev_check_access(psd, net, false);
-+	if (still_visible || !maybe_get_net(net))
-+		return;
-+
-+	cmd = PSP_CMD_DEV_DEL_NTF;
-+	ntf = psp_nl_build_dev_ntf(psd, net, &cmd);
-+	if (ntf)
-+		genlmsg_multicast_netns(&psp_nl_family, net, ntf, 0,
-+					PSP_NLGRP_MGMT, GFP_KERNEL);
-+	put_net(net);
-+}
-+
- int psp_nl_dev_get_doit(struct sk_buff *req, struct genl_info *info)
- {
- 	struct psp_dev *psd = info->user_ptr[0];
-@@ -617,13 +651,6 @@ int psp_nl_dev_disassoc_doit(struct sk_buff *skb, struct genl_info *info)
- 		return -ENOMEM;
+ 	struct ksz_ptp_data *ptp_data = &dev->ptp_data;
+ 	u64 req_pulse_width_ns;
++	struct timespec64 tmp;
+ 	u64 cycle_width_ns;
+ 	u64 pulse_width_ns;
+ 	int pin = 0;
+@@ -222,13 +223,9 @@ static int ksz_ptp_enable_perout(struct ksz_device *dev,
+ 		return 0;
  	}
  
--	put_net(net);
+-	ptp_data->perout_target_time_first.tv_sec  = request->start.sec;
+-	ptp_data->perout_target_time_first.tv_nsec = request->start.nsec;
 -
--	/* Notify before removal so listeners in the disassociated namespace
--	 * still receive the notification.
--	 */
--	psp_nl_notify_dev(psd, PSP_CMD_DEV_CHANGE_NTF);
+-	ptp_data->perout_period.tv_sec = request->period.sec;
+-	ptp_data->perout_period.tv_nsec = request->period.nsec;
 -
- 	/* Remove from the association list */
- 	list_del(&found->dev_list);
- 	psd->assoc_dev_cnt--;
-@@ -631,6 +658,9 @@ int psp_nl_dev_disassoc_doit(struct sk_buff *skb, struct genl_info *info)
- 	netdev_put(found->assoc_dev, &found->dev_tracker);
- 	kfree(found);
+-	cycle_width_ns = timespec64_to_ns(&ptp_data->perout_period);
++	tmp.tv_sec = request->period.sec;
++	tmp.tv_nsec = request->period.nsec;
++	cycle_width_ns = timespec64_to_ns(&tmp);
+ 	if ((cycle_width_ns & TRIG_CYCLE_WIDTH_M) != cycle_width_ns)
+ 		return -EINVAL;
  
-+	psp_nl_notify_disassoc(psd, net);
-+	put_net(net);
-+
- 	return psp_nl_reply_send(rsp, info);
+@@ -249,9 +246,10 @@ static int ksz_ptp_enable_perout(struct ksz_device *dev,
+ 	if (ret)
+ 		return ret;
+ 
++	tmp.tv_sec = request->start.sec;
++	tmp.tv_nsec = request->start.nsec;
+ 	ret = ksz_ptp_configure_perout(dev, cycle_width_ns, pulse_width_ns,
+-				       &ptp_data->perout_target_time_first,
+-				       pin);
++				       &tmp, pin);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -263,6 +261,8 @@ static int ksz_ptp_enable_perout(struct ksz_device *dev,
+ 	if (ret)
+ 		return ret;
+ 
++	memcpy(&ptp_data->perout_request, request,
++	       sizeof(struct ptp_perout_request));
+ 	ptp_data->tou_mode = KSZ_PTP_TOU_PEROUT;
+ 
+ 	return 0;
+@@ -763,6 +763,7 @@ static int ksz_ptp_restart_perout(struct ksz_device *dev)
+ 	struct ptp_perout_request request;
+ 	struct timespec64 next;
+ 	struct timespec64 now;
++	struct timespec64 tmp;
+ 	unsigned int count;
+ 	int ret;
+ 
+@@ -773,10 +774,14 @@ static int ksz_ptp_restart_perout(struct ksz_device *dev)
+ 		return ret;
+ 
+ 	now_ns = timespec64_to_ns(&now);
+-	first_ns = timespec64_to_ns(&ptp_data->perout_target_time_first);
++	tmp.tv_sec = ptp_data->perout_request.start.sec;
++	tmp.tv_nsec = ptp_data->perout_request.start.nsec;
++	first_ns = timespec64_to_ns(&tmp);
+ 
+ 	/* Calculate next perout event based on start time and period */
+-	period_ns = timespec64_to_ns(&ptp_data->perout_period);
++	tmp.tv_sec = ptp_data->perout_request.period.sec;
++	tmp.tv_nsec = ptp_data->perout_request.period.nsec;
++	period_ns = timespec64_to_ns(&tmp);
+ 
+ 	if (first_ns < now_ns) {
+ 		count = div_u64(now_ns - first_ns, period_ns);
+@@ -791,12 +796,10 @@ static int ksz_ptp_restart_perout(struct ksz_device *dev)
+ 
+ 	/* Restart periodic output signal */
+ 	next = ns_to_timespec64(next_ns);
++	memcpy(&request, &ptp_data->perout_request,
++	       sizeof(struct ptp_perout_request));
+ 	request.start.sec  = next.tv_sec;
+ 	request.start.nsec = next.tv_nsec;
+-	request.period.sec  = ptp_data->perout_period.tv_sec;
+-	request.period.nsec = ptp_data->perout_period.tv_nsec;
+-	request.index = 0;
+-	request.flags = 0;
+ 
+ 	return ksz_ptp_enable_perout(dev, &request, 1);
  }
+diff --git a/drivers/net/dsa/microchip/ksz_ptp.h b/drivers/net/dsa/microchip/ksz_ptp.h
+index 7067ec9bd1e6f..eb3827203b962 100644
+--- a/drivers/net/dsa/microchip/ksz_ptp.h
++++ b/drivers/net/dsa/microchip/ksz_ptp.h
+@@ -29,8 +29,7 @@ struct ksz_ptp_data {
+ 	spinlock_t clock_lock;
+ 	struct timespec64 clock_time;
+ 	enum ksz_ptp_tou_mode tou_mode;
+-	struct timespec64 perout_target_time_first;  /* start of first pulse */
+-	struct timespec64 perout_period;
++	struct ptp_perout_request perout_request;
+ };
  
+ int ksz_ptp_clock_register(struct dsa_switch *ds);
 -- 
 2.53.0
 
