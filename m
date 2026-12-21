@@ -1,62 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874485;
-	b=t2hVD8HvyrXacAx1iascSmM+6ht0UPUrSGFWIqy3kInIrKFqoYEujXxFO2+dqDjMOs/E
-	 SmcY2tFKM7Cx1J+1NhWkjShx/oo7vgdd2n1kQjjrmT5WV4MAMnLKyNWWvsl5P6XkIFxPn
-	 wNImESx1doFk6g4uBOeUMgZCQEzQDjMkylTn5lrdY/nASyJvsZn3r5hqlSceTLd4Foyqk
-	 dVs4zlnk3lv957eknvdpbUHZp/F3cqY0OBqSUzcT12Os0iIRN5nGh9QxONZ1mAM5pDlgW
-	 PkidTouvO9+Dq26ZigNFGDTLFJQP/mQXbalVCMurz+AigibYxBqJCv5OhKx9b/BWiKQ==
+	t=1797874487;
+	b=YSsH17GQ9YB/ayz21bgM1YfqD4eUHEmwUDdihOwYJy2DnSpvUxVh5eYTq8/zEm6u3SsZ
+	 AtxK8bRojJ5Mixgckyx7lPKjO2XYNkNs25ei7UfzMj9zpPZbZViE8pre7sR9hu1cBmhyO
+	 XKyuP2Chf3tuQ7OKmGh1XFZOt8DS5xcsJgu3OdXZj5VWhdek0u1jbzsauXLPzm4nbyzlT
+	 Z+F+gGGaSBupCkfFOxnUloBu09s1ucgiMn4dotRblYQf1nGxKH81IGSJYTUMIpEsVu+h1
+	 vdjDpzgO6WBX8CRMg24be4NK+reGojYX1rUV+GWbw2Ow0Q8ScY5x/jMMUCfQTd1xbcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874485;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874487;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=L51hlcSPpJ2eWSDAnn3mCKkEkg3mbrIlWa6KCG9ix6g=;
-	b=ftp8uAEZlC/uKPNs4mPhOYEE4nGB2ROmvr3Uvkyb+8HyDkOIdmmqJ1aYcVOaG09nCbwf
-	 r0XFqC3LO/KCuBH0K327QJGLCmQA2QkAIqjz/13fOjPJUx2YL0aKK6+Y7Xl3s4JvXTd7q
-	 bWzSaTNmsBnJXlfpScKFJJ9TyChsNYuQDNyFG47kp2yfmT4d0K9sTFmBi9HfvQfCTXNJP
-	 zv8Y+PxY6ssMakxOfQWuyED730bq4ClxEWiEURINoM2EkhbylNDfNnJVLcF1Bz6SDpyaV
-	 wP03oVbtY/3stjjH6hNjmbpUic/53/bykkT0YnNakTuSOY4nIJ0wuyI3kUOaRdVwYyQ==
+	bh=kg/q0ebwENGT8Q5mHeZoHt+wMP6cGW1pPx321ZOWXjU=;
+	b=Zq4QcqNB1hYHVVmqw4sbpiz5P2IeeukmxccWXhsdcmUxTnh+1ry3U3xhHqQ/vI40T9Gu
+	 TvY6zuESg02OSTa49uWJrRfRU6zcxm1Qhse2T1P2/cISpiFJ6jICPGEZeRVntL+FfizVg
+	 nXbg1/xpkjsrEjeZP/LtyFa1uPGNMlA44mtjsTctDenZl9N97lmS4Ib5N9xgtJXAjPJz+
+	 ACt8/JX7k3cCN7fQxrFKLqkjQwDtuDzv38vIbtordvL9F9yMKRslpSosh1nN01aCBzkL1
+	 Uc0gK4R97fvTVDrnhBD+Mk9XNgK1/0U59Br8rHKtFOgnf3dyn2C9K/gI/iBXGyfOFcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJJendfF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eIwnJAV2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5670A60A9A6F;
-	Mon, 21 Dec 2026 17:34:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1344D606F3B4;
+	Mon, 21 Dec 2026 17:34:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJJendfF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D76491F000DD;
-	Mon, 21 Dec 2026 17:34:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eIwnJAV2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB9A21F000DA;
+	Mon, 21 Dec 2026 17:34:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874485;
-	bh=L51hlcSPpJ2eWSDAnn3mCKkEkg3mbrIlWa6KCG9ix6g=;
+	s=k20260515; t=1797874486;
+	bh=kg/q0ebwENGT8Q5mHeZoHt+wMP6cGW1pPx321ZOWXjU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cJJendfFMwx/kH3ZUKEZB5JMftghnqN5fslzce5cknc9UHnGyTzd8B5p7bTY5YB/b
-	 ir1s/+Z8dwJWZnpdRntlbykiOU9ngVMr8I98k0fAHW8DfRD4otEK7Lwhj0+Mi5T60E
-	 XB2ioamq3S6a+Nl3BsYtEE0TykUftSH3NFLwx1dgCudqROatgFfZaPgETkVdEsENoM
-	 JSQjTjEGk6BSGchtEe3r1YqlN/vczfKEhJFkHDNfYS3vL94SUiXzaOuwl5zvh7sX3H
-	 Z4wRTfzF4iYnhYJ6MWNkNKUHzBTDSX9kdjjr6824TtY3/WI7mRNdP/59x+c8bXa4UB
-	 4bYRkfc3CAqRQ==
+	b=eIwnJAV2gLRq4mdZYg+OPTW6/xNHY6erQaLA6QA8ZHp2G2N91M7RNji78Cu/kPEEa
+	 OIWikshu1l/vVnKmL/N6ab+d0VQI9RT1ZLZvm1uq+HUP+KoZvndY0vRwCU+3j3soR8
+	 xqMrFOAmNRpAXze7P5s4Mr9hVeU2db87yV9uS3x563culu0pXCbTdIvpGMw6vLHtZY
+	 VCZ/5NiC6PrutYvPbW++kKDtd2TizMFVllQHj3iP6d3L2Jp9dpzy2RWR5p46cYBDUs
+	 vJge+IZAsK8FmLI/ft2//ImrxdwjyJmVBeASXZJUgS8j7k8zhdXdhxoO9P0D/cb5k5
+	 KojaXjku8cbRw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Fabio Estevam <festevam@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: "Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Jan Kara <jack@suse.cz>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	shengjiu.wang@gmail.com,
-	Xiubo.Lee@gmail.com,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ASoC: fsl_utils: Tolerate fractional PLL rate residue
-Date: Mon, 21 Dec 2026 12:00:08 -0500
-Message-ID: <20261221171316.1184659-693-sashal@kernel.org>
+	corbet@lwn.net,
+	viro@zeniv.linux.org.uk,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] fs: Remove references to mark_buffer_dirty_inode()
+Date: Mon, 21 Dec 2026 12:00:09 -0500
+Message-ID: <20261221171316.1184659-694-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,266 +73,322 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Fabio Estevam <festevam@gmail.com>
+From: "Matthew Wilcox (Oracle)" <willy@infradead.org>
 
-[ Upstream commit cc3fc99f1bce93c3ae3771ef98cb91a566da857e ]
+[ Upstream commit 3732e5a9875f04aba06fd735eb5dcffea4de7947 ]
 
-fsl_asoc_constrain_rates() admits a sample rate only when an audio PLL
-divides it exactly. On i.MX8M Plus, fractional audio PLLs may read a few
-hertz off their nominal rate after clk_set_rate(). For example,
-audio_pll1 can read 393215997 Hz after restoring 393216000 Hz.
+Complete the removal of mark_buffer_dirty_inode() by changing all
+references to it in the documentation to refer to mmb_mark_buffer_dirty()
+instead.
 
-This residue can make the helper exclude a valid sample-rate family,
-causing a 48 kHz stream to fail or be resampled after PLL trimming.
-Accept remainders within 100 Hz of either end of the divisor range.
-The other rate family differs by tens of kilohertz, so the tolerance
-does not make the families overlap.
-
-Observed on a custom i.MX8MP-based board: after 44.1 kHz playback and
-PLL trimming, subsequent 48 kHz playback was silently resampled.
-
-Signed-off-by: Fabio Estevam <festevam@gmail.com>
-Link: https://patch.msgid.link/20261019224724.236388-1-festevam@gmail.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Matthew Wilcox (Oracle) <willy@infradead.org>
+Link: https://patch.msgid.link/20260828205429.3678204-3-willy@infradead.org
+Reviewed-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: ASoC: fsl_utils: Tolerate fractional PLL rate residue
-(upstream cc3fc99f1bce9)
+Backport `3732e5a9875f` to the checked-out **Linux v7.3.6** tree under
+the documentation-fix exception. The porting guide and three comments
+still direct readers to a removed helper. Its replacement exists in this
+tree and performs the operation the comments describe. The upstream
+commit applies with standard Git context, and the patched `fs/buffer.c`
+produces byte-identical comment-stripped preprocessor output.
 
-### Phase 1: Commit message forensics
-- **1.1** Subsystem `ASoC: fsl_utils`. The verb is "Tolerate", which
-  here means it corrects an over-strict check. The commit stops the
-  helper from rejecting valid sample-rate families when an audio PLL
-  reads a few Hz off its nominal rate.
-- **1.2** Tags: only the author's SoB (Fabio Estevam), `Link:
-  patch.msgid.link/20261019224724.236388-1-festevam@gmail.com`, and Mark
-  Brown's SoB. There is no Reported-by, Tested-by, Reviewed-by, Fixes:
-  or Cc: stable.
-- **1.3** The bug: `fsl_asoc_constrain_rates()` only admits a rate when
-  a PLL rate divides it exactly. i.MX8MP fractional PLLs can read
-  slightly off after `clk_set_rate()`, for example 393215997 instead of
-  393216000. When that happens the whole 48 kHz family is dropped from
-  the hw constraint. The commit reports this was observed on a custom
-  i.MX8MP board: after 44.1 kHz playback and PLL trimming, 48 kHz
-  playback was silently resampled, and the message says the stream could
-  also fail.
-- **1.4** This is an explicit functional bug fix. It is not a feature.
+## Phase 1 — Commit message
 
-### Phase 2: Diff analysis
-- **2.1** One file, `sound/soc/fsl/fsl_utils.c`, +22/-3. It adds the
-  `FSL_RATE_CONSTR_TOL_HZ` define and changes only
-  `fsl_asoc_constrain_rates()`. Surgical.
-- **2.2** Before, a rate was accepted only if `do_div(clk_rate[j], rate)
-  == 0`. After, it is accepted if the remainder is ≤100 or ≥rate−100.
-  The rest of the logic is unchanged: zero-rate clocks are skipped, and
-  an empty result still falls back to the original list.
-- **2.3** Logic/correctness fix: exact-match arithmetic was applied to
-  clocks whose readback is quantized.
-- **2.4** The fix is obviously correct. `rate` is at least 8000, so
-  `rate - 100` cannot underflow, and the u32 remainder from `do_div` is
-  handled correctly. I simulated every rate in the SAI, MICFIL and XCVR
-  lists against 393216000/393215997, 361267200/361267197,
-  24.576M/22.5792M and 49.152M/45.1584M. The tolerance accepts exactly
-  the same set as an exact match, and the two families never mix. The
-  worst cross-family remainder for the PLLs is 3200 Hz or more.
-  Regression risk is very low.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `fs` is the subsystem. The verb is **Remove**. The
+intent is to replace references to `mark_buffer_dirty_inode()` with
+`mmb_mark_buffer_dirty()`. |
+| 1.2 Tags | `Signed-off-by: Matthew Wilcox (Oracle)
+<willy@infradead.org>` · `Reviewed-by: Jan Kara <jack@suse.cz>` ·
+`Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>`. The
+`Link:` points to the [original submission](https://patch.msgid.link/202
+60828205429.3678204-3-willy@infradead.org). There are no other trailers.
+|
+| 1.3 Body | The author identifies obsolete documentation left behind
+after the helper’s removal. The symptom is a reader finding a function
+name that the kernel no longer provides. The message gives no affected
+version, runtime failure, or reproducer. |
+| 1.4 Hidden fix | The stated purpose accounts for every edit. The two
+comments that mention a race already accompany memory barriers. The
+patch corrects the name in those comments. |
 
-### Phase 3: Git history
-- **3.1** git blame: every line of the loop comes from 820bcaeb1ff57
-  "ASoC: fsl_utils: Add function to constrain rates" (Nov 2024, v6.14
-  cycle). SAI and XCVR started using it through 4edc98598be43 and
-  b622b677d255b; MICFIL was switched to it by daf7a173fc7c4.
-- **3.2** There is no Fixes: tag. Logically the bug dates back to
-  820bcaeb1ff57, which is in this tree.
-- **3.3** The file has had no churn since. The blob in v7.3.6
-  (`7651c64bc8373`) is identical to the upstream parent, so there are no
-  prerequisites. It is a standalone single patch.
-- **3.4** The author, Fabio Estevam, is a long-time i.MX contributor.
-  The patch was applied by Mark Brown, the ASoC maintainer.
-- **3.5** There are no dependencies.
+## Phase 2 — Diff analysis
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig`: only v1 exists, and the applied version is that v1.
-  The thread has two messages: the patch and Mark's "Applied to
-  for-7.4". It then reached Linus through `asoc-fix-v7.4-merge-window`,
-  a fixes pull. There were no objections and no review comments.
-- **4.2** Recipients were Mark Brown, Shengjiu Wang (fsl ASoC reviewer)
-  and linux-sound.
-- **4.3** There is no external bug report beyond the author's own
-  observation.
-- **4.4** Not part of a series.
-- **4.5** A lei search found no stable-list discussion. 7.3.7, 6.18.66
-  and 6.12.120 do not carry it.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `Documentation/filesystems/porting.rst` changes +1/−1.
+`fs/buffer.c` changes +4/−4. All five replacement lines are prose.
+`mmb_sync()` is the only function whose documentation or body comments
+are edited. |
+| 2.2 Hunks | The porting guide names the current dirtying helper. The
+`mmb_sync()` kernel-doc names the same helper and changes “not NULL” to
+“set.” The two loop comments, one in each stage of `mmb_sync()`, name
+the helper whose lockless check explains the adjacent `smp_mb()`. |
+| 2.3 Mechanism | The defect is an obsolete API reference. The current
+helper calls `mark_buffer_dirty(bh)` and enters its list-update block
+under `if (!bh->b_mmb)`, which supports the revised wording. [Helper
+implementation](/home/sasha/linux-cve/fs/buffer.c:621) |
+| 2.4 Quality | The edit is narrow and mechanically verifiable. In a
+patched copy, `kernel-doc -Werror` rendered the corrected `mmb_sync()`
+description, and the comment-stripped C output matched the original byte
+for byte. |
 
-### Phase 5: Semantic analysis
-- **5.1–5.2** The one modified function, `fsl_asoc_constrain_rates()`,
-  has three callers. All of them call it at probe:
-  - `fsl_sai.c:1608`, with pll8k/pll11k
-  - `fsl_micfil.c:1548`, with pll8k/pll11k/clkext3
-  - `fsl_xcvr.c:1657`, spdif_only parts
-- **5.3** The result feeds `snd_pcm_hw_constraint_list()` at stream
-  startup (`fsl_sai.c:999`, `fsl_micfil.c:714`). Whatever rate list is
-  computed at probe is what userspace can open.
-- **5.4** The bug is reached whenever one of these drivers probes while
-  a PLL reads a non-exact rate. That can happen through a module load or
-  a deferred probe after audio clock activity.
-  - I checked `clk-pll14xx.c` in this tree.
-    `imx_pll14xx_calc_settings()` takes a "kdiv-only" path when the
-    target is within range of the current m/p/s. That path produces
-    quantized rates; for example, m=262, p=2, s=3 gives 393215995.
-  - The full search happens to land on exact readings: 393216000 with
-    m=655, p=5, s=3, and 361267200 with m=497, p=33, s=0.
-  - So whether the bug shows up depends on prior PLL state.
-- **5.5** No other driver repeats this exact-division pattern; the
-  helper is the single shared implementation.
+## Phase 3 — Git history
 
-### Phase 6: Local tree
-- **6.1** The tree is v7.3.6. The helper and all three callers are
-  present, so the buggy code exists here.
-- **6.2** The patch passes `git apply --check` cleanly, and the base
-  blob is identical to upstream.
-- **6.3** No other fix for this problem is present.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | Blame traces the guide line to the ReST
+conversion `25b532cec59e` and the three old helper mentions in
+`fs/buffer.c` to `8fed8176312b`. The references became obsolete when
+`cb6d109b9ccc` removed the compatibility wrapper. That removal first
+appears in the v7.1 release cycle and is an ancestor of local `HEAD`. |
+| 3.2 `Fixes:` target | No `Fixes:` trailer is present. Inspection of
+the removal commit independently established when the text became stale.
+|
+| 3.3 Related history | `a8c8122a3dac` introduced the new helper and
+kept the old name as a wrapper. `cb6d109b9ccc` subsequently deleted that
+wrapper. The candidate follows `c7ea7fb6095b`, a separate comment edit
+about `unmap_buffer()`. |
+| 3.4 Author | Matthew Wilcox is a listed page-cache maintainer and a
+regular contributor to `fs/buffer.c`. Jan Kara, who reviewed this patch,
+authored both the replacement-helper and wrapper-removal commits. |
+| 3.5 Prerequisites | Both API commits are ancestors of local `HEAD`.
+The candidate applies independently of the other patches in its
+submission. |
 
-### Phase 7: Subsystem
-- **7.1** ASoC driver for NXP i.MX8M/i.MX9 SoC audio. It is a peripheral
-  subsystem, but widely deployed in embedded and industrial boards.
-- **7.2** Active subsystem with steady fixes.
+## Phase 4 — Mailing-list research
 
-### Phase 8: Impact and risk
-- **8.1** Affected users: i.MX8MM, 8MN, 8MP and i.MX9x boards using SAI,
-  MICFIL or XCVR.
-- **8.2** Trigger: a PLL reads non-exact at probe time because of
-  earlier rate changes or bootloader PLL settings that steer the kdiv-
-  only path. It is not triggerable by unprivileged users in a security
-  sense.
-- **8.3** Failure mode: a whole sample-rate family is silently removed.
-  `hw:` opens at 48 kHz fail, or the plug layer resamples, which
-  degrades audio. Severity is MEDIUM: a functional audio regression with
-  no crash.
-- **8.4**
-  - Benefit: moderate. Correct rate exposure restores native 48k-family
-    playback and capture.
-  - Risk: very low. The change is 22 lines in one function, the
-    tolerance only widens acceptance by ≤100 Hz, and I verified that
-    rate families cannot overlap.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
+patch **2/6**. Its revision search returned v1. Jan Kara confirmed that
+he had missed the references and supplied his review. The retrieved
+discussion contains no objection or stable nomination for this patch.
+[Review reply](https://lore.kernel.org/linux-fsdevel/t3egtfesi7rqgdpzbd5
+kgxqoyigf7fied7hwa2nkysuqcso35r@s6bqasavpnrg/) |
+| 4.2 Recipients | `b4 dig -w` identified Wilcox, Kara, Christian
+Brauner, and `linux-fsdevel`. The local `MAINTAINERS` lists Brauner as a
+VFS maintainer and Kara as a VFS reviewer. |
+| 4.3 Bug report | The commit link leads to the patch submission.
+Neither the submission nor its review identifies a separate bug report
+or an affected-user count. |
+| 4.4 Series | The cover letter describes buffer-head documentation
+updates. Patch 1 removes an `unmap_buffer()` reference, and patch 4 adds
+kernel-doc for `mmb_mark_buffer_dirty()` itself. Neither is needed for
+patch 2. [Series cover letter](https://lore.kernel.org/linux-
+fsdevel/20260828205429.3678204-1-willy@infradead.org/) |
+| 4.5 Stable discussion | Stable-archive searches for the exact subject
+and for both helper names in the review period returned no matches. A
+control query for the local release returned messages from the same
+archive. |
 
-### Phase 9: Synthesis
-- **For:**
-  - It fixes a real, observed bug that is visible to users.
-  - It is tiny, self-contained and applies cleanly.
-  - It went upstream through a fixes pull from the ASoC maintainer.
-  - The buggy helper has been present since v6.14 and is in this tree.
-  - There is no API or behavior change beyond correct rate admission.
-- **Against:**
-  - It is not a crash, security or corruption issue.
-  - The trigger depends on PLL state at probe time.
-  - There is a single reporter on a custom board.
-- **Stable rules:**
-  1. Correct: PASS, verified by reading the code and by arithmetic
-     simulation.
-  2. Real bug: PASS, observed by the author.
-  3. Important: PASS in its borderline form; audio streams fail or are
-     silently resampled.
-  4. Small: PASS, +22/-3 in one function.
-  5. No new feature or API: PASS.
-  6. Applies: PASS, clean.
-- **Exception category:** this is close to a hardware workaround, since
-  it tolerates fractional-PLL quantization.
+## Phase 5 — Code semantics
 
-### Verification
-- [Phase 1] Read the commit message and the patch mail in the thread
-  mbox. No below-fold notes; tags as listed above.
-- [Phase 2] Read the diff and the in-tree function at
-  `fsl_utils.c:168-199`. A Python simulation of the rate lists against
-  nominal and off-by-3 Hz PLL rates shows the tolerance never admits the
-  other family.
-- [Phase 3] `git describe HEAD` gives v7.3.6. git blame attributes the
-  loop to 820bcaeb1ff57, and `git describe --contains` places that in
-  the v6.14 cycle. The file blob equals
-  `cc3fc99f1bce9~1:sound/soc/fsl/fsl_utils.c`. Callers were adopted via
-  4edc98598be43, b622b677d255b and daf7a173fc7c4.
-- [Phase 4] `b4 dig -a` shows only v1. `b4 dig -w` shows broonie,
-  shengjiu.wang and linux-sound as recipients. The mbox shows only
-  Mark's "Applied" reply. `git log v7.3..origin/master` shows the commit
-  landed with the asoc-fix-v7.4-merge-window merge. The lei search found
-  no stable discussion and no stable release containing the fix.
-- [Phase 5] git grep found the three callers, all in probe paths, and
-  the constraint use at stream startup. Read `clk-pll14xx.c:110-238`:
-  the kdiv-only path and floor division in `pll14xx_calc_rate()` explain
-  the non-exact readback.
-- [Phase 6] `git apply --check` of the upstream patch on this tree
-  succeeds.
-- UNVERIFIED: I did not trace the exact upstream clock path by which
-  "PLL trimming" happens at runtime on i.MX8MP. The author's scenario
-  may involve board-specific or userspace-driven PLL rate changes. In
-  mainline, as in this tree, the helper only runs at probe, so in-tree
-  exposure needs a probe after the PLL was moved, or a bootloader-
-  dependent kdiv-only setting at boot.
-- UNVERIFIED: whether specific shipping boards hit this at boot.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `mmb_sync()` contains the edited comments.
+`mmb_mark_buffer_dirty()` is the helper they describe. No function
+definition or executable statement changes. |
+| 5.2 Callers | BFS, ext2, ext4, FAT, Minix, and UDF call `mmb_sync()`
+from inode metadata sync and eviction paths. FAT also calls it from
+`fat_file_fsync()` and `fat_cont_expand()`. |
+| 5.3 Callees | `mmb_sync()` manipulates the metadata-buffer list under
+`mmb->lock`, issues writes with `write_dirty_buffer()`, and waits with
+`wait_on_buffer()`. The corrected comments identify the dirtying helper
+that checks `bh->b_mmb`. [Sync implementation](/home/sasha/linux-
+cve/fs/buffer.c:528) |
+| 5.4 Reachability | A verified path is `fsync()` → `do_fsync()` →
+`vfs_fsync()` → `vfs_fsync_range()` → FAT’s `fat_file_fsync()` →
+`mmb_sync()`. The documentation defect has no runtime trigger on this
+path. [VFS dispatch](/home/sasha/linux-cve/fs/sync.c:178) · [FAT
+callback](/home/sasha/linux-cve/fs/fat/file.c:187) |
+| 5.5 Similar references | The overview in `fs/buffer.c` already uses
+the current name. `fs/affs/Changes` mentions the old name in a
+historical entry. One separate defect remains in the porting paragraph:
+it also names the removed `invalidate_inode_buffers()` wrapper. The
+local ext2 eviction path uses `mmb_invalidate()`. [Porting
+paragraph](/home/sasha/linux-
+cve/Documentation/filesystems/porting.rst:351) · [ext2
+eviction](/home/sasha/linux-cve/fs/ext2/inode.c:97) |
 
-Conclusion: a small, clearly correct fix for a real audio bug in code
-this tree carries. It applies cleanly, and the regression risk is
-negligible.
+## Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Local defect | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. All four targeted references are present. The local
+header declares `mmb_mark_buffer_dirty()`, and the compatibility wrapper
+has been removed. [Local declaration](/home/sasha/linux-
+cve/include/linux/buffer_head.h:212) |
+| 6.2 Application | The upstream commit’s standard diff passes `git
+apply --check` with a two-line offset in `fs/buffer.c`. The **20-line-
+context diff in the question** fails verbatim because it includes an
+unrelated I/O-error check that differs locally. Applying the standard
+diff to copies of the two `HEAD` files succeeded without rework. |
+| 6.3 Equivalent fix | A path-limited subject search found no equivalent
+correction in local history. Direct inspection confirms that each of the
+four old references still needs the edit. |
+
+## Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **CORE** filesystem infrastructure. The edited
+material serves filesystem developers reading porting guidance or
+maintaining buffer-head synchronization. |
+| 7.2 Activity | The most recent 20 `fs/` commits show active work.
+File-specific history includes buffer I/O and sync changes, which
+explains why broad surrounding context can differ even though the edited
+lines match. |
+
+## Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Filesystem developers and maintainers using the guide
+or comments to locate the metadata-buffer helper. |
+| 8.2 Trigger | A reader follows the obsolete name. No privilege, timing
+condition, or filesystem operation is required to encounter the
+documentation error. Its frequency is unverified. |
+| 8.3 Severity | **LOW.** The documented identifier is wrong. The diff
+and thread establish no crash, corruption, deadlock, or other
+operational failure. |
+| 8.4 Trade-off | The benefit is modest and concrete: readers can find
+the implementation, including the check described beside both memory
+barriers. Runtime regression risk is negligible given the identical
+comment-stripped C output. |
+
+## Phase 9 — Synthesis
+
+**9.1 Record:** The local mismatch, the reviewer’s confirmation, the
+clean standard-context application, and the focused documentation test
+support backporting. The limiting factors are low severity and the
+separately obsolete invalidation reference in the same paragraph. The
+number of readers affected is unknown.
+
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The local declaration and
+implementation match the new text. A patched copy passed kernel-doc
+extraction and source comparison. |
+| Fixes a real defect affecting users | PASS | The developer-facing
+porting guide names a removed API. |
+| Fixes an important operational issue | FAIL | The verified impact is
+documentation accuracy, with low severity. |
+| Small and contained | PASS | Five lines replaced across two files,
+entirely in prose. |
+| No new feature or API | PASS | The replacement helper already exists
+in v7.3.6. |
+| Applies to the local tree | PASS | The upstream commit applies with
+standard context. |
+
+**9.3 Record:** This qualifies under the documentation-and-comment
+correction exception specified for this review. The local stable rules
+exclude trivial edits without user benefit. Correcting the identifier in
+mandatory porting guidance gives readers a concrete benefit. [Local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:15)
+
+**9.4 Record:** Backport the upstream commit to v7.3.6. Its
+documentation benefit is verified, and it requires no accompanying code
+change.
+
+## Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, `git describe HEAD`, Makefile version
+fields, and commit metadata. A path-limited search on `origin/master`
+found `3732e5a9875f`; the older local `master` search returned no match.
+The matching project directory had no memory index. |
+| 2 | Inspected `git show --numstat` and every diff hunk. Counted one
+guide reference and three C-comment references. |
+| 3 | Ran line-limited blame, file- and author-limited logs, helper-name
+history searches, `git show` on the API changes, and ancestry checks.
+The wrapper removal is absent from v7.0, present at v7.1-rc1, and
+present at local `HEAD`. |
+| 4 | Ran `b4 dig` in match, revision, recipient, and mbox modes and
+read the retrieved thread. Direct web retrieval failed, and an initial
+archive-client configuration lookup failed. Subsequent archive POST
+queries returned no stable matches and passed positive controls for both
+the release and the original submission. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct
+inspection of the helper bodies, filesystem callers, VFS dispatch, and
+FAT operation table. Also checked the AFFS history entry and the
+adjacent invalidation guidance. |
+| 6 | Checked touched-file history, local symbols, standard and
+extended-context application, and actual application to temporary
+copies. All four targeted old names disappeared from the copies. The two
+repository files remained clean. |
+| 7 | Read the VFS and page-cache `MAINTAINERS` entries and the latest
+path-limited `fs/` and touched-file histories. |
+| 8 | Compared preprocessor output before and after application. All
+47,764 bytes matched. `scripts/kernel-doc -Werror` emitted the corrected
+helper name. A full kernel build and runtime test were not run. |
+| 9 | Compared the verified results with the checkout’s stable rules and
+the requested documentation exception. Reader frequency and affected-
+user counts were excluded from the decision. |
 
 **YES**
 
- sound/soc/fsl/fsl_utils.c | 25 ++++++++++++++++++++++---
- 1 file changed, 22 insertions(+), 3 deletions(-)
+ Documentation/filesystems/porting.rst | 2 +-
+ fs/buffer.c                           | 8 ++++----
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/sound/soc/fsl/fsl_utils.c b/sound/soc/fsl/fsl_utils.c
-index 7651c64bc8373..74c6ebc0e3d9f 100644
---- a/sound/soc/fsl/fsl_utils.c
-+++ b/sound/soc/fsl/fsl_utils.c
-@@ -153,6 +153,9 @@ void fsl_asoc_reparent_pll_clocks(struct device *dev, struct clk *clk,
- }
- EXPORT_SYMBOL(fsl_asoc_reparent_pll_clocks);
+diff --git a/Documentation/filesystems/porting.rst b/Documentation/filesystems/porting.rst
+index 60880eb0c49d1..de96b6745600b 100644
+--- a/Documentation/filesystems/porting.rst
++++ b/Documentation/filesystems/porting.rst
+@@ -348,7 +348,7 @@ simply of return 1.  Note that all actual eviction work is done by caller after
+ As before, clear_inode() must be called exactly once on each call of
+ ->evict_inode() (as it used to be for each call of ->delete_inode()).  Unlike
+ before, if you are using inode-associated metadata buffers (i.e.
+-mark_buffer_dirty_inode()), it's your responsibility to call
++mmb_mark_buffer_dirty()), it's your responsibility to call
+ invalidate_inode_buffers() before clear_inode().
  
-+/* Fractional audio PLLs may sit a few Hz off nominal */
-+#define FSL_RATE_CONSTR_TOL_HZ	100
-+
- /**
-  * fsl_asoc_constrain_rates - constrain rates according to clocks
+ NOTE: checking i_nlink in the beginning of ->write_inode() and bailing out
+diff --git a/fs/buffer.c b/fs/buffer.c
+index 3f430fb824500..71ef203efc92e 100644
+--- a/fs/buffer.c
++++ b/fs/buffer.c
+@@ -520,8 +520,8 @@ EXPORT_SYMBOL_GPL(mmb_has_buffers);
   *
-@@ -172,6 +175,7 @@ void fsl_asoc_constrain_rates(struct snd_pcm_hw_constraint_list *target_constr,
- {
- 	int i, j, k = 0;
- 	u64 clk_rate[3];
-+	u32 rate, rem;
- 
- 	*target_constr = *original_constr;
- 	if (pll8k_clk || pll11k_clk || ext_clk) {
-@@ -181,10 +185,25 @@ void fsl_asoc_constrain_rates(struct snd_pcm_hw_constraint_list *target_constr,
- 			clk_rate[0] = clk_get_rate(pll8k_clk);
- 			clk_rate[1] = clk_get_rate(pll11k_clk);
- 			clk_rate[2] = clk_get_rate(ext_clk);
-+			rate = original_constr->list[i];
- 			for (j = 0; j < 3; j++) {
--				if (clk_rate[j] != 0 &&
--				    do_div(clk_rate[j], original_constr->list[i]) == 0) {
--					target_rates[k++] = original_constr->list[i];
-+				if (clk_rate[j] == 0)
-+					continue;
-+				rem = do_div(clk_rate[j], rate);
-+				/*
-+				 * The audio PLLs are fractional and cannot
-+				 * always reproduce their nominal rate: after
-+				 * any clk_set_rate() they may sit a few Hz
-+				 * off (observed on i.MX8M Plus: audio_pll1
-+				 * reads 393215997 after restoring 393216000),
-+				 * which must not disqualify the entire rate
-+				 * family. Accept near-integer ratios; the
-+				 * other family misses by tens of kHz, so a
-+				 * small tolerance cannot mix families.
-+				 */
-+				if (rem <= FSL_RATE_CONSTR_TOL_HZ ||
-+				    rem >= rate - FSL_RATE_CONSTR_TOL_HZ) {
-+					target_rates[k++] = rate;
- 					target_constr->count++;
- 					break;
- 				}
+  * Do this in two main stages: first we copy dirty buffers to a
+  * temporary inode list, queueing the writes as we go. Then we clean
+- * up, waiting for those writes to complete. mark_buffer_dirty_inode()
+- * doesn't touch b_assoc_buffers list if b_mmb is not NULL so we are sure the
++ * up, waiting for those writes to complete. mmb_mark_buffer_dirty()
++ * doesn't touch b_assoc_buffers list if b_mmb is set so we are sure the
+  * buffer stays on our list until IO completes (at which point it can be
+  * reaped).
+  */
+@@ -542,7 +542,7 @@ int mmb_sync(struct mapping_metadata_bhs *mmb)
+ 		bh = BH_ENTRY(mmb->list.next);
+ 		WARN_ON_ONCE(bh->b_mmb != mmb);
+ 		__remove_assoc_queue(mmb, bh);
+-		/* Avoid race with mark_buffer_dirty_inode() which does
++		/* Avoid race with mmb_mark_buffer_dirty() which does
+ 		 * a lockless check and we rely on seeing the dirty bit */
+ 		smp_mb();
+ 		if (buffer_dirty(bh) || buffer_locked(bh)) {
+@@ -580,7 +580,7 @@ int mmb_sync(struct mapping_metadata_bhs *mmb)
+ 		bh = BH_ENTRY(tmp.prev);
+ 		get_bh(bh);
+ 		__remove_assoc_queue(mmb, bh);
+-		/* Avoid race with mark_buffer_dirty_inode() which does
++		/* Avoid race with mmb_mark_buffer_dirty() which does
+ 		 * a lockless check and we rely on seeing the dirty bit */
+ 		smp_mb();
+ 		if (buffer_dirty(bh)) {
 -- 
 2.53.0
 
