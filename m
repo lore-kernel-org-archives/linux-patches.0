@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869638;
-	b=v3RMG70RQmSxf6TqthV+yh6CJJcXwzbSCY0kXiIB4JDE6MW0wlIdWbVx/a+HIDCSSnrT
-	 RGpgqOJW1owQzGphovzV22riouh3hXK1T83vtvDtRlavXZVHDrQtyiXOiP3xmeyY1cOE/
-	 kCwNmPJed6/t8cDk2a/Mp/HCoiUATD2GI03wqocGa1acDfuqn55/XyRJ2/z2294HgWnCL
-	 oW5cYTeOcdQ6ifOUUo1Maazo36JBDxMbvJg5wXMn9T4D8RpWT1cP/lsGD6YSpZFFPjNM5
-	 QP/sghY5+WHEHoxIUFlGvxpO8zkExK6iZeSni/lO6vNeSfjkPguODvZLdBub1nCdRUg==
+	t=1797869640;
+	b=Y+4jtPPpnjjNsxiESkvWF9T/h48K7/v3t1sKuWY8aZbdFmxSB8xFz9zKgNMtSbvUsgRF
+	 KmzODED6iHrP0W5xufDS79i9kqOaqwKUxw7abeK7+zoTMHP3OSr4138Vb8pwwb8L0BCZq
+	 CuMbVerqd65VL/0KjYIB5h7Xl9bAoGi0P2IrmfRYcioVyTvs7k+19VjrzjiauxZXyZYn+
+	 +HSSt0Vu1K1WH5TUE/1ZdtrGLDex6D5Z6g9zhKKNbLRUWh97nhmk8bhLkviLd9vPvT/oi
+	 3HzFYUwlPb7VGP9pykvk0edb4TazLdaSC57FdaufmlY/To1JIL1/RjuXP7eE5LeL8AQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869638;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869640;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4cFNQ8hpbn17prww2cb0lpoEBWFdmsuLoNsEtCPAnzw=;
-	b=RD8FK1YVb19fTlUBAlqOcuTbs/jJUZwQiP5jtJ1MjmMgOkDHXQxtSEjpMxCyhPvvoh2x
-	 86faF8MahGX5R5RSv2WxdgNf+qRhP2hLsKjVagnrPGoycCF9ybQCaQywEncsiESpTmMka
-	 tEQLqTF1F4r1NR87KKKGPwiJWtZml2yPOo4u/q+8Hf6WAc442A/3btOPjrmhCCDHJijoI
-	 pe0PZYyA0WrRRiy8oOBTqlE4OKyprkgQcgc1m64NueP8mQpnV++L05bLwjJJ/kM7cwjH8
-	 ogqTUwpBJBSoXpVNocz9aDDnWlalXVe1laQMrVmqJxnBH0p5EsD4xqWhbX9LsITUUYA==
+	bh=jF+1+IHwqjRVL0pz0yTOM/fH0f4zkSZLtDriT5tFBiU=;
+	b=C1g4RUisxX29jlP7BfPKd4L1FdDCJFcRg3X/AJ1Ks9lISvN6jIGidoYkECcwWdg//LJV
+	 iJaLV1YCNXnJCQT+SKVFJ3D7qXDSvIgl4LOQnqVyA5m1DVrt+UoNfqpdHpRYzRRO2K/AF
+	 wz5OaQGjVczhYDOu54Fsgcq9fd/kkZQygzNqA1EdCxYRPtqTDSeWVOuGzchXxl1zC2nfB
+	 5ehQ8uzxJZApMVpPgBnvGDWNBQKs5Bm9fpSOVDDvkT/F5Wr1az6cBHwpjkUk11pIEjyWE
+	 r36ICWbBiiuaaYkkTCuzhY65OjTeN4+GpxNFTzKD5OrpwHnDZhf2AxFKGXVF0XL4zBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="q/Iq5ZfR";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KyeTmexB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10253606A31A;
-	Mon, 21 Dec 2026 16:13:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88371606A31A;
+	Mon, 21 Dec 2026 16:14:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q/Iq5ZfR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 736F41F000D9;
-	Mon, 21 Dec 2026 16:13:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KyeTmexB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8E031F000D9;
+	Mon, 21 Dec 2026 16:13:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869637;
-	bh=4cFNQ8hpbn17prww2cb0lpoEBWFdmsuLoNsEtCPAnzw=;
+	s=korg; t=1797869640;
+	bh=jF+1+IHwqjRVL0pz0yTOM/fH0f4zkSZLtDriT5tFBiU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=q/Iq5ZfRN4bkkZTGXxaGRCU4Kg+5PYKxRR7MkxUTVYeCwBOUP989vSIgKPJ3K085H
-	 cnO6KYrENrOXI4orgVv06yTpiBpXdGuupgRHuLNoUEdP1koK7lWTWUSqRhm4EtZUQb
-	 nXZLSZC0Zb9xiJkW6ck7cIoAfZl656cO/6cHIgWo=
+	b=KyeTmexBzTEja8KhXBWCilKlpDeklKy+OIMUlDc8E2R4E4JXu7E4DNRaBNXqzX9LE
+	 QFrrm3EzHsjmnHEPlWAI0g7cdd9/bjLKpXqDVLcwTqiNvTwVznrXe94Xrzh/ZwCLCK
+	 SJGamPPuDwgFM9w1dcosP+p95Ehf/UD+z62fwGgk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Michael Brunner <michael.brunner@noel.gv.at>,
-	Enzo Matsumiya <ematsumiya@suse.de>,
-	Paulo Alcantara <pc@manguebit.org>,
+	Gabriel Marin <gmx@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 115/336] smb: client: fix -EACCES when creating read-only file without O_EXCL
-Date: Mon, 21 Dec 2026 16:50:56 +0100
-Message-ID: <20261221155106.010031228@linuxfoundation.org>
+Subject: [PATCH 6.18 080/336] Revert "perf test: Add inject ASLR test"
+Date: Mon, 21 Dec 2026 16:50:21 +0100
+Message-ID: <20261221155105.190320435@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -69,162 +67,559 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Enzo Matsumiya <ematsumiya@suse.de>
+This reverts commit 46f81e248eebea9b8b684622514589b545c3a50b which is
+commit 190c4546384461f3dee70a649b438aa41c24d01e upstream.
 
-[ Upstream commit d07b26fe7c1c253b04aa4df4f89f4f3fb416df9e ]
+perf inject has no --aslr option in this tree, so the test cannot pass
+here.
 
-Non-root users get -EACCES when trying to create a read-only file,
-without O_EXCL set.  An empty file still gets created on the server.
-
-Fix this by setting FMODE_CREATED based on server CreateAction response,
-not on open flags.
-
-Reproducer:
-  # mount.cifs -o ...,uid=1000 //srv/share /mnt
-
-As UID=1000:
-  $ (umask 0222; echo test > /mnt/file.txt)
-  -bash: /mnt/file.txt: Permission denied
-  $ ls -l /mnt
-  total 0
-  -r-xr-xr-x 1 enzo root 0 Nov 26 13:18 file.txt
-
-Fixes: f1e3268126a3 ("cifs: set FILE_CREATED")
-Cc: stable@vger.kernel.org
-Tested-by: Michael Brunner <michael.brunner@noel.gv.at>
-Signed-off-by: Enzo Matsumiya <ematsumiya@suse.de>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
-[ sashal: Adapted the changes to the original unsplit cifs_do_create() function. ]
+Reported-by: Gabriel Marin <gmx@google.com>
+Link: https://lore.kernel.org/stable/CAJ6M-TnOvnnf3Nnw0PUzd+Lvd+ddAO_xDa9bSxWSnADfFZzrbA@mail.gmail.com/
+[ sashal: the file also carried the one-line change of 280e59965a32 (a9aa5c5e40d9), which goes with it ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/dir.c     | 31 +++++++++++++++++++++----------
- fs/smb/client/smb2pdu.c |  8 ++++++++
- 2 files changed, 29 insertions(+), 10 deletions(-)
+ tools/perf/tests/shell/inject_aslr.sh | 532 --------------------------
+ 1 file changed, 532 deletions(-)
+ delete mode 100755 tools/perf/tests/shell/inject_aslr.sh
 
-diff --git a/fs/smb/client/dir.c b/fs/smb/client/dir.c
-index 8675edf73693d..69cef56c2c68d 100644
---- a/fs/smb/client/dir.c
-+++ b/fs/smb/client/dir.c
-@@ -178,7 +178,7 @@ check_name(struct dentry *direntry, struct cifs_tcon *tcon)
- static int cifs_do_create(struct inode *inode, struct dentry *direntry, unsigned int xid,
- 			  struct tcon_link *tlink, unsigned int oflags, umode_t mode, __u32 *oplock,
- 			  struct cifs_fid *fid, struct cifs_open_info_data *buf,
--			  bool *opened)
-+			  int *opened)
- {
- 	int rc = -ENOENT;
- 	int create_options = CREATE_NOT_DIR;
-@@ -195,7 +195,7 @@ static int cifs_do_create(struct inode *inode, struct dentry *direntry, unsigned
- 	int rdwr_for_fscache = 0;
- 	__le32 lease_flags = 0;
- 
--	*opened = false;
-+	*opened = 0;
- 	*oplock = 0;
- 	if (tcon->ses->server->oplocks)
- 		*oplock = REQ_OPLOCK;
-@@ -218,7 +218,10 @@ static int cifs_do_create(struct inode *inode, struct dentry *direntry, unsigned
- 				     oflags, oplock, &fid->netfid, xid);
- 		switch (rc) {
- 		case 0:
--			*opened = true;
-+			*opened = FILE_OPEN;
-+			if (*oplock & CIFS_CREATE_ACTION)
-+				*opened = FILE_CREATE;
-+
- 			if (newinode == NULL) {
- 				/* query inode info */
- 				goto cifs_create_get_file_info;
-@@ -360,7 +363,12 @@ static int cifs_do_create(struct inode *inode, struct dentry *direntry, unsigned
- 		}
- 		goto out;
- 	}
--	*opened = true;
-+
-+	*opened = FILE_OPEN;
-+	if (oparms.disposition == FILE_CREATE ||
-+	    (*oplock & CIFS_CREATE_ACTION)) /* SMB1 */
-+		*opened = FILE_CREATE;
-+
- 	if (rdwr_for_fscache == 2)
- 		cifs_invalidate_cache(inode, FSCACHE_INVAL_DIO_WRITE);
- 
-@@ -462,16 +470,15 @@ int
- cifs_atomic_open(struct inode *inode, struct dentry *direntry,
- 		 struct file *file, unsigned int oflags, umode_t mode)
- {
--	int rc;
- 	unsigned int xid;
- 	struct tcon_link *tlink;
- 	struct cifs_tcon *tcon;
- 	struct TCP_Server_Info *server;
- 	struct cifs_fid fid = {};
- 	struct cifs_pending_open open;
--	__u32 oplock;
- 	bool is_regular;
--	bool opened;
-+	int opened, rc;
-+	u32 oplock;
- 	struct cifsFileInfo *file_info;
- 	struct cifs_open_info_data buf = {};
- 
-@@ -538,8 +545,12 @@ cifs_atomic_open(struct inode *inode, struct dentry *direntry,
- 		cifs_del_pending_open(&open);
- 	}
- 
--	if (is_regular && opened &&
--	    (oflags & (O_CREAT | O_EXCL)) == (O_CREAT | O_EXCL))
-+	/*
-+	 * @oflags is only meaningful before cifs_do_create().  At this point,
-+	 * only the server response can tell us whether the file was opened or
-+	 * created.
-+	 */
-+	if (is_regular && opened == FILE_CREATE)
- 		file->f_mode |= FMODE_CREATED;
- 
- 	if (!is_regular || !opened) {
-@@ -601,7 +612,7 @@ int cifs_create(struct mnt_idmap *idmap, struct inode *inode,
- 	struct TCP_Server_Info *server;
- 	struct cifs_fid fid;
- 	__u32 oplock;
--	bool opened;
-+	int opened;
- 	struct cifs_open_info_data buf = {};
- 
- 	cifs_dbg(FYI, "cifs_create parent inode = 0x%p name is: %pd and dentry = 0x%p\n",
-diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
-index a8265b2b8e456..154de022f0068 100644
---- a/fs/smb/client/smb2pdu.c
-+++ b/fs/smb/client/smb2pdu.c
-@@ -3262,6 +3262,7 @@ SMB2_open(const unsigned int xid, struct cifs_open_parms *oparms, __le16 *path,
- 	struct kvec iov[SMB2_CREATE_IOV_SIZE];
- 	struct kvec rsp_iov = {NULL, 0};
- 	int resp_buftype = CIFS_NO_BUFFER;
-+	int disp = oparms->disposition;
- 	int rc = 0;
- 	int flags = 0;
- 	int retries = 0, cur_sleep = 0;
-@@ -3281,6 +3282,7 @@ SMB2_open(const unsigned int xid, struct cifs_open_parms *oparms, __le16 *path,
- 	flags = 0;
- 	server = cifs_pick_channel(ses);
- 	/* reissue the same create: a durable reconnect clears ->reconnect */
-+	oparms->disposition = disp;
- 	oparms->reconnect = reconnect;
- 	/* with no_replay the caller owns oparms->replay */
- 	if (!oparms->no_replay)
-@@ -3342,6 +3344,12 @@ SMB2_open(const unsigned int xid, struct cifs_open_parms *oparms, __le16 *path,
- 	oparms->fid->persistent_fid = rsp->PersistentFileId;
- 	oparms->fid->volatile_fid = rsp->VolatileFileId;
- 	oparms->fid->access = oparms->desired_access;
-+	/*
-+	 * Reuse oparms->disposition to let callers know whether the file was
-+	 * opened or created.
-+	 * Currently, this is only checked post-open by cifs_atomic_open().
-+	 */
-+	oparms->disposition = le32_to_cpu(rsp->CreateAction);
- #ifdef CONFIG_CIFS_DEBUG2
- 	oparms->fid->mid = le64_to_cpu(rsp->hdr.MessageId);
- #endif /* CIFS_DEBUG2 */
+diff --git a/tools/perf/tests/shell/inject_aslr.sh b/tools/perf/tests/shell/inject_aslr.sh
+deleted file mode 100755
+index 68911777f1059..0000000000000
+--- a/tools/perf/tests/shell/inject_aslr.sh
++++ /dev/null
+@@ -1,532 +0,0 @@
+-#!/bin/bash
+-# SPDX-License-Identifier: GPL-2.0
+-# perf inject --aslr test
+-
+-set -e
+-set -o pipefail
+-
+-shelldir=$(dirname "$0")
+-. "${shelldir}"/lib/perf_has_symbol.sh
+-
+-sym="noploop"
+-
+-skip_test_missing_symbol ${sym}
+-
+-# Create global temp directory
+-temp_dir=$(mktemp -d /tmp/perf-test-aslr.XXXXXXXXXX)
+-
+-prog="perf test -w noploop"
+-[ "$(uname -m)" = "s390x" ] && prog="$prog 3"
+-err=0
+-kprog="dd if=/dev/urandom of=/dev/null bs=1M count=50"
+-
+-cleanup() {
+-  local exit_code=${1:-$?}
+-  trap - EXIT TERM INT
+-  if [ "${exit_code}" -ne 0 ] || [ "${err}" -ne 0 ]; then
+-    echo "Test failed! Preserving temp directory: ${temp_dir}"
+-    return
+-  fi
+-  # Check if temp_dir is set and looks sane before removing
+-  if [[ "${temp_dir}" =~ ^/tmp/perf-test-aslr\. ]]; then
+-    rm -rf "${temp_dir}"
+-  fi
+-}
+-
+-trap_cleanup() {
+-  local exit_code=$?
+-  echo "Unexpected signal in ${FUNCNAME[1]}"
+-  cleanup ${exit_code}
+-  exit ${exit_code}
+-}
+-trap trap_cleanup EXIT TERM INT
+-
+-get_noploop_addr() {
+-  local file=$1
+-  perf script -i "$file" | awk '
+-    BEGIN { found=0 }
+-    {
+-      for (i=1; i<=NF; i++) {
+-        if ($i ~ /noploop\+/) {
+-          if (!found) {
+-            print $(i-1)
+-            found=1
+-          }
+-        }
+-      }
+-    }'
+-}
+-
+-test_basic_aslr() {
+-  echo "Test basic ASLR remapping"
+-  local data
+-  data=$(mktemp "${temp_dir}/perf.data.basic.XXXXXX")
+-  local data2
+-  data2=$(mktemp "${temp_dir}/perf.data2.basic.XXXXXX")
+-
+-  perf record -e task-clock:u -o "${data}" ${prog}
+-  perf inject -v --aslr -i "${data}" -o "${data2}"
+-
+-  orig_addr=$(get_noploop_addr "${data}")
+-  new_addr=$(get_noploop_addr "${data2}")
+-
+-  echo "Basic ASLR: orig_addr=$orig_addr, new_addr=$new_addr"
+-
+-  if [ -z "$orig_addr" ]; then
+-    echo "Basic ASLR test [Failed - no noploop samples in original file]"
+-    err=1
+-  elif [ -z "$new_addr" ]; then
+-    echo "Basic ASLR test [Failed - could not find remapped address]"
+-    err=1
+-  elif [ "$orig_addr" = "$new_addr" ]; then
+-    echo "Basic ASLR test [Failed - addresses are not remapped]"
+-    err=1
+-  else
+-    echo "Basic ASLR test [Success]"
+-  fi
+-}
+-
+-test_pipe_aslr() {
+-  echo "Test pipe mode ASLR remapping"
+-  local data
+-  data=$(mktemp "${temp_dir}/perf.data.pipe.XXXXXX")
+-  local data2
+-  data2=$(mktemp "${temp_dir}/perf.data2.pipe.XXXXXX")
+-
+-  # Use tee to save the original pipe data for comparison
+-  perf record -e task-clock:u -o - ${prog} | tee "${data}" | perf inject --aslr -o "${data2}"
+-
+-  orig_addr=$(get_noploop_addr "${data}")
+-  new_addr=$(get_noploop_addr "${data2}")
+-
+-  echo "Pipe ASLR: orig_addr=$orig_addr, new_addr=$new_addr"
+-
+-  if [ -z "$orig_addr" ]; then
+-    echo "Pipe ASLR test [Failed - no noploop samples in original file]"
+-    err=1
+-  elif [ -z "$new_addr" ]; then
+-    echo "Pipe ASLR test [Failed - could not find remapped address]"
+-    err=1
+-  elif [ "$orig_addr" = "$new_addr" ]; then
+-    echo "Pipe ASLR test [Failed - addresses are not remapped]"
+-    err=1
+-  else
+-    echo "Pipe ASLR test [Success]"
+-  fi
+-}
+-
+-test_callchain_aslr() {
+-  echo "Test Callchain ASLR remapping"
+-  local data
+-  data=$(mktemp "${temp_dir}/perf.data.callchain.XXXXXX")
+-  local data2
+-  data2=$(mktemp "${temp_dir}/perf.data2.callchain.XXXXXX")
+-
+-  perf record -g -e task-clock:u -o "${data}" ${prog}
+-  perf inject --aslr -i "${data}" -o "${data2}"
+-
+-  orig_addr=$(get_noploop_addr "${data}")
+-  new_addr=$(get_noploop_addr "${data2}")
+-
+-  echo "Callchain ASLR: orig_addr=$orig_addr, new_addr=$new_addr"
+-
+-  if [ -z "$orig_addr" ]; then
+-    echo "Callchain ASLR test [Failed - no noploop samples in original file]"
+-    err=1
+-  elif [ -z "$new_addr" ]; then
+-    echo "Callchain ASLR test [Failed - could not find remapped address]"
+-    err=1
+-  elif [ "$orig_addr" = "$new_addr" ]; then
+-    echo "Callchain ASLR test [Failed - addresses are not remapped]"
+-    err=1
+-  else
+-    # Extract callchain addresses (indented lines starting with hex addresses)
+-    orig_callchain=$(perf script -i "${data}" | awk '/^[[:space:]]+[0-9a-f]+/ {print $1}')
+-    new_callchain=$(perf script -i "${data2}" | awk '/^[[:space:]]+[0-9a-f]+/ {print $1}')
+-
+-    if [ -z "$orig_callchain" ]; then
+-      echo "Callchain ASLR test [Failed - no callchain samples in original file]"
+-      err=1
+-    elif [ -z "$new_callchain" ]; then
+-      echo "Callchain ASLR test [Failed - callchain data was dropped]"
+-      err=1
+-    elif [ "$orig_callchain" = "$new_callchain" ]; then
+-      echo "Callchain ASLR test [Failed - callchain addresses were not remapped]"
+-      err=1
+-    else
+-      echo "Callchain ASLR test [Success]"
+-    fi
+-  fi
+-}
+-
+-test_report_aslr() {
+-  echo "Test perf report consistency"
+-  local data
+-  data=$(mktemp "${temp_dir}/perf.data.report.XXXXXX")
+-  local data2
+-  data2=$(mktemp "${temp_dir}/perf.data2.report.XXXXXX")
+-  local data_clean
+-  data_clean=$(mktemp "${temp_dir}/perf.data.clean.XXXXXX")
+-
+-  perf record -e task-clock:u -o "${data}" ${prog}
+-  # Use -b to inject build-ids and force ordered events processing in both
+-  perf inject -b -i "${data}" -o "${data_clean}"
+-  perf inject -v -b --aslr -i "${data}" -o "${data2}"
+-
+-  local report1="${temp_dir}/report1_basic"
+-  local report2="${temp_dir}/report2_basic"
+-  local report1_clean="${temp_dir}/report1_basic.clean"
+-  local report2_clean="${temp_dir}/report2_basic.clean"
+-  local diff_file="${temp_dir}/diff_basic"
+-
+-  perf report -i "${data_clean}" --stdio > "${report1}"
+-  perf report -i "${data2}" --stdio > "${report2}"
+-
+-  # Strip headers and compare lines with percentages
+-  grep '%' "${report1}" | grep -v '^#' | \
+-    grep -v -E '0x[0-9a-f]{8,}|0000000000000000' | sort > "${report1_clean}" || true
+-  grep '%' "${report2}" | grep -v '^#' | \
+-    grep -v -E '0x[0-9a-f]{8,}|0000000000000000' | sort > "${report2_clean}" || true
+-
+-  diff -u -w "${report1_clean}" "${report2_clean}" > "${diff_file}" || true
+-
+-  if [ ! -s "${report1_clean}" ]; then
+-    echo "Report ASLR test [Failed - no samples captured]"
+-    err=1
+-  elif [ -s "${diff_file}" ]; then
+-    echo "Report ASLR test [Failed - reports differ]"
+-    echo "Showing first 20 lines of diff:"
+-    head -n 20 "${diff_file}"
+-    err=1
+-  else
+-    echo "Report ASLR test [Success]"
+-  fi
+-}
+-
+-test_pipe_report_aslr() {
+-  echo "Test pipe mode perf report consistency"
+-  local data
+-  data=$(mktemp "${temp_dir}/perf.data.pipe_report.XXXXXX")
+-  local data2
+-  data2=$(mktemp "${temp_dir}/perf.data2.pipe_report.XXXXXX")
+-  local data_clean
+-  data_clean=$(mktemp "${temp_dir}/perf.data.clean.XXXXXX")
+-
+-  # Use tee to save the original pipe data, then process it with inject -b
+-  perf record -e task-clock:u -o - ${prog} | \
+-    tee "${data}" | \
+-    perf inject -b --aslr -o "${data2}"
+-  perf inject -b -i "${data}" -o "${data_clean}"
+-
+-  local report1="${temp_dir}/report1_pipe"
+-  local report2="${temp_dir}/report2_pipe"
+-  local report1_clean="${temp_dir}/report1_pipe.clean"
+-  local report2_clean="${temp_dir}/report2_pipe.clean"
+-  local diff_file="${temp_dir}/diff_pipe"
+-
+-  perf report -i "${data_clean}" --stdio > "${report1}"
+-  perf report -i "${data2}" --stdio > "${report2}"
+-
+-  # Strip headers and compare lines with percentages
+-  grep '%' "${report1}" | grep -v '^#' | \
+-    grep -v -E '0x[0-9a-f]{8,}|0000000000000000' | sort > "${report1_clean}" || true
+-  grep '%' "${report2}" | grep -v '^#' | \
+-    grep -v -E '0x[0-9a-f]{8,}|0000000000000000' | sort > "${report2_clean}" || true
+-
+-  diff -u -w "${report1_clean}" "${report2_clean}" > "${diff_file}" || true
+-
+-  if [ ! -s "${report1_clean}" ]; then
+-    echo "Pipe Report ASLR test [Failed - no samples captured]"
+-    err=1
+-  elif [ -s "${diff_file}" ]; then
+-    echo "Pipe Report ASLR test [Failed - reports differ]"
+-    echo "Showing first 20 lines of diff:"
+-    head -n 20 "${diff_file}"
+-    err=1
+-  else
+-    echo "Pipe Report ASLR test [Success]"
+-  fi
+-}
+-
+-test_pipe_out_report_aslr() {
+-  echo "Test pipe output mode perf report consistency"
+-  local data
+-  data=$(mktemp "${temp_dir}/perf.data.pipe_out_report.XXXXXX")
+-  local data_clean
+-  data_clean=$(mktemp "${temp_dir}/perf.data.clean.XXXXXX")
+-
+-  perf record -e task-clock:u -o "${data}" ${prog}
+-  perf inject -b -i "${data}" -o "${data_clean}"
+-
+-  local report1="${temp_dir}/report1_pipe_out"
+-  local report2="${temp_dir}/report2_pipe_out"
+-  local report1_clean="${temp_dir}/report1_pipe_out.clean"
+-  local report2_clean="${temp_dir}/report2_pipe_out.clean"
+-  local diff_file="${temp_dir}/diff_pipe_out"
+-
+-  perf report -i "${data_clean}" --stdio > "${report1}"
+-  perf inject -b --aslr -i "${data}" -o - | perf report -i - --stdio > "${report2}"
+-
+-  # Strip headers and compare lines with percentages
+-  grep '%' "${report1}" | grep -v '^#' | \
+-    grep -v -E '0x[0-9a-f]{8,}|0000000000000000' | sort > "${report1_clean}" || true
+-  grep '%' "${report2}" | grep -v '^#' | \
+-    grep -v -E '0x[0-9a-f]{8,}|0000000000000000' | sort > "${report2_clean}" || true
+-
+-  diff -u -w "${report1_clean}" "${report2_clean}" > "${diff_file}" || true
+-
+-  if [ ! -s "${report1_clean}" ]; then
+-    echo "Pipe Output Report ASLR test [Failed - no samples captured]"
+-    err=1
+-  elif [ -s "${diff_file}" ]; then
+-    echo "Pipe Output Report ASLR test [Failed - reports differ]"
+-    echo "Showing first 20 lines of diff:"
+-    head -n 20 "${diff_file}"
+-    err=1
+-  else
+-    echo "Pipe Output Report ASLR test [Success]"
+-  fi
+-}
+-
+-test_dropped_samples() {
+-  echo "Test dropped samples (phys-data)"
+-  local data
+-  data=$(mktemp "${temp_dir}/perf.data.dropped.XXXXXX")
+-  local data2
+-  data2=$(mktemp "${temp_dir}/perf.data2.dropped.XXXXXX")
+-
+-  # Check if --phys-data is supported by recording a short run
+-  if ! perf record -e task-clock:u --phys-data -o "${data}" -- sleep 0.1 > /dev/null 2>&1; then
+-    echo "Skipping dropped samples test as --phys-data is not supported"
+-    return
+-  fi
+-
+-  perf record -e task-clock:u --phys-data -o "${data}" ${prog}
+-  perf inject --aslr -i "${data}" -o "${data2}"
+-
+-  # Verify that the original file actually contained samples!
+-  orig_samples=$(perf script -i "${data}" | wc -l)
+-  if [ "$orig_samples" -eq 0 ]; then
+-    echo "Dropped samples test [Failed - no samples in original file]"
+-    err=1
+-  else
+-    # Verify that samples are dropped.
+-    samples_count=$(perf script -i "${data2}" | wc -l)
+-
+-    if [ "$samples_count" -gt 0 ]; then
+-      echo "Dropped samples test [Failed - samples were not dropped]"
+-      err=1
+-    else
+-      echo "Dropped samples test [Success]"
+-    fi
+-  fi
+-}
+-
+-test_kernel_aslr() {
+-  echo "Test kernel ASLR remapping"
+-  local kdata
+-  kdata=$(mktemp "${temp_dir}/perf.data.kernel.XXXXXX")
+-  local kdata2
+-  kdata2=$(mktemp "${temp_dir}/perf.data2.kernel.XXXXXX")
+-  local log_file
+-  log_file=$(mktemp "${temp_dir}/kernel_record.log.XXXXXX")
+-
+-  # Try to record kernel samples
+-  if ! perf record -e task-clock:k -o "${kdata}" ${kprog} > "${log_file}" 2>&1; then
+-    echo "Skipping kernel ASLR test as recording failed (maybe no permissions)"
+-    return
+-  fi
+-
+-  # Check for warning about kernel map restriction
+-  if grep -q "Couldn't record kernel reference relocation symbol" "${log_file}"; then
+-    echo "Skipping kernel ASLR test as kernel map could not be recorded (permissions restricted)"
+-    return
+-  fi
+-
+-  perf inject -v --aslr -i "${kdata}" -o "${kdata2}"
+-
+-  # Check if kernel addresses are remapped.
+-  # Find the field that ends with :k: (the event name) and take the next field!
+-  orig_addr=$(perf script -i "${kdata}" | awk '
+-    BEGIN { found=0 }
+-    {
+-      for (i=1; i<NF; i++) {
+-        if ($i ~ /:[k]+:?$/) {
+-          if (!found) {
+-            print $(i+1)
+-            found=1
+-          }
+-        }
+-      }
+-    }')
+-  new_addr=$(perf script -i "${kdata2}" | awk '
+-    BEGIN { found=0 }
+-    {
+-      for (i=1; i<NF; i++) {
+-        if ($i ~ /:[k]+:?$/) {
+-          if (!found) {
+-            print $(i+1)
+-            found=1
+-          }
+-        }
+-      }
+-    }')
+-
+-  echo "Kernel ASLR: orig_addr=$orig_addr, new_addr=$new_addr"
+-
+-  if [ -z "$orig_addr" ]; then
+-    echo "Kernel ASLR test [Failed - no kernel samples in original file]"
+-    err=1
+-  elif [ -z "$new_addr" ]; then
+-    echo "Kernel ASLR test [Failed - could not find remapped address]"
+-    err=1
+-  elif [ "$orig_addr" = "$new_addr" ]; then
+-    echo "Kernel ASLR test [Failed - addresses are not remapped]"
+-    err=1
+-  else
+-    echo "Kernel ASLR test [Success]"
+-  fi
+-}
+-
+-test_kernel_report_aslr() {
+-  echo "Test kernel perf report consistency"
+-  local kdata
+-  kdata=$(mktemp "${temp_dir}/perf.data.kernel_report.XXXXXX")
+-  local kdata2
+-  kdata2=$(mktemp "${temp_dir}/perf.data2.kernel_report.XXXXXX")
+-  local data_clean
+-  data_clean=$(mktemp "${temp_dir}/perf.data.clean.XXXXXX")
+-  local log_file
+-  log_file=$(mktemp "${temp_dir}/kernel_report_record.log.XXXXXX")
+-
+-  # Try to record kernel samples
+-  if ! perf record -e task-clock:k -o "${kdata}" ${kprog} > "${log_file}" 2>&1; then
+-    echo "Skipping kernel report test as recording failed (maybe no permissions)"
+-    return
+-  fi
+-
+-  # Check for warning about kernel map restriction
+-  if grep -q "Couldn't record kernel reference relocation symbol" "${log_file}"; then
+-    echo "Skipping kernel report test as kernel map could not be recorded (permissions restricted)"
+-    return
+-  fi
+-
+-  # Use -b to inject build-ids and force ordered events processing in both
+-  perf inject -b -i "${kdata}" -o "${data_clean}"
+-  perf inject -v -b --aslr -i "${kdata}" -o "${kdata2}"
+-
+-  local report1="${temp_dir}/report_kernel1"
+-  local report2="${temp_dir}/report_kernel2"
+-  local report1_clean="${temp_dir}/report_kernel1.clean"
+-  local report2_clean="${temp_dir}/report_kernel2.clean"
+-
+-  perf report -i "${data_clean}" --stdio > "${report1}"
+-  perf report -i "${kdata2}" --stdio > "${report2}"
+-
+-  # Strip headers and compare lines with percentages
+-  grep '%' "${report1}" | grep -v '^#' > "${report1_clean}" || true
+-  grep '%' "${report2}" | grep -v '^#' > "${report2_clean}" || true
+-
+-  # Normalize kernel DSOs and addresses in clean reports
+-  # This allows kernel modules to be either a module or kernel.kallsyms
+-  local report1_norm="${temp_dir}/report_kernel1.norm"
+-  local report2_norm="${temp_dir}/report_kernel2.norm"
+-  local diff_file="${temp_dir}/diff_kernel"
+-
+-  grep -v -E '0x[0-9a-f]{8,}|0000000000000000' "${report1_clean}" | \
+-    awk '{gsub(/\[[a-zA-Z0-9_.-]{2,}\](\.[a-zA-Z0-9_]+)?/, "[kernel]", $0); print}' | \
+-    sort > "${report1_norm}" || true
+-  grep -v -E '0x[0-9a-f]{8,}|0000000000000000' "${report2_clean}" | \
+-    awk '{gsub(/\[[a-zA-Z0-9_.-]{2,}\](\.[a-zA-Z0-9_]+)?/, "[kernel]", $0); print}' | \
+-    sort > "${report2_norm}" || true
+-
+-  diff -u -w "${report1_norm}" "${report2_norm}" > "${diff_file}" || true
+-
+-  if [ ! -s "${report1_norm}" ]; then
+-    echo "Kernel Report ASLR test [Failed - no samples captured]"
+-    err=1
+-  elif [ -s "${diff_file}" ]; then
+-    echo "Kernel Report ASLR test [Failed - reports differ]"
+-    echo "Showing first 20 lines of diff:"
+-    head -n 20 "${diff_file}"
+-    err=1
+-  else
+-    echo "Kernel Report ASLR test [Success]"
+-  fi
+-}
+-
+-test_regs_stripping() {
+-  echo "Test user register stripping"
+-  local rdata="${temp_dir}/perf.data.regs"
+-  local rdata2="${temp_dir}/perf.data.regs.injected"
+-  local rdata_clean="${temp_dir}/perf.data.regs.clean"
+-
+-  if ! perf record -e cycles:u --user-regs -o "${rdata}" ${prog} > /dev/null 2>&1; then
+-    echo "Skipping user registers test as recording failed (unsupported flag/platform)"
+-    return
+-  fi
+-
+-  perf inject -b -i "${rdata}" -o "${rdata_clean}"
+-  perf inject -v -b --aslr -i "${rdata}" -o "${rdata2}"
+-
+-  local report1="${temp_dir}/report_regs1"
+-  local report2="${temp_dir}/report_regs2"
+-  local report1_clean="${temp_dir}/report_regs1.clean"
+-  local report2_clean="${temp_dir}/report_regs2.clean"
+-  local diff_file="${temp_dir}/diff_regs"
+-
+-  perf report -i "${rdata_clean}" --stdio > "${report1}" 2>/dev/null || true
+-  perf report -i "${rdata2}" --stdio > "${report2}" 2>/dev/null || true
+-
+-  grep '%' "${report1}" | grep -v '^#' | \
+-    grep -v -E '0x[0-9a-f]{8,}|0000000000000000' | \
+-    sort > "${report1_clean}" || true
+-  grep '%' "${report2}" | grep -v '^#' | \
+-    grep -v -E '0x[0-9a-f]{8,}|0000000000000000' | \
+-    sort > "${report2_clean}" || true
+-
+-  diff -u -w "${report1_clean}" "${report2_clean}" > "${diff_file}" || true
+-
+-  if [ ! -s "${report1_clean}" ]; then
+-    echo "User registers stripping test [Failed - profile trace starved/empty]"
+-    err=1
+-    return
+-  elif [ -s "${diff_file}" ]; then
+-    echo "User registers stripping test [Failed - report parsing differs]"
+-    echo "Showing first 20 lines of diff:"
+-    head -n 20 "${diff_file}"
+-    err=1
+-    return
+-  fi
+-
+-  local script_dump="${temp_dir}/script_regs_dump"
+-  perf script -D -i "${rdata2}" > "${script_dump}" 2>/dev/null || true
+-  if grep -q "user regs:" "${script_dump}"; then
+-    echo "User registers stripping test [Failed - register dumps still present]"
+-    err=1
+-  else
+-    echo "User registers stripping test [Success]"
+-  fi
+-}
+-
+-test_basic_aslr
+-test_pipe_aslr
+-test_callchain_aslr
+-test_report_aslr
+-test_pipe_report_aslr
+-test_pipe_out_report_aslr
+-test_dropped_samples
+-case "$(uname -m)" in
+-  aarch64*|arm*)
+-    echo "Skipping kernel ASLR tests on ARM"
+-    ;;
+-  *)
+-    test_kernel_aslr
+-    test_kernel_report_aslr
+-    ;;
+-esac
+-
+-test_regs_stripping
+-
+-cleanup ${err}
+-exit $err
 -- 
 2.53.0
 
