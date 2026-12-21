@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873499;
-	b=VEaJjcrdbEV8usIBoDlVOBl4xpwdGxMZO9TYGZBTaFOIZawxaoHXw+10U87hHF2oeo6w
-	 UneWhyVsKVgvFCXHldc2cE/wKdXEL7XcvVtG4hJeQGvJ8Pz2lFUZUaluPhgLude9fOF8c
-	 dHQU5j1co5EwHIMgkV39D5oPTTYV9y8sqqekPY0TRT428ILp82ONRi2TG29uGSDKZEy2B
-	 Wg+0okgApvhPeI08hxzzmHwEGryQGmk7WlTjqGajuDF8l0GZJX1qy1xPZluAFWdUHZ3jk
-	 OoW2fmjvE2wYsz/IOIR4WgQlmH/6EqOjjepCttZKNL6+f0gkxTy8Dplk/+9Sw0azVfw==
+	t=1797873500;
+	b=33fZfV+2lN9l5sGzGrcluiGgvBqWqVrvMhZfKIozhcJVD5nwdWtL0P6YPUEpyw8KXn1n
+	 Q1JoQQ6CbdrAE8iz3InwCk5FQA4rHiOK+06DyBdnrzcobqL/YYcC/Btu8crk66f5C5VZS
+	 jQnk8C/Ikk8ZpAre76KAf+H+OnEAyT/PaNNDVvvTbaE6tZaw3ZtwYYa0jGy1LJN25hr5F
+	 9aMHH6/vO8uFbVzZwTWw3IwHSkYCTV02PParnFJiMLt2MG1ww02Am6cCYNlkxwOEBMq/o
+	 kuMpkLAPrtAnUGu/Zv95l8jwPeBBU1rG0mdFe6kzYDJn6j60hzoivkFcwn6cx248Ikg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873499;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873500;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=vS/QX2fg6qSyRDLIeJ8XSUm8nJwPvDEJQVsKr4nq1Is=;
-	b=fSA1Dbfe3RQS1qAGrWQIlaIAfD5P5O44qcXcYCPojLt0q6vUPkG6ndyll4KFfh5Wu9pO
-	 YQwVRvqiepgBk/wwhDIOaF12x7j0XSK3aP7LhAc5na9KzDhh4/llXLpR/GIO5X0v6pg6J
-	 eU9ED+rHXiux7a6qm+RW2j8PzKq0QXh1RJ8mjvu0ErrlsrIf6hc+MXnVe9mc107IvNOJ9
-	 ny3eTVIl/ASkjl9wX6wm5/PEnYvRlfV/I8leQzEiszHLkTPcp9ZH6V1XJzFf5hoV19xwV
-	 c4Q2pNiiGMSh3QS6pOM/VgVLhLi7KEW8JqG66C9MYawULHVqLb5/Q6HOgnsBTOpioHw==
+	bh=bsI+kKm0WOKoiHNir4QZKaM5q9KOxyfdOXmCxD8cru4=;
+	b=CUDIKNwB/a/C3oU7xQZ6iibFQuOxEV1XYbGa+Vsq4LoSBONgylPnpdg/28VyMerTeP2m
+	 1ostnPhoYrxbbK2bZyKZbRmKWBGHnpHRQ9T4eRq/XMwBO0yHXmysyrxsqvWTYFQDqfXDD
+	 QXf/X8paWCT3M5BmmdNQdLKccMYFmaxCuHbW30Iw6mvna4k3Qxy+PRHr36NiCYGkTGEsa
+	 FDZZvXJuQZ5hy6/yo3ooTIqMimly8zSHAZ+34HyJOf+Nz2U7/gVor3T7ZHm8L/Fhz7bBe
+	 f5KrH1P+iDH5v+QC3OZhammyoIKvyd3q7YtTCCDfu0Wrs2NoJ7mP//l4rcs+A9M05Bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XeCM8LQM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UET2W4em;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0118C60726D0;
-	Mon, 21 Dec 2026 17:18:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CA7F6073B6F;
+	Mon, 21 Dec 2026 17:18:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XeCM8LQM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42B771F000DE;
-	Mon, 21 Dec 2026 17:18:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UET2W4em
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42C0C1F000DC;
+	Mon, 21 Dec 2026 17:18:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873498;
-	bh=vS/QX2fg6qSyRDLIeJ8XSUm8nJwPvDEJQVsKr4nq1Is=;
+	s=k20260515; t=1797873500;
+	bh=bsI+kKm0WOKoiHNir4QZKaM5q9KOxyfdOXmCxD8cru4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XeCM8LQMZOONOTacwTvqitNgOazsxaY6z24NJbWNTOWyp5DJ6SsX9y7Y6hTmwJRZa
-	 vmo8e/CTd1ISeSPCEgO/H8dnmr4UGrIbBToXpKHxKHh9xcA7WHNLb5ePMs/22oKZif
-	 5F12hRdHkU/dV/LCtkJ6zlpNbeHdAhFeu/l7UgFlmipGKvJ2Q7NCqOaMWDmEq6QCyQ
-	 BAZkaPj1EXsxQUgH2D+6lMcArR02DrTCMdnqRtYh4Xd+PjUEl+ZLO/LCsS5eFaQxyx
-	 vJI+RgzI1CvwKo5VgZC7nMSOYtKWllbGKoVzAu38rBX3RSREZ32x4COMTT2XRKxW6S
-	 JzhWSwPC0vZLA==
+	b=UET2W4emtS1mTij4FRYsGZL3tt4Dq8766mhf1yc/ocpnUgRs3WUUtf4she/K5XXYe
+	 9glYPhd7yGE7lpVab61HPNmYK8tDXl+WT+SWcxSIHoAGQHXH7KevwPL+EGf55+p/qE
+	 1gYj6XElhE95p5TI6wIuJAIPUfhN8CJHIOL7vgBNJeO9eTFW3rQhUOjjbx1wY61M5O
+	 W0LY1hade7DysIfcSEvxILv0lWx7nnk7ubCtz8SMKpBB16ZZjOpjrTKm6338SDOvFm
+	 cL6k3sRFtWxNoY1ALEmPyyoQTxIXVW+8Kf0XiUoq2pazBXnYRO39K8n2i6EXQZbFFU
+	 bDjgn0T9qL2Tg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Heyang Tan <thy15333007817@163.com>,
-	Jeff Chen <jeff.chen_1@nxp.com>,
+Cc: Cen Zhang <zzzccc427@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: nxpwifi: bound debug info output
-Date: Mon, 21 Dec 2026 11:51:17 -0500
-Message-ID: <20261221171316.1184659-162-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: emux: Guard the OSS argument during port initialization
+Date: Mon, 21 Dec 2026 11:51:18 -0500
+Message-ID: <20261221171316.1184659-163-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,441 +71,401 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Heyang Tan <thy15333007817@163.com>
+From: Cen Zhang <zzzccc427@gmail.com>
 
-[ Upstream commit 93a443bb4e91183101f2a5faf826c41293aedcce ]
+[ Upstream commit d6e4158d92936987d963040c8ae2657a328459b8 ]
 
-nxpwifi_debug_read() provides a PAGE_SIZE buffer to
-nxpwifi_debug_info_to_buffer(), which formats debug state with
-unbounded sprintf() calls. The same helper is also used for the firmware
-dump.
+The OSS argument must be non-NULL before reset_port_mode() writes its
+event_passing field. snd_emux_open_seq_oss() assigns p->oss_arg only
+after snd_emux_create_port() attaches the writable sequencer port, so
+this field is still NULL when the callback first becomes reachable.
 
-Pass the output size to the helper and use scnprintf() while formatting.
-Clamp the debug table counts and window size to the backing array lengths
-before accessing them.
+With sequencer OSS and an EMUX provider enabled, another sequencer
+client can learn the new address from a PORT_START announcement and
+send a direct SNDRV_SEQ_EVENT_OSS channel-mode command, with marker
+0xfe and command byte 0x8a. The following ordering is possible:
+
+  OSS opener                        Sequencer writer
+  snd_emux_create_port()
+    snd_seq_event_port_attach()
+      publish port, announce
+                                    receive PORT_START
+                                    snd_seq_write()
+                                      snd_emux_event_oss_input()
+                                        reset_port_mode()
+                                          write via NULL oss_arg
+  p->oss_arg = arg
+
+The callback's write precedes the opener's assignment. The core's port
+reference keeps the private data allocated but does not wait for its
+initialization. The write therefore dereferences NULL and can panic the
+kernel, as shown by the report below.
+
+Take a single READ_ONCE() snapshot of oss_arg and update event_passing
+only when that snapshot is non-NULL. Pair it with WRITE_ONCE() in the
+open path, so the check and write use the same pointer despite
+concurrent initialization. The open path still sets the initial mode
+after assigning the argument, and subsequent channel-mode events retain
+their existing handling.
+
+KASAN report as below:
+
+    Oops: general protection fault, probably for non-canonical address 0xdffffc0000000003: 0000 [#1] SMP KASAN NOPTI
+    KASAN: null-ptr-deref in range [0x0000000000000018-0x000000000000001f]
+    CPU: 2 UID: 0 PID: 495 Comm: fixture Tainted: G           O        7.2.0-rc6-pmb-bt-functional-v1+ #1 PREEMPT(lazy)
+    Tainted: [O]=OOT_MODULE
+    Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+    RIP: 0010:snd_emux_event_oss_input+0xa76/0xdd0
+    Code: fc ff df 48 c1 ea 03 80 3c 02 00 0f 85 e1 02 00 00 48 b8 00 00 00 00 00 fc ff df 48 8b 5d 78 48 8d 7b 18 48 89 fa 48 c1 ea 03 <0f> b6 04 02 84 c0 74 08 3c 03 0f 8e 40 03 00 00 c7 43 18 00 00 00
+    RSP: 0018:ffff88810a937888 EFLAGS: 00010216
+    RAX: dffffc0000000000 RBX: 0000000000000000 RCX: ffffffff84f391b2
+    RDX: 0000000000000003 RSI: 0000000000000000 RDI: 0000000000000018
+    RBP: ffff8881179fc000 R08: 0000000000000001 R09: 0000000000000001
+    R10: ffffffff89444257 R11: ffff888107dd3a00 R12: 1ffff11021526f17
+    R13: 0000000000000000 R14: 0000000000000001 R15: ffff888112cda000
+    FS:  00007fdd13c9f780(0000) GS:ffff8881fd826000(0000) knlGS:0000000000000000
+    CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+    CR2: 00007fdd13e2f943 CR3: 00000001057ba005 CR4: 0000000000770ef0
+    PKRU: 55555554
+    Call Trace:
+     <TASK>
+     ? __pfx_snd_emux_event_oss_input+0x10/0x10
+     ? snd_seq_port_use_ptr+0x40/0x170
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? find_held_lock+0x2b/0x80
+     ? snd_seq_port_use_ptr+0x10c/0x170
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? lock_release+0xc8/0x280
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __pfx_snd_emux_event_oss_input+0x10/0x10
+     __snd_seq_deliver_single_event+0x105/0x1a0
+     ? snd_seq_port_use_ptr+0x111/0x170
+     snd_seq_deliver_single_event+0x2fc/0x770
+     ? __pfx_snd_seq_deliver_single_event+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? add_lock_to_list+0x9d/0x1e0
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? check_prev_add+0x34c/0xe80
+     snd_seq_deliver_event+0x45a/0x760
+     ? __pfx_snd_seq_deliver_event+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? lock_acquire+0x17b/0x2f0
+     snd_seq_client_enqueue_event.constprop.0+0x278/0x430
+     ? __pfx_snd_seq_client_enqueue_event.constprop.0+0x10/0x10
+     ? __might_fault+0xdd/0x190
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __might_fault+0x14e/0x190
+     ? _raw_spin_unlock_irq+0x28/0x50
+     snd_seq_write+0x30a/0x5e0
+     ? __pfx_snd_seq_write+0x10/0x10
+     ? selinux_file_permission+0x122/0x570
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? security_file_permission+0x26/0x80
+     vfs_write+0x25a/0x1010
+     ? __pfx_snd_seq_write+0x10/0x10
+     ? __pfx_vfs_write+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? trace_hardirqs_on+0x18/0x160
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __call_rcu_common.constprop.0+0x5c1/0xbd0
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __fput+0x5ba/0xa60
+     ksys_write+0x1b7/0x200
+     ? __pfx_ksys_write+0x10/0x10
+     do_syscall_64+0x115/0x6a0
+     entry_SYSCALL_64_after_hwframe+0x77/0x7f
+    RIP: 0033:0x7fdd13d31687
+    Code: 48 89 fa 4c 89 df e8 58 b3 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
+    RSP: 002b:00007fff073e9f20 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+    RAX: ffffffffffffffda RBX: 00007fdd13c9f780 RCX: 00007fdd13d31687
+    RDX: 000000000000001c RSI: 00007fff073e9fc0 RDI: 0000000000000003
+    RBP: 0000000000000003 R08: 0000000000000000 R09: 0000000000000000
+    R10: 0000000000000000 R11: 0000000000000202 R12: 0000561260c48082
+    R13: 0000561260c48011 R14: 0000561260c4809d R15: 0000000000000002
+     </TASK>
+    Modules linked in: snd_emux_validation(O)
+    ---[ end trace 0000000000000000 ]---
+    RIP: 0010:snd_emux_event_oss_input+0xa76/0xdd0
+    Code: fc ff df 48 c1 ea 03 80 3c 02 00 0f 85 e1 02 00 00 48 b8 00 00 00 00 00 fc ff df 48 8b 5d 78 48 8d 7b 18 48 89 fa 48 c1 ea 03 <0f> b6 04 02 84 c0 74 08 3c 03 0f 8e 40 03 00 00 c7 43 18 00 00 00
+    RSP: 0018:ffff88810a937888 EFLAGS: 00010216
+    RAX: dffffc0000000000 RBX: 0000000000000000 RCX: ffffffff84f391b2
+    RDX: 0000000000000003 RSI: 0000000000000000 RDI: 0000000000000018
+    RBP: ffff8881179fc000 R08: 0000000000000001 R09: 0000000000000001
+    R10: ffffffff89444257 R11: ffff888107dd3a00 R12: 1ffff11021526f17
+    R13: 0000000000000000 R14: 0000000000000001 R15: ffff888112cda000
+    FS:  00007fdd13c9f780(0000) GS:ffff8881fd826000(0000) knlGS:0000000000000000
+    CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+    CR2: 00007fdd13e2f943 CR3: 00000001057ba005 CR4: 0000000000770ef0
+    PKRU: 55555554
+    Kernel panic - not syncing: Fatal exception
+    Kernel Offset: disabled
+    Rebooting in 1 seconds..
 
 Assisted-by: LLM
-Signed-off-by: Heyang Tan <thy15333007817@163.com>
-Reviewed-by: Jeff Chen <jeff.chen_1@nxp.com>
-Signed-off-by: Jeff Chen <jeff.chen_1@nxp.com>
+Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
+Link: https://patch.msgid.link/pm-pmb-f8d6ccb28f196910444f-v2-c253bf022b6e954a7bdc@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `93a443bb4e911` to the checked-out Linux v7.3.6 tree.** Its
-`nxpwifi` debug reader allocates one page, but the formatter can produce
-more than 4,096 bytes from data that fits its declared arrays. The patch
-bounds both the writes and the length passed to userspace. It applies
-independently and the patched driver compiled against this checkout. The
-evidence establishes the capacity mismatch by inspection and arithmetic.
-Hardware reproduction remains unverified.
+Recommendation: **YES** for 7.3.6. This is upstream commit d6e4158d9293
+("ALSA: emux: Guard the OSS argument during port initialization"). It is
+in mainline from v7.4-rc1, and `git apply --check` shows it applies
+cleanly to this tree.
 
-### Phase 1 · Commit message
+## Phase 1: Commit message
 
-- **1.1 Record:** Subsystem `wifi: nxpwifi`. Action `bound`. The stated
-  intent is to keep formatted debug information within the caller’s
-  buffer.
-- **1.2 Record:** The complete trailers are `Assisted-by: LLM`, `Signed-
-  off-by: Heyang Tan <thy15333007817@163.com>`, `Reviewed-by: Jeff Chen
-  <jeff.chen_1@nxp.com>`, and `Signed-off-by: Jeff Chen
-  <jeff.chen_1@nxp.com>`. There are no `Fixes`, `Reported-by`, `Tested-
-  by`, `Acked-by`, `Link`, or stable `Cc` trailers.
-- **1.3 Record:** The body identifies the one-page allocation, unbounded
-  `sprintf()` calls, and a second caller in the firmware-dump path. It
-  describes passing capacity and clamping array traversal. It gives no
-  affected version, observed crash, or stack trace.
-- **1.4 Record:** This is an explicit memory-bounds fix. The word
-  “debug” describes the interface. The writes themselves happen in
-  kernel memory.
+- **1.1 Subject.** Record: subsystem "ALSA: emux"; verb "Guard", which
+  is a hidden-fix verb; claimed intent is to stop a NULL `oss_arg`
+  dereference while the port is being set up.
+- **1.2 Tags.** Record: no Fixes:, no Reported-by:, no Cc: stable. The
+  tags are `Assisted-by: LLM`, the author's SoB (Cen Zhang), a Link: to
+  `pm-pmb-f8d6ccb28f196910444f-v2-c253bf022b6e954a7bdc@gmail.com`, and
+  the maintainer's SoB (Takashi Iwai). No Tested-by: or Reviewed-by:.
+- **1.3 Body.** Record:
+  - `snd_emux_open_seq_oss()` attaches a writable sequencer port before
+    it sets `p->oss_arg`.
+  - Another sequencer client can send an `SNDRV_SEQ_EVENT_OSS` channel-
+    mode command to that port during the gap. That command calls
+    `reset_port_mode()`, which writes `port->oss_arg->event_passing`
+    through a NULL pointer.
+  - A full KASAN null-ptr-deref oops with "Kernel panic - not syncing"
+    is included. It was hit through `snd_seq_write()` → `vfs_write()`,
+    so it starts from a write syscall.
+  - The reproducer used an out-of-tree fake EMUX provider module
+    (`snd_emux_validation(O)`) on 7.2-rc6.
+- **1.4 Hidden fix?** Record: not hidden. It is an explicit crash fix
+  for a race-driven NULL dereference.
 
-### Phase 2 · Diff and correctness
+## Phase 2: Diff analysis
 
-- **2.1 Record:** All four files are in
-  `drivers/net/wireless/nxp/nxpwifi/`. `debugfs.c` changes by +1/−1,
-  `main.c` by +4/−1, `util.c` by +25/−18, and `util.h` by +1/−0. Total
-  **+31/−20**, confined to one formatter, its two callers, and its
-  declaration.
-- **2.2 Record:** `nxpwifi_debug_read()` passes `PAGE_SIZE`.
-  `nxpwifi_drv_info_dump()` passes the remaining dump capacity after its
-  prefix. The first `util.c` hunk introduces the capacity argument, byte
-  counter, table-count clamps, and bounded field-name write. The second
-  bounds the remaining scalar and table output, clamps each RX window
-  traversal, and returns the bytes stored. `util.h` updates the
-  prototype. These are diagnostic output paths.
-- **2.3 Record:** The primary bug is an out-of-bounds write. A
-  conservative count from the local field names, format strings, and
-  array dimensions gives **at least 4,141 bytes** for the fixed fields
-  and a full in-range RX snapshot, before TX output or the terminating
-  NUL. The configured page is 4,096 bytes. The old reader also passes
-  the resulting excessive length to `simple_read_from_buffer()`.
-  [Formatter](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/util.c:222) · [Array
-  dimensions](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/cfg.h:464) ·
-  [Reader](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/debugfs.c:286)
-- **2.4 Record:** For a positive capacity, `scnprintf()` returns at most
-  the remaining capacity minus one. Accumulating that return value keeps
-  every subsequent write and the final read length within the page.
-  Oversized diagnostics can therefore truncate. One limitation matters
-  for the firmware caller. Its prefix includes unbounded writes, and it
-  still appends a footer with `sprintf()` after the helper. The patch
-  protects the helper given a valid remaining capacity. Exhaustion of
-  the 2 MiB firmware buffer was not established. [Formatting
-  semantics](/home/sasha/linux-cve/lib/vsprintf.c:3011) · [Firmware
-  caller and footer](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/main.c:1114)
+- **2.1 Inventory.** Record: one file, `sound/synth/emux/emux_oss.c`,
+  about +10/−3 lines. Functions touched: `snd_emux_open_seq_oss()` and
+  `reset_port_mode()`. A single-file surgical fix.
+- **2.2 Flow.** Record:
+  - Open path: `p->oss_arg = arg` becomes `WRITE_ONCE(p->oss_arg, arg)`.
+  - `reset_port_mode()`: before, both branches dereferenced
+    `port->oss_arg` with no check. After, it reads one `READ_ONCE()`
+    snapshot and writes `event_passing` only if that snapshot is non-
+    NULL.
+  - Everything else is unchanged: port_mode, drum_flags and volume_atten
+    are still set as before.
+- **2.3 Mechanism.** Record: a NULL pointer dereference caused by a
+  publish-before-init race. The port becomes reachable through
+  `snd_seq_event_port_attach()` before `oss_arg` is assigned.
+- **2.4 Quality.** Record:
+  - The fix is obviously correct and minimal.
+  - If an early event slips through, its `event_passing` update is
+    skipped. The open path then calls `reset_port_mode(p,
+    arg->seq_mode)` after assigning `oss_arg`, which sets the correct
+    final state anyway.
+  - No locking is added and no API changes. Regression risk is close to
+    zero.
 
-### Phase 3 · Git history
+## Phase 3: Git history
 
-- **3.1 Record:** Blame attributes the formatter and original calls to
-  `73b01e57ed3e3`, *wifi: nxp: add nxpwifi driver for IW61x*. Ancestry
-  places it after v7.2 and in v7.3-rc1, v7.3, and this checkout. Its
-  first final release was v7.3.
-- **3.2 Record:** There is no `Fixes` target to follow. Blame and
-  ancestry independently identify the introducing commit.
-- **3.3 Record:** Recent local changes in these files include
-  allocation-helper conversion, firmware-init error handling, station-
-  list protection, and channel-statistics initialization. Upstream, the
-  candidate immediately follows `5033daff1534a`, the histogram debugfs
-  fix. That commit changes a separate read handler.
-- **3.4 Record:** The path-limited author search found three upstream
-  `nxpwifi` commits by Heyang Tan, covering histogram output, debug-info
-  output, and monitor RX header validation. `MAINTAINERS` lists Jeff
-  Chen as the driver maintainer and Francesco Dolcini as reviewer. Chen
-  reviewed this patch. [Maintainer entry](/home/sasha/linux-
-  cve/MAINTAINERS:19769)
-- **3.5 Record:** The helper-name history search found the candidate.
-  All required functions and array definitions exist locally. The
-  independent apply check and build both succeeded with the histogram
-  patch absent.
+- **3.1 Blame.** Record: lines 124–154 come from `^1da177e4c3f41`
+  (2.6.12-rc2, 2005), except the `reset_port_mode` signature, which is
+  03da312ac080b4 (2005). The bug has existed since the start of git
+  history.
+- **3.2 Fixes: tag.** Record: none present. The buggy code is original,
+  so every stable tree has it.
+- **3.3 File history.** Record: recent changes to this file are cosmetic
+  (strscpy, print API, constify). There are no prerequisites and no
+  series. The fix is standalone.
+- **3.4 Author.** Record: Cen Zhang is a regular contributor of ALSA
+  race fixes, for example "ALSA: seq: oss: Serialize readq reset state
+  with q->lock" and "ALSA: seq: avoid stale FIFO cells during resize".
+  Not the maintainer. The maintainer applied the patch.
+- **3.5 Dependencies.** Record: none. `READ_ONCE`/`WRITE_ONCE` exist in
+  this tree, and the patch applies cleanly.
 
-### Phase 4 · Mailing-list evidence
+## Phase 4: Mailing list
 
-- **4.1 Record:** `b4 dig` matched v3 patch 2/2 by exact patch ID. Its
-  revision search found a combined v2 and split v3. Dolcini requested
-  separate patches and clearer commit messages, questioned the lack of
-  runtime testing, and said he had not reviewed the code. Chen
-  subsequently gave v3 his `Reviewed-by`. I found no later revision, v3
-  objection, or stable nomination in the retrieved discussion. [Original
-  submission](https://lore.kernel.org/linux-
-  wireless/20260919044439.1042-1-thy15333007817@163.com/) · [v2
-  feedback](https://lists.openwall.net/linux-kernel/2026/09/18/2068) ·
-  [v3 review](https://lists.openwall.net/linux-kernel/2026/09/21/877)
-- **4.2 Record:** `b4 dig -w` confirmed the submission included Chen,
-  Dolcini, Johannes Berg’s address, `linux-wireless`, and `linux-
-  kernel`. Chen’s reply verifies his review.
-- **4.3 Record:** The author reported an x86-64 build with the driver,
-  cfg80211, and debugfs enabled. In v2, the author explicitly described
-  the output-size estimate as static and reported having no hardware or
-  KASAN reproduction. I found no independent incident report or
-  affected-user count. [Author’s testing
-  statement](https://lists.openwall.net/linux-kernel/2026/09/18/1903) ·
-  [v3 cover letter](https://lists.openwall.net/linux-
-  kernel/2026/09/19/315)
-- **4.4 Record:** Patch 1/2 bounds histogram output. Patch 2/2 fixes the
-  shared debug-info formatter. They are independently applicable.
-- **4.5 Record:** Targeted stable-archive searches for the subject and
-  helper found no matching discussion. The broader `nxpwifi` control
-  search returned results. This establishes what the searches found,
-  without ruling out discussion under different wording.
+- **4.1 Thread.** Record:
+  - `b4 dig` finds a single revision, posted 2026-10-14 to linux-sound
+    and LKML.
+  - The only reply is Takashi Iwai: "Applied to for-next branch.
+    Thanks."
+  - No NAKs, no concerns raised.
+- **4.2 Reviewers.** Record: sent to perex, tiwai, linux-sound and LKML.
+  The subsystem maintainer applied it.
+- **4.3 Bug report.** Record: no external report. The KASAN trace in the
+  commit message is the author's own reproduction.
+- **4.4 Related patches.** Record: standalone; not part of a series.
+- **4.5 Stable discussion.** Record: a lei search found no stable thread
+  with this subject and no objection to backporting.
 
-### Phase 5 · Callers, callees, and reachability
+## Phase 5: Code semantics
 
-- **5.1 Record:** The changed functions are `nxpwifi_debug_read()`,
-  `nxpwifi_drv_info_dump()`, and `nxpwifi_debug_info_to_buffer()`. The
-  header repeats the formatter declaration.
-- **5.2 Record:** The per-interface debugfs file operations dispatch
-  reads to `nxpwifi_debug_read()`. The SDIO device-dump worker calls
-  `nxpwifi_drv_info_dump()`. Both call the formatter. [File operations
-  and registration](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/debugfs.c:998) · [SDIO
-  worker](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/sdio.c:2109)
-- **5.3 Record:** The debug reader allocates a page, gets a snapshot,
-  formats it, copies the requested data, and frees the page. The dump
-  caller formats a snapshot into its existing allocation. The snapshot
-  getters already cap the number of TX and RX entries. The formatter’s
-  new clamps independently bound its reads. The RX snapshot producer has
-  its own window-copy loop outside this diff. [Snapshot
-  getters](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/11n.c:633)
-- **5.4 Record:** Userspace can reach the formatter by reading the
-  registered debug file when permissions allow. The driver also queues
-  SDIO dump work from its coredump callback and command-timeout path.
-  Formatting occurs in the worker on that path. [Coredump
-  callback](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/sdio.c:446) · [Timeout
-  path](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/cmdevt.c:921)
-- **5.5 Record:** The local histogram reader uses the same one-page
-  allocation and unbounded formatting pattern. Its separate upstream fix
-  corroborates the series split. [Histogram reader](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/debugfs.c:193)
+- **5.1 Functions.** Record: `snd_emux_open_seq_oss()` and
+  `reset_port_mode()`.
+- **5.2 Callers.** Record: `reset_port_mode()` is called from the open
+  path (line 129) and from `emuspec_control()` (line 384).
+  `emuspec_control()` is called from `snd_emux_event_oss_input()`, which
+  is the event_input callback of the OSS port.
+- **5.3 Callees.** Record: nothing beyond simple field writes on the
+  port and on `oss_arg`.
+- **5.4 Reachability.** Record:
+  - The OSS port is created with `SNDRV_SEQ_PORT_CAP_WRITE`
+    (`emux_seq.c:152`). `check_port_perm()` only checks capability bits,
+    so a direct write to the port works without a subscription.
+  - `SNDRV_SEQ_EVENT_OSS` is 51, and `snd_seq_ev_is_reserved()` only
+    rejects types ≥150, so userspace may send it.
+  - Path: `write(/dev/snd/seq)` → `snd_seq_write` → deliver →
+    `snd_emux_event_oss_input` → `emuspec_control` → `reset_port_mode`.
+  - Any user with sequencer access can trigger it, which normally means
+    the audio group or console user, not root. That user opens
+    `/dev/sequencer` in one thread and writes in another.
+- **5.5 Similar patterns.** Record: `oss_arg` is used only in
+  `reset_port_mode()`, so this patch covers every NULL-able access.
 
-### Phase 6 · Applicability to this checkout
+## Phase 6: This tree (7.3.6)
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
-  `1a0388846138e`. The local reader and both formatter calls still have
-  the original three-argument interface and unbounded implementation.
-- **6.2 Record:** `git apply --verbose --check` accepted every hunk. The
-  debugfs hunk moved five lines. No source adjustment was needed. I
-  applied the patch to a temporary copy of the v7.3.6 driver and
-  compiled the combined `nxpwifi.o`. Its symbol table contains all three
-  changed functions.
-- **6.3 Record:** The candidate is not an ancestor of `HEAD`. Local file
-  history and direct source inspection also found no equivalent fix. The
-  latter check rules out the possibility that the bounds were already
-  present under a different commit ID.
+- **6.1 Buggy code present?** Record: yes. `git describe` gives v7.3.6,
+  and lines 127 and 142–154 are identical to the pre-image of the patch.
+- **6.2 Backport difficulty.** Record: clean apply.
+- **6.3 Related fixes already here?** Record: none.
 
-### Phase 7 · Subsystem context
+## Phase 7: Subsystem
 
-- **7.1 Record:** **PERIPHERAL**, in the requested classification. This
-  is the NXP IW61x wireless driver. The affected paths produce driver
-  diagnostics.
-- **7.2 Record:** The driver is actively maintained. Its 20 most recent
-  local history entries include fixes to SDIO timeouts, RX reorder
-  lifetime, firmware error handling, and beacon parsing.
+- **7.1 Subsystem.** Record: ALSA synth, EMUX (emu10k1 SB Live/Audigy,
+  SB AWE). PERIPHERAL. Requires `CONFIG_SND_SEQUENCER_OSS` plus an EMUX
+  driver.
+- **7.2 Activity.** Record: mature, low churn.
 
-### Phase 8 · Impact and risk
+## Phase 8: Impact and risk
 
-- **8.1 Record:** Exposure is driver- and configuration-specific. The
-  debugfs object is built with `CONFIG_DEBUG_FS`. The firmware-dump
-  caller is in the SDIO path. [Driver Makefile](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/Makefile) · [Driver
-  Kconfig](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/Kconfig)
-- **8.2 Record:** The page overrun requires a debug read whose formatted
-  snapshot exceeds the allocation. Frequency on deployed hardware is
-  unknown. The file is created with mode `0644`, while the default
-  debugfs mount root is `0700`. Unprivileged reachability depends on
-  effective mount and directory permissions. [File
-  mode](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/debugfs.c:998) · [Default mount
-  mode](/home/sasha/linux-cve/fs/debugfs/inode.c:33)
-- **8.3 Record:** **CRITICAL consequence if triggered** under the
-  requested severity scale. The formatter writes beyond a kernel
-  allocation. A field crash, privilege escalation, or disclosure was not
-  verified.
-- **8.4 Record:** **High benefit for affected users, low regression
-  risk.** The patch removes the demonstrated page-capacity mismatch. Its
-  observable trade-off is truncation of long diagnostics. Inspection
-  found no change to packet handling, locking, or userspace interfaces.
+- **8.1 Affected users.** Record: driver- and config-specific, meaning
+  emu10k1 or sbawe hardware with OSS sequencer emulation enabled.
+- **8.2 Trigger.** Record: a timing race, but a local unprivileged user
+  with audio access controls both sides and can loop until it hits. The
+  port number is also predictable, and the PORT_START announcement gives
+  it away.
+- **8.3 Severity.** Record: NULL dereference, then an oops or panic.
+  CRITICAL for a box that has this hardware.
+- **8.4 Risk vs benefit.** Record: benefit is medium-high (a user-
+  triggerable crash, even if the hardware is niche). Risk is very low (a
+  10-line NULL guard). The ratio is favorable.
 
-### Phase 9 · Stable decision
+## Phase 9: Synthesis
 
-- **9.1 Record:** The case for backporting rests on the local unbounded
-  write, the independent size calculation, maintainer review, clean
-  application, and successful compilation. The limitations are the
-  absence of hardware runtime testing, unknown incidence, and the
-  firmware caller’s separate unbounded formatting.
-- **9.2 Record:** The six requested checks are below. The local rules
-  also contain a literal 100-line limit *with context*. The default
-  three-line-context diff has 111 hunk-body lines, including 60
-  unchanged lines. That is a size-guideline exception to weigh alongside
-  the 51 changed lines and narrow functional scope. [Local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:8)
+**9.1 Evidence.**
+- For: a real NULL-deref crash reachable from a write syscall by an
+  unprivileged local user; a KASAN oops in the changelog; the bug exists
+  in every tree; a tiny, obviously correct fix; applied by the
+  maintainer; clean apply here.
+- Against: niche hardware and config; no external user report; the
+  reproducer used a fake provider module.
+- Unresolved: not reproduced on real hardware.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Verified byte-accounting
-invariant, maintainer review, author build, and independent local object
-build. Testing was compile-only. |
-| Fixes a real user-facing bug | PASS | The debug read formats a
-variable-length snapshot into one fixed page. |
-| Important issue | PASS | Oversized output writes beyond kernel memory
-allocated for the read. |
-| Small and contained | PASS on scope | +31/−20 in one driver. The
-literal default-diff count with context exceeds 100. |
-| No new feature or API | PASS | The added parameter is private to the
-driver. |
-| Applies to the local tree | PASS | All hunks applied unchanged and the
-patched driver object compiled. |
+**9.2 Stable rules.**
+1. Obviously correct and tested: PASS (author's KASAN reproducer;
+   correct by inspection)
+2. Real bug: PASS
+3. Important: PASS (kernel oops or panic)
+4. Small: PASS (about 13 lines, one file)
+5. No new features: PASS
+6. Applies: PASS (`git apply --check` succeeds on v7.3.6)
 
-- **9.3 Record:** No device-ID, quirk, DT, build-fix, or documentation
-  exception applies. The technical basis is the memory-corruption fix.
-- **9.4 Record:** The verified one-page overflow risk outweighs
-  diagnostic truncation and the context-line overage. The firmware-path
-  limitation does not diminish the protection established for the
-  debugfs reader.
+**9.3 Exception category.** Record: not needed; this is a plain crash
+fix.
 
-### Verification
+**9.4 Decision.** Record: YES.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject with path-limited Git searches. Read the
-commit object, author, body, and trailers. |
-| 2 | Checked `git show`, per-file `--numstat`, all five hunks, and
-local `scnprintf()` semantics. Counted 47 fixed fields and the RX text
-from the local formats and dimensions. The conservative totals were 923
-+ 3,218 = 4,141 bytes. Verified the checkout’s 4 KiB page configuration.
-|
-| 3 | Ran line-limited blame on all four files, release-tag ancestry
-checks, and path-limited file, author, and helper-name history searches.
-Compared the parent histogram diff and checked the maintainer listing. |
-| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`, and read the v2 and
-v3 mailboxes. This `b4` requires separate `-a` and `-m` invocations.
-Direct archive web fetches failed, but `b4` retrieved the
-correspondence. Checked the stable archive with targeted queries and a
-positive control. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source
-inspection to trace file registration, both callers, snapshot producers,
-SDIO work scheduling, and the sibling histogram formatter. |
-| 6 | Checked `HEAD`, release metadata, ancestry, file history, worktree
-differences, and forward patch application. Built the patched x86-64
-`nxpwifi.o` in a temporary directory. `file` and `nm` verified the
-object and changed symbols. |
-| 7 | Read driver Kconfig, Makefile, `MAINTAINERS`, SDIO device
-matching, and 20 path-limited driver history entries. |
-| 8 | Verified access modes, copy length, firmware allocation size, and
-footer placement. **Unverified:** hardware reproduction, deployment
-frequency, actual crashes, and exhaustion of the firmware buffer. |
-| 9 | Read the checkout’s stable rules and counted the default diff’s
-changed and context lines. The recommendation uses the verified local
-bounds defect and build result. |
+## Summary
+
+- **What it fixes:** a NULL pointer dereference in EMUX OSS port setup.
+  Another sequencer client can reach the port before `oss_arg` is set
+  and crash the kernel. The code has been like this since 2005, so 7.3.6
+  has the bug.
+- **Stable rules:** obviously correct, fixes a real crash, about 13
+  lines in one file, no new features, applies cleanly. All six criteria
+  pass.
+- **Risk vs benefit:** the hardware is niche, but any local user with
+  sequencer access can trigger it, and the fix is a simple NULL guard
+  with almost no regression risk.
+- **Concerns:** none. There are no dependencies and no adjustments are
+  needed.
+
+## Verification
+
+- [Phase 1] Read the full commit message (`git show d6e4158d9293`):
+  KASAN null-ptr-deref plus panic, reached through `snd_seq_write`; no
+  Fixes:, Reported-by: or Cc: stable.
+- [Phase 2] Diff: about +10/−3 in `emux_oss.c`; the only dereference of
+  `oss_arg` (in `reset_port_mode`) is now guarded.
+- [Phase 3] `git blame` on lines 124–154: `^1da177e4c3f41` (2005),
+  present in this tree.
+- [Phase 3] `git log` on the file: no prerequisites; recent changes are
+  cosmetic.
+- [Phase 3] `git merge-base --is-ancestor`: the commit is in v7.4-rc1
+  through rc5.
+- [Phase 4] `b4 dig -a`: a single revision. `b4 dig -m`: Takashi Iwai
+  replied "Applied to for-next branch"; no objections.
+- [Phase 4] lei search: no stable thread with this subject.
+- [Phase 5] `emux_seq.c:152`: the OSS port has `CAP_WRITE`.
+  `check_port_perm()` only checks capability bits. `SNDRV_SEQ_EVENT_OSS`
+  = 51, and `snd_seq_ev_is_reserved` rejects ≥150, so userspace can send
+  it.
+- [Phase 5] `snd_seq_event_port_attach()` creates the port through the
+  `CREATE_PORT` kernel ioctl, which makes it visible before the open
+  path assigns `oss_arg`.
+- [Phase 5] grep: `oss_arg` is dereferenced only in `reset_port_mode()`.
+- [Phase 6] `git describe HEAD` = v7.3.6; `git apply --check` on the
+  upstream diff succeeds.
+- UNVERIFIED: not reproduced on real EMUX hardware; no local build of
+  the patched file (it only uses `READ_ONCE`/`WRITE_ONCE`, which exist
+  in this tree).
 
 **YES**
 
- drivers/net/wireless/nxp/nxpwifi/debugfs.c |  2 +-
- drivers/net/wireless/nxp/nxpwifi/main.c    |  5 ++-
- drivers/net/wireless/nxp/nxpwifi/util.c    | 43 +++++++++++++---------
- drivers/net/wireless/nxp/nxpwifi/util.h    |  1 +
- 4 files changed, 31 insertions(+), 20 deletions(-)
+ sound/synth/emux/emux_oss.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/wireless/nxp/nxpwifi/debugfs.c b/drivers/net/wireless/nxp/nxpwifi/debugfs.c
-index ccaf0eae37e3d..1ec4ab17b914c 100644
---- a/drivers/net/wireless/nxp/nxpwifi/debugfs.c
-+++ b/drivers/net/wireless/nxp/nxpwifi/debugfs.c
-@@ -299,7 +299,7 @@ nxpwifi_debug_read(struct file *file, char __user *ubuf,
- 	if (ret)
- 		goto free_and_exit;
+diff --git a/sound/synth/emux/emux_oss.c b/sound/synth/emux/emux_oss.c
+index 1145c7956afde..30e353e7323d1 100644
+--- a/sound/synth/emux/emux_oss.c
++++ b/sound/synth/emux/emux_oss.c
+@@ -124,7 +124,7 @@ snd_emux_open_seq_oss(struct snd_seq_oss_arg *arg, void *closure)
+ 	arg->private_data = p;
+ 	arg->addr.client = p->chset.client;
+ 	arg->addr.port = p->chset.port;
+-	p->oss_arg = arg;
++	WRITE_ONCE(p->oss_arg, arg);
  
--	p += nxpwifi_debug_info_to_buffer(priv, p, &info);
-+	p += nxpwifi_debug_info_to_buffer(priv, p, PAGE_SIZE, &info);
+ 	reset_port_mode(p, arg->seq_mode);
  
- 	ret = simple_read_from_buffer(ubuf, count, ppos, (char *)page,
- 				      (unsigned long)p - page);
-diff --git a/drivers/net/wireless/nxp/nxpwifi/main.c b/drivers/net/wireless/nxp/nxpwifi/main.c
-index 8eefd57e92c93..505eee9e56700 100644
---- a/drivers/net/wireless/nxp/nxpwifi/main.c
-+++ b/drivers/net/wireless/nxp/nxpwifi/main.c
-@@ -1119,7 +1119,10 @@ void nxpwifi_drv_info_dump(struct nxpwifi_adapter *adapter)
- 				continue;
- 			priv = adapter->priv[i];
- 			nxpwifi_get_debug_info(priv, debug_info);
--			p += nxpwifi_debug_info_to_buffer(priv, p, debug_info);
-+			p += nxpwifi_debug_info_to_buffer(priv, p,
-+					  NXPWIFI_FW_DUMP_SIZE -
-+					  (p - (char *)adapter->devdump_data),
-+					  debug_info);
- 			break;
- 		}
- 		kfree(debug_info);
-diff --git a/drivers/net/wireless/nxp/nxpwifi/util.c b/drivers/net/wireless/nxp/nxpwifi/util.c
-index ae8444a141058..cf94fba22f791 100644
---- a/drivers/net/wireless/nxp/nxpwifi/util.c
-+++ b/drivers/net/wireless/nxp/nxpwifi/util.c
-@@ -220,19 +220,24 @@ int nxpwifi_get_debug_info(struct nxpwifi_private *priv,
- }
- 
- int nxpwifi_debug_info_to_buffer(struct nxpwifi_private *priv, char *buf,
-+				 size_t buf_size,
- 				 struct nxpwifi_debug_info *info)
+@@ -141,16 +141,24 @@ snd_emux_open_seq_oss(struct snd_seq_oss_arg *arg, void *closure)
+ static void
+ reset_port_mode(struct snd_emux_port *port, int midi_mode)
  {
--	char *p = buf;
-+	size_t used = 0;
- 	struct nxpwifi_debug_data *d = &items[0];
- 	size_t size, addr;
- 	long val;
-+	u32 tx_tbl_num, rx_tbl_num, win_size;
- 	int i, j;
- 
- 	if (!info)
- 		return 0;
- 
-+	tx_tbl_num = min_t(u32, info->tx_tbl_num, ARRAY_SIZE(info->tx_tbl));
-+	rx_tbl_num = min_t(u32, info->rx_tbl_num, ARRAY_SIZE(info->rx_tbl));
++	struct snd_seq_oss_arg *arg;
 +
- 	for (i = 0; i < num_of_items; i++) {
--		p += sprintf(p, "%s=", d[i].name);
-+		used += scnprintf(buf + used, buf_size - used, "%s=", d[i].name);
- 
- 		size = d[i].size / d[i].num;
- 
-@@ -260,41 +265,43 @@ int nxpwifi_debug_info_to_buffer(struct nxpwifi_private *priv, char *buf,
- 				break;
- 			}
- 
--			p += sprintf(p, "%#lx ", val);
-+			used += scnprintf(buf + used, buf_size - used, "%#lx ", val);
- 			addr += size;
- 		}
- 
--		p += sprintf(p, "\n");
-+		used += scnprintf(buf + used, buf_size - used, "\n");
++	/* OSS events can arrive before the open path has set oss_arg. */
++	arg = READ_ONCE(port->oss_arg);
++
+ 	if (midi_mode) {
+ 		port->port_mode = SNDRV_EMUX_PORT_MODE_OSS_MIDI;
+ 		port->drum_flags = DEFAULT_DRUM_FLAGS;
+ 		port->volume_atten = 0;
+-		port->oss_arg->event_passing = SNDRV_SEQ_OSS_PROCESS_KEYPRESS;
++		if (arg)
++			arg->event_passing =
++				SNDRV_SEQ_OSS_PROCESS_KEYPRESS;
+ 	} else {
+ 		port->port_mode = SNDRV_EMUX_PORT_MODE_OSS_SYNTH;
+ 		port->drum_flags = 0;
+ 		port->volume_atten = 32;
+-		port->oss_arg->event_passing = SNDRV_SEQ_OSS_PROCESS_EVENTS;
++		if (arg)
++			arg->event_passing = SNDRV_SEQ_OSS_PROCESS_EVENTS;
  	}
- 
--	if (info->tx_tbl_num) {
--		p += sprintf(p, "Tx BA stream table:\n");
--		for (i = 0; i < info->tx_tbl_num; i++)
--			p += sprintf(p, "tid = %d, ra = %pM\n",
-+	if (tx_tbl_num) {
-+		used += scnprintf(buf + used, buf_size - used, "Tx BA stream table:\n");
-+		for (i = 0; i < tx_tbl_num; i++)
-+			used += scnprintf(buf + used, buf_size - used, "tid = %d, ra = %pM\n",
- 				     info->tx_tbl[i].tid, info->tx_tbl[i].ra);
- 	}
- 
--	if (info->rx_tbl_num) {
--		p += sprintf(p, "Rx reorder table:\n");
--		for (i = 0; i < info->rx_tbl_num; i++) {
--			p += sprintf(p, "tid = %d, ta = %pM, ",
-+	if (rx_tbl_num) {
-+		used += scnprintf(buf + used, buf_size - used, "Rx reorder table:\n");
-+		for (i = 0; i < rx_tbl_num; i++) {
-+			used += scnprintf(buf + used, buf_size - used, "tid = %d, ta = %pM, ",
- 				     info->rx_tbl[i].tid,
- 				     info->rx_tbl[i].ta);
--			p += sprintf(p, "start_win = %d, ",
-+			used += scnprintf(buf + used, buf_size - used, "start_win = %d, ",
- 				     info->rx_tbl[i].start_win);
--			p += sprintf(p, "win_size = %d, buffer: ",
-+			used += scnprintf(buf + used, buf_size - used, "win_size = %d, buffer: ",
- 				     info->rx_tbl[i].win_size);
- 
--			for (j = 0; j < info->rx_tbl[i].win_size; j++)
--				p += sprintf(p, "%c ",
-+			win_size = min_t(u32, info->rx_tbl[i].win_size,
-+					 ARRAY_SIZE(info->rx_tbl[i].buffer));
-+			for (j = 0; j < win_size; j++)
-+				used += scnprintf(buf + used, buf_size - used, "%c ",
- 					     info->rx_tbl[i].buffer[j] ?
- 					     '1' : '0');
- 
--			p += sprintf(p, "\n");
-+			used += scnprintf(buf + used, buf_size - used, "\n");
- 		}
- 	}
- 
--	return p - buf;
-+	return used;
  }
  
- bool nxpwifi_is_channel_setting_allowable(struct nxpwifi_private *priv,
-diff --git a/drivers/net/wireless/nxp/nxpwifi/util.h b/drivers/net/wireless/nxp/nxpwifi/util.h
-index 1a47c8c5b5302..a0ec722e6da5b 100644
---- a/drivers/net/wireless/nxp/nxpwifi/util.h
-+++ b/drivers/net/wireless/nxp/nxpwifi/util.h
-@@ -82,6 +82,7 @@ static inline dma_addr_t NXPWIFI_SKB_DMA_ADDR(struct sk_buff *skb)
- }
- 
- int nxpwifi_debug_info_to_buffer(struct nxpwifi_private *priv, char *buf,
-+				 size_t buf_size,
- 				 struct nxpwifi_debug_info *info);
- 
- static inline void le16_unaligned_add_cpu(__le16 *var, u16 val)
 -- 
 2.53.0
 
