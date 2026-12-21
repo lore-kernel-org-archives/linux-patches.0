@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870027;
-	b=LOOBO6Ihh2Yh0dwaH7CyfsuvbKJPAvi7FaCv/j8rNAigRYCTvXbTaDjKlfcdxz4BMbXx
-	 B0KqaqU5cOOJ7hWOftpJqYPeo8eqKagotc3ZYcDjt2NDvwn+vOXfUfBEkZZ3YqIo4c+Dc
-	 Y39t1alw2DjmobuYBcTDc3v4myCcGgeJpqbTeXl/cs53juS7ZiZjGtNzO7R0UvKcNvb6P
-	 ScwKpkpRkdFbOCwgPeWEnoFsPN9k6iafsAyCqRA/05A1x8zIzJMPK++rqryWwqL7cayJ7
-	 d8cNYr8XiEn9FtaCpjQflLOglPcpO0KBiSomDrpVuPQt5VEC61fiEq35b6EevuAJ3JQ==
+	t=1797870030;
+	b=EOOOVfMxD9i79+kXTla8DDI4dLIeas0nEMuRNko/NhlWOVlujY6Mm6B+5HfmM4sHGtms
+	 nw2gfZUKv0z8hlBuyLhX7gwb3KYj1GVn8IamOiNOyqbAgSN5pGjB0xMZolim4U8RuI0nu
+	 D0S4iVi4aLhEZg3Mc3hMZ5x76jUJ95+aq94wjl2+UPUi2FBddRuyP7j/0agYh2hxBNyuK
+	 quBsXfYhPbtSFAijyOQMVNQ3zUUA9bq3g6huvTw7pChbHNfPq8IhKyjaEA/ixe5S+10lY
+	 r/YmNLCk1xAvBWFX1HH6g+StNaavFF7RP3f7NQEALo6aFbT2d/CNeIKbzVOekhV9+tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870027;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870030;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OIVxwlT+UGxzJEQ3vzd/kIeGUXVxXlFvBoMhXBfJhoI=;
-	b=tPSfWPEFekbW9PD79WP/d+Wkuq5L+BighqO5u2uXHeHEGncKb0mgEEezoPYHWOKoIfJ2
-	 r0G8vCaH3MlgWTNCscrgeN4CbBaTO23rrf/bfbD58bKRrs4V+vj7CruVRIzS0H096rw3z
-	 36EYV1mKsXkO7rwIcE+GW9i8+UKBTa6l3KvEhh8szGHzgx2RmnIDTo5WO3yKwFdcP44pe
-	 rbd9X/nJSBwJIGp4IBHInkMyaH+45CcZueFrVuqpxbmr7CbJeVYA2jxT0cwV8am4MBdi9
-	 MR5sDg4Eg7S3Qsgngw8pGFDcALJatQ6q4pKeUMgMEcnnw0C+dIqXP1xVZqKY7CA5CUg==
+	bh=uwCAW7DwCZjmhVUdMsf63oB5Te3IZkPEAyz1pzSjM+A=;
+	b=fsoap0gai78WyILCwSUJQQaecn2YgD9ZRcMVzw88Q3Po5B/c0nfLSRIXx4XQ44XkAvSk
+	 5FDwAcuAYajlAUVmKecJNALpsCkm/DMZunCm9pUfTwiXKMDzRMsTHJ4dzzB6cOT5Bk+KH
+	 aAl3hMKzKiA7RpKYKBXiOQ1KT7Yo453nipH7n2rlMkkYEMEza6+z8/yNXi3Ag3228suUE
+	 uiKOkSPzXz7YFMAiR7pkTmFuDfa52MHqkl8BI/6eX3/YPu42eHsLUHolvmqTKimQPDhPe
+	 e9080CqNnkcZVcmj8ITm5RGUPug1gd5ghhc9U1qt0G+YlVOHSRDzFmG3Q96X12omt2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yW+gRsEL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X3EOv7iX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76563606A31A;
-	Mon, 21 Dec 2026 16:20:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEFBC606A31A;
+	Mon, 21 Dec 2026 16:20:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yW+gRsEL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7ED91F000D9;
-	Mon, 21 Dec 2026 16:20:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X3EOv7iX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C5051F000D9;
+	Mon, 21 Dec 2026 16:20:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870027;
-	bh=OIVxwlT+UGxzJEQ3vzd/kIeGUXVxXlFvBoMhXBfJhoI=;
+	s=korg; t=1797870029;
+	bh=uwCAW7DwCZjmhVUdMsf63oB5Te3IZkPEAyz1pzSjM+A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yW+gRsELW+I+eAH7UHM9J3UTjvdvi3nxFCYdJmDCJaBT3LQj9vhRqiAAkk38qFeer
-	 8s0KVQFtEwzgcLxgxYYETyyyWITI75rKKANZCWSze3Cw0nIm0sxpWKcm9dsb49Qsva
-	 NJm/KcFUFZkCndKDPO7YE922gmJCkd622Nk6v2MA=
+	b=X3EOv7iXQ6bk9XU7583Xo/6d/pb8ZEwO3NoN4DR7XNBY11wcPuHUmUeLoSkK03dTe
+	 RhEIVeLppRAiAO5lmd72HJmk4E5LMdiFJLBgBNHJkHTJnlb5vNMuzLtsl6aBoDq90U
+	 add4rkInL1MCICSYdcX4UuUZyhV6hyCM8RC86IWM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shengjiu Wang <shengjiu.wang@nxp.com>,
-	Mark Brown <broonie@kernel.org>,
+	Zijie Zhao <zzjas98@gmail.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 227/336] ASoC: fsl_sai: Enter cache-only mode before disabling clocks
-Date: Mon, 21 Dec 2026 16:52:48 +0100
-Message-ID: <20261221155108.652888584@linuxfoundation.org>
+Subject: [PATCH 6.18 228/336] crypto: nx - Fix double of_node_put() in find_nx_device_tree()
+Date: Mon, 21 Dec 2026 16:52:49 +0100
+Message-ID: <20261221155108.676808718@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -68,51 +68,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shengjiu Wang <shengjiu.wang@nxp.com>
+From: Zijie Zhao <zzjas98@gmail.com>
 
-[ Upstream commit c187bb58a2ca5e15b9fa53c96d066958477224cf ]
+[ Upstream commit 703737c39ee5d84dd9ba67d3f617bed948be2d1f ]
 
-Runtime suspend disables the SAI bus clock before putting the regmap
-in cache-only mode. If the interrupt handler runs in that interval,
-its volatile status read can reach the hardware with the clock off.
+nx_powernv_probe_vas() walks the children of an NX node with
+for_each_child_of_node_scoped() and passes each child to
+find_nx_device_tree(). When the child is a matching NX FIFO node and
+vas_cfg_coproc_info() fails, find_nx_device_tree() drops the child
+reference with of_node_put(). The caller then returns the error, and
+the scoped iterator drops the same reference again when it goes out of
+scope.
 
-Switch the regmap to cache-only mode before disabling the clocks. The
-regmap lock serializes the transition with in-flight register accesses,
-and subsequent status reads fail without touching the hardware. The
-interrupt handler already checks those read errors.
+The helper never took a reference of its own, so the put there is
+wrong. It was correct when the caller just returned, but
+commit 1406f0f34402 ("crypto: nx - add missing call to of_node_put()")
+added a second put in the caller's error path, which
+commit f7738c07b5fe ("crypto: nx - Simplify with scoped for each OF
+child loop") later turned into the scoped iterator cleanup.
 
-Fixes: 2277e7e36b4b ("ASoC: fsl_sai: Don't use devm_regmap_init_mmio_clk")
-Signed-off-by: Shengjiu Wang <shengjiu.wang@nxp.com>
-Link: https://patch.msgid.link/20261210020957.2465166-1-shengjiu.wang@oss.nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+With CONFIG_OF_DYNAMIC the node refcount is decremented once too often
+when NX VAS configuration fails at init, which can make
+of_node_release() complain about a bad of_node_put() on a node that is
+still in the tree.
+
+Remove the put from find_nx_device_tree() and leave the reference to
+the iterator that owns it.
+
+Jonathan Cameron pointed out this double put in 2024 while reviewing an
+earlier conversion of this loop to the scoped iterator, but no fix
+followed.
+
+Found by a static analysis tool.
+
+The fix and this changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
+
+Fixes: 1406f0f34402 ("crypto: nx - add missing call to of_node_put()")
+Link: https://lore.kernel.org/all/20240204210804.0febf2fc@jic23-huawei/
+Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
+Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/fsl/fsl_sai.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/crypto/nx/nx-common-powernv.c | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/sound/soc/fsl/fsl_sai.c b/sound/soc/fsl/fsl_sai.c
-index 03107feb9ecaa..242a31fa53358 100644
---- a/sound/soc/fsl/fsl_sai.c
-+++ b/sound/soc/fsl/fsl_sai.c
-@@ -1807,6 +1807,9 @@ static int fsl_sai_runtime_suspend(struct device *dev)
+diff --git a/drivers/crypto/nx/nx-common-powernv.c b/drivers/crypto/nx/nx-common-powernv.c
+index 0493041ea0885..d9a2d3289fd9f 100644
+--- a/drivers/crypto/nx/nx-common-powernv.c
++++ b/drivers/crypto/nx/nx-common-powernv.c
+@@ -895,11 +895,8 @@ static int __init find_nx_device_tree(struct device_node *dn, int chip_id,
  {
- 	struct fsl_sai *sai = dev_get_drvdata(dev);
+ 	int ret = 0;
  
-+	/* Block register access before disabling the clocks. */
-+	regcache_cache_only(sai->regmap, true);
-+
- 	if (sai->mclk_streams & BIT(SNDRV_PCM_STREAM_CAPTURE))
- 		clk_disable_unprepare(sai->mclk_clk[sai->mclk_id[0]]);
+-	if (of_device_is_compatible(dn, devname)) {
++	if (of_device_is_compatible(dn, devname))
+ 		ret  = vas_cfg_coproc_info(dn, chip_id, vasid, type, ct);
+-		if (ret)
+-			of_node_put(dn);
+-	}
  
-@@ -1818,8 +1821,6 @@ static int fsl_sai_runtime_suspend(struct device *dev)
- 	if (sai->soc_data->flags & PMQOS_CPU_LATENCY)
- 		cpu_latency_qos_remove_request(&sai->pm_qos_req);
- 
--	regcache_cache_only(sai->regmap, true);
--
- 	return 0;
+ 	return ret;
  }
- 
 -- 
 2.53.0
 
