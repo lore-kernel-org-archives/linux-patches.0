@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868849;
-	b=jsZMhCw3OjGenOinALCbePw0h9unDwpF56gTE8uDGH70vIflMx4irfT5tahrN1X5cHcF
-	 Mj72kxopaK4Jwo+Vfkci1GyGvJZr7/Yi7KL/rhaLxkNHheiEjHHzISMEFbLSp1q5kZfWg
-	 /OOPnwZfIsor2bxpHIrU2q5PDIAl9o4BixAnyxSs1oidGEn2g6814CZ7qHDkKpvZ6WwAt
-	 XkxIvv5Qg/DcsMytvi12UTohKdeqZUMr1koRz2nFLH8Y7amjmgxo3riGigmQyGcEuKVcf
-	 MdVCCr7i3b/miFMfW8Iy+KSDy1yZ0h1pO2iFwOPpZPqzVk2xuUcRMthNqmUDvc94pxg==
+	t=1797868851;
+	b=byJSopUYOWkyuySm3CBR+F5lk5W+JRYUbXLSOx0B/sYRxS88roDifqCz0OHHgZIW5lcx
+	 /HPTKAyr0ZNmoBe34IaIDzdDrUm6496fwvXpqFiN18sZCmxsLiZhiZTwDQcstEIJ+oAPo
+	 wMbVvumcmzbc8B6uwE9P4J1H4ZKDnTg7rjA0bwoms7vgzJS7pUfq4S3ilpwbgG3ota0Ax
+	 K8ja9YlIgIQ38GpB2g2y3QhRm4hf9V6WN9NFzRnyFzVmLftq56ZgsB/Q1qJJiDxi3TdLH
+	 lUEnRCIJ6DWdynNVq+8lpFyeaER0+v4UfQD8HhV2FUaEr8lLkyeaqvKJB0X6S3W+6qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868849;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868851;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=FGXy5RlKpMHImT8ariq+7/4jGmbP+5dZ6+N64KxcuV4=;
-	b=urWKVnKZ2OtJXQ73meHk6QSesBl/h8cJyPqSvX6vT5peOMNVKavX0Lq+n3dhrforbiJl
-	 /GC1Gdnwa1U91Ihmr+TAsfJ23qIgVVqzExyxNA5VLeAnj5bO0WC6DKm//4ub/49isNCuj
-	 QRU4iyMt3oBfmtEzcw+1jranOIHzbbS6ZwoqI102maS2jzoQKaQyEpVrwsWQQ9O8sUX6s
-	 7mPRvbRxRyd0REnagMbXzBw4p837tHlbWxgwYuSAD0aGqJ91+79RvomhR4VBWQGd1KeQG
-	 F/T3V+EFQzqTTifG+l957Sk2Av9WSp8pUbZgvu/dM6aerURKddbhU8DfKcwF3FZMw3w==
+	bh=kMeQOSxTPALa7/gdDAraq6bVk+WkvbW2L1GqoIe/T2I=;
+	b=m7d7BYuO210r8eFdg29bEjgLYgZe196bYb8wY+TptVL6k7RoG7lS3WiYKyzDFIuZZ3lN
+	 WoXjB69BJ8DtcdEOhsexpcEzB4l4cECO1B1/HKzWUUYq/EGoKLlQaD8zlVeZOQVGDSqeM
+	 H+Nxryu5jwcVLry0LD18JnMLulU+FhJ9wbYSFWTZdzHrYNw6Jkyuy0hzItUpt1Qv5/gwV
+	 VtgUTV9qfeEYfOaA8C8nrn1QV2Xsj86gVviFIQ37lJDVpCIV6jaopaAfQTkEfCrIfi+qY
+	 o6Up+bBUudWrnyT4a+UNdhEt+u6Ys+PEBs6KFXVNP8Hpid6OFcu742dwGfpGJsEQ96w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hx7oRKzu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UzaLOZmv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04DF7606A31A;
-	Mon, 21 Dec 2026 16:00:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7925C606A31A;
+	Mon, 21 Dec 2026 16:00:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hx7oRKzu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 661851F000D9;
-	Mon, 21 Dec 2026 16:00:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UzaLOZmv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC1AC1F000D9;
+	Mon, 21 Dec 2026 16:00:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868848;
-	bh=FGXy5RlKpMHImT8ariq+7/4jGmbP+5dZ6+N64KxcuV4=;
+	s=korg; t=1797868851;
+	bh=kMeQOSxTPALa7/gdDAraq6bVk+WkvbW2L1GqoIe/T2I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hx7oRKzu1bFCRsyMnGAmsiPqqYxka1nwgXMj6GHAuO/2SM6kQfPzkyAj8ymE6+m0C
-	 P7hw7j4nsOrtMbKlKgIs2ldf9Myc6Zvd/GfMbA1SeLd9C7DvtJD2NIcwCCPxqbNXMa
-	 BrEAMTLSP179Z/S50f9gsLJDvTNdVFmAJaGigJI0=
+	b=UzaLOZmvZzA6gNBComXh2FPmKw56FTYolWdlBmAAPREinrdcx4Bx+ql5DkrZWLdeM
+	 3uZpLIb5aZax4iSuXOiYBU/g0554lAe5zy8PE1hPV2ijjlo9elcjIE6Lt+ZOfXw6fF
+	 1YrUzmij8WxGCiBP7ZipP7cbniW7NWdcxMO1uxpI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tiezhu Yang <yangtiezhu@loongson.cn>,
+	Tao Cui <cuitao@kylinos.cn>,
 	Huacai Chen <chenhuacai@loongson.cn>
-Subject: [PATCH 7.3 160/359] LoongArch: Fix preemptible warnings from smp_processor_id()
-Date: Mon, 21 Dec 2026 16:51:00 +0100
-Message-ID: <20261221155109.793617750@linuxfoundation.org>
+Subject: [PATCH 7.3 161/359] LoongArch: Fix return address offset in function graph tracing
+Date: Mon, 21 Dec 2026 16:51:01 +0100
+Message-ID: <20261221155109.816244943@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -67,143 +67,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tiezhu Yang <yangtiezhu@loongson.cn>
+From: Tao Cui <cuitao@kylinos.cn>
 
-commit 15835c52feaa7025a20365a48f68a7268e52355d upstream.
+commit 664d65efc9f52410000ca62ee2394da5f8f8abe2 upstream.
 
-When CONFIG_DEBUG_PREEMPT is enabled on a Non-SMP kernel, calls to
-smp_processor_id() (including via current_cpu_data) in preemptible
-contexts trigger numerous "using smp_processor_id() in preemptible"
-warnings during cacheinfo setup and local TLB flushes.
+Enabling the function graph tracer on LoongArch breaks tracing: the
+recorded call tree does not match what the traced function actually
+calls, and set_graph_function() can't scope the trace to the requested
+function. With set_graph_function() set to vfs_write(), the tracer
+records a bogus vfs_write() frame whose children are the unrelated IRQ
+handlers:
 
-Furthermore, disabling preemption in local TLB flushes is strictly
-required for safety even on preemptible UP kernels. On !CONFIG_SMP,
-flush_tlb_{mm,range,page}() API map directly to local_flush_tlb_*(),
-bypassing the preemption protection in smp.c. So without preemption
-disabled, a context switching after asid_valid() can trigger an ASID
-generation rollover and corrupt the ASID state mid-operation.
+  0)               |  vfs_write() {
+  0)               |    irq_enter_rcu() {
+  0) ! 130.380 us  |      irqtime_account_irq();
+  0)               |    handle_cpu_irq() {
+  0)               |          hrtimer_interrupt() { ...
 
-Fix the callers properly:
-- Use the passed-in 'cpu' parameter to index cpu_data[cpu] directly
-  in init_cache_level() and populate_cache_leaves().
-- Use get_cpu() and put_cpu() in local_flush_tlb_{range, page}(),
-  and reuse cpu_data[cpu] in local_flush_tlb_range().
-- Also convert local_flush_tlb_mm() to use get_cpu() and put_cpu()
-  for consistency.
+Worse, for shallow frames the tracer writes 8 bytes below the thread
+stack, and LoongArch has no VMAP_STACK, so neighbouring kernel memory
+allocations get corrupted.
 
-This eliminates warnings on Non-SMP builds while ensuring strict
-preemption safety in preemptible UP configurations.
+Now the offset of the saved return address is computed by
+ftrace_get_parent_ra_addr(), which scans the function prologue for the
+"st.d ra, sp, imm" instruction. And is_ra_save_ins() only accepts a non-
+negative imm, so the slot is sp + imm, but the offset is evaluated as
+-((1 << 12) - imm), i.e. imm - 4096: the tracer reads the parent address
+from, and stores its return hook 4096 bytes below, the real slot.
+
+Compute the offset directly from the encoded immediate. The graph tracer
+then records the scoped subtree:
+
+  1)               |  vfs_write() {
+  1)               |    rw_verify_area() {
+  1) ! 125.050 us  |      security_file_permission();
+  1)               |    }
+
+This path is reached only through the function graph tracer since plain
+function tracing passes the parent address in registers.
 
 Cc: stable@vger.kernel.org
-Fixes: 09cfefb7fa70 ("LoongArch: Add memory management")
-Fixes: b61a40afca16 ("LoongArch: Refactor cache probe and flush methods")
-Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
+Fixes: dbe3ba3018ec1fc5 ("LoongArch/ftrace: Add basic support")
+Signed-off-by: Tao Cui <cuitao@kylinos.cn>
 Signed-off-by: Huacai Chen <chenhuacai@loongson.cn>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/loongarch/kernel/cacheinfo.c |    8 ++++----
- arch/loongarch/mm/tlb.c           |   22 +++++++++++-----------
- 2 files changed, 15 insertions(+), 15 deletions(-)
+ arch/loongarch/kernel/ftrace.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/arch/loongarch/kernel/cacheinfo.c
-+++ b/arch/loongarch/kernel/cacheinfo.c
-@@ -11,11 +11,11 @@
+--- a/arch/loongarch/kernel/ftrace.c
++++ b/arch/loongarch/kernel/ftrace.c
+@@ -36,7 +36,7 @@ static int ftrace_get_parent_ra_addr(uns
+ 		limit--;
  
- int init_cache_level(unsigned int cpu)
- {
--	int cache_present = current_cpu_data.cache_leaves_present;
-+	int cache_present = cpu_data[cpu].cache_leaves_present;
- 	struct cpu_cacheinfo *this_cpu_ci = get_cpu_cacheinfo(cpu);
+ 		if (is_ra_save_ins(insn))
+-			*ra_off = -((1 << 12) - insn->reg2i12_format.immediate);
++			*ra_off = insn->reg2i12_format.immediate;
  
- 	this_cpu_ci->num_levels =
--		current_cpu_data.cache_leaves[cache_present - 1].level;
-+		cpu_data[cpu].cache_leaves[cache_present - 1].level;
- 	this_cpu_ci->num_leaves = cache_present;
+ 	} while (!is_stack_alloc_ins(insn) && limit);
  
- 	return 0;
-@@ -67,10 +67,10 @@ static void cache_cpumap_setup(unsigned
- 
- int populate_cache_leaves(unsigned int cpu)
- {
--	int i, cache_present = current_cpu_data.cache_leaves_present;
-+	int i, cache_present = cpu_data[cpu].cache_leaves_present;
- 	struct cpu_cacheinfo *this_cpu_ci = get_cpu_cacheinfo(cpu);
- 	struct cacheinfo *this_leaf = this_cpu_ci->info_list;
--	struct cache_desc *cd, *cdesc = current_cpu_data.cache_leaves;
-+	struct cache_desc *cd, *cdesc = cpu_data[cpu].cache_leaves;
- 
- 	for (i = 0; i < cache_present; i++) {
- 		cd = cdesc + i;
---- a/arch/loongarch/mm/tlb.c
-+++ b/arch/loongarch/mm/tlb.c
-@@ -40,25 +40,21 @@ EXPORT_SYMBOL(local_flush_tlb_kernel);
-  */
- void local_flush_tlb_mm(struct mm_struct *mm)
- {
--	int cpu;
--
--	preempt_disable();
--
--	cpu = smp_processor_id();
-+	int cpu = get_cpu();
- 
- 	if (asid_valid(mm, cpu))
- 		drop_mmu_context(mm, cpu);
- 	else
- 		cpumask_clear_cpu(cpu, mm_cpumask(mm));
- 
--	preempt_enable();
-+	put_cpu();
- }
- 
- void local_flush_tlb_range(struct vm_area_struct *vma, unsigned long start,
- 	unsigned long end)
- {
-+	int cpu = get_cpu();
- 	struct mm_struct *mm = vma->vm_mm;
--	int cpu = smp_processor_id();
- 
- 	if (asid_valid(mm, cpu)) {
- 		unsigned long size, flags;
-@@ -67,9 +63,9 @@ void local_flush_tlb_range(struct vm_are
- 		start = round_down(start, PAGE_SIZE << 1);
- 		end = round_up(end, PAGE_SIZE << 1);
- 		size = (end - start) >> (PAGE_SHIFT + 1);
--		if (size <= (current_cpu_data.tlbsizestlbsets ?
--			     current_cpu_data.tlbsize / 8 :
--			     current_cpu_data.tlbsize / 2)) {
-+		if (size <= (cpu_data[cpu].tlbsizestlbsets ?
-+			     cpu_data[cpu].tlbsize / 8 :
-+			     cpu_data[cpu].tlbsize / 2)) {
- 			int asid = cpu_asid(cpu, mm);
- 
- 			while (start < end) {
-@@ -83,6 +79,8 @@ void local_flush_tlb_range(struct vm_are
- 	} else {
- 		cpumask_clear_cpu(cpu, mm_cpumask(mm));
- 	}
-+
-+	put_cpu();
- }
- 
- void local_flush_tlb_kernel_range(unsigned long start, unsigned long end)
-@@ -112,7 +110,7 @@ void local_flush_tlb_kernel_range(unsign
- 
- void local_flush_tlb_page(struct vm_area_struct *vma, unsigned long page)
- {
--	int cpu = smp_processor_id();
-+	int cpu = get_cpu();
- 
- 	if (asid_valid(vma->vm_mm, cpu)) {
- 		int newpid;
-@@ -123,6 +121,8 @@ void local_flush_tlb_page(struct vm_area
- 	} else {
- 		cpumask_clear_cpu(cpu, mm_cpumask(vma->vm_mm));
- 	}
-+
-+	put_cpu();
- }
- 
- /*
 
 
