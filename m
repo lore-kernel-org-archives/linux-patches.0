@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870092;
-	b=PR6imrFfcDe5ggWmRYXt/D2aY1DTUHxul4Rn6zgKqAzYka2EssCs3+EL2OIe1T6OPi2/
-	 BkwI7MFqaYsr4/X1rIS/zJILgTttu770Rx+rkw5xVkuQw/VOM9UNQyidQVkwva7L/dAmc
-	 BKgie2xM2jmckFm3tyMHBt8VD/ENM59sLjusiICXI1izIbZCPP2Tvg4+F2KPtKgIZhDdG
-	 UwRAy5Al/KGQ5MKAnYst2EETDwk3KW1tlM+5XeWkLElQFgmx48Fv3ukpZcF17HRxe+6e0
-	 JrnigywL1M0wL5uTKRNqDtxuhEtCDRgvJ4iATjV6ZZH7JOE9OY0/JUxax2hKAY3cgQg==
+	t=1797870095;
+	b=xICM2G0azkMxQLG6Ee186W8QU4VktYbl/PtSKVUpq+KrXGFSxNjL3MOF1IJOQF3KSORg
+	 Ul3J5B2vZI1thLJ3gpeFPaJixIeCUdo4oS+jsEEuORbl/OH9F1WCrnc/gebcDqJMW117o
+	 AIaDkL1zpWXFMZCWCCRr4wGqFWntbkIGZETMgs6o8dsHQ6NQ4gtwaDrje0QLMcxK6Shz9
+	 ngOCCs6uCjkeMMK389tZ+5CWQ8prR5GqQGITHwI5vippB/rPI8mRjpjmwzNbOZUDZ+k5q
+	 iZ1yMAjAQa25BbozFXhARMkn6C9cttkBHiCBPitY4LgC5KPg/bPc0gpWFzfJ3YmU6qQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870092;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870095;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=t0m7Djf8lsmpP1Q2IXbpFVnfXeroPxdULhZL638gKBI=;
-	b=PN/03ryE2L6/fI0RcHTcWFF0lox4Y7Vi3N+vyq0ai+yLCKhZ2FraCuoSXgDLnVsgoLvU
-	 EWDhjD9AVRCMa+/NbhP3ZI18zGW1VLUrlCaIL9/y92hicF6uCFBVeoTry1nRXYYrDyCWY
-	 gekqylpfW692dOwcachbLPaXfYMiOMBeyaiEZhC+PTbkP19mYliqqnsDXyQ373HrQUTQl
-	 GXhkgIAvyDbzxy2HhE9+Y552sshprKXuQfZ+F0LR7m12tPpJ4vI8LUEGDZBmtYCCzIL46
-	 5iSV3ySA4GyqX/P9wYL3dU5R+7RMH99uiYpXoJfN5P9sE0JqPwVGGSq2WIezStepyOQ==
+	bh=H2TNmcrakf5PPNYmCpFU5YNCmiy688vOGBKseN7grMg=;
+	b=F8aFIfxIDIAiuSFB49AdIwSVISOQfNYW0ZNzDde1Zq2/URAWTpLoi48lKPZL2/GIo0hA
+	 vesPj0oZ8VWA6YQphKEXIUplb5t/KGxETYq8t+FV4I7gzs1JPN0UcQa3hnuzwpiqbLFzG
+	 ppCnug7etrLxL/4KolXppAyLWQyyQkxeu3m4uuLJ3kxHikcu8jW0l7JHUgyUswweuJAXP
+	 MvRJfhtifuhU/Zy7C9U9KW0uKFae/X/1GQ3DIA5d6yneNelM51yQg4m55X9ODu2GhmfdT
+	 Xf1nL3B1C4ojhY7Y8+NJju/dE2YJTs7Y//ocRCgexZJaiE41/1L4wqlpv2g2XylRWzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QWS4s1UT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gcWhCmzi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9D9D606A31A;
-	Mon, 21 Dec 2026 16:21:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40258606A333;
+	Mon, 21 Dec 2026 16:21:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QWS4s1UT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 283E01F000D9;
-	Mon, 21 Dec 2026 16:21:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gcWhCmzi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A11271F000D9;
+	Mon, 21 Dec 2026 16:21:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870092;
-	bh=t0m7Djf8lsmpP1Q2IXbpFVnfXeroPxdULhZL638gKBI=;
+	s=korg; t=1797870095;
+	bh=H2TNmcrakf5PPNYmCpFU5YNCmiy688vOGBKseN7grMg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QWS4s1UTyfz34zEH96OVFr4jRgRzub+eRZLIxrr1aQGgASOlbec+u58z/YA9nDS4t
-	 XuZMeZjcV18wKrXwOaUvqjM6vVKn1Rb8jgRpPJfliu+jnzgpMrxGItFBXcwwdJWpYs
-	 ARS9coWTJQch3eGeLZkZan5u8zgvHk2tGwxjsB24=
+	b=gcWhCmziHtfMiY60TaQg73OP/EzGv9Qrjh5EvwISlFIKjIEHEtrXvekM0eccm5r+u
+	 3qgpmBz8FFk1CGuewU6Z4ibSPlBWoN/2mPrl4jqkPiSFUoW0z56Pa/KiGGwCz6q1cp
+	 X/K0nnmLN6Czqez0tm3vU0sP7XHmWhLJ3GYFfWqQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yang Siyuan <hsyysy@163.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>
-Subject: [PATCH 6.18 298/336] reset: core: honour optional resets when the GPIO fallback returns -ENOENT
-Date: Mon, 21 Dec 2026 16:53:59 +0100
-Message-ID: <20261221155110.299402913@linuxfoundation.org>
+	Krystian Kaniewski <krystianmkaniewski@gmail.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 272/336] net/sched: taprio: fix race between taprio_change() and advance_sched()
+Date: Mon, 21 Dec 2026 16:53:33 +0100
+Message-ID: <20261221155109.702498782@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -67,55 +68,66 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yang Siyuan <hsyysy@163.com>
+From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
 
-commit 586a87701101ba11477c8b5cdc1528413318ab77 upstream.
+[ Upstream commit 1bb44bc0dbf27e547fef6f82834ec8d56df5073f ]
 
-__fwnode_reset_control_get() honours RESET_CONTROL_FLAGS_BIT_OPTIONAL by
-returning NULL when the requested reset is not described in the device
-tree.  The reset-gpio fallback breaks this: when
-__reset_add_reset_gpio_device() fails with -ENOENT, the error is returned
-even for an optional reset.
+advance_sched() picks the next entry under q->current_entry_lock, but
+writes the new expiry with hrtimer_set_expires() only after it has
+dropped the lock. taprio_change() calls taprio_start_sched() under the
+same lock, so on another CPU it can run before the callback takes the
+lock or after the callback drops it, until the expiry is written.
+taprio_start_sched() then reads the expiry that has just fired and
+queues the timer with it, in the past.
 
-This is reachable on Allwinner SoCs, whose pinctrl uses three-cell GPIO
-specifiers.  The reset-gpio fallback only supports two cells, so it
-returns -ENOENT and a consumer asking for an optional reset fails to
-probe instead of falling back to its own GPIO handling.  mmc-pwrseq-simple
-on the Anbernic RG35XX family hits this: its wifi_pwrseq node has
-reset-gpios but no resets, so the SDIO WiFi adapter never probes.
+If hrtimer_start() comes first, advance_sched() changes the expiry of a
+queued timer from the old one to the end of the new entry. The timer
+keeps the place that the old expiry gave it, at the head of the queue
+of its clock base, so timers queued behind it with an earlier expiry
+wait until it expires. If the clock base also keeps the old expiry as
+its first one, every hrtimer interrupt on that CPU until then ends in
+the hang path of hrtimer_interrupt(). Otherwise hrtimer_start()
+replaces the new expiry with the old one, the callback runs again at
+once and the entry it has just started gets no time.
 
-Return NULL only for -ENOENT when the reset was requested as optional.
-A reset that is described but cannot be used is still an error, so
--EPROBE_DEFER and all other failures are propagated.
+Cancel the timer in taprio_change() before the schedule is changed.
+hrtimer_cancel() waits for a running callback, and only taprio_change(),
+which runs under RTNL, and the callback itself arm this timer. So
+taprio_start_sched() reads the expiry of the last callback, and the
+callback never writes the expiry of a queued timer. advance_sched()
+takes only current_entry_lock, which is not held at this point, and
+taprio_reset() already cancels this timer with qdisc_lock() held.
 
-Signed-off-by: Yang Siyuan <hsyysy@163.com>
-Reviewed-by: Philipp Zabel <p.zabel@pengutronix.de>
-Signed-off-by: Philipp Zabel <p.zabel@pengutronix.de>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: a3d43c0d56f1 ("taprio: Add support adding an admin schedule")
+Signed-off-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+Link: https://patch.msgid.link/20261211120117.1091586-1-krystianmkaniewski@gmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
----
- drivers/reset/core.c |   11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ net/sched/sch_taprio.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
---- a/drivers/reset/core.c
-+++ b/drivers/reset/core.c
-@@ -1044,7 +1044,16 @@ __of_reset_control_get(struct device_nod
+diff --git a/net/sched/sch_taprio.c b/net/sched/sch_taprio.c
+index 289b3d66cef03..69ad0daee26bd 100644
+--- a/net/sched/sch_taprio.c
++++ b/net/sched/sch_taprio.c
+@@ -1976,6 +1976,14 @@ static int taprio_change(struct Qdisc *sch, struct nlattr *opt,
+ 		if (admin)
+ 			call_rcu(&admin->rcu, taprio_free_sched_cb);
+ 	} else {
++		/* advance_sched() sets the next expiry after it drops
++		 * current_entry_lock. Stop the timer and wait for a running
++		 * callback, so that taprio_start_sched() reads the latest
++		 * expiry and no callback rewrites the expiry of a queued
++		 * timer.
++		 */
++		hrtimer_cancel(&q->advance_timer);
++
+ 		setup_first_end_time(q, new_admin, start);
  
- 		ret = __reset_add_reset_gpio_device(&args);
- 		if (ret) {
--			rstc = ERR_PTR(ret);
-+			/*
-+			 * The GPIO provider may just not be available yet, so
-+			 * EPROBE_DEFER must always be propagated. Any other
-+			 * failure means that the fallback cannot be used,
-+			 * which is not an error for an optional reset.
-+			 */
-+			if (ret == -EPROBE_DEFER || !optional)
-+				rstc = ERR_PTR(ret);
-+			else
-+				rstc = NULL;
- 			goto out_put;
- 		}
- 	}
+ 		/* Protects against advance_sched() */
+-- 
+2.53.0
+
 
 
