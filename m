@@ -1,62 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873831;
-	b=O8s79b7BLdOKbrKpcNtCpeLPO+9AW7Y4cn2uW1vwi67YqUquFG+f7LvCSTMrenuMe6Sb
-	 3LIm0eQoryyaAl6KIBtWMbpcjV8oXKXyEIgfvSsL7qX2b6hjKHYphNTij1+u95w0z1YUE
-	 MlACdE8EmKUmgnfX9mq2pmvQ1ev8dipMqVZ4NOR9k18JY2PolzD/heIicrSrsfBj7XBBT
-	 4154FEVwabbpPQEh04S8gWi3yRzdRHF+kfqd2jkImOUfuqD1gFZLG6y0E5JpY2PLlrKH5
-	 6/wLnedFZvdiqXbXGsfqrPuGlDw7RdvN++lekxV9Joe1WEGCt5pqN1tE777EHGQHFeA==
+	t=1797873833;
+	b=0yzqtYvUzkalXAzGbI8D/39Nx0Jsze0lDY2HH/hF7JdrEbv2fw6oWpcOGXJYdUaFdqGB
+	 /iH7HkcJ6Srn2rLi1KoAcJXmjcik9LIEyiCxPBo6bIhxxSgepQFkjVJ8n7wsJO9N0Si68
+	 h/pf4MsMn1i1pLLWE+zgW+0h0/Th3jLUtqK6wYkHvWAlGs6XiTTUzXPCGn12hoYrgDRNI
+	 RCzCE9FTxAZIqG320Sszybn142zaIWsA/5//3KkuhdaC9CGBWT0mHqb2iYNtvlkWXHQCJ
+	 F5WZT4hClsyDtq2AvfYCFcvTBwDPL80unb1GWNlLGR6WHYCAXKoEvLntLrKknNKhfWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873831;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873833;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=XG216PvwYCyRbGlhTZb77GGcBtjlNzOj918/qSWxGIM=;
-	b=LGjUm2SM4lDN2VwW/mFon315Md+5U9bgYg6OBMpHNGeo/IDqhgzLzU9AskWjUzjFK+Gl
-	 3FiJExYuU2JHYIHGxAQbsvw4WAxuu7jas27gq7p41iO2JEULbopUQgGgZsPLle3SZw7CZ
-	 E4fCQBMElH/oDRoqSha76KFbigUI6tsdvit7Cdh4ZcZO9w1fChB1Ujn9dUPuYnh2QNKFR
-	 x46VkgXSgveexwQBgPKIw+ELg24+WKqRTpWbideccyw88P48nZAz5CcQGtBOELbJZsbLj
-	 a0XTsxUivN5AkjHMgjq/Yn4QG/g6vbNFjergfSlbhkUnqu5+vt0mb1dtTZUt4Fd8tfg==
+	bh=3rn0EyDCFtKJixs3zelZiLTwR/i3C7AXTTOSVqfOEaA=;
+	b=oIvzTPZo3l4x61/oP5Qxo+5IBrJaBfa8W9wh/wi0cRbjtiYN+0uTE0jnYykIWkuhdMIy
+	 BIJiMRsO1RVly8HGU0zP3lqbScHQHRoznC2o84fJfK5uiaPOtsHKD4YiigXdypM32ZMWj
+	 FSw9bXFwGDp2kc7ZnRWveyYAzR+QwbfTH3sFekaGPXzZyflp4yJE4RK79OCo9fnheBm5q
+	 neKvPtOQu0gwUTbNWARDgr4nu1T5Q67G9iHU5eEh9RPBYuuBdU5rNCbTYbqDGDNz7xAKF
+	 XJEjlZnwcQKLYyQTPuHNolO73JwWwSVHY62c4uc9Fdj6gmvw/II5an748LPJu4B35Xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXsacF3L;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dg11bfYu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CFB3606A337;
-	Mon, 21 Dec 2026 17:23:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22DAF6081BBC;
+	Mon, 21 Dec 2026 17:23:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXsacF3L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4E6A1F008B4;
-	Mon, 21 Dec 2026 17:23:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dg11bfYu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B72F71F000E7;
+	Mon, 21 Dec 2026 17:23:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873831;
-	bh=XG216PvwYCyRbGlhTZb77GGcBtjlNzOj918/qSWxGIM=;
+	s=k20260515; t=1797873833;
+	bh=3rn0EyDCFtKJixs3zelZiLTwR/i3C7AXTTOSVqfOEaA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OXsacF3Lq/oWZ6s0cNSPHWk5w52Foevu6Cq0XJc5P3upsOmSL+LP/kFiwaQDP4oe2
-	 3cYEb6Ukf5C0K8W1Khr7JZ7egtokwilfhg0WkwwrF6cGTOcqsGUJw3OLneEIxwCyda
-	 7ryG1qmbnEc3cW3hl7fELb2e9M2PH5pfqXrh16/i6tDed+r2OxKDqNuWDrV4fJMDaa
-	 ZBBJd7K7NUEbK+Igg6tZ5UjMtnKjmZV/LAwBezQJ7wuUEc4M4cUogwSmmrc4LRJCmI
-	 NG7l1Y8Q9vAnJuGZ57Qsj7+HFX6a91vrDcYaoZN7kimeqo4onu7ln0U0V8O9+YZYA1
-	 mmmnGa9nfxDiw==
+	b=Dg11bfYuR2adELWpT9GhXxzgEoDPEnGfdC3qjLj7mQSHikGqwP6Akjo/DaM0SXaTq
+	 OJ1SAwV3fRgkZkie3wMkHnq4ZwAbg+cVTuORlBENZJQUBSWN94eBXYNCntupsEejMX
+	 AT23Xv1B5MsIJu1vnEHcqprNNbhs2d7sgxYxhwAJI9sOtvU+rIAGQYZKR7Ntth1ppK
+	 Phyv9i9JK8IL4Kezm96oP5KoIL98J3o+gdiflG3pNJvOHiyqqsALR6/lcaSgZhNwxg
+	 jU50RSTuM7RbMTvNpBMXHiOnV07JtTMGJjLQeSoYhijLYnAu+r0i09SJ8WLLXX/5+X
+	 /FaMQU26oEaxg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Tao Zhou <tao.zhou1@amd.com>,
-	Hawking Zhang <Hawking.Zhang@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	johannes@sipsolutions.net,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/ras: set pa base and lfb size for uniras
-Date: Mon, 21 Dec 2026 11:54:20 -0500
-Message-ID: <20261221171316.1184659-345-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] wifi: cfg80211: reg: update channels under wiphy mutex
+Date: Mon, 21 Dec 2026 11:54:21 -0500
+Message-ID: <20261221171316.1184659-346-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,392 +74,459 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Tao Zhou <tao.zhou1@amd.com>
+From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit 9a94a53ba0706a5c7a0abcaa4a15a9d3944829fd ]
+[ Upstream commit e44b2bf77d7c409a9903e085d4c7867e9e574feb ]
 
-Avoid hardcode, get the parameters from amdgpu(retire SOCKET_LFB_SIZE
-macro).
-For the algorithms of ras address conversion and get_die_id,
-not only pa, (pa + pa_base) is also needed.
+Regulatory code updates channels holding only RTNL. Since
+I removed RTNL everywhere, most reading code doesn't take
+it, so it races with the updates.
 
-Signed-off-by: Tao Zhou <tao.zhou1@amd.com>
-Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Update the relevant regulatory data under wiphy mutex to
+avoid (most of?) those races.
+
+Some drivers acquire the wiphy mutex, so don't cover the
+calls to the regulatory notifiers.
+
+For beacon hints the order of operation changes, and the
+driver notifier will be called only once later, but that
+seems acceptable (even better) to drivers as I see it.
+
+Link: https://patch.msgid.link/20261006120655.8c614b6d2f40.Id85777e278fbcf05b1ae1c42d2424acf6ed75fd6@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The UMC v12 RAS address conversion in this 7.3.6 tree still treats every
-socket as 192GB of HBM and ignores the node’s hive physical-address
-base. That mis-maps ECC bad pages on GPUs whose framebuffer is not
-192GB, and on multi-GPU XGMI nodes. The patch replaces those constants
-with the sizes the rest of amdgpu already uses, and it applies to the
-code that is in this tree.
+**Backport `e44b2bf77d7c4` to the checked-out Linux v7.3.6 tree.** A
+regulatory update can change a channel’s flags and power while an
+unprivileged `GET_WIPHY` request reads those fields under a different
+lock. The same mismatch affects scan channel selection. The patch makes
+the writer take the mutex those readers already hold. All seven hunks
+apply cleanly, and the patched `reg.c` compiled against this checkout.
+[Regulatory writer](/home/sasha/linux-cve/net/wireless/reg.c:2531) ·
+[Netlink locking](/home/sasha/linux-cve/net/wireless/nl80211.c:19548) ·
+[Channel reporting](/home/sasha/linux-cve/net/wireless/nl80211.c:1380)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-**Record:** [drm/amd/ras] [set] Replace the hardcoded per-socket
-framebuffer size with the device’s PA base and local framebuffer size
-for unified RAS address conversion.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `wifi: cfg80211: reg:` · **update** · Protect regulatory
+channel updates with the per-radio wiphy mutex. |
+| 1.2 Tags | `Signed-off-by: Johannes Berg <johannes.berg@intel.com>`
+and `Link:` to the original submission. These are the only trailers.
+[Patch submission](https://patch.msgid.link/20261006120655.8c614b6d2f40.
+Id85777e278fbcf05b1ae1c42d2424acf6ed75fd6@changeid) |
+| 1.3 Body | Berg identifies RTNL-only writers racing with readers that
+have dropped RTNL. He limits the claim to the covered races and
+explicitly calls out the change in beacon-notifier timing. The message
+gives no affected version, crash trace, or field report. |
+| 1.4 Hidden fix | The neutral verb “update” describes a synchronization
+fix. The body identifies the conflicting accesses, and both paths exist
+locally. |
 
-Tags present:
-- Signed-off-by: Tao Zhou <tao.zhou1@amd.com> (author)
-- Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
-- Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-- No Fixes:, Reported-by:, Tested-by:, Cc: stable, or Link:. Absence of
-  those tags is expected for this review.
+### Phase 2 — Diff
 
-The body says the 192GB `SOCKET_LFB_SIZE` macro must go, and that RAS
-address conversion and `get_die_id` need `(pa + pa_base)`, not `pa`
-alone. The failure mode is a wrong system physical address and a wrong
-die id when replaying legacy EEPROM bad-page records. No stack trace or
-version range is given.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `net/wireless/reg.c`, **34 additions and 21
+deletions**, across five static functions. |
+| 2.2 Hunks 1–2 | `handle_reg_beacon()` now asserts the wiphy mutex and
+returns whether it cleared `IEEE80211_CHAN_NO_IR`. It still sends the
+per-channel netlink event. The driver callback moves to the caller. |
+| 2.2 Hunk 3 | `wiphy_update_new_beacon()` holds the mutex for the
+channel walk, collects changes across the entire walk, then calls an
+opted-in driver once after unlocking if a channel changed. |
+| 2.2 Hunk 4 | `wiphy_update_regulatory()` holds one mutex across band
+updates, saved-beacon replay, and HT flag calculation. Its existing
+final callback runs after unlock, so replay no longer produces
+intermediate driver callbacks. |
+| 2.2 Hunks 5–6 | `reg_process_pending_beacon_hints()` detaches the
+pending list under `spin_lock_bh()` and releases that lock before
+processing devices. This permits the worker to acquire the sleepable
+wiphy mutex. |
+| 2.2 Hunk 7 | `restore_regulatory_settings()` takes the mutex while
+restoring a custom-regulatory device’s original flags, antenna gain,
+power, and beacon state. |
+| 2.3 Mechanism | The old writer and reader can access the same
+`ieee80211_channel` concurrently. For example,
+`handle_channel_single_rule()` assigns flags and power separately, while
+`nl80211_msg_put_channel()` reads both into one reply. The mutex makes
+those operations mutually exclusive for the covered paths.
+[Writer](/home/sasha/linux-cve/net/wireless/reg.c:1792) ·
+[Reader](/home/sasha/linux-cve/net/wireless/nl80211.c:1380) |
+| 2.4 Quality | The lock boundaries address two concrete hazards. Beacon
+processing releases its spinlock before taking the mutex, and driver
+callbacks run outside the new critical sections. The local rtw89
+notifier takes that same mutex itself. Callback timing is the principal
+behavior change. [rtw89 notifier](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/regd.c:899) |
 
-This is a bug fix written as “avoid the hardcode.” Wrong PA or die id
-retires the wrong HBM page.
+### Phase 3 — Git history
 
-## Phase 2: Diff
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `e38f8a7a8bebb` introduced the beacon-hint machinery in
+the v2.6.30 development cycle. The relevant reader-side locking
+transition came later: `a05829a7222e9` released RTNL for ordinary
+nl80211 commands while retaining the wiphy mutex. Ancestry places that
+transition between v5.11 and v5.12-rc1 and confirms it is in this
+checkout. |
+| 3.2 Introducing commit | There is no `Fixes:` target. Inspection of
+`a05829a7222e9` independently establishes the locking change for the
+scan path. |
+| 3.3 File history | Local commit `f4e72e3758072` also moved ordinary
+regulatory enforcement to wiphy work. `9863f60feffbc` protects the
+regulatory database pointer with RCU. Neither serializes the channel-
+field writes examined here. |
+| 3.4 Author | `MAINTAINERS` lists Johannes Berg for cfg80211/nl80211.
+The path-limited author history includes both local changes above.
+[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:112) |
+| 3.5 Prerequisites | The local tree contains the wiphy guard from
+`f42d22d3f7963`. The candidate compiles independently. Later series
+patches cover intersected regulatory domains, DFS state, and removal of
+regulatory RTNL usage. None is required for the verified reader/writer
+pair. |
 
-**Record:** Six files, about +30/−13. Functions touched:
-`ras_umc_eeprom_rec2nps_addr_legacy`, `ras_umc_hw_init`,
-`umc_v12_0_ma2pa`, `umc_v12_0_get_die_id`,
-`amdgpu_ras_mgr_init_umc_config`. Internal structs `ras_umc_config`,
-`ras_umc`, and the `get_die_id` function pointer. Single-subsystem,
-surgical.
+### Phase 4 — Mailing list
 
-Before, `umc_v12_0_ma2pa` adds and subtracts `socket_id * 0x3000000000`
-(192GB) around the channel hash, and NPS2/4/8 section offsets are
-fractions of that same constant. `umc_v12_0_get_die_id` XORs bits of the
-node-local PA only. After, both use `pa_base` (`physical_node_id *
-node_segment_size`) and the NPS offsets use `lfb_size` from
-`adev->gmc.xgmi.node_segment_size`. The function pointer gains a
-`ras_core` argument so `get_die_id` can see `pa_base`.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched v3 **06/19** by patch
+ID. The candidate was **05/18** in v1 and v2. All three posted diffs
+have the same stable patch ID. The v3 cover letter reports that the
+series passed internal CI. The retrieved replies concern other patches.
+[Candidate](https://patch.msgid.link/20261006120655.8c614b6d2f40.Id85777
+e278fbcf05b1ae1c42d2424acf6ed75fd6@changeid) · [CI report and revision
+notes](https://lore.kernel.org/linux-
+wireless/20261006100655.2687533-21-johannes@sipsolutions.net/) |
+| 4.2 Review | `b4 dig -w` identified Berg’s submission and author
+addresses and `linux-wireless@vger.kernel.org`. The retrieved threads
+contained no independent review, objection, or stable nomination
+specific to this patch. |
+| 4.3 Bug report | The `Link:` resolves to the patch submission. I found
+no candidate-specific crash report, sanitizer result, or affected-user
+count. The cover letter’s RTNL hang reports concern the wider series. |
+| 4.4 Series | Earlier patches change nl80211 lookup and dispatch. The
+local handler already releases RTNL before reading channels, which gives
+this patch standalone value even with the local dispatch code. |
+| 4.5 Stable discussion | The exact-subject archive results contained
+the three wireless submissions. Stable-scoped candidate queries returned
+HTTP 404, while a control search found stable-list messages. I could
+verify neither a separate stable request nor a reason for exclusion. |
 
-**Record:** Logic/correctness fix. The channel-hash comment already says
-the hash is computed on the absolute address. The absolute offset was a
-fixed 192GB times `socket_id`. The die-id hash (bits 12, 13, 20, 27, 28,
-34, 41, 42) was missing that base. One implementation and one caller of
-`get_die_id` are both updated. No new userspace API. Regression risk is
-limited to NPS2/4/8 driver-side conversion if `node_segment_size` is
-still 0 (XGMI LFB not programmed); NPS1 and a zero `pa_base` match
-today’s socket-0 behavior. The value is the same one
-`amdgpu_xgmi_get_relative_phy_addr()` already uses for hive PAs.
+### Phase 5 — Code semantics
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `handle_reg_beacon()`, `wiphy_update_new_beacon()`,
+`wiphy_update_regulatory()`, `reg_process_pending_beacon_hints()`, and
+`restore_regulatory_settings()`. |
+| 5.2 Callers | `handle_reg_beacon()` serves both new hints and saved-
+hint replay. The pending-hint worker calls `wiphy_update_new_beacon()`
+from `reg_todo()`. `wiphy_update_regulatory()` serves all-device
+updates, strict-device hint processing, and registration. Restore
+callers cover disconnect, firmware-database recovery, CRDA timeout, and
+`set_regdom()` error recovery. |
+| 5.3 Callees and lock ownership | `handle_band()` calls
+`handle_channel()` for each channel. Saved-beacon and HT processing also
+operate on those channel objects. The registration caller explicitly
+unlocks the wiphy before calling `wiphy_regulatory_register()`, so the
+new guard can acquire it there. [Band walk](/home/sasha/linux-
+cve/net/wireless/reg.c:2027) · [Registration](/home/sasha/linux-
+cve/net/wireless/core.c:1247) |
+| 5.4 Reachability | The writer path includes `reg_regdb_apply()` →
+`set_regdom()` → `update_all_wiphy_regulatory()` →
+`wiphy_update_regulatory()`. On the read side, `nl80211_pre_doit()`
+takes the wiphy mutex and drops RTNL for single-device `GET_WIPHY`; the
+handler then serializes channel flags and maximum power. `TRIGGER_SCAN`
+likewise tests `IEEE80211_CHAN_DISABLED` after dropping RTNL.
+[Regulatory worker](/home/sasha/linux-cve/net/wireless/reg.c:474) ·
+[Unprivileged query](/home/sasha/linux-cve/net/wireless/nl80211.c:19801)
+· [Scan filter](/home/sasha/linux-cve/net/wireless/nl80211.c:11374) |
+| 5.5 Similar patterns | The self-managed regulatory worker already
+takes the wiphy mutex for channel updates. Conversely, the beacon
+producer reads `beacon_found` before its pending-list spinlock. The
+candidate does not change that read, which limits the scope of the fix.
+[Self-managed path](/home/sasha/linux-cve/net/wireless/reg.c:3193) ·
+[Beacon producer](/home/sasha/linux-cve/net/wireless/reg.c:3697) |
 
-**Record:** `SOCKET_LFB_SIZE` and the `ma2pa` offset were introduced by
-`8bd7fe95a4990` (“drm/amd/ras: Add umc v12_0 ras functions”, YiPeng
-Chai, 2025-03-17, committed 2025-10-13). `umc_v12_0_get_die_id` was
-added by `220b9c3ad727b` (Tao Zhou, 2026-07-27, committed 2026-08-06)
-and is an ancestor of HEAD. Both commits are in this tree. There is no
-Fixes: tag. Recent history on these files is the uniras UMC v12 series
-by the same author (`220b9c3ad727b`, `bbda86fdf2e4f`, `2844ade998974`).
-This patch is a follow-up to that series, not patch N of a set, and it
-does not need a later commit. Tao Zhou is the UMC v12 RAS author;
-Hawking Zhang reviewed it.
+### Phase 6 — Local applicability
 
-`amdgpu_xgmi_get_relative_phy_addr()` and `gmc.xgmi.node_segment_size`
-already exist. `ras_umc_get_ip_func()` binds this code to UMC 12.0 and
-12.5 only. The patch stands alone on this tree.
+| Step | Record: |
+|---|---|
+| 6.1 Affected tree | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138e`. The Makefile agrees. The checkout contains both the
+unguarded writers and the wiphy-locked readers. |
+| 6.2 Backport difficulty | `git apply --check --verbose` accepted all
+seven hunks with line offsets only. I applied the patch to a temporary
+copy of the local source and compiled it into an x86-64 `reg.o` with the
+checkout’s generated configuration and kernel compiler flags. |
+| 6.3 Equivalent fix | Local source and path-limited history show no
+equivalent guard on these paths. The nearby RCU and enforcement fixes
+protect different operations. |
 
-## Phase 4: Mailing list
+### Phase 7 — Subsystem
 
-**Record:** Submitted to amd-gfx on 2026-08-10 by Tao Zhou. Hawking
-Zhang replied the same day with Reviewed-by and no comments or NAKs. It
-was a single patch (30 insertions, 13 deletions), not a multi-version
-series. Alex Deucher included it in the drm-next-7.4 pull on 2026-09-10,
-next to a separate EEPROM `hw_init` fix that is not a prerequisite.
-linux-yocto-dev records the commit on 2026-08-25, after the 7.3 RAS
-renames that are already in this tree. No stable nomination and no
-objection turned up. `b4 dig` could not be run because the commit is not
-in this checkout. lore.kernel.org returned 403; the thread content came
-from the amd-gfx archive mirror and the 7.4 pull message.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT.** cfg80211 supplies shared wireless
+configuration and regulatory handling. `reg.o` is part of cfg80211, and
+this checkout has `CONFIG_CFG80211=y`. [Kconfig](/home/sasha/linux-
+cve/net/wireless/Kconfig:17) · [Build rules](/home/sasha/linux-
+cve/net/wireless/Makefile:9) |
+| 7.2 Activity | The latest 20 local `net/wireless/` commits include
+regulatory, nl80211, scan, and interface-lifecycle fixes. The history
+shows active maintenance of the affected subsystem. |
 
-## Phase 5: Call paths
+### Phase 8 — Impact and risk
 
-**Record:** Modified functions are `umc_v12_0_ma2pa`,
-`umc_v12_0_get_die_id`, `ras_umc_hw_init`,
-`ras_umc_eeprom_rec2nps_addr_legacy`, `amdgpu_ras_mgr_init_umc_config`.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of cfg80211 radios whose channel data is
+updated by the affected paths. Self-managed devices bypass the ordinary
+`wiphy_update_regulatory()` band update. |
+| 8.2 Trigger | A channel query, scan, or enforcement check must overlap
+a regulatory update on the same radio. An unprivileged user can issue
+the query. The scan command has `GENL_UNS_ADMIN_PERM`. Field frequency
+is unverified. |
+| 8.3 Severity | **MEDIUM** on the evidence available. A query can
+report flags and power from different stages of an update, and scan
+construction can evaluate a partially updated channel list. Channel
+validity also feeds interface enforcement. I found no verified crash,
+incorrect transmission, or field disconnect attributable to this race. |
+| 8.4 Trade-off | The benefit is coherent channel reporting and
+decisions during updates. Regression risk is moderate because the mutex
+spans a band walk and driver notification timing changes. Existing lock
+order, the bounded callback scope, and the series CI result favor
+backporting. |
 
-`umc_v12_0_ma2pa` is reached from `ras_umc_ma2pa()` only when the RAS
-trusted application does not support `QUERY_ADDRESS`
-(`ras_psp_check_supported_cmd()` is true only if the TA was preloaded).
-Callers are bank-to-EEPROM conversion during ECC retirement and EEPROM
-record replay. `get_die_id` runs for legacy EEPROM records (no saved
-NPS, no channel-index v2), which the in-tree comment limits to NPS1, 16
-UMCs, HBM. `amdgpu_ras_mgr_lookup_bad_pages_in_a_row()` is called from
-address-validity checks used by error injection. Uniras itself is
-enabled only for MP0 13.0.6, 13.0.12, and 13.0.14
-(`amdgpu_ras_mgr_sw_init`). No second `get_die_id` implementation
-exists. The only config writer is `amdgpu_ras_mgr_init_umc_config()`.
+### Phase 9 — Synthesis
 
-## Phase 6: This tree
+**9.1 Record:** The strongest evidence for backporting is a demonstrable
+local race on user-visible fields, a matching mutex already held by
+readers, and a clean application and compile. The evidence against is
+the broader critical section, changed callback timing, and the default
+diff’s size with context. Runtime behavior on v7.3.6 hardware and field
+incidence remain unverified.
 
-**Record:** HEAD is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
-`SUBLEVEL=6`). `SOCKET_LFB_SIZE` is still `0x3000000000ULL` in
-`ras_umc_v12_0.h`, and `get_die_id` still takes only `(mca_addr, pa)`.
-The bug is present. The pre-change lines match this checkout, and the
-helpers the patch calls are already here, so it should apply cleanly.
-Nothing else in this tree replaces the hardcode (`git log -S
-SOCKET_LFB_SIZE` on the RAS and UMC v12 files finds only
-`8bd7fe95a4990`).
+**9.2 Record:**
 
-## Phase 7: Subsystem
+| Stable criterion | Result |
+|---|---|
+| 1. Correct and tested | **PASS.** Verified lock pairing and callback
+placement, author-reported v3 series CI, and successful local
+compilation. Testing evidence is series-level for runtime behavior. |
+| 2. Real user-affecting bug | **PASS.** The local writer and
+unprivileged channel-query handler access the same flags and power
+fields without a shared lock. |
+| 3. Important issue | **PASS.** Channel availability and transmit-power
+reporting are operating data, and the disabled flag governs scan
+selection. Severity is medium. |
+| 4. Small and contained | **PASS on technical scope.** Five static
+functions in one file, 55 changed lines. The local rules specify 100
+lines including context. The default three-context rendering exceeds
+that at 129 hunk lines. The same edit has 87 with one context line and
+also passes the applicability check. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9) |
+| 5. No new feature or API | **PASS.** The changed return type belongs
+to a static helper. The existing events, commands, and driver callback
+interface remain in use. |
+| 6. Applies to this tree | **PASS.** All hunks apply without source
+edits, and the patched translation unit compiles. |
 
-**Record:** `drivers/gpu/drm/amd/ras/` plus the amdgpu RAS manager.
-Important for users of AMD datacenter GPUs with UMC 12 and uniras,
-peripheral for everyone else. The subsystem is under active development
-in this release; the buggy hardcode has been there since the UMC v12 RAS
-code was added, and the missing `pa_base` in `get_die_id` landed in 7.3
-itself.
+**9.3 Record:** No device-ID, quirk, device-tree, build, or
+documentation exception applies.
 
-## Phase 8: Impact and risk
+**9.4 Record:** Backport the standalone channel-locking change. The
+v7.3.6 reader paths establish its value independently of the wider RTNL
+series.
 
-**Record:** Driver-specific. Trigger is an ECC event, bad-page
-retirement, or replay of a legacy bad-page EEPROM on an uniras UMC
-12.0/12.5 GPU, especially when HBM size is not 192GB or the GPU is not
-XGMI node 0. Not an unprivileged syscall attack. Hardware ECC and root-
-only injection reach it.
+### Verification
 
-Failure mode: the retired physical page and, for legacy records, the die
-id are wrong, so a bad HBM page stays in use or a good page is offlined.
-That is GPU memory data corruption, severity HIGH. It is not a kernel
-oops.
-
-Benefit is high for those GPUs and low for everyone else. Risk is low:
-small, internal, reviewed by the RAS maintainer. The residual risk is
-NPS2/4/8 driver-side math if `node_segment_size` was never filled in
-(`gfxhub_v1_2_get_xgmi_info()` sets it only when `PF_MAX_REGION != 0` or
-the GPU is connected to the CPU). In that case `pa_base` is 0, which
-matches a socket-0 hash, and NPS1 does not use `lfb_size`.
-
-## Phase 9: Synthesis
-
-For backporting: the wrong constant is in this tree; `get_die_id`
-without `pa_base` was added in this tree; wrong retirement addresses
-corrupt GPU memory results; the change is small and internal; Hawking
-Zhang reviewed it and it shipped in 7.4; required helpers already exist.
-
-Against: no crash report or syzbot hit; the message says “avoid
-hardcode”; a zero `node_segment_size` changes NPS2/4/8 offsets versus
-the old 192GB constant when the TA is not preloaded; only uniras
-MI300-class parts hit the path.
-
-Stable checklist:
-1. Obviously correct and tested: PASS. Straight substitution of the
-   constant with the driver’s existing hive PA base and LFB size;
-   maintainer Reviewed-by.
-2. Fixes a real bug: PASS. Address conversion and die id use the wrong
-   base and size.
-3. Important: PASS. Wrong ECC page retirement on HBM (data integrity),
-   severity HIGH.
-4. Small and contained: PASS. About 30 lines, one driver, no UAPI.
-5. No new features or APIs: PASS. Internal struct fields and an internal
-   function-pointer argument.
-6. Applies to this tree: PASS. Pre-image matches v7.3.6.
-
-Not a device-ID, quirk, DT, build, or documentation exception. It
-qualifies as a normal bug fix.
-
-This should be backported to 7.3.6. It corrects ECC bad-page addresses
-for the UMC v12 uniras path that this tree already ships.
-
-Verification:
-- [Phase 1] Parsed subject and body; tags are author SOB, Hawking Zhang
-  Reviewed-by, Alex Deucher SOB; no Fixes/Reported-by/Cc stable
-- [Phase 2] Diff matches the six RAS files; `SOCKET_LFB_SIZE` is
-  `0x3000000000ULL`; `get_die_id` has one definition and one caller
-- [Phase 2] Channel hash uses PA bits 19–21, 26–28, 33–35, 40–42, 47
-  (`UMC_V12_0_CHANNEL_HASH_*`), so a non-192GB base changes the hash
-- [Phase 3] `git blame`: hardcode from `8bd7fe95a4990`; `get_die_id`
-  from `220b9c3ad727b`; both `git merge-base --is-ancestor` of HEAD
-  succeed
-- [Phase 3] `amdgpu_xgmi_get_relative_phy_addr()` returns `addr +
-  physical_node_id * node_segment_size` (amdgpu_xgmi.c)
-- [Phase 4] amd-gfx submission 2026-08-10, Reviewed-by Hawking Zhang the
-  same day, no NAK; included in drm-next-7.4 pull 2026-09-10
-- [Phase 4] lore.kernel.org fetch returned 403; `b4 dig` not run (commit
-  is not in this checkout)
-- [Phase 5] `ras_umc_ma2pa` uses driver `ma2pa` only when TA
-  `QUERY_ADDRESS` is unsupported; uniras gated on MP0 13.0.6/12/14; UMC
-  ops only for IP 12.0 and 12.5
-- [Phase 5] `gfxhub_v1_2_get_xgmi_info()` stores `node_segment_size`
-  only if `max_region` or `connected_to_cpu`
-- [Phase 6] `git describe HEAD` is v7.3.6; `SOCKET_LFB_SIZE` still
-  present; no later fix in this tree
-- [Phase 8] Failure mode is wrong HBM page retirement, not a kernel oops
-- UNVERIFIED: exact HBM size per MP0 13.0.12/13.0.14 SKU was not
-  confirmed from this tree; the 192GB comment is the only in-tree size
-  claim
+- **Phase 1.** Matched the supplied subject and blob IDs to
+  `e44b2bf77d7c409a9903e085d4c7867e9e574feb`. Read the complete Git
+  message and trailers.
+- **Phase 2.** Inspected `git show`, `--numstat`, all seven unified-diff
+  hunks, the local notifier implementation, and the pending-list
+  operations. Counted additions, deletions, and context separately.
+- **Phase 3.** Ran line-limited blame, path-limited file and author
+  histories, and `git merge-base --is-ancestor` checks. Inspected the
+  RTNL transition, wiphy guard, enforcement change, and maintainer
+  entry.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read all three
+  revision mailboxes and compared patch IDs. Direct web reads failed or
+  returned HTTP 403. b4 retrieved the threads. Its archive backend
+  supplied the subject results and stable-list control, with the
+  candidate-specific search limitations recorded above.
+- **Phase 5.** Semcode was unavailable. Traced callers, callees, command
+  permissions, mutex acquisition and release, channel serialization,
+  scan filtering, registration, notifier re-entry, and enforcement work
+  directly in the checkout.
+- **Phase 6.** Verified the release through Git and the Makefile,
+  compared the local file with the candidate parent, and checked patch
+  application. The first temporary-copy attempt used an absolute path
+  rejected by Git. The repository-relative retry applied and compiled
+  successfully. The reviewed source file was unchanged afterward.
+- **Phases 7–8.** Checked the local Kconfig, build rules, active
+  configuration, subsystem history, self-managed-device exclusion,
+  netlink command flags, and channel validity consumers. Severity and
+  risk are judgments based on those paths.
+- **Phase 9.** Compared the result with the checkout’s stable rules and
+  verified both diff-context counts and applicability. **Unverified:**
+  hardware runtime results on v7.3.6, race frequency, and any field
+  failure or stable discussion outside the retrieved records. The
+  initial sandbox mount failed, so the checkout checks used escalated
+  command execution. All commands finished.
 
 **YES**
 
- drivers/gpu/drm/amd/ras/core/ras.h            |  4 ++++
- drivers/gpu/drm/amd/ras/core/ras_umc.c        |  7 +++++--
- drivers/gpu/drm/amd/ras/core/ras_umc.h        |  7 ++++++-
- drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.c  | 20 ++++++++++++-------
- drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.h  |  3 ---
- .../gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mgr.c  |  2 ++
- 6 files changed, 30 insertions(+), 13 deletions(-)
+ net/wireless/reg.c | 55 ++++++++++++++++++++++++++++------------------
+ 1 file changed, 34 insertions(+), 21 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/ras/core/ras.h b/drivers/gpu/drm/amd/ras/core/ras.h
-index b4e40d7cc0e05..ea01944b08904 100644
---- a/drivers/gpu/drm/amd/ras/core/ras.h
-+++ b/drivers/gpu/drm/amd/ras/core/ras.h
-@@ -280,6 +280,10 @@ struct ras_psp_config {
- struct ras_umc_config {
- 	uint32_t umc_vram_type;
- 	uint32_t num_umc;
-+	/* this node's base in the hive PA space: physical_node_id * lfb_size */
-+	uint64_t pa_base;
-+	/* local frame buffer size */
-+	uint64_t lfb_size;
- };
- 
- struct ras_eeprom_config {
-diff --git a/drivers/gpu/drm/amd/ras/core/ras_umc.c b/drivers/gpu/drm/amd/ras/core/ras_umc.c
-index 95a98b411fc79..2dc1c0b6ac496 100644
---- a/drivers/gpu/drm/amd/ras/core/ras_umc.c
-+++ b/drivers/gpu/drm/amd/ras/core/ras_umc.c
-@@ -411,8 +411,9 @@ static int ras_umc_eeprom_rec2nps_addr_legacy(struct ras_core_context *ras_core,
- 	 * only ever existed on NPS1 systems)
- 	 */
- 	if (ras_core->ras_umc.ip_func && ras_core->ras_umc.ip_func->get_die_id) {
--		die_id = ras_core->ras_umc.ip_func->get_die_id(record->address,
--			RAS_PFN_TO_ADDR(EEPROM_RECORD_UMC_ADDR_PFN(record)));
-+		die_id = ras_core->ras_umc.ip_func->get_die_id(ras_core,
-+				record->address,
-+				RAS_PFN_TO_ADDR(EEPROM_RECORD_UMC_ADDR_PFN(record)));
- 	} else {
- 		RAS_DEV_ERR(ras_core->dev, "get_die_id is not supported!\n");
- 		return -EOPNOTSUPP;
-@@ -855,6 +856,8 @@ int ras_umc_hw_init(struct ras_core_context *ras_core)
- 			ras_umc->umc_vram_type);
- 		return -ENODATA;
- 	}
-+	ras_umc->pa_base = ras_core->config->umc_cfg.pa_base;
-+	ras_umc->lfb_size = ras_core->config->umc_cfg.lfb_size;
- 
- 	ras_umc->umc_ip_version = ras_core->config->umc_ip_version;
- 	ras_umc->ip_func = ras_umc_get_ip_func(ras_core, ras_umc->umc_ip_version);
-diff --git a/drivers/gpu/drm/amd/ras/core/ras_umc.h b/drivers/gpu/drm/amd/ras/core/ras_umc.h
-index af76de70ddd1d..63b6c4210964a 100644
---- a/drivers/gpu/drm/amd/ras/core/ras_umc.h
-+++ b/drivers/gpu/drm/amd/ras/core/ras_umc.h
-@@ -139,7 +139,8 @@ struct ras_umc_ip_func {
- 		uint32_t nps);
- 	uint64_t (*nps_pa_to_row_pa)(struct ras_core_context *ras_core,
- 		uint64_t pa, enum umc_memory_partition_mode nps, bool zero_pfn_ok);
--	uint32_t (*get_die_id)(uint64_t mca_addr, uint64_t pa);
-+	uint32_t (*get_die_id)(struct ras_core_context *ras_core,
-+		uint64_t mca_addr, uint64_t pa);
- };
- 
- struct eeprom_store_record {
-@@ -168,6 +169,10 @@ struct ras_umc {
- 	u32 umc_ip_version;
- 	u32 umc_vram_type;
- 	u32 num_umc;
-+	/* this node's base in the hive PA space: physical_node_id * lfb_size */
-+	u64 pa_base;
-+	/* local frame buffer size */
-+	u64 lfb_size;
- 	const struct ras_umc_ip_func *ip_func;
- 	struct radix_tree_root root;
- 	struct mutex  tree_lock;
-diff --git a/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.c b/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.c
-index ccdbc5c4bab1a..4bf993325a3f6 100644
---- a/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.c
-+++ b/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.c
-@@ -243,6 +243,8 @@ static int umc_v12_0_ma2pa(struct ras_core_context *ras_core,
- 	uint32_t socket_id = addr_in->socket_id;
- 	uint32_t channel_index;
- 	uint64_t err_addr = addr_in->err_addr;
-+	uint64_t pa_base = ras_core->ras_umc.pa_base;
-+	uint64_t lfb_size = ras_core->ras_umc.lfb_size;
- 
- 	if (node_inst != UMC_INV_AID_NODE) {
- 		if (ch_inst >= UMC_V12_0_CHANNEL_INSTANCE_NUM ||
-@@ -318,11 +320,11 @@ static int umc_v12_0_ma2pa(struct ras_core_context *ras_core,
- 		OFFSET_IN_256B_BLOCK(na);
- 
- 	/* calc channel hash based on absolute address */
--	soc_pa += socket_id * SOCKET_LFB_SIZE;
-+	soc_pa += pa_base;
- 	/* the umc channel bits are not original values, they are hashed */
- 	UMC_V12_0_SET_CHANNEL_HASH(channel_index, soc_pa);
- 	/* restore pa */
--	soc_pa -= socket_id * SOCKET_LFB_SIZE;
-+	soc_pa -= pa_base;
- 
- 	/* get some channel bits from na_nps directly and
- 	 * add nps section offset
-@@ -330,16 +332,16 @@ static int umc_v12_0_ma2pa(struct ras_core_context *ras_core,
- 	if (nps == UMC_MEMORY_PARTITION_MODE_NPS2) {
- 		soc_pa &= ~(0x1ULL << UMC_V12_0_PA_CH5_BIT);
- 		soc_pa |= ((na_nps & 0x100) << 5);
--		soc_pa += (node_inst >> 1) * (SOCKET_LFB_SIZE >> 1);
-+		soc_pa += (node_inst >> 1) * (lfb_size >> 1);
- 	} else if (nps == UMC_MEMORY_PARTITION_MODE_NPS4) {
- 		soc_pa &= ~(0x3ULL << UMC_V12_0_PA_CH4_BIT);
- 		soc_pa |= ((na_nps & 0x300) << 4);
--		soc_pa += node_inst * (SOCKET_LFB_SIZE >> 2);
-+		soc_pa += node_inst * (lfb_size >> 2);
- 	} else if (nps == UMC_MEMORY_PARTITION_MODE_NPS8) {
- 		soc_pa &= ~(0x7ULL << UMC_V12_0_PA_CH4_BIT);
- 		soc_pa |= ((na_nps & 0x700) << 4);
--		soc_pa += node_inst * (SOCKET_LFB_SIZE >> 2) +
--			(channel_index >> 4) * (SOCKET_LFB_SIZE >> 3);
-+		soc_pa += node_inst * (lfb_size >> 2) +
-+			(channel_index >> 4) * (lfb_size >> 3);
- 	}
- 
- 	addr_out->pa = soc_pa;
-@@ -496,10 +498,14 @@ static void umc_v12_0_mca_ipid_parse(struct ras_core_context *ras_core, uint64_t
-  * umc number: 16
-  * hbm type: UMC_VRAM_TYPE_HBM
-  */
--static uint32_t umc_v12_0_get_die_id(uint64_t mca_addr, uint64_t pa)
-+static uint32_t umc_v12_0_get_die_id(struct ras_core_context *ras_core,
-+		uint64_t mca_addr, uint64_t pa)
- {
- 	uint32_t die = 0;
- 
-+	/* use absolute PA */
-+	pa += ras_core->ras_umc.pa_base;
-+
- 	/* we only calculate die id for nps1 mode(save_nps == ch_idx_v2 == 0) */
- 	die += (((pa >> 12) & 0x1ULL) ^
- 			((pa >> 20) & 0x1ULL) ^
-diff --git a/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.h b/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.h
-index 034da843a0086..6bddb8d94d43b 100644
---- a/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.h
-+++ b/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.h
-@@ -302,9 +302,6 @@
- #define UMC_V12_0_TOTAL_CHANNEL_NUM \
- 	(UMC_V12_0_AID_NUM_MAX * UMC_V12_0_UMC_INSTANCE_NUM * UMC_V12_0_CHANNEL_INSTANCE_NUM)
- 
--/* one device has 192GB HBM */
--#define SOCKET_LFB_SIZE   0x3000000000ULL
--
- extern const struct ras_umc_ip_func ras_umc_func_v12_0;
- 
- int ras_umc_get_badpage_count(struct ras_core_context *ras_core);
-diff --git a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mgr.c b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mgr.c
-index e039249b41afe..77daa4e5103db 100644
---- a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mgr.c
-+++ b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mgr.c
-@@ -285,6 +285,8 @@ static int amdgpu_ras_mgr_init_umc_config(struct amdgpu_device *adev,
- 
- 	umc_cfg->umc_vram_type = adev->gmc.vram_type;
- 	umc_cfg->num_umc = adev->gmc.num_umc;
-+	umc_cfg->lfb_size = adev->gmc.xgmi.node_segment_size;
-+	umc_cfg->pa_base = amdgpu_xgmi_get_relative_phy_addr(adev, 0x0ULL);
- 
- 	return 0;
+diff --git a/net/wireless/reg.c b/net/wireless/reg.c
+index 96d63898af798..439d7a5cd5419 100644
+--- a/net/wireless/reg.c
++++ b/net/wireless/reg.c
+@@ -2154,31 +2154,32 @@ static void reg_call_notifier(struct wiphy *wiphy,
+ 		wiphy->reg_notifier(wiphy, request);
  }
+ 
+-static void handle_reg_beacon(struct wiphy *wiphy, unsigned int chan_idx,
++static bool handle_reg_beacon(struct wiphy *wiphy, unsigned int chan_idx,
+ 			      struct reg_beacon *reg_beacon)
+ {
+ 	struct ieee80211_supported_band *sband;
+ 	struct ieee80211_channel *chan;
+ 	bool channel_changed = false;
+ 	struct ieee80211_channel chan_before;
+-	struct regulatory_request *lr = get_last_request();
++
++	lockdep_assert_wiphy(wiphy);
+ 
+ 	sband = wiphy->bands[reg_beacon->chan.band];
+ 	chan = &sband->channels[chan_idx];
+ 
+ 	if (likely(!ieee80211_channel_equal(chan, &reg_beacon->chan)))
+-		return;
++		return false;
+ 
+ 	if (chan->beacon_found)
+-		return;
++		return false;
+ 
+ 	chan->beacon_found = true;
+ 
+ 	if (!reg_is_world_roaming(wiphy))
+-		return;
++		return false;
+ 
+ 	if (wiphy->regulatory_flags & REGULATORY_DISABLE_BEACON_HINTS)
+-		return;
++		return false;
+ 
+ 	chan_before = *chan;
+ 
+@@ -2187,11 +2188,10 @@ static void handle_reg_beacon(struct wiphy *wiphy, unsigned int chan_idx,
+ 		channel_changed = true;
+ 	}
+ 
+-	if (channel_changed) {
++	if (channel_changed)
+ 		nl80211_send_beacon_hint_event(wiphy, &chan_before, chan);
+-		if (wiphy->flags & WIPHY_FLAG_CHANNEL_CHANGE_ON_BEACON)
+-			reg_call_notifier(wiphy, lr);
+-	}
++
++	return channel_changed;
+ }
+ 
+ /*
+@@ -2203,14 +2203,20 @@ static void wiphy_update_new_beacon(struct wiphy *wiphy,
+ {
+ 	unsigned int i;
+ 	struct ieee80211_supported_band *sband;
++	bool changed = false;
+ 
+ 	if (!wiphy->bands[reg_beacon->chan.band])
+ 		return;
+ 
+ 	sband = wiphy->bands[reg_beacon->chan.band];
+ 
+-	for (i = 0; i < sband->n_channels; i++)
+-		handle_reg_beacon(wiphy, i, reg_beacon);
++	scoped_guard(wiphy, wiphy) {
++		for (i = 0; i < sband->n_channels; i++)
++			changed |= handle_reg_beacon(wiphy, i, reg_beacon);
++	}
++
++	if (changed && wiphy->flags & WIPHY_FLAG_CHANNEL_CHANGE_ON_BEACON)
++		reg_call_notifier(wiphy, get_last_request());
+ }
+ 
+ /*
+@@ -2555,11 +2561,15 @@ static void wiphy_update_regulatory(struct wiphy *wiphy,
+ 
+ 	lr->dfs_region = get_cfg80211_regdom()->dfs_region;
+ 
+-	for (band = 0; band < NUM_NL80211_BANDS; band++)
+-		handle_band(wiphy, initiator, wiphy->bands[band]);
++	/* the notifier is called below, so ignore beacon hint changes */
++	scoped_guard(wiphy, wiphy) {
++		for (band = 0; band < NUM_NL80211_BANDS; band++)
++			handle_band(wiphy, initiator, wiphy->bands[band]);
++
++		reg_process_beacons(wiphy);
++		reg_process_ht_flags(wiphy);
++	}
+ 
+-	reg_process_beacons(wiphy);
+-	reg_process_ht_flags(wiphy);
+ 	reg_call_notifier(wiphy, lr);
+ }
+ 
+@@ -3175,12 +3185,14 @@ static void reg_process_pending_beacon_hints(void)
+ {
+ 	struct cfg80211_registered_device *rdev;
+ 	struct reg_beacon *pending_beacon, *tmp;
++	LIST_HEAD(pending);
+ 
+ 	/* This goes through the _pending_ beacon list */
+ 	spin_lock_bh(&reg_pending_beacons_lock);
++	list_splice_tail_init(&reg_pending_beacons, &pending);
++	spin_unlock_bh(&reg_pending_beacons_lock);
+ 
+-	list_for_each_entry_safe(pending_beacon, tmp,
+-				 &reg_pending_beacons, list) {
++	list_for_each_entry_safe(pending_beacon, tmp, &pending, list) {
+ 		list_del_init(&pending_beacon->list);
+ 
+ 		/* Applies the beacon hint to current wiphys */
+@@ -3190,8 +3202,6 @@ static void reg_process_pending_beacon_hints(void)
+ 		/* Remembers the beacon hint for new wiphys or reg changes */
+ 		list_add_tail(&pending_beacon->list, &reg_beacon_list);
+ 	}
+-
+-	spin_unlock_bh(&reg_pending_beacons_lock);
+ }
+ 
+ static void reg_process_self_managed_hint(struct wiphy *wiphy)
+@@ -3580,8 +3590,11 @@ static void restore_regulatory_settings(bool reset_user, bool cached)
+ 	for_each_rdev(rdev) {
+ 		if (rdev->wiphy.regulatory_flags & REGULATORY_WIPHY_SELF_MANAGED)
+ 			continue;
+-		if (rdev->wiphy.regulatory_flags & REGULATORY_CUSTOM_REG)
++		if (rdev->wiphy.regulatory_flags & REGULATORY_CUSTOM_REG) {
++			guard(wiphy)(&rdev->wiphy);
++
+ 			restore_custom_reg_settings(&rdev->wiphy);
++		}
+ 	}
+ 
+ 	if (cached && (!is_an_alpha2(alpha2) ||
 -- 
 2.53.0
 
