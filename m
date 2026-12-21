@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868556;
-	b=bhQdlx9iXeeZutimIfFWCb6vD6znl4h6KqsN1JAqGSdG3mc7h7JDV0LM5qigrPRMcol0
-	 eHK0gY5PUKN+KZPBSbPtpsepulK/90T53OmODGD3TB9zDSkYMedOHwvjk7zSFZ1FDJYLk
-	 H2dTWoLoLZz4nN56tFkNRNdxg/DvgQ7TFbbhxSsuBTrSk8pKL8dZuRF2J9N4kobUJOiBi
-	 NtglCO0QfekpS1HoIlEstEvY8QZIZixTkqaO2Yy1pPVbZn/fASPnds77xlWSF3gdhOrac
-	 dPfRJOnEH5DAgFG7mQU7JaEQKG7SVKwzyafkcunRVBjBsswec1UrhYEil4mpPAmtCUA==
+	t=1797868559;
+	b=a5aAKv/IRK9Gre1fmBav8Q5adbIgebEOUSX1kiMmGrYcy4+1vS1LYDXaDDn7kjYqzw5s
+	 dzJkO7DbYO/zWQkUpm9AekawUxJLHG386JOIQ8NAeeDzUzXe9Qrk3CZcJKybAyIapJbD3
+	 oQM3DAQoKobWPSQw0hRt6UU+l/sAy92TBsXaZE2makkymsKJzwGBjQhT2Y3ysRVHbY9ij
+	 gris5Sl/jlswDtbzAHBcpFJpK/iSN3WYCNMlYveXT48kAGayzEr2N9JG9c1PSLdMDtdKx
+	 jAFGIvvqEN2mfSoigC0P4Xp9Yal5BuJajShrHPV5P2k9BVJHPWvM6ppB3ACSPdzVZ+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868556;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868559;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BWqhDGhoByn3A3E52g3XVeuPdmu2wGZpgBacjJwGwk0=;
-	b=uAuFEK8+SPOBAmnk79aN+z/oF6f2cjJuTsXW0CS87KGnaU7AIGr7Nkmg97ASj7c4IqHa
-	 riHnPHsNzIoLlwKi5PmKjAcFM9oQzx8WqC07SLwHwxh0lo/mIj/Ymrg8fg+f9qhR5Zqtz
-	 hFmYeI4DR9fYlWR5jfUn43aMOvYWh1laXF8hPXLf6OOOICF3tvSMC626vor1f77TdzDo5
-	 kwa+BnRzLeuRqH3cWnGvPWHuX3x5xsY/DKBpNDQZwjjgM5mNgOciRNkGnwyg1BFHql3bp
-	 WfVEPdWEgNSFAZnm2hGi+APhGdQWSeVvt7T7gWybQgI1xwA7/yBSlWM7j3xwwz+OD6g==
+	bh=RYdVvJkN8jG4EB3thZDxwVKgPfU/HCfD8H8J/ylJGmw=;
+	b=dpbRHdPXYGDZF7r2St6JVeWmSUHWKTOTEAievlu07X4raonyPMZrLmyIvQbPSAJcyc7B
+	 PPBLRxufqyplnXvwKFX3J67XGPhJO+p1ssuvyg8YD0W4iI10etsORY+xkSgOIjMvx/MjG
+	 jKaHe5tD7ya2+0Epu5R0VZI3sOetaZU87i0PcUzKqThVFItLt7UpLrQpn6zFSY6APRak6
+	 G1zjEdRi44HyDvZXi4mWKc7AgYgXAgGl5azU91SaT1S/pfqgw7cpNAqKPegQU2ky5hC3r
+	 35U77pTTb2sjxpRG6fXEYswIZjWyJ9O4xjgWlyz3RBmb2fkLnyPvi+px/yDSmnSEzmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ztoAAQQx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Dva2sr29;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84DBE606A31A;
-	Mon, 21 Dec 2026 15:55:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09645606A31A;
+	Mon, 21 Dec 2026 15:55:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ztoAAQQx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E57FE1F000D9;
-	Mon, 21 Dec 2026 15:55:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Dva2sr29
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AE0C1F000D9;
+	Mon, 21 Dec 2026 15:55:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868556;
-	bh=BWqhDGhoByn3A3E52g3XVeuPdmu2wGZpgBacjJwGwk0=;
+	s=korg; t=1797868558;
+	bh=RYdVvJkN8jG4EB3thZDxwVKgPfU/HCfD8H8J/ylJGmw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ztoAAQQxL/ggEo2IWAEpE+DQh0pnzKQ8ukGUj05A8512Zd0OkOpCsAwzxkWqBP11T
-	 7NxUk/pWfTac22uZuIBbhMjsMohf48oNGOWZrFtM1YiROviSZcP76fPdwEbrQhk8Cw
-	 8Gq5sKdkc2zj8fYsX4b9wd99WaLS0IZbHF80hjR8=
+	b=Dva2sr29JLcXoTrFgaEDlWRAHu420mZc94YaAbb/xwvlWkn53dj4MNgyNjzQIP9G+
+	 ZrFXjY0Fy8+Ogrxb9m3Yd2FHSKDxg97om9PRKWeQUndliYaQTEl7KjePF+AqOLHy3X
+	 BjKQxGxQBRJ0MpqbT9Urc5iQGc823H7cTHH6BzY8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ayush Kumar <ayushkumar2.0ds@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 7.3 045/359] hwmon: (adm1029) fix out-of-bounds read of fan_div in fan_show()
-Date: Mon, 21 Dec 2026 16:49:05 +0100
-Message-ID: <20261221155107.061078762@linuxfoundation.org>
+	Amir Goldstein <amir73il@gmail.com>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>
+Subject: [PATCH 7.3 028/359] ovl: do not report atomic write limits in statx
+Date: Mon, 21 Dec 2026 16:48:48 +0100
+Message-ID: <20261221155106.666278557@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -67,69 +67,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ayush Kumar <ayushkumar2.0ds@gmail.com>
+From: Amir Goldstein <amir73il@gmail.com>
 
-commit da769950efffad05ea688190a8c9ac920067bb53 upstream.
+commit 1968af98d3f027aa84a3df72bff6d8cbf62aa679 upstream.
 
-fan1_min and fan2_min are fan_show() attributes with index 2 and 3,
-which fan_show() uses for data->fan[], a 4-entry array, and also for
-data->fan_div[], which has 2 entries and is the last member of
-struct adm1029_data. Every read of fan1_min or fan2_min with a fan
-reading other than 0 or 255 reads past the end of the driver's data:
+ovl_getattr() returns the statx of the real file, including the atomic
+write limits and STATX_ATTR_WRITE_ATOMIC.  But overlayfs files do not
+set FMODE_CAN_ATOMIC_WRITE, so a write with RWF_ATOMIC to an overlayfs
+file fails with EOPNOTSUPP.
 
-  UBSAN: array-index-out-of-bounds in drivers/hwmon/adm1029.c:175:20
-  index 2 is out of range for type 'u8 [2]'
+fsx enables atomic writes when statx reports atomic write limits, so
+generic/091, generic/263 and generic/760 fail on overlayfs over xfs
+with "dowrite: write: Operation not supported".
 
-and computes the minimum with whatever follows the struct as its
-divisor.
+Keep STATX_WRITE_ATOMIC in the result mask, but clear
+STATX_ATTR_WRITE_ATOMIC and the limits, which tells the caller that
+atomic writes are not supported.
 
-The minimums use the divisor of their fan: take fan_div[] modulo its
-size.
-
-Found by running the driver against random register contents with
-UBSAN enabled.
-
-Tested with the same change on Linux 6.8 against a simulated chip, with
-and without it: UBSAN stays quiet and both minimums are read back. Not
-tested on hardware.
-
-The patch was written with the help of an AI coding assistant (Claude),
-which also found the bug with a test harness that runs the driver's
-own source against simulated chips.
-
-Fixes: cae2caae7825 ("hwmon: New driver for the Analog Devices ADM1029")
+Fixes: 0f9ca80fa4f9 ("fs: Add initial atomic write support info to statx")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
-Link: https://patch.msgid.link/20261211202751.72157-1-ayushkumar2.0ds@gmail.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Amir Goldstein <amir73il@gmail.com>
+Link: https://patch.msgid.link/20261214125400.2751010-1-amir73il@gmail.com
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/adm1029.c |    6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ fs/overlayfs/inode.c |   12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
---- a/drivers/hwmon/adm1029.c
-+++ b/drivers/hwmon/adm1029.c
-@@ -169,17 +169,19 @@ fan_show(struct device *dev, struct devi
- {
- 	struct sensor_device_attribute *attr = to_sensor_dev_attr(devattr);
- 	struct adm1029_data *data = adm1029_update_device(dev);
-+	/* fan1_min and fan2_min (index 2, 3) use the divisor of fan1 and fan2 */
-+	int div = attr->index % ARRAY_SIZE(data->fan_div);
- 	u16 val;
+--- a/fs/overlayfs/inode.c
++++ b/fs/overlayfs/inode.c
+@@ -194,6 +194,18 @@ int ovl_getattr(struct mnt_idmap *idmap,
+ 	generic_fill_statx_attr(inode, stat);
  
- 	mutex_lock(&data->update_lock);
- 	if (data->fan[attr->index] == 0 ||
--	    (data->fan_div[attr->index] & 0xC0) == 0 ||
-+	    (data->fan_div[div] & 0xC0) == 0 ||
- 	    data->fan[attr->index] == 255) {
- 		mutex_unlock(&data->update_lock);
- 		return sprintf(buf, "0\n");
- 	}
- 
--	val = 1880 * 120 / DIV_FROM_REG(data->fan_div[attr->index])
-+	val = 1880 * 120 / DIV_FROM_REG(data->fan_div[div])
- 	    / data->fan[attr->index];
- 	mutex_unlock(&data->update_lock);
- 	return sprintf(buf, "%d\n", val);
+ 	/*
++	 * Overlayfs files do not support RWF_ATOMIC, so do not report the
++	 * atomic write limits of the real file.
++	 */
++	if (stat->result_mask & STATX_WRITE_ATOMIC) {
++		stat->attributes &= ~STATX_ATTR_WRITE_ATOMIC;
++		stat->atomic_write_unit_min = 0;
++		stat->atomic_write_unit_max = 0;
++		stat->atomic_write_unit_max_opt = 0;
++		stat->atomic_write_segments_max = 0;
++	}
++
++	/*
+ 	 * For non-dir or same fs, we use st_ino of the copy up origin.
+ 	 * This guaranties constant st_dev/st_ino across copy up.
+ 	 * With xino feature and non-samefs, we use st_ino of the copy up
 
 
