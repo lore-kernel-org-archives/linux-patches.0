@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870200;
-	b=F+zESUMiAFgSbkXeg1JcG7HTq6kGiuM6561nd/lrzPQ78+DsK+rKnMv9ubMQorPCq7Ta
-	 kn3CI9JOtB54Zcmzz4AiJX6Z8DZQOOU5E1oyo8+nv1RSBoVqJz9azFCjHBB25q2/XLfby
-	 2/0Umh4rjnMjvYzIApyGA/F5yqMwRuqNvFc5SHZsd+sBv/qJPqyARHIxDnA3V+pu4XArt
-	 MMdwxQfuyal0DGgXZUL85UMUl2Lhn8/Mger3PO0TW9J771X2X1w2oQDWRSqcP5IgtwlRC
-	 itbWNG02IqxQzvMsyzlZP+AyP5LhDp6l91bjYnjV85fpN/gQ4O2wbMPkoKbeUxnzzJw==
+	t=1797870202;
+	b=egldZGdwmQNqsL5LKAq7edZdko/R6yESLvzp2hy3XDpreWJ3HK1dZjGAwn/fO6ZQNFyv
+	 FtqXGNTu4RaqZj2BgHKAX9g2jE+d9YupLP0XrdKr90Enw9Z5W3qHluZHeAY+x8XQWhOCi
+	 hA/5qU5dqkf6tQd8dTfoYC7AjuBPCR4uyU/gJxrlsHdU5Jz1SRg3w99QVJJgzBSUW6emG
+	 bjvQqyYj37wsiBkHbRcmXOnK9bwjVPZTeZZXi1iyBn7I7n8R9T3GJOaZGJY0Pgin3+QXe
+	 y7kJIeq9ce3C251hUaPQGVKStjw+BR9LmgYWRiJPzqtTRgWxXGu4Al7mMZkf455eHLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870200;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870202;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=26kNNiQZKrjHqONSyjEKdCr1iA+StO6gNiugdXWqFXw=;
-	b=X9tAbtMmy4KRsPsEyUTnKoQ0a05E6rqX6azXDUOXzti5hIEewM6yRq+1c2kkqcL+W9GT
-	 1cWX810RDh7ZJ9T7x2pVgo2kUfobXnU+hUP/Pz9uRu4dLSXD9ywY8ChrznSyibweT1oxp
-	 lFtY60sS/uJ5MnC0a80yVufWi2K8YjewMddouUmfIoPPvgQlwkVx4rhLZJVBMCGmJrDDo
-	 r5/1p/WLlgk36hpmbzP01ED9O4VIdeOLB0jhG4lPb3uxhdpmtGQ6do1P1L9PLaSU8O7tM
-	 zGO8K79y0WgGW2E2DKg6BFnUsOnENC8I6uPtPdLkDGIPZJgTdGOUb1pA7FGAC1t30NQ==
+	bh=ZvJinINOjt5EjtUoggtLZAOPUhTQYtcK+bLN43CD1gs=;
+	b=nc9qCxyvfrWRI85PyldHjw+xX1UNVHwMjwqoItEvW85Ua++BPOa+X0mxqG+/+cnfh8sl
+	 ipw/2VLY2MD2N7h5DYzuqphf1+mwiqcXWv38WVsi3488v3teKD+s+G8orE5GBHuwM7nXZ
+	 RNdAf4g3WNuReHuZ3z1USEtd4AuZhii1rx4bzhwujySKTbzWlogoIBa27FsmOahjB9hrl
+	 Y1mchxalCyw4SD9tOVw7GxU/RsHITZlNg0ECil4f8J4yuoX2Se9XOCEwpsCa4x1FGBCft
+	 8pWzei/dTWE6EbYfqkPdw6d0Gb/6yqriaoWtyVnxNg9PcImcCFLWhDw0ByEHqvqsFNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N4OhVllR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AVAes3RW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44DE7606A31A;
-	Mon, 21 Dec 2026 16:23:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFD2B606A31A;
+	Mon, 21 Dec 2026 16:23:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N4OhVllR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7BB51F000D9;
-	Mon, 21 Dec 2026 16:23:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AVAes3RW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C8011F000D9;
+	Mon, 21 Dec 2026 16:23:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870200;
-	bh=26kNNiQZKrjHqONSyjEKdCr1iA+StO6gNiugdXWqFXw=;
+	s=korg; t=1797870202;
+	bh=ZvJinINOjt5EjtUoggtLZAOPUhTQYtcK+bLN43CD1gs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=N4OhVllR4ubhFqnNQ9cSwam+CvTavvZrgBK4qjbpQItLg10hVjR4RiuttBZkSxuog
-	 2RwG02mO9TMrMPCCj6229TpjLf7hNZhTRjP71KcPo9/dfsSPTmU5wF+1mXbD0oL4T5
-	 jHpk2NqvwvZar3uIipmNmJJbj4GYvjluPN2T+iC8=
+	b=AVAes3RWvU615f2LEpppRksRp9+Zv7Fn/jgcJ5rQdp1EaSza9A/w7SXPRZMtJWYBy
+	 htEGhaSPEw/af7DKD13xH0/gz4rN2I3W5aYGQb5Z+tR3pEzNIPxWDRmatSYuACJ+uN
+	 rUwRmayIRnnaag6vcev9QHePMP/rjn3CzjOvythk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jinyang He <hejinyang@loongson.cn>,
-	George Guo <guodongtai@kylinos.cn>,
-	Huacai Chen <chenhuacai@loongson.cn>,
+	Asad Kamal <asad.kamal@amd.com>,
+	Lijo Lazar <lijo.lazar@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 324/336] LoongArch: Fix PCALA64 relocations across a page in modules
-Date: Mon, 21 Dec 2026 16:54:25 +0100
-Message-ID: <20261221155110.921292927@linuxfoundation.org>
+Subject: [PATCH 6.18 325/336] drm/amd/pm: fix hwmon power1_input above 2147 W
+Date: Mon, 21 Dec 2026 16:54:26 +0100
+Message-ID: <20261221155110.945807112@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -69,82 +69,92 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: George Guo <guodongtai@kylinos.cn>
+From: Asad Kamal <asad.kamal@amd.com>
 
-[ Upstream commit c04d2157ec0a5a9034af5eb2bc4114821e08ac51 ]
+[ Upstream commit 8960ebedbee908a08dc1bf4484447423bc96e745 ]
 
-The extreme code model builds an address with
+hwmon power1_input and power1_average return microwatts through an int,
+so values above 2147.48 W look like errors. Return the status separately
+and pass the value back through a u32.
 
-  pcalau12i  rd, %pc_hi20(sym)
-  addi.d     rt, $zero, %pc_lo12(sym)
-  lu32i.d    rt, %pc64_lo20(sym)
-  lu52i.d    rt, rt, %pc64_hi12(sym)
-
-Modules use it for per-CPU variables.
-
-LoongArch psABI computes R_LARCH_PCALA64_LO20 and R_LARCH_PCALA64_HI12
-relative to the page of the pcalau12i as lld and BFD do, but currently
-apply_r_larch_pcala() uses the page of the lu32i.d or lu52i.d itself.
-When the sequence crosses a page boundary and the 32-bit offset to the
-symbol wraps between the two pages, lu32i.d or lu52i.d gets upper bits
-that are off by one, and then the sequence silently addresses the wrong
-memory.
-
-LoongArch psABI requires the four instructions to be adjacent, so the
-pcalau12i is at PC - 8 for PCALA64_LO20 and PC - 12 for PCALA64_HI12.
-Use its address for these two relocations.
-
+Fixes: a5600853167a ("drm/amd/pm: fix error flow in sensor fetching")
+Signed-off-by: Asad Kamal <asad.kamal@amd.com>
+Reviewed-by: Lijo Lazar <lijo.lazar@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 29d00aa47c46771fdbc2f4b970ea3eda830ef625)
 Cc: stable@vger.kernel.org
-Fixes: 9bd1e38032fb ("LoongArch: Support PC-relative relocations in modules")
-Reviewed-by: Jinyang He <hejinyang@loongson.cn>
-Signed-off-by: George Guo <guodongtai@kylinos.cn>
-Signed-off-by: Huacai Chen <chenhuacai@loongson.cn>
-[ sashal: Kept the existing 64-bit-only form of apply_r_larch_pcala() with an s64 stack and no CONFIG_64BIT guards. ]
+[ sashal: Retained power_2_mwatt() to convert sensor readings that aren't already in milliwatts. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/loongarch/kernel/module.c |   29 +++++++++++++++++++++++++----
- 1 file changed, 25 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/amd/pm/amdgpu_pm.c |   31 +++++++++++++++++++------------
+ 1 file changed, 19 insertions(+), 12 deletions(-)
 
---- a/arch/loongarch/kernel/module.c
-+++ b/arch/loongarch/kernel/module.c
-@@ -313,12 +313,33 @@ static int apply_r_larch_b26(struct modu
- static int apply_r_larch_pcala(struct module *mod, u32 *location, Elf_Addr v,
- 			s64 *rela_stack, size_t *rela_stack_top, unsigned int type)
- {
-+	s32 offset_hi20;
-+	Elf_Addr pc = (Elf_Addr)location;
- 	union loongarch_instruction *insn = (union loongarch_instruction *)location;
-+	Elf_Addr anchor;
-+	ptrdiff_t offset_rem;
-+
-+	/*
-+	 * In the 64-bit sequence
-+	 *
-+	 *	pcalau12i  rd, %pc_hi20(sym)
-+	 *	addi.d     rt, $zero, %pc_lo12(sym)
-+	 *	lu32i.d    rt, %pc64_lo20(sym)
-+	 *	lu52i.d    rt, rt, %pc64_hi12(sym)
-+	 *
-+	 * the upper bits are relative to the page of the pcalau12i, not of
-+	 * lu32i.d or lu52i.d (psABI v2.30).  The sequence may cross a page
-+	 * boundary, so compute them from the pcalau12i.
-+	 */
-+	if (type == R_LARCH_PCALA64_LO20)
-+		pc -= 8;
-+	else if (type == R_LARCH_PCALA64_HI12)
-+		pc -= 12;
-+
- 	/* Use s32 for a sign-extension deliberately. */
--	s32 offset_hi20 = (void *)((v + 0x800) & ~0xfff) -
--			  (void *)((Elf_Addr)location & ~0xfff);
--	Elf_Addr anchor = (((Elf_Addr)location) & ~0xfff) + offset_hi20;
--	ptrdiff_t offset_rem = (void *)v - (void *)anchor;
-+	offset_hi20 = (void *)((v + 0x800) & ~0xfff) - (void *)(pc & ~0xfff);
-+	anchor = (pc & ~0xfff) + offset_hi20;
-+	offset_rem = (void *)v - (void *)anchor;
+--- a/drivers/gpu/drm/amd/pm/amdgpu_pm.c
++++ b/drivers/gpu/drm/amd/pm/amdgpu_pm.c
+@@ -3259,44 +3259,51 @@ static ssize_t amdgpu_hwmon_show_vddnb_l
+ }
  
- 	switch (type) {
- 	case R_LARCH_PCALA_LO12:
+ static int amdgpu_hwmon_get_power(struct device *dev,
+-				  enum amd_pp_sensors sensor)
++				  enum amd_pp_sensors sensor, u32 *val)
+ {
+ 	struct amdgpu_device *adev = dev_get_drvdata(dev);
+ 	u32 query = 0;
+ 	int r;
+ 
++	if (!val)
++		return -EINVAL;
++
+ 	r = amdgpu_pm_get_sensor_generic(adev, sensor, (void *)&query);
+ 	if (r)
+ 		return r;
+ 
+ 	/* convert to microwatts */
+-	return power_2_mwatt(query) * 1000;
++	*val = power_2_mwatt(query) * 1000;
++
++	return 0;
+ }
+ 
+ static ssize_t amdgpu_hwmon_show_power_avg(struct device *dev,
+ 					   struct device_attribute *attr,
+ 					   char *buf)
+ {
+-	ssize_t val;
++	u32 val;
++	int r;
+ 
+-	val = amdgpu_hwmon_get_power(dev, AMDGPU_PP_SENSOR_GPU_AVG_POWER);
+-	if (val < 0)
+-		return val;
++	r = amdgpu_hwmon_get_power(dev, AMDGPU_PP_SENSOR_GPU_AVG_POWER, &val);
++	if (r)
++		return r;
+ 
+-	return sysfs_emit(buf, "%zd\n", val);
++	return sysfs_emit(buf, "%u\n", val);
+ }
+ 
+ static ssize_t amdgpu_hwmon_show_power_input(struct device *dev,
+ 					     struct device_attribute *attr,
+ 					     char *buf)
+ {
+-	ssize_t val;
++	u32 val;
++	int r;
+ 
+-	val = amdgpu_hwmon_get_power(dev, AMDGPU_PP_SENSOR_GPU_INPUT_POWER);
+-	if (val < 0)
+-		return val;
++	r = amdgpu_hwmon_get_power(dev, AMDGPU_PP_SENSOR_GPU_INPUT_POWER, &val);
++	if (r)
++		return r;
+ 
+-	return sysfs_emit(buf, "%zd\n", val);
++	return sysfs_emit(buf, "%u\n", val);
+ }
+ 
+ static ssize_t amdgpu_hwmon_show_power_cap_generic(struct device *dev,
 
 
