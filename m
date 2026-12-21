@@ -1,66 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874043;
-	b=iCYqPq4hignQYbFzBMXCxcBPdlbhvEOUnxkKdeQiFsEbCsaS5J1A0GnW+RnMY3yPPQYe
-	 JXFLP7n/ZHGRM4RRLmnW9Z/oNCFNrTiEUdVU2BXdxNdsJe591ZnYKOTTKOCD1xYakhYba
-	 dw0YjK/mQccTyJS4TUFfO8eC3zuoE45MCSyCHlMvti9rx82jCbqomcXyiCu2UGMC2LyJW
-	 pthr1AXR9lJkozZXzudeJNxRINgjlr+287rmJC8V3dARqwMC3F1dukoUZL9aAQN8yalPA
-	 13LIcY+m3hTDCT3om8iMm6+h/b1oCXU1Rio4/Sr51SWgFIYA3pLJx51KKEU2kFxTnUQ==
+	t=1797874045;
+	b=C+ZpsFT9vLH8ceBEXjlSTDplFUYivRB2AG7Qm3GCNED+cA/Q8TTBDoj1lYP0cYQDA0Gs
+	 pCugglofH6oky+MP0QZBPTf+5+0Cc6Bskxv2g+oExYHfEklfcMR5muo/YoBW6MJR8UrUP
+	 CMrAVIskndGcXMVgOSaHiOWdB0wxZl+nLJFk3LP62Jy4s5n6WVTngRaIm5mYkeZuNFIs8
+	 ihghLL5o4lypl9eE7wsBv7fCkwOoPongeRqErIQcxZZW5r2BDEGnj/9tTxyR45hjBC7HK
+	 +O/HBS0xmQhCm4S56FKal1zAR0ByT4F4ro8cE+u82jC0sXAPql8SxEGyy8OfwzocQAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874043;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874045;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=JCZHRG9L8u1yAjII6VACHrIZS+gu5oY7CYpJ5BpDFXc=;
-	b=4TmAuP0zViIlM+ud5SJvJ3TKAYZbq20AxXaWv9bqB+u5GfGf/YC48iDRMbHC5bpP19cq
-	 gycJ5CC/MzUKpIB7aujv84L+7lfkKJdyYNF19N3R5tmJYx3FzdFfNPPYeoqKoVxHqBO51
-	 qi2yivCD3eFS088k9R+C4tEBBiQpiKmiyydGvZm1sykfXTB4EfUN7DstLqJweRlLuRtqj
-	 zVODlNRghEPoNFuqhSm0y7lYdgc3YAbUJJ+fZPiercjH2RVjsB1N0YNAheguxhAfpeRcJ
-	 xcIKyjEjVzVsCGJt+HuTKGDrurBuN2Q2Z1WjIFG/8u02qCf8iWMPl/zkawkwoX8sMzg==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=3rfzttj/h5iGkKrZLAnSRpkmFKbyn9z1YuxXAP1St+A=;
+	b=LnBN+Xi8njlhT2MjBItrlxoZtYGkPoWmXNuJG3ZrZbUERvTdo8HpwXyBqrQVd8Oq4uMj
+	 bJDlO90YHoAyT8zANaQ/qGGFgGvP3q3Fnh9j2pjikR6UdogW5qUn/XULmBoPUvqpg+Whn
+	 tHWrzPS4azjVj/VzF+EK8qIcM9MWoAQ7OseC1aRJkyb7kQBciMZP5GLo8rTobNaQdYkeW
+	 zd8xyIJ9RL29QisBZuk0A1Vb9HzAcM8+ywU0avuRo9xlzWoybi0eCcgRoybvNjl0GH4Dx
+	 9Hcobx6Ril7dC7klLOEUcqjULu1tDMTg8wW7/Qi5gqzkEbKDCUxCewnRRhLupPc59RA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Jvsmz/kO";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJU7W4QP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8D8E60DBD49;
-	Mon, 21 Dec 2026 17:27:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F81F60DBD62;
+	Mon, 21 Dec 2026 17:27:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jvsmz/kO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C65891F000E4;
-	Mon, 21 Dec 2026 17:27:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJU7W4QP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E88D81F000DA;
+	Mon, 21 Dec 2026 17:27:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874043;
-	bh=JCZHRG9L8u1yAjII6VACHrIZS+gu5oY7CYpJ5BpDFXc=;
+	s=k20260515; t=1797874045;
+	bh=3rfzttj/h5iGkKrZLAnSRpkmFKbyn9z1YuxXAP1St+A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Jvsmz/kOLzc4dRNiHA8ZdSajm0+zytVoAdNu4T+EN4AlHdxhequAEniOcWpI+AzDJ
-	 bFHBwgWPVKN9HihncDH4jSy+u/QsUaTgrvVExoZtagxCdCwEiviAMjZpFvC02snctg
-	 cq4ARNFrG0EXiWNK0m7vU7h9PO3VEv+WGTGwAllUcjCdWy5s6BMGnz33aQCtn9dsKs
-	 u7qoOWlFxDi5iDmZNTpzw5zi6EfyY/wTiIAwGOH/8XQzix6RZI6ixl9ze+ZylpAdRQ
-	 3LNgBiwNqLvB98g9+pzQpB9dgRpU7phzbM/cs4E4diqEqhQI6ecyPoF01NSOS9LCO/
-	 rG57/89aW5BaA==
+	b=KJU7W4QPLjCcaV/X8R3j1WvpWBWn+w1xBvVG6mHxxJldIjdABqRds+FlVCG7ERlGv
+	 LbSvEpG2KAvdEvdkAIPu8KSyzQRrx44pHb252ONgjwUDhCXxnum82uKbSxrEY0I87t
+	 PJ+Igmbt3yzsh93hUDnqcKYy0Y78OuJT9gLzuZa+zbjAeu5fuRApfrd741ZZT0Mr+g
+	 ZZkWQ1d5eqNwhiaNTFdThFY30bOmushYGM/tFgJFVI2j/9M3v0LcDAGWVFuNHR0kRa
+	 /YLP5fmn6elafeXoOJ/io6OsTc64lo8cPL/z2fpCKL/yxwDjdM32GfnfpmPJpQa2Go
+	 B1xpwj4LrgKlQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jeff Chen <jeff.chen_1@nxp.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Zhang Heng <zhangheng@kylinos.cn>,
+	Roman Maidanovych via B4 Relay <devnull+devuarpd.gmail.com@kernel.org>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	amitkarwar@gmail.com,
-	ganapathi017@gmail.com,
-	sharvari.harisangam@nxp.com,
-	huxinming820@gmail.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] wifi: mwifiex: validate GET_HW_SPEC TLV lengths before parsing
-Date: Mon, 21 Dec 2026 11:56:03 -0500
-Message-ID: <20261221171316.1184659-448-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Fix DAC binding for Lenovo Legion Pro 7 16ARX8H
+Date: Mon, 21 Dec 2026 11:56:04 -0500
+Message-ID: <20261221171316.1184659-449-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,256 +69,361 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jeff Chen <jeff.chen_1@nxp.com>
+From: Zhang Heng <zhangheng@kylinos.cn>
 
-[ Upstream commit fbcdcc450c47b2dbc0e3c790a40071e7485bb68c ]
+[ Upstream commit df6cc85923d96381a24f2a24ac2cb6ac92220a8e ]
 
-Validate TLV lengths before accessing TLV payloads in
-mwifiex_ret_get_hw_spec().
+The Lenovo Legion Pro 7 16ARX8H (SSID 17aa:38a7) uses the TAS2781
+I2C DAC. The generic ALC287_FIXUP_TAS2781_I2C quirk assumes two
+speakers (0x14 and 0x17). It forcibly binds 0x14 to DAC 0x02, and
+binds 0x17 and 0x21 to DAC 0x03.
 
-Signed-off-by: Jeff Chen <jeff.chen_1@nxp.com>
-Link: https://patch.msgid.link/20261012123624.3147417-3-jeff.chen_1@oss.nxp.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+However, this machine only has 0x17 as the speaker and lacks 0x14,
+which leads to incorrect DAC binding. To fix this, chain the
+alc295_fixup_asus_dacs() fixup before the generic quirk to ensure
+the correct DAC routing for this hardware layout.
+
+Tested-by: Roman Maidanovych via B4 Relay <devnull+devuarpd.gmail.com@kernel.org>
+Link: https://bugzilla.kernel.org/show_bug.cgi?id=221735
+Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20261104100427.474270-1-zhangheng@kylinos.cn
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Verdict for v7.3.6: YES.** The patch fixes a parser that can walk out
-of bounds without limit on a malformed firmware response. It is 12
-lines, applies cleanly, and its companion patch 1/2 is already in 7.3.6.
+**Backport `df6cc85923d9` to the checked-out `v7.3.6` tree.** Its
+Realtek driver still assigns the Legion’s speaker and headphone pins to
+the same DAC. A user showed that this can leave both outputs nearly
+silent after a headphone plug/unplug cycle. On the affected hardware,
+the minimal patch gave each output its own DAC and volume control. All
+three hunks apply cleanly to `v7.3.6`, and the patched codec source
+compiled successfully. [Hardware
+report](https://bugzilla.kernel.org/show_bug.cgi?id=221735#c1) ·
+[Hardware test](https://bugzilla.kernel.org/show_bug.cgi?id=221735#c12)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject.** Record: [wifi: mwifiex] [validate] TLV lengths in the
-  GET_HW_SPEC response are checked before the payloads are read.
-- **1.2 Tags.** Record: only the author's SoB (Jeff Chen, NXP), `Link:`
-  to patch 2/2 of the v2 series, and Johannes Berg's SoB as the wireless
-  maintainer. No Reported-by, Tested-by, Reviewed-by, Fixes: or Cc:
-  stable.
-- **1.3 Body.** Record: a single sentence, "Validate TLV lengths before
-  accessing TLV payloads in mwifiex_ret_get_hw_spec()". It names no
-  symptom and no trigger.
-- **1.4 Hidden fix?** Record: yes. It is a hardening patch, but it
-  closes a real out-of-bounds read (see 2.3). The cover letter says v2
-  split this out of the hotfix patch and made it a generic length check.
+- **1.1 Record:** Subsystem `ALSA: hda/realtek`. Action `Fix`. The
+  stated intent is to correct DAC binding on the Lenovo Legion Pro 7
+  16ARX8H with codec subsystem ID `17aa:38a7`.
+- **1.2 Record:** `Tested-by` Roman Maidanovych via B4 Relay
+  `<devnull+devuarpd.gmail.com@kernel.org>`. `Signed-off-by` Zhang Heng
+  `<zhangheng@kylinos.cn>` and Takashi Iwai `<tiwai@suse.de>`. The two
+  `Link` trailers point to the bug report and original submission. There
+  are no `Fixes`, `Reported-by`, `Reviewed-by`, `Acked-by`, or stable
+  `Cc` trailers. [Bug
+  221735](https://bugzilla.kernel.org/show_bug.cgi?id=221735) ·
+  [Original submission](https://patch.msgid.link/20261104100427.474270-
+  1-zhangheng@kylinos.cn)
+- **1.3 Record:** The message identifies a hardware-layout mismatch. The
+  generic fixup assigns DAC `0x02` to speaker pin `0x14` and DAC `0x03`
+  to both `0x17` and `0x21`. This machine uses only `0x17` for its
+  speaker. The message supplies no affected version, crash trace, or
+  detailed playback symptom. The linked report supplies the playback
+  evidence. [Reporter’s
+  diagnosis](https://bugzilla.kernel.org/show_bug.cgi?id=221735#c1)
+- **1.4 Record:** This is an explicit functional fix. Its significance
+  is that a desktop mixer can attenuate both physical outputs through
+  their shared DAC. [Reporter’s mixer and codec
+  observations](https://bugzilla.kernel.org/show_bug.cgi?id=221735#c1)
 
-## Phase 2: Diff analysis
+### Phase 2 — Diff
 
-- **2.1 Scope.** Record: one file (`cmdevt.c`), +12/-0, one function
-  (`mwifiex_ret_get_hw_spec()`). A surgical single-file fix.
-- **2.2 What each hunk does.** Record:
-  - Hunk 1 declares `int tlv_len`.
-  - Hunk 2 computes `tlv_len = 4 + tlv->len` and leaves the loop if it
-    exceeds `left_len`. The `TLV_TYPE_API_REV` case is skipped if
-    `tlv_len < sizeof(hw_spec_api_rev)` (8 bytes).
-  - Hunk 3 skips `TLV_TYPE_MAX_CONN` if `tlv_len <
-    sizeof(hw_spec_max_conn)` (6 bytes).
-- **2.3 Bug mechanism.** Record: out-of-bounds read.
-  - The loop is `while (left_len > sizeof(struct
-    mwifiex_ie_types_header))`, where `left_len` is an `int` and
-    `sizeof` is a `size_t`.
-  - Each pass subtracts `tlv->len + 4` without checking it against what
-    is left. One TLV whose `len` is larger than the remaining bytes
-    makes `left_len` negative.
-  - In the comparison the negative value converts to a huge unsigned
-    number, so the condition stays true. `parsed_len` keeps growing and
-    `tlv` walks far past the response buffer. The likely end is an oops.
-  - A second, smaller problem: a short API_REV or MAX_CONN TLV is read
-    as the full struct. That reads a few bytes past the TLV.
-  - The new check keeps `left_len >= 0`, so the signed/unsigned trap can
-    no longer fire.
-- **2.4 Fix quality.** Record: obviously correct.
-  - The `break` before the switch exits the while loop. The `break`s
-    inside the cases only exit the switch, and `parsed_len` then
-    advances normally.
-  - `hw_spec_fw_hotfix_ver` is also 8 bytes, so the API_REV size check
-    covers the hotfix read too.
-  - Regression risk is very low. Only malformed TLVs are skipped, and
-    the defaults stay in place.
+- **2.1 Record:** One file, `sound/hda/codecs/realtek/alc269.c`, with
+  **8 insertions and 1 deletion**. The three hunks touch an enum,
+  `alc269_fixups[]`, and `alc269_fixup_tbl[]`. No function body changes.
+- **2.2 Record:** Hunk 1 appends the private ID
+  `ALC287_FIXUP_TAS2781_I2C_DAC`. Hunk 2 defines it using the existing
+  `alc295_fixup_asus_dacs()` callback and the existing TAS2781 chain.
+  Hunk 3 switches the `17aa:38a7` codec entry to that ID, in its
+  existing position ahead of the shared PCI ID `17aa:386f`. [Local quirk
+  table](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8377)
+- **2.3 Record:** The code establishes an important detail about
+  execution order. `.chained_before = true` makes the dispatcher execute
+  the **generic TAS2781 chain first**. Its ThinkPad callback installs
+  the shared-DAC preferences. The outer callback then replaces them with
+  speaker `0x17 → 0x02` and headphone `0x21 → 0x03` during `PRE_PROBE`.
+  This last assignment is the one the output parser reads.
+  [Dispatcher](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:793)
+  · [Generic mapping](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/alc269.c:2784) · [Replacement
+  mapping](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:2507)
+- **2.4 Record:** The patch preserves TAS2781 amplifier setup and the
+  headset fixups. Its regression risk is low because it changes one
+  codec match and uses an existing routing callback. The material risk,
+  incorrect speaker or headphone behavior after switching outputs, was
+  exercised on the target hardware. [Hardware
+  test](https://bugzilla.kernel.org/show_bug.cgi?id=221735#c12)
 
-## Phase 3: Git history
+### Phase 3 — Git history
 
-- **3.1 Blame.** Record: the TLV loop comes from 7f445d0435017
-  ("mwifiex: parse API version from FW"), first in v3.15. 86cffb2c0a59d
-  and 982d7287f8dad (both v5.8) extended it. It is old code and present
-  in this tree.
-- **3.2 Fixes: tag.** Record: none. The real origin is 7f445d0435017,
-  which this tree contains.
-- **3.3 File history.** Record: the only mwifiex commit in v7.3..HEAD is
-  0b1b52851e301 (upstream 958f20d5aa0aa), which is patch 1/2 of this
-  same series. This patch sits on top of it, adding the size checks to
-  the `FW_HOTFIX_VER_ID` case it created.
-- **3.4 Author.** Record: Jeff Chen at NXP, the vendor of the hardware.
-  NXP actively maintains mwifiex and nxpwifi.
-- **3.5 Dependencies.** Record: the only prerequisite is patch 1/2,
-  already here. `git diff fbcdcc450c47b~1 HEAD -- cmdevt.c` is empty and
-  `git apply --check` passes. It applies cleanly on its own.
+- **3.1 Record:** `git blame` attributes the `38a7` codec match to
+  `d35dfb6329ac`. That commit selected the TI amplifier quirk for this
+  model, bringing the generic DAC preferences with it. Ancestry checks
+  place the entry in `v7.2-rc4` and outside `v7.2-rc3`. Its first
+  mainline release was `v7.2`. This dates the specific codec match under
+  review.
+- **3.2 Record:** The candidate has no `Fixes` trailer. Inspection of
+  the introducing diff and an ancestry check independently confirm that
+  `d35dfb6329ac` is in local `HEAD`.
+- **3.3 Record:** The related local commit `7e77c09e23da` reordered the
+  `38a7` and `38a8` entries. Its diff kept both on the generic TAS2781
+  quirk. The recent file history showed other machine-specific fixes.
+  The candidate was submitted as patch 1 of 3.
+- **3.4 Record:** Zhang Heng is a recurring contributor to this driver.
+  The path-limited author history includes the Legion table reorder and
+  several other codec quirks. `MAINTAINERS` lists Takashi Iwai, the
+  final signatory, and Jaroslav Kysela as sound maintainers. [Local
+  maintainer entry](/home/sasha/linux-cve/MAINTAINERS:25610)
+- **3.5 Record:** The codec match, DAC callback, TAS2781 chain, and
+  `chained_before` dispatcher semantics are all present locally. Patch 1
+  stands alone. Patch 2 consumes the ID introduced by patch 1 for a
+  second codec ID. [Patch 2 diff](https://linux.googlesource.com/linux/k
+  ernel/git/torvalds/linux/+/994cd0af4dcd1ae34c990deb06079d7b1e30a1da)
 
-## Phase 4: Mailing list
+### Phase 4 — Mailing list and hardware report
 
-- **4.1 Discussion.** Record: b4 dig found `[PATCH wireless-next v2
-  2/2]`, 20261012123624.3147417-3. v2 is the version that was applied.
-  All review comments were on 1/2 (Francesco Dolcini on cast style;
-  Johannes noting it was already applied). There were no objections to
-  2/2 and no NAKs.
-- **4.2 Recipients.** Record: linux-wireless, Brian Norris, Johannes
-  Berg and Francesco Dolcini, i.e. the mwifiex reviewers.
-- **4.3 Bug report.** Record: none. The problem was found by code
-  inspection.
-- **4.4 Series.** Record: two patches, and 1/2 is already in 7.3.6.
-- **4.5 Stable discussion.** Record: none found. As precedent, 7.2.y
-  took several sibling mwifiex fixes that validate firmware data the
-  same way: "validate scan response extents", "validate action frame
-  fixed fields", and "bound the pairwise-cipher OUI walk".
+- **4.1 Record:** `b4 dig` matched the exact patch ID. `b4 dig -a` found
+  one posted revision, v1, dated November 4, 2026. Earlier prototypes
+  were exchanged in Bugzilla. The four-message mailing-list thread
+  contains the three submissions and Iwai’s acceptance, with no
+  objection, requested change, or explicit stable nomination. [Submissio
+  n](https://patch.msgid.link/20261104100427.474270-1-
+  zhangheng@kylinos.cn) · [Maintainer
+  reply](https://lkml.iu.edu/hypermail/linux/kernel/2611.0/11154.html)
+- **4.2 Record:** `b4 dig -w` identified Iwai, Kysela, the Realtek
+  contact `kailang@realtek.com`, `linux-sound`, `linux-kernel`, Zhang
+  Heng, and Roman Maidanovych. Iwai replied. Maidanovych supplied the
+  hardware test. [Discussion thread](https://lore-
+  kernel.gnuweeb.org/lkml/87zevou09a.wl-tiwai%40suse.de/T/)
+- **4.3 Record:** One hardware tester is documented. With the generic
+  quirk active, the reporter observed nearly silent headphones and both
+  outputs stuck at low volume after jack switching. A newer PipeWire
+  profile avoided the audible failure on their setup, although the
+  shared routing persisted. On `7.3.1`, the reporter tested the minimal
+  DAC change and supplied the resulting codec connections: `0x17 →
+  0x02`, `0x21 → 0x03`. Independent mixer controls, repeated
+  plug/unplug, speaker playback, and desktop volume keys worked. The
+  report separately tracks TAS2781 runtime-suspend trouble. [Original
+  symptom](https://bugzilla.kernel.org/show_bug.cgi?id=221735#c1) ·
+  [PipeWire
+  qualification](https://bugzilla.kernel.org/show_bug.cgi?id=221735#c5)
+  · [Final test and codec
+  dump](https://bugzilla.kernel.org/show_bug.cgi?id=221735#c12)
+- **4.4 Record:** Patch 2 extends the new quirk to `17aa:38a8`. Patch 3
+  addresses boot-time pop noise on an ASUS PRIME B650M-K in `alc662.c`.
+  Neither is needed for the `38a7` correction. [Series
+  thread](https://lore-kernel.gnuweeb.org/lkml/87zevou09a.wl-
+  tiwai%40suse.de/T/)
+- **4.5 Record:** Stable-list archive searches found discussion of the
+  earlier amplifier-selection fix. Searches for this DAC fix found no
+  separate stable-specific nomination, rejection, or technical
+  objection. That is limited to the archive results retrieved. [Earlier
+  stable-list discussion](https://lore-kernel.gnuweeb.org/stable/2026071
+  2213708.1835469-1-damien.laine@gmail.com/)
 
-## Phase 5: Code semantics
+### Phase 5 — Code semantics
 
-- **5.1 Function.** Record: `mwifiex_ret_get_hw_spec()`.
-- **5.2 Callers.** Record: `mwifiex_process_sta_cmdresp()` in
-  `sta_cmdresp.c:1226`, which answers the `HostCmd_CMD_GET_HW_SPEC` that
-  `mwifiex_sta_init_cmd()` sends at init (`sta_cmd.c:2406`).
-- **5.3 Callees.** Record: it only parses `resp` and stores values in
-  `adapter`.
-- **5.4 Reachability.** Record: runs once per device init. The input
-  comes from the firmware, or from the device in the USB case. `usb.c`
-  caps the command skb at 2048 bytes, but `resp->size` and every
-  `tlv->len` come from the device. Unprivileged local users cannot reach
-  it; a malicious USB device or buggy firmware can.
-- **5.5 Similar patterns.** Record: matches the other mwifiex bounds
-  fixes listed in 4.5.
+- **5.1 Record:** The candidate changes no functions. The decisive
+  existing callbacks are `tas2781_fixup_tias_i2c()`,
+  `alc285_fixup_thinkpad_x1_gen7()`, and `alc295_fixup_asus_dacs()`.
+- **5.2 Record:** `alc269_probe()` passes the model and quirk tables to
+  `snd_hda_pick_fixup()`, then invokes `snd_hda_apply_fixup(PRE_PROBE)`
+  before parsing the outputs. `__snd_hda_apply_fixup()` dispatches the
+  callbacks through the selected table entry. This is codec
+  initialization. [Probe](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/alc269.c:9458) · [Callback
+  dispatch](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:811)
+- **5.3 Record:** The TAS2781 callback calls `comp_generic_fixup()` for
+  the `TIAS2781` I²C component. The ThinkPad callback allows DACs `0x02`
+  and `0x03` for pin `0x17` and supplies its default preferences. The
+  outer callback assigns a static preference table. The generic parser
+  reads those pairs through `get_preferred_dac()` during
+  `try_assign_dacs()`. [Component setup](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/alc269.c:3292) · [DAC
+  selection](/home/sasha/linux-cve/sound/hda/codecs/generic.c:1392)
+- **5.4 Record:** The HDA driver binds the ALC287 to `alc269_probe()`.
+  The selected fixup runs before `alc269_parse_auto_config()` calls into
+  the generic parser. Users encounter the resulting routing through
+  ordinary playback, volume adjustment, and headphone switching. [Codec
+  registration](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/alc269.c:9550) · [User
+  observations](https://bugzilla.kernel.org/show_bug.cgi?id=221735#c1)
+- **5.5 Record:** The local ASUS UX430UA quirk already uses the same DAC
+  callback. The adjacent Legion `38a8` entry uses the generic mapping in
+  this checkout and is addressed separately upstream. [Existing callback
+  use](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8010) ·
+  [Sibling patch](https://linux.googlesource.com/linux/kernel/git/torval
+  ds/linux/+/994cd0af4dcd1ae34c990deb06079d7b1e30a1da)
 
-## Phase 6: Local tree
+### Phase 6 — Local-tree applicability
 
-- **6.1 Buggy code present?** Record: yes, in `cmdevt.c` lines 1556-1636
-  at v7.3.6, and it has been there since v3.15.
-- **6.2 Backport difficulty.** Record: applies cleanly; the file is
-  identical to the upstream parent.
-- **6.3 Related fixes?** Record: the upstream commit fbcdcc450c47b is
-  not an ancestor of HEAD, and no other fix for this loop is here.
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
+  `1a0388846138`. The top-level Makefile agrees. The local `38a7` entry
+  still points directly to `ALC287_FIXUP_TAS2781_I2C`. [Local
+  source](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8377)
+- **6.2 Record:** `git apply --check --verbose` accepted all three
+  upstream hunks with line offsets only. I also applied the diff to a
+  temporary copy of the exact `HEAD` source and compiled `alc269.o`
+  against this checkout. No backport adjustment was needed.
+- **6.3 Record:** The local history contains the earlier amplifier match
+  and table reorder. Inspection of the active chain confirms that the
+  shared-DAC mapping remains effective. No equivalent correction was
+  found.
 
-## Phase 7: Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Subsystem.** Record: Marvell/NXP WiFi driver (SDIO, PCIe, USB),
-  PERIPHERAL but widely used: Chromebooks, i.MX boards, Surface devices.
-- **7.2 Activity.** Record: active; it is getting a steady run of
-  hardening fixes.
+- **7.1 Record:** ALSA HD-audio, Realtek ALC269-family driver for the
+  ALC287 codec. **PERIPHERAL** for impact scope: this change targets a
+  single laptop codec SSID. [Codec table](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/alc269.c:8377)
+- **7.2 Record:** The subsystem is active. The last 20 local commits
+  under `sound/hda/codecs/realtek/` include November fixes for speaker
+  output, microphones, codec initialization, and mute LEDs.
 
-## Phase 8: Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1 Who is affected.** Record: mwifiex hardware users.
-- **8.2 Trigger.** Record: a malformed TLV in the GET_HW_SPEC response,
-  from buggy firmware or a malicious USB device. It is not triggerable
-  by unprivileged users.
-- **8.3 Failure mode.** Record: an out-of-bounds read with no upper
-  limit during probe, so a likely oops. Severity HIGH, though the
-  trigger is unlikely.
-- **8.4 Risk-benefit.** Record: the benefit is moderate (robustness
-  against untrusted device input). The risk is very low (12 lines of
-  pure bounds checks). The ratio favours backporting.
+- **8.1 Record:** The affected population is owners of the Lenovo Legion
+  Pro 7 16ARX8H reporting **codec** SSID `17aa:38a7`, using the Realtek
+  HDA driver and TAS2781 I²C speaker support. The shared **PCI** SSID
+  `17aa:386f` alone does not identify this hardware. [Reported hardware
+  identifiers](https://bugzilla.kernel.org/show_bug.cgi?id=221735#c0)
+- **8.2 Record:** The wrong preferences are installed at codec probe. An
+  ordinary desktop user can encounter the audible failure by switching
+  between headphones and speakers with a mixer profile that attenuates
+  the shared control. The reporter also verified that the symptom
+  depends on mixer policy.
+  [Trigger](https://bugzilla.kernel.org/show_bug.cgi?id=221735#c1) ·
+  [Profile-dependent
+  behavior](https://bugzilla.kernel.org/show_bug.cgi?id=221735#c5)
+- **8.3 Record:** **MEDIUM severity.** The documented failure is loss of
+  usable audio and volume control on the affected device. The hardware
+  test confirms independent controls and working playback after the
+  change. [Test
+  results](https://bugzilla.kernel.org/show_bug.cgi?id=221735#c12)
+- **8.4 Record:** **High benefit for affected users, low regression
+  risk.** The patch corrects the topology in the driver, preserves
+  amplifier initialization, and confines the new routing to one codec
+  match. The tester exercised both outputs and the transition between
+  them. [Tested
+  patch](https://bugzilla.kernel.org/attachment.cgi?id=311351)
 
-## Phase 9: Synthesis
+### Phase 9 — Synthesis
 
-**9.1 Evidence.**
-- For: a real OOB read (the signed/unsigned loop never ends once
-  `left_len` goes negative); a small fix that is obviously correct;
-  written by the hardware vendor and applied by the subsystem
-  maintainer; its companion 1/2 is already in this tree; applies
-  cleanly; 7.2.y took similar mwifiex hardening.
-- Against: only firmware or the device can trigger it, and nobody has
-  reported hitting it.
+- **9.1 Record:** Evidence for backporting includes the active incorrect
+  mapping in local source, an observed playback failure, a hardware test
+  with before-and-after routing, a clean application, and a successful
+  object build. The limiting evidence is that one tester is documented
+  and some userspace profiles mask the symptom. Runtime behavior on the
+  exact `v7.3.6` build was not independently tested.
+- **9.2 Record:** The six requested stable checks give the following
+  results. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
 
-**9.2 Stable rules checklist.**
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Dispatcher order and DAC
+  values agree with the hardware test. |
+  | Real user-visible bug | PASS | The reporter observed nearly silent
+  outputs and ineffective desktop volume control. |
+  | Important issue | PASS | Normal playback can become unusable on the
+  affected hardware. The stable rules expressly include hardware quirks.
+  |
+  | Small and contained | PASS | One file, +8/−1, three hunks, 34 diff
+  lines including standard context and headers. |
+  | No new feature or API | PASS | The patch corrects routing behind
+  existing playback and mixer functionality using a private fixup ID. |
+  | Applies to this tree | PASS | All three hunks applied cleanly and
+  the patched codec object compiled. |
 
-| # | Criterion | Result |
-|---|---|---|
-| 1 | Obviously correct | PASS |
-| 2 | Fixes a real bug | PASS (OOB read) |
-| 3 | Important issue | PASS (possible oops on input from a malicious or
-buggy device) |
-| 4 | Small and contained | PASS (+12 lines) |
-| 5 | No new features or APIs | PASS |
-| 6 | Applies to the local tree | PASS |
+- **9.3 Record:** The applicable stable exception is a **hardware-
+  specific audio-routing quirk** for an existing driver and an existing
+  device match.
+- **9.4 Record:** Backport the candidate as written to `v7.3.6`. The
+  hardware-tested change corrects the local routing defect without a
+  prerequisite patch.
 
-**9.3 Exception category.** Record: none applies; it is a plain bug fix.
+### Verification
 
-## Verification
-
-- [Phase 1] Read the upstream commit fbcdcc450c47b: only SoB and Link
-  tags.
-- [Phase 2] Struct sizes from `fw.h`: header 4, `hw_spec_api_rev` 8,
-  `hw_spec_fw_hotfix_ver` 8, `hw_spec_max_conn` 6. Confirmed the `int
-  left_len` vs `size_t` comparison in the loop.
-- [Phase 3] `git describe HEAD` gives v7.3.6. Blame shows the loop from
-  7f445d0435017 (v3.15), 86cffb2c0a59d and 982d7287f8dad (v5.8).
-- [Phase 3] 0b1b52851e301 in this tree is the backport of 958f20d5aa0aa,
-  patch 1/2.
-- [Phase 3] `git merge-base --is-ancestor fbcdcc450c47b HEAD`: not
-  present.
-- [Phase 4] `b4 dig -a` found a single series (v2) at
-  patch.msgid.link/20261012123624.3147417-3-jeff.chen_1@oss.nxp.com. The
-  thread mbox shows review only on 1/2 and no NAK.
-- [Phase 4] `git log v7.2..stable/linux-7.2.y` on mwifiex shows the
-  sibling validation fixes were backported.
-- [Phase 5] Confirmed the call path through `sta_cmdresp.c:1226` and
-  `sta_cmd.c:2406`. Confirmed the USB 2048-byte cap in `usb.c:72`.
-- [Phase 6] `git apply --check` is clean, and the `cmdevt.c` diff from
-  the upstream parent to HEAD is empty.
-- UNVERIFIED: whether any shipped firmware actually sends malformed
-  GET_HW_SPEC TLVs.
-- UNVERIFIED: a crash was not reproduced; the oops is inferred from
-  reading the code.
-
-The fix is small and obviously correct, applies cleanly, and fixes an
-out-of-bounds read on data from the firmware or device in code that has
-been there since v3.15.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located `df6cc85923d96381a24f2a24ac2cb6ac92220a8e` by a path-
+limited subject search. Read its full message and all five trailers. |
+| 2 | Read `git show --numstat` and the complete diff. Checked both DAC
+tables, the TAS2781 chain, and the dispatcher’s `chained_before`
+implementation. |
+| 3 | Ran focused `git blame`, inspected the introducing and reorder
+diffs, and checked ancestry against `HEAD` and release tags. Reviewed
+path-limited file, function-name, and author history and the local
+`MAINTAINERS` entry. |
+| 4 | Ran `b4 dig`, `-a`, `-w`, and `-m`. Read all four archived
+messages. Direct web fetches and some archive queries failed. The saved
+mbox, alternate lore archives, and Bugzilla REST API supplied the
+thread, report, comments, and attachment. Compared the tested attachment
+with the upstream diff: **all nine added or removed lines are
+identical**. |
+| 5 | Used `git grep` and source inspection to trace codec registration,
+probe, SSID lookup, fixup dispatch, component setup, output parsing, DAC
+selection, and sibling uses. An initial generic-parser path lookup
+missed; the implementation was verified in `sound/hda/codecs/generic.c`.
+|
+| 6 | Verified `HEAD`, the Makefile version, the target file’s agreement
+with `HEAD`, and local history. Dry-run application passed. An isolated
+build of the patched `alc269.o` produced an x86-64 relocatable object. |
+| 7 | Read the codec and side-codec Kconfig and Makefiles and the latest
+20 path-limited Realtek subsystem commits. |
+| 8 | Cross-checked the scope, trigger, and severity against the local
+match logic and Bugzilla comments 1, 5, 7, and 12. The reporter
+explicitly separated the runtime-suspend problem from the DAC test. |
+| 9 | Checked the local stable rules, upstream ancestry, diff size,
+prerequisites, and test evidence. **Unverified:** a hardware run on
+exactly `v7.3.6` and the number of affected users beyond the documented
+tester. |
 
 **YES**
 
- drivers/net/wireless/marvell/mwifiex/cmdevt.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ sound/hda/codecs/realtek/alc269.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/marvell/mwifiex/cmdevt.c b/drivers/net/wireless/marvell/mwifiex/cmdevt.c
-index 268a795db4867..6e04d7da62179 100644
---- a/drivers/net/wireless/marvell/mwifiex/cmdevt.c
-+++ b/drivers/net/wireless/marvell/mwifiex/cmdevt.c
-@@ -1494,6 +1494,7 @@ int mwifiex_ret_get_hw_spec(struct mwifiex_private *priv,
- 	struct hw_spec_max_conn *max_conn;
- 	u16 resp_size, api_id;
- 	int i, left_len, parsed_len = 0;
-+	int tlv_len;
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 82828e4b356fb..4372b8b03fb03 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -4545,6 +4545,7 @@ enum {
+ 	ALC256_FIXUP_IPASON_SMARTBOOK_S1,
+ 	ALC256_FIXUP_ASUS_SPEAKER_COEFS,
+ 	ALC245_FIXUP_MINISFORUM_V3_MIC_NO_PRESENCE,
++	ALC287_FIXUP_TAS2781_I2C_DAC,
+ };
  
- 	adapter->fw_cap_info = le32_to_cpu(hw_spec->fw_cap_info);
- 
-@@ -1559,8 +1560,16 @@ int mwifiex_ret_get_hw_spec(struct mwifiex_private *priv,
- 		left_len = resp_size - sizeof(struct host_cmd_ds_get_hw_spec);
- 		while (left_len > sizeof(struct mwifiex_ie_types_header)) {
- 			tlv = (void *)&hw_spec->tlvs + parsed_len;
-+			tlv_len = sizeof(*tlv) + le16_to_cpu(tlv->len);
-+
-+			if (tlv_len > left_len)
-+				break;
-+
- 			switch (le16_to_cpu(tlv->type)) {
- 			case TLV_TYPE_API_REV:
-+				if (tlv_len < sizeof(struct hw_spec_api_rev))
-+					break;
-+
- 				api_rev = (struct hw_spec_api_rev *)tlv;
- 				api_id = le16_to_cpu(api_rev->api_id);
- 				switch (api_id) {
-@@ -1613,6 +1622,9 @@ int mwifiex_ret_get_hw_spec(struct mwifiex_private *priv,
- 				}
- 				break;
- 			case TLV_TYPE_MAX_CONN:
-+				if (tlv_len < sizeof(struct hw_spec_max_conn))
-+					break;
-+
- 				max_conn = (struct hw_spec_max_conn *)tlv;
- 				adapter->max_p2p_conn = max_conn->max_p2p_conn;
- 				adapter->max_sta_conn = max_conn->max_sta_conn;
+ /* A special fixup for Lenovo C940 and Yoga Duet 7;
+@@ -7050,6 +7051,12 @@ static const struct hda_fixup alc269_fixups[] = {
+ 		.chained = true,
+ 		.chain_id = ALC285_FIXUP_THINKPAD_HEADSET_JACK,
+ 	},
++	[ALC287_FIXUP_TAS2781_I2C_DAC] = {
++		.type = HDA_FIXUP_FUNC,
++		.v.func = alc295_fixup_asus_dacs,
++		.chained_before = true,
++		.chain_id = ALC287_FIXUP_TAS2781_I2C,
++	},
+ 	[ALC287_FIXUP_ASUS_ALLY_X] = {
+ 		.type = HDA_FIXUP_PINS,
+ 		.v.pins = (const struct hda_pintbl[]) {
+@@ -8556,7 +8563,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	HDA_CODEC_QUIRK(0x17aa, 0x386a, "Lenovo Yoga 7 16IAP7", ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK_PIN),
+ 	HDA_CODEC_QUIRK(0x17aa, 0x386e, "Legion Y9000X 2022 IAH7", ALC287_FIXUP_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x17aa, 0x386e, "Yoga Pro 7 14ARP8", ALC285_FIXUP_YOGA_SPEAKER2_TO_DAC1),
+-	HDA_CODEC_QUIRK(0x17aa, 0x38a7, "Legion Pro 7 16ARX8H", ALC287_FIXUP_TAS2781_I2C), /* this must match before PCI SSID 17aa:386f below */
++	HDA_CODEC_QUIRK(0x17aa, 0x38a7, "Legion Pro 7 16ARX8H", ALC287_FIXUP_TAS2781_I2C_DAC), /* this must match before PCI SSID 17aa:386f below */
+ 	HDA_CODEC_QUIRK(0x17aa, 0x38a8, "Legion Pro 7 16ARX8H", ALC287_FIXUP_TAS2781_I2C), /* this must match before PCI SSID 17aa:386f below */
+ 	SND_PCI_QUIRK(0x17aa, 0x386f, "Legion Pro 7i 16IAX7", ALC287_FIXUP_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x17aa, 0x3870, "Lenovo Yoga 7 14ARB7", ALC287_FIXUP_YOGA7_14ARB7_I2C),
 -- 
 2.53.0
 
