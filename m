@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868921;
-	b=QUg0n1XBAhpAj5G2ipKddYA/ZR+ramWZbFgl5zNxYvfRrFZUWPPvnkMYjzTzj5EEVD/g
-	 Y62Iol2dJCyc6eTE/jjtJ2cfIZdK5ewHWSKXdKIp3K7BoEpDAFDDMaaR0xD23326mdjEN
-	 oYheHvNmwq3eBgCB79RedpGPIpfXGgFwAvxfjykZA7SdwM4zOmdTUf9sxF+F98vG6KtWJ
-	 eLoMQwaAONUA3OFl3emd31VLQv9FZIfA+F45xGjmmjtfF5ckMcMeByQYVqtibzeKaVpRj
-	 S1zuqvFxk0wcayIbACPJdsXtZh9QgOz728TtENNcKuDoieeyD7UVzXuYetCSoZHuM0g==
+	t=1797868924;
+	b=Swsdlw74Se1aOEK9SSkINr+c5c8OY58bTwqxTrBBPN/cXwAqVHaZz7poapbcK4hvEVlv
+	 NDqjKWfU0uX16H9NUjB/e62BdnK6k9t9Q/bWLBMXcjYMNJmpdwMZ+nVEP9uP0yMYSh6CE
+	 hQ49bKT4bIZPBRAtWOlrbm8IDY5CdtDiQg8cz0HXZnj0s4kZnd5wciUeWTXl6CnWAp4qk
+	 Xevak7qRw7hc8ixywdy9HaK34xrlsQxnfp8r+c2H5IYOyapP/BrwtIt8yiVDLIEph+ZiV
+	 nU7aiQEZjocBRMY9DNtitclzeOVW10QZpa8fU4ojq9Mx7RopnbYgooz7zrirKYY/YCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868921;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868924;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZiXJt43WErQZ0jEwjg5i9+0huNBDQ7Ielr+fykEMVc4=;
-	b=IUJhT63+SS5/4tSY6MocgQk7IOYy9EnP3rBF+zO6AvrJ6DY7DvfoC2ccglsMqteqHHPW
-	 P9cPOq10khoBDVS1jCqbyX0DJWiZDeJauzb3+bneqCJd4K0rjY/Hw4ZYAum0uQWrFOKQP
-	 dLdDI3nrwFWzC+ndVfv6Ha9AxoszpWRiSThMCXqNZm4vcB1NXPKfFG52qAhwWE4iFlZ1/
-	 AN5brL8VE+/IRbIDhratdNUhKsLyrGG+d+0uhTn4sMKn5XqCoHzB+18gIfTau3OJrFHX6
-	 SgDHSnGLv6pmbwqcrEYq71iXEWd1tqyN4Ri+P0EKINeO1Ad5Oep3TwVI/GQfR9N9JMA==
+	bh=cozPUOxAZsdjx/79ULyzjwAaRJgCNzy3XWot+ca6gUg=;
+	b=LSeRKQ8+zmGyEzXO9/JZBZVFHU0+7s8cIl1jcPer+E9mEwe/ruaH3YCokYZXP36F//02
+	 AiKPq3Uvwpr92kZ3MdBltnHgn7J7rUcCXQZR7jmA9Gk8MTdpOYrFj/ABOVTCcdYhTySjC
+	 NUGqT7DbovhGl51QhgnrcIcdPfR2UMP+8LaNIrgqdUWGiG6CoujGiaFmYH/Sv25k8eP7E
+	 MxJ4tquPcNuwdEw7zYOm/0hVCajfzDB0fs6hkp0A+uKyhqW4gkVTJLUrCWbPbQYViFMin
+	 rqyX9AQTyfIweYir9xda0QmGWxZ/0QzH4GN+A8USsfx8+rrgelqIDAd48y5L7DxG0eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MIGNu0E6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="D/ZY5qud";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 525A2606A333;
-	Mon, 21 Dec 2026 16:02:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17A6D606A337;
+	Mon, 21 Dec 2026 16:02:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MIGNu0E6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF4171F000D9;
-	Mon, 21 Dec 2026 16:02:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D/ZY5qud
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B3701F000D9;
+	Mon, 21 Dec 2026 16:02:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868921;
-	bh=ZiXJt43WErQZ0jEwjg5i9+0huNBDQ7Ielr+fykEMVc4=;
+	s=korg; t=1797868923;
+	bh=cozPUOxAZsdjx/79ULyzjwAaRJgCNzy3XWot+ca6gUg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MIGNu0E6KZn6NMGNxFuA6AUUjeWn1c9z0R1kb4YHjcSuj1dCa7UKe6tNSnZCq3MhK
-	 cvGNhoUwBSl02sZWETAay5YPA9CxMNmPFbVmA+LGJAeDxnNgLfiLI1iQffuMrIUDiS
-	 gYEf3hcc20CTBm91ezA7f8BauujebstG7Z/yJnuo=
+	b=D/ZY5qudTupu1eXiu3Yu5XaR2lsjMpTupkhb7JsvkNcJB8YeV4S7mzW+NgtRMEBFa
+	 FBqkZr309VpeWE1r4GWyV+5IfbQdU6wxfhlzHE2XzARfX86/pwCFwHwY6+p01XVTv5
+	 2GjmIwVRisnAcGnS+k29+0CkxIqN11eQuPdv/pkY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yinjie Yao <yinjie.yao@amd.com>,
-	Ruijing Dong <ruijing.dong@amd.com>,
+	Michael Chen <michael.chen@amd.com>,
+	Alex Sierra <alex.sierra@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 7.3 190/359] drm/amdgpu: clear ring backup pointer on init failure
-Date: Mon, 21 Dec 2026 16:51:30 +0100
-Message-ID: <20261221155110.488253131@linuxfoundation.org>
+Subject: [PATCH 7.3 191/359] drm/amdgpu: send MES limit_single_process change on the scheduler pipe
+Date: Mon, 21 Dec 2026 16:51:31 +0100
+Message-ID: <20261221155110.511335768@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,34 +68,34 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yinjie Yao <yinjie.yao@amd.com>
+From: Michael Chen <michael.chen@amd.com>
 
-commit ae2f68e630bd66053222e7b3400ceed79586b381 upstream.
+commit 987d1bae6fed2e36e068d7ad8fe176165eac8526 upstream.
 
-amdgpu_ring_init() frees ring->ring_backup on error but leaves
-the pointer set. Clear it so a subsequent amdgpu_ring_fini()
-call during error cleanup cannot free the same allocation again.
+MESAPI_MISC__CHANGE_CONFIG was submitted on the KIQ pipe. Force it to
+AMDGPU_MES_SCHED_PIPE, which is the scheduler that enforces
+limit_single_process.
 
-Fixes: 77cc0da39c7c ("drm/amdgpu: track ring state associated with a fence")
-Signed-off-by: Yinjie Yao <yinjie.yao@amd.com>
-Reviewed-by: Ruijing Dong <ruijing.dong@amd.com>
+Signed-off-by: Michael Chen <michael.chen@amd.com>
+Reviewed-by: Alex Sierra <alex.sierra@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 1fe77ae4352dad3841cca7eba06b14d7e08d4147)
+(cherry picked from commit 5b3631cfb2913e817e78ed889f5f3d5fcfff8f0c)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c |    1 +
- 1 file changed, 1 insertion(+)
+ drivers/gpu/drm/amd/amdgpu/mes_v12_1.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
-@@ -375,6 +375,7 @@ int amdgpu_ring_init(struct amdgpu_devic
- 		if (r) {
- 			dev_err(adev->dev, "(%d) ring create failed\n", r);
- 			kvfree(ring->ring_backup);
-+			ring->ring_backup = NULL;
- 			return r;
- 		}
- 		amdgpu_ring_clear_ring(ring);
+--- a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
++++ b/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
+@@ -647,6 +647,8 @@ static int mes_v12_1_misc_op(struct amdg
+ 			MESAPI_MISC__CHANGE_CONFIG_OPTION_LIMIT_SINGLE_PROCESS;
+ 		misc_pkt.change_config.option.bits.limit_single_process =
+ 			input->change_config.option.limit_single_process;
++		/* The scheduler pipe is the one that enforces this. */
++		pipe = AMDGPU_MES_SCHED_PIPE;
+ 		break;
+ 	default:
+ 		DRM_ERROR("unsupported misc op (%d) \n", input->op);
 
 
