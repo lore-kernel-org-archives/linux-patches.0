@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868924;
-	b=Swsdlw74Se1aOEK9SSkINr+c5c8OY58bTwqxTrBBPN/cXwAqVHaZz7poapbcK4hvEVlv
-	 NDqjKWfU0uX16H9NUjB/e62BdnK6k9t9Q/bWLBMXcjYMNJmpdwMZ+nVEP9uP0yMYSh6CE
-	 hQ49bKT4bIZPBRAtWOlrbm8IDY5CdtDiQg8cz0HXZnj0s4kZnd5wciUeWTXl6CnWAp4qk
-	 Xevak7qRw7hc8ixywdy9HaK34xrlsQxnfp8r+c2H5IYOyapP/BrwtIt8yiVDLIEph+ZiV
-	 nU7aiQEZjocBRMY9DNtitclzeOVW10QZpa8fU4ojq9Mx7RopnbYgooz7zrirKYY/YCw==
+	t=1797868926;
+	b=Uyo+y6NiIFoutlB7FItv5sQ4HGXQqbrsVEqWTnqHO2wKLiay3bdytWGdIYL3Qe1TNex7
+	 0lhyg1OCmMqeZYlIiAx32gJsR4mF5MybJs+VMHTNwz4RxNJsSWnlnazyQn/i/GcPCgNPa
+	 yVxgYRVIoQqSbwpTwptjGSt+oyFpErVgqwPrEjyTFWtwKLCivUoT3+AQHu7qx8s3yt7vD
+	 eQeNt8Gxsuf1w1gfIPjxqbyaK3JO5ehAfk5MG1eTWz0N3JzSqkMitsC9Mx+VPKAG8niVI
+	 Uguy01WJPOWyq53s43kCyym5fNKZSvWDoZU/LgdjbiFA4R5lX98XUYyyTmqE3oBBK3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868924;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868926;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cozPUOxAZsdjx/79ULyzjwAaRJgCNzy3XWot+ca6gUg=;
-	b=LSeRKQ8+zmGyEzXO9/JZBZVFHU0+7s8cIl1jcPer+E9mEwe/ruaH3YCokYZXP36F//02
-	 AiKPq3Uvwpr92kZ3MdBltnHgn7J7rUcCXQZR7jmA9Gk8MTdpOYrFj/ABOVTCcdYhTySjC
-	 NUGqT7DbovhGl51QhgnrcIcdPfR2UMP+8LaNIrgqdUWGiG6CoujGiaFmYH/Sv25k8eP7E
-	 MxJ4tquPcNuwdEw7zYOm/0hVCajfzDB0fs6hkp0A+uKyhqW4gkVTJLUrCWbPbQYViFMin
-	 rqyX9AQTyfIweYir9xda0QmGWxZ/0QzH4GN+A8USsfx8+rrgelqIDAd48y5L7DxG0eA==
+	bh=ol1zSb83GTaFU4ol7MvW3wM8wPva3fFhANtJQPwGUH0=;
+	b=tpkEbxTrkp2nYvSB5WNthuoAiLDEz7JIkJqGwHGs+tmQ19rO4pxesmLYOHdJxkhJEDh/
+	 v5bhvmRHf+jPZjET1LNOaQqbkju3NOY3pim2zevzqt4SvkFTKsJIBg166dp7JMR82kwyM
+	 2T+iKnhdkeu1IrUzklp4bJ/JKUROfUWLovrIFBJiJgyR/jRzV2jnQbewbTF/ZsDK55u9F
+	 LGACgerEonUpSeUy5oH9v3PyoKxOgKi1UDMQlASriQtVNJISsI2qrA0LlY+158PQd/wUW
+	 y5QaRgwodA07VV1gE4QJwKjhRl7SZBqqxYN7/N73iTJ1fZwaawSqXjUQ6Zw+vSjBcHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="D/ZY5qud";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PmQVtc0f;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17A6D606A337;
-	Mon, 21 Dec 2026 16:02:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 566FF606A31A;
+	Mon, 21 Dec 2026 16:02:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D/ZY5qud
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B3701F000D9;
-	Mon, 21 Dec 2026 16:02:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PmQVtc0f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B79281F000DA;
+	Mon, 21 Dec 2026 16:02:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868923;
-	bh=cozPUOxAZsdjx/79ULyzjwAaRJgCNzy3XWot+ca6gUg=;
+	s=korg; t=1797868926;
+	bh=ol1zSb83GTaFU4ol7MvW3wM8wPva3fFhANtJQPwGUH0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=D/ZY5qudTupu1eXiu3Yu5XaR2lsjMpTupkhb7JsvkNcJB8YeV4S7mzW+NgtRMEBFa
-	 FBqkZr309VpeWE1r4GWyV+5IfbQdU6wxfhlzHE2XzARfX86/pwCFwHwY6+p01XVTv5
-	 2GjmIwVRisnAcGnS+k29+0CkxIqN11eQuPdv/pkY=
+	b=PmQVtc0fw9NRCYfPhQPpvD9YrO1VK5/aKnJRMQe341irzB++UVe4MeoTdNuGlXrBx
+	 CryYFL8d0jAO1k2+OH302NN7OK1ATiqVQTL8jb3OXJnJd8zCjoiYXtf2w/PC0dWouv
+	 YVlE4NXLNjkZFBcMfxGB1F458c/5euniVMCP/G+o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Michael Chen <michael.chen@amd.com>,
-	Alex Sierra <alex.sierra@amd.com>,
+	Ce Sun <cesun102@amd.com>,
+	Tao Zhou <tao.zhou1@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 7.3 191/359] drm/amdgpu: send MES limit_single_process change on the scheduler pipe
-Date: Mon, 21 Dec 2026 16:51:31 +0100
-Message-ID: <20261221155110.511335768@linuxfoundation.org>
+Subject: [PATCH 7.3 192/359] drm/amdgpu: skip ras error reset in gpu reset only when uniras is enabled
+Date: Mon, 21 Dec 2026 16:51:32 +0100
+Message-ID: <20261221155110.534191063@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,34 +68,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Michael Chen <michael.chen@amd.com>
+From: Ce Sun <cesun102@amd.com>
 
-commit 987d1bae6fed2e36e068d7ad8fe176165eac8526 upstream.
+commit ef3f0c673a9eec71b1a38a18aed15c214f0b875b upstream.
 
-MESAPI_MISC__CHANGE_CONFIG was submitted on the KIQ pipe. Force it to
-AMDGPU_MES_SCHED_PIPE, which is the scheduler that enforces
-limit_single_process.
+Original logic skips RAS error reset whenever GPU reset/RAS recovery.
+Add amdgpu_uniras_enabled() check: skip reset only for uniras enabled;
+non-uniras ASICs still run RAS error reset during GPU reset.
 
-Signed-off-by: Michael Chen <michael.chen@amd.com>
-Reviewed-by: Alex Sierra <alex.sierra@amd.com>
+Commit 4159a0b23147 ("drm/amdgpu: retire MCA support") caused old ASICs UE test failure:
+multiple CE/UE events across blocks. Legacy RAS relied on set_debug_mode
+to decide skip RAS reset, while set_debug_mode is now only for uniras.
+Use amdgpu_uniras_enabled() instead for this condition.
+
+Fixes: 4159a0b23147 ("drm/amdgpu: retire MCA support")
+Signed-off-by: Ce Sun <cesun102@amd.com>
+Reviewed-by: Tao Zhou <tao.zhou1@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 5b3631cfb2913e817e78ed889f5f3d5fcfff8f0c)
+(cherry picked from commit 9b1d13ae325689e75d028ef56b1c8c405d9b9258)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdgpu/mes_v12_1.c |    2 ++
- 1 file changed, 2 insertions(+)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ras.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
-+++ b/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
-@@ -647,6 +647,8 @@ static int mes_v12_1_misc_op(struct amdg
- 			MESAPI_MISC__CHANGE_CONFIG_OPTION_LIMIT_SINGLE_PROCESS;
- 		misc_pkt.change_config.option.bits.limit_single_process =
- 			input->change_config.option.limit_single_process;
-+		/* The scheduler pipe is the one that enforces this. */
-+		pipe = AMDGPU_MES_SCHED_PIPE;
- 		break;
- 	default:
- 		DRM_ERROR("unsupported misc op (%d) \n", input->op);
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ras.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ras.c
+@@ -1493,7 +1493,8 @@ int amdgpu_ras_reset_error_count(struct
+ 		return -EOPNOTSUPP;
+ 
+ 	/* skip ras error reset in gpu reset */
+-	if (amdgpu_in_reset(adev) || amdgpu_ras_in_recovery(adev))
++	if ((amdgpu_in_reset(adev) || amdgpu_ras_in_recovery(adev)) &&
++	     amdgpu_uniras_enabled(adev))
+ 		return -EOPNOTSUPP;
+ 
+ 	if (block_obj->hw_ops->reset_ras_error_count)
 
 
