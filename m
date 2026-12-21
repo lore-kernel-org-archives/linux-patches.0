@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870127;
-	b=nOQuzuEWEtcXsEkLhZ5LXu4kBrL5tdtthjlrSykk2rpcQaE1//crMwLbA04hZXqbVUUu
-	 hinTyQfXJG7E3kWRx2xAH2Oa4szIII7QIPh2cU8qusW/p1mVfPmxVCKHCloGdstzzxF9/
-	 w8mJnx8/bF/BJcAzHDYgXEMKE9w/yjoXFncaElyi++uJbLn1guWSwgQFUq39uGv6gAfEv
-	 ID5UL9LJi40he8nnEXCJlIRx5wdz6tsupRnKCueiwEmDVRQ85fcXnnKdh0mttV2HYyBOM
-	 pFPWB2+ZUhnVZ0Z8v5m4ae5Xh8kpVDvuSRs2flfjkdty0kWlg3PLt74kYqI9rrhYeRA==
+	t=1797870130;
+	b=icYhS6tZFVKNwJbbUjjWx2WZ+wXMS3KWf0RQtSV4g+73S0cgykstcFkhtIF5ggZiQDTr
+	 cg6g3bTlPF4eqmGnIvGOrfC+Yfa9+IeOkaCjdy646YWEDC30vtx2ikwFg/ZhyNcZlDVJE
+	 IDGURO50zbMgJoZQuocYFcpsdMGmLedb0h2hvmR5a4XjQ/cWgTfU1nxV3IuCsVRrJcmCT
+	 OfGsFyf2o3VkgwniU3DXiy5Xv0ouxffMsMlY0vOIGX7/KTkVK7p1S+IxGMx3UEUi7ZNvX
+	 yJV0T5eK9nVmJsamUCrOG1VWMjCY93TwhY6wFeJqFjcpOl9pYIeaanDn5VyxmzSaS5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870127;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870130;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=s1ugmRrOFbllPqBYbP7dwh/U4vn53IWgyongZOYim8g=;
-	b=xNfqR9YE8DFU4x8DSmGga/+pLvy6apT6EMGLLXCLNRISpp04sapHbm+sYuJ5N/ORUcGQ
-	 vGQk5FalY76kVTttOlQ0wMHAGDmwmehQtQOq8gZ1W4VAGEu5BwhDZXC3ZGu2plkY743kJ
-	 1iVNikmu3R6k8i09QVqbTfnP1CcfFzzm1vwHgCVwsqr8df5SxbwzVneVo+HzlVNjQwO9a
-	 H5qNnnmHs5WgdMxcT32R9KaHf2lkuN4G2qfQI8ITkecRhi8VszZy9MH1U6ghrBlyVPRq3
-	 ekIFrebuQsY6LWUOWoOBNuGswB1oi3Cv73VrX2Sz3BwjVl2imFkeujbxZgGQbflcxhg==
+	bh=nqKWrDYPcE2yHWFlveGwMFqfdh0Ub25989gRE5wBI1M=;
+	b=xGQQouy3BCB6eNeiLaaFe0kgg7yYzdTlR786zTqO2UM+NLS/tz62GfzSiDOreznTQot7
+	 V/9z3LNadOcp8hcPrby/PhzOP5k3e1Dgg3a9emXk7mybkyzlnL/xmUEktvFG8BDYCGPxx
+	 OgUlROAqSWb8mwpL2dJu8jcMFyZmGo2uPXMQhDrbEZsEKzrKzStaAhhJDIUIVht0v3odd
+	 IOGWTKSS46Yto9EymRFh48a5+5eDuaHZlhxGzNBJ2Y28tDOIrAGqCtjRO82ZIW252G/ur
+	 R+raBdYK/Xpll7st3DRVX8IqFHi1gOzhVCF/MzQwqNpQQcD92+R4JVkU85iBXN+m64A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gNKSQTVH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="XovRth/B";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0C87606A31A;
-	Mon, 21 Dec 2026 16:22:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69C08606A31A;
+	Mon, 21 Dec 2026 16:22:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gNKSQTVH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BB7F1F000D9;
-	Mon, 21 Dec 2026 16:22:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XovRth/B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A0C91F000D9;
+	Mon, 21 Dec 2026 16:22:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870127;
-	bh=s1ugmRrOFbllPqBYbP7dwh/U4vn53IWgyongZOYim8g=;
+	s=korg; t=1797870130;
+	bh=nqKWrDYPcE2yHWFlveGwMFqfdh0Ub25989gRE5wBI1M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gNKSQTVHMFMQWKJXG/fKpTW1QfPRy7WlnRYxCOFhMrJihGi9wkVRscdICp/OjssIF
-	 +PzNbMHBKUvcJTjWpB3RWQxDeM4NMJlKLISwzE3KNQaUCEkPfxyjIS3vFNpq+xg8QD
-	 dzq7VkNNjS3PRV0RJcwTs1YXtEbQuMKxY7fsWO2o=
+	b=XovRth/Bl6LDW/NvEkBxab1oQkxky+Ut04DyJ/gJOxUMHnb4Iiv9/uQSAQ+3E5sId
+	 EYRP+9YffRpogCccga9SzUtaSXsVD7D/SHN6zre4DVGzOMwfirM1VwTreje68z//lV
+	 dBQHPIw4BDI/pPPxc9CjpfNqaF1fsMF+wRwcIZQk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bart Van Assche <bvanassche@acm.org>,
-	Tomer Maimon <tmaimon77@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
+	Yuanshen Cao <alex.caoys@gmail.com>,
+	Ulf Hansson <ulfh@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 310/336] hwmon: (npcm750-pwm-fan) Allocate persistent IRQ names
-Date: Mon, 21 Dec 2026 16:54:11 +0100
-Message-ID: <20261221155110.586982349@linuxfoundation.org>
+Subject: [PATCH 6.18 311/336] pmdomain: sunxi: support power domain flags for pck600
+Date: Mon, 21 Dec 2026 16:54:12 +0100
+Message-ID: <20261221155110.610187930@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -69,69 +68,104 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Bart Van Assche <bvanassche@acm.org>
+From: Yuanshen Cao <alex.caoys@gmail.com>
 
-[ Upstream commit d6353831588bdc225e0657a2c7b39e540c36dfa1 ]
+[ Upstream commit b462a227d8547d62b1f654bf80b3505a84746b54 ]
 
-npcm7xx_pwm_fan_probe() declares a single stack buffer `char name[20]`,
-formats `"NPCM7XX-FAN-MD%d"` into it on every iteration of the fan
-module loop, and passes that pointer to devm_request_irq(). Because
-request_irq() stores the `devname` pointer directly in `irqaction->name`
-without copying the string, every loop iteration overwrites the buffer
-and returning from npcm7xx_pwm_fan_probe() leaves all eight
-`irqaction->name` pointers dangling on reused stack memory.
+While bringing up the PowerVR GPU on the A733 (Radxa Cubie A7Z), we
+found that one of the GPU power domains must be configured as "always
+on." While the Radxa BSP device tree leaves the GPU power domain nodes
+commented out, the GPU driver code contains traces indicating an "always
+on" requirement [1].
 
-Reading /proc/interrupts or /sys/kernel/irq/<irq>/actions later
-dereferences those dangling stack pointers and exposes corrupted stack
-bytes instead of `"NPCM7XX-FAN-MD0"`..`"NPCM7XX-FAN-MD7"`.
+Currently, sunxi_pck600_desc only supports specifying pd_names. This
+patch introduces sunxi_pck600_pd_desc, which stores both the name and
+its associated flags. This also (more or less) aligns the implementation
+with the existing sun50i PPU handling of always-on domains.
 
-Remove the stack buffer and allocate a persistent per-IRQ string with
-devm_kasprintf() inside the loop, returning -ENOMEM on allocation
-failure. Because devres releases resources in reverse registration
-order, devm_request_irq() frees each IRQ before devres frees the
-corresponding devm_kasprintf() string on probe failure or device detach.
+With this change, individual power domains can now be configured more
+granularly. In particular, the GPU_CORE domain in sun60i_a733_pck600_pds
+can now be explicitly marked with GENPD_FLAG_ALWAYS_ON.
 
-Fixes: f1fd4a4db777 ("hwmon: Add NPCM7xx PWM and Fan driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bart Van Assche <bvanassche@acm.org>
-Reviewed-by: Tomer Maimon <tmaimon77@gmail.com>
-Link: https://patch.msgid.link/9307d0c76cbe589db9a28c05e30162533dda9d28.1797287344.git.bvanassche@acm.org
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+The patch was tested on the Radxa Cubie A7Z, where the GPU now functions
+as expected.
+
+Thanks to Icenowy for her support and expertise on sunxi and PowerVR,
+and thanks to Mikhail for identifying this exact cause of the GPU
+bring-up issue.
+
+[1] https://github.com/radxa/allwinner-bsp/blob/cubie-aiot-v1.4.6/modules/gpu/img-bxm/linux/rogue_km/services/system/rogue/rgx_sunxi/sunxi_platform.c#L62
+
+Signed-off-by: Yuanshen Cao <alex.caoys@gmail.com>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
+
+Replace the array of power domain names with descriptors that carry
+both a name and flags. Copy both fields into each generic power domain
+before calling pm_genpd_init().
+
+Only the A523 is supported here. Keep its domain names and order and
+leave all flags zero. Omit the A733 table and its always-on setting
+for GPU_CORE.
+
+This keeps the probe loop ready for the follow-up fix that sets the
+controller pointer for each domain.
+
+Stable-dep-of: 1f72ce5236be ("pmdomain: sunxi: pck600: Initialize pd->pck in probe")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/npcm750-pwm-fan.c |    8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ drivers/pmdomain/sunxi/sun55i-pck600.c |   20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
---- a/drivers/hwmon/npcm750-pwm-fan.c
-+++ b/drivers/hwmon/npcm750-pwm-fan.c
-@@ -930,7 +930,6 @@ static int npcm7xx_pwm_fan_probe(struct
- 	struct npcm7xx_pwm_fan_data *data;
- 	struct resource *res;
- 	struct device *hwmon;
--	char name[20];
- 	u32 output_freq;
- 	int ret;
- 	u32 i;
-@@ -985,13 +984,18 @@ static int npcm7xx_pwm_fan_probe(struct
- 	npcm7xx_fan_init(data);
+--- a/drivers/pmdomain/sunxi/sun55i-pck600.c
++++ b/drivers/pmdomain/sunxi/sun55i-pck600.c
+@@ -41,8 +41,13 @@
  
- 	for (i = 0; i < NPCM7XX_FAN_MAX_MODULE; i++) {
-+		const char *name;
+ #define PPU_REG_SIZE	0x1000
+ 
++struct sunxi_pck600_pd_desc {
++	const char *name;
++	unsigned int flags;
++};
 +
- 		spin_lock_init(&data->fan_lock[i]);
+ struct sunxi_pck600_desc {
+-	const char * const *pd_names;
++	const struct sunxi_pck600_pd_desc *pd_descs;
+ 	unsigned int num_domains;
+ 	u32 logic_power_switch0_delay_offset;
+ 	u32 logic_power_switch1_delay_offset;
+@@ -161,10 +166,12 @@ static int sunxi_pck600_probe(struct pla
  
- 		data->fan_irq[i] = platform_get_irq(pdev, i);
- 		if (data->fan_irq[i] < 0)
- 			return data->fan_irq[i];
+ 	for (i = 0; i < desc->num_domains; i++) {
+ 		struct sunxi_pck600_pd *pd = &pck->pds[i];
++		const struct sunxi_pck600_pd_desc *pd_desc = &desc->pd_descs[i];
  
--		sprintf(name, "NPCM7XX-FAN-MD%d", i);
-+		name = devm_kasprintf(dev, GFP_KERNEL, "NPCM7XX-FAN-MD%d", i);
-+		if (!name)
-+			return -ENOMEM;
-+
- 		ret = devm_request_irq(dev, data->fan_irq[i], npcm7xx_fan_isr,
- 				       0, name, (void *)data);
- 		if (ret) {
+-		pd->genpd.name = desc->pd_names[i];
++		pd->genpd.name = pd_desc->name;
+ 		pd->genpd.power_off = sunxi_pck600_power_off;
+ 		pd->genpd.power_on = sunxi_pck600_power_on;
++		pd->genpd.flags = pd_desc->flags;
+ 		pd->base = base + PPU_REG_SIZE * i;
+ 
+ 		sunxi_pck600_pd_setup(pd, desc);
+@@ -192,13 +199,14 @@ err_remove_pds:
+ 	return ret;
+ }
+ 
+-static const char * const sun55i_a523_pck600_pd_names[] = {
+-	"VE", "GPU", "VI", "VO0", "VO1", "DE", "NAND", "PCIE"
++static const struct sunxi_pck600_pd_desc sun55i_a523_pck600_pds[] = {
++	{ "VE", }, { "GPU", }, { "VI", }, { "VO0", }, { "VO1", },
++	{ "DE", }, { "NAND", }, { "PCIE", },
+ };
+ 
+ static const struct sunxi_pck600_desc sun55i_a523_pck600_desc = {
+-	.pd_names = sun55i_a523_pck600_pd_names,
+-	.num_domains = ARRAY_SIZE(sun55i_a523_pck600_pd_names),
++	.pd_descs = sun55i_a523_pck600_pds,
++	.num_domains = ARRAY_SIZE(sun55i_a523_pck600_pds),
+ 	.logic_power_switch0_delay_offset = 0xc00,
+ 	.logic_power_switch1_delay_offset = 0xc04,
+ 	.off2on_delay_offset = 0xc10,
 
 
