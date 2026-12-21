@@ -1,62 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873558;
-	b=KfTOJ/I53+rjR5sfdoDo9JYdCanmPVpZpq/b3wQi1GdI7CwkOsT70Mgot4lteNx6Ngr/
-	 +kZQyAhPml2US3DQvZrG0lYq5IWkyZTIl8b7jwotrgXvwwb3v2ZRYWXHQ6Ebi4zpV7AiE
-	 Bqf+QrQHWBH/V7+Yav08+72SDa1ahSlH8/stz3WCohDnnaqj8i4rpMiEQa2B/ku4zPPSL
-	 FjbomxaDEbRHaQw7h+h/vl4KdsdaapdCtW9mSldpMmKrJPfqhhVKyCu2NoPj+OZenCz9q
-	 BTflmrHUs8nWrU2EFInEMLJ+x3TFuePU+YKs9z/9EG4/3MedUDJHVh2DuNOT/M2INoA==
+	t=1797873560;
+	b=Yr/6pA4z2oTosWCYP1Gqsrwiy8xioRgY25JhU9kPXohTvulvE1YDxAFCe/qRG9K7rvpN
+	 3eLCJUaCj/NdVS+hZ/bEws6aiehnlV9ttem3vvipACxooGT6aXo+h3g4rcDR8knqsOWLc
+	 T8t+Ml1W2jtZjlCiHfDGlo3YhPDKS6rZhh5dF29wzruThxUUVC/Z0Hq/uFdlc58GC9Lm6
+	 CUXKoYLDfbE47MHprnzSDxY2bvCWy3TdoisSg/m4oBxouuDyeISVXqw1NTTC0VYZk/rSx
+	 5aIRYRfBeI1eD1YtSNMt4Aiv49Vv/XqfFLHm2bNTLbWpX9nRYG+N4jT+LjI1flcfnJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873558;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873560;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=4EAJycTmvi3clSLVZrCwxKrD0KF4g58fMKtaL8ImjeQ=;
-	b=YI2vsyjNg04vdLtZcsChsyXoZX/e72u3K6m8b8jxX/Jk3ZXi5BBWMYtTuhbQy4m3wS93
-	 rirB4p3RoNmRRIoVQtaC+eDUc4r9kO4GSyfQwu7bN/JeIEIPA7PMF0sWwpQCGYa51iBvg
-	 CV/mBEtY7hjkzEYzRByDjSofbEkvm79HNDZwxOSknUdKKAevZ2IR5j2HAp7tspetrEsT3
-	 gpknt66OtA/ClMicO2j7yYMoraP0vbR1isk22Dc5y1UboZGGzU/hnDXpc8uO77ldVVPLI
-	 skfLtowLJpDFrjG6kTDEPfkiIdJu6rDbQv/oP2CLwKXpbqw3tsuDi9EC2tX0qUkT5QQ==
+	bh=1L/lAxMq8d4O3jme4r+35Wwpm4YUmslR0yS8KUN2HD4=;
+	b=Sjwbk1h8GSOLbfhKB5M5hFCUSyoMCaAdiAAzEnE5nyBA4XYh32DohyHzQGY69WyQiDUo
+	 RdziIISJBm5YE0IRh+91c8Djbr/Tqzntsr5fWjPT7LcPjEtyPKy3Whj0YQegcudHe/PJ/
+	 OTeHD+yp0Di9Yjm6MT4qs2B3kJXJG6Q7rX5ejJWD1Q1rKzELjfm2RKYQSRMWPA3QQLoHF
+	 Av6AfBwEt4pOUYt891jJ+9cuUSHe/IV5Gz34q1F6QhLaNhdJVRp2QepMsco7dzGX7F5YX
+	 0lMPJgO/v0T63TsGyPLRluW5QaPuifY5biJtUlfsts3Zsz7wvgVyPYDnVNc0IZsBguw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bkcI8Tnf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8cevKEZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20FF3606A696;
-	Mon, 21 Dec 2026 17:19:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB92160A383F;
+	Mon, 21 Dec 2026 17:19:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bkcI8Tnf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BCB81F00AE7;
-	Mon, 21 Dec 2026 17:19:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8cevKEZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB4311F008B4;
+	Mon, 21 Dec 2026 17:19:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873558;
-	bh=4EAJycTmvi3clSLVZrCwxKrD0KF4g58fMKtaL8ImjeQ=;
+	s=k20260515; t=1797873560;
+	bh=1L/lAxMq8d4O3jme4r+35Wwpm4YUmslR0yS8KUN2HD4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bkcI8Tnft+L+txXSVNuNknWALjQCDuPlhMnDekoaE4zc/n3GroV0YqbrhRHmKNhmV
-	 MBp5/llYUwh0ZVLoMlIs5hFTkPKrGqkLTKdOibus4ueBfNdd0ypsCrvnL/utJSbxTO
-	 bBCaw0ofknz6l8RIJVWC8wj2fS5tAbC5biF8+bwLLR3CdVrAnU9jrE6uIbw/mhJDJq
-	 PeoL9r+1gUhMiyXfn/q86lVELeyBmmQCl3GoHFpYbAxL+kIugps0uWxFNEAeghkKEM
-	 pkBejPyQxpulN0AqHQBaWlKCw9sVimNDJxF4JO/pvH9CXuFf2ctzdShSsD5SdquF05
-	 Cp/26Uggvmm3A==
+	b=g8cevKEZCLsdCF8Ktjx6quwhuORK6pxWDfZF1gKnLpFTPn2Em0rIhGmwKIvQHd5vc
+	 Y26yelBL2jeY/3gmOaSuT1UeTyV+Kqh/OaepAn1U9ajA1TbMZy17K6qzX012YVsisW
+	 dBjQKpdEN51WKrge/2tE7yR9CLxFg8cKY5ctpvanDoLV5DMiKWvc3uT7rJxal74xlg
+	 EJuZlVc/Zp3IRIBSWrbNi0cQPLsRKOA4Su+Ag5H6WIH4O1yd1OgBnDWvQyNjwru1il
+	 rWctow7o8EHIr+WinBT95DMa5exyAvoh+ETWUZp2cWwd5iD5u99kuE3TApV1SFzzfH
+	 2LfCg6/1nZAhQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Tao Zhou <tao.zhou1@amd.com>,
-	Hawking Zhang <Hawking.Zhang@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Simon Wright <simon@symple.nz>,
+	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Igor Paunovic <royalnet026@gmail.com>,
+	Christian Hewitt <christianshewitt@gmail.com>,
+	Heiko Stuebner <heiko@sntech.de>,
 	Sasha Levin <sashal@kernel.org>,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
+	andrzej.hajda@intel.com,
+	neil.armstrong@linaro.org,
+	robert.foss@linaro.org,
 	airlied@gmail.com,
 	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
 	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/ras: do not fail hw_init on ras eeprom errors
-Date: Mon, 21 Dec 2026 11:51:49 -0500
-Message-ID: <20261221171316.1184659-194-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] drm/bridge: dw-hdmi-qp: use drm_hdmi_acr_get_n_cts() helper for audio N/CTS
+Date: Mon, 21 Dec 2026 11:51:50 -0500
+Message-ID: <20261221171316.1184659-195-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,471 +78,633 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Tao Zhou <tao.zhou1@amd.com>
+From: Simon Wright <simon@symple.nz>
 
-[ Upstream commit e2bffeb34dd0ad6b361d7334d3073836860d07de ]
+[ Upstream commit a9f09b5ea0c3db1e2d4c0f8d3ebdd612d8aa0366 ]
 
-Even if eeprom is not functional, other RAS functions can
-still work, no need to block the whole driver initialization.
+dw_hdmi_qp_set_sample_rate() open-coded its own N and CTS lookup
+tables and search/compute helpers, but it lacked the out-of-table
+CTS fallback needed by strict HDMI sinks at TMDS rates not in the
+table.  The original LG G3 OLED audio mute (linux-rockchip 070633)
+was caused by dw_hdmi_qp_find_cts() returning 0 at 185.625 MHz,
+leaving AUDPKT_ACR_CTS_OVR_EN clear and falling back to the
+controller's internal CTS auto-measurement, which produces incorrect
+timing on the wire at out-of-table rates.
 
-Previously-retired bad pages are no longer loaded when
-ras_core_eeprom_recovery() fails, so the GPU keeps using known-bad
-memory;
-New bad pages cannot be persisted as well.
+The shared drm_hdmi_acr_get_n_cts() helper in
+drivers/gpu/drm/display/drm_hdmi_helper.c already implements the
+correct behaviour: it has the HDMI 1.4b spec N/CTS tables, and for
+TMDS rates not in the table it computes CTS = (TMDS * N) / (128 * Fs)
+inline (the canonical HDMI spec formula).  It is already used by
+drivers/gpu/drm/msm/hdmi/hdmi_audio.c.
 
-Signed-off-by: Tao Zhou <tao.zhou1@amd.com>
-Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Convert dw_hdmi_qp_set_sample_rate() to call the helper.  This
+removes ~200 lines of open-coded tables and search functions
+(dw_hdmi_qp_find_n, _compute_n, _find_cts, _audio_math_diff,
+_match_tmds_n_table, common_tmds_n_table[], common_tmds_cts_table[])
+and fixes the strict-sink audio mute as a side effect of using the
+helper's complete N+CTS path.
+
+Tested on R76S (RK3576) running Linux 7.0.1, against the LG G3 OLED
+(the sink that originally reported the mute in linux-rockchip
+070633) at four TMDS rates spanning HDMI 1.4 and HDMI 2.0:
+
+  TMDS         Mode              Audio with v3
+  148.5 MHz    1080p60   8-bit   plays
+  185.625 MHz  1080p60  10-bit   plays
+  297 MHz      1080p100  8-bit   plays
+  594 MHz      3840p60   8-bit   plays
+
+Without this change, the LG G3 mutes audio at 185.625, 297, and
+594 MHz (every rate outside dw-hdmi-qp's open-coded CTS table,
+which contained only 148.5 MHz and below).  With this change,
+drm_hdmi_acr_get_n_cts() supplies the correct CTS at every rate --
+table-canonical at 148.5 / 297 / 594 MHz, and computed via the
+HDMI 1.4b formula at 185.625 MHz.  The 148.5 MHz row is a
+regression check confirming the in-table path is unchanged.
+
+The Kogan KALED43XU9210STA (a permissive HDMI 2.0 sink that plays
+audio at all rates with or without this change) was used as a
+no-regression control: audio plays at 594 MHz with v3 loaded.
+
+The open-coded N table in dw-hdmi-qp included optimised N values
+for some TMDS rates that are not in the helper's table (e.g.
+various non-CEA rates between 28-162 MHz).  For those rates the
+helper's fallback returns N = 128 * Fs / 1000, which is the same
+value dw_hdmi_qp_compute_n() returned when no table optimisation
+was needed; no audio regression has been observed at the rates
+tested above.
+
+Reported-by: Simon Wright <simon@symple.nz>
+Closes: https://lore.kernel.org/linux-rockchip/ME3P282MB21960D9D68BFF520316BDFCEA83E2@ME3P282MB2196.AUSP282.PROD.OUTLOOK.COM/
+Suggested-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Suggested-by: Jonas Karlman <jonas@kwiboo.se>
+Assisted-by: Claude:claude-opus-4-7
+Signed-off-by: Simon Wright <simon@symple.nz>
+Tested-by: Igor Paunovic <royalnet026@gmail.com> # RK3588 Orange Pi 5 Plus, both HDMI controllers
+Tested-by: Christian Hewitt <christianshewitt@gmail.com>
+Reviewed-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Tested-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Signed-off-by: Heiko Stuebner <heiko@sntech.de>
+Link: https://patch.msgid.link/86fcf349-0a7a-4618-9001-612371b0f71b@symple.nz
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The EEPROM failure path in this 7.3.6 tree still aborts all of RAS
-hardware init. That takes the GPU down on parts that use unified RAS,
-and the change is the same non-fatal policy the older RAS path already
-uses.
+The DW HDMI QP audio path in this 7.3.6 tree still programs N from a
+private table and leaves CTS override off for every TMDS rate above
+148.5 MHz. That is what mutes HDMI audio on strict sinks at ordinary
+modes such as 1080p60 10-bit, 1080p100, and 4K60. The helper this commit
+switches to is already built and exported here, and the patch applies
+with only a two-line offset.
 
-## PHASE 1: COMMIT MESSAGE FORENSICS
+## Phase 1: Commit message forensics
 
-**Step 1.1**
-Record: [drm/amd/ras] [do not fail] [keep RAS `hw_init` going when
-EEPROM init, bad-page recovery, or storage-status check fails]
+**Step 1.1.** Record: [drm/bridge: dw-hdmi-qp] [use] [replace the open-
+coded audio N/CTS lookup with `drm_hdmi_acr_get_n_cts()`]. The subject
+does not say “fix”, but the body describes a sink mute caused by a
+missing CTS value.
 
-**Step 1.2**
-Tags present:
-- Signed-off-by: Tao Zhou <tao.zhou1@amd.com> (author)
-- Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
-- Signed-off-by: Alex Deucher <alexander.deucher@amd.com> (amdgpu
-  maintainer in `MAINTAINERS`)
+**Step 1.2.** Record:
+- Reported-by: Simon Wright <simon@symple.nz>
+- Closes: https://lore.kernel.org/linux-rockchip/ME3P282MB21960D9D68BFF5
+  20316BDFCEA83E2@ME3P282MB2196.AUSP282.PROD.OUTLOOK.COM/
+- Suggested-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+- Suggested-by: Jonas Karlman <jonas@kwiboo.se>
+- Assisted-by: Claude:claude-opus-4-7
+- Signed-off-by: Simon Wright <simon@symple.nz>
+- Tested-by: Igor Paunovic <royalnet026@gmail.com> (RK3588 Orange Pi 5
+  Plus, both HDMI controllers)
+- Tested-by: Christian Hewitt <christianshewitt@gmail.com>
+- Reviewed-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+- Tested-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+- Signed-off-by: Heiko Stuebner <heiko@sntech.de>
+- Link: https://patch.msgid.link/86fcf349-0a7a-4618-9001-
+  612371b0f71b@symple.nz
+- No Fixes: tag and no Cc: stable. That absence is expected for this
+  review.
 
-No `Fixes:`, no `Reported-by:`, no `Tested-by:`, no `Cc: stable`, no
-`Link:`. Absence of `Fixes:` / `Cc: stable` is expected for this review.
+**Step 1.3.** Record: `dw_hdmi_qp_find_cts()` returns 0 when the TMDS
+rate is missing from `common_tmds_cts_table[]`. `dw_hdmi_qp_set_cts_n()`
+then clears `AUDPKT_ACR_CTS_OVR_EN`, and the controller’s internal CTS
+measurement is wrong on strict sinks. Symptom: HDMI audio stays muted.
+Author’s retest on an LG G3 OLED: mute at 185.625, 297, and 594 MHz
+without the change; audio plays at 148.5, 185.625, 297, and 594 MHz with
+it. A Kogan HDMI 2.0 set was the no-regression control at 594 MHz. Test
+base named in the message is Linux 7.0.1 on RK3576.
 
-**Step 1.3**
-Record: EEPROM not working should not block the rest of RAS init.
-Symptom today: `ras_core_hw_init()` returns the EEPROM error, so the RAS
-IP block fails and `amdgpu_device_init()` bails out at phase 2. The
-message also states the leftover limitation: if
-`ras_core_eeprom_recovery()` fails, previously retired pages are not
-loaded (GPU can keep using known-bad memory) and new bad pages are not
-persisted. No kernel version range is named. Root cause as written:
-EEPROM failure is treated as fatal for the whole RAS init even though
-the other RAS blocks already came up.
+**Step 1.4.** Record: This is a bug fix written as a conversion to a
+shared helper. The mute is the defect; deleting the private tables is
+how the fix is implemented.
 
-**Step 1.4**
-Record: This is a direct bug fix, not a disguised cleanup. It changes
-fatal error handling to warnings and continues init.
+## Phase 2: Diff analysis
 
-## PHASE 2: DIFF ANALYSIS
+**Step 2.1.** Record: `drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c`
+only. Upstream stat is 1 insertion, 208 deletions. The v3 patch file is
+239 lines with context. Functions removed:
+`dw_hdmi_qp_match_tmds_n_table`, `dw_hdmi_qp_audio_math_diff`,
+`dw_hdmi_qp_compute_n`, `dw_hdmi_qp_find_n`, `dw_hdmi_qp_find_cts`, plus
+`common_tmds_n_table[]` and `common_tmds_cts_table[]`. Function
+modified: `dw_hdmi_qp_set_sample_rate()`. Scope: single-file replacement
+of a private lookup with an existing helper.
 
-**Step 2.1**
-Record: One file, `drivers/gpu/drm/amd/ras/core/core.c`, function
-`ras_core_hw_init()` only. About +35/−16 lines. Single-function error-
-path change.
+**Step 2.2.** Record:
+- Table and helper hunks: the driver searched two local tables and, on a
+  CTS miss, returned 0. After the change those lookups are gone.
+- `dw_hdmi_qp_set_sample_rate()`: previously `dw_hdmi_qp_find_n()` plus
+  `dw_hdmi_qp_find_cts()`, then `dw_hdmi_qp_set_cts_n()`. After the
+  change it calls `drm_hdmi_acr_get_n_cts(tmds_char_rate, sample_rate,
+  &n, &cts)` and still programs the hardware through
+  `dw_hdmi_qp_set_cts_n()`. This is the normal HDMI audio-prepare path.
 
-**Step 2.2**
-Before: `ras_fw_eeprom_hw_init()` / `ras_eeprom_hw_init()`,
-`ras_core_eeprom_recovery()`, and `ras_*_eeprom_check_storage_status()`
-any non-zero return jumps to `init_err6` / `init_err7`, tears down
-PSP/ACA/MP1/NBIO/UMC/GFX (and EEPROM only if init had succeeded), and
-fails the caller.
+**Step 2.3.** Record: Logic/correctness bug in ACR programming. In this
+tree `common_tmds_cts_table[]` has only 25.175, 25.2, 27, 54, 74.25, and
+148.5 MHz. `dw_hdmi_qp_find_cts()` returns 0 otherwise.
+`dw_hdmi_qp_set_cts_n()` enables `AUDPKT_ACR_CTS_OVR_EN` only when `cts`
+is non-zero. The helper’s table includes 297 and 594 MHz, and when CTS
+is 0 it computes `CTS = DIV_ROUND_CLOSEST_ULL(tmds_char_rate * n, 128 *
+sample_rate)`. For 185.625 MHz / 48 kHz that yields N=6144 and
+CTS=185625. For the six clocks already in the local CTS table, the
+helper’s N and CTS match the local tables (48 kHz: 6144/148500 at 148.5
+MHz, and the same pattern at the lower listed clocks).
 
-After: those three failures are logged (`RAS_DEV_WARN` for init and
-storage-status, `RAS_DEV_ERR` for recovery) and execution falls through
-to `ras_process_init()`. `is_initialized` is set and the function
-returns 0 if the process thread starts. EEPROM `hw_fini` still runs on
-the `ras_process_init()` failure path and from `ras_core_hw_fini()`.
+**Step 2.4.** Record: The functional edit is one call. The helper is
+already the implementation used by
+`drivers/gpu/drm/msm/hdmi/hdmi_audio.c`. N does change at some rates the
+old N table special-cased: 594 MHz / 48 kHz goes from N=10240 with CTS
+override off to the helper’s spec pair N=6144, CTS=594000; 297 MHz / 32
+kHz goes from the local typo 3073 to the spec value 3072. Both new pairs
+satisfy `128 * Fs = N * TMDS / CTS` exactly. Residual risk is limited to
+non-CEA clocks between 28 and 162 MHz, where an optimized N is replaced
+by `N = 128 * Fs / 1000` plus a rounded CTS. No new API, no locking
+change, no second subsystem.
 
-**Step 2.3**
-Record: Logic / init-failure policy. EEPROM is no longer fatal. It is
-not a leak, race, UAF, or bounds fix. The in-code note argues that
-skipping `hw_fini` is safe when init failed before `ras_tbl_mutex`
-exists: the non-firmware append path returns `-EINVAL` while
-`ras_max_record_count` is 0 and never locks; the firmware path is
-claimed not to append if the MP1 EEPROM callback is missing.
+## Phase 3: Git history
 
-**Step 2.4**
-Record: The control flow is small and matches the long-standing non-
-unified RAS policy in this tree (`amdgpu_ras_init_badpage_info()` sets
-`is_eeprom_valid = !ret` and returns 0 if load fails). Regression risk
-is limited:
+**Step 3.1.** Record: `git blame` attributes the CTS table,
+`dw_hdmi_qp_find_cts()`, and `dw_hdmi_qp_set_sample_rate()` to
+`fd0141d1a8a2` (“drm/bridge: synopsys: Add audio support for dw-hdmi-
+qp”, 2025-02-27). That commit is an ancestor of HEAD. The helper
+`drm_hdmi_acr_get_n_cts()` arrived in `fec450ca15af` (“drm/display:
+hdmi: provide central data authority for ACR params”, 2025-04-15), also
+an ancestor of HEAD.
 
-- On the real “EEPROM I/O failed” path, `__check_ras_table_status()` /
-  `__check_ras_fw_table_status()` call `mutex_init()` before the read or
-  SMU message, so a later `mutex_destroy()` in `hw_fini` is valid.
-- Non-firmware `ras_eeprom_append()` returns `-EINVAL` before
-  `mutex_lock()` when `ras_max_record_count` is still 0.
-- `ras_fw_eeprom_append()` does **not** check `sys_func` before
-  `mutex_lock()`, so the comment overstates that guard. On this tree
-  that early `-EINVAL` is not the hardware-failure path:
-  `ras_mp1_hw_init()` already failed if `sys_func` is NULL, and
-  `mp1_v13_0` sets `.mp1_send_eeprom_msg`.
-- Known tradeoff, same as the legacy path: retired pages are not
-  reserved and new ones are not stored if EEPROM is dead. That is why
-  the GPU is allowed to come up.
+**Step 3.2.** Record: No Fixes: tag. The introducing commit is
+`fd0141d1a8a2`, and it is in this tree. `git log --grep` on this file
+found no later ACR or mute fix.
 
-## PHASE 3: GIT HISTORY
+**Step 3.3.** Record: Recent history of `dw-hdmi-qp.c` is infoframe
+rework, HPD, CEC, and atomic state. None of those commits change the
+N/CTS lookup. The patch series is v1 → v2 (inline CTS fallback) → v3
+(this helper conversion). v3 is what Heiko applied as `a9f09b5ea0c3`.
+That object exists in the repo and is not an ancestor of HEAD.
 
-**Step 3.1**
-Record: `git blame -L 400,480 drivers/gpu/drm/amd/ras/core/core.c` shows
-the fatal `goto init_err6` from `13c91b5b4378b` (`drm/amd/ras: Add
-rascore unified interface function`, committer date 2025-10-13).
-Firmware EEPROM init/status were added by `89b814a34a954` and
-`e82f9aac39885` (Gangliang Xie, Dec 2025 author dates, committed
-2026-03-04). `git merge-base --is-ancestor 13c91b5b4378b HEAD` is true.
-`git describe` on that commit is `amd-drm-
-fixes-6.18-2025-10-16-20-g13c91b5b4378b`. The bug is in this tree.
+**Step 3.4.** Record: Simon Wright wrote the fix after hitting the mute.
+Cristian Ciocaltea, named author of this driver file, reviewed it and
+added Tested-by. Heiko Stuebner applied it. Jonas Karlman suggested
+using the shared helper instead of another open-coded fallback.
 
-**Step 3.2**
-Record: No `Fixes:` tag. Not applicable.
+**Step 3.5.** Record: No prerequisite commit. `CONFIG_DRM_DW_HDMI_QP`
+already selects `DRM_DISPLAY_HELPER` and `DRM_DISPLAY_HDMI_HELPER`,
+which builds `drm_hdmi_helper.o`. The file already includes
+`<drm/display/drm_hdmi_helper.h>`. The call signature matches the
+prototype in this tree. Standalone.
 
-**Step 3.3**
-Record: Recent history on `drivers/gpu/drm/amd/ras/` is active (EEPROM
-format, bad-page count, PMFW EEPROM). `git log --grep="do not fail
-hw_init on ras eeprom" -- drivers/gpu/drm/amd/ras/` is empty. The
-candidate is not in this checkout. It is one commit, not a numbered
-series. Later mainline (v7.4-rc3) kept the same non-fatal policy after
-an EEPROM-manager refactor; that refactor is not in 7.3.6 and is not a
-prerequisite. This diff matches the pre-refactor function that is in
-this tree.
+## Phase 4: Mailing list
 
-**Step 3.4**
-Record: Tao Zhou has a long series of amdgpu RAS commits in this tree
-(bad-page format, UMC, RMA). Hawking Zhang reviewed it. Alex Deucher is
-the listed amdgpu maintainer and signed it off.
+**Step 4.1.** Record: `b4 mbox` on
+`86fcf349-0a7a-4618-9001-612371b0f71b@symple.nz` retrieved 5 messages.
+v3 (21 May 2026) is the version Heiko applied on 3 Sep 2026. v1 was
+mailer-mangled; v2 was an inline fallback; v3 followed Jonas Karlman’s
+suggestion to call the helper. Cristian’s review: “The patch looks good
+to me.” He could not reproduce the mute and confirmed audio still
+worked, then gave Reviewed-by and Tested-by. No NAK.
 
-**Step 3.5**
-Record: No referenced prerequisite commit. The functions the diff calls
-(`ras_fw_eeprom_hw_init`, `ras_eeprom_hw_init`,
-`ras_core_eeprom_recovery`, `ras_*_check_storage_status`,
-`ras_process_init`) all exist here. Standalone for this tree.
+**Step 4.2.** Record: To/Cc included Cristian Ciocaltea, the drm-bridge
+maintainers (Andrzej Hajda, Neil Armstrong, Robert Foss, Laurent
+Pinchart, Jonas Karlman, Jernej Skrabec, Luca Ceresoli), drm
+maintainers, Heiko Stuebner, Andy Yan, Dmitry Baryshkov, Algea Cao, dri-
+devel, and linux-rockchip.
 
-## PHASE 4: MAILING LIST AND EXTERNAL RESEARCH
+**Step 4.3.** Record: The Closes: message (5 May 2026, Simon Wright) is
+titled as a seamless-handoff bug: U-Boot left the PHY at 148.5 MHz while
+DRM stored 185.625 MHz, and the report’s debug line prints `cts=185625`.
+Stock `dw_hdmi_qp_find_cts()` in this tree returns 0 for 185.625 MHz, so
+that printed CTS does not match this checkout. The same report says 594
+MHz audio still worked and proposes a PHY-rate fix this commit does not
+implement. Later evidence matches the code that is actually here: the v3
+retest says the LG G3 mutes at 185.625, 297, and 594 MHz without the
+patch; Christian Hewitt wrote that the patch restored HDMI audio on a
+Radxa Rock 4D (RK3576) running Linux 7.2.1 into an LG TV; Igor Paunovic
+read `AUDPKT_ACR_CONTROL1 = 0` at 297 MHz / 48 kHz before the patch and,
+after it, N/CTS 5120/247500 at 297 MHz and 6144/594000 at 594 MHz, with
+audio playing on both HDMI ports of an Orange Pi 5 Plus.
 
-**Step 4.1**
-Record: No commit SHA is in the tree, so `b4 dig -c` could not be used.
-Lore search `https://lore.kernel.org/amd-
-gfx/?q=do+not+fail+hw_init+on+ras+eeprom` did not return a standalone
-patch thread. The subject does appear in Alex Deucher’s `[pull] amdgpu,
-amdkfd, drm, UAPI drm-next-7.4` (2026-09-10, lore
-`20260910213040.826425-1-alexander.deucher@amd.com`) as `Tao Zhou:
-drm/amd/ras: do not fail hw_init on ras eeprom errors`. amd-gfx subject
-indexes for July–September 2026 have no separate posting of that
-subject. No NAK found. No series revisions found.
+**Step 4.4.** Record: One patch, three revisions. The applied revision
+is v3. v1/v2 are superseded by the helper switch. No companion patch is
+required.
 
-**Step 4.2**
-Record: Public To/Cc list for a standalone submission was not found. The
-commit itself carries Reviewed-by Hawking Zhang and Signed-off-by Alex
-Deucher, who is the MAINTAINERS entry for `drivers/gpu/drm/amd/`.
+**Step 4.5.** Record: The review thread has no stable nomination. A
+lore.kernel.org/stable fetch was blocked by the site’s bot check, so a
+separate stable-list thread was not read.
 
-**Step 4.3**
-Record: No `Reported-by:` or `Link:` bug URL. The failure mode is
-visible in code: any EEPROM error becomes `amdgpu_ras_mgr_hw_init()`
-failure, then `amdgpu_device_ip_hw_init_phase2()` failure, then `goto
-init_failed` in `amdgpu_device_init()`.
+## Phase 5: Call chain
 
-**Step 4.4**
-Record: In the 7.4 pull this commit sits next to a later EEPROM-manager
-rewrite (`ras_eeprom_mgr.c`). That rewrite is not required to apply this
-patch. v7.4-rc3’s `ras_core_hw_init()` still warns `"RAS EEPROM init
-failed (%d), bad page persistence disabled"` and continues, so the
-policy was not reverted.
+**Step 5.1.** Record: `dw_hdmi_qp_set_sample_rate()` is modified. The
+five static lookup helpers and two tables are removed.
 
-**Step 4.5**
-Record:
-`https://lore.kernel.org/stable/?q=do+not+fail+hw_init+on+ras+eeprom`
-did not show a discussion of this patch (hits were unrelated stable
-release mail). No recorded reason it was rejected for stable.
+**Step 5.2.** Record: `dw_hdmi_qp_set_sample_rate()` is called only from
+`dw_hdmi_qp_audio_prepare()`. That function is `.hdmi_audio_prepare` in
+`dw_hdmi_qp_bridge_funcs`. `drm_bridge_connector_audio_prepare()` calls
+it. The ALSA HDMI codec prepare path in `drm_hdmi_audio_helper.c`
+(`drm_connector_hdmi_audio_prepare`) reaches that bridge hook. Playback
+from userspace is the trigger.
 
-## PHASE 5: CODE SEMANTIC ANALYSIS
+**Step 5.3.** Record: After the patch the function calls
+`drm_hdmi_acr_get_n_cts()` and `dw_hdmi_qp_set_cts_n()`. The latter
+writes `AUDPKT_ACR_CONTROL0/1` through `dw_hdmi_qp_mod()`.
 
-**Step 5.1**
-Record: Modified function: `ras_core_hw_init()`.
+**Step 5.4.** Record: Userspace opens the HDMI PCM device and starts
+playback while a mode is set. Rates outside the six-entry CTS table take
+the broken path. 4K60 (594 MHz), 1080p100/4K30 (297 MHz), and 1080p60
+10-bit (185.625 MHz) are on that path. The Rockchip glue in `dw_hdmi_qp-
+rockchip.c` serves RK3576 and RK3588.
 
-**Step 5.2**
-Record: Only caller is `amdgpu_ras_mgr_hw_init()` in
-`drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mgr.c` (bare-metal / PF
-path). SR-IOV VFs call `amdgpu_virt_ras_hw_init()` instead.
-`amdgpu_ras_mgr_hw_init()` runs from IP-block `hw_init` during device
-init (`amdgpu_device_ip_hw_init_phase2`) and again from
-`amdgpu_ras_mgr_resume_after_reset()` if RAS is not already ready. Not
-an interrupt handler. It is the GPU probe path when unified RAS is on.
+**Step 5.5.** Record: The same helper is already used by MSM HDMI. No
+second copy of `common_tmds_cts_table` remains to fix in this driver.
 
-**Step 5.3**
-Record: Callees on this path: `ras_psp/aca/mp1/nbio/umc/gfx_hw_init`,
-`ras_fw_init_feature_flags`, `ras_fw_eeprom_hw_init` or
-`ras_eeprom_hw_init`, `ras_core_eeprom_recovery` →
-`ras_umc_load_bad_pages`, storage-status check, `ras_process_init`
-(kthread). Fini path destroys the EEPROM mutex and tears down the same
-blocks.
+## Phase 6: This tree
 
-**Step 5.4**
-Record: Reachable from device init, not from an unprivileged syscall
-directly. Trigger is loading amdgpu on a GPU with unified RAS enabled
-and a failing EEPROM or bad-page reload. Unified RAS is turned on in
-`amdgpu_ras_mgr_sw_init()` for MP0 `13.0.6`, `13.0.12`, and `13.0.14`
-(the comment in that function says it is disabled otherwise). Those
-parts use the multi-AID/XCD RAS config.
+**Step 6.1.** Record: `git describe HEAD` is `v7.3.6` (Makefile `VERSION
+= 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`). The CTS table and
+`dw_hdmi_qp_find_cts()` returning 0 are present at lines 108–123 and
+308–337 of `drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c`. The bug has
+been in the file since audio support landed in February 2025.
 
-**Step 5.5**
-Record: The legacy path in `amdgpu_ras_init_badpage_info()` already
-treats EEPROM init failure and `amdgpu_ras_load_bad_pages()` failure as
-non-fatal (`is_eeprom_valid = false`, `return 0`). Device-init comments
-say only a bad-GPU case should stop amdgpu init. The unified path is the
-one that still fails the whole driver. A June 2025 amdgpu patch reviewed
-by Tao Zhou did the same for the old injector path: keep RAS running
-when EEPROM init failed, and do not save new pages.
+**Step 6.2.** Record: `git apply --check` of the v3 patch succeeded.
+Hunks landed at offset -2. No scrambling-series context conflict in this
+file. Clean apply with trivial offset.
 
-## PHASE 6: THIS TREE
+**Step 6.3.** Record: `git merge-base --is-ancestor a9f09b5ea0c3 HEAD`
+is false. No other commit in this file’s history replaces the CTS
+lookup. The bug is still present.
 
-**Step 6.1**
-Record: Local tree is `v7.3.6` (`Makefile` `VERSION=7 PATCHLEVEL=3
-SUBLEVEL=6`, `git describe HEAD` = `v7.3.6`). `ras_core_hw_init()` still
-has the fatal gotos at lines 434–449 of
-`drivers/gpu/drm/amd/ras/core/core.c`. The bug is present. The fix is
-not.
+## Phase 7: Subsystem
 
-**Step 6.2**
-Record: The “before” side of the diff matches this file, including the
-`ras_fw_eeprom_*` vs `ras_eeprom_*` split and `init_err6` / `init_err7`.
-Expected to apply cleanly. The v7.4 EEPROM-manager rewrite is not in
-this tree and must not be pulled in with it.
+**Step 7.1.** Record: DRM bridge, Synopsys DW HDMI QP transmitter, used
+by the Rockchip HDMI QP driver. Criticality: IMPORTANT for RK3576/RK3588
+HDMI, peripheral for everyone else.
 
-**Step 6.3**
-Record: `git log --grep` on `drivers/gpu/drm/amd/ras/` found no
-equivalent “do not fail hw_init” change. No alternate fix is already
-applied.
+**Step 7.2.** Record: The file is active (infoframes, HPD, CEC, atomic
+helpers) and the ACR bug itself has sat unchanged since the audio
+support commit.
 
-## PHASE 7: SUBSYSTEM
+## Phase 8: Impact and risk
 
-**Step 7.1**
-Record: DRM amdgpu RAS, driver-specific but on the GPU init path for the
-MP0 versions above. Criticality: IMPORTANT for those GPUs (init failure
-means no device), not core-kernel.
+**Step 8.1.** Record: Driver-specific. Users of DW HDMI QP on RK3576 and
+RK3588 (Rock 4D, Orange Pi 5 Plus, and the boards in the report). Strict
+HDMI sinks mute; permissive sinks keep playing via hardware CTS.
 
-**Step 7.2**
-Record: `drivers/gpu/drm/amd/ras/` is actively changing in this tree
-(EEPROM, UMC, bad pages). The fatal behavior has been there since the
-unified RAS core was added, not from a one-off last-week patch.
+**Step 8.2.** Record: Every HDMI audio start while the mode’s TMDS rate
+is outside the six-entry table. That includes normal 4K60 and deep-color
+1080p. Any user who can play audio to the HDMI device hits it. It is not
+a race.
 
-## PHASE 8: IMPACT AND RISK
+**Step 8.3.** Record: HDMI audio silence for the life of that mode.
+Failure mode is loss of audio, not an oops. Severity: HIGH for affected
+boards and sinks.
 
-**Step 8.1**
-Record: Users of amdgpu with unified RAS (MP0 13.0.6 / 13.0.12 /
-13.0.14). Other GPUs return before creating the RAS core
-(`uniras_enabled` stays false).
+**Step 8.4.** Record: Benefit is high on those boards: 4K and 10-bit
+modes get a spec N/CTS pair and CTS override on. Risk is low: one file,
+one new call, helper and Kconfig dependency already in this tree, in-
+table 148.5 MHz values unchanged, and hardware results from the original
+LG sink, a permissive control sink, RK3588 register reads, the driver
+author, and a 7.2.1 user. The patch is 239 lines because it deletes the
+broken tables, not because it spreads into other subsystems.
 
-**Step 8.2**
-Record: Trigger is EEPROM init, bad-page reload, or storage-status
-failure during RAS `hw_init` (probe, and re-init after reset if RAS was
-not left ready). Not a userspace-triggerable security bug. Common enough
-on datacenter GPUs with a bad or busy RAS EEPROM that the driver already
-special-cases it on the legacy path.
+## Phase 9: Synthesis
 
-**Step 8.3**
-Record: Today the failure mode is device init failure (`hw_init of IP
-block <ras> failed` → `init_failed`). Severity HIGH: the GPU does not
-come up. After the fix, the GPU comes up without bad-page persistence.
-That can leave known-bad pages in use; the commit states that, and the
-legacy path already accepts it rather than failing probe.
-`ras_fw_eeprom_check_storage_status()` already always returns 0, so the
-storage-status `goto` only bites the non-firmware path (I/O or
-checksum), which is not the RMA-threshold halt (`is_rma = true`, return
-0).
+**Step 9.1.** For: the mute is real and reproduced; the mechanism
+matches this tree (`find_cts()` returns 0, override bit stays clear);
+4K60 and 10-bit 1080p are normal modes; the helper and its module
+dependency are already here; the patch applies; the driver author
+reviewed it; several people tested it, including on 7.2.1, which has
+this same code.
 
-**Step 8.4**
-Record: Benefit is high for the affected GPUs (probe no longer dies on
-EEPROM). Risk is low: one function, maintainer sign-off, same policy as
-`amdgpu_ras_init_badpage_info()`, realistic failure paths initialize the
-mutex before returning an error. Benefit outweighs risk.
+Against: the diff is over the 100-line stable guideline; N changes for
+some non-CEA clocks and for 594 MHz / 48 kHz (10240 → 6144, with CTS now
+set to the matching spec value); the May bug report also describes a
+PHY-versus-nominal TMDS mismatch during seamless handoff, which this
+commit does not change.
 
-## PHASE 9: SYNTHESIS
+Unresolved: whether that May handoff mismatch is still a second bug on
+top of CTS override. It does not remove the CTS=0 bug verified in this
+file.
 
-**Step 9.1**
-
-For:
-- Real init failure: EEPROM errors fail the RAS IP block and then the
-  whole amdgpu device.
-- Same non-fatal policy already shipped in the legacy RAS EEPROM path in
-  this tree.
-- Small, one function, matches this file, no new API.
-- Reviewed by Hawking Zhang, signed off by Alex Deucher, included in the
-  drm-next-7.4 pull, and still present in v7.4-rc3 after a later
-  refactor.
-- Code the patch touches is in 7.3.6 and the bug was introduced with
-  unified RAS, which is already enabled here for MP0 13.0.6/12/14.
-
-Against:
-- No separate bug report or stable nomination was found.
-- If recovery fails, retired pages are not loaded. That is intentional
-  and already how the old path behaves.
-- The comment about `ras_fw_eeprom_append()` is stronger than the code:
-  that function locks `ras_tbl_mutex` unconditionally. On this tree the
-  NULL-callback case does not get there, because MP1 init would already
-  have failed and the v13 ops provide `mp1_send_eeprom_msg`.
-
-Unresolved: no public review thread beyond the pull listing; no user
-crash report tied to this subject.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS — control flow is local and
-   matches existing amdgpu policy; reviewed and kept in 7.4. The
-   firmware-append comment is slightly wrong, but the reachable EEPROM
-   failure path still initializes the mutex first.
-2. Fixes a real bug that affects users? PASS — RAS `hw_init` failure
-   fails GPU init on unified-RAS parts.
-3. Important? PASS — device init failure, HIGH, not a cosmetic warning.
-4. Small and contained? PASS — one function in one file.
+**Step 9.2.**
+1. Obviously correct and tested? PASS. One call into the existing
+   helper; register-level and multi-sink tests.
+2. Fixes a real bug that affects users? PASS. HDMI audio mute, reported
+   and retested.
+3. Important? PASS. Standard modes produce no HDMI audio on strict
+   sinks. Severity HIGH. Not an oops or corruption.
+4. Small and contained? PASS on scope (one function, one file, no API).
+   The literal line count FAILS the 100-line wording: 239 lines with
+   context, 208 of them deletions of the broken tables.
 5. No new features or APIs? PASS.
-6. Applies to this tree? PASS — the pre-change source matches
-   `ras_core_hw_init()` in v7.3.6.
+6. Applies to this tree? PASS. `git apply --check` succeeded at offset
+   -2. Prerequisite helper is already in v7.3.6.
 
-**Step 9.3**
-Record: Not a device-ID, quirk, DT, build, or docs exception. It
-qualifies as a normal bug fix.
+**Step 9.3.** Record: Not a device ID, quirk table entry, DT update,
+build fix, or documentation fix. It is a hardware audio-timing bugfix.
 
-**Step 9.4**
-Backport to this 7.3.6 tree. EEPROM failure should not take the GPU
-down, and this patch is the contained version of a policy this driver
-already uses.
+**Step 9.4.** Backport it to this tree. v7.3.6 contains the broken CTS
+lookup, already contains `drm_hdmi_acr_get_n_cts()`, and takes the patch
+cleanly. Users playing HDMI audio at 4K and deep-color modes on
+RK3576/RK3588 currently get silence on strict sinks because CTS override
+is left disabled. The size over 100 lines is the deleted private
+implementation, and that deletion is the fix that was tested upstream.
 
 Verification:
-- [Phase 1] Parsed subject and tags from the given message: author Tao
-  Zhou, Reviewed-by Hawking Zhang, SOB Alex Deucher; no Fixes/Reported-
-  by/Cc/Link
-- [Phase 2] Read `ras_core_hw_init()` at lines 395–477; diff matches the
-  fatal gotos still in the file
-- [Phase 2] Read `ras_eeprom_hw_init()` / `__check_ras_table_status()`:
-  `mutex_init` at eeprom.c:1125 happens before the EEPROM read;
-  `ras_eeprom_append()` returns `-EINVAL` before `mutex_lock` when
-  `ras_max_record_count` is 0
-- [Phase 2] Read `ras_fw_eeprom_hw_init()` /
-  `__check_ras_fw_table_status()`: early `-EINVAL` if
-  `mp1_send_eeprom_msg` is missing is before `mutex_init`; SMU failures
-  return after `mutex_init` at eeprom_fw.c:381
-- [Phase 2] Read `ras_fw_eeprom_append()` lines 226–262: it
-  `mutex_lock`s with no `sys_func` check (comment is overstated)
-- [Phase 2] `mutex_destroy`: empty inline unless `CONFIG_DEBUG_MUTEXES`;
-  debug version only warns if the mutex is locked
-  (`kernel/locking/mutex-debug.c`)
-- [Phase 3] `git blame -L 400,480`: fatal path from `13c91b5b4378b`; fw
-  hooks from `89b814a34a954` and `e82f9aac39885`
-- [Phase 3] `git merge-base --is-ancestor 13c91b5b4378b HEAD` succeeded;
-  `git describe` on it is `amd-drm-
-  fixes-6.18-2025-10-16-20-g13c91b5b4378b`
-- [Phase 3] `git log --grep="do not fail hw_init on ras eeprom" --
-  drivers/gpu/drm/amd/ras/` returned nothing
-- [Phase 3] `git log --author="Tao Zhou" -- drivers/gpu/drm/amd/ras/`
-  shows prior RAS fixes by the same author
-- [Phase 4] Lore amd-gfx search found the subject only inside the
-  2026-09-10 drm-next-7.4 pull
-  (`20260910213040.826425-1-alexander.deucher@amd.com`), not a
-  standalone review thread
-- [Phase 4] amd-gfx subject indexes for 2026-07, 2026-08, 2026-09: no
-  separate posting
-- [Phase 4] stable lore search: no discussion of this patch
-- [Phase 4] v7.4-rc3 `core.c` (public mirror) still continues after
-  `"RAS EEPROM init failed (%d), bad page persistence disabled"`
-- [Phase 5] `ras_core_hw_init` caller: `amdgpu_ras_mgr_hw_init()` only;
-  phase2 at `amdgpu_device.c:2475` does `goto init_failed` on any IP
-  `hw_init` error
-- [Phase 5] `uniras_enabled = true` only for MP0 `IP_VERSION(13, 0,
-  6/12/14)` in `amdgpu_ras_mgr_sw_init()`
-- [Phase 5] Legacy `amdgpu_ras_init_badpage_info()` returns 0 when
-  EEPROM init or bad-page load fails
-- [Phase 5] `.mp1_send_eeprom_msg = mp1_v13_0_eeprom_send_msg` in
-  `amdgpu_ras_mp1_v13_0.c`
-- [Phase 6] `git describe HEAD` = `v7.3.6`; `Makefile` SUBLEVEL 6;
-  current `ras_core_hw_init` still fails on EEPROM errors
-- [Phase 7] `MAINTAINERS` lists Alex Deucher for `drivers/gpu/drm/amd/`
-- [Phase 8] `ras_fw_eeprom_check_storage_status()` always returns 0;
-  non-fw RMA threshold sets `is_rma` and does not fail init
-- UNVERIFIED: no public patch-review replies (Ack/NAK) beyond the pull
-  listing and the Reviewed-by already in the message; no user report URL
+- [Phase 1] Parsed the supplied message: Reported-by Simon Wright, three
+  Tested-by, Reviewed-by Cristian Ciocaltea, Suggested-by Cristian and
+  Jonas, Link msgid `86fcf349-0a7a-4618-9001-612371b0f71b@symple.nz`. No
+  Fixes: and no Cc: stable.
+- [Phase 2] Read `dw_hdmi_qp_find_cts()`, `dw_hdmi_qp_set_cts_n()`, and
+  `common_tmds_cts_table[]` in this tree. Misses return 0 and clear
+  `AUDPKT_ACR_CTS_OVR_EN`.
+- [Phase 2] Read `drm_hdmi_acr_get_n_cts()` in
+  `drivers/gpu/drm/display/drm_hdmi_helper.c`. Out-of-table CTS uses
+  `DIV_ROUND_CLOSEST_ULL(tmds_char_rate * n, 128 * sample_rate)`. 297
+  MHz and 594 MHz rows are present. 148.5 MHz / 48 kHz is N=6144,
+  CTS=148500, matching the local table.
+- [Phase 3] `git blame` → `fd0141d1a8a2` for the CTS path. `git merge-
+  base --is-ancestor` of that commit and of `fec450ca15af` both exit 0.
+- [Phase 3] `git merge-base --is-ancestor a9f09b5ea0c3 HEAD` exits 1.
+  The fix is not in this checkout.
+- [Phase 3] `git log --grep` for ACR / find_cts / audio mute on this
+  driver found no earlier fix.
+- [Phase 4] `b4 mbox` saved the 5-message thread. Cristian: “The patch
+  looks good to me,” plus Reviewed-by and Tested-by. Christian Hewitt:
+  restored audio on Rock 4D, Linux 7.2.1. Igor: `AUDPKT_ACR_CONTROL1 =
+  0` before; spec N/CTS after. Heiko applied `a9f09b5ea0c3`.
+- [Phase 4] Read the Closes: report. Its printed `cts=185625` and
+  seamless-handoff diagnosis do not match stock `find_cts()` here. Later
+  retests do.
+- [Phase 4] lore stable search: UNVERIFIED (Anubis blocked the fetch).
+  The patch thread itself has no stable nomination.
+- [Phase 5] Call chain: ALSA prepare →
+  `drm_connector_hdmi_audio_prepare` →
+  `drm_bridge_connector_audio_prepare` → `dw_hdmi_qp_audio_prepare` →
+  `dw_hdmi_qp_set_sample_rate`.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Buggy tables are in the
+  working tree. `git apply --check` of the v3 diff: three hunks
+  succeeded at offset -2.
+- [Phase 6] Kconfig: `DRM_DW_HDMI_QP` selects `DRM_DISPLAY_HDMI_HELPER`.
+  Header include is already in the .c file.
+- [Phase 8] Failure mode verified in code: CTS 0 disables override at
+  every TMDS rate above 148.5 MHz, including 4K60.
 
 **YES**
 
- drivers/gpu/drm/amd/ras/core/core.c | 51 ++++++++++++++++++++---------
- 1 file changed, 35 insertions(+), 16 deletions(-)
+ drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c | 209 +------------------
+ 1 file changed, 1 insertion(+), 208 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/ras/core/core.c b/drivers/gpu/drm/amd/ras/core/core.c
-index 0e19cf41bc26f..cacb662975382 100644
---- a/drivers/gpu/drm/amd/ras/core/core.c
-+++ b/drivers/gpu/drm/amd/ras/core/core.c
-@@ -431,37 +431,56 @@ int ras_core_hw_init(struct ras_core_context *ras_core)
- 		ret = ras_fw_eeprom_hw_init(ras_core);
- 	else
- 		ret = ras_eeprom_hw_init(ras_core);
--	if (ret)
--		goto init_err6;
+diff --git a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+index cfd1b18c06e62..c9568aea98dc8 100644
+--- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
++++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+@@ -40,88 +40,6 @@
  
--	ret = ras_core_eeprom_recovery(ras_core);
-+	/*
-+	 * NOTE:
-+	 * For ras_fw_eeprom_hw_init, if it fails without control->ras_tbl_mutex
-+	 * initialized, the ras_fw_eeprom_append won't be executed since ras_core
-+	 * or sys_func or sys_func->mp1_send_eeprom_msg is null.
-+	 *
-+	 * For eeprom_hw_init, if it fails without control->ras_tbl_mutex
-+	 * initialized, control->ras_max_record_count will be 0 and
-+	 * ras_eeprom_append will return -EINVAL since
-+	 * (num + control->ras_num_recs) > control->ras_max_record_count),
-+	 * and control->ras_tbl_mutex won't be used anymore before
-+	 * ras_eeprom_hw_fini
-+	 * Thus skip ras_eeprom_hw_fini in failed path is harmless.
-+	 */
- 	if (ret) {
--		RAS_DEV_ERR(ras_core->dev,
--			"Failed to recovery ras core, ret:%d\n", ret);
--		goto init_err6;
-+		RAS_DEV_WARN(ras_core->dev,
-+			"RAS EEPROM init failed (%d), bad page persistence disabled\n",
-+			ret);
-+	} else {
-+		ret = ras_core_eeprom_recovery(ras_core);
-+		if (ret) {
-+			RAS_DEV_ERR(ras_core->dev,
-+				"Failed to recovery ras core, ret:%d\n", ret);
-+		} else {
-+			if (ras_fw_eeprom_supported(ras_core))
-+				ret = ras_fw_eeprom_check_storage_status(ras_core);
-+			else
-+				ret = ras_eeprom_check_storage_status(ras_core);
-+
-+			if (ret)
-+				RAS_DEV_WARN(ras_core->dev,
-+					"Failed to check eeprom storage status, ret:%d\n", ret);
-+		}
- 	}
+ #define SCRAMB_POLL_DELAY_MS	3000
  
--	if (ras_fw_eeprom_supported(ras_core))
--		ret = ras_fw_eeprom_check_storage_status(ras_core);
--	else
--		ret = ras_eeprom_check_storage_status(ras_core);
--	if (ret)
--		goto init_err6;
+-/*
+- * Unless otherwise noted, entries in this table are 100% optimization.
+- * Values can be obtained from dw_hdmi_qp_compute_n() but that function is
+- * slow so we pre-compute values we expect to see.
+- *
+- * The values for TMDS 25175, 25200, 27000, 54000, 74250 and 148500 kHz are
+- * the recommended N values specified in the Audio chapter of the HDMI
+- * specification.
+- */
+-static const struct dw_hdmi_audio_tmds_n {
+-	unsigned long tmds;
+-	unsigned int n_32k;
+-	unsigned int n_44k1;
+-	unsigned int n_48k;
+-} common_tmds_n_table[] = {
+-	{ .tmds = 25175000,  .n_32k = 4576,  .n_44k1 = 7007,  .n_48k = 6864, },
+-	{ .tmds = 25200000,  .n_32k = 4096,  .n_44k1 = 6272,  .n_48k = 6144, },
+-	{ .tmds = 27000000,  .n_32k = 4096,  .n_44k1 = 6272,  .n_48k = 6144, },
+-	{ .tmds = 28320000,  .n_32k = 4096,  .n_44k1 = 5586,  .n_48k = 6144, },
+-	{ .tmds = 30240000,  .n_32k = 4096,  .n_44k1 = 5642,  .n_48k = 6144, },
+-	{ .tmds = 31500000,  .n_32k = 4096,  .n_44k1 = 5600,  .n_48k = 6144, },
+-	{ .tmds = 32000000,  .n_32k = 4096,  .n_44k1 = 5733,  .n_48k = 6144, },
+-	{ .tmds = 33750000,  .n_32k = 4096,  .n_44k1 = 6272,  .n_48k = 6144, },
+-	{ .tmds = 36000000,  .n_32k = 4096,  .n_44k1 = 5684,  .n_48k = 6144, },
+-	{ .tmds = 40000000,  .n_32k = 4096,  .n_44k1 = 5733,  .n_48k = 6144, },
+-	{ .tmds = 49500000,  .n_32k = 4096,  .n_44k1 = 5488,  .n_48k = 6144, },
+-	{ .tmds = 50000000,  .n_32k = 4096,  .n_44k1 = 5292,  .n_48k = 6144, },
+-	{ .tmds = 54000000,  .n_32k = 4096,  .n_44k1 = 6272,  .n_48k = 6144, },
+-	{ .tmds = 65000000,  .n_32k = 4096,  .n_44k1 = 7056,  .n_48k = 6144, },
+-	{ .tmds = 68250000,  .n_32k = 4096,  .n_44k1 = 5376,  .n_48k = 6144, },
+-	{ .tmds = 71000000,  .n_32k = 4096,  .n_44k1 = 7056,  .n_48k = 6144, },
+-	{ .tmds = 72000000,  .n_32k = 4096,  .n_44k1 = 5635,  .n_48k = 6144, },
+-	{ .tmds = 73250000,  .n_32k = 11648, .n_44k1 = 14112, .n_48k = 6144, },
+-	{ .tmds = 74250000,  .n_32k = 4096,  .n_44k1 = 6272,  .n_48k = 6144, },
+-	{ .tmds = 75000000,  .n_32k = 4096,  .n_44k1 = 5880,  .n_48k = 6144, },
+-	{ .tmds = 78750000,  .n_32k = 4096,  .n_44k1 = 5600,  .n_48k = 6144, },
+-	{ .tmds = 78800000,  .n_32k = 4096,  .n_44k1 = 5292,  .n_48k = 6144, },
+-	{ .tmds = 79500000,  .n_32k = 4096,  .n_44k1 = 4704,  .n_48k = 6144, },
+-	{ .tmds = 83500000,  .n_32k = 4096,  .n_44k1 = 7056,  .n_48k = 6144, },
+-	{ .tmds = 85500000,  .n_32k = 4096,  .n_44k1 = 5488,  .n_48k = 6144, },
+-	{ .tmds = 88750000,  .n_32k = 4096,  .n_44k1 = 14112, .n_48k = 6144, },
+-	{ .tmds = 97750000,  .n_32k = 4096,  .n_44k1 = 14112, .n_48k = 6144, },
+-	{ .tmds = 101000000, .n_32k = 4096,  .n_44k1 = 7056,  .n_48k = 6144, },
+-	{ .tmds = 106500000, .n_32k = 4096,  .n_44k1 = 4704,  .n_48k = 6144, },
+-	{ .tmds = 108000000, .n_32k = 4096,  .n_44k1 = 5684,  .n_48k = 6144, },
+-	{ .tmds = 115500000, .n_32k = 4096,  .n_44k1 = 5712,  .n_48k = 6144, },
+-	{ .tmds = 119000000, .n_32k = 4096,  .n_44k1 = 5544,  .n_48k = 6144, },
+-	{ .tmds = 135000000, .n_32k = 4096,  .n_44k1 = 5488,  .n_48k = 6144, },
+-	{ .tmds = 146250000, .n_32k = 11648, .n_44k1 = 6272,  .n_48k = 6144, },
+-	{ .tmds = 148500000, .n_32k = 4096,  .n_44k1 = 6272,  .n_48k = 6144, },
+-	{ .tmds = 154000000, .n_32k = 4096,  .n_44k1 = 5544,  .n_48k = 6144, },
+-	{ .tmds = 162000000, .n_32k = 4096,  .n_44k1 = 5684,  .n_48k = 6144, },
 -
- 	ret = ras_process_init(ras_core);
- 	if (ret)
--		goto init_err7;
-+		goto init_err6;
+-	/* For 297 MHz+ HDMI spec have some other rule for setting N */
+-	{ .tmds = 297000000, .n_32k = 3073,  .n_44k1 = 4704,  .n_48k = 5120, },
+-	{ .tmds = 594000000, .n_32k = 3073,  .n_44k1 = 9408,  .n_48k = 10240,},
+-
+-	/* End of table */
+-	{ .tmds = 0,         .n_32k = 0,     .n_44k1 = 0,     .n_48k = 0,    },
+-};
+-
+-/*
+- * These are the CTS values as recommended in the Audio chapter of the HDMI
+- * specification.
+- */
+-static const struct dw_hdmi_audio_tmds_cts {
+-	unsigned long tmds;
+-	unsigned int cts_32k;
+-	unsigned int cts_44k1;
+-	unsigned int cts_48k;
+-} common_tmds_cts_table[] = {
+-	{ .tmds = 25175000,  .cts_32k = 28125,  .cts_44k1 = 31250,  .cts_48k = 28125,  },
+-	{ .tmds = 25200000,  .cts_32k = 25200,  .cts_44k1 = 28000,  .cts_48k = 25200,  },
+-	{ .tmds = 27000000,  .cts_32k = 27000,  .cts_44k1 = 30000,  .cts_48k = 27000,  },
+-	{ .tmds = 54000000,  .cts_32k = 54000,  .cts_44k1 = 60000,  .cts_48k = 54000,  },
+-	{ .tmds = 74250000,  .cts_32k = 74250,  .cts_44k1 = 82500,  .cts_48k = 74250,  },
+-	{ .tmds = 148500000, .cts_32k = 148500, .cts_44k1 = 165000, .cts_48k = 148500, },
+-
+-	/* End of table */
+-	{ .tmds = 0,         .cts_32k = 0,      .cts_44k1 = 0,      .cts_48k = 0,      },
+-};
+-
+ struct dw_hdmi_qp_i2c {
+ 	struct i2c_adapter	adap;
  
- 	ras_core->is_initialized = true;
+@@ -213,130 +131,6 @@ static void dw_hdmi_qp_set_cts_n(struct dw_hdmi_qp *hdmi, unsigned int cts,
+ 		       AUDPKT_ACR_CONTROL1);
+ }
  
- 	return 0;
+-static int dw_hdmi_qp_match_tmds_n_table(struct dw_hdmi_qp *hdmi,
+-					 unsigned long pixel_clk,
+-					 unsigned long freq)
+-{
+-	const struct dw_hdmi_audio_tmds_n *tmds_n = NULL;
+-	int i;
+-
+-	for (i = 0; common_tmds_n_table[i].tmds != 0; i++) {
+-		if (pixel_clk == common_tmds_n_table[i].tmds) {
+-			tmds_n = &common_tmds_n_table[i];
+-			break;
+-		}
+-	}
+-
+-	if (!tmds_n)
+-		return -ENOENT;
+-
+-	switch (freq) {
+-	case 32000:
+-		return tmds_n->n_32k;
+-	case 44100:
+-	case 88200:
+-	case 176400:
+-		return (freq / 44100) * tmds_n->n_44k1;
+-	case 48000:
+-	case 96000:
+-	case 192000:
+-		return (freq / 48000) * tmds_n->n_48k;
+-	default:
+-		return -ENOENT;
+-	}
+-}
+-
+-static u32 dw_hdmi_qp_audio_math_diff(unsigned int freq, unsigned int n,
+-				      unsigned int pixel_clk)
+-{
+-	u64 cts = mul_u32_u32(pixel_clk, n);
+-
+-	return do_div(cts, 128 * freq);
+-}
+-
+-static unsigned int dw_hdmi_qp_compute_n(struct dw_hdmi_qp *hdmi,
+-					 unsigned long pixel_clk,
+-					 unsigned long freq)
+-{
+-	unsigned int min_n = DIV_ROUND_UP((128 * freq), 1500);
+-	unsigned int max_n = (128 * freq) / 300;
+-	unsigned int ideal_n = (128 * freq) / 1000;
+-	unsigned int best_n_distance = ideal_n;
+-	unsigned int best_n = 0;
+-	u64 best_diff = U64_MAX;
+-	int n;
+-
+-	/* If the ideal N could satisfy the audio math, then just take it */
+-	if (dw_hdmi_qp_audio_math_diff(freq, ideal_n, pixel_clk) == 0)
+-		return ideal_n;
+-
+-	for (n = min_n; n <= max_n; n++) {
+-		u64 diff = dw_hdmi_qp_audio_math_diff(freq, n, pixel_clk);
+-
+-		if (diff < best_diff ||
+-		    (diff == best_diff && abs(n - ideal_n) < best_n_distance)) {
+-			best_n = n;
+-			best_diff = diff;
+-			best_n_distance = abs(best_n - ideal_n);
+-		}
+-
+-		/*
+-		 * The best N already satisfy the audio math, and also be
+-		 * the closest value to ideal N, so just cut the loop.
+-		 */
+-		if (best_diff == 0 && (abs(n - ideal_n) > best_n_distance))
+-			break;
+-	}
+-
+-	return best_n;
+-}
+-
+-static unsigned int dw_hdmi_qp_find_n(struct dw_hdmi_qp *hdmi, unsigned long pixel_clk,
+-				      unsigned long sample_rate)
+-{
+-	int n = dw_hdmi_qp_match_tmds_n_table(hdmi, pixel_clk, sample_rate);
+-
+-	if (n > 0)
+-		return n;
+-
+-	dev_warn(hdmi->dev, "Rate %lu missing; compute N dynamically\n",
+-		 pixel_clk);
+-
+-	return dw_hdmi_qp_compute_n(hdmi, pixel_clk, sample_rate);
+-}
+-
+-static unsigned int dw_hdmi_qp_find_cts(struct dw_hdmi_qp *hdmi, unsigned long pixel_clk,
+-					unsigned long sample_rate)
+-{
+-	const struct dw_hdmi_audio_tmds_cts *tmds_cts = NULL;
+-	int i;
+-
+-	for (i = 0; common_tmds_cts_table[i].tmds != 0; i++) {
+-		if (pixel_clk == common_tmds_cts_table[i].tmds) {
+-			tmds_cts = &common_tmds_cts_table[i];
+-			break;
+-		}
+-	}
+-
+-	if (!tmds_cts)
+-		return 0;
+-
+-	switch (sample_rate) {
+-	case 32000:
+-		return tmds_cts->cts_32k;
+-	case 44100:
+-	case 88200:
+-	case 176400:
+-		return tmds_cts->cts_44k1;
+-	case 48000:
+-	case 96000:
+-	case 192000:
+-		return tmds_cts->cts_48k;
+-	default:
+-		return -ENOENT;
+-	}
+-}
+-
+ static void dw_hdmi_qp_set_audio_interface(struct dw_hdmi_qp *hdmi,
+ 					   struct hdmi_codec_daifmt *fmt,
+ 					   struct hdmi_codec_params *hparms)
+@@ -456,8 +250,7 @@ static void dw_hdmi_qp_set_sample_rate(struct dw_hdmi_qp *hdmi, unsigned long lo
+ {
+ 	unsigned int n, cts;
  
--init_err7:
-+init_err6:
- 	if (ras_fw_eeprom_supported(ras_core))
- 		ras_fw_eeprom_hw_fini(ras_core);
- 	else
- 		ras_eeprom_hw_fini(ras_core);
--init_err6:
-+
- 	ras_gfx_hw_fini(ras_core);
- init_err5:
- 	ras_umc_hw_fini(ras_core);
+-	n = dw_hdmi_qp_find_n(hdmi, tmds_char_rate, sample_rate);
+-	cts = dw_hdmi_qp_find_cts(hdmi, tmds_char_rate, sample_rate);
++	drm_hdmi_acr_get_n_cts(tmds_char_rate, sample_rate, &n, &cts);
+ 
+ 	dw_hdmi_qp_set_cts_n(hdmi, cts, n);
+ }
 -- 
 2.53.0
 
