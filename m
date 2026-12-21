@@ -1,61 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874835;
-	b=i/y0fGtI2gzPEY5XZyZSFXjaBXBpidgVcEp62JMH5zN84ctn6gNbclMSDd5+kt5KV9Zg
-	 hgpw7Km1jEYs2AjChr7Rg/vvhf2u2+caYH/3odJ9u+lhqIFr93izallPQrAF4J5hZF04A
-	 GIGLy0AEeaBzy/LstwxqHKeGqUG+B2zzwZQQLz+XFto8i6essozLljdfoZyCipL5SO3uM
-	 9d2Q4XAhhjrJzCjTyCG4lEXQFla05wNMewiDRpu07eEP5CyP/r9HnAhJpmntAftLDZB8Q
-	 0iF8XjidyhowJpm2h/dU13LNvy3fPgvp2CaH5JeRZusztXCzmUitpMusd/fbYaDkAcA==
+	t=1797874838;
+	b=NfxSlBlVQtuIxUx37NGWOnsyFFRP0JwQWExxPk0Vc7zkOReGanuqYCeg6PL8P4nCVm1P
+	 JXR5kEJb9lQzMjv04tG5IsTTY5CW3yWdzOa6WWeIG/iemGjiQ4Rq3BnuJlqDPNNUG1twr
+	 aZEsFJpIHJh9ggf9b7bqBTeuWhhb6ynGvcqXn/aahkSfr1o4/OQLSowDqYuzaGAarxMmk
+	 zqMBZwfofvsViW8L48xbWtVxsCD2zSA4f3mMqZojkKa5IJyDYACnuHwGDDqrJ3rs2/MOS
+	 2/Ut6fuJMcoPmbLCt5XCH38GwzvGkCg9RPbK7a9aJ0bEztIUbM1DrOtFHFja0gGQlUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874835;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874838;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=inxwmQblQZvjDT3HNIm6HAWj3duP8gBiKKiO+qdLivA=;
-	b=3e8HCYd3MgGzRY9JtdyuFVktaNiI1YW3bHRKhA+HMz42Dyb4qM5QUqS6TiD9Ce1F0BaM
-	 WJh0D+ghiTfFqcFRXy7V5IuBtk/mGe2ckscXhheRSAqsOBljZkLG+UDwrKEqf/2M454HJ
-	 /dtF6lSny7YBxkQha4ypM7PJKxphEwLjsYPqWwoJAOsWzj5nlVpGWxdya49KZ5f70GTXB
-	 sgRzRtGbjHvT+bhKKptnGzo5qewK/EMGqtMUSMoC0QI3KfL9ecV/KGvQ0VjYCmkFdc4ed
-	 KLJmzPp5vrjDQJMOagcvhshPSqYKS7Vp3ttokAUC+ASlOgCPIPqrsf0bECLzipB18Yw==
+	bh=ziPsza25+W3RinDWEkO4/Z/tJciNotXJNKXfOuwrbZE=;
+	b=flauMa11XJ7coO1SKX+TghHlozF5pNGRiOIY8HWUmy3dbtTPokvQOH1ArpKhKkNg5k20
+	 hu+aTu1h42c0TfHbnjZPvVu4rrwPe34j7BLvD+sD3aJ154c/aHqUcfbYRByNjUZvNuVmt
+	 TX2n7EHfVLSqM90H2qxgDjUBwgN0wY5zSTp51nTjrpXEj01AL6+sAg6+C5NiuHIDdc9hE
+	 rh3JYlQHD3ZsfQkPySdWOJ1jH7HnShlpmYO324EXAmcUF/1wbOmino8NQilK8TaU7g//E
+	 9hClRw0460HyVW8nk2rAxa5aaNdipvWXha25EO5CRLCyW32DcI7S0lLT2bXAxitPpdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jHOjKUBy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SCkWiuSu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94F316151E19;
-	Mon, 21 Dec 2026 17:40:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1F9560BD4D7;
+	Mon, 21 Dec 2026 17:40:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jHOjKUBy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F6031F000DA;
-	Mon, 21 Dec 2026 17:40:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SCkWiuSu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EF241F000DB;
+	Mon, 21 Dec 2026 17:40:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874835;
-	bh=inxwmQblQZvjDT3HNIm6HAWj3duP8gBiKKiO+qdLivA=;
+	s=k20260515; t=1797874837;
+	bh=ziPsza25+W3RinDWEkO4/Z/tJciNotXJNKXfOuwrbZE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jHOjKUByehBkAw9TbA7HziajkAwRGfib8l4bBzA/ZWgLWfqlc5EVviZAr4hn2iJ8m
-	 ioOrj82hv7hyftGu5SDww2V3JDuJ4Itb20cV2n6I/Ted7YILKVeiRh7JY4861UOtov
-	 UKYAqhbDGMfdW4RGkldyAs5Ilv5vJVnzpKFcc2X2Ef5ULds279LaOfT/VYMstGCnsz
-	 L4UuRc/9IuRqejh/f95elpo79ULmjT9Dcl3oZ0TFHAJtMaEP8gyozmDy7eJY3/lT4+
-	 zAuHlIjoraADZk71StZLcRa06txnV7B4zCp36E4dFfL/r1qdHOkZAo+OfBjHvaz8PA
-	 WCxqw/i7mrJUQ==
+	b=SCkWiuSugtBvSVDsLfiIKxg63KFRGzOSr0EFBvvzHS2L3oj+QuOCXp5mcyznhdtV4
+	 TujZ1SXrDXboyYB0HT7AiXhJ2QrJlpucsAgSThnGRE9G5eMkh82jcHo6v9hQB90gVF
+	 jYsoakkXfFoXgPzXSSrpX4Ucgzqg0wSSpcWZs58fE2ywNIVsDEv3byOxPmfo5FQIKd
+	 Vp70R5s6SgpGT0z5E4vV9I73arK55iptvaxZjMW9Q8TXsww2flm92vSpxRkUQZcuRw
+	 mt4LinclonE5qnuqek3LqcdLNUF0DnSqplla7Kj53W811FdPX1oSJwsIqDGogf6JSr
+	 JVtpq4BeVLlLQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Donggeun Yoo <donggeunyoo.kernel@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Hui Peng <benquike@gmail.com>,
+	Dominique Martinet <asmadeus@codewreck.org>,
 	Sasha Levin <sashal@kernel.org>,
-	andrew@lunn.ch,
-	hkallweit1@gmail.com,
+	ericvh@gmail.com,
+	lucho@ionkov.net,
 	davem@davemloft.net,
 	edumazet@google.com,
+	kuba@kernel.org,
 	pabeni@redhat.com,
+	v9fs-developer@lists.sourceforge.net,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] net: phy: dp83867: restore LED configuration after a soft reset
-Date: Mon, 21 Dec 2026 12:03:23 -0500
-Message-ID: <20261221171316.1184659-888-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] 9p: reject RERROR/RLERROR with zero errcode
+Date: Mon, 21 Dec 2026 12:03:24 -0500
+Message-ID: <20261221171316.1184659-889-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,539 +76,291 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Donggeun Yoo <donggeunyoo.kernel@gmail.com>
+From: Hui Peng <benquike@gmail.com>
 
-[ Upstream commit 043777e948807b5f335f58a0b9f5ed04bba681cf ]
+[ Upstream commit 241d4690122658a3cdb434de4d996ef269d6244d ]
 
-The LED configuration lives in LEDCR1 (the per-LED function nibble) and
-LEDCR2 (per-LED driver enable/value and polarity). The driver programs it
-through the LED class callbacks -- dp83867_led_brightness_set(),
-dp83867_led_hw_control_set() and dp83867_led_polarity_set() -- either once
-from device tree at probe, or at runtime from sysfs and the netdev trigger.
+In p9_check_errors() (net/9p/client.c), a malicious or buggy 9p server
+returning P9_RERROR or P9_RLERROR with ecode == 0 causes
+p9_check_errors() to return 0 (success) while leaving the unparsed
+response payload as if the expected reply message type succeeded.
 
-dp83867_phy_reset(), the .soft_reset callback, issues a global software
-reset (CTRL SW_RESET), which the datasheet defines as resetting all
-registers, including the extended registers, to their defaults.
-phy_init_hw() runs .soft_reset before .config_init on every attach and
-resume -- phy_attach_direct(), mdio_bus_phy_resume() and MAC drivers -- so
-the LED configuration is wiped from the first attach onward and never
-restored. A device-tree polarity is lost, a manually driven LED goes dark,
-and an LED offloaded to the netdev trigger whose link stays down after a
-resume keeps the reset-default function until the next link event.
+Map ecode == 0 on RERROR / RLERROR to -EPROTO.
 
-Shadow what the LED callbacks program, as a value and a written-bits mask
-per register, and replay it from config_init(), which runs right after the
-soft reset. Only bits the driver actually set are restored.
-
-The callbacks run under phydev->lock, but config_init() must not take it:
-the cable-test abort path in phy_state_machine() already holds phydev->lock
-when it reaches phy_init_hw(), so config_init() taking it would deadlock.
-Serialize the shadow and its replay with a dedicated lock instead.
-
-Signed-off-by: Donggeun Yoo <donggeunyoo.kernel@gmail.com>
-Link: https://patch.msgid.link/20260908235740.120112-1-donggeunyoo.kernel@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Link: https://lore.kernel.org/all/20260919221734.3708000-1-benquike@gmail.com/
+Signed-off-by: Hui Peng <benquike@gmail.com>
+Message-ID: <20261029055801.3-1-asmadeus@codewreck.org>
+Signed-off-by: Dominique Martinet <asmadeus@codewreck.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**I recommend backporting `043777e94880` to the checked-out v7.3.6
-tree.** The DP83867 driver programs LED settings that its own reset
-subsequently erases. This can reverse a board’s requested LED polarity
-on first attach or discard a user-selected brightness or trigger mode on
-resume. The candidate applies cleanly, builds with `W=1`, and passes
-register-level tests. The two caveats are its size and the absence of a
-physical-device test.
+Backport `241d469012265` to the checked-out **v7.3.6** tree. Its
+9P2000.L client can report a successful `fsync()` after the server
+explicitly returned an error. The patch makes that error visible as
+`EPROTO`. It applies cleanly, the patched client object builds, and
+eight isolated checks of the patched handler passed.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 | **Subsystem** `net: phy: dp83867`. **Action** `restore`. The
-stated intent is to preserve previously programmed LED configuration
-across a PHY soft reset. |
-| 1.2 | The commit has three trailers in order. `Signed-off-by: Donggeun
-Yoo <donggeunyoo.kernel@gmail.com>`, `Link: https://patch.msgid.link/202
-60908235740.120112-1-donggeunyoo.kernel@gmail.com`, and `Signed-off-by:
-Jakub Kicinski <kuba@kernel.org>`. It carries no `Fixes`, `Reported-by`,
-`Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailer. The
-posted revision contains additional provenance recorded in Phase 4. |
-| 1.3 | The author describes loss of the LEDCR1 function and LEDCR2
-polarity and manual-drive settings. A manually lit LED can go dark, and
-an offloaded LED can retain its reset-default function until the trigger
-programs it again. The message gives no affected release, crash trace,
-or hardware test result. |
-| 1.4 | This is an explicit correctness fix. The driver accepts an LED
-setting and then loses it during normal hardware initialization. |
+| 1.1 Subject | Subsystem `9p`, action `reject`. The stated intent is to
+reject an error reply whose decoded error code is zero. |
+| 1.2 Tags | `Link: https://lore.kernel.org/all/20260919221734.3708000-
+1-benquike@gmail.com/` · `Signed-off-by: Hui Peng <benquike@gmail.com>`
+· `Message-ID: <20261029055801.3-1-asmadeus@codewreck.org>` · `Signed-
+off-by: Dominique Martinet <asmadeus@codewreck.org>`. The commit has no
+`Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
+stable `Cc` trailer. |
+| 1.3 Body | The author describes an error reply passing the RPC success
+check. The code confirms this for the 9P2000.L numeric decoder. The
+message gives no affected version, crash trace, or test result. |
+| 1.4 Hidden fix | This is an explicit protocol-correctness fix. The
+concrete user-visible consequence is that a filesystem operation can
+return false success. |
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 | One file, `drivers/net/phy/dp83867.c`, **98 insertions and 13
-deletions**. Five existing functions change and two private helpers are
-added. |
-| 2.2 | The header and private-structure hunks add a mutex and a
-value/mask pair per register. The probe hunks initialize the mutex
-before LED registration. The new modify helper records each successful
-masked operation, and the restore helper replays LEDCR1 followed by
-LEDCR2 when their masks are nonzero. The `config_init` hunk calls
-restore and warns on failure while allowing PHY initialization to
-succeed. The brightness hunks record manual enable/value. The hardware-
-control hunk records the function and clears both manual enable and
-value. The polarity hunks record the selected polarity bit. |
-| 2.3 | **Device-state loss across reset.** The local reset writes bit
-15 of register `0x1f`. TI specifies that this restores register
-defaults. The local driver has no replay for either LED register. [Local
-reset implementation](/home/sasha/linux-
-cve/drivers/net/phy/dp83867.c:935) · [TI datasheet,
-§7.5.5.3](https://www.ti.com/lit/ds/symlink/dp83867ir.pdf#page=48) |
-| 2.4 | The masks preserve untouched LEDs and fields. A failed write
-does not enter the shadow. If the first write of a two-register
-operation succeeds and the second fails, the shadow reflects that
-partial result. Clearing the manual value when disabling manual drive is
-safe because the PHY uses that value only while drive-enable is set. A
-restore error can still leave an LED misconfigured, but it cannot fail
-network bring-up through this new path. [TI LEDCR2
-definition](https://www.ti.com/lit/ds/symlink/dp83867ir.pdf#page=75) |
+| 2.1 Inventory | One hunk in `p9_check_errors()` in `net/9p/client.c`,
+**3 insertions, 0 deletions**, including one blank line. |
+| 2.2 Code flow | Previously, the 9P2000.L decoder read `ecode`,
+assigned `err = -ecode`, and returned it. Zero therefore meant success.
+The new guard converts a final zero to `-EPROTO`. Ordinary replies
+return earlier, and failures to decode the error already take a separate
+exit. |
+| 2.3 Mechanism | An error message and its numeric status contradicted
+each other, and the client trusted the numeric status. The dialect
+distinction matters. For legacy `RERROR`, including a 9P2000.u error
+whose numeric code is zero, the client consults the error string. That
+lookup already substitutes `ESERVERFAULT` if the mapping yields zero.
+The demonstrated behavior change is in the numeric 9P2000.L path. [Reply
+decoder](/home/sasha/linux-cve/net/9p/client.c:419) · [String error
+lookup](/home/sasha/linux-cve/net/9p/error.c:201) |
+| 2.4 Quality | The guard sits after error decoding and preserves
+existing nonzero errors. It adds no allocation, locking, API, or wire-
+format change. The regression risk is very low. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 | Line blame and release-tag ancestry place manual brightness
-(`938f65adc420`) and the return to global reset (`a129b41fe0a8`) in
-v6.4. Hardware LED offload (`1a4890878241`) first appeared in v6.7 and
-polarity control (`447b80a9330e`) in v6.9. All four commits are
-ancestors of local `HEAD`. |
-| 3.2 | The candidate has no `Fixes` trailer. The posted v2 identifies
-`938f65adc420`. Its diff confirms that it added a direct LEDCR2
-brightness write with no saved state. The intervening driver history
-adds offload and polarity control without adding reset recovery. |
-| 3.3 | The immediately preceding driver change, `36a45facedd5`, taught
-the polarity setter to accept explicit active-high mode. It is present
-locally and addresses a different failure. The reset fix was submitted
-as a single patch. |
-| 3.4 | Donggeun Yoo is a PHY contributor. The path-limited author
-history includes DP83867 and DP83TD510 polarity work. `MAINTAINERS`
-lists Andrew Lunn and Heiner Kallweit as PHY library maintainers and
-Russell King as reviewer. [PHY maintainers](/home/sasha/linux-
-cve/MAINTAINERS:9760) |
-| 3.5 | All three setters, the register masks, `phy_modify()`, and
-`devm_mutex_init()` exist locally. No prerequisite backport was
-identified. |
+| 3.1 Blame and origin | Blame attributes the current `err = -ecode`
+line to `ca41bb3e21d7b`, a reorganization that retained the behavior.
+The earlier `4f7ebe8072428` introduced the numeric `RLERROR` decoder
+with the same zero-to-success result. Ancestry places its first release
+at **v2.6.37** and confirms it is in local `HEAD`. |
+| 3.2 `Fixes` target | The candidate has no `Fixes` trailer. The
+original combined mailing-list submission cited `bd238fb431f3`, a 2007
+filesystem reorganization. The history of the numeric decoder identifies
+`4f7ebe8072428` as the relevant introduction. |
+| 3.3 Related changes | `27eb4c3144f7a` fixed failure to check whether
+the numeric field was successfully read. `ce07087964208` fixed cleanup
+on a failed string-error parse. Neither handles a successfully decoded
+zero. |
+| 3.4 Author | The path-limited author search found this commit as Hui
+Peng’s only match under `net/9p` and `fs/9p` in the upstream history
+searched. Dominique Martinet, the committer and resender, is a listed 9p
+maintainer. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:152) |
+| 3.5 Prerequisites | The candidate is standalone. The entire local
+`client.c` matches the candidate’s parent blob, and the patch uses only
+the existing `err` variable and `EPROTO`. |
 
-### Phase 4 — Mailing-list research
-
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched v2 by patch ID. Its revision search returned
-v2, whose changelog linked v1 under a different subject. Andrew Lunn
-asked how a polarity-only fix would preserve an LED manually switched on
-or off. The author expanded v2 to cover both registers, added locking,
-and made replay failure nonfatal. The retrieved threads contained no NAK
-or reviewer request for stable. [V1 review](https://lore.kernel.org/netd
-ev/252b331b-0ae8-4248-bcfb-5c63d8c2b7fa@lunn.ch/) · [V2 submission](http
-s://patch.msgid.link/20260908235740.120112-1-
-donggeunyoo.kernel@gmail.com) |
-| 4.2 | `b4 dig -w` confirmed that Lunn, Kallweit, King, Jakub Kicinski,
-other networking maintainers, Alexander Stein, `netdev`, and `linux-
-kernel` were recipients. Lunn’s substantive review is visible on v1.
-There is no formal review or test endorsement on v2. |
-| 4.3 | V1 attributes discovery to automated analysis. The author
-reported a `W=1` compile test on v2 and explicitly stated that they
-lacked affected hardware. The posted v2 also contains `Fixes:
-938f65adc420` and an `Assisted-by` trailer. No independent hardware
-report or affected-user count was established. [V1 submission](https://l
-ore.kernel.org/netdev/20260908114901.74637-1-
-donggeunyoo.kernel@gmail.com/) · [V2 submission](https://patch.msgid.lin
-k/20260908235740.120112-1-donggeunyoo.kernel@gmail.com) |
-| 4.4 | The author’s three-patch active-high series is separate. V2 is
-the latest matching reset-fix revision found, and its diff matches the
-candidate. |
-| 4.5 | Searches of the stable archive for both reset-fix subjects and
-for DP83867/LEDCR2/reset found no matching stable-specific discussion.
-Broader DP83867 control searches returned results. This finding is
-limited to those searches. |
-
-### Phase 5 — Code semantics and reachability
+### Phase 4 — Mailing-list investigation
 
 | Step | Record: |
 |---|---|
-| 5.1 | Modified functions are `dp83867_probe()`,
-`dp83867_config_init()`, `dp83867_led_brightness_set()`,
-`dp83867_led_hw_control_set()`, and `dp83867_led_polarity_set()`. New
-functions are `__dp83867_led_modify()` and `dp83867_led_restore()`. |
-| 5.2 | `phy_probe()` invokes driver probe, then `of_phy_leds()` reaches
-the polarity setter. LED-class brightness work and the netdev trigger
-reach their respective setters through phylib wrappers. Those two
-runtime wrappers take `phydev->lock`. The DT polarity setter is called
-directly during probe. `phy_init_hw()` invokes driver configuration.
-[Probe and DT registration](/home/sasha/linux-
-cve/drivers/net/phy/phy_device.c:3685) · [Runtime LED
-wrappers](/home/sasha/linux-cve/drivers/net/phy/phy_device.c:3231) |
-| 5.3 | The three setters call the new modify helper under `led_lock`.
-Configuration calls the restore helper, which takes the same lock. Both
-helpers use `phy_modify()`, which acquires the MDIO bus lock and returns
-zero on success, including when the requested bits already match. [MDIO
-implementation](/home/sasha/linux-cve/drivers/net/phy/phy-core.c:584) |
-| 5.4 | On attach, `phy_attach_direct()` calls `phy_init_hw()`, which
-runs the soft reset, PHY fixups, and then `config_init`. MDIO resume
-also calls it when the bus suspended the PHY. MAC-managed PM can bypass
-that path, and FEC has its own resume call. The generic cable-test abort
-path can reach initialization while holding `phydev->lock`, although
-this DP83867 driver supplies no cable-test callbacks. The private mutex
-therefore respects phylib’s calling convention.
-[Initialization](/home/sasha/linux-
-cve/drivers/net/phy/phy_device.c:1341) · [MDIO
-resume](/home/sasha/linux-cve/drivers/net/phy/phy_device.c:378) · [FEC
-resume](/home/sasha/linux-
-cve/drivers/net/ethernet/freescale/fec_main.c:5622) · [State-machine
-locking](/home/sasha/linux-cve/drivers/net/phy/phy.c:1644) |
-| 5.5 | The local Aquantia driver independently caches polarity and
-restores it in `aqr_gen1_config_init()`. The netdev trigger reapplies
-its offload mode on qualifying events. The DP83867 reset path itself
-generates no LED replay. [Aquantia restore](/home/sasha/linux-
-cve/drivers/net/phy/aquantia/aquantia_main.c:816) · [Netdev
-trigger](/home/sasha/linux-cve/drivers/leds/trigger/ledtrig-netdev.c:82)
+| 4.1 Discussion and revisions | `b4 dig` found the September 19
+combined submission and the October 29 standalone resend, both labeled
+v1. Martinet requested the split and accepted the error-handling change
+in discussion. His race concern referred to the inode change. The
+October resend retained Hui Peng’s code. Sashiko subsequently reported
+no issues. The retrieved threads contained no later revision, objection
+to this guard, or stable nomination. [Maintainer
+review](https://lore.kernel.org/all/arJAqVPrm1XfL1w-@codewreck.org/) ·
+[Standalone resend](https://lore.kernel.org/all/20261029055801.3-1-
+asmadeus@codewreck.org/) |
+| 4.2 Recipients | `b4 dig -w` identified the three listed maintainers,
+Eric Van Hensbergen, Latchesar Ionkov and Dominique Martinet, plus
+listed reviewer Christian Schoenebeck, `v9fs@lists.linux.dev`, and LKML.
+Martinet replied. [Original submission](https://lore.kernel.org/all/2026
+0919221734.3708000-1-benquike@gmail.com/) |
+| 4.3 Bug report | The linked message is the patch submission. The
+archive searches found no independent incident report, affected-user
+count, sanitizer finding, or observed data loss for this defect. |
+| 4.4 Series | The companion change concerned `drop_nlink()` in
+`fs/9p/vfs_inode.c`. It has its own local commit, `8d247ae04b114`. The
+RPC fix has no dependency on it. |
+| 4.5 Stable discussion | The stable-list subject search found no match.
+A broader search found separate zero-copy reply patches. Neither
+identified a stable-specific objection or prerequisite for this guard. |
+
+### Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 Function | `p9_check_errors()` is the only modified function. |
+| 5.2 Callers | Its two direct callers are `p9_client_rpc()` and
+`p9_client_zc_rpc()`. Both return the request to the operation as soon
+as the checker returns zero. A nonzero result takes the request-release
+and error-return path. [Ordinary RPC](/home/sasha/linux-
+cve/net/9p/client.c:635) · [Zero-copy RPC](/home/sasha/linux-
+cve/net/9p/client.c:720) |
+| 5.3 Callees | `p9_parse_header()` identifies the reply,
+`p9pdu_readf()` decodes its error fields, and the legacy branch can call
+`p9_errstr2errno()`. On 9P2000.L the numeric error field has already
+been consumed when the false success escapes. |
+| 5.4 Reachability | An application’s `fsync()` reaches the 9P2000.L
+file operation and then `p9_client_fsync()`. After local writeback
+succeeds, that function issues the RPC and returns zero for a request
+accepted by the RPC layer, with no further response-body check. This
+establishes the false success from the local code. [VFS
+dispatch](/home/sasha/linux-cve/fs/sync.c:178) · [9p file
+operation](/home/sasha/linux-cve/fs/9p/vfs_file.c:439) · [Client
+fsync](/home/sasha/linux-cve/net/9p/client.c:1294) |
+| 5.5 Similar safeguards | Both RPC helpers use `safe_errno()` on their
+error exits. Their zero-result success branch bypasses it. Nearby
+read/write reply checks also leave the `fsync()` path uncovered. [Errno
+validation](/home/sasha/linux-cve/net/9p/client.c:75) |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The unchecked numeric return is present in this
+checkout. [Local return path](/home/sasha/linux-cve/net/9p/client.c:443)
 |
-
-### Phase 6 — Applicability to the checkout
-
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138`.
-The global reset and all three direct LED setters are present. |
-| 6.2 | The local driver and the candidate’s parent have the identical
-blob `61a941aa02d9447540b40aacd1a9ffe684a6f664`. `git apply --check`
-passed. The patched driver object compiled against the prepared local
-tree with `W=1`. No source adjustment is needed. |
-| 6.3 | Driver history and source inspection found no equivalent fix.
-The active-high change accepts the requested polarity but still loses it
-on reset. |
+| 6.2 Backport difficulty | **Clean apply.** Local `client.c` and the
+upstream parent both have blob ID `ef64546c6d52a`. `git apply --check`
+passed. Applying the patch to a temporary copy produced the exact
+upstream postimage, which compiled against the local configured kernel.
+|
+| 6.3 Equivalent fix | The local source, path-limited history search,
+and inspection of both callers found no equivalent guard. The candidate
+is an ancestor of `origin/master` and is absent from local `HEAD`
+ancestry. |
 
 ### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 | **PERIPHERAL** in the requested classification. The change is
-confined to the Texas Instruments DP83867 Ethernet PHY driver. Its user-
-visible function is port indication. |
-| 7.2 | The last 20 local `drivers/net/phy` commits show active
-maintenance, including Realtek resume-state restoration and Marvell
-register-state preservation. The DP83867 LED writes predate that recent
-work. |
+| 7.1 Criticality | **IMPORTANT** for users of the 9p filesystem. The
+change affects shared 9p client reply handling, including the
+filesystem’s durability operation. |
+| 7.2 Activity | The latest 20 local commits under `net/9p` and `fs/9p`
+include Xen, USB transport, and filesystem fixes. Blame and the
+introduction diff establish that this particular decoder behavior is
+longstanding. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 | The affected population is systems using a DP83867 with LEDs
-configured through phylib. The local IOT2050 device tree provides a
-concrete example of LAN and speed LEDs on this PHY. It establishes that
-boards expose these controls, without establishing a field failure on
-that board. [IOT2050 PHY LEDs](/home/sasha/linux-
-cve/arch/arm64/boot/dts/ti/k3-am65-iot2050-common.dtsi:572) |
-| 8.2 | An LED field must have been programmed to a value that differs
-from its reset default, followed by PHY reinitialization. First attach
-suffices for DT polarity. Runtime settings can be lost on a later
-qualifying resume. No race is required. The brightness sysfs attribute
-is owner-writable by default. No unprivileged reset trigger was
-established or is needed for the finding. |
-| 8.3 | **MEDIUM functional severity.** A physical status indicator can
-show the wrong state until reprogrammed. The verified failure concerns
-LED behavior. No crash, packet loss, data corruption, or security impact
-was established. |
-| 8.4 | **Moderate benefit, low technical regression risk.** The fix
-preserves existing board and user settings. With empty masks it performs
-no LED-register I/O. The added lock covers LED operations and replay,
-outside the packet data path. The main residual risks are partial
-restoration after an MDIO error and the lack of a hardware test. |
+| 8.1 Population | Users of a 9P2000.L filesystem connected to an
+affected server. The checkout’s configuration enables both
+`CONFIG_NET_9P` and `CONFIG_9P_FS`. |
+| 8.2 Trigger | The server must return an error reply that decodes to
+numeric zero. An unprivileged application with a suitable open file can
+reach the `fsync()` path. The malformed server response is a separate
+condition. Its field frequency is unknown. |
+| 8.3 Severity | **HIGH** for correctness. An application can receive a
+successful durability acknowledgement after the server reported failure.
+Actual data loss, a crash, or memory corruption was not established. |
+| 8.4 Trade-off | **High benefit for affected clients, very low
+regression risk.** Rejecting the contradictory response preserves the
+application’s ability to detect failure. Valid success replies and valid
+errno values retain their existing behavior. |
 
-### Phase 9 — Synthesis and stable rules
+### Phase 9 — Stable rules and decision
 
 | Step | Record: |
 |---|---|
-| 9.1 | **For:** documented reset behavior, reachable loss of existing
-settings, exact source match, bounded writes, review-driven coverage,
-successful build and register tests. **Against:** 111 changed lines, a
-new mutex, and impact confined to indicators. **Unresolved:** physical
-behavior on an affected board, field incidence, and runtime lockdep
-coverage. |
-| 9.2 | The six requested checks are recorded below. |
-| 9.3 | The relevant category is a **hardware-specific reset
-workaround** for functionality already supported by the driver. The
-chip’s reset behavior is documented. The defect is the driver’s failure
-to restore its settings. |
-| 9.4 | Backport the candidate to v7.3.6. I would accept a size
-exception here because all changes serve one verified driver defect, the
-source matches exactly, and register-level tests exercise the cases that
-required the larger revision. |
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | **PASS** | Datasheet and call-chain
-checks, author and local `W=1` builds, and local mock-MDIO execution.
-Physical-device testing remains unverified. |
-| 2. Fixes a real user-visible bug | **PASS** | Normal PHY
-initialization erases settings accepted through existing interfaces. |
-| 3. Important issue | **PASS** | A board’s physical LAN or speed
-indication can persistently misrepresent its configured function.
-Severity is medium. |
-| 4. Small and contained | **FAIL** | Scope is one driver, but 98
-additions and 13 deletions exceed the checkout’s 100-line limit even
-before context. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9) |
-| 5. No new feature or API | **PASS** | The change preserves the
-behavior of existing LED controls through reset. |
-| 6. Applies to the local tree | **PASS** | Identical parent blob,
-successful application check, and successful object build. |
+| 9.1 Evidence | **For:** verified false `fsync()` success, longstanding
+local defect, maintainer acceptance, exact source match, successful
+build, and focused tests. **Limitations:** server behavior determines
+exposure, field incidence is unknown, and testing did not include a live
+mount. |
+| 9.2.1 Obviously correct and tested | **PASS.** The control flow is
+direct. The patched object compiled, and eight isolated tests of the
+patched function passed with decoding and string lookup stubbed. |
+| 9.2.2 Real user-visible bug | **PASS.** The VFS-to-RPC return path
+establishes that an application can receive success for a failed
+operation. |
+| 9.2.3 Important issue | **PASS.** Silently acknowledging a failed
+filesystem sync is a substantive correctness issue. |
+| 9.2.4 Small and contained | **PASS.** Three added lines in one
+function and one file. |
+| 9.2.5 No new feature or API | **PASS.** The change uses the existing
+protocol-error return path. |
+| 9.2.6 Applies to this tree | **PASS.** Identical preimage, clean
+application, exact postimage, and successful object build. |
+| 9.3 Exception | None needed. The change qualifies as an ordinary bug
+fix under the [local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9). |
+| 9.4 Decision | Backport the standalone commit to v7.3.6 without
+adjustment. |
 
 ### Verification
 
-- **Phase 1.** Checked repository identity, Makefile version, and the
-  commit’s full message and trailers with Git. The initial sandbox
-  startup failed for lack of `/tmp` space. The read-only checks
-  succeeded on retry. The matching project directory had no memory
-  index.
-- **Phase 2.** Inspected the full diff, `--numstat`, hunk boundaries,
-  register masks, successful-write ordering, and failure returns.
-  Checked the reset and drive-value semantics against TI’s register
-  definitions.
-- **Phase 3.** Ran line-limited `git blame`, inspected the introducing
-  diffs, and checked ancestry against release boundaries and local
-  `HEAD`. Searched driver and author history with path limits. Checked
-  the local mutex and PHY interfaces and `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then retrieved the
-  linked v1 thread. Direct archive HTML access failed, and `b4` requires
-  its revision and recipient options in separate invocations. The
-  separate calls and mailbox reads succeeded. Queried the stable archive
-  by subject and terms and checked broader control queries.
-- **Phase 5.** Semcode was unavailable. Traced the actual callback
-  registrations, call sites, locks, PM guards, LED workqueue, netdev
-  notifier, cable-test capability checks, and Aquantia replay in local
-  source. The PHY LED wrappers are in `phy_device.c`.
-- **Phase 6.** Compared Git blob IDs, ran `git apply --check` and `git
-  diff --check`, inspected local driver history, and built the patched
-  `dp83867.o` with `W=1` using a temporary source copy. The tracked
-  driver remained unchanged.
-- **Phase 7.** Checked the PHY Kconfig and maintainer entries and
-  inspected the last 20 subsystem commits.
-- **Phase 8.** Checked board DT nodes, LED registration guards, and
-  brightness permissions. Ran the candidate’s actual setters and replay
-  helpers against mock MDIO registers for all four LED indices. Empty
-  masks, both polarities, manual on/off, trigger handoff, untouched
-  fields, failed writes, partial two-register updates, and restore
-  errors passed.
-- **Phase 9.** Compared the measured diff and test results with the
-  local stable rules. **Unverified:** physical LEDs across
-  suspend/resume, runtime concurrency under lockdep, and the number of
-  affected users. The recommendation rests on the verified reset
-  semantics, local call paths, and register tests.
+- **Phases 1–2:** Matched the subject to `241d469012265`, read the full
+  commit and trailers, checked `git show --numstat`, and compared the
+  hunk with the local decoder, protocol definitions, and string mapper.
+  These checks established the scope and the distinction between the
+  numeric and legacy paths.
+- **Phase 3:** Ran line-limited `git blame`, inspected `ca41bb3e21d7b`
+  and its parent, and read the introduction and later decoder fixes.
+  `git merge-base --is-ancestor` excluded `4f7ebe8072428` from v2.6.36
+  and confirmed it in v2.6.37-rc1, v2.6.37, and local `HEAD`. Path-
+  limited file, function, and author history plus `MAINTAINERS` supplied
+  the contributor and prerequisite checks.
+- **Phase 4:** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants.
+  Direct web opens failed. `b4` and `lei` retrieved both threads,
+  including the maintainer’s reply. Searched the general and stable
+  archives by subject, author, function, and reply type, and inspected
+  the broader matches.
+- **Phase 5:** Semcode was unavailable. Used `git grep`, `rg`, and
+  direct source inspection to verify both RPC callers, their return
+  ordering, the regular-file operation table, VFS dispatch, the client
+  `fsync()` return, and nearby error handling.
+- **Phases 6–7:** Checked the release tag, Makefile version, commit
+  ancestry, blob IDs, clean patch application, file history, and recent
+  subsystem history. Built the patched `client.o` in a temporary
+  directory using the configured v7.3.6 tree. The reviewed source file
+  remained unmodified.
+- **Phase 8:** Checked Kconfig and `.config`, traced the user-visible
+  result, and ran eight isolated checks covering a zero numeric error,
+  valid numeric errors, ordinary success, header and field decode
+  failures, and legacy fallback. An initial test-source extraction
+  failed before compilation. The corrected extraction used the patched
+  function body and all eight checks passed.
+- **Phase 9:** Compared those findings with the local stable rules.
+  **Unverified** items are live-server behavior in an end-to-end test,
+  field incidence, independent runtime testing, and actual data loss.
+  The decision rests on the verified incorrect return value.
 
 **YES**
 
- drivers/net/phy/dp83867.c | 111 +++++++++++++++++++++++++++++++++-----
- 1 file changed, 98 insertions(+), 13 deletions(-)
+ net/9p/client.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/net/phy/dp83867.c b/drivers/net/phy/dp83867.c
-index 61a941aa02d94..a3cd5cb11ea0a 100644
---- a/drivers/net/phy/dp83867.c
-+++ b/drivers/net/phy/dp83867.c
-@@ -8,6 +8,7 @@
- #include <linux/kernel.h>
- #include <linux/mii.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/of.h>
- #include <linux/phy.h>
- #include <linux/delay.h>
-@@ -196,6 +197,16 @@ struct dp83867_private {
- 	bool set_clk_output;
- 	u32 clk_output_sel;
- 	bool sgmii_ref_clk_en;
-+
-+	/* Shadow of the LED registers, replayed after a soft reset. led_lock
-+	 * serializes the shadow and its replay against the LED callbacks,
-+	 * because dp83867_config_init() does the replay off phydev->lock.
-+	 */
-+	struct mutex led_lock;
-+	u16 ledcr1;
-+	u16 ledcr1_mask;
-+	u16 ledcr2;
-+	u16 ledcr2_mask;
- };
- 
- static int dp83867_ack_interrupt(struct phy_device *phydev)
-@@ -722,6 +733,7 @@ static int dp83867_resume(struct phy_device *phydev)
- static int dp83867_probe(struct phy_device *phydev)
- {
- 	struct dp83867_private *dp83867;
-+	int ret;
- 
- 	dp83867 = devm_kzalloc(&phydev->mdio.dev, sizeof(*dp83867),
- 			       GFP_KERNEL);
-@@ -730,9 +742,60 @@ static int dp83867_probe(struct phy_device *phydev)
- 
- 	phydev->priv = dp83867;
- 
-+	ret = devm_mutex_init(&phydev->mdio.dev, &dp83867->led_lock);
-+	if (ret)
-+		return ret;
-+
- 	return dp83867_of_init(phydev);
- }
- 
-+/* Update an LED register and mirror the change into the shadow, so that
-+ * dp83867_config_init() can replay it after a soft reset. Caller must hold
-+ * dp83867->led_lock.
-+ */
-+static int __dp83867_led_modify(struct phy_device *phydev, u32 reg,
-+				u16 mask, u16 val)
-+{
-+	struct dp83867_private *dp83867 = phydev->priv;
-+	int ret;
-+
-+	ret = phy_modify(phydev, reg, mask, val);
-+	if (ret)
-+		return ret;
-+
-+	if (reg == DP83867_LEDCR1) {
-+		dp83867->ledcr1 = (dp83867->ledcr1 & ~mask) | (val & mask);
-+		dp83867->ledcr1_mask |= mask;
-+	} else if (reg == DP83867_LEDCR2) {
-+		dp83867->ledcr2 = (dp83867->ledcr2 & ~mask) | (val & mask);
-+		dp83867->ledcr2_mask |= mask;
-+	} else {
-+		WARN_ON_ONCE(1);
-+	}
-+
-+	return 0;
-+}
-+
-+/* Restore the LED registers the driver has programmed, cleared by the soft
-+ * reset in dp83867_phy_reset().
-+ */
-+static int dp83867_led_restore(struct phy_device *phydev)
-+{
-+	struct dp83867_private *dp83867 = phydev->priv;
-+	int ret = 0;
-+
-+	mutex_lock(&dp83867->led_lock);
-+	if (dp83867->ledcr1_mask)
-+		ret = phy_modify(phydev, DP83867_LEDCR1,
-+				 dp83867->ledcr1_mask, dp83867->ledcr1);
-+	if (!ret && dp83867->ledcr2_mask)
-+		ret = phy_modify(phydev, DP83867_LEDCR2,
-+				 dp83867->ledcr2_mask, dp83867->ledcr2);
-+	mutex_unlock(&dp83867->led_lock);
-+
-+	return ret;
-+}
-+
- static int dp83867_config_init(struct phy_device *phydev)
- {
- 	struct dp83867_private *dp83867 = phydev->priv;
-@@ -896,6 +959,10 @@ static int dp83867_config_init(struct phy_device *phydev)
- 			       mask, val);
+diff --git a/net/9p/client.c b/net/9p/client.c
+index ef64546c6d52a..e63e8c2a853df 100644
+--- a/net/9p/client.c
++++ b/net/9p/client.c
+@@ -448,6 +448,9 @@ static int p9_check_errors(struct p9_client *c, struct p9_req_t *req)
+ 		p9_debug(P9_DEBUG_9P, "<<< RLERROR (%d)\n", -ecode);
  	}
  
-+	ret = dp83867_led_restore(phydev);
-+	if (ret)
-+		phydev_warn(phydev, "failed to restore LED config: %d\n", ret);
++	if (!err)
++		err = -EPROTO;
 +
- 	return 0;
- }
+ 	return err;
  
-@@ -1004,7 +1071,9 @@ static int
- dp83867_led_brightness_set(struct phy_device *phydev,
- 			   u8 index, enum led_brightness brightness)
- {
--	u32 val;
-+	struct dp83867_private *dp83867 = phydev->priv;
-+	u16 val;
-+	int ret;
- 
- 	if (index >= DP83867_LED_COUNT)
- 		return -EINVAL;
-@@ -1015,10 +1084,13 @@ dp83867_led_brightness_set(struct phy_device *phydev,
- 	if (brightness)
- 		val |= DP83867_LED_DRV_VAL(index);
- 
--	return phy_modify(phydev, DP83867_LEDCR2,
--			  DP83867_LED_DRV_VAL(index) |
--			  DP83867_LED_DRV_EN(index),
--			  val);
-+	mutex_lock(&dp83867->led_lock);
-+	ret = __dp83867_led_modify(phydev, DP83867_LEDCR2,
-+				   DP83867_LED_DRV_VAL(index) |
-+				   DP83867_LED_DRV_EN(index), val);
-+	mutex_unlock(&dp83867->led_lock);
-+
-+	return ret;
- }
- 
- static int dp83867_led_mode(u8 index, unsigned long rules)
-@@ -1069,18 +1141,24 @@ static int dp83867_led_hw_is_supported(struct phy_device *phydev, u8 index,
- static int dp83867_led_hw_control_set(struct phy_device *phydev, u8 index,
- 				      unsigned long rules)
- {
-+	struct dp83867_private *dp83867 = phydev->priv;
- 	int mode, ret;
- 
- 	mode = dp83867_led_mode(index, rules);
- 	if (mode < 0)
- 		return mode;
- 
--	ret = phy_modify(phydev, DP83867_LEDCR1, DP83867_LED_FN_MASK(index),
--			 DP83867_LED_FN(index, mode));
--	if (ret)
--		return ret;
--
--	return phy_modify(phydev, DP83867_LEDCR2, DP83867_LED_DRV_EN(index), 0);
-+	mutex_lock(&dp83867->led_lock);
-+	ret = __dp83867_led_modify(phydev, DP83867_LEDCR1,
-+				   DP83867_LED_FN_MASK(index),
-+				   DP83867_LED_FN(index, mode));
-+	if (!ret)
-+		ret = __dp83867_led_modify(phydev, DP83867_LEDCR2,
-+					   DP83867_LED_DRV_EN(index) |
-+					   DP83867_LED_DRV_VAL(index), 0);
-+	mutex_unlock(&dp83867->led_lock);
-+
-+	return ret;
- }
- 
- static int dp83867_led_hw_control_get(struct phy_device *phydev, u8 index,
-@@ -1141,9 +1219,11 @@ static int dp83867_led_hw_control_get(struct phy_device *phydev, u8 index,
- static int dp83867_led_polarity_set(struct phy_device *phydev, int index,
- 				    unsigned long modes)
- {
-+	struct dp83867_private *dp83867 = phydev->priv;
- 	/* Default active high */
- 	u16 polarity = DP83867_LED_POLARITY(index);
- 	u32 mode;
-+	int ret;
- 
- 	for_each_set_bit(mode, &modes, __PHY_LED_MODES_NUM) {
- 		switch (mode) {
-@@ -1157,8 +1237,13 @@ static int dp83867_led_polarity_set(struct phy_device *phydev, int index,
- 			return -EINVAL;
- 		}
- 	}
--	return phy_modify(phydev, DP83867_LEDCR2,
--			  DP83867_LED_POLARITY(index), polarity);
-+
-+	mutex_lock(&dp83867->led_lock);
-+	ret = __dp83867_led_modify(phydev, DP83867_LEDCR2,
-+				   DP83867_LED_POLARITY(index), polarity);
-+	mutex_unlock(&dp83867->led_lock);
-+
-+	return ret;
- }
- 
- static unsigned int dp83867_inband_caps(struct phy_device *phydev,
+ out_err:
 -- 
 2.53.0
 
