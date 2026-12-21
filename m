@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874040;
-	b=ahXERWeS0xs5lHuAf/ioac6yBCTDQzjcRmdpVJ6Ag1OsyMMC9TFwEql3PKDaq2GTpfyj
-	 3rcZqz/n5wSL4S1RIU8x3ftdentjAv7DuTksY+BTuefWEeYWIVfbk/mywklB1tcqKKNvo
-	 16A+eZAOOFXHPE9E6JYTzDQ1+Qq9FnJyslNNREy0MrRViVuiTBLGNmiWPFMLGJQ4F5oAn
-	 RJYhk/VCcOsnfx3sj8UvuDYwshkUA5+t4D0IdhdpQhyEsZA27C+sR1buqVk+lv0zaljHn
-	 sfzPL6i1yF8OOmIW+VRHI9p751g5WRmsI1bYjZViDN3kSvGLXt2UBDVNE4oSjz75FrQ==
+	t=1797874041;
+	b=IIFB3oPo3LxJDu55omEK5eyrlcqbwoynMCAeXXU3yQokgaY0YU/W74+DoBy+asc3/4Wb
+	 Oe0aalyiSJNJ6FhBn2he5ud/Z4OWdSD6KcJRaScvBNEOVSzkGXalThPx6cJKyMTG10t5y
+	 RHg0gjQxH8rzO+0VXDUhpmVTtrfAhcDUiXTZQbHnZbmkalzO9ZBwA9cqXjv2P1HegC690
+	 lLzHldg2SQCIUp37Sy9zMKP0wo76aeM3rE4Apuj0tWn6A1YbPSLnnHiP/lGpzNFlt3LFa
+	 U690C0Rcf8vRbZeraAvLkY/xM7K2yZXx8jdU09dq7O+SuXXD9ynx/7w8luYWOyhDtGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874040;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874041;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=DsDMmtNvKlT/azeMhwWDdcLemDoU6bfUM4+s4O+hBvo=;
-	b=Vdf5aJdi1AuGyDyy8F1HQ/zzQphDZHQcschdm2XVcHOR24L9etEiorAwabctuZ6zSIiO
-	 eHyX7Az1/WsptNI+rQAXTRgu14LWY2G4EQZPIBMe+JYyv+rEHqVJZPX/LcPM38xbXsR6W
-	 1zTdZK1yU2+fmBic50kUMvGhrQNQvB+uhdNAYHcYU1c+kSeiJYheEnWZj20XfmswS03Tx
-	 tbI+sVt+uHYuH1OhctszpQL+pI0eIZW4zbt3tOp0KFRcxpv2oUGEQRYPvJSWU32K18FpC
-	 brVULseJb504IRqTUdSO9JANujrc2Fl2vOnqSfo22C61zPjbcC2RdRRkjDMvJkNqXcw==
+	bh=OMrVZsgvTVLVe8McFZ7knRZrClh2r85Yv1vKH6ZhCUI=;
+	b=ElCLhTZeyMchoJ8Ri0Q0Jgg+wAp2cUgGTJKzjCcAk0pz2su4G0c8gKhi3fE2oFDESToY
+	 NuqtTCtupANhORj54ZQXY0SP4iy4xYMG6tHBpSVSNXgMJW1lkLkRmQ3c0QgWO+XNgtClp
+	 Dil0hFgcqpGYFfk3Xoz7HebiEOh+wf3Q9VIy52H+7DhXmtMtvjf6l1+A/8++IyoUSe80J
+	 sJ76vyDcteYcEn3h6lNVbbuS+EZwgCBbeodjROWfO1FGz7EPym+6lvQW8Q15JwyjoGG9I
+	 qdDJaV9PaM7rsWXT6cTcJLqRI8TlHjwadJWZZIjOI683akvYrvBuTnvVvc8L5ajRceQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GSFWDsT8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1uuUruo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 152C360DAA20;
-	Mon, 21 Dec 2026 17:27:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD08A60DAA30;
+	Mon, 21 Dec 2026 17:27:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GSFWDsT8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B09A1F000DD;
-	Mon, 21 Dec 2026 17:27:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1uuUruo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32A0F1F000DA;
+	Mon, 21 Dec 2026 17:27:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874039;
-	bh=DsDMmtNvKlT/azeMhwWDdcLemDoU6bfUM4+s4O+hBvo=;
+	s=k20260515; t=1797874041;
+	bh=OMrVZsgvTVLVe8McFZ7knRZrClh2r85Yv1vKH6ZhCUI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GSFWDsT8CxqxmpXzvgNSmtrsL+45QZZvsnu0cGiUtOq/P9Xdv0+6c7R+j7tmcGXjh
-	 MaZU3QWNZtKurzE9lOU4CIJNkTyOyo12gowoeXIxv62Pblt6w45mOJYfkAGvh//Ftj
-	 9oq0HHXM1EPRZXPWNDbcJMcUvDk7106Y4tJHxFFpcKc6MnNikxAo5NEyVMlGD9toMj
-	 EfpjxuGULkFyKy0MQ7V17bRUqzTzvXPmH6W8soQapS/KA1HKX/UJVMAvd2gvOThUlz
-	 A37uWvfBLLfpKviNaRF4zvuBk9KQL+sBLgfrxqbB21vkmpdk6O6WEjiriCHDmNsiHe
-	 JgLt/xwi+avrA==
+	b=S1uuUruoFqqxst/vQaAU6czXGMpEZUnHJDi8rIs4AeqF8iwsV345U/39TdTxGCOyv
+	 tltMBxAvkMeoFuMz4AaNfx4SGW6QmTPRtAGoWjc6heWoITHIA7un954jpACGiscXzr
+	 cido3HW62fHV6DBccEp+6Lz/Uw4nY0q4IWla1PUKUQaLEO5qGTxluEzEMA6xF8xOBB
+	 JGVRgSflAxa8quYjGqii2yXwJyYuBAcwo+lj4TLOGbRsGPpu81sOb+6chdRntNCobi
+	 ezdQdvqycJnbxZ7fzOKbQgrjTYqIR2wgajDtI+du8OCsFzHqycSTH2c4hmySHFmNH9
+	 ttj0t7K8nhxKA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: "David C.C.M. Gall" <david.ccm.gall@googlemail.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
+Cc: Huiwen He <hehuiwen@kylinos.cn>,
+	ChenXiaoSong <chenxiaosong@kylinos.cn>,
+	David Howells <dhowells@redhat.com>,
+	Paulo Alcantara <pc@manguebit.org>,
 	Sasha Levin <sashal@kernel.org>,
-	bbrezillon@kernel.org,
-	arno@natisbad.org,
-	schalla@marvell.com,
-	davem@davemloft.net,
-	linux-crypto@vger.kernel.org,
+	sfrench@samba.org,
+	linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] crypto: octeontx - use crypto_memneq() to check HMAC
-Date: Mon, 21 Dec 2026 11:56:01 -0500
-Message-ID: <20261221171316.1184659-446-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] smb: client: implement fileattr_set for compression flags
+Date: Mon, 21 Dec 2026 11:56:02 -0500
+Message-ID: <20261221171316.1184659-447-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,367 +73,500 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "David C.C.M. Gall" <david.ccm.gall@googlemail.com>
+From: Huiwen He <hehuiwen@kylinos.cn>
 
-[ Upstream commit caad4d7cbca42f075be867490cfad8d204f40710 ]
+[ Upstream commit 273913b7c33a591e1747ffdc2bfc4daaf88bbb88 ]
 
-validate_hmac_cipher_null() compares the computed and received HMAC
-with memcmp(), which short-circuits on the first differing byte and
-leaks tag-match length via timing. Use crypto_memneq() instead.
+CIFS handles FS_IOC_SETFLAGS in cifs_ioctl() because it does not
+implement ->fileattr_set. This causes the request to fall back from the
+generic fileattr path and bypass its permission and serialization checks.
 
-Because for cipher_null the validated payload is un-encrypted, this
-valid prefix leak allows for authenticated message forgery.
+Implement ->fileattr_set for regular files and directories and use the
+existing compression helper for FS_COMPR_FL. Accept an unchanged
+FS_CASEFOLD_FL reported by fileattr_get so chattr can update compression
+on case-insensitive shares.
 
-Assisted-by: gregkh_clanker_t1000
-Signed-off-by: David C.C.M. Gall <david.ccm.gall@googlemail.com>
-Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Tested chattr +c and -c on files and directories against Samba. Non-owner
+and read-only mount requests were rejected by the VFS checks.
+
+Signed-off-by: Huiwen He <hehuiwen@kylinos.cn>
+Reviewed-by: ChenXiaoSong <chenxiaosong@kylinos.cn>
+Reviewed-by: David Howells <dhowells@redhat.com>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The OcteonTX CPT driver verifies HMAC tags for null-cipher AEAD with
-`memcmp()`. That comparison stops at the first mismatched byte and leaks
-how much of the tag matched. On this tree the bug is present, the
-constant-time helper already exists, and the replacement applies
-unchanged.
+# Backport review: 273913b7c33a5 "smb: client: implement fileattr_set
+for compression flags" for v7.3.6
 
-## Phase 1: Commit message forensics
+My verdict is YES. On 7.3, a local user who can only read a file on a
+CIFS mount can change that file's compression setting on the server.
+This patch closes that hole. It also fixes `chattr +c`/`-c` on
+directories of case-insensitive shares. Both bugs came in with v7.2. The
+patch applies cleanly here and the patched files compile.
 
-**Step 1.1:** Record: [crypto: octeontx] [use] [constant-time HMAC
-compare in `validate_hmac_cipher_null()`]. The verb is not “fix”, but
-the body describes a timing leak that allows forgery.
+## Phase 1: Commit message
 
-**Step 1.2:** Record: Tags present:
-- `Assisted-by: gregkh_clanker_t1000`
-- `Signed-off-by: David C.C.M. Gall <david.ccm.gall@googlemail.com>`
-- `Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>`
+**1.1 Subject.** Subsystem is `smb: client`. The verb is "implement",
+which reads like a feature. The body says what it fixes: FS_IOC_SETFLAGS
+on CIFS skips the generic VFS permission and serialization checks.
+Record: [smb client] [implement] [route FS_IOC_SETFLAGS through
+->fileattr_set so the VFS checks apply]
 
-No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`,
-`Link:`, or `Cc: stable`. Absence of those tags is expected for this
-review. Herbert Xu’s sign-off matches his later “Patch applied” mail
-(Phase 4).
+**1.2 Tags.** Signed-off-by Huiwen He (author). Reviewed-by
+ChenXiaoSong. Reviewed-by David Howells. Signed-off-by Paulo Alcantara,
+who committed it. No Fixes:, Reported-by:, Link: or Cc: stable.
+Record: two reviewers, one of them David Howells; nothing from a bot or
+a user report.
 
-**Step 1.3:** Record: `validate_hmac_cipher_null()` compares the
-computed and received HMAC with `memcmp()`, which returns on the first
-differing byte and leaks the matching prefix length through timing. For
-`ecb(cipher_null)` the payload is not encrypted, so a recovered tag is
-an authenticated forgery. No stack trace, reproducer, or version range
-is given.
+**1.3 Body.**
+- CIFS handles FS_IOC_SETFLAGS in `cifs_ioctl()`, so the VFS owner check
+  and inode-lock serialization are skipped.
+- The patch also accepts an unchanged FS_CASEFOLD_FL, so chattr can
+  update compression on case-insensitive shares.
+- The author tested it against Samba: non-owner and read-only-mount
+  requests were rejected.
 
-**Step 1.4:** Record: This is a security fix written as a helper
-substitution. The failure mode is a timing oracle on an authentication
-tag, which is the same class as earlier `memcmp()` to `crypto_memneq()`
-conversions in the crypto subsystem.
+Record: the bug is a missing owner/capability check plus a missing inode
+lock on the SETFLAGS path, and chattr failing on case-insensitive
+shares.
 
-## Phase 2: Diff analysis
+**1.4 Hidden fix?** Yes. "Implement fileattr_set" here is the way to get
+the permission check, and the FS_CASEFOLD_FL handling fixes a real
+chattr failure.
+Record: a bug fix written up as an implementation change.
 
-**Step 2.1:** Record: One file,
-`drivers/crypto/marvell/octeontx/otx_cptvf_algs.c`, about +4/−3.
-Functions touched: `validate_hmac_cipher_null()` plus a new include.
-Scope: single-file surgical change.
+## Phase 2: Diff
 
-**Step 2.2:** Record:
-- Include hunk: adds `#include <crypto/utils.h>`, which declares
-  `crypto_memneq()`.
-- Compare hunk: `memcmp(calc, recv, authsize) != 0` becomes
-  `crypto_memneq(calc, recv, authsize)`. Both treat inequality as
-  failure and return `-EBADMSG`; equality still returns 0.
-  `crypto_memneq()` returns 0 when the buffers match and 1 otherwise
-  (`include/crypto/utils.h`).
+**2.1 Inventory.** 3 files, +81/−14.
+- `ioctl.c`: `cifs_set_compression_by_path()` and
+  `cifs_ioctl_set_compression()` now take a dentry instead of a file
+  (the latter is renamed `cifs_set_compression()`). A new
+  `cifs_fileattr_set()` is added, plus a `!uniqueid` guard.
+- `cifsfs.c`: `.fileattr_set` is added to the dir and file
+  inode_operations. `cifs_fileattr_get()` now reads `cifsAttrs` with
+  READ_ONCE.
+- `cifsfs.h`: prototype.
 
-**Step 2.3:** Record: [logic / side-channel] The bug is a variable-time
-tag compare. `memcmp()` stops early; `__crypto_memneq()` xors the whole
-range and hides the accumulator from the optimizer
-(`lib/crypto/memneq.c`). The length stays `crypto_aead_authsize(tfm)`.
+Record: a small change confined to the SMB client.
 
-**Step 2.4:** Record: The result is the same for equal and unequal tags.
-The helper does not sleep or allocate, so it is safe in the completion
-worker. No API, lock, or data-structure change. Regression risk is low.
+**2.2 Flow.**
+- Before: `ioctl_setflags()` runs `mnt_want_write_file()`, then
+  `vfs_fileattr_set()`. With no `->fileattr_set` that returns
+  -ENOIOCTLCMD, and the call falls through to `cifs_ioctl()`. That
+  handler checks neither owner nor capability, takes no inode lock, and
+  rejects any bit other than FS_COMPR_FL.
+- After: `vfs_fileattr_set()` checks `inode_owner_or_capable()`, takes
+  `inode_lock`, runs `fileattr_set_prepare()` and the LSM hook, then
+  calls `cifs_fileattr_set()`. That function reuses the existing
+  compression helper.
+
+Record: the same compression operation, now behind the generic owner,
+LSM and lock checks.
+
+**2.3 Mechanism.** In this tree, `cifs_ioctl_set_compression()` (since
+5693347de107a, v7.2) does three things:
+1. It skips the caller's handle if that handle lacks FILE_WRITE_DATA.
+2. It calls `cifs_get_writable_file(FIND_FSUID_ONLY)`.
+   `__cifs_get_writable_file()` says "only filter by fsuid on multiuser
+   mounts", so on a normal mount this returns any user's writable
+   handle.
+3. Otherwise it reopens the file by path with FILE_WRITE_DATA, using the
+   mount credential.
+
+So on a normal single-credential mount, a local user who can only open a
+file read-only can set or clear its compression on the server. They
+don't need to own it.
+
+Separately, e50bc12f5a365 (v7.2) makes FS_IOC_GETFLAGS report
+FS_CASEFOLD_FL on directories. chattr writes that bit back and
+`cifs_ioctl` rejects it with EOPNOTSUPP, so `chattr +c dir` fails on
+case-insensitive shares.
+
+Record: a missing permission check (security) plus a logic bug in the
+flag check.
+
+**2.4 Quality.**
+- The code is simple and reuses the existing helper.
+- `vfs_fileattr_set()` already calls `fileattr_get` under the inode
+  lock, so the nested `cifs_fileattr_get()` call is safe.
+- The inode lock is now held across SMB open, FSCTL and close. I checked
+  `cifs_oplock_break()`: it doesn't take `i_rwsem`, so this adds no
+  deadlock with lease or oplock breaks.
+- There is a small change in errors returned. FS_IOC_FSSETXATTR now
+  gives EOPNOTSUPP (EPERM for non-owners) instead of ENOTTY.
+
+Record: low regression risk.
 
 ## Phase 3: Git history
 
-**Step 3.1:** Record: `git blame` attributes the `memcmp()` and
-`validate_hmac_cipher_null()` to `10b4f09491bfe` (“crypto: marvell - add
-the Virtual Function driver for CPT”, committed 2020-03-20).
-`aead_request_ctx_dma()` on that path comes from `0a55f4e38556f` (2022).
-The buggy compare has been in the driver since it was added.
+**3.1 Blame.** The by-path fallback came from 5693347de107a, and the
+clear-compression path from 3ecad5de621ef. FS_CASEFOLD_FL reporting came
+from e50bc12f5a365. All three are first in v7.2 and all are in this
+tree.
+Record: the bug was introduced in v7.2 and is present in 7.3.6.
 
-**Step 3.2:** Record: No `Fixes:` tag. The introducing commit is an
-ancestor of `HEAD`.
+**3.2 Fixes: tag.** None. The real origins are the three commits above,
+all in the tree.
 
-**Step 3.3:** Record: Recent history of this file is unrelated (setkey,
-sort helper, CFB removal, request-complete helpers, DMA alignment).
-Nothing in `git log --grep='use crypto_memneq' --
-drivers/crypto/marvell` touches this driver. Standalone patch, not
-“patch X/Y”.
+**3.3 Related commits.** Upstream follow-ups:
+- c38f4e84c9356 (patch 2/2) only removes the now-dead `cifs_ioctl`
+  handlers. It is optional.
+- 2c455ddca7827 is Linus's merge fix for the const idmap. It isn't
+  needed here: in 7.3, `i_op->fileattr_set` and `vfs_fileattr_set` still
+  take a non-const `struct mnt_idmap *`, which matches this patch.
 
-**Step 3.4:** Record: Herbert Xu is the crypto maintainer and applied
-the patch. The author also has three already-merged tag-compare fixes in
-this tree: `7064af16d2b41` (sa2ul), `353b3a85136f2` and `ff2ac77a034e0`
-(keembay), all `memcmp()` to `crypto_memneq()`. Older precedent in this
-tree: `79960943fdc11` (talitos ESP ICV) and `cb8affb55c7e6` (nx
-GCM/CCM), both `Cc: stable`.
+Record: the patch stands alone; no other commit is needed.
 
-**Step 3.5:** Record: No prerequisite commit. `crypto_memneq()` has been
-in-tree since `6bf37e5aa90f1` and lives in `lib/crypto/memneq.c` behind
-`CONFIG_CRYPTO_LIB_UTILS`, which `CRYPTO` selects. This driver selects
-`CRYPTO_AEAD` under `CRYPTO`. The patch can apply on its own.
+**3.4 Author.** Huiwen He also wrote the three v7.2 commits that this
+patch corrects.
+Record: the author is fixing up their own earlier work.
+
+**3.5 Dependencies.** The patch relies on the `CIFS_SB()` _Generic macro
+(handles a dentry), `kzalloc_obj` and `cifs_fileattr_get`, all present
+in this tree. `git apply --check` succeeded with offsets only.
+Record: applies cleanly.
 
 ## Phase 4: Mailing list
 
-**Step 4.1:** Record: Submitted Sat 15 Aug 2026, Message-ID
-`<aoCdOiyhQZZsFm5S@david.gall>`, https://lists.openwall.net/linux-
-kernel/2026/08/15/572. Herbert Xu replied Fri 4 Sep 2026,
-https://lists.openwall.net/linux-kernel/2026/09/04/1050, with “Patch
-applied. Thanks.” One revision. No NAK and no review changes. `b4 dig`
-was not used because this checkout has no commit object for the patch.
+**4.1 Submission.** `b4 dig` found v1 on 2026-07-22 and a RESEND on
+2026-08-05, both as a 2-patch series. The posted patch matches the
+commit, including the `!uniqueid` and READ_ONCE changes. The cover
+letter says the aim is to make "FS_IOC_SETFLAGS use the generic VFS
+permission and serialization checks". The only reply is Namjae Jeon:
+"Will apply these to #for-next". There were no objections and no stable
+nomination.
 
-**Step 4.2:** Record: To: Srujana Challa, Bharat Bhushan, Herbert Xu,
-David Miller, linux-crypto, linux-kernel. Cc: gregkh. The crypto
-maintainer applied it; the CPT authors were on the submission.
+**4.2 Reviewers.** linux-cifs and linux-fsdevel were Cc'd, along with
+Steve French, Paulo Alcantara, David Howells and others.
 
-**Step 4.3:** Record: No bugzilla, syzbot, or `Reported-by` report. The
-issue is the tag comparison itself.
+**4.3 Bug report.** None. The bugs were found by the author during
+development.
 
-**Step 4.4:** Record: A sibling patch the same day, “crypto: octeontx2 -
-use crypto_memneq() to check HMAC for cipher_null authenc”
-(https://lists.openwall.net/linux-kernel/2026/08/15/570), fixes the same
-pattern in `otx2_cptvf_algs.c`. It is a separate change. This commit
-does not depend on it. `otx2` in this tree still uses `memcmp()` at line
-93.
+**4.4 Series.** Patch 2/2 is dead-code removal and isn't needed.
 
-**Step 4.5:** Record: No stable-list discussion of this patch turned up.
-The submission does not carry `Cc: stable`. That is not evidence against
-backporting.
+**4.5 Stable list.** I found no stable discussion.
 
-Linux 7.3 was tagged 2026-10-18 and 7.3.6 on 2026-11-23. The file blob
-in this tree is `096be42e9d0319dece578676bd23cd8d5f8af531`, the same
-preimage as the patch index, and the source still calls `memcmp()`. The
-fix landed in the crypto tree after the 7.3 window and is not in this
-checkout.
+## Phase 5: Code semantics
 
-## Phase 5: Code semantic analysis
+- **5.1 Functions:** `cifs_fileattr_set` (new), `cifs_set_compression`,
+  `cifs_set_compression_by_path`, `cifs_fileattr_get`.
+- **5.2 Callers:** `ioctl_setflags`/`ioctl_fssetxattr`/`file_setattr()`
+  → `vfs_fileattr_set` → `cifs_fileattr_set`; the remaining `cifs_ioctl`
+  caller becomes dead for SETFLAGS.
+- **5.3 Callees:** `cifs_get_writable_file`, `server->ops->open`,
+  `query_file_info`, `set_compression`, `close`.
+- **5.4 Reachability:** any local user who can open a file on a CIFS
+  mount can call `ioctl(FS_IOC_SETFLAGS)`. Read-only mounts are already
+  rejected by `mnt_want_write_file()` in `ioctl_setflags()`, so the gap
+  that matters is the owner check and the lock.
+- **5.5 Similar code:** other filesystems with SETFLAGS go through
+  `->fileattr_set`; CIFS was the odd one out.
 
-**Step 5.1:** Record: Modified function: `validate_hmac_cipher_null()`.
-
-**Step 5.2:** Record: Sole caller is `otx_cpt_aead_callback()`, and only
-when `req_type == OTX_CPT_AEAD_ENC_DEC_NULL_REQ` and `is_enc` is false.
-That callback is `req_info->callback` from `cpt_aead_enc_dec()`.
-Completion runs from `process_pending_queue()` in `otx_cptvf_reqmgr.c`,
-invoked by `otx_cpt_post_process()` from `vq_work_handler()` in
-`otx_cptvf_main.c`.
-
-Decrypt entry points are the four null-cipher AEAD algorithms, all with
-`.decrypt = otx_cpt_aead_null_decrypt` and `cra_priority = 4001`:
-- `authenc(hmac(sha1),ecb(cipher_null))`
-- `authenc(hmac(sha256),ecb(cipher_null))`
-- `authenc(hmac(sha384),ecb(cipher_null))`
-- `authenc(hmac(sha512),ecb(cipher_null))`
-
-AES-CBC authenc and GCM do not use this compare; the comment in the
-callback says the manual check is only for the null cipher.
-
-**Step 5.3:** Record: The function reads the AEAD request, auth size,
-and the two HMAC buffers (`hmac_calc` / `hmac_recv` in
-`otx_cptvf_algs.h`). It returns 0 or `-EBADMSG`. No allocation and no
-locking.
-
-**Step 5.4:** Record: Reachable when this driver is registered and a
-decrypt is issued on those algorithms. `net/xfrm/xfrm_algo.c` lists
-`ecb(cipher_null)` as `SADB_EALG_NULL`, so IPsec ESP-NULL plus HMAC is
-the network-facing user. Priority 4001 prefers this driver over generic
-`authenc`, which already compares with `crypto_memneq()` in
-`crypto/authenc.c`. A local AF_ALG user of the same algorithm also hits
-the compare, but they set the key themselves; forgery matters when the
-verifier holds a key the attacker does not, which is the IPsec case.
-
-**Step 5.5:** Record: The same `memcmp()` remains in
-`drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.c` and in
-`drivers/crypto/ccree/cc_aead.c`. Generic AEAD paths (`authenc`, `gcm`,
-`ccm`, `authencesn`) already use `crypto_memneq()`. Allowed auth sizes
-here are full or truncated SHA digests (12, 16, 20, 24, 32, 48, 64).
-Size 16 uses `__crypto_memneq_16()`; every other size uses the generic
-constant-time loop.
+Record: unprivileged users can reach the bug through a syscall.
 
 ## Phase 6: This tree
 
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`,
-`PATCHLEVEL=3`, `SUBLEVEL=6`). The vulnerable `memcmp()` is at
-`otx_cptvf_algs.c:108-110`. The bug dates from the driver addition in
-March 2020, which is an ancestor of this tree.
+**6.1** The tree is v7.3.6 (mainline is v7.4-rc5, and 7.3 is the newest
+stable). The buggy code is present at `fs/smb/client/ioctl.c:70`, `:143`
+and `:512-556`, and `cifsfs.c:1193`.
 
-**Step 6.2:** Record: Clean apply. The checked-in file hash matches the
-patch’s preimage blob. Context lines around the include and the compare
-match the diff. `include/crypto/utils.h` and `__crypto_memneq()` are
-already present.
+**6.2** The patch applies cleanly. A targeted build of
+`fs/smb/client/{ioctl,cifsfs,namespace}.o` (defconfig plus CIFS=y)
+passed with no warnings, in a scratch worktree under `~/build` that I
+removed afterwards.
 
-**Step 6.3:** Record: No earlier fix of this compare in this file.
-OcteonTX2 is still unfixed; that is a different driver and a different
-patch.
+**6.3** No other fix for this is in v7.3..HEAD.
 
 ## Phase 7: Subsystem
 
-**Step 7.1:** Record: [crypto driver, Marvell OcteonTX CPT VF]
-[IMPORTANT for systems that offload IPsec to this device; PERIPHERAL
-relative to all kernel users]. `CRYPTO_DEV_OCTEONTX_CPT` depends on
-`ARCH_THUNDER || COMPILE_TEST`, `PCI_MSI`, and 64-bit.
+**7.1** The SMB/CIFS client is IMPORTANT: widely used against Windows,
+Samba and Azure.
 
-**Step 7.2:** Record: The file has a modest history of real fixes since
-2020 (NULL deref, double free, setkey). The compare itself has not
-changed since the driver was introduced.
+**7.2** It is very active, with many 7.3.y fixes.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1:** Record: Driver-specific and config-specific. Users of
-OcteonTX CPT VF with `authenc(hmac(sha*),ecb(cipher_null))`. On those
-machines the priority-4001 registration replaces the constant-time
-software implementation.
+**8.1 Who is affected:** CIFS users with `CONFIG_CIFS` on 7.3.
 
-**Step 8.2:** Record: Trigger is a decrypt of a null-cipher AEAD. A
-network attacker who can submit ESP-NULL packets and observe completion
-latency can try to recover the tag one byte at a time. The compare runs
-after hardware HMAC and queue processing, so the signal is small
-relative to that noise. The exploit path is still the standard MAC
-timing oracle, and it is the path the driver uses exactly when the
-payload is plaintext. An unprivileged local user can exercise the
-algorithm only if the device is bound and the crypto user API is
-enabled; forging another party’s IPsec tag requires injecting traffic
-under that SA.
+**8.2 Trigger:** for the permission gap, any local user with read access
+on a default (non-multiuser) mount. For the chattr bug, `chattr +c` or
+`-c` on a directory of a case-insensitive share, such as a Windows
+server.
 
-**Step 8.3:** Record: [authenticated message forgery / AEAD integrity
-break] [HIGH on affected hardware]. No oops, leak of key bytes, or
-memory corruption. A forged tag on a null cipher accepts attacker-chosen
-plaintext.
+**8.3 Severity:** MEDIUM.
+- The permission gap lets a user change a server-side attribute of files
+  they don't own. This is an integrity violation, but compression
+  doesn't change file data.
+- No inode-lock serialization.
+- chattr fails on case-insensitive shares.
 
-**Step 8.4:** Record: Benefit is high for OcteonTX IPsec-NULL users and
-zero for everyone else, because the change is confined to this driver.
-Risk is very low: four lines, identical accept/reject result, helper
-already used for this purpose throughout crypto. Benefit outweighs risk.
+**8.4 Benefit vs risk:** moderate benefit for low risk. It fixes a
+regression in the release just before this tree, and nothing else is
+needed.
 
 ## Phase 9: Synthesis
 
-**Step 9.1:** Record:
+**9.1 For:**
+- It closes a real permission bypass introduced in v7.2.
+- It fixes the v7.2 regression in chattr on case-insensitive share
+  directories.
+- It is small and self-contained, with two reviewers (one David
+  Howells).
+- It has been in mainline since 7.4-rc1 with no functional follow-up
+  fixes.
+- It applies cleanly and the patched files compile.
 
-For:
-- Variable-time HMAC compare on the only software tag check in this
-  driver.
-- Null cipher means a recovered tag forges an authenticated plaintext.
-- Same construction as the talitos ESP ICV fix, which was sent to
-  stable, and as the sa2ul/keembay fixes already in 7.3.6.
-- Four lines, result-preserving, maintainer applied it, blob matches
-  this tree.
+**Against:**
+- It is framed as adding an inode operation.
+- The FSSETXATTR error code changes slightly.
+- The impact of the bypass is limited, since compression doesn't change
+  data.
 
-Against:
-- Limited to OcteonTX CPT and four null-cipher algorithms.
-- Timing is taken in a completion worker after hardware crypto, so a
-  remote byte-by-byte attack is noisy.
-- No syzbot report and no `Cc: stable` on the submission.
-- OcteonTX2 still has the same bug; this commit does not fix it.
+**Unresolved:** I did no runtime test against a server.
 
-Unresolved:
-- No measurement in this review of how visible the `memcmp()` delta is
-  against CPT completion jitter. That does not change the
-  classification: this is the established tag-compare bug, and the tree
-  already carries the same fix for other drivers.
+**9.2 Stable rules:**
+1. Obviously correct and tested: PASS (reviewed, author-tested against
+   Samba, compiles here).
+2. Fixes a real bug: PASS (permission bypass and chattr regression).
+3. Important issue: PASS, at medium severity (permission bypass).
+4. Small and contained: PASS (+81/−14, smb client only).
+5. No new features or APIs: PASS (no new userspace API; the existing
+   ioctl now goes through the VFS checks).
+6. Applies to this tree: PASS.
 
-**Step 9.2:** Stable rules:
-1. Obviously correct and tested? PASS. Boolean result matches `memcmp()
-   != 0`. Crypto maintainer applied it. Same helper as
-   `crypto/authenc.c`.
-2. Fixes a real bug that affects users? PASS. Null-cipher authenc on
-   this hardware verifies tags with a short-circuit compare. Those
-   algorithms are registered and used for ESP-NULL.
-3. Important issue? PASS. Authentication forgery. Severity HIGH for
-   users of this offload, not a crash.
-4. Small and contained? PASS. One function, one file, well under 100
-   lines.
-5. No new features or APIs? PASS. Substitution of an existing helper.
-6. Applies to this tree? PASS. Preimage blob matches `v7.3.6`;
-   `crypto_memneq()` is already built with `CRYPTO`.
-
-**Step 9.3:** Record: Not a device ID, quirk, DT, build, or
-documentation exception. It qualifies as a security bugfix.
-
-**Step 9.4:** Backport it to this 7.3.6 tree. The vulnerable compare is
-here, the fix is the standard constant-time tag check, and it drops in
-without other commits.
+**9.3 Exception category:** none applies.
 
 ## Verification
-
-- [Phase 1] Parsed subject and body from the candidate patch. Tags:
-  Assisted-by gregkh_clanker_t1000, SOB David C.C.M. Gall, SOB Herbert
-  Xu. No Fixes, Reported-by, Link, or Cc: stable.
-- [Phase 2] Diff is one include plus `memcmp()` to `crypto_memneq()` in
-  `validate_hmac_cipher_null()`. Header comment: `crypto_memneq()`
-  returns 0 if equal and 1 otherwise.
-- [Phase 2] `__crypto_memneq()` in `lib/crypto/memneq.c` is `noinline`
-  and folds the whole buffer with `OPTIMIZER_HIDE_VAR`.
-- [Phase 3] `git blame -L 99,114`: compare introduced by `10b4f09491bfe`
-  (2020-03-20). `git merge-base --is-ancestor` of that commit and of
-  `6bf37e5aa90f1` against `HEAD` both succeeded.
-- [Phase 3] `git log --oneline --grep='use crypto_memneq' --
-  drivers/crypto/marvell` returned nothing. Author’s other tag fixes
-  `7064af16d2b41`, `353b3a85136f2`, `ff2ac77a034e0` are in this tree.
-  Talitos `79960943fdc11` and nx `cb8affb55c7e6` have `Cc: stable`.
-- [Phase 4] Web search and fetch: submission
-  https://lists.openwall.net/linux-kernel/2026/08/15/572, Herbert Xu
-  “Patch applied” https://lists.openwall.net/linux-
-  kernel/2026/09/04/1050. Sibling octeontx2 patch submitted the same
-  day. No stable-list thread found for this subject.
-- [Phase 4] `b4 dig` not run: the commit is not an object in this
-  checkout.
-- [Phase 5] Call chain read in tree: `otx_cpt_aead_null_decrypt` →
-  `cpt_aead_enc_dec(OTX_CPT_AEAD_ENC_DEC_NULL_REQ, false)` →
-  `otx_cpt_aead_callback` → `validate_hmac_cipher_null`. Completion:
-  `vq_work_handler` → `otx_cpt_post_process` → `process_pending_queue`.
-- [Phase 5] Four null-cipher AEADs at priority 4001. `xfrm_algo.c` has
-  `ecb(cipher_null)` / `SADB_EALG_NULL`. Generic
-  `crypto_authenc_decrypt_tail` uses `crypto_memneq()`.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile `7.3.6`. `git hash-
-  object` of `otx_cptvf_algs.c` =
-  `096be42e9d0319dece578676bd23cd8d5f8af531`, matching the patch index.
-  Source lines 108–110 are still `memcmp()`. `CRYPTO` selects
-  `CRYPTO_LIB_UTILS`.
-- [Phase 6] Linux 7.3 tag date 2026-10-18; 7.3.6 commit date 2026-11-23.
-  Patch applied 2026-09-04 and is not in this tree.
-- [Phase 8] Failure mode taken from the commit text and from the null-
-  cipher decrypt path. Remote timing practicality against worker jitter
-  was not measured.
-- UNVERIFIED: Whether the octeontx2 sibling was applied upstream after
-  7.3. It is still vulnerable in this tree and is not required for this
-  patch.
+- [Phase 1] Read the commit message and tags from `git show
+  273913b7c33a5`: two Reviewed-by, no Fixes, Reported-by or Cc: stable.
+- [Phase 2] Read the tree's `ioctl.c` lines 70–177 and 455–560 and
+  `cifsfs.c` 1193–1241. Confirmed `cifs_ioctl` has no owner check and
+  rejects any bit other than FS_COMPR_FL.
+- [Phase 2] Read `fs/file_attr.c`: `vfs_fileattr_set` returns
+  -ENOIOCTLCMD without `->fileattr_set`, and otherwise applies
+  `inode_owner_or_capable`, `inode_lock` and the LSM hook.
+  `ioctl_setflags` calls `mnt_want_write_file` first.
+- [Phase 2] Read `__cifs_get_writable_file`: it filters by fsuid only on
+  multiuser mounts, and returns -EBADF when no handle is found.
+- [Phase 2] Read `cifs_oplock_break`: it takes no `i_rwsem`.
+- [Phase 3] Ran `git merge-base --is-ancestor` on e50bc12f5a365,
+  5693347de107a and 3ecad5de621ef: all first in v7.2 and all in HEAD.
+- [Phase 3] Read follow-ups c38f4e84c9356 (cleanup) and 2c455ddca7827
+  (const idmap, not needed). Confirmed `include/linux/fs.h:2037` takes a
+  non-const idmap.
+- [Phase 4] Ran `b4 dig -a` and fetched both threads with lei: v1 and
+  RESEND, Namjae's "Will apply", no objections, no stable nomination.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check`
+  succeeded. Targeted compile in a scratch worktree succeeded; worktree
+  and output removed.
+- UNVERIFIED: no runtime test against an SMB server.
 
 **YES**
 
- drivers/crypto/marvell/octeontx/otx_cptvf_algs.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ fs/smb/client/cifsfs.c |  4 +-
+ fs/smb/client/cifsfs.h |  2 +
+ fs/smb/client/ioctl.c  | 89 ++++++++++++++++++++++++++++++++++++------
+ 3 files changed, 81 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/crypto/marvell/octeontx/otx_cptvf_algs.c b/drivers/crypto/marvell/octeontx/otx_cptvf_algs.c
-index 096be42e9d031..70befbdd442b8 100644
---- a/drivers/crypto/marvell/octeontx/otx_cptvf_algs.c
-+++ b/drivers/crypto/marvell/octeontx/otx_cptvf_algs.c
-@@ -16,6 +16,7 @@
- #include <crypto/sha1.h>
- #include <crypto/sha2.h>
- #include <crypto/xts.h>
-+#include <crypto/utils.h>
- #include <crypto/scatterwalk.h>
- #include <linux/sort.h>
- #include <linux/module.h>
-@@ -105,9 +106,9 @@ static inline int validate_hmac_cipher_null(struct otx_cpt_req_info *cpt_req)
- 	req = container_of(cpt_req->areq, struct aead_request, base);
- 	tfm = crypto_aead_reqtfm(req);
- 	rctx = aead_request_ctx_dma(req);
--	if (memcmp(rctx->fctx.hmac.s.hmac_calc,
--		   rctx->fctx.hmac.s.hmac_recv,
--		   crypto_aead_authsize(tfm)) != 0)
-+	if (crypto_memneq(rctx->fctx.hmac.s.hmac_calc,
-+			  rctx->fctx.hmac.s.hmac_recv,
-+			  crypto_aead_authsize(tfm)))
- 		return -EBADMSG;
+diff --git a/fs/smb/client/cifsfs.c b/fs/smb/client/cifsfs.c
+index 2ee99d71c0eda..a6f01635f6089 100644
+--- a/fs/smb/client/cifsfs.c
++++ b/fs/smb/client/cifsfs.c
+@@ -1264,7 +1264,7 @@ int cifs_fileattr_get(struct dentry *dentry, struct file_kattr *fa)
+ 	u32 attrs;
  
- 	return 0;
+ 	/* Preserve FS_COMPR_FL previously reported by cifs_ioctl(). */
+-	if (CIFS_I(inode)->cifsAttrs & ATTR_COMPRESSED)
++	if (READ_ONCE(CIFS_I(inode)->cifsAttrs) & ATTR_COMPRESSED)
+ 		fa->flags |= FS_COMPR_FL;
+ 
+ 	/*
+@@ -1325,6 +1325,7 @@ const struct inode_operations cifs_dir_inode_ops = {
+ 	.get_acl = cifs_get_acl,
+ 	.set_acl = cifs_set_acl,
+ 	.fileattr_get = cifs_fileattr_get,
++	.fileattr_set = cifs_fileattr_set,
+ };
+ 
+ const struct inode_operations cifs_file_inode_ops = {
+@@ -1336,6 +1337,7 @@ const struct inode_operations cifs_file_inode_ops = {
+ 	.get_acl = cifs_get_acl,
+ 	.set_acl = cifs_set_acl,
+ 	.fileattr_get = cifs_fileattr_get,
++	.fileattr_set = cifs_fileattr_set,
+ };
+ 
+ const char *cifs_get_link(struct dentry *dentry, struct inode *inode,
+diff --git a/fs/smb/client/cifsfs.h b/fs/smb/client/cifsfs.h
+index e3d820c9778bc..1196acd78afc0 100644
+--- a/fs/smb/client/cifsfs.h
++++ b/fs/smb/client/cifsfs.h
+@@ -91,6 +91,8 @@ extern const struct inode_operations cifs_namespace_inode_operations;
+ 
+ struct file_kattr;
+ int cifs_fileattr_get(struct dentry *dentry, struct file_kattr *fa);
++int cifs_fileattr_set(struct mnt_idmap *idmap, struct dentry *dentry,
++		      struct file_kattr *fa);
+ 
+ 
+ /* Functions related to files and directories */
+diff --git a/fs/smb/client/ioctl.c b/fs/smb/client/ioctl.c
+index 2f152d76be7d8..7c7bffb805b24 100644
+--- a/fs/smb/client/ioctl.c
++++ b/fs/smb/client/ioctl.c
+@@ -10,6 +10,7 @@
+ 
+ #include <linux/fs.h>
+ #include <linux/file.h>
++#include <linux/fileattr.h>
+ #include <linux/mount.h>
+ #include <linux/mm.h>
+ #include <linux/pagemap.h>
+@@ -67,11 +68,11 @@ static long cifs_ioctl_query_info(unsigned int xid, struct file *filep,
+ 	return rc;
+ }
+ 
+-static int cifs_set_compression_by_path(unsigned int xid, struct file *filep,
++static int cifs_set_compression_by_path(unsigned int xid, struct dentry *dentry,
+ 					struct cifs_tcon *tcon,
+ 					__u16 compression_state)
+ {
+-	struct inode *inode = file_inode(filep);
++	struct inode *inode = d_inode(dentry);
+ 	struct cifs_sb_info *cifs_sb = CIFS_SB(inode->i_sb);
+ 	struct TCP_Server_Info *server = tcon->ses->server;
+ 	struct cifs_open_parms oparms;
+@@ -92,11 +93,11 @@ static int cifs_set_compression_by_path(unsigned int xid, struct file *filep,
+ 	    cifs_sb->mnt_cifs_serverino_autodisabled)
+ 		return -EOPNOTSUPP;
+ 
+-	if (d_unhashed(filep->f_path.dentry))
++	if (d_unhashed(dentry))
+ 		return -ESTALE;
+ 
+ 	page = alloc_dentry_path();
+-	full_path = build_path_from_dentry(filep->f_path.dentry, page);
++	full_path = build_path_from_dentry(dentry, page);
+ 	if (IS_ERR(full_path)) {
+ 		free_dentry_path(page);
+ 		return PTR_ERR(full_path);
+@@ -123,6 +124,10 @@ static int cifs_set_compression_by_path(unsigned int xid, struct file *filep,
+ 		goto close;
+ 
+ 	uniqueid = le64_to_cpu(data.fi.IndexNumber);
++	if (!uniqueid) {
++		rc = -EOPNOTSUPP;
++		goto close;
++	}
+ 	if (uniqueid != CIFS_I(inode)->uniqueid) {
+ 		rc = -ESTALE;
+ 		goto close;
+@@ -140,14 +145,14 @@ static int cifs_set_compression_by_path(unsigned int xid, struct file *filep,
+ 	return rc;
+ }
+ 
+-static int cifs_ioctl_set_compression(unsigned int xid, struct file *filep,
+-				      struct cifs_tcon *tcon,
+-				      struct cifsFileInfo *cfile,
+-				      __u16 compression_state)
++static int cifs_set_compression(unsigned int xid, struct dentry *dentry,
++				struct cifs_tcon *tcon,
++				struct cifsFileInfo *cfile,
++				__u16 compression_state)
+ {
+ 	struct cifsFileInfo *wfile;
+ 	struct cifs_tcon *wtcon;
+-	struct inode *inode = file_inode(filep);
++	struct inode *inode = d_inode(dentry);
+ 	int rc;
+ 
+ 	if (!tcon->ses->server->ops->set_compression)
+@@ -172,10 +177,68 @@ static int cifs_ioctl_set_compression(unsigned int xid, struct file *filep,
+ 		return rc;
+ 	}
+ 
+-	return cifs_set_compression_by_path(xid, filep, tcon,
++	return cifs_set_compression_by_path(xid, dentry, tcon,
+ 					    compression_state);
+ }
+ 
++int cifs_fileattr_set(struct mnt_idmap *idmap, struct dentry *dentry,
++		      struct file_kattr *fa)
++{
++	struct cifs_sb_info *cifs_sb = CIFS_SB(dentry);
++	struct inode *inode = d_inode(dentry);
++	struct file_kattr current_fa = {};
++	u32 allowed = FS_COMPR_FL;
++	struct tcon_link *tlink;
++	__u16 compression_state;
++	bool enable_compression;
++	struct cifs_tcon *tcon;
++	unsigned int xid;
++	int rc;
++
++	if (!fa->flags_valid)
++		return -EOPNOTSUPP;
++
++	/*
++	 * chattr writes back all flags returned by fileattr_get(). Accept
++	 * FS_CASEFOLD_FL only when it reflects the share's casefold state.
++	 */
++	if (fa->flags & FS_CASEFOLD_FL) {
++		rc = cifs_fileattr_get(dentry, &current_fa);
++		if (rc)
++			return rc;
++		if (current_fa.flags & FS_CASEFOLD_FL)
++			allowed |= FS_CASEFOLD_FL;
++	}
++	if (fa->flags & ~allowed)
++		return -EOPNOTSUPP;
++
++	enable_compression = fa->flags & FS_COMPR_FL;
++	compression_state = enable_compression ? COMPRESSION_FORMAT_DEFAULT :
++						 COMPRESSION_FORMAT_NONE;
++
++	tlink = cifs_sb_tlink(cifs_sb);
++	if (IS_ERR(tlink))
++		return PTR_ERR(tlink);
++	tcon = tlink_tcon(tlink);
++
++	xid = get_xid();
++	rc = cifs_set_compression(xid, dentry, tcon, NULL, compression_state);
++	free_xid(xid);
++	cifs_put_tlink(tlink);
++
++	if (!rc) {
++		spin_lock(&inode->i_lock);
++		if (enable_compression)
++			CIFS_I(inode)->cifsAttrs |= FILE_ATTRIBUTE_COMPRESSED;
++		else
++			CIFS_I(inode)->cifsAttrs &= ~FILE_ATTRIBUTE_COMPRESSED;
++		spin_unlock(&inode->i_lock);
++	}
++
++	cifs_dbg(FYI, "set compress flag rc %d\n", rc);
++	return rc;
++}
++
+ static long cifs_ioctl_copychunk(unsigned int xid, struct file *dst_file,
+ 			unsigned long srcfd)
+ {
+@@ -541,9 +604,9 @@ long cifs_ioctl(struct file *filep, unsigned int command, unsigned long arg)
+ 				COMPRESSION_FORMAT_DEFAULT :
+ 				COMPRESSION_FORMAT_NONE;
+ 
+-			rc = cifs_ioctl_set_compression(xid, filep, tcon,
+-						pSMBFile,
+-						compression_state);
++			rc = cifs_set_compression(xid, filep->f_path.dentry,
++						  tcon, pSMBFile,
++						  compression_state);
+ 			if (rc == 0) {
+ 				spin_lock(&inode->i_lock);
+ 				if (enable_compression)
 -- 
 2.53.0
 
