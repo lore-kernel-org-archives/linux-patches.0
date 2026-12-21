@@ -1,62 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874612;
-	b=037bGOrs3E52UnG5BbeT2fvw6hwuuRkoBTmlG4FIv+44ynB2UDK+/dik8e8c8jHUce/S
-	 T2xNRrqivqWtjKs/srBuGW96VyBR3LevBsvgqR+zMXdBtIGHjJlq2ncUW3AoL5g67+DTi
-	 FMsckMnSOL0DkDtX0yFLu2pEY9UJY/K8D8CrRiFbZtbHSmX2Ims001JFpCAe3Fzw+aiGk
-	 6UBCIofrxrDcKu08UjsUk5OCPnrWa9kd2IcAL+nvH6cjpxekbN0IVSBevdtSx067FniT/
-	 N2QcfsDCaZVV2HcF+jsIiEWD7Yb2fKWaxsP0Or0Zd0eSJqwNQ2DIqP+Qc0oB2PJmWbg==
+	t=1797874614;
+	b=TbizcmkbxU22nvcpzb7OlFSDUn+HWjZC2vJm4mmDP/VkwMeIOEpApWVUu8pq1tBD4EMW
+	 MH9BD8exDrNWFL7RLR6rjhSBD3rPv0Eb/+VEsWhTh5wQlxBwUZXYl/kJ8c6vQ1Kvntvpc
+	 oIKzT3PH5WoggnTzZPFdyf46eZoDtW7sJS9+EnOHDpbtOt61pJfYOhBKxx2rwNIb86AWS
+	 Rk+hZ2MGSZi6xsKYa3dIEKCLJL88Uv9IBaB6favZVsATZWmLqeAMWvHE6aJXuLfcMa4f/
+	 i8XQg2+tY4ahZqpkxfnP6qqDqW9oH6xnpv6JsMvsSCaoUFn2DDvY5RFV+FRLjSgQKHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874612;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874614;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=6o34SeDLNGch7K1+p9Eqeo/B1xpxiVFEyErj3JRTjnY=;
-	b=DIp1yeunDm4ebyMKU5MTtIro+Wd6FpzUoLIfyoqzBH5KF9dBCG1DKX4uX9mpsMdIvQEf
-	 Md9ecVkzc0nV1dg/vebj7eEeCH9/CQs0NV7qHKaOGDKSJ1zdrZ3PSHOt7zLvU7FnHUTI1
-	 K26/JJDoqBSrT2hZdWfNg7/6kT5y8iM5SFon78x/d5X+QQUoGI2DZH6cdcdUSwh21fy4O
-	 l6D1ItOHDDVFDCcg1urUKU12LDzA/37DDxsgvzmxsnVuhgy72xISk46gkCbeenNBZAYZ+
-	 bmDk4/FyA0H2+rGsPmMGrZmYeOM92yomuHDmgoIKHM7MWMh0kKp1C8IGPkJ1tNX2hDQ==
+	bh=/YbSkUecPKl+d61mYtzatsoOFn7+2M7svbIyq4tsUHk=;
+	b=zw7t60FHbuX/uwvcTMN1ygS2b5MUwIJohWX6KNUup8BRD+XZU/491/iSt5/zNqZc9Put
+	 QyzSp6MdYOxbF7xExuJpn8C8LlBf6Z74wrfhTmbAULR381ov9Dmf61UU1br8wFzvVGsX8
+	 DjnBdWF//tE8+hZKwmcA2Xg3L7W49cAczQd3TRWMf5wQ02eB1Q0ZA0tvaUkkHPM3gIxnb
+	 Nhs6U/usnRAWY+a9GOGnZRSejRuhb1/6c3ntJtym4JRkLSmJR+uf56bzATBtBKqz/1Rls
+	 e/9FAEBkriJmAf9rqQHYtpIXkacsJfVPBKfosLXUHKcOhabUQ2njC3X+PA8/N3wVAJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eJ+9EVSt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XlZZdk2n;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D98F260B026B;
-	Mon, 21 Dec 2026 17:36:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C3C06132168;
+	Mon, 21 Dec 2026 17:36:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eJ+9EVSt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 598851F000D9;
-	Mon, 21 Dec 2026 17:36:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XlZZdk2n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E4EE1F00AC4;
+	Mon, 21 Dec 2026 17:36:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874612;
-	bh=6o34SeDLNGch7K1+p9Eqeo/B1xpxiVFEyErj3JRTjnY=;
+	s=k20260515; t=1797874614;
+	bh=/YbSkUecPKl+d61mYtzatsoOFn7+2M7svbIyq4tsUHk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eJ+9EVStLtYnvaTW+DrSSdq2rjxilRXTVTcKYdNRh3C+hsGFY0A9uXRry4Raa5p4Z
-	 +SJ6yYmVyYQ4piEWOAMzGtwMo8nf8iQ2nW9wZLFkrn/a5Py6GCKxkB4q/98+47qIaG
-	 J7QQd0EYINf2TV8b7kn3qd00AMBNppHSaGLVVNYObDI42lbFBPoz12kdPYiyf38b2+
-	 EoMYEeUzErD9XFuFHez/z821DyfTSV4sDwGW1isZZi40qK4GKowMObRlO61VkU7gtc
-	 3UG/fQEuULcfhfBszievMAX4st52kN7ULiiSiCVC4mvqS6XxXpdH/w2ZlFd9uu62/6
-	 gLXKWIvyT2wJQ==
+	b=XlZZdk2nx5U2K7dmqN4Zl3vdkFv5f1ymIe+gltxP63upJh2kHSfk6n3htkU5C7zOt
+	 Ng7JH8MyHgFBpgQ/kO50bQK09z8ZLztK/1TooAzpDVmfROVAC21jYpvBF1TWcK6+QP
+	 WWdzusWdAzXeSMlv1tOh3C7Be8kxPmRxEC6LIWKGsdGvpf2CWr1Sb8wLrbGw85M2ij
+	 oKAdw3FpHoeSrVlAf4THDbR91VSWL4pWqN3Iulop9Rqe5B9TUF+Of0I3gaxH8VHkau
+	 M7IJFarhQ8ldT9PBl5LhVQ1eDanOn8Gf/1tpcHoWJ3uoZsdbuMmFOglhi2x/ELZ3oG
+	 YPXCUxZWS3oQA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Bui Viet Dung <dungvn2345@gmail.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Zhang Heng <zhangheng@kylinos.cn>,
+	jmoises <moises_gc97@hotmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: mac80211_hwsim: Pin module for debugfs file operations
-Date: Mon, 21 Dec 2026 12:01:19 -0500
-Message-ID: <20261221171316.1184659-764-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] ALSA: hda/realtek: Add quirk for HP Pavilion 15-cw1xxx
+Date: Mon, 21 Dec 2026 12:01:20 -0500
+Message-ID: <20261221171316.1184659-765-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,313 +72,353 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Bui Viet Dung <dungvn2345@gmail.com>
+From: Zhang Heng <zhangheng@kylinos.cn>
 
-[ Upstream commit 81a6e0248d8362c69636f312ae78708cad543e93 ]
+[ Upstream commit 26868f2e598b01d728473f1dbf4695627b8d02f5 ]
 
-An open debugfs file retains its file_operations pointer in the
-debugfs proxy state. However, hwsim_background_cac_ops and
-hwsim_simulate_incumbent_signal_fops in mac80211_hwsim_main.c have no
-.owner set to THIS_MODULE.
+HP Pavilion 15-cw1034la (ALC295, SSID 103c:8615) has silent internal
+speakers with the generic fixup.  Add ALC295_FIXUP_HP_CW1XXX to set
+COEF 0x0d=0xa023 and chain to ALC295_FIXUP_HP_X360.
 
-As a result, full_proxy_open_regular() calls fops_get() which succeeds
-without taking a reference to the mac80211_hwsim module. When a userspace
-process opens either of these debugfs files, a subsequent module unload
-(rmmod mac80211_hwsim) can succeed while the file descriptor remains open.
-
-When the userspace process subsequently closes the descriptor,
-full_proxy_release() accesses the already unmapped file_operations
-structure, triggering a kernel oops in full_proxy_release():
-
-  BUG: unable to handle page fault for address: fffffbfff84f49e7
-  Oops: 0000 [#1] SMP KASAN NOPTI
-  RIP: 0010:full_proxy_release+0x8e/0x140
-  Call Trace:
-   <TASK>
-   __fput+0x39f/0xa60
-   __x64_sys_close+0x80/0xe0
-   do_syscall_64+0xc3/0x590
-   entry_SYSCALL_64_after_hwframe+0x76/0x7e
-   </TASK>
-
-The issue was discovered via manual code audit of mac80211_hwsim_main.c
-and reproduced on a Linux 7.3-rc6 test VM with CONFIG_MAC80211_HWSIM=m.
-
-Set .owner = THIS_MODULE on both debugfs file_operations structures in
-mac80211_hwsim_main.c so that debugfs pins the module until close has
-completed.
-
-Signed-off-by: Bui Viet Dung <dungvn2345@gmail.com>
-Link: https://patch.msgid.link/20261008122838.224835-1-dungvn2345@gmail.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Reported-by: jmoises <moises_gc97@hotmail.com>
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221534
+Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20261118015552.201306-3-zhangheng@kylinos.cn
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `81a6e0248d83` to the checked-out **Linux v7.3.6** tree. Both
-affected debugfs operations tables lack a module owner. On final close,
-debugfs reads the saved table even when the driver supplies no release
-callback. The author reported a kernel oops at that read. The two-line
-patch applies cleanly, and I verified that the compiled driver object
-points both tables at the owning module.
+**Backport `26868f2e598b` to the checked-out Linux v7.3.6 tree.** The HP
+Pavilion 15-cw1034la has a documented loss of internal speaker output. I
+tested the lookup against the compiled driver tables. The stock driver
+has no entry for `103c:8615` and matches the generic HP fallback. With
+the patch, the same ID matches the new speaker quirk. All three hunks
+apply cleanly, and the patched codec object compiles.
+
+The qualification is hardware testing. The reporter restored full-volume
+playback with firmware that included the same speaker coefficients
+**and** extra writes to pin `0x14`. The author considered those pin
+writes unnecessary. I found no playback result for the exact submitted
+patch. [Bug report and test
+discussion](https://bugzilla.kernel.org/show_bug.cgi?id=221534)
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | `wifi: mac80211_hwsim`. The verb is **Pin**. The intent
-is to keep the simulator module loaded for the lifetime of an open
-debugfs file. |
-| 1.2 Tags | `Signed-off-by: Bui Viet Dung <dungvn2345@gmail.com>` ·
-`Link:
-https://patch.msgid.link/20261008122838.224835-1-dungvn2345@gmail.com` ·
-`Signed-off-by: Johannes Berg <johannes.berg@intel.com>`. These are all
-the trailers in the Git commit. The original email also copied the
-stable list. |
-| 1.3 Body | The author found the issue by manual audit and reported
-reproducing it on v7.3-rc6 with `CONFIG_MAC80211_HWSIM=m`. The trace
-shows a page-fault oops in `full_proxy_release()` from `__fput()` during
-close. The missing owner lets an open file retain a pointer into module
-memory without holding a reference to that module. |
-| 1.4 Hidden fix | This is an explicit lifetime fix. The message
-identifies the invalid access, gives a crash trace, and explains which
-reference is missing. |
+| 1.1 Subject | `ALSA: hda/realtek` · **Add** · select a speaker quirk
+for the HP Pavilion 15-cw1xxx. |
+| 1.2 Tags | `Reported-by: jmoises <moises_gc97@hotmail.com>`. `Signed-
+off-by: Zhang Heng <zhangheng@kylinos.cn>` and `Signed-off-by: Takashi
+Iwai <tiwai@suse.de>`. One reporter. No `Fixes`, `Tested-by`, `Reviewed-
+by`, `Acked-by`, or stable `Cc` trailer. The two URL trailers are
+[Closes](https://bugzilla.kernel.org/show_bug.cgi?id=221534) and [Link](
+https://patch.msgid.link/20261118015552.201306-3-zhangheng@kylinos.cn).
+|
+| 1.3 Body | The author identifies silent internal speakers on the
+15-cw1034la with an ALC295 and subsystem ID `103c:8615`. The generic
+fixup omits the board-specific speaker setup. The message specifies
+coefficient `0x0d = 0xa023` and the HP x360 chain. It gives no affected-
+version range. |
+| 1.4 Hidden fix | The subject says “Add,” but the body describes a
+concrete failure of existing hardware. Normal internal-speaker playback
+is the functionality being repaired. |
 
 ### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file,
-`drivers/net/wireless/virtual/mac80211_hwsim_main.c`, **+2/−0**. Both
-changes are static initializers. No function body changes. |
-| 2.2 Hunks | Hunk 1 sets `.owner = THIS_MODULE` in
-`hwsim_background_cac_ops`. Hunk 2 does the same in
-`hwsim_simulate_incumbent_signal_fops`. Each previously had an
-implicitly null owner. |
-| 2.3 Mechanism | `fops_get()` calls `try_module_get(owner)`. In this
-tree a null owner succeeds without incrementing a count. With the owner
-set, a successful open holds a module reference. `full_proxy_release()`
-reads the table and then calls `fops_put()` to release that reference. |
-| 2.4 Quality | The fix uses the reference pair debugfs already
-implements. It covers both affected tables and follows the ownership
-convention used by adjacent debugfs attributes. The intended observable
-effect is that ordinary module removal reports busy while a reference is
-held. |
+| 2.1 Inventory | One file, `sound/hda/codecs/realtek/alc269.c`, **12
+additions, zero deletions**. Three data hunks. No function body changes.
+|
+| 2.2 Code flow | **Hunk 1** adds an internal fixup ID. **Hunk 2**
+defines its action: select coefficient `0x0d` on node `0x20`, write
+`0xa023`, and chain to `ALC295_FIXUP_HP_X360`. **Hunk 3** associates PCI
+subsystem ID `103c:8615` with that action during normal codec probe. |
+| 2.3 Mechanism | A missing board-specific match leaves this laptop on
+generic HP handling. The new entry selects the existing x360 speaker
+setup and supplies the coefficient write documented in the reporter’s
+working firmware. |
+| 2.4 Quality | The entry uses the driver’s existing verb-list and
+chaining mechanisms, with an exact subsystem-device mask of `0xffff`. It
+changes no shared function or userspace API. The material uncertainty is
+whether the submitted sequence alone restores full output on the laptop.
+|
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | `668b233b7a3e` introduced the background-CAC table.
-`4e0417a00971` introduced the incumbent-signal table. Both original
-diffs omit `.owner`. Both commits first appeared in the v7.1 release
-cycle and are ancestors of local `HEAD`. |
-| 3.2 Fixes target | The commit has no `Fixes:` trailer. Blame and the
-two introducing diffs independently establish provenance. |
-| 3.3 File history | `340f2ab83a5c` renamed `mac80211_hwsim.c` to
-`mac80211_hwsim_main.c` during the NAN split. The checkout includes that
-rename. Recent changes such as `87840d4a3a21` concern other driver
-paths. |
-| 3.4 Author | Bui Viet Dung also authored `ad0726b61b85`, a similar fix
-in `net/wireless/debugfs.c`. `MAINTAINERS` lists Johannes Berg, the
-final signatory, as maintainer for the hwsim files. |
-| 3.5 Dependencies | The candidate uses an existing field and existing
-module-reference machinery. The separate cfg80211 change touches a
-different file. The hwsim patch applies and builds on local `HEAD` on
-its own. |
+| 3.1 Blame | Blame traces the surrounding x360 entry to driver split
+`aeeb85f26c3b` and the adjacent Pavilion x360 quirk to `02bbbf05d19f`.
+The underlying x360 speaker helper originated in `bbf8ff6b1d2a`, first
+released in v4.18. That dates the **helper**. A missing SSID entry has
+no identifiable introducing line. The earliest failure I verified was
+the reporter’s CachyOS 7.0.8 system. |
+| 3.2 `Fixes` target | No `Fixes` trailer or bisected regression was
+supplied. Bugzilla records the issue as a non-regression. |
+| 3.3 File history | Local history includes the Acer Aspire internal-
+speaker fix `4d7046b68b9c` and separate HP-specific quirks. In upstream
+history, this candidate follows `66ffe55a5d3b`, for a THUNDEROBOT
+laptop. That commit supplies no symbol used here. |
+| 3.4 Author | Zhang Heng is a recurring Realtek codec contributor. The
+local author log includes HP, Acer, and Lenovo fixes. `MAINTAINERS`
+lists Jaroslav Kysela and Takashi Iwai for sound. Iwai committed this
+patch. |
+| 3.5 Prerequisites | The local tree contains the x360 fixup, its
+speaker helper, its LED and auto-mute chain, and verb-list support. The
+candidate applies and compiles independently of its three series
+siblings. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing lists and bug report
 
 | Step | Record: |
 |---|---|
-| 4.1 Original discussion | `b4 dig` matched the commit by patch ID.
-`-a` found one revision, v1, submitted October 8, 2026. The retrieved
-thread contained the submission alone. It supplied no reviewer
-objection, revision request, or independent post-fix test result.
-[Original submission](https://patch.msgid.link/20261008122838.224835-1-
-dungvn2345@gmail.com) |
-| 4.2 Recipients | `b4 dig -w` identified Johannes Berg, `linux-
-wireless`, `linux-kernel`, the author, and `stable`. Berg signed the Git
-commit. There is no `Reviewed-by:` trailer. |
-| 4.3 Bug report | The submission itself contains the author’s VM report
-and crash trace. An archive search for the driver and
-`full_proxy_release` returned that report. The number of other affected
-users is unverified. |
-| 4.4 Series | The submission is a standalone `[PATCH]`. The author sent
-similarly titled fixes for cfg80211, WWAN, and Bluetooth separately that
-day. |
-| 4.5 Stable discussion | The driver-specific stable archive search
-returned the original submission, which explicitly copied stable. I
-found no separate reviewer nomination or objection in the matching
-results. |
+| 4.1 Submission and review | `b4 dig` matched the patch ID to **v2
+2/4**, November 18. `b4 dig -a` returned v2. A separate archive search
+also found **v1 3/4**, November 11. The v2 cover letter says the
+Pavilion quirk was unchanged. Iwai accepted all four v2 patches. I found
+no objection to this quirk, later revision, or stable nomination in the
+reviewed thread. [First submission](https://lore.kernel.org/linux-
+sound/20261111125637.1046581-3-zhangheng@kylinos.cn/) · [Maintainer
+reply](https://lore.kernel.org/linux-sound/87tslewb78.wl-tiwai@suse.de/)
+|
+| 4.2 Recipients | `b4 dig -w` identified Iwai, Kysela, `linux-sound`,
+`linux-kernel`, Zhang Heng, and jmoises. Iwai’s reply establishes
+maintainer acceptance. The recipient list alone does not establish
+testing by the other recipients. |
+| 4.3 Bug report | One reporter identified the ALC295 and PCI SSID,
+reported silence with the generic fixup, and reported full volume with a
+firmware workaround. The attachment contains the x360 speaker
+programming, the `0xa023` write, and extra pin `0x14` writes. Zhang Heng
+attached the narrower patch and requested a test. The retrieved comments
+contain no subsequent result. [Bugzilla
+comments](https://bugzilla.kernel.org/rest/bug/221534/comment) ·
+[Reporter’s codec dump and
+firmware](https://bugzilla.kernel.org/attachment.cgi?id=310141) |
+| 4.4 Series | The other v2 patches address THUNDEROBOT resume audio,
+Lenovo Yoga bass output, and HP 15-fd1xxx mute LEDs. Each targets
+different hardware. The v1 review concern involved a separate Cirrus
+amplifier patch that was dropped from v2. [Series
+discussion](https://lore.kernel.org/linux-
+sound/20261118015552.201306-1-zhangheng@kylinos.cn/) |
+| 4.5 Stable discussion | A stable-list archive query for the model
+names and bug number returned no results. A control query against the
+general archive returned both submissions. I found no stable-specific
+technical objection or endorsement. |
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 Modified symbols | `hwsim_background_cac_ops` and
-`hwsim_simulate_incumbent_signal_fops` are the only modified symbols. |
-| 5.2 Callers | `mac80211_hwsim_new_radio()` registers each table once.
-Both module initialization and the netlink radio-creation handler call
-that function. [Driver registration](/home/sasha/linux-
-cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6168) |
-| 5.3 Callees | Both tables use `simple_open()`, which sets private data
-and returns success. The debugfs proxy handles the module reference. On
-release it must inspect `real_fops->release` even though neither table
-defines that callback. [Debugfs release and open](/home/sasha/linux-
-cve/fs/debugfs/file.c:415) |
-| 5.4 Reachability | The VFS dispatches open through the debugfs full
-proxy. Final file cleanup in `__fput()` dispatches to its release
-callback. This verifies the userspace close path in the reported trace.
-Neither driver write callback needs to run. [VFS release
-dispatch](/home/sasha/linux-cve/fs/file_table.c:512) |
-| 5.5 Similar patterns | The neighboring power-save, simulated-radar,
-group, and RSSI attributes use `DEFINE_DEBUGFS_ATTRIBUTE`, which already
-sets `.owner = THIS_MODULE`. [Debugfs attribute
-definition](/home/sasha/linux-cve/include/linux/debugfs.h:54) |
+| 5.1 Functions | No function is added or modified. The relevant
+consumers are `alc269_probe()`, the HDA fixup dispatcher, `alc_init()`,
+and `alc295_fixup_hp_top_speakers()`. |
+| 5.2 Callers | The HDA core calls the registered codec driver’s
+`.probe`. The local driver registers ALC295 ID `0x10ec0295` with
+`alc269_probe()`. That function checks the model/device table before pin
+matching and the vendor fallback. A selected fixup prevents the fallback
+from replacing it. |
+| 5.3 Callees | At `HDA_FIXUP_ACT_PROBE`, the dispatcher calls
+`snd_hda_add_verbs()`. At initialization, `alc_init()` calls
+`snd_hda_apply_verbs()` before applying the `INIT` fixup chain. The x360
+helper configures pin `0x17` and its DAC choices at pre-probe, then
+programs its speaker coefficients at init. |
+| 5.4 Reachability | Driver binding → `alc269_probe()` → fixup selection
+and registration → codec initialization → verb writes. `alc269_resume()`
+also invokes codec initialization. A user encounters the symptom through
+ordinary playback. Quirk selection happens during the device lifecycle.
+|
+| 5.5 Similar patterns | The adjacent `ALC295_FIXUP_HP_PAVILION_X360`
+also uses coefficient verbs chained to `ALC295_FIXUP_HP_X360`, but
+programs `0x0d` to **`0x3000`**. Mapping this laptop to that adjacent
+quirk would write a different value from the reported workaround. |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Affected checkout | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. Both ownerless tables are present at driver lines 1151
-and 1211. [Background CAC table](/home/sasha/linux-
-cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:1151) ·
-[Incumbent-signal table](/home/sasha/linux-
-cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:1211) |
-| 6.2 Application | `git apply --check --index --verbose` accepted both
-hunks with a one-line offset. I applied the patch to a disposable copy
-and built `mac80211_hwsim.o` against the checkout’s v7.3.6 headers. Both
-tables had a relocation to `__this_module` at offset zero, the `owner`
-field. |
-| 6.3 Equivalent fix | The scoped history search found no equivalent
-driver fix. Direct inspection confirmed that local `HEAD` still combines
-both ownerless tables with the affected debugfs release behavior. |
+| 6.1 Local defect | `git describe HEAD` returned **`v7.3.6`**, commit
+`1a0388846138e`. A lookup using the local matcher and compiled stock
+tables found no device-specific entry for `103c:8615`; the HP vendor
+table returned `103c:0000`. This is the fallback described by the
+reporter. |
+| 6.2 Backport difficulty | `git apply --check --verbose` accepted all
+three hunks with line offsets only. I applied the patch to a temporary
+copy of the exact `HEAD` source and compiled `alc269.o` with the local
+v7.3.6 build headers. No source adjustment was needed. |
+| 6.3 Equivalent fix | Local source and path-limited history searches
+found no equivalent entry for this model or SSID. Testing the compiled
+patched table returned an exact `103c:8615` match. The checked-out
+driver source remained clean. |
 
 ### Phase 7 — Subsystem
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL.** `MAC80211_HWSIM` is the virtual
-radio testing driver. The affected population is users of modular hwsim
-with accessible debugfs files. [Driver Kconfig](/home/sasha/linux-
-cve/drivers/net/wireless/virtual/Kconfig:1) |
-| 7.2 Activity | The latest 20 commits under
-`drivers/net/wireless/virtual/` include active hwsim maintenance, among
-it fixes for radio cleanup, stop handling, and PMSR state. Blame
-identifies the precise origin of this fault. |
+| 7.1 Criticality | **PERIPHERAL** for this change. It affects board-
+specific handling in the ALSA Realtek HDA codec driver. |
+| 7.2 Activity | The 20-entry local Realtek history includes recent
+speaker, microphone, and LED fixes, with changes through November 23.
+The driver already uses this quirk mechanism for comparable hardware
+problems. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | The unload fault requires a module build, module
-unloading, and an accessible hwsim debugfs entry. Radio creation
-registers the incumbent-signal entry and conditionally registers the
-background-CAC entry when background radar is enabled. |
-| 8.2 Conditions | The fault requires an open file whose lifetime
-overlaps module removal. Both entries are registered with mode `0200`.
-The module-removal syscall checks `CAP_SYS_MODULE`, so an unprivileged
-process acting alone cannot perform the complete sequence through
-ordinary unload. Frequency is unverified. [Module removal
-checks](/home/sasha/linux-cve/kernel/module/main.c:812) |
-| 8.3 Severity | **CRITICAL under the requested oops classification.**
-The observed outcome was a kernel page-fault oops. The available
-evidence establishes neither a system-wide panic nor privilege
-escalation. |
-| 8.4 Trade-off | **High benefit for affected users, very low regression
-risk.** Two initializers prevent the reported invalid access. The normal
-unload path already refuses removal while references remain, and the
-existing final-close path drops the reference. [Module reference
-check](/home/sasha/linux-cve/kernel/module/main.c:772) |
+| 8.1 Population | Systems using the ALC269-family driver and matching
+subsystem ID. The verified machine is the HP Pavilion **15-cw1034la**.
+The evidence does not establish the configuration of every laptop sold
+under the broader 15-cw1xxx name. |
+| 8.2 Trigger | Normal codec initialization on the affected hardware,
+followed by internal-speaker playback. The reporter needed no race,
+unusual workload, or error recovery to observe the failure. |
+| 8.3 Severity | **MEDIUM** at system level. On the reported machine the
+built-in speakers were silent, a complete loss of that output. Bugzilla
+lists the issue as *blocking*. |
+| 8.4 Trade-off | **High benefit for the affected user, low regression
+exposure.** The compiled lookup confirms that the new entry matches the
+reported SSID exactly. The main risk is incomplete recovery on that
+hardware, because the successful workaround also wrote pin `0x14` and
+executed the coefficient writes in a different order. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** reported oops, verified local lifetime defect,
-maintainer sign-off, clean application, successful object build, and
-direct verification of both compiled owner fields. **Limits:** exposure
-is confined to a simulator and requires module removal. A post-fix
-runtime test and incidence in deployed systems remain unverified. |
-| 9.2 Stable rules | **1. Correct and tested — PASS** for source, build,
-and compiled-owner verification. Runtime validation is unverified. **2.
-Real user-visible bug — PASS** on the author’s crash report and matching
-local code. **3. Important issue — PASS** for a kernel oops. **4. Small
-and contained — PASS** at two lines in one driver. **5. No new feature
-or API — PASS. 6. Applies locally — PASS** by indexed apply check and
-build. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9) |
-| 9.3 Exception | None needed. The local stable rules explicitly
-identify an oops as a qualifying problem. |
-| 9.4 Decision basis | The local tree contains both sides of the
-demonstrated lifetime defect. The candidate corrects both tables without
-prerequisites or backport adjustments. |
+**9.1 Record:** The case for backporting rests on the user report,
+matching codec dump, verified local fallback, correspondence with
+working firmware, clean application, successful compile, and exact board
+match. The evidence against is the gap between the workaround tested on
+hardware and the committed sequence. The first affected release and the
+playback result of the exact patch on v7.3.6 remain unverified.
+
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **FAIL** on strict hardware
+verification | Lookup and compilation passed. Hardware testing
+established the broader workaround. No result confirms playback with the
+exact patch alone. |
+| Fixes a real user bug | **PASS** | The reporter documented silent
+speakers, the codec identity, and successful recovery with the
+workaround. |
+| Important issue | **PASS** | Complete loss of built-in speaker output
+is a material hardware defect covered by the local stable rules. |
+| Small and contained | **PASS** | 12 added lines in one driver file,
+all in data tables. |
+| No new feature or API | **PASS** | Uses existing codec support, verbs,
+and fixup chaining. |
+| Applies to this tree | **PASS** | All three hunks apply directly and
+the patched object builds. |
+
+**9.3 Record:** This qualifies as a **hardware-specific audio quirk**.
+The checked-out rules explicitly include hardware quirks among real bugs
+suitable for stable. [Local stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:10)
+
+**9.4 Record:** Backport the candidate on technical merit. The exact-
+match test establishes that v7.3.6 misses the board, and the hardware
+report supports both the selected speaker profile and the new
+coefficient. Those facts justify the narrowly scoped change despite the
+outstanding playback confirmation.
 
 ### Verification
 
-- **Phase 1.** Read the original Git object, author, body, and trailers.
-  Compared them with the submitted email to distinguish its stable Cc
-  from the committed trailers.
-- **Phase 2.** Checked `git show --numstat` and both diff hunks. Read
-  `fops_get()`, `fops_put()`, `try_module_get()`, and the debugfs
-  proxy’s success, open-error, and release paths.
-- **Phase 3.** Ran line-limited blame, inspected both introducing
-  commits, and checked ancestry against v7.0, v7.1-rc1, v7.1, and
-  `HEAD`. Checked path-limited file and author history, the rename, the
-  separate cfg80211 diff, `MAINTAINERS`, and the candidate’s mainline
-  ancestry.
-- **Phase 4.** Ran `b4 dig`, `-a`, `-w`, and `-m`. Read the matched
-  message and searched the public-inbox mbox indexes by subject, author,
-  driver, and faulting function. Direct web retrieval failed and some
-  archive requests returned HTTP 403. The b4 and mbox queries succeeded.
-- **Phase 5.** Semcode was unavailable. Source searches and direct reads
-  verified the table registrations, both radio-creation callers, debugfs
-  proxy selection, VFS open and release dispatch, `simple_open()`, and
-  the sibling attribute definitions.
-- **Phase 6.** Checked `HEAD`, the top-level Makefile, generated kernel
-  release, both table definitions, and path-limited equivalent-fix
-  history. Ran the indexed apply check, built the patched module object
-  in a disposable directory, and inspected its symbols and relocations.
-  The initial sandbox launch failed on `/tmp` inode exhaustion. The
-  subsequent checks completed.
-- **Phase 7.** Read the driver Kconfig and inspected the latest 20 path-
-  limited subsystem commits.
-- **Phase 8.** Checked registration conditions and modes, module-unload
-  configuration, the capability gate, busy-reference handling, and the
-  author’s oops trace. I did not run a live unload test.
-- **Phase 9.** Compared the verified scope, failure mode, build result,
-  and applicability with the checkout’s `Documentation/process/stable-
-  kernel-rules.rst`. The decision does not rely on mailing-list
-  nomination or an assumed post-fix runtime result.
+- **Phase 1.** Checked the repository root, `Makefile`, `git describe
+  HEAD`, and the local commit object. `git show -s --format=fuller`
+  confirmed the subject, explanation, author, committer, and five
+  trailers.
+- **Phase 2.** Checked `git show --stat --numstat --patch` and `git diff
+  --check`. Confirmed one file, three hunks, `+12/−0`, and the exact
+  node, register, value, chain, and SSID.
+- **Phase 3.** Ran range-limited blame on the local file and candidate
+  parent, path-limited file and author logs, a symbol-history search on
+  the former driver path, and ancestry checks for the helper and
+  adjacent quirk. Checked the sound maintainer entry.
+  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:25610)
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`; read the six-
+  message v2 thread and the archived v1 submission. Direct web fetches
+  of some lore and Bugzilla pages failed. The saved mbox, archive
+  mirror, Bugzilla REST metadata, comments, history, and both
+  attachments supplied the records above. Queried the stable archive
+  separately.
+- **Phase 5.** Semcode was unavailable. Traced binding, lookup
+  precedence, chained fixups, initialization, resume, and sibling quirks
+  directly in the local code. Compared the attachment against the helper
+  programmatically: all **280 coefficient writes** in the helper match
+  the corresponding firmware sequence. The attachment additionally
+  contains the pin `0x14` writes and the explicit `0x0d = 0xa023` pair.
+  [Codec probe](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/alc269.c:9458) · [Fixup
+  dispatcher](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:784)
+  · [Realtek initialization](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/realtek.c:765) · [x360
+  helper](/home/sasha/linux-cve/sound/hda/codecs/helpers/hp_x360.c:6)
+- **Phase 6.** Searched `HEAD` and file history for the SSID, model, and
+  fixup. Ran the clean-apply check. Compiled stock and patched objects
+  in temporary directories with the codec build target enabled; the
+  workspace’s saved configuration disables Realtek. Used `objcopy`,
+  `nm`, and the local lookup function to test both compiled tables.
+  Stock returned no specific match and the HP fallback. Patched returned
+  `103c:8615` with mask `ffff`.
+- **Phase 7.** Checked the codec Kconfig, Makefile, and 20 most recent
+  local Realtek changes to verify the driver boundary and subsystem
+  activity. [Codec Kconfig](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/Kconfig:45)
+- **Phase 8.** Cross-checked Bugzilla’s severity, reported kernel,
+  symptom, and working configuration against the dump and local
+  initialization path. No physical playback test was available. The
+  effect of omitting the extra pin writes remains **unverified**.
+- **Phase 9.** Compared those results with the checked-out stable rules.
+  The recommendation credits the verified hardware failure, register
+  sequence, match scope, and local applicability. It does not count
+  maintainer acceptance or a successful build as an acoustic test.
 
 **YES**
 
- drivers/net/wireless/virtual/mac80211_hwsim_main.c | 2 ++
- 1 file changed, 2 insertions(+)
+ sound/hda/codecs/realtek/alc269.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/drivers/net/wireless/virtual/mac80211_hwsim_main.c b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
-index d6db56d5e9847..9bd03bb639201 100644
---- a/drivers/net/wireless/virtual/mac80211_hwsim_main.c
-+++ b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
-@@ -1149,6 +1149,7 @@ static ssize_t hwsim_background_cac_write(struct file *file,
- }
- 
- static const struct file_operations hwsim_background_cac_ops = {
-+	.owner = THIS_MODULE,
- 	.write = hwsim_background_cac_write,
- 	.open = simple_open,
- 	.llseek = default_llseek,
-@@ -1209,6 +1210,7 @@ static ssize_t hwsim_simulate_incumbent_signal_write(struct file *file,
- }
- 
- static const struct file_operations hwsim_simulate_incumbent_signal_fops = {
-+	.owner	= THIS_MODULE,
- 	.open	= simple_open,
- 	.write	= hwsim_simulate_incumbent_signal_write,
- };
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index a006c16d6f9de..2c92b235d609a 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -4346,6 +4346,7 @@ enum {
+ 	ALC298_FIXUP_HUAWEI_MBX_STEREO,
+ 	ALC295_FIXUP_HP_X360,
+ 	ALC295_FIXUP_HP_PAVILION_X360,
++	ALC295_FIXUP_HP_CW1XXX,
+ 	ALC221_FIXUP_HP_HEADSET_MIC,
+ 	ALC285_FIXUP_LENOVO_HEADPHONE_NOISE,
+ 	ALC295_FIXUP_HP_AUTO_MUTE,
+@@ -5849,6 +5850,16 @@ static const struct hda_fixup alc269_fixups[] = {
+ 		.chained = true,
+ 		.chain_id = ALC295_FIXUP_HP_X360
+ 	},
++	[ALC295_FIXUP_HP_CW1XXX] = {
++		.type = HDA_FIXUP_VERBS,
++		.v.verbs = (const struct hda_verb[]) {
++			{ 0x20, AC_VERB_SET_COEF_INDEX, 0x0d },
++			{ 0x20, AC_VERB_SET_PROC_COEF, 0xa023 },
++			{}
++		},
++		.chained = true,
++		.chain_id = ALC295_FIXUP_HP_X360
++	},
+ 	[ALC221_FIXUP_HP_HEADSET_MIC] = {
+ 		.type = HDA_FIXUP_PINS,
+ 		.v.pins = (const struct hda_pintbl[]) {
+@@ -7761,6 +7772,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x103c, 0x8603, "HP Omen 17-cb0xxx", ALC285_FIXUP_HP_MUTE_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x860c, "HP ZBook 17 G6", ALC285_FIXUP_HP_GPIO_AMP_INIT),
+ 	SND_PCI_QUIRK(0x103c, 0x860f, "HP ZBook 15 G6", ALC285_FIXUP_HP_GPIO_AMP_INIT),
++	SND_PCI_QUIRK(0x103c, 0x8615, "HP Pavilion 15-cw1xxx", ALC295_FIXUP_HP_CW1XXX),
+ 	SND_PCI_QUIRK(0x103c, 0x861f, "HP Elite Dragonfly G1", ALC285_FIXUP_HP_GPIO_AMP_INIT),
+ 	SND_PCI_QUIRK(0x103c, 0x864f, "HP Laptop 15-dy0xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
+ 	SND_PCI_QUIRK(0x103c, 0x869d, "HP", ALC236_FIXUP_HP_MUTE_LED),
 -- 
 2.53.0
 
