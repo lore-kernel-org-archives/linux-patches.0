@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874813;
-	b=cFLe3210JFqaW6sx3BQyhemXywfyVuWiFRBbr+aqic+o4dgTEaeIzgea+zfZkdR60h/U
-	 g1htJM0bEuqv6Yp6yy4n4pxATq54YNuRN66umFWVleskBrEQ+0YZlI3k/5GFBzllmA//T
-	 ERfh9Rpemk2zkGysOHpQuvx0W+QZFTc4wMY3E7MpfOJd0kWNqVQ6j01YViCO3qW0gckwt
-	 JOVEyOemfl0/4gb9yvRpGCskBGT32XUN438TV+hanKJN7jkYn1kl6a86bAp79OqYXSvn3
-	 Np4HdTLVV6ZJqQwT7ryh2dy4OC1ZX+Jz97kfwOS6yfHPqElKhmJJell53Hw5CZballw==
+	t=1797874815;
+	b=oeecQH8x7NPNEIOVQe5pQjALUgPulzylKUJ0DQiMdXQGJnfHfutKwwmKU0wlRR6EK26x
+	 CWU1/rqoyIYk0aJsiJa8MFIlMki52N/hrWq5XBhM8fJXXLYs1GujNI36a403veMul6O2z
+	 YGxQpSPaxQbuvABZ8EJ8ZxaaPbmmpqY6dRi1UMhXRywVJrUWjUCC1Kqa1irr2BjvMGh1d
+	 01em1ECUoMuXOJPxJwwQxSEWs1RzeQ5O7QMgZQHG0VPi5xmzCL19ml7+AI/6Jx3EcOz+o
+	 q/wPUod+qmzeMoKy8hU2Xps61S7yQZ1/00deZykzBa7hz55jkHNmaRqGfb2+9ADTTRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874813;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874815;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=BBhiI6HG/EVgbrnlxWbVqekeU7Y7NBmb3nNjQxLllwI=;
-	b=04ZLI7MudGcBTeoFkohBhi0EfRMsE2bYqiw6g1xMih5HWN3nOCXK/VRZ3o/mjXz6UjWJ
-	 cjAtRBItl4b1UG/HEG1j4Wv7r0MAeg7zKtMRA9Ri++0cRVjD6FvJLYSm+UMB/IXKd93Zj
-	 +9Ztsr4ZwwbsEz91Z8apTyRlXmRDitlnhp5y/byiP3BQp7/9v/BWKrlN8UWdZUEBBbtq1
-	 PM9d3bBfHn7RmH09BaSuSjUNnbiQEVxsShruf0zweCW1pimdh84d10p680EwfgTyEVQpT
-	 VEn3XpYa5KnI1Z/epGxp99G/K1k0fDbJpegUuw/DKip54F9k5zPseJ2mMQoLPTj/4QQ==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=hMa+8NlSWQkTKYadpZ5SqlXQGTAp49Rg0OFji46xxO8=;
+	b=G9f5uqeDLY/3tkakU0A4Y6yqpF6PdSAWtyHvd4Fk9vGFgL+KZQ4Cp61NV633YMQLkA9L
+	 KRZeS5y1rNze+0h9aZA78tFJYYiFrcHsZLO6dbjDcdvvqvBRItRqHrYaNoLeKeTyhdCJp
+	 NPizTPzEXxbVrMnA1rUiD2e4/o8c/dHaU+ABcLA3rrpZBf7EIEzBOJV9uWmNToWXHo+II
+	 HG5wj4nx8pF6ePeIRrPigxV0mhhbQwXg4+sBVHNy/Jin5bdSmK/RAZjkbC7TW+hF7qkBN
+	 qhNFmFrjiRePEjSU7G7vR/nnBWgYkrR3H0Yd6nu/kr5JnCSCinuGk4k5q5+APb9eh6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Y20/isBU";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BmiHbJTN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 064DB60839C8;
-	Mon, 21 Dec 2026 17:40:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 085DD6084240;
+	Mon, 21 Dec 2026 17:40:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y20/isBU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C1F01F000DA;
-	Mon, 21 Dec 2026 17:40:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BmiHbJTN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 502421F000D9;
+	Mon, 21 Dec 2026 17:40:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874812;
-	bh=BBhiI6HG/EVgbrnlxWbVqekeU7Y7NBmb3nNjQxLllwI=;
+	s=k20260515; t=1797874814;
+	bh=hMa+8NlSWQkTKYadpZ5SqlXQGTAp49Rg0OFji46xxO8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y20/isBUvgtjHjVANtxU9JnyZBdcIja7dk81gltRli/dMlGmaxrnuPmfEp5mQnjT8
-	 K3RP6SYq/w+MgUbT4se1YQmrrLVhU82REsTvNuq+7N3C6lTEkTV9zy8ItFA027Jqp9
-	 JmEsCQMkyQbgQkkkst4dk78PVRz3XjhSs2ipYLDz1uIZn8E0YNLmU5RFV5mYn2+3cO
-	 NsePvE32k163D0JmDkVia7gtOLPXottOv4W7zYTAAHnC5yGKvltFAfWOQstHXcJDAC
-	 syoeMxlYJFCtFezZZNh6V7pQlZG1VGNljLvwkEW89Uo3Gx8N5nGCG7QwzP5Tn4Z0k7
-	 bvh1VR9Q6opOQ==
+	b=BmiHbJTNtL514ZzYE8nj1Kpcp5janVlaf7XTXdxce/H/LdZ3YJaxqGwbFArhwkpMr
+	 CO+FwVT1fKP6L2+5HZBvjWX+iEctka2m59Cmwh8PXrNJXsL1PgKPJEuZEqamZfd9lV
+	 9ydkkdLiE6kLHfqJ5oBQCKmDLhLIo1O1aZCtRs3rqcgm/nPFIgVlHq+ItOBXcUxId6
+	 /ieb+5zg2YR7g7TIdi5YFgpnY6xpo6Oom9IuOm+2dSN1F6VB++gT19yjCmyab6vl7P
+	 C4RSbodh660EbfczNvvhXXZIcuI25MLZiYvVg+NOoD88rGS5TjmFe0zpTnIbIrt1n7
+	 v3z8F5c2uQG4g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Thorsten Blum <blum@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
+Cc: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Maud Spierings <maud_spierings@hotmail.com>,
+	Diederik de Haas <diederik@cknow-tech.com>,
+	Igor Paunovic <royalnet026@gmail.com>,
+	=?UTF-8?q?Robin=20R=C3=A4ber?= <robin.raebi@gmail.com>,
 	Sasha Levin <sashal@kernel.org>,
-	tudor.ambarus@microchip.com,
-	davem@davemloft.net,
-	nicolas.ferre@microchip.com,
-	alexandre.belloni@bootlin.com,
-	claudiu.beznea@microchip.com,
-	linux-crypto@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] crypto: atmel-ecc - add support for atecc608a
-Date: Mon, 21 Dec 2026 12:03:09 -0500
-Message-ID: <20261221171316.1184659-874-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] drm/display: bridge_connector: Use cached connector status in .get_modes()
+Date: Mon, 21 Dec 2026 12:03:10 -0500
+Message-ID: <20261221171316.1184659-875-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,315 +69,348 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Thorsten Blum <blum@kernel.org>
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 
-[ Upstream commit 9e06d371730b841ad8fe79ebfccf0def9470201f ]
+[ Upstream commit 4cf0eae2fc53b6933fe930450b46b20b0cfac4f2 ]
 
-The driver already supports the ATECC508A and ATECC608B and uses only
-commands shared by these devices.
+Replace the active drm_bridge_connector_detect() call in get_modes()
+with a read of the already-cached connector->status.
 
-Microchip documents the ATECC608B as a backwards-compatible, functional
-drop-in replacement for the ATECC608A, with the same device structure
-and command interface [1]. Therefore, add support for the ATECC608A.
+The .get_modes() callback is only invoked from
+drm_helper_probe_single_connector_modes(), which has already retrieved
+the connector status.  Calling detect again is redundant and triggers a
+duplicate hotplug event.  This is also a prerequisite for switching to
+the .detect_ctx() hook, which requires a drm_modeset_acquire_ctx not
+available in the .get_modes() path.
 
-ATECC608A hardware was not available for testing.
-
-Signed-off-by: Thorsten Blum <blum@kernel.org>
-Link: https://ww1.microchip.com/downloads/en/Appnotes/Migrating-from-the-ATECC608A-to-the-ATECC608B-DS40002237A.pdf [1]
-Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Tested-by: Maud Spierings <maud_spierings@hotmail.com>
+Tested-by: Diederik de Haas <diederik@cknow-tech.com>  # NanoPC-T6 LTS, Rock 5B
+Tested-by: Igor Paunovic <royalnet026@gmail.com> # RK3588 Orange Pi 5 Plus, dual HDMI
+Tested-by: Robin Räber <robin.raebi@gmail.com>
+Link: https://patch.msgid.link/20260901-dw-hdmi-qp-scramb-v11-17-bc12954a0688@collabora.com
+Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `9e06d371730b` to the checked-out **Linux v7.3.6** tree. The
-patch adds the two identifiers needed for an ATECC608A to match the
-existing driver. It applies cleanly, and a before-and-after build
-verified that it adds only the expected module aliases. The remaining
-uncertainty is whether probe and ECDH succeed on physical ATECC608A
-hardware.
+Backport `4cf0eae2fc53b` to the checked-out **v7.3.6** tree. On an
+ordinary mode probe, DRM has already determined whether the display is
+connected. The EDID helper detects it again, which repeats bridge
+hotplug callbacks. On the in-tree Lontium LT9611UXC driver, that means
+another EDID read and another HDMI-audio plug notification. The patch
+removes that second call, applies cleanly, and compiles against this
+checkout. [Bridge connector](/home/sasha/linux-
+cve/drivers/gpu/drm/display/drm_bridge_connector.c:325) · [LT9611UXC
+callback](/home/sasha/linux-cve/drivers/gpu/drm/bridge/lontium-
+lt9611uxc.c:430)
+
+## Verification
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `crypto: atmel-ecc`. Action `add`. The stated intent
-is to recognize the ATECC608A in the existing ECC driver. |
-| 1.2 | The complete trailers are `Signed-off-by: Thorsten Blum
-<blum@kernel.org>`, `Link:
-https://ww1.microchip.com/downloads/en/Appnotes/Migrating-from-the-
-ATECC608A-to-the-ATECC608B-DS40002237A.pdf [1]`, and `Signed-off-by:
-Herbert Xu <herbert@gondor.apana.org.au>`. There are no `Fixes`,
-`Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc` trailers.
-|
-| 1.3 | The author identifies a missing device match and cites the
-shared command interface. The message gives no affected kernel version,
-crash, or user report. It explicitly says ATECC608A hardware was
-unavailable for testing. [Original
-submission](https://lore.kernel.org/linux-
-crypto/20260830220151.21469-4-blum@kernel.org/) |
-| 1.4 | The subject describes the change accurately. Its standalone
-value is enabling a device ID, an express category in the local stable
-rules. [Stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15) |
+- **1.1 Record:** `git show` identified the subsystem as `drm/display:
+  bridge_connector`, the action as `Use`, and the intent as using the
+  connector status already established for the current mode probe.
+- **1.2 Record:** The upstream commit contains these trailers, including
+  the hardware annotations. It contains no `Fixes`, `Reported-by`,
+  `Acked-by`, or stable `Cc` trailer.
+
+  | Trailer | Value |
+  |---|---|
+  | `Reviewed-by` | Dmitry Baryshkov
+  \<dmitry.baryshkov@oss.qualcomm.com\> |
+  | `Tested-by` | Maud Spierings \<maud_spierings@hotmail.com\> |
+  | `Tested-by` | Diederik de Haas \<diederik@cknow-tech.com\> —
+  NanoPC-T6 LTS, Rock 5B |
+  | `Tested-by` | Igor Paunovic \<royalnet026@gmail.com\> — RK3588
+  Orange Pi 5 Plus, dual HDMI |
+  | `Tested-by` | Robin Räber \<robin.raebi@gmail.com\> |
+  | `Link` | [Original patch
+  submission](https://patch.msgid.link/20260901-dw-hdmi-qp-
+  scramb-v11-17-bc12954a0688@collabora.com) |
+  | `Signed-off-by` | Cristian Ciocaltea
+  \<cristian.ciocaltea@collabora.com\> |
+
+- **1.3 Record:** The author describes duplicate hotplug handling within
+  one probe. The body also explains that the later `.detect_ctx()`
+  callback needs an acquire context unavailable to `.get_modes()`. It
+  gives no affected version, crash trace, or standalone hardware
+  reproduction.
+- **1.4 Record:** There is a standalone correctness fix behind the
+  neutral subject. Reading the local detect function confirmed that it
+  calls each participating bridge’s `.hpd_notify()` callback when a
+  detection bridge exists. The side effect is observable in driver code.
+  [Detect implementation](/home/sasha/linux-
+  cve/drivers/gpu/drm/display/drm_bridge_connector.c:212)
 
 ### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 | `drivers/crypto/atmel-ecc.c`, **+2/−0**. Two static tables
-change. No function changes. `atmel_ecc_remove()` appears only as diff
-context. |
-| 2.2 | The OF table gains `atmel,atecc608a`, and the I²C ID table gains
-`atecc608a`. Before the change, each table listed only the 508A and
-608B. Afterward, an A-only device description can match during normal
-driver binding. [Local match tables](/home/sasha/linux-
-cve/drivers/crypto/atmel-ecc.c:349) |
-| 2.3 | The mechanism is missing hardware identification. Neither new
-entry supplies model-specific data. Both lead to the existing probe and
-P-256 ECDH implementation. |
-| 2.4 | The change is surgical. Comparing generated aliases before and
-after confirmed that both existing models keep their aliases. The
-residual risk is hardware behavior on the newly matched model. |
+- **2.1 Record:** `git show --stat --patch` found one hunk in one file,
+  `drivers/gpu/drm/display/drm_bridge_connector.c`, with **one insertion
+  and three deletions**. The only modified function is
+  `drm_bridge_connector_get_modes_edid()`.
+- **2.2 Record:** Previously the helper called
+  `drm_bridge_connector_detect(connector, false)` and tested its return
+  value. The replacement tests `connector->status`. A connected status
+  proceeds to EDID read, validation, and mode enumeration. Other
+  statuses take the existing `no_edid` path. [Changed
+  function](/home/sasha/linux-
+  cve/drivers/gpu/drm/display/drm_bridge_connector.c:325)
+- **2.3 Record:** The bug is repeated execution of a callback with side
+  effects. The local detect routine broadcasts the result down the
+  bridge chain. The explicit DRM userspace hotplug call is in a separate
+  HPD handler. The code establishes duplicate **bridge callbacks** on
+  this probe path. I found no evidence that this call alone emits two
+  userspace hotplug uevents. [Notification and HPD
+  paths](/home/sasha/linux-
+  cve/drivers/gpu/drm/display/drm_bridge_connector.c:143)
+- **2.4 Record:** The cached read is valid for the current probe. The
+  probe helper checks that `mode_config.mutex` is held, acquires
+  `connection_mutex`, and assigns the detected or forced status before
+  enumerating modes. The connector definition identifies
+  `mode_config.mutex` as the lock protecting `status`. The forced-on
+  case is the material behavior difference discussed in phase 8. [Probe
+  helper](/home/sasha/linux-cve/drivers/gpu/drm/drm_probe_helper.c:559)
+  · [Status field](/home/sasha/linux-
+  cve/include/drm/drm_connector.h:2211)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame and release-boundary checks trace the original 508A driver
-and tables to `11105693fa05`, first released in v4.14. `b668edaf8dcc`
-added the 608B in v7.2. Later commits `8e4e40b0d03a` and `59f61b242400`
-explain the current table formatting. The missing 608A entry is a
-longstanding support gap. |
-| 3.2 | No `Fixes` target to follow. The related 608B commit is an
-ancestor of local `HEAD`. Its message records successful hardware
-binding, sanity checks, key generation, and shared-secret computation
-**on the 608B**. |
-| 3.3 | The recent file history includes ECDH error handling and
-cleanup. The submitted series has two patches. Its companion,
-`e619f9b99148`, changes only `Documentation/devicetree/bindings/trivial-
-devices.yaml`. |
-| 3.4 | The local `MAINTAINERS` file lists author Thorsten Blum as the
-Microchip ECC driver maintainer. He also authored the 608B enablement
-and subsequent changes to this driver. Herbert Xu is a listed Crypto API
-maintainer. [ECC maintainership](/home/sasha/linux-
-cve/MAINTAINERS:17733) · [Crypto API maintainership](/home/sasha/linux-
-cve/MAINTAINERS:6961) |
-| 3.5 | No runtime prerequisite is missing. The local driver blob,
-`075f38a67935`, is identical to the candidate’s parent. The companion
-schema entry documents the compatible for DT validation and is
-independent of driver compilation and matching. |
+- **3.1 Record:** Line-limited `git blame` traced both the EDID helper’s
+  second detect and the detect routine’s bridge notification to
+  `5e20bdf3d3ded`, *drm: Add helper to create a connector for a chain of
+  bridges*. I verified both calls in the original file. Ancestry checks
+  placed the introduction after v5.6 and by v5.7-rc1, and confirmed it
+  is an ancestor of local `HEAD`.
+- **3.2 Record:** There is no `Fixes` target. The original commit and
+  its local ancestry were verified independently through blame and `git
+  merge-base --is-ancestor`.
+- **3.3 Record:** The last 20 local file commits include
+  `3c05e956b85e7`, which changed how the chain chooses its EDID or modes
+  provider. The second detect is still present. Upstream file history
+  places the candidate immediately before `a23d96ee6afbe`, the
+  `.detect_ctx()` conversion.
+- **3.4 Record:** Path-limited author history showed repeated DRM bridge
+  contributions from Cristian Ciocaltea, including DW HDMI QP audio and
+  InfoFrame changes. The local bridge-maintainer entry names Andrzej
+  Hajda, Neil Armstrong, and Robert Foss.
+  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:8738)
+- **3.5 Record:** Comparing the two upstream diffs established the
+  dependency direction. `a23d96ee6afbe` removes the old detect function.
+  This candidate removes its direct caller and uses a field already
+  present in v7.3.6. It can stand alone.
 
-### Phase 4 — Mailing list and vendor evidence
+### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched patch 2/2 by exact patch ID. `b4 dig -a` found
-v1 only. Herbert Xu acknowledged applying the upstream series. An
-automated review raised a pre-existing removal-path concern. The diff
-confirms that the candidate does not modify that path. The retrieved
-thread contains no NAK or stable nomination. [Patch
-thread](https://lore.kernel.org/linux-
-crypto/20260830220151.21469-4-blum@kernel.org/) |
-| 4.2 | `b4 dig -w` confirmed that Herbert Xu, David S. Miller, DT
-maintainers, and the `linux-crypto`, `devicetree`, `linux-kernel`, and
-`linux-arm-kernel` lists were included. Conor Dooley’s acknowledgement
-applies specifically to the **binding** patch. [Binding
-acknowledgement](https://lore.kernel.org/all/20260831-irritably-
-bacteria-e3ddad58fd80@spud/) |
-| 4.3 | The linked document is a Microchip migration note. It confirms
-shared device structure, commands, and command modes. It also documents
-a 608A-specific erratum involving an **idle** device on a shared I²C bus
-at **300 kHz or below**. The driver sends **Sleep** after a successful
-transaction. No 608A test result or affected-user count appeared in the
-submission thread. [Microchip AN2237,
-§§1–2](https://ww1.microchip.com/downloads/en/Appnotes/Migrating-from-
-the-ATECC608A-to-the-ATECC608B-DS40002237A.pdf) · [Driver transaction
-path](/home/sasha/linux-cve/drivers/crypto/atmel-i2c.c:240) |
-| 4.4 | Patch 1/2 adds the 608A compatible to the schema. Patch 2/2 adds
-the runtime matches. The driver change can be backported independently.
-[Companion submission](https://lore.kernel.org/all/20260830220151.21469-
-3-blum@kernel.org/) |
-| 4.5 | Targeted stable-archive searches returned no matching 608A
-discussion. No stable-specific endorsement or objection was verified. |
+- **4.1 Record:** `b4 dig` found the patch ID, but the broad lookup and
+  `-a` timed out amid archive errors. `b4 dig -w`, direct `b4 mbox`
+  retrieval, and a patch-ID comparison recovered the evidence. The cover
+  letter traces the series from v1 to v11. This change became a separate
+  patch in v5, and its patch ID is identical in every revision from v5
+  through the committed v11. Dmitry Baryshkov reviewed it in v5. I found
+  no objection specific to this hunk or later replacement in the
+  searches performed. [Cover
+  letter](https://lore.kernel.org/all/20260901-dw-hdmi-qp-
+  scramb-v11-0-bc12954a0688@collabora.com/) · [Dmitry’s review](https://
+  lore.kernel.org/all/4zvprx4mytr22ylibmoj2rsrjzkrnnuumucohodrl75cwntxcj
+  @5wixqw74n6cs/)
+- **4.2 Record:** `b4 dig -w` confirmed all three listed bridge
+  maintainers, original helper author Laurent Pinchart, reviewer Dmitry
+  Baryshkov, and `dri-devel` received the submission. [Original
+  submission](https://lore.kernel.org/all/20260901-dw-hdmi-qp-
+  scramb-v11-17-bc12954a0688@collabora.com/)
+- **4.3 Record:** In the retrieved 123-message v11 thread, Igor Paunovic
+  reported 119–194 detect/modeset cycles per hour with a standby Sony
+  display on his prior stack and none during 20 minutes with the full
+  series. He explicitly left attribution open. The local DW HDMI QP
+  driver advertises `DRM_BRIDGE_OP_HDMI`, which sends mode enumeration
+  down a branch that bypasses this hunk. I did not count the reported
+  storm, desktop stutter, or audio panic as effects fixed by this
+  commit. The number of users affected by this hunk alone is unverified.
+  [Tester’s report](https://lore.kernel.org/all/20260902152838.5771-1-
+  royalnet026@gmail.com/) · [DW HDMI QP flags](/home/sasha/linux-
+  cve/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c:1323)
+- **4.4 Record:** This was patch **17/74** of the HDMI 2.0 series. Patch
+  18 changes the connector detection hook. Neither that conversion nor
+  the scrambling support is needed to remove the duplicate callback in
+  v7.3.6. [Patch 18](https://lore.kernel.org/all/20260901-dw-hdmi-qp-
+  scramb-v11-18-bc12954a0688@collabora.com/)
+- **4.5 Record:** Direct web requests and initial `lei` queries
+  encountered archive errors. Subsequent scoped `lei` searches of the
+  stable list by subject terms and by helper name plus `hotplug`
+  completed with no hits. I found no stable-specific nomination or
+  objection in the retrieved discussion.
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-| Step | Record: |
-|---|---|
-| 5.1 | No functions are added or modified. The two changed objects are
-`atmel_ecc_dt_ids` and `atmel_ecc_id`. |
-| 5.2 | `atmel_ecc_driver` references them through `.of_match_table` and
-`.id_table`. The I²C core consults those tables in `i2c_device_match()`
-and dispatches a successful match through `i2c_device_probe()`. [Driver
-registration](/home/sasha/linux-cve/drivers/crypto/atmel-ecc.c:363) ·
-[I²C matching](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:140) |
-| 5.3 | `atmel_ecc_probe()` calls `atmel_i2c_probe()`, which checks the
-adapter and reads the device configuration to verify the lock state. On
-success the ECC driver registers its existing `ecdh-nist-p256`
-implementation. The hardware paths use the existing GenKey and ECDH
-commands. [ECC probe](/home/sasha/linux-cve/drivers/crypto/atmel-
-ecc.c:293) · [Device sanity check](/home/sasha/linux-
-cve/drivers/crypto/atmel-i2c.c:318) |
-| 5.4 | The normal path is adapter enumeration → I²C client registration
-→ bus match → driver probe. Administrative client creation through I²C
-sysfs also reaches matching. Its `new_device` attribute is owner-write-
-only by default. No unprivileged action is required for firmware-
-enumerated hardware to encounter the missing match. [OF
-enumeration](/home/sasha/linux-cve/drivers/i2c/i2c-core-of.c:64) ·
-[Sysfs client creation](/home/sasha/linux-cve/drivers/i2c/i2c-core-
-base.c:1265) |
-| 5.5 | The 608B enablement used the same two-table change. The
-neighboring `atmel-sha204a` driver also uses paired OF and I²C tables. |
+- **5.1 Record:** Hunk inspection identified
+  `drm_bridge_connector_get_modes_edid()` as the sole changed function.
+  Semcode was unavailable, so I traced the local source with `git grep`
+  and inspected the callback tables.
+- **5.2 Record:** The sole direct caller is
+  `drm_bridge_connector_get_modes()`. It selects this helper when the
+  chain has an EDID provider and has passed the earlier `bridge_hdmi`
+  branch. The connector helper table registers it through `.get_modes`,
+  dispatched by `drm_helper_probe_get_modes()`. [Bridge
+  dispatch](/home/sasha/linux-
+  cve/drivers/gpu/drm/display/drm_bridge_connector.c:353) · [Probe
+  dispatch](/home/sasha/linux-
+  cve/drivers/gpu/drm/drm_probe_helper.c:420)
+- **5.3 Record:** The removed call performs bridge detection and
+  notification. The remaining calls read and validate the EDID, update
+  connector information, add modes, and free the EDID. The error path
+  clears the connector’s EDID and returns zero. [EDID
+  helper](/home/sasha/linux-
+  cve/drivers/gpu/drm/display/drm_bridge_connector.c:325)
+- **5.4 Record:** `DRM_IOCTL_MODE_GETCONNECTOR` reaches `.fill_modes()`
+  when the caller is the current DRM master and requests a probe with
+  `count_modes == 0`. The bridge’s `.fill_modes` is
+  `drm_helper_probe_single_connector_modes()`, which stores status
+  before calling `.get_modes()`. A non-master request through this ioctl
+  is read-only. Kernel DRM-client probing and connector sysfs reprobes
+  also call `.fill_modes()`. [Ioctl](/home/sasha/linux-
+  cve/drivers/gpu/drm/drm_connector.c:3543) · [Kernel
+  client](/home/sasha/linux-
+  cve/drivers/gpu/drm/drm_client_modeset.c:867) ·
+  [Sysfs](/home/sasha/linux-cve/drivers/gpu/drm/drm_sysfs.c:188)
+- **5.5 Record:** The sibling HDMI branch adds modes from EDID already
+  collected during detection. The generic
+  `drm_connector_helper_get_modes()` also reads EDID without repeating
+  connector detection. Searching `.hpd_notify` implementations
+  identified the LT9611UXC as a concrete driver on which the duplicate
+  call does hardware work. [Generic helper](/home/sasha/linux-
+  cve/drivers/gpu/drm/drm_probe_helper.c:1202) · [Lontium
+  callback](/home/sasha/linux-cve/drivers/gpu/drm/bridge/lontium-
+  lt9611uxc.c:430)
 
-### Phase 6 — Applicability to the checkout
+### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138`.
-The Makefile independently reports `7.3.6`. Both local match tables lack
-the A identifier. |
-| 6.2 | **Clean apply.** `git apply --check --index` succeeded. Applying
-the patch to a temporary copy of the local driver produced blob
-`0904bb47fd0a`, exactly matching the upstream result. |
-| 6.3 | The local tables and path-limited history show no equivalent
-runtime match. The companion schema entry is also absent from this
-checkout. |
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, `HEAD` is
+  `1a0388846138e`, and the Makefile agrees. The original second detect
+  is present at line 332. [Local source](/home/sasha/linux-
+  cve/drivers/gpu/drm/display/drm_bridge_connector.c:332)
+- **6.2 Record:** `git apply --check --verbose` accepted the upstream
+  diff with a three-line offset and no edits. I applied it to a
+  temporary copy and compiled `drm_bridge_connector.o` against the
+  configured v7.3.6 checkout. Kbuild produced an x86-64 object. I did
+  not run a hardware test.
+- **6.3 Record:** Ancestry, path-limited history searches, and
+  inspection of the local function found no equivalent fix. The tracked
+  source matched `HEAD` after the checks.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL** by impact scope. This is the Microchip I²C ECC
-accelerator under `drivers/crypto`. `CONFIG_CRYPTO_DEV_ATMEL_ECC`
-depends on I²C and selects ECDH and the Atmel I²C helper. [Driver
-Kconfig](/home/sasha/linux-cve/drivers/crypto/Kconfig:468) |
-| 7.2 | The path-limited 20-commit logs show active maintenance in both
-`drivers/crypto` and this driver, including registration, error-
-handling, and ECDH fixes. |
+- **7.1 Record:** **IMPORTANT** — the affected code is shared DRM
+  display-bridge connector infrastructure. Its reach is limited to
+  display pipelines using the relevant EDID branch. [Bridge connector
+  dispatch](/home/sasha/linux-
+  cve/drivers/gpu/drm/display/drm_bridge_connector.c:353)
+- **7.2 Record:** The last 20 commits under `drivers/gpu/drm/display`
+  showed active DP, HDMI and connector work. Blame independently
+  established that this particular call pattern dates to the original
+  bridge connector helper.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 | The beneficiaries are systems with the driver enabled and an I²C
-ATECC608A identified by its own compatible or device name. |
-| 8.2 | The omission is deterministic. An A-only description misses both
-existing tables whenever matching runs. The trigger requires neither a
-race nor unusual load. Deployment frequency is unverified. |
-| 8.3 | **MEDIUM** for affected hardware. The missing match prevents the
-named device from reaching this driver’s probe and supplying its
-hardware ECDH implementation. The candidate makes no crash, corruption,
-or security-fix claim. |
-| 8.4 | The benefit is direct for those systems. Regression risk is low
-because the change adds exact IDs and preserves the existing aliases and
-command paths. Physical 608A operation remains the material testing gap.
-|
+- **8.1 Record:** The affected population is driver- and configuration-
+  specific. The LT9611UXC advertises `DETECT`, `EDID`, and `HDMI_AUDIO`
+  and implements `.hpd_notify`. One in-tree hardware example is the
+  Qualcomm RB5 board, whose device tree connects this bridge to MSM DSI.
+  [Driver flags](/home/sasha/linux-cve/drivers/gpu/drm/bridge/lontium-
+  lt9611uxc.c:839) · [RB5 device tree](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/qcom/qrb5165-rb5.dts:577) · [MSM connector
+  setup](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/dsi/dsi_manager.c:487)
+- **8.2 Record:** A normal full probe of a connected display on such a
+  chain is sufficient. No timing race is required. The userspace ioctl
+  trigger requires DRM-master access.
+- **8.3 Record:** **MEDIUM** on the verified path. The connected
+  LT9611UXC callback reads EDID and reports audio plugged. Its EDID-
+  ready wait has a 500 ms timeout, so the redundant callback can incur
+  an additional wait during a synchronous probe. The audio helper also
+  invokes a registered plug callback even when the reported state is the
+  same. The timeout is a code-level bound, not a measured delay. [EDID
+  wait](/home/sasha/linux-cve/drivers/gpu/drm/bridge/lontium-
+  lt9611uxc.c:380) · [Audio notification](/home/sasha/linux-
+  cve/drivers/gpu/drm/display/drm_hdmi_audio_helper.c:115)
+- **8.4 Record:** **Moderate benefit, low regression risk.** The
+  ordinary path eliminates a repeated hardware operation and
+  notification. Forced-on probing deserves separate attention: the core
+  sets `connected` without calling detect, so the patch makes the EDID
+  helper honor that forced status and removes the only detect-side
+  notification from that probe. The remaining EDID validation handles a
+  failed read. Forced-on behavior on hardware remains unverified. [Force
+  handling](/home/sasha/linux-
+  cve/drivers/gpu/drm/drm_probe_helper.c:588) · [Bridge force
+  callback](/home/sasha/linux-
+  cve/drivers/gpu/drm/display/drm_bridge_connector.c:244)
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-| Step | Record: |
-|---|---|
-| 9.1 | **For backporting:** both IDs are missing locally, the patch
-applies exactly, the aliases were verified, and Microchip documents
-command compatibility. **Against:** there is no physical 608A test, and
-the vendor documents a model-specific I²C erratum. **Unresolved:**
-actual probe and ECDH results on the A, including on boards subject to
-that erratum. |
-| 9.2 | The six stable criteria are assessed below. |
-| 9.3 | **Exception applies:** new device IDs in an existing driver. The
-local rules expressly allow this as an independent ground for inclusion.
-[Stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:15) |
-| 9.4 | The two-line match-table change qualifies for this checkout. The
-software test directly covers the changed behavior, and the hardware
-limitation remains explicit. |
+- **9.1 Record:** The evidence for backporting is the reachable
+  duplicate callback, its concrete I/O and audio effects, and the
+  successful standalone application and build. The main limitations are
+  the forced-on behavior change and the absence of an isolated hardware
+  test. The decision does not depend on attributing any whole-series
+  result to this patch.
+- **9.2 Record:** I checked the six requested criteria against the local
+  stable rules. [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
-| Stable criterion | Assessment |
-|---|---|
-| 1. Obviously correct and tested | **PASS for device matching.** The
-patched object compiled, and before-and-after alias tests distinguished
-the 608A correctly. Hardware probe and ECDH remain unverified. |
-| 2. Real user-facing bug or device ID | **PASS.** A correctly named
-device gains a match under the explicit device-ID rule. |
-| 3. Important crash, security, corruption, or deadlock fix | **FAIL.**
-The demonstrated impact is hardware availability. The device-ID
-exception applies independently. |
-| 4. Small and contained | **PASS.** One file, two insertions, no
-executable code changed. |
-| 5. No new feature or API beyond the allowed ID addition | **PASS.**
-The new entries select the existing driver and algorithm. |
-| 6. Applies to the local tree | **PASS.** The apply check succeeded and
-the patched file matched the upstream blob. |
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Status assignment precedes use
+  under the documented locking. The change was reviewed, carries
+  hardware test reports from the series, and compiled locally. |
+  | Fixes a real bug | PASS | One ordinary probe can issue the same
+  bridge notification twice. |
+  | Important issue | PASS | Duplicate hardware I/O, a possible
+  additional EDID timeout, and repeated audio notification in a
+  userspace-requested probe constitute a concrete driver correctness
+  issue. |
+  | Small and contained | PASS | One function, one insertion, three
+  deletions. |
+  | No new feature or API | PASS | Uses the existing connector status
+  field and callback interfaces. |
+  | Applies to this tree | PASS | Clean dry-run application and
+  successful compilation against v7.3.6. |
 
-### Verification
-
-- **Phase 1.** Located the exact subject in path-limited upstream
-  history and read the complete commit body and trailers with `git
-  show`.
-- **Phase 2.** Inspected the patch, numstat, hunk context, local table
-  declarations, and driver registration. Confirmed two insertions and no
-  function changes.
-- **Phase 3.** Ran line-limited blame, path-limited file and author
-  histories, targeted commit searches, `git show` on the driver and 608B
-  introductions, release-boundary ancestry checks, and a `MAINTAINERS`
-  lookup. Compared the local and upstream preimage hashes.
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms. Read
-  all five messages in the retrieved mailbox and the vendor PDF. Direct
-  Lore HTML retrieval was blocked, but `b4` recovered the thread. The
-  stable-list 608A queries returned no-match responses. Archive coverage
-  beyond those searches is unverified.
-- **Phase 5.** Semcode was unavailable. Used source searches and
-  function-body inspection to trace enumeration, both matching paths,
-  probe, lock checks, crypto registration, command construction, and
-  Sleep. Checked the sysfs attribute mode and sibling driver tables.
-- **Phase 6.** Verified the tag, SHA, Makefile version, exact preimage,
-  clean indexed apply check, patched blob, and absence of an equivalent
-  local change.
-- **Phase 7.** Checked Kconfig, the driver Makefile, maintainership
-  entries, and the latest 20 path-limited history entries.
-- **Phase 8.** Compiled baseline and patched driver objects in temporary
-  directories against the prepared v7.3.6 tree. `modpost` generated
-  exactly one additional I²C alias and two OF alias forms. Matching
-  checks passed for the 608A, both existing IDs, and an unrelated
-  negative control. The checkout lacks `Module.symvers`, so this
-  verified object compilation and alias generation only. No module load
-  or hardware test was performed.
-- **Phase 9.** Compared those results with the checked-out stable rules,
-  including the explicit device-ID provision. The decision is limited to
-  v7.3.6.
+- **9.3 Record:** No exception category is needed. This is an ordinary
+  runtime bug fix.
+- **9.4 Record:** The verified benefit on the local EDID bridge path
+  justifies taking this commit independently of the HDMI 2.0 series.
 
 **YES**
 
- drivers/crypto/atmel-ecc.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/gpu/drm/display/drm_bridge_connector.c | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/drivers/crypto/atmel-ecc.c b/drivers/crypto/atmel-ecc.c
-index 075f38a67935c..0904bb47fd0a9 100644
---- a/drivers/crypto/atmel-ecc.c
-+++ b/drivers/crypto/atmel-ecc.c
-@@ -348,6 +348,7 @@ static void atmel_ecc_remove(struct i2c_client *client)
+diff --git a/drivers/gpu/drm/display/drm_bridge_connector.c b/drivers/gpu/drm/display/drm_bridge_connector.c
+index 8b54069fa53a4..419b1bb38a908 100644
+--- a/drivers/gpu/drm/display/drm_bridge_connector.c
++++ b/drivers/gpu/drm/display/drm_bridge_connector.c
+@@ -325,12 +325,10 @@ static const struct drm_connector_funcs drm_bridge_connector_funcs = {
+ static int drm_bridge_connector_get_modes_edid(struct drm_connector *connector,
+ 					       struct drm_bridge *bridge)
+ {
+-	enum drm_connector_status status;
+ 	const struct drm_edid *drm_edid;
+ 	int n;
  
- static const struct of_device_id atmel_ecc_dt_ids[] = {
- 	{ .compatible = "atmel,atecc508a", },
-+	{ .compatible = "atmel,atecc608a", },
- 	{ .compatible = "atmel,atecc608b", },
- 	{ }
- };
-@@ -355,6 +356,7 @@ MODULE_DEVICE_TABLE(of, atmel_ecc_dt_ids);
+-	status = drm_bridge_connector_detect(connector, false);
+-	if (status != connector_status_connected)
++	if (connector->status != connector_status_connected)
+ 		goto no_edid;
  
- static const struct i2c_device_id atmel_ecc_id[] = {
- 	{ .name = "atecc508a" },
-+	{ .name = "atecc608a" },
- 	{ .name = "atecc608b" },
- 	{ }
- };
+ 	drm_edid = drm_bridge_edid_read(bridge, connector);
 -- 
 2.53.0
 
