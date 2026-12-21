@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869448;
-	b=bpTWzFEragcVpxHaAYmd+exD+1dB1W8iyXJcbK/EBi6S+NaKxpUuIut0jszsVarMKCbA
-	 k29aJTcX5aUH7LEpFVHUqXMJQEJKja9KzNuX/kFEYLXauu3uAXmb+5wKr83gnj9rRvBU3
-	 sSs0Auwt9sw2inYwBjEdif91BItz/D0qXZWOtQ5fwMXRvUC/FKonf7IEHoyOy89cno9cX
-	 h9HZhud8pi+JNBqVMO2MS6WEN/gIVqF3drHPuVRIY7x4rckSfW6k+BgkcmqL1ZlZo4Psf
-	 TKB6pJlO2XGHNUGImr32LJaPqrn1jyZqwfv1LPR973FCK/w5hrc51YngnXXXRXoSSPQ==
+	t=1797869450;
+	b=Kvk6i30SSP/laIII7L0GVv0akpojAZysscoE9G/xP/7VXaOJOXXamHjOUt+ZTE0HQq4D
+	 wbnx5vWwG+rAhHMWAF5pPNB/MHv10J0rZQnI1xYvM36ZsvbJvL2wCwejTAbu+jK95jUeM
+	 KejuoNhlvawNIamwxcpgz4T14pzsmIjA8Un6U/Pzk+OY0n15TVPosWQVJZTNdrx63Nxy3
+	 2hOtcuLY2z7/+Iecw2WP81rUepLR0hc1meUUGE6XHrsN2rhQKaTuQnS7GjWq7AenNMk/Y
+	 dQfwPV4E94Si33tTGKXk8ZwpJVeixLw4KW+kO47ir6zycShM0Ru9JXYJySNedaI8Aiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869448;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869450;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=QZxpTHPBjUJlooxYjTUBzNPvFc0PF55+b+qxyEs8vVk=;
-	b=2i3LJMXFLu3HMfeUKqqIUXCH38oiOn76TwOdES3Z61NAXab5NTQv26IHSpQPhBFUXViX
-	 d/rfnS39uU2U2TjvV+ehVwJSb1/dcI1ltfVii0wjATV3hjEXVTUcBy0Q5ZJzOQGqIJApu
-	 WoYYR6bXh42VqBn3QyAoV1mvkTl+DLC9WJd5pCKDJKeacGLPukXlv6P2mAUC9H5zCpWgR
-	 ZaHTAcNQZGJtRkNpm4dcVGIVwnU4+fCrRjmpLoBQtoi6CeCVmyjRpbzTzaHvucICFks3Z
-	 RuIZBAEZGkfJuPUUoeMZg1xg/CJqwtRdff6a8W4r3bWqhtw77rtdy1getRu28zLzBWw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=CjS/ZVc/3xCDKNY657lgmCk7zFVw2N01xSNLoN01jGE=;
+	b=LQQcwpexR3Wlqf+MgqvsYv5xbILQi99NqP0ZzabPq9S53mMuPTrChaNQ+A+AJZ4THaiK
+	 qwV3bK+bkCHakuJoPoCiZCJAMBp3pXYbHwfG1F+BJJwrcyTO83RQN2cR9wOaNeBILru0R
+	 9QSK11erqjycVJHFejTAVbNE34D50inEs+Op0H1V2LgsERdYCKt5WUP9OoUs2Wvajf5T1
+	 rY4LrIM00tjZRr3IiS2u/vhKA36ftXwN+WSqXh2I8CoHabnpdQBQJg0IQwS2cnbRauBEN
+	 OzLVDuqR6aBncq7SozJh6Aq1g7tTseQelQdpg4yOGwzh9cxz/rSS1KGZCvn68Z+SN0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Top5E13e;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NISxZ88x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D399606A31A;
-	Mon, 21 Dec 2026 16:10:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94196606A31A;
+	Mon, 21 Dec 2026 16:10:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Top5E13e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F3211F000D9;
-	Mon, 21 Dec 2026 16:10:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NISxZ88x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2EBF1F000D9;
+	Mon, 21 Dec 2026 16:10:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869447;
-	bh=QZxpTHPBjUJlooxYjTUBzNPvFc0PF55+b+qxyEs8vVk=;
+	s=korg; t=1797869450;
+	bh=CjS/ZVc/3xCDKNY657lgmCk7zFVw2N01xSNLoN01jGE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Top5E13e6N0bkjT/CGAPRvauYSW8t0t3a4PO76oePxtsPOCD4TZev6Uqn5DoJZgnR
-	 NVFBEG7tJV7/qBhBgXdD1EPwl2ZI91KjCrBFWOAoTS47ZfasbyKZaVz1jdv/lfOWaL
-	 +BZ2PKTTtpSocoELApNCCF+4jVdA618qRgc/kZ/U=
+	b=NISxZ88xWDfwTJP2kfFsQ0OfUL9jrEORK2I8QXN5DyXT8b8CCw4vE4DloZznyowa+
+	 2Uv0+Vqvje+7jUdgNx69N6PB131ZwgngAYtj+bLTGsr5zJVR8xEGlLB9w5Xfcuk3uJ
+	 8F+7pqM9TNWltFoVMMttJFrwq8QxXnABNt+SMb1Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nathan Chancellor <nathan@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Kees Cook <kees@kernel.org>
-Subject: [PATCH 6.18 041/336] lkdtm/usercopy: Avoid unsequenced accesses to cache_size in lkdtm_usercopy_init()
-Date: Mon, 21 Dec 2026 16:49:42 +0100
-Message-ID: <20261221155104.281130325@linuxfoundation.org>
+	=?UTF-8?q?=C3=96zg=C3=BCn=20K=C3=BCltekin?= <ozgunkultekin@gmail.com>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 6.18 042/336] ipmr: Fix use-after-free when resolving queued packets
+Date: Mon, 21 Dec 2026 16:49:43 +0100
+Message-ID: <20261221155104.304326181@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -62,129 +63,90 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Nathan Chancellor <nathan@kernel.org>
+From: Ido Schimmel <idosch@nvidia.com>
 
-commit aea729df56c2fde2081a24a7619fbcc541dcb266 upstream.
+commit 091fd658d7b2db6de0536e994f9ad76f1dc40731 upstream.
 
-After a recent improvement in clang to warn on unsequenced accesses to
-volatile variables [1], an instance appears in lkdtm_usercopy_init(),
-which can break the build with CONFIG_WERROR=y / W=e:
+UDP early demux attaches the socket's cached dst to the skb without
+taking a reference. Such a dst is only valid in the current RCU
+read-side critical section.
 
-drivers/misc/lkdtm/usercopy.c:431:9: error: unsequenced accesses to volatile qualified 'cache_size' [-Werror,-Wunsequenced]
-  429 |                 kmem_cache_create_usercopy("lkdtm-usercopy", cache_size,
-      |                                                              ~~~~~~~~~~
-  430 |                                            0, 0,
-  431 |                                            cache_size / 4,
-      |                                            ^
+When a multicast packet does not match an MFC entry, ip_mr_input()
+queues it (or a clone of it) on the unresolved queue of the (S, G) until
+user space installs a matching entry or the unresolved entry expires. If
+the socket is closed in the meantime, the dst is freed and when the
+entry is later resolved the queued packets are forwarded with a dangling
+dst, resulting in a use-after-free [1].
 
-Per C11 5.1.2.3.2, accessing a volatile object is a side effect. Per C11
-6.5.2, unsequenced side effects on the same scalar object are undefined
-behavior.  Per C11 6.5.2.2.10/12, the evaluation of arguments in a
-function call is indeterminately sequenced, meaning any side effects in
-the arguments are unsequenced.
+Unlike in ip6mr, the dst cannot simply be dropped before queueing the
+packet as ip_mr_forward() uses it to identify looped back packets.
 
-cache_size is marked as volatile to hide its value from the compile time
-constant checks in the hardened usercopy routines. Refactor the
-calculations based on cache_size into their own volatile variables to
-keep the values hidden while avoiding unsequenced accesses on the same
-object.
+Fix by taking a reference on the dst before queueing the packet and drop
+the packet if this fails. Do it before taking the unresolved queue lock
+since it is a global lock and we want to avoid doing unnecessary work
+while holding it. This also avoids creating an unresolved entry and
+notifying user space about a packet that is going to be dropped.
 
+[1]
+BUG: KASAN: slab-use-after-free in skb_dst_force.isra.0 (include/linux/rcuref.h:87 include/net/dst.h:311 include/net/dst.h:327)
+Write of size 4 at addr ffff88800b852080 by task d5-ipmr-noref/328
+
+Call Trace:
+<TASK>
+[...]
+skb_dst_force.isra.0 (include/linux/rcuref.h:87 include/net/dst.h:311 include/net/dst.h:327)
+__sock_queue_rcv_skb (net/core/sock.c:512)
+sock_queue_rcv_skb_reason (net/core/sock.c:535 net/core/sock.c:526)
+ipmr_cache_report (include/net/sock.h:2553 net/ipv4/ipmr.c:1154)
+ipmr_prepare_xmit (net/ipv4/ipmr.c:1949)
+ipmr_queue_fwd_xmit.isra.0 (net/ipv4/ipmr.c:2016)
+ip_mr_forward (net/ipv4/ipmr.c:2182)
+ipmr_cache_resolve (net/ipv4/ipmr.c:1063)
+ipmr_mfc_add (net/ipv4/ipmr.c:1341)
+ip_mroute_setsockopt (net/ipv4/ipmr.c:1550)
+[...]
+
+Freed by task 0:
+[...]
+kmem_cache_free (include/linux/kasan.h:239 mm/slub.c:2780 mm/slub.c:6637 mm/slub.c:6764)
+dst_destroy (net/core/dst.c:122)
+rcu_do_batch (kernel/rcu/tree.c:2650)
+rcu_core (kernel/rcu/tree.c:2919)
+handle_softirqs (kernel/softirq.c:669)
+[...]
+
+Fixes: d24406c85d12 ("udp: call dst_hold_safe() in udp_sk_rx_set_dst()")
 Cc: stable@vger.kernel.org
-Fixes: e47e311843de ("lkdtm: Update usercopy tests for whitelisting")
-Closes: https://github.com/ClangBuiltLinux/linux/issues/2195
-Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
-Acked-by: Arnd Bergmann <arnd@arndb.de>
-Link: https://patch.msgid.link/20261114-lkdtm-usercopy-wunsequenced-v1-1-d9f288701932@kernel.org
-Signed-off-by: Kees Cook <kees@kernel.org>
+Reported-by: Özgün Kültekin <ozgunkultekin@gmail.com>
+Signed-off-by: Ido Schimmel <idosch@nvidia.com>
+Reviewed-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Link: https://patch.msgid.link/20261208070600.821420-1-idosch@nvidia.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/misc/lkdtm/usercopy.c |   28 ++++++++++++++++------------
- 1 file changed, 16 insertions(+), 12 deletions(-)
+ net/ipv4/ipmr.c |    5 +++++
+ 1 file changed, 5 insertions(+)
 
---- a/drivers/misc/lkdtm/usercopy.c
-+++ b/drivers/misc/lkdtm/usercopy.c
-@@ -19,10 +19,15 @@
-  * hardened usercopy checks by added "unconst" to all the const copies,
-  * and making sure "cache_size" isn't optimized into a const.
-  */
-+#define CACHE_SIZE 1024
- static volatile size_t unconst;
--static volatile size_t cache_size = 1024;
-+static volatile size_t cache_size = CACHE_SIZE;
- static struct kmem_cache *whitelist_cache;
+--- a/net/ipv4/ipmr.c
++++ b/net/ipv4/ipmr.c
+@@ -1159,6 +1159,11 @@ static int ipmr_cache_unresolved(struct
+ 	bool found = false;
+ 	int err;
  
-+/* Whitelisted window in buffer, from kmem_cache_create_usercopy. */
-+static volatile size_t cache_whitelist_offset = CACHE_SIZE / 4;
-+static volatile size_t cache_whitelist_size = CACHE_SIZE / 16;
++	if (!skb_dst_force(skb)) {
++		kfree_skb(skb);
++		return -EINVAL;
++	}
 +
- static const unsigned char test_text[] = "This is a test.\n";
+ 	spin_lock_bh(&mfc_unres_lock);
  
- /*
-@@ -204,7 +209,6 @@ static void do_usercopy_slab_whitelist(b
- 	unsigned long user_alloc;
- 	unsigned char *buf = NULL;
- 	unsigned char __user *user_addr;
--	size_t offset, size;
- 
- 	/* Make sure cache was prepared. */
- 	if (!whitelist_cache) {
-@@ -233,31 +237,31 @@ static void do_usercopy_slab_whitelist(b
- 
- 	memset(buf, 'B', cache_size);
- 
--	/* Whitelisted window in buffer, from kmem_cache_create_usercopy. */
--	offset = (cache_size / 4) + unconst;
--	size = (cache_size / 16) + unconst;
--
- 	if (to_user) {
- 		pr_info("attempting good copy_to_user inside whitelist\n");
--		if (copy_to_user(user_addr, buf + offset, size)) {
-+		if (copy_to_user(user_addr, buf + cache_whitelist_offset,
-+				 cache_whitelist_size)) {
- 			pr_warn("copy_to_user failed unexpectedly?!\n");
- 			goto free_user;
- 		}
- 
- 		pr_info("attempting bad copy_to_user outside whitelist\n");
--		if (copy_to_user(user_addr, buf + offset - 1, size)) {
-+		if (copy_to_user(user_addr, buf + cache_whitelist_offset - 1,
-+				 cache_whitelist_size)) {
- 			pr_warn("copy_to_user failed, but lacked Oops\n");
- 			goto free_user;
- 		}
- 	} else {
- 		pr_info("attempting good copy_from_user inside whitelist\n");
--		if (copy_from_user(buf + offset, user_addr, size)) {
-+		if (copy_from_user(buf + cache_whitelist_offset, user_addr,
-+				   cache_whitelist_size)) {
- 			pr_warn("copy_from_user failed unexpectedly?!\n");
- 			goto free_user;
- 		}
- 
- 		pr_info("attempting bad copy_from_user outside whitelist\n");
--		if (copy_from_user(buf + offset - 1, user_addr, size)) {
-+		if (copy_from_user(buf + cache_whitelist_offset - 1, user_addr,
-+				   cache_whitelist_size)) {
- 			pr_warn("copy_from_user failed, but lacked Oops\n");
- 			goto free_user;
- 		}
-@@ -428,8 +432,8 @@ void __init lkdtm_usercopy_init(void)
- 	whitelist_cache =
- 		kmem_cache_create_usercopy("lkdtm-usercopy", cache_size,
- 					   0, 0,
--					   cache_size / 4,
--					   cache_size / 16,
-+					   cache_whitelist_offset,
-+					   cache_whitelist_size,
- 					   NULL);
- }
- 
+ 	if (!check_net(net)) {
 
 
