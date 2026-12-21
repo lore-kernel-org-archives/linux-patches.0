@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869643;
-	b=M8ubmcRK4gH2hPPJG8jz/VJAZp17P3D8kgwF1A7cQWmp2ShWvVfy+rpTupDZvoznDB9+
-	 499O2+XiggntYPqSD+vf+FEMQAO+1rRK+n6B6eU0f2K6pDLq4rN0MB4MjHx6RONxE3jwz
-	 +uqRlpsl+UDfcw5VOi53lkuLrB+APgFOCJAzW5b7Zh/4pC1mRjR9MMsBMwVqEDAZMdLRc
-	 w+BumMs9JllO26ekMy9Q+gUbL8aL1mY99IMjwPAiECJYP2h84j/u8aAiWrIHQPZdbGwAs
-	 0Ss1959mdUpB2+O/yj18Upi0J+AMytah8FAFiR8BfpOOYMWYi49Th9yfbBfy6jIjQQg==
+	t=1797869645;
+	b=eCR1JETlKPjeVtQ/zz+YTM30IdLfLFr2CVcoJAYnIR4sUWqBJhT32HRqtZ9nA9R1+ciH
+	 bFeyo4ZQQldCnHgTpL1/fLBHkhyzJj0STZt0CyiApuXjzyO7Sn+7g1jvgT8wCNq1pqOmi
+	 Erf3hVetRTk0irMJf6e81DEEsADd21LCGmBstx0LlHaYgk4TVEExDocPC44nICAwaMWa5
+	 J+4LF2ln1EraDbCpbr63doLUx0bU26MxdrOlh+5dznwAay5JqYnyHzXarE30r2N6QSGKE
+	 oU09Okn/Qvn4mwSjCD4HE+QKy0a46LOwPF6yu8FBmpw+qUUBViPf8KhaUw5ZTi2PWag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869643;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869645;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=t+hzS8BEoNcixPbnEzvHlC3PtqyVKA19wqEil2onXP0=;
-	b=D/szsfVB3kU+EALJxZdK+yL7GXedoNrpnvL4UZ0Tp3JM0N0baTn8Ef8UHOfqAqIsi2I8
-	 8PynH/K+tpbSgtJqviSK+SXuT1tRjItvWXr2MQYgHec8XJ1rl1IKkei9e3/pNpQscfKBv
-	 5pfac9Qq8e0aD/m4ZdJD9vQQILiOoVBTHmNotx1ouIYOxsgFuf/6tH9Vihav7KVTjuzOY
-	 i/p7eJIY086QBLrXyB+Ifq+ZUpUCfTuvXV09fZEuDfgtl/Gkc1Z5ZoV7s48Fx/4/Ejs99
-	 5i1Vb0UBUmQDW//0tPt1MX+3XpPPVTZFqqMSO45dzwYWRxT8iUMfOXijhC67WW+du9A==
+	bh=J+wqce9oZWwsEbCKKHoLQeM30WGBhyXNvL6IosK5tZA=;
+	b=ChULDzKVDOBUe/RTQmDDPRc28gdb3C+Tagffd1Ued534QAjerlYUiLIHVe4pJvFWz0fl
+	 6tYqugfEKYlWmAYQiAkc4kjURfn9NEujNNuYHYKJnNUvd0+cQWPFlYEqI+T7vnhbhRA2j
+	 YZ0WqHTmRAKotGqCqvzexL+nAv/vmZcDOEd9VK2d3Z9XL9QezoaUIjbYyzMYxplELsb+u
+	 Ez3YkmauddWNhHpoFdQB19ObYpZY3HrICvzoIAxIdikb8MmE/GKRpHWWSonxjTydUjpgB
+	 EesNqzxvOQYfy0Og3wA62o1XybktH1DThbUhWboX5ykWxWv5R4430Oh9eDYwbnKFR7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VZmUUuZL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YEORza39;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E537606A31A;
-	Mon, 21 Dec 2026 16:14:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 875E1606A31A;
+	Mon, 21 Dec 2026 16:14:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VZmUUuZL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 702221F000D9;
-	Mon, 21 Dec 2026 16:14:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YEORza39
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E80FC1F000D9;
+	Mon, 21 Dec 2026 16:14:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869642;
-	bh=t+hzS8BEoNcixPbnEzvHlC3PtqyVKA19wqEil2onXP0=;
+	s=korg; t=1797869645;
+	bh=J+wqce9oZWwsEbCKKHoLQeM30WGBhyXNvL6IosK5tZA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VZmUUuZLI1IA8k4vM9iIqHsqi+q9oukLAs04+WTYTEK82IS5fLJgEeqbw4cAWZJXH
-	 osqWcQmLsHUcxZLFgSB/cxUwBOuLrTlFRUOwd5lIwIBRv4VBwbOdwCbZW4gCXPLvFP
-	 P3sGIWMo1E1JFw0MeEx0HVILcW23ICCXT0D0E0Lc=
+	b=YEORza390fL8XOQrlmhcSwRZ+e655ikuYvBAsKrmEbqR7oVF3ncjVaB8XrC2kO4Ix
+	 dnXZEPAIzyfItXrGEVr6irWFC0NtzX9EC05ciDbXuhjKuNxNmaC5Q4xpSdfB/vKqKT
+	 1oOKgvBttw1jhdkM/FGrqxidSJs+xv50oSCdBiWs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	James Hilliard <james.hilliard1@gmail.com>,
 	Srinivas Kandagatla <srini@kernel.org>,
+	Sanman Pradhan <psanman@juniper.net>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 116/336] nvmem: retain the provider node until device release
-Date: Mon, 21 Dec 2026 16:50:57 +0100
-Message-ID: <20261221155106.032560985@linuxfoundation.org>
+Subject: [PATCH 6.18 117/336] nvmem: core: reject reads and writes beyond the device size
+Date: Mon, 21 Dec 2026 16:50:58 +0100
+Message-ID: <20261221155106.056041188@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -68,51 +68,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: James Hilliard <james.hilliard1@gmail.com>
+From: Sanman Pradhan <psanman@juniper.net>
 
-[ Upstream commit 9ac1ad9f9554c88ddfddb29f268387a4314575f9 ]
+[ Upstream commit ae35ac13e1a527e9daae791598cbb1c11e0026f9 ]
 
-An NVMEM device can outlive its provider after unregister. Take a
-reference to the configured OF node, or reuse the provider device's node
-when none is specified. Drop the reference in the device release path
-so the node remains valid for the lifetime of the NVMEM device.
+The nvmem core passes the requested offset and length to the provider
+callbacks without checking them against the device size. The sysfs
+binary attribute is bounded by its size, but the in-kernel device and
+cell APIs are not, so a caller can request a range that extends past
+the end of the device.
 
-Fixes: 1333a6779501 ("nvmem: core: allow specifying of_node")
+Add a bounds check to nvmem_access_locked(), the common entry point for
+device and cell reads and writes, so out-of-range requests are rejected
+before keepout processing or provider access, rather than relying on
+each provider to validate. The subtraction-based test avoids an
+offset + bytes overflow.
+
+Fixes: 69aba7948cbe ("nvmem: Add a simple NVMEM framework for consumers")
+Suggested-by: Srinivas Kandagatla <srini@kernel.org>
 Cc: stable@vger.kernel.org
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Signed-off-by: Sanman Pradhan <psanman@juniper.net>
 Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
-Link: https://patch.msgid.link/20261201232657.537736-4-srini@kernel.org
+Link: https://patch.msgid.link/20261201232657.537736-10-srini@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[ sashal: Adjusted context for the original location of nvmem_release() without SRCU or NVMEM cell cleanup. ]
+[ sashal: placed the check in nvmem_reg_read() and nvmem_reg_write() because nvmem_access_locked() is missing ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvmem/core.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/nvmem/core.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
-index 5e2e56e7258ed..51e6c323c8e84 100644
+index 51e6c323c8e84..0106b6feb9cd1 100644
 --- a/drivers/nvmem/core.c
 +++ b/drivers/nvmem/core.c
-@@ -537,6 +537,7 @@ static void nvmem_release(struct device *dev)
+@@ -143,6 +143,9 @@ static int nvmem_access_with_keepouts(struct nvmem_device *nvmem,
+ static int nvmem_reg_read(struct nvmem_device *nvmem, unsigned int offset,
+ 			  void *val, size_t bytes)
+ {
++	if (offset > nvmem->size || bytes > nvmem->size - offset)
++		return -ERANGE;
++
+ 	if (!nvmem->nkeepout)
+ 		return __nvmem_reg_read(nvmem, offset, val, bytes);
  
- 	ida_free(&nvmem_ida, nvmem->id);
- 	gpiod_put(nvmem->wp_gpio);
-+	of_node_put(nvmem->dev.of_node);
- 	kfree(nvmem);
- }
+@@ -152,6 +155,9 @@ static int nvmem_reg_read(struct nvmem_device *nvmem, unsigned int offset,
+ static int nvmem_reg_write(struct nvmem_device *nvmem, unsigned int offset,
+ 			   void *val, size_t bytes)
+ {
++	if (offset > nvmem->size || bytes > nvmem->size - offset)
++		return -ERANGE;
++
+ 	if (!nvmem->nkeepout)
+ 		return __nvmem_reg_write(nvmem, offset, val, bytes);
  
-@@ -943,9 +944,9 @@ struct nvmem_device *nvmem_register(const struct nvmem_config *config)
- 	nvmem->keepout = config->keepout;
- 	nvmem->nkeepout = config->nkeepout;
- 	if (config->of_node)
--		nvmem->dev.of_node = config->of_node;
-+		nvmem->dev.of_node = of_node_get(config->of_node);
- 	else
--		nvmem->dev.of_node = config->dev->of_node;
-+		device_set_of_node_from_dev(&nvmem->dev, config->dev);
- 
- 	switch (config->id) {
- 	case NVMEM_DEVID_NONE:
 -- 
 2.53.0
 
