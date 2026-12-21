@@ -1,59 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875410;
-	b=sytaGMEwEvnsIJMMDiRK7OdFvOj0Wvr13BcVaMNaxCVNnJNmManunoEWnYtOB22CgoZF
-	 V+gxsZWbcoL3jrI3yRHqTALHpwLyAZhnpK7Ai6eL2RcpFYORonJ1pZ6bRZJgrtPM1N1Hb
-	 4wkbdobCIzd7hyuRYOe1RupUHBUvRKVTbv2wrbcUfaRJeMzHsL7MHHeij/a6Ihw1IJVj7
-	 b4K0C2B3nXH5OKLH7ndKhEiWnVPvJYLQxuuMR4vm8x3+KTXUbm3grpG44/1KtZpTdzPw0
-	 /E5po52y9J+n3ik/ZkAEWCQ0RJvJbp+ad/nYnImje+OhtV1wOT2TRem9OmXDNCwV79Q==
+	t=1797875430;
+	b=WwjyKmKmL5343/O1Hn8YJRW7s7Cd3YvE7Z6YPzNUsF/BwbPChpo0M9vi+XPMYO6f/3vg
+	 lyYzrnFsZP2aB3nmczQ2SpuPv8HdSENFqlcbL1btBsTXHKLMq0gP+km3XDyZgeW9xrl+Q
+	 ySNYuT1jl6GbuxisJd9iBZbd83vUcEucdQ3YaDk8NVxp0Q3h9s/ReIC53DDJIzrhV2QQj
+	 /U66RIT/erfbXsv8q+mcfWEOjAHs1WnUq9/18FmCYFnbZLhEcWbPDv2P4ICy1eGwrJfjK
+	 AU6W/qvAVyN3GpFoK7oN5s8kwINSGkncvzfWwDEoepRGRApeV7CJnvwSN2tHfvA8erA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875410;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875430;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=txd6kHZx/0RqfryPFqTkWflLTG2XkpvYa2jrXkSg93A=;
-	b=jRivlewxPY7dDN28RqGJUxgF2wK0IOU1Pq2VypUggbucdIDMERtXAO59j5jcvb71dZKR
-	 lIP17PF2AXE4BoMiknKXB8YfFEcJmXuFMNbToAukQpshH7FnJUBbWbgG03qm/z9l+CYwc
-	 FeV9Xa8GDvcsYQSCkac4sCIoEvWOk9klt2sXoZLgoebahnB32nUjZ68t95qJD/Je/hw1N
-	 DAEmKqZ5atzYf6kDf65mExilREuoq/lTb5665n1MWIGe5tIaCG7omDU9NvY7Td40/kLAB
-	 w+OHQhf5KSyA0wPGitUARa9C6KQvWBZWJ82VNLw1f92A3dtPajqZmjWUZ4UuAJXXg+A==
+	bh=UKhr6SN8KhqQr4nr/X9YGyi5ZWlKQUjSyJ8V3T00dPk=;
+	b=tO2tXYunOXcHsCsvtznjDYj2w7tQ+xefcGwZL1zRC8T/i9psTFJ//U7ZEeuJfags2xZn
+	 JE2ajL4FeviRua1sWfW18GLDRGzSFxDnd0wCP3B7takWNNWf1LN02mat68zjAGq6zPwEF
+	 xDCbCmOVYKTy/U9fJTO+OI1gLMdz8d7lz93rpNzb+9Lvaun26Hcgd7oCE5wzcmI/CnRVu
+	 ByNp8t/tCuYYURj57GohNRI0BeAuTg8fQYjG2JRWNC7qUHnPzSUZrrw+u20OQtQ6U5EK1
+	 dhAKF7JTkbs95bLt1jzkbJQu168UuzNcU5VX3RrDthizE0UAPtugYLyuJaU8eN+UlkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mSG8LfW0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErGRAAFG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90FCD608EBF7;
-	Mon, 21 Dec 2026 17:50:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A38461AC68E;
+	Mon, 21 Dec 2026 17:50:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mSG8LfW0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AEE11F000DB;
-	Mon, 21 Dec 2026 17:50:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErGRAAFG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7EFD1F000E4;
+	Mon, 21 Dec 2026 17:50:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875410;
-	bh=txd6kHZx/0RqfryPFqTkWflLTG2XkpvYa2jrXkSg93A=;
+	s=k20260515; t=1797875430;
+	bh=UKhr6SN8KhqQr4nr/X9YGyi5ZWlKQUjSyJ8V3T00dPk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mSG8LfW0okKWorAqizSn/CfS3tusVHdN1XT3LR8RZ7oYgXjNtA4Cs+aauhzIjDkXY
-	 mCUnp7wfvtjYui6zPoLwD985IIgRuSA61SDNMV4l5kQ7E+fFv3nlDF6bOY7yDNTFza
-	 LdzGfSdD7zmJEm2tNPlDLn/mXu8Q/YH0RrsXvzq/xsa0PnbwzzyX0BHKCFatBhxiU3
-	 7rdasDfinAZxTkZ+eCYup0PK1al5tUG2jwLjiVauBmihr9Cgeu5a6xlUjBWGSumAW8
-	 A9IytQSHMXVYVwKGQMzXmbqcEZENmDFTqucD6B0T0mwUXB5fp6TqequVmOdqJZgxMh
-	 PhTDKywSX/BRw==
+	b=ErGRAAFGbX1CS7mKEw8MLlYHxgam9entL1CyChO9qSgb2kPdFk+N7cEjiIpZqwCfl
+	 zKLS3qPppwuJGwV2ZkTBUR+F/UX/vjKK8GzqrblSZmlTzQGZQjEtUYAsPw2CLFqfaJ
+	 wnL2TTBr6bTFSsoD/jUtOBQ6IkSryoR3F6sdIBuHcoPI4esCReEhYXYIG5WOhtc6O2
+	 NLOIuiLKyfsad9ZwkfQfIC4E4lzEL5pT0AQBuSGlgNLWYZjF20cbPnk/Vyhk2g4/24
+	 917BmWRejn/5GmshkslWsoxAK2//vKC4UI+suTKl7kRxr1CzUflBoFIGb96NQI2r1f
+	 273da8lPsPwbA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mikolaj Kucharski <mikolaj@kucharski.name>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Ilya Bakoulin <Ilya.Bakoulin@amd.com>,
+	Dillon Varone <Dillon.Varone@amd.com>,
+	Ivan Lipski <ivan.lipski@amd.com>,
+	Dan Wheeler <daniel.wheeler@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	harry.wentland@amd.com,
+	sunpeng.li@amd.com,
+	Rodrigo.Siqueira@amd.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: amd: yc: Add DMI quirk for Xiaomi REDMI Book 14 2025 (AMD)
-Date: Mon, 21 Dec 2026 12:08:40 -0500
-Message-ID: <20261221171316.1184659-1205-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Clear HUBPREQ_DEBUG_DB on DCN6
+Date: Mon, 21 Dec 2026 12:08:51 -0500
+Message-ID: <20261221171316.1184659-1216-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,330 +80,380 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Mikolaj Kucharski <mikolaj@kucharski.name>
+From: Ilya Bakoulin <Ilya.Bakoulin@amd.com>
 
-[ Upstream commit e35cdd54ef7779e97e8057d30ebb432974df60f9 ]
+[ Upstream commit f6ac1de928fa45214d703df15562b545ee068bcb ]
 
-The internal digital microphones on the Xiaomi REDMI Book 14 2025 (AMD),
-board TM2422, are not detected because the BIOS exposes neither the
-_WOV method nor the AcpDmicConnected property. The ACP6x PCI driver
-creates the acp_yc_mach platform device, but acp6x_probe() returns
--ENODEV, so no capture card is registered.
+[Why/How]
+Make sure the HUBPREQ_DEBUG_DB register is cleared to prevent underflow
+in some instances.
 
-Add a DMI quirk entry for this board, in the same way as for the
-related TM2423 board.
-
-DMI information:
-  sys_vendor:   XIAOMI
-  product_name: REDMI Book 14 2025(AMD)
-  board_vendor: XIAOMI
-  board_name:   TM2422
-  bios_version: RMARB4B1P0606
-
-The ACP is PCI 1022:15e2 rev 0x60, subsystem 1d72:2422.
-
-Diagnosis and patch were prepared with the help of an AI coding
-assistant (Claude Code); the change was reviewed and tested by the
-submitter.
-
-Signed-off-by: Mikolaj Kucharski <mikolaj@kucharski.name>
-Link: https://patch.msgid.link/awNg5lUNAYmZ2tOx@gdkpeagp.my.home.arpa
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Reviewed-by: Dillon Varone <Dillon.Varone@amd.com>
+Signed-off-by: Ilya Bakoulin <Ilya.Bakoulin@amd.com>
+Signed-off-by: Ivan Lipski <ivan.lipski@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `e35cdd54ef77` to the checked-out Linux v7.3.6 tree.** On the
-reported Xiaomi TM2422, the existing driver reaches its DMI fallback but
-finds no matching board, so it returns `-ENODEV` before registering the
-internal microphone. The seven-line quirk supplies the missing match. I
-verified that the reported DMI values match exactly one entry after the
-change and that the patched driver object compiles. The submitter
-performed the hardware test. [Local probe](/home/sasha/linux-
-cve/sound/soc/amd/yc/acp6x-mach.c:963) · [Original submission](https://l
-ore.kernel.org/all/awNg5lUNAYmZ2tOx@gdkpeagp.my.home.arpa/)
+This commit should be backported to the checked-out tree. Linux 7.3.6
+already has DCN 6.0 hubp programming, and `hubp60_program_deadline()`
+never takes the display requestor out of DLG test mode. The result is
+display underflow on that hardware. The fix is a two-line register clear
+on the normal modeset path, matching what DCN 4.2 already does in this
+tree.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `ASoC: amd: yc`. Action `Add`. The stated
-intent is to restore internal microphone detection on the AMD REDMI Book
-14 2025 with board TM2422. |
-| 1.2 Tags | `Signed-off-by: Mikolaj Kucharski <mikolaj@kucharski.name>`
-· `Link:
-https://patch.msgid.link/awNg5lUNAYmZ2tOx@gdkpeagp.my.home.arpa` ·
-`Signed-off-by: Mark Brown <broonie@kernel.org>`. These are the complete
-commit trailers. The body attributes review and testing to the
-submitter. |
-| 1.3 Body | The submitter reports that BIOS `RMARB4B1P0606` exposes
-neither `_WOV` nor `AcpDmicConnected`. The ACP is `1022:15e2`, revision
-`0x60`, subsystem `1d72:2422`. The PCI driver creates `acp_yc_mach`, but
-machine probe returns `-ENODEV` and the capture card is missing. The
-report gives no affected kernel version or stack trace. |
-| 1.4 Hidden fix | The symptom is explicit. “Add” describes the table
-edit that repairs a user-visible failure. |
+**Step 1.1**
+Record: [drm/amd/display] [Clear] [write `HUBPREQ_DEBUG_DB` to 0 on DCN6
+so DLG test mode is off and the hub does not underflow].
 
-### Phase 2 — Diff and correctness
+**Step 1.2**
+Record: Tags on the commit under review:
+- Reviewed-by: Dillon Varone <Dillon.Varone@amd.com>
+- Signed-off-by: Ilya Bakoulin <Ilya.Bakoulin@amd.com> (author)
+- Signed-off-by: Ivan Lipski <ivan.lipski@amd.com>
+- Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+- Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+- No Fixes:, Reported-by:, Cc: stable, or Link: tag (expected for this
+  review).
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `sound/soc/amd/yc/acp6x-mach.c`, one hunk,
-**+7/−0**. Only `yc_acp_quirk_table[]` changes. No function body
-changes. |
-| 2.2 Before and after | On the reported firmware, a failed `_WOV`
-lookup jumps to `check_dmi_entry`. Before the patch, the reported DMI
-values select no entry and the null-card check returns `-ENODEV`.
-Afterward, the new entry supplies `&acp6x_card` and probe reaches
-`devm_snd_soc_register_card()`. |
-| 2.3 Mechanism | A board-specific firmware workaround on the normal
-device-probe path. The existing `acp6x_card` already defines a capture-
-only `DMIC capture` link. |
-| 2.4 Quality and risk | The entry follows the adjacent TM2423 quirk and
-requires both board vendor `XIAOMI` and board name `TM2422`. `DMI_MATCH`
-uses substring matching, so a longer board identifier containing
-`TM2422` from a matching vendor could also qualify. The patch changes no
-probe logic or interfaces. |
+The lore submission (`[PATCH 14/82]`, Message-ID
+`20260818202139.4172592-15-IVAN.LIPSKI@amd.com`) carries the same
+Reviewed-by and the two author/committer SOBs. Dan Wheeler’s Tested-by
+is on the series cover reply, not on the individual patch mail. No
+syzbot report.
 
-The card definition, neighboring quirk, and DMI comparison are all
-present in this checkout. [Capture card](/home/sasha/linux-
-cve/sound/soc/amd/yc/acp6x-mach.c:30) · [TM2423
-entry](/home/sasha/linux-cve/sound/soc/amd/yc/acp6x-mach.c:923) · [DMI
-matching implementation](/home/sasha/linux-
-cve/drivers/firmware/dmi_scan.c:847)
+**Step 1.3**
+Record: [If `HUBPREQ_DEBUG_DB` is left non-zero, DLG stays in test mode
+and the hub can underflow.] [Symptom: display underflow on DCN6,
+described as happening “in some instances.”] [No kernel version named.]
+[Root cause given by the author: the debug register is not cleared when
+deadlines are programmed.]
 
-### Phase 3 — Git history
+**Step 1.4**
+Record: This is an explicit hardware workaround, not a hidden cleanup.
+The comment added by the patch is “Make sure DLG test mode is disabled.”
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `fa991481b8b22` introduced the machine driver and its
-unmatched-DMI rejection in v5.16. `984795e76def` established the current
-failed-`_WOV` fallback in v6.13. `bc734d167ac5` added the neighboring
-RedmiBook 16 TM2423 entry. These date the mechanism and precedent. The
-first kernel on which anyone observed the TM2422 failure is unknown. |
-| 3.2 Fixes target | No `Fixes:` trailer or identified regression commit
-to follow. The issue is a missing board entry. |
-| 3.3 File history | Recent local changes include comparable quirks for
-HP, Acer, Lenovo and Xiaomi. The candidate is a standalone table
-addition. |
-| 3.4 Author | A path-limited author search found this candidate as
-Kucharski’s only matching commit under `sound/soc/amd` through the
-candidate revision. `MAINTAINERS` lists Vijendar Mukunda for AMD ASoC
-and Mark Brown among the ASoC maintainers. |
-| 3.5 Dependencies | I checked the nearby upstream commit
-`cadc502ad7ec`, which handles `_WOV` **returning zero**. It is absent
-from local `HEAD`. The reported TM2422 firmware **omits the method**,
-and v7.3.6 already takes the DMI fallback on evaluation failure. That
-upstream change is unnecessary for this backport. |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing list and report
+**Step 2.1**
+Record: [One file,
+`drivers/gpu/drm/amd/display/dc/hubp/dcn60/dcn60_hubp.c`, +3 lines.]
+[Function: `hubp60_program_deadline()`.] [Single-file surgical change.]
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` matched the patch by patch ID.
-It found one revision, v1, submitted November 22, 2026. The retrieved
-thread contains the submission and Mark Brown’s November 23 upstream
-application reply. It contains no requested change, objection or
-reviewer stable nomination. |
-| 4.2 Recipients | The original email went to Mark Brown and Vijendar
-Mukunda, with `linux-sound`, `linux-kernel` and `stable` copied. Brown
-replied. The thread contains no separate review or test from Mukunda. |
-| 4.3 Bug report | Kucharski supplied the hardware and firmware
-identifiers and reported reviewing and testing the change. The archive
-search found one reporting submitter and no independent hardware test. |
-| 4.4 Series | The original subject is `[PATCH]`, `b4` returned only v1,
-and Brown’s reply identifies it as `[1/1]`. No companion patch was
-found. |
-| 4.5 Stable discussion | A stable-list search for `TM2422` returned the
-same submission and reply. The stable address was in the email Cc
-header. Neither message gives a separate stable-specific technical
-assessment. |
+**Step 2.2**
+Record: Before, the function started straight into DLG deadline
+`REG_SET*` writes (`BLANK_OFFSET_0` and the rest). After, it first does
+`REG_WRITE(HUBPREQ_DEBUG_DB, 0)`. Affected path: normal hubp deadline
+programming, not an error path.
 
-[Original report and patch](https://lore.kernel.org/all/awNg5lUNAYmZ2tOx
-@gdkpeagp.my.home.arpa/) · [Maintainer reply](https://lore.kernel.org/al
-l/179545628055.25092.17562854443052654825.b4-ty@b4/)
+**Step 2.3**
+Record: [Hardware workaround / missing register programming.] Every
+older hubp that programs this register forces a known value before
+deadlines: DCN2/DCN3.2/DCN4.01 write `1 << 8`, DCN4.2 writes `0` (“put
+DLG in mission mode”). DCN6’s `hubp60_program_deadline()` was added
+without that write. `hubp401_init`, which DCN6 uses as `.hubp_init`,
+only calls `hubp_reset()` and does not touch the register.
+`hubp401_vready_at_or_After_vsync()`, called just before the deadline
+program, only updates `DCHUBP_CNTL`.
 
-### Phase 5 — Code semantics and reachability
+The DCN 6.0 header defines the register as one 32-bit field
+(`HUBP0_HUBPREQ_DEBUG_DB__HUBPREQ_DEBUG_MASK` = `0xFFFFFFFF`) at
+`regHUBP0_HUBPREQ_DEBUG_DB` = `0x0606`, and `HUBP_REG_LIST_DCN60_RI`
+includes `SRI_ARR(HUBPREQ_DEBUG_DB, HUBP, id)`, so the write targets a
+real mapped register. Writing 0 matches DCN4.2 in this tree. The author
+of this patch is the same engineer who added the original DCN2 “disable
+dlg test mode” write.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The diff changes static table data. Its sole local
-consumer is `acp6x_probe()`. |
-| 5.2 Callers | `acp6x_mach_driver.probe` points to `acp6x_probe()`. The
-platform bus invokes that callback when the `acp_yc_mach` device binds.
-|
-| 5.3 Callees | The probe reads `AcpDmicConnected`, evaluates `_WOV`,
-calls `dmi_first_match()`, retrieves the selected card and calls
-`devm_snd_soc_register_card()`. The added entry changes the card
-selected at the DMI step. |
-| 5.4 Call chain | `snd_acp6x_probe()` accepts PCI revision `0x60`. On
-its PDM path it registers the DMA, DMIC codec and `acp_yc_mach` platform
-devices. Machine-driver binding then evaluates the quirk. The user
-experiences the failure when trying to record, but the decision occurs
-during device probe. |
-| 5.5 Similar patterns | The local TM2423 entry uses the same board-
-vendor and board-name fields and selects the same card. I checked the
-full local table against the submitted DMI values. It yielded zero
-matches before the patch and exactly one afterward. |
+**Step 2.4**
+Record: [Obviously correct and minimal.] [Regression risk is low: one
+debug-register store of 0 at the start of an existing programming
+function, same value DCN4.2 already uses. No lock, no API, no structure
+change.]
 
-[PCI probe](/home/sasha/linux-cve/sound/soc/amd/yc/pci-acp6x.c:144) ·
-[Platform-device registration](/home/sasha/linux-
-cve/sound/soc/amd/yc/pci-acp6x.c:250) · [Machine-driver
-binding](/home/sasha/linux-cve/sound/soc/amd/yc/acp6x-mach.c:998)
+## Phase 3: Git history
 
-### Phase 6 — Local applicability
+**Step 3.1**
+Record: [The unfixed function was introduced by `7f7d7ea1fa515`
+(“drm/amd/display: Add new sources for DCN6”, Aurabindo Pillai,
+2026-07-22, committed 2026-08-06).] `git blame` attributes every line of
+`hubp60_program_deadline()` to that commit. It is an ancestor of HEAD.
+Linux 7.3 was tagged 2026-10-18 (`c03c1a14507d`), so the bug has been in
+this series since DCN6 landed.
 
-| Step | Record: |
-|---|---|
-| 6.1 Local tree | `git describe HEAD` returned **`v7.3.6`**, commit
-`1a0388846138e`. The Makefile agrees. This checkout contains the driver,
-capture card, DMI fallback and TM2423 entry. Its AMD ASoC code has no
-TM2422 entry. |
-| 6.2 Apply and build | The upstream commit’s normal diff passed `git
-apply --check` at line 927, offset −28. The expanded 20-line context
-supplied in the question fails verbatim because it includes later
-unrelated board entries. The same expanded diff passes with `-C3`. The
-seven added lines require **no edits**. I applied the normal diff to a
-temporary source copy and compiled `acp6x-mach.o` with the checkout’s
-Kbuild. |
-| 6.3 Equivalent fixes | Searches of the local source and path-limited
-history found other Xiaomi quirks and firmware-detection fixes. Testing
-the reported identifiers against the current table confirmed that none
-covers this board. |
+**Step 3.2**
+Record: No Fixes: tag. The omission is the missing mission-mode write
+when `dcn60_hubp.c` was added. Not applicable as a SHA lookup.
 
-### Phase 7 — Subsystem and maintainers
+**Step 3.3**
+Record: [Only two commits touch this file in this tree: `7f7d7ea1fa515`
+(add DCN6 sources) and `419514832589` (color manager / MCM blend LUT).]
+[No prerequisite refactor.] [On the mailing list this was patch 14/82 of
+the weekly “DC Patches August 17, 2026” dump. The hunk stands alone; the
+surrounding lines in v7.3.6 match the patch context exactly.]
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** in kernel-wide scope. This is the AMD
-Yellow Carp ASoC machine driver. The affected function is the laptop’s
-built-in microphone capture. |
-| 7.2 Activity | The most recent 20 local `sound/soc/amd` commits
-include device quirks, DMA rollback fixes and configuration fixes. The
-machine-driver file also has recent board-specific additions. |
+**Step 3.4**
+Record: [Ilya Bakoulin is a long-time AMD display author. `git blame` on
+`dcn20_hubp.c` shows he wrote the DCN2 `HUBPREQ_DEBUG_DB` disable (`1 <<
+8`, comment “disable_dlg_test_mode”) in 2019. Dillon Varone reviewed
+this patch. Alex Deucher committed the series.]
 
-[AMD ASoC maintainers](/home/sasha/linux-cve/MAINTAINERS:1047) · [ASoC
-maintainers](/home/sasha/linux-cve/MAINTAINERS:25662)
+**Step 3.5**
+Record: [No dependent commit. `REG_WRITE`, `hubp2`, and the
+`HUBPREQ_DEBUG_DB` register member already exist. The patch applies as a
+standalone addition.]
 
-### Phase 8 — Impact and risk
+## Phase 4: Mailing list
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of the reported TM2422 hardware and firmware
-with the ACP6x PCI and YC machine drivers enabled and DMI available.
-`CONFIG_SND_SOC_AMD_YC_MACH` depends on `CONFIG_SND_SOC_AMD_ACP6x` and
-ACPI. |
-| 8.2 Trigger | Ordinary device binding on the reported firmware is
-sufficient. The failure is deterministic for the supplied identifiers
-and driver path. No unprivileged action or timing race is required. |
-| 8.3 Severity | **MEDIUM**. The internal microphone capture card is
-unavailable to applications. The observed consequence is complete loss
-of that hardware function. |
-| 8.4 Benefit and risk | **High benefit for affected users, low
-regression risk.** The quirk restores the existing capture path using
-two DMI fields. The residual matching risk is the substring behavior
-described in step 2.4. |
+**Step 4.1**
+Record: [https://lore.kernel.org/amd-
+gfx/20260818202139.4172592-15-IVAN.LIPSKI@amd.com/] [Single revision; no
+v2.] [No replies on the patch itself, no NAK.] [Series-level Tested-by
+from Dan Wheeler, not a per-patch stable nomination.]
 
-### Phase 9 — Stable decision
+`b4 dig -c` was not usable: the commit is not in this checkout, so there
+is no local SHA. Lore search by subject found the submission. The series
+was pulled for 7.4 (Dave Airlie’s drm pull, and Alex Deucher’s amdgpu
+drm-next-7.4 pull both index this subject). Nothing later on amd-gfx
+changes the DCN6 value.
 
-**9.1 Record:** The evidence in favor is a submitter-tested hardware
-failure, a verified local path to `-ENODEV`, a matching precedent, a
-clean standard-context apply and a successful object build. The
-limitations are one hardware report and substring-based board matching.
-The first affected kernel and behavior on other BIOS revisions remain
-unverified.
+**Step 4.2**
+Record: [Cc list is the AMD display set: Harry Wentland, Leo Li,
+Aurabindo Pillai, Roman Li, Wayne Lin, Tom Chung, Fangzhi Zuo, Dan
+Wheeler, Ray Wu, Ivan Lipski, Alex Hung, plus the author and reviewer.
+Sent to amd-gfx.]
 
-**9.2 Record:** The local stable rules explicitly include hardware
-quirks among qualifying real-world fixes. [Stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9)
+**Step 4.3**
+Record: [No separate bug report, syzbot, or bugzilla link. The failure
+mode is stated by the display owner: underflow when the debug register
+is not cleared. Dan Wheeler tested the whole 82-patch series on Ubuntu
+26.04, GNOME Wayland (https://lore.kernel.org/amd-gfx/DS0PR12MB6534685A9
+3A8792C41ED2FE39CA02@DS0PR12MB6534.namprd12.prod.outlook.com/).]
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | PASS | Submitter-tested, local DMI
-selection verified before and after, patched object compiled. |
-| 2. Fixes a real user bug | PASS | The reported firmware leaves the
-internal microphone without a registered capture card. |
-| 3. Important issue | PASS | Complete loss of built-in microphone
-capture on the affected board qualifies as a hardware quirk. |
-| 4. Small and contained | PASS | Seven additions in one existing driver
-table. |
-| 5. No new feature or API | PASS | Reuses the existing capture card and
-registration path. |
-| 6. Applies to the local tree | PASS | The upstream commit diff applies
-without modification to v7.3.6. |
+**Step 4.4**
+Record: [Part of a weekly DC batch. This patch does not depend on the
+other 81. No follow-up that replaces the `0` write.]
 
-**9.3 Record:** The applicable exception is a board-specific hardware
-workaround in an existing driver.
+**Step 4.5**
+Record: [No stable-list discussion of this DCN6 change. Stable hits for
+`HUBPREQ_DEBUG_DB` are older, unrelated patches (seamless boot, hubp
+cache reset on power-gating).]
 
-**9.4 Record:** The technical evidence supports including this commit in
-the checked-out tree. No prerequisite or source-level adjustment is
-needed.
+## Phase 5: Call chain
 
-### Verification
+**Step 5.1**
+Record: [`hubp60_program_deadline()` only. It is static and called from
+`hubp60_setup()`.]
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject with a file-limited Git search and read
-the full commit. Confirmed the author, all three trailers, hardware
-identifiers, firmware diagnosis and submitter’s test statement. |
-| 2 | Inspected `git show --numstat`, the full hunk, card definition,
-probe, `DMI_MATCH` macro and `dmi_matches()`. Confirmed +7/−0, both
-required substrings and reuse of the capture-only card. `git diff
---check` passed. |
-| 3 | Blamed the local probe and neighboring entry, inspected the
-original driver and relevant follow-up commits, and checked ancestry
-against release boundaries and `HEAD`. Examined recent file history,
-function-related history, author history and `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w` and `-m` variants. Read both
-messages in the downloaded mbox. Board, author/subsystem and stable-list
-searches through b4’s Lore client returned the same thread. Direct web
-access failed, including an HTTP 403 from Lore. The mbox supplied the
-message contents and headers. |
-| 5 | Used Git grep and source inspection to trace PCI identification,
-platform-device creation, platform binding, machine probe and ASoC
-registration. Evaluated the complete DMI tables before and after
-applying the patch to a temporary copy. |
-| 6 | Verified the tag, Makefile version, `HEAD` and working-file blob.
-Checked ordinary and extended-context apply results, compiled the
-patched object and confirmed its probe, quirk table and registration
-reference with `nm`. The checkout’s `.config` has ASoC disabled, so this
-was an explicit object build. No full audio-stack or local hardware test
-was performed. |
-| 7 | Read both applicable maintainer entries and the latest 20 path-
-limited commits for the machine-driver file and AMD ASoC subsystem. |
-| 8 | Checked Kconfig, Kbuild, the PCI revision switch, PDM device-
-registration branch and missing-card return path against the submitter’s
-report. Severity and risk are assessments of that verified scope. |
-| 9 | Read the checkout’s stable rules and verified that the candidate
-is reachable from `origin/master`. Independent hardware testing,
-population size and behavior on other BIOS revisions remain unverified
-and were not used to broaden the recommendation. |
+**Step 5.2**
+Record: [`hubp60_setup` is `.hubp_setup2` on `dcn60_hubp_funcs`. Callers
+of `hubp_setup2`: `dcn50_update_dchubp_dpp()` and
+`dcn50_update_dchubp_dpp_sequence()` (via `hwss_add_hubp_setup2` →
+`hwss_hubp_setup2`). DCN6’s hwseq table sets `.update_dchubp_dpp =
+dcn50_update_dchubp_dpp` and `.update_dchubp_dpp_sequence =
+dcn50_update_dchubp_dpp_sequence`. `dcn401_program_pipe()`, which DCN6
+uses as `.program_pipe`, calls `dc->hwss.update_dchubp_dpp()` on plane
+updates. Trigger flag: `pipe_ctx->update_flags.bits.hubp_rq_dlg_ttu`.
+Context: display commit / modeset, not interrupt context.]
+
+**Step 5.3**
+Record: [`hubp60_setup` calls `hubp401_vready_at_or_After_vsync`,
+`hubp401_program_requestor`, then `hubp60_program_deadline`. The
+deadline function writes DLG/TTU hubp registers through `REG_SET` /
+`REG_WRITE`.]
+
+**Step 5.4**
+Record: [Userspace DRM atomic commit → `dcn60_apply_ctx_to_hw` /
+`dcn50_program_front_end_for_ctx` → block sequence →
+`dcn401_program_pipe` → `dcn50_update_dchubp_dpp` → `hubp60_setup` →
+`hubp60_program_deadline`. Reachable from ordinary display use on
+`AMDGPU_FAMILY_GC_13_0_1` (`DCN_VERSION_6_0` in `dc_resource.c`).]
+
+**Step 5.5**
+Record: [The same mission-mode write already exists for DCN4.01
+(`dcn401_hubp.c`, value `1 << 8`) and DCN4.2 (`dcn42_hubp.c`, value
+`0`). DCN5 uses `hubp401_setup`, so it gets the DCN4.01 write. DCN6 is
+the generation that dropped it.]
+
+## Phase 6: This tree
+
+**Step 6.1**
+Record: [Yes. `git describe HEAD` is `v7.3.6` (Makefile `VERSION = 7`,
+`PATCHLEVEL = 3`, `SUBLEVEL = 6`).
+`drivers/gpu/drm/amd/display/dc/hubp/dcn60/dcn60_hubp.c` exists.
+`hubp60_program_deadline()` starts at line 21 and does not write
+`HUBPREQ_DEBUG_DB`. Bug introduced with DCN6 on 2026-08-06, before Linux
+7.3.]
+
+**Step 6.2**
+Record: [Clean apply. The patch context (`struct dcn20_hubp *hubp2 =
+TO_DCN20_HUBP(hubp);` then the `BLANK_OFFSET_0` `REG_SET_2`) matches
+this file at lines 26–31. No later churn inside the function.]
+
+**Step 6.3**
+Record: [No other fix for this register in `dcn60_hubp.c`. `git log
+--grep='Clear HUBPREQ_DEBUG_DB' --
+drivers/gpu/drm/amd/display/dc/hubp/dcn60/` is empty.]
+
+## Phase 7: Subsystem
+
+**Step 7.1**
+Record: [DRM AMD display, DCN 6.0 hubp. Criticality: IMPORTANT for users
+of that GPU, peripheral relative to the whole kernel. Display underflow
+is a functional failure of the screen.]
+
+**Step 7.2**
+Record: [DCN6 is new in this series (one follow-up commit after the
+initial import) and actively developed upstream. The missing write is an
+omission from the initial import, which is why 7.3.y still has it.]
+
+## Phase 8: Impact and risk
+
+**Step 8.1**
+Record: [Driver-specific: AMD GPUs that select `DCN_VERSION_6_0`
+(`AMDGPU_FAMILY_GC_13_0_1`). CONFIG_DRM_AMD_DC / the amdgpu display
+path.]
+
+**Step 8.2**
+Record: [Runs whenever hubp DLG/TTU deadlines are programmed
+(`hubp_rq_dlg_ttu`), which is a normal modeset and plane-update path.
+Not a privilege boundary. The author limits the underflow to “some
+instances,” consistent with a debug register whose reset value or
+leftover contents is not always the bad value.]
+
+**Step 8.3**
+Record: [Display underflow: visible corruption, flicker, or dropped
+frames on the pipe. The driver already has underflow status/clear
+helpers (`hubp_clear_underflow`, `did_underflow_occur`). Severity: HIGH
+for affected machines. It is not a kernel oops or filesystem
+corruption.]
+
+**Step 8.4**
+Record: [Benefit: high for DCN6 display users; the screen can underflow
+without it. Risk: very low, three lines, one register write of a value
+already used on DCN4.2. Benefit outweighs risk.]
+
+## Phase 9: Synthesis
+
+**Step 9.1**
+For backporting:
+- Real, user-visible display bug on hardware this tree already supports.
+- Same programming DCN4.2 already does, written by the engineer who owns
+  this register sequence.
+- Reviewed by Dillon Varone; the weekly series was tested by Dan
+  Wheeler.
+- Three lines, no new API, context matches v7.3.6, register offset is
+  present (`0x0606`).
+- Reachable from normal atomic commits.
+
+Against:
+- No public bug tracker or syzbot report; the failure is “in some
+  instances,” not every frame.
+- It shipped inside an 82-patch DC dump, but the change itself has no
+  dependency on the rest.
+- Underflow is visual, not a panic.
+
+Unresolved: the public register header does not document which bit is
+“DLG test mode” on DCN6 (the field mask is the whole register). The
+value `0` is taken from the author’s patch and from the DCN4.2 precedent
+in this tree, not from a bitfield comment in `dcn_6_0_0_sh_mask.h`.
+
+**Step 9.2**
+1. Obviously correct and tested? PASS. Matches the existing DCN4.2
+   mission-mode write; series tested by AMD display validation; reviewer
+   is an AMD display engineer.
+2. Fixes a real bug that affects users? PASS. DCN6 hubp never clears
+   `HUBPREQ_DEBUG_DB`; the author states that leaves DLG test mode
+   enabled and can underflow.
+3. Important issue? PASS. Display underflow on a supported GPU. Severity
+   HIGH (functional display failure), not a crash.
+4. Small and contained? PASS. +3 lines, one function, one file.
+5. No new features or APIs? PASS. Forces an existing debug register to
+   the mission-mode value.
+6. Can apply to the local tree? PASS. Buggy function and register are
+   present; hunk context matches.
+
+**Step 9.3**
+Record: [Hardware workaround for existing DCN6 display hardware. The
+driver and the register are already in this tree; only the missing clear
+is new.]
+
+**Step 9.4**
+v7.3.6 contains the DCN6 hubp and the bug. The fix is the same class of
+display-register programming stable already carries for earlier DCN
+generations, it is self-contained, and it applies cleanly here.
+
+Verification:
+- [Phase 1] Parsed the provided commit message: Reviewed-by Dillon
+  Varone, Tested-by Dan Wheeler, SOBs from Bakoulin, Lipski, Deucher. No
+  Fixes: or Cc: stable.
+- [Phase 1] Lore raw patch
+  `20260818202139.4172592-15-IVAN.LIPSKI@amd.com` matches the diff (3
+  lines, `REG_WRITE(HUBPREQ_DEBUG_DB, 0)` in `hubp60_program_deadline`).
+- [Phase 2] Local file lines 21–48: `hubp60_program_deadline()` does not
+  write `HUBPREQ_DEBUG_DB` before `BLANK_OFFSET_0`.
+- [Phase 2] Sibling writes: `dcn401_hubp.c:329` writes `1 << 8`;
+  `dcn42_hubp.c:164` writes `0`; `dcn20_hubp.c:178` writes `1 << 8` with
+  the “disable_dlg_test_mode” comment.
+- [Phase 2] `dcn60_hubp.c:435` sets `.hubp_init = hubp401_init`;
+  `hubp401_init` only calls `hubp_reset()`, which does not touch the
+  register.
+- [Phase 2] `dcn_6_0_0_offset.h`: `regHUBP0_HUBPREQ_DEBUG_DB` =
+  `0x0606`. Mask is the full 32-bit debug field. `dcn60_resource.h`
+  lists the register.
+- [Phase 3] `git describe HEAD` = `v7.3.6`. `git blame` of the function
+  is entirely `7f7d7ea1fa515` (2026-08-06). `git merge-base --is-
+  ancestor 7f7d7ea1fa515 HEAD` succeeded. Linux 7.3 tag is 2026-10-18.
+- [Phase 3] `git log --oneline --
+  drivers/gpu/drm/amd/display/dc/hubp/dcn60/dcn60_hubp.c` shows only the
+  import and one later color-manager commit. No clear of this register.
+- [Phase 3] `git blame` of `dcn20_hubp.c` line 178 is Ilya Bakoulin,
+  2019.
+- [Phase 4] Lore thread has no reply on patch 14. Dan Wheeler’s cover
+  reply gives Tested-by for the series on Ubuntu 26.04 / GNOME Wayland.
+  No later amd-gfx patch changes the DCN6 value. No stable-list thread
+  for this subject.
+- [Phase 4] `b4 dig -c` not run: commit is not in this tree, so there is
+  no local SHA. Lore subject search was used instead.
+- [Phase 5] `dcn60_init.c` sets `.update_dchubp_dpp =
+  dcn50_update_dchubp_dpp` and `.program_pipe = dcn401_program_pipe`.
+  `dcn401_program_pipe` calls `dc->hwss.update_dchubp_dpp`.
+  `dcn50_update_dchubp_dpp` calls `hubp_setup2` when `hubp_rq_dlg_ttu`
+  is set. `dcn60_hubp.c` sets `.hubp_setup2 = hubp60_setup`, which calls
+  `hubp60_program_deadline`.
+- [Phase 6] `AMDGPU_FAMILY_GC_13_0_1` maps to `DCN_VERSION_6_0` in
+  `dc_resource.c` and creates the DCN6 resource pool.
+- [Phase 8] Failure mode is display underflow as stated by the author.
+  No stack trace or oops was found, and none is claimed.
+- UNVERIFIED: Which exact silicon stepping leaves `HUBPREQ_DEBUG_DB`
+  non-zero, and how often underflow is visible. The patch text is the
+  only source for “some instances.” That does not change the decision:
+  the missing write is real, the register exists, and the fix matches
+  the programming already used for DCN4.2.
 
 **YES**
 
- sound/soc/amd/yc/acp6x-mach.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/gpu/drm/amd/display/dc/hubp/dcn60/dcn60_hubp.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
-index 64e5620c7ceb2..2fc16cc62cb8a 100644
---- a/sound/soc/amd/yc/acp6x-mach.c
-+++ b/sound/soc/amd/yc/acp6x-mach.c
-@@ -969,6 +969,13 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
- 			DMI_MATCH(DMI_BOARD_NAME, "TM2423"),
- 		}
- 	},
-+	{
-+		.driver_data = &acp6x_card,
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "XIAOMI"),
-+			DMI_MATCH(DMI_BOARD_NAME, "TM2422"),
-+		}
-+	},
- 	{
- 		.driver_data = &acp6x_card,
- 		.matches = {
+diff --git a/drivers/gpu/drm/amd/display/dc/hubp/dcn60/dcn60_hubp.c b/drivers/gpu/drm/amd/display/dc/hubp/dcn60/dcn60_hubp.c
+index d22fe26aae623..01b6b3ed5a998 100644
+--- a/drivers/gpu/drm/amd/display/dc/hubp/dcn60/dcn60_hubp.c
++++ b/drivers/gpu/drm/amd/display/dc/hubp/dcn60/dcn60_hubp.c
+@@ -25,6 +25,9 @@ static void hubp60_program_deadline(
+ {
+ 	struct dcn20_hubp *hubp2 = TO_DCN20_HUBP(hubp);
+ 
++	/* Make sure DLG test mode is disabled */
++	REG_WRITE(HUBPREQ_DEBUG_DB, 0);
++
+ 	/* DLG - Per hubp */
+ 	REG_SET_2(BLANK_OFFSET_0, 0,
+ 		REFCYC_H_BLANK_END, dlg_attr->refcyc_h_blank_end,
 -- 
 2.53.0
 
