@@ -1,60 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874891;
-	b=PxvUh/e+yxzV7DNvZeDd0eqskaw/RQVgQfTxCmn0uGbFi2id6xSYLg/PdIbyUgDZROrV
-	 3eWihiCXwcbwzZVL1Wug6QR0N2cHeV1ethiSi/lTLBq98raOdbEdXhtGSzsSjHiOwQoO9
-	 yiA4jwTBt590XlCM9PnucTCl2zeyxSbVrNBIR/NCCowhX2gqcOswswShnq15I2wb1cP+l
-	 RMdz/dqQ0MpDFi2o4BzaDkPR/Dr2gX4soPYhwWWJ/ZUjqwPadxamEDsG+foF9zDyykwal
-	 IrneOgUuYNJCYFLT4KwrHoLzqc4Afubxm7e2wXib2inl11kOub/3qH3RENv4gdzYcrQ==
+	t=1797874893;
+	b=B9tFw0zrs9IzQgqvYLrTuCSbLJUgK2LuWY6xWtC05OMT/hpKVnOp1prOJK/9dYzPzlcU
+	 JX5d4VQ5hypvfSTOH0+qZ7dMmBcPw5jVeaQjcMd/4C/AvdJwoU3GfKRobHMueHsehWnRx
+	 aJkGpxGdA0yZbKVajNd+k0WHsGjVLl/tN0dvdA012/qknEAM73fGJmA5SdwmKBy98/adW
+	 vZJDSnNEs26iZbtd/ucDBEZJLZ97Ht2PsWc40s8POACMQqtC6klDHbdT+it1rJaWcxO+1
+	 FdDeDQVV0op6I8Z6kfa5ywcUJxhrj2a1rhobqVQ/OMyKwU8OV3MbSZOY4EI/k+QlBxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874891;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874893;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=GECrBjU4YX0tlSdjNlV7+sE0NQtBIo17nynV4Y8TdJw=;
-	b=QEAoIHyKf4YJ580ZIMmYchB7S0wGDxly9ghStYCGf/+2SIgiVvgy3EmDoTP2oNpfnEpQ
-	 VV8qY70zchwsco0T/rKhFMBLM53Raz+ugaBdXNRNkfaKmh+FPPqpKqX8HFXKT8qSfFd4t
-	 zuvc1pi7N6Wu5NMWVmZ5CzBGN7yNTuGu7zCVl3COfSL2zc53zljz4SnVDM1cwMXI9YlX+
-	 Dre8kwH600t6liQeYMxXOogDQc/swV3RVusv9Jeg76lE+mql6Vru3Bo1siFm9cMngk/xw
-	 HV0tUFPFTD+zRaN/G2Pg9OYVLuglefpJ/SGLIRZ27E8c/LD2iAkt7icnmUWKFt2gxwQ==
+	bh=m7y6+wSxn5TF2RenSDj7sk4pEsu6PU0EHq/Ytlg3n3g=;
+	b=bhc/jzdEGnZ+1TMbFDgy9N6PWSlnD+j6gZUitWtClUML69scMXg3D0uoQK2q9K1lJk9w
+	 544nymrgxHN+y/ZED31CwcVhzRkusVbR/sRYjPe9hHA4nCQmQM9nqsJZMuB9HpnAonej8
+	 8qGiwIkLNBB8BbGGXZpvwl9T9MRjxoXNjjj0nKjiUN19GHa2sm21xK25MDABAmJAG8fXu
+	 TfpsfPnJMFIf0g7Gw4bOKfwt7JJO+qMHydh6dYIriYXO2VDgvAOdZ0lE6NTTOVP4bEE31
+	 sdW1/1pwUsTSzooSguuJUInOLMohG9/y0Fhvke1hv0g/yKvJVaw4VjR15jSEQ0MWB+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=neWRHF9J;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nFhDJ28Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ECD96072A2F;
-	Mon, 21 Dec 2026 17:41:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BBDB60C07BB;
+	Mon, 21 Dec 2026 17:41:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=neWRHF9J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1159B1F000E8;
-	Mon, 21 Dec 2026 17:41:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nFhDJ28Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3CAE1F008B4;
+	Mon, 21 Dec 2026 17:41:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874891;
-	bh=GECrBjU4YX0tlSdjNlV7+sE0NQtBIo17nynV4Y8TdJw=;
+	s=k20260515; t=1797874893;
+	bh=m7y6+wSxn5TF2RenSDj7sk4pEsu6PU0EHq/Ytlg3n3g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=neWRHF9JIZAkU7jI6V1NNkw2aJ2kJvwTtkm1WT9qEJZOdt6wf9R0K0ITZxKHXSL7G
-	 YZ9ftlR/4h26y7raRYCGPL1J+Qj8QLNAoWq4Is+ETndmseBjEsk6ygOsWww8RKJuIP
-	 qjaxMm73016D9bazgqsymgVlca9/Co538p0ixnLGXNjkpVKkvUal0vJjlZaYPx7wAJ
-	 WoWTzJhTYuDQvBw80Wxs4SFh36PZh98P7uUiZF2NfMBc4u9jElfVg5YMI1dA3Lyv1J
-	 pATUDc1Bw1yUfPVU9KKSNdOqt8uwqIHFPqyr2Hu3fHPHmBoNm2kR6NPLPPCEidAweT
-	 ZkJ1tXp/KSbVQ==
+	b=nFhDJ28QTxhlnQWJwpDCLmpj+hFhDkN5piRmNnLAT6oGM0/EH4ZI26S2hQZkgm6ur
+	 9oHSuX79W/Mv2qraGXNl13mrlEIZa1F+snjiDiEUxJrxy2m8x9eAPuWOYSZ6amuZUv
+	 3XQ1YQrApFV9twpbDw6IX6fj9bt9dnapcTdIq0X2nTjUFEQKAkCMwDVvT1o7r7oKul
+	 GvfW9JMaVYZ16AuCrjYJXsaiJsNnYB4qMWLZ0kmtTCGNtG0W54+eIGDQxnLc+FCtXl
+	 bf0GsoXdBpeBeVMj6anGqumCI0BrIeFOBxqbQH9uJG4+jmjL7yO5jhSplbIKbdRTNb
+	 V2FOv6TcPCL2g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Daniel Palmer <daniel@0x0f.com>,
-	Denis Ahrens <denis@h3q.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Guopeng Zhang <zhangguopeng@kylinos.cn>,
+	Ridong Chen <ridong.chen@linux.dev>,
+	Waiman Long <longman@redhat.com>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
+	lizefan.x@bytedance.com,
+	hannes@cmpxchg.org,
+	corbet@lwn.net,
+	cgroups@vger.kernel.org,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] net: i825xx: 82596: use MMIO accessors for the MVME16x PORT/CA registers
-Date: Mon, 21 Dec 2026 12:03:56 -0500
-Message-ID: <20261221171316.1184659-921-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] docs: cgroup-v2: Describe boot-isolated CPUs in cpuset.cpus.isolated
+Date: Mon, 21 Dec 2026 12:03:57 -0500
+Message-ID: <20261221171316.1184659-922-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,346 +75,311 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Daniel Palmer <daniel@0x0f.com>
+From: Guopeng Zhang <zhangguopeng@kylinos.cn>
 
-[ Upstream commit 7cceaba6ffbc34be198ab0ee2a669ca657d6a681 ]
+[ Upstream commit 7abedcd2ab797d9e4ae739402250c2d8a88a95e7 ]
 
-On the MVME16x the two port registers need to be written in order to latch
-the correct 32bit value.
+cpuset.cpus.isolated is documented as empty when no isolated partition
+exists. This is not true when CPUs are isolated at boot with
+isolcpus=domain. cpuset_init() adds those CPUs to the isolated mask,
+and isolcpus=<cpu-list> uses domain isolation by default. They remain
+listed after a partition using them is released.
 
-The way the code is currently written means that modern GCC can decide to
-optimize the writes and break that latching.
+Document the boot-isolated CPUs as well.
 
-Convert the MVME16x specific register accesses to use the proper io
-accessors to restore the latching and make the driver functional again.
-
-The Patch was tested by me on real Hardware (Motorola MVME177).
-On the Board is a Intel i82596CA 10Mb Ethernet Chip Stepping C.
-
-Reported-by: Denis Ahrens <denis@h3q.com>
-Signed-off-by: Daniel Palmer <daniel@0x0f.com>
-Tested-by: Denis Ahrens <denis@h3q.com>
-Link: https://patch.msgid.link/20261025024514.802862-1-daniel@0x0f.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Suggested-by: Ridong Chen <ridong.chen@linux.dev>
+Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
+Signed-off-by: Guopeng Zhang <zhangguopeng@kylinos.cn>
+Reviewed-by: Waiman Long <longman@redhat.com>
+Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `7cceaba6ffbc` to the checked-out Linux v7.3.6 tree
-(`1a0388846138`).** I cross-compiled the local driver with m68k GCC 15.3
-and `mvme16x_defconfig`. On interface initialization, GCC combined the
-two PORT reset writes into one 32-bit instruction. With the patch, GCC
-emitted two 16-bit writes in the order Motorola specifies. The patch
-applies cleanly, and the commit records a successful test on an MVME177.
-[Motorola MVME177 manual, Table 3-2, note 8](https://www.bitsavers.org/p
-df/motorola/VME/MVME177/MVME177A_Installation_and_Use.pdf) · [Upstream
-commit](https://git.kernel.org/netdev/net/c/7cceaba6ffbc)
-
-## Verification
+Backport `7abedcd2ab797` to the checked-out **v7.3.6** tree. Its guide
+says `cpuset.cpus.isolated` will be empty when no isolated partition
+exists. On this kernel, a CPU isolated at boot with `isolcpus=domain,15`
+can appear in that file before any partition is created and remain there
+after a partition releases it. Both behaviors are implemented in this
+checkout. The patch corrects one paragraph and applies unchanged. [Local
+guide](/home/sasha/linux-cve/Documentation/admin-
+guide/cgroup-v2.rst:2656) · [Boot initialization](/home/sasha/linux-
+cve/kernel/cgroup/cpuset.c:4055) · [Release guard](/home/sasha/linux-
+cve/kernel/cgroup/cpuset.c:1299)
 
 ### Phase 1 — Commit message
 
-- **1.1 — Record:** `git show` identified the subsystem as `net: i825xx:
-  82596` and the action as **use MMIO accessors**. The stated purpose is
-  to restore reliable PORT command latching on MVME16x.
-- **1.2 — Record:** The complete trailers, in order, are `Reported-by:
-  Denis Ahrens <denis@h3q.com>`, `Signed-off-by: Daniel Palmer
-  <daniel@0x0f.com>`, `Tested-by: Denis Ahrens <denis@h3q.com>`, the
-  `Link` below, and `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`.
-  Ahrens is both reporter and tester. The commit has no `Fixes`,
-  `Reviewed-by`, `Acked-by`, or stable `Cc` trailer. [Commit’s Link trai
-  ler](https://patch.msgid.link/20261025024514.802862-1-daniel@0x0f.com)
-- **1.3 — Record:** The author reports that GCC can optimize ordinary
-  stores in a way that breaks the hardware latch and leaves Ethernet
-  unusable. The commit identifies the test hardware as a Motorola
-  MVME177 with an Intel i82596CA 10 Mb/s stepping C. It gives no
-  affected kernel range, GCC version, or crash trace. [Commit
-  message](https://git.kernel.org/netdev/net/c/7cceaba6ffbc)
-- **1.4 — Record:** This is an explicit functional fix despite the
-  neutral subject verb. The body describes a broken device, and the
-  local compilation below demonstrates the incorrect access width.
+| Step | Record: finding |
+|---|---|
+| 1.1 Subject | `docs: cgroup-v2`. The verb is **Describe**. The intent
+is to explain why the root cpuset file can list boot-isolated CPUs. |
+| 1.2 Tags | `Suggested-by: Ridong Chen <ridong.chen@linux.dev>` ·
+`Reviewed-by: Ridong Chen <ridong.chen@linux.dev>` · `Signed-off-by:
+Guopeng Zhang <zhangguopeng@kylinos.cn>` · `Reviewed-by: Waiman Long
+<longman@redhat.com>` · `Signed-off-by: Tejun Heo <tj@kernel.org>`. No
+`Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, `Link`, or stable Cc
+trailer appears. |
+| 1.3 Body | The author identifies `cpuset_init()` as the source of the
+boot-time entries, explains that `isolcpus=<cpu-list>` defaults to
+domain isolation, and describes the observable result after partition
+release. The message gives no affected version, crash trace, or user
+count. |
+| 1.4 Hidden fix | This is an explicit documentation correction. It
+fixes a verifiably false prediction about what a user will read. |
 
-### Phase 2 — Diff and generated instructions
+### Phase 2 — Diff
 
-- **2.1 — Record:** `git show --numstat -p` reports **16 additions and 9
-  deletions** in `drivers/net/ethernet/i825xx/82596.c`. Three hunks
-  change the private register definitions and the MVME16x branches of
-  `CA()` and `MPU_PORT()`.
-  [Patch](https://git.kernel.org/netdev/net/c/7cceaba6ffbc)
-- **2.2 — Record:** The first hunk replaces the register struct with
-  offsets `0x00`, `0x02`, and `0x04`. The second changes the channel-
-  attention store to `__raw_writel(1, base + 4)`. The third preserves
-  the existing data mapping: the low 16 bits of the command go to
-  `PORT_HI` at `+0`, then the high 16 bits go to the latching `PORT_LO`
-  at `+2`. Each PORT write now uses `__raw_writew()`.
-- **2.3 — Record:** This is an MMIO access-width and ordering bug. The
-  original struct members are ordinary C objects. The local m68k
-  accessors expand to volatile `u16` and `u32` stores. I built both
-  driver objects with GCC 15.3 at the board configuration’s `-Os`
-  setting and disassembled `init_i596_mem()`. The first `PORT_RESET`
-  compiled as follows. [m68k accessor definitions](/home/sasha/linux-
-  cve/arch/m68k/include/asm/raw_io.h:30)
-
-  | v7.3.6 driver | Patched driver |
-  |---|---|
-  | `clr.l (%a0)` | `clr.w (%a0)` followed by `clr.w 2(%a0)` |
-
-- **2.4 — Record:** Motorola specifies two 16-bit PORT writes, upper
-  register first. The patched object satisfies that requirement and
-  preserves the existing halfword mapping and channel-attention value.
-  The change adds no locks, delays, allocation, or public interface. The
-  separate BVME6000 protocol is outside all three functional edits.
-  [MVME177 hardware specification](https://www.bitsavers.org/pdf/motorol
-  a/VME/MVME177/MVME177A_Installation_and_Use.pdf) · [Patched assembly](
-  /tmp/i82596-
-  review.XLFMgkmZ/build/drivers/net/ethernet/i825xx/82596.s:1343)
+| Step | Record: finding |
+|---|---|
+| 2.1 Inventory | `Documentation/admin-guide/cgroup-v2.rst`, **+3/−2**,
+one hunk under *Cpuset Interface Files*. No function changes. |
+| 2.2 Before and after | The old paragraph promises an empty file in the
+absence of isolated partitions. The replacement includes CPUs isolated
+by the boot-time `domain` flag and explains their persistence after
+release. |
+| 2.3 Mechanism | The guide accounts for only one of the two sources of
+CPUs in the mask. The kernel read handler prints the mask directly. |
+| 2.4 Quality | The change is confined to the inaccurate sentences. The
+`domain` qualification matters because `isolcpus` also accepts `nohz`
+and `managed_irq`, which individually select different flags. Both the
+original and revised RST entries parsed successfully. [Boot-option
+parser](/home/sasha/linux-cve/kernel/sched/isolation.c:328) |
 
 ### Phase 3 — Git history
 
-- **3.1 — Record:** Local `git blame` traces the struct and stores to
-  `1da177e4c3f41`, the Linux 2.6.12-rc2 initial Git import. The
-  historical release archive goes further: `b5a22d4d57e3`, the **Linux
-  2.1.110 import**, added `drivers/net/82596.c` with these stores. I
-  checked the preceding 2.1.109 directory and its `apricot.c`
-  predecessor. This dates the source defect; the first compiler release
-  to expose it remains unverified. [Historical driver source](https://ke
-  rnel.googlesource.com/pub/scm/linux/kernel/git/history/history/+/refs/
-  tags/2.1.110/drivers/net/82596.c)
-- **3.2 — Record:** There is no `Fixes` target to follow. `git merge-
-  base --is-ancestor` confirmed the 2.6.12-rc2 import is in local
-  `HEAD`. I verified the defective lines directly.
-- **3.3 — Record:** The path-limited 20-entry history shows the last
-  local file change was `9ac40d080befb`, an SPDX update in 2023. Earlier
-  changes include Ethernet address handling and probe maintenance. The
-  candidate’s parent and local `HEAD` have identical driver contents.
-- **3.4 — Record:** A path-limited author search found only this commit
-  by Daniel Palmer in the candidate’s `i825xx` history. Local
-  `MAINTAINERS` lists him for the neighboring MVME147 platform. Jakub
-  Kicinski, who signed the commit, is listed under Networking Drivers.
-  [MVME147 entry](/home/sasha/linux-cve/MAINTAINERS:15632) · [Networking
-  Drivers entry](/home/sasha/linux-cve/MAINTAINERS:18896)
-- **3.5 — Record:** File-scoped history searches for `MPU_PORT`, port
-  registers, channel attention, and MVME16x found no prerequisite. The
-  driver already includes `<asm/io.h>`, the required m68k accessors
-  exist, and the patched object built with the single candidate diff.
+| Step | Record: finding |
+|---|---|
+| 3.1 Blame and introduction | `877c737db935` introduced the public file
+and the original wording in the v6.8 development cycle. The wording
+became stale in the v6.12 cycle when `c188f33c864e` added boot-isolated
+CPUs to the reported mask. `0f4dfdc17b3c` later converted that
+initialization to `HK_TYPE_DOMAIN_BOOT`. |
+| 3.2 `Fixes` target | The candidate has no `Fixes` trailer. Blame and
+the historical diffs independently identify when the documentation
+diverged from the implementation. |
+| 3.3 Related changes | `6c37d7e074a4` fixed partition release clearing
+a boot-isolated CPU. It entered mainline between v7.3-rc1 and v7.3-rc2.
+This is the prerequisite for the proposed paragraph’s last sentence. |
+| 3.4 Author | Guopeng Zhang also authored `6c37d7e074a4`, its
+regression test `87d347a8c854`, and other cpuset fixes. `MAINTAINERS`
+lists Waiman Long as cpuset maintainer and Ridong Chen as reviewer.
+[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:6674) |
+| 3.5 Dependencies | Ancestry checks place the interface, boot
+accounting, mask conversion, and release fix in local `HEAD`. The
+documentation patch therefore stands alone here. |
 
-### Phase 4 — Mailing list and external evidence
+### Phase 4 — Mailing list research
 
-- **4.1 — Record:** `b4 dig -c 7cceaba6ffbc` matched the original
-  submission by patch ID. `b4 dig -a` found one unnumbered v1 dated
-  October 25, 2026. I read the four-message thread using `b4 dig -m` and
-  the archive mirror. A netdev bot requested hardware test details.
-  Palmer identified an earlier MVME177 test and asked Ahrens to test the
-  submitted version. The final commit carries Ahrens’s `Tested-by`. The
-  public thread contains no NAK, technical objection, or reviewer stable
-  nomination. [Original thread](https://80x24.org/lore/netdev/2026102502
-  4514.802862-1-daniel@0x0f.com/T/)
-- **4.2 — Record:** `b4 dig -w` lists Andrew Lunn, David Miller, Eric
-  Dumazet, Jakub Kicinski, Paolo Abeni, Denis Ahrens, and the netdev,
-  linux-kernel, and linux-m68k lists. This verifies who received the
-  patch. The formal endorsements are the trailers in step 1.2.
-  [Patchwork record](https://patchwork.kernel.org/project/netdevbpf/patc
-  h/20261025024514.802862-1-daniel@0x0f.com/)
-- **4.3 — Record:** Palmer says Ahrens emailed him the report and a
-  working approach using volatile struct members. I found one identified
-  reporter and one tested board. The private report and a separate
-  public final-test email were unavailable. The committed test credit
-  identifies who tested the fix. [Submission and replies](https://80x24.
-  org/lore/netdev/20261025024514.802862-1-daniel@0x0f.com/T/)
-- **4.4 — Record:** Both b4 and Patchwork identify a single-patch v1.
-  Palmer explicitly deferred a platform-driver conversion until after
-  Ethernet worked again. That conversion is independent of this fix.
-  [Original submission](https://80x24.org/lore/all/20261025024514.802862
-  -1-daniel@0x0f.com/)
-- **4.5 — Record:** Direct lore web requests returned HTTP 403. The
-  stable archive mirror returned no results for the patch subject or for
-  `MVME177` during the submission and review period. I found no stable-
-  specific technical objection or rationale in those searches. [Stable
-  archive subject search](https://80x24.org/lore/stable/?q=s%3A%22use+MM
-  IO+accessors+for+the+MVME16x%22)
+| Step | Record: finding |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
+**v3 1/2**. It found v1, v2, and v3. Ridong suggested clearer wording in
+v1. The author retained the `domain` qualification in v2, and patch 1
+was unchanged in v3. An automated review questioned persistence on
+release. The author identified the older code behind that objection and
+pointed to `6c37d7e074a4`. I found no outstanding NAK or stable
+nomination in those threads. [v3 patch](https://lore.kernel.org/all/2026
+0922092034.68840-2-guopeng.zhang@linux.dev/) · [Author’s response](https
+://lore.kernel.org/all/ac00f803-bc13-40f7-8493-1d7b24010c75@linux.dev/)
+|
+| 4.2 Review | `b4 dig -w` confirmed that the cpuset and cgroup
+maintainers and the `cgroups`, `linux-doc`, and `linux-kernel` lists
+received the patch. Ridong reviewed the wording, Waiman reviewed the
+series, and Tejun signed the commit. [Ridong’s review](https://lore.kern
+el.org/all/ae7daed1-8fc6-408f-8201-756efc8c5c7d@linux.dev/) · [Waiman’s
+review](https://lore.kernel.org/all/9fadb6a1-df92-4c8f-96f3-
+f5fdf43e68d4@redhat.com/) |
+| 4.3 Bug report | No separate reporter or linked incident appears in
+the documentation commit. The earlier runtime submission gives a
+concrete CPU 15 example and describes the old release behavior. The
+number of affected users is unknown. [Runtime fix discussion](https://lo
+re.kernel.org/all/20260824020140.21130-3-guopeng.zhang@linux.dev/) |
+| 4.4 Series | Patch 2 documents `cpuset.cpus.effective` for partition
+roots. It changes a different entry and supplies no prerequisite for
+patch 1. [Series cover letter](https://lore.kernel.org/all/2026092209203
+4.68840-1-guopeng.zhang@linux.dev/) |
+| 4.5 Stable history | The stable archive search found discussion of the
+underlying runtime fix. I found no stable-specific request or objection
+for this documentation change in the returned results. [Runtime fix on
+the stable list](https://lore.kernel.org/stable/20260917151351.560072032
+@linuxfoundation.org/) |
 
-### Phase 5 — Call paths and reachability
+### Phase 5 — Code semantics
 
-- **5.1 — Record:** Semcode was unavailable. Diff headers, `git grep`,
-  and manual source inspection identify two modified functions,
-  `MPU_PORT()` and `CA()`. [Local driver](/home/sasha/linux-
-  cve/drivers/net/ethernet/i825xx/82596.c:374)
-- **5.2 — Record:** `init_i596_mem()` is the only direct caller of
-  `MPU_PORT()`. It issues the initial reset, sets the alternate system
-  configuration pointer, and resets again on initialization failure.
-  `CA()` has six direct callers: `init_i596_mem()`, `i596_reset()`,
-  `i596_add_cmd()`, `i596_tx_timeout()`, `i596_interrupt()`, and
-  `i596_close()`. They cover initialization, recovery, command
-  submission, interrupt handling, and shutdown.
-- **5.3 — Record:** On MVME16x, the modified helpers perform register
-  stores. `MPU_PORT()` emits the command halves and `CA()` signals
-  channel attention. `init_i596_mem()` subsequently waits for controller
-  initialization; its failure path logs `Failed to initialise 82596` and
-  resets the chip. [Initialization and error
-  handling](/home/sasha/linux-
-  cve/drivers/net/ethernet/i825xx/82596.c:614)
-- **5.4 — Record:** I traced administrative interface bring-up through
-  `SIOCSIFFLAGS`, the flag-change path, `__dev_open()`, `ndo_open =
-  i596_open`, and `init_i596_mem()`. An initialization failure
-  propagates as `-EAGAIN` from `i596_open()`. The verified ioctl path
-  requires `CAP_NET_ADMIN` in the relevant user namespace. [Ioctl
-  permission check](/home/sasha/linux-cve/net/core/dev_ioctl.c:788) ·
-  [Driver open and error propagation](/home/sasha/linux-
-  cve/drivers/net/ethernet/i825xx/82596.c:977)
-- **5.5 — Record:** The sibling SNI 82596 driver also uses two explicit
-  word writes in its 16-bit PORT mode. The BVME6000 branch of the
-  reviewed driver implements its own protocol with two volatile 32-bit
-  writes and a delay. The candidate preserves that board-specific
-  behavior. [SNI implementation](/home/sasha/linux-
-  cve/drivers/net/ethernet/i825xx/sni_82596.c:52) · [BVME6000
-  branch](/home/sasha/linux-cve/drivers/net/ethernet/i825xx/82596.c:400)
+| Step | Record: finding |
+|---|---|
+| 5.1 Functions | The patch modifies no functions. The relevant
+implementation is `housekeeping_isolcpus_setup()`, `cpuset_init()`,
+`isolated_cpu_update()`, and `cpuset_common_seq_show()`. |
+| 5.2 Callers | Boot initialization calls `cpuset_init()`. A write of
+`member` reaches `update_prstate()` through `cpuset_partition_write()`.
+Removing a valid partition also reaches `update_prstate(...,
+PRS_MEMBER)` through `cpuset_css_killed()`. [Boot
+call](/home/sasha/linux-cve/init/main.c:1179) · [Partition
+write](/home/sasha/linux-cve/kernel/cgroup/cpuset.c:3679) ·
+[Removal](/home/sasha/linux-cve/kernel/cgroup/cpuset.c:3868) |
+| 5.3 Callees and mask operations | `cpuset_init()` seeds
+`isolated_cpus` with possible CPUs outside the boot-domain housekeeping
+mask. On release, `isolated_cpus_update()` calls `isolated_cpu_update()`
+for each affected CPU. The latter returns before clearing a CPU outside
+that housekeeping mask. [Initialization](/home/sasha/linux-
+cve/kernel/cgroup/cpuset.c:4055) · [Per-CPU update](/home/sasha/linux-
+cve/kernel/cgroup/cpuset.c:1287) |
+| 5.4 User reachability | The root-only `cpus.isolated` entry selects
+`FILE_ISOLATED_CPULIST`. Its read handler prints `isolated_cpus` without
+filtering by current partitions. Reading the root file is sufficient to
+observe the discrepancy. [File registration](/home/sasha/linux-
+cve/kernel/cgroup/cpuset.c:3775) · [Read handler](/home/sasha/linux-
+cve/kernel/cgroup/cpuset.c:3637) |
+| 5.5 Corroboration | The boot-parameter guide identifies `domain` as
+the default. The in-tree `test_boot_isolated()` puts a boot-isolated CPU
+in an isolated partition, switches it back to `member`, and checks the
+reported mask against the boot baseline. [Parameter
+guide](/home/sasha/linux-cve/Documentation/admin-guide/kernel-
+parameters.txt:2785) · [Regression test](/home/sasha/linux-
+cve/tools/testing/selftests/cgroup/test_cpuset_prs.sh:1224) |
 
 ### Phase 6 — Local applicability
 
-- **6.1 — Record:** `git describe HEAD` returned `v7.3.6`, consistent
-  with the top-level Makefile. The checked-out driver, the `HEAD` blob,
-  and the candidate’s parent all hash to `773d7aa29ef5…`. The local file
-  therefore contains the exact defective source. [Local PORT
-  stores](/home/sasha/linux-cve/drivers/net/ethernet/i825xx/82596.c:391)
-- **6.2 — Record:** `git apply --check --verbose` passed. I applied the
-  diff to a temporary export of local `HEAD` and built `82596.o` before
-  and after with `mvme16x_defconfig`. Both builds succeeded. The patched
-  source hash matched the upstream result, `bb8798b0d3ae…`. The initial
-  out-of-tree build encountered the checkout’s existing configuration;
-  using the temporary export preserved it. No backport adjustment was
-  required.
-- **6.3 — Record:** The candidate is not an ancestor of `HEAD`. The
-  identical preimage, matching file history, and incorrect reset
-  instruction in the local object independently establish that this
-  checkout still needs the fix. [Original
-  assembly](/tmp/i82596-review.XLFMgkmZ/original.s:1343)
+| Step | Record: finding |
+|---|---|
+| 6.1 Local defect | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. The old empty-file promise is present at line 2660
+alongside both runtime behaviors described by the patch. [Local
+paragraph](/home/sasha/linux-cve/Documentation/admin-
+guide/cgroup-v2.rst:2660) |
+| 6.2 Application | The exact upstream diff passed `git apply --check
+--whitespace=error`. No context adjustment or companion patch is
+required. |
+| 6.3 Equivalent fix | Local file history and the current text confirm
+that the guide still needs the correction. The related runtime fixes
+already supply the documented behavior. |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 — Record:** **PERIPHERAL**, a platform-specific Ethernet driver.
-  `CONFIG_MVME16x_NET` depends on `MVME16x`, selects `82596.o`, and is
-  enabled in the board defconfig. The driver checks `MACH_IS_MVME16x`
-  and skips boards marked as lacking Ethernet. [Driver
-  Kconfig](/home/sasha/linux-cve/drivers/net/ethernet/i825xx/Kconfig:43)
-  · [Hardware probe](/home/sasha/linux-
-  cve/drivers/net/ethernet/i825xx/82596.c:1139)
-- **7.2 — Record:** `git log -20 -- drivers/net/ethernet/i825xx/` shows
-  occasional maintenance, including sibling-driver fixes in 2024. The
-  affected file’s local history ends with the 2023 license update.
-  Recent churn poses little integration risk here.
+| Step | Record: finding |
+|---|---|
+| 7.1 Criticality | **IMPORTANT**, cgroup v2 cpuset administration. The
+affected interface is specific to users inspecting CPU isolation. |
+| 7.2 Activity | The last 20 local `kernel/cgroup` commits include
+several changes to partition invalidation and isolated-CPU accounting,
+including `439b2fa8a24b` and `7784be974273`. The read and release paths
+above were checked against local `HEAD`. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 — Record:** The affected population is users of MVME16x systems
-  with onboard 82596 Ethernet and this driver enabled. The specifically
-  documented hardware is the MVME177 with i82596CA stepping C.
-- **8.2 — Record:** Every call to `init_i596_mem()` issues `PORT_RESET`,
-  including normal interface bring-up and driver reset recovery. The GCC
-  15.3 board build emits the invalid width on that ordinary path.
-  Triggering it requires neither a timing race nor an unusual error
-  condition. I verified privileged administrative bring-up; an
-  independent unprivileged trigger remains unverified.
-- **8.3 — Record:** **HIGH for affected users.** The reported
-  consequence is loss of onboard Ethernet functionality. The code shows
-  how failed initialization prevents the interface from opening. The
-  exact diagnostic seen on Ahrens’s board was not published.
-- **8.4 — Record:** **High benefit on affected hardware, low backport
-  risk.** The change restores the documented device protocol, has a
-  named hardware tester, and corrects the generated machine
-  instructions. Its scope is two private helpers and their register
-  definitions. Local verification covered compilation and disassembly;
-  runtime verification comes from Ahrens’s hardware test.
+| Step | Record: finding |
+|---|---|
+| 8.1 Population | Readers of the cgroup v2 root cpuset interface on SMP
+systems with `CONFIG_CPUSETS` and boot-time domain isolation.
+[Configuration](/home/sasha/linux-cve/init/Kconfig:1314) |
+| 8.2 Trigger | Boot with a valid domain-isolated CPU, including through
+the default `isolcpus=<cpu-list>` form, and inspect the root file before
+creating a partition or after releasing it. The result is deterministic.
+An unprivileged reader with access to the mounted file can observe it.
+[File permissions](/home/sasha/linux-cve/kernel/cgroup/cgroup.c:1597) |
+| 8.3 Severity | **LOW.** The guide gives an administrator the wrong
+expectation about a visible CPU list. The candidate changes no runtime
+behavior. |
+| 8.4 Trade-off | The benefit is an accurate interpretation of a
+nonempty mask after teardown. Regression risk is very low: the complete
+diff is five changed lines of prose, and the replacement agrees with the
+local implementation. |
 
-### Phase 9 — Stable rules and synthesis
+### Phase 9 — Synthesis
 
-- **9.1 — Record:** Evidence for backporting includes the hardware
-  specification, a user-reported loss of functionality, a hardware test
-  credit, a reproduced compiler transformation, corrected machine code,
-  and an exact clean application. The limitations are the narrow
-  hardware population and the absence of a local board test. The
-  reporter’s GCC version and the number of other affected users remain
-  unverified.
-- **9.2 — Record:** I checked the requested criteria against the local
-  stable rules. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7)
+**9.1 Record:** The evidence for backporting is the direct contradiction
+in the local guide, the presence of both runtime prerequisites,
+subsystem review, regression-test coverage, and clean application. The
+limiting factor is severity. I did not boot this checkout to rerun the
+cpuset selftest, and the number of users who encountered the misleading
+wording is unverified.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | The fixed instruction sequence
-  matches the board manual; Ahrens supplied `Tested-by`. |
-  | Fixes a real user bug | PASS | Ahrens reported broken Ethernet; the
-  local object demonstrates the invalid PORT access. |
-  | Important issue | PASS | The affected board can lose use of its
-  onboard Ethernet interface. |
-  | Small and contained | PASS | One file, three hunks, 16 additions and
-  9 deletions. |
-  | No new feature or API | PASS | The change corrects access to
-  existing registers in an existing driver. |
-  | Applies to the local tree | PASS | Exact preimage, successful apply
-  check, and successful patched m68k build. |
+**9.2 Record:** The six requested stable criteria evaluate as follows.
+The local rules exclude trivial edits without user benefit. This change
+corrects the meaning of a user-visible value. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9)
 
-- **9.3 — Record:** The hardware-specific fix category applies. The
-  driver already supports this controller, and the patch restores the
-  register protocol required by the board.
-- **9.4 — Record:** The technical evidence supports taking the candidate
-  unchanged for the checked-out v7.3.6 tree.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Both claims match the local
+source. The revised RST parsed successfully, and the tree contains a
+regression test for release persistence. |
+| Fixes a real user-facing bug | PASS | The old guide predicts an empty
+file in a configuration where the read handler returns boot-isolated
+CPUs. |
+| Important runtime issue | FAIL | Low-severity documentation defect. No
+crash, corruption, deadlock, or security failure is claimed. |
+| Small and contained | PASS | One paragraph, +3/−2. |
+| No new feature or API | PASS | The file, its permissions, and its
+behavior already exist. |
+| Applies to this tree | PASS | Exact patch passed the local apply
+check. |
+
+**9.3 Record:** The requested documentation-fix exception applies. The
+incorrect statement concerns observable behavior.
+
+**9.4 Record:** Backport the paragraph unchanged to this checkout.
+
+### Verification
+
+- **Phase 1:** Matched the subject in path-limited history and read the
+  original commit with `git show`. Its author, message, and five
+  trailers match the supplied candidate.
+- **Phase 2:** Inspected the complete patch and `--numstat`. Docutils
+  parsed both revisions as the same `cpuset.cpus.isolated` definition-
+  list entry with the intended change in text.
+- **Phase 3:** Blamed the guide, initializer, and release guard.
+  Inspected the introducing commits, recent file history, author
+  history, and `MAINTAINERS`. `git merge-base --is-ancestor` verified
+  the release boundaries and all four relevant implementation/interface
+  commits against `HEAD`.
+- **Phase 4:** Ran `b4 dig`, `-a`, `-w`, and `-m`. Read the three
+  revision threads and searched the stable archive by subject and
+  interface name. Direct web and Atom fetches failed, but the mailing-
+  list messages were retrieved through `b4`, lore mboxes, and `lei`. A
+  temporary-space error saving the separate regression-test thread was
+  recovered by reading it as a stream.
+- **Phase 5:** Used scoped Git and source searches to trace boot
+  parsing, partition writes and removal, mask updates, root-file
+  registration, and reads. Cross-checked the parameter guide and the
+  selftest’s expected boot mask.
+- **Phase 6:** Verified the tag, Makefile version, unchanged local
+  source files, and stale paragraph. The exact upstream patch passed the
+  apply and whitespace checks. Temporary sandbox-space failures on
+  source and history reads were retried successfully.
+- **Phase 7:** Read the cgroup and cpuset maintainer entries and the
+  latest 20 local `kernel/cgroup` commits.
+- **Phase 8:** Checked Kconfig, cgroup file-mode generation, and the
+  isolation parser. Severity and risk are assessments based on the
+  observed interface discrepancy and the prose-only diff.
+- **Phase 9:** Compared the findings with the checkout’s stable rules
+  and the requested documentation exception. No live-boot test result or
+  affected-user count is assumed.
 
 **YES**
 
- drivers/net/ethernet/i825xx/82596.c | 25 ++++++++++++++++---------
- 1 file changed, 16 insertions(+), 9 deletions(-)
+ Documentation/admin-guide/cgroup-v2.rst | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/i825xx/82596.c b/drivers/net/ethernet/i825xx/82596.c
-index 773d7aa29ef5f..bb8798b0d3ae0 100644
---- a/drivers/net/ethernet/i825xx/82596.c
-+++ b/drivers/net/ethernet/i825xx/82596.c
-@@ -196,11 +196,10 @@ enum commands {
- #define TX_TIMEOUT	(HZ/20)
+diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
+index f8bc721ec408f..4afca41193adc 100644
+--- a/Documentation/admin-guide/cgroup-v2.rst
++++ b/Documentation/admin-guide/cgroup-v2.rst
+@@ -2657,8 +2657,9 @@ Cpuset Interface Files
+ 	A read-only and root cgroup only multiple values file.
  
+ 	This file shows the set of all isolated CPUs used in existing
+-	isolated partitions. It will be empty if no isolated partition
+-	is created.
++	isolated partitions or isolated at boot time via the "domain"
++	flag of "isolcpus". The latter remain listed even after any
++	partition using them is released.
  
--struct i596_reg {
--	unsigned short porthi;
--	unsigned short portlo;
--	unsigned long ca;
--};
-+/* MVME16x: the 82596 PORT and CA registers */
-+#define MVME_I596_PORT_HI	0x00
-+#define MVME_I596_PORT_LO	0x02
-+#define MVME_I596_CA		0x04
- 
- #define EOF		0x8000
- #define SIZE_MASK	0x3fff
-@@ -375,7 +374,9 @@ static inline void CA(struct net_device *dev)
- {
- #ifdef ENABLE_MVME16x_NET
- 	if (MACH_IS_MVME16x) {
--		((struct i596_reg *) dev->base_addr)->ca = 1;
-+		void __iomem *regs = (void __iomem *)dev->base_addr;
-+
-+		__raw_writel(1, regs + MVME_I596_CA);
- 	}
- #endif
- #ifdef ENABLE_BVME6000_NET
-@@ -392,9 +393,15 @@ static inline void MPU_PORT(struct net_device *dev, int c, volatile void *x)
- {
- #ifdef ENABLE_MVME16x_NET
- 	if (MACH_IS_MVME16x) {
--		struct i596_reg *p = (struct i596_reg *) (dev->base_addr);
--		p->porthi = ((c) | (u32) (x)) & 0xffff;
--		p->portlo = ((c) | (u32) (x)) >> 16;
-+		void __iomem *regs = (void __iomem *)dev->base_addr;
-+		u32 v = (u32)c | (u32)x;
-+
-+		/*
-+		 * The 32bit value is latched on the write of the lo register,
-+		 * so the 16bit writes must happen in this order.
-+		 */
-+		__raw_writew(v & 0xffff, regs + MVME_I596_PORT_HI);
-+		__raw_writew(v >> 16, regs + MVME_I596_PORT_LO);
- 	}
- #endif
- #ifdef ENABLE_BVME6000_NET
+   cpuset.cpus.partition
+ 	A read-write single value file which exists on non-root
 -- 
 2.53.0
 
