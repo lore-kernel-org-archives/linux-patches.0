@@ -1,55 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875089;
-	b=WPgXn17erNyl/yH9uVeQc6BrJOcCcbuA7rIYcnDHkZaCcPebx6suLSnS3BvdQBRm/nPP
-	 xbXMKCYvEBLpf4QHifB3O/RJbbIvnYM36+lTO9d9JN6eYarnzLK9xD3OcR+h8Q6d4dnl8
-	 Z1P6Rl7cV9e2Q8vMKMR/Kp1ViwgpYU5wlMjXCmZNnhNU3bP2XK3LvJXoHgURUthEosq9o
-	 Hdbde0oHW/YJ8Sh2orfcSs+3qWvjkjnA1KZ2bkZOpVakyGBs7yJ5gM7m7BpkMMi1BWLmc
-	 9hLT+/IRcPY1lhyTWW0HP7PRK/p4xmsxxaphcbY/2JUQBB5rr/FCdpTzz6OnFVq0usg==
+	t=1797875090;
+	b=KmKfP2LZLHUNHShqDE5TjNY2PrnwWSlvGgLzprl8Ys47XUSENvcT6hgZDTxnoIoUaG8h
+	 2sWfAT5Iflbb/ttNLKAfQcarv5h3xIfD5VaV4X5foV4hvLjAlbJAnfs2IT0Fhq/27XXil
+	 a2YoVnOFsWccohrUdvsmga7Bh1AncjmOFr8tRGyVrUeROoTzpVU4kIYHuAC9mMyFJcfpu
+	 uQirx1b8UHBW0d1x5anjzqaK8+I2+jtH97GinoGXUpIN8ZOodMDayI8qAhAaItbBFaso/
+	 WsvN9mgg85bbdO4jsWBNott9uA+yXd16viTghl/9WYYi9zLq+DxFJmjpNvaNioCnuKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875089;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875090;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=qGkcVegMlDwDRdsO0KCqEq42JjDD4iYVf6CwPzXPDd4=;
-	b=EOLWxpoPnq4dRLZ7PhwXE8DUFJ4GeWzIKE9MOAaXr4k2gHus7pcnbJ9U1SbdFvBHh0BM
-	 CMErXfaqDSNJAKNN8ivOTwg2/zI64oDrbfzyPNanbCrULMIQBNa4uuqoeVj3DNuEQ+PG3
-	 nTwsbr8ZcNCGovKEhdZUj+M5YBMZ0RduLQvml0mZVViMIpk0Ay2CnKuSf8I/etlC95O3O
-	 RYpq9DIn3e6vTcHBviVkhYUqCOlqc+LKaLL/mjyb1Tek6Kp8lg7m/pZ5ShEP4QgVw3NfD
-	 ATUEmWYD/UYztthK+eM81rpckhB/cdNbcxkm2/S/BTvGPCsNKweEocdarzMiizVXbwg==
+	bh=jO44WvIBuoBU6i2BKwimEB9Zbt/M0ocU+4UkhpFuefY=;
+	b=lLb6VmuoBze+oJ7a06F7Sz+NgAaa1IcsPGmSQdog70fQM3YHKWjr9LBvmq9kQrY+AiKf
+	 nazaMqh/auWpb4EnbVwtpvU63Ar3MNm0RknqJIY1DJ54hjaG/VL4P7OGpgww9GjKIrM6+
+	 Tt4oK8L0DwR1ZrE9dnYr8yvAHMz/b12zWZ24Hac5vvD+vNA9uPEyASxrhQ3KCaT07wtT9
+	 hjd+P5RAkUsE0TjLZ9LvxYq/QBenHrKOpH19BX627vXmHj+NQoaeMtaQ6W7pmc60cZ7J+
+	 gQV0oYVwPYLOvkEi/+KDeBG12CxO4/DsvDB0C85M+UT5xnHOkq6mw9zNvBJ4/4TTPYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eCszX312;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ek+Z+RIL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C3A56073D3E;
-	Mon, 21 Dec 2026 17:44:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDB366073D33;
+	Mon, 21 Dec 2026 17:44:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eCszX312
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F15001F000DB;
-	Mon, 21 Dec 2026 17:44:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ek+Z+RIL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3469A1F000D9;
+	Mon, 21 Dec 2026 17:44:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875088;
-	bh=qGkcVegMlDwDRdsO0KCqEq42JjDD4iYVf6CwPzXPDd4=;
+	s=k20260515; t=1797875090;
+	bh=jO44WvIBuoBU6i2BKwimEB9Zbt/M0ocU+4UkhpFuefY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eCszX312fxzSR4iWZqLO6J8PWs5eKT15wqishE77v4O8s3XD2qKmayoyYyq20HbcK
-	 d56ohtnbgqmY27F9nMNHGiKCB+1qnvQRDepJ/qJ6LfbqS1xJ5sfsdU97xESexN6WUm
-	 ifo3J+lROrVYS0wdXBaECkVqqwzPeCYkzF0Fo61mJtFnXvqX0c2c2g29KfcW5fr75o
-	 vEnmc7q/C6FYIy67cqj8wUkubyp5HoT0jvRP3Z6udvROyYfRUZO/Vvz1g+PVSYEfvj
-	 10neIj6efuRO319n+YE6b/6vlk2hm2iXpG/lyq/JzJjYjbG+FMwGfrkp3J+WTmQMsI
-	 ukZwwJBLrCOhA==
+	b=ek+Z+RILJthrRMVfjsD/ranWAHJVTDxp29lfsF2pDTHjw8GbEsNwTI92phAsyQotz
+	 GPtKDtESc6i18e1IaeHKoCeJP1gSHNq8wF+377S9a6Q7YBxrEwdCmZfW1It4EzwCzi
+	 +CrKrE+O4MFh4YXH1nE+qhtTQYV660YKjWnMmW2YX1l8iGLi2F25S3vaKvSK1tIwe2
+	 eb7/WELjBazOL4vEA1VCqT/n1zkL8YBnU+vw5+DEP04tenNz7Qv794fgXEwAOfGqj/
+	 PVOM5VDN65JLd5jzG4e9ejLBqNz1h2UQrxKcGp86PqDAnPdNQXltAlPEJSYECGDIn6
+	 YIxtKwhgT9qkQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Michal Simek <michal.simek@amd.com>,
+Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
+	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	monstr@monstr.eu,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] microblaze: Enable xilinx dmas and axi emac drivers
-Date: Mon, 21 Dec 2026 12:05:50 -0500
-Message-ID: <20261221171316.1184659-1035-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: ath12k: use per-device max QMI chunk size
+Date: Mon, 21 Dec 2026 12:05:51 -0500
+Message-ID: <20261221171316.1184659-1036-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,279 +76,425 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Michal Simek <michal.simek@amd.com>
+From: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
 
-[ Upstream commit 6b125c73aaa0dab9ce625437c63b176afe453776 ]
+[ Upstream commit 4e286c780d75831a169b0489afd015214838affd ]
 
-Both drivers are used on Microblaze systems for quite a long time that's
-why enable them.
+When a target memory chunk fails to allocate, ath12k_qmi_alloc_chunk()
+compares the requested chunk size against ATH12K_QMI_MAX_CHUNK_SIZE to
+decide whether to ask the firmware to retry with smaller chunks
+(-EAGAIN) or to give up (-ENOMEM). This threshold is the boundary that
+tells a first (big) request apart from a retry (small) request, so it
+has to match the size the firmware actually falls back to on retry.
 
-Link: https://patch.msgid.link/6d41613ed4ccfdc38ec47070b79a5893e3abc2a6.1789381354.git.michal.simek@amd.com
-Signed-off-by: Michal Simek <michal.simek@amd.com>
+That fallback size is not the same across all firmware, though. On
+WCN7850 and QCC2072 the firmware splits the request into 512 KB chunks
+on retry, whereas on QCN9274, IPQ5332 and IPQ5424 the firmware retries
+with larger 2 MB segments instead of 512 KB. A single hardcoded 2 MB
+threshold is therefore wrong for the former, and a hardcoded 512 KB
+threshold would be wrong for the latter.
+
+Replace the hardcoded ATH12K_QMI_MAX_CHUNK_SIZE with a per-device
+qmi_max_chunk_size parameter: SZ_512K for WCN7850 and QCC2072, SZ_2M for
+QCN9274, IPQ5332 and IPQ5424. No functional change for the latter (the
+value stays 2 MB); the former now use the correct 512 KB boundary.
+
+Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c5-00302-QCAHMTSWPL_V1.0_V2.0_SILICONZ-1.115823.3
+Tested-on: QCC2072 hw1.0 PCI WLAN.COL.1.0.c2-00074-QCACOLSWPL_V1_TO_SILICONZ-1
+
+Signed-off-by: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+Reviewed-by: Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260730-ath12k-align-qmi-memory-v1-1-0fef98dda614@oss.qualcomm.com
+Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `6b125c73aaa0` to the checked-out v7.3.6 tree.** Its
-MicroBlaze defconfig explicitly requests Xilinx AXI Ethernet, but
-Kconfig drops the driver because its DMA dependency is disabled. I
-reproduced the omission and cross-compiled the affected drivers. With
-the two-line patch, both AXI Ethernet and Xilinx DMA appear in the
-built-in driver archives.
+Backport `4e286c780d75` to the checked-out **Linux v7.3.6** tree. On
+WCN7850 and QCC2072, a failed 1 MiB allocation illustrates the bug. The
+driver returns `-ENOMEM` and exits the firmware callback without sending
+a response. Both devices can retry with 512 KiB chunks. The patch lets
+the driver send the existing retry response, so firmware bring-up can
+continue. It applies cleanly, and both changed C files compiled against
+this checkout. [Allocation decision](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/qmi.c:2658) · [Firmware
+callback](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/qmi.c:3875)
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | `microblaze` is the subsystem and `Enable` is the
-action. The stated intent is to enable Xilinx DMA and AXI Ethernet by
-default. |
-| 1.2 Tags | `Signed-off-by: Michal Simek <michal.simek@amd.com>` and
-one `Link:` to the [original submission](https://patch.msgid.link/6d4161
-3ed4ccfdc38ec47070b79a5893e3abc2a6.1789381354.git.michal.simek@amd.com).
-There are no other trailers. |
-| 1.3 Body | Simek says both drivers have long been used on MicroBlaze
-systems. The message gives no affected version, failure report,
-reproduction steps, or explanation of the Kconfig dependency. |
-| 1.4 Hidden fix | The subject understates the change. MicroBlaze
-already requests `CONFIG_XILINX_AXI_EMAC=y`. The patch restores that
-existing default by satisfying its dependency. [Local
-defconfig](/home/sasha/linux-
-cve/arch/microblaze/configs/mmu_defconfig:45) |
+| 1.1 | Subsystem `wifi: ath12k`. Verb `use`. The stated intent is to
+select the QMI retry threshold for each device. |
+| 1.2 | `Tested-on` WCN7850 hw2.0 PCI, firmware
+`WLAN.HMT.1.1.c5-00302-QCAHMTSWPL_V1.0_V2.0_SILICONZ-1.115823.3`.
+`Tested-on` QCC2072 hw1.0 PCI, firmware
+`WLAN.COL.1.0.c2-00074-QCACOLSWPL_V1_TO_SILICONZ-1`. `Signed-off-by`
+Baochen Qiang `<baochen.qiang@oss.qualcomm.com>`. `Reviewed-by`
+Rameshkumar Sundaram `<rameshkumar.sundaram@oss.qualcomm.com>`. `Signed-
+off-by` Jeff Johnson `<jeff.johnson@oss.qualcomm.com>`. The `Link`
+points to the [original
+submission](https://patch.msgid.link/20260730-ath12k-align-qmi-
+memory-v1-1-0fef98dda614@oss.qualcomm.com). No `Fixes`, `Reported-by`,
+`Tested-by`, `Acked-by`, or stable `Cc` appears. |
+| 1.3 | The author identifies a mismatch between the driver's 2 MiB
+cutoff and the 512 KiB retry size of two firmware families. The symptom
+is a recoverable allocation failure being treated as terminal. The
+message gives firmware builds but no affected kernel version, incident
+trace, or failure frequency. |
+| 1.4 | This is a correctness fix despite the neutral subject. It
+changes whether the host answers a firmware memory request after
+allocation fails. |
 
 ### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `arch/microblaze/configs/mmu_defconfig`, one
-hunk, two additions, zero deletions. No functions change. |
-| 2.2 Before and after | Before, `DMADEVICES` is off and the generated
-configuration omits both drivers. Adding `CONFIG_DMADEVICES=y` opens the
-DMA menu. Adding `CONFIG_XILINX_DMA=y` satisfies the Ethernet driver's
-dependency. The existing Ethernet selection then takes effect. |
-| 2.3 Mechanism | This is a build-configuration regression. Kbuild can
-successfully build the unpatched configuration while omitting the
-requested driver. [DMA Kconfig](/home/sasha/linux-
-cve/drivers/dma/Kconfig:33) · [Ethernet Kconfig](/home/sasha/linux-
-cve/drivers/net/ethernet/xilinx/Kconfig:26) |
-| 2.4 Quality and risk | Both added settings serve the fix. The main
-collateral effect I verified is that `SERIAL_8250_DMA` also becomes
-enabled through its existing default. The generated config also gains
-`DMA_ENGINE`, `DMA_OF`, and `PHYLINK`. [8250 Kconfig](/home/sasha/linux-
-cve/drivers/tty/serial/8250/Kconfig:109) |
+| 2.1 | `hw.h` +1/−0, `qmi.c` +1/−2, `wifi7/hw.c` +7/−0. Total **+9/−2**
+in one driver. `ath12k_qmi_alloc_chunk()` is the only function modified.
+|
+| 2.2 | The header hunk adds a private `u32` field. Two QMI hunks remove
+the global constant and read the field after `dma_alloc_coherent()`
+fails. The hardware-table file adds `<linux/sizes.h>` and six
+initializers. WCN7850 hw2.0 and QCC2072 hw1.0 get `SZ_512K`. QCN9274
+hw1.0 and hw2.0, IPQ5332 hw1.0, and IPQ5424 hw1.0 get `SZ_2M`. |
+| 2.3 | The strict `>` comparison makes the affected interval **greater
+than 512 KiB through exactly 2 MiB**. On the two affected devices,
+failure in that interval now produces `-EAGAIN`. A failed allocation of
+exactly 512 KiB still produces `-ENOMEM`, so a failed fallback-size
+request cannot keep requesting the same retry through this branch. |
+| 2.4 | Every entry in the local hardware table receives an explicit
+value. The patch changes one error-path comparison and uses the existing
+cleanup and response code. It introduces no locking, allocation, or
+userspace API change. [Hardware table](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/wifi7/hw.c:358) |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | `6be76fd94ba31` deliberately enabled AXI Ethernet by
-default in the v5.4 development cycle. `6a91b846af85a` added `depends on
-XILINX_DMA` in the v6.8 development cycle. Both commits are ancestors of
-local `HEAD`. The v6.8 defconfig retained the Ethernet request without
-either DMA setting. |
-| 3.2 Introducing change | There is no `Fixes:` trailer. I inspected
-`6a91b846af85a` directly. It introduced DMA-engine support and
-documented the driver's use of `xilinx_vdma_channel_set_config()`. Its
-Kconfig hunk added the dependency that causes the omission. |
-| 3.3 Related history | `873b074050a80` enabled root-over-NFS and boot-
-time IP configuration. `ffb0399437ef5` enabled the Marvell PHY. Both
-establish networking context. Neither supplies the missing DMA settings.
-|
-| 3.4 Author | `MAINTAINERS` lists Michal Simek as the MicroBlaze
-maintainer. He also authored the original Ethernet default and
-`a4d511aa24cab`, an earlier defconfig synchronization. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:17657) |
-| 3.5 Prerequisites | The local tree contains both drivers, their
-Kconfig symbols, and the dependency. The candidate applies and the
-drivers compile without a companion patch. |
+| 3.1 | `d889913205cf7` introduced both the 2 MiB constant and the
+comparison in the original ath12k driver, including WCN7850. The file is
+absent at v6.2 and contains the comparison at v6.3. Blame attributes the
+current helper to `786f34b5b4a40`, which moved the existing logic.
+`12048e2c052b1` later added the QCC2072 hardware parameters. |
+| 3.2 | There is no `Fixes` tag to follow. Inspection of `d889913205cf7`
+established the origin independently, and ancestry checks confirmed the
+driver introduction and both later changes are in local `HEAD`. |
+| 3.3 | `78cf6fd165729` established the `-EAGAIN` handling used here.
+`26d529b998617` changed the nearby log formatting. The candidate is
+patch 1 of 3 and has a standalone effect on this tree. |
+| 3.4 | Baochen Qiang co-developed the original driver, authored the
+QCC2072 parameter table, and authored `303c017821d88` on the same QMI
+memory path. The local maintainer entry names Jeff Johnson, who signed
+off on this patch. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:22297) |
+| 3.5 | The local tree contains the allocator, retry translation,
+firmware response, and all six hardware entries. Neither later series
+commit supplies a prerequisite. |
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing-list evidence
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID. It
-found a single v1 dated September 14, 2026. The sole reply was Simek's
-September 25 upstream application notice. It contains no technical
-objection, test result, or stable nomination. [Submission](https://lkml.
-iu.edu/hypermail/linux/kernel/2609.1/15312.html) ·
-[Reply](https://lkml.iu.edu/2609.3/04149.html) |
-| 4.2 Recipients | `b4 dig -w` identified `linux-
-kernel@vger.kernel.org`, `monstr@monstr.eu`, `michal.simek@amd.com`, and
-`git@amd.com`. The thread records no independent reviewer. |
-| 4.3 Bug report | The commit link leads to the patch. The thread
-contains no separate bug report, affected-user count, or board test. |
-| 4.4 Series | The submission is a standalone `[PATCH]`. The revision
-search and saved thread identified no companion patch. |
-| 4.5 Stable discussion | Exact-subject and broader MicroBlaze AXI
-Ethernet searches found no matching stable-list discussion. A control
-search returned the v7.3.6 release thread from the same archive. |
+| 4.1 | `b4 dig` matched the exact patch ID. Its revision search found
+v1, posted July 30, 2026. The six-message thread contains Rameshkumar
+Sundaram’s series review and Jeff Johnson’s upstream application reply.
+It contains no objection, requested change, or stable nomination.
+[Review reply](https://lore.kernel.org/ath12k/65b0de31-7bce-4ef7-af43-
+7f298d867bc9@oss.qualcomm.com/) · [Maintainer reply](https://lore.kernel
+.org/ath12k/179035001448.3875741.8716218454908283754.b4-
+ty@oss.qualcomm.com/) |
+| 4.2 | `b4 dig -w` identified Baochen Qiang, Jeff Johnson, `linux-
+wireless@vger.kernel.org`, and `ath12k@lists.infradead.org`. Both lists
+match the local ath12k maintainer entry. |
+| 4.3 | The commit links to the submission. I found no independent
+incident report for a failed allocation in the changed size interval.
+Earlier commit `303c017821d88` does provide WCN7850 logs showing
+firmware requesting 524,288-byte segments after the host declined a
+large allocation. That corroborates the fallback size. Its reported
+resume crash had a separate cause. [Earlier WCN7850 report](https://lore
+.kernel.org/ath12k/20240419034034.2842-1-quic_bqiang@quicinc.com/) |
+| 4.4 | Patch 2, `a1af8645cf2dc`, clears stale address and size fields
+after free. Patch 3, `f7f05c443361e`, aligns target memory to 64 KiB.
+The series’ firmware-crash report concerns alignment. Patch 1
+independently corrects retry negotiation. [Series cover
+letter](https://lore.kernel.org/ath12k/20260730-ath12k-align-qmi-
+memory-v1-0-0fef98dda614@oss.qualcomm.com/) |
+| 4.5 | The stable archive returned “No results found” for the exact
+subject and for a search combining `target_mem_delayed` with the
+affected devices. I found no stable-specific technical objection or
+nomination in those searches. |
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | No function is added or modified. The affected
-selection points are the Kbuild rules for `xilinx_emac.o` and
-`xilinx_dma.o`. [Ethernet Makefile](/home/sasha/linux-
-cve/drivers/net/ethernet/xilinx/Makefile:9) · [DMA
-Makefile](/home/sasha/linux-cve/drivers/dma/xilinx/Makefile:2) |
-| 5.2 Callers | The existing drivers register as platform drivers. On
-matching devices, the platform bus dispatches to `axienet_probe()` and
-`xilinx_dma_probe()`. |
-| 5.3 Callees | The Ethernet probe calls `register_netdev()`. The DMA
-probe calls `dma_async_device_register()` and
-`of_dma_controller_register()`. [Ethernet probe](/home/sasha/linux-
-cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3191) · [DMA
-probe](/home/sasha/linux-cve/drivers/dma/xilinx/xilinx_dma.c:3399) |
-| 5.4 Reachability | The omission happens at configuration time. With
-the Ethernet driver absent from the build, its probe cannot register the
-interface for a matching AXI MAC. Users encounter the consequence when
-they need networking. |
-| 5.5 Similar patterns | The ARM64 defconfig pairs AXI Ethernet and
-Xilinx DMA as modules. MicroBlaze's separate Ethernet Lite and LL TEMAC
-drivers remained in both tested configurations. |
+| 5.1 | The sole modified function is `ath12k_qmi_alloc_chunk()`. The
+other changes are a structure member and constant table data. |
+| 5.2 | `ath12k_qmi_alloc_target_mem_chunk()` is its sole direct caller,
+with one call site for ordinary supported regions and one for new MLO
+global chunks. It holds the hardware-group mutex. The firmware
+indication is dispatched from QMI receive work. [Call
+sites](/home/sasha/linux-cve/drivers/net/wireless/ath/ath12k/qmi.c:2677)
+· [QMI receive worker](/home/sasha/linux-
+cve/drivers/soc/qcom/qmi_interface.c:523) |
+| 5.3 | The helper reuses matching memory or calls
+`dma_alloc_coherent()`. On a retryable failure it sets
+`target_mem_delayed`, calls `ath12k_qmi_free_target_mem_chunk()`, and
+returns `-EAGAIN`. The caller translates that return to zero so the
+callback can post the response event. It propagates `-ENOMEM`. [Return
+handling](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/qmi.c:2763) |
+| 5.4 | `QMI_WLFW_REQUEST_MEM_IND_V01` invokes
+`ath12k_qmi_msg_mem_request_cb()`. On the dynamic-memory path, a
+terminal error exits before the event is posted. The retry path posts
+`ATH12K_QMI_EVENT_REQUEST_MEM`, and the worker sends a response with
+zero memory segments, allowing firmware to request smaller chunks. This
+is reachable during firmware bring-up or reload. I found no direct
+unprivileged userspace entry point. [Callback](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/qmi.c:3841) · [Response
+construction](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/qmi.c:2463) |
+| 5.5 | A driver-wide search found one use of the ath12k threshold in
+executable code. The sibling ath11k driver also supports delayed memory
+requests, using segment count to identify them. [ath11k
+allocator](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath11k/qmi.c:1979) |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Presence | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. Its architecture Makefile selects `mmu_defconfig` by
-default. Generating that config reproduced the missing AXI Ethernet
-driver. [Architecture Makefile](/home/sasha/linux-
-cve/arch/microblaze/Makefile:2) |
-| 6.2 Backport difficulty | Clean apply. The local defconfig and the
-candidate's parent have the identical Git blob `fbbdcb394ca24`. `git
-apply --check` passed. |
-| 6.3 Equivalent fix | The local file history and generated baseline
-establish that the omission persists. The baseline Ethernet archive
-contains Ethernet Lite and LL TEMAC objects, with no AXI Ethernet
-objects. |
+| 6.1 | `HEAD` is exactly **v7.3.6**, `1a0388846138`. The checkout
+contains the hardcoded comparison and PCI support for both affected
+hardware revisions. [Local comparison](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/qmi.c:2658) · [PCI revision
+selection](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/wifi7/pci.c:134) |
+| 6.2 | `git apply --check --verbose` passed. Two table hunks applied
+with a one-line offset. I then applied the patch to an isolated copy of
+the local driver and compiled `qmi.o` and `wifi7/hw.o` against this
+checkout. No backport edit was required. |
+| 6.3 | The local source still has a single 2 MiB threshold. The path-
+limited history and inspection of the error path found no equivalent
+fix. |
 
 ### Phase 7 — Subsystem
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **Peripheral** by architecture scope. For an
-affected board, the missing component is its Ethernet driver. |
-| 7.2 Activity | The latest 20 local MicroBlaze history entries include
-architecture fixes for registers, memory access, build behavior, and
-page alignment. The two commits establishing this regression are
-identifiable separately by blame. |
+| 7.1 | **IMPORTANT**, hardware-specific wireless networking. The
+failure affects availability of the supported Wi-Fi device during
+firmware initialization. |
+| 7.2 | The driver is actively maintained. The latest 20 local ath12k
+history entries include IRQ cleanup, DMA handling, and TX fixes. The
+most recent entries are dated November 23, 2026. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Affected users | MicroBlaze users building from `mmu_defconfig`
-who rely on a Xilinx AXI Ethernet MAC. |
-| 8.2 Trigger | Generating the unpatched default config
-deterministically omits the driver. No timing window, userspace trigger,
-or unusual error path is required. |
-| 8.3 Severity | **High for affected boards.** The default build cannot
-provide that Ethernet interface. The same defconfig enables NFS root, so
-a board relying on this interface as its only route to the root server
-cannot mount root over it. That boot consequence is conditional and was
-not tested on hardware. [NFS root setting](/home/sasha/linux-
-cve/arch/microblaze/configs/mmu_defconfig:82) |
-| 8.4 Trade-off | **High benefit for affected boards, low backport
-risk.** The patch restores a deliberately supported interface through
-two existing symbols. The additional built-in DMA, PHY, and serial
-support is the concrete expansion in scope. |
+| 8.1 | The affected population is users of `CONFIG_ATH12K` with WCN7850
+hw2.0 or QCC2072 hw1.0 using host-allocated QMI memory. Fixed-memory
+assignment takes a separate branch. [Kconfig](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/Kconfig:2) · [Memory-path
+selection](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/qmi.c:3867) |
+| 8.2 | Firmware must request a chunk in the affected interval and
+coherent DMA allocation must fail. This is an allocation failure during
+a device operation. Its frequency in deployed systems is unverified. |
+| 8.3 | **HIGH for device availability.** The verified failure is that
+the driver drops the memory request without sending the response needed
+for fallback. This can leave Wi-Fi unavailable during bring-up or
+reload. I found no evidence attributing a host crash, corruption, or
+security failure to this threshold. |
+| 8.4 | **High benefit for affected devices, low regression risk.** The
+patch restores an existing recovery path. A boundary test of the actual
+helper covered all six hardware entries, seven request sizes, and
+allocation success and failure. All 84 cases passed on each of the
+original and patched versions. DMA and cleanup were stubbed for this
+test. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable criteria and decision
 
-**9.1 Record:** The strongest evidence for inclusion is the before-and-
-after build on the target tree, backed by the commit that deliberately
-enabled the driver and the later commit that made its dependency
-mandatory. The evidence weighing against inclusion is the collateral
-configuration growth and lack of a board-level test. The affected
-population size and physical link behavior remain unverified.
+| Step | Record: |
+|---|---|
+| 9.1 | **For backporting:** a locally verified dropped response, a
+documented firmware fallback, testing reported on both affected devices,
+subsystem review, clean application, and successful compilation.
+**Limits:** field incidence and on-device testing of a failure
+specifically inside the changed interval are unverified. |
+| 9.2 | The six criteria are evaluated below against the checked-out
+tree and its [stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9). |
+| 9.3 | The applicable exception is a device-specific firmware
+workaround for existing hardware. |
+| 9.4 | The local driver can recover from this allocation failure once
+it uses the correct threshold. The verified device-availability benefit
+justifies the small error-path change. |
 
-**9.2 Record:** Applying the requested stable criteria to v7.3.6 gives
-the following results. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9)
-
-| Criterion | Result | Evidence |
+| Stable criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Generated both configurations,
-cross-compiled the affected drivers, and inspected built-in archive
-membership. |
-| Fixes a real user-facing bug | PASS | The baseline omits the Ethernet
-driver explicitly requested by the architecture. |
-| Fixes an important issue | PASS | Affected boards lose use of that
-network interface with the default build. |
-| Small and contained | PASS | Two additions in one architecture
-defconfig. |
-| No new feature or API | PASS | Restores an existing driver selection.
-No driver code or interfaces change. |
-| Applies to this tree | PASS | Exact preimage match and successful
-apply check. |
-
-**9.3 Record:** This qualifies as a defconfig dependency fix. The
-demonstrated failure is the omission of a supported driver from a
-successful build. No device-ID, quirk, or device-tree exception is
-needed.
-
-**9.4 Record:** The reproduced loss of default Ethernet support
-justifies backporting the two-line change to this checkout.
+| Obviously correct and tested | PASS | Strict boundary verified, both
+changed objects compiled, and hardware testing reported on both affected
+devices. |
+| Fixes a real user-affecting bug | PASS | Local `-ENOMEM` handling
+drops the firmware request before sending the fallback response. |
+| Important issue | PASS | The affected Wi-Fi device can fail to
+complete bring-up or reload. |
+| Small and contained | PASS | Three files in one driver, +9/−2, one
+executable comparison changed. |
+| No new feature or API | PASS | A private hardware parameter selects an
+existing recovery path. |
+| Applies to this tree | PASS | Exact upstream diff applied to v7.3.6
+and the changed objects built. |
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the candidate by path-limited subject search and read the
-full commit. Confirmed the subject, author, two trailers, and stated
-rationale. The hash embedded in the mail ID did not resolve as a local
-commit. The matching Git commit is `6b125c73aaa0`. |
-| 2 | Inspected `git show --numstat --patch`, both Kconfig dependency
-chains, the 8250 default, and `scripts/diffconfig` output. Confirmed the
-two-line diff and effective symbol changes. |
-| 3 | Ran line-range blame, path-limited file and author histories, `git
-show` on the original default and dependency change, and release-
-tag/`HEAD` ancestry checks. Read the maintainer entry and related
-networking commits. |
-| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes and read the
-two-message mbox. Direct web access to lore was blocked. The b4 archive
-interface recovered the thread and returned no stable-list matches for
-the candidate queries. |
-| 5 | Inspected the driver Makefiles, platform registration and matching
-code, probe callbacks, registration calls, and sibling defconfig
-selections. |
-| 6 | Checked the local version, compared blob IDs, and ran the apply
-check. Existing in-tree build artifacts prevented an out-of-tree build
-directly from the checkout. I used a clean temporary export of `HEAD`,
-supplied the required build inputs, and generated both configs with
-`ARCH=microblaze`. |
-| 7 | Read the latest 20 path-limited `arch/microblaze` history entries
-and checked the architecture's default config selection. |
-| 8 | Cross-compiled with MicroBlaze GCC 15.2.0. `ar t` confirmed the
-baseline Ethernet archive omitted AXI Ethernet and the patched archives
-contained `xilinx_axienet_main.o`, `xilinx_axienet_mdio.o`, and
-`xilinx_dma.o`. `readelf` confirmed MicroBlaze machine type. Full-kernel
-boot, physical link operation, and NFS-root boot remain unverified. |
-| 9 | Compared the verified configuration, build, scope, and
-applicability results against the checked-out stable rules. |
+- **Phase 1.** Matched the supplied subject in path-limited git history
+  and read the full message of
+  `4e286c780d75831a169b0489afd015214838affd`, including both firmware
+  identifiers and every trailer.
+- **Phase 2.** Checked `git show --numstat --patch`, all ten hunks, the
+  six table entries, and the definitions of `SZ_512K` and `SZ_2M`. The
+  diff has 71 changed and context lines with standard three-line
+  context.
+- **Phase 3.** Used targeted blame, historical source at
+  `d889913205cf7`, release-tree inspection, `git merge-base --is-
+  ancestor`, and path-limited file and author logs. These distinguished
+  the original threshold from the helper refactor and subsequent retry
+  handling.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
+  the six-message mailbox and checked both companion commits. Direct
+  browser and initial archive requests failed. The b4 mailbox fetch
+  succeeded, and subsequent lore searches returned explicit empty stable
+  results and 21 unique general-archive messages for the error-string
+  search.
+- **Phase 5.** Semcode was unavailable. Source searches and function-
+  body inspection verified both call sites, QMI worker dispatch, mutex
+  context, error translation, event posting, the delayed response, and
+  the sibling-driver comparison.
+- **Phase 6.** Checked the exact HEAD tag, Makefile version, PCI
+  mapping, and local source. Dry-run application and application to a
+  temporary driver copy both passed. A targeted Kbuild with
+  `CONFIG_ATH12K=m` produced both object files. The checkout’s existing
+  `.config` has ath12k disabled, and the tracked driver files stayed
+  clean.
+- **Phase 7.** Checked the local `MAINTAINERS` entry, Kconfig, and the
+  20 most recent path-limited ath12k commits for ownership, scope, and
+  activity.
+- **Phase 8.** Ran the extracted original and patched helpers with
+  stubbed DMA and cleanup. Assertions checked the return code, delayed
+  flag, and cleanup call at both thresholds, around their boundaries,
+  and at 1 MiB. No local hardware run or field-frequency measurement was
+  performed.
+- **Phase 9.** Checked the local stable rules, verified upstream
+  ancestry, and assessed this candidate independently of the separate
+  alignment fix.
 
 **YES**
 
- arch/microblaze/configs/mmu_defconfig | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/net/wireless/ath/ath12k/hw.h       | 1 +
+ drivers/net/wireless/ath/ath12k/qmi.c      | 3 +--
+ drivers/net/wireless/ath/ath12k/wifi7/hw.c | 7 +++++++
+ 3 files changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/arch/microblaze/configs/mmu_defconfig b/arch/microblaze/configs/mmu_defconfig
-index fbbdcb394ca24..7f9b19d0d9dbf 100644
---- a/arch/microblaze/configs/mmu_defconfig
-+++ b/arch/microblaze/configs/mmu_defconfig
-@@ -70,6 +70,8 @@ CONFIG_XILINX_WATCHDOG=y
- CONFIG_FB=y
- CONFIG_FB_XILINX=y
- # CONFIG_USB_SUPPORT is not set
-+CONFIG_DMADEVICES=y
-+CONFIG_XILINX_DMA=y
- CONFIG_UIO=y
- CONFIG_UIO_PDRV_GENIRQ=y
- CONFIG_UIO_DMEM_GENIRQ=y
+diff --git a/drivers/net/wireless/ath/ath12k/hw.h b/drivers/net/wireless/ath/ath12k/hw.h
+index 011bb22e21c7b..98a6634ff1e81 100644
+--- a/drivers/net/wireless/ath/ath12k/hw.h
++++ b/drivers/net/wireless/ath/ath12k/hw.h
+@@ -166,6 +166,7 @@ struct ath12k_hw_params {
+ 	u8 max_radios;
+ 	bool single_pdev_only:1;
+ 	u32 qmi_service_ins_id;
++	u32 qmi_max_chunk_size;
+ 	bool internal_sleep_clock:1;
+ 
+ 	const struct ath12k_hw_ops *hw_ops;
+diff --git a/drivers/net/wireless/ath/ath12k/qmi.c b/drivers/net/wireless/ath/ath12k/qmi.c
+index 280e50a1f31d8..ac62f1a9eba1f 100644
+--- a/drivers/net/wireless/ath/ath12k/qmi.c
++++ b/drivers/net/wireless/ath/ath12k/qmi.c
+@@ -18,7 +18,6 @@
+ #define SLEEP_CLOCK_SELECT_INTERNAL_BIT	0x02
+ #define HOST_CSTATE_BIT			0x04
+ #define PLATFORM_CAP_PCIE_GLOBAL_RESET	0x08
+-#define ATH12K_QMI_MAX_CHUNK_SIZE	2097152
+ 
+ static const struct qmi_elem_info wlfw_host_mlo_chip_info_s_v01_ei[] = {
+ 	{
+@@ -2655,7 +2654,7 @@ static int ath12k_qmi_alloc_chunk(struct ath12k_base *ab,
+ 					   &chunk->paddr,
+ 					   GFP_KERNEL | __GFP_NOWARN);
+ 	if (!chunk->v.addr) {
+-		if (chunk->size > ATH12K_QMI_MAX_CHUNK_SIZE) {
++		if (chunk->size > ab->hw_params->qmi_max_chunk_size) {
+ 			ab->qmi.target_mem_delayed = true;
+ 			ath12k_warn(ab,
+ 				    "qmi dma allocation failed (%u B type %u), will try later with small size\n",
+diff --git a/drivers/net/wireless/ath/ath12k/wifi7/hw.c b/drivers/net/wireless/ath/ath12k/wifi7/hw.c
+index a20c218073449..e53f4ccb9ef32 100644
+--- a/drivers/net/wireless/ath/ath12k/wifi7/hw.c
++++ b/drivers/net/wireless/ath/ath12k/wifi7/hw.c
+@@ -7,6 +7,7 @@
+ #include <linux/types.h>
+ #include <linux/bitops.h>
+ #include <linux/bitfield.h>
++#include <linux/sizes.h>
+ 
+ #include "../debug.h"
+ #include "../core.h"
+@@ -369,6 +370,7 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
+ 		.max_radios = 1,
+ 		.single_pdev_only = false,
+ 		.qmi_service_ins_id = ATH12K_QMI_WLFW_SERVICE_INS_ID_V01_QCN9274,
++		.qmi_max_chunk_size = SZ_2M,
+ 		.internal_sleep_clock = false,
+ 
+ 		.hw_ops = &qcn9274_ops,
+@@ -461,6 +463,7 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
+ 		.max_radios = 1,
+ 		.single_pdev_only = true,
+ 		.qmi_service_ins_id = ATH12K_QMI_WLFW_SERVICE_INS_ID_V01_WCN7850,
++		.qmi_max_chunk_size = SZ_512K,
+ 		.internal_sleep_clock = true,
+ 
+ 		.hw_ops = &wcn7850_ops,
+@@ -553,6 +556,7 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
+ 		.max_radios = 2,
+ 		.single_pdev_only = false,
+ 		.qmi_service_ins_id = ATH12K_QMI_WLFW_SERVICE_INS_ID_V01_QCN9274,
++		.qmi_max_chunk_size = SZ_2M,
+ 		.internal_sleep_clock = false,
+ 
+ 		.hw_ops = &qcn9274_ops,
+@@ -643,6 +647,7 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
+ 		.max_radios = 1,
+ 		.single_pdev_only = false,
+ 		.qmi_service_ins_id = ATH12K_QMI_WLFW_SERVICE_INS_ID_V01_IPQ5332,
++		.qmi_max_chunk_size = SZ_2M,
+ 		.internal_sleep_clock = false,
+ 
+ 		.hw_ops = &qcn9274_ops,
+@@ -729,6 +734,7 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
+ 		.max_radios = 1,
+ 		.single_pdev_only = true,
+ 		.qmi_service_ins_id = ATH12K_QMI_WLFW_SERVICE_INS_ID_V01_WCN7850,
++		.qmi_max_chunk_size = SZ_512K,
+ 		.internal_sleep_clock = true,
+ 
+ 		.hw_ops = &qcc2072_ops,
+@@ -822,6 +828,7 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
+ 		.max_radios = 1,
+ 		.single_pdev_only = false,
+ 		.qmi_service_ins_id = ATH12K_QMI_WLFW_SERVICE_INS_ID_V01_IPQ5332,
++		.qmi_max_chunk_size = SZ_2M,
+ 		.internal_sleep_clock = false,
+ 
+ 		.hw_ops = &qcn9274_ops,
 -- 
 2.53.0
 
