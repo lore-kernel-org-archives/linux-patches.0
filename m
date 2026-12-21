@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874417;
-	b=ChBy1KLxCjPMtUqIi1Ggdh9hkoT9hcezbvhVNRLp2mGyXOAo4O8YjG405MNrHpiUs3BP
-	 K7VJEXf1EZqmiIw3AO9nHu7y1baHGLyQdCXhkNw+xT+N/E7Z7XbB/irT1sou1I4tT+3hE
-	 FFflEdo1lVLsud/2u+aha5wmj7DM2ZqjbjLrq393HJR6VAKGHn5MMGxPP/CrSS2rsv/yz
-	 4euZTdRj1wuqgqwPdQbfFxOaycc58mqyJCuOT42dS8UWn46MlS4EuEn9JdeaQ0Ft4gD6x
-	 oTeYLe/GnAHrv6NS7pvmPd5XpEg4tsJtjeuhz7DEmEXV5fN9aDdgV7MzDNUx80v5pmA==
+	t=1797874419;
+	b=yI2Q66v2nr0jTyfbaqRevxY71BTh4YATwE7CFqysU/1EwMZi/4/u3Dfz6YanDdO89ZLE
+	 Z6IBCqxO5Uz8d6LCKaMR9c1mQ+Kd/VBatPApsQpF8CR5Crpcekp3WFOw16xdyYmlqJ833
+	 OMcB6hRvQQPm4HTIkfx4kgMycLfpeJsd+Bo0wQ2/3V0Uq+Ad4+zfILO6ya54gBxaI0ycD
+	 +lypNejkW7NHbThyJbqf3fSdjSNhxUhrEFSrAKDEneGsN74j71rFHnJqPvcKUrw9T/cDn
+	 0jvb7yjcl6PrVTXKIWhndoIifPNq4QISbaAX22yNP2drul5CVYq/bSZMwO0V1f1nidg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874417;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874419;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=95e+w5UUbbov374+8T7Q4/kRPhL9XPNnmUAbp3WfMUo=;
-	b=VA5RY25ZtHOtdWJ9jr403YyCk6/9Wgq0QUD6rJe11wR3Ti37tUViONfpg3M1MYPgqaZg
-	 gI3Hjc9fjuskWRd69bctYg+GshWcA3NThqWg+bWnfdtxB9C8EoWqStDpno+urJRJimkCW
-	 s3uMSRL27kfW9lKwYSIhWoGhlzs5Ag9uOHMLQyER+UiPds3ck7XISZ1sfVRt0jz/YH5Y+
-	 Ee30310bqJsx2pepbVpXmuvKbqWhnFFCuWzlr0eqhaNR3zhf46HpcK8ABn3jjmTfoY9xm
-	 MAPOUXdYxpJa4NMoWN9k2UN+LNB4Z8rW33gxKr9qe7n7SQ5ISvEP8ayZ33OY8MzrK0g==
+	bh=92QKdlUMPpKhjQ5wMbWRU1semKNvEnRW/UXlYpJvW3w=;
+	b=2kDTebGdDIbexS8A8Ye7QyCe5vgCpzdPJiLPvmrznbENS0vrjGbe0qPIJRvxlAifAEVe
+	 7z+QQR4kr2fBZ4FUEgK2e3NhyQwptBq7aD6ZNY7qYPmDL4jmFNjrV0lHws4ZNqd03LSwO
+	 dKmUebQwRZUqC4a2X30lOJFYgKRsNOs4XXPG1R96UblnZTtyfJgTGSvcwLCf8R1VHkcHn
+	 h+TQmuqSCq0uFOf8Mt95B8MJSilh7ot+uph8Zoza5LBBNupKs8xs1D5IiL6pGlut3jN/G
+	 6WPMsf4zmpEpyIK2c7ehrOorPU99mqmCJSyiGe6MiVAoPfzBlIodKRIMPAT33CtXwPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IaysMkkh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTZP5ooE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9726607C8A3;
-	Mon, 21 Dec 2026 17:33:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1738607C8AE;
+	Mon, 21 Dec 2026 17:33:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IaysMkkh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38BF01F000DB;
-	Mon, 21 Dec 2026 17:33:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTZP5ooE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF7F51F000DA;
+	Mon, 21 Dec 2026 17:33:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874417;
-	bh=95e+w5UUbbov374+8T7Q4/kRPhL9XPNnmUAbp3WfMUo=;
+	s=k20260515; t=1797874419;
+	bh=92QKdlUMPpKhjQ5wMbWRU1semKNvEnRW/UXlYpJvW3w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IaysMkkh8qlN85PKze50lwHPK0sMYJDhOxYRL/TFpc6uGQAJEDSxhK/1e0+AmosLF
-	 oIpXqGLZO3ttooTBqTiqGNV03hQqP4TpUbV4AigQygAv2vwV1FJCLbVH2Ub9m/9LiP
-	 rsf5NrQHUuGbh7TaeqR4AOzfongOmg51ugpiuAq0EYf9RL8Xa/Y53QSvs4JNiyJNi5
-	 K7yDCTz0SvZtjCjDYxTPabgBBiBnD6Q5cdI0lrcocLjKCoRBTFKiKkqFfjGn3VDxjT
-	 /NLY/T+e+OUqEeB8g6S5/Ip0n5rwxw93SR1biOtWZx2fGU/ap+CF1C+B4DtZoD60di
-	 vy9+qk86oeECg==
+	b=LTZP5ooEU7WTqNaDk8Dmxj3oNkMV7gqrIq8VFM7RRVaGcYQ3QxYhSi3ddjKrW5+PU
+	 CuIoMtTIlXiPuHNWseHlFoxzPXEKjA/iFxnZkpIZpXSD/LLVnbldzIrl3cOKJYgIlT
+	 QugkGzIrxHMB2l6qTLQ1jHKM+JcaVn9h1ZASAX2GtdrRDRi/ZK1udcNanEzmWo8JfV
+	 MhH6kfj4SlPSdoc+ixsHjpCnpnhsdzCAROm4scc5YZMROWM5iwC9rTHTw/MBI+aQAD
+	 oVBSWOlFu0YXNl+unGgCvOp5T9fr3jfWJp5BMRFruPjjVvV/esTIg2uYcA3awJoU44
+	 XN2Z0zv01Tzyg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shuai Zhang <shuai.zhang@oss.qualcomm.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+Cc: Raviteja Laggyshetty <raviteja.laggyshetty@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Georgi Djakov <djakov@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	marcel@holtmann.org,
-	johan.hedberg@gmail.com,
-	luiz.dentz@gmail.com,
-	linux-bluetooth@vger.kernel.org,
+	agross@kernel.org,
+	andersson@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] Bluetooth: hci_qca: Reopen the UART after enabling QCA2066
-Date: Mon, 21 Dec 2026 11:59:25 -0500
-Message-ID: <20261221171316.1184659-650-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] interconnect: qcom: Enable Shikra interconnect driver by default for ARCH_QCOM
+Date: Mon, 21 Dec 2026 11:59:26 -0500
+Message-ID: <20261221171316.1184659-651-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,460 +73,357 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
+From: Raviteja Laggyshetty <raviteja.laggyshetty@oss.qualcomm.com>
 
-[ Upstream commit a57a255ce204b51327ac4e840a7726b0ab9a1942 ]
+[ Upstream commit b62f6c2765dce3bc8701d2222e7361edc59aa932 ]
 
-QCA2066 does not reopen the UART after the controller is enabled, which
-causes RX/TX out-of-sync errors. The UART has to be reopened once the
-controller is powered on.
+Interconnect drivers provide fundamental NoC bandwidth management
+required for correct system behavior. Although systems can boot without
+them, power and performance are impacted.
+These drivers need to enabled irresepective of the board variant, design
+or configuration.
 
-qca_regulator_init() already enables the controller and then reopens the
-UART, but QCA2066 does not go through it. QCA2066 was added with its own
-SoC type and handled in the default case.
+Enable the Shikra interconnect driver by default on ARCH_QCOM by setting
+ "default ARCH_QCOM".
 
-Let QCA2066 go through qca_regulator_init() as well, and handle it in the
-other places that check the SoC type in the same way. This also applies
-the baudrate switching, flow control, shutdown and probe handling of
-those chips to QCA2066. btqca.c checks the SoC type in the same way, so
-the firmware version is also shown in the log.
-
-Signed-off-by: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Signed-off-by: Raviteja Laggyshetty <raviteja.laggyshetty@oss.qualcomm.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260526-shikra_icc_kconfig-v1-1-c589db2d023c@oss.qualcomm.com
+Signed-off-by: Georgi Djakov <djakov@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `a57a255ce204` to the checked-out v7.3.6 tree, together with
-its follow-up `45e28b01e4d0`.** This tree recognizes QCA2066, but its
-power-on path can assert `BT_EN` and return without reopening the UART.
-The author reports RX/TX synchronization errors on that hardware. The
-candidate routes QCA2066 through the existing power-on sequence that
-reopens the port. The follow-up handles the case where that reopen
-fails. Both patches applied cleanly in order and the affected driver
-objects compiled. [Local power-on path](/home/sasha/linux-
-cve/drivers/bluetooth/hci_qca.c:1843) · [Upstream series](https://lore.k
-ernel.org/all/20261110092929.234617-1-shuai.zhang@oss.qualcomm.com/)
+The Shikra interconnect driver is already in this 7.3.6 tree, but it
+stays off in the arm64 defconfig. On the in-tree Shikra boards that
+leaves console UART, eMMC, and CPUFreq deferred forever. The one-line
+Kconfig default fixes that and should be backported.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** Subsystem `Bluetooth: hci_qca`. Action `Reopen`. The
-  claimed intent is to synchronize the host UART with QCA2066 after
-  controller power-on.
-- **1.2 Record:** The commit has exactly two trailers, `Signed-off-by:
-  Shuai Zhang <shuai.zhang@oss.qualcomm.com>` and `Signed-off-by: Luiz
-  Augusto von Dentz <luiz.von.dentz@intel.com>`. The reviewer’s
-  suggested `Fixes:` tag appears in the mailing-list discussion.
-- **1.3 Record:** The author reports RX/TX out-of-sync errors and
-  attributes them to QCA2066 taking the default SoC branch. Earlier
-  submissions identify RTS/CTS as the signals involved. The commit gives
-  no affected version, failure rate, crash trace, or reproducer.
-  [Original submission](https://lore.kernel.org/all/20261015092224.26215
-  8-1-shuai.zhang@oss.qualcomm.com/)
-- **1.4 Record:** This is an explicit hardware bug fix. The important
-  operation is the port reopen after enabling the controller. The
-  firmware-version log is a secondary change.
+**Step 1.1**
+Record: [interconnect: qcom] [Enable] [build the Shikra NoC driver by
+default whenever `ARCH_QCOM` is set].
 
-### Phase 2 — Diff analysis
+**Step 1.2**
+Record: No `Fixes:` tag (expected for this review). No `Reported-by:`,
+`Tested-by:`, or `Cc: stable`. `Reviewed-by: Konrad Dybcio
+<konrad.dybcio@oss.qualcomm.com>`. `Link: https://patch.msgid.link/20260
+526-shikra_icc_kconfig-v1-1-c589db2d023c@oss.qualcomm.com`. Author sign-
+off: Raviteja Laggyshetty. Maintainer sign-off: Georgi Djakov. Sasha
+Levin’s sign-off ignored.
 
-**2.1 Record:** `drivers/bluetooth/hci_qca.c` gains 13 lines and
-`drivers/bluetooth/btqca.c` gains one. All 14 additions select existing
-behavior for `QCA_QCA2066`, across nine functions in one driver family.
-There are no deletions. [Upstream
-diff](https://git.kernel.org/bluetooth/bluetooth-next/c/a57a255ce204)
+**Step 1.3**
+Record: The message says interconnect drivers are required for correct
+NoC bandwidth behavior, that boards still boot without them, and that
+power and performance suffer. It asks for `default ARCH_QCOM` so the
+driver is selected for every Qualcomm config, not only a particular
+board. No stack trace, no version range, no crash.
 
-**2.2 Record:** The following covers each changed branch, including the
-paired setup, flow-control, and probe changes.
+**Step 1.4**
+Record: This is a hidden functional fix, not a feature. The wording is
+about a Kconfig default, but the driver is what registers the providers
+the Shikra DTS already points at. Leaving the symbol at its implicit `n`
+is what breaks those devices.
 
-| Function | Effect on QCA2066 |
-|---|---|
-| `qca_power_on` | The default path optionally asserts `BT_EN` and waits
-150 ms. The new path calls `qca_regulator_init()`, which handles power,
-pulses `BT_EN` when present, sets the initial speed, and finishes with
-`qca_port_reopen()`. |
-| `qca_set_baudrate` | The settling delay after sending the controller’s
-baud-rate command changes from 300 ms to 1–10 ms. |
-| `qca_check_speeds` | Validation now accepts either configured speed.
-Previously it required both initial and operating speeds. |
-| `qca_set_speed` | Two additions disable hardware flow control and
-deassert RTS around the operating-speed change, then restore both on the
-common exit path, including on error. |
-| `qca_setup` | Two additions move the SoC-version read ahead of the
-operating-speed change and skip the later read. The early branch also
-applies the board-address quirk when indicated and marks the controller
-AOSP-capable when configured. |
-| `qca_uart_setup` | After HCI reset, setup requests and logs the
-firmware build information. A failed query returns an error from this
-function. |
-| `qca_power_off` | On the GPIO-managed path, shutdown deasserts
-`BT_EN`, waits 100 ms, disables managed power resources, and samples
-`SW_CTRL` when available. |
-| `qca_serdev_probe` | Four additions allocate `bt_power`, select the
-power-sequencer or regulator/GPIO path, handle an absent enable GPIO,
-and propagate errors acquiring `SW_CTRL`. The regulator path also
-changes how the optional sleep clock is acquired and enabled. |
-| `qca_serdev_remove` | Removal calls `qca_power_off()` when `vregs_on`
-is set, before unregistering the UART device. |
+## Phase 2: Diff analysis
 
-- **2.3 Record:** The defect is hardware sequencing. `qca_port_reopen()`
-  closes and reopens the serial device and restores flow control. Its
-  existing comment identifies RTS/CTS synchronization as the reason. The
-  probe allocation matters because `qca_regulator_init()` dereferences
-  `bt_power`. [Reopen and regulator helpers](/home/sasha/linux-
-  cve/drivers/bluetooth/hci_qca.c:1748)
-- **2.4 Record:** Reusing the existing sequence is a direct fix. The
-  main regression concern is a failed reopen leaving the port closed
-  while the driver still considers it ready. The companion fixes that.
-  The shorter baud-rate delay, clock handling, and mandatory firmware
-  query also expand what needs hardware validation. [Companion
-  patch](https://git.kernel.org/bluetooth/bluetooth-next/c/45e28b01e4d0)
+**Step 2.1**
+Record: `drivers/interconnect/qcom/Kconfig`, +1 line. Function: none.
+Scope: single-symbol Kconfig default.
 
-### Phase 3 — Git history
+**Step 2.2**
+Record: Before, `INTERCONNECT_QCOM_SHIKRA` is a tristate with
+dependencies on `INTERCONNECT_QCOM` and `QCOM_SMD_RPM` and no `default`,
+so it defaults to `n`. After, `default ARCH_QCOM` selects it when
+`ARCH_QCOM` is enabled and those dependencies are met. This changes
+config generation (`defconfig` / `olddefconfig` when the symbol is
+unset), not a runtime error path.
 
-- **3.1 Record:** Blame and the original diff identify `a7f8dedb4be2` as
-  the introduction. It added the QCA2066 enum and DT/ACPI matches while
-  leaving power-on in the default branch. Ancestry places it in v6.7-rc1
-  and v6.7, after v6.6. It is an ancestor of local `HEAD`. Later commit
-  `f29bc37dfc4a` rearranged the chipset definitions.
-- **3.2 Record:** The candidate has no `Fixes:` trailer. Bartosz
-  Golaszewski suggested `a7f8dedb4be2` in review, independently matching
-  the history. Intervening QCA2066 changes cover capabilities, firmware
-  handling, and board ID. The omission remains visible at `HEAD`.
-  [Reviewer’s reply](https://lore.kernel.org/all/au5qgd73yj54e4xvesadrue
-  bszqujclc7ltv4ikrzcbppnbakv@lld7zw5aug3z/)
-- **3.3 Record:** Recent file history includes `4e93c65f8782`, which
-  guards serial writes during power-off, and `bdea21b3be43`, which logs
-  the firmware build version. Neither supplies the missing power-on
-  reopen. The candidate was patch 1 of 2.
-- **3.4 Record:** Shuai Zhang is a recurring contributor to this driver.
-  The path-limited author history includes WCN7850 power control
-  (`7b75867803a8`) and QCA restart handling (`fa21e86caba2`). The local
-  Bluetooth driver maintainers are Marcel Holtmann and Luiz Augusto von
-  Dentz. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:4750)
-- **3.5 Record:** All symbols and helpers required by patch 1 exist
-  locally. It applies and compiles independently. Patch 2,
-  `45e28b01e4d0`, addresses the existing failed-reopen error path that
-  patch 1 makes reachable during QCA2066 power-on. That safeguard is
-  absent locally.
+**Step 2.3**
+Record: [logic / hardware enablement]. The driver and its `of_device_id`
+table already exist. The missing default means `qnoc-shikra.o` is not
+built, so nothing registers the `qcom,shikra-*` interconnect providers.
+Consumers then stay at `-EPROBE_DEFER`.
 
-### Phase 4 — Mailing-list evidence
+**Step 2.4**
+Record: Obviously correct and the same pattern as
+`INTERCONNECT_QCOM_MAILI` already in this file (`default ARCH_QCOM`). No
+API change, no locking, no behavior change on non-Shikra hardware beyond
+a built-in driver that does not match their compatibles. An existing
+`.config` that already has the symbol set to `n` is left alone; fresh
+defconfigs and configs that never mentioned the symbol pick up `y`.
 
-- **4.1 Record:** `b4 dig` matched v4 patch 1 by exact patch ID. `b4 dig
-  -a` returned v4. The cover letter and earlier threads establish v1
-  through v4. V1 reopened inside the default path, v2 used a separate
-  QCA2066 case, v3 added failed-reopen protection, and v4 reused
-  `qca_regulator_init()`. The author explicitly asked reviewers to hold
-  v3 for revision. The latest submission I found was v4, with no
-  outstanding objection in its thread. [V3 discussion](https://lore.kern
-  el.org/all/20261028111839.2148515-1-shuai.zhang@oss.qualcomm.com/) ·
-  [V4 cover letter](https://lore.kernel.org/all/20261110092929.234617-1-
-  shuai.zhang@oss.qualcomm.com/)
-- **4.2 Record:** `b4 dig -w` confirmed that both Bluetooth maintainers,
-  Bartosz Golaszewski, `linux-bluetooth`, `linux-arm-msm`, and `linux-
-  kernel` received the patch. Golaszewski gave a series-level `Reviewed-
-  by`. BlueZ CI reported passes for kernel builds, 32-bit and LLVM
-  builds, sparse, warnings, and test-runner setup. [Series review](https
-  ://lore.kernel.org/all/yoohpncycrbpxufelwjsa3le5sha5um2jhajprv5qjwbfol
-  z2d@kqdywa5qlivb/) · [CI results](https://lore.kernel.org/all/6af2fe30
-  .95e3f73a.2f341e.982b@mx.google.com/)
-- **4.3 Record:** The author’s submission is the hardware problem report
-  I could verify. I found no separate affected-user count, hardware test
-  result, or syzbot report.
-- **4.4 Record:** V2 review raised the risk of closing the port again
-  after a failed reopen. Patch 2 tracks the actual open state and guards
-  the serial flush. This is the technical reason to carry the pair. [V2
-  review](https://lore.kernel.org/all/CAMRc=Mc_8kt5aU8L_qOxuKCOzVAf5iCQB
-  T8TKG5LYjT0QwaE9Q@mail.gmail.com/) · [Patch 2](https://lore.kernel.org
-  /all/20261110092929.234617-3-shuai.zhang@oss.qualcomm.com/)
-- **4.5 Record:** Searches of the stable archive by subject and
-  synchronization symptom found no matching discussion. The retrieved
-  review threads contain a suggested `Fixes:` tag and no explicit stable
-  nomination.
+## Phase 3: Git history
 
-### Phase 5 — Code semantics
+**Step 3.1**
+Record: `git blame` shows the symbol was added by `24761ddafd5c0`
+(“interconnect: qcom: add Shikra interconnect provider driver”, Raviteja
+Laggyshetty, committed 2026-05-10) with no default. That commit is an
+ancestor of HEAD. The omission has been in this tree since the driver
+landed in 7.3.
 
-- **5.1 Record:** The nine modified functions are listed in Phase 2. No
-  function is added.
-- **5.2 Record:** Serdev registers `qca_serdev_probe` and
-  `qca_serdev_remove` as callbacks. `qca_setup()` calls
-  `qca_check_speeds()`, `qca_power_on()`, `qca_set_speed()`, and
-  `qca_uart_setup()`. `qca_regulator_init()` also calls
-  `qca_set_speed()`, which calls `qca_set_baudrate()` for an operating-
-  speed change. Callers of `qca_power_off()` include setup-error
-  recovery, protocol close, HCI shutdown, and removal. [Driver
-  setup](/home/sasha/linux-cve/drivers/bluetooth/hci_qca.c:1911)
-- **5.3 Record:** The significant callees are the serdev open/close
-  operations, the power and GPIO helpers, `hci_uart_set_flow_control()`,
-  and the controller version/build-info commands. The flow-control
-  helper explicitly sets both hardware flow control and RTS on serdev.
-  [Flow-control implementation](/home/sasha/linux-
-  cve/drivers/bluetooth/hci_ldisc.c:335)
-- **5.4 Record:** HCI device open reaches `hci_dev_init_sync()` →
-  `hci_dev_setup_sync()` → `hci_uart_setup()` → `qca_setup()` →
-  `qca_power_on()`. Device registration queues power-on work. Userspace
-  can also reach open through `HCIDEVUP`, which checks `CAP_NET_ADMIN`.
-  This is a normal controller-initialization path. [HCI
-  setup](/home/sasha/linux-cve/net/bluetooth/hci_sync.c:5319) · [UART
-  callback](/home/sasha/linux-cve/drivers/bluetooth/hci_serdev.c:178) ·
-  [Ioctl permission check](/home/sasha/linux-
-  cve/net/bluetooth/hci_sock.c:1136)
-- **5.5 Record:** WCN6855 already follows the corresponding power-on,
-  speed, setup, probe, and teardown branches. QCA2066 also has existing
-  firmware-specific handling. The candidate retains that handling.
+**Step 3.2**
+Record: No `Fixes:` tag. The introducing commit is the one above, and it
+is in this tree. Its Kconfig hunk matches the current symbol and also
+has no `default`.
 
-### Phase 6 — Applicability to this checkout
+**Step 3.3**
+Record: Recent Kconfig history is new SoC drivers (Shikra, Maili, Hawi,
+Eliza, Glymur, Kaanapali). Maili (`fb8190f09bff`) was added later with
+`default ARCH_QCOM` from the start and is the only other symbol in this
+file with that default. No follow-up in this tree adds the Shikra
+default. Standalone one-liner, not part of a numbered series.
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, commit
-  `1a0388846138`. Both the `qcom,qca2066-bt` and `QCOM2066` matches
-  exist. The local power-on switch omits QCA2066. The tree also contains
-  an Arduino Monza board description with this controller on an enabled
-  UART, an enable GPIO, and a sleep clock. [Local match
-  table](/home/sasha/linux-cve/drivers/bluetooth/hci_qca.c:2782) ·
-  [Board description](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/qcom/monaco-arduino-monza.dts:566)
-- **6.2 Record:** `git apply --check` passed with line offsets only. In
-  an isolated copy of v7.3.6, the candidate compiled with QCA UART
-  support enabled. The companion then applied cleanly and the combined
-  driver objects compiled.
-- **6.3 Record:** The path-limited history search and direct inspection
-  found no equivalent fix. Local `qca_setup()` still retries by closing
-  and opening serdev, and local `hci_uart_flush()` still flushes the
-  serial device before checking `HCI_UART_PROTO_READY`. [Retry
-  path](/home/sasha/linux-cve/drivers/bluetooth/hci_qca.c:2058) · [Flush
-  path](/home/sasha/linux-cve/drivers/bluetooth/hci_serdev.c:94)
+**Step 3.4**
+Record: Raviteja Laggyshetty is the author of the Shikra driver, the
+Maili driver, and other qcom interconnect work. Konrad Dybcio reviewed
+it. Georgi Djakov, the interconnect maintainer, signed off the committed
+patch.
 
-### Phase 7 — Subsystem context
+**Step 3.5**
+Record: No prerequisite commit. The symbol, `select
+INTERCONNECT_QCOM_SMD_RPM`, the Makefile line
+`obj-$(CONFIG_INTERCONNECT_QCOM_SHIKRA)`, and `shikra.c` are already in
+this tree. The patch applies in place.
 
-- **7.1 Record:** **PERIPHERAL** by affected population. The change is
-  specific to the Qualcomm Bluetooth UART driver and QCA2066.
-- **7.2 Record:** The subsystem is active. The last 20 local
-  `drivers/bluetooth/` commits include QCA firmware handling, USB packet
-  ordering, and multiple driver fixes. The QCA2066 omission itself dates
-  to the original device support.
+## Phase 4: Mailing list
 
-### Phase 8 — Impact and risk
+**Step 4.1**
+Record: The commit is not in this checkout, so `b4 dig -c <sha>` was not
+possible. The Message-Id from the `Link:` tag was fetched from lore.
+Original submission: https://lore.kernel.org/all/20260526-
+shikra_icc_kconfig-v1-1-c589db2d023c@oss.qualcomm.com/ (v1, 2026-05-26,
+linux-pm). Only revision found. Reply: https://lore.kernel.org/all/468b8
+2e4-dbe5-4fb8-984a-7f91089d3ee6@oss.qualcomm.com/ — Konrad Dybcio,
+`Reviewed-by`, no comments, no NAK, no `Cc: stable`.
 
-- **8.1 Record:** Users of UART-attached QCA2066 controllers with
-  `CONFIG_BT_HCIUART_QCA` are affected. That option depends on HCI UART
-  and serdev support. [Driver Kconfig](/home/sasha/linux-
-  cve/drivers/bluetooth/Kconfig:241)
-- **8.2 Record:** The trigger is controller initialization after power-
-  on. The driver takes the affected branch whenever it runs that
-  sequence for QCA2066. How often this produces observable errors on
-  hardware is unverified. The direct userspace power-up path examined
-  requires `CAP_NET_ADMIN`.
-- **8.3 Record:** **MEDIUM for the documented symptom.** The author
-  reports loss of UART synchronization during bring-up. Setup can retry
-  and ultimately return an error, making Bluetooth unavailable if
-  initialization fails. The number of devices that exhaust retries is
-  unknown.
-- **8.4 Record:** **High benefit for the affected hardware, low-to-
-  moderate regression risk.** The fix reaches a real board configuration
-  and the changes are limited to one SoC. The companion addresses the
-  concrete error-path concern. Remaining hardware uncertainties are the
-  shorter baud-rate delay, sleep-clock behavior, and firmware response
-  to the new build-info request.
+**Step 4.2**
+Record: To: Georgi Djakov, Odelu Kukatla, Komal Bajaj. Cc: linux-arm-
+msm, linux-pm, linux-kernel. The interconnect maintainer was on the
+submission and later signed the commit. The Qualcomm reviewer who acked
+the original driver reviewed this follow-up.
 
-### Phase 9 — Decision
+**Step 4.3**
+Record: No bugzilla, syzbot, or `Reported-by`. Severity in the message
+is “boots, but power and performance suffer.” No user count.
 
-- **9.1 Record:** The evidence for backporting is the reported hardware
-  failure, the verified omission in v7.3.6, an existing helper that
-  performs the required sequence, series review, passing CI, and
-  successful local application and compilation. The evidence for caution
-  is the additional QCA2066 behavior changed alongside the reopen and
-  the need to cover reopen failure. Hardware success rate and firmware
-  coverage remain unverified.
-- **9.2 Record:** The six requested stable criteria are assessed below.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+**Step 4.4**
+Record: Single patch, `change-id: 20260526-shikra_icc_kconfig`. Not a
+multi-patch series. The diff in the submitted mail matches the candidate
+(one added `default` line).
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The sequence reaches the
-documented reopen helper. Series review, upstream CI, and local object
-builds passed. Physical QCA2066 validation is unverified. |
-| Fixes a real user-affecting bug | PASS | The author reports RX/TX
-synchronization errors. The local driver follows the identified faulty
-path. |
-| Important issue | PASS | Reliable Bluetooth controller bring-up is a
-functional hardware requirement. |
-| Small and contained | PASS | 14 added lines across two Qualcomm
-Bluetooth files, all gated on QCA2066. |
-| No new feature or API | PASS | It selects existing driver behavior for
-supported hardware. |
-| Applies to this tree | PASS | Candidate and companion applied in
-sequence without edits and compiled on v7.3.6. |
+**Step 4.5**
+Record: A lore stable search for this subject did not find a stable-list
+thread about it. No recorded reason it was rejected.
 
-- **9.3 Record:** The hardware-workaround exception applies. QCA2066
-  already has a driver, match entries, and an in-tree board user.
-- **9.4 Record:** Include the candidate for this checkout and carry
-  `45e28b01e4d0` immediately afterward so a failed reopen is handled
-  safely.
+## Phase 5: Code paths in this tree
 
-### Verification
+**Step 5.1**
+Record: No function is modified. The affected code is the
+`INTERCONNECT_QCOM_SHIKRA` symbol, which builds `qnoc-shikra.o`. The
+driver registers `shikra_qnoc_driver` from
+`core_initcall(qnoc_driver_init)` and matches `qcom,shikra-clk-virt`,
+`qcom,shikra-config-noc`, `qcom,shikra-mc-virt`, `qcom,shikra-mem-noc-
+core`, `qcom,shikra-mmnrt-virt`, `qcom,shikra-mmrt-virt`, and
+`qcom,shikra-sys-noc`.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Resolved the exact non-merge commit on `origin/master`. Read its
-complete message and trailers and compared them with the supplied
-candidate. |
-| 2 | Inspected the per-file numstat, every diff hunk, and the
-surrounding functions. Counted 14 added code lines and 84 unchanged
-context lines in the standard three-line-context diff. |
-| 3 | Ran targeted blame on power-on, firmware setup, and QCA2066 device
-data. Inspected the introduction, later chipset reordering, author
-history, file history, and maintainer entries. Ancestry checks verified
-the introduction in v6.7-rc1, v6.7, and local `HEAD`. |
-| 4 | Ran `b4 dig` with the default lookup, `-a`, `-w`, and `-m`.
-Retrieved and read v1–v4, review replies, and CI results. Direct web
-fetches failed, but `b4` retrieved the threads. A stable-list control
-query returned messages, while the candidate-specific stable queries
-returned no matches. |
-| 5 | Semcode was unavailable. Traced function references, callback
-registration, flow control, HCI setup, teardown, and the userspace
-permission check directly in source. |
-| 6 | Verified the tag, Makefile version, match tables, board DTS,
-missing power-on case, and clean patch application. Initial builds of
-the isolated source copy lacked build-support files. After adding those
-files from the same `HEAD`, the candidate’s two objects compiled, then
-all three objects touched by the pair compiled. The reviewed checkout’s
-driver files remained unchanged. |
-| 7 | Read the Bluetooth entries in `MAINTAINERS` and the 20 most recent
-local commits under `drivers/bluetooth/`. |
-| 8 | Checked the Kconfig dependencies, board wiring, setup retry path,
-firmware-query error return, sleep-clock handling, and companion’s port-
-state guards. Physical QCA2066 behavior, failure frequency, and
-affected-user count remain **unverified**. |
-| 9 | Compared those results with the checked-out stable rules,
-including their explicit hardware-quirk provision. |
+**Step 5.2**
+Record: Those providers are what `of_icc_get_from_provider()` looks up.
+If none is registered, the lookup is left as `-EPROBE_DEFER`. Callers in
+this tree that then fail probe:
+
+- `qcom-cpufreq-hw` → `dev_pm_opp_of_find_icc_paths()` on CPU0
+- `sdhci-msm` → the same helper, and `bus_clk_disable` returns that
+  `ret`
+- `geni_se_resources_init()` → `geni_icc_get()` for `qup-core` and `qup-
+  config`, used by `qcom_geni_serial` and `i2c-qcom-geni`
+
+**Step 5.3**
+Record: Provider registration is `platform_driver_register()` of the
+qnoc driver. Consumers call `of_icc_get_by_index()` /
+`devm_of_icc_get()`.
+
+**Step 5.4**
+Record: Reachable on every Shikra board in this tree, not from a special
+debug config. `shikra-evk.dtsi` sets `&uart0` and `&qupv3_0` to `okay`.
+`shikra-cqm-evk.dts` (and the CQS and IQS EVKs) set `serial0 = &uart0`,
+`stdout-path = "serial0:115200n8"`, `mmc0 = &sdhc_1`, and `&sdhc_1 {
+status = "okay"; }`. `uart0` has `qup-core` and `qup-config`
+interconnects. `sdhc_1` has interconnects plus an OPP table with `opp-
+peak-kBps`. CPU nodes have both interconnects and `opp-peak-kBps`. With
+`CONFIG_INTERCONNECT_QCOM=y` (set in `arch/arm64/configs/defconfig`) and
+the SoC driver off, those probes do not complete.
+
+**Step 5.5**
+Record: Maili already uses `default ARCH_QCOM`. The other qcom
+interconnect drivers in this file are turned on from
+`arch/arm64/configs/defconfig` instead. `INTERCONNECT_QCOM_SHIKRA` is in
+neither place. `CONFIG_ARCH_QCOM`, `CONFIG_INTERCONNECT_QCOM`, and
+`CONFIG_QCOM_SMD_RPM` are all `=y` in that defconfig, so the new default
+selects the symbol as built-in.
+
+## Phase 6: This tree
+
+**Step 6.1**
+Record: HEAD is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`).
+The Shikra Kconfig symbol, `shikra.c` (1836 lines), the Makefile hook,
+and the Shikra DTS are present. The `default` line is not. The bug was
+introduced with the driver on 2026-05-10, before Linux 7.3.6
+(2026-11-23).
+
+**Step 6.2**
+Record: Clean apply. Local context is identical to the patch: `depends
+on INTERCONNECT_QCOM`, `depends on QCOM_SMD_RPM`, then `select
+INTERCONNECT_QCOM_SMD_RPM`.
+
+**Step 6.3**
+Record: `git log --grep="Enable Shikra interconnect" --
+drivers/interconnect/qcom/Kconfig` is empty. No other fix for this
+default is in the tree.
+
+## Phase 7: Subsystem
+
+**Step 7.1**
+Record: [drivers/interconnect, Qualcomm NoC] [IMPORTANT for Shikra,
+peripheral for everyone else]. The provider is mandatory for devices
+that reference it; it is not a core-kernel path.
+
+**Step 7.2**
+Record: Active. Many SoC providers were merged in the 7.3 cycle. Shikra
+support in this tree is new, not a long-standing stable bug.
+
+## Phase 8: Impact and risk
+
+**Step 8.1**
+Record: Platform-specific. Shikra boards described in this tree, when
+built from arm64 defconfig or any config that leaves the symbol unset.
+Other Qualcomm boards only gain an unmatched built-in driver.
+
+**Step 8.2**
+Record: Trigger is “driver not built,” which is the default today. Not a
+race and not limited to an error path. Unprivileged users cannot toggle
+it; it is a build-time switch. On hardware that matches the in-tree DTS,
+the failure happens on every boot.
+
+**Step 8.3**
+Record: The commit message only claims a power and performance loss, and
+that boot still succeeds. The code in this tree is stricter. Console
+UART, non-removable eMMC (`mmc0`), and CPUFreq all return
+`-EPROBE_DEFER` and never bind, because the interconnect core keeps the
+lookup deferred until a provider appears. Severity: HIGH for Shikra
+defconfig boots (serial, storage, and CPU frequency scaling do not come
+up). Not a panic by itself.
+
+**Step 8.4**
+Record: Benefit is high for the boards this release already ships DTS
+for, and negligible for other machines. Risk is low: one Kconfig line,
+no new API, driver already reviewed and present. Image size grows for
+every `ARCH_QCOM` defconfig build. Saved configs that already recorded
+the symbol as disabled do not flip until the user reconfigures.
+
+## Phase 9: Synthesis
+
+**Step 9.1**
+For: in-tree DTS requires the provider; defconfig does not build it;
+UART, eMMC, and CPUFreq stay deferred; one-line change; same default
+Maili already uses; maintainer sign-off and Qualcomm review; applies
+cleanly; driver commit is already in 7.3.6.
+
+Against: the message describes power and performance rather than probe
+failure; no bug report or `Tested-by`; a Kconfig default does not
+rewrite existing `.config` files that set the option off; every
+`ARCH_QCOM` defconfig build grows by `shikra.o`.
+
+Unresolved: no upstream SHA in this checkout (the commit is not in
+7.3.6). Mainline inclusion is taken from Georgi Djakov’s sign-off on the
+candidate and from the lore v1 plus Reviewed-by, not from a local commit
+object.
+
+**Step 9.2**
+1. Obviously correct and tested? PASS. One default line, identical to
+   Maili, reviewed by Konrad Dybcio. No `Tested-by`, but there is no
+   runtime logic to mis-apply.
+2. Fixes a real bug that affects users? PASS. Shikra EVK DTS in this
+   tree enables UART and eMMC that cannot probe without this driver, and
+   arm64 defconfig leaves it off.
+3. Important? PASS. Devices that are the console and the eMMC root disk
+   never bind. That is more than a tuning issue, even though the message
+   understates it.
+4. Small and contained? PASS. One line, one symbol.
+5. No new features or APIs? PASS. The driver is already in 7.3.6. This
+   only changes its default.
+6. Applies to this tree? PASS. Context matches.
+
+**Step 9.3**
+Record: Not a device-ID, quirk-table, DT, build-break, or documentation
+exception. It qualifies as a normal bugfix: the provider required by DTS
+already in this tree is omitted from the default build.
+
+**Step 9.4**
+Backport it to this 7.3.6 tree. The driver, Makefile entry, and boards
+are already here. Without the default, a standard arm64 defconfig never
+registers the Shikra NoC providers, and the console UART, eMMC, and
+CPUFreq in the in-tree DTS stay deferred. The change is one line,
+matches an existing symbol in the same Kconfig, and does not add an API.
+
+Verification:
+- [Phase 1] Parsed the candidate message: no Fixes/Reported-by/Tested-
+  by/Cc:stable; Reviewed-by Konrad Dybcio; Link Message-Id
+  `20260526-shikra_icc_kconfig-v1-1-c589db2d023c@oss.qualcomm.com`;
+  author and Georgi Djakov sign-offs.
+- [Phase 2] Diff is a single added `default ARCH_QCOM` under
+  `INTERCONNECT_QCOM_SHIKRA`.
+- [Phase 3] `git blame -L 342,350 drivers/interconnect/qcom/Kconfig` →
+  `24761ddafd5c0`, no default. `git merge-base --is-ancestor
+  24761ddafd5c0 HEAD` succeeded. `git show 24761ddafd5c0 --
+  drivers/interconnect/qcom/Kconfig` confirms the symbol was added
+  without a default. `git log -S "default ARCH_QCOM" --
+  drivers/interconnect/qcom/Kconfig` shows only Maili (`fb8190f09bff`).
+- [Phase 4] Fetched lore raw mails for the v1 patch and Konrad’s
+  Reviewed-by reply. No other revision, no NAK, no stable nomination.
+  Stable-list search returned no thread for this patch.
+- [Phase 5] `of_icc_get_from_provider()` initializes the node to
+  `-EPROBE_DEFER` and only replaces it when a provider matches
+  (`drivers/interconnect/core.c`). `sdhci_msm_probe()` returns that
+  error from `bus_clk_disable`. `qcom_cpufreq_hw_driver_probe()` returns
+  it. `geni_icc_get()` returns it for `qup-core`/`qup-config`.
+  `qcom_geni_serial` sets `.resources_init = geni_se_resources_init`.
+- [Phase 6] `git describe HEAD` → `v7.3.6`. Makefile
+  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. Local symbol has no `default`.
+  `rg INTERCONNECT_QCOM_SHIKRA arch/` found no defconfig entry.
+  `CONFIG_ARCH_QCOM=y`, `CONFIG_INTERCONNECT_QCOM=y`,
+  `CONFIG_QCOM_SMD_RPM=y` are in `arch/arm64/configs/defconfig`.
+- [Phase 6] `shikra-evk.dtsi` enables `uart0`. `shikra-cqm-evk.dts` sets
+  `mmc0 = &sdhc_1`, `stdout-path` to `serial0`, and `&sdhc_1 { status =
+  "okay" }`. `uart0` and `sdhc_1` in `shikra.dtsi` both have
+  interconnects; `sdhc_1` and the CPU OPP tables have `opp-peak-kBps`.
+- [Phase 8] Failure mode verified as permanent `-EPROBE_DEFER` of UART,
+  eMMC, and CPUFreq when the provider driver is not built. Not a panic.
+  Author’s “power and performance only” claim is weaker than the code.
+- UNVERIFIED: No local upstream SHA for the applied commit (it is not in
+  v7.3.6). Did not run `make defconfig` to print the resulting `.config`
+  line; the Kconfig default behavior is the standard one and the
+  dependencies are set in defconfig.
 
 **YES**
 
- drivers/bluetooth/btqca.c   |  1 +
- drivers/bluetooth/hci_qca.c | 13 +++++++++++++
- 2 files changed, 14 insertions(+)
+ drivers/interconnect/qcom/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/bluetooth/btqca.c b/drivers/bluetooth/btqca.c
-index 60735b70d89ad..9f54e33e4250f 100644
---- a/drivers/bluetooth/btqca.c
-+++ b/drivers/bluetooth/btqca.c
-@@ -983,6 +983,7 @@ int qca_uart_setup(struct hci_dev *hdev, uint8_t baudrate,
- 	switch (soc_type) {
- 	case QCA_WCN3991:
- 	case QCA_WCN6750:
-+	case QCA_QCA2066:
- 	case QCA_WCN6855:
- 	case QCA_WCN7850:
- 		/* get fw build info */
-diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
-index fda05b0403b0c..d693e28427251 100644
---- a/drivers/bluetooth/hci_qca.c
-+++ b/drivers/bluetooth/hci_qca.c
-@@ -1387,6 +1387,7 @@ static int qca_set_baudrate(struct hci_dev *hdev, uint8_t baudrate)
- 	case QCA_WCN3991:
- 	case QCA_WCN3998:
- 	case QCA_WCN6750:
-+	case QCA_QCA2066:
- 	case QCA_WCN6855:
- 	case QCA_WCN7850:
- 		usleep_range(1000, 10000);
-@@ -1474,6 +1475,7 @@ static int qca_check_speeds(struct hci_uart *hu)
- 	case QCA_WCN3991:
- 	case QCA_WCN3998:
- 	case QCA_WCN6750:
-+	case QCA_QCA2066:
- 	case QCA_WCN6855:
- 	case QCA_WCN7850:
- 		if (!qca_get_speed(hu, QCA_INIT_SPEED) &&
-@@ -1517,6 +1519,7 @@ static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
- 		case QCA_WCN3991:
- 		case QCA_WCN3998:
- 		case QCA_WCN6750:
-+		case QCA_QCA2066:
- 		case QCA_WCN6855:
- 		case QCA_WCN7850:
- 			hci_uart_set_flow_control(hu, true);
-@@ -1552,6 +1555,7 @@ static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
- 		case QCA_WCN3991:
- 		case QCA_WCN3998:
- 		case QCA_WCN6750:
-+		case QCA_QCA2066:
- 		case QCA_WCN6855:
- 		case QCA_WCN7850:
- 			hci_uart_set_flow_control(hu, false);
-@@ -1889,6 +1893,7 @@ static int qca_power_on(struct hci_dev *hdev)
- 	case QCA_WCN3991:
- 	case QCA_WCN3998:
- 	case QCA_WCN6750:
-+	case QCA_QCA2066:
- 	case QCA_WCN6855:
- 	case QCA_WCN7850:
- 		ret = qca_regulator_init(hu);
-@@ -2011,6 +2016,7 @@ static int qca_setup(struct hci_uart *hu)
- 	case QCA_WCN3991:
- 	case QCA_WCN3998:
- 	case QCA_WCN6750:
-+	case QCA_QCA2066:
- 	case QCA_WCN6855:
- 	case QCA_WCN7850:
- 		if (qcadev && qcadev->bdaddr_property_broken)
-@@ -2044,6 +2050,7 @@ static int qca_setup(struct hci_uart *hu)
- 	case QCA_WCN3991:
- 	case QCA_WCN3998:
- 	case QCA_WCN6750:
-+	case QCA_QCA2066:
- 	case QCA_WCN6855:
- 	case QCA_WCN7850:
- 		break;
-@@ -2306,6 +2313,7 @@ static void qca_power_off(struct hci_uart *hu)
- 		break;
- 
- 	case QCA_WCN6750:
-+	case QCA_QCA2066:
- 	case QCA_WCN6855:
- 		gpiod_set_value_cansleep(qcadev->bt_en, 0);
- 		msleep(100);
-@@ -2460,6 +2468,7 @@ static int qca_serdev_probe(struct serdev_device *serdev)
- 	case QCA_WCN3991:
- 	case QCA_WCN3998:
- 	case QCA_WCN6750:
-+	case QCA_QCA2066:
- 	case QCA_WCN6855:
- 	case QCA_WCN7850:
- 		qcadev->bt_power = devm_kzalloc(&serdev->dev,
-@@ -2479,6 +2488,7 @@ static int qca_serdev_probe(struct serdev_device *serdev)
- 	case QCA_WCN3991:
- 	case QCA_WCN3998:
- 	case QCA_WCN6750:
-+	case QCA_QCA2066:
- 	case QCA_WCN6855:
- 	case QCA_WCN7850:
- 		if (!device_property_present(&serdev->dev, "enable-gpios")) {
-@@ -2522,6 +2532,7 @@ static int qca_serdev_probe(struct serdev_device *serdev)
- 
- 		if (!qcadev->bt_en &&
- 		    (data->soc_type == QCA_WCN6750 ||
-+		     data->soc_type == QCA_QCA2066 ||
- 		     data->soc_type == QCA_WCN6855 ||
- 		     data->soc_type == QCA_WCN7850))
- 			power_ctrl_enabled = false;
-@@ -2530,6 +2541,7 @@ static int qca_serdev_probe(struct serdev_device *serdev)
- 					       GPIOD_IN);
- 		if (IS_ERR(qcadev->sw_ctrl) &&
- 		    (data->soc_type == QCA_WCN6750 ||
-+		     data->soc_type == QCA_QCA2066 ||
- 		     data->soc_type == QCA_WCN6855 ||
- 		     data->soc_type == QCA_WCN7850)) {
- 			dev_err(&serdev->dev, "failed to acquire SW_CTRL gpio\n");
-@@ -2614,6 +2626,7 @@ static void qca_serdev_remove(struct serdev_device *serdev)
- 	case QCA_WCN3991:
- 	case QCA_WCN3998:
- 	case QCA_WCN6750:
-+	case QCA_QCA2066:
- 	case QCA_WCN6855:
- 	case QCA_WCN7850:
- 		if (power->vregs_on)
+diff --git a/drivers/interconnect/qcom/Kconfig b/drivers/interconnect/qcom/Kconfig
+index b3187acf90b8d..3f933812eb70f 100644
+--- a/drivers/interconnect/qcom/Kconfig
++++ b/drivers/interconnect/qcom/Kconfig
+@@ -343,6 +343,7 @@ config INTERCONNECT_QCOM_SHIKRA
+ 	tristate "Qualcomm SHIKRA interconnect driver"
+ 	depends on INTERCONNECT_QCOM
+ 	depends on QCOM_SMD_RPM
++	default ARCH_QCOM
+ 	select INTERCONNECT_QCOM_SMD_RPM
+ 	help
+ 	  This is a driver for the Qualcomm Network-on-Chip on shikra-based
 -- 
 2.53.0
 
