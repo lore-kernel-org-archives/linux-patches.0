@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869780;
-	b=niEnRAGmkJColf9BbCFa/yqscRXhtc4VDv5pAgxhnwlyqVluLQ1sJ1QsfT4j6sLB7d0f
-	 wYkquvuYITigkQi0eehvoKaemEfvFS+hj5Vj9I81RNGx9DJYCNY4KBE2rD/pM/U0g5GNU
-	 RUe5+UbqOjiUplCIJDsd+gzFCb4Voop3StppfJs05UNBFcFs41tpLElRJ24YDO92CC/dr
-	 rgQyUC5PqPH7CVFCEISi2wLtJ4rSe+fGnhzYERoeCHCOFayZ9bn8Xui6ejiFSlz/MunA3
-	 /5gRBFoa9QSFc285l3XmXoY6TNOBe5JMtsqlSW5mhO32SA8f2rl+nYkATL6Ffq3GLvQ==
+	t=1797869783;
+	b=zvWNiCIB+E2BXdmUimbMBTDyK/wsqePJF4CE1IDyL92716VecHKMRkfzx9jvtugaDh+9
+	 mBzYQMh23l5MjaYCtmyBfyQr6dnkrvVJ6qNXCMvsREpOyZOUOYFa4ERkIMc50/1fxwQrG
+	 h1t8RJmdus288z3FXFnP2NZpLvqpey1OU731D5ERbNRcSC/Hgv6lu010emjfIA6hzXM/4
+	 YFQivGfMBRRQMdMRNU2cCrBYQKAdk7gUcVUNz6DI6v1nNSV82kbly5j2uIG1rr2pT8xAr
+	 ugUGt5mmLnHFIp3qu6o/PV+x0y1NkkPENEtaglFPxf0qInCZ2/hG+jI1ahVs4/VcEWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869780;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869783;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=09FG4e617X3njKno3LqGVkhPOUVhMYDyl6oNqjwEyXw=;
-	b=3slKeaX0n6x8kOJn/aVALH1hMCLJJldmK6t1tSaTJsOgr8wxgopmMgdvU5JWHPADD7Yc
-	 VMBUK6Eb3wW3FS1lWQtDwXIFT15p4eb7kKCYnxy9sX7jQGhW9+Uf/iPAq+fQhqlIJeGqW
-	 U6xr64i5sLQvb+rCKxigDwwe6P98nVZTnGsl5p2GSeypcp6mKcX5X1Ey9NUmQGsj1qnTd
-	 o/P6hToRMNoQyoKE44T70JcbrAEnChg4uHEFDKyHfGiZo/6c0GMwA/bDCoIuC2k+vv2Y2
-	 DGwCEzxTDEMMQYnrajW9hDtvszAJBygN1V+1yonQr0MLAg78qstULTvP8hPa2VRbSjg==
+	bh=RuNzDSePKR7jDMUBHJmD/9BVGb4xQ1qooUqv8NRWRi8=;
+	b=WrjqhyZsgv/lkKvXp/CWXmCyl6sAudfeep22gAiOXuONFLYGYfM/yRv3XVjOTjeoFaTB
+	 OZ4hs0BIM2R0RHaFNUUHXhVmgQibcGCEpDEofPUrGiaWANM22GN4BeJGuZ3+bJZKIgtVN
+	 40P+w77pi5/EpQbecURazTWn0AXCSCcBYX8dVqKKlEjFmoVnkiJDc2FWNGGLH4d8aB+E8
+	 8HS5GfFGeQDlNcf+Y0iLpzkUBkZEN1vCWwmRzF191nxWakVxaIyN4DcuFayTDbIgkUS5v
+	 lQOxHvmOTfOWlFhvEJVc2ZIKIa8LWleXZXaRON3jOXbPjqiN4XebMvjVCA7DTozE3xA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Sv4xY0mk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O9QJeNfZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 774F5606A31A;
-	Mon, 21 Dec 2026 16:16:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1561A606A31A;
+	Mon, 21 Dec 2026 16:16:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Sv4xY0mk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8E331F000DA;
-	Mon, 21 Dec 2026 16:16:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O9QJeNfZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 714221F000D9;
+	Mon, 21 Dec 2026 16:16:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869780;
-	bh=09FG4e617X3njKno3LqGVkhPOUVhMYDyl6oNqjwEyXw=;
+	s=korg; t=1797869782;
+	bh=RuNzDSePKR7jDMUBHJmD/9BVGb4xQ1qooUqv8NRWRi8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Sv4xY0mktvzciUdgaxk+pEjG0mBCSBFyUv2xbytyMI4jUd86fUIPenE5ElU7bg5vy
-	 Ra8H1vDvsrJTEQ/bHMRDzKS8DoPYeRSn11m2fLOiZSBPGj2YT44e5pAQzO4ueXBd9x
-	 pMcHP7nrNZBgTZKd2yEKDA+4o/JUSVhtRl67Q7U8=
+	b=O9QJeNfZ44OU2DnQAsFDU8Clb47NYabyoJiAfoURobuKN4fC5O49U/neylsMYs1Lm
+	 ZT5hF7Vi0CGi0yMyRjLaxM2x+TmVLeLwwPSLSbGUPQTyYda1DsOYfrYvihbien+39Q
+	 S0cHomAVpU3QhQyfrjnu9VSriBpi2MCioNkLF87U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Haoyu Sun <shyliuli@aosc.io>,
-	Huacai Chen <chenhuacai@loongson.cn>
-Subject: [PATCH 6.18 171/336] LoongArch: Probe ftop instead of eflags for LBT sigcontext access
-Date: Mon, 21 Dec 2026 16:51:52 +0100
-Message-ID: <20261221155107.310654652@linuxfoundation.org>
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 129/336] smb: client: count NT transaction offsets from the SMB header again
+Date: Mon, 21 Dec 2026 16:51:10 +0100
+Message-ID: <20261221155106.334430894@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -67,81 +66,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Haoyu Sun <shyliuli@aosc.io>
+The backport of commit 83d0d5e0ca22 ("smb: client: validate NT
+transaction response layout and offsets") took the upstream code as it
+is, which counts the response length and the parameter and data offsets
+from the start of the buffer. Upstream can do that because commit
+83bfbd0bb902 ("cifs: Remove the RFC1002 header from smb_hdr") removed
+the RFC1002 length from struct smb_hdr.
 
-commit 68924007e279b221d3ddac98bcb55fe92b758620 upstream.
+In this tree struct smb_hdr still starts with that 4-byte length, and
+ParameterOffset and DataOffset count from hdr.Protocol. So the length
+the offsets are checked against is 4 bytes too large, and the parameter
+and data pointers that validate_ntransact() hands back are 4 bytes too
+low.
 
-In protected_save_lbt_context() and protected_restore_lbt_context(), the
-retry loop touches user memory outside lock_lbt_owner() to handle faults
-(such as COW) that cannot be resolved while page faults are disabled.
+Count from hdr.Protocol, as validate_ntransact() did before that
+backport.
 
-Currently it probes regs[0] and eflags, but "struct lbt_context" is laid
-out as:
-
-  struct lbt_context {
-      __u64 regs[4];
-      __u32 eflags;
-      __u32 ftop;
-  };
-
-On the save path, extframe_alloc() enforces 16-byte alignment, so eflags
-and ftop stay on the same page and this cannot happen. On the restore
-path (rt_sigreturn), the context comes from userspace, where a misaligned
-frame could place ftop on a separate page.
-
-Although the previous patch adds 16-byte alignment checks to reject the
-misaligned frames, probing ftop instead of eflags makes the code clearer
-and avoids relying implicitly on alignment to cover the end of the data
-struct. Since sizeof(struct lbt_context) is much smaller than a page, so
-probing regs[0] and ftop covers the entire struct.
-
-Cc: stable@vger.kernel.org
-Link: https://github.com/AOSC-Dev/aosc-os-abbs/issues/18594
-Fixes: bd3c5798484a ("LoongArch: Add Loongson Binary Translation (LBT) extension support")
-Signed-off-by: Haoyu Sun <shyliuli@aosc.io>
-Signed-off-by: Huacai Chen <chenhuacai@loongson.cn>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: 520b48753e3c ("smb: client: validate NT transaction response layout and offsets")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/loongarch/kernel/signal.c |    8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ fs/smb/client/cifssmb.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
---- a/arch/loongarch/kernel/signal.c
-+++ b/arch/loongarch/kernel/signal.c
-@@ -600,7 +600,7 @@ static int protected_save_lbt_context(st
- 	struct lbt_context __user *lbt_ctx =
- 		(struct lbt_context *)get_ctx_through_ctxinfo(info);
- 	uint64_t __user *regs	= (uint64_t *)&lbt_ctx->regs;
--	uint32_t __user *eflags	= (uint32_t *)&lbt_ctx->eflags;
-+	uint32_t __user *ftop	= (uint32_t *)&lbt_ctx->ftop;
+diff --git a/fs/smb/client/cifssmb.c b/fs/smb/client/cifssmb.c
+index 8a9352ddfb6c8..21f8149b72e33 100644
+--- a/fs/smb/client/cifssmb.c
++++ b/fs/smb/client/cifssmb.c
+@@ -3750,7 +3750,7 @@ validate_ntransact(char *buf, char **ppparm, char **ppdata,
  
- 	err |= __put_user(LBT_CTX_MAGIC, &info->magic);
- 	err |= __put_user(extctx->lbt.size, &info->size);
-@@ -621,7 +621,7 @@ static int protected_save_lbt_context(st
- 		if (likely(!err))
- 			break;
- 		/* Touch the LBT context and try again */
--		err = __put_user(0, &regs[0]) | __put_user(0, eflags);
-+		err = __put_user(0, &regs[0]) | __put_user(0, ftop);
+ 	bcc = get_bcc(&pSMBr->hdr);
+ 	end_buf = 2 /* sizeof byte count */ + bcc + (char *)&pSMBr->ByteCount;
+-	buflen = end_buf - buf;
++	buflen = end_buf - (char *)&pSMBr->hdr.Protocol;
  
- 		if (err)
- 			return err;
-@@ -637,7 +637,7 @@ static int protected_restore_lbt_context
- 	struct lbt_context __user *lbt_ctx =
- 		(struct lbt_context *)get_ctx_through_ctxinfo(info);
- 	uint64_t __user *regs	= (uint64_t *)&lbt_ctx->regs;
--	uint32_t __user *eflags	= (uint32_t *)&lbt_ctx->eflags;
-+	uint32_t __user *ftop	= (uint32_t *)&lbt_ctx->ftop;
+ 	data_offset = le32_to_cpu(pSMBr->DataOffset);
+ 	data_count = le32_to_cpu(pSMBr->DataCount);
+@@ -3776,8 +3776,8 @@ validate_ntransact(char *buf, char **ppparm, char **ppdata,
+ 		return -EINVAL;
+ 	}
  
- 	while (1) {
- 		lock_lbt_owner();
-@@ -654,7 +654,7 @@ static int protected_restore_lbt_context
- 		if (likely(!err))
- 			break;
- 		/* Touch the LBT context and try again */
--		err = __get_user(tmp, &regs[0]) | __get_user(tmp, eflags);
-+		err = __get_user(tmp, &regs[0]) | __get_user(tmp, ftop);
- 
- 		if (err)
- 			return err;
+-	*ppparm = buf + parm_offset;
+-	*ppdata = buf + data_offset;
++	*ppparm = (char *)&pSMBr->hdr.Protocol + parm_offset;
++	*ppdata = (char *)&pSMBr->hdr.Protocol + data_offset;
+ 	*pdatalen = data_count;
+ 	*pparmlen = parm_count;
+ 	return 0;
+-- 
+2.53.0
+
 
 
