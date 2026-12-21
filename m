@@ -1,62 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874328;
-	b=qxEb5pOR/3IcD13eqUb8STVS7/vSHCkThpWgP0ZxlmmKcMexUoMYTUB6hMMec0tX8IDp
-	 mtaBaEcuYJQjbrZ0+JqdWuuPMupBBU2RotjnsBv8W+DZwuKdh10iEvEqIAYoHpuBDQeom
-	 61iBg+DOMC9JSPwFKecrBm5G1oPQEqGREQ+c0is+swk/u9Yokr+IhVvRH+R040qvcnzI5
-	 x2PPWuyMZT1+bdaNAl0IbRKz/lBLaFKcDqfWGimiunCfRZuLfEKZff+jq6K0EV8NXk/Um
-	 xl50BRpbicMJeKE8dZqJdPLudYzt1RUkeJocdWMxvzUkuAgqqQ8ea5W6DflciremPWw==
+	t=1797874330;
+	b=VzO8wagYXF2S/+elf8g5xlu/S93XFcgn78FV0rMM+gLf4PHj6UaBJc6/VVzR1s4wJpLM
+	 uYTJUikN67x58OxLpEHtayKu2LTMUTdoKQonOop0pw3yvd3+oIV5qbDndpeFcytVsv31U
+	 MwTOneHAekIBCA6WL9AzBKDDmNm7EyJRi1o/e5F+AQdDKunrUfuZxS/+N9+hvpOGJrLK4
+	 NUHCgRZvClA8tqtIouW8Mb8vXk33BUNIOJKV+K/akrsxF6MO2FlYR27ywwG6aRa84z3V+
+	 B/MXMofrHA5WnkywhwORSRQuFtIFkIWLVAdeOgncWlwuTLYjwOGKMhSCCv3poHaspjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874328;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874330;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=vE+5K8XcPrX/+bPMwb3QJ17mBnmJheaFKlOaZxsxAOA=;
-	b=eyUSdygLNWOKB/Uvm2x0IUAbDlsuWB1IDVsAAc8KB8VySSf7+Rh80tdN4e2lrWr48eLy
-	 MSyrPvneQ4q9IGRGOqaJZyVv3n22tl5MEbIruLLycBMzU02Ao6kFlZIWLdZghtTA0/B8f
-	 RCv0nkFnZVmkg+dRd/W8rBeycl1a21n/T6sAQMe/gdzdmx8tsQXRHkFkKCAyo9shParpV
-	 3mrY64rUBSbwpKONIRmqE2OzMMorpGhUpECsermRDjMZJr4tkeq2C7S3DhXxX12Kl4bax
-	 Np+T4UY/HhD7OTiQR7tzH1yvhy03Y2m4kcMLdbEsJ+M4dyHmZzWn4+M5WUBiSzpOxPA==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=GSLIXdJ2aqnVSNk6KTH0Oz1rZ/gRrXopR/6Xin/JVrY=;
+	b=hclHhTaBlgPDKZp4r5NriEoAWAAheOUSqUxZtBaY1dfNI+LXwEUzeYksbtBRTvpwhJCc
+	 eG5nmLo99cB4LN5uCg4OuEYtpevK6Q0Q3KF/kZiohqR9SgiD8iGGjpq4HQ3d04ng2PmdR
+	 t3iNkCTnweMYtWfqrvRAf6atBsqZBb3BJrfjMtm192X7yGj8Rfr1MEKEMWDSCFi3M23Bu
+	 wzOK5VwtFadUg7qfraculng/t29SlDv5TFg+eUpU/1ND7QoTt0L3hUnlLlzYyEliLO8Hx
+	 nDj66LM2ffaq3LoYKQooSfsRYSH7ftkxJzxhtDJBL11sSHMxhAGgj1fKwKL/bKumNwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYuWDyJy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LzxQ3ELs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E9096107F36;
-	Mon, 21 Dec 2026 17:32:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09DEC6108ED3;
+	Mon, 21 Dec 2026 17:32:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYuWDyJy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B32D81F000DC;
-	Mon, 21 Dec 2026 17:32:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LzxQ3ELs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D65371F000DE;
+	Mon, 21 Dec 2026 17:32:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874328;
-	bh=vE+5K8XcPrX/+bPMwb3QJ17mBnmJheaFKlOaZxsxAOA=;
+	s=k20260515; t=1797874329;
+	bh=GSLIXdJ2aqnVSNk6KTH0Oz1rZ/gRrXopR/6Xin/JVrY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JYuWDyJyWHL26HbM3BIMW+NfhpscY9FTD4nSh7zkyKpxMqqzgTwF/lKYW4cob7Khq
-	 1UUnyvZrlCvXqjPW/iM4UhSyaRFUZKFUen38zoG6NtjW6GMVanhdLDj+KrhYuV4qqb
-	 P4Y0+4YwvCtaLvwlVtg69EBPHgSIk6eP3FamWsby/jIfdUCyhB1qJ4OaVEgRcsPgn6
-	 /fNRXZgGBQkYrm1PsWTm5q/ThufhTny7p3xmlM1HQNgk1eZkOqoJik9ZRzHI1KqcT4
-	 7LShOt2NvJJg1YVNJ30sSGSpX5KMX9DdJuqB8O2St/QVq4MPnw0bn2W76LJ0elq/0X
-	 ecgmP5IkUezig==
+	b=LzxQ3ELsd5MA2A1RLEFaLp6e/XHQveEm5RcoVuRVZXlP1QdZW/JM8nGqucbNRgzkt
+	 dmjZFBHoro0/nrYIUcMfUmmr9lLpKnjd91N/2ZURefpeIv1R7XluNb4VRFlGXPOFJy
+	 wglNRC7qsKTlim/qdHanb0rH0q+YThQd4TxmBRT9vsOI+eoWCQRj2376qkzOTtkCYK
+	 k0Adig8AzHuP219LZn+qX66MKhyi5q5zIOGe4RBtlDuJEiNeTqlMehU3SPuDb+xSpB
+	 2C+E+zmCx/UV/T70qEk/M7/w4ff93743/gqWqk3S1JG31iH7zNel8LENYnJGhmfVgJ
+	 aoZMNf90cwSUg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ching-Te Ku <ku920601@realtek.com>,
-	Ping-Ke Shih <pkshih@realtek.com>,
+Cc: Antheas Kapenekakis <lkml@antheas.dev>,
+	"Derek J. Clark" <derekjohn.clark@gmail.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: coex: set dbcc_en for dual-band-active MLO modes
-Date: Mon, 21 Dec 2026 11:58:37 -0500
-Message-ID: <20261221171316.1184659-602-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] platform/x86: oxpec: Add OneXPlayer 3 quirk
+Date: Mon, 21 Dec 2026 11:58:38 -0500
+Message-ID: <20261221171316.1184659-603-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,306 +66,179 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ching-Te Ku <ku920601@realtek.com>
+From: Antheas Kapenekakis <lkml@antheas.dev>
 
-[ Upstream commit 6e8e123df1d83c2129adc40412925eba5b78fef7 ]
+[ Upstream commit 493f34eacd779e6551e5405440008ea5488c22b0 ]
 
-The 1+1, 2+2 and legacy DBCC link modes are inherently active on both
-hardware bands, but the multi-link update path left dbcc_en untouched
-for these modes, so it retained a stale value from a previous update
-and the coexistence logic could act on the wrong DBCC state.
+The OneXPlayer 3 is a new Intel device by OneXPlayer. It uses the same
+registers as the G1 Intel edition. So, add a quirk for it. Battery
+bypass, capacity limits, fan curves, fan tachometer, and turbo button
+override were confirmed to work.
 
-Set dbcc_en directly in that branch, matching the single-band-active
-modes that already clear it explicitly.
-
-Signed-off-by: Ching-Te Ku <ku920601@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20260916072238.62574-11-pkshih@realtek.com
+Signed-off-by: Antheas Kapenekakis <lkml@antheas.dev>
+Reviewed-by: Derek J. Clark <derekjohn.clark@gmail.com>
+Link: https://patch.msgid.link/20260920190438.3444923-2-lkml@antheas.dev
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `6e8e123df1d8` to the checked-out **Linux v7.3.6** tree. On
-RTL8922D, switching from single-band to dual-band operation can leave
-the coexistence driver reporting DBCC disabled to firmware. In a host
-test of the local driver code, a `2+0 → 1+1 → 0+2` transition produced
-`0 → 0 → 0` before the patch and the expected `0 → 1 → 0` afterward. The
-patch applies cleanly and the patched driver object compiles.
+# platform/x86: oxpec: Add OneXPlayer 3 quirk (upstream 493f34eacd779),
+checked against v7.3.6
 
-### Phase 1 — Commit message
+**Verdict: YES.** This is a 7-line DMI table entry for an existing
+driver, and it applies cleanly here.
 
-- **1.1 Record:** The subsystem is `wifi: rtw89: coex`, the verb is
-  `set`, and the intent is to mark dual-band concurrent operation
-  enabled whenever the driver selects a dual-band-active mode.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Ching-Te Ku
-  <ku920601@realtek.com>`, `Signed-off-by: Ping-Ke Shih
-  <pkshih@realtek.com>`, and the `Link:` to the [original submission](ht
-  tps://patch.msgid.link/20260916072238.62574-11-pkshih@realtek.com).
-- **1.3 Record:** The author describes an omitted write that preserves a
-  previous DBCC value. The message gives no affected version, crash,
-  measured radio symptom, or reproduction procedure.
-- **1.4 Record:** This is an explicit correctness fix. The word `set`
-  describes the missing operation on an existing field.
+## Phase 1: Commit message
+- **1.1** Subsystem `platform/x86: oxpec`. Verb "Add". It adds a DMI
+  match so the OneXPlayer 3 (Intel) uses the existing `oxp_g1_i`
+  register layout.
+- **1.2** Tags:
+  - SoB: Antheas Kapenekakis (author).
+  - Reviewed-by: Derek J. Clark (regular reviewer for this driver).
+  - Reviewed-by and SoB: Ilpo Järvinen (pdx86 maintainer).
+  - Link: patch.msgid.link/20260920190438.3444923-2-lkml@antheas.dev.
+  - No Reported-by, Fixes: or Cc: stable.
+- **1.3** The OneXPlayer 3 uses the same EC registers as the G1 Intel.
+  The author lists what was confirmed working: battery bypass, charge
+  limits, fan curves, fan tachometer and turbo button override.
+- **1.4** Not a hidden bug fix. It is hardware enablement through a DMI
+  quirk entry.
 
-### Phase 2 — Diff
+## Phase 2: Diff
+- **2.1** One file, +7/-0, a single hunk in `dmi_table[]`. No code logic
+  changes.
+- **2.2** Before: `dmi_first_match()` in `oxp_platform_init` finds no
+  entry for board "ONEXPLAYER 3" and returns -ENODEV, so the driver
+  doesn't load. After: the board matches with `driver_data = oxp_g1_i`.
+- **2.3** Category (h): a DMI quirk or ID table addition.
+- **2.4** `DMI_EXACT_MATCH` on board name plus a vendor match is the
+  same pattern as about 30 sibling entries. Only that DMI board is
+  affected, so regression risk is close to zero.
 
-- **2.1 Record:** One hunk in `_update_wl_mlo_info()` changes
-  `drivers/net/wireless/realtek/rtw89/coex.c` by **+2/−0**. One line is
-  blank. The other assigns `wl_rinfo->dbcc_en = 1`.
-- **2.2 Record:** During a normal role update, the shared 1+1, 2+2, and
-  legacy DBCC branch selects the arbitration band and 2.4 GHz PHY.
-  Previously it then exited with the old `dbcc_en`. The patch sets it
-  before `break`, covering all three arbitration-band outcomes. The
-  single-band branches already write zero. [Local mode
-  switch](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/coex.c:7336)
-- **2.3 Record:** This is a stale-state logic bug. When the old value is
-  zero, the caller also misses the transition because it compares the
-  value before and after the update. [Change
-  detection](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/coex.c:7691)
-- **2.4 Record:** The assignment agrees with
-  `rtw89_get_active_phy_bitmap()`, which identifies both PHYs as active
-  for exactly these four case labels when device DBCC is enabled. One
-  qualification is that the role-field comment mentions 2.4 GHz, while
-  the patch follows the hardware mode even when neither band is at 2.4
-  GHz. Firmware behavior in that case was not hardware-tested. [Active-
-  PHY helper](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/core.h:9172) · [Role-field
-  comment](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/core.h:2094)
+## Phase 3: Git history
+- **3.1** `oxp_g1_i` came in with b369395c895bf ("Add support for the
+  OneXPlayer G1"), which is in this tree. The neighbouring entries are
+  all in v7.3: Super X (0b6573e23acc7, v7.2) and X2 Mini Pro
+  (1b3c0028dc060, v7.3).
+- **3.2** There is no Fixes: tag. This is patch 2/2 of a series. Patch
+  1/2 ("Fix Apex charge limit control", upstream 0ccdf9a1381c7) is
+  already in this tree as 8b6c2c832b99f (v7.3.4).
+- **3.3 / 3.5** `git diff HEAD 493f34eacd779 --
+  drivers/platform/x86/oxpec.c` shows only the 7 added lines. The local
+  file is identical to the upstream parent, so there are no missing
+  prerequisites.
+- **3.4** The author has written most of the recent oxpec device
+  additions, and the driver has many prior "Add support for <device>"
+  commits.
 
-### Phase 3 — Git history
+## Phase 4: Mailing list
+- **4.1** `b4 dig` found a single v1 revision, posted as 2/2 on
+  2026-09-20. Derek Clark gave Reviewed-by on this patch. Ilpo applied
+  the series as-is, with a non-blocking remark: future variants should
+  use a struct in `.driver_data` instead of growing switch/case blocks.
+- **4.2** Recipients: platform-driver-x86, LKML, Derek Clark, Joaquín
+  Aramendía, Hans de Goede, and a OneXPlayer (one-netbook.com) contact.
+  There were no NAKs.
+- **4.3** Not applicable: no bug report.
+- **4.4** Patch 1/2 is already in 7.3.y. This patch doesn't depend on
+  it, since only context lines differ.
+- **4.5** A lei search found only the original thread and the v7.4-1
+  pdx86 pull. There was no stable-list discussion.
 
-- **3.1 Record:** Blame traces the switch to `ccd57356f311`, but its
-  original dual-band branch **did write** `dbcc_en`. Commit
-  `af7f59e8e876` (“Add Wi-Fi role info version 10”) removed both sides
-  of that assignment. Ancestry checks place the regression in
-  **v7.3-rc1**, first released in **v7.3**, and present at local `HEAD`.
-- **3.2 Record:** There is no `Fixes:` trailer. Comparing the original
-  implementation with the role-info v10 diff independently identifies
-  the regression.
-- **3.3 Record:** Local file history includes role-notification
-  restructuring and firmware-format updates. The candidate was submitted
-  as patch 10/15. Its one assignment stands alone.
-- **3.4 Record:** Ching-Te Ku authored both the original MLO logic and
-  the role-info v10 change, along with other coexistence fixes in the
-  same submission. `MAINTAINERS` lists the second signatory, Ping-Ke
-  Shih, as the rtw89 maintainer. [Maintainer entry](/home/sasha/linux-
-  cve/MAINTAINERS:23044)
-- **3.5 Record:** The field, switch cases, change detector, and firmware
-  encoder all exist locally. A later upstream change, `57dc6b251419`,
-  sets a separate `rf_combination` field. It supplies no prerequisite
-  for this assignment.
+## Phase 5: Semantic analysis
+`dmi_table` is read by `dmi_first_match()` during init and used by
+`MODULE_DEVICE_TABLE(dmi)` for autoload. The `oxp_g1_i` paths (hwmon
+pwm/fan, charge behaviour and threshold, turbo toggle) all exist in this
+tree; there are 10 `case oxp_g1_i:` sites. Those paths can only be
+reached on hardware whose DMI matches.
 
-### Phase 4 — Mailing list
+## Phase 6: Local tree
+- **6.1** v7.3.6. The driver, the `oxp_g1_i` enum value and all its
+  handling are present.
+- **6.2** Applies cleanly (`git apply --check` passed).
+- **6.3** No earlier OneXPlayer 3 entry exists in the tree.
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID. Its revision
-  search found v1, dated September 16, 2026. The retrieved 17-message
-  thread contains the cover letter, 15 patches, and one maintainer reply
-  confirming series application. It contains no patch-specific
-  objection, test result, or stable nomination. [Submission](https://pat
-  ch.msgid.link/20260916072238.62574-11-pkshih@realtek.com) · [Series
-  thread](https://lore.kernel.org/linux-
-  wireless/20260916072238.62574-1-pkshih@realtek.com/)
-- **4.2 Record:** Ping-Ke Shih sent the patch to `linux-
-  wireless@vger.kernel.org` and copied `ku920601@realtek.com`. The
-  thread establishes maintainer involvement. It carries no independent
-  `Reviewed-by` or `Tested-by`.
-- **4.3 Record:** Searches for the subject and stale-value description
-  found the submission. I found no separate bug report, affected-user
-  count, or measured Wi-Fi or Bluetooth symptom.
-- **4.4 Record:** The cover letter identifies RTL8922DE coexistence as
-  the series target. Neighboring patches concern firmware commands,
-  reports, and radio policy. The isolated build and test below used just
-  patch 10.
-- **4.5 Record:** Two targeted stable-list searches returned no matching
-  discussion. That result carries no weight in the technical verdict.
+## Phase 7: Subsystem
+Peripheral: an x86 handheld platform EC driver. It is actively
+developed, and device-ID additions to it are routine.
 
-### Phase 5 — Code semantics and reachability
+## Phase 8: Impact and risk
+- **Who is affected:** only OneXPlayer 3 owners. Without the entry they
+  get no fan control, charge limiting or turbo button handling under
+  Linux.
+- **Severity:** hardware enablement (missing functionality), not a
+  crash.
+- **Risk:** very low. It is a data-only table entry, exact-matched on
+  board name.
 
-- **5.1 Record:** `_update_wl_mlo_info()` is the only modified function.
-- **5.2 Record:** Its only direct caller is `_update_wl_info()`, gated
-  by `BTC_FEAT_MLO_SUPPORT`. RTL8922D sets that bit.
-  [Caller](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/coex.c:7693) · [RTL8922D
-  feature mask](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:3775)
-- **5.3 Record:** The function queries each hardware band's channel
-  context and calls `_update_wl_link_mode()`. That helper updates the
-  link classification. On returning to the notification path, the driver
-  sends `CXDRVINFO_ROLE`. The RTL8922D v10 encoder copies `r->dbcc_en`
-  directly into the firmware command. [Role
-  notification](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/coex.c:9221) · [Firmware
-  payload](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/fw.c:6626)
-- **5.4 Record:** A normal station association reaches the change
-  through mac80211’s `vif_cfg_changed`, the station-association helpers,
-  `rtw89_core_sta_link_assoc()`, and `BTC_ROLE_MSTS_STA_CONN_END`. That
-  notification refreshes role information. The local channel selector
-  returns 1+1 when both hardware-band bits are active and neither PHY is
-  forced. [Association callback](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/mac80211.c:709) · [Connection
-  notification](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/core.c:5957) · [Mode
-  selection](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/chan.c:478)
-- **5.5 Record:** Both single-band branches explicitly clear the field,
-  and the non-MLO sibling explicitly copies the device DBCC state. The
-  local pre-AGC policy also reads the role field. [Non-MLO
-  assignment](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/coex.c:7451) · [Pre-AGC
-  decision](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/coex.c:6284)
+## Phase 9: Synthesis
+- **For:** this is the device-ID/quirk exception, adding an entry to an
+  existing driver that reuses an existing, fully supported board
+  profile. It is tested on real hardware, reviewed by two people
+  including the maintainer, applies cleanly, and its sibling patch is
+  already in 7.3.y.
+- **Against:** it fixes no bug in the strict sense, and it is new
+  hardware.
+- **Stable rules:**
+  1. Obviously correct and tested: PASS.
+  2. Real user issue: PASS, the hardware doesn't work without it.
+  3. Important: PASS under the device-ID exception.
+  4. Small: PASS, 7 lines.
+  5. No new API: PASS.
+  6. Applies here: PASS.
+- **Exception category:** device ID / DMI quirk for an existing driver.
 
-### Phase 6 — Local applicability
-
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The affected branch is present and exits without
-  writing the field. [Local branch exit](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/coex.c:7395)
-- **6.2 Record:** Worktree and index apply checks passed. Git located
-  the hunk with a 62-line offset. No edit or prerequisite patch was
-  needed.
-- **6.3 Record:** File-scoped history searches and direct inspection
-  found no equivalent correction. The pre-patch test independently
-  confirmed the stale zero.
-
-### Phase 7 — Subsystem
-
-- **7.1 Record:** **Peripheral, hardware-specific.** The affected code
-  controls Wi-Fi/Bluetooth coexistence in the Realtek rtw89 driver. The
-  local tree exposes RTL8922DE support through `CONFIG_RTW89_8922DE`.
-  [Driver configuration](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/Kconfig:175)
-- **7.2 Record:** The most recent 20 driver commits show active
-  development, including RTL8922DE enablement, coexistence fixes, and
-  firmware handling.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The verified population is RTL8922D-based hardware
-  using the MLO-aware coexistence path, including RTL8922DE. The
-  checkout’s build configuration has rtw89 disabled, so I compiled the
-  patched object separately.
-- **8.2 Record:** The concrete trigger is a role refresh in dual-band
-  mode after the role flag was clear. Association supplies a normal
-  path. Direct `NL80211_CMD_CONNECT` requires `CAP_NET_ADMIN` in the
-  relevant namespace. Trigger frequency in the field is unknown.
-  [Connect operation](/home/sasha/linux-
-  cve/net/wireless/nl80211.c:20115) · [Permission
-  check](/home/sasha/linux-cve/net/netlink/genetlink.c:1186)
-- **8.3 Record:** **Medium functional severity.** Affected updates can
-  send a false DBCC value to firmware and skip setting the DBCC-change
-  flags. The evidence establishes these driver failures. Packet loss,
-  audio dropouts, crashes, and security impact remain unverified.
-- **8.4 Record:** **Moderate benefit, low regression risk.** One
-  assignment corrects a reproducible hardware-control error. The
-  remaining uncertainty is firmware interpretation with no 2.4 GHz link
-  or no assigned channel context. The local selector can default to 1+1
-  with no active contexts, so the test establishes mode consistency
-  there, not a measured radio outcome.
-
-### Phase 9 — Stable criteria and decision
-
-- **9.1 Record:** Evidence for backporting includes a reachable local
-  regression, incorrect firmware-command contents, a clean application,
-  a successful object build, and a passing before/after logic test. The
-  limiting evidence is the absence of an on-device test or quantified
-  radio symptom, particularly for the no-2.4 GHz case.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:7)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The assignment matches the
-active-PHY helper. The patched code passed all 144 host cases. |
-| Fixes a real bug affecting users | PASS | An ordinary association can
-propagate the stale value into an RTL8922D firmware command. |
-| Important issue | PASS | Incorrect coexistence control state reaches
-firmware and suppresses transition handling. Severity is medium. |
-| Small and contained | PASS | One executable line in one existing
-switch branch. |
-| No new feature or API | PASS | The patch writes an existing field in
-an existing firmware interface. |
-| Applies to this tree | PASS | Both apply checks and the isolated
-`coex.o` build succeeded. |
-
-- **9.3 Record:** No exception category is needed. This corrects driver
-  logic for supported hardware.
-- **9.4 Record:** The verified firmware-state error and the narrow,
-  tested correction justify backporting the candidate by itself to
-  v7.3.6.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the repository root, Makefile version, `git describe`,
-commit object, body, and trailers. The exact upstream subject and diff
-matched `6e8e123df1d8` on `origin/master`. |
-| 2 | Compared the supplied before/after blobs, inspected `git show
---numstat` and the full local switch, and checked the active-PHY helper
-and field comments. Confirmed +2/−0 and the four affected case labels. |
-| 3 | Ran line-limited blame, inspected `ccd57356f311` and
-`af7f59e8e876`, and checked release ancestry with `git merge-base --is-
-ancestor`. Reviewed file-scoped, author-scoped, and follow-up history.
-These checks distinguish the original working implementation from the
-v7.3 regression. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants. Direct
-web/raw fetches failed and initial `b4` lookups returned some HTTP 503s.
-Both the saved `b4` mailbox and an independent `lei` fetch recovered 17
-messages. Read the submission, cover letter, and reply. Targeted `lei`
-searches found only the submission in the general archive and no stable-
-list match. |
-| 5 | Semcode was unavailable. Traced callers, callees, feature masks,
-channel selection, role change flags, pre-AGC, and the firmware encoder
-with source searches and direct reads. |
-| 6 | Checked local ancestry, worktree and index applicability, file
-history, and assignment history. Built the patched `coex.o` against the
-checkout’s prepared headers in a temporary directory. The driver sources
-still matched `HEAD`. |
-| 7 | Checked `MAINTAINERS`, Kconfig, the driver Makefile, chip data,
-and the 20 most recent driver commits. |
-| 8 | Checked the connect permission in nl80211 and generic netlink. Ran
-the original and patched MLO functions with mocked channel queries
-against the local active-PHY helper: nine mode values, two prior flag
-values, two hardware-band arguments, and four channel arrangements. **32
-of 144 mismatched before the patch; zero mismatched afterward.** The
-explicit single→dual→single sequence also passed. An initial harness
-build needed the local link-mode enum and kernel-compatible compiler
-flags. The corrected harness ran successfully. |
-| 9 | Compared the results with the checked-out stable rules.
-**Unverified:** on-device firmware behavior, field incidence, and radio-
-level symptoms. None is assumed in the verdict. |
+## Verification
+- [Phase 1] `git show 493f34eacd779`: tags as listed. It is the 7-line
+  upstream commit.
+- [Phase 2] Read `dmi_table` and the board enum in the local `oxpec.c`.
+  `oxp_g1_i` exists with 10 case sites, and init returns -ENODEV when
+  `dmi_first_match` fails.
+- [Phase 3] `git describe --contains`: Super X is in v7.2, X2 Mini Pro
+  in v7.3. The Apex fix 8b6c2c832b99f is in v7.3.4 with upstream
+  0ccdf9a1381c7.
+- [Phase 3] `git diff HEAD 493f34eacd779 -- oxpec.c` = +7 only. No
+  missing prerequisites.
+- [Phase 4] `b4 dig -a`: single v1 revision. `b4 dig -m`: Derek R-b on
+  2/2, Ilpo applied as-is with a style remark, no NAKs.
+- [Phase 4] lei search: only the original thread and the v7.4-1 pull.
+  Nothing on stable.
+- [Phase 6] `git apply --check`: applies cleanly to v7.3.6.
+- UNVERIFIED: the author's hardware-test claim; there is no independent
+  Tested-by.
 
 **YES**
 
- drivers/net/wireless/realtek/rtw89/coex.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/platform/x86/oxpec.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/net/wireless/realtek/rtw89/coex.c b/drivers/net/wireless/realtek/rtw89/coex.c
-index b1834e7109e8b..5ef548339d2ad 100644
---- a/drivers/net/wireless/realtek/rtw89/coex.c
-+++ b/drivers/net/wireless/realtek/rtw89/coex.c
-@@ -7403,6 +7403,8 @@ static void _update_wl_mlo_info(struct rtw89_dev *rtwdev, u8 hw_band)
- 			wl_rinfo->pta_req_band = RTW89_MAC_0;
- 			wl_rinfo->dbcc_2g_phy = RTW89_PHY_0;
- 		}
-+
-+		wl_rinfo->dbcc_en = 1; /* two HW-band both active */
- 		break;
- 	}
- 
+diff --git a/drivers/platform/x86/oxpec.c b/drivers/platform/x86/oxpec.c
+index 38c272995437e..c4c4babe8e307 100644
+--- a/drivers/platform/x86/oxpec.c
++++ b/drivers/platform/x86/oxpec.c
+@@ -223,6 +223,13 @@ static const struct dmi_system_id dmi_table[] = {
+ 		},
+ 		.driver_data = (void *)oxp_g1_i,
+ 	},
++	{
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "ONE-NETBOOK"),
++			DMI_EXACT_MATCH(DMI_BOARD_NAME, "ONEXPLAYER 3"),
++		},
++		.driver_data = (void *)oxp_g1_i,
++	},
+ 	{
+ 		.matches = {
+ 			DMI_MATCH(DMI_BOARD_VENDOR, "ONE-NETBOOK"),
 -- 
 2.53.0
 
