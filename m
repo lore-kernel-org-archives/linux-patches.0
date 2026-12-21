@@ -1,132 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.209.137.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797882478;
-	b=PmTyQukQvHoQCrhcrT+tk2SP7D6+jjQmyABjSB3cyr34SQ/XFqC0kNHzLdLvBugPS5zG
-	 KBw5rM0OVser79l7w9/0GfSdH6q19ViYbr2nBRzP5WGaZu0yNHLyKhodYEEHmXL5oSvrM
-	 f4o8zmW3uXCxwQs1aep5AERFGXsaD/xIRvjeu5fzgYPlVlnjRteRSNj/fl4kZa/Y2WKW6
-	 RQa5E7k1L6s2xYMdzo0T+Vyvv8P8nZqqTPiGlCXpK9ShbbMMH5eiCu64VSHLX62JA5m0l
-	 jF584Kpll4cHFvJTN3gJ3ockD84XysiWHDelQu+5j1KDiksFwizSPwF2AqDUIz6ooAw==
+	t=1797883757;
+	b=xsGGLGpNWF4bvKfoSiOceKmPhEn66uckIgl2eWU9CZi0nazsDyuO0KLlPOm+yww1qDz2
+	 qXY6ZljpDdrc6DPKugyBXLoCz6+yK/MuFSYZrUFZU1QVsaAchSthje9CSKWjvaLGLxeQN
+	 43gWWP01rrzn2v3hYi53FA6KwKjyyWC6zZcd9pYUcUnTlQ6NIla/E2kGxlaw1bs3k6hxh
+	 fmVMJ5BvZIgQz9FLC01n9RgMPDowqdZ6AcnNK1SKM8fxIFxYL+XBbB0bktVa/KzPELPQO
+	 xCVmcb2zVGixlW3w+9LJFoUjDBX1i9DKBxPQ3ApopJpDFZcIwnV3P7Jo3oYrPc9bxVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797882478;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=vdbTJBcUHD/1HB3MPjBUEkIBFy8NhXmFpUVkZ+jJgLU=;
-	b=Nq3WQ4zkvdqVVrdXXAo3TG5gF2EgEtn0vCNtVyEtH/a9gq13UVZyDIOvi72O+jqU6opG
-	 4QjHl7OZvMdiykjg8MpQRV/TaZYEGJtzpSY+vEWs5clZk99FG4GQrYuDYvq8eJk6NTPaP
-	 K7GJ5xKZGpkrQN+l6BJJMnGmnEURN37A6tFK8nQhMEzRMlAcxlPdXXD4B+SyamoDOAvU6
-	 s++lDCAjPmebfJeB66ItlrXlcnfdawUZdwMW1eCOKFGDEgWl7TlJ//aJBnDUEyKgi3Yn6
-	 dt/tA5kyNQ2cxjRf7ESsKAb0PUO5NNNIOIbSdD8ksu6ltzt6eN85dTeA/43HLwthYyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797883757;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Filter:
+	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
+	 References:Content-Transfer-Encoding;
+	bh=fruK/wqopYGX1pkSeHVsQ6ypVo7SA2ytaw4ufPUbL+E=;
+	b=EbimhN2ivPb83Ak9T/PD76XiZAjobntGTJ7EDUOqeFkh56yAxYEve3eP/V6wlwKWcBDD
+	 cjOXBqJCdC/HAEWD4uD82x3bc2rfPiyxldURBYW/hP/GMs66D755p3eU1kW4iqnX7AJ/+
+	 oxfeluRSS/diGpKuRjvrq6x/f6PqNITghmAjUijjQ8zRkLFiaHnHBoZBQ39PlMbjO0Yew
+	 iRZ54c18Ks40vA3SqaTcN7+l8sYbyv6UGpMmFwxl7pOjlKhEzc9eGKiOKBAPs9Ft03TSy
+	 YF0FA5nQ235LKPAYzhUAsI1emcLSkUMBbu/6oN4GnYIVt81NWN/vA2OFmL5DQ7G5f1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=nw+z3u2l;
-	arc=none smtp.remote-ip=209.85.222.181
-Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=vivaldi.net;
+	spf=pass smtp.mailfrom=vivaldi.net;
+	dkim=pass header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=o5+oNAv8;
+	arc=none smtp.remote-ip=31.209.137.12
+Received: from smtp.vivaldi.net (smtp.vivaldi.net [31.209.137.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80CA7606A333
-	for <patches@lists.linux.dev>; Mon, 21 Dec 2026 19:47:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80CA7606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5572F606A31A
+	for <patches@lists.linux.dev>; Mon, 21 Dec 2026 20:09:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5572F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vivaldi.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vivaldi.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=nw+z3u2l
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-94c95320a9fso574826085a.3
-        for <patches@lists.linux.dev>; Mon, 21 Dec 2026 11:47:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1797882476; x=1798487276; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vdbTJBcUHD/1HB3MPjBUEkIBFy8NhXmFpUVkZ+jJgLU=;
-        b=nw+z3u2lRDa2O+SnVH09qq77cfVVPQN720874OSFJmTHdmtm15r8wGxSVdE+ZEB0XA
-         eUuNZdCixqq74tSmwahRUgFNCKo8NxhAaLzIs3uAumtzwS/Pr4AIsntJ2LocbI3R6/dS
-         MQ0mAOqpHhMFaOQOistihl0nZuJRV5KIfpyT6EncsH3U2oUOkvhNTAwm3CrlH9pBGTUi
-         OsOG7wTqgN1nFyiN8C+vffK4gBN3iXNfrdZaQAMVRwV8+Vw7TdmsyOmBnBQPr1QR6h5c
-         JL3dMV1zF8QcqfGInnwx86LBZQko0HNPiR8NnQQw7ZD0rAl+qBjOh/Q4ym3IO35uLULT
-         OX7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797882476; x=1798487276;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vdbTJBcUHD/1HB3MPjBUEkIBFy8NhXmFpUVkZ+jJgLU=;
-        b=pjdS84pObRZX86G/hGUtRQtwU4mFG0d3cpPdqQfYDm98Zmtnf2zNQcG1OPrxsjLQsB
-         Hzg0AjPMr5sC1sa/ZhUhXYlizE/Owks/5Afoqt3xHiCK6i4+nyNC9e1vt/2Sik6s8TUb
-         dJWugA3ET5Bz0ZYAhWv5A1aDDwFvl4X3GANn6q1ZPwnHLNVK1CP5On0NCwTNi4AeT7HL
-         8MoDDk2I3VpLFllBdgZpb/vM4E3GyxsepFO02NNbcxbrBsXPoD4NF6nF6Coaz7yM8qeU
-         OjoVOLNzX419l4H6ZGiVfS32gRtQItFhM9+ZdNp6S4vh3ZhsGsNRgtpiGi+UpqA2yznu
-         V5HA==
-X-Forwarded-Encrypted: i=1; AL+hErEhBVXVU3VlBulZ3TfpT5Z2Zer41qYRRxtAe9iwUohpsWF6Rk1eumqrCNTKKi+1sdQWdwj5Ub95@lists.linux.dev
-X-Gm-Message-State: AB4q+uHBWYaKoYUD8LA0zBPU1Mk3ZCvPQOUCmCr6qpYUKoG8EkbZHLT1
-	Ab4bN+L+asPqRuUUIlNBSO0FIYcyt3fRW4qhO1evYnr6AQVA+c0GIfEPddZ5NFRKCf4=
-X-Gm-Gg: AZFdTZfk02swMdWLcXXKYiAncfOepNzCZAYwos7A/GioldwOD2visMdOt0wBaSOZikO
-	GNzljkh8jzBcj2MAQ9eOA7Lk+3EiaN0wp8lETWhR7n3otgMpri+Zcs0Z9RDyuZhoSgYsZg2MhzK
-	MD2QrrnjeIGvJFACYhRMM6KI8WJteCUNweRAMbFX2yGjN/hK6Odn/SInvf/WIf2w3w+k/VzIetS
-	mD/5tb46U293CqwlckK22JJd+eWpkMouexMXMA8BU44471LO3lmHTHdkDPez3pZVsYq+x/88vRA
-	Y8uUO7AaArpuMbdqOrC0cqPPP1woZZK8dEAq0/O2NxncrqPUSN4aSb4oVQqlizOwP2fDoDWV107
-	2RXxxRmJdomQtkMbmUjPHzmGK2SBbl5NuINcmQ7C1Ib3XFkk5G4kVz0w1WFM5L4acNGDqujNirf
-	0CxllfLH/e/9fZ8lCy/GSvsfNS2fnsvHBvU64B1AlbvTcd2HRAy67H9HXj+wq9v+dSxvrdc0ucE
-	TG4+owmacjbTmLHx90E2UixelTYwj6mzy7Q1Uqsx3nPCiSP4ye3oVXUZbtJfnbmwRzkRkV/Qvcn
-	ycfyXwvFOMU39ZIFR8KXthgOjdi4ffjefaSXwN+IkcmTcm2KXkStGwJmlk0PGgPCAuSoMpsbXsf
-	ff1ietDxAB5TqjoZxR3uo6qCpV4rBGJA=
-X-Received: by 2002:a05:620a:44cc:b0:955:7112:6f8 with SMTP id af79cd13be357-95571121151mr329571385a.71.1797882476362;
-        Mon, 21 Dec 2026 11:47:56 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951def4cfb0sm626413585a.13.2026.12.21.11.47.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 11:47:55 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xfjMR-00000001OJT-1BBs;
-	Mon, 21 Dec 2026 15:47:55 -0400
-Date: Mon, 21 Dec 2026 15:47:55 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
-	linux-coco@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
-	Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
-	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v12 00/37] coco: guest: Add a shared-granule allocator
- for host-shared memory
-Message-ID: <20261221194755.GF134039@ziepe.ca>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <00e6c54c-3529-426d-9b1e-e122a8a6de20@kernel.org>
- <yq5av74rj4gm.fsf@kernel.org>
+	dkim=pass (2048-bit key) header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=o5+oNAv8
+Received: from localhost (localhost [127.0.0.1])
+	by smtp.vivaldi.net (Postfix) with ESMTP id C2D33FCD84;
+	Mon, 21 Dec 2026 20:09:04 +0000 (UTC)
+X-Virus-Scanned: Debian amavis at smtp.vivaldi.net
+Received: from smtp.vivaldi.net ([127.0.0.1])
+ by localhost (mxo-1.viv.dc01 [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id XuEVh8RWQ9hT; Mon, 21 Dec 2026 20:09:02 +0000 (UTC)
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.vivaldi.net B8622FCD83
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vivaldi.net;
+	s=default; t=1797883742;
+	bh=fruK/wqopYGX1pkSeHVsQ6ypVo7SA2ytaw4ufPUbL+E=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=o5+oNAv89h6PsxvgPb6CcfrS0Qdb9j1Qq6VwU5e0eCyLZzVDJSpwVbOks+sVCJkjk
+	 +ltlJjs2sYPObFE9SJY4+cPVBR6ur147eRpOSb9b3Iwqbhu/9PCIPEs0qtUOeyTtxH
+	 QyjH2ahQP+PFZgPEOmVIrXAAfqRfOgOtkmkOmO+SvfcE6jZa4b3hMhGNSO89bM9G/T
+	 7tzXEMps4Ig+hllYFoWV2Vm6MB0EIB3MPQIV6jtOC0NX0yGHDs8Cdy2F0OBVht3Jj3
+	 aWW/KKXFtkgfs68Ir9A5KxhTDscWGtDdfwx9bBi3SkpUZ5AwIE3xmm0POBY4GwZVgr
+	 xgK2lfUycf02A==
+From: Denis Yakovlev <mfthesun@vivaldi.net>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Denis Yakovlev <mfthesun@vivaldi.net>,
+	patches@lists.linux.dev,
+	stable@vger.kernel.org,
+	Takashi Iwai <tiwai@suse.de>,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Enable bass speakers on HONOR MagicBook Pro 16 2024
+Date: Mon, 21 Dec 2026 23:08:57 +0300
+Message-ID: <20261221200857.70700-1-mfthesun@vivaldi.net>
+In-Reply-To: <20261221171316.1184659-701-sashal@kernel.org>
+References: <20261221171316.1184659-701-sashal@kernel.org>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -135,37 +75,12 @@ List-Subscribe: <mailto:patches+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <yq5av74rj4gm.fsf@kernel.org>
 
-On Thu, Dec 17, 2026 at 09:15:45PM +0530, Aneesh Kumar K.V wrote:
-> "David Hildenbrand (Arm)" <david@kernel.org> writes:
-> 
-> > On 12/16/26 06:37, Aneesh Kumar K.V (Arm) wrote:
-> >> 
-> 
->  [ ... 300 lines skipped ... ] 
-> 
-> >>  mm/Makefile                                   |   1 +
-> >>  mm/cc_shared.c                                | 245 ++++++++++++++++++
-> >
-> > Looking at the diff ... this feels misplaced in core-mm.
-> >
-> > As discussed off-list, it's just a coco-specific wrapper around the basic page
-> > allocator interface.
-> >
-> > Is there maybe some place in drivers/virt/coco ? Or if that's for some reason
-> > not doable, something new in virt/coco ?
-> >
-> > Long story short: I don't think core-mm should be involved in this :)
-> 
-> How about moving the allocator code to drivers/virt/coco/page_alloc.c?
+Hi Sasha,
 
-It seems weird to put an allocator that alot of built in code will use in a
-drivers/ directory..
+Please take 5cc1749b5f154 ("ALSA: hda/realtek: Drop unneeded DAC override for HONOR MagicBook Pro 16 2024") together with this backport. It drops the unneeded DAC override and corrects the speaker descriptions in the original commit.
 
-So I'd go to virt/lib/ probably
+af53cdc10cdea is optional and only needed for headset microphone support.
 
-Jason
+Thanks,
+Denis
