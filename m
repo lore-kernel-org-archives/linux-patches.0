@@ -1,68 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874499;
-	b=niE+wxvVqbp97aHK3aapn5CR8lLttsffmVHgGB6WgIDDmF2qGCVINHEHxsC92ukDeiaa
-	 r/XpVJ56Hil+hp/fp7TzqmTIux40y86B759hZOR3/5EH8K/chmWkNqsWa57KUtpztulXQ
-	 p84IVRmARRPYjNzJWOTOFyY9BCoUug+bEAJxu8PqPPibs/innFPM/kegGZQsD/neaa80+
-	 pFAYf1m0Levj0/BwQKEV4o0CmzjBmdEs0qO9WjHSB3C/W62TLEHxZYrJlLUzosgIVt40f
-	 yibNMjKnvsilnXX8yHQRFSQ1zMhLefjpPpK5AgnTZl8107eQcCgZhswq9cY7IDcPMPA==
+	t=1797874501;
+	b=NxLfoalnyPTmwm1tGr0zwyivwm6uCES6LJPCjlODDGYd07dSWrF34QRc76TVPg+5hTYn
+	 YAR5cmv6AelVbZcieTmhCwvU1lDzxAJHuVGGlrKJT4SG2Vkugxkd4C89tD+1W1/slQPi1
+	 p0fGxxcKt17HipPXE+gEPysl/MZN/mRFadvugoz/DS9hiDdlg0Lvapaomcg1x3BzfMvW2
+	 m3r3p4VZmvtBeSsmqiytdth1rg1BityPGOIw9Cp0MEeZHkT4rpQQCNhzZYR+zTZpMQ49Q
+	 2gXjogZnuK8FhGnyY7jvjni37qjyMmKidbW1KynPDoTlcVIaMHJSvd0qOMxKBZlqgrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874499;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874501;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=hNw/lpGX82ZZBESwbXJkTSPR7rDxli56QwAe0ypjNLs=;
-	b=q44db9SIV1Wrg1+aLUdB45s8qOm4wx8mO85ZNORpmUKn9ETjrEARCLIaSVu7brLgshQy
-	 K/aiiBiQiuQbaJFVcn9dBJKAe3NO+2Op5UgLE3/vu1Oble+f3/sHIsXmuMCmXplJwWqaB
-	 +iPTKZKYCL47Wzj1zWim+sRniwMOQfaC7wDbSICKrEbPKk8imGJFvO7TLs2nRjgWfY03g
-	 T6ubPnnTavcuP6P3DQYayMZRcRlm+McvgQlf/mV1Pg+weI9L6CCpO/PNj4j1gZl1/VbbC
-	 gwtePdJFnQY5YByADjMH7LHDStJMiPNRKvvH+CddgTivY2v6eCogG+PSfluN9KalycQ==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=7neKFrUU786J5m7C6nD6QeIsyh+RE39JmrOMA/kHXo4=;
+	b=dpJ5Emw+8gxFqapsUQ3M7xkGtstwN1r3pkXUv5VtYEaGAbP41VA8KN9pWvOfhbhf9wWy
+	 QxFJZ/b6XEaKrXZpCZeTgYSjdyzd71y4qKUAeKg7YW7EOVRWyyPK7GR10ka8XEmYCmjep
+	 orRCIUN0/v0/XHiLywp4ZOSvB222oNlodQhVGyTpUVuAAuodWXrd+Ov43/y++Ct+q1BLA
+	 H1DwD2/uHU8HguBr8SeNOilDinfE0qJjSNzpkhO/RYB+i4DKgiADg0a4FC4vSDf19DUQr
+	 VyYLSQOh/jQ0Zki0dAt3gtkbLwEbhj23Y2eIj4BbYKS+ndy1rv08N2TN8PjX1dorSmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+clIbFs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mj6O+x26;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8435D60AA817;
-	Mon, 21 Dec 2026 17:34:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A6D8606EB3F;
+	Mon, 21 Dec 2026 17:35:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+clIbFs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C2521F000DA;
-	Mon, 21 Dec 2026 17:34:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mj6O+x26
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE6DB1F000D9;
+	Mon, 21 Dec 2026 17:34:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874499;
-	bh=hNw/lpGX82ZZBESwbXJkTSPR7rDxli56QwAe0ypjNLs=;
+	s=k20260515; t=1797874501;
+	bh=7neKFrUU786J5m7C6nD6QeIsyh+RE39JmrOMA/kHXo4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P+clIbFszKzy8vF8TJ9KRhwj18cvEbDUFKcTQ9RhwAJh//DZFXKoUmslsfRUOXTb8
-	 FhQiR542FU3vR3tmICxyRDRgN8QsBEVHpmFQAsqNfj6X3lz79aWrs5MXYMx/5Z6sX4
-	 27P7ZXNz+csuHRfyZaV726RPOQnUye1BPMiM9/CbPo6jUil3Gwm8VUmpijEhfh+7Cx
-	 KOhvb2m2i8UD+n1mlCKhvmAQlmwLEh5+1etCq4JhMyD3yuobxL5R4ARJDz81olwOiM
-	 lHa3MT3ZWcDLIW3FLUcBsg68C3jpI+0BXhU4ttBI88CtQggGCKHc42RVqv095w1oDX
-	 cfneEYwaTEDJQ==
+	b=mj6O+x26ab/rBGUr9ZPVhba1PfrXn07l1IHhbDM95kPQCFjVSw5hzc3KRusnSU95o
+	 h5DHOPN/4BXrzzY7IPmj6rXt5mVOXjI9jb/MTC3DJrynli/wuDeSnIMxvTx6SD0Oxh
+	 BdcBdzaoQADuGj854iFIuTrOoBefKat0sfDQGZWsFvBOUSXWj7yv5t7/qRKYrcx/8c
+	 MZd7PwdHCPXOGOiNKpZyEEY12daAFMeaNFv1vFWaWq2filGHpyA32XAM+u2067iSMb
+	 ZQP//iPt+WcyF5ucVutHicStcYuydvNax8iWLaC27by7lhN+9PRcySsAl2R35VYysT
+	 dXumyG17sqIjg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: =?UTF-8?q?Vin=C3=ADcius=20Ramon=20Fontanela?= <vfontanela@gmail.com>,
-	Arend van Spriel <arend.vanspriel@broadcom.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Hugo Deco <hugodeco@sufficit.com.br>,
+	Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	aspriel@gmail.com,
-	franky.lin@broadcom.com,
-	hante.meuleman@broadcom.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	brcm80211-dev-list.pdl@broadcom.com,
-	SHA-cyfmac-dev-list@infineon.com,
-	netdev@vger.kernel.org,
+	axboe@fb.com,
+	sagi@grimberg.me,
+	linux-nvme@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] wifi: brcmfmac: allow ISO3166 fallback for BCM4350
-Date: Mon, 21 Dec 2026 12:00:17 -0500
-Message-ID: <20261221171316.1184659-702-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] nvme-pci: add NO_FUA quirk for ADATA XPG GAMMIX S70 BLADE
+Date: Mon, 21 Dec 2026 12:00:18 -0500
+Message-ID: <20261221171316.1184659-703-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,305 +66,382 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Vinícius Ramon Fontanela <vfontanela@gmail.com>
+From: Hugo Deco <hugodeco@sufficit.com.br>
 
-[ Upstream commit c56821fb3eeec2a8fbf30086b85fdb836cf4e781 ]
+[ Upstream commit f4ae106069982da3e36293d8e627cb9a540034a0 ]
 
-BCM4350 devices using brcmfmac on x86/PCIe may have no platform-provided
-country code map. In that case brcmf_translate_country_code() falls back to
-ISO3166 codes only for chips accepted by
-brmcf_use_iso3166_ccode_fallback().
+On the ADATA XPG GAMMIX S70 BLADE (PCI 1cc1:5370, firmware 03020P5E)
+every Write with the FUA bit set takes 200, 400 or 600 ms to complete,
+always a multiple of ~200 ms, while a plain Write completes in
+0.0-0.4 ms and a Flush in ~1.3 ms. Tracing nvme_setup_cmd and
+nvme_complete_rq shows the whole delay is between submission and
+completion, i.e. inside the device (e.g. FUA write, control 0x4000:
+598.3 ms).
 
-BCM4350 is currently missing from that list, despite the adjacent BCM4345
-and BCM4356 being present. Add BCM4350 so these devices can use the ISO3166
-country code with revision 0.
+Because ext4/jbd2 issue FUA for every journal commit, fsync() on this
+drive stalls for 250-890 ms and desktop applications freeze.
 
-Signed-off-by: Vinícius Ramon Fontanela <vfontanela@gmail.com>
-Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
-Link: https://patch.msgid.link/20260915174300.28363-1-vfontanela@gmail.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Add NVME_QUIRK_NO_FUA, which stops advertising BLK_FEAT_FUA while
+keeping the volatile write cache enabled, so the block layer emulates
+FUA with a Write followed by a Flush. Durability semantics are
+unchanged. Apply it to the S70 BLADE through nvme_id_table.
+
+With the quirk applied, 4 KiB O_DIRECT|O_DSYNC writes and
+create+write+fsync drop from 250-890 ms to a 0.82-0.85 ms median
+(30 samples, two partitions on the same drive).
+
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Hugo Deco <hugodeco@sufficit.com.br>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `c56821fb3eee` to the checked-out v7.3.6 tree
-(`1a0388846138`).** Its brcmfmac driver drops a country update on a
-BCM4350 with no platform map or fallback override. The author tested the
-one-line fix on a MacBookPro14,1: a channel-116 access point missing
-from scans became visible, and NetworkManager connected. The patch
-applies cleanly to this checkout. [Hardware test and review
-thread](https://lore-kernel.gnuweeb.org/linux-wireless/CAKuTqBQoU9sSN7Az
-OQ5kBbBjt0CD%3DN0KBK8GwocBn1dOEVdVNA%40mail.gmail.com/T/)
+**Backport `f4ae106069982` to the checked-out v7.3.6 tree.** This tree
+sends native Force Unit Access (FUA) writes to the affected SSD. On the
+tested drive, ordinary `fsync()` operations stalled for 250–890 ms. The
+quirk preserves the write-cache flush guarantee, applies cleanly, and
+compiled against the local kernel. The main uncertainty is firmware
+coverage: the PCI ID match covers every revision, while the measurements
+cover `03020P5E`. [Patch and measurements](https://lore-
+kernel.gnuweeb.org/linux-nvme/CAGFVba_n%2BFhrp42X4Yn5hjBd%3DYWP-
+_2FVpCsxO_mogWGrfHd3w%40mail.gmail.com/T/)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `wifi: brcmfmac`. The verb is *allow*. The
-  stated intent is to let BCM4350 use the existing ISO 3166 country-code
-  fallback.
-- **1.2 Record:** The four trailers, in order, are `Signed-off-by:
-  Vinícius Ramon Fontanela <vfontanela@gmail.com>`, `Acked-by: Arend van
-  Spriel <arend.vanspriel@broadcom.com>`, `Link:
-  https://patch.msgid.link/20260915174300.28363-1-vfontanela@gmail.com`,
-  and `Signed-off-by: Johannes Berg <johannes.berg@intel.com>`. There
-  are no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, or stable
-  `Cc` trailers.
-- **1.3 Record:** The body identifies the missing BCM4350 switch case
-  and the x86/PCIe configuration in which a platform map may be absent.
-  It specifies revision 0 for the fallback. The body gives no kernel
-  version, scan symptom, or test result. Those details come from v1.
-- **1.4 Record:** *Allow* describes a hardware fix. The original
-  submission documents loss of connectivity to an existing network and a
-  successful before-and-after test. [Original submission](https://lore.k
-  ernel.org/r/CAKuTqBQoU9sSN7AzOQ5kBbBjt0CD=N0KBK8GwocBn1dOEVdVNA@mail.g
-  mail.com)
+- **1.1 Record:** Subsystem `nvme-pci`. Action `add`. The patch adds a
+  device-specific workaround for unusually slow FUA writes on the ADATA
+  XPG GAMMIX S70 BLADE.
+- **1.2 Record:** The complete trailers are `Reviewed-by: Christoph
+  Hellwig <hch@lst.de>`, `Signed-off-by: Hugo Deco
+  <hugodeco@sufficit.com.br>`, and `Signed-off-by: Keith Busch
+  <kbusch@kernel.org>`. There are no `Fixes`, `Reported-by`, `Tested-
+  by`, `Acked-by`, `Link`, or `Cc` trailers. The author supplies the
+  test evidence in the body. [Upstream commit](https://linux.googlesourc
+  e.com/linux/kernel/git/torvalds/linux/%2B/f4ae106069982da3e36293d8e627
+  cb9a540034a0)
+- **1.3 Record:** On PCI `1cc1:5370`, firmware `03020P5E`, the author
+  measured FUA writes taking roughly 200, 400, or 600 ms. Ordinary
+  writes took 0–0.4 ms and an explicit flush about 1.3 ms. One traced
+  FUA command took 598.3 ms between submission and completion.
+  Applications waiting for synchronous I/O froze visibly. The report
+  identifies the firmware but gives no affected kernel release.
+  [Author’s report](https://lore-kernel.gnuweeb.org/linux-nvme/CAGFVba_n
+  %2BFhrp42X4Yn5hjBd%3DYWP-_2FVpCsxO_mogWGrfHd3w%40mail.gmail.com/)
+- **1.4 Record:** The word “add” describes the implementation. The
+  before-and-after measurements establish a hardware workaround with a
+  concrete user-visible benefit.
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-- **2.1 Record:** One file, one hunk, **+1/−0**. The sole edit adds
-  `case BRCM_CC_4350_CHIP_ID:` to `brmcf_use_iso3166_ccode_fallback()`.
-  [Local switch](</home/sasha/linux-
-  cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c:7973>)
-- **2.2 Record:** For a changed country on an affected device, the
-  current helper returns false, translation returns `-EINVAL`, and the
-  notifier exits before writing to firmware. With the new case,
-  translation zeroes the request, copies the two country letters into
-  `country_abbrev` and `ccode`, and succeeds. Zeroing sets `rev` to 0.
-  [Translation](</home/sasha/linux-
-  cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c:8003>)
-  · [Notifier](</home/sasha/linux-
-  cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c:8293>)
-- **2.3 Record:** The defect is chip-specific regulatory configuration.
-  An explicit country table takes precedence. A device with
-  `trivial_ccode_map` already takes the fallback.
-- **2.4 Record:** The line selects an existing, tested translation path.
-  The material risk is firmware variation: the switch matches the
-  BCM4350 chip ID across revisions, while the published hardware test
-  covers one machine. The notifier checks the firmware write result
-  before refreshing the bands.
+- **2.1 Record:** `drivers/nvme/host/core.c` adds 2 lines,
+  `drivers/nvme/host/nvme.h` adds 8, and `drivers/nvme/host/pci.c` adds
+  2. Total **12 insertions, 0 deletions**, all in the NVMe host driver.
+- **2.2 Record:** The four hunks have distinct effects.
+  `nvme_update_ns_info_block()` clears `BLK_FEAT_FUA` after the existing
+  cache-capability decision. `enum nvme_quirks` allocates bit 24.
+  `nvme_quirk_name()` maps that bit to `no_fua`. `nvme_id_table[]`
+  assigns it to `1cc1:5370` before the generic NVMe class match. The
+  behavioral change occurs during namespace configuration. [Candidate di
+  ff](https://linux.googlesource.com/linux/kernel/git/torvalds/linux/%2B
+  /f4ae106069982da3e36293d8e627cb9a540034a0%5E%21/)
+- **2.3 Record:** The mechanism is a hardware quirk. On a write-cached
+  queue without native FUA, `blk_insert_flush()` keeps any requested
+  preflush, strips FUA from the data write, and schedules a postflush.
+  The block layer completes the sequence after the postflush or returns
+  an error. This preserves the kernel’s durability contract. [Local
+  flush sequencing](/home/sasha/linux-cve/block/blk-flush.c:390)
+- **2.4 Record:** The implementation is small and uses the existing
+  flush path. Its main regression risk is an extra flush on another
+  firmware revision with the same PCI ID and efficient native FUA. The
+  patch contains no firmware-version filter. [PCI matching
+  definition](/home/sasha/linux-cve/include/linux/pci.h:1061)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** `73345fd21298` introduced the missing-map `-EINVAL`
-  path in v4.6. `a21bf90e927f` introduced the current per-chip fallback
-  in v5.18, initially for BCM4345. Blame attributes the switch and its
-  default rejection to that commit. These dates establish the code
-  history. The BCM4350 hardware report establishes the symptom.
-- **3.2 Record:** There is no `Fixes` target to follow. The relevant
-  earlier revert, `151a7c12c4fc`, records that a blanket fallback broke
-  access-point mode on BCM4359/9. That history explains why the
-  candidate names one chip.
-- **3.3 Record:** Local file history shows the same mechanism extended
-  individually to BCM43602 (`21947f3a74d6`), BCM43430 (`d173d0207bda`),
-  and BCM4356 (`659fda7f35f0`). The last 20 file changes reveal no
-  prerequisite for the proposed case.
-- **3.4 Record:** Author-filtered brcmfmac history found only this patch
-  through the candidate and no prior match at local `HEAD`. The listed
-  Broadcom driver maintainer is Arend van Spriel, who acknowledged it.
-  Johannes Berg is listed for wireless networking drivers. [Broadcom
-  maintainership](</home/sasha/linux-cve/MAINTAINERS:5369>) · [Wireless
-  maintainership](</home/sasha/linux-cve/MAINTAINERS:18935>)
-- **3.5 Record:** The helper, chip constant, PCIe device match, and
-  firmware entries all exist locally. The patch requires no companion
-  commit. [Chip ID](</home/sasha/linux-
-  cve/drivers/net/wireless/broadcom/brcm80211/include/brcm_hw_ids.h:37>)
-  · [PCIe firmware entries](</home/sasha/linux-
-  cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:88>)
+- **3.1 Record:** Blame attributes the paired `BLK_FEAT_WRITE_CACHE |
+  BLK_FEAT_FUA` assignments to `1122c0c1cc71` (first in v6.11) and the
+  namespace `no_vwc` condition to `8a825d22a709` (v6.13). The underlying
+  policy goes back to `a7d2ce2832d8` (v3.16), which advertised flush and
+  FUA together for NVMe devices with a volatile cache. These commits
+  date the **driver policy**. The first kernel on which someone
+  experienced the S70 BLADE symptom is unverified.
+- **3.2 Record:** No `Fixes:` target was supplied. Inspection of
+  `1122c0c1cc71` shows that its predecessor already passed `vwc, vwc` to
+  `blk_queue_write_cache()`. The queue-limits conversion preserved the
+  earlier behavior.
+- **3.3 Record:** Recent local history includes the KIOXIA XG10d quirk
+  (`f333182e8881`) and Micron 4100AT quirk (`c72f9f7bd23c`). Both
+  concern DMA alignment. Neither supplies a prerequisite for this patch.
+- **3.4 Record:** The author-filtered NVMe host history returned this
+  contribution from Hugo Deco. The local `MAINTAINERS` file lists
+  reviewer Christoph Hellwig and committer Keith Busch as NVMe
+  maintainers. [NVM Express maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:19580)
+- **3.5 Record:** The patch is standalone. The local tree has the
+  feature bits, quirk-name helper, PCI quirk propagation, and block-
+  layer postflush implementation. Bit 24 is available. The application
+  and compilation checks below confirmed compatibility.
 
-### Phase 4 — Mailing list and hardware report
+### Phase 4 — Mailing-list research
 
-- **4.1 Record:** `b4 dig` matched v2 by patch ID. It found v1 on
-  September 1 and v2 on September 15, 2026. Arend said the change looked
-  good and requested a resend because line wrapping prevented `git am`
-  from applying v1. He acknowledged v2 on October 4. The four-message
-  thread contains no technical objection or stable nomination.
-  [Submission and replies](https://lore-kernel.gnuweeb.org/linux-wireles
-  s/CAKuTqBQoU9sSN7AzOQ5kBbBjt0CD%3DN0KBK8GwocBn1dOEVdVNA%40mail.gmail.c
-  om/T/)
-- **4.2 Record:** `b4 dig -w` identified the author, Arend, `linux-
-  wireless@vger.kernel.org`, `brcm80211@lists.linux.dev`, and
-  `brcm80211-dev-list.pdl@broadcom.com`. Arend replied personally.
-  [Maintainer acknowledgment](https://lore.kernel.org/r/20261004094519.1
-  323940-1-arend.vanspriel@broadcom.com)
-- **4.3 Record:** One reporter tested a 2017 13-inch MacBook Pro, PCI ID
-  `14e4:43a3`, running Fedora 44 with kernel 7.1.12. The concrete test
-  used an access point on channel 116 at 5580 MHz. The author observed
-  it missing before the patch and connected afterward. [Author’s test re
-  port](https://lore.kernel.org/r/CAKuTqBQoU9sSN7AzOQ5kBbBjt0CD=N0KBK8Gw
-  ocBn1dOEVdVNA@mail.gmail.com)
-- **4.4 Record:** Both submissions contain the same single case
-  addition. The archive search by author and chip returned those two
-  revisions. There is no companion patch in the thread.
-- **4.5 Record:** Searches for `BCM4350 ISO3166` in the stable archive
-  and with a stable-list filter found no matching discussion. This
-  search result carries no weight in the technical verdict.
+- **4.1 Record:** `b4 dig` located v2 by author and subject after the
+  patch-ID endpoint returned an error. `b4 dig -a` listed v2. A separate
+  archive search found v1 on October 22 and v2 on November 3. In v1,
+  Busch requested PCI-ID matching, and Hellwig acknowledged the
+  magnitude of the improvement despite his general reluctance to add
+  quirks. V2 incorporated Busch’s request and received Hellwig’s review.
+  I found no later revision or outstanding objection. [V1 submission](ht
+  tps://lore.kernel.org/r/CAGFVba_mDRomduXFV5HugBvb9sKhNzdhgDvkCvUvcdOhy
+  4ri4Q@mail.gmail.com/) · [Busch’s requested
+  change](https://lore.kernel.org/r/aun-iBepyYhdGsZ5@kbusch-mbp/) · [V2
+  review thread](https://lore-kernel.gnuweeb.org/linux-nvme/CAGFVba_n%2B
+  Fhrp42X4Yn5hjBd%3DYWP-_2FVpCsxO_mogWGrfHd3w%40mail.gmail.com/T/)
+- **4.2 Record:** `b4 dig -w` confirmed submission to `linux-nvme`, with
+  Keith Busch, Jens Axboe, Christoph Hellwig, Sagi Grimberg, and Andres
+  Freund copied. Hellwig supplied the explicit review.
+- **4.3 Record:** The submission is the first-hand bug report. Deco
+  tested 4 KiB `O_DIRECT|O_DSYNC` writes and create/write/`fsync()`
+  across two partitions of **one physical drive**, reporting 30 samples
+  and patched medians of **0.82–0.85 ms**. I found no independent
+  reproduction on another S70 BLADE. [Test report](https://lore-
+  kernel.gnuweeb.org/linux-nvme/CAGFVba_n%2BFhrp42X4Yn5hjBd%3DYWP-
+  _2FVpCsxO_mogWGrfHd3w%40mail.gmail.com/)
+- **4.4 Record:** V1 and v2 are revisions of one patch. Their difference
+  in matching strategy requires no companion patch. The v2 and committed
+  diffs have identical added code.
+- **4.5 Record:** Stable-list searches for the model and firmware
+  returned no matches. Neither retrieved review thread contained a
+  stable nomination or a stable-specific objection.
 
 ### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** `brmcf_use_iso3166_ccode_fallback()` is the only
-  modified function.
-- **5.2 Record:** Its sole caller is `brcmf_translate_country_code()`,
-  whose sole caller is `brcmf_cfg80211_reg_notifier()`. The driver
-  registers that function as `wiphy->reg_notifier`. [Callback
-  registration](</home/sasha/linux-
-  cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c:8403>)
-- **5.3 Record:** The helper calls no functions. The notifier reads the
-  firmware `country` value, translates the requested country, writes
-  `country` on success, then calls `brcmf_setup_wiphybands()` if
-  firmware accepts the write. [Notifier
-  implementation](</home/sasha/linux-
-  cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c:8268>)
-- **5.4 Record:** A userspace `NL80211_CMD_REQ_SET_REG` request can
-  queue a regulatory hint. When cfg80211 establishes the new domain, it
-  updates registered radios and invokes their notifier. The explicit
-  request requires `CAP_NET_ADMIN`. The user-visible consequence is a
-  missing network during ordinary Wi-Fi use. [Netlink
-  operation](</home/sasha/linux-cve/net/wireless/nl80211.c:20002>) ·
-  [Capability check](</home/sasha/linux-
-  cve/net/netlink/genetlink.c:1182>) · [Regulatory
-  dispatch](</home/sasha/linux-cve/net/wireless/reg.c:2531>)
-- **5.5 Record:** The four existing chip cases share the same fallback.
-  The nearby code also supports a platform opt-in through `brcm,ccode-
-  map-trivial`. [Platform handling](</home/sasha/linux-
-  cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/of.c:25>)
+- **5.1 Record:** The two modified functions are
+  `nvme_update_ns_info_block()` and `nvme_quirk_name()`. The other edits
+  are the enum and PCI ID table.
+- **5.2 Record:** `nvme_update_ns_info()` calls the block helper for NVM
+  namespaces and supported zoned namespaces. Namespace allocation and
+  validation both call it during scanning. `nvme_quirk_name()` serves
+  the existing PCI quirk-parameter parser and the controller’s `quirks`
+  sysfs display. [Namespace dispatch](/home/sasha/linux-
+  cve/drivers/nvme/host/core.c:2544) · [Parameter
+  parser](/home/sasha/linux-cve/drivers/nvme/host/pci.c:116) · [Sysfs
+  display](/home/sasha/linux-cve/drivers/nvme/host/sysfs.c:703)
+- **5.3 Record:** `nvme_pci_alloc_dev()` takes quirks from
+  `id->driver_data` and passes them to `nvme_init_ctrl()`. The namespace
+  helper identifies the namespace and commits its queue limits with
+  `queue_limits_commit_update()`. The name helper returns a string and
+  calls no other function. [PCI setup](/home/sasha/linux-
+  cve/drivers/nvme/host/pci.c:3689) · [Queue-limit
+  commit](/home/sasha/linux-cve/drivers/nvme/host/core.c:2512)
+- **5.4 Record:** An ordinary file `fsync()` reaches `ext4_sync_file()`.
+  When a full journal commit is needed, JBD2 submits the commit record
+  with `REQ_PREFLUSH | REQ_FUA` if barriers are enabled and asynchronous
+  commit is disabled. The PCI submission path reaches `nvme_setup_rw()`,
+  which translates `REQ_FUA` to `NVME_RW_FUA`. With the quirk, the block
+  layer instead sequences the postflush, and `nvme_setup_flush()` emits
+  an NVMe Flush. This path is reachable by an unprivileged process
+  syncing its own file. [VFS entry](/home/sasha/linux-cve/fs/sync.c:202)
+  · [ext4 fsync](/home/sasha/linux-cve/fs/ext4/fsync.c:96) · [JBD2
+  condition](/home/sasha/linux-cve/fs/jbd2/commit.c:151) · [NVMe write
+  setup](/home/sasha/linux-cve/drivers/nvme/host/core.c:1016)
+- **5.5 Record:** The local SCSI disk driver uses the same capability
+  combination. Its `broken_fua` handling clears FUA support, and
+  `sd_set_flush_flag()` independently advertises the write cache. [SCSI
+  precedent](/home/sasha/linux-cve/drivers/scsi/sd.c:204)
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**. The local
-  switch omits BCM4350, and the no-map path returns `-EINVAL`. An
-  isolated test of the local translation functions reproduced that
-  return value.
-- **6.2 Record:** `git apply --check --verbose` succeeded at local line
-  7978. The 101-line offset required no edit to the patch.
-- **6.3 Record:** The local code and path-limited history showed no
-  equivalent BCM4350 fix. Applying the candidate to a temporary copy
-  changed the observed translation result from `-EINVAL` to the
-  requested two-letter code with revision 0.
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
+  `1a0388846138`. This checkout advertises native FUA when the
+  controller has a volatile cache and the namespace permits it. PCI
+  `1cc1:5370` has no specific entry and falls through to the generic
+  NVMe match. The neighboring S50 and S70 entries have different PCI
+  IDs. [Local cache decision](/home/sasha/linux-
+  cve/drivers/nvme/host/core.c:2481) · [Local PCI
+  table](/home/sasha/linux-cve/drivers/nvme/host/pci.c:4254)
+- **6.2 Record:** `git apply --check --verbose` passed on all three
+  files. The PCI hunk had a two-line offset and needed no edit. I
+  applied the patch to a temporary copy of the v7.3.6 driver and
+  compiled `core.o`, `pci.o`, and `sysfs.o` against the local kernel
+  headers.
+- **6.3 Record:** Local code and path-limited history searches found no
+  equivalent workaround. The unrelated S70 entry at `1dbe:5236` sets
+  `NVME_QUIRK_BOGUS_NID`, which does not change FUA handling.
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL**, by affected population. The change is
-  in Broadcom’s FullMAC Wi-Fi driver. The reported PCIe configuration
-  uses `CONFIG_BRCMFMAC` and `CONFIG_BRCMFMAC_PCIE`. [Driver
-  Kconfig](</home/sasha/linux-
-  cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/Kconfig:40>)
-- **7.2 Record:** The driver is active. Its last 20 local commits
-  include fixes for receive DMA handling, P2P removal, and transmit
-  completion. Blame shows that the specific fallback mechanism predates
-  this recent work.
+- **7.1 Record:** **IMPORTANT** — NVMe host storage. The generic block
+  layer supplies the existing fallback. The automatic behavioral change
+  is scoped by the PCI device match.
+- **7.2 Record:** The latest 20 local `drivers/nvme/host/` commits show
+  active maintenance across PCI, core, and fabrics, including device
+  quirks and namespace fixes. The FUA policy itself predates that recent
+  activity.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is BCM4350 users whose
-  platform supplies neither an explicit country table nor the trivial-
-  map override. The switch itself has no x86 or Mac model restriction.
-- **8.2 Record:** The affected path runs when the driver receives a
-  valid, different country and successfully reads the current firmware
-  setting. It skips the boot default `00` and short-circuits an already-
-  set country. The failure is deterministic under those conditions. Its
-  population-wide frequency is unverified.
-- **8.3 Record:** **MEDIUM severity.** The demonstrated failure prevents
-  discovery of and connection to an affected access point. One machine
-  and one channel have a documented before-and-after result. [Hardware r
-  eport](https://lore.kernel.org/r/CAKuTqBQoU9sSN7AzOQ5kBbBjt0CD=N0KBK8G
-  wocBn1dOEVdVNA@mail.gmail.com)
-- **8.4 Record:** **High benefit for affected users, low regression
-  risk.** The fix restores connectivity with one chip case. The
-  historical BCM4359/9 regression makes firmware compatibility a real
-  consideration. The candidate keeps that chip outside the fallback, and
-  the BCM4350 reporter tested the behavior being enabled.
+- **8.1 Record:** The affected population is hardware-specific: systems
+  using the matching PCI SSD through `CONFIG_BLK_DEV_NVME`. The
+  workspace’s saved `.config` disables that driver. For the compile
+  check I explicitly selected its objects. The verdict concerns v7.3.6
+  source builds that enable the driver. [NVMe
+  Kconfig](/home/sasha/linux-cve/drivers/nvme/host/Kconfig:5)
+- **8.2 Record:** The trigger is a write requiring persistence on the
+  affected write-cached drive. The author reproduced it with ordinary
+  synchronous file workloads. The local journal path confirms that it
+  requires neither privileged device access nor a timing race.
+- **8.3 Record:** **MEDIUM severity** under the supplied scale. The
+  demonstrated failure is a repeated application-visible stall of up to
+  890 ms. The report establishes a serious interactivity problem, with
+  no reported panic, deadlock, or data loss.
+- **8.4 Record:** **High benefit for affected users, low backport
+  risk.** The author measured sub-millisecond patched medians. The local
+  code preserves requested preflush and post-write persistence ordering.
+  The residual risk is the performance of the additional flush on
+  untested firmware sharing the ID. [Measurements and
+  review](https://lore-kernel.gnuweeb.org/linux-nvme/CAGFVba_n%2BFhrp42X
+  4Yn5hjBd%3DYWP-_2FVpCsxO_mogWGrfHd3w%40mail.gmail.com/T/) · [Block-
+  layer durability contract](/home/sasha/linux-
+  cve/Documentation/block/writeback_cache_control.rst:86)
 
-### Phase 9 — Stable-rule assessment
+### Phase 9 — Stable criteria and decision
 
-- **9.1 Record:** The evidence for backporting is the hardware result,
-  maintainer acknowledgment, locally reproduced translation failure, and
-  clean application. The limitation is test coverage across BCM4350
-  firmware revisions and operating modes. I did not run a full kernel
-  build or an on-device v7.3.6 test.
-- **9.2 Record:** The six requested criteria are assessed against the
-  [local stable-kernel rules](</home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:10>).
+- **9.1 Record:** Evidence for inclusion is the measured application
+  stall, maintainer-reviewed PCI match, existing flush implementation,
+  clean application, and successful object build. The evidence limiting
+  confidence is the single drive and firmware tested. Independent
+  hardware reproduction, other firmware revisions, and power-loss
+  testing remain unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:9)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | The author tested the one-line
-change on hardware. Local before-and-after translation checks passed. |
-| Real user-affecting bug | PASS | The reporter could see and join the
-channel-116 network after applying the fix. |
-| Important issue | PASS | Loss of connectivity to an affected network
-is a functional hardware failure. The local rules explicitly include
-hardware quirks. |
-| Small and contained | PASS | One added line in one driver function. |
-| No new feature or API | PASS | The patch selects an existing firmware
-country-code format for an already-supported chip. |
-| Applies to the local tree | PASS | The exact candidate diff passed
-`git apply --check`. |
+| Obviously correct and tested | PASS | Local flush sequencing checked,
+author tested the hardware, patched objects compiled |
+| Real bug affecting users | PASS | Repeatable synchronous-I/O stalls on
+the identified drive |
+| Important issue | PASS | Ordinary journal commits can visibly freeze
+applications |
+| Small and contained | PASS | 12 added lines in three NVMe host files,
+52-line standard diff including context and headers |
+| No new feature or API | PASS | Adds a quirk value to existing driver
+machinery, including its existing display and parser |
+| Applies to this local tree | PASS | All hunks apply to v7.3.6 without
+editing |
 
-- **9.3 Record:** The applicable exception is a **hardware-specific
-  workaround**. The PCI device ID and driver support already exist.
-- **9.4 Record:** The demonstrated connectivity benefit and narrow scope
-  justify backporting the candidate unchanged to v7.3.6.
+- **9.3 Record:** The applicable stable exception is a **hardware-
+  specific workaround** in an existing driver. The local stable rules
+  explicitly recognize hardware quirks.
+- **9.4 Record:** The measured reduction in synchronous-I/O latency and
+  the verified flush ordering justify taking the patch as written for
+  v7.3.6.
 
 ### Verification
 
-| Phase | Actions and results |
+| Phase | Checks performed and results |
 |---|---|
-| 1 | Checked the repository root, Makefile, exact tag, and `HEAD`.
-Located the candidate by a file-scoped subject search and read its full
-Git message and trailers. The matching project directory had no memory
-index. |
-| 2 | Read `git show --numstat --patch`, the candidate’s parent switch,
-and the local helper, translator, and notifier. Confirmed one insertion
-and the error path before the firmware write. |
-| 3 | Ran range-limited `git blame`, inspected the historical patches
-and revert, and checked introduction-release boundaries with `git merge-
-base --is-ancestor`. Searched file history, author history, related
-function names, local chip definitions, and `MAINTAINERS`. |
-| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes. Read
-the four-message thread. Direct web access to lore search pages failed,
-but the mbox and archive mirror supplied the discussion. Public-inbox
-searches recovered both author submissions and returned no stable-list
-match. |
-| 5 | Semcode was unavailable. Scoped `git grep` and source reads
-verified direct callers, firmware operations, notifier registration,
-regulatory dispatch, netlink permissions, and sibling cases. |
-| 6 | Confirmed inspected files matched `HEAD`. Dry-ran the exact patch
-and applied it to a temporary source copy. Compiled the local helper and
-translator before and after with a standalone harness. All seven cases
-passed in both versions: BCM4350 without a map, already-set country,
-explicit map hit and miss, excluded BCM4359, included BCM4356, and the
-trivial-map override. |
-| 7 | Read driver Kconfig and the last 20 brcmfmac commits to check
-configuration scope and subsystem activity. |
-| 8 | Cross-checked trigger conditions against local source and the
-reported symptom against v1. Broader firmware coverage and prevalence
-remain unverified. |
-| 9 | Checked each criterion against the checkout’s stable rules, exact
-diff, applicability result, and available test evidence. |
+| 1 | Identified the checkout using `git rev-parse`, `git describe
+HEAD`, and the Makefile. Located the exact non-merge commit by a path-
+limited subject search and checked its full message and trailers. |
+| 2 | Inspected `git show --stat --patch` and `git diff --check`.
+Confirmed four hunks, 12 additions, three files, and no whitespace
+errors. |
+| 3 | Ran line-limited blame on all affected areas, inspected the
+historical diffs, tested release ancestry with `git merge-base --is-
+ancestor`, and checked file-, function-, and author-specific history.
+These establish the policy history and local prerequisites. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, retrieved v1 separately,
+and read both three-message threads. Direct archive web fetches failed,
+but mailbox retrieval succeeded. Raw v2 and commit patch IDs differed. A
+direct diff comparison found only blob indexes, hunk location, and blank
+context-line formatting differed. Archive searches recovered both
+revisions and returned no stable-list model or firmware match. |
+| 5 | Semcode was unavailable. Used source searches and function-body
+inspection across NVMe, VFS, ext4, JBD2, block flush handling, and SCSI
+to verify the callers, request flags, NVMe commands, completion
+ordering, and analogous workaround. |
+| 6 | Checked the local device table, quirk enum, cache flags, and
+recent history. Ran the application check, applied the patch in a
+temporary directory, and confirmed all three compiled outputs. The
+reviewed checkout files remained clean. |
+| 7 | Checked `MAINTAINERS`, the NVMe host Kconfig, and the latest 20
+path-limited host commits for ownership, scope, and activity. |
+| 8 | Checked the author’s measurements against the workload path and
+the breadth of `PCI_DEVICE()`. No matching device was visible in local
+PCI sysfs, so the timings are the author’s hardware results. |
+| 9 | Compared the verified results with the checked-out stable rules.
+Hardware behavior beyond the reported firmware and physical power-loss
+durability were not independently tested. |
 
 **YES**
 
- drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/nvme/host/core.c | 2 ++
+ drivers/nvme/host/nvme.h | 8 ++++++++
+ drivers/nvme/host/pci.c  | 2 ++
+ 3 files changed, 12 insertions(+)
 
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-index 62d072b6369ef..24f8c78e2671f 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-@@ -7978,6 +7978,7 @@ static bool brmcf_use_iso3166_ccode_fallback(struct brcmf_pub *drvr)
- 	switch (drvr->bus_if->chip) {
- 	case BRCM_CC_43430_CHIP_ID:
- 	case BRCM_CC_4345_CHIP_ID:
-+	case BRCM_CC_4350_CHIP_ID:
- 	case BRCM_CC_4356_CHIP_ID:
- 	case BRCM_CC_43602_CHIP_ID:
- 		return true;
+diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
+index f1b7d7c50d65f..0c4423d98f32e 100644
+--- a/drivers/nvme/host/core.c
++++ b/drivers/nvme/host/core.c
+@@ -2493,6 +2493,8 @@ static int nvme_update_ns_info_block(struct nvme_ns *ns,
+ 		lim.features |= BLK_FEAT_WRITE_CACHE | BLK_FEAT_FUA;
+ 	else
+ 		lim.features &= ~(BLK_FEAT_WRITE_CACHE | BLK_FEAT_FUA);
++	if (ns->ctrl->quirks & NVME_QUIRK_NO_FUA)
++		lim.features &= ~BLK_FEAT_FUA;
+ 
+ 	if (info->is_rotational)
+ 		lim.features |= BLK_FEAT_ROTATIONAL;
+diff --git a/drivers/nvme/host/nvme.h b/drivers/nvme/host/nvme.h
+index 11d82eb62f677..0b353cb7cb089 100644
+--- a/drivers/nvme/host/nvme.h
++++ b/drivers/nvme/host/nvme.h
+@@ -192,6 +192,12 @@ enum nvme_quirks {
+ 	 * Admin queue DMA buffers must be page aligned
+ 	 */
+ 	NVME_QUIRK_ADMIN_PAGE_ALIGN		= (1 << 23),
++
++	/*
++	 * The device is extremely slow on FUA writes but fast on Flush;
++	 * do not advertise FUA so the block layer emulates it.
++	 */
++	NVME_QUIRK_NO_FUA			= (1 << 24),
+ };
+ 
+ static inline char *nvme_quirk_name(enum nvme_quirks q)
+@@ -245,6 +251,8 @@ static inline char *nvme_quirk_name(enum nvme_quirks q)
+ 		return "dmapool_align_512";
+ 	case NVME_QUIRK_ADMIN_PAGE_ALIGN:
+ 		return "admin_page_align";
++	case NVME_QUIRK_NO_FUA:
++		return "no_fua";
+ 	}
+ 
+ 	return "unknown";
+diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
+index fc245ed2dded1..d09d1380cefcb 100644
+--- a/drivers/nvme/host/pci.c
++++ b/drivers/nvme/host/pci.c
+@@ -4266,6 +4266,8 @@ static const struct pci_device_id nvme_id_table[] = {
+ 		.driver_data = NVME_QUIRK_BOGUS_NID, },
+ 	{ PCI_DEVICE(0x1cc1, 0x5350),   /* ADATA XPG GAMMIX S50 */
+ 		.driver_data = NVME_QUIRK_BOGUS_NID, },
++	{ PCI_DEVICE(0x1cc1, 0x5370),   /* ADATA XPG GAMMIX S70 BLADE */
++		.driver_data = NVME_QUIRK_NO_FUA, },
+ 	{ PCI_DEVICE(0x1dbe, 0x5216),   /* Acer/INNOGRIT FA100/5216 NVMe SSD */
+ 		.driver_data = NVME_QUIRK_BOGUS_NID, },
+ 	{ PCI_DEVICE(0x1dbe, 0x5236),   /* ADATA XPG GAMMIX S70 */
 -- 
 2.53.0
 
