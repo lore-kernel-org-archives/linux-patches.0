@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873395;
-	b=cPfmxnmMHnkipiPjcbsX7sqaStqEdxzki8pU+Jiq7oPDsw2PWm/LUbf1/h1apJV21Fq9
-	 PlMPYJCuLLCbngzsseZ/H5DgVqsMYlwfQ4edbELikCNLmbGVoShzB3xHPqzAHd6nwFkKP
-	 09SnrzR36S40y0Pxs691a1BPZN7cP916M6knIxIuN8/lyh6FsSEqM1zj3sJrisqP6uwKP
-	 gsSlVtUVwgncbjSZGH606GWOvUyz36BrglhT3NjhgLJbtTkmCC7+YiLaNgzFBqRSovlVT
-	 RaYVcEUs2T3ngPVBJWB1wZtZR9gKZStWOtpb93pb9bVMtYyg2SQIiXjmlU1dCRnG/YQ==
+	t=1797873397;
+	b=RCVsytHrySbNQht+O/GFqPQASD46Wc5hJi6o7rcBxLV2GNCojdMcjDbzkb+JxuKuDMIN
+	 PHbEaP7DSi+v+klNdt38H9BUj2AJ9+mA4LsY54NpveHABTAxTeG5XAILreuOFDOijJx3u
+	 gasn9V2KWO2ddbQqQ02B2CFga2IvRNlzW/whZ0W9hhiMCpjdMLXW/HNVn3dD/op2sO64S
+	 0oM6SZ2uso24YfV7KHKxY2e7o/nj3T17n34Y0iN87VrwN6cbY2/qOrgva+/WAWnqJfj4+
+	 jkeBvrtjBRNqsFbElvgyqrkntfSO+YtozMLVte1hFxz35AYTo1l4VcuKfQ3hiaqMEVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873395;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873397;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=2pq7QbF+q6pMr8SbofQsTzoX6PH4dM4D68hkbqO62cA=;
-	b=NaoEZFg2hFHiOCsO6Lc16HQpdMW1vqBUs/n19DbnS79I9F0yogPnBW1mBAFMXLLvwWbu
-	 lhNNeSZCGv7WODUGvtoE62WxXTJnbrjZ3a1JsWvB929LEvH4TC3AwwB899uChixVjUFxo
-	 ZT568bBkQqvWAff8E8FE8ztCI8lkds/WibjFgVtvos3M+GZoUctrQjSvk/hcjkdA0CP5i
-	 ffaKOAtzwmOEpZWEqM+cZpp733D5uGIRltYcgCvlzCgfFKYDhXz0eBpTaqNOsmNwGiUCM
-	 xwj5dkqZXlCl1GNZ/v4pvYssplClS8BGXCpNRQZadtxqpeftQjJMaqtF6CW4BO73X0w==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=X31cmGInE6NE1+cncavSvAMviYN9wiezp4M8PRH8O2U=;
+	b=LodkxQOpAI1wCVlh/cRB1OwJgNQTzObrGryxgvbxNOZQrlw49P9ZYgFYG/qNkdeB24EV
+	 VaZVBYl2P03kanvpRYWk32yioruV+iSuwN/dvRG+ig10JLF0G27T70GNRWHU2SFQfBL34
+	 jOwp1Wez3qm2dlzxPpOn2SBCli0BgHHZGTL4JFFSBGEOkRDpFpn/9rc2hh1kWStjkWbkd
+	 OeyZQxXbhtSXMbZxqiWrwRMErypXtBO5ysxMdftoElJhQy3soo1rQa5K8fTqZ+crGjynw
+	 yyLHpyhQeVjB+9HOEEYDiMel+U7UsPzG99oeF51xR79X9DrfSE94hXItvUor4A6rWrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZQ4LEFcn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fib2mRPh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB3FC606A64E;
-	Mon, 21 Dec 2026 17:16:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D1DC606A653;
+	Mon, 21 Dec 2026 17:16:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZQ4LEFcn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85FF81F000D9;
-	Mon, 21 Dec 2026 17:16:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fib2mRPh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3F1C1F000D9;
+	Mon, 21 Dec 2026 17:16:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873394;
-	bh=2pq7QbF+q6pMr8SbofQsTzoX6PH4dM4D68hkbqO62cA=;
+	s=k20260515; t=1797873397;
+	bh=X31cmGInE6NE1+cncavSvAMviYN9wiezp4M8PRH8O2U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZQ4LEFcnmufOn57fKUO0VD4R0fFyQQU2jkxWE4Yxqj7BOmtAxu3LlzDdo5OL36M83
-	 jWnlqX0JPzVi/Mjb3r/x3ClxzepMPfzSoQCve39xP5YvHapjTwobbUo1XlVeki4OWn
-	 1SkZQxMaUAeSOvRLOL9vNkYB2Z5BSBz/IJtUki4NJLMeDXYCBZEJSq/2biAVA3YbCR
-	 65ey45+lc6bJVeXaqMbJpCB2fmeMSEwTv3id3sFgAIRfioltbh3MUtekbZJo7B8HCe
-	 TmPl0Hi4MnVqq++HvQDObynNUTzIsx4Zh/spZzuLeIxTCt/wt532w4s4DuEtjOIMbn
-	 FA1Jg1OMM0HMA==
+	b=Fib2mRPhiK2OoT4lyxwpslqbnshEBRSPZ1C7Nc8oBV5HkL8Ty/ynJ0R9/kAcPP8RZ
+	 jDW5RN+cRXVKz05glJD/q/5Fl+nM+bOzxeO6sIwMY4RmE8E6PhCJ465enNzV144x33
+	 ANcK0y7saymN9LgxKIjmE+MQiFv+cMn0nWf1tfmR9IgqbDPVf1muTA5MdbFBEJDLNd
+	 IMkucqfQDpyO8heljjldy61z9BEEPImc/nFoJ9z/GDCsZd0SKnL746nITublnyRXOy
+	 tvyXOmVuRy4WJ0310v8xyaYPE4h83iLmOIWx19zhDyYKaTI9y1x0NB14ILvvEvmLT1
+	 nV8MHrx9xOybA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Daniel Borkmann <daniel@iogearbox.net>,
+Cc: Jiale Yao <yaojiale02@163.com>,
+	Linus Walleij <linusw@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	ast@kernel.org,
-	andrii@kernel.org,
-	shuah@kernel.org,
-	bpf@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+	linus.walleij@linaro.org,
+	thierry.reding@gmail.com,
+	jonathanh@nvidia.com,
+	linux-gpio@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] selftests/bpf: Test non-sleepable kfunc context
-Date: Mon, 21 Dec 2026 11:50:22 -0500
-Message-ID: <20261221171316.1184659-107-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] pinctrl: tegra: xusb: free maps on DT map failure
+Date: Mon, 21 Dec 2026 11:50:23 -0500
+Message-ID: <20261221171316.1184659-108-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,248 +70,308 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+From: Jiale Yao <yaojiale02@163.com>
 
-[ Upstream commit 8295510622f35cf5721d412ec7d3c223f929ebea ]
+[ Upstream commit efd9330bb69732868a0ecc83df0a00553096bc8f ]
 
-A sleepable kfunc call can be rejected because the program itself is
-not sleepable or because a sleepable program is inside an active
-critical section.
+tegra_xusb_padctl_parse_subnode() can append mappings before a later
+child or configuration operation fails.  The top-level callback currently
+returns the error while retaining all mappings allocated for earlier
+children.
 
-Exercise the two causes separately. Call a sleepable kfunc directly
-from a non-sleepable tracing program, then call it from a sleepable
-tracing program inside an RCU read-side critical section. Assert both
-the legacy verifier messages and the structured reasons.
+Free the accumulated map on failure.  The caller ignores the output
+parameters when the mapping callback returns an error, so they do not need
+to be reset after freeing the map.
 
-Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
-Link: https://lore.kernel.org/bpf/2e42a1a2bf45f4d2aba7495bdc9f147558055740e2f3c8b9dae255f6c57fc13c@mail.kernel.org/
-Link: https://lore.kernel.org/r/20260924170646.2366016-6-memxor@gmail.com
-Link: https://lore.kernel.org/bpf/20260926133048.2962553-2-memxor@gmail.com
+Signed-off-by: Jiale Yao <yaojiale02@163.com>
+Signed-off-by: Linus Walleij <linusw@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should "selftests/bpf: Test non-sleepable kfunc context" (upstream
-8295510622f3) be backported to 7.3.y?
+**Backport `efd9330bb6973` to the checked-out Linux v7.3.6 tree.** The
+legacy Tegra XUSB driver loses the map array and any configuration
+arrays it owns when device-tree parsing fails partway through. The
+pinctrl core returns before recording that map, so its later cleanup
+cannot recover it. The patch applies cleanly, preserves the original
+error, and passed an ARM driver build and six focused ownership tests.
 
-**Recommendation: yes.** This commit fixes no bug on its own; it is a
-test. But it is the test for a verifier change that 7.3.6 already
-carries, it applies cleanly, and it touches no kernel code. The only way
-it gets into 7.3.y is with an explicit pick. The 7.3 code it exercises
-matches mainline, so it should pass here too. I did not build or run the
-BPF selftests.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
-- **1.1 Subject:** `selftests/bpf:`, verb "Test". It adds verifier
-  failure tests for calling a sleepable kfunc where sleeping isn't
-  allowed.
-- **1.2 Tags:** author Kumar Kartikeya Dwivedi (memxor), committed by
-  Daniel Borkmann. Three `Link:` tags: a bpf-ci review mail, the v3 6/7
-  posting and the v4 1/3 posting. No Fixes:, Reported-by:, Tested-by: or
-  Cc: stable.
-- **1.3 Body:** a sleepable kfunc can be rejected for two reasons.
-  Either the program is not sleepable, or a sleepable program is inside
-  a critical section. The commit tests each reason on its own and checks
-  both the old verifier message and the new structured diagnostic text.
-- **1.4 Hidden fix?** No. It is purely a test.
+| Step | Record: |
+|---|---|
+| 1.1 | Subsystem `pinctrl: tegra: xusb`. Action `free`. The stated
+intent is to release mappings accumulated before a DT parsing error. |
+| 1.2 | The complete trailer list is `Signed-off-by: Jiale Yao
+<yaojiale02@163.com>` and `Signed-off-by: Linus Walleij
+<linusw@kernel.org>`. |
+| 1.3 | The author describes a child or configuration operation failing
+after earlier entries have been appended. The callback returns the error
+and loses the allocations. The message gives no affected version, crash
+trace, field report, or test result. |
+| 1.4 | This is an explicit memory-leak fix. The commit identifies both
+the lost allocation and the caller behavior that makes cleanup the
+driver's responsibility. |
 
-## Phase 2: Diff
-- **2.1 Scope:** one file,
-  `tools/testing/selftests/bpf/progs/preempt_lock.c`, +26/-0. It adds
-  two `extern` kfunc declarations and two programs,
-  `non_sleepable_kfunc` and `sleepable_kfunc_in_rcu`.
-- **2.2 What changes:** both programs are expected to fail loading.
-  - `non_sleepable_kfunc` (plain fentry) must log "program must be
-    sleepable to call sleepable kfunc bpf_copy_from_user_str" and
-    "cannot be used in non-sleepable program".
-  - `sleepable_kfunc_in_rcu` (fentry.s) must log "is sleepable within
-    rcu_read_lock region" and "cannot be used in RCU read lock region".
-- **2.3 Category:** test coverage. No bug mechanism.
-- **2.4 Quality and risk:** both programs are marked "?" (not auto-
-  loaded). Nothing outside the selftest changes, so there is no kernel
-  runtime risk.
+### Phase 2 — Diff and ownership
 
-## Phase 3: Git history
-- **3.1 Blame:** the code being tested comes from upstream dac3b7a30d7e
-  "bpf: Report non-sleepable kfunc programs accurately". That is v3
-  patch 5/7 of the same series, and this test was 6/7.
-- **3.2 Fixes: tag:** none. The relevant link is the companion fix
-  dac3b7a30d7e, which is **already in this tree** as e86347ee1ec5a. It
-  came in as `Stable-dep-of: 9bdd5e7f5d83` ("bpf: Forbid sleeping in
-  hash map for_each callbacks").
-- **3.3 File history:** the test file in 7.3.6 already has the
-  neighbouring tests (`preempt_sleepable_kfunc`, faultable stack helper
-  contexts). The commit applies standalone.
-- **3.4 Author:** Kumar is the author of the verifier-diagnostics series
-  and a long-time BPF verifier contributor.
-- **3.5 Dependencies:** the only dependency is the companion fix, which
-  is present. `bpf_copy_from_user_str` (KF_SLEEPABLE | KF_PERFMON) and
-  `bpf_rcu_read_lock` both exist in `kernel/bpf/helpers.c`.
+| Step | Record: |
+|---|---|
+| 2.1 | One file, `drivers/pinctrl/tegra/pinctrl-tegra-xusb.c`, with **5
+insertions and 1 deletion**. Only `tegra_xusb_padctl_dt_node_to_map()`
+changes. |
+| 2.2 | The single hunk redirects the negative parser return to a
+cleanup label. That label calls `pinctrl_utils_free_map(pinctrl, *maps,
+*num_maps)` and returns the original `err`. Successful parsing still
+returns zero and hands the map to the caller. |
+| 2.3 | `pinctrl_utils_reserve_map()` allocates the outer array.
+`pinctrl_utils_add_map_configs()` duplicates each configuration array
+and increments `num_maps` only after storing a complete entry. The child
+parser frees its temporary `configs` buffer. The outer array and its
+completed entries belong to the callback until it succeeds. |
+| 2.4 | The driver already uses this destructor as `.dt_free_map`. It
+frees configuration arrays in completed entries, then frees the outer
+allocation, including when capacity was reserved but the entry count is
+zero. An initial `NULL` map with count zero is also safe. The scoped
+child iterator releases its node reference on the jump. |
 
-## Phase 4: Mailing list
-- **4.1 Revisions (`b4 dig -a`):** it started as v3 6/7 on 2026-09-24
-  and was respun as v4 1/3 on 2026-09-26. v4 is the version that was
-  applied.
-- **4.2 Thread:** five messages, including the v4 0/3 cover letter, 2/3
-  and 3/3 ("Correct Program Structure diagnostic context" plus its test,
-  not needed here) and the patchwork-bot "applied" reply.
-- **4.3 Bug report:** none, since this is a test.
-- **4.4 Series:** this test only depends on dac3b7a30d7e, which is
-  present.
-- **4.5 Stable discussion:** none in the thread. No objections or NAKs.
+### Phase 3 — Git history
 
-## Phase 5: Code semantics
-- **5.1 Code exercised:** `check_kfunc_call()` (the sleepable check),
-  `non_sleepable_context_description()` and `bpf_diag_ctx_forbidden()`.
-- **5.2 Kfunc check:** the sleepable check block in `check_kfunc_call()`
-  is **byte-identical** between 7.3.6 and upstream 8295510622f3.
-- **5.3 Diagnostics:** `kernel/bpf/diagnostics.c` differs from upstream
-  only by an unrelated new `bpf_diag_arg_type_plain()` and a
-  `diag_record_mod()` condition. `bpf_diag_ctx_forbidden()`,
-  `diag_context_name()` and the line-wrapping code are the same. So the
-  structured text comes out the same as upstream, including "non-
-  sleepable program" and "RCU read lock region".
-- **5.4 Context description:** 7.3.6 has one extra fallback string,
-  "callback running under rcu_read_lock". Neither test reaches it: the
-  RCU test has `active_rcu_locks` set, and the non-sleepable test fails
-  `in_sleepable()`, which returns "non-sleepable prog".
-- **5.5 Runner:** `prog_tests/preempt_lock.c` runs everything in the
-  file through `RUN_TESTS(preempt_lock)`, so the new programs are picked
-  up automatically.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame and the original source trace the leaking return to
+`dc0a393866870`, which introduced the driver. Ancestry checks place it
+after v3.16 and in v3.17-rc1, v3.17, and local `HEAD`. The first
+released kernel containing it was v3.17. |
+| 3.2 | The candidate has no `Fixes:` trailer to follow. Inspection of
+`dc0a393866870` independently confirmed that the original implementation
+reserved maps and returned directly on a later error. |
+| 3.3 | `11eefc0ac884b` changed child-node reference cleanup.
+`160d686fbf8f9` simplified locking elsewhere in the driver. The map
+ownership error survived both. The candidate was submitted in a four-
+driver series. |
+| 3.4 | Jiale Yao also authored the analogous Spreadtrum fix,
+`e873c665e503e`. `MAINTAINERS` identifies Linus Walleij, the candidate's
+committer and second signatory, as the pinctrl maintainer. |
+| 3.5 | The existing helper, its signature, the map count, and the
+callback registration are all present locally. The Tegra patch has no
+prerequisite from the series. |
 
-## Phase 6: Local tree
-- **6.1 Tree:** v7.3.6. The upstream commit first appears in v7.4-rc1
-  and is not an ancestor of HEAD. The code under test (e86347ee1ec5a) is
-  present.
-- **6.2 Apply:** `git apply --check` of the upstream patch succeeds
-  cleanly.
-- **6.3 Already here?** No other test checks these strings. Neither new
-  test function exists in the tree yet.
+### Phase 4 — Mailing-list review
 
-## Phase 7: Subsystem
-- **7.1** BPF selftests: only built and run by people who run BPF
-  selftests (peripheral).
-- **7.2** BPF is very active. 7.3.y has many recent verifier backports,
-  so regression coverage is useful.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the committed patch by patch ID to **v2, patch
+3/4**. It found v1 on September 24 and v2 on October 3. Geert
+Uytterhoeven questioned the output resets on the Renesas sibling.
+Thierry Reding explained that the same reasoning applied across the
+series. V2 dropped the resets. Linus described the first series as
+nonurgent and later confirmed applying the v2 Tegra patch upstream. No
+objection to the v2 Tegra cleanup or stable nomination appeared in the
+retrieved threads. [V1 discussion](https://lore.kernel.org/all/202609241
+11856.622898-1-yaojiale02@163.com/) · [Tegra v2 discussion](https://lore
+.kernel.org/all/20261003083200.459705-4-yaojiale02@163.com/) |
+| 4.2 | `b4 dig -w` listed Jiale Yao, Linus Walleij, Tegra maintainers
+Thierry Reding and Jonathan Hunter, Krzysztof Kozlowski, and the `linux-
+gpio`, `linux-tegra`, and `linux-kernel` lists. The Tegra commit carries
+no formal `Reviewed-by` or `Tested-by` trailer. |
+| 4.3 | The commit contains no `Link:` or `Reported-by:` trailer.
+Neither revision's thread supplied a field incident, sanitizer report,
+or affected-user count. |
+| 4.4 | The other patches address Spreadtrum, Renesas RZ/N1, and Samsung
+callbacks in separate files. The cover letter identifies the generic
+mapping fix `17007cd70060` as precedent. [V2 cover letter](https://lore.
+kernel.org/all/20261003083200.459705-1-yaojiale02@163.com/) |
+| 4.5 | Stable archive searches by patch subject and parser name both
+returned “No results found.” No stable-specific nomination or objection
+was verified. |
 
-## Phase 8: Impact and risk
-- **8.1 Who benefits:** stable testers and CI running BPF selftests.
-- **8.2 Trigger:** only by running the selftests.
-- **8.3 Failure modes:** no runtime effect on the kernel. The worst case
-  is a test failure, and that is unlikely since the exercised code
-  matches upstream.
-- **8.4 Risk vs benefit:**
+### Phase 5 — Call paths
 
-| | Level | Why |
+| Step | Record: |
+|---|---|
+| 5.1 | The sole modified function is
+`tegra_xusb_padctl_dt_node_to_map()`. |
+| 5.2 | The legacy probe installs it in `tegra_xusb_padctl_pinctrl_ops`.
+The core dispatches to it from `dt_to_map_one_config()`. On a negative
+return, the core immediately propagates the error. Only a successful
+nonempty map reaches `dt_remember_or_free_map()`. |
+| 5.3 | The callback calls `tegra_xusb_padctl_parse_subnode()` for each
+child. Relevant callees reserve the map, append mux entries, and
+duplicate configuration entries. The new error branch calls the existing
+destructor. |
+| 5.4 | A consumer probe reaches the callback through
+`pinctrl_bind_pins()` → `devm_pinctrl_get()` → `pinctrl_get()` →
+`create_pinctrl()` → `pinctrl_dt_to_map()` → `dt_to_map_one_config()`.
+Controller registration can also reach it through `pinctrl_claim_hogs()`
+for the controller's own DT state. An owner-writable driver bind
+interface can initiate probing. Unprivileged triggerability is
+unverified. |
+| 5.5 | The sibling Tegra pinctrl driver already frees accumulated maps
+when a child fails, as does `pinconf_generic_dt_node_to_map()`. The
+generic fix does not cover this driver's private callback. |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138e`. The
+unchecked cleanup obligation is visible at the direct error return in
+the [local callback](/home/sasha/linux-
+cve/drivers/pinctrl/tegra/pinctrl-tegra-xusb.c:246). |
+| 6.2 | The local file's blob is `c6a51bb212152`, exactly the
+candidate's preimage. `git apply --check` succeeded. Applying the diff
+in a temporary source tree produced the expected `fb70f8aee56ba` blob.
+No backport adjustment is needed. |
+| 6.3 | File history, the local callback, and the core dispatch confirm
+that no equivalent XUSB cleanup is present. The core's general error
+cleanup walks previously recorded maps and cannot reach this unrecorded
+allocation. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL** by exposure. The changed code is the legacy Tegra
+XUSB pinctrl implementation. The PHY probe selects it for the old DT
+layout without a `pads` child. |
+| 7.2 | Tegra pinctrl is actively maintained. Its local directory
+history includes 2026 pin-assignment, register-bank, and Kconfig
+changes. The latest local change to this particular file was the January
+2026 locking cleanup. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | Affected systems use `CONFIG_PINCTRL_TEGRA_XUSB` and the legacy
+Tegra124-compatible pad-controller binding. The binding documents a
+default state with multiple child configurations. |
+| 8.2 | The trigger is DT mapping failure after map storage has been
+allocated. Examples verified in code are a later child with an invalid
+lane list or a configuration-copy allocation failure. A new failed
+parsing attempt can lose another allocation. Field frequency is unknown.
+|
+| 8.3 | **MEDIUM severity.** The demonstrated consequence is unreclaimed
+kernel memory per affected mapping attempt. Parsing already returns an
+error. A crash, system-wide exhaustion, or security impact was not
+demonstrated. |
+| 8.4 | **Narrow, concrete benefit and very low regression risk.** The
+patch releases driver-owned memory on one error branch. The first-child,
+partially populated, and successful ownership cases all passed focused
+tests. |
+
+### Phase 9 — Stable decision
+
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** a longstanding, demonstrable leak, exact preimage
+match, existing destructor, reviewed ownership semantics, successful ARM
+compilation, and passing focused tests. **Against:** exposure is
+confined to a deprecated binding and a failed setup operation.
+**Unverified:** field incidence, unprivileged triggerability, and
+behavior on physical Tegra hardware. |
+| 9.2 | The six requested stable checks are recorded below. |
+| 9.3 | No exception category is needed. This is an ordinary resource-
+leak fix. |
+| 9.4 | Take the upstream change as written for the checked-out tree. |
+
+| Stable criterion | Result | Evidence |
 |---|---|---|
-| Benefit | low to medium | Regression coverage for a verifier change
-already shipped in 7.3.6, which the tree currently doesn't test. |
-| Risk | essentially zero | Selftest-only change. |
+| 1. Obviously correct and tested | **PASS** | Ownership traced through
+caller and destructor. Patched ARM objects built. Six isolated
+functional cases passed. |
+| 2. Fixes a real bug | **PASS** | The core discards the failed
+callback's outputs before map registration. |
+| 3. Important issue | **PASS** | A failed setup permanently loses
+kernel allocations. The consequence is concrete even though exposure is
+limited. |
+| 4. Small and contained | **PASS** | One function, one error branch,
++5/−1 lines. |
+| 5. No new feature or API | **PASS** | The patch calls the driver's
+existing map destructor. |
+| 6. Applies to this tree | **PASS** | Exact preimage, clean
+application, expected postimage, successful build. |
 
-## Phase 9: Synthesis
-- **9.1 For:** the companion verifier change is already in 7.3.6, from
-  the same series. The test applies cleanly, touches no kernel code, and
-  the exercised verifier and diagnostics code matches upstream, so it
-  should pass.
-- **9.1 Against:** it fixes no bug, and the verifier change it covers is
-  about diagnostic accuracy rather than a crash or security issue.
-- **9.1 Not verified:** I did not build or run the BPF selftests (clang,
-  BTF and a booted 7.3.6 VM would be needed). Expected behaviour comes
-  from reading the code only.
-- **9.2 Stable rules checklist:**
-  1. Obviously correct: PASS (merged upstream; strings checked against
-     this tree).
-  2. Fixes a real bug: FAIL on its own. It is a test for a fix already
-     backported here.
-  3. Important issue: FAIL (test only).
-  4. Small and contained: PASS (+26 lines, one test file).
-  5. No new features or APIs: PASS.
-  6. Applies to this tree: PASS (clean).
-- **9.3 Exception category:** a selftest that goes with a fix already in
-  this tree, which stable usually accepts.
-- **9.4 Decision:** take it. It locks in behaviour that 7.3.y already
-  ships, at no runtime risk.
+### Verification
 
-## Verification
-- [Phase 1] Read the commit message and tags: author SoB, Daniel
-  Borkmann SoB, three Link: tags; no Fixes:, Reported-by: or Cc: stable.
-- [Phase 2] Diff: one selftest file, +26, two "?" failure programs, two
-  kfunc externs.
-- [Phase 3] `git log -- preempt_lock.c` on origin/master found upstream
-  8295510622f3. `merge-base --is-ancestor` shows it is in v7.4-rc1 and
-  not in HEAD; dac3b7a30d7e is in v7.4-rc1 and not in v7.3.
-- [Phase 3] `git show e86347ee1ec5a` confirms the backport of
-  dac3b7a30d7e is in 7.3.6, marked Stable-dep-of 9bdd5e7f5d83.
-- [Phase 4] `b4 dig -a` shows v3 6/7, then v4 1/3 (applied). `b4 dig -m`
-  gave a five-message thread with no stable mentions and no objections.
-- [Phase 5] grep of `verifier.c` found both legacy messages in this tree
-  (lines 14119 and 14123).
-- [Phase 5] `diag_context_name()` returns "RCU read lock region" and
-  "non-sleepable program".
-- [Phase 5] The `check_kfunc_call()` sleepable block is identical to
-  upstream. The diagnostics.c differences are unrelated.
-  `non_sleepable_context_description()` has one extra fallback that
-  these tests don't reach.
-- [Phase 5] `helpers.c` has `bpf_copy_from_user_str` with KF_SLEEPABLE |
-  KF_PERFMON, and `bpf_rcu_read_lock` is present.
-- [Phase 6] `git describe` gives v7.3.6. `git apply --check` of the
-  upstream patch is clean.
-- NOT RUN: building and running `test_progs -t preempt_lock` on 7.3.6.
-  The expected pass is inferred from the code comparison only.
+- **Phase 1.** Located the exact subject in path-limited mainline
+  history, read the full commit and trailers with `git show`, and
+  verified mainline ancestry.
+- **Phase 2.** Checked the hunk and `--numstat`. Read the parser, the
+  reserve/append/free implementations, the scoped iterator definition,
+  and `kfree()`'s null handling. [Map helpers](/home/sasha/linux-
+  cve/drivers/pinctrl/pinctrl-utils.c:20) · [Scoped
+  iterator](/home/sasha/linux-cve/include/linux/of.h:1556)
+- **Phase 3.** Ran line-range blame, inspected the introducing commit
+  and iterator conversion, checked release ancestry with `merge-base
+  --is-ancestor`, and searched file, function-name, and author history
+  with path limits.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`; read both revision
+  mailboxes and searched by author and subject. Direct web opens and
+  initial archive GET searches failed. The thread mailboxes and archive
+  POST searches succeeded and supplied the reported results.
+- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
+  direct source reads to trace registration, both probe paths, core
+  error handling, and sibling destructors. [Core callback
+  dispatch](/home/sasha/linux-cve/drivers/pinctrl/devicetree.c:172) ·
+  [Recorded-map cleanup](/home/sasha/linux-
+  cve/drivers/pinctrl/devicetree.c:50) · [Sibling Tegra
+  cleanup](/home/sasha/linux-cve/drivers/pinctrl/tegra/pinctrl-
+  tegra.c:200)
+- **Phase 6.** Checked the release tag and Makefile, compared preimage
+  and postimage hashes, ran `git apply --check`, and searched local
+  history for an equivalent fix. The checkout's driver file remained
+  unchanged.
+- **Phase 7.** Checked `MAINTAINERS`, the latest 20 Tegra pinctrl
+  directory commits, the driver's match table, and the PHY probe's
+  legacy selection. [Legacy selection](/home/sasha/linux-
+  cve/drivers/phy/tegra/xusb.c:1183)
+- **Phase 8.** Checked Kconfig, the legacy DT example, and the driver-
+  bind path and permissions. Built the patched driver and pinctrl
+  utility objects using ARM `tegra_defconfig`. Ran the actual patched
+  callback, parser, and map helpers in a host harness with DT and
+  allocation stubs under AddressSanitizer and
+  UndefinedBehaviorSanitizer. All six cases passed with balanced
+  allocations: empty success, populated success, failure before
+  allocation, failure with reserved storage and zero entries, failure
+  after a mux entry, and failure after a completed child. This was an
+  isolated test, with no physical-board run. [Test harness](/tmp/tegra-
+  map-review.r6OiKnZ7/check.c)
+- **Phase 9.** Compared the verified scope, resource ownership, test
+  coverage, and local applicability against the [checked-out stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:11).
 
 **YES**
 
- .../selftests/bpf/progs/preempt_lock.c        | 26 +++++++++++++++++++
- 1 file changed, 26 insertions(+)
+ drivers/pinctrl/tegra/pinctrl-tegra-xusb.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/bpf/progs/preempt_lock.c b/tools/testing/selftests/bpf/progs/preempt_lock.c
-index 81c459435680d..955391da326ab 100644
---- a/tools/testing/selftests/bpf/progs/preempt_lock.c
-+++ b/tools/testing/selftests/bpf/progs/preempt_lock.c
-@@ -6,6 +6,8 @@
- #include "bpf_experimental.h"
+diff --git a/drivers/pinctrl/tegra/pinctrl-tegra-xusb.c b/drivers/pinctrl/tegra/pinctrl-tegra-xusb.c
+index c6a51bb212152..fb70f8aee56ba 100644
+--- a/drivers/pinctrl/tegra/pinctrl-tegra-xusb.c
++++ b/drivers/pinctrl/tegra/pinctrl-tegra-xusb.c
+@@ -248,10 +248,14 @@ static int tegra_xusb_padctl_dt_node_to_map(struct pinctrl_dev *pinctrl,
+ 						      &reserved_maps,
+ 						      num_maps);
+ 		if (err < 0)
+-			return err;
++			goto err_free_map;
+ 	}
  
- extern int bpf_copy_from_user_str(void *dst, u32 dst__sz, const void *unsafe_ptr__ign, u64 flags) __weak __ksym;
-+extern void bpf_rcu_read_lock(void) __ksym;
-+extern void bpf_rcu_read_unlock(void) __ksym;
- 
- SEC("?tc")
- __failure __msg("BPF_EXIT instruction in main prog cannot be used inside bpf_preempt_disable-ed region")
-@@ -179,6 +181,30 @@ int preempt_sleepable_kfunc(void *ctx)
  	return 0;
++
++err_free_map:
++	pinctrl_utils_free_map(pinctrl, *maps, *num_maps);
++	return err;
  }
  
-+SEC("?fentry/" SYS_PREFIX "sys_getpgid")
-+__failure __msg("program must be sleepable to call sleepable kfunc bpf_copy_from_user_str")
-+__msg("cannot be used in non-sleepable program")
-+int non_sleepable_kfunc(void *ctx)
-+{
-+	u32 data;
-+
-+	bpf_copy_from_user_str(&data, sizeof(data), NULL, 0);
-+	return 0;
-+}
-+
-+SEC("?fentry.s/" SYS_PREFIX "sys_getpgid")
-+__failure __msg("kernel func bpf_copy_from_user_str is sleepable within rcu_read_lock region")
-+__msg("cannot be used in RCU read lock region")
-+int sleepable_kfunc_in_rcu(void *ctx)
-+{
-+	u32 data;
-+
-+	bpf_rcu_read_lock();
-+	bpf_copy_from_user_str(&data, sizeof(data), NULL, 0);
-+	bpf_rcu_read_unlock();
-+	return 0;
-+}
-+
- int __noinline preempt_global_subprog(void)
- {
- 	preempt_balance_subprog();
+ static const struct pinctrl_ops tegra_xusb_padctl_pinctrl_ops = {
 -- 
 2.53.0
 
