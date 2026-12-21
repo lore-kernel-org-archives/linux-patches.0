@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873615;
-	b=2sxqlfcEQT1R9RGzFh/Nth/UKZg3Jxe1OryneHQh2//H+SoxvVzjc80kQzjK2zm/LNvB
-	 eOZLrS1HKJt7Oz01C8eeO9P0YkXJw7t/mkgNGQeJ1Lp0oE2Ejn1osGrgBgOV1hXcEQyNQ
-	 kvDI853zNJHlbNpcDPl65hzZZvQOAXTvrc4t2K/uqjIVDV4j/8FsH91EcQtuQP6CCbQOy
-	 uq3tzYGUb7ENn1ZQ/2j73YOrvXalqoRd6PtfGRjwOP4m/MQDzw1wrr9lbqKf1XtY0SP/V
-	 5l+lSNTMqDDFKCgXZfiiawPn3DgM3dc+dZt0vsvYO8Q27CJ8dOiU1fC5RsROnc9a9IQ==
+	t=1797873616;
+	b=xT1kajCL1AflBgZ07+w7i6ueC6fm+Yhdzg6roc2Rh/MqZc1npawgy8xdfVW1hA7ZcUGL
+	 hk/DeeRe8yvKesLHJg78mUO+iIm+jWXng7YnVp5S2Qk7pXVC2mjfiD5NNedlq0ZUEAJcY
+	 MhmAFA36/NJR5oAG1/fUpthbYHsrt6MSEXYqimVoC2Jm4sCbep2809MqGoE8bH8faLU39
+	 bsJlYOEaCTP24cqzy0VUzjPnMZmant1KUsB/EZzI1tF7Cvf1wWqhLQkarGD1XiBPZcXaM
+	 4rKuVZT5SAIXwYRx3qGynZH8xrlmCyDZDFz8Uon5QLxvDOMJr2jLCJ0lChDg2eNebcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873615;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873616;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Y8PMRFZ/RoEOh6bjhGZZzA4FeJP7USjcS0G43HXFSq0=;
-	b=N51WXBglbzEv+wwe1sWGdhSuFlbvzqxiwTf3AdCBVMJeDVYGWohN5Oc/xKpOAywznOUg
-	 UDgqIIz1sVa+2zTA7jObXebIwiMWYM8B4WrYzEXv5sGwpFFp2SVYooiCCHL+d+vG8+mlm
-	 u+Ku33oU2T0iMYu6r40RrzcZtlWyeBGth7PSkqwdLYkD1PcsT348I3jG6O1KWAOVK4H+n
-	 2YikXG43napdSexTyyGefH9onktnASoZgHsf+aJpJ3q2s3CcEIIkvC23cmdZim91XRqNQ
-	 JF+BZz3uHeFzRpTvVUfjUfK1MzdlxSkvVb8K+/3zTjocy92rEet3gCMFRDtjBdvhOpg==
+	bh=33S+qDxM6UeaTuZ5y78pye6I45HlCRMpHtpKcQc2G2A=;
+	b=SgsVmoQkmqpXVqo6MvgS1FL8HSYcHig7Kr0xwneyY9XXOoVtuxV36ZTlaGNT7StQiufb
+	 wQxWmrP48DrGrKZkLVI4lycMliQWnTmcR4K4+tc8SPF7MdnSYUl9n0EErELOvoOzxN2Bc
+	 A+XIQ2sJ9/rKt80LnybZANqQDtHLS+z3M0P+90wklLuI/4eM+3ul4kpusS96gedX2jZlo
+	 +uCSExbVp+pr6R7BjDc81ovzS1isnDxIKDgbUNTzMdX8pUCpZllqbi98IFaI34BsoQpUs
+	 FXXLmkmRsDIXNyWl6zr8oVwaX5nr4I1OVjuqqkBDOnKmiZxLD9Qh3ds1GNfuS/qEuAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hxvSXJH7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EVXfvkVf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E86F560987F5;
-	Mon, 21 Dec 2026 17:20:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9345960987FF;
+	Mon, 21 Dec 2026 17:20:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hxvSXJH7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9D271F000D9;
-	Mon, 21 Dec 2026 17:20:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EVXfvkVf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DB3A1F00AC4;
+	Mon, 21 Dec 2026 17:20:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873614;
-	bh=Y8PMRFZ/RoEOh6bjhGZZzA4FeJP7USjcS0G43HXFSq0=;
+	s=k20260515; t=1797873616;
+	bh=33S+qDxM6UeaTuZ5y78pye6I45HlCRMpHtpKcQc2G2A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hxvSXJH7TvcHhJsUwAWYXZZ7ijt5KC1iQcWbg3C1lvnRq0cd+cvRR+TlnfonwB/uw
-	 V6qhF3CPL7P0v0baxBP3uN8TkYHerFWmK78gvYSDxicNYCAYfjxAyOp/Gz2URRI2Mk
-	 JlBb0fIgyH+3kCcwTwbEJ/sufY77mTiKeHrj/mx/fa3C1ZLcPfjx1uDjqtQfck05IU
-	 kAhvdXvVPzRMgZfE4tXz3VG2Lrwq3H84WnjLWyfKjnEqCaZ7qWft924D6dXtqq8jG7
-	 JK93LMORvU5yS1UTlH0/b8F5pQef6dmputa44vils9dI8wbcBmo1tfFc8Lc8mt6PPh
-	 28+gyhx5QIebw==
+	b=EVXfvkVftjxAKr+kAc/xLTvpjsRxbgNHK28oux4k2L+PDMRQZYMbPsDj+iWNOuB9f
+	 TXFTzX/FbIDrW8wHLHFZnYGqSalvDdqwZsw8aYqzNzdqXzNxkWRJaulTLk09oD7myD
+	 K7CCtdmBxe5Tui4s+pXPqKWgDfiS4dj12M4GsGGyb73u3lsFhdRiGjcG+8BeP4eI4s
+	 oGEvec8zLmCTNqWIij6eh9YzFjyumgjPJXWbcbOgV5UPKyDH5ePIYRq+TyXVTmhHx9
+	 3ysUMakfBiqPubwbyH32yGSumEhoUWrhfn6YMiRIu4nzh1JMmNZzAi1VEQ9aEyL8bY
+	 W7LCQ+aJ2/IMQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Gary Guo <gary@garyguo.net>,
-	Eliot Courtney <ecourtney@nvidia.com>,
-	Danilo Krummrich <dakr@kernel.org>,
+Cc: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>,
+	Matthew Brost <matthew.brost@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
 	airlied@gmail.com,
 	daniel@ffwll.ch,
 	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] gpu: nova-core: fix barrier usage in CPU->GSP messaging path
-Date: Mon, 21 Dec 2026 11:52:21 -0500
-Message-ID: <20261221171316.1184659-226-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/xe: split VF pause into prepare and revert phases
+Date: Mon, 21 Dec 2026 11:52:22 -0500
+Message-ID: <20261221171316.1184659-227-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,440 +71,425 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Gary Guo <gary@garyguo.net>
+From: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
 
-[ Upstream commit 9e270c4fd863918883977615d7fc54c9b9d018c8 ]
+[ Upstream commit 245d86b3d5cef572c3b87f1c8bd55a833b415889 ]
 
-In the CPU->GSP messaging path, the code reads the read pointer from GSP,
-writes the command, advances the write pointer, and then notifies the GSP.
+Extract xe_sched_submission_stop() + cancel_delayed_work_sync() into a
+new guc_exec_queue_pause_prepare() helper, then call it in a first pass
+over all queues before the existing revert loop in
+xe_guc_submit_pause_vf().
 
-A LOAD->STORE ordering is needed after reading the read pointer from GSP
-and writing the command. Control dependency exists here which provide the
-needed ordering, but it's best to avoid depending on it.
+In a multi-queue group a secondary's run_job() can register the primary
+queue, which must not race an in-progress revert of a sibling queue.
+Stopping every scheduler before reverting any queue prevents that race.
 
-A STORE->STORE ordering is needed after the command write and before the
-write pointer advance. This is currently incorrectly done after the write
-pointer advance (and before GSP notification), but this can cause issue if
-GSP is still processing ring buffer, as it may observe the write pointer
-advance before command write. Thus move this barrier to be before the write
-pointer advance. Note that barriers are not needed between write pointer
-advance and GSP notification, as MMIO accessors already carries the
-required barrier.
+No functional change outside the VF migration path.
 
-Signed-off-by: Gary Guo <gary@garyguo.net>
-Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
-Link: https://patch.msgid.link/20260901-rust-barrier-v4-1-94427f445310@garyguo.net
-Signed-off-by: Danilo Krummrich <dakr@kernel.org>
+Assisted-by: Github-Copilot:Claude-opus-4.8
+Signed-off-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+Reviewed-by: Matthew Brost <matthew.brost@intel.com>
+Link: https://patch.msgid.link/20260803230528.3428029-7-niranjana.vishwanathapura@intel.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The CPU-to-GSP command path in this 7.3.6 tree publishes the ring write
-pointer before the command bytes are ordered, so the GSP can consume a
-stale or partial command. The fix is small, uses the DMA barrier API
-already in this tree, and applies to the exact file that is checked out.
+The race is real in this tree: during SR-IOV VF migration,
+`xe_guc_submit_pause_vf()` reverts each queue as soon as that queue's
+scheduler stops, while another queue in the same multi-queue group can
+still be inside `run_job()` and register the primary. This checkout is
+v7.3.6, the buggy path is present, and the patch applies cleanly.
 
-## Phase 1: Commit message forensics
+## PHASE 1: COMMIT MESSAGE FORENSICS
 
-**Step 1.1.** Record: [gpu: nova-core] [fix] [barrier ordering on the
-CPU→GSP command ring]. The subject is an explicit fix, not a cleanup or
-feature.
+**Step 1.1:** Record: [drm/xe] [split] VF pause into a prepare phase and
+a revert phase. The subject reads like a refactor. The body describes a
+race fix.
 
-**Step 1.2.** Record: Tags present:
-- Signed-off-by: Gary Guo \<gary@garyguo.net\> (author)
-- Reviewed-by: Eliot Courtney \<ecourtney@nvidia.com\>
-- Link: https://patch.msgid.link/20260901-rust-
-  barrier-v4-1-94427f445310@garyguo.net
-- Signed-off-by: Danilo Krummrich \<dakr@kernel.org\> (subsystem
-  maintainer, applied the patch)
-- No Fixes:, Reported-by:, Tested-by:, Acked-by:, or Cc: stable. Absence
-  of Fixes/Cc stable is expected for this review and is not a negative
-  signal.
-- The message-id is `v4-1`, so this is patch 1 of a two-patch series
-  (confirmed in Phase 4).
+**Step 1.2:** Record:
+- No `Fixes:` tag (expected for this review).
+- No `Reported-by:`, no syzbot, no `Tested-by:`, no `Cc: stable`.
+- `Reviewed-by: Matthew Brost <matthew.brost@intel.com>` (Xe GuC
+  submission author).
+- `Signed-off-by: Niranjana Vishwanathapura
+  <niranjana.vishwanathapura@intel.com>`.
+- `Assisted-by: Github-Copilot:Claude-opus-4.8`.
+- `Link: https://patch.msgid.link/20260803230528.3428029-7-
+  niranjana.vishwanathapura@intel.com`.
+- Lore subject is `[PATCH v3 1/4]`. Message-id `-7` is patch 1 of that
+  series; the cover letter is `-6`.
 
-**Step 1.3.** Record: The CPU reads the GSP read pointer, writes the
-command, advances the write pointer, then notifies the GSP. Two
-orderings are required. LOAD→STORE after the read pointer is already
-implied by a control dependency; the author adds an explicit barrier
-rather than relying on that. STORE→STORE is the actual bug: the barrier
-sits after the write-pointer update, so the GSP can observe the new
-pointer while it is still scanning the ring and before the command
-stores are visible. The barrier is moved to before the pointer update.
-No extra barrier is required between the pointer update and the MMIO
-notify, because the MMIO accessor already orders that. No stack trace,
-no version range, no user report.
+**Step 1.3:** Record: In a multi-queue group, a secondary `run_job()`
+can register the primary queue while `xe_guc_submit_pause_vf()` is
+already reverting a sibling. The fix stops every scheduler, then
+reverts. Symptom is a torn pause snapshot on the VF migration path
+(registration flags and ring tail updated while revert is rewriting
+them). The author limits the behavior change to that path. No kernel
+version range is named.
 
-**Step 1.4.** Record: Not a hidden bug fix. The subject and body
-describe a concrete ordering bug. The LOAD→STORE half is defensive; the
-STORE→STORE move is the bug fix.
+**Step 1.4:** Record: This is a race fix implemented by splitting one
+function. It is not a pure rename. The new helper is called immediately
+in the same commit.
 
-## Phase 2: Diff analysis
+## PHASE 2: DIFF ANALYSIS
 
-**Step 2.1.** Record: One file, `drivers/gpu/nova-core/gsp/cmdq.rs`.
-About +14/−4. Functions touched: `gsp_read_ptr`,
-`advance_cpu_write_ptr`, plus the `kernel::sync::barrier` import.
+**Step 2.1:** Record: `drivers/gpu/drm/xe/xe_guc_submit.c` only. Lore
+diffstat is +23/−3. Functions: new static
+`guc_exec_queue_pause_prepare()`, `guc_exec_queue_pause()` loses its
+stop/cancel, `xe_guc_submit_pause_vf()` gains a first xarray pass.
 Single-file surgical change.
 
-**Step 2.2.** Record:
-- Import hunk: adds `dma_mb`, `Full`, and `Write`.
-  `core::sync::atomic::{fence, Ordering}` stays, because
-  `advance_cpu_read_ptr` still uses `fence(Ordering::SeqCst)`.
-- `gsp_read_ptr`: before, a plain volatile read of the GSP read pointer.
-  After, the same read, then `dma_mb(Full)`, then return. This runs on
-  the command-allocation path (`driver_write_area` and the space-poll in
-  `driver_write_area_size`).
-- `advance_cpu_write_ptr`: before, compute and `write_volatile` the
-  write pointer, then `fence(Ordering::SeqCst)`. After, `dma_mb(Write)`
-  first, then the pointer store. No fence after the store. Called from
-  `send_single_command` immediately before `Cmdq::notify_gsp`.
+**Step 2.2:** Record:
+- Hunk 1: `xe_sched_submission_stop()` and
+  `cancel_delayed_work_sync(&sched->base.work_tdr)` move from
+  `guc_exec_queue_pause()` into `guc_exec_queue_pause_prepare()`.
+  Revert, parallel WQ NOP, and ring-tail rewind stay in
+  `guc_exec_queue_pause()`.
+- Hunk 2: `xe_guc_submit_pause_vf()` walks the queue xarray twice under
+  `submission_state.lock`. Pass 1 stops every scheduler. Pass 2 reverts.
+  The `q->guc->id != index` skip for parallel queues is unchanged.
+  `xe_guc_submit_pause()` is untouched.
 
-**Step 2.3.** Record: [synchronization / memory-ordering bug]. The write
-pointer and the command payload live in the same coherent DMA mapping
-shared with the GSP. Payload bytes are ordinary stores through `&mut
-[u8]`. The pointer is `io_write!` → `write_volatile`. Rust volatile
-accesses are not ordered with non-volatile accesses, and a `SeqCst`
-atomic fence is a CPU fence (`core::sync::atomic::fence`), not
-`dma_wmb()`. In this tree that fence is after the pointer store, so it
-does not order the payload stores before the store the GSP uses to
-discover a new command. `dma_mb(Write)` maps to `bindings::dma_wmb()`
-(`rust/kernel/sync/barrier.rs`). `notify_gsp` uses `bar.write_reg`, and
-`pci::Bar` uses `MmioBackend`, which calls `writel` (not
-`writel_relaxed`), so the doorbell path already carries an I/O barrier.
-That barrier orders both prior stores before the MMIO kick; it does not
-stop the GSP from observing the pointer store before the payload stores
-if it is already scanning the ring.
+**Step 2.3:** Record: Synchronization / ordering fix. Today each
+iteration stops one scheduler and then reverts that queue.
+`drm_sched_wqueue_stop()` only sets `pause_submit` and
+`cancel_work_sync()`s that scheduler's `work_run_job`. Secondaries have
+their own `drm_gpu_scheduler` even when they share the primary's ordered
+`submit_wq` (`xe_guc_submit.c` around the multi-queue `submit_wq`
+assignment). A secondary `run_job()` therefore still runs while an
+earlier queue is inside `guc_exec_queue_revert_pending_state_change()`.
+That `run_job()` calls `register_exec_queue(primary)` when the primary
+is not registered, which `atomic_or`s `EXEC_QUEUE_STATE_REGISTERED` and
+then submits. Revert concurrently `atomic_and`s the same bit and writes
+`q->lrc[i]->ring.tail`. Last writer wins, so the replay snapshot taken
+for VF resume is torn.
 
-**Step 2.4.** Record: The fix is the standard DMA ring pattern: write
-payload, `dma_wmb()`, publish the index. It is minimal. Regression risk
-is low. The queue is covered by `Cmdq.inner`'s mutex, so dropping the
-CPU `SeqCst` fence does not open a CPU-to-CPU race. Extra barriers only
-add ordering. The `dma_mb(Full)` on every read-pointer poll is slightly
-heavier and, by the author's own statement, redundant with the control
-dependency; it is still correct.
+**Step 2.4:** Record: The fix is the same two calls, moved ahead of
+every revert, still under the same mutex. `guc_exec_queue_pause()` has
+one caller, the function updated in this patch, so no caller keeps
+reverting without a prior stop. Lock order matches the existing per-
+queue `cancel_work_sync()` while `submission_state.lock` is held.
+Regression risk is low.
 
-## Phase 3: Git history
+## PHASE 3: GIT HISTORY
 
-**Step 3.1.** Record: The buggy shape is in this tree. `git blame` shows
-the pointer helpers and `advance_cpu_write_ptr` coming from
-`75f6b1de8133e` ("gpu: nova-core: gsp: Add GSP command queue bindings
-and handling", 2025-11-14) and the current I/O projection form from
-`0722567f5085b` (Gary Guo, 2026-07-06). The post-store
-`fence(Ordering::SeqCst)` is the code the patch deletes. The command
-queue has been in-tree since late 2025, well before 7.3.
+**Step 3.1:** Record: `git blame` on the pause loop is `c25c1010df88f6`
+(Matthew Brost, 2025-10-09), `drm/xe/vf: Replay GuC submission state on
+pause / unpause`. `cancel_delayed_work_sync(&sched->base.work_tdr)` is
+`ddb5cf9b90c52` (2026-01-09). The cross-queue register is
+`bc5775c59258e` (Niranjana Vishwanathapura, 2025-12-11),
+`drm/xe/multi_queue: Add GuC interface for multi queue support`. Both
+are ancestors of HEAD. The race exists once those two meet: per-queue
+stop-then-revert, plus a secondary `run_job()` that registers the
+primary.
 
-**Step 3.2.** Record: No Fixes: tag. Not applicable. The introducing
-commit is the original queue implementation, not a later regression.
+**Step 3.2:** Record: No `Fixes:` tag. Not applicable. The introducing
+interaction is the pair above, and both commits are in this tree (`git
+merge-base --is-ancestor` succeeded).
 
-**Step 3.3.** Record: Recent history on this file is Nova GSP queue work
-(I/O projection, UB fixes, large-RPC continuations, mutex, Coherent DMA
-conversion). No earlier barrier fix. `git log --grep='barrier usage' --
-drivers/gpu/nova-core` is empty. This commit is patch 1/2; patch 2 is
-the opposite direction (`GSP→CPU`) and is not a prerequisite. This patch
-stands alone.
+**Step 3.3:** Record: Recent history on `xe_guc_submit.c` is other
+multi-queue suspend and wedged-timeout work (through 2026-08-20). None
+of those commits splits VF pause. This patch is 1/4 of "Handle lost
+message during VF migration". Patches 2–4 handle a lost `CGP_SYNC` (wait
+condition, tracking, replay). They are not required to build or to make
+this ordering correct. This patch does not depend on them.
 
-**Step 3.4.** Record: Gary Guo is a Rust-for-Linux contributor, not the
-Nova maintainer. In this tree he added the barrier API (`72856afd33f2f`,
-"rust: sync: Add generic memory barriers", 2026-08-04) and several nova-
-core/I/O commits. Danilo Krummrich applied the fix. Eliot Courtney
-(NVIDIA) reviewed it.
+**Step 3.4:** Record: Niranjana Vishwanathapura is the multi-queue GuC
+author (`bc5775c59258e` and later multi-queue fixes already in this
+tree). Matthew Brost, who wrote the VF pause/replay path, reviewed this
+patch.
 
-**Step 3.5.** Record: The only dependency is
-`kernel::sync::barrier::{dma_mb, Full, Write}`. `72856afd33f2f` is an
-ancestor of HEAD (`git merge-base --is-ancestor` succeeded).
-`dma_mb(Write)` and `dma_mb(Full)` match the signatures in
-`rust/kernel/sync/barrier.rs`. No other commit is required.
-`advance_cpu_read_ptr` is intentionally left alone.
+**Step 3.5:** Record: Symbols used (`xe_sched_submission_stop`,
+`sched->base.work_tdr`, `guc_exec_queue_revert_pending_state_change`,
+`vf_recovery`, the xarray lookup) all exist. `git apply --check`
+succeeded, hunks at +6 lines. Standalone.
 
-## Phase 4: Mailing list
+## PHASE 4: MAILING LIST
 
-**Step 4.1.** Record: The commit is not in this repository, so `b4 dig
--c <sha>` cannot be used. `b4 dig` on the message-id returned "Cannot
-find a commit matching …". lore.kernel.org returned 403. The v4
-submission and the v3 thread were retrieved from public archives.
+**Step 4.1:** Record: The commit is not in this checkout, so `b4 dig -c
+<sha>` was not usable. The Message-ID on lore is the v3 submission:
+https://lore.kernel.org/intel-
+xe/20260803230528.3428029-7-niranjana.vishwanathapura@intel.com/. Cover:
+https://lore.kernel.org/intel-
+xe/20260803230528.3428029-6-niranjana.vishwanathapura@intel.com/
+(`[PATCH v3 0/4] drm/xe/multi_queue: Handle lost message during VF
+migration`, 2026-08-03). v2 of this same diff (identical index lines
+`8aaed4fd13ea..314747336fb9`) received `Reviewed-by: Matthew Brost` on
+2026-08-03 with no change requested: https://lore.kernel.org/intel-
+xe/anDH917vEbbhdwQD@gsse-cloud1.jf.intel.com/. The v3 thread mbox
+contains only the cover and four patches. No NAK, no objection, no
+request to change this diff.
 
-- v4 (the applied text): https://lore.landau.one/lkml/20260901-rust-
-  barrier-v4-1-94427f445310@garyguo.net/ — subject `[PATCH v4 1/2]`,
-  dated 2026-09-01. The diff matches the candidate exactly, including
-  moving `dma_mb(Write)` into `advance_cpu_write_ptr`.
-- v3 (2026-08-19) put `dma_mb(Full)` in `driver_write_area` and
-  `dma_mb(Write)` in `send_single_command`, and still removed the late
-  `SeqCst` fence. Eliot Courtney asked for the write barrier to live
-  inside `advance_cpu_write_ptr` so a later caller cannot forget it:
-  https://lore.landau.one/lkml/DKXLSOCZBYYX.1OE2DF4LYRMV5@nvidia.com/.
-  v4 did that. No NAK. No Cc: stable suggestion was visible in the
-  retrieved review. The applied commit carries Eliot's Reviewed-by, so
-  v4 is the version that landed.
-- Danilo's DRM Rust pull for v7.4-rc1 (2026-10-12, based on Linux
-  7.3-rc1) lists both commits under "GSP messaging fixes: Correct DMA
-  barriers in both queue directions": `gpu: nova-core: fix barrier usage
-  in CPU->GSP messaging path` and `gpu: nova-core: fix barrier usage in
-  GSP->CPU messaging path`.
+**Step 4.2:** Record: To `intel-xe@lists.freedesktop.org`, Cc
+`matthew.brost@intel.com`. Brost reviewed it.
 
-**Step 4.2.** Record: v4 went to Danilo Krummrich, Alice Ryhl, Alexandre
-Courbot (NVIDIA), David Airlie, Simona Vetter, and Cc nova-gpu, dri-
-devel, linux-kernel. The Nova and DRM maintainers were on the
-submission. Eliot Courtney reviewed it.
+**Step 4.3:** Record: No bugzilla, syzbot, or `Reported-by`. The report
+is the commit message plus the in-tree `FIXME: Support VF migration` on
+the CGP wait in `xe_guc_exec_queue_group_cgp_sync()`.
 
-**Step 4.3.** Record: No bugzilla, syzbot, or user report. The bug is
-from code inspection of the ring protocol. Severity is the author's: if
-the GSP is still walking the ring, it can see the write pointer move
-before the command data.
+**Step 4.4:** Record: Series mates, not prerequisites of this diff:
+- 2/4 wakes the CGP wait on `vf_recovery()` so migration does not ban
+  the group.
+- 3/4 records a lost CGP update and recovers it in revert.
+- 4/4 replays that update on unpause.
 
-**Step 4.4.** Record: Series is two patches, one per direction. Patch 2
-fixes `GSP→CPU` (`advance_cpu_read_ptr` still uses
-`fence(Ordering::SeqCst)` in this tree). Patch 1 does not depend on
-patch 2. Taking only this commit leaves the other direction unfixed; it
-does not make this commit incorrect.
+This patch only reorders stop vs revert.
 
-**Step 4.5.** Record: No stable-list discussion found. The 7.4 pull
-treats it as a fix, not a feature. Nothing was found that says it was
-deliberately kept out of stable.
+**Step 4.5:** Record: `lore.kernel.org/stable` search for this subject
+returned HTTP 404. No stable discussion was found. Nobody in the intel-
+xe thread argued against stable.
 
-## Phase 5: Code semantics
+## PHASE 5: CODE SEMANTIC ANALYSIS
 
-**Step 5.1.** Record: `DmaGspMem::gsp_read_ptr`,
-`DmaGspMem::advance_cpu_write_ptr`. Both are private methods on the
-shared GSP queue.
+**Step 5.1:** Record: `guc_exec_queue_pause_prepare()` (new),
+`guc_exec_queue_pause()`, `xe_guc_submit_pause_vf()`.
 
-**Step 5.2.** Record:
-- `gsp_read_ptr` is called from `driver_write_area` and
-  `driver_write_area_size`. The size helper is polled from
-  `allocate_command` until space exists.
-- `advance_cpu_write_ptr` is called only from
-  `CmdqInner::send_single_command`, which then calls `notify_gsp`.
-- `send_single_command` is used by `send_command` (single and
-  split/continuation RPCs). Public entry points are `Cmdq::send_command`
-  and `Cmdq::send_command_no_wait`.
-- Callers outside this file: `gsp/boot.rs` (`SetSystemInfo`,
-  `SetRegistry`, `UnloadingGuestDriver`) and `gsp.rs`
-  (`GetGspStaticInfo`). `Gpu::new` calls `gsp.boot` from PCI probe. This
-  is driver context, not a user syscall.
+**Step 5.2:** Record: `xe_guc_submit_pause_vf()` is called only from
+`vf_post_migration_shutdown()` in `drivers/gpu/drm/xe/xe_gt_sriov_vf.c`,
+after `xe_guc_ct_flush_and_stop()`. `guc_exec_queue_run_job()` is the
+DRM scheduler `run_job` callback (`drm_sched_ops` in this file). It runs
+from `drm_sched_run_job_work` on `submit_wq`.
 
-**Step 5.3.** Record: Read pointer uses `MsgqRxHeader::read_ptr` →
-`io_read!` → `read_volatile` on coherent DMA memory. Write pointer uses
-`MsgqTxHeader::set_write_ptr` → `io_write!` → `write_volatile`.
-Notification is `NV_PGSP_QUEUE_HEAD` via `writel`. Payload fill happens
-in the caller before `advance_cpu_write_ptr`, through normal slice
-stores.
+**Step 5.3:** Record: Prepare calls `xe_sched_submission_stop()`
+(`drm_sched_wqueue_stop()` plus `cancel_work_sync()` of
+`work_process_msg`) and cancels TDR. Pause then calls
+`guc_exec_queue_revert_pending_state_change()`, `lrc_parallel_clear()`
+for parallel queues, and rewrites `ring.tail` from the first pending
+job. `run_job()` calls `register_exec_queue()` and
+`submit_exec_queue()`. Registration sets the registered bit, then
+`xe_guc_exec_queue_group_cgp_sync()`. With the CT already stopped,
+`__guc_ct_send_locked()` returns `-ECANCELED` immediately when
+`ct->state == XE_GUC_CT_STATE_STOPPED` or `xe_gt_recovery_pending()` is
+set, so this path does not block in the CT send itself.
 
-**Step 5.4.** Record: Reachable whenever Nova boots a GSP, which is the
-probe path for every device the driver binds (NVIDIA VGA and 3D class,
-Turing and later). Not reachable from an unprivileged syscall unless the
-module is loaded and a GPU is probed. Once loaded, every GSP RPC hits
-the buggy publish.
+**Step 5.4:** Record: Host VF post-migration recovery calls
+`vf_post_migration_shutdown()` → `xe_guc_submit_pause_vf()`, while guest
+submissions can still be inside `run_job()`. Reachable on a migrated Xe
+VF that has a live multi-queue group. Not a generic syscall on a non-VF
+host. Primary queues are allocated first and therefore tend to have the
+lower GuC id, so the xarray visits them first and reverts them before
+secondary schedulers are stopped. That is the common order, not a rare
+inversion.
 
-**Step 5.5.** Record: The sibling function `advance_cpu_read_ptr` still
-has its fence before the pointer store, which is the right side of the
-store, but it is still a CPU `SeqCst` fence rather than `dma_wmb()`.
-That is patch 2's bug, still present here, and not changed by this
-commit.
+**Step 5.5:** Record: `xe_guc_submit_pause()` already stops every
+scheduler and does not revert, so it does not have this race. The
+engine-state comment at the top of the file already says these bits can
+change concurrently and therefore uses atomics. Atomics keep the bit
+update defined. They do not make the pause snapshot consistent with
+`ring.tail`.
 
-## Phase 6: This tree
+## PHASE 6: LOCAL TREE
 
-**Step 6.1.** Record: `git describe HEAD` is `v7.3.6`. Makefile is
-`VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. The buggy code is
-present at `drivers/gpu/nova-core/gsp/cmdq.rs` lines 415–456:
-`gsp_read_ptr` has no barrier, and `advance_cpu_write_ptr` stores the
-pointer and then does `fence(Ordering::SeqCst)`. The queue has existed
-since v7.0-era Nova (commit dated 2025-11-14). The bug was not
-introduced after 7.3 branched.
+**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`,
+`PATCHLEVEL=3`, `SUBLEVEL=6`, committed 2026-11-23).
+`guc_exec_queue_pause_prepare()` is absent. `guc_exec_queue_pause()`
+still stops and reverts in one function, and `xe_guc_submit_pause_vf()`
+still has a single loop. The bug is in this tree. `v7.3-rc1` is
+2026-08-30, after the 2026-08-03 posting, and the fix is not among the
+xe commits on this branch (latest touch of this file is 2026-08-20).
 
-**Step 6.2.** Record: Clean apply. `git rev-parse HEAD:drivers/gpu/nova-
-core/gsp/cmdq.rs` is `6da728201281baab2e912a24abcbfbfdfced27f1`, which
-is the blob the patch was generated against (`index 6da728201281`). The
-`dma_mb` API the patch calls is already in this tree.
+**Step 6.2:** Record: Clean apply. `git apply --check` on the lore diff:
+both hunks succeeded at offset 6. No rework.
 
-**Step 6.3.** Record: No other fix for this ordering is in this tree.
-The 7.4 pull is based on 7.3-rc1 and carries this commit, so 7.3.y does
-not have it.
+**Step 6.3:** Record: `git log --grep` on this file found no earlier
+split of VF pause and no `guc_exec_queue_pause_prepare`. No equivalent
+fix is already present.
 
-## Phase 7: Subsystem
+## PHASE 7: SUBSYSTEM
 
-**Step 7.1.** Record: DRM / Nova Core GPU driver (`drivers/gpu/nova-
-core`). Criticality: IMPORTANT for users who enable it (it claims NVIDIA
-display-class devices and boots the GSP), PERIPHERAL relative to the
-whole kernel. `Kconfig` says `default n` and "This driver is work in
-progress and may not be functional." It is not under `drivers/staging`.
+**Step 7.1:** Record: DRM Xe GuC submission, Intel GPU driver, SR-IOV VF
+migration. Criticality IMPORTANT for users of that feature, not core
+kernel.
 
-**Step 7.2.** Record: Actively developed through the 7.3 cycle (GSP
-boot, command queue, firmware, vGPU). The bug is in code that has been
-the driver's command transport since the queue was added, not in a
-brand-new 7.4-only subsystem.
+**Step 7.2:** Record: The file is actively changing through mid-2026
+(multi-queue suspend, wedged handling, CT fixes). The VF replay path
+itself has been in the tree since October 2025. The race appeared when
+multi-queue registration landed in December 2025 and has been present
+for the whole 7.3 series.
 
-## Phase 8: Impact and risk
+## PHASE 8: IMPACT AND RISK
 
-**Step 8.1.** Record: Config-specific and driver-specific. Only
-`CONFIG_NOVA_CORE=y/m` on little-endian 64-bit with Rust and PCI. Those
-kernels bind Nova to NVIDIA VGA and 3D controllers and run this path
-during GSP boot.
+**Step 8.1:** Record: Driver-specific and config/runtime-specific. Intel
+Xe SR-IOV VF live migration while a multi-queue group has a `run_job()`
+in flight. Ordinary non-VF desktop use does not enter
+`xe_guc_submit_pause_vf()` (`IS_SRIOV_VF` and `vf_recovery` are
+asserted).
 
-**Step 8.2.** Record: Trigger is every command submission, not a rare
-error path. The GSP is the consumer of this ring; seeing the index
-before the payload is the failure mode the barrier exists to prevent.
-Not an unprivileged userspace trigger. On x86 the CPU will not reorder
-the stores, but the compiler is allowed to reorder the non-volatile
-payload stores against `write_volatile` of the index, and the existing
-fence is on the wrong side of that store. On weakly ordered CPUs the CPU
-can reorder them as well, and a `SeqCst` fence is not `dma_wmb()`.
+**Step 8.2:** Record: Trigger is VF post-migration shutdown with a
+secondary scheduler still runnable. The window is structural for the
+whole revert of every earlier queue, not a few instructions. An
+unprivileged guest does not start migration. The host/PF does. The
+guest's in-flight jobs are what race.
 
-**Step 8.3.** Record: Failure mode is the GSP firmware observing a
-write-pointer update before the command bytes. That produces failed
-RPCs, init timeouts, and a wedged GPU. The unload path in this tree
-already warns that a failed GSP shutdown requires a GPU reset before the
-driver can bind again. This is not, by itself, a demonstrated host oops
-or a verified host-memory corruption bug. Severity: HIGH for anyone
-running the driver. Host DMA corruption from a torn command payload was
-not verified and is not part of the decision.
+**Step 8.3:** Record: Torn registered/enabled/pending bits versus
+`ring.tail` and `restore_replay`. Pause exists so VF resume can replay
+registration and rewrite the ring over stale GGTT addresses. A torn
+snapshot submits or skips replay against the new host's addresses.
+Failure mode is a hung or wedged migrated VF, lost GPU work, or a bad
+ring. Severity HIGH for that path. This is not, on the evidence in this
+tree, a host oops or a privilege escalation.
+`xe_guc_exec_queue_group_cgp_sync()` can also ban the group if
+`sync_pending` stays set. That ban is what patch 2/4 addresses. It
+remains with or without this patch.
 
-**Step 8.4.** Record: Benefit is high for Nova users: the driver's only
-command channel stops being able to publish a command the device can
-tear. Risk is very low: one file, ordering only, prerequisite API
-already merged, blob matches, maintainer-applied and NVIDIA-reviewed.
-The WIP Kconfig text limits the population; it does not make the bug
-unreal for the people who turn the driver on.
+**Step 8.4:** Record: Benefit is high for VF migration users and none
+for everyone else. Risk is very low: about twenty lines, same lock, same
+two calls, one static function, one caller, maintainer review, clean
+apply. Benefit outweighs risk.
 
-## Phase 9: Synthesis
+## PHASE 9: SYNTHESIS
 
-**Step 9.1.** For: real device-visible ordering bug on every GSP RPC,
-including probe; wrong barrier type and wrong placement; small and
-obviously the usual ring publish sequence; `dma_mb` already in 7.3.6;
-patch applies to the exact blob in this tree; reviewed by NVIDIA and
-applied by the Nova maintainer; listed as a fix in the 7.4 pull; self-
-contained without patch 2.
+**Step 9.1:** For: real cross-queue race on a path whose job is to
+preserve submission state; realistic whenever a secondary job is running
+during migration; torn ring tail and registration bits; small; reviewed
+by the author of the replay code; applies to v7.3.6; both sides of the
+race are already in this tree.
 
-Against: optional WIP driver, `default n`, no user or syzbot report, no
-stable nomination; the LOAD→STORE `dma_mb(Full)` is stronger than the
-author says is strictly required; the GSP→CPU direction remains buggy
-until patch 2.
+Against: narrow population (Xe SR-IOV VF plus multi-queue). No syzbot
+report and no `Tested-by`. It is 1/4 of a series, and the
+lost-`CGP_SYNC` ban is a separate bug that this patch does not fix. That
+remaining bug is not a reason to keep the torn-snapshot race.
 
-Unresolved: no original lore.kernel.org thread body (403) and no `b4`
-hit, because the commit object is not in this checkout. The v4 diff and
-the v3 review were checked via archives and match the candidate. No
-evidence of a NAK.
+Unresolved: stable-lore search 404. No evidence in this checkout of a
+later mainline SHA beyond the lore v3 text, which matches the diff under
+review.
 
-**Step 9.2.** Stable rules:
-1. Obviously correct and tested? PASS. Standard `dma_wmb` before
-   publishing a device ring index. Reviewed by Eliot Courtney; applied
-   by Danilo Krummrich. No separate Tested-by.
-2. Fixes a real bug that affects users? PASS. The GSP command ring can
-   expose the write pointer before the command data. Anyone who probes a
-   GPU with this driver hits it.
-3. Important issue? PASS. Device can consume a partial command, failing
-   GSP init or wedging the GPU so it needs a reset. Not a host oops.
-4. Small and contained? PASS. One file, roughly fourteen lines, two
-   functions.
-5. No new features or APIs? PASS. Uses the existing `dma_mb` helper.
-6. Applies to this tree? PASS. Blob `6da728201281` matches, and `dma_mb`
-   is already present.
+**Step 9.2:**
+1. Obviously correct and tested? PASS. Reorder of existing calls.
+   Reviewed by Matthew Brost. No separate `Tested-by`. The change is
+   small enough to check by reading.
+2. Fixes a real bug that affects users? PASS. Secondary `run_job()`
+   registers and submits the primary while revert rewrites that queue.
+3. Important issue? PASS. HIGH. Torn VF replay state, stale GGTT ring,
+   hung migrated VF. Not a host panic.
+4. Small and contained? PASS. One file, +23/−3.
+5. No new features or APIs? PASS. No uAPI, no new behavior outside
+   `xe_guc_submit_pause_vf()`.
+6. Can apply to the local tree? PASS. `git apply --check` succeeded on
+   v7.3.6.
 
-**Step 9.3.** Record: Not a device-ID, quirk, DT, build, or
-documentation exception. It qualifies as a normal bug fix.
+**Step 9.3:** Record: Not a device ID, quirk, DT, build, or
+documentation exception. It qualifies as a normal bugfix.
 
-**Step 9.4.** Backport it to this 7.3.6 tree. The driver is optional and
-still marked work in progress, but the broken code is the live command
-path, the fix cannot change behavior except to close the ordering hole,
-and nothing it needs is missing here. Patch 2 should be evaluated on its
-own; it is not a reason to hold this one.
+**Step 9.4:** Backport it to this 7.3.6 tree. The VF pause loop stops
+one scheduler and then reverts that queue, and a secondary `run_job()`
+can still register the primary and move `ring.tail` during that revert.
+Stopping every scheduler first removes that window. The other three
+patches in the series fix a different lost-`CGP_SYNC` failure and are
+not required for this one.
 
-## Verification
-
-- [Phase 1] Parsed subject and body from the candidate. Tags: Gary Guo
-  SOB, Eliot Courtney Reviewed-by, msgid Link, Danilo Krummrich SOB. No
-  Fixes, Reported-by, syzbot, or Cc: stable.
-- [Phase 2] Read `gsp_read_ptr` / `advance_cpu_write_ptr` in
-  `drivers/gpu/nova-core/gsp/cmdq.rs` (lines 415–456). Current code
-  stores the write pointer, then `fence(Ordering::SeqCst)`. Payload
-  stores are normal `&mut` stores in `send_single_command`; pointer
-  update is `write_volatile` via `io_write!` (`gsp/fw.rs`,
-  `rust/kernel/io.rs` `SysMemBackend`).
-- [Phase 2] `rust/kernel/sync/barrier.rs`: `dma_mb(Write)` →
-  `bindings::dma_wmb()`, `dma_mb(Full)` → `bindings::dma_mb()`. Import
-  path `kernel::sync::barrier` is public from `rust/kernel/sync.rs`.
-- [Phase 2] `notify_gsp` uses `bar.write_reg`. `rust/kernel/pci/io.rs`
-  sets `Bar`'s backend to `MmioBackend`, which calls `writel`
-  (`rust/kernel/io.rs`).
-- [Phase 3] `git blame -L 400,470 -- drivers/gpu/nova-core/gsp/cmdq.rs`:
-  queue from `75f6b1de8133e` (2025-11-14), current I/O form from
-  `0722567f5085b`.
-- [Phase 3] `git merge-base --is-ancestor 72856afd33f2f HEAD` succeeded.
-  That commit added `dma_mb` on 2026-08-04.
-- [Phase 3] `git log --grep='barrier usage' -- drivers/gpu/nova-core`
-  found nothing. `git log --oneline -30 -- drivers/gpu/nova-
-  core/gsp/cmdq.rs` shows no prior barrier fix.
-- [Phase 4] `b4 dig` on the message-id: no local commit. lore.kernel.org
-  fetch: 403. v4 patch text and v3 review (Eliot Courtney, barrier
-  should live in `advance_cpu_write_ptr`) retrieved from lore mirrors.
-  v4 diff matches the candidate.
-- [Phase 4] DRM Rust v7.4-rc1 pull (based on Linux 7.3-rc1) lists this
-  commit and the GSP→CPU companion under "GSP messaging fixes".
-- [Phase 5] Call chain: `Gpu::new` → `gsp.boot` → `send_command_no_wait`
-  / `send_command` → `send_single_command` → `advance_cpu_write_ptr` →
-  `notify_gsp`. Also `GetGspStaticInfo` and `UnloadingGuestDriver`.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile `7.3.6`. File blob
-  `6da728201281baab2e912a24abcbfbfdfced27f1` matches the patch index.
-- [Phase 7] `drivers/gpu/nova-core/Kconfig`: tristate, `default n`,
-  "work in progress and may not be functional." PCI ID table matches
-  NVIDIA VGA and 3D class.
-- [Phase 8] Failure mode taken from the commit message and the ring
-  code. Host-memory corruption via a torn DMA address was not verified
-  and did not drive the decision.
-- UNVERIFIED: full v4 reply thread on lore.kernel.org (403) and whether
-  anyone later reported a field hit. The applied diff and the recorded
-  Reviewed-by were verified from the candidate and the v4 archive copy.
+Verification:
+- [Phase 1] Parsed the supplied message: Reviewed-by Matthew Brost, Link
+  to msgid `20260803230528.3428029-7`, no Fixes/Reported-by/Cc stable.
+- [Phase 1] Lore raw mail subject is `[PATCH v3 1/4]`; body matches the
+  race description in the commit.
+- [Phase 2] Diff is one file: extract stop plus
+  `cancel_delayed_work_sync` into `guc_exec_queue_pause_prepare()`, call
+  it in a first loop in `xe_guc_submit_pause_vf()`.
+- [Phase 2] Local `guc_exec_queue_pause()` at line 2746 still stops then
+  reverts. `xe_guc_submit_pause_vf()` at 2806 has a single loop.
+- [Phase 2] `drm_sched_wqueue_stop()` only pauses that scheduler and
+  cancels its own `work_run_job` / `work_free_job` (`sched_main.c`).
+- [Phase 2] Secondaries copy the primary `submit_wq` but get their own
+  scheduler (`xe_guc_submit.c` init path). `submit_wq` is an ordered
+  workqueue (`drm_sched_alloc_wq`).
+- [Phase 2] `guc_exec_queue_run_job()` registers the primary when it is
+  unregistered (lines 1223–1230). Registered bit is `atomic_or` /
+  `atomic_and`. Revert clears it and writes `ring.tail`.
+- [Phase 2] Grep: `guc_exec_queue_pause` has one call site, inside
+  `xe_guc_submit_pause_vf()`.
+- [Phase 3] `git blame` pause loop: `c25c1010df88f6` (2025-10-09).
+  Multi-queue register in `run_job`: `bc5775c59258e` (2025-12-11). Both
+  `git merge-base --is-ancestor` of HEAD.
+- [Phase 3] No `Fixes:` tag to follow.
+- [Phase 3] `git log -30 -- drivers/gpu/drm/xe/xe_guc_submit.c`: no
+  prior pause split. Author's multi-queue commits are already in the
+  tree.
+- [Phase 4] Fetched lore raw for msgid `-6` (cover), `-7` (this patch),
+  `-8` `-9` `-10` (rest of series). Thread mbox has those five messages
+  only.
+- [Phase 4] v2 review from Matthew Brost is Reviewed-by only. v2 and v3
+  diffs share the same index lines.
+- [Phase 4] `lore.kernel.org/stable` query returned HTTP 404. No stable
+  nomination found on intel-xe.
+- [Phase 5] Only caller of `xe_guc_submit_pause_vf` is
+  `vf_post_migration_shutdown()` after `xe_guc_ct_flush_and_stop()`.
+- [Phase 5] `__guc_ct_send_locked()` returns `-ECANCELED` when the CT is
+  stopped or VF recovery is pending, so the racy `run_job()` is not
+  stuck in the send.
+- [Phase 5] `xe_guc_exec_queue_group_cgp_sync()` still has `FIXME:
+  Support VF migration` and can ban the group. That is the bug patches
+  2–4 fix. It is separate from this ordering fix.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile `7.3.6`.
+  `guc_exec_queue_pause_prepare` is absent.
+- [Phase 6] `git apply --check` on the lore diff: hunks succeeded at
+  offset 6, exit 0.
+- [Phase 6] `v7.3-rc1` dated 2026-08-30. Patch posted 2026-08-03. Fix is
+  not in this branch.
+- [Phase 8] Failure mode verified from the code: concurrent registered-
+  bit and `ring.tail` updates during the pause snapshot. Host oops and
+  unprivileged exploit were not shown.
+- UNVERIFIED: stable mailing-list archive (HTTP 404). No later mainline
+  SHA was looked up outside this checkout.
 
 **YES**
 
- drivers/gpu/nova-core/gsp/cmdq.rs | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/xe/xe_guc_submit.c | 26 +++++++++++++++++++++++---
+ 1 file changed, 23 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/nova-core/gsp/cmdq.rs b/drivers/gpu/nova-core/gsp/cmdq.rs
-index 6da728201281b..bfd61e678802f 100644
---- a/drivers/gpu/nova-core/gsp/cmdq.rs
-+++ b/drivers/gpu/nova-core/gsp/cmdq.rs
-@@ -27,6 +27,11 @@ use kernel::{
-     ptr,
-     sync::{
-         aref::ARef,
-+        barrier::{
-+            dma_mb,
-+            Full,
-+            Write, //
-+        },
-         Mutex, //
-     },
-     time::Delta,
-@@ -413,7 +418,12 @@ impl DmaGspMem {
-     //
-     // - The returned value is within `0..MSGQ_NUM_PAGES`.
-     fn gsp_read_ptr(&self) -> u32 {
--        MsgqRxHeader::read_ptr(io_project!(self.0, .gspq.rx)) % MSGQ_NUM_PAGES
-+        let ptr = MsgqRxHeader::read_ptr(io_project!(self.0, .gspq.rx)) % MSGQ_NUM_PAGES;
-+
-+        // ORDERING: LOAD->STORE ordering needed to order `gsp_read_ptr` read before data write.
-+        dma_mb(Full);
-+
-+        ptr
-     }
+diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_guc_submit.c
+index 6bbb7f8abbef7..06f0a71358b9a 100644
+--- a/drivers/gpu/drm/xe/xe_guc_submit.c
++++ b/drivers/gpu/drm/xe/xe_guc_submit.c
+@@ -2783,17 +2783,24 @@ static void lrc_parallel_clear(struct xe_lrc *lrc)
+  * during VF resume flows. The function scans the queue state, make adjustments
+  * as needed, and queues jobs / messages which replayed upon unpause.
+  */
+-static void guc_exec_queue_pause(struct xe_guc *guc, struct xe_exec_queue *q)
++static void guc_exec_queue_pause_prepare(struct xe_guc *guc, struct xe_exec_queue *q)
+ {
+ 	struct xe_gpu_scheduler *sched = &q->guc->sched;
+-	struct xe_sched_job *job;
+-	int i;
  
-     // Returns the index of the memory page the CPU can read the next message from.
-@@ -447,12 +457,12 @@ impl DmaGspMem {
+ 	lockdep_assert_held(&guc->submission_state.lock);
  
-     // Informs the GSP that it can process `elem_count` new pages from the command queue.
-     fn advance_cpu_write_ptr(&mut self, elem_count: u32) {
-+        // ORDERING: STORE->STORE ordering needed to order `cpu_write_ptr` write after data write.
-+        dma_mb(Write);
+ 	/* Stop scheduling + flush any DRM scheduler operations */
+ 	xe_sched_submission_stop(sched);
+ 	cancel_delayed_work_sync(&sched->base.work_tdr);
++}
 +
-         let tx = io_project!(self.0, .cpuq.tx);
-         let wptr = MsgqTxHeader::write_ptr(tx).wrapping_add(elem_count) % MSGQ_NUM_PAGES;
-         MsgqTxHeader::set_write_ptr(tx, wptr);
--
--        // Ensure all command data is visible before triggering the GSP read.
--        fence(Ordering::SeqCst);
-     }
- }
++static void guc_exec_queue_pause(struct xe_guc *guc, struct xe_exec_queue *q)
++{
++	struct xe_gpu_scheduler *sched = &q->guc->sched;
++	struct xe_sched_job *job;
++	int i;
++
++	lockdep_assert_held(&guc->submission_state.lock);
  
+ 	guc_exec_queue_revert_pending_state_change(guc, q);
+ 
+@@ -2852,6 +2859,19 @@ void xe_guc_submit_pause_vf(struct xe_guc *guc)
+ 	xe_gt_assert(guc_to_gt(guc), vf_recovery(guc));
+ 
+ 	mutex_lock(&guc->submission_state.lock);
++	/*
++	 * Stop all schedulers before reverting any queue: in a multi-queue
++	 * group a secondary's run_job() can register the primary, which must
++	 * not race an in-progress revert.
++	 */
++	xa_for_each(&guc->submission_state.exec_queue_lookup, index, q) {
++		/* Prevent redundant attempts to stop parallel queues */
++		if (q->guc->id != index)
++			continue;
++
++		guc_exec_queue_pause_prepare(guc, q);
++	}
++
+ 	xa_for_each(&guc->submission_state.exec_queue_lookup, index, q) {
+ 		/* Prevent redundant attempts to stop parallel queues */
+ 		if (q->guc->id != index)
 -- 
 2.53.0
 
