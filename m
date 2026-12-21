@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868931;
-	b=StP5W4bdQMNbZJzdUTqASD2kSnx4na0PWB0H7dZiIz02EKffXWxJJhDavykBI/g8ssdn
-	 PdMAnYsS1FHAJDfgQlG11/dOP0wvt5SihAzHOnC05EayOFYHYsrKlnjy2yQ45p8IQcq4R
-	 2Z9bQyIwGbE95yF5ZBtzmCjZM6s8XEyY6yOMHFERN9KAk1rjh5KcvwqL5WDF+MCP2ltdB
-	 vjV37SQgGgPKHlRaf1mPJTaMujj9rYEsPbdKlvF8ypGT+6TBNN2H4hXSYl8Z0NPvbdmqm
-	 CzfPhipyHHLSA1OulMj29qsxgwH6TlBU6dArPxacUhtuGrpCmcTCL5c4VyqQKkgJjvg==
+	t=1797868934;
+	b=1OMi3FoVLR9Z4VtH1j+n2JhPtVDwf2wo8qnf6MnzCCseU4E1bl8srZH9MP+NHER7TCoN
+	 AJo2fIckffB247UtR2YFrKp7uAQ30GxjrU2qgwCwy2NOzgYtSxf7VXUpM0xKZ93NONlRd
+	 yYt7USY5hQDqEFbBTK1b1lBtxdpvjugirIkmx81SPHmdrRw/6dFF0hGNFOrO4u3H+nyUR
+	 Ye+MQTsln0YXtJsVPxTQ6F3hO7MqL2lmQWL3ao8dvOnpnzsG25Bt/MOYlICuYVEv0ghjh
+	 6cClgREcy0q3kGmdWSRXYfJDQ1hBTzmZ5X3FYAVZwyRe6u/NR9mosfz28sxfvumXRXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868931;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868934;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=9ADw7c2kx9wp/QC2+k41gWXRtUVEtfWWkmlyme9rNJg=;
-	b=O84ekzO6/ijTBG0H16+7ZSr5lkLfXNBdMdBIXr4EC5HBm+WsNbGN6tFsEpFPBx1cwked
-	 juTJlIv9QW2fDBJQW+QwSjzHa6gg37NyKRPETiJQfuQv5IcVeGcwP04nYeh7nR5n3Lube
-	 wGyRbfPYiNm4TODxXx3Rkps/Pj6ILX6Z1ZKgyznLSDn14KwJcahmLSb1KorjEnjn5IaYK
-	 hicep6rKDcLKw7L73/l5rxduiqL5xDK2Iv6DAp11a5fl3ttZSnhY/1MniKa/vsuZwvql0
-	 7RDbbwbNqNKBzM9x7XWq45trpRUsWwOmAADg/4QtUZTtRpP68fe+1rFyu0TIftx7ABQ==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=4RK1WO2ch+q8AsWUBWPJJelkU0qEr84pqqMm9mCvS9s=;
+	b=zOWIg8B+LK/PGVVqa0D/UXb+45jdN9Vc7LzGdnjfp4fhHPmQpNDQSwZORL5KJTIRHwvo
+	 z9bPkAfVunXmw+/K1mgiqnQz9qgBvoQ+UwsIKT65dfCUP0YuCNRz6H5bPd1Ug5OHiPdPh
+	 oYFNKMfFPadLRGDgwo7Bjs/Vxx7wQmnqA3YCH8Gd7PkqaXcKEfSAprfMNEkXvU4KTyBY9
+	 3L7Ec1PA8SN5AVADD4mL7uIel6+svi/827lyUr4IqYxPFQLspf+ItXLEQHYE6UzcNAqCS
+	 F1aRtnqb141PeN3klpuwdEevivgPsgwpVEwQpvcNIf9z+O0XY664nxoOnlzEudkRRLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="CWhLJ/mr";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=weKXHpMH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8837D606A333;
-	Mon, 21 Dec 2026 16:02:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EAE6606A33D;
+	Mon, 21 Dec 2026 16:02:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CWhLJ/mr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B05521F000D9;
-	Mon, 21 Dec 2026 16:02:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=weKXHpMH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 453F41F000DD;
+	Mon, 21 Dec 2026 16:02:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868931;
-	bh=9ADw7c2kx9wp/QC2+k41gWXRtUVEtfWWkmlyme9rNJg=;
+	s=korg; t=1797868933;
+	bh=4RK1WO2ch+q8AsWUBWPJJelkU0qEr84pqqMm9mCvS9s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CWhLJ/mranIcSrX/pjXLD5mH9nSHxL7UuqDwRzEqj8sY8K6dc5UkIjAFtHLj9hM8H
-	 k9KA86Xc8J1EGbIOyK0Hwj6Oy0Q4prWT5ki3mN8Eeth78Iigkx55tMMRmQJXGIGvOg
-	 0rqloKeHzxSttqizP0PESwl0Wv8rOhNGlPaHf3nE=
+	b=weKXHpMHiXqJ/s/WTPymXvObi+pYu3PuBTdr/d/cH8raXXmp51wwY4pm+L4jjsXff
+	 Y+vAQuw0NuUiU3AtCjxgfjLygWddD2duRRKtMnyFh1O3RIjdmGR6m1bGQKQXza3NCN
+	 l7HUpPUn39X/PAnp2E3B3WZDMfo0UN+t4YHj+k4M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Sashiko-bot <sashiko-bot@kernel.org>,
 	Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Kent Russell <kent.russell@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 7.3 194/359] drm/amdgpu: use pci_set_master in amdgpu_device_mode1_reset
-Date: Mon, 21 Dec 2026 16:51:34 +0100
-Message-ID: <20261221155110.579383647@linuxfoundation.org>
+Subject: [PATCH 7.3 195/359] drm/amdkfd: avoid NULL kfd_process_device in kfd_profiler_pmc
+Date: Mon, 21 Dec 2026 16:51:35 +0100
+Message-ID: <20261221155110.601941796@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -63,7 +63,6 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
@@ -72,37 +71,39 @@ Content-Transfer-Encoding: 8bit
 
 From: Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>
 
-commit d7e6a3ceec26b4acc111947bb8f889096b14f597 upstream.
+commit 502c6cf900368d7bc394fc35706d4857c159d482 upstream.
 
-It's explicitly disabled above but never re-enabled, assuming
-that amdgpu_device_load_pci_state would restore it. But if
-pci_clear_master was called before entering amdgpu_device_mode1_reset
-the saved state won't have the master status.
+All other callers of kfd_process_device_data_by_id deal with
+a possible NULL return value except kfd_profiler_pmc.
+
+Check it after the mutex unlock and return -EINVAL as others
+place do.
 
 Reported-by: Sashiko-bot <sashiko-bot@kernel.org>
 Closes: https://sashiko.dev/#/patchset/20261029152000.22001-1-pierre-eric.pelloux-prayer@amd.com?part=4
 Signed-off-by: Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>
-Acked-by: Christian König <christian.koenig@amd.com>
+Reviewed-by: Kent Russell <kent.russell@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 51b21678741c2fde75f29b0ac6f349d5827bb2af)
+(cherry picked from commit edebe6570cbe9270d948d25a23f89356b2634ef4)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_device.c |    4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/gpu/drm/amd/amdkfd/kfd_chardev.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-@@ -5021,6 +5021,10 @@ int amdgpu_device_mode1_reset(struct amd
- 	smp_mb();
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
+@@ -3471,8 +3471,10 @@ static inline int kfd_profiler_pmc(struc
+ 	/* Enable/disable perfcount if requested */
+ 	mutex_lock(&p->mutex);
+ 	pdd = kfd_process_device_data_by_id(p, args->gpu_id);
+-	dqm = pdd->dev->dqm;
+ 	mutex_unlock(&p->mutex);
++	if (!pdd)
++		return -EINVAL;
++	dqm = pdd->dev->dqm;
  
- 	amdgpu_device_load_pci_state(adev->pdev);
-+
-+	/* enable BM back */
-+	pci_set_master(adev->pdev);
-+
- 	ret = amdgpu_psp_wait_for_bootloader(adev);
- 	if (ret)
- 		goto mode1_reset_failed;
+ 	dqm->ops.set_perfcount(dqm, args->perfcount_enable);
+ 	return status;
 
 
