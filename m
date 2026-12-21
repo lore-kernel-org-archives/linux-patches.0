@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874479;
-	b=C6rcXoOmxxZSmueIMuXncnF3K4EXK04PjRx/arK3glzW4gGJriNo1YhpWLVJtb+QTQEE
-	 SWzxggdtyPC+T6KEqtw5VXqO2YHdKwKCJZLaN6pZynnOdg4fm0HHqBJELCC3M0eq0bcMs
-	 IM/0fyr016mLzI4tAJNrUZ8O9wTgRSmab+0RMWuefezcnoJl98EzZhH2oS08gV2L2wJ7B
-	 ppBAVp8gduenZq9OcIgXNE+NyZly4Lo7UQJ7eCiPaR3pnzP7kA2ADD01mAttVVeHcnZU5
-	 ESaeAiT1sxZk1RkUDkcbQ7eG+IQplwAMNBaXK6cZF/4jW2TkA/PnpvyF6YITOLjBTGQ==
+	t=1797874480;
+	b=ebJYC7jXlqCDk2FjTLuSu37lNr1oxfpqyNYACcS1kEOyuaFOqvHIqTrHg/gpy1DcFeuK
+	 jF2Ms95CU6l20/j4bfjynMD7UfgcCjkRWnJINSlP3T1VzkcGsMQTnbV/skTDdCnqXPi00
+	 CHJRB0SA6SVkuDH29+FDdUS+7jGDDeXopioh0WF31lEq/ADXrqbyzGp791N2Z/xrQieYQ
+	 uUa07yZqYDXm93CsXv10VScta/eEOcSnPp5Wds5v/k9UAzpwci3+zGVjFgz85obYmTNzN
+	 ZEGAcipK1HQzGqeJIL7ZLgoxf9eZ45KVIy7jfLXGE9sGSmtonZ/RYsgeL/0kSmpKkvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874479;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874480;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=1odoVhd9ELlZ3J+IrEd1jn39gs2tUTU3r3lek17dO2U=;
-	b=RcqU4miaThc4RUub8YFY5MQELQQwG8sUwXC9Ze1Fwp/I09EIH+uxQ4BFCKoXfyFmvQM8
-	 04ddKAWGj3P2GzvlIWT10b6PC05XEr8tmFmHzoaMSaVyhwoJpIF3adcixzoRSlhYJSDrT
-	 uiQDelmOdxySApzIFAGnl6neXfDYssJGmVQuRgUbiFGDFL5zfDDeBtyMaa3huX+h9CLv7
-	 JElHyoycymZ5dWACW39MhVjLunfBVPF3hpo0w4uZBqnJGNgeExtE9SY+2+Hp1bzIZ0mli
-	 2cC6q/bMWmdrTTqllAqvhTzeR0LH5lHN4goNS8IE6EH8/YjlB/EU4WyGaqrCjlnrCyw==
+	bh=lNrTxMiyuK60cks82OBZchtPp+nIUkydjCb19RSFv2k=;
+	b=uSu9NqvBdIa/lwo1MKOv9GM09vAzrI6W7EEFZHoJyfgoglnDEL1GzW5UpS2ICOdURi0F
+	 lfsukHTydK84lh1A1bGqSuQz666eXtxUJ+ljWVSwvxUNQNa9wj9/cWhSqiS/MZib4dLZT
+	 6KqwaFI33E5G1cUcI6F025TegGY+Jzcxrf/v7P8EuOyCI2Pllg35NWArzfatYNrXqXTaY
+	 jYyFEwGMUFlNbK9posNbtJASysKQq4v5pfQLkRGvRr7e2hfU/TA+Az/uwYpRrNRjbDPGw
+	 AqojtHsyd6JoEsC9bOATO61CLAaMMTITDze/QLc+evy+6W0CgCreI4KvOcMhyaBqaiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VHbWpOP3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GkLcKJ14;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BA6E606F3A5;
-	Mon, 21 Dec 2026 17:34:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C14560A92C9;
+	Mon, 21 Dec 2026 17:34:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VHbWpOP3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07E761F000D9;
-	Mon, 21 Dec 2026 17:34:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GkLcKJ14
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A34C1F000D9;
+	Mon, 21 Dec 2026 17:34:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874479;
-	bh=1odoVhd9ELlZ3J+IrEd1jn39gs2tUTU3r3lek17dO2U=;
+	s=k20260515; t=1797874480;
+	bh=lNrTxMiyuK60cks82OBZchtPp+nIUkydjCb19RSFv2k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VHbWpOP3Msg5oK9y1NGm2HPx9DZOXWvIs6ypa/yd0XsxffpCv3pSKKfIzaDKa4Gzq
-	 hTfxK/QVQaJH/DNu+uh1CEkQQsGH2HHuS+7QzOQeF8+/Jmxtv4TgC5ThI1BzaVUnDI
-	 fK627YRtjDvSUn40yumpBP+xyXnzUeL+Dw2T6Wyvi1U99zK6QeEulZcIYTgld3+idg
-	 NdvlxkqepljtOAy/ue+7h4wNMgftHvPLwIujH2hYxujc0s51phkyEHQfZWyK+BYkEm
-	 5LStCOuCMTYWFUmPc36EDaTyrOZMI04nj0gv1G1bLvRpf8ltU5tnGAOjGYkGuQWRFE
-	 OUIMWcxe+8TmQ==
+	b=GkLcKJ14rlvH92nf3kPAdDMaFabj4wC8GSZJZNEwKFtFAsq1tmUV9BWo8AQvM+fiK
+	 5C+QVj8Ij4vViGoCVY//l+DusvLHCtgKYHCQnA6X6fdEiUZMYtlMDxJUhzqpUuG+W/
+	 a109+0F2oHhjnvccwweY3Ec5GWRca54glfJRVaTLdprNmfHLavxbt5qKOhgYoSOEgW
+	 eS7BaAQlxdefn/kbbrKFXDNt4rmaY9uJdLiCgx8WEfQVnH7MIONUiUwIZalT7/0WHX
+	 713MYxzl86yk49FfeNiphCpjU20JjGuOQ/IIlq/JA4fDmuMwdET5lfrQF9s2QYew6G
+	 audiG7PTgrNNA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Philip van der Matten <kernel@reeltoreel.nl>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Jakub Kicinski <kuba@kernel.org>,
+	Hangbin Liu <liuhangbin@kylinos.cn>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Add mute LED quirk for HP OmniBook 5 16-ag1xxx
-Date: Mon, 21 Dec 2026 12:00:04 -0500
-Message-ID: <20261221171316.1184659-689-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] netlink: specs: tcp_metrics: drop the RTT shift instructions
+Date: Mon, 21 Dec 2026 12:00:05 -0500
+Message-ID: <20261221171316.1184659-690-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,328 +71,337 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Philip van der Matten <kernel@reeltoreel.nl>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit 44223fae126a4bdc39fed9d4462d3da2ed0eb2e4 ]
+[ Upstream commit 1a523f29fe4f663594926005714a3c10b9c04539 ]
 
-The HP OmniBook 5 Laptop 16-ag1xxx (board 8DF4, ALC245, subsystem ID
-103c:8df4) has no quirk entry, so the speaker mute LED (F5) and the
-mic mute LED (F8) are not driven.
+All four RTT attributes tell the reader to left-shift, which inflates the
+value by 16 to 64 times, and the two usec ones say the result is in msecs.
+The attributes carry srtt_us and mdev_us, which hold 3 and 2 fractional
+bits. The shift to get the integer part would be a right shift.
 
-ALC245_FIXUP_HP_X360_MUTE_LEDS matches the hardware: the mute LED is
-controlled by COEF 0x0b bits 3:2 and the mic mute LED by GPIO 0x04.
+Drop the instructions instead of turning them around. The number of
+fractional bits is the part worth documenting, whether to shift, divide or
+convert to a double is up to the caller.
 
-Tested on kernel 7.3.5 with "options snd-hda-intel model=,103c:8756",
-which selects the same fixup: both LEDs work. This patch itself has
-not been build-tested.
+While at it fix the acronym on the two variance attributes.
 
-The register layout was found and this patch was prepared with the help
-of an AI assistant (Claude); the LEDs were verified on the machine by
-the submitter.
-
-Signed-off-by: Philip van der Matten <kernel@reeltoreel.nl>
-Link: https://patch.msgid.link/20261128163641.135876-1-kernel@reeltoreel.nl
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Link: https://patch.msgid.link/20260912234337.308298-2-kuba@kernel.org
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The mute and microphone LEDs on the HP OmniBook 5 16-ag1xxx stay dark
-because this 7.3.6 tree has no quirk for subsystem ID `103c:8df4`. The
-patch adds one line that selects an existing fixup, and that fixup is
-already in this tree.
+Backport `1a523f29fe4f` to the checked-out **Linux v7.3.6** tree. Its
+TCP metrics specification gives readers a calculation that can overstate
+RTT by a factor of 64. The patch corrects all four affected
+descriptions, applies independently, and passes the local schema and
+documentation-rendering checks.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Record: [ALSA: hda/realtek] [Add] [mute LED quirk for HP
-OmniBook 5 16-ag1xxx]. The verb is an ID-table addition, which for this
-driver is a hardware quirk.
+- **1.1 Record:** The subsystem is `netlink: specs: tcp_metrics`. The
+  action is “drop.” The author removes incorrect decoding instructions
+  from four RTT attributes.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Jakub
+  Kicinski <kuba@kernel.org>`, `Reviewed-by: Hangbin Liu
+  <liuhangbin@kylinos.cn>`, `Link:
+  https://patch.msgid.link/20260912234337.308298-2-kuba@kernel.org`, and
+  `Signed-off-by: Paolo Abeni <pabeni@redhat.com>`. There are no
+  `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
+  trailers. [Original submission](https://patch.msgid.link/2026091223433
+  7.308298-2-kuba@kernel.org)
+- **1.3 Record:** The author identifies two errors. All four
+  descriptions tell readers to left-shift a fixed-point value. The two
+  microsecond descriptions also label the result as milliseconds. The
+  proposed correction specifies each unit and fractional-bit count,
+  leaving readers free to preserve fractional precision. The message
+  gives no affected version, crash trace, or application incident.
+- **1.4 Record:** This is an explicit documentation bug with a
+  measurable consequence. The acronym correction is secondary to the
+  decoding error.
 
-**Step 1.2.** Tags present:
-- `Signed-off-by: Philip van der Matten <kernel@reeltoreel.nl>` (author)
-- `Link:
-  https://patch.msgid.link/20261128163641.135876-1-kernel@reeltoreel.nl`
-- `Signed-off-by: Takashi Iwai <tiwai@suse.de>` (ALSA maintainer, who
-  committed it upstream)
-- No `Fixes:`, no `Reported-by:`, no `Tested-by:` from a second person,
-  no `Reviewed-by:`, no `Cc: stable`. Absence of `Fixes:` and `Cc:
-  stable` is expected for this review and is not a reason to reject.
+### Phase 2 — Diff and arithmetic
 
-**Step 1.3.** Record: On the OmniBook 5 Laptop 16-ag1xxx (board 8DF4,
-ALC245, PCI subsystem `103c:8df4`) the speaker mute LED (F5) and the mic
-mute LED (F8) are never driven, because `alc269_fixup_tbl[]` has no
-entry. The author says `ALC245_FIXUP_HP_X360_MUTE_LEDS` matches the
-hardware: mute LED on COEF `0x0b` bits 3:2, mic mute LED on GPIO `0x04`.
-They verified both LEDs on kernel 7.3.5 by forcing that same fixup with
-`options snd-hda-intel model=,103c:8756`. They state the patch itself
-was not build-tested. The register map was found with an AI assistant;
-the submitter checked the LEDs on the machine. No stack trace, no crash,
-no version range beyond the 7.3.5 test.
+- **2.1 Record:** The diff changes one file,
+  `Documentation/netlink/specs/tcp_metrics.yaml`, with **4 additions and
+  8 deletions** across two standard-context hunks. All edits are inside
+  `doc` strings. No function changes.
+- **2.2 Record:** The first hunk removes the left shifts from `rtt` and
+  `rttvar` and corrects the variance acronym. The second removes the
+  left shifts and incorrect millisecond-result wording from `rtt-us` and
+  `rttvar-us`. It also identifies `rttvar-us` as variance. The affected
+  path is documentation consumed by readers of normal metric replies.
+  [Local specification](/home/sasha/linux-
+  cve/Documentation/netlink/specs/tcp_metrics.yaml:93)
+- **2.3 Record:** A raw value of `80` demonstrates each error. The “old
+  instruction” column shows the numerical result before the additional
+  unit-label error on the microsecond attributes.
 
-**Step 1.4.** Record: This is not a hidden bug fix. It is an explicit
-hardware-quirk entry for a laptop whose mute LEDs do not work.
+  | Attribute | Correct decoding | Old instruction | Overstatement |
+  |---|---:|---:|---:|
+  | `rtt` | 80 / 8 = 10 ms | 80 << 3 = 640 | 64× |
+  | `rttvar` | 80 / 4 = 20 ms | 80 << 2 = 320 | 16× |
+  | `rtt-us` | 80 / 8 = 10 µs | 80 << 3 = 640 | 64× |
+  | `rttvar-us` | 80 / 4 = 20 µs | 80 << 3 = 640 | 32× |
 
-## Phase 2: Diff analysis
+- **2.4 Record:** The new descriptions agree with the local TCP field
+  definitions and Netlink encoder. Both the original and patched local
+  YAML passed schema validation. The documentation generator rendered
+  all four corrections, and a parsed comparison found every other field
+  identical. Runtime regression risk is negligible. [TCP field
+  definitions](/home/sasha/linux-cve/include/linux/tcp.h:277) · [Netlink
+  encoder](/home/sasha/linux-cve/net/ipv4/tcp_metrics.c:693)
 
-**Step 2.1.** Record: `sound/hda/codecs/realtek/alc269.c`, +1 line, in
-`alc269_fixup_tbl[]`. Single-file, one-line quirk. Upstream commit
-`44223fae126a` has the same stat.
+### Phase 3 — Git history
 
-**Step 2.2.** Record: Before, PCI SSID `103c:8df4` misses every specific
-entry and falls through. After, that SSID selects
-`ALC245_FIXUP_HP_X360_MUTE_LEDS`. The path is codec probe, not an error
-path.
+- **3.1 Record:** Blame attributes all four original instructions to
+  Jakub Kicinski’s `85674625e0bc`, which introduced the YAML spec on
+  June 27, 2024. Ancestry checks place it in `v6.11-rc1` and `v6.11`,
+  outside `v6.10`, and in local `HEAD`. The documentation error first
+  shipped in v6.11.
+- **3.2 Record:** There is no `Fixes` target. Inspection of the
+  introducing commit identified by blame confirms that it added these
+  descriptions when exposing `tcp_metrics` through YNL.
+- **3.3 Record:** Local file history contains the original spec and two
+  subsequent formatting changes, `ce6bd277e1f7` and `880d43ca9aa4`. The
+  candidate is patch 2/2. Its companion, `4358a3e8e7cc`, changes IPv6
+  address and Fast Open cookie length checks in different attributes.
+- **3.4 Record:** Kicinski authored the original spec, the companion
+  patch, and this correction. The local `MAINTAINERS` file lists him as
+  a YAML Netlink maintainer. [YAML Netlink
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:30079)
+- **3.5 Record:** The companion commit is outside local `HEAD` ancestry.
+  The candidate nevertheless applies cleanly on its own, and the
+  resulting local spec validates and renders. There is no backport
+  prerequisite.
 
-**Step 2.3.** Record: Hardware quirk. The existing fixup, already in
-this tree, does what the message claims:
+### Phase 4 — Mailing-list investigation
 
-```7172:7177:sound/hda/codecs/realtek/alc269.c
-        [ALC245_FIXUP_HP_X360_MUTE_LEDS] = {
-                .type = HDA_FIXUP_FUNC,
-                .v.func = alc245_fixup_hp_mute_led_coefbit,
-                .chained = true,
-                .chain_id = ALC245_FIXUP_HP_GPIO_LED
-        },
-```
+- **4.1 Record:** `b4 dig` matched the commit by exact patch ID. Its
+  revision search found one v1 series, submitted September 12, 2026.
+  Hangbin Liu replied with `Reviewed-by`. The retrieved thread contained
+  no objection, revision request, or stable nomination. [Submission](htt
+  ps://patch.msgid.link/20260912234337.308298-2-kuba@kernel.org) ·
+  [Review
+  reply](https://lore.kernel.org/netdev/aqeY_G3XtQ3zSE0k@fedora/)
+- **4.2 Record:** `b4 dig -w` identified David Miller, the netdev list,
+  Eric Dumazet, Paolo Abeni, Andrew Lunn, Simon Horman, Donald Hunter,
+  and Jakub Kicinski. Both listed YNL maintainers were included. Liu
+  supplied the review, and Abeni signed off. [Original recipients](https
+  ://patch.msgid.link/20260912234337.308298-2-kuba@kernel.org)
+- **4.3 Record:** The commit link leads to the patch submission. The
+  retrieved thread documents the arithmetic error but identifies no
+  affected application, user count, or separate bug report.
+- **4.4 Record:** The two-patch series pairs the RTT documentation
+  correction with the independent attribute-length correction. The
+  companion diff and the standalone application test establish their
+  independence. [Companion submission](https://patch.msgid.link/20260912
+  234337.308298-1-kuba@kernel.org)
+- **4.5 Record:** Stable-specific discussion outside the retrieved
+  thread is **unverified**. Direct lore searches returned HTTP 403, and
+  stable-scoped archive queries returned HTTP 404. The successful
+  aggregate archive search returned the netdev thread. This limitation
+  does not affect the technical decision.
 
-`alc245_fixup_hp_mute_led_coefbit()` sets coefficient index `0x0b`, mask
-`3 << 2` (bits 3:2). The chained `alc245_fixup_hp_gpio_led()` calls
-`alc_fixup_hp_gpio_led(codec, action, 0, 0x04)`, and that helper treats
-the last argument as the mic-mute GPIO mask. SSID `103c:8756` ("HP ENVY
-Laptop 13-ba0xxx") already maps to this same fixup, so the module option
-the author used selects this function. A closely related product, HP
-Pavilion Laptop 16-ag0xxx (`103c:8cbc`), already uses it too.
+### Phase 5 — Code semantics and reachability
 
-**Step 2.4.** Record: The change is obviously correct for a one-SSID
-quirk: it only names an existing enum in an existing sorted table,
-between `0x8df1` and `0x8df7`. It does not change behavior for any other
-machine. Regression risk is limited to this laptop if the fixup were
-wrong; the author checked both LEDs on that machine with this fixup. A
-one-line use of an existing symbol does not need a separate build test
-to be safe to compile.
+- **5.1 Record:** No functions are modified. The relevant unchanged
+  functions are `tcp_update_metrics()`, which updates the cache, and
+  `tcp_metrics_fill_info()`, which encodes it. [Cache
+  update](/home/sasha/linux-cve/net/ipv4/tcp_metrics.c:381) · [Reply
+  encoder](/home/sasha/linux-cve/net/ipv4/tcp_metrics.c:654)
+- **5.2 Record:** `tcp_metrics_nl_cmd_get()` calls the encoder for an
+  individual lookup. `tcp_metrics_nl_dump()` reaches it through
+  `tcp_metrics_dump_info()` for a dump. [Individual
+  lookup](/home/sasha/linux-cve/net/ipv4/tcp_metrics.c:889) · [Dump
+  path](/home/sasha/linux-cve/net/ipv4/tcp_metrics.c:766)
+- **5.3 Record:** The encoder reads each nonzero cached value with
+  `tcp_metric_get()`. For RTT and variance it emits the raw microsecond
+  value with `nla_put_u32()`, then emits the legacy millisecond
+  attribute using `max(val / 1000, 1U)`. This preserves the respective
+  fixed-point scales, subject to rounding and the minimum on the legacy
+  attributes. [Encoding loop](/home/sasha/linux-
+  cve/net/ipv4/tcp_metrics.c:693)
+- **5.4 Record:** Userspace can reach both paths through
+  `TCP_METRICS_CMD_GET`. The operation registers both `.doit` and
+  `.dumpit` without an administrative permission flag. The affected
+  decision happens when a consumer interprets the reply. [Operation
+  registration](/home/sasha/linux-cve/net/ipv4/tcp_metrics.c:982) ·
+  [Generic Netlink permission checks](/home/sasha/linux-
+  cve/net/netlink/genetlink.c:1182)
+- **5.5 Record:** Searching the local Netlink specs for left-shift
+  instructions found these four instances. The local TCP estimator
+  provides an independent cross-check: it uses `srtt >> 3` and `mdev_us
+  >> 2` when deriving unscaled quantities. [TCP
+  estimator](/home/sasha/linux-cve/net/ipv4/tcp_input.c:1093)
 
-## Phase 3: Git history
+### Phase 6 — Applicability to this checkout
 
-**Step 3.1.** Record: In tag `v7.3.6` the file and the table exist, and
-`0x8df4` is absent. Neighbors `0x8df1` and `0x8df7` are present, so the
-insertion point is already there. `ALC245_FIXUP_HP_X360_MUTE_LEDS` is
-present (definition and several users, including `0x8756` and `0x8cbc`).
-The string first appears in this file's history in the Realtek codec
-split `aeeb85f26c3bb`, then in the ENVY 13-ba0xxx quirk `793b008cd3951`.
-The 16-ag0xxx entry was added by `7d1051ad68df` (2026-05-15).
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, the Makefile
+  reports `7.3.6`, and `HEAD` is `1a0388846138`. All four erroneous
+  instructions are present in this checkout. [Local
+  Makefile](/home/sasha/linux-cve/Makefile:2) · [Local
+  spec](/home/sasha/linux-
+  cve/Documentation/netlink/specs/tcp_metrics.yaml:93)
+- **6.2 Record:** The upstream diff passed `git apply --check` against
+  the worktree and index. It also applied with zero fuzz to a disposable
+  copy of the file taken directly from `HEAD`. No adjustment is needed.
+- **6.3 Record:** File history, a path-limited subject search, and
+  inspection of the current text found no equivalent correction. The
+  local spec still instructs readers to left-shift all four values.
 
-**Step 3.2.** Record: No `Fixes:` tag. Nothing to follow. The missing
-entry is an omission for a new board ID, not a regression from a single
-earlier commit.
+### Phase 7 — Subsystem context
 
-**Step 3.3.** Record: Recent history of this file in `v7.3.6` is a long
-series of the same kind of one-line HP/Realtek LED and pin quirks. This
-commit is standalone, not "patch X/Y".
+- **7.1 Record:** **IMPORTANT** under the requested classification. This
+  is userspace-facing documentation for the TCP metrics Generic Netlink
+  family. Its impact is specific to consumers of that interface. [Family
+  registration](/home/sasha/linux-cve/net/ipv4/tcp_metrics.c:998)
+- **7.2 Record:** The latest 20 commits under
+  `Documentation/netlink/specs` show active maintenance, including
+  Devlink and conntrack corrections. The individual `tcp_metrics.yaml`
+  file has only three commits in local history, and blame shows the
+  decoding text survived both intervening edits.
 
-**Step 3.4.** Record: No earlier commits by Philip van der Matten under
-`sound/hda/codecs/realtek/` in `v7.3.6`. Takashi Iwai applied the patch
-upstream on 2026-12-01 (`44223fae126a`). He is the subsystem maintainer.
+### Phase 8 — Impact and risk
 
-**Step 3.5.** Record: No prerequisite commit.
-`ALC245_FIXUP_HP_X360_MUTE_LEDS`, `alc245_fixup_hp_mute_led_coefbit()`,
-and `alc245_fixup_hp_gpio_led()` are all in `v7.3.6`. The patch can be
-applied on its own. `44223fae126a` is not an ancestor of `v7.3.6` (tag
-date 2026-11-23, commit date 2026-12-01).
+- **8.1 Record:** The affected population is developers and users of
+  consumers that interpret TCP metric replies using this spec. The local
+  build includes `tcp_metrics.o` in the IPv4 networking code selected by
+  `CONFIG_INET`. [Network build selection](/home/sasha/linux-
+  cve/net/Makefile:17) · [IPv4 objects](/home/sasha/linux-
+  cve/net/ipv4/Makefile:11)
+- **8.2 Record:** The trigger is deterministic: a consumer reads a
+  nonzero RTT attribute and follows its documented shift. An
+  unprivileged GET or dump can supply the value. How often applications
+  follow the erroneous instruction is unverified.
+- **8.3 Record:** **MEDIUM** for metric interpretation. The demonstrated
+  error is large enough to give a materially wrong latency or variance
+  reading. The diff and thread establish no kernel crash, corruption, or
+  security failure.
+- **8.4 Record:** The benefit is correcting a demonstrably wrong
+  calculation for interface consumers. The cost is a clean, four-
+  description edit with negligible runtime risk and verified
+  documentation output. That trade-off favors backporting.
 
-## Phase 4: Mailing list
+### Phase 9 — Stable decision
 
-**Step 4.1.** Record: `b4 dig` matched patch-id
-`9de3ae35e9ee6d9df4b467cc814645c28bc524cf` to
-https://patch.msgid.link/20261128163641.135876-1-kernel@reeltoreel.nl.
-Only v1. The saved thread has two messages: the patch, and Takashi
-Iwai's reply "Applied now. Thanks." (2026-12-01). No NAK, no requested
-changes, no stable nomination in the thread.
+- **9.1 Record:** Evidence in favor includes the incorrect instructions
+  in local `HEAD`, agreement between the corrected text and the encoder,
+  independent review, clean application, and successful rendering. The
+  limitation is the absence of a verified downstream incident. Wider
+  stable-list discussion remains unresolved.
+- **9.2 Record:** The six requested criteria evaluate as follows. The
+  local stable rules require user benefit and exclude trivial spelling-
+  only changes. The decoding error provides that benefit. [Local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:10)
 
-**Step 4.2.** Record: Original recipients were `tiwai@suse.com`,
-`perex@perex.cz`, `linux-sound@vger.kernel.org`, and `linux-
-kernel@vger.kernel.org`. The maintainer who applies ALSA patches was the
-To: address and applied it.
+  | Criterion | Result | Basis |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Field scales and encoder
+  checked. Local schema validation and rendering passed. |
+  | Fixes a real user-facing bug | PASS | The published instruction
+  gives demonstrably wrong numerical results. |
+  | Important runtime issue | FAIL | No crash, security failure,
+  corruption, or deadlock is established. |
+  | Small and contained | PASS | One spec, four descriptions, +4/−8
+  lines. |
+  | No new feature or API | PASS | All parsed fields outside the four
+  descriptions compare equal. |
+  | Applies to this tree | PASS | Worktree, index, and standalone zero-
+  fuzz checks passed. |
 
-**Step 4.3.** Record: No separate bug tracker, syzbot report, or
-`Reported-by`. The submitter is the user who hit the dead LEDs and
-verified the fixup on the laptop.
+- **9.3 Record:** The **incorrect-documentation exception** applies. The
+  fixed-point decoding error independently qualifies the change under
+  the requested rubric.
+- **9.4 Record:** Backport the standalone commit to v7.3.6. The
+  companion length-check change is unnecessary for this correction.
 
-**Step 4.4.** Record: Single patch, not a series. No dependent patches.
+### Verification
 
-**Step 4.5.** Record: UNVERIFIED whether `stable@` discussed it.
-`WebFetch` and `curl` to lore.kernel.org both returned 403. The patch
-thread itself does not mention stable.
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1.** Record: No function body changes. The only modified object
-is the static table `alc269_fixup_tbl[]`.
-
-**Step 5.2.** Record: `alc269_probe()` passes that table to
-`snd_hda_pick_fixup()`. `alc269_probe` is the codec `probe` callback. It
-runs when the Realtek ALC269-family driver binds, which is normal boot
-for this laptop. `snd_hda_pick_fixup()` returns immediately if a fixup
-is already chosen, then matches PCI subsystem ID. The later vendor table
-is only consulted if nothing matched. Today every HP machine with no
-specific entry gets `ALC269_FIXUP_HP_MUTE_LED`, which only attaches a
-VREF mute LED when DMI contains `HP_Mute_LED_<pol>_<pin>`. That path
-does not program COEF `0x0b` or GPIO `0x04`. Adding the specific entry
-selects the coef-plus-GPIO fixup first and stops the vendor fallback for
-this SSID only.
-
-**Step 5.3.** Record: The selected fixup calls
-`alc245_fixup_hp_mute_led_coefbit()` and then
-`alc245_fixup_hp_gpio_led()` → `alc_fixup_hp_gpio_led()` with mute mask
-0 and mic-mute mask `0x04`, which registers the LED class devices. No
-allocation, no new lock.
-
-**Step 5.4.** Record: Reachable at probe for PCI ID `103c:8df4` when
-`CONFIG_SND_HDA_CODEC_ALC269` is enabled (default `y`, depends on
-`INPUT`). Not a syscall an unprivileged user invokes directly; it runs
-automatically for owners of this laptop.
-
-**Step 5.5.** Record: The same fixup is already bound to several HP
-SSIDs in `v7.3.6`, including the previous 16-ag0xxx Pavilion (`0x8cbc`)
-and the ENVY ID the author used as the model alias (`0x8756`). No second
-`0x8df4` entry exists in `v7.3.6`.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: Checked-out tree is Linux 7.3.6 (`Makefile`
-`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`; `git describe HEAD` is
-`v7.3.6-9106-gd1461b6bd0c5b`; tag `v7.3.6` is `1a0388846138`,
-2026-11-23). `sound/hda/codecs/realtek/alc269.c` exists at `v7.3.6`. The
-fixup exists. The SSID `0x8df4` does not. The author tested on 7.3.5,
-which is this series. The missing LEDs are present on this tree.
-
-**Step 6.2.** Record: Clean apply. Context lines in the submitted diff
-(`0x8da8`, `0x8dc9`, `0x8dd7`, `0x8de8`, `0x8df0`, `0x8df1`, `0x8df7`,
-`0x8e0d`, `0x8e2c`) are all in `v7.3.6`. No rework.
-
-**Step 6.3.** Record: `git grep 0x8df4 v7.3.6 --
-sound/hda/codecs/realtek/alc269.c` finds nothing. No earlier fix for
-this board is in this tree. `44223fae126a` is not an ancestor of
-`v7.3.6`.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: ALSA HD-audio, Realtek codec driver. Important for
-users of that hardware, peripheral for everyone else.
-`CONFIG_SND_HDA_CODEC_ALC269` defaults to `y`.
-
-**Step 7.2.** Record: The quirk table is actively maintained. The last
-15 commits on this file in `v7.3.6` are almost all laptop-specific LED
-and pin quirks.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: One laptop model, HP OmniBook 5 16-ag1xxx,
-subsystem `103c:8df4`, and only when the Realtek ALC269 codec driver is
-built.
-
-**Step 8.2.** Record: Trigger is driver probe on that SSID, so every
-boot of that laptop. Not an unprivileged-user security trigger. The
-failure is deterministic, not a race.
-
-**Step 8.3.** Record: Speaker mute LED and mic mute LED stay off.
-Severity is a real hardware-function bug, not a panic, hang, or data
-corruption. Stable rules list a hardware quirk as a class of fix that is
-accepted. It does not meet the crash/security bar, and it does meet the
-quirk bar.
-
-**Step 8.4.** Record: Benefit is those two LEDs working on that laptop,
-using a fixup already shipped and already used by sibling HP models.
-Risk is one line, one SSID, no API change, no locking change. The ratio
-favors taking it.
-
-## Phase 9: Synthesis
-
-Evidence for backporting:
-- One-line `SND_PCI_QUIRK` for an existing fixup, which stable rules and
-  this driver's history treat as a hardware quirk.
-- The fixup's coefficient and GPIO programming match the commit message,
-  and that code is already in 7.3.6.
-- The author verified both LEDs on a 7.3.5 kernel by selecting this
-  exact fixup.
-- Takashi Iwai applied it with no review objections.
-- The insertion point and every symbol exist in `v7.3.6`; the SSID does
-  not.
-
-Evidence against:
-- Not a crash, leak, or security bug. Impact is indicator LEDs on one
-  new laptop.
-- The patch file itself was not compiled by the author before
-  submission.
-- No second reporter and no `Cc: stable` in the thread.
-
-Those do not outweigh the quirk. The uncompiled patch cannot fail to
-build here: it only adds a use of `ALC245_FIXUP_HP_X360_MUTE_LEDS`,
-which `v7.3.6` already defines. Nothing else in the file has to change.
-
-Stable-rules checklist:
-1. Obviously correct and tested? PASS. Existing fixup, maintainer
-   applied it, LEDs verified on the machine via the SSID alias that
-   selects this fixup.
-2. Fixes a real bug that affects users? PASS. Mute and mic-mute LEDs are
-   not driven on this laptop.
-3. Important issue? PASS as a hardware quirk (the rules name that
-   category explicitly). Not a crash or security fix.
-4. Small and contained? PASS. One line, one file.
-5. No new features or APIs? PASS. No new fixup, no new UAPI.
-6. Can apply to this tree? PASS. Table, neighbors, and fixup are in
-   `v7.3.6`; `0x8df4` is not.
-
-Exception category: audio codec hardware quirk for an existing driver.
-
-Verification:
-- [Phase 1] Parsed the message from `git show 44223fae126a` and the
-  local candidate. Tags are the two `Signed-off-by` lines and the msgid
-  `Link`. No `Fixes:`, `Reported-by`, or `Cc: stable`.
-- [Phase 2] `git show --stat 44223fae126a`:
-  `sound/hda/codecs/realtek/alc269.c` +1. Read
-  `ALC245_FIXUP_HP_X360_MUTE_LEDS`, `alc245_fixup_hp_mute_led_coefbit()`
-  (coef `0x0b`, mask `3 << 2`), and `alc245_fixup_hp_gpio_led()` →
-  `alc_fixup_hp_gpio_led(..., 0, 0x04)`. Confirmed `0x8756` uses the
-  same fixup.
-- [Phase 3] `git grep` on `v7.3.6`: fixup and neighbors
-  `0x8df1`/`0x8df7` present; `0x8df4` absent. `git log --reverse -S
-  ALC245_FIXUP_HP_X360_MUTE_LEDS v7.3.6 --
-  sound/hda/codecs/realtek/alc269.c` starts at `aeeb85f26c3bb`. `git
-  merge-base --is-ancestor 44223fae126a v7.3.6` is false. No commits by
-  this author on that path in `v7.3.6`.
-- [Phase 4] `b4 dig -c 2c13e1c0998bf -a/-w` and the mbox at
-  `/tmp/omnibook-led.mbox`: v1 only; To/Cc includes Takashi and linux-
-  sound; reply is "Applied now. Thanks."
-- [Phase 4] UNVERIFIED: lore stable search returned HTTP 403.
-- [Phase 5] `alc269_probe()` calls `snd_hda_pick_fixup()` on
-  `alc269_fixup_tbl`. `snd_hda_pick_fixup()` bails out if a fixup is
-  already set, then matches PCI SSID. Vendor fallback
-  `ALC269_FIXUP_HP_MUTE_LED` only handles a DMI `HP_Mute_LED_*` VREF
-  LED. `CONFIG_SND_HDA_CODEC_ALC269` defaults to `y`.
-- [Phase 6] `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`.
-  `Makefile` is 7.3.6. Tag date 2026-11-23. Diff context IDs `0x8da8`,
-  `0x8dc9`, `0x8dd7`, `0x8de8`, `0x8e0d`, `0x8e2c` are in `v7.3.6`.
-- [Phase 8] Failure mode is dead mute and mic-mute LEDs on one SSID at
-  probe, not an oops.
+| Phase | Actions and results |
+|---|---|
+| 1 | Read the Git commit object and matched its subject, body, author,
+committer, and trailers to the submission. |
+| 2 | Inspected the full diff and `--numstat`. Applied it to a copy of
+the local spec, validated both YAML documents against the local
+`genetlink-legacy` schema, rendered the patched document with
+`ynl_gen_rst.py`, compared parsed fields, and checked all four numerical
+examples. |
+| 3 | Ran line-range blame, inspected the introducing and companion
+commits, checked release and `HEAD` ancestry, and searched file and
+author history with path limits. Cross-checked the author’s role in
+`MAINTAINERS`. |
+| 4 | Ran `b4 dig` with the commit hash and its `-a`, `-w`, and `-m`
+modes. Read the matched thread and Liu’s review reply. Aggregate archive
+searches recovered the series. Dedicated stable searches failed as
+recorded in 4.5. |
+| 5 | Semcode was unavailable. Searched and read the local TCP fields,
+estimator, cache update, reply encoder, both caller chains, operation
+registration, and Generic Netlink permission checks. Searched sibling
+specs for the same instruction. |
+| 6 | Checked `git describe HEAD`, `HEAD`, Makefile version, current
+file content, file history, worktree/index equality, and patch
+applicability. Confirmed the reviewed file still matches `HEAD` after
+testing. |
+| 7 | Read the networking and YNL maintainer entries and compared the
+latest 20 spec-directory commits with the complete local history of this
+file. |
+| 8 | Checked build selection, GET flags, encoder behavior, and
+arithmetic. Downstream application incidence and affected-user counts
+remain **unverified**. |
+| 9 | Read the checkout’s stable rules and applied the requested
+documentation exception. Temporary inode exhaustion interrupted initial
+shell, mailbox, and test attempts. The local checks and mailbox
+retrieval succeeded on retry. |
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 1 +
- 1 file changed, 1 insertion(+)
+ Documentation/netlink/specs/tcp_metrics.yaml | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index fd728ff58075d..883a1afb7863f 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -8088,6 +8088,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x103c, 0x8def, "HP EliteBook 660 G12", ALC236_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8df0, "HP EliteBook 630 G12", ALC236_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8df1, "HP EliteBook 630 G12", ALC236_FIXUP_HP_GPIO_LED),
-+	SND_PCI_QUIRK(0x103c, 0x8df4, "HP OmniBook 5 Laptop 16-ag1xxx", ALC245_FIXUP_HP_X360_MUTE_LEDS),
- 	SND_PCI_QUIRK(0x103c, 0x8df7, "HP Z66 G6", ALC236_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8dfb, "HP EliteBook 6 G1a 14", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF),
- 	SND_PCI_QUIRK(0x103c, 0x8dfc, "HP EliteBook 645 G12", ALC236_FIXUP_HP_GPIO_LED),
+diff --git a/Documentation/netlink/specs/tcp_metrics.yaml b/Documentation/netlink/specs/tcp_metrics.yaml
+index 13144aeed31a5..d42e8571efe00 100644
+--- a/Documentation/netlink/specs/tcp_metrics.yaml
++++ b/Documentation/netlink/specs/tcp_metrics.yaml
+@@ -93,14 +93,12 @@ attribute-sets:
+         name: rtt
+         type: u32
+         doc: |
+-          Round Trip Time (RTT), in msecs with 3 bits fractional
+-          (left-shift by 3 to get the msec value).
++          Round Trip Time (RTT), in msecs with 3 bits fractional.
+       -
+         name: rttvar
+         type: u32
+         doc: |
+-          Round Trip Time VARiance (RTT), in msecs with 2 bits fractional
+-          (left-shift by 2 to get the msec value).
++          Round Trip Time VARiance (RTTVAR), in msecs with 2 bits fractional.
+       -
+         name: ssthresh
+         type: u32
+@@ -117,14 +115,12 @@ attribute-sets:
+         name: rtt-us
+         type: u32
+         doc: |
+-          Round Trip Time (RTT), in usecs, with 3 bits fractional
+-          (left-shift by 3 to get the msec value).
++          Round Trip Time (RTT), in usecs, with 3 bits fractional.
+       -
+         name: rttvar-us
+         type: u32
+         doc: |
+-          Round Trip Time (RTT), in usecs, with 2 bits fractional
+-          (left-shift by 3 to get the msec value).
++          Round Trip Time VARiance (RTTVAR), in usecs, with 2 bits fractional.
+ 
+ operations:
+   list:
 -- 
 2.53.0
 
