@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873895;
-	b=P1jUJBwj2JN/gkHv1paPOF47r2K2gzZKF0YESdJu0PJ0nAla0ryf4FEnupsP+y7vmlOU
-	 mUMdkB3B8N/jajlPD8AA5QvzYqs7JRtRcmU4c8lVeD6ad0pvAI3UO+tjNc51Hd6vQqDWn
-	 7xTlUgsHkd+pDRcrJfbcZlfCEVPz+fNEZLlZ0/Xzoq+ly4/pFk8MZ+CidkJCnpscrX5Ee
-	 Dm+ozedsVr6G05Srh4WoBsgltBNwCqjfIRL8s1icoTu7VsZp7j/L4R8TtXE/i2v2BV6We
-	 WyjCfJd7JD7XrIFXIFWKfR7xHFCiWZl+4PN65QBPrZ5qp7t/aY2C9kgAEBs72aJYX9w==
+	t=1797873897;
+	b=QNLgd3C6GLKbfGlhRiEzFJm5RAmTLpIhd0Nim9HxyufWmgnjdll5vtR242CkjKM3YSgy
+	 Ja7s4WDBflyJgdhZokLsTTSl06IThxxO+0/fO3wkZHLofm0BrYIuolIrVSaWcYaZ6iwwP
+	 vb4AjuMSdUJK6awTjgvalrYPtclkBsKi76S4u6QdjAOg3DzjUdYPcLqhTY46lx4dpQu/p
+	 D8ziaW3HHdXOm6RYVQGK4drgDodhk04NXXaXcGCRQZZP4Sg9vb1anDH5b3NqfO8FOCbuB
+	 sFFoHzMBXn/Jmg6ci66Q3mI80f6xreH5Odmeu6FnLRcnTWk9SKA9ACl1+E929kBLWeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873895;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873897;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=dzCpqcClL+1Id3de5oijkXxLd8L77uPDwlxt2Xj5W9Y=;
-	b=jHrJkrNavh53SSpjm20h1D8ZX0exy6WZyCU6eoPpyzbha1FS1nTDgBevRbAn1Qbj8sK0
-	 mPUW6r54p7Pl/LyYto6NJkMwbIW/HYyxBv8dw4bFeH/FaRtkspOEieg4Od4ljhvkrJsEU
-	 k2j4FCpHNo6DtBDEXSj6hxPFHgub7zXOMU8okco82njTQIJYHGQ/idW11E09D4tT7+zI3
-	 O2al++wUQ95BpBB4JAq29VxeK4xlHFhJeAR1+eL9Cbt+dpa1OwsVyvHljFh1naNzhBwzQ
-	 uiaVRO188l9WD1/+E2C6RYOe5E8i1e0ZtcsSE55a/pDeTKU5un8Mp40prI3CSxA09aQ==
+	bh=pbNJlYLp+CWGRZMEtHtKODUN2K1dWyVIyavZ58v4aZA=;
+	b=Lh9x5VQaMtJ13EKuu5N6DNcouUNWNSdSa8/bz4BJ0F1NqdoF6HDTmsorxl4rrn+Ur2MA
+	 KotKH85yqD46j8KIYsjHxHFx4gylr+kScjQ2iCflp2X2j1h3ulsxFe4rJd5uvUSPjvOPA
+	 2NQIwH/qH/KrMrOyPE0JLaRA/PXf868cZw1LTQYnh+QzljGkKUNBKGaiK5CHs9H2JYFtC
+	 VTWD8sSzmlu4SZIDdwLLZDfzm8dvU4eTny/BPz9Pg32N61a7qVBUwJgo1+tIvcmpZe1ra
+	 4N0y46yF/b8+2LdO+4f+Q/hXFHTv814YKftr9JvpSSWUga4jx46dMRxTxdhSf8AuCzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B75+ZdD0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=djCy93gO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1B9D60C9817;
-	Mon, 21 Dec 2026 17:24:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 889DD6073516;
+	Mon, 21 Dec 2026 17:24:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B75+ZdD0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3F611F000DA;
-	Mon, 21 Dec 2026 17:24:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=djCy93gO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AAC71F000DB;
+	Mon, 21 Dec 2026 17:24:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873895;
-	bh=dzCpqcClL+1Id3de5oijkXxLd8L77uPDwlxt2Xj5W9Y=;
+	s=k20260515; t=1797873897;
+	bh=pbNJlYLp+CWGRZMEtHtKODUN2K1dWyVIyavZ58v4aZA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=B75+ZdD0V5tfEeogoXiKTOTFMGpdWCY7tgmybusElsIUvKVaOhlHqvN+lBao/FWar
-	 JlImciOGom3Zo31EwP2qIkjnlyGny93ps5BY7w6FhrR4wNpMRuHdFafYIzwLeYTQdP
-	 ksqj77xopHrQ0VoyQ4RZjNN3LIoSvekZtPDjCUQhPd+cFGY1fPd3oZyLNrMNxpOAVD
-	 NazNWDh0ZQrUR0YHWZ5iMwW9Se6q9rJiKAZePMdcbXali5ukJa7fJZbj8ofXhp8ADU
-	 36sop5aTgoy39ze0jvQuEG7S6mb+78Yos1Oa16xn68WzkO1s/F+cFksy2xUvnuOg4c
-	 cBkn6guAT1MwQ==
+	b=djCy93gOnVxXciP/bqXlSG5GPJlv2inwsa/pbkX3qmZa+fXt7cx4HX/rs93U8OfXO
+	 cxLtMY7GASfUZneQk9OwQIH1d+2kx2gwA8AFFPK05Xz3BPbnhR0yFZINhg1+uGt+r5
+	 f6ZOo63eJ9w/ovGD/y5MsI4z53FlZ35htwFEpZnTew/oAhqnEuYi+3HfwSsCKOEMMF
+	 N286eyoKwyDssNcF+exagfDKnTv1dxohIarSHBgtW2FASDj5YaQwOk4D7xoUU/b49u
+	 lbmAJqXXAyGfNhOR28VBTKfLO5UFZYCAZGDr61NkOmaIltk9IroIu+4QMc7CO8Aq38
+	 KUBIeYwcNOFig==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Xiang Mei <xmei5@asu.edu>,
-	Joanne Koong <joannelkoong@gmail.com>,
-	Miklos Szeredi <mszeredi@redhat.com>,
+Cc: Niklas Cassel <cassel@kernel.org>,
+	Damien Le Moal <dlemoal@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	miklos@szeredi.hu,
-	linux-fsdevel@vger.kernel.org,
+	damien.lemoal@opensource.wdc.com,
+	linux-ide@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] fuse: return -E2BIG for an oversized SETXATTR over io-uring
-Date: Mon, 21 Dec 2026 11:54:53 -0500
-Message-ID: <20261221171316.1184659-378-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ata: libata-core: Fix the ata_host_register() kdoc
+Date: Mon, 21 Dec 2026 11:54:54 -0500
+Message-ID: <20261221171316.1184659-379-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,293 +70,304 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Xiang Mei <xmei5@asu.edu>
+From: Niklas Cassel <cassel@kernel.org>
 
-[ Upstream commit ab38882862f7ca0fec35b1c85a48fb51b0ae9c65 ]
+[ Upstream commit 52d19459ca79fef362126e472b9e9a3bfc5020b8 ]
 
-fuse_dev_do_read() returns -E2BIG when a SETXATTR does not fit the
-server's buffer, since the value may legitimately be that large.  The
-io-uring transport fails the copy with -EIO instead.  Map it so both
-transports agree.
+ata_host_register() does not start the ports of the host, it requires
+them to have been started already:
 
-Assisted-by: Claude:claude-opus-4-8
-Reviewed-by: Joanne Koong <joannelkoong@gmail.com>
-Signed-off-by: Xiang Mei <xmei5@asu.edu>
-Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+	/* host must have been started */
+	if (!(host->flags & ATA_HOST_STARTED)) {
+		dev_err(host->dev, "BUG: trying to register unstarted host\n");
+		WARN_ON(1);
+		return -EINVAL;
+	}
+
+Fix the kdoc accordingly, and fix the grammar of the last sentence while
+at it.
+
+Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+Link: https://lore.kernel.org/r/20260915084127.692494-14-cassel@kernel.org
+Signed-off-by: Niklas Cassel <cassel@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `ab38882862f7` to the checked-out **Linux
-v7.3.6** tree. A caller setting an extended attribute can receive `EIO`
-solely because the FUSE io-uring payload buffer is too small. The
-conventional FUSE transport reports `E2BIG` for that condition. The
-patch corrects the caller-visible error, its prerequisite is present,
-and it applies without adjustment. The companion fix already handles the
-panic.
+**Backport `52d19459ca79f` to the checked-out `v7.3.6` tree.** Its
+published libata documentation tells driver authors that
+`ata_host_register()` starts the ports. The implementation requires the
+caller to start them first and returns `-EINVAL` if that prerequisite is
+missing. The candidate corrects three comment lines, applies cleanly,
+and passes a before-and-after kernel-doc rendering check. It qualifies
+under the requested documentation-fix exception. [Local kernel-
+doc](/home/sasha/linux-cve/drivers/ata/libata-core.c:6255) ·
+[Registration guard](/home/sasha/linux-cve/drivers/ata/libata-
+core.c:6278)
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 | Subsystem `fuse`, action `return`. The stated intent is to
-return `-E2BIG` for an oversized SETXATTR sent over io-uring. |
-| 1.2 | `Assisted-by: Claude:claude-opus-4-8` · `Reviewed-by: Joanne
-Koong <joannelkoong@gmail.com>` · `Signed-off-by: Xiang Mei
-<xmei5@asu.edu>` · `Signed-off-by: Miklos Szeredi
-<mszeredi@redhat.com>`. These are all the candidate’s trailers. |
-| 1.3 | The body identifies two transports reporting different errors
-when the server buffer cannot hold a SETXATTR request. It gives no
-affected version, crash trace, or separate bug report. |
-| 1.4 | This is an explicit correctness fix. The error travels back to
-the application that called `setxattr()`. |
+| 1.1 Subject | Subsystem `ata: libata-core`. Action `Fix`. The stated
+intent is to correct the kernel-doc for `ata_host_register()`. |
+| 1.2 Tags | `Reviewed-by: Damien Le Moal <dlemoal@kernel.org>` ·
+`Signed-off-by: Niklas Cassel <cassel@kernel.org>` · `Link:` [original s
+ubmission](https://lore.kernel.org/r/20260915084127.692494-14-
+cassel@kernel.org). These are the complete trailers. |
+| 1.3 Body | The author quotes the existing `ATA_HOST_STARTED` check. An
+unstarted host produces a diagnostic, invokes `WARN_ON(1)`, and returns
+`-EINVAL`. The message identifies the misleading comment and a
+grammatical error. It gives no affected version, incident report, or
+stack trace. |
+| 1.4 Hidden fix | The defect is an explicit error in the documented
+calling convention. The diff contains no executable change. |
 
 ### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 | One hunk in `fs/fuse/dev_uring.c`, inside
-`fuse_uring_args_to_ring()`. Six insertions, zero deletions. Four lines
-explain the change and two implement it. |
-| 2.2 | Previously the function returned the payload-copy error directly
-after `fuse_copy_finish()`. The patch translates `-EIO` to `-E2BIG` when
-the opcode is `FUSE_SETXATTR`. The check runs only after a payload-copy
-failure. |
-| 2.3 | The bug is incorrect error propagation. SETXATTR supplies the
-attribute name and value as ordinary input arguments. When they exhaust
-the destination iterator, `fuse_copy_fill()` receives zero bytes and
-returns `-EIO`. The ring uses an iterator here and does not configure
-pipe buffers. [SETXATTR arguments](/home/sasha/linux-
-cve/fs/fuse/xattr.c:28) · [Copy error](/home/sasha/linux-
-cve/fs/fuse/dev.c:1064) |
-| 2.4 | The opcode, error value, and location of the check bound the
-regression risk. Header-copy and setup errors return at their own sites.
-The change adds no allocation, locking, or buffer arithmetic. [Target
-function](/home/sasha/linux-cve/fs/fuse/dev_uring.c:847) |
+| 2.1 Inventory | One hunk in `drivers/ata/libata-core.c`, **+3/−3**,
+entirely within the comment for `ata_host_register()`.
+`async_port_probe()` appears in the hunk header only as surrounding
+context. |
+| 2.2 Before and after | The old text assigns port startup to
+registration. The replacement gives the sequence: allocate the host,
+initialize it in the low-level driver, start it with `ata_host_start()`,
+then register it. It also corrects “probe” to “probes.” |
+| 2.3 Mechanism | `ata_host_start()` invokes each available `port_start`
+callback and sets `ATA_HOST_STARTED` on success. `ata_host_register()`
+checks that flag before adding transport or SCSI hosts.
+[Startup](/home/sasha/linux-cve/drivers/ata/libata-core.c:6113) ·
+[Registration](/home/sasha/linux-cve/drivers/ata/libata-core.c:6278) |
+| 2.4 Quality | The new wording agrees with both functions. The hunk
+changes no declaration, statement, or error path. A rendering comparison
+showed only the intended paragraph changed. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 | Blame traces the ring’s direct `return err` to `c090c8abae4b`,
-present by v6.14-rc1. The **specific `-EIO` on exhaustion** came from
-`10a58bf0107a`, first present in this stable series at v7.3.2. The
-conventional transport’s `-E2BIG` handling traces to `1d3d752b471d` in
-2006. |
-| 3.2 | The candidate has no `Fixes:` trailer. Blame and the parent diff
-independently identify the relevant changes. |
-| 3.3 | The upstream parent, `c1338aae7b40`, changed the empty-iterator
-`BUG_ON` into a return of `-EIO`. Other file history includes copy
-cleanup, buffer pools, and zero-copy support. The candidate is patch 2
-of a two-patch series. |
-| 3.4 | Xiang Mei also authored the companion fix and `fd10f40af314`, a
-FUSE io-uring header-copy change. `MAINTAINERS` lists reviewer Joanne
-Koong and Bernd Schubert for FUSE io-uring, and Miklos Szeredi for FUSE
-core. [Maintainer entries](/home/sasha/linux-cve/MAINTAINERS:10758) |
-| 3.5 | The functional prerequisite is an exhaustion error that the
-candidate can translate. Local commit `10a58bf0107a` supplies it and is
-an ancestor of HEAD. This tree can take the candidate on its own. |
+| 3.1 Blame | `f31871951b38d` introduced both the incorrect wording and
+the already-started guard. Its original diff shows them together.
+Ancestry checks put it after `v2.6.21`, in `v2.6.22-rc1`, and in local
+`HEAD`. |
+| 3.2 Fixes target | No `Fixes:` trailer. The introduction was
+independently identified by blame and confirmed from the introducing
+diff. |
+| 3.3 File history | Local commit `1a27d5b8124ad` added the adjacent
+paragraph about cleanup after registration failure. Its diff retains the
+incorrect startup claim immediately above. |
+| 3.4 Author | `MAINTAINERS` lists both Niklas Cassel and reviewer
+Damien Le Moal as libata maintainers. Cassel’s local subsystem history
+includes the related host-activation cleanup and multi-IRQ fixes.
+[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:14902) |
+| 3.5 Prerequisites | The cleanup commit explains the surrounding hunk
+context. That context exists locally, and the documentation patch
+applies on its own. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing list
 
 | Step | Record: |
 |---|---|
-| 4.1 | `b4 dig` matched the upstream patch ID to v8 2/2. The separate
-errno patch first appeared in v7. Koong reviewed it and suggested
-explaining why `-EIO` identifies a short payload here. V8 added that
-comment and retained the same two executable lines. Mei reported testing
-v7. Miklos Szeredi confirmed application of the v8 series upstream. [V7
-review](https://lore.kernel.org/fuse-devel/CAJnrk1b=WoRPqKLEex-
-WuTVxjjw95Aj77Azwzv=BeR9VTu4PSA@mail.gmail.com/) · [Author’s test
-report](https://lore.kernel.org/fuse-devel/CAPpSM+TySLViMxRPcN2zjXhcdTou
-wuYYYiQzqqLQEC-W4YZnjw@mail.gmail.com/) · [V8
-thread](https://lore.kernel.org/fuse-
-devel/20260910235110.3922068-2-xmei5@asu.edu/T/) |
-| 4.2 | `b4 dig -w` confirmed that both FUSE io-uring maintainers, the
-FUSE core maintainer, `fuse-devel`, and the stable list received the
-submission. Koong supplied the recorded review. |
-| 4.3 | The candidate has no `Reported-by:` or `Link:` trailer. The
-companion patch credits Weiming Shi and records a crash on the earlier
-exhaustion path. That report establishes that the path was reached. I
-found no separate field report or affected-user count for the errno
-mismatch. [Companion submission](https://lore.kernel.org/fuse-
-devel/20260910235110.3922068-1-xmei5@asu.edu/) |
-| 4.4 | In v6 review, Koong identified a zero-copy read regression in
-the proposed bounds check and recommended separating the panic fix from
-the SETXATTR errno correction. The final series follows that advice. The
-candidate contains no bounds check on reads. [V6
-review](https://lore.kernel.org/fuse-devel/CAJnrk1aXL9QuW+USSbx2La9qgNYU
-8jybqqpoSSRo6wEAAZqxAw@mail.gmail.com/) |
-| 4.5 | The stable-archive subject search returned the v7 submission,
-Koong’s review, and v8. I found no explicit stable nomination or
-objection specific to patch 2 in those messages. The explicit stable
-trailer belongs to patch 1. |
+| 4.1 Submission and revisions | `b4 dig` identified v5 6/6. The
+archived v3 3/3, v4 5/5, and v5 6/6 messages all produce the same patch
+ID, `9aaedfe2d1f5`. V5 was the latest match found. Damien Le Moal
+supplied his review on v4, and v5 carries it. His reply requested no
+changes. [Reviewer’s reply](https://lore-kernel.gnuweeb.org/linux-
+ide/1897c1cc-7732-4aca-910a-b5bea41272e3@kernel.org/raw) |
+| 4.2 Recipients | `b4 dig -w` and the archived headers identify Niklas
+Cassel, Damien Le Moal, Brian Norris, and `linux-ide@vger.kernel.org`.
+The review is attributable to Le Moal. |
+| 4.3 Bug report | The `Link:` leads to the patch submission. Neither
+the message nor the patch-specific review cites a user incident. The
+number of affected users is unverified. |
+| 4.4 Series | The v5 cover letter explicitly identifies patch 6 as an
+independent documentation correction noticed while documenting the other
+changes. The series’ resource-release failures belong to separate
+patches. [Author’s cover letter and thread](https://kernelthread.org/t/2
+0260915084127.692494-8-cassel%40kernel.org) |
+| 4.5 Stable discussion | I found no patch-specific stable nomination,
+objection, or exclusion rationale in the retrieved discussion. The
+stable archive mirror’s function-name search returned 121 entries with
+no `kdoc` match in the result listing. Direct and narrower searches
+encountered HTTP errors, so this finding is limited to the material
+retrieved. |
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 | `fuse_uring_args_to_ring()` is the sole modified function. |
-| 5.2 | Its sole direct caller is `fuse_uring_copy_to_ring()`, called by
-`fuse_uring_prepare_send()`. Both ring task work and the next-request
-fetch path call `fuse_uring_prepare_send()`. [Send
-preparation](/home/sasha/linux-cve/fs/fuse/dev_uring.c:1051) |
-| 5.3 | The relevant callees are `setup_fuse_copy_state()`,
-`copy_header_to_ring()`, `fuse_copy_args()`, and `fuse_copy_finish()`.
-SETXATTR’s ordinary arguments take the `fuse_copy_one()` path. [Argument
-copy](/home/sasha/linux-cve/fs/fuse/dev.c:1348) |
-| 5.4 | `setxattr()` goes through the VFS xattr handler to
-`fuse_xattr_set()`, `fuse_setxattr()`, and `fuse_simple_request()`. On a
-ring-copy failure, `fuse_uring_req_end()` stores the error in
-`req->out.h.error`. The waiting `fuse_simple_request()` returns that
-field, and `fuse_setxattr()` propagates it. [Request
-completion](/home/sasha/linux-cve/fs/fuse/dev_uring.c:175) · [Return to
-caller](/home/sasha/linux-cve/fs/fuse/dev.c:848) |
-| 5.5 | `fuse_dev_do_read()` is the direct precedent. It completes an
-oversized SETXATTR request with `-E2BIG` and restarts the daemon read.
-The errno belongs to the filesystem operation. [Conventional
-transport](/home/sasha/linux-cve/fs/fuse/dev.c:1612) |
+| 5.1 Functions | `ata_host_register()` is the sole documented function
+affected. No function body changes. |
+| 5.2 Callers | A search of tracked C sources and headers found five
+calls in four functions: `ata_host_activate()` has two paths, and
+`ahci_host_activate_multi_irqs()`, `ata_pci_sff_activate_host()`, and
+`cs5520_init_one()` each have one. All four functions call
+`ata_host_start()` first. |
+| 5.3 Callees | Registration calls `ata_tport_add()` and
+`ata_scsi_add_hosts()`, then schedules `async_port_probe()` per port.
+The callback calls `ata_port_probe()`, waits for error handling, and
+calls `ata_scsi_scan_host()`. [Probe callback](/home/sasha/linux-
+cve/drivers/ata/libata-core.c:6227) · [Probe
+scheduling](/home/sasha/linux-cve/drivers/ata/libata-core.c:6325) |
+| 5.4 Reachability | The CS5520 PCI `.probe` callback provides a
+concrete path: `cs5520_init_one()` starts the host, checks success,
+requests IRQs, then registers it. No unprivileged trigger for an
+ordering violation was established. [Driver probe](/home/sasha/linux-
+cve/drivers/ata/pata_cs5520.c:193) |
+| 5.5 Similar patterns | The neighboring kernel-doc for
+`ata_host_start()` assigns port startup to that helper. The
+`ata_host_activate()` documentation also puts startup before IRQ setup
+and registration. [Startup documentation](/home/sasha/linux-
+cve/drivers/ata/libata-core.c:6066) · [Activation
+documentation](/home/sasha/linux-cve/drivers/ata/libata-core.c:6343) |
 
-### Phase 6 — Applicability to the checkout
-
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned `v7.3.6`, at `1a0388846138`. Both
-the exhausted-iterator `-EIO` and the unqualified ring error return are
-present. |
-| 6.2 | Clean apply. The local `dev_uring.c` blob is `c6dd420c4034a`,
-exactly the candidate’s preimage. `git apply --check --index` passed.
-The patched translation unit also compiled against this checkout’s
-headers with FUSE io-uring enabled for the object build. |
-| 6.3 | The local companion fix handles iterator exhaustion. Inspection
-of the ring path and a path-limited history search found no equivalent
-SETXATTR errno translation. |
-
-### Phase 7 — Subsystem context
+### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 7.1 | **IMPORTANT**, with impact confined to the FUSE io-uring
-transport. `CONFIG_FUSE_IO_URING` depends on both `FUSE_FS` and
-`IO_URING`, and the connection negotiates use of the transport.
-[Kconfig](/home/sasha/linux-cve/fs/fuse/Kconfig:68) ·
-[Negotiation](/home/sasha/linux-cve/fs/fuse/inode.c:1408) |
-| 7.2 | The subsystem is active. The last 20 local `fs/fuse/` commits
-include November fixes for request handling, folio state, direct reads,
-and copy replies. |
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. The top-level Makefile agrees. Both the erroneous
+sentence and the guard are present. |
+| 6.2 Application | `git apply --check --verbose` succeeded at line 6253
+with a 16-line offset. Applying the same diff to a temporary copy of the
+local file also succeeded. No manual adjustment is needed. |
+| 6.3 Equivalent fix | Local history contains the adjacent cleanup
+documentation. Inspection of `HEAD` and rendering its kernel-doc both
+confirm that the startup sentence still needs correction. |
+
+### Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** — libata is the shared Serial and
+Parallel ATA driver subsystem. Its driver guide includes exported
+kernel-doc from this file, so the error reaches the published API
+reference. [libata driver guide source](/home/sasha/linux-
+cve/Documentation/driver-api/libata.rst:587) |
+| 7.2 Activity | The latest 20 local `drivers/ata/` commits include
+host-activation, IRQ handling, device-quirk, SCSI translation, and
+documentation changes. The subsystem is active. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 | Affected users are applications setting extended attributes on a
-FUSE filesystem using io-uring. |
-| 8.2 | The request must pass VFS size and permission checks, and its
-name plus value must exceed the ring payload capacity. A caller with
-ordinary write permission can reach this path for a `user.*` attribute.
-The condition depends on sizes, with no timing race. Field frequency is
-unverified. [Permission check](/home/sasha/linux-cve/fs/xattr.c:159) ·
-[VFS size check](/home/sasha/linux-cve/fs/xattr.c:642) |
-| 8.3 | **LOW severity on v7.3.6.** The operation fails in either case.
-The defect is that applications receive a generic I/O error for a size
-limitation. The verified local failure mode is an incorrect errno. |
-| 8.4 | **Modest benefit, very low risk.** Applications gain the same
-actionable size error under either transport. Two executable lines
-implement that correction on an existing failure path. An isolated test
-of the actual function passed eight cases before and after the change. |
+| 8.1 Population | The direct beneficiaries are developers writing or
+maintaining libata drivers against this stable tree. The executable
+registration path is part of `CONFIG_ATA`. [Build
+configuration](/home/sasha/linux-cve/drivers/ata/Makefile:5) |
+| 8.2 Trigger | A driver would have to call registration without a
+successfully started host to hit the quoted guard. All inspected in-tree
+callers perform startup first. There is no verified occurrence rate or
+user report attributable to the wording. |
+| 8.3 Severity | **LOW** for the documentation defect. Violating the
+prerequisite would cause a warning and failed registration. This commit
+corrects the guidance and leaves that guard intact. |
+| 8.4 Risk and benefit | The benefit is a correct calling convention in
+the stable driver guide. Runtime regression risk is negligible because
+the diff changes only a comment. The targeted render also verifies the
+documentation output. |
 
-### Phase 9 — Stable rules and decision
+### Phase 9 — Synthesis
 
-| Step | Record: |
-|---|---|
-| 9.1 | **For:** the wrong errno reaches userspace, the conventional
-transport establishes the intended behavior, the prerequisite is
-present, the exact hunk applies, and the code was reviewed and tested.
-**Against:** the affected configuration and failure condition are
-narrow, and the operation already fails safely. **Unresolved:** field
-frequency and an end-to-end run on a patched v7.3.6 mount. |
-| 9.2.1 — Correct and tested | **PASS.** The author reported testing v7.
-V8 has identical executable changes. The patched object compiled
-locally, and the isolated before-and-after test passed. |
-| 9.2.2 — Real user-visible bug | **PASS.** The request completion and
-syscall return paths preserve the incorrect `EIO`. |
-| 9.2.3 — Important issue | **FAIL** under the severe-impact criterion.
-The verified impact is an errno mismatch. The checked-out stable rules
-also admit concrete user-visible bugs below crash severity. [Stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:10) |
-| 9.2.4 — Small and contained | **PASS.** Six added lines in one
-function, including the four-line comment. |
-| 9.2.5 — No new feature or API | **PASS.** The change restores
-established FUSE error behavior. |
-| 9.2.6 — Applies to this tree | **PASS.** Exact preimage, successful
-apply check, and prerequisite verified in HEAD. |
-| 9.3 | No device-ID, hardware-quirk, device-tree, build, or
-documentation exception applies. |
-| 9.4 | Backport to v7.3.6. The established error contract and the
-tightly bounded change justify taking this correction despite its low
-severity. |
+**9.1 Record:** The local guide gives an instruction contradicted by the
+implementation and every direct caller. A libata maintainer reviewed the
+correction, the exact patch applies, and the rendered result was tested.
+The limiting factor is its narrow impact: no runtime incident was
+verified. Complete stable-list discussion history remains unverified and
+does not drive the decision.
+
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The implementation and callers
+establish the ordering. Kernel-doc rendered the patched entry with
+`-Werror`. |
+| Fixes a real bug affecting users | PASS | Readers of the generated
+libata API reference receive an incorrect startup contract today. |
+| Fixes an important runtime issue | FAIL | Severity is low. No crash,
+corruption, deadlock, or security fix is attributable to this hunk. |
+| Small and contained | PASS | Three comment lines replaced in one file.
+|
+| No new feature or API | PASS | The function signature and executable
+code are unchanged. |
+| Applies to the local tree | PASS | Both the applicability check and
+temporary application succeeded. |
+
+**9.3 Record:** The requested **documentation-fix exception** applies.
+The local stable rules exclude trivial edits without user benefit.
+Correcting which function the driver must call before registration
+provides a concrete benefit beyond the accompanying grammar correction.
+[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:15)
+
+**9.4 Record:** Backport the standalone documentation correction to
+`v7.3.6` as written.
 
 ### Verification
 
-- **Phase 1.** Matched the subject in path-limited history and read the
-  full upstream commit with `git show`. Its message and trailers match
-  the supplied candidate.
-- **Phase 2.** Inspected the patch, numstat, surrounding function,
-  iterator handling, and conventional FUSE read path. Confirmed one
-  hunk, six insertions, and the two distinct errno paths.
-- **Phase 3.** Ran targeted blame, inspected the introducing and
-  companion commits, checked ancestry against HEAD and release tags, and
-  searched file and author history with path limits. Confirmed the ring
-  code’s origin, the local prerequisite, and the maintainer roles.
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
-  the v6, v7, and v8 mailboxes and compared the executable additions in
-  v7 and v8. Direct web archive views failed, but lore’s mailbox
-  endpoint returned the submissions, review, and stable-list search
-  results. The reporter search yielded no separate errno report.
-- **Phase 5.** Semcode was unavailable. Used `git grep` and source
-  inspection to trace the VFS handler, request queue, both ring-send
-  contexts, copy helpers, completion, and return to the caller.
-- **Phase 6.** Checked `git describe HEAD`, Makefile version fields,
-  file blob identity, ancestry, related-fix history, and `git apply
-  --check --index`. Compiled the patched `dev_uring.o` in a temporary
-  directory with this checkout’s headers. The tracked FUSE sources were
-  clean afterward.
-- **Phase 7.** Read `MAINTAINERS`, Kconfig, the FUSE Makefile, transport
-  negotiation, and the latest 20 path-limited subsystem commits.
-- **Phase 8.** Checked VFS permissions, VFS size validation, ring
-  sizing, and error propagation. Compiled and ran the actual before-and-
-  after `fuse_uring_args_to_ring()` with mocked helpers. All eight cases
-  passed in each version, covering the intended translation, other
-  opcodes, other errors, success, and cleanup.
-- **Phase 9.** Compared the findings with the checked-out stable rules.
-  **Unverified:** a mounted-filesystem run on patched v7.3.6 and
-  production incidence. This environment has no `/dev/fuse`, and its
-  existing build configuration disables FUSE.
+| Phase | Actions and results |
+|---|---|
+| 1 | Identified the candidate by path-limited subject search and read
+its commit object. The subject, body, author, and three trailers match
+the supplied candidate. |
+| 2 | Inspected `git show --numstat --patch` and both local function
+bodies. Confirmed one comment hunk, +3/−3, and the flag setter and
+guard. |
+| 3 | Ran line-limited blame, inspected the introducing diff, and tested
+ancestry against the release tags and `HEAD`. Checked file history,
+author history, function-name history, the adjacent cleanup diff, and
+`MAINTAINERS`. |
+| 4 | Ran `b4 dig` in match, revision, recipient, and mbox modes. Direct
+lore requests returned HTTP 403/503 and the b4 mbox export failed.
+Retrieved the three revision threads from the lore mirror, compared
+their patch IDs, read the review reply and cover letter, and searched
+the stable archive. An exhaustive stable-list result remains unverified.
+|
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
+to enumerate direct callers, trace the PCI probe and async scan, and
+compare sibling documentation. Two sandbox reads initially failed at
+launch and succeeded on retry. |
+| 6 | Checked `git describe`, `HEAD`, the Makefile, and the target file
+against `HEAD`. Ran `git apply --check`, applied the patch to a
+temporary copy, and compared kernel-doc output before and after with
+warnings treated as errors. The rendered diff contains only the three-
+line correction. |
+| 7 | Read the libata maintainer entry, driver-guide inclusion
+directive, and 20 path-limited subsystem history entries. |
+| 8 | Checked the `CONFIG_ATA` build mapping, all direct registration
+call sites, and the failure return. These support the low-severity
+assessment. No hardware or runtime test was run. |
+| 9 | Compared those results with the local stable rules and the
+requested documentation exception. The positive decision rests on
+verified documentation accuracy and clean applicability. |
 
 **YES**
 
- fs/fuse/dev_uring.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/ata/libata-core.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/fs/fuse/dev_uring.c b/fs/fuse/dev_uring.c
-index c6dd420c4034a..460776cd69cdc 100644
---- a/fs/fuse/dev_uring.c
-+++ b/fs/fuse/dev_uring.c
-@@ -893,6 +893,12 @@ static int fuse_uring_args_to_ring(struct fuse_req *req,
- 	fuse_copy_finish(&cs);
- 	if (err) {
- 		pr_info_ratelimited("%s fuse_copy_args failed\n", __func__);
-+		/*
-+		 * fuse-uring does not use pipe buffers, so -EIO here can only
-+		 * mean the in-args did not fit ent->payload
-+		 */
-+		if (err == -EIO && args->opcode == FUSE_SETXATTR)
-+			err = -E2BIG;
- 		return err;
- 	}
- 
+diff --git a/drivers/ata/libata-core.c b/drivers/ata/libata-core.c
+index 8ad22ec2c4419..cf574da88c7dc 100644
+--- a/drivers/ata/libata-core.c
++++ b/drivers/ata/libata-core.c
+@@ -6257,9 +6257,9 @@ static void async_port_probe(void *data, async_cookie_t cookie)
+  *	@sht: template for SCSI host
+  *
+  *	Register initialized ATA host.  @host is allocated using
+- *	ata_host_alloc() and fully initialized by LLD.  This function
+- *	starts ports, registers @host with ATA and SCSI layers and
+- *	probe registered devices.
++ *	ata_host_alloc(), fully initialized by the LLD and started using
++ *	ata_host_start().  This function registers @host with the ATA and
++ *	SCSI layers and probes the registered devices.
+  *
+  *	On failure, the host remains started, i.e. the devres action
+  *	registered by ata_host_start() is kept, so ->host_stop() is called by
 -- 
 2.53.0
 
