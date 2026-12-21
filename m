@@ -1,62 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874622;
-	b=HZR0FVg+wSXPeBoP0FPzAsuEtiAvXNINMVN9K4IPXztP3HsnAwLTo/ct0Op2x8IEmoF2
-	 et5nqRv+GXMWk2g45gSG9ocnEP+VVpj/NJQwJeZeMRTsR60PATytsuFg2+DgMB28dSRpm
-	 vsPglZpsIAmf6L8cCkwxk3RG6V4a0yzjizbtp9ZQ2QoQLgENHMeebnBpSuiHllboMf8b8
-	 b3sDgOfJjp1+fhqRiCweLUma3d+YoapGu9QiiILEPqpSe84hlQp3MpJuB/jYNvQFnPiYE
-	 36NTMALt/TNQ1FcyhYmh0x6XZWRElTbZS9nAMfrpQnB1zJS5wi98ICRf3dFh5l1HbWg==
+	t=1797874624;
+	b=bFTlx3PPXPliwhESXSbsSFPZzqiGK+QEXRjRS6slokn6kiyRhNmflIpE2kKL4T+Nrvub
+	 kOcuI2af72KhP641wJ0OCLES2HLgVPEP4LDhqQ9pUrK9G+3aAMYwy0htvklK56xRBC1gk
+	 NfVg5433ORuhry85gQXZ2FTUa93o5NUkWLKkVPS3GDrs0AJDyrv+Oqx/HcWQqKjK697WP
+	 utplmwb15I4PpeLAxpyQTVYh9Vt8iQXD7m+ynCMYm0+87nX+PTtwS08J8qMFIFaruZpZZ
+	 AsqQVTjjiKTSGK+DGAFiwuoTksityfaL4NNBT3rGkE8yUk9qMB6034v/Br6qtpjrvgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874622;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874624;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=oukFXCqifVujJv/cRPRxhjI/a08yHt/5jWXzQ0XWlnU=;
-	b=ZNL014iYBSOksRjaBzrMsib8gKEjNDnMtBpj2g8XTMUNkGb5SgIh1AuhNWrflSUcU4b0
-	 2nlnKJ948qRb8WiGWvGjgC8NkgkY3s7nhkhfQVHi3dO8dk3QA5Pi8qmX/FpthNAFxsQIc
-	 aUyPGo4atR9ALZuYKZ2Vgdv163WvzlrKUaPle8f5D+wY2/EJKABOafL35jDvlcAgK6vio
-	 jnVqsysCFbotJ4bPGmIl+lI64JOtWkZWa7B8um6W7Z85cDZDhUjSOmX7uCo5zBJkoV4wu
-	 kYY3xvBHhY36wwjqHLZf7TLrDTpd7Z/X55+Q21hQcYEDI1U3+4kZlo49l0UTfR2QRWQ==
+	bh=YqtgjCv6zQ0FmGoCqkjJAfqZtMc1ueg5G32A+8cg7mI=;
+	b=ZdCepGUr0OEJrRxjqzGAhvKAfuPkVb9MB9JcwYe0l/vTSrAbzUtY2k5fy5w7E4xu1Stf
+	 pAEkU4rMp+RwzvKDt4afUrc0ers0gDHvT3nJ3pBEJ5S+/+lXJQ8/3xrv3Sc2qC3uKye5A
+	 +7V+rgd/D1+9O69ESsGPaLNLJW3QmP0hRLqkxYngn7jZXBF/dzqC0bHck/IhXQlF3vOtF
+	 WT29titgekHmhgAmfezqngo3Ul4PMDE0N3SzsRheYhF+FAg/i++AKwHrec2uJuO+923Vj
+	 UsL0r89/c0oTkoLptxq+G6EeL0r0ZSxmcJScpgUzBk4w+n+xl7zYJp+LvZwLpLQYSkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UloMW6cn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X23sPE6E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DF6D607FD75;
-	Mon, 21 Dec 2026 17:37:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E806460B1392;
+	Mon, 21 Dec 2026 17:37:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UloMW6cn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4B061F008B3;
-	Mon, 21 Dec 2026 17:37:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X23sPE6E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E88611F000E4;
+	Mon, 21 Dec 2026 17:37:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874622;
-	bh=oukFXCqifVujJv/cRPRxhjI/a08yHt/5jWXzQ0XWlnU=;
+	s=k20260515; t=1797874623;
+	bh=YqtgjCv6zQ0FmGoCqkjJAfqZtMc1ueg5G32A+8cg7mI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UloMW6cncWGkypNFGZSsGWWEG6s43iTi+9iDbhLsblob3I4XFXcfkOuCwB3/sq6GV
-	 WmU+PUp62PLGtxMPtCRBkuJJIu8QiHmACIl/zcP4Kz2c9zUUaLxQJhPm3tsn+rzo3r
-	 WvCBZRmmOo7ulC1vYaR1zTGebaDzeDD020hG0ga+dK1C3AmGIsEPIE71IK8N4u+ZYp
-	 jzBWxlkF/uxK8Vy6nq55E3B6n5Dnkj1QYkR59sAT/7f4ZBKhl5yb1mxGFQ6VnLU7Nk
-	 DWiZKGmPMyM23c16Lq1IQ4eJSZx5fMNhupaMiIDuySdNCAXpCNpiuO7f7QdmKtR8EI
-	 JjK1NOCvabM+g==
+	b=X23sPE6E4WPfKPRYO3b/aZzqqz2RD/8zCLbYu2aHR8YYh2+vMXB5W/ZFmldOgn20Z
+	 vcP287JrTvymTqbDp/t2Q+PCSDicqJqbpC94HPtm8UHxwc6UU7j8443gKo0kwqvq56
+	 opM5fi7CfB8OBMkNS8x/WUAWu8xxvEkoWxgAdpeb9ZggYXV8wmxfQByZWoJ/qjeClL
+	 oL0FoAOK+vNDH05KNa0/ZAGKVHmuEq3oK5I0V8ugQIEQjqKXwfMaMZbQaLOU9CnKrP
+	 isUrh/jz5bWQvVkHSmTzlLzoCX4aFty003NI9OzBgO9Kx9Karh3glKIyUjC1OFOoiJ
+	 9Rt1ht4vFqCag==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Vishal Gupta <vishal.gupta_1@philips.com>,
-	Jeff Chen <jeff.chen_1@nxp.com>,
+Cc: Linus Torvalds <torvalds@linux-foundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	linux@armlinux.org.uk,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: nxpwifi: synchronize scan cancellation state
-Date: Mon, 21 Dec 2026 12:01:24 -0500
-Message-ID: <20261221171316.1184659-769-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ARM: signal: check the FDPIC function descriptor address
+Date: Mon, 21 Dec 2026 12:01:25 -0500
+Message-ID: <20261221171316.1184659-770-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,349 +69,283 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Vishal Gupta <vishal.gupta_1@philips.com>
+From: Linus Torvalds <torvalds@linux-foundation.org>
 
-[ Upstream commit d9dca24659face4c97e466bfe11a44dedc2169e9 ]
+[ Upstream commit 0a4e3e979b5ecb2460ab8eb8f4f8aba3590a4043 ]
 
-Before the change, nxpwifi_cancel_scan() checked scan_processing outside
-the lock, then acquired nxpwifi_cmd_lock only to clear it. That left a
-gap where another path could change the scan state between the check and
-the clear. Read and update scan_processing variable under nxpwifi_cmd_lock
-so cancellation cannot race with scan state changes and skip scan completion
-when no scan was active.
+When a task has FDPIC_FUNCPTRS in its personality, setup_return() treats
+the signal handler as a pointer to a function descriptor and reads the
+entry point and GOT pointer from it with __get_user().  Nothing checks
+that pointer: it is whatever the task passed to sigaction(), and any
+task can set FDPIC_FUNCPTRS with personality(2).  BINFMT_ELF_FDPIC is
+not limited to !MMU on ARM.
 
-Signed-off-by: Vishal Gupta <vishal.gupta_1@philips.com>
-Reviewed-by: Jeff Chen <jeff.chen_1@nxp.com>
-Signed-off-by: Jeff Chen <jeff.chen_1@nxp.com>
+On most configurations this is harmless only by accident.  With
+CPU_SPECTRE (ARMv7) __get_user() is get_user().  With CPU_USE_DOMAINS
+(ARMv5 and older) it uses the unprivileged ldrt, but that only stops at
+kernel memory when software PAN has put the kernel domain in client
+mode; with ARM_PAN=n the kernel domain stays in manager mode, where
+permissions are not checked.  So on an ARMv6-only MMU kernel, or an
+ARMv5 or older one without ARM_PAN, it reads two words of kernel memory
+that end up in the task's PC and r9.
+
+Use get_user(), which checks the address.  This goes back to commit
+5c16595353e0 ("ARM: signal handling support for FDPIC_FUNCPTRS
+functions").
+
+Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `d9dca24659fa` to the checked-out Linux v7.3.6 tree.** Its
-`nxpwifi_cancel_scan()` can decide to abort a scan using a flag that
-firmware completion has since cleared. The patch makes the test and
-clear one locked operation. The local file matches the upstream preimage
-byte for byte, the patched object compiles, and focused tests passed.
-The benefit is correct scan completion reporting on NXP IW61x devices. A
-field failure or kernel crash was not verified.
+# Should "ARM: signal: check the FDPIC function descriptor address" go
+to stable 7.3.y?
 
-### Phase 1 — Commit message
+Yes, for 7.3.y (v7.3.6). The patch is a two-line, clearly correct fix
+for a kernel memory read that any unprivileged user can trigger on some
+ARM MMU kernels. It applies cleanly to this tree.
 
-- **1.1 Record:** `wifi: nxpwifi:` is the subsystem prefix. The verb is
-  “synchronize.” The stated intent is to make cancellation act on the
-  scan state observed under `nxpwifi_cmd_lock`.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Vishal Gupta
-  <vishal.gupta_1@philips.com>`, `Reviewed-by: Jeff Chen
-  <jeff.chen_1@nxp.com>`, and `Signed-off-by: Jeff Chen
-  <jeff.chen_1@nxp.com>`.
-- **1.3 Record:** The author describes a gap between checking
-  `scan_processing` and acquiring the lock to clear it. The message
-  supplies no affected version, observed user symptom, crash trace, or
-  reproduction report.
-- **1.4 Record:** This is an explicit race fix. The important behavior
-  is who proceeds to report an aborted scan after the flag changes.
+## Phase 1: Commit message forensics
+- **1.1 Subject.**
+  - Record: subsystem `ARM: signal:`, verb "check", adds the missing
+    address check on the FDPIC function descriptor pointer.
+- **1.2 Tags.**
+  - Record: only Linus Torvalds' Signed-off-by. There is no Reported-by,
+    Tested-by, Reviewed-by, Link or Cc: stable.
+  - The body names the origin commit in prose: 5c16595353e0 ("ARM:
+    signal handling support for FDPIC_FUNCPTRS functions").
+- **1.3 Body.**
+  - Record: the bug is that `setup_return()` reads the entry point and
+    GOT pointer of an FDPIC function descriptor with `__get_user()`. The
+    descriptor address is whatever the task passed to `sigaction()`, and
+    the task sets `FDPIC_FUNCPTRS` itself with `personality(2)`.
+  - The symptom is that two words of kernel memory land in the task's PC
+    and r9. This happens on ARMv6-only MMU kernels, and on ARMv5 and
+    older without ARM_PAN.
+- **1.4 Hidden fix?**
+  - Record: not hidden. The message spells out an information-leak
+    mechanism. The commit came in through Linus's "__{get,put}_user()
+    removal" branch, but this patch is the one in that branch that fixes
+    an actual bug.
 
-### Phase 2 — Diff
+## Phase 2: Diff analysis
+- **2.1 Scope.**
+  - Record: `arch/arm/kernel/signal.c`, +2/−2, one function
+    (`setup_return()`). Surgical, single file.
+- **2.2 Before and after.**
+  - Record: before, two unchecked `__get_user()` reads from a user-
+    supplied pointer. After, `get_user()`, which also checks the address
+    against the `TASK_SIZE - 1` limit through `__get_user_check`.
+  - Kernel addresses now fail with -EFAULT. `setup_return()` then
+    returns 1 and the signal frame setup fails, which is the same path
+    used for any bad user address.
+- **2.3 Bug type.**
+  - Record: memory safety / security. A missing user-address range check
+    allows an arbitrary read of kernel memory.
+- **2.4 Quality.**
+  - Record: obviously correct. The only changes are the range check and
+    a `might_fault()`. The surrounding code already does `__put_user()`
+    to the user stack, so it runs where faults are allowed.
+  - Where the bug is absent, nothing changes: on !MMU `get_user` is
+    `__get_user`, and with CPU_SPECTRE `__get_user` is already
+    `get_user`. Regression risk is close to zero.
 
-- **2.1 Record:** One file and one function change,
-  `drivers/net/wireless/nxp/nxpwifi/scan.c`, `nxpwifi_cancel_scan()`.
-  The diff is **+20/−14**. Much of it is the existing notification loop
-  moving out one indentation level. [Local function](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/scan.c:1872)
-- **2.2 Record:** The single hunk retains the initial cleanup of pending
-  scan commands. Previously, cancellation read the flag unlocked, then
-  took the lock to clear it. With the patch, it takes the lock, tests
-  the flag, clears it if set, and records that decision in `cancel`.
-  After unlocking, it returns if the flag was clear. Otherwise it
-  reports outstanding requests as aborted.
-- **2.3 Record:** This is a check-then-act race. The firmware completion
-  path clears the same flag under `nxpwifi_cmd_lock` **before**
-  notifying cfg80211. A cancellation that read the old value can
-  therefore enter its abort loop after completion has cleared the flag,
-  while the request pointer is still populated. The patch closes that
-  ordering. [Firmware completion](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/scan.c:1807)
-- **2.4 Record:** The change uses the existing lock and keeps
-  `cfg80211_scan_done()` outside it. The idle path gains one short lock
-  acquisition. The guarantee is specific to the cancellation decision.
-  The normal completion path still handles `priv->scan_request` after
-  unlocking, so this patch alone does not establish exclusive ownership
-  of the request in every ordering.
+## Phase 3: Git history
+- **3.1 Blame.**
+  - Record: lines 333–337 come from 5c16595353e0 (Nicolas Pitre, 2017),
+    first released in v4.15-rc1. The bug is in every tree from v4.15 on,
+    this one included.
+- **3.2 Origin commit.**
+  - Record: 5c16595353e0 added FDPIC signal handling with the unchecked
+    reads. It is an ancestor of HEAD.
+- **3.3 File history.**
+  - Record: mainline has one later signal.c commit, 600740a41fb51 ("stop
+    using __put_user() for the signal frame"). It is a cleanup that this
+    fix does not depend on.
+  - The local file has no FDPIC changes since 2017, and there are no
+    reverts or follow-up fixes in origin/master.
+- **3.4 Author.**
+  - Record: Linus Torvalds. The patch belongs to his tree-wide
+    `__get_user`/`__put_user` removal branch, merged as 22a78a25438d2.
+- **3.5 Dependencies.**
+  - Record: none. `get_user()` is defined in the same `asm/uaccess.h`
+    the file already uses, and `git apply --check` passes on v7.3.6.
 
-### Phase 3 — Git history
+## Phase 4: Mailing list
+- **4.1 / 4.2 Original thread and reviewers.**
+  - Record: `b4 dig -c 0a4e3e979b5ec` failed because lore returned
+    server errors on all three match methods.
+  - A lei search by subject found no posting. A lei search for patches
+    touching `arch/arm/kernel/signal.c` since 2026-10-01 found five
+    unrelated patches and not this one.
+  - Linus appears to have committed it directly, without list review. I
+    found no NAKs or stable nominations.
+- **4.3 Bug report.**
+  - Record: none. The bug was found by code inspection during the
+    `__get_user` audit.
+- **4.4 Series.**
+  - Record: part of the removal branch, but the patch stands alone. The
+    sibling commits are conversions in other architectures and drivers.
+- **4.5 Stable discussion.**
+  - Record: UNVERIFIED. Lore search was unreliable; no prior stable
+    request found.
 
-- **3.1 Record:** Blame attributes the entire local function to
-  `73b01e57ed3e`, *wifi: nxp: add nxpwifi driver for IW61x*. Release-tag
-  ancestry places its first mainline release in **v7.3**. It was present
-  by v7.3-rc1 and is an ancestor of this checkout.
-- **3.2 Record:** There is no `Fixes:` target to follow. Inspection of
-  the introducing commit, blame, and ancestry independently identifies
-  the origin.
-- **3.3 Record:** The three subsequent changes to local `scan.c` concern
-  beacon information-element validation and a treewide allocation-helper
-  conversion. None changes cancellation. The candidate was submitted as
-  one patch.
-- **3.4 Record:** The author-filtered nxpwifi history through the
-  candidate returned this commit alone for Vishal Gupta. The local
-  `MAINTAINERS` entry names reviewer Jeff Chen as driver maintainer.
-  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:19769)
-- **3.5 Record:** The patch references no prerequisite commit. The flag,
-  initialized lock, queue helper, and notification API are present
-  locally. The exact preimage match and successful compile confirm it
-  can stand alone.
+## Phase 5: Code semantics
+- **5.1 Functions.**
+  - Record: `setup_return()`.
+- **5.2 Callers.**
+  - Record: `setup_frame()` (line 463) and `setup_rt_frame()` (line
+    485), which run on every signal delivery to user space.
+- **5.3 Where the values go.**
+  - Record: `regs->ARM_pc = handler; regs->ARM_r9 = handler_fdpic_GOT;`
+    (lines 438–440). This confirms that the two words read end up in
+    user-visible registers.
+- **5.4 Reachability.**
+  - Record: reachable by an unprivileged user.
+    `personality(FDPIC_FUNCPTRS)` goes through `kernel/exec_domain.c`
+    and calls `set_personality` with no privilege check. The task then
+    calls `sigaction(sig, handler = <kernel address>)` and raises the
+    signal, and `setup_return` reads the kernel words.
+  - I did not test how the task then sees the values. By reasoning, they
+    show up as the faulting PC in the resulting SIGSEGV, or in r9 and
+    the ucontext.
+- **5.5 Similar patterns.**
+  - Record: the same branch converted other `__get_user` uses tree-wide.
+    On the other FDPIC architectures (m68k, riscv, sh, xtensa), Kconfig
+    allows FDPIC only with !MMU, so ARM is the only MMU case.
 
-### Phase 4 — Mailing-list review
+## Phase 6: Local tree
+- **6.1 Is the buggy code here?**
+  - Record: yes, line by line identical to the mainline pre-image at
+    `arch/arm/kernel/signal.c:335-336`.
+- **6.2 Backport difficulty.**
+  - Record: applies cleanly (`git apply --check` OK).
+- **6.3 Related fixes already here?**
+  - Record: none.
 
-- **4.1 Record:** The retrieved thread contains v1 on October 15, 2026
-  and v2 on October 19. Jeff Chen requested a clearer explanation of the
-  race and a `nxpwifi_dbg()` alignment correction. He reviewed v2 on
-  October 20. Applying the mailed v2 to local `scan.c` produced the
-  committed result byte for byte. The four-message thread contains no
-  NAK or stable nomination. [Original submission and review
-  thread](https://lore.kernel.org/linux-
-  wireless/20261015113433.2312077-1-vishal.gupta_1@philips.com/T/)
-- **4.2 Record:** Original recipients included Jeff Chen, Johannes Berg,
-  Francesco Dolcini, and `linux-wireless@vger.kernel.org`. Jeff is the
-  reviewer who supplied the endorsement. [V2 and maintainer
-  reply](https://lore.kernel.org/linux-
-  wireless/20261019161357.84150-1-vishal.gupta_1@philips.com/T/)
-- **4.3 Record:** Neither the commit nor the retrieved thread identifies
-  a separate bug report, sanitizer finding, affected-user count, or
-  hardware test.
-- **4.4 Record:** V1 and v2 are revisions of the same standalone patch.
-  The maintainer’s later pull request groups it with separate fixes for
-  scan-response parsing, monitor RX, and 11ax processing. [Maintainer
-  pull request](https://lore-kernel.gnuweeb.org/linux-
-  wireless/20261110125004.85365-1-jeff.chen_1%40oss.nxp.com/)
-- **4.5 Record:** A stable-list subject search found no match. A broader
-  search returned an AP channel-switch series containing another use of
-  `scan_processing`. I found no stable-specific technical objection or
-  nomination for this change.
+## Phase 7: Subsystem
+- **7.1 Criticality.**
+  - Record: ARM architecture signal delivery, a core path for affected
+    configurations. In practice the exposure is limited to specific
+    platform configs.
+- **7.2 Activity.**
+  - Record: the file has been stable for years, so the bug has been
+    present since v4.15.
 
-### Phase 5 — Code semantics and reachability
+## Phase 8: Impact and risk
+- **8.1 Who is affected.**
+  - Record: 32-bit ARM MMU kernels with `BINFMT_ELF_FDPIC=y` in one of
+    two cases:
+    - CPU_V6/V6K-only builds, with no CPU_SPECTRE. With no
+      CPU_USE_DOMAINS, `TUSER()` is a plain `ldr`.
+    - ARMv3–v5 builds (CPU_USE_DOMAINS, so `ldrt`) with ARM_PAN=n.
+  - ARMv7 kernels are not affected, since CPU_V7 selects CPU_SPECTRE.
+  - Kconfig only defaults FDPIC to y when !BINFMT_ELF, and no in-tree
+    `arch/arm/configs` defconfig enables it. The population is small and
+    embedded.
+- **8.2 Trigger.**
+  - Record: deterministic and trivially triggered by an unprivileged
+    local user once the config is present.
+- **8.3 Severity.**
+  - Record: arbitrary read of kernel memory, two words per signal,
+    repeatable. This defeats KASLR and could leak secrets.
+  - Reads from MMIO mappings could also have side effects (unverified).
+  - Severity HIGH: a security info leak.
+- **8.4 Risk and benefit.**
+  - Record: benefit is high for affected users. Risk is very low: a two-
+    token change that is a no-op wherever the bug cannot occur.
 
-- **5.1 Record:** `nxpwifi_cancel_scan()` is the only modified function.
-- **5.2 Record:** It has five direct call sites.
-  `nxpwifi_cfg80211_change_beacon()` and
-  `nxpwifi_cfg80211_authenticate()` invoke it from cfg80211 operations.
-  `nxpwifi_process_cmdresp_error()` invokes it for failed firmware scan
-  commands. `nxpwifi_cancel_all_pending_cmd()` invokes it during broader
-  cancellation, including suspend. `nxpwifi_cancel_pending_ioctl()`
-  invokes it from command-timeout handling. [cfg80211
-  callbacks](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/cfg80211.c:1492) · [Command
-  handling](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/cmdevt.c:678)
-- **5.3 Record:** `nxpwifi_cancel_pending_scan_cmd()` drains pending
-  scan commands under the queue lock and releases it before returning.
-  `nxpwifi_cancel_scan()` then makes the state decision and calls
-  `cfg80211_scan_done()` for each outstanding request it aborts. The
-  cfg80211 contract gives the driver the request until it calls that
-  completion function. [Queue cleanup](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/cmdevt.c:929) · [Request
-  ownership](/home/sasha/linux-cve/include/net/cfg80211.h:4988)
-- **5.4 Record:** A userspace authentication request reaches the driver
-  through `nl80211_authenticate()`, `cfg80211_mlme_auth()`, and the
-  driver’s `.auth` callback. Independently, the driver’s main worker
-  processes firmware scan reports and reaches
-  `nxpwifi_check_next_scan_command()`. Those are distinct execution
-  contexts accessing the same adapter flag. [Authentication
-  dispatch](/home/sasha/linux-cve/net/wireless/mlme.c:305) · [Driver
-  worker](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/main.c:445) · [Extended-scan
-  completion](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/scan.c:2537)
-- **5.5 Record:** Scan start, scan-start error cleanup, and firmware
-  completion all write `scan_processing` under the same command lock.
-  Other unlocked reads remain, including the scan-start busy check. The
-  local sibling `mwifiex_cancel_scan()` also has the old check-before-
-  lock pattern. [Scan start](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/scan.c:1339) · [Sibling
-  implementation](/home/sasha/linux-
-  cve/drivers/net/wireless/marvell/mwifiex/scan.c:2058)
+## Phase 9: Synthesis
+**For:**
+- A real security bug: unprivileged kernel memory read.
+- Present since v4.15 and present in this tree.
+- Two-line, obviously correct fix by Linus, with a precise root-cause
+  explanation.
+- Applies cleanly with no dependencies and has not been reverted in
+  mainline.
 
-### Phase 6 — Applicability to this checkout
+**Against:**
+- Narrow config population (FDPIC=y on ARMv6 or pre-v6 MMU kernels).
+- No visible list review; lore was unreachable through b4.
+- Not explicitly tagged for stable. That is expected for candidates and
+  does not count against it.
 
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
-  `1a0388846138`. The unlocked read is present at line 1879. [Local
-  code](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/scan.c:1879)
-- **6.2 Record:** Local `HEAD:scan.c` and the candidate parent both
-  resolve to blob `f3becafb9c23c`. `git apply --check --index` passed.
-  No backport adjustment is needed.
-- **6.3 Record:** Local path history, cancellation-related history
-  searches, and inspection of the current function found no equivalent
-  fix.
+**Stable rules:**
+1. Obviously correct: PASS. It swaps in the checked accessor from the
+   same header; there is no Tested-by, but it is in mainline since the
+   v7.4 merge window.
+2. Real bug: PASS. I traced the unchecked kernel read from the Kconfig
+   and macro definitions.
+3. Important: PASS. It is an unprivileged information leak.
+4. Small: PASS, +2/−2.
+5. No new features: PASS.
+6. Applies here: PASS, clean apply on v7.3.6.
 
-### Phase 7 — Subsystem context
+**Exception category:** none needed; this is a security fix.
 
-- **7.1 Record:** **PERIPHERAL**, in the requested classification. The
-  change is confined to NXP’s wireless driver. Its SDIO device table
-  identifies IW61x hardware. [Device table](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/sdio.c:459)
-- **7.2 Record:** The driver is actively maintained. Its latest 20 local
-  changes include timeout handling, authentication error handling, and
-  queue and lifetime fixes. Blame still traces this particular
-  cancellation logic to the driver’s introduction.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The affected population is users of an IW61x SDIO
-  adapter running nxpwifi. `CONFIG_NXPWIFI_SDIO` depends on MMC and
-  cfg80211 and selects the core driver. [Driver
-  configuration](/home/sasha/linux-
-  cve/drivers/net/wireless/nxp/nxpwifi/Kconfig:13)
-- **8.2 Record:** The trigger is timing-dependent overlap between
-  cancellation and another scan-state transition. The traced userspace
-  scan and authentication commands require `CAP_NET_ADMIN` in the
-  applicable network namespace. Trigger frequency and an unprivileged
-  trigger were not established. [nl80211 operations](/home/sasha/linux-
-  cve/net/wireless/nl80211.c:20028) · [Permission
-  check](/home/sasha/linux-cve/net/netlink/genetlink.c:1186)
-- **8.3 Record:** **MEDIUM** for the demonstrated correctness issue. A
-  stale cancellation can report an abort after firmware completion has
-  cleared the active flag. That status matters to userspace because
-  cfg80211 uses it to choose between `NL80211_CMD_SCAN_ABORTED` and
-  `NL80211_CMD_NEW_SCAN_RESULTS`. This is a consequence derived from the
-  code. No observed crash, hang, or security impact is needed for the
-  recommendation. [Completion status](/home/sasha/linux-
-  cve/net/wireless/scan.c:1179) · [Userspace event
-  selection](/home/sasha/linux-cve/net/wireless/nl80211.c:20916)
-- **8.4 Record:** **Moderate benefit, low regression risk.** The patch
-  removes a reachable stale decision affecting a user-visible operation.
-  It uses an established lock, keeps callbacks outside the critical
-  section, and needs no prerequisite or adaptation.
-
-### Phase 9 — Stable rules and decision
-
-- **9.1 Record:** Evidence for backporting includes the reachable
-  competing paths, user-visible completion status, maintainer review,
-  exact local applicability, successful compile, and focused behavior
-  tests. The limits are the absence of hardware reproduction, unknown
-  incidence, and the narrower guarantee around the flag than around the
-  request pointer.
-- **9.2 Record:** The six requested criteria are assessed against the
-  local stable rules. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The lock covers the decision and
-transition. The patched object compiled and four focused cases passed
-with mocked helpers. |
-| Real bug affecting users | PASS | Independent cancellation and
-firmware paths act on state that determines cfg80211 scan status. |
-| Important issue | PASS | A stale abort can misreport a completed
-wireless scan. Assessed severity is medium. |
-| Small and contained | PASS | One function, one file, +20/−14. |
-| No new feature or API | PASS | Only the internal cancellation decision
-changes. |
-| Applies to this tree | PASS | Identical preimage, clean indexed apply
-check, successful object build. |
-
-- **9.3 Record:** No exception category is needed. This is a driver
-  correctness fix.
-- **9.4 Record:** Backport the commit as written to v7.3.6.
-
-### Verification
-
-| Phase | Verification action and result |
-|---|---|
-| 1 | Located the exact subject with a path-limited upstream history
-search. `git show` confirmed the SHA, message, author, and three
-trailers. |
-| 2 | Compared the before and after blobs, `--numstat`, and the
-whitespace-insensitive diff. Confirmed one changed function, the lock
-boundaries, and the unchanged callback logic. |
-| 3 | Ran line-limited blame, release and `HEAD` ancestry checks, and
-path-limited file, author, and function-name history searches. Confirmed
-the introducing commit, first release, intervening changes, and
-maintainer identity. |
-| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes and fetched
-the v2 mailbox. `-a` listed only v1, but the four-message mailbox
-contained both revisions and both replies. Verified the v2 result byte
-for byte. Direct lore web requests failed, and an initial archive-
-library query lacked b4 configuration. The configured archive client
-recovered the thread and completed the wireless- and stable-list
-searches. |
-| 5 | Semcode was unavailable. `git grep`, `rg`, and source reads
-identified the five callers, queue helper, worker and timer contexts,
-state writers, cfg80211 ownership contract, and sibling implementation.
-|
-| 6 | Checked `git describe HEAD`, the Makefile, blob IDs, local
-history, and `git apply --check --index`. Built the candidate’s `scan.o`
-against the prepared v7.3.6 tree in a temporary directory. The object
-build passed. |
-| 7 | Read `MAINTAINERS`, Kconfig, the SDIO device table, and the latest
-20 driver commits. Confirmed the hardware scope and recent maintenance
-activity. |
-| 8 | Traced nl80211 permissions and scan-event selection. A temporary
-harness using the actual patched function passed four cases: inactive
-scan, completion before lock acquisition, active cancellation, and
-repeated cancellation. It also checked that notification ran with the
-command lock released. |
-| 9 | Read the checkout’s stable rules and checked upstream ancestry.
-**Unverified:** execution on IW61x hardware, real-world incidence, and
-any crash or security consequence. The verdict rests on the verified
-flag race and its scan-status effect. |
+## Verification
+- [Phase 1] `git show 0a4e3e979b5ec`: upstream commit by Linus Torvalds,
+  committed 2026-10-20; `describe --contains` gives pm-7.4-rc1-2~…, so
+  it is in the v7.4 merge window. Only tag is his Signed-off-by.
+- [Phase 2] Diff: two `__get_user` calls become `get_user` in
+  `setup_return()`, +2/−2.
+- [Phase 2] `arch/arm/include/asm/uaccess.h`: `get_user` calls
+  `__get_user_check` with limit `TASK_SIZE-1`. `__get_user` is
+  `get_user` under CPU_SPECTRE (line 267); otherwise it is
+  `__get_user_err` with `TUSER()` and no range check (line 279). On
+  !MMU, `get_user` is `__get_user` (line 253).
+- [Phase 2] `asm/domain.h`: `TUSER` is `ldrt` only with CPU_USE_DOMAINS,
+  plain `ldr` otherwise.
+- [Phase 3] `git blame`: lines 333–337 come from 5c16595353e0 (2017),
+  first in v4.15-rc1, and are an ancestor of HEAD.
+- [Phase 3] `git log 0a4e3e979b5ec..origin/master --
+  arch/arm/kernel/signal.c`: only 600740a41fb51, a cleanup. No revert or
+  Fixes: references to this commit.
+- [Phase 3] Merge 22a78a25438d2 message read: this commit is part of the
+  `__{get,put}_user()` removal branch, which describes the unchecked
+  accessors as insecure.
+- [Phase 4] `b4 dig -c`: lore returned server errors and found no match.
+  lei subject search: no thread. lei `dfn:arch/arm/kernel/signal.c`
+  since 2026-10-01: five unrelated patches.
+- [Phase 5] Callers: `setup_frame` (signal.c:463) and `setup_rt_frame`
+  (signal.c:485). The handler and GOT values are assigned to
+  `ARM_pc`/`ARM_r9` at lines 438–440.
+- [Phase 5] `kernel/exec_domain.c`: `personality()` has no privilege
+  check. `FDPIC_FUNCPTRS` is 0x0080000 in the uapi `personality.h`.
+- [Phase 6] `git describe HEAD`: v7.3.6. Local code matches the pre-
+  image, and `git apply --check` passes.
+- [Phase 8] `fs/Kconfig.binfmt`: `BINFMT_ELF_FDPIC` depends on `ARM ||
+  (... && !MMU)` and defaults to y only if !BINFMT_ELF.
+  `arch/arm/mm/Kconfig`: CPU_V7 selects CPU_SPECTRE; CPU_32v3/v4/v4T/v5
+  select CPU_USE_DOMAINS. No `arch/arm/configs` defconfig enables FDPIC.
+- UNVERIFIED: how the leaked words reach user space (SIGSEGV PC, r9,
+  ucontext) was reasoned out, not run on hardware. I did not compile the
+  patched file for ARM; the change uses a macro already defined in the
+  included header.
+- UNVERIFIED: any stable-list discussion, because the lore search was
+  unreliable.
 
 **YES**
 
- drivers/net/wireless/nxp/nxpwifi/scan.c | 34 +++++++++++++++----------
- 1 file changed, 20 insertions(+), 14 deletions(-)
+ arch/arm/kernel/signal.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/nxp/nxpwifi/scan.c b/drivers/net/wireless/nxp/nxpwifi/scan.c
-index 9de1121aac7a0..877cb0c64beb2 100644
---- a/drivers/net/wireless/nxp/nxpwifi/scan.c
-+++ b/drivers/net/wireless/nxp/nxpwifi/scan.c
-@@ -1890,26 +1890,32 @@ void nxpwifi_cancel_scan(struct nxpwifi_adapter *adapter)
- {
- 	struct nxpwifi_private *priv;
- 	int i;
-+	bool cancel = false;
- 
- 	nxpwifi_cancel_pending_scan_cmd(adapter);
- 
-+	spin_lock_bh(&adapter->nxpwifi_cmd_lock);
- 	if (adapter->scan_processing) {
--		spin_lock_bh(&adapter->nxpwifi_cmd_lock);
- 		adapter->scan_processing = false;
--		spin_unlock_bh(&adapter->nxpwifi_cmd_lock);
--		for (i = 0; i < adapter->priv_num; i++) {
--			priv = adapter->priv[i];
--			if (priv->scan_request) {
--				struct cfg80211_scan_info info = {
--					.aborted = true,
--				};
-+		cancel = true;
-+	}
-+	spin_unlock_bh(&adapter->nxpwifi_cmd_lock);
- 
--				nxpwifi_dbg(adapter, INFO,
--					    "info: aborting scan\n");
--				cfg80211_scan_done(priv->scan_request, &info);
--				priv->scan_request = NULL;
--				priv->scan_aborting = false;
--			}
-+	if (!cancel)
-+		return;
-+
-+	for (i = 0; i < adapter->priv_num; i++) {
-+		priv = adapter->priv[i];
-+		if (priv->scan_request) {
-+			struct cfg80211_scan_info info = {
-+				.aborted = true,
-+			};
-+
-+			nxpwifi_dbg(adapter, INFO,
-+				    "info: aborting scan\n");
-+			cfg80211_scan_done(priv->scan_request, &info);
-+			priv->scan_request = NULL;
-+			priv->scan_aborting = false;
- 		}
+diff --git a/arch/arm/kernel/signal.c b/arch/arm/kernel/signal.c
+index 7be9188d83d98..d5d15b9ec4ab0 100644
+--- a/arch/arm/kernel/signal.c
++++ b/arch/arm/kernel/signal.c
+@@ -332,8 +332,8 @@ setup_return(struct pt_regs *regs, struct ksignal *ksig,
+ 	if (fdpic) {
+ 		unsigned long __user *fdpic_func_desc =
+ 					(unsigned long __user *)handler;
+-		if (__get_user(handler, &fdpic_func_desc[0]) ||
+-		    __get_user(handler_fdpic_GOT, &fdpic_func_desc[1]))
++		if (get_user(handler, &fdpic_func_desc[0]) ||
++		    get_user(handler_fdpic_GOT, &fdpic_func_desc[1]))
+ 			return 1;
  	}
- }
+ 
 -- 
 2.53.0
 
