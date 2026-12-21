@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868638;
-	b=GNIIbgVmmh1TRHxwmxwliS1wbDtznoceyZu+Uy+7k06FHgXn1GwGersEqmsH5AJWVWeA
-	 04zx7VO0T2wHdtS6dgdvgZLXBubbfKpb6XbWQcUZdcWFn6z3Hsz2vT48mpFYQd0sfoClg
-	 0bRnFvuEEsUEJYplDbZ+CJzr5loj8ksBoiC6NqG59u+Z2L4fM7GFzdv+XDemR2KsVj02L
-	 zbidirVvrZHEDhYxUmDdbjS86Vt/7jYEUSluvnbB+TRJsb2aQd9uGCBOMYl8R2SfrAUwj
-	 9DYWYM/907pMrtpNqeEdSYEIbF+QjohgiTCXnuX7JDaNB//nDdZAMd/ygZGnXL8BZbA==
+	t=1797868641;
+	b=d20PA0MDE47weM/fX6b3YlLK2k6kJ6gNesIAo5JeVdSCjweax4M8qbojlh61b7N1XTVc
+	 5j/Ng8UYPYJZIKJ8a2bZuv8mNkDrBuVqEbF0BjthtcMY8eYRCEKMRlYtMHf5Ljye3RxYB
+	 LVQDkBQUoWHTvUJmZDHW2kVivr5NKRsRIBnhbTfCy+9VVr2aAWsgkxWmdadqmgICBn3rW
+	 Y62Bb8Ip91V6av8WPV4iEYv2RWTCfLPCIla1jrmu+hvQznQhOMXGwll1Ud9If71jkJSp3
+	 QNai77oC1JbC0mcQlHGslmQ0+pnqy/Th4uTqPRL8+4udZLdQD8/TnmO1Ry3LsfQeI0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868638;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868641;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xgc6GY/HVnYoWeVAJkoE9ODRZamTYhp5Nhp1VMPGfw4=;
-	b=Gp4XpAzwHNPG7VnnRly1N7TrgCRi7hPMz5OJPA4mrcOJq6AA/up4hyUe5JjbXPiH6FCj
-	 8eWJm/hBNFFatsDLwB+vSz4O5ONL68KAIuPXmMAAo1ka8F7gDL7ivQU7lAT1hyMcXiP8r
-	 BmT+nOc2UqIn9OnP11Vnwgyy4XtZCRZU1MoaHWe9/j0K/oeAomd6YYc/b8cIazzGPsCj2
-	 pOsMLOsVABDG/kBoqsoM9tz01SU5/Tz/tJlewlcuH5yrDRaTGYROcf2w3cSAOTLzeqNq0
-	 /YXP1GrB7dk6ukYhTtfQe21Bnh3M1ddYJGY6JkaokaiBksgdO5w3Ag74BkMMYUgJnQA==
+	bh=RJjyaAffZlkTEYX7TyCMo31FWOjFciD8E+LXohWuMo0=;
+	b=RhcOO3OEvF/1eba3i/Cqu5TIoSRsJbjlafrLEoAauVOtz6LyNvcdtsMN9SovAC28m5f/
+	 D1jbMulhI1eNBPI35rNE/JI0vwMgz4WDJwe0HPMqnQ8UvZcrNNnWosE1IyBM2TNK4JfzW
+	 iJkYyzXTPJaN5wX/M9Cb2D0NH0h/D3synZUY/Tfc8eyb5sZgF6Wkgop5vFvicCWu+7Vfw
+	 9eYmIc19B7ZoUaonspYtyfHGI0hq+wZQuQUYo+Bok0C03OdN7q4pVe41tBmvfBSnOGLfZ
+	 cZSjrLNuhzooWQBQcq8VW2TV1Jg0wlwEQ1MFEoUv3+FMD8/zK2/C9kzjKEq22qg5Mag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2kFRjNbh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pqpxR6cO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9334606A31A;
-	Mon, 21 Dec 2026 15:57:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 577B9606A31A;
+	Mon, 21 Dec 2026 15:57:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2kFRjNbh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45AA81F000D9;
-	Mon, 21 Dec 2026 15:57:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pqpxR6cO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA73F1F000DA;
+	Mon, 21 Dec 2026 15:57:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868638;
-	bh=xgc6GY/HVnYoWeVAJkoE9ODRZamTYhp5Nhp1VMPGfw4=;
+	s=korg; t=1797868641;
+	bh=RJjyaAffZlkTEYX7TyCMo31FWOjFciD8E+LXohWuMo0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2kFRjNbhnTtv7Dgtejzd5FyGr14Jqp1QAa5F7D4VYN3VILovK7cfQMSnHvlJjiByB
-	 FhfBX1WkE2LHCX5KXxQgWYySgIOfvPkwb/chFwDsz/k9gSXgF4DbI1liBNvAoSTB8b
-	 izXVyPgCZ16CoDZIv3UN9uPkap74ES7+SGxGriN4=
+	b=pqpxR6cO7FB3OO/+K7QbOvBRYAp8tIwCNOemvKls9VefGLLRXfaFmBCOSCisjIsjK
+	 W3DxmJnpI5sBiN3JxK9crksw7r2C9FV49Z5U6R2VxwLU3RLnvz/78/WRvitpoCfYHV
+	 je1zU69x+Qi46r5kYDJCwXryM6PKjczXKZSCZgxU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Song Yan <imeoer@gmail.com>,
-	Amir Goldstein <amir73il@gmail.com>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>
-Subject: [PATCH 7.3 032/359] ovl: do not revalidate disconnected real dentries
-Date: Mon, 21 Dec 2026 16:48:52 +0100
-Message-ID: <20261221155106.758150695@linuxfoundation.org>
+	Tian Xun Ng <tianxun.ng@bytedance.com>,
+	Emil Tantilov <emil.s.tantilov@intel.com>,
+	Samuel Salin <Samuel.salin@intel.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>
+Subject: [PATCH 7.3 033/359] idpf: ignore Tx timestamp replies once removal has started
+Date: Mon, 21 Dec 2026 16:48:53 +0100
+Message-ID: <20261221155106.780562625@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,67 +69,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Song Yan <imeoer@gmail.com>
+From: Tian Xun Ng <tianxun.ng@bytedance.com>
 
-commit c2531939d5b959ece481f2c9f062cf53fe8a59da upstream.
+commit e2f982de55b0eeeb8df05412f39158c169ea99e2 upstream.
 
-When looking up a copied-up non-directory file with a lower origin
-after dcache eviction (e.g. drop_caches=2), ovl_lookup() decodes
-trusted.overlay.origin via exportfs_decode_fh() -> d_obtain_alias() and
-stores the resulting disconnected dentry (d_parent == d, d_name == "/")
-in oe->lowerstack[0].dentry.
+On remove, idpf_vc_core_deinit() keeps the virtchnl transaction manager
+up until the vports have been torn down, so mbx_task keeps processing
+replies while idpf_ptp_release() frees the Tx timestamp trackers. An
+async VIRTCHNL2_OP_PTP_GET_VPORT_TX_TSTAMP reply handled in that window
+reaches idpf_ptp_get_tx_tstamp_async_handler(), which reads
+vport->tx_tstamp_caps and takes its lock after
+idpf_ptp_release_vport_tstamp() may already have freed it.
 
-On the next cached lookup, ovl_revalidate_real() invokes
-d->d_op->d_revalidate(dir, &n.name, d, flags) on that disconnected
-dentry, passing d's own non-directory inode as dir and "/" as name.
-VFS never calls ->d_revalidate() on IS_ROOT() dentries, and on a FUSE
-lowerdir this fails persistently with -ESTALE: since v7.1 (commits
-2396356a945b and 5a6baf204610) the d_obtain_alias() dentry has epoch 0
-while fc->epoch starts at 1, so fuse_dentry_revalidate() returns 0
-immediately; on older kernels fuse_get_dentry() invalidates the entry
-timeout and fuse_dentry_revalidate() sends FUSE_LOOKUP(file_ino, "/"),
-which fails with -ENOTDIR.  Because ovl_revalidate_real() turns 0 into
--ESTALE without dropping the overlay dentry, subsequent accesses keep
-failing until the overlay dentry is evicted.
+Once IDPF_REMOVE_IN_PROG is set, wait for a mailbox task that may be
+running a callback before releasing anything, and make the Tx timestamp
+callback return when the bit is set. Matched replies to synchronous
+transactions are not affected, so the vport teardown still receives
+them; mbx_task is requeued straight away for that.
 
-Reproducer with a FUSE lowerdir (index=on ensures origin decoding is
-enabled for FUSE's null s_uuid even when redirect_dir/xino are off):
+The last patch of this series sets IDPF_REMOVE_IN_PROG on shutdown too,
+which would otherwise expose shutdown to the same window.
 
-  mount -t overlay ovl \
-    -o lowerdir=lower,upperdir=upper,workdir=work,index=on merged
-  echo copied >> merged/f
-  sync && echo 2 > /proc/sys/vm/drop_caches
-  stat merged/f   # ok
-  cat merged/f    # ESTALE
-
-Check IS_ROOT(d) before fetching the parent in ovl_revalidate_real()
-and return 1, matching VFS behavior.  The upper dentry is still
-revalidated as usual, and a root or disconnected lower origin dentry
-has no parent-child name binding to revalidate.
-
-Fixes: a9d019573e88 ("ovl: lookup non-dir copy-up-origin by file handle")
+Fixes: 1a49cf814fe1 ("idpf: add Tx timestamp flows")
 Cc: stable@vger.kernel.org
-Signed-off-by: Song Yan <imeoer@gmail.com>
-Link: https://patch.msgid.link/20261205-b4-ovl-disconnected-revalidate-v2-1-29c6dbd484c6@gmail.com
-Reviewed-by: Amir Goldstein <amir73il@gmail.com>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Signed-off-by: Tian Xun Ng <tianxun.ng@bytedance.com>
+Reviewed-by: Emil Tantilov <emil.s.tantilov@intel.com>
+Tested-by: Samuel Salin <Samuel.salin@intel.com>
+Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/overlayfs/super.c |    4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/net/ethernet/intel/idpf/idpf_virtchnl.c     |   12 +++++++++++-
+ drivers/net/ethernet/intel/idpf/idpf_virtchnl_ptp.c |    3 ++-
+ 2 files changed, 13 insertions(+), 2 deletions(-)
 
---- a/fs/overlayfs/super.c
-+++ b/fs/overlayfs/super.c
-@@ -95,6 +95,10 @@ static int ovl_revalidate_real(struct de
- 		struct inode *dir;
- 		struct name_snapshot n;
+--- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
+@@ -3204,8 +3204,18 @@ void idpf_vc_core_deinit(struct idpf_ada
  
-+		/* Like the VFS, do not revalidate a root or disconnected dentry */
-+		if (IS_ROOT(d))
-+			return 1;
-+
- 		if (flags & LOOKUP_RCU) {
- 			parent = READ_ONCE(d->d_parent);
- 			dir = d_inode_rcu(parent);
+ 	/* Avoid transaction timeouts when called during reset */
+ 	remove_in_prog = test_bit(IDPF_REMOVE_IN_PROG, adapter->flags);
+-	if (!remove_in_prog)
++	if (!remove_in_prog) {
+ 		libie_ctlq_xn_shutdown(adapter->xnm);
++	} else {
++		/* The transaction manager stays up for the teardown below, so
++		 * async replies can still arrive. Wait for a mailbox task that
++		 * may be running an async callback; callbacks that run later
++		 * see IDPF_REMOVE_IN_PROG and leave the state released below
++		 * alone.
++		 */
++		cancel_delayed_work_sync(&adapter->mbx_task);
++		queue_delayed_work(adapter->mbx_wq, &adapter->mbx_task, 0);
++	}
+ 
+ 	idpf_ptp_release(adapter);
+ 	idpf_deinit_task(adapter);
+--- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl_ptp.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl_ptp.c
+@@ -550,7 +550,8 @@ idpf_ptp_get_tx_tstamp_async_handler(voi
+ 	u16 num_latches;
+ 	u32 vport_id;
+ 
+-	if (status)
++	/* The Tx timestamp trackers are released on remove and shutdown */
++	if (status || test_bit(IDPF_REMOVE_IN_PROG, adapter->flags))
+ 		return;
+ 
+ 	recv_tx_tstamp_msg = mem->iov_base;
 
 
