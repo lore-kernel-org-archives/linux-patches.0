@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874314;
-	b=w0b9kJ4pVi4s1vkh7RSqMgQ+16Yvg3wrByte9NRxRZVaJVeY5IEuhq1ZU/Lt2g1r9A4l
-	 ErWGqZwnkYPE0hE5Frj6B1UCujgV/xQWbcwrbj/gAo/gZyWiw82F4t302i/aCfnLgiB9i
-	 dZM5WvbS8mjre3RgUGpYDrvD5V24yNQ6DTB+Q4Mu0TZvxEdiUh7g06XYmO/8yohxvJaM2
-	 rD47sZJ9NA9OsomI2t7WGM+OnI/SB9L0O5dfiwODiFxQUAtNm4NyfOlFlW9sW+3ImLi8M
-	 jRHb4yHpw+GyScj8Apcb6dn/xBMn/mXV6rM9q+SLXxSGUBHB9Ak8matMFvqIeAq8MmQ==
+	t=1797874317;
+	b=YnpR3om0g9A9z3pMKF+GdH0qQ+dtUrjzVfGwji+w+xyI/1OreQpU2PECbn+VmDLRzc37
+	 69eZOu5RY4Uv+CMzmTstjXldA/AOUN+gtTFYuh3XmUwpeELjjL+t10krBMSHtRuuB4h7l
+	 T2lpnpL14zqG1I/3COXz3SsiZLh3g9BcMN6DBjazIIF3bT+BTvew8BqBAsKnMwf3k2miB
+	 CkBp1hpH0BX8yRXvcAXbKu5e6RHSMSAjfjpYEtX4lybHSaP5TL5779n2G+veV+DYp/eSZ
+	 QVpUr8QMFhldaaX0CkfCx/yBl4Fdhbl9TqyYtp0tOCf0459+Sdi9nQ0k9HvyQCRptqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874314;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874317;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=J9dL/hNrHvetX+jva27P9Nnj6a7X4BPd0yID4JaNf0s=;
-	b=mkyEsTyQ/aSHhcAv0Nyl6g/DnMkJM/SrJpn1FRIupgDb5eVZdmcSphd0JOil+W0xxiKo
-	 758PRu8LCFXGMRbhYOfUoMCu863kQLPSre6BSenU+7KesOdmap7jAU6lCt9Cd1YctzzFf
-	 B7GhEcrc+zivXL2j+EDmfWdLqLHGRh+/g9RyQrWsKp5fV+HrJ7ephABzhvvKzuG3pTqmc
-	 8zn9l+jEq9fg9zVG3uf/13CtbkgyxHIo+LgXl+pmasFINcIq+J1MhGFOXaFxT6BaK3TtH
-	 LcY6X+gpAkmbXVbSJ9Iy0uCazuHS2HAGU1wn9SsJNCwFR2TZMWkMtKGZn83j871YdAQ==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=zNABBhqUUFPXoILiCJRnsBB0EpN4ziK9VDk5lHkyUVw=;
+	b=5StJH9W179b//aYbCo9e0r67lfWpM0vTMGi+UPZgyEOXZvub2nMgTarMP+d8ecNHphre
+	 zz44hi7rfyXoQN7eyFmhKXWNpDAQLKsVgdzk8MOA9e1zb8xDA64oWCXILcKnVEuBu28wa
+	 zeHi3FxGSdzfDHA+7nry65J+ngYzyfTb8XGza07E57CKxqPwKpJsRUlyGM7feN9pgQtUM
+	 WKPSlgectHdbpkR0j58LiuphpxDuQDvS15eklDUfTiqMr0jcywTJnAEE/yM7gNeMohQD8
+	 baFolzB9PwvgJiAONwzEcZZOGjoem5G33pp5+V6Uzd+NQkTSgnSAf1hLligoBabG7Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEKBc2MS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+Smdz+M;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B26B86106EE7;
-	Mon, 21 Dec 2026 17:31:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3B1A607A8EC;
+	Mon, 21 Dec 2026 17:31:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEKBc2MS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 808AA1F000D9;
-	Mon, 21 Dec 2026 17:31:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+Smdz+M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99F111F000D9;
+	Mon, 21 Dec 2026 17:31:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874314;
-	bh=J9dL/hNrHvetX+jva27P9Nnj6a7X4BPd0yID4JaNf0s=;
+	s=k20260515; t=1797874316;
+	bh=zNABBhqUUFPXoILiCJRnsBB0EpN4ziK9VDk5lHkyUVw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cEKBc2MS5mzUYHslVtmcsY/ULCgcJdZa4i8LgbfEC7vhO92wbM5ho0sji74pVY5yx
-	 lTJncv5xczk2E9UpDLcoTN4qqv36sI/+vhfTzJG2ZTcg6m0S4tQaj8hvFTyLrbkD1Z
-	 qylFtV95gh+XVckeY7BrEtm1RzMlJ1MyuYr51h3SSBeGmX2gYw1K2NEPZaDXKDgmvp
-	 /yiLKrs0UU6bFZnAMtH9Bi8PbwvzTFD01yiyZNdGw12mbq81GXcBlCoUzqLBJslUgb
-	 /PgqbA63dE45l7O86VZIQHysm39IIpYkgwfWrjz8GLUUoiuPTVKCBDwnYgPshrRm2Y
-	 U/lPD1A9C/QwA==
+	b=n+Smdz+M0GNFI0zSaRguzee+BmRL8PpV+b8qg7wOREJV2vbYaNiFB5Og2MWZCSYq7
+	 AYBiDMqtuUN7/yEZy5PyFN44vtGmQSPPVmYFcaqCRHcrBfv5fWljgIIN7fs+kTDrEn
+	 cQpqfafyus+/F0x+ePc7cpV7N8Is7ss7BYwyOrPLXuZuPMgjS6W966DX8Ok3qJ1ewI
+	 35nF+nEnZ9+ISzpVsPjei2ZEWlufdzhXOdZgtB5mn7tsZpX4tz56nz7qVEXsmS4omK
+	 4rWsqlL4aEae1PnrG8SktxI/veEpV0SncHWPjveiweVobSQumWtWV0LsecBpLjB/vg
+	 x0fBzSoZkdM3w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Takashi Iwai <tiwai@suse.de>,
+Cc: Nikolay Plastinin <plaztininikolai@gmail.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	linux-parisc@vger.kernel.org,
-	alsa-devel@alsa-project.org,
+	corentin.chary@gmail.com,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	acpi4asus-user@lists.sourceforge.net,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: parisc: harmony: Use devres card management
-Date: Mon, 21 Dec 2026 11:58:31 -0500
-Message-ID: <20261221171316.1184659-596-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] platform/x86: asus-nb-wmi: add tablet mode quirk for ROG Flow X13 GV302X
+Date: Mon, 21 Dec 2026 11:58:32 -0500
+Message-ID: <20261221171316.1184659-597-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,343 +67,226 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Takashi Iwai <tiwai@suse.de>
+From: Nikolay Plastinin <plaztininikolai@gmail.com>
 
-[ Upstream commit 519dd2e50cd7c8626b911fad2dfca65df3058e67 ]
+[ Upstream commit df1e0e62030849c5929d0e0cc13f21864fbeefd4 ]
 
-The harmony driver's remove callback is nothing but a simple
-snd_card_free() call, so let's use the devres for managing the card,
-for simplifying the handling.
+The 2023 ROG Flow X13 (GV302X*) is a 360-degree convertible like the
+GV301, but the existing "GV301" DMI entry does not match it, so the
+driver does not register SW_TABLET_MODE and the desktop does not switch
+to tablet mode when the screen is folded back.
 
-Now the card is created via snd_devm_card_new() that is auto-cleaned
-up at probe for errors.
+With asus_nb_wmi.tablet_mode_sw=3 (lid-flip-rog) the "Asus WMI hotkeys"
+input device reports SW_TABLET_MODE on every fold and unfold, so apply
+quirk_asus_tablet_mode to GV302X* too. Apart from the tablet switch this
+quirk is the same as quirk_asus_unknown, which these models get today.
 
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261003105719.1070427-5-tiwai@suse.de
+DMI product name of the tested machine: "ROG Flow X13 GV302XV_GV302XV".
+
+Tested on GV302XV.
+
+Signed-off-by: Nikolay Plastinin <plaztininikolai@gmail.com>
+Link: https://patch.msgid.link/20260924-gv302-tablet-v1-1-a45dd3a383f1@gmail.com
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `519dd2e50cd7` to the checked-out v7.3.6 tree.** Harmony
-already frees the card on every probe failure. The bug is on successful
-probe followed by detach. I cross-built the PA-RISC bus and verified
-that its remove callback compiles to `.remove = ((void *)0)`. The driver
-core therefore never reaches `snd_harmony_remove()`. The ALSA card and
-its IRQ handler stay registered, and module unload can leave the handler
-pointing into unloaded code. The candidate makes card cleanup run
-through the driver core’s devres release path. [PA-RISC
-bus](/home/sasha/linux-cve/arch/parisc/kernel/drivers.c:619) · [Driver-
-core detach](/home/sasha/linux-cve/drivers/base/dd.c:1357) · [Harmony
-resource release](/home/sasha/linux-cve/sound/parisc/harmony.c:820)
+**Verdict: YES for 7.3.6.** This is a 10-line DMI quirk entry for a
+convertible laptop that the driver already supports. It is the same kind
+of entry the stable trees have taken for this laptop family before. It
+applies cleanly with a 4-line offset and has no dependencies.
+
+## Phase 1: Commit message
+
+- **1.1** Record: subsystem `platform/x86: asus-nb-wmi`; verb "add"; it
+  adds a tablet-mode quirk for the ROG Flow X13 GV302X.
+- **1.2** Record: tags are Signed-off-by from the author (Nikolay
+  Plastinin), Reviewed-by and Signed-off-by from Ilpo Järvinen
+  (platform/x86 maintainer), and a Link to patch.msgid.link. There is no
+  Fixes:, Reported-by:, Tested-by: tag or Cc: stable.
+- **1.3** Record: the bug is that the existing `"GV301"` DMI substring
+  doesn't match the 2023 GV302X. That model falls through to
+  `quirk_asus_unknown`, so SW_TABLET_MODE is never registered and the
+  desktop doesn't switch to tablet mode when the screen is folded back.
+  The author confirmed the hardware works with `tablet_mode_sw=3` and
+  tested on a GV302XV. No kernel versions are mentioned.
+- **1.4** Record: this is not a hidden fix. It is openly a hardware
+  quirk, one of the exception categories.
+
+## Phase 2: Diff analysis
+
+- **2.1** Record: one file, `drivers/platform/x86/asus-nb-wmi.c`,
+  +10/−0, all in the `asus_quirks[]` table. Single-file, surgical.
+- **2.2** Record: before, GV302X* machines get `quirk_asus_unknown`
+  (`wapf=0`, `wmi_backlight_set_devstate=true`). After, they get
+  `quirk_asus_tablet_mode` (`wmi_backlight_set_devstate=true`,
+  `tablet_switch_mode=asus_wmi_lid_flip_rog_devid`). The only change in
+  behaviour is the tablet switch.
+- **2.3** Record: category (h), a DMI quirk table entry.
+- **2.4** Record: obviously correct. `dmi_check_system()` stops at the
+  first match whose callback returns 1. I checked every earlier
+  `DMI_PRODUCT_NAME` string in the table and none is a substring of "ROG
+  Flow X13 GV302XV_GV302XV", so the new entry is what matches. If the
+  firmware ever lacked the dev-id, `asus_wmi_tablet_sw_init()` only logs
+  `dev_err` and skips the switch; it does not fail probe. Regression
+  risk is close to zero.
+
+## Phase 3: Git history
+
+- **3.1** Record: the neighbouring entries are e397c3c460bf38 (GV301,
+  2022), e352d685fde427 (broadened to "GV301", v6.3) and 4106a70ddad57e
+  (GV601V, v6.6). The `lid_flip_rog` support has been in the tree since
+  2022.
+- **3.2** Record: there is no Fixes: tag. The underlying gap is missing
+  hardware support, not a regression.
+- **3.3** Record: upstream it is df1e0e6203084 on origin/master. The
+  nearby commits aa5e0d0fa3cce (ProArt PX13 quirk) and f1a7b185f9854
+  (comment typo) are not in 7.3.6 and are not prerequisites; aa5e0d0
+  only shifts the line numbers. It is standalone, not part of a series.
+- **3.4** Record: the author is a first-time contributor. Ilpo, the
+  maintainer, reviewed it and applied it.
+- **3.5** Record: dependencies are `quirk_asus_tablet_mode`,
+  `dmi_matched` and `asus_wmi_lid_flip_rog_devid`, all present in this
+  tree. It applies standalone.
+
+## Phase 4: Mailing list
+
+- **4.1** Record: `b4 dig -a` shows a single v1 at https://patch.msgid.l
+  ink/20260924-gv302-tablet-v1-1-a45dd3a383f1@gmail.com. The author
+  followed up to say the patch was written with AI assistance and that
+  they reviewed it and tested it on their GV302XV. Ilpo then applied it
+  to review-ilpo-next. There were no NAKs or objections, and nobody
+  nominated it for stable.
+- **4.2** Record: Corentin Chary, Luke D. Jones, Denis Benato, Hans de
+  Goede, Ilpo Järvinen, platform-driver-x86 and LKML were all on Cc.
+- **4.3** Record: there is no separate bug report; the author is the
+  affected user.
+- **4.4** Record: a separate, unrelated HID patch from the same author
+  exists ("HID: asus: report the airplane mode key on ROG Flow X13"). It
+  is not a dependency.
+- **4.5** Record: a lore search for GV302X found no stable-list
+  discussion.
+
+## Phase 5: Code semantics
+
+- **5.1** Record: no functions change; only the table does.
+- **5.2–5.4** Record: `asus_nb_wmi_quirks()` runs
+  `dmi_check_system(asus_quirks)` at probe. The matched quirk reaches
+  `asus_wmi_input_init()`, which calls
+  `asus_wmi_tablet_sw_init(ASUS_WMI_DEVID_LID_FLIP_ROG,
+  NOTIFY_LID_FLIP_ROG)`. This runs on every boot of a GV302X; it is not
+  userspace-triggerable.
+- **5.5** Record: GV301, GV601R and GV601V use the identical pattern.
+
+## Phase 6: Local tree
+
+- **6.1** Record: the tree is v7.3.6. The table, the quirk struct and
+  the lid-flip-rog support are all present, and there is no GV302 entry,
+  so the gap exists here.
+- **6.2** Record: `git apply --check` succeeds with "Hunk #1 succeeded
+  at 499 (offset -4 lines)".
+- **6.3** Record: no other fix for GV302X exists in this tree.
+
+## Phase 7: Subsystem
+
+- **7.1** Record: platform/x86 ASUS laptop driver; PERIPHERAL, limited
+  to one laptop model.
+- **7.2** Record: actively maintained, with steady quirk additions.
+
+## Phase 8: Impact and risk
+
+- **8.1** Record: only ASUS ROG Flow X13 2023 (GV302X*) owners are
+  affected.
+- **8.2** Record: it affects every boot of that machine.
+- **8.3** Record: the failure is functional: a convertible laptop never
+  enters tablet mode (no on-screen keyboard, no auto-rotate or input
+  changes). Severity is MEDIUM, but this is exactly what hardware quirks
+  exist to fix.
+- **8.4** Record: benefit is moderate for owners of this laptop; risk is
+  close to zero (a DMI-gated table entry, nothing else matches it, and a
+  missing dev-id fails gracefully).
+
+## Phase 9: Synthesis
+
+- **9.1 For:** a DMI quirk entry following the existing GV301/GV601
+  pattern, tested on real hardware, reviewed by the maintainer, applies
+  cleanly, no dependencies. Earlier Flow tablet-mode quirks were taken
+  into stable: the GV301 broadening in 6.1.26 and 6.2.13, and GV601V in
+  6.1.56 and 6.5.6.
+  **Against:** no crash or corruption; the effect is only functional.
+  **Unresolved:** none that matter.
+- **9.2** Stable rules checklist:
+  1. Obviously correct and tested: PASS.
+  2. Real bug: PASS.
+  3. Important issue: PASS via the hardware-quirk exception.
+  4. Small: PASS (10 lines).
+  5. No new feature or API: PASS.
+  6. Applies here: PASS.
+- **9.3** Exception category: hardware quirk / DMI match for an existing
+  driver.
+- **9.4** Decision: YES.
 
 ## Verification
 
-### Phase 1 — Commit message
-
-- **1.1 Record:** `git show` identified the subsystem as `ALSA: parisc:
-  harmony`, the verb as “Use,” and the stated intent as simplifying card
-  lifetime management with devres.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Takashi Iwai
-  <tiwai@suse.de>` and `Link:
-  https://patch.msgid.link/20261003105719.1070427-5-tiwai@suse.de`.
-  There are no reporter, tester, reviewer, acknowledgement, `Fixes`, or
-  stable trailers. [Original submission](https://patch.msgid.link/202610
-  03105719.1070427-5-tiwai@suse.de)
-- **1.3 Record:** The author describes replacing a one-call remove
-  callback and simplifying probe-error cleanup. The message gives no
-  symptom, crash trace, affected release, or bug report.
-- **1.4 Record:** This is a hidden removal fix. The author’s description
-  assumes the old callback runs. The local bus build and driver-core
-  dispatch show why that assumption fails for Harmony.
-
-### Phase 2 — Diff and ownership
-
-- **2.1 Record:** `git show --numstat` reports one file,
-  `sound/parisc/harmony.c`, with **7 insertions and 17 deletions**. The
-  patch changes `snd_harmony_probe()`, deletes `snd_harmony_remove()`,
-  and drops its entry from `snd_harmony_driver`. `snd_harmony_create()`
-  appears only as diff context.
-- **2.2 Record:** Allocation changes from `snd_card_new()` to
-  `snd_devm_card_new()`. The four later failures—chip creation, PCM
-  setup, mixer setup, and card registration—formerly jumped to
-  `snd_card_free(card)`. Each now returns through the scoped
-  `__free(snd_card_free)` cleanup. Success stores the card in driver
-  data and clears the local pointer, leaving the card owned by the
-  parent device. [Original probe](/home/sasha/linux-
-  cve/sound/parisc/harmony.c:897) · [Scoped cleanup
-  definition](/home/sasha/linux-cve/include/sound/core.h:352)
-- **2.3 Record:** The bug category is **missing teardown on detach**.
-  The old card uses ordinary allocation. Its low-level ALSA destructor
-  frees the DMA pages, releases the IRQ, unmaps the registers, and frees
-  the chip. Skipping card destruction skips that destructor. The managed
-  allocator attaches the card to the parent, and successful registration
-  adds a card-free action. [Harmony destructor](/home/sasha/linux-
-  cve/sound/parisc/harmony.c:820) · [Managed
-  allocation](/home/sasha/linux-cve/sound/core/init.c:243) ·
-  [Registration action](/home/sasha/linux-cve/sound/core/init.c:916)
-- **2.4 Record:** The change is confined to card ownership. The existing
-  ALSA `card->releasing` check handles repeated cleanup calls on a
-  managed card. Registration can fail when adding the devres action, and
-  the new scoped error path covers that return. [ALSA free
-  guard](/home/sasha/linux-cve/sound/core/init.c:665)
-
-### Phase 3 — Git history and prerequisites
-
-- **3.1 Record:** `git blame` and the original file show the shared
-  probe-error cleanup already existed at `1da177e4c3f4` (`v2.6.12-rc2`).
-  The decisive change for **module unload** was `b86db40e1ecc`, which
-  replaced the bus’s direct remove callback with
-  `__exit_p(parisc_driver_remove)`. Ancestry checks place it after
-  `v4.16`, in `v4.17-rc1`, and in local `HEAD`.
-- **3.2 Record:** There is no `Fixes:` target. I inspected
-  `b86db40e1ecc` and its parent directly and verified the callback
-  assignment on both sides.
-- **3.3 Record:** The last 20 Harmony file changes include
-  `33abb7491e89`, which initializes locks before requesting the IRQ, and
-  `c8dbaa226119`, which changed Harmony’s own section annotations.
-  Neither supplies a working bus remove callback. The candidate is patch
-  4 of 9.
-- **3.4 Record:** The path-limited author history shows Takashi Iwai
-  previously changed Harmony’s allocation, buffer management, and
-  locking. `MAINTAINERS` lists him as a SOUND maintainer and lists
-  `linux-parisc` for Harmony. [SOUND entry](/home/sasha/linux-
-  cve/MAINTAINERS:25610) · [Harmony entry](/home/sasha/linux-
-  cve/MAINTAINERS:11522)
-- **3.5 Record:** Both helper commits are ancestors of local `HEAD`:
-  `e8ad415b7a55` added managed card allocation and `f1d565dc92955` added
-  scoped card cleanup. Path-limited history, the local declarations, and
-  the cross-build confirm the Harmony change stands alone.
-
-### Phase 4 — Mailing list and reports
-
-- **4.1 Record:** `b4 dig -c` matched the exact patch ID. `b4 dig -a`
-  found v1, and `b4 mbox -c` retrieved the same ten-message thread as
-  `b4 dig -m`. It contains the cover letter and nine patches. The cover
-  letter describes the series as cleanup. The retrieved thread contains
-  no reviewer objection, endorsement, or stable nomination. [Cover lette
-  r](https://lore.kernel.org/all/20261003105719.1070427-1-
-  tiwai@suse.de/) · [Harmony patch](https://patch.msgid.link/20261003105
-  719.1070427-5-tiwai@suse.de)
-- **4.2 Record:** `b4 dig -w` and the message headers identify Iwai and
-  `linux-sound@vger.kernel.org`. The submission has no `Cc:` header or
-  independent review reply.
-- **4.3 Record:** The linked message is the patch submission. I found no
-  Harmony unload bug report, hardware test report, or affected-user
-  count. Direct archive fetches returned HTTP 403 and some `b4` requests
-  returned 503. The original thread was recovered through `b4`.
-- **4.4 Record:** The cover letter and upstream history show that the
-  other eight patches change other drivers. None provides code required
-  by Harmony.
-- **4.5 Record:** The stable archive’s Harmony subject search found
-  discussion of the separate IRQ lock-initialization fix. I found no
-  stable-specific discussion of this card-lifetime change. The initial
-  combined `b4` options were rejected as mutually exclusive and were
-  rerun separately.
-
-### Phase 5 — Call paths
-
-- **5.1 Record:** The affected functions are `snd_harmony_probe()` and
-  the removed `snd_harmony_remove()`. The driver callback table is the
-  other changed object.
-- **5.2 Record:** `git grep` and source inspection traced probe through
-  `parisc_driver_probe()` to the Harmony callback. On detach, generic
-  `device_remove()` checks `dev->bus->remove`, then
-  `dev->driver->remove`. The built-in bus has a null callback, and
-  `register_parisc_driver()` leaves the embedded generic driver’s
-  callback unset. Harmony’s callback occupies a separate `struct
-  parisc_driver` field. [Bus dispatch and
-  registration](/home/sasha/linux-cve/arch/parisc/kernel/drivers.c:120)
-  · [Distinct callback fields](/home/sasha/linux-
-  cve/arch/parisc/include/asm/parisc-device.h:39) · [Generic
-  dispatch](/home/sasha/linux-cve/drivers/base/dd.c:611)
-- **5.3 Record:** Harmony registers `snd_harmony_interrupt` with
-  ordinary `request_irq()` and registers `snd_harmony_dev_free()` with
-  ALSA. On the patched path, `device_unbind_cleanup()` calls
-  `devres_release_all()`, ALSA frees the card’s devices, and the Harmony
-  destructor calls `free_irq()`. [IRQ and destructor
-  registration](/home/sasha/linux-cve/sound/parisc/harmony.c:874) ·
-  [Devres release on unbind](/home/sasha/linux-
-  cve/drivers/base/dd.c:594) · [ALSA device
-  destruction](/home/sasha/linux-cve/sound/core/device.c:222)
-- **5.4 Record:** Module exit calls `unregister_parisc_driver()`. Driver
-  unregister reaches `driver_detach()` and generic device release.
-  Administrative sysfs unbind reaches the same release path. Ordinary
-  audio I/O is not the trigger. [Harmony module exit](/home/sasha/linux-
-  cve/sound/parisc/harmony.c:955) · [Driver detach](/home/sasha/linux-
-  cve/drivers/base/dd.c:1423) · [Sysfs unbind](/home/sasha/linux-
-  cve/drivers/base/bus.c:235)
-- **5.5 Record:** Local `snd_ice1712_probe()` already uses the same
-  managed allocator, scoped error cleanup, and success-path pointer
-  clearing. [Existing ALSA use](/home/sasha/linux-
-  cve/sound/pci/ice1712/ice1712.c:2526)
-
-### Phase 6 — Local applicability and testing
-
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`** at
-  `1a0388846138`. The Makefile confirms `7.3.6`. The local Harmony blob
-  exactly matches the candidate’s preimage, `a9625aedf2a47`. I also
-  preprocessed the actual PA-RISC bus with `generic-32bit_defconfig` and
-  verified the null remove callback in the compiler input.
-- **6.2 Record:** `git apply --check --index` passed without
-  adjustments. In a temporary build tree, the patched `harmony.o`, PA-
-  RISC bus `drivers.o`, and ALSA `init.o` cross-compiled successfully. A
-  host test using the patched probe body and actual cleanup macro, with
-  hardware and ALSA calls stubbed, passed the success case and all five
-  failure returns. It checked the returned error, cleanup count, and
-  ownership transfer. Hardware detach was not runtime-tested.
-- **6.3 Record:** Path-limited history searches and direct inspection
-  found no equivalent local fix. Local probe still uses
-  `snd_card_new()`, and the old detach path has neither a callable
-  remove hook nor a devres action for that card.
-
-### Phase 7 — Subsystem context
-
-- **7.1 Record:** **PERIPHERAL**, the ALSA Harmony/Vivace driver for
-  GSC-based PA-RISC systems. `SND_HARMONY` is tristate. The generated
-  32-bit PA-RISC configuration contains both `CONFIG_SND_HARMONY=m` and
-  `CONFIG_MODULE_UNLOAD=y`. [Kconfig](/home/sasha/linux-
-  cve/sound/parisc/Kconfig:13) · [PA-RISC defconfig](/home/sasha/linux-
-  cve/arch/parisc/configs/generic-32bit_defconfig:186)
-- **7.2 Record:** The last 20 `sound/parisc` commits show intermittent
-  maintenance, including allocation updates, locking changes, and the
-  separate IRQ fix. The bus history dates the missing module-removal
-  dispatch to 2018.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** Exposure is limited to systems with a successfully
-  bound Harmony device. The shipped 32-bit PA-RISC defconfig covers the
-  loadable-driver case directly.
-- **8.2 Record:** The trigger is administrative detach or unload of an
-  eligible module. The module syscall checks `CAP_SYS_MODULE`, and the
-  sysfs unbind attribute has mode `0200`. There is no timing race
-  required to skip the destructor. Field frequency is unverified.
-  [Module unload checks](/home/sasha/linux-cve/kernel/module/main.c:804)
-  · [Unbind permissions](/home/sasha/linux-cve/drivers/base/bus.c:235)
-- **8.3 Record:** **HIGH.** Detach leaves a registered card and IRQ. On
-  module unload, the kernel runs the exit callback and then frees module
-  memory. An IRQ action retains its registered handler address, so a
-  later dispatch can call unloaded code. The retained registration
-  follows from the code. An actual interrupt or crash after unload was
-  not observed. [Module teardown](/home/sasha/linux-
-  cve/kernel/module/main.c:862) · [IRQ dispatch](/home/sasha/linux-
-  cve/kernel/irq/handle.c:206)
-- **8.4 Record:** **High benefit for affected systems, low backport
-  risk.** The patch restores teardown through a path the local driver
-  core executes, preserves probe-error handling, applies without
-  adaptation, and changes no PCM, mixer, or interrupt-processing logic.
-
-### Phase 9 — Stable decision
-
-- **9.1 Record:** Evidence for backporting includes the compiled null
-  bus callback, the unmanaged IRQ lifetime, the verified devres release
-  path, clean application, cross-build, and probe tests. Evidence
-  weighing against is the narrow hardware population and the author’s
-  cleanup-only characterization. **Unverified:** physical-hardware
-  detach, an observed crash, field incidence, and discussion outside the
-  retrieved archives.
-- **9.2 Record:** Applying the requested criteria against the [local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:6):
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Verified dispatch and release
-  paths, PA-RISC cross-build, six probe cases. Hardware coverage remains
-  open. |
-  | Fixes a real bug | PASS | Detach skips the only driver callback that
-  frees the unmanaged card. |
-  | Important issue | PASS | The registered IRQ handler can outlive its
-  module. |
-  | Small and contained | PASS | One driver file, +7/−17. |
-  | No new feature or API | PASS | Uses existing ALSA lifetime helpers.
-  |
-  | Applies to this tree | PASS | Exact preimage, clean apply check,
-  successful compilation. |
-
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  resource-lifetime fix.
-- **9.4 Record:** The decisive evidence is that normal driver detach in
-  v7.3.6 releases parent devres but cannot invoke Harmony’s old remove
-  callback. This commit puts the card on the release path that actually
-  runs.
+- [Phase 1] Read the upstream commit df1e0e6203084: tags as listed, no
+  Fixes:/Reported-by:.
+- [Phase 2] `sed` of asus-nb-wmi.c: confirmed that
+  `quirk_asus_tablet_mode` differs from `quirk_asus_unknown` only in
+  `tablet_switch_mode`, and that `asus_nb_wmi_quirks()` defaults to
+  `quirk_asus_unknown`.
+- [Phase 2] grep of every `DMI_PRODUCT_NAME` in the table: none is a
+  substring of "ROG Flow X13 GV302XV_GV302XV".
+- [Phase 2] Read `asus_wmi_tablet_sw_init()` (asus-wmi.c:722): failure
+  only logs `dev_err`.
+- [Phase 3] `git blame` of lines 490–520: GV301/GV601 entries from
+  e397c3c460bf38, e352d685fde427 (v6.3) and 4106a70ddad57e (v6.6).
+- [Phase 3] `git log origin/master -- asus-nb-wmi.c`: aa5e0d0fa3cce and
+  f1a7b185f9854 sit between this tree and the commit; neither is needed.
+- [Phase 4] `b4 dig -a`: v1 only. `b4 dig -w`: maintainers and lists
+  Cc'd. Thread mbox: author's AI-assist and tested note, Ilpo's applied
+  message, no objections.
+- [Phase 4] `lei q 's:GV302X'`: only this patch and the unrelated HID
+  patch; no stable discussion.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check`
+  succeeds at offset −4.
+- [Phase 9] stable-queue `releases/`: GV301 quirk patches in 6.1.26 and
+  6.2.13, GV601V in 6.1.56 and 6.5.6 (precedent).
 
 **YES**
 
- sound/parisc/harmony.c | 24 +++++++-----------------
- 1 file changed, 7 insertions(+), 17 deletions(-)
+ drivers/platform/x86/asus-nb-wmi.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/sound/parisc/harmony.c b/sound/parisc/harmony.c
-index a9625aedf2a47..6cdd09f5855b3 100644
---- a/sound/parisc/harmony.c
-+++ b/sound/parisc/harmony.c
-@@ -897,24 +897,24 @@ static int __init
- snd_harmony_probe(struct parisc_device *padev)
- {
- 	int err;
--	struct snd_card *card;
-+	struct snd_card *card __free(snd_card_free) = NULL;
- 	struct snd_harmony *h;
- 
--	err = snd_card_new(&padev->dev, index, id, THIS_MODULE, 0, &card);
-+	err = snd_devm_card_new(&padev->dev, index, id, THIS_MODULE, 0, &card);
- 	if (err < 0)
- 		return err;
- 
- 	err = snd_harmony_create(card, padev, &h);
- 	if (err < 0)
--		goto free_and_ret;
-+		return err;
- 
- 	err = snd_harmony_pcm_init(h);
- 	if (err < 0)
--		goto free_and_ret;
-+		return err;
- 
- 	err = snd_harmony_mixer_init(h);
- 	if (err < 0)
--		goto free_and_ret;
-+		return err;
- 
- 	strscpy(card->driver, "harmony");
- 	strscpy(card->shortname, "Harmony");
-@@ -923,27 +923,17 @@ snd_harmony_probe(struct parisc_device *padev)
- 
- 	err = snd_card_register(card);
- 	if (err < 0)
--		goto free_and_ret;
-+		return err;
- 
- 	parisc_set_drvdata(padev, card);
-+	card = NULL; /* probe succeeded, don't release as error */
- 	return 0;
--
--free_and_ret:
--	snd_card_free(card);
--	return err;
--}
--
--static void __exit
--snd_harmony_remove(struct parisc_device *padev)
--{
--	snd_card_free(parisc_get_drvdata(padev));
- }
- 
- static struct parisc_driver snd_harmony_driver __refdata = {
- 	.name = "harmony",
- 	.id_table = snd_harmony_devtable,
- 	.probe = snd_harmony_probe,
--	.remove = __exit_p(snd_harmony_remove),
- };
- 
- static int __init 
+diff --git a/drivers/platform/x86/asus-nb-wmi.c b/drivers/platform/x86/asus-nb-wmi.c
+index 5f8cdd92aa59d..2d29530564dd2 100644
+--- a/drivers/platform/x86/asus-nb-wmi.c
++++ b/drivers/platform/x86/asus-nb-wmi.c
+@@ -503,6 +503,16 @@ static const struct dmi_system_id asus_quirks[] = {
+ 		},
+ 		.driver_data = &quirk_asus_tablet_mode,
+ 	},
++	{
++		.callback = dmi_matched,
++		.ident = "ASUS ROG FLOW X13",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
++			/* Match GV302X* */
++			DMI_MATCH(DMI_PRODUCT_NAME, "GV302X"),
++		},
++		.driver_data = &quirk_asus_tablet_mode,
++	},
+ 	{
+ 		.callback = dmi_matched,
+ 		.ident = "ASUS ROG FLOW X16",
 -- 
 2.53.0
 
