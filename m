@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875139;
-	b=BO+dic3VFwXbNzzsgZm6RVEwPo+k16VjyV6o2oIqrSydNkAHkM8M9I+4Bn4yiFBtfzbp
-	 C/opW6rImcPbsWBglB/Dkbacz7eB309hcwoFKZjxlrU8VA46MhvitAb8qy5xo+wt9PKjT
-	 G83FDZIY0D7Lm9RcYhuR+a6wqxp9cuA++r0d/8TLHmj3NMdrEHPVih7sTnCGvLxW9Uk2k
-	 XIuLvMXXTV+q72Iwk0Fz4KBXblGmNspEUNOlERMlqxYjbiFG2BkQ4c3Ii+GhMCLwMd/EF
-	 B3Q1LJhlJE0Nw8gj1JuFQSoBz3YIGr0ZtTxSo5NBRSSepTtU5GpnkBesR1EBRD42WFA==
+	t=1797875141;
+	b=yf+hjsknR5jY7JHTG3Brh/J95WThW4ihIZhuBGwCVFYOAJ7pOPw10aUOxTEoqStZEA1J
+	 wH9iyxQQvSSmC9NS+mNVbyU7QIJfUyvzPr6JARKcupB/7gJqTjzVNb33gysObTwLZMY0f
+	 Fbr8g3+z/lTwYmn2099/s3TIz+angUBkxktEgPcNOyxvYw60CCrg78XeuntFLccjiNGiV
+	 G/adcJ1hZ/Wlv2h0b4flNPiA+hpVH/WFKv0ax8eAHZ6LnWesb48NH7MPHpAAdZHBnBwlz
+	 nhq6etPnSdzccpL8U1a1eCR/it4Nqf41b6TKcMZHSFVXavTXoCXRvPKuVq1KuHoa+bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875139;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875141;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=2pwxSK8Xyi41REE3TwopEZrnzARUkn3Z0QmdIU4K91U=;
-	b=TAs2tKWF39oEWKXzTcrgAuo7rTR4ZEpkqmIYmH1RkimCz8xnbmWsEJtJveukdsnz93Ny
-	 6TMHMOSmgPy1NAcQxZAf7ZPnJq4bZlQlrikA8BYNmstF/otYRTkPJH9fuZO0RvflilFoE
-	 DkEGi6KCzsRDI0ocfzhm65UakIavbc/xBWA+a0olaJgRF57aDXcAmzpIiiGepmUAK9viN
-	 G1HKxgVgzHIWoTBamQK3+gOHgoSFUrgjQHVv4LoSTjPAjIFf/4Nq7bCSW2dAzpEsivpDp
-	 qSDOwYXiAkYJckd/QjlqfTTwhaKNnDCas6MofHsjJpsuPUur/+UlpiZ70Op61PhtFFw==
+	bh=YHg41wCNoCSkwgTKTmd1f4sxAfYc8HT1PGeej75zj/Y=;
+	b=MdJqNqiYWOLcd4RJuEufclpIhndT7aGLI1RYcC72a9wJCclTl7X2S6wQx4OdD4dkzhZK
+	 49NCnuUWenzKntlvH7vca6m0xViUuyzYmAuytKtRxMDpULeu+2GTfw+K6XNAe1oyyAZgH
+	 DK+yl8uzbHrOTVlDzHTlHSleYvwdyVdP9hEybJoTSvfn6kGNMSD/RUQPEVq5msqmnQ5W3
+	 P4IuCWH/EGZtGWO8U6Q8G0qEWye7uhNHvglvW2M83AEQtUWEEoWax0m7WsyWeAhqISgSQ
+	 IQvTxS5t9AtW6J5s44AWGCmJOopbopwOVL4YkOVwgEOY7LQxwrx+4V/dc4BMJbUImHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJ0Nxdib;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EErafI3Y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92423608A0E4;
-	Mon, 21 Dec 2026 17:45:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 728E5608A243;
+	Mon, 21 Dec 2026 17:45:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJ0Nxdib
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 331FE1F000DB;
-	Mon, 21 Dec 2026 17:45:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EErafI3Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 175471F00AC4;
+	Mon, 21 Dec 2026 17:45:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875139;
-	bh=2pwxSK8Xyi41REE3TwopEZrnzARUkn3Z0QmdIU4K91U=;
+	s=k20260515; t=1797875141;
+	bh=YHg41wCNoCSkwgTKTmd1f4sxAfYc8HT1PGeej75zj/Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WJ0Nxdib2T04xcSIYa1RxmuPbOpq7V/4avC7E+sTXXAr4+1jyAF8edG59ViRZE8ox
-	 R/b55HFGL92XK7EJIlY6uRK1CMG1R2D6YUBHdIuytd/Qd0hu7TtXEBAReYQ0GYspNp
-	 O5+lKVsl9nW0Q82crrMjBaXPwb/7c2IkTavQ7s1p7gPn+kbIJ1ayUD/G60NLKU7rTB
-	 tGUo0mcwZM+2fWIUBf/+gl4ghP1oqIA1zOxs817uVzSg9K6jVB1yNDP2hor6T133wF
-	 7KEr5q84C1ZEwVeTIUwMtq+TQZrz0XV8za1mjpj4NduESEnkHrRzDBtmuZxLLa7uPF
-	 kVRACZUqk2SzA==
+	b=EErafI3YB9m8JepJ0baplD1JZk4f8GraMsnZAfaIBYvX6rRHw1Q7p33UIY7nYABdB
+	 H4Mg5bNhIa1NFNcxY5ln903ukmFD1lDrUQoknxibc19gKPHP2KwVxiptp/spAooleT
+	 Obi77/KaEt7FAxFa/5JBk1NMSj4f/429eKzeRTdQuaA6DPkaOweYD+HXxpnrpEK9+k
+	 LZ8plqs8ZAwybNBcbx7D2MfDQDcmx4EFtP4xVqz8V0fpE7MZWlgURTyw3QM1lpg8C4
+	 c4/q0Cg6ll8X36W9nELuS2GSJEXULY+0aiJw9OaYNpC8dQNULJmOVkIouBu+a4CuPg
+	 +a62yAsaVThHg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ping-Ke Shih <pkshih@realtek.com>,
+Cc: Dmitry Antipov <dmantipov@yandex.ru>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	erazor_de@users.sourceforge.net,
+	jikos@kernel.org,
+	benjamin.tissoires@redhat.com,
+	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] wifi: rtw89: 8852b: update default value for ANA SWR
-Date: Mon, 21 Dec 2026 12:06:18 -0500
-Message-ID: <20261221171316.1184659-1063-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] HID: roccat: fix device access in roccat_release()
+Date: Mon, 21 Dec 2026 12:06:19 -0500
+Message-ID: <20261221171316.1184659-1064-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,326 +73,287 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ping-Ke Shih <pkshih@realtek.com>
+From: Dmitry Antipov <dmantipov@yandex.ru>
 
-[ Upstream commit 0bd0557aefe635e5ffaeca86631362818aa86098 ]
+[ Upstream commit b0a42af46363b65d6e5018d971189c4882d689c3 ]
 
-The RTL8852BE randomly card drops on certain platforms. Adjust ANA_SWR
-behavior by compensation parameters to stabilize the switching regulator
-output to prevent unwanted drop.
+In roccat_release(), access the device using file-specific
+reader data rather than global array, thus preventing the
+case when original device was disconnected and a new device
+has connected using the same slot indexed by minor number.
 
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20260909070004.35353-15-pkshih@realtek.com
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/patchset/20260902094551.200587-1-dmantipov@yandex.ru?part=2
+Signed-off-by: Dmitry Antipov <dmantipov@yandex.ru>
+Signed-off-by: Benjamin Tissoires <bentiss@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `0bd0557aefe6` to the checked-out **Linux
-v7.3.6** tree. The rtw89 maintainer reports intermittent loss of the
-RTL8852BE card on certain platforms. This tree contains the exact
-regulator-setting code the patch changes. The patch applies cleanly, and
-the patched driver object compiles. The main regression risk is that
-RTL8852BU shares the same power callbacks, while the report names only
-RTL8852BE. [Original submission](https://lore-kernel.gnuweeb.org/linux-
-wireless/20260909070004.35353-15-pkshih%40realtek.com/)
+I found enough to decide: the fix applies cleanly here, the HID
+maintainer took it on its own, and the author has already sent it to
+stable for older trees. Writing up the analysis.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** `wifi: rtw89: 8852b` identifies the chip driver. The
-  action is “update,” and the stated purpose is to prevent card drops by
-  changing the analog switching regulator’s default compensation.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Ping-Ke Shih
-  <pkshih@realtek.com>` and `Link:
-  https://patch.msgid.link/20260909070004.35353-15-pkshih@realtek.com`.
-  There is no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`,
-  `Acked-by`, or stable `Cc` trailer.
-- **1.3 Record:** The author attributes random RTL8852BE card drops on
-  certain platforms to regulator behavior. The message identifies
-  neither a platform model nor a kernel version and gives no reproducer,
-  trace, or measurements. [Patch message](https://patch.msgid.link/20260
-  909070004.35353-15-pkshih@realtek.com)
-- **1.4 Record:** This is a hardware reliability fix beneath a neutral
-  subject. The author explicitly identifies an existing user-visible
-  failure and the hardware setting intended to correct it.
+**Step 1.1:** Subsystem is `HID: roccat:`. The verb is "fix". The
+claimed intent: `roccat_release()` should find the device through the
+file's reader rather than through the global `devices[]` array.
 
-### Phase 2 — Diff
+**Step 1.2:** Tags:
+- Reported-by: Sashiko (sashiko-bot, an AI review bot)
+- Link: the sashiko.dev review of the v1 series, part 2
+- Signed-off-by: Dmitry Antipov (author) and Benjamin Tissoires (HID
+  maintainer)
+- No Fixes:, Cc: stable, Tested-by or Reviewed-by.
 
-- **2.1 Record:** `reg.h` changes by `+1/−1` and `rtw8852b.c` by
-  `+1/−4`, totaling **2 insertions and 5 deletions**.
-  `rtw8852b_pwr_sps_ana()` is the only function modified.
-- **2.2 Record:** The header hunk replaces `RTL8852B_RFE_05_SPS_ANA`
-  (`0x4A82`) with `RTL8852B_DEFAULT_SPS_ANA` (`0x4F42`). The function
-  hunk removes the efuse RFE-type check. Previously, type 5 received
-  `0x4A82` and other types skipped this write. Afterward, every
-  invocation writes `0x4F42` to `R_AX_SPS_ANA_ON_CTRL2` at `0x0228`.
-  [Local register definition](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/reg.h:267) · [Local
-  helper](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/rtw8852b.c:356)
-- **2.3 Record:** The mechanism is hardware regulator compensation. The
-  driver uses its existing 16-bit register accessor at the existing
-  point in the power sequence.
-- **2.4 Record:** The implementation matches the stated intent and
-  introduces no allocation, locking, ABI, or error-path changes. Source
-  inspection establishes the address, width, value, and scope of the
-  write. Electrical behavior across board variants requires hardware
-  evidence.
+**Step 1.3:** The bug: when a device is unplugged while its file is open
+and a new device takes the same minor slot, `release()` works on the new
+device. The commit text does not mention that, without slot reuse,
+`devices[minor]` is NULL after a disconnect. Release then takes the
+`-ENODEV` path, which leaks the reader and the whole `roccat_device` and
+prints a `pr_emerg`. I confirmed that from the code (Phase 2).
 
-### Phase 3 — Git history
+**Step 1.4:** It is labelled as a fix. In practice it also fixes a
+memory leak that happens every time a device is unplugged while open.
 
-- **3.1 Record:** Blame attributes the helper, type-5 guard, register
-  definition, and old value to `3ef60f44830a`, first present in mainline
-  v6.10. Commit `2c1fc7c24cd4`, first present in v6.11, put the calls at
-  their current power-on and power-off sites to restore the setting
-  across suspend/resume. Both are ancestors of local `HEAD`. This dates
-  the code. The first release to exhibit card drops is unknown.
-- **3.2 Record:** The candidate has no `Fixes` target. The original
-  type-5 change documents different external components on that module.
-  This is a concrete reason to account for board variation when
-  assessing the new default.
-- **3.3 Record:** The two-file history includes `baef3d5d96d2`, another
-  type-5 adjustment. Its diff changes the **digital** regulator at
-  `0x0400`. The candidate changes the **analog** regulator at `0x0228`.
-  The candidate was submitted in a series and can be applied
-  independently.
-- **3.4 Record:** The local `MAINTAINERS` file names Ping-Ke Shih as the
-  rtw89 maintainer. He also authored the original analog setting and its
-  resume correction. His neighboring September 9 commits concern other
-  changes, including RTL8851B calibration and firmware scan information.
-  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:23044)
-- **3.5 Record:** No missing prerequisite was identified. The register,
-  write accessor, helper, and both power callbacks exist locally.
-  Applying and compiling this patch alone confirmed source-level
-  independence.
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list evidence
+**Step 2.1:** One file, `drivers/hid/hid-roccat.c`, +4/−9, all in
+`roccat_release()`. A small, surgical change.
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID to **v1, patch
-  14/15**. `b4 dig -a` found only v1. The archived thread has zero
-  direct replies to patch 14. The series-level maintainer reply records
-  application to `rtw-next` and gives no hardware test result,
-  objection, or stable nomination. [Original posting](https://patch.msgi
-  d.link/20260909070004.35353-15-pkshih@realtek.com) ·
-  [Thread](https://lore-kernel.gnuweeb.org/linux-
-  wireless/20260909070004.35353-11-pkshih%40realtek.com/T/)
-- **4.2 Record:** The maintainer sent the patch to `linux-
-  wireless@vger.kernel.org`, copying `dian_syuan0116@realtek.com`,
-  `echuang@realtek.com`, `phhuang@realtek.com`, and
-  `kevin_yang@realtek.com`. The thread provides no independent review or
-  test endorsement for patch 14.
-- **4.3 Record:** The `Link` points to the submission itself. The author
-  reports the card loss directly. I found no separate report
-  establishing affected models, user count, recovery procedure, or
-  frequency.
-- **4.4 Record:** The cover letter groups firmware and hardware updates
-  with unrelated MLO and Coverity changes. Patch 13 concerns RTL8851B
-  calibration and patch 15 concerns a PHY report register. Neither
-  supplies anything needed to apply or compile patch 14. [Series
-  thread](https://lore-kernel.gnuweeb.org/linux-
-  wireless/20260909070004.35353-11-pkshih%40realtek.com/T/)
-- **4.5 Record:** Stable-list mirror searches for the exact subject and
-  for `8852be` with `switching regulator` returned no matches. The same
-  exact-subject search on the wireless list found the posting. I found
-  no stable-specific nomination, objection, or technical reason to omit
-  the fix.
+**Step 2.2:** Before the fix, release took `devices_lock` and looked up
+`devices[iminor]`:
+- If the slot was NULL: `pr_emerg`, return `-ENODEV`. The reader was not
+  removed or freed, and `open` was never decremented.
+- Otherwise it used whatever device was in the slot.
 
-### Phase 5 — Code semantics
+After the fix:
+- It uses `reader->device`, which `roccat_open()` always sets.
+- It does `list_del` under `readers_lock` and frees the reader.
+- It then takes `devices_lock` to decrement `open`, and either does
+  `hid_hw_close` or calls `roccat_free_device()`.
 
-- **5.1 Record:** The affected function is `rtw8852b_pwr_sps_ana()`. The
-  other hunk changes its constant.
-- **5.2 Record:** It has two direct callers, `rtw8852b_pwr_on_func()`
-  and `rtw8852b_pwr_off_func()`. Both call it at the start of the chip
-  power sequence. The 8852B operations table registers both callbacks.
-  [Power-on call](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/rtw8852b.c:390) · [Power-off
-  call](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/rtw8852b.c:519) · [Operations
-  table](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/rtw8852b.c:885)
-- **5.3 Record:** The helper’s sole callee is `rtw89_write16()`, which
-  dispatches through `rtwdev->io->write16`.
-  [Accessor](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/core.h:8120)
-- **5.4 Record:** RTL8852BE PCI probe calls `rtw89_chip_info_setup()` →
-  `rtw89_mac_pwr_on()` → `rtw89_mac_power_switch()` → chip power-on
-  callback. Normal mac80211 start also reaches it through
-  `rtw89_core_start()` → `rtw89_mac_preinit()`. Core stop reaches the
-  power-off path. The driver programs the regulator during ordinary
-  device operation. [PCI probe](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/pci.c:4817) · [Core
-  start](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/core.c:6658) · [MAC
-  dispatch](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/mac.c:1521)
-- **5.5 Record:** A driver-wide search found this helper as the sole
-  writer using the `R_AX_SPS_ANA_ON_CTRL2` symbol. The adjacent digital-
-  regulator helper has its own RFE-specific settings. The RTL8852BE and
-  RTL8852BU bindings both select `rtw8852b_chip_info`, so the patch
-  changes behavior on both buses. [PCI binding](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/rtw8852be.c:73) · [USB
-  binding](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/rtw8852bu.c:31)
+**Step 2.3:** This is a logic and lifetime bug, with a resource leak as
+a side effect. Since 2010, `roccat_disconnect()` has set `devices[minor]
+= NULL` (commit e6fa47af5542d only moved that line). So the `else
+roccat_free_device()` branch in release could never run, and every
+"unplug while open, then close" leaked the device and the reader. If the
+slot is reused, the closing file instead decrements the **new** device's
+`open` count, unlinks its reader while holding the new device's lock,
+and can call `hid_hw_close` on the new device while it is still open. A
+reachable sequence follows from the code:
 
-### Phase 6 — Local-tree applicability
+1. A is open, then unplugged.
+2. B plugs in at the same minor, and B is opened (`open = 1`).
+3. A's file is closed, which drops B's `open` to 0.
+4. B is unplugged. Disconnect sees `open == 0` and frees B while B's
+   file is still open.
+5. Any read or poll on B's file is then a use-after-free.
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The Makefile independently gives `7.3.6`. The checked-
-  out helper still contains the type-5 guard and `0x4A82` write.
-- **6.2 Record:** `git apply --check --verbose` accepted both hunks. The
-  local `rtw8852b.c` blob exactly matches the upstream preimage. The
-  header differs elsewhere, but its hunk applies without adjustment. I
-  applied the patch to temporary copies and compiled `rtw8852b.o`
-  against the checkout’s configured kernel headers.
-- **6.3 Record:** The local code and path-limited history show the
-  earlier resume and digital-regulator fixes. Neither implements the new
-  analog default. The two target files match `HEAD` after verification.
+**Step 2.4:** The fix is obviously correct:
+- `reader->device` is always valid while the file is open, because
+  `open` is at least 1 for this reader, so neither disconnect nor
+  another release can free the device.
+- There is no new lock nesting: `readers_lock` is taken and dropped
+  before `devices_lock`.
+- `exist` and `open` are still read and changed under `devices_lock`,
+  the same lock `disconnect` uses.
+- The free path now runs only for a device that is no longer in
+  `devices[]`, so open, ioctl and report_event cannot reach it.
 
-### Phase 7 — Subsystem
+Regression risk is very low.
 
-- **7.1 Record:** **PERIPHERAL** by scope. This is chip-specific code in
-  the Realtek rtw89 wireless driver. The relevant local configurations
-  are `CONFIG_RTW89_8852BE` and `CONFIG_RTW89_8852BU`.
-  [Kconfig](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/Kconfig:91)
-- **7.2 Record:** The 20 most recent local rtw89 history entries include
-  active USB, firmware, coexistence, and power-management work. Line
-  blame separately establishes that the analog setting predates those
-  changes.
+## Phase 3: Git history
 
-### Phase 8 — Impact and risk
+**Step 3.1:** Blame shows the lookup in `roccat_release()` comes from
+206f5f2fcb5ff (2010, the original driver). The `devices[minor] = NULL`
+in disconnect came with e6fa47af5542d (v2.6.39). The bug is present in
+every tree.
 
-- **8.1 Record:** The reported beneficiaries are RTL8852BE users on
-  affected platforms. The implementation also reaches RTL8852BU and all
-  RFE types using those callbacks. A corresponding USB failure or
-  benefit is unverified.
-- **8.2 Record:** The register programming runs on the verified probe
-  and power paths. The author describes the **drop** as intermittent.
-  Its precise trigger and rate are unknown. I found no evidence of an
-  unprivileged action that reliably induces it.
-- **8.3 Record:** **HIGH for affected users.** Losing the wireless card
-  interrupts use of that adapter. The report establishes a device-
-  availability failure and gives no evidence of a kernel crash,
-  corruption, or security impact.
-- **8.4 Record:** **High benefit on affected machines, low integration
-  risk, and residual hardware risk.** Two small hunks implement the
-  maintainer’s correction through an existing register write. The
-  material uncertainty is how the new default behaves on previously
-  unprogrammed RFE types and on USB hardware.
+**Step 3.2:** There is no Fixes: tag. In effect it fixes 206f5f2fcb5f,
+which is in this tree.
 
-### Phase 9 — Stable decision
+**Step 3.3:** Related commits:
+- d76994443eed0 (locking in connect/disconnect) and bbff0ccbff360 (free
+  buffered reports) are already in this tree.
+- Mainline later added 6569d814fa493 (atomic `exist`), be90794d15c6b
+  (kref) and 8343dd786b472 (poll locking). None of them has a Fixes: tag
+  pointing at this commit.
 
-- **9.1 Record:** The case for inclusion is the maintainer-reported loss
-  of a working adapter, the matching local power sequence, the narrow
-  change, and successful standalone application and compilation. The
-  case for caution is the broader hardware scope and lack of published
-  before-and-after hardware results.
-- **9.2 Record:** The six requested checks are below. The local stable
-  rules explicitly include hardware quirks among qualifying user-visible
-  fixes. [Stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+**Step 3.4:** Dmitry Antipov wrote the whole roccat hardening series.
+Benjamin Tissoires, the HID maintainer, applied this patch.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **FAIL** on hardware-test evidence |
-The register operation matches the maintainer’s description and
-compiles. No available result verifies card-drop prevention on hardware.
-|
-| Fixes a real user-visible bug | **PASS** | The rtw89 maintainer
-reports intermittent RTL8852BE card loss. |
-| Important issue | **PASS** | The affected user loses use of the Wi-Fi
-adapter. |
-| Small and contained | **PASS** | Two insertions and five deletions
-across one constant and one chip-specific helper. |
-| No new feature or API | **PASS** | Only the regulator value and the
-condition for writing it change. |
-| Applies to this checkout | **PASS** | Both hunks apply cleanly and the
-patched driver object builds. |
+**Step 3.5:** No prerequisites. `git apply --check` on v7.3.6 succeeds,
+and the surrounding code is the same as in mainline.
 
-- **9.3 Record:** The qualifying category is a **hardware workaround**
-  for an existing supported device.
-- **9.4 Record:** The reported device loss warrants the localized power-
-  setting correction in v7.3.6. The recommendation rests on the
-  maintainer’s report, the verified local call paths, and the clean
-  backport. Hardware efficacy remains the qualification on that
-  recommendation.
+## Phase 4: Mailing list
 
-### Verification
+**Step 4.1:** `b4 dig -a` shows v1 to v6 of the series. The applied
+version is v5 2/3 (20260929065743.134635-3). Benjamin applied only 2/3
+("I took this one") and dropped 1/3 because of Sashiko concerns about
+that patch. Applying this one by itself shows the maintainer considers
+it standalone.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject on named upstream refs with file-limited
-Git searches. `git show` verified the author, commit body, and complete
-trailers. The matching project directory had no memory index. |
-| 2 | `git show --numstat --patch` verified both hunks and line counts.
-Local source searches confirmed the register address, old constant,
-guard, and write width. |
-| 3 | Range-limited `git blame`, historical `git show`, and `git merge-
-base --is-ancestor` dated the old setting and both call sites. Path-
-limited file, function-name, and author histories plus `MAINTAINERS`
-established the related changes and authorship. A subsequent upstream
-search of the two files found no correction to the new constant. |
-| 4 | `b4 dig -c`, `-a`, `-w`, and `-m` identified the exact posting,
-v1, recipients, cover letter, and replies. Direct lore web requests
-returned HTTP 403. The downloaded b4 thread and public mirror supplied
-the messages. A local `lei` attempt failed on temporary storage, and a
-direct stable archive query returned 404. The mirror explicitly reported
-no search results and returned the known wireless posting as a positive
-control. |
-| 5 | Semcode was unavailable. `rg` and direct source reads traced the
-helper, callers, MAC dispatch, probe/start/stop paths, I/O accessor, and
-PCI/USB bindings. An initial lookup included a nonexistent `hci.h` path.
-The accessor was verified in `core.h`. |
-| 6 | `git describe`, `git rev-parse`, Makefile inspection, blob
-comparison, `git diff`, and `git apply --check` verified the target and
-applicability. Sandbox startup and the first isolated build attempt
-encountered exhausted `/tmp` inodes. The retry used workspace temporary
-storage and produced an x86-64 relocatable `rtw8852b.o`. The checkout’s
-`.config` disables rtw89, so this was an explicit object build. |
-| 7–8 | Read the rtw89 Kconfig, Makefile, bindings, and 20-entry
-subsystem history. Compared the actual shared-code scope with the
-narrower device named in the submission to assess benefit and regression
-risk. |
-| 9 | Checked the local stable rules against the verified diff, history,
-archive, and build result. **Unverified:** affected platform models and
-user count, first occurrence of the drops, exact trigger, electrical
-measurements, and runtime results across PCI/USB and RFE variants. |
+**Step 4.2:** The Sashiko review of v1 2/2 flagged "[Critical] Pre-
+existing logic flaw: `roccat_release()` incorrectly looks up the device
+via the global `devices` array … can corrupt the readers list and
+incorrectly alter the open count of the new device". Jiri Kosina
+replied: "I believe the issues that Sashiko pointed out with 2/2 are
+real". Sashiko's review of this patch (v2 2/4) found only pre-existing
+issues and nothing new.
+
+**Step 4.3:** The syzbot reports (d632e93ffcd1452bc61e,
+c492a9e154f81127551f) are KASAN use-after-frees in `roccat_open` and
+`roccat_disconnect`. All their crashes were on kernels without
+d76994443eed0, and the linux-next retest on 2026-10-04 showed no crash.
+So they are not attributable to this commit, and this tree already has
+d769.
+
+**Step 4.4:** It is part of a series, but it stands alone. The later
+kref and atomic patches are separate hardening.
+
+**Step 4.5:** The author posted "[PATCH 5.10/6.1/6.12 1/4] HID: roccat:
+fix device access in roccat_release()" to stable on 2026-11-24, as the
+first patch of their stable series.
+
+## Phase 5: Semantic analysis
+
+- `roccat_release()` is the `.release` file operation for
+  `/dev/roccat*`. It runs on every close.
+- Ten roccat sub-drivers use `roccat_connect()` and
+  `roccat_disconnect()`; disconnect runs from each driver's remove on
+  unplug.
+- Triggers: unplug while open (common for roccat-tools' event daemon, or
+  USB reset), or replug at the same minor. uhid can also create these
+  devices.
+- The same lookup-by-minor pattern is still in `roccat_ioctl`, but there
+  it is harmless because it does not change any state.
+
+## Phase 6: Local tree
+
+- The tree is v7.3.6.
+- The buggy code is present, with exactly the pre-image of the patch.
+- The patch applies cleanly.
+- The fix is not in this tree. It first appears in mainline in v7.4-rc1,
+  so newer trees have it.
+
+## Phase 7: Subsystem
+
+HID driver for Roccat peripherals. Peripheral criticality, but the
+hardware is widely used consumer gear. The subsystem has been actively
+hardened recently.
+
+## Phase 8: Impact and risk
+
+**Who is affected:** users of Roccat devices.
+
+**Trigger:** unplugging the device while its char device is open, a
+common action, with or without replug.
+
+**Failure modes:**
+- A memory leak of `roccat_device` (up to 16 buffered reports) plus a
+  KERN_EMERG console message on each such unplug.
+- When the slot is reused: corrupted open counts, unbalanced
+  `hid_hw_close`, and a possible use-after-free of the second device.
+
+Severity is medium to high.
+
+**Risk:** 11 changed lines and obviously correct. Very low risk with
+clear benefit.
+
+## Phase 9: Synthesis
+
+**For backporting:**
+- Fixes a real lifetime bug that has existed since 2010: a leak, plus
+  wrong-device state changes that can lead to a use-after-free.
+- Tiny.
+- Applied by the maintainer as a standalone patch.
+- Another HID maintainer (Jiri Kosina) agreed the issue is real.
+- The author has already sent it to stable for older trees.
+- Applies cleanly here.
+
+**Against:** the report came from an AI review rather than a user crash
+report, and there is no Tested-by.
+
+**Stable rules:**
+1. Obviously correct: PASS.
+2. Fixes a real bug: PASS.
+3. Important: PASS (leak on a common path, potential use-after-free).
+4. Small: PASS (+4/−9).
+5. No new features: PASS.
+6. Applies to this tree: PASS.
+
+**Exception categories:** none apply.
+
+## Verification
+- [Phase 1] Read the commit message and tags with `git log -1
+  b0a42af46363b`. Reported-by is Sashiko; there is no Fixes: tag.
+- [Phase 2] Read `drivers/hid/hid-roccat.c` in v7.3.6. Disconnect sets
+  `devices[minor] = NULL`, so the release lookup returns NULL (leak and
+  `pr_emerg`) or a reused slot.
+- [Phase 3] `git blame`: the release code dates from 206f5f2fcb5ff
+  (2010) and the NULL assignment from e6fa47af5542d (v2.6.39).
+- [Phase 3] `git merge-base --is-ancestor`: d76994443eed0 and
+  bbff0ccbff360 are in this tree; b0a42af46363b is not. b0a42af46363b is
+  first in v7.4-rc1.
+- [Phase 3] There are no Fixes: references to b0a42af in `origin/master`
+  under `drivers/hid/`.
+- [Phase 4] `b4 dig -a`: series v1 to v6. The v5 thread shows Benjamin
+  applying only 2/3.
+- [Phase 4] v1 thread: Sashiko's "Critical pre-existing" finding and
+  Jiri Kosina's "issues … are real".
+- [Phase 4] syzbot pages: the crash kernels 93f51579e7df and
+  f6e7b42bf05b lack d769.
+- [Phase 4] lei: found the author's posting "[PATCH 5.10/6.1/6.12 1/4]"
+  of this fix to stable@ (2026-11-24).
+- [Phase 6] `git apply --check` on v7.3.6: applies cleanly.
+- UNVERIFIED: I did not compile or runtime-test the patch on this tree.
+  The change uses only existing symbols.
+
+The fix is small and obviously correct. It closes a leak that has
+existed since 2010, plus wrong-device refcounting on slot reuse, in code
+present in this tree, and it applies cleanly.
 
 **YES**
 
- drivers/net/wireless/realtek/rtw89/reg.h      | 2 +-
- drivers/net/wireless/realtek/rtw89/rtw8852b.c | 5 +----
- 2 files changed, 2 insertions(+), 5 deletions(-)
+ drivers/hid/hid-roccat.c | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw89/reg.h b/drivers/net/wireless/realtek/rtw89/reg.h
-index 53d0c8e92831d..43987b79cd5d3 100644
---- a/drivers/net/wireless/realtek/rtw89/reg.h
-+++ b/drivers/net/wireless/realtek/rtw89/reg.h
-@@ -265,7 +265,7 @@
- #define R_AX_SPSANA_ON_CTRL1 0x0224
+diff --git a/drivers/hid/hid-roccat.c b/drivers/hid/hid-roccat.c
+index 5deb6da8d4f74..b3e69c79c4b43 100644
+--- a/drivers/hid/hid-roccat.c
++++ b/drivers/hid/hid-roccat.c
+@@ -211,24 +211,19 @@ static int roccat_open(struct inode *inode, struct file *file)
  
- #define R_AX_SPS_ANA_ON_CTRL2 0x0228
--#define RTL8852B_RFE_05_SPS_ANA 0x4A82
-+#define RTL8852B_DEFAULT_SPS_ANA 0x4F42
- 
- #define R_AX_WLAN_XTAL_SI_CTRL 0x0270
- #define B_AX_WL_XTAL_SI_CMD_POLL BIT(31)
-diff --git a/drivers/net/wireless/realtek/rtw89/rtw8852b.c b/drivers/net/wireless/realtek/rtw89/rtw8852b.c
-index 356623341f65f..c3c53a6b81191 100644
---- a/drivers/net/wireless/realtek/rtw89/rtw8852b.c
-+++ b/drivers/net/wireless/realtek/rtw89/rtw8852b.c
-@@ -355,10 +355,7 @@ static const u8 rtw89_btc_8852b_bt_rssi_thres[BTC_BT_RSSI_THMAX] = {50, 40, 30,
- 
- static void rtw8852b_pwr_sps_ana(struct rtw89_dev *rtwdev)
+ static int roccat_release(struct inode *inode, struct file *file)
  {
--	struct rtw89_efuse *efuse = &rtwdev->efuse;
+-	unsigned int minor = iminor(inode);
+ 	struct roccat_reader *reader = file->private_data;
+-	struct roccat_device *device;
 -
--	if (efuse->rfe_type == 0x5)
--		rtw89_write16(rtwdev, R_AX_SPS_ANA_ON_CTRL2, RTL8852B_RFE_05_SPS_ANA);
-+	rtw89_write16(rtwdev, R_AX_SPS_ANA_ON_CTRL2, RTL8852B_DEFAULT_SPS_ANA);
- }
+-	mutex_lock(&devices_lock);
++	struct roccat_device *device = reader->device;
  
- static void rtw8852b_pwr_sps_dig_off(struct rtw89_dev *rtwdev)
+-	device = devices[minor];
+-	if (!device) {
+-		mutex_unlock(&devices_lock);
+-		pr_emerg("roccat device with minor %d doesn't exist\n", minor);
++	if (WARN_ON(!device))
+ 		return -ENODEV;
+-	}
+ 
+ 	mutex_lock(&device->readers_lock);
+ 	list_del(&reader->node);
+ 	mutex_unlock(&device->readers_lock);
+ 	kfree(reader);
+ 
++	mutex_lock(&devices_lock);
++
+ 	if (!--device->open) {
+ 		/* removing last reader */
+ 		if (device->exist) {
 -- 
 2.53.0
 
