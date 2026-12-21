@@ -1,63 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873391;
-	b=X99CXkG9gJiwksQj+Yy5eDKNTgVDBYXB/44qZ+swGFp1+sBVqUEr7o2u4161Thj4ynXI
-	 P2fDcMG+KEtqebTVbnFtOggSH1gxWx7ujaeeTCv7KnTdjFqzzu2qSB6qLEIExrV6CvJ57
-	 L5yGv2Vp9BJpXJmZZLkhnVV0/2DQAZJMzk7L+2xKaFJLSa1lgCbox2QStxG4O/6YWGJZ7
-	 K7ykGR40Ozg8tsoozGqhtQNIwTKm+ww/RQVzbHoR0uF0wEtybGNeD88jpK/swTnxAeteK
-	 f9+GN/g1GmFXWQRc9Mx+EyfwGJvWOqyUv4P86TBWAbYYjDZzPlL7GnAL8jttOzaT4PQ==
+	t=1797873393;
+	b=iufDdYcfLZD/M7REa9FAL1q9ggluNqMEVzXp7IWXoTt2Vtf1n4wuQcBGJ3GdCLvs12Du
+	 IIj5GATgvxEFwGFCPTsjEvVwIiJMe4XWkaKR45u9t5WUF7y+PKuQickM6ICNTKDZDz5PE
+	 vTLWS5weej7FclddJHQ86cbUXTyeAnVSqHIOsF2Swq9Kr+b5dCSYFEsW9UGL0IbUztIDl
+	 igJFJWiGXEpC5ENakbET3PFmmrdgRwwq1klm48hoVjLQqwF5jZpUlNbxzSTPr2HbRniTK
+	 IXbrLaQPsDMRQFx4xWZHSO8QK2h5VudV6SV3FkJdgnpzuQa2BpFteN1GpPm1y3NRXIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873391;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873393;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=UjLHAbHUIj5vEMluWnpBXD9T2rOyuocBpAx5Iu+Dcfs=;
-	b=i3qDBX5N+2j0kK2KOq4SJGq05uzaTYXZOkdeulv32CBeRYJmzKo8kgWyVy7Ggm+IeMIW
-	 XR+nocPayMMDhnNvzPlNbhU8G0PjNOGWHsnOBRbcuOwKcfbjiq74t1rMZ3fP89QPRcUsT
-	 t3i8JnP2TO0FZbsxp9j406owQ7D3qV3yXIkXxwDevxnU4ttQENIqd8UaQ5XEYqExLd/+l
-	 16qTg9ukC+Hum2QfX3x58PATZBWnXYYubdYLRG5rLw26mI5grEuF7V76e4yq9EyrHNl+g
-	 wdkYhwQpImTsKE2yW/A70cmKrxTNqpSMdAEQUTQj6XLMOne5s9/fFz9pFyf+CVexXsQ==
+	bh=z97b9WtVPB+UxkrB5HputVk5u4MrSzT89YhuAMtdl6A=;
+	b=xmQKAznz/moTwTpG3Z+Px1uDBDMYuAr+IJi0mvzoWXLjUIyzN3Qo5LcdYEcorORS/9A6
+	 D/6zFUDXiQFI55jfhK693LBggDPHiZlWX169JgBn3zoNA4/3xK88gkboQvT85LixFHQv/
+	 EZesWflIi8tdpd45SpnxJ/81PRdcYfmt1xiNNygr5X0nEhSAB5wT2rSYOBetAFqmwewe7
+	 9PNrVhwp0EME66jNVd9kND5pLIoDhrpu9iGpzkX2Z07zSe0MUP7ZRYFtPgjrh0LW0LIPT
+	 A6uKOIWVfWmbhsUSjMz2IisUaGn/s+fpFPX9RgMxI+yT9PS8mepSzgpE/jlXCaPkExw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="e0Rh/d3a";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LXH3xdQ0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BE45607961B;
-	Mon, 21 Dec 2026 17:16:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 477796079630;
+	Mon, 21 Dec 2026 17:16:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e0Rh/d3a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAEFB1F000E7;
-	Mon, 21 Dec 2026 17:16:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LXH3xdQ0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 991161F000D9;
+	Mon, 21 Dec 2026 17:16:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873390;
-	bh=UjLHAbHUIj5vEMluWnpBXD9T2rOyuocBpAx5Iu+Dcfs=;
+	s=k20260515; t=1797873392;
+	bh=z97b9WtVPB+UxkrB5HputVk5u4MrSzT89YhuAMtdl6A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=e0Rh/d3aJrGXgqJKEgUoHQLSSq74MdVSqgCNDBzER1qISg3jSBxe0kp3KuC6nPg1R
-	 cBfXCJKaFQTOq8vbJXB4lLNxLItOKOZAihOyYKmtGGkbu9kCYRrteaaw3i/DksP74c
-	 ldRDNNIlycl+U443wyWZJE0qdBVJi6tbyvDbumQ8Rso6ybE5/ksEKcrswBDJT/DHzO
-	 +epWDf5eTPzgCkzTlBOGFcmGw/ZEyLCZA9Ku3q1ad+6U+zG1bhpN56g/51UpeTJqwz
-	 3S+y5uPXk3ggWSgFB9CEiddSmg90RFbLKPNgfDHvIK4447wrl3LbQhabw89C31nv3W
-	 kNreMsfa8HwXQ==
+	b=LXH3xdQ0f36hqMpCTr5euOd9O7Ehy9PaALQhCBmAgCC4e6pkA5wxEXZaxmQ1Mcxa2
+	 e6UulCOADp/qnbn14y/D7JPu0W9NKwrOFDNDbZKo27CRQYzmJ4Y88WxLg6lNC7t08f
+	 8RqV3PjJVeG7O10X5nFl1HGJ7z+Kw9z5dt0zUlcdR5FFudkkdPuLVC41fQgOsiKZa5
+	 TYtGrOiGp0L7mmG3O19lYPXFtESnTAfIJavufBMfzqgLQzYP7tmxv+fD3HDcG7PL8+
+	 pINiO42+4QtrM7CEol7Fb99P9zLqZ0RfCcWpzxFvaIRLJ863rdEt3wUcIl/9iVlwpj
+	 mdJol/BtoYAyA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+Cc: Rosen Penev <rosenp@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	dmaengine@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: iwlwifi: honor the per-channel 320 MHz regulatory flag
-Date: Mon, 21 Dec 2026 11:50:20 -0500
-Message-ID: <20261221171316.1184659-105-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] dmaengine: mv_xor: return descriptor to free pool on io_win failure
+Date: Mon, 21 Dec 2026 11:50:21 -0500
+Message-ID: <20261221171316.1184659-106-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,483 +70,336 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+From: Rosen Penev <rosenp@gmail.com>
 
-[ Upstream commit 01d682fdd6e3e2427841498d601bacf0f486f7c7 ]
+[ Upstream commit 5d5f4b3407d6ec86e76d094c332301135f493636 ]
 
-When support for the MCC update response version 8 was added, the API
-change was implemented only partially. That version introduced two new
-pieces of information about 320 MHz: the global capability
-REG_CAPA_V5_320MHZ_ALLOWED and a per-channel bit, BIT(12), in the
-channel flags carried by the response. Only the former was picked up.
-BIT(12) kept its previous meaning in the driver, NVM_CHANNEL_DC_HIGH,
-a leftover from old devices that nothing used, so the new bit was
-silently dropped.
+When mv_xor_prep_dma_xor() allocates a descriptor slot and then
+mv_xor_add_io_win() fails in the source-address loop, the slot
+stays on the allocated list and is never reclaimed, leaking a
+descriptor resource.
 
-The two are not equivalent, the per-channel bit can be more restrictive
-than the global capability. When that happens, cfg80211 is told that
-320 MHz is allowed, mac80211 builds a 320 MHz channel context, and the
-firmware rejects the resulting PHY_CONTEXT_CMD and asserts with
-0x200014FC.
+Return the slot to the free pool under the channel lock before
+returning NULL on failure.
 
-Rename the bit to NVM_CHANNEL_320MHZ and set NL80211_RRF_NO_320MHZ for
-the channels that don't have it, so that we cap the bandwidth at
-160 MHz instead of asserting the firmware. The bit is checked in every
-band, so that a future band that supports 320 MHz is covered as well.
-
-Assisted-by: GitHub-Copilot:claude-opus-5
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221675
-Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
-Link: https://patch.msgid.link/20260930122439.08094e4c344f.Ic0a4bf544fd6ebaf1fc62b40bf463bd289e58cf0@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Assisted-by: opencode:big-pickle
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Link: https://patch.msgid.link/20260909234924.103418-1-rosenp@gmail.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `01d682fdd6e3` to the checked-out Linux v7.3.6 tree.** Its
-iwlwifi driver can advertise 320 MHz on a channel where the firmware
-forbids it. On Intel BE200 hardware, that mismatch caused firmware
-assertion `0x200014FC` and loss of Wi-Fi connectivity. The patch applies
-cleanly. In a host-side test of the v7.3.6 parser, the restricted-
-channel case failed before the patch and passed afterward. [Local
-regulatory parser](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.c:1630) · [Hardware
-report](https://bugzilla.kernel.org/show_bug.cgi?id=221675#c2)
+**Backport `5d5f4b3407d6` to the checked-out Linux v7.3.6 tree.** Each
+failed source-window setup strands one descriptor until channel
+resources are freed. Repeated failures can exhaust the pool and prevent
+subsequent valid DMA requests from obtaining a descriptor. The patch
+applies cleanly, and a focused test confirmed that the same slot can
+serve a valid request after the error. [Local failure
+path](/home/sasha/linux-cve/drivers/dma/mv_xor.c:583) · [Upstream commit
+](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/com
+mit/?id=5d5f4b3407d6ec86e76d094c332301135f493636)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `wifi: iwlwifi`. Action verb `honor`. The
-intent is to enforce the firmware’s per-channel 320 MHz permission when
-building regulatory rules. |
-| 1.2 Tags | `Assisted-by: GitHub-Copilot:claude-opus-5` · `Closes:
-https://bugzilla.kernel.org/show_bug.cgi?id=221675` · `Signed-off-by:
-Emmanuel Grumbach <emmanuel.grumbach@intel.com>` · `Link:` [original sub
-mission](https://patch.msgid.link/20260930122439.08094e4c344f.Ic0a4bf544
-fd6ebaf1fc62b40bf463bd289e58cf0@changeid) · `Signed-off-by: Miri
-Korenblit <miriam.rachel.korenblit@intel.com>`. The commit has no
-`Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
-stable `Cc` trailer. The original mailing-list submission does identify
-the introducing commit. |
-| 1.3 Body | MCC update response **version 8** added a domain-wide
-permission and a per-channel permission. The driver read the former and
-retained the obsolete `DC_HIGH` interpretation of channel bit 12. The
-author identifies a rejected `PHY_CONTEXT_CMD` and firmware assert
-`0x200014FC`. The body gives a firmware API version, without naming a
-kernel release. |
-| 1.4 Hidden fix | The subject describes regulatory behavior. The body
-and hardware report establish the operational consequence: a normal
-connection can leave the wireless interface unusable. [Bug
-report](https://bugzilla.kernel.org/show_bug.cgi?id=221675#c0) |
+- **1.1 Record:** Subsystem `dmaengine: mv_xor`. Action verb `return`.
+  The intent is to return an allocated descriptor to the channel’s free
+  pool when source I/O-window setup fails.
+- **1.2 Record:** The commit has five trailers, in order: `Assisted-by:
+  opencode:big-pickle`, `Signed-off-by: Rosen Penev <rosenp@gmail.com>`,
+  `Reviewed-by: Frank Li <Frank.Li@nxp.com>`, `Link:
+  https://patch.msgid.link/20260909234924.103418-1-rosenp@gmail.com`,
+  and `Signed-off-by: Vinod Koul <vkoul@kernel.org>`. The commit has no
+  `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
+  trailer. The original submission does identify the introducing commit.
+  [Original submission](https://patch.msgid.link/20260909234924.103418-
+  1-rosenp@gmail.com)
+- **1.3 Record:** The author describes a source-address check returning
+  an error after slot allocation. The caller receives `NULL` and loses
+  access to the slot. The message gives no crash trace, reproducer,
+  affected release, or field report. Its “never reclaimed” wording
+  applies during channel use. Channel-resource teardown explicitly
+  drains `allocated_slots`. [Teardown](/home/sasha/linux-
+  cve/drivers/dma/mv_xor.c:647)
+- **1.4 Record:** This is an explicit resource-leak fix. Each qualifying
+  error leaves one fewer descriptor available for subsequent work.
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff and ownership
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `iwl-nvm-parse.c` **+3/−3**, `iwl-nvm-parse.h`
-**+5/−2**, `tests/nvm_parse.c` **+20/−4**. Total **+28/−9**, confined to
-one driver. The changed functions are `iwl_nvm_print_channel_flags()`,
-`iwl_nvm_get_regdom_bw_flags()`, and `test_nvm_flags()`. |
-| 2.2 Hunk behavior | The C file moves two channel-count constants into
-the private header, changes the debug label from `DC_HIGH` to `320MHZ`,
-and adds the per-channel bandwidth check. The header updates the enum
-name and documentation while retaining `BIT(12)`. The test file updates
-its copyright, adds channel index and global capabilities to each case,
-adds two 6 GHz cases, and passes those inputs to the parser. |
-| 2.3 Mechanism | This fixes a permission-check omission on the normal
-regulatory path. An absent per-channel bit now sets
-`NL80211_RRF_NO_320MHZ`. The existing global check can independently set
-the same restriction. On 6 GHz, both permissions must therefore be
-present for this helper to leave 320 MHz available. [Per-channel
-checks](/home/sasha/linux-cve/drivers/net/wireless/intel/iwlwifi/iwl-
-nvm-parse.c:1630) · [Global check](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.c:1687) |
-| 2.4 Quality and risk | The functional change is two lines and follows
-the adjacent 80 and 160 MHz checks. It can only add a restriction. Older
-MCC responses leave `allow_320mhz` false, and this checkout’s cfg80211
-already rejects 320 MHz outside 6 GHz. That bounds the effect of
-checking the channel bit in every band. [MCC capability
-decoder](/home/sasha/linux-cve/drivers/net/wireless/intel/iwlwifi/iwl-
-nvm-parse.c:1704) · [cfg80211 width validation](/home/sasha/linux-
-cve/net/wireless/chan.c:1555) |
+- **2.1 Record:** One file, `drivers/dma/mv_xor.c`, one hunk, one
+  function, **6 insertions and 1 deletion**. The only function modified
+  is `mv_xor_prep_dma_xor()`.
+- **2.2 Record:** Before the patch, `mv_chan_alloc_slot()` moves a node
+  from `free_slots` to `allocated_slots`. If a source-window check then
+  fails, preparation returns `NULL` immediately. The patch takes
+  `mv_chan->lock` with `spin_lock_bh()`, moves that node back to
+  `free_slots`, releases the lock, and returns the same `NULL`. The
+  destination check occurs before allocation.
+  [Allocator](/home/sasha/linux-cve/drivers/dma/mv_xor.c:349) ·
+  [Preparation](/home/sasha/linux-cve/drivers/dma/mv_xor.c:571)
+- **2.3 Record:** The leaked resource is a slot in a bounded per-channel
+  pool. Normal cleanup examines `completed_slots` and the submitted
+  `chain`. The failed descriptor sits on neither. Only a later
+  `mv_xor_tx_submit()` would put it on the hardware chain, and the
+  failed preparation returns no descriptor to submit.
+  [Cleanup](/home/sasha/linux-cve/drivers/dma/mv_xor.c:263) ·
+  [Submission](/home/sasha/linux-cve/drivers/dma/mv_xor.c:382)
+- **2.4 Record:** The rollback uses the allocator’s lock and reverses
+  its list move. Reuse is safe even if an earlier source was already
+  recorded. The next preparation resets `desc_command`, and each
+  accepted source sets its enable bit anew. The additional critical
+  section contains one list operation and runs only on this error path.
+  [Descriptor initialization](/home/sasha/linux-
+  cve/drivers/dma/mv_xor.c:48) · [Source programming](/home/sasha/linux-
+  cve/drivers/dma/mv_xor.c:89)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `e9b63341dc15` introduced MCC v8 decoding and read the
-global 320 MHz capability. `592fef3eb6a5` subsequently used that
-capability to prohibit 320 MHz. Both first appear in the **v6.5**
-release line and are ancestors of this checkout. `857fab1bbe89` later
-renamed the global constant from V4 to V5 while retaining bit 16. |
-| 3.2 Introducing commit | The posted patch names `Fixes: e9b63341dc15
-("wifi: iwlwifi: update response for mcc_update command")`. Inspection
-confirms that commit decoded global bit 16 without implementing the
-channel-bit check. The later global enforcement left the omission in
-place. [Original submission](https://lore.kernel.org/linux-wireless/2026
-0930122439.08094e4c344f.Ic0a4bf544fd6ebaf1fc62b40bf463bd289e58cf0@change
-id/) |
-| 3.3 File history | Relevant changes include `7a7c52645ce6` for NVM
-KUnit tests, `ad13072308f8` for MCC puncturing capabilities, and
-`7786233bffdd` for additional channels. The test infrastructure and
-parser changes are present locally. The candidate was submitted as patch
-3/5 and is independently applicable. |
-| 3.4 Author | Emmanuel Grumbach is a recurring iwlwifi contributor. His
-local history includes `a94f50d95ba3`, a firmware-version-specific VHT
-fix. Miri Korenblit, the submitting maintainer and final signatory, is
-listed in the checkout’s [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:13558). |
-| 3.5 Prerequisites | The checkout has the MCC decoder, regulatory flag,
-tested helper, and KUnit suite. The other four patches modify different
-files. Applying and compiling this patch alone verified independence
-from those siblings. |
+- **3.1 Record:** Blame attributes the source-window check and bare
+  `return NULL` to Stefan Roese’s `77ff7a706f01`, “dmaengine: mv_xor:
+  Add support for IO (PCIe) src/dst areas.” Its diff introduced that
+  return after allocation. Ancestry checks place it in v4.9-rc1 and
+  v4.9, outside v4.8, and in the local `HEAD`. The first mainline
+  release containing it was **v4.9**. [Introducing commit](https://git.k
+  ernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=77ff7
+  a706f014a56d38f07acf220f381a8fe0fd8)
+- **3.2 Record:** The committed message has no `Fixes:` trailer to
+  follow. The mailed patch names `77ff7a706f01`, independently
+  confirming the blame result. The intervening file history and current
+  source show that the error return survived in this checkout. [Mailed p
+  atch](https://patch.msgid.link/20260909234924.103418-1-
+  rosenp@gmail.com)
+- **3.3 Record:** The recent local change `493949e28a12` kills a tasklet
+  on channel-add failure. It is the only difference in this file between
+  the candidate’s parent and local `HEAD`, and its hunk is in
+  `mv_xor_channel_add()`. It does not alter descriptor preparation.
+- **3.4 Record:** Rosen Penev is a recurring DMAengine contributor.
+  Path-limited author history includes the separate `mv_xor` tasklet fix
+  and several `fsl_raid` fixes. `MAINTAINERS` identifies Vinod Koul as
+  DMAengine maintainer and Frank Li as reviewer. [DMAengine
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:7700)
+- **3.5 Record:** The commit is standalone. All lists, lock operations,
+  and descriptor fields it uses exist in this checkout. Subsequent
+  upstream changes to this file also leave the repaired hunk intact.
 
-### Phase 4 — Mailing list and bug report
+### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion | `b4 dig` matched the patch by patch ID. `-a` found
-one posted revision, v1, dated September 30. Thorsten Leemhuis raised
-the impact of leaving a user with an unusable device. Miri Korenblit
-discussed submission timing. The retrieved replies contain no technical
-objection, requested code change, or explicit stable nomination. [Patch
-thread](https://lore.kernel.org/linux-wireless/20260930122439.08094e4c34
-4f.Ic0a4bf544fd6ebaf1fc62b40bf463bd289e58cf0@changeid/) · [Regression
-discussion](https://lore.kernel.org/linux-
-wireless/41b46ae9-09be-4930-85d7-778e0003a361@leemhuis.info/) |
-| 4.2 Recipients | `b4 dig -w` identified Miri Korenblit, Emmanuel
-Grumbach, and `linux-wireless@vger.kernel.org`. Maintainer sign-off is
-documented. A separate formal review endorsement was not recorded. |
-| 4.3 Reports and testing | Bug 221675 and its duplicate 221898
-establish **two reporters**. The first supplied a BE200 firmware dump
-identifying `0x200014FC`. The second confirmed stable 160 MHz
-connectivity with the fix, including roughly ten 60-second throughput
-tests without a firmware crash. The hardware-tested attachment limited
-the new check to 6 GHz. The submitted patch extends the check to every
-band. [Firmware dump
-report](https://bugzilla.kernel.org/show_bug.cgi?id=221675#c2) ·
-[Duplicate](https://bugzilla.kernel.org/show_bug.cgi?id=221898) ·
-[Tested patch](https://bugzilla.kernel.org/attachment.cgi?id=310720) ·
-[Hardware test
-result](https://bugzilla.kernel.org/show_bug.cgi?id=221675#c49) |
-| 4.4 Series | The siblings address an RSS debugfs divisor, transport
-configuration lifetime, an old-firmware LARI command, and VHT NSS
-reporting. Their diffs do not supply code used by this fix. [Series
-thread](https://lore.kernel.org/linux-wireless/20260930122439.f8a1ea3af2
-42.I282fab02ab2f183633df0f070229fb5a2d5c9ec3@changeid/) |
-| 4.5 Stable discussion | Stable-archive searches by subject, Bugzilla
-number, and assert code returned no matching discussion for this fix. A
-control search found a sibling patch on the stable list. I found no
-documented stable-specific objection or nomination. |
+- **4.1 Record:** `b4 dig` matched the exact patch ID. Its revision
+  search found one unnumbered v1, posted September 9, 2026. Frank Li
+  supplied his review, and Vinod Koul linked the resulting upstream
+  commit. An automated reviewer raised three explicitly pre-existing
+  concerns about MBus synchronization and teardown. The four-message
+  thread contains no NAK, requested change to this rollback, or stable
+  nomination. [Review thread](https://lore.kernel.org/dmaengine/20260909
+  234924.103418-1-rosenp@gmail.com/T/)
+- **4.2 Record:** `b4 dig -w` identified Rosen Penev, Vinod Koul, Frank
+  Li, Stefan Roese, `dmaengine@vger.kernel.org`, and `linux-
+  kernel@vger.kernel.org`. Frank Li’s reply verifies the review
+  independently of the recipient list. [Review
+  reply](https://lore.kernel.org/dmaengine/aqILzde0y_CTT8gM@SMW015318/)
+- **4.3 Record:** The commit link leads to the patch submission. A lore
+  search for the driver, descriptor, and `io_win` returned that patch
+  and its three replies. I found no separate user or sanitizer report.
+  Field incidence and the number of affected users are unknown.
+- **4.4 Record:** The maintainer’s reply identifies this as patch `1/1`.
+  The author also posted separate tasklet and descriptor-ordering
+  changes. Neither supplies anything referenced by this patch.
+  [Maintainer reply](https://lore.kernel.org/dmaengine/178904943964.1183
+  20.2401943102810826405.b4-ty@kernel.org/)
+- **4.5 Record:** A stable-archive query for `mv_xor` and `io_win`
+  returned no matches. A broader descriptor search returned other
+  cleanup and ordering patches. I found no stable-specific objection or
+  nomination for this change in those searches.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Call paths and semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The production functions are the channel-flag debug
-printer and regulatory bandwidth helper. `test_nvm_flags()` is the
-parameterized KUnit test. |
-| 5.2 Callers | `iwl_init_channel_map()` and `iwl_parse_nvm_mcc_info()`
-call the printer. The MCC parser calls the bandwidth helper for each
-valid channel. Both MVM and MLD call the MCC parser from their
-regulatory-domain paths. KUnit also calls the helper directly. [MCC
-parser](/home/sasha/linux-cve/drivers/net/wireless/intel/iwlwifi/iwl-
-nvm-parse.c:1828) · [MLD caller](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/mld/mcc.c:122) · [MVM
-caller](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c:150) |
-| 5.3 Callees and effects | The printer emits debug output. The
-bandwidth helper computes flags without allocation, locking, or firmware
-I/O. Its caller stores those flags in regulatory rules. cfg80211
-translates `NO_320MHZ` into a channel restriction and caps the
-regulatory bandwidth at 160 MHz or lower. [Rule
-construction](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.c:1849) ·
-[Bandwidth cap](/home/sasha/linux-cve/net/wireless/reg.c:1212) · [Flag
-translation](/home/sasha/linux-cve/net/wireless/reg.c:1588) |
-| 5.4 Reachability | During association, mac80211 checks whether the
-operating channel definition is usable and reduces its width when
-required. On the reported MLD path, a channel-context change reaches
-`iwl_mld_update_phy_chandef()` and `iwl_mld_phy_fw_action()`, which
-encodes the width and sends `PHY_CONTEXT_CMD`. The reporter’s trace
-independently identifies this path. [Association
-logic](/home/sasha/linux-cve/net/mac80211/mlme.c:1337) · [Driver
-callback](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/mld/mac80211.c:1041) · [Firmware
-command](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/mld/phy.c:136) · [Reported
-trace](https://bugzilla.kernel.org/show_bug.cgi?id=221675#c0) |
-| 5.5 Similar patterns | The same helper already combines channel-
-specific and domain-wide restrictions for 80 and 160 MHz. A search for
-the old `DC_HIGH` name found only its declaration, documentation, and
-debug label in Intel wireless code. |
+- **5.1 Record:** `mv_xor_prep_dma_xor()` is the sole modified function.
+- **5.2 Record:** It is the registered XOR preparation callback. The
+  memcpy wrapper, the dummy-transfer interrupt-preparation wrapper, and
+  the driver’s XOR self-test also call it. The memcpy self-test reaches
+  it through the wrapper. The hardware IRQ handler schedules a cleanup
+  tasklet. [Wrappers](/home/sasha/linux-cve/drivers/dma/mv_xor.c:599) ·
+  [Callback registration](/home/sasha/linux-
+  cve/drivers/dma/mv_xor.c:1098) · [IRQ handler](/home/sasha/linux-
+  cve/drivers/dma/mv_xor.c:730)
+- **5.3 Record:** `mv_xor_add_io_win()` accepts a cached mapping and
+  treats an address without an MBus I/O-window match as SDRAM. For a
+  recognized I/O region that needs a new mapping, it returns `-ENOMEM`
+  when the selected index is beyond the eight hardware windows.
+  `mv_chan_alloc_slot()`, `mv_desc_init()`, and `mv_desc_set_src_addr()`
+  establish the ownership and partial-initialization state at that
+  return. [Window lookup](/home/sasha/linux-
+  cve/drivers/dma/mv_xor.c:483) · [Window count](/home/sasha/linux-
+  cve/drivers/dma/mv_xor.h:75)
+- **5.4 Record:** One real consumer path is MD RAID5 parity work →
+  `async_xor_offs()` → `do_async_xor()` → the selected device’s XOR
+  callback. `do_async_xor()` retries when preparation returns `NULL`, so
+  exhaustion can prevent later XOR work from progressing. This
+  establishes an impact on kernel I/O clients. I did not verify an
+  unprivileged userspace path that can force the special I/O-window
+  condition. [RAID5 parity](/home/sasha/linux-
+  cve/drivers/md/raid5.c:1898) · [DMA selection](/home/sasha/linux-
+  cve/crypto/async_tx/async_xor.c:169) · [Retry loop](/home/sasha/linux-
+  cve/crypto/async_tx/async_xor.c:65)
+- **5.5 Record:** The nearest comparable operations already move
+  finished descriptors to `free_slots` under channel serialization. The
+  destination-window failure needs no rollback because it precedes
+  allocation. The memcpy wrapper shares the fixed source path.
+  [Completion cleanup](/home/sasha/linux-cve/drivers/dma/mv_xor.c:234)
 
-### Phase 6 — Local-tree applicability
+### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138e`. The Makefile agrees. At this HEAD, channel bit 12 is
-still `NVM_CHANNEL_DC_HIGH`, and the 6 GHz bandwidth calculation still
-uses only the global 320 MHz permission. [Makefile](/home/sasha/linux-
-cve/Makefile:2) · [Channel enum](/home/sasha/linux-
-cve/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.h:104) |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check --index
---verbose` accepted all three files. One C hunk shifted by one line. I
-applied the patch to temporary copies of the HEAD files and compiled
-both the parser and KUnit test objects against this checkout. No source
-adaptation was needed. |
-| 6.3 Equivalent fix | The local history search found no equivalent fix.
-The stronger check was behavioral: the unmodified local helper failed
-the exact case where the global permission is set and channel bit 12 is
-clear. The patched helper passed it. |
+- **6.1 Record:** `git describe --exact-match HEAD` returned **v7.3.6**,
+  at `1a0388846138`. The Makefile agrees. The local driver still has the
+  bare error return at line 587. [Makefile](/home/sasha/linux-
+  cve/Makefile:2) · [Local error return](/home/sasha/linux-
+  cve/drivers/dma/mv_xor.c:585)
+- **6.2 Record:** `git apply --check --verbose` passed against the
+  checkout. The exact diff also applied to a temporary copy of its
+  driver source. The patched driver compiled as a kernel object with the
+  non-stub MBus lookup enabled. **No backport adjustment is required.**
+- **6.3 Record:** Path-limited history searches found no equivalent
+  rollback. Inspection of allocation, submission, normal cleanup, and
+  teardown confirms the leak remains. The checked-out driver’s blob
+  matched `HEAD` after verification.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT, driver-specific.** The affected
-subsystem is Intel iwlwifi regulatory handling. The verified impact is
-loss of connectivity on affected wireless hardware. |
-| 7.2 Activity | The latest 20 local iwlwifi commits include firmware
-compatibility, MCC notification, regulatory, and MLD fixes. The driver
-is actively maintained. The specific permission omission has persisted
-since the MCC v8 implementation. |
+- **7.1 Record:** **PERIPHERAL**, platform-specific Marvell XOR hardware
+  under DMAengine. `CONFIG_MV_XOR` selects the driver. Its table covers
+  Orion, Armada 380, and Armada 3700, but the 3700 returns success
+  immediately from the window helper and cannot reach this error.
+  [Kconfig](/home/sasha/linux-cve/drivers/dma/Kconfig:461) · [Device
+  matches](/home/sasha/linux-cve/drivers/dma/mv_xor.c:1300) · [3700
+  bypass](/home/sasha/linux-cve/drivers/dma/mv_xor.c:493)
+- **7.2 Record:** The latest 20 local `drivers/dma/` commits show active
+  subsystem maintenance. The narrower file history and blame show that
+  this particular source-error branch dates to 2016.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of affected Intel wireless hardware with
-iwlwifi enabled and a 320 MHz-capable connection. The reports establish
-BE200 impact. The saved workspace `.config` disables iwlwifi, so a
-kernel built with that particular configuration would not exercise the
-path. |
-| 8.2 Trigger | A 6 GHz AP offers 320 MHz, the firmware allows that
-width globally, and the channel lacks bit 12. Ordinary association or
-link activation can then expose the mismatch. Direct nl80211 connect and
-associate requests require `CAP_NET_ADMIN` in the relevant namespace.
-Population-wide frequency is unknown. [nl80211
-permissions](/home/sasha/linux-cve/net/wireless/nl80211.c:20069) ·
-[Capability check](/home/sasha/linux-cve/net/netlink/genetlink.c:1186) |
-| 8.3 Severity | **HIGH.** The documented failure is a firmware crash
-followed by failed commands and an unusable Wi-Fi interface. That
-device-level failure is sufficient for the recommendation. [Bug
-report](https://bugzilla.kernel.org/show_bug.cgi?id=221675#c0) |
-| 8.4 Trade-off | **High benefit, low regression risk.** The patch
-prevents the reported outage while preserving 320 MHz where both
-permissions allow it. The observable cost on a restricted channel is a
-lower negotiated width. A reporter verified that this restored reliable
-connectivity. [Hardware
-confirmation](https://bugzilla.kernel.org/show_bug.cgi?id=221675#c30) |
+- **8.1 Record:** Affected users are those running the `mv_xor` driver
+  on hardware using programmable MBus windows. Once slots are stranded,
+  other DMA clients sharing that channel have fewer descriptors
+  available.
+- **8.2 Record:** The destination check must succeed, a slot must be
+  allocated, and a source must then require an I/O window the controller
+  cannot provide. Existing mappings and ordinary SDRAM take successful
+  paths through the helper. Trigger frequency and direct unprivileged
+  control remain unverified.
+- **8.3 Record:** **HIGH if the channel pool is exhausted.** The pool
+  holds at most 3,072 slots. Each qualifying failure removes one from
+  circulation for the channel-resource lifetime. Even a subsequent valid
+  transfer can then fail allocation, and an async XOR caller can keep
+  retrying. The verified failure is loss of DMA capacity and potentially
+  forward progress. I found no field evidence of a system-wide hang or
+  data corruption. [Pool size](/home/sasha/linux-
+  cve/drivers/dma/mv_xor.h:14) · [Pool allocator](/home/sasha/linux-
+  cve/drivers/dma/mv_xor.c:434) · [Async XOR retry](/home/sasha/linux-
+  cve/crypto/async_tx/async_xor.c:72)
+- **8.4 Record:** **High benefit on affected channels, low regression
+  risk.** The patch preserves a scarce resource after every qualifying
+  failure. It adds one locked list move to the error path and preserves
+  the caller’s failure result. It does not make an unmappable request
+  succeed.
 
-### Phase 9 — Synthesis and stable criteria
+### Phase 9 — Synthesis and stable rules
 
-**9.1 Record:** The local defect, firmware dump, duplicate report,
-hardware-tested correction, clean application, and before/after parser
-results support backporting. The main limitation is that the hardware-
-tested attachment used a 6 GHz guard. The submitted all-band form
-compiled and passed the local parser tests. I did not boot it on BE200
-hardware or run the suite inside a KUnit kernel.
+- **9.1 Record:** The decisive evidence is the live buggy branch,
+  bounded pool, lack of normal reclamation, clean application, and
+  successful slot-reuse test. The limiting factors are the hardware-
+  specific trigger, unknown field frequency, and absence of a physical
+  Marvell hardware run.
+- **9.2 Record:** Applying the six requested criteria to this checkout
+  gives the following results. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7)
 
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
+| Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Independent permissions are
-enforced together. The restricted case failed before the change and
-passed after it. Hardware testing confirms the 6 GHz behavior. |
-| Fixes a real user bug | PASS | Two BE200 reports, a firmware dump, and
-documented recovery after applying the fix. |
-| Important issue | PASS | Firmware assertion and loss of wireless
-connectivity. |
-| Small and contained | PASS | Two functional lines in one driver
-helper. The full patch is +28/−9 including tests. |
-| No new feature or API | PASS | Uses an existing firmware bit and an
-existing nl80211 regulatory restriction. |
-| Applies to this tree | PASS | Indexed apply check and isolated
-compilation succeeded on v7.3.6. |
+| Obviously correct and tested | PASS | Ownership reversal verified in
+code. The patched object compiled, and a focused test passed for both
+source-error positions and subsequent reuse. |
+| Fixes a real bug | PASS | A failed preparation leaves its allocated
+node outside the lists serviced by normal cleanup. |
+| Important issue | PASS | Cumulative slot loss can exhaust the channel
+and prevent valid DMA work from progressing. |
+| Small and contained | PASS | One error hunk in one function, +6/−1. |
+| No new feature or API | PASS | Internal list rollback using existing
+primitives. |
+| Applies to the local tree | PASS | The upstream diff passed `git apply
+--check` and applied cleanly to a copy of the local source. |
 
-**9.3 Record:** No exception is needed. This is a driver correctness fix
-for an existing firmware interface.
-
-**9.4 Record:** The technical evidence supports taking the complete
-patch, including its regression tests, for this checkout.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  resource-leak fix.
+- **9.4 Record:** The verified loss of usable descriptors and the
+  narrow, tested rollback favor inclusion in v7.3.6.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | A path-limited subject search located
-`01d682fdd6e3e2427841498d601bacf0f486f7c7`. `git show` verified the
-author, committer, body, and trailers. |
-| 2 | `git show --numstat` and the unified diff verified every changed
-file, line count, function, enum value, and test vector. Reading both
-permission checks established their combined effect. |
-| 3 | Targeted `git blame`, `git show`, path-limited file and author
-histories, and `MAINTAINERS` verified provenance and roles. Ancestry
-checks placed both historical commits after v6.4, in v6.5-rc1, and in
-local HEAD. The candidate is also an ancestor of the locally recorded
-mainline `origin/master`. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants. Read the
-nine-message mailbox, all five patch subjects and paths, and the
-discussion replies. Direct web reads failed, but the mailbox and
-Bugzilla HTML, REST comments, duplicate record, and test attachment were
-retrieved through alternate access. Configured archive searches returned
-no candidate-specific stable match and did return the sibling control. |
-| 5 | Semcode was unavailable. `rg`, `git grep`, and source reads traced
-the parser callers, rule construction, cfg80211 validation, mac80211
-width downgrade, MLD callback, and firmware command. The bug report
-supplied the corresponding hardware trace. |
-| 6 | `git describe`, `git rev-parse`, the Makefile, and direct source
-inspection identified the tree and defect. The indexed apply check
-passed. Both patched kernel objects compiled in isolation. A host
-harness using the local helper and candidate’s test vectors passed **4/5
-before and 5/5 after**. Across **24 combinations** of MCC response
-versions 5–10 and both permission bits, mismatches fell from **3 to 0**.
-The three checkout files remained untouched. |
-| 7 | Read the iwlwifi Kconfig, maintainer entry, saved configuration,
-and latest 20 local driver changes to verify scope and activity. |
-| 8 | Cross-checked Bugzilla’s assert, interface failure, and post-fix
-throughput tests against the local command and association paths. Read
-nl80211 and generic netlink permission checks. Overall incidence and an
-on-hardware run of this exact patched checkout remain unverified. |
-| 9 | Compared these findings with the checkout’s [stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8). The recommendation rests on the verified driver failure
-and correction. |
+| 1 | Located the exact subject on `origin/master`. `git show` verified
+the author, committer, body, and trailers. The local `master` search had
+no match. |
+| 2 | `git show --numstat --patch` verified the hunk and counts. Read
+descriptor initialization, allocation, submission, completion, and
+channel-resource teardown to check ownership and reuse. |
+| 3 | Ran line-limited `git blame`, inspected `77ff7a706f01`, checked
+ancestry against `HEAD` and release tags, and searched path-limited
+file, function, and author histories. Compared the candidate parent with
+local `HEAD` and checked subsequent upstream changes to the file. |
+| 4 | Ran `b4 dig -c`, then its separate `-a`, `-w`, and `-m` modes, and
+read all four archived messages. The web fetcher could not open lore
+directly. `b4` and `lei` retrieved the thread and archive search
+results. An initial combined `b4` invocation and an unsupported `lei`
+limit option were corrected. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
+for the driver callbacks, self-tests, IRQ handler, MBus implementation,
+DMAengine clients, and RAID5 call chain. |
+| 6 | Verified the version with Git and the Makefile, compared file
+hashes, checked ancestry, dry-ran the patch, and applied it to a
+temporary source copy. Kbuild produced an x86-64 compile-test object.
+`nm` confirmed that it retained the real MBus lookup reference. |
+| 7 | Read `MAINTAINERS`, the driver Kconfig and Makefile, platform
+configuration, device matches, and the last 20 path-limited subsystem
+commits. |
+| 8 | Checked the pool limit, hardware window limit, allocation failure,
+and client retry behavior. A host-side test used the patched preparation
+and allocator function bodies with mocked window and lock operations.
+Destination failure, first-source failure, later-source failure, and
+successful reuse of the same slot all passed. An initial duplicate
+assertion macro in the harness was removed before the successful run. |
+| 9 | Compared the findings with the checked-out stable rules.
+**Unverified:** physical-hardware behavior, field incidence, affected-
+user count, and direct unprivileged triggering. The verdict relies on
+the verified ownership defect. |
 
 **YES**
 
- .../wireless/intel/iwlwifi/iwl-nvm-parse.c    |  6 ++---
- .../wireless/intel/iwlwifi/iwl-nvm-parse.h    |  7 ++++--
- .../wireless/intel/iwlwifi/tests/nvm_parse.c  | 24 +++++++++++++++----
- 3 files changed, 28 insertions(+), 9 deletions(-)
+ drivers/dma/mv_xor.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.c b/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.c
-index 863d5e358152d..f4df00514fb15 100644
---- a/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.c
-+++ b/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.c
-@@ -106,8 +106,6 @@ static const u16 iwl_unii9_nvm_channels[] = {
- #define IWL_NVM_NUM_CHANNELS_EXT	51
- #define IWL_NVM_NUM_CHANNELS_UHB	110
- #define IWL_NVM_NUM_CHANNELS_UNII9	ARRAY_SIZE(iwl_unii9_nvm_channels)
--#define NUM_2GHZ_CHANNELS		14
--#define NUM_5GHZ_CHANNELS		37
- #define FIRST_2GHZ_HT_MINUS		5
- #define LAST_2GHZ_HT_PLUS		9
- #define N_HW_ADDR_MASK			0xF
-@@ -280,7 +278,7 @@ static inline void iwl_nvm_print_channel_flags(struct device *dev, u32 level,
- 		      CHECK_AND_PRINT_I(40MHZ),
- 		      CHECK_AND_PRINT_I(80MHZ),
- 		      CHECK_AND_PRINT_I(160MHZ),
--		      CHECK_AND_PRINT_I(DC_HIGH),
-+		      CHECK_AND_PRINT_I(320MHZ),
- 		      CHECK_AND_PRINT_I(VLP),
- 		      CHECK_AND_PRINT_I(AFC));
- #undef CHECK_AND_PRINT_I
-@@ -1631,6 +1629,8 @@ u32 iwl_nvm_get_regdom_bw_flags(const u16 *nvm_chan,
- 		flags |= NL80211_RRF_NO_80MHZ;
- 	if (!(nvm_flags & NVM_CHANNEL_160MHZ))
- 		flags |= NL80211_RRF_NO_160MHZ;
-+	if (!(nvm_flags & NVM_CHANNEL_320MHZ))
-+		flags |= NL80211_RRF_NO_320MHZ;
- 
- 	if (!(nvm_flags & NVM_CHANNEL_ACTIVE))
- 		flags |= NL80211_RRF_NO_IR;
-diff --git a/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.h b/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.h
-index 9ebb72d3726a5..7b11682f5d45c 100644
---- a/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.h
-+++ b/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.h
-@@ -10,6 +10,9 @@
- #include "iwl-nvm-utils.h"
- #include "mei/iwl-mei.h"
- 
-+#define NUM_2GHZ_CHANNELS		14
-+#define NUM_5GHZ_CHANNELS		37
-+
- /**
-  * enum iwl_nvm_sbands_flags - modification flags for the channel profiles
-  *
-@@ -82,7 +85,7 @@ struct iwl_reg_capa {
-  * @NVM_CHANNEL_40MHZ: 40 MHz channel okay
-  * @NVM_CHANNEL_80MHZ: 80 MHz channel okay
-  * @NVM_CHANNEL_160MHZ: 160 MHz channel okay
-- * @NVM_CHANNEL_DC_HIGH: DC HIGH required/allowed (?)
-+ * @NVM_CHANNEL_320MHZ: 320 MHz channel okay
-  * @NVM_CHANNEL_VLP: client support connection to UHB VLP AP
-  * @NVM_CHANNEL_AFC: client support connection to UHB AFC AP
-  * @NVM_CHANNEL_VLP_AP_NOT_ALLOWED: UHB VLP AP not allowed,
-@@ -101,7 +104,7 @@ enum iwl_nvm_channel_flags {
- 	NVM_CHANNEL_40MHZ			= BIT(9),
- 	NVM_CHANNEL_80MHZ			= BIT(10),
- 	NVM_CHANNEL_160MHZ			= BIT(11),
--	NVM_CHANNEL_DC_HIGH			= BIT(12),
-+	NVM_CHANNEL_320MHZ			= BIT(12),
- 	NVM_CHANNEL_VLP				= BIT(13),
- 	NVM_CHANNEL_AFC				= BIT(14),
- 	NVM_CHANNEL_VLP_AP_NOT_ALLOWED		= BIT(15),
-diff --git a/drivers/net/wireless/intel/iwlwifi/tests/nvm_parse.c b/drivers/net/wireless/intel/iwlwifi/tests/nvm_parse.c
-index 853911900bfd2..5a50807e31817 100644
---- a/drivers/net/wireless/intel/iwlwifi/tests/nvm_parse.c
-+++ b/drivers/net/wireless/intel/iwlwifi/tests/nvm_parse.c
-@@ -2,7 +2,7 @@
- /*
-  * KUnit tests for NVM parse
-  *
-- * Copyright (C) 2025 Intel Corporation
-+ * Copyright (C) 2025-2026 Intel Corporation
-  */
- #include <kunit/static_stub.h>
- #include <kunit/test.h>
-@@ -12,7 +12,9 @@ MODULE_IMPORT_NS("EXPORTED_FOR_KUNIT_TESTING");
- 
- static const struct nvm_flag_case {
- 	const char *desc;
-+	int ch_idx;
- 	u16 nvm_flags;
-+	struct iwl_reg_capa reg_capa;
- 	u32 reg_rule_flags;
- 	u32 set_reg_rule_flags;
- 	u32 clear_reg_rule_flags;
-@@ -36,6 +38,20 @@ static const struct nvm_flag_case {
- 		.clear_reg_rule_flags = NL80211_RRF_ALLOW_6GHZ_VLP_AP |
- 					NL80211_RRF_NO_6GHZ_VLP_CLIENT,
- 	},
-+	{
-+		.desc = "Allow 320 MHz on a 6 GHz channel that reports it",
-+		.ch_idx = NUM_2GHZ_CHANNELS + NUM_5GHZ_CHANNELS,
-+		.nvm_flags = NVM_CHANNEL_320MHZ,
-+		.reg_capa = { .allow_320mhz = true, },
-+		.clear_reg_rule_flags = NL80211_RRF_NO_320MHZ,
-+	},
-+	{
-+		.desc = "Restrict 320 MHz on a 6 GHz channel without the bit",
-+		.ch_idx = NUM_2GHZ_CHANNELS + NUM_5GHZ_CHANNELS,
-+		.nvm_flags = 0,
-+		.reg_capa = { .allow_320mhz = true, },
-+		.set_reg_rule_flags = NL80211_RRF_NO_320MHZ,
-+	},
- };
- 
- KUNIT_ARRAY_PARAM_DESC(nvm_flag, nvm_flag_cases, desc)
-@@ -43,11 +59,11 @@ KUNIT_ARRAY_PARAM_DESC(nvm_flag, nvm_flag_cases, desc)
- static void test_nvm_flags(struct kunit *test)
- {
- 	const struct nvm_flag_case *params = test->param_value;
--	struct iwl_reg_capa reg_capa = {};
- 	u32 flags = 0;
- 
--	flags = iwl_nvm_get_regdom_bw_flags(NULL, 0, params->nvm_flags,
--					    reg_capa);
-+	flags = iwl_nvm_get_regdom_bw_flags(NULL, params->ch_idx,
-+					    params->nvm_flags,
-+					    params->reg_capa);
- 
- 	if ((params->set_reg_rule_flags & flags) != params->set_reg_rule_flags)
- 		KUNIT_FAIL(test, "Expected set bits:0x%08x flags:0x%08x\n",
+diff --git a/drivers/dma/mv_xor.c b/drivers/dma/mv_xor.c
+index 24f22db5dfa11..c4e0dce3ca64e 100644
+--- a/drivers/dma/mv_xor.c
++++ b/drivers/dma/mv_xor.c
+@@ -583,8 +583,13 @@ mv_xor_prep_dma_xor(struct dma_chan *chan, dma_addr_t dest, dma_addr_t *src,
+ 		while (src_cnt--) {
+ 			/* Check if a new window needs to get added for 'src' */
+ 			ret = mv_xor_add_io_win(mv_chan, src[src_cnt]);
+-			if (ret)
++			if (ret) {
++				spin_lock_bh(&mv_chan->lock);
++				list_move_tail(&sw_desc->node,
++					       &mv_chan->free_slots);
++				spin_unlock_bh(&mv_chan->lock);
+ 				return NULL;
++			}
+ 			mv_desc_set_src_addr(sw_desc, src_cnt, src[src_cnt]);
+ 		}
+ 	}
 -- 
 2.53.0
 
