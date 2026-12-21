@@ -1,63 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874990;
-	b=PghwAv9AIOvrWSy1oxrv41fV2vx9K8aEn3Ke0MC+PWfP82qMHL1GiuUdOQA+uo0Z4ONQ
-	 dJU2QPBR9+09yw/GdCR7OZnEdxT3KvYuRvsRAlIut4XudjZclEKoA3VbvcKgU4v5EwptC
-	 AI/kOWCxWIX+0l/ZjSnoXHrxzoMPM4f/Qo1gl8v0ky3uHI5q3fxcFBKMNBotmrt1Ve4mY
-	 dLrC3flIYx3gqQNkvHUcoJLElNnrbky0g3knkkkXdRKQqCSTfgma1W/JVZAjj6lDUJqQy
-	 za1IDwKKEfNWRRxKfVD74HEfoynlPLSAYnX491nMz/b7ldRISFqge2X+OUx8TaOWi3Q==
+	t=1797874991;
+	b=Mj4VVBBoPYkt4SPsKfKNTg/z2eTR1iVn/3XfweJtfqZoS5j1EjeheTO0vaR9mqhMCUhr
+	 9wtkfCv4WNksRtmN1fV6q3oJqSUoUgw7KRnJ/g8hp3+TsxE7ZpcSKE/Qx33g8dFHeDjZX
+	 BwTrolNcOOPkcSkr4AyakKVuIfMTdHb7YrSuypinyMrF+3QDs/kQw7nBSIuI0wDXfOJwJ
+	 h/xbobHEEKAhzxsYOF0WaCiy7K++cU7cyFpjWPeuDGnJ+KX2zfppEkJA4uAfiV/mSBIeT
+	 GI/1VkOyUbd9Gn5FPgThsp0pkzCjcESb3GZM6fmbFR2sfGISiFtbq15I114eAEksSCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874990;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874991;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=pcu/72E3T+Y5pSg1wXjMtlCZ0a3pu5ibaxpoIK77voI=;
-	b=sVX1emCMcuznqJs73BzhpHzwXdT7ZRTtM+pggKY6bY1jRw2oP0RceJH2KA0rp/Ujyzst
-	 SK8LD6m3Tk6hmPZUA9WfMIkWpPHQ6AT9YZhV4y/yMX9VkzUuQlCmU0oq5NIi5+IV4j/A+
-	 VnpQt9j+pgyfBrEMpRNjOvGsu2C9bkHl46XtYN1XXLissqf3kwqEzeKc3gW/4o2BN/cyo
-	 qnv4Wpqdds+J5OarMNJZ4Nj6/PHvd+HIhMViZSDcgRy3TWPBNDWkwlx91qLMxDG5EYn2C
-	 Wqg7uzFi9oKMpREP60Rcpp4ql5fNMFTunqGwNEi7BoBzrhYKSS+LrcxL3MuBYuei0gQ==
+	bh=pE+cVJYFUHVKHB6P1pG7vq+a8ZhcByoA3Km5TZRPLl8=;
+	b=B3lXNEwDoWwL0ZbS8hXnK+205JnfIKm5BuklreWlT5hXyHdYPfedElDpvNzhaEfd17h4
+	 UxBensoJCB4V+Pmr7ci8amQYr5VPOQhkTLa+wVSAIRp2BXI5tcbSiWbhJth8mgljGhVN7
+	 tozr+LnXPu0WpR80GH5oc+bNyHWDL4Vq/6LUrMyYfxrwJXTed4q0ry/91UlZ3jbueIb+X
+	 CWMVO3uWkEhTqXoSi/+PZFl8KdStzTpDSY5wrPBmviLv1LMGABgmoZDqLftk8J5LcKFGm
+	 sNN0Hm7zaT3hGzPtnDLb/ys7aj+byV6msPloT3FSZAG7+9dtpXXFeAfd4VP9efESGvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RXgbiP2i;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WBB7hCLZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAAD860C654F;
-	Mon, 21 Dec 2026 17:43:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 910D460C6555;
+	Mon, 21 Dec 2026 17:43:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RXgbiP2i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D0641F000E7;
-	Mon, 21 Dec 2026 17:43:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WBB7hCLZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B20E1F000E8;
+	Mon, 21 Dec 2026 17:43:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874989;
-	bh=pcu/72E3T+Y5pSg1wXjMtlCZ0a3pu5ibaxpoIK77voI=;
+	s=k20260515; t=1797874991;
+	bh=pE+cVJYFUHVKHB6P1pG7vq+a8ZhcByoA3Km5TZRPLl8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RXgbiP2iDqsGyjYH8ZrNtitKDShPBHeaY7n/bedKW7EIJQAwGpsZUIIZvsmIhnZOw
-	 55Il2P83YkmgCPMyMRUzDgneBHS2cWDqUQQUZR0NCFVXt1SGmx28e7o1Fd3ZwXuyiu
-	 RPPM4ppVk/1gt2roxjxV0+zD26mQapuk/r3/NDoxXVEiIPNtLHeS0+CJIfP7+UuQOD
-	 4cKXg6roiDhvt5cr4retd3hvVFupv0Tz4o9bpIbOxDFVl5cC4vWrFBaoWFtKvCZr8+
-	 70EJntCTL+Upn+WI0TdkPl2NmW7cug6Z/FJTiZ0JSKA1dFaspf1vxdeJw1jJMXSBkL
-	 XSQx0kxmFrIBA==
+	b=WBB7hCLZwug0SWVKPGsXZTaeg9bNU420hE5LduTvXNUiEiSF4RfP3zC/lfNjpAXhU
+	 3xLiSUAQSOAi+W4IMtaYzZXYBreH2Bc9PPhgn8FKq5jIQ56hLA/akyyYNwBPx37DZL
+	 p8SOVhso7SngukhZGlNFkSNXzivvhOzCptS6Mjx+mlK05nhJmm1D9LjyvLHQZkB6EL
+	 fceMfnc5s190eUm/5GPT3CVqmUza/pXwXiQGhdJFhLaAAywYC0zThubJ4eH99bkgCb
+	 rnk2AcP9k5tbLNu+8sl2COX2DybQc0qhbLB7BK6bz4ZBJ5QF4NIzlG5iwlroADTZ3F
+	 VYpdiXkbBNfUw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ido Schimmel <idosch@nvidia.com>,
-	Nikolay Aleksandrov <nikolay@nvidia.com>,
-	Gabriel Goller <g.goller@proxmox.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Sanan Hasanov <sanan.hasanov@ucf.edu>,
+	syzbot+e353ad4408c4f9fac965@syzkaller.appspotmail.com,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	shuah@kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] selftests: forwarding: bridge_mdb_max: Add a test for rejected MDB entries
-Date: Mon, 21 Dec 2026 12:04:54 -0500
-Message-ID: <20261221171316.1184659-979-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] minix: restore uptodate on bitmap buffers before redirtying them
+Date: Mon, 21 Dec 2026 12:04:55 -0500
+Message-ID: <20261221171316.1184659-980-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,486 +69,349 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ido Schimmel <idosch@nvidia.com>
+From: Sanan Hasanov <sanan.hasanov@ucf.edu>
 
-[ Upstream commit 335ae22c2e9db0514fd27615b9bf0c9e2a8302cf ]
+[ Upstream commit 60e23b13980bbc950655ba3f0e819180aa82a8aa ]
 
-Add a test that checks that MDB entries that are rejected because the
-port reached its maximum number of MDB entries (mcast_max_groups) do not
-count towards the maximum number of MDB entries in the bridge
-(mcast_hash_max).
+The inode and zone bitmap buffers are read once at mount time and stay
+pinned in sbi->s_imap[] and sbi->s_zmap[] until unmount. Their in-memory
+contents are the authoritative copy of the allocation state.
 
-The test lowers mcast_hash_max so that only three more entries can be
-added. It then configures the port's maximum so that new (*, G) entries
-are rejected and tries to add four of them. Next, it raises the maximum
-by one so that a new (*, G) entry is accepted, but its (S, G) entry is
-rejected, and tries this with four groups. Finally, it checks that
-multicast snooping was not disabled because the bridge ran out of MDB
-entries.
+If writeback of one of these buffers fails, the buffer write completion
+handler marks a write I/O error and clears BH_Uptodate. The next bitmap
+update then calls mark_buffer_dirty() on a buffer that is no longer
+uptodate and trips:
 
-Like the other tests, the test is run for entries added both by the
-control path (IGMP / MLD reports) and by the configuration path
-(RTM_NEWMDB), and for both the port and port-VLAN maximums.
+  WARNING: fs/buffer.c:991 at mark_buffer_dirty+0x299/0x410
+  ...
+   minix_free_block fs/minix/bitmap.c
+   free_data fs/minix/itree_common.c:272 [inline]
+   truncate fs/minix/itree_common.c:321 [inline]
+   V1_minix_truncate+0x310/0x10c0 fs/minix/itree_v1.c:61
+   minix_evict_inode+0x1c9/0x260 fs/minix/inode.c:52
+   evict+0x624/0xb50 fs/inode.c:822
+   minix_mkdir+0xdc/0x120 fs/minix/namei.c:136
 
-Without "bridge: mcast: Delete empty MDB entry when port group creation
-fails", the new tests fail (other tests omitted):
+syzbot hits this by shrinking the loop device under a mounted minix
+filesystem so that bitmap writeback fails, then letting a failed mkdir
+evict the new inode and free its blocks.
 
- # ./bridge_mdb_max.sh
- INFO: 802.1d tests
- TEST: cfg4: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
-         Multicast snooping disabled by rejected MDB entries
- TEST: ctl4: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
-         Multicast snooping disabled by rejected MDB entries
- TEST: cfg6: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
-         Multicast snooping disabled by rejected MDB entries
- TEST: ctl6: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
-         Multicast snooping disabled by rejected MDB entries
- INFO: 802.1q tests
- TEST: cfg4: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
-         Multicast snooping disabled by rejected MDB entries
- TEST: ctl4: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
-         Multicast snooping disabled by rejected MDB entries
- TEST: cfg6: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
-         Multicast snooping disabled by rejected MDB entries
- TEST: ctl6: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
-         Multicast snooping disabled by rejected MDB entries
- INFO: 802.1q mcast_vlan_snooping 1 tests
- TEST: cfg4: port_vlan maxgroups: rejected entries do not exhaust MDB   [FAIL]
-         Multicast snooping disabled by rejected MDB entries
- TEST: ctl4: port_vlan maxgroups: rejected entries do not exhaust MDB   [FAIL]
-         Multicast snooping disabled by rejected MDB entries
- TEST: cfg6: port_vlan maxgroups: rejected entries do not exhaust MDB   [FAIL]
-         Multicast snooping disabled by rejected MDB entries
- TEST: ctl6: port_vlan maxgroups: rejected entries do not exhaust MDB   [FAIL]
-         Multicast snooping disabled by rejected MDB entries
+Since the buffer data is still valid, do what ext2 and ext4 do for their
+long-lived superblock buffers: clear the write I/O error and set the
+buffer uptodate again before dirtying it, so the bitmap is written out
+again on the next writeback. Do this under the buffer lock so it cannot
+interleave with a write that is still in flight and about to fail. The
+original failure has already been logged and recorded in the block
+device mapping by mark_buffer_write_io_error(), so clearing the per-buffer
+flag does not hide it.
 
-Acked-by: Nikolay Aleksandrov <nikolay@nvidia.com>
-Signed-off-by: Ido Schimmel <idosch@nvidia.com>
-Tested-by: Gabriel Goller <g.goller@proxmox.com>
-Reviewed-by: Gabriel Goller <g.goller@proxmox.com>
-Link: https://patch.msgid.link/20261016101407.2030133-3-idosch@nvidia.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Reported-by: syzbot+e353ad4408c4f9fac965@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=e353ad4408c4f9fac965
+Signed-off-by: Sanan Hasanov <sanan.hasanov@ucf.edu>
+Link: https://patch.msgid.link/20261019013645.40834-1-sanan.hasanou@gmail.com
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: selftests: forwarding: bridge_mdb_max: Add a test for
-rejected MDB entries (upstream 335ae22c2e9db)
+I recommend backporting this commit (upstream 60e23b13980bb) to v7.3.6:
+a syzbot-reported warning, a 26-line fix in one file, and it applies
+cleanly.
 
-The local tree is **v7.3.6**. I recommend backporting. This test is
-patch 2/2 of a net series. Patch 1/2 is the kernel fix, and it is
-already in this tree as 3842c22aaf34d. The test applies cleanly, changes
-no kernel code, and gives 7.3.y a regression check for that fix.
+## Phase 1: Commit message forensics
+**Step 1.1.** Record: [minix] [restore] [mark the pinned inode/zone
+bitmap buffers uptodate again before redirtying them after a failed
+writeback]. "Restore" here means fixing a broken state, so this is a bug
+fix.
 
-### Phase 1: Commit message
-- **1.1 Subject:** `selftests: forwarding: bridge_mdb_max:`, verb "Add",
-  adds a regression test for rejected MDB entries.
-- **1.2 Tags:**
-  - Acked-by: Nikolay Aleksandrov (bridge maintainer).
-  - Tested-by and Reviewed-by: Gabriel Goller (Proxmox).
-  - Link: 20261016101407.2030133-3-idosch@nvidia.com.
-  - SoB: Ido Schimmel (author) and Jakub Kicinski (net maintainer).
-  - No Fixes:, Reported-by: or Cc: stable tags.
-- **1.3 Body:** The test checks that entries rejected because of the
-  port's `mcast_max_groups` limit don't count towards `mcast_hash_max`.
-  It lowers `hash_max` to leave three free slots, then pushes rejected
-  (*,G) and (S,G) entries. Last, it checks that snooping is still
-  enabled. The commit shows all 12 variants failing without "bridge:
-  mcast: Delete empty MDB entry when port group creation fails".
-- **1.4 Hidden fix?** No. This is test-only, and it pairs with a real
-  kernel fix.
+**Step 1.2.** Record: tags present:
+- `Reported-by: syzbot+e353ad4408c4f9fac965`
+- `Closes:` link to the syzkaller report
+- the author's `Signed-off-by:` (Sanan Hasanov)
+- `Link:` to the patch.msgid submission
+- `Signed-off-by:` Christian Brauner (VFS maintainer)
 
-### Phase 2: Diff
-- **2.1 Scope:** One file, `bridge_mdb_max.sh`, +138/-0.
-  - Three new helpers: `bridge_mcast_snooping_get`,
-    `bridge_mcast_hash_max_get`, `bridge_mdb_entries_count`.
-  - One new test, `test_maxgroups_hash_max`, with 12 wrappers covering
-    8021d, 8021q and 8021qvs × cfg4/ctl4/cfg6/ctl6.
-  - Wired into the existing `test_*_maxgroups_*` suites. `ALL_TESTS` is
-    unchanged.
-- **2.2 Flow:** Only adds a test. At the end it restores state: `mdb
-  flush`, re-enable snooping, restore `hash_max`, maxgroups back to 0.
-- **2.3 Category:** Not a kernel bug fix. It is a regression test for an
-  MDB-exhaustion bug. Without the fix, a host behind a port that hit its
-  limit can disable snooping on the whole bridge.
-- **2.4 Quality/risk:** Shell only. It cannot affect any running kernel.
+There are no Fixes:, Cc: stable, Tested-by or Reviewed-by tags. That is
+expected for this review.
 
-### Phase 3: Git history
-- **3.1 Blame:** The file comes from 3446dcd7df05e ("Add a new
-  selftest"). The latest local change is a8470953b4caf. The kernel bug
-  comes from b57e8d870d522, first in the v6.3 cycle, so it is present
-  here.
-- **3.2 Fixes target:** None on the test itself. The companion fix
-  carries `Fixes: b57e8d870d52`, which is in this tree.
-- **3.3 Related commits:** The companion fix is upstream 1d0590f96fa41,
-  which is the direct parent of the test (`next-20261021~174^2~12^2~1`).
-  In 7.3.y it is 3842c22aaf34d, and `git merge-base --is-ancestor`
-  confirms it is in HEAD.
-- **3.4 Author:** Ido Schimmel wrote the original `bridge_mdb_max` test
-  and the fix.
-- **3.5 Dependencies:**
-  - The `{cfg,ctl}{4,6}_entries_add` helpers already take `n` and `grp`
-    arguments (file lines 186-312).
-  - `bridge mdb flush` is already used in the file (lines 1293, 1313,
-    1335).
-  - It applies standalone.
+**Step 1.3.** Record: the inode and zone bitmap buffers are read at
+mount and stay pinned in `s_imap[]`/`s_zmap[]`. A failed writeback calls
+`mark_buffer_write_io_error()` and `clear_buffer_uptodate()`. The next
+bitmap update then calls `mark_buffer_dirty()` on a buffer that is not
+uptodate, which fires `WARN_ON_ONCE(!buffer_uptodate(bh))`
+(fs/buffer.c:991). The message includes a full stack trace through
+evict, truncate and `minix_free_block`.
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig -a` finds one revision only (v1). The series is
-  "[PATCH net 0/2] bridge: mcast: Fix MDB exhaustion by rejected
-  entries". The 5-message thread has the cover letter, both patches,
-  Gabriel Goller's Tested-by/Reviewed-by and the patchwork-bot "applied"
-  notice. There are no objections and no explicit stable discussion.
-- **4.2** Bridge maintainer Nikolay acked it, and the net maintainer
-  applied it.
-- **4.3** The fix's report is from Yunlong Ma (in 3842c22aaf34d's
-  Closes:). The test has no report of its own.
-- **4.4** It is a 2-patch series, and patch 1 is already in 7.3.y.
-- **4.5** I found no stable-specific discussion in the thread. I did not
-  do a separate lore/stable search.
+**Step 1.4.** Record: this is an explicit fix, not a disguised one.
 
-### Phase 5: Code semantics
-- **5.1-5.4** The test drives the paths the fix changed:
-  - The ctl tests send IGMP/MLD reports, which go through
-    `__br_multicast_add_group()` and then
-    `br_multicast_new_port_group()` failure followed by
-    `br_multicast_del_group()`.
-  - The cfg tests use RTM_NEWMDB, which goes through
-    `br_mdb_add_group()` and `br_mdb_add_group_src_fwd()`. All of these
-    are present in this tree with the fix.
-- **5.5** It follows the same pattern as the existing
-  `test_maxgroups_too_many_entries` tests.
+## Phase 2: Diff analysis
+**Step 2.1.** Record: one file, fs/minix/bitmap.c, +22/-4. It adds a
+static helper `minix_mark_bitmap_dirty()` and changes four call sites:
+`minix_free_block`, `minix_new_block`, `minix_free_inode` and
+`minix_new_inode`. Scope: a surgical fix in a single file.
 
-### Phase 6: Local tree
-- **6.1** Both the test file and the fixed kernel code exist here.
-- **6.2** `git diff 335ae22c2e9db~1 HEAD -- bridge_mdb_max.sh` is empty,
-  so the local file matches upstream's pre-image byte for byte. `git
-  apply --check` passes.
-- **6.3** The companion fix is present. The test itself is not.
+**Step 2.2.** Record:
+- **Before:** a plain `mark_buffer_dirty(bh)` on a buffer that may have
+  lost BH_Uptodate.
+- **After:** under `lock_buffer`, if the buffer is not uptodate, clear
+  BH_Write_EIO and set BH_Uptodate, then dirty it and unlock.
+- The memory copy is authoritative, so setting uptodate again is
+  correct.
 
-### Phase 7: Subsystem
-- Selftests for net/bridge multicast snooping. The bridge is in the
-  IMPORTANT tier, and its tests are regularly maintained.
-- 7.3.y already carries selftest backports, for example d9af0b56bb2d3,
-  1c7e736601bf7 and 781f1375270ef.
+**Step 2.3.** Record: category is (g) logic / error-recovery handling.
+- It stops the WARN on every later bitmap update after a write error.
+- It brings the buffer state back in line, so the next writeback writes
+  the bitmap again.
 
-### Phase 8: Impact and risk
-- **8.1** It affects only people who run kselftests: CI, distros and the
-  stable testing farms.
-- **8.2–8.3** No runtime trigger or failure mode, because no kernel code
-  changes.
-- **8.4**
-  - **Benefit:** a regression check in 7.3.y for a snooping bypass that
-    a host behind a limited port can trigger.
-  - **Risk:** essentially zero. The worst case is a test failure in
-    environments with an old iproute2, and the script already gates on
-    that (line 1423).
+**Step 2.4.** Record: the fix is obviously correct and follows the
+existing ext2 pattern. In fs/ext2/super.c:1239-1252,
+`ext2_clear_super_error` does the same `clear_buffer_write_io_error`
+plus `set_buffer_uptodate` on its long-lived superblock buffer.
+- The regression risk is `lock_buffer()`, which can sleep.
+- I checked all four call sites. Each one runs after
+  `spin_unlock(&bitmap_lock)`, and the itree callers run outside
+  `pointers_lock`: `splice_branch` calls free after `write_unlock`, and
+  `truncate`/`free_data`/`free_branches` hold no lock.
+- The error is not lost: `mark_buffer_write_io_error()` has already
+  recorded it in the mapping with `mapping_set_error`.
 
-### Phase 9: Synthesis
-- **For:**
-  - It pairs with a fix already in this tree.
-  - Same author and series.
-  - Acked and tested.
-  - Applies cleanly.
-  - Zero runtime risk.
-  - It checks a security-relevant fix (snooping can be disabled from a
-    port that hit its limit).
-- **Against:** It is not itself a bug fix.
-- **Unresolved:** I did not run the test in a VM.
+## Phase 3: Git history
+**Step 3.1.** Record: the `mark_buffer_dirty(bh)` lines in bitmap.c date
+back to `^1da177e4c3f41` (2.6.12-rc2). The WARN in `mark_buffer_dirty`
+came in with 787d2214c19bcc (2007). The bug is old and present in this
+tree.
 
-**Stable rules checklist:**
+**Step 3.2.** Record: there is no Fixes: tag. The bug is a long-standing
+interaction between old code and the buffer layer.
 
-| # | Criterion | Result |
-|---|---|---|
-| 1 | Obviously correct and tested | PASS (Tested-by, acked) |
-| 2 | Fixes a real bug | PASS, indirectly: it tests the real bug fixed
-by 3842c22aaf34d |
-| 3 | Important issue | PASS for the companion fix (bridge-wide snooping
-disable) |
-| 4 | Small and contained | PASS (+138, test-only) |
-| 5 | No new features or APIs | PASS |
-| 6 | Applies to the local tree | PASS (`apply --check` clean) |
+**Step 3.3.** Record: upstream has a few later minix commits:
+- ff4e824eba982
+- ccb8bbf93985d
+- 1037134824e9d
+- fc9577079df8a
 
-- **9.3 Exception category:** A selftest that accompanies a fix
-  backported to the same tree. Stable routinely takes these.
-- **9.4 Decision:** YES.
+None of them is a prerequisite. The fix stands alone; `b4 dig -a` shows
+a single v1 patch.
 
-### Verification
-- [Phase 1] Parsed the tags as listed. There is no Fixes: or Reported-
-  by: on the test.
-- [Phase 2] Diff: one file, +138/-0, three helpers, one test function
-  and 12 wrappers wired into the existing suites.
-- [Phase 3] `git describe HEAD` gives v7.3.6.
-- [Phase 3] `git merge-base --is-ancestor 3842c22aaf34d HEAD` reports it
-  is in the tree. Its message names upstream 1d0590f96fa41 and `Fixes:
-  b57e8d870d52`.
-- [Phase 3] `git describe --contains`: 1d0590f96fa41 is the parent of
-  335ae22c2e9db, both in next-20261021, so they are one series.
-- [Phase 3] `git show 3842c22aaf34d`: it adds `br_multicast_del_group()`
-  and calls it on failure in `br_mdb_add_group()`,
-  `br_mdb_add_group_src_fwd()` and `__br_multicast_add_group()`.
-- [Phase 3/6] `git log -- bridge_mdb_max.sh` locally: the latest change
-  is a8470953b4caf.
-- [Phase 3/6] `git diff 335ae22c2e9db~1 HEAD` on that file is empty, so
-  the local copy is identical to the upstream pre-image.
-- [Phase 6] `git apply --check` on the format-patch of 335ae22c2e9db
-  succeeds.
-- [Phase 3.5] grep: the helpers accept `n` and `grp`. `bridge mdb flush`
-  is already used. The iproute2 `mcast_max_groups` gate is at line 1423.
-- [Phase 4] `b4 dig -a`: single v1 revision, 2-patch net series.
-- [Phase 4] `b4 dig -m`: 5 messages with Nikolay's Ack, Goller's
-  Tested/Reviewed and the patchwork-bot applied notice. No NAKs and no
-  stable discussion.
-- [Phase 7] `git log v7.3..HEAD -- tools/testing/selftests/net/` shows 6
-  commits, so selftest backports already happen in 7.3.y.
-- UNVERIFIED: I did not run the test in this tree.
+**Step 3.4.** Record: this is the author's only commit under fs/ in
+origin/master. The maintainer applying it (Brauner) carries the weight.
+
+**Step 3.5.** Record: the fix uses only `lock_buffer`, `unlock_buffer`,
+`buffer_uptodate`, `clear_buffer_write_io_error`, `set_buffer_uptodate`
+and `mark_buffer_dirty`, all long-standing. There are no dependencies.
+`git apply --check` succeeds on v7.3.6.
+
+## Phase 4: Mailing list
+**Step 4.1.** Record: `b4 dig` found
+https://patch.msgid.link/20261019013645.40834-1-sanan.hasanou@gmail.com,
+v1 only. Brauner replied "Applied to the vfs.fixes branch", so the
+maintainer treats it as a fix. There were no NAKs or objections.
+
+**Step 4.2.** Record: Brauner, Jan Kara, Al Viro, linux-fsdevel and LKML
+were all on the recipient list.
+
+**Step 4.3.** Record: the syzbot report "[syzbot] [fs?] WARNING in
+V1_minix_truncate (2)" is against v7.3-rc6 (b88c841d1164). syzbot later
+found a C reproducer on 58161ead29e5. The console shows "IO error
+syncing minix inode" followed by `!buffer_uptodate(bh)` at
+fs/buffer.c:991.
+
+**Step 4.4.** Record: no series; standalone.
+
+**Step 4.5.** Record: a lei search of the stable list found no specific
+discussion; the only hits were unrelated release announcements.
+
+## Phase 5: Code semantics
+**Step 5.1.** Record: `minix_free_block`, `minix_new_block`,
+`minix_free_inode`, `minix_new_inode`, plus the new helper.
+
+**Step 5.2.** Record: callers:
+- **Block bitmap functions:** `alloc_branch`, `splice_branch`,
+  `free_data` and `free_branches` in itree_common.c, reached from
+  get_block (write path) and truncate.
+- **`minix_new_inode`:** create, mknod, symlink and mkdir in namei.c.
+- **`minix_free_inode`:** `minix_evict_inode`.
+
+**Step 5.3.** Record: the callees are plain buffer-head flag helpers. No
+allocation is involved.
+
+**Step 5.4.** Record: the path is `mkdirat` → `vfs_mkdir` →
+`minix_mkdir` → `iput` → `evict` → `minix_evict_inode` →
+`V1_minix_truncate` → `free_data` → `minix_free_block`. It is reachable
+from syscalls on a mounted minix fs after any bitmap write failure.
+Mounting minix needs CAP_SYS_ADMIN.
+
+**Step 5.5.** Record: ext2 already uses the same pattern for its
+superblock buffer.
+
+## Phase 6: Local tree
+**Step 6.1.** Record: the tree is v7.3.6 (Makefile 7.3.6). All four call
+sites exist exactly as in the diff context. The trace line numbers match
+this tree: buffer.c:991 is the WARN, and namei.c:136 is the `iput` on
+`minix_mkdir`'s error path.
+
+**Step 6.2.** Record: applies cleanly (`git apply --check` → APPLY_OK).
+
+**Step 6.3.** Record: no earlier or alternative fix is in this tree.
+
+## Phase 7: Subsystem
+**Step 7.1.** Record: fs/minix is a peripheral filesystem, but it gets a
+steady stream of syzbot fixes.
+
+**Step 7.2.** Record: the subsystem is mature with low activity, so the
+bug is long-standing.
+
+## Phase 8: Impact and risk
+**Step 8.1.** Record: users who mount minix filesystems.
+
+**Step 8.2.** Record: any bitmap writeback I/O error, such as a shrunk
+loop device, a pulled USB stick or a transient media error, followed by
+a bitmap update. syzbot reproduces it reliably with a C reproducer. It
+needs privileges to mount.
+
+**Step 8.3.** Record:
+- A WARN on every boot-lifetime where this happens; it is a panic when
+  `panic_on_warn` is set, which syzbot and some hardened setups use.
+- Without the fix, the bitmap buffer also stays not-uptodate with
+  BH_Write_EIO set, so its later state is inconsistent.
+
+Severity: MEDIUM.
+
+**Step 8.4.** Record: benefit is moderate: it fixes a syzbot-
+reproducible WARN and restores correct buffer state. Risk is very low:
+22 lines in one file with a known-good pattern, and the call contexts
+allow sleeping. The ratio is favorable.
+
+## Phase 9: Synthesis
+**Step 9.1.** Record:
+- **For:** syzbot report with a C reproducer; small, obviously correct
+  fix; applied to vfs.fixes by the maintainer; mirrors ext2; clean
+  apply; the bug has existed since 2.6.12.
+- **Against:** minix is niche; the failure is a WARN rather than an
+  oops; triggering it needs mount privileges plus an I/O error.
+- **Unresolved:** I did not trace whether bdev writeback writes a not-
+  uptodate dirty buffer, or whether a later read could overwrite the in-
+  memory bitmap. This does not drive the decision.
+
+**Step 9.2.** Record:
+1. **Obviously correct and tested:** PASS. Maintainer-applied, ext2
+   precedent, syzbot reproducer.
+2. **Real bug:** PASS. syzbot report on v7.3-rc6.
+3. **Important:** PASS (borderline). It is a WARN, which becomes a panic
+   with `panic_on_warn`, plus inconsistent bitmap buffer state after an
+   I/O error.
+4. **Small and contained:** PASS. +22/-4 in one file.
+5. **No new features or APIs:** PASS. Only a static helper is added.
+6. **Applies to this tree:** PASS. Clean apply.
+
+**Step 9.3.** Record: none of the exception categories applies; this is
+a plain bug fix.
+
+**Step 9.4.** The fix is a small, surgical correction for a syzbot-
+reproducible warning, accepted on the maintainer's fixes branch. It
+applies cleanly to this tree, has no prerequisites and carries minimal
+risk.
+
+## Verification
+- [Phase 1] Read the upstream commit 60e23b13980bb (origin/master): its
+  tags are syzbot Reported-by, Closes, Link, and Brauner's SoB.
+- [Phase 2] Diff: +22/-4 in fs/minix/bitmap.c across the four call
+  sites. The ext2 equivalent is at fs/ext2/super.c:1239-1252.
+- [Phase 2] fs/buffer.c in this tree: line 991 is
+  `WARN_ON_ONCE(!buffer_uptodate(bh))`. `bh_end_write` (lines 209-210)
+  and the async write end (lines 414-415) call
+  `mark_buffer_write_io_error` and then `clear_buffer_uptodate`.
+- [Phase 2] Locking: `bitmap_lock` is released before each dirty call.
+  In itree_common.c, `splice_branch` frees after `write_unlock`, and
+  `truncate`/`free_data`/`free_branches` hold no lock. `lock_buffer` is
+  safe at every site.
+- [Phase 3] git blame: the `mark_buffer_dirty` calls date to
+  `^1da177e4c3f41` and the WARN to 787d2214c19bcc (2007).
+- [Phase 3] `git log v7.3..origin/master -- fs/minix/` shows no
+  prerequisites.
+- [Phase 4] `b4 dig -a`: only v1 exists. `b4 dig -w`: Brauner, Kara,
+  Viro and fsdevel were included. The saved mbox shows Brauner's
+  "Applied to the vfs.fixes branch".
+- [Phase 4] lei: the syzbot report against v7.3-rc6 includes the trace
+  and a C reproducer on 58161ead29e5.
+- [Phase 4] lei on the stable list: no specific discussion found.
+- [Phase 6] `git describe` gives v7.3.6, and `git apply --check`
+  succeeds. The trace line numbers (namei.c:136 `iput`, buffer.c:991)
+  match this tree.
+- UNVERIFIED: the effect of a dirty, not-uptodate bitmap buffer on later
+  bdev writeback or reads. It is not used in the decision.
 
 **YES**
 
- .../net/forwarding/bridge_mdb_max.sh          | 138 ++++++++++++++++++
- 1 file changed, 138 insertions(+)
+ fs/minix/bitmap.c | 26 ++++++++++++++++++++++----
+ 1 file changed, 22 insertions(+), 4 deletions(-)
 
-diff --git a/tools/testing/selftests/net/forwarding/bridge_mdb_max.sh b/tools/testing/selftests/net/forwarding/bridge_mdb_max.sh
-index 625162fd7e8b4..4ebffe4588a20 100755
---- a/tools/testing/selftests/net/forwarding/bridge_mdb_max.sh
-+++ b/tools/testing/selftests/net/forwarding/bridge_mdb_max.sh
-@@ -399,6 +399,24 @@ bridge_port_vlan_maxgroups_set()
- 	bridge vlan set $locus mcast_max_groups $max
+diff --git a/fs/minix/bitmap.c b/fs/minix/bitmap.c
+index deac05472befc..3d5691111183d 100644
+--- a/fs/minix/bitmap.c
++++ b/fs/minix/bitmap.c
+@@ -39,6 +39,24 @@ static __u32 count_free(struct buffer_head *map[], unsigned blocksize, __u32 num
+ 	return sum;
  }
  
-+bridge_mcast_snooping_get()
++/*
++ * The bitmap buffers stay pinned for the lifetime of the mount and their
++ * in-memory contents are authoritative.  A failed writeback clears
++ * BH_Uptodate on them, so restore it before redirtying the buffer instead
++ * of tripping the warning in mark_buffer_dirty().  The buffer lock keeps
++ * this from racing with a write that is still in flight.
++ */
++static void minix_mark_bitmap_dirty(struct buffer_head *bh)
 +{
-+	ip -j -d link show dev br0 |
-+	    jq '.[].linkinfo.info_data.mcast_snooping'
++	lock_buffer(bh);
++	if (!buffer_uptodate(bh)) {
++		clear_buffer_write_io_error(bh);
++		set_buffer_uptodate(bh);
++	}
++	mark_buffer_dirty(bh);
++	unlock_buffer(bh);
 +}
 +
-+bridge_mcast_hash_max_get()
-+{
-+	ip -j -d link show dev br0 |
-+	    jq '.[].linkinfo.info_data.mcast_hash_max'
-+}
-+
-+bridge_mdb_entries_count()
-+{
-+	bridge -j mdb show dev br0 |
-+	    jq '[.[].mdb[] | [.grp, .src, .vid]] | unique | length'
-+}
-+
- test_ngroups_reporting()
+ void minix_free_block(struct inode *inode, unsigned long block)
  {
- 	local CFG=$1; shift
-@@ -938,6 +956,114 @@ test_8021qvs_maxgroups_too_many_entries_ctl6()
- 	test_maxgroups_too_many_entries ctl6 port_vlan "dev $swp1 vid 10"
+ 	struct super_block *sb = inode->i_sb;
+@@ -64,7 +82,7 @@ void minix_free_block(struct inode *inode, unsigned long block)
+ 		printk("minix_free_block (%s:%lu): bit already cleared\n",
+ 		       sb->s_id, block);
+ 	spin_unlock(&bitmap_lock);
+-	mark_buffer_dirty(bh);
++	minix_mark_bitmap_dirty(bh);
+ 	return;
  }
  
-+test_maxgroups_hash_max()
-+{
-+	local CFG=$1; shift
-+	local context=$1; shift
-+	local locus=$1; shift
-+
-+	local hash_max n i
-+
-+	RET=0
-+
-+	hash_max=$(bridge_mcast_hash_max_get)
-+
-+	# Make sure the port has entries, so that max == n is not 0 (no limit).
-+	${CFG}_entries_add "$locus" temp 2 120
-+	check_err $? "$locus: Couldn't add MDB entries"
-+	n=$(bridge_${context}_ngroups_get "$locus")
-+
-+	# Leave room for three more MDB entries.
-+	ip link set dev br0 type bridge \
-+		mcast_hash_max $(($(bridge_mdb_entries_count) + 3))
-+	check_err $? "Couldn't set mcast_hash_max"
-+
-+	# Port at its maximum: (*, G) entries are rejected.
-+	bridge_${context}_maxgroups_set "$locus" "$n"
-+	check_err $? "$locus: Couldn't set maximum"
-+	for i in $(seq 121 124); do
-+		${CFG}_entries_add "$locus" temp 2 "$i" &> /dev/null
-+	done
-+
-+	# One more slot: (*, G) is accepted, (S, G) is rejected.
-+	bridge_${context}_maxgroups_set "$locus" $((n + 1))
-+	check_err $? "$locus: Couldn't set maximum"
-+	for i in $(seq 125 128); do
-+		${CFG}_entries_add "$locus" temp 2 "$i" &> /dev/null
-+	done
-+
-+	[[ $(bridge_mcast_snooping_get) == 1 ]]
-+	check_err $? "Multicast snooping disabled by rejected MDB entries"
-+
-+	bridge mdb flush dev br0
-+	ip link set dev br0 type bridge mcast_snooping 1
-+	ip link set dev br0 type bridge mcast_hash_max "$hash_max"
-+	bridge_${context}_maxgroups_set "$locus" 0
-+	check_err $? "$locus: Couldn't set maximum to 0"
-+
-+	log_test "$CFG: $context maxgroups: rejected entries do not exhaust MDB"
-+}
-+
-+test_8021d_maxgroups_hash_max_cfg4()
-+{
-+	test_maxgroups_hash_max cfg4 port "dev $swp1"
-+}
-+
-+test_8021d_maxgroups_hash_max_ctl4()
-+{
-+	test_maxgroups_hash_max ctl4 port "dev $swp1"
-+}
-+
-+test_8021d_maxgroups_hash_max_cfg6()
-+{
-+	test_maxgroups_hash_max cfg6 port "dev $swp1"
-+}
-+
-+test_8021d_maxgroups_hash_max_ctl6()
-+{
-+	test_maxgroups_hash_max ctl6 port "dev $swp1"
-+}
-+
-+test_8021q_maxgroups_hash_max_cfg4()
-+{
-+	test_maxgroups_hash_max cfg4 port "dev $swp1 vid 10"
-+}
-+
-+test_8021q_maxgroups_hash_max_ctl4()
-+{
-+	test_maxgroups_hash_max ctl4 port "dev $swp1 vid 10"
-+}
-+
-+test_8021q_maxgroups_hash_max_cfg6()
-+{
-+	test_maxgroups_hash_max cfg6 port "dev $swp1 vid 10"
-+}
-+
-+test_8021q_maxgroups_hash_max_ctl6()
-+{
-+	test_maxgroups_hash_max ctl6 port "dev $swp1 vid 10"
-+}
-+
-+test_8021qvs_maxgroups_hash_max_cfg4()
-+{
-+	test_maxgroups_hash_max cfg4 port_vlan "dev $swp1 vid 10"
-+}
-+
-+test_8021qvs_maxgroups_hash_max_ctl4()
-+{
-+	test_maxgroups_hash_max ctl4 port_vlan "dev $swp1 vid 10"
-+}
-+
-+test_8021qvs_maxgroups_hash_max_cfg6()
-+{
-+	test_maxgroups_hash_max cfg6 port_vlan "dev $swp1 vid 10"
-+}
-+
-+test_8021qvs_maxgroups_hash_max_ctl6()
-+{
-+	test_maxgroups_hash_max ctl6 port_vlan "dev $swp1 vid 10"
-+}
-+
- test_maxgroups_too_many_cross_vlan()
- {
- 	local CFG=$1; shift
-@@ -1177,6 +1303,7 @@ test_8021d_maxgroups_cfg4()
- 	test_8021d_maxgroups_zero_cfg4
- 	test_8021d_maxgroups_too_low_cfg4
- 	test_8021d_maxgroups_too_many_entries_cfg4
-+	test_8021d_maxgroups_hash_max_cfg4
+@@ -83,7 +101,7 @@ int minix_new_block(struct inode * inode)
+ 		if (j < bits_per_zone) {
+ 			minix_set_bit(j, bh->b_data);
+ 			spin_unlock(&bitmap_lock);
+-			mark_buffer_dirty(bh);
++			minix_mark_bitmap_dirty(bh);
+ 			j += i * bits_per_zone + sbi->s_firstdatazone-1;
+ 			if (j < sbi->s_firstdatazone || j >= sbi->s_nzones)
+ 				break;
+@@ -216,7 +234,7 @@ void minix_free_inode(struct inode * inode)
+ 	if (!minix_test_and_clear_bit(bit, bh->b_data))
+ 		printk("minix_free_inode: bit %lu already cleared\n", bit);
+ 	spin_unlock(&bitmap_lock);
+-	mark_buffer_dirty(bh);
++	minix_mark_bitmap_dirty(bh);
  }
  
- test_8021d_maxgroups_ctl4()
-@@ -1184,6 +1311,7 @@ test_8021d_maxgroups_ctl4()
- 	test_8021d_maxgroups_zero_ctl4
- 	test_8021d_maxgroups_too_low_ctl4
- 	test_8021d_maxgroups_too_many_entries_ctl4
-+	test_8021d_maxgroups_hash_max_ctl4
- }
- 
- test_8021d_maxgroups_cfg6()
-@@ -1191,6 +1319,7 @@ test_8021d_maxgroups_cfg6()
- 	test_8021d_maxgroups_zero_cfg6
- 	test_8021d_maxgroups_too_low_cfg6
- 	test_8021d_maxgroups_too_many_entries_cfg6
-+	test_8021d_maxgroups_hash_max_cfg6
- }
- 
- test_8021d_maxgroups_ctl6()
-@@ -1198,6 +1327,7 @@ test_8021d_maxgroups_ctl6()
- 	test_8021d_maxgroups_zero_ctl6
- 	test_8021d_maxgroups_too_low_ctl6
- 	test_8021d_maxgroups_too_many_entries_ctl6
-+	test_8021d_maxgroups_hash_max_ctl6
- }
- 
- test_8021q_maxgroups_cfg4()
-@@ -1205,6 +1335,7 @@ test_8021q_maxgroups_cfg4()
- 	test_8021q_maxgroups_zero_cfg4
- 	test_8021q_maxgroups_too_low_cfg4
- 	test_8021q_maxgroups_too_many_entries_cfg4
-+	test_8021q_maxgroups_hash_max_cfg4
- }
- 
- test_8021q_maxgroups_ctl4()
-@@ -1212,6 +1343,7 @@ test_8021q_maxgroups_ctl4()
- 	test_8021q_maxgroups_zero_ctl4
- 	test_8021q_maxgroups_too_low_ctl4
- 	test_8021q_maxgroups_too_many_entries_ctl4
-+	test_8021q_maxgroups_hash_max_ctl4
- }
- 
- test_8021q_maxgroups_cfg6()
-@@ -1219,6 +1351,7 @@ test_8021q_maxgroups_cfg6()
- 	test_8021q_maxgroups_zero_cfg6
- 	test_8021q_maxgroups_too_low_cfg6
- 	test_8021q_maxgroups_too_many_entries_cfg6
-+	test_8021q_maxgroups_hash_max_cfg6
- }
- 
- test_8021q_maxgroups_ctl6()
-@@ -1226,6 +1359,7 @@ test_8021q_maxgroups_ctl6()
- 	test_8021q_maxgroups_zero_ctl6
- 	test_8021q_maxgroups_too_low_ctl6
- 	test_8021q_maxgroups_too_many_entries_ctl6
-+	test_8021q_maxgroups_hash_max_ctl6
- }
- 
- test_8021qvs_maxgroups_cfg4()
-@@ -1234,6 +1368,7 @@ test_8021qvs_maxgroups_cfg4()
- 	test_8021qvs_maxgroups_zero_cross_vlan_cfg4
- 	test_8021qvs_maxgroups_too_low_cfg4
- 	test_8021qvs_maxgroups_too_many_entries_cfg4
-+	test_8021qvs_maxgroups_hash_max_cfg4
- 	test_8021qvs_maxgroups_too_many_cross_vlan_cfg4
- }
- 
-@@ -1243,6 +1378,7 @@ test_8021qvs_maxgroups_ctl4()
- 	test_8021qvs_maxgroups_zero_cross_vlan_ctl4
- 	test_8021qvs_maxgroups_too_low_ctl4
- 	test_8021qvs_maxgroups_too_many_entries_ctl4
-+	test_8021qvs_maxgroups_hash_max_ctl4
- 	test_8021qvs_maxgroups_too_many_cross_vlan_ctl4
- }
- 
-@@ -1252,6 +1388,7 @@ test_8021qvs_maxgroups_cfg6()
- 	test_8021qvs_maxgroups_zero_cross_vlan_cfg6
- 	test_8021qvs_maxgroups_too_low_cfg6
- 	test_8021qvs_maxgroups_too_many_entries_cfg6
-+	test_8021qvs_maxgroups_hash_max_cfg6
- 	test_8021qvs_maxgroups_too_many_cross_vlan_cfg6
- }
- 
-@@ -1261,6 +1398,7 @@ test_8021qvs_maxgroups_ctl6()
- 	test_8021qvs_maxgroups_zero_cross_vlan_ctl6
- 	test_8021qvs_maxgroups_too_low_ctl6
- 	test_8021qvs_maxgroups_too_many_entries_ctl6
-+	test_8021qvs_maxgroups_hash_max_ctl6
- 	test_8021qvs_maxgroups_too_many_cross_vlan_ctl6
- }
- 
+ struct inode *minix_new_inode(const struct inode *dir, umode_t mode)
+@@ -252,7 +270,7 @@ struct inode *minix_new_inode(const struct inode *dir, umode_t mode)
+ 		return ERR_PTR(-ENOSPC);
+ 	}
+ 	spin_unlock(&bitmap_lock);
+-	mark_buffer_dirty(bh);
++	minix_mark_bitmap_dirty(bh);
+ 	j += i * bits_per_zone;
+ 	if (!j || j > sbi->s_ninodes) {
+ 		iput(inode);
 -- 
 2.53.0
 
