@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874523;
-	b=YOq9l/8EOztO5uPwE01X0FslrWuPPxZnmErAGMBz5qchnX6AimgzillCgS8i1XvEZ5l9
-	 Eds+EGgsyeRAzL7mehWAnXDVT/uSW8fLKZgmzBU/Pj1oSS3CVE+SPfJD5dbE1qSkQ1RAt
-	 PRtKHEVyR3xXZuoqGOFN61NAP9JAMwFpjLpVeB2ySSYIciwHm1tLko+b0fglRhwZfZl9/
-	 5/yfyXDJEYrv7efzEFI4VBzq4T6hIlkeeOcP2W35CpNrldhrufpidptIoPQ1v0ZiJewpg
-	 jp99EZ4DO9hDxEE/3gFVur7CzTMDFzKRfGQstY5H7dlfsAn8sUHAqHSKEDcBenKXB9g==
+	t=1797874525;
+	b=X0TbO3+hu6azWCxmeqEBMeN/8zwdxMXMa+eI16EgX6Eq6+zKP99ykNwgzbIJSPdiUT36
+	 8vvsNstM2rnDhYyVKSno4DPlZ05ZBI620YfeuTgN4sK4RdCNzz93K+r/6KjHkhIT1VLwf
+	 ikCMMoDxZhyTn59r0xE3G5t4ETCB2pTmLmR0s6dX8ofCLOqyjANY407QQtsLOKIdRIYUK
+	 wcZpXDBk5QsHlOezUOIgZsBkc6r9qvCqDRjLel7Bf8a9OWQLim0UNQZEeDzLmlOJF3vt2
+	 P4DqPJFUXMGVb2hX86UNqQyN7ZYUl0Yckxe8e4Z4z098zVVKZYkUIIOyM3JUO+HZiRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874523;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874525;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=UJrljBjSL9pR9Z4pAGZK8UqZINEXGi3g0GRhIIdHH2c=;
-	b=rKHiOymKohJS6dCjaycOOGASYzpx6EKNazrz5hsmzSAPa2BAXrAG7V+bKqZ/9Q6ZFh/+
-	 2p+1oZxF5EllTcZsSJxV7PQHlGrdOSCrBMIx/ZuyGkLlqBbyPAm5yrvgdykuP74f325gK
-	 GrTrtraCX+I7KuqN/ZRMl6v4etFxxNBvON0XttGDjMJ5JzOXuthfnKM58Zbi1nxUlEmd0
-	 XWs1qnuKDAL7xyGbGLnsAjSaZ10ZDBoT5gh50HhfGE4oV+nVwf5D/B2IPolv0G1XLGewc
-	 mbiMbq+tTLKh+fxeUBiPQphkgUT5ucKU7RVLTMzKiWqTgYvDT1Nc5eFOaucXvktulLw==
+	bh=ZmBn8gBFLsfBCh9wIo/MJLw1rFEmDugCmgbKMQE7hvQ=;
+	b=AsffNMKovlS9XK7egsXVOCbw7rbcXrH+ueig+lM5BijRWqoP6QXUcfIkUhn+DS9ua16F
+	 0SXKpX0uEYPZ2aFaVylHT9CKenwjuzEVPtr7IE7WUkL/qEOvOE7gaQgtJoeGFp9NFGMox
+	 Kg99/zNeRLdiYwchlxb8z/5XmF9gOJ/r0neoBcd08tjkisx7cJckjuTfnJXI7w4+sznOX
+	 kIkh5CQQhhFiGSpsi5yL4WXsVe3ZtSNBBmRArzHmxp4bVjZZNgdkM8aMa2Y21u5qGA0EE
+	 AxNkwm59ExNYDlOadkoKOc2FjwKtYRc3K1K7FNiDlHoDDsxcLfS9uA6Nt3oNnQUOlfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ntez5XKO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FBUJUFNv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8623C60AB5D0;
-	Mon, 21 Dec 2026 17:35:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A96F61244AD;
+	Mon, 21 Dec 2026 17:35:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ntez5XKO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BB481F000DB;
-	Mon, 21 Dec 2026 17:35:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FBUJUFNv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1767C1F000DE;
+	Mon, 21 Dec 2026 17:35:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874523;
-	bh=UJrljBjSL9pR9Z4pAGZK8UqZINEXGi3g0GRhIIdHH2c=;
+	s=k20260515; t=1797874524;
+	bh=ZmBn8gBFLsfBCh9wIo/MJLw1rFEmDugCmgbKMQE7hvQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ntez5XKOckoOD7AoDXBZqUo4BLVVIP2PIe2mf2zeFwLtbxLpcx6IVRjALQ0ozJnKA
-	 XH9j5tzt5vkQrdgqVHl+cDlgaWRZItAE0Ti86Y0nixCx3vkocA8JSFwGI9eNXv6r2F
-	 kvvnIvblkLwmlVKIYp4hT2OD3+NQm1flstNhVyQrw49ucTXO8cHpz3cI7ithTX8z0h
-	 /JKd3XYiZ7fTb/6m+3nTEFMH3gH9qQlqTd4UX8nYIV0AQP6bJT2PA6sQ2Blavh05wC
-	 UgPDBUYjRqBJAe4hj7Kts8BaEJ2++BIbsyIYKt4M1tK/QVMfym6FLiQ2m5n0KJp2W3
-	 K0mSNsuGwafNg==
+	b=FBUJUFNvooeZrNzoIfCuouU4el5r36A3Gim6hMvaixG96zmR2fbg4MKWagXxwiVjo
+	 YJb8tQkh8Flc9lxKW8LsrlNX5g5Xopw7B5mnAnoCWwO/iRMtmoKEfpZ3leYAItByCD
+	 1+GYoupudX25OueBrYS1wASqHlxcjjLwW1evtEM8oMf7xS9/Um/P4BfAAo7jiXxIGJ
+	 oN8wTobFuGow3O5DxDnCI2jUyz3TWynXnGZXi7lI0sDAjSSoIq/aULYGmIrNKeBo1x
+	 ymciWI6VMz5BwvHsUUX1q/zkivDDYCdejOnKhVXAAPV8eun9SnluvE+ndUsfDl2KaC
+	 sk8on4fN1wzLg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Manuel Fombuena <fombuena@outlook.com>,
-	Lee Jones <lee@kernel.org>,
+Cc: Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	pavel@ucw.cz,
-	linux-leds@vger.kernel.org,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] leds: st1202: Give the channel current ceiling a single helper
-Date: Mon, 21 Dec 2026 12:00:31 -0500
-Message-ID: <20261221171316.1184659-716-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] netlink: specs: netdev: update doc for xsk tx-checksum and zc-max-segs
+Date: Mon, 21 Dec 2026 12:00:32 -0500
+Message-ID: <20261221171316.1184659-717-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,367 +69,322 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Manuel Fombuena <fombuena@outlook.com>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit e264a106d8fc45fd82891cb0c4f8bd9e2c48c152 ]
+[ Upstream commit 8050e0efd4cf6276605bc3cfa60ebd543896fecf ]
 
-The channel current register is 8 bits wide, while max_brightness comes
-from the device tree and can be larger. The brightness, pattern and
-blink paths each apply that limit on their own, open-coding the same
-min_t() against U8_MAX, and the blink path previously drifted from the
-others by ignoring max_brightness altogether.
+Minor touch ups to the XSK-related doc strings in the netdev spec.
 
-Move the limit into st1202_iled_max() and use it in all three places.
-Each path programs the same value as before: the LED core already limits
-brightness to max_brightness, so capping it against st1202_iled_max() in
-st1202_led_set() gives the same result as capping it against U8_MAX.
+Tx checksum is (obviously?) Layer 4 (TCP/UDP), not Layer 3 (IP).
 
-Signed-off-by: Manuel Fombuena <fombuena@outlook.com>
-Assisted-by: LLM
-Link: https://patch.msgid.link/GV1PR08MB8497935DA426302FB808A81EC5BA2@GV1PR08MB8497.eurprd08.prod.outlook.com
-Signed-off-by: Lee Jones <lee@kernel.org>
+The xdp_zc_max_segs change is more subtle, I guess, but to kernel devs
+saying "frags" may sound like the number of skb frags. The value includes
+the head in this case. The default of 1 means single buffer, XDP_USE_SG
+sockets are refused when it is 1. Let's use the word "buffer" instead
+of "frag".
+
+Link: https://patch.msgid.link/20260916021608.1702731-1-kuba@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `e264a106d8fc` to the checked-out v7.3.6 tree.** The commit
-message says the LED core always limits brightness before calling the
-driver. In this tree, a second brightness request can bypass that limit
-while an earlier update is queued. With a board ceiling of 32 and a
-request of 255, a test using the local core and driver functions
-recorded a channel-current write of **255 before the patch and 32 after
-it**. The test used a mock register. [LED core queue
-path](/home/sasha/linux-cve/drivers/leds/led-core.c:312) · [Driver
-current write](/home/sasha/linux-cve/drivers/leds/leds-st1202.c:210)
+Backport `8050e0efd4cf6` to the checked-out **v7.3.6** tree. Its netdev
+specification misidentifies AF_XDP transmit checksum offload as an L3
+operation and leaves the zero-copy buffer limit ambiguous. Both
+corrections match the local implementation. The patch applies cleanly,
+regenerates the expected headers, and leaves the generated kernel code
+byte-for-byte identical.
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `leds: st1202:`. Action verb **Give**. The
-stated intent is to share one channel-current ceiling across brightness,
-pattern and blink operations. |
-| 1.2 Tags | `Signed-off-by: Manuel Fombuena <fombuena@outlook.com>`,
-`Assisted-by: LLM`, `Link:` to the original submission, and `Signed-off-
-by: Lee Jones <lee@kernel.org>`. There are no `Fixes`, `Reported-by`,
-`Tested-by`, `Reviewed-by`, `Acked-by` or stable Cc trailers. [Original
-submission](https://patch.msgid.link/GV1PR08MB8497935DA426302FB808A81EC5
-BA2@GV1PR08MB8497.eurprd08.prod.outlook.com) |
-| 1.3 Body | The author describes an 8-bit current register, a firmware-
-supplied maximum and a historical blink bug. The message claims
-identical register values after factoring out the limit. It gives no
-affected version, crash, or failing example for this commit. |
-| 1.4 Hidden fix | The claim holds for pattern, blink and brightness
-requests that reach the ordinary core clamp. It fails for a queued
-brightness request. The new driver-side clamp enforces the board ceiling
-on that path. |
+- **1.1 Record:** The subsystem is `netlink: specs: netdev`. The action
+  is `update`, specifically to correct two AF_XDP capability
+  descriptions.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Jakub
+  Kicinski <kuba@kernel.org>` and the `Link` to the [original submission
+  ](https://patch.msgid.link/20260916021608.1702731-1-kuba@kernel.org).
+- **1.3 Record:** The author identifies the checksum as transport-layer
+  TCP/UDP and explains that the segment limit includes the head buffer.
+  The message gives one concrete example: a limit of `1` means single-
+  buffer operation. It names no affected release and reports no crash or
+  failed application.
+- **1.4 Record:** “Minor touch ups” understates a factual documentation
+  fix. The checksum layer determines which packet field an application
+  expects the device to fill. Whether the head counts determines how to
+  interpret the advertised limit.
 
 ### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/leds/leds-st1202.c`, **+9/−4**. One
-new private helper and three modified callbacks. |
-| 2.2 Four hunks | **Helper:** `st1202_iled_max()` returns
-`min(max_brightness, 255)`. **Brightness:** `st1202_led_set()`
-previously capped its input at 255 and now also caps it at the board
-maximum. **Pattern:** `st1202_led_pattern_set()` substitutes the helper
-for the identical expression used for PWM scaling and channel current.
-**Blink:** `st1202_blink_set()` substitutes the helper for the identical
-current-register argument. All three call sites are normal operating
-paths. |
-| 2.3 Mechanism | A range-enforcement bug. The old driver accepted a
-callback argument above a configured ceiling below 255. The new
-expression enforces both limits at the register write, regardless of how
-the core delivered the value. |
-| 2.4 Quality | The new bound is representable in `u8`. The patch
-preserves register addresses, write order, locking, channel enable logic
-and error handling. The behavior change is confined to brightness values
-that exceed a sub-255 board ceiling. |
+- **2.1 Record:** `Documentation/netlink/specs/netdev.yaml` changes by
+  +3/−2. `include/uapi/linux/netdev.h` and
+  `tools/include/uapi/linux/netdev.h` each change by +1/−1. Total
+  **+5/−4**, across four hunks. No function changes.
+- **2.2 Record:** The first YAML hunk changes `L3` to `L4`. The second
+  defines `xdp-zc-max-segs` as the maximum buffers **per packet,
+  including the head**. Each header hunk makes the matching checksum
+  comment correction. The attribute remains `u32` with minimum `1`, and
+  the checksum flag retains value `2`.
+- **2.3 Record:** The defect is in the description of an existing
+  userspace interface. The patch corrects how readers interpret two
+  values the kernel already reports.
+- **2.4 Record:** The changes are surgical. Comparing parsed YAML found
+  exactly two changed `doc` values. Both headers produced identical
+  preprocessor output before and after the patch.
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and origin | Local blame attributes the brightness cap to
-`9a3c787e1773`, the pattern cap to `59f5b161bdc4` and the blink cap to
-`cf9dcbd303be`. The unchecked core queue assignment comes from
-`f92135f10066`, first present in v7.2. On this stable branch,
-`b6a6e9be5a2b` made ST1202 brightness updates use the blocking callback.
-That combination is present in v7.3.6. |
-| 3.2 Fixes target | The candidate has no `Fixes:` target. Blame and the
-introducing diffs establish the relevant history independently. |
-| 3.3 File history | The preceding fixes addressed three distinct
-issues. `9a3c787e1773` stopped brightness wrapping at the 8-bit
-boundary, `cf9dcbd303be` made blink honor the board ceiling, and
-`0bbbab24054d` programmed current for hardware patterns. None caps a
-deferred brightness request at a board limit below 255. |
-| 3.4 Author | Manuel Fombuena authored all ten entries in the path-
-limited author search, including the brightness and blink fixes. The
-local LED subsystem entry lists Lee Jones and Pavel Machek as
-maintainers. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:14779) |
-| 3.5 Prerequisites | The affected callbacks and the preceding
-functional changes are present in `HEAD`. The candidate applies on its
-own. |
+- **3.1 Record:** Blame traces the checksum wording in all three files
+  to `48eb03dd26304`, first released in v6.8. The fragment wording comes
+  from `13ce2daa259a3`, first released in v6.6. Both introducing commits
+  are ancestors of local `HEAD`.
+- **3.2 Record:** There is no `Fixes` trailer. Inspection of the two
+  blame commits independently confirmed that they introduced TX checksum
+  metadata and the zero-copy segment attribute, respectively.
+- **3.3 Record:** The related commit `e5c157f081abf` exposed `xdp-zc-
+  max-segs` in the YNL device reply and retained the fragment wording.
+  Recent changes to these files include page-pool and device-memory
+  work. None supplies a missing prerequisite.
+- **3.4 Record:** `MAINTAINERS` lists Jakub Kicinski under `NETWORKING
+  [GENERAL]`, covering `Documentation/netlink/`. His path-limited
+  history includes other netlink specification corrections, including
+  `496a3e469fe0f` and `d9a8d1dc40a65`.
+- **3.5 Record:** The candidate introduces no symbol or dependency. The
+  fields it describes and the header generator are present locally. The
+  patch works standalone.
 
-### Phase 4 — Mailing-list research
+### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched **v2 13/13** by patch
-ID. The series grew from 11 patches in v1 to 13 in v2. The cover letter
-identifies this helper as new in v2. The automated Sashiko reply raised
-no issue on patch 13. The author addressed a saturation-versus-scaling
-concern on patch 12, and Lee Jones acknowledged applying v2 upstream. No
-later revision or objection to patch 13 surfaced in the retrieved
-thread. [Cover letter](https://lore.kernel.org/linux-leds/GV1PR08MB84976
-68D389D43F680D2CE3CC5BA2@GV1PR08MB8497.eurprd08.prod.outlook.com/) ·
-[Patch 13 review](https://lore.kernel.org/linux-
-leds/20260915130040.486FD1F0089B@smtp.kernel.org/) |
-| 4.2 Recipients | `b4 dig -w` listed Manuel Fombuena, Lee Jones, Pavel
-Machek, device-binding maintainer Vicentiu Galanopulo, `linux-leds` and
-`linux-kernel`. The commit carries Lee’s sign-off. |
-| 4.3 Bug report and testing | The link leads to the patch submission.
-The author reports testing the series on an LED1202 connected over I²C
-to a Linksys MX4200v2 running OpenWrt, including brightness register
-values, patterns and timer blinking. The report does not identify a test
-of the queued lower-ceiling case. Field incidence is unverified. [Series
-test report](https://lore.kernel.org/linux-leds/GV1PR08MB8497668D389D43F
-680D2CE3CC5BA2@GV1PR08MB8497.eurprd08.prod.outlook.com/) |
-| 4.4 Series context | The author deliberately isolated the 8-bit
-saturation fix in patch 12 for backporting and described patch 13 as
-consolidation. The retrieved discussion does not address the core’s
-pending-work branch. |
-| 4.5 Stable discussion | The stable archive contains the separate
-brightness-width and blink fixes. I found no reviewer nomination,
-objection or stable-specific discussion of patch 13’s deferred-write
-effect. [Brightness-width fix](https://lore.kernel.org/stable/2026111815
-0311.636994800@linuxfoundation.org/) · [Blink fix](https://lore.kernel.o
-rg/stable/20261118150311.600375653@linuxfoundation.org/) |
+- **4.1 Record:** `b4 dig` matched the exact patch ID. `-a` found one
+  revision, v1. The recovered thread contains the submission and a
+  Patchwork bot reply. It contains no human review comments, objection,
+  change request, or stable nomination. [Original thread](https://lore.k
+  ernel.org/netdev/20260916021608.1702731-1-kuba@kernel.org/T/)
+- **4.2 Record:** `b4 dig -w` confirmed that recipients included the
+  netdev and BPF lists, David Miller, Eric Dumazet, Paolo Abeni, Simon
+  Horman, and AF_XDP contributor Stanislav Fomichev. The thread records
+  no independent review or test endorsement.
+- **4.3 Record:** The commit link resolves through `b4` to the patch
+  submission. It supplies no separate bug report, reproducer, or
+  affected-user count.
+- **4.4 Record:** The archive shows a single unnumbered `[PATCH net-
+  next]` submission. There are no companion patches in the thread.
+- **4.5 Record:** Stable-list searches by subject and by the two
+  documentation issues found no matching discussion. Direct archive web
+  access failed, so a differently worded stable discussion remains
+  unverified.
 
 ### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | `st1202_iled_max()` is new. Its only callers are
-`st1202_led_set()`, `st1202_led_pattern_set()` and `st1202_blink_set()`.
-|
-| 5.2 Callers | `st1202_dt_init()` installs these callbacks as
-`brightness_set_blocking`, `pattern_set` and `blink_set`. Brightness can
-arrive through the LED worker or the synchronous setter. The hardware-
-pattern trigger dispatches `pattern_set`. The timer trigger reaches
-`blink_set` through `led_blink_set()` and `led_blink_setup()`. [Driver
-registration](/home/sasha/linux-cve/drivers/leds/leds-st1202.c:437) ·
-[Pattern dispatch](/home/sasha/linux-cve/drivers/leds/trigger/ledtrig-
-pattern.c:170) · [Blink dispatch](/home/sasha/linux-
-cve/drivers/leds/led-core.c:220) |
-| 5.3 Callees | The brightness callback sets the PWM slots to full
-scale, writes the current byte through `st1202_write_reg()` and enables
-the channel for a nonzero request. The register helper uses
-`i2c_smbus_write_byte_data()`. An excessive byte therefore changes the
-programmed output current. [Brightness callback](/home/sasha/linux-
-cve/drivers/leds/leds-st1202.c:189) · [Register
-writer](/home/sasha/linux-cve/drivers/leds/leds-st1202.c:78) |
-| 5.4 Reachability | `brightness_store()` passes the parsed request to
-`led_set_brightness()`. Normally `led_set_brightness_nosleep()` clamps
-it. If `LED_SET_BRIGHTNESS` is already pending, `led_set_brightness()`
-copies the new request directly into `delayed_set_value` and returns.
-The worker passes that value to the blocking callback without another
-clamp. Two successive requests can take this path without software
-blinking. [Sysfs store](/home/sasha/linux-cve/drivers/leds/led-
-class.c:47) · [Pending branch](/home/sasha/linux-cve/drivers/leds/led-
-core.c:312) · [Worker dispatch](/home/sasha/linux-cve/drivers/leds/led-
-core.c:177) · [Ordinary clamp](/home/sasha/linux-cve/drivers/leds/led-
-core.c:368) |
-| 5.5 Similar paths | Both sibling operations already use the board-and-
-register minimum. Pattern clear writes zero. The synchronous brightness
-setter also clamps before dispatch. [Pattern cap](/home/sasha/linux-
-cve/drivers/leds/leds-st1202.c:261) · [Blink cap](/home/sasha/linux-
-cve/drivers/leds/leds-st1202.c:386) · [Synchronous
-setter](/home/sasha/linux-cve/drivers/leds/led-core.c:379) |
+- **5.1 Record:** No function is added or modified. I traced the
+  existing reporting, checksum, and bind paths to verify the prose.
+- **5.2 Record:** The netdev `dev-get` single-device and dump handlers
+  both call `netdev_nl_dev_fill()`. Device notifications use the same
+  helper. It sets the checksum capability when the driver provides
+  `tmo_request_checksum` and reports `xdp_zc_max_segs` for zero-copy-
+  capable devices. [Netdev reporting code](/home/sasha/linux-
+  cve/net/core/netdev-genl.c:35)
+- **5.3 Record:** `xsk_tx_metadata_request()` passes `csum_start` and
+  `csum_offset` to the driver. The in-tree hardware metadata selftest
+  sets the start after the IP header and the destination to `struct
+  udphdr.check`, a concrete L4 example. The TX descriptor loop counts
+  the first descriptor toward the segment limit. [Checksum
+  dispatch](/home/sasha/linux-cve/include/net/xdp_sock_drv.h:311) · [UDP
+  example](/home/sasha/linux-
+  cve/tools/testing/selftests/bpf/xdp_hw_metadata.c:415) · [Descriptor
+  counting](/home/sasha/linux-cve/net/xdp/xsk_queue.h:285)
+- **5.4 Record:** Userspace can query both capabilities through `dev-
+  get`. On bind, `xsk_bind()` reaches `xp_assign_dev()`. With
+  `XDP_USE_SG` and a limit of `1`, forced zero-copy fails with
+  `-EOPNOTSUPP`. A bind that permits copy mode can fall back
+  successfully. This qualifies the commit message’s shorthand about
+  sockets being refused. [Bind check](/home/sasha/linux-
+  cve/net/xdp/xsk_buff_pool.c:223) · [Copy fallback](/home/sasha/linux-
+  cve/net/xdp/xsk_buff_pool.c:268)
+- **5.5 Record:** The local TX metadata guide already specifies L4. The
+  AF_XDP guide already explains that `1` means single-buffer zero-copy
+  and `>=2` permits multi-buffer operation. The patch brings the netlink
+  reference into agreement with both. [TX metadata
+  guide](/home/sasha/linux-cve/Documentation/networking/xsk-tx-
+  metadata.rst:50) · [AF_XDP capability guide](/home/sasha/linux-
+  cve/Documentation/networking/af_xdp.rst:739)
 
-### Phase 6 — Local tree
+### Phase 6 — Applicability to the checkout
 
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138`. The Makefile agrees. Both the raw queued assignment and
-the driver’s 255-only cap are in this checkout. The switch to the
-blocking-only ST1202 brightness path first appears in v7.3.6 on this
-branch. |
-| 6.2 Applicability | The standard Git diff passed both working-tree and
-index `git apply --check`. The supplied 20-line-context rendering fails
-on older neighboring type and prescaler spellings. Applying the commit’s
-standard diff in a temporary copy succeeded without edits or
-prerequisite cleanup. |
-| 6.3 Existing fixes | The tree already handles 8-bit saturation and the
-blink ceiling. The before-patch register test confirms that it still
-exceeds a lower ceiling on the deferred brightness path. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138e`. Both original descriptions are present in the local
+  specification, and both header copies contain the L3 comment.
+  [Checksum entry](/home/sasha/linux-
+  cve/Documentation/netlink/specs/netdev.yaml:83) · [Buffer-limit
+  entry](/home/sasha/linux-
+  cve/Documentation/netlink/specs/netdev.yaml:120)
+- **6.2 Record:** `git apply --check --verbose` passed for all three
+  files. Applying the patch to temporary copies and running the local
+  YNL generator reproduced both patched UAPI headers exactly. The
+  generated kernel source and header matched the checkout byte-for-byte.
+  No backport adjustment is needed.
+- **6.3 Record:** The older YNL change and the separate networking
+  guides provide related information. The two incorrect or ambiguous
+  descriptions remain in the local netdev reference.
 
 ### Phase 7 — Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **Peripheral.** The change is private to the
-STMicroelectronics LED1202 I²C driver. The affected hardware setting is
-per-channel output current. [Device binding](/home/sasha/linux-
-cve/Documentation/devicetree/bindings/leds/st,led1202.yaml:10) |
-| 7.2 Activity | The last 20 path-limited LED subsystem commits include
-ST1202 callback and current fixes, LED-class changes, and fixes to other
-drivers. The relevant code has recent functional history. |
+- **7.1 Record:** **IMPORTANT** — the affected interface is networking
+  capability discovery for AF_XDP applications and tools.
+- **7.2 Record:** The latest 20 commits under
+  `Documentation/netlink/specs` show active development, including
+  attribute validation and documentation changes. Blame establishes that
+  these particular descriptions date to 2023.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | LED1202 systems using `CONFIG_LEDS_ST1202` with an
-effective board ceiling from 1 through 254. The driver defaults to 255
-and LED-class registration reads the firmware override.
-[Kconfig](/home/sasha/linux-cve/drivers/leds/Kconfig:993) · [Firmware
-limit](/home/sasha/linux-cve/drivers/leds/led-class.c:522) |
-| 8.2 Trigger | An above-ceiling, nonzero request arrives while an
-earlier brightness update is pending. The direct sysfs path requires
-write access to `brightness`, mode 0644 by default. Kernel triggers can
-also supply `LED_FULL`. Frequency in deployed systems and an
-unprivileged trigger on a particular board are unverified. |
-| 8.3 Severity | **Medium, hardware-specific.** A valid lower board
-ceiling can be exceeded up to full-scale current. The binding explicitly
-identifies protection against excessive brightness as a reason for that
-ceiling. The evidence establishes an incorrect register value. Physical
-damage on an affected board is unverified. [Binding
-rationale](/home/sasha/linux-
-cve/Documentation/devicetree/bindings/leds/common.yaml:176) |
-| 8.4 Trade-off | **Concrete benefit, low regression risk.** The patch
-enforces a configured hardware-output limit. The comparison tests
-preserved in-range values, ordinary clamped writes and saturation at 255
-for boards declaring a larger maximum. |
+- **8.1 Record:** The affected readers are AF_XDP developers and users
+  of netdev capability information. The in-tree YNL test displays both
+  `xsk-features` and `xdp-zc-max-segs`. [Userspace
+  consumer](/home/sasha/linux-cve/tools/net/ynl/tests/netdev.c:49)
+- **8.2 Record:** The issue arises when interpreting a capability query
+  or consulting the headers. The `dev-get` operations require no
+  `CAP_NET_ADMIN` flag. Creating an AF_XDP socket separately checks
+  `CAP_NET_RAW` in the relevant user namespace. Frequency of actual
+  misinterpretation is unknown. [Query registration](/home/sasha/linux-
+  cve/net/core/netdev-genl-gen.c:147) · [Socket
+  creation](/home/sasha/linux-cve/net/xdp/xsk.c:2201)
+- **8.3 Record:** **LOW severity.** The verified failure is incorrect
+  interface guidance. The submission and thread document no runtime
+  incident attributable to it.
+- **8.4 Record:** The benefit is concrete and limited to readers of this
+  interface. Regression risk is very low: the corrected spec validates,
+  the UAPI declarations preprocess identically, and kernel code
+  generation is identical.
 
 ### Phase 9 — Synthesis
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** a reachable callback path, a demonstrated out-
-of-range register write, a board-defined limit, a small patch and clean
-application. **Against:** limited hardware population, timing-dependent
-exposure and two behavior-preserving hunks. **Unresolved:** field
-frequency, physical consequences and an on-device test of this exact
-case. |
-| 9.2 Stable rules | **1. Correct and tested — PASS.** Source trace,
-before/after callback test and author-reported series hardware testing.
-**2. Real bug — PASS.** The old callback writes above the board ceiling.
-**3. Important issue — PASS.** The patch restores a hardware-output
-limit with a documented protective purpose. **4. Small and contained —
-PASS.** One driver, +9/−4. **5. No new feature or API — PASS.** One
-private helper. **6. Applies locally — PASS.** The standard diff applies
-directly. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8) |
-| 9.3 Exception | No exception is needed. This qualifies as a driver
-correctness fix. |
-| 9.4 Decision | Backport the candidate for the deferred brightness
-path. The prior blink and register-width fixes address different cases.
-|
+- **9.1 Record:** In favor are two verifiable corrections to an existing
+  interface, a clean application, and successful generation checks. The
+  limiting evidence is low severity and the absence of a documented
+  application failure. Incident frequency and any differently worded
+  stable discussion remain unknown.
+- **9.2 Record:** The six requested criteria evaluate as follows.
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Local implementation, UDP
+  selftest source, schema validation, and header regeneration support
+  the wording. |
+  | Fixes a real user-facing bug | PASS | The specification names the
+  wrong checksum layer and leaves the unit of a published limit
+  ambiguous. |
+  | Important runtime issue | FAIL | The demonstrated defect has low
+  severity. |
+  | Small and contained | PASS | +5/−4 across one specification and its
+  two header copies. |
+  | No new feature or API | PASS | Only two documentation values and
+  their generated comments differ. |
+  | Applies to this tree | PASS | Clean application and exact
+  regeneration on v7.3.6. |
+
+- **9.3 Record:** The requested **documentation-fix exception** applies.
+  The local stable rules exclude trivial edits *without user benefit*.
+  Correctly identifying a checksum field and defining a capability’s
+  unit provide that benefit. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:15)
+- **9.4 Record:** The technical case supports inclusion in v7.3.6 on
+  documentation merit. It requires neither a runtime failure claim nor a
+  prerequisite patch.
 
 ### Verification
 
-- **Phase 1.** Resolved the supplied subject and blob IDs to
-  `e264a106d8fc`, read the full commit and checked its trailers. An
-  initial `git describe` invocation used an unsupported option. Plain
-  `git describe HEAD` succeeded and matched the Makefile.
-- **Phase 2.** `git show --numstat`, the four-hunk diff and the parent
-  driver source established the scope, both formulas and the register
-  write order.
-- **Phase 3.** Ran bounded blame on the upstream parent and `HEAD`,
-  file- and author-limited history searches, introducing-commit
-  inspection, release-tag source comparisons and ancestry checks. These
-  identified the earlier caps, the pending-work assignment and the local
-  switch to blocking brightness. The candidate is in the local Torvalds
-  `origin/master` history.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w` and `-m`. Read the 30-message
-  recovered thread, cover letter and replies. Some direct archive
-  requests returned 403 or 503, and two mirrors refused connections. The
-  Linux LED and stable Atom searches succeeded and supplied the archive
-  results reported above.
-- **Phase 5.** Semcode was unavailable. Source searches and function-
-  body inspection traced sysfs, trigger dispatch, both core brightness
-  branches, worker flags, callback registration and the SMBus write. The
-  input-events trigger supplies a concrete in-tree `LED_FULL` caller.
-  [Trigger call](/home/sasha/linux-cve/drivers/leds/trigger/ledtrig-
-  input-events.c:61) · [Trigger dispatch](/home/sasha/linux-
-  cve/drivers/leds/led-triggers.c:436)
-- **Phase 6.** Compared `HEAD` with the candidate parent, checked that
-  the relevant working files matched `HEAD`, tested ordinary and
-  expanded diff context, and applied the ordinary diff to a temporary
-  copy.
-- **Phase 7.** Read the driver Kconfig, device binding, `MAINTAINERS`
-  and the last 20 LED subsystem commits.
-- **Phase 8.** Compiled the local LED core and brightness callback
-  function bodies before and after the patch in a userspace harness. The
-  harness controlled worker scheduling and recorded register writes. All
-  16 assertions about register values passed. Each pair below gives
-  **before → after**.
-
-  | Board ceiling | Request | Idle queue | Earlier brightness pending |
-  |---:|---:|---:|---:|
-  | 32 | 255 | 32 → 32 | **255 → 32** |
-  | 32 | 15 | 15 → 15 | 15 → 15 |
-  | 255 | 255 | 255 → 255 | 255 → 255 |
-  | 512 | 256 | 255 → 255 | 255 → 255 |
-
-- **Phase 9.** Checked the finding against the local stable rules. The
-  recommendation rests on the verified register-value difference. I did
-  not run a full kernel build or exercise physical hardware.
+| Phase | Actions and results |
+|---|---|
+| 1 | Path-limited subject searches located the upstream object through
+`v7.4-rc1`. `git show` and trailer extraction confirmed the subject,
+body, author, link, and sign-off. |
+| 2 | `git show --numstat --patch` verified every hunk and count.
+Parsed-YAML comparison isolated the two `doc` fields. `cc -E -P`
+comparisons verified identical declarations in both headers. |
+| 3 | Ran line-limited `git blame` on all three files, inspected the
+introducing commits and `e5c157f081abf`, and checked ancestry against
+`HEAD` and adjacent release tags. Path-limited file, subject, and author
+histories plus `MAINTAINERS` established the history and author role. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read the two-message
+mbox. Direct web fetch failed and archive GETs returned HTTP 403,
+including a retry. A corrected `b4` archive query recovered the two
+subject matches. Stable-filtered queries returned the archive’s no-match
+HTTP 404. |
+| 5 | Semcode was unavailable. Source searches and direct reads traced
+netlink reporting, checksum dispatch, the UDP selftest, descriptor
+counting, and bind fallback. Stale sample and driver paths in initial
+searches were resolved against the checkout. |
+| 6 | Checked the Makefile, `git describe HEAD`, target lines, and path-
+limited history. Ran `git apply --check`, applied to temporary copies,
+regenerated the UAPI and kernel files, and compared outputs. The three
+checkout files remained clean. |
+| 7 | Checked subsystem ownership and the latest 20 path-limited
+specification commits. |
+| 8 | Inspected the YNL userspace consumer, Generic Netlink permission
+checks, AF_XDP socket creation, and the default segment limit of `1`.
+User incidence is **unverified**. |
+| 9 | Read the checkout’s stable rules and confirmed upstream ancestry.
+Validation covered documentation, code generation, and header
+preprocessing. No hardware test was run. |
 
 **YES**
 
- drivers/leds/leds-st1202.c | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ Documentation/netlink/specs/netdev.yaml | 5 +++--
+ include/uapi/linux/netdev.h             | 2 +-
+ tools/include/uapi/linux/netdev.h       | 2 +-
+ 3 files changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/leds/leds-st1202.c b/drivers/leds/leds-st1202.c
-index 2d34f9d06f607..930fc96662613 100644
---- a/drivers/leds/leds-st1202.c
-+++ b/drivers/leds/leds-st1202.c
-@@ -92,6 +92,12 @@ static uint8_t st1202_prescalar_to_miliseconds(unsigned int value)
- 	return value / ST1202_MILLIS_PATTERN_DUR_MIN;
- }
- 
-+/* The channel current register is 8 bits wide, whatever max-brightness says */
-+static u8 st1202_iled_max(struct led_classdev *led_cdev)
-+{
-+	return min_t(unsigned int, led_cdev->max_brightness, U8_MAX);
-+}
-+
- static u16 st1202_brightness_to_pwm(int brightness, unsigned int max_brightness)
- {
- 	if (!max_brightness)
-@@ -208,7 +214,7 @@ static int st1202_led_set(struct led_classdev *ldev, enum led_brightness value)
- 	}
- 
- 	ret = st1202_write_reg(chip, ST1202_ILED_REG0 + led->led_num,
--				min_t(unsigned int, value, U8_MAX));
-+				min_t(unsigned int, value, st1202_iled_max(ldev)));
- 	if (ret)
- 		return ret;
- 
-@@ -258,7 +264,7 @@ static int st1202_led_pattern_set(struct led_classdev *ldev,
- 	unsigned int max_brightness;
- 	int ret;
- 
--	max_brightness = min_t(unsigned int, ldev->max_brightness, U8_MAX);
-+	max_brightness = st1202_iled_max(ldev);
- 
- 	if (len > ST1202_MAX_PATTERNS)
- 		return -EINVAL;
-@@ -383,8 +389,7 @@ static int st1202_blink_set(struct led_classdev *led_cdev,
- 	if (ret)
- 		return ret;
- 
--	ret = st1202_write_reg(chip, ST1202_ILED_REG0 + led->led_num,
--				min_t(unsigned int, led_cdev->max_brightness, U8_MAX));
-+	ret = st1202_write_reg(chip, ST1202_ILED_REG0 + led->led_num, st1202_iled_max(led_cdev));
- 	if (ret)
- 		return ret;
- 
+diff --git a/Documentation/netlink/specs/netdev.yaml b/Documentation/netlink/specs/netdev.yaml
+index 0562ba1f567aa..4303593e5003c 100644
+--- a/Documentation/netlink/specs/netdev.yaml
++++ b/Documentation/netlink/specs/netdev.yaml
+@@ -80,7 +80,7 @@ definitions:
+       -
+         name: tx-checksum
+         doc: >-
+-          L3 checksum HW offload is supported by the driver.
++          L4 checksum HW offload is supported by the driver.
+       -
+         name: tx-launch-time-fifo
+         doc: >-
+@@ -118,7 +118,8 @@ attribute-sets:
+         enum: xdp-act
+       -
+         name: xdp-zc-max-segs
+-        doc: max fragment count supported by ZC driver
++        doc: max buffer count per packet supported by ZC driver,
++             including the head buffer
+         type: u32
+         checks:
+           min: 1
+diff --git a/include/uapi/linux/netdev.h b/include/uapi/linux/netdev.h
+index 35ff083221c71..9026e0414fbe0 100644
+--- a/include/uapi/linux/netdev.h
++++ b/include/uapi/linux/netdev.h
+@@ -58,7 +58,7 @@ enum netdev_xdp_rx_metadata {
+  * enum netdev_xsk_flags
+  * @NETDEV_XSK_FLAGS_TX_TIMESTAMP: HW timestamping egress packets is supported
+  *   by the driver.
+- * @NETDEV_XSK_FLAGS_TX_CHECKSUM: L3 checksum HW offload is supported by the
++ * @NETDEV_XSK_FLAGS_TX_CHECKSUM: L4 checksum HW offload is supported by the
+  *   driver.
+  * @NETDEV_XSK_FLAGS_TX_LAUNCH_TIME_FIFO: Launch time HW offload is supported
+  *   by the driver.
+diff --git a/tools/include/uapi/linux/netdev.h b/tools/include/uapi/linux/netdev.h
+index 35ff083221c71..9026e0414fbe0 100644
+--- a/tools/include/uapi/linux/netdev.h
++++ b/tools/include/uapi/linux/netdev.h
+@@ -58,7 +58,7 @@ enum netdev_xdp_rx_metadata {
+  * enum netdev_xsk_flags
+  * @NETDEV_XSK_FLAGS_TX_TIMESTAMP: HW timestamping egress packets is supported
+  *   by the driver.
+- * @NETDEV_XSK_FLAGS_TX_CHECKSUM: L3 checksum HW offload is supported by the
++ * @NETDEV_XSK_FLAGS_TX_CHECKSUM: L4 checksum HW offload is supported by the
+  *   driver.
+  * @NETDEV_XSK_FLAGS_TX_LAUNCH_TIME_FIFO: Launch time HW offload is supported
+  *   by the driver.
 -- 
 2.53.0
 
