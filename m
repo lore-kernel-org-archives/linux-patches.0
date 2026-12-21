@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869203;
-	b=MkcqccOuWUJzwStS40aOGZUP62IDritMGl9l4TQSxTYzceZf5+1jM8/m5D+B7RleGsXV
-	 AtWUQFdGy3UYoVMbzC8ecJjhVcDpSTfvb7wt9ny9gqAw8nWkXVCHlxhn0mkT+tYMCmYlA
-	 hrNv4uF2tXxg+ogYTgZDgu3EwjyYQeR7CO5zxew2in2UzURUzWU3Zlb5WBRysRRccNIle
-	 QLaKf4rHNuewam9tJm8q5zEXyA1G4rRxEaBEU2Bot9E+4qvLLmnMjjgD6HsqbdPHOkGOh
-	 /93qoUZOztQ+ts7gatWCGMJkKIqYcrQezDaE0rK7ib8Uuz5GNTC0DoG0FQc9roO8kpw==
+	t=1797869206;
+	b=088jY7OFaBewvSyhi+Ryqer/0VsJSz0lG+Muj4WS3LQz4gbI4nX+U8aayG8G9vnSeagf
+	 f2Gmnq8ftiL69rX9IeHOvCZHRwcNiTeHMBRZFODx0Ga5/nAygv7Tz4j5yrC/WA/Vbs0zw
+	 i1ItXI6DO8A9R4Xr1gIGaWoL2NMsZcLqVkyczG0X2cgmefH7hWAi9NUyvQKbCJdTXNzUB
+	 uuXjYx/SQTbeDjWwvuBN77YoiwxWldHZmLFtaERlM4+m40PRrxi2w4VD8Kqb4QVca3CK8
+	 xT0mvKir/Vfky5bQiPc9gnfIg21w7Tx1lyDMinlEff7+22lKp2ReBIOClVDST9hmO0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869203;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869206;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=l+TF1wgC93pSvJad0Pd38VRyudtjAOO4JY2iImzsG1A=;
-	b=4Y2ZoMKNKft8SbP3tgAcRuxSmxxuJKaDpRVY0NOI4Ab8FaIW7D5zSF236yhZMZv4X8qg
-	 clI2VBkFUzAQM2QQQYseFjDDusrqY1dBla8E9rWD2yg4G6hhYCpy1pW3FURYFmvpT1HJZ
-	 EoCTFnh0oVtrlmM782HA7yO0OGWj3RvMQSEgklk+2YFAp8UPfC1Vz+37N/lTmjB0ADMJU
-	 ZVEw6994Z2JQ92tqiVeGkJIwuvqjwvJq1JwoDHLuw0EcfRExjEsDTnBh0tAhO50r5vk5L
-	 0743jGQhl+g5yzZrMtkduBXhl3uDarqLJZGAvNZe3PgJhr4ExYk/RNkNGHDDt/1d2Sw==
+	bh=lmbPPI2fSCd+Jexs9VC/T5h4b7mZ6aPTTQWklVRM6o0=;
+	b=3J7snB6okqPVx4e4N7pvffotM6X7UtAGYNui5zKDLSh4pGTHBOqkT8jLX9DGuYFf5rHl
+	 hDDEcd3KYo9fDoXarsbiUNcOwfRvfJ2ju8+KBTOrlSLg2IxngSYjMuPPdDSR/eiOAsn2n
+	 +q/+uXi3bFnYR4PIylivBPKLqYDTbX1N8qsFK+MaL0U6XSAT6ISELobYgMLDTpG6b86c5
+	 nA6wPFVSdOsURGCN602G4DyouVJ2OK+VTmORvqP68MgzWmmFMYLlMPjvcXgbf0qXH8mff
+	 muU4k3If1hK5/t9dIyGlKrIhXVy3zA92TsqXIsYdlZRlvC/YczW4ZaoWBaUp2Jx5auQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hmfywssP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M9rv52EK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A571606A31A;
-	Mon, 21 Dec 2026 16:06:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35DCA606A31A;
+	Mon, 21 Dec 2026 16:06:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hmfywssP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 077AF1F000D9;
-	Mon, 21 Dec 2026 16:06:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M9rv52EK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92AAF1F000D9;
+	Mon, 21 Dec 2026 16:06:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869203;
-	bh=l+TF1wgC93pSvJad0Pd38VRyudtjAOO4JY2iImzsG1A=;
+	s=korg; t=1797869206;
+	bh=lmbPPI2fSCd+Jexs9VC/T5h4b7mZ6aPTTQWklVRM6o0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hmfywssP4fp/LJGeouQxcIV7bOVFy5knsFPEYNVxifWqbSRiM7DYeGDlcoqecWvIO
-	 YOSCItr0xlqKd4Nr5TgP9bNGHEB8iAHpbDs2SgYG/lslt0dS5w8FXxr/jb91hduEGr
-	 Yeube0gXaZbjHSjvAt9zjpAav7BLfoLwB8YCefEs=
+	b=M9rv52EKSlUz4yQUWDLGyMnKLHjThyVSH2UFioetnYLJ1wFN6QkNSmjrXGPyvjuXI
+	 ggJwiqUd79VZpQnAfiu4UH0rY0IEsYhagZqTn0JV3/6fKHXNKPqKhpIGT0WAC1j7iN
+	 O5RYma0DkK9Xw1kKD1pt5E4TBzBv5vmMb4WrTrdY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
+	Gleb Chesnokov <gleb.chesnokov@scst.dev>,
 	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 302/359] tsacct: dont read the leader of a reaped thread
-Date: Mon, 21 Dec 2026 16:53:22 +0100
-Message-ID: <20261221155113.056820673@linuxfoundation.org>
+Subject: [PATCH 7.3 303/359] block: drop the claim on a rejected write open by path
+Date: Mon, 21 Dec 2026 16:53:23 +0100
+Message-ID: <20261221155113.078999533@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,47 +68,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Gleb Chesnokov <gleb.chesnokov@scst.dev>
 
-[ Upstream commit e433a92d8656b827793a5c8ae06d9115e118abda ]
+[ Upstream commit 9645b27aa1f24d7448a20e5512c46bfcb88da0c0 ]
 
-taskstats causes a use-after-free if a process exits while the stats of
-one of its threads are being read.
+bdev_file_open_by_path() checks whether the device is read-only after
+bdev_file_open_by_dev() has already claimed it for the caller's holder.
+On this error path, fput() can defer ->release() until after the caller
+gets -EACCES. A different holder can still get -EBUSY, and the block
+layer can still call ->mark_dead() after the caller has freed its holder
+state. The caller receives no file with which to release the claim.
 
-bacct_add_tsk() reads the start time of the thread's group leader. But
-taskstats only holds a reference on the thread itself, so the leader can
-be reaped and freed in the meantime.
+Use bdev_fput() to drop the claim acquired by this open before returning
+-EACCES. The final file release can still be deferred.
 
-The fix used here is to read the leader under RCU, and only if the
-thread hasn't been reaped. A race with exec can still give the wrong
-time, as before, but it can't read freed memory.
-
-Fixes: 0e0af57e0e91 ("taskstats: version 12 with thread group and exe info")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Link: https://patch.msgid.link/20261208195337.14861-4-mason@kernel.org
+Fixes: f3a608827d1f ("bdev: open block device as files")
+Signed-off-by: Gleb Chesnokov <gleb.chesnokov@scst.dev>
+Link: https://patch.msgid.link/b520c362-c26f-4796-847e-b982383582b0@scst.dev
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/tsacct.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ block/bdev.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/kernel/tsacct.c b/kernel/tsacct.c
-index 48320684c7c01..d8e941674fb13 100644
---- a/kernel/tsacct.c
-+++ b/kernel/tsacct.c
-@@ -30,8 +30,10 @@ void bacct_add_tsk(struct user_namespace *user_ns,
- 
- 	/* calculate task elapsed time in nsec */
- 	now_ns = ktime_get_ns();
--	/* store whole group time first */
--	delta = now_ns - tsk->group_leader->start_time;
-+	/* store whole group time first, or tsk's own if it's been released */
-+	rcu_read_lock();
-+	delta = now_ns - (pid_alive(tsk) ? tsk->group_leader : tsk)->start_time;
-+	rcu_read_unlock();
- 	/* Convert to micro seconds */
- 	do_div(delta, NSEC_PER_USEC);
- 	stats->ac_tgetime = delta;
+diff --git a/block/bdev.c b/block/bdev.c
+index c9a3d7832c42a..897445caa28f1 100644
+--- a/block/bdev.c
++++ b/block/bdev.c
+@@ -1127,7 +1127,7 @@ struct file *bdev_file_open_by_path(const char *path, blk_mode_t mode,
+ 	file = bdev_file_open_by_dev(dev, mode, holder, hops);
+ 	if (!IS_ERR(file) && (mode & BLK_OPEN_WRITE)) {
+ 		if (bdev_read_only(file_bdev(file))) {
+-			fput(file);
++			bdev_fput(file);
+ 			file = ERR_PTR(-EACCES);
+ 		}
+ 	}
 -- 
 2.53.0
 
