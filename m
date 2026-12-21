@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874567;
-	b=P3mM0taGGmY1LDd5WuTlkCyr/Q9hqZwv5W5yWAx5lw6oLKwDYYyMxuCGUpq9FpRpODzx
-	 44LVll7rbCoP3a8bsp5aOlzCk+iU4oegjbHa29GnxI5dUnfxSsaRKABVlWNR3g7NvpH0H
-	 lSr0CgThF7OLUNhUecjJ1oGxL3lJC56tL7Rih7nuvTxqa0y4hdGYuJcHi1t4Stv/B/LMM
-	 zMnDp0YLC+97Ie4oQgxkCF21xByr8Q518MmpQP79+DzEn6y8Z4A7hsSUOObTsQpa40zor
-	 wAIG/TUzWYDwWvB1dDbHDi8K2gdQRkEDy6NKBRJH+yV2G5+DJjfTTFzYY6TRlLyVQGw==
+	t=1797874568;
+	b=x7MaXaq7veWhgjb4r38Wwo0SDI4UXy4vHDsbUGgFBKkJa7x9er/+nGOMChh4TiUzsA2p
+	 MHslbHsaoMNM6h+CRz12U3AJurRLdhMasK8OKG/DIiHfv1HiQq4RCh/o/XE7uxRwo6PmY
+	 3KjdbHBw2xOXZjSbUnxjj1xYVjk3yP9VJ6ExzdNhHXjla0Ki+LYh2qRbzDWels4TwO+bg
+	 HZUe/7hn0aukLYNBmNZJRVyJ4vLXRldv0OmxxIKovRoTkAM99FXlW3vr/0KFeEh2JP04A
+	 UlGdXZdXn49ubmWBycOfbwSZax/ZISrOEDLa3Y4F336wDCLKN8sZxBDB6y6LdOpf31Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874567;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874568;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=QCD48/0xle3+ZFjnFSl7Uzmdr/5zGj8JvKKz/pc3c6w=;
-	b=oRWlL3EAJn19VIkeWmrsnlfGigqOsJYLXBiQGdo/maAmwpSMtmoV6jbyTEc1v6GcocFD
-	 Sxi44JHXaduGRYG/nzJq2J00kozcQoN9j9ih+EF6Sq5X5WOO/iqf/3C1/2P3oTALqOHXO
-	 49hVyXNUXSdsEJPTXfy2vteDJfZ+7NioURto7eQl6cIMZVUxkklpwxljsunUD7GFbV8Xe
-	 mUnsv70/UMYnVq7LbOsgxDWe4y3AKsXOMj9MBcRUpXwVGbSXKNNPf29Mx4fxShDP3IzCQ
-	 oEj1QPnpTiyIgznoheAs0xXUIsd4TuhtxEFiQ18xgUOdrSnQ/RHiEt2nMOLs/+Y83yQ==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=JKMi0YjoZsBfKvDnVMWI+but3nQO8+URyA4x+t8Hcqo=;
+	b=VVUBoAkhF95dLI56EfyGbKjZx0/2aS8GaCgu7XvnNdCqNiFL6rpc4RAm3rlpZXfNMCfv
+	 KOWJ6Woy5mabLdIi/KvyWCiRgm5uG7cB5obrqSJKaZ9957XJVkI6z8iH2mng9PaClIyIA
+	 dDpatmJN/F9RdPvNVVqmgNafJLk54Scr/6eqi+Ml2+1xaDUgDTE22nYE8NJzZscvPfY3V
+	 HBhzg3PAUJracb//ENnaoBA6O+Na6zBxTZadJfHRiESF2a0N8roGDzmlTt2SqJFvz7ybP
+	 P4h42NgHJb2CJYdYM8Cx6gXRba8NLIqi68hebFTenT+3S4GkeNPG2W1yzD5caDNO8Pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BhUoA6d/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nMDaSJvm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 046BE60AC570;
-	Mon, 21 Dec 2026 17:36:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACF68612BB9D;
+	Mon, 21 Dec 2026 17:36:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BhUoA6d/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D6651F000DA;
-	Mon, 21 Dec 2026 17:36:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nMDaSJvm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D4DD1F00AEB;
+	Mon, 21 Dec 2026 17:36:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874566;
-	bh=QCD48/0xle3+ZFjnFSl7Uzmdr/5zGj8JvKKz/pc3c6w=;
+	s=k20260515; t=1797874568;
+	bh=JKMi0YjoZsBfKvDnVMWI+but3nQO8+URyA4x+t8Hcqo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BhUoA6d/C7Y/l8H0fXyHmk3QShSRTLxHEo87oVM/xanWbWhiLLTqpCaTfy9m545Jy
-	 q6dsu4lwzMvzILPxaDRefRgFmmCt9fljrRpnlOSL1eW8IsCNTwHRQgrJ0hZjlQB8jh
-	 tl1l7bXNhJsjHqIST0igYI1rV5KwMuxZdM6RepLPgANSULv3dGvimK80ff0eIBlJXL
-	 qAa2gZBxjhNeF32M7tDPL80U26dL0Sq2PI7IGcgjaEW7pPXbOiTrs+EmsDYu9hfWN0
-	 g38R77LkP0XUe1aZUcpx0c3paq7QK3TKl/aZZGiuIoDVzFVw/xN+pDN8rWxIyemQ/8
-	 m/6pLxRpbleYQ==
+	b=nMDaSJvmKSNHV1b2oYya27xNOPgOyqWYYreIFzs5HhMPfMamgiuidTxGCBuNJT67d
+	 /rvj6/mtKOqX6dX1vy8pC4P6i8KdYhIL3dWjZX+o9ty3AptOMNM/yht6feVXiNmrR1
+	 1hRc4wVL7Xzga+dlgo0rgWIngoChZgollhmc46P6UFBXHnsrjZozjFAq/HESngMC//
+	 sFSP3PUtq0/KTiIDtDVZFHkp7CCatY/+0vrKPJb4Xe/2T/Ok7ndPEM8NQmC8jwMfop
+	 ePAYIUpy8Q7M18MP7CZ5BdrN4BLp0sto1pufeebpnMbk19vvAspCeSogUPONzIOgQV
+	 td4/56gKdy8Ag==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+Cc: =?UTF-8?q?William=20Alberto=20Jimenez=20Mu=C3=B1oz?= <alberto1192456@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] wifi: iwlwifi: mld: don't enable RSS if there is one queue.
-Date: Mon, 21 Dec 2026 12:00:54 -0500
-Message-ID: <20261221171316.1184659-739-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: hda/realtek: Add quirk for ASUS VivoBook X509UA
+Date: Mon, 21 Dec 2026 12:00:55 -0500
+Message-ID: <20261221171316.1184659-740-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,230 +65,291 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+From: William Alberto Jimenez Muñoz <alberto1192456@gmail.com>
 
-[ Upstream commit 96c80e5f1a7e77ac1e6d2fd044185fadb0f25292 ]
+[ Upstream commit ca643603dd3408a5d110ada3765b79794b2a394d ]
 
-There is no point in RSS when we have only one rxq.
-Don't send the command in this case - RSS will be disabled by default.
+The internal microphone on ASUS VivoBook X509UA (subsystem ID
+0x1043:0x1961) records only silence without a quirk entry. Add
+ALC256_FIXUP_ASUS_MIC_NO_PRESENCE to fix the issue.
 
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
-Link: https://patch.msgid.link/20261011140453.dbeea799293f.I1c37945a248f101e0bca2cd723ce6551871926ab@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Verified on the hardware by booting with snd_hda_intel.model=1043:1271,
+which selects the same fixup: the internal microphone then records
+normally.
+
+Link: https://bugzilla.kernel.org/show_bug.cgi?id=222320
+Signed-off-by: William Alberto Jimenez Muñoz <alberto1192456@gmail.com>
+Link: https://patch.msgid.link/20261123035053.12487-1-alberto1192456@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Summary:** The commit message calls this a "no point in RSS" tidy-up,
-but it actually prevents a divide by zero. When the device has only one
-RX queue, `iwl_mld_send_rss_cfg_cmd()` computes `i % (num_rxqs - 1)`,
-which is `i % 0`. On x86 that traps and oopses every time the interface
-is brought up. The iwlmld code is in 7.3.6, the patch is 3 lines, and it
-applies cleanly. The older mvm driver has carried the same guard since
-v4.8 (commit f43495fd5e37b, "iwlwifi: mvm: fix possible division by
-zero"). My verdict is YES.
+Backport `ca643603dd340` to the checked-out **Linux v7.3.6** tree. Its
+existing pin-matching rule configures an extra internal microphone on
+the ASUS VivoBook X509UA. The reporter’s codec dump matches that rule,
+and the reporter verified that selecting the proposed fixup restores
+recording. The patch makes that selection automatic for subsystem ID
+`1043:1961`. It applies cleanly. [Hardware
+report](https://bugzilla.kernel.org/show_bug.cgi?id=222320) · [Codec
+dump](https://bugzilla.kernel.org/attachment.cgi?id=311565)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject:** `wifi: iwlwifi: mld:`, verb "don't enable", meaning
-  "skip the RSS config command when there is only one RX queue."
-- **1.2 Tags:** The only tags are the author's Signed-off-by (twice, as
-  author and as iwlwifi maintainer) and `Link:
-  patch.msgid.link/20261011140453.dbeea799293f...`. There is no
-  Reported-by, Tested-by, Reviewed-by, Fixes: or Cc: stable.
-- **1.3 Body:** "There is no point in RSS when we have only one rxq.
-  Don't send the command in this case — RSS will be disabled by
-  default." It gives no symptom and no stack trace.
-- **1.4 Hidden fix:** Yes. The message talks about pointlessness, but
-  the code it guards divides by `num_rxqs - 1`. With one queue that is a
-  modulo by zero (see Phase 2).
-
-## Phase 2: Diff analysis
-
-- **2.1:** One file, `mld/fw.c`, +3 lines, all in
-  `iwl_mld_send_rss_cfg_cmd()`. It is a surgical change.
-- **2.2:**
-  - Before: the function always filled `cmd.indirection_table[i] = 1 +
-    (i % (num_rxqs - 1))` and sent `RSS_CONFIG_CMD`.
-  - After: if `num_rxqs == 1` it returns 0 before the loop.
-- **2.3:** This is a logic fix in the integer-arithmetic class: a
-  division by zero. `num_rxqs` is a u8 that promotes to int, so
-  `num_rxqs - 1 == 0` and the expression is `i % 0`. That is undefined
-  behaviour. On x86 the `div`/`idiv` instruction raises #DE, which
-  becomes a "divide error" oops. On arm64 the division returns 0
-  instead, so the table would point at queue 1, which does not exist.
-- **2.4:** The fix is obviously correct and identical to the guard in
-  mvm (`mvm/fw.c:60`) and in `iwl_configure_rxq()` (`fw/init.c:119`). It
-  does not change any locking or API. The risk is minimal: with one
-  queue, everything already goes to queue 0.
-
-## Phase 3: Git history
-
-- **3.1:** `git blame` puts the function in d1e879ec600f9 ("wifi:
-  iwlwifi: add iwlmld sub-driver", v6.15 cycle). The divisor line was
-  last touched by d586137848e32, a rename to `trans->info.num_rxqs`. The
-  bug has existed since iwlmld was added.
-- **3.2:** There is no Fixes: tag. The effective origin is
-  d1e879ec600f9, which is in this tree.
-- **3.3:** In linux-next the upstream commit is 96c80e5f1a7e7. It is
-  patch 05/13 of an iwlwifi-next batch, and the other 12 patches are
-  unrelated (version bumps, const and warning fixes, API moves). It
-  stands alone with no prerequisites.
-- **3.4:** Miri Korenblit is the iwlwifi maintainer and the original
-  iwlmld author.
-- **3.5:** No dependencies. The fix only uses
-  `mld->trans->info.num_rxqs`, which exists in 7.3.6.
-
-## Phase 4: Mailing list
-
-- **4.1:** `b4 dig -a` finds a single v1, "[PATCH iwlwifi-next 05/13]".
-  The saved thread has 14 messages (cover letter plus 13 patches) and no
-  replies, so there were no NAKs and no stable discussion.
-- **4.2:** It was sent by the maintainer and went through the iwlwifi-
-  next tree.
-- **4.3:** A lei search of lore turned up no user report of an iwlmld
-  divide error.
-- **4.4:** The sibling patches are unrelated.
-- **4.5:** I found no stable-list discussion. My lei subject search
-  parsed badly, so treat this as unverified.
-
-## Phase 5: Semantic analysis
-
-- **5.1:** The only function modified is `iwl_mld_send_rss_cfg_cmd()`.
-- **5.2:** Its only caller is `iwl_mld_config_fw()` (`fw.c:484`), which
-  `iwl_mld_start_fw()` calls (`fw.c:535`). That path runs on every
-  firmware start: interface up (mac80211 start) and HW restart. The
-  divide therefore runs on every `ip link set wlan0 up` on an affected
-  system.
-- **5.3:** The callees are `netdev_rss_key_fill()` and
-  `iwl_mld_send_cmd_pdu()`.
-- **5.4:** `num_rxqs == 1` comes from `iwl_pcie_set_interrupt_capa()`
-  (`pcie/gen1_2/trans.c:1657`), in the `enable_msi:` fallback. That
-  fallback runs when `pci_enable_msix_range()` fails. The MSI-X branch
-  itself always gives at least 2 queues, because
-  `MSIX_MIN_INTERRUPT_VECTORS` is 2 (`trans.c:1635-1643`). In practice
-  the trigger is MSI-X being unavailable: `pci=nomsi`, VM passthrough
-  without MSI-X, or a platform where MSI-X enable fails.
-- **5.5:** The same pattern is already guarded in mvm (f43495fd5e37b,
-  "fix possible division by zero", v4.8) and in `fw/init.c`. iwlmld was
-  the only unguarded copy.
-
-## Phase 6: Local tree (v7.3.6)
-
-- **6.1:** The buggy code is present at
-  `drivers/net/wireless/intel/iwlwifi/mld/fw.c:50-52` with no guard.
-- **6.2:** `git apply --check` of the upstream patch succeeds, with the
-  hunk applying at offset -1.
-- **6.3:** No related fix is in the tree.
-
-## Phase 7: Subsystem
-
-- **7.1:** WiFi driver for current Intel hardware (BZ/SC/DR families run
-  on iwlmld). Criticality is IMPORTANT: these are very common laptop
-  chips.
-- **7.2:** The driver is very actively developed.
-
-## Phase 8: Impact and risk
-
-- **8.1:** Affected: iwlmld hardware on systems where MSI-X can't be
-  enabled.
-- **8.2:** Rare, but deterministic once the condition holds: it fires on
-  every interface up. It needs a boot parameter or that kind of
-  platform, so an unprivileged user cannot trigger it from scratch.
-- **8.3:** On x86, divide error leading to an oops: HIGH. Elsewhere, an
-  RSS table pointing at a queue that doesn't exist.
-- **8.4:** The benefit is moderate (it turns a crash into a working
-  single-queue setup). The risk is very low: 3 lines, the same check mvm
-  has run since 2016.
-
-## Phase 9: Synthesis
-
-**For backporting:**
-- It prevents a real divide by zero in the firmware-start path.
-- The buggy code is in 7.3.6.
-- It exactly mirrors the long-standing fix in mvm.
-- It applies cleanly and comes from the maintainer.
-
-**Against:**
-- The commit message doesn't call it a bug.
-- There is no report showing users hit it.
-- The trigger condition (no MSI-X) is uncommon.
-
-**Unresolved:** whether real users run iwlmld hardware without MSI-X.
-
-**Stable rules checklist:**
-
-| Rule | Result |
+| Step | Record: |
 |---|---|
-| 1. Obviously correct and tested | PASS (trivial guard, identical to
-mvm) |
-| 2. Fixes a real bug | PASS (modulo by zero is reachable when MSI-X
-fails) |
-| 3. Important issue | PASS (oops on x86) |
-| 4. Small and contained | PASS (3 lines) |
-| 5. No new features or APIs | PASS |
-| 6. Applies to this tree | PASS (clean) |
+| 1.1 | **ALSA: hda/realtek** · **Add** · Map the ASUS VivoBook X509UA
+to an existing microphone fixup. |
+| 1.2 | The four trailers, in order, are `Link:` [Bugzilla
+222320](https://bugzilla.kernel.org/show_bug.cgi?id=222320), `Signed-
+off-by: William Alberto Jimenez Muñoz <alberto1192456@gmail.com>`,
+`Link:` [original submission](https://patch.msgid.link/20261123035053.12
+487-1-alberto1192456@gmail.com), and `Signed-off-by: Takashi Iwai
+<tiwai@suse.de>`. There are no `Fixes`, `Reported-by`, `Tested-by`,
+`Reviewed-by`, `Acked-by`, or stable `Cc` trailers. |
+| 1.3 | The author reports silence from the built-in microphone under
+automatic configuration and normal recording after booting with
+`snd_hda_intel.model=1043:1271`. The message gives no kernel version.
+The linked report identifies Ubuntu’s `7.0.0-44-generic`. |
+| 1.4 | The subject says “Add,” but the body documents a functional
+repair with a before-and-after hardware test. |
 
-No exception category applies.
+### Phase 2 — Diff
 
-**Decision:** The benefit is moderate, the risk is close to zero, and
-the fix closes a crash in a widely used driver that exists in this tree.
-YES.
+| Step | Record: |
+|---|---|
+| 2.1 | One file, one hunk, **+1/−0** in
+`sound/hda/codecs/realtek/alc269.c`. The change adds a row to
+`alc269_fixup_tbl[]`. No function changes. |
+| 2.2 | Before the change, the reported BIOS pins match the generic ASUS
+ALC256 rule. Afterward, the subsystem-ID lookup selects
+`ALC256_FIXUP_ASUS_MIC_NO_PRESENCE` before the pin matcher runs. This
+happens during codec probe. |
+| 2.3 | **Hardware configuration bug.** The generic fixup marks both
+`0x13` and `0x19` as microphone pins. The hardware dump shows `0x13`
+disconnected and `0x1b` as the fixed internal mic. The proposed fixup
+overrides only `0x19` for the headset mic, leaving the firmware’s `0x1b`
+assignment intact. The working boot log identifies `Internal Mic=0x1b`.
+|
+| 2.4 | The row uses an exact vendor and device match and the same fixup
+value as the tested alias. It changes no shared fixup implementation.
+Regression risk is very low. |
 
-## Verification
-- [Phase 1] Read the commit message of 96c80e5f1a7e7 in linux-
-  next/master. Tags are only SoB and Link.
-- [Phase 2] Read `mld/fw.c:35-56` in v7.3.6. The divisor is `num_rxqs -
-  1` with no guard.
-- [Phase 3] `git blame`: lines from d1e879ec600f9 (iwlmld added), line
-  52 touched by d586137848e32 (rename).
-- [Phase 3] `git show f43495fd5e37b`: mvm's "fix possible division by
-  zero" (v4.8) has the identical guard.
-- [Phase 3] `git log -5 linux-next/master -- mld/`: the batch neighbours
-  are unrelated.
-- [Phase 4] `b4 dig -a`: single v1, patch 05/13 of an iwlwifi-next
-  batch.
-- [Phase 4] `b4 dig -m`: 14-message thread, no replies.
-- [Phase 4] lei lore search: no divide-error report found. The stable-
-  list check was inconclusive (UNVERIFIED).
-- [Phase 5] `git grep`: the only caller is `iwl_mld_config_fw()`, which
-  `iwl_mld_start_fw()` calls.
-- [Phase 5] Read `iwl_pcie_set_interrupt_capa()`: `num_rxqs = 1` only on
-  the MSI fallback; the MSI-X branch gives at least 2.
-- [Phase 5] Same guard confirmed in `mvm/fw.c:60` and `fw/init.c:119`.
-- [Phase 6] `git describe` gives v7.3.6. `git apply --check` succeeds at
-  offset -1.
-- UNVERIFIED: how often iwlmld systems actually run without MSI-X.
-- UNVERIFIED: that x86 code generation emits a trapping `div` here. This
-  rests on standard behaviour for a runtime divisor and was not checked
-  in disassembly.
+The relevant local definitions are the [generic ASUS
+fixup](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:5536),
+the [proposed fixup](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:5878), and the [matching BIOS pin
+pattern](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8961).
+
+### Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 | Blame on the current file reaches the Realtek driver split,
+`aeeb85f26c3bb`. Following the older file traces the generic ASUS pin
+rule to `c1732ede5e80`, first present in mainline v4.12. The replacement
+fixup was introduced by `e1037354a0a7` and is present from v5.1. The
+first failing release for this particular laptop is unverified. |
+| 3.2 | There is no `Fixes:` target. The linked report supplies a
+failing kernel and hardware evidence without identifying a regression
+commit. |
+| 3.3 | The tested X430UN alias was added by `5cfca59604e4`. The
+neighboring X509DAP entry, `3580bc53520c`, uses the same fixup for
+another VivoBook microphone issue. Both commits are ancestors of local
+`HEAD`. |
+| 3.4 | The author’s email returned this submission alone in the
+inspected Realtek directory history through the candidate. `MAINTAINERS`
+lists Takashi Iwai, the committer and final signatory, as a sound
+maintainer. |
+| 3.5 | The quirk table, matching macro, fixup, and chained headset
+handler all exist locally. The candidate can stand alone. |
+
+### Phase 4 — Mailing list and hardware report
+
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the submission by patch ID. `-a` returned one
+revision, v1. The thread contains the patch and Iwai’s acceptance reply,
+with no requested changes, objections, or stable nomination. [Submission
+](https://patch.msgid.link/20261123035053.12487-1-
+alberto1192456@gmail.com) · [Maintainer
+reply](https://lore.kernel.org/linux-sound/87y0ajdiqy.wl-tiwai@suse.de/)
+|
+| 4.2 | `b4 dig -w` and the message headers show Takashi Iwai as
+addressee, with Jaroslav Kysela, `linux-sound`, and `linux-kernel`
+copied. Iwai replied. |
+| 4.3 | One X509UA owner reported a detected microphone recording
+silence. The attached `alsa-info` confirms codec `10ec:0256`, subsystem
+`1043:1961`, the BIOS pin defaults, and selection of alias `1043:1271`
+on the working boot. The owner reported successful capture. A second
+participant attached an equivalent patch. [Report and
+comments](https://bugzilla.kernel.org/show_bug.cgi?id=222320) ·
+[Diagnostic
+attachment](https://bugzilla.kernel.org/attachment.cgi?id=311565) |
+| 4.4 | The submission is a standalone `[PATCH]`. The second Bugzilla
+patch has the same Git patch ID. No companion change was identified. |
+| 4.5 | Stable-list archive searches for `X509UA` and `1043:1961` both
+returned no matches. |
+
+### Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 | The only modified object is `alc269_fixup_tbl[]`. |
+| 5.2 | `alc269_probe()` passes the table to `snd_hda_pick_fixup()`. The
+HDA bus invokes this probe through the registered codec operations, and
+the driver’s ID table explicitly includes ALC256. |
+| 5.3 | `snd_hda_pick_fixup()` records the selected fixup ID.
+`snd_hda_pick_pin_fixup()` returns immediately when that ID is set.
+`snd_hda_apply_fixup(..., HDA_FIXUP_ACT_PRE_PROBE)` applies the pin
+override and chained headset handler before `alc269_parse_auto_config()`
+parses the inputs. |
+| 5.4 | The bus builds the capture PCM after codec probe. An application
+with capture-device access encounters the resulting configuration
+through an ordinary ALSA recording. Quirk lookup runs at probe time. |
+| 5.5 | The local table maps both the tested X430UN `1043:1271` and the
+neighboring VivoBook X509DAP `1043:197e` to exactly the proposed fixup.
+|
+
+Sources are the [probe and lookup order](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:9458), [pin
+matcher](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:892),
+[SSID matcher](/home/sasha/linux-
+cve/sound/hda/common/auto_parser.c:962), and [tested
+alias](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:7968).
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned `v7.3.6`, at `1a0388846138e`. The
+tree contains the generic rule matching the reporter’s active BIOS pins
+and lacks an X509UA entry. |
+| 6.2 | `git apply --check --index --verbose` passed against the
+checkout. The hunk matched with a 224-line offset and required no edits.
+Applying it to a temporary copy confirmed that `0x1961` was the sole new
+ASUS ID and selected the tested value. |
+| 6.3 | Searches of local HDA code and path-limited Realtek history
+found no alternate X509UA or `1043:1961` correction. The sibling-model
+entries have different subsystem IDs. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL** for this change. It targets a specific laptop
+subsystem ID in the ALSA Realtek HDA codec driver, built under
+`CONFIG_SND_HDA_CODEC_ALC269`. |
+| 7.2 | The local Realtek history is active. Its latest 20 entries
+include microphone, speaker, and mute-LED fixes, including November
+changes for other ASUS machines. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | The affected population is users of the matching X509UA audio
+hardware. One physical machine is documented. |
+| 8.2 | The reported trigger is ordinary built-in microphone recording
+after automatic codec configuration. A user with audio-capture
+permission can encounter it during normal use. |
+| 8.3 | **MEDIUM overall severity, complete loss of the affected
+function.** The built-in mic is detected and selectable yet delivers
+silence. |
+| 8.4 | **High benefit for affected users, very low regression risk.**
+Automatic setup gains the same pin configuration that restored recording
+on hardware, through a single exact-ID entry. |
+
+### Phase 9 — Stable decision
+
+**9.1 Record:** The hardware diagnosis, successful alias test, matching
+local pin rule, existing fixup, and clean application support
+backporting. The evidence is limited to one reporter, and the hardware
+test exercised the equivalent alias. A boot of the patched v7.3.6 kernel
+on that laptop remains unverified.
+
+| 9.2 Record — stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** — the reporter tested the
+fixup on hardware, and the new entry selects the identical value. |
+| Fixes a real user-visible bug | **PASS** — ordinary internal-
+microphone capture returned silence. |
+| Important issue | **PASS** — loss of built-in recording qualifies
+under the documented hardware-quirk rule. |
+| Small and contained | **PASS** — one table row, +1/−0. |
+| No new feature or API | **PASS** — reuses the existing driver,
+matcher, and fixup. |
+| Applies to this checkout | **PASS** — verified directly against
+v7.3.6. |
+
+**9.3 Record:** The applicable exception is a hardware quirk for an
+existing driver. [Local stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:10)
+
+**9.4 Record:** The exact-ID fix restores a documented hardware function
+and needs no prerequisite backport or local adjustment.
+
+### Verification
+
+- **Phase 1.** Checked the repository root, `HEAD`, Makefile version,
+  and `git describe`. Located the candidate by path-limited subject
+  search on `origin/master` and read its full message and trailers. The
+  matching project directory had no memory index.
+- **Phase 2.** Inspected `git show --numstat --patch`, the two fixup
+  definitions, the exact-match macro, and the reporter’s initial and
+  driver pin configurations.
+- **Phase 3.** Ran line-limited blame, inspected the driver split and
+  its predecessor path, checked original and sibling commit diffs,
+  compared release-tag source, and verified ancestry. Checked path-
+  limited file and author histories and the sound `MAINTAINERS` entry.
+- **Phase 4.** Ran `b4 dig` in default, revision, recipient, and mbox
+  modes. Read both messages, the Bugzilla record and comments, and both
+  attachments. Compared patch IDs. Direct web and archive HTML fetches
+  failed for some URLs; `b4`, Bugzilla HTTP endpoints, and lore’s mbox
+  search returned the records and search results described above.
+- **Phase 5.** With no semcode tool available, traced codec binding,
+  SSID and pin matching, chained fixup application, PCM construction,
+  and capture open through the local source. Compared the dump’s three
+  active BIOS pins with the local ASUS ALC256 pin rows and found an
+  exact match for `ALC256_FIXUP_ASUS_MIC`.
+- **Phase 6.** Searched local HDA source and path-limited history by
+  model and SSID. Ran the indexed apply check, then applied the diff to
+  a temporary copy and compared the ASUS entries. The checked-out source
+  stayed clean.
+- **Phase 7.** Inspected the Realtek Kconfig, Makefile, and latest 20
+  subsystem commits.
+- **Phase 8.** Cross-checked the reported symptom and successful
+  workaround against the hardware dump, ALSA capture path, and exact
+  subsystem-ID mask.
+- **Phase 9.** Read the checkout’s stable-kernel rules. **Unverified:**
+  the first failing X509UA release and a hardware boot of patched
+  v7.3.6. No local kernel build or hardware recording test was
+  performed.
 
 **YES**
 
- drivers/net/wireless/intel/iwlwifi/mld/fw.c | 3 +++
- 1 file changed, 3 insertions(+)
+ sound/hda/codecs/realtek/alc269.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mld/fw.c b/drivers/net/wireless/intel/iwlwifi/mld/fw.c
-index 7b1fb84a641c7..acbb9bffe7f30 100644
---- a/drivers/net/wireless/intel/iwlwifi/mld/fw.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mld/fw.c
-@@ -46,6 +46,9 @@ static int iwl_mld_send_rss_cfg_cmd(struct iwl_mld *mld)
- 
- 	lockdep_assert_wiphy(mld->wiphy);
- 
-+	if (mld->trans->info.num_rxqs == 1)
-+		return 0;
-+
- 	/* Do not direct RSS traffic to Q 0 which is our fallback queue */
- 	for (int i = 0; i < ARRAY_SIZE(cmd.indirection_table); i++)
- 		cmd.indirection_table[i] =
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 3e66dbf960a64..1da725f245dd6 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -8232,6 +8232,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x1043, 0x18d3, "ASUS UM3504DA", ALC287_FIXUP_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x1043, 0x18f1, "Asus FX505DT", ALC256_FIXUP_ASUS_HEADSET_MIC),
+ 	SND_PCI_QUIRK(0x1043, 0x194e, "ASUS UX563FD", ALC294_FIXUP_ASUS_HPE),
++	SND_PCI_QUIRK(0x1043, 0x1961, "ASUS VivoBook X509UA", ALC256_FIXUP_ASUS_MIC_NO_PRESENCE),
+ 	SND_PCI_QUIRK(0x1043, 0x1970, "ASUS UX550VE", ALC289_FIXUP_ASUS_GA401),
+ 	SND_PCI_QUIRK(0x1043, 0x197e, "ASUS VivoBook X509DAP", ALC256_FIXUP_ASUS_MIC_NO_PRESENCE),
+ 	SND_PCI_QUIRK(0x1043, 0x1982, "ASUS B1400CEPE", ALC256_FIXUP_ASUS_HPE),
 -- 
 2.53.0
 
