@@ -1,62 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874066;
-	b=jayBfdiaDWI8RggP+0jlSg+TbP+Ea+m2bHhI5IQI70wvfVxd8CygprAkjjcmwj5OB2uy
-	 LFh+B7bzAzheSHSRKyE12ujlctdoGQlT+QKf2DpvnjxEmhRyaXzQuhs6yyQdAh2zFPbbS
-	 Ller8g5+Kripj2gWGy0zcaGPIVCChLhQ+OsH9sTNE7VCxq5ScU4nlJahXzHSyx/9gkfq/
-	 oPeyp6rdiI+44S7ZC3HFbMv6SeXIeoIeQ4glmpGzxxBjcIen+LNeIJCNNp4hfF8xp/tQQ
-	 f+C60LP4OfSCnYo5a5N5JySw2ptPkKak/UJtHIR7Ul+7AVUsX5F/0/CxcJ5WWUHSObg==
+	t=1797874068;
+	b=dMFtQmUCM+Pov2rNzGA2uN2656atkqwah/FF45byj7FEuOINQu2FGoNyq5oGdPsoDV0g
+	 gkwNMi0PNPRbTSOCHHMkEIRfs4WKNCyMixKVgRglRKwHV5kQ/ypPKf+e/VJqSpXnr4zS+
+	 6gfZu/WTJZcu/BKnFN4GUZiZ6gheMHQzzJszWcetflD19O3xgstxBM67gkayH7c0Rj7+3
+	 RDqJx+7kSEQM3FCms33qokaU6LMBPrz5N09K2sXqlPBMpe/X7hl1fbWsd8jJg9SEdX/Uw
+	 hCq2d3U+YDTTp4/blVinp+HTlfZVsWEScD+J13j80ofHLl4XurR6dDjXJYqn8fnxJbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874066;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874068;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=EPPMIw2fmjwFknLtW87hldz1FM6UHtoITwJWta7fxHk=;
-	b=EMcsONbEdD3VV82WEjkwl2DuThHva56ExThOQgVzJFubI5dagD54h4ha02NViswJNALh
-	 l9heWuXobeM+Ibb9tUn74r/+d6QSbagr4dSSBhkBKelchjgZ7RIP4rAkDJy5iRlQDopx4
-	 IBLjEO8X1zLBIFswzzszUXM682DgHIpS74SB0ReEN3BzCNC5iOL/z52wBLJ+r0vw+xeuF
-	 qNoHtN+5dW0E/9VtMzNW/KOpN5KJHCuqSzhiIekhJuccBxf3DJQM0HOHLFkt7ZnBiToC3
-	 MkPhRFRnt42KtPqUkx3qjgzfXkAQtNFqL4EdS1bKpBvLyD3FdVhs+VREx6UMZp9iQNg==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=w4jmNfhrSg6r1P/lHadB/aw8o2Rv4adFlFupUApa/M8=;
+	b=B9eTBJdy6FpZ/Okj/SYNHjEIZPYTC8Hs1iNJd3STL/tNwV+Zq3zKoYQ7/Iq612CbKJLu
+	 hTJqfCDbTscLsizYeY3hh8fYnlzLXvDxQu2fY42YMUPyUlVcCF0eaD25qza8hiBTToAL6
+	 kP71pbyydjJUWUf1F0BFGQbROlztU0bg+kIg1pWenrTU+D9jkig1MWjC/Opvh4jqmmcK9
+	 IkXoEqJRe2OY6ShtPm9O7oaNM4DqXhQ9iS1cFSJYyD3D713ds+2yMq0Z7AH2IS1XZ9tCj
+	 Z1VSdZT6+EzLezo3uCOLUKQaWXu/ykQ7ikjuH3eX4TAtFPXBglJitDr5IBgd3aHwxvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VHV0QBu1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbF1MVz4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8933D60DEEEE;
-	Mon, 21 Dec 2026 17:27:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B975A606C8AE;
+	Mon, 21 Dec 2026 17:27:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VHV0QBu1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DF3A1F008B5;
-	Mon, 21 Dec 2026 17:27:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbF1MVz4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF3D21F000DE;
+	Mon, 21 Dec 2026 17:27:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874066;
-	bh=EPPMIw2fmjwFknLtW87hldz1FM6UHtoITwJWta7fxHk=;
+	s=k20260515; t=1797874068;
+	bh=w4jmNfhrSg6r1P/lHadB/aw8o2Rv4adFlFupUApa/M8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VHV0QBu1rTuXPyOWWTSXGTuzi+gQdNcSNXw/pemPbE/dCCxev41X4EYGK7fLiEm8n
-	 cVlKDIqS2V2cEt48EcQpq9Te79qYhwFNoAR3BOaOeBJxCpNcYeGObmT8JfDcilQxM5
-	 fGAHYeqycK98vYH+ESbt0Z8XsnPSxXUlve7uhEhXxs3b1ZnpI2uHFGHnC54eDkkTrN
-	 7zmVTvezt+5zwNLOas4Iny3tMa/l7+e8Ye+7aFETeoEh/xUyM0DYsiT/Kh2DgGr7YU
-	 ApKZLhGY6DWp6wr1zH1OiDOzVTePXhzCLTq32Ovh9mXAUDu0wIZZrAXMwIPSrfGZcA
-	 z9ju34iR0KcQg==
+	b=LbF1MVz4k4GdxuexJMuTuq9BY4lcR9UI0ogMeAEIR6KSY++W1ppeK+68VJrwQhT41
+	 1U249UjnGa+HB562McMMD0FhSL67p2iJCS7+5wAWhnAH/sutqlZjhRHuA+sSvVTB0W
+	 optGQIa84vaM/DUXelrelJIWWN4jgimjyTZH2V2JDATBnFzCQrH4oDw/xZdYmqHANM
+	 5juDcrd7+1bVZNdiSXKFvn/I8KC0WQJLwloJ4x9WYWlrPKP+H1z73R6RWp2rfCrX07
+	 aD0zVIp5uZoeMG3+dq021t9EmD5IKkEvh97s4jzxe99LLdS6mTRLiCgqmOQjkMoh/Q
+	 BwFmwmGnR6XhA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: =?UTF-8?q?Marek=20Beh=C3=BAn?= <kabel@kernel.org>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Ashwin Santhosh <Ashwin.Santhosh@amd.com>,
+	Fangzhi Zuo <jerry.zuo@amd.com>,
+	Dillon Varone <dillon.varone@amd.com>,
+	Dan Wheeler <daniel.wheeler@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	linux@armlinux.org.uk,
-	hkallweit1@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
+	harry.wentland@amd.com,
+	sunpeng.li@amd.com,
+	Rodrigo.Siqueira@amd.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] net: sfp: ignore LOS also on Hisense GPON modules
-Date: Mon, 21 Dec 2026 11:56:16 -0500
-Message-ID: <20261221171316.1184659-461-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Program OPP formatter for plane-less ODM segments
+Date: Mon, 21 Dec 2026 11:56:17 -0500
+Message-ID: <20261221171316.1184659-462-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,320 +74,296 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Marek Behún <kabel@kernel.org>
+From: Ashwin Santhosh <Ashwin.Santhosh@amd.com>
 
-[ Upstream commit 0fd5dfa99cfc7555fe7eb034136e0bad12c5e2c1 ]
+[ Upstream commit c50a6195df2e10325dcaef273fcdb9d078684bce ]
 
-Similar to commit 87d126852158467a ("net: sfp: improve Huawei MA5671a
-fixup"), in order to be able to communicate with the module for
-configuration even if the fiber is not connected, apply also the
-sfp_fixup_ignore_los() fixup to the following SFP modules:
+why:
+When a display is disabled the surviving DSC stream is committed with no
+planes but the dynamic ODM policy still expands it to a four to one
+combine. The added plane-less segments skip program_pipe so their OPP
+formatter is never configured. The DPG blank then feeds an unprogrammed
+formatter and the OPTC input underflows which flashes grey on screen.
 
-  Hisense-Leox LXT-010S-H
-  Hisense ZNID-GPON-2311NA
-  HSGQ HSGQ-XPON-Stick
+how:
+Program the OPP formatter for each plane-less OPP head in update_odm and
+update_odm_sequence the same way program_pipe does for planed pipes. Both
+function pointers are checked for null before calling. Every ODM segment
+now feeds valid data to the OPTC so the four to one combine no longer
+underflows.
 
-Note: tested only on the Hisense-Leox LXT-010S-H module, but applying to
-all three modules, since they were all added in the same
-commit 95aca8602ef70ffd ("net: sfp: add quirks for Hisense and HSGQ GPON
-ONT SFP modules"), which says they are all based on the same chipset
-Realtek RTL960x.
-
-Signed-off-by: Marek Behún <kabel@kernel.org>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Link: https://patch.msgid.link/20260924115055.196631-1-kabel@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Ashwin Santhosh <Ashwin.Santhosh@amd.com>
+Signed-off-by: Fangzhi Zuo <jerry.zuo@amd.com>
+Reviewed-by: Dillon Varone <dillon.varone@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `0fd5dfa99cfc` to the checked-out v7.3.6 tree.** With the
-fiber disconnected, optical loss of signal (LOS) can keep the host from
-reaching the GPON module for configuration. The patch fixes that on the
-tested Hisense-Leox LXT-010S-H by changing one callback in its existing
-quirk entry. It makes the same change for two related modules. All
-prerequisites are present, the patch applies cleanly, and the patched
-driver object compiles. The main uncertainty is hardware behavior on
-those two untested models.
+I recommend backporting this to v7.3.6: **YES**. It fixes a grey flash
+on screen on AMD DCN4 hardware (RDNA4 cards), the patch applies cleanly
+here, and it reuses code already in this file. Two things I couldn't
+check: lore search failed, so there's no record of the review
+discussion, and I didn't compile it.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `net: sfp`. Action `ignore`. Extend the
-existing workaround so optical LOS no longer blocks host-side
-configuration on three named GPON modules. |
-| 1.2 Tags | `Signed-off-by: Marek Behún <kabel@kernel.org>` ·
-`Reviewed-by: Andrew Lunn <andrew@lunn.ch>` · `Link:
-https://patch.msgid.link/20260924115055.196631-1-kabel@kernel.org` ·
-`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. No `Fixes`,
-`Reported-by`, `Tested-by`, `Acked-by`, or `Cc` trailer. The author
-records his hardware test in the body. |
-| 1.3 Body | The author reports that configuration requires
-communication with the module even when the fiber is disconnected. He
-tested the LXT-010S-H and cites the common Realtek RTL960x chipset
-family as the reason to include the ZNID-GPON-2311NA and HSGQ-XPON-
-Stick. The message identifies the Huawei precedent and the original
-three-device quirk. It gives no affected kernel version or crash report.
+- **1.1 Subject.** Subsystem `drm/amd/display` (dcn401 hardware
+  sequencer); the verb is "Program". The claimed intent is to set up the
+  OPP formatter for ODM segments that have no plane.
+- **1.2 Tags.** Author Ashwin Santhosh (AMD). Signed-off by Fangzhi Zuo
+  and Alex Deucher (the amdgpu maintainer). Reviewed-by Dillon Varone
+  (AMD display). Tested-by Dan Wheeler (AMD display QA). There is no
+  Fixes:, Reported-by:, Link: or Cc: stable tag.
+- **1.3 Body.** When one display is turned off, the remaining DSC stream
+  is committed with no planes. The dynamic ODM policy then widens it to
+  a 4:1 combine. The new segments have no plane, so `program_pipe` skips
+  them and their OPP formatter is never set up. The DPG blank pattern
+  then feeds an unprogrammed formatter and the OPTC input underflows.
+  The user sees a grey flash.
+- **1.4 Hidden fix?** It isn't hidden. It is a plain bug fix: a missing
+  hardware programming step causes a visible underflow.
+
+## Phase 2: Diff
+
+- **2.1 Scope.** One file, `dcn401_hwseq.c`, 30 lines added and none
+  removed. The changes are in `dcn401_update_odm()` and
+  `dcn401_update_odm_sequence()`.
+- **2.2 Before and after.** Before, the per-OPP-head loop only turned on
+  the pipe clock and set the left-edge extra pixel. After, for each OPP
+  head with `!plane_state`, it also calls
+  `opp_set_dyn_expansion(COLOR_SPACE_YCBCR601, …)` and
+  `opp_program_fmt(bit_depth_params, clamping)`. The direct path calls
+  them immediately; the sequence path adds them through `hwss_add_*`.
+  Both are guarded by null checks on the function pointers.
+- **2.3 Bug category.** A hardware programming omission. Setup that
+  `program_pipe` normally does was never done for plane-less ODM
+  segments.
+- **2.4 Quality.**
+  - The new code mirrors `dcn401_program_pipe` (lines 2306–2316) and
+    `dcn401_program_pipe_sequence` (2465–2469), with the same arguments.
+  - It also matches what `dce110_hwseq.c:1742-1760` does for ODM pipes
+    when a stream is enabled.
+  - It only runs for plane-less heads, so pipes that have planes behave
+    exactly as before. Regression risk is low.
+
+## Phase 3: Git history
+
+- **3.1 Blame.** The OPP loop in `dcn401_update_odm` comes from
+  176278d8bff2c2 and f9d48a88eba547 (Wenjing Liu, April 2024, DCN401
+  bring-up). The sequence variant comes from f96012baa5d3b4 (September
+  2025). Both are in this tree.
+- **3.2 Fixes: tag.** None to follow.
+- **3.3 Related changes.** Upstream c50a6195df2e1 is in v7.4-rc1. In
+  `an/linus-next` up to v7.4-rc4, no later commit refers to c50a6195df2e
+  and none touches the changed hunks, so there are no follow-up fixes.
+- **3.4 Author.** This is the author's first commit under amd/display.
+  It was reviewed and tested by established AMD display engineers.
+- **3.5 Dependencies.** Everything the patch calls already exists here
+  with the same signatures:
+  - `hwss_add_opp_set_dyn_expansion` and `hwss_add_opp_program_fmt`
+    (`hw_sequencer.h:2229-2235`)
+  - the `opp_set_dyn_expansion` and `opp_program_fmt` callbacks
+    (`dcn20_opp.c:432-433`)
+
+  The patch stands alone.
+
+## Phase 4: Mailing list
+
+- **4.1 / 4.2.** `b4 dig` failed: lore returned "Server returned an
+  error" for every match method. `lei` searches for the subject and body
+  phrases found only Dave Airlie's "[git pull] drm for 7.4-rc1", which
+  confirms the commit went upstream through drm-next. I could not find
+  the original amd-gfx thread, so review comments and any stable
+  nomination are unverified.
+- **4.3.** There is no bug report link.
+- **4.4.** It is a single standalone patch with no series dependency.
+- **4.5.** I found no stable-specific discussion.
+
+## Phase 5: Code semantics
+
+- **5.1 Functions.** `dcn401_update_odm` and
+  `dcn401_update_odm_sequence`.
+- **5.2 Callers.**
+  - `.update_odm` is used by the dcn401, dcn42 and dcn60 init tables;
+    `.update_odm_sequence` by dcn401 and dcn60.
+  - `dcn20_hwseq.c:2150-2156` ("update ODM for blanked OTG master
+    pipes") is the path where a stream has no planes.
+  - `dcn20_program_pipe` (line 1951) and `dc_hw_sequencer.c:896` (the
+    sequence path) also call it.
+- **5.3 Why the bug happens.** `dcn20_hwseq.c:2165` calls `program_pipe`
+  only when `pipe->plane_state && !pipe->top_pipe`. A plane-less OPP
+  head never reaches the formatter setup in `program_pipe`, which
+  confirms the commit's explanation.
+- **5.4 Reachability.** DML21 gives plane-less streams a dummy plane
+  (`dml21_translation_helper.c:934-941`), so it can still choose ODM
+  combine for a blanked stream. A normal user action triggers this:
+  turning off one display in a multi-display setup where the remaining
+  display uses DSC.
+- **5.5 Similar code.** The same formatter programming already exists
+  for planed pipes and for ODM pipes at stream enable. This fix fills
+  the one remaining gap: ODM changes on plane-less streams.
+
+## Phase 6: This tree
+
+- **6.1.** The tree is v7.3.6 (Makefile 7.3.6). The buggy code is
+  present, and the function bodies match the patch context exactly.
+- **6.2.** `git apply --check` succeeds: both hunks apply with a −70
+  line offset and no fuzz.
+- **6.3.** Nothing related is already applied; c50a6195df2e1 is not an
+  ancestor of HEAD.
+
+## Phase 7: Subsystem
+
+- **7.1.** AMD display, DCN 4.0.1 (RDNA4 / Radeon RX 9000), plus DCN42
+  and DCN60. These are widely used current discrete GPUs, so the
+  importance is IMPORTANT.
+- **7.2.** The area is very actively developed, with lots of hwseq
+  refactoring. That doesn't matter here because the patch applies
+  cleanly.
+
+## Phase 8: Impact and risk
+
+- **8.1 Who.** Users of RDNA4 (DCN401) and newer AMD GPUs.
+- **8.2 Trigger.** Turning off one display while another display uses
+  DSC and a high-bandwidth mode that leads to 4:1 ODM. This is an
+  ordinary desktop action, not a security issue.
+- **8.3 Severity.** OPTC underflow and a grey flash on screen: visible
+  display corruption, MEDIUM. It is not a crash.
+- **8.4 Risk vs benefit.** Benefit is moderate: it removes a visible
+  glitch on current hardware in a common multi-monitor action. Risk is
+  very low: 30 additive lines, guarded by null checks, the same calls
+  already made elsewhere, and only plane-less OPP heads are affected.
+
+## Phase 9: Decision
+
+**For:**
+- A real, user-visible underflow on current AMD hardware.
+- A small, additive fix that repeats code already in the same file.
+- Reviewed and tested at AMD.
+- Applies cleanly here.
+- No follow-up fixes upstream up to v7.4-rc4.
+
+**Against:**
+- The visible symptom is a grey flash rather than a crash or data loss.
+- There is no outside bug report.
+
+**Unresolved:** the lore review thread (lore errors) and a compile test
+(not run).
+
+**Stable rules:**
+
+| # | Rule | Result | Basis |
+|---|------|--------|-------|
+| 1 | Obviously correct and tested | PASS | Tested-by Dan Wheeler;
+matches program_pipe |
+| 2 | Real bug | PASS | Confirmed `program_pipe` skips plane-less pipes
 |
-| 1.4 Hidden fix | The user-visible fault is explicit. An optical-side
-condition prevents use of the host-side management link. |
+| 3 | Important issue | PASS (moderate) | Visible display underflow on
+current hardware |
+| 4 | Small | PASS | 30 lines, one file |
+| 5 | No new features | PASS | |
+| 6 | Applies to this tree | PASS | Clean apply |
 
-### Phase 2 — Diff
+**Exception category:** effectively a hardware programming workaround;
+no formal exception applies.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/net/phy/sfp.c`, with 3 additions
-and 3 deletions in one hunk of `sfp_quirks[]`. No function body changes.
-|
-| 2.2 Before and after | The `Hisense-Leox` / `LXT-010S-H`, `Hisense` /
-`ZNID-GPON-2311NA`, and `HSGQ` / `HSGQ-XPON-Stick` entries each switch
-from `sfp_fixup_ignore_tx_fault` to `sfp_fixup_ignore_tx_fault_and_los`
-during module probe. All three retain `sfp_quirk_2500basex`. |
-| 2.3 Mechanism | The combined helper calls the existing TX-fault fixup,
-masks `SFP_F_LOS`, and clears both LOS-polarity flags in the driver’s
-cached EEPROM options. The link-state check then treats LOS as
-unavailable and can signal host-side link-up. |
-| 2.4 Quality and risk | Three exact vendor/part matches bound the
-change. The main behavioral trade-off is that a later optical LOS
-transition also ceases to drive the SFP link down on those models. |
+## Verification
 
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `git blame` attributes all three TX-fault-only entries to
-John Pavlick’s `95aca8602ef7`. Ancestry checks place their first
-mainline release at v7.0, after v7.0-rc7. |
-| 3.2 Origin | There is no `Fixes` trailer. I checked both commits cited
-in the body. `95aca8602ef7` added 2500BASE-X support and the TX-fault
-workaround for the three RTL960x modules. `87d126852158` introduced the
-combined helper for offline configuration of the Huawei MA5671A. Both
-are ancestors of local `HEAD`. |
-| 3.3 Related history | Subsequent local changes include prefix matching
-and quirks for other devices. The three target entries still use exact
-matches and the original callback. |
-| 3.4 Author | Marek Behún is a recurring SFP contributor. His prior
-changes include the Lantech LOS quirk (`86a8e8e0ddbc`) and Ubiquiti SFP
-fixes (`adcbadfd8e05`, `eeee5a710f26`). `MAINTAINERS` lists Russell King
-for SFP module support. |
-| 3.5 Dependencies | The table entries and the combined helper are the
-code prerequisites. Both exist here. The upstream parent also has an
-unrelated XikeStor quirk, which the candidate does not use. |
-
-### Phase 4 — Mailing-list evidence
-
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the exact patch ID. It
-found one revision, a standalone `[PATCH net-next]` dated September 24,
-2026. The recovered thread contains the submission, Andrew Lunn’s
-review, and the netdev bot’s reply. It contains no objection, change
-request, or stable nomination. [Original submission](https://lore.kernel
-.org/netdev/20260924115055.196631-1-kabel@kernel.org/) |
-| 4.2 Recipients | The patch went to `netdev`, with Russell King, Marcin
-Nita, John Pavlick, Andrew Lunn, and the author copied. Lunn, listed as
-an Ethernet PHY library maintainer, supplied the review. [Review reply](
-https://lore.kernel.org/netdev/099ef2ac-a9d0-41db-9356-
-65205c79c21e@lunn.ch/) |
-| 4.3 Bug report | The linked submission is the first-hand source for
-the LXT-010S-H test. The thread identifies no independent reporter,
-affected-user count, or hardware test on either sibling model. |
-| 4.4 Series | `b4 dig -a` found only v1. Its patch ID matches the
-commit. No companion patch was identified. |
-| 4.5 Stable history | A model-name search recovered discussion of the
-original three-device quirk. I found no stable-specific rationale for or
-against this LOS change. The exact-subject stable archive query returned
-a server error, so the wider archive result is incomplete. |
-
-### Phase 5 — Code semantics
-
-| Step | Record: |
-|---|---|
-| 5.1 Affected code | Only `sfp_quirks[]` changes. The relevant existing
-functions are `sfp_lookup_quirk()`, `sfp_sm_mod_probe()`, the TX-
-fault/LOS fixups, and `sfp_sm_link_check_los()`. |
-| 5.2 Callers | Module insertion schedules a probe timeout.
-`sfp_sm_module()` handles that timeout and calls `sfp_sm_mod_probe()`,
-which matches the EEPROM vendor and part and invokes `quirk->fixup`
-under `st_mutex`. |
-| 5.3 Callees | The combined callback invokes the TX-fault and LOS
-helpers. Probe removes ignored bits from the hardware mask, and software
-polling also excludes them. With both LOS-polarity flags clear,
-`sfp_sm_link_check_los()` calls `sfp_sm_link_up()`. |
-| 5.4 Reachability | With the module present and the host interface up,
-`sfp_sm_main()` starts the module and checks LOS. Recognized active LOS
-enters `SFP_S_WAIT_LOS`; an active LOS event can also take an
-established SFP link down. The link-up path notifies the SFP bus and
-allows phylink to resolve the host link. This accounts for the
-configuration failure reported by the author. |
-| 5.5 Similar patterns | The local Huawei MA5671A entry already uses the
-identical combined helper. The Lantech 8330-265D independently uses the
-LOS-only helper. |
-
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. All three entries select the TX-fault-only callback in
-this checkout. [Local quirk table](/home/sasha/linux-
-cve/drivers/net/phy/sfp.c:583) |
-| 6.2 Backport difficulty | `git apply --check --index` succeeded with a
-13-line offset. A second check using the wider supplied context also
-succeeded. No edit or prerequisite backport is needed. |
-| 6.3 Equivalent fix | The current table, helper bodies, LOS state
-checks, and path-limited history show no equivalent fix for these three
-entries in local `HEAD`. |
-
-### Phase 7 — Subsystem
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT** — networking PHY/SFP support. The
-driver serves SFP cages, while this patch changes behavior for three
-module identities. |
-| 7.2 Activity | The latest 20 non-merge commits under
-`drivers/net/phy/` include active PHY, phylink, and module-quirk work.
-Blame still traces the target callbacks to their original addition. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Hardware- and configuration-specific. The host must
-use `CONFIG_SFP` and a matching module. |
-| 8.2 Trigger | The host interface is up and the module presents active
-LOS while its fiber is disconnected. This is an ordinary offline-
-configuration scenario. The evidence establishes a physical trigger;
-unprivileged software-only triggering is unverified. |
-| 8.3 Severity | **MEDIUM** — loss of management access when configuring
-the device offline. The demonstrated impact is functional. |
-| 8.4 Balance | **High benefit for affected users, low regression risk
-overall.** The tested model regains an existing management capability.
-Exact matching limits exposure, while ignoring optical link-down
-indications is a real trade-off for the two models without direct test
-evidence. |
-
-### Phase 9 — Decision
-
-**9.1 Record:** The local failure path, the author’s hardware test, the
-existing Huawei implementation, maintainer review, and the clean apply
-support backporting. The evidence against is the lack of hardware
-results for two models and the intentional loss of LOS-driven link-down
-on all three. The shared chipset family is documented; equivalent
-behavior across models and firmware revisions remains unverified.
-
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | Existing helper implements
-the required behavior. The author tested one model, and the patched
-object compiled locally. |
-| Fixes a real user-visible bug | **PASS** | The author reports offline
-configuration access on the tested module, and the local state machine
-explains the failure. |
-| Important issue | **PASS** | Loss of access needed to configure
-hardware qualifies under the stable rules’ hardware-quirk provision. |
-| Small and contained | **PASS** | Three callback substitutions in one
-driver table. |
-| No new feature or API | **PASS** | The patch reuses existing callbacks
-for existing device entries. |
-| Applies to the local tree | **PASS** | Both dry runs succeeded without
-adjustment. |
-
-**9.3 Record:** Hardware-specific SFP quirk for existing devices. [Local
-stable kernel rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:9)
-
-**9.4 Record:** The verified management failure and narrow
-implementation justify taking the upstream patch as written for v7.3.6.
-
-### Verification
-
-- **Phase 1.** Located the commit by exact subject in path-limited Git
-  history and read its full message and trailers. It matches the
-  supplied candidate. [Upstream
-  commit](https://git.kernel.org/netdev/net-next/c/0fd5dfa99cfc)
-- **Phase 2.** Checked `git show --numstat --patch`, the parent blob,
-  and the local callback bodies. Confirmed `+3/−3`, unchanged speed
-  callbacks, and both LOS operations. [Local fixups](/home/sasha/linux-
-  cve/drivers/net/phy/sfp.c:374)
-- **Phase 3.** Ran targeted blame, inspected both cited commits, checked
-  release and `HEAD` ancestry, and searched file and author history.
-  These established the origin, first release, prerequisites, and author
-  experience.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`; read all three
-  recovered messages and cross-checked recipients against `MAINTAINERS`.
-  Direct web access failed and some archive queries returned server
-  errors. The recovered thread verifies the review; archive-wide absence
-  of other discussion is **unverified**.
-- **Phase 5.** Semcode was unavailable. Used source searches and
-  function-body inspection to trace exact matching, timed probe,
-  hardware and software masks, LOS transitions, bus notification, and
-  phylink resolution. [Quirk lookup](/home/sasha/linux-
-  cve/drivers/net/phy/sfp.c:668) · [Probe callback](/home/sasha/linux-
-  cve/drivers/net/phy/sfp.c:2677) · [LOS decision](/home/sasha/linux-
-  cve/drivers/net/phy/sfp.c:2153) · [Phylink
-  callback](/home/sasha/linux-cve/drivers/net/phy/phylink.c:3924)
-- **Phase 6.** Checked `HEAD`, the Makefile version, local entries, path
-  history, and the diff against the upstream parent. Ran both apply
-  checks. Applied the patch to a temporary copy and compiled `sfp.o`
-  against the checkout’s prepared x86-64 headers with SFP and PHYLINK
-  enabled for that compilation. This was an object build; runtime
-  verification is limited to the author’s reported test.
-- **Phase 7.** Read the SFP and Ethernet PHY maintainer entries, SFP
-  Kconfig and Makefile, and the latest 20 non-merge PHY commits. [SFP
-  maintainership](/home/sasha/linux-cve/MAINTAINERS:24913) · [SFP
-  configuration](/home/sasha/linux-cve/drivers/net/phy/Kconfig:73)
-- **Phase 8.** Cross-checked the author’s offline-configuration account
-  against both the startup wait and established-link down transition.
-  Hardware behavior on the ZNID-GPON-2311NA and HSGQ-XPON-Stick,
-  affected-user counts, and software-only triggering remain
-  **unverified**. [Link-state transitions](/home/sasha/linux-
-  cve/drivers/net/phy/sfp.c:2990)
-- **Phase 9.** Compared the verified scope, test coverage, hardware
-  impact, and apply results with the acceptance criteria in the
-  checkout’s stable rules.
+- [Phase 1] Parsed the tags: Reviewed-by Dillon Varone, Tested-by Dan
+  Wheeler, SoB Alex Deucher; no Reported-by, Link or Fixes.
+- [Phase 2] Diff: 30 lines added in two functions, mirroring
+  `dcn401_hwseq.c:2306-2316` and `2465-2469`.
+- [Phase 3] `git blame`: the loop lines come from 176278d8bff2c2,
+  f9d48a88eba547 and f96012baa5d3b4, all in this tree.
+- [Phase 3] `git describe --contains`: upstream c50a6195df2e1 is in
+  v7.4-rc1; there are no later commits on the file or citing the SHA in
+  `an/linus-next`.
+- [Phase 3] `hw_sequencer.h:2229-2235` and `dcn20_opp.c:432-433`: the
+  helper and callback signatures match.
+- [Phase 4] `b4 dig -c c50a6195df2e1 -a`: lore server errors, no match.
+- [Phase 4] `lei` search: only the drm 7.4-rc1 pull mail matched; the
+  original thread was not found.
+- [Phase 5] `dcn20_hwseq.c:2165`: `program_pipe` only runs for pipes
+  with a plane.
+- [Phase 5] `dcn20_hwseq.c:2150-2156`: `update_odm` is called for
+  blanked OTG masters.
+- [Phase 5] `dml21_translation_helper.c:934`: a plane-less stream gets a
+  dummy plane, so ODM can still be chosen.
+- [Phase 5] `git grep`: `dcn401_update_odm` is used by the dcn401, dcn42
+  and dcn60 init tables.
+- [Phase 6] `git describe HEAD` gives v7.3.6; `git apply --check`
+  succeeds with offset −70.
+- [Phase 6] `git merge-base --is-ancestor`: the fix is not yet in this
+  tree.
+- UNVERIFIED: reviewer discussion and stable nominations, because lore
+  was unreachable.
+- UNVERIFIED: compile test, not run. The identical calls already compile
+  in the same file, so the risk is low.
+- UNVERIFIED: how often 4:1 ODM on a plane-less DSC stream happens in
+  practice; this rests only on the commit message.
 
 **YES**
 
- drivers/net/phy/sfp.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../amd/display/dc/hwss/dcn401/dcn401_hwseq.c | 30 +++++++++++++++++++
+ 1 file changed, 30 insertions(+)
 
-diff --git a/drivers/net/phy/sfp.c b/drivers/net/phy/sfp.c
-index 6bbb02117217a..96361584791b4 100644
---- a/drivers/net/phy/sfp.c
-+++ b/drivers/net/phy/sfp.c
-@@ -594,17 +594,17 @@ static const struct sfp_quirk sfp_quirks[] = {
- 	// can operate at 2500base-X, but reports 1000BASE-LX / 1300MBd in its
- 	// EEPROM
- 	SFP_QUIRK("Hisense-Leox", "LXT-010S-H", sfp_quirk_2500basex,
--		  sfp_fixup_ignore_tx_fault),
-+		  sfp_fixup_ignore_tx_fault_and_los),
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_hwseq.c
+index addcf410edf14..d9eebf48b1b0c 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_hwseq.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_hwseq.c
+@@ -1670,6 +1670,22 @@ void dcn401_update_odm(struct dc *dc, struct dc_state *context,
+ 				opp_heads[i]->stream_res.opp,
+ 				opp_heads[i]->stream->timing.pixel_encoding,
+ 				resource_is_pipe_type(opp_heads[i], OTG_MASTER));
++
++		// Plane-less OPP heads are skipped by program_pipe, where the OPP
++		// formatter is normally configured, so set it up for them here.
++		if (!opp_heads[i]->plane_state &&
++				opp_heads[i]->stream_res.opp->funcs->opp_set_dyn_expansion &&
++				opp_heads[i]->stream_res.opp->funcs->opp_program_fmt) {
++			opp_heads[i]->stream_res.opp->funcs->opp_set_dyn_expansion(
++					opp_heads[i]->stream_res.opp,
++					COLOR_SPACE_YCBCR601,
++					opp_heads[i]->stream->timing.display_color_depth,
++					opp_heads[i]->stream->signal);
++			opp_heads[i]->stream_res.opp->funcs->opp_program_fmt(
++					opp_heads[i]->stream_res.opp,
++					&opp_heads[i]->stream->bit_depth_params,
++					&opp_heads[i]->stream->clamping);
++		}
+ 	}
  
- 	// Hisense ZNID-GPON-2311NA can operate at 2500base-X, but reports
- 	// 1000BASE-LX / 1300MBd in its EEPROM
- 	SFP_QUIRK("Hisense", "ZNID-GPON-2311NA", sfp_quirk_2500basex,
--		  sfp_fixup_ignore_tx_fault),
-+		  sfp_fixup_ignore_tx_fault_and_los),
+ 	update_dsc_for_odm_change(dc, context, otg_master);
+@@ -1806,6 +1822,20 @@ void dcn401_update_odm_sequence(struct dc *dc, struct dc_state *context,
+ 		/* Add OPP program left edge extra pixel operation */
+ 		hwss_add_opp_program_left_edge_extra_pixel(seq_state, opp_heads[i]->stream_res.opp,
+ 			opp_heads[i]->stream->timing.pixel_encoding, resource_is_pipe_type(opp_heads[i], OTG_MASTER));
++
++		//Plane-less OPP heads are skipped by program_pipe, where the OPP
++		// formatter is normally configured, so set it up for them here.
++		if (!opp_heads[i]->plane_state &&
++				opp_heads[i]->stream_res.opp->funcs->opp_set_dyn_expansion &&
++				opp_heads[i]->stream_res.opp->funcs->opp_program_fmt) {
++			hwss_add_opp_set_dyn_expansion(seq_state, opp_heads[i]->stream_res.opp,
++				COLOR_SPACE_YCBCR601,
++				opp_heads[i]->stream->timing.display_color_depth,
++				opp_heads[i]->stream->signal);
++			hwss_add_opp_program_fmt(seq_state, opp_heads[i]->stream_res.opp,
++				&opp_heads[i]->stream->bit_depth_params,
++				&opp_heads[i]->stream->clamping);
++		}
+ 	}
  
- 	// HSGQ HSGQ-XPON-Stick can operate at 2500base-X, but reports
- 	// 1000BASE-LX / 1300MBd in its EEPROM
- 	SFP_QUIRK("HSGQ", "HSGQ-XPON-Stick", sfp_quirk_2500basex,
--		  sfp_fixup_ignore_tx_fault),
-+		  sfp_fixup_ignore_tx_fault_and_los),
- 
- 	// Lantech 8330-262D-E and 8330-265D can operate at 2500base-X, but
- 	// incorrectly report 2500MBd NRZ in their EEPROM.
+ 	/* Add DSC update operations to sequence */
 -- 
 2.53.0
 
