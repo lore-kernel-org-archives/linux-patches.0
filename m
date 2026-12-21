@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874158;
-	b=g4IRcun9MksDWWI/F85wwWTUPjGlkZTe/ggOxZbmX40tIZsO7asigb2GG8ICnuofqOUH
-	 IgCexCBqBt/WpQv7H52ZIM2B76mmB9LbUWDVSM8DOf5hVrHUX/heBuxe+MBVAE0/2z72m
-	 UpeqFDcx9jCqV+3KPtlJSWAG5EaaUUvfqNVD0n/j/BMFMk4mk2cv6PneVQnlsH5lNnlxD
-	 pGjNerTMAbA0gzPYyKeZrcd1i3VM9FEM6eX6XUA89OUHC9k97Z36AtU3WAgbtjgRj96j4
-	 RifBHM8Ztcun7hV/BHKw3jncANDSqgrcIZkXbpOTLju8Lhp6Wgs4fJlQCQvOlNAdcaQ==
+	t=1797874160;
+	b=1H2Ps3qxb9o54tseEdZwDBHFM1InNYNIgrquzxz61L4Q3F7wThlWEoVisvVO3YBtVpms
+	 HfjNTULOknuB+E6WWSYeabdjX0VkE08z8aO1+OZSerbU13wH0ZRfJaa0caimDugKQhB6O
+	 cTuz6g1TIGjQcE8A1WhGlzDc6eOMyQ8dfl1uruLIZgZBdF2rkvM5TN1tpYqguGk6If2Mj
+	 vH6TscAhzExaN92235O0YU0ZpZSNwjLhJTezywx0/L3QnqUtzGeSSvRC2sZhsRxUX+6EJ
+	 4hiChzEPTu4+gOrkXpl1lQ8EQsYRLPjjKf27329wiU8F7Pg2Q8kOTKfoht/xd0IhPag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874158;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874160;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=m1IBL7dBEnm1PGHk8FbjnDkUTcQ3k2uZ6Ca41niW7M8=;
-	b=QWebiEWtr6tVWb8kYqM6wBqBDxYFbLpofFeHjec4TNcWyjzeZkRRdn54IcWxulW0YIw7
-	 dRMSGeQDs9IrDHsUv2pRz4Ioy3/C68/EGJobUmqDPdDrrDg+QJ42C5PKxOZP4SO+KmHOK
-	 CtOTPijUe0IE4kwrt1UTBPGs1gm3//NkU3CrTU+VsDe7XnGXW5+RBsi8lwMRF+CEDJVoO
-	 eefeMtTmWT1BgSa/NO+HVL8EimPThc41TrnTJBQiyqskyt+kdJEqxwXv9jB1NeCm2VE0j
-	 V5zAKJ2TF2U+k5Tmm7r1eOZDbR3f9+JgC/H93D4tZcZSTVDl0jlUL4upWW37mtCObMA==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=pRExD+nciriggoeCyuHL5RRymFB3X/YBq4PsVE0K3YY=;
+	b=lbN4POZ6MEtKD/DpQGCCvdci42PC9wsd04oGzq8YEiZXnTjvCRU2p7kd1urwlpDrkWxt
+	 lb/+5mMUEL691uvLgst93RuiP68v7u3Y2Sj1sFtg/gmjjYxhfLLuuA6EHTPTGglWObLVM
+	 ldqmbvYBfFXc8Zeu5Lylh0oTi8N4tGaFIssPBkm+FgAzFGwrpbxPsULdRFNvc34iDP+lA
+	 Ha1x4XxdfBaH0nz0RqnYitxDBydyBC42zpUFJkQqP/OXn0ENRDzUYEloRJr0qU2JS21PL
+	 eIxanLVFWp3hKKjCvtKkYXfbbJsAfuNI62zZgZP8AP3lUacMCcrIHuiI/PNpaUTS/3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JF22otv4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oximvS2x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BC8160ED49D;
-	Mon, 21 Dec 2026 17:29:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76CF160EE545;
+	Mon, 21 Dec 2026 17:29:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JF22otv4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6E161F000D9;
-	Mon, 21 Dec 2026 17:29:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oximvS2x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 077581F000E4;
+	Mon, 21 Dec 2026 17:29:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874158;
-	bh=m1IBL7dBEnm1PGHk8FbjnDkUTcQ3k2uZ6Ca41niW7M8=;
+	s=k20260515; t=1797874160;
+	bh=pRExD+nciriggoeCyuHL5RRymFB3X/YBq4PsVE0K3YY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JF22otv4iBObwZOhoXpbEXIwcTXzsdddgp76SAKgb1tTFMMDjaFJwUwSz+pAi73mS
-	 PyN4mpwZOEs3tuMKo2HnTNwvP5d5X8qVMD8KCaH3+mLSlZ4o9EQcLVczX8BGWHU7ap
-	 SSdUwHVfrOxd03tP1BA8va0TdKE8Qmgg/8jmBmLzGFzK42PFnAjvSvyAeRNrLX3G1Y
-	 KFaSq1maoEIKZdbEx0hc2uPpA9VS72vcUI4kEwFgzVrWuXaANQD9vg4j+IWaUIsPiR
-	 SpNzKVrRUN5jlhkpUrGcHQQ9kYaMPx/Fe47iibPBMrnQV5t84btbeyZvfvJJWTBHj/
-	 wWm88xyvxacdA==
+	b=oximvS2x3j/1DtQe7T0iGCuzQwph1BrxMq4N0Hya8rqsZ8+Qc1H2Ud0S29Poif/7v
+	 WHS2haH0JSKFeFpQ0h/RwURWtBD7+dsuN9rhcLJCYVoXXOQmp2RXzjSnSUsSijqvZp
+	 wkc9/a4yhYKV4gkv1xTz2jWFpFvUbvQ7KPNCxrz1Vc26JshWQsAY5J37VO8yjdAZBN
+	 KEU1BCfi8rL1SUqxzmt0bzTyP6kWb8krWlF1ICQ8jtOy8eOR3n8U5ZToCdtjpLtjdl
+	 CEIuRk+3lpRqJnjeZ/aZfgRFSXiRqfEtrXKGhMwyM/LmG+2FUmQsfdZYTKVfZavyJ3
+	 4VV0f45ZyvU/Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+Cc: ZhaoJinming <zhaojinming@uniontech.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	ntfs3@lists.linux.dev,
+	marcel@holtmann.org,
+	johan.hedberg@gmail.com,
+	luiz.dentz@gmail.com,
+	linux-bluetooth@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] fs/ntfs3: reject unaligned hole punching on compressed files
-Date: Mon, 21 Dec 2026 11:57:05 -0500
-Message-ID: <20261221171316.1184659-510-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] Bluetooth: virtio_bt: Fix use-after-free and memory leak in probe error paths
+Date: Mon, 21 Dec 2026 11:57:06 -0500
+Message-ID: <20261221171316.1184659-511-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,247 +69,269 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+From: ZhaoJinming <zhaojinming@uniontech.com>
 
-[ Upstream commit c9d3f5031aa911cf0da848d7f72ed0c7d626f713 ]
+[ Upstream commit 9fb154391dcf2ddc869273091cd13a52104a7855 ]
 
-attr_punch_hole() handles a range that is not cluster aligned by
-reporting the frame size back to the caller, which zeroes the partial
-clusters and retries.
+When virtbt_open_vdev() fails in virtbt_probe(), hci_free_dev(hdev) is
+called without first calling hci_unregister_dev(hdev). Since
+hci_register_dev() already succeeded, the HCI device remains registered
+while its memory is freed, leading to a use-after-free when accessed
+via sysfs or HCI sockets.
 
-Return -EINVAL for an unaligned punch on a compressed attribute; the
-sparse case is unaffected.
+Additionally, the probe function leaks the virtio_bluetooth structure
+(vbt) in several error paths:
+  - When virtio_find_vqs() fails, vbt is not freed.
+  - When hci_alloc_dev() or hci_register_dev() fails, vbt is not freed.
+  - When virtbt_open_vdev() fails, vbt is not freed.
 
-Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Furthermore, when virtbt_open_vdev() fails after virtio_device_ready()
+has been called, the device is left live (DRIVER_OK set) while its
+virtqueues are torn down, and any scheduled work is not flushed,
+potentially allowing a use-after-free from device-initiated callbacks.
+
+Fix all of these by restructuring the error labels to properly unwind
+in reverse order of the allocation/registration sequence. The new
+labels err_del_vqs and err_free_vbt ensure that del_vqs and kfree(vbt)
+are called as appropriate for each failure point. For the
+virtbt_open_vdev() failure path, call virtio_reset_device() and
+virtbt_close_vdev() before unregistering the HCI device, matching the
+cleanup pattern in virtbt_remove().
+
+Signed-off-by: ZhaoJinming <zhaojinming@uniontech.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend **YES** for 7.3.6, with medium confidence. The commit
-message describes no bug and has no Fixes:, reporter or stable tag. The
-case for it comes from my reading of the 7.3.6 code; I did not reproduce
-it on a running kernel.
+I recommend backporting this to 7.3.6 (YES). It fixes a use-after-free
+and several leaks in `virtbt_probe()` error paths. The fix is small,
+applies cleanly here, and only changes code that runs when probe fails.
 
-## Phase 1: Commit message
+## Phase 1: Commit message forensics
+- **1.1** Record: [Bluetooth: virtio_bt] [Fix] [use-after-free and
+  memory leak in the probe error paths]
+- **1.2** Record: tags are the author's SoB (ZhaoJinming, uniontech) and
+  the maintainer's SoB (Luiz Augusto von Dentz). There is no Fixes:,
+  Reported-by:, Tested-by:, Reviewed-by:, Link: or Cc: stable.
+- **1.3** Record: the message describes three bugs:
+  1. When `virtbt_open_vdev()` fails, `hci_free_dev()` runs on an hdev
+     that is still registered, so later sysfs or HCI socket access hits
+     freed memory.
+  2. `vbt` leaks on every probe failure after its allocation.
+  3. When `virtbt_open_vdev()` fails, the device is left in DRIVER_OK
+     with its vqs deleted, and the rx work is never flushed.
+- **1.4** Record: this is an explicit fix, not a hidden one.
 
-- **1.1 Subject:** `fs/ntfs3:`; verb "reject"; makes an unaligned hole
-  punch on a compressed NTFS file fail with -EINVAL.
-- **1.2 Tags:** only the author's Signed-off-by (Konstantin Komarov, the
-  ntfs3 maintainer). No Fixes:, Reported-by:, Tested-by:, Reviewed-by:,
-  Link: or Cc: stable.
-- **1.3 Body:** describes the current flow (`attr_punch_hole()` returns
-  the frame size and the caller zeroes the partial clusters itself, then
-  retries) and the new rule (-EINVAL when the attribute is compressed;
-  sparse files are unchanged). It names no symptom.
-- **1.4 Hidden fix?** Yes. It closes off a path that sends compressed
-  files through the generic iomap write path, which ntfs3 does not
-  support for them elsewhere (details in Phase 2).
-
-## Phase 2: Diff
-
-- **2.1 Scope:** `fs/ntfs3/attrib.c`, +6 lines, one hunk in
-  `attr_punch_hole()`.
-- **2.2 Before and after:**
-  - Before: an unaligned range on a non-resident sparse or compressed
-    attribute returned `E_NTFS_NOTALIGNED` with `*frame_size = mask +
-    1`. `ntfs_fallocate()` then zeroed the head and tail with
-    `iomap_zero_range(..., &ntfs_iomap_ops, ...)` and punched the
-    aligned middle.
-  - After: a compressed attribute returns -EINVAL right away. Sparse
-    attributes behave as before.
-- **2.3 Bug mechanism** (logic error: wrong I/O path for compressed
-  files), all checked in this tree:
-  - `ntfs_aops_cmpr` (`fs/ntfs3/inode.c:2313`) has only `read_folio`,
-    `dirty_folio`, `release_folio` and `invalidate_folio`. It has **no
-    `writepages`**; only `ntfs_aops` has one (inode.c:2305).
-  - `do_writepages()` (`mm/page-writeback.c:2561`) returns 0 when
-    `->writepages` is missing, so the folio stays dirty and nothing is
-    written.
-  - Compressed writes never go through writeback. `ntfs_write_iter`
-    sends them to `ntfs_compress_write()`, which calls
-    `ni_write_frame()` directly (`file.c:1295`, `file.c:1081`). Writable
-    mmap of a compressed file is refused with "mmap(write) compressed
-    not supported" (`file.c:409`).
-  - `ntfs_fallocate` allows a punch when `is_sparsed(ni) ||
-    is_compressed(ni)`. The `NI_FLAG_COMPRESSED_MASK` WARN at
-    `file.c:514` covers only externally (WOF) compressed files, not
-    native NTFS compression.
-  - Result: the zeroed head and tail of the punch exist only in the page
-    cache and never reach disk, yet fallocate returns success. After the
-    inode is evicted or the volume remounted, the old data is back.
-  - In `ntfs_iomap_begin`, a lookup that hits the run cache returns the
-    raw LCN of compressed data clusters. A sub-block zero range then
-    reads raw compressed bytes into a folio and marks it uptodate.
-    Readers can see those bytes, and a later `ntfs_compress_write` in
-    the same frame skips re-reading uptodate folios, so it could
-    compress them and write them to disk.
-  - When the run is not cached, the slow path returns `COMPRESSED_LCN`,
-    which `ntfs_iomap_begin` rejects with -EOPNOTSUPP ("should never be
-    here").
-- **2.4 Fix quality:** the check is a plain early return, before
-  `run_lock` is taken and before any state changes. It cannot deadlock
-  or leak. The only behaviour change is that some calls now get -EINVAL
-  instead of a success that was not real.
+## Phase 2: Diff analysis
+- **2.1** Record: one file, `drivers/bluetooth/virtio_bt.c`, +13/−8.
+  Only `virtbt_probe()` changes. Surgical, single function.
+- **2.2** Record, per hunk:
+  - `virtio_find_vqs` failure: was `return err` (leaks vbt), now `goto
+    err_free_vbt`.
+  - `hci_alloc_dev` failure: was `goto failed` (del_vqs only), now `goto
+    err_del_vqs`, which also frees vbt.
+  - `hci_register_dev` failure: was `hci_free_dev` + `goto failed`, now
+    `hci_free_dev` + `goto err_del_vqs`.
+  - `virtbt_open_vdev` failure: was `hci_free_dev` with no unregister.
+    Now it runs `hci_unregister_dev`, `virtio_reset_device`,
+    `virtbt_close_vdev`, `hci_free_dev`, then `goto err_del_vqs`.
+- **2.3** Record: two bug classes. The open-failure path is a missing-
+  unregister UAF. The rest are leaks on error paths.
+  `hci_register_dev()` adds hdev to `hci_dev_list` and sysfs and queues
+  `hdev->power_on` (`net/bluetooth/hci_core.c:2650`). Freeing it without
+  `hci_unregister_dev()` leaves a dangling list entry and a pending work
+  item.
+- **2.4** Record: the fix is obviously correct. The new open-failure
+  sequence matches `virtbt_remove()` line for line. The success path is
+  unchanged, so regression risk is very low. One nit: the message says
+  reset/close happen "before unregistering", but the code (correctly)
+  unregisters first, same as `virtbt_remove()`.
 
 ## Phase 3: Git history
-
-- **3.1 Blame:** the unaligned-handling block in `attr_punch_hole` dates
-  from `be71b5cba2e64` (2021, the original ntfs3). The iomap zeroing in
-  the punch path comes from `099ef9ab9203d` ("fs/ntfs3: implement iomap-
-  based file operations"), which is in v7.0 and therefore in this tree.
-  Before that conversion `ntfs_aops_cmpr` had no `writepages` either.
-- **3.2 Fixes: tag:** none to follow.
-- **3.3 Series:** patch 10/11 of "[PATCH 00/11] Bugfix and refactoring".
-  The cover letter lists patch 11 as the main fix and says patch 10
-  "rejects unaligned hole punching on compressed attributes". Patch 10
-  does not depend on any other patch in the series.
-- **3.4 Author:** the ntfs3 maintainer.
-- **3.5 Dependencies:** none. `is_attr_compressed()` exists in this tree
-  (`ntfs.h:422`). `git apply --check` succeeds with a -10 line offset.
+- **3.1** Record: blame shows the vbt leaks and the `hci_register_dev`
+  path come from afd2daa26c7a (driver added, v5.13). The `open_failed`
+  path, which skips unregister, comes from dc65b4b0f90a ("Bluetooth:
+  virtio_bt: fix device removal", merged for v6.2). Both are in this
+  tree.
+- **3.2** Record: no Fixes: tag. The effective origins are afd2daa26c7a
+  and dc65b4b0f90a, both present here.
+- **3.3** Record: recent file history in this tree has rx hardening
+  fixes (21bd244b6de5, daf23014e5d9, 502adc06ba76), already in 7.3.6.
+  Unrelated to probe. The fix is standalone (b4 shows v1, single patch).
+- **3.4** Record: the author is not the subsystem maintainer. The BT
+  maintainer applied it.
+- **3.5** Record: no dependencies. It uses only `virtio_reset_device()`
+  and `virtbt_close_vdev()`, which `virtbt_remove()` already uses in
+  this file.
 
 ## Phase 4: Mailing list
+- **4.1** Record: `b4 dig` found one revision, v1 (20260811-virtio-bt-
+  fix-probe-errors-v1-1-2f1acfde8336@uniontech.com). The applied version
+  is the only one. The thread has 3 messages: the patch, the bluez CI
+  bot (all checks PASS: checkpatch, builds, sparse, TestRunnerSetup),
+  and the patchwork "applied to bluetooth-next" notice (444612a87229).
+- **4.2** Record: sent to Marcel Holtmann and Luiz von Dentz, Cc linux-
+  bluetooth and LKML. No human review replies, no NAKs.
+- **4.3** Record: no bug report. Found by code inspection.
+- **4.4** Record: standalone single patch.
+- **4.5** Record: a `lei` search returned nothing usable, and my local
+  review notes have no record of this commit.
 
-- **4.1** `b4 dig` found
-  `20261009171704.11379-11-almaz.alexandrovich@paragon-software.com`.
-  The saved mbox has no replies, so no review, objections or stable
-  nomination. Only one revision was found.
-- **4.2** Sent to ntfs3@lists.linux.dev, with Cc to linux-kernel and
-  linux-fsdevel.
-- **4.3** No bug report exists.
-- **4.4** No other patch in the series is needed.
-- **4.5** A `lei` search found no stable-list discussion. The search
-  matched loosely, so this is only a weak negative.
+## Phase 5: Semantic analysis
+- **5.1** Record: only `virtbt_probe()` is modified.
+- **5.2** Record: `virtbt_probe()` is the `.probe` of `virtbt_driver`
+  (`module_virtio_driver`). It runs when a virtio-bt device binds in a
+  guest.
+- **5.3** Record: `virtbt_open_vdev()` fails only if
+  `alloc_skb(GFP_KERNEL)` or `virtqueue_add_inbuf()` fails.
+  `virtbt_close_vdev()` does `cancel_work_sync(&vbt->rx)` and drains
+  unused buffers. `hci_unregister_dev()` runs
+  `disable_work_sync(&hdev->power_on)`, plus the rx/cmd/tx work, and
+  removes hdev from `hci_dev_list`.
+- **5.4** Record: reached at device probe, which only fails under memory
+  pressure or with a broken or misbehaving virtio device. Once the open
+  path fails, the freed-but-registered hdev is reachable by userspace
+  through HCI sockets and sysfs, and by the queued `power_on` work.
+- **5.5** Record: no other instance; this is the only probe in this
+  driver.
 
-## Phase 5: Code semantics
-
-- **5.1** One function changes: `attr_punch_hole()`.
-- **5.2** It is called only from `ntfs_fallocate()`, at file.c:539 (with
-  `frame_size`) and file.c:569 (aligned range, `NULL`). The second call
-  is not affected.
-- **5.3** The functions that matter are `iomap_zero_range`,
-  `ntfs_iomap_begin`, `attr_data_get_block` and `do_writepages`.
-- **5.4 Reachability:** `fallocate(FALLOC_FL_PUNCH_HOLE)` with an
-  unaligned range on a natively compressed ntfs3 file. Any user with
-  write access to such a file can trigger it.
-- **5.5 Same pattern elsewhere:** ntfs3 already refuses page-cache
-  writes for compressed files (mmap write, `ntfs_compress_write`). This
-  change makes the punch path follow the same rule.
-
-## Phase 6: This tree
-
-- **6.1** This is v7.3.6. The code the patch touches is identical here,
-  and the iomap punch path has been present since v7.0.
-- **6.2** The patch applies cleanly at a -10 line offset.
-- **6.3** No related fix is in v7.3..v7.3.6. Upstream has no follow-up
-  or revert of `c9d3f5031aa9` up to v7.4-rc5.
+## Phase 6: Local tree
+- **6.1** Record: the tree is v7.3.6. The buggy code is present exactly
+  as in the pre-fix upstream. The upstream commit (9fb154391dcf) is not
+  an ancestor of HEAD.
+- **6.2** Record: `git apply --check` of the upstream patch succeeds
+  cleanly.
+- **6.3** Record: no other fix for these paths is in this tree. Mainline
+  and linux-next have no follow-up that references 9fb154391dcf.
 
 ## Phase 7: Subsystem
-
-- **7.1** fs/ntfs3, a specific filesystem, rated IMPORTANT. Volumes
-  shared with Windows often use NTFS compression.
-- **7.2** ntfs3 is actively developed, with many fixes in v7.3.y.
+- **7.1** Record: Bluetooth transport driver for virtio guests,
+  PERIPHERAL (VMs exposing virtio-bt).
+- **7.2** Record: the file gets occasional fixes, recently a hardening
+  series.
 
 ## Phase 8: Impact and risk
+- **8.1** Record: affects guests with `CONFIG_BT_VIRTIO` and a virtio-bt
+  device.
+- **8.2** Record: triggered by probe failures: allocation failure,
+  `find_vqs` failure, `hci_register_dev` failure, or `add_inbuf` failure
+  (a hostile or broken device in untrusted-host setups). Rare. Users
+  can't trigger the failure themselves, but once it happens they can
+  reach the freed hdev.
+- **8.3** Record: UAF of a registered hci_dev, which means a crash or
+  memory corruption: HIGH. The vbt leaks are LOW.
+- **8.4** Record: benefit is moderate (a real UAF on a rare path). Risk
+  is very low (13/8 lines, error paths only, copies the existing remove
+  sequence). The ratio favours backporting.
 
-- **8.1 Who is affected:** ntfs3 users who punch holes in natively
-  compressed files.
-- **8.2 Trigger:** an unprivileged fallocate punch that is not aligned
-  to the compression frame (usually 64K). A 4K-aligned punch is enough.
-- **8.3 Severity:** HIGH for the affected users. The punched data is not
-  persistently removed despite a success return, raw compressed bytes
-  can show up in the page cache, and a later write to the same frame
-  could put that garbage on disk.
-- **8.4 Risk-benefit:** six lines, early return, low risk. The benefit
-  is moderate (a niche case, but a data-integrity one). The change to
-  -EINVAL is visible to applications, but the success it replaces was
-  false.
-
-## Phase 9: Decision
-
-**For:**
-- Stops a path that reports success while leaving the data on disk.
-- Stops a path that can put raw compressed bytes in the page cache and
-  possibly on disk.
-- Tiny and self-contained, written by the maintainer, applies cleanly,
-  no upstream follow-up needed.
-
-**Against:**
-- The commit message claims no bug, there is no report, and no one
-  reviewed it on the list.
-- It is a user-visible change from success to -EINVAL.
-- The corruption analysis is from code reading, not a runtime test.
-
-**Stable rules:**
-1. Obviously correct: PASS (an early return before any state changes).
-2. Fixes a real bug: PASS from code analysis (not reproduced at
-   runtime).
-3. Important: PASS, a data-integrity problem on a filesystem.
-4. Small: PASS (+6 lines).
-5. No new feature: PASS (it removes a broken case).
-6. Applies here: PASS.
-
-No exception category applies.
+## Phase 9: Synthesis
+- **9.1** For: a real UAF (registered hdev freed, `power_on` work still
+  queued) and real leaks; tiny; clean apply; same teardown as
+  `virtbt_remove()`; maintainer applied it; CI passed. Against: rare
+  trigger; no Tested-by or human review. Unresolved: the patched file
+  was not compiled locally.
+- **9.2**
+  1. Obviously correct and tested: PASS (matches the remove path;
+     upstream CI build passed).
+  2. Fixes a real bug: PASS (code-verified missing `hci_unregister_dev`
+     and missing `kfree(vbt)`).
+  3. Important issue: PASS (UAF), though only on rare paths.
+  4. Small and contained: PASS (+13/−8, one function).
+  5. No new features or APIs: PASS.
+  6. Applies to the local tree: PASS (clean).
+- **9.3** Record: no exception category; this is a normal bug fix.
+- **9.4** Decision: YES.
 
 ## Verification
-
-- [Phase 1] `git show c9d3f5031aa9`: only the author's SoB; dated Oct
-  2026; in origin/master before v7.4-rc5.
-- [Phase 2] Read `attr_punch_hole` (attrib.c:2323-2389), the
-  `ntfs_fallocate` punch path (file.c:469-575), and
-  `ntfs_iomap_begin`/`_end`/`put_folio` (inode.c:940-1162).
-- [Phase 2] Confirmed `ntfs_aops_cmpr` has no `writepages`
-  (inode.c:2313-2318) and that only `ntfs_aops` sets `.writepages`
-  (inode.c:2305).
-- [Phase 2] Confirmed `do_writepages` returns 0 without `->writepages`
-  (mm/page-writeback.c:2561-2565).
-- [Phase 2] Confirmed compressed writes use `ntfs_compress_write` and
-  `ni_write_frame` (file.c:1295, 987-1100), and that writable mmap is
-  refused for compressed files (file.c:409-414).
-- [Phase 2] Confirmed the fast path in `attr_data_get_block` returns
-  cached LCNs without checking for compression, and the slow path
-  returns `COMPRESSED_LCN` (attrib.c:963-971, 1107-1115).
-- [Phase 3] `git blame`: the unaligned branch is from `be71b5cba2e6`
-  (2021); the iomap zeroing in the punch path is from `099ef9ab9203d`
-  (in v7.0 and v7.1).
-- [Phase 3] `git log v7.3..v7.3.6 -- fs/ntfs3`: no related fix present.
-- [Phase 3] `git log c9d3f5031aa9..origin/master -- fs/ntfs3`: no revert
-  or follow-up.
-- [Phase 4] `b4 dig -c`: found patch 10/11; saved the mbox; no replies;
-  the cover letter describes patch 10 as rejecting unaligned compressed
-  punches.
-- [Phase 4] `lei` search: no stable-list discussion found (the query
-  matched loosely).
-- [Phase 6] `git describe HEAD` = v7.3.6; `git apply --check` succeeds
-  (Hunk #1 at 2376, offset -10).
-- UNVERIFIED: I did not run the pre-patch behaviour in a VM. The claims
-  that the punch data is not persisted and that raw compressed bytes
-  reach the page cache come from code reading only.
+- [Phase 1] Read the upstream commit
+  9fb154391dcf2ddc869273091cd13a52104a7855 message: only SoBs, no other
+  tags.
+- [Phase 2] Read the local `virtbt_probe()`: confirmed `open_failed`
+  calls `hci_free_dev` without `hci_unregister_dev`, and `vbt` is never
+  freed on any error path.
+- [Phase 3] `git blame`: error paths come from afd2daa26c7a (v5.13) and
+  dc65b4b0f90a (merged for v6.2). Both are in v7.3.6.
+- [Phase 3] `git describe --contains 9fb154391dcf` gives next-20261015,
+  and `merge-base --is-ancestor` confirms it is NOT in HEAD.
+- [Phase 3] Mainline and linux-next show no commits referencing
+  9fb154391dcf (no follow-up fixes).
+- [Phase 4] `b4 dig -a`: single v1 revision. `b4 dig -m`: 3-message
+  thread (patch, CI all PASS, applied notice). No reviewer comments.
+- [Phase 5] `hci_unregister_dev` (hci_core.c:2666) disables `power_on`
+  and the other work items. `hci_register_dev` queues `power_on`
+  (hci_core.c:2650).
+- [Phase 5] `virtbt_open_vdev` fails only on `alloc_skb` or
+  `virtqueue_add_inbuf` failure (virtio_bt.c:30-64).
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` of the
+  upstream patch: clean.
+- [Phase 4] `lei` lore search returned nothing usable; local review
+  notes have no record of this commit.
+- UNVERIFIED: no local compile of the patched file. It applies cleanly
+  and only uses identifiers already used in this file.
+- UNVERIFIED: no runtime reproduction of the UAF; the analysis rests on
+  reading the code.
 
 **YES**
 
- fs/ntfs3/attrib.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/bluetooth/virtio_bt.c | 21 +++++++++++++--------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
-diff --git a/fs/ntfs3/attrib.c b/fs/ntfs3/attrib.c
-index 73ccb4816e691..03f1a68abb6c9 100644
---- a/fs/ntfs3/attrib.c
-+++ b/fs/ntfs3/attrib.c
-@@ -2383,6 +2383,12 @@ int attr_punch_hole(struct ntfs_inode *ni, u64 vbo, u64 bytes, u32 *frame_size)
+diff --git a/drivers/bluetooth/virtio_bt.c b/drivers/bluetooth/virtio_bt.c
+index c67f329b67529..638140406b06e 100644
+--- a/drivers/bluetooth/virtio_bt.c
++++ b/drivers/bluetooth/virtio_bt.c
+@@ -315,12 +315,12 @@ static int virtbt_probe(struct virtio_device *vdev)
  
- 	if ((vbo | bytes) & mask) {
- 		/* We have to zero a range(s). */
-+		if (is_attr_compressed(attr_b)) {
-+			/* Compressed file punch must be frame aligned. */
-+			return -EINVAL;
-+		}
-+
-+		/* Sparse files can be punched. */
- 		if (!frame_size) {
- 			/* Caller insists range is aligned. */
- 			return -EINVAL;
+ 	err = virtio_find_vqs(vdev, VIRTBT_NUM_VQS, vbt->vqs, vqs_info, NULL);
+ 	if (err)
+-		return err;
++		goto err_free_vbt;
+ 
+ 	hdev = hci_alloc_dev();
+ 	if (!hdev) {
+ 		err = -ENOMEM;
+-		goto failed;
++		goto err_del_vqs;
+ 	}
+ 
+ 	vbt->hdev = hdev;
+@@ -390,20 +390,25 @@ static int virtbt_probe(struct virtio_device *vdev)
+ 	if (hci_register_dev(hdev) < 0) {
+ 		hci_free_dev(hdev);
+ 		err = -EBUSY;
+-		goto failed;
++		goto err_del_vqs;
+ 	}
+ 
+ 	virtio_device_ready(vdev);
+ 	err = virtbt_open_vdev(vbt);
+-	if (err)
+-		goto open_failed;
++	if (err) {
++		hci_unregister_dev(hdev);
++		virtio_reset_device(vdev);
++		virtbt_close_vdev(vbt);
++		hci_free_dev(hdev);
++		goto err_del_vqs;
++	}
+ 
+ 	return 0;
+ 
+-open_failed:
+-	hci_free_dev(hdev);
+-failed:
++err_del_vqs:
+ 	vdev->config->del_vqs(vdev);
++err_free_vbt:
++	kfree(vbt);
+ 	return err;
+ }
+ 
 -- 
 2.53.0
 
