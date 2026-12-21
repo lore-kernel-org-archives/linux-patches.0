@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869820;
-	b=LXtSxYeZLJHDemN5rDNO1YXsy184SsPfsl2RMXeYiDu6X86FkWyL7NhVwP49D4mg5j1o
-	 3D/kp0JO9i5PmJ5HoqlDoH+1CRgsvR8X3nfGFI1ZZueDE5D4HVrEdRDXXRuWUwUwTMBAd
-	 Z/Ms/Wfzx6cFlrq1x0nkLVnb2MJTw50cLQDMR53PCFu2RAsT7TTASmpH49LD9QYboTYlD
-	 GVwtkaui3upLj7rucuh9AaFFaPmwT+n9c5g4KbZBWG+2Zmw9xPmw4EC5lZD87dNFisB++
-	 jSNL5RAj5dALp8806HLuc7Eu76Hows6yZBj1eilUTBoRswBBkLHDIEHRsoCI2BLGBYA==
+	t=1797869822;
+	b=FugkepXZmZHubmgDxdHQs4016/vaMqnwvF4hPGtwtM8cMQbV0DcfasFNFOX6LWgWjdri
+	 Co1tZACRDarXmp/UunLTZH/EXxde/O09HGP+AX5ahgNW0dHgic27JWLNKjxoUlBiGq1Cm
+	 rDpVXoHtyLMmvM2cLKHRFMJKCJdbwtiT7CzkVfbISBn22sn/Xa8sSLMbOQ6sVlndMZWxL
+	 eVi9becDHj7ir1uRDemgHdW0uzzoYomw2xmaoUXvhRVRr2Nv6u01zd5WpVKGKfeI4kMmJ
+	 vRcd2Lyzlbatc1WMyo/hdoFryypHUoklXZdRjpjgZdQZULP89OaYK73AWfu77rtQwVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869820;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869822;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=NWa9LkRfJHhoTmNHjz9UQtOovVm5vQjOTS5uFojNtao=;
-	b=HrBun+TzCnr+BPq8cFcuvud1djRPfhb76DhnFb/SuUa9tQMJjYUCFhXviUw/Qo/RI72T
-	 YBnRzwr5AtsKtiKZnChmoz1JK2x/Tv/LxrSSJoYiFwYL0pRwzX1p7wHCwHGgj7DY3w3fs
-	 B9CzLOihX+njG2GVJTbbSHEt2inKXDEHaEOxWHo+cdZhahHm4GR5prZ8QmaLtaTxCdH5W
-	 WX81qE5Syrk+DzT6xBoAPXEwLcg/SFkNWTXZNnYZ5Q+XU9quc2gb0+qTINR7FNhU3XRO/
-	 KWmTQbQczohn30AAGvwLMpFwj7VKi3VVfRgmdU1fMbMX6BLJ2/1PLAMt5OMou1HNSYQ==
+	bh=I61JlpLwzs/NqWNB2yCDN7tQnLG7qggj6KhiKJcNYUo=;
+	b=Ve9PzC8e7PuQv37crTpGKBarF3EwImFnYoKs64EO10d01zG5uu57cHwAUC9hmmwYC2b7
+	 pUn2oVVOElvV6hV2G6L8MT1THNdBI2zRUl0ns4U6kR1Z6YVKgU+G4d5l2jnoXyCe4HLHK
+	 pKElntQkAkgUu8R24osWoBZG8cgS6z6qrPKO07YO60XLDw/Ao0qrD1jrlixLa+EFRQSZv
+	 UWrgCl2r3Ph/bRjzttBMZLj0nJAS6Ft1/TY0J25aR4Uuzquu/LCujzprkxoZ/uVfuz72k
+	 Xa0Wdo5vNlzEmsSWDakqt1HJgZDhHT0gSsZ0UoGUzmXScShB8tJ665Jptev6RWB+5Ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j9g5bdDx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nqoACIss;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39DB3606A31A;
-	Mon, 21 Dec 2026 16:17:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0CCC606A31A;
+	Mon, 21 Dec 2026 16:17:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j9g5bdDx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93E541F000D9;
-	Mon, 21 Dec 2026 16:16:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nqoACIss
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F3D11F000D9;
+	Mon, 21 Dec 2026 16:17:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869820;
-	bh=NWa9LkRfJHhoTmNHjz9UQtOovVm5vQjOTS5uFojNtao=;
+	s=korg; t=1797869822;
+	bh=I61JlpLwzs/NqWNB2yCDN7tQnLG7qggj6KhiKJcNYUo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j9g5bdDxFaxe+h4duEbFOtwE56Nf14ORqNwnbX8HRpyRw/7ZqatbF+p4jJ6DlrubH
-	 6jHciJTkKvKd8gfCAqiA8aISbd4Z9fRfAFActr5xQu5q4HJ4LnWi1QNZnFsH5/bSrS
-	 E5YcMP6KS7rrg8DPZIXFqQ6ocbKdlmX3z//gUdwM=
+	b=nqoACIssy/hYS9vJe5nL5B1jQ4TUuvtbXze9wPoYbvXY8OTY8zaHE5vrsGfPhZ3hL
+	 JOntzD0DirDf/mSst1BhNsbOJyQ/hvVWAoJ24pqxMWjc+dgV/WlgEgUOD22Av0+NjA
+	 SDEKTnWp7PrX0GTaU/+VREXUaNqC9YcfBU9DWxaM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Sashiko-bot <sashiko-bot@kernel.org>,
+	Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>,
 	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
-	Suyuan Wang <stevewong@hust.edu.cn>,
 	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 6.18 190/336] drm/amdgpu: Unreserve the GART BO before freeing it on bind failure
-Date: Mon, 21 Dec 2026 16:52:11 +0100
-Message-ID: <20261221155107.751254382@linuxfoundation.org>
+Subject: [PATCH 6.18 191/336] drm/amdgpu: use pci_set_master in amdgpu_device_mode1_reset
+Date: Mon, 21 Dec 2026 16:52:12 +0100
+Message-ID: <20261221155107.775000023@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -70,60 +70,39 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+From: Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>
 
-commit 5bd2651fba5ad2af520c55e02b6fbf9ed06ac53c upstream.
+commit d7e6a3ceec26b4acc111947bb8f889096b14f597 upstream.
 
-When amdgpu_ttm_alloc_gart() fails in amdgpu_gart_table_ram_alloc(),
-the code calls amdgpu_gart_table_ram_free() while the BO is still
-reserved:
+It's explicitly disabled above but never re-enabled, assuming
+that amdgpu_device_load_pci_state would restore it. But if
+pci_clear_master was called before entering amdgpu_device_mode1_reset
+the saved state won't have the master status.
 
-	ret = amdgpu_ttm_alloc_gart(&adev->gart.bo->tbo);
-	if (ret)
-		amdgpu_gart_table_ram_free(adev);
-	amdgpu_bo_unreserve(bo);
-
-	return 0;
-
-amdgpu_gart_table_ram_free() reserves the same BO again, so it waits
-for a reservation that the current task already holds. If the wait is
-interrupted and the cleanup returns, amdgpu_gart_table_ram_alloc()
-still returns success although adev->gart.bo has been cleared, and
-gmc_v9_0_sw_init() goes on without the GART table.
-
-Unreserve the BO before calling amdgpu_gart_table_ram_free(), and return
-the error from amdgpu_ttm_alloc_gart() instead of reporting success.
-
-Found with a static analysis tool and checked by hand.
-
-Fixes: c9a502e981a9 ("drm/amdgpu: Allocate GART table in RAM for AMD APU")
-Reviewed-by: Christian König <christian.koenig@amd.com>
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+Reported-by: Sashiko-bot <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/20261029152000.22001-1-pierre-eric.pelloux-prayer@amd.com?part=4
+Signed-off-by: Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>
+Acked-by: Christian König <christian.koenig@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 48eb459a6cefb85e6249c47a16bc1813373dc30c)
+(cherry picked from commit 51b21678741c2fde75f29b0ac6f349d5827bb2af)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c |    4 ++++
+ 1 file changed, 4 insertions(+)
 
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c
-@@ -200,11 +200,11 @@ int amdgpu_gart_table_ram_alloc(struct a
- 	adev->gart.ptr = page_to_virt(p);
- 	/* Make GART table accessible in VMID0 */
- 	ret = amdgpu_ttm_alloc_gart(&adev->gart.bo->tbo);
-+	amdgpu_bo_unreserve(bo);
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+@@ -5883,6 +5883,10 @@ int amdgpu_device_mode1_reset(struct amd
+ 	smp_mb();
+ 
+ 	amdgpu_device_load_pci_state(adev->pdev);
++
++	/* enable BM back */
++	pci_set_master(adev->pdev);
++
+ 	ret = amdgpu_psp_wait_for_bootloader(adev);
  	if (ret)
- 		amdgpu_gart_table_ram_free(adev);
--	amdgpu_bo_unreserve(bo);
- 
--	return 0;
-+	return ret;
- 
- error_resv:
- 	amdgpu_bo_unreserve(bo);
+ 		goto mode1_reset_failed;
 
 
