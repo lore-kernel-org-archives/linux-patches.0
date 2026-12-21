@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873890;
-	b=SCHk/8E7fRK5J5cs8MhXBaqs/G40wZuf4Vk1Cr22+J1F3rGg6mR3Ys7a7sUfJZDoYCRK
-	 b2uH0ixCeAB4Te+NzmH0iQlMxk+wcYP9R9co/bLEULLWqO9b+NGBSBHPfJ26oRLrxzhGV
-	 5UMpLhuG0fKdqhgE6UDOIj1gnMtFDCRnqYugyzBO0CwhSn4Nbem7OdoDRZiO7OOoBA+eg
-	 XDVVVBbH5PkozftR1UmZGB/lR9yD4wOSo1yVJZzRtK6eZMUaA8/+Z0bi8pJZf0plQsO8q
-	 iLW9M5vPneaax8w7hCMZqwq/8z9tjVbvEo07zD8Q0AEPLfsV2wV42+lmrhvg5YTgL/Q==
+	t=1797873892;
+	b=iD/0dT0YY3XcFmlrglSuwmc8oKlhuA6WdGvKMY5aMtp20VYC5FAUyU7YaH1EU9h16BFF
+	 XIpfTf320wWXMvKRokIrDiBPJQs7+fVJxZfpcvlOod5nOhp/25a8+zJ+BgrPmLbQDwCza
+	 ZCHJxEIzZPBAoCLG1TRRQgKJEzN/KPIJz6aPgjv4RHXq/OHfbVV+fL773aPHf8wP5Kbp2
+	 Y8+Wyc2PROh0ZWEvjuJPjeAgg/b9Aa9Q2jIPxWyk4Eb9kT3k6sVjwRY+DmMVsge4gefCp
+	 awCu05S8YxfI947648kNmP1BACERefGyCnUa97qQt3pqYcP1zizVMnCQQQTriZwfgBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873890;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873892;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=vLKFCfVFEzPRuQoQ80zmqgk/NqCb2gqsuERXLeXQU8k=;
-	b=IrW0M6GhYaxSMmIkYY37tpIg+0uLQV1nw70NI8zBqGkBInWyh0O7oLIf1vik2zQv/70i
-	 ECtVcYEu7yM7ZYupot9okiXvDldogxn1uI1VzFvHMIR0FBgoczDGoctUaElnhs11KV+1L
-	 GEGH9y7rK/5XwJvU3Gs2+VWRHvO+xcWm2mn1k1xX+OW4BBLsFG1tkNHMEJpBuDLKSst3f
-	 Mheh8BDoyuJefQcNxyRyCLVaMHk2CHXobZKvya2vxKf0ZMzhtPTM2+a6YXOIyC3ElM967
-	 3oJAAXOevQ94jfV1Rmm5nF2m3y1apcCeumtbhupBjFZrHwwxdepc1gWxe/t0aOOvjvQ==
+	bh=EGPIzIUk0ihSflvd3MgGJ+asChC+z9P3VEDbkorerqw=;
+	b=V0ocyTwEoYoQSYROsil+wl1SYa6njZb6wnw9w2LAdXE+NKL3cBsmQFsIzrmjJagTfpK5
+	 Iuq66eq+FmrMq02yQv3DeljUzTWUxwa/bfyX6gVIMYa8kl2WuEYAszpOXhSsxmO4YWkit
+	 6l5cmmtwdphW3CalYo3EyIRY1ZOA8lDDVZ+emVGrVUvQS+T84af84HeX+U8Eexwgeq9DO
+	 nq/HcdxCXABuiXgJi2akoq+YLmMJPEzZGUw+bn2x59kepU10SqLrZM25vipTYsP1NoYRa
+	 8JhIVn8qlgBNX154Kc0UIibX9eiTUtuimY237PzFoS9jAXfIvCuoK2d5GzPNoka9LtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PiEwEd/H";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KB0Oib1j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87D54606A683;
-	Mon, 21 Dec 2026 17:24:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5597B60C8560;
+	Mon, 21 Dec 2026 17:24:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PiEwEd/H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45AE51F000DB;
-	Mon, 21 Dec 2026 17:24:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KB0Oib1j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1263E1F000DB;
+	Mon, 21 Dec 2026 17:24:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873890;
-	bh=vLKFCfVFEzPRuQoQ80zmqgk/NqCb2gqsuERXLeXQU8k=;
+	s=k20260515; t=1797873891;
+	bh=EGPIzIUk0ihSflvd3MgGJ+asChC+z9P3VEDbkorerqw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PiEwEd/HHshmelI7cCJUP8NuFO+4j5WG5SaFm7mn1FM9z9ZWsAGJRv7qC575ufXr4
-	 Fs+JJ0aUF5TbjMf++RHWhzLST69uTzXZo+jdP+wA0UnjDHflEahJKyw26gauhP43X7
-	 JHoAJRdxFdj9ZXr6svXK6NzIgmIsBsf4YBRQ5rSQw2BRhSjDIRCrQpm4JutjnSxrK6
-	 jLnru26EbuhoDMrlAicWlhqhAry4eaCYKfMIbCUo8zSCVJ7gLzKtbQ1rXdMU1SPsk2
-	 V57hfqvr7/raWgZ0OXNB31PqsaL+Iy/eM5ixHK4pH6GB112u6+AOL3pO3qbqEgcpY4
-	 bMovOwhU2IsUg==
+	b=KB0Oib1jbzrKUi9L3DC0cNVe5yTcPA8fXtX/9sUHXSI+5fhYl/jT8ODKxpwdxec7g
+	 DDkrU4L9+5J7xqvzoX7KcOEeU7n9rOUszvDcpkpMLv4x1ZhMf2O3BDvw8x0AWaUWKw
+	 ly7f5C4yHITcSz76glvUAbA8TjYy9m60GuUSWfRAbRIxjXPvjoXxc02gOE4BeVYZEL
+	 B3QnRZldKlcnl/1HgKJYT8SF6eyfbkGprCqmtT+VION2ShoU4vbHJoWbRtatdm9WmM
+	 gHCCMY0Q2YiPVKiPhojfLUBvMvauzdcuI945MMuqlG8U+5dLbEqfyI501V71W1K2nj
+	 D42bhTS22fp+g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Hans de Goede <johannes.goede@oss.qualcomm.com>,
-	Mark Pearson <mpearson-lenovo@squebb.ca>,
-	Jiri Kosina <jkosina@suse.com>,
+Cc: Takashi Sakamoto <o-takashi@sakamocchi.jp>,
 	Sasha Levin <sashal@kernel.org>,
-	jikos@kernel.org,
-	benjamin.tissoires@redhat.com,
-	linux-input@vger.kernel.org,
+	stefanr@s5r6.in-berlin.de,
+	linux1394-devel@lists.sourceforge.net,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] HID: lenovo: suppress spurious F23 key events on ThinkPad T14s gen6/7 snapdragon
-Date: Mon, 21 Dec 2026 11:54:50 -0500
-Message-ID: <20261221171316.1184659-375-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] firewire: core: consolidate lock scopes for event waiting in dequeue function
+Date: Mon, 21 Dec 2026 11:54:51 -0500
+Message-ID: <20261221171316.1184659-376-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,356 +69,339 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Hans de Goede <johannes.goede@oss.qualcomm.com>
+From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
 
-[ Upstream commit 896143ce9368435c185e7d5a4f42380aeab01778 ]
+[ Upstream commit e64f2d4de1f344b84c0fa0bebf3102a8fac48b33 ]
 
-The Lenovo ThinkPad T14s gen6/7 snapdragon version I2C-HID keyboard sends
-spurirous F23 key-events when the Fn key is pressed/released. Leading to
-e.g. garbage ESC-sequences in the terminal when doing FN key combos.
+Current implementation uses the spinlock in the card structure to
+serialize accesses to the event list. The dequeue_event() function yields
+the CPU while waiting for the condition to become true, but checks the
+list without acquiring the spinlock. It acquires the spinlock when
+operating the list, however it assumes that the list has at least one
+entry.
 
-A hwdb entry was added to map these to KEY_UNKNOWN [1], but this also maps
-the F23 part of the left-meta + left-shift + F23 combo send by the co-pilot
-key to KEY_UNKNOWN making that key unusable.
+This can cause problems when multiple threads execute read(2) system calls
+concurrently, since the list can become empty after rescheduling but before
+the list operation, depending on the scheduling order of the two threads.
 
-Add a raw_event filter which removes any 0x72 codes from the 6 scancodes
-reported in the standard HID keyboard boot protocol report, but only when
-the report's modifier byte is not 0x0a to preserve the F23 press event
-when the co-pilot key is pressed.
+Use a wait_event variant that reacquires the lock after being
+rescheduled, before checking the condition.
 
-Link: https://github.com/systemd/systemd/pull/44733 [1]
-Signed-off-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
-Signed-off-by: Jiri Kosina <jkosina@suse.com>
+Link: https://lore.kernel.org/r/20260920104745.212753-1-o-takashi@sakamocchi.jp
+Signed-off-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `896143ce9368435c` to the checked-out v7.3.6 tree.** The tree
-supports the affected ThinkPad keyboard and passes its unwanted Fn-
-generated F23 input through to userspace. The patch applies cleanly, the
-patched driver compiles, and the report filter passed local tests. One
-limitation matters for distributions: an installed hwdb rule that still
-maps F23 to `KEY_UNKNOWN` will continue to mask the Copilot key even
-after the kernel fix. [Upstream commit](https://git.kernel.org/linus/896
-143ce9368435c185e7d5a4f42380aeab01778) · [systemd hwdb
-change](https://github.com/systemd/systemd/pull/44733/files)
+**Backport `e64f2d4de1f34` to the checked-out v7.3.6 tree with one
+adjustment.** Take `client->lock` across the wait-condition check and
+event removal. After the wait succeeds, use `if
+(list_empty(&client->event_list))` for the `-ENODEV` branch. At that
+point the lock is held, so an empty queue means shutdown satisfied the
+wait. This closes the concurrent-read race and lets applications drain
+events queued before device removal.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | `HID: lenovo:` is the subsystem prefix. The action is
-**suppress**. The stated intent is to discard unwanted F23 events on
-Snapdragon ThinkPad T14s Gen 6 and Gen 7 keyboards. |
-| 1.2 Tags | `Link: https://github.com/systemd/systemd/pull/44733 [1]` ·
-`Signed-off-by: Hans de Goede <johannes.goede@oss.qualcomm.com>` ·
-`Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>` · `Signed-off-
-by: Jiri Kosina <jkosina@suse.com>`. These are all the trailers. |
-| 1.3 Body | The author reports that pressing or releasing Fn generates
-F23, producing stray escape sequences during terminal use. The Copilot
-key uses Left Meta + Left Shift + F23, so globally remapping F23 also
-disables that chord. The message identifies the hardware generations and
-gives no affected kernel release. |
-| 1.4 Hidden fix | The user-visible bug is explicit. The less obvious
-part is the probe change, which preserves the generic driver's existing
-keyboard and TrackPoint input-device grouping when `hid-lenovo` takes
-over. [Author’s review explanation](https://lore.kernel.org/linux-
-input/032eb56b-89b8-4b5e-b291-4d4955e87009@oss.qualcomm.com/) |
+| 1.1 | **`firewire: core` · `consolidate`.** The stated intent is to
+check event availability and remove the event under the same lock. |
+| 1.2 | The complete trailers are `Signed-off-by: Takashi Sakamoto
+<o-takashi@sakamocchi.jp>` and the [submission link](https://lore.kernel
+.org/r/20260920104745.212753-1-o-takashi@sakamocchi.jp). There is no
+`Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
+stable `Cc` trailer. |
+| 1.3 | The author describes concurrent reads observing an available
+event before either reader has secured it. The message gives no affected
+version, observed crash, or stack trace. It calls the lock a card lock.
+The code identifies it precisely as `client->lock`, which protects the
+per-open event queue. |
+| 1.4 | This is a synchronization fix behind a refactoring-style
+subject. The old critical section protects removal but leaves a gap
+between determining that an event exists and taking it. |
 
 ### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | `drivers/hid/hid-ids.h` gains one line.
-`drivers/hid/hid-lenovo.c` gains 21. There are four hunks, 22 insertions
-and zero deletions. Two functions change, `lenovo_raw_event()` and
-`lenovo_probe()`, along with the device table and one ID definition. |
-| 2.2 Hunk behavior | **ID definition:** adds ELAN product `0x000d`.
-**Raw event:** for that product, on nine-byte report ID 8 with modifier
-byte other than `0x0a`, scans slots 3–8, removes the first `0x72`,
-shifts later keys left and zeroes the last slot. **Probe:** enables
-`HID_QUIRK_INPUT_PER_APP` before `hid_parse()`. **Device table:** binds
-the existing Lenovo driver to I²C `04f3:000d`. |
-| 2.3 Mechanism | This is a hardware input-report quirk. The filter runs
-before HID translates usages into key events, where the report still
-contains the modifier byte that distinguishes the ordinary Copilot
-chord. |
-| 2.4 Quality and risk | The length check and loop bounds cover all six
-slots, including F23 in the final slot. Other keys retain their order.
-The modifier comparison is exact: `0x0a` passes F23, while `0x0b`
-suppresses it. The `break` removes one occurrence. Both boundaries were
-verified in the compiled callback. |
+| 2.1 | One file, `drivers/firewire/core-cdev.c`, with **17 additions
+and 9 deletions**. Only `dequeue_event()` changes. |
+| 2.2 | The single hunk replaces the unlocked wait with
+`wait_event_interruptible_lock_irq()`. A reader holds the client lock
+while checking the condition, releases it to sleep, reacquires it on
+waking, and retains it through removal. Signal and shutdown exits
+unlock. The event copy and free occur after unlocking. |
+| 2.3 | The old code allows another reader to consume the last event
+before removal. `list_first_entry()` requires a nonempty list. Violating
+that precondition causes the dequeue path to treat the queue head as
+part of an event and operate on it. That is a concrete kernel-memory
+correctness bug. |
+| 2.4 | The locking change is correct. The submitted hunk also gives
+shutdown unconditional priority over queued events. On v7.3.6, those
+events remain readable, and `poll()` can report both readable and hung
+up. The one-line adjustment preserves that behavior. [Local dequeue
+implementation](/home/sasha/linux-cve/drivers/firewire/core-cdev.c:352)
+· [Local poll implementation](/home/sasha/linux-
+cve/drivers/firewire/core-cdev.c:1966) |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | `f3d4ff0e04cc` introduced the existing Lenovo raw-event
-callback in 2014. The relevant hardware history begins with
-`7d1cbe2f4985`, which added the Gen 6 `keyboard@3a` HID-over-I²C node.
-Ancestry places that board support first in v6.12 and confirms it is in
-this checkout. The first firmware revision that emitted F23 is
-unverified. |
-| 3.2 Fixes target | No `Fixes:` trailer is present. The evidence
-attributes the unwanted report to the keyboard. Blame establishes when
-Linux supported the device, without attributing the firmware behavior to
-a kernel commit. |
-| 3.3 Related changes | Local Lenovo history includes `c7ee0b73c8c4`, an
-X12 raw-report fix, and `df72cacda33f`, X13 Folio support. The upstream
-file also contains `79aff9af185a`, a Yoga Slim 7x quirk absent locally.
-The T14s patch applies and compiles without it. |
-| 3.4 Author | Hans de Goede is a recurring contributor to this driver.
-His history includes ThinkPad X1 keyboard support and the earlier
-Ultrabook F23 workaround. Local `MAINTAINERS` lists reviewer Mark
-Pearson as a Lenovo HID maintainer and committer Jiri Kosina as a HID
-core maintainer. |
-| 3.5 Dependencies | The local tree supplies `HID_I2C_DEVICE`,
-`HID_QUIRK_INPUT_PER_APP`, and both driver callbacks. The change is
-standalone. |
+| 3.1 | `2603bf219e9be` introduced the race by replacing a counting
+semaphore with the unlocked queue predicate. It also introduced the rule
+allowing queued events to drain on shutdown. It is absent from v2.6.21,
+present by v2.6.22-rc1, and an ancestor of this checkout. The first
+final release containing it was **v2.6.22**. |
+| 3.2 | There is no `Fixes` trailer to follow. Inspection of the
+introducing diff established the origin independently. Later blame
+entries `2dbd7d7e2327b` and `4f1f91aeca50c` renamed a variable and
+converted the removal lock to a scoped guard, respectively. Both
+retained the race. |
+| 3.3 | The preceding upstream change, `ab2a823af3d4b`, tests the layout
+of the bus-reset event structure. It is independent of dequeue locking.
+The later client-mutex conversion, `930960ee371ed`, builds on the
+candidate and is unnecessary for this backport. |
+| 3.4 | Takashi Sakamoto is the listed FireWire subsystem maintainer.
+His nearby commits cover FireWire cdev locking, `GET_INFO`, and event-
+layout tests. [Maintainer entry](/home/sasha/linux-
+cve/MAINTAINERS:10174) |
+| 3.5 | The candidate references no prerequisite commit. The client
+spinlock, wait queue, and lock-aware wait helper all exist locally. The
+fix can stand alone. |
 
-### Phase 4 — Mailing lists and bug reports
+### Phase 4 — Mailing list
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and revisions | `b4 dig` identified one standalone v1,
-dated November 9, 2026. Pearson asked whether the TrackPoint change
-belonged in a separate commit. De Goede explained that `hid-generic`
-already sets the flag. Pearson accepted the explanation and gave his
-review. Kosina subsequently confirmed application upstream. The five-
-message thread contains no NAK or stable nomination. [Submission and
-discussion](https://lore.kernel.org/linux-
-input/20261109214349.391853-1-johannes.goede@oss.qualcomm.com/) |
-| 4.2 Recipients | `b4 dig -w` identified Derek J. Clark and Mark
-Pearson, Lenovo HID maintainers, Jiri Kosina and Benjamin Tissoires, HID
-core maintainers, author Hans de Goede, and `linux-
-input@vger.kernel.org`. Pearson supplied the recorded `Reviewed-by`. |
-| 4.3 Bug reports | The original systemd report documents Fn emitting
-F23 on Gen 6. De Goede’s later report documents the same behavior on Gen
-7. Both identify the keyboard through the hwdb match for `04F3:000D`.
-The reports establish two affected generations. The number of affected
-users is unknown. [Gen 6
-report](https://github.com/systemd/systemd/pull/41442) · [Gen 7
-report](https://github.com/systemd/systemd/pull/44733) |
-| 4.4 Series | `b4 dig -a` found one patch and one revision. The thread
-contains no companion kernel patch or requested code revision. |
-| 4.5 Stable discussion | Scoped `lei` searches of the stable archive
-for the subject and for T14s with F23 or Fn returned no matching
-messages. |
+| 4.1 | `b4 dig` matched the submission by patch ID. It found one
+revision, **v1**, dated September 20, 2026. The archived thread contains
+the submission and the maintainer’s reply recording application to `for-
+next`. Neither message contains an objection, independent test result,
+or stable nomination. [Original submission](https://lore.kernel.org/r/20
+260920104745.212753-1-o-takashi@sakamocchi.jp) · [Maintainer’s
+reply](https://lists.openwall.net/linux-kernel/2026/09/21/160) |
+| 4.2 | `b4 dig -w` identified Sakamoto,
+`linux1394-devel@lists.sourceforge.net`, and `linux-
+kernel@vger.kernel.org`. The maintainer authored the patch. The thread
+contains no independent review. |
+| 4.3 | The `Link` leads to the patch submission. I found no separate
+incident report in the thread. The number of affected users and any
+crash observed in the field are unverified. |
+| 4.4 | `b4 dig -a` identified a standalone `[PATCH]`. The adjacent
+event-layout KUnit change came from a different submission. |
+| 4.5 | The stable archive returned “No results found” for the subject
+phrase. Broader archive queries encountered HTTP 403 or 503, so prior
+stable discussion under another subject remains unverified. |
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | `lenovo_probe()` and `lenovo_raw_event()` are the only
-modified functions. |
-| 5.2 Callers | The Lenovo `hid_driver` registers both callbacks. HID
-core calls `.probe` from `__hid_device_probe()` during binding and
-`.raw_event` from `__hid_input_report()` during report processing. |
-| 5.3 Callees | Probe uses `hid_parse()` and `hid_hw_start()`. The new
-raw-event branch uses only a bounded `memmove()` and a zero store. It
-returns to normal HID processing without allocating, locking, or
-dropping the whole report. |
-| 5.4 Reachability | An ordinary keypress reaches the threaded I²C IRQ
-handler, `i2c_hid_get_input()`, `hid_safe_input_report()`, then
-`__hid_input_report()`. HID core runs the raw callback before
-`hid_report_raw_event()` decodes the report and HID input emits key
-events. No privilege is needed to trigger the physical keyboard
-behavior. |
-| 5.5 Similar patterns | The same callback already corrects a different
-Lenovo keyboard’s Fn report in place. Commit `49429428381b` suppresses
-F23 unconditionally for a different Ultrabook keyboard on resume. Its
-product-specific mapping leaves the T14s issue unresolved. |
+| 5.1 | `dequeue_event()` is the only modified function. |
+| 5.2 | Its sole direct caller is `fw_device_op_read()`, the registered
+FireWire character-device `.read` operation. `open()` creates one client
+per open file description and stores it in `file->private_data`.
+Concurrent readers sharing that file reach the same queue. |
+| 5.3 | `queue_event()` appends under `client->lock` and wakes the wait
+queue. The new wait helper reacquires that same lock before rechecking.
+`fw_device_is_shutdown()` reads the atomic device state. The dequeue
+path removes an event under the lock, then calls `copy_to_user()` and
+`kfree()` outside it. [Queue producer](/home/sasha/linux-
+cve/drivers/firewire/core-cdev.c:334) · [Wait helper](/home/sasha/linux-
+cve/include/linux/wait.h:1098) |
+| 5.4 | The verified path is `read(2)` → `ksys_read()` → `vfs_read()` →
+`fw_device_op_read()` → `dequeue_event()`. The VFS file-position lock
+does not serialize reads on this character device. [VFS read
+dispatch](/home/sasha/linux-cve/fs/read_write.c:572) · [File-position
+locking](/home/sasha/linux-cve/fs/file.c:1227) |
+| 5.5 | `fw_device_op_poll()` also checks queue availability, but only
+to report readiness. Device removal wakes readers without draining their
+queues. Together these paths establish why queued events can coexist
+with shutdown and remain visible to `poll()`. [Removal
+wakeup](/home/sasha/linux-cve/drivers/firewire/core-cdev.c:460) ·
+[Device shutdown](/home/sasha/linux-cve/drivers/firewire/core-
+device.c:939) |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Affected tree | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138`. The Gen 6 keyboard node exists, the local HID keyboard
-map translates `0x72` to `KEY_F23`, and the local Lenovo table lacks the
-T14s match. Gen 6 alone establishes applicability to this tree. [Local
-keyboard node](/home/sasha/linux-
-cve/arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtsi:855) |
-| 6.2 Backport difficulty | `git apply --check --index --verbose` passed
-all four hunks with line offsets only. The unchanged upstream diff also
-applied to temporary copies of the two `HEAD` files. Kbuild compiled the
-resulting `hid-lenovo.o` against the checkout’s x86-64 build
-configuration. |
-| 6.3 Equivalent fixes | Searches of local HID code and path-limited
-history found no equivalent T14s filter. The existing Ultrabook F23
-suppression has a different device match. |
+| 6.1 | `git describe HEAD` returned **`v7.3.6`**, at `1a0388846138e`.
+This checkout has the unlocked availability check and separately locked
+removal. [Affected lines](/home/sasha/linux-cve/drivers/firewire/core-
+cdev.c:359) |
+| 6.2 | `git apply --check --verbose` passed. I compiled both the
+submitted hunk and the adjusted backport as x86-64 `core-cdev.o` objects
+against the checkout’s prepared headers. The adjustment addresses
+behavior, with no textual conflict to resolve. |
+| 6.3 | Path-limited history and direct inspection found no equivalent
+dequeue fix in `HEAD`. The local config has FireWire disabled, but the
+affected code is present and selectable for builds of this tree. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL.** The patch changes the Lenovo HID
-driver and its device-ID header. The report correction applies to one
-I²C vendor/product match. |
-| 7.2 Activity | The latest 20 local HID changes include device quirks,
-transport fixes and driver changes. The Lenovo driver’s own history
-shows active maintenance of keyboard mappings and raw-report handling. |
+| 7.1 | **PERIPHERAL.** This is the FireWire character-device interface
+used by IEEE 1394 userspace drivers. [Stable ABI
+documentation](/home/sasha/linux-cve/Documentation/ABI/stable/firewire-
+cdev:6) |
+| 7.2 | The subsystem is actively maintained. Recent local history
+includes fixes for split-transaction locking, isochronous resource
+management, and big-endian source bus ID handling. The dequeue bug
+itself dates to the original release of this ABI. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Users of the matching ELAN keyboard on the reported
-Snapdragon T14s systems. The fix operates when `CONFIG_HID_LENOVO` is
-built in or its module is loaded. |
-| 8.2 Trigger | Ordinary Fn press/release and Fn combinations during
-interactive use. The reports describe normal keyboard use, with no
-timing race or exceptional system state required. |
-| 8.3 Severity | **MEDIUM.** Stray terminal input is a real functional
-defect, and the unconditional userspace workaround sacrifices a usable
-key chord. The reports describe input malfunction without a crash or
-data-loss claim. |
-| 8.4 Risk and benefit | **High benefit on affected machines, low
-regression risk.** The filter has narrow report guards and preserves
-other simultaneous keys. Two limits are concrete: an extra modifier
-changes the Copilot report’s treatment, and distributions that retain
-the matching hwdb override still remap the surviving F23. [systemd
-mapping](https://github.com/systemd/systemd/pull/44733/files) |
+| 8.1 | Affected users are applications with a readable FireWire device
+file on kernels built with `CONFIG_FIREWIRE`. Independently opened files
+have separate client queues. |
+| 8.2 | The race requires overlapping reads on the same open file
+description while the available queue can be exhausted. The read handler
+has no capability check, so a caller with device-file access can reach
+it without an additional privilege. Its frequency in deployed systems is
+unverified. |
+| 8.3 | **CRITICAL potential severity.** An empty-list dequeue can
+corrupt kernel list state and pass an invalid event pointer into
+subsequent processing. The code establishes the invalid operation. An
+actual panic or security exploit was not verified. |
+| 8.4 | **High benefit for affected users, low backport risk with the
+adjustment.** The fix prevents invalid queue operations in a userspace-
+reachable path. The remaining critical section ends before the userspace
+copy. The submitted hunk’s main regression risk is concrete: it makes
+queued events unreadable at shutdown. |
 
 ### Phase 9 — Synthesis
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** hardware reports for both generations, an
-affected local device path, maintainer review, a clean apply, a
-successful object build, and passing report tests. **Limitations:**
-exact modifier matching and downstream keymap overrides. **Unverified:**
-end-to-end operation on physical T14s hardware, Gen 7 enumeration on
-this checkout, and the number of affected users. |
-| 9.2 Stable criteria | **1. Correct and tested — PASS.** Bounds and
-report transformations were checked in the compiled callback. **2. Real
-bug — PASS.** The two hardware reports document it. **3. Important issue
-— PASS.** It disrupts ordinary keyboard use and qualifies under the
-documented hardware-quirk rule. **4. Small and contained — PASS.** Two
-files, 22 additions. **5. No new feature or API — PASS.** It corrects
-input through the existing driver. **6. Applies locally — PASS.** All
-hunks applied and the patched object compiled. [Local stable
+**9.1 · Record:** The evidence for backporting is a long-standing
+reachable race, a violated list precondition, an existing lock designed
+to protect this queue, and a small change that applies and compiles
+locally. The evidence against a verbatim cherry-pick is the verified
+shutdown behavior change. Independent runtime testing on FireWire
+hardware, field incidence, and broader stable-list discussion remain
+unverified.
+
+**9.2 · Record:** The stable criteria apply as follows. [Local stable
 rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:7) |
-| 9.3 Exception | Hardware workaround with a device-ID addition to an
-existing driver. |
-| 9.4 Decision | Backport the upstream patch unchanged to this checkout.
-The kernel can suppress the unwanted Fn usage while preserving the
-documented Copilot report for userspace. |
+rules.rst:8)
+
+| Criterion | Result |
+|---|---|
+| 1. Obviously correct and tested | **FAIL as submitted.** The shutdown
+regression is observable in a focused test. The adjusted form compiled
+and matched v7.3.6 in all four modeled queue/shutdown states. Hardware
+concurrency testing remains unverified. |
+| 2. Fixes a real user-affecting bug | **PASS.** Concurrent reads share
+the queue and can invalidate the old availability check. |
+| 3. Important issue | **PASS.** Removing from an empty queue can
+corrupt kernel memory. |
+| 4. Small and contained | **PASS.** One function, 17 additions, 9
+deletions. |
+| 5. No new feature or API | **PASS.** The adjusted backport uses the
+existing wait API and preserves the local read behavior. |
+| 6. Applies to this tree | **PASS.** Clean application and successful
+object builds against v7.3.6. |
+
+**9.3 · Record:** No exception category applies. This qualifies as a
+driver synchronization and memory-correctness fix.
+
+**9.4 · Record:** Backport the locking change to v7.3.6 with the locked
+`list_empty()` test. That gives stable users both guarantees: each
+dequeued event belongs to one reader, and queued events remain readable
+after shutdown.
 
 ### Verification
 
-- **Phase 1.** Checked the Makefile, `git describe HEAD`, commit
-  identity, full message and trailers with `git show`. Matched the
-  supplied subject and diff to `896143ce9368`.
-- **Phase 2.** Inspected all four hunks and `--numstat`. Compiled the
-  actual patched raw callback in a userspace harness with
-  AddressSanitizer and UndefinedBehaviorSanitizer. All **118,272**
-  combinations passed across modifier values, F23 positions or absence,
-  report IDs, lengths and product matches. Six additional explicit
-  reports passed, including Fn alone, release, a simultaneous key, the
-  Copilot chord, an extra modifier and duplicate F23.
-- **Phase 3.** Blamed both driver insertion sites and the ID header.
-  Followed the Gen 6 keyboard node across the DTS-to-DTSI move. Used
-  `git merge-base --is-ancestor` to verify its original board commit
-  against release tags and `HEAD`. Inspected file, author and function
-  history with path-limited queries and checked the maintainer entries.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w` and `-m` and read the five-
-  message mbox. Initial lore requests returned HTTP 503, and direct
-  browser/archive fetches failed. `b4` recovered the thread, and `lei`
-  independently returned its five messages. Stable-list searches
-  returned zero matches. Both systemd PRs and their actual hwdb diffs
-  were verified through GitHub, using its API where the page fetch
-  failed.
-- **Phase 5.** Semcode was unavailable. Traced callback registration,
-  I²C IRQ delivery, HID report dispatch, key translation and input
-  emission directly in the checkout. Compared the generic probe flag and
-  the older Lenovo F23 mapping. [I²C input path](/home/sasha/linux-
-  cve/drivers/hid/i2c-hid/i2c-hid-core.c:530) · [HID callback
-  dispatch](/home/sasha/linux-cve/drivers/hid/hid-core.c:2174) ·
-  [Generic probe](/home/sasha/linux-cve/drivers/hid/hid-generic.c:59)
-- **Phase 6.** Checked candidate ancestry and searched local source and
-  history for an equivalent fix. Ran the index-aware dry run, applied
-  the diff to temporary copies, built the patched object and verified
-  its ELF architecture. The two checkout source files remained clean.
-- **Phase 7.** Checked local `MAINTAINERS`, HID Kconfig, the driver
-  Makefile and the latest 20 path-limited HID commits.
-- **Phase 8.** Cross-checked the trigger and impact against both
-  hardware reports. Checked the live systemd hwdb rule, its keycode-
-  setting ioctl, and the kernel setter that updates the usage mapping.
-  The test host has no HID device matching `04f3:000d`, so the build and
-  callback tests establish software behavior only. [HID keycode
-  setter](/home/sasha/linux-cve/drivers/hid/hid-input.c:198)
-- **Phase 9.** Checked the six requested criteria against the local
-  stable rules. The decision rests on demonstrated Gen 6 applicability,
-  the hardware reports and the verified patch behavior.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject on `origin/master` and inspected the
+full commit message, author, and trailers. Checked its lock description
+against `struct client` and `queue_event()`. |
+| 2 | Read the complete diff, `--numstat`, wait macros, list helpers,
+and poll implementation. Verified the lock boundaries, empty-list
+precondition, and change in shutdown priority. |
+| 3 | Ran line-limited blame, inspected the introducing and intervening
+commits, and checked ancestry against v2.6.21, v2.6.22-rc1, v2.6.22, and
+`HEAD`. Read the v2.6.22 implementation directly. Checked path-limited
+file and author history, the neighboring KUnit change, the later mutex
+conversion, and `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read both messages in
+the saved thread. Direct web access to lore failed, but the maintainer
+reply was also available through an archive mirror. The exact stable-
+subject query returned no results. Broader searches were inconclusive. |
+| 5 | Semcode was unavailable. Used `git grep` and source inspection to
+trace character-device registration, open, VFS dispatch, read, queue
+insertion, device shutdown, wakeup, poll, and release. Checked VFS file-
+position locking and searched neighboring FireWire list operations. |
+| 6 | Verified the tag, commit, Makefile version, local source, config,
+and path history. Ran the clean-apply check. Built both patch variants
+in temporary directories and verified both ELF objects. The checkout’s
+reviewed source files had no diff afterward. |
+| 7 | Read FireWire Kconfig, Kbuild, the stable ABI documentation, and
+the latest 20 local subsystem commits to verify build scope, userspace
+exposure, and maintenance activity. |
+| 8 | Compared the extracted dequeue function from v7.3.6, the submitted
+patch, and the adjusted patch in a userspace harness with stubbed kernel
+primitives. Tested empty and queued states with the device live and shut
+down, modeling interruption for the empty/live wait. Only the submitted
+form refused the queued shutdown event. The harness did not exercise
+scheduler concurrency. No FireWire device was available for a hardware
+test. |
+| 9 | Compared the code, application check, object builds, and
+behavioral test results with the local stable rules. The recommendation
+relies on the verified race and shutdown behavior. |
 
 **YES**
 
- drivers/hid/hid-ids.h    |  1 +
- drivers/hid/hid-lenovo.c | 21 +++++++++++++++++++++
- 2 files changed, 22 insertions(+)
+ drivers/firewire/core-cdev.c | 26 +++++++++++++++++---------
+ 1 file changed, 17 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-index eaef8322c4635..988a0e8e5dcad 100644
---- a/drivers/hid/hid-ids.h
-+++ b/drivers/hid/hid-ids.h
-@@ -464,6 +464,7 @@
- #define USB_DEVICE_ID_EDIFIER_QR30	0xa101	/* EDIFIER Hal0 2.0 SE */
+diff --git a/drivers/firewire/core-cdev.c b/drivers/firewire/core-cdev.c
+index 664952a67a11a..d00bb11706249 100644
+--- a/drivers/firewire/core-cdev.c
++++ b/drivers/firewire/core-cdev.c
+@@ -356,19 +356,27 @@ static int dequeue_event(struct client *client,
+ 	size_t size, total;
+ 	int i, ret;
  
- #define USB_VENDOR_ID_ELAN		0x04f3
-+#define I2C_DEVICE_ID_ELAN_LENOVO_T14S_KEYBOARD	0x000d
- #define USB_DEVICE_ID_SB974D            0x0400
- #define USB_DEVICE_ID_TOSHIBA_CLICK_L9W	0x0401
- #define USB_DEVICE_ID_HP_X2		0x074d
-diff --git a/drivers/hid/hid-lenovo.c b/drivers/hid/hid-lenovo.c
-index 617bba6626592..26422a9d1cfa6 100644
---- a/drivers/hid/hid-lenovo.c
-+++ b/drivers/hid/hid-lenovo.c
-@@ -812,6 +812,22 @@ static int lenovo_raw_event(struct hid_device *hdev,
- 		      size >= 4 && report->id == 0x03))
- 		return lenovo_raw_event_TP_X12_tab(hdev, get_unaligned_le32(data));
+-	ret = wait_event_interruptible(client->wait,
+-			!list_empty(&client->event_list) ||
+-			fw_device_is_shutdown(client->device));
+-	if (ret < 0)
+-		return ret;
++	// After the following block, the event pointer above is guaranteed to have a correct value.
++	{
++		spin_lock_irq(&client->lock);
  
-+	/*
-+	 * Lenovo ThinkPad T14s gen6/7 snapdragon version filter out spurious
-+	 * F23 events when Fn key is pressed. F23 cannot be unmapped because of
-+	 * the copilot key sending left-meta + left-shift + F23. Filter report 8
-+	 * (keyboard) scancode 0x72 (F23) when the modifier byte is not 0x0a.
-+	 */
-+	if (unlikely(hdev->product == I2C_DEVICE_ID_ELAN_LENOVO_T14S_KEYBOARD &&
-+		     size == 9 && data[0] == 8 && data[1] != 0x0a)) {
-+		for (int i = 3; i < 9; i++)
-+			if (data[i] == 0x72) {
-+				memmove(&data[i], &data[i + 1], 8 - i);
-+				data[8] = 0;
-+				break;
-+			}
-+	}
+-	if (list_empty(&client->event_list) &&
+-		       fw_device_is_shutdown(client->device))
+-		return -ENODEV;
++		int ret = wait_event_interruptible_lock_irq(client->wait,
++			!list_empty(&client->event_list) || fw_device_is_shutdown(client->device),
++			client->lock);
++		if (ret < 0) {
++			spin_unlock_irq(&client->lock);
++			return ret;
++		}
 +
- 	return 0;
- }
++		if (fw_device_is_shutdown(client->device)) {
++			spin_unlock_irq(&client->lock);
++			return -ENODEV;
++		}
  
-@@ -1397,6 +1413,10 @@ static int lenovo_probe(struct hid_device *hdev,
- {
- 	int ret;
- 
-+	/* Make the T14s  keyboard trackpoint a separate input-device */
-+	if (hdev->product == I2C_DEVICE_ID_ELAN_LENOVO_T14S_KEYBOARD)
-+		hdev->quirks |= HID_QUIRK_INPUT_PER_APP;
+-	scoped_guard(spinlock_irq, &client->lock) {
+ 		event = list_first_entry(&client->event_list, struct event, link);
+ 		list_del(&event->link);
 +
- 	ret = hid_parse(hdev);
- 	if (ret) {
- 		hid_err(hdev, "hid_parse failed\n");
-@@ -1562,6 +1582,7 @@ static const struct hid_device_id lenovo_devices[] = {
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_IBM, USB_DEVICE_ID_IBM_SCROLLPOINT_800DPI_OPTICAL_PRO) },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_LENOVO, USB_DEVICE_ID_LENOVO_SCROLLPOINT_OPTICAL) },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_LENOVO, USB_DEVICE_ID_LENOVO_TP10UBKBD) },
-+	{ HID_I2C_DEVICE(USB_VENDOR_ID_ELAN, I2C_DEVICE_ID_ELAN_LENOVO_T14S_KEYBOARD) },
- 	/*
- 	 * Note bind to the HID_GROUP_GENERIC group, so that we only bind to the keyboard
- 	 * part, while letting hid-multitouch.c handle the touchpad and trackpoint.
++		spin_unlock_irq(&client->lock);
+ 	}
+ 
+ 	total = 0;
 -- 
 2.53.0
 
