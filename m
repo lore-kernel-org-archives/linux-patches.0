@@ -1,61 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874969;
-	b=F1KS5OYf75/5kkQknCmuVZm58KH6tVCXLbTNNzhmRTNKDWrBxDUfV6tC1Ns/jOiXsA0r
-	 dQGhDEZNc73JQR94WRS1RyI7YK+/m1jQCQf84O0GGjJDN4vSvIPR2L/Hc1otjDTrO587W
-	 80Trk2hy8C9J7ItpazK9Kkdvg4Aom6UFSfxhHoQWB3VzkaXK+ylvKNXAWLZGBWmFccJIR
-	 7CXOMjZ33emAnJ9x2/mXjYmnTmbWsfWSlAT6FR0ATfNdIfvA+g5q2IO5LJg3UFf7r4vHa
-	 sZUAKb6n6pNREjn4WPt45vmlkiOhZLoZmto/XTWJZpWlDGiDP4oEb/UzJ2+K2U/5qxA==
+	t=1797874970;
+	b=A++OlgASdc310cc7QprNxD/RfwY7nGKiHIKz9fSSGdKQ+hWCYIirb9D0RCwmA2eFSZSL
+	 NkNXVKwqX0CddG3hBfJLwZ+AVNtrAEz80TSxE7GLvHWJzHUSpoM4sEq7vX9ENagzO8How
+	 ex32aD1jKPI/zN2nYrPiKNF3VA5KkuN5MyknGDq13+X1ypuDeMyVBwzz5gVLOuQYiI725
+	 pdY0wEzXx33VhNjIh2/rGsvmuJm26PfTFy9LYodFtmWDn6g4ermk2KlP7lbqiaiLQdQM3
+	 9eE57rpTYDvVDt2NIoTycLCm/py38zJ8c1ABlab5FXgzPIlPcc+d26+faiTHERbThTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874969;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874970;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Vf21fYVCYA1CzfK2VOZQ2GTc3ihgscYMAwKtxRX88qY=;
-	b=WhBd8lr6bthFnNUbOktXiQzV7bsPI4XmjJ1wE+JPJCe1y9NaYJP9Ew1Yec92NA1wed7Z
-	 46i/YxfQpqZHOsRnxjPR59dP82F9QEfCBXTTBMDDcYkmoUQ+F549u5/T5uHt3OjaZ3ApE
-	 TbwGFuuW4t6qirZsTPUxQaX1eVLSYirUveAUp8b1ZROci6Jf6TcTpLZGwdHukozofKC3p
-	 T3/zx/IxG50UPj6weRdTlh5Gtfq4ttb45xZ0WyXeWP20Hr1D+DhzSE+I0oQbWRs/bHhKd
-	 sZF9fT+3mMzvDcHbvqn+7OyFj99MEW+oaTiodVQeIrm5pgcLjhahuBQu+kbrMzTmV9Q==
+	bh=QLSWYytjsAtH3Q0zl1NW1aG1yTg5JZnT+snkUqRSMoo=;
+	b=C4yzP2R+q+kVyjBrXRfoGLiHmUF+GSTY5NKjRJT05eaTzPtLIyTzHS5faOIwxAbAugik
+	 lqKrqZnIU6ADtWhsFQxTBodeQXnEdIzGeXiCOA5TAAbWZecKV7Lkzl9iyTCQtOc6jsAKQ
+	 jXoWpi3jOpokz84fZrCT8zR+srkDY33bJ+XB7yazZpey3AEQsjZRbysM7dD6q0lH9aQV7
+	 jc/08vA3EDenaf/W/hrbLxR381ri5GFYRUigjKw5mMLiw65HN+e1HJeOi1frC6/RkpiSc
+	 OcrXepiIhgE+4c+Uw11JTtPygiHqYHyp3TGU0feuI8BgG+LR1L4vTtzPLlYTcnjLTaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y8HPD9yw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B5n+RQqN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88B2E60726FC;
-	Mon, 21 Dec 2026 17:42:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7847760730ED;
+	Mon, 21 Dec 2026 17:42:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y8HPD9yw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D04C41F00AE8;
-	Mon, 21 Dec 2026 17:42:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B5n+RQqN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AD8A1F000E7;
+	Mon, 21 Dec 2026 17:42:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874969;
-	bh=Vf21fYVCYA1CzfK2VOZQ2GTc3ihgscYMAwKtxRX88qY=;
+	s=k20260515; t=1797874970;
+	bh=QLSWYytjsAtH3Q0zl1NW1aG1yTg5JZnT+snkUqRSMoo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y8HPD9ywZMo4jBnwAAp1mNzob4WvDHiF1eNrFwb2GQuDQCbWTOL+TP6AmTuB/UEVJ
-	 X6gnbw8tBm2yyLR3YKZpUOwmtV75WE5JmBkFEqtfDlBk8ra8hx+2Yzy8uUCc2pcvK4
-	 ot89Cabr8cHou63HOpmcNVL6ASJeWrBDjNXgELFOMT8BDr7GVyodD4EFPwiWejKgG8
-	 8aYzwFLHFTh8dxJxxZyjq4XBhV6+KnbQhWavWIMGaGq9g158iboFdvmp+JPbtZPgVg
-	 GgdHT07yUDA4V6Uq4XaiCzuHy8/gztiBz2etvHTZQB1fEb4f3i2MtPZtdwjy4wevkp
-	 2wMWocjUmL3Xg==
+	b=B5n+RQqNm3Pva0/4QkiAXL0OqB1DmGXJ1hXMT3PpZpvRKp78GVyakVY7+FtR9n8ZJ
+	 TsIzMEbwPjjWZywQqRDSmuJHA5ZCC4ZtRaWQKKdmEVOvPJUuaegovbPEdBMVdqW/ff
+	 BwhiZECN+5r1y3kEuFYEAfPXztBk3nmhWUGvjIJgWCD82j92tHujQjoEj6H1MqsOco
+	 IRIlOlfB+gr/WRHyyDJrrCLOpWemk476LRb2OhiZcurbAs36a30ieiVooGLrdPKpna
+	 iqPW3qMX3mQCpKUWluzr2QwCfBTLFYjGN//+lTRffR+SVXx1LAHsc/P9Qrj+os8z4z
+	 ojkaKFR7Y9o2A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johannes Berg <johannes.berg@intel.com>,
+Cc: Randy Dunlap <rdunlap@infradead.org>,
+	Jonathan Corbet <corbet@lwn.net>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] wifi: mac80211: fix multi-link UHR association
-Date: Mon, 21 Dec 2026 12:04:41 -0500
-Message-ID: <20261221171316.1184659-966-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] docs: ABI: sysfs-driver-xdata: use literal blocks for console commands
+Date: Mon, 21 Dec 2026 12:04:42 -0500
+Message-ID: <20261221171316.1184659-967-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,290 +68,308 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Randy Dunlap <rdunlap@infradead.org>
 
-[ Upstream commit 0bfef14586c1d2fa4aff5a4e75a669e0f2bccfcb ]
+[ Upstream commit 4f041d7b65b8007403cce30ecf69ad42d48ec315 ]
 
-The maximum connection mode is still set to EHT, and in
-particular in multi-link this matters, the second link
-and further links are otherwise limited to EHT. Fix that.
+Use a literal block for console I/O so that the lines aren't merged
+together in the produced output.
 
-Link: https://patch.msgid.link/20260916120708.8ddea0cea883.I72e7fc58d65aca620a05a07b759755e5896f068f@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+Signed-off-by: Jonathan Corbet <corbet@lwn.net>
+Message-ID: <20260923025018.848769-1-rdunlap@infradead.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `0bfef14586c1` to the checked-out Linux v7.3.6 tree.** This
-tree supports UHR, but mac80211 initializes secondary links with EHT as
-their maximum mode. Even when a station supports UHR, the association
-code takes the lower of those two values and omits UHR from the
-secondary link’s association profile. The one-line fix applies cleanly,
-compiles, and preserves the calculated mode and bandwidth limits for
-less-capable stations. [Local initializer](/home/sasha/linux-
-cve/net/mac80211/util.c:49) · [Mode calculation](/home/sasha/linux-
-cve/net/mac80211/mlme.c:6752) · [Association profile](/home/sasha/linux-
-cve/net/mac80211/mlme.c:2340)
+Backport `4f041d7b65b80` to the checked-out **v7.3.6** tree. I
+reproduced the defect in its generated ABI guide. The page displays `cat
+/sys/class/misc/dw-xdata-pcie.<device>/write 204` on one line, making
+the example throughput look like a second argument to `cat`. The same
+happens with `199` in the read example. The patch puts both values on
+their own output lines, applies cleanly, and touches one documentation
+file.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `wifi: mac80211`, action `fix`. The stated
-  intent is to allow UHR on the second and subsequent links of a multi-
-  link association.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Johannes
-  Berg <johannes.berg@intel.com>` and `Link:` to the [original submissio
-  n](https://patch.msgid.link/20260916120708.8ddea0cea883.I72e7fc58d65ac
-  a620a05a07b759755e5896f068f@changeid).
-- **1.3 Record:** The author identifies a stale EHT maximum and
-  describes a link-mode downgrade. The message gives no affected
-  release, crash trace, or separate user report. [Upstream commit](https
-  ://kernel.googlesource.com/pub/scm/linux/kernel/git/iwlwifi/iwlwifi-
-  next/%2B/0bfef14586c1d2fa4aff5a4e75a669e0f2bccfcb)
-- **1.4 Record:** This is an explicit functional fix. The local
-  association code confirms the symptom described in the message.
+| Step | Record: finding |
+|---|---|
+| 1.1 Subject | Subsystem `docs: ABI: sysfs-driver-xdata`. The action
+verb is “use.” The intent is to preserve console formatting with
+reStructuredText literal blocks. |
+| 1.2 Tags | `Signed-off-by: Randy Dunlap <rdunlap@infradead.org>` ·
+`Signed-off-by: Jonathan Corbet <corbet@lwn.net>` · `Message-ID:
+<20260923025018.848769-1-rdunlap@infradead.org>`. These are the complete
+trailers. |
+| 1.3 Body | The author identifies merged lines in the produced
+documentation as the symptom and missing literal-block markup as the
+cause. The message gives no affected kernel version, crash trace, or
+separate bug report. |
+| 1.4 Hidden fix | The subject describes a formatting change. The body
+identifies a reader-visible defect, which the before-and-after render
+confirms. |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file, `net/mac80211/util.c`, with one insertion
-  and one deletion. The sole hunk changes the file-scope constant
-  `ieee80211_conn_settings_unlimited`. No function body changes.
-- **2.2 Record:** The `.mode` initializer changes from
-  `IEEE80211_CONN_MODE_EHT` to `IEEE80211_CONN_MODE_HIGHEST`, which
-  resolves to `IEEE80211_CONN_MODE_UHR` in v7.3.6. The bandwidth ceiling
-  stays at 320 MHz. [Local mode definitions](/home/sasha/linux-
-  cve/net/mac80211/ieee80211_i.h:393)
-- **2.3 Record:** This is a logic error in normal association. Only the
-  association link can reuse matching authentication settings. Other
-  requested links start from the shared initializer. Taking the minimum
-  of EHT and UHR therefore caps those links at EHT. [Link
-  initialization](/home/sasha/linux-cve/net/mac80211/mlme.c:10469) ·
-  [Minimum calculation](/home/sasha/linux-cve/net/mac80211/mlme.c:6752)
-- **2.4 Record:** The fix corrects the starting ceiling. The station-
-  capability check, explicit UHR-disable flag, AP checks, and regulatory
-  downgrade still govern the result. The association-frame builder
-  already budgets space for the UHR capability element per link. These
-  checks support a low regression-risk assessment. [Station
-  checks](/home/sasha/linux-cve/net/mac80211/mlme.c:6705) · [AP
-  checks](/home/sasha/linux-cve/net/mac80211/mlme.c:404) · [Regulatory
-  check](/home/sasha/linux-cve/net/mac80211/mlme.c:1367) · [Frame
-  sizing](/home/sasha/linux-cve/net/mac80211/mlme.c:2574)
+| Step | Record: finding |
+|---|---|
+| 2.1 Inventory | The sole file is [Documentation/ABI/testing/sysfs-
+driver-xdata](/home/sasha/linux-cve/Documentation/ABI/testing/sysfs-
+driver-xdata). The diff has two hunks, 14 insertions, six deletions, and
+no modified functions. |
+| 2.2 Before and after | The first hunk formats the write attribute’s
+enable command, disable command, and throughput example. The second
+makes the same change for the read attribute. Each `echo` command gets
+its own literal block. Each `cat` command shares a block with its output
+on the following line. |
+| 2.3 Mechanism | The original HTML put each `cat` command and its
+result in an ordinary paragraph, where the renderer collapsed the
+newline. The `::` markers and blank lines produce preformatted HTML that
+preserves it. |
+| 2.4 Quality | Both versions built successfully. The patched page
+contains all six intended literal blocks. The diff changes markup and
+spacing only, so regression exposure is confined to presentation. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the EHT initializer to `310c8387c638`
-  (“wifi: mac80211: clean up connection process”), first present in
-  v6.9. It became incorrect in v7.0, when `a1085114715e` (“wifi:
-  mac80211: add initial UHR support”) introduced UHR station connections
-  and defined `HIGHEST` as UHR. Both commits are ancestors of local
-  `HEAD`.
-- **3.2 Record:** There is no `Fixes:` trailer to follow. Inspection of
-  the introducing commits independently established when the stale
-  ceiling became observable.
-- **3.3 Record:** Recent `util.c` history includes UHR capability-field
-  ordering and channel-handling changes. The local initializer still
-  contains the original EHT value. The candidate has standalone value.
-- **3.4 Record:** Johannes Berg is the listed mac80211 maintainer. His
-  nearby changes include `8f076d9407f3`, concerning 20 MHz-only station
-  advertising, and `c5c853aa6dcb`, concerning an HT/HE mismatch.
-  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:15661)
-- **3.5 Record:** The candidate uses only the existing mode definition
-  and initializer. The UHR implementation is present locally, and the
-  patched translation unit builds without either neighboring change as
-  an additional prerequisite.
+| Step | Record: finding |
+|---|---|
+| 3.1 Blame | All affected examples trace to Gustavo Pimentel’s
+`177260a705a9c`, which added the document. The path is absent at v5.12
+and present with the original contents at v5.13. This dates the source
+markup. The rendering defect was directly tested on v7.3.6. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer to follow. Blame
+independently identified `177260a705a9c`, and an ancestry check
+confirmed it is in local `HEAD`. |
+| 3.3 File history | Local path history contains only the document’s
+introduction. The upstream path history contains the introduction and
+this correction. There is no intervening file change to carry as a
+prerequisite. |
+| 3.4 Author | `MAINTAINERS` lists Randy Dunlap as a documentation
+reviewer and Jonathan Corbet as maintainer. Dunlap’s path-limited
+history includes similar console-example fixes for the USB and firmware-
+attributes ABI documents. [Documentation maintainers](/home/sasha/linux-
+cve/MAINTAINERS:7793) |
+| 3.5 Dependencies | The candidate references no prerequisite,
+introduces no helper or directive, and applies and renders successfully
+on the local sources by itself. |
 
-### Phase 4 — Mailing lists and testing
+### Phase 4 — Mailing list
 
-- **4.1 Record:** `b4 dig` matched the submission by exact patch ID. Its
-  revision search found one v1 dated September 16, 2026. The retrieved
-  thread contained one message, with no reviewer objection, requested
-  change, or stable nomination. [Original
-  thread](https://lore.kernel.org/linux-wireless/20260916120708.8ddea0ce
-  a883.I72e7fc58d65aca620a05a07b759755e5896f068f@changeid/)
-- **4.2 Record:** `b4 dig -w` and the message headers identify Johannes
-  Berg as sender, `linux-wireless@vger.kernel.org` as recipient, and
-  Berg’s Intel address on Cc. The thread records no independent
-  reviewer. [Archived message](https://lore-kernel.gnuweeb.org/linux-wir
-  eless/20260916120708.8ddea0cea883.I72e7fc58d65aca620a05a07b759755e5896
-  f068f@changeid/)
-- **4.3 Record:** The commit link leads to the patch. An archive search
-  for the reported symptom returned only that submission. The separate
-  syzbot CI record shows passing patched KASAN build, boot, and fuzz
-  jobs. It supplies no UHR association result or affected-user count.
-  [CI results](https://ci.syzbot.org/series/188fad7d-6a91-4950-aa49-
-  5eb0c0fd2c5e)
-- **4.4 Record:** The archive and CI both identify a one-patch
-  submission. No companion patch was identified.
-- **4.5 Record:** Stable-archive mirror searches for the subject and for
-  the EHT-limit symptom returned no matches. No stable-specific
-  rationale was found or used in the decision.
+| Step | Record: finding |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` found one unnumbered v1
+submission. Its posted hunks match the commit. The three-message thread
+contains the patch, an automated Sashiko reply reporting no issues, and
+Corbet’s acceptance. Neither reply raised an objection, requested a
+revision, or nominated it for stable. [Original thread](https://lore.ker
+nel.org/all/20260923025018.848769-1-rdunlap@infradead.org/) |
+| 4.2 Recipients | `b4 dig -w` identified Randy Dunlap, Bjorn Helgaas,
+Jonathan Corbet, Shuah Khan, and the linux-kernel, linux-pci, and linux-
+doc lists. Corbet’s reply confirms maintainer acceptance. The commit
+carries no formal `Reviewed-by` or `Tested-by` trailer. [Maintainer
+reply](https://lore.kernel.org/all/87jyo82evg.fsf@trenco.lwn.net/) |
+| 4.3 Bug report | There is no `Link:` or `Reported-by:` trailer. The
+exact-subject archive search returned the submission and its two
+replies. The number of affected readers is unknown. |
+| 4.4 Series | The author posted similar fixes for other ABI pages
+around the same time. The XData submission stands alone, and the local
+render test required none of the others. |
+| 4.5 Stable discussion | Stable-archive searches by subject and by
+changed path plus “literal” returned zero matches. That finding is
+limited to those queries. |
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Semantic analysis
 
-- **5.1 Record:** The modified symbol is a constant. The decisive
-  consumers are `ieee80211_mgd_assoc()` and
-  `ieee80211_determine_our_sta_mode_assoc()`.
-- **5.2 Record:** Direct references occur in managed association, multi-
-  link reconfiguration, mesh channel switching, and the HE/EHT
-  capability writers. Managed association also uses the default on its
-  single-link path when there are no matching authentication settings.
-  [Managed association](/home/sasha/linux-cve/net/mac80211/mlme.c:10521)
-  · [Reconfiguration](/home/sasha/linux-cve/net/mac80211/mlme.c:11454) ·
-  [Mesh](/home/sasha/linux-cve/net/mac80211/mesh.c:1287)
-- **5.3 Record:** The initializer has no callees. Its association
-  consumer calculates the local station mode and clamps it. Later,
-  `ieee80211_assoc_add_ml_elem()` builds each secondary link’s profile
-  through `ieee80211_add_link_elems()`, which calls
-  `ieee80211_put_uhr_cap()` only for a link whose mode reaches UHR. This
-  is the concrete effect on the outgoing request. [Profile
-  construction](/home/sasha/linux-cve/net/mac80211/mlme.c:2505) · [UHR
-  emission](/home/sasha/linux-cve/net/mac80211/mlme.c:2340)
-- **5.4 Record:** The userspace path is `NL80211_CMD_ASSOCIATE` →
-  `nl80211_associate()` → `cfg80211_mlme_assoc()` → `rdev_assoc()` →
-  `ieee80211_assoc()` → `ieee80211_mgd_assoc()`. Direct use requires
-  `CAP_NET_ADMIN` in the user namespace owning the network namespace.
-  [Command registration](/home/sasha/linux-
-  cve/net/wireless/nl80211.c:20069) · [Driver
-  callback](/home/sasha/linux-cve/net/mac80211/cfg.c:3614) · [Permission
-  check](/home/sasha/linux-cve/net/netlink/genetlink.c:1186)
-- **5.5 Record:** The unrestricted element parser already uses
-  `IEEE80211_CONN_MODE_HIGHEST`. The HE/EHT writers use the default for
-  bandwidth adjustment, and the mesh channel-switch parser’s mode
-  thresholds top out at EHT. Multi-link reconfiguration recalculates its
-  station mode directly. [Parser default](/home/sasha/linux-
-  cve/net/mac80211/ieee80211_i.h:2542) · [Bandwidth
-  adjustment](/home/sasha/linux-cve/net/mac80211/util.c:2601) · [Mesh
-  channel validation](/home/sasha/linux-
-  cve/net/mac80211/spectmgmt.c:206)
+| Step | Record: finding |
+|---|---|
+| 5.1 Modified functions | None. Both hunks edit ABI description text. |
+| 5.2 Consumer | The admin guide’s `kernel-abi:: testing` directive
+consumes these descriptions when building the ABI testing symbols page.
+[Guide source](/home/sasha/linux-cve/Documentation/admin-guide/abi-
+testing.rst:21) |
+| 5.3 Rendering calls | The directive obtains reStructuredText from
+`AbiParser.doc()` and passes it through nested parsing. This is where
+the literal-block markup takes effect. [Sphinx
+extension](/home/sasha/linux-cve/Documentation/sphinx/kernel_abi.py:127)
+|
+| 5.4 Reachability | Building and viewing the guide reaches the defect.
+The reproduction required neither XData hardware nor a sysfs operation.
+|
+| 5.5 Sibling patterns | The local PCI bind and unbind examples already
+use `For example::` followed by an indented command. [PCI ABI
+examples](/home/sasha/linux-cve/Documentation/ABI/testing/sysfs-bus-
+pci:11) |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The Makefile confirms 7.3.6. Both the stale EHT
-  initializer and the UHR-capable association path exist in this
-  checkout. [Makefile](/home/sasha/linux-cve/Makefile:2) ·
-  [Initializer](/home/sasha/linux-cve/net/mac80211/util.c:49)
-- **6.2 Record:** The exact upstream diff passed `git apply --check
-  --index`. Kbuild compiled a patched copy of local `util.c` against the
-  checkout’s configured headers. No backport adjustment was required.
-- **6.3 Record:** The local file history and current source show no
-  equivalent correction. The EHT ceiling remains effective at `HEAD`.
+| Step | Record: finding |
+|---|---|
+| 6.1 Affected tree | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The working file, the `HEAD` blob, and the candidate’s
+preimage all match `f574e8e6dca21`. Both affected examples are present.
+|
+| 6.2 Backport difficulty | `git apply --check --verbose` succeeded. The
+unchanged upstream patch also applied to the isolated copy used for
+rendering. No adjustments are needed. |
+| 6.3 Equivalent fix | Local file history contains no later edit, and
+the unpatched v7.3.6 render still exhibits both merged output lines. |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT.** mac80211 is the shared, hardware-
-  independent wireless stack. This defect affects its managed-station
-  association path on UHR-capable links. [Kconfig](/home/sasha/linux-
-  cve/net/mac80211/Kconfig:2)
-- **7.2 Record:** The last 20 local mac80211 commits show active
-  maintenance, including multi-link addressing, beacon handling, and
-  transmit fixes.
+| Step | Record: finding |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL.** The affected page documents the
+Synopsys DesignWare XData PCIe traffic generator. Its audience is
+readers consulting this hardware-specific ABI. [Driver
+description](/home/sasha/linux-cve/drivers/misc/Kconfig:406) |
+| 7.2 Activity | The latest 20 local `Documentation/ABI/` commits
+include changes across PCI, LEDs, power supply, input, and filesystems.
+The XData document itself has had only its original addition in this
+tree. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is stations using mac80211
-  with UHR-capable hardware and a compatible AP. The checkout contains
-  UHR capability support in both iwlwifi and mac80211_hwsim.
-  [iwlwifi](/home/sasha/linux-
-  cve/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.c:709) ·
-  [mac80211_hwsim](/home/sasha/linux-
-  cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:4631)
-- **8.2 Record:** The trigger is an otherwise UHR-capable association
-  link initialized from the shared default, as occurs for secondary
-  links. The clamp is deterministic. Field frequency is unverified.
-- **8.3 Record:** **MEDIUM.** The secondary link loses a supported
-  operating mode and its UHR capability advertisement. The evidence
-  establishes a protocol functionality loss. It does not establish a
-  crash, data loss, or failure of the entire association.
-- **8.4 Record:** The benefit is restoring UHR negotiation for every
-  affected secondary link. Risk is low given the one-line change,
-  retained capability checks, clean build, and focused mode test. The
-  benefit outweighs the risk for v7.3.6.
+| Step | Record: finding |
+|---|---|
+| 8.1 Population | Readers of the generated XData ABI examples. |
+| 8.2 Trigger | An ordinary documentation build followed by viewing the
+HTML reproduced both cases. Viewing the examples needs no privilege,
+hardware, or timing condition. |
+| 8.3 Severity | **LOW.** The displayed throughput values look like
+command arguments. The demonstrated failure is misleading documentation.
+|
+| 8.4 Trade-off | The benefit is modest and directly observable. Risk is
+very low because the edit is confined to one document, and the generated
+output was checked on this tree. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable criteria and decision
 
-- **9.1 Record:** Evidence for backporting includes a deterministic
-  user-visible defect, both prerequisites in local history, a
-  maintainer-authored standalone correction, passing CI, and a clean
-  local build. The limits are the narrow affected population and lack of
-  a verified over-the-air result or field report.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:9)
+**9.1 Record:** The case for backporting rests on the reproduced
+ambiguity, exact preimage match, clean application, and verified
+correction. The case against is its low severity and narrow audience.
+Affected readership is unquantified, and the verdict does not depend on
+it.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | The initializer now matches
-  the local maximum. A focused test covered all 35 mode/bandwidth
-  combinations. Patched build, boot, and fuzz CI passed. |
-  | Fixes a real user-affecting bug | PASS | The old clamp suppresses
-  UHR in secondary-link association profiles. |
-  | Fixes an important issue | PASS | Deterministic loss of a supported
-  wireless operating mode, with medium severity. |
-  | Small and contained | PASS | One initializer line in one file. |
-  | No new feature or API | PASS | UHR negotiation and its capability
-  checks already exist in this checkout. |
-  | Applies to the local tree | PASS | Exact diff passed the apply check
-  and the patched translation unit compiled. |
+**9.2 Record:** The requested criteria evaluate as follows. The local
+rules exclude trivial edits *without user benefit*. Here the rendered
+command acquires an apparent extra argument, which establishes that
+benefit. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15)
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  functional bug fix.
-- **9.4 Record:** The evidence supports backporting the upstream change
-  as written to v7.3.6.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Targeted Sphinx builds and text-
+browser output verify both examples. |
+| Fixes a real user-facing bug | PASS | Both sample values appear on the
+command line before the patch and on their own output lines afterward. |
+| Important runtime issue | FAIL | Low-severity documentation defect. |
+| Small and contained | PASS | One file, two hunks, +14/−6. |
+| No new feature or API | PASS | Only literal-block markup and spacing
+change. |
+| Applies to the local tree | PASS | Identical preimage and successful
+application check. |
+
+**9.3 Record:** The documentation-fix exception in the requested rubric
+applies. The targeted builds passed on both sides, so this is a
+correction to generated output rather than a build failure.
+
+**9.4 Record:** Backport the patch unchanged to this checkout.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Located the exact subject in path-limited `origin/master` history.
-Compared the commit message and trailers with the submission. |
-| 2 | `git show --numstat` and the full hunk confirmed `+1/−1`. Read the
-local enum, initializer, station/AP/regulatory checks, and per-link
-frame-size calculation. |
-| 3 | Blamed the initializer, mode definition, and secondary-link
-assignment. Read `310c8387c638` and `a1085114715e`. Release-tag ancestry
-checks placed the initializer in v6.9 and the UHR mismatch in v7.0. Both
-introducing commits passed `git merge-base --is-ancestor` against
-`HEAD`. Inspected path-limited file and author histories and
-`MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`; read the retrieved thread
-and CI results. Direct lore web requests returned HTTP 403, and a broad
-author/date query timed out. The archive mirror and narrower subject,
-author, and symptom queries supplied the results reported above. |
-| 5 | Semcode was unavailable. `git grep`, `rg`, and direct source reads
-identified the constant’s consumers, traced the netlink callback and
-permission check, and verified the per-link UHR emission condition. |
-| 6 | Checked `HEAD`, the Makefile, recent file history, and the exact
-diff against the index. Built the patched `util.o` in a temporary
-directory. The reviewed source files matched `HEAD` afterward. |
-| 7 | Read mac80211 Kconfig and the last 20 local subsystem commits. |
-| 8 | Read the iwlwifi and hwsim UHR capability tables. Compiled and ran
-an isolated check using the local enums, both initializers, and the
-actual two `min_t` expressions. All seven station modes × five bandwidth
-limits passed. Only a calculated UHR mode changed result, from EHT to
-UHR. The initial harness compile used the host’s default C dialect;
-rerunning with the kernel’s GNU11 dialect passed. |
-| 9 | Compared the verified defect, scope, tests, and apply result
-against the checkout’s stable rules. Over-the-air behavior, deployment
-frequency, and affected-user count remain unverified. |
+| 1 | Read the complete Git commit object with `git show -s` and matched
+its subject, body, and three trailers against the supplied candidate. |
+| 2 | Inspected `git diff-tree`, `git show --numstat -p`, and both
+hunks. Built the local ABI symbols page before and after applying the
+patch to a temporary copy. HTML inspection found zero XData literal
+blocks before and six after. |
+| 3 | Ran line-limited `git blame`, inspected the introducing commit,
+compared the path at v5.12 and v5.13, and checked ancestry with `git
+merge-base --is-ancestor`. Path-limited local and upstream logs
+established the file history. Author-filtered logs and `MAINTAINERS`
+established contributor roles and related work. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. The patch-ID
+lookup reported a server error, but author/subject matching recovered
+the thread. Compared the posted hunks with Git and read all three
+messages. Direct web access failed, and direct archive queries returned
+HTTP 403. `lei q --no-save` completed the subject, related-patch, and
+stable-list searches. |
+| 5 | Semcode was unavailable. Inspected the local guide directive, its
+Python implementation, and neighboring PCI and USB ABI examples. |
+| 6 | Checked `git describe HEAD`, the Makefile version, and the
+working-file, `HEAD`, and parent blob hashes. Ran `git apply --check`,
+local path history, and a path-limited search for earlier literal-block
+fixes. |
+| 7 | Read the driver’s Kconfig description, the documentation
+maintainers entry, and the latest 20 local ABI-directory commits. |
+| 8 | Rendered both generated HTML pages with Lynx. Before the patch, it
+displayed `…/write 204` and `…/read 199`. Afterward it displayed each
+value on the next line. The initial isolated build warned about the
+omitted ABI file-index page. Including that companion page produced
+warning-free before-and-after builds with `sphinx-build -W`. |
+| 9 | Compared the diff, clean application, and rendered output against
+the local stable rules and the requested documentation exception.
+Testing covered the affected ABI pages. The number of readers who
+encountered the defect remains unverified. |
 
 **YES**
 
- net/mac80211/util.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ Documentation/ABI/testing/sysfs-driver-xdata | 20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
-diff --git a/net/mac80211/util.c b/net/mac80211/util.c
-index 671e2715f710b..6b9349a4ec6d6 100644
---- a/net/mac80211/util.c
-+++ b/net/mac80211/util.c
-@@ -47,7 +47,7 @@ struct ieee80211_hw *wiphy_to_ieee80211_hw(struct wiphy *wiphy)
- EXPORT_SYMBOL(wiphy_to_ieee80211_hw);
+diff --git a/Documentation/ABI/testing/sysfs-driver-xdata b/Documentation/ABI/testing/sysfs-driver-xdata
+index f574e8e6dca21..5bcdcba3a5c95 100644
+--- a/Documentation/ABI/testing/sysfs-driver-xdata
++++ b/Documentation/ABI/testing/sysfs-driver-xdata
+@@ -9,15 +9,19 @@ Description:	Allows the user to enable the PCIe traffic generator which
  
- const struct ieee80211_conn_settings ieee80211_conn_settings_unlimited = {
--	.mode = IEEE80211_CONN_MODE_EHT,
-+	.mode = IEEE80211_CONN_MODE_HIGHEST,
- 	.bw_limit = IEEE80211_CONN_BW_LIMIT_320,
- };
+ 		Write y/1/on to enable, n/0/off to disable
+ 
+-		Usage e.g.
++		Usage e.g.::
++
+ 		 echo 1 > /sys/class/misc/dw-xdata-pcie.<device>/write
+-		or
++
++		or::
++
+ 		 echo 0 > /sys/class/misc/dw-xdata-pcie.<device>/write
+ 
+ 		The user can read the current PCIe link throughput generated
+ 		through this generator in MB/s.
+ 
+-		Usage e.g.
++		Usage e.g.::
++
+ 		 cat /sys/class/misc/dw-xdata-pcie.<device>/write
+ 		 204
+ 
+@@ -34,15 +38,19 @@ Description:	Allows the user to enable the PCIe traffic generator which
+ 
+ 		Write y/1/on to enable, n/0/off to disable
+ 
+-		Usage e.g.
++		Usage e.g.::
++
+ 		 echo 1 > /sys/class/misc/dw-xdata-pcie.<device>/read
+-		or
++
++		or::
++
+ 		 echo 0 > /sys/class/misc/dw-xdata-pcie.<device>/read
+ 
+ 		The user can read the current PCIe link throughput generated
+ 		through this generator in MB/s.
+ 
+-		Usage e.g.
++		Usage e.g.::
++
+ 		 cat /sys/class/misc/dw-xdata-pcie.<device>/read
+ 		 199
  
 -- 
 2.53.0
