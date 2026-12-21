@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875266;
-	b=y37niPsEoI96y5FEo6t1M6oEuZ207RtiXAX+/2NgdigHfNl0f8nLmS2/ZVwfuEWLYami
-	 EyMSr2fnpenwS2c0Tyb2De9OvGdcOwfeJsDoptfkkAjsQgUp8JhQzKRdXZASLfGK+bzz/
-	 FOOJG3NQ3p7aZnC0A+Aa2cJGtC2NMgKLytgk1BB+0t2v4teFPV/a+GjbiYUZ82NRSg65x
-	 kJzDRiVzQtcrRFKdf27qzhLcBvUKY3iWiXavR5mwbkhNNVGIFfsNTSfXUvmi9x5LAxpCv
-	 3S1C06mC32zwIYQG79vQdaGlBvObJA9zIkrTtECFC/9GuyxfGzG4BLOGHRa+byx3lAw==
+	t=1797875267;
+	b=0AqVqVbN0pa0bDaV224j6dt2PewZzB3TCeMktSsyEhvWC6h3XFyPvDDJUkVqAN2k5IRX
+	 s/T6TQluf5gSV0ceYou6m9gsL+aAXKQVEKpCIkJ3KcOf+ZX9Ta4ZIFjPRxHzXaYtWVTpN
+	 Smowv2HlszTOs44TLCaiLO55KnQIcdH6GfcfLLaC73WhCxYW6gNmg3QgsM7Bi6Uhkv3pw
+	 IO2DTG+SbPzxPfXHha65WrYd/L7r4nAu8JoDOagQadPTgKRirHAkE5dB06TRMJu09JEnA
+	 hf4hY9O+Tjq4L0THZLLMgw44G6oYljDXlXcYC8Vti4bw7f6+twlQJPJuRNy8LdDFaVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875266;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875267;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=0spWi6LJJmaF3iqtaxmG48clr+lgMEaQ34rgFXMO2Ec=;
-	b=KHH0JoGHLHyS8SYxthvrqp+P0btG2larelpWBI29OmssIh0ZLxoRFIkYZ39PoQLZBgT+
-	 nrPpoIH728iTuP99/mtVzPZIOtJ0Vl2qhaPoi/ug2B+GjORm2FZ078TqIDoK48wFJjVD/
-	 y6FU6SS0JcAzlix9RCWvls3AmnrYYo91jlHW8SkTjgZPNzoUSfbtOp+WkuAq0hFRvPq3b
-	 u097EVLPBL/+mHaMBpOrmNT26uI7goVQTkOPSHdE22WiM16mzqenLF6ad76FuUwlcGrAE
-	 MtqTLUhmpfRiFFdzvOX9adCAtRW1xXTvXlQsbvRVpx92nPmBO/tCDVziEPB+Kl0e9qA==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=OPBYOS4EnE3LcfF2mTJ6LsqvUcDHvGgkoURycFnSblE=;
+	b=CZEM/QWI4a4Gpi2U9AKbkcY0h5c9lLg7yIQHpDOhaPfa1rIigJ7ivnAMRi6s0em9l64p
+	 UGzZPEqRAo4ZqJ3J7S3ZKWcTe6H/ySH8q5H2uq4r+hzdhhESihQE4CtB9TOkqcFzNz52F
+	 Apuq8ScR3KbC4nfpjPM7SH5u/xXI5n9fkVoIETKjDKZ/NSSMEBvBcltrzcpa+Hebj6dS6
+	 ebC7J0W7mnWIM6SBMBU2CzJlfHoraSGpmUSgvokhQDr5fTJABespCIUJzqX5rHjmz5Kwe
+	 gdacWyLKqrg6HSMIg1Z4mF0wucxZYK63/74cIJeuIyN8bPmD/VdzWAtURrQeYGEU5iA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GsUKTNS/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1kxMN6w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CA30606BA4C;
-	Mon, 21 Dec 2026 17:47:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B82D86196BAD;
+	Mon, 21 Dec 2026 17:47:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsUKTNS/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D22C1F000E4;
-	Mon, 21 Dec 2026 17:47:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1kxMN6w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0B6C1F000D9;
+	Mon, 21 Dec 2026 17:47:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875265;
-	bh=0spWi6LJJmaF3iqtaxmG48clr+lgMEaQ34rgFXMO2Ec=;
+	s=k20260515; t=1797875267;
+	bh=OPBYOS4EnE3LcfF2mTJ6LsqvUcDHvGgkoURycFnSblE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GsUKTNS/C+0qA/+iIhusilkUTmTpptPoFkOWnWWCexP8zuir96rtu3QAaMlHagEN1
-	 Z9n6ivR0O1MIwCVjBEqRSBuM2RWagwCqLaf0Xccu7pquomKO6x1CpFmfminudRODHJ
-	 xQFutOZ3IZ/fG+INbKRSX7SrgiBEnBecefj0oFUEONaNtDJNjX3ZSDHk72OOZ4zvSP
-	 ElMRwSttAZiMbKI0OWwhF4wIxBGjUCX0wN+hmegJ/dK/mxFdhf1FMW8+3CdEVw9h3b
-	 q/Rg+qKP+ZTE3LIOukySekWW/+flTurqG3U9hRnF5H7LdAQzfFF6yVPLOYWflZA1/m
-	 Ff4bv+utaD0+g==
+	b=F1kxMN6wpSrMExevqxRL+/IMCIaLItjocVAeEc39QZeinyrgTEpSrvC4C4+UZfsEL
+	 NVccs//HaqlKHZJbfpFVcIbWeKA53dcU88blSAqZ6zaPvMkCFSF4c5VUVY41eGfZsI
+	 SuAZmSf7csLBJYOLgXiqTKipLZDHBOLIhxZpUV3BXiTAYyHm2g/IgwGLkfYkG40jB1
+	 8LDk0SqTkf3J+aqLgbxLJ1Jsqaay72BzTzi72kFzAQj7CI1JGgUMdYAQr9IhwqV6eU
+	 o3ZfWDlZJe60hCzRP6cn51m+2P1fSs6nuT/2jceD5PAQ+6um6q9zc8W3Q3WsugY8g8
+	 OEYg7R4pXgSog==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Nathan Whitehorn <nwhitehorn@pa.msu.edu>,
-	=?UTF-8?q?Th=C3=A9o=20Lebrun?= <theo.lebrun@bootlin.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Zhang Heng <zhangheng@kylinos.cn>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	nicolas.ferre@microchip.com,
-	claudiu.beznea@microchip.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] net: macb: Poll for link state changes when using the internal PCS.
-Date: Mon, 21 Dec 2026 12:07:22 -0500
-Message-ID: <20261221171316.1184659-1127-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Add fixup for Huawei MateBook X Pro 2019 (MACHR-WX9)
+Date: Mon, 21 Dec 2026 12:07:23 -0500
+Message-ID: <20261221171316.1184659-1128-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,313 +65,318 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Nathan Whitehorn <nwhitehorn@pa.msu.edu>
+From: Zhang Heng <zhangheng@kylinos.cn>
 
-[ Upstream commit 456a389f594a1a46a2913cf082579a9ceec481eb ]
+[ Upstream commit 11bdeb33df051f4c3a8504d78e113e1127f97b63 ]
 
-When used with an offboard transceiver (e.g. an SFP), link state needs
-to be measured at the PCS rather than an onboard PHY. Poll the link
-state when the PCS is active to allow the kernel to detect link state
-changes in this case.
+On the MACHR-WX9 (ALC256, PCI SSID 19e5:3e13) the BIOS pin table
+disables the main speaker pair (pin 0x14), so only the tweeters on
+0x1b play.  Reusing the MACH_WX9 (19e5:3204) pin table restores all
+four speakers.
 
-Signed-off-by: Nathan Whitehorn <nwhitehorn@pa.msu.edu>
-Reviewed-by: Théo Lebrun <theo.lebrun@bootlin.com>
-Link: https://patch.msgid.link/20260922151429.23272-2-nwhitehorn@pa.msu.edu
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Pin 0x19 (headset mic) has broken presence detect on this board: it
+reports "plugged" even with the jack empty, so auto-mic routes capture
+to the empty jack and the internal mic goes silent.  Setting NO_PRESENCE
+on 0x19 (0x04a11140) suppresses the false reading.  Chaining to
+ALC269_FIXUP_HEADSET_MODE then infers headset-mic presence from the
+headphone jack (pin 0x21), whose detection works correctly.
+
+Add ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS with the MACH_WX9 pin table,
+chained to ALC269_FIXUP_HEADSET_MODE, registered for PCI SSID 19e5:3e13.
+
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222126
+Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
+Link: https://patch.msgid.link/20261017095400.350164-1-zhangheng@kylinos.cn
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Linux **v7.3.6** at `1a0388846138` already supports reading in-band
-SGMII link state from the Cadence GEM’s internal PCS. The driver neither
-requests periodic reads nor forwards PCS link-change interrupts to
-phylink. If the physical link comes up after the initial check and no
-PHY event follows, the kernel can leave a working port marked down.
-Commit `456a389f594a` fixes that existing path with one line. It applies
-cleanly, and the patched driver object compiled against this checkout.
-[Driver initialization](/home/sasha/linux-
-cve/drivers/net/ethernet/cadence/macb_main.c:1023) · [Phylink polling
-condition](/home/sasha/linux-cve/drivers/net/phy/phylink.c:979)
+The local tree is v7.3.6. Upstream commit 11bdeb33df051 (in
+next-20261019, not yet in this tree) is a codec quirk for one laptop
+model. It applies cleanly here and was tested on the real machine.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 | **Subsystem** `net: macb:`. **Action** “Poll.” The stated intent
-is to detect link transitions at the internal PCS when an offboard
-transceiver supplies link state. |
-| 1.2 | `Signed-off-by: Nathan Whitehorn <nwhitehorn@pa.msu.edu>` ·
-`Reviewed-by: Théo Lebrun <theo.lebrun@bootlin.com>` · `Link:
-https://patch.msgid.link/20260922151429.23272-2-nwhitehorn@pa.msu.edu` ·
-`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. These are all four
-trailers. There is no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`,
-or stable Cc. |
-| 1.3 | The body describes missed link-state changes with an offboard
-transceiver such as an SFP. It identifies the PCS as the status source
-and polling as the remedy. It gives no affected version, crash trace, or
-reproducer. |
-| 1.4 | This is a functional fix despite the neutral verb. The driver
-already knows how to read link status. The missing operation is
-arranging another read after initialization. [Original submission](https
-://patch.msgid.link/20260922151429.23272-2-nwhitehorn@pa.msu.edu) |
+**Step 1.1** Record: [ALSA: hda/realtek] [verb "Add fixup"] Adds a pin-
+config quirk so the Huawei MateBook X Pro 2019 (MACHR-WX9) plays on all
+four speakers and its internal mic works.
 
-### Phase 2 — Diff
+**Step 1.2** Record:
+- Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222126 (a bug
+  filed by a user)
+- Signed-off-by: Zhang Heng (Kylin, author); Signed-off-by: Takashi Iwai
+  (ALSA maintainer)
+- Link: patch.msgid.link/20261017095400.350164-1-zhangheng@kylinos.cn
+- No Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc: stable tags.
+  That is expected for this review, and the bugzilla shows the reporter
+  tested it.
 
-| Step | Record: |
-|---|---|
-| 2.1 | `drivers/net/ethernet/cadence/macb_main.c`, **+1/−0**, one hunk
-in `macb_mii_probe()`. |
-| 2.2 | Before the change, probe installs the SGMII PCS operations and
-leaves `poll` false. Afterward it sets `bp->phylink_sgmii_pcs.poll =
-true`. Phylink arms its existing timer when this PCS is selected and the
-configured link mode is `MLO_AN_INBAND`. |
-| 2.3 | **Link-state notification bug.** MACB has a status reader but no
-call to `phylink_pcs_change()` or `phylink_mac_change()`. Its existing
-`poll_fixed_state` setting is consumed in fixed-link mode. It does not
-schedule checks for an in-band link. [PCS reader](/home/sasha/linux-
-cve/drivers/net/ethernet/cadence/macb_main.c:573) · [Fixed-link timer
-condition](/home/sasha/linux-cve/drivers/net/phy/phylink.c:2490) |
-| 2.4 | The fix uses the documented PCS flag and existing timer,
-workqueue, and status decoder. The direct cost is a periodic wakeup,
-nominally once per second while polling. Wake-on-LAN is the material
-regression concern, assessed below. [PCS flag](/home/sasha/linux-
-cve/include/linux/phylink.h:482) · [Timer callback](/home/sasha/linux-
-cve/drivers/net/phy/phylink.c:1759) |
+**Step 1.3** Record:
+- **Bug 1:** the BIOS pin table disables the main speaker pair on pin
+  0x14, so only the tweeters on 0x1b play.
+- **Bug 2:** presence detect on the headset-mic pin 0x19 is broken. It
+  reports "plugged" with the jack empty, so auto-mic moves capture to
+  the empty jack and the internal mic goes silent.
+- **Fix:** reuse the MACH_WX9 pin table, set 0x19 to 0x04a11140 (no
+  presence detect), and chain to ALC269_FIXUP_HEADSET_MODE.
+- **Symptoms:** half the speakers missing and a silent internal mic.
 
-### Phase 3 — Git history
+**Step 1.4** Record: this is a plain hardware quirk, not a fix in
+disguise. It fixes broken audio on one laptop model.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame distinguishes two dates. `8876769bf936` introduced the
-separate SGMII PCS object in v5.17. `7f44b2acc5a1` introduced functional
-SGMII in-band status reporting in v7.1, replacing a callback that always
-reported link down. The latter is where the missing notification matters
-for the current implementation. |
-| 3.2 | There is no `Fixes:` target. I checked the status-reader commit
-directly and verified that it is an ancestor of local `HEAD`. |
-| 3.3 | `8fab174b78f7` added fixed-link polling. `d3549e2b4818` added
-SGMII in-band capability reporting, and `348baefbb635` made in-band
-negotiation the SGMII default where applicable. All appear in local
-history. The recent file history also contains TX, PTP, and probe-
-cleanup fixes. |
-| 3.4 | The author-limited Cadence history returned Nathan Whitehorn’s
-polling patch and its 1000BASE-X companion. Local `MAINTAINERS` lists
-reviewer Théo Lebrun as the MACB maintainer and Conor Dooley as
-reviewer. [MACB maintainership](/home/sasha/linux-cve/MAINTAINERS:4304)
-|
-| 3.5 | The candidate is patch **1/2**. Its immediate upstream child,
-`f342b1208f8d`, adds 1000BASE-X selection and autonegotiation support.
-That feature is absent locally. The polling change works independently
-for the SGMII mode this checkout already selects. [Local PCS
-selector](/home/sasha/linux-
-cve/drivers/net/ethernet/cadence/macb_main.c:952) |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list evidence
+**Step 2.1** Record: one file, sound/hda/codecs/realtek/alc269.c,
++20/-0. It adds one enum value, one entry in `alc269_fixups[]` and one
+line in `alc269_fixup_tbl[]`. Scope: a quirk addition in a single file.
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched v6 by patch ID. The retrieved threads cover v1
-through v6. Andrew Lunn requested a separate polling patch and later
-requested clearer wording. Lebrun verified a link interrupt on onboard
-SGMII hardware when unmasked and reviewed the polling approach.
-Whitehorn deferred interrupt handling. V6 was a rebase without
-functional changes. I found no human NAK or stable nomination for the
-final polling patch in those threads. [Lunn’s review](https://lore.kerne
-l.org/netdev/a060301e-24c4-4f83-8720-ddc3936a9352@lunn.ch/) · [Lebrun’s
-review](https://lore.kernel.org/netdev/DKH9MEANKO19.1B5B9Y1V1YEXY@bootli
-n.com/) |
-| 4.2 | `b4 dig -w` identified `netdev`, Lebrun, Dooley, Charles Perry,
-Andrew Lunn, Jakub Kicinski, Paolo Abeni, and Whitehorn. Lebrun supplied
-the candidate’s review trailer. |
-| 4.3 | Whitehorn reported that link transitions went undetected after
-initialization without polling. He reported testing the **series** on
-Microchip PolarFire SoC with copper, fiber, and GPON SFPs. I found no
-independent count of affected users or separate hardware test of patch 1
-on v7.3.6. [Author’s observation](https://lore.kernel.org/netdev/ab0883e
-3-fc15-41f7-a851-07bc4697aa42@pa.msu.edu/) · [Test report](https://lore.
-kernel.org/netdev/20260922151429.23272-1-nwhitehorn@pa.msu.edu/) |
-| 4.4 | Earlier review raised two pertinent questions about patch 1.
-Whitehorn explained that he lacked 10G hardware and had scoped the
-change to the gigabit PCS. He also acknowledged uncertainty about
-polling while Wake-on-LAN is armed. The 1000BASE-X advertisement and
-restart revisions concern patch 2. [Polling review](https://lore.kernel.
-org/netdev/20260818131419.191979-1-pabeni@redhat.com/) · [Author’s respo
-nse](https://lore.kernel.org/netdev/621e5f0f-8fba-4912-8e94-
-825bb70ddcdf@pa.msu.edu/) |
-| 4.5 | Targeted stable-list searches produced no matching discussion.
-Archive requests also returned HTTP errors, so a comprehensive absence
-of prior discussion is **unverified**. This does not affect the
-technical assessment. |
+**Step 2.2** Record:
+- **Enum:** new ID `ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS`.
+- **Fixup table:** an HDA_FIXUP_PINS entry. It is identical to MACH_WX9
+  except 0x19 = 0x04a11140, and it chains to ALC269_FIXUP_HEADSET_MODE.
+- **Quirk table:** SSID 19e5:3e13 now maps to the new fixup. Before,
+  this SSID only matched the vendor-wide entry
+  `SND_PCI_QUIRK_VENDOR(0x19e5, "Huawei Matebook",
+  ALC255_FIXUP_MIC_MUTE_LED)`.
 
-### Phase 5 — Code semantics
+**Step 2.3** Record: category (h), hardware workaround. It corrects the
+BIOS pin table and disables the false jack detect for one PCI SSID.
 
-| Step | Record: |
-|---|---|
-| 5.1 | `macb_mii_probe()` is the only modified function. |
-| 5.2 | `macb_mii_init()` calls it on both its MDIO-bypass and
-registered-bus paths. `macb_probe()` calls `macb_mii_init()` during
-platform-device probe. The assignment runs during initialization.
-[Direct callers](/home/sasha/linux-
-cve/drivers/net/ethernet/cadence/macb_main.c:1125) |
-| 5.3 | `macb_mii_probe()` initializes the PCS objects and calls
-`phylink_create()`. At runtime, the selected callback
-`macb_pcs_get_state()` reads `PCSSTS` and `PCSANLPBASE` and passes both
-to `phylink_mii_c22_pcs_decode_state()`. |
-| 5.4 | Opening the interface reaches `macb_open()` →
-`macb_phylink_connect()` → `phylink_start()`. Initial configuration
-selects the PCS. With the patch, the timer queues `phylink_resolve()`,
-which samples the PCS in active in-band mode and updates carrier on a
-transition. A firmware-configured in-band link can start without a PHY
-handle. Users can observe carrier through sysfs. [Open
-path](/home/sasha/linux-
-cve/drivers/net/ethernet/cadence/macb_main.c:3206) · [PHY connection
-rules](/home/sasha/linux-cve/drivers/net/phy/phylink.c:2303) ·
-[Resolver](/home/sasha/linux-cve/drivers/net/phy/phylink.c:1646) ·
-[Carrier reporting](/home/sasha/linux-cve/net/core/net-sysfs.c:307) |
-| 5.5 | The MediaTek Lynxi PCS uses the same `.poll = true` mechanism.
-Within MACB, the 10GBASE-R interface selects the separate USX PCS and
-reads a different status register. Its behavior is outside this hunk.
-[Lynxi example](/home/sasha/linux-cve/drivers/net/pcs/pcs-mtk-
-lynxi.c:350) · [USX reader](/home/sasha/linux-
-cve/drivers/net/ethernet/cadence/macb_main.c:535) |
+**Step 2.4** Record:
+- The data is obviously correct. The pin values copy the existing
+  MACH_WX9 table, and the 0x100 NO_PRESENCE bit follows the pattern used
+  elsewhere in the file.
+- The chain keeps the mic-mute LED: in this tree
+  ALC269_FIXUP_HEADSET_MODE chains to ALC255_FIXUP_MIC_MUTE_LED (lines
+  4897-4902), so the behaviour the vendor quirk gave before is not lost.
+- Only a machine with PCI SSID 19e5:3e13 can be affected, so regression
+  risk is essentially nil.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 6.1 | Exact local tag **v7.3.6**. The SGMII selector, functional
-status reader, in-band configuration, and phylink polling API are
-present. The driver’s polling assignment is missing. |
-| 6.2 | **Clean apply.** `git apply --check --verbose` accepted the
-upstream diff. I applied it to a temporary copy of this checkout’s
-driver and built `macb_main.o` successfully with the checkout’s x86-64
-build configuration. No backport adjustment was needed. |
-| 6.3 | Targeted local history and source searches found fixed-link
-polling and the in-band status reader. Neither supplies a periodic in-
-band check or a forwarded PCS link interrupt. |
+**Step 3.1** Record: the Huawei entries around the insertion point blame
+to aeeb85f26c3bbe (Takashi Iwai, 2025-07, the codec file split).
+MACH_WX9_PINS goes back to sound/pci/hda/patch_realtek.c (0fbf21c3b36a9
+era). The surrounding code has been stable for a long time.
 
-### Phase 7 — Subsystem
+**Step 3.2** Record: there is no Fixes: tag. It is a quirk for a machine
+that never had one.
 
-| Step | Record: |
-|---|---|
-| 7.1 | **IMPORTANT**, hardware-specific Ethernet connectivity.
-`CONFIG_MACB` builds the Cadence driver and selects PHYLINK.
-[Kconfig](/home/sasha/linux-cve/drivers/net/ethernet/cadence/Kconfig:22)
-|
-| 7.2 | The latest 20 local Cadence changes show active maintenance
-across TX handling, PTP, queue configuration, and probe error paths. |
+**Step 3.3** Record:
+- The local file's recent history is all independent quirk additions.
+- The patch is standalone, not part of a series.
+- The later upstream commit f82a447ceebd1 (MateBook X Pro 2020) cites
+  this fixup as the model for its own. It is a separate quirk, not a fix
+  of this one, and is not needed here.
 
-### Phase 8 — Impact and risk
+**Step 3.4** Record: Zhang Heng regularly sends HDA quirks (e.g.
+e23a825dcd530, 763183f76d6bc). Takashi Iwai, the maintainer, applied
+this one.
 
-| Step | Record: |
-|---|---|
-| 8.1 | The beneficiaries are users of PCS-capable Cadence GEM hardware
-using SGMII in-band status, particularly when no independent PHY event
-prompts another sample. |
-| 8.2 | A link changes after phylink’s initial sample. In the absence of
-another notification, carrier can remain stale until some other event
-schedules resolution. Physical disconnect or reconnect suffices on an
-affected link. I found no evidence of an unprivileged software-only
-trigger or a measured occurrence rate. |
-| 8.3 | **HIGH for availability of the affected port.** In particular, a
-missed recovery can leave carrier down on a usable link. MACB’s link-up
-callback enables RX/TX and wakes the transmit queues. [MAC link-up
-path](/home/sasha/linux-
-cve/drivers/net/ethernet/cadence/macb_main.c:947) |
-| 8.4 | **Benefit outweighs risk.** Normal interface shutdown
-synchronously deletes the timer. The qualification is that
-`macb_suspend()` skips `phylink_stop()` when Wake-on-LAN is enabled.
-Polling adds an opportunity for a link transition to run MAC callbacks
-during that interval. The control flow is verified. An actual wake
-failure is unverified. [Phylink stop](/home/sasha/linux-
-cve/drivers/net/phy/phylink.c:2510) · [MACB suspend](/home/sasha/linux-
-cve/drivers/net/ethernet/cadence/macb_main.c:6149) |
+**Step 3.5** Record: no dependencies. Every symbol it uses already
+exists in this tree: ALC269_FIXUP_HEADSET_MODE (line 4120 enum, 4897
+table) and ALC256_FIXUP_HUAWEI_MACH_WX9_PINS (4234 and 4925).
 
-### Phase 9 — Synthesis
+## Phase 4: Mailing list and bug report
 
-| Step | Record: |
-|---|---|
-| 9.1 | **For backporting:** an existing supported mode can miss carrier
-transitions, the maintainer reviewed the fix, the author reported
-hardware testing of the series, and the exact one-line change applies
-and compiles. **Against:** periodic work on affected ports and the Wake-
-on-LAN interaction. **Unresolved:** standalone v7.3.6 hardware testing,
-Wake-on-LAN results, and field prevalence. |
-| 9.2 | **1. Correct and tested — PASS.** The code uses the existing
-phylink mechanism, with series-level hardware testing and a local object
-build. **2. Real user-visible bug — PASS.** Carrier can remain stale.
-**3. Important issue — PASS.** A usable network port can remain down.
-**4. Small and contained — PASS.** One driver initialization line. **5.
-No new feature or API — PASS.** SGMII status reporting already exists
-locally. **6. Applies locally — PASS.** Exact diff checked and compiled.
-[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:8) |
-| 9.3 | No exception category is needed. This qualifies as a driver
-correctness fix. |
-| 9.4 | Backport `456a389f594a` on its own to the checked-out tree. Its
-benefit here is reliable carrier detection for existing SGMII links. |
+**Step 4.1** Record: `b4 dig -a` found a single revision, v1 on
+2026-10-17, and the committed version is that v1. Takashi replied on
+2026-10-18: "Applied to for-next branch. Thanks." There were no
+objections or NAKs.
 
-### Verification
+**Step 4.2** Record: the ALSA maintainer applied it directly.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the Makefile, HEAD, and exact tag. A path-limited subject
-search located `456a389f594a`. Read the full Git message and compared
-all four trailers with the supplied candidate. |
-| 2 | `git show --numstat` and the full diff confirmed one insertion.
-Inspected the probe, PCS selector, `.poll` definition, timer gates, and
-fixed-link branch. |
-| 3 | Line-limited `git blame`, `git show`, tag snapshots, and `git
-merge-base --is-ancestor` established the PCS-object and status-reader
-history. Path-limited file, author, and subject logs identified related
-commits. Inspected the parent relationship and diff of `f342b1208f8d`. |
-| 4 | The first `b4 dig` received HTTP 503. A retry matched the exact
-patch ID. Ran `b4 dig -a`, `-w`, and `-m`, then read the original, v2,
-and v3–v6 discussions. Direct web and stable-archive requests returned
-access errors or no matches. An initial standalone b4-library query also
-failed without initialized configuration. The configured query recovered
-the series results. Stable-list coverage remains incomplete. |
-| 5 | Semcode was unavailable. Scoped `git grep`, `rg`, and source reads
-traced probe, interface open, PHY attachment, PCS selection, polling,
-resolver work, carrier updates, and PHY notifications. Compared fixed-
-link, USX, and Lynxi behavior. |
-| 6 | Checked local source and history for equivalent fixes. Ran `git
-apply --check`, applied the diff under `/tmp`, and compiled the patched
-`macb_main.o`. Confirmed the tracked driver and phylink sources match
-HEAD. |
-| 7 | Read Cadence Kconfig, Makefile, `MAINTAINERS`, and the latest 20
-path-limited subsystem commits. |
-| 8 | Traced carrier changes to MAC queue and RX/TX control. Inspected
-timer teardown, both suspend branches, and the Wake-on-LAN review. The
-host had no MACB-driven interface for a local cable or wake test. |
-| 9 | Compared those findings with the local stable rules. The
-assessment credits the reported hardware test at series scope and the
-local test at compile scope. |
+**Step 4.3** Record: bugzilla 222126 has 11 comments.
+- The reporter's machine: MACHR-WX9, ALC256, codec SSID 19e5:3223, PCI
+  SSID 19e5:3e13.
+- The reporter tested several variants with a 1 kHz tone recorded
+  through the internal mic and a headset. With only the MACH_WX9 pins,
+  the false "Mic Jack" reading silenced the internal mic.
+- The final patch (attachment 311150) was tested on a 7.0.14 module.
+  Headset mic and internal mic both work, output switches to headphones
+  correctly, and dmesg shows the fixup being picked for SSID 19e5:3e13.
+
+**Step 4.4** Record: standalone patch, no series.
+
+**Step 4.5** Record: I did not search lore/stable for earlier stable
+discussion. A follow-up search upstream for a commit that cites
+11bdeb33df05 as fixed found nothing.
+
+## Phase 5: Code semantics
+
+**Steps 5.1-5.4** Record: no functions change; only data tables do. The
+fixup runs at codec probe through the normal `snd_hda_pick_fixup()` path
+and only when the PCI SSID is 19e5:3e13. It is reached on every boot of
+that laptop.
+
+**Step 5.5** Record: the same pattern (a Huawei pin table plus 0x19
+NO_PRESENCE chained to headset mode) appears in sibling fixups, and
+later upstream in f82a447ceebd1.
+
+## Phase 6: Local tree
+
+**Step 6.1** Record: the driver and every referenced fixup exist in
+v7.3.6. Nothing in the tree matches 0x3e13 or 0x3223 yet, so this
+machine currently gets only the vendor-wide mic-mute-LED quirk and has
+the bug.
+
+**Step 6.2** Record: `git apply --check` against v7.3.6 succeeds. All
+three hunks apply with offsets (-89, -94, -140) and no fuzz or
+conflicts.
+
+**Step 6.3** Record: no earlier or alternative fix for this machine is
+in the tree.
+
+## Phase 7: Subsystem
+
+**Step 7.1** Record: sound/hda Realtek codec driver. PERIPHERAL in
+general, but the most common laptop audio codec family.
+
+**Step 7.2** Record: very active. Quirk additions land constantly and
+routinely go to stable.
+
+## Phase 8: Impact and risk
+
+**Step 8.1** Record: only owners of the Huawei MateBook X Pro 2019 (PCI
+SSID 19e5:3e13) are affected.
+
+**Step 8.2** Record: the bug hits on every boot and needs no special
+trigger.
+
+**Step 8.3** Record: the failure is that two of four speakers are silent
+and the internal mic does not work while the jack is empty. It is a
+functional hardware failure. On the stable-severity scale it is a quirk-
+class hardware enablement fix.
+
+**Step 8.4** Record: benefit is high for the affected users. Risk is
+very low: 20 lines of table data limited to one SSID.
+
+## Phase 9: Synthesis
+
+**Step 9.1**
+
+For backporting:
+- It is a classic codec pin quirk, an explicit exception category for
+  stable.
+- It fixes broken speakers and a silent internal mic on a real laptop.
+- The user who filed the bug tested it on the hardware.
+- The ALSA maintainer applied it.
+- It applies cleanly to v7.3.6 with no prerequisites.
+
+Against: nothing found.
+
+Unresolved: I did not search the stable lore archive for earlier
+discussion.
+
+**Step 9.2**
+1. Obviously correct and tested: PASS. The pin table is copied from an
+   existing fixup, and the bugzilla records hardware testing.
+2. Real bug: PASS. Bugzilla 222126.
+3. Important issue: PASS under the quirk exception. Audio hardware does
+   not work properly.
+4. Small and contained: PASS. +20 lines, one file, one SSID.
+5. No new features or APIs: PASS. A quirk entry only.
+6. Applies to the local tree: PASS. Clean apply verified.
+
+**Step 9.3** Record: hardware quirk/workaround (an audio codec quirk in
+the Realtek driver).
+
+**Step 9.4** Decision: YES.
+
+**Why it matters for stable users:** without this fix, owners of this
+laptop get only the tweeters and lose the internal mic unless they
+override the model by hand. The fix is data-only and limited to one PCI
+SSID, so it cannot affect any other machine. It also keeps the mic-mute
+LED that the vendor-wide quirk provided, because HEADSET_MODE chains to
+MIC_MUTE_LED.
+
+## Verification
+- [Phase 1] Read the commit message of upstream 11bdeb33df051: Closes:
+  bugzilla 222126; SoBs from Zhang Heng and Takashi Iwai.
+- [Phase 2] Diff is +20/-0 in alc269.c: an enum, a fixup entry and a
+  quirk line, with no code logic.
+- [Phase 2] Read lines 4890-4945 locally: ALC269_FIXUP_HEADSET_MODE
+  chains to ALC255_FIXUP_MIC_MUTE_LED, so the LED is kept.
+- [Phase 3] `git blame` on the Huawei quirk lines: aeeb85f26c3bbe
+  (2025-07). The MACH_WX9 lineage goes back to patch_realtek.c.
+- [Phase 3] `git log --grep=11bdeb33df05 origin/master`: no upstream
+  follow-up fixes.
+- [Phase 3] f82a447ceebd1 is a later, separate quirk for a different
+  model and not a prerequisite.
+- [Phase 4] `b4 dig -a`: a single v1 revision, matching what was
+  committed.
+- [Phase 4] Thread mbox: Takashi Iwai, "Applied to for-next branch.
+  Thanks."; no objections.
+- [Phase 4] Bugzilla REST API: the reporter tested attachment 311150 on
+  7.0.14 and both internal and headset mic work; the PCI SSID is
+  19e5:3e13.
+- [Phase 6] `git describe HEAD` gives v7.3.6.
+- [Phase 6] grep: all referenced fixups exist, and no existing entry
+  matches 0x3e13 or 0x3223.
+- [Phase 6] `git apply --check`: all three hunks apply cleanly with
+  offsets.
+- [Phase 6] `git merge-base --is-ancestor`: 11bdeb33df051 is not in
+  HEAD.
+- UNVERIFIED: earlier stable-list discussion of this bug (not searched).
+  It does not affect the decision.
 
 **YES**
 
- drivers/net/ethernet/cadence/macb_main.c | 1 +
- 1 file changed, 1 insertion(+)
+ sound/hda/codecs/realtek/alc269.c | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-diff --git a/drivers/net/ethernet/cadence/macb_main.c b/drivers/net/ethernet/cadence/macb_main.c
-index ab9f6f25cd6a6..f8b16e342a5e2 100644
---- a/drivers/net/ethernet/cadence/macb_main.c
-+++ b/drivers/net/ethernet/cadence/macb_main.c
-@@ -1025,6 +1025,7 @@ static int macb_mii_probe(struct net_device *netdev)
- 	struct macb *bp = netdev_priv(netdev);
- 
- 	bp->phylink_sgmii_pcs.ops = &macb_phylink_pcs_ops;
-+	bp->phylink_sgmii_pcs.poll = true;
- 	bp->phylink_usx_pcs.ops = &macb_phylink_usx_pcs_ops;
- 
- 	bp->phylink_config.dev = &netdev->dev;
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index a9de50430f1c8..d33fd33244981 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -4304,6 +4304,7 @@ enum {
+ 	ALC255_FIXUP_DUMMY_LINEOUT_VERB,
+ 	ALC255_FIXUP_DELL_HEADSET_MIC,
+ 	ALC256_FIXUP_HUAWEI_MACH_WX9_PINS,
++	ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS,
+ 	ALC298_FIXUP_HUAWEI_MBX_STEREO,
+ 	ALC295_FIXUP_HP_X360,
+ 	ALC295_FIXUP_HP_PAVILION_X360,
+@@ -5015,6 +5016,24 @@ static const struct hda_fixup alc269_fixups[] = {
+ 		.chained = true,
+ 		.chain_id = ALC255_FIXUP_MIC_MUTE_LED
+ 	},
++	[ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS] = {
++		.type = HDA_FIXUP_PINS,
++		.v.pins = (const struct hda_pintbl[]) {
++			{0x12, 0x90a60130},
++			{0x13, 0x40000000},
++			{0x14, 0x90170110},
++			{0x18, 0x411111f0},
++			{0x19, 0x04a11140}, /* use as headset mic, without its own jack detect */
++			{0x1a, 0x411111f0},
++			{0x1b, 0x90170112},
++			{0x1d, 0x40759a05},
++			{0x1e, 0x411111f0},
++			{0x21, 0x04211020},
++			{ }
++		},
++		.chained = true,
++		.chain_id = ALC269_FIXUP_HEADSET_MODE
++	},
+ 	[ALC298_FIXUP_HUAWEI_MBX_STEREO] = {
+ 		.type = HDA_FIXUP_FUNC,
+ 		.v.func = alc298_fixup_huawei_mbx_stereo,
+@@ -8618,6 +8637,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x19e5, 0x3204, "Huawei MACH-WX9", ALC256_FIXUP_HUAWEI_MACH_WX9_PINS),
+ 	SND_PCI_QUIRK(0x19e5, 0x320f, "Huawei WRT-WX9 ", ALC256_FIXUP_ASUS_MIC_NO_PRESENCE),
+ 	SND_PCI_QUIRK(0x19e5, 0x3212, "Huawei KLV-WX9 ", ALC256_FIXUP_ACER_HEADSET_MIC),
++	SND_PCI_QUIRK(0x19e5, 0x3e13, "Huawei MACHR-WX9", ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS),
+ 	SND_PCI_QUIRK(0x1a58, 0x2023, "Razer Blade 16 (2025)",
+ 		      ALC298_FIXUP_RAZER_BLADE16_2025_PINS),
+ 	SND_PCI_QUIRK(0x1a58, 0x300e, "Razer Blade 16 (2025)",
 -- 
 2.53.0
 
