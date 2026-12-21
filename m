@@ -1,64 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874261;
-	b=N527qIUDVyaipZ0YzJ2nE6EEwOFi1riqYmzzKtuzDsz1RJcaO6YPx5h6deI4ntmIPAaE
-	 eP3yebMNXatSHJNo2XafqA0aifW3YWseqdhGtIc/9f9/JF24czZAJ2pBdMF2C9mVqebXa
-	 GGCGBRGqljdsGq8Tsak8efGwq8TXjOa219I+OngdCuZ6aQ1PDdM1Up9VQ0GxtwykZFQKi
-	 3FEIzlVeOFPEAi0JotfwYzdz2LgxTnLzKzUY7IC6p40ihvR9v5WQH1MzcrtG6Y+Z3q83l
-	 b20ABgF+yUFD+2SuMShOwiUVkkzoR0txP5YUyhLKZilo9tVLJ7B/ClNpzp9K1evdoPQ==
+	t=1797874264;
+	b=rYaHOGjoXNlI25cRxeL0cTMbZRtRTfXE0wLwXmDQLN8erz9zo+XvEqZkTfM2GuA1mvmt
+	 /ZIaRb//DmWBq/WwNismypSKG61ce3kQANEPV6LgWRNSQTeR1Xj0ZZAYoHOWcgw1GW3dh
+	 JC4jpHHIGvfzZzytw2125X00AqHi1leXW0L78HFIrzc+WxwmqS4Bv07tNVZT0WsWqsksT
+	 FE6qQx2UBSOfSjYuTp56rBvOzD1wbyMYsbJjLlAmhq1hbyoAnVcv6DuCBrC8H+6x8LoTl
+	 3Qe/XqorCQrbWsz48TS2QF0aIy+c8TNheeRnlYLtwNWjoqIzhP+/6BvuQN2OgVfY1FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874261;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874264;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=oUsSPAyZfaelTRNBtr6Uz29vg61OMhdAEaKukCV70aM=;
-	b=dN5rgQb9t0KtZzoPzbPAPpjhNG64x5vDwyXINcS7gL2j3KCzON3UYD84utl6xWfogRnY
-	 0jCfExBjIQJwTiweI0vn0Gvo5xTVBIPLnqAf6MJuRdzflM+tYHjFJHQxCDarccM0VYreI
-	 zUV0mkHKVkW7VwV9tm1ActwxMQHdidJ921+Qf5XFs81qNdrV3Z7/Udt0p/qj5VfpTi4mP
-	 pnmZBhMyreeE0qlLgv2v65lb8j/4Q+22eEJaNva91uiUt0O3RXDGDRxhKSGwPIDZtslEo
-	 yNE26dJXpSrWePUUzhwg8mxCRkeI1vUG4mXKZ2m8ZcrIKhRT791cmPnNt+HaMuS+/XQ==
+	bh=8uqZEh2v98pxqgR24sbd4JCtzA0jYdp7kJPWIFr6F8w=;
+	b=3n6aoNdQd5dC/+P++7MPdQfn+RAQJUzGAwIi1eHG0lbMHFw8ewtWhBRDZ5sdChRgVz3f
+	 UtSyMv1m3E4nF7M4VCQmlzviHIJ3YQkl9cL56tQi9q87X3glrHgyZcIKBSbNEdzU/xIPj
+	 sxoO94g8imRsGtxSS+r4AG2JDntsfUzleYaz1g8VY+IVB6wA5zo2bYlYljgjzP+3snMYV
+	 WDyl4llZR4BUioPRRGO4+w7+NKXncdnYcciZcfjjUtUQlakig5BErTsYox9LxAGPP9Apt
+	 INezw4Qq9c76AEtLZuu5/kXP1YZlMwe+kXFA9j/JGR3Lj+6VAMokT8yEfZByoqN2UYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=excRpf2e;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="G/iRGC1G";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 435C060FF256;
-	Mon, 21 Dec 2026 17:31:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1323760FF26F;
+	Mon, 21 Dec 2026 17:31:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=excRpf2e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97E7D1F000DA;
-	Mon, 21 Dec 2026 17:30:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G/iRGC1G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 067CB1F000D9;
+	Mon, 21 Dec 2026 17:31:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874261;
-	bh=oUsSPAyZfaelTRNBtr6Uz29vg61OMhdAEaKukCV70aM=;
+	s=k20260515; t=1797874263;
+	bh=8uqZEh2v98pxqgR24sbd4JCtzA0jYdp7kJPWIFr6F8w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=excRpf2eR7hi4IcPzrV6LfmDPDkVQs8hTtbGUnHpayyLdkKn3QH5TthW/2oNdz6Rz
-	 WFWCfXhlaS5dRI3ezZ7YhXG36KZ7LdzFkO3PV5819aPQ3+F2oP0pk+BCcfosFw2erz
-	 cJ+F5iFNTyKOazysXkBBcz/SYshl7ApcDwM86CcPkwtjwdOfVniX5iNA5elT5Yir2E
-	 DacfhzdFK7LBUsaThvzyQrTOcUOOXoMPGwiGQ//RKlj7HdDWBcTYd1Q1JTbEYwdhzR
-	 OIgvjoliND2qEjREIK5RlHjJr681KJxFhBx8BeC+GLJJnBjEeChsLAFn21HagnSqm2
-	 xqnfa6o1k2TDw==
+	b=G/iRGC1Gg7mnnpueyzaycfPXCM8A3mLnMtNr9QSQSynTf89GCxoEf/GeZBn+cYld6
+	 8XLlE7Ido8Lwi1vxyT+ASfzCYBWz8n4zRh9Y6ikZeQGnaU+V1OtzNA6bHPx3cFfB9g
+	 6yjuXhDRggMtZnfa+m6sf7cSp0+Sc0fp7m8dLzN+8GMeRNeN+cfQiQnpdncmhzt85b
+	 mAIoC9jEEKRhNUzi44LS0k40udYtQSEaNwuxeLuqmm15Zl7hUnr7Rs2mhFpHO4Elq6
+	 VR9Ypaq15V2/UOAkAzWdEhT9xUhLuIiGQ+ajWieA4AAoyy1R32s95Vvo9Y4rUTbWZN
+	 VMU8WO8+kLGlA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Ranjan Kumar <ranjan.kumar@broadcom.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Chandrakanth Patil <chandrakanth.patil@broadcom.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	james.schulman@cirrus.com,
-	david.rhodes@cirrus.com,
-	tanureal@opensource.cirrus.com,
-	rf@opensource.cirrus.com,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
-	patches@opensource.cirrus.com,
+	sathya.prakash@broadcom.com,
+	kashyap.desai@broadcom.com,
+	sumit.saxena@broadcom.com,
+	sreekanth.reddy@broadcom.com,
+	jejb@linux.ibm.com,
+	martin.petersen@oracle.com,
+	mpi3mr-linuxdrv.pdl@broadcom.com,
+	linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: cs42l56: Fix beep input device leak on card re-bind
-Date: Mon, 21 Dec 2026 11:58:03 -0500
-Message-ID: <20261221171316.1184659-568-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] scsi: mpi3mr: Fix SAS PHY cleanup in host addition error paths
+Date: Mon, 21 Dec 2026 11:58:04 -0500
+Message-ID: <20261221171316.1184659-569-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,357 +78,441 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Ranjan Kumar <ranjan.kumar@broadcom.com>
 
-[ Upstream commit c5907dcc13ad09c577534ad4ecacce4ba482156e ]
+[ Upstream commit c90693e02d10e9318f2f7cc480e9b05430628738 ]
 
-cs42l56 allocates its beep input device with devm_input_allocate_device()
-from the ASoC component probe, but the associated devres cleanup is tied
-to the underlying I2C device, while cs42l56_free_beep() on the component
-remove path only clears the cs42l56->beep pointer.
+When adding a SAS host, the driver allocates a PHY array and subsequently
+creates individual SAS PHYs. If a later step fails, the error path exits
+without cleaning up previously allocated resources, resulting in leaks of
+both the PHY array and any registered SAS PHYs.
 
-The input device is only leaked when the sound card is unregistered and
-re-registered while the I2C device stays bound. On that path the
-component probe runs again and allocates and registers a new input
-device every time, leaking the previous one and its sysfs/input node.
+Additionally, the return value of mpi3mr_add_host_phy() was being ignored.
+If it failed, mr_sas_phy->phy would be left as NULL, which could later lead
+to a NULL pointer dereference in mpi3mr_sas_port_add() when the attached
+device triggers a device addition event.
 
-Allocate the beep device with input_allocate_device() and pair it with
-the component lifecycle: input_free_device() on registration failure and
-input_unregister_device() in cs42l56_free_beep().
+Add a dedicated cleanup path that deletes any successfully created SAS PHYs
+and frees the PHY array before returning from initialization failure
+paths. Also, check the return value of mpi3mr_add_host_phy() and jump to
+the cleanup path on failure.
 
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Link: https://patch.msgid.link/20260913101531.2787654-7-chancel.liu@oss.nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/20260626114109.43685-1-ranjan.kumar@broadcom.com?part=9
+Co-developed-by: Chandrakanth Patil <chandrakanth.patil@broadcom.com>
+Signed-off-by: Chandrakanth Patil <chandrakanth.patil@broadcom.com>
+Signed-off-by: Ranjan Kumar <ranjan.kumar@broadcom.com>
+Link: https://patch.msgid.link/20260916082705.44712-10-ranjan.kumar@broadcom.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `c5907dcc13ad` to the checked-out **v7.3.6** tree, with one
-teardown adjustment. Each successful card re-bind leaves another
-registered CS42L56 beep input device behind while the I²C driver stays
-bound. The commit fixes that ownership error. On this tree,
-`input_unregister_device()` can itself invoke the codec’s event
-callback, so the final `cancel_work_sync()` belongs **after**
-unregister. The adjusted patch applies cleanly and the driver object
-compiles. [Adjusted v7.3.6
-backport](/tmp/cs42l56-review.re9Jw0Dv/cs42l56-v7.3.6.patch)
+Backport `c90693e02d10` to the checked-out **v7.3.6** tree. A failed PHY
+registration can leave the driver with a matching SAS address and a NULL
+PHY pointer. Device discovery can then pass that pointer to
+`sas_port_add_phy()`, which dereferences it. The patch applies cleanly,
+the patched transport object compiles, and the cleanup passed isolated
+tests at 19 failure positions. [Local host-add code](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_transport.c:1203) · [SAS transport
+dereference](/home/sasha/linux-
+cve/drivers/scsi/scsi_transport_sas.c:1131)
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `ASoC: cs42l56`. Action `Fix`. The stated
-intent is to release the beep input device when the sound card unbinds.
-|
-| 1.2 Tags | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>`, `Link:
-https://patch.msgid.link/20260913101531.2787654-7-
-chancel.liu@oss.nxp.com`, `Signed-off-by: Mark Brown
-<broonie@kernel.org>`. These are the complete commit trailers. Charles
-Keepax’s review appears separately in the thread. |
-| 1.3 Body | Component probe registers an input device whose managed
-cleanup belongs to the underlying I²C device. Component removal drops
-the driver’s pointer. The next probe registers another device, leaving
-the old input device and its sysfs entry visible. The message specifies
-the lifecycle condition and gives no affected release, crash trace, or
-user count. |
-| 1.4 Hidden fix | The leak is explicit. The early return also fixes a
-separate error path. Previously, failed input registration cleared
-`beep` and then proceeded to create a writable attribute whose store
-callback uses that pointer. [Local driver](/home/sasha/linux-
-cve/sound/soc/codecs/cs42l56.c:1056) |
+| 1.1 | Subsystem `scsi: mpi3mr`. Action `Fix`. The stated intent is to
+unwind partially initialized SAS host PHYs. |
+| 1.2 | `Reported-by` Sashiko `<sashiko-bot@kernel.org>`. `Co-developed-
+by` Chandrakanth Patil `<chandrakanth.patil@broadcom.com>`. `Signed-off-
+by` Chandrakanth Patil `<chandrakanth.patil@broadcom.com>`, Ranjan Kumar
+`<ranjan.kumar@broadcom.com>`, and Martin K. Petersen (Oracle)
+`<mkp@kernel.org>`. The remaining trailers are the [Closes report](https
+://sashiko.dev/#/patchset/20260626114109.43685-1-
+ranjan.kumar@broadcom.com?part=9) and [Link submission](https://patch.ms
+gid.link/20260916082705.44712-10-ranjan.kumar@broadcom.com). No `Fixes`,
+`Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc` appears. |
+| 1.3 | The author describes two failures. Initialization errors retain
+the array and previously registered PHYs. Ignoring an individual
+registration failure also allows discovery to consume an incomplete
+entry. The message supplies no affected version, crash trace, or
+observed incident count. |
+| 1.4 | This is an explicit bug fix. The cleanup also restores retry
+behavior because both host-add callers use `num_phys == 0` to decide
+whether initialization is needed. |
 
 ### Phase 2 — Diff analysis
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `sound/soc/codecs/cs42l56.c`, **7 insertions
-and 2 deletions**. Three hunks affect `cs42l56_init_beep()` and
-`cs42l56_free_beep()`. |
-| 2.2 Hunk behavior | **Allocation:** component probe takes explicit
-ownership with `input_allocate_device()`. **Registration failure:** it
-calls `input_free_device()`, clears the pointer, and returns before
-publishing `beep`. **Removal:** it unregisters a successfully registered
-device and clears the pointer. |
-| 2.3 Mechanism | This is a resource-lifetime mismatch. The local input
-core documents both sides of the fix. Failed registration requires
-`input_free_device()`. Successful registration pairs with
-`input_unregister_device()`, which disconnects handlers and drops the
-device reference. [Input core](/home/sasha/linux-
-cve/drivers/input/input.c:2363) |
-| 2.4 Quality and risk | The ownership change is surgical. The submitted
-removal hunk retains an ordering problem. Disconnecting an open evdev
-handler can close the input device. On last close, the input core can
-turn off active sound feedback through the codec callback, which queues
-`beep_work`. The submitted patch has already cancelled that work. The
-adjusted backport unregisters first and then drains work inside the
-`beep` guard. That guard also avoids cancelling uninitialized work if
-allocation failed before `INIT_WORK()`. [evdev
-cleanup](/home/sasha/linux-cve/drivers/input/evdev.c:1323) · [Input
-last-close path](/home/sasha/linux-cve/drivers/input/input.c:707) ·
-[Codec event callback](/home/sasha/linux-
-cve/sound/soc/codecs/cs42l56.c:1031) |
+| 2.1 | One file, `drivers/scsi/mpi3mr/mpi3mr_transport.c`. One
+function, `mpi3mr_sas_host_add()`. The Git diff has five hunks, with 23
+insertions and 10 deletions. |
+| 2.2 | **Hunk 1** clears the temporary page pointer after its first
+free, so PHY-array allocation failure can safely use the common exit.
+**Hunk 2** unwinds the array if allocating or reading the full I/O-unit
+page fails. **Hunk 3** also unwinds on a PHY-page read error or
+unsuccessful firmware status. **Hunk 4** covers HBA-port allocation
+failure, checks the previously ignored PHY-add result, and unwinds on
+either device-page failure. **Hunk 5** sends success past the rollback
+and gives failure one path to delete registered PHYs, free the array,
+clear its pointer, and zero the count. |
+| 2.3 | The bug combines incomplete initialization rollback with an
+unchecked return value. `mpi3mr_add_host_phy()` can populate the remote
+identity before `sas_phy_add()` fails. It stores `mr_sas_phy->phy` only
+after registration succeeds. [PHY registration
+helper](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_transport.c:881) |
+| 2.4 | The cleanup respects ownership. The array is zero-initialized,
+so skipped or failed entries have no PHY to delete. The helper frees its
+own unregistered PHY on error. The new loop uses `sas_phy_delete()` only
+for successfully registered PHYs, before this discovery path attaches
+them to a port. [SAS PHY ownership functions](/home/sasha/linux-
+cve/drivers/scsi/scsi_transport_sas.c:776) |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Origin | `272b5edd3b8f` introduced the driver with managed
-allocation and pointer-only cleanup. It is absent from `v3.15`, present
-in `v3.16-rc1` and `v3.16`, and an ancestor of local `HEAD`.
-`e48f7466f9d9` later converted the codec callbacks to component
-callbacks and preserved the mismatch. |
-| 3.2 Fixes target | The commit has no `Fixes:` trailer. Blame, the
-original driver source, and ancestry establish the origin independently.
+| 3.1 | Blame and the introducing diff identify `42fc9fee116f`, “scsi:
+mpi3mr: Add helper functions to manage device's port.” It introduced
+both the unchecked call and the incomplete exit. Ancestry places it
+after v6.0 and in v6.1-rc1, v6.1, and local `HEAD`. Its first mainline
+release was v6.1. |
+| 3.2 | There is no `Fixes` trailer to follow. I verified the blame-
+derived origin directly with `git show` and ancestry checks. |
+| 3.3 | The preceding series commit, `29e3f0856e85`, changes port
+allocation and registration in `mpi3mr_sas_port_add()`. It does not
+change host addition. Recent local fixes cover port allocation, target
+references, and link-update bounds. |
+| 3.4 | Ranjan Kumar is a recurring contributor. The ten path-limited
+author entries include `31693fbbfa21` on invalid I/O completion and
+`c273c14b0294` on SAS link rate. The driver’s `MAINTAINERS` entry lists
+other maintainers. SCSI maintainer Martin K. Petersen signed and
+committed this change. [Driver maintainers](/home/sasha/linux-
+cve/MAINTAINERS:5515) · [SCSI maintainers](/home/sasha/linux-
+cve/MAINTAINERS:24586) |
+| 3.5 | No prerequisite backport was identified. The complete local
+host-add function matches the candidate parent’s function byte for byte,
+and the required SAS transport helpers exist locally. |
+
+### Phase 4 — Mailing list and reporter
+
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the upstream diff to v5 patch 09/10. The
+archive contains v1 through v5. In v1, Sashiko flagged the ignored
+helper return. V2 added the check. V2 through v5 have the same patch ID.
+V5 was the latest matching submission found. I found no patch-specific
+NAK or stable nomination in the retrieved discussion. [Review
+reply](https://lore.kernel.org/linux-
+scsi/20260626121614.319A51F000E9@smtp.kernel.org/) · [V5 submission](htt
+ps://patch.msgid.link/20260916082705.44712-10-ranjan.kumar@broadcom.com)
 |
-| 3.3 Related history | Recent local changes `0271b41b4426` and
-`203436d2aeb7` change mixer controls. Neither changes beep ownership.
-The candidate is patch 6/6 of a codec cleanup series. |
-| 3.4 Author | Chancel Liu has multiple earlier ASoC contributions,
-including `de27e0cadcce` and `d091132889c1`. Mark Brown, the second
-signatory, is listed as an ASoC maintainer.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:25662) |
-| 3.5 Prerequisites | The other five series patches touch other codec
-drivers. The input APIs and component callbacks needed by this patch
-exist locally. The source comparison, clean application, and object
-build establish that it can be backported independently. |
+| 4.2 | `b4 dig -w` lists `linux-scsi`, Martin Petersen, driver
+maintainer Sathya Prakash, Chandrakanth Patil, Ranjan Kumar, two Google
+recipients, and Sashiko. Petersen’s sign-off is verified. The commit
+contains no formal review or testing trailer. |
+| 4.3 | Sashiko rated the unchecked return **High** and explained how a
+matching address survives failed registration. This was an automated
+code review. No hardware crash trace or affected-user count was
+verified. [Reporter’s analysis](https://sashiko.dev/#/patchset/202606261
+14109.43685-1-ranjan.kumar@broadcom.com?part=9) |
+| 4.4 | The v5 cover letter records the PHY return check as a change
+since v1. Patch 08 concerns port registration, and patch 10 updates the
+driver version. Neither is needed to apply or compile patch 09 here.
+[Series cover letter](https://lore.kernel.org/linux-
+scsi/20260916082705.44712-1-ranjan.kumar@broadcom.com/) |
+| 4.5 | Stable-list archive searches for the subject and
+`mpi3mr_add_host_phy` returned no matching discussion. No stable-
+specific objection or endorsement was verified. |
 
-### Phase 4 — Mailing list and reports
-
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID.
-Its revision search found v1, patch 6/6. Charles Keepax replied with
-`Reviewed-by`, and Mark Brown acknowledged applying the series to his
-ASoC tree. The retrieved thread contained no objection, revision
-request, or stable nomination for this patch. [Original submission and
-thread](https://lore.kernel.org/linux-
-sound/20260913101531.2787654-7-chancel.liu@oss.nxp.com/T/) |
-| 4.2 Review coverage | `b4 dig -w` confirmed recipients included ASoC
-maintainers Liam Girdwood and Mark Brown, Cirrus maintainers David
-Rhodes and Richard Fitzgerald, Charles Keepax, and the Cirrus, `linux-
-sound`, and `linux-kernel` lists. Keepax supplied the explicit review of
-patch 6/6. |
-| 4.3 Report and testing | The cover letter reports verification on
-**WM8962** and identifies CS42L56 as having the same beep-device
-pattern. I found no CS42L56 hardware test, independent user report, or
-affected-user count in the thread. The notifier warning in the cover
-letter concerns other patches. [Series cover
-letter](https://lore.kernel.org/linux-
-sound/20260913101531.2787654-1-chancel.liu@oss.nxp.com/) |
-| 4.4 Series context | Patch 1 covers WM8962 notifier and beep
-lifetimes, patches 2–4 cover other codecs’ regulator notifiers, and
-patch 5 applies the parallel beep fix to CS42L52. Patch 6 shares no code
-dependency with them. |
-| 4.5 Stable history | Scoped stable-list searches returned no matching
-discussion. The retrieved sound-list thread gives no stable-specific
-endorsement or objection. |
-
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | Only `cs42l56_init_beep()` and `cs42l56_free_beep()`
-change. |
-| 5.2 Callers | Their only direct callers are `cs42l56_probe()` and
-`cs42l56_remove()`, respectively. The codec registers these as ASoC
-component callbacks. [Callback table](/home/sasha/linux-
-cve/sound/soc/codecs/cs42l56.c:1123) |
-| 5.3 Callees | Initialization allocates the input device, initializes
-work, registers the device, and creates the codec’s `beep` attribute.
-Removal deletes the attribute, drains work, and disables the hardware
-beep. The patch adds explicit input-device release on both the failed-
-registration and successful-registration paths. |
-| 5.4 Reachability | Card registration reaches `snd_soc_bind_card()`,
-link-component probe, and the codec probe callback. Card unregistration
-reaches `snd_soc_unbind_card()`, `soc_cleanup_card_resources()`, link-
-component removal, and the codec remove callback. The I²C probe
-separately registers the component against `&i2c_client->dev`. Card
-removal therefore runs the codec callback without requiring I²C detach.
-[ASoC card cleanup](/home/sasha/linux-cve/sound/soc/soc-core.c:1944) ·
-[I²C registration](/home/sasha/linux-
-cve/sound/soc/codecs/cs42l56.c:1326) |
-| 5.5 Siblings | Local `cs42l52.c` and `wm8962.c` also pair managed beep
-allocation with pointer-only component cleanup. Their separate upstream
-fixes are `115a5655bcbb` and `b9e5343ba72a`. |
+| 5.1 | The only modified function is `mpi3mr_sas_host_add()`. |
+| 5.2 | It has two direct callers. `mpi3mr_fwevt_bh()` calls it during
+SAS device-added event handling.
+`mpi3mr_report_tgtdev_to_sas_transport()` calls it while exposing a
+SAS/SATA target. Both choose host addition when the PHY count is zero.
+[Firmware event caller](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_os.c:2181) · [Target-reporting
+caller](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_transport.c:2373) |
+| 5.3 | Host addition reads firmware configuration pages, looks up or
+allocates HBA ports, and calls `mpi3mr_add_host_phy()`. The latter
+allocates, identifies, and registers each transport PHY. HBA-port
+entries have a separate adapter-owned list and teardown, so rolling back
+the PHY array preserves that ownership. [HBA-port
+allocation](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_transport.c:1021) · [Adapter
+teardown](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_os.c:5804) |
+| 5.4 | The verified path runs from the firmware event worker through
+target reporting to `mpi3mr_sas_port_add()`. That function selects a PHY
+by remote SAS address and HBA port, then passes its stored pointer to
+`sas_port_add_phy()`. The transport reads `phy->port_siblings`. A failed
+registration can therefore cause a kernel NULL dereference during
+ordinary device discovery. Direct unprivileged syscall reachability was
+not established. [Port matching](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_transport.c:1391) · [Pointer passed to
+transport](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_transport.c:1458) |
+| 5.5 | The sibling expander-add path already checks
+`mpi3mr_add_expander_phy()` and aborts on failure. It provides a local
+precedent for treating an individual PHY-add failure as initialization
+failure. [Expander path](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_transport.c:2175) |
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to this checkout
 
 | Step | Record: |
 |---|---|
-| 6.1 Tree and affected code | `git describe HEAD` returned
-**`v7.3.6`**, at `1a0388846138`. The checked-out source contains both
-the managed allocation and pointer-only cleanup.
-[Allocation](/home/sasha/linux-cve/sound/soc/codecs/cs42l56.c:1079) ·
-[Removal](/home/sasha/linux-cve/sound/soc/codecs/cs42l56.c:1111) |
-| 6.2 Backport difficulty | `git apply --check --verbose` accepted all
-three upstream hunks with a one-line offset. The teardown adjustment is
-for correctness on this input core. The adjusted patch also passed `git
-apply --check`. Both forms compiled as driver objects against this
-checkout’s prepared v7.3.6 headers. |
-| 6.3 Equivalent fix | The local file history and the live function
-bodies show no equivalent cleanup. The driver differences from the
-candidate’s parent are confined to two unrelated mixer controls. |
+| 6.1 | `git describe HEAD` returned `v7.3.6`, at `1a0388846138`. The
+unchecked registration and incomplete cleanup are present. The old code
+leaves `num_phys` nonzero after several failure exits, so subsequent
+discovery chooses refresh even though initialization failed. [Local
+failure paths](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_transport.c:1230) |
+| 6.2 | `git apply --check --verbose` passed. I applied the exact diff
+to a temporary copy of the local file and compiled `mpi3mr_transport.o`
+against this checkout’s prepared headers. No adjustment was required. |
+| 6.3 | `dba9e2181ca5` checks the **port** allocation result,
+`419d129f970a` balances a target reference, and `8547adf82802` bounds-
+checks the PHY index on link updates. All three address distinct
+conditions. None checks host PHY registration or rolls back host
+initialization. |
 
 ### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL**, hardware-specific ASoC codec driver.
-The change affects the CS42L56 beep input interface. |
-| 7.2 Activity | The local 20-commit codec history includes recent
-power-management, GPIO, channel-count, and mixer fixes. The beep
-ownership pattern itself dates to the original driver. |
+| 7.1 | **IMPORTANT, driver-specific.** The code serves Broadcom MPI3
+storage controllers. `CONFIG_SCSI_MPI3MR` depends on PCI and SCSI and
+selects SAS transport attributes. The checked-out `.config` disables the
+driver. The source-tree fix applies to configurations that enable it.
+[Driver Kconfig](/home/sasha/linux-cve/drivers/scsi/mpi3mr/Kconfig:3) |
+| 7.2 | The last 20 local driver history entries show active
+maintenance, including firmware-event lifetime, PCI recovery, target-
+reference, and PHY bounds fixes. Blame establishes that this particular
+defect predates that recent work. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Affected users | Systems using a CS42L56 codec with
-`CONFIG_SND_SOC_CS42L56`, which depends on I²C and input support. A
-successful evdev attachment also exposes an `eventN` node for each
-registered device. [Kconfig](/home/sasha/linux-
-cve/sound/soc/codecs/Kconfig:1027) · [evdev
-registration](/home/sasha/linux-cve/drivers/input/evdev.c:1341) |
-| 8.2 Trigger | A sound-card unbind and re-bind while the codec’s I²C
-driver remains bound. Each successful cycle adds one stale registration.
-The driver-core manual bind/unbind attributes are owner-write-only
-(`0200`). I found no evidence of an ordinary unprivileged re-bind path
-or a measured field frequency. [Driver core](/home/sasha/linux-
-cve/drivers/base/bus.c:235) |
-| 8.3 Severity | **MEDIUM** for the verified failure. Kernel input
-devices and user-visible entries accumulate across re-binds until the
-I²C owner releases its resources. The registration-failure path can also
-publish an unusable attribute. No CS42L56 crash or system-wide
-exhaustion was verified. |
-| 8.4 Benefit and risk | The benefit is concrete for affected systems:
-component removal releases each device it created. Regression risk is
-low with the adjusted ordering. The fix stays within two codec helpers,
-follows the input API’s ownership contract, and drains callbacks before
-teardown completes. Hardware validation on this codec remains
-outstanding. |
+| 8.1 | Affected users run `mpi3mr` with SAS transport enabled and
+encounter SAS host discovery. |
+| 8.2 | The trigger is a failed allocation, firmware query, firmware
+status, or PHY registration during host initialization. The NULL-
+dereference path additionally requires discovery to match the incomplete
+entry. Trigger frequency and direct unprivileged control are unverified.
+|
+| 8.3 | **CRITICAL potential failure** under the requested scale: a
+kernel oops during storage discovery. The lesser failure is retained
+resources and an incomplete host treated as initialized. Normal adapter
+removal has cleanup for both SAS children and the array, so the evidence
+supports retention after failed initialization without requiring a
+permanent leak across unload. [Host teardown](/home/sasha/linux-
+cve/drivers/scsi/scsi_transport_sas.c:344) · [Array
+teardown](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_os.c:5813) |
+| 8.4 | **High benefit for affected systems, low backport risk.** The
+patch prevents discovery from using a failed PHY and permits a later
+initialization attempt. The change is confined to host setup. An
+isolated test of the exact patched function verified rollback and
+successful retry at all 19 tested failure positions, as well as normal
+success and both optional enclosure-query failures. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Synthesis and stable rules
 
-**9.1 Record:** The evidence for backporting is the repeatable ownership
-imbalance visible in local code, the stale user-visible devices, the
-independent review, and the small standalone fix. The limiting evidence
-is the hardware-specific trigger and the lack of a CS42L56 hardware run.
-The material concern with the submitted diff is the teardown ordering.
-The linked backport addresses it.
+| Step | Record: |
+|---|---|
+| 9.1 | **For backporting:** verified local defect, concrete NULL
+dereference, correct ownership pairing, restored retry behavior, clean
+application, successful compilation, and passing cleanup tests.
+**Limitations:** hardware-specific error path, with field incidence and
+physical-controller testing unverified. |
+| 9.2 | The six requested criteria are assessed below against the [local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8). |
+| 9.3 | No exception category is needed. This qualifies as an ordinary
+driver correctness and crash fix. |
+| 9.4 | The verified discovery failure and the tested, self-contained
+rollback support backporting the candidate as written to v7.3.6. |
 
-**9.2 Record:** Stable criteria for the recommended local backport,
-checked against the [local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:6).
-
-| Criterion | Result | Evidence |
+| Stable criterion | Result | Evidence |
 |---|---|---|
-| 1. Obviously correct and tested | PASS for the adjusted backport |
-Allocation and release follow the input contract. Unregister precedes
-the final work drain. The object build and mocked lifecycle tests
-passed. The only reported hardware test was on WM8962. |
-| 2. Real bug affecting users | PASS | Card teardown leaves a registered
-input device and its visible entry behind. |
-| 3. Important issue | PASS | Repeated re-bind causes cumulative kernel
-resource leakage and stale input interfaces. |
-| 4. Small and contained | PASS | Upstream is +7/−2. The adjusted
-backport is +8/−3 in the same two helpers. |
-| 5. No new feature or API | PASS | The patch corrects ownership of the
-existing beep interface. |
-| 6. Applies to this tree | PASS | Both forms passed application checks
-and compiled as v7.3.6 driver objects. |
-
-**9.3 Record:** No exception category applies. This qualifies as a
-resource-leak fix.
-
-**9.4 Record:** Include the ownership fix in this tree with input
-unregistration before the final work cancellation.
+| 1. Obviously correct and tested | PASS | Ownership verified in both
+driver and transport. Patched object compiled. Exact function passed
+isolated cleanup and retry tests with mocked firmware and PHY
+operations. |
+| 2. Fixes a real bug affecting users | PASS | Failed registration can
+leave a discoverable entry with a NULL transport PHY. |
+| 3. Important issue | PASS | The storage discovery path can dereference
+NULL in kernel context. |
+| 4. Small and contained | PASS | One function, +23/−10, 92 source lines
+including normal diff context. |
+| 5. No new feature or API | PASS | The function signature and
+interfaces are unchanged. The change handles initialization failures. |
+| 6. Applies to the local tree | PASS | Clean dry-run and successful
+build of the patched local source. |
 
 ### Verification
 
-- **Phase 1:** Checked the repository root, release, HEAD, and matching
-  project-memory location. No matching memory index existed. A path-
-  limited subject search located the exact upstream commit on
-  `origin/master`. `git show` confirmed its message, author, and three
-  trailers.
-- **Phase 2:** Read the three diff hunks, both complete codec helpers,
-  `beep_store()`, and the input core’s allocation, registration, and
-  release contracts. `git show --numstat` returned +7/−2.
-  `checkpatch.pl` returned success.
-- **Phase 3:** Ran bounded file blame, path-limited file and author
-  logs, a path-limited allocation-history search, and ancestry checks.
-  Read the original driver, the component conversion, the series merge
-  message, and both relevant `MAINTAINERS` entries.
-- **Phase 4:** Ran `b4 dig` by commit and then separately with `-a`,
-  `-w`, and `-m` after the tool rejected combining those options. Read
-  all 12 saved messages. Direct web fetches were unavailable, and direct
-  Atom requests returned HTTP 403. The b4 mailbox supplied the original
-  discussion. After an initial archive-client configuration error,
-  scoped archive queries returned the sound thread and no stable-list
-  match.
-- **Phase 5:** Semcode was unavailable. Used `git grep`, `rg`, and
-  direct source reads to trace the ASoC callers, I²C ownership, sibling
-  codecs, evdev disconnect, input last-close feedback, and codec work
-  scheduling. Checked the documented guarantee of `cancel_work_sync()`.
-  [Workqueue contract](/home/sasha/linux-cve/kernel/workqueue.c:4586)
-- **Phase 6:** Compared the local driver with the candidate’s parent,
-  searched local history for equivalent fixes, and checked both patches
-  with `git apply --check`. Built both driver objects in temporary
-  directories. `nm` confirmed the submitted object references all four
-  expected input allocation, registration, and release symbols. The
-  tracked driver remained unchanged.
-- **Phases 7–8:** Checked codec history, Kconfig dependencies, input-
-  device publication, evdev attachment, and driver bind/unbind
-  permissions. These establish the affected population, the
-  administrative trigger, and the visible resource leak.
-- **Phase 9:** Ran the actual initialization and removal helper bodies
-  against mocked kernel APIs for both patch forms. Each passed 64
-  bind/remove cycles, registration failure, and sysfs-attribute creation
-  failure with balanced allocations and registrations. These tests cover
-  bookkeeping. Runtime behavior on CS42L56 hardware, including teardown
-  under concurrent input, remains **unverified**.
+| Phase | Actions and results |
+|---|---|
+| 1 | Identified the checkout with `git rev-parse`, `git describe HEAD`,
+and the Makefile version fields. The matching project directory had no
+`memory/` index. Read the upstream commit with `git show
+--format=fuller` and checked all trailers against the supplied message.
+|
+| 2 | Inspected the five Git hunks and `--numstat`. Read the local host-
+add function, registration helper, zero-allocation macro, and SAS
+add/free/delete implementations. Counted 92 changed and context lines. |
+| 3 | Blamed lines 1215–1318, inspected `42fc9fee116f`, and tested its
+release and local ancestry with `git merge-base --is-ancestor`. Reviewed
+path-limited file and author histories, `MAINTAINERS`, the preceding
+series diff, and the subsequent merge correction. The candidate is in
+the local upstream `origin/master` history. |
+| 4 | Ran `b4 dig -c`, `-w`, `-a`, and `-m`. The broad `-a` lookup timed
+out amid duplicate-series matches. Recovered all five revisions with an
+exact-subject archive query and compared their patch IDs. Read the
+11-message v5 mailbox, cover letter, v1 review reply, and Sashiko’s
+report data. Direct lore web requests failed; b4 supplied the mail.
+Supplementary Sashiko requests were rate-limited. Both stable-list
+archive queries returned no matches. |
+| 5 | Semcode was unavailable. Used `git grep` and direct source reads
+to trace both callers, the ordered firmware-event worker, registration,
+port matching, the transport dereference, adapter removal, and the
+expander analogue. |
+| 6 | Compared the whole local host-add function with the upstream
+parent, dry-ran the exact diff, and inspected all three similarly named
+local fixes. Compiled the patched local transport object and verified
+that it defines `mpi3mr_sas_host_add`. The sandbox and first temporary
+patch attempt encountered exhausted `/tmp` inodes; the isolated
+workspace build succeeded. |
+| 7 | Read driver Kconfig, the local `.config`, driver and SCSI
+maintainer entries, and 20 path-limited driver history entries. |
+| 8 | Ran the exact fixed function in an
+AddressSanitizer/UndefinedBehaviorSanitizer harness. It checked resource
+counts, deletion of registered PHYs, skipped host/virtual entries,
+cleared pointer and count after failure, and a subsequent successful
+retry. All 19 mandatory failure positions, normal success, and both
+optional enclosure errors passed. |
+| 9 | Compared those results with the checkout’s stable rules and
+confirmed the temporary test artifacts were removed. **Unverified:**
+physical-controller behavior, field crash frequency, and direct
+unprivileged reachability. The verdict relies on the local code path,
+build, and isolated tests. |
 
 **YES**
 
- sound/soc/codecs/cs42l56.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ drivers/scsi/mpi3mr/mpi3mr_transport.c | 33 ++++++++++++++++++--------
+ 1 file changed, 23 insertions(+), 10 deletions(-)
 
-diff --git a/sound/soc/codecs/cs42l56.c b/sound/soc/codecs/cs42l56.c
-index a259440db0f57..94c12c7599751 100644
---- a/sound/soc/codecs/cs42l56.c
-+++ b/sound/soc/codecs/cs42l56.c
-@@ -1076,7 +1076,7 @@ static void cs42l56_init_beep(struct snd_soc_component *component)
- 	struct cs42l56_private *cs42l56 = snd_soc_component_get_drvdata(component);
- 	int ret;
+diff --git a/drivers/scsi/mpi3mr/mpi3mr_transport.c b/drivers/scsi/mpi3mr/mpi3mr_transport.c
+index e8d4fcb458bf9..b52eac84c69f6 100644
+--- a/drivers/scsi/mpi3mr/mpi3mr_transport.c
++++ b/drivers/scsi/mpi3mr/mpi3mr_transport.c
+@@ -1223,13 +1223,14 @@ void mpi3mr_sas_host_add(struct mpi3mr_ioc *mrioc)
+ 	}
+ 	num_phys = sas_io_unit_pg0->num_phys;
+ 	kfree(sas_io_unit_pg0);
++	sas_io_unit_pg0 = NULL;
  
--	cs42l56->beep = devm_input_allocate_device(component->dev);
-+	cs42l56->beep = input_allocate_device();
- 	if (!cs42l56->beep) {
- 		dev_err(component->dev, "Failed to allocate beep device\n");
- 		return;
-@@ -1097,8 +1097,10 @@ static void cs42l56_init_beep(struct snd_soc_component *component)
+ 	mrioc->sas_hba.host_node = 1;
+ 	INIT_LIST_HEAD(&mrioc->sas_hba.sas_port_list);
+ 	mrioc->sas_hba.parent_dev = &mrioc->shost->shost_gendev;
+ 	mrioc->sas_hba.phy = kzalloc_objs(struct mpi3mr_sas_phy, num_phys);
+ 	if (!mrioc->sas_hba.phy)
+-		return;
++		goto out;
  
- 	ret = input_register_device(cs42l56->beep);
- 	if (ret != 0) {
-+		input_free_device(cs42l56->beep);
- 		cs42l56->beep = NULL;
- 		dev_err(component->dev, "Failed to register beep device\n");
-+		return;
+ 	mrioc->sas_hba.num_phys = num_phys;
+ 
+@@ -1237,12 +1238,12 @@ void mpi3mr_sas_host_add(struct mpi3mr_ioc *mrioc)
+ 	    (num_phys * sizeof(struct mpi3_sas_io_unit0_phy_data));
+ 	sas_io_unit_pg0 = kzalloc(sz, GFP_KERNEL);
+ 	if (!sas_io_unit_pg0)
+-		return;
++		goto out_free_phy;
+ 
+ 	if (mpi3mr_cfg_get_sas_io_unit_pg0(mrioc, sas_io_unit_pg0, sz)) {
+ 		ioc_err(mrioc, "failure at %s:%d/%s()!\n",
+ 		    __FILE__, __LINE__, __func__);
+-		goto out;
++		goto out_free_phy;
  	}
  
- 	ret = device_create_file(component->dev, &dev_attr_beep);
-@@ -1114,7 +1116,10 @@ static void cs42l56_free_beep(struct snd_soc_component *component)
+ 	mrioc->sas_hba.handle = 0;
+@@ -1256,12 +1257,12 @@ void mpi3mr_sas_host_add(struct mpi3mr_ioc *mrioc)
+ 		    MPI3_SAS_PHY_PGAD_FORM_PHY_NUMBER, i)) {
+ 			ioc_err(mrioc, "failure at %s:%d/%s()!\n",
+ 			    __FILE__, __LINE__, __func__);
+-			goto out;
++			goto out_free_phy;
+ 		}
+ 		if (ioc_status != MPI3_IOCSTATUS_SUCCESS) {
+ 			ioc_err(mrioc, "failure at %s:%d/%s()!\n",
+ 			    __FILE__, __LINE__, __func__);
+-			goto out;
++			goto out_free_phy;
+ 		}
  
- 	device_remove_file(component->dev, &dev_attr_beep);
- 	cancel_work_sync(&cs42l56->beep_work);
--	cs42l56->beep = NULL;
-+	if (cs42l56->beep) {
-+		input_unregister_device(cs42l56->beep);
-+		cs42l56->beep = NULL;
+ 		if (!mrioc->sas_hba.handle)
+@@ -1271,26 +1272,27 @@ void mpi3mr_sas_host_add(struct mpi3mr_ioc *mrioc)
+ 
+ 		if (!(mpi3mr_get_hba_port_by_id(mrioc, port_id)))
+ 			if (!mpi3mr_alloc_hba_port(mrioc, port_id))
+-				goto out;
++				goto out_free_phy;
+ 
+ 		mrioc->sas_hba.phy[i].handle = mrioc->sas_hba.handle;
+ 		mrioc->sas_hba.phy[i].phy_id = i;
+ 		mrioc->sas_hba.phy[i].hba_port =
+ 		    mpi3mr_get_hba_port_by_id(mrioc, port_id);
+-		mpi3mr_add_host_phy(mrioc, &mrioc->sas_hba.phy[i],
+-		    phy_pg0, mrioc->sas_hba.parent_dev);
++		if (mpi3mr_add_host_phy(mrioc, &mrioc->sas_hba.phy[i],
++		    phy_pg0, mrioc->sas_hba.parent_dev))
++			goto out_free_phy;
+ 	}
+ 	if ((mpi3mr_cfg_get_dev_pg0(mrioc, &ioc_status, &dev_pg0,
+ 	    sizeof(dev_pg0), MPI3_DEVICE_PGAD_FORM_HANDLE,
+ 	    mrioc->sas_hba.handle))) {
+ 		ioc_err(mrioc, "%s: device page0 read failed\n", __func__);
+-		goto out;
++		goto out_free_phy;
+ 	}
+ 	if (ioc_status != MPI3_IOCSTATUS_SUCCESS) {
+ 		ioc_err(mrioc, "device page read failed for handle(0x%04x), with ioc_status(0x%04x) failure at %s:%d/%s()!\n",
+ 		    mrioc->sas_hba.handle, ioc_status, __FILE__, __LINE__,
+ 		    __func__);
+-		goto out;
++		goto out_free_phy;
+ 	}
+ 	mrioc->sas_hba.enclosure_handle =
+ 	    le16_to_cpu(dev_pg0.enclosure_handle);
+@@ -1313,6 +1315,17 @@ void mpi3mr_sas_host_add(struct mpi3mr_ioc *mrioc)
+ 				le64_to_cpu(encl_pg0.enclosure_logical_id);
+ 	}
+ 
++	goto out;
++
++out_free_phy:
++	for (i = 0; i < mrioc->sas_hba.num_phys; i++) {
++		if (mrioc->sas_hba.phy[i].phy)
++			sas_phy_delete(mrioc->sas_hba.phy[i].phy);
 +	}
- 
- 	snd_soc_component_update_bits(component, CS42L56_BEEP_TONE_CFG,
- 			    CS42L56_BEEP_EN_MASK, 0);
++	kfree(mrioc->sas_hba.phy);
++	mrioc->sas_hba.phy = NULL;
++	mrioc->sas_hba.num_phys = 0;
++
+ out:
+ 	kfree(sas_io_unit_pg0);
+ }
 -- 
 2.53.0
 
