@@ -1,56 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874624;
-	b=bFTlx3PPXPliwhESXSbsSFPZzqiGK+QEXRjRS6slokn6kiyRhNmflIpE2kKL4T+Nrvub
-	 kOcuI2af72KhP641wJ0OCLES2HLgVPEP4LDhqQ9pUrK9G+3aAMYwy0htvklK56xRBC1gk
-	 NfVg5433ORuhry85gQXZ2FTUa93o5NUkWLKkVPS3GDrs0AJDyrv+Oqx/HcWQqKjK697WP
-	 utplmwb15I4PpeLAxpyQTVYh9Vt8iQXD7m+ynCMYm0+87nX+PTtwS08J8qMFIFaruZpZZ
-	 AsqQVTjjiKTSGK+DGAFiwuoTksityfaL4NNBT3rGkE8yUk9qMB6034v/Br6qtpjrvgQ==
+	t=1797874626;
+	b=nuQGaZaszUTh96qWciEs1PBaQhgIzSPHjuoYUqo2S/POlhK8CZiNvmBTg/aDfK7UlPxc
+	 Yfil9XfLqQgPrdNpVUk1qkhatVB24Y4KpLvYRzGXetEBAh55LzSVqblzjVAckPfcCHhtK
+	 MAdMEfitETSbDLAwaqclFTymnE9VKCy4g2bXxhgAVnxRZ6mrfULJKNgJyq4Om6aDbeYyq
+	 3XtIuGDmF297thoOn+pauosAVNG8t+axhGnC2i0FTlclwCp8d4c3FhvkTxcUcFJSeNzC/
+	 1XznCXgHYZ6LLMLqRlnkFPfVxYFX+uAQrKjmrYQ3lX7TV/+aDZq3uJKVH1MUny28PSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874624;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874626;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=YqtgjCv6zQ0FmGoCqkjJAfqZtMc1ueg5G32A+8cg7mI=;
-	b=ZdCepGUr0OEJrRxjqzGAhvKAfuPkVb9MB9JcwYe0l/vTSrAbzUtY2k5fy5w7E4xu1Stf
-	 pAEkU4rMp+RwzvKDt4afUrc0ers0gDHvT3nJ3pBEJ5S+/+lXJQ8/3xrv3Sc2qC3uKye5A
-	 +7V+rgd/D1+9O69ESsGPaLNLJW3QmP0hRLqkxYngn7jZXBF/dzqC0bHck/IhXQlF3vOtF
-	 WT29titgekHmhgAmfezqngo3Ul4PMDE0N3SzsRheYhF+FAg/i++AKwHrec2uJuO+923Vj
-	 UsL0r89/c0oTkoLptxq+G6EeL0r0ZSxmcJScpgUzBk4w+n+xl7zYJp+LvZwLpLQYSkQ==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=9dZ9q1vfOxCcFYBX14un/+FcMVTjxzw5EbXTXIRqKFo=;
+	b=ZqHVsw78Y8JCeVZcClUHd30V47EyMQdnPyt8qFOWplRMvwWBVCekAyanNDPkCjFVkQg5
+	 KOZ26AinvK5PpfCqugaO+F2+wrrnlABxuVts8GY6WcqVEET2y+N4vRQXRkcvHo+FDjTuU
+	 e0WR6I7K155GX8zHhF7R77N4ZCqiDVQHY9BvWGt2U9vmomdySzyIFLIMas06Pl8nqOIEu
+	 l7rYnLD9SV5SiPqdmXIvoxJbzuWrpa8kRk4FhaXV9eYqr8M2c/POi30E2+ChD0oYrpW0G
+	 YvrjOuQbeAYEkWvNVqi3xMrEYg/rfAaTLNno3KjXzQ/bcxjA1JQg1xzzHoYjlQ8ZRlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X23sPE6E;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YWcwR2d9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E806460B1392;
-	Mon, 21 Dec 2026 17:37:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80A0A606F9DE;
+	Mon, 21 Dec 2026 17:37:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X23sPE6E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E88611F000E4;
-	Mon, 21 Dec 2026 17:37:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YWcwR2d9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 908BE1F000DE;
+	Mon, 21 Dec 2026 17:37:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874623;
-	bh=YqtgjCv6zQ0FmGoCqkjJAfqZtMc1ueg5G32A+8cg7mI=;
+	s=k20260515; t=1797874626;
+	bh=9dZ9q1vfOxCcFYBX14un/+FcMVTjxzw5EbXTXIRqKFo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X23sPE6E4WPfKPRYO3b/aZzqqz2RD/8zCLbYu2aHR8YYh2+vMXB5W/ZFmldOgn20Z
-	 vcP287JrTvymTqbDp/t2Q+PCSDicqJqbpC94HPtm8UHxwc6UU7j8443gKo0kwqvq56
-	 opM5fi7CfB8OBMkNS8x/WUAWu8xxvEkoWxgAdpeb9ZggYXV8wmxfQByZWoJ/qjeClL
-	 oL0FoAOK+vNDH05KNa0/ZAGKVHmuEq3oK5I0V8ugQIEQjqKXwfMaMZbQaLOU9CnKrP
-	 isUrh/jz5bWQvVkHSmTzlLzoCX4aFty003NI9OzBgO9Kx9Karh3glKIyUjC1OFOoiJ
-	 9Rt1ht4vFqCag==
+	b=YWcwR2d9dehx57rJYhmufXKhlfbX1GJVLBMIADYyn/HmHi7Th4Ys6W/6ajbldfvHC
+	 h1tPrLyb3erWRkyLcuuQEccnKuyZQCOwRPLXCzaTND+GKaC5s0MslROP7zW/tUNYIT
+	 P9/enK+8BQMMfUbofKzsLlDg5Y7B+z/CY1o9iVpakhRJe1k7PREaTkucyZJrdxDUcn
+	 DxlfCPFGb4A0wfMQIiYyNefdilcLaS2xXkW+Ug4tFEf3JEU7bhFQ3kZ8DJDNRxYDVH
+	 VHpIXHz17GKze337YQfVyHGr+PnG66aW37O15etrHnanrf/W18oP2KQLA2DzDEOrzd
+	 G9TKL4FyZVmbA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Linus Torvalds <torvalds@linux-foundation.org>,
+Cc: Erikas Bitovtas <xerikasxx@gmail.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+	=?UTF-8?q?Andr=C3=A9=20Apitzsch?= <git@apitzsch.eu>,
+	Bjorn Andersson <andersson@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	linux@armlinux.org.uk,
-	linux-arm-kernel@lists.infradead.org,
+	agross@kernel.org,
+	mturquette@baylibre.com,
+	sboyd@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ARM: signal: check the FDPIC function descriptor address
-Date: Mon, 21 Dec 2026 12:01:25 -0500
-Message-ID: <20261221171316.1184659-770-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] clk: qcom: gcc-msm8939: mark Venus core GDSCs as hardware controlled
+Date: Mon, 21 Dec 2026 12:01:26 -0500
+Message-ID: <20261221171316.1184659-771-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -63,288 +70,369 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Linus Torvalds <torvalds@linux-foundation.org>
+From: Erikas Bitovtas <xerikasxx@gmail.com>
 
-[ Upstream commit 0a4e3e979b5ecb2460ab8eb8f4f8aba3590a4043 ]
+[ Upstream commit 5666238d25f1bfd8edfd679ffcb8777aacdbecff ]
 
-When a task has FDPIC_FUNCPTRS in its personality, setup_return() treats
-the signal handler as a pointer to a function descriptor and reads the
-entry point and GOT pointer from it with __get_user().  Nothing checks
-that pointer: it is whatever the task passed to sigaction(), and any
-task can set FDPIC_FUNCPTRS with personality(2).  BINFMT_ELF_FDPIC is
-not limited to !MMU on ARM.
+Allow Venus core GDSCs to have their control passed to hardware, so they
+can be powered on by Venus firmware and explicitly state that the vcodec
+clocks' halt bit should be checked.
 
-On most configurations this is harmless only by accident.  With
-CPU_SPECTRE (ARMv7) __get_user() is get_user().  With CPU_USE_DOMAINS
-(ARMv5 and older) it uses the unprivileged ldrt, but that only stops at
-kernel memory when software PAN has put the kernel domain in client
-mode; with ARM_PAN=n the kernel domain stays in manager mode, where
-permissions are not checked.  So on an ARMv6-only MMU kernel, or an
-ARMv5 or older one without ARM_PAN, it reads two words of kernel memory
-that end up in the task's PC and r9.
-
-Use get_user(), which checks the address.  This goes back to commit
-5c16595353e0 ("ARM: signal handling support for FDPIC_FUNCPTRS
-functions").
-
-Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Erikas Bitovtas <xerikasxx@gmail.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+[André: Update commit message]
+Signed-off-by: André Apitzsch <git@apitzsch.eu>
+Link: https://lore.kernel.org/r/20260731-msm8939-venus-rfc-v10-1-9ac503250fc7@apitzsch.eu
+Signed-off-by: Bjorn Andersson <andersson@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should "ARM: signal: check the FDPIC function descriptor address" go
-to stable 7.3.y?
+**Backport `5666238d25f1b` to the checked-out v7.3.6 tree.** Its MSM8939
+Venus driver already asks the clock controller to hand two codec power
+domains to firmware. The controller lacks the callbacks, and the driver
+silently accepts the resulting `-EOPNOTSUPP`. The author observed that
+the cores would not power up without the handoff. The patch supplies it
+with two flags. The other two added lines preserve existing clock
+behavior. [Local Venus power sequence](/home/sasha/linux-
+cve/drivers/media/platform/qcom/venus/pm_helpers.c:396) · [Author’s
+hardware
+findings](https://lkml.iu.edu/hypermail/linux/kernel/2605.3/03331.html)
 
-Yes, for 7.3.y (v7.3.6). The patch is a two-line, clearly correct fix
-for a kernel memory read that any unprivileged user can trigger on some
-ARM MMU kernels. It applies cleanly to this tree.
+The practical limit is the device tree. None of this checkout’s board
+DTs enables MSM8939 Venus. A boot-supplied DT can nevertheless describe
+the device using the binding already shipped in v7.3.6. The backport
+fixes that supported configuration independently of the companion board
+patches. [MSM8939 binding and example](/home/sasha/linux-
+cve/Documentation/devicetree/bindings/media/qcom,msm8939-venus.yaml:57)
+· [arm64 DT boot protocol](/home/sasha/linux-
+cve/Documentation/arch/arm64/booting.rst:165)
 
-## Phase 1: Commit message forensics
-- **1.1 Subject.**
-  - Record: subsystem `ARM: signal:`, verb "check", adds the missing
-    address check on the FDPIC function descriptor pointer.
-- **1.2 Tags.**
-  - Record: only Linus Torvalds' Signed-off-by. There is no Reported-by,
-    Tested-by, Reviewed-by, Link or Cc: stable.
-  - The body names the origin commit in prose: 5c16595353e0 ("ARM:
-    signal handling support for FDPIC_FUNCPTRS functions").
-- **1.3 Body.**
-  - Record: the bug is that `setup_return()` reads the entry point and
-    GOT pointer of an FDPIC function descriptor with `__get_user()`. The
-    descriptor address is whatever the task passed to `sigaction()`, and
-    the task sets `FDPIC_FUNCPTRS` itself with `personality(2)`.
-  - The symptom is that two words of kernel memory land in the task's PC
-    and r9. This happens on ARMv6-only MMU kernels, and on ARMv5 and
-    older without ARM_PAN.
-- **1.4 Hidden fix?**
-  - Record: not hidden. The message spells out an information-leak
-    mechanism. The commit came in through Linus's "__{get,put}_user()
-    removal" branch, but this patch is the one in that branch that fixes
-    an actual bug.
+### Phase 1 · Commit message
 
-## Phase 2: Diff analysis
-- **2.1 Scope.**
-  - Record: `arch/arm/kernel/signal.c`, +2/−2, one function
-    (`setup_return()`). Surgical, single file.
-- **2.2 Before and after.**
-  - Record: before, two unchecked `__get_user()` reads from a user-
-    supplied pointer. After, `get_user()`, which also checks the address
-    against the `TASK_SIZE - 1` limit through `__get_user_check`.
-  - Kernel addresses now fail with -EFAULT. `setup_return()` then
-    returns 1 and the signal frame setup fails, which is the same path
-    used for any bad user address.
-- **2.3 Bug type.**
-  - Record: memory safety / security. A missing user-address range check
-    allows an arbitrary read of kernel memory.
-- **2.4 Quality.**
-  - Record: obviously correct. The only changes are the range check and
-    a `might_fault()`. The surrounding code already does `__put_user()`
-    to the user stack, so it runs where faults are allowed.
-  - Where the bug is absent, nothing changes: on !MMU `get_user` is
-    `__get_user`, and with CPU_SPECTRE `__get_user` is already
-    `get_user`. Regression risk is close to zero.
+| Step | Record: |
+|---|---|
+| 1.1 | Subsystem `clk: qcom: gcc-msm8939`. Verb `mark`. The stated
+intent is to let Venus firmware control the two codec-core power
+domains. |
+| 1.2 | `Signed-off-by` Erikas Bitovtas `<xerikasxx@gmail.com>`, André
+Apitzsch `<git@apitzsch.eu>`, and Bjorn Andersson
+`<andersson@kernel.org>`. `Reviewed-by` Konrad Dybcio
+`<konrad.dybcio@oss.qualcomm.com>` and Bryan O'Donoghue
+`<bryan.odonoghue@linaro.org>`. André’s bracketed note records a message
+edit. The sole `Link` points to the [v10
+submission](https://lore.kernel.org/r/20260731-msm8939-venus-
+rfc-v10-1-9ac503250fc7@apitzsch.eu). There are no `Fixes`, `Reported-
+by`, `Tested-by`, `Acked-by`, or `Cc` trailers. |
+| 1.3 | The body explains the missing firmware handoff and the intent to
+make clock halt checking explicit. It gives no affected version, trace,
+or user-visible symptom. The core power-up failure is documented in the
+series correspondence. |
+| 1.4 | The subject understates the fix for this checkout. The local
+media driver already requests the handoff, so the missing provider
+capability has a concrete consumer. |
 
-## Phase 3: Git history
-- **3.1 Blame.**
-  - Record: lines 333–337 come from 5c16595353e0 (Nicolas Pitre, 2017),
-    first released in v4.15-rc1. The bug is in every tree from v4.15 on,
-    this one included.
-- **3.2 Origin commit.**
-  - Record: 5c16595353e0 added FDPIC signal handling with the unchecked
-    reads. It is an ancestor of HEAD.
-- **3.3 File history.**
-  - Record: mainline has one later signal.c commit, 600740a41fb51 ("stop
-    using __put_user() for the signal frame"). It is a cleanup that this
-    fix does not depend on.
-  - The local file has no FDPIC changes since 2017, and there are no
-    reverts or follow-up fixes in origin/master.
-- **3.4 Author.**
-  - Record: Linus Torvalds. The patch belongs to his tree-wide
-    `__get_user`/`__put_user` removal branch, merged as 22a78a25438d2.
-- **3.5 Dependencies.**
-  - Record: none. `get_user()` is defined in the same `asm/uaccess.h`
-    the file already uses, and `git apply --check` passes on v7.3.6.
+### Phase 2 · Diff
 
-## Phase 4: Mailing list
-- **4.1 / 4.2 Original thread and reviewers.**
-  - Record: `b4 dig -c 0a4e3e979b5ec` failed because lore returned
-    server errors on all three match methods.
-  - A lei search by subject found no posting. A lei search for patches
-    touching `arch/arm/kernel/signal.c` since 2026-10-01 found five
-    unrelated patches and not this one.
-  - Linus appears to have committed it directly, without list review. I
-    found no NAKs or stable nominations.
-- **4.3 Bug report.**
-  - Record: none. The bug was found by code inspection during the
-    `__get_user` audit.
-- **4.4 Series.**
-  - Record: part of the removal branch, but the patch stands alone. The
-    sibling commits are conversions in other architectures and drivers.
-- **4.5 Stable discussion.**
-  - Record: UNVERIFIED. Lore search was unreliable; no prior stable
-    request found.
+| Step | Record: |
+|---|---|
+| 2.1 | One file, `drivers/clk/qcom/gcc-msm8939.c`, **+4/−0**. Four
+static initializers change. No function changes. |
+| 2.2 | Hunks 1 and 2 set `halt_check = BRANCH_HALT` on
+`gcc_venus0_core0_vcodec0_clk` and `gcc_venus0_core1_vcodec0_clk`.
+`BRANCH_HALT` equals zero, the previous implicit value of both fields.
+Hunks 3 and 4 set `HW_CTRL_TRIGGER` on `venus_core0_gdsc` and
+`venus_core1_gdsc`, enabling hardware-mode callbacks for each domain. |
+| 2.3 | Hardware power-control bug. Without a setter,
+`dev_pm_genpd_set_hwmode()` returns `-EOPNOTSUPP`.
+`vcodec_domains_set_hw()` explicitly tolerates that error and continues.
+With the flag, the existing GDSC setter updates `HW_CONTROL_MASK` in the
+requested core’s register. |
+| 2.4 | The change is surgical. It uses existing clock and power-domain
+operations. Regression exposure is confined to mode transitions on the
+two MSM8939 domains. The local driver already enables the clocks before
+handing control to firmware and requests software control before
+disabling them. |
 
-## Phase 5: Code semantics
-- **5.1 Functions.**
-  - Record: `setup_return()`.
-- **5.2 Callers.**
-  - Record: `setup_frame()` (line 463) and `setup_rt_frame()` (line
-    485), which run on every signal delivery to user space.
-- **5.3 Where the values go.**
-  - Record: `regs->ARM_pc = handler; regs->ARM_r9 = handler_fdpic_GOT;`
-    (lines 438–440). This confirms that the two words read end up in
-    user-visible registers.
-- **5.4 Reachability.**
-  - Record: reachable by an unprivileged user.
-    `personality(FDPIC_FUNCPTRS)` goes through `kernel/exec_domain.c`
-    and calls `set_personality` with no privilege check. The task then
-    calls `sigaction(sig, handler = <kernel address>)` and raises the
-    signal, and `setup_return` reads the kernel words.
-  - I did not test how the task then sees the values. By reasoning, they
-    show up as the faulting PC in the resulting SIGSEGV, or in r9 and
-    the ucontext.
-- **5.5 Similar patterns.**
-  - Record: the same branch converted other `__get_user` uses tree-wide.
-    On the other FDPIC architectures (m68k, riscv, sh, xtensa), Kconfig
-    allows FDPIC only with !MMU, so ARM is the only MMU case.
+[Clock halt definition](/home/sasha/linux-cve/drivers/clk/qcom/clk-
+branch.h:31) · [Generic PM-domain return path](/home/sasha/linux-
+cve/drivers/pmdomain/core.c:691) · [GDSC callback
+installation](/home/sasha/linux-cve/drivers/clk/qcom/gdsc.c:520)
 
-## Phase 6: Local tree
-- **6.1 Is the buggy code here?**
-  - Record: yes, line by line identical to the mainline pre-image at
-    `arch/arm/kernel/signal.c:335-336`.
-- **6.2 Backport difficulty.**
-  - Record: applies cleanly (`git apply --check` OK).
-- **6.3 Related fixes already here?**
-  - Record: none.
+### Phase 3 · Git history
 
-## Phase 7: Subsystem
-- **7.1 Criticality.**
-  - Record: ARM architecture signal delivery, a core path for affected
-    configurations. In practice the exposure is limited to specific
-    platform configs.
-- **7.2 Activity.**
-  - Record: the file has been stable for years, so the bug has been
-    present since v4.15.
+| Step | Record: |
+|---|---|
+| 3.1 | Line blame attributes all four descriptors to Bryan O’Donoghue’s
+`1664014e46792`, first released in v5.8. The relevant consumer arrived
+later. `197789c60a11e` added the MSM8939 Venus resource table and
+compatible, first released in v7.2. That is when the provider omission
+became relevant to this upstream driver. |
+| 3.2 | No `Fixes` target to follow. I checked the provider and consumer
+origins directly. Both are ancestors of local `HEAD`. |
+| 3.3 | The earlier local Venus GCC fix `680b86da10a23` corrected clock
+frequencies. It did not implement hardware-mode switching. The candidate
+is patch 1 of a four-patch series. |
+| 3.4 | Erikas Bitovtas co-maintains the MSM8939 Venus binding and
+authored the local Venus power-domain implementation, `86a366c02ddbe`.
+Bjorn Andersson is the listed Qualcomm clock maintainer. Bryan authored
+the original GCC driver. |
+| 3.5 | The GDSC callback implementation `f7ccdaad612a0`, Venus power
+sequence `86a366c02ddbe`, MSM8939 resources `197789c60a11e`, and DT
+binding `e49686fff1f11` are all ancestors of `HEAD`. The candidate has
+no missing C prerequisite. |
 
-## Phase 8: Impact and risk
-- **8.1 Who is affected.**
-  - Record: 32-bit ARM MMU kernels with `BINFMT_ELF_FDPIC=y` in one of
-    two cases:
-    - CPU_V6/V6K-only builds, with no CPU_SPECTRE. With no
-      CPU_USE_DOMAINS, `TUSER()` is a plain `ldr`.
-    - ARMv3–v5 builds (CPU_USE_DOMAINS, so `ldrt`) with ARM_PAN=n.
-  - ARMv7 kernels are not affected, since CPU_V7 selects CPU_SPECTRE.
-  - Kconfig only defaults FDPIC to y when !BINFMT_ELF, and no in-tree
-    `arch/arm/configs` defconfig enables it. The population is small and
-    embedded.
-- **8.2 Trigger.**
-  - Record: deterministic and trivially triggered by an unprivileged
-    local user once the config is present.
-- **8.3 Severity.**
-  - Record: arbitrary read of kernel memory, two words per signal,
-    repeatable. This defeats KASLR and could leak secrets.
-  - Reads from MMIO mappings could also have side effects (unverified).
-  - Severity HIGH: a security info leak.
-- **8.4 Risk and benefit.**
-  - Record: benefit is high for affected users. Risk is very low: a two-
-    token change that is a no-op wherever the bug cannot occur.
+### Phase 4 · Mailing-list investigation
 
-## Phase 9: Synthesis
-**For:**
-- A real security bug: unprivileged kernel memory read.
-- Present since v4.15 and present in this tree.
-- Two-line, obviously correct fix by Linus, with a precise root-cause
-  explanation.
-- Applies cleanly with no dependencies and has not been reverted in
-  mainline.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the patch by patch ID. `-a` found v1 through
+v10, with v10 the latest match. In v8, Taniya Das and Bryan questioned
+handing control to hardware before enabling clocks. The author corrected
+the order in v9. Konrad explained that `BRANCH_HALT` was already the
+default and requested the wording reflected in v10. The reviewed v9 and
+v10 threads contain no outstanding objection to this patch. [Sequencing
+review](https://lore.kernel.org/r/d4473a79-0629-4a62-bb59-
+a7b7a917594b@oss.qualcomm.com) · [Konrad’s review](https://lore.kernel.o
+rg/r/4cd6248a-04e0-4056-b72e-00b860624dae@oss.qualcomm.com) |
+| 4.2 | `b4 dig -w` confirmed recipients included Bjorn Andersson,
+Konrad Dybcio, Venus maintainer Vikash Garodia, and the clock, media,
+ARM MSM, and DT lists. Bryan and Konrad each supplied an explicit
+review. [Bryan’s review](https://lore.kernel.org/r/607a69d1-cc2e-4543-
+9dc9-a63f83a1ee0b@kernel.org) |
+| 4.3 | The author reported that the cores failed to power up without
+the flag and handoff. An earlier clock warning came from an Asus ZenFone
+2 Laser/Selfie running a development revision with different sequencing.
+The published series tests achieved successful decodes but also recorded
+failures, including a power-collapse timeout. There is no independent
+affected-user count or isolated v7.3.6 hardware test. [Hardware report](
+https://lore.kernel.org/r/01f9a303-846a-4048-8115-
+c94b9b78078a@gmail.com) · [Series test
+report](https://lkml.iu.edu/hypermail/linux/kernel/2607.3/16776.html) |
+| 4.4 | The three v10 companion patches add the SoC Venus node and
+enable it on the Longcheer L9100 and Asus Z00T. They supply in-tree
+board descriptions. The local driver can already bind to the same
+compatible supplied at boot. [v10
+series](https://lkml.iu.edu/hypermail/linux/kernel/2607.3/16776.html) |
+| 4.5 | The stable archive returned no matches for the exact subject or
+the combined MSM8939/Venus subject search. A control query for a known
+release returned results. I found no stable nomination or stable-
+specific objection in the discussions examined. |
 
-**Against:**
-- Narrow config population (FDPIC=y on ARMv6 or pre-v6 MMU kernels).
-- No visible list review; lore was unreachable through b4.
-- Not explicitly tagged for stable. That is expected for candidates and
-  does not count against it.
+### Phase 5 · Code semantics and reachability
 
-**Stable rules:**
-1. Obviously correct: PASS. It swaps in the checked accessor from the
-   same header; there is no Tested-by, but it is in mainline since the
-   v7.4 merge window.
-2. Real bug: PASS. I traced the unchecked kernel read from the Kconfig
-   and macro definitions.
-3. Important: PASS. It is an unprivileged information leak.
-4. Small: PASS, +2/−2.
-5. No new features: PASS.
-6. Applies here: PASS, clean apply on v7.3.6.
+| Step | Record: |
+|---|---|
+| 5.1 | All four changes are data declarations. The relevant executing
+functions are `gdsc_init()`, `gdsc_set_hwmode()`, `core_power_v1()`, and
+`vcodec_domains_set_hw()`. |
+| 5.2 | `gcc_msm8939_probe()` passes the descriptor tables to
+`qcom_cc_really_probe()`. `gdsc_register()` calls `gdsc_init()` for the
+domains. On the consumer side, MSM8939 selects HFI 1xx power operations,
+and `venus_runtime_resume()` calls `core_power_v1()`. |
+| 5.3 | On power-up, `core_power_v1()` enables domains and clocks, then
+requests hardware mode. The GDSC setter updates the control bit. When
+switching back to software mode, it polls for power-on. The clock enable
+and disable paths retain their existing halt check. |
+| 5.4 | `venus_probe()` requests runtime PM before booting firmware. A
+decoder output-queue stream start also calls `vdec_pm_get()`, which
+resumes the decoder device and can resume its Venus parent. Userspace
+reachability therefore requires a bound device and access to its V4L2
+node. Probe itself needs no userspace video operation. |
+| 5.5 | The local SM8250 video clock driver uses `HW_CTRL_TRIGGER` on
+both of its video domains. The MSM8939 patch reuses that existing
+mechanism. |
 
-**Exception category:** none needed; this is a security fix.
+[Provider probe](/home/sasha/linux-cve/drivers/clk/qcom/gcc-
+msm8939.c:4101) · [Venus probe](/home/sasha/linux-
+cve/drivers/media/platform/qcom/venus/core.c:511) · [Decoder stream
+start](/home/sasha/linux-
+cve/drivers/media/platform/qcom/venus/vdec.c:1185) · [Sibling
+implementation](/home/sasha/linux-cve/drivers/clk/qcom/videocc-
+sm8250.c:291)
 
-## Verification
-- [Phase 1] `git show 0a4e3e979b5ec`: upstream commit by Linus Torvalds,
-  committed 2026-10-20; `describe --contains` gives pm-7.4-rc1-2~…, so
-  it is in the v7.4 merge window. Only tag is his Signed-off-by.
-- [Phase 2] Diff: two `__get_user` calls become `get_user` in
-  `setup_return()`, +2/−2.
-- [Phase 2] `arch/arm/include/asm/uaccess.h`: `get_user` calls
-  `__get_user_check` with limit `TASK_SIZE-1`. `__get_user` is
-  `get_user` under CPU_SPECTRE (line 267); otherwise it is
-  `__get_user_err` with `TUSER()` and no range check (line 279). On
-  !MMU, `get_user` is `__get_user` (line 253).
-- [Phase 2] `asm/domain.h`: `TUSER` is `ldrt` only with CPU_USE_DOMAINS,
-  plain `ldr` otherwise.
-- [Phase 3] `git blame`: lines 333–337 come from 5c16595353e0 (2017),
-  first in v4.15-rc1, and are an ancestor of HEAD.
-- [Phase 3] `git log 0a4e3e979b5ec..origin/master --
-  arch/arm/kernel/signal.c`: only 600740a41fb51, a cleanup. No revert or
-  Fixes: references to this commit.
-- [Phase 3] Merge 22a78a25438d2 message read: this commit is part of the
-  `__{get,put}_user()` removal branch, which describes the unchecked
-  accessors as insecure.
-- [Phase 4] `b4 dig -c`: lore returned server errors and found no match.
-  lei subject search: no thread. lei `dfn:arch/arm/kernel/signal.c`
-  since 2026-10-01: five unrelated patches.
-- [Phase 5] Callers: `setup_frame` (signal.c:463) and `setup_rt_frame`
-  (signal.c:485). The handler and GOT values are assigned to
-  `ARM_pc`/`ARM_r9` at lines 438–440.
-- [Phase 5] `kernel/exec_domain.c`: `personality()` has no privilege
-  check. `FDPIC_FUNCPTRS` is 0x0080000 in the uapi `personality.h`.
-- [Phase 6] `git describe HEAD`: v7.3.6. Local code matches the pre-
-  image, and `git apply --check` passes.
-- [Phase 8] `fs/Kconfig.binfmt`: `BINFMT_ELF_FDPIC` depends on `ARM ||
-  (... && !MMU)` and defaults to y only if !BINFMT_ELF.
-  `arch/arm/mm/Kconfig`: CPU_V7 selects CPU_SPECTRE; CPU_32v3/v4/v4T/v5
-  select CPU_USE_DOMAINS. No `arch/arm/configs` defconfig enables FDPIC.
-- UNVERIFIED: how the leaked words reach user space (SIGSEGV PC, r9,
-  ucontext) was reasoned out, not run on hardware. I did not compile the
-  patched file for ARM; the change uses a macro already defined in the
-  included header.
-- UNVERIFIED: any stable-list discussion, because the lore search was
-  unreliable.
+### Phase 6 · Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 | `HEAD` is `1a0388846138e`, tag **v7.3.6**. Both core-domain
+descriptors lack the flag. The Venus resource table names `venus`,
+`vcodec0`, and `vcodec1`, and the local binding maps those names to the
+GCC domains. A search of `arch/` found no DTS with `qcom,msm8939-venus`.
+|
+| 6.2 | **Clean apply.** The local GCC file and the candidate’s parent
+have the same full Git blob ID. `git apply --check` succeeded without
+offsets or edits. |
+| 6.3 | The local descriptors, generic callback registration, and file
+history show no equivalent fix. The earlier frequency-table correction
+addresses a separate issue. |
+
+[Local domain definitions](/home/sasha/linux-cve/drivers/clk/qcom/gcc-
+msm8939.c:3752) · [Local MSM8939 resource table](/home/sasha/linux-
+cve/drivers/media/platform/qcom/venus/core.c:771)
+
+### Phase 7 · Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL** in scope. The affected provider is the MSM8939
+global clock controller, specifically its two Venus codec-core domains.
+|
+| 7.2 | Qualcomm clock development is active. The latest 20 local
+subsystem commits include register-offset, power-domain, and clock-
+enable corrections. The affected MSM8939 descriptors themselves still
+blame to the original driver. |
+
+### Phase 8 · Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | Affected users have MSM8939 hardware, the GCC and Venus drivers,
+and an enabled Venus node in the boot DT. Machines using the unmodified
+board DTs in this checkout see no codec benefit from this patch alone. |
+| 8.2 | The trigger is normal Venus power-up on a matching device. It is
+deterministic at the callback level. An application with video-device
+access can exercise runtime PM. Deployment prevalence is unverified. |
+| 8.3 | **HIGH for the affected device function.** The author found that
+the two required cores would not power up for decoding. The evidence
+establishes loss of hardware video functionality. It does not establish
+a system crash, corruption, or security impact. |
+| 8.4 | **High benefit on affected devices, low regression risk.** Two
+functional lines let the existing driver complete the documented
+handoff. The limited DT population narrows the benefit. Series-level
+power-management failures limit what can be claimed about overall codec
+reliability. |
+
+### Phase 9 · Synthesis
+
+**9.1 Record:** The case for backporting is the combination of a real
+hardware observation, an existing local consumer that silently loses its
+handoff, reviewed sequencing, and a clean four-line patch. The
+counterevidence is limited reach with the shipped DTs and incomplete
+codec test success. Unverified items are deployment count, isolated
+before-and-after testing on this exact kernel, and the cause of the
+other power-collapse failures.
+
+**9.2 Record:**
+
+| Stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** for the handoff. The callback
+path and ordering match hardware review, and the author exercised the
+series on hardware. Exact-tree runtime validation remains unverified. |
+| Fixes a real user-affecting bug | **PASS** — firmware cannot take
+control of the two domains that the local media driver hands over. The
+author observed failure to power the cores. |
+| Important issue | **PASS** — loss of hardware video decoding on an
+affected configuration. |
+| Small and contained | **PASS** — four lines in one SoC driver, two
+with runtime effect. |
+| No new feature or API | **PASS** — satisfies a request already made by
+the existing driver through an existing API. |
+| Applies to this checkout | **PASS** — identical preimage and
+successful patch application check. |
+
+**9.3 Record:** SoC-specific hardware power-control correction for an
+existing driver. It qualifies on its demonstrated functional effect.
+
+**9.4 Record:** The driver, binding, and power sequencing are already in
+v7.3.6. Supplying the missing GCC callbacks is independently worthwhile
+for a machine that describes Venus through that binding.
+
+### Verification
+
+- **Phase 1.** Checked `git describe HEAD`, Makefile version fields,
+  candidate metadata, full message, and trailers. The initial sandbox
+  startup failed because `/tmp` had exhausted its inodes. The read-only
+  checks succeeded on retry. The matching project directory had no
+  memory index.
+- **Phase 2.** Read the complete upstream diff and `--numstat`, then
+  checked the branch constant, halt polling, GDSC flag, register mask,
+  and callback implementation.
+- **Phase 3.** Ran bounded line blame, file and author history, commit
+  inspection, and named-release ancestry checks. Verified the original
+  descriptors, first release of the consumer, all four implementation
+  prerequisites, and the separate frequency fix.
+- **Phase 4.** Ran `b4 dig`, `-a`, `-w`, and read the v8–v10 mailboxes.
+  Direct web access to lore failed, but b4 retrieved the discussions.
+  Mailbox-format bug and stable searches succeeded. Raw test logs showed
+  18/135 H.264, 26/147 HEVC, and 6/61 VP8 cases passing, 38/48 V4L2
+  compliance checks passing, and a power-collapse timeout. These are
+  series results. [H.264](https://pastebin.com/C15qeq5W) ·
+  [HEVC](https://pastebin.com/WDsnxvuk) ·
+  [VP8](https://pastebin.com/egAgEm15) ·
+  [V4L2](https://pastebin.com/VpBhEFc1) · [Timeout
+  log](https://pastebin.com/rTivMcpK)
+- **Phase 5.** Semcode was unavailable. Used source searches and
+  function reads to trace GCC registration, genpd dispatch, Venus probe
+  and runtime PM, decoder stream start, parent resume, and the sibling
+  SM8250 descriptors.
+- **Phase 6.** Compared Git blobs, searched local DTS sources and scoped
+  fix history, checked the companion commits’ ancestry, and ran `git
+  apply --check`. Host GCC syntax checks passed on both source versions
+  with the checkout’s x86 headers. The first invocation omitted the
+  kernel’s anonymous-struct compiler option and failed on both versions.
+  No arm64 build or hardware run was performed here.
+- **Phase 7.** Checked `MAINTAINERS`, the binding maintainers, and the
+  latest 20 file-scoped and subsystem-scoped commits.
+- **Phase 8.** Checked driver Kconfig and Makefiles, the arm64 boot
+  protocol, the binding example, runtime-PM ordering, the author’s
+  hardware observations, and the test logs. The affected population and
+  severity assessment are limited to that evidence.
+- **Phase 9.** Compared the findings with the [local stable-kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:8). The verdict rests on the verified provider/consumer
+  mismatch and observed loss of function. Deployment prevalence and
+  complete codec reliability remain unverified.
 
 **YES**
 
- arch/arm/kernel/signal.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/clk/qcom/gcc-msm8939.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/arch/arm/kernel/signal.c b/arch/arm/kernel/signal.c
-index 7be9188d83d98..d5d15b9ec4ab0 100644
---- a/arch/arm/kernel/signal.c
-+++ b/arch/arm/kernel/signal.c
-@@ -332,8 +332,8 @@ setup_return(struct pt_regs *regs, struct ksignal *ksig,
- 	if (fdpic) {
- 		unsigned long __user *fdpic_func_desc =
- 					(unsigned long __user *)handler;
--		if (__get_user(handler, &fdpic_func_desc[0]) ||
--		    __get_user(handler_fdpic_GOT, &fdpic_func_desc[1]))
-+		if (get_user(handler, &fdpic_func_desc[0]) ||
-+		    get_user(handler_fdpic_GOT, &fdpic_func_desc[1]))
- 			return 1;
- 	}
+diff --git a/drivers/clk/qcom/gcc-msm8939.c b/drivers/clk/qcom/gcc-msm8939.c
+index ffd7f14fcbaf8..3900a06189ff9 100644
+--- a/drivers/clk/qcom/gcc-msm8939.c
++++ b/drivers/clk/qcom/gcc-msm8939.c
+@@ -3665,6 +3665,7 @@ static struct clk_branch gcc_venus0_vcodec0_clk = {
+ 
+ static struct clk_branch gcc_venus0_core0_vcodec0_clk = {
+ 	.halt_reg = 0x4c02c,
++	.halt_check = BRANCH_HALT,
+ 	.clkr = {
+ 		.enable_reg = 0x4c02c,
+ 		.enable_mask = BIT(0),
+@@ -3682,6 +3683,7 @@ static struct clk_branch gcc_venus0_core0_vcodec0_clk = {
+ 
+ static struct clk_branch gcc_venus0_core1_vcodec0_clk = {
+ 	.halt_reg = 0x4c034,
++	.halt_check = BRANCH_HALT,
+ 	.clkr = {
+ 		.enable_reg = 0x4c034,
+ 		.enable_mask = BIT(0),
+@@ -3754,6 +3756,7 @@ static struct gdsc venus_core0_gdsc = {
+ 	.pd = {
+ 		.name = "venus_core0",
+ 	},
++	.flags = HW_CTRL_TRIGGER,
+ 	.pwrsts = PWRSTS_OFF_ON,
+ };
+ 
+@@ -3762,6 +3765,7 @@ static struct gdsc venus_core1_gdsc = {
+ 	.pd = {
+ 		.name = "venus_core1",
+ 	},
++	.flags = HW_CTRL_TRIGGER,
+ 	.pwrsts = PWRSTS_OFF_ON,
+ };
  
 -- 
 2.53.0
