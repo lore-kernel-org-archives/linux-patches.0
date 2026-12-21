@@ -1,59 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875009;
-	b=2910uK3Tz0yeUwSYwD8BzGGMAZrboOHSACLFEN7TrzlrpuCYhIMIbRkhDbs5+vWXKGjw
-	 +gPqiVpstIVNGUNLu3RbG55P0nV7l1yBFSkBNLt3oG19tFulUz8Em9dyB/VZiMLvcja7p
-	 W+i2dyQNgTxq/bw5kNcgiFSTL+c5NU3TEhdbdSY9jZj0VUKF/Hoe9oUUsGDOeHOD5/d/G
-	 IwU3ftTvHz+njuxodM7Pnu1sVim59oNmP+XdZpimYUFO/vxdmGGgTsf301RzqpdpdlXSV
-	 mjhpEAd/Y/2sAdQBDKsd2DtfRdfJgdirmzXRzTmAZYNCDet9jE77Z9JphiszpcfkF/A==
+	t=1797875012;
+	b=BRPNVs0OHXW6HVxUPwiCNmJ7yeExoV7Ew9B8Oqd/HMUvbdmB6o3oMMRfe/meu0WH+jYY
+	 LOLncl4zU80p9tV1UmbPklwmTXSyM19+nqkPToYqJQo6Hy33lWqeRdSn5XQ2GLfpOmTMS
+	 9zKfQ2+DoZCtJOBpXSwSnSlK5AhoT/8jtEYnNUp0M4moW4QwpWCO8SmsmkWUa2ZDPtN4v
+	 nA4trb4fAgs+KpC27qzglEWE+wQrB8DasWDzKGDD5udFgtvhHl+cVK3oJuafyvmVA+VWa
+	 K8zChtDZrFRNgN3rYGcWMxZashh9eAxOU1T1IOiHkbowwqnsPO0ZU7Wr7JJ+p/9KQzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875009;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875012;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=mC6xuGJ+299qwJZ1ZuExB4aM6wkqIAAidiC0y6Zyzm0=;
-	b=ZgUWxIr9SRvW3cpzIJP9y3r3A0cfK5CBTewyUsMP8Ucdf459GjrYVunUDoPQ9j1BCyNB
-	 k1gcuJkKinDPS6ioYuiPKpTmGP6AzBnfTiT888mGTI04XxtTIgTt6bOloDcyeDkL3fzCC
-	 g715bmqXeJdYyNTPCWYES36lP8uvCYZiKfdVAxtjqyROK2C1cPKYApTRzQKYgOdsK/0Ln
-	 /FZKTTPY8RlunU6qMYV0oWag4ZSsRCXuhIBWxX724zGW1weslqpzbqZoBOCfIT1iydbhx
-	 NolB5ke5Ffx8D4zyvIzWS5ThTFzw0P5go74gTPmUhwBQZwV20c/Snt076sgdID2Hw8Q==
+	bh=IURDKbpftzpDsT3WM73Ox+5jKPYerFBfdO5lLlmVBNo=;
+	b=Xy/WbLef1jmUML48O/HigoEDZfInZV5YMd8diBtYAkwK+u7/zdAu/6WjnEP59cCQQPKv
+	 W2rjiP4ndj+4eEYbX+FQiSs9LMor1RsC4ZgF5GObOOeQRT9C/qrEi9yDnRS9HdQuZYOF1
+	 XdKnCc6DZajq8/225D0UYahikPj7bkSNlB93YhOaE8HbQddssHd1YgpdNAb5wQbtu6duV
+	 IQljoMoNAhWVBtN6LV7sd7646/BmSG4N2ySDmEXDGn8XIDyPcBidtTkHhRa+NyECjuttd
+	 5h7ExVHiQ7VWkdzrxXuVhy30AkZo5YZi0KCOquA5ILvUp/APgqofrMT36/KJzCpdpbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iVRHbnOs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g687XrVD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D8AF616EF9F;
-	Mon, 21 Dec 2026 17:43:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 332F7616EFB9;
+	Mon, 21 Dec 2026 17:43:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iVRHbnOs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 693B71F000DD;
-	Mon, 21 Dec 2026 17:43:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g687XrVD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B1391F000DE;
+	Mon, 21 Dec 2026 17:43:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875009;
-	bh=mC6xuGJ+299qwJZ1ZuExB4aM6wkqIAAidiC0y6Zyzm0=;
+	s=k20260515; t=1797875011;
+	bh=IURDKbpftzpDsT3WM73Ox+5jKPYerFBfdO5lLlmVBNo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iVRHbnOsZcym/cy6Maonv+Zf7Xw2bvot1GEpEvu9IGrqsSf8Sa4Zc6YwYzWYw/Imu
-	 7YXsiJe2cfiRc2nzHcqq5yTdkc+xJNnl77bDVcMXb1Ao343JA2r0D8XUuP1ADftJLR
-	 41bSYN5oy8pAMhyDGrpgg44LrgynI+FnDkKmEk2PhWQz99Ad3h4HtTxoNQYLo0/tyB
-	 vwz+2HR8yX33fNipTecbgPqFKBtMCQvbuOC+bTnV/poLqK/97hQSEyWUq/r+dv9nsH
-	 K/NlUGLD1e/sLTXegZhWi5InXFsTE2JjMjuSpV+xsAg4p6feia1YmomkjgXx5y6ZXc
-	 EhjISwPD+oqbA==
+	b=g687XrVDiCMziWWng9wtUcjxKdFI63LXrU/7yGIIIdIFCuplbu8FHiNg/7Gy+CWy9
+	 9DDI+5fEO2bXaUuF/WXkCo14AupvozcNbZHWGrzXtraj7YEGQ3gHLRcz4dvRZHsXA1
+	 tdqg+Txzd157eS9yLy9n9Rj+wXXoYkrPLQWRyQ9R/2/vKh1MBdQQzPmzBCwGq3kOr/
+	 Wiwfg0pqv0Pd65bdQ77us1rrdDb+kaZhjYmJ/jMinQpYRusGosnxemEglEYjUPRj+P
+	 FroQP7eh/zYyiY+qh14Pvci57ep4XCogo5Sqpx5aodm+FYFNy2KkclYjeWnZMyF8LE
+	 nt9PYmn3Ve9Mg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zhang Heng <zhangheng@kylinos.cn>,
-	Brett <brettwstevens69@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Fangzhi Zuo <jerry.zuo@amd.com>,
+	Jani Nikula <jani.nikula@intel.com>,
+	Harry Wentland <harry.wentland@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	tzimmermann@suse.de,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ALSA: hda/realtek: Add quirk for Lenovo Yoga Pro 7 14ASP9
-Date: Mon, 21 Dec 2026 12:05:05 -0500
-Message-ID: <20261221171316.1184659-990-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] drm/edid: Parse HDMI 2.2 FRL rates from the SCDS
+Date: Mon, 21 Dec 2026 12:05:06 -0500
+Message-ID: <20261221171316.1184659-991-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,327 +76,341 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Zhang Heng <zhangheng@kylinos.cn>
+From: Fangzhi Zuo <jerry.zuo@amd.com>
 
-[ Upstream commit 8837de32d316e17f9e78df642457614eeb600956 ]
+[ Upstream commit fa19199dc93ccf09ff5aaee7014f4596280911f8 ]
 
-Lenovo Yoga Pro 7 14ASP9 (ALC287, codec SSID 17aa:3903) has a silent
-bass speaker.  Its PCI SSID 17aa:38a7 is shared with Y780P AMD YG dual,
-so it matches ALC287_FIXUP_TAS2781_I2C instead of the bass-speaker
-fixup. Match on codec SSID to apply
-ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK_PIN.
+[Why]
+drm_get_max_frl_rate() only decodes Max_FRL_Rate values 1-6, so a sink
+advertising an HDMI 2.2 rate (7, 8 or 9) falls into the default case and
+is reported as having no FRL support at all.
 
-Reported-by: Brett <brettwstevens69@gmail.com>
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222007
-Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261118015552.201306-4-zhangheng@kylinos.cn
+[How]
+Decode the HDMI 2.2 Max_FRL_Rate values 7, 8 and 9 as 16, 20 and 24 Gbps
+per lane over 4 lanes.
+
+Signed-off-by: Fangzhi Zuo <jerry.zuo@amd.com>
+Reviewed-by: Jani Nikula <jani.nikula@intel.com>
+Reviewed-by: Harry Wentland <harry.wentland@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 12d5a58d5bd747da992a04da44cfcaf711c8fef9)
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `8837de32d316` to the checked-out **Linux v7.3.6** tree. I
-tested its actual quirk lookup before and after the patch. With PCI
-subsystem ID `17aa:38a7`, the Yoga’s codec ID `17aa:3903` was the only
-one of 65,536 Lenovo codec subdevice IDs whose result changed. It
-switched from the TAS2781 amplifier fixup to the existing Yoga bass-
-speaker fixup. The upstream commit applies cleanly. Restored audio on
-the physical laptop remains unverified. [Hardware
-report](https://bugzilla.kernel.org/attachment.cgi?id=310841) ·
-[Upstream submission](https://patch.msgid.link/20261118015552.201306-4-
-zhangheng@kylinos.cn)
+**Backport this commit to the checked-out v7.3.6 tree
+(`1a0388846138e`).** The parser currently turns a valid HDMI 2.2 sink
+capability into zero, which makes the Intel display driver skip Fixed
+Rate Link (FRL) training on an otherwise eligible DisplayPort-to-HDMI
+converter. In a compiled test using the local code, rate code 9 and a 48
+Gbit/s converter produced a zero training limit before the patch and a
+48 Gbit/s limit afterward. That restores use of a link rate this kernel
+already supports. AMD needs a companion change to get the same benefit.
+[Local parser](/home/sasha/linux-cve/drivers/gpu/drm/drm_edid.c:6141) ·
+[Intel training decision](/home/sasha/linux-
+cve/drivers/gpu/drm/i915/display/intel_dp.c:4280)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `ALSA: hda/realtek`, verb `Add`. The intent is to
-restore the Lenovo Yoga Pro 7 14ASP9’s silent bass speaker by selecting
-the correct board quirk. |
-| 1.2 Tags | `Reported-by: Brett <brettwstevens69@gmail.com>` · `Closes:
-https://bugzilla.kernel.org/show_bug.cgi?id=222007` · `Signed-off-by:
-Zhang Heng <zhangheng@kylinos.cn>` · `Signed-off-by: Takashi Iwai
-<tiwai@suse.de>` · `Link:
-https://patch.msgid.link/20261118015552.201306-4-zhangheng@kylinos.cn`.
-These are all the trailers. There is one human reporter and no formal
-`Tested-by`, `Reviewed-by`, `Acked-by`, `Fixes`, or stable `Cc`. |
-| 1.3 Body | The Yoga and Y780P share PCI ID `17aa:38a7`. Automatic
-selection gives the Yoga `ALC287_FIXUP_TAS2781_I2C`, leaving its bass
-speaker silent. The author identifies codec ID `17aa:3903` as the
-discriminator. The commit names no affected kernel version and contains
-no crash trace. |
-| 1.4 Hidden fix | The subject describes a table addition. The body and
-reporter identify a concrete loss of speaker output during ordinary use.
-[Bug 222007](https://bugzilla.kernel.org/show_bug.cgi?id=222007) |
+- **1.1 Record:** Subsystem `drm/edid`. Action `Parse`. The patch
+  decodes three HDMI 2.2 maximum FRL rates from the Sink Capability Data
+  Structure (SCDS).
+- **1.2 Record:** `Signed-off-by: Fangzhi Zuo <jerry.zuo@amd.com>`,
+  `Reviewed-by: Jani Nikula <jani.nikula@intel.com>`, `Reviewed-by:
+  Harry Wentland <harry.wentland@amd.com>`, `Signed-off-by: Alex Deucher
+  <alexander.deucher@amd.com>`. The message identifies source commit
+  `12d5a58d5bd7`. It has no `Fixes`, `Reported-by`, `Tested-by`, `Acked-
+  by`, `Link`, or stable `Cc` trailer. [Mainline commit](https://linux.g
+  ooglesource.com/linux/kernel/git/torvalds/linux/%2B/fa19199dc93ccf09ff
+  5aaee7014f4596280911f8)
+- **1.3 Record:** The author identifies a specific failure. An HDMI sink
+  advertising code 7, 8, or 9 gets recorded as supporting zero lanes at
+  zero Gbit/s. The message names the HDMI specification version and
+  supplies no affected kernel version, display model, trace, or hardware
+  test.
+- **1.4 Record:** The subject reads like protocol enablement, but the
+  body describes loss of an existing capability. The local Intel driver
+  confirms the distinction matters because zero suppresses training even
+  at an older, mutually supported rate. [Sink eligibility
+  check](/home/sasha/linux-
+  cve/drivers/gpu/drm/i915/display/intel_dp.c:4248)
 
 ### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `sound/hda/codecs/realtek/alc269.c`,
-**+2/−0**. One hunk adds a comment and an entry to `alc269_fixup_tbl[]`.
-No function changes. |
-| 2.2 Flow | Before the patch, automatic lookup reaches the Y780P PCI
-entry. After the patch, it first checks the Yoga codec ID. A match
-selects `ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK_PIN`. A different codec ID
-can continue to the Y780P entry. This runs during normal codec probe. |
-| 2.3 Mechanism | Hardware quirk selection is order-sensitive.
-`HDA_CODEC_QUIRK` marks an entry for codec-SSID matching, and
-`snd_hda_pick_fixup()` takes the first match. Adding the entry *after*
-the shared PCI entry would leave the bug in place. [Local lookup
-loop](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:1022) |
-| 2.4 Quality | The change uses the existing exact-match macro and
-fixup. The remaining compatibility question is whether another supported
-machine reuses codec SSID `17aa:3903` and needs different routing. The
-local Realtek table contains no competing entry for that ID. |
+- **2.1 Record:** One file, `drivers/gpu/drm/drm_edid.c`, one hunk, one
+  function, `drm_get_max_frl_rate()`. Twelve insertions and zero
+  deletions.
+- **2.2 Record:** On the normal EDID parsing path, inputs 7, 8, and 9
+  previously reached `default`. The new cases return four lanes at 16,
+  20, and 24 Gbit/s per lane respectively. Codes 0–6 and 10–15 retain
+  their previous results. [Submitted diff](https://mail-archive.com/dri-
+  devel%40lists.freedesktop.org/msg647724.html)
+- **2.3 Record:** This is a capability-decoding error. The local masks
+  already extract all four bits, so the values reach the switch intact.
+  Both the ordinary FRL field and the Display Stream Compression (DSC)
+  FRL field use this decoder. [Field masks](/home/sasha/linux-
+  cve/include/drm/drm_edid.h:254) · [DSC caller](/home/sasha/linux-
+  cve/drivers/gpu/drm/drm_edid.c:6210) · [Ordinary
+  caller](/home/sasha/linux-cve/drivers/gpu/drm/drm_edid.c:6304)
+- **2.4 Record:** The change writes constants that fit both existing
+  `u8` outputs. It adds no indexing, hardware access, allocation, or
+  locking. The material risk is how consumers handle a larger maximum.
+  Intel caps it at the converter limit, and AMD’s existing conversion
+  returns zero for the new pairs. [Intel limit](/home/sasha/linux-
+  cve/drivers/gpu/drm/i915/display/intel_dp.c:4189) · [AMD
+  conversion](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c:1169)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Blame initially points to driver split `aeeb85f26c3b`.
-Following the line into its predecessor identifies `3babae915f4c`, which
-added the Y780P PCI entry. That commit first reached a mainline release
-in v6.6 and is an ancestor of local `HEAD`. This dates the colliding
-entry. The earliest failure on an actual Yoga is unknown. |
-| 3.2 Fixes target | No `Fixes:` trailer to follow. I inspected
-`3babae915f4c` directly and verified that it added the exact `17aa:38a7`
-mapping still present locally. |
-| 3.3 File history | Recent local changes include speaker fixes for
-Alienware and Lenovo systems. Upstream, the adjacent commits
-`66ffe55a5d3b` and `26868f2e598b` address THUNDEROBOT and HP machines.
-The Yoga change stands alone. |
-| 3.4 Author | Zhang Heng is a recurring Realtek contributor. Local
-history includes Yoga speaker quirk `616fd322e024` and Legion quirk-
-ordering fix `7e77c09e23da`. Signer and committer Takashi Iwai is listed
-as a SOUND maintainer. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:25610) |
-| 3.5 Prerequisites | `5b1913a79c3e` supplied codec-specific quirk
-lookup, and `3790a3d6dbbc` supplied the Yoga bass-pin fixup. Both are
-ancestors of local `HEAD`, and both implementations are present. No
-additional commit is needed. |
+- **3.1 Record:** Blame attributes the entire local switch to
+  `4499d488f6ee`, “drm/edid: Parse MAX_FRL field from HFVSDB block.” It
+  introduced the HDMI 2.1 decoder, first present in the v5.12 release
+  cycle. The limitation arises when newer sinks use the additional
+  encodings.
+- **3.2 Record:** There is no `Fixes` target. An ancestry check
+  independently confirmed that `4499d488f6ee` is in local `HEAD`.
+- **3.3 Record:** Recent file history includes panel-type parsing
+  (`1258f9c9ff1d`) and a tiled-block bounds fix (`faaa1e115583`).
+  Neither changes this switch. The candidate was submitted as patch 1 of
+  2. [Series cover letter](https://mail-archive.com/dri-
+  devel%40lists.freedesktop.org/msg647725.html)
+- **3.4 Record:** Fangzhi Zuo is a recurring AMD display contributor.
+  Local history includes FRL status polling (`df94112ceebf`) and HDMI
+  DSC capability parsing (`5d7e0cc4afda0`). `MAINTAINERS` identifies
+  reviewers Wentland and Nikula as AMD Display Core and Intel DRM
+  Display maintainers respectively. [AMD maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:1112) · [Intel maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:13050)
+- **3.5 Record:** The parser patch has no missing prerequisite. Its
+  companion, `175fcf337795`, changes AMD’s reverse conversion from lane
+  count and rate back to an index. AMD needs that follow-up for end-to-
+  end benefit. The Intel path consumes the parsed numbers directly. [AMD
+  call site](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c:1217) ·
+  [Intel consumer](/home/sasha/linux-
+  cve/drivers/gpu/drm/i915/display/intel_dp.c:4139)
 
-### Phase 4 — Mailing list and hardware report
+### Phase 4 — Mailing-list research
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched by patch ID. The Yoga fix
-was v1 patch 4/4 on November 11 and v2 patch 3/4 on November 18. The v2
-cover says the Yoga change was unchanged. Stefan Binding’s objection
-concerned an ASUS amplifier entry, which the author dropped. Iwai
-accepted v2. I found no Yoga-specific objection, stable nomination, or
-later revision in the retrieved discussion. [v1](https://patch.msgid.lin
-k/20261111125637.1046581-4-zhangheng@kylinos.cn) · [v2 cover](https://pa
-tch.msgid.link/20261118015552.201306-1-zhangheng@kylinos.cn) ·
-[Maintainer reply](https://patch.msgid.link/87tslewb78.wl-tiwai@suse.de)
-|
-| 4.2 Recipients | `b4 dig -w` identified both SOUND maintainers,
-Takashi Iwai and Jaroslav Kysela, the `linux-sound` and `linux-kernel`
-lists, the author, and Brett. Iwai’s reply establishes his involvement.
-Recipient status alone does not establish review by the others. |
-| 4.3 Report | One reporter documented model `83HN`, ALC287, both
-subsystem IDs, and kernel `7.2.3-arch1-3`. The main speakers played, but
-the bass speaker was silent and playback sounded thin. Brett marked the
-forced-fixup workaround unconfirmed on that machine. Zhang later
-endorsed the test results and patch placement, without documenting a
-post-patch listening test. Bugzilla recorded normal severity and P3
-priority. [Reporter’s
-attachment](https://bugzilla.kernel.org/attachment.cgi?id=310841) · [Bug
-and follow-up](https://bugzilla.kernel.org/show_bug.cgi?id=222007) |
-| 4.4 Series | The other v2 patches address THUNDEROBOT speaker resume,
-HP Pavilion internal speakers, and HP mute LEDs. None supplies code
-referenced by the Yoga entry. [Series cover](https://patch.msgid.link/20
-261118015552.201306-1-zhangheng@kylinos.cn) |
-| 4.5 Stable discussion | The stable archive returned older same-model
-messages about AMD microphone detection. Searches by model and bug
-number found no stable-specific request or objection concerning this
-bass-speaker issue. [Earlier microphone patch](https://patch.msgid.link/
-20250515222741.144616-1-talhah.peerbhai@gmail.com) |
+- **4.1 Record:** `b4 dig` and its `-a` revision lookup received server
+  errors from lore. The mailing-list archive supplied the original
+  `[PATCH 1/2]`, whose three cases match the commit. Jani Nikula
+  reviewed the patch and Harry Wentland reviewed the series. Neither
+  review raised an objection or requested changes. I found no numbered
+  revision in the material retrieved. [Original
+  submission](https://mail-archive.com/dri-
+  devel%40lists.freedesktop.org/msg647724.html) · [Nikula’s
+  review](https://mid.mail-archive.com/dri-
+  devel%40lists.freedesktop.org/msg648026.html) · [Wentland’s
+  review](https://www.mail-archive.com/dri-
+  devel%40lists.freedesktop.org/msg647961.html)
+- **4.2 Record:** `b4 dig -w` also failed. Archived thread headers
+  identify Alex Deucher, Harry Wentland, Leo Li and DRM maintainers
+  among the recipients, with `dri-devel` and `amd-gfx` copied. [Archived
+  thread headers](https://lore-kernel.gnuweeb.org/amd-
+  gfx/20261029004457.40545-3-jerry.zuo%40amd.com/)
+- **4.3 Record:** The cover letter describes the link training below the
+  sink’s capability. I found no independent report identifying a
+  display, measured rate, or affected-user count for this bug. [Author’s
+  account](https://mail-archive.com/dri-
+  devel%40lists.freedesktop.org/msg647725.html)
+- **4.4 Record:** Patch 2 adds the AMD mappings and three KUnit cases
+  for the reverse conversion. Those cases test AMD’s helper. The parser
+  received separate testing in this review. [Companion
+  submission](https://lore-kernel.gnuweeb.org/amd-
+  gfx/20261029004457.40545-3-jerry.zuo%40amd.com/)
+- **4.5 Record:** The retrieved reviews contain no stable nomination or
+  objection. Direct stable-archive search was inaccessible, so the wider
+  stable-list discussion remains unverified.
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-| Step | Record: |
-|---|---|
-| 5.1 Changed functions | None. The changed object is
-`alc269_fixup_tbl[]`. |
-| 5.2 Caller | `alc269_probe()` is the table’s sole direct consumer. The
-driver registers that probe for a codec ID table containing Realtek
-ALC287 (`10ec:0287`). [Table lookup](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:9458) · [Codec
-ID](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:9550) |
-| 5.3 Callees | `snd_hda_pick_fixup()` selects the entry. At pre-probe,
-the selected Yoga callback configures pin `0x17`, overrides its
-connection list, and prefers DAC `0x02` for the bass speaker. Its
-chained fixup adds the existing speaker verbs at probe. [Pin
-callback](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:3653)
-· [Fixup chain](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:6867) · [Fixup
-dispatch](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:784) |
-| 5.4 Reachability | On the normal HDA binding path,
-`hda_codec_driver_probe()` calls the codec’s probe operation.
-`alc269_probe()` selects the fixup and applies its pre-probe action
-before parsing the audio configuration. The user hears the result during
-ordinary playback. [HDA binding](/home/sasha/linux-
-cve/sound/hda/common/bind.c:124) · [Probe sequence](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:9481) |
-| 5.5 Similar cases | The local table already places Yoga Slim 7 codec
-ID `17aa:391a` ahead of shared PCI ID `17aa:38b4` and assigns it the
-same bass-pin fixup. The Legion codec-specific entries also demonstrate
-why placement matters. [Adjacent Lenovo quirks](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:8377) |
+- **5.1 Record:** `drm_get_max_frl_rate()` is the only modified
+  function.
+- **5.2 Record:** It has two direct callers,
+  `drm_parse_hdmi_forum_scds()` for the ordinary rate and
+  `drm_parse_dsc_info()` for the DSC rate. `drm_parse_cea_ext()`
+  dispatches both HDMI Forum vendor-specific and sink capability data
+  blocks to the SCDS parser. [CTA dispatch](/home/sasha/linux-
+  cve/drivers/gpu/drm/drm_edid.c:6516)
+- **5.3 Record:** The modified helper has no callees. Intel multiplies
+  the returned lane count and rate, takes account of an applicable DSC
+  limit, and caps the result at the converter maximum. The local
+  converter decoder returns at most 48 Gbit/s. [Intel
+  calculation](/home/sasha/linux-
+  cve/drivers/gpu/drm/i915/display/intel_dp.c:4139) · [Converter
+  capability table](/home/sasha/linux-
+  cve/drivers/gpu/drm/display/drm_dp_helper.c:3684)
+- **5.4 Record:** A DRM master can force a connector probe with
+  `GETCONNECTOR`. Intel’s detect callback reads the EDID, calls
+  `drm_edid_connector_update()`, and reaches the CTA parser. During link
+  setup, `intel_dp_check_frl_training()` skips training if the parsed
+  sink maximum is zero. An ordinary non-master query cannot force that
+  reprobe. [Ioctl gate](/home/sasha/linux-
+  cve/drivers/gpu/drm/drm_connector.c:3543) · [Intel EDID
+  update](/home/sasha/linux-
+  cve/drivers/gpu/drm/i915/display/intel_dp.c:6174) · [Link
+  setup](/home/sasha/linux-
+  cve/drivers/gpu/drm/i915/display/intel_ddi.c:2708)
+- **5.5 Record:** AMD’s reverse decoder is the matching six-rate
+  assumption. A separate DP diagnostic iterates over the parsed lane
+  count to read per-lane error status. Four is already a supported
+  count, with registers for lanes 0–3. [Error-counter
+  loop](/home/sasha/linux-
+  cve/drivers/gpu/drm/display/drm_dp_helper.c:3955) · [Lane
+  registers](/home/sasha/linux-cve/include/drm/display/drm_dp.h:1378)
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` gives **v7.3.6**, commit
-`1a0388846138`. The Y780P entry is present at line 8395. The unpatched
-lookup test selected TAS2781 for the reporter’s exact PCI and codec IDs.
-[Local Y780P entry](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:8395) |
-| 6.2 Application | The upstream commit passes `git apply --check
---index --verbose` with a 213-line offset and needs no edit. The
-expanded 20-line-context rendering in the question fails a literal
-application because surrounding entries differ. Applying the upstream
-commit itself resolves that context difference. |
-| 6.3 Equivalent fixes | Local Realtek source and targeted history
-searches found no `14ASP9` or `0x3903` fix. The existing same-model AMD
-ASoC changes concern microphone capture. The before-patch lookup
-confirms the speaker misselection persists. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, consistent with
+  the Makefile. Its switch goes directly from case 6 to case 0 and
+  `default`. [Local switch](/home/sasha/linux-
+  cve/drivers/gpu/drm/drm_edid.c:6164)
+- **6.2 Record:** `git apply --check --verbose` accepted the exact
+  candidate hunk at line 6165 with a −29-line offset. No adaptation is
+  needed. The AMD companion also passed a separate applicability check,
+  including its test hunks.
+- **6.3 Record:** Local commit `71b57dd92f94` corrects when Intel should
+  honor a sink’s DSC limit. It leaves the EDID decoder untouched.
+  Inspection and execution of the local parser confirmed the false zero
+  persists.
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. It affects board-
-specific speaker routing in the ALSA Realtek HDA codec driver. The
-relevant build option is `CONFIG_SND_HDA_CODEC_ALC269` under Realtek HDA
-support. [Kconfig](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/Kconfig:45) |
-| 7.2 Activity | The latest 20 local Realtek commits include speaker,
-microphone, and mute-LED fixes across multiple laptop models. The driver
-is actively maintained. |
+- **7.1 Record:** **IMPORTANT** — shared DRM display capability parsing.
+  The specific impact is limited to display configurations consuming the
+  affected HDMI fields. Both i915 and Xe build the Intel display code
+  traced here. [i915 Makefile](/home/sasha/linux-
+  cve/drivers/gpu/drm/i915/Makefile:355) · [Xe
+  Makefile](/home/sasha/linux-cve/drivers/gpu/drm/xe/Makefile:280)
+- **7.2 Record:** The last 20 local DRM commits show active work across
+  several display and GPU drivers. The blame and file history establish
+  that this particular decoder predates that recent activity.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of the affected Yoga hardware running the
-ALC269-family driver. One affected owner is documented. |
-| 8.2 Trigger | Automatic codec probing with the reported IDs and no
-overriding model selection. The failure is deterministic in the lookup
-test. An unprivileged user experiences the symptom by playing audio
-after probe. |
-| 8.3 Severity | **MEDIUM.** One physical speaker remains silent during
-normal use. The reporter verified that the main speaker pair still
-plays. [Hardware
-report](https://bugzilla.kernel.org/attachment.cgi?id=310841) |
-| 8.4 Benefit and risk | **High benefit for affected owners, low
-regression risk.** The patch selects the existing route for a documented
-speaker failure. For the shared PCI ID, the before/after test found
-exactly one changed codec subdevice ID. Physical playback and behavior
-on any undocumented machine reusing the Yoga codec ID remain unverified.
-|
+- **8.1 Record:** The clearest standalone benefit is for an Intel
+  display driving an affected HDMI sink through an FRL-capable, source-
+  controlled protocol converter. AMD’s Display Core still receives rate
+  index zero with this patch alone.
+- **8.2 Record:** The trigger is deterministic when the sink advertises
+  ordinary rate code 7, 8, or 9. For Intel to start training, the
+  converter must also support source control and the link must be
+  eligible and not already trained. Frequency in deployed hardware is
+  unverified. [Training conditions](/home/sasha/linux-
+  cve/drivers/gpu/drm/i915/display/intel_dp.c:4284)
+- **8.3 Record:** **MEDIUM** — loss of FRL training on a capable display
+  connection. The before/after test demonstrated the wrong decision. It
+  did not establish loss of a particular resolution or refresh rate on
+  physical hardware.
+- **8.4 Record:** **Meaningful benefit for affected users, low backport
+  risk.** The test covered every ordinary and DSC field encoding,
+  including their interaction with Intel’s converter ceiling. For
+  example, code 9 decoded to 96 Gbit/s total while the tested 48 Gbit/s
+  converter still limited the training rate to 48 Gbit/s.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-**9.1 Record:** The owner’s hardware IDs and symptom, the reproduced
-wrong selection on v7.3.6, the verified change to the intended fixup,
-and the clean application support backporting. The principal limitation
-is the absence of a documented listening test on the patched 14ASP9. The
-test establishes routing selection, while the reporter establishes the
-user impact.
+- **9.1 Record:** Evidence for backporting includes a reproducible false
+  zero, an existing training path affected by it, bounded downstream
+  behavior, maintainer review, and a clean apply. The limitation is
+  AMD’s need for patch 2. Physical-link behavior, deployment prevalence,
+  and complete archive history remain unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:8)
 
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
+| Criterion | Result | Evidence |
 |---|---|---|
-| 1. Obviously correct and tested | **PASS** | Compiled and exercised
-the local lookup implementation and full table before and after
-patching, in both debug-verbose and normal configurations. Hardware
-playback remains unverified. |
-| 2. Fixes a real user bug | **PASS** | Brett documented a silent bass
-speaker and the IDs that reproduce the wrong selection. |
-| 3. Important issue | **PASS** | Persistent loss of a speaker is a
-user-visible hardware failure. The local stable rules expressly include
-hardware quirks. |
-| 4. Small and contained | **PASS** | One table entry and one comment,
-+2/−0 in one driver file. |
-| 5. No new feature or API | **PASS** | The patch selects an existing
-fixup using an existing macro. |
-| 6. Applies to this tree | **PASS** | The upstream patch passes the
-index-aware applicability check on v7.3.6. |
+| Obviously correct and tested | PASS | Compiled local parser and
+consumer checks passed before and after applying the hunk to a temporary
+copy. |
+| Fixes a real user-affecting bug | PASS | A valid sink maximum
+currently suppresses an existing Intel FRL training path. |
+| Important issue | PASS | Functional loss of a supported display-link
+mode, with medium severity. |
+| Small and contained | PASS | Twelve added lines in one switch. |
+| No new feature or API | PASS | Corrects the maximum supplied to
+existing consumers. The patch introduces no interface or link-training
+mechanism. |
+| Applies to this checkout | PASS | Exact patch accepted with a line
+offset only. |
 
-**9.3 Record:** The applicable exception is a **hardware quirk for an
-existing driver**. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:12)
-
-**9.4 Record:** The narrowly scoped selection change addresses a
-reported failure on hardware supported by this tree. The decision rests
-on the hardware report, local code, and differential test.
+- **9.3 Record:** No exception is needed. This qualifies as a display
+  interoperability fix under the ordinary stable bug-fix rule.
+- **9.4 Record:** Backport the parser change to v7.3.6 on its standalone
+  Intel merit. Include `175fcf337795` to carry the correction through
+  AMD’s separate conversion.
 
 ### Verification
 
-- **Phase 1.** Used the Makefile, exact tag, and `git describe HEAD` to
-  identify the tree. A path-limited subject search found no candidate on
-  the local `master` ref and found `8837de32d316` on `origin/master`.
-  `git show` verified the subject, body, authorship, and all trailers.
-- **Phase 2.** Inspected the full commit diff, `--numstat`, both quirk
-  macros, and the lookup loop. Confirmed one hunk, +2/−0, first-match
-  behavior, and a clean `git diff --check`.
-- **Phase 3.** Followed line-limited blame through the driver split.
-  Path-limited history and `git show` identified the original Y780P
-  entry, existing Yoga fixup, and codec lookup support. `git merge-base
-  --is-ancestor` verified their history and local presence. File and
-  author logs, adjacent commits, and `MAINTAINERS` established series
-  and maintainer context.
-- **Phase 4.** Ran `b4 dig` with the default, `-a`, `-w`, and `-m` modes
-  and read both revision threads. Direct Lore HTML access failed, but
-  `b4` retrieved the messages. Read Bugzilla’s report, comments,
-  metadata, and attachment. Queried the stable archive by model, bug
-  number, and date, and checked the separate AMD microphone discussion.
-  No bass-specific stable discussion surfaced.
-- **Phase 5.** Semcode was unavailable. Source searches and direct reads
-  traced the ALC287 ID, driver binding, table consumer, lookup, pre-
-  probe application, pin configuration, chained verbs, and sibling
-  ordering.
-- **Phase 6.** Checked local source, path history, candidate ancestry,
-  and the index-aware dry run. Applied the upstream diff to a temporary
-  copy of the `HEAD` file. Compared that copy with the original using
-  the local lookup implementation and both complete quirk tables. All
-  65,536 Lenovo codec subdevice IDs were checked at PCI `17aa:38a7` in
-  both builds. Only `3903` changed. Separate assertions for the existing
-  Legion and Yoga Slim selections also passed.
-- **Phase 7.** Read Realtek Kconfig and Makefile entries and the latest
-  20 path-limited subsystem commits. The checkout’s current `.config`
-  disables Realtek HDA, so the test was a host-side lookup test.
-- **Phase 8.** Cross-checked the reported IDs and playback symptoms
-  against the probe trace and lookup results. Severity, benefit, and
-  regression risk are assessments based on those observations.
-- **Phase 9.** Checked the local stable rules and verified mainline
-  ancestry. **Unverified:** post-patch acoustic output on the physical
-  14ASP9, the first kernel on which an owner experienced the failure,
-  and whether additional machines reuse codec SSID `17aa:3903`.
+| Phase | Actions and results |
+|---|---|
+| 1 | Read the supplied message and `git show` for `12d5a58d5bd7`.
+Checked author, intent, trailers, and the corresponding mainline commit
+`fa19199dc93c`. |
+| 2 | Inspected the hunk and `--numstat`, compared patch IDs, and read
+the local masks, output types, and switch. Both commit forms yielded
+patch ID `0751f9c35a91665dc4564cc998d77c794448675d`. |
+| 3 | Ran line-limited blame, inspected the introducing commit, and
+checked ancestry against `HEAD`, v5.11, v5.12-rc1 and v5.12. Ran path-
+limited file, author, function-name, and FRL history searches. Checked
+reviewer roles in `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, retried it with external access, and ran `-a` and
+`-w`. Lore returned server errors. Subject, author, revision, and stable
+searches recovered the original posting, cover letter, recipients, and
+both reviews through archive mirrors. A complete revision or stable-
+discussion record could not be verified. |
+| 5 | Searched callers and field readers with `git grep` and `rg`. Read
+the probe callbacks, CTA and DSC dispatch, Intel training gate and
+ceiling, AMD conversion, and DP diagnostic loop. |
+| 6 | Checked `git describe`, `HEAD`, the Makefile, file history,
+related commit `71b57dd92f94`, and the exact local source. Ran
+independent dry applications of both patches. The candidate was applied
+only to a temporary source copy for testing. |
+| 7 | Inspected the last 20 path-limited DRM commits and the Intel
+driver build files. |
+| 8 | Compiled the extracted local SCDS and DSC parsers, Intel
+capability helpers and limit expression, and AMD conversion with host
+`cc`. Each build passed **3,584 combinations**: 16 ordinary codes × 16
+DSC codes × 2 converter DSC states × 7 converter ceilings. With code 9
+and a 48 Gbit/s converter, Intel eligibility changed from false to true
+and the limit from 0 to 48. AMD’s index remained zero. No physical
+display, full kernel build, or hardware link training was tested. |
+| 9 | Compared the verified behavior, diff size, test coverage,
+companion scope, and applicability against the checked-out stable rules.
+|
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/gpu/drm/drm_edid.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 514f798ca51a9..897022359d5b2 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -8588,6 +8588,8 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x17aa, 0x3886, "Y780 VECO DUAL", ALC287_FIXUP_TAS2781_I2C),
- 	SND_PCI_QUIRK(0x17aa, 0x3891, "Lenovo Yoga Pro 7 14AHP9", ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK_PIN),
- 	SND_PCI_QUIRK(0x17aa, 0x38a5, "Y580P AMD dual", ALC287_FIXUP_TAS2781_I2C),
-+	/* Yoga Pro 7 14ASP9 shares PCI SSID 17aa:38a7 with Y780P; match on codec SSID */
-+	HDA_CODEC_QUIRK(0x17aa, 0x3903, "Lenovo Yoga Pro 7 14ASP9", ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK_PIN),
- 	SND_PCI_QUIRK(0x17aa, 0x38a7, "Y780P AMD YG dual", ALC287_FIXUP_TAS2781_I2C),
- 	SND_PCI_QUIRK(0x17aa, 0x38a8, "Y780P AMD VECO dual", ALC287_FIXUP_TAS2781_I2C),
- 	SND_PCI_QUIRK(0x17aa, 0x38a9, "Thinkbook 16P", ALC287_FIXUP_MG_RTKC_CSAMP_CS35L41_I2C_THINKPAD),
+diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
+index 85d1b4e849768..5659d9d134ccd 100644
+--- a/drivers/gpu/drm/drm_edid.c
++++ b/drivers/gpu/drm/drm_edid.c
+@@ -6165,6 +6165,18 @@ void drm_get_max_frl_rate(int max_frl_rate, u8 *max_lanes, u8 *max_rate_per_lane
+ 		*max_lanes = 4;
+ 		*max_rate_per_lane = 12;
+ 		break;
++	case 7:
++		*max_lanes = 4;
++		*max_rate_per_lane = 16;
++		break;
++	case 8:
++		*max_lanes = 4;
++		*max_rate_per_lane = 20;
++		break;
++	case 9:
++		*max_lanes = 4;
++		*max_rate_per_lane = 24;
++		break;
+ 	case 0:
+ 	default:
+ 		*max_lanes = 0;
 -- 
 2.53.0
 
