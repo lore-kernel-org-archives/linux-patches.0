@@ -1,63 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874116;
-	b=44usaIzNj4ZD5ilPIXloDzfd3iCQGqRmhjGnKXz/XOIfIKT8z9Wr2yYHDTrxtp78/5kj
-	 pnkgglJBh3bjB4/a9wMT2KRhkvqSYmACZDUPOvIu7yzxNn7gWMbKLl9hAWWjoQvvS+Kd0
-	 tCMcJDgnrnw0V5URV4rqFVKa7OEJGe7nJ5TE1G9EdkCIyvcWdWnipgb7IuG3WXssHgFds
-	 UlwJnnnY6Y0e3nYICN7INc7Deiu+lOHsC5VzwdF7l+Nf9+CtCVsq4jxkXtI1/h1ZaIinN
-	 dTnfGw6F49qJndMwfQLe9cmPGXah1qLXVHlHTwGkT+0jp/FFMaUzMBbGanIdb+GiEqg==
+	t=1797874118;
+	b=f/eZIQeDsmLlKVXP+uREBNLaxZRkLzUq5s1ZR2joIhuMQ+R5BVYGz8ipKOe7QCJ/5Mc1
+	 CFbiEoZohTZ5RE9dr/rzDqqm0ENJsHt94OabFyXXLlTU4aCmqHtAYCRxL4hiGSCZRof55
+	 3vFrmfYijCOeWxmk1gGFR8Ckzl+nrI8xY24n9FL0Ls65rS9ioPtWEl5FDcx5cLLpYvaXK
+	 7CPPg0iFN9gTWDluVhIy/2qeIHF6rUrkxKuExRiTzClprYYcjQPbzRR54w270pIXnBDxn
+	 StXQBUUvIBycmdtSM40Jc7GvSKO2RRsd7gbywmrYRyb5GLjAbx5n/bJDkh57hLhjiuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874116;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874118;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=n61Mc4SYsR9wv+tcUauk717evrSGBVCQRP2Es/dc4ME=;
-	b=d2ih2MW9zo0/hKvhMcw0IwRhhqcthSRDXYI6tjAPPayCmNgZh2mQZV0LEUfZJ6Z1k3mw
-	 HUOVeJXE/E9dXX6GV1dhmioVLYEL7mJ1kBvzrBEWGw6LiXuMO9kcXoRUdt6qdtwyy221h
-	 wmGbJIvtX2+rOkSrOA4zDpxkOuox00wRcr7NsN0HlEWWC+1XN7KPMlA1LJFYgkBaX6tko
-	 iRZ9ZKHLC5vgTDXEHyVTHyOEBB1+RQ3VnnLzh2toM7AiouKP7b8+CG3E8MwsS83EKubhU
-	 EzjOmktS5lSZxRZ0Qg/L1I9pBKc3dLnVwfnc/istw7y9Qd7SshEFPsrNiFpJX0CzjUw==
+	bh=Ew12IZfDAezp3xfzDfYtr+aRV8A957aGHsdBkMHFScE=;
+	b=mhY4iN7AeAweznJzlmHCm/sX4yUblSLViQMZ1wZqsnLHdf5ZlTjcU89S41RGyrsGS2uE
+	 vRG3EpRUJCSnwFlK5JSuvFsNmktLSFyzFSf1N2DMpxDxAdLN12ntfDNviUuVlPK52SjA7
+	 ud8v7ilcQsg3PFSuX573/E+gMgQzeuyLmBU8I1jZ9caAzE9rjbOPzsh/rAN2MaWuGVhMf
+	 iANIW9wJ7le5TFnryTFXwtzW5kfvGXGyS1Kr5TEjCQ3f5uT0OK+KaQyILMHWeR6vh8Uiu
+	 qFB6NL7HsOG8+S++RYmohg1+6XtJYWWebIvv5nfCs9Pa1vXaQVC0CiYl/zPsg6nwtrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HsUb5VYQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jILyRMR/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7DC9606CC74;
-	Mon, 21 Dec 2026 17:28:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 870ED60929D7;
+	Mon, 21 Dec 2026 17:28:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HsUb5VYQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5025C1F000D9;
-	Mon, 21 Dec 2026 17:28:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jILyRMR/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BA231F000DC;
+	Mon, 21 Dec 2026 17:28:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874116;
-	bh=n61Mc4SYsR9wv+tcUauk717evrSGBVCQRP2Es/dc4ME=;
+	s=k20260515; t=1797874118;
+	bh=Ew12IZfDAezp3xfzDfYtr+aRV8A957aGHsdBkMHFScE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HsUb5VYQu+KTVYxeZG/8/tvWQtIORy1xsig844NHF0M+Lnf8GOt5BzncGwnWu4liH
-	 D8xXoLeMQsxp/6RXcfHiv+viQsWNKO4AUXUclTULg+A5GIsUDYeFD7ArDht4PsC+bS
-	 HqQb42SGxDaWDNF25osW1mw4xC5er8ySrT4uEIohwEIgJFN5VbcTnVjjuYCk4Ua5MK
-	 77Sb6I+KdsPAFuahsnCkz3W1Si7mmBz/muA+coY5Jt79WJyvx2aoBzdVOBzkoJ5fj6
-	 lp3KIyn2q889CuzjJWK+oFiSQf35uyQt4gtcNwxXVgmESW3pbXsl6ljj+wRsn5uFzJ
-	 bK0rvEVIge+fQ==
+	b=jILyRMR/ewE2raUJkpwWCZ7V2iSO7LHElxQo/c0DQn3OG+wg4iz0F7eImHztOwVvk
+	 flNkoAIRSKcndEE22UuCKvfuVs/B93L5x+JJHrWyQsrZkV6GccmteF4qo3yrp6ovdP
+	 EfSwfZn8JbJXxksmoNMsL1B9tvwb440WB4W5/C/1gFMMN2gIhcFDzjREMT2dkdNAD9
+	 g0DKrBV6LbIpPI5KmUnuJm4N1v/pnj4EI5yqbIV45TeFkv99JoBwp7/qCTAAPfcmf4
+	 kt31MobmO5wt5HqSUxKvvmswUp7T6T2aTQGP9dNpiCgDLRU8GtC7E229x3vIqDV2kP
+	 ek6laHhloXgFg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
+	johannes@sipsolutions.net,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
 	pabeni@redhat.com,
-	libertas-dev@lists.infradead.org,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] wifi: libertas: validate firmware block extents
-Date: Mon, 21 Dec 2026 11:56:44 -0500
-Message-ID: <20261221171316.1184659-489-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: cfg80211: document wiphy mutex for radar/CAC events
+Date: Mon, 21 Dec 2026 11:56:45 -0500
+Message-ID: <20261221171316.1184659-490-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,411 +74,328 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Pengpeng Hou <pengpeng@iscas.ac.cn>
+From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit c7fee4aaaf9294ef9f86eb69464e89fe096ba5db ]
+[ Upstream commit d35dec0124b787a480d31f7afa41d5b81fc43b12 ]
 
-check_fwfile_format() reads each block header and trusts its data length
-before proving that both fit in the firmware image. A truncated header or
-oversized block can therefore pass malformed extents to the download path.
+The DFS state of channels and the CAC state of the wdev is
+protected by the wiphy mutex, so the radar and CAC events
+must be reported by drivers with the wiphy mutex held. In
+mac80211 we do this, but some drivers don't yet:
+ - mwifiex/nxpwifi have an event handling worker,
+ - qtnfmac also does it from event processing, and
+ - mt7915 and mt7996 don't acquire a mutex for background
+   radar events.
 
-Require the remaining image to contain the complete header and payload
-before accepting each block.
+Document the requirement.
 
-Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
-Link: https://patch.msgid.link/20260830140420.26399-1-pengpeng@iscas.ac.cn
+Link: https://patch.msgid.link/20261006120655.6fba1ce72650.I57002ac3e57d2ac4613eb0cb0e6d17bedccf0cbd@changeid
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The firmware-format check in this tree still trusts each block header. A
-truncated or oversized libertas USB firmware image can overrun a heap
-buffer or spin forever while the device is probed. The fix is a small
-bounds check, the surrounding code matches it, and it belongs in this
-tree.
+Backport `d35dec0124b7` to the checked-out **Linux v7.3.6** tree. Its
+driver documentation omits a locking requirement that already matters
+here. `nl80211_start_radar_detection()` holds the wiphy mutex while
+checking channel DFS state and recording that CAC has started. The two
+event helpers access the same state without acquiring that mutex
+themselves. Both documentation hunks apply unchanged and pass kernel-doc
+validation. [CAC start path](/home/sasha/linux-
+cve/net/wireless/nl80211.c:12057) · [Event handlers](/home/sasha/linux-
+cve/net/wireless/mlme.c:1155)
 
-This checkout is Linux 7.3.6 (`v7.3.6`, released 2026-11-23). The fix is
-commit `c7fee4aaaf9294ef9f86eb69464e89fe096ba5db` (committed 2026-09-04
-in the wireless tree, now on mainline). It is not an ancestor of `HEAD`.
-The buggy function is unchanged here and matches the patch context.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message forensics
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `wifi: cfg80211:` is the subsystem prefix. The action is
+**document**. Drivers must hold the wiphy mutex when reporting radar
+detection or a channel availability check (CAC) event. |
+| 1.2 Tags | The complete trailers are `Link:` to the [original submissi
+on](https://patch.msgid.link/20261006120655.6fba1ce72650.I57002ac3e57d2a
+c4613eb0cb0e6d17bedccf0cbd@changeid) and `Signed-off-by: Johannes Berg
+<johannes.berg@intel.com>`. |
+| 1.3 Body | Berg identifies asynchronous reporting paths in mwifiex,
+nxpwifi and qtnfmac, and background radar reporting in mt7915 and
+mt7996. The stated problem is unsynchronized access to channel DFS and
+wireless-device CAC state. The message gives no affected version, crash,
+reproducer or observed user symptom. |
+| 1.4 Hidden fix | The omission is a driver API documentation bug. The
+commit makes the caller’s obligation explicit. Existing drivers execute
+the same code after it is applied. |
 
-**Step 1.1**
-Record: [wifi: libertas] [validate] [reject firmware blocks whose header
-or payload does not fit in the image].
+### Phase 2 — Diff
 
-**Step 1.2**
-Record: The applied commit has `Signed-off-by: Pengpeng Hou
-<pengpeng@iscas.ac.cn>`, `Link:
-https://patch.msgid.link/20260830140420.26399-1-pengpeng@iscas.ac.cn`,
-and `Signed-off-by: Johannes Berg <johannes.berg@intel.com>`. No
-`Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc: stable`.
-The mailing-list submission also carried `Fixes: 954ee164f4f4 ("[PATCH]
-libertas: reorganize and simplify init sequence")`; that line is not in
-the committed message. There is no Sasha Levin sign-off on this commit.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `include/net/cfg80211.h`, with **2
+insertions and 1 deletion**. Both hunks edit kernel-doc. No function
+body or declaration changes. |
+| 2.2 Before and after | The radar comment described when to report
+detection. It now also specifies the required mutex. The CAC comment
+already instructed full-MAC drivers to report completion or abort. It
+now specifies the same mutex. [Radar entry](/home/sasha/linux-
+cve/include/net/cfg80211.h:9772) · [CAC entry](/home/sasha/linux-
+cve/include/net/cfg80211.h:9815) |
+| 2.3 Mechanism | This is a synchronization-contract correction. The
+event handlers write shared state directly. The patch tells callers
+which lock to hold across the call. |
+| 2.4 Quality | Both statements agree with the local CAC start path and
+with mac80211’s explicit lock assertions. The diff introduces no lock
+acquisition, lock-order change or runtime regression path. [CAC
+start](/home/sasha/linux-cve/net/wireless/nl80211.c:12083) · [mac80211
+radar worker](/home/sasha/linux-cve/net/mac80211/util.c:3728) |
 
-**Step 1.3**
-Record: `check_fwfile_format()` reads each block header and uses
-`datalength` before proving that the header and payload lie inside the
-image. A truncated header or an oversized block is treated as valid and
-handed to the download path. The user-visible failure mode is not
-spelled out in the message. No version range is given. Root cause, as
-stated by the author: the parser trusts the on-image length.
+### Phase 3 — Git history
 
-**Step 1.4**
-Record: This is an explicit bounds fix, not a cleanup disguised as a
-fix.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and origin | `04f39047af2a6` introduced radar/CAC reporting
+and the original comments in v3.9. `5b97f49d653d3` later moved the
+comments. The present-day mutex contract evolved afterward. In
+particular, `5435af6e6ac0` added the mac80211 radar worker’s wiphy
+assertion in v6.7. The precise first commit requiring this mutex for
+both helpers is unverified. |
+| 3.2 `Fixes:` target | No `Fixes:` trailer exists. The history above
+comes from blame, the introducing diffs and release ancestry. |
+| 3.3 Related history | Upstream series patch 8, `18b54e7928b47`,
+changed DFS expiry and propagation locking. Patch 9, `666a90322677f`,
+acquired the mutex in an hwsim caller. The candidate is patch 10.
+Neither functional change is present in local `HEAD`. |
+| 3.4 Author | `MAINTAINERS` names Johannes Berg as maintainer for
+cfg80211/nl80211. The author-filtered history also shows his local
+regulatory and RTNL locking work, including `f4e72e3758072`. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:112) |
+| 3.5 Prerequisites | The comment needs neither patch 8 nor patch 9. A
+v7.3.6 driver already needs to serialize with the wiphy-locked nl80211
+path. Patch 8 extends that protection to other DFS writers. Patch 9
+makes one caller comply. Neither establishes the caller’s obligation for
+the first time. |
 
-## Phase 2: Diff analysis
+### Phase 4 — Mailing-list evidence
 
-**Step 2.1**
-Record: One file, `drivers/net/wireless/marvell/libertas/if_usb.c`,
-+9/−1. Function modified: `check_fwfile_format()`. Single-file surgical
-change.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the commit by patch ID.
+The documentation diff was identical in v1 and v2, both 9/18, and v3,
+10/19. In v2, Brian Norris identified an unlocked mwifiex caller and
+asked about a lockdep assertion. Berg described the race as longstanding
+and deliberately deferred the assertion. Norris supported documenting
+the contract first and raised a possible worker-teardown lock inversion
+if drivers simply added a mutex. [Norris’s
+review](https://lore.kernel.org/linux-
+wireless/asPiiI6-JpMd3vKr@google.com/) · [Berg’s
+reply](https://lore.kernel.org/linux-wireless/c5990e315e83eb6014d6ab02f9
+846a9d10a901f8.camel@sipsolutions.net/) · [Norris’s follow-
+up](https://lore.kernel.org/linux-wireless/asPuIvquaejUkaLE@google.com/)
+|
+| 4.2 Recipients | `b4 dig -w` identified `linux-
+wireless@vger.kernel.org` and Berg’s submission and Intel addresses.
+Norris’s feedback appears in the v2 discussion. The commit carries no
+formal review trailer. |
+| 4.3 Bug report | The linked message is a patch submission. Norris
+identified the mwifiex issue by inspection. The series cover letter
+mentions syzbot RTNL hangs in the broader wireless stack. It supplies no
+radar/CAC incident attributable to this documentation change. [Series
+cover letter](https://lore.kernel.org/linux-
+wireless/20261006100655.2687533-21-johannes@sipsolutions.net/) |
+| 4.4 Series | The v3 cover reports that the series passed internal CI.
+The archived series distinguishes the functional DFS and hwsim changes
+from the documentation patch. [DFS locking patch](https://patch.msgid.li
+nk/20261006120655.e90b467f7739.I9074ec4427736f66fd5d9d47a53ccd94a1f260bf
+@changeid) · [hwsim patch](https://patch.msgid.link/20261006120655.34c6c
+d54cb9d.I4a45533cc3a020c472f7d90f33e854d7a89b2d3a@changeid) |
+| 4.5 Stable discussion | Stable-archive searches for the documentation
+subject, the DFS locking subject and radar/wiphy-mutex subject terms
+returned no matches. The retrieved patch discussion contained no stable
+nomination or objection to backporting. |
 
-**Step 2.2**
-Record: Before, every loop iteration casts `data` to `struct fwheader`
-and reads `dnldcmd` and `datalength` with no remaining-length test.
-`FW_HAS_LAST_BLOCK` then returns success without looking at
-`datalength`. `FW_HAS_DATA_TO_RECV` advances by `sizeof(struct fwheader)
-+ blksize` and only stops afterward if the running total is past
-`totlen`. After, the loop breaks unless at least `sizeof(*fwh)` bytes
-remain, and breaks again if `blksize` is larger than the bytes after
-that header. Both commands are rejected before the pointer moves. This
-is the firmware-load validation path, run once per image.
+### Phase 5 — Code semantics
 
-**Step 2.3**
-Record: Memory safety / bounds check. `struct fwheader` is 16 bytes
-(`dnldcmd`, `baseaddr`, `datalength`, `CRC`). Three failures follow from
-the old code:
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The documented functions are
+`__cfg80211_radar_event()` and `cfg80211_cac_event()`. The ordinary and
+background radar wrappers call the former with `offchan` set to `false`
+and `true`, respectively. [Wrappers](/home/sasha/linux-
+cve/include/net/cfg80211.h:9784) |
+| 5.2 Callers | **Radar:** mac80211 radar work and IBSS/mesh channel-
+switch handling, mwifiex and nxpwifi radar handling, nxpwifi debugfs,
+and qtnfmac event processing. **Background radar:** mt7915, mt7996 and
+hwsim. **CAC:** mac80211 timer, cancellation and AP/interface/link stop
+paths, mwifiex and nxpwifi CAC work and event handling, nxpwifi debugfs,
+and qtnfmac event processing. |
+| 5.3 Callees and state | Radar detection calls
+`cfg80211_set_dfs_state()` to mark radar channels unavailable, schedules
+DFS work and sends an nl80211 notification. CAC completion marks
+channels available. CAC start, finish and abort update per-link
+`cac_started` and channel CAC state. Neither event helper acquires the
+wiphy mutex. [Event implementations](/home/sasha/linux-
+cve/net/wireless/mlme.c:1155) · [Channel state
+writes](/home/sasha/linux-cve/net/wireless/chan.c:867) |
+| 5.4 Reachability | An administrator can initiate CAC through
+`NL80211_CMD_RADAR_DETECT`. The handler takes the wiphy mutex, checks
+DFS usability, calls the driver and records CAC state. The mwifiex start
+callback queues delayed work whose completion handler calls
+`cfg80211_cac_event()` without taking the mutex. This is a concrete
+driver path using the documented API. [nl80211
+handler](/home/sasha/linux-cve/net/wireless/nl80211.c:12057) · [mwifiex
+scheduling](/home/sasha/linux-
+cve/drivers/net/wireless/marvell/mwifiex/cfg80211.c:4238) · [mwifiex
+completion](/home/sasha/linux-
+cve/drivers/net/wireless/marvell/mwifiex/11h.c:111) |
+| 5.5 Similar patterns | The mac80211 radar worker and CAC completion
+worker explicitly assert the wiphy mutex. cfg80211’s internal background
+CAC event helper asserts it too. The qtnfmac event dispatcher instead
+takes RTNL around event parsing. [mac80211 CAC
+worker](/home/sasha/linux-cve/net/mac80211/mlme.c:3978) · [Background
+CAC helper](/home/sasha/linux-cve/net/wireless/mlme.c:1231) · [qtnfmac
+dispatcher](/home/sasha/linux-
+cve/drivers/net/wireless/quantenna/qtnfmac/event.c:779) |
 
-- A short tail is read as a header (`totlen - len < 16`).
-- `FW_HAS_LAST_BLOCK` is accepted even when `datalength` runs past the
-  image. `if_usb_send_fw_pkt()` then does `memcpy(fwdata->data,
-  &firmware[totalbytes], datalength)` into `ep_out_buf`, which is
-  `kmalloc(MRVDRV_ETH_TX_PACKET_BUFFER_SIZE)`. That size is
-  `ETH_FRAME_LEN + sizeof(struct txpd) + EXTRA_LEN` = 1514 + 24 + 36 =
-  1574. `datalength` is a full `__le32`. A length that does not fit in
-  the image becomes an out-of-bounds read of the firmware buffer and an
-  out-of-bounds write of the 1574-byte slab.
-- `offset` is a `uint32_t`. `sizeof(struct fwheader) + blksize` is
-  truncated into it. `blksize == 0xfffffff0` stores `offset == 0`, so
-  `len` never advances and the loop never exits.
+### Phase 6 — Local applicability
 
-**Step 2.4**
-Record: The added checks match the existing `uint32_t` lengths and run
-before the header is dereferenced. After a passing check, `len +
-sizeof(header) + blksize <= totlen`, so the pointer walk cannot wrap.
-Valid images, whose blocks are at most `FW_MAX_DATA_BLK_SIZE` (600) and
-sit inside the file, still pass. The patch does not cap a block at 600
-or at 1574, so a payload that fits in the file but not in `ep_out_buf`
-can still overflow in `if_usb_send_fw_pkt()`. That remaining hole is not
-a regression; mainline has no later change to this file. No new API, no
-lock, no data-structure change.
+| Step | Record: |
+|---|---|
+| 6.1 Local code | `git describe HEAD` reports `v7.3.6`, commit
+`1a0388846138e`. The Makefile agrees. Both APIs, the missing
+documentation, the wiphy-locked CAC start path and the unlocked mwifiex
+completion path exist in this checkout. |
+| 6.2 Backport difficulty | `git apply --check --verbose` accepted both
+upstream hunks with a −32-line offset. No edits were needed. A temporary
+patched copy rendered both mutex requirements with `scripts/kernel-doc
+-Werror`. |
+| 6.3 Other fixes | The local DFS expiry worker and regulatory
+propagation still update DFS state under RTNL. Holding the wiphy mutex
+in a driver therefore does not serialize **every** DFS writer in v7.3.6.
+It does serialize that driver with CAC start and other wiphy-locked
+users. The earlier local mwifiex fix `0d7c2194f17c` covers association
+and management-frame processing; the CAC worker still lacks the lock.
+[DFS expiry](/home/sasha/linux-cve/net/wireless/mlme.c:1073) ·
+[Regulatory propagation](/home/sasha/linux-cve/net/wireless/reg.c:4290)
+|
 
-## Phase 3: Git history
+### Phase 7 — Subsystem
 
-**Step 3.1**
-Record: `git blame` attributes the parser body to `954ee164f4f4` (Dan
-Williams, 2007-08-20, subject `[PATCH] libertas: reorganize and simplify
-init sequence`, committed 2007-10-10). It has been in this tree since
-then.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **Important.** cfg80211 provides the shared
+interface used by the wireless drivers above. This contract concerns DFS
+radar and CAC reporting on supported devices. |
+| 7.2 Activity | The latest 20 local `net/wireless` commits include
+regulatory, namespace and validation fixes. The radar/CAC APIs and the
+mwifiex completion path substantially predate this recent work. |
 
-**Step 3.2**
-Record: The committed message has no `Fixes:` line. The submission names
-`954ee164f4f4`. `git merge-base --is-ancestor 954ee164f4f4 HEAD`
-succeeds. That commit introduced this parser as part of the init-
-sequence reorganization.
+### Phase 8 — Impact and risk
 
-**Step 3.3**
-Record: Recent history of this file in this tree is `4a142520d166`
-(firmware-load wait on disconnect), `3994b4afd521` (integer underflow in
-`process_cmdrequest()`), and USB anchor / endpoint work. None of those
-change `check_fwfile_format()`. On mainline, `c7fee4aaaf92` is the
-newest commit touching `if_usb.c`; the previous one, `4a142520d166`, is
-already in this tree. Standalone, not a numbered series. A sibling,
-`f2e8260ad409` (`wifi: libertas_tf: validate firmware block extents`),
-is the parent of this commit and edits a different file. This patch does
-not depend on it. `libertas_tf` in this tree still has the old parser.
+| Step | Record: |
+|---|---|
+| 8.1 Population | The direct beneficiaries are driver authors and
+maintainers working against the v7.3.6 cfg80211 API. The relevant
+runtime population uses DFS-capable wireless configurations. |
+| 8.2 Trigger | Drivers report radar detection or a CAC state
+transition. The traced nl80211 start command requires `CAP_NET_ADMIN` in
+the network namespace’s owning user namespace. Event frequency and a
+trigger available to an ordinary unprivileged user were not established.
+[Operation flags](/home/sasha/linux-cve/net/wireless/nl80211.c:20426) ·
+[Permission check](/home/sasha/linux-cve/net/netlink/genetlink.c:1186) |
+| 8.3 Severity | **Low for the documentation omission.** The unlocked
+shared-state access is concrete. No crash, deadlock, corruption,
+security impact or affected-user count was established for these calls.
+|
+| 8.4 Balance | **Modest benefit, negligible runtime risk.** The patch
+gives stable driver maintainers the correct precondition for two
+existing calls. Repairing the identified drivers requires separate
+changes and lock-order review. |
 
-**Step 3.4**
-Record: Pengpeng Hou is a current wireless contributor, not the
-maintainer. In this tree, the same author already has `wifi: mwifiex:
-validate scan response extents` (explicit `Cc: stable`) and `wifi:
-libertas: reject short monitor TX frames`. Johannes Berg applied this
-one.
+### Phase 9 — Synthesis
 
-**Step 3.5**
-Record: No prerequisite. The pre-change blob at the parent is
-`5cc0c5cac257`, the same blob as
-`HEAD:drivers/net/wireless/marvell/libertas/if_usb.c`. It applies on its
-own.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** an existing local caller obligation, an actual
+unlocked driver path, maintainer confirmation, clean application and
+successful documentation validation. **Against:** the patch alone gives
+deployed drivers no runtime relief, and local DFS locking is incomplete.
+**Unresolved:** incident frequency, user-visible severity and the exact
+historical onset of the full locking contract. |
+| 9.2 Stable criteria | **1. Correct and tested — PASS.** Local code
+supports the wording, both entries passed kernel-doc, and upstream
+reported series CI. **2. Real bug — PASS** for the omitted driver
+precondition. **3. Important runtime issue fixed — FAIL.** This change
+repairs documentation. **4. Small and contained — PASS**, one header,
++2/−1. **5. No new feature or API — PASS. 6. Applies locally — PASS**,
+both hunks checked. |
+| 9.3 Exception | **Documentation correction**, under the review
+criteria supplied. It conveys a synchronization requirement with a
+demonstrated local use case. |
+| 9.4 Decision basis | The caller requirement is accurate on v7.3.6
+independently of the rest of the RTNL series. Its value is giving driver
+maintainers that information at the API declaration. |
 
-## Phase 4: Mailing list
+### Verification
 
-**Step 4.1**
-Record: `b4 dig -c c7fee4aaaf9294ef9f86eb69464e89fe096ba5db` found a
-single revision, v1, 2026-08-30,
-https://patch.msgid.link/20260830140420.26399-1-pengpeng@iscas.ac.cn.
-The saved thread is 97 lines and contains only the submission. No
-replies, no NAK, no review request for a v2. The applied diff matches
-v1. `b4 dig -a` shows no later revision.
-
-**Step 4.2**
-Record: `b4 dig -w` recipients are Pengpeng Hou, `linux-
-wireless@vger.kernel.org`, `libertas-dev@lists.infradead.org`, and
-`linux-kernel@vger.kernel.org`. Johannes Berg’s sign-off is the
-maintainer acceptance; it is not an in-thread review.
-
-**Step 4.3**
-Record: This patch has no `Reported-by` and no bug-tracker link. A
-related report on the other copy of the driver, `[PATCH] wifi:
-libertas_tf: Fix slab-out-of-bounds write in if_usb_send_fw_pkt()` (Yang
-Zi, 2026-08-25, lkml.iu.edu `2608.3/02804.html`), describes the same
-pattern: `datalength` copied into the 1574-byte `ep_out_buf` with no
-check, KASAN reporting a roughly 3.5 GiB slab-out-of-bounds write, and
-`check_fwfile_format()` never bounding one block. Johan Hovold replied
-that the patch was corrupt and could not be applied
-(`2608.3/03496.html`). That patch is not in this tree. The libertas
-`if_usb_send_fw_pkt()` at lines 351–367 has the same unchecked `memcpy`.
-
-**Step 4.4**
-Record: The libertas_tf validator was posted the same day as a separate
-one-patch submission (`2608.3/11871.html`), not as patch 1/2 of this
-one. Each stands alone.
-
-**Step 4.5**
-Record: The matched thread has no stable discussion and no `Cc: stable`.
-Direct lore HTML search is blocked by the lore bot check, so a separate
-stable-list search was not readable. Nothing in the retrieved thread
-says the patch was rejected for stable.
-
-## Phase 5: Code semantics
-
-**Step 5.1**
-Record: `check_fwfile_format()` is the only function the diff changes.
-The consumer is `if_usb_send_fw_pkt()`.
-
-**Step 5.2**
-Record: `check_fwfile_format()` is static and has one caller,
-`if_usb_prog_firmware()` (line 845). That is the callback installed from
-`if_usb_probe()` via `lbs_get_firmware_async()`. `lbs_fw_loaded()`
-invokes it from `main_firmware_cb()` / `helper_firmware_cb()`, which
-`request_firmware_nowait()` runs in process context.
-`if_usb_send_fw_pkt()` runs only after the check returns 0: once at the
-start of programming (line 907) and again from `if_usb_receive_fwload()`
-(line 601).
-
-**Step 5.3**
-Record: The checker reads little-endian header fields and walks the
-image. On success the download path copies `sizeof(struct fwheader)` and
-then `datalength` bytes into `ep_out_buf` and submits that buffer. No
-locks are taken in the checker.
-
-**Step 5.4**
-Record: Reachable when a libertas USB device (0x1286:0x2001 or
-0x05a3:0x8388) is probed and `request_firmware_nowait()` returns
-`libertas/usb8388*.bin` or `usb8388.bin`. An unprivileged syscall does
-not pass the image in. The image is the host firmware file. A truncated
-or corrupted file is enough. A caller who can replace that file controls
-the length fields.
-
-**Step 5.5**
-Record: `drivers/net/wireless/marvell/libertas_tf/if_usb.c`
-`check_fwfile_format()` is the same unchecked loop. This commit does not
-touch it. `FW_MAX_DATA_BLK_SIZE` (600) is still unused in both download
-paths.
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: The bug is present. `check_fwfile_format()` at lines 791–829 of
-`drivers/net/wireless/marvell/libertas/if_usb.c` is the pre-patch code.
-Introduced in 2007 by `954ee164f4f4`, which is an ancestor of `HEAD`.
-
-**Step 6.2**
-Record: Clean apply. `HEAD`’s blob for this file is
-`5cc0c5cac25745b29aae05543fe115a06b06b8c0`, the same object the patch
-was built against. `git diff` of the fix’s parent against `HEAD` for
-this file is empty. No local conflict.
-
-**Step 6.3**
-Record: `git log --grep='validate firmware' --
-drivers/net/wireless/marvell/libertas/` is empty. No earlier fix of this
-parser is in the tree. `git merge-base --is-ancestor
-c7fee4aaaf9294ef9f86eb69464e89fe096ba5db HEAD` fails.
-
-## Phase 7: Subsystem
-
-**Step 7.1**
-Record: `drivers/net/wireless/marvell/libertas/`, Marvell Libertas USB
-wifi. Peripheral (old 8388/8682 USB devices, including OLPC images), but
-the failure is a heap overflow in the USB probe/firmware path.
-
-**Step 7.2**
-Record: The driver is still maintained. 2026 fixes in this file include
-an integer-underflow memcpy fix and firmware-load lifetime fixes. The
-parser itself has not changed since 2007.
-
-## Phase 8: Impact and risk
-
-**Step 8.1**
-Record: Driver-specific. Users of libertas USB devices (IDs above) while
-loading `usb8388` / `usb8682` firmware. Config-dependent on
-`CONFIG_LIBERTAS_USB` being built.
-
-**Step 8.2**
-Record: Triggered at firmware programming time, not on the data path. A
-normal image is unaffected. A truncated image that ends on a last-block
-header, a wrapped `datalength` (`0xfffffff0`), or a short tail causes
-the bug every time that file is loaded. Replacing the firmware file is
-generally privileged; loading it is automatic once the device is
-present.
-
-**Step 8.3**
-Record: Out-of-bounds read of a short header; unbounded `memcpy` into a
-1574-byte heap buffer when an accepted `datalength` does not fit in the
-image; infinite loop in the firmware callback when the block size
-truncates to a zero advance. Severity: HIGH (memory corruption and
-hang). The multi-gigabyte KASAN write was reported against the
-libertas_tf copy; the libertas copy performs the same `memcpy`.
-
-**Step 8.4**
-Record: Benefit is high for anyone who plugs in this hardware with a bad
-or truncated firmware file: it prevents a heap smash and a firmware-
-thread hang. Risk is low: nine lines, no behavior change for images
-whose blocks already fit, no API change. Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1**
-For: real out-of-bounds read, heap overflow, and hang; bug present since
-2007 and still present in 7.3.6; fix is obviously correct and matches
-this file byte for byte; wireless maintainer applied it; mainline has no
-follow-up that this tree would also need; same class of bug as the
-integer-underflow fix already in this driver.
-
-Against: no in-thread reviewer other than the maintainer sign-off;
-firmware content is normally root-owned, so this is not a casual
-unprivileged syscall; the patch does not also reject in-file blocks
-larger than `ep_out_buf` / 600 bytes; `libertas_tf` is left unfixed by
-this commit.
-
-Unresolved: none that bear on this tree. Lore’s HTML search wall blocked
-a separate stable-list query; the patch thread itself has no stable
-discussion.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. The inequalities are the standard
-   remaining-length checks, and the maintainer applied the only
-   submitted revision. There is no separate `Tested-by`.
-2. Fixes a real bug that affects users? PASS. Truncated or corrupt
-   libertas firmware is accepted and then copied with an unchecked
-   length.
-3. Important issue? PASS. Heap out-of-bounds write and a non-terminating
-   firmware-load loop. Severity HIGH.
-4. Small and contained? PASS. +9/−1 in one static function.
-5. No new features or APIs? PASS. Invalid images now fail the existing
-   format check with `-EINVAL`.
-6. Can apply to this tree? PASS. Identical preimage blob.
-
-**Step 9.3**
-Record: Not a device-ID, quirk, devicetree, build, or documentation
-exception. It qualifies as a memory-safety bugfix.
-
-**Step 9.4**
-Backport it to this 7.3.6 tree. The parser bug is here, the patch
-applies cleanly, and it stops a firmware image from walking off its
-buffer into `if_usb_send_fw_pkt()`’s heap copy or from hanging the
-loader.
-
-Verification:
-- [Phase 1] Parsed the applied message from `git show -s
-  c7fee4aaaf9294ef9f86eb69464e89fe096ba5db`: Hou and Berg sign-offs,
-  msgid link, no `Fixes:` / `Cc: stable` / `Reported-by`.
-- [Phase 1] Read `/tmp/libertas-thread.mbox`: the submission adds
-  `Fixes: 954ee164f4f4`; the committed message dropped that line.
-- [Phase 2] Read `check_fwfile_format()` at `if_usb.c:791-829` and
-  `if_usb_send_fw_pkt()` at `if_usb.c:332-384`. Confirmed the header
-  read, the last-block early success, and `memcpy(..., datalength)` into
-  `ep_out_buf`.
-- [Phase 2] `struct fwheader` is four `__le32`s (`if_usb.h:85-90`).
-  `ep_out_buf` is allocated with `MRVDRV_ETH_TX_PACKET_BUFFER_SIZE`
-  (`if_usb.c:255`); `defs.h:262-263` plus `struct txpd` in
-  `host.h:292-325` (24 bytes, `__packed`) gives 1514+24+36 = 1574,
-  matching the related report.
-- [Phase 2] `offset` and `blksize` are `uint32_t`. `blksize ==
-  0xfffffff0` truncates `sizeof + blksize` to 0, so the old loop does
-  not terminate.
-- [Phase 3] `git blame -L 791,829` → `954ee164f4f4` (2007). `git merge-
-  base --is-ancestor 954ee164f4f4 HEAD` succeeded.
-- [Phase 3] `git log --oneline -20 --
-  drivers/net/wireless/marvell/libertas/if_usb.c` shows no parser fix.
-  Mainline file history from the GitHub API starts at `c7fee4aaaf92` and
-  then `4a142520d166`, which is already the newest local commit on this
-  file.
-- [Phase 3] `git merge-base --is-ancestor
-  c7fee4aaaf9294ef9f86eb69464e89fe096ba5db HEAD` failed. Parent
-  `f2e8260ad409` is the libertas_tf validator and is also not an
-  ancestor.
-- [Phase 3] `git rev-parse` of the file at `HEAD` is
-  `5cc0c5cac25745...`, the patch’s source blob. `git diff f2e8260ad409
-  HEAD --stat --` that file was empty.
-- [Phase 4] `b4 dig -c c7fee4aaaf92 -w -a` and `-m /tmp/libertas-
-  thread.mbox`: one revision, no replies. Recipients: linux-wireless,
-  libertas-dev, linux-kernel.
-- [Phase 4] lkml.iu.edu `2608.3/11929.html` matches that submission.
-  `2608.3/03496.html` is Johan Hovold’s rejection of the earlier corrupt
-  libertas_tf download-path patch, which describes the KASAN slab-out-
-  of-bounds write.
-- [Phase 5] Call chain verified: `if_usb_probe` →
-  `lbs_get_firmware_async` → `request_firmware_nowait` → `lbs_fw_loaded`
-  → `if_usb_prog_firmware` → `check_fwfile_format` →
-  `if_usb_send_fw_pkt`. USB IDs and firmware names read from
-  `if_usb.c:47-62`.
-- [Phase 5] `libertas_tf/if_usb.c:762-799` still has the unchecked loop.
-- [Phase 6] `git describe HEAD` is `v7.3.6`. Makefile is `VERSION = 7`,
-  `PATCHLEVEL = 3`, `SUBLEVEL = 6`. `v7.3` is 2026-10-18. Merge base of
-  `HEAD` and the fix is `adf50c47a47f` (2026-09-03, `net-7.3-rc2`).
-- [Phase 8] Failure mode taken from the local memcpy and the loop, not
-  assumed from the libertas_tf KASAN mail. That mail is corroboration
-  for the sister driver only.
-- UNVERIFIED: A separate search of the stable mailing list HTML was
-  blocked by the lore bot wall. The patch thread itself contains no
-  stable nomination and no objection.
+- **Phase 1:** Located the upstream commit by a path-limited subject
+  search. Read the full commit object, message and trailers. Checked the
+  repository root and project-memory location; the matching project had
+  no memory directory.
+- **Phase 2:** Inspected both hunks, `--numstat`, the local
+  declarations, function bodies and whitespace check. Confirmed one
+  header changed and only comments differed.
+- **Phase 3:** Ran line-limited blame on the header, event
+  implementations, nl80211, mac80211 and mwifiex. Inspected the
+  introducing and neighboring commits, path-limited file and author
+  histories, `MAINTAINERS`, and release ancestry.
+- **Phase 4:** Ran `b4 dig` in match, revision, recipient and mbox
+  modes. Compared patch IDs across all three submissions, read the v3
+  cover and all four patch-specific v2 replies, and queried the stable
+  archive. Direct web access failed; b4 and its lore client recovered
+  the messages. Stable searches returned the archive’s no-match
+  response.
+- **Phase 5:** With no semcode tool available, searched the local
+  callers and read the wrappers, event bodies, state setters, work
+  registration, driver callbacks, netlink operation and capability
+  check.
+- **Phase 6:** Verified the tag, Makefile version and tracked wireless
+  sources against `HEAD`. Checked relevant commit ancestry, inspected
+  equivalent local code, and dry-ran the upstream diff. Kernel-doc
+  rejected `/dev/stdin` as an input file, then passed on a temporary
+  patched header. Temporary sandbox inode exhaustion interrupted some
+  read-only commands; the checks completed on retry.
+- **Phases 7–9:** Read the subsystem ownership, Kconfig, recent
+  subsystem history and [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8). Assessed
+  severity against the code and review discussion. No hardware run,
+  crash reproduction or patch-specific runtime outcome was verified or
+  used to justify the decision.
 
 **YES**
 
- drivers/net/wireless/marvell/libertas/if_usb.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ include/net/cfg80211.h | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/marvell/libertas/if_usb.c b/drivers/net/wireless/marvell/libertas/if_usb.c
-index 5cc0c5cac2574..74870c9bd091c 100644
---- a/drivers/net/wireless/marvell/libertas/if_usb.c
-+++ b/drivers/net/wireless/marvell/libertas/if_usb.c
-@@ -798,10 +798,18 @@ static int check_fwfile_format(const uint8_t *data, uint32_t totlen)
- 	exit = len = 0;
- 
- 	do {
--		struct fwheader *fwh = (void *)data;
-+		struct fwheader *fwh;
-+
-+		if (totlen - len < sizeof(*fwh))
-+			break;
-+
-+		fwh = (void *)data;
- 
- 		bincmd = le32_to_cpu(fwh->dnldcmd);
- 		blksize = le32_to_cpu(fwh->datalength);
-+		if (blksize > totlen - len - sizeof(*fwh))
-+			break;
-+
- 		switch (bincmd) {
- 		case FW_HAS_DATA_TO_RECV:
- 			offset = sizeof(struct fwheader) + blksize;
+diff --git a/include/net/cfg80211.h b/include/net/cfg80211.h
+index f72595af35ad2..9ce70fe4bc3cd 100644
+--- a/include/net/cfg80211.h
++++ b/include/net/cfg80211.h
+@@ -9778,6 +9778,7 @@ void cfg80211_cqm_beacon_loss_notify(struct net_device *dev, gfp_t gfp);
+  * @gfp: context flags
+  *
+  * This function is called when a radar is detected on the current chanenl.
++ * Must be called with the wiphy mutex held.
+  */
+ void __cfg80211_radar_event(struct wiphy *wiphy,
+ 			    struct cfg80211_chan_def *chandef,
+@@ -9823,7 +9824,7 @@ void cfg80211_sta_opmode_change_notify(struct net_device *dev, const u8 *mac,
+  *
+  * This function is called when a Channel availability check (CAC) is finished
+  * or aborted. This must be called to notify the completion of a CAC process,
+- * also by full-MAC drivers.
++ * also by full-MAC drivers. Must be called with the wiphy mutex held.
+  */
+ void cfg80211_cac_event(struct net_device *netdev,
+ 			const struct cfg80211_chan_def *chandef,
 -- 
 2.53.0
 
