@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869929;
-	b=uENo1jMYfeaevRRB1v+fbpQZY1HM3hHSUD4kccqtBYvvQZYN3NIVPXhUtlDxQxfGvlqx
-	 ofVd/B7Skcl4ostqRGwkN23uMN0FMiuMETqUWesOyce/AKNl/7rmHbOzmdwc9vrNEtu2K
-	 LtRxdFysXW3eh4lyYnqh6gcZMxIAq1gIYZC6OAbGNGTj0B37M/0lrCU8SEAvtjuRp53vG
-	 CflgP9/aHsNssxbiskFU0iFEhiQ6PcuXgrqaQqpnAIrSLSKDZXQgEQohW68Bdxt70wKEI
-	 yRJ1zWgcBJw9J52XuPyFJI/qduBqpCswx/6BEZ/M+LWURydpbBtj+RyfX4Ss58brX+A==
+	t=1797869932;
+	b=qzDTQDpq5kheAIFvqItLdeU3NvUbwyCY5MUtFYU+WmYVFCbJA+mxKybuUhNSgLw4uxn8
+	 jFjnengJ5w3exeIYcFqeomQ/tlD4cAws9d9x3BoZYBVj9sHvTr8Q9DVpUbD2vzeeaZGGS
+	 Y/gYWQH/J1p7FvwnynwFBhMnCxu+RnCGX0h4gqF1rnYP6Y9waWw3+3GfDB2jas1UjdJGf
+	 rAT0C7ALxBe9FA8hgShBbwqOzxN92XVfP1qE7btNk6lMYbg2NJ3Spiv3KFMFh+QHFv1Mj
+	 Tuebha20S1Z+UKk/h/tjuAuy9Ne4LYlqb18ZE0fyoWmU6HtvcOizfDFuaDfVJoh8d8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869929;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869932;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7lxpeBiiHyfiSCRqYlMFb548NObc7imB0sCyB/cXOcM=;
-	b=JFxQKRThnVQsIDx3SfdaVmjfyIMSutDwseIjxER1Xltux7LFJHI+82PwHPnlRoyA79PE
-	 DnuriZ9Ofd48f/1JTvFl1xM6JDQutiKLo6eWAE8HwPzi+cKNWz/bGmxjK3mKln2NTiDnP
-	 U00xF6cVBQrfgk0aNwpSTJwQLAEsdpQYG1BuxlfVUy9tIl3JaYKDbw2rue9FHykdcLbkK
-	 osWxrSoffSzur3Iryv/uG5bD1vkwkWGFWVd/GIPU1zRotVKGVGbSDBCu0lztAhPsP46mR
-	 4wJO+hTQd+5lnVNTx20vRB2U+1OjIbX7kc6tyYicznSkM/CISuEjiGODoM7tLqgToGA==
+	bh=757HVvck55muw9CvCKQD0tIAt96RPfzD6oA3YP+07rY=;
+	b=qsQYtdjCPTxoU5FFMYqHTbCRBcITgwxuIs2Ofg2WLz0DMiE+T/udn/9ELsMFVuuwFoZR
+	 sOv15YUVP0cxs3OSK3pssTpOPPbsk/45NLi2gXofwWjTTu1BqlAT82GkPOqQtPIHUYS7K
+	 7LaUn3sF1FdUS0ZdboUW3bVo4ccqzQpBqcKE0izs5mZ5nHhtlJPDni0DUWN9ej2XhBy+L
+	 tRN5glqqfwPmoLdRjAQg/lYusf+HLHSiOH8hGjVuXTPfzdOFzmyQ4jxK56LWvLzLVYhZ7
+	 E4xhSvqH9KZuUsjFUs/k51soLNXGi/pS+9xs/W10fGr6hrWAVMoMFH3Xu0En6RIySXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bGAYZs0i;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N8KYDx6L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8D53606A31A;
-	Mon, 21 Dec 2026 16:18:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49784606A31A;
+	Mon, 21 Dec 2026 16:18:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bGAYZs0i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36FAB1F000D9;
-	Mon, 21 Dec 2026 16:18:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N8KYDx6L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC2501F000D9;
+	Mon, 21 Dec 2026 16:18:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869929;
-	bh=7lxpeBiiHyfiSCRqYlMFb548NObc7imB0sCyB/cXOcM=;
+	s=korg; t=1797869932;
+	bh=757HVvck55muw9CvCKQD0tIAt96RPfzD6oA3YP+07rY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bGAYZs0iYyquzf3AHo+hnIlTrw2mveCFVuS/T2syMmfynRWWvm6YzHAXignFT103x
-	 dKP4zX/wHyf2k1+5cHD9WVauATNdaHqQ945HFHQ+XWYmoMllVoHy1Ew8NJldIx5Zvj
-	 8/jbmhh1WAwonu/1eSrqyptnWNbkPAZ51YMqhyMI=
+	b=N8KYDx6LeeGuo6DxdrM35V+Ay8FGahtt8EttfGmON88p3EsAm84r60NLyWg27BQYg
+	 BwLJ1ZV+EBHdP1TO430VbyQYGeWr41ycS4LJCH/wzC9qfs7KcNmTx7CyurOXDXivvR
+	 GTdt00i8I1FjWIOPAK6ybL0XGEAjF6J9lOlxAZq0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Simon Horman <horms@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
 	Julius Bairaktaris <julius@bairaktaris.de>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 234/336] net: gro: set the inner transport header of encapsulated fraglist packets
-Date: Mon, 21 Dec 2026 16:52:55 +0100
-Message-ID: <20261221155108.814457306@linuxfoundation.org>
+Subject: [PATCH 6.18 235/336] net: gso: count the inner UDP header of encapsulated UDP GSO packets
+Date: Mon, 21 Dec 2026 16:52:56 +0100
+Message-ID: <20261221155108.837178390@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -70,113 +72,43 @@ Content-Transfer-Encoding: 8bit
 
 From: Julius Bairaktaris <julius@bairaktaris.de>
 
-[ Upstream commit 3acf14a8d26d0a39d691ec8b8ac385b5c0da51b9 ]
+[ Upstream commit ebffc248aff5ff6dd489223c6aa31cf6338ff722 ]
 
-The fraglist branches of tcp4_gro_complete() and tcp6_gro_complete()
-return before tcp_gro_complete(), and those of udp4_gro_complete() and
-udp6_gro_complete() before udp_gro_complete_segment(). Only the latter
-two set skb->inner_transport_header when skb->encapsulation is set:
-commit d51c5907e980 ("net, gro: Set inner transport header offset in
-tcp/udp GRO hook") added it to the regular branches only.
+skb_gso_transport_seglen() adds the inner TCP header length for an
+encapsulated GSO packet, but not the inner UDP header for
+SKB_GSO_UDP_L4, whose gso_size covers the payload only. Every segment
+of a UDP GSO packet in a UDP tunnel, built by UDP GRO behind a tunnel
+socket or sent with UDP_SEGMENT over VXLAN, is counted 8 bytes short.
+The MTU checks of ip_forward(), ip6_forward(), ip_finish_output_gso() and
+ip6_finish_output_gso() then let segments that exceed the MTU by up to
+8 bytes leave whole.
 
-The TCP fraglist branch completes the inner flow of every tunnel that
-GRO handles (UDP tunnel sockets, FOU/GUE, GRE, IPIP, SIT, ip6ip6,
-ip4ip6): tcp4_check_fraglist_gro() and tcp6_check_fraglist_gro() do not
-look at the encapsulation. The UDP one completes the inner flow of a
-UDP tunnel socket, whose udp_gro_complete() clears encap_mark, and of
-FOU/GUE, which clear it on receive; behind GRE, IPIP and SIT encap_mark
-stays set and the aggregate completes through
-udp_gro_complete_segment().
+Add the inner UDP header as the unencapsulated branch does.
 
-Such an aggregate keeps an inner transport header from earlier
-processing. skb_gso_transport_seglen() computes the segment length from
-it, so the MTU checks of ip_forward(), ip6_forward(),
-ip_finish_output_gso() and ip6_finish_output_gso() compare a wrong
-length with the MTU; qdisc_pkt_len_segs_init() drops the aggregate with
-SKB_DROP_REASON_SKB_BAD_GSO when the offset lies in front of skb->data;
-and __skb_udp_tunnel_segment() sets the inner transport header of the
-packet it segments from it.
-
-Set the inner transport header in the fraglist branches as well. The
-transport header points at the inner TCP or UDP header there, as in
-the regular branches.
-
-With rx-gro-list on a virtio-net port of a router with VXLAN sockets,
-1000 VXLAN packets per case (outer IPv4, 1400 bytes; inner UDP or TCP
-over IPv4 or IPv6; outer UDP checksum zero or set) forwarded unicast
-over a 1400-byte route reached the receiver 35 to 195 times per case on
-net (2 runs of 12 cases), and 1000 times with this change (5 runs, one
-with KASAN).
-
-Fixes: 9fd1ff5d2ac7 ("udp: Support UDP fraglist GRO/GSO.")
-Fixes: 8d95dc474f85 ("net: add code for TCP fraglist GRO")
+Fixes: ee80d1ebe5ba ("udp: add udp gso")
+Reviewed-by: Simon Horman <horms@kernel.org>
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
-Link: https://patch.msgid.link/8ed3779da909096d09806cc2f87d79a5c4b89bf6.1796548830.git.julius@bairaktaris.de
+Link: https://patch.msgid.link/d35328b48278de27eafce89a6bbb0172aceac8bd.1796548830.git.julius@bairaktaris.de
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_offload.c   | 3 +++
- net/ipv4/udp_offload.c   | 3 +++
- net/ipv6/tcpv6_offload.c | 3 +++
- net/ipv6/udp_offload.c   | 3 +++
- 4 files changed, 12 insertions(+)
+ net/core/gso.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/net/ipv4/tcp_offload.c b/net/ipv4/tcp_offload.c
-index 279058e6750d9..8b54748ab9883 100644
---- a/net/ipv4/tcp_offload.c
-+++ b/net/ipv4/tcp_offload.c
-@@ -497,6 +497,9 @@ INDIRECT_CALLABLE_SCOPE int tcp4_gro_complete(struct sk_buff *skb, int thoff)
- 		skb_shinfo(skb)->gso_type |= SKB_GSO_FRAGLIST | SKB_GSO_TCPV4;
- 		skb_shinfo(skb)->gso_segs = NAPI_GRO_CB(skb)->count;
+diff --git a/net/core/gso.c b/net/core/gso.c
+index e96ef63500648..1d573f2f73386 100644
+--- a/net/core/gso.c
++++ b/net/core/gso.c
+@@ -152,6 +152,8 @@ static unsigned int skb_gso_transport_seglen(const struct sk_buff *skb)
  
-+		if (skb->encapsulation)
-+			skb->inner_transport_header = skb->transport_header;
-+
- 		__skb_incr_checksum_unnecessary(skb);
- 
- 		return 0;
-diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
-index f5dc68873d655..b1b63b09646e9 100644
---- a/net/ipv4/udp_offload.c
-+++ b/net/ipv4/udp_offload.c
-@@ -980,6 +980,9 @@ INDIRECT_CALLABLE_SCOPE int udp4_gro_complete(struct sk_buff *skb, int nhoff)
- 		skb_shinfo(skb)->gso_type |= (SKB_GSO_FRAGLIST|SKB_GSO_UDP_L4);
- 		skb_shinfo(skb)->gso_segs = NAPI_GRO_CB(skb)->count;
- 
-+		if (skb->encapsulation)
-+			skb->inner_transport_header = skb->transport_header;
-+
- 		__skb_incr_checksum_unnecessary(skb);
- 
- 		return 0;
-diff --git a/net/ipv6/tcpv6_offload.c b/net/ipv6/tcpv6_offload.c
-index 6e8d84925be52..a0058a8026a8f 100644
---- a/net/ipv6/tcpv6_offload.c
-+++ b/net/ipv6/tcpv6_offload.c
-@@ -91,6 +91,9 @@ INDIRECT_CALLABLE_SCOPE int tcp6_gro_complete(struct sk_buff *skb, int thoff)
- 		skb_shinfo(skb)->gso_type |= SKB_GSO_FRAGLIST | SKB_GSO_TCPV6;
- 		skb_shinfo(skb)->gso_segs = NAPI_GRO_CB(skb)->count;
- 
-+		if (skb->encapsulation)
-+			skb->inner_transport_header = skb->transport_header;
-+
- 		__skb_incr_checksum_unnecessary(skb);
- 
- 		return 0;
-diff --git a/net/ipv6/udp_offload.c b/net/ipv6/udp_offload.c
-index 046f13b1d77a1..cbfd814029824 100644
---- a/net/ipv6/udp_offload.c
-+++ b/net/ipv6/udp_offload.c
-@@ -178,6 +178,9 @@ INDIRECT_CALLABLE_SCOPE int udp6_gro_complete(struct sk_buff *skb, int nhoff)
- 		skb_shinfo(skb)->gso_type |= (SKB_GSO_FRAGLIST|SKB_GSO_UDP_L4);
- 		skb_shinfo(skb)->gso_segs = NAPI_GRO_CB(skb)->count;
- 
-+		if (skb->encapsulation)
-+			skb->inner_transport_header = skb->transport_header;
-+
- 		__skb_incr_checksum_unnecessary(skb);
- 
- 		return 0;
+ 		if (likely(shinfo->gso_type & (SKB_GSO_TCPV4 | SKB_GSO_TCPV6)))
+ 			thlen += inner_tcp_hdrlen(skb);
++		else if (shinfo->gso_type & SKB_GSO_UDP_L4)
++			thlen += sizeof(struct udphdr);
+ 	} else if (likely(shinfo->gso_type & (SKB_GSO_TCPV4 | SKB_GSO_TCPV6))) {
+ 		thlen = tcp_hdrlen(skb);
+ 	} else if (unlikely(skb_is_gso_sctp(skb))) {
 -- 
 2.53.0
 
