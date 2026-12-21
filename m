@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868574;
-	b=POt63sHNreHb36koW8ppLCCooa2BUNRMGqoNcG6rdnwyQ1oT5ih7v91+LP+x4P6bJ53V
-	 hTggCT2K5bPcRGAFPDpLIjjq/PM0qO06CIYdQYTTl61t1YesiQcdsZ9vHmQImOj7l0sL3
-	 BE6JjuYOzdkfk0rzqryMO50HEfcB0xaor5vNvvTn8tZExX/Uqmx90dcQNNuY8mOCdPuqj
-	 lurNBCouY7Vakz3GBSFl/WHUV8WLPhyRdzd12dZzfmC+Uek3CsKhoG/+fh6cjSyDkQQtT
-	 4cseycJlRy/XQ7GZe3bTSQna+PEjlKkscL2ZTSrvcSH/4iQJfOHamJuRGDC8fOyVEOg==
+	t=1797868576;
+	b=KHByJQI5U7hCTuHIuCXSqm2ZjWd2G9PNitPGoIRGwOjRmJJ+w1bYOVsShI5+lbgxnSez
+	 hg2j4f673vlE30t8exSVIBDUwQKV/xYSYaAM5Fv02XO3eb1lOSFDbs5KFy4eAKTONWQKK
+	 3pTSjIL9/qb5oIJAyV8tajjFzkAarjm1XO1U0Wd7uHGnfvd40z+li7/1Yzv+9soUiXCZJ
+	 kiflYJ5cSqWYGkOe2pNItNxQjIOFOzVVQR+dh6xPeFfdratj2TYlpEtHcp9gXJrpp5Hgn
+	 y/1mWB8lMvi6ZOOpHBIsXeB8oyxKO7RJAamAr1uaAaURoLEIpzpeyN8XZV2+DlDwZ5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868574;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868576;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Q5Z1UeuSQydTYcL7kKU1RVMUHmtE9K6TGSX/B8YIJoo=;
-	b=QG1l0MHrl2cegBuZ04OA7WXo6EHcdtpL+H9bb92VFLD6XOg7/KUgeue0o+yKWXo1Ks2H
-	 8GZJLUjKbWTm1YtFPRo+ZtlgXJGj9Jyyu0cHgAsGeoGodBpPrfLG9deVtVAjfCgUYZCMh
-	 2chn9juJlDnU6h/vJommKHaLW6je0MYitTsEjTspZ5h0vI9z1ikAVk8oRLJ1+s6Czxvgk
-	 8+Xa+rjiMlWwTZGPHSlA9BoXIJXYSgYCfXJR94epwndlKNs8ES/7CtG113KiTHS/A45Hb
-	 CjZpoY6h04ti2i6D80HUxPBlHmMANNpfAazvir95/Zky0yzXwKv3bCoIP/p3RmwiJ+g==
+	bh=TwxI2hYgt2siLEEmn99VEBdomZDZ0gHx2Fxirg51Ro4=;
+	b=C0qK9rsTW1RcU1MROZEetjXFbjhroR6919ptD5TH1DxUHtVtcRh8oUup7OpesUaoBDVy
+	 JLkugU/p/GjpD8TjCT/dMGjdvZLocPEzaPYqtx/KIidgXlpvYHJl0jTULWM8d4rj/Svgu
+	 dzsnq99I2C9lxGmBsIWn8oo/DVHdjsDAjp2JVEETqYPgiiWn+KjpdsdPjV2sVA8PVeleS
+	 e1CmPOh40uvpKKT0Wgg4ah4VHNnoONJaTo8bBc4jBLv25k9c6Kto9th9Jvna23GPqmHBZ
+	 IIMt89f2nsPE163bF+KBnqmTdCQydt35pWGIVOJ8YqyY9JJZCaH/kYli17f8opzZ+QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uhpc3sTf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WzP6mdl9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A92B606A31A;
-	Mon, 21 Dec 2026 15:56:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C13A4606A31A;
+	Mon, 21 Dec 2026 15:56:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uhpc3sTf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B7801F000D9;
-	Mon, 21 Dec 2026 15:56:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WzP6mdl9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8BEA1F000D9;
+	Mon, 21 Dec 2026 15:56:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868573;
-	bh=Q5Z1UeuSQydTYcL7kKU1RVMUHmtE9K6TGSX/B8YIJoo=;
+	s=korg; t=1797868576;
+	bh=TwxI2hYgt2siLEEmn99VEBdomZDZ0gHx2Fxirg51Ro4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uhpc3sTfQGeTQcrhR0KuO1S6ceMAZU7VYMHDf+2aV2KHerftdYFBHPB8buzldplir
-	 qEC4u/aX0NEnz4QxrnFCWfwfPwRJSx71UbUmNK3CL0T37AafDqx+TKYUXRLmAWBo8X
-	 HYupmzaf3qQIROV/v4fqkjP5sNauvmzcZgANyq24=
+	b=WzP6mdl9/yToPQJWc4UIqfBSd0bg5+FZaKUyJ5WlZ5VMnhiF5FF2KlZmEmDDpCxqA
+	 wnbtDzfnVrlq3ha1ApQHBiprFKE4LtNWlMGTYSfS2kbxR/9aOyrsPvpbfOK3RnUmhU
+	 +eqQtJcx76KG9M+UQGSlJX0/s/OETRaa5TEvkMBU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bart Van Assche <bvanassche@acm.org>,
-	Tomer Maimon <tmaimon77@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 7.3 051/359] hwmon: (npcm750-pwm-fan) Allocate persistent IRQ names
-Date: Mon, 21 Dec 2026 16:49:11 +0100
-Message-ID: <20261221155107.197548361@linuxfoundation.org>
+	Thorsten Blum <blum@kernel.org>,
+	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>
+Subject: [PATCH 7.3 052/359] init: fix early boot crash with bare initrd/initrdmem params
+Date: Mon, 21 Dec 2026 16:49:12 +0100
+Message-ID: <20261221155107.220470977@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,68 +68,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Bart Van Assche <bvanassche@acm.org>
+From: Thorsten Blum <blum@kernel.org>
 
-commit d6353831588bdc225e0657a2c7b39e540c36dfa1 upstream.
+commit 26289d1bbb08835f45651a192b7b8c6b9bf73e06 upstream.
 
-npcm7xx_pwm_fan_probe() declares a single stack buffer `char name[20]`,
-formats `"NPCM7XX-FAN-MD%d"` into it on every iteration of the fan
-module loop, and passes that pointer to devm_request_irq(). Because
-request_irq() stores the `devname` pointer directly in `irqaction->name`
-without copying the string, every loop iteration overwrites the buffer
-and returning from npcm7xx_pwm_fan_probe() leaves all eight
-`irqaction->name` pointers dangling on reused stack memory.
+When a bare initrd or initrdmem parameter is specified on the kernel
+command line without the '=' separator, early parameter parsing passes
+NULL to the corresponding handler, which forwards it to memparse() and
+can crash the system during early boot.
 
-Reading /proc/interrupts or /sys/kernel/irq/<irq>/actions later
-dereferences those dangling stack pointers and exposes corrupted stack
-bytes instead of `"NPCM7XX-FAN-MD0"`..`"NPCM7XX-FAN-MD7"`.
+Reject a NULL argument in early_initrdmem() by returning -EINVAL so
+early parameter parsing reports the malformed option instead.
 
-Remove the stack buffer and allocate a persistent per-IRQ string with
-devm_kasprintf() inside the loop, returning -ENOMEM on allocation
-failure. Because devres releases resources in reverse registration
-order, devm_request_irq() frees each IRQ before devres frees the
-corresponding devm_kasprintf() string on probe failure or device detach.
-
-Fixes: f1fd4a4db777 ("hwmon: Add NPCM7xx PWM and Fan driver")
+Fixes: 229c55ccb487 ("arch: Move initrd= parsing into do_mounts_initrd.c")
 Cc: stable@vger.kernel.org
-Signed-off-by: Bart Van Assche <bvanassche@acm.org>
-Reviewed-by: Tomer Maimon <tmaimon77@gmail.com>
-Link: https://patch.msgid.link/9307d0c76cbe589db9a28c05e30162533dda9d28.1797287344.git.bvanassche@acm.org
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Thorsten Blum <blum@kernel.org>
+Link: https://patch.msgid.link/20261212122703.283531-2-blum@kernel.org
+Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/npcm750-pwm-fan.c |    8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ init/do_mounts_initrd.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/drivers/hwmon/npcm750-pwm-fan.c
-+++ b/drivers/hwmon/npcm750-pwm-fan.c
-@@ -932,7 +932,6 @@ static int npcm7xx_pwm_fan_probe(struct
- 	struct npcm7xx_pwm_fan_data *data;
- 	struct resource *res;
- 	struct device *hwmon;
--	char name[20];
- 	u32 output_freq;
- 	int ret;
- 	u32 i;
-@@ -987,13 +986,18 @@ static int npcm7xx_pwm_fan_probe(struct
- 	npcm7xx_fan_init(data);
+--- a/init/do_mounts_initrd.c
++++ b/init/do_mounts_initrd.c
+@@ -28,6 +28,9 @@ static int __init early_initrdmem(char *
+ 	unsigned long size;
+ 	char *endp;
  
- 	for (i = 0; i < NPCM7XX_FAN_MAX_MODULE; i++) {
-+		const char *name;
++	if (!p)
++		return -EINVAL;
 +
- 		spin_lock_init(&data->fan_lock[i]);
- 
- 		data->fan_irq[i] = platform_get_irq(pdev, i);
- 		if (data->fan_irq[i] < 0)
- 			return data->fan_irq[i];
- 
--		sprintf(name, "NPCM7XX-FAN-MD%d", i);
-+		name = devm_kasprintf(dev, GFP_KERNEL, "NPCM7XX-FAN-MD%d", i);
-+		if (!name)
-+			return -ENOMEM;
-+
- 		ret = devm_request_irq(dev, data->fan_irq[i], npcm7xx_fan_isr,
- 				       0, name, (void *)data);
- 		if (ret)
+ 	start = memparse(p, &endp);
+ 	if (*endp == ',') {
+ 		size = memparse(endp + 1, NULL);
 
 
