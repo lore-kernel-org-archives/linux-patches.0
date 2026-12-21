@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873524;
-	b=EhHyAY++nHlU8A4eREh2yK4gWUvg9ig2f2a1ZTXgELWSa3TBggZ5Ouv53WOaPkPPFgy8
-	 +onnCvwwARTJyqZgkAU56J2Y9kESYJnMKnMinfX9fI3Bx+HXaH6h77qZUr9SgSo6fAsqx
-	 dq/349ipv9X5bgKKiMsK6Bvmr47tRuR9Lzb0k+JLPcH5EP8qT/LTKjfzuupOtavJH9g40
-	 ZEzwF8+l2ldTP6a8t3oVMZ+lmOiVHwK5CVTVO0LpQx5hKm4H4mTV27GWSU4ipXVGFP2Gr
-	 egZ3hoOCpnO+SgGr0NxsicZNGpWxzmG0/tfuvxRrA23nkdNzFE3YKM9lZqgp6m5vuAg==
+	t=1797873525;
+	b=eKTdPP7dkGphL78KU/Fh1ELTCa+oTukf437eu035hr2Sj27Us6SHV1FyjVc7WKljVg6g
+	 4xdE7fWYjNBzi5NmFUDMhxV+vW6d1PI6IPEqKQrqGH2W6PHbrKqkWvMCFirVIg5rB8ChL
+	 HlQ1T47UB+h2EXH/mpOu8bKErbvUF2ZFVCkm/VjXpVb4MrTB0+ncylb1Oo76UwN8yCkn2
+	 9DjVXiFtXmXmqWcx9Ek8fUVUiAbGPLWIIY0p82woexYV4Upcs/xPOcrTyKfVMKNT7jyBU
+	 NMDJ6wZK4bhmBAjqTaec7nYxTGazUe3rMWwthxTkdTKA5GgnHhWrEzvCfJsbA+FI0Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873524;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873525;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=3QZX4W0dvAH8AmPzZa1Y4GzpCInUPYxFPeCaXbCxwzQ=;
-	b=LwQp6LnRJi0QsyL1TE8RjeHIkOgw3KN0fYgPN0LaRhPHSYZVKexQ8AbvS+hQvlSk0QOn
-	 H2fzotQCr802Ly479GANgeMltvOaW+rnKg52TRQgNuX0PqXXZEQAzg0EsJj6c8R77fFE7
-	 1rUuQjUiXNaDtaI2MGCDKXnRk8AKEYSVBqLJl3+tkoby9naKvstmHW9IU4p1F8K8MxZtF
-	 G+v3rgr0piQW79+AKBSrVJ3o809cdGZYNgCwAbEKFMYEEC/jqxmilcMQxEWYhY2++UI0f
-	 CwvnyBoySB98kFurWgkLB9GeI8UXZOfEwKi1hr5FyvVtOVA6I8+vjlppmxe3tlvPQ3w==
+	bh=aUHwfgD4hTthtjhYTjv7yWI9V3XgCYiIZc6uAc3LIME=;
+	b=Wdbzc7NBAEw4nIabQnAaMjyCx/9v96Xb5+tVkHVlg2O/c+BpXhOGT0roxpBAS4V/a1Jb
+	 ZiS3FRknEhoiQ6l7Yc0jJoiAIKCvzged0E2rH07RrKqOFblKOAEjS/VkoSZIKgSWQ0t2i
+	 GxM4VE4WS8NFsTXzM7fT3e1owUtCk5g1zo53w0w2kWxXLTom20axxmPMeJxzFSr87+WTf
+	 rOIgfioycLbImLjKZcEhQHbSUaR0ytTOS5d+Qcz8NkNRyaTz8e49+P1vWll3kf+BTo4uM
+	 lAVXXePsItgP6GpWF9o5eseDMoGKGJSCiZ1c1XD7Cz0Jljd6XWJbLbVlXzpE7PdIUyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G5wQBWzN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XiK56YeG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4BE46074FA3;
-	Mon, 21 Dec 2026 17:18:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 664A76074FBD;
+	Mon, 21 Dec 2026 17:18:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G5wQBWzN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF3BD1F00AE9;
-	Mon, 21 Dec 2026 17:18:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XiK56YeG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B3951F00AEA;
+	Mon, 21 Dec 2026 17:18:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873523;
-	bh=3QZX4W0dvAH8AmPzZa1Y4GzpCInUPYxFPeCaXbCxwzQ=;
+	s=k20260515; t=1797873525;
+	bh=aUHwfgD4hTthtjhYTjv7yWI9V3XgCYiIZc6uAc3LIME=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=G5wQBWzNpxf+bSdm+Kz56PdwttlvNzHke9IzSlk+4fFtV/x6iAO2woTTnry4J60f9
-	 gkL6vDa1acf/oAmS9gSE4qY3zjJ7xkAcVyb+CxEcs5pCag1nTf/6ElB6XzhNe9dWn1
-	 PqkED3QJW1xb0NKRBHCdp4aX89nZh+lUIkGqYQVkmC1j9so4bkaAGMY9cSg0CshsWz
-	 nhQgCHroufJrtOAJ3PnGJfV6L70k25ZMcP9lZ6n+dL9KtEhAsoEGG4N9OyXA5QNg9N
-	 mqucIbwaBrQgR5J78UsvbiJAFdR8L9e425W+VVXIvC8kO54IzJC5+BwMNmP96S7qBf
-	 INAFEDqPGbc8Q==
+	b=XiK56YeGCfUO3nMkX6KfaK1JtwYyErVwbBe3WMoUdJOGLnkwtgDW5cjtVqQXEG7fO
+	 30rLMNBQJIO1B0ytumEe4ixeyqNWxbgVsVULOqq3uGSQ0ZKFHUOo03BUQ2rKXI+v9K
+	 7jhb6iyYPM2RFdgPCKvhqGaE7Ki8g4K3mCv5cmlP2zfJ+TeMKFM72RMdX4gN3yZ+IV
+	 W7sduwGDJVZUG/fGmtrcPEO6AmhTEk36N0r+Kj0eSl97HrEeAclMzq0NStLUuqICsc
+	 MUCnFLO+xioQFwDmQM+lKt2Lwbne38BHkM8R2jOg3Ao2E/rIsfcZYJBPqADUcETCtV
+	 02wCZPKLNEtXw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Tomas Glozar <tglozar@redhat.com>,
+Cc: Alexey Charkov <alchark@flipper.net>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
 	Sasha Levin <sashal@kernel.org>,
-	bristot@kernel.org,
-	rostedt@goodmis.org,
-	linux-trace-devel@vger.kernel.org,
+	sre@kernel.org,
+	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] rtla: Discard trace entries with cpu >= nr_cpus
-Date: Mon, 21 Dec 2026 11:51:31 -0500
-Message-ID: <20261221171316.1184659-176-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] power: supply: bq257xx: Convert parameters setup to the new .init callback
+Date: Mon, 21 Dec 2026 11:51:32 -0500
+Message-ID: <20261221171316.1184659-177-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,513 +70,526 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Tomas Glozar <tglozar@redhat.com>
+From: Alexey Charkov <alchark@flipper.net>
 
-[ Upstream commit bdb4d4d5db22bfacade381cf67fe87187b9d6412 ]
+[ Upstream commit 455e49c6700c8111d492923952a1fe3b98da0195 ]
 
-The "cpu" field of trace entries processed by rtla in tracefs mode is
-used as an index into an array of size nr_cpus. In case the cpu numbers
-mismatch because either the kernel or rtla reporting the number
-incorrectly, out-of-bounds read/write may occur.
+Switch the battery parsing and hardware initialization from happening
+inside the probe routine (after the power supply is registered) to the new
+.init callback which gets run during the registration, thus avoiding the
+exposure of a not-yet-fully-configured power supply to the rest of the
+system.
 
-Guard against this by dropping trace entries with cpu >= nr_cpus in
-collect_registered_events(). A new counter, "invalid_events", is added
-to struct trace_instance, and printed (if non zero) next to the
-pre-existing missed events counter.
-
-Link: https://lore.kernel.org/r/20260814135511.2207190-3-tglozar@redhat.com
-Signed-off-by: Tomas Glozar <tglozar@redhat.com>
+Signed-off-by: Alexey Charkov <alchark@flipper.net>
+Link: https://patch.msgid.link/20260910-bq257xx-init-v3-3-4e219a1a04a5@flipper.net
+Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `bdb4d4d5db22` to the checked-out v7.3.6 tree.** Its rtla
-tracefs dispatcher passes CPU IDs to handlers that read and write arrays
-allocated with `nr_cpus` elements. The candidate checks that exact bound
-before dispatch. I applied the upstream commit to an isolated copy of
-v7.3.6, built rtla, ran all 335 unit checks, and verified the boundary
-and reporting behavior separately. The fix works without the other
-patches in its series.
+**Backport commit `455e49c6700c` to the checked-out Linux v7.3.6 tree.**
+A supplier notification can reach the bq257xx driver after registration
+enables callbacks but before probe has loaded the board’s current and
+voltage limits. On BQ25703A, a still-zero input-current ceiling can make
+the driver request the **maximum** host limit, 6.4 A with a 10 mΩ sense
+resistor. That is a register-setting consequence derived from the code
+and datasheet. Actual current draw was not measured. [Charger
+setter](/home/sasha/linux-
+cve/drivers/power/supply/bq257xx_charger.c:608) · [TI datasheet,
+§8.6.6.1](https://www.ti.com/lit/ds/symlink/bq25703a.pdf#page=57)
+
+The exact upstream patch applies and compiles. Its code movement takes
+it over the local stable guide’s 100-line limit. I also verified a
+smaller backport that keeps the parser in place, uses the same
+registration callback, and fits in 98 changed and context lines.
+[Compact v7.3.6 backport](/tmp/bq257xx-
+review.vtQo9I5O/bq257xx-v7.3.6.patch)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `rtla`, action **Discard**. The stated intent
-is to drop trace entries whose CPU ID is at least `nr_cpus`. |
-| 1.2 Tags | `Signed-off-by: Tomas Glozar <tglozar@redhat.com>` and
-`Link:` to the [original submission](https://lore.kernel.org/r/202608141
-35511.2207190-3-tglozar@redhat.com). These are the complete trailers.
-There is no `Fixes`, reporter, tester, reviewer, acknowledgment, or
-stable trailer. |
-| 1.3 Body | The author describes a disagreement between rtla’s array
-size and the CPU number on a trace entry. The consequence is an out-of-
-bounds read or write. The proposed fix discards the entry and counts it
-so the operator can see that samples were lost. The message gives no
-affected version, crash trace, or reproducer. |
-| 1.4 Hidden fix | The memory-safety fix is explicit. The counter serves
-a separate purpose: it makes incomplete measurements visible. |
+- **1.1 Record:** Subsystem `power: supply: bq257xx`. The verb is
+  “Convert.” The intent is to finish charger setup before publishing the
+  power supply.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Alexey
+  Charkov <alchark@flipper.net>`, `Link:` to the submission below, and
+  `Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>`.
+  There are no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`,
+  `Acked-by`, or stable `Cc` trailers. [Original
+  submission](https://patch.msgid.link/20260910-bq257xx-
+  init-v3-3-4e219a1a04a5@flipper.net)
+- **1.3 Record:** The body identifies the cause and symptom. Probe
+  registers the supply first, so other components can see it before
+  battery parsing and hardware initialization finish. The message gives
+  no affected version, crash trace, or reproduction report.
+- **1.4 Record:** The conversion fixes a real ordering bug. The diff
+  also adds a missing battery-info release on validation failure. For a
+  firmware `simple-battery`, those allocations are device-managed, so
+  the added release alone does not establish a permanent leak. [Battery-
+  info allocation and release](/home/sasha/linux-
+  cve/drivers/power/supply/power_supply_core.c:728)
 
 ### Phase 2 — Diff analysis
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | **10 files, 41 insertions, 3 deletions**, all under
-`tools/tracing/rtla/src/`. Counts are `common.h` +0/−2, `osnoise.c`
-+25/−1, `osnoise.h` +2/−0, `osnoise_hist.c`, `osnoise_top.c`,
-`timerlat_hist.c`, and `timerlat_top.c` each +1/−0, `trace.c` +7/−0,
-`trace.h` +1/−0, and `utils.h` +2/−0. |
-| 2.2 Behavior by hunk | `common.h` and `utils.h` move the existing
-`nr_cpus` declaration into a header `trace.c` already includes.
-`trace.h` adds the per-instance counter, and `trace_instance_init()`
-initializes it. `collect_registered_events()` previously counted every
-record as processed and dispatched it when a handler existed. It now
-counts an out-of-range record as invalid and returns zero to continue
-iteration. `osnoise.c` adds `osnoise_report_invalid_events()` and
-includes invalid events in the denominator used by
-`osnoise_report_missed_events()`. `osnoise.h` declares the new helper.
-The four top/hist statistics functions call it beside the existing
-missed-event reporter. |
-| 2.3 Mechanism | In `osnoise_top`, rtla allocates `nr_cpus` entries,
-selects `cpu_data[record->cpu]`, then increments `sum_cycles`. CPU ID
-`nr_cpus` is already one past the allocation. Libtracefs supplies the
-same CPU number in the callback argument and in `record->cpu`, so the
-new comparison protects the index the handler uses. [Allocation and
-handler](/home/sasha/linux-cve/tools/tracing/rtla/src/osnoise_top.c:62)
-· [libtracefs iterator source](https://kernel.googlesource.com/pub/scm/l
-ibs/libtrace/libtracefs/+/refs/tags/libtracefs-1.8.3/src/tracefs-
-events.c) |
-| 2.4 Quality | The guard precedes both the processed counter and
-handler invocation. A valid sample following a discarded sample still
-reaches its handler. One minor defect remains in the diagnostic: the new
-`printf` calls use `%lld` for an `unsigned long long` counter. This
-affects the rendering of very large counts. [Patch review](https://lore.
-kernel.org/r/20260814140258.7A6C81F000E9@smtp.kernel.org) |
+- **2.1 Record:** One file, `drivers/power/supply/bq257xx_charger.c`,
+  changes by **+58/−64**. The patch adds `bq257xx_charger_init()`,
+  removes `bq257xx_parse_dt()`, edits `bq257xx_charger_probe()`, and
+  updates the private data structure and supply descriptor.
+- **2.2 Record:** Probe stores the platform device before registration.
+  The descriptor installs `.init`. The callback receives the registering
+  `psy`, validates the same three battery limits, releases the battery
+  information on both success and invalid data, reads the input-current
+  limit or its chip default, and calls the same chip-specific hardware
+  initializer. Probe drops the duplicate driver-data assignment. IRQ
+  registration still follows successful supply registration, returns its
+  error directly, and the no-IRQ path returns zero.
+- **2.3 Record:** The defect is publication before initialization. The
+  local core sets the firmware node and driver data before `.init`,
+  propagates an initialization error, and calls `device_add()` only
+  after success. This closes the interval for both property access and
+  supplier notifications. [Core registration order](/home/sasha/linux-
+  cve/drivers/power/supply/power_supply_core.c:1754)
+- **2.4 Record:** The callback uses the supplied `psy` before
+  `pdata->charger` has been assigned. Both hardware initializers operate
+  on the chip data and regmap. One regression consideration is that
+  hardware can now be programmed before a later registration failure,
+  such as `device_add()` failing. The upstream patch also produces a
+  kernel-doc warning for the new `dev` member, corrected upstream by
+  `9c034b714ff9`. [Chip initialization](/home/sasha/linux-
+  cve/drivers/power/supply/bq257xx_charger.c:705)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `b1696371d865` introduced the dispatcher. `1eceb2fc2ca5`
-introduced the `osnoise_top` allocation and unchecked indexed write.
-Both first appeared in the v5.17 cycle and are ancestors of this
-checkout. |
-| 3.2 `Fixes` target | No `Fixes` trailer to follow. Blame, the original
-commits, and release-tag ancestry establish the history independently. |
-| 3.3 Related history | `d6fcd28ffeaa` added missed-event collection,
-`2aee44f721a7` added processed-event counting, and `115b06a00875`
-consolidated the global CPU count. All three are in local `HEAD`. |
-| 3.4 Author | Local `MAINTAINERS` lists Tomas Glozar and Steven Rostedt
-as rtla maintainers. Glozar also authored the existing event-accounting
-changes and recent rtla CLI, test, and threshold fixes. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:22971) |
-| 3.5 Dependencies | The preceding patch, `b3dc9905d730`, changes how
-rtla obtains `nr_cpus`. The following patch, `b105ffc19d5e`, checks the
-count against the tracer at startup and addresses a separate BPF
-concern. Neither is in this checkout. The candidate uses the existing
-allocation bound directly, and the standalone build and tests succeeded.
-|
+- **3.1 Record:** Blame attributes register-before-parse and register-
+  before-hardware-init to Chris Morgan’s original driver commit
+  `1cc017b7f9c7`. Ancestry checks place its first mainline release at
+  **v6.18**. It is an ancestor of local `HEAD`.
+- **3.2 Record:** The candidate has no `Fixes` target. Blame and the
+  original driver commit independently establish the origin.
+- **3.3 Record:** The candidate is v3 patch 3/3. Local history includes
+  BQ25792 support (`13cf94703737`) and the preceding driver fix that
+  uses the callback’s `psy` argument (`73afa5509c81` locally). The
+  latter corrects pointer selection and leaves initialization after
+  registration. [Local callback](/home/sasha/linux-
+  cve/drivers/power/supply/bq257xx_charger.c:1049) · [Local
+  probe](/home/sasha/linux-
+  cve/drivers/power/supply/bq257xx_charger.c:1251)
+- **3.4 Record:** Alexey Charkov is a contributor to this driver. His
+  path-limited history includes BQ25792 support, current-limit defaults,
+  and voltage-clamping work. `MAINTAINERS` lists Sebastian Reichel for
+  the power-supply subsystem. [Maintainer entry](/home/sasha/linux-
+  cve/MAINTAINERS:21775)
+- **3.5 Record:** The required core callback, `c1eb5905fdce`, is in
+  `HEAD`. The local tree also contains teardown protection
+  `5b4bd13e0552` and the driver pointer correction. No prerequisite
+  needs importing. [Callback contract](/home/sasha/linux-
+  cve/include/linux/power_supply.h:289)
 
-### Phase 4 — Mailing-list research
+### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
-**v1, patch 2/5**, dated August 14, 2026. `b4 dig -a` found only v1.
-Rostedt discussed merge timing. Glozar described the series as
-nonurgent. The patch-specific review flagged the signed print format. I
-found no NAK, stable nomination, or objection to the bounds check in the
-retrieved thread. [Submission](https://lore.kernel.org/r/20260814135511.
-2207190-3-tglozar@redhat.com) · [Maintainer discussion](https://lore.ker
-nel.org/r/20260814103045.6efc2514@gandalf.local.home) |
-| 4.2 Recipients | `b4 dig -w` listed Glozar, Rostedt, John Kacur, Luis
-Goncalves, Crystal Wood, Costa Shulyupin, Wander Lairson Costa, `linux-
-kernel`, and `linux-trace-kernel`. The thread establishes maintainer
-involvement. It contains no formal human review or test endorsement for
-this patch. |
-| 4.3 Bug report | The link leads to the submission. The cover letter
-identifies rtla process crashes or memory corruption as consequences of
-inconsistent CPU counts. Bug-focused archive searches returned the
-series and its replies. I found no independent incident report,
-sanitizer report, or affected-user count. [Series cover letter](https://
-lore.kernel.org/r/20260814135511.2207190-1-tglozar@redhat.com) |
-| 4.4 Series | Patch 1 changes CPU discovery, patch 2 guards tracefs
-dispatch, patch 3 validates the count against the tracer, and patches
-4–5 test CPU-list helpers. Those series tests do not exercise this
-dispatcher boundary. [Series contents](https://lore.kernel.org/r/2026081
-4135511.2207190-1-tglozar@redhat.com) |
-| 4.5 Stable discussion | Exact-subject searches scoped to the stable
-list and its recipients found no match. Broader searches found other
-rtla CPU-count work. I found no stable-specific technical objection to
-this change. |
+- **4.1 Record:** `b4 dig` matched the exact patch ID and found v1, v2,
+  and v3. Sebastian Reichel directed the author to use the existing
+  `.init` callback in place of the proposed core helper. V3 follows that
+  advice. I found no later revision, NAK against v3 patch 3, or reviewer
+  stable nomination in the retrieved threads. [Maintainer
+  review](https://lore.kernel.org/r/aqG3p_GKtncRCRI8@venus) · [V3
+  submission](https://patch.msgid.link/20260910-bq257xx-
+  init-v3-3-4e219a1a04a5@flipper.net)
+- **4.2 Record:** `b4 dig -w` lists Reichel, original driver author
+  Chris Morgan, Lee Jones, Pavel Machek, Krzysztof Kozlowski, Bartlomiej
+  Zolnierkiewicz, `linux-pm`, and `linux-kernel` among the recipients.
+  Reichel’s reply and sign-off establish his involvement. [Maintainer
+  reply](https://lists.openwall.net/linux-kernel/2026/10/04/836)
+- **4.3 Record:** The author reported a Flipper One oops in supplier
+  change work during teardown. The trace accompanies **patch 1/3**. It
+  confirms that the supplier workqueue reaches this driver on hardware.
+  It does not establish a crash, electrical overcurrent, or affected-
+  user count for patch 3’s initialization race. [Series cover
+  letter](https://lkml.iu.edu/hypermail/linux/kernel/2609.1/07964.html)
+  · [Teardown report](https://patch.msgid.link/20260910-bq257xx-
+  init-v3-1-4e219a1a04a5@flipper.net)
+- **4.4 Record:** Patch 1 serializes callbacks against unregister. Patch
+  2 corrects the power-supply pointer passed by the driver. Patch 3
+  fixes when the limits become valid. Inspection of v7.3.6 confirms that
+  the first two protections leave this third issue reachable. [Series
+  description](https://patch.msgid.link/20260910-bq257xx-
+  init-v3-0-4e219a1a04a5@flipper.net)
+- **4.5 Record:** A stable-list subject search for `bq257xx` returned
+  discussion of the related pointer fix. I found no stable-specific
+  technical objection or nomination for this conversion. The exact-
+  subject archive query returned a server error, so this finding is
+  limited to the results retrieved.
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | `collect_registered_events()`,
-`trace_instance_init()`, `osnoise_report_invalid_events()`,
-`osnoise_report_missed_events()`, the two file-local
-`osnoise_print_stats()` functions, and the two file-local
-`timerlat_print_stats()` functions. |
-| 5.2 Callers | `top_main_loop()`, `hist_main_loop()`, and
-`timerlat_auto_analysis_collect_trace()` pass the dispatcher to
-`tracefs_iterate_raw_events()`. `osnoise_init_tool()` calls
-`trace_instance_init()`. The four mode-specific print functions are
-registered through `.print_stats`; the common runner calls them for
-final output, and the top loop also calls them during collection. The
-new reporting helper is called at the existing reporting sites. [Common
-loops](/home/sasha/linux-cve/tools/tracing/rtla/src/common.c:312) ·
-[Auto-analysis collection](/home/sasha/linux-
-cve/tools/tracing/rtla/src/timerlat_aa.c:724) |
-| 5.3 Callees | The dispatcher calls `event->handler`. Osnoise top
-updates `cpu_data[cpu]`, timerlat top and hist pass the CPU to their
-update functions, and auto-analysis retrieves `taa_data[cpu]`. The new
-reporting helper reads counters and calls `printf`. The existing missed-
-event callback maintains the `UINT64_MAX` sentinel for an unknown loss
-count. |
-| 5.4 Reachability | A normal `rtla osnoise top` invocation reaches
-`run_tool()`, the top loop, the libtracefs iterator, and the registered
-osnoise handler. Timerlat top and hist select the corresponding loops in
-tracefs mode. These are userspace paths. The local CLI requires
-effective UID zero for normal tracing. [Command
-dispatch](/home/sasha/linux-cve/tools/tracing/rtla/src/cli.c:485) ·
-[Privilege check](/home/sasha/linux-
-cve/tools/tracing/rtla/src/cli.c:127) |
-| 5.5 Similar paths | `parse_cpu_set()` already validates user-supplied
-CPU numbers. That check does not cover trace records. Osnoise hist also
-has a separate text-histogram reader, and timerlat has separate BPF data
-paths. The candidate protects records routed through the common tracefs
-dispatcher. [CPU-list parser](/home/sasha/linux-
-cve/tools/tracing/rtla/src/utils.c:117) · [Histogram
-reader](/home/sasha/linux-cve/tools/tracing/rtla/src/osnoise_hist.c:177)
-|
+- **5.1 Record:** The affected functions are `bq257xx_charger_probe()`,
+  old `bq257xx_parse_dt()`, and new `bq257xx_charger_init()`.
+- **5.2 Record:** The parent I²C MFD creates the `bq257xx-charger`
+  platform child. Its driver’s `.probe` is the old parser’s sole caller.
+  With the patch, `__power_supply_register()` invokes the new callback
+  synchronously during that probe. The charger’s own threaded IRQ is
+  requested afterward. [MFD child creation](/home/sasha/linux-
+  cve/drivers/mfd/bq257xx.c:85) · [Platform driver](/home/sasha/linux-
+  cve/drivers/power/supply/bq257xx_charger.c:1294)
+- **5.3 Record:** The callback calls the battery-info get/put helpers,
+  `device_property_read_u32()`, and either `bq25703_hw_init()` or
+  `bq25792_hw_init()`. These program charge current, charge voltage,
+  minimum system voltage, and input current. [BQ25703A
+  initializer](/home/sasha/linux-
+  cve/drivers/power/supply/bq257xx_charger.c:705) · [BQ25792
+  initializer](/home/sasha/linux-
+  cve/drivers/power/supply/bq257xx_charger.c:770)
+- **5.4 Record:** A TCPM current-limit update calls
+  `power_supply_changed()`. The supplier’s workqueue walks dependent
+  supplies and dispatches `external_power_changed()`. Once registration
+  increments `use_cnt`, the bq257xx callback can run while probe is
+  still parsing. For an online supplier with the required properties, it
+  passes driver limits to register-writing setters. The parent-device
+  lock in the charger’s own deferred notification does not cover this
+  independent supplier work. Sysfs property reads are also reachable
+  during the interval. [TCPM notification](/home/sasha/linux-
+  cve/drivers/usb/typec/tcpm/tcpm.c:1293) · [Supplier
+  dispatch](/home/sasha/linux-
+  cve/drivers/power/supply/power_supply_core.c:68) · [Charger register
+  updates](/home/sasha/linux-
+  cve/drivers/power/supply/bq257xx_charger.c:1086)
+- **5.5 Record:** The local BQ25630 driver already uses `.init =
+  bq25630_setup` for pre-publication setup that includes battery-info
+  parsing. Reichel cited that implementation in review. [Sibling
+  driver](/home/sasha/linux-
+  cve/drivers/power/supply/bq25630_charger.c:668)
 
-### Phase 6 — Local-tree applicability
+### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Local code | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138`. `run_tool()` sets `nr_cpus = get_nprocs_conf()` before
-mode initialization. The local dispatcher calls the handler without
-checking the CPU. [CPU-count initialization](/home/sasha/linux-
-cve/tools/tracing/rtla/src/common.c:158) ·
-[Dispatcher](/home/sasha/linux-cve/tools/tracing/rtla/src/trace.c:135) |
-| 6.2 Application | **The upstream commit applies cleanly.** Its
-ordinary three-line-context Git diff passed `git apply --check` across
-all ten files. The supplied 20-line-context rendering fails only in
-`utils.h`, where unchanged context mentions two helper declarations from
-patch 1. Applying the upstream commit introduces neither helper and
-requires no source adjustment. |
-| 6.3 Existing coverage | Inspection of the dispatcher, its callers, the
-CPU-bound checks, and path-limited history found no equivalent trace-
-record guard. The existing missed-event counter accounts for ring-buffer
-loss and cannot prevent this indexed access. |
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
+  `1a0388846138`. The Makefile agrees. Local probe registers at line
+  1251, parses at 1258, and initializes hardware at 1262.
+  [Makefile](/home/sasha/linux-cve/Makefile:2) · [Affected
+  sequence](/home/sasha/linux-
+  cve/drivers/power/supply/bq257xx_charger.c:1251)
+- **6.2 Record:** The local driver and the candidate’s parent have the
+  identical blob `ab3519454193`. The exact diff passed `git apply
+  --check`, and the patched driver compiled against the configured
+  v7.3.6 tree.
+- **6.3 Record:** The local `epc_sem` protects driver lifetime during
+  removal. The pointer correction supplies a valid `psy`. Neither orders
+  battery-limit initialization before an incoming supplier event. [Local
+  lifetime guard](/home/sasha/linux-
+  cve/drivers/power/supply/power_supply_core.c:1527)
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** under the requested classification.
-The changed code belongs to the userspace real-time tracing tool. Its
-failure affects the rtla process and the measurements it collects. |
-| 7.2 Activity | The latest 20 local rtla commits cover CLI validation,
-tracer options, threshold handling, builds, and tests. The subsystem is
-actively maintained. Blame establishes that the unchecked access
-predates this recent work. |
+- **7.1 Record:** **PERIPHERAL** in scope. The change affects the TI
+  bq257xx charger driver. The power-supply core provides the existing
+  callback and requires no modification.
+- **7.2 Record:** The last 20 local commits under
+  `drivers/power/supply/` include fixes to several active drivers,
+  including bq257xx. File-specific history dates this ordering to the
+  driver’s introduction.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Operators using rtla with the osnoise or timerlat
-tracers, specifically paths consuming raw tracefs records. The kernel
-provides these tracers under `CONFIG_OSNOISE_TRACER` and
-`CONFIG_TIMERLAT_TRACER`. |
-| 8.2 Trigger | A registered handler must receive a CPU ID at or above
-the bound rtla used for allocation. Rtla takes its count at startup.
-Libtracefs 1.8.3 separately queries `_SC_NPROCESSORS_CONF` when it opens
-CPU buffers. With a consistent CPU view, the iterator stays within the
-allocation. The archive establishes no field frequency. The normal CLI’s
-root check limits direct unprivileged reachability. [libtracefs implemen
-tation](https://kernel.googlesource.com/pub/scm/libs/libtrace/libtracefs
-/+/refs/tags/libtracefs-1.8.3/src/tracefs-events.c) |
-| 8.3 Severity | **HIGH for the affected process.** The local handler
-performs a read-modify-write beyond the allocated array under the stated
-condition. Possible consequences are rtla memory corruption, process
-termination, and loss of the measurement. A live incident, kernel crash,
-or privilege escalation was not established. |
-| 8.4 Balance | **High benefit when the mismatch occurs, low regression
-risk.** The guard uses the actual allocation bound, continues
-collection, and accounts for the discarded sample. The focused test
-confirmed that the last valid CPU and a valid sample following rejected
-records still dispatch correctly. |
+- **8.1 Record:** Affected systems use `CONFIG_CHARGER_BQ257XX` with the
+  BQ25703A or BQ25792 MFD. One concrete in-tree configuration is the
+  GameForce ACE, whose device tree sets a **5 A** input limit and names
+  a USB-C supplier. [Kconfig](/home/sasha/linux-
+  cve/drivers/power/supply/Kconfig:818) · [Board
+  configuration](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/rockchip/rk3588s-gameforce-ace.dts:742)
+- **8.2 Record:** The timing condition is a supplier update or property
+  access during probe. A kernel-generated supplier update needs no
+  userspace action. The sysfs properties have unprivileged read
+  permissions and owner-only write permissions. How often the overlap
+  occurs in service is unverified. [Sysfs
+  permissions](/home/sasha/linux-
+  cve/drivers/power/supply/power_supply_sysfs.c:464)
+- **8.3 Record:** **HIGH for charger-control correctness.** On BQ25703A,
+  a nonnegative input request clamped against the still-zero maximum
+  yields zero. The setter subtracts the 50 mA offset and divides by the
+  50 mA step, yielding `-1`. Masking that into the seven-bit `IIN_HOST`
+  field selects its maximum code. This can request a limit above the
+  board configuration. Actual current draw, damage, and a crash
+  attributable to this patch’s bug remain unverified.
+  [Setter](/home/sasha/linux-
+  cve/drivers/power/supply/bq257xx_charger.c:608) · [Clamp
+  implementation](/home/sasha/linux-cve/include/linux/minmax.h:181) ·
+  [Register constants](/home/sasha/linux-
+  cve/include/linux/mfd/bq257xx.h:66) · [TI register
+  definition](https://www.ti.com/lit/ds/symlink/bq25703a.pdf#page=58)
+- **8.4 Record:** **High benefit on affected hardware, low regression
+  risk.** The change makes the configured limits available before any
+  consumer can use the device. It preserves the existing limit values
+  and chip-specific register sequences. The main residual risk is the
+  earlier hardware programming on a later registration failure.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** confirmed unchecked write, correct guard
-placement, existing local prerequisites, clean application, successful
-build, and passing tests. **Against or limiting:** uncertain field
-frequency, a minor diagnostic format mismatch, and reporting changes
-spread across ten files. **Unresolved:** no independent incident count
-or live tracefs run on a mismatched host. |
-| 9.2 Stable rules | The six requested criteria are assessed below. |
-| 9.3 Exceptions | None applies. The technical justification is a
-userspace memory-safety fix in a tool shipped with this tree. |
-| 9.4 Decision | Backport this commit to v7.3.6. Its standalone value is
-preventing an invalid trace record from reaching a per-CPU write. |
+- **9.1 Record:** Evidence for backporting includes a reachable supplier
+  callback, a demonstrably incorrect register setting, an existing core
+  hook, exact source compatibility, and a successful build. Evidence
+  against taking the upstream diff verbatim includes its size and a
+  kernel-doc warning. Physical charger testing, field frequency, and the
+  electrical outcome remain unverified.
+- **9.2 Record:** The six requested checks are below. The local guide
+  explicitly counts context toward its 100-line limit. [Stable kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:9)
 
-| Stable criterion | Result | Evidence |
+| Criterion | Result | Evidence |
 |---|---|---|
-| 1. Obviously correct and tested | **PASS** | The comparison matches
-the allocation bound. The patched build passed 335 unit checks and a
-focused dispatch and reporting test. |
-| 2. Fixes a real bug affecting users | **PASS** | The local osnoise
-handler performs an unchecked indexed write. The cover letter identifies
-the CPU-count mismatch and process-level consequence. |
-| 3. Important issue | **PASS** | Out-of-bounds access can corrupt or
-terminate a running measurement process. |
-| 4. Small and contained | **PASS** | 44 changed lines in one tool. The
-default diff has 116 lines including context, above the local document’s
-literal 100-line guideline. The identical change with two context lines
-has 92 lines and also passes the apply check. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:7) |
-| 5. No new features or APIs | **PASS** | The added state and helper are
-internal to rtla. The user-visible addition is a diagnostic for rejected
-data. |
-| 6. Applies to the local tree | **PASS** | Applied and built the
-upstream commit alone against v7.3.6 in `/tmp`. |
+| Obviously correct and tested | PASS | Core ordering and callback
+inputs verified. The exact driver compiled, and seven mocked callback
+cases passed. Hardware testing remains unverified. |
+| Fixes a real bug affecting users | PASS | A published charger can
+service a supplier event using zero-initialized limits. |
+| Important issue | PASS | The driver can request a hardware input limit
+above the configured board limit. |
+| Small and contained | **FAIL for the upstream diff. PASS for the
+compact backport.** | Upstream has 122 changed lines before context. The
+equivalent one-file backport has +18/−21 and 98 source lines including
+context. |
+| No new features or APIs | PASS | Uses an existing descriptor callback
+and existing driver operations. |
+| Applies to this tree | PASS | Both forms passed `git apply --check`
+and compiled against v7.3.6. |
+
+- **9.3 Record:** No exception category is needed. This is a driver
+  correctness fix.
+- **9.4 Record:** Backport the initialization-order fix to **v7.3.6**.
+  The compact form meets the documented size criterion and preserves the
+  tested behavior.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Located the subject in path-limited Git history, inspected the
-full commit, and parsed its trailers. The `master` lookup had no match;
-the `v7.4-rc4` lookup identified `bdb4d4d5db22`. |
-| 2 | Read the complete diff, counted changes with `--numstat`, and
-compared the hunks to the local allocator, dispatcher, handlers, and
-reporting code. Confirmed 12 hunks and the `%lld` mismatch. |
-| 3 | Ran ranged blame on the changed areas and indexed write, inspected
-the originating and neighboring commits, searched file and author
-history, and checked ancestry with `merge-base --is-ancestor`. Release-
-tag checks placed both original commits after v5.16 and in v5.17-rc1. An
-initially mistyped range endpoint was corrected and the series history
-verified. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes, then read all
-nine messages in the saved thread. Direct lore web requests failed, so I
-used the b4 archive backend for the thread and targeted bug and stable
-searches. The original thread was recovered. Independent user impact
-remains unquantified. |
-| 5 | Searched the actual `src/` files for callers, handler
-registrations, operations tables, mode branches, CPU-indexed accesses,
-and CLI privilege checks. An initial search included a nonexistent
-`src/rtla.c`; the entry point was verified in `src/cli.c`. Checked the
-released libtracefs iterator source for CPU identity and callback
-continuation. [Iterator documentation](https://www.trace-
-cmd.org/Documentation/libtracefs/libtracefs-iterator.html) |
-| 6 | Verified `HEAD` against the release tag and Makefile. Checked
-standard, two-line, and supplied-length diffs. Applied the standard diff
-to an isolated copy, built rtla with tracefs support, and confirmed the
-checkout’s rtla files remained clean. |
-| 7 | Read the rtla `MAINTAINERS` entry, tracer Kconfig entries, and
-latest 20 path-limited subsystem commits. |
-| 8 | Linked a focused test against the patched rtla objects. With a
-bound of four, CPUs 0, 3, and 1 dispatched; 4 and 7 were discarded.
-Verified counters, continuation, silent zero-invalid output, both
-percentages, and unknown-loss reporting. Live tracing was unavailable
-under the current account. |
-| 9 | Read the local stable rules and counted diff lines including
-context. The first unit-test invocation skipped because `libcheck` was
-missing. After supplying checksum-verified test dependencies under
-`/tmp`, the suite completed with **335 checks, 0 failures, 0 errors**. |
+| 1 | Located `455e49c6700c` by subject and driver path. Read the full
+Git message and checked its three trailers against the original
+submission. |
+| 2 | Inspected the patch, `--numstat`, both hardware initializers,
+battery-info allocation/release, and registration error handling. `git
+diff --check` passed. `scripts/kernel-doc -none` identified the missing
+`dev` description, and `git show 9c034b714ff9` confirmed its one-line
+correction. |
+| 3 | Blamed the parser, probe, and core callback. Checked the driver’s
+introduction against v6.17 and v6.18-rc1 with `merge-base --is-
+ancestor`. Read path-limited file, function, and author history, the
+relevant commits, and `MAINTAINERS`. |
+| 4 | Ran `b4 dig` by commit, then `-a`, `-w`, and `-m`. The tool
+requires separate invocations for `-w` and `-m`. Read the v1, v2, and v3
+mailboxes, including the cover letters, review, and crash report. Direct
+Lore web/raw requests failed, but `b4` retrieved the threads. After
+broad archive queries failed, a stable-list-scoped `s:bq257xx` query
+succeeded. The exact-subject stable query remained unavailable. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
+reads to trace MFD probe, descriptor dispatch, TCPM notifications,
+workqueue dispatch, sysfs access, setters, IRQ registration, and the
+BQ25630 precedent. |
+| 6 | Checked `git describe HEAD`, Makefile version, source blobs,
+prerequisite ancestry, local history, and clean application. Kbuild
+produced the patched x86-64 driver object against v7.3.6. |
+| 7 | Checked Kconfig, the maintainer entry, and the last 20 path-
+limited subsystem commits. |
+| 8 | Checked the board DT, supplier properties, sysfs mode bits,
+`clamp()`, field mask, current offset and step, and TI’s register
+definition. These verify the requested register setting. No physical
+current measurement was performed. |
+| 9 | Compared both forms against the local stable guide. The compact
+backport applies, compiles, and passes kernel-doc. Both callback
+implementations passed the same seven mocked cases covering battery
+lookup failure, each of the three invalid battery fields, configured and
+default input limits, and hardware-init failure. Test artifacts were
+built in `/tmp`. |
 
 **YES**
 
- tools/tracing/rtla/src/common.h        |  2 --
- tools/tracing/rtla/src/osnoise.c       | 26 +++++++++++++++++++++++++-
- tools/tracing/rtla/src/osnoise.h       |  2 ++
- tools/tracing/rtla/src/osnoise_hist.c  |  1 +
- tools/tracing/rtla/src/osnoise_top.c   |  1 +
- tools/tracing/rtla/src/timerlat_hist.c |  1 +
- tools/tracing/rtla/src/timerlat_top.c  |  1 +
- tools/tracing/rtla/src/trace.c         |  7 +++++++
- tools/tracing/rtla/src/trace.h         |  1 +
- tools/tracing/rtla/src/utils.h         |  2 ++
- 10 files changed, 41 insertions(+), 3 deletions(-)
+ drivers/power/supply/bq257xx_charger.c | 122 ++++++++++++-------------
+ 1 file changed, 58 insertions(+), 64 deletions(-)
 
-diff --git a/tools/tracing/rtla/src/common.h b/tools/tracing/rtla/src/common.h
-index 04b287a03f6d4..051d56182276b 100644
---- a/tools/tracing/rtla/src/common.h
-+++ b/tools/tracing/rtla/src/common.h
-@@ -114,8 +114,6 @@ struct common_params {
- 	struct timerlat_u_params user;
- };
- 
--extern int nr_cpus;
--
- #define for_each_monitored_cpu(cpu, common) \
- 	for (cpu = 0; cpu < nr_cpus; cpu++) \
- 		if (!(common)->cpus || CPU_ISSET(cpu, &(common)->monitored_cpus))
-diff --git a/tools/tracing/rtla/src/osnoise.c b/tools/tracing/rtla/src/osnoise.c
-index 4ff5dad013b10..b9bcbf9ee430c 100644
---- a/tools/tracing/rtla/src/osnoise.c
-+++ b/tools/tracing/rtla/src/osnoise.c
-@@ -1224,6 +1224,29 @@ bool osnoise_trace_is_off(struct osnoise_tool *tool, struct osnoise_tool *record
- 	return record && !tracefs_trace_is_on(record->trace.inst);
+diff --git a/drivers/power/supply/bq257xx_charger.c b/drivers/power/supply/bq257xx_charger.c
+index ab35194541935..2177cee29a4f8 100644
+--- a/drivers/power/supply/bq257xx_charger.c
++++ b/drivers/power/supply/bq257xx_charger.c
+@@ -73,6 +73,7 @@ struct bq257xx_chg {
+ 	const struct bq257xx_chip_info *chip;
+ 	struct bq257xx_device *bq;
+ 	struct power_supply *charger;
++	struct device *dev;
+ 	bool online;
+ 	bool charging;
+ 	bool fast_charge;
+@@ -1112,6 +1113,54 @@ static irqreturn_t bq257xx_irq_handler_thread(int irq, void *private)
+ 	return IRQ_HANDLED;
  }
  
-+/*
-+ * osnoise_report_invalid_events - report number of invalid events
++/**
++ * bq257xx_charger_init() - Initialization for charger power supply device
++ * @psy: power supply device
++ *
++ * Set device parameters during registration, before the power supply becomes
++ * accessible to the broader system.
++ *
++ * Return: Returns 0 on success or error code on failure.
 + */
-+void
-+osnoise_report_invalid_events(struct osnoise_tool *tool)
++static int bq257xx_charger_init(struct power_supply *psy)
 +{
-+	unsigned long long total_events;
++	struct bq257xx_chg *pdata = power_supply_get_drvdata(psy);
++	struct power_supply_battery_info *bat_info;
++	struct device *dev = pdata->dev;
++	int ret;
 +
-+	if (tool->trace.invalid_events > 0) {
-+		if (tool->trace.missed_events != UINT64_MAX) {
-+			total_events = tool->trace.processed_events + tool->trace.invalid_events +
-+				tool->trace.missed_events;
++	ret = power_supply_get_battery_info(psy, &bat_info);
++	if (ret)
++		return dev_err_probe(dev, ret,
++				     "Unable to get battery info\n");
 +
-+			printf("%lld (%.2f%%) invalid events, results might not be accurate\n",
-+				tool->trace.invalid_events,
-+				(double) tool->trace.invalid_events / total_events * 100.0);
-+		} else {
-+			printf("%lld invalid events, results might not be accurate\n",
-+				tool->trace.invalid_events);
-+		}
++	if ((bat_info->voltage_min_design_uv <= 0) ||
++	    (bat_info->constant_charge_voltage_max_uv <= 0) ||
++	    (bat_info->constant_charge_current_max_ua <= 0)) {
++		power_supply_put_battery_info(psy, bat_info);
++		return dev_err_probe(dev, -EINVAL,
++				     "Required bat info missing or invalid\n");
 +	}
++
++	pdata->vsys_min = bat_info->voltage_min_design_uv;
++	pdata->vbat_max = bat_info->constant_charge_voltage_max_uv;
++	pdata->ichg_max = bat_info->constant_charge_current_max_ua;
++
++	power_supply_put_battery_info(psy, bat_info);
++
++	ret = device_property_read_u32(dev,
++				       "input-current-limit-microamp",
++				       &pdata->iindpm_max);
++	if (ret)
++		pdata->iindpm_max = pdata->chip->default_iindpm_uA;
++
++	ret = pdata->chip->bq257xx_hw_init(pdata);
++	if (ret)
++		return dev_err_probe(dev, ret, "Cannot initialize the charger\n");
++
++	return 0;
 +}
 +
- /*
-  * osnoise_report_missed_events - report number of events dropped by trace
-  * buffer
-@@ -1236,7 +1259,8 @@ osnoise_report_missed_events(struct osnoise_tool *tool)
- 	if (tool->trace.missed_events == UINT64_MAX)
- 		printf("unknown number of events missed, results might not be accurate\n");
- 	else if (tool->trace.missed_events > 0) {
--		total_events = tool->trace.processed_events + tool->trace.missed_events;
-+		total_events = tool->trace.processed_events + tool->trace.invalid_events +
-+			tool->trace.missed_events;
- 
- 		printf("%lld (%.2f%%) events missed, results might not be accurate\n",
- 		       tool->trace.missed_events,
-diff --git a/tools/tracing/rtla/src/osnoise.h b/tools/tracing/rtla/src/osnoise.h
-index 340ff5a64e6e4..b54e9ebef7f27 100644
---- a/tools/tracing/rtla/src/osnoise.h
-+++ b/tools/tracing/rtla/src/osnoise.h
-@@ -56,6 +56,8 @@ void osnoise_restore_timerlat_align_us(struct osnoise_context *context);
- int osnoise_set_timerlat_align(struct osnoise_context *context, bool onoff);
- 
- int osnoise_set_irq_disable(struct osnoise_context *context, bool onoff);
-+
-+void osnoise_report_invalid_events(struct osnoise_tool *tool);
- void osnoise_report_missed_events(struct osnoise_tool *tool);
- int osnoise_apply_config(struct osnoise_tool *tool, struct osnoise_params *params);
- 
-diff --git a/tools/tracing/rtla/src/osnoise_hist.c b/tools/tracing/rtla/src/osnoise_hist.c
-index dfa91d0681f8f..bad0b8958ddb2 100644
---- a/tools/tracing/rtla/src/osnoise_hist.c
-+++ b/tools/tracing/rtla/src/osnoise_hist.c
-@@ -397,6 +397,7 @@ osnoise_print_stats(struct osnoise_tool *tool)
- 	trace_seq_reset(trace->seq);
- 
- 	osnoise_print_summary(params, trace, data);
-+	osnoise_report_invalid_events(tool);
- 	osnoise_report_missed_events(tool);
- }
- 
-diff --git a/tools/tracing/rtla/src/osnoise_top.c b/tools/tracing/rtla/src/osnoise_top.c
-index 512a6299cb018..3c0ff82a4b5c8 100644
---- a/tools/tracing/rtla/src/osnoise_top.c
-+++ b/tools/tracing/rtla/src/osnoise_top.c
-@@ -242,6 +242,7 @@ osnoise_print_stats(struct osnoise_tool *top)
- 
- 	trace_seq_do_printf(trace->seq);
- 	trace_seq_reset(trace->seq);
-+	osnoise_report_invalid_events(top);
- 	osnoise_report_missed_events(top);
- }
- 
-diff --git a/tools/tracing/rtla/src/timerlat_hist.c b/tools/tracing/rtla/src/timerlat_hist.c
-index df7b1398a966d..b6af5ba11340d 100644
---- a/tools/tracing/rtla/src/timerlat_hist.c
-+++ b/tools/tracing/rtla/src/timerlat_hist.c
-@@ -682,6 +682,7 @@ timerlat_print_stats(struct osnoise_tool *tool)
- 
- 	timerlat_print_summary(params, trace, data);
- 	timerlat_print_stats_all(params, trace, data);
-+	osnoise_report_invalid_events(tool);
- 	osnoise_report_missed_events(tool);
- }
- 
-diff --git a/tools/tracing/rtla/src/timerlat_top.c b/tools/tracing/rtla/src/timerlat_top.c
-index 6206a0a565ad3..2afd619c16059 100644
---- a/tools/tracing/rtla/src/timerlat_top.c
-+++ b/tools/tracing/rtla/src/timerlat_top.c
-@@ -456,6 +456,7 @@ timerlat_print_stats(struct osnoise_tool *top)
- 
- 	trace_seq_do_printf(trace->seq);
- 	trace_seq_reset(trace->seq);
-+	osnoise_report_invalid_events(top);
- 	osnoise_report_missed_events(top);
- }
- 
-diff --git a/tools/tracing/rtla/src/trace.c b/tools/tracing/rtla/src/trace.c
-index e407447773d04..1c3e2b098ba81 100644
---- a/tools/tracing/rtla/src/trace.c
-+++ b/tools/tracing/rtla/src/trace.c
-@@ -138,6 +138,12 @@ collect_registered_events(struct tep_event *event, struct tep_record *record,
- 	struct trace_instance *trace = context;
- 	struct trace_seq *s = trace->seq;
- 
-+	if (cpu >= nr_cpus) {
-+		/* Kernel reports event on CPU we don't see, corrupt data? */
-+		trace->invalid_events++;
-+		return 0;
-+	}
-+
- 	trace->processed_events++;
- 
- 	if (!event->handler)
-@@ -236,6 +242,7 @@ int trace_instance_init(struct trace_instance *trace, char *tool_name)
- 				     trace);
- 
- 	trace->processed_events = 0;
-+	trace->invalid_events = 0;
- 
- 	return 0;
- 
-diff --git a/tools/tracing/rtla/src/trace.h b/tools/tracing/rtla/src/trace.h
-index 95b911a2228b2..715a3616fe45a 100644
---- a/tools/tracing/rtla/src/trace.h
-+++ b/tools/tracing/rtla/src/trace.h
-@@ -18,6 +18,7 @@ struct trace_instance {
- 	struct tep_handle		*tep;
- 	struct trace_seq		*seq;
- 	unsigned long long		missed_events;
-+	unsigned long long		invalid_events;
- 	unsigned long long		processed_events;
+ static const struct power_supply_desc bq257xx_power_supply_desc = {
+ 	.name = "bq257xx-charger",
+ 	.type = POWER_SUPPLY_TYPE_USB,
+@@ -1126,6 +1175,7 @@ static const struct power_supply_desc bq257xx_power_supply_desc = {
+ 	.set_property = bq257xx_set_charger_property,
+ 	.property_is_writeable = bq257xx_property_is_writeable,
+ 	.external_power_changed = bq257xx_external_power_changed,
++	.init = bq257xx_charger_init,
  };
  
-diff --git a/tools/tracing/rtla/src/utils.h b/tools/tracing/rtla/src/utils.h
-index 2ba3333669bb4..9e9b0d9267cde 100644
---- a/tools/tracing/rtla/src/utils.h
-+++ b/tools/tracing/rtla/src/utils.h
-@@ -40,6 +40,8 @@ static inline bool str_has_prefix(const char *str, const char *prefix)
+ static const struct bq257xx_chip_info bq25703_chip_info = {
+@@ -1160,58 +1210,12 @@ static const struct bq257xx_chip_info bq25792_chip_info = {
+ 		.bq257xx_get_min_vsys = &bq25792_get_min_vsys,
+ };
+ 
+-/**
+- * bq257xx_parse_dt() - Parse the device tree for required properties
+- * @pdata: driver platform data
+- * @psy_cfg: power supply config data
+- * @dev: device struct
+- *
+- * Read the device tree to identify the minimum system voltage, the
+- * maximum charge current, the maximum charge voltage, and the maximum
+- * input current.
+- *
+- * Return: Returns 0 on success or error code on error.
+- */
+-static int bq257xx_parse_dt(struct bq257xx_chg *pdata,
+-		struct power_supply_config *psy_cfg, struct device *dev)
+-{
+-	struct power_supply_battery_info *bat_info;
+-	int ret;
+-
+-	ret = power_supply_get_battery_info(pdata->charger,
+-					    &bat_info);
+-	if (ret)
+-		return dev_err_probe(dev, ret,
+-				     "Unable to get battery info\n");
+-
+-	if ((bat_info->voltage_min_design_uv <= 0) ||
+-	    (bat_info->constant_charge_voltage_max_uv <= 0) ||
+-	    (bat_info->constant_charge_current_max_ua <= 0))
+-		return dev_err_probe(dev, -EINVAL,
+-				     "Required bat info missing or invalid\n");
+-
+-	pdata->vsys_min = bat_info->voltage_min_design_uv;
+-	pdata->vbat_max = bat_info->constant_charge_voltage_max_uv;
+-	pdata->ichg_max = bat_info->constant_charge_current_max_ua;
+-
+-	power_supply_put_battery_info(pdata->charger, bat_info);
+-
+-	ret = device_property_read_u32(dev,
+-				       "input-current-limit-microamp",
+-				       &pdata->iindpm_max);
+-	if (ret)
+-		pdata->iindpm_max = pdata->chip->default_iindpm_uA;
+-
+-	return 0;
+-}
+-
+ /**
+  * bq257xx_charger_probe() - Probe routine for charger platform device
+  * @pdev: platform device
+  *
+  * Probe the charger device, allocate driver data structure, select the
+  * appropriate chip-specific function pointers, register the power supply,
+- * parse device tree properties for battery limits, initialize hardware,
+  * and set up the interrupt handler if available.
+  *
+  * Return: Returns 0 on success or error code on failure.
+@@ -1222,7 +1226,6 @@ static int bq257xx_charger_probe(struct platform_device *pdev)
+ 	struct bq257xx_device *bq = dev_get_drvdata(pdev->dev.parent);
+ 	struct bq257xx_chg *pdata;
+ 	struct power_supply_config psy_cfg = { };
+-	int ret;
+ 
+ 	device_set_of_node_from_dev(dev, pdev->dev.parent);
+ 
+@@ -1231,6 +1234,7 @@ static int bq257xx_charger_probe(struct platform_device *pdev)
+ 		return -ENOMEM;
+ 
+ 	pdata->bq = bq;
++	pdata->dev = dev;
+ 
+ 	switch (bq->type) {
+ 	case BQ25703A:
+@@ -1255,26 +1259,16 @@ static int bq257xx_charger_probe(struct platform_device *pdev)
+ 		return dev_err_probe(dev, PTR_ERR(pdata->charger),
+ 				     "Power supply register charger failed\n");
+ 
+-	ret = bq257xx_parse_dt(pdata, &psy_cfg, dev);
+-	if (ret)
+-		return ret;
+-
+-	ret = pdata->chip->bq257xx_hw_init(pdata);
+-	if (ret)
+-		return dev_err_probe(dev, ret, "Cannot initialize the charger\n");
+-
+-	platform_set_drvdata(pdev, pdata);
+-
+ 	if (bq->client->irq) {
+-		ret = devm_request_threaded_irq(dev, bq->client->irq, NULL,
+-						bq257xx_irq_handler_thread,
+-						IRQF_TRIGGER_RISING |
+-						IRQF_TRIGGER_FALLING |
+-						IRQF_ONESHOT,
+-						dev_name(&bq->client->dev), pdata);
++		return devm_request_threaded_irq(dev, bq->client->irq, NULL,
++						 bq257xx_irq_handler_thread,
++						 IRQF_TRIGGER_RISING |
++						 IRQF_TRIGGER_FALLING |
++						 IRQF_ONESHOT,
++						 dev_name(&bq->client->dev), pdata);
+ 	}
+ 
+-	return ret;
++	return 0;
  }
  
- extern bool config_debug;
-+extern int nr_cpus;
-+
- void debug_msg(const char *fmt, ...);
- void err_msg(const char *fmt, ...);
- void fatal(const char *fmt, ...);
+ /**
 -- 
 2.53.0
 
