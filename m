@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868961;
-	b=G8JMcGpo7rXXsawwEeurKrvlvOQggmcWYyWq9Jy5Z3UPmyMGj92cwf8L+wDjNxa68xzO
-	 B4re8RUtM7t3N5Z00gpholaMxvUILHFSMUv2IPskYWVU3C+e1VdFcybZkLb2opODG3sTA
-	 hMeQMaVsTfzcwNkS2ZzsqwE+7hGWzDptqQCJ9o2KL+LQk9S/yf4MnR/CSlLuoaFwcnAuu
-	 6Kt50wqMGJuenYwtJFaUjU5A2LLoC85+/aICuD40fiLFi8NZ818ozMaOsK1Vofu07j9qb
-	 uOAaQ/CWGtljnRrf1Tiqr88dp7umK1EktcbGrgFIg9v5ReKkk6YdkY94FKhhE0qYY4g==
+	t=1797868963;
+	b=E3R3GYqsgD6hpPWNGNaJkv3RKyi2YtD4GJZwrMkzpyN9r7azj87k+kRWzBQ7VrsTQYqN
+	 skxDfXxtMUmdJq1DXrzo0bnTb61bWDCth21YA033R7Cls87Z54zU27kDj3ZNBGAgw9H15
+	 mfd4NsX1QG08liFvgubRR4rQ+VWcgc2iVfPGJjXMPA9kItdghaUPTmMTO+RFiSm45AdgU
+	 Keh9kN2lLG6phO2pVGacB2GYVX0XAQHNjYDwUmlRgRhxGNzzmV8p45wDp40LbdES4RB5Z
+	 aEnXvtn86LXcQDV9TidmEodbDreK//heDhkfqORMehhFqokmAFV1ORV3BCyFZ4JJNxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868961;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868963;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wZRkYCSUjWGs2mp/fGXGCKURiFlAaR2YvuFG5I2dxuo=;
-	b=hZjs6AnAUiIocrCY4QGuS+xP2QqT6Yk5Z4pfNOAbYFBN6GDy6UNLpesSGiK16Z350FnN
-	 8rfItLhJunhSscMTwNoThL4vUC7gQ94XdKz5ceRH/FxEdHQ3vY6YaoYGD5wsdryp5/dGU
-	 GYApV6FP2Ln2OkGWJFzoqV/tXr+saCf9FJGx3oEqnXkiEwJ0WFRTZVrqhrtWUuShbepUv
-	 GS4WpGH35ZA3QXD2mvSQRS0CX7AZg7F4oTFb+L63NHtmXhmZxrO9Y3fbgE5ew89XZF2Ck
-	 hfxSc1HP85NbrWLNczvi7U/M2yY20w1GhSBeMPjh6yQZVOgYjvCL0HtnKLDQiubL/Ow==
+	bh=tXAqtOKcYuUFa6MWQWT4fIu24g11GslOwkZVn1+v8XU=;
+	b=FlnD6ciyzGU/GPczjxkHBmgrhj3LwhFbdzvan3k25kXvvaDeIuB6xylVmaSMeGBle5Xr
+	 EESaWrEwtlxDJRoyJwdd3QaHyPECyp0+LX6ap7KLvA86ogc0Bfk0dsrj7EiWs+pWn9gS0
+	 dWrFfdOINyIUahDQR9LFe1z0IuPIhNGkrbeAAfthGzrFIiBLHPWF/jtkx8YJUquhlHREc
+	 1ZKB13AbclG/rRKYoJ0IuhJwQ2tSSvR8E798wg4y3d+cCWzqvP59yifQ/XeUgqh0JUR80
+	 mmoc8V/ei/s/X5LLmZgBRci08t8pN8GfWK7IgUuHgCkR90/QxMbFlzDxi8MPVhybgDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p+5bwSPo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e2emOHBJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45CE1606A31A;
-	Mon, 21 Dec 2026 16:02:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8D89606A31A;
+	Mon, 21 Dec 2026 16:02:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p+5bwSPo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A96701F000D9;
-	Mon, 21 Dec 2026 16:02:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e2emOHBJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 274111F000D9;
+	Mon, 21 Dec 2026 16:02:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868961;
-	bh=wZRkYCSUjWGs2mp/fGXGCKURiFlAaR2YvuFG5I2dxuo=;
+	s=korg; t=1797868963;
+	bh=tXAqtOKcYuUFa6MWQWT4fIu24g11GslOwkZVn1+v8XU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=p+5bwSPo4ZvQEBbXj0IlSob6AOdDofJUgCPrR/+juNkToZfg6vGs8MUidqmgqH0ce
-	 6vSFCL3UOCFbKmtQFfLgQjVpWYDrK0Qbo4ghSDPaMkjFQ/rgKdU7SIz5anuRspKK5N
-	 9E40RbKgu4E2wRcOMbmnaG25UdIvdPqitl6/5cQs=
+	b=e2emOHBJ1rcalo2sFAabW9+PaNuG65PsVFTnvHZtK50NG0dwLVvlbDo2SMCnOW5uj
+	 4N2eYWA/0J4sqWoGx0dqi0rAB2LFCpcEetjfkaIzfVZG3NTs3KoIie3yQApatl4xtr
+	 88avJp1ZVd82OrmSDrhLEMfJiTj/Fc/1st83HgIg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Timo Keller <tkeller@linux.ibm.com>,
 	Steffen Eiden <seiden@linux.ibm.com>,
 	Christian Borntraeger <borntraeger@linux.ibm.com>
-Subject: [PATCH 7.3 205/359] s390/uvdevice: Fix UVC bit for retrieve secret ioctl
-Date: Mon, 21 Dec 2026 16:51:45 +0100
-Message-ID: <20261221155110.827402110@linuxfoundation.org>
+Subject: [PATCH 7.3 206/359] s390/uvdevice: Fix UVIO_SUPP_UDEV_INFO definition
+Date: Mon, 21 Dec 2026 16:51:46 +0100
+Message-ID: <20261221155110.852778688@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -70,36 +70,35 @@ Content-Transfer-Encoding: 8bit
 
 From: Timo Keller <tkeller@linux.ibm.com>
 
-commit 469ba189fa834858a7202f567fca2ee1ba09384b upstream.
+commit f4688a0803ff99d90b1e391bc9678fcc2fa5aa26 upstream.
 
-The retrieve secret ioctl is mapped to the retrieve attestation
-measurement UVC bit instead of the retrieve secret UVC bit. As a result,
-supp_uv_cmds reported by the info ioctl shows the retrieve secret ioctl
-as supported by the Ultravisor based on the availability of the
-attestation UVC, not the retrieve secret UVC.
+UVIO_SUPP_UDEV_INFO refers to UVIO_IOCTL_UDEV_INFO_NR, which does not
+exist. The enum value is named UVIO_IOCTL_UVDEV_INFO_NR. The macro is
+not used in the kernel, so the typo went unnoticed, but any userspace
+using it fails to compile.
 
-Use BIT_UVC_CMD_RETR_SECRET.
+Use the correct enum value.
 
-Fixes: 99961593e364 ("s390/uvdevice: Add Retrieve Secret IOCTL")
-Cc: stable@vger.kernel.org # 6.13+
+Fixes: ea9d97163523 ("s390/uvdevice: Add info IOCTL")
+Cc: stable@vger.kernel.org # 6.5+
 Signed-off-by: Timo Keller <tkeller@linux.ibm.com>
 Reviewed-by: Steffen Eiden <seiden@linux.ibm.com>
 Signed-off-by: Christian Borntraeger <borntraeger@linux.ibm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/s390/char/uvdevice.c |    2 +-
+ arch/s390/include/uapi/asm/uvdevice.h |    2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/s390/char/uvdevice.c
-+++ b/drivers/s390/char/uvdevice.c
-@@ -40,7 +40,7 @@ static const u32 ioctl_nr_to_uvc_bit[] _
- 	[UVIO_IOCTL_ADD_SECRET_NR] = BIT_UVC_CMD_ADD_SECRET,
- 	[UVIO_IOCTL_LIST_SECRETS_NR] = BIT_UVC_CMD_LIST_SECRETS,
- 	[UVIO_IOCTL_LOCK_SECRETS_NR] = BIT_UVC_CMD_LOCK_SECRETS,
--	[UVIO_IOCTL_RETR_SECRET_NR] = BIT_UVC_CMD_RETR_ATTEST,
-+	[UVIO_IOCTL_RETR_SECRET_NR] = BIT_UVC_CMD_RETR_SECRET,
- };
+--- a/arch/s390/include/uapi/asm/uvdevice.h
++++ b/arch/s390/include/uapi/asm/uvdevice.h
+@@ -96,7 +96,7 @@ enum UVIO_IOCTL_NR {
+ #define UVIO_IOCTL_RETR_SECRET		UVIO_IOCTL(UVIO_IOCTL_RETR_SECRET_NR)
  
- static_assert(ARRAY_SIZE(ioctl_nr_to_uvc_bit) == UVIO_IOCTL_NUM_IOCTLS);
+ #define UVIO_SUPP_CALL(nr)		(1ULL << (nr))
+-#define UVIO_SUPP_UDEV_INFO		UVIO_SUPP_CALL(UVIO_IOCTL_UDEV_INFO_NR)
++#define UVIO_SUPP_UDEV_INFO		UVIO_SUPP_CALL(UVIO_IOCTL_UVDEV_INFO_NR)
+ #define UVIO_SUPP_ATT			UVIO_SUPP_CALL(UVIO_IOCTL_ATT_NR)
+ #define UVIO_SUPP_ADD_SECRET		UVIO_SUPP_CALL(UVIO_IOCTL_ADD_SECRET_NR)
+ #define UVIO_SUPP_LIST_SECRETS		UVIO_SUPP_CALL(UVIO_IOCTL_LIST_SECRETS_NR)
 
 
