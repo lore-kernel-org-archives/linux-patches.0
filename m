@@ -1,62 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875283;
-	b=0sNBNlcmHXGIasvX9Eze23NK+C6OicAR+phCUUZT/mPcncaDxiiLN3HU3dzBygGtoL5Q
-	 WQiFeR/a0alo7c2VhhxM4mMQ0+Zng+QapnNsEdvrMqb8YUkAtNYKXSn7k5NweXBFe86OA
-	 DZBDuYz3L9JJlbKdRlgRDho/OgEVo0NWFuC7lz6NLpCOY4z1HtVI8sCksrqFIhA7Fah0w
-	 A7QOuo9yrwexUoYkdopDwq8tG+rsps5kuBE9Hq5bK8FOJgKTtVeVjM/CehI+ReImIYC22
-	 usnyJjpP30Tb7afR9VXAAKDi4b0Dbw5RfumqNAbkjViV7m9QIiOUTymuZOCxyQfxlfg==
+	t=1797875285;
+	b=Otvw8PB2yDnzacATxwQvigPBt5+NKHw7+K4MeHARvNeBfj6Red/IrEDL0xISuo85L3db
+	 +n6blkAjhbtwdBGG/cveWa67ER9EOEWZrSbOImG1qsIQ1Uhy8chLmPY4iunFrnZ6JR/js
+	 jkYl0Y0HjxdD7wyyRC0Zzuzv2kMDFsd4drw45Pm97RscM7I/TjL49p/ZjCy5bbm+qd0sn
+	 xlbEJgZBQrqHgVeEq6JiDt43p+l+md2H34K+sfxisBXpPClxhDgMydR46vX49pGp+gwzi
+	 gm7NrfOgp99fwiANUPHOhbCv7Y/aw+P7fP8sd6WmsVpIoSJbd1WC2l2h2lUCoM0fcJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875283;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875285;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=RfctOxao90nu/tWuvog51JyjcbHh2LnhY/MxLQ3YVfE=;
-	b=wPhW5xdE+TwPfr+uBYQTP2VQEcp2wfeOF2Ioxs7lLFikPklbUA+HfvUeDSpGw1Pf2C9B
-	 GTJkXSIFKe9WsxRtbPYjj3UcHUIJ9DpJfaQMS7gI7l3YR64qv9gc/u77tc7bvBH6THEuN
-	 oOgG/71p5LW2tRDa2xs9mgieyaTYa+aPcTyePElEJ8Y3LHtoTVZ64w7KbDLvYfjNX+f4W
-	 cfJiwikYFBhgx9CjPkSEzBjPtxo2vTuWXEQVy+QmNir7oT9cB3O25OZ8Zt+XssTgeOxAa
-	 jEw6ZEIxstPhYlfpqBXMsUBQJodd4KI8UbK/anjaon8NOekakG51VjJBytKF0twZ5eg==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=sMDglsUbKOPKVR0tKFiwHQnO+FNNPt9P5tXIojeLh3w=;
+	b=FNdF5Adj75saZfbFcVUiFzzb065BVQqp2yTFFmh6BvedXdpALuqh4IuEPGIy0Udwiwc0
+	 Btj1zKMTxJ42PT2XRkZ3GPXzPFga0VAvn643AP/pSrE6vbR9X1AAtPnC8+Uso6BfdrZJS
+	 cAznzx8pizxz+ruOxjCUEjU9+M6KitIYsHVbio4k6N3dmPfLcrQQ1H/ri4qjnUOLO/CpV
+	 CtkyKG3lXOVxwoEHELTb3PvXFoZHlQtv8EIZCBg8ZraMxX/kYx6Zac1vCSqxrp5t2hqQ5
+	 Gl/4uSvRuDInLPf/OuvltQmcIPxSpbIbLbEOqJrupsFxWTngLAi1NM9ZhtapKjeaU9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i035GeCY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EaTT0QwL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94F5C60D467F;
-	Mon, 21 Dec 2026 17:48:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABAD3619A0E5;
+	Mon, 21 Dec 2026 17:48:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i035GeCY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB6251F000E8;
-	Mon, 21 Dec 2026 17:48:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EaTT0QwL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4569C1F00AC4;
+	Mon, 21 Dec 2026 17:48:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875283;
-	bh=RfctOxao90nu/tWuvog51JyjcbHh2LnhY/MxLQ3YVfE=;
+	s=k20260515; t=1797875285;
+	bh=sMDglsUbKOPKVR0tKFiwHQnO+FNNPt9P5tXIojeLh3w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i035GeCYAl41jNhyo1dyyI1hUA9GEIRNQpmegFHKvTDP3yZqVfJogbnm8idK1eJbK
-	 Bld403EJDubd6/iTqi6jL8NI9xz6/DRjFOx6CZR+GXxGIEkW7Xnb/78FRglhW50cNY
-	 dn7QbqvUSqG9DNpiCWAPtFOmpPSFhDCPapMATeYHjO4xYyOjMkVVj0o0LXOhSMY2BK
-	 GrVlcU+5wYUsehVJVktSFSDJ/Jeh0MKO6wZbp/rhiqETb9CHdCbgKsxNmfEhHkibk3
-	 nS4y55+dgSedWEHDebDUnz+pMuugvB4apkNDWcn8Ze0QWfQGZ0f0PqEqt38WpilQH7
-	 SIeOA6hCRwo4A==
+	b=EaTT0QwLPvj5zaR+VcXKTPUlabpk+Kdr0CwZDbTQ2WSxjaGITHwTqXU2FBHWKPjbR
+	 XGlkiwNdy3Yd7DVMmRofgeuAQdLOwkkFgNOoLHiwvpwmRowsfSHuHz3n/903IhAsC6
+	 0kcbDZ3RM4vGp5yiWngsbbrMiNVbS623HVSCpSwtxc7733UkyN01Fz5UH+mSvFJcKn
+	 zIWRYgs89lr5fuQN4KGRxHNuEYGdSyI6YNtq6mmmNUStS4PDP3Qh/PPcckPOzBiLGj
+	 E1eDO8LOhTaTpFFknh2yfDwnlfgl7aQkU0r+2AgD0/Vz+DpeinlGtTQ77e5emh60pN
+	 0VdaWFyiMdixg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
-	Liviu Dudau <liviu.dudau@arm.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	orsonzhai@gmail.com,
-	zhang.lyra@gmail.com,
-	alsa-devel@alsa-project.org,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: sprd: Use devm_of_reserved_mem_device_init()
-Date: Mon, 21 Dec 2026 12:07:30 -0500
-Message-ID: <20261221171316.1184659-1135-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: mac80211_hwsim: fix potential channel crash
+Date: Mon, 21 Dec 2026 12:07:31 -0500
+Message-ID: <20261221171316.1184659-1136-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,318 +68,411 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit e88fd9fe81d729992e270c055bf108a48ec52dea ]
+[ Upstream commit abc142dab56c649ec11ec3615f2b3b6f50478de5 ]
 
-Use the devres-managed devm_of_reserved_mem_device_init() to ensure
-the reserved memory region is released on device removal, fixing a
-missing cleanup — the driver has no remove function. Also drop the
-now-unused local variable np.
+If wmediumd is used together with a hwsim radio that has
+channel contexts enabled, the channel pointer can be NULL.
 
-Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
-Link: https://patch.msgid.link/20260902194712.2003414-13-mukesh.ojha@oss.qualcomm.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Track the frequency so we don't need it at that point,
+avoiding the crash but still reporting the right freq.
+
+Link: https://patch.msgid.link/20260911154632.44cf5d8492c2.I9448bd3cea76eb90554ae73fc77e0a3092ff1271@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `e88fd9fe81d7` to the checked-out Linux v7.3.6 tree.** A
-successful Spreadtrum audio probe creates a reserved-memory assignment
-that survives driver unbind. The same assignment leaks if audio
-component registration fails later in probe. With a coherent DMA pool,
-the stale assignment can make the next probe warn because the pool is
-still attached. The patch applies cleanly, and v7.3.6 already provides
-the managed helper it needs.
+Backport `abc142dab56c` to the checked-out **Linux v7.3.6** tree. Its
+transmit-status handler can pass a NULL radio-wide channel to the
+monitor even though the frame was transmitted on a valid channel. The
+patch saves the frequency with the frame, so both the frame report and
+its ACK report use the correct value. It applies cleanly, and the
+patched driver compiled against this checkout. [Local completion
+handler](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6444)
 
-## Phase 1 — Commit message
+### Phase 1 — Commit message
 
-- **1.1 Record:** `ASoC: sprd` is the subsystem prefix. The verb is
-  “Use.” The stated intent is to release the audio platform device’s
-  reserved-memory assignment on removal.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Mukesh Ojha
-  <mukesh.ojha@oss.qualcomm.com>`, `Reviewed-by: Liviu Dudau
-  <liviu.dudau@arm.com>`, `Link: https://patch.msgid.link/20260902194712
-  .2003414-13-mukesh.ojha@oss.qualcomm.com`, and `Signed-off-by: Mark
-  Brown <broonie@kernel.org>`. There is no `Fixes`, `Reported-by`,
-  `Tested-by`, `Acked-by`, or stable `Cc` trailer. The scope of Dudau’s
-  public review is qualified in phase 4.
-- **1.3 Record:** The author identifies an unmatched initialization call
-  and the absence of a remove callback. The message gives no affected
-  version, user report, crash trace, or reproduction procedure.
-  [Original submission](https://patch.msgid.link/20260902194712.2003414-
-  13-mukesh.ojha@oss.qualcomm.com)
-- **1.4 Record:** The API-conversion subject understates the change. The
-  body explicitly identifies a cleanup bug, and the local code confirms
-  that a successful assignment allocates persistent bookkeeping.
+| Step | Record: finding |
+|---|---|
+| 1.1 | **Record:** Subsystem `wifi: mac80211_hwsim`. Action `fix`. The
+claimed intent is to prevent a channel-related crash during monitoring.
+|
+| 1.2 | **Record:** The complete trailer list is `Signed-off-by:
+Johannes Berg <johannes.berg@intel.com>` and one `Link:` to the
+[original submission](https://patch.msgid.link/20260911154632.44cf5d8492
+c2.I9448bd3cea76eb90554ae73fc77e0a3092ff1271@changeid). |
+| 1.3 | **Record:** The author identifies wmediumd operating with a
+channel-context radio, a potentially NULL channel pointer, and a crash.
+The proposed fix tracks the transmit frequency. The message gives no
+affected release, crash trace, or test result. |
+| 1.4 | **Record:** This is an explicit crash fix. Tracking frequency
+also preserves the information the monitor needs to report the frame
+correctly. |
 
-## Phase 2 — Diff
+### Phase 2 — Diff and correctness
 
-- **2.1 Record:** One hunk changes `sprd_soc_platform_probe()` in
-  `sound/soc/sprd/sprd-pcm-dma.c`, with **1 insertion and 2 deletions**.
-- **2.2 Record:** The old probe passes `pdev->dev.of_node` and index `0`
-  to `of_reserved_mem_device_init_by_idx()`. The new probe calls
-  `devm_of_reserved_mem_device_init()`, which uses the same node and
-  index and registers a release callback on success. The local `np`
-  becomes unnecessary. Both versions warn on initialization failure,
-  continue to component registration, and return its result. [Local
-  probe](/home/sasha/linux-cve/sound/soc/sprd/sprd-pcm-dma.c:460) ·
-  [Managed helper](/home/sasha/linux-
-  cve/drivers/of/of_reserved_mem.c:804)
-- **2.3 Record:** This is a resource-lifetime bug. Successful assignment
-  allocates an `rmem_assigned_device` and puts it on a global list.
-  Release removes the device’s entries, calls each provider’s release
-  operation when present, and frees the records. The established leak is
-  the assignment record and attached provider state.
-  [Assignment](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:704) ·
-  [Release](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:778)
-- **2.4 Record:** Cleanup order is correct. The probe registers the
-  audio component after the memory assignment, and devres runs callbacks
-  in reverse order. The component therefore unregisters before the pool
-  detaches. The helper adds one small allocation that can fail with
-  `-ENOMEM`, in which case the driver takes its existing warning-and-
-  continue path. [Component registration](/home/sasha/linux-
-  cve/sound/soc/soc-devres.c:29) · [Devres release
-  order](/home/sasha/linux-cve/drivers/base/devres.c:540)
+| Step | Record: finding |
+|---|---|
+| 2.1 | **Record:** One file,
+`drivers/net/wireless/virtual/mac80211_hwsim_main.c`, with 14 insertions
+and 12 deletions across six functions. The ordinary three-line-context
+diff contains 92 changed and context lines. |
+| 2.2 | **Record:** Hunks 1–4 change `mac80211_hwsim_monitor_rx()` and
+`mac80211_hwsim_monitor_ack()` to accept a frequency and write it into
+their radiotap headers. Hunk 5 saves `channel->center_freq` in the
+original skb’s `rate_driver_data[1]`. Hunks 6–7 update the synchronous
+RX and ACK callers to pass their transmit channel’s frequency. Hunks
+8–11 declare and recover the saved frequency in the completion handler,
+move the skb control-block lookup ahead of status clearing, and pass the
+value to both monitor calls. |
+| 2.3 | **Record:** The bug is a NULL dereference on the normal
+completion path. Channel-context TX can select `chanctx_conf->def.chan`
+while `data->channel` is NULL. Completion currently passes
+`data2->channel` to helpers that dereference it when the monitor is
+running. The frame-report call occurs before the ACK decision, so the
+crash does not require an acknowledged frame. |
+| 2.4 | **Record:** The fix records the same `u32` frequency already
+sent in `HWSIM_ATTR_FREQ`. Slot 0 retains the cookie. Slot 1 has room in
+the existing driver-private array, and completion copies it to a local
+variable before `ieee80211_tx_info_clear_status()` wipes the array. Both
+radiotap fields retain their existing little-endian encoding. Regression
+risk is low. [TX frequency](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:1708) · [TX
+control-block layout](/home/sasha/linux-cve/include/net/mac80211.h:1417)
+· [Status clearing](/home/sasha/linux-cve/include/net/mac80211.h:1518) |
 
-## Phase 3 — Git history
+### Phase 3 — Git history
 
-- **3.1 Record:** Blame identifies Baolin Wang’s `1587a061ef56` (“ASoC:
-  sprd: Add reserved DMA memory support”) as the introduction of the
-  unmatched call. Ancestry checks place it after v5.1 and in v5.2-rc1,
-  v5.2, and local `HEAD`. Its first mainline release was **v5.2**.
-- **3.2 Record:** There is no `Fixes` trailer to follow. I inspected the
-  blame-identified commit directly. It added the assignment to provide a
-  shared pool for audio DMA buffers. The subsequent local file history
-  contains no matching release.
-- **3.3 Record:** The relevant intervening changes include
-  `ba447289fd06`, which converted PCM buffer allocation, and
-  `595201d39108`, which removed redundant error messages. Neither
-  releases the OF assignment. The candidate was submitted in a series
-  but is independently applicable.
-- **3.4 Record:** Mukesh Ojha authored parallel conversions in MediaTek
-  and SOF audio drivers and signed off on the OF helper. The local ASoC
-  maintainer entry names Liam Girdwood and Mark Brown. Brown signed off
-  on this commit. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:25662)
-- **3.5 Record:** The prerequisite is `b71ace1a003e` (“of: reserved_mem:
-  Introduce devres-managed initialization function”). It is an ancestor
-  of local `HEAD`. The tree contains the declaration, GPL export, and
-  configuration-disabled stub. No other series patch is required.
+| Step | Record: finding |
+|---|---|
+| 3.1 | **Record:** Blame identifies two origins. `e75129031f1c` moved
+frame monitoring into deferred completion, first present in v7.2. The
+ACK call dates to `c0e30763f7ef`, first present in v3.13, whose
+rationale assumed wmediumd lacked multichannel support. `361c3e0485c7`,
+first present in v3.15, allowed a **single-channel** radio to use
+channel contexts. All three changes are ancestors of this checkout. |
+| 3.2 | **Record:** The candidate has no `Fixes:` trailer. The
+originating diffs and release ancestry above were checked directly. |
+| 3.3 | **Record:** Local file history includes `f15350104130` for TX-
+status link reporting, `3dc723ac78a6` for TX-info length validation, and
+`87840d4a3a21` for receive handling during stop. The current completion
+handler still contains both radio-wide channel uses. |
+| 3.4 | **Record:** Johannes Berg is the listed maintainer for this
+driver and a regular contributor. His local history includes
+`87840d4a3a21` and `847f7ead7bdc` in hwsim.
+[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:15661) |
+| 3.5 | **Record:** The private storage, cookie handling, pending queue,
+and both monitor helpers exist locally. The candidate works as the first
+patch of its series and applies independently. |
 
-## Phase 4 — Mailing lists
+### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` matched the upstream patch by patch ID. It
-  found v1 as patch 42/42 and v2 as patch 12/12. Mark Brown’s v1
-  feedback concerned splitting the broad conversion series and landing
-  the helper first. V2 was rebased. Brown’s v2 reply identifies the
-  exact Spreadtrum commit. I found no later revision or Spreadtrum-
-  specific objection in the retrieved discussion. [V1
-  patch](https://marc.info/?l=openbmc&m=178329450504389&w=2) · [V1 feedb
-  ack](https://lore.kernel.org/all/ceeca378-3c76-4b2c-81b4-
-  0ff1bb1e99be@sirena.org.uk/) · [V2 cover
-  letter](https://lists.openwall.net/linux-kernel/2026/09/02/2774)
-- **4.2 Record:** `b4 dig -w` confirmed that both ASoC maintainers,
-  Spreadtrum binding maintainers Orson Zhai, Baolin Wang and Chunyan
-  Zhang, and `linux-sound` were included. **Dudau’s archived review
-  explicitly names HDLCD, Komeda and Mali-DP.** I found no separate
-  Spreadtrum review from him and give that trailer no driver-specific
-  weight. [Dudau’s
-  reply](https://lore.kernel.org/all/akzliqtjZVwNw594@e142607/) ·
-  [Spreadtrum binding maintainers](/home/sasha/linux-
-  cve/Documentation/devicetree/bindings/sound/sprd,pcm-platform.yaml:9)
-- **4.3 Record:** The commit link leads to the patch submission. The
-  thread and targeted archive searches supplied no affected-user count,
-  hardware test, or independent bug report.
-- **4.4 Record:** The other eleven v2 patches change other audio
-  drivers. Review comments on two sibling patches concerned an error
-  message and subject wording. Neither requires a change to the
-  Spreadtrum patch. [Series and file
-  inventory](https://lists.openwall.net/linux-kernel/2026/09/02/2774)
-- **4.5 Record:** Stable-list searches returned no matching discussion
-  of this conversion or the underlying cleanup bug. Direct archive
-  access was intermittent, so this establishes only what the searches
-  found.
+| Step | Record: finding |
+|---|---|
+| 4.1 | **Record:** `b4 dig` matched the exact patch ID. It found v1,
+posted September 11, 2026, as patch 1/2. The retrieved thread contains
+the two submissions and no review replies, objections, revision
+requests, or stable nominations. [Original
+thread](https://lore.kernel.org/linux-wireless/20260911154632.44cf5d8492
+c2.I9448bd3cea76eb90554ae73fc77e0a3092ff1271@changeid/) |
+| 4.2 | **Record:** `b4 dig -w` and the message headers identify `linux-
+wireless@vger.kernel.org` and Johannes Berg at his `sipsolutions.net`
+and Intel addresses. The maintainer authored the patch. Independent
+review is unverified. |
+| 4.3 | **Record:** The link leads to the patch submission. The wireless
+archive search returned the series. I found no separate incident report,
+sanitizer trace, or affected-user count. |
+| 4.4 | **Record:** Patch 2/2, `41416127e37e`, changes which skb is
+reported and adds a monitor-suppression attribute. Neither is needed to
+save and recover the transmit frequency. [Companion submission](https://
+patch.msgid.link/20260911154632.c06da6d18055.Iaba24acec4c5765fbad7737641
+8b17d1b863791b@changeid) |
+| 4.5 | **Record:** Exact-subject and date-limited underlying-bug
+searches found no matching stable-list discussion. The broader search
+surfaced unrelated hwsim patches. No stable-specific endorsement or
+objection was verified. |
 
-## Phase 5 — Code semantics and reachability
+### Phase 5 — Call paths
 
-- **5.1 Record:** `sprd_soc_platform_probe()` is the only modified
-  function. The patch adds no function.
-- **5.2 Record:** The sole driver reference installs it as
-  `sprd_pcm_driver.probe`. The platform bus invokes it for a matching
-  device. Its execution context is driver binding, outside the PCM
-  playback and interrupt paths. [Driver registration](/home/sasha/linux-
-  cve/sound/soc/sprd/sprd-pcm-dma.c:476) · [Platform
-  probe](/home/sasha/linux-cve/drivers/base/platform.c:1481)
-- **5.3 Record:** The probe calls reserved-memory initialization,
-  conditionally warns, then calls `devm_snd_soc_register_component()`.
-  That last call can fail after the memory assignment succeeds. The
-  driver core reaches `device_unbind_cleanup()` on both probe failure
-  and detach, and that function runs devres. [Probe
-  failure](/home/sasha/linux-cve/drivers/base/dd.c:764) ·
-  [Detach](/home/sasha/linux-cve/drivers/base/dd.c:1357) · [Common
-  cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594)
-- **5.4 Record:** Userspace can request detach through the owner-write-
-  only sysfs `unbind` attribute. Its handler calls
-  `device_driver_detach()`. The platform remove wrapper invokes a driver
-  callback only if one exists, and this driver supplies none. No
-  ordinary PCM operation or unprivileged trigger was established. [Sysfs
-  handler and mode](/home/sasha/linux-cve/drivers/base/bus.c:235) ·
-  [Platform remove](/home/sasha/linux-cve/drivers/base/platform.c:1519)
-- **5.5 Record:** Spreadtrum has no second cleanup site. A local sibling
-  driver, MediaTek MT8183, explicitly registers
-  `of_reserved_mem_device_release()` as a devres action after successful
-  initialization. [MT8183 implementation](/home/sasha/linux-
-  cve/sound/soc/mediatek/mt8183/mt8183-afe-pcm.c:798)
+| Step | Record: finding |
+|---|---|
+| 5.1 | **Record:** The six modified functions are
+`mac80211_hwsim_monitor_rx`, `mac80211_hwsim_monitor_ack`,
+`mac80211_hwsim_tx_frame_nl`, `mac80211_hwsim_tx_frame_no_nl`,
+`mac80211_hwsim_tx`, and `hwsim_tx_info_frame_received_nl`. |
+| 5.2 | **Record:** `monitor_rx` is called by `tx_frame_no_nl` and the
+completion handler. `monitor_ack` is called by `tx` and the completion
+handler. Both `tx_frame_*` functions are called by `tx` and
+`mac80211_hwsim_tx_frame`. `tx` is a mac80211 driver callback and is
+called by `ieee80211_hwsim_wake_tx_queue`. Generic netlink and the
+virtio receive dispatcher both call the completion handler. |
+| 5.3 | **Record:** The netlink TX helper sends the frame description
+and queues the original skb. Completion unlinks the cookie-matched skb
+under the pending-queue lock, reports it to the monitor, and calls
+`ieee80211_tx_status_irqsafe()`. The monitor helpers allocate or copy a
+report skb and deliver it through `netif_rx()`. |
+| 5.4 | **Record:** The userspace path is reachable during ordinary
+wmediumd operation. Radio creation permits channel contexts with one
+channel, while wmediumd registration checks the channel count.
+Consequently, registration can succeed for a radio whose transmit path
+uses a context-specific channel. [Radio
+configuration](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6838) ·
+[Registration check](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6611) |
+| 5.5 | **Record:** The synchronous path already uses the frame’s
+selected channel. The sibling cloned-frame receive handler separately
+handles channel contexts and checks for a missing channel before its
+fallback frequency dereference. [Cloned-frame
+handler](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6488) |
 
-## Phase 6 — Local applicability
+### Phase 6 — Applicability to the checkout
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
-  `1a0388846138`. The unmatched call is present at [sprd-pcm-
-  dma.c:465](/home/sasha/linux-cve/sound/soc/sprd/sprd-pcm-dma.c:465).
-- **6.2 Record:** `git apply --check` succeeded. The local driver file
-  is byte-identical to the candidate’s parent blob. Applying the patch
-  to an isolated copy produced the exact upstream result blob,
-  `2d5ffbe17e814`. The patched driver and OF implementation both
-  compiled for arm64 with `CONFIG_ARCH_SPRD=y`, `CONFIG_SND_SOC_SPRD=m`,
-  and `CONFIG_OF_RESERVED_MEM=y`.
-- **6.3 Record:** The local probe, driver callbacks, platform DMA
-  cleanup, and path-limited history show no equivalent repair. The
-  earlier managed PCM-buffer conversion handles a different allocation.
+| Step | Record: finding |
+|---|---|
+| 6.1 | **Record:** `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. Both unsafe arguments are present in this checkout at
+lines 6444 and 6474. [Frame report](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6444) · [ACK
+report](/home/sasha/linux-
+cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6474) |
+| 6.2 | **Record:** `git apply --check --index` passed for the upstream
+diff. I also applied it to a temporary copy of the exact `HEAD` sources
+and compiled the combined x86-64 `mac80211_hwsim.o`. No adaptation was
+needed. |
+| 6.3 | **Record:** A path-limited history search and direct inspection
+found no equivalent local repair. The local driver stores the cookie but
+does not save a per-frame frequency for completion. |
 
-## Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL**, in the requested classification. The
-  changed code belongs to the Spreadtrum ASoC PCM DMA platform driver.
-  Its Kconfig option is `CONFIG_SND_SOC_SPRD`.
-  [Kconfig](/home/sasha/linux-cve/sound/soc/sprd/Kconfig:4)
-- **7.2 Record:** The driver directory receives periodic maintenance.
-  Its local history includes 2026 fixes for compressed-buffer sizing and
-  probe diagnostics. Blame still attributes this assignment to its
-  original 2019 commit.
+| Step | Record: finding |
+|---|---|
+| 7.1 | **Record:** **PERIPHERAL.** `CONFIG_MAC80211_HWSIM` is the
+optional simulated-radio driver used to test the mac80211 networking
+stack. Exposure is specific to hosts using that driver. [Driver
+Kconfig](/home/sasha/linux-cve/drivers/net/wireless/virtual/Kconfig:1) |
+| 7.2 | **Record:** The subsystem is active. The latest 20 local
+virtual-wireless changes include fixes to TX status, queue draining,
+userspace message validation, and shutdown handling. |
 
-## Phase 8 — Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is systems using this driver
-  that successfully attach a reserved-memory region. I found no
-  `sprd,pcm-platform` node in the in-tree board DTS/DTSI files. The
-  binding example omits `memory-region`, so it cannot establish which
-  shipping boards exercise this path. [Binding
-  example](/home/sasha/linux-
-  cve/Documentation/devicetree/bindings/sound/sprd,pcm-platform.yaml:41)
-- **8.2 Record:** The trigger is successful assignment followed by
-  unbind or later probe failure. It requires no race. A missing region
-  takes the warning path before an assignment record is created.
-- **8.3 Record:** **MEDIUM severity.** The old code leaves kernel
-  bookkeeping and provider state attached. With a coherent pool, rebind
-  of the same device can get `-EBUSY` because `dev->dma_mem` is still
-  set, producing the driver’s warning. With a CMA pool, another
-  successful initialization can add another record. A crash, loss of
-  audio, or exhaustion of the entire reserved region was not verified.
-  [Coherent-pool busy check](/home/sasha/linux-
-  cve/kernel/dma/coherent.c:87) · [Coherent-pool
-  release](/home/sasha/linux-cve/kernel/dma/coherent.c:358) · [CMA
-  callbacks](/home/sasha/linux-cve/kernel/dma/contiguous.c:493)
-- **8.4 Record:** **Moderate benefit, low regression risk.** The patch
-  restores the resource lifetime on two concrete paths. It changes one
-  call in probe, preserves the region selection and warning policy, and
-  has the prerequisite already available locally.
+| Step | Record: finding |
+|---|---|
+| 8.1 | **Record:** The affected population is hwsim users monitoring
+simulated wireless traffic, including test hosts running wmediumd with
+channel-context radios. |
+| 8.2 | **Record:** A valid TX completion can reach the dereference when
+the radio-wide channel is NULL, the monitor is running, and report
+allocation succeeds. This follows from the configured state without a
+timing race. Wmediumd registration requires `CAP_NET_ADMIN` in the
+relevant network namespace’s owning user namespace, and ordinary netlink
+completions must match the registered sender. Incident frequency and
+independent unprivileged setup are unverified. [Netlink
+permissions](/home/sasha/linux-cve/net/netlink/genetlink.c:1186) |
+| 8.3 | **Record:** **CRITICAL under the requested oops
+classification.** The handler can dereference NULL in kernel context. A
+host panic was not observed, and the evidence does not establish
+privilege escalation or data corruption. |
+| 8.4 | **Record:** Benefit is high for affected test hosts. Risk is low
+because the patch carries one scalar through existing per-skb storage,
+preserves the cookie and queue locking, and leaves the userspace
+interface intact. |
 
-## Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-- **9.1 Record:** The evidence for backporting is the unmatched
-  allocation, the provider-specific rebind consequence, correct teardown
-  order, clean application, and successful targeted tests. The
-  limitations are narrow hardware exposure, one additional devres
-  allocation, and lack of a hardware runtime result. The deployed-board
-  population remains unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:10)
+**9.1 Record:** The evidence for backporting is a reachable kernel fault
+in local code, correct per-frame frequency reporting, a clean
+application, and successful build and focused data-path checks. The
+considerations against are limited exposure and the absence of an end-
+to-end runtime test. Independent incident frequency and external testing
+remain unverified.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Verified callback order, arm64
-  compilation, and six mocked probe/teardown cases. |
-  | Fixes a real bug | PASS | A successful assignment creates a list
-  entry that the old teardown leaves behind. |
-  | Important issue | PASS | Persistent resource leak and a concrete
-  coherent-pool reassignment failure. |
-  | Small and contained | PASS | One function, one insertion, two
-  deletions. |
-  | No new feature or API | PASS | The driver adopts an existing
-  exported helper. |
-  | Applies to this tree | PASS | Exact preimage match, clean apply
-  check, and successful compilation. |
+| 9.2 Record: stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS.** The selected TX frequency
+survives through completion. The driver compiled, and a focused test
+verified frame and ACK frequency reporting across status clearing. |
+| Fixes a real user-affecting bug | **PASS.** A supported hwsim
+configuration reaches a NULL channel dereference with the monitor
+running. |
+| Important issue | **PASS.** Kernel oops in the simulated-radio
+transmit-status path. |
+| Small and contained | **PASS.** One driver file, 26 changed lines, 92
+lines including ordinary diff context. |
+| No new feature or API | **PASS.** The patch changes driver-private
+storage and internal helper arguments. |
+| Applies to this tree | **PASS.** Exact upstream diff accepted and
+patched driver object built on v7.3.6. |
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  driver resource-leak fix.
-- **9.4 Record:** Backport the commit unchanged to the checked-out tree.
+**9.3 Record:** No exception category is needed. This qualifies as an
+ordinary crash fix under the [local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8).
 
-## Verification
+**9.4 Record:** Backport the candidate alone to v7.3.6. The companion
+patch is unnecessary for this fix.
 
-- **Phase 1:** Located the upstream object on `origin/master`, confirmed
-  ancestry there, and compared its subject, body, and trailers with the
-  supplied candidate.
-- **Phase 2:** Inspected `git show --numstat --patch`, both OF
-  initialization APIs, the assignment list, the release routine, the
-  ASoC devres wrapper, and reverse-order callback execution.
-- **Phase 3:** Ran bounded blame, inspected `1587a061ef56` and
-  `b71ace1a003e`, checked ancestry with `git merge-base --is-ancestor`,
-  and reviewed file-, directory-, and author-limited history.
-- **Phase 4:** Ran `b4 dig` in match, revision, recipient, and mbox
-  modes. The initial lookup returned HTTP 503. A retry found the patch.
-  I read the 16-message v2 thread and relevant v1 replies. Direct web
-  requests also encountered access errors. Mailing-list mirrors and
-  `lei` searches supplied the additional results reported above.
-- **Phase 5:** Semcode was unavailable. Source searches and direct reads
-  traced the platform callback, sysfs detach, probe-failure cleanup,
-  devres release, provider callbacks, and MT8183 comparison.
-- **Phase 6:** Checked the release tag and Makefile version, compared
-  Git blobs, ran `git apply --check`, cross-compiled both objects, and
-  used `nm` to confirm that the driver references the symbol defined by
-  the OF object.
-- **Phase 7:** Checked the driver Kconfig, Makefile, maintainer entry,
-  binding, and last 20 directory commits.
-- **Phase 8:** Checked the coherent and CMA provider implementations,
-  sysfs permissions, and board DTS/DTSI files. A host harness using the
-  patched probe and actual managed-wrapper bodies passed normal
-  teardown, rebind, component-registration failure, absent region, and
-  both devres-allocation failure cases. The harness mocked the providers
-  and devres machinery.
-- **Phase 9:** Compared those results with the local stable rules.
-  **Unverified:** execution on Spreadtrum hardware, field incidence, and
-  any separate driver-specific test or review by Dudau. The decision
-  rests on the local code and verified backport behavior.
+### Verification
+
+- **Phase 1:** Located the upstream object by path-limited subject
+  search and read its full message and trailers with `git show`. The
+  initial searches of local `master` and `HEAD` had no subject match.
+  The mainline release-candidate history supplied the exact object.
+- **Phase 2:** Read the complete diff, counted its hunks and context,
+  and checked the frequency type, radiotap fields, private-array
+  capacity, and status-clearing implementation against the checkout.
+- **Phase 3:** Ran line-limited `git blame`, inspected the originating
+  diffs, checked ancestry against `HEAD` and the bounding release tags,
+  and searched path-limited file, author, and function history.
+- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both
+  archived messages. Direct HTML retrieval failed, but the public-inbox
+  mbox endpoint returned the thread and answered the wireless and stable
+  searches.
+- **Phase 5:** Traced definitions, callers, pending-queue operations,
+  radio configuration, sender checks, and virtio dispatch in the source.
+  Semcode was unavailable, so the call review used repository searches
+  and direct source reads.
+- **Phase 6:** Verified the tag, commit, Makefile version, exact
+  application against the index and worktree, and successful build of
+  the combined driver object from patched temporary sources. The tracked
+  driver files remained untouched.
+- **Phase 7:** Checked `MAINTAINERS`, driver Kconfig, hwsim
+  documentation, and the latest 20 path-limited subsystem changes.
+- **Phase 8:** Checked the monitor-running and allocation guards,
+  channel selection, netlink capability check, and registered-sender
+  check. A focused userspace test using the local kernel types, the
+  patch’s frequency operations, and the actual status-clearing helper
+  passed two pairs of frequencies completed in reverse order. Both frame
+  and ACK fields retained the expected values.
+- **Phase 9:** Compared the results with the checkout’s stable rules.
+  **Unverified:** end-to-end wmediumd execution on a booted patched
+  kernel, an independently observed crash or panic, and the number of
+  affected users.
 
 **YES**
 
- sound/soc/sprd/sprd-pcm-dma.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ .../wireless/virtual/mac80211_hwsim_main.c    | 26 ++++++++++---------
+ 1 file changed, 14 insertions(+), 12 deletions(-)
 
-diff --git a/sound/soc/sprd/sprd-pcm-dma.c b/sound/soc/sprd/sprd-pcm-dma.c
-index f509a4601de25..2d5ffbe17e814 100644
---- a/sound/soc/sprd/sprd-pcm-dma.c
-+++ b/sound/soc/sprd/sprd-pcm-dma.c
-@@ -459,10 +459,9 @@ static const struct snd_soc_component_driver sprd_soc_component = {
+diff --git a/drivers/net/wireless/virtual/mac80211_hwsim_main.c b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
+index bcc24eb87107d..7b9843dc233af 100644
+--- a/drivers/net/wireless/virtual/mac80211_hwsim_main.c
++++ b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
+@@ -1337,7 +1337,7 @@ mac80211_hwsim_get_tx_rate(struct ieee80211_hw *hw,
  
- static int sprd_soc_platform_probe(struct platform_device *pdev)
+ static void mac80211_hwsim_monitor_rx(struct ieee80211_hw *hw,
+ 				      struct sk_buff *tx_skb,
+-				      struct ieee80211_channel *chan)
++				      u32 freq)
  {
--	struct device_node *np = pdev->dev.of_node;
- 	int ret;
+ 	struct mac80211_hwsim_data *data = hw->priv;
+ 	struct sk_buff *skb;
+@@ -1369,7 +1369,7 @@ static void mac80211_hwsim_monitor_rx(struct ieee80211_hw *hw,
+ 	hdr->rt_tsft = __mac80211_hwsim_get_tsf(data);
+ 	hdr->rt_flags = 0;
+ 	hdr->rt_rate = bitrate / 5;
+-	hdr->rt_channel = cpu_to_le16(chan->center_freq);
++	hdr->rt_channel = cpu_to_le16(freq);
+ 	flags = IEEE80211_CHAN_2GHZ;
+ 	if (txrate && txrate->flags & IEEE80211_RATE_ERP_G)
+ 		flags |= IEEE80211_CHAN_OFDM;
+@@ -1387,8 +1387,7 @@ static void mac80211_hwsim_monitor_rx(struct ieee80211_hw *hw,
+ }
  
--	ret = of_reserved_mem_device_init_by_idx(&pdev->dev, np, 0);
-+	ret = devm_of_reserved_mem_device_init(&pdev->dev);
- 	if (ret)
- 		dev_warn(&pdev->dev,
- 			 "no reserved DMA memory for audio platform device\n");
+ 
+-static void mac80211_hwsim_monitor_ack(struct ieee80211_channel *chan,
+-				       const u8 *addr)
++static void mac80211_hwsim_monitor_ack(u32 freq, const u8 *addr)
+ {
+ 	struct sk_buff *skb;
+ 	struct hwsim_radiotap_ack_hdr *hdr;
+@@ -1410,7 +1409,7 @@ static void mac80211_hwsim_monitor_ack(struct ieee80211_channel *chan,
+ 					  (1 << IEEE80211_RADIOTAP_CHANNEL));
+ 	hdr->rt_flags = 0;
+ 	hdr->pad = 0;
+-	hdr->rt_channel = cpu_to_le16(chan->center_freq);
++	hdr->rt_channel = cpu_to_le16(freq);
+ 	flags = IEEE80211_CHAN_2GHZ;
+ 	hdr->rt_chbitmask = cpu_to_le16(flags);
+ 
+@@ -1735,6 +1734,9 @@ static void mac80211_hwsim_tx_frame_nl(struct ieee80211_hw *hw,
+ 	if (nla_put_u64_64bit(skb, HWSIM_ATTR_COOKIE, cookie, HWSIM_ATTR_PAD))
+ 		goto nla_put_failure;
+ 
++	/* track the frequency */
++	info->rate_driver_data[1] = (void *)(uintptr_t)channel->center_freq;
++
+ 	genlmsg_end(skb, msg_head);
+ 
+ 	if (hwsim_virtio_enabled) {
+@@ -1912,7 +1914,7 @@ static bool mac80211_hwsim_tx_frame_no_nl(struct ieee80211_hw *hw,
+ 
+ 	mac80211_hwsim_write_tsf(data, skb, sim_tsf);
+ 
+-	mac80211_hwsim_monitor_rx(hw, skb, chan);
++	mac80211_hwsim_monitor_rx(hw, skb, chan->center_freq);
+ 
+ 	memset(&rx_status, 0, sizeof(rx_status));
+ 	rx_status.flag |= RX_FLAG_MACTIME_START;
+@@ -2276,7 +2278,7 @@ static void mac80211_hwsim_tx(struct ieee80211_hw *hw,
+ 	ack = mac80211_hwsim_tx_frame_no_nl(hw, skb, channel);
+ 
+ 	if (ack && skb->len >= 16)
+-		mac80211_hwsim_monitor_ack(channel, hdr->addr2);
++		mac80211_hwsim_monitor_ack(channel->center_freq, hdr->addr2);
+ 
+ 	ieee80211_tx_info_clear_status(txi);
+ 
+@@ -6397,6 +6399,7 @@ static int hwsim_tx_info_frame_received_nl(struct sk_buff *skb_2,
+ 	int i;
+ 	unsigned long flags;
+ 	bool found = false;
++	u32 freq;
+ 
+ 	if (!info->attrs[HWSIM_ATTR_ADDR_TRANSMITTER] ||
+ 	    !info->attrs[HWSIM_ATTR_FLAGS] ||
+@@ -6442,7 +6445,9 @@ static int hwsim_tx_info_frame_received_nl(struct sk_buff *skb_2,
+ 	if (!found)
+ 		goto out;
+ 
+-	mac80211_hwsim_monitor_rx(data2->hw, skb, data2->channel);
++	txi = IEEE80211_SKB_CB(skb);
++	freq = (uintptr_t)txi->rate_driver_data[1];
++	mac80211_hwsim_monitor_rx(data2->hw, skb, freq);
+ 
+ 	/* Tx info received because the frame was broadcasted on user space,
+ 	 so we get all the necessary info: tx attempts and skb control buff */
+@@ -6451,8 +6456,6 @@ static int hwsim_tx_info_frame_received_nl(struct sk_buff *skb_2,
+ 		       info->attrs[HWSIM_ATTR_TX_INFO]);
+ 
+ 	/* now send back TX status */
+-	txi = IEEE80211_SKB_CB(skb);
+-
+ 	ieee80211_tx_info_clear_status(txi);
+ 
+ 	for (i = 0; i < IEEE80211_TX_MAX_RATES; i++) {
+@@ -6472,8 +6475,7 @@ static int hwsim_tx_info_frame_received_nl(struct sk_buff *skb_2,
+ 	if (!(hwsim_flags & HWSIM_TX_CTL_NO_ACK) &&
+ 	   (hwsim_flags & HWSIM_TX_STAT_ACK)) {
+ 		if (skb->len >= 16)
+-			mac80211_hwsim_monitor_ack(data2->channel,
+-						   hdr->addr2);
++			mac80211_hwsim_monitor_ack(freq, hdr->addr2);
+ 		txi->flags |= IEEE80211_TX_STAT_ACK;
+ 	}
+ 
 -- 
 2.53.0
 
