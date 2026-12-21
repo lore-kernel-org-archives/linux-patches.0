@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868466;
-	b=RKj0Ba0UW6M+gMBi+5MbJswqkZsthXM0dE1BflDFqKqxWJtWOdSi0lsdzwDU4ffA1KB8
-	 ojYuPStURcIyYDNh8SpU8l1Rz/nmftauqLMUbPERN61cDxaMotss480rI7IEgGTvgxxEe
-	 yE9UjmyQFaRj97Npg/rOVKZZ4Mz8OiYr+Rd3YTo4T5BASBu8TjyCVPQjdcXyQRWaCHQJK
-	 8lOxDnfX+l2idCNZw1/fAJjecyoUHxGCycaZSBa2DSxMEclur9IXGIPMQZqL/jk6MoQKp
-	 lVwZJuQyuUMCG5+szJHlU7VmY8Wech7Qia/eqkz3sH59J/RFOLtpojrmHMbPe8zTuZA==
+	t=1797868468;
+	b=o0M2H5NjXM2GSLeDr7FJcvsGiaCl/XrF1Lldw/Tlv1EdHLALPb7niSULK1/coKA9mLBy
+	 zHzJxjfx/Ft3b9UZ3Qo32egTZ1wFt0xF21EEKL8Xckt3t3qG8yd/ovD2Dzz9YLamkt6Zp
+	 K/apfTzCDSK+OAAYTDDNNQy9sB4/E7VX1VhCiOpaNyuSpXY1S83Gn3kXrNKiUfyRGePBi
+	 nmNfS99F7kLFf6rYyKcd0WbQ8Tldy/NoegfrYhsoYlXe/CHbqpNs8aecSK7nLm9qlZVXX
+	 0Z9uvqXwV3JxExInaBgFA9ls4x8Ffa4YL5U2QgnP7W0LCYnP0OMF6A++1C8oAfGqi8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868466;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868468;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lbONz57YwrntUkDy04VOKKkcaoaBALHvyIwymJcFfbw=;
-	b=w7rcGhWFY79qavOmSkcNeG4E7ppJLRyVL34C3+WfX+nFyqaDgNt3CQJ3h6soVx1XWn4/
-	 jsODEE1ZwCn+2/7HNqqimoRBBzFrQhM65APMgws2sxBIozTrbWLc2r9QYbFyH7fTyEMJC
-	 +LEkOyE0p/peDV9yTFiDaJGcIqqncxctQ8t7CNQjT+rYGtNAiyM8on1zup2d8Pi/jvS91
-	 jTK9iCf8d/g3syPD/yDYELTVh7lYyPjvQQmwgmRMlnAPKOpBK/xWUNZsmI14PT02OeKEr
-	 8ZIVSLSdR99+6iVvUXjAmyTCbJzuRWuz9VAJH9L5FAkY7lU81QdKUkyMyLG2zoVxpaQ==
+	bh=Y2KOBz/gD/94ap9Y5+SFxe9tlg9OzrVVV6a5Pd5kp7Q=;
+	b=sgncqCKpyt22XX4v6nYv6xDOGytprXnq2Wtn9J/BwKXz4DkJUaJQYxv/fY+mGe44U5js
+	 NeMld0BxIe3FIfg2W6VXmyA22IzGpK7doweBA/kTI6RkCeY3xgffNdfRkvwf1rjDY0HDp
+	 Gwm4hm7dpVUajwQwCiue7aHAHHYCvjCER2UM6CjU4BWeR4kn7U5oK0zjqA+EMscvIrf9P
+	 u7+kx9+oCTtAWANZS/oR4ywHk4CF9bhsUFzydf6rMUJGSjVqIq+cH2lMLyGtdxT97BEj0
+	 pRpYoxE3cESYjjspgYaD0KU0AJwo8NNtGTaPtR0aURxVgL5NwkSRyiTqUZBEHUw6oig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bekH3B9q;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r9Pxj5pW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16425606A333;
-	Mon, 21 Dec 2026 15:54:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F005606A336;
+	Mon, 21 Dec 2026 15:54:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bekH3B9q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52A6D1F000DA;
-	Mon, 21 Dec 2026 15:54:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r9Pxj5pW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6F521F000DA;
+	Mon, 21 Dec 2026 15:54:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868465;
-	bh=lbONz57YwrntUkDy04VOKKkcaoaBALHvyIwymJcFfbw=;
+	s=korg; t=1797868468;
+	bh=Y2KOBz/gD/94ap9Y5+SFxe9tlg9OzrVVV6a5Pd5kp7Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bekH3B9qBXj0xZcV87Tpw1ECGuR7ndqMAuhnRZWE3ok7v17SHbH+TTlmCoZ9r4sEa
-	 4PLN6k5REl/U3dld0BFpduDGd7Z83WMCph+TzszpNWOaVa0tLjePMvlkKybWXNPBKe
-	 jo4SL7SVLSQhZIQY+fO3KvbZyU24bfE6FvUZu+PU=
+	b=r9Pxj5pWxWUe8JdAouNJWCUufcq0xFGyRO5UaEne/5V9d2xPwsGcMIo5izCTIadVZ
+	 WeLvDKi8wv591MIYSVN/FIPHsWbOhShAjzj2bRwZnq6Oey5HuaT+Mo0drzhmVhJtB6
+	 sQhiV5euEt9UyxciznjSQSe/HPYHrgycL+2pRN/g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Wang Yechao <wang.yechao255@zte.com.cn>,
-	Jie Zhan <zhanjie9@hisilicon.com>,
-	Sunil V L <sunilvl@oss.qualcomm.com>,
-	Paul Walmsley <pjw@kernel.org>
-Subject: [PATCH 7.3 001/359] ACPI: RISC-V: Fix false warning in cppc_read_ffh() for same-CPU reads
-Date: Mon, 21 Dec 2026 16:48:21 +0100
-Message-ID: <20261221155106.031891991@linuxfoundation.org>
+	James Fu <james.fu@hp.com>,
+	Qin Wan <qin.wan@hp.com>,
+	Alexandru Gagniuc <alexandru.gagniuc@hp.com>,
+	Takashi Iwai <tiwai@suse.de>
+Subject: [PATCH 7.3 010/359] ALSA: hda/realtek: Add micmute LED quirk for HP EliteBook 6 G2a
+Date: Mon, 21 Dec 2026 16:48:30 +0100
+Message-ID: <20261221155106.245250345@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -69,81 +69,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Wang Yechao <wang.yechao255@zte.com.cn>
+From: James Fu <james.fu@hp.com>
 
-commit fcd035659daeeaafedb99942d59ba26104448b55 upstream.
+commit b4b83f47300256700a727bf3a5fc3b18fa42ae87 upstream.
 
-Commit 997c021abc6e ("cpufreq: CPPC: Update FIE arch_freq_scale in
-ticks for non-PCC regs") changed the CPPC Frequency Invariance Engine
-to read AMU counters directly from the scheduler tick for non-PCC
-register spaces (like FFH), instead of deferring to a kthread. This
-means cppc_read_ffh() is now called with IRQs disabled from the tick
-handler, triggering the warning.
+The HP EliteBook 6 G2a laptops use several subsystem IDs, all of which
+require the ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF.
 
-This is the same fix as commit df6e4ab654dc ("arm64: topology: Fix
-false warning in counters_read_on_cpu() for same-CPU reads").
+ID's 0x8f14 and 0x8f19 are also used on the SODIMM variants, while
+103c:8f9a and 103c:8f9b are used on the LPDDR5 variants.
 
-Fixes: 997c021abc6e ("cpufreq: CPPC: Update FIE arch_freq_scale in ticks for non-PCC regs")
-Signed-off-by: Wang Yechao <wang.yechao255@zte.com.cn>
-Acked-by: Jie Zhan <zhanjie9@hisilicon.com>
-Reviewed-by: Sunil V L <sunilvl@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260609192856874Y8AaPpKL5TnmbgiWI8DI3@zte.com.cn
-[pjw@kernel.org: updated to apply; folded in fix from Nathan Chancellor]
-Cc: stable@vger.kernel.org
-Signed-off-by: Paul Walmsley <pjw@kernel.org>
+Add the missing IDs.
+
+CC: stable@vger.kernel.org
+Signed-off-by: James Fu <james.fu@hp.com>
+Signed-off-by: Qin Wan <qin.wan@hp.com>
+Signed-off-by: Alexandru Gagniuc <alexandru.gagniuc@hp.com>
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20261210234623.708-1-alexandru.gagniuc@hp.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/acpi/riscv/cppc.c | 28 ++++++++++++++++++++++------
- 1 file changed, 22 insertions(+), 6 deletions(-)
+ sound/hda/codecs/realtek/alc269.c |    4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/acpi/riscv/cppc.c b/drivers/acpi/riscv/cppc.c
-index 74a5e484f809..f33724c1bb76 100644
---- a/drivers/acpi/riscv/cppc.c
-+++ b/drivers/acpi/riscv/cppc.c
-@@ -108,9 +108,17 @@ int cpc_read_ffh(int cpu, struct cpc_reg *reg, u64 *val)
- 
- 		data.reg = FFH_CPPC_SBI_REG(reg->address);
- 
--		ret = smp_call_function_single(cpu, sbi_cppc_read, &data, 1);
--		if (ret)
--			return ret;
-+		if (irqs_disabled()) {
-+			if (WARN_ON_ONCE(cpu != smp_processor_id()))
-+				return -EPERM;
-+
-+			sbi_cppc_read(&data);
-+		} else {
-+			ret = smp_call_function_single(cpu, sbi_cppc_read, &data, 1);
-+			if (ret)
-+				return ret;
-+		}
-+
- 		if (data.ret.error)
- 			return sbi_err_map_linux_errno(data.ret.error);
- 
-@@ -120,9 +128,17 @@ int cpc_read_ffh(int cpu, struct cpc_reg *reg, u64 *val)
- 	} else if (FFH_CPPC_TYPE(reg->address) == FFH_CPPC_CSR) {
- 		data.reg = FFH_CPPC_CSR_NUM(reg->address);
- 
--		ret = smp_call_function_single(cpu, cppc_ffh_csr_read, &data, 1);
--		if (ret)
--			return ret;
-+		if (irqs_disabled()) {
-+			if (WARN_ON_ONCE(cpu != smp_processor_id()))
-+				return -EPERM;
-+
-+			cppc_ffh_csr_read(&data);
-+		} else {
-+			ret = smp_call_function_single(cpu, cppc_ffh_csr_read, &data, 1);
-+			if (ret)
-+				return ret;
-+		}
-+
- 		if (data.ret.error)
- 			return data.ret.error;
- 
--- 
-2.56.1
-
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -7930,6 +7930,8 @@ static const struct hda_quirk alc269_fix
+ 	SND_PCI_QUIRK(0x103c, 0x8f07, "HP Agusta G7KX", ALC287_FIXUP_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x103c, 0x8f0c, "HP ZBook X G2i 16W", ALC236_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8f0e, "HP ZBook X G2i 16W", ALC236_FIXUP_HP_GPIO_LED),
++	SND_PCI_QUIRK(0x103c, 0x8f14, "HP EliteBook 6 G2a 14", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF),
++	SND_PCI_QUIRK(0x103c, 0x8f19, "HP EliteBook 6 G2a 16", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF),
+ 	SND_PCI_QUIRK(0x103c, 0x8f2d, "HP Auster 14", ALC287_FIXUP_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x103c, 0x8f2e, "HP Auster 14", ALC287_FIXUP_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x103c, 0x8f37, "HP EliteBook 6 G2i", ALC236_FIXUP_HP_GPIO_LED),
+@@ -7946,6 +7948,8 @@ static const struct hda_quirk alc269_fix
+ 	SND_PCI_QUIRK(0x103c, 0x8f7e, "HP Messi", ALC245_FIXUP_HP_TAS2781_I2C_MUTE_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8f94, "HP ZBook 8 G2a 14", ALC245_FIXUP_HP_TAS2781_I2C_MUTE_LED_INVERTED),
+ 	SND_PCI_QUIRK(0x103c, 0x8f95, "HP ZBook 8 G2a 16", ALC245_FIXUP_HP_TAS2781_I2C_MUTE_LED_INVERTED),
++	SND_PCI_QUIRK(0x103c, 0x8f9a, "HP EliteBook 6 G2a 14", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF),
++	SND_PCI_QUIRK(0x103c, 0x8f9b, "HP EliteBook 6 G2a 16", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF),
+ 	SND_PCI_QUIRK(0x1043, 0x1024, "ASUS Zephyrus G14 2025", ALC285_FIXUP_ASUS_GA403U_HEADSET_MIC),
+ 	SND_PCI_QUIRK(0x1043, 0x1032, "ASUS VivoBook X513EA", ALC256_FIXUP_ASUS_MIC_NO_PRESENCE),
+ 	SND_PCI_QUIRK(0x1043, 0x1034, "ASUS GU605C", ALC285_FIXUP_ASUS_GU605_SPI_SPEAKER2_TO_DAC1),
 
 
