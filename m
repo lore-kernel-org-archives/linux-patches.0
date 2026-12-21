@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873630;
-	b=x6HCzS330eZIqF29j7Sa0VL+pV4DDOsU8f3xB86kK+tBOxwIWSd2KWvjdx/PagKuDM11
-	 KTntpnngCsFfW6iRD8oKdG7KG7zXfAS7Xfc1j/uJaht+iGpsqsogp6AythRANr9JX2h2m
-	 v9xTtkPLOr1x8yQKaPt9YHJ3oIKFsNhqbws/i1sQ2BLffYaNrzDiEKGoe4NZVFoLaDeEa
-	 QwQ35iZLWUdEETIUmkxCsMQDHHEjPzl1jbPZ1hOHB2VRKwlwOFwvTfHr6Cw8s9ySFzsGa
-	 OYKUNxhzzn0wumJAcjPUu6ShhNSjlGRJkra3Zpe7Z4yEQVBAKkadfrLD2xNEYZQM90w==
+	t=1797873632;
+	b=UQNjdrEmnr/KJJPKMjww8O3JeeNzVpI5XyJGRYBNrByCO0CJm6nvbuWvbJWqIQu0Ryva
+	 Y60XX0Wm7szkeD4pJYI8rp7Papl5iDSFelyczo9WmRIlBX7lkkP9Q0wfWB4ecwrWOH+IV
+	 BywtaduJd+agyGFN8Y6BHDWHHuF9UT3W1eaId82ijeS0/3En7o/8JFN4jH15vukwYh3EM
+	 IFSTgF1rUXlcEjs1jXUaTfn7pXNtUkdlBVJpixQUn25bJjMj3u7QNY4U2brS6dyrjUUXW
+	 IP5QIBJG7JEdkBrL2npRw7Q2grWYb8r4ALbxss7WIiq1L+CI1ovqlLc8SyNqUJnOefQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873630;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873632;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=1NEBF65MwV2z1lOaTZ+Uhf6IAiXE2tQsDvhrBrIUDwk=;
-	b=IVkXwSL9+m+1xmtB40NCSyC44hWZSD/w8moB66o/POnSTYbbdko7uTs1XRBFukopiOrC
-	 MNVeyLxiBdA6w6sjYIgWv24ZpdGOxWzm4mzvlkDAHXGeqEQcKuFYAOokYtVAo4Zu3mvc2
-	 +GR+Ptz+tI+eP7pmH5cTzwROKHZn3wmPGc3MfUkzzbHV+QHA3c2Zzw+q/b+urrCFs4b+X
-	 w7l6iWUBGymfa/vsTRC+UE0acbpmPC54ya01bBmk5bkjjTmGSyWylzRXSZJfATp6AFHqk
-	 bE2cuSo5XNu/QDjEuC8SNRA5JIG/32k3duQL3KEPIN9tY91lJDFji92dWVR/0PEzIAw==
+	bh=Cj4OoNWluWwPrjUtgeUu7jjPTG1BCnk8bdJsiAWi3TI=;
+	b=xWJWdaaYdd4PF25LfPORFmIORsFGrbad4TjL+lJge4EVIEpLidfyboFx8LIpS6ckxATq
+	 JxcK0CoLyiUQCidp8HBaQsF2pT5OMViQvkkgxLsQguOFfgNfWpbeINGczoRySL6UKfWhB
+	 gpChSx5oYNbqfMmPuRHks/2Sai/Qrm7b8pOwUBv02gXsYl4LhUB8p+gyZotjecNwQwwLs
+	 bvqHBCA2hQVFjYVD0lSTsJu07zU2cK7RmMzRl2coSjSEpkcLY7jQ9nyIiKZoOajCTgftc
+	 L0WyU90JoBZg68xKDtAtmhMw81bndc3nvdToEI80ECgpNA5l4kfQSPnal4dpaXkGd0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ui5VLJEh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FkMVdkf+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DAE9606E119;
-	Mon, 21 Dec 2026 17:20:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4250F606E122;
+	Mon, 21 Dec 2026 17:20:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ui5VLJEh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 752C81F00AF0;
-	Mon, 21 Dec 2026 17:20:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FkMVdkf+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40D6F1F000E8;
+	Mon, 21 Dec 2026 17:20:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873630;
-	bh=1NEBF65MwV2z1lOaTZ+Uhf6IAiXE2tQsDvhrBrIUDwk=;
+	s=k20260515; t=1797873632;
+	bh=Cj4OoNWluWwPrjUtgeUu7jjPTG1BCnk8bdJsiAWi3TI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ui5VLJEhARPgnfR1clU1H91TZhywaQMB3ST2pb55E9NbImjXQv43SF3GwVI9o82LL
-	 kvM2TO0zr85WlA1L5mGqwvF2oNJpr3B6yR4POS1BR/vglVjqQd8e7Zh8Zwr2m2oJPg
-	 7dabPQM4SjowTeDJxE3yMD0vC3xrj00d/OIJDXlJoIsDDQ0ZGwt3D3Gk0C77Vi04tt
-	 eRY2ReiU2J/s+zA59/VsyDv8LbipWp4iIFBYXSBRDhX2/eUshf4dn3ToBoqyeLT7oA
-	 BGDFoK2jwme8f2BSw3rUkjQGsW3CWU+U7eATGvugbF8jO+FAeV6zLL9vEi8i2g0Hyf
-	 09Ba7TrG40QGg==
+	b=FkMVdkf+VC/er++gZSexXDLSK421XbQl31l4GfOnbqlJikn1TU+ufz3N05K59U6PW
+	 FKGKRyLj7QT2TC2wBJvbrCsOsxiKW79o+6ZCvvxWnzQK9BjbOLLewxBKBH9W0cVpAT
+	 q8kk94idviHwDCk9My9YmQGFIC2+EWn+OFaLwMPRIcW29Sr8hjEIbZpfNeggkuK+6B
+	 0fE9NDrHhWlwrMLmr9bsrDPPcWZeIiTsaaBGM1sZ8gNsTwr3D2PbG/kxbi+foBxBG3
+	 Vaiiqo5I5mI90kpJqrf/TkJrFTAHKilmna1R7KaCsy5vbpVLcn+XKFXs6gCryg2Kfn
+	 axGTigt1fJPwg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Henrik Grimler <henrik.grimler@axis.com>,
-	Andrew Davis <afd@ti.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
+Cc: Vibhor Goel <vibhor1102@gmail.com>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	sre@kernel.org,
-	linux-pm@vger.kernel.org,
+	rafael@kernel.org,
+	linux-acpi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] power: supply: bq27xxx: add support for bq27z746
-Date: Mon, 21 Dec 2026 11:52:30 -0500
-Message-ID: <20261221171316.1184659-235-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ACPI: dock: Retry probing battery docks after hotplug
+Date: Mon, 21 Dec 2026 11:52:31 -0500
+Message-ID: <20261221171316.1184659-236-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,384 +70,249 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Henrik Grimler <henrik.grimler@axis.com>
+From: Vibhor Goel <vibhor1102@gmail.com>
 
-[ Upstream commit abe09806ef8b76f47e6248c82abc1d1623e9f985 ]
+[ Upstream commit 029d11df81278d99d8a0441ff45a5dfdfce0168b ]
 
-bq27z746 is similar to bq27z561, but has additional battery protection
-logic. The standard register map is a subset of the one found in
-bq27z561. There are some more differences among the ManufacturerAccess
-registers, but the ManufacturerAccess registers are currently not
-handled by the driver in any way. Therefore use the same regs and
-props for bq27z746 and bq27z561.
+On a ThinkPad T480 booted with the removable battery absent, reinserting
+that battery can leave BAT1 missing from /sys/class/power_supply even
+after firmware sends an ACPI add notification.
 
-Signed-off-by: Henrik Grimler <henrik.grimler@axis.com>
-Acked-by: Andrew Davis <afd@ti.com>
-Link: https://patch.msgid.link/20260818-bq27z746-v2-3-0371e206665f@axis.com
-Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+The battery dock platform device already exists, but its driver did not
+bind while the battery was absent. During hotplug, acpi_bus_scan()
+updates the ACPI device and attempts to attach it on the ACPI bus.
+acpi_create_platform_device() does not create another platform device
+because the existing physical node is still associated with the ACPI
+device. Consequently, the existing platform device remains unbound.
+
+Retry probing the battery dock platform device after hotplug_dock_devices()
+has refreshed the ACPI state. Restrict this to battery docks. If the
+platform device is already bound, device_initial_probe() leaves that
+binding in place.
+
+Signed-off-by: Vibhor Goel <vibhor1102@gmail.com>
+[ rjw: Add empty code line after a conditional ]
+Link: https://patch.msgid.link/20261003164019.11195-1-vibhor1102@gmail.com
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `abe09806ef8b7` to the checked-out Linux v7.3.6 tree.** A
-board that identifies its gauge as `ti,bq27z746` currently cannot bind
-it to the BQ27xxx driver. The patch supplies the missing I²C and Device
-Tree IDs and selects an existing gauge profile. It applies cleanly. I
-built both driver objects and verified that the new ID selects the
-intended profile and that all 31 existing I²C IDs retain theirs. This
-qualifies under the local stable rules’ explicit device-ID exception.
-[Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15)
+# ACPI: dock: Retry probing battery docks after hotplug (upstream
+029d11df81278), checked against v7.3.6
 
-### Phase 1 — Commit message
+## What the commit fixes
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `power: supply: bq27xxx`, verb `add`. The stated intent
-is to support the TI BQ27Z746 battery fuel gauge. |
-| 1.2 Tags | `Signed-off-by: Henrik Grimler <henrik.grimler@axis.com>` ·
-`Acked-by: Andrew Davis <afd@ti.com>` · `Link:` [original patch](https:/
-/patch.msgid.link/20260818-bq27z746-v2-3-0371e206665f@axis.com) ·
-`Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>`.
-These are all the trailers. |
-| 1.3 Body | The author explains that the BQ27Z746 has additional
-battery protection logic and a subset of the BQ27Z561 standard register
-map. The driver uses the shared registers. The message gives no affected
-kernel version, crash trace, or reproduction report. |
-| 1.4 Hidden fix | This is explicit hardware enablement. The user-
-visible problem is missing driver binding for a device identified by its
-own name. |
+Since v7.0 the ACPI battery driver binds to a platform device instead of
+the ACPI device. For a battery bay with `_EJ0`, the platform device the
+driver binds to is the `dock.N` device that `acpi_dock_add()` creates.
 
-### Phase 2 — Diff
+If the laptop boots with the removable battery out, `_STA` reports it
+absent. The driver core then skips the match (`__acpi_match_device()`
+returns false when `!device->status.present`), so the battery driver
+never binds. When the battery goes back in, the rescan refreshes the
+ACPI status but probes nothing. `acpi_create_platform_device()` returns
+early because `physical_node_count` is already set, and nothing retries
+probing the existing `dock.N`. The result: BAT1 stays missing from
+`/sys/class/power_supply` until reboot.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `drivers/power/supply/bq27xxx_battery.c` **+6**,
-`drivers/power/supply/bq27xxx_battery_i2c.c` **+2**,
-`include/linux/power/bq27xxx_battery.h` **+1**. Nine insertions, zero
-deletions, zero function bodies changed. |
-| 2.2 Before and after | The five core-driver hunks add the product
-reference, alias the register map, alias the property list, set the
-data-memory table to `NULL`, and add a chip descriptor with a zero
-unseal key and `BQ27Z561_O_BITS`. Two bus-driver hunks add the I²C ID
-and OF compatible. The header hunk adds the chip enum used by the
-tables. Together they connect normal device enumeration to the existing
-battery setup path. |
-| 2.3 Mechanism | Before the patch, neither table matches the BQ27Z746’s
-own identifier. Afterward, the I²C entry supplies `BQ27Z746` as
-`driver_data`, and that index selects the shared profile. |
-| 2.4 Quality | The change is confined to device identification and
-profile selection. Inserting the enum shifts three later numeric values,
-so I checked the compiled mappings for every existing I²C ID. All
-retained their original profiles. One inherited measurement convention
-remains unverified on this chip, as recorded in Phase 8. |
+Before v7.0 this worked. The hotplug rescan called `device_attach()` on
+the ACPI device, and the battery's ACPI driver bound then. So this is a
+regression on ThinkPads with hot-swappable rear batteries (the T480 is
+the reported case). The fix adds one call after
+`hotplug_dock_devices()`, `device_initial_probe(&ds->dock_device->dev)`,
+and only for `DOCK_IS_BAT` docks.
 
-### Phase 3 — Git history
+## Phase 1: Commit message
+- **1.1 Subject:** Record: subsystem `ACPI: dock:`; verb "Retry";
+  intent: re-probe the battery bay platform device after a hotplug add.
+- **1.2 Tags:** Record: one author SoB (Vibhor Goel); Rafael J.
+  Wysocki's SoB (ACPI maintainer); `[ rjw: Add empty code line ]`;
+  `Link:` to the patch. There is no `Reported-by`, `Tested-by`, `Fixes`
+  or `Cc: stable`.
+- **1.3 Body:** Record: on a T480 booted without the removable battery,
+  reinserting it never brings BAT1 back, even after firmware sends the
+  ACPI add notification. The author pins this on the existing `dock`
+  platform device never being re-probed. The notes below the `---` say
+  it was tested on a dual-battery T480 running a patched v7.2.8 kernel.
+  Firmware add → automatic bind → BAT1 registered and seen by UPower;
+  removing and reinserting after that also worked.
+- **1.4 Hidden fix:** Record: this is a plain functional bug fix, a
+  regression from the v7.0 driver conversion.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `6f24ff97e3231` introduced the BQ27Z561 profile, chip
-enum, and OF match. It first appeared in the v5.9 development cycle and
-is an ancestor of local `HEAD`. There is no identified bug-introducing
-commit for the BQ27Z746 omission. |
-| 3.2 `Fixes:` | The candidate has no `Fixes:` target to follow. |
-| 3.3 Nearby history | `2da28b059e0dd` corrected the BQ27Z561
-AverageEnergy register and is present locally. The checkout also has the
-recent suspend and removal polling fixes. The candidate was patch 3 of 3
-in v2. |
-| 3.4 Author | Henrik Grimler previously contributed register
-corrections for the BQ27Z561, BQ28Z610, and BQ27520G4. `MAINTAINERS`
-lists Sebastian Reichel as the power-supply maintainer. He signed the
-candidate. |
-| 3.5 Dependencies | No driver prerequisite is missing. The three
-touched files at local `HEAD` are byte-for-byte identical to the
-candidate’s parent. Companion commit `122e0246f5bd5` adds the compatible
-to the DT schema. It matters for schema validation and is independent of
-driver compilation and runtime matching. |
+## Phase 2: Diff
+- **2.1:** Record: `drivers/acpi/dock.c`, +9 lines (one comment, one
+  guarded call) in `dock_notify()`, BUS_CHECK/DEVICE_CHECK dock path.
+  Single-file surgical fix.
+- **2.2:** Record: before, after `hotplug_dock_devices()` nothing re-
+  probed the existing `dock.N` platform device. After, battery docks get
+  `device_initial_probe()`, which is a no-op if a driver is already
+  bound.
+- **2.3:** Record: logic fix (missing probe trigger) in a hotplug path;
+  category is a device-binding regression.
+- **2.4:** Record: obviously correct and minimal.
+  - `device_initial_probe()` is the standard driver-core retry and
+    leaves an existing binding alone.
+  - It runs under `lock_device_hotplug()` and `acpi_scan_lock`, the same
+    context in which `acpi_bus_scan()` already registers and probes
+    platform devices.
+  - The battery driver is `PROBE_PREFER_ASYNCHRONOUS`, and
+    `acpi_battery_probe()` takes no scan lock, so there is no deadlock
+    risk.
+  - Non-battery docks are untouched.
 
-### Phase 4 — Mailing-list record
+## Phase 3: History
+- **3.1:** Record: the surrounding `dock_notify()` lines date from
+  2006–2013 (Len Brown, Shaohua Li, Jiang Liu). The trigger is
+  0a869409a9811 "ACPI: battery: Convert the driver to a platform one"
+  (acpi-6.20-rc1, i.e. v7.0), which is in this tree.
+- **3.2:** Record: no `Fixes:` tag. The effective culprit,
+  0a869409a9811, is an ancestor of HEAD.
+- **3.3:** Record: upstream `dock.c` changes after the fix are only
+  treewide conversions. No follow-up fixes or reverts reference
+  029d11df81278 in v7.4-rc5. It is a standalone single patch.
+- **3.4:** Record: the author is not a regular ACPI contributor. The
+  ACPI maintainer reviewed and applied it.
+- **3.5:** Record: it only needs `device_initial_probe()` (present,
+  `drivers/base/dd.c:1181`) and `DOCK_IS_BAT` / `ds->dock_device`
+  (present). No prerequisites.
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` matched the patch by patch ID.
-It was v1 2/5 on August 11 and v2 3/3 on August 18, 2026. V2 was the
-latest revision found. Krzysztof Kozlowski requested a clearer
-explanation of chip compatibility. The author identified six
-BQ27Z561-only registers outside the set this driver uses. Andrew Davis
-acknowledged the driver patch. An automated review raised the existing
-fallback-compatible probe issue discussed below. I found no human NAK or
-stable nomination in either thread. [V1 discussion](https://lore.kernel.
-org/all/20260811-bq27z746-v1-0-3a4fa38205cc@axis.com/) · [V2 discussion]
-(https://lore.kernel.org/all/20260818-bq27z746-v2-0-
-0371e206665f@axis.com/) |
-| 4.2 Recipients | `b4 dig -w` confirmed that Reichel, Davis, Pali
-Rohár, Dan Murphy, DT reviewers, `linux-pm`, `devicetree`, and LKML
-received the patch. Davis is also listed as a maintainer in the local
-binding. [Binding maintainers](/home/sasha/linux-
-cve/Documentation/devicetree/bindings/power/supply/bq27xxx.yaml:10) |
-| 4.3 Bug report | The `Link:` leads to the submission. The threads
-contain no separate user incident, affected-user count, or BQ27Z746
-hardware test results. |
-| 4.4 Series | V2 patch 1 corrects the BQ27Z561 interrupt binding. Its
-equivalent is already in this checkout as `7763d28b0403d`. Patch 2
-documents `ti,bq27z746` and also passes a local clean-apply check. Patch
-3 independently enables runtime matching. |
-| 4.5 Stable archive | The stable-list search returned 23 messages
-concerning the sibling interrupt binding and three register corrections.
-I found no stable-specific endorsement or objection for this driver ID.
-[Stable archive search](https://lore.kernel.org/stable/?q=bq27z746) |
+## Phase 4: Mailing list
+- **4.1:** Record: `b4 dig -a` finds a single revision (v1, 2026-10-03).
+  Rafael replied 2026-10-12 "Applied as 7.4 material, thanks!". There
+  were no objections and no stable nomination.
+- **4.2:** Record: sent to rafael@kernel.org with Cc lenb and linux-
+  acpi.
+- **4.3:** Record: there is no separate bug report. The author's own
+  T480 reproduction is in the patch notes, against Fedora 7.2.8 (so 7.x
+  stable kernels are affected).
+- **4.4:** Record: not part of a series.
+- **4.5:** Record: my `lei` searches for stable discussion returned
+  nothing useful. The query may not have parsed, so this is
+  inconclusive.
 
-### Phase 5 — Code semantics
+## Phase 5: Code semantics
+- **5.1:** Record: modified function is `dock_notify()`.
+- **5.2:** Record: called only from `acpi_device_hotplug()`
+  (`scan.c:454`) for devices with `is_dock_station`, in the ACPI hotplug
+  workqueue under both locks.
+- **5.3:** Record: the new callee is `device_initial_probe()`, which
+  leads to the battery platform driver's probe (async).
+- **5.4:** Record: the path is firmware notify → `acpi_device_hotplug` →
+  `dock_notify` → `hotplug_dock_devices` → new probe. It is reached by a
+  physical event (battery insertion), not from userspace.
+- **5.5:** Record: only battery bays reach this path.
+  `acpi_scan_init_hotplug()` → `is_ejectable_bay()` → `acpi_dock_add()`
+  applies when the battery has `_EJ0`.
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified functions | None. The relevant consumers are
-`bq27xxx_battery_i2c_probe()`, `bq27xxx_battery_setup()`, and
-`bq27xxx_battery_get_property()`. |
-| 5.2 Callers | I²C core calls the registered probe on device binding.
-The probe calls battery setup. Power-supply core invokes the property
-callback. Existing delayed work and the optional threaded IRQ refresh
-battery state. The separate HDQ caller selects `BQ27000`. |
-| 5.3 Callees | Probe calls `i2c_client_get_device_id()` and copies
-`id->driver_data` into `di->chip`. Setup selects the register map,
-options, and properties, then calls `devm_power_supply_register()`. The
-`NULL` data-memory table prevents the settings path from programming
-gauge data memory. [I²C probe](/home/sasha/linux-
-cve/drivers/power/supply/bq27xxx_battery_i2c.c:151) · [Battery
-setup](/home/sasha/linux-
-cve/drivers/power/supply/bq27xxx_battery.c:2228) |
-| 5.4 Reachability | For a DT node whose first compatible is
-`ti,bq27z746`, OF derives the client name `bq27z746`. The added I²C
-entry therefore satisfies probe’s exact-name lookup. Once registered,
-ordinary users can read advertised properties through power-supply
-sysfs. The automated warning concerns a different case: an *unknown
-first compatible* followed by a known fallback can match OF while
-failing the I²C name lookup. The unchecked dereference exists in local
-`HEAD`; the exact new identifier resolves successfully. [OF name
-derivation](/home/sasha/linux-cve/drivers/of/base.c:1254) · [I²C
-lookup](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:2425) ·
-[Review warning](https://lore.kernel.org/all/20260818095739.7EBFF1F000E9
-@smtp.kernel.org/) |
-| 5.5 Similar patterns | The local driver already shares register and
-property arrays between BQ27530/BQ27531 and between BQ27541/BQ27542,
-among others. The candidate uses that same mechanism. |
+## Phase 6: This tree (v7.3.6)
+- **6.1:** Record: the bug is present. The battery driver is a platform
+  driver here (`battery.c:1453`), and the dock code is identical to
+  upstream's pre-patch state.
+- **6.2:** Record: `git apply --check` succeeds; the patch applies
+  cleanly.
+- **6.3:** Record: no alternative fix is in the tree.
 
-### Phase 6 — Local applicability
+## Phase 7: Subsystem
+- **7.1:** Record: ACPI dock/battery hotplug. IMPORTANT for laptops with
+  swappable batteries (many ThinkPad generations with a "Power Bridge"
+  rear battery).
+- **7.2:** Record: the dock code is mature; the battery driver changed
+  actively through 7.x.
 
-| Step | Record: |
-|---|---|
-| 6.1 Target and affected code | `git describe HEAD` returned
-**v7.3.6**, commit `1a0388846138e`. The Makefile agrees. The BQ27Z561
-profile exists; searches found no BQ27Z746 match in the local driver,
-binding, or architecture trees. |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check
---verbose` accepted every hunk. I also applied the patch to temporary
-copies of the three `HEAD` files and compiled the core and I²C objects
-with OF matching enabled. |
-| 6.3 Equivalent fix | No equivalent BQ27Z746 driver ID was found. The
-local AverageEnergy correction improves the profile being reused. The
-local interrupt-binding correction concerns the sibling chip. |
+## Phase 8: Impact and risk
+- **8.1:** Record: platform-specific. Laptops with an ejectable ACPI
+  battery bay that boot without the battery.
+- **8.2:** Record: trigger is booting with the bay battery absent and
+  inserting it later, which is a normal use pattern for these machines.
+  Not reachable by unprivileged users.
+- **8.3:** Record: the hot-inserted battery is invisible to the OS (no
+  charge level, no power management of that pack) until reboot. A real
+  user-visible regression since v7.0; severity MEDIUM.
+- **8.4:** Record: benefit is moderate (restores pre-7.0 behaviour);
+  risk is very low (one guarded, idempotent driver-core call).
+  Favourable.
 
-### Phase 7 — Subsystem
+## Phase 9: Synthesis
+- **9.1 For:**
+  - Real regression introduced in v7.0 and present in 7.3.y.
+  - Reproduced and tested on hardware, on a 7.2.x base.
+  - Maintainer applied it.
+  - 9 lines, clean apply, no dependencies, no follow-up fixes upstream.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **Peripheral, device-specific.** This changes the TI
-fuel-gauge driver under `drivers/power/supply`. |
-| 7.2 Activity | The last 20 local power-supply commits include active
-maintenance across multiple drivers. The BQ27xxx file history includes
-recent register corrections and polling fixes. |
+  **Against:** no crash or corruption; it is a hardware-functionality
+regression. No explicit stable request.
 
-### Phase 8 — Impact and risk
+  **Unresolved:** I could not confirm whether anyone asked for it on the
+stable list.
+- **9.2 Stable rules checklist:**
+  1. Obviously correct and tested: PASS (hardware test in the patch
+     notes).
+  2. Fixes a real bug: PASS (BAT1 missing after hot insertion).
+  3. Important issue: PASS, borderline. It is a regression breaking
+     hardware functionality, not a crash.
+  4. Small and contained: PASS (+9 lines).
+  5. No new features or APIs: PASS.
+  6. Applies to this tree: PASS.
+- **9.3 Exception category:** Record: none, though it is close to a
+  hardware-functionality regression fix.
+- **9.4 Decision:** It fixes a v7.0 regression that exists in this tree,
+  with negligible risk.
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Systems with a BQ27Z746 described under its own
-ID, I²C support, and the BQ27xxx I²C driver enabled. The compiled
-comparison covered the other 31 I²C IDs. |
-| 8.2 Trigger | The missing match occurs deterministically at
-enumeration. No race or special workload is required. Unprivileged users
-can observe the absence of battery telemetry; normal triggering is
-device enumeration. |
-| 8.3 Severity | **Medium for an affected board.** The driver cannot
-expose that gauge’s battery status, capacity, voltage, or other readings
-under its proper ID. The review found no crash, corruption, or
-protection failure caused by the missing ID. |
-| 8.4 Benefit and risk | **High benefit on affected hardware, low
-regression risk for existing devices.** One uncertainty is `power_avg`:
-TI documents `AveragePower()` at `0x22` in mW, while the shared driver
-converts each count as 10 mW. Commit `c4d57c22ac65b` records a similar
-manual discrepancy verified on a different gauge. I found no measurement
-settling the BQ27Z746 scale, so a tenfold reporting error on this chip
-remains **unverified**. [TI technical reference,
-§15.1.15](https://www.ti.com/lit/ug/sluuca6/sluuca6.pdf#page=100) ·
-[Local conversion](/home/sasha/linux-
-cve/drivers/power/supply/bq27xxx_battery.c:1973) |
-
-### Phase 9 — Synthesis
-
-**9.1 Record:** The evidence for backporting is the missing exact match,
-an existing compatible driver profile, the TI acknowledgment, clean
-application, and the compiled-table comparison. The limits are the lack
-of an identified in-tree board or physical-gauge test, the average-power
-units question, and the separate schema entry needed to validate a DT
-using the new name.
-
-**9.2 Record:**
-
-| Stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS for ID selection.** Both objects
-compiled. The new ID resolves to the same register and property
-pointers, flags, and 17-property count as BQ27Z561. Physical readings
-were not tested. |
-| Fixes a real user issue or adds a device ID | **PASS.** The missing
-identifier prevents binding on correctly described hardware. |
-| Fixes a serious crash, security, corruption, or deadlock issue |
-**FAIL.** The impact is loss of gauge support. The local rules
-independently admit device IDs. |
-| Small and contained | **PASS.** Nine added lines across one driver and
-its chip header. |
-| No new feature or API beyond device identification | **PASS.** The new
-match uses existing properties and operations. |
-| Applies to this tree | **PASS.** Exact source preimage, clean
-application, successful object builds. |
-
-**9.3 Record:** The applicable exception is a **new device ID for an
-existing driver**.
-
-**9.4 Record:** The verified binding benefit and the limited change to
-existing devices support taking this commit in v7.3.6. The companion
-schema entry can be assessed separately.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the candidate by path-limited subject search on
-`origin/master`. `git show -s` confirmed its full message, authorship,
-and four trailers. The matching project-memory location had no `memory/`
-directory. |
-| 2 | `git show --numstat` and the complete diff established the
-**+6/+2/+1** inventory, eight hunks, enum placement, and data-only
-scope. |
-| 3 | Range-limited `git blame`, `git show`, path-limited file and
-author logs, and `git merge-base --is-ancestor` established profile
-provenance, first release, local register correction, and series
-context. A three-file diff against the candidate’s parent returned
-empty. |
-| 4 | Ran `b4 dig` by commit, with `-a`, `-w`, and `-m`. Read the v1 and
-v2 mailboxes, including the compatibility discussion, acknowledgment,
-and bot warning. Browser access and initial archive requests failed;
-lore’s mailbox endpoint succeeded. The stable inbox and the list-
-filtered global query both returned the same 23 sibling-patch messages.
-|
-| 5 | Semcode was unavailable. Traced the named functions through local
-OF, I²C, power-supply sysfs, core, I²C-driver, and HDQ sources. Checked
-exact-name matching, the fallback warning, the data-memory guard,
-property dispatch, IRQ and polling paths, and sibling aliases. |
-| 6 | `git describe`, `git rev-parse`, the Makefile, local source
-searches, and path-limited logs established target and applicability.
-Both the driver patch and companion binding passed separate dry runs.
-Built before/after x86-64 driver objects in `/tmp`. `nm`, `readelf`, and
-`objcopy` verified the compiled match tables and profiles. The
-checkout’s three source files remained unchanged. |
-| 7 | Read `MAINTAINERS`, the DT binding’s maintainer list, and the
-20-entry local subsystem history to verify responsibility and activity.
-|
-| 8 | Checked Kconfig dependencies, sysfs read permissions, TI’s command
-table and flag definitions, the local conversion function, and its
-originating commit. **Unverified:** BQ27Z746 readings on physical
-hardware, its actual average-power scale, and deployment count. |
-| 9 | Compared the verified scope and test results with the checked-out
-stable rules. The device-ID exception supplies the basis for the
-decision. |
+## Verification
+- [Phase 1] Read the commit message and the original email's notes: T480
+  test on v7.2.8, UPower detection, re-insertion after binding works.
+- [Phase 2] Read `dock_notify()`, `hotplug_dock_devices()` and
+  `acpi_dock_add()` in v7.3.6. The added call sits only in the
+  successful-dock path and is guarded by `DOCK_IS_BAT`.
+- [Phase 3] `git describe --contains 0a869409a9811` gives acpi-6.20-rc1
+  (v7.0). `git merge-base --is-ancestor` confirms it is in HEAD.
+- [Phase 3] `git log 029d11df81278..origin/master -- dock.c battery.c
+  acpi_platform.c` shows no follow-up fix. `git describe --contains
+  029d11df81278` gives acpi-7.4-rc1.
+- [Phase 4] `b4 dig -a` finds a single v1. `b4 dig -m` thread shows
+  Rafael "Applied as 7.4 material", with no objections.
+- [Phase 5] `scan.c:454`: `dock_notify()` is called from
+  `acpi_device_hotplug()` under `lock_device_hotplug()` +
+  `acpi_scan_lock`.
+- [Phase 5] `bus.c:1011`: match is refused when `!status.present`.
+  `acpi_platform.c:156`: no new platform device when
+  `physical_node_count` is set. Together these confirm the mechanism.
+- [Phase 5] `battery.c`: `PROBE_PREFER_ASYNCHRONOUS`, and the probe
+  takes no scan lock.
+- [Phase 6] `git apply --check` of the upstream patch on v7.3.6
+  succeeds. `device_initial_probe()` exists at `drivers/base/dd.c:1181`.
+- UNVERIFIED: whether stable@ discussion exists (the lei query was
+  inconclusive). I could not remove the scratch directory `/tmp/b4dig-
+  dock`: the safety check blocked it because it is the current working
+  directory, so it needs manual removal.
 
 **YES**
 
- drivers/power/supply/bq27xxx_battery.c     | 6 ++++++
- drivers/power/supply/bq27xxx_battery_i2c.c | 2 ++
- include/linux/power/bq27xxx_battery.h      | 1 +
- 3 files changed, 9 insertions(+)
+ drivers/acpi/dock.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/drivers/power/supply/bq27xxx_battery.c b/drivers/power/supply/bq27xxx_battery.c
-index cd30993b8a89e..17f5b58609beb 100644
---- a/drivers/power/supply/bq27xxx_battery.c
-+++ b/drivers/power/supply/bq27xxx_battery.c
-@@ -37,6 +37,7 @@
-  * https://www.ti.com/product/bq27441-g1
-  * https://www.ti.com/product/bq27621-g1
-  * https://www.ti.com/product/bq27z561
-+ * https://www.ti.com/product/bq27z746
-  * https://www.ti.com/product/bq28z610
-  * https://www.ti.com/product/bq34z100-g1
-  * https://www.ti.com/product/bq78z100
-@@ -502,6 +503,7 @@ static u8
- 		[BQ27XXX_REG_AP] = 0x22,
- 		BQ27XXX_DM_REG_ROWS,
- 	},
-+#define bq27z746_regs bq27z561_regs
- 	bq28z610_regs[BQ27XXX_REG_MAX] = {
- 		[BQ27XXX_REG_CTRL] = 0x00,
- 		[BQ27XXX_REG_TEMP] = 0x06,
-@@ -837,6 +839,8 @@ static enum power_supply_property bq27z561_props[] = {
- 	POWER_SUPPLY_PROP_MANUFACTURER,
- };
- 
-+#define bq27z746_props bq27z561_props
+diff --git a/drivers/acpi/dock.c b/drivers/acpi/dock.c
+index d7f3a8912e6a1..24c5813ca2913 100644
+--- a/drivers/acpi/dock.c
++++ b/drivers/acpi/dock.c
+@@ -445,6 +445,15 @@ int dock_notify(struct acpi_device *adev, u32 event)
+ 				break;
+ 			}
+ 			hotplug_dock_devices(ds, event);
++			/*
++			 * The dock platform device already exists when an empty battery
++			 * bay becomes occupied, but its driver may not have bound while
++			 * the battery was absent.  Retry after the ACPI scan updates its
++			 * status, since the scan only attaches the ACPI device.
++			 */
++			if (ds->flags & DOCK_IS_BAT)
++				device_initial_probe(&ds->dock_device->dev);
 +
- static enum power_supply_property bq28z610_props[] = {
- 	POWER_SUPPLY_PROP_STATUS,
- 	POWER_SUPPLY_PROP_PRESENT,
-@@ -995,6 +999,7 @@ static struct bq27xxx_dm_reg bq27621_dm_regs[] = {
- #endif
- 
- #define bq27z561_dm_regs NULL
-+#define bq27z746_dm_regs NULL
- #define bq28z610_dm_regs NULL
- #define bq34z100_dm_regs NULL
- #define bq78z100_dm_regs NULL
-@@ -1053,6 +1058,7 @@ static struct {
- 	[BQ27441]   = BQ27XXX_DATA(bq27441,   0x80008000, BQ27XXX_O_UTOT | BQ27XXX_O_CFGUP | BQ27XXX_O_RAM),
- 	[BQ27621]   = BQ27XXX_DATA(bq27621,   0x80008000, BQ27XXX_O_UTOT | BQ27XXX_O_CFGUP | BQ27XXX_O_RAM),
- 	[BQ27Z561]  = BQ27XXX_DATA(bq27z561,  0         , BQ27Z561_O_BITS),
-+	[BQ27Z746]  = BQ27XXX_DATA(bq27z746,  0         , BQ27Z561_O_BITS),
- 	[BQ28Z610]  = BQ27XXX_DATA(bq28z610,  0         , BQ27Z561_O_BITS),
- 	[BQ34Z100]  = BQ27XXX_DATA(bq34z100,  0         , BQ27XXX_O_OTDC | BQ27XXX_O_SOC_SI | \
- 							  BQ27XXX_O_HAS_CI | BQ27XXX_O_MUL_CHEM),
-diff --git a/drivers/power/supply/bq27xxx_battery_i2c.c b/drivers/power/supply/bq27xxx_battery_i2c.c
-index c4e7a9521d086..2a6b4534cb28a 100644
---- a/drivers/power/supply/bq27xxx_battery_i2c.c
-+++ b/drivers/power/supply/bq27xxx_battery_i2c.c
-@@ -253,6 +253,7 @@ static const struct i2c_device_id bq27xxx_i2c_id_table[] = {
- 	{ .name = "bq27441", .driver_data = BQ27441 },
- 	{ .name = "bq27621", .driver_data = BQ27621 },
- 	{ .name = "bq27z561", .driver_data = BQ27Z561 },
-+	{ .name = "bq27z746", .driver_data = BQ27Z746 },
- 	{ .name = "bq28z610", .driver_data = BQ28Z610 },
- 	{ .name = "bq34z100", .driver_data = BQ34Z100 },
- 	{ .name = "bq78z100", .driver_data = BQ78Z100 },
-@@ -290,6 +291,7 @@ static const struct of_device_id bq27xxx_battery_i2c_of_match_table[] = {
- 	{ .compatible = "ti,bq27441" },
- 	{ .compatible = "ti,bq27621" },
- 	{ .compatible = "ti,bq27z561" },
-+	{ .compatible = "ti,bq27z746" },
- 	{ .compatible = "ti,bq28z610" },
- 	{ .compatible = "ti,bq34z100" },
- 	{ .compatible = "ti,bq78z100" },
-diff --git a/include/linux/power/bq27xxx_battery.h b/include/linux/power/bq27xxx_battery.h
-index d56e1276aafe5..0b833c4bb5839 100644
---- a/include/linux/power/bq27xxx_battery.h
-+++ b/include/linux/power/bq27xxx_battery.h
-@@ -33,6 +33,7 @@ enum bq27xxx_chip {
- 	BQ27441,
- 	BQ27621,
- 	BQ27Z561,
-+	BQ27Z746,
- 	BQ28Z610,
- 	BQ34Z100,
- 	BQ78Z100,
+ 			complete_dock(ds);
+ 			dock_event(ds, event, DOCK_EVENT);
+ 			acpi_evaluate_lck(ds->handle, 1);
 -- 
 2.53.0
 
