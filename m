@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873529;
-	b=1Srrd8zNWSuSjQoooPLdfKq8wKSP1RLpOwoEO8krUSl5WeDNQVk3HDRBRK/ZNkZZYI2t
-	 Ncao/AoA+tL7+PfSfZ5FlnZLzwGgVbue79077wp/ahsJLWGUrkS3a7QG7auWVb0kLtpAO
-	 WI1u+SaCXKOxpJfIIxn6/GuKnO4QaKRTDBWjyFdU2wTle4oeE9FRJ/CmLxuYC8Lhix6Tn
-	 3zPdkxrHEzK7RSN+t54voKf2pyiTksUFc0W6QkVujf72F9skIyVG14W7pkaAWt3H+VSY/
-	 hV42AAxzLnQCL8EjGNcppxENHzoUPJO/uSzLTi0+EG+gNuhhCFt8BalB4wqhkecYzhQ==
+	t=1797873531;
+	b=lrmXRYNIo/I42WVFXCgxEe1a9cUDgiobY4tDv5SSvQWprskJ9Z56T2AC8Mn6ePRSND7N
+	 Cz/v0Od7IksWds/E21X79KA7IFyVdLu5GMeKQQPMNXMKowIafaywPbxuHuM+MY3XmaOkX
+	 UNLODTmJg9Esqm0unkFxBYXLsG1i0f1+fUjAON1gB8TEH2dPQqhwVKL7M9qpDS327AFgi
+	 311s1EIa5gmPjl9cBAwu+18v86QCWcaqWNHjZAhFdOMzZTJqx4a+ZBRF/WYeKt+f2xngx
+	 vbaZS8rEDMAxlkzryHlJ9tEUBpYzO1hQBLHJ8S9AQsoKIfN+bozzUSYr4rZ0P1WlppA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873529;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873531;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ansKNDu5vYTiujuIv+f8g0nhgtdQi9CeLPJlKsMAw5E=;
-	b=4Y22X5hDqyjYVlevfC+0bGv8iKXrtaQtIzm4+DO4W3UWM0jDH/L7fyvpSWUmyOqztttC
-	 R9gfTvzO1uOvak16oTmfG7mf7Ktc/nVET2vvKIGjG/p221l1HoVVA+XGJMyZxNXfkePmq
-	 SmXL/Ci1S+Y6xvuSB0uDbtbqW764rV10PuOLA0VLSt3qFLIUKLg517eNvD7Om1zLawkU0
-	 mUpB0S1s6ovOkxiMT2oiJ5wxNCQkGUXmujCjp14hkATc2teGvVSU8WAV1APHCLT6rw+4R
-	 dyPL/JJuxBx31ALMI8XqEQN28YDTFgeNMc1LEAVnM8++5n6BEZGb0XYk2lxqdtOYsTQ==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=LMq7Za5yWliEZbjja3fse7QI3mPx9szZU6Ada0/I1TI=;
+	b=XsSqWxcDSsd+vVpRd5QO0J7PoKSBW42qHuxT1/06bx1ihSsAETJM86fO9JNB0Wq+sG9M
+	 VoCGDIV9OSnBf7Vv8f0UARN33chlyUpiZ4Hx1UXJLBfTdaHZylutc0f1bvJT8FfdVpdLD
+	 isls6CERNXHBJZW57gbYPM6vNbL7ZohmZMDvJI8Fpn2a32st8sLcqlH0RhP5kWn7jWher
+	 yTKQlHA11eIOlVA1fozo4eiUoAt/uzJ8ya4xTeh+vsC5rdBJAOZ3pjQ6KBqapegar5oxN
+	 frgbE0AQTmXUPS55rxrEcaMVjmverSj8b/LO/LmA7AP1hcLIUWT6SfSlXzUirhLBZFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AqS86w7G;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OKD0Z8Er;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E6336074F8A;
-	Mon, 21 Dec 2026 17:18:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09F4B607541B;
+	Mon, 21 Dec 2026 17:18:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AqS86w7G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D81231F000DC;
-	Mon, 21 Dec 2026 17:18:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OKD0Z8Er
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E01301F000D9;
+	Mon, 21 Dec 2026 17:18:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873528;
-	bh=ansKNDu5vYTiujuIv+f8g0nhgtdQi9CeLPJlKsMAw5E=;
+	s=k20260515; t=1797873530;
+	bh=LMq7Za5yWliEZbjja3fse7QI3mPx9szZU6Ada0/I1TI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AqS86w7G/DU+CUHFl7rR73k35dYKOmp0baG1TgN0KJWa85dEvjuBcWj6oyWo6FMRc
-	 3mgxpnk6oDU69DXiQDS6E6OWhul7BmJuFev7L0YWQRi88CD7PYJY7TRJQNfsoIaEX+
-	 h0/PDiSWz6H975KVSafU/BguodZuX6bFFLREgDcyxvrYm0/rLR7iKbh1Y6a7Hjhz3K
-	 05ZVSigwF9ZHxAs7pfleDTEmVe0N0bzaxJS+fbtYyc1pk+aB3UoyAlucql8Ec8r10f
-	 ADQq6MlfGmu/K6ldvV7oSVcBwiD99y94sVbp/eLsY3UHrvkTp6oi3PNkoDhysEKbBq
-	 MPbiro1Dmhxeg==
+	b=OKD0Z8Er8RGgzChbsEzRH5e8B/sycL78DUA79fdHYRJkaTAPw5LGHtVPU494zaZ6O
+	 8vAVXlYJot5WTy4L9GEM+STSlvFuhAAvNb8Hk5OBjHXCYMZUXQE+cauQdawZnWeoCP
+	 R0fwjXxvaUPwMjqdHUc2CeffInBYc509xadwsQEnaWAFbVu+BVfHvEn4XiChJ3VLxy
+	 Eu6jsxVl8Sbp2INxJv3m6E+mfa/NqsKOWwndY4EXDgTY01unyGqo/5aPM3VIfIO5Il
+	 +t+fWU2cODTmgEwbrfzW+5u7hWiOI5XgEVBL06UO3ztxofk6wPPuJ0Wgt6bxEvy2nO
+	 26xU18y3pr6SQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alex Williamson <alex.williamson@nvidia.com>,
-	David Matlack <dmatlack@google.com>,
-	Alex Williamson <alex@shazbot.org>,
+Cc: =?UTF-8?q?Ignacio=20Mart=C3=ADn=20Arano?= <arano.ignacio@gmail.com>,
+	Jiri Kosina <jkosina@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
+	jikos@kernel.org,
+	benjamin.tissoires@redhat.com,
+	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] vfio: selftests: Extend mix_and_match timeout to 90s
-Date: Mon, 21 Dec 2026 11:51:34 -0500
-Message-ID: <20261221171316.1184659-179-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] HID: apple: Add "F108Pro Dongle" to the list of non-apple keyboards
+Date: Mon, 21 Dec 2026 11:51:35 -0500
+Message-ID: <20261221171316.1184659-180-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,334 +65,279 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Alex Williamson <alex.williamson@nvidia.com>
+From: Ignacio Martín Arano <arano.ignacio@gmail.com>
 
-[ Upstream commit 24acae9894b96624a69f07b708d58e591d11df98 ]
+[ Upstream commit 994baf0611c267040f9332358fc07237c16cd778 ]
 
-Systems with firmware first error handling can see heavy SMM load
-as a result of the mix_and_match induced IOMMU errors.  For devices
-like igb that get wedged on these errors, the resulting FLR is delayed
-waiting for the transaction pending register to clear, which never
-occurs.  However, due to the background SMM, the backoff delays in
-PCI code wildly exceed their timeouts.  As a result, the whole test
-can report failure.
+The 2.4 GHz dongle of the AULA F108 Pro keyboard reports itself as
+"Apple, Inc. Aluminium Keyboard (ANSI)" (05ac:024f), so hid-apple binds
+to it and, with the default fnmode, maps F1-F12 to their media
+functions. The keyboard has no Fn key visible to the host (Fn is
+handled in firmware), so the function keys become unreachable.
 
-Extend the mix_and_match timeout to a value shown to complete reliably
-on such systems, with ~2x margin.
+Add its product string to the list of non-Apple keyboards so that
+fnmode=3 resolves to fkeysfirst, like it already does for the SONiX
+keyboards sharing the same VID/PID.
 
-Assisted-by: LLM
-Reviewed-by: David Matlack <dmatlack@google.com>
-Signed-off-by: Alex Williamson <alex.williamson@nvidia.com>
-Link: https://lore.kernel.org/r/20260911170429.1642480-4-alex.williamson@nvidia.com
-Signed-off-by: Alex Williamson <alex@shazbot.org>
+Signed-off-by: Ignacio Martín Arano <arano.ignacio@gmail.com>
+Signed-off-by: Jiri Kosina <jkosina@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-For the checked-out **Linux v7.3.6** tree (`1a0388846138`), the
-30-second deadline can kill a passing `mix_and_match` selftest. Alex
-Williamson observed the test take about **45 seconds** on physical Intel
-82576 hardware and reported that killing it caused subsequent tests to
-fail while device release was still pending. Commit `24acae9894b9` gives
-that test 90 seconds. The patch applies cleanly, and I built the patched
-binary against this checkout. [Hardware report](https://lore.kernel.org/
-r/20260911170429.1642480-1-alex.williamson@nvidia.com) · [Local
-test](/home/sasha/linux-
-cve/tools/testing/selftests/vfio/vfio_pci_driver_test.c:193)
-
-There are **two independent deadlines**. This commit fixes the deadline
-inside the binary and has standalone value when the binary runs
-directly. The default kselftest runner also limits the *whole binary* to
-45 seconds. For affected systems to complete the suite through that
-runner, the companion fix `e281aa76bc228` or an equivalent runner
-timeout override is also needed. [Local runner](/home/sasha/linux-
-cve/tools/testing/selftests/kselftest/runner.sh:21) · [Companion patch](
-https://lore.kernel.org/r/20260911170429.1642480-5-
-alex.williamson@nvidia.com)
-
-## Verification
+**Backport `994baf0611c2` to the checked-out v7.3.6 tree.** The AULA
+F108 Pro dongle shares an Apple USB ID, and the local driver translates
+all twelve function keys when the host sees no Fn press. The one-line
+quirk applies cleanly. A before-and-after test of the local driver logic
+confirmed that it restores F1–F12 in automatic mode while preserving the
+tested Apple, SONiX, and explicit-mode behavior. [Upstream commit](https
+://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux.git/+
+/994baf0611c267040f9332358fc07237c16cd778)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | A path-limited search of `origin/master` located
-`24acae9894b96624a69f07b708d58e591d11df98`. Subsystem `vfio:
-selftests:`. Action `Extend`. The claimed intent is to give
-`mix_and_match` 90 seconds to complete. |
-| 1.2 Tags | `git show` reported `Assisted-by: LLM`, `Reviewed-by: David
-Matlack <dmatlack@google.com>`, `Signed-off-by: Alex Williamson
-<alex.williamson@nvidia.com>`, the `Link:` below, and `Signed-off-by:
-Alex Williamson <alex@shazbot.org>`. There are no `Fixes:`, `Reported-
-by:`, `Tested-by:`, `Acked-by:`, or stable `Cc:` trailers. [Commit’s
-Link trailer](https://lore.kernel.org/r/20260911170429.1642480-4-
-alex.williamson@nvidia.com) |
-| 1.3 Body | The author reports that intentional IOMMU faults on a
-firmware-first system produce heavy System Management Mode activity. On
-`igb`, a wedged device keeps the transaction-pending bit asserted, and
-the waits before function-level reset take much longer than their
-nominal delays. The symptom is a false test failure. The author reports
-reliable completion at 90 seconds with about twofold margin. The message
-gives no affected kernel version. |
-| 1.4 Hidden fix | The subject describes a timeout adjustment. The
-concrete bug is that the harness terminates an otherwise passing test.
-The cover letter documents both the observed duration and the subsequent
-failures. [Series cover letter](https://lore.kernel.org/r/20260911170429
-.1642480-1-alex.williamson@nvidia.com) |
+- **1.1 Record:** `HID: apple:`, verb `Add`. The patch identifies the
+  F108 Pro receiver by name so the driver chooses the correct default
+  function-key mapping.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Ignacio
+  Martín Arano <arano.ignacio@gmail.com>` and `Signed-off-by: Jiri
+  Kosina <jkosina@suse.com>`. There are no other trailers.
+- **1.3 Record:** The author reports that the 2.4 GHz receiver presents
+  USB ID `05ac:024f`, which binds to `hid-apple`. The keyboard handles
+  Fn in firmware. With the default mapping, ordinary F-key presses
+  become brightness, media, or other special-key events, and the user
+  cannot obtain F1–F12. The message gives no affected-version range.
+- **1.4 Record:** The subject describes a table addition. Its purpose is
+  to restore a whole row of existing keys on supported hardware.
+  [Original submission](https://lore.kernel.org/linux-
+  input/20261023004419.53935-1-arano.ignacio@gmail.com/)
 
-### Phase 2 — Diff and behavior
+### Phase 2 — Diff and correctness
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `git show --numstat` and the full diff show one hunk,
-**+1/−1**, in `tools/testing/selftests/vfio/vfio_pci_driver_test.c`. It
-changes the declaration of `mix_and_match`. The `send_msi` name in the
-hunk header is surrounding context. |
-| 2.2 Before and after | `TEST_F` passes `TEST_TIMEOUT_DEFAULT`, defined
-as 30. `TEST_F_TIMEOUT(..., 90)` passes 90 to the same implementation.
-The harness polls for child completion using that value in seconds. On
-expiry it kills the test process group and records `KSFT_FAIL`. [Fixture
-macros](/home/sasha/linux-
-cve/tools/testing/selftests/kselftest_harness.h:397) · [Timeout
-handling](/home/sasha/linux-
-cve/tools/testing/selftests/kselftest_harness.h:974) |
-| 2.3 Mechanism | This is a selftest correctness bug. Ten iterations
-each exercise an unmapped DMA source. On the reported hardware, repeated
-recovery can consume the old deadline before the test finishes its
-checks. [Test loop](/home/sasha/linux-
-cve/tools/testing/selftests/vfio/vfio_pci_driver_test.c:198) · [Hardware
-report](https://lore.kernel.org/r/20260911170429.1642480-1-
-alex.williamson@nvidia.com) |
-| 2.4 Quality and risk | The diff preserves every assertion and changes
-only this case’s deadline. A genuinely stuck invocation can take 60
-additional seconds to report failure at the inner deadline. A passing
-invocation returns as soon as its child finishes. |
+- **2.1 Record:** `drivers/hid/hid-apple.c` changes by **+1/−0**. The
+  only edit is an initializer in `non_apple_keyboards[]`. No function
+  changes.
+- **2.2 Record:** Before the patch, `F108Pro Dongle` misses every table
+  entry. Afterward, input configuration sets `APPLE_IS_NON_APPLE`. For
+  this USB ID, automatic `fnmode=3` then resolves to mode 2 instead of
+  mode 1.
+- **2.3 Record:** This is a hardware-identification quirk. With Fn
+  translation active and no Fn press reported, mode 1 translates an
+  F-key press to its special function. Mode 2 passes the F-key through.
+  [Mode selection](/home/sasha/linux-cve/drivers/hid/hid-apple.c:438) ·
+  [Translation decision](/home/sasha/linux-cve/drivers/hid/hid-
+  apple.c:545)
+- **2.4 Record:** The fix reuses the existing matcher and event logic.
+  The concrete regression risk is name overlap: the driver compares a
+  **prefix**, so another `hid-apple` device whose name starts with
+  `F108Pro Dongle` would also receive the quirk. Sharing `05ac:024f`
+  alone is insufficient. [Name matcher](/home/sasha/linux-
+  cve/drivers/hid/hid-apple.c:378)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `git blame -L 190,201` attributes the declaration to David
-Matlack’s `fded8da4bc38d`, which introduced the test. Ancestry checks
-place it after v6.17 and in v6.18-rc1, v6.18, and local `HEAD`. The
-specifically reported Intel 82576 selftest driver arrived separately in
-`1583ef1175ba5`, after v7.2 and by v7.3-rc1. It is an ancestor of this
-checkout. |
-| 3.2 Introducing commit | There is no `Fixes:` target to follow. I
-inspected the blame-identified commit and the local file history.
-`159f1b216447f` made MSI checks conditional, and `df34ecc525264` added
-DMA copy chunking. The local declaration still uses the default timeout.
-|
-| 3.3 File history | Path-limited logs at `HEAD` and at the candidate
-show that the upstream parent and local `HEAD` have the **same complete
-test-file blob**, `761bf117d624f8b5de6ca6d9f4662b68955e649f`. No
-intervening test-file change needs to be ported. |
-| 3.4 Author and reviewer | `MAINTAINERS` names Alex Williamson as VFIO
-maintainer and David Matlack as VFIO selftests maintainer. Author-
-filtered history also shows Williamson’s earlier interrupt re-enable
-helpers, `aabaf84560e07`. Matlack both introduced the test and reviewed
-this change. [VFIO entry](/home/sasha/linux-cve/MAINTAINERS:28654) ·
-[Selftests entry](/home/sasha/linux-cve/MAINTAINERS:28739) |
-| 3.5 Dependencies | A path-limited `mix_and_match` history search and
-inspection of the local harness found no missing code prerequisite.
-Patch 4 addresses a separate, enclosing timeout. It is a companion for
-default-runner coverage. |
+- **3.1 Record:** Blame and release-tag ancestry date the USB ID binding
+  to `4a4c879904aa` in v3.1, automatic mode to `fa33382c7f74` in v5.19,
+  and the general non-Apple name table to `a0a05054583f` in v6.0. All
+  three are ancestors of local `HEAD`. These dates establish the
+  mechanism’s history. The first release on which someone used this
+  specific dongle is unknown.
+- **3.2 Record:** There is no `Fixes:` target to follow.
+- **3.3 Record:** Local history contains equivalent entries for the
+  SONiX KN85 (`7273acfd0aef`), EPOMAKER TH87 (`7c698de0dc5d`), and
+  Endorfy Thock (`d1637ff7848a`). The AULA edit is standalone.
+- **3.4 Record:** The author-filtered HID history through the candidate
+  returned only this patch for Arano’s email. `MAINTAINERS` lists
+  committer Jiri Kosina as a HID maintainer. [Maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:11598)
+- **3.5 Record:** The local tree has the name matcher, quirk bit, and
+  mode-selection branch. The intervening upstream GANSS and T2 changes
+  are unnecessary for this hunk.
 
-### Phase 4 — Mailing lists and external reports
+### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig -c 24acae9894b9` matched patch
-3/4 by patch ID. `b4 dig -a` found v1 on September 1 and v2 on September
-11, 2026. I retrieved both threads and verified that v1, v2, and the
-commit have identical patch IDs. Matlack requested the conventional
-subject prefix and supplied his review. V2 incorporated it. No technical
-objection to this timeout appeared in the retrieved discussion. [V1
-review](https://lore.kernel.org/r/aqHSuljynlgmVxmN@google.com) · [V2 sub
-mission](https://lore.kernel.org/r/20260911170429.1642480-4-
-alex.williamson@nvidia.com) |
-| 4.2 Recipients | `b4 dig -w` identified Williamson, Matlack, Jason
-Gunthorpe, Kevin Tian, Yi Liu, `kvm@vger.kernel.org`, and `linux-
-kernel@vger.kernel.org`. Matlack is the reviewer recorded for this
-patch. |
-| 4.3 Bug report | The first-hand report is Williamson’s cover letter.
-It describes about 45 seconds for the slowest observed `mix_and_match`
-and cascading failures after forced termination. There is no separate
-bug tracker or sanitizer report in the commit. The number of other
-affected users is unverified. [Original report](https://lore.kernel.org/
-r/20260911170429.1642480-1-alex.williamson@nvidia.com) |
-| 4.4 Series | V2 patches 1 and 2 concern VFIO cdev second-open handling
-and its test. Patch 3 changes the inner deadline. Patch 4 sets the VFIO
-runner deadline to 600 seconds after an observed worst case of about 450
-seconds for the **whole binary**. The 450-second figure is distinct from
-the 45-second measurement for this case. [Runner patch and measurements]
-(https://lore.kernel.org/r/20260911170429.1642480-5-
-alex.williamson@nvidia.com) |
-| 4.5 Stable discussion | Direct web access to lore failed. `b4`
-recovered the original discussions, and archive searches for the subject
-and for `mix_and_match` with `SMM` returned no stable-list match. I
-found no stable nomination or objection in the retrieved messages. This
-does not establish that no discussion exists elsewhere. |
+- **4.1 Record:** `b4 dig` matched the original submission by patch ID.
+  `-a` found one revision, v1. The saved thread contains the patch and
+  Kosina’s acceptance reply. It contains no objection, requested
+  revision, test result, or stable nomination. [Discussion
+  thread](https://lore-kernel.gnuweeb.org/linux-
+  input/oo5oq66r-7r2q-qp3n-r834-q53388q09o13%40xreary.bet/T/)
+- **4.2 Record:** `b4 dig -w` identified HID maintainers Jiri Kosina and
+  Benjamin Tissoires, the `linux-input` and `linux-kernel` lists, and
+  the author. Kosina replied. The thread records no review from
+  Tissoires.
+- **4.3 Record:** The submission describes the symptom directly. A
+  separate firsthand account includes kernel logs showing the exact HID
+  name `F108Pro Dongle`, ID `05AC:024F`, and Apple driver binding. It
+  also reports F-row problems. Those logs corroborate the identity used
+  by the patch. The number of affected users is unknown. [Device report
+  and logs](https://dumpthecore.com/blog/reverse-engineering-
+  aula-f108pro-linux-fkeys/)
+- **4.4 Record:** The submission is a single unnumbered patch. The
+  thread and revision search identified no companion patch.
+- **4.5 Record:** The searchable stable-list mirror returned no results
+  for `F108Pro`. Direct access to lore returned HTTP 403, so the thread
+  findings use the `b4` mbox and the archive mirror.
 
 ### Phase 5 — Code semantics and reachability
 
-| Step | Record: |
-|---|---|
-| 5.1 Changed function | Semcode was unavailable. The diff and fixture
-macro definitions identify the generated
-`vfio_pci_driver_test_mix_and_match` test. Only its registration timeout
-changes. |
-| 5.2 Callers | Source inspection traced `main()` → `test_harness_run()`
-→ `__run_test()` → registered fixture wrapper → `mix_and_match`. This
-executes in a userspace selftest child, once for each enabled fixture
-variant. [Test entry point](/home/sasha/linux-
-cve/tools/testing/selftests/vfio/vfio_pci_driver_test.c:268) · [Harness
-dispatch](/home/sasha/linux-
-cve/tools/testing/selftests/kselftest_harness.h:1198) |
-| 5.3 Callees | The loop checks a valid DMA copy and its contents,
-attempts a copy from an unmapped IOVA, and checks MSI delivery when
-supported. The copy helper dispatches to the device driver. In the `igb`
-implementation, failure to complete leads to
-`igb_error_reset_and_reinit()` and a VFIO device reset. [DMA
-helper](/home/sasha/linux-
-cve/tools/testing/selftests/vfio/lib/vfio_pci_driver.c:110) · [`igb`
-recovery](/home/sasha/linux-
-cve/tools/testing/selftests/vfio/lib/drivers/igb/igb.c:504) |
-| 5.4 Reachability | The test accepts a PCI device address and checks
-for a supported selftest driver. I traced the reset ioctl to
-`pci_try_reset_function()`. In the PCIe FLR path, the kernel checks the
-transaction-pending bit before reset. The local backoff requests sleeps
-of 100, 200, and 400 ms. The additional wall-clock delay under firmware
-load is the author’s hardware observation. [VFIO
-reset](/home/sasha/linux-cve/drivers/vfio/pci/vfio_pci_core.c:1301) ·
-[PCI backoff](/home/sasha/linux-cve/drivers/pci/pci.c:874) ·
-[FLR](/home/sasha/linux-cve/drivers/pci/pci.c:4441) |
-| 5.5 Similar patterns | A VFIO-scoped `git grep` found an existing use
-of the same macro in the adjacent `memcpy_storm` test, which specifies
-60 seconds. [Sibling test](/home/sasha/linux-
-cve/tools/testing/selftests/vfio/vfio_pci_driver_test.c:223) |
+- **5.1 Record:** The changed object is `non_apple_keyboards[]`. Its
+  sole direct consumer is `apple_is_non_apple_keyboard()`.
+- **5.2 Record:** `apple_input_configured()` calls the matcher during
+  HID input setup. On the event path, HID core calls `apple_event()`,
+  which calls `hidinput_apple_event()` when `APPLE_HAS_FN` is active.
+  [Configuration callback](/home/sasha/linux-cve/drivers/hid/hid-
+  apple.c:765) · [Event callback](/home/sasha/linux-cve/drivers/hid/hid-
+  apple.c:616)
+- **5.3 Record:** The matcher uses `strncmp()` on `hdev->name`. The
+  event handler uses `apple_find_translation()` and emits a changed key
+  through `input_event_with_scancode()`. An untranslated key proceeds
+  through normal HID input processing. [HID event
+  dispatch](/home/sasha/linux-cve/drivers/hid/hid-core.c:1562)
+- **5.4 Record:** An ordinary physical keypress reaches this code
+  through USB HID report processing. One distinction matters: the driver
+  clears `APPLE_HAS_FN` on interfaces whose descriptor lacks a
+  recognized Fn usage. The fix affects interfaces that retain
+  translation but receive no Fn press. The device logs show that only
+  some interfaces reported the missing-usage diagnostic. [Fn
+  detection](/home/sasha/linux-cve/drivers/hid/hid-apple.c:726) ·
+  [Device logs](https://dumpthecore.com/blog/reverse-engineering-
+  aula-f108pro-linux-fkeys/)
+- **5.5 Record:** The existing SONiX entries use the same name table and
+  mode-selection path. [Local quirk table](/home/sasha/linux-
+  cve/drivers/hid/hid-apple.c:359)
 
-### Phase 6 — Applicability to the checkout
+### Phase 6 — Applicability to this checkout
 
-| Step | Record: |
-|---|---|
-| 6.1 Local tree and bug | `git describe HEAD` returned `v7.3.6`, the
-Makefile reports `7.3.6`, and `HEAD` is `1a0388846138`. The local file
-contains the 30-second declaration, the ten-iteration loop, and the
-relevant `igb` recovery implementation. |
-| 6.2 Backport difficulty | `git apply --check --verbose` passed without
-adjustment. I compiled and linked the patched x86-64 selftest with the
-local VFIO library. The first link-target build exposed a stale exported
-`vfio.h`; exporting this checkout’s UAPI header to a temporary directory
-resolved it. Disassembly confirmed the built test registers `0x5a` (90).
-There is no VFIO device node here. Running without a device returned
-`KSFT_SKIP` (4), so the hardware timing was not independently
-reproduced. |
-| 6.3 Related fixes | File history, a path-limited timeout search, and
-the local declaration show no equivalent inner-timeout fix. `git ls-
-tree` found no VFIO `settings` file at `HEAD`, and the companion
-`e281aa76bc228` is not an ancestor. The local runner therefore defaults
-to 45 seconds unless overridden. [Runner settings and
-override](/home/sasha/linux-
-cve/tools/testing/selftests/kselftest/runner.sh:84) |
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
+  `1a0388846138`. This checkout binds the reported USB ID with
+  `APPLE_HAS_FN` and lacks the AULA name. [USB ID
+  entry](/home/sasha/linux-cve/drivers/hid/hid-apple.c:1072)
+- **6.2 Record:** `git apply --check --verbose` passed against the local
+  file. Applying the upstream diff to a temporary copy of that file also
+  succeeded. No backport adjustment is needed.
+- **6.3 Record:** A local HID source search and a path-limited driver-
+  history search found no AULA-specific alternative fix. The before-
+  patch test confirmed the incorrect automatic mapping.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL in runtime scope.** The only changed
-file builds into a userspace VFIO hardware selftest. Its result matters
-to people validating device assignment and DMA recovery. [VFIO selftest
-build target](/home/sasha/linux-
-cve/tools/testing/selftests/vfio/Makefile:14) |
-| 7.2 Activity | The last 20 local commits under
-`tools/testing/selftests/vfio` show active development, including the
-82576 driver, reset retries, DMA chunking, and build fixes. The reported
-hardware path is present in this tree. |
+- **7.1 Record:** **PERIPHERAL.** The affected code is the Apple HID
+  keyboard driver, built under `CONFIG_HID_APPLE`.
+  [Kconfig](/home/sasha/linux-cve/drivers/hid/Kconfig:138) · [Build
+  rule](/home/sasha/linux-cve/drivers/hid/Makefile:31)
+- **7.2 Record:** HID is actively maintained. The latest 20 local
+  `drivers/hid/` commits include driver fixes and device support. The
+  Apple driver’s own history contains several comparable model-specific
+  quirks.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Hardware- and test-specific. The documented case
-affects people running VFIO PCI driver selftests on a physical `igb`
-device with firmware-first error handling. |
-| 8.2 Trigger | The test must run against an accessible VFIO device, and
-recovery must take long enough to exceed the inner deadline. VFIO
-supports delegated device access for unprivileged users. Frequency
-across systems is unverified. [VFIO access
-documentation](/home/sasha/linux-cve/Documentation/driver-
-api/vfio.rst:159) |
-| 8.3 Severity | **MEDIUM for validation.** The harness reports a false
-failure, and the author observed later tests fail while device release
-was delayed. The evidence establishes a test-suite failure. [Hardware re
-port](https://lore.kernel.org/r/20260911170429.1642480-1-
-alex.williamson@nvidia.com) |
-| 8.4 Trade-off | **Meaningful benefit on affected systems, very low
-regression risk.** The longer deadline lets the existing assertions
-decide the result in the observed 45-second case. The cost is slower
-detection of a genuinely stuck test. The outer runner limitation is
-independently verified. |
+- **8.1 Record:** The documented affected population is users of the
+  AULA F108 Pro through its 2.4 GHz receiver with `hid-apple` active.
+- **8.2 Record:** The trigger is pressing an F-key in default automatic
+  mode on the affected keyboard interface. An ordinary user encounters
+  it during typing. It requires neither administrative access nor
+  special timing.
+- **8.3 Record:** **MEDIUM severity.** Losing all twelve function keys
+  is a substantial input failure for the affected user. In the local
+  test, both press and release events followed the incorrect mapping
+  before the fix.
+- **8.4 Record:** **High benefit for affected users, very low regression
+  risk.** The patch restores all twelve keys automatically. The tests
+  also covered an Apple-name control, a known SONiX name, explicit modes
+  1 and 2, and an interface with Fn translation disabled.
 
 ### Phase 9 — Stable rules and decision
 
-| Step | Record: |
+- **9.1 Record:** The evidence for backporting is the reported hardware
+  failure, corroborating device identity, matching local code,
+  successful before-and-after test, and clean application. The residual
+  concerns are prefix overlap and the lack of an end-to-end test on
+  physical hardware.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:10)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | Compiled local configuration
+and event logic passed before-and-after tests for all twelve keys. |
+| Real user-visible bug | **PASS** | The submission reports inaccessible
+F-keys, and device logs corroborate the driver binding and name. |
+| Important issue | **PASS** | Loss of a full function row qualifies
+under the documented hardware-quirk rule. |
+| Small and contained | **PASS** | One initializer in one driver, +1/−0.
+|
+| No new feature or API | **PASS** | The entry selects an existing per-
+device behavior. |
+| Applies to this tree | **PASS** | The unmodified upstream hunk applies
+to v7.3.6. |
+
+- **9.3 Record:** The applicable exception is a **hardware-specific
+  workaround in an existing driver**.
+- **9.4 Record:** Backport the upstream hunk unchanged to the checked-
+  out tree.
+
+### Verification
+
+| Phase | Actions and results |
 |---|---|
-| 9.1 Evidence | **For:** measured false failure and cascade, affected
-code and hardware support in this checkout, maintainer review, identical
-source preimage, clean application, and successful build. **Against:**
-narrow test-only impact, up to 60 seconds longer to detect a stall, and
-incomplete default-runner coverage on its own. **Unverified:**
-independent hardware timing and prevalence. |
-| 9.2.1 Obviously correct and tested | **PASS.** Both macros use the
-same implementation. The author reports reliable hardware completion
-with the new value. The local build confirms the intended value reaches
-the binary. |
-| 9.2.2 Real bug affecting users | **PASS.** The hardware report
-identifies a passing validation workload that the harness kills
-prematurely. |
-| 9.2.3 Important issue | **PASS.** A false failure that also
-invalidates subsequent test results is significant for stable-kernel
-validation and meets the local rule covering a real problem that bothers
-users. Severity is medium. [Stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15) |
-| 9.2.4 Small and contained | **PASS.** One declaration replaced in one
-selftest, +1/−1. |
-| 9.2.5 No new feature or API | **PASS.** The patch uses an existing
-per-test timeout facility. |
-| 9.2.6 Applies to the local tree | **PASS.** Exact preimage, clean
-application check, successful patched build. |
-| 9.3 Exception | None required. This qualifies on the documented
-selftest failure and the scope of the fix. |
-| 9.4 Decision | Backport `24acae9894b9` to this checkout. Its inner
-deadline is necessary for the measured case even when the runner is
-given sufficient time. |
+| 1 | Located the non-merge commit by subject and driver path. Read its
+full message, author, committer, and two trailers. |
+| 2 | Inspected `git show --numstat` and the complete hunk.
+`checkpatch.pl` reported zero errors and zero warnings. |
+| 3 | Ran line-limited `git blame`, inspected the historical commits,
+checked release and `HEAD` ancestry with `git merge-base --is-ancestor`,
+and searched path-limited file, function, and author history. These
+identified the binding, prerequisites, precedents, and maintainer role
+recorded above. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read both mbox messages,
+checked the stable archive mirror, and inspected the firsthand device
+logs. Direct lore access failed, but the original messages were
+available through `b4`. |
+| 5 | With semcode unavailable, used `git grep`, `rg`, and source reads
+to trace configuration, Fn detection, USB report delivery, event
+translation, and generic input fallback. |
+| 6 | Checked the tag, Makefile version, commit ancestry, local source,
+and file history. Verified clean application against the checkout and
+applied the patch to a temporary copy. |
+| 7 | Read `MAINTAINERS`, Kconfig, the HID Makefile, and the latest 20
+path-limited HID commits. |
+| 8 | Compiled a temporary userspace harness from the local driver’s
+actual table, matcher, configuration callback, and event handlers. After
+correcting a harness include-path error, both builds passed all six
+scenarios. Only the AULA automatic-mode case with active Fn translation
+changed. |
+| 9 | Read the checkout’s stable rules, confirmed the candidate is in
+upstream history, and evaluated the six criteria against the local
+results. **Unverified:** physical-device operation with this patched
+kernel, the first affected AULA release, and the installed population. |
 
 **YES**
 
- tools/testing/selftests/vfio/vfio_pci_driver_test.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/hid/hid-apple.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/tools/testing/selftests/vfio/vfio_pci_driver_test.c b/tools/testing/selftests/vfio/vfio_pci_driver_test.c
-index 761bf117d624f..1d532f944cee9 100644
---- a/tools/testing/selftests/vfio/vfio_pci_driver_test.c
-+++ b/tools/testing/selftests/vfio/vfio_pci_driver_test.c
-@@ -190,7 +190,7 @@ TEST_F(vfio_pci_driver_test, send_msi)
- 	ASSERT_EQ(1, value);
- }
+diff --git a/drivers/hid/hid-apple.c b/drivers/hid/hid-apple.c
+index 75092eea4fd0d..80212fb4c9c15 100644
+--- a/drivers/hid/hid-apple.c
++++ b/drivers/hid/hid-apple.c
+@@ -357,6 +357,7 @@ static const struct apple_key_translation swapped_fn_leftctrl_keys[] = {
+ };
  
--TEST_F(vfio_pci_driver_test, mix_and_match)
-+TEST_F_TIMEOUT(vfio_pci_driver_test, mix_and_match, 90)
- {
- 	u64 value;
- 	int i;
+ static const struct apple_non_apple_keyboard non_apple_keyboards[] = {
++	{ "F108Pro Dongle" },		/* AULA F108 Pro 2.4G dongle */
+ 	{ "SONiX KN85 Keyboard" },
+ 	{ "SONiX USB DEVICE" },
+ 	{ "SONiX AK870 PRO" },
 -- 
 2.53.0
 
