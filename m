@@ -1,58 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873933;
-	b=hzeYRf+Zw3n4PDP/w778es4znRO7Zxzhqb+ZMfOk1MhHY7veUrpIKVD6xDCzi2yo4PBv
-	 dhcfmBmjaC6UxEl4rGoW5H54aDaZyicB2/QtHKr2W+EGfBh3Ou2mr7RsUw6krYbHHpuhn
-	 kmEH4kDIMD9FhuKNgx4iiGaUh8X4zU/TlwGvkun5PUQegAxKtiMKiwIwGNx4mKng0XhL/
-	 SKKu1zvf7x0S8CU8WF059pPDcd2qxamUkj0xTN+2asmu9tRWySQ7fF+meNhlcwgafOf6X
-	 O4f6BRi9xVn7DukegLZPwxPP46IobXHRFee+/nVyDkq/+QnYiZfuOG1H8WnAOAGLY6Q==
+	t=1797873935;
+	b=sFaLCN5mEOFoq8DzU7K/HupRtGkZD2G1BeWJ2GcTm8FU6/gdt+Q2CthdpilMk8vV4kJ0
+	 lhggr9IMYJvl2eaQVd9sxuZkZ73EGSVlcFlD4P9At+Ofo37yJhoTO6U0HW5dP+e7fVc66
+	 VwiPzFV0u8KdcjKUrLd4IGfhhX9VY3NKCtofTXARinwyMsYJ/Ctwgs80nV63YfBD3o3jo
+	 /xb+96rWA7LcX7CBdFg3lgSdzKmSHEYWHvA2Suxgbxcjhtq/IyFsN0LhCj3x043hdmiNi
+	 6DmS/rUY126GYmSXawH6AToSSngKl/6DLTKqtSOgVo8xRYj2k5rjP7siTbf2yLl8ytw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873933;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873935;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=BS3fvwgQGNpENWA+MCsc6+7yrattAnQWzUzzZYXplEk=;
-	b=DxI1A5cN6LFDaDXdZciAkcQF6humLfYpW3zBIrb6ajxm3XnNbNoqw/71Rx20uMmEBaXl
-	 h1A32SEkumCUnNh5v29KaTUAJ7r3f1gjoZUneEfTtOYY4XJE10Im/NMfF4BpBZho93RIa
-	 tC3+hWyqVQCnj+nuL4R7VGKm1EPj48Q3/KaB7Q1ZGki17CW4OaCg0aZmtiiTKvnElA1jk
-	 LA+PfPOzQfZaoXifN4W2DCg3xmRk+YqeQzO/KcMd63Of+yIy3sNLlksikW06wdhvgsu+k
-	 YsWh7XIKz7hf3C2dKoqKfCVd3tirot8glkoM/WAklpW5aYCVL7KPQb8ARGjnGjYE+hw==
+	bh=Afg3XkCFo0pc32Wr846KxRyv5G23uKTN8HeqmHysyY4=;
+	b=NyAtilrdfukIRGXjkYsDlXC5zM0nxLf1BU4vqcUv82OSDVWWR48eNJBxxx10ZU36E+4U
+	 C289IuEIw0laN9FLGFIx25xa0B1qyoXUIzkybgvcJePjMd/fg7hURvAmPxT0XgtxjOZsO
+	 xUpWfBZKv/If0aumHvUPsq6KBoGkTzQLKIbNrd0PRMiRBOpq9YbTbe+NdelB0QEyjz0PL
+	 UioMO6y+e+JkHcsfxIaw/oyjdrgyJYmktJuMSCyZ++7OcNAorxMYmpx7Rzs2rOrr4Q24D
+	 LcZTGGKFmDPD6ecOlk2Rn5pFd4HlZR1sSq0dm0d2kz2iaoosu4/2aw+TqY566xotNkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M2UCpB6o;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T3TtYnXx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D310C60894DA;
-	Mon, 21 Dec 2026 17:25:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 335D6608A22A;
+	Mon, 21 Dec 2026 17:25:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M2UCpB6o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F66C1F000E7;
-	Mon, 21 Dec 2026 17:25:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T3TtYnXx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67FF11F000D9;
+	Mon, 21 Dec 2026 17:25:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873933;
-	bh=BS3fvwgQGNpENWA+MCsc6+7yrattAnQWzUzzZYXplEk=;
+	s=k20260515; t=1797873935;
+	bh=Afg3XkCFo0pc32Wr846KxRyv5G23uKTN8HeqmHysyY4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=M2UCpB6oxQHY1TTB+bJRne0le7B0Djw7Tax4fuZf4aooufFzKWemvOY51VoxxFNS/
-	 G55s028vT6MngEihzKRRe9RibS9gmaoyiY3Ie6xMwtus/wYnUJpAJEs/Y3I6KrNIDj
-	 bowHZpFfeGGcb21Ei5bQ+tDl1axsFjBmO3exiNDks5Nso1crMxjlLvWC3DntAfUnCd
-	 AgxLVs55b92BIejPklWMuiDVywxrTiX7Tm57EgpbkHBK1YWdiolsr83Gqy4chNr/sD
-	 1ybyZFsJDwnp+4xsR4b/arirSb9o6xp+SioK+HZub80TRrfP+tPlYT/LYGW+S76Ecg
-	 RHUQ5qlaiCg7Q==
+	b=T3TtYnXxoiSSp1Jy2pgdqf4WZsC+LEAU+5xBI1NZ7QnIeA8B3W7aWB24/XBcjgZMp
+	 ZxKZ4DGVzGR9IGQuGzUgLhKU9uLX0TpwQMY3PTBdFq/baAV692En4pUUgVtluK+3FW
+	 nLrytz/7SvgBvlVBA3LD+0jNSyEKFr/1ONgsw4f716jjjFmkVZvxK0xKrTG0raA6oM
+	 nSl2IXmWHmlqc+lYa7JVzdV1RqoJAWuIL04X9FDwJur9pHkHoM/0+2uY0kIemA/YHt
+	 sX35MepCSK/XN+j1Gw6wjqRyzBcrwZkMpag9U8ih5QmPkuEjsqrIqUTwwZYawg0aYr
+	 yLtJNL6Pj/Myw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Takashi Iwai <tiwai@suse.de>,
-	Sashiko <sashiko-bot@kernel.org>,
+Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ALSA: pcm: Fix TOCTOU state overwrite in snd_pcm_drop()
-Date: Mon, 21 Dec 2026 11:55:11 -0500
-Message-ID: <20261221171316.1184659-396-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] samples/fprobe: Use trace_printk() and trace_dump_stack()
+Date: Mon, 21 Dec 2026 11:55:12 -0500
+Message-ID: <20261221171316.1184659-397-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,281 +67,378 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Takashi Iwai <tiwai@suse.de>
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 
-[ Upstream commit c0a10d0e0e0d35361d2c81e1192db66ba726475d ]
+[ Upstream commit df87101f816083ad5da559f8be8eac1cee94e38f ]
 
-snd_pcm_drop() checks the current state at the beginning, and bails
-out if it's in an invalid state (OPEN or DISCONNECTED).  However,
-since the check is done before the PCM stream lock, this can lead to a
-Time-of-Check to Time-of-Use (TOCTOU) race against the other forcible
-state change like the device disconnection like below:
+Fprobe entry and exit callbacks execute in atomic context with
+preemption disabled under ftrace recursion protection. Calling
+printk() directly inside handlers can lead to deadlocks if console
+or scheduler locks are already held by the probed or interrupted context.
 
-  CPU 0				CPU 1
-  -----				-----
-  snd_pcm_drop()
-    runtime->state check
-				snd_pcm_dev_disconnect()
-				guard(pcm_stream_lock_irq)
-				runtime->state = SNDRV_PCM_STATE_DISCONNECTED
-    guard(pcm_stream_lock_irq)
-    snd_pcm_stop(SNDRV_PCM_STATE_SETUP) <== inconsistent state
+Drop the use_trace module parameter and always use trace_printk()
+for handler logging. In addition, replace stack_trace_print() (which
+uses printk()) with trace_dump_stack(0) to output backtraces safely
+to the ftrace buffer. Also update the module header comment to
+reference /sys/kernel/tracing/trace.
 
-For avoiding the inconsistent state change, this patch moves the
-runtime state check inside the stream lock guard.
+Additionally, update CONFIG_SAMPLE_FPROBE in samples/Kconfig to
+depend on EVENT_TRACING so that the tracing subsystem is enabled
+when building the sample.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261007172051.13240-3-tiwai@suse.de
+Link: https://lore.kernel.org/all/179360347512.115681.7201999490892291449.stgit@devnote2/
+
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `c0a10d0e0e0d` to the checked-out Linux v7.3.6 tree.** An in-
-flight PCM `DROP` can return success and change a disconnected stream to
-`SETUP`, including in the status page visible to userspace. Moving the
-existing lock guard closes that race for an unlinked stream. The
-upstream patch applies cleanly, and the patched source compiles against
-this checkout.
+**Backport `df87101f8160` to the local v7.3.6 tree.** Both fprobe sample
+callbacks can enter the synchronous legacy-console printk path while a
+probed or interrupted context holds a lock needed for printing. Even
+`use_trace=1` leaves that path reachable because the default stack dump
+calls `stack_trace_print()`. The fix redirects both messages and stacks
+to the trace buffer. It applies cleanly and passed a build and isolated
+callback test on v7.3.6.
 
 ## Verification
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `git show` identifies subsystem `ALSA: pcm`, action
-`Fix`, and intent to prevent a state overwrite in `snd_pcm_drop()`. |
-| 1.2 Tags | The complete trailers are `Reported-by: Sashiko <sashiko-
-bot@kernel.org>`, `Signed-off-by: Takashi Iwai <tiwai@suse.de>`, and
-`Link: https://patch.msgid.link/20261007172051.13240-3-tiwai@suse.de`.
-There is one reporter and no independent test or review trailer. |
-| 1.3 Body | The author describes disconnect setting `DISCONNECTED`
-after drop has validated the state but before drop acquires the lock.
-Drop then requests `SETUP`. The message supplies the ordering but gives
-no affected version, crash trace, or observed incident count. [Original
-submission](https://patch.msgid.link/20261007172051.13240-3-
-tiwai@suse.de) |
-| 1.4 Hidden fix | The subject and body explicitly identify the race.
-The diff implements the stated fix. |
+- **1.1 Record:** The subsystem is `samples/fprobe`, the verb is “Use,”
+  and the stated intent is to make callback logging safe by using
+  `trace_printk()` and `trace_dump_stack()`.
+- **1.2 Record:** `git show` found exactly two trailers. `Signed-off-by`
+  is `Masami Hiramatsu (Google) <mhiramat@kernel.org>`. `Link` points to
+  the original submission. There are no `Fixes`, `Reported-by`, `Tested-
+  by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailers. [Original sub
+  mission](https://lore.kernel.org/all/179360347512.115681.7201999490892
+  291449.stgit@devnote2/)
+- **1.3 Record:** The author describes a possible deadlock when a
+  callback invokes printk while a console or scheduler lock is already
+  held. The message supplies the mechanism and the proposed fix. It
+  gives no affected version, stack trace, or observed fprobe hang.
+- **1.4 Record:** The body identifies a locking bug behind the logging
+  change. Reading the old code confirmed a second route to printk
+  through stack dumping, independent of the message-output setting.
 
-### Phase 2 — Diff and correctness
+### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `git show --numstat` reports **1 insertion and 1
-deletion**, both in `snd_pcm_drop()` in `sound/core/pcm_native.c`. This
-is one moved line in one hunk. |
-| 2.2 Before and after | Previously, drop tested `OPEN` and
-`DISCONNECTED`, then acquired the stream lock. With the patch, it
-acquires the lock first. An invalid state still returns `-EBADFD`. A
-valid state follows the existing pause and stop paths. [Local drop
-function](file-placeholder) |
-| 2.3 Mechanism | Local `snd_pcm_dev_disconnect()` sets `DISCONNECTED`
-under the same stream lock. `snd_pcm_pre_stop()` rejects only `OPEN`, so
-it accepts `DISCONNECTED`. `snd_pcm_post_stop()` then writes the
-requested `SETUP` state. This verifies the overwrite in the local code.
-[Disconnect writer](/home/sasha/linux-cve/sound/core/pcm.c:1103) · [Stop
-callbacks](/home/sasha/linux-cve/sound/core/pcm_native.c:1558) |
-| 2.4 Fix quality | On an unlinked stream, validation and stop now
-serialize with disconnect. The guard’s cleanup releases the lock on the
-early return. The extra work on a rejected request is one acquisition of
-the existing lock. The linked-stream qualification is recorded in step
-5.3. [PCM guard definition](/home/sasha/linux-
-cve/include/sound/pcm.h:679) · [Cleanup definition](/home/sasha/linux-
-cve/include/linux/cleanup.h:301) |
+- **2.1 Record:** `git show --numstat` reported `samples/Kconfig`
+  **+1/−1** and `samples/fprobe/fprobe_example.c` **+10/−39**, totaling
+  **+11/−40**. The patch modifies `sample_entry_handler()` and
+  `sample_exit_handler()` and deletes `show_backtrace()`. Its scope is
+  one sample module and its build option.
+- **2.2 Record:** The Kconfig hunk adds `EVENT_TRACING` to
+  `SAMPLE_FPROBE`. The header comment corrects the documentation and
+  output location. The include hunk adds the tracing header and removes
+  the old stack-depth constant. The entry-handler hunk removes
+  `use_trace` and the stack helper, makes event logging unconditional
+  through `trace_printk()`, and calls `trace_dump_stack(0)` when
+  `stackdump` is set. The exit-handler hunk makes the corresponding
+  changes on return.
+- **2.3 Record:** This fixes a lock-context error on the normal probe-
+  hit path. The local `stack_trace_print()` calls `printk()` once per
+  saved frame. With synchronous legacy printing enabled,
+  `vprintk_emit()` can call `console_trylock_spinning()` and
+  `console_unlock()`. The replacement helpers record trace-buffer events
+  without making that console-flush call. [v7.3.6 printk implementation]
+  (https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree
+  /kernel/printk/printk.c?h=v7.3.6#n2463)
+- **2.4 Record:** The fix covers both callbacks and both kinds of
+  output. The compatibility cost is specific: users who read probe hits
+  from the kernel log must read tracefs, and scripts referring to the
+  removed `use_trace` parameter need adjustment. The diff preserves
+  `stackdump`, hit counting, and the entry handler’s return value.
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and origin | Line blame points to `f0061c18c169f` for the
-`runtime->state` spelling and `650224fe8d5f6` for the guard spelling.
-Function history shows the unlocked `OPEN` check in the v2.6.12-rc2 Git
-import. `de1b8b93a0ba0` added `DISCONNECTED` to that unlocked check and
-is an ancestor of v2.6.19. `9b0573c07f278` added the stream lock on the
-disconnect side and is an ancestor of v3.7. All four later commits are
-ancestors of local `HEAD`. |
-| 3.2 `Fixes` target | The candidate has no `Fixes:` trailer. The origin
-above was established from blame, function history, the historical
-diffs, and release-tag ancestry. |
-| 3.3 File history | The last 20 local changes to `pcm_native.c` include
-fixes for drain/unlink, DMA synchronization, and unlocked reads in other
-operations. The local drop function still has the vulnerable ordering.
-The submission was patch 2 of 8. |
-| 3.4 Author | Local `MAINTAINERS` lists Takashi Iwai as a sound
-maintainer. His path-limited history includes PCM drain/unlink and DMA
-synchronization fixes. [SOUND maintainers](/home/sasha/linux-
-cve/MAINTAINERS:25610) |
-| 3.5 Dependencies | Upstream `c1d6580f70951` makes drop propagate
-`snd_pcm_stop()` errors. Ancestry and source inspection confirm v7.3.6
-lacks that change. It touches different lines, and the candidate applies
-and builds without it. Later upstream sync-stop changes address a
-separate operation. |
+- **3.1 Record:** `git blame`, the introducing diff, and tag ancestry
+  identify `6ee64cc3020b` as the origin of both callback `pr_info()`
+  calls and the printk-based stack dump. It first appeared in v5.18.
+  Commit `c88dbbcd88c2` later added `use_trace`, defaulting to false.
+  Both commits are ancestors of the local target.
+- **3.2 Record:** There is no `Fixes` target to follow. The introducing
+  commit was verified directly from blame and its diff.
+- **3.3 Record:** Path-limited history shows later callback-signature
+  updates, including `46bc08238856` and `762abbc0d09f`. The local
+  sample’s C file is byte-for-byte identical to the candidate’s parent
+  version. The candidate is patch 2 of a three-patch series.
+- **3.4 Record:** `MAINTAINERS` lists Hiramatsu as a tracing and ftrace
+  maintainer. Author-filtered history shows that he introduced the
+  sample, added `use_trace`, and contributed subsequent fprobe fixes.
+- **3.5 Record:** The preceding commit, `07038c33e791`, changes the
+  kprobe samples and their separate Kconfig entry. The following
+  documentation commit, `76a224e04a72`, supplies no code dependency. The
+  local headers, exported helpers, and standalone build confirm that
+  neither sibling is required.
 
 ### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig -c`, `-a`, and the retrieved
-mailboxes identified v1, v2, and v3. All three copies of patch 2 have
-the same Git patch ID, `10e5b039f938b2e99aceb200601896dbf4fd9b2a`,
-matching the commit. V3 was the latest revision found. The retrieved
-threads contained no review reply or objection to patch 2. [V3
-patch](https://patch.msgid.link/20261007172051.13240-3-tiwai@suse.de) |
-| 4.2 Recipients | `b4 dig -w` listed Takashi Iwai, `linux-
-sound@vger.kernel.org`, and `linux-kernel@vger.kernel.org`. The author
-is a maintainer. Independent reviewer endorsement remains unverified. |
-| 4.3 Report | The patch and cover letter attribute the finding to
-Sashiko. The archive search did not establish a separate incident
-report, a sanitizer result, or the number of affected users. [Series
-cover
-letter](https://patch.msgid.link/20261007172051.13240-1-tiwai@suse.de) |
-| 4.4 Series | The cover letter assigns the revision changes to USB
-mixer patches 5 and 7. Its diffstat attributes only two changed lines to
-`pcm_native.c`. The isolated build confirms patch 2 can stand alone
-here. |
-| 4.5 Stable discussion | The retrieved discussions and stable-list
-search established no nomination, objection, or reason to exclude this
-fix. Direct archive requests returned HTTP 403 or 503 on some paths,
-including the exact-subject stable search. The positive submission and
-revision findings above were recovered through `b4`. |
+- **4.1 Record:** `b4 dig -c df87101f8160` matched the patch by exact
+  patch ID. `-a` found one revision, v1. The saved 11-message thread
+  contains a substantive qualification: Steven Rostedt questioned
+  whether printk still posed this risk, and John Ogness confirmed that
+  it does when a legacy console is registered. Petr Mladek questioned
+  how broadly to recommend `trace_printk()` and said he would not block
+  the series. Rostedt described the ring buffer’s recursion protection.
+  The thread contains no formal NAK or stable nomination. [Ogness’s expl
+  anation](https://lore.kernel.org/all/871p9251ve.fsf@jogness.linutronix
+  .de/) · [Mladek’s
+  review](https://lore.kernel.org/all/aunBcxXXNhXDd-U5@pathway.suse.cz/)
+  · [Rostedt’s reply](https://lore.kernel.org/all/20261103090901.0b5957e
+  9@gandalf.local.home/)
+- **4.2 Record:** `b4 dig -w` confirmed that Rostedt and the `linux-
+  kernel`, `linux-trace-kernel`, and `linux-doc` lists received the
+  patch. The substantive review was on the cover-letter thread. No
+  independent test was reported there.
+- **4.3 Record:** `b4 mbox` recovered Tiezhu Yang’s 2023 report. One
+  reporter observed a hang in the **kprobe** sample. The cover letter
+  identifies it as related. It does not establish an observed failure in
+  the fprobe sample or an affected-user count for this tree. [Original
+  bug report](https://lore.kernel.org/all/d179086d-78d8-d0e3-e113-
+  9072cffa55f4@loongson.cn/)
+- **4.4 Record:** The cover letter and Git diffs agree on the series
+  order: kprobe sample fix, fprobe sample fix, then documentation. Each
+  addresses a separate deliverable. [Series cover letter](https://lore.k
+  ernel.org/all/179360345418.115681.193455787480210412.stgit@devnote2/)
+- **4.5 Record:** Separate stable-list discussion is **unverified**.
+  Direct archive requests returned HTTP 403, including a retry, and b4’s
+  stable-list searches returned HTTP 503. Web search found no
+  independent stable discussion. These results carry no weight in the
+  verdict.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | The diff changes only `snd_pcm_drop()`. [Local
-function](/home/sasha/linux-cve/sound/core/pcm_native.c:2264) |
-| 5.2 Callers | `git grep` found three direct callers:
-`snd_pcm_common_ioctl()`, `snd_pcm_kernel_ioctl()`, and
-`snd_pcm_release_substream()`. The ordinary file-release caller holds
-`pcm->open_mutex`, which disconnect also takes. The native ioctl path
-independently establishes reachability. [Release
-path](/home/sasha/linux-cve/sound/core/pcm_native.c:2960) · [Ioctl
-dispatch](/home/sasha/linux-cve/sound/core/pcm_native.c:3502) |
-| 5.3 Callees and scope | Drop can call `snd_pcm_pause()` and calls
-`snd_pcm_stop()` on the valid path. Both use `snd_pcm_action()`. An
-unlinked stream goes directly through the single-stream callbacks. For a
-linked stream, `snd_pcm_stream_group_ref()` can temporarily release the
-stream lock when group-lock acquisition contends. The patch closes the
-initial unlocked-check window, but complete serialization of every
-linked-stream case is unverified. [Group-lock
-acquisition](/home/sasha/linux-cve/sound/core/pcm_native.c:1388) |
-| 5.4 User reachability | Playback and capture register
-`snd_pcm_ioctl()`. Its common dispatcher performs an earlier state
-check, releases that check’s lock, and dispatches
-`SNDRV_PCM_IOCTL_DROP`. Card disconnect replaces file operations for
-subsequent calls, then invokes device disconnect callbacks. A drop
-already inside the dispatcher can therefore overlap PCM disconnect. [PCM
-file operations](/home/sasha/linux-cve/sound/core/pcm_native.c:4267) ·
-[Card disconnect](/home/sasha/linux-cve/sound/core/init.c:511) |
-| 5.5 Similar patterns | `snd_pcm_prepare()` already evaluates state
-under `pcm_stream_lock_irq` before deciding whether to pause or stop.
-The same guard is established practice in this file. [Prepare
-path](/home/sasha/linux-cve/sound/core/pcm_native.c:2052) |
+- **5.1 Record:** Hunk inspection identified the two sample callbacks
+  and their shared stack helper. Semcode was unavailable, so I traced
+  the functions using targeted source searches.
+- **5.2 Record:** `fprobe_init()` installs both callbacks. For this
+  sample, function-graph dispatch calls `fprobe_fgraph_entry()`, which
+  invokes the registered entry handler through `__fprobe_handler()`.
+  `fprobe_return()` invokes the registered exit handler. Both graph
+  dispatch paths take the ftrace recursion guard, which disables
+  preemption. [v7.3.6 fprobe dispatch](https://git.kernel.org/pub/scm/li
+  nux/kernel/git/stable/linux.git/tree/kernel/trace/fprobe.c?h=v7.3.6#n5
+  59) · [Function-graph dispatch](https://git.kernel.org/pub/scm/linux/k
+  ernel/git/stable/linux.git/tree/kernel/trace/fgraph.c?h=v7.3.6#n659)
+- **5.3 Record:** Before the fix, either callback could reach printk
+  directly through `pr_info()` or indirectly through `show_backtrace()`.
+  After the fix, object disassembly shows both callbacks call
+  `__trace_bprintk` and conditionally call `trace_dump_stack`. The local
+  implementations record `TRACE_BPRINT` and stack events in the tracing
+  buffer.
+- **5.4 Record:** The default probed symbol is `kernel_clone`. The local
+  `fork`, `clone`, and `clone3` implementations call it, so ordinary
+  process creation can execute the callbacks after the module is loaded.
+  This establishes callback reachability. A deadlock additionally
+  requires a conflicting lock context.
+- **5.5 Record:** Targeted searches found the same callback-level
+  `pr_info()` pattern in the local kprobe and kretprobe samples. Patch 1
+  addresses those independently.
 
-### Phase 6 — Checked-out tree and testing
+### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Target | `git describe HEAD` returned **v7.3.6** at
-`1a0388846138`. The Makefile independently reports `7.3.6`. Inspection
-of `HEAD` and the working file confirmed the check precedes the guard.
-[Local source](/home/sasha/linux-cve/sound/core/pcm_native.c:2273) |
-| 6.2 Applicability and tests | `git apply --check --verbose` succeeded
-with a 19-line offset and no edits. I applied the upstream diff to a
-temporary copy of the `HEAD` file and compiled `pcm_native.o` with the
-checkout’s x86-64 configuration. A separate sequential test of the
-patched function body passed for all nine PCM states and a missing
-runtime, using mocked lock, pause, and stop operations. Live hardware
-disconnect and concurrent linked-stream behavior remain untested. |
-| 6.3 Equivalent fix | Path-limited history and direct inspection found
-no equivalent fix in the local drop path. `git merge-base --is-ancestor`
-confirmed the candidate is in the inspected upstream mainline history.
-The reviewed local source files matched `HEAD` after testing. |
+- **6.1 Record:** At the start of review, `git describe HEAD` returned
+  **v7.3.6**, SHA **`1a0388846138`**, and the Makefile independently
+  reported 7.3.6. The shared checkout moved during review, so I pinned
+  the decisive source, ancestry, application, and build checks to that
+  original commit. Its sample contains both vulnerable output paths.
+- **6.2 Record:** `git apply --check` and actual application of the
+  normal upstream diff succeeded on an isolated copy of the pinned
+  source. The patched C file’s blob matched upstream exactly. The
+  **20-line-context diff in the question** fails only because it
+  includes patch 1’s neighboring `SAMPLE_KPROBES` line. The upstream
+  commit applies without any code adjustment. Local Kconfig also shows
+  that fprobe’s function-tracing dependencies already bring in
+  `EVENT_TRACING`.
+- **6.3 Record:** Path-limited history found the older `use_trace`
+  change. Direct inspection confirmed it still leaves stack dumping on
+  printk. There is no equivalent complete fix in the pinned source.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** This is the shared ALSA PCM
-implementation used by native playback and capture. The local build
-includes it through `CONFIG_SND_PCM=y`. [PCM build
-rules](/home/sasha/linux-cve/sound/core/Makefile:17) |
-| 7.2 Activity | The last 20 commits under `sound/core/` include active
-work on PCM lifetime, synchronization, and card disconnect. The
-historical checks in phase 3 distinguish this longstanding ordering from
-that recent activity. |
+- **7.1 Record:** **PERIPHERAL** for exposure. The modified runtime code
+  belongs to an optional tracing sample module. The lock it can
+  encounter belongs to kernel infrastructure.
+- **7.2 Record:** The last 20 path-limited fprobe changes show active
+  core maintenance, including registration, RCU, and function-graph
+  fixes. The sample’s own history shows its last C changes before this
+  candidate were callback-signature updates.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | The affected population is applications using ALSA
-PCM on a device that disconnects while a drop is in flight. USB audio
-provides a concrete driver path to `snd_card_disconnect()`. [USB audio
-disconnect](/home/sasha/linux-cve/sound/usb/card.c:1126) |
-| 8.2 Trigger | The operations must overlap on an open stream. A process
-with access to the PCM file can issue `DROP` through the ordinary ioctl
-path without a capability check there. The frequency of the overlap is
-unverified. |
-| 8.3 Severity | **MEDIUM.** Drop can return success and publish `SETUP`
-after hardware disconnect. `__snd_pcm_set_state()` writes both the
-internal state and the mmap status copy. This gives a concrete
-userspace-visible failure. A crash, hang, data loss, or security impact
-was not established. [State publication](/home/sasha/linux-
-cve/include/sound/pcm.h:725) · [Status mapping](/home/sasha/linux-
-cve/sound/core/pcm_native.c:3769) |
-| 8.4 Trade-off | **Moderate benefit, low regression risk.** The change
-preserves the disconnect indication on the verified single-stream path.
-It moves an existing guard across two state comparisons, adds no
-dependency, and passes the local compile and isolated state tests. |
+- **8.1 Record:** Exposure is configuration- and module-specific. The
+  sample must be built and loaded. The local module-loading path checks
+  `CAP_SYS_MODULE`.
+- **8.2 Record:** Once an administrator loads the sample, an
+  unprivileged process can hit the default probe through process
+  creation. The hazardous case requires synchronous legacy-console
+  printing and an overlapping lock dependency. The code and review
+  establish that possibility. Its frequency and an unprivileged trigger
+  for the deadlock itself are unverified.
+- **8.3 Record:** **CRITICAL when triggered**: a kernel deadlock can
+  hang the system. The local printk flushing logic and the printk review
+  support this assessment. No live fprobe deadlock was reproduced in
+  this investigation.
+- **8.4 Record:** The benefit is substantial for users of the affected
+  sample, with narrow overall exposure. Regression risk is low and
+  concentrated in the documented output destination and removed
+  parameter. Preventing a kernel hang outweighs that compatibility cost.
 
-### Phase 9 — Stable rules and decision
+### Phase 9 — Stable decision
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence balance | The local writer, lock, stop callbacks, and
-published status establish a real failure. Clean application,
-compilation, and state tests favor backporting. The principal limits are
-the absence of a live unplug test, unknown incidence, and the linked-
-group lock handoff. |
-| 9.2 Stable rules | **1. Correct and tested — PASS** for the verified
-single-stream path, with compile and mocked state coverage. **2. Real
-user-visible bug — PASS**, incorrect drop result and status. **3.
-Important issue — PASS**, loss of the terminal hardware-disconnect
-indication. **4. Small and contained — PASS**, one moved line. **5. No
-new feature or API — PASS. 6. Applies locally — PASS**, unmodified
-upstream diff. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8) |
-| 9.3 Exception | No exception is needed. This qualifies as a PCM state-
-machine correctness fix. |
-| 9.4 Decision | Backport the upstream one-line change to v7.3.6. |
+- **9.1 Record:** Evidence for backporting includes the reachable local
+  printk paths, the printk reviewer’s confirmation of the legacy-console
+  condition, clean application, and focused testing. The costs are the
+  changed output destination and removed parameter. The unverified items
+  are live-kernel behavior under lock contention, incident frequency,
+  and separate stable-list discussion.
+- **9.2 Record:** I checked the local stable rules and tested an x86-64
+  configuration with `CONFIG_FPROBE=y`, `CONFIG_EVENT_TRACING=y`, and
+  `CONFIG_SAMPLE_FPROBE=m`. After supplying the scheduler headers needed
+  by the isolated build, Kbuild compiled `fprobe_example.o`. A userspace
+  harness exercised the compiled callbacks with stand-ins for the trace
+  helpers. It verified entry and exit logging, two stack calls with
+  `stackdump` enabled, zero with it disabled, the hit count, and the
+  entry return value. The harness required kernel-compatible calling
+  conventions. Its result covers callback behavior only. [Local
+  release’s stable rules](https://git.kernel.org/pub/scm/linux/kernel/gi
+  t/stable/linux.git/tree/Documentation/process/stable-kernel-
+  rules.rst?h=v7.3.6)
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Source review, successful object
+build, disassembly, and isolated callback test |
+| Fixes a real user-affecting bug | PASS | Both local callbacks can
+enter synchronous legacy-console printing |
+| Important issue | PASS | Conflicting locks can hang the kernel |
+| Small and contained | PASS | +11/−40 across one sample and its Kconfig
+entry |
+| No new feature or API | PASS | Uses existing tracing helpers and
+removes one sample parameter |
+| Applies to the local tree | PASS | Normal upstream diff applied
+cleanly to the pinned v7.3.6 source |
+
+- **9.3 Record:** No exception category is needed. The Kconfig and
+  comment edits accompany the runtime deadlock fix.
+- **9.4 Record:** Backport the upstream commit unchanged to the reviewed
+  v7.3.6 tree.
 
 **YES**
 
- sound/core/pcm_native.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ samples/Kconfig                 |  2 +-
+ samples/fprobe/fprobe_example.c | 49 +++++++--------------------------
+ 2 files changed, 11 insertions(+), 40 deletions(-)
 
-diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
-index aa3596d847ce6..0428552aab527 100644
---- a/sound/core/pcm_native.c
-+++ b/sound/core/pcm_native.c
-@@ -2301,11 +2301,11 @@ static int snd_pcm_drop(struct snd_pcm_substream *substream)
- 		return -ENXIO;
- 	runtime = substream->runtime;
+diff --git a/samples/Kconfig b/samples/Kconfig
+index a75e8e78330da..347eaceb158e2 100644
+--- a/samples/Kconfig
++++ b/samples/Kconfig
+@@ -88,7 +88,7 @@ config SAMPLE_HW_BREAKPOINT
  
-+	guard(pcm_stream_lock_irq)(substream);
- 	if (runtime->state == SNDRV_PCM_STATE_OPEN ||
- 	    runtime->state == SNDRV_PCM_STATE_DISCONNECTED)
- 		return -EBADFD;
+ config SAMPLE_FPROBE
+ 	tristate "Build fprobe examples -- loadable modules only"
+-	depends on FPROBE && m
++	depends on FPROBE && EVENT_TRACING && m
+ 	help
+ 	  This builds a fprobe example module. This module has an option 'symbol'.
+ 	  You can specify a probed symbol or symbols separated with ','.
+diff --git a/samples/fprobe/fprobe_example.c b/samples/fprobe/fprobe_example.c
+index bfe98ce826f3a..3b94839b3199a 100644
+--- a/samples/fprobe/fprobe_example.c
++++ b/samples/fprobe/fprobe_example.c
+@@ -1,12 +1,12 @@
+ // SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Here's a sample kernel module showing the use of fprobe to dump a
+- * stack trace and selected registers when kernel_clone() is called.
++ * stack trace and function entry/exit when kernel_clone() is called.
+  *
+- * For more information on theory of operation of kprobes, see
+- * Documentation/trace/kprobes.rst
++ * For more information on theory of operation of fprobe, see
++ * Documentation/trace/fprobe.rst
+  *
+- * You will see the trace data in /var/log/messages and on the console
++ * You will see the trace data in /sys/kernel/tracing/trace
+  * whenever kernel_clone() is invoked to create a new process.
+  */
  
--	guard(pcm_stream_lock_irq)(substream);
- 	/* resume pause */
- 	if (runtime->state == SNDRV_PCM_STATE_PAUSED)
- 		snd_pcm_pause(substream, false);
+@@ -15,10 +15,9 @@
+ #include <linux/kernel.h>
+ #include <linux/module.h>
+ #include <linux/fprobe.h>
+-#include <linux/sched/debug.h>
+ #include <linux/slab.h>
++#include <linux/trace_printk.h>
+ 
+-#define BACKTRACE_DEPTH 16
+ #define MAX_SYMBOL_LEN 4096
+ static struct fprobe sample_probe;
+ static unsigned long nhit;
+@@ -35,34 +34,14 @@ static bool stackdump = true;
+ module_param(stackdump, bool, 0644);
+ MODULE_PARM_DESC(stackdump, "Enable stackdump.");
+ 
+-static bool use_trace = false;
+-module_param(use_trace, bool, 0644);
+-MODULE_PARM_DESC(use_trace, "Use trace_printk instead of printk. This is only for debugging.");
+-
+-static void show_backtrace(void)
+-{
+-	unsigned long stacks[BACKTRACE_DEPTH];
+-	unsigned int len;
+-
+-	len = stack_trace_save(stacks, BACKTRACE_DEPTH, 2);
+-	stack_trace_print(stacks, len, 24);
+-}
+-
+ static int sample_entry_handler(struct fprobe *fp, unsigned long ip,
+ 				unsigned long ret_ip,
+ 				struct ftrace_regs *fregs, void *data)
+ {
+-	if (use_trace)
+-		/*
+-		 * This is just an example, no kernel code should call
+-		 * trace_printk() except when actively debugging.
+-		 */
+-		trace_printk("Enter <%pS> ip = 0x%p\n", (void *)ip, (void *)ip);
+-	else
+-		pr_info("Enter <%pS> ip = 0x%p\n", (void *)ip, (void *)ip);
++	trace_printk("Enter <%pS> ip = 0x%p\n", (void *)ip, (void *)ip);
+ 	nhit++;
+ 	if (stackdump)
+-		show_backtrace();
++		trace_dump_stack(0);
+ 	return 0;
+ }
+ 
+@@ -72,19 +51,11 @@ static void sample_exit_handler(struct fprobe *fp, unsigned long ip,
+ {
+ 	unsigned long rip = ret_ip;
+ 
+-	if (use_trace)
+-		/*
+-		 * This is just an example, no kernel code should call
+-		 * trace_printk() except when actively debugging.
+-		 */
+-		trace_printk("Return from <%pS> ip = 0x%p to rip = 0x%p (%pS)\n",
+-			(void *)ip, (void *)ip, (void *)rip, (void *)rip);
+-	else
+-		pr_info("Return from <%pS> ip = 0x%p to rip = 0x%p (%pS)\n",
+-			(void *)ip, (void *)ip, (void *)rip, (void *)rip);
++	trace_printk("Return from <%pS> ip = 0x%p to rip = 0x%p (%pS)\n",
++		     (void *)ip, (void *)ip, (void *)rip, (void *)rip);
+ 	nhit++;
+ 	if (stackdump)
+-		show_backtrace();
++		trace_dump_stack(0);
+ }
+ 
+ static int __init fprobe_init(void)
 -- 
 2.53.0
 
