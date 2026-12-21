@@ -1,56 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874534;
-	b=2C6Exjo1XOibfZowncnA1CsQ/qUpK/XWTT0aATpaWGgwLcWF1BKayQ9E3shRvAOApD8S
-	 v0+kJ89r+DSx70xc8IBntHlGb4Rj/R6uk+yBUECrMpdtErVa3tZ+Vk/iv6fb5tfoon48G
-	 67HjDm1FKkOypYbfkP6NQqpgqaHnOEiAW3O6LoDkarGZsmArXWWi0Ycf8KSCBvR+DXKcl
-	 zT/lRJgTEajfk+jyAiOR0hyOkFZwd8LvAAgN0i2B5r75WHQL2+KQqOcWTta9DbuPRsxS0
-	 ka7hHLIPGp99cSiTqiLSfL4IC7USwNQqDi8dR4vfLiv9QMlLVPbDWF6qf2MHAilV67Q==
+	t=1797874536;
+	b=ISzvpExagbWGjZ5VzE1xuIR6+WWheYI4dRe1/qWAA46B/+z6Enfux7OydFp5IHac8Vzx
+	 iGa9jBFoug2v6r0CKYjg/pa549L5PaK49LU0VUedI7RTIhhpsbQilR09pl3Bw++6FTQ8F
+	 rmXblBfiDhSu1lbnxOJLQZyOYHl1aQamSJWka62xF1QgTF4JYGOSWK9XqDj/VUBorhk+N
+	 HiTxmXi1m1y/Ep8QK+egdMODl8YmarzDhsC4uE277yo5ZurThKIPi6Av8Ekobf75RFUcN
+	 zcrT9op9CCm7WVZraHkrGSpfHhs5Vb4VWKOeHL7lsDyb326gMB0q1j3NjqSouwlgZ3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874534;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874536;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=7oKNcX3KaxE44bvfyjsAIzcofkM0SdVmlT2TmxTwwXY=;
-	b=uOClnnteKRZGucvSo+HuIL1XICXTmWCfMeaTHjInJ1z7maP22yDnc6PWJXXXzFFV63iR
-	 CHYW4+NNe0chXWiMkj6Y/C6g+eWsU3uK6J8L5I9kUeBnMAblxngqBwHU0ObGCUb1hNEMt
-	 hXM5J5VmrfRaMBIItaPIiNwXogu6rapbxSG2SUqizWM6gPlQNqzlQ3HWio3T+1MMqaq/Q
-	 9N81sAGDojU1A561bRNQKrox2uTjZm5lhySfYmAYDr7npF+SlEjQlHs0+BY8owthrgjbJ
-	 7FDU5m2gfriho+90+FK6XB/XfFT2qSTZK6xc7GY1+o0r5m5s7gRcBeDy4eqK4CLOMbw==
+	bh=Ex5twzN6/lLKB7BakGWuAtHvg+zAbZ9Y2RCp5mCLWyM=;
+	b=J3ik+A6m6N+jCVZJYyC7Fg2664uIiK1UuIA/5WZ4aPObWdPbnYo3jb0qHS7I6rvqpgtI
+	 PaTyJtkvhxBFnqnJ5iN9pXnWJFmWUwfPKuACRnfpxcGscLJy3DwMQifrh4g1FQLQ0/tmm
+	 R2OWdG3HBCYkiXQMHdCRGtZhRRvaaKn/Ha86aBsx109wtwkWj13pLsdX/gvey1IAhd0s0
+	 EOd9Hwri4kkXYsZDQflwiIzJmJt/Sw7216NN3HRawNUTxzkncep97OXBa59ycQiG3xtp9
+	 V9JGJXEWAHkN/ym5UBeYOSjyQnWjqtoEfBYh6h4UsUu01pcM74rsESUrKWDv46rmBnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cieZ7Q2H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d+fnhGx5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EF4F6126316;
-	Mon, 21 Dec 2026 17:35:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E80676126327;
+	Mon, 21 Dec 2026 17:35:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cieZ7Q2H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 461551F008B4;
-	Mon, 21 Dec 2026 17:35:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d+fnhGx5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 915B81F000D9;
+	Mon, 21 Dec 2026 17:35:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874534;
-	bh=7oKNcX3KaxE44bvfyjsAIzcofkM0SdVmlT2TmxTwwXY=;
+	s=k20260515; t=1797874535;
+	bh=Ex5twzN6/lLKB7BakGWuAtHvg+zAbZ9Y2RCp5mCLWyM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cieZ7Q2HhSUT0fcj8uppw/X0r7Xa7A0VDVWq7Q0wq9bhSD3kUHgTrAi3Kn5Tdd6h9
-	 K3XcqMFoSX2mi8HWITFq7Au+5EH9agQmDMNLtjvB3ol+jEq5oKu4VERM8bNgqXxP98
-	 MKwOw9KfJdohwxSv1+GiUd55AGH1HLZjJ8/DnoefZXdzqRFWFapQWtlZEO/uPQjG+E
-	 Z/wwhWhPTu7agZ+ZG2XPhSv4HCRBPMNFwwzI+FwEDQabyniIFAni3RAv5Clx7xzE6J
-	 oBO1QehB2EZM368sXv//gklJIKIonT8SuMDsGcLWLTLaZlGhwAfSvrda0TZVwry1EC
-	 2cdqQD8x/vJ3w==
+	b=d+fnhGx5sa9nZbCoIj0hmTybyuezmApsHAdGStld2ootVu7QEQmmXDQFaH7Hzb/sx
+	 4PS2hkMF1opCsKqKTVszI70pFz7ndazpt4p8FmhTa9ZGvo99euWrLrsa5WtFo5E1z2
+	 HCz26hS+t0WdbYbhZQCZNkQEtuHZsVaxhbpE164J8JBFmvLLjnF5SDEjFlOnLZQd/B
+	 tL4jT5ytVhcMLTOACFpILiFQDh+CO7qv3xkj0/DEQrzkUKZJ6h/bDjC2kfKMhq3b6H
+	 Dn/6IR2TR1azbFJm2ez/gGU7X0WxTGyZvCXuJZpxr20rTkKJEPYkyzr+KZe/BKlXFt
+	 87fD+InFrfmCA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Li RongQing <lirongqing@baidu.com>,
-	Leon Romanovsky <leon@kernel.org>,
+Cc: Myeonghun Pak <mhun512@gmail.com>,
+	Ijae Kim <ae878000@gmail.com>,
+	Tony Luck <tony.luck@intel.com>,
+	"Borislav Petkov (AMD)" <bp@alien8.de>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-rdma@vger.kernel.org,
+	jbaron@akamai.com,
+	mchehab@kernel.org,
+	linux-edac@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] RDMA/multicast: Fix rb-tree corruption on MGID reassignment in join_handler
-Date: Mon, 21 Dec 2026 12:00:37 -0500
-Message-ID: <20261221171316.1184659-722-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] EDAC/ie31200: Disable PCI device when probing fails
+Date: Mon, 21 Dec 2026 12:00:38 -0500
+Message-ID: <20261221171316.1184659-723-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,338 +73,324 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Li RongQing <lirongqing@baidu.com>
+From: Myeonghun Pak <mhun512@gmail.com>
 
-[ Upstream commit d1fa82ef992bc18850d27bc0bdc7a5cd0821d7b3 ]
+[ Upstream commit 68a3e57814dea71157450ed5fb96c5cf62da8435 ]
 
-When the SA assigns a wildcard (mgid0) join a concrete MGID that already
-has a group in the port table, join_handler() erases the group from the
-tree and calls mcast_insert() with allow_duplicates=false.  mcast_insert()
-then finds the existing group and returns it without re-inserting, but
-join_handler() discards the return value, leaving the group erased yet
-still alive.
+ie31200_init_one() enables the PCI device before calling ie31200_probe1().
+If probing fails, it returns without balancing the successful enable,
+leaving the PCI enable count elevated.
 
-When the orphaned group's refcount later drops to zero, release_group()
-calls rb_erase() on the node that is no longer in the tree, corrupting
-the rb-tree (a stale parent pointer causes a valid subtree link to be
-overwritten with NULL).
+Call pci_disable_device() on that failure path. This also covers the
+direct ie31200_init_one() call from the module initialization fallback,
+while preserving the existing return values and successful probe path.
 
-Clear the node with RB_CLEAR_NODE() after the erase in join_handler() so
-release_group() can detect via RB_EMPTY_NODE() that it is already out of
-the tree and skip the second erase.  A successful re-insert by
-mcast_insert() restores the in-tree state via rb_link_node().
+This issue was identified during our ongoing static-analysis research while
+reviewing kernel code.
 
-Signed-off-by: Li RongQing <lirongqing@baidu.com>
-Link: https://patch.msgid.link/20260917052012.2181-1-lirongqing@baidu.com
-Signed-off-by: Leon Romanovsky <leon@kernel.org>
+Assisted-by: LLM
+Co-developed-by: Ijae Kim <ae878000@gmail.com>
+Signed-off-by: Ijae Kim <ae878000@gmail.com>
+Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
+Signed-off-by: Tony Luck <tony.luck@intel.com>
+Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
+Link: https://patch.msgid.link/20260913212500.60272-1-mhun512@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `d1fa82ef992b` to the checked-out v7.3.6 tree.** The local
-code can erase the same multicast group twice, damaging the per-port
-tree used to look up live groups. The candidate applies cleanly, the
-patched object builds, and focused tests passed for both linked and
-detached groups. The remaining uncertainty is how often a real subnet
-administrator returns a colliding multicast group ID (MGID).
+**Backport `68a3e57814de` to the checked-out Linux v7.3.6 tree.** Each
+time `ie31200_probe1()` fails after a successful `pci_enable_device()`,
+this tree retains one PCI enable count. The count is visible through
+sysfs and can prevent the PCI core from performing its final disable
+when the last legitimate user releases the device. The patch applies
+cleanly, and a before-and-after test confirmed that it restores the
+previous count while preserving probe return values.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | `RDMA/multicast`. The verb is `Fix`. The stated intent
-is to prevent rbtree corruption when `join_handler()` processes a
-reassigned MGID. |
-| 1.2 Tags | `Signed-off-by: Li RongQing <lirongqing@baidu.com>`, `Link:
-https://patch.msgid.link/20260917052012.2181-1-lirongqing@baidu.com`,
-`Signed-off-by: Leon Romanovsky <leon@kernel.org>`. These are the
-complete trailers. There is no reporter, tester, reviewer,
-acknowledgment, `Fixes`, or stable trailer. |
-| 1.3 Body | The subnet administrator (SA) returns a concrete MGID
-already present in the port table. Reinsertion leaves the reassigned
-group detached but alive. Its last reference later drops, and teardown
-erases the detached node. The author describes a lost subtree link and
-supplies no affected version, crash trace, or field report. |
-| 1.4 Hidden fix | The commit explicitly identifies the damaged
-structure, the two erase sites, and the intervening insertion outcome. |
+| 1.1 Subject | Subsystem `EDAC/ie31200`. Action verb `Disable`. The
+stated intent is to release a PCI enable acquired by a probe that
+subsequently fails. |
+| 1.2 Tags | `Assisted-by: LLM` · `Co-developed-by: Ijae Kim
+<ae878000@gmail.com>` · `Signed-off-by: Ijae Kim <ae878000@gmail.com>` ·
+`Signed-off-by: Myeonghun Pak <mhun512@gmail.com>` · `Signed-off-by:
+Tony Luck <tony.luck@intel.com>` · `Signed-off-by: Borislav Petkov (AMD)
+<bp@alien8.de>` · `Link:` [original submission](https://patch.msgid.link
+/20260913212500.60272-1-mhun512@gmail.com). There are no `Fixes`,
+`Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc`
+trailers. |
+| 1.3 Body | The authors found the imbalance through static analysis.
+The stated symptom is an elevated enable count after probe failure. The
+message identifies both the PCI callback and the module-init fallback.
+It supplies no affected release, hardware incident, reproducer, or crash
+trace. |
+| 1.4 Hidden fix | The fix is explicit. The message identifies the
+resource acquired, the failure path, and the missing release. |
 
-### Phase 2 — Diff and correctness
+### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `drivers/infiniband/core/multicast.c`, with
-6 insertions and 1 deletion across `release_group()` and
-`join_handler()`. |
-| 2.2 Hunk behavior | In `release_group()`, the last reference
-previously caused an unconditional erase. The patch checks
-`RB_EMPTY_NODE()` first and still frees the group and drops the port
-reference. In the successful MGID-change path of `join_handler()`, the
-patch calls `RB_CLEAR_NODE()` immediately after erasing the old entry
-and before attempting reinsertion. |
-| 2.3 Mechanism | This is a tree-membership bookkeeping bug. On a
-duplicate concrete key, `mcast_insert()` returns the existing group
-before it reaches `rb_link_node()`. On successful insertion,
-`rb_link_node()` overwrites the empty marker with the actual parent. The
-marker therefore distinguishes the two outcomes at final release. |
-| 2.4 Quality and risk | Both the membership change and the final check
-run under the existing port lock. The patch adds no lock, allocation, or
-error return. `acquire_group()` also handles an initial insertion
-collision by freeing the unused allocation directly, so that allocation
-never reaches `release_group()`. Regression risk is low. |
-
-The local rbtree implementation explains why a second erase matters.
-`rb_erase()` uses the node’s stored links and does not mark it empty. An
-erase using stale links can overwrite a valid child link. A live group
-in the lost subtree can then disappear from lookups, and
-`ib_sa_get_mcmember_rec()` returns `-EADDRNOTAVAIL` on a miss.
-[Multicast lookup](/home/sasha/linux-
-cve/drivers/infiniband/core/multicast.c:693) · [Child-link
-replacement](/home/sasha/linux-cve/include/linux/rbtree_augmented.h:216)
-· [Node markers](/home/sasha/linux-cve/include/linux/rbtree.h:33)
+| 2.1 Inventory | One file, `drivers/edac/ie31200_edac.c`, with **3
+additions and 1 deletion** in one hunk. `ie31200_init_one()` is the only
+modified function. |
+| 2.2 Behavior | A failed `pci_enable_device()` still returns `-EIO`
+immediately. Previously, a nonzero `ie31200_probe1()` result returned
+directly with the enable held. The patch first calls
+`pci_disable_device(pdev)`, then returns the same result. On success, it
+still takes a device-object reference only when `mci_pdev` is unset. |
+| 2.3 Mechanism | PCI enable-count leak. `pci_enable_device()`
+increments `enable_cnt`. `pci_disable_device()` decrements it and
+performs the final disable only at zero. The fallback’s `pci_dev_put()`
+releases a separate device-object reference and cannot balance the
+enable. |
+| 2.4 Quality | The cleanup sits in the one function shared by both
+callers, after an enable known to have succeeded. An existing enable
+held by another user keeps the count above zero. The hardware-facing
+effect occurs when this probe held the last enable, where the PCI core
+can clear active bus mastering. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame and introduction | `faec2f7b96b5` introduced the insertion
-helper and unconditional final erase in 2007. The collision bug became
-possible with `514f3ddffe7c`, which changed reassignment from allowing
-duplicates to rejecting duplicate concrete MGIDs. That commit is absent
-from v3.18, present in v3.19-rc1 and v3.19, and an ancestor of local
-`HEAD`. |
-| 3.2 `Fixes` target | No `Fixes` trailer. Inspection of the actual diff
-for `514f3ddffe7c` independently identified the behavioral change. |
-| 3.3 File history | Later changes include the member and port refcount
-conversions `cd74db6cbb1e` and `58d33b4fa9d7`, and the separate
-`send_leave()` fix `68c6bcdd8bd0`. The duplicate-return and
-unconditional final erase remain together in v7.3.6. |
-| 3.4 Author | Li RongQing has multiple other RDMA fixes in the local
-history, including `0800efffa173` and `6061bdc4f5c7`. The local
-`MAINTAINERS` entry names Jason Gunthorpe and Leon Romanovsky as the
-subsystem maintainers. |
-| 3.5 Dependencies | No prerequisite patch was identified. Both rbtree
-macros and the insertion helper already have the required semantics in
-this checkout. The candidate changes no interface. |
+| 3.1 Blame | `7ee40b897d18` introduced the driver with
+`pci_enable_device()` followed by a direct return from
+`ie31200_probe1()`. The commit is absent from v3.16, present in
+v3.17-rc1 and v3.17, and an ancestor of this checkout. The first
+released version with the imbalance was **v3.17**. |
+| 3.2 Introducing commit | There is no `Fixes:` target. Inspection of
+the original driver independently established the origin. `709ed1bcef12`
+added the direct fallback in 2020 and retained the imbalance. |
+| 3.3 Related changes | `498550e1fa7c` split up `ie31200_probe1()`.
+`2a52cce64861` changed its configuration argument. `f18e71cd6c54` later
+added `put_device(&priv->dev)` to memory-controller cleanup. That last
+fix releases a different resource. |
+| 3.4 Author | The path-limited author search found this candidate as
+Myeonghun Pak’s only EDAC commit on the inspected `origin/master`
+history. `MAINTAINERS` names Jason Baron for IE31200 and Tony Luck and
+Borislav Petkov for EDAC core. |
+| 3.5 Prerequisites | No prerequisite identified. The patch uses the
+existing PCI API and existing probe return value. The entire driver file
+in v7.3.6 matches the candidate’s parent byte for byte. |
 
-### Phase 4 — Mailing-list evidence
-
-| Step | Record: |
-|---|---|
-| 4.1 Original discussion | `b4 dig` matched the upstream diff by patch
-ID and found one revision. Sashiko reported no issues in its automated
-review. Leon Romanovsky questioned whether the change made a practical
-difference, considered it harmless, and subsequently applied it
-upstream. The four-message thread contains no NAK, requested revision,
-stable nomination, or runtime test result. [Submission](https://patch.ms
-gid.link/20260917052012.2181-1-lirongqing@baidu.com) · [Maintainer’s
-assessment](https://lore.kernel.org/linux-
-rdma/20260923104002.GO563127@unreal/) |
-| 4.2 Recipients | `b4 dig -w` identified Li RongQing, Jason Gunthorpe,
-Leon Romanovsky, Kees Cook, and `linux-rdma@vger.kernel.org`. Both
-listed subsystem maintainers were included. Leon supplied the human
-response. |
-| 4.3 Bug report | The `Link` points to the patch submission. The thread
-and subject searches yielded no independent incident report, sanitizer
-finding, affected-user count, or hardware reproduction. |
-| 4.4 Series | `b4 dig -a` found only v1. The maintainer’s
-acknowledgment identifies it as patch 1/1. No companion patch was
-identified. [Acknowledgment](https://lore.kernel.org/linux-
-rdma/179016000721.3399728.5791117560056824769.b4-ty@kernel.org/) |
-| 4.5 Stable discussion | Stable-list queries for the subject phrase,
-MGID corruption, and commit ID yielded no matching discussion. A control
-query retrieved the v7.3.6 release correspondence. These searches
-establish no stable-specific endorsement or objection. |
-
-### Phase 5 — Call paths and reachability
+### Phase 4 — Mailing list and reports
 
 | Step | Record: |
 |---|---|
-| 5.1 Modified functions | `join_handler()` and `release_group()`.
-`mcast_insert()` supplies the existing insertion behavior on which the
-fix relies. |
-| 5.2 Callers | `send_join()` registers `join_handler()` as the SA
-member-record callback. `mcast_work_handler()` and
-`ib_sa_free_multicast()` are the two direct callers of
-`release_group()`. The successful SA response arrives through the MAD
-completion path, whose completion queue uses workqueue polling. |
-| 5.3 Callees | On success, `join_handler()` looks up the P_Key, updates
-the record under the port lock, rekeys the group when needed, and
-resumes multicast work. On error it calls `process_join_error()`. Final
-release decrements the group reference, handles tree removal, frees the
-group, and calls `deref_port()`. |
-| 5.4 Reachability | The userspace RDMA CM multicast join reaches
-`rdma_join_multicast()`, the InfiniBand-specific join, and
-`ib_sa_join_multicast()`. That queues work which issues the SA query.
-The CM code supports a wildcard MGID. IPoIB also calls the kernel join
-API. Userspace can initiate a join on a suitably configured device.
-Whether the reply collides depends on the SA response and local table
-state. [CM join path](/home/sasha/linux-
-cve/drivers/infiniband/core/cma.c:4955) · [SA
-callback](/home/sasha/linux-cve/drivers/infiniband/core/sa_query.c:1862)
+| 4.1 Submission and review | `b4 dig` matched the patch by exact patch
+ID. It found one revision, v1, in a five-message thread. Tony Luck
+accepted the patch upstream. Borislav Petkov corrected the assistance
+trailer and later commented on reply etiquette. The thread contains no
+technical objection, test report, or stable nomination. [Review
+thread](https://lore.kernel.org/linux-
+edac/20260913212500.60272-1-mhun512@gmail.com/) |
+| 4.2 Recipients | The original submission went to driver maintainer
+Jason Baron. Tony Luck, Borislav Petkov, Ijae Kim, `linux-edac`, and
+`linux-kernel` were copied. The archive establishes receipt by the
+maintainers and replies from Luck and Petkov. It contains no review
+reply from Baron. |
+| 4.3 Bug report | The commit link leads to the static-analysis
+submission. The thread and archive searches yielded no separate field
+report for this leak. The affected-user count is unknown. |
+| 4.4 Series | `b4 dig -a`, the newer-revision check, and the
+author/subject search found a standalone patch. No companion patch or
+later code revision surfaced. |
+| 4.5 Stable discussion | Searches of the stable archive by subject and
+enable-count terms found no independent nomination, objection, or reason
+to withhold this change. |
+
+### Phase 5 — Code semantics and reachability
+
+| Step | Record: |
+|---|---|
+| 5.1 Function | `ie31200_init_one()` owns the enable operation and
+decides whether to retain `mci_pdev`. |
+| 5.2 Callers | `ie31200_driver.probe` invokes the function during PCI
+driver binding. `ie31200_init()` also calls it directly after finding a
+matching PCI device when registration has left `mci_pdev` unset. |
+| 5.3 Callees | The wrapper calls `pci_enable_device()`,
+`ie31200_probe1()`, and conditionally `pci_dev_get()`. The patch adds
+`pci_disable_device()` on failure. Verified failure exits include an ECC
+capability check returning `-ENODEV`, controller allocation returning
+`-ENOMEM`, and mapping or EDAC registration failure returning `-ENODEV`.
 |
-| 5.5 Similar patterns | The two modified locations are the only group-
-node erase sites in `multicast.c`. The neighboring InfiniBand CM
-implementation already uses the same empty-check, erase, and clear
-convention for its SIDR tree. [CM precedent](/home/sasha/linux-
-cve/drivers/infiniband/core/cm.c:3682) |
+| 5.4 Call chain | Normal binding reaches `pci_device_probe()` →
+`__pci_device_probe()` → `pci_call_probe()` → `local_pci_probe()` → the
+driver callback. On a negative callback return, the PCI core unwinds its
+runtime-PM, IRQ, and device-object handling without releasing this
+driver-acquired enable. Module initialization also reaches the wrapper
+directly. Administrative module loading and driver binding are userspace
+entry points. |
+| 5.5 Similar patterns | `i5100_edac.c` explicitly calls
+`pci_disable_device(pdev)` during failed initialization. The i3000 and
+i3200 drivers also have enable-then-probe wrappers. This candidate
+changes only IE31200. |
 
-### Phase 6 — Applicability to this checkout
+### Phase 6 — Local-tree applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Local tree | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The Makefile independently reports 7.3.6. The
-unconditional final erase and the unchecked reinsertion are both
-present. [Final release](/home/sasha/linux-
-cve/drivers/infiniband/core/multicast.c:185) · [MGID
-change](/home/sasha/linux-cve/drivers/infiniband/core/multicast.c:531) |
-| 6.2 Backport difficulty | Clean application. The entire local file has
-the same blob ID as the candidate’s upstream parent, `bea7df3dd8f32…`.
-`git apply --check` succeeded, and an isolated build produced the
-patched x86-64 `multicast.o`. No adjustment was needed. |
-| 6.3 Equivalent fix | Inspection of both local erase sites and the
-path-limited MGID history found no equivalent membership guard. |
+| 6.1 Presence | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. The unchecked failure return is present at lines
+660–666. [Local probe wrapper](/home/sasha/linux-
+cve/drivers/edac/ie31200_edac.c:654) |
+| 6.2 Application | The checkout and candidate parent both have driver
+blob `6f5fdf43e7732`. `git apply --check --index` passed with the actual
+commit diff. No backport adjustment is needed. |
+| 6.3 Equivalent fixes | The local file history and current error paths
+show no equivalent cleanup. The earlier controller-object reference fix
+leaves `pdev->enable_cnt` untouched. |
 
 ### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **IMPORTANT.** This is shared InfiniBand multicast
-core code. The affected table belongs to an individual multicast-capable
-port. |
-| 7.2 Activity | The local RDMA core history shows active maintenance,
-including fixes to LAG selection, port statistics, and address handles.
-Blame establishes that the specific multicast collision behavior
-predates that recent activity. |
+| 7.1 Criticality | **PERIPHERAL** in the requested classification. This
+is a hardware-specific Intel EDAC memory-controller driver. The patch
+changes its probe wrapper only. |
+| 7.2 Activity | The latest 20 local EDAC commits include active work on
+Intel, AMD, Altera, and Versal drivers, including resource-lifetime
+fixes. IE31200’s own recent changes include DIMM decoding and PCI ID
+initializers. Its unbalanced enable predates those changes. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Kernels built with `CONFIG_INFINIBAND` that use SA-
-backed multicast on a capable port. The workspace’s current `.config`
-disables InfiniBand, so the object build explicitly compiled the
-candidate. The source-tree decision covers supported configurations that
-enable it. |
-| 8.2 Trigger | A wildcard join receives a concrete MGID already
-represented in that port’s table, followed by final release of the
-detached group. No locking race is required. The userspace CM device
-defaults to mode `0666`, but the evidence establishes neither field
-frequency nor an unprivileged user’s ability to force the SA response. |
-| 8.3 Severity | **CRITICAL under the stated data-corruption
-criterion.** The demonstrated consequence in source is corruption of
-kernel multicast bookkeeping, with potential loss of lookup access to
-live groups. A whole-system crash, persistent data loss, and privilege
-escalation are unverified. |
-| 8.4 Benefit and risk | High benefit for an affected port, low
-regression risk. The guard prevents an invalid tree mutation while
-preserving ordinary removal and reference cleanup. Focused tests passed
-for nonfinal release, detached final release, linked final release, and
-final release after relinking. |
+| 8.1 Population | Systems with a matching Intel PCI device and
+`CONFIG_EDAC_IE31200` enabled. The driver depends on PCI, x86, and Intel
+machine-check support under EDAC. The checkout’s current `.config` has
+`CONFIG_RAS` off, so that particular configuration does not enable the
+driver. |
+| 8.2 Trigger | PCI enable must succeed and the subsequent EDAC probe
+must fail. Each such attempt retains one enable. A device lacking ECC
+capability provides a concrete, timing-independent path. Direct module
+loading requires `CAP_SYS_MODULE`, and the driver’s sysfs `bind`
+attribute is owner-writable. No direct unprivileged trigger or field
+frequency was established. |
+| 8.3 Severity | **MEDIUM.** The PCI `enable` sysfs attribute exposes
+the stale count. A later legitimate enable sees an already-enabled
+device, and its matching disable can leave the count above zero,
+skipping final disable. No crash, corruption, or security incident was
+verified. |
+| 8.4 Trade-off | **Moderate benefit, low regression risk.** The fix
+restores PCI ownership accounting on every affected failure, including
+fallback. The existing count protects other enable holders. Hardware
+behavior at the final disable remains the principal untested aspect. |
 
-### Phase 9 — Synthesis and stable rules
+### Phase 9 — Synthesis
 
-**9.1 Record:** The strongest evidence for backporting is the exact
-upstream preimage in v7.3.6, a verifiable path from rejected reinsertion
-to invalid removal, clean application, and passing focused tests. The
-evidence weighing against urgency is the absence of a field report and
-the maintainer’s uncertainty about practical impact. Collision frequency
-and end-to-end hardware behavior remain unverified.
+**9.1 Record:** Evidence for backporting includes the confirmed local
+leak, a reachable non-ECC failure path, the sysfs-visible consequence,
+exact source compatibility, and passing branch tests. The limits are the
+hardware-specific scope, the lack of field incidence data, and the
+absence of a physical-device test.
 
-**9.2 Record:**
+**9.2 Record:** The six requested stable-rule checks are as follows.
+[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:9)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | The marker matches the local
-rbtree contract. The patched object built, and four isolated release-
-state checks passed. |
-| Fixes a real bug affecting users | PASS | A detached group reaches an
-unconditional erase in a table used for multicast lookups. |
-| Important issue | PASS | A second erase can disconnect live kernel
-multicast records. |
-| Small and contained | PASS | One implementation file, two functions,
-+6/−1 lines. |
-| No new feature or API | PASS | Both changes concern internal node
-membership. |
-| Applies to this local tree | PASS | Identical preimage and successful
-`git apply --check`. |
+| Obviously correct and tested | PASS | The acquisition and release
+match. The patched driver object compiled, and isolated before-and-after
+branch tests passed. |
+| Fixes a real bug affecting users | PASS | A failed probe leaves the
+device’s observable PCI enable count elevated. |
+| Important issue | PASS | The repeatable resource imbalance interferes
+with final PCI disable. Severity is medium. |
+| Small and contained | PASS | One function, one hunk, 3 additions and 1
+deletion. |
+| No new feature or API | PASS | Uses the existing
+`pci_disable_device()` API. |
+| Applies to this tree | PASS | Identical parent file and successful
+indexed applicability check. |
 
-**9.3 Record:** No exception category is needed. The ordinary
-corruption-fix criterion applies.
+**9.3 Record:** No exception category is needed. This is an error-path
+resource-release fix.
 
-**9.4 Record:** Include the candidate in v7.3.6 on the technical merits
-of the fix.
+**9.4 Record:** The demonstrated accounting error and clean, tested
+correction justify the backport to v7.3.6.
 
 ### Verification
 
-- **Phase 1.** Read the upstream Git object, full message, authorship,
-  and trailers. The message matches the supplied candidate.
-- **Phase 2.** Checked `git show --numstat --patch`, the complete local
-  insertion and release paths, `RB_CLEAR_NODE()`, `RB_EMPTY_NODE()`,
-  `rb_link_node()`, `rb_erase()`, and the child-link update. These
-  establish the membership transition and the corruption mechanism.
-- **Phase 3.** Ran targeted blame, inspected the original and 2014
-  diffs, checked ancestry against v3.18, v3.19-rc1, v3.19, and `HEAD`,
-  and reviewed path-limited function, file, and author histories.
-- **Phase 4.** Ran `b4 dig`, then `-a`, `-w`, and `-m` separately after
-  the tool rejected a combined invocation. Read all four archived
-  messages. Direct web fetches failed, including an HTTP 403 on the raw
-  message. `b4` recovered the thread. The archive search worked after
-  initializing its configuration. Stable-specific searches returned HTTP
-  404 for the candidate terms and results for the control query.
-- **Phase 5.** With no semcode tool available, used `git grep` and
-  direct source inspection across multicast, SA query, MAD, CM,
-  userspace CM, IPoIB, and the sibling CM tree code. Verified callers,
-  callback registration, workqueue context, and the lookup error path.
-- **Phase 6.** Checked the release tag, Makefile, commit and blob IDs,
-  clean applicability, and absence of changes to the checkout’s
-  multicast source. Built the patched object in a temporary directory
-  and confirmed both modified functions in its symbol table.
-- **Phase 7.** Read the InfiniBand `MAINTAINERS` entry and the 20 most
-  recent local RDMA core commits.
-- **Phase 8.** Inspected Kbuild, `.config`, multicast capability checks,
-  CM device permissions, and lookup behavior. Ran the candidate’s
-  `release_group()` body in an isolated test using the tree’s userspace
-  rbtree implementation with locking and lifetime operations stubbed.
-  All four cases passed. No InfiniBand device was exposed for a hardware
-  test.
-- **Phase 9.** Compared the evidence with the local [stable kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:9). Field incidence, independent hardware testing, and
-  consequences beyond multicast-table corruption did not drive the
-  decision.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located `68a3e57814de` by exact subject on `origin/master` and
+read its full message and trailers. The older local `master` search
+returned no match. |
+| 2 | Inspected `git show --numstat --patch`, the complete driver probe
+and fallback, and both PCI enable-count operations. Confirmed one
+changed hunk and distinct enable and object-reference lifetimes. [Driver
+fallback](/home/sasha/linux-cve/drivers/edac/ie31200_edac.c:815) · [PCI
+enable](/home/sasha/linux-cve/drivers/pci/pci.c:2132) · [PCI
+disable](/home/sasha/linux-cve/drivers/pci/pci.c:2254) |
+| 3 | Ran line-limited blame, inspected the introducing and related
+commits, tested ancestry against release tags and `HEAD`, and searched
+path-limited file, function, and author histories. Checked maintainer
+roles. [IE31200 maintainer entry](/home/sasha/linux-
+cve/MAINTAINERS:9483) |
+| 4 | Ran `b4 dig -c`, `-a`, `-m`, and `-w`, read all five messages, and
+checked for newer revisions. `b4` rejected combining `-a` and `-m`, so
+they were run separately. Direct web fetches failed and direct archive
+queries returned HTTP 403. The b4 archive interface recovered the thread
+and supported the report, series, and stable-list searches. [Original
+submission and replies](https://lore.kernel.org/linux-
+edac/20260913212500.60272-1-mhun512@gmail.com/) |
+| 5 | With semcode unavailable, used source searches and manual
+caller/callee tracing. Read the PCI probe unwind, driver fallback, ECC
+and registration failures, device-reference helpers, and sibling driver
+paths. [PCI callback unwind](/home/sasha/linux-cve/drivers/pci/pci-
+driver.c:352) · [EDAC probe failures](/home/sasha/linux-
+cve/drivers/edac/ie31200_edac.c:621) |
+| 6 | Checked `git describe HEAD`, the Makefile version, commit
+ancestry, driver blob IDs, local file history, and `git apply --check
+--index`. The local file matches the candidate parent exactly and the
+patch applies. |
+| 7 | Checked EDAC `MAINTAINERS`, Kconfig and Makefile entries, and the
+latest 20 path-limited subsystem and driver commits. [Driver
+configuration](/home/sasha/linux-cve/drivers/edac/Kconfig:181) |
+| 8 | Read the sysfs count accessor, PCI final-disable logic, module-
+load capability check, and bind permissions. Compiled the patched driver
+object against the local prepared headers. Tested the extracted original
+and patched wrappers with stubbed callees across enable failure, probe
+success, `-ENODEV`, and `-ENOMEM`, varying the starting count and cached
+device pointer. All **16 cases per version** matched the expected
+behavior. An initial harness build flagged the unused disable stub in
+the original version, which was corrected before running both tests.
+[Sysfs count](/home/sasha/linux-cve/drivers/pci/pci-sysfs.c:350) · [Bind
+permissions](/home/sasha/linux-cve/drivers/base/bus.c:277) |
+| 9 | Compared the findings with the checked-out stable rules and
+confirmed the candidate is an ancestor of `origin/master`. Physical-
+device behavior, field incidence, and any crash or security impact
+remain **unverified**. The verdict rests on the enable-count leak and
+its verified correction. |
 
 **YES**
 
- drivers/infiniband/core/multicast.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/edac/ie31200_edac.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/infiniband/core/multicast.c b/drivers/infiniband/core/multicast.c
-index bea7df3dd8f32..f549fd928c1c6 100644
---- a/drivers/infiniband/core/multicast.c
-+++ b/drivers/infiniband/core/multicast.c
-@@ -189,7 +189,10 @@ static void release_group(struct mcast_group *group)
+diff --git a/drivers/edac/ie31200_edac.c b/drivers/edac/ie31200_edac.c
+index 6f5fdf43e7732..88af77ee07fe3 100644
+--- a/drivers/edac/ie31200_edac.c
++++ b/drivers/edac/ie31200_edac.c
+@@ -660,7 +660,9 @@ static int ie31200_init_one(struct pci_dev *pdev,
+ 	if (pci_enable_device(pdev) < 0)
+ 		return -EIO;
+ 	rc = ie31200_probe1(pdev, (struct res_config *)ent->driver_data);
+-	if (rc == 0 && !mci_pdev)
++	if (rc)
++		pci_disable_device(pdev);
++	else if (!mci_pdev)
+ 		mci_pdev = pci_dev_get(pdev);
  
- 	spin_lock_irqsave(&port->lock, flags);
- 	if (atomic_dec_and_test(&group->refcount)) {
--		rb_erase(&group->node, &port->table);
-+
-+		if (!RB_EMPTY_NODE(&group->node))
-+			rb_erase(&group->node, &port->table);
-+
- 		spin_unlock_irqrestore(&port->lock, flags);
- 		kfree(group);
- 		deref_port(port);
-@@ -533,6 +536,8 @@ static void join_handler(int status, struct ib_sa_mcmember_rec *rec,
- 		group->rec = *rec;
- 		if (mgids_changed) {
- 			rb_erase(&group->node, &group->port->table);
-+
-+			RB_CLEAR_NODE(&group->node);
- 			is_mgid0 = !memcmp(&mgid0, &group->rec.mgid,
- 					   sizeof(mgid0));
- 			mcast_insert(group->port, group, is_mgid0);
+ 	return rc;
 -- 
 2.53.0
 
