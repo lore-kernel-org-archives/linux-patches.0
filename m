@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873272;
-	b=KsmDRJEyRdoklk1xioIRJYV3aMVMD3DecdY0nSdizPOxfbMarl5LD8MTL2eI2xeMpwA8
-	 G4wjTUKHU/GjrCnHvvqzTywnI2r4ROo0Y64NAVzMrAKZFkCMoPcC+XxUSqXCBfMA2SO95
-	 Qeli9GVeJgEtOENaXORYV/7J3MClZP2HIFI5R0+1mp8/MJZsswmj+n29jeaLhfTrTfwIL
-	 lTVzgrW8n0JWlOWQl+dUFQBZApqF/kmrEhKvM6CYN1e/A/I628bbhsB/tSuUwG3ZkzOKA
-	 m8SoMyG0BBgi+vgWUiFd3dxNB+56bidGtvbO1uJmVriUCJeyku2vkkrkTzV9B8DcCUQ==
+	t=1797873274;
+	b=nJMUGrzaNNCxZJVPlyu3AVz5cQaaTZFdjUgpkjE9Uq0HZngVvHioPF4tLoT8xTB03T5t
+	 oT+DYsTy5/+frds4vZYrgka9dlj9uxxe/IDI9rcRrwlY1Dez4buhSG+NQos7Pa3wuLKhA
+	 fpXl3RQwutobcQ72BUJspVW+P79I6wEovkkWUruLSm7NtTKulLR1pM4bWkEHVQNT8DecM
+	 Zk0CEj05KbymkgrS5pHhHrm7LD2DD77pS8M7nErAToUKfGsco/y8XkClQa9mAaBFxQy/r
+	 V1zHNAYYq6kBdDGRDWKodwvGe4e2opeyEOuLIedwZr55njzgHbrTAArzAPPpEV07JDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873272;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873274;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=p+chEZ+LvgFuHGk+t9s80ubdINoLII1+BtrptqWGdGQ=;
-	b=eGfKpRWLte/wE1A2uKZOOMwn7bnQOKv8UhAl4BLsEG3PuJvgQybgfjvp94G3g0jqTTn0
-	 okkmQgZGSUnXfKAgelL0CcwRCANHITltFxu7ITYs1as4LpbUelzvIkJ/zwj3i/Bkeeghl
-	 umeTyPqXyfSD+hqWt/7szLjXmg/Yn7WSrgsA+G3yzCVXhdbkihmNIlbIIuxjP0qaMA9UE
-	 vVIb6D6PXSt/DJ2P2U+VgsJUqUMrqB9fdPV/MEWFDp0KoiXRr/4dDXnGZpGemv0QBMpIb
-	 rTAxNvaMUSwmRbohXNWErHqeSrtuh3YtYQFUrp3cR9ABjszQFwcF1SXBxRc5SGC9gtQ==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=FZ1KUDte8zGAfHsef5Bd6uWBAeAQm1OCbBaOGctfTaQ=;
+	b=OsySNeelZbPX/GZCKUYx92A+0M/7zP25d7Fzl0OZ/Z8DgJTMNvIUfCbrFF0BFo8socZ3
+	 0IErFw8tul3p4OS4v7NjODoaKDKAYty+B+/lQ0+7pFw+EzaAXJjNL25J4x/cw6kEizgFF
+	 y9QdmGgS2o7EFJKUFDgL/WSNeFycjyopHDIaJQjdshxsI8sgCV2SSxbp4qtreSNCQ9ys0
+	 wAMqbyzajLBCKkgwn66NiY03FwXtMvV22cfOJfZPFcZ4Hz1T/crjwTKVpVdImI6z72BuM
+	 z/CIWnwnifXQHPs1lmXr3WYEwAQH6zp31hFdWwU9acbCR49K/nF0CFVbCSF95w59Nxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSTnq4sG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gGmNQLw8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE30160A5BC4;
-	Mon, 21 Dec 2026 17:14:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA7660A381D;
+	Mon, 21 Dec 2026 17:14:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSTnq4sG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1561A1F008B5;
-	Mon, 21 Dec 2026 17:14:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gGmNQLw8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E46691F000DA;
+	Mon, 21 Dec 2026 17:14:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873272;
-	bh=p+chEZ+LvgFuHGk+t9s80ubdINoLII1+BtrptqWGdGQ=;
+	s=k20260515; t=1797873274;
+	bh=FZ1KUDte8zGAfHsef5Bd6uWBAeAQm1OCbBaOGctfTaQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PSTnq4sG4UKYJavdqjAew+zMd/Hqn+xCa4gC/eSjUJgLiM36vtGFb6TQnGGa+c2Zn
-	 SUeUTMLSegHbWcERrrNyDnbmFIeLqze9LX/54GFWSinU3PZkfj5UlTfw86vX4WQo/R
-	 Dzipb6FZUtIL4Fd09QdteuK7SXdTKNZ9eW2WX9mBITUKo9f0U20/CBlcxNcX4Jpj7s
-	 vqTIo+z+wSUSGy1bUNC4w9/aI6yq+jA6KYwr0uLCEBM4cppUm9pdEsq2/h8XaBdCTT
-	 DuswDu9EMEiM4aZgEqm7UdaKPf+ntcxz8drKiA7DAcBe8CwpvpCSfy9sxPinWGBOx6
-	 t8xNQBO/1xGMg==
+	b=gGmNQLw8yNtZsWfs781U3CXUm7ZW9B1AUfnTxVhj3SiCoMF5VFo0ECEcM4771+hxt
+	 pdJv+AwxwENQ+T+31rOiNB/dszvRmrn/iXGKct/hS7XWHGTXbqcSh0uwWAILJ2HbjX
+	 U+SOOovMEe7tuskevZOiGd4sbKrWONKo6MoGULvnhrQI98Nj76B7dWxhK+J79JAVeW
+	 npypm2LqVcMzAdd1RCWnwmos5MrvOGpJL/jKSDTJj1O+iEY4fqRBPo/+LenLDKHq5t
+	 F+ru+p1+e0nm9YPHOgmD5UrNqEHX4RydhQDqWNnQ2g16ANJbfdiZi8gduk7ynzNqkE
+	 IrQ2LwEddvzRw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jesse Zhang <Jesse.Zhang@amd.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Guopeng Zhang <zhangguopeng@kylinos.cn>,
+	Ridong Chen <ridong.chen@linux.dev>,
+	Waiman Long <longman@redhat.com>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	lizefan.x@bytedance.com,
+	hannes@cmpxchg.org,
+	corbet@lwn.net,
+	cgroups@vger.kernel.org,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amdgpu/userq: reject mappings without a backing BO
-Date: Mon, 21 Dec 2026 11:49:15 -0500
-Message-ID: <20261221171316.1184659-40-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] docs: cgroup-v2: Describe effective CPUs of partition roots
+Date: Mon, 21 Dec 2026 11:49:16 -0500
+Message-ID: <20261221171316.1184659-41-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,289 +69,380 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jesse Zhang <Jesse.Zhang@amd.com>
+From: Guopeng Zhang <zhangguopeng@kylinos.cn>
 
-[ Upstream commit 24c946017bbd4ed40853072ab4ca16aa1bc4f5ab ]
+[ Upstream commit aa4decd2d9ee506b9878c9c4617f29cc08fc41e9 ]
 
-PRT mappings have a bo_va but no backing BO. Reject them when validating
-queue buffers and when looking up the WPTR for MES or USERQ_SIGNAL, before
-passing the BO to the reservation or CPU mapping helpers.
+The cpuset.cpus.effective description says that the effective CPUs are
+granted by the parent and are normally a subset of cpuset.cpus. This
+does not always hold for a valid non-root partition root. Its effective
+CPUs are the active CPUs in cpuset.cpus.exclusive.effective after CPUs
+assigned to valid child partition roots are removed.
 
-Repeat the check at the WPTR lookups because the VM reservation is dropped
-between initial validation and use.
+If cpuset.cpus.exclusive differs from cpuset.cpus, the effective CPUs
+may therefore be outside cpuset.cpus. Remote partitions also do not
+necessarily get their CPUs from their immediate parent.
 
-Without this, pointing a user queue's WPTR at a PRT (sparse) VA mapping
-makes mes_userq_create_wptr_mapping() dereference a NULL bo (base.bo) and
-oops in the reservation helper:
-
-  BUG: kernel NULL pointer dereference, address: 0000000000000158
-  Oops: 0000 [#1] SMP NOPTI
-  CPU: 0 UID: 0 PID: 4558 Comm: amd_fuzzing Tainted: G            E       7.1.0+
-  RIP: 0010:drm_exec_lock_obj+0x2b/0x140 [drm_exec]
-  CR2: 0000000000000158
-  Call Trace:
-   drm_exec_prepare_obj+0x25/0x60 [drm_exec]
-   mes_userq_create_wptr_mapping+0xc4/0x1c0 [amdgpu]
-   mes_userq_mqd_create+0x351/0x870 [amdgpu]
-   amdgpu_userq_ioctl+0x7ef/0xf80 [amdgpu]
-   drm_ioctl_kernel+0xac/0x110 [drm]
-   drm_ioctl+0x2c6/0x5b0 [drm]
-   amdgpu_drm_ioctl+0x4f/0x90 [amdgpu]
-   __x64_sys_ioctl+0xa0/0xf0
-   do_syscall_64+0xa3/0x4d0
-
-Reviewed-by: Christian König <christian.koenig@amd.com>
-Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Suggested-by: Ridong Chen <ridong.chen@linux.dev>
+Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
+Signed-off-by: Guopeng Zhang <zhangguopeng@kylinos.cn>
+Reviewed-by: Waiman Long <longman@redhat.com>
+Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.6. In this tree, any render-node
-client on a GPU with user queues turned on can trigger the NULL-pointer
-oops, and the fix is three extra NULL checks. The upstream patch does
-not apply here as-is: all three hunks fail because of a later refactor.
-Changing only the context lines is enough to make it apply.
+Backport `aa4decd2d9ee5` to the checked-out **Linux v7.3.6** tree. Its
+guide gives administrators the wrong rule for interpreting
+`cpuset.cpus.effective` on a valid non-root partition. The local
+implementation supports the behavior described by the patch, both
+diagrams match the code, and the documentation change applies cleanly on
+its own.
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1** Subsystem `drm/amdgpu/userq`. Verb "reject", which means
-  adding a validation check. It turns down VA mappings that have no
-  backing BO (PRT/sparse mappings) when they are used as user-queue
-  buffers.
-- **1.2** Tags: one Reviewed-by from Christian König (amdgpu/TTM
-  maintainer); SoBs from Jesse Zhang (author) and Alex Deucher (amdgpu
-  maintainer). There is no Fixes:, Cc: stable, Reported-by: or Link:.
-- **1.3** The message includes a full oops: `BUG: kernel NULL pointer
-  dereference, address: 0000000000000158` at `drm_exec_lock_obj`,
-  reached from `amdgpu_userq_ioctl → mes_userq_mqd_create →
-  mes_userq_create_wptr_mapping`. The process name is `amd_fuzzing`, so
-  a fuzzer found it from userspace. It also explains that the check is
-  repeated at the WPTR lookups because the VM reservation is dropped
-  between validation and use.
-- **1.4** This is a plainly stated crash fix, not one hidden behind
-  cleanup wording.
-
-## Phase 2: Diff
-
-- **2.1** Three files, 3 lines changed (+3/−3), each a one-condition
-  change. Functions: `amdgpu_userq_input_va_validate()`,
-  `amdgpu_userq_fence_read_wptr()`, `mes_userq_create_wptr_mapping()`.
-- **2.2** Each `if (!mapping)` becomes `if (!mapping ||
-  !mapping->bo_va->base.bo)` and returns -EINVAL. Before the change, a
-  PRT mapping passed the check and `bo_va->base.bo` (NULL) was passed to
-  `drm_exec_prepare_obj`/`drm_exec_lock_obj`, and later to
-  `amdgpu_bo_kmap`.
-- **2.3** Category: NULL pointer dereference (adds a missing check).
-- **2.4** The fix is obviously correct. It only adds an early -EINVAL on
-  a path that would otherwise crash. A user queue backed by a PRT
-  mapping cannot work anyway (there is no BO to kmap or put in GART), so
-  nothing valid is rejected. Regression risk is negligible.
-
-## Phase 3: Git history
-
-- **3.1** Blame in 7.3.6:
-  - `mes_userqueue.c:56-62` comes from 1fc6c8ab45dbe "drm/amdgpu/userq:
-    fix access to stale wptr mapping" (amd-drm-next-7.2).
-  - `amdgpu_userq_fence.c:386-392` comes from 3aab50410653f (7.2 cycle).
-  - The validate check at `amdgpu_userq.c:259` comes from ef7dc711a664b
-    (7.2 cycle).
-  - All of it is in v7.3.
-- **3.2** No Fixes: tag.
-- **3.3** Mainline v7.3..fix touched these files often. The relevant one
-  is 770fe0ab82f67 "make amdgpu_vm_bo_lookup_mapping() take a raw
-  address", an API refactor across 8 files. It is the only reason the
-  patch conflicts. It is not a semantic prerequisite.
-- **3.4** Jesse Zhang is a regular AMD amdgpu contributor. The patch
-  went through Alex Deucher's tree.
-- **3.5** No real dependencies. The fix uses only `bo_va->base.bo`,
-  which exists in 7.3.
-
-## Phase 4: Mailing list
-
-- **4.1** `b4 dig` found it at
-  https://patch.msgid.link/20260929085357.3900280-1-Jesse.Zhang@amd.com.
-  It is a single version (v1) and a standalone patch.
-- **4.2** The only reply is Christian König's Reviewed-by, with no other
-  comments. There were no NAKs and no stable discussion.
-- **4.3–4.5** No external bug report (the reporter is AMD's internal
-  fuzzer). I did not search the stable list for related discussion.
-
-## Phase 5: Code semantics
-
-- **Callers.** `amdgpu_userq_input_va_validate` is called from
-  `amdgpu_userq_create` (queue_va, rptr_va, wptr_va) and from
-  mes_userqueue.c (eop, shadow, csa VAs).
-  `mes_userq_create_wptr_mapping` is called from `mes_userq_mqd_create`.
-  `amdgpu_userq_fence_read_wptr` is called from
-  `amdgpu_userq_signal_ioctl`.
-- **Reachable from userspace.** Both ioctls are
-  `DRM_AUTH|DRM_RENDER_ALLOW` (`amdgpu_drv.c:3097-3098`). PRT mappings
-  need no BO handle: in `amdgpu_gem_va_ioctl` the `AMDGPU_VM_PAGE_PRT`
-  path uses `fpriv->prt_va` (amdgpu_gem.c:952). That `bo_va` was created
-  with `amdgpu_vm_bo_add(adev, &fpriv->vm, NULL)` (amdgpu_kms.c:1517),
-  so its `base.bo` is NULL.
-- **Crash path in 7.3.** Validation (amdgpu_userq.c:259) only checks
-  that a mapping exists, so a WPTR in a PRT range passes. Then `obj =
-  wptr_mapping->bo_va->base.bo; drm_exec_prepare_obj(&exec,
-  &obj->tbo.base, ...)` dereferences NULL. This matches the trace.
-
-## Phase 6: This tree (v7.3.6)
-
-- **6.1** All three buggy checks are present and identical in effect to
-  mainline before the fix.
-- **6.2** The patch does not apply as-is (`git apply` and `patch` fail
-  on all 3 hunks). The cause is that 770fe0ab82f67 is not in 7.3: here
-  the lookups still pass `start_page`, `addr >> PAGE_SHIFT` and `wptr >>
-  PAGE_SHIFT`. If only those context lines are rewritten, with the
-  `-`/`+` lines untouched, the patch passes `git apply --check -C1`. The
-  backport is trivial, but it is context-only manual work. Pulling in
-  the 8-file refactor as a prerequisite would be the wrong approach.
-- **6.3** No equivalent fix exists in 7.3.y. Related userq fixes are
-  already backported there (bbe9725329662 "fix reading the WPTR at a
-  non-zero BO offset", 6caf097214b89), so 7.3.y keeps up with fixes to
-  this code.
-
-## Phase 7: Subsystem
-
-- amdgpu user-mode queues (drivers/gpu/drm/amd). The amdgpu driver as a
-  whole is IMPORTANT. User queues are newer and under heavy development
-  (many mainline changes since v7.3).
-
-## Phase 8: Impact and risk
-
-- **8.1 Who is affected.** AMD GPUs whose user queues are enabled. In
-  7.3, the gfx11/gfx12 and sdma6/sdma7 defaults (`user_queue=-1`) leave
-  user queues disabled. Users get them by booting with
-  `amdgpu.user_queue=1` or `2`.
-- **8.2 Trigger.** Once user queues are enabled, any unprivileged
-  render-node client can trigger it with a PRT VA map followed by a
-  USERQ create (or a USERQ_SIGNAL whose WPTR is in a PRT range). It is
-  deterministic, not a race.
-- **8.3 Severity.** Kernel NULL-deref oops reachable from an
-  unprivileged ioctl: HIGH or CRITICAL.
-- **8.4 Risk-benefit.** Real benefit (removes a user-triggerable oops)
-  against very low risk (3 conditions on an error path). The only
-  drawback is that the backport needs its context lines adjusted.
-
-## Phase 9: Synthesis
-
-**For:**
-- The crash is fuzzer-found, deterministic and reachable by unprivileged
-  users, with a full oops in the message.
-- The fix is 3 trivial lines and was reviewed by the TTM/amdgpu
-  maintainer.
-- The buggy code is fully present in 7.3.6.
-- 7.3.y already takes userq stability fixes.
-
-**Against:**
-- The upstream patch does not apply cleanly; it needs a context-only
-  adaptation.
-- User queues are opt-in on 7.3, which narrows the affected population.
-
-**Stable rules:**
-
-| Rule | Result |
+| Step | Record: |
 |---|---|
-| 1. Obviously correct | PASS |
-| 2. Fixes a real bug | PASS (oops reproduced) |
-| 3. Important issue | PASS (NULL-deref oops from an ioctl) |
-| 4. Small and contained | PASS (3 lines) |
-| 5. No new features or APIs | PASS |
-| 6. Applies to this tree | PASS only with trivial context adjustment;
-the upstream patch does not apply as-is |
+| 1.1 Subject | `docs: cgroup-v2`, verb `Describe`. The commit corrects
+the description of effective CPUs for cpuset partition roots. |
+| 1.2 Tags | `Suggested-by: Ridong Chen <ridong.chen@linux.dev>` ·
+`Reviewed-by: Ridong Chen <ridong.chen@linux.dev>` · `Signed-off-by:
+Guopeng Zhang <zhangguopeng@kylinos.cn>` · `Reviewed-by: Waiman Long
+<longman@redhat.com>` · `Signed-off-by: Tejun Heo <tj@kernel.org>`.
+These are all five trailers. |
+| 1.3 Body | The old description says effective CPUs come from the
+parent and normally form a subset of `cpuset.cpus`. A valid non-root
+partition can have effective CPUs outside that request, and a remote
+partition can obtain CPUs from the top cpuset. The observable symptom is
+a control-file value the guide predicts incorrectly. The message
+identifies no affected version or runtime failure. |
+| 1.4 Hidden fix | `Describe` understates the change. The patch corrects
+a verifiably inaccurate statement about an existing userspace interface.
+|
 
-**9.3** No exception category applies.
+### Phase 2 — Diff
 
-## Verification
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One hunk in `Documentation/admin-guide/cgroup-v2.rst`,
+**49 insertions and 10 deletions**. It changes one control-file entry
+and no functions. |
+| 2.2 Before and after | The old entry applies the parent/subset rule
+generally. The replacement explains parent inheritance for members and
+invalid roots, then gives the separate calculation for valid non-root
+partitions. Two diagrams demonstrate the results. |
+| 2.3 Mechanism | For a valid non-root partition, the controller filters
+its effective exclusive allocation to active CPUs and removes CPUs
+assigned to valid child partitions. In the example, `cpuset.cpus=0-3`,
+the exclusive allocation is `2-5`, CPU 5 is offline, and no child has an
+allocation. The effective result is `2-4`. **CPU 4 is the concrete
+counterexample to the old subset rule.** |
+| 2.4 Quality | The wording matches the local mask calculations.
+Docutils parsed both diagrams, and independent set-arithmetic checks
+passed for all four illustrated outcomes. The patch changes only prose
+and examples, so its regression risk is confined to documentation
+accuracy. |
 
-- [Phase 1] `git show 24c946017bbd4`: confirmed the message and tags. It
-  is in next-20261006, after v7.3.
-- [Phase 2] Diff confirmed: 3 one-line condition changes in 3 files.
-- [Phase 3] `git blame` in 7.3.6: the buggy lookups come from
-  1fc6c8ab45dbe, 3aab50410653f and ef7dc711a664b, all in the 7.2 cycle.
-- [Phase 3] `git log v7.3..24c946017bbd4 -G`: the context conflict comes
-  from 770fe0ab82f67 (8-file API refactor, not a needed dependency).
-- [Phase 4] `b4 dig -c`: single v1 posting, msgid
-  `20260929085357.3900280-1-Jesse.Zhang@amd.com`. Saved mbox shows only
-  Christian König's Reviewed-by and no objections.
-- [Phase 5] `amdgpu_gem.c:905-975`: the PRT path uses `fpriv->prt_va`
-  without a BO handle. `amdgpu_kms.c:1517`: `prt_va` is added with a
-  NULL BO.
-- [Phase 5] `amdgpu_drv.c:3097-3098`: USERQ and USERQ_SIGNAL have
-  DRM_RENDER_ALLOW.
-- [Phase 5] `mes_userqueue.c:498`: `create_wptr_mapping` is called with
-  the user-supplied wptr address. `amdgpu_userq.c:709-718`: validation
-  only checks that a mapping exists.
-- [Phase 6] `git describe HEAD` = v7.3.6.
-- [Phase 6] `git apply --check` and `patch --dry-run` of the upstream
-  patch fail on all 3 hunks. A context-only rewritten copy (/tmp/userq-
-  prt-73.patch) passes `git apply --check -C1`. I did not build it.
-- [Phase 6] `git log v7.3..HEAD` shows userq fixes bbe9725329662 and
-  6caf097214b89 already in 7.3.y.
-- [Phase 8] gfx_v11_0, gfx_v12_0 and sdma_v6/v7 `early_init`:
-  `user_queue=-1` sets `disable_uq = true`, so the bug is reachable only
-  with user queues enabled.
-- UNVERIFIED: I did not compile the adapted patch, and did not check the
-  stable mailing list for an existing request.
+### Phase 3 — Git history
 
-The fix is small and obviously correct, and it closes an unprivileged
-NULL-deref oops whose code is fully present in 7.3.6. It needs only a
-context-line backport, not the refactor.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | Blame attributes the old paragraph to
+`4ec22e9c5a90e`, first present in the v5.0 release cycle. The wording
+predates the behavior that made it misleading. Remote partitions arrived
+with `181c8e091aae1` in the v6.7 cycle. The decisive change for the
+subset claim was `737bb142a00d5`, which made `cpuset.cpus.exclusive`
+independent of `cpuset.cpus` in the v6.11 cycle. All three are ancestors
+of local `HEAD`. |
+| 3.2 `Fixes` target | The commit has no `Fixes` trailer. Blame, the
+feature commits, and release-tag ancestry establish the relevant history
+independently. |
+| 3.3 Related changes | The preceding upstream commit, `7abedcd2ab797`,
+documents boot-isolated CPUs in `cpuset.cpus.isolated`. The local guide
+also includes `8c6412fecad0c`, concerning a child root under an isolated
+parent. Neither supplies text or behavior required by this hunk. |
+| 3.4 Author | Guopeng Zhang is a recurring cpuset contributor. Path-
+limited history includes the boot-isolation implementation
+`6c37d7e074a4b`, its selftest `87d347a8c8545`, and `024e82e1d39e2` in
+`update_prstate()`. `MAINTAINERS` identifies Waiman Long as cpuset
+maintainer and Ridong Chen as reviewer. |
+| 3.5 Prerequisites | The exclusive-mask interfaces, remote partitions,
+and independent exclusive CPU selection are present locally. The commit
+was submitted as patch 2/2 and applies independently of patch 1/2. |
+
+### Phase 4 — Mailing-list review
+
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig` matched the committed diff by
+patch ID to **v3 2/2**. In v1, Ridong Chen requested separate diagrams
+for valid roots and member/invalid roots. In v2, he requested an offline
+CPU to distinguish the two effective masks and offered his review tag.
+V3 incorporated both requests. Waiman Long reviewed the series. The
+retrieved discussions contained no outstanding objection or stable
+nomination. [v1 review](https://lore.kernel.org/r/8ecbc327-cd54-439c-
+8493-78ceb11645bb@linux.dev/) · [v2 review](https://lore.kernel.org/r/4c
+5c4ec8-ef44-47d7-99b5-355b5ffdfcf9@linux.dev/) · [v3 patch](https://lore
+.kernel.org/r/20260922092034.68840-3-guopeng.zhang@linux.dev/) |
+| 4.2 Recipients | `b4 dig -w` confirmed that Long, Chen, cgroup
+maintainers Tejun Heo, Johannes Weiner and Michal Koutný, Jonathan
+Corbet, and the cgroups, linux-doc and linux-kernel lists were included.
+Long’s series review is explicit. [Maintainer review](https://lore.kerne
+l.org/r/9fadb6a1-df92-4c8f-96f3-f5fdf43e68d4@redhat.com/) |
+| 4.3 Bug report | No `Reported-by` or `Link` trailer identifies a
+separate incident. Review establishes the documentation discrepancy. The
+number of affected users is unverified. |
+| 4.4 Series | Patch 1 describes `cpuset.cpus.isolated`. Patch 2
+describes `cpuset.cpus.effective`. The cover letter identifies them as
+separate corrections, and the local apply check confirms their
+independence. [Series cover letter](https://lore.kernel.org/r/2026092209
+2034.68840-1-guopeng.zhang@linux.dev/) |
+| 4.5 Stable discussion | Stable-list archive searches for the exact
+subject and related `cpuset.cpus.effective` documentation subjects
+returned no matches. This is a search result, not evidence of a
+maintainer decision. |
+
+### Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 Functions | No function changes. The relevant local
+implementations are `compute_effective_cpumask()`,
+`compute_partition_effective_cpumask()`, `compute_excpus()`,
+`remote_partition_enable()`, and `cpuset_common_seq_show()`. |
+| 5.2 Callers | `update_cpumasks_hier()` selects the partition or
+ordinary calculation according to partition validity and remote state.
+`cpuset_hotplug_update_tasks()` also uses these helpers. The
+`cpus.effective` file registers `cpuset_common_seq_show()` as its read
+handler. |
+| 5.3 Callees | The ordinary calculation intersects the request with the
+parent’s effective mask and copies the parent mask if that intersection
+is empty on v2. The partition calculation calls `compute_excpus()`,
+intersects with `cpu_active_mask`, then subtracts each still-valid child
+partition’s `effective_xcpus`. Remote enablement calls
+`partition_xcpus_add()` with a null parent argument, which selects
+`top_cpuset`. |
+| 5.4 Reachability | A cpuset configuration write reaches
+`cpuset_write_resmask()`, a mask update, and hierarchy recomputation.
+Reading `cpuset.cpus.effective` prints the resulting
+`cs->effective_cpus`. The discrepancy is directly visible through the
+documented file. |
+| 5.5 Similar cases | The local partition selftest contains expected
+masks for a remote partition using CPUs `2-3` while its immediate parent
+has effective CPU `4`, and for a member inheriting its parent’s CPUs
+after its request is cleared. These expectations corroborate both sides
+of the distinction. [Mask calculation](/home/sasha/linux-
+cve/kernel/cgroup/cpuset.c:2203) · [Read handler](/home/sasha/linux-
+cve/kernel/cgroup/cpuset.c:3607) · [Selftest cases](/home/sasha/linux-
+cve/tools/testing/selftests/cgroup/test_cpuset_prs.sh:266) |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Local defect | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138e`. The Makefile agrees. The misleading paragraph is
+present verbatim, alongside the implementation that contradicts it.
+[Local guide](/home/sasha/linux-cve/Documentation/admin-
+guide/cgroup-v2.rst:2539) |
+| 6.2 Backport difficulty | **Clean apply.** Both `git apply --check
+--verbose` against the working tree and `git apply --cached --check
+--verbose` against the index accepted the upstream diff. No adjustment
+is required. |
+| 6.3 Equivalent fixes | Local commits `641635cbb850e` and
+`bc6f75f16ceb8` address mask recomputation and partition validity.
+Inspection of the current guide confirms that the inaccurate paragraph
+remains. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Subsystem | **IMPORTANT** — the cgroup v2 cpuset controller’s
+administration guide. The affected interface reports CPU availability
+for cpuset-enabled cgroups. |
+| 7.2 Activity | The last 20 non-merge changes under `kernel/cgroup/`
+include work on effective CPU calculation, partition validity, and
+remote partition updates. The local implementation was therefore checked
+directly, including those changes. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Administrators and readers interpreting cgroup v2
+cpuset partitions on `CONFIG_CPUSETS` systems. |
+| 8.2 Trigger | The subset error becomes visible when a valid partition
+has an active exclusive CPU outside `cpuset.cpus`. The parent-source
+error is visible with a remote partition. Observing either requires read
+access to the file. Remote partition creation checks `CAP_SYS_ADMIN`.
+Neither discrepancy depends on a race. Frequency in deployed systems is
+unverified. |
+| 8.3 Severity | **LOW.** The guide can lead a reader to misinterpret a
+correct CPU assignment. The identified defect is in the description. No
+crash, corruption, or scheduling failure was reported for this patch. |
+| 8.4 Risk and benefit | The benefit is specific and demonstrable: the
+corrected rule predicts the CPU list an administrator actually reads.
+Backport risk is very low because the patch changes one guide entry,
+applies cleanly, and has subsystem review. |
+
+### Phase 9 — Stable decision
+
+**9.1 Record:** Evidence for backporting includes a concrete
+counterexample in the local implementation, reviewed wording, verified
+examples, and clean standalone application. The limiting factor is low
+severity. Deployment frequency and the number of readers affected remain
+unknown.
+
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Checked both calculation paths,
+validated all example outcomes, and parsed both diagrams with Docutils.
+|
+| Fixes a real user-facing bug | PASS | The current guide predicts the
+wrong relationship between two readable CPU masks. |
+| Important runtime failure | FAIL | The demonstrated impact is
+incorrect administration guidance, with low severity. |
+| Small and contained | PASS | One hunk in one guide entry, `+49/−10`,
+including both diagrams. |
+| No new feature or API | PASS | The patch documents existing control
+files and changes no executable code. |
+| Applies to the local tree | PASS | Both working-tree and index dry
+runs succeeded. |
+
+**9.3 Record:** The requested documentation-fix exception applies. This
+corrects the meaning of a userspace-visible value and has a concrete
+benefit beyond editorial cleanup. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:10)
+
+**9.4 Record:** The technical evidence supports taking this commit alone
+for v7.3.6.
+
+### Verification
+
+- **Phase 1** — Located the commit by a path-limited subject search on
+  `origin/master`. `git log` and `git show` confirmed its identity,
+  author, body, and five trailers.
+- **Phase 2** — Compared the supplied preimage and postimage blobs, raw
+  diff, and numstat. Confirmed one documentation hunk and its line
+  counts. Docutils parsed the changed subsection into two literal
+  diagrams. Four independent set-arithmetic checks passed.
+- **Phase 3** — Blamed the paragraph at both the candidate’s parent and
+  local `HEAD`. Read the feature commits and checked ancestry against
+  `HEAD` and bounding release tags. Path-limited file, author, and
+  function-name histories identified the companion patch and related
+  implementation changes. Checked reviewer roles in
+  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:6674).
+- **Phase 4** — Ran `b4 dig -c`, `-a`, and `-w`, retrieved all three
+  revision threads with `b4 mbox`, and read the reviewer replies and
+  cover letters. Direct web access to lore failed, including HTTP 403
+  responses. The b4 archive supplied the messages and stable-list search
+  results. Initial temporary-file and b4 API attempts failed and were
+  superseded by successful in-memory retrieval.
+- **Phase 5** — No semcode tools were available. Source searches traced
+  cgroup file registration, write handlers, hierarchy and hotplug
+  calculations, remote allocation, and the read handler. Inspected the
+  matching selftest expectations.
+- **Phase 6** — Verified the checkout with `git describe`, `git rev-
+  parse`, and the Makefile. Confirmed the examined guide and
+  implementation matched `HEAD`. Checked the current paragraph, related
+  local commits, and both clean-apply results.
+- **Phase 7** — Read the cgroup and cpuset maintainer entries and the
+  last 20 non-merge subsystem commits.
+- **Phase 8** — Checked the Kconfig entry, remote enablement privilege
+  check, control-file read path, and patch scope. **Unverified:**
+  deployment frequency and affected-user count. No live partition or
+  CPU-hotplug selftest was run.
+- **Phase 9** — Compared the verified results with the checkout’s stable
+  rules and the requested documentation exception. Sandbox mount
+  failures interrupted several initial reads. The substantive checks
+  reported above completed on retry.
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c       | 2 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c | 2 +-
- drivers/gpu/drm/amd/amdgpu/mes_userqueue.c      | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+ Documentation/admin-guide/cgroup-v2.rst | 59 ++++++++++++++++++++-----
+ 1 file changed, 49 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-index 05148a3756ac1..1caaa71d3f352 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-@@ -253,7 +253,7 @@ int amdgpu_userq_input_va_validate(struct amdgpu_device *adev,
- 		return -EINVAL;
+diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
+index 4afca41193adc..2c445829e24d2 100644
+--- a/Documentation/admin-guide/cgroup-v2.rst
++++ b/Documentation/admin-guide/cgroup-v2.rst
+@@ -2536,16 +2536,55 @@ Cpuset Interface Files
+ 	A read-only multiple values file which exists on all
+ 	cpuset-enabled cgroups.
  
- 	va_map = amdgpu_vm_bo_lookup_mapping(vm, start_addr);
--	if (!va_map)
-+	if (!va_map || !va_map->bo_va->base.bo)
- 		return -EINVAL;
+-	It lists the onlined CPUs that are actually granted to this
+-	cgroup by its parent.  These CPUs are allowed to be used by
+-	tasks within the current cgroup.
+-
+-	If "cpuset.cpus" is empty, the "cpuset.cpus.effective" file shows
+-	all the CPUs from the parent cgroup that can be available to
+-	be used by this cgroup.  Otherwise, it should be a subset of
+-	"cpuset.cpus" unless none of the CPUs listed in "cpuset.cpus"
+-	can be granted.  In this case, it will be treated just like an
+-	empty "cpuset.cpus".
++	It lists the active CPUs available to tasks in this cgroup.
++
++	For a cgroup that is not a valid partition root, an empty
++	"cpuset.cpus" makes "cpuset.cpus.effective" show all CPUs
++	available from the parent cgroup. Otherwise, it is a subset
++	of "cpuset.cpus" unless none of the requested CPUs can be
++	granted. In that case, it is treated like an empty
++	"cpuset.cpus".
++
++	For example::
++
++	  P (cpuset.cpus.effective=0-3)
++	  |
++	  +-- C0 (member):       cpuset.cpus=1-2
++	  |                      cpuset.cpus.effective=1-2
++	  +-- C1 (invalid root): cpuset.cpus=4-5
++	  |                      cpuset.cpus.effective=0-3
++	  \-- C2 (member):       cpuset.cpus=<empty>
++	                         cpuset.cpus.effective=0-3
++
++	C0 gets CPUs 1-2 because they are available from P.
++	None of C1's requested CPUs 4-5 are available from P, so C1 uses P's
++	effective CPUs 0-3 instead.
++	C2 has an empty "cpuset.cpus" and therefore also uses P's effective
++	CPUs 0-3.
++
++	For a valid non-root partition root, "cpuset.cpus.effective" contains
++	the active CPUs from "cpuset.cpus.exclusive.effective" except
++	those granted to valid child partition roots. If
++	"cpuset.cpus.exclusive" is set to a value different from
++	"cpuset.cpus", the effective CPUs need not be a subset of
++	"cpuset.cpus".
++
++	For example, if CPUs 2-5 are allocated to P for exclusive use,
++	CPUs 2-4 are active, CPU 5 is offline, and none of CPUs 2-5 are
++	assigned to a valid child partition root::
++
++	  top (root)
++	  |
++	  \-- P (valid partition root)
++	      cpuset.cpus=0-3
++	      cpuset.cpus.exclusive=2-5
++	      cpuset.cpus.exclusive.effective=2-5
++	      cpuset.cpus.effective=2-4
++
++	P has 2-5 in "cpuset.cpus.exclusive.effective", including the
++	offline CPU 5. CPU 5 is excluded from "cpuset.cpus.effective",
++	leaving 2-4. The result also shows that "cpuset.cpus.effective"
++	need not be a subset of "cpuset.cpus", which is 0-3.
  
- 	/* Lookup guarantees start_addr is mapped; ensure full span is covered. */
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
-index d080b695fed6f..e11836bd62871 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
-@@ -384,7 +384,7 @@ static int amdgpu_userq_fence_read_wptr(struct amdgpu_device *adev,
- 			goto lock_error;
+ 	Its value will be affected by CPU hotplug events.
  
- 		mapping = amdgpu_vm_bo_lookup_mapping(queue->vm, addr);
--		if (!mapping) {
-+		if (!mapping || !mapping->bo_va->base.bo) {
- 			ret = -EINVAL;
- 			goto lock_error;
- 		}
-diff --git a/drivers/gpu/drm/amd/amdgpu/mes_userqueue.c b/drivers/gpu/drm/amd/amdgpu/mes_userqueue.c
-index 2be6db7242877..912efa378a1f7 100644
---- a/drivers/gpu/drm/amd/amdgpu/mes_userqueue.c
-+++ b/drivers/gpu/drm/amd/amdgpu/mes_userqueue.c
-@@ -54,7 +54,7 @@ mes_userq_create_wptr_mapping(struct amdgpu_device *adev,
- 			goto fail_lock;
- 
- 		wptr_mapping = amdgpu_vm_bo_lookup_mapping(vm, wptr);
--		if (!wptr_mapping) {
-+		if (!wptr_mapping || !wptr_mapping->bo_va->base.bo) {
- 			ret = -EINVAL;
- 			goto fail_lock;
- 		}
 -- 
 2.53.0
 
