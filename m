@@ -1,67 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874791;
-	b=xC5QkAdlXqgXoviczm9QEwT86YLsiIf/koGyLAUMXe9fSeM7lvzS/fDYuQ4nVaWciCvF
-	 eWhX7fM9QVhE3Gr4WFPxmZv7cMrc8nobXAUqUEli6W8PXazpdMBEcN4rMMB6P8E3z5kGy
-	 6x26VwAnUpiD2NElVXfwF4SeON/EZ2zDyiYi4ReRrOVj9Z2/sN4kFlov2Bkr396AU5KnL
-	 XPtO2kwHAY0ERsmVLw1zbPuK73YdYKVQdiIKa/PNnHULjtELnH1KIXb0+hNdLndVGDF/J
-	 R9iKKRDHrbCOLXjTl/6Oyp1Yysl0oI1054I+zMWPmb5hBPpxGPPaXnHUgD8zmZELZ9w==
+	t=1797874792;
+	b=SrJNEGG6A1qFCPBqhr4eBPRRY+ql3kamfw410XFGCPt1PTGpjQhRJTiBDwy4ARaM76Vo
+	 FcQVkqh8clX7Tjm5guflLsBjE/S03pVG2K74hYcK8K03Drd9eyoGLf8CPU7Avy67DhP6I
+	 WKUS9c7bHYl70bNd9i/mFurZyTaAX9Xlp5ZiGHXJBgeaggrE4yR/8EYWFrKmfhyZAkSct
+	 +BCg7QsguiUaY4LQMQmLIoQd6JKGW7ghbyxR1/aQAPg8jHSmf4Tl9q7RzLnuwnKSZIA3C
+	 dofXYPR1sms8VZVHDRJf/bnLFMz+cEDQ4ZyocP03o6ymvgoNz58fNTBUej9FFmAiZCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874791;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874792;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=h3PEpyZrmC2OtLzjTZ/0piu2qffYqQWZRIFm74gemJw=;
-	b=QpjUloEkniVrrVPKsCIaGGdUXI5P3sO3QY3xyp3WEVCwKIsQ5hFP3CeKhxtaUKj/pP1h
-	 qYGsEsbYz05pSYyMNeyRtXtPqQ0R3LboDGc8BOVfOzvZGFOAcgoz7uzIr6o0nB0IxKFfV
-	 CsVSb2MJ41BLd8fsVVxJ542KlQwHA0NSOx5bRO5jBYE/tBajgw11zl28kP4amT+3QvHAs
-	 FG02IpqSFGwD4g7yG4EFpxUB2uOs/qZfFrdoE9oKD1v7DWVtsgLSV/qyWHtSV6uHpdgKW
-	 RMRJttjnI1MX2sQ3Utqitx6+rXug3VIbtdAEkDVJiH2UYnfBXit6YEagWGefL3mYIxA==
+	bh=+T/JyI6YEcnd33sYIlRbqQX6Kv6pNwmlswHVu6HEUgg=;
+	b=rAfrAYasnfP5bjum6yFsotsXZTLya9+sgL7A5kAhEAd0hZwfHZElInkIlX1qH5J3rS9G
+	 WKtyhjymMcZcgJi9+/eDFq6wQqHOU1ikKaUthVIn97IxtI2fbQ6CI+wGVgKYwr0ph+KBh
+	 87r6O0x6CO2duy2Bqx+7+9s00cly3MScFK1EAoe5y7czjiF2OjLLJXNz3WktENj5IMax1
+	 322jIMpczoFQpOqfu9IXkZVXxMo5jZBp/YxmeJxDYnWHuFRA9WUtmXJvN1tM6xM3BQ0nG
+	 +6qGfapWtNyLj0iGcsoigO2iQWuRTDlFu4zVPeJoirkV2b52+uqEijP5LgST6TnHYbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqZhphSR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E4Yd63hR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FABD60BAC21;
-	Mon, 21 Dec 2026 17:39:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3213160BAC2B;
+	Mon, 21 Dec 2026 17:39:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqZhphSR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D61A31F000D9;
-	Mon, 21 Dec 2026 17:39:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E4Yd63hR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 467731F000DB;
+	Mon, 21 Dec 2026 17:39:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874790;
-	bh=h3PEpyZrmC2OtLzjTZ/0piu2qffYqQWZRIFm74gemJw=;
+	s=k20260515; t=1797874792;
+	bh=+T/JyI6YEcnd33sYIlRbqQX6Kv6pNwmlswHVu6HEUgg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CqZhphSRieLf940O9FtrddB15ZA1Ca+s7OKPOhUn4xDQsU+rHfFmyEJmiLP3JrHBW
-	 86YFUWiE+g8FMBbc5F5V8R1njS/M4GVRqWIJWQcJcX+qj2mRV3XJRzXEv8OvLya/Az
-	 I6Vi032FarpAHIKi8sRZTGcpnkwhjtYvS9mgxhRtFEvZNOkvzY1Tq0KyYcO5wCQHid
-	 hF9MS59PNVCpCF5rC7kgAzwJBOuNwQ8oMVXYaG7HDuolpSFZ8UicspGb2UJBWBz2GC
-	 7oopJw6BO6QlJVcKnc5zHOqzvPEcorWtDYApN11gLXYVPteLqLGZAdLS/JAjns+hpn
-	 RlRebM3+AUkxA==
+	b=E4Yd63hR1KPFYLD+JJu5iv0hMQNEzzzwzB+oONxXvVJtPZ8n12odI0Hmnmyayy+RG
+	 5ltdRettC/MBDkXzFntuMvXbf6PpaZRC5MMWwGJxoUHYTWXpxqKlWqqiGH1JJkrc7y
+	 +Y92l7W9dQrBt9CjLJwAaPi4PvZZ//m8J0fSPQof048/v7SPJO2Svn41ApC5LtlLqV
+	 /0O2BrTIHd6soqrbVnsN/o0YaUUumpnAVFYd7eIj2qKplMOziGpIcLQrZcyEHtLwKT
+	 UoXbnHLkFE4iOANCaZlbJMW+dVdNQD3NH3TSyua8bq17X1f/i5QpoUu2PxdKcMapNA
+	 18a54aRaYXVDg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ovidiu Bunea <ovidiu.bunea@amd.com>,
-	Leo Chen <leo.chen@amd.com>,
-	Chenyu Chen <chen-yu.chen@amd.com>,
-	Daniel Wheeler <daniel.wheeler@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Davy Felipe <davyfelipe34@gmail.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
 	Sasha Levin <sashal@kernel.org>,
-	harry.wentland@amd.com,
-	sunpeng.li@amd.com,
-	Rodrigo.Siqueira@amd.com,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Remove SDPIF_PORT_CONTROL programming for DCN31/35/42
-Date: Mon, 21 Dec 2026 12:02:57 -0500
-Message-ID: <20261221171316.1184659-862-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] hfs: return -EPERM for unsupported setattr changes
+Date: Mon, 21 Dec 2026 12:02:58 -0500
+Message-ID: <20261221171316.1184659-863-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -80,384 +69,293 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ovidiu Bunea <ovidiu.bunea@amd.com>
+From: Davy Felipe <davyfelipe34@gmail.com>
 
-[ Upstream commit ad4ac1b342562d8cbbe90abcc2a7abe5583077c2 ]
+[ Upstream commit 21668258995bdc99b48f372c2d7d52539c2f2567 ]
 
-[why & how]
-DCN IP team recommends SDPIF_PORT_CONTROL=0 as POR value for APUs.
+hfs_inode_setattr() rejects unsupported UID, GID and mode changes,
+but returns the value stored in error when the filesystem is not
+mounted with the quiet option.
 
-The new POR value ensures that DCHUBBUB will not disconnect the SDP port to DF unless it explicitly
-receives the pre_cstate_req signal. SDPIF_PORT_CONTROL=1 will only be used for IPS entry sequences,
-where it will be restored to 0 upon IPS exit.
+At this point error is zero, as execution has already passed a
+successful setattr_prepare() call. As a result, unsupported attribute
+changes are incorrectly reported to userspace as successful even
+though the inode remains unchanged.
 
-Reviewed-by: Leo Chen <leo.chen@amd.com>
-Signed-off-by: Ovidiu Bunea <ovidiu.bunea@amd.com>
-Signed-off-by: Chenyu Chen <chen-yu.chen@amd.com>
-Tested-by: Daniel Wheeler <daniel.wheeler@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Return -EPERM for these operations while preserving the existing
+behavior for quiet mounts.
+
+A chown test on an HFS image reproduces the problem. Without the fix,
+chown 1234:1234 returns success while ownership remains 0:0. With the
+fix, the same operation fails with EPERM and ownership remains
+unchanged.
+
+Signed-off-by: Davy Felipe <davyfelipe34@gmail.com>
+Reviewed-by: Viacheslav Dubeyko <slava@dubeyko.com>
+Signed-off-by: Viacheslav Dubeyko <slava@dubeyko.com>
+Link: https://lore.kernel.org/r/20260916224016.266800-1-davyfelipe34@gmail.com
+Signed-off-by: Viacheslav Dubeyko <slava@dubeyko.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `ad4ac1b34256` to the checked-out v7.3.6 tree.** On DCN35,
-normal display initialization forces `SDPIF_PORT_CONTROL=1`. On DCN42,
-the normal watermark sequence writes it back to `1`. Both override AMD’s
-specified APU behavior, under which the display hub waits for the Data
-Fabric’s `pre_cstate_req` signal before disconnecting the port. The
-patch removes those overrides, applies cleanly, and has hardware test
-coverage. A particular crash, hang, or display failure attributable to
-this register setting remains unverified. [Original AMD
-submission](https://www.mail-archive.com/amd-
-gfx%40lists.freedesktop.org/msg150891.html) · [AMD test
-report](https://www.mail-archive.com/amd-
-gfx%40lists.freedesktop.org/msg151294.html)
+**Backport `21668258995b` to the checked-out `v7.3.6` tree.** On a
+default HFS mount, `chown` can report success even though ownership
+stays unchanged. The patch makes the existing rejection return `EPERM`,
+preserves the behavior requested by `quiet`, and applies cleanly. [Local
+HFS rejection path](/home/sasha/linux-cve/fs/hfs/inode.c:653) ·
+[Author’s test report](https://lore.kernel.org/r/20260916224016.266800-
+1-davyfelipe34@gmail.com)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `drm/amd/display` · `Remove` · Stop programming SDP port
-control during APU display initialization and watermark updates. |
-| 1.2 Tags | `Reviewed-by: Leo Chen <leo.chen@amd.com>` · `Signed-off-
-by: Ovidiu Bunea <ovidiu.bunea@amd.com>` · `Signed-off-by: Chenyu Chen
-<chen-yu.chen@amd.com>` · `Tested-by: Daniel Wheeler
-<daniel.wheeler@amd.com>` · `Signed-off-by: Alex Deucher
-<alexander.deucher@amd.com>`. These are all five trailers. There is no
-`Fixes`, `Reported-by`, `Acked-by`, `Link`, or stable `Cc` trailer. |
-| 1.3 Body | AMD’s DCN IP team specifies `0` for normal APU operation
-and reserves `1` for IPS entry, with restoration to `0` on exit. The
-stated failure mechanism is that the hub can disconnect the SDP port
-without an explicit Data Fabric request. The message gives no affected
-kernel version, end-user symptom, or reproducer. |
-| 1.4 Hidden fix | The subject sounds like cleanup, but the deleted
-statements write a hardware register. Removing them corrects which
-component controls port disconnection during normal operation. |
+- **1.1 Record:** Subsystem `hfs`, action `return`. The stated intent is
+  to report unsupported attribute changes as `-EPERM`.
+- **1.2 Record:** The trailers, in order, are `Signed-off-by: Davy
+  Felipe <davyfelipe34@gmail.com>`, `Reviewed-by: Viacheslav Dubeyko
+  <slava@dubeyko.com>`, `Signed-off-by: Viacheslav Dubeyko
+  <slava@dubeyko.com>`, the `Link` below, and the same Dubeyko sign-off
+  a second time. There is no `Fixes`, `Reported-by`, `Tested-by`,
+  `Acked-by`, or stable `Cc` trailer. [Commit’s Link trailer](https://lo
+  re.kernel.org/r/20260916224016.266800-1-davyfelipe34@gmail.com)
+- **1.3 Record:** The author tested `chown 1234:1234` on an HFS image.
+  Ownership stayed `0:0` in both runs. The command reported success
+  before the fix and `EPERM` afterward. The message identifies the zero
+  left by successful `setattr_prepare()` as the cause. It names no
+  affected kernel version. [Original
+  submission](https://lists.openwall.net/linux-kernel/2026/09/16/3110)
+- **1.4 Record:** This is an explicit correctness fix. The commit
+  describes an observable discrepancy between the syscall result and the
+  inode ownership.
 
 ### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `dcn31_hubbub.c` +0/−5, `dcn35_hubbub.c` +1/−6,
-`dcn42_hubbub.c` +1/−12. Total **+2/−23** across three implementations
-of one hardware block. The two additions are a blank line and a revised
-comment. |
-| 2.2 Before and after | `hubbub31_init()` and `hubbub35_init()` each
-lose an unconditional write of `1`. DCN42 loses
-`hubbub42_set_sdp_control()` and both calls from
-`hubbub42_program_watermarks()`. With `disable_stutter_for_wm_program`
-enabled, the old code wrote `0` when `safe_to_lower` was false and `1`
-when it was true. The patched watermark path leaves the field alone. |
-| 2.3 Mechanism | Hardware-programming correctness. The DCN35 source
-explicitly says that `1` ignores `df_pre_cstate_req`. The DCN42 optimize
-phase re-established that setting outside IPS entry. |
-| 2.4 Quality and risk | The change is limited to the port-control
-field. DCN35 still programs request limits, and DCN42 still controls
-self-refresh and programs watermarks. The important qualification is
-that removing a write preserves the incoming register value. The patch
-itself never writes `0` or implements IPS-exit restoration. |
+- **2.1 Record:** One file, `fs/hfs/inode.c`, one hunk, one insertion
+  and one deletion in `hfs_inode_setattr()`.
+- **2.2 Record:** Before the change, a failed `setattr_prepare()`
+  returned immediately. Reaching the HFS-specific rejection therefore
+  guaranteed `error == 0`, so both arms of `hsb->s_quiet ? 0 : error`
+  returned success. The new non-quiet arm returns `-EPERM`. The branch
+  exits before `setattr_copy()` and `mark_inode_dirty()`.
+  [Handler](/home/sasha/linux-cve/fs/hfs/inode.c:646)
+- **2.3 Record:** This is a return-value bug. The guard rejects a
+  requested UID or GID different from the mount setting, a change to
+  directory mode, or mode bits outside `HFS_VALID_MODE_BITS`. The guard
+  already made the decision correctly. [Rejection
+  conditions](/home/sasha/linux-cve/fs/hfs/inode.c:657)
+- **2.4 Record:** The patch changes one return operand. The
+  compatibility risk is confined to callers that relied on a rejected
+  operation reporting success on a non-quiet mount. HFS explicitly
+  describes `s_quiet` as controlling silent failure for owner or mode
+  changes. [HFS mount state](/home/sasha/linux-cve/fs/hfs/hfs_fs.h:120)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | The DCN31 write came from `dbc2309cac2a` in **v6.3**, the
-DCN35 write from `4435fc424000` in **v6.7**, and the DCN42 helper and
-calls from `bd096a56da7c` in **v7.1**. All three introducing commits are
-ancestors of local `HEAD`. These versions date the code’s introduction.
-|
-| 3.2 Fixes target | No `Fixes` target was supplied. Line blame and
-release ancestry independently identify the origins above. |
-| 3.3 Related history | `c446748aa3f2` updated DCN42 HUBBUB callbacks,
-and `cb50faeb0d75` split out arbiter programming. The targeted port
-writes survive both changes. The candidate was part of AMD’s DC 3.2.398
-batch. |
-| 3.4 Author | Ovidiu Bunea is a recurring AMD Display contributor. His
-local history includes IPS-exit work in `f44c09444966`. `MAINTAINERS`
-lists Harry Wentland and Leo Li for AMD Display Core and Alex Deucher
-for the broader AMDGPU driver. |
-| 3.5 Dependencies | No code prerequisite identified. The related
-`322a0695ac2c` addresses the **DCHVM–rIOMMU** port through a DMU
-command. Its documented IOMMU hang concerns that separate connection.
-The later `162fac7a8eed` explicitly initializes port control on
-**DCN60**. Neither supplies code used by this patch. |
+- **3.1 Record:** Blame traces the faulty return to `1da177e4c3f4`, the
+  Linux 2.6.12-rc2 Git import. That snapshot already has the same bug
+  after a successful `inode_change_ok()`. This establishes its presence
+  by 2.6.12-rc2. Its precise pre-Git origin is unverified.
+- **3.2 Record:** There is no `Fixes` trailer to follow. The import
+  identified by blame is an ancestor of local `HEAD`.
+- **3.3 Record:** Local file history includes `d1312979f155`, which
+  updated comments and reformatted the preparation call while retaining
+  the faulty return. More recent changes include inode-number validation
+  and a volume-capacity error fix. The submission is a standalone patch.
+- **3.4 Record:** Davy Felipe also authored `f278d04be3ac`, an HFS
+  extent-write error fix. The local `MAINTAINERS` entry lists reviewer
+  Viacheslav Dubeyko as an HFS maintainer. [HFS
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:11562)
+- **3.5 Record:** No prerequisite was identified. The patch introduces
+  no helper, field, or flag. The complete local file matches the
+  candidate’s parent blob.
 
-### Phase 4 — Mailing-list investigation
+### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` encountered server errors. I
-recovered the September 8 submission from the archive and independently
-matched its Git patch ID to the commit. The AMD-GFX subject search found
-one revision. The archived thread contains no direct reply to patch 04,
-NAK, or requested change for it. [Original
-message](https://lore.kernel.org/amd-gfx/20260908113338.2433445-5-chen-
-yu.chen@amd.com/) · [Readable archive copy](https://www.mail-
-archive.com/amd-gfx%40lists.freedesktop.org/msg150891.html) |
-| 4.2 Recipients and testing | The raw message went to `amd-gfx`, with
-both listed Display Core maintainers, reviewer Leo Chen, and tester
-Daniel Wheeler copied. Wheeler reported series testing on **two APUs and
-two discrete GPUs**, including display reconfiguration, suspend/resume,
-and IGT. The report does not identify the tested DCN revisions or give
-register readbacks. [Test report](https://www.mail-archive.com/amd-
-gfx%40lists.freedesktop.org/msg151294.html) |
-| 4.3 Bug reports | The commit links no report. Searches for the
-register and handshake found the submission but no independent report
-tying this change to a crash, flicker, black screen, or hang. The number
-of affected users is unknown. |
-| 4.4 Series | This was **patch 04/66**. The adjacent patches refactor
-RMCM and add a sink-stream test. The diff uses no interface from either,
-and the standalone application check passed. [Series cover
-letter](https://www.mail-archive.com/amd-
-gfx%40lists.freedesktop.org/msg150888.html) |
-| 4.5 Stable discussion | Stable-archive searches for
-`SDPIF_PORT_CONTROL` and `pre_cstate_req` returned no matches. I found
-no candidate-specific nomination or objection. |
+- **4.1 Record:** `b4 dig` matched the submission by patch ID. Its
+  revision search found one standalone v1 dated September 16, 2026. The
+  saved thread contains the patch and Dubeyko’s review the next day. He
+  supplied `Reviewed-by`; the reply contains no objection, requested
+  revision, or stable nomination. [Submission](https://lore.kernel.org/r
+  /20260916224016.266800-1-davyfelipe34@gmail.com) · [Maintainer
+  reply](https://lists.openwall.net/linux-kernel/2026/09/17/2405)
+- **4.2 Record:** The original recipients included all three locally
+  listed HFS maintainers, Viacheslav Dubeyko, John Paul Adrian Glaubitz,
+  and Yangtao Li, plus `linux-fsdevel`, `linux-kernel`, and the author.
+  Dubeyko supplied the review. [Original
+  headers](https://lists.openwall.net/linux-kernel/2026/09/16/3110)
+- **4.3 Record:** The author’s image test is the verified report. The
+  targeted archive search returned the submission and reply. An
+  independent reporter, affected-user count, and broader incidence are
+  unverified.
+- **4.4 Record:** The revision search and original subject identify a
+  single patch. No companion patch was identified.
+- **4.5 Record:** Targeted stable-list mirror searches found no matching
+  discussion. Direct access to the public stable archive returned HTTP
+  403, so archive-wide absence is unverified. This did not affect the
+  decision.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | Modified `hubbub31_init()`, `hubbub35_init()`, and
-`hubbub42_program_watermarks()`. Deleted `hubbub42_set_sdp_control()`. |
-| 5.2 Callers | **DCN31:** the initializer has a declaration and
-definition, but no in-tree caller or callback assignment. **DCN35:**
-`dcn35_init_hw()` calls `.dchubbub_init`, bound to `hubbub35_init()`.
-**DCN42:** `.program_watermarks` points to
-`hubbub42_program_watermarks()`, the sole caller of the deleted helper.
-[DCN31 callback table](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/hubbub/dcn31/dcn31_hubbub.c:1057) ·
-[DCN35 initialization](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/hwss/dcn35/dcn35_hwseq.c:219) ·
-[DCN42 callback table](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/hubbub/dcn42/dcn42_hubbub.c:541) |
-| 5.3 Callees | The deleted DCN42 helper performs one `REG_UPDATE`. The
-enclosing function separately handles urgent, stutter, pstate, USR, and
-Z8 watermarks. DCN31 and DCN35 use a separate register for clock gating.
-|
-| 5.4 Reachability | DCN35 reaches the write through AMD display
-hardware initialization and the D0 resume path. On DCN42, a DRM atomic
-modeset can reach `amdgpu_dm_atomic_commit_tail()` →
-`amdgpu_dm_commit_streams()` → `dc_commit_streams()` →
-`dc_commit_state_no_check()`. The prepare/optimize bandwidth callbacks
-reach the watermark function with `safe_to_lower` false/true
-respectively. The port-control branch is enabled in the DCN42 and DCN42B
-production defaults. [Mode-commit dispatch](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:5058) · [DCN42
-production setting](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/resource/dcn42/dcn42_resource.c:804)
-|
-| 5.5 Similar code | DCN32 also writes this field and uses explicit
-ASIC-revision checks around its watermark toggles. The candidate leaves
-that implementation intact. [DCN32 watermark path](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/hubbub/dcn32/dcn32_hubbub.c:769) |
+- **5.1 Record:** `hfs_inode_setattr()` is the only modified function.
+- **5.2 Record:** Both HFS file and directory inode-operation tables
+  register it as `.setattr`. The VFS calls it through
+  `inode->i_op->setattr` and propagates its result. [File
+  operations](/home/sasha/linux-cve/fs/hfs/inode.c:749) · [Directory
+  operations](/home/sasha/linux-cve/fs/hfs/dir.c:329) · [VFS
+  dispatch](/home/sasha/linux-cve/fs/attr.c:555)
+- **5.3 Record:** `setattr_prepare()` checks generic permissions first.
+  The HFS guard then checks what the filesystem can represent. Mode
+  mapping, size handling, `setattr_copy()`, and inode dirtying all
+  follow the early return. [Generic checks](/home/sasha/linux-
+  cve/fs/attr.c:161) · [HFS update path](/home/sasha/linux-
+  cve/fs/hfs/inode.c:669)
+- **5.4 Record:** The verified userspace path is `chown` →
+  `do_fchownat()` → `chown_common()` → `notify_change()` →
+  `hfs_inode_setattr()`. `chmod` similarly reaches it through
+  `do_fchmodat()` and `chmod_common()`. These paths operate in syscall
+  context. [Ownership path](/home/sasha/linux-cve/fs/open.c:825) · [Mode
+  path](/home/sasha/linux-cve/fs/open.c:667)
+- **5.5 Record:** FAT provides a close comparison. Its corresponding
+  UID, GID, and mode guard sets `-EPERM`, then suppresses the error when
+  `quiet` is set. [FAT attribute handling](/home/sasha/linux-
+  cve/fs/fat/file.c:558)
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Local code | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138`. The old writes are present at DCN31 line 1055, DCN35
-line 538, and in the DCN42 helper called at lines 454 and 482. The
-verified runtime benefit comes from DCN35 and DCN42 paths. |
-| 6.2 Application | `git apply --check --index --verbose` passed for all
-three files. The DCN35 hunk moved by one line. No adjustment is
-required. |
-| 6.3 Equivalent fix | Inspection of the local functions and their
-callers confirms the old behavior is still active. The path-limited
-local history search found no equivalent correction. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138`. The faulty return is present at line 666. [Local
+  source](/home/sasha/linux-cve/fs/hfs/inode.c:666)
+- **6.2 Record:** The local file and candidate-parent file have the
+  identical blob ID `2aef3c36a150a2654bdf56a0fe6a93cc8e5ed9c8`. `git
+  apply --check --index` passed for the exact candidate diff. No
+  adjustment is needed.
+- **6.3 Record:** The candidate is outside local `HEAD` ancestry. A
+  path-limited subject search found no equivalent change, and direct
+  inspection confirmed the erroneous behavior is present.
 
 ### Phase 7 — Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** AMD Display Core’s HUBBUB controls
-the display hardware’s connection to the Data Fabric. Exposure is
-specific to supported AMD display hardware. |
-| 7.2 Activity | The latest 20 local AMD Display commits include DCN42
-bandwidth and pstate changes and an IPS resume fix. The subsystem is
-active. |
+- **7.1 Record:** **IMPORTANT, filesystem-specific.** The affected code
+  belongs to classic Macintosh HFS. Its build is controlled by
+  `CONFIG_HFS_FS`. [Kconfig](/home/sasha/linux-cve/fs/hfs/Kconfig:2)
+- **7.2 Record:** HFS is actively maintained. The latest 20 local
+  subsystem commits include B-tree teardown, MDB locking, write-error
+  handling, and inode validation. The disputed return itself dates back
+  at least to the Git import.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Affected systems use AMD Display Core with the
-relevant DCN resource pool. The DCN35 implementation is shared by
-DCN3.5, 3.5.1, and 3.6. DCN4.2 and 4.2B share the affected watermark
-implementation. These resource pools are under `CONFIG_DRM_AMD_DC_FP`. |
-| 8.2 Trigger | The driver programs the field during ordinary hardware
-initialization, D0 resume, or qualifying display commits. No timing race
-is required. The atomic modesetting ioctl requires DRM master access. I
-found no unrestricted userspace trigger. The frequency of actual
-unwanted disconnections is unknown. |
-| 8.3 Severity | **MEDIUM** for the verified hardware-handshake error.
-The driver enables autonomous disconnection during normal operation. A
-user-visible outage, data loss, or security impact attributable to this
-setting has not been established. |
-| 8.4 Trade-off | **Moderate benefit, low regression risk.** The change
-removes a known override in reachable paths and follows the hardware
-team’s guidance. The remaining uncertainty is the field value supplied
-by hardware or firmware across reset and IPS exit on individual
-platforms. |
+- **8.1 Record:** The affected population is users of writable HFS
+  mounts with `quiet` off. This is the default for a new mount. [Mount
+  defaults](/home/sasha/linux-cve/fs/hfs/super.c:435)
+- **8.2 Record:** The trigger is deterministic when generic permission
+  checks pass and the HFS guard rejects the request. An unprivileged
+  directory owner can reach the mode case. Changing a valid owner UID to
+  a different UID ordinarily requires `CAP_CHOWN`. Field frequency is
+  unverified. [Ownership checks](/home/sasha/linux-cve/fs/attr.c:94) ·
+  [Mode checks](/home/sasha/linux-cve/fs/attr.c:201) · [Owner
+  test](/home/sasha/linux-cve/fs/inode.c:2759)
+- **8.3 Record:** **MEDIUM severity.** A caller relying on `chown`’s
+  status has no indication that the requested ownership change failed.
+  The author demonstrated that consequence directly. The evidence
+  establishes a metadata-reporting failure, with no demonstrated crash,
+  corruption, or privilege escalation. [Image
+  test](https://lists.openwall.net/linux-kernel/2026/09/16/3110)
+- **8.4 Record:** **Moderate benefit, very low backport risk.** A
+  standard operation regains a trustworthy failure result on default
+  mounts. The one-line change also preserves the explicit `quiet`
+  behavior.
 
-### Phase 9 — Stable rules and decision
+### Phase 9 — Synthesis
 
-**9.1 Record:** The evidence for backporting is a specific hardware
-handshake, conflicting writes on live paths in v7.3.6, a small
-standalone correction, and AMD hardware testing. The limitations are the
-unused DCN31 initializer, series-level test coverage, and the absence of
-a measured register trace or independently reported end-user symptom.
+- **9.1 Record:** The observed before-and-after result, local control
+  flow, maintainer review, and exact preimage match support backporting.
+  The counterweight is compatibility with callers relying on false
+  success. The author’s mounted-image test was not independently
+  repeated here. I separately tested the extracted decision branch,
+  including quiet mounts and mode changes.
+- **9.2 Record:** Applying the requested checklist and the local stable
+  rules gives the following results. [Stable kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:8)
 
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
+| Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | **PASS** | Removes the two reachable
-overrides identified by the hardware guidance. AMD supplied review and
-hardware testing. |
-| Fixes a real bug affecting users’ hardware | **PASS** | Production
-initialization and modesetting select a port-control mode AMD reserves
-for IPS entry. |
-| Important issue | **PASS** | Hardware-quirk correction with a
-specified failure mechanism. Evidence supports medium severity. |
-| Small and contained | **PASS** | Three related files, +2/−23, with 56
-hunk lines including ordinary diff context. |
-| No new features or APIs | **PASS** | The only added lines are a
-comment and whitespace. |
-| Applies to the local tree | **PASS** | The exact commit diff passed
-the indexed application check. |
+| Obviously correct and tested | PASS | The old value is provably zero.
+The author tested an HFS image, and the branch checks passed. |
+| Real user-visible bug | PASS | `chown` reported success while
+ownership stayed `0:0`. |
+| Important issue | PASS | Silent failure of an ownership operation
+meets the local rules’ user-visible correctness criterion. Severity is
+medium. |
+| Small and contained | PASS | One return operand in one HFS function,
++1/−1. |
+| No new feature or API | PASS | The existing syscall reports the
+filesystem’s existing rejection. |
+| Applies to this tree | PASS | Identical parent blob and successful
+indexed apply check. |
 
-**9.3 Record:** The applicable exception is a hardware-specific
-programming correction. The local stable rules explicitly include
-hardware quirks. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15)
-
-**9.4 Record:** Backport the commit as written to v7.3.6. The verified
-DCN35 and DCN42 behavior is sufficient to justify it.
+- **9.3 Record:** No exception category is needed. This qualifies as an
+  ordinary filesystem correctness fix.
+- **9.4 Record:** Backport the exact commit to the checked-out tree.
 
 ### Verification
 
-- **Phase 1:** Located the commit by exact subject in path-limited
-  upstream history. Read the complete commit object and compared its
-  rationale and five trailers with the supplied message.
-- **Phase 2:** Used `git show --numstat --patch` and inspected each hunk
-  against the local function bodies. Confirmed the per-file counts, the
-  two added non-executable lines, and the scope of the MMIO changes.
-- **Phase 3:** Ran targeted `git blame`, inspected the introducing and
-  related commits, and checked release boundaries and local ancestry
-  with `git merge-base --is-ancestor`. Reviewed path-limited file,
-  symbol, and author histories and the local `MAINTAINERS` entries.
-- **Phase 4:** Tried `b4 dig -c`, `-a`, and `-w`. The default endpoint
-  returned server errors, as did a mirror retry with `b4`. Direct
-  archive retrieval recovered the raw submission and full thread. The
-  posted diff and Git diff independently produced patch ID
-  `afe58eb3fba24c4ee1d5de4abe18d008b2bf69a3`. Checked recipients,
-  replies, the cover letter, test report, alternate revisions, bug
-  keywords, and stable-archive results. [Submission](https://www.mail-
-  archive.com/amd-gfx%40lists.freedesktop.org/msg150891.html) ·
-  [Testing](https://www.mail-archive.com/amd-
-  gfx%40lists.freedesktop.org/msg151294.html)
-- **Phase 5:** Semcode was unavailable. Used `git grep`, `rg`, and
-  direct source inspection to trace callback assignments, resource
-  constructors, initialization, resume, DRM atomic dispatch, watermark
-  arguments, production flags, and sibling register writers.
-- **Phase 6:** Verified the tag, SHA, and Makefile version. Checked the
-  exact diff against the index and working tree. All hunks passed, and
-  the three reviewed files had no staged or unstaged changes.
-- **Phase 7:** Read subsystem ownership and the latest 20 path-limited
-  AMD Display commits.
-- **Phase 8:** Checked Kconfig and resource-pool guards, the DRM master
-  permission check, the register writers, and AMD’s description of
-  disconnection. **Unverified:** actual disconnect frequency, a
-  resulting user-visible failure, exact APU revisions in the test
-  report, and register values across reset or IPS exit. No local build
-  or hardware test was run.
-- **Phase 9:** Compared the evidence with the checked-out stable rules,
-  confirmed upstream ancestry, and counted the patch with standard
-  context. All investigation commands completed before the verdict.
+| Phase | Actions and results |
+|---|---|
+| 1 | Matched the exact non-merge subject in local Git objects and read
+the full message of `21668258995b`. Verified the author, trailers,
+duplicated sign-off, and reported test. |
+| 2 | Inspected `git show --numstat --patch`, the full local handler,
+and the `s_quiet` field comment. Confirmed the single changed operand
+and its position before metadata updates. |
+| 3 | Ran line-limited `git blame`, inspected the original import and
+`d1312979f155`, checked import ancestry, and searched path-limited file,
+function, and author history. Cross-checked maintainership in
+`MAINTAINERS`. |
+| 4 | Ran `b4 dig` normally and with `-a`, `-w`, and `-m`. Read both
+archived messages and checked the public mailing-list copies. Direct
+lore web access failed. An initial programmatic search needed
+configuration initialization, and a broad stable query returned
+unrelated results. Narrow mirror queries returned 404 for no match. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
+to trace the two HFS registrations, syscall entry points, VFS dispatch
+and return, generic permission checks, HFS callees, and FAT comparison.
+|
+| 6 | Checked the tag, Makefile version, `HEAD`, candidate ancestry,
+both blob IDs, file history, and indexed patch applicability. The
+working file had no diff against `HEAD` after verification. |
+| 7 | Read HFS Kconfig, Makefiles, and `MAINTAINERS`. Inspected the
+latest 20 local commits under `fs/hfs/`. |
+| 8 | Checked mount defaults and option parsing. Compiled the actual
+decision prefix from both revisions with a stubbed `setattr_prepare()`
+result. All 18 cases per revision matched expectations across UID, GID,
+file and directory modes, quiet settings, and an earlier error. This was
+an isolated branch test. |
+| 9 | Compared the findings with the checked-out stable rules. Pre-Git
+origin, deployment prevalence, independent mounted-image reproduction,
+and exhaustive stable-list coverage remain unverified. None is required
+to establish the local defect or clean applicability. |
 
 **YES**
 
- .../drm/amd/display/dc/hubbub/dcn31/dcn31_hubbub.c  |  5 -----
- .../drm/amd/display/dc/hubbub/dcn35/dcn35_hubbub.c  |  7 +------
- .../drm/amd/display/dc/hubbub/dcn42/dcn42_hubbub.c  | 13 +------------
- 3 files changed, 2 insertions(+), 23 deletions(-)
+ fs/hfs/inode.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/hubbub/dcn31/dcn31_hubbub.c b/drivers/gpu/drm/amd/display/dc/hubbub/dcn31/dcn31_hubbub.c
-index cbcd227890139..35c94ca8335a0 100644
---- a/drivers/gpu/drm/amd/display/dc/hubbub/dcn31/dcn31_hubbub.c
-+++ b/drivers/gpu/drm/amd/display/dc/hubbub/dcn31/dcn31_hubbub.c
-@@ -1048,11 +1048,6 @@ void hubbub31_init(struct hubbub *hubbub)
- 				DISPCLK_R_DCHUBBUB_GATE_DIS, 1,
- 				DCFCLK_R_DCHUBBUB_GATE_DIS, 1);
+diff --git a/fs/hfs/inode.c b/fs/hfs/inode.c
+index 2aef3c36a150a..cce3a7bb95e9a 100644
+--- a/fs/hfs/inode.c
++++ b/fs/hfs/inode.c
+@@ -663,7 +663,7 @@ int hfs_inode_setattr(struct mnt_idmap *idmap, struct dentry *dentry,
+ 	     ((S_ISDIR(inode->i_mode) &&
+ 	       (attr->ia_mode != inode->i_mode)) ||
+ 	      (attr->ia_mode & ~HFS_VALID_MODE_BITS)))) {
+-		return hsb->s_quiet ? 0 : error;
++		return hsb->s_quiet ? 0 : -EPERM;
  	}
--
--	/*
--	only the DCN will determine when to connect the SDP port
--	*/
--	REG_UPDATE(DCHUBBUB_SDPIF_CFG0,	SDPIF_PORT_CONTROL, 1);
- }
- static const struct hubbub_funcs hubbub31_funcs = {
- 	.update_dchub = hubbub2_update_dchub,
-diff --git a/drivers/gpu/drm/amd/display/dc/hubbub/dcn35/dcn35_hubbub.c b/drivers/gpu/drm/amd/display/dc/hubbub/dcn35/dcn35_hubbub.c
-index 5e5a7a74346d6..43028d8f7a3d1 100644
---- a/drivers/gpu/drm/amd/display/dc/hubbub/dcn35/dcn35_hubbub.c
-+++ b/drivers/gpu/drm/amd/display/dc/hubbub/dcn35/dcn35_hubbub.c
-@@ -530,12 +530,7 @@ void hubbub35_init(struct hubbub *hubbub)
- 	hubbub35_set_fgcg(hubbub2,
- 			  hubbub->ctx->dc->debug.enable_fine_grain_clock_gating
- 				  .bits.dchubbub);
--	/*
--	ignore the "df_pre_cstate_req" from the SDP port control.
--	only the DCN will determine when to connect the SDP port
--	*/
--	REG_UPDATE(DCHUBBUB_SDPIF_CFG0,
--			SDPIF_PORT_CONTROL, 1);
-+
- 	/*Set SDP's max outstanding request
- 	When set to 1: Max outstanding is 512
- 	When set to 0: Max outstanding is 256
-diff --git a/drivers/gpu/drm/amd/display/dc/hubbub/dcn42/dcn42_hubbub.c b/drivers/gpu/drm/amd/display/dc/hubbub/dcn42/dcn42_hubbub.c
-index ddfc60e845a49..71bc926c70354 100644
---- a/drivers/gpu/drm/amd/display/dc/hubbub/dcn42/dcn42_hubbub.c
-+++ b/drivers/gpu/drm/amd/display/dc/hubbub/dcn42/dcn42_hubbub.c
-@@ -431,13 +431,6 @@ static void hubbub42_allow_self_refresh_control(struct hubbub *hubbub, bool allo
- 			DCHUBBUB_ARB_ALLOW_SELF_REFRESH_FORCE_VALUE, 0,
- 			DCHUBBUB_ARB_ALLOW_SELF_REFRESH_FORCE_ENABLE, !allow);
- }
--static void hubbub42_set_sdp_control(struct hubbub *hubbub, bool dc_control)
--{
--	struct dcn20_hubbub *hubbub2 = TO_DCN20_HUBBUB(hubbub);
--
--	REG_UPDATE(DCHUBBUB_SDPIF_CFG0,
--			SDPIF_PORT_CONTROL, dc_control);
--}
  
- static bool hubbub42_program_watermarks(
- 		struct hubbub *hubbub,
-@@ -449,9 +442,8 @@ static bool hubbub42_program_watermarks(
- 	struct dcn20_hubbub *hubbub2 = TO_DCN20_HUBBUB(hubbub);
- 
- 	if (!safe_to_lower && hubbub->ctx->dc->debug.disable_stutter_for_wm_program) {
--		/* before raising watermarks, SDP control give to DF, stutter must be disabled */
-+		/* before raising watermarks, stutter must be disabled */
- 		wm_pending = true;
--		hubbub42_set_sdp_control(hubbub, false);
- 		hubbub42_allow_self_refresh_control(hubbub, false);
- 	}
- 	if (hubbub42_program_urgent_watermarks(hubbub, watermarks, safe_to_lower))
-@@ -478,9 +470,6 @@ static bool hubbub42_program_watermarks(
- 
- 	if (safe_to_lower || hubbub->ctx->dc->debug.disable_stutter)
- 		hubbub42_allow_self_refresh_control(hubbub, !hubbub->ctx->dc->debug.disable_stutter);
--	if (safe_to_lower && hubbub->ctx->dc->debug.disable_stutter_for_wm_program) {
--		hubbub42_set_sdp_control(hubbub, true);
--	}
- 	hubbub32_force_usr_retraining_allow(hubbub, hubbub->ctx->dc->debug.force_usr_allow);
- 
- 	return wm_pending;
+ 	/* map file permissions to the closest allowable permissions in HFS */
 -- 
 2.53.0
 
