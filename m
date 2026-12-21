@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874991;
-	b=Mj4VVBBoPYkt4SPsKfKNTg/z2eTR1iVn/3XfweJtfqZoS5j1EjeheTO0vaR9mqhMCUhr
-	 9wtkfCv4WNksRtmN1fV6q3oJqSUoUgw7KRnJ/g8hp3+TsxE7ZpcSKE/Qx33g8dFHeDjZX
-	 BwTrolNcOOPkcSkr4AyakKVuIfMTdHb7YrSuypinyMrF+3QDs/kQw7nBSIuI0wDXfOJwJ
-	 h/xbobHEEKAhzxsYOF0WaCiy7K++cU7cyFpjWPeuDGnJ+KX2zfppEkJA4uAfiV/mSBIeT
-	 GI/1VkOyUbd9Gn5FPgThsp0pkzCjcESb3GZM6fmbFR2sfGISiFtbq15I114eAEksSCQ==
+	t=1797874992;
+	b=lTMqiFQnFV4Zr1sasdSJf/5IFHqCJj1cicUUQY66jUKKzi0e8+R0VJ3WKzSa9j01xoxK
+	 zUkkiI3B67iF5aNbW/MmcMZ/dqU0wsKxWRZ2IGmRFKcyXcsxj16lrkdHTez4xohvvjZNx
+	 y6M/QTvM75Szsu1lOfAiA5xiZySR+nfL53RgYjbPo1O+k7NM4YC05L1qVhODzJkg8ekjj
+	 QPpoxlFi7k0lqubNAECxwmJ452vbhizaHPGTlpChxitO9h/2vmOX+5MTKIkSklxIwVz+Y
+	 /qnCaUFn7WEBJ5rLYFEgDncRkin/Wx3UlBP5cpK5S+IhIjkYkbTJ5QevvDGEFrIYWLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874991;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874992;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=pE+cVJYFUHVKHB6P1pG7vq+a8ZhcByoA3Km5TZRPLl8=;
-	b=B3lXNEwDoWwL0ZbS8hXnK+205JnfIKm5BuklreWlT5hXyHdYPfedElDpvNzhaEfd17h4
-	 UxBensoJCB4V+Pmr7ci8amQYr5VPOQhkTLa+wVSAIRp2BXI5tcbSiWbhJth8mgljGhVN7
-	 tozr+LnXPu0WpR80GH5oc+bNyHWDL4Vq/6LUrMyYfxrwJXTed4q0ry/91UlZ3jbueIb+X
-	 CWMVO3uWkEhTqXoSi/+PZFl8KdStzTpDSY5wrPBmviLv1LMGABgmoZDqLftk8J5LcKFGm
-	 sNN0Hm7zaT3hGzPtnDLb/ys7aj+byV6msPloT3FSZAG7+9dtpXXFeAfd4VP9efESGvw==
+	bh=/2616/RVA6q7xA4DryeCvfYkl6YH3MVM+F54/9vDjho=;
+	b=T1lBoP6tAb43S5sh4eYs5n9akjTH/nCs1bZyIVC1wOyYfSYQUUrgYyhwmekoBuZSMJzO
+	 P3NJSg/d/0wLbFE4U0VSkZIWlG+7BuVjkiP3EmOHgvTVRUwYckLLe0ILPxYiZ5unOSXGR
+	 NYTdSTYFXWphOvR2/WiY6Z/PG3dYwqJ4Pdbf2KpetPkI/DhxnuRR+1aMKMCQHV0IUrw4z
+	 okT8wVjWePHII3AdMBC7NAeXmKULhEwS9csliqmDFvKCoeudUEZ3gaohSQi6BPFOipQKL
+	 Fp4RxhgBeglheg4adhrzYG3yGBdskyY5kXp0nAOFae+s+1YOZ5jbEIjcUECeDC7upTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WBB7hCLZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M79DJpfP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 910D460C6555;
-	Mon, 21 Dec 2026 17:43:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D99C66086CCB;
+	Mon, 21 Dec 2026 17:43:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WBB7hCLZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B20E1F000E8;
-	Mon, 21 Dec 2026 17:43:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M79DJpfP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB4641F000DA;
+	Mon, 21 Dec 2026 17:43:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874991;
-	bh=pE+cVJYFUHVKHB6P1pG7vq+a8ZhcByoA3Km5TZRPLl8=;
+	s=k20260515; t=1797874992;
+	bh=/2616/RVA6q7xA4DryeCvfYkl6YH3MVM+F54/9vDjho=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WBB7hCLZwug0SWVKPGsXZTaeg9bNU420hE5LduTvXNUiEiSF4RfP3zC/lfNjpAXhU
-	 3xLiSUAQSOAi+W4IMtaYzZXYBreH2Bc9PPhgn8FKq5jIQ56hLA/akyyYNwBPx37DZL
-	 p8SOVhso7SngukhZGlNFkSNXzivvhOzCptS6Mjx+mlK05nhJmm1D9LjyvLHQZkB6EL
-	 fceMfnc5s190eUm/5GPT3CVqmUza/pXwXiQGhdJFhLaAAywYC0zThubJ4eH99bkgCb
-	 rnk2AcP9k5tbLNu+8sl2COX2DybQc0qhbLB7BK6bz4ZBJ5QF4NIzlG5iwlroADTZ3F
-	 VYpdiXkbBNfUw==
+	b=M79DJpfPTwMlF3HU4IBa5Y5fp3MbDbLMa0aWOOV4p80wpMXOclR206rrFFXTFWOvH
+	 D1a3wml4OQo1LCxWHmPYhsylE7CxyxFIrt6UplN7OlRgrMkk1KRDV5ypm391FbhnGG
+	 HdElVhjJlW6qhg1kWT4nkOUQY9RwXv+vL1AZVHBDhkAmxyi2XZcYL4c8Ia8OAeiY1b
+	 2VeNMUuaBfRXrXeKj8RwQVZf3fXn6dhFvDNIntwDF3v2ag2VTg2VUtLB8agPiG/l+0
+	 G0nnP3Iw7m6wiB1g8ieS44FNPqAkHhyMdBkm0uQuHnrvFNIjqjm+++n5rtXjkFqs3g
+	 vaW+ILP7QDilQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sanan Hasanov <sanan.hasanov@ucf.edu>,
-	syzbot+e353ad4408c4f9fac965@syzkaller.appspotmail.com,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+Cc: Vadym Shevchuk <0xsheff@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] minix: restore uptodate on bitmap buffers before redirtying them
-Date: Mon, 21 Dec 2026 12:04:55 -0500
-Message-ID: <20261221171316.1184659-980-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: usb-audio: Add quirk for Shanling UP4
+Date: Mon, 21 Dec 2026 12:04:56 -0500
+Message-ID: <20261221171316.1184659-981-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,349 +71,318 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Sanan Hasanov <sanan.hasanov@ucf.edu>
+From: Vadym Shevchuk <0xsheff@gmail.com>
 
-[ Upstream commit 60e23b13980bbc950655ba3f0e819180aa82a8aa ]
+[ Upstream commit b42663cecdf4403a230baafb31bae136e90fd142 ]
 
-The inode and zone bitmap buffers are read once at mount time and stay
-pinned in sbi->s_imap[] and sbi->s_zmap[] until unmount. Their in-memory
-contents are the authoritative copy of the allocation state.
+The Shanling UP4 (0a12:1244, CSR-based, UAC1, full speed) sets the
+MaxPacketsOnly bit in its AS isochronous endpoint descriptor. With
+UAC_EP_CS_ATTR_FILL_MAX set, the driver fills every 1 ms packet up to
+wMaxPacketSize, i.e. 48 frames, regardless of the sample rate. At
+44.1 kHz the device expects 44/45 frames per packet and outputs only
+silence. 48 kHz works because both packet sizes are the same there.
 
-If writeback of one of these buffers fails, the buffer write completion
-handler marks a write I/O error and clears BH_Uptodate. The next bitmap
-update then calls mark_buffer_dirty() on a buffer that is no longer
-uptodate and trips:
+Measured with aplay on hw:UP4,0, 4 s of S16_LE stereo:
 
-  WARNING: fs/buffer.c:991 at mark_buffer_dirty+0x299/0x410
-  ...
-   minix_free_block fs/minix/bitmap.c
-   free_data fs/minix/itree_common.c:272 [inline]
-   truncate fs/minix/itree_common.c:321 [inline]
-   V1_minix_truncate+0x310/0x10c0 fs/minix/itree_v1.c:61
-   minix_evict_inode+0x1c9/0x260 fs/minix/inode.c:52
-   evict+0x624/0xb50 fs/inode.c:822
-   minix_mkdir+0xdc/0x120 fs/minix/namei.c:136
+  before: 44.1 kHz consumed at ~48030 frames/s, done in 3.68 s, silent
+  after:  44.1 kHz consumed at ~44220 frames/s, done in 4.00 s, audible
 
-syzbot hits this by shrinking the loop device under a mounted minix
-filesystem so that bitmap writeback fails, then letting a failed mkdir
-evict the new inode and free its blocks.
+48 kHz plays fine both before and after the change. Regular music
+playback at 44.1 kHz through PipeWire sounds fine as well.
 
-Since the buffer data is still valid, do what ext2 and ext4 do for their
-long-lived superblock buffers: clear the write I/O error and set the
-buffer uptodate again before dirtying it, so the bitmap is written out
-again on the next writeback. Do this under the buffer lock so it cannot
-interleave with a write that is still in flight and about to fail. The
-original failure has already been logged and recorded in the block
-device mapping by mark_buffer_write_io_error(), so clearing the per-buffer
-flag does not hide it.
+Clear the attribute for this device, as is already done for the MOTU
+MicroBook IIc. Since the packet sizes are equal at 48 kHz, this does
+not change anything for other devices that may share this CSR USB ID
+and only use 48 kHz.
 
-Reported-by: syzbot+e353ad4408c4f9fac965@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=e353ad4408c4f9fac965
-Signed-off-by: Sanan Hasanov <sanan.hasanov@ucf.edu>
-Link: https://patch.msgid.link/20261019013645.40834-1-sanan.hasanou@gmail.com
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Link: https://lore.kernel.org/all/CAPHAwzdUNRbZjBQuYKLf18EK_QGq0gR6Vx3YMZ=ffYKBogUtLA@mail.gmail.com/
+Signed-off-by: Vadym Shevchuk <0xsheff@gmail.com>
+Link: https://patch.msgid.link/20261005125953.190316-1-0xsheff@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this commit (upstream 60e23b13980bb) to v7.3.6:
-a syzbot-reported warning, a 26-line fix in one file, and it applies
-cleanly.
-
-## Phase 1: Commit message forensics
-**Step 1.1.** Record: [minix] [restore] [mark the pinned inode/zone
-bitmap buffers uptodate again before redirtying them after a failed
-writeback]. "Restore" here means fixing a broken state, so this is a bug
-fix.
-
-**Step 1.2.** Record: tags present:
-- `Reported-by: syzbot+e353ad4408c4f9fac965`
-- `Closes:` link to the syzkaller report
-- the author's `Signed-off-by:` (Sanan Hasanov)
-- `Link:` to the patch.msgid submission
-- `Signed-off-by:` Christian Brauner (VFS maintainer)
-
-There are no Fixes:, Cc: stable, Tested-by or Reviewed-by tags. That is
-expected for this review.
-
-**Step 1.3.** Record: the inode and zone bitmap buffers are read at
-mount and stay pinned in `s_imap[]`/`s_zmap[]`. A failed writeback calls
-`mark_buffer_write_io_error()` and `clear_buffer_uptodate()`. The next
-bitmap update then calls `mark_buffer_dirty()` on a buffer that is not
-uptodate, which fires `WARN_ON_ONCE(!buffer_uptodate(bh))`
-(fs/buffer.c:991). The message includes a full stack trace through
-evict, truncate and `minix_free_block`.
-
-**Step 1.4.** Record: this is an explicit fix, not a disguised one.
-
-## Phase 2: Diff analysis
-**Step 2.1.** Record: one file, fs/minix/bitmap.c, +22/-4. It adds a
-static helper `minix_mark_bitmap_dirty()` and changes four call sites:
-`minix_free_block`, `minix_new_block`, `minix_free_inode` and
-`minix_new_inode`. Scope: a surgical fix in a single file.
-
-**Step 2.2.** Record:
-- **Before:** a plain `mark_buffer_dirty(bh)` on a buffer that may have
-  lost BH_Uptodate.
-- **After:** under `lock_buffer`, if the buffer is not uptodate, clear
-  BH_Write_EIO and set BH_Uptodate, then dirty it and unlock.
-- The memory copy is authoritative, so setting uptodate again is
-  correct.
-
-**Step 2.3.** Record: category is (g) logic / error-recovery handling.
-- It stops the WARN on every later bitmap update after a write error.
-- It brings the buffer state back in line, so the next writeback writes
-  the bitmap again.
-
-**Step 2.4.** Record: the fix is obviously correct and follows the
-existing ext2 pattern. In fs/ext2/super.c:1239-1252,
-`ext2_clear_super_error` does the same `clear_buffer_write_io_error`
-plus `set_buffer_uptodate` on its long-lived superblock buffer.
-- The regression risk is `lock_buffer()`, which can sleep.
-- I checked all four call sites. Each one runs after
-  `spin_unlock(&bitmap_lock)`, and the itree callers run outside
-  `pointers_lock`: `splice_branch` calls free after `write_unlock`, and
-  `truncate`/`free_data`/`free_branches` hold no lock.
-- The error is not lost: `mark_buffer_write_io_error()` has already
-  recorded it in the mapping with `mapping_set_error`.
-
-## Phase 3: Git history
-**Step 3.1.** Record: the `mark_buffer_dirty(bh)` lines in bitmap.c date
-back to `^1da177e4c3f41` (2.6.12-rc2). The WARN in `mark_buffer_dirty`
-came in with 787d2214c19bcc (2007). The bug is old and present in this
-tree.
-
-**Step 3.2.** Record: there is no Fixes: tag. The bug is a long-standing
-interaction between old code and the buffer layer.
-
-**Step 3.3.** Record: upstream has a few later minix commits:
-- ff4e824eba982
-- ccb8bbf93985d
-- 1037134824e9d
-- fc9577079df8a
-
-None of them is a prerequisite. The fix stands alone; `b4 dig -a` shows
-a single v1 patch.
-
-**Step 3.4.** Record: this is the author's only commit under fs/ in
-origin/master. The maintainer applying it (Brauner) carries the weight.
-
-**Step 3.5.** Record: the fix uses only `lock_buffer`, `unlock_buffer`,
-`buffer_uptodate`, `clear_buffer_write_io_error`, `set_buffer_uptodate`
-and `mark_buffer_dirty`, all long-standing. There are no dependencies.
-`git apply --check` succeeds on v7.3.6.
-
-## Phase 4: Mailing list
-**Step 4.1.** Record: `b4 dig` found
-https://patch.msgid.link/20261019013645.40834-1-sanan.hasanou@gmail.com,
-v1 only. Brauner replied "Applied to the vfs.fixes branch", so the
-maintainer treats it as a fix. There were no NAKs or objections.
-
-**Step 4.2.** Record: Brauner, Jan Kara, Al Viro, linux-fsdevel and LKML
-were all on the recipient list.
-
-**Step 4.3.** Record: the syzbot report "[syzbot] [fs?] WARNING in
-V1_minix_truncate (2)" is against v7.3-rc6 (b88c841d1164). syzbot later
-found a C reproducer on 58161ead29e5. The console shows "IO error
-syncing minix inode" followed by `!buffer_uptodate(bh)` at
-fs/buffer.c:991.
-
-**Step 4.4.** Record: no series; standalone.
-
-**Step 4.5.** Record: a lei search of the stable list found no specific
-discussion; the only hits were unrelated release announcements.
-
-## Phase 5: Code semantics
-**Step 5.1.** Record: `minix_free_block`, `minix_new_block`,
-`minix_free_inode`, `minix_new_inode`, plus the new helper.
-
-**Step 5.2.** Record: callers:
-- **Block bitmap functions:** `alloc_branch`, `splice_branch`,
-  `free_data` and `free_branches` in itree_common.c, reached from
-  get_block (write path) and truncate.
-- **`minix_new_inode`:** create, mknod, symlink and mkdir in namei.c.
-- **`minix_free_inode`:** `minix_evict_inode`.
-
-**Step 5.3.** Record: the callees are plain buffer-head flag helpers. No
-allocation is involved.
-
-**Step 5.4.** Record: the path is `mkdirat` → `vfs_mkdir` →
-`minix_mkdir` → `iput` → `evict` → `minix_evict_inode` →
-`V1_minix_truncate` → `free_data` → `minix_free_block`. It is reachable
-from syscalls on a mounted minix fs after any bitmap write failure.
-Mounting minix needs CAP_SYS_ADMIN.
-
-**Step 5.5.** Record: ext2 already uses the same pattern for its
-superblock buffer.
-
-## Phase 6: Local tree
-**Step 6.1.** Record: the tree is v7.3.6 (Makefile 7.3.6). All four call
-sites exist exactly as in the diff context. The trace line numbers match
-this tree: buffer.c:991 is the WARN, and namei.c:136 is the `iput` on
-`minix_mkdir`'s error path.
-
-**Step 6.2.** Record: applies cleanly (`git apply --check` → APPLY_OK).
-
-**Step 6.3.** Record: no earlier or alternative fix is in this tree.
-
-## Phase 7: Subsystem
-**Step 7.1.** Record: fs/minix is a peripheral filesystem, but it gets a
-steady stream of syzbot fixes.
-
-**Step 7.2.** Record: the subsystem is mature with low activity, so the
-bug is long-standing.
-
-## Phase 8: Impact and risk
-**Step 8.1.** Record: users who mount minix filesystems.
-
-**Step 8.2.** Record: any bitmap writeback I/O error, such as a shrunk
-loop device, a pulled USB stick or a transient media error, followed by
-a bitmap update. syzbot reproduces it reliably with a C reproducer. It
-needs privileges to mount.
-
-**Step 8.3.** Record:
-- A WARN on every boot-lifetime where this happens; it is a panic when
-  `panic_on_warn` is set, which syzbot and some hardened setups use.
-- Without the fix, the bitmap buffer also stays not-uptodate with
-  BH_Write_EIO set, so its later state is inconsistent.
-
-Severity: MEDIUM.
-
-**Step 8.4.** Record: benefit is moderate: it fixes a syzbot-
-reproducible WARN and restores correct buffer state. Risk is very low:
-22 lines in one file with a known-good pattern, and the call contexts
-allow sleeping. The ratio is favorable.
-
-## Phase 9: Synthesis
-**Step 9.1.** Record:
-- **For:** syzbot report with a C reproducer; small, obviously correct
-  fix; applied to vfs.fixes by the maintainer; mirrors ext2; clean
-  apply; the bug has existed since 2.6.12.
-- **Against:** minix is niche; the failure is a WARN rather than an
-  oops; triggering it needs mount privileges plus an I/O error.
-- **Unresolved:** I did not trace whether bdev writeback writes a not-
-  uptodate dirty buffer, or whether a later read could overwrite the in-
-  memory bitmap. This does not drive the decision.
-
-**Step 9.2.** Record:
-1. **Obviously correct and tested:** PASS. Maintainer-applied, ext2
-   precedent, syzbot reproducer.
-2. **Real bug:** PASS. syzbot report on v7.3-rc6.
-3. **Important:** PASS (borderline). It is a WARN, which becomes a panic
-   with `panic_on_warn`, plus inconsistent bitmap buffer state after an
-   I/O error.
-4. **Small and contained:** PASS. +22/-4 in one file.
-5. **No new features or APIs:** PASS. Only a static helper is added.
-6. **Applies to this tree:** PASS. Clean apply.
-
-**Step 9.3.** Record: none of the exception categories applies; this is
-a plain bug fix.
-
-**Step 9.4.** The fix is a small, surgical correction for a syzbot-
-reproducible warning, accepted on the maintainer's fixes branch. It
-applies cleanly to this tree, has no prerequisites and carries minimal
-risk.
+**Backport `b42663cecdf4` to the checked-out Linux 7.3.6 tree.** The
+Shanling UP4 produces silence at 44.1 kHz because this tree honors an
+incorrect USB endpoint flag. The author measured audible, correctly
+timed playback after clearing that flag and confirmed that 48 kHz still
+worked. I verified that the eight-line patch applies cleanly and that
+the patched source compiles against this checkout. [Upstream
+commit](https://git.zx2c4.com/linux-
+rng/commit/sound/usb?id=b42663cecdf4403a230baafb31bae136e90fd142)
 
 ## Verification
-- [Phase 1] Read the upstream commit 60e23b13980bb (origin/master): its
-  tags are syzbot Reported-by, Closes, Link, and Brauner's SoB.
-- [Phase 2] Diff: +22/-4 in fs/minix/bitmap.c across the four call
-  sites. The ext2 equivalent is at fs/ext2/super.c:1239-1252.
-- [Phase 2] fs/buffer.c in this tree: line 991 is
-  `WARN_ON_ONCE(!buffer_uptodate(bh))`. `bh_end_write` (lines 209-210)
-  and the async write end (lines 414-415) call
-  `mark_buffer_write_io_error` and then `clear_buffer_uptodate`.
-- [Phase 2] Locking: `bitmap_lock` is released before each dirty call.
-  In itree_common.c, `splice_branch` frees after `write_unlock`, and
-  `truncate`/`free_data`/`free_branches` hold no lock. `lock_buffer` is
-  safe at every site.
-- [Phase 3] git blame: the `mark_buffer_dirty` calls date to
-  `^1da177e4c3f41` and the WARN to 787d2214c19bcc (2007).
-- [Phase 3] `git log v7.3..origin/master -- fs/minix/` shows no
-  prerequisites.
-- [Phase 4] `b4 dig -a`: only v1 exists. `b4 dig -w`: Brauner, Kara,
-  Viro and fsdevel were included. The saved mbox shows Brauner's
-  "Applied to the vfs.fixes branch".
-- [Phase 4] lei: the syzbot report against v7.3-rc6 includes the trace
-  and a C reproducer on 58161ead29e5.
-- [Phase 4] lei on the stable list: no specific discussion found.
-- [Phase 6] `git describe` gives v7.3.6, and `git apply --check`
-  succeeds. The trace line numbers (namei.c:136 `iput`, buffer.c:991)
-  match this tree.
-- UNVERIFIED: the effect of a dirty, not-uptodate bitmap buffer on later
-  bdev writeback or reads. It is not used in the decision.
+
+### Phase 1 — Commit message
+
+| Step | Record: finding and verification |
+|---|---|
+| 1.1 Subject | `git show` identifies the subsystem as `ALSA: usb-
+audio`, the verb as `Add`, and the intent as correcting packet sizing on
+the Shanling UP4. |
+| 1.2 Tags | Four trailers, in order: [Link to the bug report](https://l
+ore.kernel.org/all/CAPHAwzdUNRbZjBQuYKLf18EK_QGq0gR6Vx3YMZ=ffYKBogUtLA@m
+ail.gmail.com/), `Signed-off-by: Vadym Shevchuk <0xsheff@gmail.com>`,
+[Link to the v2 submission](https://patch.msgid.link/20261005125953.1903
+16-1-0xsheff@gmail.com), and `Signed-off-by: Takashi Iwai
+<tiwai@suse.de>`. The commit has no `Fixes`, `Reported-by`, `Tested-by`,
+`Reviewed-by`, `Acked-by`, or stable `Cc` trailer. |
+| 1.3 Body | The author played four seconds of S16_LE stereo through
+`aplay`. Before the fix, 44.1 kHz playback consumed about 48,030
+frames/s, finished in 3.68 seconds, and was silent. Afterward it
+consumed about 44,220 frames/s, finished in 4.00 seconds, and was
+audible. The author also tested 48 kHz before and after, and 44.1 kHz
+music through PipeWire. The commit gives no affected-version range.
+[Author’s test results](https://patch.msgid.link/20261005125953.190316-
+1-0xsheff@gmail.com) |
+| 1.4 Hidden fix | The subject describes a quirk addition. The body
+documents the functional defect directly: the driver already recognizes
+the device, but one of its two reported playback rates produces no
+sound. |
+
+### Phase 2 — Diff
+
+| Step | Record: finding and verification |
+|---|---|
+| 2.1 Inventory | `git show --numstat` and the full diff show one hunk,
+**+8/−0**, entirely in `snd_usb_audioformat_attributes_quirk()` in
+`sound/usb/quirks.c`. |
+| 2.2 Before and after | Before the patch, USB ID `0a12:1244` passes
+through the switch with its descriptor attributes intact. The new case
+clears `UAC_EP_CS_ATTR_FILL_MAX` in the parsed audio format and breaks.
+This happens during normal stream discovery. [Local quirk
+switch](/home/sasha/linux-cve/sound/usb/quirks.c:2119) |
+| 2.3 Mechanism | The reported maximum packet is 192 bytes. At four
+bytes per stereo frame, that is 48 frames. The local driver returns
+`maxframesize` when `fill_max` is set. At 1,000 packets/s, the nominal
+calculation instead gives 44 or 45 frames at 44.1 kHz and exactly 48 at
+48 kHz. This explains both the failure and the successful control test.
+[Packet sizing](/home/sasha/linux-cve/sound/usb/endpoint.c:186) · [Rate
+calculation](/home/sasha/linux-cve/sound/usb/endpoint.c:1377) |
+| 2.4 Quality and risk | The patch clears one bit using the same
+operation as the adjacent MOTU quirk. It adds no allocation, locking, or
+interface change. Its scope is the USB ID: the case has no product-
+string or playback-direction check. The hardware evidence covers UP4
+playback. |
+
+### Phase 3 — Git history
+
+| Step | Record: finding and verification |
+|---|---|
+| 3.1 Blame | Line-limited `git blame` attributes the existing MOTU
+workaround to `2edb84e3047b`, the endpoint maximum-size branch to
+`8fdff6a319e7`, and the attribute-to-flag assignment to `85f71932e5f2`.
+Looking further back, `git show v2.6.12-rc2:sound/usb/usbaudio.c`
+already shows the driver honoring this bit. That dates the generic
+behavior. The first kernel on which a UP4 user encountered the mismatch
+is unverified. |
+| 3.2 Introducing commit | There is no `Fixes` target to follow. The
+evidence identifies an incorrect device descriptor and a missing device
+exception. It does not establish a kernel regression that introduced the
+UP4 symptom. |
+| 3.3 File history | The last 20 local `quirks.c` changes include
+independent Logitech, PreSonus, and Behringer quirks. On the upstream
+side, the preceding change concerns a Yamaha sample-rate quirk. The UP4
+hunk uses none of those changes. |
+| 3.4 Author | Path-limited author searches found this candidate as
+Vadym Shevchuk’s only matching `sound/usb` commit through the candidate,
+with no later match through the inspected `origin/master`. The hardware
+report and testing came from Shevchuk. `MAINTAINERS` lists committer
+Takashi Iwai as a sound maintainer. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:25610) |
+| 3.5 Prerequisites | Searches for the helper, flag, and related commit
+messages found all required code in this checkout. `git merge-base --is-
+ancestor` confirmed that the MOTU precedent is in `HEAD`. The UP4 patch
+stands alone. |
+
+### Phase 4 — Mailing-list investigation
+
+| Step | Record: finding and verification |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig -c b42663cecdf4` matched v1.
+`b4 dig -a` listed only v1, but the downloaded thread contains **v1 and
+v2**. `git patch-id --stable` returned the same patch ID for both
+submissions and the commit. V2 supplied the author’s full name. Iwai
+requested a formal patch after hardware confirmation and acknowledged
+applying v2. The retrieved discussion contains no technical objection or
+stable nomination.
+[V1](https://patch.msgid.link/20261005094433.32960-1-0xsheff@gmail.com)
+·
+[V2](https://patch.msgid.link/20261005125953.190316-1-0xsheff@gmail.com)
+· [Maintainer reply](https://lore.kernel.org/linux-sound/87ece4s2us.wl-
+tiwai@suse.de/) |
+| 4.2 Recipients | `b4 dig -w` identified the author, sound maintainers
+Takashi Iwai and Jaroslav Kysela, and `linux-sound@vger.kernel.org`.
+Iwai replied. The retrieved thread establishes no review or test by
+Kysela. |
+| 4.3 Bug report | Direct retrieval of the original message failed, but
+`b4 mbox` recovered Iwai’s reply quoting the detailed report. One user
+documented the failure on Ubuntu kernel `7.0.0-34-generic`, including
+descriptor value `0x81`, 192-byte packets, PCM pointer measurements, and
+repeatable silence without a kernel error. The subsequent patch
+submission records the post-fix test. [Quoted original
+report](https://lore.kernel.org/linux-sound/87mrsvxi2e.wl-
+tiwai@suse.de/) |
+| 4.4 Series | The downloaded mboxes, newer-revision check, and
+author/subject searches identified two revisions of one patch. The v2
+change note and identical patch IDs confirm there is no companion code
+change. |
+| 4.5 Stable discussion | The subject search returned the sound-list
+discussion. Direct stable-archive requests and list-filtered queries
+returned access or lookup errors. Separate stable-list discussion is
+**unverified** and carries no weight in the verdict. |
+
+### Phase 5 — Code semantics and reachability
+
+| Step | Record: finding and verification |
+|---|---|
+| 5.1 Modified function | The diff changes only
+`snd_usb_audioformat_attributes_quirk()`. Semcode was unavailable, so I
+traced definitions and calls with `git grep` and source reads. |
+| 5.2 Callers | The sole direct call is in
+`snd_usb_get_audioformat_uac12()`, immediately after
+`parse_uac_endpoint_attributes()`. For UAC1, that parser copies the
+descriptor’s `bmAttributes`. [Descriptor parsing](/home/sasha/linux-
+cve/sound/usb/stream.c:585) · [Quirk call](/home/sasha/linux-
+cve/sound/usb/stream.c:848) |
+| 5.3 Callees | The new case calls no function. Its downstream consumer,
+`snd_usb_endpoint_set_params()`, reads the corrected bit into
+`ep->fill_max`. During playback, `prepare_playback_urb()` obtains frame
+counts through `snd_usb_endpoint_next_packet_size()`. [Endpoint
+setup](/home/sasha/linux-cve/sound/usb/endpoint.c:1379) · [Playback
+preparation](/home/sasha/linux-cve/sound/usb/pcm.c:1567) |
+| 5.4 Reachability | The USB probe creates streams, parses the audio
+interface, and reaches the UAC1 format helper. On the userspace side,
+ALSA PCM hardware parameters configure the endpoint and the playback
+trigger installs the URB preparation callback. Ordinary playback by a
+user with access to the PCM device reaches the affected behavior, as the
+`aplay` report confirms. [USB probe](/home/sasha/linux-
+cve/sound/usb/card.c:1065) · [PCM operations](/home/sasha/linux-
+cve/sound/usb/pcm.c:1807) |
+| 5.5 Similar patterns | The adjacent MOTU MicroBook IIc case clears the
+same erroneous bit. The Jieli case explicitly sets it for a microphone
+that needs maximum packets. Both support keeping the correction device-
+specific. [Neighboring quirks](/home/sasha/linux-
+cve/sound/usb/quirks.c:2150) |
+
+### Phase 6 — Application to the local tree
+
+| Step | Record: finding and verification |
+|---|---|
+| 6.1 Local applicability | `git describe HEAD` returned **`v7.3.6`**,
+commit `1a0388846138`; the Makefile independently reports 7.3.6.
+Searches of `HEAD:sound/usb` found neither a UP4 entry nor product ID
+`0x1244`. The descriptor parser and forced-maximum packet sizing are
+present. [Kernel version](/home/sasha/linux-cve/Makefile:2) |
+| 6.2 Backport difficulty | `git apply --check --verbose` accepted the
+supplied 20-line-context diff with a −226-line offset and no edits. I
+applied it to a temporary copy of the local source, compiled `quirks.o`
+with this checkout’s Kbuild, and confirmed the quirk function in the
+object with `nm`. The tracked source remained unchanged. |
+| 6.3 Equivalent fixes | Path-limited history and code searches found no
+equivalent UP4 fix. Local commit `d0199ae1666f` corrects buffer
+allocation when `fill_max` is set. Inspection confirmed it still honors
+the flag, so it leaves the UP4 packet-size mismatch in place. [Local
+buffer sizing](/home/sasha/linux-cve/sound/usb/endpoint.c:1179) |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: finding and verification |
+|---|---|
+| 7.1 Subsystem | **IMPORTANT — ALSA USB audio.** The existing `snd-usb-
+audio` driver has a generic USB AudioControl class match. The candidate
+adjusts an already recognized device. [Driver match
+table](/home/sasha/linux-cve/sound/usb/card.c:1326) |
+| 7.2 Activity | `git log -20 -- sound/usb` showed active maintenance,
+including stream interval, mixer, and device-specific corrections. The
+author and subject searches found no subsequent UP4 correction in the
+inspected upstream history. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: finding and verification |
+|---|---|
+| 8.1 Affected population | Users of the UP4 in USB DAC mode with
+`CONFIG_SND_USB_AUDIO` enabled. This workspace’s `.config` disables the
+driver, but the affected code ships in the checked-out source and is
+selectable in Kconfig. [USB audio configuration](/home/sasha/linux-
+cve/sound/usb/Kconfig:13) |
+| 8.2 Trigger | Normal 44.1 kHz stereo playback on the reported device.
+The author reproduced it through both direct ALSA playback and PipeWire.
+The trigger requires PCM device access and has no reported timing or
+privilege requirement beyond that access. |
+| 8.3 Severity | **HIGH functional impact for the affected mode.**
+Playback appears to proceed but produces complete silence at 44.1 kHz.
+The evidence establishes a sound-output failure; it supplies no crash,
+corruption, or security claim. |
+| 8.4 Benefit and risk | **High benefit for affected users, low backport
+risk.** The fix restores an advertised rate and preserves measured 48
+kHz playback on the tested UP4. The residual risk is another product
+sharing `0a12:1244` with different endpoint requirements. History
+documents a CSR ID collision at `0a12:1243` in `5ebf6b1e4596`.
+Compatibility of every product using `0a12:1244` remains unverified. |
+
+### Phase 9 — Stable decision
+
+**9.1 Record:** The evidence for backporting is a measured playback
+failure, successful hardware retesting, a matching local code path, an
+established quirk pattern, and a clean application and object build. The
+main concern is the breadth of the USB ID match. No UP4 was visible in
+local USB sysfs, so hardware results are the author’s. Independent
+hardware testing, other products sharing the ID, and separate stable-
+list discussion remain unverified.
+
+**9.2 Record:** I checked the candidate against the [local stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8).
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | The local packet arithmetic
+explains both rates, and the author tested both on hardware. |
+| Fixes a real user bug | **PASS** | Audible playback was restored at
+44.1 kHz. |
+| Important issue | **PASS** | Complete loss of output at a supported
+rate qualifies as a hardware quirk under the local rules. |
+| Small and contained | **PASS** | Eight added lines, one case, one
+function, one file. |
+| No new feature or API | **PASS** | Clears an existing descriptor bit
+for one USB ID. |
+| Applies to the local tree | **PASS** | Clean apply check and
+successful compilation of the patched translation unit against 7.3.6. |
+
+**9.3 Record:** The applicable exception is a hardware workaround in an
+existing driver.
+
+**9.4 Record:** For this checkout, restoring verified 44.1 kHz playback
+justifies the narrowly scoped change.
 
 **YES**
 
- fs/minix/bitmap.c | 26 ++++++++++++++++++++++----
- 1 file changed, 22 insertions(+), 4 deletions(-)
+ sound/usb/quirks.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/fs/minix/bitmap.c b/fs/minix/bitmap.c
-index deac05472befc..3d5691111183d 100644
---- a/fs/minix/bitmap.c
-+++ b/fs/minix/bitmap.c
-@@ -39,6 +39,24 @@ static __u32 count_free(struct buffer_head *map[], unsigned blocksize, __u32 num
- 	return sum;
- }
- 
-+/*
-+ * The bitmap buffers stay pinned for the lifetime of the mount and their
-+ * in-memory contents are authoritative.  A failed writeback clears
-+ * BH_Uptodate on them, so restore it before redirtying the buffer instead
-+ * of tripping the warning in mark_buffer_dirty().  The buffer lock keeps
-+ * this from racing with a write that is still in flight.
-+ */
-+static void minix_mark_bitmap_dirty(struct buffer_head *bh)
-+{
-+	lock_buffer(bh);
-+	if (!buffer_uptodate(bh)) {
-+		clear_buffer_write_io_error(bh);
-+		set_buffer_uptodate(bh);
-+	}
-+	mark_buffer_dirty(bh);
-+	unlock_buffer(bh);
-+}
-+
- void minix_free_block(struct inode *inode, unsigned long block)
- {
- 	struct super_block *sb = inode->i_sb;
-@@ -64,7 +82,7 @@ void minix_free_block(struct inode *inode, unsigned long block)
- 		printk("minix_free_block (%s:%lu): bit already cleared\n",
- 		       sb->s_id, block);
- 	spin_unlock(&bitmap_lock);
--	mark_buffer_dirty(bh);
-+	minix_mark_bitmap_dirty(bh);
- 	return;
- }
- 
-@@ -83,7 +101,7 @@ int minix_new_block(struct inode * inode)
- 		if (j < bits_per_zone) {
- 			minix_set_bit(j, bh->b_data);
- 			spin_unlock(&bitmap_lock);
--			mark_buffer_dirty(bh);
-+			minix_mark_bitmap_dirty(bh);
- 			j += i * bits_per_zone + sbi->s_firstdatazone-1;
- 			if (j < sbi->s_firstdatazone || j >= sbi->s_nzones)
- 				break;
-@@ -216,7 +234,7 @@ void minix_free_inode(struct inode * inode)
- 	if (!minix_test_and_clear_bit(bit, bh->b_data))
- 		printk("minix_free_inode: bit %lu already cleared\n", bit);
- 	spin_unlock(&bitmap_lock);
--	mark_buffer_dirty(bh);
-+	minix_mark_bitmap_dirty(bh);
- }
- 
- struct inode *minix_new_inode(const struct inode *dir, umode_t mode)
-@@ -252,7 +270,7 @@ struct inode *minix_new_inode(const struct inode *dir, umode_t mode)
- 		return ERR_PTR(-ENOSPC);
- 	}
- 	spin_unlock(&bitmap_lock);
--	mark_buffer_dirty(bh);
-+	minix_mark_bitmap_dirty(bh);
- 	j += i * bits_per_zone;
- 	if (!j || j > sbi->s_ninodes) {
- 		iput(inode);
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index a69a7904a8c96..7aaf026b66d17 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2304,6 +2304,14 @@ void snd_usb_audioformat_attributes_quirk(struct snd_usb_audio *chip,
+ 		 */
+ 		fp->attributes &= ~UAC_EP_CS_ATTR_FILL_MAX;
+ 		break;
++	case USB_ID(0x0a12, 0x1244):  /* Shanling UP4 */
++		/*
++		 * MaxPacketsOnly is set, but the device expects nominal-size
++		 * packets. Filling 48 frames per packet at 44.1 kHz results
++		 * in silence. No effect at 48 kHz, where both sizes match.
++		 */
++		fp->attributes &= ~UAC_EP_CS_ATTR_FILL_MAX;
++		break;
+ 	case USB_ID(0x1224, 0x2a25):  /* Jieli Technology USB PHY 2.0 */
+ 		/* mic works only when ep packet size is set to wMaxPacketSize */
+ 		fp->attributes |= UAC_EP_CS_ATTR_FILL_MAX;
 -- 
 2.53.0
 
