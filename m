@@ -1,67 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874380;
-	b=0BWATRlWbZq5ai0MoAjbOxf/vFBhgXZMCGQVWkJ6hOZ64pCFC48BlpTHA376swPc5nmy
-	 +M+CQIKyePIVLeEjPWoQF9uo+3whws62frq81MIDujpuCGeEawBbdEwA0bnwjXw2Iyt4W
-	 zkREzoYaHI/+j8JiY9aOTEdQ1VmmnUfk0KDb6FHntkCv3VOKgFp581EX7nDkEfZZm+GO+
-	 A8Bbus6ziEqz6q7+E+Oo86jwdewUCoLpMrqPThWOQio158hXQBhZfOx5pu0XOBiNb8vuM
-	 8h3F7Ac1MBqP9BX2aKZJIgeHZNHpTvGaUZkTTdtGX1GPUi5WzRTuyU0sOngDISobobQ==
+	t=1797874381;
+	b=aOwfqqhv43DcDU7MlYBKu880LyjvXJWT7Mt8gN5gR88l3Xy+FTBGePuLAdzPACFTUJaE
+	 Oy7IC9/42FID9+K+A72OxpqcX9cmnx2mYH0HgSEf/1gsAzKl+NjRxz853nZDFY2y4v3Ca
+	 jbStJ7YY7BBcIgDuuST31E2hbaEPeSSlqTuH6hIwHRR2GFoNEXC4RSoJrobVpDJf+owKf
+	 ZRP+sweqMIRJKzTlndrfMTu7I3i9c/GEC2d86AWLpF/Ohetw6JfFYpIcz47dpkWBLVSZw
+	 M3uCAPjtZXNQYwDxmZhuNubGIBYBSkBL0A5xuv+9pQC+EkgHXuldw8C6/7ZgbvfxQog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874380;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874381;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=PcKjupKeXF4Z9cyMmvCfeMfJHmGAg4hXmqbdY2RLCXU=;
-	b=SpqQ9oenvOqYkdaZu+cDJ2A/0rszU5mkaQmiIQbFYTO5JM9lWZA8ATPEjLI6QIQYTIVU
-	 L1LrVlWiWYvrviAKJuxLVEfl4BCYMzxi8bisFGfWjNNa9PG/ZzrVRXSvjY7RoSBvvWHhp
-	 1CI4a4LZxjArYuwPq7YjEVu3+aqtesWPYtRdcf1k833tA61gqC/phX7KXSL1FY7+evLio
-	 XhYtHyaxfpxXUPAT+fqr4uHr3SHDT9rRCvOLklRG373k3D1PFLdvsUsfTZBECfSubXtFZ
-	 368cyK0gLbsYByJuGokkKfHrqnvD9MnpuZRsuB1omdCdk5gE10zuNbBADtncTauf6dA==
+	bh=l+2SQgqEbx/qVIUQC8NBWIRORSjpVEKZehLPlv/Eykk=;
+	b=paxFxuMywP5dejx0KnSVbXjkXRsk33qKpFJQyCOKyWUW9GKHMcucUrTUerh1ihX6DU3D
+	 sGrc3SxRTuGXNem2Q/wglxkw5GzWW3nPI+n4uEv9pJTDHnS/ScusPQzY/MR1hOFAPV0dA
+	 JuesX7d1L49PFtVUm3qA4NixiaWvyI/NFreNXdsmfm/FIw9FIr/KCPRGJNeKAgrDqw1xz
+	 r2eV95z2aEmD9OIdzTlutTc0lJWD42VeIn7o2DqmATIQTU4tcUIHDmleupMdQxihaCaKL
+	 mJeVkXmigxTWbRp7jHKAiV4CHCn0+vVhzM2XEP+0cCFtvsZBxFLu5CCxt+DJXT+06qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgGg3AfQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jz+xq1Re;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B98F9607C0B7;
-	Mon, 21 Dec 2026 17:33:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D59EB609DF99;
+	Mon, 21 Dec 2026 17:33:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgGg3AfQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 856191F000DA;
-	Mon, 21 Dec 2026 17:32:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jz+xq1Re
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A9BC1F000DA;
+	Mon, 21 Dec 2026 17:33:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874380;
-	bh=PcKjupKeXF4Z9cyMmvCfeMfJHmGAg4hXmqbdY2RLCXU=;
+	s=k20260515; t=1797874381;
+	bh=l+2SQgqEbx/qVIUQC8NBWIRORSjpVEKZehLPlv/Eykk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lgGg3AfQAIezWa9zfIgZgobTEoCQQm7+IoBIP5nnlnBJOUU4QF4rEtvRxFO1TMTWp
-	 IJraW7Wutf8kzjwkkR+VdvB/kRGQn73Yd/kJR1fY21u3mURVUzptJtGoRZNGZLKs1w
-	 cwmElRhY4WmPR7oupAkJezHm5e0D/pdXz+HaJZqFJDUVsxRGHTD/wjb+9WINNwCTVd
-	 NUY5NP2LPhwDLKI8NoK9wAb6SJd0duY5YOev8Qtb+rmsoAdwJ2UTikceXn5jrw1GWp
-	 axqL4vmyfGBg0We4fafv6MGgW4hyDQxBFBgiOXpRO0zDCDF+6Rs8sS+03I8dF1e3VJ
-	 umL74qWGZGEfw==
+	b=jz+xq1ReMQwlKgcIjMhlQ+7+wraA9fzJ3v4dkmJ298O7CzQuZY2E3p2PtzaL1al7L
+	 L6cgnuAeEOUVQzihTz2t4enovw+hPPw5j5gt/+HP/nJHuvAoWZreJRWXk8rW0UvJVW
+	 nkR2X7zpMaCpBtnnDv944+mC7zglURj6icxtVKYnznJgBQkCcykx8p4z0VDI6VuJkr
+	 jgCa7byzKT4GhdZBlczBtWe2JRyaXBC67RQgW3qG4MArqCS9Pc4VXlRqpdAixX55kQ
+	 /KCegGtndgdhzNiED8D+dCV5lPmc5eVXH48WN3WvLdT0CtjsxC0nPvGeNayxJmHWRq
+	 Tjeh7icWWfUOA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alex Hung <alex.hung@amd.com>,
-	Bhawanpreet Lakha <bhawanpreet.lakha@amd.com>,
-	George Zhang <george.zhang@amd.com>,
-	Dan Wheeler <daniel.wheeler@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Matthias Goergens <matthias.goergens@gmail.com>,
+	Jan Kara <jack@suse.cz>,
 	Sasha Levin <sashal@kernel.org>,
-	harry.wentland@amd.com,
-	sunpeng.li@amd.com,
-	Rodrigo.Siqueira@amd.com,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Select KUnit helpers
-Date: Mon, 21 Dec 2026 11:59:05 -0500
-Message-ID: <20261221171316.1184659-630-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] isofs: report the Joliet name length in statfs
+Date: Mon, 21 Dec 2026 11:59:06 -0500
+Message-ID: <20261221171316.1184659-631-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -80,325 +68,221 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Alex Hung <alex.hung@amd.com>
+From: Matthias Goergens <matthias.goergens@gmail.com>
 
-[ Upstream commit 7c23fe74a152ea0fa0791e134d27c4a13cd8636c ]
+[ Upstream commit 1885d252b3a944997701db0a4df89761741ed43f ]
 
-[WHAT]
-DRM_KUNIT_TEST_HELPERS has no prompt, so it can only be turned on by a
-select.  DRM_AMD_DC_KUNIT_TEST merely depended on it, which forced the
-amdgpu_dm KUnit config to enable CONFIG_DRM_KUNIT_TEST as well and drag
-in the entire core DRM test suite.
+isofs_statfs() reports NAME_MAX as the longest name, but a Joliet name
+can now be up to JOLIET_NAME_MAX bytes long.  glibc answers
+pathconf(_PC_NAME_MAX) from f_namelen, so a program sizing a buffer from
+it should get room for every name readdir returns.  vfat has reported
+255 times NLS_MAX_CHARSET_SIZE, 1530, since commit f68e542f3478 ("fat:
+Fix statfs->f_namelen"), which followed a report of readdir_r()
+overflowing a buffer sized that way, and exfat reports the same.
+Windows reports a maximum component length of 110 for CDFS.
 
-[HOW]
-Select DRM_KUNIT_TEST_HELPERS from DRM_AMD_DC_KUNIT_TEST, matching what
-DRM_KUNIT_TEST and DRM_TTM_KUNIT_TEST already do, and drop
-CONFIG_DRM_KUNIT_TEST from the amdgpu_dm kunitconfig.  The amdgpu_dm
-tests now build standalone and a run executes only the amdgpu_dm suites.
+Report JOLIET_NAME_MAX on Joliet mounts.  Rock Ridge and plain ISO 9660
+mounts keep NAME_MAX.
 
-Assisted-by: Copilot:Claude-Opus-5
-Reviewed-by: Bhawanpreet Lakha <bhawanpreet.lakha@amd.com>
-Signed-off-by: Alex Hung <alex.hung@amd.com>
-Signed-off-by: George Zhang <george.zhang@amd.com>
-Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Matthias Goergens <matthias.goergens@gmail.com>
+Link: https://patch.msgid.link/20260926042916.3277409-3-matthias.goergens@gmail.com
+Signed-off-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `7c23fe74a152` to the checked-out **v7.3.6**
-tree. I reproduced a configuration regression: when the core DRM tests
-are disabled, KUnit rejects the requested AMD display test
-configuration. With the patch, the same configuration passes, and both
-the DRM helper and an AMD test that uses it compile. The benefit is
-specific to developers and CI building these tests.
+I recommend YES for this tree (v7.3.6). The commit is patch 2/4 of a
+series whose patch 1/4 is already here, and this patch matches statfs to
+what readdir now returns.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `drm/amd/display`, verb `Select`. The AMD display tests
-should enable their required DRM KUnit helpers directly. |
-| 1.2 Tags | `Assisted-by: Copilot:Claude-Opus-5` · `Reviewed-by:
-Bhawanpreet Lakha <bhawanpreet.lakha@amd.com>` · `Signed-off-by: Alex
-Hung <alex.hung@amd.com>` · `Signed-off-by: George Zhang
-<george.zhang@amd.com>` · `Tested-by: Dan Wheeler
-<daniel.wheeler@amd.com>` · `Signed-off-by: Alex Deucher
-<alexander.deucher@amd.com>`. No `Fixes`, `Reported-by`, `Acked-by`,
-`Link`, or stable `Cc` trailer. |
-| 1.3 Body | The helper has no Kconfig prompt. The AMD tests depend on
-it, so the shipped fragment enables the core DRM tests to select it. The
-author reports that the change permits an AMD-only test run. The message
-names no affected release and describes no crash or compiler diagnostic.
-|
-| 1.4 Hidden fix | This corrects a build-configuration bug. Removing
-just the core-test setting on v7.3.6 makes KUnit report that the
-requested AMD tests and helpers are missing. |
+- **1.1 Subject:** `isofs:`, verb "report". It makes statfs report the
+  right longest-name limit on Joliet mounts.
+- **1.2 Tags:**
+  - Author's SoB (Matthias Goergens) and the maintainer's SoB (Jan
+    Kara).
+  - Link to patch.msgid 20260926042916.3277409-3.
+  - No Fixes:, Reported-by:, Tested-by: or Cc: stable.
+- **1.3 Body:** `isofs_statfs()` hardcodes `NAME_MAX` (255). Joliet
+  names "can now be" up to `JOLIET_NAME_MAX` bytes. "Now" refers to
+  patch 1/4. glibc answers `pathconf(_PC_NAME_MAX)` from `f_namelen`, so
+  a program that sizes a buffer from it gets less room than the names
+  readdir returns. The precedent is vfat's f68e542f3478 ("fat: Fix
+  statfs->f_namelen", v3.0), written after a readdir_r() buffer overflow
+  report.
+- **1.4 Hidden fix?** Yes. It is a correctness fix for a limit userspace
+  can see. It matters because of a change already in this tree (see
+  Phase 3).
 
-### Phase 2 — Diff
+## Phase 2: Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | AMD display `Kconfig` changes by +2/−1 and
-`amdgpu_dm/tests/.kunitconfig` by +0/−1. Total +2/−2. No C function
-changes. |
-| 2.2 Hunk behavior | The first hunk moves `DRM_KUNIT_TEST_HELPERS` from
-`depends on` to `select`. The AMD test still requires DC, KUnit and
-debugfs. The second hunk removes `CONFIG_DRM_KUNIT_TEST=y` from the
-fragment and retains the helper request. |
-| 2.3 Mechanism | A fragment cannot turn on this promptless helper
-merely by assigning it `y`. The new `select` supplies the missing
-relationship. The helper's own dependencies are satisfied: the enclosing
-menu requires DRM, and the AMD test requires KUnit. |
-| 2.4 Quality and risk | The change is confined to test configuration,
-follows the existing core DRM and TTM pattern, and changes no driver
-function or userspace API. Regression risk is low. [AMD test
-option](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/Kconfig:68) ·
-[DRM helper and test options](/home/sasha/linux-
-cve/drivers/gpu/drm/Kconfig.debug:53) |
+- **2.1:** `fs/isofs/inode.c`, +2/−1, in `isofs_statfs()` only. A
+  surgical one-line change.
+- **2.2:** Before, `f_namelen` was always 255. After, it is
+  `JOLIET_NAME_MAX` when `s_joliet_level` is set, and 255 for Rock Ridge
+  or plain ISO 9660.
+- **2.3:** A logic fix: the reported limit no longer understates the
+  real maximum name length.
+- **2.4:** Obviously correct. `JOLIET_NAME_MAX` is `(255 - sizeof(struct
+  iso_directory_record)) / 2 * 3`. The struct is 33 bytes packed with a
+  flexible `name[]`, so that is 111 × 3 = 333. `s_joliet_level` is only
+  non-zero when Joliet names are actually in use, because `fill_super`
+  clears `joliet_level` when Rock Ridge wins. Regression risk is
+  negligible: one statfs field goes from 255 to 333 on Joliet mounts,
+  which is still below vfat/exfat's 1530.
 
-### Phase 3 — Git history
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `d28859a47058e` introduced the AMD test option.
-`2da6b0b28f87c` later added the colorop tests, the helper dependency,
-and the core-test workaround. The latter commit first appears in the
-v7.2 release cycle and is an ancestor of this checkout. |
-| 3.2 Introducing commit | There is no `Fixes` trailer. Inspecting the
-blame result independently confirmed that the colorop test needed a mock
-DRM device and introduced both lines involved in the regression. |
-| 3.3 File history | Subsequent changes to these files enabled warnings
-as errors, adjusted the stack-frame warning limit, and added DCE
-configuration. The helper dependency and workaround persisted through
-HEAD. |
-| 3.4 Author | Alex Hung authored the introducing change and multiple
-AMD display KUnit changes, including colorop and connector tests. The
-local `MAINTAINERS` entry names Harry Wentland and Leo Li as AMD Display
-Core maintainers. |
-| 3.5 Prerequisites | The suite, helper, and Kbuild rules all exist
-locally. Although submitted in a series, this patch applies and resolves
-the configuration independently. |
+- **3.1 Blame:** `f_namelen = NAME_MAX` dates from 1da177e4c3f4
+  (v2.6.12).
+- **3.2 Fixes:** none on this patch. Patch 1/4, b8253bcf92d63, has
+  `Fixes: 1da177e4c3f4` and **is already in this tree as f4ec089b0508c**
+  ("isofs: return long Joliet names whole", `[ Upstream commit
+  b8253bcf92d6... ]`). That backport lets readdir/lookup in 7.3.6 return
+  Joliet names up to 333 bytes, but statfs still says 255. This tree is
+  in exactly the state this patch exists to fix.
+- **3.3 Series:** b8253bcf92d63 (1/4, in tree), 1885d252b3a94 (2/4, this
+  candidate), 9f3d3b4b53001 (3/4) and e646566b4ad53 (4/4). 3/4 and 4/4
+  are not in the tree. They are buffer-size plumbing and shrinking, and
+  this patch does not depend on them.
+- **3.4 Author:** Matthias Goergens has recent isofs fixes in this tree.
+  The patch was applied by Jan Kara, the isofs maintainer.
+- **3.5 Dependencies:** it needs only `JOLIET_NAME_MAX`, which patch 1
+  added (`fs/isofs/isofs.h:129`, not under any `#ifdef`). `git apply
+  --check` succeeds.
 
-### Phase 4 — Mailing lists
+## Phase 4: Mailing list
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | George Zhang posted the matching diff
-on September 16 as patch 11/64. The AMD archive subject search found one
-posting. The thread shows zero direct replies to patch 11 and no patch-
-specific objection or stable nomination. [Original
-submission](https://lore.kernel.org/amd-
-gfx/20260916175301.368306-12-george.zhang@amd.com/) · [Archived
-thread](https://lore-kernel.gnuweeb.org/amd-
-gfx/20260916175301.368306-64-george.zhang@amd.com/T/) |
-| 4.2 Review and testing | The post went to `amd-gfx` and copied both
-listed DC maintainers, reviewer Bhawanpreet Lakha, and tester Dan
-Wheeler. Wheeler reported testing the series on two APU and two
-discrete-GPU systems. That report documents series-level display
-testing. [Series test report](https://www.mail-archive.com/amd-
-gfx%40lists.freedesktop.org/msg151754.html) |
-| 4.3 Bug report | The commit provides no separate report or reporter.
-The posting describes the configuration problem. The number of affected
-users is unknown. |
-| 4.4 Series context | The batch included display fixes and test
-changes. Patch 10 changes `dmub_replay`, and patch 12 consolidates
-blending tests. Neither is required for the configuration fix tested
-here. [Series cover letter](https://mail-archive.com/amd-
-gfx%40lists.freedesktop.org/msg151503.html) |
-| 4.5 Stable discussion | A stable-archive subject search from September
-1 through November 27 returned zero matches. Discussion under another
-subject remains unverified and does not affect the verdict. |
+- **4.1:** `b4 dig` found `[PATCH v2 2/4]` in the series "isofs: bound
+  the name conversion and return long Joliet names whole". v2 is the
+  applied version, and v1 was reworked after the maintainer's review.
+  - The cover letter ties 2/4 directly to 1/4: "1/4 returns them whole …
+    and 2/4 reports the longer limit in statfs." It also says the
+    alternative design (cut names at `NAME_MAX`) would drop 2/4. So 2/4
+    belongs to 1/4's design.
+  - Testing (from the cover letter, not re-run here): KASAN/UBSAN qemu
+    runs on 19 images and several iocharsets, plus userspace checks (ls,
+    cp, tar, rsync, readdir_r, inotify).
+- **4.2:** Jan Kara replied: "The patches look good and I've added them
+  to my tree." No objections or NAKs.
+- **4.3:** No separate bug report. The motivation is long names written
+  by PowerISO and UltraISO.
+- **4.4:** 3/4 and 4/4 are independent cleanups that are not needed
+  here.
+- **4.5:** UNVERIFIED. Both `lei` searches of the stable list timed out.
 
-### Phase 5 — Code semantics
+## Phase 5: Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | No functions are added or modified. The affected entry
-points are the Kconfig option and the KUnit fragment. |
-| 5.2 Consumers | The AMD display Makefiles use
-`CONFIG_DRM_AMD_DC_KUNIT_TEST` to include the tests. The DRM tests
-Makefile gates `drm_kunit_helpers.o` and the core DRM test objects
-separately. [AMD test objects](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/tests/Makefile:14) · [DRM test
-objects](/home/sasha/linux-cve/drivers/gpu/drm/tests/Makefile:3) |
-| 5.3 Helper use | The AMD colorop test calls
-`drm_kunit_helper_alloc_device()`,
-`__drm_kunit_helper_alloc_drm_device()`, and
-`drm_kunit_helper_create_primary_plane()`. This verifies why the AMD
-tests need the helper object. [Colorop test](/home/sasha/linux-cve/drive
-rs/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_colorop_test.c:186) |
-| 5.4 Reachability | A developer or CI job supplies the fragment to
-`kunit.py`, which runs `olddefconfig` and checks that the generated
-configuration satisfies the request. The failure occurs during that
-check, before kernel compilation, device probe, or a userspace graphics
-operation. [KUnit configuration validation](/home/sasha/linux-
-cve/tools/testing/kunit/kunit_kernel.py:281) |
-| 5.5 Similar patterns | Core DRM and TTM KUnit already select this same
-helper. VC4 and Xe also have helper selectors, so the core DRM suite is
-specifically the shipped AMD fragment’s workaround. |
+- `isofs_statfs()` is the `->statfs` op, reached from
+  `statfs(2)`/`fstatfs(2)` and from glibc `pathconf`/`fpathconf`, by any
+  user on a mounted ISO.
+- A similar limit is reported by vfat (1530, f68e542f3478) and, per the
+  commit message, by exfat.
 
-### Phase 6 — Local applicability
+## Phase 6: This tree
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` identifies `v7.3.6` at
-`1a0388846138`. Both the dependency and its workaround are present. |
-| 6.2 Backport difficulty | Clean apply. Both local file blobs match the
-candidate’s parent exactly, and `git apply --check` passes for both
-hunks. |
-| 6.3 Equivalent fix | The local source still uses `depends on`. Path-
-limited history showed no replacement fix, and local KUnit configuration
-reproduced the failure. |
+- **6.1:** v7.3.6. The old `f_namelen` line is at
+  `fs/isofs/inode.c:1015`. The long-name behaviour from patch 1 is
+  present.
+- **6.2:** Applies cleanly.
+- **6.3:** No other fix for this is in the tree.
 
-The three UML configuration runs gave these results. `n` means the
-option was disabled in the generated configuration.
+## Phase 7: Subsystem
 
-| v7.3.6 configuration | AMD DC tests | DRM test helpers | Core DRM
-tests | `kunit.py config` |
-|---|---:|---:|---:|---|
-| Shipped fragment | `y` | `y` | `y` | Pass |
-| Focused fragment, original Kconfig | `n` | `n` | `n` | Fail |
-| Same focused fragment, patched Kconfig | `y` | `y` | `n` | Pass |
+The fs/isofs filesystem, IMPORTANT tier: optical media and ISO images.
+It is actively maintained, with many fixes in 7.2/7.3.
 
-### Phase 7 — Subsystem context
+## Phase 8: Impact and risk
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT** subsystem, AMD DRM Display Core. The
-affected operation is narrower than the driver: configuring its KUnit
-tests. |
-| 7.2 Activity | The latest 20 local display commits include tracing,
-display timing, writeback, and link-encoder changes. The subsystem is
-active. |
+- **8.1 Who:** users of Joliet-mounted ISOs (Windows-made images, often
+  with CJK, Thai or Indic names).
+- **8.2 Trigger:** a Joliet name over 255 bytes, which PowerISO and
+  UltraISO write by default, combined with a program that sizes a buffer
+  from `pathconf(_PC_NAME_MAX)` or `statfs`. An unprivileged user can do
+  this with an image they mount or are given.
+- **8.3 Severity:** MEDIUM. statfs understates the limit for names that
+  the backported patch 1 now returns, so a program that sizes buffers
+  from `pathconf` may truncate a name or overflow its own buffer. That
+  is the same class as the vfat readdir_r report.
+- **8.4 Benefit vs risk:** the benefit is moderate, because it makes the
+  7.3.y state consistent, matching mainline, where 1/4 and 2/4 arrived
+  together in v7.4-rc1. The risk is very low: two lines that only change
+  the reported number.
 
-### Phase 8 — Impact and risk
+## Phase 9: Synthesis
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected population | Developers and CI jobs building AMD display
-KUnit tests independently. |
-| 8.2 Trigger | Request the AMD tests with their normal prerequisites
-enabled and no other selector enabling the helper. This is
-deterministic. An unprivileged developer can encounter it while
-configuring a build. |
-| 8.3 Severity | **LOW** overall. The focused configuration fails
-validation, while the shipped workaround configures successfully and
-includes the core DRM suite. The investigation found no runtime display
-failure. |
-| 8.4 Risk versus benefit | The benefit is restoring an independently
-selectable test suite. Risk is low given the satisfied helper
-dependencies, two-file scope, successful configuration check, and
-targeted compilation. |
+**For:**
+- Patch 1/4 is already in this tree, so stable currently ships long
+  Joliet names without the matching statfs limit. Mainline never shipped
+  that combination.
+- One line, maintainer-applied, applies cleanly.
+- Follows the long-standing vfat/exfat practice.
 
-### Phase 9 — Stable decision
+**Against:**
+- No crash or corruption in the kernel itself. The impact is on
+  userspace buffer sizing.
+- It changes a userspace-visible value. Here that is a correction tied
+  to behaviour already backported.
 
-**9.1 Record:** The case for backporting is a reproduced configuration
-regression, an identified introducing commit in local history, an exact-
-context patch, and successful compilation of a helper and its consumer.
-The case against is the limited audience and a working, broader test
-configuration. A complete local kernel link and KUnit suite run remain
-unverified.
+**Unresolved:** stable-list history (lei timed out).
 
-**9.2 Record:** The stable criteria applied to this checkout are below.
-[Local stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:7)
+**Stable rules checklist:**
+1. Obviously correct: PASS.
+2. Real bug: PASS, given that patch 1 is in this tree.
+3. Important: PASS (moderate). It completes the patch 1 fix and closes a
+   userspace buffer-sizing gap.
+4. Small: PASS (+2/−1).
+5. No new feature/API: PASS. It corrects an existing value.
+6. Applies: PASS.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Helper prerequisites hold. The
-same focused fragment fails before and passes after. Two representative
-objects compile. |
-| Real bug affecting users | PASS | KUnit rejects the requested AMD-only
-configuration on v7.3.6. |
-| Important issue or qualifying exception | PASS | Reproducible build-
-configuration failure under the stated Kconfig dependency exception.
-Runtime severity is low. |
-| Small and contained | PASS | Two insertions and two deletions across
-two test-configuration files. |
-| No new features or APIs | PASS | The change connects an existing suite
-to its existing helper. |
-| Applies to this checkout | PASS | Both preimages match, and the apply
-check passes. |
+**Exception category:** none. This is a companion fix to an already-
+backported commit.
 
-**9.3 Record:** Build fix, specifically a Kconfig dependency correction.
+## Verification
 
-**9.4 Record:** Backport the candidate to v7.3.6. It restores the
-focused configuration with no prerequisite patches or backport
-adjustments.
-
-### Verification
-
-- **Phase 1:** Matched the supplied subject and diff to upstream commit
-  `7c23fe74a152`. Read the complete commit body and trailers with `git
-  show`.
-- **Phase 2:** Checked both hunks and `--numstat`. Located the helper
-  definitions and sibling selectors in `drivers/gpu/drm/Kconfig.debug`
-  after an initial lookup at `ttm/Kconfig` found no such file.
-- **Phase 3:** Ran line-limited blame on both files, inspected
-  `2da6b0b28f87c`, and checked ancestry at the v7.1 and v7.2-rc1
-  boundary and at HEAD. Reviewed path-limited file, subject, and author
-  history and the AMD Display Core maintainer entry.
-- **Phase 4:** `b4 dig`, including `-a` and `-w`, returned server
-  errors. Direct web access to lore also failed. Recovered the posting,
-  recipients, thread, and test report from the archived mail. After
-  temporary-storage, cache-access, and quoting issues, the corrected
-  `lei` queries completed with one matching AMD posting and zero stable-
-  list subjects in the stated interval.
-- **Phase 5:** Semcode was unavailable. Traced the configuration through
-  KUnit validation, AMD and DRM Makefiles, and the colorop test’s helper
-  calls using local source searches.
-- **Phase 6:** Checked the kernel version, HEAD, both preimage blobs,
-  clean application, and target-file status. Initial sandbox reads hit
-  temporary-storage exhaustion and were retried. The configured source
-  tree also blocked the first out-of-tree Kconfig run. All three
-  comparison runs completed in a clean temporary source view.
-- **Phase 7:** Read the subsystem entry in `MAINTAINERS` and the latest
-  20 path-limited display commits.
-- **Phase 8:** Compared generated `.config` files and KUnit exit
-  statuses. The failing run named exactly the AMD test and helper
-  options as missing. An initial direct AMD object target missed its
-  include path. The retry through the driver’s `amdgpu/../display`
-  Kbuild path compiled both `amdgpu_dm_colorop_test.o` and
-  `drm_kunit_helpers.o` with core DRM tests disabled.
-- **Phase 9:** Checked the local stable rules against the reproduced
-  failure, patch size, test results, and applicability. A full suite
-  run, affected-user count, and differently titled stable discussions
-  were not used as evidence.
+- [Phase 1] Parsed tags: author and maintainer SoB plus Link. No
+  Reported-by, Fixes or Cc: stable.
+- [Phase 2] Read the diff: one statfs line in `isofs_statfs()`. Computed
+  `JOLIET_NAME_MAX` = (255−33)/2×3 = 333 from the struct in
+  `include/uapi/linux/iso_fs.h`.
+- [Phase 2] Read `isofs_fill_super()`: `joliet_level` is cleared when
+  Rock Ridge is used, so `s_joliet_level` reflects Joliet naming.
+- [Phase 3] `git blame`: `NAME_MAX` line from 1da177e4c3f4.
+- [Phase 3] `git show f4ec089b0508c`: confirmed patch 1/4 (upstream
+  b8253bcf92d6) is in v7.3.6 and defines `JOLIET_NAME_MAX`.
+- [Phase 3] `git log master -- fs/isofs`: confirmed the series order 1/4
+  to 4/4 in mainline. 3/4 and 4/4 are absent from this tree and not
+  needed.
+- [Phase 3] `git log -1 f68e542f3478`: vfat precedent exists (v3.0-rc1).
+- [Phase 4] `b4 dig -a`: only v2 matched. Saved the thread mbox: cover
+  letter links 2/4 to 1/4, Jan Kara applied all four with no objections.
+- [Phase 6] `git describe`: v7.3.6. `git apply --check`: applies
+  cleanly.
+- UNVERIFIED: stable-list discussion (lei queries timed out).
+- UNVERIFIED: the glibc `_PC_NAME_MAX`/`f_namelen` mapping and the exfat
+  value. Both are taken from the commit message, not checked here.
 
 **YES**
 
- drivers/gpu/drm/amd/display/Kconfig                      | 3 ++-
- drivers/gpu/drm/amd/display/amdgpu_dm/tests/.kunitconfig | 1 -
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ fs/isofs/inode.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/display/Kconfig b/drivers/gpu/drm/amd/display/Kconfig
-index 617bc1932524a..a319680c329b1 100644
---- a/drivers/gpu/drm/amd/display/Kconfig
-+++ b/drivers/gpu/drm/amd/display/Kconfig
-@@ -67,7 +67,8 @@ config DRM_AMD_SECURE_DISPLAY
+diff --git a/fs/isofs/inode.c b/fs/isofs/inode.c
+index e884618c0c535..fa65d5dc348aa 100644
+--- a/fs/isofs/inode.c
++++ b/fs/isofs/inode.c
+@@ -1012,7 +1012,8 @@ static int isofs_statfs (struct dentry *dentry, struct kstatfs *buf)
+ 	buf->f_files = ISOFS_SB(sb)->s_ninodes;
+ 	buf->f_ffree = 0;
+ 	buf->f_fsid = u64_to_fsid(id);
+-	buf->f_namelen = NAME_MAX;
++	buf->f_namelen = ISOFS_SB(sb)->s_joliet_level ?
++			 JOLIET_NAME_MAX : NAME_MAX;
+ 	return 0;
+ }
  
- config DRM_AMD_DC_KUNIT_TEST
- 	tristate "KUnit tests for the AMD DC display driver" if !KUNIT_ALL_TESTS
--	depends on DRM_AMD_DC && KUNIT && DEBUG_FS && DRM_KUNIT_TEST_HELPERS
-+	depends on DRM_AMD_DC && KUNIT && DEBUG_FS
-+	select DRM_KUNIT_TEST_HELPERS
- 	default KUNIT_ALL_TESTS
- 	help
- 	  This option enables KUnit tests for the AMD Display Core driver.
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/.kunitconfig b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/.kunitconfig
-index c7c8527dbb106..0c26c510f7a52 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/.kunitconfig
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/.kunitconfig
-@@ -6,7 +6,6 @@ CONFIG_DRM_AMD_DC=y
- CONFIG_DEBUG_FS=y
- CONFIG_DRM_AMD_DC_KUNIT_TEST=y
- CONFIG_FW_LOADER=y
--CONFIG_DRM_KUNIT_TEST=y
- CONFIG_DRM_KUNIT_TEST_HELPERS=y
- CONFIG_DRM_KMS_HELPER=y
- CONFIG_DRM_TTM=y
 -- 
 2.53.0
 
