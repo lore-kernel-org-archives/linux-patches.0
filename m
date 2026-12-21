@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873583;
-	b=WwPG0mijrAB8r8WXaUNr3pjib2d1kg5GBbV3j2ET5ZZUmfVa+FFQTS8jlDzrVTpXMSVZ
-	 p/6Xp2iyw/v7fUNTipqIgFJSdoQBPwngsWz8ttEN2f2zTGuMm6HkqNh6oTUf6RAEXfRT9
-	 +YtCl951NpGS8THLwuTyHkBUyR/NdKpu+VqKgL8X5Fr1CieSJMMW1Pag1snnrsxkdaU4m
-	 30WFbMbkxAchQdcm4NJy4aZ3v7wGkP6DjtqRAcUDJfTzM/vmVSHleZsZ9z8A4nJP1KDip
-	 dp4kHV9+COcvyOdI4ZKMPf+AhZotjoMCL5NO9yaVMbVFJvOrq1qV1tjWxaJWSxjvcFA==
+	t=1797873585;
+	b=L+YROR6R05lzgpqa0lMcr1E/O8LekhST5pZeVW5dd/Y/rkyHQKqGpWD8GgX8M4+ZqnUY
+	 LurFmUt1g1CZvzpdXKWv9FstRYrguCqA+zddEkWpJm5cyAW2reW6rc1l5L3KzgsMpbu8u
+	 ZrRI9WRbSFVhRk+nv0dtSdDuEvVGv1L0p7wdHS4V/0FM6q4Cab45lrs/Uy3LMx2Sd3sTu
+	 Xbwt+mRtwgu3Kwhu+U02fgPPKmK3B1isztTIWToCDUNRjidpgYh2jk6SziEq2o8bFM2l5
+	 ApoIMJ0HXYuluFsvySXcKFXptZyv7250zfH8SybqWe24BKnUv2Zg0MnBUllp8Fkc85w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873583;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873585;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=4Z0O/AAIFG3AEp4r9oTQDanh1J8vNDmMzUy4HmW0RU0=;
-	b=GMoW/Pl2dBkLM8NX/sTDULAZnd5wzP7Mh/nJ2Ge3ls1NJRgs8F3jGocztz3MSSB492NZ
-	 e8mL30AFfei8XdTySkt52x8phoamjKVEK01J1TWy1lcP+Q5UtsodfDFR/Qkw8qRKJFBt9
-	 D9/CW7NFD5jh79L7g39bxYGi8vbQuK6tUQLjsvcW6nIhODV+5l6hkIA4dba/BMK2+YoC+
-	 YkRIk9xb4CCRrGQki8mYeXAY00ab1TPBVFtPZhLruDjWYHbZE6RTCUynDgMME9gylQeT7
-	 jjfNaVeBK+rGx0J8pf9r3UeN6m5cBtv4w+ratjjKJln4BWa9RcI8GK44Q1IU80h8IyQ==
+	bh=tDLrDWknbc2aSg3BO2M4se9oMESKx9VkQstB6NbKvIM=;
+	b=psuUcGxcFoJey00x1JySDwT3g2mzonJrMXFuExqYL8EmEHiD3yb/TQ9EApp+cRan+OSs
+	 9CoOluLoyosN8hi3kEUO9gZnCgyH0a4A8K7+Tusk/hAB/HhGuw4gUNJDnzv03VLR8CUUn
+	 tkQTv3+eAas6m7ghEdrF5GZBlRWVa0NUFnLdBFdMOHAGc64JkcB5hh7zAIPduU8GQO5JT
+	 Xoxe9HEk+xUmvJYM/62Y980z3NGLzPzyI3IsZv+sXh+WnYNqvSSdgu1lqFkJT1n1EkpEZ
+	 +txnLsZKbfoUgxv1oqVJr4fKI884Vn/fd/hQGxS6ZDXwN2ep0K5+DidLPV4YZZk4xxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kvy3Fdn1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aMKdFEnF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EDC86078420;
-	Mon, 21 Dec 2026 17:19:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE81606CBBE;
+	Mon, 21 Dec 2026 17:19:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kvy3Fdn1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A4541F000D9;
-	Mon, 21 Dec 2026 17:19:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aMKdFEnF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9085F1F000E8;
+	Mon, 21 Dec 2026 17:19:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873582;
-	bh=4Z0O/AAIFG3AEp4r9oTQDanh1J8vNDmMzUy4HmW0RU0=;
+	s=k20260515; t=1797873584;
+	bh=tDLrDWknbc2aSg3BO2M4se9oMESKx9VkQstB6NbKvIM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Kvy3Fdn1pxflNgsFglIQDkSphDn2N5GlWP9ks2qZHkxWz+WpM2Nww84OV2mwoe37S
-	 z4Cp4173DpaQ+PM0gjhUV/xNscF1RZt/NDzRGeXaYLoHJcpBHYmY1jt8vVJXYhHd+w
-	 6+8+5zwybZR9/2UCKQKX50LM+muQzWW9Qxk3Uhz+lp/twHu5U4xvc83Ipxg+jt/JiO
-	 AuKUytuZfXLVXQDTV/hsOBj6CAoSO52EcZzNeICU/mL0CJPPhrzYum+O8G+bTX9C2W
-	 rSfPUUNdM59Fz/RSg0yqg1If0k6cmNvqX0aVOgEFAyCloDWqJjJ+MIDXfqRSWB3bZC
-	 hHhQd/umzBqEA==
+	b=aMKdFEnFt3WIpBpWF3eqr+4SaAgIw0xoQrVJXrJvM0dSTs3oGPAPL0T7q9b3aOqoZ
+	 YywVLEcazIHB9PR69oTKgMKwoN0eym4FfKIpGQJuW6GYZOJN2pjIo0TfMS010pTPf2
+	 a4iAI1bykQj1yX4JSlVwa4+pblj6skAwGsIW/pXskDgiqxstGWT987lzh0SxzD6HMb
+	 mBb4ZG8rPjPET3XDZK6oZYLijP0+Ox8Az3UzOhIAelZJGUwoKeAM0NEgNJVeO5mZod
+	 ovn6fhf02TXP0coMHvPBa31BIqUDUZBp6BMfcFzr7TcM42e4GOC9nPWV2J3Vf4iJXp
+	 GQougZFqCX/hQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Bard Liao <yung-chuan.liao@linux.intel.com>,
-	Charles Keepax <ckeepax@opensource.cirrus.com>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: Zhang Heng <zhangheng@kylinos.cn>,
+	Catalonia_State <alejandrolibre@disroot.org>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
+	perex@perex.cz,
+	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] soundwire: dmi-quirks: Disable ghost rt711 on Lenovo Yoga Slim 7
-Date: Mon, 21 Dec 2026 11:52:02 -0500
-Message-ID: <20261221171316.1184659-207-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Fix pop noise on ASUS PRIME B650M-K
+Date: Mon, 21 Dec 2026 11:52:03 -0500
+Message-ID: <20261221171316.1184659-208-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,318 +72,360 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Bard Liao <yung-chuan.liao@linux.intel.com>
+From: Zhang Heng <zhangheng@kylinos.cn>
 
-[ Upstream commit e0cb731652a1bebf962086f17d1b7c9d060cb7d6 ]
+[ Upstream commit 81c4b0e3545805f18334273d1d0f72ac50f633ef ]
 
-The device reports both cs42l43 and rt711. But the rt711 codec does not
-physically exist. Adding a quirk to disable the ghost device.
+The ASUS PRIME B650M-K motherboard with the ALC897 codec produces a
+loud "pop" noise from the audio outputs when the driver initializes
+the codec during boot.
 
-Signed-off-by: Bard Liao <yung-chuan.liao@linux.intel.com>
-Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
-Link: https://patch.msgid.link/20260928105640.3014318-3-yung-chuan.liao@linux.intel.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Add a specific fixup to toggle the EAPD pin (disable, wait 200ms,
+then re-enable) during the initialization phase to eliminate the pop.
+
+Tested-by: Catalonia_State <alejandrolibre@disroot.org>
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222096
+Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20261104100427.474270-3-zhangheng@kylinos.cn
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `e0cb731652a1` to the checked-out **Linux v7.3.6**. This tree
-already has the Lenovo `83R0` audio-topology quirk, but SoundWire still
-registers the nonexistent RT711. On this model, that can select a
-headset topology and leave the internal speaker and microphone
-unavailable. A hardware tester verified that adding the proposed remap
-exposed the correct audio devices. The upstream diff needs one context
-adjustment. I verified the adjusted diff applies and compiled the
-changed object. [Hardware
-test](https://github.com/thesofproject/linux/issues/5948) · [Backport
-diff for v7.3.6](/tmp/sdw-83R0-review.2CscoyVo/backport.patch)
+**Backport `81c4b0e35458` to the checked-out v7.3.6 tree.** The ASUS
+PRIME B650M-K owner reported a loud pop on every boot and a quiet boot
+with the corrected driver. The quirk matches the board’s exact subsystem
+ID. Two upstream hunks need a context adjustment, but all 21 added lines
+can be preserved unchanged. I verified that the adjusted patch applies
+and that the affected driver object builds. [Verified v7.3.6
+patch](/tmp/alc897-review.xx8809ht/asus-b650m-k-v7.3.6.patch) ·
+[Hardware test
+report](https://bugzilla.kernel.org/show_bug.cgi?id=222096#c15)
 
-### Phase 1 — Commit message
-
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `soundwire: dmi-quirks`. Action `Disable`.
-Suppress the firmware-described RT711 on the Lenovo Yoga Slim 7. |
-| 1.2 Tags | `Signed-off-by: Bard Liao <yung-
-chuan.liao@linux.intel.com>` · `Reviewed-by: Charles Keepax
-<ckeepax@opensource.cirrus.com>` · `Link:
-https://patch.msgid.link/20260928105640.3014318-3-yung-
-chuan.liao@linux.intel.com` · `Signed-off-by: Vinod Koul
-<vkoul@kernel.org>`. No other trailers. |
-| 1.3 Body | The author says the machine advertises both CS42L43 and
-RT711 although the RT711 is physically absent. The commit identifies the
-firmware error and the intended workaround. It gives no kernel version,
-crash trace, or playback test. |
-| 1.4 Hidden fix | The subject explicitly describes a hardware
-workaround. The user-visible consequence was established separately in
-the hardware reports. |
-
-### Phase 2 — Diff
+## Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `drivers/soundwire/dmi-quirks.c`, **16
-additions and 0 deletions** across two hunks. Both change static data.
-No function changes. |
-| 2.2 Before and after | Hunk 1 adds `ghost_rt711[]`, mapping link-0
-address `0x000030025d071101` to zero. Hunk 2 selects that map when DMI
-vendor matches `LENOVO` and product name matches `83R0`. Previously this
-model passed the RT711 address through during ACPI enumeration. |
-| 2.3 Mechanism | `find_slave()` rejects a zero address before
-`sdw_slave_add()`. The CS42L43 has a distinct link-0 address,
-`0x00003001fa424301`, so it remains eligible for registration. |
-| 2.4 Quality and risk | The patch uses an existing suppression
-mechanism. `DMI_MATCH` uses substring matching, so the regression risk
-is a machine matching both DMI strings that also has a real RT711 at
-that exact address. The hardware tester verified both DMI values on the
-affected model. [Hardware
-test](https://github.com/thesofproject/linux/issues/5948) |
-
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `f6594cdfec4c` introduced the DMI remapper and
-`6558b667a729` introduced rejection of a zero override. Both first
-appeared in v5.13. `4dab2b904414` added an analogous Realtek suppression
-table. These dates establish the history of the workaround mechanism.
-The first affected Lenovo firmware release is unknown. |
-| 3.2 `Fixes:` target | No `Fixes:` trailer. The defect identified by
-the author is a false hardware description in firmware. |
-| 3.3 File history | The preceding series patch, `21f4552fbaaf`, adds
-product `83SN` for the Yoga 7 Pro. The nearby Surface entry,
-`d32e04c05234`, handles an RT1320. Neither supplies code this candidate
-needs. |
-| 3.4 Author | `MAINTAINERS` lists Bard Liao and Vinod Koul as SoundWire
-maintainers. Bard also authored the local global ghost-address list,
-`b7a5d101d7d2`. Charles Keepax, the reviewer, is listed as an SDCA
-maintainer. |
-| 3.5 Prerequisites | All SoundWire prerequisites are present. The
-complementary ASoC fix `c26d18964a93`, which makes `83R0` skip the fixed
-CS42L43 topology, is also an ancestor of local `HEAD`. |
-
-### Phase 4 — Mailing list and hardware reports
-
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` identified the candidate as
-patch 2/2. `-a` found v1. The cover letter identifies this patch as new
-and patch 1 as a resend. Charles Keepax reviewed it and Vinod Koul
-acknowledged applying the series upstream. The retrieved thread contains
-no objection, requested revision, or stable nomination.
-[Submission](https://patch.msgid.link/20260928105640.3014318-3-yung-
-chuan.liao@linux.intel.com) ·
-[Review](https://lkml.iu.edu/2609.3/09301.html) |
-| 4.2 Recipients | `b4 dig -w` listed Vinod Koul, Pierre-Louis Bossart,
-Peter Ujfalusi, Bard Liao, `linux-sound`, and `linux-kernel`. The saved
-thread confirms Keepax’s review. |
-| 4.3 Hardware evidence | Ari Sunarya verified `LENOVO`/`83R0` with
-`dmidecode`. With the topology quirk alone, the laptop exposed phantom
-jack outputs and lacked speaker and microphone endpoints. Adding the
-RT711 remap produced speaker, HDMI, and digital microphone endpoints.
-Separately, Krzysztof Hałasa reported ghost RT711 access on 7.3 and
-working audio on patched 7.3.4 after also adjusting local audio
-settings. A third reporter supplied a device listing showing both codecs
-on `83R0`. [Controlled hardware
-test](https://github.com/thesofproject/linux/issues/5948) · [7.3.4 field
-report](https://lore-kernel.gnuweeb.org/linux-
-sound/m31p8sx403.fsf@t19.piap.pl/T/) · [Additional device
-listing](https://github.com/thesofproject/linux/issues/6064) |
-| 4.4 Series context | Patch 1/2 is independent. The change that matters
-for end-to-end audio is the separately submitted ASoC topology quirk
-already present in v7.3.6. [ASoC
-submission](https://lists.openwall.net/linux-kernel/2026/09/28/1254) |
-| 4.5 Stable discussion | The direct stable archive returned HTTP 403.
-Its public mirror returned no results for the subject, SHA, or `83R0`.
-On `linux-sound`, Keepax specifically asked for a 7.3 test with this
-commit. I found no formal stable nomination or objection in the material
-retrieved. [Mailing-list exchange](https://lore-
-kernel.gnuweeb.org/linux-sound/m31p8sx403.fsf@t19.piap.pl/T/) |
-
-### Phase 5 — Code semantics
-
-| Step | Record: |
-|---|---|
-| 5.1 Functions | No function is modified. `sdw_dmi_override_adr()`
-consumes the new table entry. |
-| 5.2 Callers | Intel installs the helper as
-`sdw_intel_ops.override_adr`. `find_slave()` invokes it during both ACPI
-child discovery and duplicate checking. |
-| 5.3 Callees | The helper calls `dmi_first_match()`, compares the full
-address, and returns the remapped value. `sdw_acpi_find_one()` skips the
-child when `find_slave()` returns false. Accepted children proceed to
-`sdw_slave_add()` and `device_register()`. |
-| 5.4 Reachability | `intel_link_probe()` → `sdw_bus_master_add()` →
-`sdw_acpi_find_slaves()` → `sdw_acpi_find_one()` → `find_slave()`. This
-runs during ordinary driver probe. SOF later uses the resulting
-peripheral list for machine selection. [Intel probe](/home/sasha/linux-
-cve/drivers/soundwire/intel_auxdevice.c:356) · [ACPI
-discovery](/home/sasha/linux-cve/drivers/soundwire/slave.c:110) · [SOF
-machine selection](/home/sasha/linux-cve/sound/soc/sof/intel/hda.c:1350)
+| 1.1 Subject | Subsystem `ALSA: hda/realtek`. Verb `Fix`. The stated
+intent is to suppress a loud pop during boot on the ASUS PRIME B650M-K.
 |
-| 5.5 Similar patterns | The local `ghost_realtek[]` already maps an
-absent RT722 to zero on other systems. The global ghost list covers a
-different address. Neither suppresses this RT711 on `83R0`. [Local quirk
-tables](/home/sasha/linux-cve/drivers/soundwire/dmi-quirks.c:101) |
+| 1.2 Tags | `Tested-by: Catalonia_State <alejandrolibre@disroot.org>` ·
+`Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222096` · `Signed-
+off-by: Zhang Heng <zhangheng@kylinos.cn>` · `Signed-off-by: Takashi
+Iwai <tiwai@suse.de>` · `Link:
+https://patch.msgid.link/20261104100427.474270-3-zhangheng@kylinos.cn`.
+No `Fixes`, `Reported-by`, `Reviewed-by`, `Acked-by`, or stable `Cc`
+trailer. |
+| 1.3 Body | The author identifies ALC897 initialization as the point
+where the audio outputs pop and describes an external-amplifier control
+sequence that suppresses it. The message gives no affected kernel
+version or electrical diagnosis. |
+| 1.4 Hidden fix | The fix is explicit. The symptom, board, codec, and
+workaround are all named. [Upstream commit](https://linux.googlesource.c
+om/linux/kernel/git/torvalds/linux/+/81c4b0e3545805f18334273d1d0f72ac50f
+633ef) |
 
-### Phase 6 — Applicability to this checkout
+## Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The SoundWire table has no `83R0` entry. The local Lunar
-Lake machine table still has an RT711 topology that matches the ghost’s
-address. [Lunar Lake machine table](/home/sasha/linux-
-cve/sound/soc/intel/common/soc-acpi-intel-lnl-match.c:745) |
-| 6.2 Backport difficulty | **Minor context adjustment.** `git apply
---check` accepted the first upstream hunk and rejected the second
-because its neighboring Surface entry is absent. Placing the same Lenovo
-entry before the local table terminator passed `git apply --check`. The
-resulting file’s blob ID begins `570ff05b8454`, matching the exact
-postimage Bard supplied to the hardware tester. The object compiled
-against the local tree. [Verified
-diff](/tmp/sdw-83R0-review.2CscoyVo/backport.patch) · [Author’s
-hardware-test diff](https://github.com/thesofproject/linux/issues/5948)
+| 2.1 Inventory | One file, `sound/hda/codecs/realtek/alc662.c`, **21
+additions, 0 deletions**. The only new function is
+`alc897_fixup_asus_b650m_depop()`. |
+| 2.2 Four hunks | **1.** Add the callback. On `HDA_FIXUP_ACT_INIT`, it
+disables the usual EAPD outputs and explicitly disables node `0x1b`,
+sleeps 200 ms, then re-enables both. Other actions return immediately.
+**2.** Append a fixup ID. **3.** Map that ID to the callback. **4.**
+Select it for subsystem ID `1043:87fb`. |
+| 2.3 Mechanism | Board-specific amplifier sequencing. The local generic
+EAPD helper skips node `0x1b`. The reporter’s codec dump identifies
+`0x1b` as the front headphone output and confirms that it supports EAPD.
+[EAPD helper](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/realtek.c:343) · [Reporter’s codec
+dump](https://bugzilla.kernel.org/attachment.cgi?id=311007) |
+| 2.4 Quality and risk | The callback uses existing driver operations
+and an exact subsystem match. The material cost is the 200 ms sleep each
+time this board runs codec initialization, including reinitialization on
+resume. |
+
+## Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 Blame and origin | Blame traces the surrounding quirk table to the
+Realtek driver split, `aeeb85f26c3b`. Following the codec ID into the
+old driver identifies `e5782a5d5054` as introducing ALC897 support in
+v5.10. That establishes the age of codec support. The first kernel
+exhibiting the board-specific pop is unknown. |
+| 3.2 Introducing commit | There is no `Fixes:` target to follow. The
+bug report also marks the issue as non-regressive. |
+| 3.3 File history | Local history includes a timed amplifier quirk for
+the CSL Unity BF24B (`de65275fc94e`, simplified by `ef27d8ce0a3b`) and a
+Beelink amplifier quirk (`2ce1d17dcbb3`). The upstream parent also
+contains `159294c01a0d`, a DECENTA line-in gain fix absent from HEAD. |
+| 3.4 Author | Zhang Heng previously contributed the CSL amplifier quirk
+and other Realtek fixes. `MAINTAINERS` lists Takashi Iwai, the committer
+and second signatory, as a sound maintainer. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:25609) |
+| 3.5 Dependencies | The ASUS callback uses no symbol from the DECENTA
+change. The other two patches in the submission change Lenovo DAC
+routing in `alc269.c`. The ASUS fix stands alone. |
+
+## Phase 4 — Mailing list and hardware report
+
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the patch by patch ID as
+**v1, patch 3/3**. `b4 dig -a` found one revision. In the four-message
+thread, Iwai accepted all three patches upstream. The thread contains no
+objection, requested revision, or stable nomination. [Submission](https:
+//patch.msgid.link/20261104100427.474270-3-zhangheng@kylinos.cn) ·
+[Maintainer reply](https://lore.kernel.org/r/87zevou09a.wl-
+tiwai@suse.de) |
+| 4.2 Recipients | `b4 dig -w` identified both sound maintainers,
+Takashi Iwai and Jaroslav Kysela, as well as `kailang@realtek.com`,
+`linux-sound`, `linux-kernel`, Zhang Heng, and the hardware tester. The
+thread records Iwai’s acceptance. |
+| 4.3 Bug report | One board owner reported the pop on **every boot**
+with default parameters on Bazzite `7.2.7-ogc1.1.fc44.x86_64`. An
+initial test with module blacklisting still popped. After repeating the
+test without blacklisting, the owner reported a quiet boot and
+apparently normal audio. Other system functions failed during that test,
+and the owner could not repeat it. The attached codec patch contains the
+same hardware operations and subsystem match as the candidate. [Initial
+report](https://bugzilla.kernel.org/show_bug.cgi?id=222096#c0) ·
+[Corrected test](https://bugzilla.kernel.org/show_bug.cgi?id=222096#c15)
+· [Final follow-
+up](https://bugzilla.kernel.org/show_bug.cgi?id=222096#c17) |
+| 4.4 Series | Patches 1 and 2 are `df6cc85923d9` and `994cd0af4dcd`.
+Neither changes the ASUS driver file or supplies a helper used by patch
+3. |
+| 4.5 Stable discussion | Searches of the stable archive for the board
+name and of the stable list index for the board name or bug number
+returned no matches. A control query returned results from the same
+archive. |
+
+## Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 Function | `alc897_fixup_asus_b650m_depop()` is the only added or
+modified function. |
+| 5.2 Callers | `alc662_probe()` selects the matching fixup.
+`alc_init()` requests `HDA_FIXUP_ACT_INIT`, and
+`__snd_hda_apply_fixup()` dispatches the registered function pointer.
+[Quirk selection](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc662.c:1047) ·
+[Dispatch](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:784) |
+| 5.3 Callees | `alc_auto_setup_eapd()` handles EAPD-capable pins in its
+fixed list. `snd_hda_codec_write()` sends values `0` and `2` to node
+`0x1b`. `msleep(200)` separates disable from enable. |
+| 5.4 Reachability | At boot, HDA probe builds controls, which calls
+`snd_hda_codec_init()` and reaches `alc_init()`. `alc_resume()` also
+calls `snd_hda_codec_init()`. Opening an accessible PCM device can wake
+a runtime-suspended codec and take that resume path.
+[Probe](/home/sasha/linux-cve/sound/hda/common/bind.c:124) · [Control
+initialization](/home/sasha/linux-cve/sound/hda/common/codec.c:3097) ·
+[Realtek resume](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/realtek.c:818) · [PCM power-
+up](/home/sasha/linux-cve/sound/hda/common/controller.c:630) |
+| 5.5 Similar patterns | The adjacent CSL initialization quirk sleeps
+between amplifier GPIO writes. The shared Realtek shutdown helper
+already uses EAPD disable and a 200 ms delay for pop suppression. [CSL
+quirk](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc662.c:258) ·
+[Realtek shutdown helper](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/realtek.c:441) |
+
+## Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Affected code | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. This tree binds codec ID `0x10ec0897` to the
+ALC662-family driver and lacks the ASUS sequence. The checkout’s
+existing `.config` disables Realtek codec support. The issue applies to
+builds of this tree that enable the driver. [Codec
+ID](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc662.c:1126) ·
+[Driver configuration](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/Kconfig:54) |
+| 6.2 Backport difficulty | **Minor context adjustment.** The unmodified
+patch failed `git apply --check` because it expects the DECENTA enum and
+table entry. I placed the ASUS entries after the local Beelink entries,
+preserving all 21 upstream additions exactly. The adjusted patch passed
+`git apply --check --whitespace=error` and `checkpatch.pl`. With Realtek
+and ALC662 enabled as modules in an isolated build configuration,
+`alc662.o` compiled and contained the new callback. [Verified
+patch](/tmp/alc897-review.xx8809ht/asus-b650m-k-v7.3.6.patch) |
+| 6.3 Equivalent fix | Board-name, subsystem-ID, and file-history
+searches found no equivalent local quirk. The generic initialization
+code enables EAPD but lacks the board-specific off/wait/on sequence.
+[Local initialization](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/realtek.c:765) |
+
+## Phase 7 — Subsystem and maintainer context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. It affects analog
+audio on matching hardware in the ALSA Realtek HDA driver. |
+| 7.2 Activity | The 20 most recent local Realtek driver commits include
+board-specific fixes for hiss, silent speakers, headset microphones, and
+LEDs. The ASUS change follows the driver’s established quirk mechanism.
 |
-| 6.3 Existing related fix | `c26d18964a93` handles topology selection
-for this model. Inspection of its code and the hardware comparison
-establish that SoundWire address suppression is the missing part. [Local
-ASoC quirk](/home/sasha/linux-cve/sound/soc/intel/common/soc-acpi-intel-
-sdca-quirks.c:56) |
 
-### Phase 7 — Subsystem context
+## Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **Peripheral, platform-specific.** The affected code
-is Intel SoundWire audio discovery on a particular laptop configuration.
-|
-| 7.2 Activity | The 20 most recent local `drivers/soundwire/` commits
-include Intel probe and power-management work, bus fixes, and several
-comparable hardware quirks. The remap mechanism predates those changes.
-|
+| 8.1 Population | Users of the affected ASUS board with the ALC897
+codec and its Realtek driver enabled. The quirk uses the full 16-bit
+subdevice mask for `1043:87fb`. |
+| 8.2 Trigger | The documented failure occurs during normal boot without
+user action. An ordinary PCM user with device access can also cause
+codec reinitialization through runtime resume. The report establishes
+the audible symptom at boot only. |
+| 8.3 Severity | **MEDIUM.** A loud transient through connected analog
+outputs on every reported boot is a recurring hardware defect. The
+report documents an audible disturbance. |
+| 8.4 Trade-off | **High benefit on the affected board, low regression
+risk.** The principal cost is 200 ms on each matching initialization,
+potentially noticeable on a runtime wake. The exact match confines that
+cost, and the reporter verified relief in one corrected test. |
 
-### Phase 8 — Impact and risk
+## Phase 9 — Synthesis
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Lenovo Yoga Slim 7 `83R0` systems whose firmware
-advertises the absent link-0 RT711, using Intel SoundWire and ACPI. |
-| 8.2 Trigger | Normal audio-driver probe reads the firmware entry. The
-issue requires neither a timing window nor an unprivileged caller. |
-| 8.3 Severity | **High for affected users.** Hardware testing showed
-the wrong topology could leave the laptop without its internal speaker
-and microphone endpoints. The NULL dereference mentioned in the later
-mailing-list thread was investigated separately and does not contribute
-to this rating. [Hardware
-comparison](https://github.com/thesofproject/linux/issues/5948) ·
-[Follow-up report](https://lore-kernel.gnuweeb.org/linux-
-sound/m31p8sx403.fsf@t19.piap.pl/T/) |
-| 8.4 Balance | High benefit on the affected model and low regression
-risk. The change is restricted by two DMI fields and one full SoundWire
-address. The local backport produces the same source file used for the
-successful hardware test. |
+**9.1 Record:** The case for inclusion rests on the reproducible boot
+symptom, matching codec dump, successful hardware test, narrow scope,
+and verified local build. The limitations are the single successful
+test, the reporter’s other system failures during that test, and the
+extra resume latency. The first affected release, independent hardware
+reproduction on v7.3.6, and the measured effect on resume remain
+unverified.
 
-### Phase 9 — Synthesis and stable criteria
-
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | The hardware comparison, matching local code, existing
-ASoC companion, and successful object build support backporting. The
-original diff needs a context adjustment. I did not boot v7.3.6 on
-physical `83R0` hardware. The earliest affected BIOS and total affected
-population remain unverified. |
-| 9.2 Stable rules | **1. PASS** — verified zero-address handling and a
-hardware-tested remap. **2. PASS** — users documented incorrect
-enumeration and missing audio endpoints. **3. PASS** — loss of internal
-audio is a material hardware failure. **4. PASS** — 16 additions in one
-table file. **5. PASS** — no new feature or API. **6. PASS** — the
-adjusted backport applies and compiles. |
-| 9.3 Exception | **Hardware quirk.** The local stable rules explicitly
-list hardware quirks as eligible fixes. [Stable kernel
+**9.2 Record:** I applied the criteria against the [checked-out stable
 rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:15) |
-| 9.4 Decision basis | This checkout contains the affected enumeration
-path and the companion topology fix. Adding the tested model-specific
-remap completes the correction. |
+rules.rst:9).
 
-### Verification
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The dump confirms EAPD on the
+explicitly addressed pin. The board owner reported a quiet boot with the
+equivalent sequence. The adjusted object compiled. |
+| Fixes a real user bug | PASS | The reporter documented a loud pop on
+every default boot. |
+| Important enough for stable | PASS | A recurring audible hardware
+defect falls within the rules’ explicit hardware-quirk category. |
+| Small and contained | PASS | 21 additions in one codec file. |
+| No new feature or API | PASS | One internal callback, registered
+through existing tables. |
+| Applies to this tree | PASS | The context-adjusted backport applies
+and compiles on v7.3.6. |
 
-- **Phase 1.** Located the exact non-merge commit by subject and file
-  path. `git show` confirmed its author, body, four trailers, and
-  upstream SHA.
-- **Phase 2.** Compared the candidate’s parent and result blobs. `git
-  show --numstat` confirmed two data-only hunks and `+16/−0`. Checked
-  both codec addresses against the local Lunar Lake definitions.
-- **Phase 3.** Ran bounded `git blame`, path-limited file and author
-  histories, `git show` on neighboring changes, and `git merge-base
-  --is-ancestor` for framework and companion commits. Checked maintainer
-  roles in `MAINTAINERS`.
-- **Phase 4.** The first `b4 dig` request returned HTTP 503. A retry
-  succeeded. Ran `-a`, `-w`, and `-m` and read the five-message thread.
-  Checked the hardware reports, the companion submission, and the stable
-  archive queries. The GitHub API supplied the additional device report
-  when the web view was unavailable.
-- **Phase 5.** Semcode was unavailable. Used `git grep` and source
-  inspection to trace the callback, zero-address rejection,
-  registration, construction of the Intel peripheral list, and SOF
-  machine matching. Checked DMI substring semantics and sibling quirks.
-- **Phase 6.** Verified the tag, Makefile version, local tables, and
-  path history. Tested the original and adjusted diffs, applied the
-  adjustment to a temporary copy, and compared its blob ID with the
-  published test diff. Kbuild produced `dmi-quirks.o`, and `nm`
-  confirmed the new table in the object. The checked-out source file was
-  unchanged.
-- **Phase 7.** Checked the SoundWire `MAINTAINERS` entry, `Kconfig`,
-  `Makefile`, and the 20 most recent subsystem commits.
-- **Phase 8.** Cross-checked the reported endpoint loss and recovery
-  against the DMI gate, ACPI probe path, and topology tables. The 7.3.4
-  user also changed audio settings, so the controlled hardware
-  comparison is the evidence for the quirk’s specific effect.
-- **Phase 9.** Compared the verified change and test results with the
-  local stable rules. Physical testing of this exact v7.3.6 build and
-  exhaustive stable-list history remain unverified.
+**9.3 Record:** The applicable exception is a hardware-specific audio
+quirk for an already-supported codec.
+
+**9.4 Record:** Include the context-adjusted ASUS fix by itself. The
+DECENTA gain change and the Lenovo series members are unnecessary.
+
+## Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, HEAD, Makefile version, and project-
+memory location. The matching project had no memory index. A path-
+limited subject search found the candidate on `origin/master`; `git
+show` verified its message and trailers. |
+| 2 | Read all four diff hunks and checked `git show --numstat`.
+Verified one file, 21 additions, and the exact verb and delay sequence.
+|
+| 3 | Used line-range blame, path-limited file and author histories, a
+codec-ID history search, `git show`, and `git merge-base --is-ancestor`.
+These established codec-support history, neighboring quirks, the missing
+DECENTA context, and the scope of the Lenovo commits. |
+| 4 | Ran `b4 dig` and its `-a`, `-w`, and `-m` modes and read the four-
+message mbox. Direct web views failed; the mbox, Bugzilla HTML and REST
+responses, and attachments provided the original evidence. Compared the
+attached test patch with the candidate and inspected the codec dump.
+Verified the stable search’s empty response and a successful control
+query. |
+| 5 | Semcode was unavailable. Used source searches and function-body
+inspection to trace quirk selection, dispatch, boot initialization, PCM
+power-up, and runtime resume. Checked neighboring amplifier sequences
+and the EAPD helper’s pin list. |
+| 6 | Verified the exact tag and kernel version, compared HEAD with the
+upstream parent, checked ancestry, and searched for an equivalent fix.
+Tested raw and adjusted patch application. The bare diff produced a
+missing-description warning; the formatted backport passed checkpatch.
+Built the object in isolation and verified the callback with `nm`. |
+| 7 | Read the sound entry in `MAINTAINERS`, the codec Kconfig and
+Makefile, and the 20 most recent path-limited Realtek commits. |
+| 8 | Cross-checked the reported frequency and test outcome against
+Bugzilla, the exact match against `SND_PCI_QUIRK`, and the latency
+exposure against the resume call chain. No local hardware or latency
+test was performed. |
+| 9 | Compared those results with the local stable rules, including
+their explicit provision for hardware quirks and adjusted upstream
+backports. |
 
 **YES**
 
- drivers/soundwire/dmi-quirks.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ sound/hda/codecs/realtek/alc662.c | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-diff --git a/drivers/soundwire/dmi-quirks.c b/drivers/soundwire/dmi-quirks.c
-index 0daa877cd9055..62a10398a973d 100644
---- a/drivers/soundwire/dmi-quirks.c
-+++ b/drivers/soundwire/dmi-quirks.c
-@@ -130,6 +130,15 @@ static const struct adr_remap microsoft_sp11_intel[] = {
- 	{}
- };
+diff --git a/sound/hda/codecs/realtek/alc662.c b/sound/hda/codecs/realtek/alc662.c
+index c1c7277b6754a..a0efd4596c880 100644
+--- a/sound/hda/codecs/realtek/alc662.c
++++ b/sound/hda/codecs/realtek/alc662.c
+@@ -284,6 +284,21 @@ static void alc662_fixup_csl_amp(struct hda_codec *codec,
+ 	}
+ }
  
-+static const struct adr_remap ghost_rt711[] = {
-+	/* rt711 on link0 */
-+	{
-+		0x000030025d071101ull,
-+		0x0000000000000000ull
-+	},
-+	{}
-+};
++static void alc897_fixup_asus_b650m_depop(struct hda_codec *codec,
++					  const struct hda_fixup *fix, int action)
++{
++	if (action != HDA_FIXUP_ACT_INIT)
++		return;
 +
- static const struct dmi_system_id adr_remap_quirk_table[] = {
- 	/* TGL devices */
- 	{
-@@ -277,6 +286,13 @@ static const struct dmi_system_id adr_remap_quirk_table[] = {
- 		},
- 		.driver_data = (void *)microsoft_sp11_intel,
- 	},
-+	{
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "83R0"),
-+		},
-+		.driver_data = (void *)ghost_rt711,
-+	},
- 	{}
++	alc_auto_setup_eapd(codec, false);
++	snd_hda_codec_write(codec, 0x1b, 0,
++			    AC_VERB_SET_EAPD_BTLENABLE, 0);
++	msleep(200);
++	alc_auto_setup_eapd(codec, true);
++	snd_hda_codec_write(codec, 0x1b, 0,
++			    AC_VERB_SET_EAPD_BTLENABLE, 2);
++}
++
+ enum {
+ 	ALC662_FIXUP_ASPIRE,
+ 	ALC662_FIXUP_LED_GPIO1,
+@@ -345,6 +360,7 @@ enum {
+ 	ALC662_FIXUP_CSL_GPIO,
+ 	ALC897_FIXUP_BEELINK_SER6_AMP,
+ 	ALC897_FIXUP_LIMIT_LINEIN_BOOST,
++	ALC897_FIXUP_ASUS_B650M_DEPOP,
  };
  
+ static const struct hda_fixup alc662_fixups[] = {
+@@ -810,6 +826,10 @@ static const struct hda_fixup alc662_fixups[] = {
+ 		.type = HDA_FIXUP_FUNC,
+ 		.v.func = alc897_fixup_limit_linein_boost,
+ 	},
++	[ALC897_FIXUP_ASUS_B650M_DEPOP] = {
++		.type = HDA_FIXUP_FUNC,
++		.v.func = alc897_fixup_asus_b650m_depop,
++	},
+ };
+ 
+ static const struct hda_quirk alc662_fixup_tbl[] = {
+@@ -858,6 +878,7 @@ static const struct hda_quirk alc662_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x1043, 0x1b73, "ASUS N55SF", ALC662_FIXUP_BASS_16),
+ 	SND_PCI_QUIRK(0x1043, 0x1bf3, "ASUS N76VZ", ALC662_FIXUP_BASS_MODE4_CHMAP),
+ 	SND_PCI_QUIRK(0x1043, 0x8469, "ASUS mobo", ALC662_FIXUP_NO_JACK_DETECT),
++	SND_PCI_QUIRK(0x1043, 0x87fb, "ASUS PRIME B650M-K", ALC897_FIXUP_ASUS_B650M_DEPOP),
+ 	SND_PCI_QUIRK(0x105b, 0x0cd6, "Foxconn", ALC662_FIXUP_ASUS_MODE2),
+ 	SND_PCI_QUIRK(0x144d, 0xc051, "Samsung R720", ALC662_FIXUP_IDEAPAD),
+ 	SND_PCI_QUIRK(0x14cd, 0x5003, "USI", ALC662_FIXUP_USI_HEADSET_MODE),
 -- 
 2.53.0
 
