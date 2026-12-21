@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873779;
-	b=tMvc4oE/YdcP4Vf3gAc/1hzdItHjBWomVnDT3p3uCO5aMvJjtZkgDUjWG2PpwLtHqog+
-	 BBs+5F9WBbvqB7imA8j6DXIAQlfzDgQDeiG9ZAV8OyT/P7al7W0HCphE36+2ITt5SU6PE
-	 CRC3ieNQxHVmppxpF+QsZ9n/PJy9JcXZiqg/fvaxauh6VmVaVL/ojH/VDZ7jItSmdTTrX
-	 K999TYjvaCGY+ftxlJ/4R5ARwRTuDlyawOFnUjikJamIGTXtYoxXB8TGr5bCwAp9Ytbi+
-	 /2SQEi06t3B8F3+vdM0uJ/u24r6xpXd7xOrJY15LXPJECfsWgtghf6FRIc9exRWadaw==
+	t=1797873780;
+	b=fodubaYF/rWXgOg4t7NvmGi6jqLh+6zb42Jvcv4fn8epUUTBEnOCmVNRBecg++LpdqUG
+	 z+KNV+GpNdvDA0B1XQJc/0fxvqO9Qg4UusJW5F6oJHexffv6w9oKs8adwkuj13gK0ajX6
+	 jlW1HasK4OSjLMa8PmG5RRKoeEdAu+OA4EdLCJsCEwq/kkm3wS3eyCGXwEflbO6D93jWn
+	 zlWasmV6QrGBblqVhVFkGmEnYdL1WTIfLpUBvXQRKL0boWGVoJiS5eeKBrEaK3H2cBtAq
+	 SVYdyclYXyW5ynUSBHl92ISK3MqeK/G33C5ShqLi5Jb8V7qAXWgFQN78FXd32B3hLsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873779;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873780;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=7XSDHd0iPM5QDFi9WQBvDeb5MYSf1bqxqgCKs/uwLbQ=;
-	b=32AiENVQLzsnIrRfLIfq9V4aABgIP9UKHL5BV8Lq9WWgd5R1pQZXnbCEZcZaQV0Ro6sD
-	 MR98SGE74z/MpWANhCPAcR2vAVNfgi2E+N62nx9+f5nyN8HYOUf4mt/FX+zK8RLJREDx3
-	 o0asVrlH2DGbCRsLYzpD5yTtYipkXHjkUtTeFDN49RrsvG3d70Z9HLdzrSbGXFITSazJe
-	 PUq6Y0ucrUdsKXilB7bV14xZmwuIjpW/9DvX4OMhTfXI/IWUjTUNSxBHaiFDhtquHnPsC
-	 kMNQxjnWxvrI0jrYAb/aKRuIAsA7NowqoMXSkjKJlx8LaTufIEoJEJ1F9rHdwyWSJCg==
+	bh=TwVWFSyW3Mmo1BayfekEXZSdHp9JGSzZdir0k+nRAkQ=;
+	b=ASaiug6bn7McAZ85JkgnRgF5yTbcINopXtjx8Rp+NFocQhiU8uB9Ut2FYo6a4RNZlLFj
+	 TmkVgv+Bfee6bYktFAzZLbVUOCP/aFrGFvXktMiqGtQGfUCSh+g6DZ0C8Qu6kReCkhgSQ
+	 Qurh3gWMs9Bh79muD/SjmJI/5EsCnBVQDJSA5aCZ0Fv9My5+WCzLZ8mtqKsR1HGdbUDsc
+	 sPO/K+FMiGUxUmf3TbOR208nNhrQoPn+fPiq2jGPjAftuPD/wEPtbClOpMrDHzpSEBlIr
+	 Q1Gn5Tg+uSBWAoPn7w1IWSZtZn9sxa7o3TQWmDlEIvKJaZ9071Vk/SOIHx1KnWrRdDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDnL1uyG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ed5L8oVh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 484CD6071CA7;
-	Mon, 21 Dec 2026 17:22:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA337606B998;
+	Mon, 21 Dec 2026 17:23:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDnL1uyG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04B1B1F000DE;
-	Mon, 21 Dec 2026 17:22:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ed5L8oVh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81E281F000DA;
+	Mon, 21 Dec 2026 17:22:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873779;
-	bh=7XSDHd0iPM5QDFi9WQBvDeb5MYSf1bqxqgCKs/uwLbQ=;
+	s=k20260515; t=1797873780;
+	bh=TwVWFSyW3Mmo1BayfekEXZSdHp9JGSzZdir0k+nRAkQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GDnL1uyGORgQUYOcrieAJHygqqPyxaVzihJR5Bp/6ZO/tOKzwzgg2/53tfx6lT7Pl
-	 V8BjMghroxbFeZYaTmnY9kL8/ST+E2mQ/Nx5Gb/40LaneeViS6XSkKzKHjAYcedQlJ
-	 GfLtWsfQrqDy1Q2B5mA1ignwgxdKb5WjHdysbEu01W+SzcXt63QSupx5UsI7CnVeFJ
-	 TbAyh9Qo080kLoaficsPvnlYg2yHwWTtCd35I46ZkRZ97b6aoT3O1H0LvwAmugwsWH
-	 tFGW+uD1Omjon+7mzOmGLOGXgh36VM8XkqRvK5/mloA5t3KCUvle+wKw6M4vaiaY08
-	 k3crqcAgdj74g==
+	b=Ed5L8oVh89tEUygsTTijRzC3fFKp8SgTN54gmYVUtRHik0xBKcA76ZDxSIseuVt7I
+	 Qbcwya9cx2YHHlvirYwApupyw08O94YAPJ2d54MkR8PahxXGmhVlcY4D6ycIs0waj2
+	 /tc4a+dHxMCW7PYfkOSIIazlewcZ2upbzu5jLjuEDm50W9yKwhnKlo+iL/xvJ9TZXb
+	 Ns6B/IhZi5v6VVCQ1YvQL0f9HMNeKCYUhTOoNLBe2S60jMnrIy3HqncIniysSGX6bc
+	 n8urrLjwnJ4GyIrHekMKWYWfqIkehnoT9awixdxFFlrcDQX+i8whCvUROkKcZgEQ6H
+	 uAW1XWVOlVZcQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Namjae Jeon <linkinjeon@kernel.org>,
-	Pan Guihua <pan.guihua@datatom.com>,
+Cc: "Paul E. McKenney" <paulmck@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	sfrench@samba.org,
-	linux-cifs@vger.kernel.org,
+	frederic@kernel.org,
+	quic_neeraju@quicinc.com,
+	josh@joshtriplett.org,
+	rcu@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ksmbd: serialize oplock break ACK state updates
-Date: Mon, 21 Dec 2026 11:53:52 -0500
-Message-ID: <20261221171316.1184659-317-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] rcu: Don't panic on already-ended RCU CPU stalls
+Date: Mon, 21 Dec 2026 11:53:53 -0500
+Message-ID: <20261221171316.1184659-318-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,379 +71,359 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Namjae Jeon <linkinjeon@kernel.org>
+From: "Paul E. McKenney" <paulmck@kernel.org>
 
-[ Upstream commit 6c483449b84990cb06f5071cf2067f794e558187 ]
+[ Upstream commit e71035eb6e2d8af8bfde78938671695571e6d063 ]
 
-ACK handling updates lease or oplock levels and wakes break waiters.
-Without state_lock across validation and publication, timeout or break
-completion can observe a partially updated state.
+The current RCU CPU stall-warning code can say "INFO: Stall ended before
+state dump start" but then panic the system anyway.  This commit therefore
+avoids panicking the system if the stall has already ended.
 
-Serialize ACK validation and state changes under state_lock. Publish NONE
-after lease levels are updated, then wake waiters after unlocking.
+However, the sched_ext scheduler will still be ejected, as it might have
+been the cause of the almost stall.  This can easily be changed if needed.
 
-Reported-by: Pan Guihua <pan.guihua@datatom.com>
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Paul E. McKenney <paulmck@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Recommendation: YES.** This should go into 7.3.y. Local 7.3.6 already
-carries the two later patches of this three-patch series, but not this
-first one. The later patches assume the ACK handlers already work the
-way this commit makes them work.
+**Backport `e71035eb6e2d` to the checked-out Linux v7.3.6 tree.** Its
+normal RCU stall reporter can determine that the reported grace period
+has ended, print that fact, and still panic the machine. The patch
+rechecks the grace-period sequence before counting the warning toward a
+panic. It applies without adjustment, the patched Tree RCU object
+builds, and all seven isolated checks of the panic decision passed.
 
-## Phase 1: Commit message
-- **1.1** Subsystem `ksmbd` (fs/smb/server). The verb is "serialize",
-  which is a race fix. Intent: hold `state_lock` across oplock/lease
-  break ACK validation and state publication.
-- **1.2** Tags: `Reported-by: Pan Guihua`, `Signed-off-by: Namjae Jeon`
-  (ksmbd maintainer). No Fixes:, Cc: stable, Link:, Tested-by or
-  Reviewed-by.
-- **1.3** The bug: ACK handling updates lease/oplock levels and wakes
-  break waiters without `state_lock`. The timeout path or the break-
-  completion path can therefore see a half-updated state. No stack
-  trace.
-- **1.4** This is an outright race fix, not a disguised one.
+## Phase 1 — Commit message
 
-## Phase 2: Diff analysis
-- **2.1** One file, `fs/smb/server/smb2pdu.c`, +29/−35. It changes
-  `smb20_oplock_break_ack()` and `smb21_lease_break_ack()`. Surgical,
-  single file.
-- **2.2 `smb20_oplock_break_ack`:**
-  - Before: the `op_state != OPLOCK_ACK_WAIT` check and the
-    `opinfo->level` writes ran unlocked. `op_state = NONE` was set later
-    under the lock.
-  - After: the check, the level update and `op_state = NONE` all happen
-    in one `state_lock` section. Waiters are woken after unlock. The
-    response is built after that.
-- **2.2 `smb21_lease_break_ack`:**
-  - Before: it only rejected `op_state == NONE`, so ACKs in
-    `OPLOCK_CLOSING` state were accepted. `lease->state` and
-    `lease_update_oplock_levels()` ran unlocked.
-  - After: it requires `ACK_WAIT` under the lock. Lease state, levels,
-    `op_state = NONE` and the `breaking_cnt` decrement all happen in one
-    critical section. Wakeups come after unlock. The replay response
-    reads `lease->state` under the lock.
-- **2.3** Race-condition fix (category b). The losing side is
-  `smb2_break_failed()` in `oplock.c:839`. Under `state_lock`, if the op
-  is still `ACK_WAIT`, it forces `lease->state`/`level` to NONE, sets
-  `op_state = NONE` and invalidates the durable fd.
-  - Concrete interleaving: the ACK handler passes its unlocked
-    `ACK_WAIT` check. The deadline expires and `smb2_break_failed()`
-    sets everything to NONE. The ACK handler then writes `level = II`
-    (or a lease R state) and answers success.
-  - The opposite ordering also breaks: the server records NONE while the
-    client was told it holds II/R.
-  - Either way, the server's and client's caching state disagree. The
-    client can keep cached data that the server will never break, which
-    is a cache-coherency hazard.
-- **2.4** The lock balance is correct:
-  - Every `err_unlock`/`err_out` path is reached either inside the
-    locked region or after an explicit unlock.
-  - On the success path, `op_state` is set to NONE unconditionally. That
-    is safe because the locked check already proved `ACK_WAIT`, so the
-    state cannot be `CLOSING`.
-  - `lease_update_oplock_levels()` only takes the spinlock
-    `lease->lock`. The nesting state_lock → lease->lock is already used
-    by `smb2_break_failed()`, and nothing in the tree takes them in the
-    reverse order.
-  - Small behaviour change: lease ACKs in `CLOSING` state now get
-    STATUS_UNSUCCESSFUL. A remotely triggerable `pr_err` is also
-    removed.
+- **1.1 Record:** The subsystem is `rcu`. The action is “Don't panic.”
+  The stated intent is to prevent a panic after the reported RCU CPU
+  stall has ended.
+- **1.2 Record:** The sole trailer is `Signed-off-by: Paul E. McKenney
+  <paulmck@kernel.org>`. The commit carries no `Fixes`, `Reported-by`,
+  `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailer.
+- **1.3 Record:** The author identifies a specific symptom: the kernel
+  can print `INFO: Stall ended before state dump start` and then panic
+  anyway. He explicitly preserves the opportunity for `sched_ext` to
+  eject a BPF scheduler implicated in the delay. The message gives no
+  affected version, stack trace, or reproduction procedure.
+- **1.4 Record:** This is an explicit correctness fix. The faulty action
+  is the system panic after RCU has already observed recovery.
 
-## Phase 3: Git history
-- **3.1** Most of the ACK handler code comes from e2f34481b24db ("cifsd:
-  add server-side procedures for SMB3", v5.15). The racing counterparts,
-  `smb2_break_failed()` and `smb2_break_complete()`, arrived with the
-  multi-channel break rework.
-- **3.2** No Fixes: tag to follow.
-- **3.3** Mainline series order, same author and reporter, all on
-  2026-10-09:
-  1. 6c483449b8499 (this commit)
-  2. c0632d2010ffc "track delivery of queued TCP writes"
-  3. 14ad1f21fbf05 "retry break notifications on another connection"
+## Phase 2 — Diff analysis
 
-  Local 7.3.6 already has #2 as c814ae191f8ec and #3 as 06b9fb5c9cee9,
-but not #1. The commit message of #3 says it publishes NONE early "so an
-unsolicited ACK observes the completed level", which assumes the ACK
-handlers read and update state under `state_lock`. That is what this
-commit provides.
-- **3.4** The author is the ksmbd maintainer.
-- **3.5** Later mainline defe50d42de81 ("expire unacknowledged oplock
-  breaks") changes the exact lines this commit creates
-  (`opinfo->oplock_timeout_set = false;` inside the new locked section).
-  So this commit is also a prerequisite for further ksmbd oplock fixes.
+- **2.1 Record:** `kernel/rcu/tree_exp.h` changes by +1/−1 and
+  `kernel/rcu/tree_stall.h` by +9/−3. The patch changes one private
+  helper and its three callers, all within Tree RCU.
+- **2.2 Record:** Each changed function has a distinct role:
 
-## Phase 4: Mailing list
-- `b4 dig` failed ("Server returned an error" on every lore query). `lei
-  q` timed out. I could not check review discussion, revisions or stable
-  nominations.
+  | Function | Behavior change |
+  |---|---|
+  | `panic_on_rcu_stall()` | After the existing `sched_ext` check,
+  compare the current sequence with the reported sequence when a pointer
+  is supplied. A mismatch logs the recovery and returns before
+  `++cpu_stall` and the panic policy. |
+  | `print_other_cpu_stall()` | Pass the sequence captured at detection
+  and the address of the live normal grace-period sequence. This covers
+  the path that can already print the ended-stall message. |
+  | `print_cpu_stall()` | Pass the same pair for a self-detected normal
+  stall, after diagnostics. |
+  | `synchronize_rcu_expedited_wait()` | Pass `NULL, 0`. The expedited
+  path skips the new comparison and retains its existing panic behavior.
+  |
 
-## Phase 5: Code semantics
-- **Callers:** `smb2_oplock_break()` dispatches to both handlers by
-  StructureSize (24 or 36). It is the SMB2_OPLOCK_BREAK command handler,
-  so any authenticated SMB client can reach it remotely.
-- **Racing code paths:**
-  - `smb2_break_wait()` deadline → `smb2_break_failed()`
-  - `smb2_break_notify()` completion
-  - The close path that sets `OPLOCK_CLOSING`
-- **Similar pattern:** every other `op_state` transition in oplock.c
-  (`oplock_break_set_ack_wait`, `smb2_break_complete`,
-  `smb2_break_failed`, close) already takes `state_lock`. The ACK
-  handlers were the one unserialized writer.
+- **2.3 Record:** This is a timing-dependent decision based on stale
+  state. The normal grace period can finish between stall detection and
+  the panic decision. The existing diagnostic comparison could recognize
+  completion, but its result did not govern the panic helper. [Local
+  stall reporter](/home/sasha/linux-cve/kernel/rcu/tree_stall.h:685)
+- **2.4 Record:** The guard uses the existing `rcu_seq_current()`
+  accessor, which performs a `READ_ONCE()`. It adds no lock or
+  allocation. An unchanged sequence still reaches the existing threshold
+  and panic checks. One limit remains: a grace period can finish after
+  the final read. [Sequence accessor](/home/sasha/linux-
+  cve/kernel/rcu/rcu.h:145)
 
-## Phase 6: This tree
-- **6.1** Tree is v7.3.6 (`git describe`, Makefile 7.3.6). The local
-  handlers match the patch's pre-image exactly. The racing
-  `smb2_break_failed()` and `smb2_break_complete()` are present.
-- **6.2** `git apply --check` succeeds: all hunks apply at a 60-line
-  offset with no fuzz. `SMB2_LEASE_KEY_SIZE` is defined in
-  `fs/smb/common/smb2pdu.h:1368`.
-- **6.3** No other fix for this race is in the tree.
+## Phase 3 — Git history
 
-## Phase 7: Subsystem
-- In-kernel SMB server; IMPORTANT tier (network-facing). Very active:
-  dozens of ksmbd fixes landed in 7.3.y.
+- **3.1 Record:** Blame on the current lines leads through code moves
+  and the later CPU-mask conversion. Following the logic back identifies
+  `088e9d253d3a` as the introduction of the unchecked panic in both
+  normal reporters. Its own source already contains the ended-stall
+  diagnostic before the panic call. Release ancestry places the
+  introduction in **v4.8**, and the introducing commit is an ancestor of
+  this checkout.
+- **3.2 Record:** There is no `Fixes` target to follow. The introducing
+  commit above was established from the code history independently.
+- **3.3 Record:** Relevant changes include `dfe564045c65` for the panic
+  threshold, `cb444006a625` for `sched_ext` ejection, and `252891d03dfb`
+  for reporting stalled CPU masks. `255019537cfd` addressed an
+  **expedited diagnostic**. None supplies the missing normal-path panic
+  guard.
+- **3.4 Record:** Paul E. McKenney is a listed RCU maintainer. His path-
+  limited history includes the expedited stall-end diagnostic and RCU
+  stall-testing work. [RCU maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:22933)
+- **3.5 Record:** The sequence accessor, captured sequence, CPU masks,
+  and `sched_ext` hook all exist locally. Both affected files are byte-
+  identical to the candidate’s upstream parent. The fix can be taken on
+  its own.
 
-## Phase 8: Impact and risk
-- **Who is affected:** ksmbd users whose clients use oplocks or leases.
-- **Trigger:** a break ACK arriving at the same time as break timeout,
-  failure or close. The window is narrow, but a remote client can choose
-  when its ACK arrives.
-- **Failure mode:** server and client disagree about oplock/lease state.
-  The server then skips a break the client needs, so the client keeps
-  stale cached data. Severity MEDIUM-HIGH (data coherency). It is not
-  memory corruption.
-- **Risk:** low. About 60 lines in two functions, the lock order is
-  already established, nothing sleeps under the spinlock, and the series
-  is tested upstream (in v7.4-rc1).
+## Phase 4 — Mailing-list investigation
 
-## Phase 9: Synthesis
-**For backporting:**
-- It is a real race in a network-reachable state machine.
-- It is the missing first patch of a series whose later patches are
-  already in 7.3.y.
-- It applies cleanly.
-- The author is the maintainer.
-- Later fixes build on it.
+- **4.1 Record:** `b4 dig` could not retrieve the thread from lore. LKML
+  mirrors yielded the September 18 submission, patch 3/9, and the
+  October 7 revision, patch 03/10. Both mailed diffs have the same
+  stable patch ID as the commit. I found no patch-specific objection or
+  requested change in the accessible records. [Original lore message](ht
+  tps://lore.kernel.org/rcu/20260919002900.3134117-3-
+  paulmck@kernel.org/) · [Original submission
+  mirror](https://lists.openwall.net/linux-kernel/2026/09/19/112) ·
+  [Second revision](https://mail-archive.com/linux-
+  kernel%40vger.kernel.org/msg2661965.html)
+- **4.2 Record:** The original headers show the RCU list as the
+  recipient, with LKML, `kernel-team`, Steven Rostedt, and McKenney
+  copied. Rostedt is a listed RCU reviewer. I found no independent
+  review endorsement on this patch. [Submission
+  headers](https://lists.openwall.net/linux-kernel/2026/09/19/112) ·
+  [Reviewer listing](/home/sasha/linux-cve/MAINTAINERS:22941)
+- **4.3 Record:** There is no linked incident report or named reporter.
+  The local RCU documentation independently describes this precise
+  timing window as rare and observed in practice. It establishes that
+  the warning can be stale. The subsequent panic follows from the local
+  code when the policy is enabled. A count of affected users is
+  unavailable. [RCU stall documentation](/home/sasha/linux-
+  cve/Documentation/RCU/stallwarn.rst:291)
+- **4.4 Record:** The series groups miscellaneous RCU updates. The
+  neighboring changes cover a lazy-shrinker underflow and extra task-
+  dump information. The candidate applies and compiles independently of
+  them. [Series cover letter](https://www.mail-archive.com/linux-
+  kernel%40vger.kernel.org/msg2661970.html)
+- **4.5 Record:** Stable-list mirror searches for the subject phrase and
+  new diagnostic each returned zero matches. I found no stable-specific
+  nomination or objection. Direct lore access failed, so the archive
+  search is incomplete.
 
-**Against:**
-- No crash report.
-- The window is narrow.
-- One minor protocol behaviour change: lease ACKs during CLOSING are now
-  rejected.
+## Phase 5 — Code semantics and reachability
 
-**Unresolved:** the lore discussion could not be checked.
+- **5.1 Record:** The four modified functions are the panic helper, the
+  self- and other-CPU normal stall reporters, and the expedited wait
+  function listed in Phase 2.
+- **5.2 Record:** `check_cpu_stall()` calls both normal reporters with
+  its validated snapshot `gs2`. Both run with local interrupts disabled.
+  The expedited wait is called by `rcu_exp_wait_wake()`. These three
+  paths account for every call to the private panic helper. [Normal
+  dispatch](/home/sasha/linux-cve/kernel/rcu/tree_stall.h:829) ·
+  [Expedited caller](/home/sasha/linux-cve/kernel/rcu/tree_exp.h:691)
+- **5.3 Record:** The normal reporters perform diagnostics before
+  invoking the helper. Separately, the grace-period kthread runs
+  `rcu_gp_cleanup()`, which advances `rcu_state.gp_seq` at completion.
+  The `sched_ext` hook can queue scheduler disablement and return true,
+  which bypasses the remaining panic decision. [Grace-period
+  completion](/home/sasha/linux-cve/kernel/rcu/tree.c:2253) · [Scheduler
+  hook](/home/sasha/linux-cve/kernel/sched/ext/ext.c:5898)
+- **5.4 Record:** The normal call chain is scheduler tick →
+  `update_process_times()` → `rcu_sched_clock_irq()` → `rcu_pending()` →
+  `check_cpu_stall()` → normal reporter → panic helper. This is an
+  operational kernel path. I found no evidence that an unprivileged user
+  can deliberately produce the timing. [Timer entry](/home/sasha/linux-
+  cve/kernel/time/timer.c:2469) · [RCU tick handler](/home/sasha/linux-
+  cve/kernel/rcu/tree.c:2729) · [Stall check](/home/sasha/linux-
+  cve/kernel/rcu/tree.c:3744)
+- **5.5 Record:** `rcu_dump_cpu_stacks()` already stops backtracing when
+  the sequence changes. The other-CPU reporter uses the same evidence to
+  identify an ended stall. The candidate extends that established
+  decision to the panic boundary. [Existing backtrace
+  check](/home/sasha/linux-cve/kernel/rcu/tree_stall.h:405)
 
-**Stable rules:**
-1. Obviously correct and tested: PASS (lock balance checked, in
-   v7.4-rc1).
-2. Real bug: PASS.
-3. Important: PASS (inconsistent caching state on the server; it also
-   completes a partial series).
-4. Small: PASS (+29/−35, one file).
-5. No new features: PASS.
-6. Applies to this tree: PASS.
+## Phase 6 — Applicability to this checkout
 
-**Exception category:** none applies.
+- **6.1 Record:** `HEAD` is `1a0388846138`, tagged **v7.3.6**. The local
+  other-CPU reporter prints the recovery diagnostic at line 686 and
+  reaches the unchecked helper at line 706.
+  [Diagnostic](/home/sasha/linux-cve/kernel/rcu/tree_stall.h:686) ·
+  [Panic call](/home/sasha/linux-cve/kernel/rcu/tree_stall.h:706)
+- **6.2 Record:** `git apply --check --index` passed. Applying the patch
+  to temporary copies produced both upstream postimage blob IDs exactly.
+  The patched `kernel/rcu/tree.o` built with x86-64 SMP and
+  `CONFIG_TREE_RCU=y`.
+- **6.3 Record:** Inspection of all helper calls, the helper body, and
+  path-limited history found no equivalent local fix. The existing
+  expedited diagnostic and stack-dump check do not prevent this normal-
+  path panic.
+
+## Phase 7 — Subsystem context
+
+- **7.1 Record:** **CORE** — Tree RCU. The changed decision runs during
+  stall reporting on kernels built with `CONFIG_TREE_RCU`. [RCU build
+  rule](/home/sasha/linux-cve/kernel/rcu/Makefile:16)
+- **7.2 Record:** The last 20 local `kernel/rcu/` commits show active
+  maintenance, including grace-period, SRCU, and torture-test changes.
+  The history in Phase 3 establishes that this particular defect is
+  longstanding.
+
+## Phase 8 — Impact and risk
+
+- **8.1 Record:** The false panic affects Tree RCU systems with
+  `kernel.panic_on_rcu_stall` enabled. The local default is off. With
+  the policy off, the patch can still log a stale warning and avoid
+  adding it to the helper’s panic counter. [Local
+  sysctls](/home/sasha/linux-cve/kernel/rcu/tree_stall.h:19) · [Sysctl
+  documentation](/home/sasha/linux-cve/Documentation/admin-
+  guide/sysctl/kernel.rst:945)
+- **8.2 Record:** A normal grace period crosses the warning deadline and
+  ends before the final check. For the old code to panic, the scheduler
+  hook must return false, the configured stall threshold must be
+  reached, and panic-on-stall must be enabled. RCU documents this
+  completion timing as rare.
+- **8.3 Record:** **CRITICAL when triggered** — the kernel explicitly
+  calls `panic("RCU Stall\n")` after the reported grace period has
+  recovered. The verified impact is loss of availability. [Local panic
+  decision](/home/sasha/linux-cve/kernel/rcu/tree_stall.h:162)
+- **8.4 Record:** **High benefit for affected systems, low backport
+  risk.** The patch prevents a machine-wide failure with one sequence
+  read on the normal warning path. A persistent stall still counts
+  toward panic, scheduler ejection retains priority, and expedited
+  callers retain their prior behavior.
+
+## Phase 9 — Synthesis
+
+- **9.1 Record:** Evidence for backporting comprises the documented
+  timing window, the local fall-through to `panic()`, a clean
+  application, a successful object build, and passing branch tests. The
+  limits are the rare timing, the opt-in panic policy, the residual
+  interval after the final read, and the expedited path being outside
+  the fix. An end-to-end runtime observation of this panic and
+  independent patch-specific testing remain unverified.
+- **9.2 Record:** The six requested stable criteria are assessed below.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7)
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Sequence semantics verified,
+  patched object compiled, seven isolated helper decisions passed. |
+  | Fixes a real user-affecting bug | PASS | RCU documents the timing,
+  and the local code can panic after detecting recovery. |
+  | Important issue | PASS | Avoids an unnecessary system panic. |
+  | Small and contained | PASS | +10/−4 across two Tree RCU headers. |
+  | No new feature or API | PASS | Changes a private helper and its
+  callers. |
+  | Applies to the local tree | PASS | Clean index check, exact
+  postimages, successful build. |
+
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  runtime correctness fix.
+- **9.4 Record:** The technical evidence supports taking the upstream
+  commit as written for v7.3.6.
 
 ## Verification
-- [Phase 1] Parsed tags from `git show 6c483449b8499`: Reported-by Pan
-  Guihua and maintainer SoB only.
-- [Phase 2] Read the local `smb20_oplock_break_ack` and
-  `smb21_lease_break_ack` (smb2pdu.c:11939 and 12099). They match the
-  patch pre-image.
-- [Phase 2] Read `smb2_break_failed`, `smb2_break_complete` and
-  `smb2_break_notify` in oplock.c. All change state under `state_lock`,
-  and `smb2_break_failed` overwrites levels/lease state.
-- [Phase 2] `lease_update_oplock_levels` uses spinlock `lease->lock`.
-  The only other `lease->lock` takers (oplock.c:59, 204, 217, 2532)
-  never take `state_lock`, so there is no lock inversion.
-- [Phase 3] `git log 14ad1f21fbf05 -3` gives the series order 6c48 →
-  c0632d20 → 14ad1f21.
-- [Phase 3] Local tree contains c814ae191f8ec (upstream c0632d2010ffc)
-  and 06b9fb5c9cee9 (upstream 14ad1f21fbf05), but not 6c48.
-- [Phase 3] git blame: the handler bodies mostly come from e2f34481b24db
-  (initial ksmbd), with partial updates from b0148dc5625db and others.
-- [Phase 3] `git show defe50d42de81` changes the lines 6c48 creates, so
-  later fixes depend on it.
-- [Phase 4] `b4 dig -c` failed with lore server errors, and `lei q`
-  timed out. UNVERIFIED: review discussion, revisions, stable
-  nomination.
-- [Phase 6] `git describe HEAD` = v7.3.6; `git apply --check` applies
-  cleanly at a 60-line offset.
-- [Phase 6] `git describe --contains 6c483449b8499` = v7.4-rc1~91^2~41.
-- UNVERIFIED: no runtime reproduction or compile test was done; the
-  clean apply was checked and all identifiers the patch uses exist in
-  this tree.
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the upstream commit by subject in path-limited history.
+Read `git show --format=fuller` and verified the body, author, and sole
+trailer. |
+| 2 | Inspected the complete diff, `--numstat`, raw blob IDs, and `git
+diff --check`. Confirmed all four function changes and the +10/−4 scope.
+|
+| 3 | Ran line-limited `git blame`, path-limited message and pickaxe
+searches, and `git show` on the introducing and related changes. `git
+merge-base --is-ancestor` placed `088e9d253d3a` outside v4.7, inside
+v4.8-rc1 and v4.8, and in local `HEAD`. Checked the author’s RCU history
+and `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Lore returned server errors,
+including HTTP 503 on retry and HTTP 403 for direct message and mbox
+requests. Two alternate lore hosts timed out. Retrieved the LKML mirror
+messages, inspected recipients, thread navigation and cover letters, and
+independently computed the same patch ID `d6578b1f796d` for both
+postings and the commit. Searched the stable-list mirror by subject and
+diagnostic. |
+| 5 | Used source search and function-body inspection for all callers,
+the timer path, grace-period sequence writers, the `READ_ONCE()`
+accessor, scheduler ejection, and the existing diagnostic guards. |
+| 6 | Verified `git describe HEAD`, Makefile version fields, file
+history, matching preimages, clean index application, and exact
+postimages. Built the isolated patched object and confirmed that it
+contains the new diagnostic. The temporary source copy produced a Git
+attributes warning during application. Both resulting blob hashes
+matched upstream. The tracked checkout remained clean. |
+| 7 | Checked the RCU Kbuild rule, maintainer entry, and last 20 path-
+limited subsystem commits. |
+| 8 | Read the local sysctl and stall-warning documentation. Ran the
+actual patched helper in an isolated harness with scheduler, logging,
+and panic effects stubbed. Seven calls verified scheduler deferral,
+stale-warning exclusion from the threshold, live-stall counting and
+panic, disabled panic policy, and the expedited `NULL` argument. |
+| 9 | Checked the six criteria against the local stable rules and the
+results above. Full-kernel runtime behavior under this timing, an
+incident count, an unprivileged trigger, and exhaustive lore review
+history remain unverified. |
 
 **YES**
 
- fs/smb/server/smb2pdu.c | 64 +++++++++++++++++++----------------------
- 1 file changed, 29 insertions(+), 35 deletions(-)
+ kernel/rcu/tree_exp.h   |  2 +-
+ kernel/rcu/tree_stall.h | 12 +++++++++---
+ 2 files changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index b0f996f630135..8da8ba5e0c32c 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -12042,6 +12042,8 @@ static void smb20_oplock_break_ack(struct ksmbd_work *work)
- 		return;
+diff --git a/kernel/rcu/tree_exp.h b/kernel/rcu/tree_exp.h
+index 81d42b6e2e312..01bdbd7e28cca 100644
+--- a/kernel/rcu/tree_exp.h
++++ b/kernel/rcu/tree_exp.h
+@@ -678,7 +678,7 @@ static void synchronize_rcu_expedited_wait(void)
+ 
+ 		nbcon_cpu_emergency_exit();
+ 
+-		panic_on_rcu_stall(&rcu_exp_stall_cpumask);
++		panic_on_rcu_stall(&rcu_exp_stall_cpumask, NULL, 0);
  	}
- 
-+	/* Serialize the level update with break completion and timeout. */
-+	spin_lock(&opinfo->state_lock);
- 	if (opinfo->op_state != OPLOCK_ACK_WAIT) {
- 		ksmbd_debug(SMB, "unexpected oplock state 0x%x\n",
- 			    opinfo->op_state);
-@@ -12053,6 +12055,7 @@ static void smb20_oplock_break_ack(struct ksmbd_work *work)
- 			rsp->Reserved2 = 0;
- 			rsp->VolatileFid = volatile_id;
- 			rsp->PersistentFid = persistent_id;
-+			spin_unlock(&opinfo->state_lock);
- 			ret = ksmbd_iov_pin_rsp(work, rsp,
- 						 sizeof(struct smb2_oplock_break));
- 			if (ret)
-@@ -12109,6 +12112,9 @@ static void smb20_oplock_break_ack(struct ksmbd_work *work)
- 		rsp_oplevel = req_oplevel;
- 
- 	opinfo->level = rsp_oplevel;
-+	opinfo->op_state = OPLOCK_STATE_NONE;
-+	spin_unlock(&opinfo->state_lock);
-+	wake_up_interruptible_all(&opinfo->oplock_q);
- 
- 	rsp->StructureSize = cpu_to_le16(24);
- 	rsp->OplockLevel = rsp_oplevel;
-@@ -12120,18 +12126,15 @@ static void smb20_oplock_break_ack(struct ksmbd_work *work)
- 	if (ret)
- 		ksmbd_debug(SMB, "failed to pin oplock break response: %d\n",
- 			    ret);
--	goto out;
-+	goto out_no_state_change;
- 
- err_out:
--	rsp->hdr.Status = status;
--	smb2_set_err_rsp(work);
--
--out:
--	spin_lock(&opinfo->state_lock);
- 	if (opinfo->op_state != OPLOCK_CLOSING)
- 		opinfo->op_state = OPLOCK_STATE_NONE;
- 	spin_unlock(&opinfo->state_lock);
- 	wake_up_interruptible_all(&opinfo->oplock_q);
-+	rsp->hdr.Status = status;
-+	smb2_set_err_rsp(work);
- out_no_state_change:
- 	opinfo_put(opinfo);
- 	ksmbd_fd_put(work, fp);
-@@ -12165,7 +12168,7 @@ static void smb21_lease_break_ack(struct ksmbd_work *work)
- 	struct smb2_lease_ack *req;
- 	struct smb2_lease_ack *rsp;
- 	struct oplock_info *opinfo;
--	int ret = 0;
-+	int ret;
- 	__le32 lease_state;
- 	struct lease *lease;
- 
-@@ -12176,26 +12179,27 @@ static void smb21_lease_break_ack(struct ksmbd_work *work)
- 	opinfo = lookup_lease_in_table(conn, req->LeaseKey);
- 	if (!opinfo) {
- 		ksmbd_debug(OPLOCK, "file not opened\n");
--		smb2_set_err_rsp(work);
- 		rsp->hdr.Status = STATUS_UNSUCCESSFUL;
-+		smb2_set_err_rsp(work);
- 		return;
- 	}
- 	lease = opinfo->o_lease;
- 
--	if (opinfo->op_state == OPLOCK_STATE_NONE) {
--		pr_err("unexpected lease break state 0x%x\n",
--		       opinfo->op_state);
--		if (smb3_hdr_replay(&req->hdr))
-+	/* Publish NONE only after the lease state and all open levels are updated. */
-+	spin_lock(&opinfo->state_lock);
-+	if (opinfo->op_state != OPLOCK_ACK_WAIT) {
-+		if (opinfo->op_state == OPLOCK_STATE_NONE &&
-+		    smb3_hdr_replay(&req->hdr))
- 			goto replay_rsp;
- 		rsp->hdr.Status = STATUS_UNSUCCESSFUL;
--		goto err_out;
-+		goto err_unlock;
- 	}
- 
- 	if (!atomic_read(&opinfo->breaking_cnt)) {
- 		if (smb3_hdr_replay(&req->hdr))
- 			goto replay_rsp;
- 		rsp->hdr.Status = STATUS_UNSUCCESSFUL;
--		goto err_out;
-+		goto err_unlock;
- 	}
- 
- 	if (check_lease_state(lease, req->LeaseState)) {
-@@ -12203,40 +12207,29 @@ static void smb21_lease_break_ack(struct ksmbd_work *work)
- 		ksmbd_debug(OPLOCK,
- 			    "req lease state: 0x%x, expected state: 0x%x\n",
- 			    req->LeaseState, lease->new_state);
--		goto err_out;
-+		goto err_unlock;
- 	}
- 
- 	lease_state = req->LeaseState;
- 	lease->state = lease_state;
- 	lease->new_state = SMB2_LEASE_NONE_LE;
- 	lease_update_oplock_levels(lease);
--
--	rsp->StructureSize = cpu_to_le16(36);
--	rsp->Reserved = 0;
--	rsp->Flags = 0;
--	memcpy(rsp->LeaseKey, req->LeaseKey, 16);
--	rsp->LeaseState = lease_state;
--	rsp->LeaseDuration = 0;
--	ret = ksmbd_iov_pin_rsp(work, rsp, sizeof(struct smb2_lease_ack));
--	if (ret)
--		goto err_out;
--
--	spin_lock(&opinfo->state_lock);
--	if (opinfo->op_state != OPLOCK_CLOSING)
--		opinfo->op_state = OPLOCK_STATE_NONE;
-+	opinfo->op_state = OPLOCK_STATE_NONE;
-+	atomic_dec_if_positive(&opinfo->breaking_cnt);
- 	spin_unlock(&opinfo->state_lock);
- 	wake_up_interruptible_all(&opinfo->oplock_q);
--	atomic_dec_if_positive(&opinfo->breaking_cnt);
- 	wake_up_interruptible_all(&opinfo->oplock_brk);
--	opinfo_put(opinfo);
--	return;
-+	goto response;
- 
- replay_rsp:
-+	lease_state = lease->state;
-+	spin_unlock(&opinfo->state_lock);
-+response:
- 	rsp->StructureSize = cpu_to_le16(36);
- 	rsp->Reserved = 0;
- 	rsp->Flags = 0;
--	memcpy(rsp->LeaseKey, req->LeaseKey, 16);
--	rsp->LeaseState = lease->state;
-+	memcpy(rsp->LeaseKey, req->LeaseKey, SMB2_LEASE_KEY_SIZE);
-+	rsp->LeaseState = lease_state;
- 	rsp->LeaseDuration = 0;
- 	ret = ksmbd_iov_pin_rsp(work, rsp, sizeof(struct smb2_lease_ack));
- 	if (ret)
-@@ -12244,10 +12237,11 @@ static void smb21_lease_break_ack(struct ksmbd_work *work)
- 	opinfo_put(opinfo);
- 	return;
- 
-+err_unlock:
-+	spin_unlock(&opinfo->state_lock);
- err_out:
- 	smb2_set_err_rsp(work);
- 	opinfo_put(opinfo);
--	return;
  }
  
- /**
+diff --git a/kernel/rcu/tree_stall.h b/kernel/rcu/tree_stall.h
+index 091e7850ab6ec..93ba31a619b67 100644
+--- a/kernel/rcu/tree_stall.h
++++ b/kernel/rcu/tree_stall.h
+@@ -159,7 +159,8 @@ static int __init check_cpu_stall_init(void)
+ early_initcall(check_cpu_stall_init);
+ 
+ /* If so specified via sysctl, panic, yielding cleaner stall-warning output. */
+-static void panic_on_rcu_stall(const struct cpumask *stalled_mask)
++static void panic_on_rcu_stall(const struct cpumask *stalled_mask,
++			       unsigned long *gsp, unsigned long gp_seq)
+ {
+ 	static int cpu_stall;
+ 
+@@ -170,6 +171,11 @@ static void panic_on_rcu_stall(const struct cpumask *stalled_mask)
+ 	if (scx_rcu_cpu_stall(stalled_mask))
+ 		return;
+ 
++	if (gsp && rcu_seq_current(gsp) != gp_seq) {
++		pr_err("INFO: Stall ended before panic check.\n");
++		return;
++	}
++
+ 	if (++cpu_stall < sysctl_max_rcu_stall_to_panic)
+ 		return;
+ 
+@@ -703,7 +709,7 @@ static void print_other_cpu_stall(unsigned long gp_seq, unsigned long gps)
+ 
+ 	nbcon_cpu_emergency_exit();
+ 
+-	panic_on_rcu_stall(&rcu_stall_cpumask);
++	panic_on_rcu_stall(&rcu_stall_cpumask, &rcu_state.gp_seq, gp_seq);
+ 
+ 	rcu_force_quiescent_state();  /* Kick them all. */
+ }
+@@ -758,7 +764,7 @@ static void print_cpu_stall(unsigned long gp_seq, unsigned long gps)
+ 
+ 	cpumask_clear(&rcu_stall_cpumask);
+ 	cpumask_set_cpu(smp_processor_id(), &rcu_stall_cpumask);
+-	panic_on_rcu_stall(&rcu_stall_cpumask);
++	panic_on_rcu_stall(&rcu_stall_cpumask, &rcu_state.gp_seq, gp_seq);
+ 
+ 	/*
+ 	 * Attempt to revive the RCU machinery by forcing a context switch.
 -- 
 2.53.0
 
