@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874359;
-	b=BXcbdjm6wegbMgSEkfqoJAVy7sG74v3lkzo5xMj/cnX2DmkR6mvqhwPR8CsOXGIe5RG0
-	 TWj50gdEB9ivn/XiZ9XoLzhOZ2yj0b3ql4C9chdGI1EgwGLupXxZEbrQ5bYiM9OUV7ksh
-	 2itDJa3vfnuGbm2oSsHJ7smYuU7BQch5PmtXbSE+LesnWuC3wZ8ioPftlD+51ihFwAyFz
-	 +d7aBMKKKPFTN75XINwmLPQkGPUBN0aNYIg8q76rkwX54NaSpFRUkfE/K4Rrq0ziDoSil
-	 OhEiWsFJig94JcYo8xS66Obfq3pYmTnDviQ5Yw/ywsakKqCPs+PF2Oz4fCafvaoGzJw==
+	t=1797874361;
+	b=bfrhts/UHo5ABAJBh3GyUf14b9If03Le8PKEhpz31clzTdZPPmJlBYT7onf0Jw7iwBG7
+	 UtSQ5XAWSnVNHotnnZc1XTKBWTWH7ibWlVLYx2RQVEHjpx3bsi45wfX2W9LeXZjwn4pNG
+	 dodf7et421PA7eM7QwXsey5EE0Sm18Hz+PANMRGJugDrN2ENVyUOG6rYWy5Yfb/u+/Tzq
+	 XJFe7S9asbaBH2OQ+k2fHv4WcaymVvq7lJa2F4u9WNXNfBK+5ns3f28hTanmO9Ew+oTJ4
+	 y21jNWmvxCLGnZsVoBCrR7cxRGRla2pvvU1B4TBZLxFS2JJDg+v69DtRwH4RIX3u12A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874359;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874361;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=2GiS0CR5Hzak1flFd2tlQ1ljbnHbEjSbMw6AhR1n/24=;
-	b=FCLRom3TR8KzWzxClsJt9BRksmed2YPeguHBEhN9m/Y9/A1ce7IFlrFX+DIC/um1UN89
-	 QuM9yUgfs0cqUBJzver4FjY0vJge5jNcM0iepAhsFCD6TweFaCKrGi2SY9Ae29MHHLRQZ
-	 XwRHGcYH0dwxL+PzoZvV1l0j1WglPn5/Pb/NIRU5qCLLKvx0+njF57jw1s+XGItQ33n31
-	 AdM959mVBlDRrnFo/iPqvyTwsFF6xuW0nuP5i58aAXM0vjy4dyhzOMvXZqloXFGtlJ+Fe
-	 OHDtgbLLtS6FY6Uwnq5JPWSNYAVArSbQVGm96rNo1QAEN9j4R4eGNJhVqMeWzUMu+cg==
+	bh=NVyjx2DpSSBGzBARfPewUch6jYRr9MLmq6j9q0uQG3E=;
+	b=wMGnAFhg9JPrBOR96PJ+1Xpkg7TJGhjPfHmHOaSGqxh0Ck/mPJ8bmu8OVA+TL/OEHAej
+	 yxGtVlr0uCkksioN7W75A0HVGodsGTxnBDUCcDPcrbvqqpsf1J3ZpPdRhSXsxNmPjiU2u
+	 ZG1g6HFFBZssLbfjNp4qOcaW1I60HRVFLR6S4qrAZT1saM+hUtiUJEPLdsHp25CLAQrp7
+	 1KLj5DoPrEtz8g467GL41Nqt5Wpr8GHMrUBCynANcUkAEqXNdbhQ+SB1HJo7vWxzedhyO
+	 zehDfBJFGJU35dL0fNHOf64Rkd9ViR/bCwxf2a3ZopqpjvvgwuedVj0Qqra/rXrLlEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h0tWTZGs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8pmNl5p;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACBBF607BA99;
-	Mon, 21 Dec 2026 17:32:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43814607BAA1;
+	Mon, 21 Dec 2026 17:32:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h0tWTZGs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 111891F000DD;
-	Mon, 21 Dec 2026 17:32:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8pmNl5p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B190D1F000D9;
+	Mon, 21 Dec 2026 17:32:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874359;
-	bh=2GiS0CR5Hzak1flFd2tlQ1ljbnHbEjSbMw6AhR1n/24=;
+	s=k20260515; t=1797874360;
+	bh=NVyjx2DpSSBGzBARfPewUch6jYRr9MLmq6j9q0uQG3E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=h0tWTZGshCmf4gKQV5Vxa5unG/vaF842tEchzA1EEuTTggQXuHS878KeYpeZwgU5Q
-	 0liq3JWwY6Crrkr3RXye1b3MptvyhuF7coJdkBnLU8EK1rrDx9L5pqFVTJUnjQy1X0
-	 M7ulSazlXD3D+nXUaqiwRJpVisdHouNduBjWTFJA6g8/FVnqZJe/xUBNjtTILNtX47
-	 by97tm8fCARHW6Qxqn3UCWE6zPpF27gcEq4NSFJxQ/xByKh4QM0gYMvObTfExpPpIq
-	 LfnKztaQMBfsE5wAhBGQPyYVbaAlk4cuktEJYYSSDSV5uSxjVobsdrWGz7JbeCrKb+
-	 vx6urH6u18HDA==
+	b=G8pmNl5pDgqWG/bgcd912oMqqupIE8QhRp5EWyIBmbGtbY/UKFJ17jT6vQuyo60NA
+	 RkHltly1Q5iOFuOtz+V8eDjDOSM0VDtAcbceUoqcG3C4pARPrLwc4Sr13FIYK5cvfH
+	 v4yC5FHxiEhyGNAuXbT9Ulz3T6t/EEL1q/tSHNgeNNnCzChMZKOnGsMW4L4UJ6+L3A
+	 MI6KW8IYTkZBUmi4TLKlBYwxPofHZmdnQijPbWL85ELu2IrnFQ6lC0VgU1bFWmqw/N
+	 wsSrPuZBaYwd68wSDpJTtmK4ME9YTQkiKAlWZUGFB6JLLNXJ6yoNB4gEvkDY6kjry6
+	 oV4UH5XjuAMKA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Bean Huo <beanhuo@micron.com>,
-	Gaurav Sinha <gsinha@micron.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Keith Busch <kbusch@kernel.org>,
+Cc: Vitalii Skorkin <nikroksm@mail.ru>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Erikas Bitovtas <xerikasxx@gmail.com>,
+	Bjorn Andersson <andersson@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	axboe@fb.com,
-	sagi@grimberg.me,
-	linux-nvme@lists.infradead.org,
+	agross@kernel.org,
+	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] nvme-pci: add NVME_QUIRK_APST_BUF_512 for Micron 2100AI/AT
-Date: Mon, 21 Dec 2026 11:58:54 -0500
-Message-ID: <20261221171316.1184659-619-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] firmware: qcom: tzmem: disable SHM bridge for SM7125 platform
+Date: Mon, 21 Dec 2026 11:58:55 -0500
+Message-ID: <20261221171316.1184659-620-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,434 +73,319 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Bean Huo <beanhuo@micron.com>
+From: Vitalii Skorkin <nikroksm@mail.ru>
 
-[ Upstream commit 0a2aa9e35308577f38dda20e123592a6354b0eb8 ]
+[ Upstream commit e2467151dcab02a7b134eac32b74fb8267bc2a24 ]
 
-The APST table is 256 bytes and nvme_configure_apst() allocates exactly
-that much, so the table can be the last 256 bytes of a page.
+Currently SHM bridge causes RCU stalls when booting. Disable it for
+SM7125 until a fix is available.
 
-The Micron 2100AI/AT (PCI 1344:6001) reads the data for this command
-in one 512 byte unit. When the table ends a page, the read reaches into
-the next page, and with an IOMMU enabled this can be reported as a
-fault. The command itself still completes.
-
-Add NVME_QUIRK_APST_BUF_512 for this device. With the quirk, allocate
-and map 512 zeroed bytes. kmalloc aligns a power-of-two size to that
-size, so the buffer never crosses a page. PRPs carry no length, so the
-command is unchanged.
-
-The table format and the APST policy do not change. While here, use
-the product name in the comment of this PCI entry.
-
-Signed-off-by: Bean Huo <beanhuo@micron.com>
-Signed-off-by: Gaurav Sinha <gsinha@micron.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+Signed-off-by: Vitalii Skorkin <nikroksm@mail.ru>
+Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Acked-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Signed-off-by: Erikas Bitovtas <xerikasxx@gmail.com>
+Link: https://patch.msgid.link/20260910-sm7125-samsung-v3-2-c467bea0fb9c@gmail.com
+Signed-off-by: Bjorn Andersson <andersson@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The Micron 2100AI/AT quirk fixes a real IOMMU fault on hardware this
-7.3.6 tree already supports. It should be backported.
+**Backport `e2467151dcab` to the checked-out v7.3.6 tree.** It addresses
+a reported boot hang with one entry in an existing hardware quirk table.
+This tree already ships two SM7125 device trees and enables SHM Bridge
+in the arm64 defconfig. I verified that the patch applies cleanly and
+that, with either board’s compiled device tree, the patched initializer
+skips bridge enablement and returns success. That test verifies the
+kernel’s decision path. I did not boot physical SM7125 hardware. [Boot-
+hang report](https://lore.kernel.org/linux-arm-
+msm/20260910-sm7125-samsung-v3-0-c467bea0fb9c@gmail.com/) · [Local quirk
+table and initializer](/home/sasha/linux-
+cve/drivers/firmware/qcom/qcom_tzmem.c:79)
 
-This tree is Linux 7.3.6 (`VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL =
-6`; `git describe` is `v7.3.6-9106-gd1461b6bd0c5b` on `autosel`).
-Upstream `0a2aa9e35308577f38dda20e123592a6354b0eb8` is not an ancestor
-of `v7.3.6`. The buggy APST allocation and PCI ID `1344:6001` are both
-in that release.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message forensics
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `firmware: qcom: tzmem`. Action `disable`. The
+intent is to disable SHM Bridge specifically for SM7125. |
+| 1.2 Tags | In commit order‎ — `Signed-off-by: Vitalii Skorkin
+<nikroksm@mail.ru>`, `Reviewed-by: Dmitry Baryshkov
+<dmitry.baryshkov@oss.qualcomm.com>`, `Acked-by: Bartosz Golaszewski
+<bartosz.golaszewski@oss.qualcomm.com>`, `Signed-off-by: Erikas Bitovtas
+<xerikasxx@gmail.com>`, `Link: https://patch.msgid.link/20260910-sm7125-
+samsung-v3-2-c467bea0fb9c@gmail.com`, `Signed-off-by: Bjorn Andersson
+<andersson@kernel.org>`. There is no `Fixes`, `Reported-by`, `Tested-
+by`, or stable `Cc` trailer. |
+| 1.3 Body | The author reports RCU stalls during boot with SHM Bridge
+enabled. The added comment identifies RMTFS memory assignment as the
+operation that hangs. The author proposes disabling the bridge until a
+fix is available. The message gives no affected release, stack trace, or
+explanation of the underlying firmware defect. |
+| 1.4 Hidden fix | The fix is explicit. The cover letter describes a
+boot hang observed during Samsung Galaxy A52/A72 bring-up. [Original
+series](https://lore.kernel.org/linux-arm-
+msm/20260910-sm7125-samsung-v3-0-c467bea0fb9c@gmail.com/) |
 
-**Step 1.1:** Record: [nvme-pci] [add] [NVME_QUIRK_APST_BUF_512 for
-Micron 2100AI/AT]. The verb is “add”, and the object is a device quirk,
-not a new feature.
+### Phase 2 — Diff and fix quality
 
-**Step 1.2:** Record: No `Fixes:` tag. No `Reported-by:`. No `Tested-
-by:`. No `Cc: stable`. `Reviewed-by: Christoph Hellwig <hch@lst.de>`.
-`Signed-off-by: Bean Huo <beanhuo@micron.com>`, `Gaurav Sinha
-<gsinha@micron.com>`, `Keith Busch <kbusch@kernel.org>`. No syzbot or
-bugzilla link. The author and the second sign-off are Micron; Hellwig
-and Busch are the NVMe maintainers.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/firmware/qcom/qcom_tzmem.c`,
+**+1/−0**. The only hunk adds `"qcom,sm7125"` to
+`qcom_tzmem_blacklist[]`. No function body changes. |
+| 2.2 Execution change | Previously the two local SM7125 board
+compatibles fell through the list to `qcom_scm_shm_bridge_enable()`.
+With the entry, `qcom_tzmem_init()` takes `notsupp`, returns zero, and
+leaves `qcom_tzmem_using_shm_bridge` false. SCM probe can continue to
+create its memory pool. [Initializer](/home/sasha/linux-
+cve/drivers/firmware/qcom/qcom_tzmem.c:90) · [SCM
+probe](/home/sasha/linux-cve/drivers/firmware/qcom/qcom_scm.c:2862) |
+| 2.3 Mechanism | Hardware/firmware workaround. The machine match
+bypasses bridge enablement before the later RMTFS assignment. It uses
+the same fallback as firmware reporting `-EOPNOTSUPP`. |
+| 2.4 Quality and risk | The change is confined to one SoC compatible.
+The trade-off is that all matching SM7125 systems forgo bridge-enforced
+buffer registration, including any firmware revision on which it might
+work. The local allocator already supports operating without that
+registration. [Allocator modes](/home/sasha/linux-
+cve/drivers/firmware/qcom/Kconfig:40) |
 
-**Step 1.3:** Record: The APST table is 256 bytes and
-`nvme_configure_apst()` allocates exactly that. The Micron 2100AI/AT
-(`1344:6001`) fetches the Set Features data in one 512-byte unit. If the
-buffer is the last 256 bytes of a page, that read crosses into the next
-page and an IOMMU reports a fault. The command still completes. The fix
-allocates and maps 512 zeroed bytes for this device only. The table
-contents and APST policy stay the same. No affected-version range is
-stated.
+### Phase 3 — Git history
 
-**Step 1.4:** Record: This is a hardware quirk, not a hidden bug fix.
-The failure mode (IOMMU fault on a DMA read past the mapped buffer) is
-explicit.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | `git blame` attributes the table, machine
+check, and fallback to `f86c61498a573` (`firmware: qcom: tzmem: enable
+SHM Bridge support`). Ancestry places it in the v6.11 merge window and
+in local `HEAD`. Both local SM7125 board descriptions predate it. This
+dates the kernel path that permits the failure. The first observed
+failing boot is unknown. |
+| 3.2 Fixes target | No `Fixes:` trailer to follow. I verified the
+bridge-introduction commit directly. |
+| 3.3 File history | `3cc9a8cadaf66` added an SC7180 exception for an
+RMTFS hang. `db3de3ff2611f` added an SM7150 exception for an RMTFS
+reset. More recent changes address probe retry and one-time
+initialization. The SM7125 change was patch 2/3 in a board series and is
+independently applicable. |
+| 3.4 Author | Vitalii Skorkin authored the quirk. The scoped author
+history returned this candidate on its upstream lineage and no earlier
+Qualcomm firmware commit by that author on local `HEAD`. The listed TZ
+memory allocator maintainer is Bartosz Golaszewski, who acknowledged it.
+[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:22634) |
+| 3.5 Prerequisites | The table, lookup, fallback, and SM7125 compatible
+all exist locally. The patch references no prerequisite commit or new
+symbol. Neither Samsung device-tree patch is required. |
 
-## Phase 2: Diff analysis
+### Phase 4 — Mailing-list investigation
 
-**Step 2.1:** Record: `drivers/nvme/host/core.c` (+12/−2),
-`drivers/nvme/host/nvme.h` (+7), `drivers/nvme/host/pci.c` (+3/−2).
-Upstream stat is 22 insertions, 4 deletions. Functions touched:
-`nvme_configure_apst()`, `nvme_quirk_name()`, and the PCI ID table.
-Single-subsystem, surgical.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig` matched the August v3
+submission by patch ID. The commit links to its September resend. I
+compared v1 on July 3, v2 on July 5, v3 on August 7, and the September
+10 resend. All four quirk diffs have the upstream patch ID
+`afd8f6947cbc`. The v1 replies contain the review and acknowledgment. I
+found no objection, requested change, or stable nomination for this hunk
+in the retrieved discussion. [August
+submission](https://lore.kernel.org/linux-arm-
+msm/20260807-sm7125-samsung-v3-2-ac0139e5c612@gmail.com/) · [September
+resend](https://lore.kernel.org/linux-arm-
+msm/20260910-sm7125-samsung-v3-2-c467bea0fb9c@gmail.com/) |
+| 4.2 Reviewers | `b4 dig -w` showed allocator maintainer Bartosz
+Golaszewski, Qualcomm maintainers Bjorn Andersson and Konrad Dybcio, and
+the `linux-arm-msm`, `devicetree`, and `linux-kernel` lists among the
+recipients. Dmitry Baryshkov supplied the review and Bartosz supplied
+the acknowledgment. [Review reply](https://lore.kernel.org/all/mv66rmk4c
+kke62zpz7wjbbzrxfumsjmvf5bpfr4al6zy35tg4f@45iknynh6rcd/) · [Maintainer a
+cknowledgment](https://lore.kernel.org/all/CAMRc=MdgFa52SLZwmaNNfAvQqfAd
+J_6y3k62FoMZ7z8qdzjydw@mail.gmail.com/) |
+| 4.3 Bug report | The patch and cover letter are the direct SM7125
+report. They describe boot stalls and a hang. The cover letter’s linked
+SC7180 report is an analogous failure on another SoC. I found no SM7125
+boot trace, measured failure rate, or independent affected-user count.
+[SM7125 cover letter](https://lore.kernel.org/linux-arm-
+msm/20260910-sm7125-samsung-v3-0-c467bea0fb9c@gmail.com/) |
+| 4.4 Series | Patch 1 documents the Samsung board compatibles. Patch 3
+adds the Samsung device trees. Patch 2 matches the existing SoC-level
+compatible, which both local Xiaomi boards already supply. [Series and
+changelog](https://lore-kernel.gnuweeb.org/linux-arm-
+msm/20260910-sm7125-samsung-v3-0-c467bea0fb9c%40gmail.com/T/) |
+| 4.5 Stable discussion | A stable-archive subject search for SM7125
+returned no subject matching this quirk or the RMTFS hang. I found no
+stable-specific technical objection. Some archive queries failed, so
+this is a bounded search result. |
 
-**Step 2.2:** Record:
-- `nvme_configure_apst()` previously did `kzalloc_obj(*table)` and
-  passed `sizeof(*table)` to `nvme_set_features()`. After the change,
-  `len` starts at `sizeof(*table)` and becomes 512 only when
-  `NVME_QUIRK_APST_BUF_512` is set. The same `len` is allocated with
-  `kzalloc(len, GFP_KERNEL)` and passed as the DMA length. Non-quirked
-  controllers still use 256 bytes.
-- `nvme.h` adds `NVME_QUIRK_APST_BUF_512 = (1 << 25)` and the name
-  `"apst_buf_512"`.
-- The existing `1344:6001` entry keeps `NVME_QUIRK_BOGUS_NID` and ORs in
-  the new quirk. The comment changes from “Micron Nitro NVMe” to “Micron
-  2100AI/AT NVMe SSD”.
+### Phase 5 — Code semantics and reachability
 
-**Step 2.3:** Record: Hardware workaround / DMA overrun. `struct
-nvme_feat_auto_pst` is `__le64 entries[32]` (256 bytes) in
-`include/linux/nvme.h`. `nvme_set_features()` maps `buflen` through
-`__nvme_submit_sync_cmd()` → `blk_rq_map_kern()`. PRPs carry no length,
-so the device still issues its 512-byte read; the host must map a
-512-byte, page-contained buffer. `mm/slab_common.c` documents that a
-power-of-two kmalloc size is aligned to that size, so a 512-byte buffer
-does not cross a page. `kzalloc_obj(*table)` expands to
-`kzalloc(sizeof(*table), GFP_KERNEL)` via `default_gfp()` (`GFP_KERNEL`
-when no flags are passed), so the non-quirk path is the same allocation
-as before.
+| Step | Record: |
+|---|---|
+| 5.1 Affected function | The table’s consumer is the SHM Bridge
+implementation of `qcom_tzmem_init()`. The generic-mode implementation
+is outside the changed conditional branch. |
+| 5.2 Callers | The SCM platform driver’s `qcom_scm_probe()` calls
+`qcom_tzmem_enable()`. Its `DO_ONCE_SLEEPABLE` callback,
+`qcom_tzmem_do_init()`, calls `qcom_tzmem_init()`. This is device-probe
+initialization. [Enable path](/home/sasha/linux-
+cve/drivers/firmware/qcom/qcom_tzmem.c:509) |
+| 5.3 Callees | `of_machine_is_compatible()` checks the root device-tree
+compatible list. On a miss, the initializer reaches
+`qcom_scm_shm_bridge_enable()`, which checks firmware call availability
+and issues the SCM call. On a table match, initialization succeeds
+without issuing that call. [Root matching](/home/sasha/linux-
+cve/drivers/of/base.c:439) · [Firmware call](/home/sasha/linux-
+cve/drivers/firmware/qcom/qcom_scm.c:1908) |
+| 5.4 Reachability | The local Xiaomi common DTS defines a `qcom,rmtfs-
+mem` region with `qcom,vmid`. When its platform driver probes and SCM is
+available, `qcom_rmtfs_mem_probe()` calls `qcom_scm_assign_mem()`. That
+function allocates a TZ buffer and invokes the secure assignment
+operation. The reported path requires no userspace syscall. [Board
+memory region](/home/sasha/linux-
+cve/arch/arm64/boot/dts/qcom/sm7125-xiaomi-common.dtsi:102) · [RMTFS
+probe](/home/sasha/linux-cve/drivers/soc/qcom/rmtfs_mem.c:254) · [SCM
+assignment](/home/sasha/linux-cve/drivers/firmware/qcom/qcom_scm.c:1355)
+|
+| 5.5 Similar cases | The local table explicitly records an RMTFS
+assignment hang on SC7180 and resets on SDM845, SM7150, and SM8150. Each
+uses the same machine-level fallback. [Local quirk
+entries](/home/sasha/linux-cve/drivers/firmware/qcom/qcom_tzmem.c:80) |
 
-**Step 2.4:** Record: The change is obvious and limited to one device’s
-quirk bit. Other controllers keep a 256-byte zeroed buffer and the same
-Set Features length. No new API, no lock, no policy change. Regression
-risk is low. The only backport friction is enum context (Phase 6).
+### Phase 6 — Applicability to this checkout
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 6.1 Local exposure | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138`. Both `curtana` and `joyeuse` have root compatible
+`qcom,sm7125`. Neither matches an existing quirk. Although `sm7125.dtsi`
+includes `sc7180.dtsi`, the existing `qcom,sc7180` entry does not match
+either compiled board root. [Curtana DTS](/home/sasha/linux-
+cve/arch/arm64/boot/dts/qcom/sm7125-xiaomi-curtana.dts:12) · [Joyeuse
+DTS](/home/sasha/linux-cve/arch/arm64/boot/dts/qcom/sm7125-xiaomi-
+joyeuse.dts:12) |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check --index`
+succeeded against the checkout. I also applied the original diff to a
+temporary copy for testing. No adjustment is needed. |
+| 6.3 Equivalent fix | The local history search found the neighboring
+platform fixes. Inspection and the pre-patch test confirmed that both
+SM7125 boards still reach bridge enablement. |
 
-**Step 3.1:** Record: On `v7.3.6`, `nvme_configure_apst()` still does
-`table = kzalloc_obj(*table)` and `nvme_set_features(...,
-sizeof(*table), ...)`. That allocation pattern comes from APST support
-added by Andy Lutomirski in `c5552fde102fcc` (2017). PCI `1344:6001` was
-added by Bean Huo in `d5ceb4d1c50786` (2022-11-14, “Micron Nitro NVMe”,
-`NVME_QUIRK_BOGUS_NID` only). `git merge-base --is-ancestor
-d5ceb4d1c50786 v7.3.6` succeeds. The highest quirk bit in `v7.3.6` is
-`NVME_QUIRK_ADMIN_PAGE_ALIGN = (1 << 23)`.
+### Phase 7 — Subsystem context
 
-**Step 3.2:** Record: No `Fixes:` tag. The bug is the interaction of the
-long-standing 256-byte APST buffer with this controller’s 512-byte
-fetch, not a single recent regression commit.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT, platform-specific.** The Qualcomm
+TrustZone memory allocator supplies buffers for SCM firmware calls,
+including memory ownership assignment. |
+| 7.2 Activity | The latest 20 local Qualcomm firmware commits include
+SCM probe, cleanup, retry, and allocator fixes. The machine-matching
+fallback has persisted since `f86c61498a573`. |
 
-**Step 3.3:** Record: `git log --grep='APST_BUF' -- drivers/nvme` shows
-only this change. It is a single v1 patch, not part of a series.
-`core.c`’s APST function and the `6001` PCI entry are unchanged between
-`v7.3.6` and the parent of the quirk diff. `NVME_QUIRK_NO_FUA` (`1 <<
-24`) appears only in a later commit, `4469610badb6c`, which is not an
-ancestor of `v7.3.6`.
+### Phase 8 — Impact and risk
 
-**Step 3.4:** Record: Bean Huo works on Micron NVMe quirks (he also
-added `1344:6001` and the Micron 4100AT `DMAPOOL_ALIGN_512` entry that
-is already in `v7.3.6`). Hellwig reviewed the patch; Busch applied it.
+| Step | Record: |
+|---|---|
+| 8.1 Population | SM7125 systems using SHM Bridge mode. The local arm64
+defconfig selects `CONFIG_QCOM_TZMEM_MODE_SHMBRIDGE=y` and builds the
+RMTFS memory driver as a module. [Bridge config](/home/sasha/linux-
+cve/arch/arm64/configs/defconfig:275) · [RMTFS
+config](/home/sasha/linux-cve/arch/arm64/configs/defconfig:1659) |
+| 8.2 Trigger | Boot-time driver initialization with the bridge enabled
+and RMTFS memory assignment reached. The trace through the local code
+establishes reachability. The report gives no frequency, and I found no
+direct unprivileged trigger. |
+| 8.3 Severity | **CRITICAL on affected systems.** The series reports a
+boot hang accompanied by RCU stalls. The user-visible failure is loss of
+boot progress. [Boot
+report](https://lkml.iu.edu/hypermail/linux/kernel/2608.0/13380.html) |
+| 8.4 Benefit versus risk | **High benefit, low backport risk.**
+Avoiding a boot hang warrants disabling bridge registration on the
+affected SoC. The test confirmed that an existing quirk, an unlisted
+machine, and firmware returning `-EOPNOTSUPP` retain their respective
+behavior. |
 
-**Step 3.5:** Record: No functional prerequisite. `1161be71d1ec` (“nvme:
-reject passthrough of driver-managed Set Features”, 2026-08-11) is
-already in `v7.3.6`, which matches the patch note that userspace cannot
-issue this Set Features command. The quirk bit does not depend on
-`NVME_QUIRK_NO_FUA`. Bit 25 is free on `v7.3.6`. The patch can stand
-alone.
+### Phase 9 — Synthesis and stable rules
 
-## Phase 4: Mailing list
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** documented boot hang, reachable local path,
+matching boards already shipped, existing fallback, maintainer
+acknowledgment, clean application, and a passing before/after logic
+test. **Against or unresolved:** the workaround covers the entire SoC.
+Firmware-revision coverage, failure frequency, and physical boot results
+on the local Xiaomi boards are unverified. |
+| 9.2 Stable criteria | **1. Correct and tested — PASS** for the
+decision logic, with hardware verification outstanding. **2. Real user-
+affecting bug — PASS** on the bring-up report. **3. Important issue —
+PASS** for a boot hang. **4. Small and contained — PASS** at +1/−0 in
+one table. **5. No new feature or API — PASS. 6. Applies locally —
+PASS** by indexed apply check. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8) |
+| 9.3 Exception | Hardware/firmware quirk for an existing platform. |
+| 9.4 Decision basis | The local tree exposes the affected path. The
+one-line change selects its existing fallback and can be backported
+independently. |
 
-**Step 4.1:** Record: `b4 dig` found one revision, v1, at
-https://patch.msgid.link/20261127133538.3032289-1-beanhuo@iokpp.de
-(2026-11-27). Christoph Hellwig replied on 2026-11-30: “I guess we have
-to live with this” and gave `Reviewed-by:`. No NAK, no requested
-rewrite. Keith Busch applied it to `nvme-7.4` as `0a2aa9e35308` on
-2026-11-30. Below the `---` the author noted the change covers only
-`nvme_configure_apst()`, not `nvmet` passthrough. The committed diff
-matches v1.
+### Verification
 
-**Step 4.2:** Record: Recipients were Keith Busch, Jens Axboe, Christoph
-Hellwig, Sagi Grimberg, and `linux-nvme@lists.infradead.org`, plus Bean
-Huo and Gaurav Sinha. The subsystem maintainers were on the patch;
-Hellwig reviewed it and Busch took it.
-
-**Step 4.3:** Record: No external bug tracker. The report is from the
-device vendor. The symptom is an IOMMU fault when the 256-byte APST
-buffer ends a page. No user count beyond that report.
-
-**Step 4.4:** Record: Standalone patch. `b4 dig -a` shows only v1. No
-companion patches are required.
-
-**Step 4.5:** Record: The original thread has no stable nomination and
-no discussion of withholding it. A lore stable-list search returned HTTP
-403, so a separate stable thread was not confirmed.
-
-## Phase 5: Code semantics
-
-**Step 5.1:** Record: `nvme_configure_apst()`, `nvme_quirk_name()`, PCI
-ID `1344:6001`.
-
-**Step 5.2:** Record: `nvme_configure_apst()` is called from
-`nvme_init_ctrl_finish()` and from `nvme_set_latency_tolerance()` when
-the controller is live. `nvme_init_ctrl_finish()` runs from PCI probe
-(`nvme_pci_alloc_dev` path, `pci.c` probe) and from `nvme_reset_work()`
-(reset and resume). The same helper is also used by TCP, RDMA, FC, Apple
-NVMe, and the loop target, but the quirk bit is set only from the PCI ID
-table, so only this PCI device takes the 512-byte path.
-
-**Step 5.3:** Record: The function builds the APST table and calls
-`nvme_set_features()` → `nvme_features()` → `__nvme_submit_sync_cmd()` →
-`blk_rq_map_kern()` with the buffer length. Quirks are copied from
-`id->driver_data` in `nvme_pci_alloc_dev()` into `ctrl->quirks`
-(`unsigned long`).
-
-**Step 5.4:** Record: Reachable on every probe and reset of this SSD
-when the controller reports APST support (`ctrl->apsta`).
-`nvme_init_identify()` sets `apst_enabled` from `id->apsta` unless
-`NVME_QUIRK_NO_APST` is set; this ID does not have that quirk. The
-disable path still falls through to `nvme_set_features()` with the
-buffer, so the DMA happens even when the table is programmed off. An
-unprivileged user does not need to do anything; boot and resume are
-enough. Whether the fault fires depends on kmalloc placement (a 256-byte
-slot at the end of a page).
-
-**Step 5.5:** Record: The same tree already carries the same class of
-workaround: `NVME_QUIRK_DMAPOOL_ALIGN_512` and
-`NVME_QUIRK_ADMIN_PAGE_ALIGN`, including Micron 4100AT (`1344:6004`).
-`quirks_show()` walks every set bit, so bit 25 still prints. The module-
-parameter parser in `nvme_parse_quirk_names()` stops at the first bit
-whose name is `"unknown"`. On a tree that has bit 25 and no bit 24,
-`nvme.quirks=...:apst_buf_512` would not match by name. The PCI ID path
-does not use that parser.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: The bug is in this tree. At `v7.3.6`,
-`nvme_configure_apst()` allocates and maps 256 bytes, and `1344:6001` is
-present with only `NVME_QUIRK_BOGUS_NID`. Upstream `0a2aa9e35308` is not
-contained in `v7.3.6`. The device ID has been present since 2022; the
-short APST buffer has been present since 2017.
-
-**Step 6.2:** Record: `core.c` and `pci.c` match the patch context on
-`v7.3.6` (`git diff v7.3.6 <parent>` has no APST or `6001` changes).
-`nvme.h` does not apply cleanly: the hunk context is `NVME_QUIRK_NO_FUA
-= (1 << 24)`, and that enumerator is absent from `v7.3.6`. Bit 25 is
-free. The adjustment is to add the new flag after bit 23. That is a
-context fix, not a logic change.
-
-**Step 6.3:** Record: No other APST buffer-size fix is in `v7.3.6`. `git
-log --grep='APST_BUF' -- drivers/nvme` finds only this patch.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** Record: NVMe PCI host driver (`drivers/nvme/host/`).
-Criticality: IMPORTANT. It affects users of this SSD, not every system.
-
-**Step 7.2:** Record: The NVMe PCI quirk table is actively maintained.
-`v7.3.6` already contains several 2026 quirk entries (Micron 4100AT,
-Kioxia XG10d). This is a new entry on a mature driver, not a new
-subsystem.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: Driver-specific. Systems with a Micron 2100AI/AT
-(`1344:6001`) and an IOMMU enabled. The device has had an in-tree PCI ID
-since 2022.
-
-**Step 8.2:** Record: Trigger is controller init and reset/resume
-whenever the drive reports APST, which is the default. The fault occurs
-when the 256-byte allocation sits at the end of a page. No special user
-action. Not a userspace-triggered security bug; it is a device DMA over-
-read of the host buffer.
-
-**Step 8.3:** Record: IOMMU fault on an out-of-bounds device read. The
-vendor says the Set Features command still completes. Severity is HIGH
-for the affected machines (fault on probe/resume, DMA past the mapped
-buffer) rather than a universal panic. With the IOMMU off, the extra 256
-bytes are a read of the next page. The fix maps zeros instead.
-
-**Step 8.4:** Record: Benefit is high for owners of this drive: it stops
-a real IOMMU fault on a normal boot/resume path, same class as quirks
-already shipped in this tree. Risk is low: about 20 lines, one PCI ID,
-maintainer-reviewed, and the non-quirk allocation is unchanged. Benefit
-outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1:** Record:
-- For: Vendor-written quirk for a DMA over-read that faults the IOMMU;
-  device ID already in 7.3.6 since 2022; reviewed by Hellwig and applied
-  by Busch; small; no behavior change for other drives; sister alignment
-  quirks already in this tree; APST setup runs on every probe and reset.
-- Against: The fault is probabilistic and the command still completes.
-  `nvme.h` needs a trivial context adjustment because bit 24 is unused
-  on `v7.3.6`. No `Cc: stable` and no separate bug report (absence of
-  that tag is expected). `nvmet` passthrough is intentionally unchanged.
-- Unresolved: The stable mailing list search was refused with HTTP 403.
-  Nothing in the original review thread argues against a backport.
-
-**Step 9.2:** Stable rules:
-1. Obviously correct and tested? PASS. The allocation/mapping change
-   matches the described 512-byte fetch; kmalloc alignment for 512 is
-   documented in `mm/slab_common.c`; Hellwig reviewed it and Busch
-   applied it. The vendor authors are the ones describing the device
-   behavior.
-2. Fixes a real bug that affects users? PASS. IOMMU fault on
-   probe/resume for a drive the kernel already claims to support.
-3. Important issue? PASS. Hardware quirk and DMA past the mapped buffer.
-   Stable rules list hardware quirks explicitly. Severity is an IOMMU
-   fault, not a speculative cleanup.
-4. Small and contained? PASS. 22 insertions, 4 deletions, three files in
-   one driver.
-5. No new features or APIs? PASS. One quirk bit on an existing PCI ID.
-   APST policy and the table format stay the same. The quirk name is
-   consumed by the existing `nvme.quirks` parameter and sysfs, the same
-   way every other quirk bit is.
-6. Can apply to this tree? PASS, with a trivial `nvme.h` context edit.
-   `core.c` and `pci.c` match `v7.3.6`. Bit 25 is free. No missing
-   helper or structure.
-
-**Step 9.3:** Record: Hardware quirk for an existing device ID. That is
-an explicit stable exception.
-
-**Step 9.4:** The 7.3.6 driver programs a 256-byte APST buffer. This
-controller reads 512 bytes and faults the IOMMU when that buffer ends a
-page. The patch gives only that PCI ID a 512-byte, page-contained zeroed
-buffer and maps that length. It is small, reviewed, and confined to
-hardware that this tree already supports.
-
-## Verification
-
-- [Phase 1] Parsed the supplied message: quirk addition, vendor sign-
-  offs, `Reviewed-by: Christoph Hellwig`, `Signed-off-by: Keith Busch`.
-  No `Fixes:`, `Reported-by`, `Tested-by`, or `Cc: stable`.
-- [Phase 2] Upstream diff `0a2aa9e35308` is 3 files, +22/−4. Local
-  `v7.3.6` code uses `kzalloc_obj(*table)` and `sizeof(*table)`. `struct
-  nvme_feat_auto_pst` is 32 `__le64`s (256 bytes).
-- [Phase 2] `kzalloc_obj` → `__alloc_objs(kzalloc, default_gfp(), ...)`;
-  `default_gfp()` with no flags is `GFP_KERNEL`
-  (`include/linux/gfp_types.h`).
-- [Phase 2] `nvme_set_features()` passes `buflen` to
-  `__nvme_submit_sync_cmd()`, which maps it with `blk_rq_map_kern()`.
-- [Phase 2] `mm/slab_common.c` states power-of-two kmalloc sizes are
-  aligned to that size.
-- [Phase 3] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
-  is 7.3.6. `v7.3.6` tag is `1a0388846138e`, 2026-11-23.
-- [Phase 3] `git merge-base --is-ancestor 0a2aa9e35308 v7.3.6` is false.
-  `d5ceb4d1c50786` (PCI `6001`, 2022-11-14) and `1161be71d1ec` are
-  ancestors of `v7.3.6`. `4469610badb6c` (`NVME_QUIRK_NO_FUA`) is not.
-- [Phase 3] `git diff v7.3.6 <quirk-parent>` shows no APST or `6001`
-  changes; the only `nvme.h` quirk delta is `NO_FUA` at bit 24.
-- [Phase 3] `git log --grep='APST_BUF' -- drivers/nvme` returns only
-  this patch.
-- [Phase 4] `b4 dig -c 0a2aa9e35308` →
-  https://patch.msgid.link/20261127133538.3032289-1-beanhuo@iokpp.de.
-  `b4 dig -a` shows only v1. `b4 dig -w` lists Busch, Axboe, Hellwig,
-  Grimberg, and linux-nvme.
-- [Phase 4] Thread mbox: Hellwig `Reviewed-by` with no change request;
-  Busch “applied to nvme-7.4” as `0a2aa9e35308`. Author note below `---`
-  limits the fix to `nvme_configure_apst()`.
-- [Phase 4] lore.kernel.org stable search returned HTTP 403. UNVERIFIED:
-  no separate stable-list thread could be read.
-- [Phase 5] Callers: `nvme_init_ctrl_finish()` from PCI probe and
-  `nvme_reset_work()`, plus `nvme_set_latency_tolerance()`. PCI quirks
-  come from `id->driver_data` in `nvme_pci_alloc_dev()`.
-- [Phase 5] `quirks_show()` prints every set bit.
-  `nvme_parse_quirk_names()` stops at the first unnamed bit (relevant
-  only if bit 24 stays empty).
-- [Phase 6] `v7.3.6` `nvme.h` quirk enum ends at bit 23. `v7.3.6`
-  `pci.c` has `1344:6001` with only `NVME_QUIRK_BOGUS_NID`.
-- [Phase 8] `ctrl->apsta = id->apsta` and, without `NVME_QUIRK_NO_APST`,
-  `apst_enabled = id->apsta`. The done path still calls
-  `nvme_set_features()` with the buffer.
+- **Phase 1.** Located the upstream non-merge commit by exact subject
+  and path. `git show` confirmed the author, body, six trailers, and
+  absence of a hardware test trailer.
+- **Phase 2.** `git show --numstat --patch` confirmed one addition and
+  no deletions. Read the local initializer, bridge create/delete guards,
+  pool allocation, and allocator Kconfig to verify fallback behavior and
+  its trade-off.
+- **Phase 3.** Ran line-limited `git blame`, path-limited file and
+  author histories, and `git merge-base --is-ancestor`. Verified that
+  `f86c61498a573` is absent from v6.10 ancestry and present at v6.11-rc1
+  and local `HEAD`. Read the SC7180 and SM7150 quirk commits and checked
+  maintainer roles.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Examined the
+  archived series and replies and compared all four posted diffs with
+  `git patch-id --stable`. Direct web fetches failed, including HTTP 403
+  responses, but `b4` retrieved the mail. Some narrow stable queries
+  returned HTTP 404. The broader stable subject search succeeded and
+  found no matching quirk subject.
+- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
+  source inspection to trace SCM probe, the one-time initializer, root
+  matching, RMTFS probe, and secure memory assignment. Followed the DTS
+  include chain to verify the SCM and RMTFS nodes.
+- **Phase 6.** `git describe HEAD`, the Makefile, and `make -s
+  kernelversion` agreed on v7.3.6. The indexed apply check passed.
+  Compiled both local Xiaomi DTBs and exercised the original and patched
+  initializer against their root compatibles using libfdt and a stubbed
+  firmware call. For **each board**, bridge-enable calls went from **one
+  to zero**, the active flag went from **true to false**, and
+  initialization returned **zero both times**.
+- **Phase 7.** Checked `MAINTAINERS` and the latest 20 path-limited
+  commits under `drivers/firmware/qcom/` for ownership and recent
+  subsystem changes.
+- **Phase 8.** Checked arm64 defconfig, the board VMID property, and
+  RMTFS probe conditions. The logic test also passed for the existing
+  SM7150 quirk, an unlisted compatible, and an unsupported firmware
+  response. **Unverified:** physical boot outcome on v7.3.6, exact
+  secure-firmware fault, affected firmware revisions, and incidence.
+- **Phase 9.** Compared the verified upstream diff, reported hang, local
+  applicability, and test results against the checkout’s stable rules.
+  The recommendation rests on the reported hardware failure and verified
+  local behavior.
 
 **YES**
 
- drivers/nvme/host/core.c | 14 ++++++++++++--
- drivers/nvme/host/nvme.h |  7 +++++++
- drivers/nvme/host/pci.c  |  5 +++--
- 3 files changed, 22 insertions(+), 4 deletions(-)
+ drivers/firmware/qcom/qcom_tzmem.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index 8b15ec0604c12..f81c08de42f83 100644
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -2971,6 +2971,7 @@ static bool nvme_apst_get_transition_time(u64 total_latency,
- static int nvme_configure_apst(struct nvme_ctrl *ctrl)
- {
- 	struct nvme_feat_auto_pst *table;
-+	size_t len = sizeof(*table);
- 	unsigned apste = 0;
- 	u64 max_lat_us = 0;
- 	__le64 target = 0;
-@@ -2991,7 +2992,16 @@ static int nvme_configure_apst(struct nvme_ctrl *ctrl)
- 		return 0;
- 	}
- 
--	table = kzalloc_obj(*table);
-+	/*
-+	 * Some controllers fetch 512 bytes for the 256 byte table.  Give them
-+	 * a zeroed 512 byte buffer.  kmalloc aligns a power-of-two size to
-+	 * that size, so the buffer never crosses a page and the extra fetch
-+	 * stays inside it.
-+	 */
-+	if (ctrl->quirks & NVME_QUIRK_APST_BUF_512)
-+		len = 512;
-+
-+	table = kzalloc(len, GFP_KERNEL);
- 	if (!table)
- 		return 0;
- 
-@@ -3066,7 +3076,7 @@ static int nvme_configure_apst(struct nvme_ctrl *ctrl)
- 
- done:
- 	ret = nvme_set_features(ctrl, NVME_FEAT_AUTO_PST, apste,
--				table, sizeof(*table), NULL);
-+				table, len, NULL);
- 	if (ret)
- 		dev_err(ctrl->device, "failed to set APST feature (%d)\n", ret);
- 	kfree(table);
-diff --git a/drivers/nvme/host/nvme.h b/drivers/nvme/host/nvme.h
-index 0b353cb7cb089..94bb6fddb3eea 100644
---- a/drivers/nvme/host/nvme.h
-+++ b/drivers/nvme/host/nvme.h
-@@ -198,6 +198,11 @@ enum nvme_quirks {
- 	 * do not advertise FUA so the block layer emulates it.
- 	 */
- 	NVME_QUIRK_NO_FUA			= (1 << 24),
-+
-+	/*
-+	 * The controller fetches 512 bytes for the 256 byte APST table
-+	 */
-+	NVME_QUIRK_APST_BUF_512			= (1 << 25),
- };
- 
- static inline char *nvme_quirk_name(enum nvme_quirks q)
-@@ -253,6 +258,8 @@ static inline char *nvme_quirk_name(enum nvme_quirks q)
- 		return "admin_page_align";
- 	case NVME_QUIRK_NO_FUA:
- 		return "no_fua";
-+	case NVME_QUIRK_APST_BUF_512:
-+		return "apst_buf_512";
- 	}
- 
- 	return "unknown";
-diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
-index 422fa787decc3..6f02294bf77ed 100644
---- a/drivers/nvme/host/pci.c
-+++ b/drivers/nvme/host/pci.c
-@@ -4242,8 +4242,9 @@ static const struct pci_device_id nvme_id_table[] = {
- 				NVME_QUIRK_IGNORE_DEV_SUBNQN, },
- 	 { PCI_DEVICE(0x1344, 0x5407), /* Micron Technology Inc NVMe SSD */
- 		.driver_data = NVME_QUIRK_IGNORE_DEV_SUBNQN },
--	 { PCI_DEVICE(0x1344, 0x6001),   /* Micron Nitro NVMe */
--		 .driver_data = NVME_QUIRK_BOGUS_NID, },
-+	 { PCI_DEVICE(0x1344, 0x6001),   /* Micron 2100AI/AT NVMe SSD */
-+		 .driver_data = NVME_QUIRK_BOGUS_NID |
-+				NVME_QUIRK_APST_BUF_512, },
- 	{ PCI_DEVICE(0x1344, 0x6004),	/* Micron 4100AT */
- 		.driver_data = NVME_QUIRK_DMAPOOL_ALIGN_512, },
- 	{ PCI_DEVICE(0x1e0f, 0x0032),	/* KIOXIA XG10d */
+diff --git a/drivers/firmware/qcom/qcom_tzmem.c b/drivers/firmware/qcom/qcom_tzmem.c
+index 4ba798fe01af1..e1d944d0eb63f 100644
+--- a/drivers/firmware/qcom/qcom_tzmem.c
++++ b/drivers/firmware/qcom/qcom_tzmem.c
+@@ -82,6 +82,7 @@ static const char *const qcom_tzmem_blacklist[] = {
+ 	"qcom,sc8180x",
+ 	"qcom,sdm670", /* failure in GPU firmware loading */
+ 	"qcom,sdm845", /* reset in rmtfs memory assignment */
++	"qcom,sm7125", /* hang in rmtfs memory assignment */
+ 	"qcom,sm7150", /* reset in rmtfs memory assignment */
+ 	"qcom,sm8150", /* reset in rmtfs memory assignment */
+ 	NULL
 -- 
 2.53.0
 
