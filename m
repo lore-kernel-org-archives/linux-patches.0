@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874977;
-	b=VYwiq3QKLtzG776hgqOnMh3RSsm+yGlOTr6bDqPc000Ez/ukXMYQwWQ+0cHEoQjq9AqX
-	 Wope5cLS2LBOMeOf8nPod2Ef9g+dawB+uE6m0+U7Ae5yF8XCtgkc0Tn4sh0bQwzvpdpWG
-	 RKalQUfdI3LsU+UEojXCBJCGahuJur2RTqHado5JW9C9DsxrOCXZ7Rsd/s5USJHthYCGw
-	 IEWiWeq5PF1K+KzGSCgb1SK+Xxkl8kEnttRAUDZBQ/YXu37lqTAr2nA5sDiVX06CKBrNw
-	 JEtD9imH0fzMNN6SBcqUFR21uArYZeh9KxTyzpjzIpsH0cJxW4sWhu5g9yQB8FFbUSw==
+	t=1797874979;
+	b=Vx6sr+02jxSePaly30Jo0YRoBGNvBi+pjphEgQQvLnpv28yLs1joBepQUkc7/psLdAN7
+	 ehJ2mSuqKtWJ7Bt2rPaEXniw+nnnvu79UrqXP8SzNG84jz/Ache/t2LbnTWicLq0v9Z5p
+	 o01ZoqWxdcGxB9ldCD443rshcz2nV2bTCiR3mY85clTfMTAk/OVyQX6OrlFFMkBITlwj4
+	 lNjhBO2HDGr7rWFCiJdAKZvvBYoqLFqWyCNO7eozwaNguqYFYxO5kG7lxGEwr7P6p9ovZ
+	 GWiTngWwmykkxLeQniZZZ6jDtrT/SxbDcBsy9Es1NG6dG7xEUDnzVTatoKJvqcrMClg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874977;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874979;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=C+eaLfpq4g2yWgxxn16fedLnuxO59bfI31wfoKeOvp4=;
-	b=boiz0z1xX4c9PyLri5z5Kbmnon2dm4hFJInhXAsg+dC6dYQwWm6FSV7YZdBANtWwsv5E
-	 KsVId9HnvEKnoKXUd+y83Oh/2fnCw3vuQpeielH8MTGXiAFzspNXnTGyRmtjuz/PgSg5t
-	 ukVsFcPnEi45TxhM/pmRFM9BJwmblVfT6nQjHjSp5wnXOnEgC7v4iaTo9C4HXERARnMPY
-	 L4YjqLEYJ1AZmUgzDCa33BeIU42hBF42B4Bx6I2sR5bvSlGjps29Bo5dUUy6sX37fbWZ9
-	 S9xLx6cypaF4vPyiivbpVX9JWVdIew9QHVTQaYfVwKuosDBDprCbrxflgMsOvxB7t9g==
+	bh=nQaHf/O1Q+xcX4esteko82fIGMxjGEo6VtIlOSNqyys=;
+	b=bdxDXDnixnk3sSrDkZ+xE/n4/DkUr2tHKDHd7X8tLoqRCz3OHFjP5l7aL/1yT3/x/H9S
+	 f7lUX3cJGrKTm5QkLzb2n1SIIPNPU6UHeReOy863YIbHRIhAT5TYQhgcg9c5wZeDRJOkM
+	 /xg1JJUVUblWkvHApmB+19pEbRTi/actG0Nd3qVJhXVoFsODyqX+cj2TwVEZI4pE6kU0L
+	 78r0P31eEk/QzkjDchtaawGI+7TgzGM0fWYhErBu1zLZ52nUqb7laSkIMkt/bExmwXqy9
+	 JBt2IOqtDwXoV3el6ZVotUyFVOSyb4hugc+f6HBX+wtodolwcSUK7PM1jMpCzCd9vNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YSin3quF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W9krbetH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CC8C616AF99;
-	Mon, 21 Dec 2026 17:42:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EDB2608682F;
+	Mon, 21 Dec 2026 17:42:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YSin3quF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87BF31F000DA;
-	Mon, 21 Dec 2026 17:42:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W9krbetH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06F021F000DD;
+	Mon, 21 Dec 2026 17:42:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874977;
-	bh=C+eaLfpq4g2yWgxxn16fedLnuxO59bfI31wfoKeOvp4=;
+	s=k20260515; t=1797874978;
+	bh=nQaHf/O1Q+xcX4esteko82fIGMxjGEo6VtIlOSNqyys=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YSin3quFV/KQ32X20AuONJAc0A9TmpjrPRL6dioRjAzRGTDa2B5uAHmpaDaDkkQDN
-	 4SO9H5i2iiaoMTtDI6AcWMAAiGNRKkZidPRECZ5iHNb1wow7HHHUlcsRr7aQZFkSjz
-	 k9ctX/kCEoDNuNkx6+Snl1VTBtHXaE2zJd/pWVojVrfHjBdLP8QSs8eUt8EblxhvtP
-	 MlL0ywwDl/sxoP5AnFiz3QUGwr1s6q8QVO6RabnmDBU9jOInjh/0L14hiAvfqzjkeC
-	 9op8usl7ATuqIgXzylKJOeE60lApSaixYfQj+wNeOsYZSXP/dhWiNvmkxq7lqUvnqH
-	 PwYafP86e3DZg==
+	b=W9krbetH1UPbyevp0U5N7rrqbZGl8zITFXUKWLH3E2uH3dEDYavJCNnFsId4KTWpv
+	 2lu9Kd66PkDWKxAK+34q6psgjbxztQecphMd7fli9a1rMS0moFtfx5SA1FYXJTUVCx
+	 8cD/Nyx8gnCj93GZ0RI3vX5xTVG3mgxuygd/+S5QOkhOb4nGN4FlWz7Lhb0TQiQUS0
+	 5LJsBG6WrGlp7U0J6iwTyvNhtp7EtSURJOOyXwK1vyQiN7x+TeXv+buYSu5F8XGdsG
+	 7931+NYq96n1Rzdyo/AvqOhi4cpO2QFf0y7WXhTpeu5Jil/99gnWEDiUdDAY6eYIeK
+	 NiDMjwwEkFJfw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sreeraj S Kurup <sreekuttan2156239@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Ian Rogers <irogers@google.com>,
+	sashiko-bot@kernel.org,
+	Namhyung Kim <namhyung@kernel.org>,
+	Arnaldo Carvalho de Melo <acme@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: control: Clear user-provided numid before adding a control
-Date: Mon, 21 Dec 2026 12:04:46 -0500
-Message-ID: <20261221171316.1184659-971-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] tools include: Add missing stdarg.h include
+Date: Mon, 21 Dec 2026 12:04:47 -0500
+Message-ID: <20261221171316.1184659-972-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,286 +70,277 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+From: Ian Rogers <irogers@google.com>
 
-[ Upstream commit 1b5e85fd6cd25825c39e4385df7fb55f64b4520f ]
+[ Upstream commit 8c74fcecb46c964af42385e492b43382ef0517d9 ]
 
-Clear the user-provided numid before checking for duplicate controls.
+Header file makes use of varargs but doesn't directly include stdarg.h.
 
-A non-existing numid can cause the duplicate control ID check to be
-skipped, allowing a control with the same name and index to be added.
-
-Since the kernel assigns the numid when adding a control,
-ignore the value provided by userspace.
-
-Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-Link: https://patch.msgid.link/20261102135034.2751-1-sreekuttan2156239@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Closes: https://lore.kernel.org/linux-perf-users/20260916062233.192271F000FF@smtp.kernel.org/
+Reported-by: sashiko-bot@kernel.org
+Signed-off-by: Ian Rogers <irogers@google.com>
+Acked-by: Namhyung Kim <namhyung@kernel.org>
+Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport commit `1b5e85fd6cd2` to the checked-out Linux v7.3.6 tree.**
-An ALSA control add can succeed when it should return `-EBUSY`, leaving
-two controls on the same card that an application cannot distinguish by
-name and index. Moving one assignment restores the existing duplicate
-check. The local file matches the upstream patch’s preimage byte for
-byte, the patched file compiled, and focused tests passed.
+**Backport `8c74fcecb46c` to the checked-out v7.3.6 tree.** I reproduced
+a build failure in the tree’s `bpf_jit_disasm` target with GCC 16.2 and
+Debian binutils 2.25. GCC rejected `va_start` and `va_end` in
+`fprintf_styled()`. With the candidate’s one-line include, the same
+target compiled and linked against the same libraries. With the
+installed binutils 2.47.50, both builds succeeded and produced byte-
+identical executables.
+
+## Verification
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `ALSA: control` · `Clear` · Ignore the caller’s numeric
-control ID before adding a userspace control. |
-| 1.2 Tags | `Signed-off-by: Sreeraj S Kurup
-<sreekuttan2156239@gmail.com>` · `Link:` to the original submission ·
-`Signed-off-by: Takashi Iwai <tiwai@suse.de>`. These are the complete
-trailers. [Original submission](https://patch.msgid.link/20261102135034.
-2751-1-sreekuttan2156239@gmail.com) |
-| 1.3 Body | The author describes a duplicate control being accepted
-because a nonexistent numeric ID directs lookup away from the name and
-index. The kernel assigns the numeric ID itself. The message gives no
-affected version, crash trace, or test result. |
-| 1.4 Hidden fix | This is an explicit correctness fix. The observable
-error is successful registration where the exclusive-add operation
-should report a conflict. |
+- **1.1 Record:** `git show` identifies the subsystem as `tools
+  include`, the action as `Add`, and the intent as supplying the header
+  that declares the variadic interfaces used by the disassembly wrapper.
+  [Original submission](https://lists.openwall.net/linux-
+  kernel/2026/09/17/376)
+- **1.2 Record:** The complete trailers are `Closes:` [Sashiko
+  report](https://lore.kernel.org/linux-perf-
+  users/20260916062233.192271F000FF@smtp.kernel.org/), `Reported-by:
+  sashiko-bot@kernel.org`, `Signed-off-by: Ian Rogers
+  <irogers@google.com>`, `Acked-by: Namhyung Kim <namhyung@kernel.org>`,
+  and `Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>`. The
+  commit carries no `Fixes:`, `Tested-by:`, `Reviewed-by:`, `Link:`, or
+  stable `Cc:` trailer.
+- **1.3 Record:** The body identifies the root cause directly. The
+  header uses varargs without including `<stdarg.h>`. It gives no
+  compiler diagnostic, affected version, or reproduction steps. The
+  compiler diagnostics above come from the local build.
+- **1.4 Record:** The subject sounds like include cleanup, but the
+  before-and-after build establishes a functional fix. An existing tool
+  fails to compile when its other headers do not supply the macros.
 
-### Phase 2 — Diff
+### Phase 2 — Diff and fix quality
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One hunk in `snd_ctl_elem_add()` in
-`sound/core/control.c`, with two insertions and one deletion. One
-insertion is a blank line. |
-| 2.2 Before and after | Previously, only replacement cleared
-`info->id.numid`. The patch moves the assignment just after name
-validation, so both add and replace clear it before using the ID.
-[Changed function](/home/sasha/linux-cve/sound/core/control.c:1744) |
-| 2.3 Mechanism | `snd_ctl_find_id()` takes the numeric lookup path
-whenever `numid` is nonzero. A numeric miss returns directly. Clearing
-the field selects lookup by interface, device, subdevice, name, and
-index. `__snd_ctl_add_replace()` then returns `-EBUSY` on a match and
-assigns a fresh numeric ID on successful insertion. [ID
-lookup](/home/sasha/linux-cve/sound/core/control.c:843) · [Exclusive-add
-check](/home/sasha/linux-cve/sound/core/control.c:461) |
-| 2.4 Quality | The change restores the check at the point where
-userspace input enters control creation. Replacement already cleared the
-field before removal. The diff changes no locks, allocation, driver
-callbacks, or UAPI structures. |
+- **2.1 Record:** `git diff --numstat` reports **one insertion, zero
+  deletions**, all in `tools/include/tools/dis-asm-compat.h`. The single
+  hunk changes the include block. It modifies no function body. [Local
+  header](/home/sasha/linux-cve/tools/include/tools/dis-asm-compat.h:5)
+- **2.2 Record:** Before the patch, the compiler reached the inline
+  definition of `fprintf_styled()` after including `<stdio.h>` and
+  `<dis-asm.h>`. After the patch, it first includes `<stdarg.h>`,
+  supplying `va_list`, `va_start`, and `va_end` where they are used.
+  [Wrapper body](/home/sasha/linux-cve/tools/include/tools/dis-asm-
+  compat.h:18)
+- **2.3 Record:** This is a build-portability defect. Debian binutils
+  2.25 does not supply `<stdarg.h>` through `bfd.h` in the tested build.
+  The resulting diagnostics point to lines 27 and 29 of the local
+  wrapper. The inspected 2.28 and installed 2.47.50 headers supply the
+  dependency indirectly, explaining why those builds pass.
+- **2.4 Record:** The fix supplies the missing dependency at its point
+  of use. Compilation of `bpf_jit_disasm.c` produced identical before-
+  and-after object files with both 2.28 and 2.47.50 headers. The full
+  2.47.50 builds also produced identical executables. Regression risk is
+  very low.
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and introduction | `2225e79b9b03` moved the reset inside `if
-(replace)` during a stack-usage refactor. That refactor also omitted the
-ID copy. `e79d74ab2533` restored the copy, which let the uncleared
-numeric ID reach duplicate lookup on add. Both commits are ancestors of
-local `HEAD`. The combination first shipped in v4.1 and was present by
-v4.1-rc1. |
-| 3.2 `Fixes:` target | The candidate has no `Fixes:` trailer. Its
-origin was verified from blame, both historical diffs, and release
-ancestry. |
-| 3.3 File history | The recent local fix `aa7e5d71f90c` added a card-
-shutdown check in the same function. It addresses disconnect handling.
-Inspection of its diff and the current file confirms the duplicate-ID
-issue persists. |
-| 3.4 Author | Sreeraj S Kurup also authored ALSA compress and memory-
-allocation fixes, `8794e2454799` and `9a4a81718b05`. The `SOUND`
-maintainers listed locally are Jaroslav Kysela and Takashi Iwai. Iwai
-committed this patch. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:25610) |
-| 3.5 Dependencies | The patch uses an existing field, assignment, and
-lookup path. It applies standalone, and the original submission is a
-single patch. |
+- **3.1 Record:** `git blame -L 5,31` attributes the original includes,
+  wrapper, and varargs operations to `a45b3d6926231`, *tools include:
+  add dis-asm-compat.h to handle version differences*. `git merge-base
+  --is-ancestor` places it in local `HEAD` and in v6.0-rc1, after v5.19.
+  Its first mainline release was v6.0.
+- **3.2 Record:** There is no `Fixes:` target. I inspected the blame-
+  identified commit instead. It created the header to accommodate
+  different binutils disassembler signatures.
+- **3.3 Record:** Path-limited `git log -20` on local `HEAD` returns
+  only the header’s creation. The same history at the candidate returns
+  the creation and this fix. There is no intervening edit to reconcile.
+- **3.4 Record:** Author-filtered logs show repeated perf contributions
+  by Ian Rogers, including other perf fixes around the submission date.
+  The local `MAINTAINERS` file lists him as a performance-events
+  reviewer and lists Namhyung Kim and Arnaldo Carvalho de Melo as
+  maintainers. [Maintainer entry](/home/sasha/linux-
+  cve/MAINTAINERS:21389)
+- **3.5 Record:** Function- and subject-filtered history revealed no
+  prerequisite. The separate perf include reorder discussed in review,
+  `f963226016450`, is outside local `HEAD`. The successful local build
+  with only the candidate header verifies that the reorder is
+  unnecessary for this fix.
 
-### Phase 4 — Mailing lists
+### Phase 4 — Mailing-list investigation
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the patch ID. `-a` found
-one revision, v1. The three-message thread contains the submission,
-Iwai’s November 3 acceptance, and the author’s November 4
-acknowledgement. No objection, requested change, or stable nomination
-appeared in that thread. [Review thread](https://lore.kernel.org/linux-
-sound/20261102135034.2751-1-sreekuttan2156239@gmail.com/T/) |
-| 4.2 Recipients | `b4 dig -w` confirmed both sound maintainers, `linux-
-sound`, and `linux-kernel` were included. Iwai replied. The commit has
-no formal `Reviewed-by` or `Tested-by` trailer. |
-| 4.3 Bug report | The commit link leads to the patch itself. The bug-
-description search found the same three messages. An independent report,
-affected-user count, and field frequency remain unverified. |
-| 4.4 Series | The author/subject search and the saved thread identified
-one patch. The November 4 message was a thank-you, not a revised
-submission. |
-| 4.5 Stable discussion | Stable-list searches for the subject and
-underlying duplicate-control issue returned no matches. This had no
-weight in the decision. |
+- **4.1 Record:** `b4 dig -c 8c74fcecb46c` matched the original
+  submission by patch ID. `b4 dig -a` returned one revision, v1. The
+  thread saved with `b4 dig -m` contained the submission and three
+  replies. Namhyung acknowledged it, Sashiko reported no further issue,
+  and Arnaldo recorded its upstream disposition. The thread contains no
+  objection or stable nomination. [Patch
+  thread](https://lore.kernel.org/linux-perf-
+  users/20260917040454.32916-1-irogers@google.com/) · [Maintainer
+  acknowledgement](https://lists.openwall.net/linux-
+  kernel/2026/09/19/391)
+- **4.2 Record:** `b4 dig -w` listed Ian Rogers, Arnaldo Carvalho de
+  Melo, Namhyung Kim, Jiri Olsa, Adrian Hunter, James Clark, `linux-
+  perf-users`, `linux-kernel`, and Sashiko. Namhyung’s reply confirms
+  his acknowledgement independently of the recipient list. [Original
+  recipients](https://lists.openwall.net/linux-kernel/2026/09/17/376)
+- **4.3 Record:** `b4 mbox` retrieved the linked report. Sashiko rated
+  the issue low severity and raised a *possible* musl build failure
+  after a perf include reorder. Ian initially called the issue minor.
+  Namhyung identified the compatibility header as the proper place for
+  the include. The exchange supplied neither a musl build log nor a
+  count of affected users. The local binutils 2.25 reproduction
+  independently establishes impact. [Bot
+  report](https://lore.kernel.org/linux-perf-
+  users/20260916062233.192271F000FF@smtp.kernel.org/) · [Namhyung’s
+  reply](https://lore.kernel.org/linux-perf-users/aqrT8kgw9ob-
+  ILOj@google.com/)
+- **4.4 Record:** The report arose during review of patch 3/9 in a perf
+  build series. The candidate was submitted separately as a single
+  patch, consistent with the maintainer’s assessment and the successful
+  standalone build. [Separate
+  submission](https://lists.openwall.net/linux-kernel/2026/09/17/376)
+- **4.5 Record:** Direct lore stable-list searches returned HTTP
+  403/503, including a retry. A stable-list mirror returned zero matches
+  for both the exact subject and the header name paired with `stdarg.h`.
+  Wider stable-specific discussion remains **unverified** and carries no
+  weight in the decision.
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `snd_ctl_elem_add()` is the only function
-changed. |
-| 5.2 Callers | The native ioctl handler calls it through
-`snd_ctl_elem_add_user()`. The 32-bit compat handler calls it through
-`snd_ctl_elem_add_compat()`. Both paths copy the caller’s control ID.
-[Native wrapper](/home/sasha/linux-cve/sound/core/control.c:1875) ·
-[Compat wrapper](/home/sasha/linux-cve/sound/core/control_compat.c:378)
-|
-| 5.3 Callees | After validation, `snd_ctl_new()` allocates the control,
-the caller’s ID is copied into it, and `__snd_ctl_add_replace(...,
-CTL_ADD_EXCLUSIVE)` checks and inserts it under `controls_rwsem`.
-Replacement first calls `snd_ctl_remove_user_ctl()`. |
-| 5.4 Reachability | The control-device file operations expose the add
-and replace ioctls. A process with access to the sound card’s control
-device can reach the affected path without a capability check in the
-handler. Both fast and ordinary lookup give a nonzero `numid`
-precedence. [Ioctl dispatch](/home/sasha/linux-
-cve/sound/core/control.c:2031) · [Lookup](/home/sasha/linux-
-cve/sound/core/control.c:843) |
-| 5.5 Similar patterns | The driver-side `snd_ctl_new1()` builds a
-control from identifying fields and leaves numeric-ID assignment to
-registration. The existing userspace replacement path also clears
-`numid`. Both support the proposed placement. [Driver-side
-constructor](/home/sasha/linux-cve/sound/core/control.c:263) |
+- **5.1 Record:** No function changed. The inline definition that needs
+  the include is `fprintf_styled()`. The adjacent
+  `init_disassemble_info_compat()` passes callbacks to binutils
+  according to its detected interface. I used `git grep` and source
+  inspection because semcode was unavailable. [Compatibility
+  wrappers](/home/sasha/linux-cve/tools/include/tools/dis-asm-
+  compat.h:18)
+- **5.2 Record:** `git grep` found four source files including the
+  header. The standalone BPF disassembler, perf’s libbfd BPF disassembly
+  path, and bpftool’s non-JSON libbfd path pass `fprintf_styled` as a
+  callback. Objtool includes the header and passes its own styled
+  callback. [Standalone tool](/home/sasha/linux-
+  cve/tools/bpf/bpf_jit_disasm.c:70) · [perf](/home/sasha/linux-
+  cve/tools/perf/util/libbfd.c:581) · [bpftool](/home/sasha/linux-
+  cve/tools/bpf/bpftool/jit_disasm.c:274) · [objtool](/home/sasha/linux-
+  cve/tools/objtool/disas.c:367)
+- **5.3 Record:** `fprintf_styled()` starts a `va_list`, passes it to
+  `vfprintf()`, ends it, and returns the print result. The compiler must
+  parse the inline body even in the older binutils configuration, where
+  the initialization wrapper discards the styled callback. [Header
+  implementation](/home/sasha/linux-cve/tools/include/tools/dis-asm-
+  compat.h:22)
+- **5.4 Record:** The verified trigger is compiling the userspace
+  target. Its source-level runtime chain is `main()` → `get_asm_insns()`
+  → `init_disassemble_info_compat()`. Compilation fails before
+  execution, so reproducing it requires neither a BPF program nor
+  privileged kernel operations. [Build rule](/home/sasha/linux-
+  cve/tools/bpf/Makefile:76) · [Call site](/home/sasha/linux-
+  cve/tools/bpf/bpf_jit_disasm.c:307)
+- **5.5 Record:** Nearby consumers illustrate the masking effect.
+  Bpftool includes `<stdarg.h>` before the compatibility header. Local
+  perf includes `debug.h` first, and `debug.h` includes `<stdarg.h>`.
+  This accounts for why finding an include site alone does not establish
+  that its build fails. [bpftool includes](/home/sasha/linux-
+  cve/tools/bpf/bpftool/jit_disasm.c:18) · [perf include
+  order](/home/sasha/linux-cve/tools/perf/util/libbfd.c:6) · [perf debug
+  header](/home/sasha/linux-cve/tools/perf/util/debug.h:6)
 
-### Phase 6 — Local applicability
+### Phase 6 — Local-tree applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The local add path still copies the input ID with the
-reset confined to the replacement branch. |
-| 6.2 Backport difficulty | Clean application. The local `control.c`
-blob and the upstream parent blob are both `535ceba294acf`. `git apply
---check --verbose` passed. The exact patched file compiled against the
-checkout’s configured kernel headers. |
-| 6.3 Equivalent fix | The local source retains the faulty behavior. A
-path-limited history search found no equivalent correction, and the
-candidate is not an ancestor of local `HEAD`. |
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
+  `1a0388846138`. The top-level Makefile agrees. The worktree header,
+  `HEAD` header, and candidate parent all have blob ID
+  `70f331e23ed3d0785201dc5a357301a4e0fc38c1`. The buggy input is an
+  exact match. [Kernel version](/home/sasha/linux-cve/Makefile:2)
+- **6.2 Record:** `git apply --check` passed for the actual upstream
+  diff. No context adjustment, dependency, or manual backport is
+  required. All build products and the test copy of the patched header
+  were placed under `/tmp`.
+- **6.3 Record:** Path-limited history and inspection of the local
+  header found no equivalent fix. The unmodified target’s compile
+  failure confirms the omission still matters in this checkout.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** This is shared ALSA control code
-built into `snd` under `CONFIG_SND`. Its scope spans sound-card drivers
-that expose the control interface. [ALSA build rules](/home/sasha/linux-
-cve/sound/core/Makefile:7) |
-| 7.2 Activity | The latest 20 local `sound/core/` commits show active
-maintenance across PCM, jack, timer, and control code. The age of this
-particular defect is established separately by its history. |
+- **7.1 Record:** **PERIPHERAL** for runtime criticality. The changed
+  file is a shared host-tools header consumed by BPF tooling, perf, and
+  objtool. The verified impact is the ability to build a shipped tool.
+  [BPF tool target](/home/sasha/linux-cve/tools/bpf/Makefile:72)
+- **7.2 Record:** A path-limited 20-commit log across the affected tools
+  showed active maintenance, including recent perf include fixes
+  `a0e83689c1f11` and `d37c6484852cc`. The compatibility header itself
+  has had only its creation commit in the local history.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Applications that create userspace ALSA controls,
-and applications that subsequently enumerate or look up controls on the
-affected card. |
-| 8.2 Trigger | An add supplies an unused nonzero numeric ID alongside a
-compound ID that already identifies a control. This is deterministic and
-requires access to the control device. Its frequency in deployed
-applications is unknown. |
-| 8.3 Severity | **MEDIUM.** Enumeration walks the registered controls,
-while lookup by compound ID returns one match. Applications can
-therefore see both entries yet cannot distinguish them by that ID. The
-evidence establishes a userspace-visible correctness failure. It does
-not establish a crash or security impact.
-[Enumeration](/home/sasha/linux-cve/sound/core/control.c:950) ·
-[Control-info lookup](/home/sasha/linux-cve/sound/core/control.c:1219) |
-| 8.4 Trade-off | **Moderate benefit, very low regression risk.** The
-fix restores control identity and the expected `-EBUSY` result. Adds
-with zero `numid` already follow this path, and replacement already
-clears it. |
+- **8.1 Record:** The verified affected population is builders of
+  `tools/bpf/bpf_jit_disasm` using binutils headers that leave the
+  varargs macros undeclared. I verified one such environment using the
+  archived Debian `2.25-5+deb8u1` development headers and matching
+  libraries. [Debian binutils
+  archive](https://archive.debian.org/debian/pool/main/b/binutils/)
+- **8.2 Record:** The trigger was an ordinary Makefile build using GCC
+  16.2 and those dependencies. It failed with the target’s normal
+  warning flags. Replacing only the compatibility header made the build
+  succeed. `readelf -d` confirmed the executable linked to
+  `libopcodes-2.25-system.so` and `libbfd-2.25-system.so`.
+- **8.3 Record:** **MEDIUM**, a complete build failure for the affected
+  tool and configuration. The observed failure occurs during
+  compilation. The reported musl/perf configuration was not
+  independently reproduced.
+- **8.4 Record:** The benefit is restoring a demonstrated failing build.
+  The risk is very low given the single standard include, clean
+  application, and byte-identical output in the passing configuration.
+  The broader prevalence of the failing toolchain combination is
+  unknown.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable rules and decision
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence weighed | **For:** verified local defect, observable
-ioctl behavior, maintainer acceptance, exact preimage, successful
-compilation, and passing focused tests. **Limitations:** field frequency
-is unknown, and no live-device test was performed. |
-| 9.2 Stable rules | **1. Correct and tested — PASS.** Source trace,
-compilation, and focused tests support the change. **2. Real user-
-visible bug — PASS.** Exclusive add can admit a duplicate. **3.
-Important issue — PASS.** Ambiguous control identity is a concrete
-interface failure covered by the local rules’ broader correctness
-criterion. **4. Small and contained — PASS.** One assignment moves
-within one function. **5. No new feature or API — PASS.** **6. Applies
-to this tree — PASS.** [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8) |
-| 9.3 Exceptions | None needed. This qualifies as a functional bug fix.
-|
-| 9.4 Decision | Backport the upstream change as written to v7.3.6. |
+- **9.1 Record:** Evidence for backporting includes the reproduced
+  failure, successful compile and link after the fix, exact local source
+  match, maintainer acknowledgement, and identical output on the newer
+  toolchain. The limiting consideration is the narrow verified
+  population. The musl-specific outcome, affected-user count, and wider
+  stable-list history remain unverified.
+- **9.2 Record:** The six requested criteria pass against the local
+  stable rules. [Local stable-kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
-### Verification
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The include supplies the missing
+macros. Before-and-after builds verified the fix. |
+| Real bug affecting users | PASS | A shipped Makefile target failed to
+compile against released binutils headers. |
+| Important issue | PASS | The affected tool cannot be built. The rules
+explicitly accept build errors. |
+| Small and contained | PASS | One line added to one tools header. |
+| No new feature or API | PASS | Only an include directive changes. |
+| Applies to the local tree | PASS | Exact preimage match, clean apply
+check, and successful patched build. |
 
-- **Phase 1.** Identified the checkout with `git describe HEAD`, `git
-  rev-parse`, and the Makefile. A path-limited subject search located
-  the upstream commit on `origin/master`. `git show` confirmed its body,
-  author, committer, and trailers. The matching local project directory
-  had no `memory/` index.
-- **Phase 2.** `git show --numstat`, the complete diff, and reads of the
-  local add, match, lookup, and insertion functions confirmed the line
-  count, control flow, duplicate error, and kernel ID assignment.
-- **Phase 3.** Targeted `git blame`, historical file reads, and `git
-  show` distinguished the refactor from the subsequent ID-copy fix. `git
-  merge-base --is-ancestor` checked both commits against v4.0, v4.1-rc1,
-  and local `HEAD`. Path-limited file, author, and function-history
-  searches and `MAINTAINERS` established the surrounding changes and
-  maintainer roles.
-- **Phase 4.** Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes and
-  read all three saved messages. Direct web and HTML archive requests
-  failed. The b4/public-inbox interface retrieved the thread and
-  completed the author, bug-description, and stable-list searches.
-- **Phase 5.** Semcode was unavailable. Local source searches traced
-  native and compat dispatch, device registration, both lookup
-  implementations, the exclusive-add guard, and the driver-side
-  constructor.
-- **Phase 6.** Compared the local and upstream-parent blob IDs, checked
-  candidate ancestry, searched local history, and ran `git apply
-  --check`. Built the patched `control.o` in a temporary directory. The
-  tracked ALSA source remained clean.
-- **Phase 7.** Read `sound/core/Makefile`, the `SOUND` maintainer entry,
-  and the latest 20 path-limited `sound/core/` commits.
-- **Phase 8.** Traced control enumeration and lookup. Focused tests
-  exercised the patched function’s opening block, the actual ID matcher,
-  and the exclusive-add guard with stubbed storage. Matching indices
-  returned `-EBUSY`, a distinct index passed the guard, and replacement
-  preserved removal errors. The first harness build used a raw UAPI
-  header and failed. Exporting the checkout’s header resolved it, and
-  the tests passed.
-- **Phase 9.** Compared these results with the checked-out stable rules.
-  End-to-end ioctl behavior on a running patched kernel remains
-  unverified. The environment had no `/dev/snd`.
+- **9.3 Record:** The applicable exception is a **build fix**.
+- **9.4 Record:** The demonstrated build failure and the successful one-
+  line repair justify taking this commit in v7.3.6 as written.
 
 **YES**
 
- sound/core/control.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ tools/include/tools/dis-asm-compat.h | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/sound/core/control.c b/sound/core/control.c
-index 535ceba294acf..42f16d2d0e798 100644
---- a/sound/core/control.c
-+++ b/sound/core/control.c
-@@ -1759,9 +1759,10 @@ static int snd_ctl_elem_add(struct snd_ctl_file *file,
- 	if (strnlen(info->id.name, sizeof(info->id.name)) >= sizeof(info->id.name))
- 		return -EINVAL;
+diff --git a/tools/include/tools/dis-asm-compat.h b/tools/include/tools/dis-asm-compat.h
+index 70f331e23ed3d..1e0586d8451b0 100644
+--- a/tools/include/tools/dis-asm-compat.h
++++ b/tools/include/tools/dis-asm-compat.h
+@@ -2,6 +2,7 @@
+ #ifndef _TOOLS_DIS_ASM_COMPAT_H
+ #define _TOOLS_DIS_ASM_COMPAT_H
  
-+	info->id.numid = 0;
-+
- 	/* Delete a control to replace them if needed. */
- 	if (replace) {
--		info->id.numid = 0;
- 		err = snd_ctl_remove_user_ctl(file, &info->id);
- 		if (err)
- 			return err;
++#include <stdarg.h>
+ #include <stdio.h>
+ #include <dis-asm.h>
+ 
 -- 
 2.53.0
 
