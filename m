@@ -1,60 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873772;
-	b=Kt8Dy3hfmXVLsl06TeVYaCqiY+ohZASq5NIfbPw+YuarZNuT0dYTO05Kci7bCtswuunq
-	 /5ml3YwWgj01nAi0s1MN/auoxJD63ZitlJ/etjKy79L++3YE3012qPgIOvhHcWQZ5hi7o
-	 i3BfmOiicw+BFwLXe3sEYl7mjmdFzmh26ALKag/tNaySc1jTc4K9W+D5FRXjymAZnhJZj
-	 GNbXVQrFMzg6jrI9B4A+0aMAtqCByoc9F/T86w8+C7gMyu4gBJczf13CL8jZsXtMCnBlX
-	 E8FiJ2n8B771t94VSdXg2jcbhQdzwpJMZLCzXz7D/gt3RVx13zl5dmSauz8+VN2GTSw==
+	t=1797873775;
+	b=aIlYg1BwHUbYrlBUgqhAwDvVKvtXtNeWpsQ3FjNRORg3atNwNpvZavhNTPPAxS1cRfAn
+	 StRrJmlakbFETzesWJ0o8o8bhvdYnsz7I8LlKIJYMopM4u/UZuRtAAO2bIKA/YyU1YxUx
+	 l1Fh6xippWNTCJdUpos+T4QbUJT20aEwWEio4PyVq2EghaI2xS3pqbwuZLB5Cr3+v1/Ma
+	 HiPWefAeNqVGD22ajiB1BaZq3HYHx7GsQO2zb2JxmD0Qggm9OzsFRtNWrwpIhOiuEPe8z
+	 gwblsUXcRrkrjg7z7Qj05nCNZme7uOcdMtq45L1jbvlVHS9mRSRamm/oMt7PrS7/OTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873772;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873775;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=dfQ7w/u4nznl4PJa4HOfV4dM7NxVEqVwyOAznFpAvJ4=;
-	b=m0mhcNe3lTXVbauV/w947Zz4Pm8DqjQreK/0/7Mw2wThqwCTKnun1eggx9CNigXgDeM5
-	 NBXMF1jJ7h9UuAPRue+D+GGK12HO6/WMOp3RasBfPwteqh7Wrn4GEII+kbypH7evyAMzi
-	 NHd0c2zJlbKL+LBeAdOOOQTnq5fvUOvCzpT+6ydsA0Y5nyWEkwRKIan4ussHaviUe78ZL
-	 zPXJ7EgEEDmTFfOXjhIfQ/5pX8GxuYhWP7JTvm/C72yFUzZTQKSYdtUX/2k0iTt2+WNfc
-	 tvaDl95lSVZ2m5g9HKolczxXyWSH9Dw/gdAFGuQ6buJGjNezvSVe0spcZo6AVUlA+pw==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=HMBKcb14EnTnHlXSX8uzk+9bR2TVAL2x1/OO50qAiB8=;
+	b=qOJakaz8Kd89SSVarU9Fp8LWPsnpycLxVTTnUjVTrzgh8UavUZFyBDFYU1HXrgc/HCOP
+	 i6dUd8TuzoH4LvxFEL2ubmbn/18FXeTXFdGFtInYn6y6bpF9YTnilgWjNRZdocSVK2lTw
+	 xXcOon4intQkQ5sTfHePFasgugBKmgZ8mC2gkgSee8a4CW4E/HSwuVXYJfUMKW9yU8Cy4
+	 PKFGsrGy4vC10eK//YajmSdD6WM+oQgwBVqgp6DROoKqrcPsPceWR3Y/6IFYJck7ulDSF
+	 DCsmKumJfD042IYvX1JOAk1JR4B6eL7IoZT4t5EPEl6eqRSKqrsulpThFbbiSuJjRZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A2REYcT2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUV3zygz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 913646081B8C;
-	Mon, 21 Dec 2026 17:22:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B1A06081B92;
+	Mon, 21 Dec 2026 17:22:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A2REYcT2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B02F1F008B3;
-	Mon, 21 Dec 2026 17:22:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUV3zygz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34C8A1F000D9;
+	Mon, 21 Dec 2026 17:22:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873772;
-	bh=dfQ7w/u4nznl4PJa4HOfV4dM7NxVEqVwyOAznFpAvJ4=;
+	s=k20260515; t=1797873775;
+	bh=HMBKcb14EnTnHlXSX8uzk+9bR2TVAL2x1/OO50qAiB8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=A2REYcT2o4fX0bSzjlCRiKpdrYInYBj98RqzU5tpy9DJOMyDBr+++f2Pw+PS4gVO6
-	 79AxT7b3rURqnsj6NwYO+tb5+Swl8R0VrpKRM8aFuqIABwJIWuhzG4oszWPtEaVXIw
-	 nVBIsqUj9sX8uf3ZFOlNfHrcQS1b5H0OZhs1Tujrsg4NeaP1bZ0fUoqDVB/P2iLeDS
-	 LxbdDJzgQH7gMY1FUny7HOxgffxVYCDhHT38HbGr24OFYGOjL/rF2hPDKqKXHQS04Y
-	 d/W8o4YnXlRI+o9jXK0FASULETiTc+KlfybjdydB0KzzCzxtFlZXU58XEcPow5Z27t
-	 qPShSQ3rmJZxg==
+	b=WUV3zygzaEsxqvjtCoKh9ODLGeP9OlQg1JToLYgzsHDGPKFFOk/UfcsCXaggOLNL7
+	 rtzuYYWUbc+1eVosD2BnLF1/vTHojCAcMj8j4yD3DU03lCKiHR/SdcPSSUAdfq9UE3
+	 srA8EZ98kl4rtWsvJW1wWI8hm2Kf4nhbcG2lbPXjyNPZ/3ithdfdFNwK5jz32FmKV7
+	 wCW2cZUiT5GW/elbOAe2Xeemy+m8LacIezJo+YDvqaDtsae327EfFxY3kC4tmYxkik
+	 zOaPmHwJMJiD4DbazgrgSJ65oc/yW/aDU7dwVE+K9ofyzvC/USuX8wYW3c9G8b8UmO
+	 YQ8jnfLAA8Pmw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: =?UTF-8?q?Iv=C3=A1n=20Ezequiel=20Rodriguez?= <ivanrwcm25@gmail.com>,
-	Jonathan Corbet <corbet@lwn.net>,
+Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
+	Liviu Dudau <liviu.dudau@arm.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	mic@digikod.net,
-	paul@paul-moore.com,
-	jmorris@namei.org,
-	serge@hallyn.com,
-	linux-security-module@vger.kernel.org,
+	pierre-louis.bossart@linux.intel.com,
+	lgirdwood@gmail.com,
+	peter.ujfalusi@linux.intel.com,
+	yung-chuan.liao@linux.intel.com,
+	ranjani.sridharan@linux.intel.com,
+	daniel.baluta@nxp.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	matthias.bgg@gmail.com,
+	sound-open-firmware@alsa-project.org,
+	alsa-devel@alsa-project.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] docs: landlock: fix ENOMSG condition in create_ruleset kernel-doc
-Date: Mon, 21 Dec 2026 11:53:49 -0500
-Message-ID: <20261221171316.1184659-314-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: SOF: mediatek: mt8186: Use devm_of_reserved_mem_device_init()
+Date: Mon, 21 Dec 2026 11:53:50 -0500
+Message-ID: <20261221171316.1184659-315-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,302 +76,328 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
+From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
 
-[ Upstream commit 2ef355c4e68648b9ba77d39c1b0129d06c0c18a2 ]
+[ Upstream commit 6b006d357f03993da15cfa0f3e618ab09f22a12d ]
 
-The kernel-doc stated ENOMSG applies when handled_access_fs is empty,
-but landlock_create_ruleset() returns ENOMSG only when handled_access_fs,
-handled_access_net, and scoped are all zero.
+Use the devres-managed devm_of_reserved_mem_device_init() to ensure
+the reserved memory region is released on device removal, fixing a
+missing cleanup in the original code.
 
-Signed-off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
-Signed-off-by: Jonathan Corbet <corbet@lwn.net>
-Message-ID: <20260831143125.151360-3-ivanrwcm25@gmail.com>
+Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+Link: https://patch.msgid.link/20260902194712.2003414-11-mukesh.ojha@oss.qualcomm.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `2ef355c4e6864` to the checked-out **v7.3.6** tree. Its
-userspace documentation says an empty filesystem mask causes `ENOMSG`,
-but a valid network-only or scope-only ruleset can succeed. The patch
-corrects that distinction in one line, applies cleanly, and produces the
-expected kernel-doc output. [Current documentation
-comment](/home/sasha/linux-cve/security/landlock/syscalls.c:207) ·
-[Ruleset constructor](/home/sasha/linux-
-cve/security/landlock/ruleset.c:42)
+**Backport `6b006d357f03` to the checked-out Linux v7.3.6 tree.** On the
+MT8186 Corsola and MT8188 Geralt device trees, the SOF driver leaves its
+coherent DMA pool attached after unbind. The next probe of the same
+device can then fail with `-EBUSY`, preventing the audio DSP driver from
+binding again. The one-line fix applies cleanly, uses a helper already
+in v7.3.6, and passed a focused ARM64 build and an isolated lifecycle
+test.
 
-### Phase 1 — Commit message
+### Phase 1 — Commit message forensics
 
-- **1.1 Record:** Subsystem `docs: landlock`. Action `fix`. The stated
-  intent is to correct the `ENOMSG` condition documented for
-  `landlock_create_ruleset()`.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Iván
-  Ezequiel Rodriguez <ivanrwcm25@gmail.com>`, `Signed-off-by: Jonathan
-  Corbet <corbet@lwn.net>`, and `Message-ID:
-  <20260831143125.151360-3-ivanrwcm25@gmail.com>`. There are no
-  reporter, tester, reviewer, acknowledgment, `Fixes`, `Link`, or `Cc`
-  trailers.
-- **1.3 Record:** The author identifies a mismatch between the
-  filesystem-only description and the implementation’s three-field
-  check. The commit body names no affected release, crash, or user
-  incident. The cover letter says the author found the discrepancy while
-  comparing documentation with v7.3-rc1. [Series cover letter](https://l
-  ore.kernel.org/all/20260831143125.151360-1-ivanrwcm25@gmail.com/)
-- **1.4 Record:** This is an explicit documentation bug. The diff
-  contains no hidden runtime fix.
+| Step | Record: |
+|---|---|
+| 1.1 | Subsystem `ASoC: SOF: mediatek: mt8186`. Action verb `Use`. The
+stated intent is to make reserved-memory cleanup automatic on device
+removal. |
+| 1.2 | All four trailers, in order: `Signed-off-by: Mukesh Ojha
+<mukesh.ojha@oss.qualcomm.com>`, `Reviewed-by: Liviu Dudau
+<liviu.dudau@arm.com>`, the `Link` below, and `Signed-off-by: Mark Brown
+<broonie@kernel.org>`. No `Fixes`, `Reported-by`, `Tested-by`, `Acked-
+by`, or stable `Cc` appears. [Commit’s Link trailer](https://patch.msgid
+.link/20260902194712.2003414-11-mukesh.ojha@oss.qualcomm.com) |
+| 1.3 | The author identifies a successful reserved-memory
+initialization with no matching cleanup on removal. The message gives no
+affected version, trace, reproducer, or observed user symptom. The
+`-EBUSY` consequence comes from the local code and test. |
+| 1.4 | This is a resource-lifetime fix. The neutral subject understates
+it, but the body explicitly identifies the missing cleanup. |
 
 ### Phase 2 — Diff analysis
 
-- **2.1 Record:** `security/landlock/syscalls.c` is the only changed
-  file, with one insertion and one deletion. The sole hunk changes the
-  kernel-doc above `SYSCALL_DEFINE3(landlock_create_ruleset)`. It
-  modifies no function body.
-- **2.2 Record:** The old error entry names only `handled_access_fs`.
-  The replacement names `handled_access_fs`, `handled_access_net`, and
-  `scoped` together. It describes ruleset creation after argument
-  validation. Version and errata queries return earlier. [Syscall
-  implementation](/home/sasha/linux-
-  cve/security/landlock/syscalls.c:223)
-- **2.3 Record:** The bug is an incorrect description of a syscall
-  error. The constructor returns `ERR_PTR(-ENOMSG)` when all three masks
-  are zero, and the syscall propagates that error with `PTR_ERR()`.
-  [Constructor check](/home/sasha/linux-
-  cve/security/landlock/ruleset.c:42) · [Error
-  propagation](/home/sasha/linux-cve/security/landlock/syscalls.c:277)
-- **2.4 Record:** The replacement matches the predicate exactly.
-  Comparing kernel-doc output before and after showed only the intended
-  error-entry change. The minor presentation trade-off is that the
-  former field cross-reference becomes plain text.
+| Step | Record: |
+|---|---|
+| 2.1 | One file, one hunk, **+1/−1**. Only `platform_parse_resource()`
+changes. [MT8186 call site](/home/sasha/linux-
+cve/sound/soc/sof/mediatek/mt8186/mt8186.c:52) |
+| 2.2 | Before the change, probe assigns `memory-region` index 0
+directly. Afterward, the managed helper performs the same assignment and
+registers a release callback on the platform device. The subsequent
+index-1 resource lookup and the driver’s error checks are identical.
+[Managed helper](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:804)
+|
+| 2.3 | A successful assignment allocates an `rmem_assigned_device` and
+links it into the OF core’s list. For the coherent pool, it also sets
+`dev->dma_mem`. Release removes the list entry, calls the pool’s release
+operation to clear that pointer, and frees the entry. Without release,
+the next assignment finds `dev->dma_mem` occupied and returns `-EBUSY`.
+The leaked allocation is the assignment record. The board’s physical
+carveout remains reserved by design. [OF assignment and
+release](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:730) · [DMA
+assignment](/home/sasha/linux-cve/kernel/dma/coherent.c:87) · [Pool
+release](/home/sasha/linux-cve/kernel/dma/coherent.c:358) |
+| 2.4 | The fix is surgical. The helper allocates devres before
+assigning the pool, frees that allocation if assignment fails, and
+registers cleanup only on success. Its additional allocation can return
+`-ENOMEM` before any assignment takes place. The existing error message
+still names the old helper, a diagnostic issue raised in review. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** `265885daf3e50` introduced the filesystem-only
-  description in v5.13, when it was accurate. Blame attributes the
-  present line to `2fff00c81d4c3`, which changed its markup. The
-  description became inaccurate in v6.7 when `fff69fb03dde1` allowed
-  network-only rulesets. `21d52e295ad2a` added the third operand,
-  `scope_mask`, in v6.12. Both behavior changes are ancestors of the
-  local `HEAD`.
-- **3.2 Record:** There is no `Fixes` trailer to follow. The introducing
-  changes above were identified from their diffs and release-tag
-  ancestry.
-- **3.3 Record:** The recent file history includes `50492f942c281`, a
-  correction to the same syscall’s flag and return documentation, and
-  `b4540a72be413`, which added ruleset tracepoints. Neither corrected
-  this error entry. The candidate was patch 2 of 7, but its hunk stands
-  alone.
-- **3.4 Record:** The scoped author search found this candidate in its
-  own history and no commit by the author in the local Landlock history
-  searched. `MAINTAINERS` lists Mickaël Salaün for Landlock and Jonathan
-  Corbet for documentation. [Landlock maintainership](/home/sasha/linux-
-  cve/MAINTAINERS:14704) · [Documentation
-  maintainership](/home/sasha/linux-cve/MAINTAINERS:7793)
-- **3.5 Record:** Upstream revert `8fdbd353e6928` deserves weight.
-  Corbet cited an independent fix in the namespace-permissions change
-  `dfec62ac8b246`. Its mainline counterpart, `15dd86021b57a`, adds a
-  **fourth** mask and updates the documentation accordingly. Neither
-  namespace commit is an ancestor of this checkout. The three-field
-  wording is correct here and requires no prerequisite. [Revert](https:/
-  /git.kernel.org/linus/8fdbd353e6928492fdc46c359aabd2bfb7630fba) ·
-  [Namespace change](https://git.kernel.org/linus/15dd86021b57a)
+| Step | Record: |
+|---|---|
+| 3.1 | Blame traces the call to `1f0214a86de87`, “ASoC: SOF: mediatek:
+Add mt8186 hardware support.” The original driver had the initialization
+and a remove callback with no matching release. Ancestry checks place
+the introduction in v5.19, present by v5.19-rc1 and present in this
+checkout. |
+| 3.2 | There is no `Fixes` trailer to follow. I inspected the
+introducing commit identified by blame instead. |
+| 3.3 | `bc163baef5700` changed the index-1 resource lookup.
+`24489150c5d9a` consolidated MediaTek helpers. Neither supplied index-0
+teardown. The candidate was submitted in a series but works
+independently in this tree. |
+| 3.4 | Mukesh Ojha also authored the corresponding MT8195 conversion,
+`3531143e9cec`, and signed off on the OF helper introduction. The local
+ASoC and SOF maintainer entries list Mark Brown as an ASoC maintainer
+and do not list Ojha as a maintainer of this driver.
+[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:25662) |
+| 3.5 | The prerequisite is `b71ace1a003e5`, which introduced
+`devm_of_reserved_mem_device_init()`. It is an ancestor of `HEAD`. Its
+declaration, implementation, and GPL export are present. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing-list research
 
-- **4.1 Record:** `b4 dig` matched the submission by exact patch ID. Its
-  revision search found v1. Corbet accepted the documentation patches
-  and questioned authorship disclosure for the series. The retrieved
-  thread contains no technical objection, NAK, or stable nomination
-  specific to the Landlock change. [Submission](https://lore.kernel.org/
-  all/20260831143125.151360-3-ivanrwcm25@gmail.com/) · [Corbet’s
-  reply](https://lore.kernel.org/all/87mrti70vy.fsf@trenco.lwn.net/)
-- **4.2 Record:** `b4 dig -w` confirmed that Salaün, Corbet, `linux-
-  doc`, and `linux-kernel` were included. The thread contains no review
-  or test acknowledgment from the Landlock maintainer.
-- **4.3 Record:** There is no linked bug report or named affected user.
-  The cover letter documents a source comparison. The number of readers
-  affected is unverified.
-- **4.4 Record:** The other patches concern futex, GPIO, DMA-BUF heaps,
-  VDUSE, and ioctl documentation or behavior. None supplies code or
-  definitions used by this patch. [Series cover letter](https://lore.ker
-  nel.org/all/20260831143125.151360-1-ivanrwcm25@gmail.com/)
-- **4.5 Record:** A stable-list search for Landlock, `ENOMSG`, and
-  `create_ruleset` returned seven messages concerning other changes. I
-  found no stable-specific nomination or objection for this correction.
-  The exact-subject stable query returned HTTP 404, so the search cannot
-  establish that no discussion exists.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the exact patch ID. Revision history showed v1
+patch 38/42 and v2 patch 10/12. The v2 cover letter reports a rebase and
+carried review tags. V2 was the latest matching revision found. Mark
+Brown asked for the error message to be updated. The retrieved MT8186
+discussion contained no technical objection to the cleanup or stable
+nomination. [V2 submission](https://lists.infradead.org/pipermail/linux-
+mediatek/2026-September/112573.html) · [Brown’s
+review](https://lists.infradead.org/pipermail/linux-
+mediatek/2026-September/112643.html) |
+| 4.2 | `b4 dig -w` confirmed inclusion of Brown, Liam Girdwood, the SOF
+maintainers, and the sound, SOF, and MediaTek lists. The committed patch
+carries Dudau’s review trailer. His public v1 reply expressly limited
+his review to three display drivers, and the posted v2 MT8186 patch
+lacks that trailer. I therefore give it no independent weight as
+evidence of MT8186 review or testing. [Dudau’s
+reply](https://lists.infradead.org/pipermail/linux-
+mediatek/2026-July/109417.html) |
+| 4.3 | The commit link leads to the patch submission. I found no
+separate MT8186 incident report, hardware test result, or affected-user
+count. |
+| 4.4 | The other v2 patches convert separate drivers, including the
+MT8186 AFE and MT8195 SOF drivers. None is needed for this call-site
+change. [Series cover
+letter](https://lists.infradead.org/pipermail/linux-
+mediatek/2026-September/112563.html) |
+| 4.5 | The completed stable-list subject search returned no matches.
+Some broader archive queries returned HTTP 403 or 503, so a definitive
+claim about all prior stable discussion is unverified. |
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** No function changes. The documented syscall and the
-  internal constructor of the same name establish whether the text is
-  accurate.
-- **5.2 Record:** The x86-64 syscall table exposes
-  `sys_landlock_create_ruleset` to userspace. The Landlock source search
-  found one direct call to the internal constructor, from that syscall.
-  [Syscall table](/home/sasha/linux-
-  cve/arch/x86/entry/syscalls/syscall_64.tbl:371) · [Constructor
-  call](/home/sasha/linux-cve/security/landlock/syscalls.c:277)
-- **5.3 Record:** The syscall copies and validates the attributes, then
-  passes the three masks to the constructor. The constructor checks for
-  an empty ruleset before allocation. On success the syscall calls
-  `anon_inode_getfd()` to return a descriptor.
-  [Validation](/home/sasha/linux-cve/security/landlock/syscalls.c:239) ·
-  [Descriptor creation](/home/sasha/linux-
-  cve/security/landlock/syscalls.c:296)
-- **5.4 Record:** An ordinary process can reach this creation path with
-  Landlock enabled. A local selftest drops capabilities, supplies only
-  `handled_access_net`, and expects a valid descriptor. A separate test
-  creates a scope-only ruleset. These are concrete counterexamples to
-  the old wording. [Network-only test](/home/sasha/linux-
-  cve/tools/testing/selftests/landlock/base_test.c:656) · [Scope-only
-  test](/home/sasha/linux-
-  cve/tools/testing/selftests/landlock/scoped_signal_test.c:874)
-- **5.5 Record:** Nearby `ENOMSG` checks handle empty access on
-  individual filesystem and network **rules**. They belong to
-  `landlock_add_rule()` and have different predicates. [Filesystem rule
-  check](/home/sasha/linux-cve/security/landlock/syscalls.c:376) ·
-  [Network rule check](/home/sasha/linux-
-  cve/security/landlock/syscalls.c:417)
+| Step | Record: |
+|---|---|
+| 5.1 | The only modified function is the file-local
+`platform_parse_resource()`. |
+| 5.2 | Its sole direct caller in this driver is `mt8186_dsp_probe()`.
+Both the MT8186 and MT8188 descriptors reach that probe because MT8188
+copies the MT8186 operations. [Direct caller](/home/sasha/linux-
+cve/sound/soc/sof/mediatek/mt8186/mt8186.c:203) · [Shared operations and
+device matches](/home/sasha/linux-
+cve/sound/soc/sof/mediatek/mt8186/mt8186.c:504) |
+| 5.3 | The parser assigns the pool, looks up the second region, checks
+DRAM alignment and size, then obtains and maps MMIO resources. Several
+of those later operations can return an error after assignment. The
+caller also has a later `-EPROBE_DEFER` path. [Resource
+parsing](/home/sasha/linux-
+cve/sound/soc/sof/mediatek/mt8186/mt8186.c:58) · [Probe
+deferral](/home/sasha/linux-
+cve/sound/soc/sof/mediatek/mt8186/mt8186.c:270) |
+| 5.4 | The call chain is `sof_of_probe()` → `snd_sof_device_probe()` →
+`sof_probe_continue()` → `sof_init_environment()` → `snd_sof_probe()` →
+`mt8186_dsp_probe()` → `platform_parse_resource()`. Driver core releases
+devres on unbind and when a probe error propagates to it. With optional
+SOF workqueue probing, a later worker error is logged and cleanup occurs
+on eventual unbind. [SOF probe dispatch](/home/sasha/linux-
+cve/sound/soc/sof/core.c:714) · [Driver-core cleanup](/home/sasha/linux-
+cve/drivers/base/dd.c:594) |
+| 5.5 | The local MT8195 SOF driver has the same unmanaged call. The
+i.MX SOF code provides a comparison with an explicit reserved-memory
+release. [MT8195](/home/sasha/linux-
+cve/sound/soc/sof/mediatek/mt8195/mt8195.c:52) ·
+[i.MX](/home/sasha/linux-cve/sound/soc/sof/imx/imx-common.c:335) |
 
-### Phase 6 — Local applicability
+### Phase 6 — Local-tree applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138e`. The local source contains both the stale sentence and
-  the three-mask predicate. The userspace API guide imports this exact
-  syscall comment. [Documentation inclusion](/home/sasha/linux-
-  cve/Documentation/userspace-api/landlock.rst:618)
-- **6.2 Record:** The local file’s Git blob matches the candidate
-  preimage, `1d02d57f4c48c`. `git apply --check --verbose` passed. No
-  backport adjustment is necessary.
-- **6.3 Record:** Inspection of the current comment, constructor, file
-  history, and namespace-change ancestry found no equivalent correction
-  in this tree.
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` reports **v7.3.6**, at `1a0388846138e`. The
+unmanaged call is present at line 52. `mt8186_dsp_remove()` unregisters
+the IPC device, shuts down the DSP, powers off SRAM, and disables
+clocks. It leaves the reserved-memory assignment in place. [Remove
+callback](/home/sasha/linux-
+cve/sound/soc/sof/mediatek/mt8186/mt8186.c:291) |
+| 6.2 | **Clean apply.** The local driver file matches the upstream
+parent blob exactly. `git apply --check --index` succeeded. The patched
+ARM64 driver object compiled against this tree and references the symbol
+defined by the separately compiled OF object. |
+| 6.3 | File history and inspection of the SOF, platform DMA, and
+driver-core teardown paths found no equivalent release for this
+assignment. |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT** — Landlock is a security module with a
-  userspace ABI. This patch affects readers of that ABI documentation.
-  [Landlock Kconfig](/home/sasha/linux-cve/security/landlock/Kconfig:3)
-- **7.2 Record:** The last 20 local Landlock commits show active
-  maintenance, including ruleset validation, tracing, and memory-safety
-  fixes. The history in phase 3 dates this particular documentation
-  error independently of that recent activity.
+| Step | Record: |
+|---|---|
+| 7.1 | **Peripheral, platform-specific.** The change affects the
+MediaTek audio-DSP platform driver under ASoC/SOF. Its scope includes
+both supported DSP compatibles. |
+| 7.2 | The broader SOF subsystem has recent fixes in the checkout. The
+MediaTek directory has lower churn, and the most recent local change to
+this particular file was the July 2025 resource-lookup conversion. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected audience is developers using Landlock,
-  particularly those creating network-only or scope-only policies. The
-  error appears in the generated userspace guide.
-- **8.2 Record:** The discrepancy is visible whenever a reader checks
-  whether zero filesystem access makes an otherwise valid ruleset empty.
-  It requires no timing condition or elevated privilege. Frequency in
-  deployed applications is unverified.
-- **8.3 Record:** **LOW severity.** The documented errno condition is
-  wrong. The reviewed evidence establishes no runtime failure, security
-  bypass, or data loss.
-- **8.4 Record:** The benefit is a precise explanation of which rulesets
-  the syscall accepts. Regression risk is very low because the patch
-  changes one comment line, applies against the exact preimage, and
-  produces the expected documentation.
+| Step | Record: |
+|---|---|
+| 8.1 | Affected systems use `CONFIG_SND_SOC_SOF_MT8186` and a matching
+device. Two concrete in-tree examples are MT8186 Corsola and MT8188
+Geralt. Both enable the DSP and name a non-reusable `shared-dma-pool` as
+its first memory region. [Corsola](/home/sasha/linux-
+cve/arch/arm64/boot/dts/mediatek/mt8186-corsola.dtsi:176) ·
+[Geralt](/home/sasha/linux-
+cve/arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi:195) |
+| 8.2 | A successful assignment followed by unbind, or a later
+synchronous probe failure, leaves the same device vulnerable to failed
+reassignment. This is a lifecycle event, with no timing race required.
+The verified manual bind and unbind interfaces are owner-write-only,
+mode `0200`. Frequency in deployed systems and an unprivileged trigger
+are unverified. [Bus attributes](/home/sasha/linux-
+cve/drivers/base/bus.c:235) |
+| 8.3 | **Medium severity.** The concrete functional failure is loss of
+SOF DSP availability on reprobe. The OF assignment record also remains
+allocated. I found no evidence of a kernel crash, corruption, or
+privilege escalation. |
+| 8.4 | **High benefit for an affected reprobe, low regression risk.**
+One call-site substitution restores a usable device lifecycle. The
+additional allocation and its early `-ENOMEM` return are the principal
+implementation cost. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Final synthesis
 
-- **9.1 Record:** The local predicate, selftest examples, generated
-  guide, and clean application support backporting. The limitations are
-  low severity, no documented user incident, and loss of one field
-  cross-reference. The upstream revert addresses a different constructor
-  signature. Independent runtime testing on v7.3.6 and deployment
-  frequency remain unverified.
-- **9.2 Record:** The six requested criteria are assessed below. The
-  local rules distinguish user-benefiting corrections from trivial
-  edits. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+**9.1 Record:** The technical case rests on a demonstrable failed second
+assignment, two matching board descriptions, a missing release in this
+checkout, an existing helper, and a clean one-line backport. The
+limitations are the narrow trigger, the extra allocation, and the
+absence of an on-board test or field report. The verdict does not depend
+on an inferred crash, a review trailer, or prior stable-list activity.
 
-| Criterion | Result | Evidence |
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | The text matches the local
-predicate. The kernel-doc extraction test passed. |
-| Fixes a real user-facing bug | PASS | The generated guide misdescribes
-valid network-only and scope-only requests. |
-| Fixes a serious runtime issue | FAIL | The demonstrated impact is
-documentation accuracy. |
-| Small and contained | PASS | One replaced comment line in one file. |
-| No new feature or API | PASS | The diff changes no executable code or
-UAPI definition. |
-| Applies to this tree | PASS | Exact preimage match and successful `git
-apply --check`. |
+| Obviously correct and tested | PASS | Inspected acquisition and
+release, cross-compiled both ARM64 objects, and exercised the lifecycle
+in an isolated host test. Hardware execution remains unverified. |
+| Fixes a real user-affecting bug | PASS | A stale pool assignment can
+prevent the DSP driver from binding again. |
+| Important issue | PASS | Loss of the affected device’s functionality
+on reprobe is a concrete, medium-severity failure. |
+| Small and contained | PASS | One replacement line in one driver
+function. |
+| No new feature or API | PASS | Uses an existing exported helper. |
+| Applies to the local tree | PASS | Exact parent-file match, successful
+apply check, and successful focused build. |
 
-- **9.3 Record:** The requested documentation-fix exception applies.
-  This changes the meaning of a published syscall error condition.
-- **9.4 Record:** The correction is worthwhile for v7.3.6 because it
-  accurately documents a supported use of the local ABI and carries very
-  low regression risk.
+**9.3 Record:** No exception category is needed. This qualifies as a
+driver resource-lifetime fix.
+
+**9.4 Record:** The verified reprobe failure and low backport risk
+justify taking the commit unchanged for v7.3.6.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Read the supplied message and `git show` for `2ef355c4e6864`.
-Confirmed the subject, body, author, and three trailers. |
-| 2 | Compared the before/after Git blobs, commit stat, and sole hunk.
-`git diff --check` passed. Ran the checkout’s `scripts/kernel-doc` on
-both versions and compared the output. Only the `ENOMSG` entry changed.
-|
-| 3 | Ran line-limited blame, file- and author-scoped logs, commit
-inspection, and `git merge-base --is-ancestor` against release tags and
-`HEAD`. Confirmed the original wording, both behavioral milestones, and
-absence of the namespace change locally. An initial blame pattern missed
-the split-line signature and was rerun successfully by line number. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the 12-message thread
-and cover letter. Direct web and Atom fetches failed, but b4 retrieved
-the thread and completed the broader archive searches. Exact-subject
-stable and supplemental hash searches returned HTTP 404. |
-| 5 | Semcode was unavailable. Used `git grep` and direct source
-inspection for the syscall entry, constructor caller, mask validation,
-descriptor return, sibling error paths, and selftest examples. An
-initial selftest filename was absent; the scope-only case was located in
-`scoped_signal_test.c`. |
-| 6 | Checked `git describe HEAD`, Makefile version fields, the local
-blob ID, UAPI fields, path-limited history, and `git apply --check
---verbose`. Confirmed v7.3.6 and a clean apply. The initial sandbox
-commands failed because `/tmp` had exhausted its inodes. The checkout
-checks succeeded on retry. |
-| 7 | Read the Landlock and documentation `MAINTAINERS` entries,
-Landlock Kconfig and Makefile, and 20 recent subsystem commits. |
-| 8 | Inspected the empty-ruleset, capability-dropped network-only, and
-scope-only selftests. These were source checks. The running kernel
-differed from the checkout, and no v7.3.6 runtime selftest result is
-claimed. |
-| 9 | Compared the verified behavior, generated output, and
-applicability results with the local stable rules and the requested
-documentation exception. Removed the temporary review files and
-confirmed the reviewed source files were unchanged. |
+- **Phase 1.** Located the exact commit with a path-limited subject
+  search and read `git show --no-patch --format=fuller`. Confirmed the
+  author, committer, complete trailers, and scope of the author’s claim.
+- **Phase 2.** Read the patch with `git show --numstat --patch`, then
+  inspected the local driver, OF assignment list, devres wrapper, and
+  coherent DMA callbacks. Confirmed the single hunk, region index,
+  allocation ordering, release behavior, and `-EBUSY` check.
+- **Phase 3.** Ran line-limited blame, inspected the introducing and
+  helper commits, checked ancestry with `git merge-base --is-ancestor`,
+  and reviewed path-limited file and author history plus `MAINTAINERS`.
+  Confirmed the introduction, prerequisite, sibling conversion, and
+  maintainer roles.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the recovered
+  thread, the v1 review, and the v2 submission and reply from the
+  MediaTek archive. Direct lore access and some searches failed with
+  HTTP 403/503. The completed stable-list search produced no match.
+- **Phase 5.** Semcode was unavailable. Used `git grep` and direct
+  source reads to trace probe, removal, optional workqueue dispatch,
+  driver-core unwind, and sibling implementations. Confirmed that both
+  DSP compatibles use the affected probe.
+- **Phase 6.** Checked the Makefile version, HEAD, driver blob,
+  upstream-parent diff, apply check, and affected-file status. Built
+  `mt8186.o` and `of_reserved_mem.o` from a temporary patched v7.3.6
+  source copy with ARM64 defconfig. `nm` confirmed the driver reference
+  and helper definition. Temporary-space exhaustion and two incomplete
+  source subsets interrupted earlier attempts. The final build completed
+  successfully.
+- **Phase 7.** Reviewed dated, path-limited logs for the target file,
+  MediaTek SOF directory, and broader SOF subsystem. Confirmed the
+  activity assessment.
+- **Phase 8.** Checked both board device trees, Kconfig, DMA pool
+  selection, sysfs permissions, and teardown code. A host-side test
+  exercised the checkout’s OF and DMA functions with mocked device-tree
+  lookup and devres dispatch. The unmanaged second assignment returned
+  `-EBUSY`. Two managed assignment/cleanup cycles succeeded and emptied
+  the assignment list. A simulated devres allocation failure left the
+  device unassigned.
+- **Phase 9.** Compared the evidence against the checkout’s stable
+  rules. **Unverified:** physical-board execution, field incidence, and
+  exhaustive stable-list history. [Local stable kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:9)
 
 **YES**
 
- security/landlock/syscalls.c | 2 +-
+ sound/soc/sof/mediatek/mt8186/mt8186.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/security/landlock/syscalls.c b/security/landlock/syscalls.c
-index b6200ce5b726c..bc43bb64b4dd0 100644
---- a/security/landlock/syscalls.c
-+++ b/security/landlock/syscalls.c
-@@ -204,7 +204,7 @@ const int landlock_abi_version = 11;
-  *   scoped;
-  * - %E2BIG: @attr or @size inconsistencies;
-  * - %EFAULT: @attr or @size inconsistencies;
-- * - %ENOMSG: empty &landlock_ruleset_attr.handled_access_fs.
-+ * - %ENOMSG: empty handled_access_fs, handled_access_net, and scoped fields.
-  *
-  * .. kernel-doc:: include/uapi/linux/landlock.h
-  *     :identifiers: landlock_create_ruleset_flags
+diff --git a/sound/soc/sof/mediatek/mt8186/mt8186.c b/sound/soc/sof/mediatek/mt8186/mt8186.c
+index c1bea967737d5..a5ccee87e684e 100644
+--- a/sound/soc/sof/mediatek/mt8186/mt8186.c
++++ b/sound/soc/sof/mediatek/mt8186/mt8186.c
+@@ -49,7 +49,7 @@ static int platform_parse_resource(struct platform_device *pdev, void *data)
+ 	struct mtk_adsp_chip_info *adsp = data;
+ 	int ret;
+ 
+-	ret = of_reserved_mem_device_init(dev);
++	ret = devm_of_reserved_mem_device_init(dev);
+ 	if (ret) {
+ 		dev_err(dev, "of_reserved_mem_device_init failed\n");
+ 		return ret;
 -- 
 2.53.0
 
