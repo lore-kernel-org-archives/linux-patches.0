@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870070;
-	b=vlMKqhvaVTXkZ6CBoePSP41OvHtMajjQyC8RyiABSijJkCDmpump20DU1jhGlBLBJ+AT
-	 J49cV+IXZoqBii10QYWxugKq0EKTXyPRNF/wNHb4+db1Nd/9yXxuY7ShMhbmFILZs7aIJ
-	 ZivjfmY1Z8fgvMm0y+eRnmIZtLI03KJbwROJob4TLX6D/rRjINrH4SsjNw1sV/DqT4MHh
-	 YUA/ozh8rPcUWfPH2g9LpCxVO4rUJN0a2cFPfrzTdh1T//ZZ6iJBcyxW7reehcncqLKa2
-	 Pv9kJrkgz2NY/zSf7ifXAZvfv39WJtLgHgbcD0YHebK2p86gqqirS+Ln11PdU9K3oHg==
+	t=1797870072;
+	b=OCievqDHpg9hNcVy7s2rlQoA1VT486XyhuoxUqGdkGaGPapyLQHeRcL0PHLNWsBeFepj
+	 DnXvzJK8L8pxrFtH2tGMasDjZE4JSeKHOFIc58DUJwXtcCdSDEP3yy5WLXTWw/ajOObV/
+	 YLH/LSuBcMQy3kxIIwF8PUEyxPtAWwE4Ru86lMA3+3HZijVYJJxsE4V/cfZURDVtMm7oG
+	 xbxree0Cph7uU0zZWhkwT4KY3vzW6g0jaAc8WtL0vG5w+wbPdDHigGIxPrtzPc6w6CSt5
+	 OBMmhZU/6P7kydC7DiDB1139gO7rKgMI/snZgBB20aetXEo+WEWa0cFIxpH6/n172cQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870070;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870072;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zHxcB0azUGfaN73KwlyzK4l1xhTvb3a0Hf0u8n+SEpw=;
-	b=NzW8Ts9FHryLBjwL4G3NLm1x1rpzkkzJT0yPD7O51mZ7Hk8jVobeY614E8xeOTJOpC6B
-	 khiM4gaSXiT7jq2szJbVXddP3wxav3/7SgZFgv5e3Y+iexcPnKTR97t2JYvsddL/QTFQI
-	 dpTiES88KEXMm2HubbAxyDiNLIGjOgtBDO9Ywhr+vV7qYAv0E5G4g9Qhh95B2tOTvC3gw
-	 VP/sUjqb1C8WIMby0FDcCoyfj84oVTO+ma5Nx68LzwIY+CpB6JwFrINLK9k28OXq63+S+
-	 Pu8Qhfduk9fTi31YOazuAxiJzdfX/TOB0kCk+9WwbFaDQ53v3JtQKEIHS/g2A3k6lZQ==
+	bh=PSnBLcJ1gkwHokWdGuV77m9B4CUcnZKvfAbP5J8SM1k=;
+	b=wEdX/Ogx+nZL97R7FqGUkchCZRgbOs/GwekAC1yM4DS7MXoCaGeJVcV16ui64p1WZLeH
+	 n7qz6FjBzc/ZJ+xfWbX41F4JCduVZx7Gnvdp4NMwAmScfSVYQ/BYwDHgGdAnQCrwCQ3pU
+	 zwB4HxwRhFkp9dC8l88O3PJyjL5Ter2YFyEFmnnkRLTRBsUqWiDl0Ws4xHlEp1oCbkMPr
+	 C8pcqoB52kQgftTmMS7YrSJtj6pbMhdh4Bau7qiSzN/6eiXKSysvT2xKNsbhM5QFbfvhX
+	 uLNT3y3nsUypwxo3DRZltEpUPqCI9ETJekzTk2C2bQKViaaxPIm+zq9vvtFiBH4oWTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rgLHtN4o;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wcSzXK0f;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06A36606A31A;
-	Mon, 21 Dec 2026 16:21:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A8BF606A31A;
+	Mon, 21 Dec 2026 16:21:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rgLHtN4o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67B2A1F000DB;
-	Mon, 21 Dec 2026 16:21:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wcSzXK0f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCB6A1F000DB;
+	Mon, 21 Dec 2026 16:21:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870069;
-	bh=zHxcB0azUGfaN73KwlyzK4l1xhTvb3a0Hf0u8n+SEpw=;
+	s=korg; t=1797870072;
+	bh=PSnBLcJ1gkwHokWdGuV77m9B4CUcnZKvfAbP5J8SM1k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rgLHtN4otMoju72p0ItNZaxanovE+tAjJEfvhyHAWhkxxTPOfPtuD77TKfoNbjYI+
-	 ENTAOggrVGQCMmc7w8GWevBN9rhfrRRmY7Re9Pz6KoYZpvDw/rXqCzZUl5Puy6Z8rr
-	 gwt2sfSKTh/YgncwjkSzj7wlLQYGzmP3gmnEA+i4=
+	b=wcSzXK0fvSt+ZWXobTPAhRR/AS83DzH6IckzbY1u0km7LbEZNG10Dwftedea2eAaP
+	 Z+rAsvn9f3GYyhFoVoCNj8VBaVG2TRTrKKrrMtDrAq0OHbs4bhgzGwl4ahpwLRjwm1
+	 4jihhQHY9LxbqUNPNJIukArzM0s0EW6L1ejShAbQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Tianyi Gao <tianyi@cloudflare.com>,
-	Simon Horman <horms@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Chris Mason <mason@kernel.org>,
+	Christoph Hellwig <hch@lst.de>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 289/336] veth: wait for in-flight XDP before unregistering rxq with GRO on
-Date: Mon, 21 Dec 2026 16:53:50 +0100
-Message-ID: <20261221155110.095661130@linuxfoundation.org>
+Subject: [PATCH 6.18 290/336] tcp: fall back to a copy at the folio refcount limit
+Date: Mon, 21 Dec 2026 16:53:51 +0100
+Message-ID: <20261221155110.118296575@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -70,50 +69,60 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tianyi Gao <tianyi@cloudflare.com>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit 41c6ccdec670217047a390d35c2c86289a7cb470 ]
+[ Upstream commit 165445225ae26ecacad0f43845006d4ac35f57ab ]
 
-veth_disable_xdp() clears rq->xdp_prog and then calls
-xdp_rxq_info_unreg(), which sets rxq->dev to NULL. RCU requires a grace
-period between the two steps. A NAPI poll may have loaded the old
-program before it was cleared, and the program still uses rxq->dev. With
-GRO off or the device down, veth_napi_del() calls synchronize_net() in
-between.
+nvme-tcp corrupts data on disk when writing a page that has reached the
+folio refcount limit.
 
-But when GRO is on and the device is up, veth_disable_xdp() skips
-veth_napi_del(), so nothing waits for a grace period. Then a program
-that reads ctx->ingress_ifindex, or calls a helper that uses rxq->dev
-such as bpf_fib_lookup(), dereferences a NULL pointer.
+TCP can't take a reference on such a page, so sendmsg(MSG_SPLICE_PAGES)
+fails with -EFAULT, even though a copy would work. nvme-tcp then gives
+up in the middle of a PDU, and the target takes the next PDUs for the
+rest of the data. Other senders, such as iscsi_tcp and libceph, drop the
+connection.
 
-Call synchronize_net() in that case too.
+skb_splice_from_iter() has no socket to allocate from or wait on, so the
+fix used here is to switch to TCP's existing copy path. Zerocopy TLS
+offload still gets the error, which it needs to limit its own page
+references.
 
-Fixes: d3256efd8e8b ("veth: allow enabling NAPI even without XDP")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/sashiko-outbox-206173@kernel.org/
-Link: https://lore.kernel.org/all/20260917185814.0f944e78@kernel.org/
-Signed-off-by: Tianyi Gao <tianyi@cloudflare.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
-Link: https://patch.msgid.link/20261210185239.38424-1-tianyi@cloudflare.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+nvme-tcp mishandles other send errors the same way, and that needs a
+separate fix.
+
+Found by LLM code inspection, and confirmed with LLM generated
+reproducers on an unmodified kernel. Fixed by LLM, and tested with
+the reproducers and existing kernel selftests.
+
+Fixes: 7cdb6670b716 ("net: skbuff: limit folio refcount when splicing pages into skbs")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Acked-by: Christoph Hellwig <hch@lst.de>
+Link: https://patch.msgid.link/20261211172730.32051-1-mason@kernel.org
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/veth.c | 2 ++
- 1 file changed, 2 insertions(+)
+ net/ipv4/tcp.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-index 5da631449dbde..9bb89936663a4 100644
---- a/drivers/net/veth.c
-+++ b/drivers/net/veth.c
-@@ -1231,6 +1231,8 @@ static void veth_disable_xdp(struct net_device *dev)
- 
- 	if (!netif_running(dev) || !veth_gro_requested(dev))
- 		veth_napi_del(dev);
-+	else
-+		synchronize_net();
- 
- 	veth_disable_xdp_range(dev, 0, dev->real_num_rx_queues, false);
- }
+diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+index 149d91572618f..612aef8b69298 100644
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -1335,6 +1335,14 @@ int tcp_sendmsg_locked(struct sock *sk, struct msghdr *msg, size_t size)
+ 					tcp_mark_push(tp, skb);
+ 					goto new_segment;
+ 				}
++				/* TLS offload needs the error to limit its own
++				 * page references.
++				 */
++				if (err == -EFAULT &&
++				    !(flags & MSG_SENDPAGE_DECRYPTED)) {
++					zc = 0;
++					continue;
++				}
+ 				goto do_error;
+ 			}
+ 			copy = err;
 -- 
 2.53.0
 
