@@ -1,59 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873474;
-	b=Q19xcquBbY/Un5ZtYxrz+O4vy6lTw6+xuMiUiLKlV5f77Xf+lCMBZ1xRT0tdcUS/zxzY
-	 mSepg9tMQsbEJh//MX6s67bKcs33P4GqMiSZM8zPNa3XntDVRoevFEctVY8k8/JbAo+UD
-	 NbI5v/Xjl99AN3YrAJhj6Qam9ApKXZ2SD5HpZWHMzGCG7C+Hk0vfj1z/0npRZhvO19tdq
-	 55kpObLXFykPjweB0ajc8O3C79qxWyx9zY66UWDr4tHS+prLRpiNHN3/Y1cEvmCrA29iW
-	 Q08LWkYyX8Y4+TW/KcaDgNZiT9ECKQj/4BnB4bBj8LXLV5yHo9IYafgnX1IBxMLn+CA==
+	t=1797873476;
+	b=2SZskkj8CRjCqIYlrzX5hMGXcn7ceBYg1Kyh9e8myOX8nHeTlzt9Kij52qK1zbE5YyqT
+	 C6x72CZjL9UqInOR0rPiWN9uRaPYwG3KBubrGyRj8rnXHqAYCsJaio/BukEomRSuo3jGk
+	 lkepVULUK7ktHBtVzGLaOXK6JkYITXDu1831SEWMI7X2sg5UOVE0ek1FPGzL4wWhn3DG2
+	 aMRHJ3F+skuMnyH06iGdur1smhRSkkqtkAPekvEZwvByVMW/HHY7EE5P53xwOhQ15HLKm
+	 g9G8XPTYE+atSbekWw8+VQrL3Co+KQy1rgEeVpRNPQ6s/oWwOPDWq1qt38lSWF0+2yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873474;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873476;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=rpgowM+Ytu0Vmv01MMKwDFhahRVfxQieZ/IEUU8DNwM=;
-	b=JZfhvaiNH8fduOl0j5W5/iRuYGGCAtGFIpSIrA4o63ssWMZxh8JJmzyvVkqkJrmig/wR
-	 VtDYwLtv2NLw5znUp8jqDlen+khLfb5ruhW9zv4hIOxKZpAFGDN+BXblv8pO9UU8REmxn
-	 c6+t/Ap/hE1VVsYo9l8kWiJcyxccKc2UjTfZz77gRnUykwW/TuhbmqMqtpvR5WeexX4gu
-	 U0cxJkfcWJ0ETbyx7i3SGldyV9AIQig7LGw2ERr/i8ZP1cJYDnbDKU9eXAsd78yNpZy9+
-	 0VZi/+9ujZYDTj3LaG7R1TLxgW8sYgprjuxX/BpctVu4XeLQrmCdfDIZa/jpKoULkxw==
+	bh=9zKLZbrS0HT51QHed1EeYvIkyGdhRMdo/XqZH/O+bEk=;
+	b=CVFa/h2RkygObccRbhE2s46TxzYs+WszbNSGIDbtxGecHu+MR1yTo5pWTDB6uxKHigSP
+	 gnlsiSHfyzJSifZTk1ARdpzDkQKvKVQ/V8n2BZisOgpEVY4fBANGd+AkYA3gyDL0m5LIk
+	 qIUzl/MDJhEKW+J6OMmamvAL4iencaeM+/mDbjHjMmkLuU7d9cYDR3USX08HpGfbyHlpd
+	 rwrfWa2TaBXzoR/5u9PywRF+rNoTGPLJwn4EHVpInl6qgGZbQV5u/wivYhAbQgLfzbEXu
+	 5n42pk09KXzn1JHcApji1RoLrjOBbR10Gdsm8z8T2eQ3c+Z6lxrMwivO+lqd/qKp+Hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CR23m3RQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aaM+4tS6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0402B6081B87;
-	Mon, 21 Dec 2026 17:17:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6720260839F8;
+	Mon, 21 Dec 2026 17:17:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CR23m3RQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B69801F000D9;
-	Mon, 21 Dec 2026 17:17:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aaM+4tS6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CC1A1F008B5;
+	Mon, 21 Dec 2026 17:17:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873473;
-	bh=rpgowM+Ytu0Vmv01MMKwDFhahRVfxQieZ/IEUU8DNwM=;
+	s=k20260515; t=1797873476;
+	bh=9zKLZbrS0HT51QHed1EeYvIkyGdhRMdo/XqZH/O+bEk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CR23m3RQQHdkbgHcVkFu1kQDf2YfgJNm7vX+FrByg8Lfml0EVBeTJo3BI0LpRRHxs
-	 Gp3WUM3o0hYlqcUfAl2AukA2CechuXezt70xO+2JKxlAXqCjdFgy6mchOZFMCRIWem
-	 aT7tMBIXVjNKJwDM92bFalPGSIe2JOegfYfdWnm3xyCBDCH5jfZGygyVDURnooKd+I
-	 NLmqXXd9dxqbkYS1eMo05ydx940CMj2CKUm62VAdpBQmuuAiX0/PkTSW2tc/aiufNM
-	 cA/d7s+Rq7C+eFXf5hdItk3ZmMdF42XkVXHoY1sPYGEJWw3V4+/5O6iWk+fTYo2eOI
-	 l969cUBrJRilw==
+	b=aaM+4tS61hxNxMc5PCJOnmEtWfOkap6MEhanCdoVvVVpOJ7oI2d/iROuzXntL78b3
+	 Baf6T8LuTxxLAO4M5phiySUEGERfKOMcv28KPQPmKZTn3K8f8GqBKCcgGostIOHSl3
+	 E1QjEbo3tFj05p9aSDn3Q5WGtEG/tSEMBfDm9zdH7/cIfX1+RM9RIGIK/LsTHQE18J
+	 vmN6oQnqfKyH24SsvCJiJxQ00JbbxKoJoDvrNZ/C5t6oJcM9KqFlEoWQGXx3zgzyKr
+	 huSOAOdbFPF1VIDda8QUhxr4bkvjCGOxeogI2levuDzZJgLWDPgi+lkr0hw1qihOjk
+	 nP8WDKLk0/sSw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Michal Pecio <michal.pecio@gmail.com>,
-	Pedro Fonseca <pedro@fonseca.com.pt>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: Ranjan Kumar <ranjan.kumar@broadcom.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Chandrakanth Patil <chandrakanth.patil@broadcom.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	mathias.nyman@intel.com,
-	linux-usb@vger.kernel.org,
+	sathya.prakash@broadcom.com,
+	kashyap.desai@broadcom.com,
+	sumit.saxena@broadcom.com,
+	sreekanth.reddy@broadcom.com,
+	jejb@linux.ibm.com,
+	martin.petersen@oracle.com,
+	mpi3mr-linuxdrv.pdl@broadcom.com,
+	linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] usb: xhci: Unlock for command abort polling
-Date: Mon, 21 Dec 2026 11:51:03 -0500
-Message-ID: <20261221171316.1184659-148-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] scsi: mpi3mr: Fix NVMe page size caching for non-operational devices
+Date: Mon, 21 Dec 2026 11:51:04 -0500
+Message-ID: <20261221171316.1184659-149-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,351 +78,421 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Michal Pecio <michal.pecio@gmail.com>
+From: Ranjan Kumar <ranjan.kumar@broadcom.com>
 
-[ Upstream commit bbb013bc73bd32d95d2aa3f130db323336759c2a ]
+[ Upstream commit fb8b6139770a5dee8ace9e605b5c3d11861506c8 ]
 
-xhci_abort_cmd_ring() requests abort, waits for the CRR bit to clear,
-drops xhci->lock and waits for the Command Ring Stopped event.
+For NVMe devices in an error state, the cached PCIe page size remains
+unset. This causes management IOCTL validation to fail, preventing requests
+from reaching firmware and returning incorrect errors to
+userspace. Populate the page size attribute irrespective of device access
+status so firmware can process IOCTLs and report appropriate errors.
 
-The CRR wait timeout is 5 seconds as suggested by xHCI 4.6.1.2, which
-means that if the xHC fails to complete the operation at all, we poll
-with the lock held and IRQs disabled for several seconds. If any other
-CPU tries to acquire the lock, it will spin likewise. IRQs get delays,
-drivers log errors, tasks freeze, it's a mess.
+Additionally, harden the device initialization path against invalid
+firmware data for non-operational devices:
 
-So drop the lock earlier, before waiting for the CRR bit. It should be
-safe - the sole caller sets cmd_ring_state to CMD_RING_STATE_ABORTED
-before calling us, which will prevent others from ringing the command
-doorbell and interfering with the abort. Queuing new commands during
-this time poses no danger, and if the command we try to abort actually
-completes concurrently, existing code already needs to deal with this.
-And in my testing it does - it's trivial to trigger this on ASM1042,
-where Address Device can't be aborted, but it completes as soon as the
-offending device is unplugged, including during abort attempt.
+ 1. Add bounds checking for page_size, falling back to 4096 bytes (shift
+    exponent 12) to prevent undefined shift behavior and kernel panics.
+    The minimum valid NVMe page size shift is 12 and maximum is 27.
 
-Note that the lock still covers reinit_completion(), so it won't race
-with complete() being called by the event handler. And works are not
-reentrant, so another timeout can't expire while the lock is dropped.
-We will configure timeout anew when restarting the ring.
+ 2. Initialize reset_to and abort_to timeouts with default values to
+    prevent IOCTLs from failing instantly. To avoid race conditions where
+    concurrent readers might observe these default timeouts before they are
+    updated with firmware values, use local variables to compute the final
+    values before writing them to the device structure.
 
-One other difference is that now we also drop the lock if abort fails.
-This too should be harmless. Commands queued during this time will be
-released like any other pending commands. If the aborted command does
-complete before we regain the lock, it's a waste, but not regression.
+ 3. Read the firmware-provided page size once into a local variable before
+    validating and using it, since it lives in memory the device can also
+    write to. Using it directly in both the check and the assignment
+    allowed the two to observe different values.
 
-Reported-by: Pedro Fonseca <pedro@fonseca.com.pt>
-Link: https://lore.kernel.org/linux-usb/16f65081-5a3c-4c30-9811-9017796a3373@fonseca.com.pt/
-Signed-off-by: Michal Pecio <michal.pecio@gmail.com>
-Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
-Link: https://patch.msgid.link/20261009151624.618967-3-mathias.nyman@linux.intel.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/20260626114109.43685-1-ranjan.kumar@broadcom.com?part=4
+Closes: https://sashiko.dev/#/patchset/20260708183305.244485-1-ranjan.kumar@broadcom.com?part=4
+Closes: https://sashiko.dev/#/patchset/20260724102505.115136-1-ranjan.kumar@broadcom.com?part=4
+Closes: https://sashiko.dev/#/patchset/20260805110634.346670-1-ranjan.kumar@broadcom.com?part=4
+Co-developed-by: Chandrakanth Patil <chandrakanth.patil@broadcom.com>
+Signed-off-by: Chandrakanth Patil <chandrakanth.patil@broadcom.com>
+Signed-off-by: Ranjan Kumar <ranjan.kumar@broadcom.com>
+Link: https://patch.msgid.link/20260916082705.44712-5-ranjan.kumar@broadcom.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# usb: xhci: Unlock for command abort polling (mainline bbb013bc73bd3),
-checked against v7.3.6
+I recommend backporting `fb8b6139770a` to the checked-out **Linux
+v7.3.6** tree (`1a0388846138`). The strongest reason is error recovery.
+A newly discovered PCIe target in an error state can retain a zero task-
+management timeout. The driver uses that value for its completion wait
+and can reset the controller before the target has had time to respond.
+The patch also bounds a firmware value used in two kernel shifts. It
+applies cleanly, the patched driver compiles, and an isolated test
+passed all 16,777,216 cache-value cases exercised.
 
-**Verdict: backport to this tree.** It fixes a hard lockup that a user
-hit twice, caused by a 5-second busy-wait with a spinlock held and IRQs
-off. The change is 12 lines added and 10 removed in one function, it
-applies cleanly, and every function involved is byte-identical to the
-upstream pre-image.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
+- **1.1 Record:** `scsi: mpi3mr:` · `Fix` · Cache the NVMe page size
+  correctly for non-operational devices.
+- **1.2 Record:** `Reported-by: Sashiko <sashiko-bot@kernel.org>`. Four
+  `Closes:` trailers identify automated reviews of successive revisions.
+  [June 26 report](https://sashiko.dev/#/patchset/20260626114109.43685-
+  1-ranjan.kumar@broadcom.com?part=4) · [July 8 report](https://sashiko.
+  dev/#/patchset/20260708183305.244485-1-
+  ranjan.kumar@broadcom.com?part=4) · [July 24 report](https://sashiko.d
+  ev/#/patchset/20260724102505.115136-1-
+  ranjan.kumar@broadcom.com?part=4) · [August 5 report](https://sashiko.
+  dev/#/patchset/20260805110634.346670-1-
+  ranjan.kumar@broadcom.com?part=4)
+- **1.2 Record, remaining trailers:** `Co-developed-by:` and `Signed-
+  off-by:` Chandrakanth Patil `<chandrakanth.patil@broadcom.com>`.
+  Additional `Signed-off-by:` trailers name Ranjan Kumar
+  `<ranjan.kumar@broadcom.com>` and Martin K. Petersen (Oracle)
+  `<mkp@kernel.org>`. The sole `Link:` identifies the submission. No
+  `Fixes:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`, or stable `Cc:`
+  appears. [Original submission](https://patch.msgid.link/20260916082705
+  .44712-5-ranjan.kumar@broadcom.com)
+- **1.3 Record:** The author reports premature management IOCTL failure,
+  invalid shifts, and immediate timeouts. One detail matters for this
+  tree. The error-state branch **writes exponent 12**, so it can cache
+  the wrong page size, but that assignment cannot itself trigger the PRP
+  builder’s zero-size check. The operational branch accepts the firmware
+  byte unchecked. The message gives no affected release, crash trace, or
+  hardware reproduction. [Local cache assignments](/home/sasha/linux-
+  cve/drivers/scsi/mpi3mr/mpi3mr_os.c:1373) · [PRP
+  validation](/home/sasha/linux-
+  cve/drivers/scsi/mpi3mr/mpi3mr_app.c:2079)
+- **1.4 Record:** This is an explicit bug fix. The timeout correction
+  has independent stable value even with the discrepancy in the page-
+  size description.
 
-- **1.1 Subject.** Record: subsystem is `usb: xhci:`. Action verb is
-  "Unlock". It claims to drop `xhci->lock` before the command-abort CRR
-  polling, so the driver no longer spins for up to 5 s with IRQs
-  disabled.
-- **1.2 Tags.** Record:
-  - Reported-by: Pedro Fonseca (a real user).
-  - Link: to the lore bug report.
-  - Signed-off-by: Michal Pecio (author), Mathias Nyman (xHCI
-    maintainer), Greg Kroah-Hartman.
-  - Link: to the patch.msgid of v2 02/11 in Mathias's usb-next series.
-  - No Fixes:, no Cc: stable, no Tested-by: or Reviewed-by:.
-- **1.3 Body.** Record:
-  - Bug: if the xHC never clears CRR after an abort request,
-    `xhci_handshake()` polls for 5 s while holding `xhci->lock` with
-    IRQs disabled. Other CPUs spin on the lock, including from hard IRQ.
-  - Symptom, in the author's words: "IRQs get delays, drivers log
-    errors, tasks freeze, it's a mess".
-  - The author argues the change is safe: `cmd_ring_state` is ABORTED,
-    so nobody else can ring the doorbell; `reinit_completion()` stays
-    under the lock; the delayed work cannot re-enter.
-- **1.4 Hidden fix?** Record: this is plainly a fix. The reporter got
-  NMI watchdog hard-LOCKUP splats.
+### Phase 2 — Diff
 
-## Phase 2: Diff analysis
+- **2.1 Record:** `mpi3mr.h` adds one line. `mpi3mr_os.c` adds 16 and
+  removes eight. Total **+17/−8**, confined to one driver and one
+  function, `mpi3mr_update_tgtdev()`.
+- **2.2 Record:** The header adds the maximum exponent, 27. The PCIe
+  branch takes one `READ_ONCE()` sample for validation and assignment,
+  accepts 12–27 for either access status, and otherwise uses 12. Both
+  timeouts start at 60 seconds. For an operational target, each becomes
+  the greater of 60 and its firmware value. The function then writes
+  each final value once. The existing maximum-transfer-size policy is
+  preserved.
+- **2.3 Record:** Three defects are visible in the old code. An error-
+  state target loses a valid non-default page size. An operational
+  target can supply an out-of-range shift count. A newly allocated
+  error-state target can retain zero reset and abort timeouts because
+  allocation zeroes the structure and that branch skips both
+  assignments. [Target allocation](/home/sasha/linux-
+  cve/drivers/scsi/mpi3mr/mpi3mr_os.c:676) · [PCIe
+  initialization](/home/sasha/linux-
+  cve/drivers/scsi/mpi3mr/mpi3mr_os.c:1363)
+- **2.4 Record:** The bounds agree with the kernel’s four-bit NVMe page-
+  size encoding and base exponent of 12. The change adds no lock,
+  allocation, or ABI. One behavior change merits attention: when a
+  previously operational target enters an error state, a cached timeout
+  above 60 seconds becomes 60 seconds. [NVMe capability
+  fields](/home/sasha/linux-cve/include/linux/nvme.h:170) · [NVMe
+  exponent calculation](/home/sasha/linux-
+  cve/drivers/nvme/host/core.c:2792)
 
-- **2.1 Scope.** Record: one file (`drivers/usb/host/xhci-ring.c`), one
-  function (`xhci_abort_cmd_ring()`), +12/-10. A surgical single-
-  function fix.
-- **2.2 Behaviour.** Record:
-  - Before: write CMD_RING_ABORT, then `xhci_handshake()` up to 5 s with
-    the lock held and IRQs off. On failure, halt and `hc_died` under the
-    lock. On success, unlock, wait up to 2 s for completion, relock.
-  - After: the unlock moves to just before `xhci_handshake()`. The
-    completion wait runs only if the handshake succeeded. The lock is
-    re-taken once, and then the failure path (halt + `hc_died`) or the
-    success path (cleanup or restart the ring) runs under it.
-- **2.3 Bug class.** Record: synchronization. The lock was held across a
-  long atomic busy-wait, which produces hard lockups on other CPUs
-  spinning in `xhci_irq`.
-- **2.4 Quality.** Record:
-  - The result is correct by inspection. `completed` is only read on the
-    `ret >= 0` path, where it is always set.
-  - The new unlocked window is the same kind of window that already
-    existed for the 2 s `wait_for_completion_timeout()` since
-    1c111b6c3844a (v4.10).
-  - The doorbell is gated by `xhci_ring_cmd_db()` checking
-    `CMD_RING_STATE_RUNNING`.
-  - `xhci_hc_died()` returns early if DYING is already set, so a
-    concurrent death is harmless.
-  - Risk is low.
+### Phase 3 — Git history
 
-## Phase 3: Git history
+- **3.1 Record:** Blame attributes the fixed exponent, unchecked
+  firmware assignment, and status-gated timeout writes to
+  `8e653455547a`, “Add support for PCIe device event handling.” It first
+  appeared in **v5.14**. `4f08b9637f63` subsequently introduced the
+  60-second minimum inside the successful-status branch. The PRP
+  consumer dates to `7dbd0dd8cde3`, first present in **v5.19**. All
+  three are ancestors of local `HEAD`.
+- **3.2 Record:** There is no `Fixes:` target. The introducing commits
+  above were identified from the affected lines and checked by ancestry.
+- **3.3 Record:** Recent local history includes target-refresh lifetime
+  fix `139f57343b3d` and event-data bounds fix `08224d19be87`. The
+  candidate was patch 4 of 10. The preceding patches concern shutdown,
+  MPI header updates, and timestamp synchronization.
+- **3.4 Record:** Ranjan Kumar is a regular contributor to this driver.
+  The local author history includes controller reset handling, queue-
+  full tracking, and firmware fault reporting. The driver’s maintainer
+  entry lists Sathya Prakash Veerichetty, Kashyap Desai, Sumit Saxena,
+  and Sreekanth Reddy. [Maintainer entry](/home/sasha/linux-
+  cve/MAINTAINERS:5514)
+- **3.5 Record:** No companion patch is required. The fields, timeout
+  constant, and read primitive are available locally. Applying and
+  compiling patch 4 alone verified that conclusion. A function-name
+  history search also found `62e528b80d6b`, which changes a SCSI-host
+  guard elsewhere in the function.
 
-- **3.1 Blame.** Record: the handshake-with-lock-held lines come from
-  b92cc66c047ff7 (2012), d9f11ba9f107aa (2017) and 7aed15379db9c
-  (v6.16-rc5, a revert that restored `xhci_handshake`). The lock drop
-  around the completion wait comes from 1c111b6c3844a (v4.10-rc3). The
-  bug has existed for many years and is present in 7.3.6.
-- **3.2 Fixes: tag.** Record: none. Not applicable.
-- **3.3 Related changes.** Record:
-  - The commit is patch 02/11 of Mathias's "xhci features and fixes for
-    usb-next" v2. Siblings include 24d2a690fb83c and 535faefca4029.
-  - None of the siblings touches `xhci_abort_cmd_ring()`, so the patch
-    stands alone.
-  - `git apply --check` on v7.3.6 succeeds.
-- **3.4 Author.** Record: Michal Pecio has 46 commits under
-  `drivers/usb/host` in mainline and is a regular xHCI contributor. The
-  maintainer, Mathias Nyman, applied the patch.
-- **3.5 Dependencies.** Record: none. `xhci_abort_cmd_ring`,
-  `xhci_handle_command_timeout`, `xhci_handle_stopped_cmd_ring`,
-  `handle_cmd_completion`, `queue_command` and `xhci_handshake` are all
-  byte-identical between HEAD and bbb013bc73bd3~1.
+### Phase 4 — Mailing-list evidence
 
-## Phase 4: Mailing list
+- **4.1 Record:** `b4 dig -c fb8b6139770a` matched **v5 04/10** by exact
+  patch ID. Its `-a` search mixed in unrelated older series with similar
+  subjects, so I verified v1 through v5 against the dated thread mboxes.
+  The patch-specific feedback progressed from unchecked shifts in v1, to
+  zero timeouts in v2, to intermediate timeout writes and an
+  insufficient lower bound in v3, to a double fetch in v4. The committed
+  v5 addresses all four reviews. It was the latest revision found. The
+  retrieved v5 thread contained no NAK or stable nomination. [v5
+  patch](https://lore.kernel.org/linux-
+  scsi/20260916082705.44712-5-ranjan.kumar@broadcom.com/) · [Series
+  revision history](https://lore.kernel.org/linux-
+  scsi/20260916082705.44712-1-ranjan.kumar@broadcom.com/)
+- **4.2 Record:** `b4 dig -w` identified `linux-scsi`, SCSI maintainer
+  Martin Petersen, MPI3 maintainer Sathya Prakash, Chandrakanth Patil,
+  Ranjan Kumar, `vishakhavc@google.com`, `ipylypiv@google.com`, and
+  Sashiko. Petersen signed off the commit. The recipient list
+  establishes who received it, while the four Sashiko replies document
+  the substantive review.
+- **4.3 Record:** Sashiko reported a possible divide-by-zero panic and
+  unnecessary controller reset during code review. The four links
+  concern revisions of the same patch. They establish neither four
+  affected users nor a hardware incident. I found no field-failure
+  count. [Page-size review](https://lore.kernel.org/linux-
+  scsi/20260626120727.3CD5B1F000E9@smtp.kernel.org/) · [Timeout
+  review](https://lore.kernel.org/linux-
+  scsi/20260708191824.5C5AC1F00A3A@smtp.kernel.org/)
+- **4.4 Record:** The cover letter identifies the other nine patches and
+  records patch 4’s revisions separately. Its position in the series
+  introduces no build or application dependency. [Cover
+  letter](https://lore.kernel.org/linux-
+  scsi/20260916082705.44712-1-ranjan.kumar@broadcom.com/)
+- **4.5 Record:** No stable-specific discussion was found. Direct lore
+  stable searches returned HTTP 403, and a secondary stable-list archive
+  returned no title match. Stable-list history therefore remains
+  incomplete and carries no weight in the verdict.
 
-- **4.1 Discussion.** Record:
-  - `b4 dig` traced v1 (2026-08-24, standalone patch) to v2 02/11
-    (2026-10-09, in Mathias's pull).
-  - Michal pinged on 2026-10-02 ("worked for me… solves an annoying
-    bug"). Mathias replied that he had added it to for-usb-next.
-  - The sashiko-bot review raised one Medium point: the 5 s wait is
-    still an atomic busy-wait (`readl_poll_timeout_atomic`). Michal
-    answered that it is still an improvement and that converting it is
-    out of scope. This is not a regression, because the same spin
-    happened before with IRQs off.
-  - No NAKs.
-- **4.2 Reviewers.** Record: Mathias Nyman, Greg KH and linux-usb were
-  on the thread.
-- **4.3 Bug report.** Record:
-  - Pedro Fonseca's report, "xhci: hard lockup on ASM2142 when Address
-    Device command times out", on Fedora 7.1.8.
-  - Two occurrences in three days. Both times the NMI watchdog reported
-    "Watchdog detected hard LOCKUP".
-  - One trace caught the lock holder (kworker in `xhci_handshake` ←
-    `xhci_abort_cmd_ring` ← `xhci_handle_command_timeout`). The other
-    caught a CPU spinning in `native_queued_spin_lock_slowpath` from
-    `xhci_irq` in hard IRQ context.
-  - USB input was lost and the machine was power-cycled.
-  - Michal called it "a known bug when command abort fails", and said in
-    the cover note it "has been annoying me and various others for
-    years".
-- **4.4 Series.** Record: the other patches in the series are unrelated
-  and not required.
-- **4.5 Stable discussion.** Record: none found. The commit is not in
-  `~/stable-queue`. The `lei` search timed out after 90 s, but the
-  partial results it returned had no stable-specific discussion of this
-  patch.
+### Phase 5 — Code semantics
 
-## Phase 5: Semantic analysis
+- **5.1 Record:** `mpi3mr_update_tgtdev()` is the only modified
+  function. Only its PCIe device-form branch changes.
+- **5.2 Record:** There are three local call sites in two functions.
+  `mpi3mr_create_tgtdev()` updates either an existing target or a new
+  target during the device-added event top half.
+  `mpi3mr_devinfochg_evt_bh()` updates an existing target from the
+  firmware-event worker. The add path reads the firmware reply directly.
+  The information-change worker reads copied event data. [Creation
+  paths](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_os.c:2346) ·
+  [Change-event path](/home/sasha/linux-
+  cve/drivers/scsi/mpi3mr/mpi3mr_os.c:1550) · [Event-data
+  copy](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_os.c:3279)
+- **5.3 Record:** The changed block computes and stores target
+  attributes. Downstream, `mpi3mr_configure_nvme_dev()` shifts by `pgsz`
+  for the queue boundary mask. `mpi3mr_build_nvme_prp()` shifts by it
+  for page sizing, checks the result against the driver’s 8 KiB IOCTL
+  segment size, and uses it for alignment and PRP entries. A PRP
+  construction failure becomes `-ENOMEM` before firmware submission.
+  **Even after the fix, a page larger than 8 KiB fails that existing PRP
+  limit.** [Queue limits](/home/sasha/linux-
+  cve/drivers/scsi/mpi3mr/mpi3mr_os.c:1037) · [PRP size
+  checks](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_app.c:2087) ·
+  [BSG error mapping](/home/sasha/linux-
+  cve/drivers/scsi/mpi3mr/mpi3mr_app.c:2705)
+- **5.4 Record:** A management `SG_IO` request reaches
+  `mpi3mr_bsg_request()` → `mpi3mr_bsg_process_mpt_cmds()` → the PRP
+  builder for PRP-formatted NVMe requests. Transport BSG requires
+  `CAP_SYS_RAWIO`. Separately, SCSI error handlers and BSG timeout
+  recovery call `mpi3mr_issue_tm()`. That function posts the task-
+  management request, waits `timeout * HZ`, and can call
+  `mpi3mr_soft_reset_handler()` if completion is still pending. This
+  verifies the consequence of a zero cached timeout. The original BSG
+  command has its own timeout. [BSG permission check](/home/sasha/linux-
+  cve/block/bsg-lib.c:43) · [BSG recovery](/home/sasha/linux-
+  cve/drivers/scsi/mpi3mr/mpi3mr_app.c:2822) · [Task-management wait and
+  reset](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_os.c:4115)
+- **5.5 Record:** The sibling virtual-disk branch already floors both
+  timeouts at the internal command timeout. The NVMe queue-limit
+  consumer substitutes exponent 12 for zero, but has no upper-bound
+  check. Validating the cached value protects both shift consumers.
+  [Virtual-disk initialization](/home/sasha/linux-
+  cve/drivers/scsi/mpi3mr/mpi3mr_os.c:1420)
 
-- **5.1 Functions.** Record: only `xhci_abort_cmd_ring()` changes.
-- **5.2 Callers.** Record: the only caller is
-  `xhci_handle_command_timeout()`, the `cmd_timer` delayed work. It sets
-  `CMD_RING_STATE_ABORTED` before the call.
-- **5.3 Callees.** Record: `xhci_handshake()`
-  (`readl_poll_timeout_atomic`, 1 µs step, 5 s timeout),
-  `wait_for_completion_timeout()`, `xhci_halt()`, `xhci_hc_died()`,
-  `xhci_cleanup_command_queue()` and `xhci_handle_stopped_cmd_ring()`.
-- **5.4 Reachability.** Record:
-  - Any xHCI command timeout on a running ring triggers the path. The
-    reported case is an Address Device during fast plug/unplug behind a
-    hub.
-  - A user with physical access can trigger it, and so can flaky devices
-    or firmware.
-  - Code that may run concurrently in the now-unlocked window is the
-    event handler (`complete_all`, normal completion), `queue_command`
-    (which only appends, because the doorbell is blocked) and `hc_died`
-    (idempotent). All of these could already run during the existing 2 s
-    window.
-- **5.5 Similar patterns.** Record: other `xhci_handshake()` callers are
-  still atomic. Michal noted this and it is out of scope.
+### Phase 6 — Local applicability
 
-## Phase 6: Local tree
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`; the Makefile
+  independently reports 7.3.6. Both original defects are present in the
+  checked-out source. [Local Makefile](/home/sasha/linux-cve/Makefile:2)
+- **6.2 Record:** `git apply --check --verbose` accepted both hunks, at
+  offsets −1 and +14. No edit was needed. A temporary patched copy built
+  successfully as the combined `mpi3mr.o` against the checkout’s
+  prepared kernel headers.
+- **6.3 Record:** The local source still has the original assignments.
+  Path-limited history searches found no equivalent page-size or timeout
+  fix. The driver files matched `HEAD` before and after verification.
 
-- **6.1 Buggy code present?** Record: yes. Tree is v7.3.6, and lines
-  516–548 hold the handshake with the lock held.
-- **6.2 Applies?** Record: `git apply --check` passes cleanly.
-- **6.3 Related fixes already here?** Record: none. There are no commits
-  in v7.3..HEAD that touch this function.
+### Phase 7 — Subsystem
 
-## Phase 7: Subsystem
+- **7.1 Record:** **IMPORTANT, driver-specific.** `CONFIG_SCSI_MPI3MR`
+  selects the Broadcom MPI3 storage/RAID controller driver and depends
+  on PCI and SCSI. The checkout’s saved `.config` disables it. The
+  compile check explicitly enabled it as a module for the temporary
+  build. [Driver Kconfig](/home/sasha/linux-
+  cve/drivers/scsi/mpi3mr/Kconfig:3)
+- **7.2 Record:** The last 20 driver commits show active maintenance
+  across PCI recovery, firmware events, BSG, and target-device lifetime.
+  Blame establishes that the assignments at issue predate that recent
+  activity.
 
-- **7.1 Criticality.** Record: USB host (xHCI) is IMPORTANT. Almost
-  every x86 and arm64 machine uses it.
-- **7.2 Activity.** Record: the subsystem is very active. This code has
-  been mature since 2017.
+### Phase 8 — Impact and risk
 
-## Phase 8: Impact and risk
+- **8.1 Record:** Affected systems use the MPI3 driver with PCIe
+  targets. The page-size impact concerns NVMe queue configuration and
+  PRP passthrough. The timeout correction applies to PCIe task
+  management.
+- **8.2 Record:** A new target discovered with non-success access status
+  can start with zero timeouts. An error-state target reporting a valid
+  non-default page size gets the wrong cached geometry. An operational
+  target supplying a malformed exponent reaches unchecked shift
+  consumers. Discovery and recovery are kernel-driven. Direct BSG access
+  requires `CAP_SYS_RAWIO`. Trigger frequency in deployed systems is
+  unverified.
+- **8.3 Record:** **HIGH** for a premature controller reset during
+  recovery. The local code also establishes undefined shift behavior for
+  an oversized exponent. A kernel panic was raised in review but was not
+  observed in this investigation. The recommendation does not depend on
+  a panic.
+- **8.4 Record:** **High benefit for affected systems, low regression
+  risk.** Valid operational values retain their existing behavior. The
+  principal trade-offs are the 60-second fallback on an error-state
+  refresh and enforcement of the existing PRP limit using the actual
+  reported geometry.
 
-- **8.1 Who is affected.** Record: every xHCI user whose controller
-  fails a command abort. ASMedia (ASM1042, ASM2142) is named, and the
-  author says others hit it too.
-- **8.2 Trigger.** Record: a command timeout followed by a failed abort.
-  It is intermittent, but there is a concrete real-world trigger:
-  plugging and unplugging a device behind a hub.
-- **8.3 Severity.** Record: CRITICAL. Hard lockups with IRQs off for 5 s
-  on several CPUs, which panics with `hardlockup_panic`. USB input is
-  lost and the user may need to power-cycle.
-- **8.4 Benefit vs risk.** Record:
-  - Benefit is high: it removes multi-second IRQs-off spins and hard
-    lockups.
-  - Risk is low: about 20 lines in one function, and the concurrency
-    window it widens already existed in the same function.
-  - The commit has been in mainline since next-20261014 and 7.4-rc1, now
-    at 7.4-rc5. No follow-up fix references it.
+### Phase 9 — Synthesis
 
-## Phase 9: Synthesis
+- **9.1 Record:** The case for backporting rests on the reachable zero-
+  timeout reset path, two consumers of an unchecked shift count, clean
+  application, and successful focused testing. The caveats are the
+  inaccurate “unset” description, the 8 KiB PRP limit, and the lack of
+  hardware testing or field-incidence data.
+- **9.2 Record:** The six requested criteria are assessed below.
 
-- **9.1 Evidence.**
-  - For: a real user report with two hard-LOCKUP traces; a long-standing
-    bug present in 7.3.6; a small single-function fix; maintainer-
-    applied; about 6 weeks in mainline with no fixups; clean apply with
-    byte-identical context.
-  - Against: it went through usb-next rather than usb-linus and carries
-    no Cc: stable. It is also an incomplete improvement, since the 5 s
-    busy-wait still burns a CPU, just with IRQs enabled and no lock
-    held.
-  - Unresolved: I did not compile-test locally.
-- **9.2 Stable rules.**
-  1. Obviously correct and tested: PASS. The author tested on ASM1042
-     and it has been in mainline since rc1.
-  2. Fixes a real bug: PASS. User-reported hard lockups.
-  3. Important issue: PASS. Hard lockup or hang.
-  4. Small and contained: PASS. +12/-10, one function.
-  5. No new features or APIs: PASS.
-  6. Applies to the local tree: PASS. Clean `git apply --check`.
-- **9.3 Exception category.** Record: none applies. This is a regular
-  bug fix.
-- **9.4 Decision.** Record: YES.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | Patched driver compiled. An
+isolated test of the extracted assignment block passed 16,777,216 cases
+covering every byte value for page size and access status, with paired
+timeout inputs spanning 0–255. |
+| Fixes a real user-affecting bug | **PASS** | The driver can use a
+zero-second completion wait and can construct PRPs with incorrect page
+geometry. |
+| Important issue | **PASS** | A still-pending task-management request
+can escalate to a controller reset. |
+| Small and contained | **PASS** | +17/−8 in one driver, one function,
+and one private constant. |
+| No new feature or API | **PASS** | The change corrects cached
+attributes used by existing interfaces. |
+| Applies to the local tree | **PASS** | Both hunks applied without
+edits, and the patched driver object linked. |
 
-## Verification
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  driver correctness and recovery fix.
+- **9.4 Record:** Backport the candidate as written to the checked-out
+  tree.
 
-- [Phase 1] Read the full upstream message via `git show bbb013bc73bd3`.
-  Tags: one Reported-by, two Link:, three SoBs; no Fixes: or Cc: stable.
-- [Phase 2] Read the diff. `completed` is used only when `ret >= 0`. The
-  lock is dropped before `xhci_handshake()` and re-taken before the
-  halt, `hc_died` and restart paths.
-- [Phase 3] `git describe HEAD` gives v7.3.6. `git blame` on lines
-  518–548 shows the code dates from 2012/2017 and 2025 (7aed15379db9c,
-  v6.16-rc5). `git describe --contains 1c111b6c3844a` gives v4.10-rc3.
-- [Phase 3] The upstream commit is in origin/master (7.4-rc5). `git
-  describe --contains` gives next-20261014.
-- [Phase 3] `git log --grep=bbb013bc73bd` on origin/master under
-  `drivers/usb` finds no follow-up fixes.
-- [Phase 3] Series siblings were identified from the patch.msgid grep.
-  None touches `xhci_abort_cmd_ring`.
-- [Phase 3] `sha1sum` of `xhci_abort_cmd_ring`,
-  `xhci_handle_command_timeout`, `xhci_handle_stopped_cmd_ring`,
-  `handle_cmd_completion`, `queue_command` and `xhci_handshake` matches
-  between HEAD and bbb013bc73bd3~1.
-- [Phase 4] `b4 dig -a` shows v1 at 20260824095944.1c8335fa and v2 02/11
-  at 20261009151624.618967-3.
-- [Phase 4] Read the original thread: Michal's ping, and Mathias's
-  "added … for-usb-next".
-- [Phase 4] Read the bug report thread: two hard-LOCKUP traces, one on
-  the holder side (`xhci_handshake` in kworker) and one on the waiter
-  side (`xhci_irq` spinning in hard IRQ).
-- [Phase 4] Read the sashiko-bot review and Michal's reply: the
-  remaining atomic busy-wait is acknowledged and is not a regression.
-- [Phase 4] `~/stable-queue` grep: the commit is not queued anywhere.
-- [Phase 5] Checked `xhci_ring_cmd_db()`: it refuses unless
-  `CMD_RING_STATE_RUNNING`.
-- [Phase 5] Checked `queue_command()`: it only appends while `cmd_list`
-  is non-empty.
-- [Phase 5] Checked `xhci_hc_died()`: it returns early if DYING.
-- [Phase 5] Checked `handle_cmd_completion()`: it calls `complete_all`
-  on RING_STOPPED.
-- [Phase 6] `git apply --check` of the upstream patch on v7.3.6
-  succeeds.
-- UNVERIFIED: no local compile test. The context is byte-identical to
-  upstream, so the result should match mainline builds.
-- UNVERIFIED: the `lei` lore search timed out, so stable-list coverage
-  is incomplete. The partial results showed no prior stable request or
-  rejection.
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Identified the checkout and candidate using `git rev-parse`, `git
+describe`, the Makefile, and a path-limited subject search. Read the
+complete commit with `git show`. The matching project directory had no
+memory subdirectory. Initial sandbox launches exhausted `/tmp` inodes,
+so the checks were rerun successfully outside that launcher. |
+| 2 | Read both hunks and `git show --numstat`. Checked the driver’s
+constants, field types, timeout policy, and the NVMe capability encoding
+against local headers. |
+| 3 | Ran range-limited blame on the header, writer, and PRP reader.
+Checked release boundaries and local ancestry with `git merge-base --is-
+ancestor`. Inspected the recent file, subsystem, author, and function
+histories and the maintainer entries. |
+| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Cross-checked the noisy revision
+search against five thread mboxes, the v5 cover letter, four patch-
+specific review replies, and the four linked Sashiko records. Direct web
+and initial thread requests failed for some URLs; list-specific mboxes
+supplied the discussions. A later Sashiko lookup was rate-limited.
+Stable archive results are qualified in 4.5. |
+| 5 | Semcode was unavailable. Searched local symbols and read the event
+dispatch, allocation, handle lookup, queue configuration, PRP builder,
+BSG registration and permission gate, SCSI error handlers, completion
+wait, and controller-reset branch. |
+| 6 | Compared the working driver against `HEAD`, checked both hunks,
+searched for equivalent fixes, and built `mpi3mr.o` from a temporary
+patched copy. The first temporary patch attempt hit `/tmp` inode
+exhaustion. The retry used a workspace temporary directory and
+succeeded. |
+| 7 | Read driver Kconfig, Makefile, saved configuration, `MAINTAINERS`,
+and the last 20 driver commits. |
+| 8 | Checked severity and privilege against the local call paths. Ran
+the isolated cache-value test successfully. **Unverified:** physical-
+controller behavior, an observed panic, field frequency, and the number
+of affected users. |
+| 9 | Compared the findings with the checkout’s stable rules and the six
+requested criteria. Confirmed the tracked driver files still matched
+`HEAD` after testing. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:6) |
 
 **YES**
 
- drivers/usb/host/xhci-ring.c | 22 ++++++++++++----------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+ drivers/scsi/mpi3mr/mpi3mr.h    |  1 +
+ drivers/scsi/mpi3mr/mpi3mr_os.c | 24 ++++++++++++++++--------
+ 2 files changed, 17 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
-index 43afaf0eaef9c..8f390984b1f49 100644
---- a/drivers/usb/host/xhci-ring.c
-+++ b/drivers/usb/host/xhci-ring.c
-@@ -495,7 +495,7 @@ static int xhci_abort_cmd_ring(struct xhci_hcd *xhci, unsigned long flags)
- 	struct xhci_segment *new_seg	= xhci->cmd_ring->deq_seg;
- 	union xhci_trb *new_deq		= xhci->cmd_ring->dequeue;
- 	u64 crcr;
--	int ret;
-+	int ret, completed;
+diff --git a/drivers/scsi/mpi3mr/mpi3mr.h b/drivers/scsi/mpi3mr/mpi3mr.h
+index eb8ec5fa1a41a..5207378ef0d56 100644
+--- a/drivers/scsi/mpi3mr/mpi3mr.h
++++ b/drivers/scsi/mpi3mr/mpi3mr.h
+@@ -169,6 +169,7 @@ extern atomic64_t event_counter;
  
- 	xhci_dbg(xhci, "Abort command ring\n");
+ #define MPI3MR_DEFAULT_MDTS	(128 * 1024)
+ #define MPI3MR_DEFAULT_PGSZEXP         (12)
++#define MPI3MR_MAX_PGSZEXP             (27)
  
-@@ -522,25 +522,27 @@ static int xhci_abort_cmd_ring(struct xhci_hcd *xhci, unsigned long flags)
- 	 * In the future we should distinguish between -ENODEV and -ETIMEDOUT
- 	 * and try to recover a -ETIMEDOUT with a host controller reset.
- 	 */
-+	spin_unlock_irqrestore(&xhci->lock, flags);
- 	ret = xhci_handshake(&xhci->op_regs->cmd_ring,
- 			CMD_RING_RUNNING, 0, 5 * 1000 * 1000);
--	if (ret < 0) {
--		xhci_err(xhci, "Abort failed to stop command ring: %d\n", ret);
--		xhci_halt(xhci);
--		xhci_hc_died(xhci);
--		return ret;
--	}
- 	/*
- 	 * Writing the CMD_RING_ABORT bit should cause a cmd completion event,
- 	 * however on some host hw the CMD_RING_RUNNING bit is correctly cleared
- 	 * but the completion event in never sent. Wait 2 secs (arbitrary
- 	 * number) to handle those cases after negation of CMD_RING_RUNNING.
- 	 */
--	spin_unlock_irqrestore(&xhci->lock, flags);
--	ret = wait_for_completion_timeout(&xhci->cmd_ring_stop_completion,
-+	if (ret >= 0)
-+		completed = wait_for_completion_timeout(&xhci->cmd_ring_stop_completion,
- 					  msecs_to_jiffies(2000));
- 	spin_lock_irqsave(&xhci->lock, flags);
--	if (!ret) {
+ /* Command retry count definitions */
+ #define MPI3MR_DEV_RMHS_RETRY_COUNT 3
+diff --git a/drivers/scsi/mpi3mr/mpi3mr_os.c b/drivers/scsi/mpi3mr/mpi3mr_os.c
+index 991e29a8d382f..b2bcf27b83cb7 100644
+--- a/drivers/scsi/mpi3mr/mpi3mr_os.c
++++ b/drivers/scsi/mpi3mr/mpi3mr_os.c
+@@ -1364,24 +1364,32 @@ static void mpi3mr_update_tgtdev(struct mpi3mr_ioc *mrioc,
+ 		struct mpi3_device0_pcie_format *pcieinf =
+ 		    &dev_pg0->device_specific.pcie_format;
+ 		u16 dev_info = le16_to_cpu(pcieinf->device_info);
++		u8 pgsz = MPI3MR_DEFAULT_PGSZEXP;
++		u8 reset_to = MPI3MR_INTADMCMD_TIMEOUT;
++		u8 abort_to = MPI3MR_INTADMCMD_TIMEOUT;
++		u8 fw_pgsz = READ_ONCE(pcieinf->page_size);
+ 
+ 		tgtdev->dev_spec.pcie_inf.dev_info = dev_info;
+ 		tgtdev->dev_spec.pcie_inf.capb =
+ 		    le32_to_cpu(pcieinf->capabilities);
+ 		tgtdev->dev_spec.pcie_inf.mdts = MPI3MR_DEFAULT_MDTS;
+-		/* 2^12 = 4096 */
+-		tgtdev->dev_spec.pcie_inf.pgsz = 12;
++		/* Validate firmware page size to prevent undefined shift behavior */
++		if (fw_pgsz >= MPI3MR_DEFAULT_PGSZEXP && fw_pgsz <= MPI3MR_MAX_PGSZEXP)
++			pgsz = fw_pgsz;
 +
-+	if (ret < 0) {
-+		xhci_err(xhci, "Abort failed to stop command ring: %d\n", ret);
-+		xhci_halt(xhci);
-+		xhci_hc_died(xhci);
-+		return ret;
-+	}
-+	if (!completed) {
- 		xhci_dbg(xhci, "No stop event for abort, ring start fail?\n");
- 		xhci_cleanup_command_queue(xhci);
- 	} else {
+ 		if (dev_pg0->access_status == MPI3_DEVICE0_ASTATUS_NO_ERRORS) {
+ 			tgtdev->dev_spec.pcie_inf.mdts =
+ 			    le32_to_cpu(pcieinf->maximum_data_transfer_size);
+-			tgtdev->dev_spec.pcie_inf.pgsz = pcieinf->page_size;
+-			tgtdev->dev_spec.pcie_inf.reset_to =
+-			    max_t(u8, pcieinf->controller_reset_to,
+-			     MPI3MR_INTADMCMD_TIMEOUT);
+-			tgtdev->dev_spec.pcie_inf.abort_to =
+-			    max_t(u8, pcieinf->nvme_abort_to,
++			reset_to = max_t(u8, pcieinf->controller_reset_to,
++			    MPI3MR_INTADMCMD_TIMEOUT);
++			abort_to = max_t(u8, pcieinf->nvme_abort_to,
+ 			    MPI3MR_INTADMCMD_TIMEOUT);
+ 		}
++
++		tgtdev->dev_spec.pcie_inf.pgsz = pgsz;
++		tgtdev->dev_spec.pcie_inf.reset_to = reset_to;
++		tgtdev->dev_spec.pcie_inf.abort_to = abort_to;
++
+ 		if (tgtdev->dev_spec.pcie_inf.mdts > (1024 * 1024))
+ 			tgtdev->dev_spec.pcie_inf.mdts = (1024 * 1024);
+ 		if (((dev_info & MPI3_DEVICE0_PCIE_DEVICE_INFO_TYPE_MASK) !=
 -- 
 2.53.0
 
