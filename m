@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869788;
-	b=VCl99v09MiYl/eGn0AsOoBo3Nv2hnQk3hDSZHbBV9JboIQu7uC2ANn1AA79xlZxXwh1h
-	 1trWjAJzVzI52Asl+gtJJ92ZJSfV8g/wk9N53Ncw1BRUP8t0IKwaqYGUKghcUOhlvwjrB
-	 qYkCqxmfheHnWzDHPfivw6kQS/vJNw3j74rFS5SCFX1XIrPxnDmSNbFzprYgWx5ehTKAh
-	 69GN42uoeNn3uVAATE3GmP9D7/e9GmSphFl/VFjm9bChmQBb+UE6TJuU89JdNxXKnxVn4
-	 1oFOWPhBp71ZgUePy+vRSBjsCzbAS4kO8rI22V5RdiF+h9qJl+MB5zLP0PnsbetAIDQ==
+	t=1797869790;
+	b=vkTLvBQhiTEmi4nffe6WPbLA7peiAHxBnsxLzJ4cN6CXSv2kYmTdskklOVhLfVTk7lpD
+	 SgR/zOCBLHqC1cVtsw7SVvL3HVku1v7U9A+0M2+Aty0F3u2AcEyCmBpL/307dSCwYgVgv
+	 mFIDW7SBrog85xkAxbR9plonIRI/s4xzBROukh1csLyWjJW5tq2R675CcxMssCVxHJXk4
+	 lMjyDUyxMhI2xlYo70IsMYbr1xVkf7NmdI7GmYhfCIe5k3WjMxwM14RWrcfbwjLou0O9J
+	 fybvUfu9hvEHH3JhezD/2fqHaMoArghFUsKaWkwqfVuVkEn8sD9NMAGUluPE2r4mPIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869788;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869790;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Em9J5fY1Q/90oFqPxs/Ax72UCPzsJ9OR+RssY7TrC5o=;
-	b=Ic0BZ+8Qx0gJP6Y5QjzJ5AZel/pgynKLI31P/dLZa33PiIBEuzoT2WNMl4ao2i3SmFKX
-	 smEHOz2gLiacY8MvdOkyJ0u+GgMZ6K49vpsRMRR4xfAMGNyDJprVLAC651DtiK0ktZGLP
-	 uugfKvWnDPjiVRCFbdAQ2bQQKNLMYIz9h+tUdZ2sKNSw4XB3B7mY7OXBhUU6mU/rRJh+M
-	 YXpC8chKi63WeUMHE2BqiK+e2Buu7jNQSsiPO6jgHM7o9uXvn0ZbxwC05rrZwH7JjfF8q
-	 VqBxRybgaD7HcEwVhdh4MEYf4g/VeoIs4CZqeayhd72EbynGjFp6Xw4mH/Wu+/n9ivw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=6Uhc1Bsc29icqsPgLZSFaXf9QJNTY8AnVJ4S6wEdZds=;
+	b=n2yKQoIc/fHvqZUE2yw9pO+W72Vrws8gMtUPON0zzRpEZGsYnpVwrtB04Y99ZaRKM3pd
+	 C3JdpdxoEmwYmYWpchbM9YBOVEqHlPmUBYn0xIMk4f/wafsHL/Tqgf+6rSao0itLqXUQX
+	 Y9Um1EffXWXONlHWaUgzYNnFxKULP5BwsJMfsGIS4PutzxckjuDNlaOMbLFq9vVKxVto4
+	 Qz4pRkSn/TTfUAC/Cb6ZGYAFWFEgjfqIUBKrSgVB6T1YNKk1Q/jA5yILnBfU1hkqdyTlj
+	 nUtgh0PFLiAluhvSDXqmUbYqg0TIx1nD7ykrMTLtjphlVqXx1zNqu2hTEhnCGITfPjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NedheqXG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K3wUWESA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15C5E606A31A;
-	Mon, 21 Dec 2026 16:16:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C9BD606A333;
+	Mon, 21 Dec 2026 16:16:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NedheqXG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77C261F000D9;
-	Mon, 21 Dec 2026 16:16:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K3wUWESA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE6FD1F000D9;
+	Mon, 21 Dec 2026 16:16:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869787;
-	bh=Em9J5fY1Q/90oFqPxs/Ax72UCPzsJ9OR+RssY7TrC5o=;
+	s=korg; t=1797869790;
+	bh=6Uhc1Bsc29icqsPgLZSFaXf9QJNTY8AnVJ4S6wEdZds=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NedheqXGjKmczLm16Av0jscABAu1VywnMW7zLji3aO47JdYGLxBIRHhPjgPWK6Ps+
-	 hhdKt4wIBoo8yH1Z9qjkLWpzAY+Yb3wi8zUV9N5BhPJ/bwyJ92bhJz7oQX7vJNdxXE
-	 b1HYYq72kkvvrtsyWgWxeOI/rC8+BEG9zvKRrp3A=
+	b=K3wUWESAm1j6uPqj1JZfIIw9lYcnjUYjsGZ63WU+XPs/07pPzxDxOUNUP3VHaQl0H
+	 QpuaKS0WREJQ6khX7OKZaVBXYFeA46isP15o2vv/35xkzHDHoi8mAiKYOUQKtGL5l0
+	 jtR2W9Fmpm3d04TUYuR6OchKahr2BhIt/o7pSokk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 131/336] nvmem: core: put the child node when the cell name allocation fails
-Date: Mon, 21 Dec 2026 16:51:12 +0100
-Message-ID: <20261221155106.383013144@linuxfoundation.org>
+	Dragos Tatulea <dtatulea@nvidia.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>
+Subject: [PATCH 6.18 132/336] vdpa/mlx5: Fix error cleanup when VQ setup fails in .dev_add
+Date: Mon, 21 Dec 2026 16:51:13 +0100
+Message-ID: <20261221155106.405487037@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -61,50 +62,74 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-The backport of commit 93d898d682dd ("nvmem: core: validate DT cell bits
-before allocating the name") added a -ENOMEM return to the loop in
-nvmem_add_cells_from_dt(). Upstream walks the child nodes with
-for_each_child_of_node_scoped() there, which drops the child node on
-that return.
+From: Dragos Tatulea <dtatulea@nvidia.com>
 
-This tree still uses for_each_child_of_node(), so the new return leaks
-the reference to the child node. The other error returns of the loop
-put it.
+commit a26b96820b36e81688631374f94a7077dafc21c5 upstream.
 
-Call of_node_put(child) before returning.
+When setup_vq_resources() fails in mlx5_vdpa_dev_add(), e.g. because the
+firmware rejects the provisioned features (HOST_TSO4/6 without CSUM),
+the error path unregisters the vdpa device first and then keeps using
+it:
 
-Fixes: 7472e69563d1 ("nvmem: core: validate DT cell bits before allocating the name")
-Reported-by: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
-Closes: https://lore.kernel.org/stable/f7b85d8f-ee5c-4cd5-84c2-f0e784a14866@oracle.com/
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+- _vdpa_unregister_device() drops the last reference to the device, so
+  mlx5_vdpa_free() runs and ndev is freed.
+- destroy_workqueue(mvdev->wq) then reads the freed ndev.
+- put_device() on the freed device underflows the refcount:
+
+  refcount_t: underflow; use-after-free.
+  WARNING: lib/refcount.c:28 at refcount_warn_saturate+0x59/0x90
+  Call Trace:
+   mlx5_vdpa_dev_add+0x3e0/0x760 [mlx5_vdpa]
+   vdpa_nl_cmd_dev_add_set_doit+0x362/0x440 [vdpa]
+   ...
+
+- mgtdev->ndev is left pointing to the freed ndev, so every following
+  "vdpa dev add" on this management device fails with -ENOSPC.
+
+mlx5_vdpa_dev_del() already does the cleanup properly so use that. Just
+make sure that an extra reference is taken during the call to avoid
+_vdpa_unregister_device() from freeing the device under us.
+
+Fixes: ffb1aae43ed5 ("vdpa/mlx5: Pre-create hardware VQs at vdpa .dev_add time")
+Cc: stable@vger.kernel.org
+Signed-off-by: Dragos Tatulea <dtatulea@nvidia.com>
+Acked-by: Eugenio Pérez <eperezma@redhat.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Message-ID: <20261123135646.3962652-3-dtatulea@nvidia.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvmem/core.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/vdpa/mlx5/net/mlx5_vnet.c |    7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
-index 0106b6feb9cd1..4fae6531b85d5 100644
---- a/drivers/nvmem/core.c
-+++ b/drivers/nvmem/core.c
-@@ -829,8 +829,10 @@ int nvmem_add_cells_from_dt(struct nvmem_device *nvmem, struct device_node *np)
- 		}
+--- a/drivers/vdpa/mlx5/net/mlx5_vnet.c
++++ b/drivers/vdpa/mlx5/net/mlx5_vnet.c
+@@ -161,6 +161,8 @@ static void mvqs_set_defaults(struct mlx
+ static int setup_vq_resources(struct mlx5_vdpa_net *ndev, bool filled);
+ static void teardown_vq_resources(struct mlx5_vdpa_net *ndev);
+ static int resume_vq(struct mlx5_vdpa_net *ndev, struct mlx5_vdpa_virtqueue *mvq);
++static void mlx5_vdpa_dev_del(struct vdpa_mgmt_dev *v_mdev,
++			      struct vdpa_device *dev);
  
- 		info.name = kasprintf(GFP_KERNEL, "%pOFn", child);
--		if (!info.name)
-+		if (!info.name) {
-+			of_node_put(child);
- 			return -ENOMEM;
-+		}
- 		info.np = of_node_get(child);
+ static bool mlx5_vdpa_debug;
  
- 		if (nvmem->fixup_dt_cell_info)
--- 
-2.53.0
-
+@@ -4025,7 +4027,10 @@ static int mlx5_vdpa_dev_add(struct vdpa
+ 	return 0;
+ 
+ err_setup_vq_res:
+-	_vdpa_unregister_device(&mvdev->vdev);
++	get_device(&mvdev->vdev.dev);
++	mlx5_vdpa_dev_del(&mgtdev->mgtdev, &mvdev->vdev);
++	put_device(&mvdev->vdev.dev);
++	return err;
+ err_reg:
+ 	destroy_workqueue(mvdev->wq);
+ err_alloc:
 
 
