@@ -1,60 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874628;
-	b=eG6l/FUjdOC7WuDN+tyq4RAeQFblIm1YjfgvlDDhbaV8KIKKOby5Ar9pESL8l/cz0U0k
-	 RhlG4KVNZCqyea7GueJXa8nh/n1PBKyZEMowe5hXeyinD5ylxJ4CCaPK6tNpkmquvf3yc
-	 4rfzfSg6m5L68/FI5iPE6HufWL5Oq2cKukNZgc3JF75ZYaFQ15RQQppnOm0GaxY9pRMbf
-	 gzG775oAcAEl9WGWm/rCyRooVugIsBlUTYCu4wojiSFH3nLBPZra3+GhII87Fa3pxtAQG
-	 D7E0/Xdh48fpjFXlOXcaO110KULVhTf4lqFBBVALoFXGcM4Jbdy8h0gc3lWPUNBhhHw==
+	t=1797874630;
+	b=IMQ1x+jL1s9nROUQR0qqvepC0WkvWR26yvYztLVAVMMbIrk3SinWf5tzNiXOgWnStaXI
+	 8kPl9jtrz0OIzIQf5zGU2qKDm8pZOqzqNMfQxDHApnu3lFD6UnZEWXsTrsIp+NoZshN2G
+	 cvietc0cVZy2TJiZVqDaejS3WLePlGgWXMeB5iDmBpC2vnqYbVCYxVFy4rfKTjIeNYfZS
+	 Emgt9al6v3RUGbMfQ62d9eX+hYL3K3qXGPLq1OBoE1jwO7ms8JfDHzmsFe3OQLhHcTlK9
+	 +MnjLVEVLEtuAtwb7Gcz3W324WSz33GZ26EIcgd7sDuZjOHIIqbEZcym+mzCupdvtLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874628;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874630;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=nesh64qXmek9udXh6tuwLltSO+fSmNGCfxQHG0Ivgcw=;
-	b=p+JteivZy5lsMh5aD+tu+QTyIcx43XFLfkZzSporhV8hXUM7/0mnx/qu5A2XCT+Z0WnW
-	 RlBC5wnOOpW+onTpyCZtNjA4/hEn8ipBap/oo5PjO7bevAHOMggSs+F6TG9b51jNaRP5U
-	 RzAP1ZNK4tAjgZZPKycs9xyMqLKNMbB7UYGRA77ge/AQ/fgrIAa5+Fe0l8fgVYHF/8jHz
-	 6UZNOZk2QsC0aVlQZJ76vB4kk5jFApIAPEHDey/BpOEm9QMM7DiNov/UdC8KHgwLGKn4u
-	 e2qrF+GskvyNuZQe7+9C54PBl5+y0UrOAIrqHxFAlRFojW4UJyuPGxZiF2wToABEU7g==
+	bh=4Plg1JkJn98oM+2ddqgWbXP7yzVL7b3Dd0nFga6UzW8=;
+	b=wGpRhCY26F4w/ZKiwfYxAiZfVC6qOhxg5MTX0Z5sLmc74CpQFC2RcqrFoD0Jvy4XXwXV
+	 m35Bn2Bqs6UjHAIm4CioLcHX1n+BzC13rDPFsZAiDHzYJyovjrU7NcjPw5Dhr0C2W8Y8p
+	 OBIYcKmrLSCDK9YdgC7LpJ6mfBcNuZoJUqNW18cGD4YF3Wi3IFjrqIuF/mpU2qkJRfRm5
+	 XP2o61eaqOhs4ATetqH4f3/Vbqa7QFONumE8XF3zM/9UcwZYwsxw4srlVW4Efhviyxm3Q
+	 tHsUJsQSY5AIvHQakIbwiqImU7K5gqumsukuL7olIg5JWKlWK5gSbyFPSF06lPp7yUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RVFX101I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tyxg9rW9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBBB460B139B;
-	Mon, 21 Dec 2026 17:37:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 063756133DDD;
+	Mon, 21 Dec 2026 17:37:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RVFX101I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACBD31F000D9;
-	Mon, 21 Dec 2026 17:37:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tyxg9rW9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74C9A1F000D9;
+	Mon, 21 Dec 2026 17:37:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874627;
-	bh=nesh64qXmek9udXh6tuwLltSO+fSmNGCfxQHG0Ivgcw=;
+	s=k20260515; t=1797874629;
+	bh=4Plg1JkJn98oM+2ddqgWbXP7yzVL7b3Dd0nFga6UzW8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RVFX101Izp62AIXj2oZ6ufw5hrqdOBVr+NVZxQso9Vkvo51KC3YtsfCen1pWATyPB
-	 iBIE9sravOSlzfvxEAbkHvyd0lgsBf+KE5IZOFB8F7LH8D4IoSeMvwjsVFMqYcCJzR
-	 QnQkxIY8kBqsE4xU+VdbtWw2/KLj2wFcvQhWtCwVttFKWD00yM3h9bSHVHwGusOOqG
-	 5Bu21ZVGoXL+LmZdSM2aW54o46fGzYXeIn9sLQbf76KvhKjDSRjf5hYRWhf5zIQMIH
-	 LyYfX/FvILwxWsYA/8q6EbVjfYKdBS10y3onDYbhEpQnh5iTVDKKi6SgC6ygMx7nb0
-	 djJwblhbZMiXw==
+	b=Tyxg9rW9zxkeDvqgUwHBUwgZsQKMeW4bxHeJz6hDEo5Ubz16d6apOaRSrmaOwChln
+	 CuPCXW3so26VY2N8VbqYAEU7gCaFj3rcHYS1IKv0R9zyWGZT2kI95oBIMPdYrAbkEe
+	 +cm3o/GWPckoD6IZaAr409BUo6fboJbg/6WK8/by1UojiyN4DH7b7Dy8ryrVumwo9o
+	 irU6zH8g6H4lCoBiS8KtsfYsgl5hKGL6yQp8vuhg6Pwu7jat4Zz4YShJx4VkCbqmFU
+	 gmddohZQMfbEtXad8ocsj71+QkkeFKKk7T9i/hiF9hulw2tXhadESdeeYEBc9GwTX4
+	 Jf2Ac0LScLmdw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Maxim Skokov <skokovmaksimevg@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
+Cc: Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	andrii@kernel.org,
-	daniel@iogearbox.net,
-	shuah@kernel.org,
-	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftests/bpf: Cover test_run csum validation after bpf_skb_change_tail()
-Date: Mon, 21 Dec 2026 12:01:27 -0500
-Message-ID: <20261221171316.1184659-772-sashal@kernel.org>
+	gregory.greenman@intel.com,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.18] wifi: iwlwifi: mld: avoid leaking error recovery buffer
+Date: Mon, 21 Dec 2026 12:01:28 -0500
+Message-ID: <20261221171316.1184659-773-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,246 +76,239 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Maxim Skokov <skokovmaksimevg@gmail.com>
+From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 
-[ Upstream commit 2e6be13e8ca42348ca9c68544f014f29cc677894 ]
+[ Upstream commit d9504926b43d721659db69c81eae534b09c63d32 ]
 
-Add BPF_F_TEST_SKB_CHECKSUM_COMPLETE tests for tc programs that move the
-skb out of CHECKSUM_COMPLETE with bpf_skb_change_tail():
+If we allocated a recovery buffer, but didn't eventually send the
+recovery command (for example because we failed to load the FW),
+We won't free the buffer until the module is unloaded.
+If in between another FW error occured, we will override the pointer
+with a new allocated buffer without freeing the previous one.
 
-- change_tail_trim trims the last 4 bytes of pkt_v4. They hold the
-  non-zero tcp.urg_ptr, so the stale skb->csum no longer matches the
-  packet.
-- change_tail_grow_write appends 4 zero bytes, which on their own do
-  not change the sum, and then writes a byte with BPF_F_RECOMPUTE_CSUM.
-  That write can no longer update skb->csum.
+Fix this by freeing a previous buffer before allocating a new one.
 
-Both return -EBADMSG without the preceding test_run fix and pass with
-it.
-
-Also add store_no_recompute as a negative test. It writes a byte
-without BPF_F_RECOMPUTE_CSUM, so the skb stays CHECKSUM_COMPLETE with a
-stale skb->csum, and test_run must keep returning -EBADMSG. This checks
-that the validation still runs for CHECKSUM_COMPLETE skbs. The passing
-case, a CHECKSUM_COMPLETE skb whose checksum is updated correctly, is
-already covered by test_skb_pkt_end.
-
-Signed-off-by: Maxim Skokov <skokovmaksimevg@gmail.com>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261009174755.22026-3-skokovmaksimevg@gmail.com
+Reviewed-by: Johannes Berg <johannes.berg@intel.com>
+Link: https://patch.msgid.link/20260922144819.36e637b8162a.Ida6e834d7f5d1e69d46c47e2e46db1e87a57ac71@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: selftests/bpf: Cover test_run csum validation after
-bpf_skb_change_tail()
+# iwlwifi mld: free the old error recovery buffer before allocating a
+new one (v7.3.6): backport YES
 
-**Recommendation: YES.** This commit only adds tests. The kernel fix it
-tests is already in this 7.3.6 tree, the two test files are new so the
-patch applies cleanly, and it carries no runtime risk.
+This is a 7-line, clearly correct fix for a memory leak on the firmware
+error-recovery path. The leak happens when a recovery fails and a later
+firmware error starts another one. The buggy code is in this tree and
+the upstream commit applies cleanly here.
 
-### Phase 1: Commit message
-- **1.1 Subject.** Prefix `selftests/bpf`, verb "Cover". It adds tests
-  for the checksum check that `bpf_prog_test_run` does under
-  `BPF_F_TEST_SKB_CHECKSUM_COMPLETE`.
-- **1.2 Tags.** SoB from the author (Maxim Skokov) and from Alexei
-  Starovoitov, the BPF maintainer. The Link is patch 2 of the series
-  (`...22026-3-...`); patch 1 is `...22026-2-...`. There is no Fixes:,
-  Reported-by: or Cc: stable.
-- **1.3 Body.** It adds three subtests:
-  - `change_tail_trim` and `change_tail_grow_write` return -EBADMSG
-    without "the preceding test_run fix" and pass with it.
-  - `store_no_recompute` is a negative test: the check must still fire
-    when the skb stays CHECKSUM_COMPLETE but `skb->csum` is stale.
-- **1.4 Hidden fix?** No. It is test coverage only, the companion to a
-  kernel fix.
+## Phase 1: Commit message
 
-### Phase 2: Diff
-- **2.1** Two new files: `prog_tests/skb_csum_complete.c` (+39) and
-  `progs/skb_csum_complete.c` (+46). Nothing existing changes.
-- **2.2–2.3** The BPF programs use the existing helpers
-  `bpf_skb_change_tail` and `bpf_skb_store_bytes`. The runner uses the
-  existing `pkt_v4` and the existing `BPF_F_TEST_SKB_CHECKSUM_COMPLETE`
-  flag. No kernel code is touched.
-- **2.4** Zero runtime risk. The only failure mode would be a failing
-  test in this tree, and the fix that makes it pass is present (Phase
-  3).
+- **1.1 Subject.** Subsystem is `wifi: iwlwifi: mld`. The verb is "avoid
+  leaking", and the claimed intent is to stop the error recovery buffer
+  from leaking.
+- **1.2 Tags.**
+  - Reviewed-by: Johannes Berg (iwlwifi/wireless maintainer).
+  - Link: patch.msgid.link/20260922144819.36e637b8162a…@changeid.
+  - SoB: Miri Korenblit (iwlwifi maintainer, who wrote the driver).
+  - No Reported-by, Tested-by or Fixes: tag. No syzbot.
+- **1.3 Body.** The recovery buffer is allocated when a firmware error
+  triggers a SW reset. If the recovery command is never sent (for
+  example, firmware load fails), the buffer stays allocated. The next
+  firmware error overwrites `mld->error_recovery_buf` with a new
+  allocation and loses the old one. The symptom is a kernel memory leak.
+  No affected versions are named.
+- **1.4 Hidden fix?** No. It is plainly a leak fix.
 
-### Phase 3: Git history
-- **3.1/3.2** No Fixes: tag of its own. The companion fix is
-  80a72fea12e77 "bpf: test_run: Fix false -EBADMSG after skb leaves
-  CHECKSUM_COMPLETE" (upstream 36edb1c7738d). It is in this tree's
-  `net/bpf/test_run.c` history, and that fix carries `Fixes:
-  a3cfe84cca28`.
-- **3.3** This is patch 2 of a two-patch series. Patch 1 is already
-  here, so nothing else is needed.
-- **3.4** The author also wrote the fix, and the patch was applied by
-  the BPF maintainer.
-- **3.5** Dependencies are the flag (present at
-  `include/uapi/linux/bpf.h:1486`), `pkt_v4` (present at
-  `network_helpers.h:56`) and the test_run fix (present). It stands
-  alone otherwise.
+## Phase 2: Diff
 
-### Phase 4: Mailing list
-I did not run b4 dig or fetch lore. Series membership comes from the
-Link msgid numbering (-2 is the fix, -3 is this test). Review
-discussion: UNVERIFIED.
+- **2.1 Scope.** One file (`mld/mld.c`), +7/-0, in one function:
+  `iwl_mld_read_error_recovery_buffer()`.
+- **2.2 Before and after.**
+  - Before: it allocates with `kzalloc(src_size, GFP_ATOMIC)` and
+    assigns `mld->error_recovery_buf` unconditionally on success, so any
+    earlier buffer is lost.
+  - After: it calls `kfree(mld->error_recovery_buf)` and sets the
+    pointer to NULL before allocating.
+- **2.3 Mechanism.** A resource leak: a pointer is overwritten without
+  being freed. The buffer is normally freed in only two places:
+  - `iwl_mld_send_recovery_cmd()` (fw.c:411). This runs from
+    `iwl_mld_start_fw` only when `in_hw_restart` is set, and after the
+    firmware load and several config commands have succeeded. Any
+    earlier `return ret` skips it.
+  - `iwl_op_mode_mld_stop()` (mld.c:530) on module unload.
+- **2.4 Quality.** `kfree(NULL)` is safe, and the pointer is cleared
+  right after the free. I checked whether the new kfree could free a
+  buffer while it is being sent:
+  - `sw_reset` runs from `iwl_trans_restart_wk`. That worker first calls
+    `iwl_op_mode_dump_error` with `IWL_ERR_CONTEXT_WORKER` (iwl-
+    trans.h:1012), which takes `wiphy_lock` in `iwl_mld_dump_error`. So
+    it waits for any in-flight `start_fw`, which holds the wiphy lock
+    and frees the buffer itself.
+  - The restart path is single-threaded: one delayed work, and
+    `ieee80211_restart_hw` is only called from `restart_nic`.
+  - I found no new risk.
 
-### Phase 5: Semantics
-Only selftest code is involved. The kernel path it exercises is
-`bpf_prog_test_run_skb()`, where the post-run check is at about
-`net/bpf/test_run.c:1245`. That function is reachable through the
-BPF_PROG_TEST_RUN syscall.
+## Phase 3: Git history
 
-### Phase 6: This tree
-- **6.1** The tree is v7.3.6. The fix under test is present and the test
-  files are not.
-- **6.2** New files, so it applies cleanly.
-- **6.3** No equivalent test exists in the tree.
+- **3.1 Blame.** All of `iwl_mld_read_error_recovery_buffer` comes from
+  d1e879ec600f9b (Miri Korenblit, 2025-02-16), the initial mld driver
+  import, merged for v6.15. It is unchanged since then.
+- **3.2 Fixes: tag.** Not applicable (none present). The effective
+  origin is d1e879ec600f9b, which is in this tree.
+- **3.3 File history.** The recent mld.c commits in v7.3.6 are unrelated
+  (NAN, BIOS, hcmd names, recovery state reset). The same 15-patch
+  series has patch 11/15, c5dda1236138b "log error when missing a
+  recovery buffer" (fw.c, logging only). It is not a prerequisite.
+- **3.4 Author.** Miri Korenblit is the iwlwifi maintainer and wrote
+  this code.
+- **3.5 Dependencies.** None. `git show d9504926b43d7 | git apply
+  --check` passes on v7.3.6.
 
-### Phase 7: Subsystem
-BPF selftests. The subsystem is active, and stable trees routinely take
-selftests that go with backported fixes.
+## Phase 4: Mailing list
 
-### Phase 8: Impact and risk
-- **Benefit:** a regression test for a fix that was backported to this
-  tree. It stops that fix from silently regressing in later stable
-  updates.
-- **Risk:** none at runtime. It only affects the bpf selftest build and
-  run.
+- **4.1 Thread.** I fetched it with `b4 mbox` on the msgid. It is patch
+  12/15 of "[PATCH iwlwifi-next 00/15] wifi: iwlwifi: updates -
+  2026-09-22". The thread has 16 messages (cover letter plus 15 patches)
+  and no replies: no NAKs, no stable nomination, no review comments.
+- **4.2 Reviewers.** Johannes Berg's Reviewed-by is in the commit. It
+  went through iwlwifi-next.
+- **4.3 Bug report.** None. The bug was found internally.
+- **4.4 Series.** It is self-contained. The other patches in the series
+  are independent.
+- **4.5 Stable list.** A `lei` search for the subject returned nothing.
+  I found no stable discussion.
 
-### Phase 9: Synthesis
-- **For:** it is the companion test to a fix already in 7.3.6. The patch
-  is small, self-contained and new-file-only, and the BPF maintainer
-  applied it.
-- **Against:** it fixes no kernel bug by itself.
-- **Stable rules:**
-  1. Correct: PASS
-  2. Real bug: PASS (it validates a real fix)
-  3. Important: PASS (support material for an included fix)
-  4. Small: PASS
-  5. No new features: PASS
-  6. Applies: PASS
-- **Exception category:** selftest that accompanies a backported fix.
+## Phase 5: Code semantics
 
-### Verification
-- [Phase 6] `git describe HEAD` gives v7.3.6.
-- [Phase 3] `git log -- net/bpf/test_run.c` shows 80a72fea12e77
-  (upstream 36edb1c7738d), the preceding fix, in the tree.
-- [Phase 3] `git grep BPF_F_TEST_SKB_CHECKSUM_COMPLETE` finds the flag
-  in the uapi header and in test_run.c.
-- [Phase 6] Neither `skb_csum_complete.c` test file exists, so the patch
-  is a clean new-file apply.
-- [Phase 3] `network_helpers.h` declares `pkt_v4`.
-- UNVERIFIED: lore review thread (b4 dig not run). I did not build or
-  run the selftest in this tree.
+- **5.1 Function.** `iwl_mld_read_error_recovery_buffer()`.
+- **5.2 Callers.** Only `iwl_mld_restart_nic()` (mld.c:642), which is
+  called from `iwl_mld_sw_reset()` (mld.c:729). That is called from
+  `iwl_trans_opmode_sw_reset()` in the trans restart worker (iwl-
+  trans.c:254) on every firmware error recovery while
+  `fw_status.running` is set and `restart_required` is set.
+- **5.3 Callees.** `kzalloc(GFP_ATOMIC)`, `iwl_trans_read_mem_bytes`,
+  `kfree`.
+- **5.4 Reachability.** The path runs when the device firmware asserts.
+  Users cannot trigger it directly; it depends on firmware or hardware
+  faults. The leak needs the recovery to fail before `send_recovery_cmd`
+  runs (firmware load failure, or an early config command failing),
+  followed by another firmware error.
+- **5.5 Similar code.** mvm has the same pattern unfixed (mvm/ops.c:2046
+  assigns without freeing first). That doesn't affect this decision.
+
+## Phase 6: This tree
+
+- **6.1 Code present?** Yes. v7.3.6 has the identical function at
+  mld.c:613-638.
+- **6.2 Backport difficulty.** It applies cleanly as-is.
+- **6.3 Related fixes already here?** None.
+
+## Phase 7: Subsystem
+
+- **7.1** iwlwifi mld is the driver for Intel Wi-Fi 7 parts (BE200/BE201
+  and later), common in current laptops. Criticality: IMPORTANT, driver-
+  specific.
+- **7.2** The driver is under very active development.
+
+## Phase 8: Impact and risk
+
+- **8.1 Who is affected.** Users of Intel mld-driven Wi-Fi hardware.
+- **8.2 Trigger.** Repeated firmware errors where a recovery fails
+  partway. This is realistic on flaky firmware or hardware, where
+  firmware assert loops are a known field pattern. It cannot be
+  triggered by unprivileged users.
+- **8.3 Severity.** Each failed recovery cycle leaks one buffer of
+  `error_log_size` bytes, a size taken from the firmware TLV (iwl-
+  drv.c:1295). Leaks accumulate until the module is unloaded. Severity
+  is MEDIUM: a leak on an error path, not a crash.
+- **8.4 Risk vs benefit.** Benefit is modest. Risk is very low: two
+  statements, `kfree(NULL)` is safe, and the access is serialized as
+  described in 2.4.
+
+## Phase 9: Synthesis
+
+- **For:**
+  - It is a real leak in code that is in this tree.
+  - The fix is trivially correct, written by the maintainer and reviewed
+    by Johannes Berg.
+  - It applies cleanly and has no dependencies.
+- **Against:**
+  - The trigger is limited to error recovery.
+  - There is no user report.
+  - The leak per event is bounded.
+- **Unresolved:**
+  - The typical `error_log_size` value. It is set by the firmware and I
+    couldn't check it without firmware images.
+  - How often failed recoveries happen in the field.
+
+**Stable rules checklist:**
+1. Obviously correct: PASS (two lines, `kfree` plus NULL).
+2. Fixes a real bug: PASS (the leak is verified by reading both free
+   sites).
+3. Important issue: PASS, marginal (a leak that repeats with every
+   failed recovery cycle).
+4. Small and contained: PASS (+7 lines, one function).
+5. No new features: PASS.
+6. Applies to this tree: PASS (`git apply --check` passes).
+
+No exception category applies.
+
+## Verification
+- [Phase 1] Read the upstream commit with `git show d9504926b43d7` (on
+  origin/master, `describe --contains` gives next-20261014). Tags are
+  Reviewed-by Johannes Berg and a Link; there is no Reported-by or
+  Fixes.
+- [Phase 2] Read mld.c:613-646 and fw.c:379-425. The only frees are
+  fw.c:411 (inside `send_recovery_cmd`) and mld.c:530 (`op_mode_stop`).
+  The `send_recovery_cmd` call at fw.c:497 sits after several early
+  `return ret` paths.
+- [Phase 2] Concurrency: the restart worker calls
+  `iwl_op_mode_dump_error` before `sw_reset` (iwl-trans.c:220 and 254).
+  The context is `WORKER` (iwl-trans.h:1012), so `iwl_mld_dump_error`
+  takes `wiphy_lock` (mld.c:701-704).
+- [Phase 3] `git blame` traces lines 613-646 to d1e879ec600f9b
+  (2025-02-16, merged for v6.15).
+- [Phase 3] `git log` on mld.c in v7.3.6 shows no related fix. `git
+  apply --check` on v7.3.6 is clean.
+- [Phase 4] `b4 mbox` on the msgid gives 16 messages and no replies. The
+  patch is 12/15 of an iwlwifi-next batch; patch 11/15 only touches
+  logging in fw.c.
+- [Phase 4] The `lei` lore search for the subject returned no other
+  postings.
+- [Phase 5] grep: the only caller chain is `sw_reset` → `restart_nic` →
+  `read_error_recovery_buffer`. `sw_reset` returns early unless
+  `fw_status.running` and `restart_required` are set.
+- [Phase 6] `git describe HEAD` is v7.3.6, and the identical buggy
+  function is present.
+- UNVERIFIED: the typical `error_log_size` value, and how often
+  recoveries fail in the field.
 
 **YES**
 
- .../bpf/prog_tests/skb_csum_complete.c        | 39 ++++++++++++++++
- .../selftests/bpf/progs/skb_csum_complete.c   | 46 +++++++++++++++++++
- 2 files changed, 85 insertions(+)
- create mode 100644 tools/testing/selftests/bpf/prog_tests/skb_csum_complete.c
- create mode 100644 tools/testing/selftests/bpf/progs/skb_csum_complete.c
+ drivers/net/wireless/intel/iwlwifi/mld/mld.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/skb_csum_complete.c b/tools/testing/selftests/bpf/prog_tests/skb_csum_complete.c
-new file mode 100644
-index 0000000000000..919f24dbacd3d
---- /dev/null
-+++ b/tools/testing/selftests/bpf/prog_tests/skb_csum_complete.c
-@@ -0,0 +1,39 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <test_progs.h>
-+#include <network_helpers.h>
-+#include "skb_csum_complete.skel.h"
-+
-+static void run(struct bpf_program *prog, int expected_err)
-+{
-+	LIBBPF_OPTS(bpf_test_run_opts, topts,
-+		.data_in = &pkt_v4,
-+		.data_size_in = sizeof(pkt_v4),
-+		.repeat = 1,
-+		.flags = BPF_F_TEST_SKB_CHECKSUM_COMPLETE,
-+	);
-+	int err;
-+
-+	err = bpf_prog_test_run_opts(bpf_program__fd(prog), &topts);
-+	if (!ASSERT_EQ(err, expected_err, "test_run"))
-+		return;
-+	if (!expected_err)
-+		ASSERT_EQ(topts.retval, 0, "retval");
-+}
-+
-+void test_skb_csum_complete(void)
-+{
-+	struct skb_csum_complete *skel;
-+
-+	skel = skb_csum_complete__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "skel_open_and_load"))
-+		return;
-+
-+	if (test__start_subtest("change_tail_trim"))
-+		run(skel->progs.change_tail_trim, 0);
-+	if (test__start_subtest("change_tail_grow_write"))
-+		run(skel->progs.change_tail_grow_write, 0);
-+	if (test__start_subtest("store_no_recompute"))
-+		run(skel->progs.store_no_recompute, -EBADMSG);
-+
-+	skb_csum_complete__destroy(skel);
-+}
-diff --git a/tools/testing/selftests/bpf/progs/skb_csum_complete.c b/tools/testing/selftests/bpf/progs/skb_csum_complete.c
-new file mode 100644
-index 0000000000000..644731a12dc87
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/skb_csum_complete.c
-@@ -0,0 +1,46 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <vmlinux.h>
-+#include <bpf/bpf_helpers.h>
-+
-+SEC("tc")
-+int change_tail_trim(struct __sk_buff *skb)
-+{
+diff --git a/drivers/net/wireless/intel/iwlwifi/mld/mld.c b/drivers/net/wireless/intel/iwlwifi/mld/mld.c
+index 6e991fb99ff39..b7b1e3686336c 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mld/mld.c
++++ b/drivers/net/wireless/intel/iwlwifi/mld/mld.c
+@@ -621,6 +621,13 @@ static void iwl_mld_read_error_recovery_buffer(struct iwl_mld *mld)
+ 	if (!src_size)
+ 		return;
+ 
 +	/*
-+	 * Drops CHECKSUM_COMPLETE. skb->csum still covers the trimmed bytes,
-+	 * which hold the non-zero tcp.urg_ptr of pkt_v4, so it no longer
-+	 * matches the packet.
++	 * If we have a the recovery buffer from a previous (failing) recovery -
++	 * free it here
 +	 */
-+	if (bpf_skb_change_tail(skb, skb->len - 4, 0))
-+		return 1;
-+	return 0;
-+}
++	kfree(mld->error_recovery_buf);
++	mld->error_recovery_buf = NULL;
 +
-+SEC("tc")
-+int change_tail_grow_write(struct __sk_buff *skb)
-+{
-+	__u8 val = 0xab;
-+
-+	/*
-+	 * Drops CHECKSUM_COMPLETE. The new bytes are zero and do not change
-+	 * the sum, but the write below can no longer update skb->csum.
-+	 */
-+	if (bpf_skb_change_tail(skb, skb->len + 4, 0))
-+		return 1;
-+	if (bpf_skb_store_bytes(skb, skb->len - 1, &val, sizeof(val),
-+				BPF_F_RECOMPUTE_CSUM))
-+		return 2;
-+	return 0;
-+}
-+
-+SEC("tc")
-+int store_no_recompute(struct __sk_buff *skb)
-+{
-+	__u8 val = 0xab;
-+
-+	/* skb stays CHECKSUM_COMPLETE, but skb->csum is not updated. */
-+	if (bpf_skb_store_bytes(skb, skb->len - 1, &val, sizeof(val), 0))
-+		return 1;
-+	return 0;
-+}
-+
-+char _license[] SEC("license") = "GPL";
+ 	recovery_buf = kzalloc(src_size, GFP_ATOMIC);
+ 	if (!recovery_buf)
+ 		return;
 -- 
 2.53.0
 
