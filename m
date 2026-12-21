@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873221;
-	b=hhkqKkxDOnXT9BEqVcGBYP5MnFfLj96q7MTjSj7MnWIR83abnNioBLg8AsGOp/wjuY44
-	 3H6qxKW3VfNt38qsuxFuclG1yXtzxOyiMciA+1SLqKGcBIi5BDqykRLatbUfS4NKshpEd
-	 NAJhP7045AcNT40hTX5tse6Ruf4kg7cca+2G3GzJHTnsX40/B4xl7ecWI13fXgbYGeDJx
-	 RCSkC3NdhQ0Xda+G+McdmP6oxhzyD3rZRcHCMEIgRFhy1B4LeyLG69+yvRFU2jKtCvrEb
-	 FtC6vg2g2o5gU8LI0YUrVA7d1QRwA9Wo2YfFRcEAFicdCaOOetOrXDbSa9UiT9O7H6w==
+	t=1797873222;
+	b=phVK5EsELaea7cv28zJBmAfV8WW2smsIGEt9X8ss8FzCe3gDZNBRt1uSbW7kIaJtVYov
+	 VQGsgXV5PE4UilLZ4mUIMUNkxZ54GnHOeqYgljueXgFg0peAQN0ugtCXNI4BmUxtQy1g5
+	 GvwJLIJQOcwPMWZOKOcF+bw5fxAsX0OM6wbjSlM3leufVCinqtNyDPblBmlKDwY7W5lfx
+	 fjwdtkmxMbELWmv+nYeExilKx7JeBP2NTGAPyJj6wkH+PZsKUfK4nR6NMp3SKRZKSFMMR
+	 gI/bGyBQ3gkqz+6Kbyl1r1KGK4NAp01/TIlpnTRY9x4+TNEWCDJAemhaafJwpXMQMQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873221;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873222;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=cR9NjTYAuWmJ2kqbtG1mI6B8MBUx83dB4BKICR6p/1E=;
-	b=CD76yKBvUe9KSO7GxpPM3FdL0Nav8mLlpR7097vRyQZzsPTUaQlKnRz50WKLAuDqzS3M
-	 ofxnRyMkr2AmnFzO9GtGfrwBQ7PK1XjYljVPQsgiQ9mvBR5Uar06EvndFdXChCM0wLRtR
-	 eXj0IhMFINFprUmuvTx2wfVp0uJTVoMtQmL/TiJC91dCnTs9dCe1BD88zlukGvx1dnLLo
-	 CYyGHJnLwSc0NGMmqK859eZDbDGqQqMJOzekLiS29aNilyD0lVOt8VItyA+vIJgfwOzaL
-	 Pi43OvoaAEwxCaJJPWJOSnD8UmToItGGxHeoqPDq7prG1BrK9yC+VDaH9ZQsHEp0U/g==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=P8LBerhs3AzvaPtXT5A+4js32GNL9freqki25UJc6t0=;
+	b=Iem0OoCxZm9Iv9oHaI+ndZPD7rZ1lXvsTkeOZyl1fJ8gktvdr6swbR/DGP1nNapQNpJw
+	 mpzlyTkPBYYDnISb/BGOyOpROYlH832lkENd4XpeQZQZ+U3tKiuR7gZHw1PzPEJz83UtM
+	 8GE4Pj0cgmbWlV9Q0gYi/iFV0uKDY6sTTP0OOGwWijRIupq5jKKkpLq5D05ncCbAzSezv
+	 bjRu9QoDrNq9WwiTF/23Z49UUbnScSUJ/4gCT16nzc0zuWqK6QjYuBSMM1qDS6rV+IpqM
+	 RfRZK+M77fRMROp1FSlZ/inp2Mga45/FR9l/ssldXXMEhHGs4JLgPgV+lIW2jZfUA7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ayU7Cj5Y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kdR/qdr6";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2192606A697;
-	Mon, 21 Dec 2026 17:13:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F658606A68A;
+	Mon, 21 Dec 2026 17:13:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ayU7Cj5Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38F691F000DD;
-	Mon, 21 Dec 2026 17:13:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kdR/qdr6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 749491F000DC;
+	Mon, 21 Dec 2026 17:13:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873220;
-	bh=cR9NjTYAuWmJ2kqbtG1mI6B8MBUx83dB4BKICR6p/1E=;
+	s=k20260515; t=1797873222;
+	bh=P8LBerhs3AzvaPtXT5A+4js32GNL9freqki25UJc6t0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ayU7Cj5YLG5xaZMM9EwoEP/KTFw5NR1lpOV4ElyM4egWDJk8Mpgudez3VMAGDYHUM
-	 7Qs/LrnKgxoBG8D3jM5jHu/rREJxSp6qymtVd7Uu3JX3SvsKcT4zaLFMrp9+rx/dQl
-	 B5wOF1ocBF+H8+Dz2TTFfqpHKZgGNaai2p5+pJj9/uaNEUUCiUYMSrNwROUAVBKHQr
-	 YfSI9DfKK+DOfVtKml3vt8lLNB6a0Ty2OPlocDMtZa1+kSrnYX8zh91QTMrLnl3YHI
-	 pkxxsNKu2K++mvNYas1cWfo6fwCnWJogI18Dxfm98lsMy0rAAvruW0H62YkDcGzDuc
-	 q2iy+KrVSj2hA==
+	b=kdR/qdr67cNfyrQdV2UIDekzmUnnLJO9LkHZJlKgEYbIUrw4+EccsOvqBBOSfAUOH
+	 ezWxjjnZm9QMKCTvUFDKI+YzsNuseh3QYcMMF7b+sfVnme0C4lVu+V5ycTMHNK9Nz6
+	 EMSbo6bSuBAEacULVkfLuYY5ntAwdjXglJ/ndYMdpK+bgFibhxhouFiBVZbadqN/hy
+	 WILuotTrIoBnE0lVVBdwbYlm4HBMDV6dAY2vGCsf6AzTCRryKRmZKvMqGKqZ2jOyu4
+	 EtJUcroV+/Me2vpWpd8X/e/3VOenDo6dtOigFvfIITXZljaUUpcmToeFQiV8WSenuA
+	 WhaFfdkjqT+KA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	oder_chiou@realtek.com,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: codecs: rt5645: Free the hardware EQ parameters on component remove
-Date: Mon, 21 Dec 2026 11:48:49 -0500
-Message-ID: <20261221171316.1184659-14-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] selftests: breakpoints: Skip step_after_suspend_test on systems without a wakeup capable RTC
+Date: Mon, 21 Dec 2026 11:48:50 -0500
+Message-ID: <20261221171316.1184659-15-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,343 +67,232 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
 
-[ Upstream commit 6e7f4c5b30a3b0d47c44be2303d8370e0adfa361 ]
+[ Upstream commit 368e5d4d12a802ee3708800319cd13904721286f ]
 
-component->dev is the underlying I2C bus device, whose devres lifetime
-follows the physical device's probe/remove rather than the ASoC card's
-bind/unbind. The eq_param array was allocated in rt5645_probe() via
-devm_kcalloc(component->dev, ...) but never released on component remove,
-so it leaked one allocation on every card bind/unbind cycle.
+This test puts a system into suspend state and uses CLOCK_BOOTTIME_ALARM
+to wake the system up. This alarm can only wake up systems that have a
+wakeup capable RTC source. On systems without such an RTC (for example,
+most RISC-V boards), this test puts the system into suspend and just
+hangs, requiring power cycling.
 
-Allocate eq_param with plain kcalloc() in rt5645_probe() and free it
-explicitly in rt5645_remove() to keep its lifetime tied to the component.
+clock_getres(CLOCK_BOOTTIME_ALARM) fails with EINVAL on such systems,
+so add a check based on that to skip this test on systems without a
+wakeup capable RTC source.
 
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Link: https://patch.msgid.link/20260923061305.4041197-21-chancel.liu@oss.nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Link: https://lore.kernel.org/r/20261002-breakpoints_rtc-v1-1-a3b6542a0fdf@oss.tenstorrent.com
+Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+Signed-off-by: Shuah Khan <skhan@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `6e7f4c5b30a3` to the checked-out **v7.3.6**
-tree. Each successful card bind allocates a 228-byte hardware EQ array.
-Card unbind leaves that allocation attached to the still-bound I²C
-codec, and the next bind overwrites the driver’s pointer. The patch
-releases the array when its last users are gone. It applies without
-edits, compiles, and passed an isolated test of the patched callbacks.
-RT5645 hardware testing remains unverified.
+## Analysis: selftests: breakpoints: Skip step_after_suspend_test on
+systems without a wakeup capable RTC
 
-### Phase 1 — Commit message
+The local tree is **v7.3.6**. Upstream this is commit `368e5d4d12a80`,
+merged for 7.4 (`next-20261021~27^2`), and it is not in this tree.
 
-- **1.1 Record:** `ASoC: codecs: rt5645` · `Free` · Release the hardware
-  EQ parameters when the audio component is removed.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Chancel Liu
-  <chancel.liu@nxp.com>`, `Link: https://patch.msgid.link/20260923061305
-  .4041197-21-chancel.liu@oss.nxp.com`, and `Signed-off-by: Mark Brown
-  <broonie@kernel.org>`. There are no reporter, tester, reviewer,
-  acknowledgment, `Fixes`, or stable trailers.
-- **1.3 Record:** The author identifies two different lifetimes. The
-  sound card can unbind and rebind while the physical codec stays
-  attached to its I²C driver. The symptom is accumulated kernel memory.
-  The message gives no affected version, crash trace, or observed audio
-  failure.
-- **1.4 Record:** This is an explicit resource-leak fix. The message
-  identifies the allocation, the missing release, and the event that
-  causes accumulation.
+### Phase 1: Commit message
+- **1.1** Subsystem is `selftests: breakpoints:`. The verb is "Skip".
+  The intent is to stop the test from hanging machines that have no
+  wakeup-capable RTC.
+- **1.2** Tags: a Link to the v1 posting, a Signed-off-by from the
+  author (Anirudh Srinivasan, Tenstorrent) and one from Shuah Khan, the
+  kselftest maintainer, who applied it. There are no Reported-by,
+  Tested-by, Reviewed-by, Fixes: or Cc: stable tags.
+- **1.3** The bug: the test arms a `CLOCK_BOOTTIME_ALARM` timerfd and
+  then writes `mem` to `/sys/power/state`. If no RTC can wake the
+  system, nothing ever resumes it. The machine stays suspended and needs
+  a power cycle. The author names most RISC-V boards as affected.
+- **1.4** This is an openly described fix for a test-induced hang, not a
+  hidden fix.
 
-### Phase 2 — Diff
+Record: a selftest hang fix that is clearly labelled.
 
-- **2.1 Record:** One file, `sound/soc/codecs/rt5645.c`, changes by
-  **+7/−4** across two functions.
-- **2.2 Record:** In `rt5645_probe()`, `devm_kcalloc(component->dev, …)`
-  becomes `kcalloc(…)`. The dimensions, zero initialization,
-  `GFP_KERNEL`, and `-ENOMEM` handling are preserved. In
-  `rt5645_remove()`, the driver still resets the codec, then frees
-  `eq_param` and clears the pointer.
-- **2.3 Record:** The bug is an ownership mismatch. Devres retains each
-  allocation until I²C driver detach. Component removal previously
-  performed only a register reset, so each subsequent successful probe
-  stored a new pointer while the prior allocation remained on the
-  device’s resource list.
-- **2.4 Record:** The fix is surgical. After allocation succeeds, the
-  codec probe has no later error return. If subsequent ASoC setup fails,
-  the core invokes component removal for the successfully probed
-  component. The main regression risk is freeing the array while an EQ
-  consumer can still use it. The teardown ordering checked in Phase 5
-  supports the earlier free. [Codec probe and remove](/home/sasha/linux-
-  cve/sound/soc/codecs/rt5645.c:3448) · [ASoC probe
-  unwind](/home/sasha/linux-cve/sound/soc/soc-core.c:1493)
+### Phase 2: Diff
+- **2.1** One file, +11/-0. It adds `#include <time.h>`, a `struct
+  timespec res`, and a `clock_getres()` check in `suspend()`. Surgical.
+- **2.2** Before: `suspend()` always armed the alarm and suspended.
+  After: if `clock_getres(CLOCK_BOOTTIME_ALARM)` fails, the test exits
+  with `ksft_exit_skip`. This happens before any timer is created and
+  before `ksft_set_plan()`, so the skip/plan ordering problem fixed
+  earlier by `f000a39c27cc5` does not come back.
+- **2.3** Category: logic fix, a missing precondition check. I verified
+  the mechanism in this tree:
+  - `alarm_clock_getres()` returns `-EINVAL` when
+    `!alarmtimer_get_rtcdev()` (`kernel/time/alarmtimer.c:600-603`).
+  - `timerfd_create()` checks only the clockid and `CAP_WAKE_ALARM`,
+    never the RTC (`fs/timerfd.c:433-444`). So the old code's
+    `timerfd_create` succeeded even with no RTC.
+  - `alarmtimer_suspend()` returns 0 without programming anything when
+    there is no rtcdev (`alarmtimer.c:232-235`). Suspend therefore
+    proceeds with no wake source, which is the hang.
+- **2.4** Obviously correct. When an RTC is present, `getres` returns 0
+  and behaviour is unchanged. It touches only test code, so kernel
+  regression risk is zero.
 
-### Phase 3 — Git history
+### Phase 3: Git history
+- **3.1** `suspend()` dates from `bfd092b8c2728` (2016, v4.6 era). The
+  success check comes from `07b7c2b4eca3f` (2025). The hang has existed
+  as long as the test has.
+- **3.2** No Fixes: tag. The underlying assumption goes back to the
+  original 2016 test.
+- **3.3** The file's index in the patch is `ca2aaab9e4caa`, the same
+  blob as
+  `HEAD:tools/testing/selftests/breakpoints/step_after_suspend_test.c`.
+  The patch is standalone, not part of a series.
+- **3.4** The author is an occasional contributor (a RISC-V platform
+  vendor). The maintainer applied it.
+- **3.5** No dependencies.
 
-- **3.1 Record:** Blame attributes the current `devm_kcalloc()` spelling
-  to `a86854d0c599`. The ownership bug goes back to `be77b38a3668`,
-  which introduced speaker HWEQ and allocated the array with
-  `devm_kzalloc(codec->dev, …)` in codec probe. Ancestry places that
-  commit in **v4.4-rc1** and outside v4.3. It is an ancestor of this
-  checkout.
-- **3.2 Record:** There is no `Fixes` trailer to follow. Inspection of
-  the original diff establishes the introducing change independently.
-  `79223bf19091` converted the driver to component callbacks and
-  preserved the device-managed allocation.
-- **3.3 Record:** Recent local changes include initial jack detection at
-  probe (`54b279699279`) and button-timer shutdown on I²C removal
-  (`73c282c249ed`). Neither releases the EQ array. The candidate was
-  submitted in a series, but its change to this driver stands alone.
-- **3.4 Record:** Chancel Liu has prior ASoC contributions, including
-  `de27e0cadcce` in `fsl-asoc-card`, and authored related lifetime fixes
-  for RT1011 and RT5677-SPI. `MAINTAINERS` lists Oder Chiou for Realtek
-  codecs and Mark Brown and Liam Girdwood for ASoC. [Realtek
-  entry](/home/sasha/linux-cve/MAINTAINERS:22991) · [ASoC
-  entry](/home/sasha/linux-cve/MAINTAINERS:25662)
-- **3.5 Record:** The candidate introduces no helper, shared structure,
-  or dependency on another series member. Applying and compiling it
-  alone confirmed that the local tree supplies everything it needs.
+### Phase 4: Mailing list
+- **4.1** `b4 dig -a` finds only v1 (2026-10-02). The thread has one
+  other message, the author's "Gentle ping" (2026-10-16). There is no
+  other review, no NAK and no stable discussion.
+- **4.2** It went to Shuah Khan, linux-kselftest and LKML. The
+  maintainer applied it.
+- **4.3** No external bug report. The symptom is described by the
+  author, a platform vendor.
+- **4.4** Single patch.
+- **4.5** A `lei` search finds no stable-list discussion. There is
+  precedent: two earlier fixes to this same test went to stable.
+  `c66be905cda24` shipped in 6.1.113, 6.6.55, 6.10.14 and 6.11.3.
+  `07b7c2b4eca3f` shipped in 6.12.42, 6.15.10 and 6.16.1.
 
-### Phase 4 — Mailing-list evidence
+### Phase 5: Code semantics
+- **5.1-5.3** Only `suspend()` changes. It is called from `main()` only
+  when `-n` is not given.
+- **5.4** `step_after_suspend_test` is in `TEST_GEN_PROGS` for every
+  architecture (breakpoints Makefile line 6). So a full kselftest run on
+  a RISC-V board, or any other platform without a wakeup RTC, hits it.
+- **5.5** No other kselftest has the same pattern that needs fixing
+  here.
 
-- **4.1 Record:** `b4 dig` matched patch 20/21 by patch ID. It found v1
-  on September 21 and v2 on September 23, 2026. Both RT5645 diffs have
-  the same patch ID, and v2 matches the commit. The retrieved threads
-  contained no reply directly referencing either RT5645 submission. Mark
-  Brown acknowledged applying the series upstream. No RT5645-specific
-  objection or stable nomination was visible in those threads. [v1 patch
-  ](https://patch.msgid.link/20260921104640.1941554-21-
-  chancel.liu@oss.nxp.com) · [v2 patch](https://patch.msgid.link/2026092
-  3061305.4041197-21-chancel.liu@oss.nxp.com) · [Maintainer
-  reply](https://lore.kernel.org/linux-
-  sound/179016644123.322763.10859857651424691180.b4-ty@b4/)
-- **4.2 Record:** `b4 dig -w` confirmed that Oder Chiou, Mark Brown,
-  Liam Girdwood, `linux-sound`, and `linux-kernel` were original
-  recipients. Brown signed off. No individual RT5645 `Reviewed-by` was
-  found.
-- **4.3 Record:** The commit link leads to the patch submission. The
-  author explicitly says the RT5645 finding came from code analysis and
-  that repeated hardware bind/unbind testing was performed on
-  **WM8962**. The retrieved material gives no RT5645 user count or
-  hardware test result. [Author’s v2 cover
-  letter](https://lists.openwall.net/linux-kernel/2026/09/23/611)
-- **4.4 Record:** The 21-patch series addresses resource lifetimes
-  across several codecs. The neighboring RT1011 and RT5514-SPI changes
-  touch their own drivers. The v2 changelog identifies no
-  RT5645-specific code revision. [Series and
-  changelog](https://lists.openwall.net/linux-kernel/2026/09/23/611)
-- **4.5 Record:** Stable-list searches produced no verifiable
-  discussion. Direct archive requests returned errors, and indexed
-  searches found no matching result. Stable-list history is therefore
-  **unverified** and carries no weight in the decision.
+### Phase 6: Local tree
+- **6.1** The buggy code is present in v7.3.6.
+- **6.2** `git apply --check` of the upstream patch succeeds, and the
+  pre-image blob is identical. Clean apply.
+- **6.3** This tree has no other fix for the same hang.
 
-### Phase 5 — Call paths and resource lifetime
+### Phase 7: Subsystem
+- **7.1** kselftest, test code only. It is peripheral to the kernel, but
+  it matters to stable validation: CI labs run kselftests against stable
+  RCs.
+- **7.2** The file changes rarely, about once a year.
 
-- **5.1 Record:** The only modified functions are `rt5645_probe()` and
-  `rt5645_remove()`.
-- **5.2 Record:** `rt5645_i2c_probe()` registers
-  `soc_component_dev_rt5645` against `&i2c->dev`. The ASoC component
-  stores that device pointer. Its `.probe` and `.remove` callbacks run
-  through `snd_soc_component_probe()` and `snd_soc_component_remove()`
-  during card setup and teardown. [Codec
-  registration](/home/sasha/linux-cve/sound/soc/codecs/rt5645.c:4273) ·
-  [Component device assignment](/home/sasha/linux-cve/sound/soc/soc-
-  component.c:32) · [Callback dispatch](/home/sasha/linux-
-  cve/sound/soc/soc-component.c:328)
-- **5.3 Record:** The array consumers are the `Speaker HWEQ` mixer
-  get/put callbacks and `rt5645_enable_hweq()` on speaker power-up. Card
-  cleanup disconnects ALSA and waits for open files to close, shuts down
-  DAPM, and flushes card delayed work before removing link components.
-  The speaker power-down branch does not read `eq_param`. [EQ
-  controls](/home/sasha/linux-cve/sound/soc/codecs/rt5645.c:709) ·
-  [Speaker event](/home/sasha/linux-cve/sound/soc/codecs/rt5645.c:1849)
-  · [Teardown order](/home/sasha/linux-cve/sound/soc/soc-core.c:1944) ·
-  [Disconnect semantics](/home/sasha/linux-cve/sound/core/init.c:582)
-- **5.4 Record:** The `cht-bsw-rt5645` machine driver provides a
-  concrete path. Its platform probe registers the card, card bind probes
-  the link components, and managed card unregister invokes card unbind
-  and component removal. The platform card and I²C codec are separate
-  devices. The machine driver exposes the standard owner-write-only
-  bind/unbind interface. [Machine driver](/home/sasha/linux-
-  cve/sound/soc/intel/boards/cht_bsw_rt5645.c:704) · [Card
-  unregister](/home/sasha/linux-cve/sound/soc/soc-core.c:2468) ·
-  [Bind/unbind permissions](/home/sasha/linux-
-  cve/drivers/base/bus.c:235)
-- **5.5 Record:** The local RT1011 driver has an analogous device-
-  managed coefficient allocation in component probe. Its separate series
-  patch is `48f1dfbfe4e5`. A search of RT5645 found one allocation site
-  for `eq_param`. [RT1011 allocation](/home/sasha/linux-
-  cve/sound/soc/codecs/rt1011.c:2056)
+### Phase 8: Impact and risk
+- **8.1** Affected: anyone running kselftests as root on hardware
+  without a wakeup-capable RTC, which includes many RISC-V and some
+  embedded boards.
+- **8.2** Triggered deterministically on every run on such hardware. It
+  needs root.
+- **8.3** The test machine hangs in suspend until someone power-cycles
+  it. For CI labs that means a lost board and a stalled test run.
+  Severity is MEDIUM-HIGH for test infrastructure and none for
+  production kernels.
+- **8.4** Benefit is moderate. Stable-kernel CI on these boards stops
+  hanging. Risk is close to zero: 11 lines, userspace test only, and
+  unchanged behaviour where an RTC exists.
 
-### Phase 6 — Local applicability
+### Phase 9: Synthesis
+**For:**
+- It fixes a deterministic test-induced hang that needs a power cycle.
+- The kernel mechanism is verified in this tree.
+- It is tiny, test-only, and applies cleanly.
+- The maintainer applied it.
+- Earlier fixes to this exact test went to stable.
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The Makefile agrees. The local allocation is at line
-  3491 and the reset-only remove callback at line 3505.
-  [Allocation](/home/sasha/linux-cve/sound/soc/codecs/rt5645.c:3491) ·
-  [Removal](/home/sasha/linux-cve/sound/soc/codecs/rt5645.c:3505)
-- **6.2 Record:** Both hunks passed `git apply --check` against the
-  worktree and index. Each applied with a one-line offset and required
-  no edit. An isolated x86-64 Kbuild with `CONFIG_SND_SOC_RT5645=y`
-  compiled the patched `rt5645.o`.
-- **6.3 Record:** Local history includes EQ allocation-failure handling
-  and EQ byte-order changes. The checked-out code still retains the
-  array at component removal. No equivalent lifetime fix was found.
+**Against:**
+- No kernel runtime bug is fixed.
+- No external reports or reviews beyond the maintainer applying it.
 
-### Phase 7 — Subsystem context
+**Unresolved:** none that affect the decision.
 
-- **7.1 Record:** **PERIPHERAL**, specific to the Realtek RT5645/RT5650
-  I²C audio codec driver. [Kconfig](/home/sasha/linux-
-  cve/sound/soc/codecs/Kconfig:1866)
-- **7.2 Record:** The codec subsystem is active. The latest 20 local
-  codec commits include GPIO, runtime-PM, channel-count, and clocking
-  fixes. The RT5645 file history also shows ongoing maintenance, while
-  the EQ ownership predates that recent work.
+**Stable rules:**
+1. Obviously correct: PASS. The kernel `-EINVAL` path is verified.
+2. Real bug: PASS. The test hangs the system.
+3. Important: PASS for test infrastructure; it is a hang.
+4. Small: PASS, +11 lines in one file.
+5. No new features: PASS.
+6. Applies to this tree: PASS, verified.
 
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** Affected systems use `CONFIG_SND_SOC_RT5645` and
-  instantiate a card with this codec driver. Probe allocates the table
-  regardless of whether anyone uses the EQ control.
-- **8.2 Record:** Accumulation requires repeated component probe/removal
-  while the codec remains bound to I²C. Ordinary playback and mixer
-  writes do not allocate another table. The verified manual trigger
-  requires write access to owner-only driver attributes. No ordinary
-  unprivileged trigger or field frequency was established.
-- **8.3 Record:** **LOW severity per cycle.** Each completed cycle
-  retains 57 four-byte entries, **228 bytes of payload**, plus devres
-  overhead, until codec-driver detach. The retained amount grows with
-  the number of cycles. No crash, OOM, or audio corruption was
-  demonstrated. [Entry count](/home/sasha/linux-
-  cve/sound/soc/codecs/rt5645.c:57) · [Entry layout](/home/sasha/linux-
-  cve/sound/soc/codecs/rt5645.c:405) · [Devres
-  lifetime](/home/sasha/linux-cve/drivers/base/devres.c:931)
-- **8.4 Record:** **Modest benefit, low regression risk.** The benefit
-  is recovery of a known allocation on every affected teardown. The
-  change preserves allocation size, initialization, failure handling,
-  and hardware reset order. The compiled driver and isolated callback
-  checks support the fix. Hardware validation is the remaining
-  limitation.
-
-### Phase 9 — Stable decision
-
-- **9.1 Record:** The evidence for backporting is the confirmed local
-  leak, a reachable card lifecycle, paired allocation and release, clean
-  application, and successful compile and callback checks. The evidence
-  weighing against urgency is the small allocation and lifecycle-
-  specific trigger. RT5645 hardware behavior, frequency in deployed
-  systems, and complete stable-list history remain unverified.
-- **9.2 Record:** Applying the requested criteria to this checkout
-  yields the following results. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:10)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | **PASS** | Ownership and teardown
-order checked. Patched object compiled. Isolated callback tests covered
-successful cycles and allocation failure. |
-| 2. Fixes a real user-affecting bug | **PASS** | Kernel memory
-accumulates across supported card lifecycle operations. |
-| 3. Important enough for stable | **PASS** | The per-cycle cost is
-small, but the cumulative leak is deterministic and the correction is
-low risk. |
-| 4. Small and contained | **PASS** | One driver, two callbacks, +7/−4.
-|
-| 5. No new feature or API | **PASS** | Only private allocation
-ownership changes. |
-| 6. Applies to this tree | **PASS** | Both hunks apply unchanged, and
-the patched codec object builds. |
-
-- **9.3 Record:** No exception category is needed. This qualifies as an
-  ordinary resource-leak fix.
-- **9.4 Record:** Backport the commit unchanged to the checked-out
-  v7.3.6 tree.
+**Exception category:** a selftest fix. These are routinely taken, and
+this file has precedent.
 
 ### Verification
+- [Phase 1] Read the full commit (`368e5d4d12a80`). Tags are Link plus
+  two Signed-off-by (author, Shuah Khan). No Reported-by or Tested-by.
+- [Phase 2] `alarmtimer.c:600-603`: `alarm_clock_getres` returns
+  `-EINVAL` without rtcdev. `timerfd.c:433-444`: no RTC check in
+  `timerfd_create`. `alarmtimer.c:232-235`: suspend returns 0 and
+  programs nothing without rtcdev. That is the hang mechanism.
+- [Phase 3] `git blame`: `suspend()` comes from `bfd092b8c2728` (2016),
+  with check lines from `07b7c2b4eca3f`/`c66be905cda24`. `git log` on
+  the file shows no dependent changes.
+- [Phase 3] `git merge-base --is-ancestor 368e5d4d12a80 HEAD`: not in
+  this tree. `git describe --contains` gives `next-20261021~27^2`.
+- [Phase 4] `b4 dig -a`: only v1 exists. `b4 dig -m`: the thread has 2
+  messages (patch plus the author's ping). No review, NAK or stable
+  discussion.
+- [Phase 4] `lei q` on lore: no other discussion since 2026-10-01.
+- [Phase 4] stable-queue releases: `c66be905cda24` and `07b7c2b4eca3f`
+  (same test) shipped in 6.1/6.6/6.10/6.11 and 6.12/6.15/6.16 stable.
+- [Phase 5] Breakpoints Makefile: `step_after_suspend_test` is built for
+  every ARCH.
+- [Phase 6] `git describe HEAD` gives v7.3.6. The `HEAD` blob
+  `ca2aaab9e4caa` matches the patch's pre-image, and `git apply --check`
+  succeeds.
+- UNVERIFIED: how many specific RISC-V boards lack a wakeup RTC (taken
+  from the author's statement; it does not drive the decision).
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the repository root, matching project-memory location,
-HEAD, `git describe`, and Makefile. The matching project had no memory
-directory. A path-limited subject search located the commit. `git show`
-confirmed its author, body, and three trailers. |
-| 2 | Inspected `git show --numstat -p`, both complete callbacks, the EQ
-count and entry layout, and both allocator definitions. Confirmed +7/−4,
-zero initialization, the unchanged failure return, and the reset-before-
-free order. |
-| 3 | Ran line-limited `git blame`, inspected the introducing and
-conversion diffs, and used `git merge-base --is-ancestor` against
-release tags and HEAD. Path-limited file, subject, and author histories
-distinguished the original ownership bug from later allocator, error-
-handling, jack, and timer changes. Checked author and maintainer roles
-against `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, then `-a`, `-w`, and `-m` separately because this
-b4 version rejects combining them. Compared the two submitted patch IDs
-and searched the retrieved v1 and v2 threads, containing 33 and 28
-messages respectively, for direct replies. Read the cover letter and
-maintainer reply. Direct web/archive requests returned access or server
-errors, including HTTP 403/503. A stable-list query through b4 and
-indexed web searches did not verify additional discussion. |
-| 5 | With no semcode tool available, searched and read the codec,
-machine driver, ASoC core, ALSA disconnect, DAPM, sysfs, and devres
-code. Traced registration, bind, failed-probe unwind, unbind, all direct
-EQ consumers, and the analogous RT1011 allocation. |
-| 6 | Checked the local file against HEAD, inspected recent path
-history, and ran worktree and index apply checks. Applied the patch to a
-temporary copy and built the codec with Kbuild. `file` and `nm`
-confirmed an x86-64 object containing both callbacks. The reviewed
-checkout’s driver file remained unchanged. |
-| 7 | Read codec Kconfig, Makefile, `MAINTAINERS`, and the last 20
-codec-subsystem commits to verify configuration, scope, ownership, and
-activity. |
-| 8 | Checked bind/unbind mode `0200` and physical-device devres
-release. An isolated harness executed the exact patched probe/remove
-bodies with hardware and kernel services stubbed. Four successful cycles
-matched four allocations with four frees, confirmed 228 zeroed bytes per
-allocation, and verified pointer clearing. An injected allocation
-failure returned `-ENOMEM`. No RT5645 hardware run was performed. |
-| 9 | Compared the verified scope, impact, test coverage, and
-applicability against the checkout’s `stable-kernel-rules.rst`. The
-recommendation relies on the local ownership defect and its tested
-correction. |
+This small, verified-correct, test-only fix stops a selftest from
+hanging machines without a wakeup-capable RTC. It applies cleanly to
+v7.3.6 and matches earlier stable backports of fixes to this same test.
 
 **YES**
 
- sound/soc/codecs/rt5645.c | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ .../selftests/breakpoints/step_after_suspend_test.c   | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/sound/soc/codecs/rt5645.c b/sound/soc/codecs/rt5645.c
-index 3c4354d885093..0042dcb629a59 100644
---- a/sound/soc/codecs/rt5645.c
-+++ b/sound/soc/codecs/rt5645.c
-@@ -3488,10 +3488,8 @@ static int rt5645_probe(struct snd_soc_component *component)
- 	if (rt5645->pdata.long_name)
- 		component->card->long_name = rt5645->pdata.long_name;
+diff --git a/tools/testing/selftests/breakpoints/step_after_suspend_test.c b/tools/testing/selftests/breakpoints/step_after_suspend_test.c
+index ca2aaab9e4caa..727790259429a 100644
+--- a/tools/testing/selftests/breakpoints/step_after_suspend_test.c
++++ b/tools/testing/selftests/breakpoints/step_after_suspend_test.c
+@@ -18,6 +18,7 @@
+ #include <sys/timerfd.h>
+ #include <sys/types.h>
+ #include <sys/wait.h>
++#include <time.h>
  
--	rt5645->eq_param = devm_kcalloc(component->dev,
--		RT5645_HWEQ_NUM, sizeof(struct rt5645_eq_param_s),
--		GFP_KERNEL);
--
-+	rt5645->eq_param = kcalloc(RT5645_HWEQ_NUM,
-+				   sizeof(struct rt5645_eq_param_s), GFP_KERNEL);
- 	if (!rt5645->eq_param)
- 		return -ENOMEM;
+ #include "kselftest.h"
  
-@@ -3504,7 +3502,12 @@ static int rt5645_probe(struct snd_soc_component *component)
+@@ -158,11 +159,21 @@ void suspend(void)
+ 	int err;
+ 	int count_before;
+ 	int count_after;
++	struct timespec res;
+ 	struct itimerspec spec = {};
  
- static void rt5645_remove(struct snd_soc_component *component)
- {
-+	struct rt5645_priv *rt5645 = snd_soc_component_get_drvdata(component);
+ 	if (getuid() != 0)
+ 		ksft_exit_skip("Please run the test as root - Exiting.\n");
+ 
++	/*
++	 * CLOCK_BOOTTIME_ALARM cannot wake up systems that don't have a
++	 * wakeup capable RTC from suspend. Check if we have a wakeup-capable
++	 * RTC to prevent this test from causing the system to hang after
++	 * it suspends.
++	 */
++	if (clock_getres(CLOCK_BOOTTIME_ALARM, &res) != 0)
++		ksft_exit_skip("No wakeup-capable RTC for CLOCK_BOOTTIME_ALARM\n");
 +
- 	rt5645_reset(component);
-+
-+	kfree(rt5645->eq_param);
-+	rt5645->eq_param = NULL;
- }
- 
- #ifdef CONFIG_PM
+ 	timerfd = timerfd_create(CLOCK_BOOTTIME_ALARM, 0);
+ 	if (timerfd < 0)
+ 		ksft_exit_fail_msg("timerfd_create() failed\n");
 -- 
 2.53.0
 
