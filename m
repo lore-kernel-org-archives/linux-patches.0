@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870205;
-	b=jAtHWCY/sTNsput4Ymn3yRMGfHhcD0JG/aXt4AZhSLFwMTlkdX8mmsbmLdy1yveg0cAT
-	 RthxGRbgHg7TJP3Dy5lMtCGNTWuMV8x9cR3JrTytsmPHjt/SmAF4L4IxUYJ9ydGrGrOOf
-	 MBkaWx7pCz1fbgjhGAhJ1rHXVb0MnPFcKsGGK8KMIiSHIHrxXXwpAZ7oXjs7PXxxn3oAH
-	 DJt8tpCWnOIWTnmRu0Cm71h7BC2bBIaXXSCBJpnpNdDaTpbKR8BCKkfIctop1DxDcB7Y2
-	 IKWsqf+k8IUZ/Spkv/mfrKKwnWbzBgkPDETyzCzDZhcU82e3Hn97Gdm5HjFuON7euDg==
+	t=1797870207;
+	b=e5s5plzgcur9r0lrZ0QYiz0wenVT5Wg7sypGjjdFJcLx8kJ4SVPI3UBRmexwYEaXxACS
+	 P7/l66mK1ISLK1mYFlHg2dFwxrrC+z7ttA5tisDfzv0NiND61b5AWU3ygxoO8seQZ520S
+	 UgnH9I65FaYFINSgZiXPUU19TJhR2an4x4SN8TSLxV7R+MfmGFHQwWLP0h1SXdCj/rxZb
+	 F5dS4+QjHQ6OvTxlEoJom513+/i14LbCdf0PpA6ibM8/YS1Y6lB/cQ/5ieTuHu8S7iRFV
+	 UKFcV49/aDQrWRtB3eEBbqeXKJHCIDFzGWMIkPsnsGZYnNgtSpabQu4tm9oSgnR1vnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870205;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870207;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wySkSOKPNeAjciPpRqZrV5gWOBwikJryyVIb2HDvtKI=;
-	b=hwHoVDtJNmWtg0qxcFjt2X4gSLtQ8HR31F9rYfb73Jc1mmsVMnvcqIwrVOudNiaJWjcy
-	 VXEXkuYjgeUmv0G2QRyVSZtbk4ximKR3PDJ1zP8T4rG3T+GqH1hx5D5W2EaON3yaBay4n
-	 mpmskXXf7Evh5KJxtJG9XQenvIctLWpN/JogJi6CYC9Q/D3+JkRmWi5odUuB+i0UE5OC8
-	 mJNFkXP+jbzE+A1bKOtV31byzNsxmNKbWzHr3H4PfNecEgogfsbcQxxa4DW0fmGFWAI/X
-	 hhbf7HL7MJGtXx9MlgXZFdcG1jhH9OqhmhHpuyhCJ+I3aB1lIM128Iz0bL8wfd6Rl4w==
+	bh=eua15K/cA0SQwWM4s1XL3VWbs1DnieoBG1CbzTyNu3A=;
+	b=bPjBT+d5YLuo3XmZ0raVqj1HOEzvBpQVAEMo2qqaurmUWqZ/kvT4+pgKqeEXOBt2gSKk
+	 qeXkvBEusSkaS9igETdolglWktblb8Jf+Qbl8QYzd5M8iXm4HWBCLhckYOU5W2RDIP/lM
+	 SRoaxd3DXmsYlCcCMg33kHSrbMjugLBVLkMqI25vyb5B9WIf0O2ogAhyfTUWNfpqfkkmj
+	 lEB/wEdwtSfOyIDW9MPkXCACJFUNHTubzlHsWTOIRx275COPD2Yp2zmBqyMgVxZhJN6PI
+	 Y9AQ1ZeDbjlUlnmlASfEX/wQCXTCuS0S35UNlKapGxIX98tvwoCGVKE3X0mzwTdePww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lEqAiYWs;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AY4vjsWy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45285606A31A;
-	Mon, 21 Dec 2026 16:23:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8FDD606A31A;
+	Mon, 21 Dec 2026 16:23:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lEqAiYWs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6A011F000D9;
-	Mon, 21 Dec 2026 16:23:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AY4vjsWy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 275701F000D9;
+	Mon, 21 Dec 2026 16:23:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870205;
-	bh=wySkSOKPNeAjciPpRqZrV5gWOBwikJryyVIb2HDvtKI=;
+	s=korg; t=1797870207;
+	bh=eua15K/cA0SQwWM4s1XL3VWbs1DnieoBG1CbzTyNu3A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lEqAiYWs6kfNFKmKb359neU1AlbyfynC9dF9py3UoggBP24RrAMeZbmhx5gzzPDET
-	 HYlmvX0a3oW8Tso6KOtY6nMlU4/T3bWQ8pAkEUkuJ/qBj7kBG82vr8mhT+2komUs/W
-	 DFLCvpY9jpaBODVeuPFo96ViGlXbqCfiTT1xBra0=
+	b=AY4vjsWyKy/G8N20sNw/yU7KPIyrFPHQB5Gb7o14OdmXGIbKIMyjSr52KdfoCqMpt
+	 qbfLrNLG0ikmvJyrf69zP7U9YzWiVwz86elZwzJ/RLODdaLzeUV1VnewZYsIsw8NM6
+	 ZStobEV0uMr2/+/pKeco+oyqq9pItvd9eyyYVdfo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nicolas Schier <n.schier@fritz.com>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Nathan Chancellor <nathan@kernel.org>
-Subject: [PATCH 6.18 326/336] kbuild: Move clangs -Wunsequenced-volatile to W=2
-Date: Mon, 21 Dec 2026 16:54:27 +0100
-Message-ID: <20261221155110.969796890@linuxfoundation.org>
+	Sven Schnelle <svens@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 317/336] s390/kprobes: Disable probing of ssm,lpsw,lpswe and lpswey
+Date: Mon, 21 Dec 2026 16:54:18 +0100
+Message-ID: <20261221155110.750653916@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -68,74 +69,88 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nathan Chancellor <nathan@kernel.org>
+From: Sven Schnelle <svens@linux.ibm.com>
 
-commit 78630b946bdd7b6ff208d49aaab4aa1a5294620c upstream.
+[ Upstream commit 5489d503c8931565a39d28daaf55e0227722a7c4 ]
 
-Clang recently added -Wunsequenced-volatile [1][2], a sub-warning of
--Wunsequenced, to warn when accessing a volatile object multiple times
-unsequenced, which is undefined behavior per C11 5.1.2.3.p2 and 6.5.p2.
+These instructions can modify the PER bit and confuse kprobe
+handling. Therefore forbid to place probes at these instructions. A
+user can simply probe before the instruction.
 
-The side effects in an initializer list are indeterminately sequenced
-relative to each other (C11 6.7.9p23), not unsequenced, resulting in a
-bogus warning in kernel/sched/topology.c.
-
-  In file included from kernel/sched/build_utility.c:86:
-  kernel/sched/topology.c:2008:29: error: unsequenced accesses to volatile qualified 'jiffies' [-Werror,-Wunsequenced-volatile]
-   1998 |                 .last_balance           = jiffies,
-        |                                           ~~~~~~~
-   1999 |                 .balance_interval       = sd_weight,
-   2000 |
-   2001 |                 /* 50% success rate */
-   2002 |                 .newidle_call           = 512,
-   2003 |                 .newidle_success        = 256,
-   2004 |                 .newidle_ratio          = 512,
-   2005 |                 .newidle_stamp          = now,
-   2006 |
-   2007 |                 .max_newidle_lb_cost    = 0,
-   2008 |                 .last_decay_max_lb_cost = jiffies,
-        |                                           ^
-
-There is a proposed fix on the LLVM side [3] but there is no guarantee
-it is accepted or applied in a timely manner. This warning appears in
-every clang build because build_utility.c always includes topology.c and
-is built unconditionally, breaking the build with CONFIG_WERROR=y / W=e
-(such as with x86_64_defconfig).
-
-Most of the other instances of -Wunsequenced-volatile found in tree
-involve jiffies, which is marked volatile merely to avoid coalescing
-loads, not because it has other side effects. Those instances were
-generally in old code, so while they may be pointing out undefined
-behavior on paper, they do not appear to be problems in practice.
-
-Move -Wunsequenced-volatile to W=2. While it does not happen all that
-often, many developers and maintainers uses W=1, so they'd continue to
-see this bogus warning. If this warning is fixed not to warn like above,
-this could be re-enabled to see how frequently these warnings happen in
-new development.
-
+Fixes: 4ba069b802c2 ("[S390] add kprobes support.")
 Cc: stable@vger.kernel.org
-Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
-Link: https://github.com/llvm/llvm-project/commit/46512279b688d3db7fbda7e97420b9a398d1333 [2]
-Link: https://github.com/llvm/llvm-project/pull/248346 [3]
-Reviewed-by: Nicolas Schier <n.schier@fritz.com>
-Acked-by: Nick Desaulniers <ndesaulniers@google.com>
-Link: https://patch.msgid.link/20261217-kbuild-unsequenced-volatile-v1-1-996659b09cf7@kernel.org
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+Signed-off-by: Sven Schnelle <svens@linux.ibm.com>
+Acked-by: Heiko Carstens <hca@linux.ibm.com>
+Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- scripts/Makefile.extrawarn |    1 +
- 1 file changed, 1 insertion(+)
+ arch/s390/include/asm/kprobes.h |    7 +++----
+ arch/s390/lib/probes.c          |   19 +++++++++++--------
+ 2 files changed, 14 insertions(+), 12 deletions(-)
 
---- a/scripts/Makefile.extrawarn
-+++ b/scripts/Makefile.extrawarn
-@@ -177,6 +177,7 @@ KBUILD_CFLAGS += -Wno-shift-negative-val
+--- a/arch/s390/include/asm/kprobes.h
++++ b/arch/s390/include/asm/kprobes.h
+@@ -20,10 +20,9 @@
  
- ifdef CONFIG_CC_IS_CLANG
- KBUILD_CFLAGS += -Wno-enum-enum-conversion
-+KBUILD_CFLAGS += $(call cc-option,-Wno-unsequenced-volatile)
- endif
+ #define BREAKPOINT_INSTRUCTION	0x0002
  
- ifdef CONFIG_CC_IS_GCC
+-#define FIXUP_PSW_NORMAL	0x08
+-#define FIXUP_BRANCH_NOT_TAKEN	0x04
+-#define FIXUP_RETURN_REGISTER	0x02
+-#define FIXUP_NOT_REQUIRED	0x01
++#define FIXUP_PSW_NORMAL	0x04
++#define FIXUP_BRANCH_NOT_TAKEN	0x02
++#define FIXUP_RETURN_REGISTER	0x01
+ 
+ int probe_is_prohibited_opcode(u16 *insn);
+ int probe_get_fixup_type(u16 *insn);
+--- a/arch/s390/lib/probes.c
++++ b/arch/s390/lib/probes.c
+@@ -16,8 +16,10 @@ int probe_is_prohibited_opcode(u16 *insn
+ 	switch (insn[0] >> 8) {
+ 	case 0x0c:	/* bassm */
+ 	case 0x0b:	/* bsm	 */
+-	case 0x83:	/* diag  */
+ 	case 0x44:	/* ex	 */
++	case 0x80:	/* ssm   */
++	case 0x82:	/* lpsw  */
++	case 0x83:	/* diag  */
+ 	case 0xac:	/* stnsm */
+ 	case 0xad:	/* stosm */
+ 		return -EINVAL;
+@@ -26,10 +28,18 @@ int probe_is_prohibited_opcode(u16 *insn
+ 		case 0x00: /* exrl   */
+ 			return -EINVAL;
+ 		}
++		break;
++	case 0xeb:
++		switch (insn[2] & 0xff) {
++		case 0x71: /* lpswey */
++			return -EINVAL;
++		}
++		break;
+ 	}
+ 	switch (insn[0]) {
+ 	case 0x0101:	/* pr	 */
+ 	case 0xb25a:	/* bsa	 */
++	case 0xb2b2:	/* lpswe */
+ 	case 0xb240:	/* bakr  */
+ 	case 0xb258:	/* bsg	 */
+ 	case 0xb218:	/* pc	 */
+@@ -70,13 +80,6 @@ int probe_get_fixup_type(u16 *insn)
+ 	case 0x87:	/* bxle	*/
+ 		fixup = FIXUP_BRANCH_NOT_TAKEN;
+ 		break;
+-	case 0x82:	/* lpsw	*/
+-		fixup = FIXUP_NOT_REQUIRED;
+-		break;
+-	case 0xb2:	/* lpswe */
+-		if ((insn[0] & 0xff) == 0xb2)
+-			fixup = FIXUP_NOT_REQUIRED;
+-		break;
+ 	case 0xb9:	/* bctgr */
+ 		if ((insn[0] & 0xff) == 0x46)
+ 			fixup = FIXUP_BRANCH_NOT_TAKEN;
 
 
