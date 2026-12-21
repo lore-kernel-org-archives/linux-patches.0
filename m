@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874861;
-	b=iyFtVVIUNizLfR+VAV7VrpMMqaxEEjcP4vdVc8UaN588U8hkT2IvFyUUI2kZbuzKJvKS
-	 W91C4CK0oTEpmHBdfyh/ca21ozZiBz9uZagFBWdU/YvGUnDyrNRlsDb5BOzvBzwyrSifQ
-	 55RE0D3/v+Wx7OgIctZukoCCUkSLPn0eyHqQyboSPNHnCSGlj5X8PrgHuBf9hp81wr5KP
-	 n928v+fAVVduFen6ZCRm7hHdb1fLLZEx/P3kTuzjpO4c4LzA7MDNywkJ3+jZiIqLgYwRH
-	 zhMosfgBjp8lONj1GhSO6VOQJnLwBqtoXbSflK0JGeYrt0rHMhCgr2Fzr4RcskAZhZA==
+	t=1797874862;
+	b=YigV8lQuQZuFrSRiQW74D0sqvyjkEn+GjRAaO05VPvZMLVAACTU7qohLZFb/ZUXf9MOD
+	 +PeqHv/MQz/mMYqHuC+pT5U2JY+tGQ7xrSnwaASIcJ+2QL/rQoiRBO1LBL//DooB7G7Lb
+	 YmMJyu9PKOA5wURE7SpPjDQRN+Dh7l90b02iRmqXIdm6ienKVn5t4AwJv5163wbQFtXEE
+	 UCLifxO7QqwxUGRRKNfBPYWgfxINO+fCaf4n3XbvHJQsGIwQLVadU44tphwvjL71a6Z/A
+	 JMNTwB/wtqpMmG6vRBrDkPuPbCF0JP27epb5JDO9W//pLUClEuO0X9cshFCKIstxsOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874861;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874862;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=3kOTSvTh+wHMskO0cB3RLMqKyX66R3YUUZbrFXlWgIM=;
-	b=Bc9tuLqcW9nB57PA6/RJVkRK18cYYuEwWlLL+aN8aua8COt8TufPC+CrtJ4/jVvLD7Lu
-	 tv+uzjb/yeDDkPC3arBO7HIIvLXuzZU9yZMVgd+MD8Qu2YKDlsHaiiIrcLTlYWNENw6JK
-	 lQg8CiMXghk9AahQPJEnguLa6bBWJcysGkBiHdpzDR0gI7MzSWQakQia6PShrJRiyi3HB
-	 5BASUvDrQ9I1YdNdFLPQ4ERccbkqZPpmu9awLJ8QdZmWl0k9xbF1ZgT0P3v3kgrU3cZMo
-	 /8ADO7S8C4E5GulN4Vq2Ugicr1nZGsN3rJEMDFaABwAtIucK75AAY2AfFvnzEZBhzCQ==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=dzvtLfx6vpDL3zmoGkjaP1sEes0V+8pVDwcA5qAwHEQ=;
+	b=e63eZtIVx0w2eko/5SQNCEmoqjHwHnBXGauRHR9MPWsI69T12tOROWqnHpV5oY9g9nSo
+	 VoaBc2MmYGuKQv2LkB0FLyiEpYczphMjM8d1Vp8D7/SOGnjsLBCu8Nu9C8e8DL2SmgwxC
+	 4U1UGruKKnGCuRcuXx4vmpLtrIu0cgWUvIB6Ia8I8Cm/nDZckJiqZhfpadxwJUlphV/U7
+	 ewaX/i3QfUZAuEq7UEodJuxwxxcGS0QxLpvWUp/gbY8fy+k3y9gewtA6in0KxCrhJGnF9
+	 TjICYU8dluoVKa4dODN/QM76pPhm3+0t/FtdfEWP/yyHp/iV8SoLGP63LFwZj/8egYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SfQovIr0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hzi9VGQa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 498F3615692F;
-	Mon, 21 Dec 2026 17:41:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8E176157C09;
+	Mon, 21 Dec 2026 17:41:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SfQovIr0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2DCD1F000D9;
-	Mon, 21 Dec 2026 17:40:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hzi9VGQa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 821101F000D9;
+	Mon, 21 Dec 2026 17:41:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874860;
-	bh=3kOTSvTh+wHMskO0cB3RLMqKyX66R3YUUZbrFXlWgIM=;
+	s=k20260515; t=1797874862;
+	bh=dzvtLfx6vpDL3zmoGkjaP1sEes0V+8pVDwcA5qAwHEQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SfQovIr04sJ0eKxQOF1MWdhhVoeF9PH6wAjSlQA+KO9/YH0rhkm9nY6shsLGa6O2z
-	 kcyzEDBLdiLvHlt9Dc31fMq0pkjTnmsjpBnZJ3DdC6A7zETEGM7TXABX9y5iskpf5n
-	 4A50cETKDY2hoANFNVMe8lnybcAbYMjT3174t4BYBEVDWgTypwUVE+dVT3JInHgcRe
-	 Skds7Q8FG818bRxNhZrXeAFQGSBUwAWm4WzCtEx0GW5ObDBkZPkN/VsDsJAYbao8uw
-	 BlYIyi7i1tnEPb6vJYND9/5QvUcyAbWOoYi/vs7aSAE91zBBzpfP2yiIJ8DJqarJsb
-	 Ij+wSJR62ZAbg==
+	b=Hzi9VGQaN+vazplRCqB+/2K1XIn/PQ1dMkCj5fcYojikiaMtCy7jhFJsIRjQMBdCV
+	 8apJ5szNnm6ThPEhUCtXVEb6S7ADUeZ1Io908p6zfRxxBwK9mQHhpOg3mZRV+y2/BT
+	 WWtzCR1aGdo1QFiY7O3tsybllIJIHCgKV09sd0HEusSTtvU5gg7U4yYR5YywZ4CAc8
+	 wOrciOHF7KAGc45Adwen7x9cMM7YJj1i3x7P5Se8QI/SCk9TZ55uIV3tPXm3mJnPMv
+	 EElR1pBtow1BXA7PIOsRnsnJfnp8FWaxbFFY9ycFsaeGPVIpfIKmvKkUJ8N9JqjqeF
+	 5HJFfO6OhcDzQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chuan Liu <chuan.liu@amlogic.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
+Cc: Ben Hoff <hoff.benjamin.k@gmail.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	khilman@baylibre.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
+	mchehab@kernel.org,
+	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] soc: amlogic: clk-measure: Support more measurement channels
-Date: Mon, 21 Dec 2026 12:03:38 -0500
-Message-ID: <20261221171316.1184659-903-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] media: hws: fix device info register field masks
+Date: Mon, 21 Dec 2026 12:03:39 -0500
+Message-ID: <20261221171316.1184659-904-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,235 +67,389 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chuan Liu <chuan.liu@amlogic.com>
+From: Ben Hoff <hoff.benjamin.k@gmail.com>
 
-[ Upstream commit abb63af22300c59e0e8dca322c21ed186ba7e51f ]
+[ Upstream commit b157413c569b86de5da16479c3917c97c3d14b5d ]
 
-On S4 and C3, as well as later SoCs, the clk-measure IP expands the
-number of supported measurement channels from 128 to 256. Accordingly,
-the MSR_CLK_SRC field in the register is extended from 7 bits to 8 bits.
+The baseline driver decodes the device version from bits 15:8 and the
+sub-version from bits 23:16 of HWS_REG_DEVICE_INFO. The current masks
+decode both fields one byte too low, reading the device version from a
+byte the baseline driver ignores and the sub-version from the device
+version field.
 
-To support both the old and new implementations, the driver now
-uniformly defines the valid MSR_CLK_SRC field as bits[27:20].
+hws_configure_hardware_capabilities() uses the device version to
+classify the hardware generation. An incorrect version can classify
+newer hardware as legacy, select the legacy capture path, and skip
+HWS_REG_DMA_MAX_SIZE programming.
 
-For SoCs where MSR_CLK_SRC is only 7 bits wide, the driver never sets
-bit27, and on those SoCs bit27 is read-only. Therefore, using
-bits[27:20] as the unified field definition does not introduce any
-behavioral change or compatibility issue for existing SoCs.
+Correct both field masks and update the register layout documentation.
 
-Signed-off-by: Chuan Liu <chuan.liu@amlogic.com>
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
-Link: https://patch.msgid.link/20260920-more-socs-to-support-clk_measure-v2-3-224382a429e8@amlogic.com
-Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+Signed-off-by: Ben Hoff <hoff.benjamin.k@gmail.com>
+Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The change looks like hardware enablement, but in this tree it is a
-correctness fix. The C3, S4 and T7 measurement tables already list 231
-channels with IDs 128–223. The 7-bit `MSR_CLK_SRC` field cuts each of
-those IDs down to `id & 0x7f`. So every one of those entries measures a
-different clock (channel `id - 128`) and debugfs shows that rate under
-the wrong clock's name. The fix is one line and changes nothing on older
-SoCs.
+The wrong `HWS_REG_DEVICE_INFO` masks are in this 7.3.6 tree, and the
+two-line correction should be backported. Every probe and resume of an
+AVMatrix HWS card reads the hardware generation from the wrong byte, so
+newer cards stay on the legacy path and never get `HWS_REG_DMA_MAX_SIZE`
+programmed.
 
 ## Phase 1: Commit message forensics
-- **1.1 Record:** Subsystem `soc: amlogic: clk-measure`. Verb:
-  "Support". Stated intent: widen `MSR_CLK_SRC` from bits [26:20] to
-  [27:20] for SoCs with 256 channels.
-- **1.2 Record:** Tags:
-  - Signed-off-by: Chuan Liu (Amlogic).
-  - Reviewed-by and Signed-off-by: Neil Armstrong, the Amlogic SoC
-    maintainer.
-  - Link to the v2 series, patch 3/12.
-  - No Reported-by, Tested-by, Fixes: or Cc: stable.
-- **1.3 Record:** On S4, C3 and later SoCs the IP has 256 channels, so
-  the source field is 8 bits. The message says bit 27 is read-only on
-  the older SoCs and the driver never sets it there, so it claims no
-  behaviour change for them. It does not mention that the tables already
-  in the tree use IDs ≥128.
-- **1.4 Record:** This is a hidden fix. The commit reads as enablement,
-  but in this tree the >127 channel IDs are already in the tables and
-  get programmed wrongly (Phase 2).
+
+**Step 1.1**
+Record: [media: hws] [fix] [device-info register field masks are one
+byte too low]
+
+**Step 1.2**
+Record: Tags present are only `Signed-off-by: Ben Hoff
+<hoff.benjamin.k@gmail.com>` and `Signed-off-by: Hans Verkuil
+<hverkuil+cisco@kernel.org>`. No `Fixes:`, `Reported-by:`, `Tested-by:`,
+`Reviewed-by:`, `Acked-by:`, `Link:`, or `Cc: stable`. Absence of those
+tags is expected for this review and is not a reason to reject.
+
+**Step 1.3**
+Record: The in-tree driver reads the device version from bits 7:0 and
+the sub-version from bits 15:8. The baseline driver uses bits 15:8 and
+23:16. `hws_configure_hardware_capabilities()` classifies the generation
+from the version. A low version forces the legacy capture path and skips
+`HWS_REG_DMA_MAX_SIZE`. No stack trace, reproducer, or affected-version
+range is in the message. Root cause, as stated by the author: both
+fields are shifted down by one byte, so the version is taken from a byte
+the baseline driver ignores and the sub-version is taken from the real
+version field.
+
+**Step 1.4**
+Record: This is an explicit bug fix, not a cleanup disguised as one. The
+comment edit only documents the corrected layout.
 
 ## Phase 2: Diff analysis
-- **2.1 Record:** One file, +1/−1, a macro change at
-  `drivers/soc/amlogic/meson-clk-measure.c:23`. Surgical.
-- **2.2 Record:** `meson_measure_id()` programs the source with
-  `regmap_update_bits(..., MSR_CLK_SRC, FIELD_PREP(MSR_CLK_SRC, id))`
-  (lines 1063-1064).
-  - Before: for IDs ≥128, `__FIELD_PREP` does `(val << shift) & mask`,
-    which silently drops bit 7. The compile-time check only applies to
-    constant values. The hardware then measures channel `id - 128`.
-  - After: the full 8-bit ID reaches the register.
-- **2.3 Record:** Category (g), logic/correctness: wrong field width, so
-  the wrong hardware measurement source is selected.
-- **2.4 Record:** Obviously correct. The register is written to 0 just
-  before, and the IDs in the older-SoC tables are ≤127, so bit 27 is
-  always written as 0 there. Regression risk is essentially nil.
+
+**Step 2.1**
+Record: `drivers/media/pci/hws/hws_pci.c` changes two macros.
+`drivers/media/pci/hws/hws_reg.h` updates the layout comment (about 6
+insertions, 5 deletions). No functions are edited. Scope: single-driver,
+surgical.
+
+**Step 2.2**
+Record: Before, `DEVINFO_VER` is `GENMASK(7, 0)` and `DEVINFO_SUBVER` is
+`GENMASK(15, 8)`. After, they are `GENMASK(15, 8)` and `GENMASK(23,
+16)`. `DEVINFO_YV12`, `DEVINFO_HWKEY`, and `DEVINFO_PORTID` are
+unchanged. The new sub-version mask (bits 23:16) sits next to the
+existing HW-key mask (bits 27:24) and does not overlap it. This runs on
+the probe and resume path inside `read_chip_id()`, which feeds
+`hws_configure_hardware_capabilities()`.
+
+**Step 2.3**
+Record: Logic/correctness bug. `read_chip_id()` does
+`FIELD_GET(DEVINFO_VER, reg)` into `device_ver`. The capability function
+then does:
+
+```124:137:drivers/media/pci/hws/hws_pci.c
+        if (hdev->device_ver > 121) {
+                if (id == 0x8501 && hdev->device_ver == 122) {
+                        hdev->hw_ver = 0;
+                } else {
+                        hdev->hw_ver = 1;
+                        u32 dma_max = (u32)(MAX_VIDEO_SCALER_SIZE / 16);
+
+                        writel(dma_max, hdev->bar0_base +
+HWS_REG_DMA_MAX_SIZE);
+                        /* readback to flush posted MMIO write */
+                        (void)readl(hdev->bar0_base +
+HWS_REG_DMA_MAX_SIZE);
+                }
+        } else {
+                hdev->hw_ver = 0;
+        }
+```
+
+`check_video_format()` uses `hw_ver > 0` to call `handle_hwv2_path()`;
+otherwise it calls `handle_legacy_path()`, which is an empty stub.
+`sub_ver` is only printed. The version mask is what changes device
+behavior.
+
+**Step 2.4**
+Record: The change is obviously the one-byte shift the message
+describes, and it matches the masks already used for the adjacent HW-key
+and YV12 fields. Regression risk is low: only those two extractions
+change. If the baseline layout were wrong, generation detection would
+flip the other way; the driver author and the media maintainer both
+treated the baseline layout as the source of truth.
 
 ## Phase 3: Git history
-- **3.1 Record:** The 7-bit mask dates from the driver's introduction
-  (2b45ebef39a2c). It only became a bug when tables with IDs >127 were
-  added:
-  - C3 (57c1da85160fd) and S4 (0acf15d0a9e52) arrived in v6.16.
-  - A1 and T7 (8bfdc0393b3f3) arrived in v7.3.
-- **3.2 Record:** No Fixes: tag. The effective culprits are the C3, S4
-  and T7 table commits above, and all of them are in this tree.
-- **3.3 Record:** In mainline it is followed by 8c6e2215b7ce7 (align
-  compatibles), 5508eab53e4b7 (A5/A4/S7/S7D/S6/A9 tables) and
-  a848d72aab71e (memory optimisation). Those are features or cleanups
-  and are not needed. This patch stands alone.
-- **3.4 Record:** The author is an Amlogic engineer and a regular
-  contributor to Amlogic clock code. The fix was reviewed and applied by
-  the subsystem maintainer.
-- **3.5 Record:** No prerequisites. `git apply --check` of the upstream
-  patch (abb63af22300c) on v7.3.6 succeeds.
+
+**Step 3.1**
+Record: `git blame` attributes both masks and the old comment to
+`ba07fd2f5742e` ("media: pci: add AVMatrix HWS capture driver", Ben
+Hoff, committed 2026-05-12). That commit is an ancestor of `v7.3` and of
+`HEAD`. `git log -S DEVINFO_VER -- drivers/media/pci/hws/hws_pci.c`
+shows no later edit of the macros.
+
+**Step 3.2**
+Record: No `Fixes:` tag. The introducing commit is `ba07fd2f5742e`, and
+it is in this tree. The driver message says it was derived from a GPL
+out-of-tree driver. The old comment's "bits 23:24" range is already an
+invalid bit range, which matches a bad layout transcription.
+
+**Step 3.3**
+Record: History of `drivers/media/pci/hws/` from `HEAD`:
+`079615bb524a3`, `9be75b4b0b37f`, `ce6b17de65f81` (all 2026-11-10, in
+`HEAD` but not in `v7.3`), `23b8b4cbd8861`, `ba07fd2f5742e`. None of
+them change these masks. Standalone patch, not "patch X/Y".
+
+**Step 3.4**
+Record: Ben Hoff is listed in `MAINTAINERS` as the maintainer of
+`drivers/media/pci/hws/`. His other commits here are the driver import,
+a prototype cleanup, and colorimetry reporting. Hans Verkuil, who
+applied the patch, is the media maintainer.
+
+**Step 3.5**
+Record: No prerequisite commit. The macros and the comment block in this
+tree match the patch context. It can be applied on its own.
 
 ## Phase 4: Mailing list
-- **4.1 Record:** `b4 dig -a` finds v1 (2026-09-11, 10 patches) and v2
-  (2026-09-20, 12 patches). The applied version is v2 3/12.
-  - I read the saved thread. The only reply touching this patch is the
-    maintainer's "applied" mail of 2026-10-02.
-  - No objections or NAKs. The only mention of stable is the generic
-    text in the b4 "applied" mail.
-- **4.2 Record:** It went to Neil Armstrong, Kevin Hilman, Jerome Brunet
-  and Martin Blumenstingl, plus the linux-amlogic, linux-arm-kernel and
-  devicetree lists.
-- **4.3 Record:** No bug report or Reported-by.
-- **4.4 Record:** The rest of the series adds new SoC tables, DT nodes
-  and bindings, which are not stable material. This patch does not
-  depend on any of them.
-- **4.5 Record:** I did not search the lore stable list separately. The
-  saved thread shows no stable request.
+
+**Step 4.1**
+Record: lore.kernel.org is behind Anubis and could not be fetched. The
+submission is Message-ID
+`20260801053741.805829-1-hoff.benjamin.k@gmail.com` (1 Aug 2026), one
+revision, not a series. media-ci on 10 Sep 2026 records Hans Verkuil
+committing that same diff to `media.git/next` with "Patch committed.
+Thanks, Hans Verkuil." No NAK and no stable nomination appear in the
+copies that were retrieved.
+
+**Step 4.2**
+Record: To `linux-media@vger.kernel.org`. Cc `linux-
+kernel@vger.kernel.org`, Mauro Carvalho Chehab, and Hans Verkuil.
+
+**Step 4.3**
+Record: No `Reported-by:` and no bug-tracker link. Severity is the
+author's description of wrong generation selection, not a published
+oops.
+
+**Step 4.4**
+Record: Single patch. The committed diff matches the submitted diff.
+
+**Step 4.5**
+Record: No stable-list discussion was found in the retrieved copies. `b4
+dig -c` could not be run because this commit is not an object in the
+local repository.
 
 ## Phase 5: Code semantics
-- **5.1 Record:** The affected path is `meson_measure_id()`, through the
-  `MSR_CLK_SRC` macro.
-- **5.2 Record:** Call chain: `meson_measure_best_id()` ←
-  `clk_msr_show()` (per-clock debugfs file) and `clk_msr_summary_show()`
-  (summary file).
-- **5.3 Record:** The callees are regmap writes, polls and reads under
-  `measure_lock`.
-- **5.4 Record:** It is reached by reading the debugfs files on C3, S4
-  or T7 boards, which needs root and debugfs.
-- **5.5 Record:** I counted the per-table maximum IDs in this tree:
 
-| Table | Max ID | Entries with ID ≥128 |
-|---|---|---|
-| C3 | 203 | 72 |
-| S4 | 223 | 75 |
-| T7 | 222 | 84 |
-| m8, gx, axg, g12a, sm1, a1 | 127 or less | 0 |
+**Step 5.1**
+Record: No function bodies change. The consumers are `read_chip_id()`
+and `hws_configure_hardware_capabilities()`.
 
-## Phase 6: This tree (v7.3.6)
-- **6.1 Record:** The bug is present. The C3, S4 and T7 tables with high
-  IDs exist and the mask is still `GENMASK(26, 20)`. It has been there
-  since v6.16 for C3/S4 and since v7.3 for T7.
-- **6.2 Record:** Applies cleanly.
-- **6.3 Record:** No other fix for this is in the tree.
+**Step 5.2**
+Record: `read_chip_id()` is called from probe (`hws_pci.c:438`) and from
+`hws_pm_resume()` (`hws_pci.c:779`). Probe then starts
+`kthread_run(main_ks_thread_handle, ...)`, and that thread calls
+`check_video_format()` about once a second. That function branches on
+`hw_ver`.
+
+**Step 5.3**
+Record: The version value is compared with 121 and, for PCI ID `0x8501`,
+with 122. The modern branch writes `MAX_VIDEO_SCALER_SIZE / 16` to
+`HWS_REG_DMA_MAX_SIZE` and sets `hw_ver = 1`. `handle_hwv2_path()`
+reprograms output resolution and brightness/contrast/hue/saturation.
+`handle_legacy_path()` returns immediately. Ioctl and mode-change paths
+also write BCHS and `HWS_REG_OUT_RES`, so those are not exclusively
+owned by the modern path. The DMA max-size write exists only in the
+version branch.
+
+**Step 5.4**
+Record: Reachable whenever the module is bound to an HWS PCI device:
+probe, resume, and the monitor thread. Not a syscall-wide path.
+Userspace opens the V4L2 nodes the probe registers. An unprivileged user
+cannot hit this without the device and the module loaded.
+
+**Step 5.5**
+Record: No second copy of these masks. `support_yv12` is stored and
+logged; `set_video_format_size()` is mentioned in a comment and does not
+exist in this tree. That field is not part of this patch.
+
+## Phase 6: This tree
+
+**Step 6.1**
+Record: `git describe HEAD` is `v7.3.6`. Makefile is `VERSION = 7`,
+`PATCHLEVEL = 3`, `SUBLEVEL = 6`. The buggy macros are at
+`hws_pci.c:36-37` and the old comment is at `hws_reg.h:124-128`. The bug
+arrived with the driver in `v7.3` (released 2026-10-18), not after this
+branch point.
+
+**Step 6.2**
+Record: Clean apply. The two `#define` lines and the comment block are
+still the pre-fix text. Later November commits in this tree do not touch
+them.
+
+**Step 6.3**
+Record: `git log --grep` style history on these files shows no other fix
+for this register layout. The fix is not in `HEAD`.
 
 ## Phase 7: Subsystem
-- **7.1 Record:** Amlogic SoC debug driver. Peripheral, ARM64 boards
-  only.
-- **7.2 Record:** Moderately active; new SoC tables are added each
-  cycle.
+
+**Step 7.1**
+Record: Media PCI capture driver (`CONFIG_VIDEO_HWS`,
+`drivers/media/pci/hws/`). Criticality: peripheral. It matters to users
+of these cards, not to every system.
+
+**Step 7.2**
+Record: The driver was added in May 2026 and still received fixes in
+this tree on 10 Nov 2026. Young, but already released in 7.3.
 
 ## Phase 8: Impact and risk
-- **8.1 Record:** Affects users of C3, S4 and T7 boards who use clk-
-  measure.
-- **8.2 Record:** Triggered every time a channel ≥128 is read through
-  debugfs. Deterministic, root only.
-- **8.3 Record:** About a third of the channels on these three SoCs show
-  another clock's frequency under the wrong name. This misleads anyone
-  debugging the clock tree, which is the tool's whole purpose. No crash
-  or corruption. Severity: LOW–MEDIUM.
-- **8.4 Record:** The benefit is moderate: the tool works correctly on
-  SoCs this tree already claims to support. The risk is near zero: a
-  one-line mask change, and older SoCs never use bit 27.
+
+**Step 8.1**
+Record: Driver-specific. PCI IDs in `hws_pci_table[]` are AVMatrix HWS
+family devices (`0x8888` / `0x1f33`). Only `CONFIG_VIDEO_HWS` builds.
+
+**Step 8.2**
+Record: Every successful probe and every resume reads the wrong byte. If
+that byte is the unused byte the baseline driver ignores, `device_ver`
+is not the real version, the `> 121` test fails for newer cards,
+`hw_ver` stays 0, and the DMA max-size register is never written. Legacy
+cards (`version <= 121`) still end on `hw_ver = 0`, so they are not
+moved off their path by a zero low byte. Not triggerable by an
+unprivileged user without the device.
+
+**Step 8.3**
+Record: Failure mode is wrong hardware generation and a skipped MMIO
+init, plus the monitor thread staying in the no-op legacy path.
+Severity: HIGH for newer HWS cards (device programmed incorrectly for
+its whole lifetime in this stable series). Not a verified oops, hang, or
+memory-safety bug. What the unprogrammed DMA max-size register does on
+silicon is not specified in the tree.
+
+**Step 8.4**
+Record: Benefit is high for the cards this branch was written for:
+generation detection and the only DMA max-size write start using the
+byte the baseline driver uses. Risk is very low: two masks and a
+comment, no API, no locking, no structure-layout change.
 
 ## Phase 9: Synthesis
-- **For:**
-  - Real, deterministic bug in this tree: the wrong hardware source is
-    programmed for 231 listed channels.
-  - One-line, obviously correct fix, reviewed by the maintainer.
-  - Applies cleanly, no dependencies, no new API.
-- **Against:**
-  - Debugfs-only diagnostic impact.
-  - Worded as enablement.
-  - No user report.
-- **Unresolved:** I could not check the hardware myself, so the claim
-  that bit 27 is the source MSB on C3, S4 and T7 rests on the Amlogic
-  author and the maintainer's review.
 
-Stable rules checklist:
-1. Obviously correct: PASS.
-2. Real bug: PASS. Wrong channels are measured in this tree.
-3. Important: borderline FAIL to weak PASS. It is wrong diagnostic
-   output, not a crash.
-4. Small: PASS (+1/−1).
-5. No new features or APIs: PASS. In this tree it only makes channels
-   already in the tables work.
-6. Applies: PASS.
+**Step 9.1**
+For: wrong bitfield on a real init path; verified effect on `hw_ver` and
+`HWS_REG_DMA_MAX_SIZE`; code has been in 7.3 since the driver landed;
+patch is tiny and matches this tree; author maintains the driver; Hans
+Verkuil applied it.
 
-- **9.3 Record:** Close to the hardware-workaround category: it corrects
-  how existing hardware is programmed.
-- **9.4 Record:** The impact is minor, but it is a real, deterministic
-  defect in code this tree ships. At one line with essentially no risk,
-  the trade-off favours taking it.
+Against: no user report or sanitizer trace; `sub_ver` is log-only; BCHS
+and output resolution also have other writers; DMA-register symptom on
+real boards was not re-measured here; niche driver.
 
-## Verification
-- [Phase 1] Parsed tags. Only Neil Armstrong's Reviewed-by and the Link:
-  are present. No Reported-by, Fixes: or Cc: stable.
-- [Phase 2] Read `meson_measure_id()` (lines 1044-1091). The source ID
-  is programmed through `FIELD_PREP(MSR_CLK_SRC, id)`.
-- [Phase 2] Read `include/linux/bitfield.h:89-93,135-139`.
-  `__FIELD_PREP` masks the value at runtime, and the value check is
-  compile-time only, so it truncates silently.
-- [Phase 3] `git log` on the file: C3 (57c1da85160fd) and S4
-  (0acf15d0a9e52) are in v6.16, A1/T7 (8bfdc0393b3f3) is in v7.3, and
-  all are in HEAD.
-- [Phase 3] Mainline commit abb63af22300c is +1/−1. The series siblings
-  8c6e2215b7ce7, 5508eab53e4b7 and a848d72aab71e are not needed.
-- [Phase 3] `git apply --check` of the upstream patch on v7.3.6
-  succeeded.
-- [Phase 4] `b4 dig -a` found v1 (10 patches) and v2 (12 patches); the
-  applied version is v2 3/12.
-- [Phase 4] `b4 dig -m` thread: no objections. The maintainer's
-  "applied" mail is dated 2026-10-02; the only stable text in it is b4
-  boilerplate.
-- [Phase 5] awk over the tables: C3 has 72 IDs ≥128 (max 203), S4 has 75
-  (max 223), T7 has 84 (max 222). m8, gx, axg, g12a, sm1 and a1 all max
-  out at 127 or below.
-- [Phase 6] `git describe` gives v7.3.6, and `MSR_CLK_SRC` is still
-  `GENMASK(26, 20)` at line 23.
-- UNVERIFIED: the hardware register layout (bit 27 being the source MSB
-  on C3, S4 and T7, and read-only on older SoCs). This relies on the
-  Amlogic author's statement.
-- UNVERIFIED: no separate search of the lore stable list.
+Unresolved: no register dump in-tree proving bits 15:8 on shipping
+cards; lore thread itself was not readable; upstream commit SHA was not
+in the local object store.
+
+**Step 9.2**
+1. Obviously correct and tested? PASS. The shift is the layout the
+   maintainer committed; the in-tree control flow matches the claimed
+   failure. Independent hardware retest was not found.
+2. Fixes a real bug that affects users? PASS. Probe and resume decode
+   the generation from the wrong byte on every bind of this driver.
+3. Important? PASS. Wrong generation skips the only
+   `HWS_REG_DMA_MAX_SIZE` programming and keeps newer cards on the stub
+   capture path. That is an "oh, that's not good" hardware-init failure,
+   not a cosmetic comment fix.
+4. Small and contained? PASS. Two masks and a comment, well under 100
+   lines.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS. The pre-fix lines are present and
+   unchanged since `ba07fd2f5742e`.
+
+**Step 9.3**
+Record: Not a device-ID, quirk-table, DT, build, or docs-only exception.
+It is a register-decode fix. The comment update is incidental.
+
+**Step 9.4**
+This tree is 7.3.6, the buggy driver is in it, and the fix does not
+depend on commits that are missing here. Newer HWS cards in this series
+never take the generation path the driver already contains.
+
+Verification:
+- [Phase 1] Parsed the supplied message: subject `media: hws: fix device
+  info register field masks`; only the two Signed-off-by tags; no Fixes,
+  Reported-by, or Cc stable.
+- [Phase 2] Local `hws_pci.c:36-37` is `GENMASK(7, 0)` and `GENMASK(15,
+  8)`. `hws_pci.c:124-137` uses `device_ver > 121` to set `hw_ver` and
+  write `HWS_REG_DMA_MAX_SIZE`. `hws_video.c:687-691` selects
+  `handle_hwv2_path()` vs the empty `handle_legacy_path()`. `sub_ver` is
+  only logged (`hws_pci.c:200-203`).
+- [Phase 3] `git blame` and `git log -S DEVINFO_VER --
+  drivers/media/pci/hws/hws_pci.c` both point at `ba07fd2f5742e`. `git
+  merge-base --is-ancestor ba07fd2f5742e v7.3` and `HEAD` both succeed.
+- [Phase 3] No Fixes SHA to show. Later hws commits `079615bb524a3`,
+  `9be75b4b0b37f`, and `ce6b17de65f81` are in `HEAD` and not in `v7.3`,
+  and they do not touch these masks.
+- [Phase 4] Web search found the 1 Aug 2026 submission and the 10 Sep
+  2026 media.git/next commit notice. Fetched
+  `https://lists.openwall.net/linux-kernel/2026/08/01/179` and
+  `https://www.mail-archive.com/linuxtv-
+  commits@linuxtv.org/msg49570.html`. Diff there matches this tree.
+  lore.kernel.org returned an Anubis challenge. `b4 dig -c` was not run:
+  the fix commit is not in this repo.
+- [Phase 5] `git grep` callers: `read_chip_id()` at probe line 438 and
+  resume line 779; `kthread_run(main_ks_thread_handle)` at line 505;
+  that thread calls `check_video_format()`.
+- [Phase 6] `git describe HEAD` is `v7.3.6`. Makefile `7.3.6`. Buggy
+  macros still present. `v7.3.0` is not a tag; `v7.3` is 2026-10-18 and
+  already contains the driver.
+- [Phase 7] `MAINTAINERS` entry "AVMATRIX HWS CAPTURE DRIVER", Ben Hoff,
+  `drivers/media/pci/hws/`. Kconfig `VIDEO_HWS` depends on `PCI &&
+  VIDEO_DEV`.
+- [Phase 8] Failure mode verified in code: wrong `device_ver` keeps
+  `hw_ver` at 0 and skips the DMA max-size write. Kernel oops or memory
+  corruption from that register was not established.
+- UNVERIFIED: silicon value of bits 7:0; exact userspace symptom of an
+  unprogrammed `HWS_REG_DMA_MAX_SIZE`; upstream git SHA; any review mail
+  that was not copied to openwall or linuxtv-commits.
 
 **YES**
 
- drivers/soc/amlogic/meson-clk-measure.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/media/pci/hws/hws_pci.c | 4 ++--
+ drivers/media/pci/hws/hws_reg.h | 7 ++++---
+ 2 files changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/soc/amlogic/meson-clk-measure.c b/drivers/soc/amlogic/meson-clk-measure.c
-index 8a1a9fed0e744..0d4ba2555d175 100644
---- a/drivers/soc/amlogic/meson-clk-measure.c
-+++ b/drivers/soc/amlogic/meson-clk-measure.c
-@@ -20,7 +20,7 @@ static DEFINE_MUTEX(measure_lock);
- #define MSR_CONT		BIT(17) /* continuous measurement */
- #define MSR_INTR		BIT(18) /* interrupts */
- #define MSR_RUN			BIT(19)
--#define MSR_CLK_SRC		GENMASK(26, 20)
-+#define MSR_CLK_SRC		GENMASK(27, 20)
- #define MSR_BUSY		BIT(31)
+diff --git a/drivers/media/pci/hws/hws_pci.c b/drivers/media/pci/hws/hws_pci.c
+index 87ba27877f29a..f06e60dc2ee61 100644
+--- a/drivers/media/pci/hws/hws_pci.c
++++ b/drivers/media/pci/hws/hws_pci.c
+@@ -33,8 +33,8 @@ static unsigned long long hws_elapsed_us(u64 start_ns)
+ }
  
- #define MSR_VAL_MASK		GENMASK(15, 0)
+ /* register layout inside HWS_REG_DEVICE_INFO */
+-#define DEVINFO_VER GENMASK(7, 0)
+-#define DEVINFO_SUBVER GENMASK(15, 8)
++#define DEVINFO_VER GENMASK(15, 8)
++#define DEVINFO_SUBVER GENMASK(23, 16)
+ #define DEVINFO_YV12 GENMASK(31, 28)
+ #define DEVINFO_HWKEY GENMASK(27, 24)
+ #define DEVINFO_PORTID GENMASK(25, 24) /* low 2 bits of HW-key */
+diff --git a/drivers/media/pci/hws/hws_reg.h b/drivers/media/pci/hws/hws_reg.h
+index f6027a16a1938..ba1d22f4376c1 100644
+--- a/drivers/media/pci/hws/hws_reg.h
++++ b/drivers/media/pci/hws/hws_reg.h
+@@ -122,9 +122,10 @@
+ #define HWS_REG_DEVICE_INFO   (CVBS_IN_BASE +  88 * PCIE_BARADDROFSIZE)
+ /*
+  * Reading this 32-bit word returns:
+- *   bits 7:0   = "device version"
+- *   bits 15:8  = "device sub-version"
+- *   bits 23:24 = "HW key / port ID" etc.
++ *   bits 7:0   = unused by the baseline driver
++ *   bits 15:8  = device version
++ *   bits 23:16 = device sub-version
++ *   bits 27:24 = HW key (port ID in bits 25:24)
+  *   bits 31:28 = "support YV12" flags
+  */
+ 
 -- 
 2.53.0
 
