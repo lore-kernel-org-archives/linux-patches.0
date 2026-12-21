@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868976;
-	b=pckE4fqM4rjbIlHOh7zzLlblmBFh7sOBQ7JrVA+4Ej8APNKyn1jILFFmqJVpDiVUkwe4
-	 Z9YmGTomABJUWoZjINJ34Cpl6LD33b5/lFKGOlBm/SKNKBEHDgZE5Vy7tNewtm3TVl7M7
-	 EGtO+b+AYcqfg/7VxfgZGHOGE+KuWRqacQzMGUmeFP4et0oxagYe73cbhz3GeDnMoc33C
-	 woan50trD/o2Hr9ajFCTeshQrwB7kxQ7pu2iMixfEqgBLHnRDHQTm5C3SxUspi1tYVsXb
-	 4y5CIj+o57t7duhByB7G3BQnV+Wrx/X3+dvQhmkZLwHKpcJXx0TCC2Z1ha3D1iDNnuA==
+	t=1797868978;
+	b=tCVVu3N1YS0YJ3Zg+5GIMbJV6qqcyX1t9rBG9IIrdVtO9O4ptCH+63gy0QRjmrzOEP7u
+	 SBlVMCu4XThtd/135NtYkXlFjT8x+tQxyG2PKZ2HM1FghfjVXLXN/px2+s9HD4AyySVrK
+	 HWJHlf50OaYST8Y2mRD9NcrRNak/kDNzVR3pQ7LHdVw6aWSr4Y6RhlEPX1VCobUz7prSo
+	 nY2h04XHW2xaI5BXgCMZCPhThdKQ3nSfnqgpDIJA5HGlUOHjq0pgJ48PEFvwn9s5bjOuU
+	 XNZJi+HsrqAQIuvCf46ieXWpN0b15ejq+KrMlwcAmAcqKypKVa33rCwPCSbuA/tDjHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868976;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868978;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OiQm3/ta6DPgcCuaJa8yr7tCfFXKqiS7+xE9xFpBptE=;
-	b=IHZ6sEOcsFOuuwlJYUjTMRMUiFUQtgykOkDMZYrgqmk7C9jwH3WoIny2OXw8ZACZzm6H
-	 WeR/akFbKlQ+ycNTGUklt8NFej7G+MUfebM3DJpqeOA2PzCJ/KxX4R06XTPckVQjVHqA5
-	 ERu7hgohzuTiWYab3Aw/NkJixUNrUmOjTrvDf90hrRTdXgppZgXBzhjpTExin/mHDBdtw
-	 5q/PJD4R1WZXNHLfJ5CsyIppFqePSYvJss7FPYO0Gvwm3YLEMSLz+tH+2lzdKz1Q6civk
-	 k8Rz62//Y/rzvZg0CP8o8qRNx82yXS0J1JCdC7gqX3KfcoX6b5xbQP6h6/twgVfpmhQ==
+	bh=rzlKb/vukoppytNCuZS4nSa/uDw/F2vEjjlczWT8Skk=;
+	b=R1BCrEArZBdiVPPWCHW8Oszz/OykibZWX/HxILUaxl9znzEOntSkgzgJaAd++uzOxK4K
+	 HZiMm7hg8A5BqIf+CXRBt6oGJKktzD8/aakbQYBpjpLPdA4IIkRFAZs6yZjWB5V78iPLp
+	 JmtPRebgth2/8RfbyybLRQt5DZWRSaK169iJPHAYqU4ljvPrNhAJzBZ9waY9LSGzJBeY8
+	 bDjkIOirC/YJhbfNzigUt9hiuaO6v4YKVFWiGe8XDvPv+5r9bn7AOF+Mw57PhRUrKuPUG
+	 DlFUy9OMMNGcS51adufNE0wnfotFxC+CefvriIaRGFVJ+GvXRlMURNeyDcBR9m/S4Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LaZtqCaj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kYxSxDd1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65F28606A31A;
-	Mon, 21 Dec 2026 16:02:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDF03606A333;
+	Mon, 21 Dec 2026 16:02:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LaZtqCaj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AF251F000D9;
-	Mon, 21 Dec 2026 16:02:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kYxSxDd1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 363C21F000D9;
+	Mon, 21 Dec 2026 16:02:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868976;
-	bh=OiQm3/ta6DPgcCuaJa8yr7tCfFXKqiS7+xE9xFpBptE=;
+	s=korg; t=1797868978;
+	bh=rzlKb/vukoppytNCuZS4nSa/uDw/F2vEjjlczWT8Skk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LaZtqCaj8a33x7EiSWdlK0gkBFv9tNMyAgb4Yo15SJUIrHyxhGzqRxdQsGwu7IC2x
-	 kBnjB6eHN0lmD/YZwpej57gOp9NJU5C21SQEloDVfUWRlERR8VJ/Zg9kGoaO+7v6gN
-	 oq/1NIiFhC87FMUG6PjHoJIvfKEUR7dcpPawFDd8=
+	b=kYxSxDd1FUB+1lnf/+OouVEYqz+2ATbGyo7Z9gVOkfppWwCcQpXhwNuaJRr6wxEMO
+	 ck6cUNEpLTUM0S4Ht7pPFngH+wG3x5c32FPrqIqqOq7fYf3ceMOlgofGJ0fxU2IFkz
+	 JGoffr2mcF3RnARJozvvqxIWHvICMWNyC65TnqsI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyeongmin Kim <hareh4ru@gmail.com>,
 	Sean Christopherson <seanjc@google.com>,
 	Paolo Bonzini <pbonzini@redhat.com>
-Subject: [PATCH 7.3 210/359] KVM: x86: Dont fall back to hrtimer when switching from hrtimer to hv timer
-Date: Mon, 21 Dec 2026 16:51:50 +0100
-Message-ID: <20261221155110.948404299@linuxfoundation.org>
+Subject: [PATCH 7.3 211/359] KVM: x86: Compute the LVTT mask on-demand
+Date: Mon, 21 Dec 2026 16:51:51 +0100
+Message-ID: <20261221155110.971002579@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -70,58 +69,98 @@ Content-Transfer-Encoding: 8bit
 
 From: Sean Christopherson <seanjc@google.com>
 
-commit b627ad50646383ca9305ca7b2e97bff6580ca448 upstream.
+commit 534811e91ece8f5a7b75d59e9a48a96426c45b6a upstream.
 
-When switching KVM's local APIC timer from hrtimer *back* to the hypervisor
-timer, never fall back to an hrtimer as the hrtimer is already running with
-the desired/correct expiry.  KVM explicitly switches to the hv timer only
-when scheduling in a vCPU that was blocking and was using the hv timer
-prior to its task being scheduled out.  Because the hv timer runs only when
-in the guest, KVM switches to the hrtimer before scheduling out the vCPU,
-and so either the hrtimer (and vCPU's local APIC timer) has expired, or it
-already is programmed correctly.
+Compute the mask of legal bits for the LVTT (APIC Timer) on-demand instead
+of generating and caching the mask in response to guest CPUID changes.  If
+userspace sets CPUID multiple times, first with TSC_DEADLINE enabled and
+then without CPUID.0x1 at all, then KVM will incorrectly leave bit 18 set
+in the LVTT mask.
 
-Attempting to reprogram the *running* hrtimer is especially problematic if
-the timer expires while the vCPU is being scheduled back in, and the guest
-is using the APIC timer in periodic mode.  If apic_timer_fn() races with
-start_sw_timer() and specifically the handling of HRTIMER_RESTART, then KVM
-can effectively corrupt hrtimer's tree. Because hrtimers processes timers
-in sorted order, timers "behind" KVM's timer won't run until KVM's expiry
-is reached.  If KVM's "bad" expiry is in the distant future, it can stall
-hrtimers long enough to trigger the NMI watchdog and panic the host.
+Note!  Dropping bit 18 when TSC_DEADLINE isn't supported is subtly required
+for architectural correctness on both Intel and AMD, as the timer mode is
+controlled *only* by bit 17 when TSC_DEADLINE isn't supported.  Per the SDM:
 
-Duplicate the early check for a pending timer even though it's tempting to
-add a helper, as there are multiple related cleanups that can and will be
-done on top.
+  If CPUID.01H:ECX.TSC_DEADLINE[24] = 0, the mode is determined by bit 17
+  of the register.
 
-Fixes: a749e247f745 ("KVM: lapic: reorganize restart_apic_timer")
+and the APM:
+
+  The timer can operate in two modes, periodic and one-shot, under the
+  control of bit 17 (Timer Mode) in APIC Timer Local Vector Table Register.
+
+Fixes: a3e06bbe8445 ("KVM: emulate lapic tsc deadline timer for guest")
 Cc: stable@vger.kernel.org
-Reported-by: Kyeongmin Kim <hareh4ru@gmail.com>
 Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261216154456.93771-2-seanjc@google.com
+Link: https://patch.msgid.link/20261216154456.93771-3-seanjc@google.com
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/x86/kvm/lapic.c |    9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ arch/x86/kvm/cpuid.c |    8 +-------
+ arch/x86/kvm/lapic.c |   10 ++++++++--
+ arch/x86/kvm/lapic.h |    1 -
+ 3 files changed, 9 insertions(+), 10 deletions(-)
 
+--- a/arch/x86/kvm/cpuid.c
++++ b/arch/x86/kvm/cpuid.c
+@@ -430,14 +430,8 @@ void kvm_vcpu_after_set_cpuid(struct kvm
+ 	guest_cpu_cap_change(vcpu, X86_FEATURE_GBPAGES, allow_gbpages);
+ 
+ 	best = kvm_find_cpuid_entry(vcpu, 1);
+-	if (best && apic) {
+-		if (cpuid_entry_has(best, X86_FEATURE_TSC_DEADLINE_TIMER))
+-			apic->lapic_timer.timer_mode_mask = 3 << 17;
+-		else
+-			apic->lapic_timer.timer_mode_mask = 1 << 17;
+-
++	if (best && apic)
+ 		kvm_apic_set_version(vcpu);
+-	}
+ 
+ 	vcpu->arch.guest_supported_xcr0 = cpuid_get_supported_xcr0(vcpu);
+ 	vcpu->arch.guest_supported_xss = cpuid_get_supported_xss(vcpu);
 --- a/arch/x86/kvm/lapic.c
 +++ b/arch/x86/kvm/lapic.c
-@@ -2397,7 +2397,14 @@ EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_lapic
- 
- void kvm_lapic_switch_to_hv_timer(struct kvm_vcpu *vcpu)
- {
--	restart_apic_timer(vcpu->arch.apic);
-+	struct kvm_lapic *apic = vcpu->arch.apic;
-+
-+	guard(preempt)();
-+
-+	if (!apic_lvtt_period(apic) && atomic_read(&apic->lapic_timer.pending))
-+		return;
-+
-+	start_hv_timer(apic);
+@@ -647,6 +647,12 @@ void kvm_apic_after_set_mcg_cap(struct k
+ 	kvm_apic_set_version(vcpu);
  }
  
- void kvm_lapic_switch_to_sw_timer(struct kvm_vcpu *vcpu)
++static __always_inline unsigned int kvm_apic_get_lvtt_mode_mask(struct kvm_lapic *apic)
++{
++	return BIT(17) |
++	       (guest_cpu_cap_has(apic->vcpu, X86_FEATURE_TSC_DEADLINE_TIMER) ? BIT(18) : 0);
++}
++
+ static const unsigned int apic_lvt_mask[KVM_APIC_MAX_NR_LVT_ENTRIES] = {
+ 	[LVT_TIMER] = LVT_MASK,      /* timer mode mask added at runtime */
+ 	[LVT_THERMAL_MONITOR] = LVT_MASK | APIC_MODE_MASK,
+@@ -1925,7 +1931,7 @@ static void kvm_lapic_reset_timer(struct
+ static void apic_update_lvtt(struct kvm_lapic *apic)
+ {
+ 	u32 timer_mode = kvm_lapic_get_reg(apic, APIC_LVTT) &
+-			apic->lapic_timer.timer_mode_mask;
++			 kvm_apic_get_lvtt_mode_mask(apic);
+ 
+ 	if (apic->lapic_timer.timer_mode != timer_mode) {
+ 		if (apic_lvtt_tscdeadline(apic) != (timer_mode ==
+@@ -2559,7 +2565,7 @@ static int kvm_lapic_reg_write(struct kv
+ 	case APIC_LVTT:
+ 		if (!kvm_apic_sw_enabled(apic))
+ 			val |= APIC_LVT_MASKED;
+-		val &= (apic_lvt_mask[LVT_TIMER] | apic->lapic_timer.timer_mode_mask);
++		val &= (apic_lvt_mask[LVT_TIMER] | kvm_apic_get_lvtt_mode_mask(apic));
+ 		kvm_lapic_set_reg(apic, APIC_LVTT, val);
+ 		apic_update_lvtt(apic);
+ 		break;
+--- a/arch/x86/kvm/lapic.h
++++ b/arch/x86/kvm/lapic.h
+@@ -84,7 +84,6 @@ struct kvm_timer {
+ 	s64 period; 				/* unit: ns */
+ 	ktime_t target_expiration;
+ 	u32 timer_mode;
+-	u32 timer_mode_mask;
+ 	u64 tscdeadline;
+ 	u64 expired_tscdeadline;
+ 	u32 timer_advance_ns;
 
 
