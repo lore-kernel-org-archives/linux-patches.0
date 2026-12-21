@@ -1,55 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874652;
-	b=4IQS9wdbzceYejmQuvdwwxdIsitV8xR7TNZxqWGseT028ss3OQTDw6nXDIt/gsFyjIrv
-	 JQTzH09R6kccAD3fV0Bo1CKUY8xaoVZN8oyIF1AAFu+x33Rk13Bap07V9sxPSxu90huek
-	 hQWUVmdO9LOgNAjzBJ6GDJgBYwDCQAqpIH1Y7JK/ycox7bzvDh19kPtEVoyusEWVhrhrB
-	 nVMBkVyxcdkUpGWGiZ8Js1TE8Ubr/4iX2s2U9wMnerhBb4gKp1m4OzYGzPTqkWLkBEG3L
-	 tHJQybT1+mga+HnNFZCGz8ULNp79YOgyqYw2nONtPYpmbwaR9MAMWMnYn/Qp8SJPHgA==
+	t=1797874654;
+	b=bYVjaquVwI/jL8ufCs+nF2QoUsWsPpHVPC7RTyJ3aFcgeHTqPiqRSQHUGnMhukmpVgh5
+	 l/DYJLb1W19OcruXhHCiZztsbnwn9YT5Sfsf+j0CK+vv+/dRpZ//fUAkXe8wJQkUpldej
+	 R6oFYGrPGA6YY6TZ+68BpHZITi4rvRx/VFeCR9nquRpz1Pl1gjBhtiwehH8zKrqajGiRX
+	 MUBNG8Opv2TRMzSrZzM105NQVDnsEqmbuQuZo4Qq18ezoriuCesEaqC61U1UzQBoLY0uw
+	 HOoks9AUNCBMeHGWmzjC8uR+eUCuPgMzZuA+XYolGH6CI4foiUIXmieZOPI1zXShHKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874652;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874654;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=JM+R7nRVD5PzkbKpOLKOqkabB3RrOkvs9B8tcZ/6DZM=;
-	b=tCAtJgSogoSsFtlDmOq72Xg3iuBIhfFklAUSrlFMoYzBi2DskLdV7fupfZlQM0MiqDBm
-	 50rz0a5Y8lNrxQeqWFySrZnkNF8JxiCqFVfe0nvrk+gRTRk173WQAlaQNvnU8OCCs2iDX
-	 SfuT8QssLQtsd9TRpjVq4XIiE/bzALeUbe1uGFtS8xg+CZCbP22wv0DnnKA+4s43TTjzG
-	 TC9oLirjHJHrcugNZ7cnIyim1LGaoKxRI5gtnBy1k83BZAc3iofMpQn6++UPk2oEbyWoD
-	 1FoiHxJFI6KeFumNu7e9cLGiFDQ5HyPk2XMbAaS32swShx9aTbrp1J1xyfy6GFO31RQ==
+	bh=Fbb/yTG1tcTAbTesH8CtRpkKA0YiHo43UNkyhzWaWsA=;
+	b=ZJsgHx+om8iYJS37uOZMQEOzssPpGk5VPHYHSj42GIe1RjLy0yY7yhCX9Rb4MJru7AVu
+	 NaRiN3WWnjVL7KSr1w295YA0BIDeO4iIHL3QgJqw6nufojOodEp9qyLH1/T04FavAdI+V
+	 3rwO9CgWFYJY+HV8SKhkLq+Hsvgm/KTncc/3s37lWarCNSzKwIZWEUCOTs52O0DjA7HSw
+	 5SwhZCBJx7QD6AuCm2p/fulSVenCRPrvFZnKTy0ZhaobOsP+YozahIswGH337kU0FiF8j
+	 Q334XvlaHhwiiYJs6kqjPms1eICXL2FQCrwSxSJ7KyoHKkL8csQsDTJ7gqtF4tbKOYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4ae4c0S;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JVqak4PX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66D1960B3749;
-	Mon, 21 Dec 2026 17:37:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B558460B27F8;
+	Mon, 21 Dec 2026 17:37:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4ae4c0S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41EDA1F000D9;
-	Mon, 21 Dec 2026 17:37:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JVqak4PX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72CC01F000DA;
+	Mon, 21 Dec 2026 17:37:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874652;
-	bh=JM+R7nRVD5PzkbKpOLKOqkabB3RrOkvs9B8tcZ/6DZM=;
+	s=k20260515; t=1797874654;
+	bh=Fbb/yTG1tcTAbTesH8CtRpkKA0YiHo43UNkyhzWaWsA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=n4ae4c0S3h9OZfFOEtuXs5/quBJdFzGHKFqL0nEHnchgW6key7q5B8Ry/VoCWuI8/
-	 RGgiFHzZDQCzRvPOFYBmsvydPux87k+HdDUNvomD2qQeKmz3RU1XLGQnHbUjilRirH
-	 pWWfWNNTSF16mqgGPM6GOXyoDPbe2lv6p9ZNfodcUojlZWyahCN3sunhMfNdM2oL+9
-	 8dyV09FC/YY1a1cNn75CNYTqRrqEnwn2cIazwxzyoHvigjuSXYrnkNmACoaGWXZXB5
-	 Kdt6t2xs/FKn3IH7X/giHbIhTG4AKHZPhzR8DJJXuIeg4KMtDx0RwGiFBSPUVpLkiL
-	 XaXuQFW3gGEJQ==
+	b=JVqak4PXMNSV77Het4WrBbn891I5oqB14p6q8qqU/Kq/H5XhhynuuDhGMiM2kzpdB
+	 YobtPtXay6gTNqTSymOniLKfa5S6N7ZzrBzD72PqOXTVsEcTHF6igRbF5Yaz3RDAls
+	 qn8lNpwM0JgteBq4fzIg+8mMLiM9bFemKMGosuNteZoRu9+oRpE4ynoKnr+Gq6jAcE
+	 1gQQ2VJeZ/Ai8iTlXp01RVVcxz1R8vebQ/z2Yp0xjaPkA3+b024REN1ZBT1UiSvEL/
+	 noEagE0JPLYSspSG1rSAfAoiUa/fgWUb8RAvmtpDlKiSk+kmxeXjos9PkwaMNZOe/9
+	 +0gfw+/E1KLqQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jan Kara <jack@suse.cz>,
+Cc: Olivier Louvignes <olivier@mgcrea.io>,
+	Charles Keepax <ckeepax@opensource.cirrus.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	jack@suse.com,
+	james.schulman@cirrus.com,
+	david.rhodes@cirrus.com,
+	tanureal@opensource.cirrus.com,
+	rf@opensource.cirrus.com,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
+	patches@opensource.cirrus.com,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] udf: Fix incorrect error code in udf_current_aext()
-Date: Mon, 21 Dec 2026 12:01:41 -0500
-Message-ID: <20261221171316.1184659-786-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ASoC: cs43130: Power the playback path down when the stream closes
+Date: Mon, 21 Dec 2026 12:01:42 -0500
+Message-ID: <20261221171316.1184659-787-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,287 +78,318 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jan Kara <jack@suse.cz>
+From: Olivier Louvignes <olivier@mgcrea.io>
 
-[ Upstream commit e5801273f93eb7513850b1c38ea14d69f2de1592 ]
+[ Upstream commit ef53f23c065dff0e593b6e6fc62cbc543074d1dd ]
 
-There are two places in udf_current_aext() that return -1 instead of
-proper error code. Fix them.
+With use_pmdown_time set, DAPM keeps the playback path powered and
+unmuted for pmdown_time after a stream closes, and the DAC plays
+whatever its serial port carries meanwhile: on a HiBy R1 (CS43131 on an
+Ingenic X1600 I2S controller), white noise once a stream stops. Drop it
+from both component drivers, so that the path powers down as the stream
+closes.
 
-Signed-off-by: Jan Kara <jack@suse.cz>
+Suggested-by: Charles Keepax <ckeepax@opensource.cirrus.com>
+Signed-off-by: Olivier Louvignes <olivier@mgcrea.io>
+Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
+Link: https://patch.msgid.link/20261106214230.17417-1-olivier@mgcrea.io
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `e5801273f93eb` to the checked-out v7.3.6 tree.** Both
-affected checks are present. A UDF file shrink can return `EPERM` to an
-authorized caller when the kernel encounters corrupt extent metadata.
-The two-line fix reports `EUCLEAN`, applies cleanly, and passed a
-focused before-and-after test. [Local extent reader](/home/sasha/linux-
-cve/fs/udf/inode.c:2292) · [Upstream commit](https://linux.googlesource.
-com/linux/kernel/git/torvalds/linux/%2B/e5801273f93eb7513850b1c38ea14d69
-f2de1592)
+Backport `ef53f23c065d` to the checked-out **Linux v7.3.6** tree. Both
+codec descriptions request delayed power-down here. Removing that
+request fixed audible white noise after playback closed on the
+reporter’s HiBy R1. The exact patch applies cleanly, and the patched
+codec object compiles locally. The main trade-off is that a rapid reopen
+can now incur a full DAC power-up on some chips. [Hardware test and
+original submission](https://lore.kernel.org/all/20261106214230.17417-1-
+olivier@mgcrea.io/)
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `udf`, action `Fix`. The stated intent is to
-correct two error returns in `udf_current_aext()`. |
-| 1.2 Tags | The complete trailer list is `Signed-off-by: Jan Kara
-<jack@suse.cz>`. Jan Kara is also the author and committer. |
-| 1.3 Body | The author identifies two bare `-1` returns. The message
-gives no affected version, user report, trace, or test result. The
-specific failure conditions come from the diff. |
-| 1.4 Hidden fix | The subject explicitly identifies an errno bug. The
-caller analysis establishes its user-visible consequence. |
+| 1.1 | **ASoC / cs43130**, action **power down**. Shut down the
+playback path when the stream closes. |
+| 1.2 | `Suggested-by` and `Reviewed-by` both name Charles Keepax
+`<ckeepax@opensource.cirrus.com>`. The two `Signed-off-by` trailers name
+Olivier Louvignes `<olivier@mgcrea.io>` and Mark Brown
+`<broonie@kernel.org>`. The remaining trailer is `Link`. There is no
+`Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc` trailer.
+[Commit](https://git.kernel.org/broonie/sound/c/ef53f23c065d) · [Link tr
+ailer](https://patch.msgid.link/20261106214230.17417-1-
+olivier@mgcrea.io) |
+| 1.3 | The author reports white noise after playback stops on a HiBy R1
+with a CS43131 and Ingenic X1600 I²S controller. The powered, unmuted
+DAC continues to play what its serial input carries during the delay.
+The commit body gives no kernel version or crash trace. |
+| 1.4 | This is an explicit audio correctness fix. The observed failure
+is unwanted output after the application has finished playback. |
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One hunk in `fs/udf/inode.c`, two lines added and two
-removed, all in `udf_current_aext()`. |
-| 2.2 Code flow | The first replacement handles a descriptor header size
-plus on-disk length that cannot fit in `int alen`. The second handles a
-representable total larger than the containing buffer. Each branch
-changes `return -1` to `return -EFSCORRUPTED`. |
-| 2.3 Mechanism | Both checks already stop parsing. The defect is the
-failure classification. `EPERM` is errno 1, and `EFSCORRUPTED` aliases
-`EUCLEAN`. [Errno definitions](/home/sasha/linux-cve/include/uapi/asm-
-generic/errno.h:101) |
-| 2.4 Quality | The replacement matches the invalid-partition-reference
-error in the same function. The diff changes only the two return
-expressions. A compiled test exercised both branches, EOF, and a valid
-descriptor. |
+| 2.1 | `sound/soc/codecs/cs43130.c`, **0 additions, 2 deletions**. The
+only modified objects are `soc_component_dev_cs43130_digital` and
+`soc_component_dev_cs43130_analog`. No function body changes. |
+| 2.2 | Each hunk removes `.use_pmdown_time = 1` from one static
+initializer. The field then defaults to zero. On normal playback
+teardown, ASoC can send the stop event immediately if no other component
+on the runtime requests the delay. |
+| 2.3 | The bug is a hardware power-sequencing policy error. The
+existing `cs43130_pcm_event()` already sets the PCM mute bits before
+power-down. The patch makes that sequence run when playback is torn down
+on the affected link. [PCM mute sequence](/home/sasha/linux-
+cve/sound/soc/codecs/cs43130.c:1267) · [ASoC stop
+decision](/home/sasha/linux-cve/sound/soc/soc-dapm.c:4681) |
+| 2.4 | The change uses the driver’s existing per-chip register
+sequences. Its material regression risk is more frequent power cycling
+across short gaps between streams. ASoC documents pop suppression
+between tracks as the reason for the delay. [Delayed-work
+rationale](/home/sasha/linux-cve/sound/soc/soc-core.c:425) |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | `264db9d666ad9` introduced the overflow guard and its `-1`
-return, first released in v6.12. `3bd5e45c2ce30` introduced the buffer-
-size guard and its `-1` return, first released in v6.18. Both are
-ancestors of local `HEAD`. |
-| 3.2 Fixes target | The candidate has no `Fixes:` trailer. Blame
-identified both originating commits. Their sanitizer reports concern the
-earlier bounds defects. The candidate corrects the errno returned by the
-guards those commits added. |
-| 3.3 File history | `ee703a7068f95` established the
-success/EOF/negative-errno contract. `b405c1e58b739` updated
-`udf_next_aext()` to handle errors. `120ec50984b86` added a corruption
-return for an invalid partition reference. All three behaviors are
-present locally. |
-| 3.4 Author | `MAINTAINERS` lists Jan Kara as UDF maintainer. His local
-subsystem history includes inode writeout and inline-file data-loss
-fixes. His immediately preceding upstream commit, `a3b98efdb320e`,
-changed free-space preallocation in `balloc.c`. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:27987) |
-| 3.5 Prerequisites | The local reader, return contract, and errno
-definition are sufficient. The candidate applies independently of the
-neighboring allocator changes. |
+| 3.1 | The delayed behavior dates to the original driver,
+`8f1e5bf9b440`, first released in v4.14. Its legacy codec descriptor
+left `ignore_pmdown_time` clear. Blame attributes today’s analog flag to
+`97b566066ffc`, which preserved that behavior during the v4.17 component
+conversion. The digital copy came from `839e231a53b8`, which split the
+descriptors in v6.12. All three commits are ancestors of local `HEAD`. |
+| 3.2 | No `Fixes` target was supplied. The introducing driver,
+conversion, and descriptor split were verified directly. |
+| 3.3 | Recent local file history includes `e6eb5e269d88` for mutex
+guards and `910714d4e79b` for I²C initializers. Neither changes the
+playback-delay decision. The submitted v3 is standalone. |
+| 3.4 | Louvignes also submitted CS43130 clock-reference and frame-
+layout changes, `9c4dc9a07388` and `132ac7e51e25`. `MAINTAINERS` lists
+David Rhodes and Richard Fitzgerald for Cirrus audio codecs, and Liam
+Girdwood and Mark Brown for ASoC. [Cirrus entry](/home/sasha/linux-
+cve/MAINTAINERS:6245) · [ASoC entry](/home/sasha/linux-
+cve/MAINTAINERS:25662) |
+| 3.5 | No prerequisite is needed. In particular, `9c4dc9a07388`
+addresses clock accounting during `hw_params` and `hw_free`. The
+candidate only changes the component flags, and it applies and compiles
+against the local source without that clock patch. |
 
-### Phase 4 — Mailing-list research
+### Phase 4 — Mailing list and hardware evidence
 
 | Step | Record: |
 |---|---|
-| 4.1 Original submission | `b4 dig -c e5801273f93eb` returned Lore
-server errors, including on retry. `b4 dig -a` also failed. Direct Lore
-and fallback web searches did not establish a candidate-specific
-submission, revision history, objection, or review outcome. |
-| 4.2 Reviewers | `b4 dig -w` encountered the same error. Original
-recipients and independent reviewers are unverified. |
-| 4.3 Bug report | The candidate has no `Link:` or `Reported-by:`
-trailer. I found no report establishing how many users encountered this
-errno. |
-| 4.4 Series | I verified the neighboring four-patch UDF free-space-
-table series. Its cover letter enumerates four different patches. Its
-tests and review apply to those patches. The errno correction stands on
-its own in the local code. [Mailing-list thread](https://lore.landau.one
-/lkml/81233decd91f4a48bf4d74e3d15b547c7711e39f.1793349907.git.matthias.g
-oergens%40gmail.com/T/) |
-| 4.5 Stable discussion | The direct stable archive query was
-inaccessible. Fallback searches did not establish a nomination,
-objection, or exclusion rationale specific to this fix. |
+| 4.1 | `b4 dig` matched v3 by patch ID. `-a` returned v3 alone.
+Following the author’s earlier submission recovered v1 and v2 under
+their previous title. Brown requested a rebase of v1. In v2, Keepax
+raised a concern that a new `mute_stream()` callback might bypass chip-
+specific mute sequences and suggested removing `use_pmdown_time`. He
+reviewed the resulting v3. I found no later revision or objection to v3
+in the retrieved discussion. [v1 thread](https://lore.kernel.org/all/202
+61023152722.15912-2-olivier@mgcrea.io/) · [Keepax’s v2 review](https://l
+ore.kernel.org/all/at9rdZn3HA84d1iA@opensource.cirrus.com/) · [v3 review
+](https://lore.kernel.org/all/avGZLYM7b8EOt5p+@opensource.cirrus.com/) |
+| 4.2 | `b4 dig -w` confirmed that Brown, Girdwood, Rhodes, Fitzgerald,
+Keepax, `linux-sound`, and the Cirrus patches list received v3. Keepax
+supplied the review, and Brown supplied the maintainer sign-off. |
+| 4.3 | Louvignes tested the final change on the R1. He reported that
+the noise disappeared, codec bias returned to standby within **0.5
+seconds**, and a stream restarted in **0.08 seconds**. A faint power-
+down pop remained. This is one firsthand hardware report. The earlier
+submission names v7.3 as its test base; the final test note does not
+identify an exact kernel build. [Final test results](https://lore.kernel
+.org/all/20261106214230.17417-1-olivier@mgcrea.io/) · [Earlier test repo
+rt](https://lore.kernel.org/all/20261023202941.87999-2-
+olivier@mgcrea.io/) |
+| 4.4 | The earlier two-patch series addressed two audible failures.
+Patch 1 corrected clock accounting after rejected hardware parameters
+and concerned noise **during** playback. Patch 2 evolved into this
+standalone fix for noise **after close**. [Earlier series](https://lore.
+kernel.org/all/20261023202941.87999-1-olivier@mgcrea.io/) |
+| 4.5 | I found no stable nomination or stable-specific objection in the
+retrieved threads or search results. Some targeted archive requests
+failed, so the stable-list search is not exhaustive. |
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 Changed function | `udf_current_aext()` is the sole modified
-function. |
-| 5.2 Direct callers | `udf_next_aext()` walks extent chains,
-`udf_setup_indirect_aext()` reads the last extent when making room for
-an indirect descriptor, and `udf_truncate_extents()` walks extents
-during truncation. All three recognize a negative return. |
-| 5.3 Callees | The changed checks use `le32_to_cpu()` and
-`check_add_overflow()`. They run before `udf_get_fileshortad()` or
-`udf_get_filelongad()` interprets the descriptor. |
-| 5.4 Userspace reachability | On a file shrink, `ftruncate()` reaches
-`notify_change()`, `udf_setattr()`, `udf_setsize()`, and
-`udf_truncate_extents()`. A negative extent-reader result propagates
-back. On this path, `udf_setsize()` can already have updated the in-
-memory file size before the extent walk reports failure. That makes a
-permission-denied diagnosis particularly misleading. [Size
-update](/home/sasha/linux-cve/fs/udf/inode.c:1325) · [Error
-propagation](/home/sasha/linux-cve/fs/udf/truncate.c:277) |
-| 5.5 Similar cases | `udf_current_aext()` already returns
-`-EFSCORRUPTED` for an invalid partition reference, as does
-`udf_next_aext()` for excessive indirection. Some higher-level callers
-translate errors. For example, the read-write mount check translates a
-damaged free-space table to `-EACCES`. [Mount
-handling](/home/sasha/linux-cve/fs/udf/super.c:1236) |
+| 5.1 | The two component descriptors are the complete change. The
+relevant consumers are the codec’s I²C probe and ASoC’s runtime power-
+down decision. |
+| 5.2 | `cs43130_i2c_probe()` registers the analog descriptor for
+CS43130/CS43131 and the digital descriptor for CS43198/CS4399.
+`snd_soc_dapm_stream_stop()` consults
+`snd_soc_runtime_ignore_pmdown_time()` during playback teardown. [Probe
+selection](/home/sasha/linux-cve/sound/soc/codecs/cs43130.c:2611) ·
+[Runtime check](/home/sasha/linux-cve/sound/soc/soc-pcm.c:390) |
+| 5.3 | A zero timeout or link-level override already bypasses the
+delay. Otherwise, **any** component requesting it keeps it in effect.
+ASoC either queues delayed work or sends `SND_SOC_DAPM_STREAM_STOP`
+immediately. DAPM then updates widget power and runs the codec’s
+existing mute sequence when the PCM widget powers down. [Stop
+branches](/home/sasha/linux-cve/sound/soc/soc-dapm.c:4681) · [PCM
+widget](/home/sasha/linux-cve/sound/soc/codecs/cs43130.c:1423) |
+| 5.4 | A verified ordinary PCM path is `snd_pcm_release()` →
+`snd_pcm_release_substream()` → `do_hw_free()` → `soc_pcm_hw_free()` →
+`__soc_pcm_hw_free()` → `soc_pcm_hw_clean()` →
+`snd_soc_dapm_stream_stop()`. This occurs on final release of a
+configured playback substream. An application with access to the PCM
+device can reach it through normal use. [ALSA
+release](/home/sasha/linux-cve/sound/core/pcm_native.c:2776) · [ASoC
+hardware cleanup](/home/sasha/linux-cve/sound/soc/soc-pcm.c:1127) |
+| 5.5 | Nearby Cirrus drivers make different choices. CS4349 requests
+the delay; CS42L42 omits it. The evidence supports changing the
+CS43130-family driver specifically. [CS4349](/home/sasha/linux-
+cve/sound/soc/codecs/cs4349.c:251) · [CS42L42](/home/sasha/linux-
+cve/sound/soc/codecs/cs42l42.c:589) |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Local tree | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138e`. The Makefile agrees. Both bare returns are present at
-lines 2319 and 2322. [Local guards](/home/sasha/linux-
-cve/fs/udf/inode.c:2317) |
-| 6.2 Application | `git apply --check --verbose` succeeded with a
-14-line offset. Applying the actual diff to a temporary copy of the
-local file also succeeded without edits. |
-| 6.3 Equivalent fixes | The path-limited history and current source
-show related validation fixes. Both affected branches still return `-1`
-at `HEAD`. |
+| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138`.
+Both active opt-ins are present. The local ASoC default timeout is
+**5,000 ms**. [Digital descriptor](/home/sasha/linux-
+cve/sound/soc/codecs/cs43130.c:2402) · [Analog
+descriptor](/home/sasha/linux-cve/sound/soc/codecs/cs43130.c:2418) ·
+[Timeout default](/home/sasha/linux-cve/sound/soc/soc-core.c:67) |
+| 6.2 | `git apply --check --cached --verbose` accepted both upstream
+hunks with a 14-line offset. The indexed driver blob matched `HEAD`. A
+temporary copy of the patched codec compiled with `W=1` against the
+checkout’s generated headers. No backport adjustment was necessary. |
+| 6.3 | Both flags and the delayed-stop branch remain in the local
+source. Path-limited history and inspection of the local DAI operations
+found no equivalent fix. |
 
 ### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **IMPORTANT**, filesystem-specific. The helper
-interprets allocation descriptors for the UDF filesystem. |
-| 7.2 Activity | The last 20 local `fs/udf/` commits include recent
-free-space validation, preallocation, block-mapping, and inode fixes.
-Blame dates the two affected returns independently of that recent
-activity. |
+| 7.1 | **PERIPHERAL**, a Cirrus ASoC codec driver. The patch changes
+one hardware family’s playback behavior. |
+| 7.2 | The 20 most recent commits under `sound/soc/codecs` show active
+maintenance, including power-down GPIO and runtime-PM fixes. The CS43130
+file’s own history shows the delayed behavior substantially predates
+that activity. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Affected users | Users of kernels built with `CONFIG_UDF_FS` that
-encounter the affected metadata. The workspace’s current `.config`
-disables UDF. |
-| 8.2 Trigger | UDF must traverse a buffer-backed allocation extent
-descriptor whose length fails either check. An ordinary caller with a
-writable regular-file descriptor can reach the shrink path on an already
-mounted filesystem. Trigger frequency in deployed systems is unverified.
-|
-| 8.3 Severity | **MEDIUM** for error reporting. A local caller can
-receive a permission error for filesystem damage. There is also a
-concrete protocol consequence on a UDF export. For an NFSv3 `SETATTR`
-size change, NFSD maps `-EPERM` to `NFSERR_PERM` and `-EUCLEAN` to
-`NFSERR_IO`. [NFSD mappings](/home/sasha/linux-cve/fs/nfsd/vfs.c:73) ·
-[NFSv3 SETATTR](/home/sasha/linux-cve/fs/nfsd/nfs3proc.c:162) |
-| 8.4 Trade-off | The benefit is accurate reporting of damaged media to
-local and remote callers. Regression risk is very low. Both malformed
-cases already fail at the same point, and the only intended observable
-change is which error reaches callers that preserve or translate it. |
+| 8.1 | The affected population is hardware- and configuration-specific.
+`CONFIG_SND_SOC_CS43130` depends on I²C. Four chip IDs use the edited
+descriptors. The audible failure and successful fix were verified on the
+**CS43131**. [Kconfig](/home/sasha/linux-
+cve/sound/soc/codecs/Kconfig:1102) · [Hardware report](https://lore.kern
+el.org/all/20261106214230.17417-1-olivier@mgcrea.io/) |
+| 8.2 | The reported trigger is ordinary playback close while the serial
+input carries audible noise during the power-down delay. No special
+privilege beyond access to the PCM device is required. The frequency on
+other boards is unverified. |
+| 8.3 | **MEDIUM** severity. The hardware report describes loud unwanted
+output during a routine playback operation. The author directly verified
+that the final patch eliminated the post-close noise. |
+| 8.4 | **High benefit on the reported device, with a bounded but
+material timing risk.** A quick reopen can incur a full power cycle that
+ASoC previously could cancel. On CS43130 and CS4399, the existing PCM
+power-down sequence sleeps **130 ms**, and DAC power-up includes a
+**1,000 ms** sleep. The R1’s measured restart time applies only to its
+CS43131. The trade-off favors the fix given the confirmed audio failure,
+successful device test, and reuse of the reviewed power sequence. [PCM
+power-down](/home/sasha/linux-cve/sound/soc/codecs/cs43130.c:1267) ·
+[DAC power-up](/home/sasha/linux-cve/sound/soc/codecs/cs43130.c:1332) ·
+[Cancellation on prepare](/home/sasha/linux-cve/sound/soc/soc-
+pcm.c:1072) |
 
 ### Phase 9 — Synthesis
 
-**9.1 Record:** The evidence for backporting is a verified user-visible
-errno defect, a distinct NFS status, a matching corruption convention in
-the same helper, clean application, and passing branch tests. The
-limiting factor is severity. The existing guards already protect the
-parser, so the candidate earns no credit for preventing the earlier
-sanitizer failures. Field incidence, independent review, and end-to-end
-runtime behavior remain unverified.
-
-**9.2 Record:** I applied the six requested criteria against the [local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8).
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Both malformed cases returned
-the expected corruption errno in the patched helper. EOF and success
-controls passed. |
-| Real user-affecting bug | PASS | The incorrect errno propagates
-through a regular-file size change. |
-| Important issue | PASS | Moderate-severity correctness issue. The
-error misidentifies damaged metadata as an authorization failure,
-including in an NFS response. |
-| Small and contained | PASS | Two return expressions in one function. |
-| No new feature or API | PASS | Uses the existing UDF error contract
-and errno. |
-| Applies to this tree | PASS | The upstream hunk applied to v7.3.6
-without adjustment. |
-
-**9.3 Record:** No exception category applies. This is a filesystem
-correctness fix.
-
-**9.4 Record:** The verified difference in what local and remote callers
-learn about a failed operation justifies the two-line backport to
-v7.3.6.
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** firsthand failure and successful retest, confirmed
+mechanism in v7.3.6, Cirrus review, two-line scope, clean application
+and object build. **Against:** a faint residual pop on the R1 and
+additional power-cycle latency on rapid reopen. **Unverified:** audible
+behavior on the other three chips, an independent hardware run on
+exactly v7.3.6, and exhaustive stable-list history. |
+| 9.2 | **1. Correct and tested — PASS**, supported by the runtime logic
+and the author’s v3 hardware test. **2. Real user bug — PASS**, white
+noise after close. **3. Important issue — PASS**, a directly observed
+audio malfunction of medium severity. **4. Small and contained — PASS**,
+two deletions in one driver. **5. No new feature or API — PASS**,
+existing component policy only. **6. Local applicability — PASS**, both
+hunks apply and the patched object builds. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8) |
+| 9.3 | This qualifies as a hardware-specific playback sequencing fix
+under the ordinary real-bug rule. It needs no device-ID, build, or
+documentation exception. |
+| 9.4 | The verified improvement on a normal playback path justifies the
+backport to this checkout. |
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the subject in `origin/master`, inspected `git show`, and
-cross-checked the upstream record. The SHA, author, message, and sole
-trailer match. [Mainline record](https://linux.googlesource.com/linux/ke
-rnel/git/torvalds/linux/%2B/e5801273f93eb7513850b1c38ea14d69f2de1592) |
-| 2 | Compared the supplied blob IDs, upstream patch, and `--numstat`.
-Confirmed one file and two substitutions. Compiled the local helper and
-descriptor parsers against checkout headers with logging disabled. In
-order—overflow, oversized descriptor, EOF, valid descriptor—the local
-results were `-1, -1, 0, 1` and the patched results were `-117, -117, 0,
-1`. The first harness compile omitted the kernel’s anonymous-struct
-compiler option. Rebuilding with the configured option passed. |
-| 3 | Ran line-limited blame, inspected the originating commits, checked
-release-tag and `HEAD` ancestry with `merge-base --is-ancestor`, and
-reviewed path-limited file, author, and function histories. These
-established the introduction releases, existing contract, and maintainer
-role. |
-| 4 | Ran the exact, revision, and recipient `b4 dig` lookups. Tried
-direct Lore queries and fallback searches, then read the adjacent series
-thread. Candidate-specific recipients, revisions, reviews, field
-reports, and stable discussion remain unverified. |
-| 5 | Semcode was unavailable. Used `git grep` and source inspection to
-enumerate direct callers and trace return values through UDF, VFS, and
-NFSD. Checked the size update, the errno aliases, and the mount path’s
-error translation. |
-| 6 | Checked `git describe HEAD`, the Makefile, the local source, and
-path-limited history. Ran the apply check and applied the patch to a
-temporary copy. The tracked UDF source remained clean. |
-| 7 | Read the UDF maintainer entry and Kconfig, and reviewed the last
-20 local UDF commits. |
-| 8 | Checked the writable-file and security checks in `do_ftruncate()`,
-UDF’s export operations, and NFSD’s `SETATTR` and errno mappings.
-Syscall and NFS consequences are source-verified. The runtime test
-covered the helper only. |
-| 9 | Compared the evidence with the local stable rules. No mounted-
-filesystem test or NFS request was run, and the decision does not rely
-on an inferred crash, security impact, or field report. |
+- **Phase 1.** Matched the supplied subject and blob IDs against `git
+  show ef53f23c065d`. Checked the author, full body, and every trailer.
+- **Phase 2.** Read the complete two-hunk diff and `--numstat`. Compared
+  both initializers, the runtime flag test, and the codec’s mute and
+  power callbacks.
+- **Phase 3.** Ran line-limited `git blame`, inspected the three
+  historical commits, checked their ancestry against `HEAD`, and
+  compared adjacent release tags. Read path-limited file, author, and
+  subject histories and the relevant `MAINTAINERS` entries.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the v1, v2,
+  and v3 mailboxes and searched lore by author, subject, and stable-list
+  address. Direct web fetches failed, but `b4` retrieved the original
+  messages and reviews. The broad stable archive query returned no
+  relevant discussion; narrower requests returned HTTP 503 or no match.
+- **Phase 5.** Traced the ALSA release and hardware-free callbacks, ASoC
+  stop decision, delayed worker, DAPM widget registration, codec mute
+  writes, and probe chip selection. Compared the CS4349 and CS42L42
+  flags.
+- **Phase 6.** Verified the tag, Makefile version, driver blob, both
+  local flag values, and absence of an equivalent fix. Dry-ran the exact
+  diff. The first temporary object build lacked the local
+  `cirrus_legacy.h` header; after copying that header from `HEAD`, `make
+  W=1` produced the patched x86-64 codec object. This was an object-only
+  build. The reviewed source remained unchanged.
+- **Phase 7.** Inspected the latest 20 codec-subsystem commits and the
+  CS43130-specific history.
+- **Phase 8.** Checked the Kconfig dependency, default timeout, quick-
+  reopen cancellation, chip-specific sleeps, and the author’s
+  measurements. No local hardware test was performed.
+- **Phase 9.** Compared the findings with the checked-out stable rules
+  and verified that the candidate is in the locally available mainline
+  history.
 
 **YES**
 
- fs/udf/inode.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ sound/soc/codecs/cs43130.c | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/fs/udf/inode.c b/fs/udf/inode.c
-index f852e99946131..33abca9d2dbf8 100644
---- a/fs/udf/inode.c
-+++ b/fs/udf/inode.c
-@@ -2315,10 +2315,10 @@ int udf_current_aext(struct inode *inode, struct extent_position *epos,
- 		ptr = epos->bh->b_data + epos->offset;
- 		if (check_add_overflow(sizeof(struct allocExtDesc),
- 				le32_to_cpu(header->lengthAllocDescs), &alen))
--			return -1;
-+			return -EFSCORRUPTED;
- 
- 		if (alen > epos->bh->b_size)
--			return -1;
-+			return -EFSCORRUPTED;
- 	}
- 
- 	switch (iinfo->i_alloc_type) {
+diff --git a/sound/soc/codecs/cs43130.c b/sound/soc/codecs/cs43130.c
+index 48d88dad4ceb0..27b9819b1c9a1 100644
+--- a/sound/soc/codecs/cs43130.c
++++ b/sound/soc/codecs/cs43130.c
+@@ -2399,7 +2399,6 @@ static const struct snd_soc_component_driver soc_component_dev_cs43130_digital =
+ 	.set_sysclk		= cs43130_component_set_sysclk,
+ 	.set_pll		= cs43130_set_pll,
+ 	.idle_bias_on		= 1,
+-	.use_pmdown_time	= 1,
+ 	.endianness		= 1,
+ 	/* Don't take into account the ending analog widgets and routes */
+ 	.dapm_widgets		= hp_widgets,
+@@ -2415,7 +2414,6 @@ static const struct snd_soc_component_driver soc_component_dev_cs43130_analog =
+ 	.set_sysclk		= cs43130_component_set_sysclk,
+ 	.set_pll		= cs43130_set_pll,
+ 	.idle_bias_on		= 1,
+-	.use_pmdown_time	= 1,
+ 	.endianness		= 1,
+ 	.dapm_widgets		= hp_widgets,
+ 	.num_dapm_widgets	= ARRAY_SIZE(hp_widgets),
 -- 
 2.53.0
 
