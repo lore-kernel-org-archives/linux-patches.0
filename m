@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875057;
-	b=5KNigNdsG3wVDz6heW5ELt0zsj6DG5JRzb6NMD+/jH6Lx+F1vkh8oLFvwiv3YhLXu/IJ
-	 dWlpv3ISxXz+pIqI4fcU70XjCGrKCzWfqYGrD8xVkT12IYT3Sah8sM8bMbbYpx97ndwfn
-	 H6ZhF8nZvOnEk8YPPnDEL+XRsNp5hEgbcJ6eNv6JV8kpvVdg92L3TYLHILWGlw8eIgK/8
-	 kehvlrCTLbgcXhFxcTS3ZFQ9+hzE3EwbYIdQUerT06epk04nQnE7Qo8XLqR+02IFsJbe9
-	 VU1DpyNnMbGqeS5w5q/WogGRNdkieDrnftGLbuu6lIbeBk/3sCJ4df9ecfsKE34DOCw==
+	t=1797875058;
+	b=4XIp18Kq7gZUg/1jY+Y9mualuCa8suhYAekYYzUrauAd56ZIrxIeS9F6vZ1/nRUORDhz
+	 itGvL/qpvIu9Foz91D8yAzfdI5MFJoCWT2zfCMCAUVt/PfvXU9fCvvhy1klhEb1JT9t05
+	 /5sxjPJn1JoPjpJcXlICweU7Txz/LE0xJLdkJp7tq5sxkaOkgUm/eKIpzJ5a58A5LLs4L
+	 L4+jAZOFUKYG/7AQCigVH11dLMLmAKA+E+GsOqlJ0fg71q6fIyurSn/NS1zw726a7bliE
+	 PRqX1EZlp7eDA9ATHblTQ2qLoKkPIfj19/y5L9GHBSLMviWu7GYgepqTNCdYd7Kznag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875057;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875058;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=z/oQ4+P1bTC/THiNMQ3/+7rjOxs08TFVsmOACcmxJjc=;
-	b=HZgSkYVNBSe8n2qtL+iSYmCRXf7vtWobSRd6HSqdMBLJcXfcm8zTE7lAZMuCAVa8PTK1
-	 KrTja4QOOJN/T05P92IAnp8JQqWkxqaK2wmCGTu1ImHFr4peACCG3JO+C7k56DLIQ8mZy
-	 phNW51OIGidh55wL1tjqOvPdJasXr+dzMUsBmE+hxQjcCPYQEKxhMkLD1nmD1BfhTwVTx
-	 Bxy0f8+Rih/0Bhq6g7Ko8J9rZxXtjOw/y2CEa/etaXJes3A/TbVwKhq/+h2a9usKI6kAm
-	 UbjPBdfFmQXWk/BcEQG3f/Lc1vO7tWk1bsvKgOVGoo3IkrIzsB9baa77ycWFhMTUIRA==
+	bh=gNo6GduUztXaGT0HS1wPmYy0zH41x8KfiSDwtTb7VhA=;
+	b=zANJM/akOwYTsBGY1v3KBD2Q0m7QWLODCTd5mbsbv1MnW4dbiYUf1wIkZFpvdv/LWliA
+	 Q8+yptg1msuJjT8VpUdeNnGmoCr3fTxwAVId1NyJFo3AT4NDQQjVieZwhHeok9FlW453P
+	 vJgvZHiKyKQrdv8+2FuZ1wxGpGwY6Pug9/Zr2hwz3hmcdAFPhmi6dn3F7vqXuMr1zAsVv
+	 0F0e5E5u3DQ7YJba/pmwKldQpmBA5jpqcoA+d/CrPIb2hQVrsm94cHdOcb7XtwmLYDklw
+	 FSDPZ5keI5mcfBqAiuaM/4Zuhi4IAZtHOudgVNnxnI/WNS8kUZo0SzWrm8lcbO5jSMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9FhbcJn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AtiDoJ3/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB32860C9819;
-	Mon, 21 Dec 2026 17:44:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABB306175E68;
+	Mon, 21 Dec 2026 17:44:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9FhbcJn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9FA11F000DE;
-	Mon, 21 Dec 2026 17:44:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AtiDoJ3/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EA081F000DE;
+	Mon, 21 Dec 2026 17:44:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875056;
-	bh=z/oQ4+P1bTC/THiNMQ3/+7rjOxs08TFVsmOACcmxJjc=;
+	s=k20260515; t=1797875058;
+	bh=gNo6GduUztXaGT0HS1wPmYy0zH41x8KfiSDwtTb7VhA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i9FhbcJn+5fpanbZV/Est/1pRYPBah9MRjEOh8u4bb/6QZkJIUeKYaIh2UEI3K8f1
-	 MKuVsiuSZMctUOWwNf3tanBwXaCwAeKJHdPBsMiZA4R1forZyVQ0tNVK14EBKRXN7F
-	 H/tY7MAy+WJDaw6YuTlCg4QLsk0ZmtgU+Gbe2eKxFY7W5KhOj17OK+UFDhksIv17Bg
-	 qXpPdcpoj23NYKpfr73szEB0kgp0QpPqwJKdiA1nOPD4RtnWdy1b3jb/XGrh9YiW0u
-	 t3OAYVvZ/AABho0GtCQQcp4dHNoEbM84jVeaf8e2o76oxExn2v6ok0wfs4G/88uuri
-	 ZDIObhrtxIUdw==
+	b=AtiDoJ3/zndv9cu3YCKdxBDfBSBriEwFHXIIjpEkyWcflGgXkVGtZwRF/7F/07TEE
+	 sfAbnv5KyMItr6N2eYW56OMyuicYnrJVKUuAvMhXwWEeftFxfI7ZY7cXksnlUR4lls
+	 sG56bxZUE7XKj/pbSYB+VCMz0TGsdsYu/PJ+jDw24P4jDGiDYy92FhxjfmLfTYRAbQ
+	 oDHs5dsNB1QPrsuk5pXRV2xVs3mNoIZRk2GaprJwz/sdFhDM4Qx3FSp4bq4rJvrZQd
+	 OPD1lsoBJKjqsZTIFS2fnhOfy6/9P9SGNSGPqplB7vgW2qYppd/lDiPfVzgz90636s
+	 qtlX3ojxE7mCw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Andy Chiu <tchiu@tenstorrent.com>,
-	Paul Walmsley <pjw@kernel.org>,
+Cc: Thierry Reding <treding@nvidia.com>,
 	Sasha Levin <sashal@kernel.org>,
-	paul.walmsley@sifive.com,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	linux-riscv@lists.infradead.org,
+	robh+dt@kernel.org,
+	krzysztof.kozlowski+dt@linaro.org,
+	thierry.reding@gmail.com,
+	jonathanh@nvidia.com,
+	devicetree@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] riscv: do not read csr in vector context switch
-Date: Mon, 21 Dec 2026 12:05:31 -0500
-Message-ID: <20261221171316.1184659-1016-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] arm64: tegra: Add missing *-cells properties for I2C controllers
+Date: Mon, 21 Dec 2026 12:05:32 -0500
+Message-ID: <20261221171316.1184659-1017-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,361 +73,395 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Andy Chiu <tchiu@tenstorrent.com>
+From: Thierry Reding <treding@nvidia.com>
 
-[ Upstream commit abf33d62127fc11b8df04ea5922801aaf19af0b9 ]
+[ Upstream commit b385a7d1fa071363433ddfc3c848de46e0c4e7ce ]
 
-CSR operation can be costly as it may introduces serialization. Instead
-of reading from sstatus.vs to the detect voluntary context switch in
-kernel-mode vector, we can read the context depth from riscv_v_flags, as
-it is always non-zero on a trap-introduced context switch.
+The I2C controllers on Tegra264 are missing the #address-cells and
+devices are added below them.
 
-Signed-off-by: Andy Chiu <tchiu@tenstorrent.com>
-Link: https://patch.msgid.link/20260918215154.2481482-2-tchiu@tenstorrent.com
-Signed-off-by: Paul Walmsley <pjw@kernel.org>
+Signed-off-by: Thierry Reding <treding@nvidia.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `abf33d62127f` to the checked-out `v7.3.6` tree.** The commit
-describes a performance optimization, but it also corrects a hardware-
-specific error. On T-Head vector hardware, `riscv_v_is_on()` reads the
-wrong status bits. A task that voluntarily schedules while using
-preemptible kernel vector can therefore miss the flag that tells the
-scheduler to re-enable vector on its return. A C906 hardware report
-confirms the false status reading. The candidate fixes the scheduling
-decision using trap depth, which this tree already tracks. [Local switch
-code](/home/sasha/linux-cve/arch/riscv/include/asm/vector.h:374) · [C906
-hardware report](https://lore.kernel.org/linux-riscv/20261006-riscv-
-xtheadvector-vs-v1-0-b00e5abc9f7a@gmail.com/)
+Backport `b385a7d1fa07` to the checked-out **Linux v7.3.6** tree. All 15
+Tegra264 I²C controllers have the omission. On both local board
+descriptions, adding the Jetson module EEPROM reproduced a device-tree
+compiler warning about its valid four-byte `reg` property. The candidate
+eliminated the warning and passed the same check with warnings promoted
+to errors. The demonstrated benefit is correct validation of populated
+buses. A runtime probe failure was not established.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `riscv`. Action “do not read.” The stated
-  intent is to avoid reading `sstatus.VS` when distinguishing a
-  voluntary switch from one caused by a trap.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Andy Chiu
-  <tchiu@tenstorrent.com>`, `Link: https://patch.msgid.link/202609182151
-  54.2481482-2-tchiu@tenstorrent.com`, and `Signed-off-by: Paul Walmsley
-  <pjw@kernel.org>`. There are no `Fixes`, `Reported-by`, `Tested-by`,
-  `Reviewed-by`, `Acked-by`, or `Cc` trailers. [Original submission](htt
-  ps://patch.msgid.link/20260918215154.2481482-2-tchiu@tenstorrent.com)
-- **1.3 Record:** The author identifies possible CSR serialization and
-  explains that a trap increments the active vector context’s nesting
-  depth. The message gives no affected release, crash, reproducer, or
-  measurement specific to this patch.
-- **1.4 Record:** There is a correctness fix beyond the stated intent.
-  The local enable and disable helpers select `SR_VS_THEAD` on T-Head
-  hardware. The old switch predicate always checks `SR_VS`. These masks
-  are disjoint. [Status helpers](/home/sasha/linux-
-  cve/arch/riscv/include/asm/vector.h:113) · [Mask
-  definitions](/home/sasha/linux-cve/arch/riscv/include/asm/csr.h:36)
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `arm64: tegra`, verb `Add`. The stated intent
+is to supply missing I²C controller cell properties. |
+| 1.2 Tags | The sole trailer is `Signed-off-by: Thierry Reding
+<treding@nvidia.com>`. There are no reporter, tester, reviewer,
+acknowledgment, `Fixes`, `Link`, or `Cc` trailers. |
+| 1.3 Body | The commit message is incomplete. The series cover letter
+explains that both properties were omitted and that the omission went
+unnoticed while the buses had no clients. Neither message identifies an
+affected kernel version, crash, or hardware failure. [Series cover lette
+r](https://lore.kernel.org/all/20260918-tegra264-i2c-v1-0-
+3adac7aae717@nvidia.com/) |
+| 1.4 Hidden fix | The subject says “Add,” but the patch corrects how
+existing controllers describe child addresses. The local compiler test
+reproduces the defect independently of the later client patches. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-- **2.1 Record:** `arch/riscv/include/asm/vector.h` changes by `+1/−2`
-  in `__switch_to_vector()`. `arch/riscv/kernel/kernel_mode_vector.c`
-  changes by `+0/−8` in `riscv_v_start_kernel_context()`. Total
-  `+1/−10`, with one executable hunk and one comment deletion.
-- **2.2 Record:** Previously, switch-out disabled vector and set
-  `RISCV_PREEMPT_V_IN_SCHEDULE` only when the CSR check succeeded. The
-  candidate does this when the outgoing task owns an active preemptible
-  vector context at depth zero. It removes the `WARN_ON` inside the old
-  branch. The second hunk deletes a comment about stale state. The
-  initialization order remains `put_cpu_vector_context()` followed by
-  `riscv_v_start(RISCV_PREEMPT_V)`. [Initialization
-  order](/home/sasha/linux-
-  cve/arch/riscv/kernel/kernel_mode_vector.c:181)
-- **2.3 Record:** The bug is a wrong hardware-status predicate. When it
-  returns false during a voluntary switch, switch-out skips both the
-  disable and the marker. On switch-in, the missing marker selects
-  deferred restoration and skips the immediate `riscv_v_enable()` that
-  the resumed kernel context expects. The architecture documents that
-  vector enablement must survive a voluntary schedule, while vector
-  register contents are caller-saved. [Switch-in
-  logic](/home/sasha/linux-cve/arch/riscv/include/asm/vector.h:395) ·
-  [Scheduling contract](/home/sasha/linux-
-  cve/arch/riscv/include/asm/processor.h:83)
-- **2.4 Record:** The replacement tests the state the scheduler needs
-  directly. Trap entry and exit maintain the depth, and `current` still
-  identifies `prev` at this point. The principal regression risk is
-  reliance on that accounting after removing the warning. The patch
-  introduces no locking, allocation, ABI, or register-save format
-  change. [Trap accounting](/home/sasha/linux-
-  cve/arch/riscv/kernel/kernel_mode_vector.c:198) · [Architecture switch
-  order](/home/sasha/linux-cve/arch/riscv/include/asm/switch_to.h:114)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, 30 insertions, zero deletions, zero
+functions modified. [tegra264.dtsi](/home/sasha/linux-
+cve/arch/arm64/boot/dts/nvidia/tegra264.dtsi:3329) |
+| 2.2 Hunks | The three supplied hunks cover controllers `2, 3`; `14,
+15, 16`; and `0, 1, 4, 6, 7, 8, 9, 10, 11, 12`. Each node goes from
+unspecified child-address geometry to `#address-cells = <1>` and `#size-
+cells = <0>`. |
+| 2.3 Mechanism | For missing properties, `dtc` defaults to two address
+cells and one size cell. It consequently diagnoses a normal one-cell I²C
+child `reg` as having invalid length. The candidate supplies the values
+defined by the common I²C binding. [Compiler checks](/home/sasha/linux-
+cve/scripts/dtc/checks.c:762) · [Common I²C
+binding](https://raw.githubusercontent.com/devicetree-org/dt-
+schema/main/dtschema/schemas/i2c/i2c-controller.yaml) |
+| 2.4 Quality | The fix is narrowly scoped. Comparing decompiled board
+DTBs before and after showed exactly 15 additions of each property.
+Controller status, resources, and client addresses were identical. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame identifies `d1049fc0de81`, “riscv: vector:
-  Support calling schedule() for preemptible Vector,” as the commit that
-  introduced the CSR predicate. Release-tag ancestry places its first
-  mainline release at `v6.16`. The depth tracking dates to
-  `2080ff949307`, first released in `v6.8`. Both are ancestors of this
-  checkout.
-- **3.2 Record:** The candidate has no `Fixes` target. I inspected the
-  introducing commit identified by blame. Its message explicitly
-  accounts for scheduling through ftrace while kernel vector is active.
-- **3.3 Record:** `b5060a4aa33d` introduced the initialization ordering
-  and comment seen in the second hunk. It fixes separate KVM guest-
-  context corruption and is present locally. More recent changes
-  `572b25f3a645` and `55b1276ef9c1` fix save-assembly operands. None
-  corrects the outgoing status predicate.
-- **3.4 Record:** Andy Chiu authored the preemptible vector
-  implementation, voluntary-schedule support, and the KVM context fix.
-  `MAINTAINERS` lists signatory Paul Walmsley as a RISC-V architecture
-  maintainer. [RISC-V maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:23495)
-- **3.5 Record:** All flags, trap hooks, and switch-in handling used by
-  the candidate exist locally. The next series commit, `333485f3e021`,
-  changes dirty-state handling and builds on this patch. The candidate
-  works independently of that follow-up.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | All 15 nodes trace to Kartik Rajput’s `e1899da95f592`
+(“arm64: tegra: Add I2C nodes for Tegra264”). The original diff omits
+both properties. The commit first appeared in the v6.18 release cycle
+and is an ancestor of local `HEAD`. |
+| 3.2 Introduction | There is no `Fixes:` target. Inspecting the blame-
+identified commit and subsequent path-limited history established the
+introduction directly. |
+| 3.3 File history | Recent local changes include PCIe ports, PWM
+controllers, and property ordering. Upstream, the immediately preceding
+file change adds the FUSE block. None supplies the I²C cell properties.
+|
+| 3.4 Author | Thierry Reding is a listed Tegra architecture maintainer.
+His local history includes the Jetson AGX Thor Developer Kit and
+Tegra264 controller descriptions. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:26866) |
+| 3.5 Dependencies | The controller nodes are the only required context.
+The candidate applies independently. The aliases, EEPROMs, and thermal
+sensor follow it in the series. |
 
-### Phase 4 — Mailing lists
+### Phase 4 — Mailing-list research
 
-- **4.1 Record:** `b4 dig` matched v6 patch 1/8 by exact patch ID. The
-  series changelog introduces this change in v5, and the v5 and v6
-  submissions have identical patch IDs. The later v7 cover resubmits the
-  remaining work and does not replace this patch. Walmsley accepted
-  patch 1 for mainline. I found no objection to patch 1 in the retrieved
-  thread. [Patch reply](https://lore.kernel.org/linux-
-  riscv/af9c0f66-d742-0b02-91db-8e542fb3a468@kernel.org/) · [v7
-  cover](https://lore.kernel.org/linux-
-  riscv/20261111184359.1239821-1-tchiu@tenstorrent.com/)
-- **4.2 Record:** `b4 dig -w` lists Paul Walmsley, Palmer Dabbelt,
-  Albert Ou, Alexandre Ghiti, and `linux-riscv` among the recipients.
-  Walmsley replied directly. No independent testing endorsement for this
-  exact patch appears in that reply.
-- **4.3 Record:** In a separate report, Gleb Pesin measured
-  `riscv_v_is_on()` returning false inside `kernel_vector_begin()` on a
-  T-Head C906 while the vendor status field was dirty. A module test
-  that slept inside the vector section reportedly hung before his
-  alternative fix. He used a downstream kernel and questioned the sleep
-  test’s semantics. The false CSR reading is hardware-confirmed.
-  Resolution of that hang by this exact candidate remains unverified.
-  [Hardware observations](https://lore.kernel.org/linux-
-  riscv/20261006-riscv-xtheadvector-vs-v1-0-b00e5abc9f7a@gmail.com/)
-- **4.4 Record:** The eight-patch series targets mode-switch latency.
-  Its nginx measurements cover the whole series. The cover names the KVM
-  prerequisite, and Andy identifies it as `b5060a4aa33d`. The later
-  vectorized-usercopy selftest and dirty-state refactor are separate
-  patches. [Series cover and
-  measurements](https://lore.kernel.org/linux-
-  riscv/20260918215154.2481482-1-tchiu@tenstorrent.com/)
-- **4.5 Record:** The stable archive returned Pesin’s alternative fix
-  for the same predicate. His cover explicitly identifies this candidate
-  as removing the affected caller. Searches for the candidate’s exact
-  subject and abbreviated SHA found no separate stable-list discussion.
-  [Stable-list
-  alternative](https://lore.kernel.org/stable/20261006-riscv-
-  xtheadvector-vs-v1-1-b00e5abc9f7a@gmail.com/)
+| Step | Record: |
+|---|---|
+| 4.1 Submission | `b4 dig` matched the exact patch ID to v1, patch 1/5,
+posted September 18, 2026. It found one revision. The seven-message
+thread contains no objection, requested change, or stable nomination for
+patch 1. [Original submission](https://lore.kernel.org/all/20260918-
+tegra264-i2c-v1-1-3adac7aae717@nvidia.com/) |
+| 4.2 Review | Recipients included Tegra maintainer Jonathan Hunter, DT
+maintainers Rob Herring, Krzysztof Kozlowski, and Conor Dooley, and the
+`devicetree`, `linux-tegra`, and `linux-kernel` lists. The thread
+records no independent review or test of patch 1. |
+| 4.3 Bug report | The submission links no separate report. The cover
+letter identifies how the omission was discovered. A count of affected
+users is unavailable. |
+| 4.4 Series | Patch 2 adds aliases, patches 3 and 4 add module and
+system EEPROMs, and patch 5 adds a thermal sensor. The only reply
+corrects a typo in patch 5’s subject. [Series discussion](https://lore.k
+ernel.org/all/20260918-tegra264-i2c-v1-0-3adac7aae717@nvidia.com/) |
+| 4.5 Stable history | A stable-list topic search returned release
+announcements and replies. None of the 16 messages mentioned the
+candidate hash or subject. I found no stable-specific technical
+objection or nomination. |
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-- **5.1 Record:** `__switch_to_vector()` is the only function whose
-  executable behavior changes. `riscv_v_start_kernel_context()` loses
-  only a comment.
-- **5.2 Record:** The architecture `switch_to` macro calls
-  `__switch_to_vector(prev, next)` when either standard vector or
-  XTheadVector is available. It runs before `__switch_to()` changes the
-  `tp` register that supplies `current`. `kernel_vector_begin()` calls
-  `riscv_v_start_kernel_context()`. [Switch caller](/home/sasha/linux-
-  cve/arch/riscv/include/asm/switch_to.h:121) · [Task-pointer
-  change](/home/sasha/linux-cve/arch/riscv/kernel/entry.S:472) · [Vector
-  entry point](/home/sasha/linux-
-  cve/arch/riscv/kernel/kernel_mode_vector.c:250)
-- **5.3 Record:** The switch helper handles vector enablement, dirty
-  kernel-state saves, and immediate or deferred restoration. The start
-  helper checks for allocated kernel vector state, handles nesting,
-  flushes the previous owner, and marks the preemptible section active.
-  Trap entry increments depth while that section is active. Trap exit
-  decrements it and processes deferred restoration at depth zero.
-- **5.4 Record:** The scheduling chain is `__schedule()` →
-  `context_switch()` → `switch_to()` → `__switch_to_vector()`. Standard-
-  vector usercopy can enter an active section from userspace. On
-  XTheadVector-only hardware, the in-tree usercopy path requires the
-  standard `ZVE32X` extension, and I found no in-tree vector consumer
-  exercising the T-Head case. The local kernel nevertheless explicitly
-  supports XTheadVector in its exported `kernel_vector_begin()`
-  interface. The hardware reporter exercised that interface from a
-  module. An unprivileged T-Head trigger was not established.
-  [Scheduler](/home/sasha/linux-cve/kernel/sched/core.c:7298) ·
-  [Usercopy gate](/home/sasha/linux-cve/arch/riscv/lib/uaccess.S:15) ·
-  [Exported interface](/home/sasha/linux-
-  cve/arch/riscv/kernel/kernel_mode_vector.c:264)
-- **5.5 Record:** The nearby vector-state query and enable/disable
-  helpers already account for the vendor field. Other context-management
-  code already uses nesting depth to determine ownership. Pesin’s report
-  also identifies a separate trap-entry mask issue. This candidate
-  changes only the scheduler predicate. [Status
-  handling](/home/sasha/linux-cve/arch/riscv/include/asm/vector.h:33) ·
-  [Depth handling](/home/sasha/linux-
-  cve/arch/riscv/kernel/kernel_mode_vector.c:147)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The diff modifies only DT nodes. The relevant compiler
+functions are `check_reg_format()` and `check_i2c_bus_bridge()`. |
+| 5.2 Callers | `dtc` invokes `process_checks()` during compilation. The
+I²C bus check skips childless buses, which explains why both stock board
+descriptions compile quietly. [I²C bus check](/home/sasha/linux-
+cve/scripts/dtc/checks.c:1030) |
+| 5.3 Callees | The format check reads the parent’s cell counts and
+checks the length of the child’s `reg`. At runtime, Linux’s
+`of_i2c_get_board_info()` reads the child’s `reg` directly as a `u32`.
+[Format check](/home/sasha/linux-cve/scripts/dtc/checks.c:767) · [I²C
+address parsing](/home/sasha/linux-cve/drivers/i2c/i2c-core-of.c:35) |
+| 5.4 Reachability | A board author reaches the defect by compiling a
+DTS with an addressed child on one of these controllers. The runtime
+path goes from `tegra_i2c_probe()` through adapter registration to
+`of_i2c_register_devices()`. That trace provides no evidence that the
+missing properties prevent ordinary Linux I²C enumeration. [Tegra
+probe](/home/sasha/linux-cve/drivers/i2c/busses/i2c-tegra.c:2358) · [OF
+enumeration](/home/sasha/linux-cve/drivers/i2c/i2c-core-of.c:84) |
+| 5.5 Similar patterns | Tegra234 I²C nodes and the local Tegra
+controller binding example use the same `1, 0` pair. [Tegra234
+DTSI](/home/sasha/linux-
+cve/arch/arm64/boot/dts/nvidia/tegra234.dtsi:2841) · [Tegra
+binding](/home/sasha/linux-
+cve/Documentation/devicetree/bindings/i2c/nvidia,tegra20-i2c.yaml:222) |
 
-### Phase 6 — Applicability to this checkout
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The local helper reads `CSR_SSTATUS & SR_VS`, and the
-  outgoing switch still calls it.
-- **6.2 Record:** Both affected files are byte-identical to the
-  candidate’s parent. `git apply --check` passed for both hunks. No
-  backport adjustment is needed.
-- **6.3 Record:** Local file history contains the separate T-Head
-  register-save fix `4262bd0d9cc7`, which corrects preservation of
-  `v8`–`v31`. Inspection of the current predicate confirms that issue
-  was addressed independently of the status-bit error reviewed here.
+| Step | Record: |
+|---|---|
+| 6.1 Local tree | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. In both DTBs listed for Tegra264, all 15 target
+controllers are disabled, childless, and missing both properties. [Board
+build list](/home/sasha/linux-
+cve/arch/arm64/boot/dts/nvidia/Makefile:39) |
+| 6.2 Backport difficulty | `git apply --check --verbose` accepted all
+15 hunks with a 12-line offset. No source adjustment or prerequisite
+patch is needed. |
+| 6.3 Related fixes | The local file history and compiled DTBs confirm
+the omission persists. Neither local board description overrides the
+properties. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT, architecture-specific.** The modified
-  code is the RISC-V vector portion of the scheduler switch. The changed
-  branch requires an active preemptible kernel-vector section.
-- **7.2 Record:** The last 20 local `arch/riscv/` commits show ongoing
-  work across architecture, KVM, and platform code. The history of the
-  two affected files includes recent vector save/restore fixes.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** under the requested classification.
+The affected file describes a specific ARM64 SoC. |
+| 7.2 Activity | The latest 20 NVIDIA DTS commits in the checkout
+include Tegra264 board support, PCIe and PWM additions, and DT
+corrections. This is an actively maintained platform description. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The demonstrated correctness benefit is confined to
-  XTheadVector hardware using `CONFIG_RISCV_ISA_V_PREEMPTIVE` with a
-  kernel vector consumer. Standard-vector platforms can benefit from
-  avoiding the CSR read. [Configuration](/home/sasha/linux-
-  cve/arch/riscv/Kconfig:673)
-- **8.2 Record:** The relevant event is a voluntary switch while the
-  outgoing task owns the active vector context at depth zero. The
-  hardware report used a module. Production frequency and direct
-  unprivileged reachability on T-Head remain unknown.
-- **8.3 Record:** **High, narrowly scoped.** The old branch violates the
-  documented switch contract and can resume a kernel vector consumer
-  without re-enabling the unit. The hardware report observed a hang in
-  its test. The verdict rests on the confirmed false reading and
-  incorrect switch state, without assuming every occurrence hangs.
-- **8.4 Record:** The benefit is narrow but concrete. Regression risk is
-  low given the existing depth accounting, identical preimage, targeted
-  build, and switch-state tests. The removed warning and lack of a
-  direct run of this candidate on C906 hardware are the principal
-  limitations.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Tegra264 board authors and users building DTBs with
+I²C children. Both stock local boards compile cleanly as shipped. |
+| 8.2 Trigger | Adding an addressed child is sufficient. The Jetson
+module EEPROM at `0x50` reproduced the issue on both local boards. This
+is deterministic at build time. No syscall or timing condition is
+involved. |
+| 8.3 Severity | **LOW** for the normal build, which emits warnings and
+produces a DTB. With `reg_format` and `i2c_bus_bridge` promoted to
+errors, the populated-board build exits 2 before the fix and succeeds
+afterward. |
+| 8.4 Trade-off | The benefit is specific and reproducible. Regression
+risk is low because the patch supplies the prescribed child-address
+format, and the compiled comparisons isolate its effect to those
+properties. |
 
-### Phase 9 — Synthesis and stable rules
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting includes the disjoint status
-  masks, a hardware observation of the false reading, the documented
-  voluntary-switch contract, and a clean standalone patch. Evidence
-  against includes the absence of a known in-tree T-Head consumer and
-  the loss of a diagnostic. The candidate’s standalone performance gain
-  and its effect on the reported hardware hang remain unverified.
-- **9.2 Record:** The six requested checks are below. [Local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:8)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Trap accounting supports the
-predicate. The patched RISC-V objects built, and a focused test
-exercised the exact old and new switch logic with modeled CSRs. |
-| Fixes a real bug affecting users | PASS | A hardware reporter observed
-the false status reading through an interface this checkout exports and
-explicitly enables for T-Head. |
-| Important issue | PASS | The error breaks the kernel’s vector-enable
-contract across a voluntary task switch. |
-| Small and contained | PASS | Two files, `+1/−10`, one executable hunk.
-|
-| No new feature or API | PASS | Uses existing task flags, trap
-accounting, and switch-in behavior. |
-| Applies to the local tree | PASS | Identical preimage, clean
-application check, successful targeted cross-build. |
-
-- **9.3 Record:** No device-ID, quirk-table, DT, build, or documentation
-  exception is needed. This qualifies as a hardware-specific correctness
-  fix.
-- **9.4 Record:** Backport the candidate alone to `v7.3.6`. Its
-  correction to the outgoing task’s vector state justifies inclusion
-  independently of the wider optimization series.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** the defect exists locally, the compiler
+reproduces it, the binding confirms the values, and the patch applies
+independently. **Against:** the two stock DTBs have no affected clients,
+so their normal builds already succeed. **Unresolved:** hardware impact
+and the number of affected downstream boards. |
+| 9.2 Stable criteria | **1. PASS** — binding values and before/after
+builds verify correctness. **2. PASS** — a real Jetson EEPROM
+description exposes the defect. **3. FAIL** — the evidence establishes a
+DT validation issue of low severity. **4. PASS** — one file, 30 added
+property lines. **5. PASS** — no feature or API addition. **6. PASS** —
+clean application and successful local DTB builds. |
+| 9.3 Exception | The requested **device-tree correction for existing
+hardware** applies. The default three-line-context diff has 120 content
+lines because the edit repeats across 15 nodes. The identical change
+with one line of context is 79 lines including headers and also passes
+`git apply --check`. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:13) |
+| 9.4 Decision | The reproduced validation defect and low regression
+risk justify taking the controller correction alone for v7.3.6. |
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked `git describe HEAD`, `git rev-parse HEAD`, and the
-Makefile version. Located the upstream commit by a path-limited subject
-search and read its complete message and trailers. |
-| 2 | Read `git show --numstat --patch` and both functions in context.
-Confirmed the line counts, the single executable change, and the
-preserved initialization order. |
-| 3 | Blamed both affected ranges, read the introducing and related
-commits, checked ancestry against `HEAD` and bounding release tags, and
-inspected path-limited file and author histories. Checked maintainer
-roles in `MAINTAINERS`. |
-| 4 | Ran `b4 dig`, `-a`, and `-w`. Direct web fetches failed, and `b4
-dig -m` encountered HTTP 503. Recovered the 17-message v6 thread with
-`b4 mbox` and used `lei` to check linux-riscv and stable archives. Read
-the v7 cover, the C906 report, and the alternative fix. Independently
-computed identical v5/v6 patch IDs. |
-| 5 | Semcode was unavailable. Traced callers, callees, flag setters,
-CSR masks, `current`, trap entry/exit, and vector-consumer capability
-gates using source searches. Repeated the consumer search across the
-tree after an initial search included nonexistent paths. |
-| 6 | Compared both local files with the upstream preimage, checked
-local history for equivalent fixes, and ran `git apply --check`. Cross-
-built patched `kernel/sched/core.o` and
-`arch/riscv/kernel/kernel_mode_vector.o` with LLVM and both preemptible
-vector and XTheadVector enabled. Verified both RISC-V ELF objects and
-their patched-header dependencies. A temporary filesystem inode limit
-interrupted scratch setup; the build completed in a fresh directory. |
-| 7 | Read RISC-V Kconfig and the 20 most recent path-limited
-architecture commits to establish scope and activity. |
-| 8 | Compiled and ran the actual old and new switch functions in a host
-harness with modeled hardware operations. Across eight cases covering
-both revisions, both status layouts, and depths zero and one, only the
-T-Head voluntary case changed outcome. The candidate disabled vector and
-set the marker on switch-out, then re-enabled vector on switch-in. The
-old code missed all three. This was a control-flow test, not a hardware
-boot. |
-| 9 | Checked the local stable rules, removed the temporary build and
-test files, and verified that tracked files were unchanged. No kernel
-hardware run, production incidence estimate, or patch-specific
-performance measurement was obtained. |
+- **Phase 1.** Matched the subject and blob IDs, read the candidate with
+  `git show`, and compared its complete body and trailer with the
+  original email and cover letter.
+- **Phase 2.** Checked `--numstat`, all 15 hunks, the common binding,
+  and decompiled DTB differences. Each comparison showed exactly 30
+  added properties.
+- **Phase 3.** Ran line-limited blame, inspected the introducing diff,
+  and used ancestry checks against v6.17, v6.18-rc1, v6.18, and `HEAD`.
+  Checked path-limited file and author history, neighboring commits, and
+  `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`, then read
+  all seven messages. Direct web access to lore failed. The `b4` archive
+  lookup recovered the thread. The exact stable-list query returned HTTP
+  404, so I checked the broader stable-list results. An exhaustive
+  absence of other discussion is unverified.
+- **Phase 5.** Traced compiler checks and Tegra/OF adapter registration
+  in local source. Compared sibling controller nodes and the binding
+  example. Semcode was unavailable.
+- **Phase 6.** Verified the release tag, Makefile version, local nodes,
+  board build list, file history, ancestry, and patch applicability. All
+  builds used temporary copies of `HEAD`; the checkout’s Tegra264
+  sources had no changes afterward.
+- **Phase 7.** Read the Tegra and DT maintainer entries and the latest
+  20 commits under `arch/arm64/boot/dts/nvidia`.
+- **Phase 8.** Compiled both boards before and after the fix, stock and
+  with the module EEPROM from `056329beb73e9`, using normal and strict
+  checks. An initial fixture used the wrong parent bus and was
+  discarded. The corrected fixture used the actual `&i2c1` controller. A
+  separate test populated all 15 controllers and produced 15
+  `reg_format` warnings before the patch and zero diagnostics afterward.
+- **Phase 9.** Checked the local stable rules, mainline ancestry,
+  compact-diff size, and compact-diff applicability. Testing covered
+  `dtc` compilation and DTB comparison. Full `dtbs_check` and physical-
+  hardware behavior remain unverified.
 
 **YES**
 
- arch/riscv/include/asm/vector.h        | 3 +--
- arch/riscv/kernel/kernel_mode_vector.c | 8 --------
- 2 files changed, 1 insertion(+), 10 deletions(-)
+ arch/arm64/boot/dts/nvidia/tegra264.dtsi | 30 ++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
 
-diff --git a/arch/riscv/include/asm/vector.h b/arch/riscv/include/asm/vector.h
-index 7065d1bbd5a6b..9a08abb439e58 100644
---- a/arch/riscv/include/asm/vector.h
-+++ b/arch/riscv/include/asm/vector.h
-@@ -379,8 +379,7 @@ static inline void __switch_to_vector(struct task_struct *prev,
- 	struct pt_regs *regs;
- 
- 	if (riscv_preempt_v_started(prev)) {
--		if (riscv_v_is_on()) {
--			WARN_ON(prev->thread.riscv_v_flags & RISCV_V_CTX_DEPTH_MASK);
-+		if (!(current->thread.riscv_v_flags & RISCV_V_CTX_DEPTH_MASK)) {
- 			riscv_v_disable();
- 			prev->thread.riscv_v_flags |= RISCV_PREEMPT_V_IN_SCHEDULE;
- 		}
-diff --git a/arch/riscv/kernel/kernel_mode_vector.c b/arch/riscv/kernel/kernel_mode_vector.c
-index 77e98b504485e..5ad93ddf6a105 100644
---- a/arch/riscv/kernel/kernel_mode_vector.c
-+++ b/arch/riscv/kernel/kernel_mode_vector.c
-@@ -182,14 +182,6 @@ static int riscv_v_start_kernel_context(void)
- 	get_cpu_vector_context();
- 	__riscv_flush_vector_context();
- 	put_cpu_vector_context();
--	/*
--	 *  A voluntary context switch caused by put_cpu_vector_context() can
--	 *  raise the NEED_RESTORE flag if preempt_v starts too early due to a
--	 *  failed risv_v_is_on() check.
--	 *
--	 *  This causes the next context_nesting_end pollute the v-reg from
--	 *  the stale context memory in kernel-mode vector.
--	 */
- 	riscv_v_start(RISCV_PREEMPT_V);
- 	return 0;
- }
+diff --git a/arch/arm64/boot/dts/nvidia/tegra264.dtsi b/arch/arm64/boot/dts/nvidia/tegra264.dtsi
+index db2ce0aa410e0..3a8fc61949847 100644
+--- a/arch/arm64/boot/dts/nvidia/tegra264.dtsi
++++ b/arch/arm64/boot/dts/nvidia/tegra264.dtsi
+@@ -3331,6 +3331,8 @@ i2c2: i2c@c600000 {
+ 			compatible = "nvidia,tegra264-i2c";
+ 			reg = <0x0 0x0c600000 0x0 0x10000>;
+ 			interrupts = <GIC_SPI 532 IRQ_TYPE_LEVEL_HIGH>;
++			#address-cells = <1>;
++			#size-cells = <0>;
+ 			clock-frequency = <400000>;
+ 			clocks = <&bpmp TEGRA264_CLK_AON_I2C>,
+ 				 <&bpmp TEGRA264_CLK_PLLAON>;
+@@ -3346,6 +3348,8 @@ i2c3: i2c@c610000 {
+ 			compatible = "nvidia,tegra264-i2c";
+ 			reg = <0x0 0x0c610000 0x0 0x10000>;
+ 			interrupts = <GIC_SPI 533 IRQ_TYPE_LEVEL_HIGH>;
++			#address-cells = <1>;
++			#size-cells = <0>;
+ 			clock-frequency = <400000>;
+ 			clocks = <&bpmp TEGRA264_CLK_AON_I2C>,
+ 				 <&bpmp TEGRA264_CLK_PLLAON>;
+@@ -3643,6 +3647,8 @@ i2c14: i2c@c410000 {
+ 			compatible = "nvidia,tegra264-i2c";
+ 			reg = <0x00 0x0c410000 0x0 0x10000>;
+ 			interrupts = <GIC_SPI 128 IRQ_TYPE_LEVEL_HIGH>;
++			#address-cells = <1>;
++			#size-cells = <0>;
+ 			clock-frequency = <400000>;
+ 			clocks = <&bpmp TEGRA264_CLK_TOP_I2C>,
+ 				 <&bpmp TEGRA264_CLK_PLLP_OUT0>;
+@@ -3658,6 +3664,8 @@ i2c15: i2c@c420000 {
+ 			compatible = "nvidia,tegra264-i2c";
+ 			reg = <0x00 0x0c420000 0x0 0x10000>;
+ 			interrupts = <GIC_SPI 129 IRQ_TYPE_LEVEL_HIGH>;
++			#address-cells = <1>;
++			#size-cells = <0>;
+ 			clock-frequency = <400000>;
+ 			clocks = <&bpmp TEGRA264_CLK_TOP_I2C>,
+ 				 <&bpmp TEGRA264_CLK_PLLP_OUT0>;
+@@ -3673,6 +3681,8 @@ i2c16: i2c@c430000 {
+ 			compatible = "nvidia,tegra264-i2c";
+ 			reg = <0x00 0x0c430000 0x0 0x10000>;
+ 			interrupts = <GIC_SPI 130 IRQ_TYPE_LEVEL_HIGH>;
++			#address-cells = <1>;
++			#size-cells = <0>;
+ 			clock-frequency = <400000>;
+ 			clocks = <&bpmp TEGRA264_CLK_TOP_I2C>,
+ 				 <&bpmp TEGRA264_CLK_PLLP_OUT0>;
+@@ -3748,6 +3758,8 @@ i2c0: i2c@c630000 {
+ 			compatible = "nvidia,tegra264-i2c";
+ 			reg = <0x00 0x0c630000 0x0 0x10000>;
+ 			interrupts = <GIC_SPI 131 IRQ_TYPE_LEVEL_HIGH>;
++			#address-cells = <1>;
++			#size-cells = <0>;
+ 			clock-frequency = <400000>;
+ 			clocks = <&bpmp TEGRA264_CLK_TOP_I2C>,
+ 				 <&bpmp TEGRA264_CLK_PLLP_OUT0>;
+@@ -3763,6 +3775,8 @@ i2c1: i2c@c640000 {
+ 			compatible = "nvidia,tegra264-i2c";
+ 			reg = <0x00 0x0c640000 0x0 0x10000>;
+ 			interrupts = <GIC_SPI 132 IRQ_TYPE_LEVEL_HIGH>;
++			#address-cells = <1>;
++			#size-cells = <0>;
+ 			clock-frequency = <400000>;
+ 			clocks = <&bpmp TEGRA264_CLK_TOP_I2C>,
+ 				 <&bpmp TEGRA264_CLK_PLLP_OUT0>;
+@@ -3778,6 +3792,8 @@ i2c4: i2c@c650000 {
+ 			compatible = "nvidia,tegra264-i2c";
+ 			reg = <0x00 0x0c650000 0x0 0x10000>;
+ 			interrupts = <GIC_SPI 135 IRQ_TYPE_LEVEL_HIGH>;
++			#address-cells = <1>;
++			#size-cells = <0>;
+ 			clock-frequency = <400000>;
+ 			clocks = <&bpmp TEGRA264_CLK_TOP_I2C>,
+ 				 <&bpmp TEGRA264_CLK_PLLP_OUT0>;
+@@ -3793,6 +3809,8 @@ i2c6: i2c@c670000 {
+ 			compatible = "nvidia,tegra264-i2c";
+ 			reg = <0x00 0x0c670000 0x0 0x10000>;
+ 			interrupts = <GIC_SPI 136 IRQ_TYPE_LEVEL_HIGH>;
++			#address-cells = <1>;
++			#size-cells = <0>;
+ 			clock-frequency = <400000>;
+ 			clocks = <&bpmp TEGRA264_CLK_TOP_I2C>,
+ 				 <&bpmp TEGRA264_CLK_PLLP_OUT0>;
+@@ -3808,6 +3826,8 @@ i2c7: i2c@c680000 {
+ 			compatible = "nvidia,tegra264-i2c";
+ 			reg = <0x00 0x0c680000 0x0 0x10000>;
+ 			interrupts = <GIC_SPI 126 IRQ_TYPE_LEVEL_HIGH>;
++			#address-cells = <1>;
++			#size-cells = <0>;
+ 			clock-frequency = <400000>;
+ 			clocks = <&bpmp TEGRA264_CLK_TOP_I2C>,
+ 				 <&bpmp TEGRA264_CLK_PLLP_OUT0>;
+@@ -3823,6 +3843,8 @@ i2c8: i2c@c690000 {
+ 			compatible = "nvidia,tegra264-i2c";
+ 			reg = <0x00 0x0c690000 0x0 0x10000>;
+ 			interrupts = <GIC_SPI 137 IRQ_TYPE_LEVEL_HIGH>;
++			#address-cells = <1>;
++			#size-cells = <0>;
+ 			clock-frequency = <400000>;
+ 			clocks = <&bpmp TEGRA264_CLK_TOP_I2C>,
+ 				 <&bpmp TEGRA264_CLK_PLLP_OUT0>;
+@@ -3838,6 +3860,8 @@ i2c9: i2c@c6a0000 {
+ 			compatible = "nvidia,tegra264-i2c";
+ 			reg = <0x00 0x0c6a0000 0x0 0x10000>;
+ 			interrupts = <GIC_SPI 127 IRQ_TYPE_LEVEL_HIGH>;
++			#address-cells = <1>;
++			#size-cells = <0>;
+ 			clock-frequency = <400000>;
+ 			clocks = <&bpmp TEGRA264_CLK_TOP_I2C>,
+ 				 <&bpmp TEGRA264_CLK_PLLP_OUT0>;
+@@ -3853,6 +3877,8 @@ i2c10: i2c@c6b0000 {
+ 			compatible = "nvidia,tegra264-i2c";
+ 			reg = <0x00 0x0c6b0000 0x0 0x10000>;
+ 			interrupts = <GIC_SPI 138 IRQ_TYPE_LEVEL_HIGH>;
++			#address-cells = <1>;
++			#size-cells = <0>;
+ 			clock-frequency = <400000>;
+ 			clocks = <&bpmp TEGRA264_CLK_TOP_I2C>,
+ 				 <&bpmp TEGRA264_CLK_PLLP_OUT0>;
+@@ -3868,6 +3894,8 @@ i2c11: i2c@c6c0000 {
+ 			compatible = "nvidia,tegra264-i2c";
+ 			reg = <0x00 0x0c6c0000 0x0 0x10000>;
+ 			interrupts = <GIC_SPI 133 IRQ_TYPE_LEVEL_HIGH>;
++			#address-cells = <1>;
++			#size-cells = <0>;
+ 			clock-frequency = <400000>;
+ 			clocks = <&bpmp TEGRA264_CLK_TOP_I2C>,
+ 				 <&bpmp TEGRA264_CLK_PLLP_OUT0>;
+@@ -3883,6 +3911,8 @@ i2c12: i2c@c6d0000 {
+ 			compatible = "nvidia,tegra264-i2c";
+ 			reg = <0x00 0x0c6d0000 0x0 0x10000>;
+ 			interrupts = <GIC_SPI 134 IRQ_TYPE_LEVEL_HIGH>;
++			#address-cells = <1>;
++			#size-cells = <0>;
+ 			clock-frequency = <400000>;
+ 			clocks = <&bpmp TEGRA264_CLK_TOP_I2C>,
+ 				 <&bpmp TEGRA264_CLK_PLLP_OUT0>;
 -- 
 2.53.0
 
