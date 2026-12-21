@@ -1,59 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875158;
-	b=ZpViksfhXlbILydKp2NXwpk99/Eu9dz3+ouaPfTGh2IQ0wODGf2GtmYDN60vFxXr8Q3m
-	 lryQoAzvGO1MC5ic5D2htT41nyRiVMHFRg9TMZJXvwl9UJl9A7ryX3DRimIuYuNhar6vp
-	 U5d6OEM3HRjuRSatzpbTyDDthFKquh4X2XIqolUHgwFeEDlUZWDUBMcAlI6IoV7Ndz/Gn
-	 9KhUHV60kId3A7L6lUF5hPG7b4C8BP9TG17Twq3U3wgZmw8VfKXILF+pGj2a9pdVoLyrN
-	 t7/KRNe9KU9Uar6oj/WrjPRXLxcR42I8/8Bq8NW/AOQUaVHD5tXvAApWpDAq81i4Eow==
+	t=1797875160;
+	b=hVK6AvqoDN40Gu9O7eonSoYJ/Ox9HOGvr7y+OK+uWZBTkV/G2RcSgGOWwIb7v9SAU9hm
+	 fIt3gSTVz23rvYsizEcj1vtMhmWtbWdqd3/J9gWp2PzK0KbQR3E2jCak4dHC16At4P13l
+	 YnYG85VreUHNfKOx1UGwO0CQseuEEwc+QdZnkWkruKB6T4XJ0g6ymHbwiJqhtM33d/nrm
+	 kMWUGPqyWSGxfcG9sITwpJzWMSO7y67aKtmfffggV1vgp8OBGaNz4RLQ+6xWSQcTpMyPR
+	 HqUtg+rwvkFiL5J7dGXzcQjVUdoacGcyC20gGWA1TBccFOE7MnkcKPNN82JYMCfb+BQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875158;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875160;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=pUawr0QCTpaq5Cl9QStWzYNci7ZaTP2ZImIWZhruplc=;
-	b=B3sgOJAsmAqVEDxytZ60N+nGfiaPgkAnhmn416sO9ldXC2wfw3mQo4DJygV7B7Ctxnhb
-	 26GZfAc+MiP5okXiWqxJnxw3lN1OO93IttDdrFvOF1O4jjRpRkXECb/FlcBXxbIwZfsX8
-	 DzeFr0eD0mgfdm6QbR838VX1fnvSPXXDbxdEzbTN4+SGwS0Vl9VJLaUuu74UFPCW+jPP4
-	 x0GAbJHlotLfzVXpgBoAHo5L3DvGJ6IkVDGxsUHH2Td5pPeZNcX0CWmcWWOb0ZjfYEUP0
-	 P6U45l2+l/Gwpnr59bAOu81iuYqjZvuj1BLYxs3j7u0mQNoV/0t9C7Epu21RdSb8gLg==
+	bh=lyekqhHjy1LJBZ8B3PmjtyP3Sd5OnpZphHarus3OXvM=;
+	b=kEvKkXXVCSaAoSR0O6FaeuECioaAIpJsqpHk/IQcBFG9RCZq2HoHM277K2p5qP56wCrH
+	 D2CGyLpd/MjGDKJuc6QNOFVgHr6Niv9JUP4ISOt5+a5w9sWBp5Nug4EhUqNxFjUvfuPgs
+	 QYSPIx1GCgwlnalq7ykwboDvehoH+LhsgXrmBz3oF6ZpAHea4HQW575XQJNT9YfYb9RF/
+	 +GUUSDJ1GTlCJDiL2qhDRBTiobRwA5vG6RJmQ6Z+0poeZvDHlTYBHzAVxukBP8RTkUr1y
+	 OSZXKo1sTAMwtK8oiNenpXwrZiSaHeUbSW3H2oKkrDM66KTMZYIq8mj3lER/2s/Lecw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jsmwbvuc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=etdKGuGe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 563536184CAC;
-	Mon, 21 Dec 2026 17:45:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5372B6186080;
+	Mon, 21 Dec 2026 17:46:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jsmwbvuc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 262F21F000DE;
-	Mon, 21 Dec 2026 17:45:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=etdKGuGe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F33EB1F000E4;
+	Mon, 21 Dec 2026 17:45:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875158;
-	bh=pUawr0QCTpaq5Cl9QStWzYNci7ZaTP2ZImIWZhruplc=;
+	s=k20260515; t=1797875160;
+	bh=lyekqhHjy1LJBZ8B3PmjtyP3Sd5OnpZphHarus3OXvM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JsmwbvucGcO7ttHcdKHRzccMO/FhKXRtMng/THxts0+liMVj2NyFTZkEzvopJvM7U
-	 XKLdfBtaKWRtcPCFRW0FcV5Pc2tPiBB1ypUQlyyDpikVQb0Qmr1b7GRev2e2iXatRi
-	 Qchl79UyFytSpZSA7dzt5Lmxrs0+68OotdbVwkjqREnGa3IKOuonYjkISBJuBhDhGx
-	 8D4NGew/JBRMCN/VgHxUAaId956s9Hu7Q4bdaCqnyuz89ep1Um/jUoTBMwpQNMUbP0
-	 MIlEloqBtajws5altjDEpt2YGMCIp1ffkkMyyNoiwzEWvx7rnOZENKRMvFdX6jMXDR
-	 hMyeejYnhzqfQ==
+	b=etdKGuGedhnNgqeL1nJJDuOkUqnHdKftClYHvao348ZFuwGPD9vxXOYbs3Q5XRCy9
+	 Z7h7jbUrMQmBbZn98lsg/Ue9PIo7RVUqpNf0NSmsRNAbt8VYDnz1hWNYoks9jNTeG2
+	 q44mCLdmsDS/vGISgjuJIxGWJV8/plSrsH3He0+vlVbDCnkR9f4bk4sSjK0g+Yudxe
+	 YWpB+/kyan3Ikv4Wt6d6NRJ5jWAi86HG0N0T7kXcemjnAPBZ8IY72AroRubDAjwprO
+	 cjBlU1BrwMocpouOkqoe3izXSOrvikWO75Mef5DTClvXMy4pslstlskRxRxOL3sMPs
+	 5V8dyYCYS5mTQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jammy Huang <jammy_huang@aspeedtech.com>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
+Cc: Ian Lin <ian.lin@jetone.com.tw>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	airlied@redhat.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	dri-devel@lists.freedesktop.org,
+	bjorn@mork.no,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
+	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] drm/ast: DisplayPort edid supports 256 bytes
-Date: Mon, 21 Dec 2026 12:06:28 -0500
-Message-ID: <20261221171316.1184659-1073-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] net: usb: qmi_wwan: add Compal EXC-T1 support
+Date: Mon, 21 Dec 2026 12:06:29 -0500
+Message-ID: <20261221171316.1184659-1074-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,448 +74,288 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jammy Huang <jammy_huang@aspeedtech.com>
+From: Ian Lin <ian.lin@jetone.com.tw>
 
-[ Upstream commit b35be235d92b2826e1111bff4c85e080ffd8ca28 ]
+[ Upstream commit 3bfa48d011fbf41b50480a12efa0e26990c43b36 ]
 
-DisplayPort supports EDID up to 256 bytes (blocks 0 and 1). Update the
-block check to allow these two blocks. For any block beyond that
-(i.e. the monitor's EDID is larger than the 256 bytes ASPEED DP can
-hold), report it as an all-zero block instead of a read failure.
+The Compal EXC-T1 is a Qualcomm MDM9207-based LTE modem which reports
+"EXC-x1" as its USB product string. It exposes its QMI function on
+interface 5.
 
-Also remove the manual checksum/extension-count patch of block 0's
-last four bytes. That code was already dead, so the condition can never
-be true.
+Add a fixed-interface match for the QMI function.
 
-Signed-off-by: Jammy Huang <jammy_huang@aspeedtech.com>
-Reviewed-by: Thomas Zimmermann <tzimmermann@suse.de>
-Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
-Link: https://patch.msgid.link/20260819-upstream_ast_dp_edid-v3-1-15d36c28afe2@aspeedtech.com
+Tested on a Compal EXC-T1 modem using an Ubuntu kernel build. Interface
+5 bound to qmi_wwan and exposed cdc-wdm2 and wwan1.
+
+Signed-off-by: Ian Lin <ian.lin@jetone.com.tw>
+Link: https://patch.msgid.link/20260904075741.55778-1-ian.lin@jetone.com.tw
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The ASPEED DisplayPort EDID reader in this 7.3.6 tree rejects every
-extension block, and the DRM EDID helper then throws away the whole
-EDID. This commit fixes that.
+**Backport `3bfa48d011fb` to the checked-out Linux 7.3.6 tree.** I
+tested the local `qmi_wwan` ID table against all six USB interfaces
+reported for the Compal EXC-T1. Before the patch, none matched. After
+applying the upstream patch unchanged, only interface 5 matched. The
+author tested that interface on the modem and observed both `cdc-wdm2`
+and `wwan1`. This meets the local stable rules’ explicit device-ID
+exception. [Hardware test and submission](https://patch.msgid.link/20260
+904075741.55778-1-ian.lin@jetone.com.tw) · [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:15)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1**
-Record: [drm/ast] [supports / update] Allow the ASPEED DisplayPort EDID
-reader to return the 256 bytes the hardware actually stores (blocks 0
-and 1), and stop failing reads past that.
+- **1.1 Record:** Subsystem `net: usb: qmi_wwan`. Action `add`. The
+  intent is to bind the existing QMI driver to the EXC-T1’s QMI
+  interface.
+- **1.2 Record:** The commit has exactly three trailers, in order:
+  `Signed-off-by: Ian Lin <ian.lin@jetone.com.tw>`, `Link: https://patch
+  .msgid.link/20260904075741.55778-1-ian.lin@jetone.com.tw`, and
+  `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The hardware test
+  is in the body. There are no `Fixes`, `Reported-by`, `Tested-by`,
+  `Reviewed-by`, `Acked-by`, or `Cc` trailers. [Upstream commit](https:/
+  /kernel.googlesource.com/pub/scm/linux/kernel/git/netdev/net-
+  next.git/+/3bfa48d011fbf41b50480a12efa0e26990c43b36)
+- **1.3 Record:** The author identifies an MDM9207-based modem with
+  product string `EXC-x1` and QMI on interface 5. The stated remedy is a
+  fixed-interface match. The Ubuntu test gives the resulting device
+  names, but no kernel version, pre-patch trace, or data-session result.
+  [Original submission](https://patch.msgid.link/20260904075741.55778-1-
+  ian.lin@jetone.com.tw)
+- **1.4 Record:** The subject accurately describes device recognition.
+  The practical problem is that the local static table cannot bind
+  `qmi_wwan` to this modem automatically.
 
-**Step 1.2**
-Record: Tags present:
-- Signed-off-by: Jammy Huang <jammy_huang@aspeedtech.com> (author,
-  ASPEED)
-- Reviewed-by: Thomas Zimmermann <tzimmermann@suse.de> (ast reviewer in
-  MAINTAINERS)
-- Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
-- Link: https://patch.msgid.link/20260819-upstream_ast_dp_edid-v3-1-
-  15d36c28afe2@aspeedtech.com
+### Phase 2 — Diff
 
-No Fixes:, Reported-by:, Tested-by:, Acked-by:, or Cc: stable. That
-absence is expected for this review and is not a negative signal. The
-message-id is a single-patch v3 (`v3-1`), not patch 1 of a multi-patch
-series.
+- **2.1 Record:** `drivers/net/usb/qmi_wwan.c`, **+1/−0**, one hunk in
+  `products[]`. No function changes.
+- **2.2 Record:** The added row is `QMI_FIXED_INTF(0x04b7, 0x4d22, 5)`.
+  During normal USB probing, it selects the existing `qmi_wwan_info` for
+  that vendor, product, and interface number. The product string plays
+  no part in matching. [QMI macro](/home/sasha/linux-
+  cve/drivers/net/usb/qmi_wwan.c:951) · [USB match
+  fields](/home/sasha/linux-cve/include/linux/usb.h:1077)
+- **2.3 Record:** This is a missing USB device ID. The existing Compal
+  entry has product `8217`. The existing MeiG entry has product `4d22`
+  and interface 5, but vendor `2dee`. Neither matches the EXC-T1. [Local
+  ID table](/home/sasha/linux-cve/drivers/net/usb/qmi_wwan.c:1451)
+- **2.4 Record:** Regression risk is very low. The new row matches only
+  one interface of one VID/PID pair. The existing probe also requires a
+  vendor-specific class for fixed-number matches and rejects two-
+  endpoint interfaces. The reported interface 5 is vendor-specific and
+  has three endpoints. [Probe checks](/home/sasha/linux-
+  cve/drivers/net/usb/qmi_wwan.c:1537) · [Reported USB
+  descriptors](https://lkml.iu.edu/2609.0/09638.html)
 
-**Step 1.3**
-Record: The message says DisplayPort EDIDs are up to 256 bytes, so the
-driver should accept blocks 0 and 1. Anything larger than the ASPEED
-buffer should come back as an all-zero block rather than a read error.
-It also says the manual rewrite of block 0 bytes 126–127 is dead and can
-be deleted. No stack trace, no version range, no user report in the
-message itself. The failure mode is implied: extension reads currently
-fail.
+### Phase 3 — Git history
 
-**Step 1.4**
-Record: This is a real bug fix written as a capability update. "Supports
-256 bytes" is the hardware limit the driver was not honoring. Removing
-the checksum rewrite is dead-code removal, not a behavior change,
-because the condition can never fire.
+- **3.1 Record:** Blame attributes the fixed-interface macro to
+  `03304bcb5ec4` in 2012 and the neighboring Compal EXM-G1x row to
+  `08710f033e3e`. Neither introduced a regression in EXC-T1 support.
+  There is no identified first-bad release for this missing ID.
+- **3.2 Record:** No `Fixes` target exists to trace.
+- **3.3 Record:** The local file history includes the EXM-G1x addition
+  and the analogous MeiG SRM825L entry, `1ca645a2f74a`. The candidate is
+  a standalone table addition.
+- **3.4 Record:** Ian Lin also authored the EXM-G1x entry. The checkout
+  lists Bjørn Mork as QMI WWAN maintainer and Jakub Kicinski as a
+  networking-drivers maintainer. [QMI maintainership](/home/sasha/linux-
+  cve/MAINTAINERS:28343) · [Networking
+  maintainership](/home/sasha/linux-cve/MAINTAINERS:18896)
+- **3.5 Record:** The candidate uses an existing macro, driver-info
+  object, and probe path. It requires no prerequisite code change.
 
-## Phase 2: Diff analysis
+### Phase 4 — Mailing lists
 
-**Step 2.1**
-Record: One file, `drivers/gpu/drm/ast/ast_dp.c`. One function,
-`ast_astdp_read_edid_block()`. About +8 / −16 lines. Single-file
-surgical change.
+- **4.1 Record:** `b4 dig` matched the submission by patch ID. It found
+  one revision, v1. The retrieved thread contains the patch and a
+  Patchwork bot reply confirming upstream application. It contains no
+  reviewer objection, change request, or stable nomination. [Original
+  thread](https://lore-
+  kernel.gnuweeb.org/lkml/178900500887.1147948.5790523206837140758.git-
+  patchwork-notify%40kernel.org/T/)
+- **4.2 Record:** The patch went to Bjørn Mork and copied Andrew Lunn,
+  David S. Miller, Eric Dumazet, Jakub Kicinski, Paolo Abeni, `netdev`,
+  `linux-usb`, and `linux-kernel`. Kicinski signed the commit. The
+  thread contains no independent review or test reply. [Original
+  thread](https://lore-
+  kernel.gnuweeb.org/lkml/178900500887.1147948.5790523206837140758.git-
+  patchwork-notify%40kernel.org/T/)
+- **4.3 Record:** The linked message is the submission and first-hand
+  hardware test. I found one tester. The same author supplied the six-
+  interface `usb-devices` output in the companion serial submission.
+  [Hardware test](https://patch.msgid.link/20260904075741.55778-1-
+  ian.lin@jetone.com.tw) · [USB
+  descriptors](https://lkml.iu.edu/2609.0/09638.html)
+- **4.4 Record:** The serial patch is a separate submission. Local
+  commit `b51faf3f2e307` matches the EXC-T1’s serial protocols `01`
+  through `04` in `option`. The reported QMI interface uses protocol
+  `05`, so the two drivers’ entries do not compete for it. [Local serial
+  table](/home/sasha/linux-cve/drivers/usb/serial/option.c:2439)
+- **4.5 Record:** The stable archive mirror returned seven EXC-T1
+  subject matches, all for the serial driver. I found no stable-specific
+  nomination or objection for the QMI change in those results. [Stable
+  archive search](https://lore-
+  kernel.gnuweeb.org/stable/?q=s%3A%22EXC-T1%22)
 
-**Step 2.2**
-Record:
-- Hunk 1, probe path used by `get_modes`: `block > 0` returned `-EIO`
-  before any I/O. After the change, blocks 0 and 1 fall through into the
-  existing register read. `block > 1` does `memset(buf, 0, len)` and
-  returns 0, without taking `modeset_lock`.
-- Hunk 2, same read loop: deletes the `if (i == 31)` rewrite that added
-  byte 126 into the checksum and forced the extension count to 0.
+### Phase 5 — Code semantics
 
-**Step 2.3**
-Record: Logic / correctness fix, plus dead-code removal.
-- The hardware EDID window is 64 dwords (256 bytes). The loop already
-  computes `offset = (i + block * EDID_LENGTH) / 4` and rejects `offset
-  >= 64`. Block 1 uses offsets 32–63, which that check already allows.
-  The `block > 0` test was an extra software refusal.
-- `for (i = 0; i < rdlen; i += 4)` never takes `i == 31`, so the
-  extension-count rewrite never ran. Deleting it does not change runtime
-  behavior.
-- Returning 0 with a zeroed buffer is deliberate. `_drm_do_get_edid()`
-  treats any non-zero return from the block callback as
-  `EDID_BLOCK_READ_FAIL`, and that status `goto fail`s the entire EDID,
-  including block 0.
+- **5.1 Record:** `products[]` is the only modified object.
+  `qmi_wwan_driver` references it as `.id_table` and registers
+  `qmi_wwan_probe` as `.probe`. [Driver registration](/home/sasha/linux-
+  cve/drivers/net/usb/qmi_wwan.c:1611)
+- **5.2 Record:** USB core consults the table in `usb_device_match()`
+  and `usb_probe_interface()`. On a successful static match, the latter
+  invokes the driver’s probe callback. [USB matching](/home/sasha/linux-
+  cve/drivers/usb/core/driver.c:906) · [Probe
+  dispatch](/home/sasha/linux-cve/drivers/usb/core/driver.c:399)
+- **5.3 Record:** `qmi_wwan_probe()` calls `usbnet_probe()`, which
+  invokes `qmi_wwan_bind()`. The bind path registers the QMI control
+  interface through `usb_cdc_wdm_register()`. On success,
+  `usbnet_probe()` registers the net device. [QMI control
+  registration](/home/sasha/linux-cve/drivers/net/usb/qmi_wwan.c:711) ·
+  [Network registration](/home/sasha/linux-
+  cve/drivers/net/usb/usbnet.c:1906)
+- **5.4 Record:** The path runs when USB core configures the device and
+  adds its interfaces. A user encounters the issue by connecting the
+  modem with the driver available. No userspace command or timing race
+  is required for automatic matching. [USB interface
+  registration](/home/sasha/linux-cve/drivers/usb/core/message.c:2275)
+- **5.5 Record:** The MeiG SRM825L uses the same fixed-interface
+  pattern. Testing the complete local table against the reported
+  interface descriptors confirmed that the new row selects interface 5
+  alone. [Comparable entry](/home/sasha/linux-
+  cve/drivers/net/usb/qmi_wwan.c:1459)
 
-**Step 2.4**
-Record: The block-0/1 change is obviously correct and matches the
-existing offset guard. Dead-code removal is obviously correct. The zero-
-block path is a small, contained workaround so a monitor whose EDID is
-larger than 256 bytes does not lose blocks 0 and 1. Regression risk is
-low: monitors with no extensions never request block 1; monitors with
-one extension start returning the block the hardware already captured.
-No new API, no lock-order change, no change to the I/O sequence for
-blocks the driver already read.
+### Phase 6 — Local applicability
 
-One nuance, verified in this tree: an all-zero extension has a checksum
-of 0, and `edid_block_check()` only returns `EDID_BLOCK_ZERO` when the
-checksum does not match. A zero extension therefore comes back as
-`EDID_BLOCK_OK` and is kept, not filtered by
-`edid_filter_invalid_blocks()`. The detailed-timing walker ignores tag 0
-(`default: break`), so this does not oops. For EDIDs larger than 256
-bytes the tail blocks are blank but the real blocks remain usable. That
-is still better than discarding the EDID.
+- **6.1 Record:** `git describe --exact-match HEAD` returned
+  **`v7.3.6`**, commit `1a0388846138`. The driver and macro exist. The
+  unmodified local table matched none of the six EXC-T1 interfaces.
+- **6.2 Record:** `git apply --check --index --verbose` accepted the
+  upstream patch with a two-line offset. It also applied cleanly to a
+  temporary copy of the local file. No backport edits are needed.
+- **6.3 Record:** Local file history and the complete-table match test
+  show no equivalent QMI entry. The local `option` entries provide the
+  modem’s serial functions only.
 
-## Phase 3: Git history
+### Phase 7 — Subsystem context
 
-**Step 3.1**
-Record: `git blame` on `ast_astdp_read_edid_block()`:
-- `if (block > 0) return -EIO` and `for (i = 0; i < rdlen; i += 4)` come
-  from `0e35457eb4b75` (Thomas Zimmermann, 2024-08-22), "drm/ast: astdp:
-  Use struct drm_edid and helpers". That commit is an ancestor of HEAD.
-- `if (i == 31)` was introduced with the DP driver in `594e9c04b5864`
-  (KuoHsiang Chou, 2022-05-03). Before `0e35457eb4b75` the loop was `for
-  (i = 0; i < 32; i++)`, so `i == 31` really did clear byte 126 and fix
-  the checksum, and the driver handed DRM a single 128-byte EDID. The
-  2024 conversion stepped `i` by 4 and added the `block > 0` failure,
-  which made the clear dead and made any advertised extension fatal.
+- **7.1 Record:** **PERIPHERAL** for this change. The affected path is
+  USB WWAN device recognition for a specific modem. The build option is
+  `CONFIG_USB_NET_QMI_WWAN`, which depends on `USB_USBNET` and selects
+  `USB_WDM`. [Kconfig](/home/sasha/linux-
+  cve/drivers/net/usb/Kconfig:530)
+- **7.2 Record:** The local USB networking history is active. Its latest
+  20 commits include November `usbnet` fixes. The QMI driver’s recent
+  history includes Rolling Wireless and Quectel device additions.
 
-**Step 3.2**
-Record: No Fixes: tag. The introducing commit is `0e35457eb4b75`, and it
-is in this tree. Its message even says the device "does not seem to
-support EDID extensions" because the driver cleared that field, and "a
-later update might fix that." The clear was already dead in that same
-commit.
+### Phase 8 — Impact and risk
 
-**Step 3.3**
-Record: Recent history of `ast_dp.c` is modeset and locking work.
-Nothing else changes this EDID block check. `git log --grep=EDID --
-drivers/gpu/drm/ast/` shows no later fix for this failure. Standalone
-patch, not part of a multi-commit series.
+- **8.1 Record:** The affected population is EXC-T1 users running the
+  QMI WWAN driver.
+- **8.2 Record:** The trigger is normal enumeration of the reported USB
+  configuration. The static match result is deterministic. There is no
+  privilege-sensitive syscall trigger to evaluate.
+- **8.3 Record:** **MEDIUM severity**, with loss of automatic QMI
+  control and network-device availability for the affected modem. The
+  evidence establishes interface binding and registration. It does not
+  establish a crash, data loss, or an end-to-end LTE session.
+- **8.4 Record:** **High benefit for affected owners, very low
+  regression risk.** The author observed both expected interfaces on
+  hardware. The local before-and-after check confirms that the other
+  five interfaces acquire no QMI match.
 
-**Step 3.4**
-Record: Jammy Huang is an ASPEED engineer with earlier ast fixes in this
-tree (black screen after resume, DP modeset failure, soft lockup).
-Thomas Zimmermann is the listed ast reviewer and the author of the 2024
-conversion that introduced the bug.
+### Phase 9 — Synthesis
 
-**Step 3.5**
-Record: No prerequisite commit. The patch only edits
-`ast_astdp_read_edid_block()`, which exists here and is passed to
-`drm_edid_read_custom()` from `ast_astdp_connector_helper_get_modes()`.
-It applies on its own.
+- **9.1 Record:** The hardware report, local descriptor-match test,
+  clean application, and existing driver support favor inclusion. The
+  benefit is confined to one model. Independent hardware testing and
+  end-to-end traffic remain unverified.
+- **9.2 Record:** The six requested stable checks are below.
 
-## Phase 4: Mailing list
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | Author’s hardware test and
+local before-and-after match test agree on interface 5. |
+| Real user-visible issue | **PASS** | The local driver has no static
+match for the modem’s QMI function. |
+| Important issue | **PASS under the device-ID exception** | The modem
+gains automatic access to its QMI function. The local rule explicitly
+admits a device ID on its own. |
+| Small and contained | **PASS** | One line added to one existing table.
+|
+| No new feature or API | **PASS** | The entry selects the existing QMI
+driver behavior and interfaces. |
+| Applies to this tree | **PASS** | The exact upstream hunk applies
+unchanged to `v7.3.6`. |
 
-`b4 dig` was not usable: the commit is not in this checkout, so there is
-no local hash to match. lore.kernel.org returned an Anubis challenge.
-The thread was read from the dri-devel archive on lists.freedesktop.org.
+- **9.3 Record:** The applicable exception is **a new device ID in an
+  existing driver**. [Local stable rule](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:15)
+- **9.4 Record:** Include the commit in this tree. The missing match and
+  the scope of the fix are both verified locally.
 
-**Step 4.1**
-Record: v1 (2026-03-13), v2 (2026-03-17), v3 (2026-08-19). The committed
-text is v3, the latest revision.
-- v1 only changed `block > 0` to `block > 1` and still returned `-EIO`.
-- Thomas pointed at the extension-count rewrite and asked for the count
-  to be clamped so DRM would accept a shortened EDID.
-- Jammy reported that rewrite is dead because `i += 4`.
-- Jani Nikula (Intel, EDID) said the kernel should stop modifying EDIDs.
-  Ville Syrjälä said mangling belongs in `drm_edid.c`, and that a
-  successful read of a zeroed block should surface as `EDID_BLOCK_ZERO`
-  and be filtered. That checksum assumption is not true for extension
-  blocks in this tree (see Phase 2).
-- Jammy's follow-up, quoted in the August thread, is the actual bug:
-  `_drm_do_get_edid()` treats `EDID_BLOCK_READ_FAIL` as fatal for every
-  block, so `-EIO` on block 1 drops the entire EDID whenever the monitor
-  reports more than one block.
-- v3 zeros the buffer for `block > 1` and returns 0, and deletes the
-  dead rewrite.
-- Thomas's v3 reply: "I know it's controversial, but there appears to be
-  no better solution now." Then Reviewed-by. No NAK of v3. No Cc: stable
-  suggestion.
+### Verification
 
-**Step 4.2**
-Record: Reviewers on the thread were Thomas Zimmermann (ast), Jani
-Nikula, and Ville Syrjälä. The maintainer path that merged it is
-Thomas's Reviewed-by and Signed-off-by. dri-devel is the list in
-MAINTAINERS for this driver.
-
-**Step 4.3**
-Record: No separate bugzilla or syzbot report. The author described real
-monitors: most of the ones he sees have exactly two EDID blocks, which
-is the case this patch makes work. Severity is loss of EDID, not a crash
-report.
-
-**Step 4.4**
-Record: One patch, three revisions. No sibling patches are required.
-
-**Step 4.5**
-Record: No stable-list discussion found. lore stable search was blocked
-by the same Anubis wall; the dri-devel thread itself does not mention
-stable.
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1**
-Record: Only `ast_astdp_read_edid_block()` is modified.
-
-**Step 5.2**
-Record: The only caller is `ast_astdp_connector_helper_get_modes()`, via
-`drm_edid_read_custom()`. That helper is `.get_modes` on the AST DP
-connector. DRM calls it from probe and from userspace mode enumeration
-when the connector's physical status is connected. Not an interrupt
-handler. It is the normal path for a plugged-in DP monitor.
-
-**Step 5.3**
-Record: On blocks 0 and 1 it takes `ast->modeset_lock`, programs CRTC
-index registers `0xe4`/`0xe5`, and reads `0xd6`–`0xdb`. On `block > 1`
-it only memsets and returns. Callees of the failure path are
-`edid_block_read()` → `_drm_do_get_edid()`.
-
-**Step 5.4**
-Record: Connected AST DP monitor → `get_modes` →
-`drm_edid_read_custom()` → read block 0. If byte 126
-(`edid->extensions`) is non-zero, the core reads block 1. Today that
-returns `-EIO`, `edid_block_read()` returns `EDID_BLOCK_READ_FAIL`, and
-`_drm_do_get_edid()` frees the EDID and returns NULL.
-`_drm_edid_connector_add_modes()` then returns 0 because `drm_edid` is
-NULL. The connected branch of `ast_astdp_connector_helper_get_modes()`
-has no `drm_add_modes_noedid()` fallback; that fallback exists only when
-the monitor is disconnected. Reachable from normal display setup.
-Unprivileged users who can open the DRM device can trigger it; the
-practical trigger is a connected monitor.
-
-**Step 5.5**
-Record: `git grep` found `extension headers not supported` only in
-`ast_dp.c`. VGA, SIL164, and DP501 do not share this check.
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6`. Makefile is `VERSION = 7`,
-`PATCHLEVEL = 3`, `SUBLEVEL = 6`. The buggy code is present at
-`drivers/gpu/drm/ast/ast_dp.c` lines 91–92 and 157–169. The bug arrived
-with `0e35457eb4b75` (August 2024), which is an ancestor of this tree.
-The fix is not in the tree (`block > 1` does not appear).
-
-**Step 6.2**
-Record: The pre-patch text matches this file. Expected backport
-difficulty: clean apply, at most a line-offset fuzz. No conflicting
-local edit of this function.
-
-**Step 6.3**
-Record: No other fix for this EDID failure is in `drivers/gpu/drm/ast/`.
-
-## Phase 7: Subsystem
-
-**Step 7.1**
-Record: DRM, AST server graphics (`drivers/gpu/drm/ast/`). MAINTAINERS:
-Dave Airlie maintainer, Thomas Zimmermann and Jocelyn Falempe reviewers,
-status Supported. Criticality: IMPORTANT for machines with an ASPEED BMC
-GPU and the AST DP output (AST2600 sets `AST_TX_ASTDP` and calls
-`ast_dp_launch()`). Not core MM/VFS, but this is the display path on a
-very common server BMC.
-
-**Step 7.2**
-Record: The ast driver is still actively changed in this tree (format
-handling, register cleanups, DP modeset). The EDID bug has been present
-since the 2024 helper conversion, not from last month's code.
-
-## Phase 8: Impact and risk
-
-**Step 8.1**
-Record: Driver-specific. Users of the ASPEED proprietary DisplayPort
-output. VGA and other AST transmitters are unaffected.
-
-**Step 8.2**
-Record: Trigger is a connected DP monitor whose base block advertises at
-least one extension. That is the normal EDID for DisplayPort monitors;
-the author said most monitors he sees have two blocks. It happens on
-every mode probe while the monitor is connected, not only on an error
-path. A local user with the DRM node can trigger it; the usual trigger
-is just plugging the monitor in.
-
-**Step 8.3**
-Record: Failure mode is total loss of EDID modes on a connected output
-(`get_modes` returns 0). No oops, deadlock, or memory corruption.
-Severity: HIGH. The display cannot be programmed from the monitor's
-timings. Before `0e35457eb4b75`, the same monitors at least got the
-base-block modes, because the extension count was cleared and only 128
-bytes were parsed. This is a regression, not a theoretical missing
-feature.
-
-**Step 8.4**
-Record: Benefit is high for that hardware: EDID and modes work again,
-including the second 128-byte block the firmware already stored. Risk is
-low: one function, no API change, the I/O path for block 0 is untouched,
-and the new block-1 path uses the offset window the driver already
-considered valid. The zero-fill for blocks beyond 256 bytes is the
-reviewed compromise; it can leave blank-but-checksum-valid tail blocks
-in an oversized EDID, which mode parsing ignores.
-
-## Phase 9: Synthesis
-
-**Step 9.1**
-For backporting:
-- Real regression since August 2024, present in this tree.
-- Connected monitors with a standard extension EDID get no modes at all.
-- Fix is small, matches hardware, and was reviewed by the ast reviewer
-  after v1 was rejected.
-- Applies to the code that is actually in 7.3.6.
-- Dead rewrite removal cannot change behavior.
-
-Against:
-- Not a crash, leak, or security bug.
-- Jani objected to intentionally synthesizing zero blocks as a long-term
-  EDID design. Thomas accepted v3 anyway because any error return fails
-  the whole EDID.
-- In this tree those zero extensions are kept as valid blocks, not
-  filtered. That only affects EDIDs larger than 256 bytes, and it does
-  not bring back the current total failure.
-- No Tested-by tag. The author did describe behavior on monitors he has.
-
-Unresolved: lore.kernel.org itself could not be fetched (Anubis). The
-dri-devel archive copies of v1–v3 and the review replies were read
-instead. No stable@ thread was found.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. Block 1 fits the existing
-   256-byte window; the deleted condition is unreachable; v3 was
-   reviewed by the ast reviewer. No separate Tested-by.
-2. Fixes a real bug that affects users? PASS. Extension reads fail the
-   entire EDID, so `get_modes` returns 0 while a monitor is connected.
-3. Important issue? PASS. HIGH: display modes disappear. Not a panic,
-   but a regression that makes the connected output unusable for mode
-   setting.
-4. Small and contained? PASS. One function, net deletion.
-5. No new features or APIs? PASS. It returns EDID bytes the hardware
-   already holds and avoids a hard failure past that. No new uapi.
-6. Can apply to the local tree? PASS. The pre-patch code is in v7.3.6
-   and the introducing commit is an ancestor.
-
-**Step 9.3**
-Record: Not a device-id, quirk, DT, build, or documentation exception.
-It qualifies as a normal bug fix.
-
-**Step 9.4**
-This should be backported to this tree. A connected ASPEED DP monitor
-that advertises an EDID extension currently loses every mode, because
-the 2024 conversion both refuses extension blocks and no longer clears
-the extension count. The patch reads the two blocks the hardware stores
-and keeps an oversized EDID from failing closed. It is small, reviewed,
-and already matches the code in 7.3.6.
-
-Verification:
-- [Phase 1] Parsed the provided subject and tags: Jammy Huang author,
-  Thomas Zimmermann Reviewed-by and Signed-off-by, msgid
-  `20260819-upstream_ast_dp_edid-v3-1-...`. No Fixes/Reported-by/Cc:
-  stable.
-- [Phase 2] Read `ast_astdp_read_edid_block()` in this tree: `block > 0`
-  returns `-EIO`; `i` steps by 4; `if (i == 31)` is present and
-  unreachable.
-- [Phase 2] Read `_drm_do_get_edid()`: `EDID_BLOCK_READ_FAIL` on any
-  extension does `goto fail` and returns NULL.
-  `drm_edid_connector_add_modes()` returns 0 when there is no EDID.
-- [Phase 2] Read `edid_block_compute_checksum()` / `edid_block_check()`:
-  an all-zero extension checksum matches, so status is `EDID_BLOCK_OK`,
-  not `EDID_BLOCK_ZERO`. Tag 0 hits `default: break` in
-  `drm_for_each_detailed_block()`.
-- [Phase 3] `git blame` attributes the refusal and the `i += 4` loop to
-  `0e35457eb4b75`. `git show` of that commit shows the old loop was `for
-  (i = 0; i < 32; i++)` and that it added `block > 0`.
-- [Phase 3] `git merge-base --is-ancestor 0e35457eb4b75f HEAD`
-  succeeded. `git log --oneline` on `ast_dp.c` and `git log --grep=EDID
-  -- drivers/gpu/drm/ast/` show no later fix.
-- [Phase 4] lore fetch blocked by Anubis. Read v1/v2/v3 and replies from
-  lists.freedesktop.org dri-devel (March messages 555459, 555838,
-  555860, 555866, 555992, 556020, 556025, 556026, 556042, 556046,
-  556050; August 589882, 589889, 590069, 590073, 590396). Thomas's v3
-  reply is Reviewed-by, noting the approach is controversial.
-- [Phase 4] Patchwork API confirmed v3 id 747259, v2 id 712363, v1 id
-  711606, same diff as the commit. Comment HTML on patchwork was also
-  Anubis-blocked.
-- [Phase 5] Only caller is `ast_astdp_connector_helper_get_modes()` at
-  line 425, registered as `.get_modes`. Connected path has no no-EDID
-  fallback; the disconnected path does.
-- [Phase 6] `git describe HEAD` → `v7.3.6`. Makefile
-  `VERSION/PATCHLEVEL/SUBLEVEL` = 7/3/6. Pre-patch strings still in
-  `ast_dp.c`. `block > 1` is absent.
-- [Phase 7] MAINTAINERS "DRM DRIVER FOR AST SERVER GRAPHICS CHIPS":
-  Thomas Zimmermann is a reviewer. `ast_2600.c` calls `ast_dp_launch()`
-  for `AST_TX_ASTDP`.
-- [Phase 8] Failure mode verified as zero modes on a connected DP
-  connector, not a panic.
-- UNVERIFIED: Could not open the lore.kernel.org thread directly. The
-  freedesktop archive copies were used instead. No separate user bug
-  report beyond the author's description of monitors with two EDID
-  blocks.
+| Phase | Verification action and result |
+|---|---|
+| 1 | Located the commit by path-limited subject search. Read `git show
+--format=fuller` and checked its subject, body, author, committer, and
+three trailers against the supplied candidate. |
+| 2 | Read the upstream patch and `--numstat`, local table, match
+macros, and probe guards. Confirmed one insertion, exact
+vendor/product/interface matching, and default QMI driver info. |
+| 3 | Ran line-limited `git blame`, path-limited file and author
+histories, macro-name history search, and ancestry checks. Confirmed the
+named historical commits and maintainer roles. The upstream commit is
+reachable from `origin/master`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both messages in
+the saved thread. Direct lore web requests returned HTTP 403 and a
+narrowly filtered mirror query timed out. The mirror’s device-subject
+search succeeded, as did retrieval of the original discussion through
+`b4`. Wider stable correspondence is unverified. |
+| 5 | Semcode was unavailable. Traced the callbacks with `git grep`,
+`rg`, and source reads through USB core, `qmi_wwan`, `usbnet`, and CDC
+WDM. Compared the local serial entries with the descriptor dump in
+`b51faf3f2e307`. |
+| 6 | Checked the exact tag, Makefile version, file history, index, and
+working file. Dry-ran the upstream diff against the index and applied it
+to a temporary copy. Compiled the local USB match functions and both
+versions of the table in a host test. The first compile encountered
+unexported-header errors. The retry with exported USB descriptor headers
+passed: **before `0x00`, after `0x20`**, with bit 5 representing
+interface 5. |
+| 7 | Read `MAINTAINERS`, Kconfig, the driver Makefile, and the latest
+20 path-limited USB networking commits to verify ownership,
+configuration, and activity. |
+| 8 | Compared the author’s test, the six reported descriptors, probe
+checks, and host-test results. I did not run a full kernel build, a
+physical-modem test, or an LTE traffic test. |
+| 9 | Read the checked-out `stable-kernel-rules.rst` and applied its
+device-ID provision to the verified one-line change. |
 
 **YES**
 
- drivers/gpu/drm/ast/ast_dp.c | 24 ++++++++----------------
- 1 file changed, 8 insertions(+), 16 deletions(-)
+ drivers/net/usb/qmi_wwan.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/ast/ast_dp.c b/drivers/gpu/drm/ast/ast_dp.c
-index 5f266a05419ba..f22c0c215a216 100644
---- a/drivers/gpu/drm/ast/ast_dp.c
-+++ b/drivers/gpu/drm/ast/ast_dp.c
-@@ -88,8 +88,14 @@ static int ast_astdp_read_edid_block(void *data, u8 *buf, unsigned int block, si
- 	int ret = 0;
- 	unsigned int i;
- 
--	if (block > 0)
--		return -EIO; /* extension headers not supported */
-+	if (block > 1) {
-+		/* ASPEED DP's EDID buffer holds blocks 0 and 1 only (256
-+		 * bytes). Report anything beyond that as an all-zero block
-+		 * rather than a read failure.
-+		 */
-+		memset(buf, 0, len);
-+		return 0;
-+	}
- 
- 	/*
- 	 * Protect access to I/O registers from concurrent modesetting
-@@ -154,20 +160,6 @@ static int ast_astdp_read_edid_block(void *data, u8 *buf, unsigned int block, si
- 		ediddata[2] = ast_get_index_reg(ast, AST_IO_VGACRI, 0xda);
- 		ediddata[3] = ast_get_index_reg(ast, AST_IO_VGACRI, 0xdb);
- 
--		if (i == 31) {
--			/*
--			 * For 128-bytes EDID_1.3,
--			 * 1. Add the value of Bytes-126 to Bytes-127.
--			 *		The Bytes-127 is Checksum. Sum of all 128bytes should
--			 *		equal 0	(mod 256).
--			 * 2. Modify Bytes-126 to be 0.
--			 *		The Bytes-126 indicates the Number of extensions to
--			 *		follow. 0 represents noextensions.
--			 */
--			ediddata[3] = ediddata[3] + ediddata[2];
--			ediddata[2] = 0;
--		}
--
- 		memcpy(buf, ediddata, min((len - i), 4));
- 		buf += 4;
- 	}
+diff --git a/drivers/net/usb/qmi_wwan.c b/drivers/net/usb/qmi_wwan.c
+index a44d1b9756a1d..e9873dc1d531e 100644
+--- a/drivers/net/usb/qmi_wwan.c
++++ b/drivers/net/usb/qmi_wwan.c
+@@ -1448,6 +1448,7 @@ static const struct usb_device_id products[] = {
+ 	{QMI_QUIRK_SET_DTR(0x2c7c, 0x0316, 3)},	/* Quectel RG255C */
+ 	{QMI_QUIRK_SET_DTR(0x2cb7, 0x0104, 4)},	/* Fibocom NL678 series */
+ 	{QMI_QUIRK_SET_DTR(0x2cb7, 0x0112, 0)},	/* Fibocom FG132 */
++	{QMI_FIXED_INTF(0x04b7, 0x4d22, 5)},	/* Compal EXC-T1 */
+ 	{QMI_QUIRK_SET_DTR(0x04b7, 0x8217, 8)},	/* Compal EXM-G1x */
+ 	{QMI_FIXED_INTF(0x0489, 0xe0b4, 0)},	/* Foxconn T77W968 LTE */
+ 	{QMI_FIXED_INTF(0x0489, 0xe0b5, 0)},	/* Foxconn T77W968 LTE with eSIM support*/
 -- 
 2.53.0
 
