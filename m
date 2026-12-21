@@ -1,59 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873579;
-	b=xWTtOP5yjvgOelN2t33zAIJpu1Nl2omukD1eRDVsd/IHkCU45LI+0CWgzaph58AWqElh
-	 FSkDrY1MdnGqgCmQooMvdZxUpgxcP2B9MBO6igULhJZTS7yztP3mZ7nBmlWO6NEPj4dY7
-	 R83eInEkSoVenyomVo7whHzirwOGrZsAVdOxP1lgAa5b9tq2MfQSJlAWiLi63rHAOav6e
-	 4JuuOwTQ5L7ERLhImJfDdmawm8x2bQjwWxxueZUL9sK3S6DA4RJVUYMX2NY0Fk/NrELqq
-	 gnt/knRRAqo0InydKJn4ZuYnXl/UlgBRFEr3u//m+QkBElyImBxcHIXE8IX1L13PMjg==
+	t=1797873581;
+	b=YNAR2MxPdmTrp6T6ef7fNElps8E1DGVyDy3EAk5iRqjwLX2GuyXoboo3g34go98qn5ir
+	 UwTOLQYXnjR1pt1qBleO8z33v1z+e79YW3QI1dqbnxeGsV3y0mn77UQOQG6/JIAbnnG2H
+	 cwScX67N+gvcGXkIGz2SFo6dfTtoNySGhR2rLALEJHfsJ49Y63Rad4O0GyFHIAqdkmx4G
+	 g1jLlngUn5fDVFYjzkrUD1Bs/K5sNEJHGGadw4jaRYrxdI8M86nPORMMgyiZLuWisof4f
+	 clp8tJAnFt8+z3upUwvT4/VKewCNV/50Rvp+jFjCqVnmTRUBDwz3yohHR/iPHN9fGGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873579;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873581;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=Lu9OgbpKx2B+YxFSPvvT0cVVrmwpY3OXeoqyavzrrbA=;
-	b=kZ4/mZiFMrpwv4gs/IkxBy2anBBwnpgTGt54wRMxI74KOIT2lgBW/p9lPRt/9D9AV1fl
-	 pWC8O+CHNGlzG/BruEddgZxJkgPu7u8nBpRTTV4dS+JaVOuxQwjlljJzV31WCwLykbBAi
-	 IfFYlGCkXmqzvfwxFTV8lUyQ0Ft78YmTq5jYr+C1t2s+0gkqUISvU70kYf+9Zl8V9A6+e
-	 g7nIXEHTmUfpSn1fbRTDYvDChdSqh9XjcUOu5JYPWjxWl/eQAcOpUggsgP84uvPwNXPCI
-	 hnfH7UnNouSt41lxwkmlw2QJ9Gi38WTMDa13P4+l7iI/CqfsO4GXXqh3Gd0Kiv/dAXQ==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=DOXAOfzIkmuDponGbUSdi17uFuTpo+8R5Qdmadhylos=;
+	b=CeZy/9K/Z8YnqGfy8lTkkeCt3Y0fPhu/BVRcATqKH+yOmZpoTLR6sgosJ91W0NxiJNgB
+	 LbkpDB94M4haW1ziGjiExbt+L4c/vS1JKTAPBC4S2uJFllzPFl36veYPfn7W2IcD8I0WG
+	 7HMOrKoOQMn09xYL98O/ZGK0zLHIaGjFebxeU81stGzGCVVPvukcIRh1vcz9bIDXFjGuX
+	 Hlaz2S39965TKuTs1MZcP4ss9w7GmyhnxGNO8OAuSyPj5zWaz0lMfoUbiX1CGBJyBPSzS
+	 YdEtrGPNsXVsPnkrJWmalbdIySO65TSHbHWxD4EaHJqOgQkIWQ4nQ9dYzgZxWHr9mEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+Bb3mLr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gn2GWVGj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D204A6093171;
-	Mon, 21 Dec 2026 17:19:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10882607840F;
+	Mon, 21 Dec 2026 17:19:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+Bb3mLr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B5821F008B5;
-	Mon, 21 Dec 2026 17:19:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gn2GWVGj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 365551F000DD;
+	Mon, 21 Dec 2026 17:19:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873579;
-	bh=Lu9OgbpKx2B+YxFSPvvT0cVVrmwpY3OXeoqyavzrrbA=;
+	s=k20260515; t=1797873580;
+	bh=DOXAOfzIkmuDponGbUSdi17uFuTpo+8R5Qdmadhylos=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j+Bb3mLrolcpBVhJcJlBSOK60Zll+b4Jt+YfXowOsCf+g4Chbvb5UNDIgbEXR5Pfb
-	 zdaGVnkznYnov0pGZY+qAmwW6j2xlI3FuuSH4sZE1OnEabzEoBZJzN2zBVTNymHGHa
-	 JTyPvxfRJ4PKdmca0JmUseexi8xNA0teSjcOz7mFCHkV4EjTIXvf9ResFVrhEmPEOs
-	 0dnfSGk+i74d3T4NklpntRKq2HVTJjxA2VaqvMYIYcMQjdQl4GkgFb+nEzF9eezx81
-	 haVbdfYCyqVWzBBGfGDpml9jYYbqCIZRKh/UvGJ2RUfJKmsbPMX6v/vTJlG9GF9ot3
-	 TkjktVOM8ygBw==
+	b=Gn2GWVGjAlQnvK2Hk8jV0lpoAqKiVaCg2gmGNPtkPcqnQzUzdr+YIiH7zAHyNr58k
+	 qgWzcWBJAxd6r/+5WdsLYXHynUbwxicteLoHiQdiWsU83PWFOV4f9sWm9KyWaie+P3
+	 /hVOuPyg+zfn9mUWnMC7eZQ53b3qivwx6lQyGVhVZwI4+gDFed6nGXt/Mi6OgenIbY
+	 sdGpLxMdpaiT1tOnMzQBSnmPkFhnKXGJIWO/k2Ryj6F7/mf3+tJfiB0+mXsUdGUo5S
+	 5nYS0a5HdsIO2XTqhQw9pVQA/1RuTIv0tt/4N+Meq2Wsqr6CO3jYWYhUx4AeWSiQaF
+	 OLlxlvg+jpFhg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Aaron Erhardt <aer@tuxedocomputers.com>,
-	Werner Sembach <wse@tuxedocomputers.com>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+Cc: Denys Romaniuk <chiffathefoxx@gmail.com>,
+	Lee Jones <lee@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	hdegoede@redhat.com,
-	markgross@kernel.org,
-	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] platform/x86/tuxedo: Set HID report ID on success
-Date: Mon, 21 Dec 2026 11:52:00 -0500
-Message-ID: <20261221171316.1184659-205-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] mfd: max77705: Mark PASS2 revision as supported
+Date: Mon, 21 Dec 2026 11:52:01 -0500
+Message-ID: <20261221171316.1184659-206-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,337 +62,220 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Aaron Erhardt <aer@tuxedocomputers.com>
+From: Denys Romaniuk <chiffathefoxx@gmail.com>
 
-[ Upstream commit b6bdd22c3b92abe6f192ab533b843b52346a7640 ]
+[ Upstream commit 42a947779e7d04f11c61abedb25799b1366a1b9d ]
 
-While not strictly necessary due to the synchronous handling of HID
-requests, it is better to set the ID of the HID report before
-returning the buffer. This also better complies with the HID spec and
-avoids problems with userspace tools expecting a report ID.
+The existing driver takes a safe approach and only probes on tested
+MAX77705 revisions. The only tested revision at the time was
+PASS3. PASS2 chips are present in the Samsung Galaxy S10/S10+/S10e
+devices.
 
-Reviewed-by: Werner Sembach <wse@tuxedocomputers.com>
-Signed-off-by: Aaron Erhardt <aer@tuxedocomputers.com>
-Link: https://patch.msgid.link/20261007080202.81694-3-aer@tuxedocomputers.com
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Testing on the S10 and S10+ shows the driver operates correctly on
+PASS2: interrupts are registered and fire, bind and unbind release the
+I2C device cleanly, and the charger and fuel gauge report plausible
+values, charging the battery to the same voltage as the vendor kernel,
+haptic feedback works.
+
+Link: https://lore.kernel.org/all/20251023131732.GN475031@google.com/
+Signed-off-by: Denys Romaniuk <chiffathefoxx@gmail.com>
+Link: https://patch.msgid.link/20260928-max77705-pass2-supported-v2-1-c04f3932c182@gmail.com
+Signed-off-by: Lee Jones <lee@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I'm leaving `/tmp/tux-dig/v1.mbox` and `v2.mbox` in place because I
-didn't create them. My two scratch files are removed.
+The verdict is YES: backport this to 7.3.y. It works like a new device
+ID. It is one line, it lets an existing driver bind to a second chip
+revision that it currently refuses, and boards with the already-
+supported revision are unaffected.
 
-## Phase 1: Commit message forensics
+## Phase 1: Commit message
 
-**Step 1.1, subject.** Record: subsystem is `platform/x86/tuxedo`
-(TUXEDO NB04 virtual HID LampArray driver). The verb is "Set", for
-setting `buf[0]` to the report ID on a successful HID raw request.
+- **1.1 Subject:** `mfd: max77705:`, verb "Mark … as supported". It lets
+  the existing MAX77705 PMIC driver probe on the PASS2 silicon revision.
+- **1.2 Tags:**
+  - Author's `Signed-off-by: Denys Romaniuk`, then `Signed-off-by: Lee
+    Jones`, who is the MFD maintainer and applied it.
+  - Two `Link:` tags: Lee's 2025 review of an earlier attempt, and the
+    v2 submission.
+  - No Reported-by, Tested-by, Fixes or Cc: stable.
+- **1.3 Body:** The driver refuses to probe unless the chip is PASS3.
+  PASS2 is the revision in the Galaxy S10, S10+ and S10e. The author
+  tested the S10 and S10+ and lists what works: interrupts, bind/unbind,
+  charger, fuel gauge, charging voltage and haptics.
+- **1.4 Hidden fix?** It is not a bug fix in the crash sense. The effect
+  for users is that the driver fails with -ENODEV on real PASS2
+  hardware, so there is no charger, fuel gauge or haptics. That puts it
+  in the device-ID/quirk category.
 
-**Step 1.2, tags.** Record:
-- Reviewed-by: Werner Sembach, who wrote the driver.
-- Reviewed-by and Signed-off-by: Ilpo Järvinen, the platform/x86
-  maintainer.
-- Signed-off-by: Aaron Erhardt, the author and now the TUXEDO maintainer
-  (f179daadefce0).
-- Link: patch.msgid.link/20261007080202.81694-3, which is patch 3 of the
-  series.
-- There is no Fixes:, Reported-by:, or Cc: stable tag.
+## Phase 2: Diff
 
-**Step 1.3, body.** Record: the author says the change is "not strictly
-necessary due to the synchronous handling", but that it follows the HID
-spec better and "avoids problems with userspace tools expecting a report
-ID". The v4 cover letter adds that new userspace tooling and a WIP
-generic LampArray driver "uncover[ed] some problems". The author
-describes the symptom (userspace tools get the wrong report ID) but not
-the mechanism.
-
-**Step 1.4, hidden fix?** Record: yes. Phase 2 shows that the "not
-strictly necessary" framing is wrong for the hidraw path.
-
-## Phase 2: Diff analysis
-
-**Step 2.1.** Record: one file, about +22/−9 lines, in one function,
-`tux_ll_raw_request()`. It is a surgical change.
-
-**Step 2.2.** Record: every `return handle_X(...)` becomes `ret =
-handle_X(...); break;`, and the function ends with `if (ret > 0) buf[0]
-= reportnum; return ret;`. Every path that returned early with -EINVAL
-still does. If no report ID matches, the function still returns -EINVAL.
-The only behavioral change is that `buf[0]` is written on success.
-
-**Step 2.3, bug mechanism.** Record: category is uninitialized data plus
-a broken documented ABI. I checked `hidraw_get_report()`
-(drivers/hid/hidraw.c:227-250) in this tree:
-- It allocates the buffer with `kmalloc(count)`, which does not zero it.
-- It reads the report number into a local variable only, so `buf[0]` is
-  never filled.
-- It calls `__hid_hw_raw_request()`, which goes straight to
-  `tux_ll_raw_request()`.
-- It then does `copy_to_user(buffer, buf, len)`.
-
-The two GET handlers, `handle_lamp_array_attributes_report` and
-`handle_lamp_attributes_response_report`, fill every field of their
-`__packed` structs except `report_id`, which is declared `const u8` and
-never written. So HIDIOCGFEATURE returns:
-- one byte of uninitialized kernel heap in byte 0 (a 1-byte infoleak,
-  the kind KMSAN reports as kernel-infoleak), and
-- the wrong report ID, where 0x01 or 0x03 was expected.
-
-`Documentation/hid/hidraw.rst:127` says "The returned report buffer will
-contain the report number in the first byte". `usbhid_get_raw_report()`
-honors that with `buf[0] = report_number`.
-
-**Step 2.4, fix quality.** Record: obviously correct. Every handler
-returns either `sizeof(*rep)` (>0) or a negative errno, so the `ret > 0`
-check is exact. On SET requests `buf[0]` already holds `reportnum`,
-because hidraw takes the report number from `buf[0]`, so the write
-changes nothing there. No locking or API change is involved. Regression
-risk is close to nil.
+- **2.1 Scope:** One file, `drivers/mfd/max77705.c`. One line changes in
+  `max77705_i2c_probe()`.
+- **2.2 Before/after:** Before, `pmic_rev != PASS3` returned -ENODEV.
+  After, both PASS2 and PASS3 are accepted. PASS1 and undefined values
+  0, 4–7 are still rejected.
+- **2.3 Category:** (h) hardware enablement, an allow-list entry.
+- **2.4 Quality:** Obviously correct. `MAX77705_PASS2` already exists in
+  `include/linux/mfd/max77705-private.h:56`. PASS3 hardware runs exactly
+  the same code as before. Only PASS2 hardware, which currently cannot
+  use the driver at all, changes behavior.
 
 ## Phase 3: Git history
 
-**Step 3.1, blame.** Record: all 49 lines of `tux_ll_raw_request` come
-from cfd84b3f419bf, "Add virtual LampArray for TUXEDO NB04 devices",
-which is in v6.16 (`platform-drivers-x86-v6.16-1~36`). That code is in
-this tree.
-
-**Step 3.2, Fixes: tag.** Record: none on this patch. The bug dates to
-cfd84b3f419bf, which is present here.
-
-**Step 3.3, file history.** Record: the local tree carries only three
-tuxedo commits: cfd84b3f419bf, 9f080c9f2099b, and 8c3b84ec05456. The
-last is the stable backport of patch 5/6 from this same series.
-Mainline's series is 7a267229b0bc1 (drvdata), b6bdd22c3b92a (this
-patch), ef6ff9aebf5b8 (intensity), 5c9c54dfa28c9 (LED map), and
-bb47fafd94656 (docs).
-
-**Step 3.4, author.** Record: Aaron Erhardt works at TUXEDO, and the
-series makes him a maintainer of TUXEDO DRIVERS.
-
-**Step 3.5, dependencies.** Record: `git apply --check` of the upstream
-patch against v7.3.6 succeeds without 7a267229b0bc1. The patch is
-standalone.
+- **3.1 Blame:** The PASS3-only check dates from c8d50f029748b ("mfd:
+  Add new driver for MAX77705 PMIC"). `git describe --contains` puts it
+  in the v6.15 merge window, so the driver is in this tree.
+- **3.2 Fixes:** There is no Fixes: tag. The strict check came in with
+  the original driver.
+- **3.3 File history in this tree:** a59a56cc4fb1f, c24928ac69be2,
+  605c9820e44de, f385ec3259b38. None of them touch the revision check.
+- **3.4 Author:** No other commits in this subsystem; a device owner who
+  tested on the hardware. The maintainer applied it.
+- **3.5 Dependencies:** None. Upstream it is 42a947779e7d0 (v7.4 merge
+  window).
 
 ## Phase 4: Mailing list
 
-**Step 4.1.** Record: `b4 dig` matched v4 2/6 (20260928085448.9024-3),
-and the series history shows v1, v2, v4, then the applied v5 (the
-2026-10-07 Link). The changelog was v2 (single thread), v3 (better
-commit messages), v4 (Fixes tag added on 4/6). Nobody objected to or
-NAKed this patch. The only review discussion in the thread was Ilpo's
-note on Fixes-tag formatting and carrying review tags for patch 4/6.
+- **4.1 Revisions** (from `b4 dig -a`):
+  - Eric Gonçalves, 2025-10-14, "support revision 0x2", tested on the
+    Galaxy S22 (r0q). Lee rejected the "allow anything but PASS1" form
+    because a future untested PASS4 would slip through.
+  - Denys Romaniuk v1, 2026-09-14, used a bitmask. Lee asked for the
+    author's real name and a plain `&&`/`||` condition instead.
+  - v2, 2026-09-28, is exactly what Lee asked for. He applied it on
+    2026-10-15.
+- **4.2 Reviewers:** Lee Jones (MFD maintainer), Krzysztof Kozlowski and
+  Chanwoo Choi were addressed, with the mfd list and LKML on Cc. The
+  kernel.org AI review bot (sashiko) found no issues on v1 or v2.
+- **4.3 Users:** Two separate people with PASS2 hardware: S10/S10+
+  (Denys) and S22 (Eric). The v1/v2 cover letters include
+  /proc/interrupts, bind/unbind and sensor logs.
+- **4.4 Series:** A standalone single patch.
+- **4.5 Stable list:** My `lei` searches returned nothing, so this is
+  unverified.
 
-**Step 4.2.** Record: the patch went to Hans de Goede, Ilpo Järvinen,
-and platform-driver-x86@. Ilpo applied it with his Reviewed-by.
+## Phase 5: Code semantics
 
-**Step 4.3.** Record: there is no separate bug report. The cover letter
-says userspace tooling exposed the problems.
+- **5.1–5.3:** The only function changed is `max77705_i2c_probe()`. It
+  is called by the I2C core when a `maxim,max77705` node matches. After
+  the check it sets up regmap, the IRQ chip and the MFD children
+  (charger, fuel gauge, haptic, LEDs).
+- **5.4 Reachability:** Runs at boot on devices whose DT has the node.
+- **5.5 Similar code:** No other place in the tree reads the PASSx
+  revision, so no sub-driver has revision-specific logic that PASS2
+  could trip.
 
-**Step 4.4.** Record: this is part of a 6-patch series. Only the LED-map
-patch had Cc: stable, and it is already in this tree. This patch does
-not depend on the others.
+## Phase 6: This tree (v7.3.6)
 
-**Step 4.5.** Record: a lore search returned only stable release-
-announcement hits I couldn't confirm, and a second query timed out.
-Stable-list discussion is UNVERIFIED.
-
-## Phase 5: Semantic analysis
-
-**Step 5.1.** Record: `tux_ll_raw_request()` is the only function
-changed.
-
-**Step 5.2.** Record: it is called only through
-`hid_ll_driver.raw_request` (`__hid_hw_raw_request`). In practice that
-means hidraw's HIDIOCGFEATURE and HIDIOCSFEATURE.
-
-**Step 5.3.** Record: it calls the six `handle_lamp_*` handlers and
-nothing else.
-
-**Step 5.4.** Record: the call chain is `ioctl(HIDIOCGFEATURE)` →
-`hidraw_get_report` → `__hid_hw_raw_request` → `tux_ll_raw_request` →
-`copy_to_user`. Any process that can open `/dev/hidraw*` can trigger it:
-root by default, or users granted uaccess by RGB-tool udev rules.
-
-**Step 5.5.** Record: usbhid and i2c-hid already write the report ID
-into byte 0. This driver was the outlier.
-
-## Phase 6: Local tree
-
-**Step 6.1.** Record: this tree is v7.3.6, and the code that leaves
-`buf[0]` unset is present at wmi_ab.c:766-814.
-
-**Step 6.2.** Record: the patch applies cleanly (verified).
-
-**Step 6.3.** Record: no other fix for this is in the tree.
+- **6.1:** The driver and the PASS3-only check are present at
+  `drivers/mfd/max77705.c:108`.
+- **6.2:** `git format-patch -1 42a947779e7d0 | git apply --check`
+  passes, so it applies cleanly.
+- **6.3:** No earlier version of this change is in the tree.
+- **In-tree device trees:** The only one using `maxim,max77705` is
+  `sdm845-samsung-starqltechn` (Galaxy S9, PASS3). There is no Exynos
+  9820 (S10) DT in this tree, and the S22 DT (`sm8450-samsung-r0q.dts`)
+  has no max77705 node. So PASS2 users here run out-of-tree DTs, as
+  postmarketOS-style ports do.
 
 ## Phase 7: Subsystem
 
-**Step 7.1.** Record: platform/x86 driver for TUXEDO Sirius 16 (NB04)
-laptops. Criticality is PERIPHERAL.
-
-**Step 7.2.** Record: the driver is young, about three releases old, and
-only now getting fixes from its vendor.
+MFD driver for a PMIC used in Samsung phones. Peripheral, with modest
+churn.
 
 ## Phase 8: Impact and risk
 
-- **Who is affected (8.1):** owners of TUXEDO NB04 laptops who use
-  userspace lighting tools through hidraw.
-- **Trigger (8.2):** every GET_FEATURE request. It is deterministic, not
-  a race.
-- **Failure mode (8.3):** userspace gets a wrong or garbage report ID
-  and tools that check it reject the report, which is a functional bug.
-  On top of that, one uninitialized heap byte leaks to a privileged or
-  uaccess user. Severity is MEDIUM, as a functional break of the
-  documented ABI plus a minor infoleak.
-- **Benefit/risk (8.4):** benefit is moderate, risk is very low
-  (mechanical, about 20 lines, one driver).
+- **Affected:** Owners of PASS2 MAX77705 phones (S10 family, S22).
+- **Without the patch:** Probe fails with "Rev.0x2 is not tested", so
+  there is no charging control, fuel gauge, haptics or LEDs.
+- **Risk:** Very low. One condition; nothing changes for PASS3 or any
+  other revision.
+- **Benefit:** Moderate for that user group.
 
 ## Phase 9: Synthesis
 
-**For backporting:**
-- It fixes a real violation of the documented hidraw ABI, and the
-  vendor's own tooling ran into it.
-- It closes a 1-byte uninitialized-memory copy to userspace.
-- The change is tiny and obviously correct.
-- Two people reviewed it, including the maintainer who applied it.
-- It applies cleanly to v7.3.6.
-- The buggy code (v6.16) is in this tree, and a sibling fix from the
-  same series already went into 7.3.y.
+**For:**
+- A one-line allow-list addition, the same kind of change as a device
+  ID.
+- The maintainer shaped and applied it.
+- It was tested on real hardware by two independent people on three
+  phone models.
+- It applies cleanly and does not change behavior on existing supported
+  hardware.
 
-**Against backporting:**
-- The author called it "not strictly necessary".
-- It is peripheral hardware, and the infoleak is a single byte reachable
-  only by privileged or uaccess users.
+**Against:**
+- It fixes no crash or data corruption.
+- No in-tree DT in 7.3.y uses PASS2 hardware, so only out-of-tree DT
+  users benefit.
 
 **Stable rules checklist:**
-1. Obviously correct: PASS.
-2. Real bug: PASS (ABI violation plus uninitialized byte).
-3. Important: PASS, marginal (infoleak plus broken userspace
-   interaction).
-4. Small: PASS.
-5. No new features: PASS.
-6. Applies: PASS.
 
-**Exception category:** none applies.
+| # | Criterion | Result |
+|---|---|---|
+| 1 | Obviously correct and tested | PASS (trivial condition; hardware
+tests in cover letter) |
+| 2 | Real issue for users | PASS (driver refuses real hardware) |
+| 3 | Important issue | Hardware enablement of an existing driver, not a
+crash; covered by the device-ID exception |
+| 4 | Small and contained | PASS (1 line) |
+| 5 | No new features or APIs | PASS (no new API; uses the existing
+enum) |
+| 6 | Applies to this tree | PASS (`git apply --check` clean) |
+
+**Exception category:** Device ID / hardware revision support for an
+existing driver.
 
 ## Verification
-- [Phase 1] Read the commit message. Its tags are two Reviewed-by, Link,
-  and Signed-off-by, with no Fixes: or Reported-by.
-- [Phase 2] Read `hidraw_get_report()` at hidraw.c:191-262. It uses
-  `kmalloc()`, sends a local report number, and does `copy_to_user` of
-  `buf`, so `buf[0]` is never set by the core.
-- [Phase 2] Read the GET handlers at wmi_ab.c:475-577. Every field
-  except the `const report_id` is written, so the leak is exactly byte
-  0.
-- [Phase 2] Read Documentation/hid/hidraw.rst:121-129. The returned
-  buffer must contain the report number in byte 0. Report IDs are
-  0x01-0x06 (wmi_ab.c:24-29).
-- [Phase 2] usbhid's `hid-core.c:892` sets `buf[0] = report_number`,
-  which matches the ABI.
-- [Phase 3] `git blame`: all of `tux_ll_raw_request` comes from
-  cfd84b3f419bf (v6.16). `git describe --contains` gives platform-
-  drivers-x86-v6.16-1~36.
-- [Phase 3] `git log v7.3..origin/master`: the upstream commit is
-  b6bdd22c3b92a. 8c3b84ec05456, the backport of series patch
-  5c9c54dfa28c9, is already in this tree.
-- [Phase 3] `git apply --check` of b6bdd22c3b92a on v7.3.6 succeeds with
-  no prerequisites.
-- [Phase 4] `b4 dig -a` found revisions v1, v2, and v4, and the applied
-  version is v5. `b4 dig -m` saved the thread: no objections to this
-  patch, and the only Cc: stable in the series is on the LED-map patch.
-- [Phase 5] The function is reached only through `.raw_request`, from
-  the hidraw ioctls.
-- UNVERIFIED: whether the stable list has discussed this patch (the lore
-  query timed out).
-- UNVERIFIED: which specific userspace tools broke (the cover letter
-  doesn't name them).
+
+- [Phase 1] Read the full upstream commit 42a947779e7d0: the tags are as
+  listed above.
+- [Phase 2] Read the probe code in this tree. `MAX77705_PASS2` exists in
+  the private header; the only change is the condition at
+  `drivers/mfd/max77705.c:108`.
+- [Phase 3] `git describe --contains c8d50f029748b` puts the driver in
+  the v6.15 merge window. `git log` shows no conflicting changes to the
+  check in this tree.
+- [Phase 4] `b4 dig -a` found three postings. I downloaded all threads
+  with `b4 mbox` and read Lee's objections (PASS4 future-proofing,
+  bitmask, real name) and his "Applied" reply on v2. Sashiko found no
+  issues on either version.
+- [Phase 5] `git grep MAX77705_PASS\|pmic_rev` shows the only use of the
+  revision is in the probe function.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check`
+  succeeds. `git grep maxim,max77705 arch/` finds only starqltechn.
+  There is no Exynos 9820 DT, and r0q has no max77705 node.
+- UNVERIFIED: whether this was already discussed on the stable list (the
+  `lei` searches returned no results).
+- UNVERIFIED: which PASS revision is in every S9 unit. The driver was
+  originally developed on PASS3 hardware.
 
 **YES**
 
- drivers/platform/x86/tuxedo/nb04/wmi_ab.c | 26 +++++++++++++++++------
- 1 file changed, 19 insertions(+), 7 deletions(-)
+ drivers/mfd/max77705.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/platform/x86/tuxedo/nb04/wmi_ab.c b/drivers/platform/x86/tuxedo/nb04/wmi_ab.c
-index 38a719381fdc5..5ef5d34789e8c 100644
---- a/drivers/platform/x86/tuxedo/nb04/wmi_ab.c
-+++ b/drivers/platform/x86/tuxedo/nb04/wmi_ab.c
-@@ -766,6 +766,8 @@ static int handle_lamp_array_control_report(struct hid_device *hdev __always_unu
- static int tux_ll_raw_request(struct hid_device *hdev, u8 reportnum, u8 *buf,
- 			      size_t len, unsigned char rtype, int reqtype)
- {
-+	int ret = -EINVAL;
-+
- 	if (rtype != HID_FEATURE_REPORT)
- 		return -EINVAL;
+diff --git a/drivers/mfd/max77705.c b/drivers/mfd/max77705.c
+index e98c76d6b6990..2e9b81f264145 100644
+--- a/drivers/mfd/max77705.c
++++ b/drivers/mfd/max77705.c
+@@ -105,7 +105,7 @@ static int max77705_i2c_probe(struct i2c_client *i2c)
+ 		return -ENODEV;
  
-@@ -775,13 +777,15 @@ static int tux_ll_raw_request(struct hid_device *hdev, u8 reportnum, u8 *buf,
- 		case LAMP_ARRAY_ATTRIBUTES_REPORT_ID:
- 			if (len != sizeof(struct lamp_array_attributes_report_t))
- 				return -EINVAL;
--			return handle_lamp_array_attributes_report(hdev,
-+			ret = handle_lamp_array_attributes_report(hdev,
- 				(struct lamp_array_attributes_report_t *)buf);
-+			break;
- 		case LAMP_ATTRIBUTES_RESPONSE_REPORT_ID:
- 			if (len != sizeof(struct lamp_attributes_response_report_t))
- 				return -EINVAL;
--			return handle_lamp_attributes_response_report(hdev,
-+			ret = handle_lamp_attributes_response_report(hdev,
- 				(struct lamp_attributes_response_report_t *)buf);
-+			break;
- 		}
- 		break;
- 	case HID_REQ_SET_REPORT:
-@@ -789,28 +793,36 @@ static int tux_ll_raw_request(struct hid_device *hdev, u8 reportnum, u8 *buf,
- 		case LAMP_ATTRIBUTES_REQUEST_REPORT_ID:
- 			if (len != sizeof(struct lamp_attributes_request_report_t))
- 				return -EINVAL;
--			return handle_lamp_attributes_request_report(hdev,
-+			ret = handle_lamp_attributes_request_report(hdev,
- 				(struct lamp_attributes_request_report_t *)buf);
-+			break;
- 		case LAMP_MULTI_UPDATE_REPORT_ID:
- 			if (len != sizeof(struct lamp_multi_update_report_t))
- 				return -EINVAL;
--			return handle_lamp_multi_update_report(hdev,
-+			ret = handle_lamp_multi_update_report(hdev,
- 				(struct lamp_multi_update_report_t *)buf);
-+			break;
- 		case LAMP_RANGE_UPDATE_REPORT_ID:
- 			if (len != sizeof(struct lamp_range_update_report_t))
- 				return -EINVAL;
--			return handle_lamp_range_update_report(hdev,
-+			ret = handle_lamp_range_update_report(hdev,
- 				(struct lamp_range_update_report_t *)buf);
-+			break;
- 		case LAMP_ARRAY_CONTROL_REPORT_ID:
- 			if (len != sizeof(struct lamp_array_control_report_t))
- 				return -EINVAL;
--			return handle_lamp_array_control_report(hdev,
-+			ret = handle_lamp_array_control_report(hdev,
- 				(struct lamp_array_control_report_t *)buf);
-+			break;
- 		}
- 		break;
- 	}
+ 	pmic_rev = pmic_rev_value & MAX77705_REVISION_MASK;
+-	if (pmic_rev != MAX77705_PASS3)
++	if (pmic_rev != MAX77705_PASS2 && pmic_rev != MAX77705_PASS3)
+ 		return dev_err_probe(dev, -ENODEV, "Rev.0x%x is not tested\n", pmic_rev);
  
--	return -EINVAL;
-+	/* Set report number on success */
-+	if (ret > 0)
-+		buf[0] = reportnum;
-+
-+	return ret;
- }
- 
- static const struct hid_ll_driver tux_ll_driver = {
+ 	/* Active Discharge Enable */
 -- 
 2.53.0
 
