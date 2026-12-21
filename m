@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874308;
-	b=x/E40cSgklz+mec7cvRTmEJFi178qB9ekDgS6gSru+FMhO8X9tZdeCo9wNVl8ZW42nEo
-	 ABuHryJS8j/clprcxKISUHcDYVfm+/lxPFmI+4xG4ik5REiZJglTcftRZlJcmq3bOKosF
-	 X4XCpSFxVhP3f64isafr8ciBa68RrjTFGTz9VxtBwgoR7+kD4q8vqA435gnQz62qKjZ1o
-	 XyC5BnqZzbl9EddaESBwlBB4coN3n700n8so91DCX+lx8TaSBqPaxBB4d0xDJTW3GGEUx
-	 kaLq8EAq4cJMPuf0W+QZpKUUTtXdxSHYJ/1L9IP3PmW05oXP64WoVkMPE5dg+DmezbQ==
+	t=1797874310;
+	b=sNC3jDLKqhgqtFxWcIlFqyrGp2fvHtfT2g7wNsmZqIr/0C3PHVEZi5+dLM4DTFkSsi3f
+	 AmNH7/g+rcTurNCCgXCHRyR1kxEMhRPN3d9pZOaCMoMaI4ICkAoYfj3LTJRvqZr8nKVRr
+	 GursFC4aXuZVm+sTMhtLaZIGmPUZgg5J5NEf9z28p68Jfw2f9T0ZCwGpMawvOIL/eMNY1
+	 kGodDIu3ZMs+z22XE23S+e8UgUWcasGgG/FmiDt57cKE5Gh7MzNcVGZIUv4ZoWzEh4XMA
+	 rwRG3RrZ0ytqcVCHmZZ5rT6QRSAL28W1FLzne8hjwYMXHMfgwbLgVSsFtCorfQAYXQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874308;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874310;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=5x2KHL6SJ5AfZ8SbsD9O1EBwwub7cpdpPA0d1DD2Aao=;
-	b=OZUzaIC8mqIcyLd6sBsz4DRhWq20905o73HWso3JNndJ8nIt3zNBkxIX/NAeXDHvAlbi
-	 ar4yw9QPfp2p5OmUFZsG/Zhae3RW/6geDmzUQEM2uYwtajosPKFOW6PaKzB4ukZctB5I/
-	 /VAQdWpM3MV2Ov8otHN3DMaK+mcpwr9MUZoTLq5SUt7lm7m6u0qj5qPelzkFKjBWyMFS7
-	 nQJYGJyDyHTXQYkgUf5cPdi8/WpuMyaPsDinNOHOpd7rQn3rXe44kg+sZ0waEpxg8+mA3
-	 MRa2mbIR5CgFiULaRIGI6OI3i/AkWN/+8jscVwYln/sOD5LMqvbA83aXp0TmEP5Xjlw==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=XqZm1rurjw6V3l0wNJA48HvoLgsxCK7v44dTlZTY9pM=;
+	b=CqpA03qPqwpf5UdS2vGndoLhsbuPCWXFEx/DLoxEY5YVwgYKHWi04nhT9UDh5HFp8Ifv
+	 DopbBudHl7RJaq8QlSHkjx90Wj2ro7ZNit89gm+3v53HvndVvbTR+56Dy1DA+dLht87xT
+	 Zjr643opLmNVBda+dexedOLZdjPNkW4xP0GPqSLFKMGcJyoisxgsTv+Lm819KdGxtjE7y
+	 kj1LiSlv7baFb463CZPzB9xV1cpVSlAVzCY+VtjhNzewHk3pkFjJWmQUyikX3arRrj5G4
+	 GrizOyO1Ojuy5ldUIIOE51jJcll7amwUbTItmfsQAeZU61dryUeK7VVdEFuRCpRUzRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMT8CmhR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QbhFkaiW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3455B606E10F;
-	Mon, 21 Dec 2026 17:31:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFC8A606E116;
+	Mon, 21 Dec 2026 17:31:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMT8CmhR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8E0A1F000D9;
-	Mon, 21 Dec 2026 17:31:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QbhFkaiW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ADCC1F000D9;
+	Mon, 21 Dec 2026 17:31:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874307;
-	bh=5x2KHL6SJ5AfZ8SbsD9O1EBwwub7cpdpPA0d1DD2Aao=;
+	s=k20260515; t=1797874309;
+	bh=XqZm1rurjw6V3l0wNJA48HvoLgsxCK7v44dTlZTY9pM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jMT8CmhRtJXbeiZInvKUqjM12cKCnHghN6TUc2WKOxOSFfLipNql6JKa2d3WKIZRx
-	 e33zIA5PKgayUnwdJcKfymMeXScjA/brCLy+jModhjo098NhJq8tFnbRh5kSxw/kXX
-	 uF9EYWATq74YivWpCXmU3oFuE8EqhWC4QjF0ewoXdK/vPnpPfoAdsxiFEzv/SX0T0Q
-	 hdMhBcJH4zEykynRz0CjwL+gxJ2GSJwf11wW1KYydyCXOS0Mk/4LzeX9ejUfnW+lkI
-	 lj7UVhxa1sN72VuEKLCxWrTcHnnYpzQew0hvxsc65juXPrG/BGol5uuBqggx1C8xZP
-	 UpyLDT6qtpwuQ==
+	b=QbhFkaiWyuyCEtOCrIohQ6zXREez5tEW7XKfOCU9O9OeCVqMKSiuiFBRolTgNcwLg
+	 MMifzpdX4r+1I/bwcQ7tSpZoVmbeGweJ6TD/Xo1ulRfbEvjbzWs+kzpt3mRwqUNv7q
+	 7EBfH9AOcCQFZQichCfwiQi5iLCbPC8glffLGHSg56Z10hB1wZ3lwMYh2ncNI+bWqY
+	 PonyvDgyqDuwDMOshCDksOxWLhWRiyJk7Q08QPmpjOVxTAKHz8BHOxV5xiEx5Jw0sW
+	 qkcMHZZ0LgnSIyfn3+4LdRN02GW1uEaYghRXdoc4ZujX/MZ+F2WXxg8K0sm1WNAGQz
+	 WutqlB+9ct+Fg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Golla Nagendra <nagendra.golla@amd.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: Nigel Kirkland <nkirkland2304@gmail.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	michal.simek@xilinx.com,
-	dmaengine@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
+	james.smart@broadcom.com,
+	dick.kennedy@broadcom.com,
+	jejb@linux.ibm.com,
+	martin.petersen@oracle.com,
+	linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] dmaengine: zynqmp_dma: Fix stale kerneldoc comments
-Date: Mon, 21 Dec 2026 11:58:27 -0500
-Message-ID: <20261221171316.1184659-592-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] scsi: lpfc: Check fc4_xpt_flags before decrementing ndlp kref on FDISC error
+Date: Mon, 21 Dec 2026 11:58:28 -0500
+Message-ID: <20261221171316.1184659-593-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,350 +70,352 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Golla Nagendra <nagendra.golla@amd.com>
+From: Nigel Kirkland <nkirkland2304@gmail.com>
 
-[ Upstream commit 67bb1c0e00cfd6988bad3c29491b753945431e8a ]
+[ Upstream commit 57b0a51937ef4a94cb6c86d42136d122be841694 ]
 
-Correct kerneldoc comments that no longer matched the code.
+The current initial kref count drop logic for an ndlp that fails FDISC
+assumes that the ndlp has never registered with transport layer and thus
+the lpfc_dev_loss_tmo_callbk never called.  However, a failed FDISC can
+occur after a successful transport layer registration too.  So,
+lpfc_dev_loss_tmo_callbk can occur and there is a potential
+use-after-free on the ndlp.
 
-Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20260814045616.1661199-5-nagendra.golla@amd.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Check ndlp->fc4_xpt_flags if previously registered with an upper layer
+transport and check ndlp->nlp_flags if there is a LPFC_EVT_DEV_LOSS work
+pending.  If not previously registered nor LPFC_EVT_DEV_LOSS work pending,
+then set the NLP_DROPPED flag as before and decrement the initial kref on
+FDISC error.  However, if ndlp has been previously registered, then let the
+pre-existing logic for each transport's respective dev_loss_tmo_callbk
+perform the initial kref decrement.
+
+Signed-off-by: Nigel Kirkland <nkirkland2304@gmail.com>
+Link: https://patch.msgid.link/20261013001648.62289-5-nkirkland2304@gmail.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `67bb1c0e00cf` to the checked-out **v7.3.6** tree under the
-documentation-fix exception. Its generated kernel-doc tells readers that
-runtime resume puts the device into low power and always succeeds. The
-local implementation enables two clocks and can return an error from
-either operation. The patch corrects that contract and the description
-of descriptor recycling. It applies cleanly, and I verified the
-corrected text with the local kernel-doc tool.
+# scsi: lpfc: Check fc4_xpt_flags before decrementing ndlp kref on FDISC
+error
 
-### Phase 1 — Commit message
+The local tree is v7.3.6. Upstream commit: 57b0a51937ef4, patch 4/8 of
+the "lpfc: Update lpfc to revision 15.0.0.1" v6 series, currently in
+linux-next.
 
-| Step | Record: finding |
-|---|---|
-| 1.1 Subject | `dmaengine: zynqmp_dma:` is the subsystem prefix. The
-verb is “Fix.” The stated intent is to bring stale kernel-doc into
-agreement with the driver. |
-| 1.2 Tags | `Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>` ·
-`Reviewed-by: Frank Li <Frank.Li@nxp.com>` · `Link:` to the [original su
-bmission](https://patch.msgid.link/20260814045616.1661199-5-
-nagendra.golla@amd.com) · `Signed-off-by: Vinod Koul
-<vkoul@kernel.org>`. These are all four trailers. |
-| 1.3 Body | The author identifies a mismatch between comments and code.
-The message gives no affected version, reporter, runtime symptom, trace,
-or reproduction procedure. |
-| 1.4 Hidden fix | The diff confirms the stated purpose. Every changed
-line is a comment or a blank line. |
+## Phase 1: Commit message forensics
 
-### Phase 2 — Diff analysis
+**Step 1.1, subject**
+- Record: Subsystem is `scsi: lpfc:`. The verb is "Check" (a missing
+  check is being added). The claimed intent is to stop the FDISC failure
+  path from dropping the ndlp's initial kref when the transport's
+  dev_loss callback will drop it.
 
-| Step | Record: finding |
-|---|---|
-| 2.1 Inventory | One file, `drivers/dma/xilinx/zynqmp_dma.c`, with 6
-insertions and 7 deletions across five hunks. Four hunks edit kernel-doc
-and one removes a blank line. |
-| 2.2 Hunk behavior | **1.** Normalizes the `@idle` field markup and
-removes trailing punctuation. **2.** Describes
-`zynqmp_dma_free_descriptor()` as returning a descriptor to the free
-pool. **3.** Removes a blank line before
-`zynqmp_dma_chan_desc_cleanup()`. **4.** Specifies that
-`zynqmp_dma_chan_probe()` returns zero or a negative error. **5.**
-Corrects the operation, clock effect, and return contract of
-`zynqmp_dma_runtime_resume()`. |
-| 2.3 Mechanism | Two descriptions give materially wrong guidance. The
-descriptor helper moves the parent and its children onto `free_list` and
-increments `desc_free_cnt`. Runtime resume enables the main and APB
-clocks, propagates either enable error, and disables the main clock if
-APB enable fails. [Descriptor helper](/home/sasha/linux-
-cve/drivers/dma/xilinx/zynqmp_dma.c:442) · [Runtime
-resume](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:1051) |
-| 2.4 Quality | The new descriptions agree with the local function
-bodies. Both source versions passed `scripts/kernel-doc -Wall -Werror`.
-Comparing the rendered output showed exactly the intended text
-corrections. This establishes a documentation benefit without claiming a
-build failure. |
+**Step 1.2, tags**
+- Record: Signed-off-by Nigel Kirkland (author) and Martin K. Petersen
+  (SCSI maintainer). There is a Link: to patch.msgid.link
+  20261013001648.62289-5.
+- Record: There is no Fixes:, no Reported-by:, no Tested-by: and no Cc:
+  stable.
 
-### Phase 3 — Git history
+**Step 1.3, body**
+- Record: The current code assumes an ndlp that fails FDISC was never
+  registered with the FC transport. That is wrong: FDISC can fail after
+  a successful registration earlier on.
+- Record: In that case `lpfc_dev_loss_tmo_callbk` can still run after
+  the initial ref has been dropped. The failure mode is a use-after-free
+  of the ndlp.
+- Record: No kernel versions are named.
 
-| Step | Record: finding |
-|---|---|
-| 3.1 Blame | `b0cc417c163719` introduced the driver, including the
-descriptor, `idle`, and probe wording, first released in v4.8.
-`64c6f7da8c2cab` introduced runtime PM with the incorrect resume
-description, first released in v4.16. Both are ancestors of local
-`HEAD`. |
-| 3.2 Fixes target | There is no `Fixes:` trailer to follow. Blame
-identified the origins independently. |
-| 3.3 File history | Local history includes PM rollback
-(`1af5e66d6bb2`), descriptor-allocation cleanup (`dd0d85dfcf77`), and
-probe/remove error handling (`c91df62a47c8`). The candidate was a
-separate documentation patch in the same upstream series. |
-| 3.4 Author | Golla Nagendra also authored those three driver fixes and
-the earlier `zynqmp_dma_remove()` documentation correction,
-`f7e89cba18a1`. Local `MAINTAINERS` names Vinod Koul as DMAengine
-maintainer and Frank Li as reviewer. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:7700) |
-| 3.5 Prerequisites | The candidate introduces no symbol or API and
-names no prerequisite. All documented operations exist locally. The
-unmodified patch passes the local application check. |
+**Step 1.4, hidden fix?**
+- Record: Not hidden. The message names the use-after-free directly.
 
-### Phase 4 — Mailing-list research
+## Phase 2: Diff analysis
 
-| Step | Record: finding |
-|---|---|
-| 4.1 Submission and review | `b4 dig` found v1 patch 3/6 and v2 patch
-4/8. Both submissions and the commit have the same Git patch ID. Frank
-Li reviewed v1. The automated replies raised possible pre-existing
-issues in cleanup and PM code. Those reports are unverified here and do
-not describe effects of the comment edits. I found no objection to the
-wording or stable nomination in the retrieved discussion. [Frank Li’s
-review](https://lore.kernel.org/r/anStE5woQ3UWc08k@SMW015318) · [V2
-submission](https://lists.openwall.net/linux-kernel/2026/08/14/259) |
-| 4.2 Recipients | `b4 dig -w` identified Vinod Koul, Frank Li, and
-Michal Simek as recipients, along with the DMAengine, ARM kernel, and
-Linux kernel lists, AMD’s Git address, and the author. [Submission
-headers](https://lists.openwall.net/linux-kernel/2026/08/14/259) |
-| 4.3 Bug report | The commit link identifies the patch submission. It
-gives no independent user report, affected-user count, or runtime
-failure attributable to these comments. [Original
-submission](https://lists.openwall.net/linux-kernel/2026/08/14/259) |
-| 4.4 Series | The cover letter identifies patch 4 as the kernel-doc
-correction and describes the allocation, probe, and transfer fixes
-separately. Vinod Koul acknowledged the series. [Cover
-letter](https://lists.openwall.net/linux-kernel/2026/08/14/253) ·
-[Maintainer reply](https://lists.infradead.org/pipermail/linux-arm-
-kernel/2026-September/1168245.html) |
-| 4.5 Stable discussion | The retrieved review and indexed search
-yielded no stable-specific rationale for or against this change. Direct
-stable-archive queries failed, so the wider archive history is
-**unverified** and carries no weight in the verdict. |
+**Step 2.1, inventory**
+- Record: One file, `drivers/scsi/lpfc/lpfc_els.c`, +21/-5, all in
+  `lpfc_cmpl_els_fdisc()`. This is a surgical fix to a single function.
 
-### Phase 5 — Code semantics
+**Step 2.2, flow change**
+- Record: Before the change, on final FDISC failure the code ran
+  `test_and_set_bit(NLP_DROPPED)` and then `lpfc_nlp_put()`
+  unconditionally.
+- Record: After the change, it takes `ndlp->lock` and drops the ref only
+  when all three hold:
+  - neither `SCSI_XPT_REGD` nor `NVME_XPT_REGD` is set;
+  - `NLP_IN_DEV_LOSS` is clear;
+  - `NLP_DROPPED` was not already set.
+- Record: Otherwise the drop is left to the dev_loss path. The 0126
+  warning message also gains more fields; that part is log-only.
 
-| Step | Record: finding |
-|---|---|
-| 5.1 Symbols | The documented symbols are `struct zynqmp_dma_chan`,
-`zynqmp_dma_free_descriptor()`, `zynqmp_dma_chan_probe()`, and
-`zynqmp_dma_runtime_resume()`. The blank-line edit falls between
-`zynqmp_dma_start_transfer()` and `zynqmp_dma_chan_desc_cleanup()`. |
-| 5.2 Callers | `zynqmp_dma_free_desc_list()` and
-`zynqmp_dma_chan_desc_cleanup()` call the descriptor helper. Platform
-probe calls channel probe. Runtime resume is registered in `dev_pm_ops`
-and is also called directly by probe when runtime PM is disabled.
-[Descriptor callers](/home/sasha/linux-
-cve/drivers/dma/xilinx/zynqmp_dma.c:466) · [Completion
-cleanup](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:643) ·
-[PM registration](/home/sasha/linux-
-cve/drivers/dma/xilinx/zynqmp_dma.c:1072) · [Probe
-calls](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:1134) |
-| 5.3 Callees | `list_move_tail()` implements descriptor recycling.
-Channel probe can return `-ENOMEM`, `-EINVAL`, or a propagated resource,
-property, or IRQ error before its final `return 0`. Runtime resume
-checks both `clk_prepare_enable()` calls. [Channel
-probe](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:913) |
-| 5.4 Reachability | A completion IRQ schedules the tasklet, which calls
-descriptor cleanup and reaches the recycling helper. Device binding and
-power management reach the other documented functions. The documentation
-defect itself is observable by rendering the file, without hardware,
-privileges, or a timing condition. [IRQ handler](/home/sasha/linux-
-cve/drivers/dma/xilinx/zynqmp_dma.c:737) · [Tasklet](/home/sasha/linux-
-cve/drivers/dma/xilinx/zynqmp_dma.c:776) |
-| 5.5 Similar patterns | The old descriptor summary also appears on
-`zynqmp_dma_issue_pending()`, which actually starts pending work. The
-old resume description duplicates the adjacent runtime-suspend
-description, where disabling clocks and returning zero accurately
-describe the implementation. [Issue pending](/home/sasha/linux-
-cve/drivers/dma/xilinx/zynqmp_dma.c:667) · [Runtime
-suspend](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:1027) |
+**Step 2.3, mechanism**
+- Record: This is a refcount bug that leads to a use-after-free. I
+  traced it in the local code:
+  - `lpfc_register_remote_port()` stores `rdata->pnode =
+    lpfc_nlp_get(ndlp)`. Fabric nodes pass `lpfc_valid_xpt_node()` via
+    `NLP_FABRIC`, so they do register.
+  - `lpfc_unregister_remote_port()` calls `fc_remote_port_delete()` and
+    then `lpfc_nlp_put()` straight away. It leaves `SCSI_XPT_REGD` set
+    and `rdata->pnode` pointing at the ndlp. The flag is only cleared
+    later, in `lpfc_dev_loss_tmo_callbk()`.
+  - If FDISC then fails, the current code drops the initial ref, and the
+    ndlp can be freed once the ELS command ref is released.
+  - When dev_loss_tmo fires, `lpfc_dev_loss_tmo_callbk()` dereferences
+    `rdata->pnode`, which now points at freed memory.
+- Record: With the fix, `SCSI_XPT_REGD` still being set (or
+  `NLP_IN_DEV_LOSS` being set) defers the drop.
+  `lpfc_dev_loss_tmo_handler()`'s Fabric branch then drops it under the
+  same `NLP_DROPPED` guard.
 
-### Phase 6 — Local applicability
+**Step 2.4, quality**
+- Record: The fix is small and leans on existing state flags and an
+  existing lock. `ndlp->lock` is already taken around `fc4_xpt_flags` in
+  the dev_loss callback, and the new code calls `lpfc_nlp_put()` after
+  unlocking.
+- Record: The worst case is a leak rather than a crash: if no dev_loss
+  callback ever arrived, the ndlp would linger until vport teardown.
+  That was the behaviour before b5bf6d681fce69.
 
-| Step | Record: finding |
-|---|---|
-| 6.1 Presence | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The Makefile confirms 7.3.6. All four original comment
-blocks and the extra blank line are present in that revision. |
-| 6.2 Backport difficulty | **Clean apply.** The sole difference in this
-file between the candidate’s parent and local `HEAD` is an unrelated
-label deletion in `zynqmp_dma_probe()`. `git apply --check --verbose`
-passed, and the patch applied to a temporary copy of the local source. |
-| 6.3 Equivalent fix | Local history includes earlier kernel-doc fixes
-for removal and the tasklet. Direct inspection and the pre-patch
-rendering establish that these specific descriptions still need
-correction. |
+## Phase 3: Git history
 
-### Phase 7 — Subsystem context
+**Step 3.1, blame**
+- Record: The unconditional drop came from b5bf6d681fce69, "scsi: lpfc:
+  Decrement ndlp kref after FDISC retries exhausted" (Justin Tee, Sep
+  2025, merged for v6.18). It is present in v7.3.6.
 
-| Step | Record: finding |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. Its scope is the
-Xilinx ZynqMP DMA driver, built under `CONFIG_XILINX_ZYNQMP_DMA`. The
-affected audience is readers of that driver’s documentation.
-[Kconfig](/home/sasha/linux-cve/drivers/dma/Kconfig:720) · [Build
-rule](/home/sasha/linux-cve/drivers/dma/xilinx/Makefile:4) |
-| 7.2 Activity | The latest 20 local commits under `drivers/dma/xilinx/`
-include descriptor, IRQ, probe, and PM work. The misleading descriptions
-predate that recent maintenance, as the line blame confirms. |
+**Step 3.2, Fixes target**
+- Record: There is no Fixes: tag. The effective culprit is
+  b5bf6d681fce69, an ancestor of HEAD, so this is a regression fix for a
+  regression that exists in this tree.
 
-### Phase 8 — Impact and risk
+**Step 3.3, file history**
+- Record: The commit is part of an 8-patch series. Patches 1 to 3
+  (aef36d2e16f49, 86866706d0a9b, e7e065ec672af) touch `lpfc_ct.c`,
+  `lpfc_nportdisc.c` and `lpfc_sli.c`. None of them touches this hunk.
 
-| Step | Record: finding |
-|---|---|
-| 8.1 Population | Developers and maintainers consulting this driver’s
-source or generated kernel-doc, particularly when investigating
-descriptor reuse or clock-enable failures. |
-| 8.2 Trigger | Reading or rendering the affected documentation exposes
-the incorrect statements deterministically. Runtime frequency and
-unprivileged syscall reachability do not apply to a documentation
-defect. |
-| 8.3 Severity | **LOW.** The observable failure is incorrect technical
-guidance. The patch changes no executable statement. |
-| 8.4 Trade-off | The benefit is modest and directly demonstrated in the
-rendered output. Runtime regression risk is negligible, and the clean
-application requires no backport adjustment. |
+**Step 3.4, author**
+- Record: Nigel Kirkland posted the lpfc 15.0.0.1 update series, the
+  vendor driver update that normally comes from the Broadcom lpfc team.
+  Martin Petersen applied it.
 
-### Phase 9 — Synthesis
+**Step 3.5, dependencies**
+- Record: None. `lpfc_els.c` is identical between upstream
+  57b0a51937ef4~1 and v7.3.6, and `git apply --check` succeeds. It
+  stands alone.
 
-**9.1 Record:** The evidence for backporting is the incorrect local
-documentation, the verified replacement text, subsystem review, and
-clean application. The limiting consideration is severity: this corrects
-a driver reference and provides no crash, security, or runtime fix.
-Wider stable-list discussion remains unverified.
+## Phase 4: Mailing list
 
-**9.2 Record:** Applying the requested stable criteria gives the
-following results.
+**Step 4.1, the thread**
+- Record: The series went through v5 (Sep 28) and then v6 (Oct 12); the
+  committed version is v6.
+- Record: On v5, the Sashiko bot flagged a lockless check-then-use race
+  between this check and the dev_loss callback. v6 fixed it by adding
+  `ndlp->lock`, and Sashiko raised nothing on patch 4 in v6.
+- Record: In the cover-letter reply the author says the series "contains
+  important fixes that address real world crashes" and has had "many
+  months of extensive testing". No NAKs.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Checked against the
-implementations and rendered before and after with warnings treated as
-errors. |
-| Fixes a real bug affecting users | PASS | The generated reference
-gives readers incorrect descriptor semantics and an incorrect runtime-
-resume contract. |
-| Fixes an important runtime issue | FAIL | Documentation severity is
-low. |
-| Small and contained | PASS | One driver file, 6 insertions and 7
-deletions. |
-| No new features or APIs | PASS | Only kernel-doc and whitespace
-change. |
-| Applies to this tree | PASS | The exact patch passed the dry run and
-applied to a copy of v7.3.6 source. |
+**Step 4.2, reviewers**
+- Record: The SCSI maintainer (mkp) applied it to 7.4/scsi-queue.
 
-**9.3 Record:** The documentation-fix exception specified for this
-review applies. The corrections to descriptor recycling and resume error
-handling establish a concrete benefit beyond the punctuation and
-whitespace edits.
+**Step 4.3, bug report**
+- Record: None is linked.
 
-**9.4 Record:** Include the patch in this tree on that documentation
-merit.
+**Step 4.4, series**
+- Record: The other patches are separate fixes. Patch 8 is only the
+  version bump. No prerequisite.
 
-### Verification
+**Step 4.5, stable list**
+- Record: A lei search found no stable-specific discussion of this
+  commit. The only hits were release announcements.
 
-- **Phase 1.** Located the commit with a subject search restricted to
-  the driver path. Read its subject, body, author, and complete trailers
-  with `git log`.
-- **Phase 2.** Used `git show --numstat --patch`, read all five hunks
-  and their surrounding function bodies, and ran `git diff --check`.
-  Confirmed one file, the 6/7 line counts, and comment-only changes plus
-  one blank line.
-- **Phase 3.** Ran line-range `git blame` against both the candidate
-  parent and `HEAD`. Inspected both originating commits and checked
-  ancestry against `HEAD` and adjacent release tags with `git merge-base
-  --is-ancestor`. File-, function-, and author-scoped history
-  established the related work.
-- **Phase 4.** Ran `b4 dig` in default, revision, recipient, and saved-
-  thread modes. Read the v1 review and v2 thread, checked the public
-  mailing-list copy, and compared both emailed patches with the commit
-  using `git patch-id --stable`. Direct Lore access returned HTTP
-  errors. The saved threads verified the review history. The separate
-  stable-list search remains inconclusive.
-- **Phase 5.** Semcode was unavailable. Used `git grep` and read the
-  driver’s call sites, callback registrations, error returns, list
-  operations, clock calls, and neighboring comments.
-- **Phase 6.** Checked the tag, Makefile, `HEAD` hash, and driver blob.
-  Compared the candidate parent with the local file, ran `git apply
-  --check --verbose`, and applied the patch to a temporary copy. The
-  checkout’s driver file remained unchanged.
-- **Phases 7–8.** Read Kconfig, Kbuild, `MAINTAINERS`, and the last 20
-  commits scoped to the Xilinx DMA directory. Ran `scripts/kernel-doc
-  -Wall -Werror` on both local-source copies. Both exited zero without
-  diagnostics. The output diff verified the corrected `idle`,
-  descriptor, probe, and resume descriptions.
-- **Phase 9.** Compared those findings with the [local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:8) and the documentation exception in the request.
-  Validation covered the changed documentation. No kernel build or
-  hardware test was performed.
+## Phase 5: Semantic analysis
+
+**Step 5.1, functions**
+- Record: Only `lpfc_cmpl_els_fdisc()` is modified.
+
+**Step 5.2, callers**
+- Record: It is the ELS completion handler for FDISC on NPIV vports and
+  runs from the completion path.
+
+**Step 5.3, callees**
+- Record: `lpfc_nlp_put()` and the flag tests.
+
+**Step 5.4, reachability**
+- Record: The path runs when the FDISC for an NPIV vport fails after the
+  vport's Fabric node has been registered with the FC transport and then
+  unregistered. That happens on fabric or link disruption followed by
+  FDISC rejection or retry exhaustion. It is driven by the fabric, not
+  by unprivileged userspace.
+
+**Step 5.5, similar patterns**
+- Record: `lpfc_dev_loss_tmo_callbk()` already guards its initial-ref
+  drop with `fc4_xpt_flags` (the NVME check) plus `NLP_DROPPED`. The fix
+  brings the FDISC path in line with that.
+
+## Phase 6: Local tree
+
+**Step 6.1**
+- Record: The buggy code is present at
+  `drivers/scsi/lpfc/lpfc_els.c:11433-11435`.
+
+**Step 6.2**
+- Record: The patch applies cleanly; the file is byte-identical to the
+  upstream parent.
+
+**Step 6.3**
+- Record: No alternative fix is present here. 07caedc6a3887 (FLOGI
+  `NLP_DROPPED` reuse) is in the tree but deals with a different path.
+
+## Phase 7: Subsystem
+
+**Step 7.1**
+- Record: The lpfc Emulex FC HBA driver. Its importance is high for
+  enterprise and SAN users.
+
+**Step 7.2**
+- Record: The driver is actively maintained. Its kref handling has
+  needed repeated fixes.
+
+## Phase 8: Impact and risk
+
+**Step 8.1, who is affected**
+- Record: lpfc users running NPIV vports.
+
+**Step 8.2, trigger**
+- Record: FDISC failure after an earlier successful registration (fabric
+  disruption, rejection). This is realistic in SAN operations. It is not
+  triggerable from unprivileged userspace.
+
+**Step 8.3, severity**
+- Record: A use-after-free in the FC transport dev_loss callback, which
+  means memory corruption or an oops. HIGH.
+
+**Step 8.4, risk-benefit**
+- Record: The benefit is high (it removes a UAF that b5bf6d681fce69
+  introduced into this tree). The risk is low (one function, about 20
+  lines, uses existing flags and lock). Favourable.
+
+## Phase 9: Synthesis
+
+**Step 9.1, evidence**
+- For:
+  - It fixes a UAF regression from b5bf6d681fce69, which is in v7.3.6.
+  - The mechanism is confirmed in the local code.
+  - The fix is small and local, and the v5 race finding was addressed in
+    v6.
+  - The vendor reports long soak testing.
+  - The SCSI maintainer applied it, and it applies cleanly.
+- Against:
+  - No crash report or reproducer is cited.
+  - The 0126 log message change is extra, though harmless.
+- Unresolved:
+  - I did not reproduce the exact sequence on hardware.
+  - Whether every link-down path for a vport Fabric node runs
+    `lpfc_nlp_unreg_node()` before FDISC was not traced exhaustively.
+
+**Step 9.2, stable rules**
+1. Obviously correct and tested: PASS. The logic is simple and the
+   vendor reports soak testing.
+2. Fixes a real bug: PASS. The UAF path is verified in the code.
+3. Important issue: PASS. A UAF in a storage driver.
+4. Small and contained: PASS. +21/-5 in one function.
+5. No new features or APIs: PASS.
+6. Applies to the local tree: PASS. `git apply --check` succeeds.
+
+**Step 9.3, exception category**
+- Record: None applies.
+
+**Step 9.4, decision**
+- Record: Backport. This is a targeted fix for a use-after-free that a
+  commit already in this tree introduced.
+
+## Verification
+- [Phase 1] `git describe HEAD` gives v7.3.6. The upstream commit was
+  found as 57b0a51937ef4 in linux-next/master.
+- [Phase 2] Read `lpfc_dev_loss_tmo_callbk()`,
+  `lpfc_dev_loss_tmo_handler()` (Fabric branch),
+  `lpfc_register_remote_port()`, `lpfc_unregister_remote_port()`,
+  `lpfc_nlp_unreg_node()` and `lpfc_valid_xpt_node()` in
+  `lpfc_hbadisc.c`. This confirms the transport-ref drop with
+  `SCSI_XPT_REGD` left set and `rdata->pnode` still in place, and the
+  deferred initial-ref drop in the dev_loss handler.
+- [Phase 3] `git blame` puts lines 11433-11435 at b5bf6d681fce69. `git
+  describe --contains` places it in the v6.18 merge window, and it is an
+  ancestor of HEAD.
+- [Phase 3] The sibling patches touch other files. `git diff
+  57b0a51937ef4~1 HEAD -- lpfc/` shows no difference in `lpfc_els.c`.
+- [Phase 4] `b4 dig -a` found v5 (2026-09-28) and v6 (2026-10-12). The
+  v6 mbox has the cover letter, the author's replies to Sashiko and
+  mkp's "Applied to 7.4/scsi-queue". The v5 mbox has the Sashiko lock-
+  race comment on patch 04/10, which v6 fixed with `ndlp->lock`.
+- [Phase 4] The lei stable search found no discussion of this commit.
+- [Phase 6] `git apply --check` on the format-patch succeeded (rc=0).
+- [Phase 6] Searched linux-next for follow-ups to 57b0a51937ef4: none.
+- UNVERIFIED: the bug was not reproduced at runtime, and no real-world
+  report of this specific UAF is cited.
 
 **YES**
 
- drivers/dma/xilinx/zynqmp_dma.c | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ drivers/scsi/lpfc/lpfc_els.c | 26 +++++++++++++++++++++-----
+ 1 file changed, 21 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/dma/xilinx/zynqmp_dma.c b/drivers/dma/xilinx/zynqmp_dma.c
-index 56464b6dc283f..41620facab31d 100644
---- a/drivers/dma/xilinx/zynqmp_dma.c
-+++ b/drivers/dma/xilinx/zynqmp_dma.c
-@@ -208,7 +208,7 @@ struct zynqmp_dma_desc_sw {
-  * @irq: Linux IRQ number, or -1 when not registered
-  * @is_dmacoherent: Tells whether dma operations are coherent or not
-  * @tasklet: Cleanup work after irq
-- * @idle : Channel status;
-+ * @idle: Channel status
-  * @desc_size: Size of the low level descriptor
-  * @err: Channel has errors
-  * @bus_width: Bus width
-@@ -435,7 +435,7 @@ zynqmp_dma_get_descriptor(struct zynqmp_dma_chan *chan)
- }
+diff --git a/drivers/scsi/lpfc/lpfc_els.c b/drivers/scsi/lpfc/lpfc_els.c
+index 176dccd4b6347..1285a8959d339 100644
+--- a/drivers/scsi/lpfc/lpfc_els.c
++++ b/drivers/scsi/lpfc/lpfc_els.c
+@@ -11412,6 +11412,7 @@ lpfc_cmpl_els_fdisc(struct lpfc_hba *phba, struct lpfc_iocbq *cmdiocb,
+ 	struct serv_parm *sp;
+ 	uint8_t fabric_param_changed;
+ 	u32 ulp_status, ulp_word4;
++	unsigned long flags;
  
- /**
-- * zynqmp_dma_free_descriptor - Issue pending transactions
-+ * zynqmp_dma_free_descriptor - Return a descriptor to the free pool
-  * @chan: ZynqMP DMA channel pointer
-  * @sdesc: Transaction descriptor pointer
-  */
-@@ -617,7 +617,6 @@ static void zynqmp_dma_start_transfer(struct zynqmp_dma_chan *chan)
- 	zynqmp_dma_start(chan);
- }
+ 	ulp_status = get_job_ulpstatus(phba, rspiocb);
+ 	ulp_word4 = get_job_word4(phba, rspiocb);
+@@ -11433,7 +11434,6 @@ lpfc_cmpl_els_fdisc(struct lpfc_hba *phba, struct lpfc_iocbq *cmdiocb,
+ 		ulp_status, ulp_word4, vport->fc_prevDID);
  
+ 	if (ulp_status) {
 -
- /**
-  * zynqmp_dma_chan_desc_cleanup - Cleanup the completed descriptors
-  * @chan: ZynqMP DMA channel
-@@ -908,7 +907,7 @@ static void zynqmp_dma_chan_remove(struct zynqmp_dma_chan *chan)
-  * @zdev: Driver specific device structure
-  * @pdev: Pointer to the platform_device structure
-  *
-- * Return: '0' on success and failure value on error
-+ * Return: 0 on success and negative error code on failure
-  */
- static int zynqmp_dma_chan_probe(struct zynqmp_dma_device *zdev,
- 			   struct platform_device *pdev)
-@@ -1042,11 +1041,11 @@ static int __maybe_unused zynqmp_dma_runtime_suspend(struct device *dev)
- }
+ 		if (lpfc_fabric_login_reqd(phba, cmdiocb, rspiocb)) {
+ 			lpfc_retry_pport_discovery(phba);
+ 			goto out;
+@@ -11444,12 +11444,28 @@ lpfc_cmpl_els_fdisc(struct lpfc_hba *phba, struct lpfc_iocbq *cmdiocb,
+ 			goto out;
+ 		/* Warn FDISC status */
+ 		lpfc_vlog_msg(vport, KERN_WARNING, LOG_ELS,
+-			      "0126 FDISC cmpl status: x%x/x%x)\n",
+-			      ulp_status, ulp_word4);
++			      "0126 FDISC cmpl status: (x%x/x%x) ndlp x%px "
++			      "Data: x%lx x%x x%x x%x x%x x%x x%x x%x x%x\n",
++			      ulp_status, ulp_word4, ndlp, ndlp->nlp_flag,
++			      ndlp->nlp_DID, ndlp->nlp_last_elscmd,
++			      ndlp->nlp_type, ndlp->nlp_rpi, ndlp->nlp_state,
++			      ndlp->nlp_prev_state, ndlp->fc4_xpt_flags,
++			      kref_read(&ndlp->kref));
  
- /**
-- * zynqmp_dma_runtime_resume - Runtime suspend method for the driver
-+ * zynqmp_dma_runtime_resume - Runtime resume method for the driver
-  * @dev:	Address of the device structure
-  *
-- * Put the driver into low power mode.
-- * Return: 0 always
-+ * Enable device clocks.
-+ * Return: 0 on success and failure value on error
-  */
- static int __maybe_unused zynqmp_dma_runtime_resume(struct device *dev)
- {
+-		/* drop initial reference */
+-		if (!test_and_set_bit(NLP_DROPPED, &ndlp->nlp_flag))
++		/* If have not previously registered with transport layer and no
++		 * LPFC_EVT_DEV_LOSS work pending, then drop initial reference.
++		 * Otherwise, let the dev_loss_tmo_callbk drop the initial
++		 * reference.
++		 */
++		spin_lock_irqsave(&ndlp->lock, flags);
++		if (!(ndlp->fc4_xpt_flags & (SCSI_XPT_REGD | NVME_XPT_REGD)) &&
++		    !test_bit(NLP_IN_DEV_LOSS, &ndlp->nlp_flag) &&
++		    !test_and_set_bit(NLP_DROPPED, &ndlp->nlp_flag)) {
++			spin_unlock_irqrestore(&ndlp->lock, flags);
+ 			lpfc_nlp_put(ndlp);
++		} else {
++			spin_unlock_irqrestore(&ndlp->lock, flags);
++		}
+ 
+ 		goto fdisc_failed;
+ 	}
 -- 
 2.53.0
 
