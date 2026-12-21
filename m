@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874826;
-	b=w0eKciIDETnlPrX/qcBH5PP+QLMfRVbpVcs1eXz+CdeOKy7OuokgJUYuXntfYfcr2vcK
-	 v/dDTVwsM5v/8p67H8YRL+HVvLcxzch9dAUyu76mqSzD/Cpnb/JbLLdakCgZQFYhU7uTq
-	 tYmjz6zCrj9uUIuv7CU5/u/cj0kyNOy/XdMtHMytJcVNrU0EBzSO7hSD0jKMC5/lfuTJb
-	 C3uBxc+1PlarlJCNRlAsbF93XJqM6r3qPBTQMLDfjGtXmmJVwvf4nTMgkCqGMw0/3fUVi
-	 APdiqPKp7eSl46uQ7B2rBYYh7EoqqmIbShDHfAKBfvqL5WoW96U9IocSrj2Y6D3/7bA==
+	t=1797874828;
+	b=vB6BQGmXN/c05tMoefZ3MHb2dX/DNdUbUujca7P5C2FlaDsWg9WbmF3zqhf/JwtPuiSn
+	 n6yWgA8Qslj4T/oCHsDgLH9DRSMwOpqTxH5oT/vzJj7whtbbaznMaCygoLlplkO1MoWps
+	 C8D2RD+DQ6vth9ZBGCqPspbD5as/5LY24JXW255edyd+ThZ7BhFgpGu9uaGjLLgyiEPHn
+	 xjDuis78a7w2a98v5P/DxZ4iRCvsPN0oBlObPFNDzhxf3mMt6sYMP8zZ2WQ/J+vpwhnKk
+	 x3dCXIIyqQskr9DMBwAtIRlkbq2maAxt6Vqfp7H1Dezgrv6LuzYOt/PfH9jb2ncXO2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874826;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874828;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=EXAPyuNTS9Tqo9Atl/9qdVKZz3ZlQeZQU8xj2V4gP08=;
-	b=FgeSfXuoI20DrU0AIeRGBGKIP30eAc6MKDaN5oJuKCb4Eu2u2LWA5wZyXP+quFqtdECO
-	 avj530+lW7GhA22SQ/faqv6OdESXiZraJCkgUgTn92qtm1hqgd4SGKMpF2GkeCfoouFGw
-	 WgBNc+tPRi5dE0phAGrXV95TNwPUF2VNOz4zjPZSnbLvzRCK7jvp9aPym+089cw7KVVy8
-	 3j7C/cZqZGS/xU6WDMPVkaKvh4mduyhxXk7tGRogJyMqDVFBg9fX9J1gi7u+FsQg5LFhD
-	 oUGTxnxwd4H99jFbpcKjrJfZiu1t5rrmbqXnUVnC/JKYE7Rgb4cj4AexKHmZ2q52rGw==
+	bh=3bVfvpFxlOAS9ro0pHHTyOR/afiASN8bqcKZDirxPC0=;
+	b=U3HfBRHlgQgrvjziBhLCbskeQjt9fCL8JKqLzDJHiNSQziDXtZw7U7BMDsqnEujqU9k4
+	 8qQGm2BOK6GXezxJ4+5Y+kh3LJO10V/agHXc13aSdp4ze2oPN3R8c45SjBQe2amWy6PKj
+	 nVOzkf1rpyy1D1zbypepDmlqsmhAPaAGf2di5SOdA1guKMPiqMC3YDCwTBq2g3EXRvn3e
+	 fK+A2jj+UFDk5GlZhxBnkQKSkUGLLaKPFG6UK/2X2QBAqdPPpAKKIu/vRWiUBMSGA8fhQ
+	 g89hrWoBtHOoYjQlOVeTuG9HvlI3sLBaL7rKKeH/FrR440+pu5HmUkznf/vZ02EXprg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OUPzQyUP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MxrICauY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 578E860BD2BB;
-	Mon, 21 Dec 2026 17:40:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 281226150A4B;
+	Mon, 21 Dec 2026 17:40:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OUPzQyUP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EB341F000D9;
-	Mon, 21 Dec 2026 17:40:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MxrICauY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5C031F000D9;
+	Mon, 21 Dec 2026 17:40:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874826;
-	bh=EXAPyuNTS9Tqo9Atl/9qdVKZz3ZlQeZQU8xj2V4gP08=;
+	s=k20260515; t=1797874827;
+	bh=3bVfvpFxlOAS9ro0pHHTyOR/afiASN8bqcKZDirxPC0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OUPzQyUPCNl1k/N3xVh4Eq7beV0g8lf4MHjukmULThYiiGuScqdXjx26pPrOkZVfP
-	 iMNvUyjQ+pufxgCb0JGYwrPn3YRb+kNQ1iFAwhR+iZlEq15KiSI+PZbJiMbRYlSr5D
-	 wZYLXqQbQdlQpO7gW6n0Qw9rGAaS6BYHBm4xUYI+Is9cglaqbMS/PEf4yK4/MfjnKX
-	 VfwlOkXYdis+ICU7uIRSQQoqDzDp0sI+brrER/dbVxLskIluF0dn1m6UZUCrrzrf0u
-	 UMKW3JmSZTxP+uRg5+N8WVJq8PVNGV/GSEKkzSGQhKzOR/URcE+U1lE4eazBsqv25R
-	 BSnoaP5BE05bQ==
+	b=MxrICauYj40twYIHsQTTbuhvXlSJ/3Lt2VwLJDnsOaGNcgTtpy0nUEL7nmjUOyn6T
+	 TV8nCC+SmxncCuD+/B/FIGdnXFgyquZdlIiscmU9BUnEkIFoMqzaHPuhmhDA5naMdF
+	 TRZLubEFpvgt+eWk7+O1SXLmE3o9sgrn6m7Tj4LIbTnY09m4Gww6KSm4fD+xqvAm5j
+	 JZ+XlaYqy+O8EkRFbDRJljklEV//TR8MoKkN5rSiKXuovga/XYaleiPUpdW+Q6c/GL
+	 9v+pUnQvs8VWDZsBLkb2w8mgoUoCWch8VZw2KQbvimjLt5P1gZ/nj2M0Hw7Aru1Ac5
+	 lPTDFOy3ejitg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>,
-	syzbot+356ae236154297f0d60d@syzkaller.appspotmail.com,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: Josef Bacik <josef@toxicpanda.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-usb@vger.kernel.org,
-	usb-storage@lists.one-eyed-alien.net,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] usb: storage: ene_ub6250: set transport_reset to avoid NULL deref
-Date: Mon, 21 Dec 2026 12:03:17 -0500
-Message-ID: <20261221171316.1184659-882-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] net: skbuff: don't BUG() on a bad frag_list layout in skb_segment()
+Date: Mon, 21 Dec 2026 12:03:18 -0500
+Message-ID: <20261221171316.1184659-883-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,370 +72,308 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+From: Josef Bacik <josef@toxicpanda.com>
 
-[ Upstream commit 6a3ee813d5fc41c4d0e7d19689b885c7bdd6f3be ]
+[ Upstream commit 7b32bee7db821e6b4d92d29708c24539e2b5464f ]
 
-ene_ub6250_probe() sets us->transport but never sets
-us->transport_reset. get_transport() only fills in transport_reset
-for the standard USB_PR_CB/CBI/BULK protocols; since this driver
-matches on VID/PID alone, a device can report any bInterfaceProtocol
-value and still bind, leaving transport_reset NULL.
+skb_segment()'s frag_list walk assumes the GRO-shaped layout it expects
+and BUG()s when the layout doesn't match.  Anybody who can get a
+malformed GSO skb to a segmentation point gets to crash the box.  Most
+recently commit d5dc1e69fd72 ("inet: frags: strip GSO state from
+fragments before reassembly") fixed one that an unprivileged user could
+trigger with two writes to a tap device in their own user namespace.
+commit 3382a1ed7f77 ("net: fix udp gso skb_segment after pull from
+frag_list") fixed another.
 
-When the transport then reports an error, usb_stor_invoke_transport()
-calls us->transport_reset(us) in its Handle_Errors path, dereferencing
-a NULL function pointer:
+skb_segment() already has an error path for a bad layout: the
+too-many-frags check sets -EINVAL and frees the partial segment list.
+Take that path for the four layout checks, with a
+DEBUG_NET_WARN_ON_ONCE() for debug kernels.  The packet gets dropped,
+which is what should happen to a packet we can't segment.
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000000
-  RIP: 0010:0x0
-  Call Trace:
-   usb_stor_invoke_transport+0x55a/0x1a40 drivers/usb/storage/transport.c:926
-   usb_stor_control_thread+0x44c/0x8f0 drivers/usb/storage/usb.c:462
-   kthread+0x38b/0x480 kernel/kthread.c:436
+The one check that runs after skb_clone() and before the clone is
+linked into the segment list frees the clone itself.
 
-Set transport_reset to usb_stor_Bulk_reset: ene_send_scsi_cmd()
-already frames its command/status packets with the shared
-struct bulk_cb_wrap/bulk_cs_wrap from include/linux/usb/storage.h
-and only ever transfers over us->send_bulk_pipe/recv_bulk_pipe, i.e.
-this device speaks the Bulk-Only Transport wire protocol underneath
-its own SCSI translation layer, so the Bulk-Only reset is the correct
-recovery action for it, matching the pattern already used by the
-other subdrivers with a custom transport function (alauda, datafab,
-jumpshot, karma).
-
-Also harden usb_stor_probe2()'s existing sanity check to require
-transport_reset alongside transport and proto_handler, so a future
-subdriver making the same mistake fails to probe instead of crashing
-on the first error recovery.
-
-Reported-by: syzbot+356ae236154297f0d60d@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=356ae236154297f0d60d
-Signed-off-by: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
-Acked-by: Alan Stern <stern@rowland.harvard.edu>
-Link: https://patch.msgid.link/20260909171926.54111-1-ngocthang2710.1999@gmail.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Link: https://patch.msgid.link/20261007-b4-skbuff-bug-on-v2-2-b9a5f732895b@toxicpanda.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `6a3ee813d5fc` to the checked-out Linux v7.3.6 tree.** This
-tree can bind the ENE reader with a missing reset callback, and syzbot
-recorded a kernel oops at the corresponding call site. Both patch hunks
-apply cleanly. The patched USB-storage and ENE objects compiled and
-linked, and isolated tests passed for the callback initialization and
-probe guard. Physical-device recovery remains unverified.
+# Should 7b32bee7db821 ("net: skbuff: don't BUG() on a bad frag_list
+layout in skb_segment()") go to the local 7.3.6 tree?
 
-### Phase 1 — Commit message
+Yes. The four `BUG_ON()`s exist unchanged in 7.3.6, and one of them has
+crashed production systems. The patch applies cleanly. Each new exit is
+the error path `skb_segment()` already uses, so behaviour only changes
+where the kernel used to crash.
 
-- **1.1 Record:** Subsystem `usb: storage: ene_ub6250`. Action `set`.
-  The driver supplies the reset method required by its custom transport.
-- **1.2 Record:** The commit has six trailers, in order.
+## Phase 1: Commit message
 
-  | Tag | Value |
-  |---|---|
-  | `Reported-by` |
-  `syzbot+356ae236154297f0d60d@syzkaller.appspotmail.com` |
-  | `Closes` | [syzbot report 356ae236154297f0d60d](https://syzkaller.ap
-  pspot.com/bug?extid=356ae236154297f0d60d) |
-  | `Signed-off-by` | `Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>`
-  |
-  | `Acked-by` | `Alan Stern <stern@rowland.harvard.edu>` |
-  | `Link` | [v2 submission](https://patch.msgid.link/20260909171926.541
-  11-1-ngocthang2710.1999@gmail.com) |
-  | `Signed-off-by` | `Greg Kroah-Hartman <gregkh@linuxfoundation.org>`
-  |
+**1.1 Subject.** Record: subsystem `net: skbuff:`; verb "don't BUG()".
+It turns crash-on-bad-input into an error return, so it is a robustness
+fix.
 
-- **1.3 Record:** The body describes a missing `transport_reset` pointer
-  and an instruction fetch at address zero in the USB-storage worker. It
-  names no affected release. One qualification matters for this tree: in
-  the reported transport-error path, the worker first attempts a port
-  reset. It calls `transport_reset` when that attempt fails. [Local
-  recovery path](/home/sasha/linux-
-  cve/drivers/usb/storage/transport.c:919)
-- **1.4 Record:** This is an explicit crash fix. The common probe check
-  also prevents another subdriver from registering the same incomplete
-  set of callbacks.
+**1.2 Tags.** Record:
+- Signed-off-by: Josef Bacik (author) and Jakub Kicinski (net
+  maintainer, applied it).
+- Link: `20261007-b4-skbuff-bug-on-v2-2-...`, i.e. patch 2/8 of v2 of
+  "net: skbuff: replace most BUG_ON()s with error returns".
+- No Fixes:, Reported-by:, Tested-by: or Cc: stable. Mina Almasry gave a
+  Reviewed-by on v1 of this patch, but it was not carried into v2.
 
-### Phase 2 — Diff
+**1.3 Body.** Record: the frag_list walk in `skb_segment()` assumes a
+GRO-shaped layout and calls BUG() when the layout doesn't match. Anyone
+who can get a malformed GSO skb to a segmentation point can crash the
+machine. The body cites two earlier producers of such skbs:
+- d5dc1e69fd72: an unprivileged user could trigger it with two writes to
+  a tap device inside their own user namespace.
+- 3382a1ed7f77: UDP GSO after a pull from frag_list.
 
-- **2.1 Record:** `ene_ub6250.c` gains two lines in
-  `ene_ub6250_probe()`. `usb.c` gains four and loses two in
-  `usb_stor_probe2()`. Total **+6/−2**, confined to USB-storage probe
-  code.
-- **2.2 Record:** The ENE hunk assigns `usb_stor_Bulk_reset` immediately
-  after `ene_transport`, before common probe continues. The common hunk
-  extends its existing validation to require a reset callback. Failure
-  takes the existing `-ENXIO` cleanup path before worker startup and
-  SCSI host registration. [ENE probe](/home/sasha/linux-
-  cve/drivers/usb/storage/ene_ub6250.c:2351) · [Common
-  probe](/home/sasha/linux-cve/drivers/usb/storage/usb.c:1098)
-- **2.3 Record:** The bug is a missing callback initialization leading
-  to a NULL indirect call. The SCSI host allocator zeroes the driver-
-  private area. `get_transport()` initializes the callback for CB, CBI
-  and Bulk, while ENE installs its own transport independently. A
-  successful pre-fix probe therefore does not guarantee a callable reset
-  method. [Host allocation](/home/sasha/linux-
-  cve/drivers/scsi/hosts.c:408) · [Transport
-  selection](/home/sasha/linux-cve/drivers/usb/storage/usb.c:748)
-- **2.4 Record:** Bulk-Only reset fits the implementation.
-  `ene_send_scsi_cmd()` sends Bulk-Only command and status wrappers over
-  the bulk pipes. The existing reset helper issues the class reset and
-  clears the bulk endpoint halts after a successful request. The broader
-  compatibility question is whether another driver relies on an absent
-  reset method. The local caller audit found no such valid
-  configuration. [ENE command framing](/home/sasha/linux-
-  cve/drivers/usb/storage/ene_ub6250.c:490) · [Reset
-  implementation](/home/sasha/linux-
-  cve/drivers/usb/storage/transport.c:1359)
+The fix sends the four layout checks to the existing `-EINVAL` error
+path, and the packet is dropped.
 
-### Phase 3 — Git history
+**1.4 Hidden fix?** Record: this is hardening that removes a remotely or
+locally triggerable panic. The trigger is always an upstream producer of
+malformed skbs. The consequence fixed here is a crash of the whole
+system.
 
-- **3.1 Record:** Blame identifies `41e568d14ec0` as introducing the ENE
-  assignment without a reset method. Its original source already had the
-  relevant device matching and unchecked recovery call. Ancestry places
-  the introduction in **v2.6.39**, present by `v2.6.39-rc1`. The common
-  two-pointer guard dates to `e6e244b6cb1f`.
-- **3.2 Record:** The candidate has no `Fixes:` target to follow. The
-  independently identified introducing commit is an ancestor of local
-  `HEAD`.
-- **3.3 Record:** Two recent local ENE fixes are `445fc368c6bc7`, which
-  locks the card-status read against scanning, and `5fc3f333c001f`,
-  which corrects the media-ready condition. Neither supplies the reset
-  callback.
-- **3.4 Record:** Path-limited author history found this candidate as
-  Nguyen Ngoc Thang’s sole authored USB-storage commit through the
-  candidate revision. Local `MAINTAINERS` names Alan Stern, who
-  acknowledged the change, as USB mass-storage maintainer. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:28283)
-- **3.5 Record:** No prerequisite was identified. The callback field,
-  compatible function declaration, implementation and exported symbol
-  all exist in v7.3.6. The submission is a standalone patch.
+## Phase 2: Diff
 
-### Phase 4 — Mailing list and bug report
+**2.1 Inventory.** Record: one file, `net/core/skbuff.c`, +21/−4, all
+inside `skb_segment()`. Surgical.
 
-- **4.1 Record:** `b4 dig` recovered v1 and v2. Stern questioned why
-  Bulk-Only reset was appropriate and suggested protecting other
-  subdrivers. The author explained the wire format and added the common
-  probe guard. Stern acknowledged v2, the latest revision found and the
-  one matching the commit. The recovered thread contains no outstanding
-  objection or stable nomination. [v1
-  discussion](https://lore.kernel.org/linux-
-  usb/20260909162710.28740-1-ngocthang2710.1999@gmail.com/) · [v2
-  acknowledgement](https://lore.kernel.org/linux-
-  usb/49a9586b-cb7e-4c9b-ad1b-c4920ac0f9a5@rowland.harvard.edu/)
-- **4.2 Record:** `b4 dig -w` confirmed that Stern, Greg Kroah-Hartman,
-  `linux-usb`, `usb-storage`, `linux-kernel` and the reporting syzbot
-  address received the submission. Stern’s reply establishes his
-  acknowledgement independently of the recipient list.
-- **4.3 Record:** The original report names kernel commit `28924df2a08f`
-  and records an oops with `RIP=0` in `usb_stor_invoke_transport()`. The
-  dashboard records repeated crashes and a C reproducer. This
-  establishes a real failure. The number of affected field users is
-  unknown. [Original report](https://lore.kernel.org/all/6aa0876d.f81106
-  d8.285f0a.0003.GAE@google.com/) · [syzbot dashboard](https://syzkaller
-  .appspot.com/bug?extid=356ae236154297f0d60d)
-- **4.4 Record:** V1 contained the ENE assignment. V2 retained it and
-  added the common guard. The revisions are successive versions of one
-  patch, with no companion patch required. [v2 submission](https://patch
-  .msgid.link/20260909171926.54111-1-ngocthang2710.1999@gmail.com)
-- **4.5 Record:** Searches by subject and syzbot ID found no separate
-  stable-specific discussion. Direct stable archive searches returned
-  HTTP 403, so archive coverage is incomplete. This carries no weight in
-  the verdict.
+**2.2 Hunk by hunk.**
 
-### Phase 5 — Code semantics
+| Check | Location | Before | After |
+|---|---|---|---|
+| `skb_headlen(list_skb) > len` | before `skb_clone()` | BUG |
+`err=-EINVAL; goto err`. Nothing is allocated yet; `segs` gets
+`kfree_skb_list`. |
+| `i >= nfrags` | after `skb_clone()`, before the clone is linked | BUG
+| `kfree_skb(nskb)`, then `goto err`. Same pattern as the existing
+`pskb_trim()` failure path a few lines below. |
+| `!nfrags` | SG loop | BUG | `goto err` |
+| `!list_skb->head_frag` | SG loop | BUG | `goto err` |
 
-- **5.1 Record:** The only modified functions are `ene_ub6250_probe()`
-  and `usb_stor_probe2()`.
-- **5.2 Record:** The USB core invokes `ene_ub6250_probe()` through the
-  registered interface driver. The common helper has 14 in-tree probe
-  callers: generic storage, Alauda, Cypress, Datafab, ENE, Freecom,
-  ISD200, Jumpshot, Karma, OneTouch, Realtek, SDDR09, SDDR55 and USBAT.
-  Both edits execute at device probe. [USB core
-  dispatch](/home/sasha/linux-cve/drivers/usb/core/driver.c:399) · [ENE
-  registration](/home/sasha/linux-
-  cve/drivers/usb/storage/ene_ub6250.c:2429)
-- **5.3 Record:** ENE calls `usb_stor_probe1()`, initializes private
-  state and transport callbacks, then calls `usb_stor_probe2()`. The
-  common helper validates callbacks before endpoint discovery, resource
-  acquisition, `scsi_add_host()` and scan scheduling. Its failure path
-  calls `release_everything()`. [Common probe](/home/sasha/linux-
-  cve/drivers/usb/storage/usb.c:1098)
-- **5.4 Record:** A queued SCSI command wakes the storage worker. The
-  protocol handler invokes the transport, whose error recovery can call
-  the reset method. Separately, the registered SCSI `device_reset()`
-  handler calls the same method directly. Enforcing the invariant at
-  probe protects both consumers. Peripheral-driven reachability is
-  confirmed by syzbot. An ordinary unprivileged software-only trigger is
-  unverified. [Worker dispatch](/home/sasha/linux-
-  cve/drivers/usb/storage/usb.c:462) · [Protocol
-  handler](/home/sasha/linux-cve/drivers/usb/storage/protocol.c:104) ·
-  [SCSI reset handler](/home/sasha/linux-
-  cve/drivers/usb/storage/scsiglue.c:468)
-- **5.5 Record:** Alauda, Datafab, Jumpshot and Karma explicitly install
-  Bulk-Only reset with their custom transports. Freecom, SDDR09, SDDR55
-  and USBAT also install reset methods. ENE was the sole local custom-
-  transport probe found that omitted the assignment. [Alauda
-  example](/home/sasha/linux-cve/drivers/usb/storage/alauda.c:1291)
+In the SG loop, `nskb` is already linked into `segs`. The state is
+identical to the existing "too many frags" `-EINVAL` path a few lines
+further down, which also just does `goto err`.
 
-### Phase 6 — Local applicability
+**2.3 Bug class.** Record: crash/DoS (BUG on attacker- or packet-
+influenced input) becomes an error return. In every case the function
+bails out instead of carrying on, so no out-of-bounds access follows.
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
-  `1a0388846138`. The Makefile agrees. Both the missing ENE assignment
-  and the incomplete common guard are present in this checkout.
-- **6.2 Record:** Both touched files are byte-identical between local
-  `HEAD` and the candidate’s parent. `git apply --check` passed, and the
-  exact patch applied to a temporary copy without adjustment. Kbuild
-  compiled and linked `usb-storage.o` and `ums-eneub6250.o` from that
-  copy.
-- **6.3 Record:** The local scan-race and media-ready fixes leave this
-  failure reachable. Inspection of the current code and path-limited
-  history found no equivalent fix.
+**2.4 Quality.** Record: obviously correct, minimal, and no new API. It
+only takes effect where BUG would have fired. `DEBUG_NET_WARN_ON_ONCE`
+means `panic_on_warn` production systems don't panic either; that was
+the v1→v2 change requested by Willem de Bruijn and Fernando Fernandez
+Mancera.
 
-### Phase 7 — Subsystem context
+## Phase 3: Git history
 
-- **7.1 Record:** **IMPORTANT** subsystem. The crash is specific to the
-  ENE SD/MS reader driver. The new validation applies to the shared USB
-  mass-storage probe. [Kconfig](/home/sasha/linux-
-  cve/drivers/usb/storage/Kconfig:177)
-- **7.2 Record:** The subsystem is actively maintained. The latest 20
-  local USB-storage commits include ENE, Realtek, Sierra and Alauda
-  fixes, including Alauda fixes dated November 23, 2026.
+**3.1 Blame.** Record: the checks come from 1a4cedaf6549 (2014),
+9d8506cc2d7e (2013) and 13acc94eff12 (2018). All are long-standing and
+present in this tree.
 
-### Phase 8 — Impact and risk
+**3.2 Fixes: target.** N/A, there is no Fixes: tag. Both cited producer
+fixes, d5dc1e69fd72 and 3382a1ed7f77, are ancestors of HEAD.
 
-- **8.1 Record:** Exposure requires a kernel built with
-  `CONFIG_USB_STORAGE_ENE_UB6250` built in or as a module. The
-  workspace’s current `.config` disables the ENE driver. The source tree
-  supports it, and the isolated build explicitly enabled it.
-- **8.2 Record:** A matching interface can reach ENE probe with a
-  protocol for which generic setup supplies no reset. The reported oops
-  occurs later during error recovery. The ID table also checks the
-  device revision range, a detail omitted from the commit’s “VID/PID
-  alone” shorthand. Field frequency is unknown. [Device
-  table](/home/sasha/linux-
-  cve/drivers/usb/storage/unusual_ene_ub6250.h:5) · [Device-match
-  macro](/home/sasha/linux-cve/include/linux/usb.h:1029)
-- **8.3 Record:** **CRITICAL** under the requested severity scale. The
-  observed failure is a kernel oops from execution at address zero. The
-  evidence establishes the oops; privilege escalation and data
-  corruption are unverified. [Crash
-  report](https://syzkaller.appspot.com/bug?extid=356ae236154297f0d60d)
-- **8.4 Record:** **High benefit for affected systems, low regression
-  risk.** The fix prevents a demonstrated crash with an existing
-  protocol-appropriate reset. The common guard changes probe behavior
-  for incomplete callback sets. The caller audit and isolated tests
-  support that behavior. Actual recovery on physical ENE hardware
-  remains the principal test gap.
+**3.3 Series.** Record: patch 2/8 of v2.
+- Patch 1/8 (c7d8bc3dd511, `pskb_expand_head`) touches a different
+  function. It is not a prerequisite; its absence only produces a 6-line
+  offset.
+- Patch 5/8 (56453199d28f) is already in 7.3.6 as 5fe6757584ab7.
+- Later follow-ups are independent: e447e46ce9766 (NULL `list_skb`),
+  7d02a2b237645 (KUnit tests) and c0073ae6e9d33 (comment updates). None
+  carries a Fixes: tag against this commit.
 
-### Phase 9 — Decision
+**3.4 Author.** Record: Josef Bacik is a regular contributor. Jakub
+Kicinski applied the series, and Willem de Bruijn (GSO expert) endorsed
+the approach.
 
-- **9.1 Record:** Evidence for backporting includes the recorded oops,
-  identical local pre-fix source, two unchecked consumers, maintainer
-  acknowledgement, clean application and passing build and callback
-  checks. The consideration against is the shared guard’s reach across
-  14 probe callers. Physical-device behavior, field prevalence and
-  complete stable-list coverage remain unverified.
-- **9.2 Record:**
+**3.5 Dependencies.** Record: none. `DEBUG_NET_WARN_ON_ONCE` exists at
+`include/net/net_debug.h:152`.
 
-  | Stable criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | **PASS** | Reset matches the wire
-  protocol. Patched objects built, and all 11 isolated callback checks
-  passed. |
-  | Fixes a real bug | **PASS** | syzbot recorded the NULL call at the
-  corresponding source line. |
-  | Important issue | **PASS** | Kernel oops in storage error recovery.
-  |
-  | Small and contained | **PASS** | Two probe functions, +6/−2. |
-  | No new feature or API | **PASS** | Uses an existing callback and
-  exported helper. |
-  | Applies to this tree | **PASS** | Identical preimages and successful
-  application to v7.3.6. |
+## Phase 4: Mailing list
 
-- **9.3 Record:** No exception is needed. Preventing a demonstrated oops
-  meets the ordinary stable criteria. [Local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:9)
-- **9.4 Record:** Backport both hunks together. The driver assignment
-  keeps ENE usable, and the shared check enforces the requirement
-  assumed by both recovery paths.
+**4.1 Thread.** Record:
+- `b4 dig` found v1 (2026-10-06, 9 patches) and v2 (2026-10-07, 8
+  patches); the applied version is v2.
+- In v1 review, Willem suggested `DEBUG_NET_WARN_ON_ONCE` so that
+  `panic_on_warn` systems don't panic, and Fernando agreed.
+- The one patch that was a real fix (stale bytes in
+  `skb_copy_and_csum_bits()`) was split out and sent to net with Cc:
+  stable. The remaining patches, this one included, went to net-next as
+  hardening. That is a mild signal that the author didn't nominate this
+  one for stable.
+- The Sashiko AI review raised a Medium finding: a NULL `list_skb` with
+  nested frag_lists can still oops. That is a separate, pre-existing gap
+  with no known in-tree producer, fixed later by e447e46ce9766. It does
+  not affect this patch's correctness. No NAKs.
 
-### Verification
+**4.2 Reviewers.** Record: netdev, Willem, Mina Almasry and Fernando
+were involved, and Jakub applied it.
 
-| Phase | Verification action and result |
-|---|---|
-| 1 | Located the exact subject in path-limited `origin/master` history
-and read the commit body and all six trailers. |
-| 2 | Inspected `git show --numstat --patch`, both complete probe
-functions, the ENE transfer code and the reset helper. `git diff
---check` passed. |
-| 3 | Ran range-limited blame, inspected the original driver and
-contemporaneous common code, checked ancestry against release tags and
-`HEAD`, and searched file and author history. Later upstream file
-history showed no corrective follow-up to the reset change. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w` and `-m`. Exact patch-ID search
-returned a server error, but author/subject lookup recovered the thread.
-Read both revisions, Stern’s replies and the original syzbot email.
-Checked the dashboard and searched stable archives. Direct HTML access
-returned 403, and list-scoped mailbox queries returned 404. |
-| 5 | Used source reads and `git grep` because semcode was unavailable.
-Checked every common-probe caller, transport assignments, worker
-dispatch, both reset consumers and the standard reset implementation. |
-| 6 | Checked `HEAD`, Makefile version, preimage equality, clean
-application and local history. The first isolated build lacked the
-relative SCSI header path. Supplying the checkout’s SCSI headers
-resolved it. Both composite objects linked, and `nm` confirmed the ENE
-reference and USB-storage definition of `usb_stor_Bulk_reset`. |
-| 7 | Checked `MAINTAINERS`, Kconfig, the driver Makefile and the latest
-20 path-limited subsystem commits. |
-| 8 | Compared the local source with the reported stack and inspected
-`.config`. A host-side test using the patched assignment and guard
-passed all eight callback-presence combinations and three ENE reset-
-initialization cases. No physical-device or end-to-end kernel recovery
-test was run. |
-| 9 | Checked the local stable rules and ran `checkpatch.pl` on the
-formatted patch. It reported zero errors and one metadata warning
-suggesting a `Fixes:` trailer. The source checkout had no tracked
-changes after verification. |
+**4.3 Bug reports.** Record: 679f6929a66db shows
+`BUG_ON(skb_headlen(list_skb) > len)` firing on a production router
+("kernel BUG at net/core/skbuff.c:4917", forwarding TCP over VXLAN with
+generic XDP). 12d07c38e1b0f shows another `bpf_skb_adjust_room` path
+reaching a NULL dereference in `skb_segment`. So this function's
+assertions keep getting hit by new producers.
+
+**4.4 Related.** Record: the series is a sweep; this patch stands alone.
+
+**4.5 Stable list.** Record: `lei` found no stable discussion of this
+patch.
+
+## Phase 5: Semantics
+
+**5.1–5.4 Callers and reachability.** Record: `skb_segment()` is called
+by `tcp_gso_segment`, `udp_offload` (IPv4 and IPv6) and sctp. All check
+`IS_ERR` / `IS_ERR_OR_NULL`. The path is reached from
+`validate_xmit_skb` → `__skb_gso_segment` on forwarding and transmit.
+Inputs come from GRO, tun/tap virtio headers and bpf. Per d5dc1e69fd72,
+an unprivileged user can reach it from a user namespace.
+
+**5.5 Similar patterns.** Record: other BUG_ONs remain in `skbuff.c`;
+the rest of the series addresses them.
+
+## Phase 6: Local tree
+
+**6.1 Code present?** Record: `git describe` gives v7.3.6. The four
+BUG_ONs are at `net/core/skbuff.c:4933`, `:4946`, `:5053` and `:5055`,
+identical to upstream's pre-image.
+
+**6.2 Apply.** Record: `git apply --check` succeeds; all three hunks
+apply at a 6-line offset.
+
+**6.3 Already applied?** Record: no, the tree has neither this fix nor
+an alternative.
+
+## Phase 7: Subsystem
+
+Record: net/core, CORE criticality. It is actively developed, and there
+have been many `skb_segment` fixes since v7.3.
+
+## Phase 8: Impact and risk
+
+- **Affected:** anyone who segments in software, which includes
+  forwarding, tunnels, tun/tap, bpf and veth.
+- **Trigger:** a malformed GSO skb from any present or future producer
+  bug. Some past producers were reachable without privileges.
+- **Failure mode:** kernel BUG, a full system crash. CRITICAL.
+- **Risk:** very low. 21 lines, and the existing error path only runs
+  where BUG would have fired.
+- **Ratio:** high benefit, very low risk.
+
+## Phase 9: Synthesis
+
+**For:**
+- Removes system-crash assertions that real systems have hit.
+- The error path is already proven in the same function.
+- Applies cleanly, with no dependencies.
+- Patch 5/8 of the same series is already in 7.3.y.
+
+**Against:**
+- No Cc: stable; the author sent it as net-next hardening.
+- The known producers are already fixed in 7.3.6.
+
+**Stable rules:**
+1. Obviously correct: PASS.
+2. Real bug: PASS. A malformed packet panics the machine instead of
+   being dropped.
+3. Important: PASS. Crash/DoS.
+4. Small: PASS. +21/−4.
+5. No new features: PASS.
+6. Applies: PASS.
+
+**Exception category:** none.
+
+## Verification
+
+- [Phase 1] Read the upstream commit 7b32bee7db821 (`linus-next`). It is
+  in v7.4-rc1 and carries no Fixes:, Cc: stable or Reported-by: tags.
+- [Phase 2] Read the local `skb_segment()` and confirmed the error-path
+  state for each hunk, including the existing `-EINVAL` "too many frags"
+  exit.
+- [Phase 3] `git blame`: checks date from 2013, 2014 and 2018.
+  d5dc1e69fd72 and 3382a1ed7f77 are ancestors of HEAD. Of the series,
+  only patch 5/8 (local 5fe6757584ab7) is in 7.3.y.
+- [Phase 3] No upstream commit has a Fixes: tag referencing
+  7b32bee7db82.
+- [Phase 4] `b4 dig -a` found v1 and v2; the applied version is v2. Read
+  the v1 replies (Willem, Fernando, Mina's R-b) and the v2 Sashiko
+  review with its Medium finding.
+- [Phase 4] Read 679f6929a66db (production BUG at this exact check) and
+  12d07c38e1b0f. Both are in 7.3.6.
+- [Phase 4] `lei` search of the stable list found no discussion of this
+  patch.
+- [Phase 5] `git grep` of the callers in tcp, udp and sctp offload: all
+  handle `IS_ERR`.
+- [Phase 6] `git apply --check` on v7.3.6: clean, offset 6.
+  `DEBUG_NET_WARN_ON_ONCE` is defined at `include/net/net_debug.h:152`.
+- UNVERIFIED: the patched file was not compile-tested. It only uses
+  symbols already in the file, so I don't expect a problem.
 
 **YES**
 
- drivers/usb/storage/ene_ub6250.c | 2 ++
- drivers/usb/storage/usb.c        | 6 ++++--
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ net/core/skbuff.c | 25 +++++++++++++++++++++----
+ 1 file changed, 21 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/usb/storage/ene_ub6250.c b/drivers/usb/storage/ene_ub6250.c
-index 670187fe30261..e4fdca8497ea5 100644
---- a/drivers/usb/storage/ene_ub6250.c
-+++ b/drivers/usb/storage/ene_ub6250.c
-@@ -2403,6 +2403,8 @@ static int ene_ub6250_probe(struct usb_interface *intf,
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index cd3e24a05d8b3..339520b5824e7 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -4967,7 +4967,11 @@ struct sk_buff *skb_segment(struct sk_buff *head_skb,
  
- 	us->transport_name = "ene_ub6250";
- 	us->transport = ene_transport;
-+	/* get_transport() only sets this for the standard USB_PR_* protocols */
-+	us->transport_reset = usb_stor_Bulk_reset;
- 	us->max_lun = 0;
+ 		if (hsize <= 0 && i >= nfrags && skb_headlen(list_skb) &&
+ 		    (skb_headlen(list_skb) == len || sg)) {
+-			BUG_ON(skb_headlen(list_skb) > len);
++			if (unlikely(skb_headlen(list_skb) > len)) {
++				DEBUG_NET_WARN_ON_ONCE(1);
++				err = -EINVAL;
++				goto err;
++			}
  
- 	return usb_stor_probe2(us);
-diff --git a/drivers/usb/storage/usb.c b/drivers/usb/storage/usb.c
-index 064c7fc8e368a..823a4b2e9033b 100644
---- a/drivers/usb/storage/usb.c
-+++ b/drivers/usb/storage/usb.c
-@@ -1100,8 +1100,10 @@ int usb_stor_probe2(struct us_data *us)
- 	int result;
- 	struct device *dev = &us->pusb_intf->dev;
+ 			nskb = skb_clone(list_skb, GFP_ATOMIC);
+ 			if (unlikely(!nskb))
+@@ -4980,7 +4984,12 @@ struct sk_buff *skb_segment(struct sk_buff *head_skb,
+ 			pos += skb_headlen(list_skb);
  
--	/* Make sure the transport and protocol have both been set */
--	if (!us->transport || !us->proto_handler) {
-+	/* Make sure the transport, its reset method, and the protocol
-+	 * have all been set
-+	 */
-+	if (!us->transport || !us->transport_reset || !us->proto_handler) {
- 		result = -ENXIO;
- 		goto BadDevice;
- 	}
+ 			while (pos < offset + len) {
+-				BUG_ON(i >= nfrags);
++				if (unlikely(i >= nfrags)) {
++					DEBUG_NET_WARN_ON_ONCE(1);
++					kfree_skb(nskb);
++					err = -EINVAL;
++					goto err;
++				}
+ 
+ 				size = skb_frag_size(frag);
+ 				if (pos + size > offset + len)
+@@ -5087,9 +5096,17 @@ struct sk_buff *skb_segment(struct sk_buff *head_skb,
+ 				skb_shinfo(nskb)->flags |= skb_shinfo(frag_skb)->flags & SKBFL_SHARED_FRAG;
+ 
+ 				if (!skb_headlen(list_skb)) {
+-					BUG_ON(!nfrags);
++					if (unlikely(!nfrags)) {
++						DEBUG_NET_WARN_ON_ONCE(1);
++						err = -EINVAL;
++						goto err;
++					}
+ 				} else {
+-					BUG_ON(!list_skb->head_frag);
++					if (unlikely(!list_skb->head_frag)) {
++						DEBUG_NET_WARN_ON_ONCE(1);
++						err = -EINVAL;
++						goto err;
++					}
+ 
+ 					/* to make room for head_frag. */
+ 					i--;
 -- 
 2.53.0
 
