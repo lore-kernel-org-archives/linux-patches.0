@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874154;
-	b=dmx0iiP7Hwoav2p9EfRMFNmOEmow7K+FLFlxpxR8Aqgh+W/5uYf20Q25vSKzU4nzWL0R
-	 gGBMsgJusaSZhL90TtbXlUXBTV9XkYokPYCBjhtT3wrDxhSodF4f5pi1/OR7eWw0Ut8Mn
-	 lx++WYFonAmt3WTmgzcNmPh3KlG4vP1nJXge/pWdY8ygxtF5Ogv/GR25FP7YUGUwEOvpL
-	 Pf9jwCLVwBn8x0KKQgVGNvHHwKT59thUnKWQCgeIci3KoDZNYrsukOCYfokNPWwUX94nS
-	 Rp/MTE2f5n1F20YlPB4IvntK0AUTrpGKNa8rG0iIjPP9kVyK8CjO5U8Gw2asQJsZAjQ==
+	t=1797874155;
+	b=KEHew5BM/l7qygjmuKsq1klKdx9ktY1hJpg8bI9IiEQ42JiJqKN2f3rdzWtBznOsc6Ze
+	 N8te5WwQvyBLM38b3sB/0qcsU50syD+Ovop9fxKTq8woj6Yo8K7DkwOSXvdVsk3aWhK6r
+	 UAS6e1EoQYnCIEj2VsHHVmaeqV7U1dwQdneYOnL/wH8pjqOY6n9ir06KHEDSAiwUaqmO7
+	 IvX0Y2dTLDhHEyzje85UYwL80l6fXvpr9y0DpH1k/JiSSMjsgc/esaoOLc381lIphe06H
+	 KwinotyIK8VDXhTXbAK5DJkO1bynRFLOCYU56G9UTCFtQ91kbbqtLdKzVWzp390NOyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874154;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874155;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=9Q1gggupUDBHFzEA5FO4+3dR9MCPyJawNMZ0POWnWbg=;
-	b=uZt0+WkNacNOxSBnGh31xNup2ODU9Xi+0um665B5en8hUyWJGMzQ6ixl3ZQQ/61Yv1Fw
-	 PVyvtdEmL20ZFzQHipynRexIhvjsv/29bEjeAKeOsW1gp6GaRAqOKQzFAFBjQ39CEKxN+
-	 3SHc3p8alUIwrbpRBtxxqIxbZhoFELtsa6HSEE7GJeax4mEfDG4xWtyVdlcVspBR4gv8D
-	 SvnLaCqWSDSWXoGnwxlxetdcF31HxLXosILBL3RnfLb5lVi7qyCKaZnZCAt7co5ZsZ7Jy
-	 tHsy3oMXz1MSV/+V+ROw3X0IDsJXGV+6bs36ykiP8VbePdM2GkN54Hx8IaAbsLnNxmQ==
+	bh=LD3+0EPZM7vKspaPcc7vvml4n4legdt32LZTfOK81Aw=;
+	b=ChcZSq/kdBVa8ujsGPD/RO0DP4EdTN24i4+smFtNxYTGFZOXchI4idxhtbDF67/UgKD4
+	 RJ8JEjb7X+l7U6WtSDctq0bMkMHyTKY8yP7MwpL+0uRK71zO+onK+mWp5X40NbSfR+6Gu
+	 9SHC+eWiPK/kW6R04+i94gqy2trC2S9kwRkBQhsPl10oZDSfPH/Y8Tc9WaNGJtSOZ5u5A
+	 QE7mb654FpATD1rPABS0Bhg4cz8P+0TeI7NloOpL2xagrTh6n9++CgPNyvccmzN4SJcCw
+	 YCo/nUVd9b3QdV3CUShMfpfJK5u5L6EbZFlB9wiVAzuiU1RVS/DkFcVDb3pgqpyGG9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dYgmeS1+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lf61VfDQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 024956078403;
-	Mon, 21 Dec 2026 17:29:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C363A6093EF8;
+	Mon, 21 Dec 2026 17:29:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dYgmeS1+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9348D1F000DB;
-	Mon, 21 Dec 2026 17:29:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lf61VfDQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6A4F1F000DE;
+	Mon, 21 Dec 2026 17:29:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874153;
-	bh=9Q1gggupUDBHFzEA5FO4+3dR9MCPyJawNMZ0POWnWbg=;
+	s=k20260515; t=1797874155;
+	bh=LD3+0EPZM7vKspaPcc7vvml4n4legdt32LZTfOK81Aw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dYgmeS1+JQUJXkkN16bIRtemrIrBYidg3PojKfVN1eBI6OFbFQaROvtBg+NLNaWdT
-	 fHRCWmRRgPVAO5DRehQoAfQpx/Jh/4k7fSJ54iw3U2DnHS7EJWmOEvVlcjSMNfqRCD
-	 bcnKzFx6EUh+AtZfkhGvySPXnJ55nW0R2G9O55yvrf8DH4L6IMQHXw9rgSv7apiRok
-	 ytfozREUsn1riltO0COvQ46wIL270/nrWy/uW2s0qp3p57rnMJkoM3eIRoveP0XRVd
-	 Y3HXSgXAHY6wwFSOZua8Bq4wulydPkN3cMOyCzgVLXQ5vJuaqrUXcb62JblPmYNSV9
-	 rXfC/FxymYwMA==
+	b=Lf61VfDQ5CN+pgCJK1K6elmpl5EMzsBw7FVCGGW12pysTzGA2qkcvk01vFBMdDfLK
+	 zTvVy6LHPArhwJoX6SkjEpkfqECf1SQ32zDAGCDNbTDp0njFN6zCzOHmao0hcLgbEo
+	 0kt0GYnUo/DwSckvHZVvGT24RD1t6JPD0B75cpqhUHdEjcMfD4RFL0NPJXGQl7XOjf
+	 Cowbg3CZ1VxrvPNWv0rp/WSVmhbxZN4L6JcIpVZTtHmN501tzh9DXx0YOBtyIl1EAo
+	 25Vgrcaj6nqDhca3QaEck5/XAGPQi7jKBPAIkD7T8uMuG4EJId0QrcwrLJfw33GhT8
+	 F2ak/9b7BlmVg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Logan Gunthorpe <logang@deltatee.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	andrew@lunn.ch,
-	hkallweit1@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
+	dmaengine@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] net: phy: split phy_probe() error paths
-Date: Mon, 21 Dec 2026 11:57:02 -0500
-Message-ID: <20261221171316.1184659-507-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] dmaengine: switchtec-dma: fix chan_status_irq cleanup on create() error
+Date: Mon, 21 Dec 2026 11:57:03 -0500
+Message-ID: <20261221171316.1184659-508-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,415 +71,313 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+From: Logan Gunthorpe <logang@deltatee.com>
 
-[ Upstream commit b6d201d9714531df2b0194ec7f4a4bcee0a89238 ]
+[ Upstream commit 268f9159ebf38a7ed134e5008e705d8ff99e1c20 ]
 
-phy_probe() uses one cleanup path for failures at every initialization
-stage. This runs cleanup for resources that have not been initialized.
+chan_status_irq stores an MSI-X vector index, but err_exit freed it
+with plain free_irq() instead of pci_free_irq(), which would free the
+wrong Linux IRQ. The guard also treated a valid vector index of 0 as
+unset, skipping the free entirely in that case and leaving the handler
+registered against soon-to-be-freed swdma_dev.
 
-After a successful probe and remove, phy_led_triggers_unregister() can
-leave phy_num_led_triggers non-zero after freeing the trigger array. If a
-subsequent probe fails before LED trigger registration, the common error
-path calls phy_led_triggers_unregister() with a NULL array and stale count,
-causing a NULL dereference.
+Initialize chan_status_irq to -1 and use the value being non-negative
+to signal when to free it with pci_free_irq().
 
-Split the cleanup by initialization stage so each failure path unwinds only
-the resources that may have been initialized. Unregister LED triggers
-before releasing the SFP upstream and ports, because the LED triggers are
-initialized after those resources and must be unwound first.
-
-Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-Link: https://patch.msgid.link/20260823035600.188864-2-xuanqiang.luo@linux.dev
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://lore.kernel.org/dmaengine/20260717223431.625EE1F000E9@smtp.kernel.org
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: Logan Gunthorpe <logang@deltatee.com>
+Link: https://patch.msgid.link/20260902062153.31048-6-logang@deltatee.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This commit should be backported to the checked-out 7.3.6 tree. It stops
-a NULL dereference in `phy_probe()` after a PHY is removed and then
-fails to probe again, and the patch applies to this tree unchanged.
+**Backport `268f9159ebf38` to the checked-out Linux `v7.3.6` tree.** A
+failed Switchtec probe can free `swdma_dev` while its threaded IRQ
+handler is still registered. The patch fixes both the vector-zero case
+and the mismatch between a PCI vector index and a Linux IRQ number. It
+applies cleanly and the patched driver compiles.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Record [1.1]:** Subsystem `net: phy`. Action is a cleanup split, but
-the body describes a crash fix. Intent: stop `phy_probe()` from running
-cleanup for resources that were never initialized on that attempt.
+| Step | Record: |
+|---|---|
+| 1.1 | **Subsystem** `dmaengine: switchtec-dma`. **Action** `fix`. The
+stated intent is to release the channel-status IRQ correctly when
+`switchtec_dma_create()` fails. |
+| 1.2 | `Reported-by: Sashiko <sashiko-bot@kernel.org>`. `Reviewed-by:
+Frank Li <Frank.Li@nxp.com>`. `Signed-off-by: Logan Gunthorpe
+<logang@deltatee.com>` and `Signed-off-by: Vinod Koul
+<vkoul@kernel.org>`. Two `Link:` trailers point to the [original report]
+(https://lore.kernel.org/dmaengine/20260717223431.625EE1F000E9@smtp.kern
+el.org/) and the [patch submission](https://patch.msgid.link/20260902062
+153.31048-6-logang@deltatee.com). The commit has no `Fixes:`, `Tested-
+by:`, `Acked-by:`, or stable `Cc:` trailer. |
+| 1.3 | The body describes two cleanup failures. A valid vector index of
+zero skips cleanup entirely. A nonzero index is passed directly to
+`free_irq()`, which expects a Linux IRQ number. The body identifies the
+stale handler and its soon-to-be-freed argument. It supplies no affected
+version, crash trace, or runtime reproduction. |
+| 1.4 | This is an explicit bug fix. The cleanup determines whether a
+registered handler can outlive the object it accesses. |
 
-**Record [1.2]:** Tags in the provided commit message:
-- `Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>` (author)
-- `Link: https://patch.msgid.link/20260823035600.188864-2-
-  xuanqiang.luo@linux.dev`
-- `Signed-off-by: Jakub Kicinski <kuba@kernel.org>` (netdev maintainer
-  applied it)
+### Phase 2 — Diff
 
-No `Reported-by:`, `Tested-by:`, `Reviewed-by:`, or `Cc: stable` in the
-provided message. The lore submission of the same diff does carry
-`Fixes: c8dbdc6e380e ("net: phy: register phy led_triggers during probe
-to avoid AB-BA deadlock")`. That tag is absent from the text under
-review; its absence is not treated as a reason to reject.
+| Step | Record: |
+|---|---|
+| 2.1 | One file, `drivers/dma/switchtec_dma.c`, **4 insertions and 2
+deletions**. Both hunks are in `switchtec_dma_create()`. |
+| 2.2 | The first hunk initializes the signed `chan_status_irq` field to
+`-1` after allocation. Successful IRQ registration subsequently stores
+the hardware vector index. The second hunk changes `err_exit` to release
+every recorded index `>= 0` through `pci_free_irq(pdev, index,
+swdma_dev)`. Failures before registration skip the release. |
+| 2.3 | **IRQ resource leak with possible use-after-free.**
+`pci_request_irq()` registers the handler on `pci_irq_vector(pdev,
+index)`. The old cleanup skipped index zero and could look up the wrong
+IRQ descriptor for other indices. The IRQ core also matches `dev_id`, so
+a wrong-number lookup can leave the real handler installed. |
+| 2.4 | The PCI release helper uses the same translation and cookie as
+registration, waits for executing handlers, and frees the allocated IRQ
+name. The driver already uses this helper on normal removal. Regression
+risk is low. |
 
-**Record [1.3]:** After a successful probe and `phy_remove()`,
-`phy_led_triggers_unregister()` frees the trigger array and stores NULL,
-but leaves `phy_num_led_triggers` non-zero. A later probe that fails
-before LED-trigger registration takes the shared error path and calls
-`phy_led_triggers_unregister()` again. The loop indexes a NULL array
-with the stale count and oopses. The fix unwinds only what that attempt
-initialized, and unregisters LED triggers before releasing the SFP
-upstream and ports.
+### Phase 3 — Git history
 
-**Record [1.4]:** This is a real bug fix written as an error-path split.
-The NULL dereference is explicit in the message and matches the code.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame attributes the request, saved index, faulty guard, and
+`free_irq()` call to Kelvin Cao’s `30eba9df76adf`, “Implement hardware
+initialization and cleanup.” Ancestry checks place its first mainline
+release in **v7.1** and confirm it is an ancestor of local `HEAD`. |
+| 3.2 | There is no `Fixes:` target. Inspection of the blame-identified
+commit establishes where the mismatch originated. |
+| 3.3 | Local history includes `01b4ef445a756`, which frees channel
+allocations on registration failure. Its diff leaves the faulty status-
+IRQ release in place. The candidate belongs to a series and fixes a
+distinct resource. |
+| 3.4 | `MAINTAINERS` lists author Logan Gunthorpe as a Switchtec DMA
+maintainer and Frank Li as a DMAengine reviewer. Logan’s local history
+includes fixes for this driver’s descriptor double-free and resource
+leaks. |
+| 3.5 | The preceding upstream commit `50bf400915d30` changes a channel-
+release helper’s return type. The candidate uses no part of that change.
+Its required field, PCI helpers, and error label all exist locally. |
 
-## Phase 2: Diff analysis
+### Phase 4 — Mailing-list evidence
 
-**Record [2.1]:** One file, `drivers/net/phy/phy_device.c`. About
-+11/−9. Only `phy_probe()` changes. Surgical, single-function.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the commit by patch ID to **v6 05/10**.
+Archived messages show this particular fix in v2 through v6. Frank Li
+reviewed v3. The v6 cover says the retained patches were unchanged from
+v5. The reviewed thread contains no objection or stable nomination for
+this fix. [Frank Li’s
+review](https://lore.kernel.org/dmaengine/amfFzMyBpD5sQw6u@lizhi-
+Precision-Tower-5810/) · [v6 cover](https://lore.kernel.org/dmaengine/20
+260902062153.31048-1-logang@deltatee.com/) |
+| 4.2 | `b4 dig -w` confirmed that the submission included DMAengine
+maintainer Vinod Koul, reviewer Frank Li, Switchtec DMA co-maintainer
+Kelvin Cao, and the DMAengine, PCI, and kernel mailing lists. |
+| 4.3 | Sashiko flagged the mismatched IRQ and vector-zero case as high
+severity during code review. The report identifies a possible stale
+handler. It supplies no observed crash or affected-user count. A later
+automated reply also questioned vector teardown. The local probe caller
+explicitly calls `pci_free_irq_vectors()` after create fails. [Original
+report](https://lore.kernel.org/dmaengine/20260717223431.625EE1F000E9@sm
+tp.kernel.org/) · [v6 review reply](https://lore.kernel.org/dmaengine/20
+260902063456.2C11B1F000E9@smtp.kernel.org/) |
+| 4.4 | Follow-up `5b4c561554b2f`, **v6 06/10**, releases the status IRQ
+before freeing individual channels. That closes an earlier window during
+channel teardown. The candidate independently fixes the handler
+surviving the final `kfree(swdma_dev)`. The follow-up also passes an
+apply check on top of the candidate locally. [Follow-up submission](http
+s://lore.kernel.org/dmaengine/20260902062153.31048-7-
+logang@deltatee.com/) |
+| 4.5 | Separate stable-list discussion remains **unverified**. Direct
+stable archive searches returned HTTP 403, and the web search found no
+matching discussion. |
 
-**Record [2.2]:**
-- Driver `probe()` failure and feature-read failure: `goto out` (SFP
-  release, port cleanup, LED unregister, reset) becomes `goto out_reset`
-  (reset only).
-- `phy_setup_ports()` failure and `genphy_c45_read_eee_adv()` failure:
-  `goto out_sfp_release` (SFP release, port cleanup, reset). LED
-  unregister is no longer called.
-- `of_phy_leds()` failure: `goto out_unreg_led_triggers`, which
-  unregisters LED triggers and then falls through to SFP/port cleanup
-  and reset.
-- LED unregister moves to before `sfp_bus_del_upstream()` /
-  `phy_cleanup_ports()`.
+### Phase 5 — Code semantics and reachability
 
-**Record [2.3]:** Memory-safety / NULL dereference, plus error-path
-cleanup that runs on objects that were not set up in this probe.
-Mechanism, verified in this tree:
+| Step | Record: |
+|---|---|
+| 5.1 | `switchtec_dma_create()` is the only modified function. |
+| 5.2 | Its sole caller is `switchtec_dma_probe()`, the driver’s PCI
+`.probe` callback. Creation runs during device binding. The registered
+status callback runs in an IRQ thread. |
+| 5.3 | Create allocates MSI-X vectors, reads the status-vector index,
+and calls `pci_request_irq()`. The handler uses its `swdma_dev` cookie
+to traverse `dma_dev->channels`. The error exit unmaps the BAR and frees
+that same `swdma_dev`. |
+| 5.4 | The verified path is PCI device probe → `switchtec_dma_probe()`
+→ `switchtec_dma_create()` → post-registration error cleanup. Manual
+driver binding is owner-write-only in sysfs. No direct unprivileged
+trigger was established. |
+| 5.5 | Both normal status-IRQ removal and per-channel IRQ cleanup use
+`pci_free_irq()` with the saved vector and matching cookie. The create-
+error call is the inconsistent one. |
 
-```140:154:drivers/net/phy/phy_led_triggers.c
-void phy_led_triggers_unregister(struct phy_device *phy)
-{
-        int i;
+### Phase 6 — Applicability to this checkout
 
-        for (i = 0; i < phy->phy_num_led_triggers; i++)
-                phy_led_trigger_unregister(&phy->phy_led_triggers[i]);
-        kfree(phy->phy_led_triggers);
-        phy->phy_led_triggers = NULL;
-        /* phy_num_led_triggers is not cleared */
-```
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **`v7.3.6`**, at `1a0388846138e`.
+The faulty guard and raw `free_irq()` call are present at the [local
+error exit](/home/sasha/linux-cve/drivers/dma/switchtec_dma.c:1326). |
+| 6.2 | `git apply --check --verbose` accepted both upstream hunks with
+a one-line offset each. No edits or prerequisite patches were needed. A
+temporary patched copy compiled to an x86-64 driver object against this
+checkout. |
+| 6.3 | Local file history, the IRQ-related history search, and
+inspection of the current function found no equivalent repair. The
+earlier channel-allocation fix leaves the mismatch intact. |
 
-`phy_led_trigger_unregister()` calls
-`led_trigger_unregister(&plt->trigger)`, so a NULL `phy_led_triggers`
-with a non-zero count dereferences NULL. `phy_device_create()` uses
-`kzalloc_obj()`, so the first probe starts with a zero count and an
-empty `ports` list (`INIT_LIST_HEAD`). `sfp_bus_del_upstream(NULL)`
-returns immediately. Early cleanup on a first probe is a no-op. The
-crash needs a previous successful registration followed by unregister.
+### Phase 7 — Subsystem context
 
-**Record [2.4]:** The new labels match initialization order: reset is
-taken before any of the failing steps; ports and SFP are set up in
-`phy_setup_ports()`; LED triggers are registered only after that;
-`of_phy_leds()` is the only failure after registration. Skipping
-SFP/port/LED cleanup before those steps does not drop resources that
-this probe acquired. `phy_setup_ports()` already calls
-`phy_cleanup_ports()` on its own failure, and a second call walks an
-empty list. No API or data-structure change. Regression risk is low.
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL** in reach. This is the DMAengine driver for
+matching Switchtec PCI functions. `CONFIG_SWITCHTEC_DMA` controls its
+build. |
+| 7.2 | The subsystem is active. The latest 20 local `drivers/dma`
+changes include fixes for probe cleanup, IRQ handling, and channel
+validation. The Switchtec file itself has received several targeted
+fixes since its introduction. |
 
-## Phase 3: Git history
+### Phase 8 — Impact and risk
 
-**Record [3.1]:** `git blame` on the shared `out:` path attributes
-`phy_led_triggers_unregister()` there to `c8dbdc6e380e7` (2026-02-24,
-Andrew Lunn), “net: phy: register phy led_triggers during probe to avoid
-AB-BA deadlock”. `sfp_bus_del_upstream()` on that path is
-`48774e87bbaa0` (2026-06-08). `phy_cleanup_ports()` is `b1e780bb37c64`
-(2026-06-08). The NULL store without clearing the count is
-`b7f0ee992adf6` (2025-04-22, “net: phy: leds: fix memory leak”). All
-three are ancestors of HEAD.
+| Step | Record: |
+|---|---|
+| 8.1 | Exposure is hardware- and configuration-specific. It requires a
+matching PCI device and an enabled Switchtec DMA driver. |
+| 8.2 | Registration of the status IRQ must succeed before a later probe
+step fails. Verified exits include zero configured channels, failed
+channel enumeration, and failed DMAengine registration. Clean probes
+bypass the faulty exit. Field frequency is unverified. |
+| 8.3 | **HIGH** severity. Vector zero deterministically skips release
+on those exits. A mismatched nonzero index can also leave the handler
+registered. An executing handler can then access freed device state. A
+field crash was not verified. |
+| 8.4 | **High benefit for affected systems, low regression risk.** The
+patch restores IRQ ownership on a failed probe with two localized
+changes. Its remaining limitation is the earlier channel-teardown window
+addressed by `5b4c561554b2f`. |
 
-**Record [3.2]:** The provided message has no `Fixes:` tag. The lore
-copy fixes `c8dbdc6e380e7`. `git merge-base --is-ancestor c8dbdc6e380e7
-HEAD` succeeds. That commit moved trigger registration into
-`phy_probe()` and put unregister on the single error label, which is
-what makes an early failure after `phy_remove()` call unregister with a
-stale count.
+### Phase 9 — Decision
 
-**Record [3.3]:** Recent history on this file is active phylib work
-(ports, SFP cleanup, EEE). `git log --grep='split phy_probe' --
-drivers/net/phy/phy_device.c` is empty. This fix is not already in the
-tree. It is patch 1 of 6 (“fix cleanup after probe failure”). Patches
-2–6 fix different bugs (SFP/port unwind order, `PHY_READY` timing,
-driver `remove` on later failure, default-port error propagation, a
-double-free after partial trigger registration). They edit the labels
-this patch introduces. This patch does not need them to be correct on
-the current code: the pre-image blob `94b2e85e00a37` is exactly
-`HEAD:drivers/net/phy/phy_device.c`.
+**9.1 — Record:** The local ownership mismatch, IRQ handler’s use of the
+freed object, established PCI helper pairing, maintainer review, clean
+application, and local tests favor backporting. Exposure is limited to
+failed probes on matching hardware. Hardware runtime behavior and field
+incidence remain unverified.
 
-**Record [3.4]:** Xuanqiang Luo already has phylib fixes in this tree
-(`dp83640` probe/clock fixes). Andrew Lunn is the phylib maintainer and
-shaped the unwind-order wording. Jakub Kicinski applied the patch.
-Maxime Chevallier replied `Reviewed-by` on 2026-08-31.
+**9.2 — Record:**
 
-**Record [3.5]:** No missing helper or type. `out_reset` still calls
-`phy_device_reset()`, which already ran at the start of `phy_probe()`.
-Standalone.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Matched request/release
+semantics, successful driver compilation, and four passing isolated
+cleanup tests. Hardware runtime testing remains unverified. |
+| Fixes a real bug | PASS | The checked-out error path skips a valid
+registration or looks up an IRQ using the wrong identifier. |
+| Important issue | PASS | A registered threaded handler can retain a
+pointer to freed kernel memory. |
+| Small and contained | PASS | Two hunks, one function, `+4/−2`. |
+| No new feature or API | PASS | Uses the existing signed field and PCI
+IRQ helper. |
+| Applies to the local tree | PASS | The exact upstream diff passed the
+apply check and compiled locally. |
 
-## Phase 4: Mailing list
+**9.3 — Record:** No exception is needed. This qualifies as a driver
+lifetime fix.
 
-**Record [4.1]:** No local SHA, so `b4 dig -c` was not usable. The
-message-id resolves on lore: https://lore.kernel.org/netdev/202608230356
-00.188864-2-xuanqiang.luo@linux.dev/ — `[PATCH net v5 1/6]`. Cover
-letter: https://lore.kernel.org/netdev/20260823035600.188864-1-
-xuanqiang.luo@linux.dev/ (`[PATCH net v5 0/6] net: phy: fix cleanup
-after probe failure`). Revisions: v3 and v4 links are in the cover. v5
-is the version whose diff matches the commit under review. v5 added the
-NULL-deref description and the `Fixes:` tag after review. Andrew Lunn
-asked for the “unwind LED triggers first” explanation in v4. Jakub asked
-for verb-style label names in v3. No NAK.
+**9.4 — Record:** The candidate corrects a verified failure on `v7.3.6`
+independently of the follow-up that moves IRQ release earlier in
+teardown.
 
-**Record [4.2]:** To/Cc includes Andrew Lunn, Maxime Chevallier, Heiner
-Kallweit, Russell King, Jakub Kicinski, David Miller, Eric Dumazet,
-Paolo Abeni, and `netdev@vger.kernel.org`. Maxime Chevallier sent
-`Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>`.
+### Verification
 
-**Record [4.3]:** No separate bugzilla or syzbot report. The failure
-mode is from code analysis, and it matches
-`phy_led_triggers_unregister()` and `phy_remove()` in this tree.
-
-**Record [4.4]:** Series context is above. Patch 6 fixes a different
-double-free inside `phy_led_triggers_register()` that already exists
-here; this patch neither causes it nor depends on that fix.
-`of_phy_leds()` failure still unregisters triggers.
-
-**Record [4.5]:** No stable-list discussion was located for this
-subject. Not used as a negative signal.
-
-## Phase 5: Call chain
-
-**Record [5.1]:** Modified function: `phy_probe()`.
-
-**Record [5.2]:** `phy_driver_register()` sets `driver.probe =
-phy_probe` and `driver.remove = phy_remove` on `&mdio_bus_type`. The
-driver core calls `phy_probe()` on match, bind, and module load, and
-`phy_remove()` on unbind. `phy_attach_direct()` can also probe a genphy
-driver.
-
-**Record [5.3]:** Callees on the changed paths: `phy_device_reset()`,
-`sfp_bus_del_upstream()`, `phy_cleanup_ports()`,
-`phy_led_triggers_unregister()`. Unregister walks `phy_num_led_triggers`
-and calls `led_trigger_unregister()`.
-
-**Record [5.4]:** Reachable from PHY driver bind. The oops needs
-`CONFIG_LED_TRIGGER_PHY` (otherwise unregister is an empty inline), a
-non-SFP PHY with at least one supported speed, a prior successful probe
-plus remove (or an `of_phy_leds()` failure that already unregistered),
-and a later probe that fails before `phy_led_triggers_register()`.
-Failures that hit it include the driver `probe()` callback,
-`get_features` / `genphy_read_abilities()`, `phy_setup_ports()`, and
-`genphy_c45_read_eee_adv()`. Bind/unbind is typically privileged. An
-MDIO or resource error on rebind is enough; no special ioctl is
-required.
-
-**Record [5.5]:** The stale count is only in
-`phy_led_triggers_unregister()`. `phy_led_triggers_register()`
-overwrites the count when registration runs again, so a successful
-reprobe is fine. The bad call is unregister without a new registration.
-
-## Phase 6: This tree
-
-**Record [6.1]:** `git describe HEAD` is `v7.3.6`. Makefile is `VERSION
-= 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. `phy_probe()` still has the
-single `out:` label at lines 3814–3826, including unconditional
-`phy_led_triggers_unregister()` for non-SFP PHYs. The bug is present. It
-dates from `c8dbdc6e380e7` (v7.3 contains it; Linux 7.3 is 2026-10-18).
-
-**Record [6.2]:** Clean apply. Local blob
-`94b2e85e00a379cf4da87b03abb01bca6e05d1b5` is the patch’s pre-image
-index `94b2e85e00a37`.
-
-**Record [6.3]:** No earlier fix for this NULL dereference in this
-file’s history.
-
-## Phase 7: Subsystem
-
-**Record [7.1]:** `drivers/net/phy/` phylib. Criticality: IMPORTANT.
-Every Ethernet PHY using phylib goes through `phy_probe()`.
-
-**Record [7.2]:** Active. Multiple 2026 fixes on this file (ports, SFP,
-EEE, LED triggers). The buggy pattern is recent, not legacy code from
-early phylib.
-
-## Phase 8: Impact and risk
-
-**Record [8.1]:** Config-specific (`CONFIG_LED_TRIGGER_PHY`, which
-depends on `LEDS_TRIGGERS` and is not selected by in-tree defconfigs)
-and device-specific (non-SFP PHYs). The code lives in the shared PHY
-probe path.
-
-**Record [8.2]:** Trigger is a failed reprobe after a successful
-probe/remove cycle, or a second probe after `of_phy_leds()` failed and
-unregistered triggers. Not every boot. Rebind, module reload, or a later
-probe retry with an MDIO/SFP/`-ENOMEM` failure will hit it. Unprivileged
-userspace does not normally bind MDIO drivers.
-
-**Record [8.3]:** NULL dereference in `phy_led_triggers_unregister()`
-during probe. Kernel oops. Severity HIGH (crash on a real probe path;
-not a silent warning).
-
-**Record [8.4]:** Benefit is high for kernels with PHY LED triggers:
-probe failure stays a probe error instead of an oops. Risk is low: one
-function, cleanup labels aligned with init order, same blob as
-mainline’s pre-image. Ratio favors backport.
-
-## Phase 9: Synthesis
-
-**For:** Verified NULL-deref oops; introducing commit is in 7.3.6; fix
-is small and matches init order; phylib maintainer review and Maxime
-Chevallier’s `Reviewed-by`; netdev maintainer applied it; clean apply;
-self-contained relative to the rest of the series.
-
-**Against:** Needs `CONFIG_LED_TRIGGER_PHY` and a failed reprobe, so it
-is not universal. No `Tested-by` on this patch. The other five patches
-fix additional probe-cleanup bugs and are not included here; they are
-not required for this oops fix.
-
-**Unresolved:** The mainline SHA is not in this checkout, so `b4 dig -c`
-could not be run. The lore v5 diff is byte-for-byte the change under
-review, including the base blob.
-
-Stable checklist:
-1. Obviously correct and tested? **PASS** on inspection and maintainer
-   review. No separate `Tested-by`.
-2. Fixes a real bug that affects users? **PASS**. Stale count plus NULL
-   array on the shared error path.
-3. Important (crash, security, corruption, deadlock)? **PASS**. Probe-
-   time NULL dereference oops.
-4. Small and contained? **PASS**. One function, ~20 lines.
-5. No new features or APIs? **PASS**.
-6. Applies to this tree? **PASS**. Identical pre-image blob.
-
-Exception category: none. It qualifies as a normal crash fix.
-
-Backporting prevents a phylib oops when a non-SFP PHY with LED triggers
-is removed and a later probe fails before those triggers are registered
-again. The change only skips cleanup that this probe did not set up, and
-it still releases SFP, ports, and LED triggers on the paths that did set
-them up.
-
-Verification:
-- [Phase 1] Parsed subject `net: phy: split phy_probe() error paths` and
-  tags: author SOB, msgid link, Jakub Kicinski SOB. No `Reported-by` /
-  `Tested-by` / `Cc: stable` in the provided message.
-- [Phase 1] Lore raw patch at `20260823035600.188864-2` includes `Fixes:
-  c8dbdc6e380e` and is labeled `[PATCH net v5 1/6]`.
-- [Phase 2] Local `phy_probe()` still uses one `out:` label (lines
-  3814–3826) that always calls `phy_led_triggers_unregister()` for non-
-  SFP PHYs.
-- [Phase 2] `phy_led_triggers_unregister()` frees and NULLs
-  `phy_led_triggers` and does not clear `phy_num_led_triggers`
-  (`drivers/net/phy/phy_led_triggers.c`).
-- [Phase 2] `phy_device_create()` `kzalloc_obj`s the device and
-  `INIT_LIST_HEAD(&dev->ports)`. `sfp_bus_del_upstream()` no-ops on
-  NULL.
-- [Phase 2] With `CONFIG_LED_TRIGGER_PHY` unset, the header provides an
-  empty inline unregister. The oops requires that option.
-- [Phase 3] `git blame`: unregister-on-error is `c8dbdc6e380e7`
-  (2026-02-24). `git merge-base --is-ancestor` confirms it and
-  `b7f0ee992adf6` are in HEAD.
-- [Phase 3] `git log --grep='split phy_probe' --
-  drivers/net/phy/phy_device.c` returned nothing.
-- [Phase 3] Author has prior phylib commits in this tree (`dp83640`
-  fixes).
-- [Phase 4] Cover letter `188864-1` describes patches 1–6 as separate
-  cleanup bugs. v5 changelog records Andrew Lunn’s order comment and the
-  added NULL-deref text.
-- [Phase 4] Lore search shows Maxime Chevallier’s `Reviewed-by` on
-  2026-08-31 and no NAK. v4 and v5 both exist; the reviewed diff matches
-  this commit.
-- [Phase 4] `b4 dig -c` not run: the applied SHA is not in this
-  checkout.
-- [Phase 5] `phy_driver_register()` assigns `probe = phy_probe` and
-  `remove = phy_remove`.
-- [Phase 6] `git describe HEAD` → `v7.3.6`. `git hash-object
-  drivers/net/phy/phy_device.c` →
-  `94b2e85e00a379cf4da87b03abb01bca6e05d1b5`, the patch base.
-- [Phase 6] No in-tree `arch/*/configs` hit for `LED_TRIGGER_PHY`.
-- [Phase 8] Failure mode is a NULL dereference oops on failed reprobe,
-  not a warning-only path.
-- UNVERIFIED: mainline commit SHA, and whether any particular distro
-  config enables `LED_TRIGGER_PHY`. Neither changes the code-level
-  result in this tree.
+- **Phase 1:** Located the commit by a path-limited subject search and
+  checked its full message, authorship, and trailers with `git show`.
+- **Phase 2:** Checked `git show --numstat --patch`, the local create
+  and remove paths, the PCI helper implementations, and IRQ-core
+  `dev_id` matching. [PCI IRQ helpers](/home/sasha/linux-
+  cve/drivers/pci/irq.c:37) · [Vector translation](/home/sasha/linux-
+  cve/drivers/pci/msi/api.c:311) · [IRQ action
+  matching](/home/sasha/linux-cve/kernel/irq/manage.c:1890)
+- **Phase 3:** Ran line-limited blame, `git show` on the introducing and
+  neighboring commits, and path-limited file and author history. `git
+  merge-base --is-ancestor` excluded the introduction from `v7.0` and
+  confirmed it in `v7.1-rc1`, `v7.1`, and `HEAD`. [Driver
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:26432)
+- **Phase 4:** The first bounded `b4 dig` timed out. The retry and `-w`
+  completed. `-a` timed out, so I verified the revisions from archived
+  message headers and the v6 cover. Direct web and raw-message requests
+  encountered errors, but the downloaded thread mailbox and `b4` archive
+  contained the patch, original report, reviewer reply, and series
+  discussion. Stable-list history remains unverified.
+- **Phase 5:** Semcode was unavailable. Scoped searches and source
+  inspection verified the caller, PCI probe dispatch, threaded handler,
+  sibling cleanup paths, and bind permissions. [Probe
+  dispatch](/home/sasha/linux-cve/drivers/pci/pci-driver.c:354) ·
+  [Status handler](/home/sasha/linux-
+  cve/drivers/dma/switchtec_dma.c:840) · [Bind
+  permissions](/home/sasha/linux-cve/drivers/base/bus.c:277)
+- **Phase 6:** Checked the exact tag, Makefile version, file history,
+  and clean patch application. Applied the candidate only to a temporary
+  copy and compiled `switchtec_dma.o`. The local `.config` has the
+  driver disabled, so the build explicitly targeted that object. The
+  tracked driver remained unchanged.
+- **Phase 7:** Checked the driver’s Kconfig, Makefile entry, PCI match
+  table, maintainer entries, and the latest 20 DMA subsystem commits.
+  [Driver configuration](/home/sasha/linux-cve/drivers/dma/Kconfig:590)
+  · [PCI driver registration](/home/sasha/linux-
+  cve/drivers/dma/switchtec_dma.c:1457)
+- **Phase 8:** Traced all post-registration error exits. Tested the
+  patched initialization, saved index, guard, and helper arguments with
+  a mock release function. The unregistered case made zero calls.
+  Registered indices `0`, `7`, and `65535` each made one call with the
+  expected device, index, and cookie. [Local registration and failure
+  paths](/home/sasha/linux-cve/drivers/dma/switchtec_dma.c:1266)
+- **Phase 9:** Compared the verified scope and behavior with the
+  checkout’s stable rules and inspected the exact follow-up diff to
+  distinguish the two lifetime fixes. [Local stable kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:7)
 
 **YES**
 
- drivers/net/phy/phy_device.c | 20 +++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+ drivers/dma/switchtec_dma.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
-index 5ec2bfdb23370..bf8730371c36a 100644
---- a/drivers/net/phy/phy_device.c
-+++ b/drivers/net/phy/phy_device.c
-@@ -3722,7 +3722,7 @@ static int phy_probe(struct device *dev)
- 	if (phydev->drv->probe) {
- 		err = phydev->drv->probe(phydev);
- 		if (err)
--			goto out;
-+			goto out_reset;
- 	}
+diff --git a/drivers/dma/switchtec_dma.c b/drivers/dma/switchtec_dma.c
+index 1708e7ff840dd..fecbc6cee7c49 100644
+--- a/drivers/dma/switchtec_dma.c
++++ b/drivers/dma/switchtec_dma.c
+@@ -1250,6 +1250,8 @@ static int switchtec_dma_create(struct pci_dev *pdev)
+ 	if (!swdma_dev)
+ 		return -ENOMEM;
  
- 	phy_disable_interrupts(phydev);
-@@ -3743,7 +3743,7 @@ static int phy_probe(struct device *dev)
- 		err = genphy_read_abilities(phydev);
- 
- 	if (err)
--		goto out;
-+		goto out_reset;
- 
- 	if (!linkmode_test_bit(ETHTOOL_LINK_MODE_Autoneg_BIT,
- 			       phydev->supported))
-@@ -3760,7 +3760,7 @@ static int phy_probe(struct device *dev)
- 
- 	err = phy_setup_ports(phydev);
- 	if (err)
--		goto out;
-+		goto out_sfp_release;
- 
- 	phy_advertise_supported(phydev);
- 
-@@ -3769,7 +3769,7 @@ static int phy_probe(struct device *dev)
- 	 */
- 	err = genphy_c45_read_eee_adv(phydev, phydev->advertising_eee);
- 	if (err)
--		goto out;
-+		goto out_sfp_release;
- 
- 	/* Get the EEE modes we want to prohibit. */
- 	of_set_phy_eee_broken(phydev);
-@@ -3822,20 +3822,22 @@ static int phy_probe(struct device *dev)
- 	if (IS_ENABLED(CONFIG_PHYLIB_LEDS) && !phy_driver_is_genphy(phydev)) {
- 		err = of_phy_leds(phydev);
- 		if (err)
--			goto out;
-+			goto out_unreg_led_triggers;
- 	}
- 
- 	return 0;
- 
--out:
-+out_unreg_led_triggers:
-+	if (!phydev->is_on_sfp_module)
-+		phy_led_triggers_unregister(phydev);
++	swdma_dev->chan_status_irq = -1;
 +
-+out_sfp_release:
- 	sfp_bus_del_upstream(phydev->sfp_bus);
- 	phydev->sfp_bus = NULL;
+ 	swdma_dev->bar = ioremap(pci_resource_start(pdev, 0),
+ 				 pci_resource_len(pdev, 0));
  
- 	phy_cleanup_ports(phydev);
+@@ -1324,8 +1326,8 @@ static int switchtec_dma_create(struct pci_dev *pdev)
+ 	switchtec_dma_chans_free(swdma_dev);
  
--	if (!phydev->is_on_sfp_module)
--		phy_led_triggers_unregister(phydev);
--
-+out_reset:
- 	/* Re-assert the reset signal on error */
- 	phy_device_reset(phydev, 1);
+ err_exit:
+-	if (swdma_dev->chan_status_irq)
+-		free_irq(swdma_dev->chan_status_irq, swdma_dev);
++	if (swdma_dev->chan_status_irq >= 0)
++		pci_free_irq(pdev, swdma_dev->chan_status_irq, swdma_dev);
  
+ 	iounmap(swdma_dev->bar);
+ 	kfree(swdma_dev);
 -- 
 2.53.0
 
