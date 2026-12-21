@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874312;
-	b=azfPdvgV78+SfE5T8BJ2rCvNNKgvu9GTGkqf9TbciPo/hi2p7e6s8CBYZJ+9jmVcnt13
-	 oXt8RCRTM3gvPyKpKoJCmiX1jHmnOn8ggfNmDYgNxSV6Ovvcovy0HF791ZhCVvPg2UVmY
-	 g9JAtBjzAovH8p0VIFtVXRPQLg2OyuwnQXw78gWBKxFbuMg/091smHsmGaFWXdR+Y9ndP
-	 eLHrsQ3P/woRPIUjg4LpJr4e6HlyCW/kpw4VwhC8yq5xGuhjczRa5c//+43b+Ls/0Ax2Z
-	 hDSCr861OCWprG6i8iDAYQYue23GhMMJy1FOMRcVjnKuU36Z0WxQHN6ODC8JIQMr9nQ==
+	t=1797874314;
+	b=w0b9kJ4pVi4s1vkh7RSqMgQ+16Yvg3wrByte9NRxRZVaJVeY5IEuhq1ZU/Lt2g1r9A4l
+	 ErWGqZwnkYPE0hE5Frj6B1UCujgV/xQWbcwrbj/gAo/gZyWiw82F4t302i/aCfnLgiB9i
+	 dZM5WvbS8mjre3RgUGpYDrvD5V24yNQ6DTB+Q4Mu0TZvxEdiUh7g06XYmO/8yohxvJaM2
+	 rD47sZJ9NA9OsomI2t7WGM+OnI/SB9L0O5dfiwODiFxQUAtNm4NyfOlFlW9sW+3ImLi8M
+	 jRHb4yHpw+GyScj8Apcb6dn/xBMn/mXV6rM9q+SLXxSGUBHB9Ak8matMFvqIeAq8MmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874312;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874314;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=9vBdsja0WjUWUKgm/gh9r2TTC8ygHh2W52EBAFM/thc=;
-	b=aHwlbdEqBpEzHLHiy655bp/P9UCME7fio3fCo9Ys/+CkWl9CehbRxGyXhEKogvU1J8ys
-	 NSZLA9Muar6Kfg/PBaebT3F4hYMQRWD6l1RIDKXneuRNzKEBc6rdLXtrdX4VhwK+ty+Ds
-	 wxGrWQJ/XriUou8i2WBON7ntMeEYtYyhipVr5GbIZUwdjnLVoaDJf8xmDZfZzJHJFuM2o
-	 BQBu28u2k4FQ/jDC9diM0fxAwPWINMBAb7dl3Jn/+wulLh3iGp0O1KcO8okSnt43cOBBx
-	 2Ne0b6Co74b838nWD3i7WkDOnkC2qrERGfvAlxaBta+6/gqHwaRSaBOndxloQi5VRtQ==
+	bh=J9dL/hNrHvetX+jva27P9Nnj6a7X4BPd0yID4JaNf0s=;
+	b=mkyEsTyQ/aSHhcAv0Nyl6g/DnMkJM/SrJpn1FRIupgDb5eVZdmcSphd0JOil+W0xxiKo
+	 758PRu8LCFXGMRbhYOfUoMCu863kQLPSre6BSenU+7KesOdmap7jAU6lCt9Cd1YctzzFf
+	 B7GhEcrc+zivXL2j+EDmfWdLqLHGRh+/g9RyQrWsKp5fV+HrJ7ephABzhvvKzuG3pTqmc
+	 8zn9l+jEq9fg9zVG3uf/13CtbkgyxHIo+LgXl+pmasFINcIq+J1MhGFOXaFxT6BaK3TtH
+	 LcY6X+gpAkmbXVbSJ9Iy0uCazuHS2HAGU1wn9SsJNCwFR2TZMWkMtKGZn83j871YdAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YHPgjpK/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEKBc2MS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B43286106ECE;
-	Mon, 21 Dec 2026 17:31:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B26B86106EE7;
+	Mon, 21 Dec 2026 17:31:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YHPgjpK/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86D2C1F008B3;
-	Mon, 21 Dec 2026 17:31:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEKBc2MS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 808AA1F000D9;
+	Mon, 21 Dec 2026 17:31:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874312;
-	bh=9vBdsja0WjUWUKgm/gh9r2TTC8ygHh2W52EBAFM/thc=;
+	s=k20260515; t=1797874314;
+	bh=J9dL/hNrHvetX+jva27P9Nnj6a7X4BPd0yID4JaNf0s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YHPgjpK/yscoyd0weQX3hBhtW+nMzvyZmyX3wCBzMVlwtgrkcFBT0TJWAsP369ybM
-	 hbytmdZ+AyrmsXtqzZ0tNt5wkv6O0EuS+ognA/a3+R9uL0Nt5rpl2k5WshPLNEuR2M
-	 r4Q42FNmPflpmUzitJnhSH3hj9CLfIsDz2bC7LTfw3gCLRf3WpRKfcJM/d5jFucXWO
-	 esqwM58ep7xupWqJtG1Z7An0y9HkR6+g/dtFouRQTnpSEv4Kue/CdnjT7ydiTPU9ZQ
-	 nEx3Rjm6Ces+5uiak1/SbpyN7LGf4Z2/hq9olHltZG6TPos+m12eHdLjlojzFkoLgJ
-	 MyTW9LOGdsJQg==
+	b=cEKBc2MS5mzUYHslVtmcsY/ULCgcJdZa4i8LgbfEC7vhO92wbM5ho0sji74pVY5yx
+	 lTJncv5xczk2E9UpDLcoTN4qqv36sI/+vhfTzJG2ZTcg6m0S4tQaj8hvFTyLrbkD1Z
+	 qylFtV95gh+XVckeY7BrEtm1RzMlJ1MyuYr51h3SSBeGmX2gYw1K2NEPZaDXKDgmvp
+	 /yiLKrs0UU6bFZnAMtH9Bi8PbwvzTFD01yiyZNdGw12mbq81GXcBlCoUzqLBJslUgb
+	 /PgqbA63dE45l7O86VZIQHysm39IIpYkgwfWrjz8GLUUoiuPTVKCBDwnYgPshrRm2Y
+	 U/lPD1A9C/QwA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Eva Kurchatova <eva.kurchatova@virtuozzo.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	John Stultz <jstultz@google.com>,
+Cc: Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	tglx@linutronix.de,
-	shuah@kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftests: timers: Count what tick is worth in the drift estimate
-Date: Mon, 21 Dec 2026 11:58:30 -0500
-Message-ID: <20261221171316.1184659-595-sashal@kernel.org>
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-parisc@vger.kernel.org,
+	alsa-devel@alsa-project.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: parisc: harmony: Use devres card management
+Date: Mon, 21 Dec 2026 11:58:31 -0500
+Message-ID: <20261221171316.1184659-596-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,230 +71,337 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+From: Takashi Iwai <tiwai@suse.de>
 
-[ Upstream commit a252cb93e1568d9f0754b9b2ac4829d896daa14e ]
+[ Upstream commit 519dd2e50cd7c8626b911fad2dfca65df3058e67 ]
 
-raw_skew measures the drift between CLOCK_MONOTONIC and
-CLOCK_MONOTONIC_RAW and compares it against the adjustment adjtimex()
-reports, but for the latter it reads only tx.freq. The kernel takes
-the tick value into the adjustment as well, worth a microsecond of the
-tick length per unit, a hundred ppm each, and a time synchronisation
-daemon does put the coarse part of its correction there.  Where it
-does, the two numbers cannot meet:
+The harmony driver's remove callback is nothing but a simple
+snd_card_free() call, so let's use the devres for managing the card,
+for simplifying the handling.
 
-  # Estimating clock drift: -51.724(est) 48.277(act)	[FAILED]
+Now the card is created via snd_devm_card_new() that is auto-cleaned
+up at probe for errors.
 
-On the machine measured, chronyd held freq at 48.278 ppm with tick at
-9999, so the correction really applied is -51.722 ppm, which is what
-the clocks show. The skip for an externally adjusted clock does not
-catch this: the clock is steady, the offset is zero, and neither freq
-nor tick moves during the run.
-
-Count what tick is worth alongside freq. On the same machine:
-
-  # Estimating clock drift: -51.724(est) -51.723(act)	[OK]
-
-Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
-Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-Acked-by: John Stultz <jstultz@google.com>
-Link: https://patch.msgid.link/20260917015237.2462954-1-eva.kurchatova@virtuozzo.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20261003105719.1070427-5-tiwai@suse.de
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This one is a **YES** for 7.3.6. It only changes a test program, not the
-kernel. It stops the default `raw_skew` timers selftest from reporting a
-false FAILED when chronyd has adjusted the kernel's `tick` value. The
-patch applies cleanly here and carries no runtime risk to the kernel.
-
-## Phase 1: Commit message
-
-- **1.1 Subject:** the prefix is `selftests: timers:`. The verb "count"
-  means account for something that was being left out. The claimed
-  intent is to include the `tick` adjustment in the expected drift.
-- **1.2 Tags:**
-  - SoB from Eva Kurchatova (author) and Thomas Gleixner (tip
-    maintainer, who applied it).
-  - Acked-by John Stultz, who wrote the original test.
-  - `Link:` to patch.msgid.
-  - No Reported-by, Tested-by, Fixes: or Cc: stable.
-- **1.3 Body:** `raw_skew` compares the measured MONOTONIC-vs-RAW drift
-  with the adjustment it reads from `adjtimex()`, but it reads only
-  `tx.freq`. When chronyd puts the coarse part of its correction into
-  `tick`, the test fails:
-  - Before: `-51.724(est) 48.277(act) [FAILED]`
-  - After: `-51.724(est) -51.723(act) [OK]`
-
-  The SKIP path for an externally adjusted clock does not catch this
-case, because freq and tick stay constant during the run.
-- **1.4 Hidden fix?** It is openly a fix, but for a false test failure,
-  not a kernel bug.
-
-## Phase 2: The diff
-
-- **2.1:** one file, `tools/testing/selftests/timers/raw_skew.c`,
-  +12/−0, all in `main()`.
-- **2.2:** after averaging `freq`, the patch adds `(tx1.tick + tx2.tick
-  − 2·tick_nom) · (USEC_PER_SEC/tick_nom) · 1000 / 2`, where `tick_nom =
-  USEC_PER_SEC / sysconf(_SC_CLK_TCK)`.
-- **2.3 Category:** a logic fix in the test's expected-value
-  calculation. The kernel counts `tick_usec` in the length of a second:
-  `second_length = tick_usec * NSEC_PER_USEC * USER_HZ <<
-  NTP_SCALE_SHIFT` (`kernel/time/ntp.c:267` in this tree). With
-  USER_HZ=100, one unit of tick is worth 100 ppm. The test ignored that.
-- **2.4 Quality:** I checked the arithmetic by hand. tick=9999 gives
-  (−2)·100·1000/2 = −100000, i.e. −100.000 ppm in the test's
-  thousandths-of-a-ppm units, so 48.277 − 100 = −51.723. That matches
-  the commit message. Only a userspace test changes, so there is no
-  kernel regression risk. The worst case is a wrong test verdict.
-
-## Phase 3: Git history
-
-- **3.1 Blame:** the freq-only calculation dates to 51f91cbdf5450b (John
-  Stultz, 2015). The average was later fixed in e8b03aef194c3 (2023). So
-  the gap is old and present in this tree.
-- **3.2 Fixes: tag:** there isn't one; the gap has existed since the
-  test was written.
-- **3.3 Related commits:** this is patch 1/2. Patch 2/2 (b03638013add0)
-  only touches `posix_timers.c`, so this patch stands alone. The latest
-  change to `raw_skew.c` in this tree is 54200b87489b3.
-- **3.4 Author:** an occasional selftests contributor; Thomas Gleixner
-  applied the patch.
-- **3.5 Dependencies:** `USEC_PER_SEC` comes from
-  `tools/testing/selftests/clock-helpers.h` (1000000LL), which this tree
-  already includes. No other prerequisites.
-
-## Phase 4: Mailing list
-
-- **4.1:** `b4 dig -a` finds a single version, picked up by tip-bot2
-  into timers/core on 2026-09-29.
-- **4.2:** I pulled the thread with lei (6 messages). John Stultz acked
-  it: "I've not closely reviewed the math, but it looks roughly ok to
-  me… Thanks for fixing this!" The CC list covered the timekeeping
-  maintainers, Miroslav Lichvar (chrony) and linux-kselftest.
-- **4.3–4.5:** there is no bug report beyond the author's own
-  measurement. Nobody objected, and nobody discussed stable in the
-  thread.
-
-## Phase 5: Code reach
-
-The only function touched is `main()` of a userspace test. `raw_skew` is
-in the timers `TEST_GEN_PROGS` list, the non-destructive set that runs
-by default under `make run_tests`. CI systems that run kselftests on
-stable kernels will run it. No kernel code is reachable from this
-change.
-
-## Phase 6: This tree
-
-- **6.1:** the tree is v7.3.6. The context in the file is identical to
-  the patch's preimage. The commit is not in the tree; it first appears
-  in v7.4-rc1.
-- **6.2:** `git apply --check` of the upstream patch succeeds.
-- **6.3:** no other fix for this is already present.
-
-## Phase 7: Subsystem
-
-This is the timers selftests: peripheral test code, but used to validate
-core timekeeping on stable kernels.
-
-## Phase 8: Impact and risk
-
-- **8.1–8.2 Who hits it:** anyone running the timers selftests while
-  chronyd (or similar) disciplines the clock through `tick`. Chrony on
-  Linux uses `tick` once the correction passes roughly 50 ppm, as in the
-  example. I did not check chrony's source for the exact threshold.
-- **8.3 Severity:** a false FAILED from a default selftest. That is low
-  severity for the kernel, but it is noise in stable validation.
-- **8.4 Risk vs benefit:** the benefit is small but real, and the risk
-  to the kernel is effectively zero.
-
-## Phase 9: Synthesis
-
-**For:**
-- It fixes a real, reproducible false failure in a default kselftest.
-- The change is small and obviously correct; the math checks out against
-  `ntp.c`.
-- The test's original author acked it.
-- It applies cleanly and needs nothing else.
-- It cannot affect the running kernel.
-
-**Against:**
-- It does not fix a kernel bug.
-- It only shows up on systems where a time daemon has moved `tick`.
-
-**Stable rules:**
-1. Obviously correct and tested: PASS (the commit shows before and after
-   results; the arithmetic is verified).
-2. Fixes a real bug: PASS (a false test failure).
-3. Important issue: FAIL as written. Selftest fixes are routinely
-   accepted anyway because they keep stable test results clean.
-4. Small and contained: PASS (+12 lines, one file).
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS (checked with `git apply --check`).
-
-No exception category applies directly. The closest is a test or build-
-style fix with no runtime impact.
+**Backport `519dd2e50cd7` to the checked-out v7.3.6 tree.** Harmony
+already frees the card on every probe failure. The bug is on successful
+probe followed by detach. I cross-built the PA-RISC bus and verified
+that its remove callback compiles to `.remove = ((void *)0)`. The driver
+core therefore never reaches `snd_harmony_remove()`. The ALSA card and
+its IRQ handler stay registered, and module unload can leave the handler
+pointing into unloaded code. The candidate makes card cleanup run
+through the driver core’s devres release path. [PA-RISC
+bus](/home/sasha/linux-cve/arch/parisc/kernel/drivers.c:619) · [Driver-
+core detach](/home/sasha/linux-cve/drivers/base/dd.c:1357) · [Harmony
+resource release](/home/sasha/linux-cve/sound/parisc/harmony.c:820)
 
 ## Verification
-- [Phase 1] Read the upstream commit message with `git show
-  a252cb93e1568`. Tags: two SoBs, Acked-by John Stultz, Link.
-- [Phase 2] Read the diff: +12 lines in `main()` of `raw_skew.c`.
-  Checked the formula against `kernel/time/ntp.c:267` in this tree.
-- [Phase 3] `git blame`: the freq-only average comes from 51f91cbdf5450b
-  (2015) and e8b03aef194c3 (2023).
-- [Phase 3] Confirmed `USEC_PER_SEC` is defined in
-  `tools/testing/selftests/clock-helpers.h`, which the test includes.
-- [Phase 3] Patch 2/2 (b03638013add0) only touches `posix_timers.c`, so
-  it is not needed here.
-- [Phase 4] `b4 dig -a`: single version, applied through tip
-  timers/core.
-- [Phase 4] Read the thread fetched with lei: John Stultz acked it, no
-  objections.
-- [Phase 5] Timers Makefile: `raw_skew` is in `TEST_GEN_PROGS` (the
-  default run).
-- [Phase 6] `git describe HEAD` gives v7.3.6. The preimage matches. The
-  commit is not an ancestor of HEAD (exit code 1) and first appears in
-  pm-7.4-rc1. `git apply --check` succeeds.
-- UNVERIFIED: chrony's exact threshold for moving `tick`, and how often
-  stable CI hits this failure.
+
+### Phase 1 — Commit message
+
+- **1.1 Record:** `git show` identified the subsystem as `ALSA: parisc:
+  harmony`, the verb as “Use,” and the stated intent as simplifying card
+  lifetime management with devres.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Takashi Iwai
+  <tiwai@suse.de>` and `Link:
+  https://patch.msgid.link/20261003105719.1070427-5-tiwai@suse.de`.
+  There are no reporter, tester, reviewer, acknowledgement, `Fixes`, or
+  stable trailers. [Original submission](https://patch.msgid.link/202610
+  03105719.1070427-5-tiwai@suse.de)
+- **1.3 Record:** The author describes replacing a one-call remove
+  callback and simplifying probe-error cleanup. The message gives no
+  symptom, crash trace, affected release, or bug report.
+- **1.4 Record:** This is a hidden removal fix. The author’s description
+  assumes the old callback runs. The local bus build and driver-core
+  dispatch show why that assumption fails for Harmony.
+
+### Phase 2 — Diff and ownership
+
+- **2.1 Record:** `git show --numstat` reports one file,
+  `sound/parisc/harmony.c`, with **7 insertions and 17 deletions**. The
+  patch changes `snd_harmony_probe()`, deletes `snd_harmony_remove()`,
+  and drops its entry from `snd_harmony_driver`. `snd_harmony_create()`
+  appears only as diff context.
+- **2.2 Record:** Allocation changes from `snd_card_new()` to
+  `snd_devm_card_new()`. The four later failures—chip creation, PCM
+  setup, mixer setup, and card registration—formerly jumped to
+  `snd_card_free(card)`. Each now returns through the scoped
+  `__free(snd_card_free)` cleanup. Success stores the card in driver
+  data and clears the local pointer, leaving the card owned by the
+  parent device. [Original probe](/home/sasha/linux-
+  cve/sound/parisc/harmony.c:897) · [Scoped cleanup
+  definition](/home/sasha/linux-cve/include/sound/core.h:352)
+- **2.3 Record:** The bug category is **missing teardown on detach**.
+  The old card uses ordinary allocation. Its low-level ALSA destructor
+  frees the DMA pages, releases the IRQ, unmaps the registers, and frees
+  the chip. Skipping card destruction skips that destructor. The managed
+  allocator attaches the card to the parent, and successful registration
+  adds a card-free action. [Harmony destructor](/home/sasha/linux-
+  cve/sound/parisc/harmony.c:820) · [Managed
+  allocation](/home/sasha/linux-cve/sound/core/init.c:243) ·
+  [Registration action](/home/sasha/linux-cve/sound/core/init.c:916)
+- **2.4 Record:** The change is confined to card ownership. The existing
+  ALSA `card->releasing` check handles repeated cleanup calls on a
+  managed card. Registration can fail when adding the devres action, and
+  the new scoped error path covers that return. [ALSA free
+  guard](/home/sasha/linux-cve/sound/core/init.c:665)
+
+### Phase 3 — Git history and prerequisites
+
+- **3.1 Record:** `git blame` and the original file show the shared
+  probe-error cleanup already existed at `1da177e4c3f4` (`v2.6.12-rc2`).
+  The decisive change for **module unload** was `b86db40e1ecc`, which
+  replaced the bus’s direct remove callback with
+  `__exit_p(parisc_driver_remove)`. Ancestry checks place it after
+  `v4.16`, in `v4.17-rc1`, and in local `HEAD`.
+- **3.2 Record:** There is no `Fixes:` target. I inspected
+  `b86db40e1ecc` and its parent directly and verified the callback
+  assignment on both sides.
+- **3.3 Record:** The last 20 Harmony file changes include
+  `33abb7491e89`, which initializes locks before requesting the IRQ, and
+  `c8dbaa226119`, which changed Harmony’s own section annotations.
+  Neither supplies a working bus remove callback. The candidate is patch
+  4 of 9.
+- **3.4 Record:** The path-limited author history shows Takashi Iwai
+  previously changed Harmony’s allocation, buffer management, and
+  locking. `MAINTAINERS` lists him as a SOUND maintainer and lists
+  `linux-parisc` for Harmony. [SOUND entry](/home/sasha/linux-
+  cve/MAINTAINERS:25610) · [Harmony entry](/home/sasha/linux-
+  cve/MAINTAINERS:11522)
+- **3.5 Record:** Both helper commits are ancestors of local `HEAD`:
+  `e8ad415b7a55` added managed card allocation and `f1d565dc92955` added
+  scoped card cleanup. Path-limited history, the local declarations, and
+  the cross-build confirm the Harmony change stands alone.
+
+### Phase 4 — Mailing list and reports
+
+- **4.1 Record:** `b4 dig -c` matched the exact patch ID. `b4 dig -a`
+  found v1, and `b4 mbox -c` retrieved the same ten-message thread as
+  `b4 dig -m`. It contains the cover letter and nine patches. The cover
+  letter describes the series as cleanup. The retrieved thread contains
+  no reviewer objection, endorsement, or stable nomination. [Cover lette
+  r](https://lore.kernel.org/all/20261003105719.1070427-1-
+  tiwai@suse.de/) · [Harmony patch](https://patch.msgid.link/20261003105
+  719.1070427-5-tiwai@suse.de)
+- **4.2 Record:** `b4 dig -w` and the message headers identify Iwai and
+  `linux-sound@vger.kernel.org`. The submission has no `Cc:` header or
+  independent review reply.
+- **4.3 Record:** The linked message is the patch submission. I found no
+  Harmony unload bug report, hardware test report, or affected-user
+  count. Direct archive fetches returned HTTP 403 and some `b4` requests
+  returned 503. The original thread was recovered through `b4`.
+- **4.4 Record:** The cover letter and upstream history show that the
+  other eight patches change other drivers. None provides code required
+  by Harmony.
+- **4.5 Record:** The stable archive’s Harmony subject search found
+  discussion of the separate IRQ lock-initialization fix. I found no
+  stable-specific discussion of this card-lifetime change. The initial
+  combined `b4` options were rejected as mutually exclusive and were
+  rerun separately.
+
+### Phase 5 — Call paths
+
+- **5.1 Record:** The affected functions are `snd_harmony_probe()` and
+  the removed `snd_harmony_remove()`. The driver callback table is the
+  other changed object.
+- **5.2 Record:** `git grep` and source inspection traced probe through
+  `parisc_driver_probe()` to the Harmony callback. On detach, generic
+  `device_remove()` checks `dev->bus->remove`, then
+  `dev->driver->remove`. The built-in bus has a null callback, and
+  `register_parisc_driver()` leaves the embedded generic driver’s
+  callback unset. Harmony’s callback occupies a separate `struct
+  parisc_driver` field. [Bus dispatch and
+  registration](/home/sasha/linux-cve/arch/parisc/kernel/drivers.c:120)
+  · [Distinct callback fields](/home/sasha/linux-
+  cve/arch/parisc/include/asm/parisc-device.h:39) · [Generic
+  dispatch](/home/sasha/linux-cve/drivers/base/dd.c:611)
+- **5.3 Record:** Harmony registers `snd_harmony_interrupt` with
+  ordinary `request_irq()` and registers `snd_harmony_dev_free()` with
+  ALSA. On the patched path, `device_unbind_cleanup()` calls
+  `devres_release_all()`, ALSA frees the card’s devices, and the Harmony
+  destructor calls `free_irq()`. [IRQ and destructor
+  registration](/home/sasha/linux-cve/sound/parisc/harmony.c:874) ·
+  [Devres release on unbind](/home/sasha/linux-
+  cve/drivers/base/dd.c:594) · [ALSA device
+  destruction](/home/sasha/linux-cve/sound/core/device.c:222)
+- **5.4 Record:** Module exit calls `unregister_parisc_driver()`. Driver
+  unregister reaches `driver_detach()` and generic device release.
+  Administrative sysfs unbind reaches the same release path. Ordinary
+  audio I/O is not the trigger. [Harmony module exit](/home/sasha/linux-
+  cve/sound/parisc/harmony.c:955) · [Driver detach](/home/sasha/linux-
+  cve/drivers/base/dd.c:1423) · [Sysfs unbind](/home/sasha/linux-
+  cve/drivers/base/bus.c:235)
+- **5.5 Record:** Local `snd_ice1712_probe()` already uses the same
+  managed allocator, scoped error cleanup, and success-path pointer
+  clearing. [Existing ALSA use](/home/sasha/linux-
+  cve/sound/pci/ice1712/ice1712.c:2526)
+
+### Phase 6 — Local applicability and testing
+
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`** at
+  `1a0388846138`. The Makefile confirms `7.3.6`. The local Harmony blob
+  exactly matches the candidate’s preimage, `a9625aedf2a47`. I also
+  preprocessed the actual PA-RISC bus with `generic-32bit_defconfig` and
+  verified the null remove callback in the compiler input.
+- **6.2 Record:** `git apply --check --index` passed without
+  adjustments. In a temporary build tree, the patched `harmony.o`, PA-
+  RISC bus `drivers.o`, and ALSA `init.o` cross-compiled successfully. A
+  host test using the patched probe body and actual cleanup macro, with
+  hardware and ALSA calls stubbed, passed the success case and all five
+  failure returns. It checked the returned error, cleanup count, and
+  ownership transfer. Hardware detach was not runtime-tested.
+- **6.3 Record:** Path-limited history searches and direct inspection
+  found no equivalent local fix. Local probe still uses
+  `snd_card_new()`, and the old detach path has neither a callable
+  remove hook nor a devres action for that card.
+
+### Phase 7 — Subsystem context
+
+- **7.1 Record:** **PERIPHERAL**, the ALSA Harmony/Vivace driver for
+  GSC-based PA-RISC systems. `SND_HARMONY` is tristate. The generated
+  32-bit PA-RISC configuration contains both `CONFIG_SND_HARMONY=m` and
+  `CONFIG_MODULE_UNLOAD=y`. [Kconfig](/home/sasha/linux-
+  cve/sound/parisc/Kconfig:13) · [PA-RISC defconfig](/home/sasha/linux-
+  cve/arch/parisc/configs/generic-32bit_defconfig:186)
+- **7.2 Record:** The last 20 `sound/parisc` commits show intermittent
+  maintenance, including allocation updates, locking changes, and the
+  separate IRQ fix. The bus history dates the missing module-removal
+  dispatch to 2018.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** Exposure is limited to systems with a successfully
+  bound Harmony device. The shipped 32-bit PA-RISC defconfig covers the
+  loadable-driver case directly.
+- **8.2 Record:** The trigger is administrative detach or unload of an
+  eligible module. The module syscall checks `CAP_SYS_MODULE`, and the
+  sysfs unbind attribute has mode `0200`. There is no timing race
+  required to skip the destructor. Field frequency is unverified.
+  [Module unload checks](/home/sasha/linux-cve/kernel/module/main.c:804)
+  · [Unbind permissions](/home/sasha/linux-cve/drivers/base/bus.c:235)
+- **8.3 Record:** **HIGH.** Detach leaves a registered card and IRQ. On
+  module unload, the kernel runs the exit callback and then frees module
+  memory. An IRQ action retains its registered handler address, so a
+  later dispatch can call unloaded code. The retained registration
+  follows from the code. An actual interrupt or crash after unload was
+  not observed. [Module teardown](/home/sasha/linux-
+  cve/kernel/module/main.c:862) · [IRQ dispatch](/home/sasha/linux-
+  cve/kernel/irq/handle.c:206)
+- **8.4 Record:** **High benefit for affected systems, low backport
+  risk.** The patch restores teardown through a path the local driver
+  core executes, preserves probe-error handling, applies without
+  adaptation, and changes no PCM, mixer, or interrupt-processing logic.
+
+### Phase 9 — Stable decision
+
+- **9.1 Record:** Evidence for backporting includes the compiled null
+  bus callback, the unmanaged IRQ lifetime, the verified devres release
+  path, clean application, cross-build, and probe tests. Evidence
+  weighing against is the narrow hardware population and the author’s
+  cleanup-only characterization. **Unverified:** physical-hardware
+  detach, an observed crash, field incidence, and discussion outside the
+  retrieved archives.
+- **9.2 Record:** Applying the requested criteria against the [local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:6):
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Verified dispatch and release
+  paths, PA-RISC cross-build, six probe cases. Hardware coverage remains
+  open. |
+  | Fixes a real bug | PASS | Detach skips the only driver callback that
+  frees the unmanaged card. |
+  | Important issue | PASS | The registered IRQ handler can outlive its
+  module. |
+  | Small and contained | PASS | One driver file, +7/−17. |
+  | No new feature or API | PASS | Uses existing ALSA lifetime helpers.
+  |
+  | Applies to this tree | PASS | Exact preimage, clean apply check,
+  successful compilation. |
+
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  resource-lifetime fix.
+- **9.4 Record:** The decisive evidence is that normal driver detach in
+  v7.3.6 releases parent devres but cannot invoke Harmony’s old remove
+  callback. This commit puts the card on the release path that actually
+  runs.
 
 **YES**
 
- tools/testing/selftests/timers/raw_skew.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ sound/parisc/harmony.c | 24 +++++++-----------------
+ 1 file changed, 7 insertions(+), 17 deletions(-)
 
-diff --git a/tools/testing/selftests/timers/raw_skew.c b/tools/testing/selftests/timers/raw_skew.c
-index 0c87a8fb0d7f9..dfca3e2d50d2e 100644
---- a/tools/testing/selftests/timers/raw_skew.c
-+++ b/tools/testing/selftests/timers/raw_skew.c
-@@ -91,6 +91,7 @@ int main(int argc, char **argv)
+diff --git a/sound/parisc/harmony.c b/sound/parisc/harmony.c
+index a9625aedf2a47..6cdd09f5855b3 100644
+--- a/sound/parisc/harmony.c
++++ b/sound/parisc/harmony.c
+@@ -897,24 +897,24 @@ static int __init
+ snd_harmony_probe(struct parisc_device *padev)
  {
- 	struct timespec mon, raw, start, end;
- 	long long delta1, delta2, interval, eppm, ppm;
-+	long tick_nom;
- 	struct timex tx1, tx2;
+ 	int err;
+-	struct snd_card *card;
++	struct snd_card *card __free(snd_card_free) = NULL;
+ 	struct snd_harmony *h;
  
- 	setbuf(stdout, NULL);
-@@ -129,6 +130,17 @@ int main(int argc, char **argv)
- 	/* Avg the two actual freq samples adjtimex gave us */
- 	ppm = (long long)(tx1.freq + tx2.freq) * 1000 / 2;
- 	ppm = shift_right(ppm, 16);
-+
-+	/*
-+	 * The tick value holds the coarse part of the adjustment, a
-+	 * microsecond of the tick length per unit, and time sync daemons
-+	 * do put part of their correction there. What it is worth has to
-+	 * be counted in as well, or a clock disciplined through it looks
-+	 * off by a hundred ppm a unit against what the two clocks show.
-+	 */
-+	tick_nom = USEC_PER_SEC / sysconf(_SC_CLK_TCK);
-+	ppm += (long long)(tx1.tick + tx2.tick - 2 * tick_nom) *
-+	       (USEC_PER_SEC / tick_nom) * 1000 / 2;
- 	printf(" %lld.%i(act)", ppm/1000, abs((int)(ppm%1000)));
+-	err = snd_card_new(&padev->dev, index, id, THIS_MODULE, 0, &card);
++	err = snd_devm_card_new(&padev->dev, index, id, THIS_MODULE, 0, &card);
+ 	if (err < 0)
+ 		return err;
  
- 	if (llabs(eppm - ppm) > 1000) {
+ 	err = snd_harmony_create(card, padev, &h);
+ 	if (err < 0)
+-		goto free_and_ret;
++		return err;
+ 
+ 	err = snd_harmony_pcm_init(h);
+ 	if (err < 0)
+-		goto free_and_ret;
++		return err;
+ 
+ 	err = snd_harmony_mixer_init(h);
+ 	if (err < 0)
+-		goto free_and_ret;
++		return err;
+ 
+ 	strscpy(card->driver, "harmony");
+ 	strscpy(card->shortname, "Harmony");
+@@ -923,27 +923,17 @@ snd_harmony_probe(struct parisc_device *padev)
+ 
+ 	err = snd_card_register(card);
+ 	if (err < 0)
+-		goto free_and_ret;
++		return err;
+ 
+ 	parisc_set_drvdata(padev, card);
++	card = NULL; /* probe succeeded, don't release as error */
+ 	return 0;
+-
+-free_and_ret:
+-	snd_card_free(card);
+-	return err;
+-}
+-
+-static void __exit
+-snd_harmony_remove(struct parisc_device *padev)
+-{
+-	snd_card_free(parisc_get_drvdata(padev));
+ }
+ 
+ static struct parisc_driver snd_harmony_driver __refdata = {
+ 	.name = "harmony",
+ 	.id_table = snd_harmony_devtable,
+ 	.probe = snd_harmony_probe,
+-	.remove = __exit_p(snd_harmony_remove),
+ };
+ 
+ static int __init 
 -- 
 2.53.0
 
