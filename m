@@ -1,63 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874691;
-	b=CvHLtmSUAds1mgXNxjphDIEkqtqH7GcZ3wN2jTyzSjZ9lJWm2PDsVAKy3S0ZfLxvp/x+
-	 yvEl+I4U/HXnySZjLggo/ddDr4XTlHI9sJ0gYj4oDgmnbBiE6Wn97BvbOMGJODclH8uIY
-	 gxXeFE6AfFQ5UtF69u616m3TX/+wmqcFe/6ZsH4pmSLu6eX1OdTQRmW3VBc/SBXyl3Kjt
-	 sXr6ugTIFDZjNlfwfGcbgNdY/TyASTgZv+EtvEOYTBnKfL3UEc5vSJPTLzvytOtX7spYl
-	 6ME+B196MphLw11xzGlBmCdUptC95qhte7XLES2sPMhsnTxqzclcmkdb5XKKsOEuYfw==
+	t=1797874693;
+	b=GOlLEff3u3RkN/aUwkZRmHRKla+7rIJpqFkuZAtqts5lOtC2KTtRVPxI/PNBYPrcIQzu
+	 KwX6USLXrcKyKbNUfrgv6H1c38prVWCT4crp++cJj46CzLnru7KdrLCgIsjjO1VD9kEjE
+	 P6xXVdDSwA9Bt6uYb+XppBrkWbfztiIitmcwCcslV+fDYDm4YBNlVLs7pEMc3JI3L+9Mu
+	 ULhsM92FEldmjvUzgOwoSGYfeGT44e4FxK6Tljdekm4lClMGWoKPs/xCFXXfItYnUvamF
+	 CsJNHiNXoJLU62zHF6Q8n1mhsQOWXC/lVxX5lbDCxbvFD5YxoQ8d1UbGqS0m38b8NJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874691;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874693;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
 	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=Poz5d5vSLqEnlk7+c1b0yMJ5XEfJvmDS8HC1XSFSrAU=;
-	b=eaK54LNvsp6fBnrcQT6v4xYR8MLQCr7NxEgOzLjWlivVcSYD4fo3oscavMJr9jSk/2ef
-	 dV2p6p2ZEV/kwfRm5UVJBh8MPMPzdSWFIRCFOfZ6q35ROGOQVMX+PS+LKaC2RmFQXrRUB
-	 PwG67NlhoxwWAznKCw3vG8VjDIyalwMpAPK8wXjEhbQpx9bjIcpUGpCjetkRNJqyft4HR
-	 g5HudclOdYaIjka2YpiWRqHg5+hAks4cPyDdCe/j/XTBHxlWCcgixX3TAkQlxUvmyXmP5
-	 gMFsGv+DmaMt+WoU9NPwF/SvJZKNc7jWXQPtqjBrE1GXduQRwWr/6FNm2CXDspSTChQ==
+	bh=ltlN+1bB2JCU6OJ/Rc/6QpRghQzhFSIx3MwQD+ihwps=;
+	b=a+J7DOBCGU60TGXQsJdwyW/Dt735R4IsxgjJfX99wT5M8PvN8u5CzTT+LYmBPfyP3Fc7
+	 ULZgu/+hc732UL2wd58cCGUeimE47AjYQDWi09hDi1owRQwiWzP0TvLevKJWnRIMEdiVw
+	 psSazx8YzYlv1RGaEwKyIN5l9P1VrYGh/H9n9xY1Z87XEDs90BxFu/qlLLBX2DuKq7BuN
+	 nmDiypaj0ewr+27ed598HNgn7ACKlsYg10rPAvqtIgCoSrw10QfHSdKcJ+NFD4IBXRbQL
+	 83BrlAOZt2PrkWAWWkpMb1VLmtMbpesuLrEDl0Z0gVu80iEsYFHuHUX9tpcS0VepNlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oRYXXA+c;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BnwfPVzr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AD9060B5070;
-	Mon, 21 Dec 2026 17:38:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1818606B984;
+	Mon, 21 Dec 2026 17:38:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oRYXXA+c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D28231F000DC;
-	Mon, 21 Dec 2026 17:38:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BnwfPVzr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B85A1F008B3;
+	Mon, 21 Dec 2026 17:38:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874691;
-	bh=Poz5d5vSLqEnlk7+c1b0yMJ5XEfJvmDS8HC1XSFSrAU=;
+	s=k20260515; t=1797874693;
+	bh=ltlN+1bB2JCU6OJ/Rc/6QpRghQzhFSIx3MwQD+ihwps=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oRYXXA+cR8uEE8Lw5Y/B81Sp09rM5PArp8UbWb7/js3qJxfoSwe/aTXZoBmdzmTmP
-	 70ya8TEY0yf6MPonefCOv/AJ/Er2NuhLUMtLyk3FRrzhFWfVcHzYAi+njnMJwXNyXb
-	 kciVU5c557lY1vljjr8I4zABKv1dNhGgTWDK7UzrN2mFcyATuaFQiovBt7pZ5Xo2UI
-	 1SeTKmFcWv6kuBzWDIbsgGezXH+IuNqO7mU+WpO4Z/q8HC+SaGQ2iQrehrDIokq0Kz
-	 9ZgEDvOakauhYWsZvZsQKIRhc3nDInnrJkskUg7Nmd5/HDsfFY50+sxxUQOSosq076
-	 rhujeEcj/xkPQ==
+	b=BnwfPVzrjoykVuNl3WklAZ6S5+PouikuiidRAr1lw8kaIikvXq6PA799LPAH5ESPH
+	 esQ1GXOvT5jgcDBnbH3CkNEJutl4ETL4JKucodFK8A1RwxgWyvAuYSIaBqPAbW6WpG
+	 tIv4t3sSr+2b+2vSKkpPrMpi7VQIf5Fb2Ud5QEFFqhavo/8P/Gq4c/YG6AO5QMDvpr
+	 T5XAVMkNfkEfUXIcneIYyfkJ4OWWK98xIlMmrnCDhVZ2RxVpJ6aFWQGPBkznC0u8SK
+	 CEvDUzD73VthbvyofweCWyVMY84L+7AK2+lc66XQ2ISJalhJlOooBVEdyAylhF/Icq
+	 oWC1lNDMq1cyw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Sasha Levin <sashal@kernel.org>,
-	robdclark@gmail.com,
-	quic_abhinavk@quicinc.com,
-	dmitry.baryshkov@linaro.org,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
+Cc: Sasha Levin <sashal@kernel.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Tejun Heo <tj@kernel.org>,
+	hannes@cmpxchg.org,
+	mhocko@kernel.org,
+	roman.gushchin@linux.dev,
+	shakeelb@google.com,
+	lizefan.x@bytedance.com,
+	shuah@kernel.org,
+	cgroups@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] drm/msm/gem: Mmap imported dma-bufs via the exporter
-Date: Mon, 21 Dec 2026 12:02:03 -0500
-Message-ID: <20261221171316.1184659-808-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] selftests: memcg: Don't close an uninitialized fd
+Date: Mon, 21 Dec 2026 12:02:04 -0500
+Message-ID: <20261221171316.1184659-809-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,369 +79,239 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Rob Clark <robin.clark@oss.qualcomm.com>
+[ Upstream commit 61c77b323c8da2ba6a35a4e50019e5f31f8729b8 ]
 
-[ Upstream commit 8eb4e2f0dd77e8a1b62702d1cf676e399689ddc0 ]
+test_memcg_inotify_delete_file() and test_memcg_inotify_delete_dir()
+jump to cleanup before the inotify fd is created when cg_name() or
+cg_create() fails, and cleanup then closes whatever fd holds:
 
-This was always the way it was supposed to work, and when we drop the
-page array for imported dma-bufs our fault handling path will no longer
-work.
+  test_memcontrol.c:1685:6: warning: variable 'fd' is used uninitialized whenever 'if' condition is true [-Wsometimes-uninitialized]
 
-Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
-Reviewed-by: Christian König <christian.koenig@amd.com>
-Patchwork: https://patchwork.freedesktop.org/patch/757703/
-Message-ID: <20261002152948.85308-3-robin.clark@oss.qualcomm.com>
+Initialize fd to -1.
+
+Assisted-by: LLM
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+Acked-by: Michal Koutný <mkoutny@suse.com>
+Reviewed-by: T.J. Mercier <tjmercier@google.com>
+Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
+Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `8eb4e2f0dd77` to the checked-out v7.3.6 tree.** With
-`CONFIG_DMABUF_DEBUG=y` on arm64, MSM can successfully import a dma-buf
-without obtaining valid page pointers for its CPU fault handler. The
-candidate fixes that existing mapping error independently of the later
-patch that removes the page array. It applies cleanly, and a Snapdragon
-hardware test verified that the exporter-backed mapping exposed the
-correct buffer contents. [Local import code](/home/sasha/linux-
-cve/drivers/gpu/drm/msm/msm_gem.c:1303) · [Hardware test report](https:/
-/lore.kernel.org/all/20260928053901.7270-1-liujianfeng1994@gmail.com/)
+# Should 61c77b323c8da ("selftests: memcg: Don't close an uninitialized
+fd") go into v7.3.6?
 
-### Phase 1 — Commit message
+Yes. It is a 2-line, selftest-only fix. It removes a clang warning and a
+real bug in the test's cleanup path. The buggy tests are in this tree
+and the patch applies cleanly. The benefit is small and the risk is
+close to zero.
 
-- **1.1 Record:** Subsystem `drm/msm/gem`. Action `Mmap`. The stated
-  intent is to map imported buffers through their exporter.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Rob Clark
-  <robin.clark@oss.qualcomm.com>`, `Reviewed-by: Christian König
-  <christian.koenig@amd.com>`, `Patchwork:
-  https://patchwork.freedesktop.org/patch/757703/`, and `Message-ID:
-  <20261002152948.85308-3-robin.clark@oss.qualcomm.com>`. There are no
-  `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, `Link`, or `Cc`
-  trailers. [Original
-  patch](https://patchwork.freedesktop.org/patch/757703/)
-- **1.3 Record:** Clark explains that MSM's fault handler relies on an
-  import page array the series will remove. The message gives no
-  affected version, observed crash, or reproduction. [Patch submission](
-  https://lore.kernel.org/all/20261002152948.85308-3-
-  robin.clark@oss.qualcomm.com/)
-- **1.4 Record:** The patch also fixes a present-day correctness issue.
-  Allocating the array gives MSM no guarantee that the dma-buf
-  attachment supplied any page pointers to put in it. The local debug
-  wrapper deliberately withholds those pointers. [DMA-buf
-  wrapper](/home/sasha/linux-cve/drivers/dma-buf/dma-buf.c:877) · [PRIME
-  conversion](/home/sasha/linux-cve/drivers/gpu/drm/drm_prime.c:1055)
+## Phase 1: Commit message
 
-### Phase 2 — Diff
+- **1.1 Subject.** Record: [selftests: memcg] [Don't (= avoid)] [stop
+  the inotify tests from closing an uninitialized fd]
+- **1.2 Tags.** Record: Assisted-by: LLM; author SoB Sasha Levin; Acked-
+  by Michal Koutný; Reviewed-by T.J. Mercier, who wrote the tests;
+  Acked-by Shakeel Butt (memcg maintainer); SoB Tejun Heo (cgroup
+  maintainer). There is no Reported-by, Link or Cc: stable. The
+  submitted version had `Fixes: 2de27980e1d46` and Tejun dropped it when
+  applying (see 4.1).
+- **1.3 Body.** Record: In both functions, a failure in `cg_name()` or
+  `cg_create()` jumps to `cleanup:`. That label runs `if (fd >= 0)
+  close(fd)` with `fd` never set. Clang reports `-Wsometimes-
+  uninitialized`.
+- **1.4 Hidden fix?** Record: No, it says plainly what it fixes: an
+  uninitialized variable plus a compiler warning.
 
-- **2.1 Record:** One file, `drivers/gpu/drm/msm/msm_gem.c`, with 24
-  additions and no deletions. Three hunks cover a module namespace
-  declaration, `msm_gem_fault()`, and `msm_gem_object_mmap()`. [Patch
-  diff](https://patchwork.freedesktop.org/patch/757703/)
-- **2.2 Record:** The first hunk imports the `DMA_BUF` symbol namespace.
-  The second makes an unexpected imported-object fault warn once and
-  return `VM_FAULT_SIGBUS`. The third clears MSM's VMA operations and
-  private pointer, calls `dma_buf_mmap()` at buffer offset zero, and
-  drops the mapping's GEM reference on success. On error, the callback
-  returns the errno and DRM core drops the reference. Native objects
-  continue through the existing MSM mapping code. [DRM reference
-  handling](/home/sasha/linux-cve/drivers/gpu/drm/drm_gem.c:1231) ·
-  [DMA-buf mmap](/home/sasha/linux-cve/drivers/dma-buf/dma-buf.c:1603)
-- **2.3 Record:** The bug is use of invalid backing-page information. On
-  arm64 the debug wrapper supplies DMA lengths separately and leaves the
-  ordinary scatterlist lengths zero. The page iterator consequently
-  yields no pages. `drm_prime_sg_to_page_array()` can still return
-  success, and MSM's fault handler later uses an entry as a page
-  pointer. Delegating the mapping lets the exporter use its own backing
-  storage. [Debug wrapper](/home/sasha/linux-cve/drivers/dma-buf/dma-
-  buf.c:900) · [Page iterator](/home/sasha/linux-
-  cve/lib/scatterlist.c:739) · [MSM fault handler](/home/sasha/linux-
-  cve/drivers/gpu/drm/msm/msm_gem.c:356)
-- **2.4 Record:** The reference handling matches the local DRM shmem
-  helper. Clearing both VMA fields also handles exporters that leave
-  them untouched. The compatibility change is observable: an exporter
-  can reject a mapping, and an exporter without an mmap callback yields
-  `-EINVAL`. [Shmem precedent](/home/sasha/linux-
-  cve/drivers/gpu/drm/drm_gem_shmem_helper.c:751) · [DMA-buf callback
-  check](/home/sasha/linux-cve/drivers/dma-buf/dma-buf.c:1609)
+## Phase 2: The diff
 
-### Phase 3 — Git history
+- **2.1** Record: One file,
+  `tools/testing/selftests/cgroup/test_memcontrol.c`, 2 lines changed.
+  It touches `test_memcg_inotify_delete_file()` and
+  `test_memcg_inotify_delete_dir()`. Scope is a surgical change to a
+  single file.
+- **2.2** Record:
+  - Before: `int fd, wd;` with `fd` left uninitialized. An early `goto
+    cleanup` makes `close()` act on stack garbage. If the garbage is ≥
+    0, the test closes an fd it never opened, which could even be
+    stdout.
+  - After: `fd = -1`, so the `fd >= 0` guard skips the `close()`.
+- **2.3** Record: An initialization bug: an uninitialized local used in
+  an error path, which is undefined behavior.
+- **2.4** Record: The fix is obviously correct. It matches what other
+  functions in the same file already do (`fd = -1` at lines 775 and
+  930). It cannot cause a regression.
 
-- **3.1 Record:** Blame and release ancestry place MSM's import page-
-  array design in `05b849111c074` (“drm/msm: prime support”), first
-  released in v3.13. `510410bfc034c` introduced the object mmap callback
-  in v5.15. The specific debug-wrapper implementation examined here,
-  `51db5336e16de`, was present by v7.0 and is an ancestor of this
-  checkout.
-- **3.2 Record:** There is no `Fixes:` target to follow. The history
-  above identifies the origin of the relevant behavior.
-- **3.3 Record:** This is patch 2 of 6. Patch 1, `fa0c0504e855`, adds a
-  residency helper. Patch 6, `245bfde850a83`, removes the imported page
-  array. Local fixes `e6863b085606f` and `df68029e639b4` concern import
-  error handling and reservation setup. Neither changes CPU mmap
-  dispatch. [Series cover letter](https://lore.kernel.org/all/2026100215
-  2948.85308-1-robin.clark@oss.qualcomm.com/)
-- **3.4 Record:** Rob Clark is the listed Qualcomm Adreno maintainer and
-  authored both local import fixes above. Christian König, the reviewer,
-  is a listed dma-buf maintainer. [Adreno
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:8278) · [DMA-buf
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:7682)
-- **3.5 Record:** The candidate uses no helper introduced by patch 1.
-  Its APIs and namespace exist locally. The dependency runs forward:
-  removing the page array requires replacing the old fault path.
-  Exporter mmap already works as a standalone change.
+## Phase 3: Git history
 
-### Phase 4 — Mailing lists and testing
+- **3.1** Record: `git blame` puts both declarations in 2de27980e1d46
+  ("selftests: memcg: Add tests for IN_DELETE_SELF and IN_IGNORED").
+  That commit first shipped in v7.1-rc1 and is an ancestor of v7.3.
+- **3.2** Record: The dropped Fixes: target is 2de27980e1d46, and it is
+  in this tree. No other fix for these two functions landed between it
+  and HEAD.
+- **3.3** Record: Recent history of the file has no prerequisite.
+  0515089418d06 is an older, separate fix (`fd = -1` in
+  `test_memcg_reclaim()`, 2024) and is already in this tree. The patch
+  stands alone.
+- **3.4** Record: The author is the stable maintainer. It was reviewed
+  by the author of the tests and acked by the memcg maintainer.
+- **3.5** Record: No dependencies. `git apply --check` against v7.3.6
+  succeeds.
 
-- **4.1 Record:** `b4 dig` matched the upstream patch by patch ID. It
-  found v1 on September 26 and v2 on October 2, 2026. Both revisions of
-  patch 2 and the commit have the same patch ID. König reviewed patch 2
-  and acknowledged the rest of the series. I found no objection or
-  stable nomination for patch 2 in either submission thread. [Review rep
-  ly](https://lore.kernel.org/all/86ffe7f8-88f6-429f-bc4e-
-  468fba5ed668@amd.com/) · [v2 submission](https://lore.kernel.org/all/2
-  0261002152948.85308-3-robin.clark@oss.qualcomm.com/)
-- **4.2 Record:** `b4 dig -w` confirmed the recipients included König,
-  Sumit Semwal, Dmitry Baryshkov, Jianfeng Liu, and the `dri-devel`,
-  `linux-arm-msm`, `freedreno`, and `linux-media` lists. König supplied
-  the recorded review. [Submission
-  headers](https://patchwork.freedesktop.org/patch/757703/)
-- **4.3 Record:** Clark described limited foreign-import testing in v1.
-  In a separate thread, Liu reported a targeted test on one Snapdragon
-  X1E78100 with `DMABUF_DEBUG=y`: writes through the CMA-heap mapping
-  were visible through MSM's GEM mapping and vice versa. He tested the
-  series on a v7.3-rc4-based kernel. This verifies the changed CPU
-  mapping path on hardware. [Clark's testing note](https://lore.kernel.o
-  rg/all/20260926183051.25754-1-robin.clark@oss.qualcomm.com/) · [Liu's
-  test results](https://lore.kernel.org/all/20260928053901.7270-1-
-  liujianfeng1994@gmail.com/)
-- **4.4 Record:** Liu separately documented GPU translation faults and
-  IOMMU unmap warnings during video decode. Those involve device
-  mappings outside the candidate. His proposed IOMMU follow-up was
-  withdrawn after review. The CPU mmap change has no dependency on it.
-  [Test matrix](https://lore.kernel.org/all/20260928053901.7270-1-
-  liujianfeng1994@gmail.com/) · [Follow-up withdrawal](https://lore.kern
-  el.org/all/20260929032744.37269-1-liujianfeng1994@gmail.com/)
-- **4.5 Record:** Searches of the stable list by subject and underlying
-  debug issue found no relevant nomination or technical objection.
-  Direct archive searches had access failures, so this is limited to the
-  results recovered through `lei` and the retrieved threads.
+## Phase 4: Mailing list
 
-### Phase 5 — Code semantics
+- **4.1** Record: `b4 dig` found the submission at
+  https://patch.msgid.link/20261011223358.2327625-9-sashal@kernel.org, a
+  single version. Tejun replied: "Applied to cgroup/for-7.4 with the
+  subject capitalized and the Fixes tag dropped." He gave no reason.
+  That is a mild signal he did not see it as urgent, but it is not a NAK
+  and says nothing about stable.
+- **4.2** Record: Recipients included the cgroup and memcg maintainers,
+  Shuah Khan, Greg, T.J. Mercier, Amir Goldstein, cgroups@, linux-mm@
+  and linux-kselftest@. Three people gave Ack/Review tags.
+- **4.3** Record: No separate bug report; it was found from the clang
+  warning.
+- **4.4** Record: The message id (`-9-`) suggests a batch, but the patch
+  was sent and applied standalone. It needs nothing else from that
+  batch.
+- **4.5** Record: No stable discussion of this patch was found in the
+  thread.
 
-- **5.1 Record:** The modified functions are `msm_gem_object_mmap()` and
-  `msm_gem_fault()`. MSM registers them as its GEM mmap callback and VMA
-  fault callback respectively. [Callback tables](/home/sasha/linux-
-  cve/drivers/gpu/drm/msm/msm_gem.c:1184)
-- **5.2 Record:** `drm_gem_mmap_obj()` invokes the object mmap callback
-  for a DRM-file mapping. The VM invokes `msm_gem_fault()` through
-  `vm_ops->fault` on an MSM-owned mapping. The PRIME export helper also
-  calls the object mmap callback for exported GEM objects. PRIME re-
-  export of a foreign import returns the original dma-buf. [DRM
-  mmap](/home/sasha/linux-cve/drivers/gpu/drm/drm_gem.c:1222) · [PRIME
-  mmap](/home/sasha/linux-cve/drivers/gpu/drm/drm_prime.c:761) · [Re-
-  export](/home/sasha/linux-cve/drivers/gpu/drm/drm_prime.c:451)
-- **5.3 Record:** The old fault path locks the object, obtains
-  `get_pages()`, and passes a page-derived PFN to `vmf_insert_pfn()`.
-  The new import path calls `dma_buf_mmap()`, which validates the range,
-  sets the VMA file and offset, and invokes the exporter's mmap
-  callback. The tested CMA exporter installs its own fault handler and
-  uses its own pages. [MSM fault](/home/sasha/linux-
-  cve/drivers/gpu/drm/msm/msm_gem.c:330) · [CMA
-  exporter](/home/sasha/linux-cve/drivers/dma-buf/heaps/cma_heap.c:168)
-- **5.4 Record:** The imported mapping is reachable from ordinary
-  userspace with access to the DRM render node and buffer. PRIME import
-  and MSM GEM info are render-allowed. MSM's `GET_OFFSET` accepts the
-  imported handle, and DRM mmap checks the caller's access to the
-  object. [MSM GEM info](/home/sasha/linux-
-  cve/drivers/gpu/drm/msm/msm_drv.c:594) · [PRIME ioctl
-  permissions](/home/sasha/linux-cve/drivers/gpu/drm/drm_ioctl.c:681) ·
-  [DRM access check](/home/sasha/linux-
-  cve/drivers/gpu/drm/drm_gem.c:1304)
-- **5.5 Record:** Both the local shmem helper and Panthor already clear
-  the VMA state, delegate to the exporter, and drop the GEM reference on
-  success. The local PRIME helper documentation also warns against
-  servicing imported-buffer faults from its page array. [Panthor
-  precedent](/home/sasha/linux-
-  cve/drivers/gpu/drm/panthor/panthor_gem.c:743) · [PRIME
-  documentation](/home/sasha/linux-cve/drivers/gpu/drm/drm_prime.c:1048)
+## Phase 5: Semantics
 
-### Phase 6 — Local applicability
+- **5.1–5.3** Record: Only the two test functions change. `cg_name()` is
+  a `malloc`, and `cg_create()` is a `mkdir(cgroup, 0755)`.
+- **5.4** Record: `main()` runs every test in the same process, with no
+  fork. `mkdir` fails with EEXIST when an earlier test leaves
+  `memcg_test_0` behind, or with EACCES when the run lacks permission.
+  Either way, closing a garbage fd can disturb later tests in the same
+  run.
+- **5.5** Record: The sibling tests in this file already use `fd = -1`.
+  This change makes the two inotify tests match.
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
-  `1a0388846138`. The local `msm_gem_import()` allocates the array, and
-  `msm_gem_fault()` consumes it. Commit `5e0ed1108504d` reverted
-  enabling `DMABUF_DEBUG` by default on debug kernels. The option
-  remains selectable and the page-stripping wrapper remains active when
-  selected. [Local Kconfig](/home/sasha/linux-cve/drivers/dma-
-  buf/Kconfig:43) · [Local import](/home/sasha/linux-
-  cve/drivers/gpu/drm/msm/msm_gem.c:1327)
-- **6.2 Record:** `git apply --check --verbose` succeeded against the
-  unmodified target file. No backport adjustment is needed.
-- **6.3 Record:** The default-setting revert reduces exposure. The local
-  object mmap callback still handles imports itself, and the later page-
-  array removal is outside `HEAD` ancestry. No equivalent CPU mapping
-  fix was found. [Local mmap callback](/home/sasha/linux-
-  cve/drivers/gpu/drm/msm/msm_gem.c:1125)
+## Phase 6: This tree
 
-### Phase 7 — Subsystem
+- **6.1** Record: The tree is v7.3.6, and both functions still have `int
+  fd, wd;` (lines 1681 and 1726). The bug exists here because it came in
+  with v7.1-rc1.
+- **6.2** Record: Applies cleanly.
+- **6.3** Record: Upstream 61c77b323c8da (first in v7.4-rc1) is not in
+  this tree, and no other fix for these two tests is.
 
-- **7.1 Record:** **IMPORTANT** — Qualcomm MSM DRM/GEM buffer sharing.
-  The runtime change is confined to the driver's handling of imported
-  buffers. [Driver configuration](/home/sasha/linux-
-  cve/drivers/gpu/drm/msm/Kconfig:3)
-- **7.2 Record:** The last 20 local MSM commits show active maintenance
-  across GPU power management, display, memory lifetime, and error
-  handling. The page-array assumption itself dates to the original PRIME
-  support.
+## Phase 7: Subsystem
 
-### Phase 8 — Impact and risk
+- **7.1** Record: kselftests for cgroup/memcg. PERIPHERAL: test code
+  only, no kernel code.
+- **7.2** Record: The selftests are actively maintained, with many
+  changes in v7.3..v7.4.
 
-- **8.1 Record:** The affected population is MSM users mapping foreign
-  dma-bufs through GEM. The verified missing-page-information case is
-  configuration-specific. Same-device MSM self-import can reuse the
-  native GEM object. [MSM PRIME import](/home/sasha/linux-
-  cve/drivers/gpu/drm/msm/msm_gem_prime.c:65)
-- **8.2 Record:** The failure requires an imported CPU mapping whose
-  attachment supplies no usable page information. On arm64, enabling
-  `DMABUF_DEBUG` establishes that condition directly. It is independent
-  of timing. Deployment frequency is unknown.
-- **8.3 Record:** **HIGH** for mapping correctness. The fault handler
-  can derive its mapping from an array entry the import never populated
-  with a valid exporter page. The evidence establishes that defect. A
-  particular crash, disclosure, or corruption event on v7.3.6 remains
-  unverified.
-- **8.4 Record:** **High benefit for affected configurations, low-to-
-  moderate compatibility risk.** The patch restores the exporter's
-  control over CPU mappings and follows an existing DRM implementation.
-  Userspace will receive the exporter's mapping restrictions, including
-  refusal where applicable. The CMA exporter, for example, requires a
-  shareable mapping. [CMA mmap policy](/home/sasha/linux-
-  cve/drivers/dma-buf/heaps/cma_heap.c:184)
+## Phase 8: Impact and risk
 
-### Phase 9 — Stable decision
+- **8.1** Record: Affects people who build the cgroup selftests,
+  especially with `LLVM=1` (the warning), and who run `test_memcontrol`
+  (the bug).
+- **8.2** Record: Triggered when `malloc` or `mkdir` fails inside those
+  tests, for example a leftover cgroup or missing permission. It is
+  uncommon.
+- **8.3** Record: Undefined behavior in a test (closing a random fd)
+  plus a compiler warning. Not a build failure, since the Makefile uses
+  `-Wall` without `-Werror`. Severity: LOW.
+- **8.4** Record: Benefit is low (a clean clang build and correct test
+  cleanup). Risk is essentially zero (2 initializers in userspace test
+  code). The trade-off is favorable.
 
-- **9.1 Record:** Evidence for backporting includes a reachable local
-  defect, an independent hardware test of shared-buffer contents,
-  relevant maintainer review, and a clean standalone application. The
-  counterweights are the narrower exposure after the debug-default
-  revert and the user-visible change in exporter permissions. The
-  outstanding test limitation is that Liu exercised the series, and I
-  did not build or run the isolated candidate on v7.3.6 hardware.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:6)
+## Phase 9: Synthesis
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Matches the established DRM
-  delegation and reference pattern. The identical mmap change was
-  exercised on Snapdragon hardware. |
-  | Fixes a real user-facing bug | PASS | Local MSM can accept an import
-  without valid pages for its userspace fault handler. |
-  | Important issue | PASS | Correct backing memory is essential to a
-  shared CPU mapping. |
-  | Small and contained | PASS | 24 added lines, one driver file, two
-  functions. |
-  | No new feature or API | PASS | Uses existing GEM and dma-buf
-  interfaces. |
-  | Applies to this tree | PASS | Clean `git apply --check` on v7.3.6. |
+**For backporting:**
+- Real undefined behavior in code that exists in this tree.
+- It falls in the build-warning exception.
+- Two lines, reviewed and acked by the memcg maintainers and the author
+  of the tests.
+- Clean apply, no dependencies, and no kernel code touched.
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  driver correctness fix.
-- **9.4 Record:** The existing CPU mapping defect justifies taking the
-  candidate independently. Its benefit does not depend on also taking
-  the page-array removal or the GPU mapping work.
+**Against:**
+- Low severity.
+- The maintainer dropped the Fixes: tag and queued it for 7.4 instead of
+  the 7.3 fixes branch.
 
-### Verification
+**Stable rules checklist:**
+1. Obviously correct and tested: PASS (it is trivially verifiable,
+   matches the file's existing pattern, and has upstream review).
+2. Fixes a real bug: PASS (an uninitialized fd passed to `close()`,
+   flagged by the compiler).
+3. Important issue: FAIL in the crash/corruption sense. It is covered by
+   the build-warning exception instead.
+4. Small and contained: PASS (2 lines).
+5. No new features or APIs: PASS.
+6. Applies to the local tree: PASS.
 
-| Phase | Verification actions and results |
-|---|---|
-| 1 | Located the commit on `origin/master` with a path-limited subject
-search. `git show` verified its author, body, and four trailers. Both
-supplied blob IDs matched the upstream commit. |
-| 2 | Compared the two blobs, inspected all three hunks, and checked
-`--numstat`. Read the local DRM reference success/error paths, dma-buf
-namespace export, callback checks, and VMA handoff. |
-| 3 | Ran line-limited `git blame`, inspected the introducing commits,
-and checked release and `HEAD` ancestry with `git merge-base --is-
-ancestor`. Reviewed path-limited file, author, and function history, the
-six series commits, and the relevant `MAINTAINERS` entries. |
-| 4 | Ran `b4 dig` in match, revisions, recipients, and mbox modes. Read
-the v1/v2 threads, compared patch IDs, and checked Patchwork. Retrieved
-Liu's test and follow-up discussion with `lei`. Direct web requests
-encountered 403/503 or access errors, and the attempted Patchwork API
-URL returned 404. The Patchwork page and mailing-list messages were
-recovered. Targeted stable-list searches yielded no relevant discussion.
-|
-| 5 | Used source search and manual tracing for PRIME import/export, GEM
-mmap, render permissions, MSM fault dispatch, and CMA exporter
-callbacks. Cross-checked shmem and Panthor implementations and the PRIME
-helper's documented restrictions. |
-| 6 | Verified the release with `git describe HEAD` and the Makefile.
-Inspected the local Kconfig revert and compared the worktree file with
-`HEAD`. The upstream diff passed a read-only application check. |
-| 7 | Read MSM Kconfig and maintainer entries and inspected the last 20
-commits limited to `drivers/gpu/drm/msm`. |
-| 8 | Traced the debug attachment wrapper, arm64's separate DMA length,
-scatterlist page iteration, and PRIME conversion return value. Compared
-those results with MSM's fault code and Liu's hardware observations.
-Exact-tree runtime symptoms and prevalence remain unverified. |
-| 9 | Checked the local stable rules against the verified diff,
-applicability, runtime scope, review, and test evidence. No local build
-or hardware test was performed. |
+**Exception category:** a fix for a compiler warning, in selftests.
+
+**Decision:** This is a harmless, correct fix for code that is in
+v7.3.y, with no regression risk and no dependencies. The dropped Fixes:
+tag is a weak signal against, not a rejection. The tests this fixes ship
+in this tree.
+
+## Verification
+- [Phase 1] Read the full commit message of 61c77b323c8da on
+  origin/master. The tags are as listed above, with no Fixes, Reported-
+  by or Cc: stable.
+- [Phase 2] Read both functions in v7.3.6 (lines 1677–1765). The
+  `cleanup:` label runs `if (fd >= 0) close(fd)` and `fd` is
+  uninitialized on the `cg_name()`/`cg_create()` failure paths.
+- [Phase 3] `git blame` confirmed lines 1677–1690 come from
+  2de27980e1d46. `git describe --contains` places it in v7.1-rc1, and
+  `merge-base --is-ancestor` confirmed it is in v7.3.
+- [Phase 3] Confirmed 0515089418d06 is a different function
+  (`test_memcg_reclaim`) and is already in this tree.
+- [Phase 3] `merge-base --is-ancestor` showed 61c77b323c8da is not in
+  HEAD and is in v7.4-rc1.
+- [Phase 4] `b4 dig -c` found the submission. The saved thread shows
+  acks from Michal Koutný and Shakeel Butt and a review from T.J.
+  Mercier. Tejun's reply says he applied it to cgroup/for-7.4 "with the
+  subject capitalized and the Fixes tag dropped". No stable mention or
+  objection appears in the thread.
+- [Phase 5] `cg_create()` is `mkdir(cgroup, 0755)` and `cg_name()` is a
+  `malloc`. `main()` runs every test in-process with no fork.
+- [Phase 5] `git grep` showed other functions in the same file already
+  use `fd = -1`.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` of the
+  upstream patch succeeded.
+- [Phase 8] The cgroup selftests Makefile uses `CFLAGS += -Wall
+  -pthread` with no `-Werror`, so this is a warning, not a build break.
+- UNVERIFIED: why Tejun dropped the Fixes: tag (he gave no reason). Also
+  unverified: whether the stack garbage is ≥ 0 in practice on a given
+  compiler, so the actual runtime effect is not demonstrated.
 
 **YES**
 
- drivers/gpu/drm/msm/msm_gem.c | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ tools/testing/selftests/cgroup/test_memcontrol.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/msm_gem.c b/drivers/gpu/drm/msm/msm_gem.c
-index c4cff3d53d81b..fb111b06c5457 100644
---- a/drivers/gpu/drm/msm/msm_gem.c
-+++ b/drivers/gpu/drm/msm/msm_gem.c
-@@ -23,6 +23,8 @@
- #include "msm_gpu.h"
- #include "msm_kms.h"
- 
-+MODULE_IMPORT_NS("DMA_BUF");
-+
- static void update_device_mem(struct msm_drm_private *priv, ssize_t size)
+diff --git a/tools/testing/selftests/cgroup/test_memcontrol.c b/tools/testing/selftests/cgroup/test_memcontrol.c
+index 0ed82347044ed..047d487f6dd57 100644
+--- a/tools/testing/selftests/cgroup/test_memcontrol.c
++++ b/tools/testing/selftests/cgroup/test_memcontrol.c
+@@ -1678,7 +1678,7 @@ static int test_memcg_inotify_delete_file(const char *root)
  {
- 	uint64_t total_mem = atomic64_add_return(size, &priv->total_mem);
-@@ -338,6 +340,9 @@ static vm_fault_t msm_gem_fault(struct vm_fault *vmf)
- 	int err;
- 	vm_fault_t ret;
+ 	int ret = KSFT_FAIL;
+ 	char *memcg = NULL;
+-	int fd, wd;
++	int fd = -1, wd;
  
-+	if (drm_WARN_ON_ONCE(obj->dev, drm_gem_is_imported(obj)))
-+		return VM_FAULT_SIGBUS;
-+
- 	/*
- 	 * vm_ops.open/drm_gem_mmap_obj and close get and put
- 	 * a reference on obj. So, we dont need to hold one here.
-@@ -1126,6 +1131,25 @@ static int msm_gem_object_mmap(struct drm_gem_object *obj, struct vm_area_struct
+ 	memcg = cg_name(root, "memcg_test_0");
+ 
+@@ -1723,7 +1723,7 @@ static int test_memcg_inotify_delete_dir(const char *root)
  {
- 	struct msm_gem_object *msm_obj = to_msm_bo(obj);
+ 	int ret = KSFT_FAIL;
+ 	char *memcg = NULL;
+-	int fd, wd;
++	int fd = -1, wd;
  
-+	if (drm_gem_is_imported(obj)) {
-+		int ret;
-+
-+		/* Reset both vm_ops and vm_private_data, so we don't end up with
-+		 * vm_ops pointing to our implementation if the dma-buf backend
-+		 * doesn't set those fields.
-+		 */
-+		vma->vm_private_data = NULL;
-+		vma->vm_ops = NULL;
-+
-+		ret = dma_buf_mmap(obj->dma_buf, vma, 0);
-+
-+		/* Drop the reference drm_gem_mmap_obj() acquired.*/
-+		if (!ret)
-+			drm_gem_object_put(obj);
-+
-+		return ret;
-+	}
-+
- 	vm_flags_set(vma, VM_PFNMAP | VM_DONTEXPAND | VM_DONTDUMP);
- 	vma->vm_page_prot = msm_gem_pgprot(msm_obj, vma_get_page_prot(vma));
+ 	memcg = cg_name(root, "memcg_test_0");
  
 -- 
 2.53.0
