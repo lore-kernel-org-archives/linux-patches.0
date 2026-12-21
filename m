@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868988;
-	b=ObH1nYEgvA+SghUTD9fv9juU5yO+h8N46UX9B91tr+fTfjiO5xJJp6o7I8kOPNrPFTXu
-	 vOQcIdXq98e0tK8uwyywIevqXCkNFEEoMgL6VgM/7RVGhoRLQWTs05R5JLHkYq908B2Nv
-	 5uFleAsizxcJCIlLy/UfN1Tn3qJbSXDFKHsjiydo3sSI+KzPqohn2RQCMDodJ4jfXY+0j
-	 MZ54AXeCh2NsGgh2zkxzJHpkaOd3ZhrjIY5gdUqCogdjpeQ/M6ZjTxihunUUTCLhFY713
-	 PCeb3sBK29/nEf7dcKqZ5+Av252jkNw+ULU9yZhWk2R+gvUj0g7ptxOMHmadpplDZLQ==
+	t=1797868991;
+	b=lMqWbUor5WNz3+1BAm39yx4QvAh8pfE/hLB0LophRgIX/9P3LDSdVtddh9pvgPM9dJPA
+	 miVc5lirmS29eHlQsyHDeV12QSHnypgmVlf/xWom4VYS4ySUbgBcCRqYA0ydYGhvQZZGA
+	 2Wnoy8weqUK5Zw2yrLqWIub7X7NtK/U5oc6kHv7DlWu+4Sa4N4wNOlHXlsyfdz9fz1ckH
+	 IreEQitwIkhRgY2KAV7RhTS70N6s5HZWtqtCtdV6KUPKJT1Y1WUiFcvnSR+jr/P8AlxqM
+	 MF5jykigMpzFYn773oeVnft6+LWZP6DJl7gUimhqXbhgN6laARdijuSCfBIwjtbptKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868988;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868991;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=i8fwEYAwY0aoepSZnKLdlWl9kN2sNKPLiW4IbCFfRxs=;
-	b=LyrPZutPyMnnvK7euuA3a3qR7UaYbzVzbevU+CMW9eN5Z5HC2BX1gVXG5g9zfkd/wtA5
-	 wjEV1Lj18svRAPLFUFYxEE68zKBpTXS140149uQ4gcpmF1fm/Sv5hEbKFF6Ej5bmsmfRx
-	 3cOyXyLcMB0lHvKVs7jhsu6bR6B9ip47DfO6x+ds7MVQJGVzsbVZZrD1JklGmUyByhqut
-	 5L4L7zPOPctcOj9DrhSOZCOOpad5yUEMWYiRjtjV0tv8zav+DHet8yr+KUZ2ht/rhxoPu
-	 rKvr0M+GO/JBSf5/Azx1ss8oaUbFCdxh/A+QaUIIyPIZtO6G6fLnL0HVRxkRYDjZPMQ==
+	bh=l0e/Iir+I4wEyqBTFbFnzFzE20xFyY+92NH4PtdJXKk=;
+	b=MzEeULpszONlPoNfgEf+0j+0crrWdGX1hpOzoyY3TQwrprGeIBGYy4PVi+grCbS7lDpw
+	 s/va4ON/NwneksyLUawhr/1HHOWV4P4Mj/UjlMSY4u1FhY7+4SBzm/VVTm0fmt4CtUyD1
+	 VdXJeeWgHTu8twPIEK7cfomp9oB2xpet9b2oUqcDuruky2nKC7qkStH5Ea7GuPnKUxTYM
+	 2Bh4kS75Ja3kpC6Ep+Su2CkQv87CdkIiAFn4pbiaDTFHGny5zm2fu4ukK7Gasw3Vl8QHl
+	 0vtgznLYq8/3FYzNCnbbNCC4QNYMF7Fp/C62TZbbg9JpeGyDiQfuJ39jRqvijTwnlPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qSpWnF59;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eBheoVYj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7622606A336;
-	Mon, 21 Dec 2026 16:03:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E3A5606A33D;
+	Mon, 21 Dec 2026 16:03:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qSpWnF59
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 405851F000DA;
-	Mon, 21 Dec 2026 16:03:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eBheoVYj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0A5B1F000DA;
+	Mon, 21 Dec 2026 16:03:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868988;
-	bh=i8fwEYAwY0aoepSZnKLdlWl9kN2sNKPLiW4IbCFfRxs=;
+	s=korg; t=1797868991;
+	bh=l0e/Iir+I4wEyqBTFbFnzFzE20xFyY+92NH4PtdJXKk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qSpWnF59XnxjjJJyxfUl3HTJwqkbKSx/CarWq0L3C9YRr50sXUAkeoTQwUPB6yfYo
-	 JCX5vKSA3pohGmsG7I/SVK1aOqG2jUmSL7li+OZPI6c5TuWb5YmQku7JKPCy230lS9
-	 HlY7wpA8tgiqUNiT8Vcvd9jwIXukUfigZHMYsyso=
+	b=eBheoVYjHoNKxnnFiqZAeNcyBUQUNT+Xt7ZcunFwdG3yyWNhjxsvKhXLifSB5agpJ
+	 11y+5RsvMypUuJq4Kv/opsby2VD9xXYO9CW4pMQgzDxixCSiM/gaKnMOMDojm5wbwy
+	 hdeke4k79Eu6/CgVsE4iASbpd6ZogcqxEE7W+wlo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko Bot <sashiko-bot@kernel.org>,
 	Sean Christopherson <seanjc@google.com>,
 	Paolo Bonzini <pbonzini@redhat.com>
-Subject: [PATCH 7.3 215/359] KVM: x86: Preserve expired_tscdeadline if the vCPU has a queued timer IRQ
-Date: Mon, 21 Dec 2026 16:51:55 +0100
-Message-ID: <20261221155111.060884671@linuxfoundation.org>
+Subject: [PATCH 7.3 216/359] KVM: x86: Fully reset APIC timer when disarming/postponing deadline/expiration
+Date: Mon, 21 Dec 2026 16:51:56 +0100
+Message-ID: <20261221155111.083083061@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -70,35 +69,31 @@ Content-Transfer-Encoding: 8bit
 
 From: Sean Christopherson <seanjc@google.com>
 
-commit 1bc9e7a264017c2ee24513581afa69cdeabeb717 upstream.
+commit f5619e3f3af376b4eb1fc4b1f63875b9508620bb upstream.
 
-Don't zero expired_tscdeadline in the common API to reset the APIC timer if
-the timer itself was NOT pending.  If the timer wasn't pending, then either
-there is no IRQ in-flight and expired_tscdeadline is already zero, or there
-is a timer IRQ in the PIR, IRR, or ISR that hasn't been delivered to the
-guest, and so KVM needs to preserve expired_tscdeadline to avoid delivering
-a timer IRQ before its correct deadline.
+Fully reset the APIC timer metadata when disarming or postponing the
+deadline/expiration in response to a write to TMICT or the TSC Deadline MSR,
+as there is zero reason to risk bleeding state from the old instance into
+the new instance.  E.g. expired_tscdeadline could be set by a racing
+apic_timer_expired() and tscdeadline could be leftover when in one-shot or
+periodic mode.
 
-Alternatively, KVM could scrape the PIR, IRR, *and* ISR to check if an IRQ
-is in-flight, but incorrectly leaving expired_tscdeadline is relatively
-benign, *and* only has any impact whatsoever if there ultimately is an IRQ
-in-flight to trigger __kvm_wait_lapic_expire().  If expired_tscdeadline
-is incorrectly left set *and* there is a colliding non-timer IRQ, KVM will
-busy wait (bounded by the host-controlled timer_advance_ns) and perturb the
-advancement tuning, but otherwise keeping expired_tscdeadline is benign.
-On the other hand, incorrectly clearing can result in KVM violating
-architectural guarantees.
+Purge all of the state after canceling the timer to harden against goofs,
+and to make it easier to understand that the metadata is _supposed_ to be
+computed every time the timer is armed.
 
-Fixes: c876175f4bb8 ("KVM: x86: Reset local APIC timer metadata on RESET, INIT, and KVM_SET_LAPIC")
-Reported-by: Sashiko Bot <sashiko-bot@kernel.org>
+Deliberately keep cancel_apic_timer() so that it can be used when updating
+the divide count, as writes to the TDCR need to cancel the backing timer so
+that it can be safely reprogrammed, but should not clear pending timer IRQs.
+
 Cc: stable@vger.kernel.org
 Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261216154456.93771-7-seanjc@google.com
+Link: https://patch.msgid.link/20261216154456.93771-8-seanjc@google.com
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/x86/kvm/lapic.c |   32 +++++++++++++++++++++++---------
- 1 file changed, 23 insertions(+), 9 deletions(-)
+ arch/x86/kvm/lapic.c |   24 +++++++++++-------------
+ 1 file changed, 11 insertions(+), 13 deletions(-)
 
 --- a/arch/x86/kvm/lapic.c
 +++ b/arch/x86/kvm/lapic.c
@@ -106,80 +101,67 @@ Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
  
  static void cancel_hv_timer(struct kvm_lapic *apic);
  
--static void cancel_apic_timer(struct kvm_lapic *apic)
-+static bool cancel_apic_timer(struct kvm_lapic *apic)
+-static bool cancel_apic_timer(struct kvm_lapic *apic)
++static void cancel_apic_timer(struct kvm_lapic *apic)
  {
  	/*
  	 * Cancel the hypervisor timer *before* canceling the hrimter, as KVM
-@@ -1914,23 +1914,37 @@ static void cancel_apic_timer(struct kvm
+@@ -1914,30 +1914,28 @@ static bool cancel_apic_timer(struct kvm
  		cancel_hv_timer(apic);
  	preempt_enable();
  	hrtimer_cancel(&apic->lapic_timer.timer);
-+
-+	if (!atomic_read(&apic->lapic_timer.pending))
-+		return false;
-+
- 	atomic_set(&apic->lapic_timer.pending, 0);
-+	return true;
+-
+-	if (!atomic_read(&apic->lapic_timer.pending))
+-		return false;
+-
+-	atomic_set(&apic->lapic_timer.pending, 0);
+-	return true;
  }
  
--static void __kvm_lapic_reset_timer(struct kvm_lapic *apic)
-+static void __kvm_lapic_reset_timer(struct kvm_lapic *apic, bool is_full_reload)
+ static void __kvm_lapic_reset_timer(struct kvm_lapic *apic, bool is_full_reload)
  {
  	struct kvm_timer *ktimer = &apic->lapic_timer;
  
--	cancel_apic_timer(apic);
-+	/*
-+	 * Preserve expired_tscdeadline if the timer itself was NOT pending and
-+	 * KVM isn't reloading all APIC state.  If a pending timer IRQ has been
-+	 * moved from the timer to the PIR, IRR, or ISR, but hasn't been fully
-+	 * delivered to the guest, then the expiration time is still needed by
-+	 * kvm_wait_lapic_expire().  If the timer itself was pending, then that
-+	 * pending IRQ has been canceled (and apic_timer_fn() already clobbered
-+	 * expired_tscdeadline if there was an in-flight timer IRQ elsewhere).
-+	 */
-+	if (cancel_apic_timer(apic) || is_full_reload)
-+		ktimer->expired_tscdeadline = 0;
++	cancel_apic_timer(apic);
++
+ 	/*
+-	 * Preserve expired_tscdeadline if the timer itself was NOT pending and
++	 * Preserve expired_tscdeadline if the timer itself is NOT pending and
+ 	 * KVM isn't reloading all APIC state.  If a pending timer IRQ has been
+ 	 * moved from the timer to the PIR, IRR, or ISR, but hasn't been fully
+ 	 * delivered to the guest, then the expiration time is still needed by
+-	 * kvm_wait_lapic_expire().  If the timer itself was pending, then that
+-	 * pending IRQ has been canceled (and apic_timer_fn() already clobbered
++	 * kvm_wait_lapic_expire().  If the timer itself is pending, then that
++	 * pending IRQ is being dropped (and apic_timer_fn() already clobbered
+ 	 * expired_tscdeadline if there was an in-flight timer IRQ elsewhere).
+ 	 */
+-	if (cancel_apic_timer(apic) || is_full_reload)
++	if (atomic_read(&ktimer->pending) || is_full_reload)
+ 		ktimer->expired_tscdeadline = 0;
  
++	atomic_set(&ktimer->pending, 0);
++
  	ktimer->period = 0;
  	ktimer->target_expiration = 0;
--	ktimer->expired_tscdeadline = 0;
  }
+@@ -2613,7 +2611,7 @@ static int kvm_lapic_reg_write(struct kv
+ 		if (apic_lvtt_tscdeadline(apic))
+ 			break;
  
--static void kvm_lapic_reset_timer(struct kvm_lapic *apic)
-+static void kvm_lapic_reset_timer(struct kvm_lapic *apic, bool is_full_reload)
- {
--	__kvm_lapic_reset_timer(apic);
-+	__kvm_lapic_reset_timer(apic, is_full_reload);
- 	apic->lapic_timer.tscdeadline = 0;
- }
- 
-@@ -1959,7 +1973,7 @@ static void apic_update_lvtt(struct kvm_
- 	if (apic->lapic_timer.timer_mode != timer_mode) {
- 		if (apic_lvtt_tscdeadline(apic) != (timer_mode ==
- 				APIC_LVT_TIMER_TSCDEADLINE)) {
--			kvm_lapic_reset_timer(apic);
-+			kvm_lapic_reset_timer(apic, false);
- 			kvm_lapic_set_reg(apic, APIC_TMICT, 0);
- 		}
- 		apic->lapic_timer.timer_mode = timer_mode;
-@@ -3052,7 +3066,7 @@ void kvm_lapic_reset(struct kvm_vcpu *vc
- 	if (!apic)
+-		cancel_apic_timer(apic);
++		kvm_lapic_reset_timer(apic, false);
+ 		kvm_lapic_set_reg(apic, APIC_TMICT, val);
+ 		start_apic_timer(apic);
+ 		break;
+@@ -2831,7 +2829,7 @@ void kvm_set_lapic_tscdeadline_msr(struc
+ 	if (!kvm_apic_present(vcpu) || !apic_lvtt_tscdeadline(apic))
  		return;
  
--	kvm_lapic_reset_timer(apic);
-+	kvm_lapic_reset_timer(apic, true);
- 
- 	/* The xAPIC ID is set at RESET even if the APIC was already enabled. */
- 	if (!init_event)
-@@ -3390,7 +3404,7 @@ int kvm_apic_set_state(struct kvm_vcpu *
- 		return r;
- 	}
- 
--	__kvm_lapic_reset_timer(apic);
-+	__kvm_lapic_reset_timer(apic, true);
- 
- 	memcpy(vcpu->arch.apic->regs, s->regs, sizeof(*s));
- 
+-	cancel_apic_timer(apic);
++	kvm_lapic_reset_timer(apic, false);
+ 	apic->lapic_timer.tscdeadline = data;
+ 	start_apic_timer(apic);
+ }
 
 
