@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873616;
-	b=xT1kajCL1AflBgZ07+w7i6ueC6fm+Yhdzg6roc2Rh/MqZc1npawgy8xdfVW1hA7ZcUGL
-	 hk/DeeRe8yvKesLHJg78mUO+iIm+jWXng7YnVp5S2Qk7pXVC2mjfiD5NNedlq0ZUEAJcY
-	 MhmAFA36/NJR5oAG1/fUpthbYHsrt6MSEXYqimVoC2Jm4sCbep2809MqGoE8bH8faLU39
-	 bsJlYOEaCTP24cqzy0VUzjPnMZmant1KUsB/EZzI1tF7Cvf1wWqhLQkarGD1XiBPZcXaM
-	 4rKuVZT5SAIXwYRx3qGynZH8xrlmCyDZDFz8Uon5QLxvDOMJr2jLCJ0lChDg2eNebcw==
+	t=1797873618;
+	b=Hae6fMrzOcw3BX5eIDINC8qcXrfVxCjXRDMFoRlb/E1tBTi/E1t2or5Knxf+MZiV/0hk
+	 /2zGdAFpyTnkH/VZZYdoFNQkbeIUf3TyePaZWpyZkkTRFfezud50tTRXPmALVc7fSiZaN
+	 XtGdDika5vbXUTwE1MvYsV+nSkAafsB8fzsX4PaXHrNa+ybTdVTrjwXAj3pbY2rZemL90
+	 nkj3ZW1bz93IW48bwSi72FH6baPXb6762Iezf6WfXs4tuFU3aD0z25DD5riyGl8m4t1UI
+	 g1ni+7eUrcqL3vWGNxwlf0rnsw9lJN/UIuVh/XRENASJnIQ3oKmsXUIH6WfSRYB+eyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873616;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873618;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=33S+qDxM6UeaTuZ5y78pye6I45HlCRMpHtpKcQc2G2A=;
-	b=SgsVmoQkmqpXVqo6MvgS1FL8HSYcHig7Kr0xwneyY9XXOoVtuxV36ZTlaGNT7StQiufb
-	 wQxWmrP48DrGrKZkLVI4lycMliQWnTmcR4K4+tc8SPF7MdnSYUl9n0EErELOvoOzxN2Bc
-	 A+XIQ2sJ9/rKt80LnybZANqQDtHLS+z3M0P+90wklLuI/4eM+3ul4kpusS96gedX2jZlo
-	 +uCSExbVp+pr6R7BjDc81ovzS1isnDxIKDgbUNTzMdX8pUCpZllqbi98IFaI34BsoQpUs
-	 FXXLmkmRsDIXNyWl6zr8oVwaX5nr4I1OVjuqqkBDOnKmiZxLD9Qh3ds1GNfuS/qEuAQ==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=F4Jy2cNSh6awsFeWf1vpvlxorfxZ1Y1SYx0qRJOHhiw=;
+	b=jWwR29AGj47ZZN1fl9Kb17QPONpzkfCLcXn+QL3ceS2vLSiW4gclCg3NG4eGgTVGTrix
+	 w396bOg9Y+h+2GRuNMIiX2EFFup6KY2ykE8c3vDRDFItBkg1UWmxXOzZGR9bCJ2dcLQyy
+	 PaOhYQd/JdCmHuhHHK7jvhEPdCMuis4yYIoMCwIxGZUXLF/xNGdVK596gpMgaZbOm3m5x
+	 vCegN+sZ2gxYiWw8QnjghdYYGiV7N5KBunNXMdxEXsi9BbB/NQ8mgMDqqC2i+Ndp8046W
+	 L4I8/jtW5lVF9BQDyFSYR3LUABBhNTyQ9n31Qvamif7eYyfYHKbNWxquFA39t9MdOjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EVXfvkVf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kxbm5dy2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9345960987FF;
-	Mon, 21 Dec 2026 17:20:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B38D606A64C;
+	Mon, 21 Dec 2026 17:20:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EVXfvkVf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DB3A1F00AC4;
-	Mon, 21 Dec 2026 17:20:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kxbm5dy2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FDFB1F000E8;
+	Mon, 21 Dec 2026 17:20:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873616;
-	bh=33S+qDxM6UeaTuZ5y78pye6I45HlCRMpHtpKcQc2G2A=;
+	s=k20260515; t=1797873618;
+	bh=F4Jy2cNSh6awsFeWf1vpvlxorfxZ1Y1SYx0qRJOHhiw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EVXfvkVftjxAKr+kAc/xLTvpjsRxbgNHK28oux4k2L+PDMRQZYMbPsDj+iWNOuB9f
-	 TXFTzX/FbIDrW8wHLHFZnYGqSalvDdqwZsw8aYqzNzdqXzNxkWRJaulTLk09oD7myD
-	 K7CCtdmBxe5Tui4s+pXPqKWgDfiS4dj12M4GsGGyb73u3lsFhdRiGjcG+8BeP4eI4s
-	 oGEvec8zLmCTNqWIij6eh9YzFjyumgjPJXWbcbOgV5UPKyDH5ePIYRq+TyXVTmhHx9
-	 3ysUMakfBiqPubwbyH32yGSumEhoUWrhfn6YMiRIu4nzh1JMmNZzAi1VEQ9aEyL8bY
-	 W7LCQ+aJ2/IMQ==
+	b=Kxbm5dy2paXQdUSYoUPH8JY1HrgCm4ZEdfxJnu2bahey8AT2Pm180jVVmKUBoR4Zb
+	 zpSL/bYcAJqOt6NObJiseMKLxZSCtIslrgjHZ0IhP0IKpZ2KV0RDr/d49BiPoVCm4k
+	 dBSpYhjrNWwSiyAwahQLTKRhzxoWi62rmcAbBQm5cnnbHZG60+1VbfmWGLeO74iQW9
+	 cgPKsnLP/RHV0d/xKQwd6GFHZHhdZKFGpNRq9tTKj+BjBYiV5qHAL+J56i9AxZ4pQ9
+	 yIvXoTOBQTepqYXHpYZ6aILDLET0Kx76rLAB6+srO0OwTOGHstarUyxbY9ZfRwscSt
+	 ytlcBHNSuACKg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>,
-	Matthew Brost <matthew.brost@intel.com>,
+Cc: Woojin Ji <random6.xyz@gmail.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	dri-devel@lists.freedesktop.org,
+	andrii@kernel.org,
+	daniel@iogearbox.net,
+	shuah@kernel.org,
+	bpf@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/xe: split VF pause into prepare and revert phases
-Date: Mon, 21 Dec 2026 11:52:22 -0500
-Message-ID: <20261221171316.1184659-227-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] selftests/bpf: Test out-of-range index bits in bpf_get_func_arg()
+Date: Mon, 21 Dec 2026 11:52:23 -0500
+Message-ID: <20261221171316.1184659-228-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,428 +71,266 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+From: Woojin Ji <random6.xyz@gmail.com>
 
-[ Upstream commit 245d86b3d5cef572c3b87f1c8bd55a833b415889 ]
+[ Upstream commit 38dbc3047a2fa706f6b4485679eb5eb62ff55b87 ]
 
-Extract xe_sched_submission_stop() + cancel_delayed_work_sync() into a
-new guc_exec_queue_pause_prepare() helper, then call it in a first pass
-over all queues before the existing revert loop in
-xe_guc_submit_pause_vf().
+The inlined expansion of bpf_get_func_arg() bounds-checks only the low 32
+bits of the index, so a helper prototype that keeps the upper bits of the
+index is needed to reach it.
 
-In a multi-queue group a secondary's run_job() can register the primary
-queue, which must not race an in-progress revert of a sibling queue.
-Stopping every scheduler before reverting any queue prevents that race.
+Add check_wide_index() and call it from the fexit and tp_btf tests. It
+drives the helper with indices that have upper bits set and with indices
+whose low 32 bits are out of range, and it checks that the destination is
+left untouched when the helper reports -EINVAL. Without the previous patch
+the wide index is shifted as 64-bit and the load uses an address far
+outside the context.
 
-No functional change outside the VF migration path.
-
-Assisted-by: Github-Copilot:Claude-opus-4.8
-Signed-off-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-Reviewed-by: Matthew Brost <matthew.brost@intel.com>
-Link: https://patch.msgid.link/20260803230528.3428029-7-niranjana.vishwanathapura@intel.com
+Signed-off-by: Woojin Ji <random6.xyz@gmail.com>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Acked-by: Jiri Olsa <jolsa@kernel.org>
+Link: https://patch.msgid.link/20261018-get-func-arg-v2-2-048848b3eddf@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The race is real in this tree: during SR-IOV VF migration,
-`xe_guc_submit_pause_vf()` reverts each queue as soon as that queue's
-scheduler stops, while another queue in the same multi-queue group can
-still be inside `run_job()` and register the primary. This checkout is
-v7.3.6, the buggy path is present, and the patch applies cleanly.
+I recommend backporting this to 7.3.6 (YES). It's the regression test
+for a fix this tree already has, and it applies cleanly.
 
-## PHASE 1: COMMIT MESSAGE FORENSICS
+**The fix it tests is already here.** The companion patch is
+`1c1dda9ba9f3a ("bpf: Zero-extend the index in inlined
+bpf_get_func_arg()")`. It was backported as `85f8579916b99` and first
+shipped in v7.3.6. `kernel/bpf/fixups.c:2333` already has
+`BPF_ALU32_IMM(BPF_LSH, BPF_REG_2, 3)`. That fix closes a real verifier
+hole. The inlined helper checked only the low 32 bits of the index, then
+shifted all 64 bits to compute the address. An index like `1ULL << 32`
+passed the check as index 0, and the load then read from `ctx + (1ULL <<
+35)`, far outside the context.
 
-**Step 1.1:** Record: [drm/xe] [split] VF pause into a prepare phase and
-a revert phase. The subject reads like a refactor. The body describes a
-race fix.
+**It applies cleanly.** The local test file is byte-identical to the
+file this patch was written against, and `git apply --check` passes.
 
-**Step 1.2:** Record:
-- No `Fixes:` tag (expected for this review).
-- No `Reported-by:`, no syzbot, no `Tested-by:`, no `Cc: stable`.
-- `Reviewed-by: Matthew Brost <matthew.brost@intel.com>` (Xe GuC
-  submission author).
-- `Signed-off-by: Niranjana Vishwanathapura
-  <niranjana.vishwanathapura@intel.com>`.
-- `Assisted-by: Github-Copilot:Claude-opus-4.8`.
-- `Link: https://patch.msgid.link/20260803230528.3428029-7-
-  niranjana.vishwanathapura@intel.com`.
-- Lore subject is `[PATCH v3 1/4]`. Message-id `-7` is patch 1 of that
-  series; the cover letter is `-6`.
+**It runs as-is here.** The harness already checks the two result
+variables the test feeds into. Both traced functions exist in this tree
+and are called with arguments 2 and 3, which the test assumes.
 
-**Step 1.3:** Record: In a multi-queue group, a secondary `run_job()`
-can register the primary queue while `xe_guc_submit_pause_vf()` is
-already reverting a sibling. The fix stops every scheduler, then
-reverts. Symptom is a torn pause snapshot on the VF migration path
-(registration flags and ring tail updated while revert is rewriting
-them). The author limits the behavior change to that path. No kernel
-version range is named.
+**There is precedent in this branch.** 31 commits since v7.3 touch the
+BPF selftests, and that includes fix-plus-test pairs. One pair is from
+the same author: `69fdbe63e1691` with its test `e693da913d2cd`.
 
-**Step 1.4:** Record: This is a race fix implemented by splitting one
-function. It is not a pure rename. The new helper is called immediately
-in the same commit.
+**Risk is effectively zero.** It is 36 added lines in one test program
+and touches no kernel code.
 
-## PHASE 2: DIFF ANALYSIS
+---
 
-**Step 2.1:** Record: `drivers/gpu/drm/xe/xe_guc_submit.c` only. Lore
-diffstat is +23/−3. Functions: new static
-`guc_exec_queue_pause_prepare()`, `guc_exec_queue_pause()` loses its
-stop/cancel, `xe_guc_submit_pause_vf()` gains a first xarray pass.
-Single-file surgical change.
+## Phase 1: Commit message
+- **1.1** Subject: `selftests/bpf`, verb "Test". It adds coverage for
+  out-of-range index bits in `bpf_get_func_arg()`. It is a test, not a
+  code fix.
+- **1.2** Tags: Signed-off-by Woojin Ji (author) and Alexei Starovoitov
+  (BPF maintainer); Acked-by Jiri Olsa; Link to the v2 patch 2/2
+  message. There is no Fixes:, Reported-by: or Cc: stable.
+- **1.3** The body says the helper's inlined form checks only the low 32
+  bits of the index. Without the previous patch, a wide index is shifted
+  as a 64-bit value and the load lands far outside the context. The test
+  sends indices with high bits set. It checks that low-32 in-range
+  values select arguments 0 and 1, and that out-of-range values return
+  -EINVAL without writing to the destination.
+- **1.4** This is not a hidden fix. It only verifies `1c1dda9ba9f3a`.
 
-**Step 2.2:** Record:
-- Hunk 1: `xe_sched_submission_stop()` and
-  `cancel_delayed_work_sync(&sched->base.work_tdr)` move from
-  `guc_exec_queue_pause()` into `guc_exec_queue_pause_prepare()`.
-  Revert, parallel WQ NOP, and ring-tail rewind stay in
-  `guc_exec_queue_pause()`.
-- Hunk 2: `xe_guc_submit_pause_vf()` walks the queue xarray twice under
-  `submission_state.lock`. Pass 1 stops every scheduler. Pass 2 reverts.
-  The `q->guc->id != index` skip for parallel queues is unchanged.
-  `xe_guc_submit_pause()` is untouched.
+## Phase 2: The diff
+- **2.1** One file,
+  `tools/testing/selftests/bpf/progs/get_func_args_test.c`, +36/-0. It
+  adds a function-pointer alias `bpf_get_func_arg_wide` and a helper
+  `check_wide_index()`. Two programs now call it: `test2` (fexit) and
+  `tp_test2` (tp_btf).
+- **2.2** Before the change, only indices 0, 1 and 2 were tested. After
+  it, eight more checks run with bit 32 or bit 59 set: four in range and
+  four out of range.
+- **2.3** It is regression coverage for an out-of-bounds read reachable
+  from the verifier.
+- **2.4** It is test-only with no runtime kernel risk. Its only
+  weakness: it could fail in a tree that lacks the fix, and this tree
+  has the fix.
 
-**Step 2.3:** Record: Synchronization / ordering fix. Today each
-iteration stops one scheduler and then reverts that queue.
-`drm_sched_wqueue_stop()` only sets `pause_submit` and
-`cancel_work_sync()`s that scheduler's `work_run_job`. Secondaries have
-their own `drm_gpu_scheduler` even when they share the primary's ordered
-`submit_wq` (`xe_guc_submit.c` around the multi-queue `submit_wq`
-assignment). A secondary `run_job()` therefore still runs while an
-earlier queue is inside `guc_exec_queue_revert_pending_state_change()`.
-That `run_job()` calls `register_exec_queue(primary)` when the primary
-is not registered, which `atomic_or`s `EXEC_QUEUE_STATE_REGISTERED` and
-then submits. Revert concurrently `atomic_and`s the same bit and writes
-`q->lrc[i]->ring.tail`. Last writer wins, so the replay snapshot taken
-for VF resume is torn.
+## Phase 3: Git history
+- **3.1** The local file's last change is `c1eee8d1e84fd`. Its blob
+  `1bf47f64d0967` matches the parent of `38dbc3047a2fa` in linux-next
+  exactly.
+- **3.2** The companion's Fixes: target is `f92c1e183604`, first in
+  v5.17-rc1, and it is an ancestor of HEAD.
+- **3.3** The series has two patches: the fix (1/2) and this test (2/2).
+  The fix is already in this tree as `85f8579916b99`, so no other
+  prerequisites are needed.
+- **3.4** The author has an earlier fix-plus-test pair in this tree
+  (`69fdbe63e1691` and `e693da913d2cd`). This series was applied by
+  Alexei Starovoitov, the BPF maintainer.
+- **3.5** The only dependency is the fix, which is present.
 
-**Step 2.4:** Record: The fix is the same two calls, moved ahead of
-every revert, still under the same mutex. `guc_exec_queue_pause()` has
-one caller, the function updated in this patch, so no caller keeps
-reverting without a prior stop. Lock order matches the existing per-
-queue `cancel_work_sync()` while `submission_state.lock` is held.
-Regression risk is low.
-
-## PHASE 3: GIT HISTORY
-
-**Step 3.1:** Record: `git blame` on the pause loop is `c25c1010df88f6`
-(Matthew Brost, 2025-10-09), `drm/xe/vf: Replay GuC submission state on
-pause / unpause`. `cancel_delayed_work_sync(&sched->base.work_tdr)` is
-`ddb5cf9b90c52` (2026-01-09). The cross-queue register is
-`bc5775c59258e` (Niranjana Vishwanathapura, 2025-12-11),
-`drm/xe/multi_queue: Add GuC interface for multi queue support`. Both
-are ancestors of HEAD. The race exists once those two meet: per-queue
-stop-then-revert, plus a secondary `run_job()` that registers the
-primary.
-
-**Step 3.2:** Record: No `Fixes:` tag. Not applicable. The introducing
-interaction is the pair above, and both commits are in this tree (`git
-merge-base --is-ancestor` succeeded).
-
-**Step 3.3:** Record: Recent history on `xe_guc_submit.c` is other
-multi-queue suspend and wedged-timeout work (through 2026-08-20). None
-of those commits splits VF pause. This patch is 1/4 of "Handle lost
-message during VF migration". Patches 2–4 handle a lost `CGP_SYNC` (wait
-condition, tracking, replay). They are not required to build or to make
-this ordering correct. This patch does not depend on them.
-
-**Step 3.4:** Record: Niranjana Vishwanathapura is the multi-queue GuC
-author (`bc5775c59258e` and later multi-queue fixes already in this
-tree). Matthew Brost, who wrote the VF pause/replay path, reviewed this
-patch.
-
-**Step 3.5:** Record: Symbols used (`xe_sched_submission_stop`,
-`sched->base.work_tdr`, `guc_exec_queue_revert_pending_state_change`,
-`vf_recovery`, the xarray lookup) all exist. `git apply --check`
-succeeded, hunks at +6 lines. Standalone.
-
-## PHASE 4: MAILING LIST
-
-**Step 4.1:** Record: The commit is not in this checkout, so `b4 dig -c
-<sha>` was not usable. The Message-ID on lore is the v3 submission:
-https://lore.kernel.org/intel-
-xe/20260803230528.3428029-7-niranjana.vishwanathapura@intel.com/. Cover:
-https://lore.kernel.org/intel-
-xe/20260803230528.3428029-6-niranjana.vishwanathapura@intel.com/
-(`[PATCH v3 0/4] drm/xe/multi_queue: Handle lost message during VF
-migration`, 2026-08-03). v2 of this same diff (identical index lines
-`8aaed4fd13ea..314747336fb9`) received `Reviewed-by: Matthew Brost` on
-2026-08-03 with no change requested: https://lore.kernel.org/intel-
-xe/anDH917vEbbhdwQD@gsse-cloud1.jf.intel.com/. The v3 thread mbox
-contains only the cover and four patches. No NAK, no objection, no
-request to change this diff.
-
-**Step 4.2:** Record: To `intel-xe@lists.freedesktop.org`, Cc
-`matthew.brost@intel.com`. Brost reviewed it.
-
-**Step 4.3:** Record: No bugzilla, syzbot, or `Reported-by`. The report
-is the commit message plus the in-tree `FIXME: Support VF migration` on
-the CGP wait in `xe_guc_exec_queue_group_cgp_sync()`.
-
-**Step 4.4:** Record: Series mates, not prerequisites of this diff:
-- 2/4 wakes the CGP wait on `vf_recovery()` so migration does not ban
-  the group.
-- 3/4 records a lost CGP update and recovers it in revert.
-- 4/4 replays that update on unpause.
-
-This patch only reorders stop vs revert.
-
-**Step 4.5:** Record: `lore.kernel.org/stable` search for this subject
-returned HTTP 404. No stable discussion was found. Nobody in the intel-
-xe thread argued against stable.
-
-## PHASE 5: CODE SEMANTIC ANALYSIS
-
-**Step 5.1:** Record: `guc_exec_queue_pause_prepare()` (new),
-`guc_exec_queue_pause()`, `xe_guc_submit_pause_vf()`.
-
-**Step 5.2:** Record: `xe_guc_submit_pause_vf()` is called only from
-`vf_post_migration_shutdown()` in `drivers/gpu/drm/xe/xe_gt_sriov_vf.c`,
-after `xe_guc_ct_flush_and_stop()`. `guc_exec_queue_run_job()` is the
-DRM scheduler `run_job` callback (`drm_sched_ops` in this file). It runs
-from `drm_sched_run_job_work` on `submit_wq`.
-
-**Step 5.3:** Record: Prepare calls `xe_sched_submission_stop()`
-(`drm_sched_wqueue_stop()` plus `cancel_work_sync()` of
-`work_process_msg`) and cancels TDR. Pause then calls
-`guc_exec_queue_revert_pending_state_change()`, `lrc_parallel_clear()`
-for parallel queues, and rewrites `ring.tail` from the first pending
-job. `run_job()` calls `register_exec_queue()` and
-`submit_exec_queue()`. Registration sets the registered bit, then
-`xe_guc_exec_queue_group_cgp_sync()`. With the CT already stopped,
-`__guc_ct_send_locked()` returns `-ECANCELED` immediately when
-`ct->state == XE_GUC_CT_STATE_STOPPED` or `xe_gt_recovery_pending()` is
-set, so this path does not block in the CT send itself.
-
-**Step 5.4:** Record: Host VF post-migration recovery calls
-`vf_post_migration_shutdown()` → `xe_guc_submit_pause_vf()`, while guest
-submissions can still be inside `run_job()`. Reachable on a migrated Xe
-VF that has a live multi-queue group. Not a generic syscall on a non-VF
-host. Primary queues are allocated first and therefore tend to have the
-lower GuC id, so the xarray visits them first and reverts them before
-secondary schedulers are stopped. That is the common order, not a rare
-inversion.
-
-**Step 5.5:** Record: `xe_guc_submit_pause()` already stops every
-scheduler and does not revert, so it does not have this race. The
-engine-state comment at the top of the file already says these bits can
-change concurrently and therefore uses atomics. Atomics keep the bit
-update defined. They do not make the pause snapshot consistent with
-`ring.tail`.
-
-## PHASE 6: LOCAL TREE
-
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`,
-`PATCHLEVEL=3`, `SUBLEVEL=6`, committed 2026-11-23).
-`guc_exec_queue_pause_prepare()` is absent. `guc_exec_queue_pause()`
-still stops and reverts in one function, and `xe_guc_submit_pause_vf()`
-still has a single loop. The bug is in this tree. `v7.3-rc1` is
-2026-08-30, after the 2026-08-03 posting, and the fix is not among the
-xe commits on this branch (latest touch of this file is 2026-08-20).
-
-**Step 6.2:** Record: Clean apply. `git apply --check` on the lore diff:
-both hunks succeeded at offset 6. No rework.
-
-**Step 6.3:** Record: `git log --grep` on this file found no earlier
-split of VF pause and no `guc_exec_queue_pause_prepare`. No equivalent
-fix is already present.
-
-## PHASE 7: SUBSYSTEM
-
-**Step 7.1:** Record: DRM Xe GuC submission, Intel GPU driver, SR-IOV VF
-migration. Criticality IMPORTANT for users of that feature, not core
-kernel.
-
-**Step 7.2:** Record: The file is actively changing through mid-2026
-(multi-queue suspend, wedged handling, CT fixes). The VF replay path
-itself has been in the tree since October 2025. The race appeared when
-multi-queue registration landed in December 2025 and has been present
-for the whole 7.3 series.
-
-## PHASE 8: IMPACT AND RISK
-
-**Step 8.1:** Record: Driver-specific and config/runtime-specific. Intel
-Xe SR-IOV VF live migration while a multi-queue group has a `run_job()`
-in flight. Ordinary non-VF desktop use does not enter
-`xe_guc_submit_pause_vf()` (`IS_SRIOV_VF` and `vf_recovery` are
-asserted).
-
-**Step 8.2:** Record: Trigger is VF post-migration shutdown with a
-secondary scheduler still runnable. The window is structural for the
-whole revert of every earlier queue, not a few instructions. An
-unprivileged guest does not start migration. The host/PF does. The
-guest's in-flight jobs are what race.
-
-**Step 8.3:** Record: Torn registered/enabled/pending bits versus
-`ring.tail` and `restore_replay`. Pause exists so VF resume can replay
-registration and rewrite the ring over stale GGTT addresses. A torn
-snapshot submits or skips replay against the new host's addresses.
-Failure mode is a hung or wedged migrated VF, lost GPU work, or a bad
-ring. Severity HIGH for that path. This is not, on the evidence in this
-tree, a host oops or a privilege escalation.
-`xe_guc_exec_queue_group_cgp_sync()` can also ban the group if
-`sync_pending` stays set. That ban is what patch 2/4 addresses. It
-remains with or without this patch.
-
-**Step 8.4:** Record: Benefit is high for VF migration users and none
-for everyone else. Risk is very low: about twenty lines, same lock, same
-two calls, one static function, one caller, maintainer review, clean
-apply. Benefit outweighs risk.
-
-## PHASE 9: SYNTHESIS
-
-**Step 9.1:** For: real cross-queue race on a path whose job is to
-preserve submission state; realistic whenever a secondary job is running
-during migration; torn ring tail and registration bits; small; reviewed
-by the author of the replay code; applies to v7.3.6; both sides of the
-race are already in this tree.
-
-Against: narrow population (Xe SR-IOV VF plus multi-queue). No syzbot
-report and no `Tested-by`. It is 1/4 of a series, and the
-lost-`CGP_SYNC` ban is a separate bug that this patch does not fix. That
-remaining bug is not a reason to keep the torn-snapshot race.
-
-Unresolved: stable-lore search 404. No evidence in this checkout of a
-later mainline SHA beyond the lore v3 text, which matches the diff under
-review.
-
-**Step 9.2:**
-1. Obviously correct and tested? PASS. Reorder of existing calls.
-   Reviewed by Matthew Brost. No separate `Tested-by`. The change is
-   small enough to check by reading.
-2. Fixes a real bug that affects users? PASS. Secondary `run_job()`
-   registers and submits the primary while revert rewrites that queue.
-3. Important issue? PASS. HIGH. Torn VF replay state, stale GGTT ring,
-   hung migrated VF. Not a host panic.
-4. Small and contained? PASS. One file, +23/−3.
-5. No new features or APIs? PASS. No uAPI, no new behavior outside
-   `xe_guc_submit_pause_vf()`.
-6. Can apply to the local tree? PASS. `git apply --check` succeeded on
-   v7.3.6.
-
-**Step 9.3:** Record: Not a device ID, quirk, DT, build, or
-documentation exception. It qualifies as a normal bugfix.
-
-**Step 9.4:** Backport it to this 7.3.6 tree. The VF pause loop stops
-one scheduler and then reverts that queue, and a secondary `run_job()`
-can still register the primary and move `ring.tail` during that revert.
-Stopping every scheduler first removes that window. The other three
-patches in the series fix a different lost-`CGP_SYNC` failure and are
-not required for this one.
-
-Verification:
-- [Phase 1] Parsed the supplied message: Reviewed-by Matthew Brost, Link
-  to msgid `20260803230528.3428029-7`, no Fixes/Reported-by/Cc stable.
-- [Phase 1] Lore raw mail subject is `[PATCH v3 1/4]`; body matches the
-  race description in the commit.
-- [Phase 2] Diff is one file: extract stop plus
-  `cancel_delayed_work_sync` into `guc_exec_queue_pause_prepare()`, call
-  it in a first loop in `xe_guc_submit_pause_vf()`.
-- [Phase 2] Local `guc_exec_queue_pause()` at line 2746 still stops then
-  reverts. `xe_guc_submit_pause_vf()` at 2806 has a single loop.
-- [Phase 2] `drm_sched_wqueue_stop()` only pauses that scheduler and
-  cancels its own `work_run_job` / `work_free_job` (`sched_main.c`).
-- [Phase 2] Secondaries copy the primary `submit_wq` but get their own
-  scheduler (`xe_guc_submit.c` init path). `submit_wq` is an ordered
-  workqueue (`drm_sched_alloc_wq`).
-- [Phase 2] `guc_exec_queue_run_job()` registers the primary when it is
-  unregistered (lines 1223–1230). Registered bit is `atomic_or` /
-  `atomic_and`. Revert clears it and writes `ring.tail`.
-- [Phase 2] Grep: `guc_exec_queue_pause` has one call site, inside
-  `xe_guc_submit_pause_vf()`.
-- [Phase 3] `git blame` pause loop: `c25c1010df88f6` (2025-10-09).
-  Multi-queue register in `run_job`: `bc5775c59258e` (2025-12-11). Both
-  `git merge-base --is-ancestor` of HEAD.
-- [Phase 3] No `Fixes:` tag to follow.
-- [Phase 3] `git log -30 -- drivers/gpu/drm/xe/xe_guc_submit.c`: no
-  prior pause split. Author's multi-queue commits are already in the
+## Phase 4: Mailing list
+- **4.1** `b4 dig -a` finds the series `[PATCH bpf v2 0/2]` dated
+  2026-10-18; v2 was applied. It was posted against `bpf`, the fixes
   tree.
-- [Phase 4] Fetched lore raw for msgid `-6` (cover), `-7` (this patch),
-  `-8` `-9` `-10` (rest of series). Thread mbox has those five messages
-  only.
-- [Phase 4] v2 review from Matthew Brost is Reviewed-by only. v2 and v3
-  diffs share the same index lines.
-- [Phase 4] `lore.kernel.org/stable` query returned HTTP 404. No stable
-  nomination found on intel-xe.
-- [Phase 5] Only caller of `xe_guc_submit_pause_vf` is
-  `vf_post_migration_shutdown()` after `xe_guc_ct_flush_and_stop()`.
-- [Phase 5] `__guc_ct_send_locked()` returns `-ECANCELED` when the CT is
-  stopped or VF recovery is pending, so the racy `run_job()` is not
-  stuck in the send.
-- [Phase 5] `xe_guc_exec_queue_group_cgp_sync()` still has `FIXME:
-  Support VF migration` and can ban the group. That is the bug patches
-  2–4 fix. It is separate from this ordering fix.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile `7.3.6`.
-  `guc_exec_queue_pause_prepare` is absent.
-- [Phase 6] `git apply --check` on the lore diff: hunks succeeded at
-  offset 6, exit 0.
-- [Phase 6] `v7.3-rc1` dated 2026-08-30. Patch posted 2026-08-03. Fix is
-  not in this branch.
-- [Phase 8] Failure mode verified from the code: concurrent registered-
-  bit and `ring.tail` updates during the pause snapshot. Host oops and
-  unprivileged exploit were not shown.
-- UNVERIFIED: stable mailing-list archive (HTTP 404). No later mainline
-  SHA was looked up outside this checkout.
+- **4.2** Recipients included the BPF maintainers and reviewers (ast,
+  daniel, andrii, eddyz87, jolsa, yonghong, martin.lau, song), plus
+  linux-kselftest and LKML.
+- **4.3** There is no bug report. The thread has one reply from the bpf-
+  ci AI bot on patch 1/2. It questions only a changelog statement about
+  the raw_tp bound. It confirms the code is correct and that the shifted
+  value fits in 32 bits.
+- **4.4** There are no NAKs. The patchwork bot confirmed that both
+  patches were applied.
+- **4.5** I found no stable-specific discussion.
+
+## Phase 5: Code analysis
+- **5.1** Functions touched: `check_wide_index()` (new), `test2`,
+  `tp_test2`.
+- **5.2** The results are checked by
+  `prog_tests/get_func_args_test.c:40` (test2) and `:44` (test6).
+- **5.3** Traced functions: `bpf_fentry_test2(int a, u64 b)`, called
+  with 2 and 3 in `net/bpf/test_run.c:705`, and
+  `trace_bpf_testmod_fentry_test2_tp` in `bpf_testmod.c:537`. Both exist
+  locally and match the test's assumptions.
+- **5.4** Both program types are TRACING programs, so both hit the
+  inlined expansion in `bpf_do_misc_fixups()`. The fexit path reads the
+  argument count from `ctx-8`; the raw_tp path uses the BTF argument
+  count minus one.
+- **5.5** Not applicable; this is a test.
+
+## Phase 6: Local tree
+- **6.1** The tree is v7.3.6. The fixed code is present at
+  `kernel/bpf/fixups.c:2317-2336`.
+- **6.2** It applies cleanly (`git apply --check` passes).
+- **6.3** The fix is already applied as `85f8579916b99`. This test is
+  the missing coverage for it.
+
+## Phase 7: Subsystem
+- **7.1** BPF selftests. Coverage for the BPF verifier, which is
+  important for security.
+- **7.2** It is active in stable: 31 commits since v7.3 touch the BPF
+  selftests.
+
+## Phase 8: Impact and risk
+- **8.1** It affects only people running the BPF selftests, such as
+  stable CI and distribution testing.
+- **8.2** Not applicable; no runtime trigger.
+- **8.3** The benefit is regression detection for an out-of-bounds
+  kernel read, which is serious if the fix ever regresses in this
+  branch.
+- **8.4** Benefit is moderate and risk is effectively zero.
+
+## Phase 9: Synthesis
+- **9.1** For: the fix it tests is in this tree, it applies cleanly, the
+  maintainer applied it and Jiri Olsa acked it, the branch already takes
+  this kind of pair, and it has no runtime impact. Against: it fixes
+  nothing on its own. Open question: I did not build or run the test
+  locally.
+- **9.2** Stable rules:
+  1. Correct and tested: PASS (reviewed and acked).
+  2. Real bug: PASS (it covers a real fix that this tree has).
+  3. Important: PASS (it guards a fix for an out-of-bounds read).
+  4. Small: PASS (+36 lines, one file).
+  5. No new features: PASS (test only).
+  6. Applies: PASS (verified).
+- **9.3** It falls under "selftest accompanying a backported fix".
+- **9.4** YES.
+
+## Verification
+- [Phase 1] Read the full commit `38dbc3047a2fa` in `linux-next/master`.
+  Its parent is `1c1dda9ba9f3a`, the fix.
+- [Phase 2] Reviewed the diff: one file, +36 lines, two call sites
+  added.
+- [Phase 3] `git merge-base --is-ancestor f92c1e183604 HEAD`: present,
+  first in v5.17-rc1.
+- [Phase 3] Found the local backport of the fix, `85f8579916b99`, with
+  `[ Upstream commit 1c1dda9ba9f3a... ]`. `git describe --contains`
+  gives `v7.3.6~517`.
+- [Phase 3] `git rev-parse` showed the local test file and the upstream
+  parent have the same blob, `1bf47f64d0967`.
+- [Phase 3] Same author's earlier pair `69fdbe63e1691` + `e693da913d2cd`
+  is present in this tree.
+- [Phase 4] `b4 dig -a` found series v2 0/2 dated 2026-10-18. The saved
+  thread has one bpf-ci bot reply, which questions only the changelog
+  and confirms the code. The patchwork bot reports both patches applied.
+- [Phase 5] Grep confirmed the harness assertions (lines 40 and 44),
+  `bpf_fentry_test2(2, 3)` in `test_run.c`, and the testmod tracepoint.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `fixups.c:2333` already
+  has the 32-bit shift. `git format-patch | git apply --check` passed.
+- [Phase 7] `git log v7.3..HEAD -- tools/testing/selftests/bpf` lists 31
+  commits, including fix-plus-test pairs.
+- UNVERIFIED: I did not build or run the selftest on this tree. The pass
+  expectation rests on the identical test file and the fix being
+  present.
 
 **YES**
 
- drivers/gpu/drm/xe/xe_guc_submit.c | 26 +++++++++++++++++++++++---
- 1 file changed, 23 insertions(+), 3 deletions(-)
+ .../selftests/bpf/progs/get_func_args_test.c  | 36 +++++++++++++++++++
+ 1 file changed, 36 insertions(+)
 
-diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_guc_submit.c
-index 6bbb7f8abbef7..06f0a71358b9a 100644
---- a/drivers/gpu/drm/xe/xe_guc_submit.c
-+++ b/drivers/gpu/drm/xe/xe_guc_submit.c
-@@ -2783,17 +2783,24 @@ static void lrc_parallel_clear(struct xe_lrc *lrc)
-  * during VF resume flows. The function scans the queue state, make adjustments
-  * as needed, and queues jobs / messages which replayed upon unpause.
-  */
--static void guc_exec_queue_pause(struct xe_guc *guc, struct xe_exec_queue *q)
-+static void guc_exec_queue_pause_prepare(struct xe_guc *guc, struct xe_exec_queue *q)
- {
- 	struct xe_gpu_scheduler *sched = &q->guc->sched;
--	struct xe_sched_job *job;
--	int i;
+diff --git a/tools/testing/selftests/bpf/progs/get_func_args_test.c b/tools/testing/selftests/bpf/progs/get_func_args_test.c
+index 1bf47f64d0967..9b0beb58d88d5 100644
+--- a/tools/testing/selftests/bpf/progs/get_func_args_test.c
++++ b/tools/testing/selftests/bpf/progs/get_func_args_test.c
+@@ -6,6 +6,40 @@
  
- 	lockdep_assert_held(&guc->submission_state.lock);
+ char _license[] SEC("license") = "GPL";
  
- 	/* Stop scheduling + flush any DRM scheduler operations */
- 	xe_sched_submission_stop(sched);
- 	cancel_delayed_work_sync(&sched->base.work_tdr);
++/* Keep the upper index bits: the inlined expansion must truncate them. */
++static long (*bpf_get_func_arg_wide)(void *ctx, __u64 n, __u64 *value) =
++	(void *)BPF_FUNC_get_func_arg;
++
++/* Both traced functions are called with arguments 2 and 3. */
++static __always_inline int check_wide_index(void *ctx)
++{
++	__u64 a = 0, z = 0xdeadbeefdeadbeefULL;
++	__s64 err;
++	int ok = 1;
++
++	/* The index is truncated to u32, so these select arguments 0 and 1. */
++	err = bpf_get_func_arg_wide(ctx, 1ULL << 32, &a);
++	ok &= err == 0 && ((int)a == 2);
++	err = bpf_get_func_arg_wide(ctx, (1ULL << 32) | 1, &a);
++	ok &= err == 0 && a == 3;
++	err = bpf_get_func_arg_wide(ctx, 1ULL << 59, &a);
++	ok &= err == 0 && ((int)a == 2);
++	err = bpf_get_func_arg_wide(ctx, (1ULL << 59) | 1, &a);
++	ok &= err == 0 && a == 3;
++
++	/* Out of range: -EINVAL and no store into the destination. */
++	err = bpf_get_func_arg_wide(ctx, (1ULL << 32) | 2, &z);
++	ok &= err == -EINVAL && z == 0xdeadbeefdeadbeefULL;
++	err = bpf_get_func_arg_wide(ctx, (1ULL << 32) | 0xffffffffULL, &z);
++	ok &= err == -EINVAL && z == 0xdeadbeefdeadbeefULL;
++	err = bpf_get_func_arg_wide(ctx, (1ULL << 59) | 2, &z);
++	ok &= err == -EINVAL && z == 0xdeadbeefdeadbeefULL;
++	err = bpf_get_func_arg_wide(ctx, (1ULL << 59) | 0xffffffffULL, &z);
++	ok &= err == -EINVAL && z == 0xdeadbeefdeadbeefULL;
++
++	return ok;
 +}
 +
-+static void guc_exec_queue_pause(struct xe_guc *guc, struct xe_exec_queue *q)
-+{
-+	struct xe_gpu_scheduler *sched = &q->guc->sched;
-+	struct xe_sched_job *job;
-+	int i;
-+
-+	lockdep_assert_held(&guc->submission_state.lock);
+ __u64 test1_result = 0;
+ SEC("fentry/bpf_fentry_test1")
+ int BPF_PROG(test1)
+@@ -63,6 +97,7 @@ int BPF_PROG(test2)
+ 	/* return value */
+ 	err = bpf_get_func_ret(ctx, &ret);
+ 	test2_result &= err == 0 && ret == 5;
++	test2_result &= check_wide_index(ctx);
+ 	return 0;
+ }
  
- 	guc_exec_queue_revert_pending_state_change(guc, q);
+@@ -162,6 +197,7 @@ int BPF_PROG(tp_test2)
+ 	/* not valid argument */
+ 	err = bpf_get_func_arg(ctx, 2, &z);
+ 	test6_result &= err == -EINVAL;
++	test6_result &= check_wide_index(ctx);
  
-@@ -2852,6 +2859,19 @@ void xe_guc_submit_pause_vf(struct xe_guc *guc)
- 	xe_gt_assert(guc_to_gt(guc), vf_recovery(guc));
- 
- 	mutex_lock(&guc->submission_state.lock);
-+	/*
-+	 * Stop all schedulers before reverting any queue: in a multi-queue
-+	 * group a secondary's run_job() can register the primary, which must
-+	 * not race an in-progress revert.
-+	 */
-+	xa_for_each(&guc->submission_state.exec_queue_lookup, index, q) {
-+		/* Prevent redundant attempts to stop parallel queues */
-+		if (q->guc->id != index)
-+			continue;
-+
-+		guc_exec_queue_pause_prepare(guc, q);
-+	}
-+
- 	xa_for_each(&guc->submission_state.exec_queue_lookup, index, q) {
- 		/* Prevent redundant attempts to stop parallel queues */
- 		if (q->guc->id != index)
+ 	return 0;
+ }
 -- 
 2.53.0
 
