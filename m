@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868601;
-	b=uWhIztoY9RTbyKGlKV2Fr6ez797TPOWcs2wWLWzhICHUbNoNI/sJoZGa5pi8dcxf49hL
-	 rftUeK6X06hWojZYdrIxfLrJ3igGiYFGIXUZIfmBJ6vDvQeKhnCd1Djsp2LNOr6o8/PSu
-	 kfgBiigjsZNNeXYWV4/5wyb7T6ybbm4a/8UEnlbxOxgI0W7+i/D52fhAOPe0feUfQS86v
-	 hxADJ0AnI7X+atR97dVsA32bVLF9KETYLjyY0DN4X1pXiR6DI0VjPdvfyoYSBSvfiyuMc
-	 X7ydsTrhHZTvbXZpHKCDdLMdZfQwGAqwS8FVVi9a8skQIT+4wcCprriQYXS1E1OlGeA==
+	t=1797868604;
+	b=2SaE3itH60mIomw9Z9njVVhBiG0mc20AG73VgKnSZ1GrbVoPYrVaziQtO0z/KJ9zwjl4
+	 +EHbQM2+t5FD3XI1immy1GTpmWndu0mhKo+nPDiJrAKdGyoWJrxY73XLaHQzbC4YR6FNN
+	 rRz3sM7eA1mJNiVS5BipCrkKnxqFPfA8R+8vuIWiLdlYZrqUk8r+aH3jEQh1jN4wapBPG
+	 ZqwdtD0j4sBlVzuKb1wFiTO/X+cmHmsfUxp6eY2QlA3QQxuXG1UZ0AQzFA8Gmun3qsv50
+	 JpMcD70p1qR/oAJXPchKPXw+8hATXDHBbXDO0mjV7/k3uB1/QqS+FoQQRaX0tHnBRFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868601;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868604;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jc7wKWVWhP0w0glJtZvGIV0m+F3pmx88o67nktQaj/M=;
-	b=DFEgzfIaxVC6wdU36bbAoK0N6Ojzy8wmGeJUGJ1s00ClWQIwybmtp46OlNK+rEKIBhkY
-	 g3qKQROmHPqr0n4yKp6f9Wb9ERDAhXKHtI2ZtxWEd5Z99gHbFce7qj/oKgVkgR7EftqJH
-	 TtH02tjPm7d3LVPFtdrL6YkTaFX5I72TJCgzeyj5F8jemGnUPQYaq/t1flx8wX7FsSdyU
-	 n7OpR0laeua24Birhae4ny/5ZEtnzMPXDKFZsPn2AHwHK63/SLld7uEPw7/04KSBst4Ny
-	 zVYMqDgfJXzz/szWVmHFiLGB6rs4sbK4mNy1DUHhuP8qFJJGhf/1nh9uefoN/ohU6qg==
+	bh=aivojwBbyWI+iSrBgQszlx9wdrtuEfogsRiqact5Ul8=;
+	b=4QS3M97FLJKZeR620aP8nop17kjDBmlzlyBpGnKC6/I7nDVHGETV1tPe+ThGsaggFaAC
+	 IY8jP1K4EjUKjo+rTzHNisK7Zn1pqKJEm3hvzyBGXiuWCvxjFwUBzuSgPEu6vtDWTHjam
+	 XO7CtlLw4kqBdAr2EJEsW2uUzu6GB6hfI71zTfz/NvhEl98KHBpO6P1IhoUHMYiG/JPT8
+	 NJpuxtLRsfASyRCwZEx+rE5k2zDEcW6KYk50mVqxqVFUZgdQ3rDOm4OOf4Jr7HS6Q+Jtp
+	 ZOYV+firn5mKRhT0x6T4nrZk+FadCehM9x+R1HLAX1s2pVMgOGNckf5ew9A99QClUEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XO5V7Xib;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i+EJ1zrN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B88A606A337;
-	Mon, 21 Dec 2026 15:56:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ED35606A31A;
+	Mon, 21 Dec 2026 15:56:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XO5V7Xib
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A89E1F000D9;
-	Mon, 21 Dec 2026 15:56:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i+EJ1zrN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 803E21F000D9;
+	Mon, 21 Dec 2026 15:56:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868601;
-	bh=jc7wKWVWhP0w0glJtZvGIV0m+F3pmx88o67nktQaj/M=;
+	s=korg; t=1797868604;
+	bh=aivojwBbyWI+iSrBgQszlx9wdrtuEfogsRiqact5Ul8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XO5V7Xibt6jkV4356VsQEzELYkSX8yoYUHoKdziFPwiInSB3tWUmitgjP7pd7600J
-	 XYkPkHrBoEVmhlgxYxm1sqGCYH1uCoe5fdT6diSDUM8lRCKRrxymqr2uA8OdCr//kb
-	 pjyyso4/bpN9MpftDfzjihuEU0W9uUDVaYu3Qg9o=
+	b=i+EJ1zrNNMbiw5Fr3fbqNBw0wyvzSM6062J2vFgkey6N9/KWef45fjkvrX+r8dNT0
+	 4T0hourcGwF0OyAgW3V/EWuGK5a/ulII/EsejMYWJQrrPZDSfd3uHZnPaCAXCeX9J8
+	 ng6INoQQfKyAkaVsRKan2u/Ci97HQOca32e9lal8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eric Hagberg <ehagberg@janestreet.com>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
-	Ido Schimmel <idosch@nvidia.com>,
+	Juan Agustin Niccolini <juanagusnicco@gmail.com>,
+	Eric Dumazet <edumazet@kernel.org>,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 7.3 061/359] ipv6: mcast: do not send empty MODE_IS_INCLUDE records
-Date: Mon, 21 Dec 2026 16:49:21 +0100
-Message-ID: <20261221155107.428751071@linuxfoundation.org>
+Subject: [PATCH 7.3 062/359] tcp_metrics: use SipHash to fix remote infoleak of client addresses
+Date: Mon, 21 Dec 2026 16:49:22 +0100
+Message-ID: <20261221155107.451490563@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -69,79 +68,236 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Hagberg <ehagberg@janestreet.com>
+From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
 
-commit 611c047256d4fe817c68a0a8561a0e27fe57c7f3 upstream.
+commit 49e60a8b61018f6882b6f81935f57f1495a8c613 upstream.
 
-MLDv2 has the same problem that the previous patch fixes for IGMPv3.
+The tcp_metrics bucket is derived from a fold of the peer address.
+For IPv4 the fold is ipv4_addr_hash(), which returns the address
+unchanged. For IPv6 it is ipv6_addr_hash(), which XORs the four
+32-bit words of the address. net_hash_mix() is only XORed in after
+that fold, so two addresses of either family with the same fold share
+a bucket in every netns.
 
-RFC 3810 section 6.3 says, about the reply to a Multicast Address and
-Source Specific Query:
+A remote attacker with an IPv6 /64 can thus compute, without knowing
+net_hash_mix(), addresses that collide with a chosen IPv4 or IPv6 address:
 
-   If the resulting Current State Record has an empty set of source
-   addresses, then no response is sent.
+  w3 = w2 ^ p0 ^ p1 ^ target    /* p0, p1: prefix, w2: free */
 
-and section 5.2.12 says:
+A bucket holds six entries and the seventh insert replaces the oldest.
+tcp_init_metrics() seeds the initial RTO from the cached RTT, so the
+attacker can tell whether an entry it planted was evicted.
 
-   A MODE_IS_INCLUDE Record is never sent with an empty source list.
+This primitive can observe whether two folds share a bucket. Each answer
+rules out values of net_hash_mix(), the only unknown, and since XOR and
+multiply is not a PRF a few hundred answers recover it. The attacker can
+then fill every bucket and observe evictions, each leaking 14 bits of
+the client's address. Intersecting multiple observations from 3-5 hosts
+recovers the full addresses.
 
-add_grec() emits a bare record header when no source qualifies
-(stotal == 0), for both query response types. Commit 5ab4a6c81eb3
-("[IPV6] mcast: Fix multiple issues in MLDv2 reports.") added this for
-a source list that is not empty but has no source to report. That is
-right for the other record types, but not for MODE_IS_INCLUDE: the
-host sends it with zero sources when the queried source is dropped
-while the response is pending:
+Remote net_hash_mix() recovery followed by remote bucket eviction
+observation was tested under different levels of legitimate traffic and
+with the attacker machine and victim server being in different
+continents:
 
-  1. A socket has joined (S1, G) and (S2, G).
-  2. The querier sends Q(G, {S2}).
-  3. mld_marksources() marks S2 (sf_gsresp) and sets MAF_GSQUERY, and
-     the delayed work of the group is scheduled.
-  4. Before the work runs the socket leaves (S2, G). S2 is removed
-     from pmc->mca_sources but MAF_GSQUERY stays set.
-  5. mld_mca_work() runs. is_in() rejects S1 because it is not marked,
-     so stotal is 0 and IS_IN(G, {}) is sent.
+ legit      attacker    evictions         false or
+ conn/s     conn/s      detected          misclassified
+ -----      ------      ---------         -------------
+ 1          944         214 / 214         0
+ 10         927         2146 / 2165       0
+ 100        864         22356 / 23576     0
+ 999        1239        167213 / 286754   0
+ 2974       1412        118665 / 809618   0
 
-A querier that follows RFC 3810 section 7.4.1 adds nothing for an
-IS_IN record with no sources, but an MLD snooping switch that reads it
-as "no sources wanted" can stop forwarding the other sources of the
-group to the host.
+Note that while the attacker must send about 10 times as many
+connections to capture all evictions, these cause negligible load on the
+victim server. Observing connections made by a specific address does not
+need net_hash_mix() recovery and costs about 1 conn/s.
 
-Skip the record header whenever the type is MODE_IS_INCLUDE and there
-is no source to report. MAF_GSQUERY is still cleared, so later queries
-are answered in full. Empty MODE_IS_EXCLUDE, CHANGE_TO_INCLUDE and
-CHANGE_TO_EXCLUDE records are valid and are still sent.
+Fix this by hashing the address with SipHash and a random key, as commit
+2ee66e948717 ("inetpeer: randomize RB-tree node comparison using SipHash")
+did for inet_peer. net_hash_mix() is fed into the SipHash input, as
+inet_ehashfn() feeds it into its seed, so each netns gets its own bucket
+map. hash_32() is kept to reduce the result to the table size.
 
-This was found by reading the MLD code after the IGMP bug was seen on
-a real network. It has not been seen on a real network itself. It was
-triggered and the fix was tested on 7.3.7 (UML) with a veth pair and a
-script that injects the queries. Without the patch the host answers
-the raced query with IS_IN(G, {}). With the patch it sends nothing,
-and it still answers the next General Query with IS_IN(G, {S1}).
-
-Fixes: 5ab4a6c81eb3 ("[IPV6] mcast: Fix multiple issues in MLDv2 reports.")
+Fixes: 51c5d0c4b169 ("tcp: Maintain dynamic metrics in local cache.")
 Cc: stable@vger.kernel.org
-Signed-off-by: Eric Hagberg <ehagberg@janestreet.com>
-Link: https://patch.msgid.link/20261211192103.207547-3-ehagberg@janestreet.com
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Link: https://patch.msgid.link/20261210075201.78370-1-juanagusnicco@gmail.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv6/mcast.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ net/ipv4/tcp_metrics.c |   49 ++++++++++++++++++++++++++++++-------------------
+ 1 file changed, 30 insertions(+), 19 deletions(-)
 
---- a/net/ipv6/mcast.c
-+++ b/net/ipv6/mcast.c
-@@ -2057,7 +2057,8 @@ empty_source:
- 		if (type == MLD2_ALLOW_NEW_SOURCES ||
- 		    type == MLD2_BLOCK_OLD_SOURCES)
- 			return skb;
--		if (pmc->mca_crcount || isquery || crsend) {
-+		if (type != MLD2_MODE_IS_INCLUDE &&
-+		    (pmc->mca_crcount || isquery || crsend)) {
- 			/* make sure we have room for group header */
- 			if (skb && AVAILABLE(skb) < sizeof(struct mld2_grec)) {
- 				mld_sendpack(skb);
+--- a/net/ipv4/tcp_metrics.c
++++ b/net/ipv4/tcp_metrics.c
+@@ -8,6 +8,7 @@
+ #include <linux/init.h>
+ #include <linux/tcp.h>
+ #include <linux/hash.h>
++#include <linux/siphash.h>
+ #include <linux/tcp_metrics.h>
+ #include <linux/vmalloc.h>
+ 
+@@ -95,6 +96,25 @@ static unsigned int		tcp_metrics_hash_lo
+ static DEFINE_SPINLOCK(tcp_metrics_lock);
+ static DEFINE_SEQLOCK(fastopen_seqlock);
+ 
++static siphash_aligned_key_t tcpm_hash_key __read_mostly;
++
++static u32 tcpm_addr_hash(const struct inetpeer_addr *a, const struct net *net)
++{
++	u32 mix = net_hash_mix(net);
++
++	net_get_random_once(&tcpm_hash_key, sizeof(tcpm_hash_key));
++
++	if (a->family == AF_INET)
++		return siphash_2u32((__force u32)a->a4.addr, mix,
++				    &tcpm_hash_key);
++
++	return siphash_3u64(((u64)(__force u32)a->a6.s6_addr32[1] << 32) |
++			    (__force u32)a->a6.s6_addr32[0],
++			    ((u64)(__force u32)a->a6.s6_addr32[3] << 32) |
++			    (__force u32)a->a6.s6_addr32[2],
++			    mix, &tcpm_hash_key);
++}
++
+ static void tcpm_suck_dst(struct tcp_metrics_block *tm,
+ 			  const struct dst_entry *dst,
+ 			  bool fastopen_clear)
+@@ -270,13 +290,11 @@ static struct tcp_metrics_block *__tcp_g
+ 	case AF_INET:
+ 		inetpeer_set_addr_v4(&saddr, inet_rsk(req)->ir_loc_addr);
+ 		inetpeer_set_addr_v4(&daddr, inet_rsk(req)->ir_rmt_addr);
+-		hash = ipv4_addr_hash(inet_rsk(req)->ir_rmt_addr);
+ 		break;
+ #if IS_ENABLED(CONFIG_IPV6)
+ 	case AF_INET6:
+ 		inetpeer_set_addr_v6(&saddr, &inet_rsk(req)->ir_v6_loc_addr);
+ 		inetpeer_set_addr_v6(&daddr, &inet_rsk(req)->ir_v6_rmt_addr);
+-		hash = ipv6_addr_hash(&inet_rsk(req)->ir_v6_rmt_addr);
+ 		break;
+ #endif
+ 	default:
+@@ -284,7 +302,7 @@ static struct tcp_metrics_block *__tcp_g
+ 	}
+ 
+ 	net = sock_net(req_to_sk(req));
+-	hash ^= net_hash_mix(net);
++	hash = tcpm_addr_hash(&daddr, net);
+ 	hash = hash_32(hash, tcp_metrics_hash_log);
+ 
+ 	for (tm = rcu_dereference(tcp_metrics_hash[hash].chain); tm;
+@@ -310,18 +328,15 @@ static struct tcp_metrics_block *tcp_get
+ 	if (sk->sk_family == AF_INET) {
+ 		inetpeer_set_addr_v4(&saddr, inet_sk(sk)->inet_saddr);
+ 		inetpeer_set_addr_v4(&daddr, inet_sk(sk)->inet_daddr);
+-		hash = ipv4_addr_hash(inet_sk(sk)->inet_daddr);
+ 	}
+ #if IS_ENABLED(CONFIG_IPV6)
+ 	else if (sk->sk_family == AF_INET6) {
+ 		if (ipv6_addr_v4mapped(&sk->sk_v6_daddr)) {
+ 			inetpeer_set_addr_v4(&saddr, inet_sk(sk)->inet_saddr);
+ 			inetpeer_set_addr_v4(&daddr, inet_sk(sk)->inet_daddr);
+-			hash = ipv4_addr_hash(inet_sk(sk)->inet_daddr);
+ 		} else {
+ 			inetpeer_set_addr_v6(&saddr, &sk->sk_v6_rcv_saddr);
+ 			inetpeer_set_addr_v6(&daddr, &sk->sk_v6_daddr);
+-			hash = ipv6_addr_hash(&sk->sk_v6_daddr);
+ 		}
+ 	}
+ #endif
+@@ -329,7 +344,7 @@ static struct tcp_metrics_block *tcp_get
+ 		return NULL;
+ 
+ 	net = sock_net(sk);
+-	hash ^= net_hash_mix(net);
++	hash = tcpm_addr_hash(&daddr, net);
+ 	hash = hash_32(hash, tcp_metrics_hash_log);
+ 
+ 	tm = __tcp_get_metrics(&saddr, &daddr, net, hash);
+@@ -813,15 +828,13 @@ done:
+ }
+ 
+ static int __parse_nl_addr(struct genl_info *info, struct inetpeer_addr *addr,
+-			   unsigned int *hash, int optional, int v4, int v6)
++			   int optional, int v4, int v6)
+ {
+ 	struct nlattr *a;
+ 
+ 	a = info->attrs[v4];
+ 	if (a) {
+ 		inetpeer_set_addr_v4(addr, nla_get_in_addr(a));
+-		if (hash)
+-			*hash = ipv4_addr_hash(inetpeer_get_addr_v4(addr));
+ 		return 0;
+ 	}
+ 	a = info->attrs[v6];
+@@ -830,24 +843,22 @@ static int __parse_nl_addr(struct genl_i
+ 
+ 		in6 = nla_get_in6_addr(a);
+ 		inetpeer_set_addr_v6(addr, &in6);
+-		if (hash)
+-			*hash = ipv6_addr_hash(inetpeer_get_addr_v6(addr));
+ 		return 0;
+ 	}
+ 	return optional ? 1 : -EAFNOSUPPORT;
+ }
+ 
+ static int parse_nl_addr(struct genl_info *info, struct inetpeer_addr *addr,
+-			 unsigned int *hash, int optional)
++			 int optional)
+ {
+-	return __parse_nl_addr(info, addr, hash, optional,
++	return __parse_nl_addr(info, addr, optional,
+ 			       TCP_METRICS_ATTR_ADDR_IPV4,
+ 			       TCP_METRICS_ATTR_ADDR_IPV6);
+ }
+ 
+ static int parse_nl_saddr(struct genl_info *info, struct inetpeer_addr *addr)
+ {
+-	return __parse_nl_addr(info, addr, NULL, 0,
++	return __parse_nl_addr(info, addr, 0,
+ 			       TCP_METRICS_ATTR_SADDR_IPV4,
+ 			       TCP_METRICS_ATTR_SADDR_IPV6);
+ }
+@@ -863,7 +874,7 @@ static int tcp_metrics_nl_cmd_get(struct
+ 	int ret;
+ 	bool src = true;
+ 
+-	ret = parse_nl_addr(info, &daddr, &hash, 0);
++	ret = parse_nl_addr(info, &daddr, 0);
+ 	if (ret < 0)
+ 		return ret;
+ 
+@@ -880,7 +891,7 @@ static int tcp_metrics_nl_cmd_get(struct
+ 	if (!reply)
+ 		goto nla_put_failure;
+ 
+-	hash ^= net_hash_mix(net);
++	hash = tcpm_addr_hash(&daddr, net);
+ 	hash = hash_32(hash, tcp_metrics_hash_log);
+ 	ret = -ESRCH;
+ 	rcu_read_lock();
+@@ -949,7 +960,7 @@ static int tcp_metrics_nl_cmd_del(struct
+ 	int ret;
+ 	bool src = true, found = false;
+ 
+-	ret = parse_nl_addr(info, &daddr, &hash, 1);
++	ret = parse_nl_addr(info, &daddr, 1);
+ 	if (ret < 0)
+ 		return ret;
+ 	if (ret > 0) {
+@@ -960,7 +971,7 @@ static int tcp_metrics_nl_cmd_del(struct
+ 	if (ret < 0)
+ 		src = false;
+ 
+-	hash ^= net_hash_mix(net);
++	hash = tcpm_addr_hash(&daddr, net);
+ 	hash = hash_32(hash, tcp_metrics_hash_log);
+ 	hb = tcp_metrics_hash + hash;
+ 	pp = &hb->chain;
 
 
