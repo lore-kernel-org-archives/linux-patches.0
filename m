@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869006;
-	b=2lSwOH7UZ0XIxO2bjc6J1WEllz5nVcmiev8Lw82cvvsTvABcRO7EF29udPFy0Ag2eBm0
-	 RGj5/wwcbG0WqDswTlnhMU4b7u6XHNptyGKpwCi3kUZH1OMkOKSa2ulVUF0+e+QYfkl8W
-	 FBXE3zs6EcyiqC/DmDTIrDzJoNN6V51namtRHopoW7Lg1nBNhyXBkx/IzlalAzcAeDctp
-	 E0znvykJBQOhAcNPa3/B92WvNlXUgBlV1+5T8MzYnxj4TuXx+xfELi9zQ1+a+7T6aZo52
-	 1VU7msDTgngSW4OauBHKZwnH+bQXlPQplKMFJ3xmjU47ncFpNMp0ph8kFSwvLJIyCKw==
+	t=1797869009;
+	b=tkSeivO444doFmHflsavZWpTk6jC6jthKovyp4G9GkJTIoWRRpiQyeSUv6itqx7AQU83
+	 CbJjwPshjlLW5sNKWJaebtK4Fb+7yYwAkX9LtSoLNrpdchmRnwcgcYeIRSqtVfgA2nlf1
+	 bbJnqKwUjaEHgDJciTkwtD0Ar4K9idTD0VW4MYRcEV7fdHuYSYjmZfoNp+Lhh/Xx84Eca
+	 bEojPhRsneei9ji1vK2RckdQ98NAIKwIa9FZAGiMH9SnFSOZ23LwT7USkGzcUhBJk62MQ
+	 C6OvCDK4rqC4UXaUxLO9Bx9b9zrYwWfvi+jXbImgIU9jIi8qsRDCA60/+RFpVtLF+Zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869006;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869009;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ma7ctgGzAdvBVEfiUOtX4IgrrOErjfROIWtwi6zrfUg=;
-	b=AEKnN2TSKsCq+T+kD44UStv0ZBuJo5+lZR47n8QfopvyabH9kRCSQ+HsjGOEZoqBWz9u
-	 tnjQH/Jr5V3R/NY60MrL78xvZJBBk5Fqs81UvWjfZ0gptTtilkISzfaKyluD7Pqz77RDs
-	 /oR8zjWL7xSwA6bV2gmrcrN/cSxaBXo3fJDaF8DHq4+wuOSTTbmBlynzuKITgqEK2zq3P
-	 oOSIwnUb3939Jb+Xudvn/Jh/qifsTDrnnFVoDtrdLH4g1Yj0/Y0TOaeNjgunYcFNybSPf
-	 ptVdK6LDrOdYULiJc3YjSRZF7UABoS/cpU+hohjjGjvZsqvGTv8RMSFH/8vKEwB6U+Q==
+	bh=a49GUold2CE7fCQrZ53voXtGWc2EE56itLBQiOBcDBA=;
+	b=EK5l2WqMrsQpfXs1EzDBb2m+GQcU/WXgPNe7nxpl/YO/LPcJtqr2U9a7Uyojr0MGZKP2
+	 Z9MbuPsMAGFd5TuuTZoaRmniSDJfHn3UDS05XSX9U5GbbvzRtSyAuRhp0e2fyu05+myUG
+	 AkyVeNlba7me5pPztMuf8ooBB6pSzi9+kVD7QP/gocRYaLDJTKMqv85TjmIeApEr/DG8B
+	 1jX3BMXGDh/tnEyuCjopLszUcTPYXO1QUcWgDGpTXMkNjqWNw+bg3UzGWB7YcHSj7eiqU
+	 4vZRIgxW0PoYXcIy9I7cEesrb6cAqzsa1+Jd+lrn+UlQgBoz2RNJ4DIx8Tlerz/8u0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H6sYsnvi;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="wEIyiVT/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FBBE606A31A;
-	Mon, 21 Dec 2026 16:03:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D645606A31A;
+	Mon, 21 Dec 2026 16:03:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H6sYsnvi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E33D21F000D9;
-	Mon, 21 Dec 2026 16:03:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wEIyiVT/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60AE61F000D9;
+	Mon, 21 Dec 2026 16:03:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869006;
-	bh=ma7ctgGzAdvBVEfiUOtX4IgrrOErjfROIWtwi6zrfUg=;
+	s=korg; t=1797869008;
+	bh=a49GUold2CE7fCQrZ53voXtGWc2EE56itLBQiOBcDBA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=H6sYsnviZ6ssJyIGdieUGpQYzTPsf+7it14vcPXaNMB4Ip2cZ6IbCeW84+6GqRslE
-	 cUu9GUIc9V0WRa2fOkqiPNeIB7lg4umm60YzcWUzaWpCXh7o6M5BulGS97uL4GSyKe
-	 adADk+8xx6mUDnXdfie/7dkFxPxNnjzqC0omAkhM=
+	b=wEIyiVT/J+U76UdXC24o1jV5CajsXtDLHS6uPvDXoRnpJ+riiJHs4qNSfBncqB6H1
+	 E2WviDhMZAMwUmmQtYWUETfcAPC6XBdy8Bu7UxCSsaq4qPJSOI11tsS0QHsRaTBYi1
+	 CGYVPZYZoqxpsSwkCC20DJsW6+SPHovAApIfMNpg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Frank Min <Frank.Min@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 7.3 179/359] drm/amdgpu/gfx12.1: fix mutex unlock position for ucode loading
-Date: Mon, 21 Dec 2026 16:51:19 +0100
-Message-ID: <20261221155110.230018018@linuxfoundation.org>
+	Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>,
+	Dave Airlie <airlied@redhat.com>
+Subject: [PATCH 7.3 170/359] drm/nouveau/bar: implement XAL_EP UFLUSH for Hopper and Blackwell
+Date: Mon, 21 Dec 2026 16:51:10 +0100
+Message-ID: <20261221155110.022582121@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -67,33 +67,248 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Frank Min <Frank.Min@amd.com>
+From: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
 
-commit 03e2edcf20c71a29a856c72a49f52442758527d0 upstream.
+commit 4ef04e585c18eaa60627c5885c346027e0b8ec08 upstream.
 
-Reset the GRBM selection before dropping srbm_mutex.
+When BAR2 is disabled during FBSR resume (while restoring BAR2 page
+tables through the BAR0 PRAMIN window), r535_bar_flush() falls back to
+g84_bar_flush(), which polls 0x070000 (NV_PFLUSH). That register does not
+exist on Hopper+. OpenRM instead flushes FB writes via the
+NV_XAL_EP_UFLUSH_FB_FLUSH (0x10f800 / 0x10f804) registers.
 
-Signed-off-by: Frank Min <Frank.Min@amd.com>
-Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit ec54fef548ddd169fa1aba8b3b1d04e4a398ed37)
+Store the hardware flush callback on struct nvkm_bar_func for r535 BAR
+instances, add gh100_bar_flush() and gh100_bar_new() using the XAL_EP
+UFLUSH registers, and wire GH100, GB10x, and GB20x to gh100_bar_new().
+
+Fixes: 53dac0623853 ("drm/nouveau/gsp: add support for 570.144")
 Cc: stable@vger.kernel.org
+Signed-off-by: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
+Link: https://lore.kernel.org/r/20261215193227.60877-3-mohamedahmedegypt2001@gmail.com
+Reviewed-by: Dave Airlie <airlied@redhat.com>
+Signed-off-by: Dave Airlie <airlied@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/nouveau/include/nvhw/ref/gh100/pri_nv_xal_ep.h |    9 +
+ drivers/gpu/drm/nouveau/include/nvkm/subdev/bar.h              |    2 
+ drivers/gpu/drm/nouveau/nvkm/engine/device/base.c              |   16 +-
+ drivers/gpu/drm/nouveau/nvkm/subdev/bar/Kbuild                 |    1 
+ drivers/gpu/drm/nouveau/nvkm/subdev/bar/gh100.c                |   64 ++++++++++
+ drivers/gpu/drm/nouveau/nvkm/subdev/bar/priv.h                 |    1 
+ drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/bar.c          |    8 -
+ 7 files changed, 90 insertions(+), 11 deletions(-)
+ create mode 100644 drivers/gpu/drm/nouveau/nvkm/subdev/bar/gh100.c
 
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
-@@ -2316,8 +2316,8 @@ static int gfx_v12_1_xcc_cp_compute_load
- 		WREG32_SOC15(GC, GET_INST(GC, xcc_id), regCP_CPC_IC_BASE_HI,
- 				upper_32_bits(adev->gfx.mec.mec_fw_gpu_addr));
- 	}
--	mutex_unlock(&adev->srbm_mutex);
- 	soc_v1_0_grbm_select(adev, 0, 0, 0, 0, GET_INST(GC, xcc_id));
-+	mutex_unlock(&adev->srbm_mutex);
+--- a/drivers/gpu/drm/nouveau/include/nvhw/ref/gh100/pri_nv_xal_ep.h
++++ b/drivers/gpu/drm/nouveau/include/nvhw/ref/gh100/pri_nv_xal_ep.h
+@@ -5,6 +5,15 @@
+ #ifndef __gh100_pri_nv_xal_ep_h__
+ #define __gh100_pri_nv_xal_ep_h__
  
- 	/* Trigger an invalidation of the L1 instruction caches */
- 	tmp = RREG32_SOC15(GC, GET_INST(GC, xcc_id), regCP_MEC_DC_OP_CNTL);
++#define NV_XAL_EP_UFLUSH_FB_FLUSH                                              0x0010f800
++#define NV_XAL_EP_UFLUSH_FB_FLUSH_TOKEN                                              30:0
++#define NV_XAL_EP_UFLUSH_FB_FLUSH_COMPLETED                                    0x0010f804
++#define NV_XAL_EP_UFLUSH_FB_FLUSH_COMPLETED_TOKEN                                    30:0
++#define NV_XAL_EP_UFLUSH_FB_FLUSH_COMPLETED_STATUS                                  31:31
++#define NV_XAL_EP_UFLUSH_FB_FLUSH_COMPLETED_STATUS_IDLE                               0x0
++#define NV_XAL_EP_UFLUSH_FB_FLUSH_COMPLETED_STATUS_BUSY                               0x1
++#define NV_XAL_EP_MEMOP_MAX_OUTSTANDING                                               140
++
+ #define NV_XAL_EP_BAR0_WINDOW_BASE_SHIFT                                         0x000010
+ #define NV_XAL_EP_BAR0_WINDOW_BASE                                                   21:0
+ #define NV_XAL_EP_BAR0_WINDOW                                                  0x0010fd40
+--- a/drivers/gpu/drm/nouveau/include/nvkm/subdev/bar.h
++++ b/drivers/gpu/drm/nouveau/include/nvkm/subdev/bar.h
+@@ -34,4 +34,6 @@ int gk20a_bar_new(struct nvkm_device *,
+ int gm107_bar_new(struct nvkm_device *, enum nvkm_subdev_type, int inst, struct nvkm_bar **);
+ int gm20b_bar_new(struct nvkm_device *, enum nvkm_subdev_type, int inst, struct nvkm_bar **);
+ int tu102_bar_new(struct nvkm_device *, enum nvkm_subdev_type, int inst, struct nvkm_bar **);
++int gh100_bar_new(struct nvkm_device *device, enum nvkm_subdev_type type,
++		  int inst, struct nvkm_bar **pbar);
+ #endif
+--- a/drivers/gpu/drm/nouveau/nvkm/engine/device/base.c
++++ b/drivers/gpu/drm/nouveau/nvkm/engine/device/base.c
+@@ -2686,7 +2686,7 @@ nv177_chipset = {
+ static const struct nvkm_device_chip
+ nv180_chipset = {
+ 	.name = "GH100",
+-	.bar      = { 0x00000001, tu102_bar_new },
++	.bar      = { 0x00000001, gh100_bar_new },
+ 	.fault    = { 0x00000001, tu102_fault_new },
+ 	.fb       = { 0x00000001, gh100_fb_new },
+ 	.fsp      = { 0x00000001, gh100_fsp_new },
+@@ -2807,7 +2807,7 @@ nv197_chipset = {
+ static const struct nvkm_device_chip
+ nv1a0_chipset = {
+ 	.name = "GB100",
+-	.bar      = { 0x00000001, tu102_bar_new },
++	.bar      = { 0x00000001, gh100_bar_new },
+ 	.fb       = { 0x00000001, gb100_fb_new },
+ 	.fsp      = { 0x00000001, gb100_fsp_new },
+ 	.gsp      = { 0x00000001, gb100_gsp_new },
+@@ -2822,7 +2822,7 @@ nv1a0_chipset = {
+ static const struct nvkm_device_chip
+ nv1a2_chipset = {
+ 	.name = "GB102",
+-	.bar      = { 0x00000001, tu102_bar_new },
++	.bar      = { 0x00000001, gh100_bar_new },
+ 	.fb       = { 0x00000001, gb100_fb_new },
+ 	.fsp      = { 0x00000001, gb100_fsp_new },
+ 	.gsp      = { 0x00000001, gb100_gsp_new },
+@@ -2837,7 +2837,7 @@ nv1a2_chipset = {
+ static const struct nvkm_device_chip
+ nv1b2_chipset = {
+ 	.name = "GB202",
+-	.bar      = { 0x00000001, tu102_bar_new },
++	.bar      = { 0x00000001, gh100_bar_new },
+ 	.fb       = { 0x00000001, gb202_fb_new },
+ 	.fsp      = { 0x00000001, gb202_fsp_new },
+ 	.gsp      = { 0x00000001, gb202_gsp_new },
+@@ -2853,7 +2853,7 @@ nv1b2_chipset = {
+ static const struct nvkm_device_chip
+ nv1b3_chipset = {
+ 	.name = "GB203",
+-	.bar      = { 0x00000001, tu102_bar_new },
++	.bar      = { 0x00000001, gh100_bar_new },
+ 	.fb       = { 0x00000001, gb202_fb_new },
+ 	.fsp      = { 0x00000001, gb202_fsp_new },
+ 	.gsp      = { 0x00000001, gb202_gsp_new },
+@@ -2869,7 +2869,7 @@ nv1b3_chipset = {
+ static const struct nvkm_device_chip
+ nv1b5_chipset = {
+ 	.name = "GB205",
+-	.bar      = { 0x00000001, tu102_bar_new },
++	.bar      = { 0x00000001, gh100_bar_new },
+ 	.fb       = { 0x00000001, gb202_fb_new },
+ 	.fsp      = { 0x00000001, gb202_fsp_new },
+ 	.gsp      = { 0x00000001, gb202_gsp_new },
+@@ -2885,7 +2885,7 @@ nv1b5_chipset = {
+ static const struct nvkm_device_chip
+ nv1b6_chipset = {
+ 	.name = "GB206",
+-	.bar      = { 0x00000001, tu102_bar_new },
++	.bar      = { 0x00000001, gh100_bar_new },
+ 	.fb       = { 0x00000001, gb202_fb_new },
+ 	.fsp      = { 0x00000001, gb202_fsp_new },
+ 	.gsp      = { 0x00000001, gb202_gsp_new },
+@@ -2901,7 +2901,7 @@ nv1b6_chipset = {
+ static const struct nvkm_device_chip
+ nv1b7_chipset = {
+ 	.name = "GB207",
+-	.bar      = { 0x00000001, tu102_bar_new },
++	.bar      = { 0x00000001, gh100_bar_new },
+ 	.fb       = { 0x00000001, gb202_fb_new },
+ 	.fsp      = { 0x00000001, gb202_fsp_new },
+ 	.gsp      = { 0x00000001, gb202_gsp_new },
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/bar/Kbuild
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/bar/Kbuild
+@@ -7,3 +7,4 @@ nvkm-y += nvkm/subdev/bar/gk20a.o
+ nvkm-y += nvkm/subdev/bar/gm107.o
+ nvkm-y += nvkm/subdev/bar/gm20b.o
+ nvkm-y += nvkm/subdev/bar/tu102.o
++nvkm-y += nvkm/subdev/bar/gh100.o
+--- /dev/null
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/bar/gh100.c
+@@ -0,0 +1,64 @@
++// SPDX-License-Identifier: MIT
++/*
++ * Copyright 2026 Valve Corp.
++ */
++#include "gf100.h"
++
++#include <nvhw/drf.h>
++#include <nvhw/ref/gh100/pri_nv_xal_ep.h>
++#include <subdev/gsp.h>
++#include <subdev/timer.h>
++
++static bool
++check_completed_token(struct nvkm_device *device, u32 start_token)
++{
++	u32 v = nvkm_rd32(device, NV_XAL_EP_UFLUSH_FB_FLUSH_COMPLETED);
++	u32 completed_token;
++
++	completed_token = NVVAL_GET(v, NV_XAL_EP_UFLUSH, FB_FLUSH_COMPLETED, TOKEN);
++
++	/* Token advanced past ours - our flush is done regardless of BUSY. */
++	if (((start_token - completed_token) &
++	     DRF_MASK(NV_XAL_EP_UFLUSH_FB_FLUSH_TOKEN)) >
++	    NV_XAL_EP_MEMOP_MAX_OUTSTANDING)
++		return true;
++
++	if (NVDEF_TEST(v, NV_XAL_EP_UFLUSH, FB_FLUSH_COMPLETED, STATUS, ==, BUSY))
++		return false;
++
++	return true;
++}
++
++static void
++gh100_bar_flush(struct nvkm_bar *bar)
++{
++	struct nvkm_device *device = bar->subdev.device;
++	u32 start_token;
++
++	start_token = nvkm_rd32(device, NV_XAL_EP_UFLUSH_FB_FLUSH);
++	start_token = NVVAL_GET(start_token, NV_XAL_EP_UFLUSH, FB_FLUSH, TOKEN);
++
++	nvkm_msec(device, 2000,
++		if (check_completed_token(device, start_token))
++			break;
++	);
++}
++
++static const struct nvkm_bar_func
++gh100_bar = {
++	.dtor = gf100_bar_dtor,
++	.oneinit = gf100_bar_oneinit,
++	.bar1.vmm = gf100_bar_bar1_vmm,
++	.bar2.vmm = gf100_bar_bar2_vmm,
++	.flush = gh100_bar_flush,
++};
++
++int
++gh100_bar_new(struct nvkm_device *device, enum nvkm_subdev_type type, int inst,
++	      struct nvkm_bar **pbar)
++{
++	if (!nvkm_gsp_rm(device->gsp))
++		return -ENODEV;
++
++	return r535_bar_new_(&gh100_bar, device, type, inst, pbar);
++}
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/bar/priv.h
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/bar/priv.h
+@@ -24,6 +24,7 @@ struct nvkm_bar_func {
+ 	} bar1, bar2;
+ 
+ 	void (*flush)(struct nvkm_bar *);
++	void (*hw_flush)(struct nvkm_bar *bar);
+ };
+ 
+ void nv50_bar_bar1_fini(struct nvkm_bar *);
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/bar.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/bar.c
+@@ -35,11 +35,12 @@
+ static void
+ r535_bar_flush(struct nvkm_bar *bar)
+ {
+-	/* Use NV_PFLUSH in resume path - needed on R570 to flush writes before
+-	 * BAR2 page tables have been restored.
++	/* Use the hardware PRI flush in resume path - needed on R570 to flush
++	 * writes before BAR2 page tables have been restored.
+ 	 */
+ 	if (unlikely(!bar->bar2)) {
+-		g84_bar_flush(bar);
++		if (bar->func->hw_flush)
++			bar->func->hw_flush(bar);
+ 		return;
+ 	}
+ 
+@@ -205,6 +206,7 @@ r535_bar_new_(const struct nvkm_bar_func
+ 	rm->bar2.wait = r535_bar_bar2_wait;
+ 	rm->bar2.vmm = hw->bar2.vmm;
+ 	rm->flush = r535_bar_flush;
++	rm->hw_flush = hw->flush;
+ 
+ 	ret = gf100_bar_new_(rm, device, type, inst, &bar);
+ 	if (ret) {
 
 
